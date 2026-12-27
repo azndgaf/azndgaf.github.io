@@ -83,6 +83,9 @@ seção 8.
 | 59 | AV: teste de (e): moto e ônibus ainda em blocos, orçamento estourado (2,45 mi de triângulos, CPU dobrou), pouco trânsito, closes a 0,5 m, parâmetro de modo que não funcionou | trânsito de 24 para 30 carros; `?carro=` leva a 0,5 m de um carro parado; `?modo=aovivo` e `?hora=14` agora valem; resto na próxima |
 | 60 | AW: todo veículo em movimento com motorista visível (mãos no volante, gestos ocasionais), passageiros, piloto de moto, gente no ônibus | defeito aberto de (e): hoje os carros andam vazios; entra junto com os próximos modelos |
 | 61 | AX: pintura em camadas, idade e sujeira por carro, carro na chuva, para-brisa com física, limpador (L ao volante) | primeira parte publicada: flocos, micro riscos, poeira, verniz queimado, ferrugem, lataria que escurece e gotas na chuva, cores pela frota; faltam SSR, gotas no vidro, limpador, para-brisa em primeira pessoa, spray e secagem |
+| 62 | AY: 9 vozes aprovadas pelo Victor (sai a Buzunga); gerar o lote; nova mulher nordestina, idoso, idosa e criança; `vozes.json`; 5 conversas na página | lote gerado: 12 conversas + 31 falas curtas = 74 arquivos Opus, 7.358 caracteres; amostras de 2 idosos e 2 idosas na página; não achei mulher nordestina nem voz de criança nativa na biblioteca |
+| 63 | AZ: revisão de luz: de dia não há sombra do sol; pessoas e carros não recebem a luz do cenário; modo foto com path tracing logo depois das sombras | prioridade trocada: sombras em cascata do sol (2.4) passam à frente; depois luz única para pessoas, carros e objetos; depois modo foto |
+| 64 | BA: candidatos reais de ônibus, motos, vans, polícia, ambulância, guincho e bicicleta no Sketchfab | lista guardada em `data/candidatos_sketchfab.json`; nada baixado nem conferido: falta `SKETCHFAB_TOKEN`; começar por ônibus e moto |
 
 ---
 

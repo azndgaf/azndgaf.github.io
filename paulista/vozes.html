@@ -37,11 +37,17 @@
 <body>
 <main>
   <h1>Vozes para aprovar</h1>
-  <p>Dez vozes nativas do Brasil dizendo a mesma frase, e dois diálogos completos. Toque, ouça e marque quais ficam. No fim, copie a escolha e cole na conversa. Nada além destas amostras foi gerado.</p>
+  <p>Nove vozes já aprovadas, as amostras novas de idade e cinco conversas do lote para ouvir o resultado. Toque, ouça e marque quais ficam. No fim, copie a escolha e cole na conversa.</p>
   <div id="erro"></div>
   <h2>A mesma frase em dez vozes</h2>
   <div class="frase" id="frase"></div>
   <div class="grid" id="vozes"></div>
+  <h2>Amostras novas: faixas de idade que faltavam</h2>
+  <p>A mesma frase, em vozes de pessoas mais velhas. Marque quais ficam. Não achei outra mulher nordestina nem voz de criança nativa na biblioteca; a explicação está na conversa.</p>
+  <div class="grid" id="extras"></div>
+  <h2>Conversas do lote, já com as vozes aprovadas</h2>
+  <p>Cinco das doze conversas geradas. A fala que está tocando fica destacada.</p>
+  <div class="grid" id="lote" style="grid-template-columns:repeat(auto-fill, minmax(420px, 1fr))"></div>
   <h2>Dois diálogos completos</h2>
   <p>Cada fala sai de uma voz diferente. O trecho que está tocando fica destacado.</p>
   <div class="grid" id="dialogos" style="grid-template-columns:repeat(auto-fill, minmax(420px, 1fr))"></div>
@@ -95,6 +101,19 @@ fetch(BASE + 'amostras/amostras.json', { cache: 'no-store' }).then((r) => { if (
     c.append(botao(v.previa), t, marcar(c, v.nome)); document.getElementById('outras').append(c);
   }
 }).catch((e) => { document.getElementById('erro').textContent = 'Não consegui carregar as amostras: ' + e.message; });
+fetch(BASE + 'amostras/extras.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m) return;
+  for (const g of m.grupos) for (const v of g.vozes){ if (!v.arquivo) continue; const c = el('div', 'card'), t = el('div');
+    t.append(el('div', 'nome', v.nome), el('div', 'meta', g.grupo + ' · ' + (v.sotaque || 'sotaque não informado')));
+    c.append(botao(BASE + v.arquivo), t, marcar(c, v.nome)); document.getElementById('extras').append(c); }
+}).catch(() => {});
+fetch(BASE + 'manifest.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m) return;
+  const cs = Object.entries(m.arquivos).filter(([, a]) => a.tipo === 'conversa').slice(0, 5);
+  for (const [arq, d] of cs){ const c = el('div', 'card dlg'), t = el('div'), ol = el('ol');
+    t.append(el('div', 'nome', d.titulo || d.id), el('div', 'meta', d.vozes.map((n) => n.split(' - ')[0]).join(', ')));
+    const lis = d.texto.map(([q, tx]) => { const li = el('li'); li.append(el('b', '', d.vozes[q].split(' - ')[0].split(' ')[0] + ': '), document.createTextNode(tx.replace(/\[[^\]]*\]\s*/g, ''))); ol.append(li); return li; });
+    const tr = d.trechos || [];
+    c.append(botao(BASE + arq, (s) => lis.forEach((li, i) => li.classList.toggle('now', !!tr.find((x) => x.fala === i && s >= x.ini && s < x.fim)))), t, ol); document.getElementById('lote').append(c); }
+}).catch(() => {});
 document.getElementById('copiar').onclick = async (ev) => {
   const f = Object.keys(escolha).filter((k) => escolha[k] === 'fica'), s = Object.keys(escolha).filter((k) => escolha[k] === 'sai');
   const txt = `Vozes da Paulista. FICAM: ${f.join('; ') || 'nenhuma'}. SAEM: ${s.join('; ') || 'nenhuma'}.`;
