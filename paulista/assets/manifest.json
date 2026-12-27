@@ -1,0 +1,221 @@
+{
+  "gerado_por": "tools/baixar_assets.py",
+  "fonte": "Poly Haven, https://polyhaven.com (assets em CC0)",
+  "itens": [
+    {
+      "pasta": "hdri/noite_urbana",
+      "id": "rooftop_night",
+      "nome": "Rooftop Night",
+      "origem": "https://polyhaven.com/a/rooftop_night",
+      "autores": [
+        "Greg Zaal"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "hdri",
+          "arquivo": "hdri/noite_urbana/hdri.hdr",
+          "bytes": 1624479,
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/rooftop_night_1k.hdr"
+        }
+      ]
+    },
+    {
+      "pasta": "hdri/dia_nublado",
+      "id": "kloofendal_overcast_puresky",
+      "nome": "Kloofendal Overcast (Pure Sky)",
+      "origem": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+      "autores": [
+        "Greg Zaal"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "hdri",
+          "arquivo": "hdri/dia_nublado/hdri.hdr",
+          "bytes": 1174053,
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_overcast_puresky_1k.hdr"
+        }
+      ]
+    },
+    {
+      "pasta": "hdri/dia_sol",
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "nome": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "origem": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "autores": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "hdri",
+          "arquivo": "hdri/dia_sol/hdri.hdr",
+          "bytes": 1435119,
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/asfalto",
+      "id": "asphalt_02",
+      "nome": "Asphalt 02",
+      "origem": "https://polyhaven.com/a/asphalt_02",
+      "autores": [
+        "Rob Tuytel"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/asfalto/cor.jpg",
+          "bytes": 731707,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/asfalto/normal.jpg",
+          "bytes": 1240122,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/asfalto/arm.jpg",
+          "bytes": 296770,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/calcada",
+      "id": "concrete_pavement",
+      "nome": "Concrete Pavement",
+      "origem": "https://polyhaven.com/a/concrete_pavement",
+      "autores": [
+        "Charlotte Baglioni"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/calcada/cor.jpg",
+          "bytes": 926197,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/calcada/normal.jpg",
+          "bytes": 1184345,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/calcada/arm.jpg",
+          "bytes": 802384,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/concreto",
+      "id": "concrete_wall_008",
+      "nome": "Concrete Wall 008",
+      "origem": "https://polyhaven.com/a/concrete_wall_008",
+      "autores": [
+        "Charlotte Baglioni",
+        "Dario Barresi"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/concreto/cor.jpg",
+          "bytes": 623051,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_008/concrete_wall_008_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/concreto/normal.jpg",
+          "bytes": 511519,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_008/concrete_wall_008_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/concreto/arm.jpg",
+          "bytes": 667023,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_008/concrete_wall_008_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/paralelepipedo",
+      "id": "cobblestone_floor_08",
+      "nome": "Cobblestone Floor 08",
+      "origem": "https://polyhaven.com/a/cobblestone_floor_08",
+      "autores": [
+        "Rob Tuytel"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/paralelepipedo/cor.jpg",
+          "bytes": 585727,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_08/cobblestone_floor_08_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/paralelepipedo/normal.jpg",
+          "bytes": 1002410,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_08/cobblestone_floor_08_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/paralelepipedo/arm.jpg",
+          "bytes": 198270,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_08/cobblestone_floor_08_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/casca",
+      "id": "bark_brown_02",
+      "nome": "Bark Brown 02",
+      "origem": "https://polyhaven.com/a/bark_brown_02",
+      "autores": [
+        "Rob Tuytel"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/casca/cor.jpg",
+          "bytes": 659592,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/casca/normal.jpg",
+          "bytes": 1015623,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/casca/arm.jpg",
+          "bytes": 232742,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_arm_1k.jpg"
+        }
+      ]
+    }
+  ],
+  "falhas": []
+}
