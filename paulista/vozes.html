@@ -113,7 +113,7 @@ fetch(BASE + 'amostras/amostras.json', { cache: 'no-store' }).then((r) => { if (
     c.append(botao(v.previa), t, marcar(c, v.nome)); document.getElementById('outras').append(c);
   }
 }).catch((e) => { document.getElementById('erro').textContent = 'Não consegui carregar as amostras: ' + e.message; });
-const mil = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' milhão' + (n >= 2e6 ? 'es' : '') : n >= 1000 ? Math.round(n / 1000) + ' mil' : String(n);
+const mil = (n) => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',') + (n >= 2e6 ? ' milhões' : ' milhão') : n >= 1000 ? Math.round(n / 1000) + ' mil' : String(n);
 fetch(BASE + 'amostras/jogador.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m) return;
   document.getElementById('fraseJog').textContent = '“' + m.frase + '”'; const cards = [];
   for (const v of m.vozes){ if (!v.arquivo) continue; const c = el('div', 'card'), t = el('div');
