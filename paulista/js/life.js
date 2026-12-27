@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=44';
-import { makePeople } from './people.js?v=44';
-import { QUADRAS } from './quadras.js?v=44';
-import { makeCars } from './cars.js?v=44';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=45';
+import { makePeople } from './people.js?v=45';
+import { QUADRAS } from './quadras.js?v=45';
+import { makeCars } from './cars.js?v=45';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;

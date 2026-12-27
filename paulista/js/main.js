@@ -1,15 +1,15 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=44';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=44';
-import { makeEnv, MODES } from './env.js?v=44';
-import { assetsReady } from './assets.js?v=44';
-import { buildCity, vents, updateTrees } from './city.js?v=44';
-import { makeGround } from './ground.js?v=44';
-import { makeAtmosphere } from './atmos.js?v=44';
-import { makeLife } from './life.js?v=44';
-import { fazMotoristas } from './motoristas.js?v=44';
-import { fazVozes } from './vozes.js?v=44';
-import { fazDirigir } from './dirigir.js?v=44';
+import { makeSunShadow } from './shadow.js?v=45';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=45';
+import { makeEnv, MODES } from './env.js?v=45';
+import { assetsReady } from './assets.js?v=45';
+import { buildCity, vents, updateTrees } from './city.js?v=45';
+import { makeGround } from './ground.js?v=45';
+import { makeAtmosphere } from './atmos.js?v=45';
+import { makeLife } from './life.js?v=45';
+import { fazMotoristas } from './motoristas.js?v=45';
+import { fazVozes } from './vozes.js?v=45';
+import { fazDirigir } from './dirigir.js?v=45';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -215,6 +215,7 @@ function passoDirigir(dt){
   if (!dirigir.dirigindo || dirigir.falha) return;
   const lk = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0), lp = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0), w = 1.5 * dt;
   const r = dirigir.camera(camera, dt, (yaw - yawD) + lk * w, (pitch - pitchD) + lp * w * .7), c = dirigir.meu;
+  if (!Number.isFinite(r.yaw + r.pitch + camera.position.x + camera.position.y + camera.position.z + c.x + c.z)){ camera.position.copy(P); camera.rotation.set(0, yawD, 0, 'YXZ'); return; }
   yaw = lastYaw = yawD = r.yaw; pitch = pitchD = r.pitch; P.set(c.x, (c.yF || 0) + 1.2, c.z);
   const e = dirigir.estado, txt = `${Math.round(Math.abs(e.v) * 3.6)}|${e.marcha}|${Math.round(e.rpm / 100)}`;
   if (txt !== velTxt){ velTxt = txt; $('velKm').textContent = Math.round(Math.abs(e.v) * 3.6); $('velMarcha').textContent = e.marcha < 0 ? 'R' : (e.marcha === 0 ? 'N' : e.marcha); $('velRpm').style.width = Math.min(100, e.rpm / 65) + '%'; }
