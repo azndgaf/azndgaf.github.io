@@ -68,7 +68,7 @@ export function makeAtmosphere(scene, vents){
         void main(){ vec3 V = cameraPosition - vW; float d = length(V); V /= d; float e = abs(dot(normalize(vN), V));
           float streak = .45+1.1*pow(vnoise(vec2(vW.x*7.+vW.z*7., vW.y*.5+uTime*10.)),2.);
           float a = pow(e,1.5)*(.06+.94*vH*vH*vH)*.12*mix(.55,streak,uRain)*uLampOn*mix(.35,1.,uRain); float fd = uFogDensity*d; a *= exp(-fd*fd)*smoothstep(1.,6.,d);
-          gl_FragColor = vec4(vec3(1.,.9,.78)*a,1.); }`,
+          gl_FragColor = vec4(vec3(.86,.94,1.)*a,1.); }`,
     }), pos.length);
     const M = new THREE.Matrix4(); pos.forEach((p, i) => { M.makeTranslation(...p); m.setMatrixAt(i, M); }); m.frustumCulled = false; m.renderOrder = 4; scene.add(m);
   }

@@ -63,8 +63,9 @@ Ferramentas de teste (detalhe em ARQUITETURA.md):
 - [x] Painel de depuração: draw calls, triângulos, tempo de quadro, tempo de GPU, resolução, posição
 - [x] Qualidade automática com aviso e trava
 
-### Fase 2. Luz e materiais: **próxima**
-- [ ] 2.1 Luz de LED branco frio nos postes e céu noturno escuro com brilho urbano discreto (hoje está alaranjado)
+### Fase 2. Luz e materiais: **em andamento**
+- [x] 2.1 Luz de LED branco frio nos postes e céu noturno escuro com brilho urbano discreto (era alaranjado). Só cores: não muda o custo por quadro.
+- A etapa 2.2 mexe no shader do chão, que pesa no fps; por isso só entra depois do benchmark da fase 1, para haver número de comparação.
 - [ ] 2.2 Texturas PBR fotografadas no asfalto, na calçada e no vão (já baixadas), com quebra de repetição e máscara de umidade
 - [ ] 2.3 HDRI nos reflexos (noite) e no céu (dia)
 - [ ] 2.4 Sombras em cascata no modo dia; sombra de contato e oclusão de ambiente em tela
@@ -216,3 +217,4 @@ só o benchmark no computador do Victor decide.
 | 27/12/2026 | ROTEIRO, ARQUITETURA, CREDITOS e workflow de assets (primeiro lote do Poly Haven) | arquivos no repositório |
 | 27/12/2026 | fase 1: ferramentas de teste e correções | benchmark; troca para Ao vivo; clique nos modos com `?mouse=livre`; Trianon na noite seca |
 | 27/12/2026 | PROMPT-MESTRE.md e roteiro realinhado | leitura |
+| 27/12/2026 | etapa 2.1: postes em LED branco frio e céu noturno escuro | comparar com a referência real: cor da luz e do céu |

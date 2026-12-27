@@ -45,14 +45,14 @@ function derive(s){
   zen = c3(zen, [.2, .22, .42], dusk * .7); hor = c3(hor, [1., .56, .3], dusk * .75);
   const nk = .68 + .32 * s.cloud;                         // noite sem nuvem reflete menos a luz da cidade
   const zenN = [NIGHT[0] * .6 * nk, NIGHT[1] * .6 * nk, NIGHT[2] * .7 * nk], horN = mul(NIGHT, 1.08 * (.7 + .3 * s.cloud));
-  const fogN = mul(NIGHT, .82 + .18 * s.cloud);
+  const fogN = mul(NIGHT, .82 + .18 * s.cloud), ambN = mul(fogN, 1.3);       // a luz ambiente da noite é um pouco mais forte que a cor da neblina
   const ambD = c3(c3([.55, .68, .95], [1., .78, .6], dusk * .6), mul([1., 1.04, 1.1], 1.05 * dim), s.cloud);
   const [sx, sz] = toScene(s.az), ce = Math.cos(Math.max(s.elev, 1) * RAD), se = Math.sin(Math.max(s.elev, 1) * RAD);
   const [wx, wz] = s.windXZ || toScene(s.windDir + 180).map((v) => v * Math.min(s.wind / 3.6, 13));
   return {
     day, cloud: s.cloud, rain: s.rain, wet: s.wet, storm: s.storm, fogAmt: s.fog,
     sunDir: [sx * ce, se, sz * ce], sunCol: mul(c3([1, .95, .86], [1, .5, .22], low), 2.5 * sunK), sunDisc: sm(s.elev, -1, 4) * (1 - s.fog * .7),
-    zen: c3(zenN, zen, day), hor: c3(horN, hor, day), fog: c3(fogN, mul(hor, .96), day), amb: c3(fogN, ambD, day),
+    zen: c3(zenN, zen, day), hor: c3(horN, hor, day), fog: c3(fogN, mul(hor, .96), day), amb: c3(ambN, ambD, day),
     dens: mix(.0020, .0012, day) + .0024 * s.rain + .0006 * s.cloud + .019 * s.fog,
     lampOn: 1 - sm(s.elev, -5, 2), halo: mix(1, .1, day), exposure: mix(1, .8, day), bloom: mix(.42, .13, day),
     wind: [wx, wz],
@@ -89,7 +89,7 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
     vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: `varying vec3 vD; uniform vec3 uZen, uHor; uniform float uNight;
       void main(){ float h = normalize(vD).y; vec3 c = mix(uHor*mix(1.,1.5,uNight), mix(uZen, vec3(.03,.028,.035), uNight), smoothstep(0.,.6,h));
-        c += vec3(.22,.15,.09)*uNight*smoothstep(.02,-.25,h)*smoothstep(-.6,-.2,h); c = mix(c, uHor*.35, (1.-uNight)*smoothstep(0.,-.3,h)); gl_FragColor = vec4(c,1.); }` })));
+        c += vec3(.15,.145,.15)*uNight*smoothstep(.02,-.25,h)*smoothstep(-.6,-.2,h); c = mix(c, uHor*.35, (1.-uNight)*smoothstep(0.,-.3,h)); gl_FragColor = vec4(c,1.); }` })));
   const pm = new THREE.PMREMGenerator(renderer); let envRT = null;
   function bake(t, force){
     const key = VEC.slice(2, 4).map((k) => cur[k].map((v) => v.toFixed(2)).join()).join('|') + cur.day.toFixed(2);
@@ -103,7 +103,7 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
     U.sunDir.value.set(...cur.sunDir).normalize(); U.sunCol.value.setRGB(...cur.sunCol); U.wind.value.set(...tgt.wind);
     scene.fog.color.copy(U.fogColor.value); scene.fog.density = cur.dens;
     renderer.toneMappingExposure = cur.exposure; bloom.strength = cur.bloom;
-    hemi.intensity = .5; hemi.color.setRGB(.34, .25, .27).lerp(TC.setRGB(...cur.amb), cur.day); hemi.groundColor.setRGB(.05, .05, .07).lerp(TC.setRGB(.16, .15, .14), cur.day);
+    hemi.intensity = .5; hemi.color.setRGB(.27, .255, .29).lerp(TC.setRGB(...cur.amb), cur.day); hemi.groundColor.setRGB(.05, .05, .07).lerp(TC.setRGB(.16, .15, .14), cur.day);
     sun.position.set(...cur.sunDir).multiplyScalar(400); sun.color.setRGB(...cur.sunCol); sun.intensity = cur.day > .01 ? 1.1 : 0;
     for (const [m, base, dayK] of nightGlows) m.color.copy(base).multiplyScalar(mix(dayK, 1, cur.lampOn));
     for (const [m, base, dayK] of nightEmis) m.emissiveIntensity = base * mix(dayK, 1, cur.lampOn);

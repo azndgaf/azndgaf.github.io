@@ -99,7 +99,7 @@ const facadeMat = new THREE.ShaderMaterial({
     #define NPOI ${POIS.length}
     uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI];
     ${NOISE} ${LAMP} ${LEDG} ${FOGU}
-    vec3 skyRef(vec3 r){ vec3 c = mix(uFogColor*1.25, uFogColor*.8, smoothstep(0.,.7,r.y)); return c + (vec3(.10,.07,.04)*uLampOn + uAmb*.12*uDay)*smoothstep(.05,-.5,r.y); }
+    vec3 skyRef(vec3 r){ vec3 c = mix(uFogColor*1.25, uFogColor*.8, smoothstep(0.,.7,r.y)); return c + (vec3(.07,.074,.082)*uLampOn + uAmb*.12*uDay)*smoothstep(.05,-.5,r.y); }
     vec3 pal(float t){ return .55+.45*cos(6.2831*(t+vec3(0.,.33,.67))); }
     float n2(vec2 p){ return vnoise(p)*.65 + vnoise(p*2.3+7.)*.35; }
     vec3 signTex(float idx, vec2 sv){ float cx = mod(idx,4.), cy = floor(idx/4.); return texture2D(uSigns, vec2((cx+sv.x)/4., 1.-(cy+1.-sv.y)/16.)).rgb; }
@@ -113,7 +113,7 @@ const facadeMat = new THREE.ShaderMaterial({
       float h1 = hash21(vec2(seed*91.7,3.1)), h2 = hash21(vec2(seed*37.3,9.2)), h3 = hash21(vec2(seed*11.3,5.5));
       // luz: brilho do céu nublado, postes, LED da FIESP e o rebatido quente da rua
       vec3 light = uAmb*mix(.5,1.35,N.y*.5+.5) + sunLight(N) + lampLight(vW,N)*.32 + ledLight(vW,N)
-        + vec3(.10,.07,.042)*uLampOn*exp(-max(vW.y,0.)/9.)*(1.-abs(N.y)) + uFlash*vec3(.5,.56,.72)*(.8+.5*N.y);
+        + vec3(.082,.086,.094)*uLampOn*exp(-max(vW.y,0.)/9.)*(1.-abs(N.y)) + uFlash*vec3(.5,.56,.72)*(.8+.5*N.y);
       vec3 col;
       if(style == 8){
         col = (h1 < .5 ? vec3(.9,.95,1.) : (h1 < .8 ? vec3(1.,.8,.5) : vec3(.5,.7,1.)))*1.4*mix(.2,1.,uLampOn);
@@ -542,7 +542,7 @@ export function buildCity(scene, camera){
   }
   for (let i = 0; i < 1400; i++){
     const x = (R() - .5) * 1900, z = (R() - .5) * 1600; if (Math.abs(x) < 360 && z > -150 && z < 76) continue;
-    const w = R() < .7; halo(x, 7 + R() * 4, z, w ? 1 : .75, w ? .78 : .88, w ? .5 : 1, 2.2 + R() * 2.4);
+    const w = R() < .3; halo(x, 7 + R() * 4, z, w ? 1 : .8, w ? .78 : .9, w ? .5 : 1, 2.2 + R() * 2.4);
   }
 
   /* postes (luminária de LED voltada para baixo) e lixeiras */
@@ -554,7 +554,7 @@ export function buildCity(scene, camera){
       add('plain', box(.13, .13, 2.8), x, 10.42, s * 13.3);
       add('plain', box(1.1, .1, .44), x, 10.36, s * 12.0);
       add('lampHead', box(.9, .03, .3), x, 10.29, s * 12.0);
-      halo(x, 10.22, s * 12.0, .5, .45, .39, 3.4); lamps.push([x, s * 12.0]);
+      halo(x, 10.22, s * 12.0, .43, .47, .5, 3.4); lamps.push([x, s * 12.0]);
       boxes.push([x - .16, x + .16, s * 14.6 - .16, s * 14.6 + .16, 10.6]);
       const bx = x0 + 9; if (!inStreet(bx, s)){ add('plain', cyl(.24, .2, .8, 10), bx, .85, s * 14.5); add('plain', cyl(.04, .04, .5, 6), bx, .35, s * 14.5); }
     }
@@ -697,7 +697,7 @@ export function buildCity(scene, camera){
     stone: std({ color: 0x4a4640, roughness: .85 }),
     iron: std({ color: 0x0b0c0d, roughness: .45, metalness: .6 }),
     red: std({ color: 0xc2141d, roughness: .3, emissive: 0x6e0c10 }),
-    lampHead: glow(9, 8.2, 7), downLight: glow(7, 6, 4.4), warmStrip: glow(1.0, .78, .48), lobbyGlow: glow(.5, .4, .26),
+    lampHead: glow(7.7, 8.5, 9), downLight: glow(7, 6, 4.4), warmStrip: glow(1.0, .78, .48), lobbyGlow: glow(.5, .4, .26),
     glass: new THREE.MeshStandardMaterial({ color: 0x9fb4c0, roughness: .05, metalness: .2, transparent: true, opacity: .16, depthWrite: false }),
     metro: new THREE.MeshBasicMaterial({ map: textTex('METRÔ', '#0b2a6b', '#fff'), color: new THREE.Color(2.2, 2.2, 2.2) }),
     banca: new THREE.MeshBasicMaterial({ map: bancaTex(), color: new THREE.Color(1.25, 1.2, 1.1) }),

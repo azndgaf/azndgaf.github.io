@@ -47,7 +47,7 @@ float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<4;i++){ s+=a*vnoise(p); p=p*2
 `;
 // Postes a cada 32 m dos dois lados, calculados no shader: luz "infinita" e barata.
 export const LAMP = /* glsl */`
-const vec3 LAMP_COL = vec3(1.0, 0.9, 0.78);
+const vec3 LAMP_COL = vec3(0.86, 0.94, 1.0);       // LED branco frio, como os postes novos da avenida
 uniform float uLampOn, uDay; uniform vec3 uSunDir, uSunCol, uAmb;
 #define NPARK 14
 uniform vec3 uParkL[NPARK];
@@ -60,7 +60,7 @@ vec3 lampSide(vec3 P, vec3 N, float side, float useN){
   vec3 d = vec3(lx, 10.3, side*12.0) - P; float d2 = dot(d,d); vec3 l = d*inversesqrt(d2);
   float ndl = mix(1.0, max(dot(N,l), 0.0), useN);
   float spot = smoothstep(-0.05, 0.65, l.y);
-  return LAMP_COL * (ndl*spot*300.0/(d2+34.0)) * uLampOn;
+  return LAMP_COL * (ndl*spot*370.0/(d2+34.0)) * uLampOn;
 }
 vec3 lampLight(vec3 P, vec3 N){ return lampSide(P,N,1.,1.) + lampSide(P,N,-1.,1.); }
 vec3 lampGlow(vec3 P){ return lampSide(P,vec3(0.,1.,0.),1.,0.) + lampSide(P,vec3(0.,1.,0.),-1.,0.); }
@@ -78,7 +78,8 @@ uniform vec3 uFogColor; uniform float uFogDensity;
 float fogAmt(float d){ return 1.0 - exp(-uFogDensity*uFogDensity*d*d); }
 `;
 
-export const FOG = new THREE.Color(0.145, 0.097, 0.074);
+// noite: céu escuro com um brilho urbano discreto, levemente quente, sem o alaranjado forte de antes
+export const FOG = new THREE.Color(0.088, 0.076, 0.078);
 export const U = {
   time: { value: 0 }, fogColor: { value: FOG.clone() }, fogDensity: { value: 0.0046 },
   flash: { value: 0 }, cam: { value: new THREE.Vector3() }, pscale: { value: 600 },
@@ -87,7 +88,7 @@ export const U = {
   lampOn: { value: 1 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0, 0, 0) },
   wet: { value: 1 }, rain: { value: .85 }, wind: { value: new THREE.Vector2(-4, 1.8) },
   day: { value: 0 }, amb: { value: FOG.clone() }, halo: { value: 1 }, cloud: { value: 1 }, sunDisc: { value: 0 },
-  zen: { value: new THREE.Color(.087, .058, .052) }, hor: { value: new THREE.Color(.157, .105, .08) },
+  zen: { value: new THREE.Color(.053, .046, .055) }, hor: { value: new THREE.Color(.095, .082, .084) },
   parkL: { value: Array.from({ length: 14 }, () => new THREE.Vector3(0, -99, 0)) },
 };
 // uniforms de ambiente que todo shader com luz de poste ou de sol precisa receber
