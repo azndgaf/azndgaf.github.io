@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paulista · laboratório de física</title>
+<style>
+html,body{margin:0;height:100%;background:#0c0e12;color:#e9ecf1;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#painel{position:fixed;left:14px;top:12px;max-width:min(430px,92vw);background:#10141bdd;border:1px solid #ffffff22;border-radius:10px;padding:12px 14px}
+#painel h1{font-size:16px;margin:0 0 4px;letter-spacing:.04em}
+#painel p{margin:4px 0;color:#b9c0cb;font-size:13px}
+#painel b{color:#fff;font-weight:600}
+#estado{position:fixed;left:14px;bottom:12px;right:14px;background:#10141bdd;border:1px solid #ffffff22;border-radius:8px;padding:8px 12px;font-size:13px}
+#saida{position:fixed;right:14px;top:12px;max-width:min(560px,92vw);max-height:70vh;overflow:auto;margin:0;background:#10141bee;border:1px solid #ffffff22;border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:#cfe3cf}
+#saida:empty{display:none}
+#menu{display:none;position:fixed;left:50%;top:58%;transform:translateX(-50%);background:#10141bf2;border:1px solid #ffffff44;border-radius:10px;padding:12px 16px;text-align:center}
+#menu b{display:inline-block;min-width:22px;padding:1px 6px;margin-right:6px;border:1px solid #ffffff66;border-radius:5px}
+.balao{position:fixed;transform:translate(-50%,-100%);max-width:260px;background:#fffffff2;color:#14161a;border-radius:10px;padding:6px 10px;font-size:13px;pointer-events:none;display:none;box-shadow:0 4px 14px #0006}
+a{color:#9fc4ff}
+</style>
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="ui">
+  <div id="painel">
+    <h1>LABORATÓRIO DE FÍSICA <span id="ver" style="color:#8f98a6;font-weight:400"></span></h1>
+    <p>Protótipo separado do jogo, para acertar o peso das coisas antes de levar para a avenida. Bonecos simples de propósito.</p>
+    <p><b>WASD</b> andar · <b>Shift</b> correr · <b>setas ← →</b> girar a câmera · <b>E</b> falar com quem está perto (1 conversar, 2 insultar) · <b>F</b> entrar e sair do carro · <b>Espaço</b> freio · <b>R</b> recomeçar · <b>T</b> rodar os testes</p>
+    <p>Experimente: esbarre andando e depois correndo em cada pessoa (58, 76 e 96 kg), empurre a lixeira, passe com o carro no cone. <a href="./">Voltar para a avenida</a></p>
+  </div>
+  <pre id="saida"></pre>
+  <div id="menu"><div id="quem" style="margin-bottom:8px;color:#b9c0cb"></div><b>1</b>Conversar &nbsp; <b>2</b>Insultar &nbsp; <b>Esc</b>Deixar pra lá</div>
+  <div id="estado">Carregando a física…</div>
+</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","@dimforge/rapier3d-compat":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"}}
+</script>
+<script type="module">
+import { abre } from './js/fisica.js?v=28';
+fetch('versao.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => { document.getElementById('ver').textContent = '· v' + v.versao; }).catch(() => {});
+abre(document.getElementById('tela'), document.getElementById('ui')).catch((e) => { document.getElementById('estado').textContent = 'A física não carregou: ' + e.message; });
+</script>
+</body>
+</html>

@@ -84,3 +84,7 @@ Metrô Trianon-MASP, Avenida Paulista, base comunitária de segurança, informa�
 
 | Arquivo | Origem (endereço) | Autor | Licença | Conferido em | Alterações |
 |---|---|---|---|---|---|
+
+## Motor de física (só no laboratório `fisica.html`)
+
+- **Rapier** (`@dimforge/rapier3d-compat` 0.14.0), da Dimforge, licença Apache 2.0, carregado do jsDelivr. https://rapier.rs
