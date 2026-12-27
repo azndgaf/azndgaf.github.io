@@ -145,7 +145,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none
 <div id="velha"></div>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 18;
+window.__VERSAO__ = 19;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

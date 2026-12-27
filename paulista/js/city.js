@@ -649,9 +649,9 @@ export function buildCity(scene, camera){
     lg.setAttribute('position', new THREE.Float32BufferAttribute([-hw(ya), ya, zz(ya), hw(ya), ya, zz(ya), hw(yb), yb, zz(yb), -hw(yb), yb, zz(yb)], 3));
     lg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); lg.setIndex([0, 1, 2, 0, 2, 3]);
     const led = new THREE.Mesh(lg, new THREE.ShaderMaterial({
-      uniforms: { uTime: U.time, uFogColor: U.fogColor, uFogDensity: U.fogDensity },
+      uniforms: { uTime: U.time, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLampOn: U.lampOn },
       vertexShader: `varying vec2 vUv; varying float vD; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }`,
-      fragmentShader: NOISE + FOGU + `varying vec2 vUv; varying float vD; uniform float uTime;
+      fragmentShader: NOISE + FOGU + `varying vec2 vUv; varying float vD; uniform float uTime, uLampOn;
       void main(){
         vec2 grid = vec2(64.,190.); vec2 cell = floor(vUv*grid), f = fract(vUv*grid)-.5, p = cell/grid; float t = uTime*.22;
         float n1 = fbm(p*vec2(2.,6.)+vec2(t,-t*.7)), n2 = fbm(p*vec2(4.,3.)-vec2(t*.6,t));
@@ -660,7 +660,8 @@ export function buildCity(scene, camera){
         col = mix(col, vec3(1.,.5,.06), smoothstep(.45,.8,n2)); col = mix(col, vec3(.1,.95,.6), smoothstep(.6,1.,band)*.6);
         float bright = .25+.75*smoothstep(-.3,.9,band*n2*2.2);
         float px = fwidth(vUv.x*grid.x); float dotm = mix(smoothstep(.5,.22,length(f)), .55, clamp(px*1.6,0.,1.));
-        gl_FragColor = vec4(mix(col*bright*dotm*2.6, uFogColor, fogAmt(vD)*.85), 1.);
+        vec3 apagado = vec3(.05,.052,.056)*(.55+.45*dotm);                    // de dia o telão fica desligado: chapa escura perfurada
+        gl_FragColor = vec4(mix(mix(apagado, col*bright*dotm*2.6, uLampOn), uFogColor, fogAmt(vD)*.85), 1.);
       }`,
     })); led.position.set(FI.x, 0, FI.z); scene.add(led);
   }

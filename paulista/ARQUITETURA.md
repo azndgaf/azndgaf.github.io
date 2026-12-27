@@ -17,7 +17,7 @@ Parâmetros no endereço (podem ser combinados):
 | `ir=masp` | começa num ponto de teleporte: `masp`, `vao`, `fiesp`, `trianon`, `aerea` |
 | `num=1811` | vai para a calçada em frente a esse número da avenida, olhando para a fachada (ímpar = lado do Trianon, par = lado do MASP) |
 | `x=`, `y=`, `z=` | posição em metros **da cena** (ver o sistema de coordenadas); `y` é opcional. Atenção: o x da cena é o inverso do x dos dados brutos do OpenStreetMap |
-| `yaw=`, `pitch=` | direção do olhar em graus. `yaw=0` olha para o lado do Trianon (z negativo); `yaw=180` olha para o lado do MASP; `yaw=90` olha para x negativo; `pitch` positivo olha para cima |
+| `yaw=`, `pitch=` | direção do olhar **em graus, não em radianos** (dentro do código o valor é convertido). `yaw=0` olha para o lado do Trianon (z negativo); `yaw=180` olha para o lado do MASP; `yaw=90` olha para x negativo; `pitch` positivo olha para cima |
 | `drone=1` | começa voando |
 | `modo=` | `noite`, `vivo`, ou um teste: `sol`, `nublado`, `garoa`, `temporal`, `tarde`, `seca`, `neblina` |
 | `hora=14:30` | hora simulada de São Paulo para a posição do sol (vale no Ao vivo e nos testes) |

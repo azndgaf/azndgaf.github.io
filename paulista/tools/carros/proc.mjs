@@ -5,7 +5,7 @@ import { NodeIO, Document } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 const [src, dst, lenStr, flipStr, paintJson, trisStr, rulesJson] = process.argv.slice(2); const DBG = process.env.DBG;
-const RULES = JSON.parse(rulesJson || '{}'), rx = (k) => RULES[k] ? new RegExp(RULES[k], 'i') : null, DROP = rx('drop'), NPAINT = rx('paint'), NGLASS = rx('glass'), NLIGHT = rx('light'), NDARK = rx('dark'), NMETAL = rx('metal');
+const RULES = JSON.parse(rulesJson || '{}'), rx = (k) => RULES[k] ? new RegExp(RULES[k], 'i') : null, DROP = rx('drop'), PNEU = rx('pneu'), NPAINT = rx('paint'), NGLASS = rx('glass'), NLIGHT = rx('light'), NDARK = rx('dark'), NMETAL = rx('metal');
 const LEN = +lenStr, FLIP = flipStr === '1', PAINT = JSON.parse(paintJson || '[]'), TRIS = +(trisStr || 12000);
 await MeshoptDecoder.ready; await MeshoptEncoder.ready; await MeshoptSimplifier.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
@@ -70,15 +70,16 @@ for (const node of root.listNodes()){
 let bb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
 const merged = {};
 for (const [cls, parts] of Object.entries(groups)){
-  if (!parts.length) continue; const map = new Map(), P = [], N = [], C = [], I = [];
+  if (!parts.length) continue; const map = new Map(), P = [], N = [], C = [], I = [], T = [];
   for (const p of parts) for (const k of p.idx){
     const x = p.pos[k * 3], y = p.pos[k * 3 + 1], z = p.pos[k * 3 + 2];
-    const key = `${Math.round(x * 2000)},${Math.round(y * 2000)},${Math.round(z * 2000)},${Math.round(p.nor[k * 3] * 40)},${Math.round(p.nor[k * 3 + 1] * 40)},${Math.round(p.nor[k * 3 + 2] * 40)},${Math.round(p.col[k * 3] * 64)},${Math.round(p.col[k * 3 + 1] * 64)},${Math.round(p.col[k * 3 + 2] * 64)}`;
-    let id = map.get(key); if (id === undefined){ id = P.length / 3; map.set(key, id); P.push(x, y, z); N.push(p.nor[k * 3], p.nor[k * 3 + 1], p.nor[k * 3 + 2]); C.push(p.col[k * 3], p.col[k * 3 + 1], p.col[k * 3 + 2]);
+    const tp = PNEU && PNEU.test(p.nn) ? 1 : 0;
+    const key = `${tp}|${Math.round(x * 2000)},${Math.round(y * 2000)},${Math.round(z * 2000)},${Math.round(p.nor[k * 3] * 40)},${Math.round(p.nor[k * 3 + 1] * 40)},${Math.round(p.nor[k * 3 + 2] * 40)},${Math.round(p.col[k * 3] * 64)},${Math.round(p.col[k * 3 + 1] * 64)},${Math.round(p.col[k * 3 + 2] * 64)}`;
+    let id = map.get(key); if (id === undefined){ id = P.length / 3; map.set(key, id); P.push(x, y, z); N.push(p.nor[k * 3], p.nor[k * 3 + 1], p.nor[k * 3 + 2]); C.push(p.col[k * 3], p.col[k * 3 + 1], p.col[k * 3 + 2]); T.push(tp);
       bb = [Math.min(bb[0], x), Math.min(bb[1], y), Math.min(bb[2], z), Math.max(bb[3], x), Math.max(bb[4], y), Math.max(bb[5], z)]; }
     I.push(id);
   }
-  merged[cls] = { P: new Float32Array(P), N: new Float32Array(N), C: new Float32Array(C), I: new Uint32Array(I) };
+  merged[cls] = { P: new Float32Array(P), N: new Float32Array(N), C: new Float32Array(C), I: new Uint32Array(I), T };
 }
 // escala real: o comprimento (maior lado no chão) vira LEN metros no eixo x; rodas no chão; centro na origem
 const dx = bb[3] - bb[0], dz = bb[5] - bb[2], alongX = dx >= dz, s = LEN / Math.max(dx, dz), cx = (bb[0] + bb[3]) / 2, cz = (bb[2] + bb[5]) / 2, sg = FLIP ? -1 : 1;
@@ -101,6 +102,31 @@ for (const [cls, m] of Object.entries(merged)){
   }
   m.I = new Uint32Array(keep);
 }
+const rodas = [];
+if (PNEU){
+  const pts = []; for (const m of Object.values(merged)) for (let k = 0; k < m.T.length; k++) if (m.T[k]) pts.push([m.P[k * 3], m.P[k * 3 + 1], m.P[k * 3 + 2]]);
+  const moto = halfW < .6;                                             // moto: as duas rodas ficam no meio
+  for (const lado of (moto ? [0] : [1, -1])){
+    const ps = pts.filter((p) => moto || Math.sign(p[2]) === lado).sort((a, b) => a[0] - b[0]); let g = [];
+    const fecha = () => { if (g.length < 12){ g = []; return; } const xs = g.map((p) => p[0]), ys = g.map((p) => p[1]), zs = g.map((p) => p[2]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      rodas.push({ cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, r: Math.max(x1 - x0, y1 - y0) / 2, z0: Math.min(...zs), z1: Math.max(...zs) }); g = []; };
+    for (const p of ps){ if (g.length && p[0] - g[g.length - 1][0] > .3) fecha(); g.push(p); } fecha();
+  }
+  for (const [cls, m] of Object.entries(merged)){
+    const nv = m.P.length / 3, de = new Int8Array(nv).fill(-1);
+    if (cls !== 'pintura' && cls !== 'vidro') for (let k = 0; k < nv; k++){ const x = m.P[k * 3], y = m.P[k * 3 + 1], z = m.P[k * 3 + 2];
+      for (let w = 0; w < rodas.length; w++){ const R = rodas[w]; if (z > R.z0 - .05 && z < R.z1 + .05 && Math.hypot(x - R.cx, y - R.cy) <= R.r * 1.01){ de[k] = w; break; } } }
+    // só gira o triângulo que está inteiro numa roda; vértice dividido entre roda e carroceria é duplicado
+    const P = Array.from(m.P), Nn = Array.from(m.N), Cc = Array.from(m.C), Rr = new Array(nv * 4).fill(0), dup = new Map(), I = Array.from(m.I), usadoFora = new Uint8Array(nv);
+    const triRoda = new Int8Array(I.length / 3);
+    for (let t = 0; t < I.length; t += 3){ const a = de[I[t]], b = de[I[t + 1]], c = de[I[t + 2]]; triRoda[t / 3] = (a >= 0 && a === b && b === c) ? a : -1; if (triRoda[t / 3] < 0){ usadoFora[I[t]] = usadoFora[I[t + 1]] = usadoFora[I[t + 2]] = 1; } }
+    for (let t = 0; t < I.length; t += 3){ const w = triRoda[t / 3]; if (w < 0) continue; const R = rodas[w];
+      for (let c = 0; c < 3; c++){ let v = I[t + c]; if (usadoFora[v]){ let d = dup.get(v); if (d === undefined){ d = P.length / 3; dup.set(v, d); P.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); Nn.push(Nn[v * 3], Nn[v * 3 + 1], Nn[v * 3 + 2]); Cc.push(Cc[v * 3], Cc[v * 3 + 1], Cc[v * 3 + 2]); Rr.push(0, 0, 0, 0); } v = d; I[t + c] = d; }
+        Rr[v * 4] = R.cx; Rr[v * 4 + 1] = R.cy; Rr[v * 4 + 2] = R.r; Rr[v * 4 + 3] = (R.z0 + R.z1) / 2; } }
+    m.P = new Float32Array(P); m.N = new Float32Array(Nn); m.C = new Float32Array(Cc); m.R = new Float32Array(Rr); m.I = new Uint32Array(I);
+  }
+}
+for (const m of Object.values(merged)) if (!m.R) m.R = new Float32Array(m.P.length / 3 * 4);
 const outTris = {}, node = out.createNode('carro'); out.createScene().addChild(node);
 // perto: reducao cuidadosa (erro de ate 2% do tamanho, nunca a grosseira). longe: reducao grosseira, para carros a mais de 40 m.
 for (const [lod, alvo] of [['perto', TRIS], ['longe', 3600]]){
@@ -113,15 +139,15 @@ for (const [lod, alvo] of [['perto', TRIS], ['longe', 3600]]){
       if (cls !== 'pintura' && cls !== 'vidro'){ let [res] = MeshoptSimplifier.simplifyWithAttributes(I, m.P, 3, m.N, 3, [.6, .6, .6], null, target, 0.01); I = res; } }
       else { let [res] = MeshoptSimplifier.simplify(I, m.P, 3, target, 0.06); if (res.length > target * 1.8){ [res] = MeshoptSimplifier.simplifySloppy(I, m.P, 3, null, target, 0.05); sloppy.push(cls); } I = res; }
     }
-    const remap = new Int32Array(m.P.length / 3).fill(-1), P = [], N = [], C = [], J = new Uint32Array(I.length);
-    for (let k = 0; k < I.length; k++){ let id = remap[I[k]]; if (id < 0){ id = P.length / 3; remap[I[k]] = id; const o = I[k] * 3; P.push(m.P[o], m.P[o + 1], m.P[o + 2]); N.push(m.N[o], m.N[o + 1], m.N[o + 2]); C.push(m.C[o], m.C[o + 1], m.C[o + 2]); } J[k] = id; }
+    const remap = new Int32Array(m.P.length / 3).fill(-1), P = [], N = [], C = [], RD = [], J = new Uint32Array(I.length);
+    for (let k = 0; k < I.length; k++){ let id = remap[I[k]]; if (id < 0){ id = P.length / 3; remap[I[k]] = id; const o = I[k] * 3; P.push(m.P[o], m.P[o + 1], m.P[o + 2]); N.push(m.N[o], m.N[o + 1], m.N[o + 2]); C.push(m.C[o], m.C[o + 1], m.C[o + 2]); const o4 = I[k] * 4; RD.push(m.R[o4], m.R[o4 + 1], m.R[o4 + 2], m.R[o4 + 3]); } J[k] = id; }
     if (!J.length) continue;
     mesh.addPrimitive(out.createPrimitive().setAttribute('POSITION', out.createAccessor().setType('VEC3').setArray(new Float32Array(P)).setBuffer(buf)).setAttribute('NORMAL', out.createAccessor().setType('VEC3').setArray(new Float32Array(N)).setBuffer(buf))
-      .setAttribute('COLOR_0', out.createAccessor().setType('VEC3').setArray(new Float32Array(C)).setBuffer(buf)).setIndices(out.createAccessor().setType('SCALAR').setArray(J).setBuffer(buf)).setMaterial(out.createMaterial(cls)));
+      .setAttribute('COLOR_0', out.createAccessor().setType('VEC3').setArray(new Float32Array(C)).setBuffer(buf)).setAttribute('_RODA', out.createAccessor().setType('VEC4').setArray(new Float32Array(RD)).setBuffer(buf)).setIndices(out.createAccessor().setType('SCALAR').setArray(J).setBuffer(buf)).setMaterial(out.createMaterial(cls)));
     outTris[lod] += I.length / 3;
   }
   node.addChild(out.createNode(lod).setMesh(mesh));
 }
 await new NodeIO().write(dst, out);
 const w = (alongX ? dz : dx) * s, h = (bb[4] - bb[1]) * s;
-console.log(JSON.stringify({ arquivo: dst.split('/').pop(), materiais: stats.mats.size, tris_antes: Math.round(stats.tris), tris_perto: Math.round(outTris.perto), tris_longe: Math.round(outTris.longe), grupos: Object.fromEntries(Object.entries(merged).map(([k, m]) => [k, Math.round(m.I.length / 3)])), largura: +w.toFixed(2), altura: +h.toFixed(2), emblemas_apagados: apag.n, removidos: removed.filter((x) => !x.startsWith('malha ')), fora: dropped.slice(0, 8), grosseiro: sloppy, kb: Math.round(fs.statSync(dst).size / 1024) }));
+console.log(JSON.stringify({ arquivo: dst.split('/').pop(), materiais: stats.mats.size, tris_antes: Math.round(stats.tris), tris_perto: Math.round(outTris.perto), tris_longe: Math.round(outTris.longe), grupos: Object.fromEntries(Object.entries(merged).map(([k, m]) => [k, Math.round(m.I.length / 3)])), largura: +w.toFixed(2), altura: +h.toFixed(2), emblemas_apagados: apag.n, rodas: rodas.map((r) => [+r.cx.toFixed(2), +r.cy.toFixed(2), +r.r.toFixed(3), +((r.z0 + r.z1) / 2).toFixed(2)]), removidos: removed.filter((x) => !x.startsWith('malha ')), fora: dropped.slice(0, 8), grosseiro: sloppy, kb: Math.round(fs.statSync(dst).size / 1024) }));

@@ -303,7 +303,7 @@ function update(dt, t){
   if (!fly && entered){ const v = Math.hypot(vel.x, vel.z); camera.position.y += Math.sin(t * (v > 5 ? 12 : 8.5)) * Math.min(v, 5) * .007; }
   U.cam.value.copy(camera.position);
   // cor média do painel da FIESP, para tingir o entorno
-  ledC.setRGB(.25 + .2 * Math.sin(t * .5), .22 + .12 * Math.sin(t * .37 + 2), .5 + .25 * Math.sin(t * .29 + 4)); U.led.value.copy(ledC).multiplyScalar(.55);
+  ledC.setRGB(.25 + .2 * Math.sin(t * .5), .22 + .12 * Math.sin(t * .37 + 2), .5 + .25 * Math.sin(t * .29 + 4)); U.led.value.copy(ledC).multiplyScalar(.55 * U.lampOn.value);   // o telão da FIESP só acende quando os postes acendem
   GU.uTime.value = t; GU.uCam.value.copy(camera.position); GU.uFlash.value = U.flash.value;
   fx.uniforms.uTime.value = t;
   const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);

@@ -99,6 +99,9 @@ seção 8.
 | 75 | BM: marcas e nomes fictícios de paródia para fabricantes e modelos, com emblema original em SVG; `data/marcas_carros.json`; o Victor aprova a lista antes | fase futura, depois do resto; nome só entra depois de conferir que não é marca ou modelo que já existe |
 | 76 | BN e BO: nomes fictícios aprovados (Myownnight 420, Kaassouffle, Doppelgänger Tor e Fuchs, Vau Balada, Fiasco Um, Kazan Cidadão, Bússola, Spektra, Origami Coroa, Altaluz e Coroa Cruz) | guardados em `data/marcas_carros.json`, com três nomes a conferir (Fuchs, 420, Coroa); fase futura |
 | 77 | BP: escolha de vozes do Victor (9 das dez, 4 idosos, 19 das 20 novas, 36 reservas); gravar tudo em `vozes.json` sem repetição, com sexo, idade, sotaque e timbre; dizer se sobra voz masculina; custo das falas restantes | `vozes.json` refeito: 65 vozes distintas (64 em uso, a Scheila pendente), 45 mulheres e 19 homens; faltam umas 10 a 15 vozes masculinas; custo estimado do que falta escrever e gravar: cerca de 22.700 caracteres, com 84.787 de crédito |
+| 78 | BQ: teste da v17 (285 draw calls, 2,77 mi de triângulos, CPU 15,4 ms); defeitos novos: moto sem piloto, roda do ônibus colorida, roda do micro torta, ônibus sem vidro, motorista, letreiro e linha, FIESP em caixa com telão aceso de dia, `yaw` em graus | medição é anterior à v18; telão e roda do ônibus corrigidos na v19; o resto na lista de defeitos |
+| 79 | BR e BT: levantamento da avenida real, quadra por quadra; `data/quadras.json` com um registro por lote; cinco tipos de placa (faixa, telão, letreiro no topo, andar inteiro, painel liso com marca no canto); loja de departamento em dois andares; arcada; casarão do Burgão 1891 | próximo item da fila (prioridade 1 do recado BS) |
+| 80 | BS: interação conversar ou insultar (30 respostas cada), esbarrão e colisão exata; ordem de prioridade: térreos reais, piloto e motorista, rodas, orçamento, interação | rodas na v19; orçamento na v18; térreos em seguida |
 
 ---
 
@@ -351,6 +354,7 @@ só o benchmark no computador do Victor decide.
 | 27/12/2026 | **v16**: número da versão na tela e aviso de página antiga; `NOVIDADES.md` | canto da tela inicial e rodapé |
 | 27/12/2026 | **v17**: ônibus urbano, micro-ônibus e moto reais (Sketchfab, CC BY) | os três de perto, de dia e de noite; cor por área; contagem de triângulos |
 | 27/12/2026 | **v18**: LOD das pessoas (figura plana além de 34 m), 79 avatares convertidos com 16 por visita, `pessoas.html`, correção do rótulo da versão sobre o botão Entrar | contagem de triângulos e draw calls em x -20, z 7; `pessoas.html`; entrar com a janela pequena |
+| 27/12/2026 | **v19**: rodas girando (carros, ônibus, moto), mergulho na freada, telão da FIESP apagado de dia, roda do ônibus cinza, três texturas de pessoa que faltavam | seguir um carro de lado; `?carro=uno&parte=roda`; FIESP ao meio-dia |
 
 As versões anteriores, na ordem: v3 primeira publicação; v4 marcas e Ao vivo; v5 fase 1; v6 etapa 2.1; v7 etapa 2.0.
 
@@ -413,7 +417,7 @@ Cada defeito com onde aparece, como reproduzir, gravidade e estado. Os que o tes
 
 | # | Defeito | Como reproduzir | Gravidade | Estado |
 |---|---|---|---|---|
-| 1 | Rodas não giram nem esterçam | seguir qualquer carro | média | aberto (fila, item 3) |
+| 1 | Rodas não giram nem esterçam | seguir qualquer carro | média | giram desde a v19; o esterço existe no desenho mas o trânsito só anda em linha reta, então nunca aparece |
 | 2 | Veículos sem motorista; moto sem piloto | `?carro=hb20&parte=interior`; qualquer moto | alta | aberto (fila, item 6) |
 | 3 | Duas pessoas iguais lado a lado | nº 1499, esperar | média | reduzido na v18: vizinhos de calçada recebem avatares diferentes e são 16 por visita; quem anda em sentidos opostos ainda pode se cruzar igual |
 | 4 | Voyage com janela sem vidro; Uno sem interior | `?carro=voyage`, `?carro=uno&parte=interior` | média | aberto |
@@ -425,7 +429,12 @@ Cada defeito com onde aparece, como reproduzir, gravidade e estado. Os que o tes
 | 10 | Lataria ondulada de perto (HB20, Logan) | `?carro=hb20&parte=pintura` | média | aberto; depende dos originais do Sketchfab |
 | 11 | Calota do Uno com buraco no miolo | `?carro=uno&parte=roda` | baixa | aberto |
 | 12 | Folhas não projetam sombra recortada; pessoas e carros não fazem sombra em parede | `?modo=sol` | baixa | aberto |
-| 13 | Ônibus com cubo de roda verde ou azul (vem do modelo) | qualquer ônibus de perto | baixa | aberto |
+| 13 | Ônibus com cubo de roda verde ou azul (vem do modelo) | qualquer ônibus de perto | baixa | rodas cinza na v19; a grade azul da frente continua |
 | 14 | Em janela baixa ou estreita o número da versão ficava por cima do botão Entrar (v16 e v17) | janela de 640×360 | alta | resolvido na v18 (achado pelo teste automático local) |
 | 15 | Pessoa longe é figura plana parada na mesma pose; a troca para o avatar com esqueleto acontece a 34 m | olhar ao longo da calçada | baixa | aberto |
 | 16 | Rosto e roupa em 1024 px (era 2048 no rosto) para caber 16 avatares na memória | pessoa a 0,5 m | média | aberto; volta com texturas comprimidas (KTX2) |
+| 17 | Três avatares (Chef_Female_01, Medical_Female_03, Medical_Male_02) apareciam sem a textura do rosto ou da roupa quando sorteados (v18) | recarregar até um deles entrar | média | resolvido na v19 |
+| 18 | Micro-ônibus com a roda dianteira torta, entrando no asfalto (BQ 14) | qualquer micro de perto | média | aberto |
+| 19 | Ônibus e micro sem vidro que reflita, sem motorista, sem letreiro de destino e sem número de linha (BQ 15) | qualquer ônibus | média | aberto |
+| 20 | FIESP é uma caixa reta; de dia deveria ser pirâmide inclinada de metal escuro perfurado (BQ 16) | `?ir=fiesp&modo=sol` | alta | telão apagado de dia na v19; a forma entra com os térreos reais (BR) |
+| 21 | Todo térreo é uma fileira de lojinhas de 4 m com a mesma placa (BR) | qualquer trecho | alta | aberto (próximo item) |

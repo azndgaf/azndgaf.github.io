@@ -12,9 +12,11 @@ function junta(node, nomes, n){
   const gs = [];
   node.traverse((o) => { if (!o.isMesh || !nomes.includes(o.material.name)) return; const g = new THREE.BufferGeometry(); g.setIndex(new THREE.BufferAttribute(new Uint32Array(o.geometry.index.array), 1));
     for (const k of ['position', 'normal', 'color']){ const a = o.geometry.attributes[k], f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++){ f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); } g.setAttribute(k, new THREE.BufferAttribute(f, 3)); }   // o arquivo vem intercalado
-    g.setAttribute('aCls', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(CLS[o.material.name]), 1)); gs.push(g); });
+    g.setAttribute('aCls', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(CLS[o.material.name]), 1));
+    const rd = o.geometry.attributes._roda, fr = new Float32Array(g.attributes.position.count * 4); if (rd) for (let i = 0; i < rd.count; i++){ fr[i * 4] = rd.getX(i); fr[i * 4 + 1] = rd.getY(i); fr[i * 4 + 2] = rd.getZ(i); fr[i * 4 + 3] = rd.getW(i); }
+    g.setAttribute('aRoda', new THREE.BufferAttribute(fr, 4)); gs.push(g); });   // aRoda: centro x, centro y, raio e centro z da roda a que o vértice pertence (raio 0 = não é roda)
   if (!gs.length) return null;
-  const g = mergeGeometries(gs); g.setAttribute('aInst', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); return g;
+  const g = mergeGeometries(gs); g.setAttribute('aInst', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('aMov', new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3)); return g;   // aMov: metros rodados, ângulo do volante, mergulho da carroceria
 }
 
 // lataria, luzes e o resto num material só: a classe de cada vértice decide verniz, metal, brilho e emissão.
@@ -23,7 +25,17 @@ function matCarro(){
   const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: .55, roughness: .3, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.15 });
   return lit(m, (s) => {
     s.uniforms.uWetC = U.wet; s.uniforms.uTimeC = U.time;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCls; attribute vec4 aInst; varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl;')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCls; attribute vec4 aInst; attribute vec4 aRoda; attribute vec3 aMov; varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl;')
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+        float rodaA = aRoda.z > 0. ? aMov.x / aRoda.z : 0., rodaS = sin(rodaA), rodaC = cos(rodaA);
+        if (aRoda.z > 0.) objectNormal.xy = vec2(rodaC*objectNormal.x + rodaS*objectNormal.y, -rodaS*objectNormal.x + rodaC*objectNormal.y);`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        if (aRoda.z > 0.){                                                 // roda: gira no eixo com o que o carro andou; as dianteiras esterçam
+          vec2 rd = transformed.xy - aRoda.xy; transformed.xy = aRoda.xy + vec2(rodaC*rd.x + rodaS*rd.y, -rodaS*rd.x + rodaC*rd.y);
+          if (aRoda.x > 0. && abs(aMov.y) > .001){ float es = sin(aMov.y), ec = cos(aMov.y); vec2 re = transformed.xz - vec2(aRoda.x, aRoda.w); transformed.xz = vec2(aRoda.x, aRoda.w) + vec2(ec*re.x + es*re.y, -es*re.x + ec*re.y); }
+        } else {                                                           // carroceria: mergulha na freada e levanta na arrancada
+          float pa = aMov.z; vec2 pd = transformed.xy - vec2(0., .32); transformed.xy = vec2(0., .32) + vec2(cos(pa)*pd.x - sin(pa)*pd.y, sin(pa)*pd.x + cos(pa)*pd.y);
+        }`)
       .replace('#include <color_vertex>', `#include <color_vertex>
         vCls = aCls; vInst = aInst; vLP = position; vLNl = normal;
         if (aCls > .5) vColor = color.rgb; else vColor *= .66;   // só a lataria recebe a cor do carro
@@ -101,6 +113,8 @@ function matCarro(){
 function matVidro(){
   const m = new THREE.MeshPhysicalMaterial({ color: 0x0a1013, metalness: 0, roughness: .03, transparent: true, opacity: .5, depthWrite: false, envMapIntensity: 1.6 });
   return lit(m, (s) => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMov;').replace('#include <begin_vertex>', `#include <begin_vertex>
+      { float pa = aMov.z; vec2 pd = transformed.xy - vec2(0., .32); transformed.xy = vec2(0., .32) + vec2(cos(pa)*pd.x - sin(pa)*pd.y, sin(pa)*pd.x + cos(pa)*pd.y); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
       float frV = pow(1. - abs(dot(normalize(vViewPosition), normal)), 3.);
       gl_FragColor.a = mix(.42, .96, frV);                         // de frente deixa ver o interior; de lado vira espelho do céu`);
@@ -133,9 +147,9 @@ export async function makeCars(scene, veh){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dy = cam.position.y, perto = dx * dx + dz * dz + dy * dy < PERTO2;
         matriz(c, M); col.setHex(c.col);
         const alvo = perto ? [m.perto, m.vidro] : [m.longe], k = perto ? m.np++ : m.nl++;
-        for (const im of alvo){ if (!im) continue; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; }
+        for (const im of alvo){ if (!im) continue; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 3] = (c.rod || 0) % 2000; mv.array[k * 3 + 1] = c.steer || 0; mv.array[k * 3 + 2] = c.pitch || 0; }
       }
-      for (const m of modelos) for (const [im, n] of [[m.perto, m.np], [m.vidro, m.np], [m.longe, m.nl]]){ if (!im) continue; im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.geometry.attributes.aInst.needsUpdate = true; }
+      for (const m of modelos) for (const [im, n] of [[m.perto, m.np], [m.vidro, m.np], [m.longe, m.nl]]){ if (!im) continue; im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.geometry.attributes.aInst.needsUpdate = true; im.geometry.attributes.aMov.needsUpdate = true; }
     },
     stats(){ let p = 0, l = 0, t = 0; for (const m of modelos){ p += m.np; l += m.nl; t += m.np * (tris(m.perto) + tris(m.vidro)) + m.nl * tris(m.longe); } return { perto: p, longe: l, tris: Math.round(t) }; },
   };

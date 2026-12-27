@@ -17,7 +17,8 @@
    "hub": {
     "rx": "pneus",
     "r": 0.05
-   }
+   },
+   "pneu": "pneus"
   }
  },
  {
@@ -29,7 +30,9 @@
    "larg": 1.7,
    "alt": 1.35
   },
-  "regras": {}
+  "regras": {
+   "pneu": "Circle.*Material.005"
+  }
  },
  {
   "id": "hyundai-hb20",
@@ -65,48 +68,8 @@
      0.8,
      0.12
     ]
-   ]
-  }
- },
- {
-  "id": "toyota-corolla-cross",
-  "len": 4.46,
-  "flip": 0,
-  "tipo": 2,
-  "real": {
-   "larg": 1.83,
-   "alt": 1.62
-  },
-  "regras": {
-   "drop": "HybridBadge",
-   "dark": "Tires|UnderCarrier|WindowsTrims|BlackTrims",
-   "glass": "Windows$|HeadLightsGlass",
-   "emb": [
-    [
-     1.88,
-     2.33,
-     0.74,
-     0.98,
-     0.11,
-     -1
-    ],
-    [
-     -2.33,
-     -1.93,
-     1.0,
-     1.25,
-     0.11,
-     -1
-    ],
-    [
-     -2.33,
-     -2.03,
-     0.8,
-     1.25,
-     0.85,
-     0.12
-    ]
-   ]
+   ],
+   "pneu": "HB20_-_2015_-_Pneu"
   }
  },
  {
@@ -120,7 +83,8 @@
   },
   "regras": {
    "drop": "marca",
-   "glass": "acetato"
+   "glass": "acetato",
+   "pneu": " pneu$"
   }
  },
  {
@@ -152,7 +116,59 @@
      0.8,
      0.1
     ]
-   ]
+   ],
+   "pneu": "^wheel"
+  }
+ },
+ {
+  "id": "onibus-ecoss",
+  "src": "/home/claude/azndgaf.github.io/paulista/assets/veiculos/bruto/busscar-ecoss-mb-of-1721.glb",
+  "len": 11.47,
+  "flip": 1,
+  "tipo": 3,
+  "paint": [
+   "PinturaToco"
+  ],
+  "tris": 60000,
+  "regras": {
+   "glass": "vidro",
+   "light": "lampad|lantern|farol",
+   "dark": "pneu|borrach",
+   "metal": "AROS",
+   "pneu": "fkn-pneu"
+  }
+ },
+ {
+  "id": "micro-micruss",
+  "src": "/home/claude/azndgaf.github.io/paulista/assets/veiculos/bruto/busscar-micruss-micro.glb",
+  "len": 8.2,
+  "flip": 0,
+  "tipo": 3,
+  "paint": [
+   "Body"
+  ],
+  "tris": 40000,
+  "regras": {
+   "glass": "Windows|InteriorWindow",
+   "light": "Lights",
+   "dark": "TireFront|TireBack|BlackStuff",
+   "pneu": "TireFront|TireBack"
+  }
+ },
+ {
+  "id": "moto-bros",
+  "src": "/home/claude/azndgaf.github.io/paulista/assets/veiculos/bruto/honda-nxr-bros-2003.glb",
+  "len": 2.04,
+  "flip": 1,
+  "tipo": 4,
+  "paint": [
+   "FairingGasTank"
+  ],
+  "tris": 30000,
+  "regras": {
+   "light": "FrontLight|IndicatorRearLantern",
+   "dark": "TireMat|RubberLeatherBros",
+   "pneu": "TireMat"
   }
  }
 ]

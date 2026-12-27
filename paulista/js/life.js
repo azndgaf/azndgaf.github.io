@@ -131,6 +131,8 @@ export function makeLife(scene, GU, atmos){
     const cnt = [0, 0, 0]; let b = 0, m = 0, lb = 0;
     veh.forEach((c, i) => {
       c.x += c.dir * c.v * dt; if (c.x * c.dir > HALF) c.x -= c.dir * SPAN;
+      c.rod = (c.rod || 0) + c.v * dt;                                    // metros rodados: é o que gira as rodas
+      if (dt > 0){ const ac = (c.v - (c.vAnt ?? c.v)) / dt; c.vAnt = c.v; c.acS = (c.acS || 0) + (ac - (c.acS || 0)) * Math.min(1, dt * 5); c.pitch = Math.max(-.022, Math.min(.014, c.acS * .0035)) * (c.type === 3 ? .5 : 1); }
       const q = c.dir > 0 ? q0 : q1, fx = c.x + c.dir * (c.len / 2 + .05), rx = c.x - c.dir * (c.len / 2 + .05), tb = c.brake || c.v < .5 ? 2.1 : 1;
       M.compose(v3.set(c.x, 0, c.z), q, one);
       if (c.type === 3){ busBody.setMatrixAt(b, M); busTop.setMatrixAt(b, M); busDark.setMatrixAt(b, M); busWin.setMatrixAt(b, M); busSign.setMatrixAt(b, M); b++; }
