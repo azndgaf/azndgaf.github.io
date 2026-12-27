@@ -26,6 +26,7 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 | `dano-veiculos.md` | Carro em peças independentes, lataria que amassa por energia e rigidez, dano funcional, etapas e testes | o jogo |
 | `som.md` | Som de motor por modelo e por carro, buzinas únicas, pneu, batida, espaço e custo | o jogo |
 | `cabelo-e-roupa-ao-vento.md` | Física de cabelo e roupa: vento, chuva, molhado, custo e teste | o jogo |
+| `dano-pessoas.md` | Atropelamento, soco, chute, queda, lesão e objetos de rua físicos e destrutíveis | o jogo |
 | `LOTE-PENDENTE.md` | O que ainda não foi enviado ao Claude que programa (lote em formação) | |
 | `PENDENTE.md` | O que falta levantar, na ordem | |
 
