@@ -1,0 +1,613 @@
+{
+ "comentario": "Respostas das pessoas da rua no diálogo em até três etapas (recado CV 2). Cada conjunto é de um homem e uma mulher do elenco final de 21 vozes: quem conversa com o jogador usa sempre a mesma voz. Textos originais. Chaves: c* resposta a conversar (cq simpática, cn neutra, cf fria, ch chuva, ca calor, cg frio, cl lugar, cd o que fazer, cp ponto de ônibus, cv passeio, ct fim do dia, cb manhã, cm almoço, ck café, cr restaurante, cs segunda conversa); ia, ib, ic primeiro, segundo e terceiro insulto; ap e ar aceita ou recusa a calma; ss e sr aceita ou recusa a desculpa; dq e df despedida boa ou seca; v* vendedor ambulante. fem = texto na voz de mulher quando a concordância muda.",
+ "grupos": [
+  {
+   "id": "g01",
+   "vozes": [
+    {
+     "nome": "MarcusAlemao - Warm, Casual",
+     "id": "5IjRROLPhTcQfWNFH7GD",
+     "sexo": "m",
+     "idade": "adulto"
+    },
+    {
+     "nome": "Larissa Diniz",
+     "id": "4PNBmCCUBwRktp7B7R1y",
+     "sexo": "f",
+     "idade": "jovem"
+    }
+   ],
+   "falas": {
+    "cq1": "Opa, tudo certo. E com você?",
+    "cq2": "Tudo na paz, meu. Obrigado por perguntar.",
+    "cn": "Tudo indo. E aí?",
+    "cf": "Agora não dá, tô atrasando.",
+    "ch": "Pois é, saí de casa com sol. Vai entender.",
+    "ca": "Tá demais. Tô andando só pela sombra.",
+    "cg": "Esfriou mesmo. Ainda bem que eu trouxe blusa.",
+    "cl": "Segue a avenida que tem placa, não tem erro.",
+    "cd": "Vai no parque. É de graça e tem sombra.",
+    "cp": "Já faz uns vinte minutos. A gente acostuma.",
+    "cv": "Passo aqui quase todo dia, virou caminho.",
+    "ct": "Nem fala. Hoje o dia rendeu pouco e cansou muito.",
+    "cb": "Cedo demais pro meu gosto. Mas vamos lá.",
+    "cm": "Ainda não. Tô indo agora, aliás.",
+    "ck": "Café eu não recuso nunca.",
+    "cr": "Na travessa de baixo tem um quilo bem honesto.",
+    "cs1": "É isso aí. Deixa eu ir, tô em cima da hora.",
+    "cs2": "Pois é. Foi bom trocar uma ideia.",
+    "ia1": "Oi? Falou comigo?",
+    "ia2": "Que é isso, meu? Eu nem te conheço.",
+    "ia3": "Tá. Vou fingir que não ouvi.",
+    "ib1": "De novo? Procura outro pra descontar.",
+    "ib2": "Olha, já deu. Para com isso.",
+    "ic": "Chega. Tô indo embora.",
+    "ap": "Tá bom. Deixa pra lá.",
+    "ar": "Agora quer calma? Pensasse antes.",
+    "ss1": "Tranquilo. Acontece com todo mundo.",
+    "ss2": "Beleza, desculpa aceita. Dia ruim é fogo.",
+    "sr": "Desculpa não apaga o que cê falou.",
+    "dq1": "Valeu, bom dia pra você também.",
+    "dq2": "Falou. Se cuida por aí.",
+    "df": "Tá. Tchau.",
+    "va": "Fraco de manhã, melhora no fim da tarde.",
+    "vp": "Tá baratinho. Escolhe que a gente conversa.",
+    "vd": "Pra levar dois eu faço um preço bom.",
+    "vb": "Pode confiar. Quem compra volta.",
+    "vt": "Já vai pra oito anos nessa calçada."
+   },
+   "fem": {
+    "cq2": "Tudo na paz, meu. Obrigada por perguntar."
+   }
+  },
+  {
+   "id": "g02",
+   "vozes": [
+    {
+     "nome": "Fabio - Confident",
+     "id": "r8HSMCtN8enikEaw40jM",
+     "sexo": "m",
+     "idade": "adulto"
+    },
+    {
+     "nome": "Monica - Bright, Clear",
+     "id": "YLbVGkIB1qwI47brsSiF",
+     "sexo": "f",
+     "idade": "adulto"
+    }
+   ],
+   "falas": {
+    "cq1": "Tudo bom, graças a Deus. E contigo?",
+    "cq2": "Oxe, tudo ótimo. Que bom que perguntou.",
+    "cn": "Vou bem. Diga lá.",
+    "cf": "Agora eu não posso, viu? Com licença.",
+    "ch": "É bom que refresca. Ruim é o sapato molhado.",
+    "ca": "Calor desse e eu de calça comprida.",
+    "cg": "Esse frio não é pra mim, não.",
+    "cl": "É só seguir em frente e olhar as placas.",
+    "cd": "O museu é bonito. Só aquele vão já vale.",
+    "cp": "Tô esperando faz é tempo. Um dia ele chega.",
+    "cv": "Venho sempre. Aqui passa o mundo inteiro.",
+    "ct": "Hoje foi pesado, viu? Mas tá acabando.",
+    "cb": "Acordei antes do galo hoje.",
+    "cm": "Tô varado de fome. Vou agora mesmo.",
+    "ck": "Um cafezinho sempre ajeita as coisas.",
+    "cr": "Tem um lugar bom na rua de trás. Comida de casa.",
+    "cs1": "É desse jeito mesmo. Vou chegando, viu?",
+    "cs2": "Conversa boa, mas o relógio não espera.",
+    "ia1": "Oxente, que agonia é essa?",
+    "ia2": "Me respeite, que eu não lhe fiz nada.",
+    "ia3": "Tá falando isso por quê?",
+    "ib1": "Você tá procurando problema, e aqui não tem.",
+    "ib2": "Baixe esse tom comigo.",
+    "ic": "Pronto, acabou a conversa.",
+    "ap": "Tá certo. Vamos deixar por isso mesmo.",
+    "ar": "Calma tenho eu. Quem gritou foi você.",
+    "ss1": "Tá desculpado. Vamos em frente.",
+    "ss2": "Tudo bem. Reconhecer já é muita coisa.",
+    "sr": "Guarde sua desculpa. Hoje eu não quero.",
+    "dq1": "Vá com Deus. Bom dia pra você.",
+    "dq2": "Até mais. Foi um prazer.",
+    "df": "Vá, vá. Já foi tarde.",
+    "va": "Graças a Deus, hoje tá saindo bem.",
+    "vp": "É barato, viu? Pode olhar sem compromisso.",
+    "vd": "Já tá no osso, mas pra você eu ajeito.",
+    "vb": "É coisa boa. Eu mesmo uso.",
+    "vt": "Faz tempo. Cheguei aqui com uma sacola só."
+   },
+   "fem": {
+    "cm": "Tô varada de fome. Vou agora mesmo.",
+    "vb": "É coisa boa. Eu mesma uso."
+   }
+  },
+  {
+   "id": "g03",
+   "vozes": [
+    {
+     "nome": "Vilaca - Energetic",
+     "id": "VTOydm0boYf1E4rUz1Qx",
+     "sexo": "m",
+     "idade": "adulto"
+    },
+    {
+     "nome": "Lala B. - Upbeat",
+     "id": "Jcktwk9Pl4yzm5vqSdT1",
+     "sexo": "f",
+     "idade": "adulto"
+    }
+   ],
+   "falas": {
+    "cq1": "Tudo ótimo! E com você, tudo bem?",
+    "cq2": "Opa! Melhor agora. Tudo joia?",
+    "cn": "Tudo certinho. Pode falar.",
+    "cf": "Ai, agora eu tô correndo muito. Desculpa!",
+    "ch": "Eu nem trouxe guarda-chuva, acredita?",
+    "ca": "Quente demais! Tô sonhando com uma piscina.",
+    "cg": "Tá frio e eu nem sinto mais a mão!",
+    "cl": "É pertinho! Segue reto e vai olhando as placas.",
+    "cd": "Sobe num mirante. A vista daqui é linda!",
+    "cp": "Nossa, já perdi a conta dos minutos!",
+    "cv": "Adoro vir aqui. Sempre tem coisa nova!",
+    "ct": "Correria total! Mas tô terminando, viu?",
+    "cb": "Já tô no segundo café, acredita?",
+    "cm": "Ainda não! E já passou da hora.",
+    "ck": "Nossa, bora! Um café agora salvava meu dia.",
+    "cr": "Tem um quilo ótimo ali na paralela. Vai cedo!",
+    "cs1": "Né? É o que eu sempre falo!",
+    "cs2": "Adorei a conversa. Tenho que correr!",
+    "ia1": "Nossa! De onde veio isso?",
+    "ia2": "Que grosseria! Eu tava aqui na minha.",
+    "ia3": "Ah, tá. Alguém acordou mal hoje.",
+    "ib1": "De novo? Você não cansa, não?",
+    "ib2": "Olha, mais uma e eu chamo alguém.",
+    "ic": "Quer saber? Tchau!",
+    "ap": "Tá, tudo bem. Já passou.",
+    "ar": "Paz? Depois de tudo isso? Sei.",
+    "ss1": "Imagina! Já esqueci.",
+    "ss2": "Ah, que bom. Fico até mais leve.",
+    "sr": "Não, não. Falou, agora aguenta.",
+    "dq1": "Tchau! Tudo de bom pra você!",
+    "dq2": "Valeu! Aproveita o dia!",
+    "df": "Tá, tchau. Nem precisava.",
+    "va": "Hoje tá uma beleza! Não parei ainda.",
+    "vp": "Pertinho de nada! Leva um.",
+    "vd": "Leva dois que eu capricho no preço!",
+    "vb": "É ótimo! Se não gostar, volta aqui.",
+    "vt": "Cinco anos! Conheço todo mundo."
+   },
+   "fem": {}
+  },
+  {
+   "id": "g04",
+   "vozes": [
+    {
+     "nome": "Rafael - Carioca Accent",
+     "id": "OnbWuebEBkyajRrZM9LQ",
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "nome": "Dani - Warm Brazilian Social Media Voice",
+     "id": "PznTnBc8X6pvixs9UkQm",
+     "sexo": "f",
+     "idade": "adulto"
+    }
+   ],
+   "falas": {
+    "cq1": "Fala! Tudo tranquilo. E você?",
+    "cq2": "Suave demais. E aí, como é que tá?",
+    "cn": "De boa. Qual foi?",
+    "cf": "Cara, agora não dá. Fica pra outra.",
+    "ch": "Chove assim e a cidade para, né?",
+    "ca": "Calor eu tiro de letra. Falta é praia.",
+    "cg": "Frio desse, só debaixo da coberta.",
+    "cl": "Vai direto nessa que cê acha fácil.",
+    "cd": "Passa ali no parque. É outra vibe.",
+    "cp": "Já era pra ter vindo uns três.",
+    "cv": "Vim conhecer e acabei ficando.",
+    "ct": "Cansei só de lembrar do dia.",
+    "cb": "Acordar cedo assim devia ser proibido.",
+    "cm": "Nada ainda. Tô só o buraco.",
+    "ck": "Café gelado, então, nem se fala.",
+    "cr": "Tem um lugar simples na esquina. Come bem e barato.",
+    "cs1": "É isso, cara. A gente vai levando.",
+    "cs2": "Papo bom. Mas tenho que meter o pé.",
+    "ia1": "Ih, qual foi? Tá maluco?",
+    "ia2": "Cara, eu nem te conheço.",
+    "ia3": "Relaxa aí, que eu tô quieto.",
+    "ib1": "Vai continuar mesmo? Sério?",
+    "ib2": "Tu tá passando do limite, hein?",
+    "ic": "Na moral, fui.",
+    "ap": "Já é. Morreu aqui.",
+    "ar": "Agora vem com calma? Ah, para.",
+    "ss1": "Tranquilo, cara. Sem problema.",
+    "ss2": "Já é. Todo mundo erra.",
+    "sr": "Desculpa nada. Segue teu caminho.",
+    "dq1": "Valeu, fica na paz!",
+    "dq2": "Falou! Até a próxima.",
+    "df": "Vai lá, vai."
+   },
+   "fem": {}
+  },
+  {
+   "id": "g05",
+   "vozes": [
+    {
+     "nome": "Francisco Goulart - Warm, Clear",
+     "id": "lsVACC2oLz8DkxKi13l5",
+     "sexo": "m",
+     "idade": "idoso"
+    },
+    {
+     "nome": "Edna - Warm, Motherly and Calm",
+     "id": "FrCDCQwye0euHmliGxP9",
+     "sexo": "f",
+     "idade": "idoso"
+    }
+   ],
+   "falas": {
+    "cq1": "Tudo bem, graças a Deus. E você, como vai?",
+    "cq2": "Vou bem. Que gentileza a sua perguntar.",
+    "cn": "Vou indo, devagar e sempre.",
+    "cf": "Agora não posso, meu bem. Tenho consulta.",
+    "ch": "Antigamente essa garoa durava a semana inteira.",
+    "ca": "Com esse calor, tem que beber bastante água.",
+    "cg": "No frio o joelho avisa antes do jornal.",
+    "cl": "É só seguir em frente. Vá com calma.",
+    "cd": "O parque é uma beleza. Vou lá toda semana.",
+    "cp": "Já esperei bonde que demorava menos.",
+    "cv": "Ando por aqui há mais de quarenta anos.",
+    "ct": "O dia cansa mais quando a gente é velho.",
+    "cb": "Acordo cedo desde menino. É costume.",
+    "cm": "Já almocei. Na minha idade, onze e meia.",
+    "ck": "Passado na hora, com pouco açúcar. Ah, que bom.",
+    "cr": "Tem um restaurante antigo na travessa. Continua bom.",
+    "cs1": "É assim mesmo. Fica com Deus.",
+    "cs2": "Gostei da conversa. Hoje ninguém para mais.",
+    "ia1": "Mas que modos são esses?",
+    "ia2": "Isso é jeito de falar com os outros?",
+    "ia3": "Eu não mereço ouvir isso.",
+    "ib1": "Você tem mãe? Ela ia gostar de ouvir?",
+    "ib2": "Tenha respeito pelos meus cabelos brancos.",
+    "ic": "Vou embora. Isso me faz mal.",
+    "ap": "Está bem. Todos temos dias ruins.",
+    "ar": "A calma vinha antes, não depois.",
+    "ss1": "Está perdoado. Vá em paz.",
+    "ss2": "Desculpa bonita é a que muda a gente.",
+    "sr": "Hoje não. Você me magoou.",
+    "dq1": "Vá com Deus. E leve um agasalho.",
+    "dq2": "Até logo. Bom passeio.",
+    "df": "Passe bem."
+   },
+   "fem": {
+    "ct": "O dia cansa mais quando a gente é velha.",
+    "cb": "Acordo cedo desde menina. É costume."
+   }
+  },
+  {
+   "id": "g06",
+   "vozes": [
+    {
+     "nome": "Betinho - Formal",
+     "id": "YTrpcDXt3fIRTDzyUzZM",
+     "sexo": "m",
+     "idade": "idoso"
+    },
+    {
+     "nome": "Lucinda - Earthy and Wise",
+     "id": "fs3nd19KF2GO2hLTzkBm",
+     "sexo": "f",
+     "idade": "idoso"
+    }
+   ],
+   "falas": {
+    "cq1": "Tudo em ordem, obrigado. E com você?",
+    "cq2": "Muito bem. Agradeço a pergunta.",
+    "cn": "Pois não?",
+    "cf": "Peço licença, tenho um compromisso agora.",
+    "ch": "A previsão avisou. Eu é que não acreditei.",
+    "ca": "Está realmente abafado hoje.",
+    "cg": "O tempo virou depressa. Convém se agasalhar.",
+    "cl": "Siga em frente. A sinalização é clara.",
+    "cd": "Recomendo o museu. Vale a visita com calma.",
+    "cp": "O horário na placa é só uma sugestão.",
+    "cv": "Venho com frequência. Resolvo tudo por aqui.",
+    "ct": "Foi um dia longo. Falta pouco.",
+    "cb": "Gosto da avenida cedo, antes do barulho.",
+    "cm": "Ainda não. Costumo almoçar mais tarde.",
+    "ck": "Aceito sempre. Sem açúcar, por favor.",
+    "cr": "Há um bom restaurante na rua de baixo.",
+    "cs1": "Exatamente. Bem, preciso seguir.",
+    "cs2": "Foi agradável conversar. Tenha um bom dia.",
+    "ia1": "Como disse?",
+    "ia2": "Não lhe dei essa liberdade.",
+    "ia3": "Dispenso o comentário.",
+    "ib1": "Insistir só piora a sua situação.",
+    "ib2": "Mantenha a compostura, por favor.",
+    "ic": "Esta conversa terminou.",
+    "ap": "Muito bem. Consideremos encerrado.",
+    "ar": "Pedir calma depois da ofensa é curioso.",
+    "ss1": "Desculpas aceitas.",
+    "ss2": "Reconhecer o erro é raro. Obrigado.",
+    "sr": "Não aceito. Pense antes de falar.",
+    "dq1": "Igualmente. Tenha um bom dia.",
+    "dq2": "Até logo. Passe bem.",
+    "df": "Certo. Adeus."
+   },
+   "fem": {
+    "cq1": "Tudo em ordem, obrigada. E com você?",
+    "ss2": "Reconhecer o erro é raro. Obrigada."
+   }
+  },
+  {
+   "id": "g07",
+   "vozes": [
+    {
+     "nome": "Davi - Deep timbre, Natural speech",
+     "id": "hlq7K86mwNAjLpvQ9uMz",
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "nome": "Tatiana - Velvet Deep & Long-Form",
+     "id": "l5wTjEH1vxiX3OmxRV3i",
+     "sexo": "f",
+     "idade": "jovem"
+    }
+   ],
+   "falas": {
+    "cq1": "Tudo certo. E você?",
+    "cq2": "Tudo tranquilo por aqui.",
+    "cn": "Opa. Fala.",
+    "cf": "Foi mal, tô sem tempo.",
+    "ch": "Gosto de chuva. Só não gosto de molhar o tênis.",
+    "ca": "Tá derretendo tudo hoje.",
+    "cg": "Eu até prefiro frio.",
+    "cl": "Vai reto. Tem placa ali na frente.",
+    "cd": "O vão do museu, no fim da tarde.",
+    "cp": "Um tempão. Já ouvi umas dez músicas.",
+    "cv": "Venho mais pra andar e pensar.",
+    "ct": "Tô só o pó. Mas acabou.",
+    "cb": "Funciono só depois das dez.",
+    "cm": "Ainda não. Nem percebi a hora.",
+    "ck": "Sempre. Café resolve quase tudo.",
+    "cr": "Tem um na paralela. Pequeno, mas bom.",
+    "cs1": "É por aí mesmo. Bom, vou nessa.",
+    "cs2": "Bom papo. Falou.",
+    "ia1": "Quê?",
+    "ia2": "Não entendi a graça.",
+    "ia3": "Tá falando com a pessoa errada.",
+    "ib1": "Melhor parar por aí.",
+    "ib2": "Eu ouvi da primeira vez.",
+    "ic": "Deu. Fui.",
+    "ap": "Tá. Esquece.",
+    "ar": "Não tô nervoso. Quem tá é você.",
+    "ss1": "De boa.",
+    "ss2": "Tá certo. Página virada.",
+    "sr": "Não cola, não.",
+    "dq1": "Falou. Boa sorte aí.",
+    "dq2": "Valeu. Até.",
+    "df": "Uhum."
+   },
+   "fem": {}
+  },
+  {
+   "id": "g08",
+   "vozes": [
+    {
+     "nome": "Eduardo - Streamer, Brazilian",
+     "id": "R2wd0DF39XU6eENe9jkF",
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "nome": "Roberta - Smooth and Confident",
+     "id": "RGymW84CSmfVugnA5tvA",
+     "sexo": "f",
+     "idade": "jovem"
+    }
+   ],
+   "falas": {
+    "cq1": "E aí! Tudo bem, e você?",
+    "cq2": "Tudo ótimo. Gostei do bom humor.",
+    "cn": "Tudo. Precisa de alguma coisa?",
+    "cf": "Poxa, agora não consigo parar. Desculpa.",
+    "ch": "Eu tava de roupa clara, olha que sorte.",
+    "ca": "Tô procurando ar-condicionado até em banco.",
+    "cg": "Tirei o casaco do armário depois de meses.",
+    "cl": "Só seguir reto. Se tiver dúvida, olha a placa.",
+    "cd": "Vai ver a avenida à noite. Fica linda.",
+    "cp": "O aplicativo jura que chega em dois minutos.",
+    "cv": "Venho pra encontrar os amigos, geralmente.",
+    "ct": "Hoje foi reunião atrás de reunião.",
+    "cb": "Tô no automático ainda. Acordei agora há pouco.",
+    "cm": "Tô esperando o pessoal pra ir junto.",
+    "ck": "Conheço três bons. Escolher é que é difícil.",
+    "cr": "Tem um de comida caseira ali na travessa.",
+    "cs1": "Total. Me identifiquei demais.",
+    "cs2": "Que conversa boa. Mas preciso ir.",
+    "ia1": "Oi? Que foi que eu fiz?",
+    "ia2": "Uau. Que jeito de falar com alguém.",
+    "ia3": "Não vou nem responder isso.",
+    "ib1": "Você tá bem? Porque isso não é normal.",
+    "ib2": "Continua que eu tô gravando.",
+    "ic": "Não preciso disso. Tchau.",
+    "ap": "Tudo bem. Vamos respirar e seguir.",
+    "ar": "Engraçado pedir calma agora.",
+    "ss1": "Tá tudo bem, sério.",
+    "ss2": "Obrigado por falar. Desculpa aceita.",
+    "sr": "Hum. Não senti firmeza nessa desculpa.",
+    "dq1": "Tchau, tchau! Bom resto de dia.",
+    "dq2": "A gente se cruza por aí!",
+    "df": "Tá bom. Tchau."
+   },
+   "fem": {
+    "ss2": "Obrigada por falar. Desculpa aceita."
+   }
+  },
+  {
+   "id": "g09",
+   "vozes": [
+    {
+     "nome": "Jonas - Dynamic, Lively, Friendly",
+     "id": "wTABSOIKENuRDeLiHYDF",
+     "sexo": "m",
+     "idade": "jovem"
+    }
+   ],
+   "falas": {
+    "cq1": "Opa! Tudo certo, e contigo?",
+    "cq2": "Tudo na boa! E aí, firme?",
+    "cn": "Beleza! Manda aí.",
+    "cf": "Tô voando aqui, foi mal!",
+    "ch": "Corri dois quarteirões e molhei tudo igual.",
+    "ca": "Calor bom é na praia. Aqui é castigo.",
+    "cg": "Frio desse pede um caldo, hein?",
+    "cl": "Vai embora reto! Não tem como errar.",
+    "cd": "Domingo, sem carro. É o melhor dia.",
+    "cp": "Se eu fosse a pé, já tinha chegado!",
+    "cv": "Tô sempre por aqui. É meu quintal!",
+    "ct": "Hoje eu mereço um sofá, viu?",
+    "cb": "Já corri cinco quilômetros. Mentira, foi um.",
+    "cm": "Tô indo e tô com pressa! Barriga roncando.",
+    "ck": "Café? Tô dentro sempre.",
+    "cr": "Tem um na esquina. Peça o feijão.",
+    "cs1": "Falou tudo! Deixa eu correr aqui.",
+    "cs2": "Boa! Gostei de você. Até mais!",
+    "ia1": "Ei, ei! Que isso?",
+    "ia2": "Ô, tá me estranhando?",
+    "ia3": "Rapaz, que mau humor!",
+    "ib1": "Vai pegar mal pra você, hein?",
+    "ib2": "Tá todo mundo olhando, sabia?",
+    "ic": "Ah, vou embora que eu ganho mais.",
+    "ap": "Fechou! Sem ressentimento.",
+    "ar": "Agora a voz baixou, né?",
+    "ss1": "Que nada! Tá tudo certo.",
+    "ss2": "Boa! Gente que assume, eu respeito.",
+    "sr": "Desculpa? Guarda pra próxima vítima.",
+    "dq1": "Valeu! Vai com tudo!",
+    "dq2": "Tamo junto! Falou!",
+    "df": "Tá, vai. Vai.",
+    "va": "Tá pegando fogo hoje!",
+    "vp": "Preço de amigo! Pode chegar.",
+    "vd": "Desconto? Só com sorriso. Fechou!",
+    "vb": "Bom é pouco! Leva que eu garanto.",
+    "vt": "Desde moleque! Aprendi com meu tio."
+   },
+   "fem": {
+    "vt": "Desde menina! Aprendi com meu tio."
+   }
+  },
+  {
+   "id": "g10",
+   "vozes": [
+    {
+     "nome": "Gabriel - Casual",
+     "id": "BECjFqjKpX1jVslC0trK",
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "nome": "Rafaella - Deep & Natural AI Assistant",
+     "id": "J7YJHN3HA03m6jg4lzBk",
+     "sexo": "f",
+     "idade": "adulto"
+    }
+   ],
+   "falas": {
+    "cq1": "Tudo bem, e você?",
+    "cq2": "Tudo certo. Dia bonito, né?",
+    "cn": "Oi. Tudo.",
+    "cf": "Desculpa, tô no meio de uma coisa.",
+    "ch": "Já tô olhando onde tem marquise.",
+    "ca": "Nem de noite refresca mais.",
+    "cg": "Eu tremi só de sair do metrô.",
+    "cl": "Vai em frente. Uns cinco minutos a pé.",
+    "cd": "Tem centro cultural de graça aqui perto.",
+    "cp": "Uns quinze minutos. Hoje até tá rápido.",
+    "cv": "Trabalho aqui perto. Desço pra respirar.",
+    "ct": "Tô saindo agora. Só quero minha cama.",
+    "cb": "Segunda ou não, a cara é a mesma.",
+    "cm": "Esqueci de almoçar. Acredita?",
+    "ck": "Eu ia buscar um agora mesmo.",
+    "cr": "Na rua de trás tem marmita boa.",
+    "cs1": "É, a vida tem dessas. Vou lá, tá?",
+    "cs2": "Legal falar com alguém diferente. Até.",
+    "ia1": "Desculpa, isso foi comigo?",
+    "ia2": "Tá. E por que você tá falando isso?",
+    "ia3": "Não vou discutir na rua.",
+    "ib1": "Você não me conhece pra falar assim.",
+    "ib2": "Isso já virou perseguição.",
+    "ic": "Vou chamar alguém se você continuar.",
+    "ap": "Certo. Cada um no seu canto.",
+    "ar": "Você começou. Lembra?",
+    "ss1": "Sem problema. Obrigado por dizer.",
+    "ss2": "Aceito. Só não faz com outra pessoa.",
+    "sr": "Hoje eu não tô a fim de desculpa.",
+    "dq1": "Tchau. Bom trabalho aí.",
+    "dq2": "Até mais. Cuidado na rua.",
+    "df": "Ok."
+   },
+   "fem": {
+    "ss1": "Sem problema. Obrigada por dizer."
+   }
+  },
+  {
+   "id": "g11",
+   "vozes": [
+    {
+     "nome": "Will Brian - Conversational & Expressive",
+     "id": "6TTixGON25Rq6y6JrW7V",
+     "sexo": "m",
+     "idade": "adulto"
+    },
+    {
+     "nome": "Bianca - Raspy and Animated",
+     "id": "HReOQZPV9tH5iTEnSbGo",
+     "sexo": "f",
+     "idade": "idoso"
+    }
+   ],
+   "falas": {
+    "cq1": "Tudo indo bem. E contigo?",
+    "cq2": "Tudo firme! Um dia de cada vez.",
+    "cn": "Fala aí.",
+    "cf": "Agora não, que eu já perdi a hora.",
+    "ch": "Essa água lava até pensamento ruim.",
+    "ca": "Dá pra fritar ovo nesse asfalto.",
+    "cg": "Frio e vento encanado. Combinação boa pra gripe.",
+    "cl": "Toca reto. Na dúvida, pergunta na banca.",
+    "cd": "Senta num banco e olha o povo. Melhor programa.",
+    "cp": "Esse ônibus já devia pagar aluguel no ponto.",
+    "cv": "Conheço cada buraco dessa calçada.",
+    "ct": "Trabalhei por dois hoje. Recebi por um.",
+    "cb": "Madruguei. E o mundo não ajudou.",
+    "cm": "Só depois que resolver um problema aqui.",
+    "ck": "Forte, sem açúcar e sem conversa fiada.",
+    "cr": "Vai no que tem fila. Fila não mente.",
+    "cs1": "E não é? Bom, a vida chama.",
+    "cs2": "Gostei. Hoje em dia ninguém escuta ninguém.",
+    "ia1": "Epa. Repete, que eu não ouvi direito.",
+    "ia2": "Bom dia pra você também, viu?",
+    "ia3": "Quem te ensinou a falar assim?",
+    "ib1": "Já ouvi pior de gente melhor.",
+    "ib2": "Tá gastando saliva à toa.",
+    "ic": "Cansei. Conversa com o poste aí.",
+    "ap": "Tá. Eu também já tive dia assim.",
+    "ar": "Calma eu tenho. Paciência é que acabou.",
+    "ss1": "Passou. Nem vou contar em casa.",
+    "ss2": "Isso. Falar direito não custa nada.",
+    "sr": "Desculpa de rua dura um quarteirão.",
+    "dq1": "Vai lá. E olha antes de atravessar.",
+    "dq2": "Até! O mundo é pequeno.",
+    "df": "Já vai tarde.",
+    "va": "Movimento tem. Dinheiro é que anda sumido.",
+    "vp": "Menos que na loja. E sem fila.",
+    "vd": "Pechinchar pode. Milagre é mais caro.",
+    "vb": "Se fosse ruim, eu já tinha mudado de ponto.",
+    "vt": "Tempo demais. Essa calçada já me conhece."
+   },
+   "fem": {}
+  }
+ ]
+}

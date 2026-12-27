@@ -106,6 +106,50 @@ if os.environ.get('MODO') in ('jogador_falas', 'jogadora_falas'):
     print(f"Gravadas agora: {feitas}. Falharam: {len(erros)}. Creditos antes: {livres}; depois: {fim}; gasto: {livres - fim}. Letras: {total}.")
     sys.exit(0)
 
+# ---------- MODO=jogador_respostas: respostas das pessoas da rua no dialogo em ate tres etapas (data/respostas.json, recado CV 2), so nas 21 vozes do elenco
+if os.environ.get('MODO') == 'jogador_respostas':
+    from concurrent.futures import ThreadPoolExecutor
+    R = json.load(open(os.path.join(AQUI, '..', 'data', 'respostas.json'), encoding='utf-8')); pasta = os.path.join(SAIDA, 'respostas'); os.makedirs(pasta, exist_ok=True)
+    mp = os.path.join(pasta, 'manifesto.json'); man = json.load(open(mp, encoding='utf-8')) if os.path.exists(mp) else {'modelo': MODELO, 'falas': {}}
+    lista = []
+    for g in R['grupos']:
+        for v in g['vozes']:
+            for k, t in g['falas'].items():
+                t = g['fem'].get(k, t) if v['sexo'] == 'f' else t; lista.append((f"{g['id']}_{v['sexo']}_{k}", v, t))
+    falta = [x for x in lista if not (os.path.exists(os.path.join(pasta, x[0] + '.opus')) and man['falas'].get(x[0], {}).get('texto') == x[2] and man['falas'][x[0]].get('voz') == x[1]['id'])]
+    total = sum(len(x[2]) for x in falta)
+    print(f"Respostas da rua: {len(lista)} no arquivo, {len(falta)} por gravar, {total} letras. Creditos livres: {livres}. Estimativa: {int(total * .45)} creditos.")
+    if not CONFIRMAR:
+        print('NADA FOI GERADO (so conferencia).'); sys.exit(0)
+    if total * .6 > livres * .95:
+        print('NAO CABE no credito com a reserva de 5%. Parei sem gastar.'); sys.exit(1)
+
+    def grava(x):
+        ident, v, t = x
+        for tent in range(5):
+            try:
+                d = req(f"/v1/text-to-speech/{v['id']}?output_format=opus_48000_64", {'text': t, 'model_id': MODELO, 'language_code': 'pt'}, binario=True)
+                open(os.path.join(pasta, ident + '.opus'), 'wb').write(d); return ident, {'texto': t, 'voz': v['id'], 'bytes': len(d)}, None
+            except Exception as e:  # noqa: BLE001
+                erro = str(e)[:160]
+                if '429' not in erro:
+                    break
+                time.sleep(4 + tent * 6)
+        return ident, None, erro
+
+    feitas, erros = 0, []
+    with ThreadPoolExecutor(2) as ex:   # duas de cada vez, para nao estourar o limite de pedidos juntos do plano
+        for ident, ok, erro in ex.map(grava, falta):
+            if ok:
+                man['falas'][ident] = ok; feitas += 1
+            else:
+                erros.append(ident); print('   FALHOU', ident, erro, flush=True)
+            if feitas % 50 == 0:
+                print(f'   {feitas} gravadas', flush=True); json.dump(man, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    json.dump(man, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0); time.sleep(8); fim, _ = credito()
+    print(f"Gravadas agora: {feitas}. Falharam: {len(erros)}. Creditos antes: {livres}; depois: {fim}; gasto: {livres - fim}. Letras: {total}.")
+    sys.exit(0)
+
 br = lambda t: ('brazil' in t.lower() or 'brasil' in t.lower() or 'pt-br' in t.lower()) and 'portugal' not in t.lower() and 'european' not in t.lower()
 cfg = json.load(open(ESCOLHA, encoding='utf-8')) if os.path.exists(ESCOLHA) else {}
 FRASE = cfg.get('frase') or 'E aí, beleza? Esse ônibus demora sempre assim? Ô, olha por onde anda, meu! Calma, calma. Não foi por mal. Foi mal, me desculpa aí. Valeu, hein. Bom trabalho pra você.'
