@@ -17,6 +17,8 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 | `comercios-paulista.json` | 470 pontos do OpenStreetMap ao longo de toda a Avenida Paulista: tipo de comércio ou equipamento, posição em metros e coordenada | a avenida inteira, 85 m para cada lado |
 | `vestuario.json` | Guarda-roupa do pedestre: peças por temperatura, chuva, hora, dia e perfil de pessoa | a cidade toda |
 | `sinalizacao-e-pixo.md` | Placa de rua no padrão da CET, nome da rua na tela, minimapa giratório e regras da pixação com grupos inventados | a cidade toda |
+| `menu/` | Título, capa e menu do jogo: especificação (`LEIA.md`) e protótipo que roda (`index.html`) | o jogo |
+| `fisica-rodas-agua.md` | Rodas, capacete, pintura, asfalto com relevo e poças, física de pessoas e veículos | o jogo |
 | `PENDENTE.md` | O que falta levantar, na ordem | |
 
 ## Formato de um lote
