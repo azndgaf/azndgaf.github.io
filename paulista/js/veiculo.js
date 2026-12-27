@@ -1,0 +1,104 @@
+// Carro do jogador no motor Jolt (jolt-physics, MIT): motor, câmbio automático, diferencial, suspensão e pneu por roda.
+// Só física: roda no navegador e no Node (os testes de tools/testes/fisica usam este mesmo arquivo).
+// Eixos do modelo: +x para a frente, +y para cima, +z para a DIREITA do carro. A origem do corpo é o centro do carro, no chão.
+// FICHAS: números de partida por modelo. ESTIMADO, de memória, sem fonte conferida (massa em ordem de marcha + motorista, torque e giro do motor,
+// relações de marcha típicas de câmbio de 5 marchas). Entram na conferência do recado AG (massa real por modelo, com fonte).
+const CV = 735.5;
+const M5 = [3.55, 1.96, 1.31, .97, .78], RE = [3.4];
+export const FICHAS = {
+  'fiat-uno':             { massa: 930,  torque: 93,  rpmMax: 6200, final: 4.36, cv: 65,  tracao: 'd' },
+  'honda-civic':          { massa: 1230, torque: 155, rpmMax: 6600, final: 4.29, cv: 130, tracao: 'd' },
+  'hyundai-hb20':         { massa: 1070, torque: 100, rpmMax: 6400, final: 4.56, cv: 80,  tracao: 'd' },
+  'vw-voyage':            { massa: 1090, torque: 150, rpmMax: 6200, final: 4.19, cv: 104, tracao: 'd' },
+  'renault-logan':        { massa: 1160, torque: 148, rpmMax: 6200, final: 4.21, cv: 106, tracao: 'd' },
+  'toyota-corolla-cross': { massa: 1500, torque: 205, rpmMax: 6600, final: 4.2,  cv: 170, tracao: 'd' },
+  'hyundai-creta':        { massa: 1380, torque: 160, rpmMax: 6400, final: 4.4,  cv: 125, tracao: 'd' },
+  'onibus-ecoss':         { massa: 13500, torque: 1050, rpmMax: 2600, final: 5.6, cv: 280, tracao: 't', marchas: [6.6, 3.7, 2.2, 1.45, 1, .75], freio: 14000 },
+  'micro-micruss':        { massa: 7200, torque: 560, rpmMax: 2800, final: 4.9, cv: 160, tracao: 't', marchas: [5.6, 3.1, 1.9, 1.3, 1, .78], freio: 8000 },
+};
+export const AJUSTE = { hz: 1.45, amort: .55, susMin: .1, susMax: .33, esterco: .61, passos: 1 };
+const ASSENTO = 9.81 / Math.pow(2 * Math.PI * AJUSTE.hz, 2);        // quanto a mola cede só com o peso do carro (m)
+
+export class MundoV {
+  constructor(Jolt){
+    this.J = Jolt; const s = new Jolt.JoltSettings(), f = new Jolt.ObjectLayerPairFilterTable(2); f.EnableCollision(0, 1); f.EnableCollision(1, 1);
+    const bp = new Jolt.BroadPhaseLayerInterfaceTable(2, 2); bp.MapObjectToBroadPhaseLayer(0, new Jolt.BroadPhaseLayer(0)); bp.MapObjectToBroadPhaseLayer(1, new Jolt.BroadPhaseLayer(1));
+    s.mObjectLayerPairFilter = f; s.mBroadPhaseLayerInterface = bp; s.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(bp, 2, f, 2);
+    this.jolt = new Jolt.JoltInterface(s); Jolt.destroy(s); this.ps = this.jolt.GetPhysicsSystem(); this.bi = this.ps.GetBodyInterface(); this.nEst = 0;
+  }
+  corpo(shape, x, y, z, yaw, tipo, camada, atrito = .8){
+    const J = this.J, cs = new J.BodyCreationSettings(shape, new J.RVec3(x, y, z), new J.Quat(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)), tipo, camada); cs.mFriction = atrito; cs.mRestitution = .05;
+    const b = this.bi.CreateBody(cs); J.destroy(cs); this.bi.AddBody(b.GetID(), tipo === J.EMotionType_Static ? J.EActivation_DontActivate : J.EActivation_Activate); return b;
+  }
+  // caixa parada alinhada aos eixos: chão, calçada, canteiro, prédio, banca, poste
+  estatico(x0, x1, y0, y1, z0, z1, atrito = .8){ const J = this.J; this.nEst++; return this.corpo(new J.BoxShape(new J.Vec3((x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2), Math.min(.05, (y1 - y0) / 4, (x1 - x0) / 4, (z1 - z0) / 4)), (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, 0, J.EMotionType_Static, 0, atrito); }
+  cilindro(x, z, r, h){ const J = this.J; this.nEst++; return this.corpo(new J.CylinderShape(h / 2, r), x, h / 2, z, 0, J.EMotionType_Static, 0); }
+  // corpo levado pelo trânsito (não reage, mas empurra): os outros carros enquanto a colisão de verdade não entra
+  cinematico(hx, hy, hz){ const J = this.J; return this.corpo(new J.BoxShape(new J.Vec3(hx, hy, hz), .05), 0, -50, 0, 0, J.EMotionType_Kinematic, 1, .6); }
+  leva(b, x, y, z, yaw, dt){ const J = this.J, p = new J.RVec3(x, y, z), q = new J.Quat(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)); this.bi.MoveKinematic(b.GetID(), p, q, Math.max(dt, 1e-3)); J.destroy(p); J.destroy(q); }
+  poe(b, x, y, z, yaw){ const J = this.J, p = new J.RVec3(x, y, z), q = new J.Quat(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)); this.bi.SetPositionAndRotation(b.GetID(), p, q, J.EActivation_DontActivate); J.destroy(p); J.destroy(q); }
+  passo(dt = 1 / 120){ this.jolt.Step(dt, AJUSTE.passos); }
+  destroi(){ this.J.destroy(this.jolt); }
+}
+
+// rodas: [[x, y, z, raio], ...] no eixo do modelo (as mesmas que o desenho usa); info: { id, len, larg, alt }
+export class Carro {
+  constructor(mundo, info, rodas, x, y, z, yaw){
+    const J = mundo.J, F = FICHAS[info.id] || FICHAS['hyundai-hb20']; this.m = mundo; this.info = info; this.F = F; this.J = J;
+    const ord = [...rodas].sort((a, b) => b[0] - a[0] || a[2] - b[2]);                     // frente esquerda, frente direita, trás esquerda, trás direita
+    this.rodas = ord; const raio = ord.reduce((s, r) => s + r[3], 0) / ord.length; this.raio = raio;
+    // carroceria: caixa do assoalho (a 20 cm do chão) até 78% da altura, com o centro de massa baixo (perto de 0,55 m num carro de passeio)
+    const y0 = Math.max(.2, raio * .62), y1 = info.alt * .78, hx = info.len / 2 - .06, hz = info.larg / 2 - .12, cm = F.massa > 5000 ? 1.05 : Math.min(.58, y0 + (y1 - y0) * .3);
+    const caixa = new J.BoxShapeSettings(new J.Vec3(hx, (y1 - y0) / 2, hz), .05), pos = new J.Vec3(0, (y0 + y1) / 2, 0), q0 = new J.Quat(0, 0, 0, 1);
+    const rt = new J.RotatedTranslatedShapeSettings(pos, q0, caixa), off = new J.Vec3(0, cm - (y0 + y1) / 2, 0), oc = new J.OffsetCenterOfMassShapeSettings(off, rt), forma = oc.Create().Get();
+    const cs = new J.BodyCreationSettings(forma, new J.RVec3(x, y, z), new J.Quat(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)), J.EMotionType_Dynamic, 1);
+    cs.mOverrideMassProperties = J.EOverrideMassProperties_CalculateInertia; cs.mMassPropertiesOverride.mMass = F.massa; cs.mFriction = .45; cs.mRestitution = .1; cs.mLinearDamping = 0; cs.mAngularDamping = .05; cs.mAllowSleeping = false;
+    this.corpo = mundo.bi.CreateBody(cs); J.destroy(cs); mundo.bi.AddBody(this.corpo.GetID(), J.EActivation_Activate);
+    const vs = new J.VehicleConstraintSettings(); vs.mUp = new J.Vec3(0, 1, 0); vs.mForward = new J.Vec3(1, 0, 0); vs.mMaxPitchRollAngle = 1.2; vs.mWheels.clear();
+    const pesado = F.massa > 5000, freio = F.freio || 1700;
+    ord.forEach((r, i) => { const w = new J.WheelSettingsWV(), frente = i < 2;
+      w.mPosition = new J.Vec3(r[0], r[3] + AJUSTE.susMax - ASSENTO, r[2]); w.mSuspensionDirection = new J.Vec3(0, -1, 0); w.mSteeringAxis = new J.Vec3(0, 1, 0); w.mWheelUp = new J.Vec3(0, 1, 0); w.mWheelForward = new J.Vec3(1, 0, 0);
+      w.mRadius = r[3]; w.mWidth = pesado ? .28 : .185; w.mSuspensionMinLength = AJUSTE.susMin; w.mSuspensionMaxLength = AJUSTE.susMax; w.mSuspensionSpring.mFrequency = AJUSTE.hz; w.mSuspensionSpring.mDamping = AJUSTE.amort;
+      w.mMaxSteerAngle = frente ? AJUSTE.esterco : 0; w.mMaxBrakeTorque = freio * (frente ? 1 : .55); w.mMaxHandBrakeTorque = frente ? 0 : freio * 1.6; w.mInertia = pesado ? 9 : .9;
+      vs.mWheels.push_back(w); });
+    const c = new J.WheeledVehicleControllerSettings(); c.mEngine.mMaxTorque = F.torque; c.mEngine.mMinRPM = pesado ? 600 : 850; c.mEngine.mMaxRPM = F.rpmMax; c.mEngine.mInertia = pesado ? 2.5 : .18;
+    // curva de torque pelo giro (fração do torque máximo): fraca em baixa, cheia no meio, caindo no corte
+    const cur = c.mEngine.mNormalizedTorque; cur.Clear(); for (const [gx, gy] of [[0, .6], [.15, .75], [.35, .92], [.7, 1], [.92, .94], [1, .85]]) cur.AddPoint(gx, gy);
+    const tr = c.mTransmission; tr.mMode = J.ETransmissionMode_Auto; tr.mGearRatios.clear(); for (const g of (F.marchas || M5)) tr.mGearRatios.push_back(g); tr.mReverseGearRatios.clear(); tr.mReverseGearRatios.push_back(-(F.marchas ? F.marchas[0] : RE[0]));
+    tr.mShiftUpRPM = F.rpmMax * .93; tr.mShiftDownRPM = F.rpmMax * .36; tr.mSwitchTime = .22; tr.mClutchReleaseTime = .18; tr.mSwitchLatency = .3; tr.mClutchStrength = pesado ? 60 : 12;
+    c.mDifferentials.clear(); const d = new J.VehicleDifferentialSettings(); if (F.tracao === 'd'){ d.mLeftWheel = 0; d.mRightWheel = 1; } else { d.mLeftWheel = 2; d.mRightWheel = 3; } d.mDifferentialRatio = F.final; c.mDifferentials.push_back(d);
+    vs.mAntiRollBars.clear(); for (const [a, b] of [[0, 1], [2, 3]]){ const ar = new J.VehicleAntiRollBar(); ar.mLeftWheel = a; ar.mRightWheel = b; ar.mStiffness = F.massa * 14; vs.mAntiRollBars.push_back(ar); }
+    vs.mController = c;
+    this.vc = new J.VehicleConstraint(this.corpo, vs); this.testador = new J.VehicleCollisionTesterCastCylinder(1, .05); this.vc.SetVehicleCollisionTester(this.testador);
+    mundo.ps.AddConstraint(this.vc); this.ouvinte = new J.VehicleConstraintStepListener(this.vc); mundo.ps.AddStepListener(this.ouvinte);
+    this.ctl = J.castObject(this.vc.GetController(), J.WheeledVehicleController); this.dir = 0; this.sentido = 1; this.tmp = new J.Vec3(0, 0, 0);
+    // arrasto do ar (0,5 x densidade x área de arrasto x v²) e resistência de rolagem (1,3% do peso): ESTIMADO por tipo de carroceria
+    this.cda = pesado ? (F.massa > 10000 ? 5.2 : 3.8) : (info.alt > 1.55 ? .85 : .7); this.wR = new J.Vec3(0, 0, 1); this.wU = new J.Vec3(0, 1, 0);
+  }
+  // velocidade para a frente do carro (m/s; negativa em ré)
+  get v(){ const J = this.J, q = this.corpo.GetRotation(), l = this.corpo.GetLinearVelocity(), f = q.RotateAxisX(); return f.GetX() * l.GetX() + f.GetY() * l.GetY() + f.GetZ() * l.GetZ(); }
+  // acel e freio de 0 a 1 (o pedal), lado de -1 (esquerda) a +1 (direita), mao = freio de mão. Quem chama decide a ré (ver comando()).
+  entrada(frente, lado, freio, mao, dt = 1 / 120){
+    const vel = Math.abs(this.v), lim = 1 / (1 + Math.pow(vel / 16, 2) * 1.6);       // em velocidade o volante vira menos (a 100 km/h, cerca de 1/6 do batente)
+    const alvo = lado * lim, taxa = (Math.abs(alvo) < Math.abs(this.dir) ? 3.2 : 1.9) * dt; this.dir += Math.max(-taxa, Math.min(taxa, alvo - this.dir));
+    this.ctl.SetDriverInput(frente, this.dir, freio, mao ? 1 : 0); this.m.bi.ActivateBody(this.corpo.GetID());
+    const lv = this.corpo.GetLinearVelocity(), vx = lv.GetX(), vz = lv.GetZ(), sp = Math.hypot(vx, vz);
+    if (sp > .05){ const f = .6 * this.cda * sp * sp + this.F.massa * 9.81 * .013 * Math.min(1, sp / .5); this.tmp.Set(-vx / sp * f, 0, -vz / sp * f); this.corpo.AddForce(this.tmp); }
+  }
+  // teclas W e S como num jogo: W acelera; S freia e, parado, engata a ré; W com o carro indo de ré freia
+  comando(w, s, lado, mao, dt){
+    const v = this.v; let frente = 0, freio = 0;
+    if (w && !s){ if (v < -.6){ freio = 1; } else { frente = 1; this.sentido = 1; } }
+    else if (s && !w){ if (v > .6){ freio = 1; } else { frente = -1; this.sentido = -1; } }
+    else if (w && s){ freio = 1; }
+    this.entrada(frente, lado, freio, mao, dt);
+  }
+  estado(){
+    const J = this.J, p = this.corpo.GetPosition(), q = this.corpo.GetRotation(), rodas = [];
+    for (let i = 0; i < this.rodas.length; i++){ const w = this.vc.GetWheel(i); rodas.push({ giro: w.GetRotationAngle(), w: w.GetAngularVelocity(), esterco: w.GetSteerAngle(), sus: w.GetSuspensionLength(), chao: w.HasContact() }); }
+    const eng = this.ctl.GetEngine(), tr = this.ctl.GetTransmission();
+    return { x: p.GetX(), y: p.GetY(), z: p.GetZ(), q: [q.GetX(), q.GetY(), q.GetZ(), q.GetW()], v: this.v, rpm: eng.GetCurrentRPM(), marcha: tr.GetCurrentGear(), rodas, repouso: AJUSTE.susMax - ASSENTO };
+  }
+  poe(x, y, z, yaw){ const J = this.J, p = new J.RVec3(x, y, z), q = new J.Quat(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)), z0 = new J.Vec3(0, 0, 0); this.m.bi.SetPositionAndRotation(this.corpo.GetID(), p, q, J.EActivation_Activate); this.m.bi.SetLinearAndAngularVelocity(this.corpo.GetID(), z0, z0); J.destroy(p); J.destroy(q); J.destroy(z0); }
+  tira(){ const m = this.m; m.ps.RemoveStepListener(this.ouvinte); m.ps.RemoveConstraint(this.vc); m.bi.RemoveBody(this.corpo.GetID()); m.bi.DestroyBody(this.corpo.GetID()); }
+}

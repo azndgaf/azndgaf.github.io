@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=39';
-import { makePeople } from './people.js?v=39';
-import { QUADRAS } from './quadras.js?v=39';
-import { makeCars } from './cars.js?v=39';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=40';
+import { makePeople } from './people.js?v=40';
+import { QUADRAS } from './quadras.js?v=40';
+import { makeCars } from './cars.js?v=40';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -111,9 +111,9 @@ export function makeLife(scene, GU, atmos){
     if (c.tem(3)) for (const im of [busBody, busTop, busDark, busWin, busSign]) im.visible = false; if (c.tem(4)) for (const im of [motoBody, motoL]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
   const qRumo = new THREE.Quaternion(), eixoY = new THREE.Vector3(0, 1, 0); let tMuda = 0;
   // durante a mudança de faixa o carro aponta para onde vai (c.rumo); fora dela, reto
-  const matCar = (c, m) => m.compose(v3.set(c.x, 0, c.z), c.rumo ? qRumo.setFromAxisAngle(eixoY, (c.dir > 0 ? 0 : Math.PI) + c.rumo) : (c.dir > 0 ? q0 : q1), one);
+  const matCar = (c, m) => c.fis ? m.copy(c.fis) : m.compose(v3.set(c.x, 0, c.z), c.rumo ? qRumo.setFromAxisAngle(eixoY, (c.dir > 0 ? 0 : Math.PI) + c.rumo) : (c.dir > 0 ? q0 : q1), one);
   function updateVehicles(dt, ph, cam){
-    const saindo = veh.filter((v) => v.antiga);
+    const saindo = veh.filter((v) => v.antiga), foras = veh.filter((v) => v.fora);
     for (const lane of lanes){
       lane.sort((a, b) => (a.x - b.x) * a.dir);
       const n = lane.length;
@@ -123,6 +123,8 @@ export function makeLife(scene, GU, atmos){
         // quem está saindo desta faixa ainda ocupa espaço nela até cruzar a linha
         if (c.antiga) for (const o of c.antiga){ const d = ((o.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2) gap = Math.min(gap, d - (o.len + c.len) / 2 - .6); }      // e quem sai ainda respeita o carro que estava à sua frente
         for (const g of saindo) if (g.antiga === lane && g !== c){ const d = ((g.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2) gap = Math.min(gap, d - (g.len + c.len) / 2 - 1.6); }
+        // carro que o jogador dirige ou largou: quem vem atrás, na mesma faixa, freia e espera
+        for (const o of foras){ if (Math.abs(o.z - c.z) > 1.9 + (o.meiaL || 0)) continue; const d = ((o.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2) gap = Math.min(gap, d - (o.len + c.len) / 2 - 1.6); }
         if (ph !== 0){
           const front = c.x + c.dir * c.len / 2;
           for (const line of (c.dir > 0 ? stopsP : stopsN)){
@@ -147,8 +149,8 @@ export function makeLife(scene, GU, atmos){
         const atual = lanesMap.get(c.lane); atual.splice(atual.indexOf(c), 1); alvo.push(c); c.antiga = atual; c.espera = 18 + Math.random() * 22; c.lane = c.dir * novo; c.zAlvo = c.dir * L.LANES[novo - 1]; } }
     const cnt = [0, 0, 0]; let b = 0, m = 0, lb = 0;
     veh.forEach((c, i) => {
-      c.x += c.dir * c.v * dt; if (c.x * c.dir > HALF) c.x -= c.dir * SPAN;
-      if (c.zAlvo !== undefined && dt > 0){
+      if (!c.fora) c.x += c.dir * c.v * dt; if (!c.fora && c.x * c.dir > HALF) c.x -= c.dir * SPAN;
+      if (!c.fora && c.zAlvo !== undefined && dt > 0){
         // desliza para a faixa nova em cerca de 3 s; o rumo da carroceria e o esterço das rodas da frente saem da velocidade lateral
         const dz = c.zAlvo - c.z, vmax = Math.max(.22, Math.min(1.15, c.v * .11)), vl = Math.abs(dz) < .03 ? 0 : THREE.MathUtils.clamp(dz * 1.1, -vmax, vmax); if (c.antiga && Math.abs(dz) < 1.3) c.antiga = null; c.vlat = (c.vlat || 0) + (vl - (c.vlat || 0)) * Math.min(1, dt * 2.2); c.z += c.vlat * dt;
         const rumoM = THREE.MathUtils.clamp(Math.atan2(c.vlat * c.dir, Math.max(c.v, 2)), -.14, .14), taxa = (rumoM - (c.rumoM || 0)) / dt; c.rumoM = rumoM; c.rumo = -rumoM;
@@ -156,9 +158,9 @@ export function makeLife(scene, GU, atmos){
         c.steer = (c.steer || 0) + (-THREE.MathUtils.clamp(2 * Math.atan(2.5 * taxa / Math.max(c.v, 2)) + rumoM * .6, -.32, .32) - (c.steer || 0)) * Math.min(1, dt * 6);
         if (vl === 0 && Math.abs(c.vlat) < .03){ c.antiga = null; c.z = c.zAlvo; c.zAlvo = undefined; c.vlat = 0; c.rumo = 0; c.rumoM = 0; c.steer = 0; }
       }
-      c.rod = (c.rod || 0) + c.v * dt;                                    // metros rodados: é o que gira as rodas
-      if (dt > 0){ const ac = (c.v - (c.vAnt ?? c.v)) / dt; c.vAnt = c.v; c.acS = (c.acS || 0) + (ac - (c.acS || 0)) * Math.min(1, dt * 5); c.pitch = Math.max(-.022, Math.min(.014, c.acS * .0035)) * (c.type === 3 ? .5 : 1); }
-      const q = c.dir > 0 ? q0 : q1, fx = c.x + c.dir * (c.len / 2 + .05), rx = c.x - c.dir * (c.len / 2 + .05), tb = c.brake || c.v < .5 ? 2.1 : 1;
+      if (!c.fora) c.rod = (c.rod || 0) + c.v * dt;                       // metros rodados: é o que gira as rodas (no carro do jogador, a posição, o giro e o mergulho vêm da física, js/dirigir.js)
+      if (dt > 0 && !c.fora){ const ac = (c.v - (c.vAnt ?? c.v)) / dt; c.vAnt = c.v; c.acS = (c.acS || 0) + (ac - (c.acS || 0)) * Math.min(1, dt * 5); c.pitch = Math.max(-.022, Math.min(.014, c.acS * .0035)) * (c.type === 3 ? .5 : 1); }
+      const q = c.dir > 0 ? q0 : q1, ux = c.fora ? c.ux : c.dir, uz = c.fora ? c.uz : 0, fx = c.x + ux * (c.len / 2 + .05), rx = c.x - ux * (c.len / 2 + .05), fz = c.z + uz * (c.len / 2 + .05), rz = c.z - uz * (c.len / 2 + .05), tb = c.brake || c.v < .5 ? 2.1 : 1;
       M.compose(v3.set(c.x, 0, c.z), q, one);
       if (c.type === 3){ busBody.setMatrixAt(b, M); busTop.setMatrixAt(b, M); busDark.setMatrixAt(b, M); busWin.setMatrixAt(b, M); busSign.setMatrixAt(b, M); b++; }
       else if (c.type < 3){ const k = cnt[c.type]++, C = CAR[c.type]; C.body.setMatrixAt(k, M); C.dark.setMatrixAt(k, M); C.rim.setMatrixAt(k, M); }
@@ -168,9 +170,9 @@ export function makeLife(scene, GU, atmos){
         const sc = cars && cars.tem(c.type) ? zero : one;
         M.compose(v3.set(c.x + c.dir * off, ly, c.z), q, sc); headL.setMatrixAt(lb, M);
         M.compose(v3.set(c.x - c.dir * off, ly + (c.type === 3 ? .3 : 0), c.z), q, sc); tailL.setMatrixAt(lb, M); lb++;
-        H(fx, .66 + ly, c.z, .8, .78, .74, 3.4); H(rx, .76 + ly, c.z, 1 * tb, .05 * tb, .03 * tb, 1.6);
+        H(fx, .66 + ly, fz, .8, .78, .74, 3.4); H(rx, .76 + ly, rz, 1 * tb, .05 * tb, .03 * tb, 1.6);
       } else { H(fx, .95, c.z, .7, .62, .5, 2.6); H(rx, .85, c.z, .7 * tb, .04, .02, 1.1); }
-      if (c.v > 4) H(rx - c.dir * 1.2, .5, c.z, .016 * c.v, .018 * c.v, .022 * c.v, c.type === 3 ? 6 : 3.6);      // spray dos pneus
+      if (c.v > 4) H(rx - ux * 1.2, .5, rz - uz * 1.2, .016 * c.v, .018 * c.v, .022 * c.v, c.type === 3 ? 6 : 3.6);      // spray dos pneus
       if (i < GU.uCars.value.length) GU.uCars.value[i].set(c.x + c.dir * c.len / 2, c.z, c.dir, c.len);
     });
     if (cars && cam) cars.update(cam, matCar); else for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.instanceMatrix.needsUpdate = true;
@@ -356,7 +358,10 @@ export function makeLife(scene, GU, atmos){
     makePeople(scene, peds, () => ({ ...(horaCena ? horaCena() : {}), chuva: U.rain.value, temp: tempAgora ? tempAgora() : 22 }), peleLiberada).then((p) => { people = p; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
 
   return {
-    vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, liberarPele(){ liberarPele(); }, set horaCena(f){ horaCena = f; }, set temperatura(f){ tempAgora = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
+    vehicles: veh,
+    // o jogador assume um carro: ele sai da fila da faixa e passa a ser levado pela física; os outros o tratam como obstáculo
+    tomar(c){ if (c.fora) return; const l = lanesMap.get(c.lane); if (l){ const k = l.indexOf(c); if (k >= 0) l.splice(k, 1); } c.fora = true; c.antiga = null; c.zAlvo = undefined; c.vlat = 0; c.rumo = 0; c.rumoM = 0; c.pitch = 0; c.ux = c.dir; c.uz = 0; },
+    set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, liberarPele(){ liberarPele(); }, set horaCena(f){ horaCena = f; }, set temperatura(f){ tempAgora = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
     jogador: jog, VLADO, corredor: { zMax, cLo, iA, iB, rota }, get desviando(){ return nDesvio; },
     // a pessoa mais próxima na frente de quem olha, até 2,4 m
     perto(px, pz, fx, fz){ let m = -1, md = 2.4 * 2.4; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = p.x - px, dz = p.z - pz, d2 = dx * dx + dz * dz; if (d2 < md && d2 > .01 && dx * fx + dz * fz > .72 * Math.sqrt(d2)){ md = d2; m = i; } } return m; },

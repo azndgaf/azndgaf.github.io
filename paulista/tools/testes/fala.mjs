@@ -51,7 +51,7 @@ if (!so1){
   await page.keyboard.down('KeyW'); const andando = await mede(1800); await page.keyboard.down('ShiftLeft'); const correndo = await mede(900); await page.keyboard.up('ShiftLeft'); await page.keyboard.up('KeyW');
   await quadro(); await page.screenshot({ path: '/home/claude/paulista/out/fala_esbarra.png' });
   console.log('3 esbarrão:', JSON.stringify({ parado, andando, correndo, voz: await page.evaluate(() => window.__vozes ? window.__vozes.estado : null) }));
-  await page.keyboard.press('KeyV'); const desl = await page.evaluate(() => { window.__fala.mostra('Homem', 'teste', 3); return window.__fala.legenda; }); await page.keyboard.press('KeyV'); const lig = await page.evaluate(() => { window.__fala.mostra('Homem', 'teste', 3); return window.__fala.legenda; });
+  await page.keyboard.press('KeyK'); const desl = await page.evaluate(() => { window.__fala.mostra('Homem', 'teste', 3); return window.__fala.legenda; }); await page.keyboard.press('KeyK'); const lig = await page.evaluate(() => { window.__fala.mostra('Homem', 'teste', 3); return window.__fala.legenda; });
   console.log('4 tecla V:', JSON.stringify({ desligada: desl, ligada: lig }));
 }
 await browser.close(); srv.close();

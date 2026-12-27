@@ -1,0 +1,24 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = '/home/claude/paulista', types = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(8767);
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !t.includes('ERR_FAILED')) console.log('[error]', t.slice(0, 600)); });
+page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/);
+  if (m) return route.fulfill({ path: path.join(dir, 'node_modules/three', m[1]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:8767')) return route.continue(); return route.abort(); });
+await page.goto('http://localhost:8767/index.html');
+await page.waitForTimeout(6000);
+await page.click('#go'); await page.waitForTimeout(3000);
+await page.keyboard.press('Digit3'); await page.waitForTimeout(2500);
+console.log('place:', await page.textContent('#place'), '| stats:', await page.textContent('#stats'));
+await page.keyboard.press('KeyZ'); await page.keyboard.down('KeyW'); await page.waitForTimeout(3000); await page.keyboard.up('KeyW');
+await page.keyboard.press('Digit5'); await page.waitForTimeout(2500);
+await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+for (const m of ['sol', 'tarde', 'neblina', 'temporal', 'seca']){ await page.evaluate((m) => { const e = document.getElementById('teste'); e.value = m; e.dispatchEvent(new Event('change')); }, m); await page.waitForTimeout(2600); console.log(m, '|', (await page.innerText('#wx')).replace(/\n/g, ' / ')); }
+await page.evaluate(() => document.querySelector('#modes [data-m="vivo"]').click()); await page.waitForTimeout(3500); console.log('vivo |', (await page.innerText('#wx')).replace(/\n/g, ' / '));
+await page.evaluate(() => document.querySelector('#modes [data-m="noite"]').click()); await page.waitForTimeout(3500); console.log('noite |', (await page.innerText('#wx')).replace(/\n/g, ' / '));
+await page.keyboard.press('Digit1'); await page.waitForTimeout(1200); await page.screenshot({ path: '/home/claude/paulista/out/smoke_end.png' });
+console.log('place:', await page.textContent('#place'), '| stats:', await page.textContent('#stats'));
+await browser.close(); srv.close();

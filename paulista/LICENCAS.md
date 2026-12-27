@@ -58,7 +58,7 @@ Feitos por nós ou pelo Claude no Chrome por observação, sem material de terce
 |---|---|---|---|---|---|
 | three.js 0.160.0 e complementos (`three/addons`) | autores do three.js | jsDelivr | MIT | não | manter o aviso de autoria e a licença (já vêm no arquivo) |
 | Rapier 0.14.0 (`@dimforge/rapier3d-compat`), só no `fisica.html` | Dimforge | jsDelivr | Apache 2.0 | não | manter o aviso e a licença |
-| Jolt Physics (`jolt-physics` 1.1.2), só no `fisica.html` | Jorrit Rouwe e colaboradores | jsDelivr | MIT | não | manter o aviso de autoria e a licença |
+| Jolt Physics (`jolt-physics` 1.1.2), no `fisica.html` e, desde a v40, no jogo (carro do jogador) | Jorrit Rouwe e colaboradores | jsDelivr | MIT | não | manter o aviso de autoria e a licença |
 | Fontes Barlow e Barlow Condensed | Jeremy Tribby | Google Fonts | SIL Open Font License 1.1 | não | manter o crédito; não vender a fonte sozinha |
 
 ## Pessoas

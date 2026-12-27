@@ -90,7 +90,7 @@ Metrô Trianon-MASP, Avenida Paulista, base comunitária de segurança, informa�
 ## Motor de física (só no laboratório `fisica.html`)
 
 - **Rapier** (`@dimforge/rapier3d-compat` 0.14.0), da Dimforge, licença Apache 2.0, carregado do jsDelivr. https://rapier.rs Fica só na cena antiga (`fisica.html?cena=antiga`).
-- **Jolt Physics** (`jolt-physics` 1.1.2, a versão para navegador do Jolt de Jorrit Rouwe), licença MIT, carregado do jsDelivr. https://github.com/jrouwe/JoltPhysics.js . É o motor do esqueleto físico de 15 peças.
+- **Jolt Physics** (`jolt-physics` 1.1.2, a versão para navegador do Jolt de Jorrit Rouwe), licença MIT, carregado do jsDelivr. https://github.com/jrouwe/JoltPhysics.js . É o motor do esqueleto físico de 15 peças (laboratório) e, desde a v40, do carro que o jogador dirige na avenida (motor, câmbio, suspensão e pneus).
 - **Frações de massa do corpo**: Winter, *Biomechanics and Motor Control of Human Movement* (dados de Dempster), como publicadas na documentação do Visual3D (wiki.has-motion.com/Segment_Mass).
 
 ## Veículos acrescentados na v34
