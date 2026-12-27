@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=34';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=35';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -77,6 +77,9 @@ export async function makePeople(scene, peds){
     let a = (i * 5) % AVATARS.length, g = 0; while (usados.has(a) && g++ < AVATARS.length) a = (a + 1) % AVATARS.length;
     avatarDe[i] = a; lado.push(i); });
   const assign = peds.map((p, i) => { const a = avatarDe[i], own = groups.filter((g) => g.avatar === a); const g = p.v === 0 ? own.find((x) => x.idle) : own.filter((x) => !x.idle)[i % 2]; if (!g.idle) p.v = g.speed * (0.96 + (i % 5) * .02); return g; });
+  // para a conversa (tecla E): a espera e a caminhada mais rápida de cada pessoa, usadas só enquanto ela está parada falando ou apertando o passo
+  const paradoDe = peds.map((p, i) => groups.find((g) => g.avatar === avatarDe[i] && g.idle)), rapidoDe = peds.map((p, i) => groups.filter((g) => g.avatar === avatarDe[i] && !g.idle).sort((x, y) => y.speed - x.speed)[0]);
+  const grupoDe = (p, i) => p.parado || p.espera ? paradoDe[i] : (p.pressaT > 0 && !assign[i].idle ? rapidoDe[i] : assign[i]);
   // daqui em diante a cena não percorre mais os ossos sozinha a cada passada: cada esqueleto só é recalculado quando o grupo dele aparece de perto
   for (const g of groups){ g.rig.updateMatrixWorld(true); for (const m of g.meshes) m.userData.inv = m.matrixWorld.clone().invert(); g.rig.matrixWorldAutoUpdate = false; g.rig.visible = false; }
   const L = new THREE.Matrix4();
@@ -133,10 +136,11 @@ export async function makePeople(scene, peds){
   const poeFigura = (k, p, g, dx, dz, face) => {     // qual dos 4 retratos: o ângulo de onde a câmera vê a pessoa, no referencial dela
     const r = ((Math.round((Math.atan2(-dx, -dz) - face) / (Math.PI / 2)) % 4) + 4) % 4;
     posI.array[k * 3] = p.x; posI.array[k * 3 + 1] = groundH(p.x, p.z); posI.array[k * 3 + 2] = p.z; aCel.array[k * 4 + 2] = g.avatar * 4 + r; aCel.array[k * 4 + 3] = 2 * p.sc; };
-  const rosto = (p, g) => g.idle ? (p.z > 0 ? Math.PI : 0) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2);      // parado olha para a rua; andando, para onde vai
+  const rosto = (p, g) => p.olha !== undefined ? p.olha : (g.idle && p.v === 0 ? (p.z > 0 ? Math.PI : 0) : (p.vz ? Math.atan2(p.dir * Math.max(p.va || p.v, .5), p.vz) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2)));      // parado olha para a rua; andando, para onde vai; falando com o jogador, para ele
   return {
     groups, assar, stats, avatares: AVATARS, total: todos.length, atlas, get assado(){ return assado; },
     sexo(i){ return AVATARS[assign[i].avatar].sexo; },
+    vRapida(i){ return rapidoDe[i].speed; }, altura(i){ return 1.78 * peds[i].sc; },
     // na passada do reflexo do chão não há avatar com esqueleto (camada 1): quem está perto entra como figura plana, só ali
     reflexo(dentro){ imp.count = dentro ? nRefl : nLonge; },
     update(dt, cam, nAtivos){
@@ -153,7 +157,7 @@ export async function makePeople(scene, peds){
       for (const g of groups){ g.n = 0; g.dmin = 1e9; }
       let ni = 0;
       for (let i = 0; i < n; i++){
-        const p = peds[i], g = assign[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, face = rosto(p, g);
+        const p = peds[i], g = grupoDe(p, i), dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, face = rosto(p, g);
         if (!pele[i] || g.n >= 24){ if (cam && assado && d2 <= LONGE2) poeFigura(ni++, p, g, dx, dz, face); continue; }
         q.setFromAxisAngle(up, face); M.compose(pos.set(p.x, groundH(p.x, p.z), p.z), q, sc.set(p.sc, p.sc, p.sc));
         // a malha do avatar tem a própria orientação (altura no eixo z); a posição do pedestre é convertida para esse espaço
@@ -161,7 +165,7 @@ export async function makePeople(scene, peds){
       }
       nLonge = ni;
       // os que estão com esqueleto entram de novo no fim da lista, como figura plana, só para a passada do reflexo
-      if (cam && assado) for (let i = 0; i < n; i++){ if (!pele[i]) continue; const p = peds[i], g = assign[i]; poeFigura(ni++, p, g, p.x - cx, p.z - cz, rosto(p, g)); }
+      if (cam && assado) for (let i = 0; i < n; i++){ if (!pele[i]) continue; const p = peds[i], g = grupoDe(p, i); poeFigura(ni++, p, g, p.x - cx, p.z - cz, rosto(p, g)); }
       nRefl = ni;
       // 3) ossos: só dos grupos que alguém está vendo de perto; além de 12 m, um quadro sim e um não (o tempo acumula, o passo não muda)
       let np = 0, ng = 0, no = 0;

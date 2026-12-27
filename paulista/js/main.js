@@ -1,14 +1,14 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=34';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=34';
-import { makeEnv, MODES } from './env.js?v=34';
-import { assetsReady } from './assets.js?v=34';
-import { buildCity, vents, updateTrees } from './city.js?v=34';
-import { makeGround } from './ground.js?v=34';
-import { makeAtmosphere } from './atmos.js?v=34';
-import { makeLife } from './life.js?v=34';
-import { fazMotoristas } from './motoristas.js?v=34';
-import { fazVozes } from './vozes.js?v=34';
+import { makeSunShadow } from './shadow.js?v=35';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=35';
+import { makeEnv, MODES } from './env.js?v=35';
+import { assetsReady } from './assets.js?v=35';
+import { buildCity, vents, updateTrees } from './city.js?v=35';
+import { makeGround } from './ground.js?v=35';
+import { makeAtmosphere } from './atmos.js?v=35';
+import { makeLife } from './life.js?v=35';
+import { fazMotoristas } from './motoristas.js?v=35';
+import { fazVozes } from './vozes.js?v=35';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -186,10 +186,54 @@ function movePlayer(dt){
     const sp = run ? 7.5 : 3.2, k = 1 - Math.exp(-dt * 10);
     vel.x += ((-sy * f + cy * s) * sp - vel.x) * k; vel.z += ((-cy * f - sy * s) * sp - vel.z) * k; vel.y = 0;
     P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false);
+    { const q = life.esbarra(P, Math.hypot(vel.x, vel.z) < .5); if (q >= 0){ collide(P, false); if (esbT <= 0 && Math.hypot(vel.x, vel.z) > 2.4 && !life.peds[q].parado){ esbT = 3; if (vozes && soundOn) vozes.esbarrao(q); } } }      // não atravessa ninguém; quem leva o esbarrão reclama (voz gravada, com legenda)
     P.x = clamp(P.x, -300, 300); P.z = clamp(P.z, -109.5, 60.4);
     P.y += (groundH(P.x, P.z) + EYE - P.y) * Math.min(1, dt * (P.y > 4 ? 2.5 : 9));      // pouso suave ao sair do drone, degrau do meio-fio
   }
 }
+/* ---------- conversa com quem passa (tecla E) e esbarrão. As falas são nossas (data/interacao.json), gravadas em voz de homem e de mulher (assets/voz).
+   Nada de balão: a fala é para ouvir e, com a legenda ligada (tecla V), aparece como legenda de filme embaixo, com o tipo de quem fala antes do texto ---------- */
+let FALAS = { conversar: ['Oi, tudo bem?'], insultar: ['Eu, hein!'] };
+fetch('data/interacao.json').then((r) => r.ok ? r.json() : null).then((j) => { if (j) FALAS = { ...FALAS, ...j }; }).catch(() => {});
+let legOn = true, legT = 0, legTxt = ''; try { legOn = localStorage.getItem('paulista-legendas') !== '0'; } catch (e) { /* sem armazenamento: fica ligada */ }
+function legenda(rotulo, texto, seg = 4){
+  legTxt = rotulo + ': ' + texto; legT = Math.max(1.8, seg + .5); if (!legOn) return;
+  const el = $('legenda'); el.textContent = ''; const b = document.createElement('b'); b.textContent = rotulo + ':'; el.append(b, ' ' + texto); el.style.display = 'block';
+}
+function trocaLegendas(){ legOn = !legOn; try { localStorage.setItem('paulista-legendas', legOn ? '1' : '0'); } catch (e) { /* tudo bem */ } if (!legOn) $('legenda').style.display = 'none'; toast(legOn ? 'Legendas ligadas (tecla V desliga)' : 'Legendas desligadas (tecla V liga)', 2.5); }
+// sem repetição (recado CC): sorteio sem reposição, com o histórico guardado entre visitas; uma fala só volta depois de todas as outras e nunca em menos de 20 minutos; se não houver, silêncio
+let ouvidas = {}; try { ouvidas = JSON.parse(localStorage.getItem('paulista-falas-ouvidas') || '{}') || {}; } catch (e) { ouvidas = {}; }
+function inedita(tipo){
+  const n = FALAS[tipo].length, agora = Date.now(), novas = [], velhas = []; for (let k = 0; k < n; k++){ const q = ouvidas[tipo + k]; if (!q) novas.push(k); else if (agora - q > 20 * 60000) velhas.push([q, k]); }
+  let k = -1; if (novas.length) k = novas[Math.floor(Math.random() * novas.length)]; else if (velhas.length) k = velhas.sort((a, b) => a[0] - b[0])[0][1];
+  if (k >= 0){ ouvidas[tipo + k] = agora; try { localStorage.setItem('paulista-falas-ouvidas', JSON.stringify(ouvidas)); } catch (e) { /* sem armazenamento: vale só nesta visita */ } }
+  return k;
+}
+let menuFala = -1, menuT = 0, pertoT = 0, esbT = 0;
+const pertoAgora = () => life.perto(P.x, P.z, -Math.sin(yaw), -Math.cos(yaw));
+const quemE = (i) => life.peds[i].vendedor ? 'Ambulante' : (life.people && life.people.sexo(i) === 'f' ? 'Mulher' : 'Homem');
+function fechaFala(){ menuFala = -1; $('fala').style.display = 'none'; }
+function abreFala(){
+  if (!entered || fly) return -1; if (menuFala >= 0){ fechaFala(); return -1; }
+  const i = pertoAgora(); if (i < 0){ toast('Ninguém perto o bastante: chegue a menos de 2,4 m de alguém e olhe para a pessoa.', 3); return -1; }
+  menuFala = i; menuT = 8; $('fala2').style.display = life.peds[i].crianca ? 'none' : ''; $('fala').style.display = 'block'; $('dica').style.display = 'none'; return i;      // criança só tem a opção conversar (e por enquanto não fala: não há criança no elenco)
+}
+function escolheFala(n){
+  if (menuFala < 0) return null; const i = menuFala, p = life.peds[i]; if (n === 2 && p.crianca) return null;
+  const tipo = n === 1 ? 'conversar' : 'insultar'; life.abordar(i, tipo); fechaFala();
+  // cada pessoa responde uma vez só por visita (cada fala foi gravada numa voz; assim a mesma pessoa nunca aparece com duas vozes) e nenhuma fala repete enquanto houver inédita
+  const k = p.jaRespondeu ? -1 : inedita(tipo); if (k < 0) return { i, tipo, k, comVoz: false, texto: '' };       // sem fala nova: a pessoa só olha (ou aperta o passo), em silêncio
+  p.jaRespondeu = true; const comVoz = !!(vozes && soundOn && vozes.responde(i, tipo, k)); if (!comVoz) legenda(quemE(i), FALAS[tipo][k], 4);       // sem som (ou sem a gravação), fica só a legenda
+  return { i, tipo, k, comVoz, texto: FALAS[tipo][k] };
+}
+function conversa(dt){
+  const ape = entered && !fly, j = life.jogador; j.on = ape; j.x = P.x; j.z = P.z; if (esbT > 0) esbT -= dt;
+  if ((pertoT -= dt) <= 0){ pertoT = .15; $('dica').style.display = ape && menuFala < 0 && pertoAgora() >= 0 ? 'block' : 'none'; }
+  if (menuFala >= 0){ const p = life.peds[menuFala]; if ((menuT -= dt) <= 0 || !ape || Math.hypot(p.x - P.x, p.z - P.z) > 3.4) fechaFala(); }
+  if (legT > 0 && (legT -= dt) <= 0){ $('legenda').style.display = 'none'; legTxt = ''; }
+}
+window.__fala = { passos(n, dt = 1 / 60){ let t = U.time.value; for (let k = 0; k < n; k++){ t += dt; update(dt, t); } }, vai(x, z, y){ P.x = x; P.z = z; P.y = groundH(x, z) + EYE; yaw = lastYaw = y; pitch = 0; vel.set(0, 0, 0); }, get pos(){ return [P.x, P.z, yaw]; }, perto: pertoAgora, abre: abreFala, escolhe: escolheFala,
+  get menu(){ return menuFala; }, get legenda(){ return { texto: legTxt, ligada: legOn, visivel: getComputedStyle($('legenda')).display === 'block', resta: +legT.toFixed(2) }; }, mostra: legenda, troca: trocaLegendas };
 function place(){
   let n = 'Avenida Paulista', s = `Altura do nº ${Math.round((1578 + P.x) / 2) * 2 + (P.z < 0 ? 1 : 0)} · lado ${P.z < 0 ? 'ímpar (Trianon)' : 'par (MASP)'}`;
   if (Math.abs(P.x) < 42 && P.z > 13 && P.z < 56){ n = 'MASP'; s = 'Av. Paulista, 1578 · vão livre de 74 m'; }
@@ -206,6 +250,9 @@ addEventListener('keydown', (e) => {
   if (e.target && /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
   keys[e.code] = true; if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'KeyF' && entered && !e.repeat){ fly = !fly; if (fly){ vel.y = 6; } }
+  if (menuFala >= 0 && !e.repeat && (e.code === 'Digit1' || e.code === 'Digit2')){ escolheFala(+e.code[5]); return; }
+  if (e.code === 'KeyE' && entered && !fly && !e.repeat) abreFala();
+  if (e.code === 'Escape') fechaFala();
   if (entered && /^Digit[1-5]$/.test(e.code)) goTo(Object.keys(SPOTS)[+e.code[5] - 1]);
   if (!e.repeat && entered){
     // atalhos de teste: tudo o que os botões fazem, sem precisar do mouse
@@ -216,6 +263,7 @@ addEventListener('keydown', (e) => {
     else if (e.code === 'KeyO') env.shiftClock(-1); else if (e.code === 'KeyP') env.shiftClock(1);
     else if (e.code === 'KeyT'){ manualQ = !manualQ; resize(); toast(manualQ ? `Qualidade travada em ${QNAME[quality]}` : 'Qualidade automática ligada'); }
     else if (e.code === 'Digit7') { setQuality('low', true); toast('Qualidade travada em Baixa'); } else if (e.code === 'Digit8') { setQuality('med', true); toast('Qualidade travada em Média'); } else if (e.code === 'Digit9') { setQuality('ultra', true); toast('Qualidade travada em Ultra'); }
+    else if (e.code === 'KeyV') trocaLegendas();
     else if (e.code === 'KeyG') setDebug(!debugOn);
     else if (e.code === 'KeyR') mostraAtlas();
     else if (e.code === 'KeyH') document.body.classList.toggle('nohud');
@@ -266,7 +314,7 @@ function startAudio(){
   } catch (_) { AC = null; }
 }
 function updateAudio(){
-  if (AC && master && !vozes){ vozes = fazVozes(AC, master, life, env); window.__vozes = vozes; }
+  if (AC && master && !vozes){ vozes = fazVozes(AC, master, life, env, legenda); window.__vozes = vozes; }
   if (vozes && soundOn) vozes.update(camera);
   if (!AC) return;
   let near = 0; for (const c of life.vehicles){ const d = Math.hypot(c.x - P.x, c.z - P.z, P.y - 1); near = Math.max(near, (1 - Math.min(d / 38, 1)) * Math.min(c.v / 11, 1)); }
@@ -302,6 +350,7 @@ function update(dt, t){
   U.time.value = t; env.update(dt, t, STILL); lightning(t);
   if (Math.abs(U.rain.value - rainShown) > .02) applyRain();
   if (entered) movePlayer(dt);
+  conversa(dt);
   // o drone inclina ao virar e ao acelerar de lado
   yawRate += ((yaw - lastYaw) / Math.max(dt, 1e-3) - yawRate) * Math.min(1, dt * 6); lastYaw = yaw;
   const side = vel.x * Math.cos(yaw) - vel.z * Math.sin(yaw);
@@ -523,6 +572,7 @@ function start(d){
   if (Q.get('hud') === '0') document.body.classList.add('nohud');
   resize();
   document.querySelectorAll('#nav [data-go]').forEach((b) => b.addEventListener('click', () => { if (!entered) $('go').click(); goTo(b.dataset.go); }));
+  $('dica').addEventListener('click', () => { abreFala(); canvas.focus(); }); $('fala1').addEventListener('click', () => { escolheFala(1); canvas.focus(); }); $('fala2').addEventListener('click', () => { escolheFala(2); canvas.focus(); });
   $('go').addEventListener('click', () => { entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch && !mouseFree){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
   if (touch) $('keys').textContent = 'Arraste à esquerda para andar e à direita para olhar';
   if (Q.get('debug') === '1') setDebug(true);

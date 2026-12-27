@@ -93,3 +93,7 @@ Metrô Trianon-MASP, Avenida Paulista, base comunitária de segurança, informa�
 
 - **Toyota Corolla Cross**, de Nieve5677 (https://sketchfab.com/niev), CC BY 4.0. Origem: https://sketchfab.com/3d-models/cc503d26ea694dce85e7d0f1491b0e30. Mudanças: emblemas e distintivo apagados, cores refeitas por vértice, malha reduzida, rodas preparadas para girar.
 - **Hyundai Creta**, de Milan_reVel1 (https://sketchfab.com/Milan_reVel1), CC BY 4.0. Origem: https://sketchfab.com/3d-models/3204c8ebbc40450687a692c4c9c1de98. Mudanças: emblemas, placas e ícones do painel apagados, cores refeitas por vértice, malha reduzida, rodas preparadas para girar.
+
+## Vozes
+
+As falas do jogo (respostas da tecla E, esbarrão e as conversas gravadas) foram **escritas por nós**: nenhuma conversa real foi gravada ou reaproveitada, e nenhuma pessoa, clube ou marca real é citada. O áudio foi gerado com o serviço **ElevenLabs** (modelo `eleven_v4`), na assinatura do Victor, com vozes da biblioteca do serviço escolhidas por ele de ouvido. A lista das vozes aprovadas, com sexo, idade e sotaque, está em `data/vozes.json`; qual voz gravou cada arquivo está em `assets/voz/manifest.json`. O texto de cada fala está em `data/falas.json` e `data/interacao.json`.

@@ -58,6 +58,17 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #mode{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px #000}
 body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit,body:not(.in) #wx{visibility:hidden}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:min(560px,70vw);background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.4;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
+/* conversa com quem passa: dica e escolha */
+#dica{position:fixed;left:50%;top:60%;transform:translateX(-50%);display:none;background:rgba(7,9,14,.8);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 14px var(--body);z-index:4;cursor:pointer}
+#fala{position:fixed;left:50%;top:60%;transform:translateX(-50%);display:none;background:rgba(7,9,14,.9);border:1px solid var(--line);border-radius:12px;padding:10px 12px;z-index:5;text-align:center;white-space:nowrap}
+#fala button{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:0 4px;font:500 15px var(--body);cursor:pointer}
+#fala button:hover,#fala button:focus-visible,#dica:hover{background:rgba(255,255,255,.16)}
+#fala small{display:block;margin-top:8px;color:var(--dim);font-size:12px}
+#dica b,#fala b{display:inline-block;min-width:20px;padding:0 5px;margin-right:6px;border:1px solid rgba(255,255,255,.45);border-radius:5px;font-family:var(--display);font-weight:700}
+/* legenda de filme: uma ou duas linhas centralizadas embaixo, com o tipo de quem fala antes do texto */
+#legenda{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);display:none;max-width:min(760px,84vw);padding:6px 14px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font:500 19px/1.35 var(--body);text-align:center;text-shadow:0 1px 3px #000;pointer-events:none;z-index:3}
+#legenda b{font-weight:500;color:#f1d27a;margin-right:2px}
+body.nohud #dica{display:none!important}
 #dbg,#bench{position:fixed;margin:0;background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre;display:none;z-index:4;pointer-events:none}
 #dbg{left:16px;bottom:64px}
 #bench{left:50%;top:50%;transform:translate(-50%,-50%);max-width:94vw;overflow:auto;font-size:13px}
@@ -102,12 +113,15 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
     </div>
   </div>
   <div class="row" style="align-items:flex-end">
-    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> drone · <b>Q/E</b> descer/subir · <b>1 a 5</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
+    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém · <b>V</b> legendas · <b>1 a 5</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
     <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se, Milan_reVel1 (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · <span class="ver"></span></div></div>
   </div>
 </div>
 <div id="stick"><i></i></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<button type="button" id="dica"><b>E</b>falar</button>
+<div id="fala" role="group" aria-label="Falar com a pessoa"><button type="button" id="fala1"><b>1</b>Conversar</button><button type="button" id="fala2"><b>2</b>Insultar</button><small><b>E</b>fecha</small></div>
+<div id="legenda" role="status" aria-live="polite"></div>
 <pre id="dbg" aria-label="Painel de depuração"></pre>
 <pre id="bench" aria-label="Resultado do benchmark"></pre>
 
@@ -145,7 +159,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
-<script type="module" src="js/main.js?v=34"></script>
+<script type="module" src="js/main.js?v=35"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -159,7 +173,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 34;
+window.__VERSAO__ = 35;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });
