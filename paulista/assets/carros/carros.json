@@ -1,0 +1,102 @@
+[
+ {
+  "id": "fiat-uno",
+  "tipo": 0,
+  "len": 3.69,
+  "larg": 1.82,
+  "alt": 1.46,
+  "ficha": {
+   "larg": 1.55,
+   "alt": 1.45
+  },
+  "tris": [
+   23404,
+   4304
+  ],
+  "autor": "subishi",
+  "autor_url": "https://sketchfab.com/subishi",
+  "origem": "https://sketchfab.com/3d-models/f5e38b26c0af4ef2ab2f4c4b2e5aad5c",
+  "obra": "fiat uno - Turbo ie 1995",
+  "licenca": "CC BY 4.0"
+ },
+ {
+  "id": "honda-civic",
+  "tipo": 0,
+  "len": 4.07,
+  "larg": 1.79,
+  "alt": 1.32,
+  "ficha": {
+   "larg": 1.7,
+   "alt": 1.35
+  },
+  "tris": [
+   18193,
+   3836
+  ],
+  "autor": "rifdanzz",
+  "autor_url": "https://sketchfab.com/rifdanzz",
+  "origem": "https://sketchfab.com/3d-models/f81da34570b145deb463fa091604d251",
+  "obra": "1991 Honda Civic EG6",
+  "licenca": "CC BY 4.0"
+ },
+ {
+  "id": "hyundai-hb20",
+  "tipo": 0,
+  "len": 3.9,
+  "larg": 1.84,
+  "alt": 1.57,
+  "ficha": {
+   "larg": 1.68,
+   "alt": 1.47
+  },
+  "tris": [
+   31301,
+   3139
+  ],
+  "autor": "Nieve5677",
+  "autor_url": "https://sketchfab.com/niev",
+  "origem": "https://sketchfab.com/3d-models/30ae986eac7b4e7d8d4980d41c189735",
+  "obra": "Hyundai HB20",
+  "licenca": "CC BY 4.0"
+ },
+ {
+  "id": "vw-voyage",
+  "tipo": 1,
+  "len": 4.21,
+  "larg": 1.9,
+  "alt": 1.41,
+  "ficha": {
+   "larg": 1.6,
+   "alt": 1.36
+  },
+  "tris": [
+   53725,
+   3091
+  ],
+  "autor": "lael.eugenio",
+  "autor_url": "https://sketchfab.com/lael.eugenio",
+  "origem": "https://sketchfab.com/3d-models/d5527fb1aff24ba0bc785370ffb14fba",
+  "obra": "Voyage GL 1.8",
+  "licenca": "CC BY 4.0"
+ },
+ {
+  "id": "renault-logan",
+  "tipo": 1,
+  "len": 4.25,
+  "larg": 2.03,
+  "alt": 1.59,
+  "ficha": {
+   "larg": 1.74,
+   "alt": 1.53
+  },
+  "tris": [
+   42266,
+   3245
+  ],
+  "autor": "tiunov.se",
+  "autor_url": "https://sketchfab.com/tiunov.se",
+  "origem": "https://sketchfab.com/3d-models/f5ae16799df040d88ad155fb3fc7aacb",
+  "obra": "Renault Logan",
+  "licenca": "CC BY 4.0"
+ }
+]

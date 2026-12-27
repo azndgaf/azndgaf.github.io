@@ -1,6 +1,7 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
 import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet } from './shared.js';
 import { makePeople } from './people.js';
+import { makeCars } from './cars.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -101,7 +102,10 @@ export function makeLife(scene, GU, atmos){
   const lanes = [...lanesMap.values()];
   const stopsP = XS.map((X) => X - 13.6), stopsN = XS.map((X) => X + 13.6);
 
-  function updateVehicles(dt, ph){
+  let cars = null; const zero = new THREE.Vector3(0, 0, 0);
+  const carsReady = makeCars(scene, veh).then((c) => { cars = c; for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
+  const matCar = (c, m) => m.compose(v3.set(c.x, 0, c.z), c.dir > 0 ? q0 : q1, one);
+  function updateVehicles(dt, ph, cam){
     for (const lane of lanes){
       lane.sort((a, b) => (a.x - b.x) * a.dir);
       const n = lane.length;
@@ -130,14 +134,15 @@ export function makeLife(scene, GU, atmos){
       else { motoBody.setMatrixAt(m, M); motoL.setMatrixAt(m, M); m++; }
       if (c.type < 4){
         const off = c.len / 2 - 2.2, ly = c.type === 3 ? .35 : (c.type === 2 ? .2 : 0);
-        M.compose(v3.set(c.x + c.dir * off, ly, c.z), q, one); headL.setMatrixAt(lb, M);
-        M.compose(v3.set(c.x - c.dir * off, ly + (c.type === 3 ? .3 : 0), c.z), q, one); tailL.setMatrixAt(lb, M); lb++;
+        const sc = cars && c.type < 3 ? zero : one;
+        M.compose(v3.set(c.x + c.dir * off, ly, c.z), q, sc); headL.setMatrixAt(lb, M);
+        M.compose(v3.set(c.x - c.dir * off, ly + (c.type === 3 ? .3 : 0), c.z), q, sc); tailL.setMatrixAt(lb, M); lb++;
         H(fx, .66 + ly, c.z, .8, .78, .74, 3.4); H(rx, .76 + ly, c.z, 1 * tb, .05 * tb, .03 * tb, 1.6);
       } else { H(fx, .95, c.z, .7, .62, .5, 2.6); H(rx, .85, c.z, .7 * tb, .04, .02, 1.1); }
       if (c.v > 4) H(rx - c.dir * 1.2, .5, c.z, .016 * c.v, .018 * c.v, .022 * c.v, c.type === 3 ? 6 : 3.6);      // spray dos pneus
       if (i < GU.uCars.value.length) GU.uCars.value[i].set(c.x + c.dir * c.len / 2, c.z, c.dir, c.len);
     });
-    for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.instanceMatrix.needsUpdate = true;
+    if (cars && cam) cars.update(cam, matCar); else for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.instanceMatrix.needsUpdate = true;
     for (const im of [busBody, busTop, busDark, busWin, busSign, motoBody, headL, tailL, motoL]) im.instanceMatrix.needsUpdate = true;
   }
 
@@ -205,11 +210,11 @@ export function makeLife(scene, GU, atmos){
   const peopleReady = makePeople(scene, peds).then((p) => { people = p; pedMesh.visible = false; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; });
 
   return {
-    vehicles: veh, peopleReady, peds, get people(){ return people; },
-    update(dt, t){
+    vehicles: veh, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
+    update(dt, t, cam){
       hi = 0;
       const ph = phase(t);
-      updateSignals(ph); updateVehicles(dt, ph); updatePeds(dt);
+      updateSignals(ph); updateVehicles(dt, ph, cam); updatePeds(dt);
       // helicóptero ao longe
       const a = t * .035, hx = Math.cos(a) * 260, hz = -60 + Math.sin(a) * 200, bl = (t * 1.3) % 1 < .12 ? 1 : 0;
       H(hx, 190, hz, .9, .9, 1, 5); H(hx + 3, 189, hz, 1.6 * bl, .05, .05, 7); H(hx - 3, 189, hz, .05, 1.2 * (1 - bl), .2, 4);

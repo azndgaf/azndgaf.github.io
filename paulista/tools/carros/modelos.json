@@ -1,0 +1,158 @@
+[
+ {
+  "id": "fiat-uno",
+  "len": 3.69,
+  "flip": 0,
+  "tipo": 0,
+  "real": {
+   "larg": 1.55,
+   "alt": 1.45
+  },
+  "regras": {
+   "glass": "vidros|lentes",
+   "light": "farol|lampada|seta",
+   "dark": "borrach|escuro|pneu|grade_plastico|assoalho|radiador|tanque|escape|coluna_black|caixa|pe.as|bogid",
+   "metal": "aro|parafuso|fechadura|espelho",
+   "paint": ".",
+   "hub": {
+    "rx": "pneus",
+    "r": 0.05
+   }
+  }
+ },
+ {
+  "id": "honda-civic",
+  "len": 4.07,
+  "flip": 0,
+  "tipo": 0,
+  "real": {
+   "larg": 1.7,
+   "alt": 1.35
+  },
+  "regras": {}
+ },
+ {
+  "id": "hyundai-hb20",
+  "len": 3.9,
+  "flip": 0,
+  "tipo": 0,
+  "real": {
+   "larg": 1.68,
+   "alt": 1.47
+  },
+  "regras": {
+   "drop": "Honda_Civic_-_Pneu",
+   "emb": [
+    [
+     1.65,
+     2.05,
+     0.45,
+     1.05,
+     0.13
+    ],
+    [
+     -2.05,
+     -1.73,
+     0.55,
+     1.25,
+     0.16
+    ],
+    [
+     -2.05,
+     -1.75,
+     0.7,
+     1.15,
+     0.8,
+     0.12
+    ]
+   ]
+  }
+ },
+ {
+  "id": "toyota-corolla-cross",
+  "len": 4.46,
+  "flip": 0,
+  "tipo": 2,
+  "real": {
+   "larg": 1.83,
+   "alt": 1.62
+  },
+  "regras": {
+   "drop": "HybridBadge",
+   "dark": "Tires|UnderCarrier|WindowsTrims|BlackTrims",
+   "glass": "Windows$|HeadLightsGlass",
+   "emb": [
+    [
+     1.88,
+     2.33,
+     0.74,
+     0.98,
+     0.11,
+     -1
+    ],
+    [
+     -2.33,
+     -1.93,
+     1.0,
+     1.25,
+     0.11,
+     -1
+    ],
+    [
+     -2.33,
+     -2.03,
+     0.8,
+     1.25,
+     0.85,
+     0.12
+    ]
+   ]
+  }
+ },
+ {
+  "id": "vw-voyage",
+  "len": 4.21,
+  "flip": 1,
+  "tipo": 1,
+  "real": {
+   "larg": 1.6,
+   "alt": 1.36
+  },
+  "regras": {
+   "drop": "marca",
+   "glass": "acetato"
+  }
+ },
+ {
+  "id": "renault-logan",
+  "len": 4.25,
+  "flip": 1,
+  "tipo": 1,
+  "real": {
+   "larg": 1.74,
+   "alt": 1.53
+  },
+  "regras": {
+   "glass": " (st|sto|sto1|st2|stTon)$",
+   "light": " (fari|zf|pov)$",
+   "emb": [
+    [
+     1.825,
+     2.225,
+     0.6,
+     0.8,
+     0.1,
+     -1
+    ],
+    [
+     -2.225,
+     -1.905,
+     0.7,
+     1.2,
+     0.8,
+     0.1
+    ]
+   ]
+  }
+ }
+]

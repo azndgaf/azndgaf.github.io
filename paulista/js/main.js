@@ -305,7 +305,7 @@ function update(dt, t){
   GU.uTime.value = t; GU.uCam.value.copy(camera.position); GU.uFlash.value = U.flash.value;
   fx.uniforms.uTime.value = t;
   const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);
-  life.update(dt, t); atmos.update(camera); updateTrees(camera.position, QUAL[quality].trees);
+  life.update(dt, t, camera); atmos.update(camera); updateTrees(camera.position, QUAL[quality].trees);
 }
 let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '', raised = false;
 /* ---------- medição: tempo de quadro, tempo de GPU, painel de depuração e benchmark ---------- */
@@ -476,7 +476,7 @@ function start(d){
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env, life };
-    Promise.all([assetsReady, life.peopleReady]).then(() => { window.__ready = true; });
+    Promise.all([assetsReady, life.peopleReady, life.carsReady]).then(() => { window.__ready = true; });
   } else {
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
   }

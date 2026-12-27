@@ -9,6 +9,49 @@
    "de_moto": 0.2,
    "de_carro": 0.1
   },
-  "meta_de_variacoes_por_metodo": 25
+  "meta_de_variacoes_por_metodo": 25,
+  "chance_de_reacao": 0.01,
+  "reacao": {
+   "quem": [
+    "vitima",
+    "pedestre_proximo"
+   ],
+   "formas": [
+    "segura_o_aparelho",
+    "corre_atras",
+    "derruba_o_ladrao",
+    "grupo_cerca",
+    "seguranca_intercepta"
+   ],
+   "desfechos": [
+    "larga_e_foge",
+    "escapa",
+    "contido_e_entregue"
+   ],
+   "criancas_e_idosos_reagem": false
+  }
+ },
+ "discussao": {
+  "chance": 0.001,
+  "provisorio": "valor proposto pelo testador; o Victor ainda não confirmou",
+  "meta_de_variacoes": 10,
+  "meta_de_desfechos": 10
+ },
+ "briga": {
+  "fracao_das_discussoes": 0.2,
+  "chance_resultante": 0.0002,
+  "provisorio": "valor proposto pelo testador; o Victor ainda não confirmou",
+  "meta_de_variacoes": 25,
+  "duracao_s": [
+   10,
+   30
+  ],
+  "sem_sangue": true,
+  "sem_arma": true,
+  "criancas_e_idosos": false
+ },
+ "regras": {
+  "um_evento_raro_por_quarteirao": true,
+  "aparencia_sem_ligacao_com_grupo": true
  }
 }

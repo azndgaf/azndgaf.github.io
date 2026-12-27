@@ -69,6 +69,15 @@ seção 8.
 | 45 | AF: deformação da lataria, dano mecânico por componente, combustível, fogo | anotado; mesma ficha por modelo em `frota.json` |
 | 46 | AG: massa real por modelo e `data/materiais.json` com propriedades de engenharia e fonte de cada número | anotado; nenhum número entra sem fonte |
 | 47 | AH: objetos soltos, pegar e arremessar, destruição do mobiliário, conserto da cidade, guincho | anotado; depois da física |
+| 48 | AI: física, dano e materiais valem para modelos reais; portar os scripts do Sketchfab para um workflow nosso (falta o segredo `SKETCHFAB_TOKEN`); critério de proporção com 3% de tolerância | anotado; o token é o que destrava a qualidade dos carros (ver publicação (e)) |
+| 49 | AJ (chegou sem o começo): workflow da Senatran para `data/frota.json` e relatório `data/FROTA.md` com os 100 primeiros da capital, peso por idade marcado como estimado | anotado; preciso do começo do recado (endereço do portal de dados) |
+| 50 | AK: auditoria do roteiro (anotado não é planejado), linhas vencidas, seção T em diante no PROMPT-MESTRE, padrão mínimo dos carros, LOD e instância das pessoas | os três primeiros ficam para logo depois de (f), num commit só; padrão dos carros: ver publicação (e) |
+| 51 | AL: mais de 200 pessoas distintas (115 do Rocketbox + geração paramétrica), `pessoas.html` com a grade | anotado; meta da fase 3 |
+| 52 | AM: 20 arquétipos + pessoa sorteada pela composição do Censo do IBGE (citar a tabela), voz e sotaque por pessoa | anotado; meta da fase 3 |
+| 53 | AN e AO: discussão rara e briga mais rara que o roubo, 25 variações de briga; voz sempre combinando com o personagem (`vozes.json`) | taxas provisórias gravadas em `data/eventos_rua.json`; fase de mundo vivo |
+| 54 | AP: 1% de chance de reação dentro de um assalto | gravado em `data/eventos_rua.json` |
+| 55 | AQ: percepção por campo de visão e luz, polícia que persegue, testemunhas, medidores na tela, roda de ações | anotado; `data/percepcao.json` com valores estimados quando a fase começar |
+| 56 | AR e AS: F entra em veículo, E interage, drone em Z, câmeras com V, 20 variações de tomada de carro e 5 de moto | anotado; fase de dirigir (a troca de teclas entra junto, para não mudar o controle duas vezes) |
 
 ---
 
@@ -327,3 +336,12 @@ Forma segura, se o Victor criar a chave do TomTom: guardar em Secrets do reposit
 workflow agendado lê o fluxo da avenida e publica um `transito.json` pequeno; a página lê
 só esse arquivo. A chave nunca aparece no site. Sem a chave, o movimento é estimado por
 perfil de dia e hora, e a tela diz "estimado".
+
+
+### Publicação (e), primeira parte: carros reais no lugar dos blocos (27/12/2026)
+
+- Entraram 5 modelos CC BY (Uno, Civic hatch dos anos 90, HB20, Voyage antigo, Logan), sem emblema nem placa, com duas versões por distância e 3 chamadas de desenho por modelo.
+- Pintura com verniz, flocos no metálico e casca de laranja; vidro que deixa ver o interior; faróis e lanternas acesos, freio mais forte.
+- Não cumpre o padrão do recado AK: sem textura em pneu e interior, sem placa, sem limpador, sem sujeira, rodas não giram, 5 modelos em vez de 10.
+- Obstáculo medido: os arquivos da biblioteca já vêm reduzidos e a lataria aparece ondulada de perto (HB20, Logan); 6 dos 22 candidatos conferidos têm sinal de origem em outro jogo. Alternativa: baixar os originais do Sketchfab com `SKETCHFAB_TOKEN`.
+- Contador no meu teste: 50 de 73 sem textura fotográfica (antes 48 de 74).
