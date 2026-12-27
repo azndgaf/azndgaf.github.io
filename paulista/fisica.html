@@ -25,21 +25,32 @@ a{color:#9fc4ff}
 <div id="ui">
   <div id="painel">
     <h1>LABORATÓRIO DE FÍSICA <span id="ver" style="color:#8f98a6;font-weight:400"></span></h1>
-    <p>Protótipo separado do jogo, para acertar o peso das coisas antes de levar para a avenida. Bonecos simples de propósito.</p>
+    <div id="txtBoneco" style="display:none">
+      <p><b>Etapa 1: o esqueleto físico.</b> Cada pessoa é um corpo de 15 peças (bacia, abdômen, tórax, cabeça, braços, antebraços, mãos, coxas, pernas e pés) com a massa real de cada parte e juntas com limite anatômico. O avatar é desenhado por cima, osso por osso. <b>Ainda sem músculos:</b> solto, o boneco desaba; o equilíbrio e a reação vêm nas próximas etapas.</p>
+      <p><b>1 2 3</b> escolher a pessoa (76, 58 e 96 kg) · <b>E</b> esbarrão no peito · <b>Q</b> tranco forte · <b>J</b> rasteira · <b>C</b> caixa de 20 kg em cima · <b>P</b> soltar mais um boneco · <b>B</b> ver as peças · <b>L</b> câmera lenta · <b>Espaço</b> pausa · <b>R</b> recomeçar · <b>T</b> testes (Shift+T: completos) · arraste ou <b>setas</b>: câmera · roda do mouse: distância</p>
+      <p><a href="assets/fisica/queda_v39.jpg" target="_blank" rel="noopener">Sequência de fotos da queda</a> · <a href="?cena=antiga">Laboratório antigo (cápsulas e carro)</a> · <a href="./">Voltar para a avenida</a></p>
+    </div>
+    <div id="txtAntiga" style="display:none">
+    <p>Protótipo separado do jogo, para acertar o peso das coisas antes de levar para a avenida. Bonecos simples de propósito. <a href="fisica.html">Ir para o esqueleto físico de 15 peças</a></p>
     <p><b>WASD</b> andar · <b>Shift</b> correr · <b>setas ← →</b> girar a câmera · <b>E</b> falar com quem está perto (1 conversar, 2 insultar) · <b>F</b> entrar e sair do carro · <b>Espaço</b> freio · <b>R</b> recomeçar · <b>T</b> rodar os testes</p>
     <p>Experimente: esbarre andando e depois correndo em cada pessoa (58, 76 e 96 kg), empurre a lixeira, passe com o carro no cone. <a href="./">Voltar para a avenida</a></p>
+    </div>
   </div>
   <pre id="saida"></pre>
   <div id="menu"><div id="quem" style="margin-bottom:8px;color:#b9c0cb"></div><b>1</b>Conversar &nbsp; <b>2</b>Insultar &nbsp; <b>Esc</b>Deixar pra lá</div>
   <div id="estado">Carregando a física…</div>
 </div>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","@dimforge/rapier3d-compat":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js","@dimforge/rapier3d-compat":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"}}
 </script>
 <script type="module">
-import { abre } from './js/fisica.js?v=38';
+// duas cenas: o esqueleto físico de 15 peças (padrão, motor Jolt) e o laboratório antigo de cápsulas e carro (?cena=antiga, motor Rapier), que fica até os veículos passarem para o Jolt
+const antiga = new URLSearchParams(location.search).get('cena') === 'antiga', ui = document.getElementById('ui');
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => { document.getElementById('ver').textContent = '· v' + v.versao; }).catch(() => {});
-abre(document.getElementById('tela'), document.getElementById('ui')).catch((e) => { document.getElementById('estado').textContent = 'A física não carregou: ' + e.message; });
+document.getElementById(antiga ? 'txtAntiga' : 'txtBoneco').style.display = 'block';
+const erro = (e) => { document.getElementById('estado').textContent = 'A física não carregou: ' + e.message; };
+if (antiga) import('./js/fisica.js?v=39').then((m) => m.abre(document.getElementById('tela'), ui)).catch(erro);
+else import('./js/boneco_tela.js?v=39').then((m) => m.abreBoneco(document.getElementById('tela'), ui)).catch(erro);
 </script>
 </body>
 </html>

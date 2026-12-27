@@ -13,7 +13,7 @@ A pasta `escritorio/` e o ramo `dados` são de outro projeto e não entram aqui.
 | **Compartilhar igual** (o que derivar continua aberto na mesma licença) | **0** de CC BY-SA, GPL ou parecidas | nenhum |
 | **Banco de dados aberto, ODbL** (o banco derivado continua aberto; ver destaque abaixo) | **5** | `js/osm.js`, os pontos em `js/shared.js`, `data/comercios_paulista.json`, parte de `data/quadras.json`, e o ramo `campo` (`comercios-paulista.json`) |
 | Só crédito (CC BY 4.0) | 16 modelos de veículo em 19 arquivos (10 tratados e em uso; 9 guardados em bruto, 3 deles a origem dos que estão em uso), mais os dados do Open-Meteo | tabelas abaixo |
-| Só manter o aviso de autoria e o texto da licença (MIT, Apache 2.0, OFL) | 4 | avatares Rocketbox, three.js, Rapier, fontes Barlow |
+| Só manter o aviso de autoria e o texto da licença (MIT, Apache 2.0, OFL) | 5 | avatares Rocketbox, three.js, Rapier, Jolt, fontes Barlow |
 | Nenhuma (CC0) | 20 | 3 céus e 12 texturas do Poly Haven, 5 texturas do ambientCG |
 | Termos de um serviço, não licença aberta | 2 | vozes do ElevenLabs; API do Open-Meteo |
 
@@ -58,6 +58,7 @@ Feitos por nós ou pelo Claude no Chrome por observação, sem material de terce
 |---|---|---|---|---|---|
 | three.js 0.160.0 e complementos (`three/addons`) | autores do three.js | jsDelivr | MIT | não | manter o aviso de autoria e a licença (já vêm no arquivo) |
 | Rapier 0.14.0 (`@dimforge/rapier3d-compat`), só no `fisica.html` | Dimforge | jsDelivr | Apache 2.0 | não | manter o aviso e a licença |
+| Jolt Physics (`jolt-physics` 1.1.2), só no `fisica.html` | Jorrit Rouwe e colaboradores | jsDelivr | MIT | não | manter o aviso de autoria e a licença |
 | Fontes Barlow e Barlow Condensed | Jeremy Tribby | Google Fonts | SIL Open Font License 1.1 | não | manter o crédito; não vender a fonte sozinha |
 
 ## Pessoas

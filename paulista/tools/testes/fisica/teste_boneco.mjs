@@ -1,0 +1,7 @@
+import initJolt from 'jolt-physics/wasm-compat'; import fs from 'node:fs';
+import { testes, Mundo, PECAS } from '/home/claude/paulista/js/boneco.js';
+const Jolt = await initJolt(), ESQ = JSON.parse(fs.readFileSync('/home/claude/paulista/data/esqueleto.json', 'utf8'));
+if (process.argv[2] === 'dev'){ const m = new Mundo(Jolt), b = m.boneco(ESQ.homem, 76, [0, .01, 0]); console.log('massa', b.massaTotal().toFixed(3), 'juntas', b.juntas.length, 'excesso em descanso', JSON.stringify(b.excesso()));
+  for (const p of b.pecas) console.log(p.nome.padEnd(11), p.massa.toFixed(2).padStart(6), 'kg', JSON.stringify(p.dim), 'centro', p.pos0.map((v) => v.toFixed(2)).join(' '));
+  for (let s = 0; s < 6; s++){ m.passo(60); const e = b.estado(), x = b.excesso(); console.log(`t ${m.t.toFixed(1)} s · v máx ${e.v.toFixed(2)} · menor y ${e.y.toFixed(3)} · tórax y ${b.porNome.torax.body.GetPosition().GetY().toFixed(2)} · excesso ${x.graus.toFixed(1)} (${x.junta}) · joelhoE ${(b.juntas.find((j) => j.nome === 'joelhoE').c.GetCurrentAngle() * 57.3).toFixed(0)} · cotoveloE ${(b.juntas.find((j) => j.nome === 'cotoveloE').c.GetCurrentAngle() * 57.3).toFixed(0)}`); }
+} else { const t0 = performance.now(), r = testes(Jolt, ESQ, { rapido: process.argv[2] === 'rapido' }); for (const x of r) console.log((x.ok ? 'PASSOU ' : 'FALHOU ') + x.nome + '\n        ' + JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k]) => k !== 'nome' && k !== 'ok')))); console.log('tempo total do teste:', ((performance.now() - t0) / 1000).toFixed(1), 's'); }
