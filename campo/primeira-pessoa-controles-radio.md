@@ -26,3 +26,6 @@ O que entra, de graça e sem risco:
 - **Som:** dentro do carro sai dos alto-falantes; de fora, abafado; outros carros passam com o rádio deles.
 - **Aplicativo de música no celular** (marca fictícia): toca as mesmas fontes no fone, a pé.
 - Nas opções: desligar a música do jogo, para quem prefere deixar o próprio tocador aberto por fora.
+
+## 4. Login para ouvir as próprias músicas (27/12, 13:40)
+O Victor quer que o jogador possa entrar com uma conta e ouvir as músicas dele. Spotify e YouTube Music continuam fora pelas regras deles; o SoundCloud exige conta paga para registrar aplicativo. Caminho gratuito e permitido a estudar: **Audius**. A documentação diz que a API é gratuita (10 pedidos por segundo, 500 mil por mês), que o catálogo pode ser usado em aplicativos ou jogos, e que há "Log in with Audius" por OAuth com PKCE para aplicativo de navegador, só com a chave pública. Exigem crédito ao artista. Sem login tocam paradas e listas públicas; com login, favoritos e listas do jogador. Conferir documentação e termos atuais antes de programar (recado DB).
