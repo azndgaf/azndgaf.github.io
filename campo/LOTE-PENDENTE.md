@@ -17,3 +17,10 @@ O Victor pediu (27/12, 15:08) para eu juntar um lote considerável antes de mand
 
 ## Já resolvido fora do lote
 - Voz do personagem: o Victor escolheu primeiro MarcusAlemao (15:23, recado DK) e trocou para **Lax Whisper**, da biblioteca do ElevenLabs, em tudo (15:32, recado DL). MarcusAlemao volta ao elenco dos pedestres. Pensamentos do personagem falados na mesma voz, com reverb leve.
+
+## Lote seguinte (aberto em 27/12, 16:36; os itens 1 a 7 acima já foram enviados no DN)
+
+1. **v45 medida no notebook**: guia em diagonal a ~20 km/h, no máximo 0,24 s com 2 rodas ou menos no chão; árvore em (-80, -21) de frente a 6,7 m/s, carro parou, tela normal, sem erro. Falta medir batida rápida e o canteiro central.
+2. **Paraciclos sem colisão (conferir)**: indo até essa árvore, o carro passou pela fileira de paraciclos em frente ao nº 1499 e o contador só registrou a batida na árvore. Devem parar ou entortar com o carro.
+3. **Interior repetido**: o café e a sorveteria do nº 1499 mostram estante de livros por dentro. Interior por tipo de comércio.
+4. **Roupa repetida**: duas mulheres iguais (camiseta rosa, jeans) a menos de 10 m uma da outra. Regra: nenhum par igual no mesmo quadro.
