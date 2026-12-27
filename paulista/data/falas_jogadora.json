@@ -475,6 +475,144 @@
    "texto": "É por isso que eu gosto daqui."
   },
   {
+   "id": "c079",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Tudo certo também, obrigada."
+  },
+  {
+   "id": "c080",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Vou levando, um dia de cada vez."
+  },
+  {
+   "id": "c081",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Tudo em paz por aqui também."
+  },
+  {
+   "id": "c082",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Na correria, mas tudo bem."
+  },
+  {
+   "id": "c083",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "E dizem que amanhã chove de novo."
+  },
+  {
+   "id": "c084",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Da próxima eu trago o guarda-chuva."
+  },
+  {
+   "id": "c085",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "E ainda falta muito verão pela frente."
+  },
+  {
+   "id": "c086",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Vou procurar uma sombra também."
+  },
+  {
+   "id": "c087",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Eu devia ter trazido mais uma blusa."
+  },
+  {
+   "id": "c088",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Tomara que ele apareça logo."
+  },
+  {
+   "id": "c089",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Aí quando vem, vêm três de uma vez."
+  },
+  {
+   "id": "c090",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Eu também tô sempre por aqui."
+  },
+  {
+   "id": "c091",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Essa avenida pega a gente mesmo."
+  },
+  {
+   "id": "c092",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Então bom descanso mais tarde."
+  },
+  {
+   "id": "c093",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Depois do café melhora."
+  },
+  {
+   "id": "c094",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Cedo assim a cidade é outra."
+  },
+  {
+   "id": "c095",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Então vai lá antes que encha."
+  },
+  {
+   "id": "c096",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Come bem, que a tarde é longa."
+  },
+  {
+   "id": "c097",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Café é o que move essa cidade."
+  },
+  {
+   "id": "c098",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Nada não, só queria dar um oi."
+  },
+  {
+   "id": "c100",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Boa sorte aí nas vendas."
+  },
+  {
+   "id": "c101",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Vou dar uma olhada, então."
+  },
+  {
+   "id": "c102",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Foi bom falar com alguém hoje."
+  },
+  {
    "id": "i001",
    "ato": "I",
    "texto": "Oi? A calçada tem mais gente!"
