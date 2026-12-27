@@ -99,3 +99,27 @@ Conferir o crédito real antes e avisar se não couber.
 - **Ferida no corpo:** camada de textura por região do avatar, ligada ao ponto e à força do impacto da física.
 - **Mutilação (membro separado):** não entra nesta etapa; exige refazer os modelos em partes. Fica como decisão futura.
 - Padrão ao instalar: nível 2. O nível vale para sangue e ferida; o comportamento das pessoas (pânico, fuga, denúncia, socorro) é o mesmo em todos.
+
+## 10. Cenário um pouco destrutível e marca de bala por superfície (pedido do Victor, 27/12 às 14:50)
+Cada superfície do mundo ganha uma etiqueta de material. O tiro consulta a etiqueta e escolhe marca, partícula, som e se atravessa ou ricocheteia.
+
+| Material | Marca | Efeito |
+|---|---|---|
+| Concreto e granito | cratera de 2 a 4 cm com lasca | nuvem de pó cinza, fragmentos; ricochete em ângulo raso (menos de 15 graus) |
+| Reboco | cratera rasa e maior, tijolo aparecendo no fundo | pó claro, pedaços caem |
+| Pastilha e azulejo | peças soltas em volta do furo | cacos caindo |
+| Vidro comum | furo com trincas em raio e em anel | no segundo ou terceiro tiro o pano quebra e cai em cacos |
+| Vidro temperado (vitrine, janela lateral de carro) | o pano inteiro se desfaz em grãos | chuva de grãos, vão aberto |
+| Vidro laminado (para-brisa) | furo com teia de trincas, não cai | fica opaco onde trincou |
+| Chapa de aço (lataria) | furo com borda afundada e anel de tinta lascada | faísca; atravessa e sai do outro lado |
+| Aço grosso (poste, gradil) | mossa com tinta lascada | faísca, ricochete |
+| Madeira e tronco | furo com farpas; casca arrancada | lascas |
+| Asfalto | cova pequena | pó escuro, ricochete |
+| Plástico (cone, lixeira) | furo limpo | o objeto se mexe com o impacto |
+| Água e poça | nada | respingo |
+
+- Marcas como decalques com relevo próprio, em fila de até 200 (as mais antigas somem primeiro); molham e brilham na chuva como o resto da superfície.
+- **Destruição em três degraus:** (1) marcas, em tudo; (2) objetos que quebram: vidros, lixeira, cone, placa, mesa e guarda-sol de ambulante, vidro de ponto de ônibus, paraciclo, partes de banca; poste e semáforo entortam ou caem com batida de carro forte; árvore solta folhas e galhos finos; (3) pedaços pré-cortados em quinas de prédio, colunas, muretas e canteiros, que lascam e soltam entulho, sem derrubar prédio.
+- Peças do degrau 3 cortadas antes, no Blender, por fratura em células; no jogo só trocam de inteiras para quebradas e viram corpos físicos.
+- Entulho e cacos têm peso, podem ser chutados e somem depois de um tempo ou quando a limpeza passa. A cidade conserta com o tempo (item já pedido: obras que reconstroem).
+- Carro em batida forte também quebra o que está no degrau 2.
