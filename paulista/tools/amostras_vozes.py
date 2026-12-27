@@ -114,9 +114,29 @@ if os.environ.get('MODO') == 'extras':
     FORA = {'Buzunga - Calm'}
     usadas = {v['id'] for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'vozes.json'), encoding='utf-8'))['vozes']}
     pop = lambda L: sorted([v for v in L if v['nome'] not in FORA and v['id'] not in usadas], key=lambda v: (-('convers' in v['uso'] or 'social' in v['uso']), -v['popular']))
-    crianca = lambda v: any(p in (v['descr'] + ' ' + v['nome']).lower() for p in ('child', 'criança', 'crianca', 'kid ', 'kids', 'infantil', 'menino', 'menina', 'little boy', 'little girl'))
-    grupos = [('mulher nordestina', pop([v for v in bib if v['sexo'] == 'female' and v['sotaque'] == 'nordestino'])[:2]), ('homem idoso', pop([v for v in bib if v['sexo'] == 'male' and v['idade'] == 'old'])[:2]),
-              ('mulher idosa', pop([v for v in bib if v['sexo'] == 'female' and v['idade'] == 'old'])[:2]), ('voz de criança (pela descrição da biblioteca)', pop([v for v in bib if crianca(v)])[:2])]
+    def busca(termos, sexo=None):
+        """Procura na biblioteca por palavra (o filtro por sotaque do ElevenLabs so tem 'brazilian'); so volta voz marcada como do Brasil."""
+        achadas = {}
+        for t in termos:
+            q = {'page_size': 50, 'language': 'pt', 'search': t}
+            if sexo:
+                q['gender'] = sexo
+            try:
+                d = req('/v1/shared-voices?' + urllib.parse.urlencode(q))
+            except Exception as e:  # noqa: BLE001
+                print('  busca falhou', t, e); continue
+            for v in d.get('voices', []):
+                if br(f"{v.get('accent')} {v.get('locale')}") and v['voice_id'] not in achadas:
+                    txt = f"{v.get('description')} {v.get('name')}"
+                    achadas[v['voice_id']] = {'id': v['voice_id'], 'nome': v.get('name'), 'sexo': v.get('gender') or sexo or '', 'idade': v.get('age') or '', 'uso': v.get('use_case') or '', 'sotaque': sotaque(txt), 'origem': 'biblioteca', 'previa': v.get('preview_url'), 'popular': int(v.get('usage_character_count_1y') or 0), 'descr': (v.get('description') or '')[:160]}
+        return list(achadas.values())
+    nord = [v for v in busca(['nordestina', 'nordeste', 'northeast', 'baiana', 'pernambucana', 'cearense', 'bahia', 'recife', 'paraibana'], 'female') if v['sotaque'] == 'nordestino']
+    # crianca: so vale voz descrita como de crianca; narradora adulta de conteudo infantil nao conta
+    eh_crianca = lambda v: any(p in (v['descr'] + ' ' + v['nome']).lower() for p in ('child voice', "child's voice", 'voz de criança', 'voz infantil', 'little boy', 'little girl', 'menino de', 'menina de', 'years old boy', 'years old girl', 'year-old boy', 'year-old girl', 'kid voice'))
+    cri = [v for v in busca(['criança', 'child', 'menino', 'menina', 'kid', 'infantil']) if eh_crianca(v)]
+    print('  candidatas a voz de crianca vistas (so entram as descritas como crianca):', len(cri))
+    grupos = [('mulher nordestina', pop(nord)[:2]), ('homem idoso', pop([v for v in bib if v['sexo'] == 'male' and v['idade'] == 'old'])[:2]),
+              ('mulher idosa', pop([v for v in bib if v['sexo'] == 'female' and v['idade'] == 'old'])[:2]), ('voz de criança (pela descrição da biblioteca)', pop(cri)[:2])]
     ex_path = os.path.join(SAIDA, 'amostras', 'extras.json'); os.makedirs(os.path.dirname(ex_path), exist_ok=True)
     ex = {'frase': FRASE, 'modelo': MODELO, 'grupos': []}
     total = len(FRASE) * sum(len(g) for _, g in grupos)
