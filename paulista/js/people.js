@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=42';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=43';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -112,6 +112,11 @@ export async function makePeople(scene, peds, contexto, liberaPele){
         body: std({ map: body, roughness: .66 }), head: std({ map: head, roughness: .52 }),
         opacity: std({ map: opa, alphaTest: .45, side: THREE.DoubleSide, roughness: .6 }),
       };
+      // esqueleto só dela para a pessoa que virou boneco físico (js/dirigir.js): os ossos passam a seguir as peças do motor de física
+      fabricaRig[a] = () => { const rig = SkeletonUtils.clone(models[a].scene), meshes = [];
+        rig.traverse((o) => { if (!o.isSkinnedMesh) return; const key = /head/i.test(o.material.name) ? 'head' : /opacity/i.test(o.material.name) ? 'opacity' : 'body'; if (key === 'opacity' && !opa){ o.visible = false; return; }
+          o.material = mats[key]; o.frustumCulled = false; o.userData.part = 'pedestres'; o.layers.set(CAMADA_PELE); o.isInstancedMesh = true; o.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(16), 16); o.instanceColor = null; o.count = 1; new THREE.Matrix4().toArray(o.instanceMatrix.array, 0); meshes.push(o); });
+        scene.add(rig); rig.updateMatrixWorld(true); return { rig, meshes }; };
       CLIPS[sex].forEach((cn, k) => {
         const rig = SkeletonUtils.clone(models[a].scene), mixer = new THREE.AnimationMixer(rig), act = mixer.clipAction(clipBy[cn]); act.play();
         const meshes = [];
@@ -185,6 +190,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   const fr = new THREE.Frustum(), pv = new THREE.Matrix4(), esf = new THREE.Sphere(new THREE.Vector3(), 1.6), cand = [], peleAntes = new Uint8Array(peds.length), pele = new Uint8Array(peds.length);
   let quadro = 0, nLonge = 0, nRefl = 0;
   const qCai = new THREE.Quaternion(), eixoX = new THREE.Vector3(1, 0, 0);
+  const fabricaRig = {};
   const poeFigura = (k, p, a, dx, dz, face) => {     // qual dos 4 retratos: o ângulo de onde a câmera vê a pessoa, no referencial dela
     const r = ((Math.round((Math.atan2(-dx, -dz) - face) / (Math.PI / 2)) % 4) + 4) % 4;
     posI.array[k * 3] = p.x; posI.array[k * 3 + 1] = groundH(p.x, p.z); posI.array[k * 3 + 2] = p.z; aCel.array[k * 4 + 2] = a * 4 + r; aCel.array[k * 4 + 3] = 2 * p.sc * (1 - .8 * (p.cai || 0)); };
@@ -200,6 +206,8 @@ export async function makePeople(scene, peds, contexto, liberaPele){
     // retratos: as figuras planas já podem aparecer (cedo). temPele: os avatares com esqueleto chegaram. assado: as duas coisas (é o "pronto" que os testes esperam)
     get retratos(){ return assado; }, get temPele(){ return temPele; }, get assado(){ return assado && temPele; }, pele: chegaPele, usar(renderer, camera){ usar({ renderer, camera }); },
     sexo(i){ return AVATARS[avatarDe[i]].sexo; },
+    rigBoneco(i){ const a = avatarDe[i]; if (!temPele || !fabricaRig[a]) return null; const r = fabricaRig[a](), ossos = {}; r.rig.traverse((o) => { if (o.isBone) ossos[o.name] = o; }); return { rig: r.rig, meshes: r.meshes, ossos, face: rosto(peds[i]) }; },
+    soltaRig(r){ scene.remove(r.rig); for (const m of r.meshes) if (m.skeleton) m.skeleton.dispose(); },
     vRapida(i){ return rapidoDe ? rapidoDe[i].speed : (Math.max(passoDe(avatarDe[i], 0), passoDe(avatarDe[i], 1)) || peds[i].v * 1.15); }, altura(i){ return 1.78 * peds[i].sc; },
     passos(){ return AVATARS.map((x, a) => ({ nome: x.nome, passo: groups.filter((g) => g.avatar === a && !g.idle).map((g) => +g.speed.toFixed(3)) })); },
     // na passada do reflexo do chão não há avatar com esqueleto (camada 1): quem está perto entra como figura plana, só ali
@@ -212,14 +220,14 @@ export async function makePeople(scene, peds, contexto, liberaPele){
       cand.length = 0; pele.fill(0);
       if (!temPele){ /* os esqueletos ainda não chegaram: todo mundo como figura plana */ }
       else if (!cam || !assado){ for (let i = 0; i < Math.min(n, 60); i++) pele[i] = 1; }       // sem câmera ou sem retratos prontos: tudo com esqueleto (só acontece em teste e nos primeiros instantes)
-      else { for (let i = 0; i < n; i++){ const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz; if (d2 > PERTO2) continue; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) continue; cand.push([d2 * (peleAntes[i] ? .72 : 1), i]); }
+      else { for (let i = 0; i < n; i++){ const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz; if (d2 > PERTO2 || p.boneco) continue; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) continue; cand.push([d2 * (peleAntes[i] ? .72 : 1), i]); }
         cand.sort((a, b) => a[0] - b[0]); for (let k = 0; k < Math.min(MAXPELE, cand.length); k++) pele[cand[k][1]] = 1; }
       peleAntes.set(pele);
       // 2) monta as listas: esqueleto para os escolhidos, figura plana para os outros até 300 m
       for (const g of groups){ g.n = 0; g.dmin = 1e9; }
       let ni = 0;
       for (let i = 0; i < n; i++){
-        const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, face = rosto(p), g = pele[i] ? grupoDe(p, i) : null;
+        const p = peds[i]; if (p.boneco) continue; const dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, face = rosto(p), g = pele[i] ? grupoDe(p, i) : null;
         if (!g || g.n >= 24){ if (cam && assado && d2 <= LONGE2) poeFigura(ni++, p, avatarDe[i], dx, dz, face); continue; }
         if (p.cai > 0){ q.setFromAxisAngle(up, p.caiYaw || 0); q.multiply(qCai.setFromAxisAngle(eixoX, p.cai * 1.5708)); M.compose(pos.set(p.x, groundH(p.x, p.z) + .14 * p.cai, p.z), q, sc.set(p.sc, p.sc, p.sc)); }      // caído: deitado no rumo da pancada (queda simples)
         else { q.setFromAxisAngle(up, face); M.compose(pos.set(p.x, groundH(p.x, p.z), p.z), q, sc.set(p.sc, p.sc, p.sc)); }
@@ -228,7 +236,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
       }
       nLonge = ni;
       // os que estão com esqueleto entram de novo no fim da lista, como figura plana, só para a passada do reflexo
-      if (cam && assado) for (let i = 0; i < n; i++){ if (!pele[i]) continue; const p = peds[i]; poeFigura(ni++, p, avatarDe[i], p.x - cx, p.z - cz, rosto(p)); }
+      if (cam && assado) for (let i = 0; i < n; i++){ if (!pele[i] || peds[i].boneco) continue; const p = peds[i]; poeFigura(ni++, p, avatarDe[i], p.x - cx, p.z - cz, rosto(p)); }
       nRefl = ni;
       // 3) ossos: só dos grupos que alguém está vendo de perto; além de 12 m, um quadro sim e um não (o tempo acumula, o passo não muda)
       let np = 0, ng = 0, no = 0;

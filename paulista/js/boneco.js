@@ -19,6 +19,8 @@ export const LIMITES = {
   quadril: { cone: [40, 70], torcao: 30, atrito: 3, avanco: 40 }, joelho: { min: -135, max: 4, atrito: 2 }, tornozelo: { cone: [15, 28], torcao: 10, atrito: 1 },
 };
 // as 15 peças: nome, peça-mãe, junta que liga as duas, fração de massa
+// torque máximo por junta, em N·m, para 76 kg (partida do recado CZ: referência geral de biomecânica, a calibrar)
+export const TORQUE = { quadril: 250, joelho: 220, tornozelo: 140, cintura: 250, peito: 250, pescoco: 40, ombro: 80, cotovelo: 70, punho: 15 };
 export const PECAS = [
   ['bacia', null, null, 'bacia'], ['abdomen', 'bacia', 'cintura', 'abdomen'], ['torax', 'abdomen', 'peito', 'torax'], ['cabeca', 'torax', 'pescoco', 'cabeca'],
   ['bracoE', 'torax', 'ombro', 'braco'], ['antebracoE', 'bracoE', 'cotovelo', 'antebraco'], ['maoE', 'antebracoE', 'punho', 'mao'],
@@ -65,7 +67,8 @@ export class Mundo {
 }
 
 export class Boneco {
-  constructor(mundo, Jt, massa, em, yaw, grupo){
+  // tonus (0 a 1): fração do torque máximo de cada junta usada por um motor que puxa para a pose de descanso (0 = sem motor, corpo de pano; laboratório usa 0)
+  constructor(mundo, Jt, massa, em, yaw, grupo, tonus = 0){
     PASSOS_V = AJUSTE.passosV; PASSOS_P = AJUSTE.passosP;
     const J = mundo.J; this.mundo = mundo; this.massa = massa; this.pecas = []; this.juntas = []; this.porNome = {}; this.em = em; this.yaw = yaw; this.Jt = Jt;
     this.juntaNoMundo = (n) => soma(giraY(Jt[n], yaw), em);       // onde uma junta do esqueleto estava quando o boneco nasceu
@@ -96,7 +99,8 @@ export class Boneco {
       if (L.min !== undefined){       // dobradiça (cotovelo e joelho): o eixo é perpendicular ao osso e à frente do corpo; ângulo positivo leva a ponta do osso para a frente
         const eixo = uni(cruz(mae.eixo, frente)), normal = uni(cruz(eixo, mae.eixo)), s = new J.HingeConstraintSettings(); s.mSpace = J.EConstraintSpace_WorldSpace;
         s.mPoint1 = s.mPoint2 = R(pt); s.mHingeAxis1 = s.mHingeAxis2 = V(eixo); s.mNormalAxis1 = s.mNormalAxis2 = V(normal); s.mLimitsMin = L.min * G; s.mLimitsMax = L.max * G; s.mMaxFrictionTorque = L.atrito * massa / 76; s.mNumVelocityStepsOverride = PASSOS_V; s.mNumPositionStepsOverride = PASSOS_P;
-        c = J.castObject(s.Create(mae.body, p.body), J.HingeConstraint); info = { tipo: 'dobradica', min: L.min, max: L.max }; J.destroy(s);
+        if (tonus > 0){ const tq = (TORQUE[p.junta] || 40) * tonus * massa / 76, m = s.mMotorSettings; m.mSpringSettings.mFrequency = 4; m.mSpringSettings.mDamping = 1; m.mMinTorqueLimit = -tq; m.mMaxTorqueLimit = tq; }
+        c = J.castObject(s.Create(mae.body, p.body), J.HingeConstraint); if (tonus > 0){ c.SetMotorState(J.EMotorState_Position); c.SetTargetAngle(0); } info = { tipo: 'dobradica', min: L.min, max: L.max }; J.destroy(s);
       } else {                        // balanço e torção: cone em torno do eixo de descanso, que no quadril fica 40 graus à frente da coxa (a perna vai muito mais para a frente do que para trás)
         const plano = uni(cruz(cruz(osso, ladoE), osso).some((v) => Math.abs(v) > 1e-6) ? sub(ladoE, esc(osso, ponto(ladoE, osso))) : frente);       // eixo de lado, perpendicular ao osso: girar em torno dele é ir para a frente e para trás
         const av = (L.avanco || 0) * G, eixo1 = av ? qGira(qEixo(plano, -av), osso) : osso;
@@ -104,11 +108,14 @@ export class Boneco {
         s.mTwistAxis1 = V(eixo1); s.mTwistAxis2 = V(osso); s.mPlaneAxis1 = s.mPlaneAxis2 = V(plano);
         s.mPlaneHalfConeAngle = L.cone[0] * G; s.mNormalHalfConeAngle = L.cone[1] * G;       // no Jolt, o ângulo "do plano" é o giro em torno do eixo normal (para os lados) e o "normal" é o giro em torno do eixo do plano (frente e trás)
         s.mTwistMinAngle = -L.torcao * G; s.mTwistMaxAngle = L.torcao * G; s.mMaxFrictionTorque = L.atrito * massa / 76; s.mNumVelocityStepsOverride = PASSOS_V; s.mNumPositionStepsOverride = PASSOS_P;
-        c = J.castObject(s.Create(mae.body, p.body), J.SwingTwistConstraint); info = { tipo: 'cone', cone: L.cone, torcao: L.torcao }; J.destroy(s);
+        if (tonus > 0){ const tq = (TORQUE[p.junta] || 40) * tonus * massa / 76; for (const m of [s.mSwingMotorSettings, s.mTwistMotorSettings]){ m.mSpringSettings.mFrequency = 4; m.mSpringSettings.mDamping = 1; m.mMinTorqueLimit = -tq; m.mMaxTorqueLimit = tq; } }
+        c = J.castObject(s.Create(mae.body, p.body), J.SwingTwistConstraint); if (tonus > 0){ c.SetSwingMotorState(J.EMotorState_Position); c.SetTwistMotorState(J.EMotorState_Position); const qi = new J.Quat(0, 0, 0, 1); c.SetTargetOrientationCS(qi); J.destroy(qi); } info = { tipo: 'cone', cone: L.cone, torcao: L.torcao }; J.destroy(s);
       }
       mundo.ps.AddConstraint(c); this.juntas.push({ nome: p.junta + (/[ED]$/.test(p.nome) ? p.nome.slice(-1) : ''), filha: p.nome, c, ...info });
     }
   }
+  // tira o boneco do mundo (juntas e peças)
+  tira(){ const m = this.mundo; for (const j of this.juntas) m.ps.RemoveConstraint(j.c); for (const p of this.pecas){ m.bi.RemoveBody(p.body.GetID()); m.bi.DestroyBody(p.body.GetID()); } this.pecas = []; this.juntas = []; }
   massaTotal(){ let m = 0; for (const p of this.pecas) m += 1 / p.body.GetMotionProperties().GetInverseMass(); return m; }
   // a maior velocidade entre as peças (m/s) e a menor altura de centro de peça (m)
   estado(){ let v = 0, y = 9, giro = 0; for (const p of this.pecas){ const b = p.body, l = b.GetLinearVelocity(), s = Math.hypot(l.GetX(), l.GetY(), l.GetZ()); if (s > v) v = s; const a = b.GetAngularVelocity(), w = Math.hypot(a.GetX(), a.GetY(), a.GetZ()); if (w > giro) giro = w; const py = b.GetPosition().GetY(); if (py < y) y = py; } return { v, y, giro }; }

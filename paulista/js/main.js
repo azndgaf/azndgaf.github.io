@@ -1,15 +1,15 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=42';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=42';
-import { makeEnv, MODES } from './env.js?v=42';
-import { assetsReady } from './assets.js?v=42';
-import { buildCity, vents, updateTrees } from './city.js?v=42';
-import { makeGround } from './ground.js?v=42';
-import { makeAtmosphere } from './atmos.js?v=42';
-import { makeLife } from './life.js?v=42';
-import { fazMotoristas } from './motoristas.js?v=42';
-import { fazVozes } from './vozes.js?v=42';
-import { fazDirigir } from './dirigir.js?v=42';
+import { makeSunShadow } from './shadow.js?v=43';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=43';
+import { makeEnv, MODES } from './env.js?v=43';
+import { assetsReady } from './assets.js?v=43';
+import { buildCity, vents, updateTrees } from './city.js?v=43';
+import { makeGround } from './ground.js?v=43';
+import { makeAtmosphere } from './atmos.js?v=43';
+import { makeLife } from './life.js?v=43';
+import { fazMotoristas } from './motoristas.js?v=43';
+import { fazVozes } from './vozes.js?v=43';
+import { fazDirigir } from './dirigir.js?v=43';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -502,6 +502,7 @@ function debugText(){
   $('dbg').textContent = [
     `placa de vídeo: ${PLACA.curto} (${PLACA.tipo}; ${META.texto})`,
     `cérebro (tecla I mostra): ${life.cerebro.compras} compras no ambulante · ${life.cerebro.encontros} encontros de conhecidos · ${life.cerebro.olharam} pararam para olhar batida`,
+    ...(dirigir.ativo ? [`bonecos físicos: ${dirigir.bonecos.length}/8 agora · ${dirigir.bonecosFeitos} até aqui · ${dirigir.bonecoMs.toFixed(2)} ms por quadro para vestir a pele`] : []),
     ...(dirigir.ativo ? [`batidas ${dirigir.batidas} (a mais forte: ${dirigir.maiorBatida.toFixed(1)} m/s) · carros batidos com peso ${dirigir.batidos.length}/8 · pessoas: ${life.atropelados} derrubadas, ${life.fugas} fugiram, ${life.caidos} no chão`] : []),
     ...(dirigir.ativo && dirigir.estado ? [`carro: ${(dirigir.estado.v * 3.6).toFixed(0)} km/h · marcha ${dirigir.estado.marcha} · ${Math.round(dirigir.estado.rpm)} rpm · molas ${dirigir.meu.sus4.map((v) => (v * 100).toFixed(0)).join(' ')} cm · rodas no chão ${dirigir.estado.rodas.filter((r) => r.chao).length}/4 · física ${dirigir.passoMs.toFixed(2)} ms por quadro · ${dirigir.corposParados} corpos parados`] : []),
     `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
@@ -621,6 +622,14 @@ function start(d){
   window.__carroPose = poseCarro;
   // a física do carro (3 MB) chega em segundo plano, depois do cenário, para o F responder na hora
   Promise.all([assetsReady, life.carsReady]).then(() => setTimeout(() => dirigir.carregar(), STILL ? 0 : 2500));
+  // ?teste=atropelo: você fica a pé na esquina; um carro vem sozinho pela travessa e atinge um adulto parado na frente dele (boneco físico). Depois o carro é seu (F).
+  if (Q.get('teste') === 'atropelo') life.carsReady.then(() => dirigir.carregar()).then(async (ok) => { if (!ok || !life.cars) return;
+    for (let k = 0; k < 240 && !(life.people && life.people.temPele); k++) await new Promise((r) => setTimeout(r, 250));
+    const cand = life.vehicles.filter((v) => { const m = life.cars.modelos[v.model]; return m && m.tipo < 3 && m.rodas; }), c = cand.find((v) => life.cars.modelos[v.model].id === 'hyundai-hb20') || cand[0]; if (!c) return;
+    P.set(-45.5, groundH(-45.5, -20.5) + EYE, -20.5); yaw = lastYaw = 1.084; pitch = -.12; fly = false; vel.set(0, 0, 0);
+    dirigir.estaciona(c, -54, -44, -Math.PI / 2); const quem = life.plantar(-54, -30, 40); window.__atropelo = { quem };
+    toast('Teste do boneco físico: o carro branco vem sozinho pela travessa e atinge a pessoa parada. I mostra o que ela pensa; depois, F entra no carro.', 9);
+    setTimeout(() => dirigir.demo(3.4), STILL ? 0 : 2500); });
   // ?teste=dirigir: abre a pé ao lado de um carro parado na travessa do nº 1525 (fora do trânsito), de frente para a avenida. F entra.
   if (Q.get('teste') === 'dirigir') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return;
     const ids = ['hyundai-hb20', 'vw-voyage', 'fiat-uno'], cand = life.vehicles.filter((v) => { const m = life.cars.modelos[v.model]; return m && m.tipo < 3 && m.rodas; }), c = cand.find((v) => life.cars.modelos[v.model].id === (Q.get('modelo') ? life.cars.modelos.find((m) => m.id.includes(Q.get('modelo')))?.id : ids[0])) || cand[0]; if (!c) return;

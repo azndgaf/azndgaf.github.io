@@ -2,15 +2,20 @@
 // O carro do jogador é um veículo do motor Jolt (js/veiculo.js): motor, câmbio, diferencial, suspensão e pneu por roda.
 // O mundo físico é montado com o que a avenida já tem: pista, calçadas, canteiro, caixas de colisão (prédios, bancas, postes) e troncos.
 // Os outros carros do trânsito entram como corpos levados pelo trânsito: o jogador bate neles, mas eles ainda não reagem (isso é a próxima versão).
-import { THREE, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=42';
-import { banco } from './motoristas.js?v=42';
-import { MundoV, Carro } from './veiculo.js?v=42';
+import { THREE, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=43';
+import { banco } from './motoristas.js?v=43';
+import { MundoV, Carro } from './veiculo.js?v=43';
+import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=43';
+// osso do avatar que segue cada peça do boneco físico (o mesmo mapa do laboratório, js/boneco_tela.js)
+const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spine2', cabeca: 'Bip01_Head', bracoE: 'Bip01_L_UpperArm', antebracoE: 'Bip01_L_Forearm', maoE: 'Bip01_L_Hand', bracoD: 'Bip01_R_UpperArm', antebracoD: 'Bip01_R_Forearm', maoD: 'Bip01_R_Hand',
+  coxaE: 'Bip01_L_Thigh', pernaE: 'Bip01_L_Calf', peE: 'Bip01_L_Foot', coxaD: 'Bip01_R_Thigh', pernaD: 'Bip01_R_Calf', peD: 'Bip01_R_Foot' };
 
 const RAIO = 3.6, PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), volta = (a) => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
 
 export function fazDirigir(life){
   let Jolt = null, mundo = null, carga = null, erro = '', meu = null, dirigindo = false, est = null, tombadoT = 0, passoMs = 0;
   let camModo = 0, camYaw = 0, camPitch = -.16, olhaT = 9, rumoCam = 0, som = null, batidas = 0, maiorBatida = 0;
+  const bonecos = [], qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), vb = new THREE.Vector3(); let ESQ = null, grupoB = 0, bonecosFeitos = 0, autoT = 0, bonecoMs = 0, piorY = 9, piorJunta = 0;
   const npc = [], sons = [], perigos = [];       // carros do trânsito que viraram corpo de verdade depois de uma batida (no máximo 8); sons a tocar; carros de que as pessoas têm de fugir
   const cin = new Map(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v = new THREE.Vector3(), um = new THREE.Vector3(1, 1, 1), eu = new THREE.Euler(0, 0, 0, 'YXZ');
   const infoDe = (c) => life.cars && life.cars.modelos[c.model];
@@ -18,11 +23,15 @@ export function fazDirigir(life){
 
   function carregar(){
     if (carga) return carga;
-    carga = import('jolt-physics').then((m) => m.default()).then((J) => { Jolt = J; monta(); return true; }).catch((e) => { erro = String(e && e.message || e); console.warn('Física do carro não carregou:', erro); carga = null; return false; });
+    carga = Promise.all([import('jolt-physics').then((m) => m.default()), fetch('data/esqueleto.json').then((r) => r.ok ? r.json() : null).catch(() => null)]).then(([J, esq]) => { Jolt = J; ESQ = esq; monta(); return true; }).catch((e) => { erro = String(e && e.message || e); console.warn('Física do carro não carregou:', erro); carga = null; return false; });
     return carga;
   }
   function monta(){
     mundo = new MundoV(Jolt); const E = 470;
+    // o mundo do carro passa a aceitar o boneco articulado do laboratório: mesmo jeito de criar peça e a mesma tabela de quem não colide com quem dentro do corpo
+    mundo.filtro = new Jolt.GroupFilterTable(PECAS.length); mundo._corpo = MundoB.prototype._corpo; { const ix = (n) => PECAS.findIndex((q) => q[0] === n); PECAS.forEach(([n, pai], i) => { if (pai) mundo.filtro.DisableCollision(i, ix(pai)); });
+      for (const [a, b] of [['abdomen', 'coxaE'], ['abdomen', 'coxaD'], ['torax', 'cabeca'], ['coxaE', 'coxaD'], ['bacia', 'torax'], ['abdomen', 'bracoE'], ['abdomen', 'bracoD']]) mundo.filtro.DisableCollision(ix(a), ix(b)); }
+    life.aoAtropelar = viraBoneco;
     mundo.estatico(-E, E, -2, 0, -260, 260);                                                   // a pista
     for (const s of [1, -1]){                                                                  // calçadas, abertas onde há rua transversal
       const cortes = STREETS.filter(([, , sd]) => sd === 0 || sd === s).map(([x, hw]) => [x - hw, x + hw]).sort((a, b) => a[0] - b[0]); let x0 = -E;
@@ -32,6 +41,39 @@ export function fazDirigir(life){
     for (const b of boxes){ if ((b[5] || 0) > 2.2 || b[4] < .3 || b[1] - b[0] < .05 || b[3] - b[2] < .05) continue; mundo.estatico(b[0], b[1], b[5] || 0, Math.min(b[4], 12), b[2], b[3]); }      // prédios, bancas, postes, bancos
     for (const t of trees) mundo.cilindro(t[0], t[1], .24, 4);                                 // troncos
     for (const [a, b, c, d] of [[-346, -341, -200, 200], [341, 346, -200, 200], [-346, 346, -118, -113], [-346, 346, 64, 69]]) mundo.estatico(a, b, 0, 8, c, d);      // fim do trecho construído
+  }
+
+  /* ---------- BONECO FÍSICO NA AVENIDA (recado DA b): quem é atingido por um carro vira o boneco de 15 peças do laboratório, com tônus (motores fracos nas juntas), dentro do mesmo mundo do carro.
+     A pele é um esqueleto só dela, cujos ossos seguem as peças. No máximo 8 ao mesmo tempo; criança nunca. Quem não cabe no limite continua na queda simples. ---------- */
+  function segue(x){
+    for (const l of x.liga){ const rr = l.p.body.GetRotation(), rq = [rr.GetX(), rr.GetY(), rr.GetZ(), rr.GetW()], w = qMul(rq, l.dif); l.o.parent.getWorldQuaternion(qa); qb.set(w[0], w[1], w[2], w[3]); l.o.quaternion.copy(qa.invert().multiply(qb)); l.o.updateWorldMatrix(false, false);
+      if (l.o === x.ob){ const t = l.p.body.GetPosition(), d = qGira(rq, x.local); vb.set(t.GetX() + d[0], t.GetY() + d[1], t.GetZ() + d[2]); x.ob.parent.worldToLocal(vb); x.ob.position.copy(vb); x.ob.updateWorldMatrix(false, false); } }
+  }
+  // o boneco acaba: a pessoa volta a ser desenhada deitada do jeito simples, no lugar e no rumo em que o corpo parou, e levanta depois (ou fica, se a pancada foi forte)
+  function termina(x, fica){
+    const pb = x.b.porNome.bacia.body.GetPosition(), pc = x.b.porNome.cabeca.body.GetPosition(), dx = pc.GetX() - pb.GetX(), dz = pc.GetZ() - pb.GetZ(), yaw = Math.atan2(dx, dz), p = x.p;
+    p.caiYaw = yaw; p.x = pb.GetX() - Math.sin(yaw) * .9; p.z = pb.GetZ() - Math.cos(yaw) * .9; p.cai = 1; p.boneco = false; p.caiT = fica ? 1e9 : 3 + Math.random() * 3; p.paraT = Math.min(p.caiT, 1e6); p.kx = 0; p.kz = 0; life.acordaCaidos();
+    x.b.tira(); life.people.soltaRig(x.r);
+  }
+  function viraBoneco(i, p, g){
+    if (!ESQ || !life.people || !life.people.rigBoneco || p.crianca) return false;
+    if (bonecos.length >= 8){ const k = bonecos.findIndex((x) => x.parado); if (k < 0) return false; termina(bonecos[k], bonecos[k].forte); bonecos.splice(k, 1); }
+    const r = life.people.rigBoneco(i); if (!r) return false;
+    const fem = life.people.sexo(i) === 'f', massa = fem ? 58 : 76; let b;
+    try { b = new Boneco(mundo, ESQ[fem ? 'mulher' : 'homem'], massa, [p.x, groundH(p.x, p.z) + .03, p.z], r.face, ++grupoB, .18); } catch (e){ console.warn('boneco físico não nasceu:', e); life.people.soltaRig(r); return false; }
+    const l = new Jolt.Vec3(g.vx * .75, 1.1, g.vz * .75); for (const pc of b.pecas) pc.body.SetLinearVelocity(l); Jolt.destroy(l);
+    const q4 = new THREE.Quaternion(), qy = [0, Math.sin(r.face / 2), 0, Math.cos(r.face / 2)], liga = [];
+    for (const pc of b.pecas){ const o = r.ossos[OSSO[pc.nome]]; if (!o) continue; o.getWorldQuaternion(q4); liga.push({ p: pc, o, dif: qMul(qInv(pc.q0), qMul(qy, [q4.x, q4.y, q4.z, q4.w])) }); }
+    const prof = (o) => { let n = 0; while (o.parent){ n++; o = o.parent; } return n; }; liga.sort((u, w) => prof(u.o) - prof(w.o));
+    const bac = b.porNome.bacia, jm = b.juntaNoMundo('Pelvis'), local = qGira(qInv(bac.q0), [jm[0] - bac.pos0[0], jm[1] - bac.pos0[1], jm[2] - bac.pos0[2]]);
+    const x = { i, p, b, r, liga, local, ob: r.ossos[OSSO.bacia], t: 0, quieto: 0, parado: false, forte: p.caiT > 1e8, vKmh: g.v * 3.6 }; bonecos.push(x); bonecosFeitos++; segue(x); return true;
+  }
+  function passoBonecos(dt){
+    if (!bonecos.length) return; const t0 = performance.now();
+    for (let k = bonecos.length - 1; k >= 0; k--){ const x = bonecos[k]; x.t += dt; segue(x); const bp = x.b.porNome.bacia.body.GetPosition(); x.p.x = bp.GetX(); x.p.z = bp.GetZ();
+      const e = x.b.estado(); if (e.v < .25) x.quieto += dt; else x.quieto = 0; x.parado = x.quieto > 1 || x.t > 9; if (e.y < piorY) piorY = e.y; x.v = e.v; x.y = e.y;
+      if (x.parado && !x.forte && x.t > 2.5){ termina(x, false); bonecos.splice(k, 1); } }
+    bonecoMs += (performance.now() - t0 - bonecoMs) * .1;
   }
 
   // distância do ponto ao retângulo do carro (0 = encostado)
@@ -93,16 +135,18 @@ export function fazDirigir(life){
   function passo(dt, k){
     if (!mundo || !meu || dt <= 0) return; dt = Math.min(dt, 1 / 12);      // abaixo de 12 quadros por segundo o carro anda em câmera lenta, para o passo da física nunca passar de 1/120 s
     const t0 = performance.now(), n = clamp(Math.round(dt * 120), 1, 10), h = dt / n, c = meu.c;
-    const w = dirigindo && !!k.KeyW, s = dirigindo && !!k.KeyS, lado = dirigindo ? (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0) : 0, mao = !dirigindo || !!k.Space;
+    const auto = autoT > 0; if (auto) autoT -= dt;
+    const w = auto || (dirigindo && !!k.KeyW), s = dirigindo && !!k.KeyS, lado = dirigindo ? (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0) : 0, mao = auto ? false : (!dirigindo || !!k.Space);
     transito(dt);
     // quem está prestes a ser tocado por um carro com peso (o do jogador ou um já batido) passa a ter peso também
     const dins = [meu, ...npc];
     for (const d of dins){ if (d.c.v < .8 && d !== meu) continue; const yd = d.c.yawF || 0, folga = .35 + d.c.v * .22;
       for (const o of life.vehicles){ if (o.din || o.fora || Math.abs(o.x - d.c.x) > 16 || Math.abs(o.z - d.c.z) > 16) continue; const io = infoDe(o); if (!io) continue; if (d === meu && d.c.v < .8 && o.v < .8) continue;
         if (toca(d.c, yd, d.info, o, rumoDe(o), io, folga + o.v * .22)) converte(o); } }
-    for (let i = 0; i < n; i++){ if (dirigindo) meu.fis.comando(w, s, lado, mao, h); else meu.fis.entrada(0, 0, 1, true, h);
+    for (let i = 0; i < n; i++){ if (dirigindo || auto) meu.fis.comando(w, s, lado, mao, h); else meu.fis.entrada(0, 0, 1, true, h);
       for (const m of npc) m.fis.entrada(0, 0, 1, m.c.v < .5, h);                                // o motorista do carro atingido pisa no freio
       mundo.passo(h); }
+    passoBonecos(dt);
     le(); c.brake = dirigindo && (mao || (s && est.v > .6) || (w && est.v < -.6)); for (const m of npc) leUm(m);
     // pancada: mudança brusca de velocidade (mais do que freio e motor conseguem) em qualquer carro com peso
     perigos.length = 0;
@@ -160,7 +204,9 @@ export function fazDirigir(life){
   }
 
   return {
-    carregar, maisPerto, get pronto(){ return !!mundo; }, get erro(){ return erro; }, get dirigindo(){ return dirigindo; }, get ativo(){ return !!meu; }, get meu(){ return meu && meu.c; }, get estado(){ return est; }, get camModo(){ return camModo; }, get passoMs(){ return passoMs; }, get corposParados(){ return mundo ? mundo.nEst : 0; }, get batidos(){ return npc.map((m) => ({ c: m.c, estado: m.estado, t: m.t })); }, get batidas(){ return batidas; }, get maiorBatida(){ return maiorBatida; },
+    carregar, maisPerto, get pronto(){ return !!mundo; }, get erro(){ return erro; }, get dirigindo(){ return dirigindo; }, get ativo(){ return !!meu; }, get meu(){ return meu && meu.c; }, get estado(){ return est; }, get camModo(){ return camModo; }, get passoMs(){ return passoMs; }, get corposParados(){ return mundo ? mundo.nEst : 0; }, get batidos(){ return npc.map((m) => ({ c: m.c, estado: m.estado, t: m.t })); }, get batidas(){ return batidas; }, get bonecos(){ return bonecos.map((x) => ({ i: x.i, t: x.t, v: x.v, y: x.y, parado: x.parado, forte: x.forte, kmh: x.vKmh, excesso: x.b.excesso() })); }, get bonecosFeitos(){ return bonecosFeitos; }, get bonecoMs(){ return bonecoMs; }, get piorY(){ return piorY; },
+    // endereço de teste: o carro anda sozinho por alguns segundos (pé embaixo, sem ninguém ao volante)
+    demo(seg){ autoT = seg; }, get maiorBatida(){ return maiorBatida; },
     passo(dt, k){ passo(dt, k); if (est) est.pedal = dirigindo && (k.KeyW || k.KeyS) ? 1 : 0; }, camera, audio,
     // entra no carro c (ou no mais próximo de x, z). Devolve o carro, ou null se não há carro ao alcance ou a física ainda não chegou.
     entra(c){ if (!mundo || !c) return null; pega(c); dirigindo = true; camYaw = 0; camPitch = camModo ? -.04 : -.16; olhaT = 9; c.semMotorista = camModo === 1; return c; },

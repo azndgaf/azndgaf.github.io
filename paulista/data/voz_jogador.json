@@ -9,7 +9,14 @@
   "m": 773,
   "f": 200
  },
- "escolhida": null,
+ "escolhida": {
+  "nome": "MarcusAlemao - Warm, Casual",
+  "id": "5IjRROLPhTcQfWNFH7GD",
+  "sexo": "m",
+  "sotaque": "paulistano",
+  "quando": "27/12/2026 15:23",
+  "nota": "escolha do Victor (recado DK); não é uma das 10 candidatas novas: já estava aprovada no elenco dos pedestres e sai de lá"
+ },
  "candidatas": [
   {
    "n": 1,

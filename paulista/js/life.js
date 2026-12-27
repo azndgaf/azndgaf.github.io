@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=42';
-import { makePeople } from './people.js?v=42';
-import { QUADRAS } from './quadras.js?v=42';
-import { makeCars } from './cars.js?v=42';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=43';
+import { makePeople } from './people.js?v=43';
+import { QUADRAS } from './quadras.js?v=43';
+import { makeCars } from './cars.js?v=43';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -342,7 +342,7 @@ export function makeLife(scene, GU, atmos){
     if (p.chuvaAte > tVida) return 'apertando o passo na chuva'; if (p.pressaT > 0) return 'andando com pressa';
     return f.fome > .8 ? 'andando, com fome' : 'andando';
   }
-  let perigos = [], atropelados = 0, fugas = 0, nCaidos = 0;
+  let perigos = [], atropelados = 0, fugas = 0, nCaidos = 0, aoAtropelar = null;
   function updatePeds(dt){
     // entra e sai gente aos poucos, sempre longe da câmera, para ninguém aparecer do nada na frente do jogador
     tVida += dt;
@@ -360,7 +360,8 @@ export function makeLife(scene, GU, atmos){
         const dx = p.x - g.x, dz = p.z - g.z, lx = dx * g.ux + dz * g.uz, lz = -dx * g.uz + dz * g.ux, s = lz >= 0 ? 1 : -1, frente = vf >= 0 ? lx : -lx;
         if (Math.abs(lx) < g.hl + .25 && Math.abs(lz) < g.hw + .25){
           if (p.crianca || (p.lider !== undefined && p.lider < n) || g.v < 2){ const e = g.hw + .35 - Math.abs(lz); p.x += -g.uz * s * e; p.z += g.ux * s * e; }
-          else { p.caiT = g.v > 9 ? 1e9 : 6 + g.v * 1.3; p.cai = p.cai || 0; p.kx = g.vx * .6; p.kz = g.vz * .6; p.caiYaw = Math.atan2(g.vx, g.vz); p.paraT = Math.min(p.caiT, 1e6); atropelados++; nCaidos++; }
+          else { p.caiT = g.v > 9 ? 1e9 : 6 + g.v * 1.3; p.cai = p.cai || 0; p.kx = g.vx * .6; p.kz = g.vz * .6; p.caiYaw = Math.atan2(g.vx, g.vz); p.paraT = Math.min(p.caiT, 1e6); atropelados++; nCaidos++;
+            if (aoAtropelar && aoAtropelar(i, p, g)){ p.boneco = true; p.kx = 0; p.kz = 0; } }
           continue; }
         // quem está no caminho percebe o carro a uns 0,75 s de distância, leva de 0,35 a 0,67 s para reagir (cada um o seu tempo) e só então sai para o lado, a 3,2 m/s: devagar todos escapam; depressa, quem está bem na frente não dá tempo
         if (frente > 0 && frente < 2 + g.v * .75 && Math.abs(lz) < g.hw + 1.4){ if (!(p.alertaAte > tVida)){ p.reageEm = tVida + .35 + (i % 5) * .08; fugas++; } p.alertaAte = tVida + 1; p.pressaT = 1.5;
@@ -433,7 +434,9 @@ export function makeLife(scene, GU, atmos){
     tomar(c){ if (c.fora) return; const l = lanesMap.get(c.lane); if (l){ const k = l.indexOf(c); if (k >= 0) l.splice(k, 1); } c.fora = true; c.antiga = null; c.zAlvo = undefined; c.vlat = 0; c.rumo = 0; c.rumoM = 0; c.pitch = 0; c.ux = c.dir; c.uz = 0; },
     // o carro batido volta para o trânsito, na faixa mais próxima da mão em que está
     devolver(c, mao){ const az = Math.abs(c.z); let k = 0; for (let i = 1; i < 4; i++) if (Math.abs(L.LANES[i] - az) < Math.abs(L.LANES[k] - az)) k = i; c.dir = mao; c.lane = mao * (k + 1); let l = lanesMap.get(c.lane); if (!l){ l = []; lanesMap.set(c.lane, l); lanes.push(l); } l.push(c); c.fora = false; c.zAlvo = mao * L.LANES[k]; c.vlat = 0; c.espera = 20; c.v = 0; c.brake = false; },
-    set perigos(v){ perigos = v || []; }, set batida(v){ batida = v ? { x: v.x, z: v.z, t: tVida } : null; },
+    set perigos(v){ perigos = v || []; },
+    // endereço de teste: põe um adulto parado num ponto (longe da câmera ele é buscado; nunca criança, ambulante ou quem anda acompanhado)
+    plantar(x, z, seg){ for (let i = 0; i < nAtivos; i++){ const p = peds[i]; if (p.v > 0 && !p.crianca && !p.vendedor && p.lider === undefined && p.seg === undefined && !(p.caiT > 0)){ p.x = x; p.z = z; p.z0 = z; p.paraT = seg; return i; } } return -1; }, set aoAtropelar(f){ aoAtropelar = f; }, acordaCaidos(){ nCaidos++; }, set batida(v){ batida = v ? { x: v.x, z: v.z, t: tVida } : null; },
     get cerebro(){ return { compras, encontros, olharam }; },
     // o que as pessoas mais próximas da câmera estão pensando e fazendo (tecla I): [{ x, y, z, txt }]
     pensamentos(cam, max = 24){ const out = [], cx = cam.position.x, cz = cam.position.z; for (let i = 0; i < nAtivos; i++){ const p = peds[i], d2 = (p.x - cx) * (p.x - cx) + (p.z - cz) * (p.z - cz); if (d2 < 1100 && p.ficha) out.push([d2, i]); }
