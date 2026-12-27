@@ -154,7 +154,9 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
       if (mode === 'vivo') liveTarget(); else fixedTarget(); text();
     },
     shiftClock(hours){ clockOff += hours * 3600e3; if (mode === 'vivo') liveTarget(); else fixedTarget(); text(); },
-    horaTxt(){ return hhmm(agora()); }, _mock(j){ live = j; liveAt = new Date(); liveErr = ''; lastFetch = Date.now(); if (mode === 'vivo'){ liveTarget(); text(); } },
+    horaTxt(){ return hhmm(agora()); },
+    // hora e dia da semana que a cena representa (horário de São Paulo): no Ao vivo e com hora simulada, o relógio; na noite fixa, 21 h de dia útil; nos outros testes, 13 h de dia útil
+    horaCena(){ if (mode !== 'vivo' && !clockOff) return { h: mode === 'noite' ? 21 : (mode === 'tarde' ? 17.5 : 13), dia: 3 }; const d = new Date(agora().getTime() - 3 * 3600e3); return { h: d.getUTCHours() + d.getUTCMinutes() / 60, dia: d.getUTCDay() }; }, _mock(j){ live = j; liveAt = new Date(); liveErr = ''; lastFetch = Date.now(); if (mode === 'vivo'){ liveTarget(); text(); } },
     // aproxima o estado atual do alvo (transição suave) e envia aos shaders
     update(dt, t, snap){
       const k = !cur || snap ? 1 : 1 - Math.exp(-dt * .9);

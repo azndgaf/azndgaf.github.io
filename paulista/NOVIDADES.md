@@ -4,6 +4,7 @@ Uma linha por versão, da mais nova para a mais antiga. O número aparece no can
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| v22 | 27/12/2026 | Calçada cheia conforme a hora: até 420 pessoas no trecho (pico no almoço e no fim da tarde, madrugada quase vazia, menos gente com chuva), desviando do recuo dos prédios. Painel de depuração mostra quantas pessoas há na rua e o tempo de processador por parte. A resolução volta a subir sozinha quando sobra fps. Ônibus mais longe do meio-fio. Menos trabalho de processador por quadro. |
 | v21 | 27/12/2026 | Térreos reais, lote por lote: onde na avenida de verdade não há loja, a fileira de lojinhas sumiu (torres com lobby, base de pedra, pilotis, tapume de obra). Entraram a loja de departamento com marquise na cor da marca, a arcada de colunas creme, a marquise marrom, a loja preta com telão de LED e o letreiro no topo. Toldos agora ficam abaixo do letreiro; as placas penduradas tortas saíram. |
 | v20 | 27/12/2026 | Correção do desempenho que caiu na v18: as pessoas de longe voltam a ser figura plana no jogo de verdade (só estavam no meu teste), no máximo 8 pessoas com esqueleto por vez e só na frente da câmera, nenhuma no reflexo do chão. Carros leves no reflexo. Barra de carga na tela e pessoas baixadas depois do cenário. |
 | v19 | 27/12/2026 | As rodas giram na velocidade do carro, em carros, ônibus e moto; a carroceria mergulha um pouco na freada. Telão da FIESP desligado de dia. Roda do ônibus sem o azul e o verde. Três pessoas que apareciam sem a textura do rosto ou da roupa foram corrigidas. |

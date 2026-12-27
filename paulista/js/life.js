@@ -1,6 +1,7 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
 import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet, LAMP, ENVU } from './shared.js';
 import { makePeople } from './people.js';
+import { QUADRAS } from './quadras.js';
 import { makeCars } from './cars.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -57,7 +58,7 @@ export function makeLife(scene, GU, atmos){
     for (const dir of [1, -1]){
       L.LANES.forEach((lz, li) => {
         const bus = li === 3, n = bus ? 2 : 5, v0 = (bus ? 8.5 : 10.5 + (2 - li) * 1.5) + R() * 1.2;
-        for (let i = 0; i < n; i++){ const type = bus ? 3 : pick([0, 0, 0, 1, 1, 2]); veh.push({ x: -HALF + (i + .15 + R() * .6) * (SPAN / n), z: dir * lz, dir, v0: v0 + R(), v: v0, type, len: LEN[type], col: bus ? pick([0x8b1a1a, 0x1b4f8a, 0xa87412, 0x1f6b3a]) : corFrota(), lane: dir * (li + 1) }); }
+        for (let i = 0; i < n; i++){ const type = bus ? 3 : pick([0, 0, 0, 1, 1, 2]); veh.push({ x: -HALF + (i + .15 + R() * .6) * (SPAN / n), z: dir * (bus ? lz - .32 : lz), dir, v0: v0 + R(), v: v0, type, len: LEN[type], col: bus ? pick([0x8b1a1a, 0x1b4f8a, 0xa87412, 0x1f6b3a]) : corFrota(), lane: dir * (li + 1) }); }
       });
       [4.95, 7.9].forEach((lz, li) => { for (let i = 0; i < (li ? 1 : 2); i++) veh.push({ x: -HALF + R() * SPAN, z: dir * lz, dir, v0: 12.5 + R() * 3, v: 12, type: 4, len: 2, col: 0x101114, lane: dir * (10 + li) }); });
     }
@@ -153,7 +154,7 @@ export function makeLife(scene, GU, atmos){
   }
 
   /* ---------- pedestres: corpo articulado, braço segurando o cabo do guarda-chuva ---------- */
-  const NP = 84, peds = [];
+  const NP = 420, peds = [];        // elenco máximo na rua; quantos aparecem depende da hora (data/pessoas_hora.json)
   let pedMesh;
   {
     // aKind: 0 casaco · 1 pele · 2 guarda-chuva · 3 escuro (cabelo, sapato, cabo) · 4 calça.
@@ -178,11 +179,11 @@ export function makeLife(scene, GU, atmos){
     const ph = new Float32Array(NP * 2), cloth = new Float32Array(NP * 3), umb = new Float32Array(NP * 3);
     const coats = [0x14161c, 0x1d2330, 0x2b2d31, 0x3a3327, 0x4a1f22, 0x25332a, 0x6b6558, 0x8c7a2a, 0x202020, 0x34405a];
     const umbs = [0x0c0c0e, 0x0c0c0e, 0x0c0c0e, 0x101522, 0x7a1418, 0x12365a, 0xa8901a, 0x2a2a2e, 0x0f3d2c, 0x8a8d94, 0x5a2a6b];
-    const zs = [18.3, 19.2, 20.1, 22.4, 23.1];
     for (let i = 0; i < NP; i++){
-      const s = i % 2 ? 1 : -1, wait = i < stops.length * 3;
-      const p = { x: (R() - .5) * 600, z: s * pick(zs), dir: R() < .5 ? 1 : -1, v: wait ? 0 : 1.05 + R() * .6, sc: .92 + R() * .14, ph: R() * 6.28 };
-      if (wait){ const st = stops[i % stops.length]; p.x = st[0] - 3 + R() * 6; p.z = st[1] * (15.3 + R() * .7); }
+      // a ordem do elenco é a ordem de entrada na rua: os primeiros estão sempre lá, os últimos só no pico. Um em cada sete espera no ponto de ônibus
+      const s = i % 2 ? 1 : -1, wait = i % 7 === 0 && i / 7 < stops.length * 5;
+      const p = { x: (R() - .5) * 600, z: s * (17.5 + R() * 3.8), dir: R() < .5 ? 1 : -1, v: wait ? 0 : 1.05 + R() * .6, sc: .92 + R() * .14, ph: R() * 6.28 }; p.z0 = p.z;
+      if (wait){ const st = stops[(i / 7) % stops.length]; p.x = st[0] - 4 + R() * 8; p.z = p.z0 = st[1] * (15.3 + R() * 1.1); }
       peds.push(p); ph[i * 2] = p.ph; ph[i * 2 + 1] = p.v;
       col.setHex(pick(coats)); cloth.set([col.r, col.g, col.b], i * 3); col.setHex(pick(umbs)); umb.set([col.r, col.g, col.b], i * 3);
     }
@@ -213,14 +214,35 @@ export function makeLife(scene, GU, atmos){
         vQ = q*2.; vK = mix(.55, .6, sol); gl_Position = projectionMatrix*viewMatrix*vec4(c.x + w.x, c.y, c.z + w.y, 1.); }`,
     fragmentShader: `varying vec2 vQ; varying float vK; void main(){ float r = length(vQ); gl_FragColor = vec4(0.,0.,0., vK*(1. - smoothstep(.2, 1., r))); }` }), NP);
   blob.frustumCulled = false; blob.renderOrder = 20; blob.userData.part = 'pedestres'; scene.add(blob);
+  // ---------- quanta gente há na rua agora: curva por hora (estimada), menos gente com chuva
+  let HORA = { maximo: NP, chuva: .45, dia_util: [.04, .03, .02, .02, .03, .08, .22, .5, .75, .7, .65, .75, 1, .95, .75, .7, .75, .9, 1, .85, .6, .45, .28, .12] }; HORA.sabado = HORA.domingo = HORA.dia_util;
+  fetch('data/pessoas_hora.json').then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.dia_util) HORA = j; }).catch(() => {});
+  let horaCena = null, nAtivos = -1, tAlvo = 0;
+  function alvoPessoas(){
+    const hc = horaCena ? horaCena() : { h: 21, dia: 3 }, tab = hc.dia === 0 ? HORA.domingo : (hc.dia === 6 ? HORA.sabado : HORA.dia_util), h0 = Math.floor(hc.h) % 24, f = hc.h - Math.floor(hc.h);
+    const v = tab[h0] + (tab[(h0 + 1) % 24] - tab[h0]) * f;
+    return Math.round(Math.max(4, Math.min(NP, HORA.maximo) * v * (1 - HORA.chuva * Math.min(1, U.rain.value))));
+  }
+  // até onde a calçada vai em cada metro da avenida: a pessoa desvia do recuo e do avanço dos prédios (lotes de js/quadras.js; fora deles, 22 m)
+  const zMax = [new Float32Array(700).fill(21.4), new Float32Array(700).fill(21.4)];
+  for (const q of QUADRAS){ const lin = q.lado > 0 ? 1 : 0; for (let x = Math.max(-350, q.x0 - 1); x < Math.min(350, q.x1 + 1); x++) zMax[lin][x + 350] = Math.min(zMax[lin][x + 350], Math.max(16.2, q.frente - .9)); }
   function updatePeds(dt){
-    peds.forEach((p, i) => { M.makeTranslation(p.x, groundH(p.x, p.z) + .1, p.z); blob.setMatrixAt(i, M); }); blob.instanceMatrix.needsUpdate = true;
-    peds.forEach((p, i) => {
+    // entra e sai gente aos poucos, sempre longe da câmera, para ninguém aparecer do nada na frente do jogador
+    if (nAtivos < 0) nAtivos = alvoPessoas();
+    else if ((tAlvo += dt) > .5){ tAlvo = 0; const alvo = alvoPessoas(), cx = camAtual ? camAtual.position.x : 0;
+      for (let k = 0; k < 8 && nAtivos < alvo; k++){ const p = peds[nAtivos]; if (Math.abs(p.x - cx) < 110 && p.v > 0){ let x = cx + (Math.random() < .5 ? -1 : 1) * (110 + Math.random() * 170); if (x > 300) x -= 600; if (x < -300) x += 600; if (Math.abs(x - cx) >= 110) p.x = x; } nAtivos++; }
+      for (let k = 0; k < 8 && nAtivos > alvo; k++){ if (Math.abs(peds[nAtivos - 1].x - cx) < 110) break; nAtivos--; } }
+    const n = nAtivos;
+    for (let i = 0; i < n; i++){ const p = peds[i];
       p.x += p.dir * p.v * dt; if (p.x * p.dir > 300) p.x -= p.dir * 600;
-      M.compose(v3.set(p.x, groundH(p.x, p.z), p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M);
-    });
-    one.set(1, 1, 1); pedMesh.instanceMatrix.needsUpdate = true;
-    if (people) people.update(dt, camAtual);
+      if (p.v > 0){ const lim = zMax[p.z > 0 ? 1 : 0][Math.max(0, Math.min(699, Math.round(p.x + p.dir * 3) + 350))], alvoZ = Math.sign(p.z0) * Math.min(Math.abs(p.z0), lim); p.z += (alvoZ - p.z) * Math.min(1, dt * 1.2); }
+      const y = groundH(p.x, p.z);
+      M.makeTranslation(p.x, y + .1, p.z); blob.setMatrixAt(i, M);
+      if (!people && i < 84){ M.compose(v3.set(p.x, y, p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M); }     // bonecos simples só enquanto os avatares não chegam, e no máximo 84 (cada um pesa 1,6 mil triângulos)
+    }
+    blob.count = n; blob.instanceMatrix.needsUpdate = true;
+    if (!people){ one.set(1, 1, 1); pedMesh.count = Math.min(n, 84); pedMesh.instanceMatrix.needsUpdate = true; }
+    if (people) people.update(dt, camAtual, n);
   }
   // avatares com esqueleto: quando terminam de carregar, tomam o lugar dos bonecos de blocos
   let people = null;
@@ -229,7 +251,7 @@ export function makeLife(scene, GU, atmos){
     makePeople(scene, peds).then((p) => { people = p; pedMesh.visible = false; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
 
   return {
-    vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
+    vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, set horaCena(f){ horaCena = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
     update(dt, t, cam){
       hi = 0;
       const ph = phase(t);

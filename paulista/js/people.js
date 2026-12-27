@@ -68,8 +68,13 @@ export async function makePeople(scene, peds){
   }
   // distribui os pedestres: quem está parado no ponto de ônibus usa a espera; os outros, uma das três caminhadas do seu avatar
   // quem está lado a lado na calçada nunca recebe o mesmo avatar: a ordem ao longo de cada calçada decide o avatar, em rodízio
-  const ordem = peds.map((p, i) => i).sort((a, b) => (Math.sign(peds[a].z) - Math.sign(peds[b].z)) || (peds[a].x - peds[b].x)), avatarDe = new Array(peds.length);
-  ordem.forEach((i, k) => { avatarDe[i] = (k * 3) % AVATARS.length; });      // passo 3 em 8: os dois vizinhos de cada lado são sempre diferentes
+  // quem entra depois na rua (ordem do elenco) nunca pega o avatar dos dois vizinhos mais próximos de cada lado que já estavam na mesma calçada
+  const avatarDe = new Array(peds.length), jaLado = { 1: [], [-1]: [] };
+  peds.forEach((p, i) => { const lado = jaLado[p.z > 0 ? 1 : -1], antes = [], depois = [];
+    for (const j of lado){ const d = peds[j].x - p.x; (d < 0 ? antes : depois).push([Math.abs(d), avatarDe[j]]); }
+    const usados = new Set([...antes.sort((a, b) => a[0] - b[0]).slice(0, 2), ...depois.sort((a, b) => a[0] - b[0]).slice(0, 2)].map((v) => v[1]));
+    let a = (i * 5) % AVATARS.length, g = 0; while (usados.has(a) && g++ < AVATARS.length) a = (a + 1) % AVATARS.length;
+    avatarDe[i] = a; lado.push(i); });
   const assign = peds.map((p, i) => { const a = avatarDe[i], own = groups.filter((g) => g.avatar === a); const g = p.v === 0 ? own.find((x) => x.idle) : own.filter((x) => !x.idle)[i % 2]; if (!g.idle) p.v = g.speed * (0.96 + (i % 5) * .02); return g; });
   // daqui em diante a cena não percorre mais os ossos sozinha a cada passada: cada esqueleto só é recalculado quando o grupo dele aparece de perto
   for (const g of groups){ g.rig.updateMatrixWorld(true); for (const m of g.meshes) m.userData.inv = m.matrixWorld.clone().invert(); g.rig.matrixWorldAutoUpdate = false; g.rig.visible = false; }
@@ -78,8 +83,8 @@ export async function makePeople(scene, peds){
   // ---------- figuras planas para quem está longe: um retrato de cada avatar em 4 direções, todos numa textura só, 1 chamada de desenho
   const CW = 128, CH = 256, COLS = 8, linhas = Math.ceil(AVATARS.length * 4 / COLS), atlas = new THREE.WebGLRenderTarget(CW * COLS, CH * linhas, { depthBuffer: true });
   atlas.texture.colorSpace = THREE.SRGBColorSpace; atlas.texture.generateMipmaps = false; atlas.texture.minFilter = THREE.LinearFilter;
-  const geoI = new THREE.PlaneGeometry(1, 2).translate(0, 1, 0), aCel = new THREE.InstancedBufferAttribute(new Float32Array(peds.length * 4), 4); geoI.setAttribute('aCel', aCel);   // x, z, célula, altura
-  const posI = new THREE.InstancedBufferAttribute(new Float32Array(peds.length * 3), 3); geoI.setAttribute('aPos', posI);
+  const geoI = new THREE.PlaneGeometry(1, 2).translate(0, 1, 0), aCel = new THREE.InstancedBufferAttribute(new Float32Array((peds.length + MAXPELE) * 4), 4); geoI.setAttribute('aCel', aCel);   // x, z, célula, altura
+  const posI = new THREE.InstancedBufferAttribute(new Float32Array((peds.length + MAXPELE) * 3), 3); geoI.setAttribute('aPos', posI);
   const matI = new THREE.ShaderMaterial({ uniforms: { tAtlas: { value: atlas.texture }, uGrade: { value: new THREE.Vector2(COLS, linhas) }, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, ...ENVU() },
     vertexShader: LAMP + LEDG + FOGU + `attribute vec4 aCel; attribute vec3 aPos; uniform vec2 uGrade; varying vec2 vUv; varying vec3 vL; varying float vF;
       void main(){ vec3 c = aPos; vec3 paraCam = cameraPosition - c; paraCam.y = 0.; paraCam = normalize(paraCam); vec3 lado = vec3(paraCam.z, 0., -paraCam.x);
@@ -90,7 +95,7 @@ export async function makePeople(scene, peds){
         vF = fogAmt(length(cameraPosition - w)); gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
     fragmentShader: `uniform sampler2D tAtlas; uniform vec3 uFogColor; varying vec2 vUv; varying vec3 vL; varying float vF;
       void main(){ vec4 t = texture2D(tAtlas, vUv); if(t.a < .5) discard; gl_FragColor = vec4(mix(t.rgb*vL, uFogColor, vF), 1.); }` });
-  const imp = new THREE.InstancedMesh(geoI, matI, peds.length); imp.frustumCulled = false; imp.count = 0; imp.userData.part = 'pedestres'; scene.add(imp);
+  const imp = new THREE.InstancedMesh(geoI, matI, peds.length + MAXPELE); imp.frustumCulled = false; imp.count = 0; imp.userData.part = 'pedestres'; scene.add(imp);
   let assado = false;
   function assar(renderer){
     // cada avatar é desenhado sozinho, só com a cor das texturas (sem luz), de frente, de lado, de costas e do outro lado
@@ -122,29 +127,29 @@ export async function makePeople(scene, peds){
     groups, assar, stats, avatares: AVATARS, total: todos.length, atlas, get assado(){ return assado; },
     // na passada do reflexo do chão não há avatar com esqueleto (camada 1): quem está perto entra como figura plana, só ali
     reflexo(dentro){ imp.count = dentro ? nRefl : nLonge; },
-    update(dt, cam){
-      quadro++;
+    update(dt, cam, nAtivos){
+      quadro++; const n = Math.min(nAtivos ?? peds.length, peds.length);
       const cx = cam ? cam.position.x : 0, cz = cam ? cam.position.z : 0;
       if (cam){ pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pv); }
       // 1) candidatos a avatar com esqueleto: até 34 m e dentro do campo de visão; ficam os MAXPELE mais próximos (quem já estava tem preferência, para não piscar)
       cand.length = 0; pele.fill(0);
-      if (!cam || !assado){ for (let i = 0; i < peds.length; i++) pele[i] = 1; }       // sem câmera ou sem retratos prontos: tudo com esqueleto (só acontece em teste e nos primeiros instantes)
-      else { peds.forEach((p, i) => { const dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz; if (d2 > PERTO2) return; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) return; cand.push([d2 * (peleAntes[i] ? .72 : 1), i]); });
+      if (!cam || !assado){ for (let i = 0; i < Math.min(n, 60); i++) pele[i] = 1; }       // sem câmera ou sem retratos prontos: tudo com esqueleto (só acontece em teste e nos primeiros instantes)
+      else { for (let i = 0; i < n; i++){ const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz; if (d2 > PERTO2) continue; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) continue; cand.push([d2 * (peleAntes[i] ? .72 : 1), i]); }
         cand.sort((a, b) => a[0] - b[0]); for (let k = 0; k < Math.min(MAXPELE, cand.length); k++) pele[cand[k][1]] = 1; }
       peleAntes.set(pele);
       // 2) monta as listas: esqueleto para os escolhidos, figura plana para os outros até 300 m
       for (const g of groups){ g.n = 0; g.dmin = 1e9; }
       let ni = 0;
-      peds.forEach((p, i) => {
-        const g = assign[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, face = rosto(p, g);
-        if (!pele[i] || g.n >= 24){ if (cam && assado && d2 <= LONGE2) poeFigura(ni++, p, g, dx, dz, face); return; }
+      for (let i = 0; i < n; i++){
+        const p = peds[i], g = assign[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, face = rosto(p, g);
+        if (!pele[i] || g.n >= 24){ if (cam && assado && d2 <= LONGE2) poeFigura(ni++, p, g, dx, dz, face); continue; }
         q.setFromAxisAngle(up, face); M.compose(pos.set(p.x, groundH(p.x, p.z), p.z), q, sc.set(p.sc, p.sc, p.sc));
         // a malha do avatar tem a própria orientação (altura no eixo z); a posição do pedestre é convertida para esse espaço
         for (const m of g.meshes){ L.multiplyMatrices(m.userData.inv, M).multiply(m.matrixWorld); L.toArray(m.instanceMatrix.array, g.n * 16); } g.n++; if (d2 < g.dmin) g.dmin = d2;
-      });
+      }
       nLonge = ni;
       // os que estão com esqueleto entram de novo no fim da lista, como figura plana, só para a passada do reflexo
-      if (cam && assado) peds.forEach((p, i) => { if (!pele[i]) return; const g = assign[i]; poeFigura(ni++, p, g, p.x - cx, p.z - cz, rosto(p, g)); });
+      if (cam && assado) for (let i = 0; i < n; i++){ if (!pele[i]) continue; const p = peds[i], g = assign[i]; poeFigura(ni++, p, g, p.x - cx, p.z - cz, rosto(p, g)); }
       nRefl = ni;
       // 3) ossos: só dos grupos que alguém está vendo de perto; além de 12 m, um quadro sim e um não (o tempo acumula, o passo não muda)
       let np = 0, ng = 0, no = 0;

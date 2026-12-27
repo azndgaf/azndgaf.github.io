@@ -33,6 +33,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.info.autoReset = false;        // contagem de draw calls somada entre todas as passadas do quadro
 const scene = new THREE.Scene();
+// a cena em si nunca se move: sem isto, three.js recalcula a posição de TODOS os objetos (inclusive os 3.800 ossos dos avatares) a cada passada de desenho
+scene.matrixAutoUpdate = false;
 scene.fog = new THREE.FogExp2(FOG.clone(), U.fogDensity.value);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.15, 3200);
 camera.layers.enable(1); camera.layers.enable(2); camera.layers.enable(3);
@@ -307,9 +309,13 @@ function update(dt, t){
   GU.uTime.value = t; GU.uCam.value.copy(camera.position); GU.uFlash.value = U.flash.value;
   fx.uniforms.uTime.value = t;
   const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);
-  life.update(dt, t, camera); atmos.update(camera); sombra.update(camera); updateTrees(camera.position, QUAL[quality].trees);
+  const a0 = performance.now(); life.update(dt, t, camera); const a1 = performance.now(); atmos.update(camera); sombra.update(camera); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
+  tp.vida += (a1 - a0 - tp.vida) * .1; tp.sombra += (a2 - a1 - tp.sombra) * .1;
 }
-let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '', raised = false;
+// tempo de processador por parte, em ms (média móvel): lógica (trânsito e pessoas, sombras) e envio do desenho (reflexo, cena, pós)
+const tp = { vida: 0, sombra: 0, refl: 0, cena: 0, pos: 0 }; let tReflQ = 0, tCenaQ = 0;
+{ const rp = composer.passes[0], base = rp.render.bind(rp); rp.render = (...a) => { const t0 = performance.now(); base(...a); tCenaQ = performance.now() - t0; }; }
+let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '', raised = false, tudoPronto = 0;
 /* ---------- medição: tempo de quadro, tempo de GPU, painel de depuração e benchmark ---------- */
 const gl = renderer.getContext(), tq = gl.getExtension && gl.getExtension('EXT_disjoint_timer_query_webgl2');
 let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto = false; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, cpu: null, lost: false }, desligadas = [];
@@ -317,7 +323,7 @@ let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto
 const PARTES = ['reflexo', 'bloom', 'efeitos', 'aa', 'pos', 'chuva', 'halos', 'ceu', 'folhas', 'troncos', 'fachadas', 'carros', 'pedestres'];
 // passada do reflexo do chão: os avatares com esqueleto não entram (ficam na camada 1); no lugar vai a figura plana de cada um
 const mirrorBase = ground.onBeforeRender;
-const mirrorRender = function (r, sc, cam){ const pp = life.people, cc = life.cars; if (pp) pp.reflexo(true); if (cc) cc.reflexo(true); try { mirrorBase.call(this, r, sc, cam); } finally { if (pp) pp.reflexo(false); if (cc) cc.reflexo(false); } };
+const mirrorRender = function (r, sc, cam){ const pp = life.people, cc = life.cars, t0 = performance.now(); if (pp) pp.reflexo(true); if (cc) cc.reflexo(true); try { mirrorBase.call(this, r, sc, cam); } finally { if (pp) pp.reflexo(false); if (cc) cc.reflexo(false); tReflQ = performance.now() - t0; } };
 ground.onBeforeRender = mirrorRender;
 function parte(nome, ligada){
   const i = desligadas.indexOf(nome); if (ligada && i >= 0) desligadas.splice(i, 1); else if (!ligada && i < 0) desligadas.push(nome);
@@ -337,9 +343,12 @@ async function runDiag(){
   bench.on = true; bench.lost = false; fixedRes = 1; manualQ = true; resScale = 1; resize(); el.style.display = 'block';
   for (const pt of ['masp', 'trianon']){
     goTo(pt);
-    for (const nome of ['(tudo ligado)', ...PARTES]){
-      el.textContent = `Diagnóstico em andamento: ${pt} · sem ${nome} (${rows.length + 1} de ${2 * (PARTES.length + 1)}). Não troque de aba.`;
+    // a linha "(imagem em 30%)" não desliga nada: desenha tudo igual com menos pontos. Se o envio do desenho cair junto, ele estava esperando a placa de vídeo, e não fazendo conta
+    for (const nome of ['(tudo ligado)', '(imagem em 30%)', ...PARTES]){
+      el.textContent = `Diagnóstico em andamento: ${pt} · sem ${nome} (${rows.length + 1} de ${2 * (PARTES.length + 2)}). Não troque de aba.`;
+      const r30 = nome === '(imagem em 30%)'; if (r30){ fixedRes = resScale = .3; resize(); }
       if (nome[0] !== '(') parte(nome, false); await wait(900); const r = await medir(2200); if (nome[0] !== '(') parte(nome, true);
+      if (r30){ fixedRes = resScale = 1; resize(); }
       rows.push({ ponto: pt, sem: nome, ...r });
     }
   }
@@ -384,6 +393,8 @@ function debugText(){
   $('dbg').textContent = [
     `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
     `GPU ${gpuAvg === null ? 'sem medição neste navegador' : gpuAvg.toFixed(1) + ' ms'} · CPU ${(cpuUpd + cpuDraw).toFixed(1)} ms (lógica ${cpuUpd.toFixed(1)} + envio do desenho ${cpuDraw.toFixed(1)})`,
+    `por partes · lógica: trânsito e pessoas ${tp.vida.toFixed(1)} + sombras ${tp.sombra.toFixed(1)} · envio: reflexo ${tp.refl.toFixed(1)} + cena ${tp.cena.toFixed(1)} + pós ${tp.pos.toFixed(1)} ms`,
+    `pessoas na rua ${life.pessoasNaRua}${life.people ? ' · com esqueleto ' + life.people.stats.perto + ' · figuras planas ' + life.people.stats.longe : ' (avatares ainda carregando)'} · veículos ${life.vehicles.length}`,
     `intervalo entre quadros: mediana ${med.toFixed(1)} ms${desligadas.length ? ' · DESLIGADO: ' + desligadas.join(', ') : ''}`,
     `draw calls ${dbgCalls} · triângulos ${(dbgTris / 1e6).toFixed(2)} mi`,
     `geometrias ${i.memory.geometries} · texturas ${i.memory.textures} · programas ${i.programs ? i.programs.length : '?'}`,
@@ -426,7 +437,9 @@ async function runBench(){
 function loop(now){
   const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
   renderer.info.reset();
+  tReflQ = tCenaQ = 0;
   const c0 = performance.now(); update(dt, t); const c1 = performance.now(); gpuBegin(); if (direto) renderer.render(scene, camera); else composer.render(); gpuEnd(); const c2 = performance.now();
+  if (direto) tCenaQ = c2 - c1; tp.refl += (tReflQ - tp.refl) * .1; tp.cena += (tCenaQ - tReflQ - tp.cena) * .1; tp.pos += (c2 - c1 - tCenaQ - tp.pos) * .1;
   cpuUpd += (c1 - c0 - cpuUpd) * .1; cpuDraw += (c2 - c1 - cpuDraw) * .1; if (bench.cpu) bench.cpu.push(c2 - c0);
   dbgCalls = renderer.info.render.calls; dbgTris = renderer.info.render.triangles;
   const seen = !document.hidden && document.hasFocus();
@@ -435,13 +448,16 @@ function loop(now){
   if (acc > 1.2){
     const fps = nfr / acc; acc = nfr = 0; fpsShown = fps;
     // qualidade automática: só com a aba visível e em foco (aba em segundo plano tem o fps cortado pelo navegador) e sempre com aviso
-    if (entered && !STILL && !bench.on && seen && fixedRes === null){
-      if (fps < 52){
+    // enquanto a carga não termina (e nos 4 s seguintes) os engasgos são da carga, não da cena: a resolução não desce por causa deles
+    const calmo = tudoPronto && performance.now() - tudoPronto > 4000;
+    if (entered && !STILL && !bench.on && !document.hidden && fixedRes === null){
+      if (fps < 52 && calmo && seen){
         good = 0;
         if (resScale > .6){ resScale = Math.max(.6, resScale * .88); resize(); }
         else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = 1; resize(); toast(`Fps baixo: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
-      } else if (fps > 58.5 && ++good >= 3){
-        if (resScale < 1){ good = 0; resScale = Math.min(1, resScale * 1.07); resize(); }
+      } else if (fps > 58.5 && ++good >= 2){
+        // sobe mais depressa quando sobra muito: o passo acompanha a folga do fps (até 25% por vez)
+        if (resScale < 1){ good = 0; resScale = Math.min(1, resScale * clamp(Math.sqrt(fps / 62), 1.07, 1.25)); resize(); }
         else if (!manualQ && !raised && good >= 8 && quality !== 'ultra' && !touch){ good = 0; raised = true; const from = quality; quality = quality === 'low' ? 'med' : 'ultra'; resize(); toast(`Fps sobrando: qualidade automática subiu de ${QNAME[from]} para ${QNAME[quality]}.`, 6); }
       }
     }
@@ -490,10 +506,12 @@ function start(d){
   if ((Q.get('entrar') === '1' || Q.get('bench') === '1') && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }
   if (Q.get('bench') === '1' && !STILL) setTimeout(runBench, 2500);
   if (Q.get('diag') === '1' && !STILL) setTimeout(runDiag, 2500);
+  life.horaCena = () => env.horaCena();
   // ordem da carga: cenário primeiro; as pessoas só começam a baixar depois dele (no teste parado, na hora)
   life.carsReady.then(() => { if (window.__carga) window.__carga('carros', 1, 1); });
   if (STILL) life.carregarPessoas(); else assetsReady.then(() => setTimeout(() => life.carregarPessoas(), 300));
   life.peopleReady.then(() => { if (window.__carga) window.__carga('pessoas', 1, 1); });
+  Promise.all([assetsReady, life.peopleReady, life.carsReady]).then(() => { tudoPronto = performance.now(); });
   // retratos dos pedestres de longe: nos dois modos (jogo e teste). Sem eles, todo pedestre seria desenhado com esqueleto, a qualquer distância
   life.peopleReady.then(() => { try { if (life.people) life.people.assar(renderer); } catch (e) { console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
   if (STILL){
