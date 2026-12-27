@@ -23,6 +23,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ver{font-size:11px;letter-spacing:.04em;color:var(--dim);opacity:.85;pointer-events:none}
 #start>#ver{position:absolute;left:14px;top:10px;pointer-events:none}
+#carga{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:55;width:min(340px,70vw);pointer-events:none;font-size:12px;color:var(--dim);text-align:center;transition:opacity .6s}
+#carga i{display:block;height:4px;border-radius:2px;background:#ffffff22;overflow:hidden;margin-bottom:6px}
+#carga i b{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+#carga.pronto{opacity:0}
 #velha{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#15181dee;border:1px solid #ffb34766;color:#ffd9a0;border-radius:8px;padding:8px 14px;font-size:13px;display:none}
 </style>
 </head>
@@ -57,7 +61,7 @@ body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #cre
 #dbg,#bench{position:fixed;margin:0;background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre;display:none;z-index:4;pointer-events:none}
 #dbg{left:16px;bottom:64px}
 #bench{left:50%;top:50%;transform:translate(-50%,-50%);max-width:94vw;overflow:auto;font-size:13px}
-body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none!important}
+body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #carga{display:none!important}
 #stick{position:fixed;width:96px;height:96px;border:1px solid var(--line);border-radius:50%;display:none;pointer-events:none}
 #stick i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(255,255,255,.28)}
 </style>
@@ -142,10 +146,20 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 <script type="module" src="js/main.js"></script>
+<div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
+// barra de carga: cenário (texturas e céus), carros e pessoas. Os módulos chamam window.__carga(fase, feito, total).
+(() => { const peso = { cenario: .5, carros: .15, pessoas: .35 }, nome = { cenario: 'Carregando o cenário', carros: 'Carregando os carros', pessoas: 'Carregando as pessoas' }, f = { cenario: 0, carros: 0, pessoas: 0 };
+  const T0 = performance.now(), tempo = {}; window.__cargaTempos = tempo;
+  window.__carga = (fase, feito, total) => { f[fase] = Math.max(f[fase], total ? Math.min(1, feito / total) : 1); if (f[fase] >= 1 && tempo[fase] === undefined) tempo[fase] = Math.round((performance.now() - T0) / 100) / 10; const t = f.cenario * peso.cenario + f.carros * peso.carros + f.pessoas * peso.pessoas, el = document.getElementById('carga');
+    document.getElementById('cargaBar').style.width = Math.round(t * 100) + '%'; const falta = ['cenario', 'carros', 'pessoas'].find((k) => f[k] < 1);
+    const seg = (v) => String(v).replace('.', ',') + ' s';
+    document.getElementById('cargaTxt').textContent = falta ? nome[falta] + ' · ' + Math.round(t * 100) + '%' : 'Tudo carregado · cenário ' + seg(tempo.cenario) + ' · carros ' + seg(tempo.carros) + ' · pessoas ' + seg(tempo.pessoas); if (!falta) setTimeout(() => el.classList.add('pronto'), 8000); }; })();
+</script>
+<script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 19;
+window.__VERSAO__ = 20;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

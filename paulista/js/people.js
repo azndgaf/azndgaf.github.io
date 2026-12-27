@@ -6,23 +6,28 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const DIR = 'assets/pessoas/';
 const PERTO = 34, PERTO2 = PERTO * PERTO, LONGE2 = 300 * 300;   // até 34 m: avatar com esqueleto; daí até 300 m: figura plana (impostor) com o retrato do mesmo avatar
+const MAXPELE = 8;                // no máximo 8 avatares com esqueleto por quadro, os mais próximos que estão na frente da câmera; os outros viram figura plana
+const CAMADA_PELE = 1;            // camada 1: a câmera do reflexo do chão não enxerga (lá entra a figura plana no lugar)
 const CARREGADOS = 16;            // quantos avatares diferentes ficam na memória por vez (cada um ocupa cerca de 13 MB de textura)
 // peso de cada tipo no sorteio dos avatares da sessão (estimado; a mistura por dia e hora virá de um JSON)
 const PESO = { adulto: 1, 'negócios': 1.1, obra: .5, 'saúde': .55, esporte: .6, entrega: 1.5, 'segurança': .9, festa: .4, cozinha: .5, jardinagem: .4, oficina: .4 };
 const CLIPS = { m: ['m_walk_neutral_01', 'm_walk_cool_01', 'm_idle_neutral_01'], f: ['f_walk_neutral_01', 'f_walk_fast_01', 'f_idle_neutral_01'] };
 
 export async function makePeople(scene, peds){
-  const gl = new GLTFLoader(), tl = new THREE.TextureLoader();
+  // avisa a barra de carga da página a cada arquivo que chega
+  let feitos = 0, totalArq = 1; const conta = (x) => { feitos++; if (window.__carga) window.__carga('pessoas', feitos, totalArq); return x; };
+  const man = new THREE.LoadingManager(); const gl = new GLTFLoader(man), tl = new THREE.TextureLoader(man);
   // sorteio dos avatares desta sessão entre todos os convertidos (pessoas.json), metade homens e metade mulheres quando dá
   const todos = (await (await fetch(DIR + 'pessoas.json')).json()).avatares, rnd = window.__STILL__ ? ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(12345) : Math.random;
   const sorteia = (lista, n) => { const fora = [], resto = lista.slice(); while (fora.length < n && resto.length){ const tot = resto.reduce((a, x) => a + (PESO[x.tipo] || .5), 0); let r = rnd() * tot, k = 0; while (k < resto.length - 1 && (r -= (PESO[resto[k].tipo] || .5)) > 0) k++; fora.push(resto.splice(k, 1)[0]); } return fora; };
   const escolhidos = [...sorteia(todos.filter((x) => x.sexo === 'f'), CARREGADOS / 2), ...sorteia(todos.filter((x) => x.sexo === 'm'), CARREGADOS / 2)];
   const AVATARS = []; for (let i = 0; i < escolhidos.length / 2; i++){ AVATARS.push(escolhidos[i], escolhidos[i + escolhidos.length / 2]); }      // alterna mulher e homem
-  const T = (name, srgb) => new Promise((res) => tl.load(DIR + name, (t) => { t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData.foto = true; res(t); }, undefined, () => res(null)));
+  const T = (name, srgb) => new Promise((res) => tl.load(DIR + name, (t) => { t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData.foto = true; conta(); res(t); }, undefined, () => { conta(); res(null); }));
   const clipNames = [...new Set([...CLIPS.m, ...CLIPS.f])];
+  totalArq = AVATARS.length + clipNames.length + AVATARS.reduce((n, x) => n + 2 + (x.cabelo_a_parte ? 1 : 0), 0);
   const [models, clips] = await Promise.all([
-    Promise.all(AVATARS.map((x) => gl.loadAsync(DIR + x.nome + '.glb'))),
-    Promise.all(clipNames.map((n) => gl.loadAsync(DIR + 'anim_' + n + '.glb').then((g) => {
+    Promise.all(AVATARS.map((x) => gl.loadAsync(DIR + x.nome + '.glb').then(conta))),
+    Promise.all(clipNames.map((n) => gl.loadAsync(DIR + 'anim_' + n + '.glb').then(conta).then((g) => {
       const c = g.animations[0];
       // só rotações (os ossos de cada avatar têm comprimentos próprios) e a altura da bacia; nada de deslocamento no chão
       c.tracks = c.tracks.filter((t) => t.name.endsWith('.quaternion') || /^Bip01(_Pelvis)?\.position$/.test(t.name));
@@ -32,9 +37,11 @@ export async function makePeople(scene, peds){
   ]);
   const clipBy = Object.fromEntries(clipNames.map((n, i) => [n, clips[i]]));
   const groups = [];
+  const texDe = await Promise.all(AVATARS.map((x) => Promise.all([T(x.nome + '_body.jpg', true), T(x.nome + '_head.jpg', true), x.cabelo_a_parte ? T(x.nome + '_opacity.png', true) : null])));
   for (let a = 0; a < AVATARS.length; a++){
     const name = AVATARS[a].nome, sex = AVATARS[a].sexo;
-    const [body, head, opa] = await Promise.all([T(name + '_body.jpg', true), T(name + '_head.jpg', true), AVATARS[a].cabelo_a_parte ? T(name + '_opacity.png', true) : null]);
+    const [body, head, opa] = texDe[a];
+    await new Promise((r) => setTimeout(r, 0));       // devolve a vez ao navegador entre um avatar e outro: a montagem não trava a imagem
     const mats = {
       body: std({ map: body, roughness: .66 }), head: std({ map: head, roughness: .52 }),
       opacity: std({ map: opa, alphaTest: .45, side: THREE.DoubleSide, roughness: .6 }),
@@ -43,11 +50,11 @@ export async function makePeople(scene, peds){
       const rig = SkeletonUtils.clone(models[a].scene), mixer = new THREE.AnimationMixer(rig), act = mixer.clipAction(clipBy[cn]); act.play();
       const meshes = [];
       rig.traverse((o) => { if (!o.isSkinnedMesh) return; const key = /head/i.test(o.material.name) ? 'head' : /opacity/i.test(o.material.name) ? 'opacity' : 'body'; if (key === 'opacity' && !opa){ o.visible = false; return; }
-        o.material = mats[key]; o.frustumCulled = false; o.userData.part = 'pedestres';
+        o.material = mats[key]; o.frustumCulled = false; o.userData.part = 'pedestres'; o.layers.set(CAMADA_PELE);
         // truque de instância: a mesma malha com esqueleto é desenhada várias vezes, uma por pedestre do grupo
         o.isInstancedMesh = true; o.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(16 * 24), 16); o.instanceMatrix.setUsage(THREE.DynamicDrawUsage); o.instanceColor = null; o.count = 0; meshes.push(o); });
       scene.add(rig);
-      groups.push({ rig, mixer, meshes, clip: clipBy[cn], idle: /idle/.test(cn), speed: 0, n: 0, avatar: a, phase: Math.random() * 3 });
+      groups.push({ rig, mixer, meshes, clip: clipBy[cn], idle: /idle/.test(cn), speed: 0, n: 0, avatar: a, phase: Math.random() * 3, ativo: false, acum: 0, dmin: 1e9 });
     });
   }
   // velocidade natural de cada caminhada: quanto o pé anda para trás enquanto está no chão (assim o pé não desliza)
@@ -64,7 +71,8 @@ export async function makePeople(scene, peds){
   const ordem = peds.map((p, i) => i).sort((a, b) => (Math.sign(peds[a].z) - Math.sign(peds[b].z)) || (peds[a].x - peds[b].x)), avatarDe = new Array(peds.length);
   ordem.forEach((i, k) => { avatarDe[i] = (k * 3) % AVATARS.length; });      // passo 3 em 8: os dois vizinhos de cada lado são sempre diferentes
   const assign = peds.map((p, i) => { const a = avatarDe[i], own = groups.filter((g) => g.avatar === a); const g = p.v === 0 ? own.find((x) => x.idle) : own.filter((x) => !x.idle)[i % 2]; if (!g.idle) p.v = g.speed * (0.96 + (i % 5) * .02); return g; });
-  for (const g of groups){ g.rig.updateMatrixWorld(true); for (const m of g.meshes) m.userData.inv = m.matrixWorld.clone().invert(); }
+  // daqui em diante a cena não percorre mais os ossos sozinha a cada passada: cada esqueleto só é recalculado quando o grupo dele aparece de perto
+  for (const g of groups){ g.rig.updateMatrixWorld(true); for (const m of g.meshes) m.userData.inv = m.matrixWorld.clone().invert(); g.rig.matrixWorldAutoUpdate = false; g.rig.visible = false; }
   const L = new THREE.Matrix4();
   const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), pos = new THREE.Vector3(), sc = new THREE.Vector3();
   // ---------- figuras planas para quem está longe: um retrato de cada avatar em 4 direções, todos numa textura só, 1 chamada de desenho
@@ -86,45 +94,69 @@ export async function makePeople(scene, peds){
   let assado = false;
   function assar(renderer){
     // cada avatar é desenhado sozinho, só com a cor das texturas (sem luz), de frente, de lado, de costas e do outro lado
-    const cena = new THREE.Scene(), cam = new THREE.OrthographicCamera(-.5, .5, 2, 0, .1, 10), rtAntes = renderer.getRenderTarget(), corAntes = renderer.getClearColor(new THREE.Color()), aAntes = renderer.getClearAlpha(), auto = renderer.autoClear;
+    const cena = new THREE.Scene(), cam = new THREE.OrthographicCamera(-.5, .5, 2, 0, .1, 10); cam.layers.enableAll(); const rtAntes = renderer.getRenderTarget(), corAntes = renderer.getClearColor(new THREE.Color()), aAntes = renderer.getClearAlpha(), auto = renderer.autoClear;
     renderer.setRenderTarget(atlas); renderer.setClearColor(0x000000, 0); renderer.autoClear = false; renderer.setScissorTest(true);
     renderer.setViewport(0, 0, atlas.width, atlas.height); renderer.setScissor(0, 0, atlas.width, atlas.height); renderer.clear();
     const I = new THREE.Matrix4();
     for (let a = 0; a < AVATARS.length; a++){
       const g = groups.find((x) => x.avatar === a && !x.idle), pai = g.rig.parent, guardados = [];
-      g.mixer.setTime(g.clip.duration * .28); cena.add(g.rig); g.rig.updateMatrixWorld(true);
+      const visAntes = g.rig.visible; g.rig.visible = true; g.mixer.setTime(g.clip.duration * .28); cena.add(g.rig); g.rig.updateMatrixWorld(true);
       for (const m of g.meshes){ guardados.push([m, m.material, m.count]); const mm = m.material; m.material = new THREE.MeshBasicMaterial({ map: mm.map, alphaTest: mm.alphaTest || 0, side: mm.side });
         L.multiplyMatrices(m.userData.inv, I).multiply(m.matrixWorld); L.toArray(m.instanceMatrix.array, 0); m.instanceMatrix.needsUpdate = true; m.count = 1; }
       for (let k = 0; k < 4; k++){ const ang = k * Math.PI / 2, cel = a * 4 + k, x = (cel % COLS) * CW, y = atlas.height - (Math.floor(cel / COLS) + 1) * CH;
         cam.position.set(Math.sin(ang) * 4, 0, Math.cos(ang) * 4); cam.lookAt(0, 0, 0); cam.position.y = 0; cam.up.set(0, 1, 0); cam.updateMatrixWorld(true);
         renderer.setViewport(x, y, CW, CH); renderer.setScissor(x, y, CW, CH); renderer.render(cena, cam); }
       for (const [m, mat, n] of guardados){ m.material.dispose(); m.material = mat; m.count = n; }
-      pai.add(g.rig); g.mixer.setTime(0);
+      pai.add(g.rig); g.mixer.setTime(0); g.rig.updateMatrixWorld(true); g.rig.visible = visAntes; g.ativo = false;
     }
     renderer.setScissorTest(false); renderer.setRenderTarget(rtAntes); renderer.setClearColor(corAntes, aAntes); renderer.autoClear = auto; assado = true;
   }
-  const stats = { perto: 0, longe: 0 };
+  const stats = { perto: 0, longe: 0, grupos: 0, ossos: 0 };
+  const fr = new THREE.Frustum(), pv = new THREE.Matrix4(), esf = new THREE.Sphere(new THREE.Vector3(), 1.6), cand = [], peleAntes = new Uint8Array(peds.length), pele = new Uint8Array(peds.length);
+  let quadro = 0, nLonge = 0, nRefl = 0;
+  const poeFigura = (k, p, g, dx, dz, face) => {     // qual dos 4 retratos: o ângulo de onde a câmera vê a pessoa, no referencial dela
+    const r = ((Math.round((Math.atan2(-dx, -dz) - face) / (Math.PI / 2)) % 4) + 4) % 4;
+    posI.array[k * 3] = p.x; posI.array[k * 3 + 1] = groundH(p.x, p.z); posI.array[k * 3 + 2] = p.z; aCel.array[k * 4 + 2] = g.avatar * 4 + r; aCel.array[k * 4 + 3] = 2 * p.sc; };
+  const rosto = (p, g) => g.idle ? (p.z > 0 ? Math.PI : 0) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2);      // parado olha para a rua; andando, para onde vai
   return {
-    groups, assar, stats, avatares: AVATARS, total: todos.length, atlas,
+    groups, assar, stats, avatares: AVATARS, total: todos.length, atlas, get assado(){ return assado; },
+    // na passada do reflexo do chão não há avatar com esqueleto (camada 1): quem está perto entra como figura plana, só ali
+    reflexo(dentro){ imp.count = dentro ? nRefl : nLonge; },
     update(dt, cam){
-      for (const g of groups){ if (g.n > 0 || !cam) g.mixer.update(dt); g.n = 0; }       // esqueleto parado para grupo que ninguém está vendo de perto
-      let ni = 0; const cx = cam ? cam.position.x : 0, cz = cam ? cam.position.z : 0;
+      quadro++;
+      const cx = cam ? cam.position.x : 0, cz = cam ? cam.position.z : 0;
+      if (cam){ pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pv); }
+      // 1) candidatos a avatar com esqueleto: até 34 m e dentro do campo de visão; ficam os MAXPELE mais próximos (quem já estava tem preferência, para não piscar)
+      cand.length = 0; pele.fill(0);
+      if (!cam || !assado){ for (let i = 0; i < peds.length; i++) pele[i] = 1; }       // sem câmera ou sem retratos prontos: tudo com esqueleto (só acontece em teste e nos primeiros instantes)
+      else { peds.forEach((p, i) => { const dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz; if (d2 > PERTO2) return; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) return; cand.push([d2 * (peleAntes[i] ? .72 : 1), i]); });
+        cand.sort((a, b) => a[0] - b[0]); for (let k = 0; k < Math.min(MAXPELE, cand.length); k++) pele[cand[k][1]] = 1; }
+      peleAntes.set(pele);
+      // 2) monta as listas: esqueleto para os escolhidos, figura plana para os outros até 300 m
+      for (const g of groups){ g.n = 0; g.dmin = 1e9; }
+      let ni = 0;
       peds.forEach((p, i) => {
-        const g = assign[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz;
-        const face = g.idle ? (p.z > 0 ? Math.PI : 0) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2);      // parado olha para a rua; andando, para onde vai
-        if (cam && assado && (d2 > PERTO2 || g.n >= 24)){
-          if (d2 > LONGE2) return;
-          // qual dos 4 retratos: o ângulo de onde a câmera vê a pessoa, no referencial dela
-          const k = ((Math.round((Math.atan2(-dx, -dz) - face) / (Math.PI / 2)) % 4) + 4) % 4;
-          posI.array[ni * 3] = p.x; posI.array[ni * 3 + 1] = groundH(p.x, p.z); posI.array[ni * 3 + 2] = p.z; aCel.array[ni * 4 + 2] = g.avatar * 4 + k; aCel.array[ni * 4 + 3] = 2 * p.sc; ni++; return;
-        }
-        if (g.n >= 24) return;
+        const g = assign[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, face = rosto(p, g);
+        if (!pele[i] || g.n >= 24){ if (cam && assado && d2 <= LONGE2) poeFigura(ni++, p, g, dx, dz, face); return; }
         q.setFromAxisAngle(up, face); M.compose(pos.set(p.x, groundH(p.x, p.z), p.z), q, sc.set(p.sc, p.sc, p.sc));
         // a malha do avatar tem a própria orientação (altura no eixo z); a posição do pedestre é convertida para esse espaço
-        for (const m of g.meshes){ L.multiplyMatrices(m.userData.inv, M).multiply(m.matrixWorld); L.toArray(m.instanceMatrix.array, g.n * 16); } g.n++;
+        for (const m of g.meshes){ L.multiplyMatrices(m.userData.inv, M).multiply(m.matrixWorld); L.toArray(m.instanceMatrix.array, g.n * 16); } g.n++; if (d2 < g.dmin) g.dmin = d2;
       });
-      let np = 0; for (const g of groups){ np += g.n; for (const m of g.meshes){ m.count = g.n; m.instanceMatrix.needsUpdate = true; } }
-      imp.count = ni; posI.needsUpdate = true; aCel.needsUpdate = true; stats.perto = np; stats.longe = ni;
+      nLonge = ni;
+      // os que estão com esqueleto entram de novo no fim da lista, como figura plana, só para a passada do reflexo
+      if (cam && assado) peds.forEach((p, i) => { if (!pele[i]) return; const g = assign[i]; poeFigura(ni++, p, g, p.x - cx, p.z - cz, rosto(p, g)); });
+      nRefl = ni;
+      // 3) ossos: só dos grupos que alguém está vendo de perto; além de 12 m, um quadro sim e um não (o tempo acumula, o passo não muda)
+      let np = 0, ng = 0, no = 0;
+      groups.forEach((g, k) => {
+        g.acum += dt;
+        if (g.n > 0){ ng++; const agora = !g.ativo || g.dmin < 144 || ((quadro + k) & 1) === 0;
+          if (agora){ g.mixer.update(g.acum); g.acum = 0; g.rig.updateMatrixWorld(true); no++; } }
+        else if (g.acum > 30) g.acum = g.acum % 30;
+        g.ativo = g.n > 0; g.rig.visible = g.ativo; np += g.n;
+        for (const m of g.meshes){ m.count = g.n; if (g.n) m.instanceMatrix.needsUpdate = true; }
+      });
+      imp.count = nLonge; posI.needsUpdate = true; aCel.needsUpdate = true; stats.perto = np; stats.longe = nLonge; stats.grupos = ng; stats.ossos = no;
     },
   };
 }

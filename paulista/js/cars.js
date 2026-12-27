@@ -143,14 +143,20 @@ export async function makeCars(scene, veh){
     // matriz de cada carro já vem pronta de quem move o trânsito
     update(cam, matriz){
       for (const m of modelos){ m.np = 0; m.nl = 0; }
+      const grava = (im, k, c) => { if (!im) return; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 3] = (c.rod || 0) % 2000; mv.array[k * 3 + 1] = c.steer || 0; mv.array[k * 3 + 2] = c.pitch || 0; };
+      const deperto = [];
       for (const c of carros){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dy = cam.position.y, perto = dx * dx + dz * dz + dy * dy < PERTO2;
         matriz(c, M); col.setHex(c.col);
-        const alvo = perto ? [m.perto, m.vidro] : [m.longe], k = perto ? m.np++ : m.nl++;
-        for (const im of alvo){ if (!im) continue; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 3] = (c.rod || 0) % 2000; mv.array[k * 3 + 1] = c.steer || 0; mv.array[k * 3 + 2] = c.pitch || 0; }
+        if (perto){ const k = m.np++; grava(m.perto, k, c); grava(m.vidro, k, c); deperto.push(c); } else grava(m.longe, m.nl++, c);
       }
+      // os carros de perto entram de novo no fim da lista do modelo leve: é ele que aparece no reflexo do chão (ver reflexo())
+      for (const m of modelos) m.nr = m.nl;
+      for (const c of deperto){ const m = modelos[c.model]; matriz(c, M); col.setHex(c.col); grava(m.longe, m.nr++, c); }
       for (const m of modelos) for (const [im, n] of [[m.perto, m.np], [m.vidro, m.np], [m.longe, m.nl]]){ if (!im) continue; im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.geometry.attributes.aInst.needsUpdate = true; im.geometry.attributes.aMov.needsUpdate = true; }
     },
+    // passada do reflexo do chão: nenhum modelo detalhado, todos os carros no modelo leve
+    reflexo(dentro){ for (const m of modelos){ if (m.nr === undefined) continue; if (m.perto) m.perto.count = dentro ? 0 : m.np; if (m.vidro) m.vidro.count = dentro ? 0 : m.np; if (m.longe) m.longe.count = dentro ? m.nr : m.nl; } },
     stats(){ let p = 0, l = 0, t = 0; for (const m of modelos){ p += m.np; l += m.nl; t += m.np * (tris(m.perto) + tris(m.vidro)) + m.nl * tris(m.longe); } return { perto: p, longe: l, tris: Math.round(t) }; },
   };
 }

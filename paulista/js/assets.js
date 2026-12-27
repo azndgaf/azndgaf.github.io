@@ -6,7 +6,8 @@ let falhou = false;
 const man = new THREE.LoadingManager();
 // resolve quando tudo o que foi pedido terminou de carregar; só então os shaders passam a usar as fotos
 export const assetsReady = new Promise((res) => {
-  man.onLoad = () => { if (!falhou) U.tex.value = 1; res(!falhou); };
+  man.onLoad = () => { if (!falhou) U.tex.value = 1; if (window.__carga) window.__carga('cenario', 1, 1); res(!falhou); };
+  man.onProgress = (u, feito, total) => { if (window.__carga) window.__carga('cenario', feito, total); };
   man.onError = (u) => { falhou = true; console.warn('Não carregou: ' + u + ' (a cena segue com os materiais gerados por código)'); };
 });
 const TL = new THREE.TextureLoader(man), cache = {};

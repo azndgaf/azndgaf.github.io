@@ -224,10 +224,12 @@ export function makeLife(scene, GU, atmos){
   }
   // avatares com esqueleto: quando terminam de carregar, tomam o lugar dos bonecos de blocos
   let people = null;
-  const peopleReady = makePeople(scene, peds).then((p) => { people = p; pedMesh.visible = false; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; });
+  // só começam a baixar quando main.js pede (depois do cenário), para não disputar a rede e o processador com a primeira imagem
+  let pedir = null; const peopleReady = new Promise((ok) => { pedir = () => { pedir = () => {};
+    makePeople(scene, peds).then((p) => { people = p; pedMesh.visible = false; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
 
   return {
-    vehicles: veh, set congela(v){ congela = !!v; }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
+    vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
     update(dt, t, cam){
       hi = 0;
       const ph = phase(t);

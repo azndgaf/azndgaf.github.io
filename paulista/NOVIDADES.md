@@ -4,6 +4,7 @@ Uma linha por versão, da mais nova para a mais antiga. O número aparece no can
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| v20 | 27/12/2026 | Correção do desempenho que caiu na v18: as pessoas de longe voltam a ser figura plana no jogo de verdade (só estavam no meu teste), no máximo 8 pessoas com esqueleto por vez e só na frente da câmera, nenhuma no reflexo do chão. Carros leves no reflexo. Barra de carga na tela e pessoas baixadas depois do cenário. |
 | v19 | 27/12/2026 | As rodas giram na velocidade do carro, em carros, ônibus e moto; a carroceria mergulha um pouco na freada. Telão da FIESP desligado de dia. Roda do ônibus sem o azul e o verde. Três pessoas que apareciam sem a textura do rosto ou da roupa foram corrigidas. |
 | v18 | 27/12/2026 | Pessoas mais leves e mais variadas: 79 modelos convertidos (16 por visita, sorteados), quem está longe vira figura plana, vizinhos de calçada nunca são iguais. Página `pessoas.html` com todos. Corrigido: em janela pequena o número da versão ficava por cima do botão Entrar. |
 | v17 | 27/12/2026 | Ônibus urbano, micro-ônibus e moto de verdade no lugar dos blocos, na cor da área. Carro tipo SUV não vira mais ônibus por engano (defeito que nunca chegou a ser publicado). |

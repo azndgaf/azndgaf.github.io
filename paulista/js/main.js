@@ -102,7 +102,7 @@ $('teste').addEventListener('change', (e) => { env.setMode(e.target.value || 'no
 /* ---------- qualidade e resolução dinâmica ---------- */
 // budget = pixels da imagem interna a 100%. O teto é 1080p (2,07 megapixels) mesmo em monitor de alta densidade:
 // acima disso a imagem é ampliada pelo navegador, com um filtro de nitidez no último passe.
-const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .33, aa: 0, taps: 4, rain: .3, drops: 0, cars: 16, trees: 26 }, med: { budget: 1.45e6, refl: 768, rs: .4, aa: 1, taps: 6, rain: .6, drops: 1, cars: 34, trees: 36 }, ultra: { budget: 2.07e6, refl: 1024, rs: .45, aa: 1, taps: 9, rain: 1, drops: 1, cars: 34, trees: 46 } };
+const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .33, aa: 0, taps: 4, rain: .3, drops: 0, cars: 16, trees: 26 }, med: { budget: 1.45e6, refl: 768, rs: .4, aa: 1, taps: 6, rain: .6, drops: 1, cars: 34, trees: 36 }, ultra: { budget: 2.07e6, refl: 896, rs: .38, aa: 1, taps: 9, rain: 1, drops: 1, cars: 34, trees: 46 } };
 let quality = touch ? 'low' : 'ultra', resScale = 1, manualQ = false, fixedRes = null;
 const QNAME = { low: 'Baixa', med: 'Média', ultra: 'Ultra' };
 function resize(){
@@ -315,7 +315,10 @@ const gl = renderer.getContext(), tq = gl.getExtension && gl.getExtension('EXT_d
 let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto = false; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, cpu: null, lost: false }, desligadas = [];
 // diagnóstico: desliga uma parte da cena ou do pós-processamento para medir quanto ela custa (?sem=a,b ou Shift+B)
 const PARTES = ['reflexo', 'bloom', 'efeitos', 'aa', 'pos', 'chuva', 'halos', 'ceu', 'folhas', 'troncos', 'fachadas', 'carros', 'pedestres'];
-const mirrorRender = ground.onBeforeRender;
+// passada do reflexo do chão: os avatares com esqueleto não entram (ficam na camada 1); no lugar vai a figura plana de cada um
+const mirrorBase = ground.onBeforeRender;
+const mirrorRender = function (r, sc, cam){ const pp = life.people, cc = life.cars; if (pp) pp.reflexo(true); if (cc) cc.reflexo(true); try { mirrorBase.call(this, r, sc, cam); } finally { if (pp) pp.reflexo(false); if (cc) cc.reflexo(false); } };
+ground.onBeforeRender = mirrorRender;
 function parte(nome, ligada){
   const i = desligadas.indexOf(nome); if (ligada && i >= 0) desligadas.splice(i, 1); else if (!ligada && i < 0) desligadas.push(nome);
   if (nome === 'reflexo') ground.onBeforeRender = ligada ? mirrorRender : () => {};
@@ -487,12 +490,18 @@ function start(d){
   if ((Q.get('entrar') === '1' || Q.get('bench') === '1') && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }
   if (Q.get('bench') === '1' && !STILL) setTimeout(runBench, 2500);
   if (Q.get('diag') === '1' && !STILL) setTimeout(runDiag, 2500);
+  // ordem da carga: cenário primeiro; as pessoas só começam a baixar depois dele (no teste parado, na hora)
+  life.carsReady.then(() => { if (window.__carga) window.__carga('carros', 1, 1); });
+  if (STILL) life.carregarPessoas(); else assetsReady.then(() => setTimeout(() => life.carregarPessoas(), 300));
+  life.peopleReady.then(() => { if (window.__carga) window.__carga('pessoas', 1, 1); });
+  // retratos dos pedestres de longe: nos dois modos (jogo e teste). Sem eles, todo pedestre seria desenhado com esqueleto, a qualquer distância
+  life.peopleReady.then(() => { try { if (life.people) life.people.assar(renderer); } catch (e) { console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
-    life.peopleReady.then(() => { try { if (life.people) life.people.assar(renderer); } catch (e) { console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
     Promise.all([assetsReady, life.peopleReady, life.carsReady]).then(() => { window.__ready = true; });
   } else {
+    window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
   }
 }
