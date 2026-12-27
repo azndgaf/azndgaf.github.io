@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes carrega{0%{transform:translateY(-1.1em);opacity:0}70%{transform:translateY(.045em);opacity:1}100%{transform:none}}
 @keyframes brilho{0%{background-position:0 130%}100%{background-position:0 -30%}}
 .lock .zero{color:transparent;-webkit-text-stroke:1px var(--faixa);opacity:.6;font-size:.5em;line-height:1.15;justify-self:center}
-.selo{margin-top:10px;font:600 15px/1 var(--cond);letter-spacing:.3em;color:var(--concreto);text-transform:uppercase;white-space:nowrap}
+.selo{margin-top:12px;display:flex;justify-content:space-between;font:600 15px/1 var(--cond);color:var(--concreto);text-transform:uppercase}
 .selo b{color:var(--faixa);font-weight:600}
 @container (max-width:520px){.logo{--ls:1.22}}
 </style>
@@ -61,7 +61,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <span>CR</span><span class="um" data-bala></span><span>ME</span>
     <span>HED</span><span class="um b" data-bala></span><span>ONDO</span>
   </div>
-  <div class="selo">São Paulo <b>011</b></div>
+  <div class="selo" aria-label="São Paulo"><span>S</span><span>ã</span><span>o</span><span>&nbsp;</span><span>P</span><span>a</span><span>u</span><span>l</span><span>o</span></div>
 </header>
 
 <style>
@@ -193,7 +193,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .aviso.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
-<footer class="dicas"><span id="dica"></span><span>Protótipo 3</span></footer>
+<footer class="dicas"><span id="dica"></span><span>Protótipo 4</span></footer>
 </main>
 
 <script>
