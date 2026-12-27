@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Voz do NOSSO personagem (recado CV): procura na biblioteca do ElevenLabs as vozes profissionais do Brasil MENOS usadas.
+CONFIRMAR=nao: so lista (nao gasta nada) e grava a lista em amostras/jogador_lista.json.
+CONFIRMAR=sim: grava a mesma fala de teste nas candidatas escolhidas em data/voz_jogador.json, em Opus de 96 kbit/s.
+NUNCA adiciona voz a conta (o escritorio sorteia narrador entre as vozes da conta): a voz da biblioteca e usada direto pelo codigo dela."""
+import json, os, subprocess, sys, urllib.error, urllib.parse, urllib.request
+
+API = 'https://api.elevenlabs.io'
+CHAVE = os.environ.get('ELEVENLABS_API_KEY', '')
+AQUI = os.path.dirname(os.path.abspath(__file__))
+SAIDA = os.environ.get('SAIDA') or os.path.join(AQUI, '..', 'assets', 'voz')
+CONFIRMAR = os.environ.get('CONFIRMAR', '').lower() == 'sim'
+ESCOLHA = os.path.join(AQUI, '..', 'data', 'voz_jogador.json')
+if not CHAVE:
+    print('Falta o segredo ELEVENLABS_API_KEY.'); sys.exit(1)
+
+
+def req(caminho, corpo=None, binario=False):
+    r = urllib.request.Request(API + caminho, data=json.dumps(corpo).encode() if corpo is not None else None, headers={'xi-api-key': CHAVE, 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(r, timeout=240) as f:
+            d = f.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{e.code} {e.read().decode('utf-8', 'replace')[:260]}") from None
+    return d if binario else json.loads(d.decode('utf-8'))
+
+
+def credito():
+    s = req('/v1/user').get('subscription', {})
+    return int(s.get('character_limit', 0)) - int(s.get('character_count', 0)), s
+
+
+livres, s = credito()
+print(f"CHAVE OK. Plano: {s.get('tier')}. Status: {s.get('status')}. Creditos livres: {livres} de {s.get('character_limit')}. Fim do ciclo (UTC, segundos): {s.get('next_character_count_reset_unix')}.")
+modelos = [m['model_id'] for m in req('/v1/models') if m.get('can_do_text_to_speech', True)]
+MODELO = next((m for p in ('eleven_v4', 'eleven_v3') for m in modelos if m == p), None) or next((m for m in modelos if 'v4' in m or 'v3' in m), 'eleven_multilingual_v2')
+print('Modelos:', ', '.join(modelos)); print('Modelo escolhido (o mais novo que a conta enxerga):', MODELO)
+
+br = lambda t: ('brazil' in t.lower() or 'brasil' in t.lower() or 'pt-br' in t.lower()) and 'portugal' not in t.lower() and 'european' not in t.lower()
+cfg = json.load(open(ESCOLHA, encoding='utf-8')) if os.path.exists(ESCOLHA) else {}
+FRASE = cfg.get('frase') or 'E aí, beleza? Esse ônibus demora sempre assim? Ô, olha por onde anda, meu! Calma, calma. Não foi por mal. Foi mal, me desculpa aí. Valeu, hein. Bom trabalho pra você.'
+
+if not CONFIRMAR:
+    elenco = {v['id'] for v in json.load(open(os.path.join(AQUI, '..', 'data', 'vozes.json'), encoding='utf-8'))['vozes']}
+    lista, visto, chaves = [], set(), None
+    for sexo in ('male', 'female'):
+        for pag in range(30):
+            try:
+                d = req('/v1/shared-voices?' + urllib.parse.urlencode({'page_size': 100, 'language': 'pt', 'category': 'professional', 'gender': sexo, 'page': pag}))
+            except Exception as e:  # noqa: BLE001
+                print('biblioteca falhou:', e); break
+            for v in d.get('voices', []):
+                if chaves is None:
+                    chaves = sorted(v.keys()); print('Campos que a biblioteca devolve por voz:', ', '.join(chaves))
+                if v['voice_id'] in visto or not br(f"{v.get('accent')} {v.get('locale')}"):
+                    continue
+                visto.add(v['voice_id'])
+                lista.append({'id': v['voice_id'], 'dono': v.get('public_owner_id'), 'nome': v.get('name'), 'sexo': 'm' if sexo == 'male' else 'f', 'idade': v.get('age') or '', 'cat': v.get('category'), 'uso': v.get('use_case') or '', 'jeito': v.get('descriptive') or '',
+                              'sotaque': v.get('accent') or '', 'local': v.get('locale') or '', 'letras_ano': int(v.get('usage_character_count_1y') or 0), 'letras_7d': int(v.get('usage_character_count_7d') or 0), 'adicionaram': int(v.get('cloned_by_count') or 0),
+                              'taxa': v.get('rate'), 'aviso_dias': v.get('notice_period'), 'gratis_pode': v.get('free_users_allowed'), 'moderada': v.get('live_moderation_enabled'), 'criada': v.get('date_unix'), 'no_elenco': v['voice_id'] in elenco,
+                              'previa': v.get('preview_url'), 'descr': (v.get('description') or '')[:300]})
+            if not d.get('has_more'):
+                break
+    lista.sort(key=lambda v: (v['sexo'], v['letras_ano'], v['adicionaram']))
+    for sx in ('m', 'f'):
+        L = [v for v in lista if v['sexo'] == sx]
+        usos = sorted(v['letras_ano'] for v in L)
+        print(f"\n{'HOMENS' if sx == 'm' else 'MULHERES'}: {len(L)} vozes profissionais do Brasil. Letras geradas no ano: menor {usos[0] if usos else 0}, mediana {usos[len(usos) // 2] if usos else 0}, maior {usos[-1] if usos else 0}.")
+        for v in L[:45]:
+            print(f"  {v['letras_ano']:>11} letras/ano | {v['adicionaram']:>6} adicionaram | {v['idade']:<11} | taxa {v['taxa']} | aviso {v['aviso_dias']} | {'ELENCO ' if v['no_elenco'] else ''}{v['nome']} | {v['uso']} | {v['jeito']} | {v['descr'][:150]}")
+    os.makedirs(os.path.join(SAIDA, 'amostras'), exist_ok=True)
+    json.dump({'modelo': MODELO, 'creditos_livres': livres, 'vozes': lista}, open(os.path.join(SAIDA, 'amostras', 'jogador_lista.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print(f"\nLista gravada com {len(lista)} vozes. NADA FOI GERADO (so conferencia)."); sys.exit(0)
+
+# ---------- gravacao das candidatas escolhidas
+cands = cfg.get('candidatas') or []
+total = len(FRASE) * len(cands)
+print(f"Fala de teste ({len(FRASE)} letras) x {len(cands)} candidatas = {total} letras. Creditos livres: {livres}.")
+if not cands or total > livres * .5:
+    print('Sem candidatas em data/voz_jogador.json ou conta acima do combinado. Parei sem gastar.'); sys.exit(1)
+os.makedirs(os.path.join(SAIDA, 'amostras'), exist_ok=True)
+fora = {'frase': FRASE, 'modelo': MODELO, 'formato': None, 'vozes': []}
+for c in cands:
+    item = dict(c); arq = f"amostras/jogador_{c['sexo']}{c['n']}.opus"; alvo = os.path.join(SAIDA, arq); antes, _ = credito()
+    corpo = {'text': FRASE, 'model_id': MODELO, 'language_code': 'pt'}
+    try:
+        try:
+            dados = req(f"/v1/text-to-speech/{c['id']}?output_format=opus_48000_96", corpo, binario=True); open(alvo, 'wb').write(dados); fmt = 'opus_48000_96 (direto do ElevenLabs)'
+        except RuntimeError as e:
+            if not any(p in str(e) for p in ('output_format', 'format', '403', '422')):
+                raise
+            print('   opus direto recusado, tento mp3 de 192 kbit/s e converto:', str(e)[:160])
+            dados = req(f"/v1/text-to-speech/{c['id']}?output_format=mp3_44100_192", corpo, binario=True); tmp = alvo + '.mp3'; open(tmp, 'wb').write(dados)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-c:a', 'libopus', '-b:a', '96k', alvo], check=True); os.remove(tmp); fmt = 'mp3_44100_192 convertido para Opus 96 kbit/s'
+        depois, _ = credito(); item.update(arquivo=arq, creditos=antes - depois, bytes=os.path.getsize(alvo)); fora['formato'] = fmt
+        print(f"   ok {arq} | {c['nome']} | {antes - depois} creditos por {len(FRASE)} letras | {fmt}", flush=True)
+    except Exception as e:  # noqa: BLE001
+        item['erro'] = str(e)[:200]; print('   FALHOU', c['nome'], e, flush=True)
+    fora['vozes'].append(item)
+fim, _ = credito(); fora['creditos_gastos'] = livres - fim; fora['creditos_livres'] = fim
+json.dump(fora, open(os.path.join(SAIDA, 'amostras', 'jogador.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(f"Gerado de verdade. Gasto: {livres - fim} creditos. Livres agora: {fim}.")
