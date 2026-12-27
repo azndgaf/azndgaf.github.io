@@ -7,7 +7,41 @@ como módulo e o three.js 0.160.0 pelo jsDelivr (WebGL 2).
 
 - **Rodar no computador**: abrir um servidor de arquivos na pasta `paulista/` (por exemplo `python3 -m http.server`) e abrir `http://localhost:8000/`. Abrir o `index.html` direto do disco não funciona, porque módulos precisam de servidor.
 - **Publicar**: qualquer commit na branch `main` que mexa em `paulista/` é publicado pelo GitHub Pages em https://azndgaf.github.io/paulista/ em cerca de um minuto.
-- **Modo de teste por endereço**: `?modo=vivo` (ou `noite`, `sol`, `nublado`, `garoa`, `temporal`, `tarde`, `seca`, `neblina`).
+
+## Ferramentas de teste
+
+Parâmetros no endereço (podem ser combinados):
+
+| Parâmetro | Efeito |
+|---|---|
+| `ir=masp` | começa num ponto de teleporte: `masp`, `vao`, `fiesp`, `trianon`, `aerea` |
+| `x=`, `y=`, `z=` | posição em metros (ver o sistema de coordenadas); `y` é opcional |
+| `yaw=`, `pitch=` | direção do olhar em graus. `yaw=0` olha para o lado do Trianon (z negativo); `yaw=180` olha para o lado do MASP; `yaw=90` olha para x negativo; `pitch` positivo olha para cima |
+| `drone=1` | começa voando |
+| `modo=` | `noite`, `vivo`, ou um teste: `sol`, `nublado`, `garoa`, `temporal`, `tarde`, `seca`, `neblina` |
+| `hora=14:30` | hora simulada de São Paulo para a posição do sol (vale no Ao vivo e nos testes) |
+| `q=low` / `med` / `ultra` | trava o preset |
+| `res=100` | trava a resolução nessa porcentagem (sem resolução dinâmica) |
+| `auto=0` | desliga a qualidade automática |
+| `entrar=1` | pula a tela inicial |
+| `hud=0` | esconde os painéis (para captura de tela) |
+| `debug=1` | abre o painel de depuração |
+| `bench=1` | roda o benchmark ao abrir |
+| `mouse=livre` | nunca trava o ponteiro; arrastar gira a câmera e os botões ficam sempre clicáveis |
+
+Exemplo: `?entrar=1&mouse=livre&debug=1&x=-88&z=-15.5&yaw=29&modo=seca&q=ultra&res=100`
+
+Teclas: WASD anda, **setas giram a câmera**, Shift corre, F drone, Q/E desce e sobe, 1 a 5
+teleporte, N noite de chuva, L ao vivo, C próximo clima de teste, O/P hora -1/+1, T trava ou
+destrava a qualidade, 7/8/9 Baixa/Média/Ultra, G painel de depuração, B benchmark, H esconde
+os painéis, U grava na barra do navegador o endereço da vista atual, M ou Esc solta o mouse.
+
+Benchmark (tecla B ou `bench=1`): passa pelos cinco pontos de teleporte em Ultra, Média e
+Baixa, com a resolução travada em 100%; cada ponto aquece 1,3 s e mede 3,6 s. Mostra fps
+médio, fps mínimo (pior 1% dos quadros) e, quando o navegador permite, o tempo de GPU por
+quadro, que é o número certo para comparar quando o fps encosta na taxa do monitor. Se a aba
+perder o foco durante o teste, o resultado sai marcado como inválido. Os números ficam
+também em `window.__bench`.
 
 ## Sistema de coordenadas
 

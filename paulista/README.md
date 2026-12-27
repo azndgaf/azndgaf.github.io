@@ -4,6 +4,7 @@ Passeio 3D pela Avenida Paulista (trecho do MASP, FIESP e Parque Trianon), a pé
 
 Abrir: https://azndgaf.github.io/paulista/
 
+- `PROMPT-MESTRE.md`: a direção completa do projeto (visão, regras, mundo, arte, fases).
 - `ROTEIRO.md`: tudo o que foi pedido, o que está feito e o que falta.
 - `ARQUITETURA.md`: módulos, sistema de coordenadas, formato dos dados, como rodar e publicar.
 - `CREDITOS.md`: origem e licença de tudo o que é usado.
