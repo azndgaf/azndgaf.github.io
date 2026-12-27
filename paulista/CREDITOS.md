@@ -1,5 +1,7 @@
 # Créditos e licenças
 
+O inventário completo, com a obrigação que cada licença traz, está em [`LICENCAS.md`](LICENCAS.md). O aviso de autoria do conteúdo original está em [`AVISO.md`](AVISO.md).
+
 Só entra aqui o que está de fato em uso na versão publicada. Candidatos ainda não usados
 estão em ROTEIRO.md, seção 4. Cada item novo é conferido arquivo por arquivo antes de entrar.
 
