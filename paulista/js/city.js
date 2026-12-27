@@ -1,9 +1,9 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js?v=28';
-import { OSM } from './osm.js?v=28';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=28';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS } from './shared.js?v=29';
+import { OSM } from './osm.js?v=29';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=29';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=28';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=29';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -794,6 +794,31 @@ export function buildCity(scene, camera){
       if (e === 'letreiro_topo'){ add('pretoLoja', box(12, 1.9, .4), q.x1 - 8, 12.6, fz - sd * .1); add('letreiroLoja', box(9.5, 1.1, .1), q.x1 - 8, 12.6, fz - sd * .36); }
       if (e === 'portico'){ for (const x of [q.x0 + 1, q.x1 - 1]){ add('concrete', box(1.2, 8, 1.2), x, 4, fz - sd * 6); boxes.push([x - .6, x + .6, fz - sd * 6 - .6, fz - sd * 6 + .6, 8]); } add('concrete', box(w, 1.3, 1.6), cx, 8.3, fz - sd * 6); }
     } }
+  /* ---------- calçada viva (recado BZ, item 5) ---------- */
+  // totens pretos nas quatro esquinas de cada cruzamento, com a placa do nome da rua nas duas faces
+  for (const X of XS){ const hw = (STREETS.find((t) => t[0] === X) || [0, 6.5])[1];
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]){ const x = X + sx * (hw + 1.7), z = sz * 15.2;
+      add('totem', box(.34, 4.3, .52), x, 2.25, z); add('totem', box(.46, .12, .64), x, .16, z);
+      for (const f of [-1, 1]){ const pg = new THREE.PlaneGeometry(1.2, .3); pg.rotateY(f > 0 ? Math.PI / 2 : -Math.PI / 2); add('placa', pg, x + f * .18, 3.75, z); }
+      add('warmStrip', box(.35, .05, .3), x, 4.42, z); boxes.push([x - .22, x + .22, z - .3, z + .3, 4.4]); } }
+  // estação de bicicletas compartilhadas: cores e desenho próprios, sem marca
+  { const x0 = 14, z = 15.35, n = 9;
+    add('totem', box(n * .78 + .4, .09, .5), x0 + (n - 1) * .39, .2, z); add('totem', box(.5, 2.1, .14), x0 - 1.1, 1.2, z); add('lobbyGlow', box(.38, .7, .02), x0 - 1.1, 1.55, z - .08);
+    for (let i = 0; i < n; i++){ const x = x0 + i * .78; add('totem', box(.16, .72, .3), x, .52, z + .05);
+      if (i % 4 === 2) continue;                                                             // vaga vazia
+      // bicicleta de lado para a rua: rodas, quadro, garfo, selim, guidão e cesto
+      for (const dz of [-.52, .52]){ const r = new THREE.TorusGeometry(.33, .028, 6, 20); r.rotateY(Math.PI / 2); add('biciPreto', r, x, .5, z + .75 + dz); }
+      const tubo = (y0, z0, y1, z1, e = .045) => { const L = Math.hypot(y1 - y0, z1 - z0), g = box(e, L, e); g.rotateX(Math.atan2(z1 - z0, y1 - y0)); add('biciQuadro', g, x, .17 + (y0 + y1) / 2, z + .75 + (z0 + z1) / 2); };
+      tubo(.33, .52, .78, .2); tubo(.33, .0, .82, .22, .05); tubo(.33, .0, .33, -.52); tubo(.78, -.3, .33, -.52); tubo(.86, -.28, .33, .0); tubo(.33, .52, .95, .38);
+      add('biciPreto', box(.14, .05, .26), x, 1.06, z + .75 - .28); add('biciPreto', box(.5, .04, .04), x, 1.13, z + .75 + .38); add('biciQuadro', box(.3, .2, .22), x, .98, z + .75 + .56); }
+    boxes.push([x0 - 1.4, x0 + n * .78, z - .3, z + 1.7, 1.2]); }
+  // ambulantes: mesa com mercadoria, guarda-sol listrado e caixa térmica, encostados na fachada onde ela recua; o vendedor fica entre a mesa e o prédio
+  [[-228, -1, 0], [-103, -1, 1], [-70, -1, 0], [-126, 1, 1], [163, 1, 0], [286, 1, 1], [215, -1, 1], [-205, 1, 0]].forEach(([x, s, tipo], k) => { const zm = s * 22.0, zv = s * 22.85;
+    add('panoAmb', box(1.7, .74, .8), x, .52, zm); add('mercadoria', box(1.6, .1, .72), x, .94, zm);
+    for (let i = 0; i < 9; i++) add('mercadoria', R() < .5 ? box(.16 + R() * .14, .1 + R() * .16, .16 + R() * .1) : cyl(.07 + R() * .04, .09 + R() * .04, .12 + R() * .12, 8), x - .68 + (i % 5) * .34 + (R() - .5) * .06, 1.06, zm + (i < 5 ? -.17 : .17));
+    add('totem', cyl(.022, .022, 2.5, 6), x + .95, 1.4, zm); const cg = new THREE.ConeGeometry(1.3, .42, 8, 1, true); add(tipo ? 'guardaSolB' : 'guardaSolA', cg, x + .95, 2.6, zm);
+    add('isopor', box(.55, .42, .4), x - 1.25, .36, zm); add('isopor', box(.57, .06, .42), x - 1.25, .6, zm);
+    vendedores.push([x, zv]); boxes.push([x - .9, x + .9, zm - .45, zm + .45, 1]); });
   /* corpo dos prédios descrito por lote (js/quadras.js): forma, altura, janela, cor, base, faixa e o que há no recuo */
   function casarao(q){
     // casa eclética branca de dois andares, isolada no lote, com jardim e gradil. Medidas estimadas a partir do contorno do mapa (22 m de frente, 9 m de altura)
@@ -863,6 +888,12 @@ export function buildCity(scene, camera){
   }
   const MAT = {
     casaBranca: stdFoto(0xe9e5da, 'tex/reboco', { roughness: .75 }), vidroCasa: std({ color: 0x0c1218, roughness: .08, metalness: .55 }), chapaPerf: (() => { const c = cv(64, 64), g = c.getContext('2d'); g.fillStyle = '#3a3d42'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#131416'; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++){ g.beginPath(); g.arc(x * 8 + (y % 2 ? 6 : 2), y * 8 + 4, 2.1, 0, 6.3); g.fill(); } return std({ map: tx(c), roughness: .45, metalness: .7 }); })(),
+    totem: std({ color: 0x0d0e10, roughness: .35, metalness: .5 }), biciPreto: std({ color: 0x0b0b0c, roughness: .6 }), biciQuadro: std({ color: 0x9ccf2a, roughness: .4, metalness: .2 }), isopor: std({ color: 0xe9ebe6, roughness: .9 }),
+    panoAmb: stdFoto(0x7d2430, 'tex/reboco', { roughness: .9 }),
+    // mercadoria: quadradinhos de cores variadas (chapéus, capas, brinquedos, frutas), sem marca nenhuma
+    mercadoria: (() => { const c = cv(64, 64), g = c.getContext('2d'), cores = ['#e23a3a', '#f2b21c', '#2f7fd1', '#2fa35a', '#f0f0ea', '#8a4fc7', '#ff7a2f', '#1d1f24', '#e86aa3', '#3cc6c0']; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++){ g.fillStyle = cores[Math.floor(R() * cores.length)]; g.fillRect(x * 8, y * 8, 8, 8); } const t = tx(c); t.magFilter = THREE.NearestFilter; return std({ map: t, roughness: .7 }); })(),
+    guardaSolA: (() => { const c = cv(64, 4), g = c.getContext('2d'); for (let i = 0; i < 8; i++){ g.fillStyle = i % 2 ? '#f4f1e8' : '#c62f2f'; g.fillRect(i * 8, 0, 8, 4); } return std({ map: tx(c), roughness: .8, side: THREE.DoubleSide }); })(),
+    guardaSolB: (() => { const c = cv(64, 4), g = c.getContext('2d'); for (let i = 0; i < 8; i++){ g.fillStyle = i % 2 ? '#f2c230' : '#1f5fa8'; g.fillRect(i * 8, 0, 8, 4); } return std({ map: tx(c), roughness: .8, side: THREE.DoubleSide }); })(),
     palmTronco: stdFoto(0x8d8a82, 'tex/concreto', { roughness: .85 }), palmFolha: stdFoto(0x2c5527, 'tex/folhagem', { roughness: .7, side: THREE.DoubleSide }), espelho: std({ color: 0x0a1418, roughness: .05, metalness: .6 }),
     marca: stdFoto(0x0f6e6a, 'tex/reboco', { roughness: .6 }), creme: stdFoto(0xd6cdb6, 'tex/concreto', { roughness: .8 }, true), pretoLoja: stdFoto(0x141416, 'tex/reboco', { roughness: .5 }),
     // telão de LED da loja: desenho abstrato original que se move devagar, com a grade dos pontos de luz visível de perto
@@ -901,7 +932,7 @@ export function buildCity(scene, camera){
   for (let i = 0; i < 4; i++) MAT['ad' + i] = new THREE.MeshBasicMaterial({ map: adTex(i), color: new THREE.Color(1.0, 1.0, 1.0) });
   for (const [k, dk] of [['metro', .45], ['banca', .5], ['stair', .25], ['boothSign', .6], ['infoSign', .6], ['ad0', .6], ['ad1', .6], ['ad2', .6], ['ad3', .6]]) nightGlows.push([MAT[k], MAT[k].color.clone(), dk]);
   for (const k of ['maspGlass', 'pietro']) nightEmis.push([MAT[k], MAT[k].emissiveIntensity, .12]);
-  const UVS = { casaBranca: 3, chapaPerf: .5, palmTronco: 2, marca: 3, creme: 3, pretoLoja: 3, plain: 1.2, concrete: 3, stone: 2, iron: 1.2, red: 3, booth: 3, soil: 3, steel: 1.2, bronze: .8 };
+  const UVS = { mercadoria: 2, panoAmb: 2, casaBranca: 3, chapaPerf: .5, palmTronco: 2, marca: 3, creme: 3, pretoLoja: 3, plain: 1.2, concrete: 3, stone: 2, iron: 1.2, red: 3, booth: 3, soil: 3, steel: 1.2, bronze: .8 };
   for (const k in G){
     const geo = mergeGeometries(G[k]); if (UVS[k]) worldUV(geo, UVS[k]);
     if (k === 'maspGlass'){ const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (Math.abs(n.getZ(i)) > .5 ? p.getX(i) : p.getZ(i)) / 23.2, (p.getY(i) - 9.2) / 11.6); }

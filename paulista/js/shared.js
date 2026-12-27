@@ -152,6 +152,8 @@ export const glow = (r, g, b, o = {}, dayK = .05) => { const m = new THREE.MeshB
 
 // Listas de geometria por material (poucos draw calls), caixas de colisão e pontos de luz.
 export const G = {}, boxes = [], halos = [], trees = [], stops = [], lamps = [];
+// ambulantes: onde cada vendedor fica em pé, [x, z]; a cidade preenche e a vida na rua põe uma pessoa parada em cada ponto
+export const vendedores = [];
 export function add(key, g, x = 0, y = 0, z = 0, ry = 0){ if (ry) g.rotateY(ry); g.translate(x, y, z); (G[key] ||= []).push(g); return g; }
 export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 export const cyl = (r1, r2, h, n = 8) => new THREE.CylinderGeometry(r1, r2, h, n);

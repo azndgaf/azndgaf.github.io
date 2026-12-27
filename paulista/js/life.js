@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet, LAMP, ENVU } from './shared.js?v=28';
-import { makePeople } from './people.js?v=28';
-import { QUADRAS } from './quadras.js?v=28';
-import { makeCars } from './cars.js?v=28';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=29';
+import { makePeople } from './people.js?v=29';
+import { QUADRAS } from './quadras.js?v=29';
+import { makeCars } from './cars.js?v=29';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -178,7 +178,7 @@ export function makeLife(scene, GU, atmos){
   }
 
   /* ---------- pedestres: corpo articulado, braço segurando o cabo do guarda-chuva ---------- */
-  const NP = 420, peds = [];        // elenco máximo na rua; quantos aparecem depende da hora (data/pessoas_hora.json)
+  const NP = 900, peds = [];        // elenco máximo na rua; quantos aparecem depende da hora (data/pessoas_hora.json)
   let pedMesh;
   {
     // aKind: 0 casaco · 1 pele · 2 guarda-chuva · 3 escuro (cabelo, sapato, cabo) · 4 calça.
@@ -205,9 +205,11 @@ export function makeLife(scene, GU, atmos){
     const umbs = [0x0c0c0e, 0x0c0c0e, 0x0c0c0e, 0x101522, 0x7a1418, 0x12365a, 0xa8901a, 0x2a2a2e, 0x0f3d2c, 0x8a8d94, 0x5a2a6b];
     for (let i = 0; i < NP; i++){
       // a ordem do elenco é a ordem de entrada na rua: os primeiros estão sempre lá, os últimos só no pico. Um em cada sete espera no ponto de ônibus
-      const s = i % 2 ? 1 : -1, wait = i % 7 === 0 && i / 7 < stops.length * 5;
+      const s = i % 2 ? 1 : -1, wait = i % 7 === 0 && i / 7 < vendedores.length + stops.length * 6;
       const p = { x: (R() - .5) * 600, z: s * (17.5 + R() * 3.8), dir: R() < .5 ? 1 : -1, v: wait ? 0 : 1.05 + R() * .6, sc: .92 + R() * .14, ph: R() * 6.28 }; p.z0 = p.z;
-      if (wait){ const st = stops[(i / 7) % stops.length]; p.x = st[0] - 4 + R() * 8; p.z = p.z0 = st[1] * (15.3 + R() * 1.1); }
+      // os primeiros parados são os ambulantes, cada um atrás da sua mesa; os outros esperam nos pontos de ônibus
+      if (wait && i / 7 < vendedores.length){ const vd = vendedores[i / 7]; p.x = vd[0]; p.z = p.z0 = vd[1]; p.vendedor = true; }
+      else if (wait){ const st = stops[(i / 7) % stops.length]; p.x = st[0] - 4 + R() * 8; p.z = p.z0 = st[1] * (15.3 + R() * 1.1); }
       peds.push(p); ph[i * 2] = p.ph; ph[i * 2 + 1] = p.v;
       col.setHex(pick(coats)); cloth.set([col.r, col.g, col.b], i * 3); col.setHex(pick(umbs)); umb.set([col.r, col.g, col.b], i * 3);
     }
@@ -250,6 +252,8 @@ export function makeLife(scene, GU, atmos){
   // até onde a calçada vai em cada metro da avenida: a pessoa desvia do recuo e do avanço dos prédios (lotes de js/quadras.js; fora deles, 22 m)
   const zMax = [new Float32Array(700).fill(21.4), new Float32Array(700).fill(21.4)];
   for (const q of QUADRAS){ const lin = q.lado > 0 ? 1 : 0; for (let x = Math.max(-350, q.x0 - 1); x < Math.min(350, q.x1 + 1); x++) zMax[lin][x + 350] = Math.min(zMax[lin][x + 350], Math.max(16.2, q.frente - .9)); }
+  // quem anda desvia das mesas dos ambulantes
+  for (const [vx, vz] of vendedores){ const lin = vz > 0 ? 1 : 0; for (let x = Math.round(vx) - 3; x <= Math.round(vx) + 3; x++) zMax[lin][x + 350] = Math.min(zMax[lin][x + 350], 20.6); }
   function updatePeds(dt){
     // entra e sai gente aos poucos, sempre longe da câmera, para ninguém aparecer do nada na frente do jogador
     tVida += dt;
