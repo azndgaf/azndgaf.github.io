@@ -42,3 +42,28 @@ Partida do motor (carro velho custa a pegar), porta batendo, seta, limpador, fre
 
 ## 8. Página de teste
 `som.html`: lista de modelos, botão de ligar, acelerar e buzinar cada um, e cinco exemplares do mesmo modelo lado a lado para ouvir a diferença entre eles.
+
+## 9. Freada e som de dentro do carro (pedido do Victor, 27/12, 16:48, v46)
+
+Hoje o carro só tem motor (duas ondas), batida e buzina. Frear é mudo, e a câmera de dentro só muda o volume do motor para 80%.
+
+**Freada, em camadas que somam:**
+- pastilha no disco: chiado grave e contínuo, volume pela força do freio e pela velocidade; some junto com o carro parando, com o "nhec" curto do fim;
+- pneu perto do limite: canto que sobe com o escorregamento (700 a 1.100 Hz no seco), só a partir de 15% de escorregamento;
+- roda travada ou freio de mão: arrasto áspero e contínuo, mais grave, junto da marca no asfalto; no molhado vira chiado de água, sem canto;
+- antitravamento: pulsação de 10 a 15 vezes por segundo; carro velho não tem e trava;
+- ônibus e caminhão: freio a ar, com o sopro ao soltar; moto: disco fino, mais agudo;
+- peso: suspensão rangendo de leve e objetos mexendo na freada forte;
+- cada carro com desgaste próprio sorteado: uns poucos assobiam ao frear devagar.
+Os carros do trânsito também freiam com som, pela distância.
+
+**De dentro (câmera do banco):**
+- a rua entra abafada: corte dos agudos perto de 900 Hz com vidro fechado, 3.500 Hz com o vidro aberto, transição de 0,2 s ao trocar de câmera;
+- somam: ronco grave do motor pelo painel, rodagem conforme o piso, vento a partir de 50 km/h, chuva batendo no teto e no para-brisa, limpador, estalo da seta, ventilador, plástico rangendo em carro velho, cinto e porta ao entrar;
+- carro popular isola pouco, SUV isola mais; rádio só se ouve cheio de dentro, e abafado de fora.
+
+**Critério:** gravar 10 s de freada de 60 a 0 no seco e no molhado e conferir pelo gráfico de frequências: as camadas aparecem na ordem certa e nada estala nem corta seco. De fora para dentro, queda de pelo menos 15 dB acima de 2 kHz. Zero arquivo pago.
+
+## 10. Interior visível dos carros
+
+O pedido também pode ser lido como o interior em si. Conferir na câmera do banco (V): painel com velocímetro e conta-giros que funcionam, volante que gira com as mãos do motorista, bancos com tecido, retrovisor mostrando o que está atrás. Entra na esteira do Blender (`qualidade-blender.md`), começando pelo HB20.
