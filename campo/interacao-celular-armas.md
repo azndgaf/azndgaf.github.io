@@ -70,7 +70,8 @@ Conferir o crédito real antes e avisar se não couber.
 - O personagem começa sem nenhuma.
 - Primeira versão: mãos; objeto improvisado (garrafa, barra); revólver calibre 38; pistola 9 mm; espingarda calibre 12 depois. Nomes genéricos, sem marca de fabricante.
 - Candidatos com licença de só crédito no Sketchfab (conferir licença, tirar marca e gravação): "Revolver .38" (marcosgon, 3.527 faces), ".38 Snub Nose Revolver" (Ashe52, 3.237), "Low Poly .38 Detective Revolver" (samanthacford, 2.044); espingarda de repetição de TastyTony (1.444 faces) e tris09 (4.391). Pistola: procurar de novo, a minha busca não trouxe resultado.
-- Comportamento: recuo, munição contada, recarga, barulho com raio que gera pânico e ligações para o 190, estrelas sobem depressa. Limite de violência do projeto: ferimento comum, pouco sangue, nada de mutilação. Criança nunca é alvo possível.
+- Comportamento: recuo, munição contada, recarga, barulho com raio que gera pânico e ligações para o 190, estrelas sobem depressa.
+- Alvos e violência: ver a seção 9 (atualizada em 27/12 às 14:50, substitui o limite antigo de "pouco sangue").
 - Dinheiro: falta definir com o Victor como o personagem ganha dinheiro; por ora, carteira inicial fixa.
 
 ## 8. Comerciante de armas
@@ -81,3 +82,20 @@ Conferir o crédito real antes e avisar se não couber.
 - O comerciante: postura e atitude de quem manda no lugar, corrente, relógio, boné ou cabeça raspada, tatuagem no braço. Rosto e tom de pele sorteados do elenco geral, como todo mundo. Roupa: camisa de um time INVENTADO (listras pretas e brancas; clube e torcida com nome e escudo nossos) ou polo da marca fictícia **Lagosta**, com uma lagostinha bordada no peito (desenho nosso).
 - Tem falas próprias; não vende se você o insultou, se há polícia por perto ou se você chegou com três estrelas ou mais. Um ajudante na porta decide se você sobe.
 - Outros pontos depois, espalhados por tipos diferentes de bairro (fundo de bar no centro, oficina em bairro de classe média, galpão em área industrial, viela na periferia), sempre em endereço inventado.
+
+## 9. Alvos e nível de violência (pedido do Victor, 27/12 às 14:50)
+- **Alvos:** todo adulto, todo veículo, todo objeto e toda estrutura do mundo pode ser atingido, inclusive idosos, policiais, motoristas, o comerciante e o próprio jogador. **Única exceção: criança.** Criança continua no mundo e reage (corre, chora, é puxada ou carregada pelo adulto que a acompanha, some da área de perigo), mas não recebe dano, não cai ferida e a mira não trava nela. É a mesma regra dos jogos grandes do gênero.
+- **Nível de violência escolhido pelo jogador**, nas opções, com aviso de conteúdo para maiores de 18 na primeira vez:
+
+| Nível | O que se vê |
+|---|---|
+| 0 Sem sangue | impacto, reação e queda, nada de sangue |
+| 1 Leve | o de hoje: machucado comum, pouco sangue |
+| 2 Moderado | ferida no ponto atingido, roupa manchada, respingo pequeno, poça pequena |
+| 3 Realista | ferida conforme a arma e o lugar do corpo, sangramento em volume plausível, poça que cresce devagar, hematoma, a pessoa manca ou segura o ferimento; nada de jato de cinema |
+| 4 Exagerado | muito sangue: jatos, respingo em parede, carro e roupa de quem está perto, poças grandes, rastro |
+
+- **Técnica:** sangue como decalque projetado em corpo, roupa, chão, parede e lataria; partículas no impacto; a poça usa o mapa de altura do asfalto e escorre para as depressões como a água da chuva; a chuva lava com o tempo; pegada e marca de pneu depois de passar por cima; quantidade e duração limitadas por nível para caber no orçamento.
+- **Ferida no corpo:** camada de textura por região do avatar, ligada ao ponto e à força do impacto da física.
+- **Mutilação (membro separado):** não entra nesta etapa; exige refazer os modelos em partes. Fica como decisão futura.
+- Padrão ao instalar: nível 2. O nível vale para sangue e ferida; o comportamento das pessoas (pânico, fuga, denúncia, socorro) é o mesmo em todos.
