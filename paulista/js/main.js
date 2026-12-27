@@ -452,11 +452,22 @@ function loop(now){
 function start(d){
   if (d && d.p){ P.fromArray(d.p); yaw = lastYaw = d.yaw; pitch = d.pitch; fly = !!d.fly; if (QUAL[d.q]) quality = d.q; if (d.in){ entered = true; $('start').style.display = 'none'; document.body.classList.add('in'); } }
   window.claude?.hot?.snapshot?.(() => ({ p: P.toArray(), yaw, pitch, fly, q: quality, in: entered, m: env.mode }));
-  let m0 = d && d.m; try { m0 = m0 || Q.get('modo') || localStorage.getItem('paulista-modo'); } catch (_) {}
-  if (Q.get('hora')) env.setClock(Q.get('hora'));
+  // ?modo= aceita os nomes do menu e apelidos (aovivo, dia); ?hora= aceita 14 ou 14:00. O que vem no endereço vale mais que o último modo usado.
+  const APELIDO = { aovivo: 'vivo', 'ao-vivo': 'vivo', live: 'vivo', dia: 'sol', ensolarado: 'sol', chuva: 'noite' };
+  let mq = (Q.get('modo') || '').toLowerCase().replace(/[\s_]/g, ''); mq = APELIDO[mq] || mq;
+  let m0 = mq || (d && d.m); try { m0 = m0 || localStorage.getItem('paulista-modo'); } catch (_) {}
+  if (Q.get('hora')){ const h = Q.get('hora').trim(); env.setClock(/^\d{1,2}$/.test(h) ? h.padStart(2, '0') + ':00' : h); }
   env.setMode(STILL ? (window.__MODE__ || 'noite') : (m0 || 'noite')); env.update(0, 0, true);
   // parâmetros de teste do endereço
   if (SPOTS[Q.get('ir')]) goTo(Q.get('ir'));
+  // ?carro=0..4 (ou parte do nome: uno, civic, hb20, voyage, logan) para o trânsito e leva a câmera a 0,5 m de um carro desse modelo.
+  // &parte=pintura | farol | roda | interior escolhe o que olhar.
+  const poseCarro = (k, parte) => { const cars = life.cars; if (!cars) return null; const m = cars.modelos[k], c = life.vehicles.find((v) => v.type < 3 && v.model === k && Math.abs(v.x) < 260) || life.vehicles.find((v) => v.type < 3 && v.model === k); if (!m || !c) return null;
+    const hw = m.larg / 2 - .1, V = { pintura: [.1, 1.05, hw + .5, .1, .85, 0], farol: [m.len / 2 + .5, .75, .35, m.len / 2 - .1, .66, .45], roda: [m.len * .3, .42, hw + .5, m.len * .3, .3, hw - .2], interior: [.15, 1.15, hw + .3, 0, .95, 0] }[parte] || null; if (!V) return null;
+    const px = c.x + c.dir * V[0], pz = c.z + c.dir * V[2], dx = c.x + c.dir * V[3] - px, dz = c.z + c.dir * V[5] - pz, dy = V[4] - V[1]; return [px, V[1], pz, Math.atan2(-dx, -dz), Math.atan2(dy, Math.hypot(dx, dz))]; };
+  window.__carroPose = poseCarro;
+  if (Q.get('carro') !== null) life.carsReady.then(() => { const cq = Q.get('carro'), k = /^\d+$/.test(cq) ? +cq : (life.cars ? life.cars.modelos.findIndex((m) => m.id.includes(cq.toLowerCase())) : -1);
+    life.congela = true; const ps = poseCarro(k, Q.get('parte') || 'pintura'); if (!ps) return; P.set(ps[0], ps[1], ps[2]); yaw = lastYaw = ps[3]; pitch = ps[4]; fly = true; });
   // ?num=1811 leva à calçada em frente a esse número, olhando para a fachada
   if (qn('num') !== null){ const nn = qn('num'), odd = Math.round(nn) % 2 === 1; P.set(clamp(nn - 1578, -300, 300), EYE + L.SWH, odd ? -17.5 : 17.5); yaw = lastYaw = odd ? 0 : Math.PI; pitch = .08; fly = false; }
   for (const nome of (Q.get('sem') || '').split(',').filter((v) => PARTES.includes(v))) parte(nome, false);

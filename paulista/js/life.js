@@ -53,7 +53,7 @@ export function makeLife(scene, GU, atmos){
     const paint = [0xd9dadd, 0x9aa0a8, 0x15161a, 0x7a0f14, 0x1c2e52, 0x3a3d42, 0xf2f2f2, 0x24262b, 0x8a8f96, 0xbfc3c8];
     for (const dir of [1, -1]){
       L.LANES.forEach((lz, li) => {
-        const bus = li === 3, n = bus ? 2 : 4, v0 = (bus ? 8.5 : 10.5 + (2 - li) * 1.5) + R() * 1.2;
+        const bus = li === 3, n = bus ? 2 : 5, v0 = (bus ? 8.5 : 10.5 + (2 - li) * 1.5) + R() * 1.2;
         for (let i = 0; i < n; i++){ const type = bus ? 3 : pick([0, 0, 0, 1, 1, 2]); veh.push({ x: -HALF + (i + .15 + R() * .6) * (SPAN / n), z: dir * lz, dir, v0: v0 + R(), v: v0, type, len: LEN[type], col: bus ? pick([0x8b1a1a, 0x1b4f8a, 0xa87412, 0x1f6b3a]) : pick(paint), lane: dir * (li + 1) }); }
       });
       [4.95, 7.9].forEach((lz, li) => { for (let i = 0; i < (li ? 1 : 2); i++) veh.push({ x: -HALF + R() * SPAN, z: dir * lz, dir, v0: 12.5 + R() * 3, v: 12, type: 4, len: 2, col: 0x101114, lane: dir * (10 + li) }); });
@@ -102,7 +102,7 @@ export function makeLife(scene, GU, atmos){
   const lanes = [...lanesMap.values()];
   const stopsP = XS.map((X) => X - 13.6), stopsN = XS.map((X) => X + 13.6);
 
-  let cars = null; const zero = new THREE.Vector3(0, 0, 0);
+  let cars = null, congela = false; const zero = new THREE.Vector3(0, 0, 0);
   const carsReady = makeCars(scene, veh).then((c) => { cars = c; for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
   const matCar = (c, m) => m.compose(v3.set(c.x, 0, c.z), c.dir > 0 ? q0 : q1, one);
   function updateVehicles(dt, ph, cam){
@@ -210,11 +210,11 @@ export function makeLife(scene, GU, atmos){
   const peopleReady = makePeople(scene, peds).then((p) => { people = p; pedMesh.visible = false; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; });
 
   return {
-    vehicles: veh, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
+    vehicles: veh, set congela(v){ congela = !!v; }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
     update(dt, t, cam){
       hi = 0;
       const ph = phase(t);
-      updateSignals(ph); updateVehicles(dt, ph, cam); updatePeds(dt);
+      updateSignals(ph); updateVehicles(congela ? 0 : dt, ph, cam); updatePeds(dt);
       // helicóptero ao longe
       const a = t * .035, hx = Math.cos(a) * 260, hz = -60 + Math.sin(a) * 200, bl = (t * 1.3) % 1 < .12 ? 1 : 0;
       H(hx, 190, hz, .9, .9, 1, 5); H(hx + 3, 189, hz, 1.6 * bl, .05, .05, 7); H(hx - 3, 189, hz, .05, 1.2 * (1 - bl), .2, 4);

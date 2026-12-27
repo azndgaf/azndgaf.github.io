@@ -4,7 +4,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { pbr, tex } from './assets.js';
 
-export const NCARS = 34;
+export const NCARS = 40;
 const NST = STREETS.length;
 
 const FRAG = /* glsl */`#define NCARS ${NCARS}

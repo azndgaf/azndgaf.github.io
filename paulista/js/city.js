@@ -808,7 +808,7 @@ export function buildCity(scene, camera){
     leafG.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); leafG.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); leafG.setAttribute('normal', new THREE.Float32BufferAttribute(NR, 3));
     const coreG = mergeGeometries(LOBES.map(([lx, ly, lz, lr]) => new THREE.SphereGeometry(lr * .62, 8, 6).scale(1, .7, 1).translate(lx, ly, lz)));
     const br = (len, rz, ry, y) => { const g = cyl(.06, .13, len, 5); g.translate(0, len / 2, 0); g.rotateZ(rz); g.rotateY(ry); g.translate(0, y, 0); return g; };
-    const trunkG = mergeGeometries([cyl(.17, .32, 7.6, 7).translate(0, 3.8, 0), ...LOBES.slice(1).map(([lx, ly, lz]) => { const h0 = 5.2 + (ly - 7.5) * .35, dx = lx, dy = ly - h0, dz = lz, len = Math.hypot(dx, dy, dz); return br(len, Math.acos(dy / len), -Math.atan2(dz, -dx) + Math.PI, h0); })]);
+    const trunkG = mergeGeometries([cyl(.17, .3, 7.6, 12).translate(0, 3.8, 0), cyl(.31, .5, .55, 12).translate(0, .26, 0), ...LOBES.slice(1).map(([lx, ly, lz]) => { const h0 = 5.2 + (ly - 7.5) * .35, dx = lx, dy = ly - h0, dz = lz, len = Math.hypot(dx, dy, dz); return br(len, Math.acos(dy / len), -Math.atan2(dz, -dx) + Math.PI, h0); })]);
 
     const T = [];
     for (let i = 0; i < 300; i++){ const x = PX0 + 2.5 + R() * (PX1 - PX0 - 5), z = -28.5 - R() * 80; if (Math.abs(x) < 3.2) continue; T.push([x, z, 1.25 + R() * .9]); }
@@ -848,13 +848,22 @@ export function buildCity(scene, camera){
     const nearC = mk(leafG, leafMat, -3, 'folhas'), nearD = mk(leafG, leafDepth, -4, 'folhas'), farC = mk(leafFar, leafMat, -3, 'folhas'), farD = mk(leafFar, leafDepth, -4, 'folhas');
     nearD.instanceMatrix = nearC.instanceMatrix; farD.instanceMatrix = farC.instanceMatrix;
     // tronco e miolo da copa: material simples com luz por vértice, desenhado depois das folhas (o que fica escondido nem é pintado)
-    const woodMat = (r, g, b) => new THREE.ShaderMaterial({ uniforms: { uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uTint: { value: new THREE.Color(r, g, b) }, ...ENVU() },
-      vertexShader: LAMP + LEDG + FOGU + `uniform float uFlash; uniform vec3 uTint; varying vec3 vC; varying float vF;
+    const woodMat = (r, g, b, bark) => new THREE.ShaderMaterial({ uniforms: { uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uTint: { value: new THREE.Color(r, g, b) }, uBark: { value: bark || null }, uTex: U.tex, ...ENVU() },
+      defines: bark ? { CASCA: 1 } : {},
+      vertexShader: LAMP + LEDG + FOGU + `uniform float uFlash; uniform vec3 uTint; varying vec3 vC; varying float vF; varying vec3 vP; varying vec3 vNl;
         void main(){ vec4 w = modelMatrix*instanceMatrix*vec4(position,1.); vec3 N = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
           vec3 light = uAmb*(.5+.6*max(N.y,0.)) + sunLight(N)*.8 + lampLight(w.xyz, N)*.32 + parkLight(w.xyz)*.5 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
-          vC = uTint*light; vF = fogAmt(length(cameraPosition - w.xyz)); gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `uniform vec3 uFogColor; varying vec3 vC; varying float vF; void main(){ gl_FragColor = vec4(mix(vC, uFogColor, vF), 1.); }` });
-    const core = mk(coreG, woodMat(.012, .03, .014), -2, 'troncos'), trunk = mk(trunkG, woodMat(.05, .04, .032), -2, 'troncos');
+          vC = uTint*light; vP = position; vNl = normal; vF = fogAmt(length(cameraPosition - w.xyz)); gl_Position = projectionMatrix*viewMatrix*w; }`,
+      fragmentShader: `uniform vec3 uFogColor; uniform sampler2D uBark; uniform float uTex; varying vec3 vC; varying float vF; varying vec3 vP; varying vec3 vNl;
+        void main(){ vec3 c = vC;
+          #ifdef CASCA
+            // casca fotografada (Poly Haven, bark_brown_02) enrolada no tronco: duas voltas por circunferência, 2,4 m por repetição na altura
+            vec2 uv = vec2(atan(vNl.z, vNl.x)*.3183, vP.y*.42); float fw = max(length(dFdx(vP)), length(dFdy(vP)))*.42;
+            vec3 t = textureGrad(uBark, uv, vec2(fw, 0.), vec2(0., fw)).rgb;
+            c = vC*mix(vec3(.2), t*3.4*mix(.75, 1.1, smoothstep(0., 2.5, vP.y)), uTex);     // pé do tronco mais escuro, como na rua
+          #endif
+          gl_FragColor = vec4(mix(c, uFogColor, vF), 1.); }` });
+    const core = mk(coreG, woodMat(.012, .03, .014), -2, 'troncos'), trunk = mk(trunkG, woodMat(.26, .24, .21, tex('tex/casca/cor.jpg', true)), -2, 'troncos');
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), TM = [];
     T.forEach(([x, z, s], i) => {
       const sy = s * (.9 + R() * .3);

@@ -1,10 +1,10 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
-// Cada modelo vem em duas versões: "perto" (até 30 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
+// Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
 import { THREE, U, lit } from './shared.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const BASE = 'assets/carros/', PERTO2 = 30 * 30;
+const BASE = 'assets/carros/', PERTO2 = 20 * 20;
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
 
 function junta(node, nomes, n){

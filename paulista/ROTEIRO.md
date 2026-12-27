@@ -79,6 +79,8 @@ seção 8.
 | 55 | AQ: percepção por campo de visão e luz, polícia que persegue, testemunhas, medidores na tela, roda de ações | anotado; `data/percepcao.json` com valores estimados quando a fase começar |
 | 56 | AR e AS: F entra em veículo, E interage, drone em Z, câmeras com V, 20 variações de tomada de carro e 5 de moto | anotado; fase de dirigir (a troca de teclas entra junto, para não mudar o controle duas vezes) |
 | 57 | AT: sem linha tracejada; testemunha só corre até policial que ela mesma vê; acuidade visual individual e óculos que caem (fonte de prevalência a citar ou marcar como estimado) | anotado; entra em `data/percepcao.json` com a fase da polícia |
+| 58 | AU: golpes com preparação, contato e recuperação; machucado comum no ponto do golpe, só na pele à mostra, evoluindo com o tempo; nada de ferimento grave; crianças fora | anotado; fase de física (substitui o "sem sangue" de AE, AN e AQ por "sangue pouco") |
+| 59 | AV: teste de (e): moto e ônibus ainda em blocos, orçamento estourado (2,45 mi de triângulos, CPU dobrou), pouco trânsito, closes a 0,5 m, parâmetro de modo que não funcionou | trânsito de 24 para 30 carros; `?carro=` leva a 0,5 m de um carro parado; `?modo=aovivo` e `?hora=14` agora valem; resto na próxima |
 
 ---
 
@@ -346,3 +348,11 @@ perfil de dia e hora, e a tela diz "estimado".
 - Não cumpre o padrão do recado AK: sem textura em pneu e interior, sem placa, sem limpador, sem sujeira, rodas não giram, 5 modelos em vez de 10.
 - Obstáculo medido: os arquivos da biblioteca já vêm reduzidos e a lataria aparece ondulada de perto (HB20, Logan); dos cerca de 20 arquivos abertos, 2 têm sinal claro de origem em outro jogo (Gol com peças de BeamNG, Palio com estrutura de mod de GTA) e 4 são duvidosos (Fox, Ka, Onix, Polo); ficaram todos de fora. Alternativa: baixar os originais do Sketchfab com `SKETCHFAB_TOKEN`.
 - Contador no meu teste: 50 de 73 sem textura fotográfica (antes 48 de 74).
+
+
+### Publicação (f), primeira parte, e ajustes de (e) (27/12/2026)
+
+- Tronco das árvores: 12 lados, alargamento na base e casca fotografada (Poly Haven, bark_brown_02).
+- `?carro=uno|civic|hb20|voyage|logan` com `&parte=pintura|farol|roda|interior` para o trânsito e põe a câmera a 0,5 m. `?modo=` aceita `aovivo` e `dia`; `?hora=14` vale como 14:00; o endereço passa a valer mais que o último modo usado.
+- Carros: versão de perto só até 20 m (era 30); 5 carros por faixa (eram 4).
+- Closes a 0,5 m feitos por mim reprovam: Uno sem interior e com farol liso, HB20 com porta ondulada e calota deformada. Confirma que os arquivos da biblioteca não servem para perto.
