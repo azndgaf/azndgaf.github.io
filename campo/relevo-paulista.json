@@ -1,0 +1,909 @@
+{
+ "sobre": "Primeira estimativa do relevo em volta da Avenida Paulista: altitude a cada 100 m ao longo da avenida e de quatro linhas perpendiculares (Augusta, eixo do museu, Brigadeiro Luís Antônio, Consolação), 1,5 km para cada lado.",
+ "fonte": "API de elevação do Open-Meteo (modelo Copernicus de 90 m, licença de crédito), consulta em 2026-12-27",
+ "cuidado": "É modelo de SUPERFÍCIE com malha de 90 m: em área de prédios altos o valor de um ponto pode estar 10 a 15 m acima do chão (ruído visível na própria Paulista, 815 a 842 m). Serve para a forma geral e para a inclinação média de cada trecho. O relevo final do jogo deve vir do modelo de TERRENO por laser da Prefeitura (GeoSampa, MDT), que é do chão e tem resolução de metro.",
+ "cume_da_paulista_m": 823,
+ "convencao": "distancia_m positiva = sentido centro (rumo 42 graus, lado par); negativa = sentido Jardins e Pinheiros (rumo 222 graus, lado ímpar). As linhas são retas perpendiculares à avenida, não o traçado exato de cada rua.",
+ "cruza_a_paulista_em_x_m": {
+  "augusta": 575,
+  "eixo_do_museu": 0,
+  "brigadeiro": -1120,
+  "consolacao": 950
+ },
+ "altitudes_brutas_m": {
+  "paulista": [
+   {
+    "d_m": -1800,
+    "z_m": 822
+   },
+   {
+    "d_m": -1700,
+    "z_m": 825
+   },
+   {
+    "d_m": -1600,
+    "z_m": 824
+   },
+   {
+    "d_m": -1500,
+    "z_m": 822
+   },
+   {
+    "d_m": -1400,
+    "z_m": 823
+   },
+   {
+    "d_m": -1300,
+    "z_m": 821
+   },
+   {
+    "d_m": -1200,
+    "z_m": 822
+   },
+   {
+    "d_m": -1100,
+    "z_m": 827
+   },
+   {
+    "d_m": -1000,
+    "z_m": 821
+   },
+   {
+    "d_m": -900,
+    "z_m": 826
+   },
+   {
+    "d_m": -800,
+    "z_m": 825
+   },
+   {
+    "d_m": -700,
+    "z_m": 839
+   },
+   {
+    "d_m": -600,
+    "z_m": 823
+   },
+   {
+    "d_m": -500,
+    "z_m": 815
+   },
+   {
+    "d_m": -400,
+    "z_m": 818
+   },
+   {
+    "d_m": -300,
+    "z_m": 816
+   },
+   {
+    "d_m": -200,
+    "z_m": 827
+   },
+   {
+    "d_m": -100,
+    "z_m": 826
+   },
+   {
+    "d_m": 0,
+    "z_m": 830
+   },
+   {
+    "d_m": 100,
+    "z_m": 842
+   },
+   {
+    "d_m": 200,
+    "z_m": 826
+   },
+   {
+    "d_m": 300,
+    "z_m": 820
+   },
+   {
+    "d_m": 400,
+    "z_m": 829
+   },
+   {
+    "d_m": 500,
+    "z_m": 838
+   },
+   {
+    "d_m": 600,
+    "z_m": 841
+   },
+   {
+    "d_m": 700,
+    "z_m": 823
+   },
+   {
+    "d_m": 800,
+    "z_m": 819
+   },
+   {
+    "d_m": 900,
+    "z_m": 818
+   },
+   {
+    "d_m": 1000,
+    "z_m": 822
+   }
+  ],
+  "augusta": [
+   {
+    "d_m": -1500,
+    "z_m": 752
+   },
+   {
+    "d_m": -1400,
+    "z_m": 753
+   },
+   {
+    "d_m": -1300,
+    "z_m": 753
+   },
+   {
+    "d_m": -1200,
+    "z_m": 758
+   },
+   {
+    "d_m": -1100,
+    "z_m": 763
+   },
+   {
+    "d_m": -1000,
+    "z_m": 766
+   },
+   {
+    "d_m": -900,
+    "z_m": 766
+   },
+   {
+    "d_m": -800,
+    "z_m": 771
+   },
+   {
+    "d_m": -700,
+    "z_m": 779
+   },
+   {
+    "d_m": -600,
+    "z_m": 783
+   },
+   {
+    "d_m": -500,
+    "z_m": 795
+   },
+   {
+    "d_m": -400,
+    "z_m": 798
+   },
+   {
+    "d_m": -300,
+    "z_m": 807
+   },
+   {
+    "d_m": -200,
+    "z_m": 818
+   },
+   {
+    "d_m": -100,
+    "z_m": 829
+   },
+   {
+    "d_m": 0,
+    "z_m": 841
+   },
+   {
+    "d_m": 100,
+    "z_m": 831
+   },
+   {
+    "d_m": 200,
+    "z_m": 820
+   },
+   {
+    "d_m": 300,
+    "z_m": 823
+   },
+   {
+    "d_m": 400,
+    "z_m": 815
+   },
+   {
+    "d_m": 500,
+    "z_m": 813
+   },
+   {
+    "d_m": 600,
+    "z_m": 808
+   },
+   {
+    "d_m": 700,
+    "z_m": 807
+   },
+   {
+    "d_m": 800,
+    "z_m": 816
+   },
+   {
+    "d_m": 900,
+    "z_m": 806
+   },
+   {
+    "d_m": 1000,
+    "z_m": 799
+   },
+   {
+    "d_m": 1100,
+    "z_m": 801
+   },
+   {
+    "d_m": 1200,
+    "z_m": 795
+   },
+   {
+    "d_m": 1300,
+    "z_m": 791
+   },
+   {
+    "d_m": 1400,
+    "z_m": 783
+   },
+   {
+    "d_m": 1500,
+    "z_m": 774
+   }
+  ],
+  "eixo_do_museu": [
+   {
+    "d_m": -1500,
+    "z_m": 748
+   },
+   {
+    "d_m": -1400,
+    "z_m": 749
+   },
+   {
+    "d_m": -1300,
+    "z_m": 752
+   },
+   {
+    "d_m": -1200,
+    "z_m": 756
+   },
+   {
+    "d_m": -1100,
+    "z_m": 763
+   },
+   {
+    "d_m": -1000,
+    "z_m": 760
+   },
+   {
+    "d_m": -900,
+    "z_m": 764
+   },
+   {
+    "d_m": -800,
+    "z_m": 765
+   },
+   {
+    "d_m": -700,
+    "z_m": 768
+   },
+   {
+    "d_m": -600,
+    "z_m": 780
+   },
+   {
+    "d_m": -500,
+    "z_m": 783
+   },
+   {
+    "d_m": -400,
+    "z_m": 804
+   },
+   {
+    "d_m": -300,
+    "z_m": 820
+   },
+   {
+    "d_m": -200,
+    "z_m": 834
+   },
+   {
+    "d_m": -100,
+    "z_m": 838
+   },
+   {
+    "d_m": 0,
+    "z_m": 830
+   },
+   {
+    "d_m": 100,
+    "z_m": 814
+   },
+   {
+    "d_m": 200,
+    "z_m": 794
+   },
+   {
+    "d_m": 300,
+    "z_m": 801
+   },
+   {
+    "d_m": 400,
+    "z_m": 797
+   },
+   {
+    "d_m": 500,
+    "z_m": 788
+   },
+   {
+    "d_m": 600,
+    "z_m": 773
+   },
+   {
+    "d_m": 700,
+    "z_m": 767
+   },
+   {
+    "d_m": 800,
+    "z_m": 771
+   },
+   {
+    "d_m": 900,
+    "z_m": 766
+   },
+   {
+    "d_m": 1000,
+    "z_m": 775
+   },
+   {
+    "d_m": 1100,
+    "z_m": 763
+   },
+   {
+    "d_m": 1200,
+    "z_m": 759
+   },
+   {
+    "d_m": 1300,
+    "z_m": 764
+   },
+   {
+    "d_m": 1400,
+    "z_m": 758
+   },
+   {
+    "d_m": 1500,
+    "z_m": 757
+   }
+  ],
+  "brigadeiro": [
+   {
+    "d_m": -1500,
+    "z_m": 751
+   },
+   {
+    "d_m": -1400,
+    "z_m": 753
+   },
+   {
+    "d_m": -1300,
+    "z_m": 754
+   },
+   {
+    "d_m": -1200,
+    "z_m": 756
+   },
+   {
+    "d_m": -1100,
+    "z_m": 762
+   },
+   {
+    "d_m": -1000,
+    "z_m": 761
+   },
+   {
+    "d_m": -900,
+    "z_m": 769
+   },
+   {
+    "d_m": -800,
+    "z_m": 770
+   },
+   {
+    "d_m": -700,
+    "z_m": 777
+   },
+   {
+    "d_m": -600,
+    "z_m": 798
+   },
+   {
+    "d_m": -500,
+    "z_m": 807
+   },
+   {
+    "d_m": -400,
+    "z_m": 813
+   },
+   {
+    "d_m": -300,
+    "z_m": 818
+   },
+   {
+    "d_m": -200,
+    "z_m": 822
+   },
+   {
+    "d_m": -100,
+    "z_m": 822
+   },
+   {
+    "d_m": 0,
+    "z_m": 821
+   },
+   {
+    "d_m": 100,
+    "z_m": 819
+   },
+   {
+    "d_m": 200,
+    "z_m": 823
+   },
+   {
+    "d_m": 300,
+    "z_m": 817
+   },
+   {
+    "d_m": 400,
+    "z_m": 818
+   },
+   {
+    "d_m": 500,
+    "z_m": 815
+   },
+   {
+    "d_m": 600,
+    "z_m": 808
+   },
+   {
+    "d_m": 700,
+    "z_m": 801
+   },
+   {
+    "d_m": 800,
+    "z_m": 794
+   },
+   {
+    "d_m": 900,
+    "z_m": 783
+   },
+   {
+    "d_m": 1000,
+    "z_m": 776
+   },
+   {
+    "d_m": 1100,
+    "z_m": 771
+   },
+   {
+    "d_m": 1200,
+    "z_m": 777
+   },
+   {
+    "d_m": 1300,
+    "z_m": 770
+   },
+   {
+    "d_m": 1400,
+    "z_m": 766
+   },
+   {
+    "d_m": 1500,
+    "z_m": 765
+   }
+  ],
+  "consolacao": [
+   {
+    "d_m": -1500,
+    "z_m": 753
+   },
+   {
+    "d_m": -1400,
+    "z_m": 755
+   },
+   {
+    "d_m": -1300,
+    "z_m": 757
+   },
+   {
+    "d_m": -1200,
+    "z_m": 764
+   },
+   {
+    "d_m": -1100,
+    "z_m": 767
+   },
+   {
+    "d_m": -1000,
+    "z_m": 772
+   },
+   {
+    "d_m": -900,
+    "z_m": 777
+   },
+   {
+    "d_m": -800,
+    "z_m": 782
+   },
+   {
+    "d_m": -700,
+    "z_m": 787
+   },
+   {
+    "d_m": -600,
+    "z_m": 798
+   },
+   {
+    "d_m": -500,
+    "z_m": 798
+   },
+   {
+    "d_m": -400,
+    "z_m": 809
+   },
+   {
+    "d_m": -300,
+    "z_m": 814
+   },
+   {
+    "d_m": -200,
+    "z_m": 823
+   },
+   {
+    "d_m": -100,
+    "z_m": 823
+   },
+   {
+    "d_m": 0,
+    "z_m": 818
+   },
+   {
+    "d_m": 100,
+    "z_m": 824
+   },
+   {
+    "d_m": 200,
+    "z_m": 820
+   },
+   {
+    "d_m": 300,
+    "z_m": 827
+   },
+   {
+    "d_m": 400,
+    "z_m": 818
+   },
+   {
+    "d_m": 500,
+    "z_m": 815
+   },
+   {
+    "d_m": 600,
+    "z_m": 812
+   },
+   {
+    "d_m": 700,
+    "z_m": 807
+   },
+   {
+    "d_m": 800,
+    "z_m": 802
+   },
+   {
+    "d_m": 900,
+    "z_m": 798
+   },
+   {
+    "d_m": 1000,
+    "z_m": 797
+   },
+   {
+    "d_m": 1100,
+    "z_m": 797
+   },
+   {
+    "d_m": 1200,
+    "z_m": 793
+   },
+   {
+    "d_m": 1300,
+    "z_m": 792
+   },
+   {
+    "d_m": 1400,
+    "z_m": 786
+   },
+   {
+    "d_m": 1500,
+    "z_m": 786
+   }
+  ]
+ },
+ "inclinacao_media_por_trecho": {
+  "augusta": [
+   {
+    "lado": "sentido centro",
+    "de_m": 0,
+    "ate_m": 500,
+    "desce_m": 10,
+    "inclinacao_pct": 2.0,
+    "graus": 1.1
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 0,
+    "ate_m": 500,
+    "desce_m": 28,
+    "inclinacao_pct": 5.6,
+    "graus": 3.2
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 500,
+    "ate_m": 1000,
+    "desce_m": 12,
+    "inclinacao_pct": 2.4,
+    "graus": 1.4
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 500,
+    "ate_m": 1000,
+    "desce_m": 29,
+    "inclinacao_pct": 5.8,
+    "graus": 3.3
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 1000,
+    "ate_m": 1500,
+    "desce_m": 18,
+    "inclinacao_pct": 3.6,
+    "graus": 2.1
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 1000,
+    "ate_m": 1500,
+    "desce_m": 13,
+    "inclinacao_pct": 2.6,
+    "graus": 1.5
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 0,
+    "ate_m": 1500,
+    "desce_m": 40,
+    "inclinacao_pct": 2.7,
+    "graus": 1.5
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 0,
+    "ate_m": 1500,
+    "desce_m": 70,
+    "inclinacao_pct": 4.7,
+    "graus": 2.7
+   }
+  ],
+  "eixo_do_museu": [
+   {
+    "lado": "sentido centro",
+    "de_m": 0,
+    "ate_m": 500,
+    "desce_m": 35,
+    "inclinacao_pct": 7.0,
+    "graus": 4.0
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 0,
+    "ate_m": 500,
+    "desce_m": 40,
+    "inclinacao_pct": 8.0,
+    "graus": 4.6
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 500,
+    "ate_m": 1000,
+    "desce_m": 22,
+    "inclinacao_pct": 4.4,
+    "graus": 2.5
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 500,
+    "ate_m": 1000,
+    "desce_m": 20,
+    "inclinacao_pct": 4.0,
+    "graus": 2.3
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 1000,
+    "ate_m": 1500,
+    "desce_m": 8,
+    "inclinacao_pct": 1.6,
+    "graus": 0.9
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 1000,
+    "ate_m": 1500,
+    "desce_m": 14,
+    "inclinacao_pct": 2.8,
+    "graus": 1.6
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 0,
+    "ate_m": 1500,
+    "desce_m": 65,
+    "inclinacao_pct": 4.3,
+    "graus": 2.5
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 0,
+    "ate_m": 1500,
+    "desce_m": 74,
+    "inclinacao_pct": 4.9,
+    "graus": 2.8
+   }
+  ],
+  "brigadeiro": [
+   {
+    "lado": "sentido centro",
+    "de_m": 0,
+    "ate_m": 500,
+    "desce_m": 8,
+    "inclinacao_pct": 1.6,
+    "graus": 0.9
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 0,
+    "ate_m": 500,
+    "desce_m": 16,
+    "inclinacao_pct": 3.2,
+    "graus": 1.8
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 500,
+    "ate_m": 1000,
+    "desce_m": 39,
+    "inclinacao_pct": 7.8,
+    "graus": 4.5
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 500,
+    "ate_m": 1000,
+    "desce_m": 45,
+    "inclinacao_pct": 9.0,
+    "graus": 5.1
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 1000,
+    "ate_m": 1500,
+    "desce_m": 10,
+    "inclinacao_pct": 2.0,
+    "graus": 1.1
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 1000,
+    "ate_m": 1500,
+    "desce_m": 9,
+    "inclinacao_pct": 1.8,
+    "graus": 1.0
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 0,
+    "ate_m": 1500,
+    "desce_m": 57,
+    "inclinacao_pct": 3.8,
+    "graus": 2.2
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 0,
+    "ate_m": 1500,
+    "desce_m": 70,
+    "inclinacao_pct": 4.7,
+    "graus": 2.7
+   }
+  ],
+  "consolacao": [
+   {
+    "lado": "sentido centro",
+    "de_m": 0,
+    "ate_m": 500,
+    "desce_m": 8,
+    "inclinacao_pct": 1.6,
+    "graus": 0.9
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 0,
+    "ate_m": 500,
+    "desce_m": 25,
+    "inclinacao_pct": 5.0,
+    "graus": 2.9
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 500,
+    "ate_m": 1000,
+    "desce_m": 18,
+    "inclinacao_pct": 3.6,
+    "graus": 2.1
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 500,
+    "ate_m": 1000,
+    "desce_m": 26,
+    "inclinacao_pct": 5.2,
+    "graus": 3.0
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 1000,
+    "ate_m": 1500,
+    "desce_m": 11,
+    "inclinacao_pct": 2.2,
+    "graus": 1.3
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 1000,
+    "ate_m": 1500,
+    "desce_m": 17,
+    "inclinacao_pct": 3.4,
+    "graus": 1.9
+   },
+   {
+    "lado": "sentido centro",
+    "de_m": 0,
+    "ate_m": 1500,
+    "desce_m": 37,
+    "inclinacao_pct": 2.5,
+    "graus": 1.4
+   },
+   {
+    "lado": "sentido Jardins e Pinheiros",
+    "de_m": 0,
+    "ate_m": 1500,
+    "desce_m": 68,
+    "inclinacao_pct": 4.5,
+    "graus": 2.6
+   }
+  ]
+ },
+ "leitura": [
+  "A Paulista corre no alto de um espigão, quase plana, perto de 820 a 825 m.",
+  "Para os dois lados o terreno cai de 50 a 75 m em 1,5 km.",
+  "Atrás do museu, sentido centro, a queda é a mais forte do entorno (vale da Avenida 9 de Julho): dezenas de metros nos primeiros 200 a 300 m.",
+  "Regra para o jogo: nenhuma rua pública com mais de 15% sem conferir; calçada acompanha a rua; prédio assenta no ponto mais alto do lote e resolve o desnível com embasamento, escada ou garagem aparente."
+ ]
+}
