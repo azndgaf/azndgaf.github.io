@@ -15,6 +15,7 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 |---|---|---|
 | `paulista.json` | Avenida Paulista, lote a lote, dos dois lados | de 640 m antes do MASP (parcial até 300 m) até 790 m depois, sentido Consolação |
 | `comercios-paulista.json` | 470 pontos do OpenStreetMap ao longo de toda a Avenida Paulista: tipo de comércio ou equipamento, posição em metros e coordenada | a avenida inteira, 85 m para cada lado |
+| `vestuario.json` | Guarda-roupa do pedestre: peças por temperatura, chuva, hora, dia e perfil de pessoa | a cidade toda |
 | `PENDENTE.md` | O que falta levantar, na ordem | |
 
 ## Formato de um lote
