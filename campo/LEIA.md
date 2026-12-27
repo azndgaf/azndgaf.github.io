@@ -52,3 +52,4 @@ No repositório do jogo: `git fetch origin campo` e `git show origin/campo:campo
 | `qualidade-blender.md` | Esteira do Blender: capacete, carros, texturas assadas, portão de qualidade |
 | `sons-reais.json` | 67 gravações reais em domínio público (motor, freio, pneu, ônibus, moto, cabine, batida) |
 | `personagem.md` | Criação de personagem realista, com rosto esculpido ao vivo |
+| `gente-ao-longe.md` | Pessoas distantes com caminhada de verdade, limite de 300 pessoas |
