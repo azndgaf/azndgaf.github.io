@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=32';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=33';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -92,7 +92,7 @@ export async function makePeople(scene, peds){
         vec3 w = c + lado*position.x*aCel.w*.5 + vec3(0., position.y*aCel.w*.5, 0.);                        // sempre de frente para a câmera, em pé
         float col = mod(aCel.z, uGrade.x), lin = floor(aCel.z/uGrade.x); vUv = (vec2(col, uGrade.y - 1. - lin) + vec2(uv.x, uv.y))/uGrade;
         vec3 N = normalize(paraCam + vec3(0., .35, 0.)), meio = c + vec3(0., 1., 0.);
-        vL = uAmb*mix(.62, .8, uDay) + sunLight(N)*.7*sunShadow(meio)*uDay + lampLight(meio, N)*.32 + parkLight(meio)*.5 + ledLight(meio, N);
+        vL = uAmb*mix(.62, .8, uDay) + sunLight(N)*.7*sunShadow(meio)*uDay + lampLight(meio, N)*.44 + vitrineLight(meio, vec3(0., 0., meio.z > 0. ? .6 : -.6))*1.0 + parkLight(meio)*.5 + ledLight(meio, N);
         vF = fogAmt(length(cameraPosition - w)); gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
     fragmentShader: `uniform sampler2D tAtlas; uniform vec3 uFogColor; varying vec2 vUv; varying vec3 vL; varying float vF;
       void main(){ vec4 t = texture2D(tAtlas, vUv); if(t.a < .5) discard; gl_FragColor = vec4(mix(t.rgb*vL, uFogColor, vF), 1.); }` });

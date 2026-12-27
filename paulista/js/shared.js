@@ -1,5 +1,6 @@
 // Peças compartilhadas: medidas da avenida, ruído, luz dos postes, neblina e ajudantes de geometria.
 import * as THREE from 'three';
+import { QUADRAS } from './quadras.js?v=33';
 export { THREE };
 
 export function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -54,6 +55,15 @@ uniform sampler2D uParkMap;
 vec3 parkLight(vec3 P){ vec2 uv = vec2((P.x-(${PARK[0] - 2}.))/${PARK[1] - PARK[0] + 4}., (P.z+112.)/87.); if(uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec3(0.);
   return vec3(1.,.8,.55)*(texture2D(uParkMap, uv).r*uLampOn*exp(-max(P.y-4.,0.)*.1)); }
 vec3 sunLight(vec3 N){ return uSunCol*max(dot(N,uSunDir),0.); }
+// luz das vitrines: quente, vem da fachada para a rua; forte junto às lojas e fraca no meio da calçada. O brilho de cada metro de fachada vem de uma textura
+// feita dos lotes (loja acesa, portaria meia-luz, muro apagado). Só existe com os postes acesos.
+uniform sampler2D uLoja;
+vec3 vitrineLight(vec3 P, vec3 N){
+  float lado = P.z > 0. ? 1. : -1., az = abs(P.z);
+  if(az < 13.5 || az > 40. || P.y > 9. || uLampOn < .02) return vec3(0.);
+  float b = texture2D(uLoja, vec2((P.x + 350.)/700., lado > 0. ? .75 : .25)).r, d = max(23. - az, 0.);
+  return vec3(1.,.8,.55)*(b*uLampOn*(1./(1. + d*d*.09))*(.35 + .65*max(dot(N, vec3(0.,0.,lado)), 0.))*exp(-max(P.y - 3., 0.)*.5));
+}
 // sombra do sol: 1 = no sol, 0 = na sombra. Duas cascatas guardadas em textura de profundidade (ver shadow.js).
 uniform sampler2D uShN, uShF; uniform mat4 uShMN, uShMF; uniform float uShOn;
 float shTap(sampler2D t, vec3 p, float b){ return step(p.z - b, texture2D(t, p.xy).r); }
@@ -93,13 +103,17 @@ float fogAmt(float d){ return 1.0 - exp(-uFogDensity*uFogDensity*d*d); }
 // noite: céu escuro com um brilho urbano discreto, levemente quente, sem o alaranjado forte de antes
 export const FOG = new THREE.Color(0.088, 0.076, 0.078);
 const BRANCO1 = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); BRANCO1.needsUpdate = true;
+// brilho das vitrines por metro de avenida (linha 0 lado ímpar, linha 1 lado par), tirado do tipo de térreo de cada lote
+function lojaTex(){ const BR = { lojas: 1, departamento: 1, lobby: .45, classica: .2, pilotis: .25, cego: .04, tapume: .03, casa: .12 }, d = new Uint8Array(700 * 2).fill(Math.round(.8 * 255));
+  for (const q of QUADRAS){ const lin = q.lado > 0 ? 1 : 0; for (let x = Math.max(-350, q.x0); x < Math.min(350, q.x1); x++) d[lin * 700 + x + 350] = Math.round((BR[q.tipo] ?? .8) * 255); }
+  const t = new THREE.DataTexture(d, 700, 2, THREE.RedFormat, THREE.UnsignedByteType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
 export const U = {
   time: { value: 0 }, fogColor: { value: FOG.clone() }, fogDensity: { value: 0.0046 },
   flash: { value: 0 }, cam: { value: new THREE.Vector3() }, pscale: { value: 600 },
   led: { value: new THREE.Color(0.2, 0.2, 0.6) },
   // ambiente: 1 = postes acesos; sol (direção e cor); chão molhado; intensidade da chuva; vento (x,z em m/s)
   shN: { value: BRANCO1 }, shF: { value: BRANCO1 }, shMN: { value: new THREE.Matrix4() }, shMF: { value: new THREE.Matrix4() }, shOn: { value: 0 },
-  lampOn: { value: 1 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0, 0, 0) },
+  loja: { value: lojaTex() }, lampOn: { value: 1 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0, 0, 0) },
   wet: { value: 1 }, rain: { value: .85 }, wind: { value: new THREE.Vector2(-4, 1.8) },
   tex: { value: 0 },      // 1 quando as texturas fotográficas terminaram de carregar
   day: { value: 0 }, amb: { value: FOG.clone() }, halo: { value: 1 }, cloud: { value: 1 }, sunDisc: { value: 0 },
@@ -107,7 +121,7 @@ export const U = {
   parkMap: { value: Object.assign(new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1), { needsUpdate: true }) },
 };
 // uniforms de ambiente que todo shader com luz de poste ou de sol precisa receber
-export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uParkMap: U.parkMap, uShN: U.shN, uShF: U.shF, uShMN: U.shMN, uShMF: U.shMF, uShOn: U.shOn });
+export const ENVU = () => ({ uLoja: U.loja, uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uParkMap: U.parkMap, uShN: U.shN, uShF: U.shF, uShMN: U.shMN, uShMF: U.shMF, uShOn: U.shOn });
 // grava o mapa de luz do parque a partir da posição dos postes dos caminhos (1 m por ponto)
 export function bakeParkMap(lampsXZ){
   const x0 = PARK[0] - 2, w = PARK[1] - PARK[0] + 4, h = 87, d = new Uint16Array(w * h);
@@ -137,7 +151,7 @@ export function lit(m, hook){
           clearcoatSpecularDirect *= shSunL;
         #endif`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.32 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + (sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW)) + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay);`)
+        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.44 + vitrineLight(vLW, normalize(vLN))*1.0 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + (sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW)) + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay);`)
       .replace('#include <fog_fragment>', `#include <fog_fragment>
         #ifdef USE_FOG
           gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(115.,205.,vLW.y)*.96);

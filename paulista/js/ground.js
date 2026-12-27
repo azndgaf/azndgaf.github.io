@@ -1,8 +1,8 @@
 // O chão molhado: reflexo plano da cena, distorcido pela rugosidade, com calçadas e canteiro elevados.
-import { THREE, L, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=32';
+import { THREE, L, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=33';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { pbr, tex } from './assets.js?v=32';
+import { pbr, tex } from './assets.js?v=33';
 
 export const NCARS = 40;
 const NST = STREETS.length;
@@ -38,7 +38,7 @@ void main(){
   vec3 N = vec3(0.,1.,0.);
   float vao = smoothstep(40.,33.,abs(x))*smoothstep(${(MASP.z0 - 2).toFixed(1)},${(MASP.z0 + 2).toFixed(1)},z)*smoothstep(${(MASP.z1 + 2).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
   float shG = sunShadow(vW);
-  vec3 light = (uAmb*mix(.42,1.,uDay) + sunLight(N)*shG)*(1.-.62*vao*uDay*(1.-uShOn)) + lampLight(vW,N)*.5 + ledLight(vW,N);
+  vec3 light = (uAmb*mix(.42,1.,uDay) + sunLight(N)*shG)*(1.-.62*vao*uDay*(1.-uShOn)) + lampLight(vW,N)*.5 + ledLight(vW,N) + vitrineLight(vW, N)*.8;
   light += uLampOn*vec3(1.,.84,.62)*smoothstep(42.,31.,abs(x))*smoothstep(${(MASP.z0 - 3).toFixed(1)},${(MASP.z0 + 3).toFixed(1)},z)*smoothstep(${(MASP.z1 + 4).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
   // faróis, lanternas e a sombra de contato debaixo de cada veículo (só na pista e perto dela)
   float occ = 0., shCar = 0.;
