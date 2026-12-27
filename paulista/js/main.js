@@ -1,15 +1,16 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=49';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=49';
-import { makeEnv, MODES } from './env.js?v=49';
-import { assetsReady } from './assets.js?v=49';
-import { buildCity, vents, updateTrees } from './city.js?v=49';
-import { makeGround } from './ground.js?v=49';
-import { makeAtmosphere } from './atmos.js?v=49';
-import { makeLife } from './life.js?v=49';
-import { fazMotoristas } from './motoristas.js?v=49';
-import { fazVozes } from './vozes.js?v=49';
-import { fazDirigir } from './dirigir.js?v=49';
+import { makeSunShadow } from './shadow.js?v=50';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std } from './shared.js?v=50';
+import { makeEnv, MODES } from './env.js?v=50';
+import { assetsReady, pbr } from './assets.js?v=50';
+import { buildCity, vents, updateTrees } from './city.js?v=50';
+import { makeGround } from './ground.js?v=50';
+import { makeAtmosphere } from './atmos.js?v=50';
+import { makeLife } from './life.js?v=50';
+import { fazMotoristas } from './motoristas.js?v=50';
+import { fazVozes } from './vozes.js?v=50';
+import { fazDirigir } from './dirigir.js?v=50';
+import { montaRua } from './som_carro.js?v=50';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -193,7 +194,7 @@ function desenhaPensa(){
 }
 window.__pensa = { troca: trocaPensa, get ligado(){ return pensaOn; }, get visiveis(){ return pensaEls.filter((e) => e.style.display === 'block').map((e) => e.textContent); } };
 /* ---------- dirigir (recado DC 1): F entra no carro mais próximo e sai; a física do carro é do motor Jolt (js/dirigir.js e js/veiculo.js) ---------- */
-const dirigir = fazDirigir(life); let avisouFalha = false, yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
+let medeDeriva = false; const dirigir = fazDirigir(life, scene, U); let avisouFalha = false, yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
 function entraNoCarro(c){
   if (!dirigir.entra(c)) return false; fly = false; fechaFala(); vel.set(0, 0, 0); roll = 0; yawD = yaw; pitchD = pitch; $('dicaCarro').style.display = 'none'; $('veloc').style.display = 'block';
   toast('Dirigindo: W acelera · S freia e dá ré · A D volante · Espaço freio de mão · V câmera · F sai (parado)', 6); return true;
@@ -218,6 +219,7 @@ function passoDirigir(dt){
   if (!Number.isFinite(r.yaw + r.pitch + camera.position.x + camera.position.y + camera.position.z + c.x + c.z)){ camera.position.copy(P); camera.rotation.set(0, yawD, 0, 'YXZ'); return; }
   yaw = lastYaw = yawD = r.yaw; pitch = pitchD = r.pitch; P.set(c.x, (c.yF || 0) + 1.2, c.z);
   const e = dirigir.estado, txt = `${Math.round(Math.abs(e.v) * 3.6)}|${e.marcha}|${Math.round(e.rpm / 100)}`;
+  if (medeDeriva) $('velMarcha').title = '', $('velDer').textContent = Math.abs(Math.round(dirigir.deriva)) + '°';
   if (txt !== velTxt){ velTxt = txt; $('velKm').textContent = Math.round(Math.abs(e.v) * 3.6); $('velMarcha').textContent = e.marcha < 0 ? 'R' : (e.marcha === 0 ? 'N' : e.marcha); $('velRpm').style.width = Math.min(100, e.rpm / 65) + '%'; }
 }
 window.__dirigir = { get d(){ return dirigir; }, entra(c){ return entraNoCarro(c || dirigir.maisPerto(P.x, P.z)); }, sai: saiDoCarro, f: teclaF, tecla(k, on){ keys[k] = !!on; }, get P(){ return [P.x, P.y, P.z, yaw, pitch]; } };
@@ -354,13 +356,13 @@ const up = (e) => { if (e.pointerId === stick.id){ stick.id = -1; stick.x = stic
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 
 /* ---------- som (sintetizado, sem arquivos) ---------- */
-let AC = null, master = null, soundOn = true, vozes = null; const snd = {};
+let AC = null, master = null, geral = null, rua = null, soundOn = true, vozes = null; const snd = {};
 function noiseBuf(sec, brown){ const b = AC.createBuffer(1, AC.sampleRate * sec, AC.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++){ const w = Math.random() * 2 - 1; if (brown){ l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; } return b; }
 function loopNoise(buf, type, freq, q, gain){ const s = AC.createBufferSource(); s.buffer = buf; s.loop = true; const f = AC.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q; const g = AC.createGain(); g.gain.value = gain; s.connect(f).connect(g).connect(master); s.start(); return g; }
 function startAudio(){
   if (AC || STILL) return;
   try {
-    AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = soundOn ? .8 : 0; master.connect(AC.destination);
+    AC = new (window.AudioContext || window.webkitAudioContext)(); geral = AC.createGain(); geral.gain.value = soundOn ? .8 : 0; geral.connect(AC.destination); rua = montaRua(AC, geral); master = rua.entrada;
     const white = noiseBuf(3, false), brown = noiseBuf(4, true);
     snd.rainHi = loopNoise(white, 'highpass', 1800, .3, .1); snd.rainMid = loopNoise(white, 'bandpass', 700, .6, .13); snd.city = loopNoise(brown, 'lowpass', 160, .4, .5);
     snd.tires = loopNoise(white, 'bandpass', 1300, .8, 0);          // pneus no asfalto molhado, conforme os carros passam
@@ -373,7 +375,7 @@ function updateAudio(){
   if (AC && master && !vozes){ vozes = fazVozes(AC, master, life, env, legenda); window.__vozes = vozes; }
   if (vozes && soundOn) vozes.update(camera);
   if (!AC) return;
-  dirigir.audio(AC, master, soundOn);
+  rua.poe(dirigir.noBanco, AC.currentTime); dirigir.audio(AC, master, soundOn, geral);
   let near = 0; for (const c of life.vehicles){ const d = Math.hypot(c.x - P.x, c.z - P.z, P.y - 1); near = Math.max(near, (1 - Math.min(d / 38, 1)) * Math.min(c.v / 11, 1)); }
   const t = AC.currentTime, sp = vel.length();
   snd.tires.gain.setTargetAtTime(near * near * .22, t, .15);
@@ -390,7 +392,7 @@ function thunder(){
   const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime); g.gain.linearRampToValueAtTime(1.6, AC.currentTime + .12); g.gain.exponentialRampToValueAtTime(.01, AC.currentTime + 4.8);
   s.connect(f).connect(g).connect(master); s.start(); s.stop(AC.currentTime + 5);
 }
-$('snd').addEventListener('click', () => { soundOn = !soundOn; $('snd').setAttribute('aria-pressed', String(soundOn)); if (master) master.gain.value = soundOn ? .8 : 0; });
+$('snd').addEventListener('click', () => { soundOn = !soundOn; $('snd').setAttribute('aria-pressed', String(soundOn)); if (geral) geral.gain.value = soundOn ? .8 : 0; });
 
 /* ---------- relâmpago ---------- */
 let nextBolt = STILL ? (window.__BOLT__ ?? 1e9) : 9 + Math.random() * 10, boltT = -10;
@@ -634,6 +636,12 @@ function start(d){
     dirigir.estaciona(c, -54, -44, -Math.PI / 2); const quem = life.plantar(-54, -30, 40); window.__atropelo = { quem };
     toast('Teste do boneco físico: o carro branco vem sozinho pela travessa e atinge a pessoa parada. I mostra o que ela pensa; depois, F entra no carro.', 9);
     setTimeout(() => dirigir.demo(3.4), STILL ? 0 : 2500); });
+  // ?teste=drift (&tracao=t põe o motor nas rodas de trás): pátio vazio de asfalto com cones e a leitura da deriva
+  if (Q.get('teste') === 'drift') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return; const tras = Q.get('tracao') === 't', cq = (Q.get('modelo') || (tras ? 'voyage' : 'hb20')).toLowerCase(), k = Math.max(0, life.cars.modelos.findIndex((m) => m.id.includes(cq))), c = life.vehicles.find((v) => v.model === k); if (!c) return;
+    const X = 1500, Z = 0, A = pbr('tex/asfalto'), g = new THREE.PlaneGeometry(320, 320); g.rotateX(-Math.PI / 2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 80, uv.getY(i) * 80); for (const t of [A.c, A.n]){ t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+    const chao = new THREE.Mesh(g, std({ map: A.c, normalMap: A.n, roughness: .92, metalness: 0 })); chao.position.set(X, 0, Z); scene.add(chao); dirigir.patio(X, Z, 160, tras ? { tracao: 't', torque: 210 } : null);
+    for (let i = 0; i < 8; i++) dirigir.cone(X + 20 + i * 12, Z + 12); for (let i = 0; i < 12; i++){ const a = i / 12 * Math.PI * 2; dirigir.cone(X + 60 + Math.cos(a) * 14, Z - 45 + Math.sin(a) * 14); }
+    dirigir.estaciona(c, X - 60, Z, 0); entraNoCarro(c); medeDeriva = true; toast('Pátio do drift: ganhe 50 km/h, vire o volante e segure Espaço. O número ao lado da velocidade é a deriva em graus. &tracao=t no endereço troca para tração traseira.', 10); });
   // ?teste=distancia&modelo=voyage: um carro parado na avenida e a câmera se afastando dele, de 5 a 400 m, indo e voltando, com a distância na tela
   if (Q.get('teste') === 'distancia') life.carsReady.then(() => { if (!life.cars) return; const cq = (Q.get('modelo') || 'voyage').toLowerCase(), k = Math.max(0, life.cars.modelos.findIndex((m) => m.id.includes(cq))), c = life.vehicles.find((v) => v.model === k); if (!c) return;
     life.congela = true; for (const v of life.vehicles) if (v !== c) v.x = 900; life.tomar(c); c.x = -290; c.z = 6.4; c.v = 0; c.ux = 1; c.uz = 0; c.fis = new THREE.Matrix4().makeTranslation(-290, 0, 6.4); fly = true;

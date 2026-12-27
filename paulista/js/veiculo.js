@@ -7,12 +7,12 @@ const CV = 735.5;
 const M5 = [3.55, 1.96, 1.31, .97, .78], RE = [3.4];
 export const FICHAS = {
   'fiat-uno':             { massa: 930,  torque: 93,  rpmMax: 6200, final: 4.36, cv: 65,  tracao: 'd' },
-  'honda-civic':          { massa: 1230, torque: 155, rpmMax: 6600, final: 4.29, cv: 130, tracao: 'd' },
-  'hyundai-hb20':         { massa: 1070, torque: 100, rpmMax: 6400, final: 4.56, cv: 80,  tracao: 'd' },
+  'honda-civic':          { abs: 1, massa: 1230, torque: 155, rpmMax: 6600, final: 4.29, cv: 130, tracao: 'd' },
+  'hyundai-hb20':         { abs: 1, massa: 1070, torque: 100, rpmMax: 6400, final: 4.56, cv: 80,  tracao: 'd' },
   'vw-voyage':            { massa: 1090, torque: 150, rpmMax: 6200, final: 4.19, cv: 104, tracao: 'd' },
-  'renault-logan':        { massa: 1160, torque: 148, rpmMax: 6200, final: 4.21, cv: 106, tracao: 'd' },
-  'toyota-corolla-cross': { massa: 1500, torque: 205, rpmMax: 6600, final: 4.2,  cv: 170, tracao: 'd' },
-  'hyundai-creta':        { massa: 1380, torque: 160, rpmMax: 6400, final: 4.4,  cv: 125, tracao: 'd' },
+  'renault-logan':        { abs: 1, massa: 1160, torque: 148, rpmMax: 6200, final: 4.21, cv: 106, tracao: 'd' },
+  'toyota-corolla-cross': { abs: 1, massa: 1500, torque: 205, rpmMax: 6600, final: 4.2,  cv: 170, tracao: 'd' },
+  'hyundai-creta':        { abs: 1, massa: 1380, torque: 160, rpmMax: 6400, final: 4.4,  cv: 125, tracao: 'd' },
   'onibus-ecoss':         { massa: 13500, torque: 1050, rpmMax: 2600, final: 5.6, cv: 280, tracao: 't', marchas: [6.6, 3.7, 2.2, 1.45, 1, .75], freio: 14000 },
   'micro-micruss':        { massa: 7200, torque: 560, rpmMax: 2800, final: 4.9, cv: 160, tracao: 't', marchas: [5.6, 3.1, 1.9, 1.3, 1, .78], freio: 8000 },
 };
@@ -21,6 +21,10 @@ export const FICHAS = {
 export const AJUSTE = { hz: 1.35, amort: .5, susMin: .13, curso: .18, cursoAlto: .22, sobe: .1, esterco: .61, passos: 1, vySobe: .6, giraMax: .7 };
 const assento = () => 9.81 / Math.pow(2 * Math.PI * AJUSTE.hz, 2);        // quanto a mola cederia só com o peso do carro, sem pré-carga (m)
 
+// ADERÊNCIA DO PNEU (recado DR 3, campo/dirigibilidade-e-motos.md, 2 e 4). Lateral: ângulo de deriva em graus -> fração da aderência máxima: pico em 8 graus, 75% aos 25 e 65% aos 45.
+// Longitudinal: escorregamento (0 = rolando, 1 = travada) -> pico em 12%, 80% travada. O Jolt combina pneu e chão pela raiz do produto; por isso o valor gravado é o quadrado dividido pelo atrito do chão (0,8).
+export const PNEU = { lat: [[0, 0], [2, .27], [4, .54], [6, .82], [8, 1], [25, .75], [45, .65], [90, .6]], lon: [[0, 0], [.03, .4], [.07, .85], [.12, 1], [.4, .86], [1, .8]], mao: .45, volta: .35, contra: .6, mu: 1, arrasta: 1.7 };
+function curva(c, pts, k){ c.Clear(); for (const [x, y] of pts){ const v = y * k; c.AddPoint(x, v * v / .8); } }
 export class MundoV {
   constructor(Jolt){
     this.J = Jolt; const s = new Jolt.JoltSettings(), f = new Jolt.ObjectLayerPairFilterTable(2); f.EnableCollision(0, 1); f.EnableCollision(1, 1);
@@ -54,8 +58,8 @@ export class MundoV {
 
 // rodas: [[x, y, z, raio], ...] no eixo do modelo (as mesmas que o desenho usa); info: { id, len, larg, alt }
 export class Carro {
-  constructor(mundo, info, rodas, x, y, z, yaw){
-    const J = mundo.J, F = FICHAS[info.id] || FICHAS['hyundai-hb20']; this.m = mundo; this.info = info; this.F = F; this.J = J;
+  constructor(mundo, info, rodas, x, y, z, yaw, extra){
+    const J = mundo.J, F = { ...(FICHAS[info.id] || FICHAS['hyundai-hb20']), ...extra }; this.m = mundo; this.info = info; this.F = F; this.J = J;
     const ord = [...rodas].sort((a, b) => b[0] - a[0] || a[2] - b[2]);                     // frente esquerda, frente direita, trás esquerda, trás direita
     this.rodas = ord; const raio = ord.reduce((s, r) => s + r[3], 0) / ord.length; this.raio = raio;
     // carroceria: caixa do assoalho (a 20 cm do chão) até 78% da altura, com o centro de massa baixo (perto de 0,55 m num carro de passeio)
@@ -73,7 +77,7 @@ export class Carro {
     ord.forEach((r, i) => { const w = new J.WheelSettingsWV(), frente = i < 2;
       w.mPosition = new J.Vec3(r[0], r[3] + repouso, r[2]); w.mSuspensionDirection = new J.Vec3(0, -1, 0); w.mSteeringAxis = new J.Vec3(0, 1, 0); w.mWheelUp = new J.Vec3(0, 1, 0); w.mWheelForward = new J.Vec3(1, 0, 0);
       w.mRadius = r[3]; w.mWidth = pesado ? .28 : .185; w.mSuspensionMinLength = AJUSTE.susMin; w.mSuspensionMaxLength = susMax; w.mSuspensionPreloadLength = Math.max(0, assento() - (susMax - repouso)); w.mSuspensionSpring.mFrequency = AJUSTE.hz; w.mSuspensionSpring.mDamping = AJUSTE.amort;
-      w.mMaxSteerAngle = frente ? AJUSTE.esterco : 0; w.mMaxBrakeTorque = freio * (frente ? 1 : .55); w.mMaxHandBrakeTorque = frente ? 0 : freio * 1.6; w.mInertia = pesado ? 9 : .9;
+      w.mMaxSteerAngle = frente ? AJUSTE.esterco : 0; w.mMaxBrakeTorque = freio * (frente ? 1 : .55); w.mMaxHandBrakeTorque = frente ? 0 : freio * 1.6; w.mInertia = pesado ? 9 : .9; if (!pesado){ curva(w.mLateralFriction, PNEU.lat, PNEU.mu); curva(w.mLongitudinalFriction, PNEU.lon, PNEU.mu); }
       vs.mWheels.push_back(w); });
     const c = new J.WheeledVehicleControllerSettings(); c.mEngine.mMaxTorque = F.torque; c.mEngine.mMinRPM = pesado ? 600 : 850; c.mEngine.mMaxRPM = F.rpmMax; c.mEngine.mInertia = pesado ? 2.5 : .18;
     // curva de torque pelo giro (fração do torque máximo): fraca em baixa, cheia no meio, caindo no corte
@@ -85,7 +89,7 @@ export class Carro {
     vs.mController = c;
     this.vc = new J.VehicleConstraint(this.corpo, vs); this.testador = new J.VehicleCollisionTesterCastCylinder(1, .05); this.vc.SetVehicleCollisionTester(this.testador);
     mundo.ps.AddConstraint(this.vc); this.ouvinte = new J.VehicleConstraintStepListener(this.vc); mundo.ps.AddStepListener(this.ouvinte);
-    this.ctl = J.castObject(this.vc.GetController(), J.WheeledVehicleController); this.dir = 0; this.sentido = 1; this.tmp = new J.Vec3(0, 0, 0);
+    this.ctl = J.castObject(this.vc.GetController(), J.WheeledVehicleController); this.pesado = pesado; this.solta = 0; this.piso = 1; this.kTras = 1; this.kPiso = 1; this.deriva = 0; this.dir = 0; this.sentido = 1; this.tmp = new J.Vec3(0, 0, 0);
     // arrasto do ar (0,5 x densidade x área de arrasto x v²) e resistência de rolagem (1,3% do peso): ESTIMADO por tipo de carroceria
     this.cda = pesado ? (F.massa > 10000 ? 5.2 : 3.8) : (info.alt > 1.55 ? .85 : .7); this.wR = new J.Vec3(0, 0, 1); this.wU = new J.Vec3(0, 1, 0);
   }
@@ -93,14 +97,26 @@ export class Carro {
   get v(){ const J = this.J, q = this.corpo.GetRotation(), l = this.corpo.GetLinearVelocity(), f = q.RotateAxisX(); return f.GetX() * l.GetX() + f.GetY() * l.GetY() + f.GetZ() * l.GetZ(); }
   // acel e freio de 0 a 1 (o pedal), lado de -1 (esquerda) a +1 (direita), mao = freio de mão. Quem chama decide a ré (ver comando()).
   entrada(frente, lado, freio, mao, dt = 1 / 120){
-    const vel = Math.abs(this.v), lim = 1 / (1 + Math.pow(vel / 16, 2) * 1.6);       // em velocidade o volante vira menos (a 100 km/h, cerca de 1/6 do batente)
-    const alvo = lado * lim, taxa = (Math.abs(alvo) < Math.abs(this.dir) ? 3.2 : 1.9) * dt; this.dir += Math.max(-taxa, Math.min(taxa, alvo - this.dir));
-    this.ctl.SetDriverInput(frente, this.dir, freio, mao ? 1 : 0); this.m.bi.ActivateBody(this.corpo.GetID());
+    const vel = Math.abs(this.v), lim0 = 1 / (1 + Math.pow(vel / 16, 2) * 1.15), lim = mao && vel > 6 ? Math.max(lim0, .75) : lim0;       // em velocidade o volante vira menos: 35 graus parado, perto de 8 a 100 km/h; com o freio de mão puxado, mais
+    // deriva da carroceria: ângulo entre para onde o carro aponta e para onde ele vai (positivo = escorregando para a direita)
+    const q0 = this.corpo.GetRotation(), l0 = this.corpo.GetLinearVelocity(), fx = q0.RotateAxisX(), rx = q0.RotateAxisZ(), vf = fx.GetX() * l0.GetX() + fx.GetZ() * l0.GetZ(), vl = rx.GetX() * l0.GetX() + rx.GetZ() * l0.GetZ(); this.deriva = Math.hypot(vf, vl) > 2 ? Math.atan2(vl, vf) : 0;
+    this.solta = mao && vel > 3 ? 1 : Math.max(0, this.solta - dt / PNEU.volta);                      // traseira solta com o freio de mão; volta em 0,35 s
+    if (!this.pesado){ const kt = this.piso * (1 - (1 - PNEU.mao) * this.solta); if (Math.abs(kt - this.kTras) > .02 || Math.abs(this.piso - this.kPiso) > .02 || (kt === this.piso && this.kTras !== kt)){ for (let i = 0; i < 4; i++){ const ws = this.J.castObject(this.vc.GetWheel(i).GetSettings(), this.J.WheelSettingsWV); curva(ws.mLateralFriction, PNEU.lat, PNEU.mu * (i > 1 ? kt : this.piso)); if (Math.abs(this.piso - this.kPiso) > .02) curva(ws.mLongitudinalFriction, PNEU.lon, PNEU.mu * this.piso); } this.kTras = kt; this.kPiso = this.piso; } }
+    // contraesterço: sem o freio de mão, o volante busca sozinho 60% do que falta para apontar as rodas para onde o carro vai
+    const ab = Math.abs(this.deriva), ajuda = !mao && vf > 5 && ab > .07 && ab < 1.6 ? PNEU.contra * Math.min(1, (ab - .07) / .1) * this.deriva / AJUSTE.esterco : 0;
+    const alvo = Math.max(-1, Math.min(1, lado * lim + ajuda)), taxa = (ajuda ? 5 : Math.abs(alvo) < Math.abs(this.dir) ? 3.2 : mao ? 3.4 : 1.9) * dt; this.dir += Math.max(-taxa, Math.min(taxa, alvo - this.dir));
+    // antitravamento nos modelos que têm: se a roda da frente escorrega mais de 18% freando, solta e aperta 12 vezes por segundo. Carro sem ele trava
+    this.absAtivo = false; if (this.F.abs && freio > .1 && vel > 2.5){ this.tAbs = (this.tAbs || 0) + dt; for (let i = 0; i < 2; i++){ const w = this.vc.GetWheel(i); if (Math.abs(1 - w.GetAngularVelocity() * this.rodas[i][3] / (this.v || 1)) > .18) this.absT = .2; } if ((this.absT = (this.absT || 0) - dt) > 0){ this.absAtivo = true; freio *= (this.tAbs * 12) % 1 < .5 ? .3 : .75; } }
+    this.freio = freio; this.ctl.SetDriverInput(frente, this.dir, freio, mao ? 1 : 0); this.m.bi.ActivateBody(this.corpo.GetID());
     const lv = this.corpo.GetLinearVelocity(), vx = lv.GetX(), vz = lv.GetZ(), sp = Math.hypot(vx, vz);
     // limite de impulso vertical: a quina da guia nunca lança o carro para cima mais depressa do que 0,6 m/s até 50 km/h
     if (sp < 14){ // até 50 km/h a guia não pode jogar o nariz para cima nem deitar o carro de uma vez: o giro em torno dos eixos deitados tem teto (acima disso pode voar)
       const av = this.corpo.GetAngularVelocity(), wx = av.GetX(), wz = av.GetZ(), g = Math.hypot(wx, wz); if (g > AJUSTE.giraMax){ const k = AJUSTE.giraMax / g; this.tmp.Set(wx * k, av.GetY(), wz * k); this.m.bi.SetAngularVelocity(this.corpo.GetID(), this.tmp); } }
     if (lv.GetY() > AJUSTE.vySobe && sp < 14){ this.tmp.Set(vx, AJUSTE.vySobe, vz); this.m.bi.SetLinearVelocity(this.corpo.GetID(), this.tmp); }
+    // saída sem chicote: abaixo de 10 graus de deriva, solta a mão, o giro que sobra morre depressa
+    if (!mao && sp > 4 && this.solta < .5 && ab < .3 && Math.abs(lado) < .1){ const av = this.corpo.GetAngularVelocity(), k = Math.exp(-dt * 3.2 * (1 - ab / .3)); this.tmp.Set(av.GetX(), av.GetY() * k, av.GetZ()); this.m.bi.SetAngularVelocity(this.corpo.GetID(), this.tmp); }
+    // giro que continua depois de soltar o freio de mão: os pneus arrastando de lado freiam a rotação
+    if (!mao && sp > 2 && ab >= .3 && frente <= .2){ const av = this.corpo.GetAngularVelocity(), k = Math.exp(-dt * PNEU.arrasta); this.tmp.Set(av.GetX(), av.GetY() * k, av.GetZ()); this.m.bi.SetAngularVelocity(this.corpo.GetID(), this.tmp); }
     if (sp > .05){ const f = .6 * this.cda * sp * sp + this.F.massa * 9.81 * .013 * Math.min(1, sp / .5); this.tmp.Set(-vx / sp * f, 0, -vz / sp * f); this.corpo.AddForce(this.tmp); }
   }
   // teclas W e S como num jogo: W acelera; S freia e, parado, engata a ré; W com o carro indo de ré freia
@@ -109,11 +125,20 @@ export class Carro {
     if (w && !s){ if (v < -.6){ freio = 1; } else { frente = 1; this.sentido = 1; } }
     else if (s && !w){ if (v > .6){ freio = 1; } else { frente = -1; this.sentido = -1; } }
     else if (w && s){ freio = 1; }
-    this.entrada(frente, lado, freio, mao, dt);
+    // o pedal desce aos poucos: um toque freia leve, segurar freia tudo em cerca de 0,7 s
+    this.pedal = freio ? Math.min(1, Math.max(.3, (this.pedal || 0) + dt * (this.pedal > .6 ? 1 : 2.2))) : 0;
+    this.entrada(frente, lado, freio ? this.pedal : 0, mao, dt);
+  }
+  // escorregamento da roda i: longitudinal (0 rolando, 1 travada ou patinando) e deriva em graus, pela velocidade do ponto da roda no chão
+  escorrega(i, w){
+    if (!w.HasContact()) return { esc: 0, der: 0, trav: false, vx: 0, vz: 0 }; const q = this.corpo.GetRotation(), l = this.corpo.GetLinearVelocity(), a = this.corpo.GetAngularVelocity().GetY(), f = q.RotateAxisX(), r = q.RotateAxisZ(), R = this.rodas[i], ox = f.GetX() * R[0] + r.GetX() * R[2], oz = f.GetZ() * R[0] + r.GetZ() * R[2], vx = l.GetX() + a * oz, vz = l.GetZ() - a * ox, e = -w.GetSteerAngle(), ce = Math.cos(e), se = Math.sin(e);
+    const fx = f.GetX() * ce + r.GetX() * se, fz = f.GetZ() * ce + r.GetZ() * se, vf = vx * fx + vz * fz, vl = Math.abs(-vx * fz + vz * fx), giro = w.GetAngularVelocity() * R[3], v = Math.hypot(vx, vz);
+    if (v < .6 && Math.abs(giro) < 1.5) return { esc: 0, der: 0, trav: false, vx, vz }; const esc = Math.min(1, Math.abs(giro - vf) / Math.max(1.5, Math.abs(vf), Math.abs(giro)));
+    return { esc, der: v > 1.5 ? Math.atan2(vl, Math.abs(vf)) * 57.3 : 0, trav: Math.abs(giro) < .4 && v > 1.5, vx, vz };
   }
   estado(){
     const J = this.J, p = this.corpo.GetPosition(), q = this.corpo.GetRotation(), rodas = [];
-    for (let i = 0; i < this.rodas.length; i++){ const w = this.vc.GetWheel(i); rodas.push({ giro: w.GetRotationAngle(), w: w.GetAngularVelocity(), esterco: w.GetSteerAngle(), sus: w.GetSuspensionLength(), chao: w.HasContact() }); }
+    for (let i = 0; i < this.rodas.length; i++){ const w = this.vc.GetWheel(i); rodas.push({ giro: w.GetRotationAngle(), w: w.GetAngularVelocity(), esterco: w.GetSteerAngle(), sus: w.GetSuspensionLength(), chao: w.HasContact(), ...this.escorrega(i, w) }); }
     const eng = this.ctl.GetEngine(), tr = this.ctl.GetTransmission();
     return { x: p.GetX(), y: p.GetY(), z: p.GetZ(), q: [q.GetX(), q.GetY(), q.GetZ(), q.GetW()], v: this.v, rpm: eng.GetCurrentRPM(), marcha: tr.GetCurrentGear(), rodas, repouso: this.repouso };
   }
