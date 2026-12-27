@@ -6,6 +6,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const DIR = 'assets/pessoas/';
 const AVATARS = [['Female_Adult_01', 'f'], ['Male_Adult_12', 'm'], ['Female_Adult_09', 'f'], ['Male_Adult_03', 'm'], ['Female_Adult_15', 'f'], ['Male_Adult_08', 'm'], ['Female_Adult_04', 'f'], ['Male_Adult_04', 'm']];
+const SEM_CABELO_A_PARTE = ['Male_Adult_12'];      // este avatar não tem a malha separada de cabelo e cílios
 const CLIPS = { m: ['m_walk_neutral_01', 'm_walk_cool_01', 'm_idle_neutral_01'], f: ['f_walk_neutral_01', 'f_walk_fast_01', 'f_idle_neutral_01'] };
 
 export async function makePeople(scene, peds){
@@ -26,7 +27,7 @@ export async function makePeople(scene, peds){
   const groups = [];
   for (let a = 0; a < AVATARS.length; a++){
     const [name, sex] = AVATARS[a];
-    const [body, bodyN, head, headN, opa] = await Promise.all([T(name + '_body.jpg', true), T(name + '_body_n.jpg'), T(name + '_head.jpg', true), T(name + '_head_n.jpg'), T(name + '_opacity.png', true)]);
+    const [body, bodyN, head, headN, opa] = await Promise.all([T(name + '_body.jpg', true), T(name + '_body_n.jpg'), T(name + '_head.jpg', true), T(name + '_head_n.jpg'), SEM_CABELO_A_PARTE.includes(name) ? null : T(name + '_opacity.png', true)]);
     const mats = {
       body: std({ map: body, normalMap: bodyN, roughness: .62 }), head: std({ map: head, normalMap: headN, roughness: .5 }),
       opacity: std({ map: opa, alphaTest: .45, side: THREE.DoubleSide, roughness: .6 }),

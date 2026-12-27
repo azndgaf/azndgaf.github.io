@@ -131,6 +131,9 @@ Etapas:
 - [ ] Integrar só nos personagens perto do jogador
 
 ### Fase 4. Veículos: pendente
+- [ ] (e) Próxima publicação: GLB do `pedrosoandre/carros` sem emblemas no lugar dos blocos. Não começou. Trabalho previsto: auditoria de licença e de malha por modelo, agrupar cada modelo por material para desenhar com instância (senão os draw calls passam do orçamento), rodas separadas.
+- [ ] (f) Árvores com textura fotográfica e modelo pronto (postes, lixeiras, grades, bancas e pilares já entraram em (c)).
+- Contador de materiais sem textura fotográfica: 58 de 60 depois de (b); 48 de 60 depois de (c); 48 de 74 depois de (d) (os 14 materiais novos dos avatares têm textura). Restam: veículos, árvores, letreiros e painéis gerados por código, vidros, luzes.
 - [ ] Conferir licença modelo por modelo em `pedrosoandre/carros` (só CC BY) e retirar emblemas e nomes
 - [ ] Tela de créditos dentro do jogo
 - [ ] Frota, táxis brancos, viaturas com identificação fictícia, motos (lacuna: moto realista ainda sem fonte)
