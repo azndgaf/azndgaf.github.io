@@ -96,7 +96,70 @@ for item in lista['itens']:
     manifesto.append({'pasta': item['pasta'], 'id': slug, 'nome': info.get('name', slug), 'origem': f'https://polyhaven.com/a/{slug}',
                       'autores': sorted((info.get('authors') or {}).keys()), 'licenca': 'CC0 1.0 (Poly Haven)', 'resolucao': res, 'arquivos': feitos})
 
+# ---------- ambientCG (CC0): baixa o pacote 1K-JPG de cada material e extrai cor, normal (GL), rugosidade e AO
+import io, zipfile
+ACG = 'https://ambientcg.com/api/v2/full_json'
+
+
+def acg_zip(asset):
+    try:
+        cats = asset['downloadFolders']['default']['downloadFiletypeCategories']['zip']['downloads']
+    except Exception as e:  # noqa: BLE001
+        print('  estrutura inesperada:', list(asset.keys())[:12], e, flush=True)
+        return None
+    for d in cats:
+        if d.get('attribute') == '1K-JPG':
+            return d.get('downloadLink') or d.get('fullDownloadPath')
+    return None
+
+
+for item in lista.get('ambientcg', []):
+    print(f"== {item['pasta']} (ambientCG)", flush=True)
+    achado = None
+    for aid in item['ids']:
+        r = get(f'{ACG}?id={aid}&include=downloadData')
+        fa = (r or {}).get('foundAssets') or []
+        if fa and acg_zip(fa[0]):
+            achado = fa[0]
+            break
+        print(f'  {aid}: nao encontrado', flush=True)
+    if not achado:
+        r = get(f"{ACG}?type=Material&q={urllib.parse.quote(item['busca'])}&sort=Popular&limit=5&include=downloadData")
+        for a in (r or {}).get('foundAssets') or []:
+            if acg_zip(a):
+                achado = a
+                print(f"  reserva pela busca: {a.get('assetId')}", flush=True)
+                break
+    if not achado:
+        if r is not None:
+            print('  resposta:', str(r)[:400], flush=True)
+        falhas.append(item['pasta'])
+        continue
+    dados = get(acg_zip(achado), binario=True)
+    if not dados:
+        falhas.append(item['pasta'])
+        continue
+    pasta, feitos = os.path.join(RAIZ, item['pasta']), []
+    os.makedirs(pasta, exist_ok=True)
+    try:
+        z = zipfile.ZipFile(io.BytesIO(dados))
+        for nome in z.namelist():
+            base = nome.lower()
+            alvo = 'cor.jpg' if '_color.' in base else 'normal.jpg' if '_normalgl.' in base else 'rugosidade.jpg' if '_roughness.' in base else 'ao.jpg' if '_ambientocclusion.' in base else 'metal.jpg' if '_metalness.' in base else 'emissao.jpg' if '_emission.' in base else None
+            if alvo:
+                b = z.read(nome)
+                open(os.path.join(pasta, alvo), 'wb').write(b)
+                feitos.append({'mapa': alvo[:-4], 'arquivo': f"{item['pasta']}/{alvo}", 'bytes': len(b), 'url': acg_zip(achado)})
+                print(f'  {alvo}: {len(b) // 1024} KB', flush=True)
+    except Exception as e:  # noqa: BLE001
+        print('  zip invalido:', e, flush=True)
+    if feitos:
+        manifesto.append({'pasta': item['pasta'], 'id': achado.get('assetId'), 'nome': achado.get('displayName') or achado.get('assetId'), 'origem': f"https://ambientcg.com/view?id={achado.get('assetId')}",
+                          'autores': ['ambientCG (Lennart Demes)'], 'licenca': 'CC0 1.0 (ambientCG)', 'resolucao': '1k', 'arquivos': feitos})
+    else:
+        falhas.append(item['pasta'])
+
 with open(os.path.join(RAIZ, 'manifest.json'), 'w', encoding='utf-8') as f:
-    json.dump({'gerado_por': 'tools/baixar_assets.py', 'fonte': 'Poly Haven, https://polyhaven.com (assets em CC0)', 'itens': manifesto, 'falhas': falhas}, f, ensure_ascii=False, indent=2)
+    json.dump({'gerado_por': 'tools/baixar_assets.py', 'fonte': 'Poly Haven (https://polyhaven.com) e ambientCG (https://ambientcg.com), assets em CC0', 'itens': manifesto, 'falhas': falhas}, f, ensure_ascii=False, indent=2)
 print('feitos:', len(manifesto), 'falhas:', falhas, flush=True)
 sys.exit(0)

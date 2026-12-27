@@ -2,13 +2,233 @@
   "comentario": "Lista do que o workflow paulista-assets baixa do Poly Haven (tudo CC0). Para cada item ele tenta os nomes na ordem; se nenhum existir, pega o primeiro asset das categorias indicadas. O resultado fica em assets/manifest.json.",
   "user_agent": "paulista-ao-vivo (https://github.com/azndgaf/azndgaf.github.io)",
   "itens": [
-    { "pasta": "hdri/noite_urbana", "tipo": "hdris", "res": "1k", "tentar": ["rooftop_night", "cobblestone_street_night", "shanghai_bund", "potsdamer_platz", "dikhololo_night"], "categorias": "night,urban" },
-    { "pasta": "hdri/dia_nublado", "tipo": "hdris", "res": "1k", "tentar": ["kloofendal_overcast_puresky", "overcast_soil_puresky", "kloofendal_overcast"], "categorias": "overcast" },
-    { "pasta": "hdri/dia_sol", "tipo": "hdris", "res": "1k", "tentar": ["kloofendal_48d_partly_cloudy_puresky", "kloofendal_43d_clear_puresky", "kloofendal_48d_partly_cloudy"], "categorias": "partly cloudy" },
-    { "pasta": "tex/asfalto", "tipo": "textures", "res": "1k", "tentar": ["asphalt_02", "asphalt_04", "asphalt_01", "aerial_asphalt_01"], "categorias": "asphalt" },
-    { "pasta": "tex/calcada", "tipo": "textures", "res": "1k", "tentar": ["concrete_pavement", "concrete_floor_02", "concrete_tiles_01", "concrete_floor"], "categorias": "concrete,floor" },
-    { "pasta": "tex/concreto", "tipo": "textures", "res": "1k", "tentar": ["concrete_wall_008", "concrete_wall_006", "brushed_concrete", "concrete_wall_001"], "categorias": "concrete,wall" },
-    { "pasta": "tex/paralelepipedo", "tipo": "textures", "res": "1k", "tentar": ["cobblestone_floor_08", "cobblestone_05", "cobblestone_floor_04", "cobblestone_floor_01"], "categorias": "cobblestone" },
-    { "pasta": "tex/casca", "tipo": "textures", "res": "1k", "tentar": ["bark_brown_02", "bark_brown_01", "bark_willow"], "categorias": "bark" }
+    {
+      "pasta": "hdri/noite_urbana",
+      "tipo": "hdris",
+      "res": "1k",
+      "tentar": [
+        "rooftop_night",
+        "cobblestone_street_night",
+        "shanghai_bund",
+        "potsdamer_platz",
+        "dikhololo_night"
+      ],
+      "categorias": "night,urban"
+    },
+    {
+      "pasta": "hdri/dia_nublado",
+      "tipo": "hdris",
+      "res": "1k",
+      "tentar": [
+        "kloofendal_overcast_puresky",
+        "overcast_soil_puresky",
+        "kloofendal_overcast"
+      ],
+      "categorias": "overcast"
+    },
+    {
+      "pasta": "hdri/dia_sol",
+      "tipo": "hdris",
+      "res": "1k",
+      "tentar": [
+        "kloofendal_48d_partly_cloudy_puresky",
+        "kloofendal_43d_clear_puresky",
+        "kloofendal_48d_partly_cloudy"
+      ],
+      "categorias": "partly cloudy"
+    },
+    {
+      "pasta": "tex/asfalto",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "asphalt_02",
+        "asphalt_04",
+        "asphalt_01",
+        "aerial_asphalt_01"
+      ],
+      "categorias": "asphalt"
+    },
+    {
+      "pasta": "tex/calcada",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "concrete_pavement",
+        "concrete_floor_02",
+        "concrete_tiles_01",
+        "concrete_floor"
+      ],
+      "categorias": "concrete,floor"
+    },
+    {
+      "pasta": "tex/concreto",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "concrete_wall_008",
+        "concrete_wall_006",
+        "brushed_concrete",
+        "concrete_wall_001"
+      ],
+      "categorias": "concrete,wall"
+    },
+    {
+      "pasta": "tex/paralelepipedo",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "cobblestone_floor_08",
+        "cobblestone_05",
+        "cobblestone_floor_04",
+        "cobblestone_floor_01"
+      ],
+      "categorias": "cobblestone"
+    },
+    {
+      "pasta": "tex/casca",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "bark_brown_02",
+        "bark_brown_01",
+        "bark_willow"
+      ],
+      "categorias": "bark"
+    },
+    {
+      "pasta": "tex/concreto_piso",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "concrete_floor_02",
+        "concrete_floor",
+        "concrete_floor_painted",
+        "smooth_concrete_floor",
+        "concrete_floor_worn_001"
+      ],
+      "categorias": "concrete,floor"
+    },
+    {
+      "pasta": "tex/reboco",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "painted_plaster_wall",
+        "beige_wall_001",
+        "plastered_wall",
+        "white_plaster_02",
+        "plaster_grey_04"
+      ],
+      "categorias": "plaster,wall"
+    },
+    {
+      "pasta": "tex/granito",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "granite_tile",
+        "marble_01",
+        "stone_tiles_02",
+        "granite_wall",
+        "stone_tile_wall"
+      ],
+      "categorias": "tiles,wall"
+    },
+    {
+      "pasta": "tex/pastilha",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "square_tiles_02",
+        "ceramic_tiles",
+        "square_tiles",
+        "tiles_small",
+        "blue_ceramic_tiles"
+      ],
+      "categorias": "tiles"
+    },
+    {
+      "pasta": "tex/porta_aco",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "corrugated_iron",
+        "corrugated_iron_02",
+        "corrugated_iron_03",
+        "metal_garage_door"
+      ],
+      "categorias": "metal,man made"
+    },
+    {
+      "pasta": "tex/metal",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "metal_plate",
+        "painted_metal_shutter",
+        "blue_metal_plate",
+        "rusty_metal_02"
+      ],
+      "categorias": "metal"
+    },
+    {
+      "pasta": "tex/folhagem",
+      "tipo": "textures",
+      "res": "1k",
+      "tentar": [
+        "leafy_grass",
+        "forest_leaves_02",
+        "forest_leaves_03",
+        "leaves_forest_ground"
+      ],
+      "categorias": "natural,leaves"
+    }
+  ],
+  "ambientcg": [
+    {
+      "pasta": "acg/fachada_a",
+      "busca": "facade",
+      "ids": [
+        "Facade001",
+        "Facade006",
+        "Facade018"
+      ]
+    },
+    {
+      "pasta": "acg/fachada_b",
+      "busca": "facade",
+      "ids": [
+        "Facade020",
+        "Facade009",
+        "Facade012"
+      ]
+    },
+    {
+      "pasta": "acg/vidro_fachada",
+      "busca": "facade glass",
+      "ids": [
+        "Facade005",
+        "Facade015"
+      ]
+    },
+    {
+      "pasta": "acg/pastilha",
+      "busca": "tiles",
+      "ids": [
+        "Tiles074",
+        "Tiles101",
+        "Tiles093"
+      ]
+    },
+    {
+      "pasta": "acg/porta_enrolar",
+      "busca": "corrugated steel",
+      "ids": [
+        "CorrugatedSteel007",
+        "CorrugatedSteel005",
+        "CorrugatedSteel003"
+      ]
+    }
   ]
 }
