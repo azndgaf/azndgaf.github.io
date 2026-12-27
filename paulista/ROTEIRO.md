@@ -343,5 +343,5 @@ perfil de dia e hora, e a tela diz "estimado".
 - Entraram 5 modelos CC BY (Uno, Civic hatch dos anos 90, HB20, Voyage antigo, Logan), sem emblema nem placa, com duas versões por distância e 3 chamadas de desenho por modelo.
 - Pintura com verniz, flocos no metálico e casca de laranja; vidro que deixa ver o interior; faróis e lanternas acesos, freio mais forte.
 - Não cumpre o padrão do recado AK: sem textura em pneu e interior, sem placa, sem limpador, sem sujeira, rodas não giram, 5 modelos em vez de 10.
-- Obstáculo medido: os arquivos da biblioteca já vêm reduzidos e a lataria aparece ondulada de perto (HB20, Logan); 6 dos 22 candidatos conferidos têm sinal de origem em outro jogo. Alternativa: baixar os originais do Sketchfab com `SKETCHFAB_TOKEN`.
+- Obstáculo medido: os arquivos da biblioteca já vêm reduzidos e a lataria aparece ondulada de perto (HB20, Logan); dos cerca de 20 arquivos abertos, 2 têm sinal claro de origem em outro jogo (Gol com peças de BeamNG, Palio com estrutura de mod de GTA) e 4 são duvidosos (Fox, Ka, Onix, Polo); ficaram todos de fora. Alternativa: baixar os originais do Sketchfab com `SKETCHFAB_TOKEN`.
 - Contador no meu teste: 50 de 73 sem textura fotográfica (antes 48 de 74).
