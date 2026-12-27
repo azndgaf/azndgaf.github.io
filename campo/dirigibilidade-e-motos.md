@@ -73,3 +73,26 @@ O freio de mão já existe (Espaço; torque só atrás em `veiculo.js:76`), mas 
 - Freio de mão parado segura o carro na ladeira.
 - **Critério** (pista seca, HB20): a 50 km/h, volante no batente e Espaço por 0,8 s giram o carro entre 80 e 120 graus sem capotar; a 60 km/h dá para manter de 15 a 35 graus de deriva por 3 s num carro de tração traseira; soltando tudo, alinha em menos de 1,5 s. Curva normal a 40 km/h sem Espaço não escapa no seco.
 - Página: `?teste=drift`, pátio vazio com cones e leitura do ângulo de deriva.
+
+## 5. Cada carro com a sua mão (pedido do Victor, 27/12, 20:25)
+
+Hoje a ficha em `veiculo.js` já separa massa, torque, rotação, relação final, cv e ABS; suspensão, direção, freio, câmbio e pneu são iguais para todos. Passar para a ficha de cada modelo. Valores abaixo são ponto de partida, aproximados e de memória: conferir na ficha do fabricante, anotar a fonte.
+
+| Modelo | 0 a 100 | Máxima | 60 a 0 (seco) | Peso na frente | Direção | Suspensão | Caráter |
+|---|---|---|---|---|---|---|---|
+| Uno | 15 s | 150 | 20 m, sem ABS | 61% | rápida e pesada, sem assistência | mole, rola muito | leve, pula, sai de frente, traseira solta ao tirar o pé |
+| HB20 | 14 s | 165 | 18 m | 62% | leve | firme | ágil, previsível |
+| Voyage | 11 s | 180 | 20 m, sem ABS | 62% | pesada | média, dura atrás | trava roda, bom de reta |
+| Civic | 9,5 s | 195 | 17,5 m | 60% | precisa | firme, baixa | gira alto, o melhor de curva |
+| Logan | 11,5 s | 175 | 18,5 m | 61% | lenta | mole, alta | balança, aguenta buraco |
+| Creta | 11,5 s | 175 | 18 m | 60% | leve | alta, firme | sobe guia fácil, rola |
+| Corolla Cross | 9,8 s | 190 | 17,5 m | 58% | leve | alta, macia | silencioso, câmbio contínuo sem tranco |
+| Ônibus | 35 s | 90 | 28 m, freio a ar com atraso de 0,3 s | 35% | muito lenta | mole | pesado, balança para os lados |
+| Micro-ônibus | 25 s | 100 | 26 m | 38% | lenta | dura | pula atrás vazio |
+
+Por unidade, variação sorteada de até 4% em potência, freio e alinhamento (um carro velho puxa de leve para um lado).
+**Critério**: `tools/testes/fisica` mede 0 a 100, máxima, 60 a 0 e deriva máxima no slalom; cada modelo a no máximo 8% da ficha, e nenhum par de modelos com as quatro medidas iguais dentro de 3%.
+
+## 6. Interiores
+
+Um interior por modelo, com o desenho do painel daquele carro (sem logo): instrumentos que funcionam (rotação, velocidade, combustível, luzes de seta e freio de mão), volante na proporção certa e girando com as mãos do personagem, alavanca de câmbio que se move, pedais, bancos com tecido e costura, forro das portas, retrovisores com imagem de verdade (reflexo em baixa resolução, um por vez), luz de teto, objetos que mudam por carro (terço, cheirinho, capa de banco, garrafa, celular no suporte). À noite, painel aceso. Primeiro HB20 e Uno, depois os outros.

@@ -67,3 +67,18 @@ Os carros do trânsito também freiam com som, pela distância.
 ## 10. Interior visível dos carros
 
 O pedido também pode ser lido como o interior em si. Conferir na câmera do banco (V): painel com velocímetro e conta-giros que funcionam, volante que gira com as mãos do motorista, bancos com tecido, retrovisor mostrando o que está atrás. Entra na esteira do Blender (`qualidade-blender.md`), começando pelo HB20.
+
+## 11. Som GRAVADO, não sintetizado (pedido do Victor, 27/12, 20:25)
+
+"Precisa buscar mais efeitos sonoros de motor, de freio etc., não gerar toscamente." O som sintetizado da v50 sai como base e fica só como reserva de quando o arquivo não carregou.
+
+Fonte: `sons-reais.json`, gravações reais em domínio público, licença conferida uma a uma.
+
+- **Motor**: cortar da gravação trechos estáveis em várias rotações (marcha lenta, ~1.500, 2.500, 3.500, 5.000), fechar em laço sem estalo e misturar os dois vizinhos conforme a rotação; variar a altura no máximo 25% por trecho. Uma camada de carga (pé embaixo) e outra de alívio. Duas perspectivas: de fora (escapamento) e de dentro (abafado).
+- **Cada modelo com a sua base**: não usar a mesma gravação em dois modelos com o mesmo filtro. Uno: motor gasto (203962 e 203963). Civic: 328853 e 141266. HB20: 369053 e 141459, som de 3 cilindros (batida irregular a 1,5 por volta). Voyage: 141267, mais grave e metálico. Logan: 141268. Corolla Cross e Creta: 522223 e 520999, silenciosos por dentro. Ônibus: 540398, 540399, 453415. Motos: 202809 e 362940 (street), 158891 e 448130 (scooter), 211667 (esportiva).
+- **Pneu e freada**: escolher entre as 11 gravações pelo escorregamento e pelo piso, começo, meio em laço e fim separados; nunca a mesma duas vezes seguidas.
+- **Freio a ar, porta, seta, limpador, freio de mão, partida, batida, vidro**: gravações da lista.
+- **O que faltar** (buzina brasileira por modelo, motor de Fusca, etc.): gerar no ElevenLabs com efeito sonoro enquanto houver crédito (até 4/1), DEPOIS das falas, no máximo 10 mil créditos.
+- **Trânsito** também: cada carro perto toca a base do seu modelo, com as 6 fontes mais próximas ativas.
+- **Critério**: nenhum estalo na volta do laço (diferença de amplitude menor que 1% na emenda); de 900 a 6.000 rpm sem degrau de volume maior que 2 dB; página `?teste=sons` com cada carro, acelerador na tela e botão de trocar gravação, para o Victor aprovar de ouvido.
+- Peso: Opus mono 64 kbit/s, no máximo 6 MB no total, chegando depois que já dá para jogar.

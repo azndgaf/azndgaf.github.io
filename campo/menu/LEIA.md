@@ -59,3 +59,7 @@ Setas ou W/S escolhem; setas laterais ou A/D mudam valor; Enter ou espaço confi
 - Exportar e importar um arquivo .json, para levar o jogo a outro computador.
 - Conteúdo: versão do formato, data, posição e rumo, rua, hora e modo de clima, personagem, nível de procurado, veículo em uso e seu estado, sementes do sorteio de pessoas e trânsito, tempo de jogo, opções.
 - Versão do formato no arquivo, com conversão quando mudar.
+
+## Protótipo 2 (27/12, 20:25)
+
+Título: "Cr1me Hed1ondo" com uma munição de fuzil no lugar de cada I (duas balas, o 11 do 011); desenho próprio em SVG, função `bala()`. As balas entram de cima ao abrir, recebem um brilho ao trocar de tela, e a bala deitada é o marcador de seleção, com recuo curto ao confirmar. Opções novas: dicas de teclas (só no começo, sempre, escondidas), relógio e clima, minimapa escondido, tela de Controles. No jogo, **H** esconde tudo da tela e mostra de novo. A prévia desenhada do personagem é só marcador: no jogo entra a tela de `personagem.md`.

@@ -42,17 +42,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #app[data-screen="capa"] .logo{transform:translate(calc(50cqw - 50% - var(--g)),calc(40cqh - 50% - var(--g))) scale(var(--ls))}
 .lock{display:grid;grid-template-columns:auto auto auto;font:900 clamp(34px,6.4cqh,52px)/.84 var(--disp);letter-spacing:.01em;text-transform:uppercase}
 .lock span:nth-child(3n+1){justify-self:end}
-.lock .um{color:var(--faixa);padding:0 .035em}
+.lock .um{display:grid;place-items:center;padding:0 .05em;align-self:center;height:.74em}
+.bala{display:block;height:.79em;width:auto;overflow:visible;filter:drop-shadow(0 .02em .05em rgba(0,0,0,.55))}
+.bala .luz{transform:translateY(130px)}
+.lock .bala{animation:carrega .62s cubic-bezier(.2,.9,.25,1) backwards .15s}.lock span:last-of-type .bala,.lock .um.b .bala{animation-delay:.3s}
+.logo.brilho .bala .luz{animation:brilho .7s ease-out}
+.logo.brilho .um.b .bala .luz{animation-delay:.09s}
+@keyframes carrega{0%{transform:translateY(-1.1em);opacity:0}70%{transform:translateY(.045em);opacity:1}100%{transform:none}}
+@keyframes brilho{0%{transform:translateY(130px)}100%{transform:translateY(-50px)}}
 .lock .zero{color:transparent;-webkit-text-stroke:1px var(--faixa);opacity:.6;font-size:.5em;line-height:1.15;justify-self:center}
 .selo{margin-top:10px;font:600 15px/1 var(--cond);letter-spacing:.3em;color:var(--concreto);text-transform:uppercase;white-space:nowrap}
 .selo b{color:var(--faixa);font-weight:600}
-@container (max-width:520px){.logo{--ls:1.5}}
+@container (max-width:520px){.logo{--ls:1.22}}
 </style>
 <header class="logo" aria-label="Cr1me Hed1ondo">
   <div class="lock" aria-hidden="true">
     <span></span><span class="zero">0</span><span></span>
-    <span>CR</span><span class="um">1</span><span>ME</span>
-    <span>HED</span><span class="um">1</span><span>ONDO</span>
+    <span>CR</span><span class="um" data-bala></span><span>ME</span>
+    <span>HED</span><span class="um b" data-bala></span><span>ONDO</span>
   </div>
   <div class="selo">São Paulo <b>011</b></div>
 </header>
@@ -76,8 +83,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <style>
 .cols{display:grid;grid-template-columns:minmax(250px,340px) minmax(0,430px);gap:clamp(24px,6cqw,84px);align-items:start}
 .lista{position:relative;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
-.ind{position:absolute;left:0;top:0;width:3px;height:44px;background:var(--faixa);border-radius:2px;transition:transform .2s var(--ease),height .2s var(--ease)}
-.it{display:block;width:100%;padding:7px 0 7px 20px;font:600 clamp(24px,4.4cqh,31px)/1.12 var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--concreto);opacity:.62;transition:transform .22s var(--ease),opacity .16s linear,color .16s linear}
+.ind{position:absolute;left:0;top:0;width:34px;height:44px;display:grid;place-items:center;transition:transform .24s cubic-bezier(.2,1.15,.3,1),height .2s var(--ease)}
+.ind i{display:block;transform:rotate(90deg)}.ind .bala{height:32px}
+.ind.tiro{--x:1}.ind.tiro .bala{animation:recuo .3s var(--ease)}
+@keyframes recuo{0%{transform:none}28%{transform:translateY(9px)}100%{transform:none}}
+.it{display:block;width:100%;padding:7px 0 7px 38px;font:600 clamp(24px,4.4cqh,31px)/1.12 var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--concreto);opacity:.62;transition:transform .22s var(--ease),opacity .16s linear,color .16s linear}
 .it.sel{color:var(--cal);opacity:1;transform:translateX(12px)}
 .placa{border-radius:9px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07);transition:transform .3s var(--ease),opacity .18s linear}
 .placa.troca{opacity:0;transform:translateY(8px)}
@@ -90,7 +100,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="screen" id="s-menu" aria-label="Menu principal">
   <div class="cols">
     <ul class="lista">
-      <li class="ind" aria-hidden="true"></li>
+      <li class="ind" aria-hidden="true"><i data-bala></i></li>
       <li><button class="it" data-it data-act="continuar">Continuar</button></li>
       <li><button class="it" data-it data-act="novo">Novo jogo</button></li>
       <li><button class="it" data-it data-go="carregar">Carregar</button></li>
@@ -114,17 +124,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ln .rot{font:500 17px/1.1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
 .ln .val{display:flex;align-items:center;gap:10px;font-size:16px;min-width:0}
 .ln .val b{font-weight:500;flex:1;min-width:0;overflow-wrap:anywhere}
+.ln.troca .val b{animation:entra .2s var(--ease)}.ln.troca .pele{animation:pinga .24s var(--ease)}
+@keyframes entra{from{transform:translateX(calc(var(--d,1)*14px));opacity:0}}@keyframes pinga{from{transform:scale(.5)}}
 .seta{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--concreto);opacity:0;transition:opacity .16s linear,background .16s linear;flex:none;font-size:18px;line-height:1}
-.ln.sel .seta{opacity:1}.seta:hover{background:rgba(255,255,255,.12)}
+.ln .val>b:only-child{margin-left:38px}.ln.sel .seta{opacity:1}.seta:hover{background:rgba(255,255,255,.12)}
 .pele{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25);flex:none}
 .barra{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}.barra i{display:block;height:100%;background:var(--faixa);transition:width .16s var(--ease)}
 .voltar{margin-top:clamp(4px,1.2cqh,14px)}
-.pers{display:grid;grid-template-columns:minmax(0,620px) minmax(150px,220px);gap:clamp(20px,5cqw,64px);align-items:start}
+.pers{display:grid;grid-template-columns:minmax(0,560px) minmax(180px,300px);gap:clamp(20px,5cqw,64px);align-items:start}
 .previa{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-radius:9px;padding:12px 12px 10px;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
-.previa svg{display:block;width:100%;height:auto;max-height:38cqh}
+.previa svg{display:block;width:100%;height:clamp(180px,44cqh,380px)}
 .previa small{display:block;margin-top:6px;font-size:12px;color:var(--concreto);text-align:center}
 #nome{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);color:var(--cal);font:500 16px var(--corpo);padding:3px 0}
 #nome:focus{outline:0;border-bottom-color:var(--faixa)}
+@container (max-width:520px){.ln{grid-template-columns:104px 1fr;gap:6px;padding-left:10px;padding-right:4px}.ln .rot{font-size:14px;letter-spacing:.05em}.ln .val{gap:4px;font-size:15px}.barra{min-width:60px}.ln .val>.barra+b{flex:0 0 42px}.dicas>span:last-child,#dica{display:none}}
 @container (max-width:720px){.pers{grid-template-columns:1fr}.previa{max-width:200px}}
 </style>
 <section class="screen" id="s-personagem" aria-label="Personagem">
@@ -150,6 +163,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="screen" id="s-opcoes" aria-label="Opções"><h2 class="tit">Opções</h2><ul class="linhas" id="l-opcoes"></ul></section>
 
 <style>
+.teclas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 34px;max-width:760px;margin:0 0 8px;padding:0;list-style:none}
+.teclas li{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;padding:5px 0;font-size:15px;color:var(--cal);border-bottom:1px solid rgba(255,255,255,.07)}
+.teclas b{font:600 15px/1 var(--cond);letter-spacing:.08em;color:var(--faixa)}
+</style>
+<section class="screen" id="s-controles" aria-label="Controles"><h2 class="tit">Controles</h2>
+  <ul class="teclas"><li><b>W A S D</b>andar e dirigir</li><li><b>MOUSE</b>olhar</li><li><b>SHIFT</b>correr</li><li><b>E</b>falar com alguém</li><li><b>1 A 4</b>escolher a fala</li><li><b>F</b>entrar e sair do carro</li><li><b>ESPAÇO</b>freio de mão</li><li><b>V</b>câmera de dentro</li><li><b>K</b>legendas</li><li><b>I</b>pensamentos das pessoas</li><li><b>H</b>esconder tudo da tela</li><li><b>ESC</b>pausar</li></ul>
+  <ul class="linhas" id="l-controles"></ul></section>
+<style>
 .cred{max-width:620px;display:grid;gap:10px;margin:0 0 6px;font-size:15.5px;color:var(--cal)}
 .cred p{margin:0}.cred .mu{color:var(--concreto)}
 </style>
@@ -172,7 +193,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .aviso.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
-<footer class="dicas"><span id="dica"></span><span>Protótipo 1</span></footer>
+<footer class="dicas"><span id="dica"></span><span>Protótipo 2</span></footer>
 </main>
 
 <script>
@@ -196,13 +217,41 @@ const OPT=[
  ['sfx','Volume dos efeitos',null],['mus','Volume da música',null],
  ['leg','Legendas das falas',['Desligadas','Ligadas']],
  ['qual','Qualidade',['Automática','Baixa','Média','Ultra']],
- ['mapa','Minimapa',['Gira com o jogador','Norte fixo']]];
+ ['mapa','Minimapa',['Gira com o jogador','Norte fixo','Escondido']],
+ ['ajuda','Dicas de teclas',['Só no começo','Sempre','Escondidas']],
+ ['hud','Relógio e clima',['Mostrar','Esconder']]];
 const DEF={screen:'capa',sel:{},ch:{nome:'',corpo:1,pele:2,rosto:0,cabelo:1,barba:0,roupa:0,calcado:0,acess:1},
- opt:{sfx:60,mus:40,leg:1,qual:0,mapa:0},
+ opt:{sfx:60,mus:40,leg:1,qual:0,mapa:0,ajuda:0,hud:0},
  slots:[{l:'Avenida Paulista, 1578',d:'dom 27/12 · 13:04',c:'chuva fraca · 21 °C',t:'2 h 14 min',ex:1},
         {l:'Rua Augusta',d:'sáb 26/12 · 23:40',c:'céu limpo · 19 °C',t:'1 h 02 min',ex:1},
         {l:'Estação Trianon-MASP',d:'sex 25/12 · 08:15',c:'neblina · 16 °C',t:'0 h 31 min',ex:1},null,null,null]};
+const PAI={controles:'opcoes'};
 let S, t0=performance.now(), confirma=-1;
+
+/* ---------- munição de fuzil: desenho próprio, uma no lugar de cada I ---------- */
+let nb=0;
+function bala(){const k='b'+(nb++), g=(id,c)=>'<linearGradient id="'+k+id+'" x1="0" x2="1" y1="0" y2="0">'+c.map(([o,h])=>'<stop offset="'+o+'" stop-color="'+h+'"/>').join('')+'</linearGradient>';
+  const corpo='M4.6 109L4 58Q4 52 6.6 48.5L9.2 45V37H20.8V45L23.4 48.5Q26 52 26 58L25.4 109Z', ponta='M9.7 37.5C9.7 23 11.6 9 15 .5C18.4 9 20.3 23 20.3 37.5Z';
+  return '<svg class="bala" viewBox="0 0 30 120" aria-hidden="true"><defs>'
+   +g('l',[[0,'#6d4708'],[.16,'#c98d12'],[.34,'#ffe28a'],[.46,'#f5b800'],[.74,'#b77a0c'],[1,'#553604']])
+   +g('c',[[0,'#5d2814'],[.2,'#b8643a'],[.38,'#ffc9a3'],[.52,'#d98455'],[.8,'#8d4526'],[1,'#45190b']])
+   +'<linearGradient id="'+k+'b" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+   +'<clipPath id="'+k+'k"><path d="'+corpo+ponta+'M4 113H26V119H4Z"/></clipPath></defs>'
+   +'<path d="'+ponta+'" fill="url(#'+k+'c)"/><path d="'+corpo+'" fill="url(#'+k+'l)"/>'
+   +'<path d="M9.2 45L6.6 48.5Q15 51 23.4 48.5L20.8 45Z" fill="#3d2703" opacity=".28"/><path d="M9.2 38.6H20.8" stroke="#3d2703" stroke-width="1.1" opacity=".6"/>'
+   +'<path d="M7 109H23V113.4H7Z" fill="#4a2f04"/><rect x="4" y="113" width="22" height="6" rx="1.4" fill="url(#'+k+'l)"/>'
+   +'<g clip-path="url(#'+k+'k)"><rect class="luz" x="0" y="0" width="30" height="44" fill="url(#'+k+'b)"/></g></svg>';}
+$$('[data-bala]').forEach(e=>{e.innerHTML=bala();});
+function brilha(){const l=$('.logo'); l.classList.remove('brilho'); void l.offsetWidth; l.classList.add('brilho');}
+function tiro(){const i=$('#s-menu .ind'); i.classList.remove('tiro'); void i.offsetWidth; i.classList.add('tiro');}
+
+/* ---------- câmera da prévia: aproxima da parte que está sendo mudada ---------- */
+const CAM={tudo:[40,24,120,324],cabeca:[62,28,76,92],tronco:[36,88,128,150],pes:[50,226,100,122]};
+const FOCO={pele:'cabeca',rosto:'cabeca',cabelo:'cabeca',barba:'cabeca',roupa:'tronco',calcado:'pes',acess:'tronco'};
+let cam=CAM.tudo.slice(), camA=CAM.tudo, camOn=false;
+function foca(k){camA=CAM[FOCO[k]]||CAM.tudo; if(!camOn){camOn=true;let u=performance.now();(function anda(t){const d=Math.min(.05,Math.max(0,(t-u)/1000));u=t;const q=1-Math.exp(-d*9);let f=0;
+  for(let i=0;i<4;i++){cam[i]+=(camA[i]-cam[i])*q;f+=Math.abs(camA[i]-cam[i]);} if(f<.4||matchMedia('(prefers-reduced-motion:reduce)').matches)cam=camA.slice();
+  const v=$('#fig svg'); if(v)v.setAttribute('viewBox',cam.map(n=>n.toFixed(2)).join(' ')); if(f<.4)camOn=false; else requestAnimationFrame(anda);})(u);}}
 
 /* ---------- som: um "wom" grave, curto e baixo ---------- */
 let ac=null, master=null;
@@ -234,13 +283,13 @@ function sel(n,i,quieto){const L=itens(n); if(!L.length)return; i=(i+L.length)%L
   L.forEach((e,j)=>e.classList.toggle('sel',j===i)); const e=L[i], ind=$('#s-'+n+' .ind');
   if(ind){const li=e.closest('li')||e; ind.style.transform='translateY('+li.offsetTop+'px)'; ind.style.height=li.offsetHeight+'px';}
   if(e.scrollIntoView) e.scrollIntoView({block:'nearest'});
-  if(n==='menu') placa(e, mudou&&!quieto); if(mudou&&!quieto) som.mover(); }
+  if(n==='menu') placa(e, mudou&&!quieto); if(n==='personagem') foca(e.dataset.k); if(mudou&&!quieto) som.mover(); }
 function ir(n,volta){const a=S.screen; if(a===n&&$('#s-'+n).classList.contains('on')){sel(n,S.sel[n]||0,true);return;}
   const A=$('#s-'+a),B=$('#s-'+n); if(A&&A!==B){A.classList.remove('on');A.classList.toggle('out',!volta);setTimeout(()=>A.classList.remove('out'),380);}
   B.classList.remove('out');B.classList.add('on'); S.screen=n; app.dataset.screen=n; desenha(n); sel(n,S.sel[n]||0,true);
   $('#dica').innerHTML= n==='capa'?'': n==='menu'?'<span><kbd>↑</kbd><kbd>↓</kbd>escolher</span><span><kbd>Enter</kbd>confirmar</span><span><kbd>Esc</kbd>capa</span>'
     :'<span><kbd>↑</kbd><kbd>↓</kbd>escolher</span><span><kbd>←</kbd><kbd>→</kbd>mudar</span><span><kbd>Enter</kbd>confirmar</span><span><kbd>Esc</kbd>voltar</span>';
-  volta?som.voltar():som.abrir(); guardar(); }
+  if(n==='menu'||n==='capa') brilha(); volta?som.voltar():som.abrir(); guardar(); }
 function aviso(t){const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.classList.remove('on'),2600);}
 
 let plT=0;
@@ -250,7 +299,7 @@ function placa(e,anima){const p=$('#placa'), k=e.dataset.act||e.dataset.go, u=S.
    carregar:['Carregar',n+(n===1?' jogo salvo':' jogos salvos')+' neste navegador.','Dá para trazer um salvamento de outro computador por arquivo.',n+' de 6'],
    salvar:['Salvar','Seis espaços. O jogo também salva sozinho ao trocar de rua.','O salvamento fica neste navegador e pode ser exportado.',(6-n)+' livres'],
    personagem:['Personagem',(S.ch.nome||'Sem nome')+' · '+ROUPAS[S.ch.roupa][0],'Corpo, rosto, cabelo, roupa e acessório.',PERS[2][2][S.ch.rosto]],
-   opcoes:['Opções','Som, legendas, qualidade da imagem e minimapa.','A qualidade automática escolhe pela placa de vídeo.',OPT[3][2][S.opt.qual]],
+   opcoes:['Opções','Som, legendas, imagem, minimapa e o que aparece na tela.','A qualidade automática escolhe pela placa de vídeo.',OPT[3][2][S.opt.qual]],
    creditos:['Créditos','Quem fez e de onde vem cada material.','Tudo de uso livre, com o nome dos autores.','2026']}[k];
   const poe=()=>{$('#pl-t').textContent=T[0];$('#pl-a').textContent=T[1];$('#pl-b').textContent=T[2];$('#pl-n2').textContent=T[3];p.classList.remove('troca');};
   clearTimeout(plT); if(anima){p.classList.add('troca');plT=setTimeout(poe,150);} else poe(); }
@@ -269,6 +318,10 @@ function figura(){const c=S.ch,sk=PELES[c.pele],r=ROUPAS[c.roupa],w=[38,44,52,58
   if(c.roupa===6) h+='<path d="M100 106l-6 12 6 46 6-46z" fill="#7a1f1f"/>';
   if(c.acess===1) h+='<path d="M'+(100-w+13)+' 106v104M'+(100+w-13)+' 106v104" stroke="#0e1114" stroke-width="7" stroke-linecap="round" opacity=".85"/>';
   h+='<circle cx="100" cy="66" r="28" fill="'+sk+'"/>';
+  {const f=c.rosto,ox=[11,10,12,10.5][f%4],ry=[2.6,3.1,2.2][f%3],nz=[4,5.4,3.4,6][(f>>1)%4],bw=[1.8,2.8,2.2][(f+1)%3],inc=[-1.2,.6,0,1.4][(f*3)%4],bo=[8,10,9][(f+2)%3];
+   h+='<ellipse cx="71.5" cy="68" rx="4.6" ry="7" fill="'+sk+'"/><ellipse cx="128.5" cy="68" rx="4.6" ry="7" fill="'+sk+'"/><path d="M100 94a28 28 0 0 0 28-28v-8a34 34 0 0 1-16 30z" fill="#000" opacity=".10"/>';
+   for(const s of [-1,1]) h+='<ellipse cx="'+(100+s*ox)+'" cy="66" rx="4.6" ry="'+ry+'" fill="#f7f3ee"/><circle cx="'+(100+s*ox+.3)+'" cy="66" r="'+Math.min(2.4,ry)+'" fill="#2a1a12"/><path d="M'+(100+s*(ox-6))+' '+(60.4+inc)+'L'+(100+s*(ox+6))+' '+(59.6-inc)+'" stroke="'+cab+'" stroke-width="'+bw+'" stroke-linecap="round"/>';
+   h+='<path d="M100 66L'+(100-nz)+' 76.5Q100 79.5 '+(100+nz)+' 76.5" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M'+(100-bo)+' 84.2Q100 '+(85.4+(f%3))+' '+(100+bo)+' 84.2" fill="none" stroke="#5a2a22" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round"/>';}
   if(c.barba===1) h+='<path d="M76 74a24 24 0 0 0 48 0v6a24 20 0 0 1-48 0z" fill="'+cab+'" opacity=".28"/>';
   if(c.barba===2) h+='<ellipse cx="100" cy="88" rx="9" ry="7" fill="'+cab+'"/>';
   if(c.barba===3) h+='<path d="M73 70a27 27 0 0 0 54 0v8a27 24 0 0 1-54 0z" fill="'+cab+'"/>';
@@ -278,7 +331,7 @@ function figura(){const c=S.ch,sk=PELES[c.pele],r=ROUPAS[c.roupa],w=[38,44,52,58
   if(c.acess===2) h+='<path d="M72 56a28 26 0 0 1 56 0z" fill="#22303f"/><rect x="96" y="50" width="42" height="7" rx="3.5" fill="#22303f"/>';
   if(c.acess===3) h+='<rect x="80" y="62" width="16" height="10" rx="3" fill="none" stroke="#0e1114" stroke-width="2.5"/><rect x="104" y="62" width="16" height="10" rx="3" fill="none" stroke="#0e1114" stroke-width="2.5"/><path d="M96 66h8" stroke="#0e1114" stroke-width="2.5"/>';
   if(c.acess===4) h+='<path d="M71 68a29 29 0 0 1 58 0" fill="none" stroke="#e9e6df" stroke-width="4"/><rect x="66" y="62" width="9" height="16" rx="4" fill="#e9e6df"/><rect x="125" y="62" width="9" height="16" rx="4" fill="#e9e6df"/>';
-  $('#fig').innerHTML='<svg viewBox="40 24 120 324" role="img" aria-label="Prévia do personagem">'+h+'</svg>';}
+  $('#fig').innerHTML='<svg viewBox="'+cam.join(' ')+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Prévia do personagem">'+h+'</svg>';}
 function slotHTML(s,i){return '<li><button class="slot" data-it data-slot="'+i+'"><span class="n">'+(i+1)+'</span>'+(s?
   '<span><span class="lugar">'+s.l+(s.ex?'<span class="tag">exemplo</span>':'')+'</span><br><span class="det">'+s.d+'</span></span><span class="det col2">'+s.c+'</span><span class="tempo">'+s.t+'</span>'
   :'<span class="lugar vazio">Espaço livre</span><span class="col2"></span><span></span>')+'</button></li>';}
@@ -288,17 +341,18 @@ function desenha(n){
       +PERS.map(p=>linha(p[0],p[1],p[2][S.ch[p[0]]],p[0]==='pele'?'<i class="pele" style="background:'+PELES[S.ch.pele]+'"></i>':'')).join('')+VOLTAR;
     $('#nome').value=S.ch.nome; S.sel[n]=i0; figura();}
   if(n==='carregar'||n==='salvar') $('#l-'+n).innerHTML=S.slots.map(slotHTML).join('')+VOLTAR;
-  if(n==='opcoes') $('#l-opcoes').innerHTML=OPT.map(o=>o[2]?linha(o[0],o[1],o[2][S.opt[o[0]]]):linha(o[0],o[1],S.opt[o[0]]+'%','<span class="barra"><i style="width:'+S.opt[o[0]]+'%"></i></span>')).join('')+VOLTAR;
+  if(n==='opcoes') $('#l-opcoes').innerHTML=OPT.map(o=>o[2]?linha(o[0],o[1],o[2][S.opt[o[0]]]):linha(o[0],o[1],S.opt[o[0]]+'%','<span class="barra"><i style="width:'+S.opt[o[0]]+'%"></i></span>')).join('')+'<li><button class="ln" data-it data-go="controles"><span class="rot">Controles</span><span class="val"><b>Ver todas as teclas</b></span></button></li>'+VOLTAR;
+  if(n==='controles') $('#l-controles').innerHTML=VOLTAR;
   if(n==='creditos') $('#l-creditos').innerHTML=VOLTAR;
 }
 function muda(e,d){const k=e.dataset.k; if(!k){som.nada();return;} const n=S.screen;
   if(n==='personagem'){const p=PERS.find(p=>p[0]===k); S.ch[k]=(S.ch[k]+d+p[2].length)%p[2].length;}
   else if(n==='opcoes'){const o=OPT.find(o=>o[0]===k); if(o[2]) S.opt[k]=(S.opt[k]+d+o[2].length)%o[2].length; else S.opt[k]=Math.max(0,Math.min(100,S.opt[k]+d*10)); if(master) master.gain.value=S.opt.sfx/100;}
-  const i=S.sel[n]; desenha(n); S.sel[n]=-1; sel(n,i,true); som.mudar(); guardar(); }
+  const i=S.sel[n]; desenha(n); S.sel[n]=-1; sel(n,i,true); const m=itens(n)[i]; m.style.setProperty('--d',d); m.classList.add('troca'); som.mudar(); guardar(); }
 function agora(){const d=new Date(),ds=['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()],z=x=>String(x).padStart(2,'0');return ds+' '+z(d.getDate())+'/'+z(d.getMonth()+1)+' · '+z(d.getHours())+':'+z(d.getMinutes());}
-function ativa(e){ if(!e)return; const n=S.screen;
+function ativa(e){ if(!e)return; const n=S.screen; if(n==='menu') tiro();
   if(e.dataset.go) return ir(e.dataset.go);
-  if(e.hasAttribute('data-back')) return ir('menu',true);
+  if(e.hasAttribute('data-back')) return ir(PAI[n]||'menu',true);
   if(e.hasAttribute('data-nome')){ $('#nome').focus(); return; }
   if(e.dataset.act==='continuar'){som.abrir();return aviso(S.slots.some(Boolean)?'No jogo, aqui a câmera desce para a rua no ponto salvo.':'Ainda não há jogo salvo.');}
   if(e.dataset.act==='novo'){som.abrir();return aviso('No jogo, aqui a câmera desce para a Avenida Paulista.');}
@@ -321,7 +375,7 @@ addEventListener('keydown',ev=>{ if(ev.ctrlKey||ev.metaKey||ev.altKey)return; co
   else if(kl==='ArrowRight'||kl==='d'){ev.preventDefault();if(e&&e.dataset.k)muda(e,1);}
   else if(kl==='ArrowLeft'||kl==='a'){ev.preventDefault();if(e&&e.dataset.k)muda(e,-1);}
   else if(kl==='Enter'||kl===' '){ev.preventDefault();ativa(e);}
-  else if(kl==='Escape'||kl==='Backspace'){ev.preventDefault();ir(n==='menu'?'capa':'menu',true);}
+  else if(kl==='Escape'||kl==='Backspace'){ev.preventDefault();ir(n==='menu'?'capa':PAI[n]||'menu',true);}
 });
 $('#s-capa').addEventListener('click',()=>{audio();ir('menu');});
 app.addEventListener('pointerover',ev=>{const e=ev.target.closest&&ev.target.closest('[data-it]'); if(!e||ev.pointerType==='touch')return; const n=S.screen,i=itens(n).indexOf(e); if(i>=0&&i!==S.sel[n])sel(n,i);});
