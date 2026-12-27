@@ -6,6 +6,7 @@ O Victor pediu (27/12, 15:08) para eu juntar um lote considerável antes de mand
 1. **Teste da v42 no notebook** (aba em segundo plano, quadros por segundo não confiáveis): a tecla I funciona; rótulos legíveis sobre as pessoas próximas ("saindo para almoçar · andando, com fome", "indo trabalhar · andando", "passeando", "acompanhando alguém"); em multidão os rótulos se sobrepõem e ficam ilegíveis; a dica "E falar" aparece junto. Carga em 23,5 s. Falta o Victor dizer se a frequência dos comportamentos está boa.
 2. **Cabelo e roupa com física** (`cabelo-e-roupa-ao-vento.md`): vento, chuva, inércia, molhado e seco.
 3. **Dano a pessoas** (`dano-pessoas.md`): atropelamento pela forma da frente e pela velocidade, soco e chute com impulso e reação por região, depois da queda, objetos de rua como corpos físicos que tombam e quebram. Frase do Victor: hoje a pessoa cai "igual quando o carro passa por cima da grama".
+4. **Menos gente, mais vida** (`vida-na-rua.md`): baixar o máximo de 900 para 450 no trecho, 15 a 25% das pessoas em concentrações sorteadas por visita (fila de banco, lotérica, carrinho de comida, ponto de ônibus, skatistas, artista de rua, manifestação como evento raro), variação por pessoa em cima do mesmo avatar, jeitos de andar e grupos.
 
 ## Aguardando o Victor
 - Escolha da voz do personagem na `vozes.html` (prazo do crédito: 4/1/2027).
