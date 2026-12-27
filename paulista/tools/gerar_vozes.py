@@ -27,8 +27,12 @@ def req(caminho, corpo=None, binario=False):
     return d if binario else json.loads(d.decode('utf-8'))
 
 
-def livres():
+def livres(mostra=False):
     s = req('/v1/user').get('subscription', {})
+    if mostra:   # plano, situacao e ate quando vale o credito (recado CE): so campos da assinatura, nada da chave
+        fim = s.get('next_character_count_reset_unix')
+        print('ASSINATURA:', {k: s.get(k) for k in ('tier', 'status', 'character_limit', 'character_count', 'billing_period', 'character_refresh_period')},
+              '| proxima virada do credito:', time.strftime('%d/%m/%Y %H:%M UTC', time.gmtime(fim)) if fim else 'nao informada')
     return int(s.get('character_limit', 0)) - int(s.get('character_count', 0))
 
 
@@ -80,7 +84,7 @@ for k, f in enumerate(curtas):
 
 total = sum(len(t) for x in tarefas for _, t in x['linhas'])
 try:
-    cred = livres()
+    cred = livres(True)
 except Exception as e:  # noqa: BLE001
     print('A CHAVE NAO FUNCIONOU:', e); sys.exit(1)
 print(f"Conversas: {len(conversas)}. Falas curtas: {len(curtas)}. Arquivos a gerar: {len(tarefas)} (os ja gerados ficam de fora).")
