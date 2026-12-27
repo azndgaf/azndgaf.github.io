@@ -36,6 +36,43 @@ modelos = [m['model_id'] for m in req('/v1/models') if m.get('can_do_text_to_spe
 MODELO = next((m for p in ('eleven_v4', 'eleven_v3') for m in modelos if m == p), None) or next((m for m in modelos if 'v4' in m or 'v3' in m), 'eleven_multilingual_v2')
 print('Modelos:', ', '.join(modelos)); print('Modelo escolhido (o mais novo que a conta enxerga):', MODELO)
 
+# ---------- MODO=jogador_busca: procura uma voz da biblioteca pelo nome (recado DL: "Lax Whisper") e, se achar UMA so, grava a fala de teste nela.
+# NAO adiciona a voz a conta: a voz da biblioteca funciona direto pelo codigo dela, e a conta e de onde o escritorio sorteia narrador.
+if os.environ.get('MODO') == 'jogador_busca':
+    NOME = os.environ.get('BUSCA') or 'Lax Whisper'; achadas = {}
+    for termo in (NOME, NOME.split()[0], 'lax whisper', 'Lax'):
+        for extra in ({}, {'language': 'pt'}, {'language': 'en'}):
+            for pag in range(3):
+                try:
+                    d = req('/v1/shared-voices?' + urllib.parse.urlencode({'page_size': 100, 'search': termo, 'page': pag, **extra}))
+                except Exception as e:  # noqa: BLE001
+                    print('busca falhou:', termo, extra, str(e)[:120]); time.sleep(12); break
+                for v in d.get('voices', []):
+                    achadas[v['voice_id']] = v
+                time.sleep(1)
+                if not d.get('has_more'):
+                    break
+    limpa = lambda t: ''.join(c for c in (t or '').lower() if c.isalnum())
+    exatas = [v for v in achadas.values() if 'lax' in limpa(v.get('name')) and 'whisper' in limpa(v.get('name'))]
+    quase = [v for v in achadas.values() if v not in exatas and ('lax' in (v.get('name') or '').lower().split() or limpa(v.get('name')).startswith('lax'))]
+    print(f"Busca por '{NOME}': {len(achadas)} vozes vistas; com Lax e Whisper no nome: {len(exatas)}; so com Lax no nome: {len(quase)}.")
+    ficha = lambda v: {'id': v['voice_id'], 'nome': v.get('name'), 'dono': v.get('public_owner_id'), 'sexo': v.get('gender'), 'idade': v.get('age'), 'idioma': v.get('language'), 'sotaque': v.get('accent'), 'cat': v.get('category'), 'uso': v.get('use_case'), 'jeito': v.get('descriptive'), 'letras_ano': int(v.get('usage_character_count_1y') or 0), 'adicionaram': int(v.get('cloned_by_count') or 0), 'taxa': v.get('rate'), 'aviso_dias': v.get('notice_period'), 'gratis_pode': v.get('free_users_allowed'), 'previa': v.get('preview_url'), 'descr': (v.get('description') or '')[:240]}
+    for rot, L in (('EXATA', exatas), ('parecida', quase[:12])):
+        for v in L:
+            f = ficha(v); print(f"  {rot} | {f['nome']} | id {f['id']} | {f['sexo']} {f['idade']} | {f['idioma']} {f['sotaque']} | {f['cat']} | {f['letras_ano']} letras/ano, {f['adicionaram']} adicionaram | taxa {f['taxa']} | {f['descr'][:120]}")
+    os.makedirs(os.path.join(SAIDA, 'amostras'), exist_ok=True); fora = {'busca': NOME, 'frase': FRASE if 'FRASE' in dir() else None, 'modelo': MODELO, 'exatas': [ficha(v) for v in exatas], 'parecidas': [ficha(v) for v in quase[:12]], 'arquivo': None}
+    FR = 'E aí, beleza? Esse ônibus demora sempre assim? Ô, olha por onde anda, meu! Calma, calma. Não foi por mal. Foi mal, me desculpa aí. Valeu, hein. Bom trabalho pra você.'; fora['frase'] = FR
+    if len(exatas) == 1 and CONFIRMAR:
+        v = exatas[0]; print(f"Uma so: gravo a fala de teste ({len(FR)} letras; creditos livres {livres}; taxa da voz {v.get('rate')}).")
+        try:
+            dados = req(f"/v1/text-to-speech/{v['voice_id']}?output_format=opus_48000_96", {'text': FR, 'model_id': MODELO, 'language_code': 'pt'}, binario=True); open(os.path.join(SAIDA, 'amostras', 'jogador_lax.opus'), 'wb').write(dados); fora['arquivo'] = 'amostras/jogador_lax.opus'; print('   ok amostras/jogador_lax.opus', len(dados), 'bytes')
+        except Exception as e:  # noqa: BLE001
+            fora['erro'] = str(e)[:240]; print('   FALHOU a fala de teste:', str(e)[:240])
+        time.sleep(6); fim, _ = credito(); fora['creditos_gastos'] = livres - fim; fora['creditos_livres'] = fim; print(f'Creditos: antes {livres}, depois {fim}.')
+    else:
+        print('Nao gravei nada: ' + ('nenhuma voz com esse nome.' if not exatas else ('mais de uma voz com esse nome.' if len(exatas) > 1 else 'so conferencia.')))
+    json.dump(fora, open(os.path.join(SAIDA, 'amostras', 'busca_lax.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); sys.exit(0)
+
 # ---------- MODO=jogador_falas: grava as falas do nosso personagem (data/falas_jogador.json) na voz escolhida pelo Victor (recado DK)
 if os.environ.get('MODO') == 'jogador_falas':
     F = json.load(open(os.path.join(AQUI, '..', 'data', 'falas_jogador.json'), encoding='utf-8')); voz = F['voz']; pasta = os.path.join(SAIDA, 'jogador'); os.makedirs(pasta, exist_ok=True)
