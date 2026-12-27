@@ -1,15 +1,15 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=43';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=43';
-import { makeEnv, MODES } from './env.js?v=43';
-import { assetsReady } from './assets.js?v=43';
-import { buildCity, vents, updateTrees } from './city.js?v=43';
-import { makeGround } from './ground.js?v=43';
-import { makeAtmosphere } from './atmos.js?v=43';
-import { makeLife } from './life.js?v=43';
-import { fazMotoristas } from './motoristas.js?v=43';
-import { fazVozes } from './vozes.js?v=43';
-import { fazDirigir } from './dirigir.js?v=43';
+import { makeSunShadow } from './shadow.js?v=44';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=44';
+import { makeEnv, MODES } from './env.js?v=44';
+import { assetsReady } from './assets.js?v=44';
+import { buildCity, vents, updateTrees } from './city.js?v=44';
+import { makeGround } from './ground.js?v=44';
+import { makeAtmosphere } from './atmos.js?v=44';
+import { makeLife } from './life.js?v=44';
+import { fazMotoristas } from './motoristas.js?v=44';
+import { fazVozes } from './vozes.js?v=44';
+import { fazDirigir } from './dirigir.js?v=44';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -193,7 +193,7 @@ function desenhaPensa(){
 }
 window.__pensa = { troca: trocaPensa, get ligado(){ return pensaOn; }, get visiveis(){ return pensaEls.filter((e) => e.style.display === 'block').map((e) => e.textContent); } };
 /* ---------- dirigir (recado DC 1): F entra no carro mais próximo e sai; a física do carro é do motor Jolt (js/dirigir.js e js/veiculo.js) ---------- */
-const dirigir = fazDirigir(life); let yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
+const dirigir = fazDirigir(life); let avisouFalha = false, yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
 function entraNoCarro(c){
   if (!dirigir.entra(c)) return false; fly = false; fechaFala(); vel.set(0, 0, 0); roll = 0; yawD = yaw; pitchD = pitch; $('dicaCarro').style.display = 'none'; $('veloc').style.display = 'block';
   toast('Dirigindo: W acelera · S freia e dá ré · A D volante · Espaço freio de mão · V câmera · F sai (parado)', 6); return true;
@@ -210,7 +210,9 @@ function teclaF(){
 }
 // uma vez por quadro, antes de desenhar: anda a física e, dirigindo, põe a câmera no carro
 function passoDirigir(dt){
-  if (!dirigir.ativo) return; dirigir.passo(dt, keys); if (!dirigir.dirigindo) return;
+  if (!dirigir.ativo) return; dirigir.passo(dt, keys);
+  if (dirigir.falha && !avisouFalha){ avisouFalha = true; toast('A física do carro parou por um erro interno (' + dirigir.falha.slice(0, 60) + '). O jogo continua; F sai do carro. Recarregue a página para dirigir de novo.', 12); }
+  if (!dirigir.dirigindo || dirigir.falha) return;
   const lk = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0), lp = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0), w = 1.5 * dt;
   const r = dirigir.camera(camera, dt, (yaw - yawD) + lk * w, (pitch - pitchD) + lp * w * .7), c = dirigir.meu;
   yaw = lastYaw = yawD = r.yaw; pitch = pitchD = r.pitch; P.set(c.x, (c.yF || 0) + 1.2, c.z);

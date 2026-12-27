@@ -45,7 +45,7 @@ export class Mundo {
     const bp = new Jolt.BroadPhaseLayerInterfaceTable(2, 2); bp.MapObjectToBroadPhaseLayer(PARADO, new Jolt.BroadPhaseLayer(0)); bp.MapObjectToBroadPhaseLayer(MOVEL, new Jolt.BroadPhaseLayer(1));
     s.mObjectLayerPairFilter = f; s.mBroadPhaseLayerInterface = bp; s.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(bp, 2, f, 2);
     this.jolt = new Jolt.JoltInterface(s); Jolt.destroy(s); this.ps = this.jolt.GetPhysicsSystem(); this.bi = this.ps.GetBodyInterface();
-    this.filtro = new Jolt.GroupFilterTable(PECAS.length);       // dentro do mesmo boneco, peça-mãe e peça-filha não colidem (elas se encostam na junta); o resto colide
+    this.filtro = new Jolt.GroupFilterTable(PECAS.length); this.filtro.AddRef();       // dentro do mesmo boneco, peça-mãe e peça-filha não colidem (elas se encostam na junta); o resto colide
     PECAS.forEach(([n, pai], i) => { if (pai) this.filtro.DisableCollision(i, PECAS.findIndex((p) => p[0] === pai)); });
     for (const [a, b] of [['abdomen', 'coxaE'], ['abdomen', 'coxaD'], ['torax', 'cabeca'], ['coxaE', 'coxaD'], ['bacia', 'torax'], ['abdomen', 'bracoE'], ['abdomen', 'bracoD']]) this.filtro.DisableCollision(PECAS.findIndex((p) => p[0] === a), PECAS.findIndex((p) => p[0] === b));
     this.bonecos = []; this.soltos = []; this.t = 0; this.DT = 1 / 120;       // passo fixo de 120 por segundo (recado CD, item 7)

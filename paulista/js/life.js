@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=43';
-import { makePeople } from './people.js?v=43';
-import { QUADRAS } from './quadras.js?v=43';
-import { makeCars } from './cars.js?v=43';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=44';
+import { makePeople } from './people.js?v=44';
+import { QUADRAS } from './quadras.js?v=44';
+import { makeCars } from './cars.js?v=44';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -436,7 +436,7 @@ export function makeLife(scene, GU, atmos){
     devolver(c, mao){ const az = Math.abs(c.z); let k = 0; for (let i = 1; i < 4; i++) if (Math.abs(L.LANES[i] - az) < Math.abs(L.LANES[k] - az)) k = i; c.dir = mao; c.lane = mao * (k + 1); let l = lanesMap.get(c.lane); if (!l){ l = []; lanesMap.set(c.lane, l); lanes.push(l); } l.push(c); c.fora = false; c.zAlvo = mao * L.LANES[k]; c.vlat = 0; c.espera = 20; c.v = 0; c.brake = false; },
     set perigos(v){ perigos = v || []; },
     // endereço de teste: põe um adulto parado num ponto (longe da câmera ele é buscado; nunca criança, ambulante ou quem anda acompanhado)
-    plantar(x, z, seg){ for (let i = 0; i < nAtivos; i++){ const p = peds[i]; if (p.v > 0 && !p.crianca && !p.vendedor && p.lider === undefined && p.seg === undefined && !(p.caiT > 0)){ p.x = x; p.z = z; p.z0 = z; p.paraT = seg; return i; } } return -1; }, set aoAtropelar(f){ aoAtropelar = f; }, acordaCaidos(){ nCaidos++; }, set batida(v){ batida = v ? { x: v.x, z: v.z, t: tVida } : null; },
+    plantar(x, z, seg, desde = 0){ for (let i = desde; i < nAtivos; i++){ const p = peds[i]; if (p.v > 0 && !p.crianca && !p.vendedor && p.lider === undefined && p.seg === undefined && !(p.caiT > 0)){ p.x = x; p.z = z; p.z0 = z; p.paraT = seg; return i; } } return -1; }, set aoAtropelar(f){ aoAtropelar = f; }, acordaCaidos(){ nCaidos++; }, set batida(v){ batida = v ? { x: v.x, z: v.z, t: tVida } : null; },
     get cerebro(){ return { compras, encontros, olharam }; },
     // o que as pessoas mais próximas da câmera estão pensando e fazendo (tecla I): [{ x, y, z, txt }]
     pensamentos(cam, max = 24){ const out = [], cx = cam.position.x, cz = cam.position.z; for (let i = 0; i < nAtivos; i++){ const p = peds[i], d2 = (p.x - cx) * (p.x - cx) + (p.z - cz) * (p.z - cz); if (d2 < 1100 && p.ficha) out.push([d2, i]); }

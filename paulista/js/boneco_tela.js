@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import initJolt from 'jolt-physics';
-import { Mundo, testes, PECAS, AJUSTE, qMul, qInv, qGira } from './boneco.js?v=43';
+import { Mundo, testes, PECAS, AJUSTE, qMul, qInv, qGira } from './boneco.js?v=44';
 
 const DIR = 'assets/pessoas/';
 // qual osso do avatar acompanha cada peça física
