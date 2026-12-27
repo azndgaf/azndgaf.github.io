@@ -97,7 +97,8 @@ Etapas:
 - [x] 2.0 Desempenho: teto de resolução com nitidez, folhagem barata, CPU no painel, diagnóstico por partes. **Aguardando benchmark e diagnóstico.**
 - [x] 2.1 Postes em LED branco frio e céu noturno escuro (só cores)
 - [x] (a) MSAA trocado por SMAA; reflexo e bloom em meia resolução. Medido antes (Ultra, 2101×985): 20,4 ms de GPU no MASP, dos quais cerca de 12 eram MSAA. A medir depois.
-- [ ] 2.2 Texturas fotográficas no chão. Atenção à referência da Prefeitura: a calçada é placa grande de concreto moldado com filete de latão, então a textura de blocos baixada (`tex/calcada`) **não serve** para a calçada; usar concreto liso com juntas de latão. Asfalto com remendos, trincas, trilhas, óleo, bueiros em decal e faixas gastas; ciclovia desbotada com linha amarela, bordas brancas e pictogramas.
+- [x] (b) Chão com textura fotográfica (asfalto, calçada de concreto com filete de latão, pedra do vão com desenhos curvos, chão da mata, meio-fio) e céus HDRI nos reflexos. Contador: 58 de 60 sem textura fotográfica.
+- [ ] 2.2 (restante) decalques, pictogramas da ciclovia, KTX2. Atenção à referência da Prefeitura: a calçada é placa grande de concreto moldado com filete de latão, então a textura de blocos baixada (`tex/calcada`) **não serve** para a calçada; usar concreto liso com juntas de latão. Asfalto com remendos, trincas, trilhas, óleo, bueiros em decal e faixas gastas; ciclovia desbotada com linha amarela, bordas brancas e pictogramas.
 - [ ] 2.3 HDRI nos reflexos (noite) e no céu (dia)
 - [ ] 2.4 Sombras em cascata no modo dia; sombra de contato e oclusão de ambiente em tela
 - [ ] 2.5 Letreiros e vitrines que iluminam a calçada e a rua

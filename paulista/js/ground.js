@@ -2,6 +2,7 @@
 import { THREE, L, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { pbr, tex } from './assets.js';
 
 export const NCARS = 34;
 const NST = STREETS.length;
@@ -11,6 +12,7 @@ const FRAG = /* glsl */`#define NCARS ${NCARS}
 uniform vec3 color; uniform sampler2D tDiffuse; varying vec4 vUv; varying vec3 vW; varying float vNy;
 uniform float uTime, uFlash, uWet, uRain; uniform vec3 uCam; uniform vec4 uCars[NCARS]; uniform int uCarCount, uTaps;
 uniform vec3 uSt[NST]; uniform vec3 uXs;
+uniform sampler2D tAsf, tAsfN, tAsfA, tCon, tConN, tConA, tCob, tCobN, tCobA, tPark; uniform float uTex;
 ${NOISE} ${LAMP} ${LEDG} ${FOGU}
 vec2 ripples(vec2 p, float t){
   vec2 acc = vec2(0.);
@@ -32,6 +34,7 @@ void main(){
   bool park = x > ${PARK[0].toFixed(1)} && x < ${PARK[1].toFixed(1)} && z < -24.6;
   bool plaza = x > -41. && x < 39.5 && z > 16.5;
   float n1 = vnoise(vW.xz*.9), n2 = fbm(vW.xz*.11), n3 = vnoise(vW.xz*14.);
+  vec2 gx = dFdx(vW.xz), gy = dFdy(vW.xz);            // derivadas tiradas aqui, fora dos desvios, para as texturas não criarem costura
   vec3 N = vec3(0.,1.,0.);
   float vao = smoothstep(40.,33.,abs(x))*smoothstep(${(MASP.z0 - 2).toFixed(1)},${(MASP.z0 + 2).toFixed(1)},z)*smoothstep(${(MASP.z1 + 2).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
   vec3 light = (uAmb*mix(.42,1.,uDay) + sunLight(N))*(1.-.62*vao*uDay) + lampLight(vW,N)*.5 + ledLight(vW,N);
@@ -54,6 +57,7 @@ void main(){
   if(vNy < .5){
     // face do meio-fio
     vec3 cb = vec3(.2,.2,.205)*(.6+.5*n3)*mix(.5,1.,smoothstep(0.,.12,vW.y));
+    cb = mix(cb, cb*textureLod(tCon, vec2(vW.x+vW.z, vW.y*3.)/2.4, 1.).rgb*4.2, uTex);      // meio-fio de concreto
     gl_FragColor = vec4(mix(cb*light*.7, uFogColor, fogAmt(dist)), 1.); return;
   }
   vec3 alb; float rough = 1., pud = 0., rk = 1.; vec2 flow = vec2(0.);
@@ -105,8 +109,9 @@ void main(){
     alb = vec3(.04,.045,.028)*(.5+.9*n1); rough = 2.5; pud = smoothstep(.6,.68,n2)*.7; rk = .3;
     alb = mix(alb, vec3(.08,.05,.02)*(.5+hash21(floor(vW.xz*9.))), step(.72,vnoise(vW.xz*8.)));
   } else {
-    vec2 sl = vW.xz/2.; vec2 sf = fract(sl); float seam = smoothstep(.022,0.,min(min(sf.x,1.-sf.x),min(sf.y,1.-sf.y)));
-    alb = vec3(.18,.18,.185)*(.78+.26*hash21(floor(sl)))*(.85+.3*n3);
+    // calçada: placas grandes de concreto moldado no local, com junta de dilatação em filete de latão
+    vec2 sl = vW.xz/vec2(3.6,2.4); vec2 sf = fract(sl); float seam = smoothstep(.007,0.,min(min(sf.x,1.-sf.x)*3.6,min(sf.y,1.-sf.y)*2.4)/3.);
+    alb = vec3(.15,.15,.155)*(.86+.2*hash21(floor(sl)))*(.9+.2*n3);
     alb *= 1.-.3*smoothstep(.5,.7,fbm(vW.xz*.5+3.));            // manchas escuras de uso
     if(plaza){
       // paralelepípedos de 11 cm em fiadas desencontradas, com tons e desgaste que não se repetem
@@ -115,8 +120,11 @@ void main(){
       float big = fbm(vW.xz*.09+9.), tone = hash21(qi);
       alb = mix(vec3(.062,.06,.062), vec3(.105,.1,.094), tone*tone)*(.7+.5*big)*(1.-.55*s2)*(.9+.2*n3);
       alb *= 1.-.3*smoothstep(.5,.75,fbm(vW.xz*.4+21.)); seam = 0.; rough = .6;
+      // grandes desenhos curvos claros no piso do vão
+      float arc = smoothstep(.1,.05,abs(fract(length(vW.xz-vec2(-8.,74.))/11.)-.5)) + smoothstep(.1,.05,abs(fract(length(vW.xz-vec2(30.,-8.))/13.)-.5));
+      alb = mix(alb, alb*2.1+.02, clamp(arc,0.,1.)*.75*uTex);
     }
-    alb *= 1.-.55*seam;
+    alb = mix(alb, mix(alb*.45, vec3(.26,.19,.075), uTex), seam);
     if(az < 24. && !plaza){
       alb = mix(alb, vec3(.4,.31,.05), smoothstep(.22,.17,abs(az-19.6))*(.6+.4*step(.3,fract(x*4.)))*.8);
       // folhas caídas perto das árvores e da grade do parque
@@ -129,11 +137,34 @@ void main(){
     rough = plaza ? .6 : .85; pud = smoothstep(.55,.63,n2)*.9;
   }
   pud *= smoothstep(.08,.6,uWet);
+  // ---------- texturas fotográficas (Poly Haven, CC0): asfalto, concreto da calçada, pedra do vão, chão da mata ----------
+  float tk = 1.;
+  if(uTex > .5){
+    vec3 tc, tn, ta;
+    if(road || median){
+      vec2 u1 = vW.xz/2.2, u2 = vec2(vW.z, -vW.x)/5.7 + 3.3; float bl = smoothstep(.35,.65,vnoise(vW.xz*.23));
+      tc = mix(textureGrad(tAsf, u1, gx/2.2, gy/2.2).rgb, textureGrad(tAsf, u2, gx.yx/5.7, gy.yx/5.7).rgb, bl*.6)*9.6;      // duas escalas misturadas quebram a repetição
+      tn = textureGrad(tAsfN, u1, gx/2.2, gy/2.2).rgb; ta = textureGrad(tAsfA, u1, gx/2.2, gy/2.2).rgb;
+    } else if(park){
+      tc = textureGrad(tPark, vW.xz/3., gx/3., gy/3.).rgb*vec3(3.3,3.9,5.5); tn = vec3(.5,.5,1.); ta = vec3(1.,1.,0.);
+    } else if(plaza){
+      tc = textureGrad(tCob, vW.xz/1.5, gx/1.5, gy/1.5).rgb*3.7; tn = textureGrad(tCobN, vW.xz/1.5, gx/1.5, gy/1.5).rgb; ta = textureGrad(tCobA, vW.xz/1.5, gx/1.5, gy/1.5).rgb;
+    } else {
+      vec2 u1 = vW.xz/2.6; vec3 c1 = textureGrad(tCon, u1, gx/2.6, gy/2.6).rgb;
+      tc = vec3(dot(c1, vec3(.33,.45,.22)))*vec3(1.,1.,1.03)*4.3; tc = mix(tc, c1*4.3, .25);        // concreto cinza, só um resto do tom da foto
+      tn = textureGrad(tConN, u1, gx/2.6, gy/2.6).rgb; ta = textureGrad(tConA, u1, gx/2.6, gy/2.6).rgb;
+    }
+    alb *= tc*mix(.6, 1., ta.r);
+    vec3 nn = tn*2.-1.; N = normalize(vec3(nn.x*1.25, nn.z, nn.y*1.25));
+    tk = .55 + ta.g*.75;
+    // o relevo da foto pega a luz dos postes e do sol
+    light += (lampLight(vW,N) - lampLight(vW,vec3(0.,1.,0.)))*.5 + sunLight(N) - sunLight(vec3(0.,1.,0.));
+  }
   light *= 1.-.8*occ;
   vec2 micro = vec2(vnoise(vW.xz*9.), vnoise(vW.xz*9.+31.)) - .5;
   vec2 rip = flow*.6; if(dist < 70. && uRain > .03) rip += ripples(vW.xz, uTime)*pud*smoothstep(70.,15.,dist)*smoothstep(0.,.4,uRain);
-  float wr = mix(rough*mix(1.9,1.,uWet), .03, pud);
-  vec2 uv = vUv.xy/vUv.w + micro*wr*.03 + rip*.014;
+  float wr = mix(rough*tk*mix(1.9,1.,uWet), .03, pud);
+  vec2 uv = vUv.xy/vUv.w + micro*wr*.03 + rip*.014 + N.xz*(.03*(1.-pud)*uTex);      // o grão do asfalto quebra o reflexo, como no asfalto molhado de verdade
   float jit = hash21(gl_FragCoord.xy + fract(uTime)*91.);
   float spread = wr*.1;
   vec3 refl = vec3(0.); float ws = 0.;
@@ -168,6 +199,8 @@ export function makeGround(scene){
   // desenhado por último entre os opacos: o que estiver escondido por prédios e calçadas nem chega a ser sombreado
   ground.rotateX(-Math.PI / 2); ground.position.set(0, 0, -38); ground.frustumCulled = false; ground.renderOrder = 9; ground.updateMatrixWorld(); scene.add(ground);
   const GU = ground.material.uniforms; GU.uLed = U.led; Object.assign(GU, { uFogColor: U.fogColor, uFogDensity: U.fogDensity, uWet: U.wet, uRain: U.rain }, ENVU());
+  { const A = pbr('tex/asfalto'), C = pbr('tex/concreto'), K = pbr('tex/paralelepipedo');
+    Object.assign(GU, { tAsf: { value: A.c }, tAsfN: { value: A.n }, tAsfA: { value: A.a }, tCon: { value: C.c }, tConN: { value: C.n }, tConA: { value: C.a }, tCob: { value: K.c }, tCobN: { value: K.n }, tCobA: { value: K.a }, tPark: { value: tex('tex/folhagem/cor.jpg', true) }, uTex: U.tex }); }
 
   // Calçadas (15 cm) e canteiro com ciclovia (18 cm): lajes de verdade que usam o mesmo reflexo do asfalto.
   // Ficam na camada 2 para não entrarem na imagem refletida. As ruas transversais interrompem as lajes.

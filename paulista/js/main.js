@@ -1,6 +1,7 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
 import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js';
 import { makeEnv, MODES } from './env.js';
+import { assetsReady } from './assets.js';
 import { buildCity, vents, updateTrees } from './city.js';
 import { makeGround } from './ground.js';
 import { makeAtmosphere } from './atmos.js';
@@ -471,7 +472,7 @@ function start(d){
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env };
-    window.__ready = true;
+    assetsReady.then(() => { window.__ready = true; });
   } else {
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
   }

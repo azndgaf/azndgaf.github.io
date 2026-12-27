@@ -86,6 +86,7 @@ export const U = {
   // ambiente: 1 = postes acesos; sol (direção e cor); chão molhado; intensidade da chuva; vento (x,z em m/s)
   lampOn: { value: 1 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0, 0, 0) },
   wet: { value: 1 }, rain: { value: .85 }, wind: { value: new THREE.Vector2(-4, 1.8) },
+  tex: { value: 0 },      // 1 quando as texturas fotográficas terminaram de carregar
   day: { value: 0 }, amb: { value: FOG.clone() }, halo: { value: 1 }, cloud: { value: 1 }, sunDisc: { value: 0 },
   zen: { value: new THREE.Color(.053, .046, .055) }, hor: { value: new THREE.Color(.095, .082, .084) },
   parkMap: { value: Object.assign(new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1), { needsUpdate: true }) },

@@ -2,6 +2,7 @@
 import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js';
 import { OSM } from './osm.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { tex, pbr, hdr, EQUI } from './assets.js';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -92,14 +93,21 @@ function signAtlas(){
 const FVERT = /* glsl */`attribute vec4 aInfo; varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vI;
   void main(){ vUv = uv; vI = aInfo; vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*w; }`;
 const facadeMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 }, ...ENVU(),
+  uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 }, ...ENVU(), uTex: U.tex, uCloudF: U.cloud,
+    tEnvN: { value: hdr('hdri/noite_urbana/hdri.hdr') }, tEnvO: { value: hdr('hdri/dia_nublado/hdri.hdr') }, tEnvS: { value: hdr('hdri/dia_sol/hdri.hdr') },
     uPoi: { value: POIS.map(([x, sd, cat, hw]) => new THREE.Vector4(x, sd, cat, hw)) }, uPoiB: { value: POIS.map((p) => p[4] ?? -1) } },
   vertexShader: FVERT,
   fragmentShader: /* glsl */`varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vI;
     #define NPOI ${POIS.length}
     uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI];
     ${NOISE} ${LAMP} ${LEDG} ${FOGU}
-    vec3 skyRef(vec3 r){ vec3 c = mix(uFogColor*1.25, uFogColor*.8, smoothstep(0.,.7,r.y)); return c + (vec3(.07,.074,.082)*uLampOn + uAmb*.12*uDay)*smoothstep(.05,-.5,r.y); }
+    ${EQUI}
+    uniform sampler2D tEnvN, tEnvO, tEnvS; uniform float uTex, uCloudF;
+    // o que o vidro reflete: de dia o céu fotografado (HDRI), à noite o brilho da cidade com um resto das luzes do panorama noturno
+    vec3 skyRef(vec3 r){ vec3 c = mix(uFogColor*1.25, uFogColor*.8, smoothstep(0.,.7,r.y)); c += (vec3(.07,.074,.082)*uLampOn + uAmb*.12*uDay)*smoothstep(.05,-.5,r.y);
+      if(uTex > .5){ vec2 q = equi(r); c += min(textureLod(tEnvN, q, 4.).rgb, vec3(4.))*.05*(1.-uDay);
+        if(uDay > .01){ vec3 d = min(mix(textureLod(tEnvS, q, 3.).rgb, textureLod(tEnvO, q, 3.).rgb, uCloudF), vec3(8.))*.8*uAmb/(dot(uAmb,vec3(.333))+1e-3)*.75; c = mix(c, d, uDay*smoothstep(-.02,.12,r.y)); } }
+      return c; }
     vec3 pal(float t){ return .55+.45*cos(6.2831*(t+vec3(0.,.33,.67))); }
     float n2(vec2 p){ return vnoise(p)*.65 + vnoise(p*2.3+7.)*.35; }
     vec3 signTex(float idx, vec2 sv){ float cx = mod(idx,4.), cy = floor(idx/4.); return texture2D(uSigns, vec2((cx+sv.x)/4., 1.-(cy+1.-sv.y)/16.)).rgb; }

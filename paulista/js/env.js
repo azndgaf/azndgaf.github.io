@@ -1,5 +1,6 @@
 // Ambiente: hora do dia e tempo. "Noite de chuva" (fixo), "Ao vivo" (hora real de São Paulo + Open-Meteo) e modos de teste.
 import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js';
+import { hdr, EQUI } from './assets.js';
 
 export const LAT = -23.5614, LON = -46.6559;
 const RAD = Math.PI / 180, sm = THREE.MathUtils.smoothstep, mix = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
@@ -83,18 +84,23 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
   const agora = () => new Date(Date.now() + clockOff);        // relógio da cena: o real, ou deslocado para teste (parâmetro hora, teclas O e P)
   const simul = () => clockOff ? ' (hora simulada)' : '';
   // ambiente dos reflexos (lataria, vidro): o céu atual, pré-filtrado
-  const eu = { uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uNight: { value: 1 } };
+  // com os céus HDRI do Poly Haven: de dia o reflexo é o céu fotografado (nublado ou de sol); à noite entra um resto das luzes do panorama noturno
+  const eu = { uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uNight: { value: 1 }, uCloud: { value: 1 }, uHdr: { value: 0 },
+    tN: { value: hdr('hdri/noite_urbana/hdri.hdr') }, tO: { value: hdr('hdri/dia_nublado/hdri.hdr') }, tS: { value: hdr('hdri/dia_sol/hdri.hdr') } };
   const es = new THREE.Scene();
   es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: eu,
     vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader: `varying vec3 vD; uniform vec3 uZen, uHor; uniform float uNight;
-      void main(){ float h = normalize(vD).y; vec3 c = mix(uHor*mix(1.,1.5,uNight), mix(uZen, vec3(.03,.028,.035), uNight), smoothstep(0.,.6,h));
-        c += vec3(.15,.145,.15)*uNight*smoothstep(.02,-.25,h)*smoothstep(-.6,-.2,h); c = mix(c, uHor*.35, (1.-uNight)*smoothstep(0.,-.3,h)); gl_FragColor = vec4(c,1.); }` })));
+    fragmentShader: EQUI + `varying vec3 vD; uniform vec3 uZen, uHor; uniform float uNight, uCloud, uHdr; uniform sampler2D tN, tO, tS;
+      void main(){ vec3 dn = normalize(vD); float h = dn.y; vec3 c = mix(uHor*mix(1.,1.5,uNight), mix(uZen, vec3(.03,.028,.035), uNight), smoothstep(0.,.6,h));
+        c += vec3(.15,.145,.15)*uNight*smoothstep(.02,-.25,h)*smoothstep(-.6,-.2,h); c = mix(c, uHor*.35, (1.-uNight)*smoothstep(0.,-.3,h));
+        if(uHdr > .5){ vec2 q = equi(dn); vec3 dia = min(mix(textureLod(tS, q, 2.).rgb, textureLod(tO, q, 2.).rgb, uCloud), vec3(24.))*.85*(uHor+uZen)/(dot(uHor+uZen, vec3(.333))+1e-3);
+          c = mix(c*.8 + min(textureLod(tN, q, 2.).rgb, vec3(6.))*.06, mix(c, dia, smoothstep(-.05,.1,h)), 1.-uNight); }
+        gl_FragColor = vec4(c,1.); }` })));
   const pm = new THREE.PMREMGenerator(renderer); let envRT = null;
   function bake(t, force){
-    const key = VEC.slice(2, 4).map((k) => cur[k].map((v) => v.toFixed(2)).join()).join('|') + cur.day.toFixed(2);
+    const key = VEC.slice(2, 4).map((k) => cur[k].map((v) => v.toFixed(2)).join()).join('|') + cur.day.toFixed(2) + cur.cloud.toFixed(1) + U.tex.value;
     if (key === pmKey || (!force && t - pmAt < 1.5)) return; pmKey = key; pmAt = t;
-    eu.uZen.value.setRGB(...cur.zen); eu.uHor.value.setRGB(...cur.hor); eu.uNight.value = 1 - cur.day;
+    eu.uZen.value.setRGB(...cur.zen); eu.uHor.value.setRGB(...cur.hor); eu.uNight.value = 1 - cur.day; eu.uCloud.value = cur.cloud; eu.uHdr.value = U.tex.value;
     const rt = pm.fromScene(es, 0.03); scene.environment = rt.texture; if (envRT) envRT.dispose(); envRT = rt;
   }
   function push(){
