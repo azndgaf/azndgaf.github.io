@@ -81,6 +81,7 @@ seção 8.
 | 57 | AT: sem linha tracejada; testemunha só corre até policial que ela mesma vê; acuidade visual individual e óculos que caem (fonte de prevalência a citar ou marcar como estimado) | anotado; entra em `data/percepcao.json` com a fase da polícia |
 | 58 | AU: golpes com preparação, contato e recuperação; machucado comum no ponto do golpe, só na pele à mostra, evoluindo com o tempo; nada de ferimento grave; crianças fora | anotado; fase de física (substitui o "sem sangue" de AE, AN e AQ por "sangue pouco") |
 | 59 | AV: teste de (e): moto e ônibus ainda em blocos, orçamento estourado (2,45 mi de triângulos, CPU dobrou), pouco trânsito, closes a 0,5 m, parâmetro de modo que não funcionou | trânsito de 24 para 30 carros; `?carro=` leva a 0,5 m de um carro parado; `?modo=aovivo` e `?hora=14` agora valem; resto na próxima |
+| 60 | AW: todo veículo em movimento com motorista visível (mãos no volante, gestos ocasionais), passageiros, piloto de moto, gente no ônibus | defeito aberto de (e): hoje os carros andam vazios; entra junto com os próximos modelos |
 
 ---
 
