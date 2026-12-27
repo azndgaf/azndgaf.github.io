@@ -11,12 +11,15 @@ const ASSUNTO = { c001: ['cq'], c002: ['cq'], c003: ['cq'], c004: ['cq', manha],
   c061: ['cl'], c062: ['cl'], c066: ['cl'], c059: ['cd', seco], c055: ['cv', seco], c060: ['cv'], c035: ['ct', (s) => s.h >= 14 && s.h < 19 && s.dia % 6], c038: ['ct', (s) => s.h >= 18 && s.dia % 6], c041: ['ct', tardeNoite],
   c025: ['cb', (s) => s.h >= 5 && s.h < 9.5], c029: ['cm', (s) => s.h >= 11.3 && s.h < 14.5], c030: ['cr', (s) => s.h >= 10.5 && s.h < 14.5], c031: ['cr', (s) => s.h >= 10.5 && s.h < 14.5], c037: ['ck', (s) => s.h >= 13.5 && s.h < 18], c023: ['ck', (s) => s.temp <= 16] };
 const NO_PONTO = { c043: ['cp'], c044: ['cp'], c046: ['cp'] }, VENDEDOR = { c049: ['va'], c050: ['vp'], c051: ['vd'], c052: ['vb'], c054: ['vt'] };
-// segunda fala de conversa ("continuar"), que combina com a resposta anterior
-const SEGUE = { c068: null, c071: null, c077: null, c076: ['ct', 'cb', 'cp', 'va', 'vt'], c067: ['cl', 'cd', 'cr', 'vt'], c073: ['cl', 'cd', 'cr', 'vp', 'vd'], c074: ['vt', 'ct', 'cb'], c069: ['cp', 'ct', 'cm', 'va'], c078: ['cd', 'cv', 'ck'] };
+// segunda fala de conversa ("continuar"): só as que respondem ao que a pessoa acabou de dizer. c = 'conjunto' quando vale para um grupo de voz só
+const SEGUE = { cq: ['c079', 'c080', 'c081', 'c082'], cn: ['c098'], ch: ['c083', 'c084'], ca: ['c085', 'c086'], cg: ['c087'], cl: ['c067', 'c073'], cd: ['c067', 'c073'], cp: ['c088', 'c089'], cv: ['c090', 'c091'], ct: ['c076', 'c092'], cb: ['c093', 'c094'], cm: ['c095', 'c096'], ck: ['c097'], cr: ['c073'],
+  va: ['c100'], vp: ['c101'], vd: ['c101'], vb: ['c101'], vt: ['c067', 'c074'], cs: ['c071', 'c077', 'c102'] };
+const VERAO = (s) => s.mes === 12 || s.mes <= 2;
 const TCHAU = { d001: (s) => s.vendedor, d005: noite, d006: (s) => s.h < 12 && s.h >= 5, d010: tarde, d011: noite, d014: (s) => s.h >= 11 && s.h < 13.5, d015: (s) => s.h >= 17, d018: chove, d019: (s) => s.dia === 5, d007: (s) => s.dica, d025: (s) => s.brigou, d021: (s) => !s.brigou, d016: (s) => !s.brigou, d009: null, d002: null, d003: null, d004: (s) => !s.brigou, d008: null, d012: null, d013: (s) => !s.brigou, d017: (s) => s.dica, d020: null, d022: null, d023: (s) => !s.brigou, d024: null };
 const SO_ESBARRAO = new Set(['s002', 's004', 's010', 's011', 's020']);      // desculpas de quem trombou: não servem depois de um insulto
 // opções depois de cada caminho (tabela do recado CV 2)
-const OPCOES = { '': ['C', 'I'], C: ['C', 'I', 'D'], I: ['I', 'A', 'S', 'D'], CC: ['D', 'C', 'I'], CI: ['S', 'I', 'D'], IA: ['D', 'C', 'I'], IS: ['D', 'C'], II: ['A', 'I', 'D'] };
+const OPCOES = { '': ['C', 'I'], C: ['C', 'I', 'D'], I: ['I', 'A', 'S', 'D'], CC: ['C', 'I', 'D'], CI: ['I', 'S', 'D'], IA: ['C', 'I', 'D'], IS: ['C', 'D'], II: ['I', 'A', 'D'] };
+const NUMERO = { C: 1, I: 2, A: 3, S: 4, D: 5 };      // cada atitude tem sempre o mesmo número, em todas as etapas (recado DX a)
 const ROTULO = { C: ['Conversar', 'Continuar a conversa'], I: ['Insultar', 'Insultar de novo'], A: ['Acalmar'], S: ['Pedir desculpa'], D: ['Despedir-se'] };
 const lim = (v, a, b) => Math.max(a, Math.min(b, v)), um = (l) => l[Math.floor(Math.random() * l.length)], espera = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 
@@ -59,10 +62,10 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
   // escolhe a fala do jogador e a resposta para um ato, sem tocar nada (assim dá para baixar antes)
   function prepara(ato){
     const p = life.peds[D.i], q = D.q, s = sit(D.i), n = D.passos.length, minhas = (pre, ok) => sorteia(Object.keys(F).filter((id) => id[0] === pre && !D.minhas.has(id) && (!ok || ok(id))), true);
-    s.vendedor = !!p.vendedor; s.brigou = q.insultos > 0; s.dica = ['cl', 'cd', 'cr', 'vp'].includes(D.assunto);
+    s.vendedor = !!p.vendedor; s.brigou = q.insultos > 0; s.dica = !!D.dica;
     if (ato === 'C'){
       if (p.crianca) return { ato, eu: sorteia(['c001', 'c002', 'c009'], true), k: null, humor: 0 };                            // criança não responde com voz: só para e olha, junto do adulto
-      if (n && D.passos[n - 1] === 'C'){ const eu = minhas('c', (id) => id in SEGUE && (!SEGUE[id] || SEGUE[id].includes(D.assunto))); return { ato, eu, k: chave(q, ['cs1', 'cs2']), humor: 1 }; }
+      if (n && D.passos[n - 1] === 'C'){ let ops2 = SEGUE[D.assunto] || SEGUE.cs; if (D.assunto === 'cm' && q.g.id === 'g05') ops2 = ['c068']; const eu = minhas('c', (id) => ops2.includes(id) && (id !== 'c085' || VERAO(s))); return { ato, eu, assunto: 'cs', k: chave(q, ['cs1', 'cs2']), humor: 1 }; }
       if (q.brava || q.humor <= -2){ const eu = minhas('c', (id) => ASSUNTO[id] && ASSUNTO[id][0] === 'cq' && (!ASSUNTO[id][1] || ASSUNTO[id][1](s))); return { ato, eu, k: chave(q, ['cf']), humor: 0, fim: true }; }
       const T = p.vendedor ? { ...VENDEDOR } : p.v === 0 ? { ...ASSUNTO, ...NO_PONTO } : ASSUNTO, valem = Object.keys(T).filter((id) => F[id] && !D.minhas.has(id) && (!T[id][1] || T[id][1](s))), tem = (k) => (k === 'cq' ? ['cq1', 'cq2', 'cn'] : [k]).some((x) => q.g.g.falas[x] && !q.usadas.has(x));
       // o assunto da situação vem antes do cumprimento genérico em dois de cada três casos; metade dos que estão no ponto falam do ônibus
@@ -77,15 +80,15 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
     return { ato, eu: minhas('d', (id) => { const c = TCHAU[id]; return id in TCHAU && (!c || c(s)); }), k: q.humor >= 0 ? chave(q, ['dq1', 'dq2']) : chave(q, ['df']), humor: 0, fim: true };
   }
   const ops = () => { const c = D.passos.join(''); if (D.passos.length >= 3) return []; const l = OPCOES[c] || []; return life.peds[D.i].crianca ? l.filter((a) => a === 'C' && !c) : l; };
-  function abreOpcoes(seg){ const l = ops(); if (!l.length) return acaba(); D.plano = {}; for (const a of l){ const x = D.plano[a] = prepara(a); if (som().ligado){ if (x.eu) baixa(`${personagem}/${x.eu}.opus`); if (x.k) baixa(arqDe(D.q, x.k)); } } D.fase = 'escolha'; D.t = seg; D.ops = l; menu(l.map((a) => ROTULO[a][Math.min(D.passos.filter((b) => b === a).length, ROTULO[a].length - 1)]), escolhe); }
-  function abre(i){ if (!F || D) return false; const p = life.peds[i]; const q = pessoa(i); D = { i, p, q, passos: [], minhas: new Set(), assunto: '', fase: '', t: 0, vez: Math.random() }; abreOpcoes(8); return true; }
+  function abreOpcoes(seg){ const l = ops(); if (!l.length) return acaba(); D.plano = {}; for (const a of l){ const x = D.plano[a] = prepara(a); if (som().ligado){ if (x.eu) baixa(`${personagem}/${x.eu}.opus`); if (x.k) baixa(arqDe(D.q, x.k)); } } D.fase = 'escolha'; D.t = seg; D.ops = l; menu(l.map((a) => [NUMERO[a], ROTULO[a][Math.min(D.passos.filter((b) => b === a).length, ROTULO[a].length - 1)]]), escolhe); }
+  function abre(i){ if (!F || D) return false; const p = life.peds[i]; const q = pessoa(i); life.abordar(i, 'conversar'); D = { i, p, q, passos: [], minhas: new Set(), assunto: '', fase: '', t: 0, vez: Math.random() }; abreOpcoes(8); return true; }
   function acaba(foge){ if (!D) return; const d = D; D = null; menu(null); d.p.dlgT = 0; life.solta(d.i, d.q.insultos > 0 && d.q.humor < 0, foge); }
   async function escolhe(n){
-    if (!D || D.fase !== 'escolha' || !D.ops[n - 1]) return null; const d = D, ato = d.ops[n - 1], x = d.plano[ato], p = d.p, q = d.q; d.fase = 'falando'; d.ato = ato; menu(null); life.segura(d.i, 12);
+    if (!D || D.fase !== 'escolha' || !D.ops.some((a) => NUMERO[a] === n)) return null; const d = D, ato = d.ops.find((a) => NUMERO[a] === n), x = d.plano[ato], p = d.p, q = d.q; d.fase = 'falando'; d.ato = ato; menu(null); life.segura(d.i, 12);
     const reg = { i: d.i, ato, eu: F[x.eu] ? F[x.eu].texto : '', ela: x.k ? textoDe(q, x.k) : '', voz: x.k ? arqDe(q, x.k) : '', humorAntes: q.humor }; est.registro.push(reg); if (est.registro.length > 60) est.registro.shift(); est.ultima = reg;
     if (x.eu){ d.minhas.add(x.eu); guarda(x.eu); const a = await fala(`${personagem}/${x.eu}.opus`, F[x.eu].texto, 'eu'); reg.euComVoz = a.comVoz; est.faladas++; legenda('Você', F[x.eu].texto, a.dur); await espera(a.dur); }
     if (D !== d) return reg;
-    if (ato === 'I') q.insultos++; q.humor = lim(q.humor + x.humor, -2, 2); if (x.assunto) d.assunto = x.assunto; if (x.aceitou) q.brava = false; else if (q.insultos >= 2) q.brava = true; if (ato === 'D' && q.humor > 0) q.amiga = true; reg.humor = q.humor; d.passos.push(ato);
+    if (ato === 'I') q.insultos++; q.humor = lim(q.humor + x.humor, -2, 2); if (x.assunto){ d.assunto = x.k === 'cn' ? 'cn' : x.assunto; if (['cl', 'cd', 'cr', 'vp'].includes(x.assunto)) d.dica = true; } if (x.aceitou) q.brava = false; else if (q.insultos >= 2) q.brava = true; if (ato === 'D' && q.humor > 0) q.amiga = true; reg.humor = q.humor; d.passos.push(ato);
     if (x.k){ await espera(.25 + Math.random() * .15); if (D !== d) return reg; q.usadas.add(x.k); guarda(q.g.id + q.sx + '_' + x.k); const b = await fala(arqDe(q, x.k), reg.ela, p, (q.g.g.ganho || {})[q.sx] || 1); reg.elaComVoz = b.comVoz; est.respostas++; legenda(rotuloDe(p, q), reg.ela, b.dur); await espera(b.dur + .1); }
     if (D !== d) return reg; if (x.fim || d.passos.length >= 3) acaba(x.foge); else abreOpcoes(4); return reg;
   }

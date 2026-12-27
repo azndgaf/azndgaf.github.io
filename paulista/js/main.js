@@ -1,17 +1,17 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=52';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=52';
-import { makeEnv, MODES } from './env.js?v=52';
-import { assetsReady, pbr } from './assets.js?v=52';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=52';
-import { makeGround } from './ground.js?v=52';
-import { makeAtmosphere } from './atmos.js?v=52';
-import { makeLife } from './life.js?v=52';
-import { fazMotoristas } from './motoristas.js?v=52';
-import { fazVozes } from './vozes.js?v=52';
-import { fazDialogo } from './dialogo.js?v=52';
-import { fazDirigir } from './dirigir.js?v=52';
-import { montaRua } from './som_carro.js?v=52';
+import { makeSunShadow } from './shadow.js?v=53';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=53';
+import { makeEnv, MODES } from './env.js?v=53';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=53';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=53';
+import { makeGround } from './ground.js?v=53';
+import { makeAtmosphere } from './atmos.js?v=53';
+import { makeLife } from './life.js?v=53';
+import { fazMotoristas } from './motoristas.js?v=53';
+import { fazVozes } from './vozes.js?v=53';
+import { fazDialogo } from './dialogo.js?v=53';
+import { fazDirigir } from './dirigir.js?v=53';
+import { montaRua } from './som_carro.js?v=53';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -260,7 +260,7 @@ const quemE = (i) => life.peds[i].vendedor ? 'Ambulante' : (life.people && life.
 // diálogo em até três etapas (js/dialogo.js): o menu mostra as opções do momento nas teclas 1 a 4
 let escolheMenu = null, paradoT = 0, batidasAntes = 0, atrAntes = 0, volanteT = 0, presoT = 0, farolT = 0;
 const PERSONAGEM = (() => { let q = Q.get('personagem'); if (q === 'ela') q = 'jogadora'; if (q === 'ele') q = 'jogador'; if (q !== 'jogador' && q !== 'jogadora'){ try { q = localStorage.getItem('paulista-personagem'); } catch (e) { q = ''; } } return q === 'jogadora' ? 'jogadora' : 'jogador'; })();
-function menuDialogo(rotulos, cb){ const el = $('fala'); escolheMenu = rotulos ? cb : null; if (!rotulos){ el.style.display = 'none'; menuFala = -1; return; } el.textContent = ''; rotulos.forEach((r, k) => { const b = document.createElement('button'), n = document.createElement('b'); b.type = 'button'; b.id = 'fala' + (k + 1); n.textContent = k + 1; b.append(n, r); b.addEventListener('click', () => { escolheFala(k + 1); canvas.focus(); }); el.append(b); }); const sm = document.createElement('small'), n = document.createElement('b'); n.textContent = 'E'; sm.append(n, 'encerra'); el.append(sm); el.style.display = 'block'; $('dica').style.display = 'none'; }
+function menuDialogo(rotulos, cb){ const el = $('fala'); escolheMenu = rotulos ? cb : null; if (!rotulos){ el.style.display = 'none'; menuFala = -1; return; } el.textContent = ''; rotulos.forEach(([num, r]) => { const b = document.createElement('button'), n = document.createElement('b'); b.type = 'button'; b.id = 'fala' + num; n.textContent = num; b.append(n, r); b.addEventListener('click', () => { escolheFala(num); canvas.focus(); }); el.append(b); }); const sm = document.createElement('small'), n = document.createElement('b'); n.textContent = 'E'; sm.append(n, 'encerra'); el.append(sm); el.style.display = 'block'; $('dica').style.display = 'none'; }
 function situacao(){ const c = env.horaCena(), e = env.state || {}; return { h: c.h, dia: c.dia, mes: new Date().getMonth() + 1, temp: env.temperatura(), chuva: e.rain || 0, sol: e.day > .5 && e.cloud < .6, x: P.x, z: P.z }; }
 const dialogo = fazDialogo({ life, som: () => ({ AC, geral, rua: master, ligado: !!AC && soundOn && AC.state === 'running' }), sit: situacao, legenda, menu: menuDialogo, personagem: PERSONAGEM }); window.__dialogo = dialogo;
 function fechaFala(){ dialogo.acaba(); menuFala = -1; $('fala').style.display = 'none'; }
@@ -304,7 +304,7 @@ addEventListener('keydown', (e) => {
   keys[e.code] = true; if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'KeyZ' && entered && !e.repeat && !dirigir.dirigindo){ fly = !fly; if (fly){ vel.y = 6; } }
   if (e.code === 'KeyF' && entered && !e.repeat) teclaF();
-  if (escolheMenu && !e.repeat && /^Digit[1-4]$/.test(e.code)){ escolheFala(+e.code[5]); return; }
+  if (escolheMenu && !e.repeat && /^Digit[1-5]$/.test(e.code)){ escolheFala(+e.code[5]); return; }
   if (e.code === 'KeyE' && entered && !fly && !e.repeat) abreFala();
   if (e.code === 'Escape') fechaFala();
   if (entered && /^Digit[1-6]$/.test(e.code)) goTo(Object.keys(SPOTS)[+e.code[5] - 1]);
@@ -636,7 +636,7 @@ function start(d){
     setTimeout(() => dirigir.demo(3.4), STILL ? 0 : 2500); });
   // ?teste=drift (&tracao=t põe o motor nas rodas de trás): pátio vazio de asfalto com cones e a leitura da deriva
   if (Q.get('teste') === 'drift') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return; const tras = Q.get('tracao') === 't', cq = (Q.get('modelo') || (tras ? 'voyage' : 'hb20')).toLowerCase(), k = Math.max(0, life.cars.modelos.findIndex((m) => m.id.includes(cq))), c = life.vehicles.find((v) => v.model === k); if (!c) return;
-    const X = 1500, Z = 0, A = pbr('tex/asfalto'), g = new THREE.PlaneGeometry(320, 320); g.rotateX(-Math.PI / 2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 80, uv.getY(i) * 80); for (const t of [A.c, A.n]){ t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+    const X = -1700, Z = 0, A = pbr('tex/asfalto'), g = new THREE.PlaneGeometry(320, 320); g.rotateX(-Math.PI / 2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 80, uv.getY(i) * 80); for (const t of [A.c, A.n]){ t.wrapS = t.wrapT = THREE.RepeatWrapping; }
     const chao = new THREE.Mesh(g, std({ map: A.c, normalMap: A.n, roughness: .92, metalness: 0 })); chao.position.set(X, 0, Z); scene.add(chao); dirigir.patio(X, Z, 160, tras ? { tracao: 't', torque: 210 } : null);
     for (let i = 0; i < 8; i++) dirigir.cone(X + 20 + i * 12, Z + 12); for (let i = 0; i < 12; i++){ const a = i / 12 * Math.PI * 2; dirigir.cone(X + 60 + Math.cos(a) * 14, Z - 45 + Math.sin(a) * 14); }
     dirigir.estaciona(c, X - 60, Z, 0); entraNoCarro(c); medeDeriva = true; toast('Pátio do drift: ganhe 50 km/h, vire o volante e segure Espaço. O número ao lado da velocidade é a deriva em graus. &tracao=t no endereço troca para tração traseira.', 10); });
@@ -683,12 +683,14 @@ function start(d){
   // os modelos com esqueleto só começam a baixar depois do cenário, e entram com as texturas enviadas uma por quadro e os materiais compilados sem bloquear
   life.carregarPessoas(); if (STILL) life.liberarPele(); else assetsReady.then(() => setTimeout(() => life.liberarPele(), 300));
   life.peopleReady.then(() => { if (life.people) life.people.usar(renderer, camera); });
-  PRONTO.then(() => { if (window.__carga) window.__carga('pessoas', 1, 1); tudoPronto = performance.now(); });
+  // dá para jogar quando os carros e as pessoas (ainda como figuras planas) chegaram; texturas finas, modelos com esqueleto e os outros céus entram depois, sem parar o jogo
+  Promise.all([life.carsReady, life.peopleReady]).then(() => { if (window.__podeJogar) window.__podeJogar(); });
+  PRONTO.then(() => { setTimeout(pedeTodosCeus, 1500); if (window.__carga) window.__carga('pessoas', 1, 1); tudoPronto = performance.now(); window.__tudoPronto = tudoPronto; });
   // retratos dos pedestres de longe: nos dois modos (jogo e teste). Sem eles, todo pedestre seria desenhado com esqueleto, a qualquer distância
   const retratos = life.peopleReady.then(async () => { try { if (life.people){ await life.people.pele; await life.people.assar(renderer); } } catch (e) { erroPessoas = String(e && e.message || e); console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
   // motoristas e pilotos: montados quando os carros e as pessoas já chegaram
   const sentados = Promise.all([retratos, life.carsReady]).then(() => { try { if (life.cars && life.people) life.cars.setMotoristas(fazMotoristas(life.people)); } catch (e) { console.warn('Motoristas não ficaram prontos:', e); } });
-  resolvePronto(Promise.all([assetsReady, retratos, life.carsReady, sentados]));
+  resolvePronto(Promise.all([assetsReady, retratos, life.carsReady, sentados, life.carsReady.then(() => life.cars && life.cars.perto)]));
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra, tp };

@@ -120,7 +120,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
     </div>
   </div>
   <div class="row" style="align-items:flex-end">
-    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém (respostas em <b>1 a 4</b>) · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 6</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
+    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém (respostas em <b>1 a 5</b>) · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 6</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
     <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se, Milan_reVel1 (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · Conteúdo original © 2026 azndgaf, todos os direitos reservados; material de terceiros conforme <a href="LICENCAS.md" target="_blank" rel="noopener">LICENCAS.md</a> e <a href="CREDITOS.md" target="_blank" rel="noopener">CREDITOS.md</a> · <span class="ver"></span></div></div>
   </div>
 </div>
@@ -170,23 +170,25 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 </div>
 
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=52"></script>
+<script type="module" src="js/main.js?v=53"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
 // barra de carga: cenário (texturas e céus), carros e pessoas. Os módulos chamam window.__carga(fase, feito, total).
 (() => { const peso = { cenario: .5, carros: .15, pessoas: .35 }, nome = { cenario: 'Carregando o cenário', carros: 'Carregando os carros', pessoas: 'Carregando as pessoas' }, f = { cenario: 0, carros: 0, pessoas: 0 };
-  const T0 = performance.now(), tempo = {}; window.__cargaTempos = tempo;
+  const T0 = performance.now(), tempo = {}; let joga = 0; window.__cargaTempos = tempo;
+  // jogável: a barra avisa e fica discreta; o resto continua chegando por baixo
+  window.__podeJogar = () => { joga = tempo.jogavel = Math.round((performance.now() - T0) / 100) / 10; const t = document.getElementById('cargaTxt'); if (!t.textContent.startsWith('Tudo')) t.textContent = 'Pode jogar · chegando os detalhes'; };
   window.__carga = (fase, feito, total) => { f[fase] = Math.max(f[fase], total ? Math.min(1, feito / total) : 1); if (f[fase] >= 1 && tempo[fase] === undefined) tempo[fase] = Math.round((performance.now() - T0) / 100) / 10; const t = f.cenario * peso.cenario + f.carros * peso.carros + f.pessoas * peso.pessoas, el = document.getElementById('carga');
     document.getElementById('cargaBar').style.width = Math.round(t * 100) + '%'; const falta = ['cenario', 'carros', 'pessoas'].find((k) => f[k] < 1);
     const seg = (v) => String(v).replace('.', ',') + ' s';
-    document.getElementById('cargaTxt').textContent = falta ? nome[falta] + ' · ' + Math.round(t * 100) + '%' : 'Tudo carregado · cenário ' + seg(tempo.cenario) + ' · carros ' + seg(tempo.carros) + ' · pessoas ' + seg(tempo.pessoas); if (!falta) setTimeout(() => el.classList.add('pronto'), 8000); }; })();
+    document.getElementById('cargaTxt').textContent = falta ? (joga ? 'Pode jogar · chegando os detalhes' : nome[falta]) + ' · ' + Math.round(t * 100) + '%' : 'Tudo carregado · jogável em ' + seg(joga) + ' · cenário ' + seg(tempo.cenario) + ' · carros ' + seg(tempo.carros) + ' · pessoas ' + seg(tempo.pessoas); if (!falta) setTimeout(() => el.classList.add('pronto'), 8000); }; })();
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 52;
+window.__VERSAO__ = 53;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

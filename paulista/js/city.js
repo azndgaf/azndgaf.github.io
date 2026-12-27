@@ -1,10 +1,10 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=52';
-import { OSM } from './osm.js?v=52';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=52';
-import { FUNDOS_LESTE } from './osm_leste.js?v=52';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=53';
+import { OSM } from './osm.js?v=53';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=53';
+import { FUNDOS_LESTE } from './osm_leste.js?v=53';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=52';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=53';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -1144,6 +1144,6 @@ export function buildCity(scene, camera){
   {
     const fm2 = new THREE.MeshBasicMaterial({ color: new THREE.Color(.014, .013, .014) }); nightGlows.push([fm2, fm2.color.clone(), 9]);
     const Pl = (x0, x1, z0, z1) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, fm2); m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); scene.add(m); };
-    Pl(-1500, 2100, 70, 1300); Pl(-1500, 2100, -1300, -146); Pl(-1500, -360, -146, 70); Pl(1100, 2100, -146, 70);
+    Pl(-2300, 2100, 70, 1300); Pl(-2300, 2100, -1300, -146); Pl(-2300, -360, -146, 70); Pl(1100, 2100, -146, 70);
   }
 }

@@ -2,8 +2,9 @@
 // Etapa 1 do recado CD: boneco solto (sem músculos), para conferir que o esqueleto está certo, cai como gente e não explode.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { glb } from './assets.js?v=53';
 import initJolt from 'jolt-physics';
-import { Mundo, testes, PECAS, AJUSTE, qMul, qInv, qGira } from './boneco.js?v=52';
+import { Mundo, testes, PECAS, AJUSTE, qMul, qInv, qGira } from './boneco.js?v=53';
 
 const DIR = 'assets/pessoas/';
 // qual osso do avatar acompanha cada peça física
@@ -22,7 +23,7 @@ export async function abreBoneco(canvas, ui){
   // avatares: um modelo por pessoa do elenco, com as texturas de corpo, rosto e cabelo
   const gl = new GLTFLoader(), tl = new THREE.TextureLoader(), T = (n) => new Promise((ok) => tl.load(DIR + n, (t) => { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; ok(t); }, undefined, () => ok(null)));
   const lista = await (await fetch(DIR + 'pessoas.json')).json(), cabelo = (n) => (lista.avatares.find((x) => x.nome === n) || {}).cabelo_a_parte;
-  const modelos = await Promise.all(ELENCO.map(async (e) => { const [g, corpo, rosto, opa] = await Promise.all([gl.loadAsync(DIR + e.avatar + '.glb'), T(e.avatar + '_body.jpg'), T(e.avatar + '_head.jpg'), cabelo(e.avatar) ? T(e.avatar + '_opacity.png') : null]);
+  const modelos = await Promise.all(ELENCO.map(async (e) => { const [g, corpo, rosto, opa] = await Promise.all([glb(gl, DIR + e.avatar + '.glb'), T(e.avatar + '_body.webp'), T(e.avatar + '_head.webp'), cabelo(e.avatar) ? T(e.avatar + '_opacity.webp') : null]);
     const mats = { body: new THREE.MeshStandardMaterial({ map: corpo, roughness: .7 }), head: new THREE.MeshStandardMaterial({ map: rosto, roughness: .55 }), opacity: new THREE.MeshStandardMaterial({ map: opa, alphaTest: .45, side: THREE.DoubleSide, roughness: .6 }) };
     g.scene.traverse((o) => { if (!o.isSkinnedMesh) return; const k = /head/i.test(o.material.name) ? 'head' : /opacity/i.test(o.material.name) ? 'opacity' : 'body'; if (k === 'opacity' && !opa){ o.visible = false; return; } o.material = mats[k]; o.frustumCulled = false; });
     return g.scene; }));

@@ -1,6 +1,6 @@
 // Ambiente: hora do dia e tempo. "Noite de chuva" (fixo), "Ao vivo" (hora real de São Paulo + Open-Meteo) e modos de teste.
-import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=52';
-import { hdr, EQUI } from './assets.js?v=52';
+import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=53';
+import { hdr, hdrs, pedeCeus, EQUI } from './assets.js?v=53';
 
 export const LAT = -23.5614, LON = -46.6559;
 const RAD = Math.PI / 180, sm = THREE.MathUtils.smoothstep, mix = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
@@ -98,7 +98,7 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
         gl_FragColor = vec4(c,1.); }` })));
   const pm = new THREE.PMREMGenerator(renderer); let envRT = null;
   function bake(t, force){
-    const key = VEC.slice(2, 4).map((k) => cur[k].map((v) => v.toFixed(2)).join()).join('|') + cur.day.toFixed(2) + cur.cloud.toFixed(1) + U.tex.value;
+    const key = VEC.slice(2, 4).map((k) => cur[k].map((v) => v.toFixed(2)).join()).join('|') + cur.day.toFixed(2) + cur.cloud.toFixed(1) + U.tex.value + hdrs.n;
     if (key === pmKey || (!force && t - pmAt < 1.5)) return; pmKey = key; pmAt = t;
     eu.uZen.value.setRGB(...cur.zen); eu.uHor.value.setRGB(...cur.hor); eu.uNight.value = 1 - cur.day; eu.uCloud.value = cur.cloud; eu.uHdr.value = U.tex.value;
     const rt = pm.fromScene(es, 0.03); scene.environment = rt.texture; if (envRT) envRT.dispose(); envRT = rt;
@@ -165,7 +165,7 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
       if (!cur) cur = JSON.parse(JSON.stringify(tgt));
       for (const n of NUM) cur[n] += (tgt[n] - cur[n]) * k;
       for (const n of VEC) for (let i = 0; i < 3; i++) cur[n][i] += (tgt[n][i] - cur[n][i]) * k;
-      cur.storm = tgt.storm; push(); bake(t, snap);
+      cur.storm = tgt.storm; pedeCeus(tgt.day, tgt.cloud); push(); bake(t, snap);
     },
   };
 }

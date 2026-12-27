@@ -6,7 +6,7 @@
 // vidro_bronze, vidro_azul, vidro_verde, granito_rosa, granito_marrom, branco, creme, terracota, metal_escuro, concreto_azul), recuo e prof (m), base {tipo, alt}, faixa {alt, esp, cor},
 // topo ('jardim'), de (altura onde começa). recuo_tem: o que há entre a calçada e a fachada (praca, jardim, palmeiras, cerca_viva, espelho). medida: de onde veio a altura.
 // Marcas continuam fictícias; nada aqui copia a identidade de empresa real.
-import { QUADRAS_LESTE } from './quadras_leste.js?v=52';
+import { QUADRAS_LESTE } from './quadras_leste.js?v=53';
 export const QUADRAS = [
   { x0: -320, x1: -287, lado: 1, tipo: 'lobby', frente: 25, extras: ['portico'], recuo_tem: ['jardim', 'palmeiras'], corpos: [{ x0: -316, x1: -291, recuo: 9, prof: 30, alt: 77, andares: 22, forma: 'torre', janela: 'cortina', cor: 'vidro_preto', base: { tipo: 'lobby', alt: 7 }, medida: 'altura estimada (o mapa só traz a base)' }], nota: 'torre de vidro escuro atrás de pórtico de concreto de 8 m, jardim; sem loja' },
   { x0: -287, x1: -244, lado: 1, tipo: 'lobby', frente: 23, recuo_tem: ['praca', 'palmeiras'], corpos: [{ x0: -285, x1: -267, recuo: 7, prof: 28, alt: 70, andares: 20, forma: 'torre', janela: 'cortina', cor: 'vidro_bronze', base: { tipo: 'lobby', alt: 6 }, medida: 'altura estimada' }, { x0: -263, x1: -246, recuo: 7, prof: 28, alt: 70, andares: 20, forma: 'torre', janela: 'cortina', cor: 'vidro_bronze', base: { tipo: 'lobby', alt: 6 }, medida: 'altura estimada' }], nota: 'duas torres de vidro bronze, praça; sem loja' },

@@ -1,7 +1,8 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=52';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=53';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { glb } from './assets.js?v=53';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const DIR = 'assets/pessoas/';
@@ -67,11 +68,14 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   const fazAlvo = () => { if (!atlas){ atlas = new THREE.WebGLRenderTarget(CW * COLS, CH * linhas, { depthBuffer: true }); atlas.texture.colorSpace = THREE.SRGBColorSpace; atlas.texture.generateMipmaps = false; atlas.texture.minFilter = THREE.LinearFilter; } return atlas; };
   const geoI = new THREE.PlaneGeometry(1, 2).translate(0, 1, 0), aCel = new THREE.InstancedBufferAttribute(new Float32Array((peds.length + MAXPELE) * 4), 4); geoI.setAttribute('aCel', aCel);   // x, z, célula, altura
   const posI = new THREE.InstancedBufferAttribute(new Float32Array((peds.length + MAXPELE) * 3), 3); geoI.setAttribute('aPos', posI);
-  const matI = new THREE.ShaderMaterial({ uniforms: { tAtlas: { value: texTela }, uGrade: { value: new THREE.Vector2(COLS, linhas) }, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, ...ENVU() },
-    vertexShader: LAMP + LEDG + FOGU + `attribute vec4 aCel; attribute vec3 aPos; uniform vec2 uGrade; varying vec2 vUv; varying vec3 vL; varying float vF;
+  const matI = new THREE.ShaderMaterial({ uniforms: { uTime: U.time, tAtlas: { value: texTela }, uGrade: { value: new THREE.Vector2(COLS, linhas) }, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, ...ENVU() },
+    vertexShader: LAMP + LEDG + FOGU + `attribute vec4 aCel; attribute vec3 aPos; uniform vec2 uGrade; uniform float uTime; varying vec2 vUv; varying vec3 vL; varying float vF;
       void main(){ vec3 c = aPos; vec3 paraCam = cameraPosition - c; paraCam.y = 0.; paraCam = normalize(paraCam); vec3 lado = vec3(paraCam.z, 0., -paraCam.x);
         vec3 w = c + lado*position.x*aCel.w*.5 + vec3(0., position.y*aCel.w*.5, 0.);                        // sempre de frente para a câmera, em pé
-        float col = mod(aCel.z, uGrade.x), lin = floor(aCel.z/uGrade.x); vUv = (vec2(col, uGrade.y - 1. - lin) + vec2(uv.x, uv.y))/uGrade;
+        float cel = floor(aCel.z + .0005), fase = fract(aCel.z + .0005), col = mod(cel, uGrade.x), lin = floor(cel/uGrade.x), ux = uv.x;
+        // quem anda: o corpo sobe e desce no passo e, visto de frente ou de costas, a perna da frente alterna. Cada pessoa tem o seu ritmo e o seu momento
+        if(fase > .004){ float t = uTime*(1.65 + fase*.5) + fase*37.; w.y += abs(sin(t*3.14159))*.035; if(mod(cel, 2.) < .5 && mod(floor(t), 2.) > .5) ux = 1. - ux; }
+        vUv = (vec2(col, uGrade.y - 1. - lin) + vec2(ux, uv.y))/uGrade;
         vec3 N = normalize(paraCam + vec3(0., .35, 0.)), meio = c + vec3(0., 1., 0.);
         vL = uAmb*mix(.62, .8, uDay) + sunLight(N)*.7*sunShadow(meio)*uDay + lampLight(meio, N)*.44 + vitrineLight(meio, vec3(0., 0., meio.z > 0. ? .6 : -.6))*1.0 + parkLight(meio)*.5 + ledLight(meio, N);
         vF = fogAmt(length(cameraPosition - w)); gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
@@ -93,8 +97,8 @@ export async function makePeople(scene, peds, contexto, liberaPele){
     const clipNames = [...new Set([...CLIPS.m, ...CLIPS.f])];
     totalArq = AVATARS.length + clipNames.length + AVATARS.reduce((n, x) => n + 2 + (x.cabelo_a_parte ? 1 : 0), 0);
     const [models, clips] = await Promise.all([
-      Promise.all(AVATARS.map((x) => gl.loadAsync(DIR + x.nome + '.glb').then(conta))),
-      Promise.all(clipNames.map((n) => gl.loadAsync(DIR + 'anim_' + n + '.glb').then(conta).then((g) => {
+      Promise.all(AVATARS.map((x) => glb(gl, DIR + x.nome + '.glb').then(conta))),
+      Promise.all(clipNames.map((n) => glb(gl, DIR + 'anim_' + n + '.glb').then(conta).then((g) => {
         const c = g.animations[0];
         // só rotações (os ossos de cada avatar têm comprimentos próprios) e a altura da bacia; nada de deslocamento no chão
         c.tracks = c.tracks.filter((t) => t.name.endsWith('.quaternion') || /^Bip01(_Pelvis)?\.position$/.test(t.name));
@@ -103,7 +107,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
       }))),
     ]);
     const clipBy = Object.fromEntries(clipNames.map((n, i) => [n, clips[i]]));
-    const texDe = await Promise.all(AVATARS.map((x) => Promise.all([T(x.nome + '_body.jpg', true), T(x.nome + '_head.jpg', true), x.cabelo_a_parte ? T(x.nome + '_opacity.png', true) : null])));
+    const texDe = await Promise.all(AVATARS.map((x) => Promise.all([T(x.nome + '_body.webp', true), T(x.nome + '_head.webp', true), x.cabelo_a_parte ? T(x.nome + '_opacity.webp', true) : null])));
     for (let a = 0; a < AVATARS.length; a++){
       const name = AVATARS[a].nome, sex = AVATARS[a].sexo;
       const [body, head, opa] = texDe[a];
@@ -193,7 +197,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   const fabricaRig = {};
   const poeFigura = (k, p, a, dx, dz, face) => {     // qual dos 4 retratos: o ângulo de onde a câmera vê a pessoa, no referencial dela
     const r = ((Math.round((Math.atan2(-dx, -dz) - face) / (Math.PI / 2)) % 4) + 4) % 4;
-    posI.array[k * 3] = p.x; posI.array[k * 3 + 1] = groundH(p.x, p.z); posI.array[k * 3 + 2] = p.z; aCel.array[k * 4 + 2] = a * 4 + r; aCel.array[k * 4 + 3] = 2 * p.sc * (1 - .8 * (p.cai || 0)); };
+    posI.array[k * 3] = p.x; posI.array[k * 3 + 1] = groundH(p.x, p.z); posI.array[k * 3 + 2] = p.z; aCel.array[k * 4 + 2] = a * 4 + r + (p.v > 0 && !p.parado && !p.espera && !(p.cai > 0) ? .02 + ((p.ph || 0) * 7.13 % 1) * .9 : 0); aCel.array[k * 4 + 3] = 2 * p.sc * (1 - .8 * (p.cai || 0)); };
   const rosto = (p) => p.olha !== undefined ? p.olha : (p.v === 0 ? (p.z > 0 ? Math.PI : 0) : (p.vz ? Math.atan2(p.dir * Math.max(p.va || p.v, .5), p.vz) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2)));      // parado olha para a rua; andando, para onde vai; falando com o jogador, para ele
   // quantas células do atlas estão vazias (para os testes e a tecla R): lê do desenho pronto ou, se os retratos foram montados na hora, do alvo de desenho
   const celulasVazias = (renderer) => { const n = AVATARS.length * 4; let vazias = 0, buf, base;

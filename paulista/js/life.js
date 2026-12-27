@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=52';
-import { makePeople } from './people.js?v=52';
-import { QUADRAS } from './quadras.js?v=52';
-import { makeCars } from './cars.js?v=52';
+import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=53';
+import { makePeople } from './people.js?v=53';
+import { QUADRAS } from './quadras.js?v=53';
+import { makeCars } from './cars.js?v=53';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -387,6 +387,8 @@ export function makeLife(scene, GU, atmos){
             for (let k = -1; k < 3; k++){ const c = c0 + k * p.dir; if (c < 0 || c > 149) continue;
               for (let j = cab[lado + c]; j >= 0; j = prox[j]){ const o = peds[j]; if (j === i || o === par) continue; ve(p, o, v, i < j); if (par) ve(par, o, v, i < j); } }
             if (jog.on && (jog.z > 0) === (p.z > 0)){ ve(p, jog, v, true); if (par) ve(par, jog, v, true); }
+            // fila lado a lado: quem já tem três do mesmo rumo na sua linha (a calçada inteira, contando os pares) segura o passo até ficar para trás; quem tem o número menor segue. Assim a fila de quatro ou mais se desfaz em 1 ou 2 s
+            { let lado3 = par ? 1 : 0; for (let k = -1; k < 2; k++){ const c = c0 + k; if (c < 0 || c > 149) continue; for (let j = cab[lado + c]; j >= 0; j = prox[j]){ const o = peds[j], dono = o.lider !== undefined && o.lider < n ? o.lider : j; if (dono < i && o.dir === p.dir && o.v > 0 && !o.parado){ const dx = (o.x - p.x) * p.dir; if (dx > -.35 && dx < 1.1) lado3++; } } } if (lado3 >= 3) vmax = Math.min(vmax, v * .45); }
             if (nToque){ esc = Math.min(1, Math.abs(toque)); sinal = Math.sign(toque); urg = 3; }
             if (nToque > 1 && !par && Math.abs(toque) < .3) vmax = Math.min(vmax, v * .5);      // espremido entre duas pessoas (ou no meio de uma dupla): segura o passo e sai por trás
             p.dE = esc; p.dS = sinal; p.dU = urg; p.dV = vmax;
@@ -451,7 +453,7 @@ export function makeLife(scene, GU, atmos){
     // conversa em andamento: segura a pessoa parada e virada para o jogador por mais seg segundos; solta: segue a vida (brava aperta o passo; foge sai bem mais rápido)
     segura(i, seg){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; if (!(dono.paraT > 0)) this.abordar(i, 'conversar'); dono.paraT = Math.max(dono.paraT, seg); },
     solta(i, brava, foge){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; dono.paraT = foge ? .05 : brava ? .2 : .9; if (dono.v > 0 && (brava || foge)) dono.pressaT = foge ? 14 : 9; },
-    abordar(i, tipo){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; dono.fx = undefined; dono.compraAte = dono.papoAte = dono.viuAte = 0; if (tipo === 'conversar') dono.paraT = 4.5; else { dono.paraT = 1.3; if (dono.v > 0) dono.pressaT = 9; } },
+    abordar(i, tipo){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; p.fx = dono.fx = undefined; dono.compraAte = dono.papoAte = dono.viuAte = 0; if (tipo === 'conversar') dono.paraT = 4.5; else { dono.paraT = 1.3; if (dono.v > 0) dono.pressaT = 9; } },
     // o jogador a pé não atravessa ninguém: é afastado para fora do corpo da pessoa; quem está andando cede um pouco para o lado
     esbarra(P, parado){ let quem = -1; const R = .55; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = P.x - p.x; if (dx > R || dx < -R) continue; const dz = P.z - p.z, d2 = dx * dx + dz * dz; if (d2 >= R * R) continue;
         const d = Math.sqrt(d2), falta = R - d, nx = d > .002 ? dx / d : 0, nz = d > .002 ? dz / d : 1, cede = p.v > 0 && !p.parado && !(p.lider !== undefined && p.lider < nAtivos) ? .35 : 0;

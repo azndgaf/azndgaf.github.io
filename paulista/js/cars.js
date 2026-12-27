@@ -1,11 +1,15 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { THREE, U, lit, JAN } from './shared.js?v=52';
-import { banco } from './motoristas.js?v=52';
+import { THREE, U, lit, JAN } from './shared.js?v=53';
+import { banco } from './motoristas.js?v=53';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { liberaFotos } from './assets.js?v=53';
+import { abrePac } from './pac.js?v=53';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], DEGRAU = [45, 120, 350], FAIXA = 10, SOME = [312, 344];      // troca de degrau a 45, 120 e 350 m, ao longo de 10 m em que os dois modelos aparecem juntos, pontilhados; na ponta do trecho o carro se desfaz entre x 312 e 344
+// os modelos começam a baixar assim que o código chega, antes de a cidade ser montada: são eles que faltam para dar para jogar
+const ADIANTE = fetch(BASE + 'carros.json').then((r) => r.json()).then((lista) => ({ lista, brutos: lista.map((m) => fetch(BASE + m.id + '.a.pac')) }));
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
 const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08 };   // estimado: o quanto o modelo costuma estar gasto
 
@@ -142,8 +146,10 @@ function matVidro(minA = .42, cor = 0x0a1013, env = 1.6){
 }
 
 export async function makeCars(scene, veh){
-  const lista = await (await fetch(BASE + 'carros.json')).json(), ld = new GLTFLoader(), tipos = new Set(lista.map((m) => m.tipo)), carros = veh.filter((v) => v.type < 3 || tipos.has(v.type));   // 0 a 2 carros, 3 ônibus, 4 moto
-  const glbs = await Promise.all(lista.map((m) => ld.loadAsync(BASE + m.id + '.glb')));
+  const { lista, brutos } = await ADIANTE, tipos = new Set(lista.map((m) => m.tipo)), carros = veh.filter((v) => v.type < 3 || tipos.has(v.type));   // 0 a 2 carros, 3 ônibus, 4 moto
+  // pacote (js/pac.js) ou, se ele não abrir neste navegador, o .glb original inteiro
+  let inteiro = false; const original = () => { inteiro = true; const ld = new GLTFLoader(); return Promise.all(lista.map((m) => ld.loadAsync(BASE + m.id + '.glb').then((g) => g.scene))); };
+  const glbs = await Promise.all(brutos.map(async (b) => { const r = await b; if (!r.ok) throw new Error(r.status); return abrePac(r); })).catch((e) => { console.warn('Carros empacotados não abriram, vão os originais:', e); return original(); }); liberaFotos();
   // cada veículo do trânsito recebe um modelo do seu tipo (hatch, sedã, SUV, ônibus, moto); carro sem modelo do tipo (SUV, por enquanto) recebe qualquer carro, nunca ônibus ou moto
   carros.forEach((c, i) => { const ops = lista.map((m, k) => k).filter((k) => lista[k].tipo === c.type), todos = ops.length ? ops : lista.map((m, k) => k).filter((k) => lista[k].tipo < 3); c.model = todos[(i * 7 + (i >> 2)) % todos.length]; c.len = lista[c.model].len; if (c.type === 4) c.col = [0x8a1216, 0x101114, 0x1c2e52, 0xe8e8e8, 0x101114, 0x8a1216][i % 6];
     const cc = new THREE.Color(c.col), mx = Math.max(cc.r, cc.g, cc.b), mn = Math.min(cc.r, cc.g, cc.b); c.metal = (mn > .75 || (mx - mn > .35 && cc.r === mx)) ? 0 : 1;   // branco, vermelho e amarelo sólidos; o resto metálico
@@ -162,17 +168,19 @@ export async function makeCars(scene, veh){
   // onde fica o painel na frente de cada ônibus: [x, y, largura, altura] (medido no modelo; ajuste em carros.json com "letreiro")
   const LETREIRO = { 'onibus-ecoss': [5.585, 2.93, 1.75, .28], 'micro-micruss': [3.86, 1.5, 1.0, .17] };
   const modelos = lista.map((m, k) => {
-    const n = Math.max(1, carros.filter((c) => c.model === k).length), raiz = glbs[k].scene;
+    const n = Math.max(1, carros.filter((c) => c.model === k).length), raiz = glbs[k];
     const mk = (g, mat) => { if (!g) return null; const im = new THREE.InstancedMesh(g, mat, n); im.frustumCulled = false; im.userData.part = 'carros'; im.count = 0; im.setColorAt(0, col.set(1, 1, 1)); scene.add(im); return im; };
     // os dois degraus de perto têm vidro transparente à parte; nos dois de longe o vidro é opaco e vai junto
-    const niveis = NIVEIS.map((nome, d) => { const no = raiz.getObjectByName(nome), sep = d < 2, op = mk(junta(no, sep ? ['pintura', 'luz', 'resto'] : ['pintura', 'luz', 'resto', 'vidro'], n, m.invertido), mOp), vi = sep ? mk(junta(no, ['vidro'], n, m.invertido), m.tipo === 3 ? mViBus : mVi) : null; if (vi) vi.renderOrder = 3; return { op, vi, n: 0 }; });
+    const nivel = (nome, d, raiz) => { const no = raiz.getObjectByName(nome); if (!no) return { op: null, vi: null, n: 0 }; const sep = d < 2, op = mk(junta(no, sep ? ['pintura', 'luz', 'resto'] : ['pintura', 'luz', 'resto', 'vidro'], n, m.invertido), mOp), vi = sep ? mk(junta(no, ['vidro'], n, m.invertido), m.tipo === 3 ? mViBus : mVi) : null; if (vi) vi.renderOrder = 3; return { op, vi, n: 0 }; }, niveis = NIVEIS.map((nome, d) => nivel(nome, d, raiz));
     let letreiro = null; const lt = m.letreiro || LETREIRO[m.id]; if (m.tipo === 3 && lt){ const g = new THREE.PlaneGeometry(lt[2], lt[3]); g.rotateY(Math.PI / 2); g.translate(lt[0], lt[1], 0); g.setAttribute('aLin', new THREE.InstancedBufferAttribute(new Float32Array(n), 1)); letreiro = new THREE.InstancedMesh(g, matLetreiro, n); letreiro.frustumCulled = false; letreiro.count = 0; letreiro.userData.part = 'carros'; scene.add(letreiro); }
-    return { info: m, niveis, letreiro };
+    return { info: m, niveis, letreiro, chegaPerto(raizB){ niveis[0] = nivel('perto', 0, raizB); } };
   });
+  // o modelo de perto (o mais pesado) chega depois, um por vez; até lá, quem está a menos de 45 m usa o segundo degrau
+  const perto = inteiro ? Promise.resolve() : (async () => { for (const m of modelos){ try { const r = await fetch(BASE + m.info.id + '.b.pac'); if (r.ok) m.chegaPerto(await abrePac(r)); } catch (e) { console.warn('Modelo de perto não chegou: ' + m.info.id, e); } await new Promise((ok) => setTimeout(ok, 60)); } })();
   let motoristas = null; const MB = new THREE.Matrix4();
   const tris = (im) => im ? im.geometry.index.count / 3 : 0;
   return {
-    modelos: lista, total: carros.length, tem: (t) => t < 3 || tipos.has(t),
+    modelos: lista, perto, total: carros.length, tem: (t) => t < 3 || tipos.has(t),
     // matriz de cada carro já vem pronta de quem move o trânsito
     // quem dirige: peças já sentadas (js/motoristas.js), desenhadas por instância só nos veículos a menos de 70 m; camada 1 = fora do reflexo do chão
     setMotoristas(def){ motoristas = {}; for (const k of Object.keys(def)) motoristas[k] = def[k].map((pecas) => pecas.map(({ geo, mat }) => { const im = new THREE.InstancedMesh(geo, mat, 16); im.frustumCulled = false; im.count = 0; im.layers.set(1); im.userData.part = 'carros'; scene.add(im); return im; })); },
@@ -194,7 +202,7 @@ export async function makeCars(scene, veh){
         // e = 0 inteiro. Na ponta do trecho construído o carro se desfaz em pontos (até a avenida ser estendida)
         const ponta = c.fora ? 0 : Math.max(0, Math.min(1, (Math.abs(c.x - JAN.c) - SOME[0]) / (SOME[1] - SOME[0]))); if (ponta >= 1) continue;
         matriz(c, M); col.setHex(c.col); let d = 0; while (d < 3 && dist > DEGRAU[d] + FAIXA / 2) d++;
-        const w = d < 3 ? (dist - DEGRAU[d] + FAIXA / 2) / FAIXA : 0;
+        const w = d < 3 && (d > 0 || m.niveis[0].op) ? (dist - DEGRAU[d] + FAIXA / 2) / FAIXA : 0; if (d === 0 && !m.niveis[0].op) d = 1;
         if (w > 0 && ponta === 0){ poe(m, d, c, w); poe(m, d + 1, c, -w); } else poe(m, d, c, ponta);
         if (d < 2 && !(d === 1 && w > 0 && ponta === 0)) deperto.push(c);
       }
