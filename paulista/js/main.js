@@ -1,15 +1,15 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=40';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=40';
-import { makeEnv, MODES } from './env.js?v=40';
-import { assetsReady } from './assets.js?v=40';
-import { buildCity, vents, updateTrees } from './city.js?v=40';
-import { makeGround } from './ground.js?v=40';
-import { makeAtmosphere } from './atmos.js?v=40';
-import { makeLife } from './life.js?v=40';
-import { fazMotoristas } from './motoristas.js?v=40';
-import { fazVozes } from './vozes.js?v=40';
-import { fazDirigir } from './dirigir.js?v=40';
+import { makeSunShadow } from './shadow.js?v=41';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=41';
+import { makeEnv, MODES } from './env.js?v=41';
+import { assetsReady } from './assets.js?v=41';
+import { buildCity, vents, updateTrees } from './city.js?v=41';
+import { makeGround } from './ground.js?v=41';
+import { makeAtmosphere } from './atmos.js?v=41';
+import { makeLife } from './life.js?v=41';
+import { fazMotoristas } from './motoristas.js?v=41';
+import { fazVozes } from './vozes.js?v=41';
+import { fazDirigir } from './dirigir.js?v=41';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -489,6 +489,7 @@ function debugText(){
   const avg = sorted.reduce((a, b) => a + b, 0) / n, p99 = sorted[Math.min(n - 1, Math.floor(n * .99))] || 0, med = sorted[Math.floor(n / 2)] || 0;
   $('dbg').textContent = [
     `placa de vídeo: ${PLACA.curto} (${PLACA.tipo}; ${META.texto})`,
+    ...(dirigir.ativo ? [`batidas ${dirigir.batidas} (a mais forte: ${dirigir.maiorBatida.toFixed(1)} m/s) · carros batidos com peso ${dirigir.batidos.length}/8 · pessoas: ${life.atropelados} derrubadas, ${life.fugas} fugiram, ${life.caidos} no chão`] : []),
     ...(dirigir.ativo && dirigir.estado ? [`carro: ${(dirigir.estado.v * 3.6).toFixed(0)} km/h · marcha ${dirigir.estado.marcha} · ${Math.round(dirigir.estado.rpm)} rpm · molas ${dirigir.meu.sus4.map((v) => (v * 100).toFixed(0)).join(' ')} cm · rodas no chão ${dirigir.estado.rodas.filter((r) => r.chao).length}/4 · física ${dirigir.passoMs.toFixed(2)} ms por quadro · ${dirigir.corposParados} corpos parados`] : []),
     `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
     `GPU ${gpuAvg === null ? 'sem medição neste navegador' : gpuAvg.toFixed(1) + ' ms'} · CPU ${(cpuUpd + cpuDraw).toFixed(1)} ms (lógica ${cpuUpd.toFixed(1)} + envio do desenho ${cpuDraw.toFixed(1)})`,
@@ -628,7 +629,7 @@ function start(d){
   $('go').addEventListener('click', () => { entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch && !mouseFree){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
   if (touch) $('keys').textContent = 'Arraste à esquerda para andar e à direita para olhar';
   if (Q.get('debug') === '1') setDebug(true);
-  if ((Q.get('entrar') === '1' || Q.get('bench') === '1') && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }
+  if ((Q.get('entrar') === '1' || Q.get('bench') === '1' || Q.get('teste')) && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }
   if (Q.get('bench') === '1' && !STILL) setTimeout(runBench, 2500);
   if (Q.get('diag') === '1' && !STILL) setTimeout(runDiag, 2500);
   life.horaCena = () => env.horaCena(); life.temperatura = () => env.temperatura();

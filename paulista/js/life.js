@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=40';
-import { makePeople } from './people.js?v=40';
-import { QUADRAS } from './quadras.js?v=40';
-import { makeCars } from './cars.js?v=40';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=41';
+import { makePeople } from './people.js?v=41';
+import { QUADRAS } from './quadras.js?v=41';
+import { makeCars } from './cars.js?v=41';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -112,6 +112,8 @@ export function makeLife(scene, GU, atmos){
   const qRumo = new THREE.Quaternion(), eixoY = new THREE.Vector3(0, 1, 0); let tMuda = 0;
   // durante a mudança de faixa o carro aponta para onde vai (c.rumo); fora dela, reto
   const matCar = (c, m) => c.fis ? m.copy(c.fis) : m.compose(v3.set(c.x, 0, c.z), c.rumo ? qRumo.setFromAxisAngle(eixoY, (c.dir > 0 ? 0 : Math.PI) + c.rumo) : (c.dir > 0 ? q0 : q1), one);
+  let desvios = 0;
+  const meiaLat = (o) => Math.abs(o.uz || 0) * o.len / 2 + Math.abs(o.ux === undefined ? 1 : o.ux) * .92;      // meia largura que o carro parado ocupa atravessado na pista
   function updateVehicles(dt, ph, cam){
     const saindo = veh.filter((v) => v.antiga), foras = veh.filter((v) => v.fora);
     for (const lane of lanes){
@@ -124,7 +126,7 @@ export function makeLife(scene, GU, atmos){
         if (c.antiga) for (const o of c.antiga){ const d = ((o.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2) gap = Math.min(gap, d - (o.len + c.len) / 2 - .6); }      // e quem sai ainda respeita o carro que estava à sua frente
         for (const g of saindo) if (g.antiga === lane && g !== c){ const d = ((g.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2) gap = Math.min(gap, d - (g.len + c.len) / 2 - 1.6); }
         // carro que o jogador dirige ou largou: quem vem atrás, na mesma faixa, freia e espera
-        for (const o of foras){ if (Math.abs(o.z - c.z) > 1.9 + (o.meiaL || 0)) continue; const d = ((o.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2) gap = Math.min(gap, d - (o.len + c.len) / 2 - 1.6); }
+        c.atrasDe = null; { const zr = c.zAlvo !== undefined ? c.zAlvo : c.z; for (const o of foras){ if (Math.abs(o.z - zr) > 1.05 + meiaLat(o)) continue; const d = ((o.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2){ const g = d - (o.len + c.len) / 2 - 4.5; if (g < gap){ gap = g; if (g < 3) c.atrasDe = o; } } } }
         if (ph !== 0){
           const front = c.x + c.dir * c.len / 2;
           for (const line of (c.dir > 0 ? stopsP : stopsN)){
@@ -139,7 +141,13 @@ export function makeLife(scene, GU, atmos){
     }
     // mudança de faixa: quem está preso atrás de um carro mais lento, ou de vez em quando por vontade, passa para a faixa ao lado se houver espaço (carros e motos da mesma mão)
     if ((tMuda += dt) > .6){ tMuda = 0;
-      for (const c of veh){ const li = Math.abs(c.lane); c.espera = (c.espera || 0) - .6; if (c.type >= 3 || li > 3 || c.zAlvo !== undefined || c.v < 4 || c.espera > 0) continue;
+      for (const c of veh){ const li = Math.abs(c.lane); c.espera = (c.espera || 0) - .6;
+        // preso atrás de um carro batido ou largado: depois de uns 2 s, contorna pela faixa ao lado, se ela estiver livre ali
+        if (!c.fora && c.atrasDe && c.v < .6 && c.zAlvo === undefined){ if ((c.tPreso = (c.tPreso || 0) + .6) > 1.8){ const distO = (o) => (((o.x - c.x) * c.dir) % SPAN + SPAN * 1.5) % SPAN - SPAN / 2;
+            for (const novo of [li - 1, li + 1].filter((k) => k >= 1 && k <= 4)){ const zN = c.dir * L.LANES[novo - 1]; let alvo = lanesMap.get(c.dir * novo); if (!alvo){ alvo = []; lanesMap.set(c.dir * novo, alvo); lanes.push(alvo); }
+              if (!alvo.every((o) => { const d = distO(o); return d > 8 || d < -(7 + o.v * .9); }) || foras.some((o) => Math.abs(o.z - zN) < 1.05 + meiaLat(o) && Math.abs(distO(o)) < 9)) continue;
+              const atual = lanesMap.get(c.lane); atual.splice(atual.indexOf(c), 1); alvo.push(c); c.antiga = atual; c.espera = 12; c.lane = c.dir * novo; c.zAlvo = zN; c.desvio = true; c.tPreso = 0; desvios++; break; } } continue; } else c.tPreso = 0;
+        if (c.fora || c.type >= 3 || li > 3 || c.zAlvo !== undefined || c.v < 4 || c.espera > 0) continue;
         // sair de trás de alguém leva uns 15 m de pista (1,6 m de lado a 11% da velocidade): mais perto que isso, espera
         if (c.folga < 15 || !((c.folga < 32 && c.v < c.v0 - 1.2) || Math.random() < .008)) continue;
         const op = [li - 1, li + 1].filter((k) => k >= 1 && k <= 3), novo = op[Math.floor(Math.random() * op.length)], alvo = lanesMap.get(c.dir * novo); if (!alvo) continue;
@@ -152,11 +160,11 @@ export function makeLife(scene, GU, atmos){
       if (!c.fora) c.x += c.dir * c.v * dt; if (!c.fora && c.x * c.dir > HALF) c.x -= c.dir * SPAN;
       if (!c.fora && c.zAlvo !== undefined && dt > 0){
         // desliza para a faixa nova em cerca de 3 s; o rumo da carroceria e o esterço das rodas da frente saem da velocidade lateral
-        const dz = c.zAlvo - c.z, vmax = Math.max(.22, Math.min(1.15, c.v * .11)), vl = Math.abs(dz) < .03 ? 0 : THREE.MathUtils.clamp(dz * 1.1, -vmax, vmax); if (c.antiga && Math.abs(dz) < 1.3) c.antiga = null; c.vlat = (c.vlat || 0) + (vl - (c.vlat || 0)) * Math.min(1, dt * 2.2); c.z += c.vlat * dt;
+        const dz = c.zAlvo - c.z, vmax = c.desvio ? .9 : Math.max(.22, Math.min(1.15, c.v * .11)), vl = Math.abs(dz) < .03 ? 0 : THREE.MathUtils.clamp(dz * 1.1, -vmax, vmax); if (c.antiga && Math.abs(dz) < 1.3) c.antiga = null; c.vlat = (c.vlat || 0) + (vl - (c.vlat || 0)) * Math.min(1, dt * 2.2); c.z += c.vlat * dt;
         const rumoM = THREE.MathUtils.clamp(Math.atan2(c.vlat * c.dir, Math.max(c.v, 2)), -.14, .14), taxa = (rumoM - (c.rumoM || 0)) / dt; c.rumoM = rumoM; c.rumo = -rumoM;
         // esterço pela geometria (entre-eixos de 2,5 m), dobrado para dar para ver: na velocidade da avenida o ângulo real é de 1 a 3 graus
         c.steer = (c.steer || 0) + (-THREE.MathUtils.clamp(2 * Math.atan(2.5 * taxa / Math.max(c.v, 2)) + rumoM * .6, -.32, .32) - (c.steer || 0)) * Math.min(1, dt * 6);
-        if (vl === 0 && Math.abs(c.vlat) < .03){ c.antiga = null; c.z = c.zAlvo; c.zAlvo = undefined; c.vlat = 0; c.rumo = 0; c.rumoM = 0; c.steer = 0; }
+        if (vl === 0 && Math.abs(c.vlat) < .03){ c.antiga = null; c.z = c.zAlvo; c.zAlvo = undefined; c.vlat = 0; c.rumo = 0; c.rumoM = 0; c.steer = 0; c.desvio = false; }
       }
       if (!c.fora) c.rod = (c.rod || 0) + c.v * dt;                       // metros rodados: é o que gira as rodas (no carro do jogador, a posição, o giro e o mergulho vêm da física, js/dirigir.js)
       if (dt > 0 && !c.fora){ const ac = (c.v - (c.vAnt ?? c.v)) / dt; c.vAnt = c.v; c.acS = (c.acS || 0) + (ac - (c.acS || 0)) * Math.min(1, dt * 5); c.pitch = Math.max(-.022, Math.min(.014, c.acS * .0035)) * (c.type === 3 ? .5 : 1); }
@@ -288,6 +296,7 @@ export function makeLife(scene, GU, atmos){
     const j0 = Math.max(0, k - 6), j1 = Math.min(699, k1 + 6); for (let j = j0; j <= j1; j++) pe = Math.max(pe, cLo[lin][j]);
     for (let j = j0; j <= j1; j++){ rota[lin][j] = a - pe >= 1 ? 1 : 2; iA[lin][j] = a; iB[lin][j] = b; } k = k1 + 7; }
   for (const t of trees){ const a = Math.abs(t[1]); if (a < 19.5 || a > 22) continue; const lin = t[1] > 0 ? 1 : 0; for (let x = Math.round(t[0]) - 1; x <= Math.round(t[0]) + 1; x++) if (x >= -350 && x < 350) zMax[lin][x + 350] = Math.min(zMax[lin][x + 350], a - .6); }      // árvores da calçada: ninguém atravessa o tronco
+  let perigos = [], atropelados = 0, fugas = 0, nCaidos = 0;
   function updatePeds(dt){
     // entra e sai gente aos poucos, sempre longe da câmera, para ninguém aparecer do nada na frente do jogador
     tVida += dt;
@@ -298,6 +307,20 @@ export function makeLife(scene, GU, atmos){
     const n = nAtivos, pronto = !!(people && people.retratos);     // os avatares só assumem quando os retratos de longe estão prontos; até lá, os bonecos simples
     if (pedMesh.visible === pronto) pedMesh.visible = !pronto;
     // grade ao longo da avenida (4 m por casa, uma fileira por calçada): cada um acha quem vem pela frente sem olhar o elenco inteiro
+    // carro com peso por perto (o do jogador ou um batido, js/dirigir.js): quem está no caminho sai para o lado; quem é atingido cai (queda simples, sem boneco físico ainda) e levanta depois, ou fica no chão se a pancada foi forte.
+    // criança e quem anda acompanhando alguém nunca caem: são empurrados para fora do carro.
+    if (dt > 0 && perigos.length) for (const g of perigos){ const vf = g.vx * g.ux + g.vz * g.uz;
+      for (let i = 0; i < n; i++){ const p = peds[i]; if (Math.abs(p.x - g.x) > 20 || Math.abs(p.z - g.z) > 20 || p.caiT > 0) continue;
+        const dx = p.x - g.x, dz = p.z - g.z, lx = dx * g.ux + dz * g.uz, lz = -dx * g.uz + dz * g.ux, s = lz >= 0 ? 1 : -1, frente = vf >= 0 ? lx : -lx;
+        if (Math.abs(lx) < g.hl + .25 && Math.abs(lz) < g.hw + .25){
+          if (p.crianca || (p.lider !== undefined && p.lider < n) || g.v < 2){ const e = g.hw + .35 - Math.abs(lz); p.x += -g.uz * s * e; p.z += g.ux * s * e; }
+          else { p.caiT = g.v > 9 ? 1e9 : 6 + g.v * 1.3; p.cai = p.cai || 0; p.kx = g.vx * .6; p.kz = g.vz * .6; p.caiYaw = Math.atan2(g.vx, g.vz); p.paraT = Math.min(p.caiT, 1e6); atropelados++; nCaidos++; }
+          continue; }
+        // quem está no caminho percebe o carro a uns 0,75 s de distância, leva de 0,35 a 0,67 s para reagir (cada um o seu tempo) e só então sai para o lado, a 3,2 m/s: devagar todos escapam; depressa, quem está bem na frente não dá tempo
+        if (frente > 0 && frente < 2 + g.v * .75 && Math.abs(lz) < g.hw + 1.4){ if (!(p.alertaAte > tVida)){ p.reageEm = tVida + .35 + (i % 5) * .08; fugas++; } p.alertaAte = tVida + 1; p.pressaT = 1.5;
+          if (tVida >= p.reageEm){ const passo = 3.2 * dt; p.x += -g.uz * s * passo; p.z += g.ux * s * passo; } } } }
+    if (dt > 0 && nCaidos > 0){ nCaidos = 0; for (let i = 0; i < n; i++){ const p = peds[i]; if (!(p.caiT > 0)){ if (p.cai > 0){ p.cai = Math.max(0, p.cai - dt * 1.1); nCaidos++; } continue; }
+        nCaidos++; p.caiT -= dt; p.cai = Math.min(1, (p.cai || 0) + dt * 3.4); p.x += p.kx * dt; p.z += p.kz * dt; const k = Math.exp(-dt * 3.2); p.kx *= k; p.kz *= k; if (p.caiT > 0) p.paraT = Math.max(p.paraT, .4); } }
     cab.fill(-1); for (let i = 0; i < n; i++){ const p = peds[i], c = (p.z > 0 ? 151 : 0) + Math.max(0, Math.min(149, (p.x + 300) >> 2)); prox[i] = cab[c]; cab[c] = i; }
     nDesvio = 0; vez++; const camX = camAtual ? camAtual.position.x : 0;
     for (let i = 0; i < n; i++){ const p = peds[i], segue = p.lider !== undefined && p.lider < n;
@@ -361,6 +384,9 @@ export function makeLife(scene, GU, atmos){
     vehicles: veh,
     // o jogador assume um carro: ele sai da fila da faixa e passa a ser levado pela física; os outros o tratam como obstáculo
     tomar(c){ if (c.fora) return; const l = lanesMap.get(c.lane); if (l){ const k = l.indexOf(c); if (k >= 0) l.splice(k, 1); } c.fora = true; c.antiga = null; c.zAlvo = undefined; c.vlat = 0; c.rumo = 0; c.rumoM = 0; c.pitch = 0; c.ux = c.dir; c.uz = 0; },
+    // o carro batido volta para o trânsito, na faixa mais próxima da mão em que está
+    devolver(c, mao){ const az = Math.abs(c.z); let k = 0; for (let i = 1; i < 4; i++) if (Math.abs(L.LANES[i] - az) < Math.abs(L.LANES[k] - az)) k = i; c.dir = mao; c.lane = mao * (k + 1); let l = lanesMap.get(c.lane); if (!l){ l = []; lanesMap.set(c.lane, l); lanes.push(l); } l.push(c); c.fora = false; c.zAlvo = mao * L.LANES[k]; c.vlat = 0; c.espera = 20; c.v = 0; c.brake = false; },
+    set perigos(v){ perigos = v || []; }, get atropelados(){ return atropelados; }, get desvios(){ return desvios; }, get fugas(){ return fugas; }, get caidos(){ return peds.filter((p, i) => i < nAtivos && p.caiT > 0).length; },
     set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, liberarPele(){ liberarPele(); }, set horaCena(f){ horaCena = f; }, set temperatura(f){ tempAgora = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
     jogador: jog, VLADO, corredor: { zMax, cLo, iA, iB, rota }, get desviando(){ return nDesvio; },
     // a pessoa mais próxima na frente de quem olha, até 2,4 m

@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=40';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=41';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -23,6 +23,7 @@ export function pesoRoupa(x, c){
     case 'obra': w = util && dia ? .1 : .01; break;
     case 'cozinha': w = h >= 10 && h < 23 ? .12 : .02; break;
     case 'jardinagem': w = dia ? .1 : .01; break;
+    case 'tradicional': w = .03; break;      // traje tradicional ou religioso: raro na avenida (recado DG; partida de 1 em 300, a calibrar). Só a roupa entra na conta.
     default: w = 1;
   }
   if (x.clima === 'leve') w *= c.temp < 16 ? .25 : c.temp > 26 ? 1.5 : (c.chuva > .3 ? .6 : 1);
@@ -183,9 +184,10 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   const stats = { perto: 0, longe: 0, grupos: 0, ossos: 0 };
   const fr = new THREE.Frustum(), pv = new THREE.Matrix4(), esf = new THREE.Sphere(new THREE.Vector3(), 1.6), cand = [], peleAntes = new Uint8Array(peds.length), pele = new Uint8Array(peds.length);
   let quadro = 0, nLonge = 0, nRefl = 0;
+  const qCai = new THREE.Quaternion(), eixoX = new THREE.Vector3(1, 0, 0);
   const poeFigura = (k, p, a, dx, dz, face) => {     // qual dos 4 retratos: o ângulo de onde a câmera vê a pessoa, no referencial dela
     const r = ((Math.round((Math.atan2(-dx, -dz) - face) / (Math.PI / 2)) % 4) + 4) % 4;
-    posI.array[k * 3] = p.x; posI.array[k * 3 + 1] = groundH(p.x, p.z); posI.array[k * 3 + 2] = p.z; aCel.array[k * 4 + 2] = a * 4 + r; aCel.array[k * 4 + 3] = 2 * p.sc; };
+    posI.array[k * 3] = p.x; posI.array[k * 3 + 1] = groundH(p.x, p.z); posI.array[k * 3 + 2] = p.z; aCel.array[k * 4 + 2] = a * 4 + r; aCel.array[k * 4 + 3] = 2 * p.sc * (1 - .8 * (p.cai || 0)); };
   const rosto = (p) => p.olha !== undefined ? p.olha : (p.v === 0 ? (p.z > 0 ? Math.PI : 0) : (p.vz ? Math.atan2(p.dir * Math.max(p.va || p.v, .5), p.vz) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2)));      // parado olha para a rua; andando, para onde vai; falando com o jogador, para ele
   // quantas células do atlas estão vazias (para os testes e a tecla R): lê do desenho pronto ou, se os retratos foram montados na hora, do alvo de desenho
   const celulasVazias = (renderer) => { const n = AVATARS.length * 4; let vazias = 0, buf, base;
@@ -219,7 +221,8 @@ export async function makePeople(scene, peds, contexto, liberaPele){
       for (let i = 0; i < n; i++){
         const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, face = rosto(p), g = pele[i] ? grupoDe(p, i) : null;
         if (!g || g.n >= 24){ if (cam && assado && d2 <= LONGE2) poeFigura(ni++, p, avatarDe[i], dx, dz, face); continue; }
-        q.setFromAxisAngle(up, face); M.compose(pos.set(p.x, groundH(p.x, p.z), p.z), q, sc.set(p.sc, p.sc, p.sc));
+        if (p.cai > 0){ q.setFromAxisAngle(up, p.caiYaw || 0); q.multiply(qCai.setFromAxisAngle(eixoX, p.cai * 1.5708)); M.compose(pos.set(p.x, groundH(p.x, p.z) + .14 * p.cai, p.z), q, sc.set(p.sc, p.sc, p.sc)); }      // caído: deitado no rumo da pancada (queda simples)
+        else { q.setFromAxisAngle(up, face); M.compose(pos.set(p.x, groundH(p.x, p.z), p.z), q, sc.set(p.sc, p.sc, p.sc)); }
         // a malha do avatar tem a própria orientação (altura no eixo z); a posição do pedestre é convertida para esse espaço
         for (const m of g.meshes){ L.multiplyMatrices(m.userData.inv, M).multiply(m.matrixWorld); L.toArray(m.instanceMatrix.array, g.n * 16); } g.n++; if (d2 < g.dmin) g.dmin = d2;
       }

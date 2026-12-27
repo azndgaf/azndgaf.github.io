@@ -1,7 +1,7 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { THREE, U, lit } from './shared.js?v=40';
-import { banco } from './motoristas.js?v=40';
+import { THREE, U, lit } from './shared.js?v=41';
+import { banco } from './motoristas.js?v=41';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -9,17 +9,19 @@ const BASE = 'assets/carros/', PERTO2 = 20 * 20;
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
 const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08 };   // estimado: o quanto o modelo costuma estar gasto
 
-function junta(node, nomes, n){
+// inv = o arquivo do modelo veio com a frente virada para trás: gira meia volta em torno do eixo vertical (x e z trocam de sinal), inclusive o centro de cada roda
+function junta(node, nomes, n, inv){
   const gs = [];
   node.traverse((o) => { if (!o.isMesh || !nomes.includes(o.material.name)) return; const g = new THREE.BufferGeometry(); g.setIndex(new THREE.BufferAttribute(new Uint32Array(o.geometry.index.array), 1));
-    for (const k of ['position', 'normal', 'color']){ const a = o.geometry.attributes[k], f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++){ f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); } g.setAttribute(k, new THREE.BufferAttribute(f, 3)); }   // o arquivo vem intercalado
+    for (const k of ['position', 'normal', 'color']){ const a = o.geometry.attributes[k], f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++){ f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); } if (inv && k !== 'color') for (let i = 0; i < a.count; i++){ f[i * 3] = -f[i * 3]; f[i * 3 + 2] = -f[i * 3 + 2]; } g.setAttribute(k, new THREE.BufferAttribute(f, 3)); }   // o arquivo vem intercalado
     g.setAttribute('aCls', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(CLS[o.material.name]), 1));
-    const rd = o.geometry.attributes._roda, fr = new Float32Array(g.attributes.position.count * 4); if (rd) for (let i = 0; i < rd.count; i++){ fr[i * 4] = rd.getX(i); fr[i * 4 + 1] = rd.getY(i); fr[i * 4 + 2] = rd.getZ(i); fr[i * 4 + 3] = rd.getW(i); }
+    const rd = o.geometry.attributes._roda, fr = new Float32Array(g.attributes.position.count * 4); if (rd) for (let i = 0; i < rd.count; i++){ fr[i * 4] = rd.getX(i); fr[i * 4 + 1] = rd.getY(i); fr[i * 4 + 2] = rd.getZ(i); fr[i * 4 + 3] = rd.getW(i); if (inv){ fr[i * 4] = -fr[i * 4]; fr[i * 4 + 3] = -fr[i * 4 + 3]; } }
     g.setAttribute('aRoda', new THREE.BufferAttribute(fr, 4)); gs.push(g); });   // aRoda: centro x, centro y, raio e centro z da roda a que o vértice pertence (raio 0 = não é roda)
   if (!gs.length) return null;
   const g = mergeGeometries(gs); g.setAttribute('aInst', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('aMov', new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3));
   // carro levado pela física: ângulo de giro e curso da suspensão de cada roda (frente esquerda, frente direita, trás esquerda, trás direita)
-  g.setAttribute('aRod4', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('aSus4', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); return g;   // aMov: metros rodados, ângulo do volante, mergulho da carroceria
+  g.setAttribute('aRod4', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('aSus4', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4));
+  g.setAttribute('aDano', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); return g;      // amassado: ponto (x, z no eixo do carro), fundura e raio   // aMov: metros rodados, ângulo do volante, mergulho da carroceria
 }
 
 // lataria, luzes e o resto num material só: a classe de cada vértice decide verniz, metal, brilho e emissão.
@@ -28,7 +30,7 @@ function matCarro(){
   const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: .55, roughness: .3, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.15 });
   return lit(m, (s) => {
     s.uniforms.uWetC = U.wet; s.uniforms.uTimeC = U.time;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCls; attribute vec4 aInst; attribute vec4 aRoda; attribute vec3 aMov; attribute vec4 aRod4; attribute vec4 aSus4; varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl;')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCls; attribute vec4 aInst; attribute vec4 aRoda; attribute vec3 aMov; attribute vec4 aRod4; attribute vec4 aSus4; attribute vec4 aDano; varying float vDano; varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl;')
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
         int rodaI = (aRoda.x > 0. ? 0 : 2) + (aRoda.w > 0. ? 1 : 0);
         float rodaA = aRoda.z > 0. ? aMov.x / aRoda.z + aRod4[rodaI] : 0., rodaS = sin(rodaA), rodaC = cos(rodaA);
@@ -40,13 +42,18 @@ function matCarro(){
           transformed.y += aSus4[rodaI];                                  // a roda sobe e desce com a suspensão, a carroceria não
         } else {                                                           // carroceria: mergulha na freada e levanta na arrancada
           float pa = aMov.z; vec2 pd = transformed.xy - vec2(0., .32); transformed.xy = vec2(0., .32) + vec2(cos(pa)*pd.x - sin(pa)*pd.y, sin(pa)*pd.x + cos(pa)*pd.y);
+        }
+        vDano = 0.;
+        if (aDano.z > 0.){                                                 // amassado simples: a lataria perto do ponto da pancada é empurrada para dentro do carro
+          float dk = smoothstep(aDano.w, aDano.w * .2, length(vec3(transformed.xz - aDano.xy, (transformed.y - .55) * .8)));
+          transformed.xz += normalize(-aDano.xy + vec2(1e-4)) * aDano.z * dk; transformed.y -= aDano.z * dk * .12; vDano = dk * min(1., aDano.z * 6.);
         }`)
       .replace('#include <color_vertex>', `#include <color_vertex>
         vCls = aCls; vInst = aInst; vLP = position; vLNl = normal;
         if (aCls > .5) vColor = color.rgb; else vColor *= .66;   // só a lataria recebe a cor do carro
         if (aCls > 2.5) vColor = vec3(.015, .02, .024);          // vidro da versão de longe`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl; uniform float uWetC, uTimeC;
+        varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl; varying float vDano; uniform float uWetC, uTimeC;
         float hC(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
         float nC(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
           return mix(mix(mix(hC(i), hC(i+vec3(1,0,0)), f.x), mix(hC(i+vec3(0,1,0)), hC(i+vec3(1,1,0)), f.x), f.y), mix(mix(hC(i+vec3(0,0,1)), hC(i+vec3(1,0,1)), f.x), mix(hC(i+vec3(0,1,1)), hC(i+vec3(1,1,1)), f.x), f.y), f.z); }
@@ -101,9 +108,10 @@ function matCarro(){
           }
         #endif`)
       .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+        material.diffuseColor = mix(material.diffuseColor, material.diffuseColor * .42 + vec3(.025), vDano * .8); material.roughness = mix(material.roughness, .75, vDano);      // tinta riscada e fosca no amassado
         #ifdef USE_CLEARCOAT
           if (vCls > .5) material.clearcoat = 0.;
-          material.clearcoat *= (1. - max(dustC, rustC)) * (1. - fadeC * .88);
+          material.clearcoat *= (1. - max(dustC, rustC)) * (1. - fadeC * .88) * (1. - vDano);
           material.clearcoatRoughness = mix(material.clearcoatRoughness, .4, max(fadeC, vInst.w * .12));
         #endif`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
@@ -119,8 +127,9 @@ function matCarro(){
 function matVidro(minA = .42, cor = 0x0a1013, env = 1.6){
   const m = new THREE.MeshPhysicalMaterial({ color: cor, metalness: 0, roughness: .03, transparent: true, opacity: .5, depthWrite: false, envMapIntensity: env });
   return lit(m, (s) => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMov;').replace('#include <begin_vertex>', `#include <begin_vertex>
-      { float pa = aMov.z; vec2 pd = transformed.xy - vec2(0., .32); transformed.xy = vec2(0., .32) + vec2(cos(pa)*pd.x - sin(pa)*pd.y, sin(pa)*pd.x + cos(pa)*pd.y); }`);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMov; attribute vec4 aDano;').replace('#include <begin_vertex>', `#include <begin_vertex>
+      { float pa = aMov.z; vec2 pd = transformed.xy - vec2(0., .32); transformed.xy = vec2(0., .32) + vec2(cos(pa)*pd.x - sin(pa)*pd.y, sin(pa)*pd.x + cos(pa)*pd.y); }
+      if (aDano.z > 0.){ float dk = smoothstep(aDano.w, aDano.w * .2, length(vec3(transformed.xz - aDano.xy, (transformed.y - .55) * .8))); transformed.xz += normalize(-aDano.xy + vec2(1e-4)) * aDano.z * dk; transformed.y -= aDano.z * dk * .12; }`);
     s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
       float frV = pow(1. - abs(dot(normalize(vViewPosition), normal)), 3.);
       gl_FragColor.a = mix(${minA.toFixed(2)}, .97, frV);                         // de frente deixa ver o interior; de lado vira espelho do céu`);
@@ -150,9 +159,9 @@ export async function makeCars(scene, veh){
   const modelos = lista.map((m, k) => {
     const n = Math.max(1, carros.filter((c) => c.model === k).length), raiz = glbs[k].scene, perto = raiz.getObjectByName('perto'), longe = raiz.getObjectByName('longe');
     const mk = (g, mat) => { if (!g) return null; const im = new THREE.InstancedMesh(g, mat, n); im.frustumCulled = false; im.userData.part = 'carros'; im.count = 0; im.setColorAt(0, col.set(1, 1, 1)); scene.add(im); return im; };
-    const vid = mk(junta(perto, ['vidro'], n), m.tipo === 3 ? mViBus : mVi); if (vid) vid.renderOrder = 3;
+    const vid = mk(junta(perto, ['vidro'], n, m.invertido), m.tipo === 3 ? mViBus : mVi); if (vid) vid.renderOrder = 3;
     let letreiro = null; const lt = m.letreiro || LETREIRO[m.id]; if (m.tipo === 3 && lt){ const g = new THREE.PlaneGeometry(lt[2], lt[3]); g.rotateY(Math.PI / 2); g.translate(lt[0], lt[1], 0); g.setAttribute('aLin', new THREE.InstancedBufferAttribute(new Float32Array(n), 1)); letreiro = new THREE.InstancedMesh(g, matLetreiro, n); letreiro.frustumCulled = false; letreiro.count = 0; letreiro.userData.part = 'carros'; scene.add(letreiro); }
-    return { info: m, perto: mk(junta(perto, ['pintura', 'luz', 'resto'], n), mOp), vidro: vid, longe: mk(junta(longe, ['pintura', 'luz', 'resto', 'vidro'], n), mOp), letreiro, np: 0, nl: 0 };
+    return { info: m, perto: mk(junta(perto, ['pintura', 'luz', 'resto'], n, m.invertido), mOp), vidro: vid, longe: mk(junta(longe, ['pintura', 'luz', 'resto', 'vidro'], n, m.invertido), mOp), letreiro, np: 0, nl: 0 };
   });
   let motoristas = null; const MB = new THREE.Matrix4();
   const tris = (im) => im ? im.geometry.index.count / 3 : 0;
@@ -172,7 +181,7 @@ export async function makeCars(scene, veh){
       for (const c of carros){ const m = modelos[c.model]; if (!m.letreiro) continue; matriz(c, M); m.letreiro.setMatrixAt(m.nt, M); m.letreiro.geometry.attributes.aLin.array[m.nt] = (c.linha ?? (c.linha = Math.floor(Math.abs(Math.sin(c.x0 ?? (c.x0 = c.x)) * 9973) % 4))); m.nt++; }
       for (const m of modelos) if (m.letreiro){ m.letreiro.count = m.nt; m.letreiro.instanceMatrix.needsUpdate = true; m.letreiro.geometry.attributes.aLin.needsUpdate = true; }
       const grava = (im, k, c) => { if (!im) return; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 3] = c.fora ? 0 : (c.rod || 0) % 2000; mv.array[k * 3 + 1] = c.steer || 0; mv.array[k * 3 + 2] = c.pitch || 0;
-        const r4 = im.geometry.attributes.aRod4, s4 = im.geometry.attributes.aSus4; if (r4){ for (let w = 0; w < 4; w++){ r4.array[k * 4 + w] = c.rod4 ? c.rod4[w] : 0; s4.array[k * 4 + w] = c.sus4 ? c.sus4[w] : 0; } } };
+        const r4 = im.geometry.attributes.aRod4, s4 = im.geometry.attributes.aSus4; if (r4){ for (let w = 0; w < 4; w++){ r4.array[k * 4 + w] = c.rod4 ? c.rod4[w] : 0; s4.array[k * 4 + w] = c.sus4 ? c.sus4[w] : 0; } } const dn = im.geometry.attributes.aDano; if (dn){ for (let w = 0; w < 4; w++) dn.array[k * 4 + w] = c.dano ? c.dano[w] : 0; } };
       const deperto = [];
       for (const c of carros){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dy = cam.position.y, perto = dx * dx + dz * dz + dy * dy < PERTO2;
@@ -182,7 +191,7 @@ export async function makeCars(scene, veh){
       // os carros de perto entram de novo no fim da lista do modelo leve: é ele que aparece no reflexo do chão (ver reflexo())
       for (const m of modelos) m.nr = m.nl;
       for (const c of deperto){ const m = modelos[c.model]; matriz(c, M); col.setHex(c.col); grava(m.longe, m.nr++, c); }
-      for (const m of modelos) for (const [im, n] of [[m.perto, m.np], [m.vidro, m.np], [m.longe, m.nl]]){ if (!im) continue; im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.geometry.attributes.aInst.needsUpdate = true; im.geometry.attributes.aMov.needsUpdate = true; if (im.geometry.attributes.aRod4){ im.geometry.attributes.aRod4.needsUpdate = true; im.geometry.attributes.aSus4.needsUpdate = true; } }
+      for (const m of modelos) for (const [im, n] of [[m.perto, m.np], [m.vidro, m.np], [m.longe, m.nl]]){ if (!im) continue; im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.geometry.attributes.aInst.needsUpdate = true; im.geometry.attributes.aMov.needsUpdate = true; if (im.geometry.attributes.aRod4){ im.geometry.attributes.aRod4.needsUpdate = true; im.geometry.attributes.aSus4.needsUpdate = true; im.geometry.attributes.aDano.needsUpdate = true; } }
     },
     // passada do reflexo do chão: nenhum modelo detalhado, todos os carros no modelo leve
     reflexo(dentro){ for (const m of modelos){ if (m.nr === undefined) continue; if (m.perto) m.perto.count = dentro ? 0 : m.np; if (m.vidro) m.vidro.count = dentro ? 0 : m.np; if (m.longe) m.longe.count = dentro ? m.nr : m.nl; } },

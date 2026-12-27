@@ -358,12 +358,13 @@
    "tipo": "adulto",
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_06.jpg",
-   "uso": "rua",
+   "uso": "tradicional",
    "clima": "neutro",
    "passo": [
     0.981,
     1.21
-   ]
+   ],
+   "motivo": "traje tradicional ou religioso (túnica comprida, lenço ou cobertura de cabeça): existe em São Paulo, mas é raro na avenida; peso bem pequeno no sorteio, sem ligação com papel nenhum"
   },
   {
    "nome": "Female_Adult_07",
@@ -410,12 +411,13 @@
    "tipo": "adulto",
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_10.jpg",
-   "uso": "rua",
+   "uso": "tradicional",
    "clima": "neutro",
    "passo": [
     0.981,
     1.21
-   ]
+   ],
+   "motivo": "traje tradicional ou religioso (túnica comprida, lenço ou cobertura de cabeça): existe em São Paulo, mas é raro na avenida; peso bem pequeno no sorteio, sem ligação com papel nenhum"
   },
   {
    "nome": "Female_Adult_11",
@@ -722,12 +724,13 @@
    "tipo": "adulto",
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_15.jpg",
-   "uso": "rua",
+   "uso": "tradicional",
    "clima": "neutro",
    "passo": [
     0.836,
     0.835
-   ]
+   ],
+   "motivo": "traje tradicional ou religioso (túnica comprida, lenço ou cobertura de cabeça): existe em São Paulo, mas é raro na avenida; peso bem pequeno no sorteio, sem ligação com papel nenhum"
   },
   {
    "nome": "Male_Adult_16",
@@ -774,12 +777,13 @@
    "tipo": "adulto",
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_19.jpg",
-   "uso": "rua",
+   "uso": "tradicional",
    "clima": "neutro",
    "passo": [
     0.836,
     0.835
-   ]
+   ],
+   "motivo": "traje tradicional ou religioso (túnica comprida, lenço ou cobertura de cabeça): existe em São Paulo, mas é raro na avenida; peso bem pequeno no sorteio, sem ligação com papel nenhum"
   },
   {
    "nome": "Male_Adult_20",
@@ -800,12 +804,13 @@
    "tipo": "adulto",
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_21.jpg",
-   "uso": "rua",
+   "uso": "tradicional",
    "clima": "neutro",
    "passo": [
     0.836,
     0.835
-   ]
+   ],
+   "motivo": "traje tradicional ou religioso (túnica comprida, lenço ou cobertura de cabeça): existe em São Paulo, mas é raro na avenida; peso bem pequeno no sorteio, sem ligação com papel nenhum"
   },
   {
    "nome": "Medical_Female_01",
@@ -1050,6 +1055,7 @@
   "cozinha": "uniforme de cozinha: proporção pequena",
   "jardinagem": "macacão, luva e bota de borracha: proporção pequena, de dia",
   "reservado": "uniforme com texto em inglês ou distintivo genérico: fora do sorteio até a textura ser refeita",
-  "fora": "não cabe na avenida: fora do sorteio"
+  "fora": "não cabe na avenida: fora do sorteio",
+  "tradicional": "traje tradicional ou religioso: raro (partida: no máximo 1 em cada 300 pessoas, estimativa a calibrar); a regra olha só a roupa, como nas outras categorias"
  }
 }

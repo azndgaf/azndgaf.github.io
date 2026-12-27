@@ -1,6 +1,6 @@
 // Motorista nos carros e ônibus e piloto na moto: um avatar de verdade (Rocketbox, MIT) posto sentado por cálculo (pernas e braços levados até pedais, estribos, volante e guidão)
 // e "congelado" numa malha sem esqueleto, que é desenhada por instância junto de cada veículo perto da câmera. Custa como um objeto parado, não como uma pessoa animada.
-import { THREE, std } from './shared.js?v=40';
+import { THREE, std } from './shared.js?v=41';
 
 // medidas em metros a partir do quadril: [para a frente, para cima, para o lado]. recl = inclinação do tronco (positivo deita para trás). Estimadas; ajuste por modelo em carros.json ("banco").
 export const POSES = {
@@ -68,7 +68,7 @@ export function sentar(grupo, pose){
 
 // três pessoas diferentes para dirigir (roupa comum, nada de uniforme de cozinha ou hospital), cada uma nas três poses
 export function fazMotoristas(people){
-  const comum = new Set(['adulto', 'negócios', 'entrega', 'esporte']), ordem = people.avatares.map((a, i) => i).sort((a, b) => (comum.has(people.avatares[b].tipo) ? 1 : 0) - (comum.has(people.avatares[a].tipo) ? 1 : 0)).slice(0, 3);
+  const comum = new Set(['adulto', 'negócios', 'entrega', 'esporte']), nota = (x) => (x.uso === 'rua' || x.uso === 'social' ? 2 : 0) + (comum.has(x.tipo) ? 1 : 0), ordem = people.avatares.map((a, i) => i).sort((a, b) => nota(people.avatares[b]) - nota(people.avatares[a])).slice(0, 3);      // quem dirige veste roupa comum de rua ou social: uniforme, roupa de treino e traje tradicional não entram no sorteio de motorista e piloto enquanto houver alternativa
   const def = { carro: [], onibus: [], moto: [] };
   for (const a of ordem){ const g = people.groups.find((x) => x.avatar === a && x.idle) || people.groups.find((x) => x.avatar === a); for (const k of Object.keys(def)) def[k].push(sentar(g, POSES[k])); }
   return def;
