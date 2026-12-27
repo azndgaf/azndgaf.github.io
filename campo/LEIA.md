@@ -50,5 +50,5 @@ No repositório do jogo: `git fetch origin campo` e `git show origin/campo:campo
 | `distancia-e-sumico.md` | Carros ao longe: degraus de modelo, troca sem corte, sumiço distante |
 | `expansao-cidade.md` | Ordem para expandir: blocos, Consolação, Brigadeiro, Paraíso, Augusta |
 | `qualidade-blender.md` | Esteira do Blender: capacete, carros, texturas assadas, portão de qualidade |
-| `sons-reais.json` | 68 gravações reais em domínio público (motor, freio, pneu, ônibus, moto, cabine, batida) |
+| `sons-reais.json` | 67 gravações reais em domínio público (motor, freio, pneu, ônibus, moto, cabine, batida) |
 | `personagem.md` | Criação de personagem realista, com rosto esculpido ao vivo |
