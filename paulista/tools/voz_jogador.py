@@ -3,7 +3,7 @@
 CONFIRMAR=nao: so lista (nao gasta nada) e grava a lista em amostras/jogador_lista.json.
 CONFIRMAR=sim: grava a mesma fala de teste nas candidatas escolhidas em data/voz_jogador.json, em Opus de 96 kbit/s.
 NUNCA adiciona voz a conta (o escritorio sorteia narrador entre as vozes da conta): a voz da biblioteca e usada direto pelo codigo dela."""
-import json, os, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = 'https://api.elevenlabs.io'
 CHAVE = os.environ.get('ELEVENLABS_API_KEY', '')
@@ -42,13 +42,20 @@ FRASE = cfg.get('frase') or 'E aí, beleza? Esse ônibus demora sempre assim? Ô
 
 if not CONFIRMAR:
     elenco = {v['id'] for v in json.load(open(os.path.join(AQUI, '..', 'data', 'vozes.json'), encoding='utf-8'))['vozes']}
-    lista, visto, chaves = [], set(), None
+    lista, visto, chaves, completo = [], set(), None, True
     for sexo in ('male', 'female'):
-        for pag in range(30):
-            try:
-                d = req('/v1/shared-voices?' + urllib.parse.urlencode({'page_size': 100, 'language': 'pt', 'category': 'professional', 'gender': sexo, 'page': pag}))
-            except Exception as e:  # noqa: BLE001
-                print('biblioteca falhou:', e); break
+        for pag in range(60):
+            d = None
+            for tent in range(8):   # a biblioteca limita pedidos seguidos: espera e tenta de novo
+                try:
+                    d = req('/v1/shared-voices?' + urllib.parse.urlencode({'page_size': 100, 'language': 'pt', 'category': 'professional', 'gender': sexo, 'page': pag})); break
+                except Exception as e:  # noqa: BLE001
+                    if '429' not in str(e):
+                        print('biblioteca falhou:', e); break
+                    time.sleep(15 + tent * 10)
+            if d is None:
+                print(f'PAREI NA PAGINA {pag} de {sexo}: lista INCOMPLETA.'); completo = False; break
+            time.sleep(1.2)
             for v in d.get('voices', []):
                 if chaves is None:
                     chaves = sorted(v.keys()); print('Campos que a biblioteca devolve por voz:', ', '.join(chaves))
@@ -69,7 +76,7 @@ if not CONFIRMAR:
         for v in L[:45]:
             print(f"  {v['letras_ano']:>11} letras/ano | {v['adicionaram']:>6} adicionaram | {v['idade']:<11} | taxa {v['taxa']} | aviso {v['aviso_dias']} | {'ELENCO ' if v['no_elenco'] else ''}{v['nome']} | {v['uso']} | {v['jeito']} | {v['descr'][:150]}")
     os.makedirs(os.path.join(SAIDA, 'amostras'), exist_ok=True)
-    json.dump({'modelo': MODELO, 'creditos_livres': livres, 'vozes': lista}, open(os.path.join(SAIDA, 'amostras', 'jogador_lista.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    json.dump({'modelo': MODELO, 'creditos_livres': livres, 'completo': completo, 'vozes': lista}, open(os.path.join(SAIDA, 'amostras', 'jogador_lista.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(f"\nLista gravada com {len(lista)} vozes. NADA FOI GERADO (so conferencia)."); sys.exit(0)
 
 # ---------- gravacao das candidatas escolhidas
