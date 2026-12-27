@@ -95,6 +95,8 @@ const FVERT = /* glsl */`attribute vec4 aInfo; varying vec3 vW; varying vec3 vN;
 const facadeMat = new THREE.ShaderMaterial({
   uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 }, ...ENVU(), uTex: U.tex, uCloudF: U.cloud,
     tEnvN: { value: hdr('hdri/noite_urbana/hdri.hdr') }, tEnvO: { value: hdr('hdri/dia_nublado/hdri.hdr') }, tEnvS: { value: hdr('hdri/dia_sol/hdri.hdr') },
+    tWcon: { value: tex('tex/concreto/cor.jpg', true) }, tWreb: { value: tex('tex/reboco/cor.jpg', true) }, tWpas: { value: tex('tex/pastilha/cor.jpg', true) }, tWgra: { value: tex('tex/granito/cor.jpg', true) },
+    tDoor: { value: tex('tex/porta_aco/cor.jpg', true) }, tGlass: { value: tex('acg/fachada_a/cor.jpg', true) }, tFarE: { value: tex('acg/fachada_b/emissao.jpg', true) },
     uPoi: { value: POIS.map(([x, sd, cat, hw]) => new THREE.Vector4(x, sd, cat, hw)) }, uPoiB: { value: POIS.map((p) => p[4] ?? -1) } },
   vertexShader: FVERT,
   fragmentShader: /* glsl */`varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vI;
@@ -102,7 +104,7 @@ const facadeMat = new THREE.ShaderMaterial({
     uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI];
     ${NOISE} ${LAMP} ${LEDG} ${FOGU}
     ${EQUI}
-    uniform sampler2D tEnvN, tEnvO, tEnvS; uniform float uTex, uCloudF;
+    uniform sampler2D tEnvN, tEnvO, tEnvS, tWcon, tWreb, tWpas, tWgra, tDoor, tGlass, tFarE; uniform float uTex, uCloudF;
     // o que o vidro reflete: de dia o céu fotografado (HDRI), à noite o brilho da cidade com um resto das luzes do panorama noturno
     vec3 skyRef(vec3 r){ vec3 c = mix(uFogColor*1.25, uFogColor*.8, smoothstep(0.,.7,r.y)); c += (vec3(.07,.074,.082)*uLampOn + uAmb*.12*uDay)*smoothstep(.05,-.5,r.y);
       if(uTex > .5){ vec2 q = equi(r); c += min(textureLod(tEnvN, q, 4.).rgb, vec3(4.))*.05*(1.-uDay);
@@ -117,6 +119,7 @@ const facadeMat = new THREE.ShaderMaterial({
       return acc; }
     void main(){
       float seed = floor(vI.x*1024.+.5)/1024.; int style = int(vI.y+.5); float FW = vI.z, FH = vI.w;
+      vec2 wx = dFdx(vUv), wy = dFdy(vUv);        // derivadas da parede, tiradas fora dos desvios
       vec3 N = normalize(vN); vec3 Vv = cameraPosition - vW; float dist = length(Vv); vec3 V = Vv/dist;
       float h1 = hash21(vec2(seed*91.7,3.1)), h2 = hash21(vec2(seed*37.3,9.2)), h3 = hash21(vec2(seed*11.3,5.5));
       // luz: brilho do céu nublado, postes, LED da FIESP e o rebatido quente da rua
@@ -181,6 +184,15 @@ const facadeMat = new THREE.ShaderMaterial({
         float streak = smoothstep(.45,.8,vnoise(vec2(vUv.x*2.3+seed*40., vUv.y*.11)));
         float drip = (style==0||style==2||style==7) ? smoothstep(wr.z, wr.z-.25, f.y)*smoothstep(.35,.7,vnoise(vec2(vUv.x*5.+seed*7., id.y))) : 0.;
         vec3 alb = wallC*grime*(1.-.35*streak)*(1.-.45*drip)*mix(.55,1.,smoothstep(0.,7.,vW.y));
+        if(uTex > .5 && style != 1){
+          // material fotografado por tipo de prédio: granito escuro, pastilha, reboco pintado ou concreto aparente
+          vec3 wt;
+          if(darkStone) wt = textureGrad(tWgra, vUv/2.4, wx/2.4, wy/2.4).rgb*13.;
+          else if(style==7 || (style==0 && h1 > .5)) wt = textureGrad(tWpas, vUv/1.3, wx/1.3, wy/1.3).rgb*12.;
+          else if(gf || h2 > .5) wt = textureGrad(tWreb, vUv/3.2, wx/3.2, wy/3.2).rgb*2.7;
+          else wt = textureGrad(tWcon, vUv/3., wx/3., wy/3.).rgb*4.4;
+          alb *= wt;
+        }
         float seam = (style==0||style==2||style==5) ? smoothstep(.03,0.,min(min(f.x,1.-f.x)*cs.x, min(f.y,1.-f.y)*cs.y))*(1.-clamp(fwc.x*6.,0.,1.)) : 0.;
         alb *= 1.-.4*seam;
         if(style==7 || (style==0 && h1 > .5)){ vec2 tg = fract(vUv/.06); alb *= 1.-.25*smoothstep(.12,0.,min(tg.x,tg.y))*(1.-clamp(fwidth(vUv.x)*40.,0.,1.)); }   // pastilha
@@ -219,6 +231,8 @@ const facadeMat = new THREE.ShaderMaterial({
           vec3 room;
           if(uSimple > .5 || kd > .97){
             room = lc*b*.5;          // caminho barato: reflexo no chão e prédios muito distantes
+            // de longe, as janelas acesas vêm de uma foto de fachada à noite (uma fileira da foto por andar)
+            if(uTex > .5 && !gf && !resid) room = mix(room, texture2D(tFarE, vec2(vUv.x/38. + seed*7., c.y/16. + seed*3.)).rgb*(1.1+1.6*h3), .85);
           } else {
             // interior mapping: um raio entra pela janela e bate em parede, teto ou piso de uma sala imaginária
             vec3 d = vec3(dot(-V,T), -V.y, dot(-V,N));
@@ -253,7 +267,7 @@ const facadeMat = new THREE.ShaderMaterial({
               else sc = vec3(.16,.14,.12)*(1.6+.6*hp.z);
             } else sc = gf ? vec3(.3,.28,.26) : vec3(.5,.48,.45);
             room = sc*lc*b*mix(1.,.5,-hp.z)*(gf ? .62 : 1.25);
-            room = mix(room, lc*b*.5, kd) + sc*vec3(.004,.005,.008)*(1.-on);
+            room = mix(room, (uTex > .5 && !gf && !resid) ? texture2D(tFarE, vec2(vUv.x/38. + seed*7., c.y/16. + seed*3.)).rgb*(1.1+1.6*h3) : lc*b*.5, kd) + sc*vec3(.004,.005,.008)*(1.-on);
             if(on < .5 && r2 > .88 && resid) room += vec3(.2,.3,.55)*(.25+.75*vnoise(vec2(uTime*4.+r1*50.,r2*9.)))*.3;
             if(!gf){
               if(resid){ float cur = step(.5-.3*hash21(rid+31.), abs(w.x-.5)); room = mix(room, (lc*b*.55+vec3(.008))*vec3(.9,.84,.74), cur*step(.3,r3)); }
@@ -268,12 +282,15 @@ const facadeMat = new THREE.ShaderMaterial({
           }
           room *= mix(1., gf ? .55 : .2, uDay);          // de dia o interior some atrás do reflexo do céu
           vec3 glass = room*(1.-fr) + skyRef(Rg)*fr*1.3 + uSunCol*pow(max(dot(Rg,uSunDir),0.),220.)*1.5;
+          // pele de vidro: cada painel pega o tom do painel correspondente numa foto de fachada envidraçada
+          if(uTex > .5 && style == 1){ vec3 gt = textureGrad(tGlass, c/vec2(16.,10.), wx/(cs*vec2(16.,10.)), wy/(cs*vec2(16.,10.))).rgb*12.; glass = glass*mix(vec3(1.), gt, .65) + gt*light*.012; }
           if(kd < .6 && vW.y < 45. && uSimple < .5) glass += lampSpec(vW,Rg)*(.25+.75*fr)*(1.-kd);
           if(shut){
             // porta de aço, às vezes pichada
             float rph = vUv.y*52.;
             vec3 s0 = r3 < .4 ? vec3(.11,.115,.125) : (r3 < .6 ? vec3(.05,.09,.07) : (r3 < .8 ? vec3(.07,.09,.14) : vec3(.2,.19,.16)));
             vec3 sa = s0*mix(.7+.3*sin(rph), .85, clamp(fwidth(rph)*.6,0.,1.))*grime;
+            if(uTex > .5) sa *= textureGrad(tDoor, vUv.yx/1.3, wx.yx/1.3, wy.yx/1.3).rgb*2.35;        // chapa ondulada fotografada, com as ondas na horizontal
             float tg = texture2D(uSigns, vec2((floor(r1*4.)+clamp(w.x*1.1-.05,0.,1.))/4., (clamp(w.y*1.6-.3,0.,1.) + 1. - step(.5,r3))/16.)).r;
             sa = mix(sa, pal(r3*3.)*.5+.2, tg*step(.5,hash21(rid+41.))*.85);
             glass = sa*light;
@@ -389,19 +406,36 @@ function fillRow(side, x0, x1, zf = L.BL, shop = true, hMin = 42, hVar = 115){
 }
 
 /* ---------- texturas dos marcos ---------- */
+// MASP: caixa de vidro escuro com montantes verticais; cada imagem cobre 23,2 m de fachada (20 montantes) pela altura da caixa
 function maspTex(){
-  const W = 2048, H = 512, A = cv(W, H), E = cv(W, H), a = A.getContext('2d'), e = E.getContext('2d');
-  a.fillStyle = '#0d1114'; a.fillRect(0, 0, W, H); e.fillStyle = '#000'; e.fillRect(0, 0, W, H);
-  const g = e.createLinearGradient(0, 0, 0, H / 2); g.addColorStop(0, '#fff3da'); g.addColorStop(1, '#e8c794');
-  e.fillStyle = g; e.globalAlpha = .9; e.fillRect(0, 0, W, H / 2);
-  for (let i = 0; i < 16; i++){ e.globalAlpha = .12 + R() * .6; e.fillStyle = R() < .7 ? '#ffe9c8' : '#dcebff'; e.fillRect(i * W / 16, H / 2, W / 16, H / 2); }
-  e.globalAlpha = .6; e.fillStyle = '#000';
-  for (let i = 0; i < 46; i++){ const x = R() * W, h = 40 + R() * 60; e.fillRect(x, H * .46 - h, 16 + R() * 22, h); }
-  e.globalAlpha = .35; for (let i = 0; i < 30; i++) e.fillRect(R() * W, H * .98 - 60 - R() * 80, 20 + R() * 60, 140);
-  e.globalAlpha = 1; a.fillStyle = '#2a2f33';
-  for (let i = 0; i <= 56; i++){ const x = i * W / 56; e.fillStyle = 'rgba(0,0,0,.85)'; e.fillRect(x - 1.5, 0, 3, H); a.fillRect(x - 1.5, 0, 3, H); }
-  e.fillStyle = '#000'; e.fillRect(0, H / 2 - 9, W, 18);
-  return [tx(A, false), tx(E, false)];
+  const W = 2048, H = 1024, A = cv(W, H), E = cv(W, H), a = A.getContext('2d'), e = E.getContext('2d');
+  const ga = a.createLinearGradient(0, 0, 0, H); ga.addColorStop(0, '#1b2629'); ga.addColorStop(.5, '#131b1e'); ga.addColorStop(1, '#10171a'); a.fillStyle = ga; a.fillRect(0, 0, W, H);
+  e.fillStyle = '#000'; e.fillRect(0, 0, W, H);
+  // luz interna fraca e irregular das galerias, vista através do vidro
+  for (const [y0, y1] of [[.04, .46], [.54, .96]]) for (let i = 0; i < 20; i++){
+    const x = i * W / 20, k = R(); if (k < .35) continue;
+    const g = e.createLinearGradient(0, y0 * H, 0, y1 * H); g.addColorStop(0, `rgba(255,236,200,${(.1 + k * .32).toFixed(2)})`); g.addColorStop(1, `rgba(255,226,180,${(.03 + k * .1).toFixed(2)})`);
+    e.fillStyle = g; e.fillRect(x, y0 * H, W / 20, (y1 - y0) * H);
+    if (R() < .5){ e.fillStyle = 'rgba(0,0,0,.55)'; e.fillRect(x + 20 + R() * 40, (y1 - .09 - R() * .12) * H, 14 + R() * 30, .2 * H); }
+  }
+  for (let i = 0; i < 240; i++){ a.fillStyle = `rgba(190,215,220,${(R() * .05).toFixed(3)})`; a.fillRect(R() * W, R() * H, 2 + R() * 3, 30 + R() * 200); }      // escorridos de chuva no vidro
+  for (let i = 0; i <= 20; i++){ const x = i * W / 20; a.fillStyle = '#07090a'; a.fillRect(x - 5, 0, 10, H); e.fillStyle = '#000'; e.fillRect(x - 6, 0, 12, H); }
+  a.fillStyle = '#0a0d0e'; a.fillRect(0, H * .5 - 16, W, 32); e.fillStyle = '#000'; e.fillRect(0, H * .5 - 18, W, 36);
+  const ta = tx(A, false), te = tx(E, false); ta.wrapS = te.wrapS = THREE.RepeatWrapping; return [ta, te];
+}
+// UV em metros a partir da posição e da normal, para as fotos não esticarem em peças de tamanhos diferentes
+function worldUV(g, s){
+  const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++){ const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+    if (ay > ax && ay > az) uv.setXY(i, p.getX(i) / s, p.getZ(i) / s); else if (ax > az) uv.setXY(i, p.getZ(i) / s, p.getY(i) / s); else uv.setXY(i, p.getX(i) / s, p.getY(i) / s); }
+  return g;
+}
+// material padrão com foto: a cor pedida é dividida pela média da foto, para o tom final continuar o mesmo
+const AVG = { 'tex/concreto': .23, 'tex/concreto_piso': .16, 'tex/reboco': .37, 'tex/metal': .035, 'tex/folhagem': .22, 'acg/porta_enrolar': .33, 'tex/granito': .077 };
+function stdFoto(hex, dir, o = {}, normal = false){
+  const c = new THREE.Color(hex).multiplyScalar(1 / AVG[dir]); const m = std({ ...o, color: c, map: tex(dir + '/cor.jpg', true) });
+  if (normal){ m.normalMap = tex(dir + '/normal.jpg'); m.normalScale = new THREE.Vector2(.8, .8); }
+  return m;
 }
 function pietroTex(){
   // térreo de vidro com 8 m de pé-direito; acima, chapa metálica perfurada (masp.org.br)
@@ -704,11 +738,11 @@ export function buildCity(scene, camera){
 
   /* materiais e malhas */
   const MAT = {
-    plain: std({ color: 0x2c2d31, roughness: .6, metalness: .15 }),
-    concrete: std({ color: 0x77746e, roughness: .78 }),
-    stone: std({ color: 0x4a4640, roughness: .85 }),
-    iron: std({ color: 0x0b0c0d, roughness: .45, metalness: .6 }),
-    red: std({ color: 0xc2141d, roughness: .3, emissive: 0x6e0c10 }),
+    plain: stdFoto(0x2c2d31, 'acg/porta_enrolar', { roughness: .55, metalness: .3 }),
+    concrete: stdFoto(0x77746e, 'tex/concreto', { roughness: .78 }, true),
+    stone: stdFoto(0x4a4640, 'tex/concreto_piso', { roughness: .85 }),
+    iron: stdFoto(0x0b0c0d, 'acg/porta_enrolar', { roughness: .45, metalness: .6 }),
+    red: stdFoto(0xc2141d, 'tex/concreto', { roughness: .45, emissive: 0x3a0608 }),
     lampHead: glow(7.7, 8.5, 9), downLight: glow(7, 6, 4.4), warmStrip: glow(1.0, .78, .48), lobbyGlow: glow(.5, .4, .26),
     glass: new THREE.MeshStandardMaterial({ color: 0x9fb4c0, roughness: .05, metalness: .2, transparent: true, opacity: .16, depthWrite: false }),
     metro: new THREE.MeshBasicMaterial({ map: textTex('METRÔ', '#0b2a6b', '#fff'), color: new THREE.Color(2.2, 2.2, 2.2) }),
@@ -720,16 +754,21 @@ export function buildCity(scene, camera){
     signE: new THREE.MeshBasicMaterial({ map: signETex(), color: new THREE.Color(.75, .75, .75) }),
     boothSign: new THREE.MeshBasicMaterial({ map: textTex('BASE COMUNITÁRIA', '#0d2c5e', '#fff', 26), color: new THREE.Color(1.3, 1.3, 1.3) }),
     infoSign: new THREE.MeshBasicMaterial({ map: textTex('INFORMAÇÕES TURÍSTICAS', '#0a6b57', '#fff', 20), color: new THREE.Color(1.3, 1.3, 1.3) }),
-    booth: std({ color: 0xb9bcc0, roughness: .5, metalness: .1 }), soil: std({ color: 0x120d09, roughness: 1 }),
-    steel: std({ color: 0x8d9197, roughness: .3, metalness: .85 }), bronze: std({ color: 0x1d241c, roughness: .45, metalness: .7 }),
+    booth: stdFoto(0xb9bcc0, 'tex/reboco', { roughness: .5, metalness: .1 }), soil: stdFoto(0x120d09, 'tex/folhagem', { roughness: 1 }),
+    steel: stdFoto(0x8d9197, 'acg/porta_enrolar', { roughness: .3, metalness: .85 }), bronze: stdFoto(0x1d241c, 'tex/metal', { roughness: .45, metalness: .7 }),
     polyGlow: glow(1.1, .9, .6, { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
   };
-  { const [m, e] = maspTex(); MAT.maspGlass = std({ map: m, emissiveMap: e, emissive: 0xffffff, emissiveIntensity: 1.5, roughness: .1, metalness: .3 }); }
+  { const [m, e] = maspTex(); MAT.maspGlass = std({ map: m, emissiveMap: e, emissive: 0xffffff, emissiveIntensity: 1.1, roughness: .06, metalness: .55 }); }
   { const [m, e] = pietroTex(); MAT.pietro = std({ map: m, emissiveMap: e, emissive: 0xffffff, emissiveIntensity: 1.3, roughness: .45, metalness: .65 }); }
   for (let i = 0; i < 4; i++) MAT['ad' + i] = new THREE.MeshBasicMaterial({ map: adTex(i), color: new THREE.Color(1.0, 1.0, 1.0) });
   for (const [k, dk] of [['metro', .45], ['banca', .5], ['stair', .25], ['boothSign', .6], ['infoSign', .6], ['ad0', .6], ['ad1', .6], ['ad2', .6], ['ad3', .6]]) nightGlows.push([MAT[k], MAT[k].color.clone(), dk]);
   for (const k of ['maspGlass', 'pietro']) nightEmis.push([MAT[k], MAT[k].emissiveIntensity, .12]);
-  for (const k in G){ const m = new THREE.Mesh(mergeGeometries(G[k]), MAT[k]); m.matrixAutoUpdate = false; if (k === 'glass') m.renderOrder = 2; scene.add(m); }
+  const UVS = { plain: 1.2, concrete: 3, stone: 2, iron: 1.2, red: 3, booth: 3, soil: 3, steel: 1.2, bronze: .8 };
+  for (const k in G){
+    const geo = mergeGeometries(G[k]); if (UVS[k]) worldUV(geo, UVS[k]);
+    if (k === 'maspGlass'){ const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (Math.abs(n.getZ(i)) > .5 ? p.getX(i) : p.getZ(i)) / 23.2, (p.getY(i) - 9.2) / 11.6); }
+    const m = new THREE.Mesh(geo, MAT[k]); m.matrixAutoUpdate = false; if (k === 'glass') m.renderOrder = 2; scene.add(m);
+  }
 
   // fachadas: perto (entra no reflexo do chão) e longe (camada 3, fora do reflexo); cada uma com seu pré-passe de profundidade
   for (const [list, layer] of [[FNEAR, 0], [FFAR, 3]]){
