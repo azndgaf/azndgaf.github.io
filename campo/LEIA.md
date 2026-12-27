@@ -13,7 +13,7 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 
 | Arquivo | Conteúdo | Cobertura |
 |---|---|---|
-| `paulista.json` | Avenida Paulista, lote a lote, dos dois lados | de 300 m antes do MASP até 790 m depois, sentido Consolação |
+| `paulista.json` | Avenida Paulista, lote a lote, dos dois lados | de 640 m antes do MASP (parcial até 300 m) até 790 m depois, sentido Consolação |
 | `PENDENTE.md` | O que falta levantar, na ordem | |
 
 ## Formato de um lote

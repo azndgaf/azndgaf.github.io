@@ -3,12 +3,13 @@
  "atualizado": "2026-12-27",
  "cobertura": {
   "feito_m": [
-   -300,
+   -640,
    790
   ],
+  "parcial": "de -640 a -300 só alguns pontos, com confiança baixa ou média; refazer de perto",
   "falta": [
    "Paulista de +790 a +950 (Consolação)",
-   "Paulista de -300 até o começo (Paraíso), cerca de 1,5 km",
+   "Paulista de -640 até o começo (Paraíso), cerca de 900 m",
    "Rua Augusta",
    "Rua da Consolação",
    "Avenida Brigadeiro Luís Antônio"
@@ -697,6 +698,123 @@
    "centro_lng": -46.661636,
    "visto_em": "2026-12-27",
    "confianca": "media"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -390,
+   "x1_m": -330,
+   "lado": "impar",
+   "tipo": "torres em lâmina",
+   "tem_loja_de_rua": false,
+   "descricao": "torres claras em lâmina; pavilhão baixo de vidro escuro com cobertura curva na calçada; totem preto de rua",
+   "centro_lat": -23.563837,
+   "centro_lng": -46.653519,
+   "visto_em": "2026-12-27",
+   "confianca": "baixa"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -450,
+   "x1_m": -390,
+   "lado": "par",
+   "tipo": "torre com brises",
+   "tem_loja_de_rua": false,
+   "descricao": "prédio branco alto com brises horizontais finos de concreto; jardim com árvores e gradil na frente",
+   "centro_lat": -23.564198,
+   "centro_lng": -46.653082,
+   "visto_em": "2026-12-27",
+   "confianca": "media"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -450,
+   "x1_m": -390,
+   "lado": "impar",
+   "tipo": "torres de vidro",
+   "tem_loja_de_rua": false,
+   "descricao": "torres de vidro; pavilhão baixo de vidro azul com escultura vermelha curva na frente; residencial bege; portão e guarita",
+   "centro_lat": -23.564198,
+   "centro_lng": -46.653082,
+   "visto_em": "2026-12-27",
+   "confianca": "media"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -510,
+   "x1_m": -450,
+   "lado": "par",
+   "tipo": "pavilhão baixo",
+   "tem_loja_de_rua": true,
+   "descricao": "pavilhão baixo de vidro atrás de tapume colorido; torres de vidro atrás; palmeiras; faixa de pedestres",
+   "centro_lat": -23.56456,
+   "centro_lng": -46.652646,
+   "visto_em": "2026-12-27",
+   "confianca": "baixa"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -510,
+   "x1_m": -450,
+   "lado": "impar",
+   "tipo": "torres de vidro",
+   "tem_loja_de_rua": false,
+   "descricao": "torres de vidro; ponto de táxi; faixa de pedestres",
+   "centro_lat": -23.56456,
+   "centro_lng": -46.652646,
+   "visto_em": "2026-12-27",
+   "confianca": "baixa"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -545,
+   "x1_m": -535,
+   "lado": "par",
+   "tipo": "rua transversal",
+   "tem_loja_de_rua": false,
+   "descricao": "Alameda Campinas (nome a conferir no mapa)",
+   "centro_lat": -23.564921,
+   "centro_lng": -46.652209,
+   "visto_em": "2026-12-27",
+   "confianca": "media"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -580,
+   "x1_m": -545,
+   "lado": "par",
+   "tipo": "lote arborizado e torres",
+   "tem_loja_de_rua": false,
+   "descricao": "lote com arvoredo denso; torre escura; residencial com varandas marrons",
+   "centro_lat": -23.565056,
+   "centro_lng": -46.652045,
+   "visto_em": "2026-12-27",
+   "confianca": "media"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -580,
+   "x1_m": -520,
+   "lado": "impar",
+   "tipo": "torre e prédio curvo",
+   "tem_loja_de_rua": false,
+   "descricao": "torre cinza alta com bandeiras na entrada; prédio de vidro espelhado de fachada curva",
+   "centro_lat": -23.564981,
+   "centro_lng": -46.652136,
+   "visto_em": "2026-12-27",
+   "confianca": "media"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": -640,
+   "x1_m": -580,
+   "lado": "impar",
+   "tipo": "torres",
+   "tem_loja_de_rua": false,
+   "descricao": "torre de concreto branco em grelha de janelas pequenas; torre estreita escura; árvore grande; pontos de ônibus",
+   "centro_lat": -23.565342,
+   "centro_lng": -46.651699,
+   "visto_em": "2026-12-27",
+   "confianca": "media"
   }
  ],
  "georreferencia": {
@@ -706,5 +824,8 @@
   "lat_por_metro": 6.02e-06,
   "lng_por_metro": -7.28e-06,
   "nota": "origem no eixo da avenida em frente ao MASP; x positivo no sentido da Consolação. Coordenadas aproximadas, para localizar o lote no mapa; a posição final vem dos contornos do mapa aberto."
+ },
+ "numeracao": {
+  "nota": "número do imóvel informado pelo mapa em alguns pontos, para calibrar: x -600 = nº 950; x -540 = nº 1010; x -300 = nº 1274; x 0 = nº 1578; x +300 = nº 1865; x +385 = nº 1947; x +490 = nº 2063"
  }
 }
