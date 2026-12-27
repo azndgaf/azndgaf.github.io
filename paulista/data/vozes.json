@@ -1,20 +1,7 @@
 {
- "comentario": "Elenco de vozes do jogo depois das escolhas do Victor de 27/12/2026 (recados AY, BC e BP), sem repetição pelo identificador. Sexo, idade e sotaque vêm dos rótulos da biblioteca do ElevenLabs; o timbre foi tirado do nome e da descrição de cada voz, não de escuta. Só entram no sorteio as vozes com estado aprovada ou mantida. Recado CB (27/12/2026): Buzunga e Scheila saíram do elenco por decisão do Victor; criança não fala por enquanto, não há voz infantil a procurar.",
+ "comentario": "ELENCO FINAL DA RUA, decidido pelo Victor de ouvido em 27/12/2026 (recados DU e DV): só estas 21 vozes. Lax Whisper é do jogador e Bah é da protagonista: nunca usar em ninguém da rua. Todas as outras, inclusive as reservas da biblioteca, estão fora.",
  "modelo": "eleven_v4",
  "vozes": [
-  {
-   "nome": "Victor Hugo - Warm & Casual",
-   "sexo": "m",
-   "idade": "jovem",
-   "sotaque": "paulistano",
-   "timbre": "suave",
-   "energia": "calma",
-   "id": "paUfgHnvaBNQWKvXvvvD",
-   "estado": "aprovada",
-   "secoes": [
-    "dez vozes"
-   ]
-  },
   {
    "nome": "MarcusAlemao - Warm, Casual",
    "sexo": "m",
@@ -94,19 +81,6 @@
    ]
   },
   {
-   "nome": "Jenifer",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "interior",
-   "timbre": "neutro",
-   "energia": "media",
-   "id": "GOkMqfyKMLVUcYfO2WbB",
-   "estado": "aprovada",
-   "secoes": [
-    "dez vozes"
-   ]
-  },
-  {
    "nome": "Dani - Warm Brazilian Social Media Voice",
    "sexo": "f",
    "idade": "adulto",
@@ -120,19 +94,6 @@
    ]
   },
   {
-   "nome": "Raul - Serious",
-   "sexo": "m",
-   "idade": "idoso",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "grave",
-   "energia": null,
-   "id": "HgkIge4RTFgkEuH0axAd",
-   "estado": "aprovada",
-   "secoes": [
-    "idosos"
-   ]
-  },
-  {
    "nome": "Francisco Goulart - Warm, Clear",
    "sexo": "m",
    "idade": "idoso",
@@ -140,19 +101,6 @@
    "timbre": "suave",
    "energia": null,
    "id": "lsVACC2oLz8DkxKi13l5",
-   "estado": "aprovada",
-   "secoes": [
-    "idosos"
-   ]
-  },
-  {
-   "nome": "Sara - Didactic & Reliable",
-   "sexo": "f",
-   "idade": "idoso",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "agudo",
-   "energia": null,
-   "id": "woJb39z6DzSDNXoKKEnJ",
    "estado": "aprovada",
    "secoes": [
     "idosos"
@@ -199,19 +147,6 @@
    ]
   },
   {
-   "nome": "Carlitos - Upbeat & Friendly Explainer",
-   "sexo": "m",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "agudo",
-   "energia": null,
-   "id": "8lHuEkQGoGlksWKGxlja",
-   "estado": "aprovada",
-   "secoes": [
-    "mais vozes"
-   ]
-  },
-  {
    "nome": "Jonas - Dynamic, Lively, Friendly",
    "sexo": "m",
    "idade": "jovem",
@@ -233,45 +168,6 @@
    "timbre": "grave",
    "energia": null,
    "id": "6TTixGON25Rq6y6JrW7V",
-   "estado": "aprovada",
-   "secoes": [
-    "mais vozes"
-   ]
-  },
-  {
-   "nome": "Marcelo Paulista - Calm & Friendly",
-   "sexo": "m",
-   "idade": "adulto",
-   "sotaque": "paulistano",
-   "timbre": "rouco",
-   "energia": null,
-   "id": "8i5yN8T4ARKzHPMD7vc0",
-   "estado": "aprovada",
-   "secoes": [
-    "mais vozes"
-   ]
-  },
-  {
-   "nome": "Caio - Professor, Clear, Warm",
-   "sexo": "m",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "Syyu1vmlwMvReaY0sRnN",
-   "estado": "aprovada",
-   "secoes": [
-    "mais vozes"
-   ]
-  },
-  {
-   "nome": "Clayton - Friendly Brazilian Creator",
-   "sexo": "m",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "energico",
-   "energia": null,
-   "id": "s7EZmcmeY0PaadjMDC6H",
    "estado": "aprovada",
    "secoes": [
     "mais vozes"
@@ -332,33 +228,6 @@
    ]
   },
   {
-   "nome": "Isabel - Informative",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "agudo",
-   "energia": null,
-   "id": "6hkkfs8V3kXPsN2SsF3W",
-   "estado": "aprovada",
-   "secoes": [
-    "mais vozes"
-   ]
-  },
-  {
-   "nome": "Raquel - Expressive and Energetic",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "energico",
-   "energia": null,
-   "id": "GDzHdQOi6jjf8zaXhCYD",
-   "estado": "aprovada",
-   "secoes": [
-    "mais vozes",
-    "reservas da biblioteca"
-   ]
-  },
-  {
    "nome": "Rafaella - Deep & Natural AI Assistant",
    "sexo": "f",
    "idade": "adulto",
@@ -366,19 +235,6 @@
    "timbre": "grave",
    "energia": null,
    "id": "J7YJHN3HA03m6jg4lzBk",
-   "estado": "aprovada",
-   "secoes": [
-    "mais vozes"
-   ]
-  },
-  {
-   "nome": "Rivs",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "rouco",
-   "energia": null,
-   "id": "rAFvBumcIzoQhGK1A4HZ",
    "estado": "aprovada",
    "secoes": [
     "mais vozes"
@@ -422,410 +278,50 @@
    "secoes": [
     "mais vozes"
    ]
-  },
-  {
-   "nome": "Keren - Sweet, Vibrant and Rhythmic",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "enérgico",
-   "energia": null,
-   "id": "33B4UnXyTNbgLmdEDh5P",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Amandoca - Fun, Breathy and Vibrant",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "enérgico",
-   "energia": null,
-   "id": "r2fkFV8WAqXq2AqBpgJT",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Roberta - Casual, Engaging and Clear",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "ohZOfA9iwlZ5nOsoY7LB",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Fernanda - Formal, Polite and Direct",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "7iqXtOF3wl3pomwXFY7G",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Carla - Children's Story Narrator",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "grave",
-   "energia": null,
-   "id": "oJebhZNaPllxk6W0LSBA",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ],
-   "observacao": "narradora adulta de histórias infantis (pelo nome e pela descrição da biblioteca); não usar como voz de criança"
-  },
-  {
-   "nome": "Ana Dias - Engaging, Smooth and Forceful",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "grave",
-   "energia": null,
-   "id": "MZxV5lN3cv7hi1376O0m",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Fernanda - Formal and Neutral",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "KHmfNHtEjHhLK9eER20w",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Ana Alice - Friendly & Clear",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "ORgG8rwdAiMYRug8RJwR",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Nina M.",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "GM2UA3fbsIaLHcswCDX9",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Amanda Kelly - Sweet, Warm and Clear",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "oi8rgjIfLgJRsQ6rbZh3",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Yasmin Alves - Light, Clear and Musical",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "agudo",
-   "energia": null,
-   "id": "lWq4KDY8znfkV0DrK8Vb",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Alcione - Soft, Energetic and Tender",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "iw7467blzNLEVe32avRC",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Carla - Clear, Confident and Firm",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "7eUAxNOneHxqfyRS77mW",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Carla - Energetic and Confident",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "enérgico",
-   "energia": null,
-   "id": "mPDAoQyGzxBSkE0OAOKw",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Evelin Perdomo - Smooth and Expressive",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "x3mAOLD9WzlmrFCwA1S3",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Carla - Inviting, Warm and Helpful",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "m151rjrbWXbBqyq56tly",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Elena Vinter - Sofisticada e Confiável",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "agudo",
-   "energia": null,
-   "id": "S4M4JhZIzYGUlDsYIOow",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Marianne - Customer service",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "PZMcMFpToj1IIYF0QDwX",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Geni e o Zefelin",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "JPaHP82NTgRbDP91t8zP",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Ana - Relaxed, Clear and Calming",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "vibfi5nlk3hs8Mtvf9Oy",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Luana - Stoic, Witty and Confident",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "rthJ5Dw4ng8Orz8mYafh",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Livia - Warm, Expressive and Calm",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "UZ8QqWVrz7tMdxiglcLh",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Giselli",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "RVmX026jCrF5VqUvpCk0",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Bia - Direct and Assertive",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "Eyspt3SYhZzXd1Jd3J8O",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Nayara Técia ",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "5p4THmLc2S6kXKO1pOM5",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Thais - Youthful and Feminine",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "5EtawPduB139avoMLQgH",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Raquel",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "interior",
-   "timbre": "neutro",
-   "energia": null,
-   "id": "CS2gH5fPqUCmkVNpHsy4",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Mariana M",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "0t7A9YvHlaUjp3Mon3X1",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Brian – Clear, Natural & Educational",
-   "sexo": "m",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "grave",
-   "energia": null,
-   "id": "RJeuT9DsnIXyxLZG6HuV",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Michele - Calm, Moderate and Warm",
-   "sexo": "f",
-   "idade": "jovem",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "FIEA0c5UHH9JnvWaQrXS",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
-  },
-  {
-   "nome": "Brian - Natural, Engaging & Expressive",
-   "sexo": "m",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "V4EwucLeOdud0GK978gm",
-   "estado": "aprovada",
-   "secoes": [
-    "reservas da biblioteca"
-   ]
   }
+ ],
+ "fora": [
+  "Victor Hugo - Warm & Casual",
+  "Jenifer",
+  "Raul - Serious",
+  "Sara - Didactic & Reliable",
+  "Carlitos - Upbeat & Friendly Explainer",
+  "Marcelo Paulista - Calm & Friendly",
+  "Caio - Professor, Clear, Warm",
+  "Clayton - Friendly Brazilian Creator",
+  "Isabel - Informative",
+  "Raquel - Expressive and Energetic",
+  "Rivs",
+  "Keren - Sweet, Vibrant and Rhythmic",
+  "Amandoca - Fun, Breathy and Vibrant",
+  "Roberta - Casual, Engaging and Clear",
+  "Fernanda - Formal, Polite and Direct",
+  "Carla - Children's Story Narrator",
+  "Ana Dias - Engaging, Smooth and Forceful",
+  "Fernanda - Formal and Neutral",
+  "Ana Alice - Friendly & Clear",
+  "Nina M.",
+  "Amanda Kelly - Sweet, Warm and Clear",
+  "Yasmin Alves - Light, Clear and Musical",
+  "Alcione - Soft, Energetic and Tender",
+  "Carla - Clear, Confident and Firm",
+  "Carla - Energetic and Confident",
+  "Evelin Perdomo - Smooth and Expressive",
+  "Carla - Inviting, Warm and Helpful",
+  "Elena Vinter - Sofisticada e Confiável",
+  "Marianne - Customer service",
+  "Geni e o Zefelin",
+  "Ana - Relaxed, Clear and Calming",
+  "Luana - Stoic, Witty and Confident",
+  "Livia - Warm, Expressive and Calm",
+  "Giselli",
+  "Bia - Direct and Assertive",
+  "Nayara Técia ",
+  "Thais - Youthful and Feminine",
+  "Raquel",
+  "Mariana M",
+  "Brian – Clear, Natural & Educational",
+  "Michele - Calm, Moderate and Warm",
+  "Brian - Natural, Engaging & Expressive"
  ]
 }

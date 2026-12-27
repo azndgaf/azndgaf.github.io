@@ -74,9 +74,12 @@ if os.environ.get('MODO') == 'jogador_busca':
     json.dump(fora, open(os.path.join(SAIDA, 'amostras', 'busca_lax.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); sys.exit(0)
 
 # ---------- MODO=jogador_falas: grava as falas do nosso personagem (data/falas_jogador.json) na voz escolhida pelo Victor (recado DK)
-if os.environ.get('MODO') == 'jogador_falas':
-    F = json.load(open(os.path.join(AQUI, '..', 'data', 'falas_jogador.json'), encoding='utf-8')); voz = F['voz']; pasta = os.path.join(SAIDA, 'jogador'); os.makedirs(pasta, exist_ok=True)
+if os.environ.get('MODO') in ('jogador_falas', 'jogadora_falas'):
+    QUEM = os.environ['MODO'].split('_')[0]
+    F = json.load(open(os.path.join(AQUI, '..', 'data', f'falas_{QUEM}.json'), encoding='utf-8')); voz = F['voz']; pasta = os.path.join(SAIDA, QUEM); os.makedirs(pasta, exist_ok=True)
     mp = os.path.join(pasta, 'manifesto.json'); man = json.load(open(mp, encoding='utf-8')) if os.path.exists(mp) else {'voz': voz, 'modelo': MODELO, 'falas': {}}
+    if man['voz']['id'] != voz['id']:   # manifesto de outra voz (a do MarcusAlemao, recado DU): recomeca
+        man = {'voz': voz, 'modelo': MODELO, 'falas': {}}
     # pula o que ja esta gravado com o mesmo texto
     falta = [f for f in F['falas'] if not (os.path.exists(os.path.join(pasta, f['id'] + '.opus')) and man['falas'].get(f['id'], {}).get('texto') == f['texto'])]
     total = sum(len(f['texto']) for f in falta)
@@ -90,7 +93,7 @@ if os.environ.get('MODO') == 'jogador_falas':
         alvo = os.path.join(pasta, f['id'] + '.opus')
         try:
             dados = req(f"/v1/text-to-speech/{voz['id']}?output_format=opus_48000_96", {'text': f['texto'], 'model_id': MODELO, 'language_code': 'pt'}, binario=True)
-            open(alvo, 'wb').write(dados); man['falas'][f['id']] = {'arquivo': 'jogador/' + f['id'] + '.opus', 'ato': f['ato'], 'situacao': f.get('situacao', ''), 'texto': f['texto'], 'bytes': len(dados)}; feitas += 1
+            open(alvo, 'wb').write(dados); man['falas'][f['id']] = {'arquivo': QUEM + '/' + f['id'] + '.opus', 'ato': f['ato'], 'situacao': f.get('situacao', ''), 'texto': f['texto'], 'bytes': len(dados)}; feitas += 1
             if feitas % 20 == 0:
                 print(f'   {feitas} gravadas', flush=True); json.dump(man, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         except Exception as e:  # noqa: BLE001

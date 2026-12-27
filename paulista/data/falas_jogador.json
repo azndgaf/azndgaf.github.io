@@ -1,5 +1,5 @@
 {
- "comentario": "Falas do NOSSO personagem (recados CV e DK). Homem, voz Lax Whisper (recado DL; a confirmar de ouvido antes de gravar). Textos originais, até 8 palavras, sem repetir. Atos: C conversar (assunto pela situação), I insultar (xingamento comum de rua; nunca sobre cor, origem, sexo, orientação, religião, deficiência ou condição social; sem palavra que mude com o sexo de quem ouve), A apaziguar, S desculpar-se, D despedir. Nenhuma pessoa, marca ou clube real; a linha de ônibus citada é das nossas, inventadas.",
+ "comentario": "Falas e pensamentos do NOSSO personagem homem. Voz Lax Whisper, confirmada de ouvido pelo Victor em 27/12/2026 às 17:00 (recado DU). Atos: C conversar, I insultar (xingamento comum, nunca sobre cor, origem, sexo, orientação, religião, deficiência ou condição social), A apaziguar, S desculpar-se, D despedir, P pensamento (toca só para o jogador, com reverb leve feito no jogo, legenda em itálico; situacao diz quando). Textos originais.",
  "voz": {
   "nome": "Lax Whisper",
   "id": "EeTjZnu1OfgjhGKT6ywY"
@@ -1022,6 +1022,372 @@
    "id": "d025",
    "ato": "D",
    "texto": "Tchau, e desculpa qualquer coisa."
+  },
+  {
+   "id": "p001",
+   "ato": "P",
+   "situacao": "chuva",
+   "texto": "Ótimo. Meu tênis já era."
+  },
+  {
+   "id": "p002",
+   "ato": "P",
+   "situacao": "chuva",
+   "texto": "Só eu sem guarda-chuva nessa cidade?"
+  },
+  {
+   "id": "p003",
+   "ato": "P",
+   "situacao": "chuva",
+   "texto": "Essa água vai entrar na meia."
+  },
+  {
+   "id": "p004",
+   "ato": "P",
+   "situacao": "chuva",
+   "texto": "Cheiro de asfalto molhado. Disso eu gosto."
+  },
+  {
+   "id": "p005",
+   "ato": "P",
+   "situacao": "fome",
+   "texto": "Tô com uma fome que não é brincadeira."
+  },
+  {
+   "id": "p006",
+   "ato": "P",
+   "situacao": "fome",
+   "texto": "Um pastel agora resolvia minha vida."
+  },
+  {
+   "id": "p007",
+   "ato": "P",
+   "situacao": "fome",
+   "texto": "Esse cheiro de milho tá me matando."
+  },
+  {
+   "id": "p008",
+   "ato": "P",
+   "situacao": "fome",
+   "texto": "Preciso comer antes de fazer besteira."
+  },
+  {
+   "id": "p009",
+   "ato": "P",
+   "situacao": "policia",
+   "texto": "Viatura. Age normal, age normal."
+  },
+  {
+   "id": "p010",
+   "ato": "P",
+   "situacao": "policia",
+   "texto": "Não fiz nada. Por que tô nervoso?"
+  },
+  {
+   "id": "p011",
+   "ato": "P",
+   "situacao": "policia",
+   "texto": "Olha pra frente e continua andando."
+  },
+  {
+   "id": "p012",
+   "ato": "P",
+   "situacao": "policia",
+   "texto": "Hoje não é dia de dar bobeira."
+  },
+  {
+   "id": "p013",
+   "ato": "P",
+   "situacao": "batida",
+   "texto": "Putz, isso vai sair caro."
+  },
+  {
+   "id": "p014",
+   "ato": "P",
+   "situacao": "batida",
+   "texto": "Pronto, estragou o para-choque."
+  },
+  {
+   "id": "p015",
+   "ato": "P",
+   "situacao": "batida",
+   "texto": "Calma, foi só lataria."
+  },
+  {
+   "id": "p016",
+   "ato": "P",
+   "situacao": "batida",
+   "texto": "Quem foi que freou, eu ou ele?"
+  },
+  {
+   "id": "p017",
+   "ato": "P",
+   "situacao": "atropelo",
+   "texto": "Meu Deus, o que foi que eu fiz?"
+  },
+  {
+   "id": "p018",
+   "ato": "P",
+   "situacao": "atropelo",
+   "texto": "Levanta, por favor, levanta."
+  },
+  {
+   "id": "p019",
+   "ato": "P",
+   "situacao": "atropelo",
+   "texto": "Isso não aconteceu. Aconteceu, sim."
+  },
+  {
+   "id": "p020",
+   "ato": "P",
+   "situacao": "atropelo",
+   "texto": "Eu devia ter freado antes."
+  },
+  {
+   "id": "p021",
+   "ato": "P",
+   "situacao": "conhecido",
+   "texto": "Eu conheço essa cara de algum lugar."
+  },
+  {
+   "id": "p022",
+   "ato": "P",
+   "situacao": "conhecido",
+   "texto": "Finge que não viu. Já me viu."
+  },
+  {
+   "id": "p023",
+   "ato": "P",
+   "situacao": "conhecido",
+   "texto": "Qual era mesmo o nome dessa pessoa?"
+  },
+  {
+   "id": "p024",
+   "ato": "P",
+   "situacao": "conhecido",
+   "texto": "Cumprimento ou atravesso a rua?"
+  },
+  {
+   "id": "p025",
+   "ato": "P",
+   "situacao": "calor",
+   "texto": "Sombra. Preciso de uma sombra."
+  },
+  {
+   "id": "p026",
+   "ato": "P",
+   "situacao": "calor",
+   "texto": "Essa camisa já grudou nas costas."
+  },
+  {
+   "id": "p027",
+   "ato": "P",
+   "situacao": "calor",
+   "texto": "Quem inventou dezembro nunca andou aqui."
+  },
+  {
+   "id": "p028",
+   "ato": "P",
+   "situacao": "frio",
+   "texto": "Devia ter trazido o casaco."
+  },
+  {
+   "id": "p029",
+   "ato": "P",
+   "situacao": "frio",
+   "texto": "Esse vento corta a orelha."
+  },
+  {
+   "id": "p030",
+   "ato": "P",
+   "situacao": "manha",
+   "texto": "Todo mundo com pressa. Eu também, acho."
+  },
+  {
+   "id": "p031",
+   "ato": "P",
+   "situacao": "manha",
+   "texto": "Sem café eu não respondo por mim."
+  },
+  {
+   "id": "p032",
+   "ato": "P",
+   "situacao": "manha",
+   "texto": "Sete da manhã e já tem buzina."
+  },
+  {
+   "id": "p033",
+   "ato": "P",
+   "situacao": "noite",
+   "texto": "A cidade fica bonita quando apaga."
+  },
+  {
+   "id": "p034",
+   "ato": "P",
+   "situacao": "noite",
+   "texto": "Melhor não dar mole com o celular."
+  },
+  {
+   "id": "p035",
+   "ato": "P",
+   "situacao": "noite",
+   "texto": "Essa hora só tem quem trabalha e quem foge."
+  },
+  {
+   "id": "p036",
+   "ato": "P",
+   "situacao": "noite",
+   "texto": "As luzes dessa avenida nunca cansam."
+  },
+  {
+   "id": "p037",
+   "ato": "P",
+   "situacao": "volante",
+   "texto": "Banco, espelho, cinto. Vamos."
+  },
+  {
+   "id": "p038",
+   "ato": "P",
+   "situacao": "volante",
+   "texto": "Esse volante puxa pra esquerda ou é impressão?"
+  },
+  {
+   "id": "p039",
+   "ato": "P",
+   "situacao": "volante",
+   "texto": "Devagar que a rua não é minha."
+  },
+  {
+   "id": "p040",
+   "ato": "P",
+   "situacao": "volante",
+   "texto": "Agora sim. Janela aberta e vamos."
+  },
+  {
+   "id": "p041",
+   "ato": "P",
+   "situacao": "velocidade",
+   "texto": "Tá rápido. Tá rápido demais."
+  },
+  {
+   "id": "p042",
+   "ato": "P",
+   "situacao": "velocidade",
+   "texto": "Se aparecer um radar, eu choro."
+  },
+  {
+   "id": "p043",
+   "ato": "P",
+   "situacao": "velocidade",
+   "texto": "Segura firme, segura firme."
+  },
+  {
+   "id": "p044",
+   "ato": "P",
+   "situacao": "entalado",
+   "texto": "Parabéns, gênio. Entalou."
+  },
+  {
+   "id": "p045",
+   "ato": "P",
+   "situacao": "entalado",
+   "texto": "Vai, vai, sai daí."
+  },
+  {
+   "id": "p046",
+   "ato": "P",
+   "situacao": "transito",
+   "texto": "Esse farol abre quando quer."
+  },
+  {
+   "id": "p047",
+   "ato": "P",
+   "situacao": "transito",
+   "texto": "Anda, meu filho, tá verde."
+  },
+  {
+   "id": "p048",
+   "ato": "P",
+   "situacao": "transito",
+   "texto": "A pé eu já tinha chegado."
+  },
+  {
+   "id": "p049",
+   "ato": "P",
+   "situacao": "parado",
+   "texto": "O que é que eu vim fazer aqui mesmo?"
+  },
+  {
+   "id": "p050",
+   "ato": "P",
+   "situacao": "parado",
+   "texto": "Eu tinha um plano. Tinha."
+  },
+  {
+   "id": "p051",
+   "ato": "P",
+   "situacao": "parado",
+   "texto": "Um minuto parado aqui é um luxo."
+  },
+  {
+   "id": "p052",
+   "ato": "P",
+   "situacao": "parado",
+   "texto": "Ninguém olha pra ninguém nessa avenida."
+  },
+  {
+   "id": "p053",
+   "ato": "P",
+   "situacao": "museu",
+   "texto": "Esse vão ainda me impressiona."
+  },
+  {
+   "id": "p054",
+   "ato": "P",
+   "situacao": "museu",
+   "texto": "Um prédio pendurado. Que ideia."
+  },
+  {
+   "id": "p055",
+   "ato": "P",
+   "situacao": "parque",
+   "texto": "Mata no meio do concreto. Milagre."
+  },
+  {
+   "id": "p056",
+   "ato": "P",
+   "situacao": "parque",
+   "texto": "Aqui dentro nem parece São Paulo."
+  },
+  {
+   "id": "p057",
+   "ato": "P",
+   "situacao": "briga",
+   "texto": "Não vale a pena. Respira."
+  },
+  {
+   "id": "p058",
+   "ato": "P",
+   "situacao": "briga",
+   "texto": "Boca fechada, da próxima vez."
+  },
+  {
+   "id": "p059",
+   "ato": "P",
+   "situacao": "briga",
+   "texto": "Falei demais de novo."
+  },
+  {
+   "id": "p060",
+   "ato": "P",
+   "situacao": "esbarrao",
+   "texto": "Nem pediu desculpa."
+  },
+  {
+   "id": "p061",
+   "ato": "P",
+   "situacao": "esbarrao",
+   "texto": "Todo mundo olhando pro celular."
   }
  ]
 }

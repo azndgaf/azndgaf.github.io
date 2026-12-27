@@ -14,7 +14,7 @@
   "id": "EeTjZnu1OfgjhGKT6ywY",
   "sexo": "m",
   "idioma": "pt brazilian",
-  "estado": "A CONFIRMAR de ouvido pelo Victor em vozes.html (recado DL, 27/12/2026 15:32); usada direto da biblioteca, sem adicionar à conta",
+  "estado": "CONFIRMADA de ouvido pelo Victor em 27/12/2026 às 17:00 (recado DU)",
   "anterior": "MarcusAlemao - Warm, Casual (recado DK, desfeito: volta ao elenco dos pedestres)"
  },
  "candidatas": [
@@ -198,5 +198,10 @@
    "posicao": 23,
    "de": 200
   }
- ]
+ ],
+ "protagonista_mulher": {
+  "nome": "Bah",
+  "id": "Elem61ktaoH7KEkgpgSF",
+  "nota": "reservada (recado DW); não usar na rua"
+ }
 }
