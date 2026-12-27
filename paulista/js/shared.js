@@ -17,6 +17,16 @@ export const L = {
 // Ruas transversais tiradas das lacunas entre os prédios do OpenStreetMap: [x do eixo, meia largura, lado (0 = os dois)]
 export const STREETS = [[-52.5, 6.5, 0], [127, 6.5, 0], [261, 8, 0], [-189, 7, -1], [-151, 7, 1], [-238, 5, 1], [45, 6, 1], [319, 8, 1]];
 export const XS = [-52.5, 127, 261];              // cruzamentos com semáforo e faixa de pedestres
+// Pontos reais do OpenStreetMap (© colaboradores, ODbL) e endereços conferidos: posição e tipo são os reais, a marca é fictícia.
+// [x, lado, categoria, meia largura, marca (opcional, índice no atlas de marcas)]. Categorias: 0 banco · 1 bar/restaurante · 2 farmácia · 3 roupa · 4 loja geral · 5 café/doce · 6 lanchonete · 7 serviços · 8 portaria
+export const POIS = [
+  [180, 1, 2, 4], [171, 1, 3, 4], [151, 1, 0, 4], [64, 1, 4, 4], [109, 1, 8, 8], [-85, 1, 0, 5], [-122, 1, 0, 5], [-173, 1, 0, 4], [-274, 1, 0, 5], [-203, 1, 8, 6],
+  [237, -1, 6, 11, 24], [151, -1, 7, 4], [-64, -1, 1, 4], [-73, -1, 5, 4], [-82, -1, 5, 4], [-94, -1, 6, 3.5, 25], [-100, -1, 5, 2.5], [-105, -1, 4, 2.5], [-109, -1, 1, 2], [-149, -1, 0, 5], [-215, -1, 8, 6], [-317, -1, 0, 5],
+];
+// mobiliário nas posições reais: bancas de jornal, entradas do metrô e pontos de ônibus [x, lado]
+export const BANCAS = [[166, 1], [61, 1], [-78, 1], [-161, 1], [-259, 1], [283, -1], [102, -1], [-30, -1], [-179, -1]];
+export const METRO = [[-166, 1], [-220, 1], [-268, 1], [-313, 1], [-169, -1], [-222, -1], [-274, -1]];
+export const BUS = [[38.5, -1], [207, 1], [-230, 1]];      // deslocados poucos metros para não cair em cima de um poste
 export const PARK = [-45, 118];                   // frente do Parque Trianon
 export const MASP = { x0: -35, x1: 35, z0: 17, z1: 47, f1: 22.5, f2: 40.5 };
 export const inStreet = (x, side) => STREETS.some(([sx, hw, sd]) => Math.abs(x - sx) < hw && (sd === 0 || sd === side));
@@ -38,12 +48,14 @@ float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<4;i++){ s+=a*vnoise(p); p=p*2
 // Postes a cada 32 m dos dois lados, calculados no shader: luz "infinita" e barata.
 export const LAMP = /* glsl */`
 const vec3 LAMP_COL = vec3(1.0, 0.9, 0.78);
+uniform float uLampOn, uDay; uniform vec3 uSunDir, uSunCol, uAmb;
+vec3 sunLight(vec3 N){ return uSunCol*max(dot(N,uSunDir),0.); }
 vec3 lampSide(vec3 P, vec3 N, float side, float useN){
   float lx = floor(P.x/32. + .5)*32.;
   vec3 d = vec3(lx, 10.3, side*12.0) - P; float d2 = dot(d,d); vec3 l = d*inversesqrt(d2);
   float ndl = mix(1.0, max(dot(N,l), 0.0), useN);
   float spot = smoothstep(-0.05, 0.65, l.y);
-  return LAMP_COL * (ndl*spot*300.0/(d2+34.0));
+  return LAMP_COL * (ndl*spot*300.0/(d2+34.0)) * uLampOn;
 }
 vec3 lampLight(vec3 P, vec3 N){ return lampSide(P,N,1.,1.) + lampSide(P,N,-1.,1.); }
 vec3 lampGlow(vec3 P){ return lampSide(P,vec3(0.,1.,0.),1.,0.) + lampSide(P,vec3(0.,1.,0.),-1.,0.); }
@@ -66,12 +78,21 @@ export const U = {
   time: { value: 0 }, fogColor: { value: FOG.clone() }, fogDensity: { value: 0.0046 },
   flash: { value: 0 }, cam: { value: new THREE.Vector3() }, pscale: { value: 600 },
   led: { value: new THREE.Color(0.2, 0.2, 0.6) },
+  // ambiente: 1 = postes acesos; sol (direção e cor); chão molhado; intensidade da chuva; vento (x,z em m/s)
+  lampOn: { value: 1 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0, 0, 0) },
+  wet: { value: 1 }, rain: { value: .85 }, wind: { value: new THREE.Vector2(-4, 1.8) },
+  day: { value: 0 }, amb: { value: FOG.clone() }, halo: { value: 1 }, cloud: { value: 1 }, sunDisc: { value: 0 },
+  zen: { value: new THREE.Color(.087, .058, .052) }, hor: { value: new THREE.Color(.157, .105, .08) },
 };
+// uniforms de ambiente que todo shader com luz de poste ou de sol precisa receber
+export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb });
+export const nightGlows = [];       // materiais que só brilham à noite: [material, cor base, fração de dia]
+export const nightEmis = [];        // idem, para materiais com mapa emissivo: [material, intensidade base, fração de dia]
 
 // Materiais padrão recebem a luz dos postes, a cor do LED e a neblina por altura.
 export function lit(m, hook){
   m.onBeforeCompile = (s) => {
-    s.uniforms.uLed = U.led;
+    s.uniforms.uLed = U.led; Object.assign(s.uniforms, ENVU());
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vLW; varying vec3 vLN;')
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -83,7 +104,7 @@ export function lit(m, hook){
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vLW; varying vec3 vLN;\n' + LAMP + LEDG)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.32 + ledLight(vLW, normalize(vLN)));`)
+        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.32 + ledLight(vLW, normalize(vLN)) + (sunLight(normalize(vLN))*.7 + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay);`)
       .replace('#include <fog_fragment>', `#include <fog_fragment>
         #ifdef USE_FOG
           gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(115.,205.,vLW.y)*.96);
@@ -93,7 +114,8 @@ export function lit(m, hook){
   return m;
 }
 export const std = (o, hook) => lit(new THREE.MeshStandardMaterial(o), hook);
-export const glow = (r, g, b, o = {}) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), ...o });
+// material que brilha à noite; de dia vira uma peça apagada (dayK = fração do brilho que sobra)
+export const glow = (r, g, b, o = {}, dayK = .05) => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), ...o }); nightGlows.push([m, m.color.clone(), dayK]); return m; };
 
 // Listas de geometria por material (poucos draw calls), caixas de colisão e pontos de luz.
 export const G = {}, boxes = [], halos = [], trees = [], stops = [], lamps = [];

@@ -1,5 +1,5 @@
 // O chão molhado: reflexo plano da cena, distorcido pela rugosidade, com calçadas e canteiro elevados.
-import { THREE, L, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U } from './shared.js';
+import { THREE, L, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -9,7 +9,7 @@ const NST = STREETS.length;
 const FRAG = /* glsl */`#define NCARS ${NCARS}
 #define NST ${NST}
 uniform vec3 color; uniform sampler2D tDiffuse; varying vec4 vUv; varying vec3 vW; varying float vNy;
-uniform float uTime, uFlash; uniform vec3 uCam; uniform vec4 uCars[NCARS]; uniform int uCarCount, uTaps;
+uniform float uTime, uFlash, uWet, uRain; uniform vec3 uCam; uniform vec4 uCars[NCARS]; uniform int uCarCount, uTaps;
 uniform vec3 uSt[NST]; uniform vec3 uXs;
 ${NOISE} ${LAMP} ${LEDG} ${FOGU}
 vec2 ripples(vec2 p, float t){
@@ -33,8 +33,9 @@ void main(){
   bool plaza = x > -41. && x < 39.5 && z > 16.5;
   float n1 = vnoise(vW.xz*.9), n2 = fbm(vW.xz*.11), n3 = vnoise(vW.xz*14.);
   vec3 N = vec3(0.,1.,0.);
-  vec3 light = uFogColor*.42 + lampLight(vW,N)*.5 + ledLight(vW,N);
-  light += vec3(1.,.84,.62)*smoothstep(42.,31.,abs(x))*smoothstep(${(MASP.z0 - 3).toFixed(1)},${(MASP.z0 + 3).toFixed(1)},z)*smoothstep(${(MASP.z1 + 4).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
+  float vao = smoothstep(40.,33.,abs(x))*smoothstep(${(MASP.z0 - 2).toFixed(1)},${(MASP.z0 + 2).toFixed(1)},z)*smoothstep(${(MASP.z1 + 2).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
+  vec3 light = (uAmb*mix(.42,1.,uDay) + sunLight(N))*(1.-.62*vao*uDay) + lampLight(vW,N)*.5 + ledLight(vW,N);
+  light += uLampOn*vec3(1.,.84,.62)*smoothstep(42.,31.,abs(x))*smoothstep(${(MASP.z0 - 3).toFixed(1)},${(MASP.z0 + 3).toFixed(1)},z)*smoothstep(${(MASP.z1 + 4).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
   // faróis, lanternas e a sombra de contato debaixo de cada veículo (só na pista e perto dela)
   float occ = 0.;
   if(az < 17.){
@@ -46,7 +47,7 @@ void main(){
       float bk = fw + len + 1.2; hl += vec3(1.,.05,.02)*exp(-(bk*bk*.22+lat*lat*.4))*.22;
       float lc = fw + len*.5; occ = max(occ, smoothstep(1.15,.55,max(abs(lc)/(len*.5+.25), abs(lat)/1.05)));
     }
-    light += hl*1.7;
+    light += hl*1.7*mix(1.,.2,uDay);
   }
   light += uFlash*vec3(.5,.56,.72)*.5;
   vec3 Vv = uCam - vW; float dist = length(Vv); Vv /= dist; float cosT = max(Vv.y, .001);
@@ -59,7 +60,7 @@ void main(){
   if(road){
     alb = vec3(.05,.051,.056)*(.72+.5*n1)*(.85+.3*n3);
     alb *= 1. - .25*smoothstep(.45,.6,vnoise(vW.xz*vec2(.05,.9)+40.));
-    rough = .5; pud = smoothstep(.5,.6,n2);
+    rough = .5; pud = smoothstep(.5,.6,n2+(uWet-1.)*.35);
     if(az < 13.8 && di > 13.5){
       // remendos, rachaduras, trilhas de roda com água e tampas de bueiro
       vec2 pc = floor(vec2(x/9., az/2.95)); vec2 pf = fract(vec2(x/9., az/2.95));
@@ -75,7 +76,7 @@ void main(){
       if(!cross){
         float gz = smoothstep(12.9,13.7,az);
         pud = max(pud, gz*smoothstep(.25,.5,vnoise(vW.xz*vec2(.07,.5))));
-        flow = vec2(vnoise(vec2(x*2.-uTime*1.6, az*9.))-.5, 0.)*gz;
+        flow = vec2(vnoise(vec2(x*2.-uTime*1.6, az*9.))-.5, 0.)*gz*uRain;
         if(az > 13.5 && abs(mod(x+18.,36.)-18.) < .45) alb = vec3(.004);
       }
       float mark = 0.;
@@ -108,8 +109,12 @@ void main(){
     alb = vec3(.18,.18,.185)*(.78+.26*hash21(floor(sl)))*(.85+.3*n3);
     alb *= 1.-.3*smoothstep(.5,.7,fbm(vW.xz*.5+3.));            // manchas escuras de uso
     if(plaza){
-      vec2 q = vW.xz/.55; vec2 qf = fract(q); float s2 = smoothstep(.07,0.,min(min(qf.x,1.-qf.x),min(qf.y,1.-qf.y)));
-      alb = vec3(.08,.08,.085)*(.65+.55*hash21(floor(q)))*(1.-.6*s2); seam = 0.;
+      // paralelepípedos de 11 cm em fiadas desencontradas, com tons e desgaste que não se repetem
+      vec2 q = vW.xz/vec2(.2,.11); q.x += .5*mod(floor(q.y),2.) + .2*hash21(vec2(floor(q.y),3.)); vec2 qi = floor(q), qf = fract(q);
+      float s2 = smoothstep(.1,0.,min(min(qf.x,1.-qf.x)*1.8,min(qf.y,1.-qf.y)))*(1.-clamp(fwidth(q.y)*1.6,0.,1.));
+      float big = fbm(vW.xz*.09+9.), tone = hash21(qi);
+      alb = mix(vec3(.062,.06,.062), vec3(.105,.1,.094), tone*tone)*(.7+.5*big)*(1.-.55*s2)*(.9+.2*n3);
+      alb *= 1.-.3*smoothstep(.5,.75,fbm(vW.xz*.4+21.)); seam = 0.; rough = .6;
     }
     alb *= 1.-.55*seam;
     if(az < 24. && !plaza){
@@ -121,12 +126,13 @@ void main(){
       alb = mix(alb, vec3(.085,.055,.02)*(.5+hash21(floor(vW.xz*11.))), leaf);
       if(!pf2) light *= mix(.6,1.,smoothstep(24.,21.6,az));      // sombra sob as marquises
     }
-    rough = .85; pud = smoothstep(.55,.63,n2)*.9;
+    rough = plaza ? .6 : .85; pud = smoothstep(.55,.63,n2)*.9;
   }
+  pud *= smoothstep(.08,.6,uWet);
   light *= 1.-.8*occ;
   vec2 micro = vec2(vnoise(vW.xz*9.), vnoise(vW.xz*9.+31.)) - .5;
-  vec2 rip = flow*.6; if(dist < 70.) rip += ripples(vW.xz, uTime)*pud*smoothstep(70.,15.,dist);
-  float wr = mix(rough, .03, pud);
+  vec2 rip = flow*.6; if(dist < 70. && uRain > .03) rip += ripples(vW.xz, uTime)*pud*smoothstep(70.,15.,dist)*smoothstep(0.,.4,uRain);
+  float wr = mix(rough*mix(1.9,1.,uWet), .03, pud);
   vec2 uv = vUv.xy/vUv.w + micro*wr*.03 + rip*.014;
   float jit = hash21(gl_FragCoord.xy + fract(uTime)*91.);
   float spread = wr*.1;
@@ -137,8 +143,8 @@ void main(){
   }
   refl /= ws;
   float fres = mix(.1, 1., pow(1.-cosT, 3.));
-  float rs = fres*mix(.55, 1., pud)*rk*(1.-.6*occ);
-  alb *= mix(.7, .42, pud);
+  float rs = fres*mix(.55, 1., pud)*rk*(1.-.6*occ)*mix(.1,1.,uWet);
+  alb *= mix(1.25, mix(.7, .42, pud), uWet);
   vec3 col = alb*light + refl*rs;
   gl_FragColor = vec4(mix(col, uFogColor, fogAmt(dist)), 1.);
 }`;
@@ -149,7 +155,7 @@ export function makeGround(scene){
     shader: {
       uniforms: {
         color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null },
-        uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uFogColor: { value: FOG.clone() }, uFogDensity: { value: U.fogDensity.value },
+        uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uWet: U.wet, uRain: U.rain, ...ENVU(),
         uCars: { value: Array.from({ length: NCARS }, () => new THREE.Vector4()) }, uCarCount: { value: NCARS }, uTaps: { value: 8 }, uFlash: { value: 0 },
         uLed: { value: new THREE.Color() },
         uSt: { value: STREETS.map(([x, hw, sd]) => new THREE.Vector3(x, hw, sd)) }, uXs: { value: new THREE.Vector3(...XS) },
@@ -161,7 +167,7 @@ export function makeGround(scene){
   });
   // desenhado por último entre os opacos: o que estiver escondido por prédios e calçadas nem chega a ser sombreado
   ground.rotateX(-Math.PI / 2); ground.position.set(0, 0, -38); ground.frustumCulled = false; ground.renderOrder = 9; ground.updateMatrixWorld(); scene.add(ground);
-  const GU = ground.material.uniforms; GU.uLed = U.led;
+  const GU = ground.material.uniforms; GU.uLed = U.led; Object.assign(GU, { uFogColor: U.fogColor, uFogDensity: U.fogDensity, uWet: U.wet, uRain: U.rain }, ENVU());
 
   // Calçadas (15 cm) e canteiro com ciclovia (18 cm): lajes de verdade que usam o mesmo reflexo do asfalto.
   // Ficam na camada 2 para não entrarem na imagem refletida. As ruas transversais interrompem as lajes.

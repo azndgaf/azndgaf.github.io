@@ -174,8 +174,8 @@ export function makeLife(scene, GU, atmos){
     }
     g.setAttribute('aPh', new THREE.InstancedBufferAttribute(ph, 2)); g.setAttribute('aCloth', new THREE.InstancedBufferAttribute(cloth, 3)); g.setAttribute('aUmb', new THREE.InstancedBufferAttribute(umb, 3));
     const mat = std({ color: 0xffffff, roughness: .5, side: THREE.DoubleSide }, (s) => {
-      s.uniforms.uTime = U.time;
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aPh; attribute vec3 aCloth, aUmb; attribute float aKind, aPart; uniform float uTime; varying vec3 vTint;')
+      s.uniforms.uTime = U.time; s.uniforms.uRain = U.rain;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aPh; attribute vec3 aCloth, aUmb; attribute float aKind, aPart; uniform float uTime, uRain; varying vec3 vTint;')
         .replace('#include <begin_vertex>', `#include <begin_vertex>
           float ph = uTime*aPh.y*4.6 + aPh.x, mv = step(.01, aPh.y);
           float a = 0., piv = .9;
@@ -183,6 +183,7 @@ export function makeLife(scene, GU, atmos){
           a *= mv;
           if(aPart > .5){ float dy = transformed.y - piv, dx = transformed.x, ca = cos(a), sa = sin(a); transformed.x = dx*ca - dy*sa; transformed.y = piv + dx*sa + dy*ca; }
           transformed.y += abs(sin(ph))*.022*mv;
+          if(aKind > 1.5 && aKind < 2.5 && uRain < .06) transformed = vec3(0.);      // sem chuva, sem guarda-chuva aberto
           vTint = aKind < .5 ? aCloth : (aKind < 1.5 ? vec3(.36,.27,.21) : (aKind < 2.5 ? aUmb : (aKind < 3.5 ? vec3(.02,.02,.022) : aCloth*.45+vec3(.012))));`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTint;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vTint;');
     });

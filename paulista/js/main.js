@@ -1,5 +1,6 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { THREE, L, PARK, NOISE, FOG, U, boxes, trees, groundH } from './shared.js';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js';
+import { makeEnv, MODES } from './env.js';
 import { buildCity, vents } from './city.js';
 import { makeGround } from './ground.js';
 import { makeAtmosphere } from './atmos.js';
@@ -30,15 +31,8 @@ const hemi = new THREE.HemisphereLight(new THREE.Color(0.34, 0.25, 0.27), new TH
 scene.add(hemi);
 const bolt = new THREE.DirectionalLight(new THREE.Color(0.7, 0.78, 1.0), 0);
 bolt.position.set(-120, 300, 80); scene.add(bolt);
+const sun = new THREE.DirectionalLight(0xffffff, 0); scene.add(sun);       // só para brilho especular de dia (lataria, vidro)
 
-// ambiente para reflexos especulares (lataria, vidro): o próprio céu nublado, pré-filtrado
-{
-  const es = new THREE.Scene();
-  es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide,
-    vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader: `varying vec3 vD; void main(){ float h = normalize(vD).y; vec3 c = mix(vec3(${FOG.r.toFixed(3)},${FOG.g.toFixed(3)},${FOG.b.toFixed(3)})*1.6, vec3(.03,.028,.035), smoothstep(0.,.6,h)); c += vec3(.22,.15,.09)*smoothstep(.02,-.25,h)*smoothstep(-.6,-.2,h); gl_FragColor = vec4(c,1.); }` })));
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
-}
 buildCity(scene, camera);
 const { ground, GU } = makeGround(scene);
 const atmos = makeAtmosphere(scene, vents);
@@ -51,8 +45,8 @@ composer.addPass(new RenderPass(scene, camera));
 // limita o brilho máximo antes do bloom, para um farol colado na câmera não estourar a tela inteira
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse,vUv).rgb; float m = max(c.r,max(c.g,c.b)); gl_FragColor = vec4(m > 5. ? c*(5./m) : c, 1.); }` }));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.75, 1.0));
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse,vUv).rgb; float m = max(c.r,max(c.g,c.b)); if(!(m >= 0.) || !(m < 1e6)) c = vec3(0.); gl_FragColor = vec4(m > 5. ? c*(5./m) : c, 1.); }` }));
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.75, 1.0); composer.addPass(bloomPass);
 const fx = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1 }, uDrops: { value: 1 }, uRes: { value: new THREE.Vector2(1, 1) }, uBlur: { value: new THREE.Vector2() } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -66,7 +60,7 @@ const fx = new ShaderPass({
     }
     void main(){
       vec2 uv = vUv - (drop(vUv,6.,uTime) + drop(vUv+3.7,11.,uTime*1.3))*uDrops;
-      vec2 c = uv-.5; float r2 = dot(c,c); vec2 ca = c*r2*.0028;
+      vec2 c = uv-.5; float r2 = dot(c,c); vec2 ca = c*r2*.0007;
       vec3 col = vec3(texture2D(tDiffuse,uv-ca).r, texture2D(tDiffuse,uv).g, texture2D(tDiffuse,uv+ca).b);
       // desfoque de movimento sutil (só no drone em velocidade)
       vec2 mb = uBlur*(.3+2.*r2);
@@ -81,6 +75,15 @@ const fx = new ShaderPass({
 composer.addPass(fx);
 composer.addPass(new OutputPass());
 
+/* ---------- hora e tempo: Noite de chuva, Ao vivo e modos de teste ---------- */
+const env = makeEnv({ renderer, scene, hemi, sun, bloom: bloomPass, onText(o){
+  $('wx-t').textContent = o.titulo; $('wx-l').textContent = o.linha; $('wx-f').textContent = o.fonte;
+  document.querySelectorAll('#modes [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === o.mode)));
+  const sel = $('teste'); sel.value = o.mode in MODES && o.mode !== 'noite' && o.mode !== 'vivo' ? o.mode : '';
+} });
+document.querySelectorAll('#modes [data-m]').forEach((b) => b.addEventListener('click', () => env.setMode(b.dataset.m)));
+$('teste').addEventListener('change', (e) => { env.setMode(e.target.value || 'noite'); e.target.blur(); });
+
 /* ---------- qualidade e resolução dinâmica ---------- */
 const QUAL = { low: { budget: 1.0e6, refl: 512, rs: .4, taps: 4, rain: .3, drops: 0, cars: 16 }, med: { budget: 2.3e6, refl: 1024, rs: .5, taps: 6, rain: .6, drops: 1, cars: 34 }, ultra: { budget: 5.2e6, refl: 1536, rs: .6, taps: 9, rain: 1, drops: 1, cars: 34 } };
 let quality = touch ? 'low' : 'ultra', resScale = 1, manualQ = false;
@@ -92,10 +95,13 @@ function resize(){
   // reflexo em meia resolução da tela: o borrão do asfalto esconde a diferença e o custo cai pela metade
   const rw = Math.max(256, Math.min(q.refl, Math.round(w * pr * q.rs))); ground.getRenderTarget().setSize(rw, Math.max(128, Math.round(rw * Math.min(1, h / w))));
   U.pscale.value = h * pr / (2 * Math.tan(camera.fov * Math.PI / 360));
-  fx.uniforms.uAspect.value = w / h; fx.uniforms.uRes.value.set(w * pr, h * pr); fx.uniforms.uDrops.value = q.drops;
-  GU.uTaps.value = q.taps; GU.uCarCount.value = q.cars; atmos.setRain(q.rain);
+  fx.uniforms.uAspect.value = w / h; fx.uniforms.uRes.value.set(w * pr, h * pr);
+  GU.uTaps.value = q.taps; GU.uCarCount.value = q.cars; applyRain();
   document.querySelectorAll('#tools [data-q]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === quality)));
 }
+// chuva: a quantidade de riscos e as gotas na lente seguem a intensidade do tempo atual
+let rainShown = -1;
+function applyRain(){ const q = QUAL[quality], r = U.rain.value; rainShown = r; atmos.setRain(q.rain, r); fx.uniforms.uDrops.value = q.drops * THREE.MathUtils.smoothstep(r, .05, .4); }
 addEventListener('resize', resize);
 document.querySelectorAll('#tools [data-q]').forEach((b) => b.addEventListener('click', () => { quality = b.dataset.q; manualQ = true; resScale = 1; resize(); }));
 
@@ -153,12 +159,13 @@ function movePlayer(dt){
   }
 }
 function place(){
-  let n = 'Avenida Paulista', s = 'Noite de chuva · trecho do MASP';
+  let n = 'Avenida Paulista', s = 'Trecho do MASP';
   if (Math.abs(P.x) < 42 && P.z > 13 && P.z < 56){ n = 'MASP'; s = 'Av. Paulista, 1578 · vão livre de 74 m'; }
-  else if (P.x > -98 && P.x < -78 && P.z > 14){ n = 'Edifício Pietro Maria Bardi'; s = 'A torre nova do MASP'; }
-  else if (P.x > PARK[0] && P.x < PARK[1] && P.z < -16){ n = 'Parque Trianon'; s = 'Mata atlântica no meio da avenida'; }
-  else if (P.x > -288 && P.x < -238 && P.z < 24){ n = 'FIESP'; s = 'Av. Paulista, 1313 · fachada de LED'; }
-  else if (P.x > 55 && P.x < 70 && P.z > 13){ n = 'Metrô Trianon-MASP'; s = 'Linha 2-Verde'; }
+  else if (Math.abs(P.x) < 42 && P.z > -24 && P.z <= 13 && !(Math.abs(P.x) < 6 && P.z < -17)){ s = 'Em frente ao MASP, nº 1578'; }
+  else if (P.x > -78 && P.x < -59 && P.z > 14){ n = 'Edifício Pietro Maria Bardi'; s = 'Av. Paulista, 1510 · a torre nova do MASP'; }
+  else if (P.x > PARK[0] && P.x < PARK[1] && (P.z < -24.6 || (Math.abs(P.x) < 6 && P.z < -17))){ n = 'Parque Trianon'; s = 'Mata atlântica no meio da avenida'; }
+  else if (P.x > -288 && P.x < -238 && P.z < 24){ n = 'FIESP'; s = 'Av. Paulista, 1313 · centro cultural e teatro'; }
+  else if (METRO.some(([mx, ms]) => Math.abs(P.x - mx) < 8 && ms * P.z > 13)){ n = 'Metrô Trianon-MASP'; s = 'Linha 2-Verde · entrada da estação'; }
   const el = $('place'); if (el.firstChild.nodeValue !== n) el.firstChild.nodeValue = n; el.querySelector('small').textContent = s;
   modeTxt = fly ? 'Drone' : 'A pé';
 }
@@ -211,7 +218,8 @@ function updateAudio(){
   snd.propGain.gain.setTargetAtTime(fly ? .028 + Math.min(sp / 50, 1) * .02 : 0, t, .25);
   snd.props.forEach((o, i) => o.frequency.setTargetAtTime([92, 93.5, 185, 277][i] * (1 + Math.min(sp / 60, 1) * .25), t, .2));
   const under = Math.abs(P.x) < 35 && P.z > 17 && P.z < 47 && P.y < 8 ? .55 : 1;                  // debaixo do vão a chuva abafa
-  snd.rainHi.gain.setTargetAtTime(.1 * under, t, .3); snd.rainMid.gain.setTargetAtTime(.13 * under, t, .3);
+  const rk = U.rain.value / .85;                                                             // som da chuva acompanha a intensidade
+  snd.rainHi.gain.setTargetAtTime(.1 * under * rk, t, .3); snd.rainMid.gain.setTargetAtTime(.13 * under * rk, t, .3);
 }
 function thunder(){
   if (!AC) return;
@@ -224,7 +232,7 @@ $('snd').addEventListener('click', () => { soundOn = !soundOn; $('snd').setAttri
 /* ---------- relâmpago ---------- */
 let nextBolt = STILL ? (window.__BOLT__ ?? 1e9) : 9 + Math.random() * 10, boltT = -10;
 function lightning(t){
-  if (t > nextBolt){ boltT = t; nextBolt = t + 14 + Math.random() * 22; setTimeout(thunder, 900 + Math.random() * 1800); }
+  if (t > nextBolt){ nextBolt = t + 14 + Math.random() * 22; if (env.state && env.state.storm){ boltT = t; setTimeout(thunder, 900 + Math.random() * 1800); } }
   const d = t - boltT; let f = 0;
   if (d >= 0 && d < 1.2) f = Math.max(Math.exp(-d * 14), d > .13 ? Math.exp(-(d - .13) * 9) * .8 : 0, d > .34 ? Math.exp(-(d - .34) * 6) * .45 : 0);
   U.flash.value = f; bolt.intensity = f * 2.2; hemi.intensity = .5 + f * 5;
@@ -233,7 +241,8 @@ function lightning(t){
 /* ---------- laço principal ---------- */
 const ledC = new THREE.Color();
 function update(dt, t){
-  U.time.value = t; lightning(t);
+  U.time.value = t; env.update(dt, t, STILL); lightning(t);
+  if (Math.abs(U.rain.value - rainShown) > .02) applyRain();
   if (entered) movePlayer(dt);
   // o drone inclina ao virar e ao acelerar de lado
   yawRate += ((yaw - lastYaw) / Math.max(dt, 1e-3) - yawRate) * Math.min(1, dt * 6); lastYaw = yaw;
@@ -268,14 +277,16 @@ function loop(now){
 
 function start(d){
   if (d && d.p){ P.fromArray(d.p); yaw = lastYaw = d.yaw; pitch = d.pitch; fly = !!d.fly; if (QUAL[d.q]) quality = d.q; if (d.in){ entered = true; $('start').style.display = 'none'; document.body.classList.add('in'); } }
-  window.claude?.hot?.snapshot?.(() => ({ p: P.toArray(), yaw, pitch, fly, q: quality, in: entered }));
+  window.claude?.hot?.snapshot?.(() => ({ p: P.toArray(), yaw, pitch, fly, q: quality, in: entered, m: env.mode }));
+  let m0 = d && d.m; try { m0 = m0 || new URLSearchParams(location.search).get('modo') || localStorage.getItem('paulista-modo'); } catch (_) {}
+  env.setMode(STILL ? (window.__MODE__ || 'noite') : (m0 || 'noite')); env.update(0, 0, true);
   resize();
   document.querySelectorAll('#nav [data-go]').forEach((b) => b.addEventListener('click', () => { if (!entered) $('go').click(); goTo(b.dataset.go); }));
   $('go').addEventListener('click', () => { entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
   if (touch) $('keys').textContent = 'Arraste à esquerda para andar e à direita para olhar';
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
-    window.__dbg = { scene, ground, composer, renderer, THREE };
+    window.__dbg = { scene, ground, composer, renderer, THREE, env };
     window.__ready = true;
   } else {
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });

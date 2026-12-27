@@ -1,28 +1,81 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, inStreet, NOISE, LAMP, LEDG, FOGU, U, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js';
 import { OSM } from './osm.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
+// Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
+// Nome, cor de fundo, cor da marca e símbolo. Nenhuma imita nome, símbolo ou combinação de cores de empresa real.
+const BRANDS = [
+  ['BANCO GAROA', '#0f6f78', '#f2f6f5', 'drop'], ['BANCO TAMANDUÁ', '#1d3b2a', '#efe6c8', 'hill'], ['COFRE PAULISTA', '#5a1626', '#f1e2c4', 'key'], ['BANCO CAPIVARA', '#5a3a22', '#d7f06a', 'coin'],
+  ['BAR DO ZÉ GAROA', '#151515', '#ffb52e', 'glass'], ['PADOCA TRÊS ESPIGAS', '#f3e3c0', '#7a3b12', 'wheat'], ['CANTINA NONNA BRISA', '#12351f', '#f4efe2', 'fork'], ['PF DO ESPIGÃO', '#c7401f', '#fff3d6', 'plate'],
+  ['FARMÁCIA PÍLULA DOURADA', '#f6f6f2', '#6a2fb5', 'pill'], ['DROGARIA SARA CURA', '#0c8c86', '#ffffff', 'cross'], ['FARMA JÁ PASSA', '#ff7a1a', '#1c1c1c', 'pill'], ['BOTICA DO TRIANON', '#22304f', '#e8d9a8', 'leaf'],
+  ['MALHA FINA', '#111111', '#f2f2f2', 'hanger'], ['ALFAIATARIA TRIANON', '#2b1d16', '#d9b77a', 'needle'], ['MODA GAROA', '#e9e2f5', '#4a2a7a', 'hanger'], ['BRECHÓ DA ESQUINA', '#f2c84b', '#3a1f4f', 'star'],
+  ['ALÔ PAULISTA TELECOM', '#0f1c24', '#ff7b5a', 'wave'], ['LIVRARIA TRAÇA FELIZ', '#f5efe0', '#8a2a1c', 'book'], ['ÓTICA QUATRO OLHOS', '#0e2a3a', '#7fe3ff', 'glasses'], ['ELETRO FAÍSCA', '#ffe12e', '#141414', 'bolt'],
+  ['CAFÉ PINGADO & CIA', '#3a2418', '#f1dfc2', 'cup'], ['CAFÉ COADO NA HORA', '#efe7d6', '#a8452a', 'cup'], ['DOCERIA QUINDIM', '#ffd23a', '#7a3a0c', 'sun'], ['BOMBOM DA SERRA', '#4a2416', '#f3c9a0', 'heart'],
+  ['BURGÃO 1891', '#141414', '#ff5a36', 'burger'], ['X-TUDO PAULISTA', '#ffe9a8', '#1f3a8a', 'burger'], ['PASTEL DO BEXIGA', '#f4f0e6', '#0f7a4a', 'pastel'], ['COXINHA EXPRESS', '#ff8a1f', '#3a1606', 'drop'],
+  ['CINE ESPIGÃO', '#12121a', '#ff4fd8', 'reel'], ['ATLETA DE SOFÁ ESPORTES', '#0e1e12', '#c8ff3a', 'ball'], ['LOTÉRICA QUASE LÁ', '#3a1a5c', '#ffe45a', 'clover'], ['PÓ DE ARROZ COSMÉTICOS', '#f7dfe6', '#8a1f4f', 'flower'],
+  // mais três por categoria, na mesma ordem das categorias (índice 32 em diante: categoria = (índice - 32) mod 8)
+  ['BANCO DO TROCO', '#f1ede2', '#1f4d3a', 'coin'], ['BOTECO SALDO ZERO', '#2a1638', '#ffcf5a', 'glass'], ['DROGARIA ATCHIM', '#e9f6f2', '#c2452f', 'cross'], ['CAMISARIA VÃO LIVRE', '#1a2a44', '#e9e3d2', 'hanger'],
+  ['PAPELARIA RASCUNHO', '#fff4c9', '#23408f', 'book'], ['CAFÉ SEM AÇÚCAR', '#1d1d1d', '#e8c9a0', 'cup'], ['ESFIHA ABERTA 24H', '#f6efe2', '#b0461f', 'sun'], ['ACADEMIA SEGUNDA EU COMEÇO', '#101418', '#9dff5a', 'bolt'],
+  ['BANCO BOLETO FELIZ', '#2b2f6b', '#ffd9a0', 'star'], ['QUILO & PROSA', '#e7f0dc', '#3a5a1f', 'plate'], ['FARMÁCIA DOR DE COTOVELO', '#3b1f4a', '#ffd0e4', 'heart'], ['BAINHA PRONTA', '#f3ede6', '#b5651d', 'needle'],
+  ['SEBO PÁGINA VIRADA', '#3a2a1c', '#e9d7a8', 'book'], ['BRIGADERIA COLHER DE PAU', '#4b2a1a', '#ffd6e0', 'heart'], ['HOT DOG PRENSADÃO', '#1f2f5a', '#ffe9b0', 'pastel'], ['BARBEARIA NAVALHA CEGA', '#141414', '#d8c08a', 'needle'],
+  ['BANCO JACARANDÁ', '#4a2b5e', '#f0e6d2', 'leaf'], ["TEMAKERIA PEIXE FORA D'ÁGUA", '#10282e', '#ff9f80', 'drop'], ['FARMÁCIA SANA SANA', '#fdf3d0', '#1f6b5a', 'leaf'], ['MEIA ESTAÇÃO MODAS', '#c9d6c2', '#2a2a2a', 'hanger'],
+  ['TUDO A PREÇO DE BANANA', '#16351f', '#ffe14a', 'star'], ['SORVETERIA FRIO NA BARRIGA', '#dff3f6', '#d4477a', 'sun'], ['AÇAÍ DA LADEIRA', '#2c0f3a', '#d7f06a', 'drop'], ['CHAVEIRO ABRE-TE SÉSAMO', '#e8e2d2', '#7a1f1f', 'key'],
+];
+function icon(g, kind, cx, cy, r, fg, bg){
+  g.fillStyle = fg; g.strokeStyle = fg; g.lineWidth = r * .16; g.lineCap = 'round'; g.lineJoin = 'round';
+  const C = (x, y, rad) => { g.beginPath(); g.arc(cx + x * r, cy + y * r, rad * r, 0, 6.283); };
+  const P = (pts, close = true) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(cx + x * r, cy + y * r) : g.moveTo(cx + x * r, cy + y * r)); if (close) g.closePath(); };
+  switch (kind){
+    case 'drop': P([[0, -1], [.62, .1], [0, 1], [-.62, .1]]); g.fill(); C(0, .25, .62); g.fill(); break;
+    case 'hill': P([[-1, .7], [-.3, -.5], [.1, .1], [.45, -.25], [1, .7]]); g.fill(); break;
+    case 'key': C(-.45, 0, .42); g.stroke(); P([[-.03, 0], [1, 0], [1, .4]], false); g.stroke(); P([[.6, 0], [.6, .32]], false); g.stroke(); break;
+    case 'coin': C(0, 0, .85); g.stroke(); C(0, 0, .42); g.fill(); break;
+    case 'glass': P([[-.7, -.8], [.7, -.8], [.45, .8], [-.45, .8]]); g.stroke(); P([[-.55, -.2], [.55, -.2], [.43, .68], [-.43, .68]]); g.fill(); break;
+    case 'wheat': for (let i = -1; i <= 1; i++){ P([[i * .5, .9], [i * .5, -.3]], false); g.stroke(); for (let k = 0; k < 3; k++){ C(i * .5 - .16, -.25 - k * .26, .13); g.fill(); C(i * .5 + .16, -.25 - k * .26, .13); g.fill(); } } break;
+    case 'fork': P([[0, .9], [0, -.1]], false); g.stroke(); for (const x of [-.35, 0, .35]){ P([[x, -.1], [x, -.9]], false); g.stroke(); } P([[-.35, -.1], [.35, -.1]], false); g.stroke(); break;
+    case 'plate': C(0, 0, .9); g.stroke(); C(0, 0, .5); g.fill(); break;
+    case 'pill': g.save(); g.translate(cx, cy); g.rotate(-.6); g.beginPath(); g.roundRect(-r * .95, -r * .42, r * 1.9, r * .84, r * .42); g.stroke(); g.fillRect(0, -r * .42, r * .7, r * .84); g.beginPath(); g.arc(r * .55, 0, r * .42, -1.57, 1.57); g.fill(); g.restore(); break;
+    case 'cross': g.fillRect(cx - r * .28, cy - r * .9, r * .56, r * 1.8); g.fillRect(cx - r * .9, cy - r * .28, r * 1.8, r * .56); break;
+    case 'leaf': P([[-.8, .8], [-.6, -.5], [.7, -.8], [.5, .4]]); g.fill(); g.strokeStyle = bg; P([[-.75, .78], [.5, -.6]], false); g.stroke(); break;
+    case 'hanger': P([[-1, .6], [0, -.2], [1, .6]]); g.stroke(); g.beginPath(); g.arc(cx, cy - r * .5, r * .28, 1.2, 5.4); g.stroke(); break;
+    case 'needle': P([[-.8, .8], [.8, -.8]], false); g.stroke(); C(.62, -.62, .14); g.fillStyle = bg; g.fill(); g.beginPath(); g.moveTo(cx + r * .7, cy - r * .7); g.bezierCurveTo(cx + r * 1.2, cy, cx - r * .2, cy - r * .2, cx - r * .1, cy + r * .9); g.stroke(); break;
+    case 'star': { const pts = []; for (let i = 0; i < 10; i++){ const a = -1.571 + i * .6283, rr = i % 2 ? .42 : 1; pts.push([Math.cos(a) * rr, Math.sin(a) * rr]); } P(pts); g.fill(); break; }
+    case 'wave': for (let k = 0; k < 3; k++){ g.beginPath(); g.arc(cx - r * .7, cy + r * .7, r * (.5 + k * .55), -1.45, -.12); g.stroke(); } C(-.7, .7, .16); g.fill(); break;
+    case 'book': P([[-.95, -.6], [0, -.35], [0, .8], [-.95, .55]]); g.fill(); P([[.95, -.6], [0, -.35], [0, .8], [.95, .55]]); g.stroke(); break;
+    case 'glasses': C(-.5, 0, .4); g.stroke(); C(.5, 0, .4); g.stroke(); P([[-.1, 0], [.1, 0]], false); g.stroke(); break;
+    case 'bolt': P([[.25, -1], [-.55, .12], [-.05, .12], [-.3, 1], [.6, -.2], [.08, -.2]]); g.fill(); break;
+    case 'cup': g.beginPath(); g.roundRect(cx - r * .7, cy - r * .35, r * 1.1, r * 1.05, r * .22); g.fill(); g.beginPath(); g.arc(cx + r * .5, cy + r * .1, r * .32, -1.3, 1.3); g.stroke(); for (const x of [-.4, -.05]){ g.beginPath(); g.moveTo(cx + x * r, cy - r * .55); g.quadraticCurveTo(cx + (x + .2) * r, cy - r * .78, cx + x * r, cy - r); g.stroke(); } break;
+    case 'sun': C(0, 0, .5); g.fill(); for (let i = 0; i < 8; i++){ const a = i * .785; P([[Math.cos(a) * .68, Math.sin(a) * .68], [Math.cos(a) * .98, Math.sin(a) * .98]], false); g.stroke(); } break;
+    case 'heart': g.beginPath(); g.moveTo(cx, cy + r * .85); g.bezierCurveTo(cx - r * 1.4, cy - r * .1, cx - r * .6, cy - r * 1.1, cx, cy - r * .35); g.bezierCurveTo(cx + r * .6, cy - r * 1.1, cx + r * 1.4, cy - r * .1, cx, cy + r * .85); g.fill(); break;
+    case 'burger': g.beginPath(); g.arc(cx, cy - r * .15, r * .85, 3.1416, 0); g.fill(); g.fillRect(cx - r * .9, cy + r * .02, r * 1.8, r * .2); g.beginPath(); g.roundRect(cx - r * .85, cy + r * .36, r * 1.7, r * .42, r * .16); g.fill(); break;
+    case 'pastel': P([[-.95, .55], [.95, .55], [.95, -.35], [-.2, -.6]]); g.fill(); g.strokeStyle = bg; g.setLineDash([r * .12, r * .14]); P([[-.8, .38], [.78, .38]], false); g.stroke(); g.setLineDash([]); break;
+    case 'reel': C(0, 0, .9); g.stroke(); for (let i = 0; i < 5; i++){ const a = i * 1.2566; C(Math.cos(a) * .5, Math.sin(a) * .5, .2); g.fill(); } break;
+    case 'ball': C(0, 0, .88); g.stroke(); g.beginPath(); g.arc(cx - r * 1.1, cy, r * .9, -.9, .9); g.stroke(); g.beginPath(); g.arc(cx + r * 1.1, cy, r * .9, 2.24, 4.04); g.stroke(); break;
+    case 'clover': for (const [x, y] of [[-.4, -.4], [.4, -.4], [-.4, .4], [.4, .4]]){ C(x, y, .42); g.fill(); } break;
+    case 'flower': for (let i = 0; i < 6; i++){ const a = i * 1.047; C(Math.cos(a) * .55, Math.sin(a) * .55, .32); g.fill(); } g.fillStyle = bg; C(0, 0, .25); g.fill(); break;
+  }
+}
 function signAtlas(){
-  const W = 2048, H = 1280, c = cv(W, H), g = c.getContext('2d');
+  const W = 2048, H = 2048, c = cv(W, H), g = c.getContext('2d');
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-  const names = ['PADARIA FLOR DA AVENIDA', 'LANCHES TIO ZECA', 'FARMÁCIA VIDA & COR', 'ÓTICA LUNETA', 'CAFÉ GAROA', 'BANCO ATLÂNTICO SUL', 'LIVRARIA SABIÁ', 'SUCOS MARACATU',
-    'CHAVEIRO 24H', 'PAPELARIA ESTRELA GUIA', 'PASTELARIA DONA CIDA', 'RELOJOARIA PONTEIRO', 'LOTÉRICA TREVO DA SORTE', 'AÇAÍ DO NORTE', 'BOTECO ESQUINA 13', 'BARBEARIA NAVALHA',
-    'SAPATARIA PASSO CERTO', 'FLORICULTURA JARDIM', 'TABACARIA FUMAÇA AZUL', 'CHAPA QUENTE BURGERS', 'PIZZARIA FORNO & BRASA', 'MERCADINHO DA VILA', 'COPIADORA XIS', 'CELULARES CONECTA',
-    'ESTACIONAMENTO', 'HOTEL GAROA PALACE', 'GALERIA ARCO-ÍRIS', 'CURSOS APROVA+', 'SORVETERIA POLO SUL', 'BANCO MERIDIANO', 'EMPÓRIO MINEIRINHO', 'DROGARIA BEM-ESTAR'];
-  const fonts = ['900 76px "Arial Black", Arial, sans-serif', '700 78px Georgia, serif', '700 80px "Trebuchet MS", Verdana, sans-serif', '700 74px "Courier New", monospace', 'italic 700 78px Georgia, serif', '700 84px Impact, "Arial Narrow", sans-serif'];
-  const cols = ['#ff3b4a', '#2fa8ff', '#1fd992', '#ffd83a', '#ff62dc', '#ff8a2a', '#f3f5ff', '#9a74ff'];
-  names.forEach((n, i) => {
-    const x = (i % 4) * 512, y = Math.floor(i / 4) * 128, col = cols[(i * 3 + 1) % cols.length], lightbox = R() < .5;
-    if (lightbox){ g.fillStyle = col; g.globalAlpha = .8; g.fillRect(x + 6, y + 10, 500, 108); g.globalAlpha = 1; g.fillStyle = '#0b0b0d'; }
-    else { g.fillStyle = '#050506'; g.fillRect(x + 6, y + 10, 500, 108); g.fillStyle = col; }
-    g.font = fonts[i % fonts.length]; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const fs = Math.min(1, 470 / g.measureText(n).width);
-    g.save(); g.translate(x + 256, y + 66); g.scale(fs, Math.max(fs, .72)); g.fillText(n, 0, 0); g.restore();
+  const fonts = ['900 70px "Arial Black", Arial, sans-serif', '700 74px Georgia, "Times New Roman", serif', '700 74px "Trebuchet MS", Verdana, sans-serif', '700 78px Impact, "Arial Narrow", sans-serif', 'italic 700 72px Georgia, serif', '700 70px "Courier New", monospace', '700 72px Verdana, sans-serif'];
+  BRANDS.forEach(([name, bg, fg, ic], i) => {
+    const x = (i % 4) * 512, y = Math.floor(i / 4) * 128;
+    g.fillStyle = bg; g.beginPath(); g.roundRect(x + 5, y + 8, 502, 112, 10); g.fill();
+    icon(g, ic, x + 64, y + 64, 34, fg, bg);
+    g.fillStyle = fg; g.font = fonts[(i * 5 + 2) % fonts.length]; g.textAlign = 'left'; g.textBaseline = 'middle';
+    // nomes compridos vão em duas linhas, partidos no espaço mais perto do meio
+    let lines = [name];
+    if (name.length > 15){ let best = -1; for (let k = 0; k < name.length; k++) if (name[k] === ' ' && (best < 0 || Math.abs(k - name.length / 2) < Math.abs(best - name.length / 2))) best = k; if (best > 0) lines = [name.slice(0, best), name.slice(best + 1)]; }
+    lines.forEach((ln, li) => {
+      const fs = Math.min(lines.length > 1 ? .66 : 1, 372 / g.measureText(ln).width);
+      g.save(); g.translate(x + 118, y + (lines.length > 1 ? 40 + li * 52 : 67)); g.scale(fs, Math.max(fs, lines.length > 1 ? .5 : .62)); g.fillText(ln, 0, 0); g.restore();
+    });
   });
   for (let t = 0; t < 8; t++){
-    const x = (t % 4) * 512, y = (8 + Math.floor(t / 4)) * 128; g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round';
+    const x = (t % 4) * 512, y = (14 + Math.floor(t / 4)) * 128; g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.setLineDash([]);
     let px = x + 30;
     for (let k = 0; k < 9 && px < x + 460; k++){
       const w = 26 + R() * 26; g.beginPath(); g.moveTo(px, y + 104);
@@ -39,15 +92,17 @@ function signAtlas(){
 const FVERT = /* glsl */`attribute vec4 aInfo; varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vI;
   void main(){ vUv = uv; vI = aInfo; vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*w; }`;
 const facadeMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 } },
+  uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 }, ...ENVU(),
+    uPoi: { value: POIS.map(([x, sd, cat, hw]) => new THREE.Vector4(x, sd, cat, hw)) }, uPoiB: { value: POIS.map((p) => p[4] ?? -1) } },
   vertexShader: FVERT,
   fragmentShader: /* glsl */`varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vI;
-    uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns;
+    #define NPOI ${POIS.length}
+    uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI];
     ${NOISE} ${LAMP} ${LEDG} ${FOGU}
-    vec3 skyRef(vec3 r){ vec3 c = mix(uFogColor*1.25, uFogColor*.8, smoothstep(0.,.7,r.y)); return c + vec3(.10,.07,.04)*smoothstep(.05,-.5,r.y); }
+    vec3 skyRef(vec3 r){ vec3 c = mix(uFogColor*1.25, uFogColor*.8, smoothstep(0.,.7,r.y)); return c + (vec3(.10,.07,.04)*uLampOn + uAmb*.12*uDay)*smoothstep(.05,-.5,r.y); }
     vec3 pal(float t){ return .55+.45*cos(6.2831*(t+vec3(0.,.33,.67))); }
     float n2(vec2 p){ return vnoise(p)*.65 + vnoise(p*2.3+7.)*.35; }
-    vec3 signTex(float idx, vec2 sv){ float cx = mod(idx,4.), cy = floor(idx/4.); return texture2D(uSigns, vec2((cx+sv.x)/4., 1.-(cy+1.-sv.y)/10.)).rgb; }
+    vec3 signTex(float idx, vec2 sv){ float cx = mod(idx,4.), cy = floor(idx/4.); return texture2D(uSigns, vec2((cx+sv.x)/4., 1.-(cy+1.-sv.y)/16.)).rgb; }
     vec3 lampSpec(vec3 P, vec3 Rv){ vec3 acc = vec3(0.);
       for(int s=0;s<2;s++){ float side = s==0 ? 1. : -1.;
         for(int k=-1;k<=1;k++){ vec3 Ld = normalize(vec3((floor(P.x/32.+.5)+float(k))*32., 10.3, side*12.) - P); float d = max(dot(Rv,Ld),0.); acc += LAMP_COL*(pow(d,900.)*5. + pow(d,60.)*.09); } }
@@ -57,17 +112,17 @@ const facadeMat = new THREE.ShaderMaterial({
       vec3 N = normalize(vN); vec3 Vv = cameraPosition - vW; float dist = length(Vv); vec3 V = Vv/dist;
       float h1 = hash21(vec2(seed*91.7,3.1)), h2 = hash21(vec2(seed*37.3,9.2)), h3 = hash21(vec2(seed*11.3,5.5));
       // luz: brilho do céu nublado, postes, LED da FIESP e o rebatido quente da rua
-      vec3 light = uFogColor*mix(.5,1.35,N.y*.5+.5) + lampLight(vW,N)*.32 + ledLight(vW,N)
-        + vec3(.10,.07,.042)*exp(-max(vW.y,0.)/9.)*(1.-abs(N.y)) + uFlash*vec3(.5,.56,.72)*(.8+.5*N.y);
+      vec3 light = uAmb*mix(.5,1.35,N.y*.5+.5) + sunLight(N) + lampLight(vW,N)*.32 + ledLight(vW,N)
+        + vec3(.10,.07,.042)*uLampOn*exp(-max(vW.y,0.)/9.)*(1.-abs(N.y)) + uFlash*vec3(.5,.56,.72)*(.8+.5*N.y);
       vec3 col;
       if(style == 8){
-        col = (h1 < .5 ? vec3(.9,.95,1.) : (h1 < .8 ? vec3(1.,.8,.5) : vec3(.5,.7,1.)))*1.4;
+        col = (h1 < .5 ? vec3(.9,.95,1.) : (h1 < .8 ? vec3(1.,.8,.5) : vec3(.5,.7,1.)))*1.4*mix(.2,1.,uLampOn);
       } else if(style == 9){
-        col = abs(N.y) > .5 ? vec3(.02) : signTex(floor(h1*32.), clamp(vUv/vec2(FW,FH),0.,1.))*1.7 + vec3(.01);
+        col = abs(N.y) > .5 ? vec3(.02) : signTex(floor(h1*56.), clamp(vUv/vec2(FW,FH),0.,1.))*(1.6*mix(.3,1.,uLampOn) + light*.6*uDay) + vec3(.01);
       } else if(style == 11){
         // letreiro de cobertura: só nomes de banco, hotel e operadora
-        float k = mod(floor(seed*1024.+.5),4.); float idx = k < 1. ? 5. : (k < 2. ? 25. : (k < 3. ? 29. : 23.));
-        col = abs(N.y) > .5 ? vec3(.02) : signTex(idx, clamp(vUv/vec2(FW,FH),0.,1.))*1.6 + vec3(.01);
+        float k = mod(floor(seed*1024.+.5),4.); float idx = k < 1. ? 0. : (k < 2. ? 2. : (k < 3. ? 16. : 28.));
+        col = abs(N.y) > .5 ? vec3(.02) : signTex(idx, clamp(vUv/vec2(FW,FH),0.,1.))*(1.6*mix(.3,1.,uLampOn) + light*.6*uDay) + vec3(.01);
       } else if(style == 10){
         vec3 c1 = pal(h1)*.3+.04; col = mix(c1, vec3(.36,.34,.3), step(.5,fract(vUv.x*1.6))*step(.4,h2))*light*(N.y < -.5 ? .5 : 1.);
       } else if(N.y > .5){
@@ -75,7 +130,7 @@ const facadeMat = new THREE.ShaderMaterial({
         vec3 alb = mix(vec3(.05,.05,.052), vec3(.09,.085,.08), h1)*(.7+.5*g);
         col = alb*light*mix(1.,.5,pd) + skyRef(reflect(-V,N))*pd*(.04+.96*pow(1.-max(V.y,0.),5.));
       } else if(N.y < -.5){
-        col = vec3(.04,.034,.027)*(.4+.6*exp(-max(vW.y,0.)/6.));
+        col = vec3(.04,.034,.027)*(.4+.6*exp(-max(vW.y,0.)/6.))*(1.+7.*uDay);
       } else {
         vec3 T = normalize(cross(vec3(0.,1.,0.),N));
         bool gf = style==4;
@@ -88,8 +143,17 @@ const facadeMat = new THREE.ShaderMaterial({
         vec2 rid = id + floor(seed*1024.+.5)*vec2(.37,.61) + floor(N.x*3.+N.z*7.+.25)*13.;
         float r1 = hash21(rid), r2 = hash21(rid+7.7), r3 = hash21(rid+19.3);
         // tipo do vão no térreo: porta de aço, garagem, portaria, banco, bar, farmácia, loja de roupa, loja comum
-        float gt = r2; if(gf && h3 > .72) gt = r1 < .12 ? .2 : .28;
-        bool shut = gf && gt < .17, garage = gf && gt >= .17 && gt < .23, lobby = gf && gt >= .23 && gt < .34;
+        float gt = r2; if(gf && h3 > .72) gt = r1 < .12 ? .16 : .23;
+        // marca do vão: o índice anda de 13 em 13 ao longo da calçada, então o mesmo letreiro só volta mais de 100 m adiante
+        vec3 cw = vW - T*(f.x-.5)*cs.x; float kb = floor((abs(N.z) > .5 ? cw.x : cw.z+311.)/3.6);
+        float sidx = mod(kb*13. + (vW.z > 0. ? 7. : 0.), 56.), cat = sidx < 32. ? floor(sidx/4.) : mod(sidx-32.,8.), showSign = 1.;
+        if(gf && abs(N.z) > .5 && N.z*vW.z < 0.){
+          // pontos reais: posição e tipo de negócio vêm do OpenStreetMap e dos endereços conferidos; a marca é fictícia
+          for(int i=0;i<NPOI;i++){ vec4 p = uPoi[i]; if(p.y*vW.z > 0. && abs(cw.x-p.x) < max(p.w, cs.x*.5)){
+            if(p.z > 7.5) gt = .23; else { gt = .5; cat = p.z; float b = mod(float(i),7.); sidx = uPoiB[i] >= 0. ? uPoiB[i] : (b < 4. ? cat*4.+b : 32.+(b-4.)*8.+cat);
+              showSign = abs(cw.x-p.x) < cs.x*.5 ? 1. : 0.; } } }      // loja de vários vãos: um letreiro só, no vão do meio
+        }
+        bool shut = gf && gt < .14, garage = gf && gt >= .14 && gt < .19, lobby = gf && gt >= .19 && gt < .28;
         vec4 wr = style==0 ? vec4(.13,.87,.27,.85) : (style==1 ? vec4(.02,.98,.26,.98) : (style==2 ? vec4(0.,1.,.32,.84) : (style==3 ? vec4(.27,.73,.07,.93) : (style==7 ? vec4(.12,.88,.06,.8) : vec4(.04,.96,0.,.745)))));
         if(garage) wr = vec4(.07,.93,0.,.8); if(lobby) wr = vec4(.03,.97,0.,.9);
         float win = 0.;
@@ -114,7 +178,7 @@ const facadeMat = new THREE.ShaderMaterial({
         if(style==7 || (style==0 && h1 > .5)){ vec2 tg = fract(vUv/.06); alb *= 1.-.25*smoothstep(.12,0.,min(tg.x,tg.y))*(1.-clamp(fwidth(vUv.x)*40.,0.,1.)); }   // pastilha
         float gloss = style==1 ? .8 : (darkStone ? .45 : (style==7 ? .2 : .1));
         // prédios com iluminação de fachada: lavagem de luz subindo da base ou descendo do topo
-        if(h2 > .7 && style != 4) light += (h1 < .5 ? vec3(1.,.8,.55) : vec3(.6,.75,1.))*.2*(h3 < .5 ? exp(-vUv.y/16.) : exp(-(FH-vUv.y)/12.));
+        if(h2 > .7 && style != 4) light += uLampOn*(h1 < .5 ? vec3(1.,.8,.55) : vec3(.6,.75,1.))*.2*(h3 < .5 ? exp(-vUv.y/16.) : exp(-(FH-vUv.y)/12.));
         vec3 wall = alb*light*.8 + skyRef(reflect(-V,N))*(.04+.96*pow(1.-max(dot(V,N),0.),5.))*gloss;
         col = wall;
         if(win > .001){
@@ -131,11 +195,14 @@ const facadeMat = new THREE.ShaderMaterial({
             on = 1.; b = .55+.5*r3;
             if(garage){ lc = vec3(.7,.8,1.); b = .1; depth = 14.; }
             else if(lobby){ lc = vec3(1.,.8,.55); b = .5; depth = 9.; }
-            else if(gt < .44){ lc = vec3(.78,.9,1.); b = .8; depth = 8.; }
-            else if(gt < .57){ lc = vec3(1.,.72,.38); b = .75; depth = 6.; }
-            else if(gt < .68){ lc = vec3(.9,.97,1.); b = 1.1; depth = 7.; }
-            else if(gt < .84){ lc = vec3(1.,.9,.75); b = .8; depth = 4.; }
-            else { lc = vec3(1.,.84,.6); b = .7; depth = 7.; }
+            else if(cat < .5){ lc = vec3(.78,.9,1.); b = .8; depth = 8.; }
+            else if(cat < 1.5){ lc = vec3(1.,.72,.38); b = .75; depth = 6.; }
+            else if(cat < 2.5){ lc = vec3(.9,.97,1.); b = 1.1; depth = 7.; }
+            else if(cat < 3.5){ lc = vec3(1.,.9,.75); b = .8; depth = 4.; }
+            else if(cat < 4.5){ lc = vec3(1.,.84,.6); b = .7; depth = 7.; }
+            else if(cat < 5.5){ lc = vec3(1.,.8,.55); b = .7; depth = 6.; }
+            else if(cat < 6.5){ lc = vec3(1.,.9,.72); b = 1.05; depth = 6.5; }
+            else { lc = vec3(.95,.95,1.); b = .75; depth = 6.; }
             if(hash21(rid+61.) < .14) b *= .12;
           }
           vec3 Ng = normalize(N + T*(hash21(id+seed)-.5)*.035 + vec3(0.,1.,0.)*(hash21(id+seed+5.)-.5)*.035);
@@ -148,7 +215,8 @@ const facadeMat = new THREE.ShaderMaterial({
             // interior mapping: um raio entra pela janela e bate em parede, teto ou piso de uma sala imaginária
             vec3 d = vec3(dot(-V,T), -V.y, dot(-V,N));
             vec3 dc = d/vec3(cs.x, cs.y, depth);
-            vec2 txy = (step(0.,dc.xy)-f)/(dc.xy+1e-5);
+            vec2 dxy = mix(vec2(-1.),vec2(1.),step(0.,dc.xy))*max(abs(dc.xy),1e-4);      // nunca divide por zero (raio na altura exata dos olhos)
+            vec2 txy = (step(0.,dc.xy)-f)/dxy;
             float tz = -1./min(dc.z,-1e-4);
             float t = min(min(txy.x,txy.y),tz);
             vec3 hp = vec3(f,0.) + dc*t;
@@ -158,9 +226,14 @@ const facadeMat = new THREE.ShaderMaterial({
               if(gf){
                 if(garage) wc = vec3(.2)*(.4+.6*step(.5,fract(hp.x*3.)));
                 else if(lobby){ wc = mix(vec3(.4,.33,.26), vec3(.62,.56,.48), step(.04,abs(fract(hp.x*4.)-.5))); wc *= 1.-.8*step(hp.y,.26)*step(abs(hp.x-.5),.3); }
-                else if(gt < .44){ wc = mix(vec3(.6,.62,.66), pal(r3)*.5+.2, step(.62,hp.y)); wc = mix(wc, vec3(.5,1.6,2.2), step(abs(fract(hp.x*4.)-.5),.3)*step(.3,hp.y)*step(hp.y,.5)*.8); }
-                else if(gt < .57){ float row = floor(hp.y*8.), pr = hash21(vec2(floor(hp.x*46.),row)+rid); wc = mix(vec3(.22,.14,.08), pal(pr)*.5+.3, step(.45,pr)*step(.45,hp.y)*smoothstep(.1,.3,fract(hp.y*8.))); wc *= 1.-.75*step(hp.y,.34); }
-                else if(gt < .68 || gt >= .84){ float row = floor(hp.y*9.), pr = hash21(vec2(floor(hp.x*34.),row)+rid); wc = mix(vec3(.2,.17,.14), mix(vec3(.5,.46,.4), pal(pr+r3), .38)*(.45+.5*hash21(vec2(pr,row))), smoothstep(.06,.14,fract(hp.y*9.))*step(.2,pr)*step(hp.y,.8)); wc *= 1.-.75*step(hp.y,.3)*step(abs(hp.x-.5+.3*(r3-.5)),.28); }
+                else if(cat < .5){ wc = mix(vec3(.6,.62,.66), pal(r3)*.5+.2, step(.62,hp.y)); wc = mix(wc, vec3(.5,1.6,2.2), step(abs(fract(hp.x*4.)-.5),.3)*step(.3,hp.y)*step(hp.y,.5)*.8); }
+                else if(cat < 1.5 || (cat > 4.5 && cat < 5.5)){ float row = floor(hp.y*8.), pr = hash21(vec2(floor(hp.x*46.),row)+rid); wc = mix(vec3(.22,.14,.08), pal(pr)*.5+.3, step(.45,pr)*step(.45,hp.y)*smoothstep(.1,.3,fract(hp.y*8.))); wc *= 1.-.75*step(hp.y,.34); }
+                else if(cat > 5.5 && cat < 6.5){
+                  // lanchonete: painéis de cardápio iluminados em cima, balcão embaixo
+                  float mb = step(.66,hp.y)*step(hp.y,.9), p5 = fract(hp.x*5.), panel = mb*step(.07,p5)*step(p5,.93);
+                  float txt = step(.45,hash21(vec2(floor(hp.x*70.),floor(hp.y*42.))+rid))*step(.16,p5)*step(p5,.84)*step(.35,fract(hp.y*14.));
+                  wc = mix(vec3(.5,.46,.4), vec3(.05), mb); wc = mix(wc, mix(vec3(1.5,1.38,1.1), vec3(.3,.13,.05), txt*.85), panel); wc *= 1.-.7*step(hp.y,.34); }
+                else if(cat < 2.5 || cat > 3.5){ float row = floor(hp.y*9.), pr = hash21(vec2(floor(hp.x*34.),row)+rid); wc = mix(vec3(.2,.17,.14), mix(vec3(.5,.46,.4), pal(pr+r3), .38)*(.45+.5*hash21(vec2(pr,row))), smoothstep(.06,.14,fract(hp.y*9.))*step(.2,pr)*step(hp.y,.8)); wc *= 1.-.75*step(hp.y,.3)*step(abs(hp.x-.5+.3*(r3-.5)),.28); }
                 else { wc = vec3(.7,.68,.64); wc = mix(wc, pal(hash21(vec2(floor(hp.x*18.),5.)+rid))*.5+.15, step(.3,hp.y)*step(hp.y,.62)*step(.25,hash21(vec2(floor(hp.x*18.),3.)+rid))); }
               } else {
                 wc *= 1.-.7*step(hp.y,.32)*step(.35,hash21(vec2(floor(hp.x*3.),1.)+rid));
@@ -177,7 +250,7 @@ const facadeMat = new THREE.ShaderMaterial({
             if(!gf){
               if(resid){ float cur = step(.5-.3*hash21(rid+31.), abs(w.x-.5)); room = mix(room, (lc*b*.55+vec3(.008))*vec3(.9,.84,.74), cur*step(.3,r3)); }
               else if(r3 < .4){ float lvl = .25+.7*hash21(rid+31.), cov = smoothstep(1.-lvl-.01, 1.-lvl+.01, w.y); float sph = w.y*cs.y*(wr.w-wr.z)*55.; room = mix(room, (lc*b*.5+vec3(.006))*mix(.8+.2*sin(sph), .9, clamp(fwidth(sph)*.6,0.,1.))*vec3(.9,.88,.82), cov); }
-            } else if(gt >= .68 && gt < .84){
+            } else if(cat > 2.5 && cat < 3.5 && !shut && !garage && !lobby){
               // manequins na vitrine
               float Ww = cs.x*(wr.y-wr.x), mi = floor(w.x*3.), px = (fract(w.x*3.)-.5)*Ww/3., py = w.y*cs.y*(wr.w-wr.z);
               float man = step(abs(abs(px)-.09),.065)*step(.3,py)*step(py,1.12) + step(abs(px),.2-.06*smoothstep(1.55,1.1,py))*step(1.08,py)*step(py,1.6) + step(length(vec2(px,py-1.74)),.105);
@@ -185,14 +258,15 @@ const facadeMat = new THREE.ShaderMaterial({
               room = mix(room, mix(pal(hash21(vec2(mi,9.)+rid))*.4+.12, vec3(.75,.7,.62), step(1.62,py))*lc*b*.75, man*(1.-kd));
             }
           }
-          vec3 glass = room*(1.-fr) + skyRef(Rg)*fr*1.3;
+          room *= mix(1., gf ? .55 : .2, uDay);          // de dia o interior some atrás do reflexo do céu
+          vec3 glass = room*(1.-fr) + skyRef(Rg)*fr*1.3 + uSunCol*pow(max(dot(Rg,uSunDir),0.),220.)*1.5;
           if(kd < .6 && vW.y < 45. && uSimple < .5) glass += lampSpec(vW,Rg)*(.25+.75*fr)*(1.-kd);
           if(shut){
             // porta de aço, às vezes pichada
             float rph = vUv.y*52.;
             vec3 s0 = r3 < .4 ? vec3(.11,.115,.125) : (r3 < .6 ? vec3(.05,.09,.07) : (r3 < .8 ? vec3(.07,.09,.14) : vec3(.2,.19,.16)));
             vec3 sa = s0*mix(.7+.3*sin(rph), .85, clamp(fwidth(rph)*.6,0.,1.))*grime;
-            float tg = texture2D(uSigns, vec2((floor(r1*4.)+clamp(w.x*1.1-.05,0.,1.))/4., (clamp(w.y*1.6-.3,0.,1.) + 1. - step(.5,r3))/10.)).r;
+            float tg = texture2D(uSigns, vec2((floor(r1*4.)+clamp(w.x*1.1-.05,0.,1.))/4., (clamp(w.y*1.6-.3,0.,1.) + 1. - step(.5,r3))/16.)).r;
             sa = mix(sa, pal(r3*3.)*.5+.2, tg*step(.5,hash21(rid+41.))*.85);
             glass = sa*light;
           }
@@ -205,12 +279,12 @@ const facadeMat = new THREE.ShaderMaterial({
           glass *= 1.-.3*smoothstep(.8,1.,w.y)*(1.-kd);
           col = mix(wall, glass, win);
         }
-        if(gf && !garage && !lobby && f.y > .76){
+        if(gf && !garage && !lobby && f.y > .76 && showSign > .5){
           vec2 sv = vec2((f.x-.06)/.88, (f.y-.79)/.17);
           if(r3 > .55) sv = vec2((f.x-.2)/.6, (f.y-.81)/.13);
           if(sv.x > 0. && sv.x < 1. && sv.y > 0. && sv.y < 1.){
             float flick = hash21(rid+77.) > .9 ? step(.25, vnoise(vec2(uTime*9., r1*30.))) : 1.;
-            col += signTex(floor(r1*32.), sv)*(shut ? .1 : 1.5)*flick;
+            vec3 sg = signTex(sidx, sv); col += sg*(shut ? .08 : 1.05)*flick*mix(.3,1.,uLampOn) + sg*light*.55*uDay;
           }
         }
       }
@@ -339,18 +413,52 @@ function pietroTex(){
   e.globalAlpha = 1;
   return [tx(A, false), tx(E, false)];
 }
+// cartaz de mobiliário urbano: anúncio de uma das marcas fictícias, com símbolo grande, nome e uma chamada
 function adTex(i){
-  const W = 128, H = 256, c = cv(W, H), g = c.getContext('2d');
-  const pal = [['#ff3d6e', '#ffb347'], ['#1fb6ff', '#7a5cff'], ['#11d6a0', '#f7ff5c'], ['#ff7a1a', '#ff2fd1']][i % 4];
-  const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, pal[0]); gr.addColorStop(1, pal[1]);
-  g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.arc(W * .5, H * .38, 34, 0, 7); g.fill();
-  g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(16, H * .68, W - 32, 12); g.fillRect(16, H * .76, W - 60, 8);
+  const W = 256, H = 512, c = cv(W, H), g = c.getContext('2d');
+  const [name, bg, fg, ic] = BRANDS[[20, 24, 16, 9][i % 4]];
+  const tag = ['Seu café, do jeito que a manhã pede.', 'Aberto até a última fome.', 'Sinal cheio da Paulista ao litoral.', 'Sarou, curou, passou.'][i % 4];
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(255,255,255,.10)'); gr.addColorStop(1, 'rgba(0,0,0,.28)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalAlpha = .16; icon(g, ic, W * .5, H * .36, 150, fg, bg); g.globalAlpha = 1; icon(g, ic, W * .5, H * .36, 62, fg, bg);
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const words = name.split(' '), mid = Math.ceil(words.length / 2), lines = words.length > 2 ? [words.slice(0, mid).join(' '), words.slice(mid).join(' ')] : [name];
+  lines.forEach((ln, k) => { g.font = '900 34px "Arial Black", Arial, sans-serif'; const fs = Math.min(1, 216 / g.measureText(ln).width); g.save(); g.translate(W / 2, H * .62 + k * 40); g.scale(fs, Math.max(fs, .75)); g.fillText(ln, 0, 0); g.restore(); });
+  g.font = '500 15px Arial, sans-serif'; g.globalAlpha = .9; g.fillText(tag, W / 2, H * .62 + lines.length * 40 + 8, 224); g.globalAlpha = 1;
+  g.fillRect(40, H - 46, W - 80, 2); g.font = '700 12px Arial, sans-serif'; g.fillText('MARCA FICTÍCIA', W / 2, H - 28);
   return tx(c, false);
 }
-function textTex(text, bg, fg){
+function textTex(text, bg, fg, size = 60){
   const c = cv(256, 128), g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 256, 128);
-  g.fillStyle = fg; g.font = '700 60px "Arial Narrow", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 68);
+  g.fillStyle = fg; g.font = `700 ${size * 2}px "Arial Narrow", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.save(); g.translate(128, 68); g.scale(.5, size < 40 ? 1.6 : .5); g.fillText(text, 0, 0); g.restore();
+  return tx(c, false);
+}
+// frente de banca de jornal: prateleiras de revistas e jornais inventados
+function bancaTex(){
+  const c = cv(512, 256), g = c.getContext('2d'); g.fillStyle = '#17120e'; g.fillRect(0, 0, 512, 256);
+  g.fillStyle = '#7a1414'; g.fillRect(0, 0, 512, 30); g.fillStyle = '#f3e9d0'; g.font = '700 21px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('JORNAIS · REVISTAS · ÁGUA · RECARGA', 256, 16);
+  const cols = ['#c8372d', '#e8b33a', '#2f6fb5', '#3c9a5f', '#e7e2d6', '#8a4aa8', '#e2703a', '#1f1f1f', '#d94f8a', '#49b3c4'];
+  for (let row = 0; row < 3; row++){
+    let x = 8; const y = 38 + row * 72;
+    while (x < 500){ const w = 30 + R() * 22, col = pick(cols); g.fillStyle = col; g.fillRect(x, y, w, 60); g.fillStyle = col === '#e7e2d6' ? '#222' : '#fff'; g.fillRect(x + 4, y + 5, w - 8, 7); g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + 4, y + 18, w - 8, 26); g.fillStyle = 'rgba(255,255,255,.5)'; for (let k = 0; k < 2; k++) g.fillRect(x + 4, y + 48 + k * 5, (w - 8) * (.5 + R() * .5), 2); x += w + 5; }
+    g.fillStyle = '#0c0907'; g.fillRect(0, y + 62, 512, 6);
+  }
+  return tx(c, false);
+}
+// escada descendo para a estação, vista de cima
+function stairTex(){
+  const c = cv(256, 64), g = c.getContext('2d');
+  for (let i = 0; i < 16; i++){ const k = 1 - i / 16; g.fillStyle = `rgb(${Math.round(150 * k * k + 6)},${Math.round(138 * k * k + 6)},${Math.round(118 * k * k + 6)})`; g.fillRect(i * 16, 0, 16, 64); g.fillStyle = `rgba(255,240,200,${.5 * k})`; g.fillRect(i * 16 + 13, 0, 3, 64); }
+  g.fillStyle = 'rgba(120,125,130,.9)'; g.fillRect(0, 30, 256, 4);
+  return tx(c, false);
+}
+// placa de proibido estacionar
+function signETex(){
+  const c = cv(128, 128), g = c.getContext('2d'); g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = '#c21a1a'; g.lineWidth = 14; g.beginPath(); g.arc(64, 64, 52, 0, 6.283); g.stroke();
+  g.fillStyle = '#111'; g.font = '900 64px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('E', 64, 68);
+  g.beginPath(); g.moveTo(28, 28); g.lineTo(100, 100); g.stroke();
   return tx(c, false);
 }
 function padTex(){
@@ -397,8 +505,8 @@ function fromOSM(){
     if (name.startsWith('Museu de Arte') || name.startsWith('Edifício Luís')) continue;   // MASP e FIESP são modelados à parte
     let h = parseFloat(hg) || (parseFloat(fl) * 3.5) || NaN;
     if (side < 0 && x0 >= -283 && x1 <= -254 && h > 70) continue;
-    if (side > 0 && x0 >= -100 && x1 <= -77) continue;                                    // lote do Pietro Maria Bardi
     if (h > 16 && A < 90) continue;
+    if (side > 0 && x1 > -75.5 && x0 < -60.5) x1 = Math.min(x1, -76);                    // lote do Edifício Pietro Maria Bardi (nº 1510)
     const ratio = A / ((x1 - x0) * (z1 - z0));
     x0 = Math.max(x0, -346); x1 = Math.min(x1, 346); if (side > 0) z1 = Math.min(z1, 68); else z0 = Math.max(z0, -88);
     if (x1 - x0 < 5 || z1 - z0 < 5) continue;
@@ -451,12 +559,15 @@ export function buildCity(scene, camera){
       const bx = x0 + 9; if (!inStreet(bx, s)){ add('plain', cyl(.24, .2, .8, 10), bx, .85, s * 14.5); add('plain', cyl(.04, .04, .5, 6), bx, .35, s * 14.5); }
     }
   }
-  /* bancas de jornal (fechadas à noite) */
-  for (const [x, s] of [[150, 1], [-100, -1], [-200, 1]]){
-    add('plain', box(4.2, 2.5, 2.3), x, 1.4, s * 16.6); add('plain', box(4.8, .14, 3), x, 2.72, s * 16.6);
-    add('warmStrip', box(3.6, .12, .06), x, 2.5, s * 16.6 - s * 1.17); halo(x, 2.4, s * 15.3, .9, .6, .3, 2.2);
-    boxes.push([x - 2.2, x + 2.2, s * 16.6 - 1.2, s * 16.6 + 1.2, 2.8]);
-  }
+  /* bancas de jornal nas posições reais (OpenStreetMap), abertas para a calçada */
+  BANCAS.forEach(([x, s]) => {
+    const z = s * 16.7;
+    add('plain', box(4.4, 2.5, 2.3), x, 1.4, z); add('plain', box(5.2, .14, 3.5), x, 2.72, z + s * .45);
+    const fg = new THREE.PlaneGeometry(4.1, 2.0); if (s < 0) fg.rotateY(Math.PI); add('banca', fg, x, 1.42, z + s * 1.17);
+    add('warmStrip', box(4.0, .07, .06), x, 2.58, z + s * 1.9); halo(x, 2.3, z + s * 1.7, .9, .7, .45, 2.4);
+    for (const dx of [-2.35, 2.35]){ const rg = new THREE.PlaneGeometry(1.0, 1.7); rg.rotateY(dx > 0 ? Math.PI / 2 : -Math.PI / 2); add('banca', rg, x + dx * 1.0, 1.4, z + s * 1.75); add('plain', box(.06, 1.9, 1.1), x + dx * .985, 1.3, z + s * 1.75); }
+    boxes.push([x - 2.3, x + 2.3, z - 1.2, z + 1.2, 2.8]);
+  });
 
   /* MASP: 74 m entre eixos dos pilares, caixa de 70 x 30 m suspensa a 8 m, pilares de 4 x 2,5 m, vigas de 3,5 x 2,5 m */
   {
@@ -473,7 +584,7 @@ export function buildCity(scene, camera){
     add('concrete', box(100, 1.1, .4), 0, .7, 52); boxes.push([-50, 50, 51.7, 52.3, 1.3]);
     boxes.push([MASP.x0, MASP.x1, MASP.z0, MASP.z1, 26, 8]);     // a caixa suspensa: só bloqueia o drone entre 8 e 26 m
   }
-  add('pietro', box(14, 70, 30), -88, 35, 41); boxes.push([-95, -81, 26, 56, 70]);
+  add('pietro', box(14, 70, 30), -68, 35, 41); boxes.push([-75, -61, 26, 56, 70]);      // nº 1510: x = 1510 - 1578
 
   /* FIESP: tronco de pirâmide de 92 m, recuado sobre um embasamento de 11,6 m, com o painel de LED voltado para a avenida */
   {
@@ -524,8 +635,8 @@ export function buildCity(scene, camera){
     for (const x of [PX0, PX1]){ add('iron', box(.09, .09, 85), x, 2.2, FZ - 42.7); add('concrete', box(.4, .45, 85), x, .22, FZ - 42.7); }
   }
 
-  /* pontos de ônibus e entrada do metrô */
-  stops.push([-130, -1], [20, -1], [100, 1], [-120, 1]);
+  /* pontos de ônibus e entradas do metrô nas posições reais */
+  stops.push(...BUS);
   stops.forEach(([x, s], i) => {
     const z = s * 15.7;
     add('plain', box(9, .14, 2.3), x, 2.92, z);
@@ -534,16 +645,50 @@ export function buildCity(scene, camera){
     add('plain', box(7, .08, .5), x, .65, z + s * .65);
     add('ad' + (i % 4), box(.16, 2.1, 1.35), x + 4.35, 1.65, z);
     halo(x + 4.35, 1.75, z, .6, .56, .6, 2.6);
+    add('plain', cyl(.04, .04, 3.1, 6), x - 5.3, 1.7, s * 14.4); add('busSign', box(.5, .62, .04), x - 5.3, 2.95, s * 14.4);
   });
-  {
-    const mx = 62;
-    add('glass', box(8, 1.1, .06), mx, .9, 14.75); add('glass', box(8, 1.1, .06), mx, .9, 17.25); add('glass', box(.06, 1.1, 2.5), mx - 4, .9, 16);
-    add('concrete', box(8.2, .2, .2), mx, .25, 14.75); add('concrete', box(8.2, .2, .2), mx, .25, 17.25); add('concrete', box(.2, .2, 2.7), mx - 4, .25, 16);
-    add('plain', box(.45, 3.7, .45), mx + 5.2, 2, 16); add('metro', box(1.5, .75, .5), mx + 5.2, 4.05, 16);
-    halo(mx + 5.2, 4.05, 16, .3, .45, 1, 2.6); halo(mx, .8, 16, .8, .68, .48, 4);
-    const g = new THREE.PlaneGeometry(7.6, 2.3); g.rotateX(-Math.PI / 2); add('polyGlow', g, mx, .17, 16);
-    boxes.push([mx - 4.1, mx + 4.1, 14.6, 17.4, 1.5]);
+  METRO.forEach(([mx, s]) => {
+    const zc = s * 19.4;
+    for (const dz of [-1.25, 1.25]){ add('glass', box(8, 1.1, .06), mx, .9, zc + dz); add('concrete', box(8.2, .2, .2), mx, .25, zc + dz); add('plain', box(8.1, .05, .08), mx, 1.47, zc + dz); }
+    add('glass', box(.06, 1.1, 2.5), mx - 4, .9, zc); add('concrete', box(.2, .2, 2.7), mx - 4, .25, zc);
+    add('plain', box(.45, 3.7, .45), mx + 5.2, 2, zc); add('metro', box(1.5, .75, .5), mx + 5.2, 4.05, zc);
+    halo(mx + 5.2, 4.05, zc, .3, .45, 1, 2.6); halo(mx, .8, zc, .8, .68, .48, 4);
+    const g = new THREE.PlaneGeometry(7.6, 2.3); g.rotateX(-Math.PI / 2); add('stair', g, mx, .17, zc);
+    boxes.push([mx - 4.1, mx + 4.1, zc - 1.4, zc + 1.4, 1.5]);
+  });
+
+  /* mobiliário de calçada: canteiros das árvores, bicicletários, placas, totens de anúncio */
+  for (const s of [-1, 1]){
+    for (let x = -304; x <= 304; x += 32){
+      if (inStreet(x, s) || (s > 0 && x > -42 && x < 40)) continue;
+      const z = s * 21;
+      for (const d of [-1.05, 1.05]){ add('concrete', box(2.3, .2, .16), x, .25, z + d); add('concrete', box(.16, .2, 2.3), x + d, .25, z); }
+      add('soil', box(1.96, .1, 1.96), x, .21, z);
+    }
+    for (let x = -288; x <= 288; x += 64){
+      const bx = x + 14; if (inStreet(bx, s) || inStreet(bx + 3, s) || METRO.some(([m, ms]) => ms === s && Math.abs(m - bx) < 9) || stops.some(([m, ms]) => ms === s && Math.abs(m - bx) < 9) || BANCAS.some(([m, ms]) => ms === s && Math.abs(m - bx) < 6)) continue;
+      for (let k = 0; k < 4; k++){ const rx = bx + k * .85; for (const dz of [-.33, .33]) add('steel', cyl(.022, .022, .8, 6), rx, .55, s * 15.5 + dz); add('steel', box(.045, .045, .7), rx, .95, s * 15.5); }
+      // placa de trânsito
+      const px = x + 26; if (!inStreet(px, s)){ add('plain', cyl(.035, .035, 2.9, 6), px, 1.6, s * 14.25); const dg = new THREE.CylinderGeometry(.3, .3, .025, 24); dg.rotateZ(Math.PI / 2); add('signE', dg, px, 2.75, s * 14.25); }
+    }
+    for (const [sx, hw, sd2] of STREETS){
+      if (sd2 !== 0 && sd2 !== s) continue;
+      for (const e of [-1, 1]){ const px = sx + e * (hw + 1.1); add('plain', cyl(.04, .04, 3.3, 6), px, 1.8, s * 14.35); add('placa', box(1.05, .27, .03), px, 3.2, s * 14.35); add('placaLisa', box(.03, .27, .9), px, 2.9, s * 14.35); }
+    }
   }
+  [[-140, -1], [90, 1], [196, -1], [-60, 1], [300, 1], [-300, -1]].forEach(([x, s], i) => {
+    add('plain', box(.2, .45, 1.0), x, .37, s * 15.3); add('ad' + ((i + 2) % 4), box(.16, 1.9, 1.25), x, 1.55, s * 15.3); add('plain', box(.22, .12, 1.35), x, 2.56, s * 15.3);
+    halo(x, 1.6, s * 15.3, .5, .48, .52, 2.2); boxes.push([x - .2, x + .2, s * 15.3 - .7, s * 15.3 + .7, 2.6]);
+  });
+  // base comunitária de segurança e posto de informações turísticas (nomes públicos, posições do OpenStreetMap)
+  add('booth', box(3.4, 2.6, 2.3), -13, 1.45, -22.9); add('plain', box(3.8, .14, 2.8), -13, 2.82, -22.7); add('boothSign', box(2.6, .34, .04), -13, 2.5, -21.73); add('lobbyGlow', box(2.2, .8, .04), -13, 1.7, -21.74);
+  boxes.push([-14.8, -11.2, -24.1, -21.7, 2.9]); halo(-13, 2.2, -21.4, .6, .7, 1, 2.2);
+  add('booth', box(3, 2.5, 3), 281, 1.4, -33); add('plain', box(3.6, .14, 3.6), 281, 2.72, -33); add('infoSign', box(2.4, .34, .04), 281, 2.4, -31.47); add('lobbyGlow', box(2, .9, .04), 281, 1.6, -31.48);
+  boxes.push([279.4, 282.6, -34.6, -31.4, 2.8]); halo(281, 2.1, -31.1, .9, .8, .55, 2.2);
+  // estátua do Anhanguera, em frente ao parque
+  add('stone', box(1.5, 2.3, 1.5), -8.6, 1.3, -22.6); add('bronze', box(.52, 1.15, .36), -8.6, 3.02, -22.6); add('bronze', box(.72, .95, .42), -8.6, 4.05, -22.6);
+  add('bronze', new THREE.SphereGeometry(.2, 12, 9), -8.6, 4.75, -22.6); add('bronze', cyl(.035, .035, 2.5, 6), -8.1, 3.7, -22.4); add('bronze', box(.2, .75, .2), -8.18, 4.15, -22.5);
+  boxes.push([-9.4, -7.8, -23.4, -21.8, 5]);
 
   /* materiais e malhas */
   const MAT = {
@@ -555,11 +700,23 @@ export function buildCity(scene, camera){
     lampHead: glow(9, 8.2, 7), downLight: glow(7, 6, 4.4), warmStrip: glow(1.0, .78, .48), lobbyGlow: glow(.5, .4, .26),
     glass: new THREE.MeshStandardMaterial({ color: 0x9fb4c0, roughness: .05, metalness: .2, transparent: true, opacity: .16, depthWrite: false }),
     metro: new THREE.MeshBasicMaterial({ map: textTex('METRÔ', '#0b2a6b', '#fff'), color: new THREE.Color(2.2, 2.2, 2.2) }),
+    banca: new THREE.MeshBasicMaterial({ map: bancaTex(), color: new THREE.Color(1.25, 1.2, 1.1) }),
+    stair: new THREE.MeshBasicMaterial({ map: stairTex(), color: new THREE.Color(1.2, 1.1, .95), polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
+    busSign: new THREE.MeshBasicMaterial({ map: textTex('ÔNIBUS', '#1b4fa8', '#fff'), color: new THREE.Color(.9, .9, .9) }),
+    placa: new THREE.MeshBasicMaterial({ map: textTex('AV. PAULISTA', '#123a8c', '#fff', 34), color: new THREE.Color(.8, .8, .8) }),
+    placaLisa: std({ color: 0x123a8c, roughness: .4 }),
+    signE: new THREE.MeshBasicMaterial({ map: signETex(), color: new THREE.Color(.75, .75, .75) }),
+    boothSign: new THREE.MeshBasicMaterial({ map: textTex('BASE COMUNITÁRIA', '#0d2c5e', '#fff', 26), color: new THREE.Color(1.3, 1.3, 1.3) }),
+    infoSign: new THREE.MeshBasicMaterial({ map: textTex('INFORMAÇÕES TURÍSTICAS', '#0a6b57', '#fff', 20), color: new THREE.Color(1.3, 1.3, 1.3) }),
+    booth: std({ color: 0xb9bcc0, roughness: .5, metalness: .1 }), soil: std({ color: 0x120d09, roughness: 1 }),
+    steel: std({ color: 0x8d9197, roughness: .3, metalness: .85 }), bronze: std({ color: 0x1d241c, roughness: .45, metalness: .7 }),
     polyGlow: glow(1.1, .9, .6, { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
   };
   { const [m, e] = maspTex(); MAT.maspGlass = std({ map: m, emissiveMap: e, emissive: 0xffffff, emissiveIntensity: 1.5, roughness: .1, metalness: .3 }); }
   { const [m, e] = pietroTex(); MAT.pietro = std({ map: m, emissiveMap: e, emissive: 0xffffff, emissiveIntensity: 1.3, roughness: .45, metalness: .65 }); }
-  for (let i = 0; i < 4; i++) MAT['ad' + i] = new THREE.MeshBasicMaterial({ map: adTex(i), color: new THREE.Color(1.3, 1.3, 1.3) });
+  for (let i = 0; i < 4; i++) MAT['ad' + i] = new THREE.MeshBasicMaterial({ map: adTex(i), color: new THREE.Color(1.0, 1.0, 1.0) });
+  for (const [k, dk] of [['metro', .45], ['banca', .5], ['stair', .25], ['boothSign', .6], ['infoSign', .6], ['ad0', .6], ['ad1', .6], ['ad2', .6], ['ad3', .6]]) nightGlows.push([MAT[k], MAT[k].color.clone(), dk]);
+  for (const k of ['maspGlass', 'pietro']) nightEmis.push([MAT[k], MAT[k].emissiveIntensity, .12]);
   for (const k in G){ const m = new THREE.Mesh(mergeGeometries(G[k]), MAT[k]); m.matrixAutoUpdate = false; if (k === 'glass') m.renderOrder = 2; scene.add(m); }
 
   // fachadas: perto (entra no reflexo do chão) e longe (camada 3, fora do reflexo); cada uma com seu pré-passe de profundidade
@@ -581,20 +738,25 @@ export function buildCity(scene, camera){
 
   /* árvores: tronco com galhos, miolo escuro e dezenas de cartões de folhagem recortada que balançam com o vento */
   {
+    // copa irregular: seis tufos de tamanhos diferentes na ponta dos galhos, em vez de uma bola única
     const P = [], UV = [], NR = [];
-    for (let i = 0; i < 58; i++){
-      const u = R() * 2 - 1, a = R() * 6.283, rr = .55 + .45 * Math.sqrt(R()), sn = Math.sqrt(1 - u * u);
-      const dir = new THREE.Vector3(sn * Math.cos(a), u, sn * Math.sin(a));
-      const c = new THREE.Vector3(dir.x * 3.4 * rr, 9.6 + dir.y * 2.5 * rr, dir.z * 3.4 * rr), sz = 1.5 + R() * 1.1;
-      const n = dir.clone().add(new THREE.Vector3(R() - .5, R() - .5, R() - .5).multiplyScalar(1.4)).normalize();
-      const t1 = new THREE.Vector3().crossVectors(n, Math.abs(n.y) < .9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0)).normalize(), t2 = new THREE.Vector3().crossVectors(n, t1);
-      for (const [qa, qb] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]){ const v = c.clone().addScaledVector(t1, qa * sz).addScaledVector(t2, qb * sz); P.push(v.x, v.y, v.z); UV.push(qa * .5 + .5, qb * .5 + .5); NR.push(dir.x, dir.y * .6 + .5, dir.z); }
+    const LOBES = [[0, 10.4, 0, 2.5], [2.7, 8.8, .5, 2.0], [-2.3, 9.2, 1.5, 2.1], [.5, 8.5, -2.7, 1.9], [-1.3, 11.9, -.9, 1.7], [1.7, 11.3, 1.9, 1.5], [-2.9, 7.6, -1.4, 1.4]];
+    for (const [lx, ly, lz, lr] of LOBES){
+      for (let i = 0, n = Math.round(lr * lr * 2.6); i < n; i++){
+        const u = R() * 2 - 1, a = R() * 6.283, rr = .5 + .5 * Math.sqrt(R()), sn = Math.sqrt(1 - u * u);
+        const dir = new THREE.Vector3(sn * Math.cos(a), u, sn * Math.sin(a));
+        const c = new THREE.Vector3(lx + dir.x * lr * rr, ly + dir.y * lr * .72 * rr - .25 * rr * rr, lz + dir.z * lr * rr), sz = .95 + R() * .8;
+        const out = new THREE.Vector3(c.x, (c.y - 9.6) * 1.2, c.z).normalize();
+        const n2 = dir.clone().add(new THREE.Vector3(R() - .5, R() - .5, R() - .5).multiplyScalar(1.4)).normalize();
+        const t1 = new THREE.Vector3().crossVectors(n2, Math.abs(n2.y) < .9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0)).normalize(), t2 = new THREE.Vector3().crossVectors(n2, t1);
+        for (const [qa, qb] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]){ const v = c.clone().addScaledVector(t1, qa * sz).addScaledVector(t2, qb * sz); P.push(v.x, v.y, v.z); UV.push(qa * .5 + .5, qb * .5 + .5); NR.push(out.x, out.y * .6 + .5, out.z); }
+      }
     }
     const leafG = new THREE.BufferGeometry();
     leafG.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); leafG.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); leafG.setAttribute('normal', new THREE.Float32BufferAttribute(NR, 3));
-    const coreG = new THREE.SphereGeometry(1, 10, 7); coreG.scale(2.5, 1.9, 2.5); coreG.translate(0, 9.6, 0);
+    const coreG = mergeGeometries(LOBES.map(([lx, ly, lz, lr]) => new THREE.SphereGeometry(lr * .62, 8, 6).scale(1, .7, 1).translate(lx, ly, lz)));
     const br = (len, rz, ry, y) => { const g = cyl(.06, .13, len, 5); g.translate(0, len / 2, 0); g.rotateZ(rz); g.rotateY(ry); g.translate(0, y, 0); return g; };
-    const trunkG = mergeGeometries([cyl(.17, .32, 7.6, 7).translate(0, 3.8, 0), br(4.2, .75, 0, 5.6), br(3.8, .8, 2.2, 6.2), br(3.6, .7, 4.3, 6.6), br(3, .35, 1.1, 7.2)]);
+    const trunkG = mergeGeometries([cyl(.17, .32, 7.6, 7).translate(0, 3.8, 0), ...LOBES.slice(1).map(([lx, ly, lz]) => { const h0 = 5.2 + (ly - 7.5) * .35, dx = lx, dy = ly - h0, dz = lz, len = Math.hypot(dx, dy, dz); return br(len, Math.acos(dy / len), -Math.atan2(dz, -dx) + Math.PI, h0); })]);
 
     const T = [];
     for (let i = 0; i < 300; i++){ const x = PX0 + 2.5 + R() * (PX1 - PX0 - 5), z = -28.5 - R() * 80; if (Math.abs(x) < 3.2) continue; T.push([x, z, 1.25 + R() * .9]); }
@@ -602,24 +764,24 @@ export function buildCity(scene, camera){
     for (const s of [-1, 1]) for (let x = -304; x <= 304; x += 32){ if (inStreet(x, s) || (s > 0 && x > -42 && x < 40)) continue; T.push([x, s * 21, .62 + R() * .25]); }
     const leafMat = new THREE.ShaderMaterial({
       side: THREE.DoubleSide, alphaToCoverage: true,
-      uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uLeaf: { value: leafTex() } },
-      vertexShader: `uniform float uTime; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vS;
+      uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uLeaf: { value: leafTex() }, uWind: U.wind, ...ENVU() },
+      vertexShader: `uniform float uTime; uniform vec2 uWind; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vS;
         void main(){ vUv = uv; vec3 p = position;
           vec3 o = instanceMatrix[3].xyz; vS = fract(o.x*.37+o.z*.71);
           float sw = sin(uTime*1.1 + o.x*.21 + o.z*.17) + .5*sin(uTime*2.7 + p.x*.8 + o.x);
-          p.xz += vec2(.9,.5)*sw*.0009*p.y*p.y; p += normal*sin(uTime*3.1 + p.x*2. + p.z*2.3 + o.x)*.04;
+          p.xz += (vec2(.9,.5)*sw*.0009 + uWind*(.00022+.00012*sw))*p.y*p.y; p += normal*sin(uTime*3.1 + p.x*2. + p.z*2.3 + o.x)*.04;
           vec4 w = modelMatrix*instanceMatrix*vec4(p,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
           gl_Position = projectionMatrix*viewMatrix*w; }`,
       fragmentShader: LAMP + LEDG + FOGU + `uniform sampler2D uLeaf; uniform float uFlash; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vS;
         void main(){ vec4 t = texture2D(uLeaf, vUv); if(t.a < .12) discard;
           vec3 N = normalize(vN);
-          vec3 light = uFogColor*(.55+.75*max(N.y,0.)) + lampLight(vW, N)*.22 + lampGlow(vW)*.05 + ledLight(vW,N) + uFlash*vec3(.5,.56,.72);
-          vec3 col = t.rgb*(.75+.6*vS)*light*2.2;
+          float sn_ = dot(N,uSunDir); vec3 light = uAmb*(.55+.75*max(N.y,0.)) + uSunCol*(max(sn_,0.)*.55 + max(-sn_,0.)*.16) + lampLight(vW, N)*.22 + lampGlow(vW)*.05 + ledLight(vW,N) + uFlash*vec3(.5,.56,.72);
+          vec3 col = mix(t.rgb, vec3(dot(t.rgb,vec3(.3,.5,.2)))*vec3(.8,1.,.6), .45*uDay)*(.75+.6*vS)*light*mix(2.2,.62,uDay);
           float d = length(cameraPosition - vW);
           gl_FragColor = vec4(mix(col, uFogColor, fogAmt(d)), smoothstep(.12,.6,t.a)); }`,
     });
     const leaf = new THREE.InstancedMesh(leafG, leafMat, T.length);
-    const core = new THREE.InstancedMesh(coreG, std({ color: 0x0a140c, roughness: .9 }), T.length);
+    const core = new THREE.InstancedMesh(coreG, std({ color: 0x0b1a0d, roughness: 1 }), T.length);
     const trunk = new THREE.InstancedMesh(trunkG, std({ color: 0x1b1612, roughness: .8 }), T.length);
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
     T.forEach(([x, z, s], i) => {
@@ -636,7 +798,7 @@ export function buildCity(scene, camera){
 
   /* chão distante: quatro planos em volta do trecho detalhado */
   {
-    const fm2 = new THREE.MeshBasicMaterial({ color: new THREE.Color(.014, .013, .014) });
+    const fm2 = new THREE.MeshBasicMaterial({ color: new THREE.Color(.014, .013, .014) }); nightGlows.push([fm2, fm2.color.clone(), 9]);
     const Pl = (x0, x1, z0, z1) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, fm2); m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); scene.add(m); };
     Pl(-1500, 1500, 70, 1300); Pl(-1500, 1500, -1300, -146); Pl(-1500, -360, -146, 70); Pl(360, 1500, -146, 70);
   }

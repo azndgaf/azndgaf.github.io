@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paulista sob chuva</title>
+<title>Paulista ao vivo</title>
 <meta name="claude:search" content="Cena 3D navegável da Avenida Paulista em uma noite de chuva, feita em Three.js. Você anda em primeira pessoa ou voa em modo drone pelo quarteirão do MASP, com o Parque Trianon e o prédio da FIESP, asfalto molhado refletindo faróis e letreiros, neblina e relâmpagos. Passeio virtual, walking simulator, demo de cidade em WebGL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
@@ -36,24 +36,48 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .bar button{background:none;border:0;border-radius:6px;padding:7px 11px;font-size:13px;color:var(--dim)}
 .bar button:hover{color:var(--ink)}
 .bar button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:var(--ink)}
+#wx{margin-top:10px;font-size:13px;line-height:1.45;max-width:48ch;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;backdrop-filter:blur(8px);width:fit-content}
+#wx b{display:block;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+#wx span{display:block;color:var(--ink)}
+#wx small{display:block;color:var(--dim);font-size:11.5px}
+.bar select{background:rgba(255,255,255,.06);color:var(--dim);border:0;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;pointer-events:auto}
+.bar select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bar select option{background:#0b0d12;color:var(--ink)}
 #stats{margin-top:8px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}
+#credit a{color:inherit;pointer-events:auto}
 #credit{margin-top:4px;font-size:11px;color:var(--dim);opacity:.8;text-shadow:0 1px 8px #000}
 #keys{font-size:13px;color:var(--dim);text-shadow:0 1px 8px #000}
 #keys b{color:var(--ink);font-weight:500}
 #mode{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px #000}
-body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit{visibility:hidden}
+body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit,body:not(.in) #wx{visibility:hidden}
 #stick{position:fixed;width:96px;height:96px;border:1px solid var(--line);border-radius:50%;display:none;pointer-events:none}
 #stick i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(255,255,255,.28)}
 </style>
 <div id="hud">
   <div class="row">
-    <div><div id="place">Avenida Paulista<small>Noite de chuva · trecho do MASP</small></div><div id="stats"></div></div>
+    <div><div id="place">Avenida Paulista<small>Trecho do MASP</small></div>
+      <div id="wx" aria-live="polite"><b id="wx-t">Noite de chuva</b><span id="wx-l"></span><small id="wx-f"></small></div>
+      <div id="stats"></div></div>
     <div id="bars">
       <div id="tools" class="bar" role="group" aria-label="Qualidade e som">
         <button type="button" data-q="low" aria-pressed="false">Baixa</button>
         <button type="button" data-q="med" aria-pressed="false">Média</button>
         <button type="button" data-q="ultra" aria-pressed="false">Ultra</button>
         <button type="button" id="snd" aria-pressed="true">Som</button>
+      </div>
+      <div id="modes" class="bar" role="group" aria-label="Hora e tempo">
+        <button type="button" data-m="noite" aria-pressed="true">Noite de chuva</button>
+        <button type="button" data-m="vivo" aria-pressed="false">Ao vivo</button>
+        <select id="teste" aria-label="Testar outro clima">
+          <option value="">Testar clima…</option>
+          <option value="sol">Dia de sol</option>
+          <option value="nublado">Dia nublado</option>
+          <option value="garoa">Garoa de dia</option>
+          <option value="temporal">Temporal de dia</option>
+          <option value="tarde">Entardecer</option>
+          <option value="seca">Noite seca</option>
+          <option value="neblina">Neblina</option>
+        </select>
       </div>
       <div id="nav" class="bar" role="group" aria-label="Ir para">
         <button type="button" data-go="masp">1 MASP</button>
@@ -66,7 +90,7 @@ body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #cre
   </div>
   <div class="row" style="align-items:flex-end">
     <div><div id="keys"><b>WASD</b> andar · <b>Shift</b> correr · <b>F</b> drone · <b>Q/E</b> descer/subir · <b>1 a 5</b> teleporte · <b>Esc</b> soltar o mouse</div>
-    <div id="credit">Plantas dos prédios: © colaboradores do OpenStreetMap (ODbL)</div></div>
+    <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Marcas dos letreiros são fictícias</div></div>
   </div>
 </div>
 <div id="stick"><i></i></div>
@@ -87,8 +111,8 @@ body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #cre
 <div id="start">
   <div id="card">
     <div class="kicker">São Paulo · Avenida Paulista</div>
-    <h1>Paulista <em>sob chuva</em></h1>
-    <p>O quarteirão do MASP, o Parque Trianon e a FIESP numa noite de tempestade. Ande pela calçada ou voe de drone por cima.</p>
+    <h1>Paulista <em>ao vivo</em></h1>
+    <p>O quarteirão do MASP, o Parque Trianon e a FIESP numa noite de tempestade, ou na hora e no tempo que faz agora em São Paulo. Ande pela calçada ou voe de drone por cima.</p>
     <button type="button" id="go">Entrar</button>
     <ul>
       <li><b>WASD</b> andar, com o mouse para olhar</li>
