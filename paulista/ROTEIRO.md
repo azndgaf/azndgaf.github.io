@@ -82,6 +82,7 @@ seção 8.
 | 58 | AU: golpes com preparação, contato e recuperação; machucado comum no ponto do golpe, só na pele à mostra, evoluindo com o tempo; nada de ferimento grave; crianças fora | anotado; fase de física (substitui o "sem sangue" de AE, AN e AQ por "sangue pouco") |
 | 59 | AV: teste de (e): moto e ônibus ainda em blocos, orçamento estourado (2,45 mi de triângulos, CPU dobrou), pouco trânsito, closes a 0,5 m, parâmetro de modo que não funcionou | trânsito de 24 para 30 carros; `?carro=` leva a 0,5 m de um carro parado; `?modo=aovivo` e `?hora=14` agora valem; resto na próxima |
 | 60 | AW: todo veículo em movimento com motorista visível (mãos no volante, gestos ocasionais), passageiros, piloto de moto, gente no ônibus | defeito aberto de (e): hoje os carros andam vazios; entra junto com os próximos modelos |
+| 61 | AX: pintura em camadas, idade e sujeira por carro, carro na chuva, para-brisa com física, limpador (L ao volante) | primeira parte publicada: flocos, micro riscos, poeira, verniz queimado, ferrugem, lataria que escurece e gotas na chuva, cores pela frota; faltam SSR, gotas no vidro, limpador, para-brisa em primeira pessoa, spray e secagem |
 
 ---
 
@@ -357,3 +358,11 @@ perfil de dia e hora, e a tela diz "estimado".
 - `?carro=uno|civic|hb20|voyage|logan` com `&parte=pintura|farol|roda|interior` para o trânsito e põe a câmera a 0,5 m. `?modo=` aceita `aovivo` e `dia`; `?hora=14` vale como 14:00; o endereço passa a valer mais que o último modo usado.
 - Carros: versão de perto só até 20 m (era 30); 5 carros por faixa (eram 4).
 - Closes a 0,5 m feitos por mim reprovam: Uno sem interior e com farol liso, HB20 com porta ondulada e calota deformada. Confirma que os arquivos da biblioteca não servem para perto.
+
+
+### Publicação (e), correção da pintura (27/12/2026)
+
+- Cada carro tem idade e sujeira sorteadas (Uno, Voyage e Civic tendem a estar mais gastos; valor por modelo marcado como estimado no código).
+- Tinta: flocos em dois tamanhos no metálico, micro riscos no verniz, poeira que sobe de baixo, verniz queimado em teto e capô, ferrugem na soleira, farol amarelado; na chuva a lataria escurece, a poeira é lavada em parte e aparecem gotas em cima e filetes nos lados.
+- Cores do trânsito pela frota registrada (`data/cores_frota.json`, com a fonte e o que é estimado).
+- Teste: `?carro=voyage&parte=geral&estado=limpo` (ou `sujo`, `velho`); partes novas `geral` e `capo`.

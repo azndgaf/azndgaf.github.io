@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', PERTO2 = 20 * 20;
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
+const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28 };   // estimado: o quanto o modelo costuma estar gasto
 
 function junta(node, nomes, n){
   const gs = [];
@@ -13,41 +14,80 @@ function junta(node, nomes, n){
     for (const k of ['position', 'normal', 'color']){ const a = o.geometry.attributes[k], f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++){ f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); } g.setAttribute(k, new THREE.BufferAttribute(f, 3)); }   // o arquivo vem intercalado
     g.setAttribute('aCls', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(CLS[o.material.name]), 1)); gs.push(g); });
   if (!gs.length) return null;
-  const g = mergeGeometries(gs); g.setAttribute('aInst', new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2)); return g;
+  const g = mergeGeometries(gs); g.setAttribute('aInst', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); return g;
 }
 
-// lataria, luzes e o resto num material só: a classe de cada vértice decide verniz, metal, brilho e emissão
+// lataria, luzes e o resto num material só: a classe de cada vértice decide verniz, metal, brilho e emissão.
+// aInst por carro: x = freio, y = tinta metálica (0 sólida, 1 metálica), z = sujeira (0 a 1), w = idade (0 novo, 1 velho e maltratado)
 function matCarro(){
-  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: .55, roughness: .36, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.0 });
+  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: .55, roughness: .3, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.15 });
   return lit(m, (s) => {
-    s.uniforms.uWetC = U.wet;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCls; attribute vec2 aInst; varying float vCls; varying vec2 vInst; varying vec3 vLP;')
+    s.uniforms.uWetC = U.wet; s.uniforms.uTimeC = U.time;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCls; attribute vec4 aInst; varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl;')
       .replace('#include <color_vertex>', `#include <color_vertex>
-        vCls = aCls; vInst = aInst; vLP = position;
-        if (aCls > .5) vColor = color.rgb; else vColor *= .66;  // só a lataria recebe a cor do carro
+        vCls = aCls; vInst = aInst; vLP = position; vLNl = normal;
+        if (aCls > .5) vColor = color.rgb; else vColor *= .66;   // só a lataria recebe a cor do carro
         if (aCls > 2.5) vColor = vec3(.015, .02, .024);          // vidro da versão de longe`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCls; varying vec2 vInst; varying vec3 vLP; uniform float uWetC;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+        varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl; uniform float uWetC, uTimeC;
+        float hC(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+        float nC(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+          return mix(mix(mix(hC(i), hC(i+vec3(1,0,0)), f.x), mix(hC(i+vec3(0,1,0)), hC(i+vec3(1,1,0)), f.x), f.y), mix(mix(hC(i+vec3(0,0,1)), hC(i+vec3(1,0,1)), f.x), mix(hC(i+vec3(0,1,1)), hC(i+vec3(1,1,1)), f.x), f.y), f.z); }
+        float dustC = 0., rustC = 0., fadeC = 0., upC = 0., nearC = 0.;`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        upC = smoothstep(.45, .95, vLNl.y); nearC = smoothstep(7., 1., length(vViewPosition));
+        float n1C = nC(vLP * 7.), n2C = nC(vLP * 31.);
+        // poeira: sobe de baixo para cima, mais atrás; a chuva lava parte dela
+        dustC = vInst.z * smoothstep(1.0, .1, vLP.y + n1C * .4 + vLP.x * .06) * (.5 + .5 * n2C);
+        dustC = max(dustC, vInst.z * vInst.z * .4 * (.55 + .45 * n2C)) * (1. - .6 * uWetC);
+        if (vCls < .5){
+          fadeC = vInst.w * upC * (.7 + .3 * n1C);                                                     // verniz queimado no teto e no capô
+          rustC = smoothstep(.7, 1., vInst.w) * smoothstep(.6, .22, vLP.y) * smoothstep(.57, .7, n1C * .55 + n2C * .45);   // ferrugem em caixa de roda e soleira
+          float lumP = dot(diffuseColor.rgb, vec3(.3, .5, .2));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lumP) * 1.12 + .035, fadeC * .55);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.2, .085, .035) * (.6 + .8 * n2C), rustC);
+          diffuseColor.rgb *= mix(1., .86, uWetC);                                                     // lataria molhada escurece
+        }
+        if (vCls > .5 && vCls < 1.5) diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1., .93, .68), vInst.w * .6);   // farol amarelado
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.3, .265, .22), dustC * .82);`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         float lumC = dot(vColor, vec3(.333)), satC = max(max(vColor.r, vColor.g), vColor.b) - min(min(vColor.r, vColor.g), vColor.b);
         bool cromo = vCls > 1.5 && vCls < 2.5 && lumC > .72 && satC < .08, liga = vCls > 1.5 && vCls < 2.5 && lumC > .28 && satC < .08 && !cromo;
-        if (vCls > .5) roughnessFactor = cromo ? .14 : liga ? .42 : (vCls > 2.5 ? .04 : mix(.78, .5, smoothstep(.02, .3, lumC)));
-        roughnessFactor *= mix(1., .6, uWetC);`)
+        if (vCls > .5) roughnessFactor = cromo ? .14 : liga ? .42 : (vCls > 2.5 ? .04 : mix(.8, .52, smoothstep(.02, .3, lumC)));
+        roughnessFactor *= mix(1., .6, uWetC);
+        roughnessFactor = mix(roughnessFactor, .93, max(dustC, rustC));`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
         if (vCls < .5) metalnessFactor = mix(.0, .62, vInst.y);   // pintura sólida ou metálica
         else metalnessFactor = cromo ? .95 : liga ? .75 : (vCls > 2.5 ? .9 : .05);
-        if (liga) diffuseColor.rgb *= .62;`)
+        if (liga) diffuseColor.rgb *= .62;
+        metalnessFactor *= 1. - max(dustC * .9, rustC);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        if (vCls < .5){                                           // flocos da tinta metálica, só de perto
-          vec3 fp = floor(vLP * 1400.); vec3 fh = fract(sin(vec3(dot(fp, vec3(12.9, 78.2, 37.7)), dot(fp, vec3(39.3, 11.1, 83.2)), dot(fp, vec3(73.1, 52.2, 9.4)))) * 43758.5) - .5;
-          normal = normalize(normal + fh * .09 * vInst.y * smoothstep(9., 1.5, length(vViewPosition)));
+        if (vCls < .5 && vInst.y > .01){                          // flocos da tinta metálica: dois tamanhos, só de perto
+          vec3 f1 = floor(vLP * 900.), f2 = floor(vLP * 2300.);
+          vec3 fh = vec3(hC(f1), hC(f1 + 3.1), hC(f1 + 7.7)) - .5 + (vec3(hC(f2), hC(f2 + 3.1), hC(f2 + 7.7)) - .5) * .6;
+          normal = normalize(normal + fh * .13 * vInst.y * nearC * (1. - dustC));
         }`)
       .replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
         #ifdef USE_CLEARCOAT
           clearcoatNormal = normalize(clearcoatNormal + sin(vLP.yzx * 210.) * sin(vLP.zxy * 170.) * .006);   // casca de laranja leve no verniz
+          vec3 spC = floor(vLP * 2600.);                                                                    // micro riscos, mais fortes no carro velho
+          clearcoatNormal = normalize(clearcoatNormal + (vec3(hC(spC), hC(spC + 7.), hC(spC + 13.)) - .5) * (.012 + .06 * vInst.w) * nearC);
+          if (uWetC > .03 && vCls < .5){                                                                    // gotas paradas em cima, filetes que descem nos lados
+            bool cima = upC > .5; float colC = floor((vLP.x + vLP.z) * 60.);
+            vec2 qC = cima ? vLP.xz * 60. : vec2((vLP.x + vLP.z) * 60., vLP.y * 22. + uTimeC * (.5 + hC(vec3(colC, 1., 2.)) * 1.3));
+            vec2 ciC = floor(qC), cfC = fract(qC) - .5;
+            if (hC(vec3(ciC, 3.)) < uWetC * .75){
+              vec2 ddC = cfC - (vec2(hC(vec3(ciC, 5.)), hC(vec3(ciC, 9.))) - .5) * .5; float rC = .18 + .2 * hC(vec3(ciC, 11.)), bC = smoothstep(rC, rC * .35, length(ddC));
+              vec3 t1C = cima ? vec3(1., 0., 0.) : vec3(.707, 0., .707), t2C = cima ? vec3(0., 0., 1.) : vec3(0., 1., 0.);
+              clearcoatNormal = normalize(clearcoatNormal + (viewMatrix * vec4(t1C * ddC.x + t2C * ddC.y, 0.)).xyz * bC * 1.5 * nearC);
+            }
+          }
         #endif`)
       .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
         #ifdef USE_CLEARCOAT
           if (vCls > .5) material.clearcoat = 0.;
+          material.clearcoat *= (1. - max(dustC, rustC)) * (1. - fadeC * .88);
+          material.clearcoatRoughness = mix(material.clearcoatRoughness, .4, max(fadeC, vInst.w * .12));
         #endif`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         if (vCls > .5 && vCls < 1.5){                              // faróis brancos na frente, lanternas vermelhas atrás, freio mais forte
@@ -72,7 +112,10 @@ export async function makeCars(scene, veh){
   const glbs = await Promise.all(lista.map((m) => ld.loadAsync(BASE + m.id + '.glb')));
   // cada carro do trânsito recebe um modelo do seu tipo (hatch, sedã, SUV); se o tipo não tiver modelo, qualquer um
   carros.forEach((c, i) => { const ops = lista.map((m, k) => k).filter((k) => lista[k].tipo === c.type), todos = ops.length ? ops : lista.map((m, k) => k); c.model = todos[(i * 7 + (i >> 2)) % todos.length]; c.len = lista[c.model].len;
-    const cc = new THREE.Color(c.col), mx = Math.max(cc.r, cc.g, cc.b), mn = Math.min(cc.r, cc.g, cc.b); c.metal = (mn > .75 || (mx - mn > .35 && cc.r === mx)) ? 0 : 1; });   // branco e vermelho sólidos; o resto metálico
+    const cc = new THREE.Color(c.col), mx = Math.max(cc.r, cc.g, cc.b), mn = Math.min(cc.r, cc.g, cc.b); c.metal = (mn > .75 || (mx - mn > .35 && cc.r === mx)) ? 0 : 1;   // branco, vermelho e amarelo sólidos; o resto metálico
+    // idade e sujeira sorteadas por carro, coerentes com o modelo: Uno, Voyage e Civic antigos tendem a estar mais gastos
+    const r1 = Math.abs(Math.sin(i * 12.9898 + 1.3) * 43758.5453) % 1, r2 = Math.abs(Math.sin(i * 78.233 + 4.1) * 43758.5453) % 1, base = IDADE[lista[c.model].id] ?? .2;
+    c.age = Math.min(1, Math.max(0, base + (r1 - .5) * .7)); c.dirt = Math.min(1, (r2 < .6 ? r2 * .25 : r2 < .9 ? .3 + (r2 - .6) : .75 + (r2 - .9) * 2.5) + c.age * .15); });
   const mOp = matCarro(), mVi = matVidro(), M = new THREE.Matrix4(), col = new THREE.Color();
   const modelos = lista.map((m, k) => {
     const n = Math.max(1, carros.filter((c) => c.model === k).length), raiz = glbs[k].scene, perto = raiz.getObjectByName('perto'), longe = raiz.getObjectByName('longe');
@@ -90,7 +133,7 @@ export async function makeCars(scene, veh){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dy = cam.position.y, perto = dx * dx + dz * dz + dy * dy < PERTO2;
         matriz(c, M); col.setHex(c.col);
         const alvo = perto ? [m.perto, m.vidro] : [m.longe], k = perto ? m.np++ : m.nl++;
-        for (const im of alvo){ if (!im) continue; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 2] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 2 + 1] = c.metal; }
+        for (const im of alvo){ if (!im) continue; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; }
       }
       for (const m of modelos) for (const [im, n] of [[m.perto, m.np], [m.vidro, m.np], [m.longe, m.nl]]){ if (!im) continue; im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.geometry.attributes.aInst.needsUpdate = true; }
     },

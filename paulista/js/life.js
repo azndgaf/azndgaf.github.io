@@ -50,11 +50,14 @@ export function makeLife(scene, GU, atmos){
   const LEN = [4.0, 4.5, 4.4, 12.4, 2.0];
   const veh = [];
   {
-    const paint = [0xd9dadd, 0x9aa0a8, 0x15161a, 0x7a0f14, 0x1c2e52, 0x3a3d42, 0xf2f2f2, 0x24262b, 0x8a8f96, 0xbfc3c8];
+    // cores pela frota registrada no Brasil em jan/2025 (Senatran, via imprensa; ver data/cores_frota.json): branca 21,7%, preta 18,9%, prata 16,5%, cinza 10,6%.
+    // Os 32,3% restantes não têm divisão na fonte: a partilha entre vermelho, azul, verde, bege, vinho e amarelo é estimada.
+    const CORES = [[0xf2f2f2, .217], [0x101114, .189], [0xb9bdc2, .165], [0x5a5e64, .106], [0x8a1216, .12], [0x1c2e52, .08], [0x23402e, .04], [0xb8a988, .04], [0x4a1218, .031], [0xd4a017, .012]];
+    const corFrota = () => { let r = R(); for (const [h, w] of CORES){ if ((r -= w) <= 0) return h; } return CORES[0][0]; };
     for (const dir of [1, -1]){
       L.LANES.forEach((lz, li) => {
         const bus = li === 3, n = bus ? 2 : 5, v0 = (bus ? 8.5 : 10.5 + (2 - li) * 1.5) + R() * 1.2;
-        for (let i = 0; i < n; i++){ const type = bus ? 3 : pick([0, 0, 0, 1, 1, 2]); veh.push({ x: -HALF + (i + .15 + R() * .6) * (SPAN / n), z: dir * lz, dir, v0: v0 + R(), v: v0, type, len: LEN[type], col: bus ? pick([0x8b1a1a, 0x1b4f8a, 0xa87412, 0x1f6b3a]) : pick(paint), lane: dir * (li + 1) }); }
+        for (let i = 0; i < n; i++){ const type = bus ? 3 : pick([0, 0, 0, 1, 1, 2]); veh.push({ x: -HALF + (i + .15 + R() * .6) * (SPAN / n), z: dir * lz, dir, v0: v0 + R(), v: v0, type, len: LEN[type], col: bus ? pick([0x8b1a1a, 0x1b4f8a, 0xa87412, 0x1f6b3a]) : corFrota(), lane: dir * (li + 1) }); }
       });
       [4.95, 7.9].forEach((lz, li) => { for (let i = 0; i < (li ? 1 : 2); i++) veh.push({ x: -HALF + R() * SPAN, z: dir * lz, dir, v0: 12.5 + R() * 3, v: 12, type: 4, len: 2, col: 0x101114, lane: dir * (10 + li) }); });
     }
