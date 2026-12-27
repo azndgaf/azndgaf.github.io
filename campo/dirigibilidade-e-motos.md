@@ -1,0 +1,62 @@
+# Dirigibilidade, suspensão na guia e motos pilotáveis
+
+Pedido do Victor em 27/12/2026, 16:00, dirigindo a v44: "carro pulando demais, precisa de uma resposta melhor da suspensão e das rodas em relação às calçadas, melhor dirigibilidade e possibilidade de pilotar motos, com pilotagem única, física e direção de moto realista a depender do tipo de moto; implementar mais umas 3: a Pop 100, a Burgman e a Kawasaki Ninja, tudo com nome mock."
+
+Números de ficha abaixo são aproximados, de memória: conferir na ficha do fabricante antes de fixar.
+
+## 1. Carro pulando na guia (defeito, vem primeiro)
+
+O que vi no notebook: subindo a calçada a 20–27 km/h o painel G marca "rodas no chão 1/4" e o carro quica; molas chegam a −12 cm.
+
+Causas prováveis (conferir):
+- a guia é um degrau reto de caixa; a roda testada por raio encontra a quina e recebe um impulso vertical de uma vez;
+- curso e amortecimento de suspensão curtos para um degrau de 15 cm.
+
+O que fazer:
+1. **Teste de roda por cilindro**, não por raio (`VehicleCollisionTesterCastCylinder` do Jolt), para a roda "rolar" sobre a quina.
+2. **Guia com chanfro na física**: 15 cm de altura com rampa de 45° nos 5 cm de cima (a guia real é arredondada); rebaixos de garagem e de faixa de pedestre como rampa de 1:8.
+3. **Suspensão**: curso total 16–18 cm no carro de passeio, 20–22 cm em SUV e picape; frequência 1,2–1,5 Hz; amortecimento 0,5 a 0,6 do crítico, mais firme na volta que na compressão; batente progressivo nos últimos 2 cm.
+4. **Barra estabilizadora** nos dois eixos (`VehicleAntiRollBar`).
+5. Limite de impulso vertical por roda por passo, para a quina nunca lançar o carro.
+6. **Critério de pronto** (teste automático): subir guia de 15 cm de frente a 20 km/h e a 45° a 30 km/h com: arfagem menor que 6°, nenhuma roda fora do chão por mais de 0,3 s, centro de massa sem subir mais de 8 cm além da guia, carro estável em menos de 1 s. Acima de 50 km/h pode voar: aí é dano de suspensão (dano-veiculos.md).
+
+## 2. Dirigibilidade do carro
+
+- Direção sensível à velocidade: ângulo máximo de 35° parado caindo para perto de 8° a 100 km/h; velocidade de giro do volante limitada; retorno ao centro sozinho.
+- Curva de aderência do pneu (longitudinal e lateral) com pico e queda, por tipo de pneu e por piso (seco 1,0; molhado 0,7; poça 0,45; faixa pintada molhada 0,5; paralelepípedo molhado 0,55).
+- Transferência de peso visível: mergulha no freio, levanta na arrancada, rola na curva.
+- Freio com distribuição 65/35 e antitravamento nos modelos que têm; freio de mão só atrás.
+- Motor com curva de torque por ficha e câmbio que troca na rotação certa, com tranco leve.
+- Tração dianteira na maioria da frota: sai de frente no limite; picape vazia sai de traseira no molhado.
+- **Carro entalado**: no meu teste o carro ficou preso no canteiro central (x −50, z −2,5), sem andar para frente nem de ré. Precisa de saída: ré sempre com força suficiente e, em último caso, tecla para recolocar o carro na pista.
+
+## 3. Motos pilotáveis
+
+Base: `MotorcycleController` do Jolt (controle de inclinação com mola e amortecedor). F sobe e desce. O piloto aparece no banco com pose por tipo e capacete conforme `fisica-rodas-agua.md`.
+
+Pilotagem comum:
+- abaixo de ~15 km/h a moto vira pelo guidão e precisa do pé no chão parada; acima disso vira **inclinando** (contraesterço: o guidão vai um instante para o lado oposto);
+- A e D pedem inclinação, não ângulo de guidão; a inclinação possível depende da velocidade e do raio;
+- W acelera; S freia os dois freios (70% na frente); Espaço freia só atrás (trava e derrapa);
+- freada forte na frente em curva ou no molhado: a frente fecha e a moto cai por baixo (lowside); retomar aderência de repente com a moto atravessada: joga o piloto por cima (highside), mais raro;
+- queda: piloto vira o boneco físico; moto desliza de lado com faísca e risca o asfalto; capacete segue a regra de 92% afivelado;
+- corredor: a moto passa entre as filas de carro; espelho pode bater.
+
+Três tipos, três pilotagens:
+
+| Moto real | Tipo | Motor e câmbio | Peso | Rodas | Como pilota |
+|---|---|---|---|---|---|
+| Honda Pop 100 | cub popular | ~97 cm³, ~6 cv, 4 marchas sem manete de embreagem | ~87 kg | aro 17 e 14, finas | leve, ágil, pouco freio (tambor), balança em buraco, máxima perto de 85 km/h, inclina até ~35° |
+| Suzuki Burgman 125 | scooter | ~125 cm³, ~9 cv, automático contínuo (sem marcha) | ~110 kg | aro 12 e 10, pequenas | arrancada suave e sem tranco, muito sensível a buraco e guia, pés à frente, raspa a carenagem a ~32°, máxima perto de 95 km/h |
+| Kawasaki Ninja 400 | esportiva | ~399 cm³, ~48 cv, 6 marchas | ~168 kg | aro 17, largas | acelera forte, empina em primeira com o acelerador todo, levanta a traseira em freada forte, inclina até ~48°, máxima perto de 190 km/h, piloto deitado |
+
+A moto que já existe no jogo (street 160) fica como quarta pilotagem, no meio do caminho.
+
+Nomes de marca fictícia (o Victor pode trocar):
+- Honda já é **Fuji** (monte Fuji prateado): **Fuji Pup 100**
+- Suzuki: **Sazuki Burguês 125**
+- Kawasaki: **Kawabunga Shinobi 400**
+
+Modelos 3D: procurar CC BY ou CC0 (ainda não procurei); o que não houver, modelar no Blender do repositório. Som por modelo conforme `som.md` (monocilíndrico pequeno, scooter com chiado de correia, bicilíndrico de giro alto).
+
+Página de teste: `?teste=moto&modelo=pup|burgues|shinobi`, com slalom de cones e uma guia.

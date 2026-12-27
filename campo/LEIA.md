@@ -45,3 +45,4 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 ## Como consultar
 
 No repositório do jogo: `git fetch origin campo` e `git show origin/campo:campo/paulista.json`.
+| `dirigibilidade-e-motos.md` | Carro quicando na guia, dirigibilidade, motos pilotáveis (3 tipos, nomes fictícios) |
