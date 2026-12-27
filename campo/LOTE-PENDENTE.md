@@ -1,0 +1,12 @@
+# Lote pendente para o outro Claude
+
+O Victor pediu (27/12, 15:08) para eu juntar um lote considerável antes de mandar, em vez de um recado por pedido. O que está aqui ainda NÃO foi enviado. Quando o lote for mandado, este arquivo é zerado.
+
+## Já no lote
+1. **Teste da v42 no notebook** (aba em segundo plano, quadros por segundo não confiáveis): a tecla I funciona; rótulos legíveis sobre as pessoas próximas ("saindo para almoçar · andando, com fome", "indo trabalhar · andando", "passeando", "acompanhando alguém"); em multidão os rótulos se sobrepõem e ficam ilegíveis; a dica "E falar" aparece junto. Carga em 23,5 s. Falta o Victor dizer se a frequência dos comportamentos está boa.
+2. **Cabelo e roupa com física** (`cabelo-e-roupa-ao-vento.md`): vento, chuva, inércia, molhado e seco.
+
+## Aguardando o Victor
+- Escolha da voz do personagem na `vozes.html` (prazo do crédito: 4/1/2027).
+- Opinião sobre a v42: comportamentos frequentes ou raros demais.
+- Conferência de perto do amassado e da pessoa caída da v41.
