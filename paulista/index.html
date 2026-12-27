@@ -21,6 +21,9 @@ html,body{height:100%;margin:0;background:var(--night);color:var(--ink);font-fam
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ver{font-size:11px;letter-spacing:.04em;color:var(--dim);opacity:.85}
+#start>#ver{position:absolute;left:18px;bottom:14px}
+#velha{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#15181dee;border:1px solid #ffb34766;color:#ffd9a0;border-radius:8px;padding:8px 14px;font-size:13px;display:none}
 </style>
 </head>
 <body>
@@ -96,7 +99,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none
   </div>
   <div class="row" style="align-items:flex-end">
     <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> drone · <b>Q/E</b> descer/subir · <b>1 a 5</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
-    <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se (Sketchfab), sem emblemas · Marcas dos letreiros são fictícias</div></div>
+    <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se (Sketchfab), sem emblemas · Marcas dos letreiros são fictícias · <span class="ver"></span></div></div>
   </div>
 </div>
 <div id="stick"><i></i></div>
@@ -118,6 +121,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none
 #err{display:none;margin-top:16px;color:#ffb3b3;font-size:14px}
 </style>
 <div id="start">
+  <div id="ver" class="ver"></div>
   <div id="card">
     <div class="kicker">São Paulo · Avenida Paulista</div>
     <h1>Paulista <em>ao vivo</em></h1>
@@ -138,5 +142,15 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 <script type="module" src="js/main.js"></script>
+<div id="velha"></div>
+<script>
+// versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
+window.__VERSAO__ = 16;
+fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
+  const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
+  document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });
+  if (v && v.versao > window.__VERSAO__){ const a = document.getElementById('velha'); a.textContent = 'Existe a versão v' + v.versao + ' publicada e esta página é a v' + window.__VERSAO__ + '. Recarregue com Ctrl+F5.'; a.style.display = 'block'; }
+}).catch(() => { document.querySelectorAll('.ver').forEach((e) => { e.textContent = 'v' + window.__VERSAO__; }); });
+</script>
 </body>
 </html>

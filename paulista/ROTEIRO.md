@@ -91,6 +91,8 @@ seção 8.
 | 67 | BD: mais candidatos do Sketchfab; rodas que giram e esterçam; página `fisica.html` com carro, três pedestres de ragdoll ativo, lixeira, cone e poste | candidatos somados ao JSON; fila nova: 1 sombras, 2 LOD das pessoas, 3 rodas, 4 `fisica.html`, 5 luz única, 6 motoristas |
 | 68 | BE: 30 reações de quem é agredido e 80 falas de reação; mais 20 vozes para escolher; os 115 avatares do Rocketbox e `pessoas.html` junto com o LOD das pessoas | 20 amostras novas na página; reações e falas anotadas para o item das conversas; avatares entram no item 2 da fila |
 | 69 | BF: nível de procurado em 5 graus apoiado na percepção, minimapa pelo OpenStreetMap, velocímetro em terceira pessoa, painel funcional em primeira pessoa | anotado; fases de ações do jogador e de dirigir |
+| 70 | BG: o segredo `SKETCHFAB_TOKEN` existe; testar, depois baixar e auditar ônibus e motos primeiro | em andamento (ver publicações) |
+| 71 | BH: número de versão na tela, aviso de página antiga, tabela de publicações com números, `NOVIDADES.md` | feito na v16 |
 
 ---
 
@@ -332,6 +334,17 @@ só o benchmark no computador do Victor decide.
 | 27/12/2026 | etapa 2.1: postes em LED branco frio e céu noturno escuro | comparar com a referência real: cor da luz e do céu |
 | 27/12/2026 | etapa 2.0: desempenho (teto de 1080p, folhagem, CPU no painel, diagnóstico) | benchmark (B) e diagnóstico (Shift+B) no Ultra; nitidez da imagem ampliada; árvores de perto |
 | 27/12/2026 | PROMPT-MESTRE ampliado (itens A a R), ARQUITETURA com a grade da cidade, contadores de textura no painel | leitura; painel (G) mostra memória de textura e materiais sem textura fotográfica |
+| 27/12/2026 | **v8** (a): SMAA no lugar do MSAA, reflexo e bloom em meia resolução | benchmark |
+| 27/12/2026 | **v9** (b): chão com texturas fotografadas e céus HDRI nos reflexos | asfalto, calçada e pedra do vão de perto |
+| 27/12/2026 | **v10** (c): fachadas fotografadas e MASP como caixa de vidro | fachadas a 0,5 m; MASP |
+| 27/12/2026 | **v11** (d): avatares do Rocketbox no lugar dos bonecos | rostos, caminhada, benchmark |
+| 27/12/2026 | **v12** (e): cinco carros reais sem emblema | silhueta, lanternas, emblemas removidos |
+| 27/12/2026 | **v13** (f) parte 1: casca nos troncos; `?carro=`; modo e hora tolerantes | tronco de perto; closes de carro |
+| 27/12/2026 | **v14**: pintura em camadas, idade e sujeira por carro, gotas na lataria | `?carro=voyage&estado=limpo`, `sujo`, `velho` |
+| 27/12/2026 | **v15**: sombras do sol em duas cascatas, sombra de carro e de pessoa | mesma calçada às 9h, 12h e 17h; GPU e CPU |
+| 27/12/2026 | **v16**: número da versão na tela e aviso de página antiga; `NOVIDADES.md` | canto da tela inicial e rodapé |
+
+As versões anteriores, na ordem: v3 primeira publicação; v4 marcas e Ao vivo; v5 fase 1; v6 etapa 2.1; v7 etapa 2.0.
 
 ---
 

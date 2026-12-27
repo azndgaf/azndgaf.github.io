@@ -1,0 +1,20 @@
+# Novidades do Paulista ao vivo
+
+Uma linha por versão, da mais nova para a mais antiga. O número aparece no canto da tela inicial e no rodapé do jogo.
+
+| Versão | Data | O que mudou |
+|---|---|---|
+| v16 | 27/12/2026 | Número da versão na tela, com aviso quando a página aberta está desatualizada. Mais 20 vozes para escolher em `vozes.html`. |
+| v15 | 27/12/2026 | Sombras do sol: prédios, árvores e marquises fazem sombra de dia e ela muda com a hora. Carros com sombra no asfalto, pessoas com sombra nos pés. Fachadas claras de dia. |
+| v14 | 27/12/2026 | Pintura dos carros em camadas: flocos, verniz, poeira, ferrugem, carro velho e carro sujo. Lataria molhada com gotas na chuva. Cores pela frota do país. |
+| v13 | 27/12/2026 | Tronco das árvores com casca fotografada. Endereço que leva a câmera até um carro parado. Mais carros na pista. |
+| v12 | 27/12/2026 | Cinco carros reais no lugar dos blocos (Uno, Civic, HB20, Voyage, Logan), sem emblema nem placa. |
+| v11 | 27/12/2026 | Pedestres de verdade no lugar dos bonecos: oito pessoas com rosto, roupa e caminhada. |
+| v10 | 27/12/2026 | Fachadas com materiais fotografados (concreto, reboco, pastilha, granito, vidro). MASP como caixa de vidro. |
+| v9 | 27/12/2026 | Chão com texturas fotografadas: asfalto, calçada, pedra do vão. Vidros refletem o céu de verdade. |
+| v8 | 27/12/2026 | Mais rápido: outro tipo de suavização de bordas, reflexo e brilho mais leves. |
+| v7 | 27/12/2026 | Desempenho: imagem interna limitada a 1080p, árvores mais leves, painel de diagnóstico. |
+| v6 | 27/12/2026 | Postes em LED branco frio e céu noturno escuro, sem o alaranjado. |
+| v5 | 27/12/2026 | Ferramentas de teste (benchmark, endereços que levam a um ponto) e correções. |
+| v4 | 27/12/2026 | Lojas com marcas inventadas nas posições reais e o modo Ao vivo, com a hora e o tempo de São Paulo. |
+| v3 | 27/12/2026 | Primeira versão publicada: a avenida numa noite de chuva. |
