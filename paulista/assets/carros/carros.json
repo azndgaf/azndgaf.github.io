@@ -100,6 +100,56 @@
   "licenca": "CC BY 4.0"
  },
  {
+  "id": "toyota-corolla-cross",
+  "tipo": 2,
+  "len": 4.46,
+  "larg": 2.14,
+  "alt": 1.63,
+  "ficha": {
+   "larg": 1.825,
+   "alt": 1.62
+  },
+  "tris": [
+   77067,
+   3179
+  ],
+  "banco": [
+   0.13,
+   0.62,
+   -0.4
+  ],
+  "autor": "Nieve5677",
+  "autor_url": "https://sketchfab.com/niev",
+  "origem": "https://sketchfab.com/3d-models/cc503d26ea694dce85e7d0f1491b0e30",
+  "obra": "Toyota Corolla Cross",
+  "licenca": "CC BY 4.0"
+ },
+ {
+  "id": "hyundai-creta",
+  "tipo": 2,
+  "len": 4.27,
+  "larg": 2.03,
+  "alt": 1.65,
+  "ficha": {
+   "larg": 1.78,
+   "alt": 1.63
+  },
+  "tris": [
+   52051,
+   3459
+  ],
+  "banco": [
+   0.05,
+   0.62,
+   -0.39
+  ],
+  "autor": "Milan_reVel1",
+  "autor_url": "https://sketchfab.com/Milan_reVel1",
+  "origem": "https://sketchfab.com/3d-models/3204c8ebbc40450687a692c4c9c1de98",
+  "obra": "Hyundai Creta",
+  "licenca": "CC BY 4.0"
+ },
+ {
   "id": "onibus-ecoss",
   "tipo": 3,
   "len": 11.47,

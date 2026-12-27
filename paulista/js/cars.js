@@ -1,13 +1,13 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { THREE, U, lit } from './shared.js?v=33';
-import { banco } from './motoristas.js?v=33';
+import { THREE, U, lit } from './shared.js?v=34';
+import { banco } from './motoristas.js?v=34';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', PERTO2 = 20 * 20;
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
-const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28 };   // estimado: o quanto o modelo costuma estar gasto
+const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08 };   // estimado: o quanto o modelo costuma estar gasto
 
 function junta(node, nomes, n){
   const gs = [];

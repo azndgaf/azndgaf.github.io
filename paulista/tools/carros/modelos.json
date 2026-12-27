@@ -170,5 +170,97 @@
    "dark": "TireMat|RubberLeatherBros",
    "pneu": "TireMat"
   }
+ },
+ {
+  "id": "toyota-corolla-cross",
+  "len": 4.46,
+  "flip": 0,
+  "tipo": 2,
+  "real": {
+   "larg": 1.825,
+   "alt": 1.62
+  },
+  "tris": 45000,
+  "paint": [
+   "2020_Toyota_Corolla_Cross_Platinum_White_Pearl_Mica"
+  ],
+  "regras": {
+   "drop": "HybridBadge",
+   "glass": "_Windows$|LightsGlass",
+   "light": "HeadLightsBase|BrakeLights1|BrakeLights2|BrakeLightsBase|SignalLights|Reflector",
+   "dark": "Tires|BlackTrims|Grille|UnderCarrier|Default_Material|WindowsTrims",
+   "metal": "Rims|Chrome|Calipers|BrakeRotors|Exhausts|Mirrors",
+   "pneu": "Tires",
+   "emb": [
+    [
+     1.95,
+     2.3,
+     0.72,
+     1.12,
+     0.16
+    ],
+    [
+     -2.3,
+     -1.95,
+     0.95,
+     1.32,
+     0.16
+    ],
+    [
+     -2.3,
+     -1.95,
+     0.8,
+     1.05,
+     0.8,
+     0.3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "hyundai-creta",
+  "len": 4.27,
+  "flip": 0,
+  "tipo": 2,
+  "real": {
+   "larg": 1.78,
+   "alt": 1.63
+  },
+  "tris": 45000,
+  "paint": [
+   "carpaint"
+  ],
+  "regras": {
+   "drop": "LicensePlate|wheel_Emblem|icons|display",
+   "glass": "_Windows_|glass_surr",
+   "light": "_light_|light_chrome|Redglass|orange_glass",
+   "dark": "_black_|plastic|TireBlack|lether|blackinterior|floor|roof|speaker|pedal|seatbelt|Brown|int1|costura",
+   "metal": "_Chrome_|D_Metal|GrilleChrome",
+   "pneu": "TireBlack",
+   "emb": [
+    [
+     1.9,
+     2.2,
+     0.85,
+     1.2,
+     0.13
+    ],
+    [
+     -2.2,
+     -1.85,
+     1.0,
+     1.4,
+     0.14
+    ],
+    [
+     -2.2,
+     -1.85,
+     0.75,
+     1.0,
+     0.85,
+     0.3
+    ]
+   ]
+  }
  }
 ]

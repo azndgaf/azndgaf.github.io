@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paulista · veículos do trânsito</title>
+<style>
+:root{--bg:#0c0e12;--card:#141820;--line:#ffffff1c;--ink:#eef1f5;--dim:#9aa3b0;--ok:#7fd49a;--warn:#f1c36a;--no:#ef8f86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+header{max-width:1180px;margin:0 auto;padding:34px 22px 10px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:.01em}
+h2{font-size:18px;margin:38px 0 12px;font-weight:600}
+p{margin:6px 0;color:var(--dim);max-width:70ch}
+a{color:#9fc4ff}
+main{max-width:1180px;margin:0 auto;padding:0 22px 60px}
+#resumo{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+#resumo span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--dim)}
+#resumo b{color:var(--ink);font-weight:600}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;background:#1c212b}
+.card .t{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.card h3{margin:0;font-size:16px;font-weight:600}
+.tipo{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.card dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.card dt{color:var(--dim)} .card dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;color:var(--dim);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.s{font-size:12px;border-radius:999px;padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
+.pendente{color:var(--warn)} .fora{color:var(--no)} .duvidoso{color:var(--warn)}
+@media(max-width:640px){td:nth-child(3),th:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Veículos do trânsito</h1>
+  <p>Cada modelo que anda na avenida, com quem fez e sob qual licença. Todos são de uso livre com crédito ao autor (CC BY), entram sem emblema e sem nome de marca na lataria e na placa, e a foto é tirada do próprio jogo. <a href="./">Voltar para a avenida</a></p>
+  <div id="resumo"></div>
+</header>
+<main>
+  <h2>No trânsito</h2>
+  <div class="grade" id="grade"></div>
+  <h2>Avaliados e ainda fora</h2>
+  <p>O que já foi examinado na biblioteca de modelos e por que não entrou.</p>
+  <table><thead><tr><th>Modelo</th><th>Situação</th><th>Autor</th><th>Motivo</th></tr></thead><tbody id="fora"></tbody></table>
+  <p style="margin-top:26px;font-size:13px">Meta do projeto: 30 modelos, depois 50 e 150. Créditos completos em <a href="CREDITOS.md">CREDITOS.md</a>.</p>
+</main>
+<script>
+const TIPO = ['Hatch', 'Sedã', 'SUV', 'Ônibus', 'Moto'], esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mil = (n) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : String(n);
+Promise.all([fetch('assets/carros/carros.json').then((r) => r.json()), fetch('data/carros_avaliados.json').then((r) => r.json()).catch(() => ({ avaliados: [] }))]).then(([c, a]) => {
+  const l = Array.isArray(c) ? c : c.modelos, conta = TIPO.map((t, i) => l.filter((m) => m.tipo === i).length);
+  document.getElementById('resumo').innerHTML = `<span><b>${l.length}</b> modelos no trânsito</span>` + TIPO.map((t, i) => conta[i] ? `<span><b>${conta[i]}</b> ${t === 'SUV' ? 'SUV' : t.toLowerCase()}${conta[i] > 1 && !/s$/.test(t) ? 's' : ''}</span>` : '').join('') + `<span>meta <b>30</b></span>`;
+  document.getElementById('grade').innerHTML = l.map((m) => `<article class="card"><img loading="lazy" src="assets/carros/fotos/${esc(m.id)}.jpg" alt="${esc(m.obra)} visto de lado, no jogo">
+    <div class="t"><span class="tipo">${TIPO[m.tipo] || ''}</span><h3>${esc(m.obra)}</h3>
+    <dl><dt>Autor</dt><dd><a href="${esc(m.autor_url)}" rel="noopener">${esc(m.autor)}</a></dd><dt>Licença</dt><dd>${esc(m.licenca)}</dd><dt>Origem</dt><dd><a href="${esc(m.origem)}" rel="noopener">página do modelo</a></dd>
+    <dt>Tamanho</dt><dd>${String(m.len).replace('.', ',')} m de comprimento</dd><dt>Detalhe</dt><dd>${mil(m.tris[0])} triângulos de perto, ${mil(m.tris[1])} de longe</dd></dl></div></article>`).join('');
+  document.getElementById('fora').innerHTML = a.avaliados.map((x) => `<tr><td>${esc(x.modelo)}</td><td><span class="s ${esc(x.situacao)}">${esc(x.situacao)}</span></td><td>${esc(x.autor)}</td><td>${esc(x.motivo)}</td></tr>`).join('');
+});
+</script>
+</body>
+</html>

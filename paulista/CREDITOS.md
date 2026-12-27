@@ -88,3 +88,8 @@ Metrô Trianon-MASP, Avenida Paulista, base comunitária de segurança, informa�
 ## Motor de física (só no laboratório `fisica.html`)
 
 - **Rapier** (`@dimforge/rapier3d-compat` 0.14.0), da Dimforge, licença Apache 2.0, carregado do jsDelivr. https://rapier.rs
+
+## Veículos acrescentados na v34
+
+- **Toyota Corolla Cross**, de Nieve5677 (https://sketchfab.com/niev), CC BY 4.0. Origem: https://sketchfab.com/3d-models/cc503d26ea694dce85e7d0f1491b0e30. Mudanças: emblemas e distintivo apagados, cores refeitas por vértice, malha reduzida, rodas preparadas para girar.
+- **Hyundai Creta**, de Milan_reVel1 (https://sketchfab.com/Milan_reVel1), CC BY 4.0. Origem: https://sketchfab.com/3d-models/3204c8ebbc40450687a692c4c9c1de98. Mudanças: emblemas, placas e ícones do painel apagados, cores refeitas por vértice, malha reduzida, rodas preparadas para girar.

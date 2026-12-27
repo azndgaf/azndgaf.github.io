@@ -1,0 +1,15 @@
+{
+  "comentario": "Modelos da biblioteca pedrosoandre/carros que foram avaliados e ainda não estão no trânsito, com o motivo. Regra do projeto: só CC BY ou CC0, sem emblema nem nome de marca, nada extraído de jogo, e detalhe suficiente para ser visto de perto.",
+  "avaliados": [
+    { "modelo": "Honda HR-V (2023)", "autor": "MattDoesBlender", "licenca": "CC BY 4.0", "triangulos": 155786, "situacao": "pendente", "motivo": "Malha boa e com os emblemas em peças separadas (dá para tirar), mas o arquivo traz as três versões de acabamento sobrepostas e amostras de cor soltas; precisa de uma regra para ficar só uma versão." },
+    { "modelo": "Toyota Hilux (2007)", "autor": "David_Holiday", "licenca": "CC BY 4.0", "triangulos": 411339, "situacao": "pendente", "motivo": "Muito pesado (411 mil triângulos) e com materiais sem nome que diga o que é cada peça; dá trabalho separar pintura, vidro e luz." },
+    { "modelo": "Toyota Corolla KE80", "autor": "PHAC", "licenca": "CC BY 4.0", "triangulos": 55564, "situacao": "pendente", "motivo": "Modelo bom, mas é um Corolla dos anos 1980 que quase não circulou no Brasil; baixa prioridade." },
+    { "modelo": "Chevrolet Celta", "autor": "RATODDY", "licenca": "CC BY 4.0", "triangulos": 7484, "situacao": "fora", "motivo": "Só 7 mil triângulos: não aguenta ser visto de perto." },
+    { "modelo": "Fiat Strada", "autor": "Philipp Busse", "licenca": "CC BY 4.0", "triangulos": 4274, "situacao": "fora", "motivo": "Só 4 mil triângulos (feito para um desafio de modelos leves)." },
+    { "modelo": "Renault Kwid", "autor": "rmihir560", "licenca": "CC BY 4.0", "triangulos": 7060, "situacao": "fora", "motivo": "Só 7 mil triângulos." },
+    { "modelo": "Jeep Compass", "autor": "Davidson", "licenca": "CC BY 4.0", "triangulos": 146564, "situacao": "fora", "motivo": "Os materiais misturam nomes de outro carro (um sedã de outra marca), sinal de malha reaproveitada de origem que não dá para confirmar." },
+    { "modelo": "Volkswagen Gol", "autor": "—", "licenca": "CC BY 4.0", "situacao": "fora", "motivo": "Nomes de peças no formato de um jogo de direção: tratado como extraído de jogo." },
+    { "modelo": "Fiat Palio", "autor": "—", "licenca": "CC BY 4.0", "situacao": "fora", "motivo": "Estrutura de modificação de jogo: tratado como extraído de jogo." },
+    { "modelo": "VW Fox, Ford Ka, Chevrolet Onix, VW Polo", "autor": "vários", "licenca": "CC BY 4.0", "situacao": "duvidoso", "motivo": "Nomes de materiais que parecem vir de jogo; ficam de fora até dar para confirmar a origem." }
+  ]
+}

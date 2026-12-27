@@ -1,14 +1,14 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=33';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=33';
-import { makeEnv, MODES } from './env.js?v=33';
-import { assetsReady } from './assets.js?v=33';
-import { buildCity, vents, updateTrees } from './city.js?v=33';
-import { makeGround } from './ground.js?v=33';
-import { makeAtmosphere } from './atmos.js?v=33';
-import { makeLife } from './life.js?v=33';
-import { fazMotoristas } from './motoristas.js?v=33';
-import { fazVozes } from './vozes.js?v=33';
+import { makeSunShadow } from './shadow.js?v=34';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=34';
+import { makeEnv, MODES } from './env.js?v=34';
+import { assetsReady } from './assets.js?v=34';
+import { buildCity, vents, updateTrees } from './city.js?v=34';
+import { makeGround } from './ground.js?v=34';
+import { makeAtmosphere } from './atmos.js?v=34';
+import { makeLife } from './life.js?v=34';
+import { fazMotoristas } from './motoristas.js?v=34';
+import { fazVozes } from './vozes.js?v=34';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
