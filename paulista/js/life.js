@@ -1,0 +1,211 @@
+// Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet } from './shared.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const SPAN = 690, HALF = 345;
+
+export function makeLife(scene, GU, atmos){
+  const M = new THREE.Matrix4(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI), v3 = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
+  let hi = 0; const H = (x, y, z, r, g, b, s) => { if (hi < atmos.dynCount) atmos.setHalo(hi++, x, y, z, r, g, b, s); };
+  const nb = (g) => g.toNonIndexed();
+  const IM = (g, m, n) => { const im = new THREE.InstancedMesh(g, m, n); im.frustumCulled = false; scene.add(im); return im; };
+
+  /* ---------- semáforos ---------- */
+  // ciclo de 50 s: avenida verde 30 s, amarelo 3 s, vermelho 17 s (pedestres atravessam)
+  const phase = (t) => { const c = t % 50; return c < 30 ? 0 : (c < 33 ? 1 : 2); };
+  const heads = [];
+  {
+    const parts = [];
+    for (const X of XS) for (const s of [-1, 1]){
+      const x = X - s * 13.4;          // quem vai no sentido +x (z>0) para antes do cruzamento, em X-13,4
+      const P = (g, px, py, pz) => { g.translate(px, py, pz); parts.push(g); };
+      P(cyl(.09, .12, 6.2, 8), x, 3.25, s * 14.3); P(box(.11, .11, 6.2), x, 6.25, s * 11.2); P(box(.34, 1.15, .36), x, 5.75, s * 8.2);
+      P(box(.3, .7, .3), x, 2.75, s * 14.3);
+      heads.push({ x: x - s * .19, z: s * 8.2, dir: s });
+      boxes.push([x - .15, x + .15, s * 14.3 - .15, s * 14.3 + .15, 6.5]);
+    }
+    scene.add(new THREE.Mesh(mergeGeometries(parts), std({ color: 0x1b1c1f, roughness: .5, metalness: .4 })));
+  }
+  const lampsI = IM(box(.05, .24, .24), new THREE.MeshBasicMaterial({ color: 0xffffff }), heads.length * 4);
+  heads.forEach((h, i) => {
+    for (let k = 0; k < 3; k++){ M.makeTranslation(h.x, 6.12 - k * .37, h.z); lampsI.setMatrixAt(i * 4 + k, M); }
+    M.makeTranslation(h.x + h.dir * .19, 2.85, h.z + h.dir * 5.93); lampsI.setMatrixAt(i * 4 + 3, M);
+  });
+  const LC = [[5, .3, .2], [5, 3.2, .3], [.8, 5, 2]], LH = [[1.0, .07, .04], [1.0, .6, .07], [.12, 1.05, .45]];
+  function updateSignals(ph){
+    heads.forEach((h, i) => {
+      const on = 2 - ph;
+      for (let k = 0; k < 3; k++){ const c = k === on ? LC[k] : [.03, .03, .03]; lampsI.setColorAt(i * 4 + k, col.setRGB(c[0], c[1], c[2])); }
+      const walk = ph === 2; lampsI.setColorAt(i * 4 + 3, col.setRGB(walk ? .5 : 4, walk ? 4 : .3, walk ? 1.6 : .2));
+      H(h.x - h.dir * .1, 6.12 - on * .37, h.z, ...LH[on], 2.2);
+      H(h.x + h.dir * .19, 2.85, h.z + h.dir * 5.8, walk ? .1 : .9, walk ? .9 : .06, walk ? .35 : .04, 1.2);
+    });
+    lampsI.instanceColor.needsUpdate = true;
+  }
+
+  /* ---------- veículos ---------- */
+  // tipos: 0 hatch · 1 sedã · 2 SUV · 3 ônibus · 4 moto
+  const LEN = [4.0, 4.5, 4.4, 12.4, 2.0];
+  const veh = [];
+  {
+    const paint = [0xd9dadd, 0x9aa0a8, 0x15161a, 0x7a0f14, 0x1c2e52, 0x3a3d42, 0xf2f2f2, 0x24262b, 0x8a8f96, 0xbfc3c8];
+    for (const dir of [1, -1]){
+      L.LANES.forEach((lz, li) => {
+        const bus = li === 3, n = bus ? 2 : 4, v0 = (bus ? 8.5 : 10.5 + (2 - li) * 1.5) + R() * 1.2;
+        for (let i = 0; i < n; i++){ const type = bus ? 3 : pick([0, 0, 0, 1, 1, 2]); veh.push({ x: -HALF + (i + .15 + R() * .6) * (SPAN / n), z: dir * lz, dir, v0: v0 + R(), v: v0, type, len: LEN[type], col: bus ? pick([0x8b1a1a, 0x1b4f8a, 0xa87412, 0x1f6b3a]) : pick(paint), lane: dir * (li + 1) }); }
+      });
+      [4.95, 7.9].forEach((lz, li) => { for (let i = 0; i < (li ? 1 : 2); i++) veh.push({ x: -HALF + R() * SPAN, z: dir * lz, dir, v0: 12.5 + R() * 3, v: 12, type: 4, len: 2, col: 0x101114, lane: dir * (10 + li) }); });
+    }
+  }
+  function profile(pts, width, bevel){ const sh = new THREE.Shape(); pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: width - bevel * 2, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 4 }); g.translate(0, 0, -(width - bevel * 2) / 2); return g; }
+  const wheel = (x, z, r = .33, w = .24) => { const g = cyl(r, r, w, 16).toNonIndexed(); g.rotateX(Math.PI / 2); g.translate(x, r, z); return g; };
+  const rim = (x, z, r = .2) => { const g = cyl(r, r, .03, 12).toNonIndexed(); g.rotateX(Math.PI / 2); g.translate(x, .33, z); return g; };
+  const paintM = std({ color: 0xffffff, roughness: .18, metalness: .7 }), darkM = std({ color: 0x07090b, roughness: .1, metalness: .85 });
+  // cada carroceria: lataria (perfil extrudado + teto), e partes escuras (vidros, pneus, saia, grade)
+  const CAR = [
+    { body: [[-1.98, .3], [1.9, .3], [2.0, .42], [1.98, .62], [1.78, .76], [1.0, .9], [-1.5, .98], [-1.95, .92], [-2.0, .6]], cab: [[1.0, .88], [.3, 1.4], [-1.1, 1.47], [-1.72, 1.36], [-1.93, .94]], roof: [1.35, -.42, 1.47], w: 1.76, wb: 1.28 },
+    { body: [[-2.23, .3], [2.15, .3], [2.25, .42], [2.23, .62], [2.0, .76], [1.15, .9], [-1.3, .96], [-2.2, .94], [-2.25, .6]], cab: [[1.15, .88], [.42, 1.38], [-.75, 1.42], [-1.5, .95]], roof: [1.12, -.17, 1.42], w: 1.8, wb: 1.4 },
+    { body: [[-2.18, .36], [2.1, .36], [2.2, .5], [2.18, .8], [1.95, .97], [1.05, 1.08], [-2.1, 1.12], [-2.2, .7]], cab: [[1.05, 1.06], [.5, 1.6], [-1.6, 1.66], [-2.05, 1.5], [-2.12, 1.1]], roof: [2.05, -.55, 1.66], w: 1.86, wb: 1.36 },
+  ].map((c, t) => {
+    const n = veh.filter((v) => v.type === t).length, r = t === 2 ? .36 : .33;
+    const bodyG = mergeGeometries([profile(c.body, c.w, .09), nb(box(c.roof[0], .05, c.w - .4).translate(c.roof[1], c.roof[2], 0))]);
+    const darkG = mergeGeometries([profile(c.cab, c.w - .2, .07), wheel(c.wb, c.w / 2 - .1, r), wheel(c.wb, -c.w / 2 + .1, r), wheel(-c.wb, c.w / 2 - .1, r), wheel(-c.wb, -c.w / 2 + .1, r),
+      nb(box(LEN[t] - .1, .13, c.w + .02).translate(0, c.body[0][1] + .04, 0)), nb(box(.05, .2, 1.05).translate(LEN[t] / 2 + .01, .52, 0))]);
+    const rimG = mergeGeometries([rim(c.wb, c.w / 2 + .03), rim(c.wb, -c.w / 2 - .03), rim(-c.wb, c.w / 2 + .03), rim(-c.wb, -c.w / 2 - .03)]);
+    return { body: IM(bodyG, paintM, n), dark: IM(darkG, darkM, n), rim: IM(rimG, std({ color: 0x9a9da2, roughness: .3, metalness: .9 }), n), i: 0 };
+  });
+  // ônibus urbano: carroceria na cor da área, teto claro com ar-condicionado, portas do lado da calçada, letreiro de LED
+  const nBus = veh.filter((v) => v.type === 3).length, nMoto = veh.filter((v) => v.type === 4).length;
+  const busBody = IM(mergeGeometries([nb(box(12.4, 2.55, 2.5).translate(0, 1.85, 0)), nb(box(.5, 2.0, 2.3).translate(6.15, 1.55, 0))]), std({ color: 0xffffff, roughness: .35, metalness: .3 }), nBus);
+  const busTop = IM(mergeGeometries([nb(box(12.3, .22, 2.4).translate(0, 3.22, 0)), nb(box(3.2, .32, 1.7).translate(-1.5, 3.46, 0)), nb(box(12.42, .5, 2.52).translate(0, 1.0, 0))]), std({ color: 0xb9bcc0, roughness: .5, metalness: .2 }), nBus);
+  const busDark = IM(mergeGeometries([wheel(3.9, 1.14, .5, .32), wheel(3.9, -1.14, .5, .32), wheel(-3.3, 1.14, .5, .32), wheel(-3.3, -1.14, .5, .32),
+    nb(box(12.3, .3, 2.46).translate(0, .62, 0)), nb(box(.08, 1.45, 2.3).translate(6.42, 2.25, 0)),
+    nb(box(1.05, 2.05, .05).translate(4.7, 1.62, 1.27)), nb(box(1.05, 2.05, .05).translate(.3, 1.62, 1.27)), nb(box(1.05, 2.05, .05).translate(-4.3, 1.62, 1.27)), nb(box(.06, .9, 2.2).translate(-6.22, 2.4, 0))]), darkM, nBus);
+  const busTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, '#dfe8d6'); gr.addColorStop(1, '#7d8a78'); g.fillStyle = gr; g.fillRect(0, 0, 512, 64);
+    g.fillStyle = '#0b0d0c'; for (let x = 0; x < 512; x += 64){ g.fillRect(x, 0, 9, 64); if (R() < .7){ const hx = x + 22 + R() * 24; g.beginPath(); g.arc(hx, 34, 9, 0, 7); g.fill(); g.fillRect(hx - 13, 42, 26, 22); } }
+    g.fillRect(0, 0, 512, 5); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const busWin = IM(box(11.3, .95, 2.54).translate(-.3, 2.42, 0), new THREE.MeshBasicMaterial({ map: busTex, color: new THREE.Color(.7, .74, .66) }), nBus);
+  const signTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 48; const g = c.getContext('2d'); g.fillStyle = '#050505'; g.fillRect(0, 0, 256, 48);
+    g.fillStyle = '#ffa218'; g.font = '700 30px "Courier New", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('CIRCULAR PAULISTA', 128, 26); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const busSign = IM(box(.04, .34, 1.9).translate(6.47, 3.02, 0), new THREE.MeshBasicMaterial({ map: signTex, color: new THREE.Color(2.2, 2.2, 2.2) }), nBus);
+  const motoBody = IM(mergeGeometries([nb(box(1.5, .45, .3).translate(0, .72, 0)), nb(box(.42, .72, .44).translate(-.15, 1.3, 0)), nb(new THREE.SphereGeometry(.15, 8, 6).translate(-.08, 1.78, 0)), wheel(.68, 0, .3, .12), wheel(-.68, 0, .3, .12)]), std({ color: 0x15161a, roughness: .35, metalness: .5 }), nMoto);
+  const nLit = veh.length - nMoto;
+  const headL = IM(mergeGeometries([box(.06, .12, .4).translate(2.2, .64, .58), box(.06, .12, .4).translate(2.2, .64, -.58)]), glow(7, 7, 7.6), nLit);
+  const tailL = IM(mergeGeometries([box(.06, .1, .46).translate(-2.2, .74, .58), box(.06, .1, .46).translate(-2.2, .74, -.58)]), glow(5, .2, .12), nLit);
+  const motoL = IM(mergeGeometries([box(.06, .14, .14).translate(.92, .95, 0), box(.05, .08, .12).translate(-.9, .85, 0)]), glow(6, 4.4, 3), nMoto);
+  { const cnt = [0, 0, 0]; let b = 0; for (const c of veh){ col.setHex(c.col); if (c.type === 3) busBody.setColorAt(b++, col); else if (c.type < 3) CAR[c.type].body.setColorAt(cnt[c.type]++, col); } }
+  const lanesMap = new Map();
+  for (const c of veh){ if (!lanesMap.has(c.lane)) lanesMap.set(c.lane, []); lanesMap.get(c.lane).push(c); }
+  const lanes = [...lanesMap.values()];
+  const stopsP = XS.map((X) => X - 13.6), stopsN = XS.map((X) => X + 13.6);
+
+  function updateVehicles(dt, ph){
+    for (const lane of lanes){
+      lane.sort((a, b) => (a.x - b.x) * a.dir);
+      const n = lane.length;
+      for (let i = 0; i < n; i++){
+        const c = lane[i], lead = lane[(i + 1) % n];
+        let gap = n > 1 ? ((lead.x - c.x) * c.dir + SPAN) % SPAN - (lead.len + c.len) / 2 - 1.6 : 1e9;
+        if (ph !== 0){
+          const front = c.x + c.dir * c.len / 2;
+          for (const line of (c.dir > 0 ? stopsP : stopsN)){
+            const ds = (line - front) * c.dir;
+            if (ds > -.6 && ds < 90 && (ph === 2 || ds > c.v * c.v / 9)) gap = Math.min(gap, ds);
+          }
+        }
+        const target = gap <= .05 ? 0 : Math.min(c.v0, Math.sqrt(5.6 * gap));
+        c.brake = target < c.v - .2;
+        c.v += THREE.MathUtils.clamp(target - c.v, -7 * dt, 2.2 * dt); if (c.v < .02) c.v = 0;
+      }
+    }
+    const cnt = [0, 0, 0]; let b = 0, m = 0, lb = 0;
+    veh.forEach((c, i) => {
+      c.x += c.dir * c.v * dt; if (c.x * c.dir > HALF) c.x -= c.dir * SPAN;
+      const q = c.dir > 0 ? q0 : q1, fx = c.x + c.dir * (c.len / 2 + .05), rx = c.x - c.dir * (c.len / 2 + .05), tb = c.brake || c.v < .5 ? 2.1 : 1;
+      M.compose(v3.set(c.x, 0, c.z), q, one);
+      if (c.type === 3){ busBody.setMatrixAt(b, M); busTop.setMatrixAt(b, M); busDark.setMatrixAt(b, M); busWin.setMatrixAt(b, M); busSign.setMatrixAt(b, M); b++; }
+      else if (c.type < 3){ const k = cnt[c.type]++, C = CAR[c.type]; C.body.setMatrixAt(k, M); C.dark.setMatrixAt(k, M); C.rim.setMatrixAt(k, M); }
+      else { motoBody.setMatrixAt(m, M); motoL.setMatrixAt(m, M); m++; }
+      if (c.type < 4){
+        const off = c.len / 2 - 2.2, ly = c.type === 3 ? .35 : (c.type === 2 ? .2 : 0);
+        M.compose(v3.set(c.x + c.dir * off, ly, c.z), q, one); headL.setMatrixAt(lb, M);
+        M.compose(v3.set(c.x - c.dir * off, ly + (c.type === 3 ? .3 : 0), c.z), q, one); tailL.setMatrixAt(lb, M); lb++;
+        H(fx, .66 + ly, c.z, .8, .78, .74, 3.4); H(rx, .76 + ly, c.z, 1 * tb, .05 * tb, .03 * tb, 1.6);
+      } else { H(fx, .95, c.z, .7, .62, .5, 2.6); H(rx, .85, c.z, .7 * tb, .04, .02, 1.1); }
+      if (c.v > 4) H(rx - c.dir * 1.2, .5, c.z, .016 * c.v, .018 * c.v, .022 * c.v, c.type === 3 ? 6 : 3.6);      // spray dos pneus
+      if (i < GU.uCars.value.length) GU.uCars.value[i].set(c.x + c.dir * c.len / 2, c.z, c.dir, c.len);
+    });
+    for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.instanceMatrix.needsUpdate = true;
+    for (const im of [busBody, busTop, busDark, busWin, busSign, motoBody, headL, tailL, motoL]) im.instanceMatrix.needsUpdate = true;
+  }
+
+  /* ---------- pedestres: corpo articulado, braço segurando o cabo do guarda-chuva ---------- */
+  const NP = 84, peds = [];
+  let pedMesh;
+  {
+    // aKind: 0 casaco · 1 pele · 2 guarda-chuva · 3 escuro (cabelo, sapato, cabo) · 4 calça. aPart: 0 fixo · 1/2 pernas · 3 braço livre
+    const tag = (g, kind, part) => { const n = g.attributes.position.count; g.setAttribute('aKind', new THREE.BufferAttribute(new Float32Array(n).fill(kind), 1)); g.setAttribute('aPart', new THREE.BufferAttribute(new Float32Array(n).fill(part), 1)); return g; };
+    const tube = (a, b, r, seg = 6) => { const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va), g = cyl(r, r, d.length(), seg); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); return nb(g); };
+    const hand = [.2, 1.28, -.15], top = [.06, 2.04, -.04];
+    const dome = new THREE.SphereGeometry(.64, 8, 3, 0, 6.2832, 0, 1.13); dome.scale(1, .5, 1); dome.translate(top[0], top[1] - .29, top[2]);
+    const torso = new THREE.CapsuleGeometry(.15, .4, 4, 10); torso.scale(.82, 1, 1.18); torso.translate(0, 1.2, 0);
+    const hair = new THREE.SphereGeometry(.108, 8, 5, 0, 6.2832, 0, 1.75); hair.translate(-.008, 1.672, 0);
+    const parts = [
+      tag(nb(torso), 0, 0), tag(nb(cyl(.165, .2, .32, 10).translate(0, .88, 0)), 0, 0),
+      tag(nb(new THREE.SphereGeometry(.1, 10, 8).translate(0, 1.66, 0)), 1, 0), tag(nb(hair), 3, 0), tag(nb(cyl(.045, .05, .1, 6).translate(0, 1.55, 0)), 1, 0),
+      tag(nb(cyl(.078, .06, .86, 8).translate(0, .45, .085)), 4, 1), tag(nb(box(.24, .07, .095).translate(.05, .035, .085)), 3, 1),
+      tag(nb(cyl(.078, .06, .86, 8).translate(0, .45, -.085)), 4, 2), tag(nb(box(.24, .07, .095).translate(.05, .035, -.085)), 3, 2),
+      tag(nb(cyl(.048, .04, .6, 6).translate(0, 1.14, .215)), 0, 3), tag(nb(new THREE.SphereGeometry(.042, 6, 5).translate(0, .83, .215)), 1, 3),
+      tag(tube([0, 1.43, -.21], [.05, 1.16, -.23], .048), 0, 0), tag(tube([.05, 1.16, -.23], hand, .042), 0, 0), tag(nb(new THREE.SphereGeometry(.045, 6, 5).translate(...hand)), 1, 0),
+      tag(tube([hand[0] + .02, hand[1] - .1, hand[2]], top, .011, 5), 3, 0), tag(nb(dome), 2, 0),
+    ];
+    const g = mergeGeometries(parts);
+    const ph = new Float32Array(NP * 2), cloth = new Float32Array(NP * 3), umb = new Float32Array(NP * 3);
+    const coats = [0x14161c, 0x1d2330, 0x2b2d31, 0x3a3327, 0x4a1f22, 0x25332a, 0x6b6558, 0x8c7a2a, 0x202020, 0x34405a];
+    const umbs = [0x0c0c0e, 0x0c0c0e, 0x0c0c0e, 0x101522, 0x7a1418, 0x12365a, 0xa8901a, 0x2a2a2e, 0x0f3d2c, 0x8a8d94, 0x5a2a6b];
+    const zs = [18.3, 19.2, 20.1, 22.4, 23.1];
+    for (let i = 0; i < NP; i++){
+      const s = i % 2 ? 1 : -1, wait = i < stops.length * 3;
+      const p = { x: (R() - .5) * 600, z: s * pick(zs), dir: R() < .5 ? 1 : -1, v: wait ? 0 : 1.05 + R() * .6, sc: .92 + R() * .14, ph: R() * 6.28 };
+      if (wait){ const st = stops[i % stops.length]; p.x = st[0] - 3 + R() * 6; p.z = st[1] * (15.3 + R() * .7); }
+      peds.push(p); ph[i * 2] = p.ph; ph[i * 2 + 1] = p.v;
+      col.setHex(pick(coats)); cloth.set([col.r, col.g, col.b], i * 3); col.setHex(pick(umbs)); umb.set([col.r, col.g, col.b], i * 3);
+    }
+    g.setAttribute('aPh', new THREE.InstancedBufferAttribute(ph, 2)); g.setAttribute('aCloth', new THREE.InstancedBufferAttribute(cloth, 3)); g.setAttribute('aUmb', new THREE.InstancedBufferAttribute(umb, 3));
+    const mat = std({ color: 0xffffff, roughness: .5, side: THREE.DoubleSide }, (s) => {
+      s.uniforms.uTime = U.time;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aPh; attribute vec3 aCloth, aUmb; attribute float aKind, aPart; uniform float uTime; varying vec3 vTint;')
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+          float ph = uTime*aPh.y*4.6 + aPh.x, mv = step(.01, aPh.y);
+          float a = 0., piv = .9;
+          if(aPart > .5 && aPart < 1.5) a = sin(ph)*.5; else if(aPart > 1.5 && aPart < 2.5) a = -sin(ph)*.5; else if(aPart > 2.5){ a = -sin(ph)*.4; piv = 1.44; }
+          a *= mv;
+          if(aPart > .5){ float dy = transformed.y - piv, dx = transformed.x, ca = cos(a), sa = sin(a); transformed.x = dx*ca - dy*sa; transformed.y = piv + dx*sa + dy*ca; }
+          transformed.y += abs(sin(ph))*.022*mv;
+          vTint = aKind < .5 ? aCloth : (aKind < 1.5 ? vec3(.36,.27,.21) : (aKind < 2.5 ? aUmb : (aKind < 3.5 ? vec3(.02,.02,.022) : aCloth*.45+vec3(.012))));`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTint;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vTint;');
+    });
+    pedMesh = IM(g, mat, NP);
+  }
+  function updatePeds(dt){
+    peds.forEach((p, i) => {
+      p.x += p.dir * p.v * dt; if (p.x * p.dir > 300) p.x -= p.dir * 600;
+      M.compose(v3.set(p.x, groundH(p.x, p.z), p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M);
+    });
+    one.set(1, 1, 1); pedMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  return {
+    vehicles: veh,
+    update(dt, t){
+      hi = 0;
+      const ph = phase(t);
+      updateSignals(ph); updateVehicles(dt, ph); updatePeds(dt);
+      // helicóptero ao longe
+      const a = t * .035, hx = Math.cos(a) * 260, hz = -60 + Math.sin(a) * 200, bl = (t * 1.3) % 1 < .12 ? 1 : 0;
+      H(hx, 190, hz, .9, .9, 1, 5); H(hx + 3, 189, hz, 1.6 * bl, .05, .05, 7); H(hx - 3, 189, hz, .05, 1.2 * (1 - bl), .2, 4);
+      for (let i = hi; i < atmos.dynCount; i++) atmos.setHalo(i, 0, -99, 0, 0, 0, 0, 1);
+    },
+  };
+}

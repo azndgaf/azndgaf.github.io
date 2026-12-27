@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paulista sob chuva</title>
+<meta name="claude:search" content="Cena 3D navegável da Avenida Paulista em uma noite de chuva, feita em Three.js. Você anda em primeira pessoa ou voa em modo drone pelo quarteirão do MASP, com o Parque Trianon e o prédio da FIESP, asfalto molhado refletindo faróis e letreiros, neblina e relâmpagos. Passeio virtual, walking simulator, demo de cidade em WebGL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Um mundo só: noite. Tema único por escolha. Layout: canvas em tela cheia, HUD nos cantos. */
+:root{
+  --ink:#eef1f6; --dim:#a3acbb; --panel:rgba(7,9,14,.66); --line:rgba(255,255,255,.16);
+  --red:#e3242f; --night:#05060a;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Cena 3D da Avenida Paulista"></canvas>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+#hud .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#place{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.04em;text-transform:uppercase;line-height:1;text-shadow:0 2px 12px #000}
+#place small{display:block;font-family:var(--body);font-weight:400;font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:6px}
+#bars{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.bar{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px;backdrop-filter:blur(8px)}
+.bar button{background:none;border:0;border-radius:6px;padding:7px 11px;font-size:13px;color:var(--dim)}
+.bar button:hover{color:var(--ink)}
+.bar button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:var(--ink)}
+#stats{margin-top:8px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}
+#credit{margin-top:4px;font-size:11px;color:var(--dim);opacity:.8;text-shadow:0 1px 8px #000}
+#keys{font-size:13px;color:var(--dim);text-shadow:0 1px 8px #000}
+#keys b{color:var(--ink);font-weight:500}
+#mode{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px #000}
+body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit{visibility:hidden}
+#stick{position:fixed;width:96px;height:96px;border:1px solid var(--line);border-radius:50%;display:none;pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(255,255,255,.28)}
+</style>
+<div id="hud">
+  <div class="row">
+    <div><div id="place">Avenida Paulista<small>Noite de chuva · trecho do MASP</small></div><div id="stats"></div></div>
+    <div id="bars">
+      <div id="tools" class="bar" role="group" aria-label="Qualidade e som">
+        <button type="button" data-q="low" aria-pressed="false">Baixa</button>
+        <button type="button" data-q="med" aria-pressed="false">Média</button>
+        <button type="button" data-q="ultra" aria-pressed="false">Ultra</button>
+        <button type="button" id="snd" aria-pressed="true">Som</button>
+      </div>
+      <div id="nav" class="bar" role="group" aria-label="Ir para">
+        <button type="button" data-go="masp">1 MASP</button>
+        <button type="button" data-go="vao">2 Vão</button>
+        <button type="button" data-go="fiesp">3 FIESP</button>
+        <button type="button" data-go="trianon">4 Trianon</button>
+        <button type="button" data-go="aerea">5 Aérea</button>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="align-items:flex-end">
+    <div><div id="keys"><b>WASD</b> andar · <b>Shift</b> correr · <b>F</b> drone · <b>Q/E</b> descer/subir · <b>1 a 5</b> teleporte · <b>Esc</b> soltar o mouse</div>
+    <div id="credit">Plantas dos prédios: © colaboradores do OpenStreetMap (ODbL)</div></div>
+  </div>
+</div>
+<div id="stick"><i></i></div>
+
+<style>
+#start{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,rgba(5,6,10,.25),rgba(5,6,10,.78))}
+#card{max-width:440px;width:100%}
+#card .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+#card h1{font-family:var(--display);font-weight:700;font-size:clamp(52px,11vw,88px);line-height:.9;text-transform:uppercase;margin:10px 0 14px;text-wrap:balance}
+#card h1 em{font-style:normal;color:var(--red)}
+#card p{margin:0 0 20px;color:var(--dim);font-size:16px;line-height:1.5;max-width:36ch}
+#go{background:var(--red);border:0;border-radius:8px;padding:14px 26px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+#go:hover{filter:brightness(1.12)}
+#card ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:6px;font-size:14px;color:var(--dim)}
+#card li b{color:var(--ink);font-weight:500;display:inline-block;min-width:92px}
+#err{display:none;margin-top:16px;color:#ffb3b3;font-size:14px}
+</style>
+<div id="start">
+  <div id="card">
+    <div class="kicker">São Paulo · Avenida Paulista</div>
+    <h1>Paulista <em>sob chuva</em></h1>
+    <p>O quarteirão do MASP, o Parque Trianon e a FIESP numa noite de tempestade. Ande pela calçada ou voe de drone por cima.</p>
+    <button type="button" id="go">Entrar</button>
+    <ul>
+      <li><b>WASD</b> andar, com o mouse para olhar</li>
+      <li><b>Shift</b> correr</li>
+      <li><b>F</b> alternar a pé e drone (Q/E desce e sobe)</li>
+      <li><b>1 a 5</b> teleporte: MASP, vão, FIESP, Trianon, aérea</li>
+      <li><b>No celular</b> arraste à esquerda para andar, à direita para olhar</li>
+    </ul>
+    <div id="err">Seu navegador não conseguiu iniciar o WebGL 2. Tente no Chrome ou Edge atualizado, com aceleração de hardware ligada.</div>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
