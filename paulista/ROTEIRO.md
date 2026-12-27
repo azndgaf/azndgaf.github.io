@@ -93,6 +93,7 @@ seção 8.
 | 69 | BF: nível de procurado em 5 graus apoiado na percepção, minimapa pelo OpenStreetMap, velocímetro em terceira pessoa, painel funcional em primeira pessoa | anotado; fases de ações do jogador e de dirigir |
 | 70 | BG: o segredo `SKETCHFAB_TOKEN` existe; testar, depois baixar e auditar ônibus e motos primeiro | em andamento (ver publicações) |
 | 71 | BH: número de versão na tela, aviso de página antiga, tabela de publicações com números, `NOVIDADES.md` | feito na v16 |
+| 72 | BI e BJ: metas de carros reais em três degraus, 30, 50 e 150; catálogo único em `frota.json` com chance por modelo; 15 a 20 modelos carregados por vez; linha de montagem automática com relatório de aprovados e reprovados; página `carros.html` | anotado; hoje são 5; levas de 5 a 8 depois de ônibus e motos |
 
 ---
 
