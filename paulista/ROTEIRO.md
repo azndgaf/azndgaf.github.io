@@ -94,6 +94,8 @@ seção 8.
 | 70 | BG: o segredo `SKETCHFAB_TOKEN` existe; testar, depois baixar e auditar ônibus e motos primeiro | em andamento (ver publicações) |
 | 71 | BH: número de versão na tela, aviso de página antiga, tabela de publicações com números, `NOVIDADES.md` | feito na v16 |
 | 72 | BI e BJ: metas de carros reais em três degraus, 30, 50 e 150; catálogo único em `frota.json` com chance por modelo; 15 a 20 modelos carregados por vez; linha de montagem automática com relatório de aprovados e reprovados; página `carros.html` | anotado; hoje são 5; levas de 5 a 8 depois de ônibus e motos |
+| 73 | BK: conserto automático de modelos em Blender sem interface no workflow, com quatro imagens por modelo e tabela antes e depois | anotado como etapa da linha de montagem; hoje o conserto é feito pelo programa `tools/carros/proc.mjs` (sem Blender) |
+| 74 | BL: regra permanente de qualidade: teste automático a cada publicação, lista de defeitos, defeito grave na frente, o que procurar, e dizer o que foi testado | lista de defeitos aberta abaixo; teste automático no Actions ainda não existe (hoje rodo o mesmo roteiro aqui antes de publicar) |
 
 ---
 
@@ -344,6 +346,7 @@ só o benchmark no computador do Victor decide.
 | 27/12/2026 | **v14**: pintura em camadas, idade e sujeira por carro, gotas na lataria | `?carro=voyage&estado=limpo`, `sujo`, `velho` |
 | 27/12/2026 | **v15**: sombras do sol em duas cascatas, sombra de carro e de pessoa | mesma calçada às 9h, 12h e 17h; GPU e CPU |
 | 27/12/2026 | **v16**: número da versão na tela e aviso de página antiga; `NOVIDADES.md` | canto da tela inicial e rodapé |
+| 27/12/2026 | **v17**: ônibus urbano, micro-ônibus e moto reais (Sketchfab, CC BY) | os três de perto, de dia e de noite; cor por área; contagem de triângulos |
 
 As versões anteriores, na ordem: v3 primeira publicação; v4 marcas e Ao vivo; v5 fase 1; v6 etapa 2.1; v7 etapa 2.0.
 
@@ -398,3 +401,24 @@ perfil de dia e hora, e a tela diz "estimado".
 - De dia as fachadas ganharam ganho de luz (as cores das paredes tinham sido acertadas para a noite).
 - Medição possível aqui (sem placa de vídeo, 1280×720, mesma vista): 11 ms por quadro com a sombra e 12 ms sem, ou seja, dentro do ruído; 2 mapas desenhados ao entrar. GPU e CPU reais ficam para o teste no PC do Victor.
 - Fora: folhas não fazem sombra recortada (a sombra da árvore vem do miolo da copa e do tronco); pessoas e carros não projetam sombra em paredes; não há oclusão de ambiente em tela; a instância dos carros por material já existia desde a publicação (e).
+
+
+## Lista de defeitos
+
+Cada defeito com onde aparece, como reproduzir, gravidade e estado. Os que o testador encontrar entram aqui.
+
+| # | Defeito | Como reproduzir | Gravidade | Estado |
+|---|---|---|---|---|
+| 1 | Rodas não giram nem esterçam | seguir qualquer carro | média | aberto (fila, item 3) |
+| 2 | Veículos sem motorista; moto sem piloto | `?carro=hb20&parte=interior`; qualquer moto | alta | aberto (fila, item 6) |
+| 3 | Duas pessoas iguais lado a lado | nº 1499, esperar | média | aberto (fila, item 2) |
+| 4 | Voyage com janela sem vidro; Uno sem interior | `?carro=voyage`, `?carro=uno&parte=interior` | média | aberto |
+| 5 | Pessoas mais claras que o ambiente; não recebem luz de vitrine e poste | noite, nº 1499 | alta | aberto (fila, item 5); já recebem a sombra do sol e têm sombra de contato desde a v15 |
+| 6 | Dia sem sombra do sol | `?modo=sol&hora=15` | alta | resolvido na v15, a conferir no PC do Victor |
+| 7 | Orçamento de triângulos estourado (2,45 mi no teste AV) e CPU de envio dobrada | Ultra, x -20, z 7 | alta | aberto (fila, item 2) |
+| 8 | Moto e ônibus em blocos | qualquer trecho | média | resolvido na v17; falta o articulado |
+| 9 | Interior de loja em cor chapada | nº 1499 | média | aberto |
+| 10 | Lataria ondulada de perto (HB20, Logan) | `?carro=hb20&parte=pintura` | média | aberto; depende dos originais do Sketchfab |
+| 11 | Calota do Uno com buraco no miolo | `?carro=uno&parte=roda` | baixa | aberto |
+| 12 | Folhas não projetam sombra recortada; pessoas e carros não fazem sombra em parede | `?modo=sol` | baixa | aberto |
+| 13 | Ônibus com cubo de roda verde ou azul (vem do modelo) | qualquer ônibus de perto | baixa | aberto |

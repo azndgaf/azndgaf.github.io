@@ -109,7 +109,8 @@ for (const [lod, alvo] of [['perto', TRIS], ['longe', 3600]]){
     const target = Math.max(lod === 'perto' ? 600 : 150, Math.floor(alvo * (m.I.length / 3) / total)) * 3;
     let I = m.I;
     if (I.length > target){
-      if (lod === 'perto'){ if (cls !== 'pintura' && cls !== 'vidro'){ let [res] = MeshoptSimplifier.simplifyWithAttributes(I, m.P, 3, m.N, 3, [.6, .6, .6], null, target, 0.01); I = res; } }
+      if (lod === 'perto'){ if (cls === 'pintura' && I.length / 3 > 45000){ const [res] = MeshoptSimplifier.simplifyWithAttributes(I, m.P, 3, m.N, 3, [.8, .8, .8], null, 45000 * 3, 0.003); I = res; }
+      if (cls !== 'pintura' && cls !== 'vidro'){ let [res] = MeshoptSimplifier.simplifyWithAttributes(I, m.P, 3, m.N, 3, [.6, .6, .6], null, target, 0.01); I = res; } }
       else { let [res] = MeshoptSimplifier.simplify(I, m.P, 3, target, 0.06); if (res.length > target * 1.8){ [res] = MeshoptSimplifier.simplifySloppy(I, m.P, 3, null, target, 0.05); sloppy.push(cls); } I = res; }
     }
     const remap = new Int32Array(m.P.length / 3).fill(-1), P = [], N = [], C = [], J = new Uint32Array(I.length);

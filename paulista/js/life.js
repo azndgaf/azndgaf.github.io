@@ -106,7 +106,8 @@ export function makeLife(scene, GU, atmos){
   const stopsP = XS.map((X) => X - 13.6), stopsN = XS.map((X) => X + 13.6);
 
   let cars = null, congela = false; const zero = new THREE.Vector3(0, 0, 0);
-  const carsReady = makeCars(scene, veh).then((c) => { cars = c; for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
+  const carsReady = makeCars(scene, veh).then((c) => { cars = c; for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.visible = false;
+    if (c.tem(3)) for (const im of [busBody, busTop, busDark, busWin, busSign]) im.visible = false; if (c.tem(4)) for (const im of [motoBody, motoL]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
   const matCar = (c, m) => m.compose(v3.set(c.x, 0, c.z), c.dir > 0 ? q0 : q1, one);
   function updateVehicles(dt, ph, cam){
     for (const lane of lanes){
@@ -137,7 +138,7 @@ export function makeLife(scene, GU, atmos){
       else { motoBody.setMatrixAt(m, M); motoL.setMatrixAt(m, M); m++; }
       if (c.type < 4){
         const off = c.len / 2 - 2.2, ly = c.type === 3 ? .35 : (c.type === 2 ? .2 : 0);
-        const sc = cars && c.type < 3 ? zero : one;
+        const sc = cars && cars.tem(c.type) ? zero : one;
         M.compose(v3.set(c.x + c.dir * off, ly, c.z), q, sc); headL.setMatrixAt(lb, M);
         M.compose(v3.set(c.x - c.dir * off, ly + (c.type === 3 ? .3 : 0), c.z), q, sc); tailL.setMatrixAt(lb, M); lb++;
         H(fx, .66 + ly, c.z, .8, .78, .74, 3.4); H(rx, .76 + ly, c.z, 1 * tb, .05 * tb, .03 * tb, 1.6);

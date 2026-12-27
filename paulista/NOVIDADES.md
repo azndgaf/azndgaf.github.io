@@ -4,6 +4,7 @@ Uma linha por versão, da mais nova para a mais antiga. O número aparece no can
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| v17 | 27/12/2026 | Ônibus urbano, micro-ônibus e moto de verdade no lugar dos blocos, na cor da área. Carro tipo SUV não vira mais ônibus por engano (defeito que nunca chegou a ser publicado). |
 | v16 | 27/12/2026 | Número da versão na tela, com aviso quando a página aberta está desatualizada. Mais 20 vozes para escolher em `vozes.html`. |
 | v15 | 27/12/2026 | Sombras do sol: prédios, árvores e marquises fazem sombra de dia e ela muda com a hora. Carros com sombra no asfalto, pessoas com sombra nos pés. Fachadas claras de dia. |
 | v14 | 27/12/2026 | Pintura dos carros em camadas: flocos, verniz, poeira, ferrugem, carro velho e carro sujo. Lataria molhada com gotas na chuva. Cores pela frota do país. |

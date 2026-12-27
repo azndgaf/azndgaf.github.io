@@ -108,10 +108,10 @@ function matVidro(){
 }
 
 export async function makeCars(scene, veh){
-  const lista = await (await fetch(BASE + 'carros.json')).json(), ld = new GLTFLoader(), carros = veh.filter((v) => v.type < 3);
+  const lista = await (await fetch(BASE + 'carros.json')).json(), ld = new GLTFLoader(), tipos = new Set(lista.map((m) => m.tipo)), carros = veh.filter((v) => v.type < 3 || tipos.has(v.type));   // 0 a 2 carros, 3 ônibus, 4 moto
   const glbs = await Promise.all(lista.map((m) => ld.loadAsync(BASE + m.id + '.glb')));
-  // cada carro do trânsito recebe um modelo do seu tipo (hatch, sedã, SUV); se o tipo não tiver modelo, qualquer um
-  carros.forEach((c, i) => { const ops = lista.map((m, k) => k).filter((k) => lista[k].tipo === c.type), todos = ops.length ? ops : lista.map((m, k) => k); c.model = todos[(i * 7 + (i >> 2)) % todos.length]; c.len = lista[c.model].len;
+  // cada veículo do trânsito recebe um modelo do seu tipo (hatch, sedã, SUV, ônibus, moto); carro sem modelo do tipo (SUV, por enquanto) recebe qualquer carro, nunca ônibus ou moto
+  carros.forEach((c, i) => { const ops = lista.map((m, k) => k).filter((k) => lista[k].tipo === c.type), todos = ops.length ? ops : lista.map((m, k) => k).filter((k) => lista[k].tipo < 3); c.model = todos[(i * 7 + (i >> 2)) % todos.length]; c.len = lista[c.model].len; if (c.type === 4) c.col = [0x8a1216, 0x101114, 0x1c2e52, 0xe8e8e8, 0x101114, 0x8a1216][i % 6];
     const cc = new THREE.Color(c.col), mx = Math.max(cc.r, cc.g, cc.b), mn = Math.min(cc.r, cc.g, cc.b); c.metal = (mn > .75 || (mx - mn > .35 && cc.r === mx)) ? 0 : 1;   // branco, vermelho e amarelo sólidos; o resto metálico
     // idade e sujeira sorteadas por carro, coerentes com o modelo: Uno, Voyage e Civic antigos tendem a estar mais gastos
     const r1 = Math.abs(Math.sin(i * 12.9898 + 1.3) * 43758.5453) % 1, r2 = Math.abs(Math.sin(i * 78.233 + 4.1) * 43758.5453) % 1, base = IDADE[lista[c.model].id] ?? .2;
@@ -125,7 +125,7 @@ export async function makeCars(scene, veh){
   });
   const tris = (im) => im ? im.geometry.index.count / 3 : 0;
   return {
-    modelos: lista, total: carros.length,
+    modelos: lista, total: carros.length, tem: (t) => t < 3 || tipos.has(t),
     // matriz de cada carro já vem pronta de quem move o trânsito
     update(cam, matriz){
       for (const m of modelos){ m.np = 0; m.nl = 0; }

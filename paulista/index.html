@@ -99,7 +99,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none
   </div>
   <div class="row" style="align-items:flex-end">
     <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> drone · <b>Q/E</b> descer/subir · <b>1 a 5</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
-    <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se (Sketchfab), sem emblemas · Marcas dos letreiros são fictícias · <span class="ver"></span></div></div>
+    <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · <span class="ver"></span></div></div>
   </div>
 </div>
 <div id="stick"><i></i></div>
@@ -145,7 +145,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none
 <div id="velha"></div>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 16;
+window.__VERSAO__ = 17;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

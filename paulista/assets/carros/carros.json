@@ -98,5 +98,53 @@
   "origem": "https://sketchfab.com/3d-models/f5ae16799df040d88ad155fb3fc7aacb",
   "obra": "Renault Logan",
   "licenca": "CC BY 4.0"
+ },
+ {
+  "id": "onibus-ecoss",
+  "tipo": 3,
+  "len": 11.47,
+  "larg": 2.99,
+  "alt": 3.33,
+  "tris": [
+   70397,
+   3812
+  ],
+  "autor": "QCY",
+  "autor_url": "https://sketchfab.com/PaTHE",
+  "origem": "https://sketchfab.com/3d-models/busscar-ecoss-mb-of-1721-full-db6df9e45e17418c9f191f81af27bbcf",
+  "obra": "Busscar Ecoss MB OF-1721 - FULL",
+  "licenca": "CC BY 4.0"
+ },
+ {
+  "id": "micro-micruss",
+  "tipo": 3,
+  "len": 8.2,
+  "larg": 2.71,
+  "alt": 2.95,
+  "tris": [
+   40256,
+   3488
+  ],
+  "autor": "Red Fox / nokillnando",
+  "autor_url": "https://sketchfab.com/nokillnando",
+  "origem": "https://sketchfab.com/3d-models/busscar-micruss-60c006be9a834849895438f15d4927c0",
+  "obra": "Busscar Micruss",
+  "licenca": "CC BY 4.0"
+ },
+ {
+  "id": "moto-bros",
+  "tipo": 4,
+  "len": 2.04,
+  "larg": 0.84,
+  "alt": 1.31,
+  "tris": [
+   32502,
+   4635
+  ],
+  "autor": "andersonfo",
+  "autor_url": "https://sketchfab.com/andersonfo",
+  "origem": "https://sketchfab.com/3d-models/honda-nxr-bros-2003-2e88ff65e98e4d0c802242bdeccaf28d",
+  "obra": "Honda NXR Bros 2003",
+  "licenca": "CC BY 4.0"
  }
 ]
