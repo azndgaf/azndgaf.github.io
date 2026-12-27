@@ -471,8 +471,8 @@ function start(d){
   if (Q.get('diag') === '1' && !STILL) setTimeout(runDiag, 2500);
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
-    window.__dbg = { scene, ground, composer, renderer, THREE, env };
-    assetsReady.then(() => { window.__ready = true; });
+    window.__dbg = { scene, ground, composer, renderer, THREE, env, life };
+    Promise.all([assetsReady, life.peopleReady]).then(() => { window.__ready = true; });
   } else {
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
   }

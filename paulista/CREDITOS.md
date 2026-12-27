@@ -53,6 +53,12 @@ está em `assets/manifest.json`. Em uso na cena: asfalto, concreto, paralelepíp
 | `assets/acg/pastilha/` | [Tiles 074](https://ambientcg.com/view?id=Tiles074) | ambientCG (Lennart Demes) | CC0 1.0 (ambientCG) | 27/12/2026 | resolução de 1k, sem outras alterações |
 | `assets/acg/porta_enrolar/` | [Corrugated Steel 005](https://ambientcg.com/view?id=CorrugatedSteel005) | ambientCG (Lennart Demes) | CC0 1.0 (ambientCG) | 27/12/2026 | resolução de 1k, sem outras alterações |
 
+## Pessoas
+
+| Pasta | Origem | Autor | Licença | Conferido em | Alterações |
+|---|---|---|---|---|---|
+| `assets/pessoas/` (8 avatares e 6 animações) | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox): Female_Adult_01, 04, 09, 15; Male_Adult_03, 04, 08, 12; animações f/m_walk_neutral_01, f_walk_fast_01, m_walk_cool_01, f/m_idle_neutral_01 | Microsoft (biblioteca criada pela Rocketbox Studios) | MIT, Copyright (c) 2020 Microsoft; texto em `assets/pessoas/LICENCA-Rocketbox-MIT.md` | 27/12/2026 (LICENSE.md do repositório) | FBX convertido para GLB (FBX2glTF); texturas TGA de 2048 px convertidas para JPG e PNG (rosto 2048, corpo e normais 1024); das animações ficaram só as rotações |
+
 ## Marcas dos letreiros
 
 As 56 marcas dos letreiros e cartazes (nomes, símbolos e cores) são inventadas para este

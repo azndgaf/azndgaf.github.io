@@ -1,5 +1,6 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
 import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet } from './shared.js';
+import { makePeople } from './people.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -197,10 +198,14 @@ export function makeLife(scene, GU, atmos){
       M.compose(v3.set(p.x, groundH(p.x, p.z), p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M);
     });
     one.set(1, 1, 1); pedMesh.instanceMatrix.needsUpdate = true;
+    if (people) people.update(dt);
   }
+  // avatares com esqueleto: quando terminam de carregar, tomam o lugar dos bonecos de blocos
+  let people = null;
+  const peopleReady = makePeople(scene, peds).then((p) => { people = p; pedMesh.visible = false; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; });
 
   return {
-    vehicles: veh,
+    vehicles: veh, peopleReady, peds, get people(){ return people; },
     update(dt, t){
       hi = 0;
       const ph = phase(t);

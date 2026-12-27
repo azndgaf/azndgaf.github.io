@@ -54,6 +54,11 @@ seção 8.
 | 30 | Nada só com cor; 4K onde der; contadores no painel | registrado (seção 12); contadores feitos; fase 2 em diante |
 | 31 | Volumétricos de verdade | registrado (seção 12); fase 2 |
 | 32 | Ray tracing e luz interagindo com tudo: modo foto com path tracing, GI em tempo real, decisão sobre WebGPU com medição | registrado (seção 12); fase 2 |
+| 33 | T: catálogo de ids de textura (Poly Haven e ambientCG), referências de cor da rua, luz por faixa do dia, raios de sol, modo foto com path tracing logo depois das texturas | anotado; alimenta (b), (c), (f) e a fase 2 |
+| 34 | U: frota de 50 modelos com probabilidade real (frota.json pela base da Senatran), auditoria dos GLB, ficha técnica por modelo | anotado; item (e) |
+| 35 | V: vozes posicionais geradas com Kokoro ou Piper, banco de falas originais, comportamentos | anotado; fase 3, depois de modelos e caminhada |
+| 36 | W: 1% ao celular e 1% digitando (taxas em JSON), bicicletas esparsas, tecla E para qualquer veículo, ficha física por veículo | anotado |
+| 37 | X: veículos de serviço com taxas definidas (polícia 2%, ambulância 2%, funerário 0,5%, três vans de entrega 2% cada) e marcas fictícias | anotado; item (e) |
 
 ---
 
@@ -112,7 +117,8 @@ Etapas:
 - [ ] KTX2 e versões por distância carregadas sob demanda
 - [x] Aberração cromática quase nula; ACES com exposição por modo
 
-### Fase 3. Pessoas: pendente
+### Fase 3. Pessoas: em andamento
+- [x] (d) Bonecos de blocos trocados por 8 avatares do Rocketbox com esqueleto, textura (rosto em 2048 px) e caminhada sem deslizar o pé; espera no ponto de ônibus. Faltam: guarda-chuva na chuva, mais variedade, LOD, pipeline do LOD próximo.
 - [ ] Testar o Ara 3D Gen (`npx ara3d export --random 1-50 --formats glb`): licença, qualidade de perto, peso; se não servir, Blender headless com MPFB2 ou Vitruvian Project
 - [ ] Rocketbox convertido para LOD médio e distante
 - [ ] Caminhadas variadas (CMU Motion Capture, animações do gerador), pés sem deslizar, mistura suave
