@@ -61,6 +61,14 @@ seção 8.
 | 37 | X: veículos de serviço com taxas definidas (polícia 2%, ambulância 2%, funerário 0,5%, três vans de entrega 2% cada) e marcas fictícias | anotado; item (e) |
 | 38 | Y: vozes pelo ElevenLabs via workflow, primeiras falas, pessoas em situação de rua com dignidade, roubos como evento raro | workflow `paulista-vozes` e `data/falas.json` (31 falas, meta 150) feitos, **não testados** (falta a chave); taxas em `data/eventos_rua.json` e `data/comportamento.json`; o resto na fase 10 |
 | 39 | Z: roubo 70% a pé, 20% de moto, 10% de carro; meta de 25 variações por tipo | taxas gravadas em `data/eventos_rua.json`; fase 10 |
+| 40 | AA: 13 tipos de pedestre montados por combinação, mistura por dia e hora em JSON, ações além de andar, crianças sempre com adulto e fora de roubo | anotado; fase 3, depois dos modelos com esqueleto |
+| 41 | AB: usar a chave do ElevenLabs que já existe no repositório do escritório | feito: workflow `paulista-vozes.yml` em `potinho-estudio`, só escreve em `paulista-vozes/`; chave conferida (plano creator) |
+| 42 | AC: só vozes nativas do Brasil, diálogos completos com vários falantes, 40 conversas + 110 falas, aprovação de ouvido antes do lote | amostras publicadas em `paulista/vozes.html` (658 créditos); faltam as 40 conversas e a aprovação do Victor |
+| 43 | AD: artistas de rua, comida de rua, pedestre com origem e destino, metrô e ônibus de verdade, conversas audíveis | anotado; fase de mundo vivo |
+| 44 | AE: física com peso em pessoas, objetos, veículos e jogador (ragdoll ativo, Rapier ou Jolt a 60 Hz) | anotado; depois de texturas, pessoas e carros; os GLB de origem dos carros guardam as peças separadas para essa fase |
+| 45 | AF: deformação da lataria, dano mecânico por componente, combustível, fogo | anotado; mesma ficha por modelo em `frota.json` |
+| 46 | AG: massa real por modelo e `data/materiais.json` com propriedades de engenharia e fonte de cada número | anotado; nenhum número entra sem fonte |
+| 47 | AH: objetos soltos, pegar e arremessar, destruição do mobiliário, conserto da cidade, guincho | anotado; depois da física |
 
 ---
 

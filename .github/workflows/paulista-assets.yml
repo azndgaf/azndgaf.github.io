@@ -23,9 +23,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Baixar a lista
         run: python3 paulista/tools/baixar_assets.py
+      # Vozes dos pedestres: sao geradas no repositorio do escritorio (que tem a chave do ElevenLabs) e copiadas para ca.
+      - uses: actions/checkout@v4
+        with:
+          repository: azndgaf/potinho-estudio
+          path: _vozes
+          sparse-checkout: paulista-vozes
+      - name: Copiar as vozes
+        run: |
+          if [ -d _vozes/paulista-vozes ]; then mkdir -p paulista/assets/voz && cp -r _vozes/paulista-vozes/. paulista/assets/voz/; fi
+          rm -rf _vozes
       - name: Gravar no repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add paulista/assets
-          if git diff --cached --quiet; then echo "nada novo"; else git commit -m "Paulista: assets CC0 baixados do Poly Haven (ver paulista/assets/manifest.json)"; git pull --rebase; git push; fi
+          if git diff --cached --quiet; then echo "nada novo"; else git commit -m "Paulista: assets baixados (texturas CC0 e vozes; ver paulista/assets/manifest.json)"; git pull --rebase; git push; fi
