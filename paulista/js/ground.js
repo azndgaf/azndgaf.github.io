@@ -37,19 +37,23 @@ void main(){
   vec2 gx = dFdx(vW.xz), gy = dFdy(vW.xz);            // derivadas tiradas aqui, fora dos desvios, para as texturas não criarem costura
   vec3 N = vec3(0.,1.,0.);
   float vao = smoothstep(40.,33.,abs(x))*smoothstep(${(MASP.z0 - 2).toFixed(1)},${(MASP.z0 + 2).toFixed(1)},z)*smoothstep(${(MASP.z1 + 2).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
-  vec3 light = (uAmb*mix(.42,1.,uDay) + sunLight(N))*(1.-.62*vao*uDay) + lampLight(vW,N)*.5 + ledLight(vW,N);
+  float shG = sunShadow(vW);
+  vec3 light = (uAmb*mix(.42,1.,uDay) + sunLight(N)*shG)*(1.-.62*vao*uDay*(1.-uShOn)) + lampLight(vW,N)*.5 + ledLight(vW,N);
   light += uLampOn*vec3(1.,.84,.62)*smoothstep(42.,31.,abs(x))*smoothstep(${(MASP.z0 - 3).toFixed(1)},${(MASP.z0 + 3).toFixed(1)},z)*smoothstep(${(MASP.z1 + 4).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
   // faróis, lanternas e a sombra de contato debaixo de cada veículo (só na pista e perto dela)
-  float occ = 0.;
+  float occ = 0., shCar = 0.;
   if(az < 17.){
-    vec3 hl = vec3(0.);
+    vec3 hl = vec3(0.); vec2 sunOff = uSunDir.xz/max(uSunDir.y,.22)*.7;      // onde o meio da altura do carro cai no chão, vindo do sol
     for(int i=0;i<NCARS;i++){ if(i>=uCarCount) break;
       vec4 c = uCars[i]; vec2 d = vW.xz - c.xy; float lat = d.y; if(abs(lat) > 9.) continue;
       float fw = d.x*c.z, len = c.w; if(fw > 75. || fw < -len-7.) continue;
       hl += vec3(.95,.97,1.)*smoothstep(.3,3.5,fw)*exp(-fw*.055)*exp(-lat*lat/(1.2+fw*fw*.014));
       float bk = fw + len + 1.2; hl += vec3(1.,.05,.02)*exp(-(bk*bk*.22+lat*lat*.4))*.22;
       float lc = fw + len*.5; occ = max(occ, smoothstep(1.15,.55,max(abs(lc)/(len*.5+.25), abs(lat)/1.05)));
+      vec2 dq = d + sunOff; float lq = dq.x*c.z + len*.5;                    // sombra do carro projetada pelo sol
+      shCar = max(shCar, smoothstep(1.1,.82,max(abs(lq)/(len*.5+.3+abs(sunOff.x)*.5), abs(dq.y)/(.95+abs(sunOff.y)*.5))));
     }
+    light -= sunLight(N)*shG*shCar*uShOn*.88;
     light += hl*1.7*mix(1.,.2,uDay);
   }
   light += uFlash*vec3(.5,.56,.72)*.5 + parkLight(vW);
@@ -158,7 +162,7 @@ void main(){
     vec3 nn = tn*2.-1.; N = normalize(vec3(nn.x*1.25, nn.z, nn.y*1.25));
     tk = .55 + ta.g*.75;
     // o relevo da foto pega a luz dos postes e do sol
-    light += (lampLight(vW,N) - lampLight(vW,vec3(0.,1.,0.)))*.5 + sunLight(N) - sunLight(vec3(0.,1.,0.));
+    light += (lampLight(vW,N) - lampLight(vW,vec3(0.,1.,0.)))*.5 + (sunLight(N) - sunLight(vec3(0.,1.,0.)))*shG;
   }
   light *= 1.-.8*occ;
   vec2 micro = vec2(vnoise(vW.xz*9.), vnoise(vW.xz*9.+31.)) - .5;

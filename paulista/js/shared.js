@@ -54,6 +54,19 @@ uniform sampler2D uParkMap;
 vec3 parkLight(vec3 P){ vec2 uv = vec2((P.x-(${PARK[0] - 2}.))/${PARK[1] - PARK[0] + 4}., (P.z+112.)/87.); if(uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec3(0.);
   return vec3(1.,.8,.55)*(texture2D(uParkMap, uv).r*uLampOn*exp(-max(P.y-4.,0.)*.1)); }
 vec3 sunLight(vec3 N){ return uSunCol*max(dot(N,uSunDir),0.); }
+// sombra do sol: 1 = no sol, 0 = na sombra. Duas cascatas guardadas em textura de profundidade (ver shadow.js).
+uniform sampler2D uShN, uShF; uniform mat4 uShMN, uShMF; uniform float uShOn;
+float shTap(sampler2D t, vec3 p, float b){ return step(p.z - b, texture2D(t, p.xy).r); }
+float sunShadow(vec3 w){
+  if(uShOn < .04) return 1.;
+  vec3 p = (uShMN*vec4(w,1.)).xyz*.5 + .5;
+  if(p.x > .01 && p.x < .99 && p.y > .01 && p.y < .99 && p.z < 1.){ const float e = 1./2048.;
+    float s = shTap(uShN, p + vec3(-e,-e,0.), .00022) + shTap(uShN, p + vec3(e,-e,0.), .00022) + shTap(uShN, p + vec3(-e,e,0.), .00022) + shTap(uShN, p + vec3(e,e,0.), .00022) + shTap(uShN, p, .00022);
+    return mix(1., s*.2, uShOn); }
+  p = (uShMF*vec4(w,1.)).xyz*.5 + .5;
+  if(p.x > .005 && p.x < .995 && p.y > .005 && p.y < .995 && p.z < 1.){ const float e = .7/2048.;
+    return mix(1., (shTap(uShF, p + vec3(-e,-e,0.), .0009) + shTap(uShF, p + vec3(e,e,0.), .0009))*.5, uShOn); }
+  return 1.; }
 vec3 lampSide(vec3 P, vec3 N, float side, float useN){
   float lx = floor(P.x/32. + .5)*32.;
   vec3 d = vec3(lx, 10.3, side*12.0) - P; float d2 = dot(d,d); vec3 l = d*inversesqrt(d2);
@@ -79,11 +92,13 @@ float fogAmt(float d){ return 1.0 - exp(-uFogDensity*uFogDensity*d*d); }
 
 // noite: céu escuro com um brilho urbano discreto, levemente quente, sem o alaranjado forte de antes
 export const FOG = new THREE.Color(0.088, 0.076, 0.078);
+const BRANCO1 = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); BRANCO1.needsUpdate = true;
 export const U = {
   time: { value: 0 }, fogColor: { value: FOG.clone() }, fogDensity: { value: 0.0046 },
   flash: { value: 0 }, cam: { value: new THREE.Vector3() }, pscale: { value: 600 },
   led: { value: new THREE.Color(0.2, 0.2, 0.6) },
   // ambiente: 1 = postes acesos; sol (direção e cor); chão molhado; intensidade da chuva; vento (x,z em m/s)
+  shN: { value: BRANCO1 }, shF: { value: BRANCO1 }, shMN: { value: new THREE.Matrix4() }, shMF: { value: new THREE.Matrix4() }, shOn: { value: 0 },
   lampOn: { value: 1 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0, 0, 0) },
   wet: { value: 1 }, rain: { value: .85 }, wind: { value: new THREE.Vector2(-4, 1.8) },
   tex: { value: 0 },      // 1 quando as texturas fotográficas terminaram de carregar
@@ -92,7 +107,7 @@ export const U = {
   parkMap: { value: Object.assign(new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1), { needsUpdate: true }) },
 };
 // uniforms de ambiente que todo shader com luz de poste ou de sol precisa receber
-export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uParkMap: U.parkMap });
+export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uParkMap: U.parkMap, uShN: U.shN, uShF: U.shF, uShMN: U.shMN, uShMF: U.shMF, uShOn: U.shOn });
 // grava o mapa de luz do parque a partir da posição dos postes dos caminhos (1 m por ponto)
 export function bakeParkMap(lampsXZ){
   const x0 = PARK[0] - 2, w = PARK[1] - PARK[0] + 4, h = 87, d = new Uint16Array(w * h);
@@ -115,9 +130,14 @@ export function lit(m, hook){
         #endif
         vLW = (modelMatrix*lw).xyz; vLN = normalize(mat3(modelMatrix)*ln);`);
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vLW; varying vec3 vLN;\n' + LAMP + LEDG)
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLW; varying vec3 vLN; float shSunL = 1.;\n' + LAMP + LEDG)
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+        reflectedLight.directDiffuse *= shSunL; reflectedLight.directSpecular *= shSunL;
+        #ifdef USE_CLEARCOAT
+          clearcoatSpecularDirect *= shSunL;
+        #endif`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.32 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + (sunLight(normalize(vLN))*.7 + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay);`)
+        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.32 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + (sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW)) + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay);`)
       .replace('#include <fog_fragment>', `#include <fog_fragment>
         #ifdef USE_FOG
           gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(115.,205.,vLW.y)*.96);

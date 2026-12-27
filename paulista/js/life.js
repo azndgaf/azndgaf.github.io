@@ -1,5 +1,5 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet } from './shared.js';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet, LAMP, ENVU } from './shared.js';
 import { makePeople } from './people.js';
 import { makeCars } from './cars.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -200,7 +200,18 @@ export function makeLife(scene, GU, atmos){
     });
     pedMesh = IM(g, mat, NP); pedMesh.userData.part = 'pedestres';
   }
+  const blob = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+    uniforms: { ...ENVU() },
+    vertexShader: LAMP + `varying vec2 vQ; varying float vK;
+      void main(){ vec4 c = instanceMatrix*vec4(0.,0.,0.,1.); float sol = uShOn*sunShadow(c.xyz + vec3(0.,1.,0.));
+        vec2 dir = normalize(-uSunDir.xz + vec2(1e-4)); float comp = mix(.62, clamp(1.7*sqrt(max(1.-uSunDir.y*uSunDir.y,0.))/max(uSunDir.y,.25), .62, 4.2), sol);
+        // o quadrado vira uma elipse: largura fixa, comprimento conforme a altura do sol, começando nos pés
+        vec2 q = position.xz; vec2 w = dir*(q.x*comp + (comp-.62)*.5) + vec2(-dir.y, dir.x)*q.y*.62;
+        vQ = q*2.; vK = mix(.55, .6, sol); gl_Position = projectionMatrix*viewMatrix*vec4(c.x + w.x, c.y, c.z + w.y, 1.); }`,
+    fragmentShader: `varying vec2 vQ; varying float vK; void main(){ float r = length(vQ); gl_FragColor = vec4(0.,0.,0., vK*(1. - smoothstep(.2, 1., r))); }` }), NP);
+  blob.frustumCulled = false; blob.renderOrder = 20; blob.userData.part = 'pedestres'; scene.add(blob);
   function updatePeds(dt){
+    peds.forEach((p, i) => { M.makeTranslation(p.x, groundH(p.x, p.z) + .1, p.z); blob.setMatrixAt(i, M); }); blob.instanceMatrix.needsUpdate = true;
     peds.forEach((p, i) => {
       p.x += p.dir * p.v * dt; if (p.x * p.dir > 300) p.x -= p.dir * 600;
       M.compose(v3.set(p.x, groundH(p.x, p.z), p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M);

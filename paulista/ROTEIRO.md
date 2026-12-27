@@ -86,6 +86,9 @@ seção 8.
 | 62 | AY: 9 vozes aprovadas pelo Victor (sai a Buzunga); gerar o lote; nova mulher nordestina, idoso, idosa e criança; `vozes.json`; 5 conversas na página | lote gerado: 12 conversas + 31 falas curtas = 74 arquivos Opus, 7.358 caracteres; amostras de 2 idosos e 2 idosas na página; não achei mulher nordestina nem voz de criança nativa na biblioteca |
 | 63 | AZ: revisão de luz: de dia não há sombra do sol; pessoas e carros não recebem a luz do cenário; modo foto com path tracing logo depois das sombras | prioridade trocada: sombras em cascata do sol (2.4) passam à frente; depois luz única para pessoas, carros e objetos; depois modo foto |
 | 64 | BA: candidatos reais de ônibus, motos, vans, polícia, ambulância, guincho e bicicleta no Sketchfab | lista guardada em `data/candidatos_sketchfab.json`; nada baixado nem conferido: falta `SKETCHFAB_TOKEN`; começar por ônibus e moto |
+| 65 | BB: fila de trabalho sem esperar teste: sombras do sol; LOD e instância das pessoas; luz única; motoristas; para-brisa e vidro; mais modelos da biblioteca; modo foto; copas; conversas e áudio posicional; documentação num commit | item 1 publicado (ver abaixo) |
+| 66 | BC: a Buzunga fica (10 vozes aprovadas); o texto copiado da página precisa trazer todas as seções | `vozes.json` com as 10; o botão de copiar agora lista cada seção, com o que ficou sem marca |
+| 67 | BD: mais candidatos do Sketchfab; rodas que giram e esterçam; página `fisica.html` com carro, três pedestres de ragdoll ativo, lixeira, cone e poste | candidatos somados ao JSON; fila nova: 1 sombras, 2 LOD das pessoas, 3 rodas, 4 `fisica.html`, 5 luz única, 6 motoristas |
 
 ---
 
@@ -369,3 +372,13 @@ perfil de dia e hora, e a tela diz "estimado".
 - Tinta: flocos em dois tamanhos no metálico, micro riscos no verniz, poeira que sobe de baixo, verniz queimado em teto e capô, ferrugem na soleira, farol amarelado; na chuva a lataria escurece, a poeira é lavada em parte e aparecem gotas em cima e filetes nos lados.
 - Cores do trânsito pela frota registrada (`data/cores_frota.json`, com a fonte e o que é estimado).
 - Teste: `?carro=voyage&parte=geral&estado=limpo` (ou `sujo`, `velho`); partes novas `geral` e `capo`.
+
+
+### Fila BB, item 1: sombras do sol (27/12/2026)
+
+- Duas cascatas de sombra do sol (110 m e 520 m de lado, 2048 px cada), só com o mundo parado. Os mapas ficam guardados e só são redesenhados quando a câmera anda (5 m e 40 m) ou o sol muda; no quadro comum não há passada extra.
+- Recebem a sombra: chão, fachadas, troncos e todo material padrão (pessoas, carros, mobiliário), inclusive o brilho do sol.
+- Carros: sombra projetada no asfalto calculada no próprio chão. Pessoas: sombra de contato macia sob os pés, que estica quando estão no sol. Nenhum dos dois entra nos mapas.
+- De dia as fachadas ganharam ganho de luz (as cores das paredes tinham sido acertadas para a noite).
+- Medição possível aqui (sem placa de vídeo, 1280×720, mesma vista): 11 ms por quadro com a sombra e 12 ms sem, ou seja, dentro do ruído; 2 mapas desenhados ao entrar. GPU e CPU reais ficam para o teste no PC do Victor.
+- Fora: folhas não fazem sombra recortada (a sombra da árvore vem do miolo da copa e do tronco); pessoas e carros não projetam sombra em paredes; não há oclusão de ambiente em tela; a instância dos carros por material já existia desde a publicação (e).

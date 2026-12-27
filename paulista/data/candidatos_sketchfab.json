@@ -72,6 +72,42 @@
    "tonielpro520",
    "a2b47c32",
    1000000
+  ],
+  [
+   "Caio Millennium 2",
+   "andarilho_sp",
+   "22d114db",
+   161000
+  ],
+  [
+   "Caio Foz Super II",
+   "andarilho_sp",
+   "82adae6a",
+   59000
+  ],
+  [
+   "Caio Vitoria 1620 MB",
+   "lael.eugenio",
+   "4e5aaee7",
+   254000
+  ],
+  [
+   "Neobus Mega Plus",
+   "miguterj2106",
+   "d1cbf7d3",
+   243000
+  ],
+  [
+   "Comil Svelto 2000",
+   "guilhermescosta",
+   "a3338cc1",
+   25000
+  ],
+  [
+   "Marcopolo Senior G6 (micro)",
+   "frankfkn",
+   "2440d8f9",
+   509000
   ]
  ],
  "motos": [
@@ -98,6 +134,36 @@
    "drydoctoregg",
    "c8c2a4c0",
    189000
+  ],
+  [
+   "Yamaha XTZ 250 Lander",
+   "lf.tavares",
+   "9c0d7d32",
+   418000
+  ],
+  [
+   "Honda Super Cub",
+   "jintrim3",
+   "9ce55422",
+   334000
+  ],
+  [
+   "Honda SH 125",
+   "steveconrad82",
+   "07e1bc00",
+   92000
+  ],
+  [
+   "Pulsar 135 LS",
+   "EmanuelRestrepoVelez",
+   "36d04d99",
+   24000
+  ],
+  [
+   "Mid-poly street motorcycle",
+   "tonycheuk",
+   "6c576c90",
+   15000
   ]
  ],
  "vans": [
@@ -138,6 +204,18 @@
    "ANDREO12",
    "a253d913",
    349000
+  ],
+  [
+   "VTR Força Tática grafia nova",
+   "duzzinvfx",
+   "182676cb",
+   156000
+  ],
+  [
+   "Brazilian Police Car",
+   "matheusendercraft06",
+   "9a5dcf88",
+   881000
   ]
  ],
  "ambulancia": [
@@ -176,10 +254,29 @@
   "Pop",
   "Fazer",
   "XRE",
-  "caminhão de lixo",
-  "caminhão urbano pequeno",
+  "ambulância no padrão brasileiro",
   "carro funerário",
   "carro-forte",
   "táxi"
+ ],
+ "caminhoes": [
+  [
+   "Delivery Volkswagen 9.150",
+   "lael.eugenio",
+   "4cfbd655",
+   90000
+  ],
+  [
+   "Kia Bongo 2012",
+   "teenlin3",
+   "bf0bb804",
+   1500000
+  ],
+  [
+   "Garbage Truck",
+   "CMBC",
+   "36eb6740",
+   345000
+  ]
  ]
 }

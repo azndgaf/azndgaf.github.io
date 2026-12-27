@@ -123,8 +123,9 @@ const facadeMat = new THREE.ShaderMaterial({
       vec3 N = normalize(vN); vec3 Vv = cameraPosition - vW; float dist = length(Vv); vec3 V = Vv/dist;
       float h1 = hash21(vec2(seed*91.7,3.1)), h2 = hash21(vec2(seed*37.3,9.2)), h3 = hash21(vec2(seed*11.3,5.5));
       // luz: brilho do céu nublado, postes, LED da FIESP e o rebatido quente da rua
-      vec3 light = uAmb*mix(.5,1.35,N.y*.5+.5) + sunLight(N) + lampLight(vW,N)*.32 + ledLight(vW,N)
+      vec3 light = uAmb*mix(.5,1.35,N.y*.5+.5) + sunLight(N)*sunShadow(vW + N*.12) + lampLight(vW,N)*.32 + ledLight(vW,N)
         + vec3(.082,.086,.094)*uLampOn*exp(-max(vW.y,0.)/9.)*(1.-abs(N.y)) + uFlash*vec3(.5,.56,.72)*(.8+.5*N.y);
+      light *= mix(1., 3., uDay);   // as cores das paredes foram acertadas para a noite; de dia a fachada precisa do ganho para não ficar preta
       vec3 col;
       if(style == 8){
         col = (h1 < .5 ? vec3(.9,.95,1.) : (h1 < .8 ? vec3(1.,.8,.5) : vec3(.5,.7,1.)))*1.4*mix(.2,1.,uLampOn);
@@ -852,7 +853,7 @@ export function buildCity(scene, camera){
       defines: bark ? { CASCA: 1 } : {},
       vertexShader: LAMP + LEDG + FOGU + `uniform float uFlash; uniform vec3 uTint; varying vec3 vC; varying float vF; varying vec3 vP; varying vec3 vNl;
         void main(){ vec4 w = modelMatrix*instanceMatrix*vec4(position,1.); vec3 N = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
-          vec3 light = uAmb*(.5+.6*max(N.y,0.)) + sunLight(N)*.8 + lampLight(w.xyz, N)*.32 + parkLight(w.xyz)*.5 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
+          vec3 light = uAmb*(.5+.6*max(N.y,0.)) + sunLight(N)*.8*sunShadow(w.xyz + N*.3) + lampLight(w.xyz, N)*.32 + parkLight(w.xyz)*.5 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
           vC = uTint*light; vP = position; vNl = normal; vF = fogAmt(length(cameraPosition - w.xyz)); gl_Position = projectionMatrix*viewMatrix*w; }`,
       fragmentShader: `uniform vec3 uFogColor; uniform sampler2D uBark; uniform float uTex; varying vec3 vC; varying float vF; varying vec3 vP; varying vec3 vNl;
         void main(){ vec3 c = vC;

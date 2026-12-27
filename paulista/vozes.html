@@ -74,7 +74,9 @@ function resumo(){
   const f = Object.values(escolha).filter((v) => v === 'fica').length, s = Object.values(escolha).filter((v) => v === 'sai').length;
   document.getElementById('resumo').textContent = f + s ? `${f} fica${f === 1 ? '' : 'm'}, ${s} sai${s === 1 ? '' : 'em'}.` : 'Nenhuma voz marcada ainda.';
 }
-function marcar(card, nome){
+const secoes = {};
+function marcar(card, nome, secao = 'reservas da biblioteca'){
+  (secoes[secao] = secoes[secao] || []).push(nome);
   const d = el('div', 'pick'), f = el('button', 'f', 'Fica'), s = el('button', 's', 'Sai');
   const set = (v) => { escolha[nome] = escolha[nome] === v ? undefined : v; card.classList.toggle('fica', escolha[nome] === 'fica'); card.classList.toggle('sai', escolha[nome] === 'sai'); resumo(); };
   f.onclick = () => set('fica'); s.onclick = () => set('sai'); d.append(f, s); return d;
@@ -85,7 +87,7 @@ fetch(BASE + 'amostras/amostras.json', { cache: 'no-store' }).then((r) => { if (
   for (const v of m.vozes){
     const c = el('div', 'card'), t = el('div');
     t.append(el('div', 'nome', v.nome), el('div', 'meta', meta(v) + (v.arquivo ? '' : ' · não gerou')));
-    c.append(v.arquivo ? botao(BASE + v.arquivo) : el('div'), t, marcar(c, v.nome)); document.getElementById('vozes').append(c);
+    c.append(v.arquivo ? botao(BASE + v.arquivo) : el('div'), t, marcar(c, v.nome, 'dez vozes')); document.getElementById('vozes').append(c);
   }
   for (const d of m.dialogos){
     const c = el('div', 'card dlg'), t = el('div'), ol = el('ol');
@@ -104,7 +106,7 @@ fetch(BASE + 'amostras/amostras.json', { cache: 'no-store' }).then((r) => { if (
 fetch(BASE + 'amostras/extras.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m) return;
   for (const g of m.grupos) for (const v of g.vozes){ if (!v.arquivo) continue; const c = el('div', 'card'), t = el('div');
     t.append(el('div', 'nome', v.nome), el('div', 'meta', g.grupo + ' · ' + (v.sotaque || 'sotaque não informado')));
-    c.append(botao(BASE + v.arquivo), t, marcar(c, v.nome)); document.getElementById('extras').append(c); }
+    c.append(botao(BASE + v.arquivo), t, marcar(c, v.nome, 'idosos')); document.getElementById('extras').append(c); }
 }).catch(() => {});
 fetch(BASE + 'manifest.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m) return;
   const cs = Object.entries(m.arquivos).filter(([, a]) => a.tipo === 'conversa').slice(0, 5);
@@ -116,7 +118,8 @@ fetch(BASE + 'manifest.json', { cache: 'no-store' }).then((r) => r.ok ? r.json()
 }).catch(() => {});
 document.getElementById('copiar').onclick = async (ev) => {
   const f = Object.keys(escolha).filter((k) => escolha[k] === 'fica'), s = Object.keys(escolha).filter((k) => escolha[k] === 'sai');
-  const txt = `Vozes da Paulista. FICAM: ${f.join('; ') || 'nenhuma'}. SAEM: ${s.join('; ') || 'nenhuma'}.`;
+  const parte = (sec) => { const ns = secoes[sec] || [], fi = ns.filter((n) => escolha[n] === 'fica'), sa = ns.filter((n) => escolha[n] === 'sai'), sm = ns.filter((n) => !escolha[n]); return `${sec.toUpperCase()}: ficam ${fi.join('; ') || 'nenhuma'}; saem ${sa.join('; ') || 'nenhuma'}` + (sec === 'reservas da biblioteca' ? '' : `; sem marca ${sm.join('; ') || 'nenhuma'}`) + '.'; };
+  const txt = 'Vozes da Paulista. ' + ['dez vozes', 'idosos', 'reservas da biblioteca'].map(parte).join(' ');
   try { await navigator.clipboard.writeText(txt); ev.target.textContent = 'Copiado'; } catch (e) { prompt('Copie o texto:', txt); }
   setTimeout(() => { ev.target.textContent = 'Copiar minha escolha'; }, 1800);
 };

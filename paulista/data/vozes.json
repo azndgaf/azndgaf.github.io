@@ -1,9 +1,7 @@
 {
- "comentario": "Vozes aprovadas de ouvido pelo Victor em 27/12/2026 (página vozes.html). Sexo, idade e sotaque vêm dos rótulos da biblioteca do ElevenLabs; a energia foi tirada do nome e da descrição de cada voz, não de escuta, e pode ser corrigida. Faltam: mulher nordestina, idoso, idosa e criança (amostras em avaliação).",
+ "comentario": "Dez vozes aprovadas de ouvido pelo Victor em 27/12/2026 (página vozes.html; a Buzunga voltou na segunda escolha). Sexo, idade e sotaque vêm dos rótulos da biblioteca do ElevenLabs; a energia foi tirada do nome e da descrição de cada voz, não de escuta, e pode ser corrigida. Em avaliação: idoso e idosa (amostras na página). Em aberto: voz de criança.",
  "modelo": "eleven_v4",
- "reprovadas": [
-  "Buzunga - Calm"
- ],
+ "reprovadas": [],
  "vozes": [
   {
    "nome": "Victor Hugo - Warm & Casual",
@@ -60,6 +58,14 @@
    "sotaque": "paulistano",
    "energia": "alta",
    "id": "Jcktwk9Pl4yzm5vqSdT1"
+  },
+  {
+   "nome": "Buzunga - Calm",
+   "sexo": "f",
+   "idade": "adulto",
+   "sotaque": "nordestino",
+   "energia": "calma",
+   "id": "jZ1uFUCh5oVe0vvJzEif"
   },
   {
    "nome": "Jenifer",

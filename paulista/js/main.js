@@ -1,4 +1,5 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
+import { makeSunShadow } from './shadow.js';
 import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js';
 import { makeEnv, MODES } from './env.js';
 import { assetsReady } from './assets.js';
@@ -39,7 +40,8 @@ const hemi = new THREE.HemisphereLight(new THREE.Color(0.34, 0.25, 0.27), new TH
 scene.add(hemi);
 const bolt = new THREE.DirectionalLight(new THREE.Color(0.7, 0.78, 1.0), 0);
 bolt.position.set(-120, 300, 80); scene.add(bolt);
-const sun = new THREE.DirectionalLight(0xffffff, 0); scene.add(sun);       // só para brilho especular de dia (lataria, vidro)
+const sun = new THREE.DirectionalLight(0xffffff, 0); scene.add(sun);
+const sombra = makeSunShadow(renderer, scene);       // só para brilho especular de dia (lataria, vidro)
 
 buildCity(scene, camera);
 const { ground, GU } = makeGround(scene);
@@ -305,7 +307,7 @@ function update(dt, t){
   GU.uTime.value = t; GU.uCam.value.copy(camera.position); GU.uFlash.value = U.flash.value;
   fx.uniforms.uTime.value = t;
   const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);
-  life.update(dt, t, camera); atmos.update(camera); updateTrees(camera.position, QUAL[quality].trees);
+  life.update(dt, t, camera); atmos.update(camera); sombra.update(camera); updateTrees(camera.position, QUAL[quality].trees);
 }
 let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '', raised = false;
 /* ---------- medição: tempo de quadro, tempo de GPU, painel de depuração e benchmark ---------- */
@@ -487,7 +489,7 @@ function start(d){
   if (Q.get('diag') === '1' && !STILL) setTimeout(runDiag, 2500);
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
-    window.__dbg = { scene, ground, composer, renderer, THREE, env, life };
+    window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
     Promise.all([assetsReady, life.peopleReady, life.carsReady]).then(() => { window.__ready = true; });
   } else {
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
