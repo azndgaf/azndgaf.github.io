@@ -24,13 +24,15 @@ await page.keyboard.press('KeyF'); await anda(30); await page.waitForTimeout(150
 ok('F entra: modo Dirigindo, velocímetro na tela', e.dirigindo && e.modo === 'Dirigindo' && e.veloc === 'block', { modo: e.modo, veloc: e.veloc });
 await page.screenshot({ path: path.join(out, 'dir_2_atras.png') });
 // acelera 4 s reto (a travessa leva para a avenida, +z)
+// cruzamento livre: aqui se mede acelerador e volante, não a batida (que tem teste próprio, dir3.mjs). O trânsito fica parado longe até o fim da curva
+await E(() => { const L = window.__dbg.life; L.congela = true; for (const c of L.vehicles) if (!c.fora && Math.abs(c.x + 54) < 60) c.x += c.dir > 0 ? 130 : -130; });
 const z0 = e.z; await E(() => window.__dirigir.tecla('KeyW', true)); await anda(240); let a = await est();
 ok('W acelera para a frente', a.z - z0 > 8 && a.kmh > 20, { andouM: +(a.z - z0).toFixed(1), kmh: a.kmh, marcha: a.marcha, rpm: a.rpm, giroDasRodas: a.giro });
 await page.waitForTimeout(1200); await page.screenshot({ path: path.join(out, 'dir_3_andando.png') });
 // vira à direita (para +x? o carro aponta para +z; direita dele é -x) e confere o esterço e o rumo
-await E(() => { const L = window.__dbg.life; for (const c of L.vehicles) if (!c.fora && Math.abs(c.x + 54) < 60) c.x += c.dir > 0 ? 130 : -130; window.__dirigir.tecla('KeyD', true); }); await anda(50); const b = await est();      // tira o trânsito do cruzamento: aqui se mede o volante, não a batida
- await page.waitForTimeout(1200); await page.screenshot({ path: path.join(out, 'dir_4_curva.png') });
+await E(() => window.__dirigir.tecla('KeyD', true)); await anda(50); const b = await est(); await page.waitForTimeout(1200); await page.screenshot({ path: path.join(out, 'dir_4_curva.png') });
 ok('D vira o volante para a direita e o carro muda de rumo para a direita', b.esterco < -3 && b.x < a.x, { estercoGraus: b.esterco, rumoAntes: a.rumo, rumoDepois: b.rumo, x: [a.x, b.x], z: [a.z, b.z], kmh: [a.kmh, b.kmh], batidas: await E(() => window.__dirigir.d.batidas) });
+await E(() => { window.__dbg.life.congela = false; });
 await E(() => { window.__dirigir.tecla('KeyD', false); window.__dirigir.tecla('KeyW', false); }); await anda(30); const v1 = (await est()).kmh; await E(() => window.__dirigir.tecla('KeyS', true)); let nq = 0, f = await est(); while (f.kmh > 2 && nq < 60){ await anda(6); nq++; f = await est(); }
 ok('S freia até parar', f.kmh <= 2, { deKmh: v1, segundos: +(nq * .1).toFixed(1), kmh: f.kmh });
 await anda(110); f = await est(); ok('S com o carro parado engata a ré', f.kmh < -3 && f.marcha < 0, { kmh: f.kmh, marcha: f.marcha });
@@ -51,7 +53,8 @@ await E(() => { window.__dirigir.tecla('KeyW', true); }); let pico = 0, xa = 0; 
 ok('14 s de pé embaixo sem volante: o carro não atravessa nada, não afunda nem sai voando', !xa && Math.abs(w.x) < 341 && w.z > -113 && w.z < 64 && w.y > -.3 && w.y < 1.5, { pos: [w.x, w.y, w.z], picoKmh: +pico.toFixed(0), kmhNoFim: w.kmh, deRodasParaCima: w.cima });
 await page.waitForTimeout(1200); await page.screenshot({ path: path.join(out, 'dir_7_depois.png') });
 // trânsito: os outros carros continuam andando e o custo da física
-const tr = await E(() => { const v = window.__dbg.life.vehicles; return { total: v.length, andando: v.filter((c) => !c.fora && c.v > 1).length, fora: v.filter((c) => c.fora).length }; }); ok('trânsito continua', tr.andando > 5 && tr.fora >= 1, tr);
+// num ciclo inteiro do semáforo (50 s): uma amostra só podia cair no vermelho, com quase todos parados de propósito
+const tr = await E(() => { const v = window.__dbg.life.vehicles, serie = []; let fora = 0; for (let k = 0; k < 10; k++){ window.__fala.passos(300); serie.push(v.filter((c) => !c.fora && c.v > 1).length); fora = Math.max(fora, v.filter((c) => c.fora).length); } return { total: v.length, andandoNoPico: Math.max(...serie), serie, fora }; }); ok('trânsito continua', tr.andandoNoPico > 20 && tr.fora >= 1, tr);
 ok('custo da física por quadro (ms, nesta máquina sem placa)', w.ms < 4, { ms: w.ms, corposParados: w.parados });
 // pegar um carro do trânsito na avenida: sai deste, vai até um carro de passeio que esteja andando e aperta F
 await E(() => { window.__dirigir.tecla('KeyS', true); }); await anda(200); await E(() => window.__dirigir.tecla('KeyS', false)); await E(() => window.__dirigir.tecla('Space', true)); await anda(120); await E(() => window.__dirigir.tecla('Space', false)); await page.keyboard.press('KeyF'); await anda(5);
