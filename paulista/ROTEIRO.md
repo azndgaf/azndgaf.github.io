@@ -78,6 +78,7 @@ seção 8.
 | 54 | AP: 1% de chance de reação dentro de um assalto | gravado em `data/eventos_rua.json` |
 | 55 | AQ: percepção por campo de visão e luz, polícia que persegue, testemunhas, medidores na tela, roda de ações | anotado; `data/percepcao.json` com valores estimados quando a fase começar |
 | 56 | AR e AS: F entra em veículo, E interage, drone em Z, câmeras com V, 20 variações de tomada de carro e 5 de moto | anotado; fase de dirigir (a troca de teclas entra junto, para não mudar o controle duas vezes) |
+| 57 | AT: sem linha tracejada; testemunha só corre até policial que ela mesma vê; acuidade visual individual e óculos que caem (fonte de prevalência a citar ou marcar como estimado) | anotado; entra em `data/percepcao.json` com a fase da polícia |
 
 ---
 
