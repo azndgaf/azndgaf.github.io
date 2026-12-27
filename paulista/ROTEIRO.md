@@ -53,6 +53,7 @@ seção 8.
 | 29 | Metrô funcional detalhado (substitui o resumo do pedido 6) | registrado (seção 8); fase 9 |
 | 30 | Nada só com cor; 4K onde der; contadores no painel | registrado (seção 12); contadores feitos; fase 2 em diante |
 | 31 | Volumétricos de verdade | registrado (seção 12); fase 2 |
+| 32 | Ray tracing e luz interagindo com tudo: modo foto com path tracing, GI em tempo real, decisão sobre WebGPU com medição | registrado (seção 12); fase 2 |
 
 ---
 
@@ -100,7 +101,9 @@ Etapas:
 - [ ] 2.4 Sombras em cascata no modo dia; sombra de contato e oclusão de ambiente em tela
 - [ ] 2.5 Letreiros e vitrines que iluminam a calçada e a rua
 - [ ] 2.6 Volumétricos: neblina que recebe a luz de cada fonte, névoa baixa, vapor, fumaça, raios de luz, nuvens com volume; custo em ms no painel
-- [ ] 2.7 Reflexo em tela (SSR) nas poças e fachadas
+- [ ] 2.7 Reflexo em tela (SSR) nas poças e fachadas; iluminação global em tempo real (SSGI no caminho WebGL 2 com `realism-effects`, ou SSGINode/VXGINode no WebGPU)
+- [ ] 2.7a Página de teste **WebGPU × WebGL 2** com a mesma cena reduzida, para o benchmark no PC do Victor decidir a migração (não migrar antes dos números)
+- [ ] 2.7b Modo foto com path tracing (`three-gpu-pathtracer`), disponível em todos os presets
 - [ ] 2.8 Anti-aliasing (SMAA ou TAA), LUT de cor, profundidade de campo sutil
 - [ ] 2.9 Regra "nada só com cor": zerar a contagem de materiais sem textura fotográfica, começando por postes e lixeiras, prédios de fundo e copas (carros e pedestres nas fases 3 e 4). Hoje: 60 de 60.
 - [ ] KTX2 e versões por distância carregadas sob demanda

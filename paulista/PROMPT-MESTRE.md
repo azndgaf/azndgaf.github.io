@@ -189,6 +189,19 @@ Meta visual: noite chuvosa fotorrealista, com leitura de câmera real.
 - **Volumétricos de verdade**, não só fog por distância: neblina que recebe luz dos postes, faróis, semáforos e letreiros (cada luz desenha seu cone e tinge a névoa com a própria cor); névoa baixa junto ao asfalto molhado; névoa de chuva que engrossa com a intensidade; vapor de bueiros e grelhas; fumaça de escapamento de ônibus e de carrinho de comida; raios de luz entre as copas e entre os prédios de dia; nuvens com volume no céu do modo Ao vivo. Técnica: ray marching em meia resolução com ruído azul e reprojeção temporal (ou grade de froxels), densidade por altura mais ruído 3D animado pelo vento, e partículas iluminadas para fumaça e vapor localizados. Ultra com tudo, Média com menos passos, Baixa só com fog por altura. Custo em ms no painel de depuração.
 - **Pós-processamento**: bloom com threshold, TAA ou SMAA, profundidade de campo e motion blur sutis, film grain e vinheta leves, aberração cromática quase nula.
 
+### Ray tracing e luz interagindo com tudo
+
+O sol e todas as luzes rebatem e interagem com a cena. Três camadas (licença e maturidade de cada biblioteca a conferir antes de adotar):
+
+1. **Modo foto com path tracing de verdade**: `three-gpu-pathtracer` (gkjohnson, MIT, WebGL 2, sobre `three-mesh-bvh`). Quando a câmera para, a imagem converge aos poucos, com iluminação global, sombras suaves e reflexos reais. Disponível em todos os presets.
+2. **Tempo real com o renderer WebGPU do three.js**: SSGINode (iluminação global em espaço de tela), VXGINode (GI por voxels, que conta superfícies fora da tela) e, como alternativa, speedball-gi (GI difusa dinâmica traçada em BVH); mais reflexo em tela e sombras do sol e das luzes principais.
+3. **Tempo real em WebGL 2**, para quem não tem WebGPU: `realism-effects` (0beqz), com SSGI, SSR, TRAA e HBAO.
+
+- **Sol**: posição pela data, hora e latitude reais (já é assim no modo Ao vivo), céu físico, sombras em cascata, luz quente no fim da tarde rebatendo nas fachadas de vidro e entrando sob o vão do MASP.
+- **Luzes**: cada letreiro, vitrine, farol e poste contribui para a luz indireta; sombras dinâmicas para as N luzes mais próximas, o resto por GI.
+- **Presets**: Ultra com GI em tempo real, Média com SSGI leve, Baixa sem GI.
+- **Decisão pendente**: migrar ou não para o renderer WebGPU com fallback WebGL 2. Só depois de medir os dois caminhos numa cena de teste, no computador do Victor.
+
 ### Texturas
 
 **Regra direta do Victor: nada só com cor.** Toda superfície visível precisa de textura fotográfica: prédio, carro, poste, lixeira, roupa, pele, folha. Material de cor chapada conta como defeito no critério de aceite. 4K onde for possível; para caber nos 6 GB de memória de vídeo da RTX 2060: 4K nos hero assets e no que o jogador vê de perto (chão, fachadas do térreo, personagens e carros próximos), 2K no restante, versões menores por distância carregadas sob demanda. O painel de depuração mostra a memória de textura em uso e a contagem de materiais sem textura fotográfica, que tem de chegar a zero. Ordem de ataque: postes e lixeiras, carros, pedestres, prédios de fundo, copas das árvores.
