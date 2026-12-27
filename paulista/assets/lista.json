@@ -1,0 +1,14 @@
+{
+  "comentario": "Lista do que o workflow paulista-assets baixa do Poly Haven (tudo CC0). Para cada item ele tenta os nomes na ordem; se nenhum existir, pega o primeiro asset das categorias indicadas. O resultado fica em assets/manifest.json.",
+  "user_agent": "paulista-ao-vivo (https://github.com/azndgaf/azndgaf.github.io)",
+  "itens": [
+    { "pasta": "hdri/noite_urbana", "tipo": "hdris", "res": "1k", "tentar": ["rooftop_night", "cobblestone_street_night", "shanghai_bund", "potsdamer_platz", "dikhololo_night"], "categorias": "night,urban" },
+    { "pasta": "hdri/dia_nublado", "tipo": "hdris", "res": "1k", "tentar": ["kloofendal_overcast_puresky", "overcast_soil_puresky", "kloofendal_overcast"], "categorias": "overcast" },
+    { "pasta": "hdri/dia_sol", "tipo": "hdris", "res": "1k", "tentar": ["kloofendal_48d_partly_cloudy_puresky", "kloofendal_43d_clear_puresky", "kloofendal_48d_partly_cloudy"], "categorias": "partly cloudy" },
+    { "pasta": "tex/asfalto", "tipo": "textures", "res": "1k", "tentar": ["asphalt_02", "asphalt_04", "asphalt_01", "aerial_asphalt_01"], "categorias": "asphalt" },
+    { "pasta": "tex/calcada", "tipo": "textures", "res": "1k", "tentar": ["concrete_pavement", "concrete_floor_02", "concrete_tiles_01", "concrete_floor"], "categorias": "concrete,floor" },
+    { "pasta": "tex/concreto", "tipo": "textures", "res": "1k", "tentar": ["concrete_wall_008", "concrete_wall_006", "brushed_concrete", "concrete_wall_001"], "categorias": "concrete,wall" },
+    { "pasta": "tex/paralelepipedo", "tipo": "textures", "res": "1k", "tentar": ["cobblestone_floor_08", "cobblestone_05", "cobblestone_floor_04", "cobblestone_floor_01"], "categorias": "cobblestone" },
+    { "pasta": "tex/casca", "tipo": "textures", "res": "1k", "tentar": ["bark_brown_02", "bark_brown_01", "bark_willow"], "categorias": "bark" }
+  ]
+}
