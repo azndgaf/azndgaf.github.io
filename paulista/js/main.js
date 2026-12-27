@@ -1,13 +1,14 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=31';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=31';
-import { makeEnv, MODES } from './env.js?v=31';
-import { assetsReady } from './assets.js?v=31';
-import { buildCity, vents, updateTrees } from './city.js?v=31';
-import { makeGround } from './ground.js?v=31';
-import { makeAtmosphere } from './atmos.js?v=31';
-import { makeLife } from './life.js?v=31';
-import { fazMotoristas } from './motoristas.js?v=31';
+import { makeSunShadow } from './shadow.js?v=32';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=32';
+import { makeEnv, MODES } from './env.js?v=32';
+import { assetsReady } from './assets.js?v=32';
+import { buildCity, vents, updateTrees } from './city.js?v=32';
+import { makeGround } from './ground.js?v=32';
+import { makeAtmosphere } from './atmos.js?v=32';
+import { makeLife } from './life.js?v=32';
+import { fazMotoristas } from './motoristas.js?v=32';
+import { fazVozes } from './vozes.js?v=32';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -249,7 +250,7 @@ const up = (e) => { if (e.pointerId === stick.id){ stick.id = -1; stick.x = stic
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 
 /* ---------- som (sintetizado, sem arquivos) ---------- */
-let AC = null, master = null, soundOn = true; const snd = {};
+let AC = null, master = null, soundOn = true, vozes = null; const snd = {};
 function noiseBuf(sec, brown){ const b = AC.createBuffer(1, AC.sampleRate * sec, AC.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++){ const w = Math.random() * 2 - 1; if (brown){ l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; } return b; }
 function loopNoise(buf, type, freq, q, gain){ const s = AC.createBufferSource(); s.buffer = buf; s.loop = true; const f = AC.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q; const g = AC.createGain(); g.gain.value = gain; s.connect(f).connect(g).connect(master); s.start(); return g; }
 function startAudio(){
@@ -265,6 +266,8 @@ function startAudio(){
   } catch (_) { AC = null; }
 }
 function updateAudio(){
+  if (AC && master && !vozes){ vozes = fazVozes(AC, master, life, env); window.__vozes = vozes; }
+  if (vozes && soundOn) vozes.update(camera);
   if (!AC) return;
   let near = 0; for (const c of life.vehicles){ const d = Math.hypot(c.x - P.x, c.z - P.z, P.y - 1); near = Math.max(near, (1 - Math.min(d / 38, 1)) * Math.min(c.v / 11, 1)); }
   const t = AC.currentTime, sp = vel.length();

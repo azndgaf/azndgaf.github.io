@@ -1,8 +1,8 @@
 // O chão molhado: reflexo plano da cena, distorcido pela rugosidade, com calçadas e canteiro elevados.
-import { THREE, L, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=31';
+import { THREE, L, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=32';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { pbr, tex } from './assets.js?v=31';
+import { pbr, tex } from './assets.js?v=32';
 
 export const NCARS = 40;
 const NST = STREETS.length;

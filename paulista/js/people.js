@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=31';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=32';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -73,6 +73,7 @@ export async function makePeople(scene, peds){
   peds.forEach((p, i) => { const lado = jaLado[p.z > 0 ? 1 : -1], antes = [], depois = [];
     for (const j of lado){ const d = peds[j].x - p.x; (d < 0 ? antes : depois).push([Math.abs(d), avatarDe[j]]); }
     const usados = new Set([...antes.sort((a, b) => a[0] - b[0]).slice(0, 2), ...depois.sort((a, b) => a[0] - b[0]).slice(0, 2)].map((v) => v[1]));
+    if (p.lider !== undefined) usados.add(avatarDe[p.lider]);       // quem anda em dupla nunca é igual ao par
     let a = (i * 5) % AVATARS.length, g = 0; while (usados.has(a) && g++ < AVATARS.length) a = (a + 1) % AVATARS.length;
     avatarDe[i] = a; lado.push(i); });
   const assign = peds.map((p, i) => { const a = avatarDe[i], own = groups.filter((g) => g.avatar === a); const g = p.v === 0 ? own.find((x) => x.idle) : own.filter((x) => !x.idle)[i % 2]; if (!g.idle) p.v = g.speed * (0.96 + (i % 5) * .02); return g; });
@@ -135,6 +136,7 @@ export async function makePeople(scene, peds){
   const rosto = (p, g) => g.idle ? (p.z > 0 ? Math.PI : 0) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2);      // parado olha para a rua; andando, para onde vai
   return {
     groups, assar, stats, avatares: AVATARS, total: todos.length, atlas, get assado(){ return assado; },
+    sexo(i){ return AVATARS[assign[i].avatar].sexo; },
     // na passada do reflexo do chão não há avatar com esqueleto (camada 1): quem está perto entra como figura plana, só ali
     reflexo(dentro){ imp.count = dentro ? nRefl : nLonge; },
     update(dt, cam, nAtivos){

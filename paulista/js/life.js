@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=31';
-import { makePeople } from './people.js?v=31';
-import { QUADRAS } from './quadras.js?v=31';
-import { makeCars } from './cars.js?v=31';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=32';
+import { makePeople } from './people.js?v=32';
+import { QUADRAS } from './quadras.js?v=32';
+import { makeCars } from './cars.js?v=32';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -213,6 +213,8 @@ export function makeLife(scene, GU, atmos){
       peds.push(p); ph[i * 2] = p.ph; ph[i * 2 + 1] = p.v;
       col.setHex(pick(coats)); cloth.set([col.r, col.g, col.b], i * 3); col.setHex(pick(umbs)); umb.set([col.r, col.g, col.b], i * 3);
     }
+    // duplas: uma em cada onze pessoas anda ao lado de outra da mesma calçada (a de trás na ordem do elenco segue a da frente); são elas que conversam
+    for (let i = 2; i < NP; i++) if (i % 11 === 5){ const f = peds[i], l = peds[i - 2]; if (f.v > 0 && l.v > 0 && l.lider === undefined && !l.vendedor){ f.lider = i - 2; f.dzPar = (l.z0 > 0 ? -1 : 1) * .72; } }
     g.setAttribute('aPh', new THREE.InstancedBufferAttribute(ph, 2)); g.setAttribute('aCloth', new THREE.InstancedBufferAttribute(cloth, 3)); g.setAttribute('aUmb', new THREE.InstancedBufferAttribute(umb, 3));
     const mat = std({ color: 0xffffff, roughness: .5, side: THREE.DoubleSide }, (s) => {
       s.uniforms.uTime = U.time; s.uniforms.uRain = U.rain;
@@ -264,8 +266,9 @@ export function makeLife(scene, GU, atmos){
     const n = nAtivos, pronto = !!(people && people.assado);     // os avatares só assumem quando os retratos de longe estão prontos; até lá, os bonecos simples
     if (pedMesh.visible === pronto) pedMesh.visible = !pronto;
     for (let i = 0; i < n; i++){ const p = peds[i];
-      p.x += p.dir * p.v * dt; if (p.x * p.dir > 300) p.x -= p.dir * 600;
-      if (p.v > 0){ const lim = zMax[p.z > 0 ? 1 : 0][Math.max(0, Math.min(699, Math.round(p.x + p.dir * 3) + 350))], alvoZ = Math.sign(p.z0) * Math.min(Math.abs(p.z0), lim); p.z += (alvoZ - p.z) * Math.min(1, dt * 1.2); }
+      if (p.lider !== undefined && p.lider < n){ const Ld = peds[p.lider]; p.dir = Ld.dir; p.x = Ld.x - Ld.dir * .15; p.z = Ld.z + p.dzPar; }
+      else { p.x += p.dir * p.v * dt; if (p.x * p.dir > 300) p.x -= p.dir * 600; }
+      if (p.v > 0 && !(p.lider !== undefined && p.lider < n)){ const lim = zMax[p.z > 0 ? 1 : 0][Math.max(0, Math.min(699, Math.round(p.x + p.dir * 3) + 350))], alvoZ = Math.sign(p.z0) * Math.min(Math.abs(p.z0), lim); p.z += (alvoZ - p.z) * Math.min(1, dt * 1.2); }
       const y = groundH(p.x, p.z);
       M.makeTranslation(p.x, y + .1, p.z); blob.setMatrixAt(i, M);
       if (!pronto && i < 84){ M.compose(v3.set(p.x, y, p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M); }     // bonecos simples só enquanto os avatares não chegam, e no máximo 84 (cada um pesa 1,6 mil triângulos)
