@@ -1,0 +1,149 @@
+{
+ "sobre": "Guarda-roupa do pedestre paulistano para o jogo: o que se veste conforme temperatura, chuva, hora, dia da semana e tipo de pessoa. As proporções são estimativa minha para calibrar, não medição; ajustar olhando a rua.",
+ "fontes": "Normais climatológicas 1991-2020 do INMET (Mirante de Santana) para as temperaturas; guias de costume e observação geral para as peças.",
+ "clima_referencia_C": {
+  "janeiro": {
+   "max": 28.6,
+   "min": 19.4
+  },
+  "fevereiro": {
+   "max": 29.0,
+   "min": 19.6
+  },
+  "julho": {
+   "max": 22.9
+  },
+  "setembro": {
+   "max": 25.2,
+   "min": 14.9
+  },
+  "dezembro": {
+   "max": 28.3,
+   "min": 18.7
+  },
+  "nota": "A diferença entre a mínima e a máxima do mesmo dia passa de 15 °C em alguns dias: muita gente sai de casa com uma camada a mais e a carrega na mão, amarrada na cintura ou na mochila à tarde."
+ },
+ "faixas_de_temperatura": [
+  {
+   "ate_C": 13,
+   "regra": "casaco pesado ou jaqueta acolchoada, moletom com capuz por baixo, calça comprida para todos, cachecol ou gorro em 15%, ninguém de bermuda ou regata"
+  },
+  {
+   "de_C": 13,
+   "ate_C": 18,
+   "regra": "moletom, jaqueta jeans, jaqueta de couro ou corta-vento; calça comprida em 95%; tênis ou bota; blazer no pessoal de escritório"
+  },
+  {
+   "de_C": 18,
+   "ate_C": 24,
+   "regra": "camiseta ou camisa com uma camada leve em 40% (cardigã, moletom aberto, jaqueta fina); calça comprida em 80%; bermuda em 10% dos homens; vestido ou saia com tênis em 15% das mulheres"
+  },
+  {
+   "de_C": 24,
+   "ate_C": 29,
+   "regra": "camiseta, camisa de manga curta ou dobrada, regata em 10%; bermuda em 25% dos homens fora do horário comercial e 8% dentro; vestido, saia ou short em 35% das mulheres; casaco só carregado"
+  },
+  {
+   "de_C": 29,
+   "regra": "roupa leve e clara; bermuda em 35% dos homens fora do horário comercial; sandália ou rasteira em 20% das mulheres; chinelo em 5%; boné ou óculos escuros em 30%; garrafa de água na mão em 10%"
+  }
+ ],
+ "chuva": {
+  "fraca": "30% abre guarda-chuva, 20% põe capuz, o resto aperta o passo",
+  "forte": "60% com guarda-chuva (preto ou estampado pequeno, dobrável), 15% se abriga sob marquise, 10% corre, capa de chuva em entregador e ciclista",
+  "depois": "guarda-chuva fechado na mão ou pendurado na mochila por uns 20 minutos; barra da calça molhada"
+ },
+ "regras_fixas": [
+  "nada de roupa de praia: biquíni, sunga, canga, ninguém sem camisa fora de quem está correndo ou de skate em dia de calor",
+  "calça jeans é a peça mais comum em qualquer estação",
+  "sapato fechado ou tênis em mais de 85% das pessoas; tênis branco ou preto é o mais visto",
+  "mochila nas costas em 35%, na frente do corpo em 5% (hábito no metrô e na calçada cheia); bolsa a tiracolo cruzada em 30% das mulheres",
+  "crachá no pescoço ou preso na cintura em 20% do pessoal de escritório em dia útil",
+  "fone de ouvido em 25%",
+  "paleta geral escura e neutra: preto, cinza, azul-marinho, jeans, branco; cor viva aparece em peça única",
+  "roupa não depende de cor de pele nem de origem; depende de ocupação, hora, clima e gosto"
+ ],
+ "perfis": [
+  {
+   "perfil": "escritório formal",
+   "peso_dia_util_horario_comercial": 0.18,
+   "peso_fim_de_semana": 0.01,
+   "homem": "camisa social clara de manga comprida, calça social ou de sarja escura, sapato de couro ou tênis liso escuro; terno completo em um quarto deles, gravata em um décimo",
+   "mulher": "calça de alfaiataria ou saia na altura do joelho, blusa lisa, blazer, sapatilha, mocassim, scarpin baixo ou tênis branco; bolsa de ombro estruturada"
+  },
+  {
+   "perfil": "escritório casual e tecnologia",
+   "peso_dia_util_horario_comercial": 0.27,
+   "peso_fim_de_semana": 0.05,
+   "todos": "jeans ou sarja, camiseta lisa ou polo, moletom ou jaqueta leve, tênis, mochila de notebook, crachá"
+  },
+  {
+   "perfil": "comércio e serviços com uniforme",
+   "peso_dia_util_horario_comercial": 0.12,
+   "peso_fim_de_semana": 0.08,
+   "todos": "camiseta ou polo da loja (marca fictícia), calça escura, tênis preto; avental em lanchonete; colete refletivo em limpeza urbana e obra; segurança de terno escuro na porta de banco e prédio"
+  },
+  {
+   "perfil": "estudante",
+   "peso_dia_util_horario_comercial": 0.12,
+   "peso_fim_de_semana": 0.1,
+   "todos": "jeans largo ou calça cargo, camiseta estampada, moletom de capuz, tênis de cano baixo ou skate, mochila, fone"
+  },
+  {
+   "perfil": "alternativo da Augusta e arredores",
+   "peso_dia_util_horario_comercial": 0.06,
+   "peso_fim_de_semana": 0.14,
+   "todos": "preto dominante, coturno ou tênis de plataforma, camiseta de banda (banda fictícia), jaqueta de couro ou jeans, cabelo colorido em parte, piercing e tatuagem à mostra, bolsa transversal pequena"
+  },
+  {
+   "perfil": "estilo de rua da periferia",
+   "peso_dia_util_horario_comercial": 0.07,
+   "peso_fim_de_semana": 0.12,
+   "todos": "camisa de time ou camiseta esportiva (clube fictício), bermuda ou calça de tactel, tênis de corrida chamativo, boné de aba reta ou curva, óculos espelhado, corrente; conjunto de moletom no frio"
+  },
+  {
+   "perfil": "esporte",
+   "peso_dia_util_horario_comercial": 0.04,
+   "peso_fim_de_semana": 0.14,
+   "todos": "corredor de short e camiseta técnica, ciclista de capacete e bermuda, skatista de calça larga e tênis gasto, gente de legging e top com camiseta por cima indo ou voltando da academia"
+  },
+  {
+   "perfil": "entregador",
+   "peso_dia_util_horario_comercial": 0.04,
+   "peso_fim_de_semana": 0.04,
+   "todos": "capacete, jaqueta ou corta-vento, calça comprida, tênis ou bota, mochila térmica quadrada (marca fictícia), capa de chuva de duas peças quando chove"
+  },
+  {
+   "perfil": "idoso",
+   "peso_dia_util_horario_comercial": 0.05,
+   "peso_fim_de_semana": 0.07,
+   "todos": "camisa de botão por dentro da calça, calça de sarja ou social, sapato confortável, casaco de lã ou colete mesmo em dia ameno, boina ou chapéu em poucos; senhora de blusa, cardigã, calça ou saia abaixo do joelho, bolsa de mão"
+  },
+  {
+   "perfil": "turista e passeio",
+   "peso_dia_util_horario_comercial": 0.03,
+   "peso_fim_de_semana": 0.17,
+   "todos": "roupa confortável, tênis, pochete ou bolsa cruzada na frente, celular na mão fotografando, sacola de loja; família com criança de mão dada"
+  },
+  {
+   "perfil": "pessoa em situação de rua",
+   "peso_dia_util_horario_comercial": 0.02,
+   "peso_fim_de_semana": 0.02,
+   "todos": "camadas de roupa gasta, cobertor ou mochila grande, retratada com dignidade; nunca usada como marca de criminoso"
+  },
+  {
+   "perfil": "artista de rua e ambulante",
+   "peso_dia_util_horario_comercial": 0.0,
+   "peso_fim_de_semana": 0.06,
+   "todos": "roupa comum com avental ou colete de bolso; músico com instrumento e caixa de som; aos domingos a avenida fecha para carros e este perfil cresce"
+  }
+ ],
+ "por_hora": {
+  "06-09": "fluxo de trabalho: perfis de escritório e uniforme dominam, casaco vestido",
+  "12-14": "almoço: mesma gente sem casaco e sem mochila, crachá à mostra, grupos de 2 a 5",
+  "17-20": "saída: mochila, casaco de volta se esfriou, academia",
+  "20-24": "bares e cinema: alternativo, casais, roupa mais arrumada, jaqueta",
+  "domingo e feriado": "avenida aberta a pedestres: esporte, passeio, família, artistas; quase ninguém de roupa social"
+ },
+ "desgaste": "um quinto das roupas com sinal de uso: camiseta desbotada, jeans puído no joelho, tênis sujo; uniforme sempre limpo de manhã"
+}

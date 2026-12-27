@@ -16,16 +16,19 @@
   ]
  },
  "cruzamentos_m": {
+  "Brigadeiro Luís Antônio (estação Brigadeiro)": -1120,
+  "Alameda Campinas": -520,
   "Itapeva (par)": -150,
   "cruzamento a -190 (ímpar)": -190,
   "Casa Branca / lateral do museu": -52,
   "Peixoto Gomide": 127,
   "Ministro Rocha Azevedo": 261,
   "Padre João Manuel": 400,
-  "Augusta": 540,
-  "Haddock Lobo": 670,
-  "Bela Cintra": 800,
-  "Consolação": 950
+  "Augusta": 575,
+  "Haddock Lobo": 700,
+  "Bela Cintra": 820,
+  "Consolação (Praça do Ciclista)": 950,
+  "nota": "Augusta, Haddock Lobo e Bela Cintra corrigidos pelos pontos do OpenStreetMap; conferir pelo eixo das ruas"
  },
  "calcada": [
   "totens pretos verticais de uns 4 m com semáforo e placa de rua",
@@ -826,6 +829,6 @@
   "nota": "origem no eixo da avenida em frente ao MASP; x positivo no sentido da Consolação. Coordenadas aproximadas, para localizar o lote no mapa; a posição final vem dos contornos do mapa aberto."
  },
  "numeracao": {
-  "nota": "número do imóvel informado pelo mapa em alguns pontos, para calibrar: x -600 = nº 950; x -540 = nº 1010; x -300 = nº 1274; x 0 = nº 1578; x +300 = nº 1865; x +385 = nº 1947; x +490 = nº 2063"
+  "nota": "O número do imóvel acompanha os metros com erro de 20 a 80 m (número ≈ x + 1578). Calibração por pontos de ônibus do OpenStreetMap: nº 200 em x -1458; nº 500 em x -1066; nº 901 em x -663; nº 1374 em x -224; nº 1578 em x +38; nº 1754 em x +209; nº 2319 em x +758. A avenida vai de x -1760 (Praça Oswaldo Cruz) a x +950 (Consolação)."
  }
 }

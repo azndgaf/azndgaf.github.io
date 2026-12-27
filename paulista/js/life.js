@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=36';
-import { makePeople } from './people.js?v=36';
-import { QUADRAS } from './quadras.js?v=36';
-import { makeCars } from './cars.js?v=36';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=37';
+import { makePeople } from './people.js?v=37';
+import { QUADRAS } from './quadras.js?v=37';
+import { makeCars } from './cars.js?v=37';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -293,7 +293,7 @@ export function makeLife(scene, GU, atmos){
     else if ((tAlvo += dt) > .5){ tAlvo = 0; const alvo = alvoPessoas(), cx = camAtual ? camAtual.position.x : 0;
       for (let k = 0; k < 8 && nAtivos < alvo; k++){ const p = peds[nAtivos]; if (Math.abs(p.x - cx) < 110 && p.v > 0){ let x = cx + (Math.random() < .5 ? -1 : 1) * (110 + Math.random() * 170); if (x > 300) x -= 600; if (x < -300) x += 600; if (Math.abs(x - cx) >= 110) p.x = x; } nAtivos++; }
       for (let k = 0; k < 8 && nAtivos > alvo; k++){ if (Math.abs(peds[nAtivos - 1].x - cx) < 110) break; nAtivos--; } }
-    const n = nAtivos, pronto = !!(people && people.assado);     // os avatares só assumem quando os retratos de longe estão prontos; até lá, os bonecos simples
+    const n = nAtivos, pronto = !!(people && people.retratos);     // os avatares só assumem quando os retratos de longe estão prontos; até lá, os bonecos simples
     if (pedMesh.visible === pronto) pedMesh.visible = !pronto;
     // grade ao longo da avenida (4 m por casa, uma fileira por calçada): cada um acha quem vem pela frente sem olhar o elenco inteiro
     cab.fill(-1); for (let i = 0; i < n; i++){ const p = peds[i], c = (p.z > 0 ? 151 : 0) + Math.max(0, Math.min(149, (p.x + 300) >> 2)); prox[i] = cab[c]; cab[c] = i; }
@@ -351,11 +351,12 @@ export function makeLife(scene, GU, atmos){
   // avatares com esqueleto: quando terminam de carregar, tomam o lugar dos bonecos de blocos
   let people = null;
   // só começam a baixar quando main.js pede (depois do cenário), para não disputar a rede e o processador com a primeira imagem
+  let liberarPele = null; const peleLiberada = new Promise((ok) => { liberarPele = ok; });      // main.js libera o download dos modelos com esqueleto depois do cenário
   let pedir = null; const peopleReady = new Promise((ok) => { pedir = () => { pedir = () => {};
-    makePeople(scene, peds, () => ({ ...(horaCena ? horaCena() : {}), chuva: U.rain.value, temp: tempAgora ? tempAgora() : 22 })).then((p) => { people = p; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
+    makePeople(scene, peds, () => ({ ...(horaCena ? horaCena() : {}), chuva: U.rain.value, temp: tempAgora ? tempAgora() : 22 }), peleLiberada).then((p) => { people = p; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
 
   return {
-    vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, set horaCena(f){ horaCena = f; }, set temperatura(f){ tempAgora = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
+    vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, liberarPele(){ liberarPele(); }, set horaCena(f){ horaCena = f; }, set temperatura(f){ tempAgora = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
     jogador: jog, VLADO, corredor: { zMax, cLo, iA, iB, rota }, get desviando(){ return nDesvio; },
     // a pessoa mais próxima na frente de quem olha, até 2,4 m
     perto(px, pz, fx, fz){ let m = -1, md = 2.4 * 2.4; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = p.x - px, dz = p.z - pz, d2 = dx * dx + dz * dz; if (d2 < md && d2 > .01 && dx * fx + dz * fz > .72 * Math.sqrt(d2)){ md = d2; m = i; } } return m; },
@@ -364,7 +365,8 @@ export function makeLife(scene, GU, atmos){
     // o jogador a pé não atravessa ninguém: é afastado para fora do corpo da pessoa; quem está andando cede um pouco para o lado
     esbarra(P, parado){ let quem = -1; const R = .55; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = P.x - p.x; if (dx > R || dx < -R) continue; const dz = P.z - p.z, d2 = dx * dx + dz * dz; if (d2 >= R * R) continue;
         const d = Math.sqrt(d2), falta = R - d, nx = d > .002 ? dx / d : 0, nz = d > .002 ? dz / d : 1, cede = p.v > 0 && !p.parado && !(p.lider !== undefined && p.lider < nAtivos) ? .35 : 0;
-        if (parado && cede){ p.z -= nz * falta; p.x -= nx * falta; } else { P.x += nx * falta; P.z += nz * falta; p.z -= nz * falta * cede; } quem = i; } return quem; },      // quem está parado não é arrastado pela multidão: é a pessoa que contorna
+        const dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p;      // quem anda em dupla se move pelo da frente
+        if (parado && dono.v > 0 && !dono.parado){ dono.z -= nz * falta; dono.x -= nx * falta; if (dono !== p){ p.z -= nz * falta; p.x -= nx * falta; } } else { P.x += nx * falta; P.z += nz * falta; p.z -= nz * falta * cede; } quem = i; } return quem; },      // quem está parado não é arrastado pela multidão: é a pessoa que contorna
     update(dt, t, cam){
       hi = 0;
       const ph = phase(t);

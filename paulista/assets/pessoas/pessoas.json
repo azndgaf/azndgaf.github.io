@@ -8,7 +8,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Business_Female_01.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Business_Female_02",
@@ -17,7 +21,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Business_Female_02.jpg",
    "uso": "social",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Business_Female_03",
@@ -26,7 +34,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Business_Female_03.jpg",
    "uso": "social",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Business_Female_04",
@@ -35,7 +47,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Business_Female_04.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Business_Male_01",
@@ -44,7 +60,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Business_Male_01.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Business_Male_02",
@@ -53,7 +73,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Business_Male_02.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Business_Male_03",
@@ -62,7 +86,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Business_Male_03.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Business_Male_04",
@@ -71,7 +99,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Business_Male_04.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Business_Male_05",
@@ -80,7 +112,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Business_Male_05.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Business_Male_06",
@@ -89,7 +125,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Business_Male_06.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Business_Male_07",
@@ -98,7 +138,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Business_Male_07.jpg",
    "uso": "social",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Chef_Female_01",
@@ -107,7 +151,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Chef_Female_01.jpg",
    "uso": "cozinha",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Construction_Female_01",
@@ -116,7 +164,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Construction_Female_01.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Construction_Male_01",
@@ -125,7 +177,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Construction_Male_01.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Construction_Male_02",
@@ -134,7 +190,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Construction_Male_02.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Construction_Male_03",
@@ -143,7 +203,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Construction_Male_03.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Construction_Male_04",
@@ -152,7 +216,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Construction_Male_04.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Construction_Male_05",
@@ -161,7 +229,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Construction_Male_05.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Construction_Male_06",
@@ -170,7 +242,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Construction_Male_06.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Construction_Male_07",
@@ -179,7 +255,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Construction_Male_07.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Construction_Male_08",
@@ -188,7 +268,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Construction_Male_08.jpg",
    "uso": "obra",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Delivery_Male_01",
@@ -197,7 +281,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Delivery_Male_01.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Female_Adult_01",
@@ -206,7 +294,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_01.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_02",
@@ -215,7 +307,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_02.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_03",
@@ -224,7 +320,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_03.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_04",
@@ -233,7 +333,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_04.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_05",
@@ -242,7 +346,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_05.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_06",
@@ -251,7 +359,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_06.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_07",
@@ -260,7 +372,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_07.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_08",
@@ -269,7 +385,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_08.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_09",
@@ -278,7 +398,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_09.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_10",
@@ -287,7 +411,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_10.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_11",
@@ -296,7 +424,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_11.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_12",
@@ -305,7 +437,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_12.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_13",
@@ -314,7 +450,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_13.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_14",
@@ -323,7 +463,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_14.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_15",
@@ -332,7 +476,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_15.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Adult_17",
@@ -341,7 +489,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_17.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Party_01",
@@ -350,7 +502,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Party_01.jpg",
    "uso": "festa",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Female_Party_02",
@@ -359,7 +515,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Party_02.jpg",
    "uso": "festa",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Gardener_Male_01",
@@ -368,7 +528,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Gardener_Male_01.jpg",
    "uso": "jardinagem",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_01",
@@ -377,7 +541,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_01.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_02",
@@ -386,7 +554,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_02.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_03",
@@ -395,7 +567,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_03.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_04",
@@ -404,7 +580,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_04.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_05",
@@ -413,7 +593,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_05.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_06",
@@ -422,7 +606,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_06.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_07",
@@ -431,7 +619,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_07.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_08",
@@ -440,7 +632,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_08.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_09",
@@ -449,7 +645,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_09.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_10",
@@ -458,7 +658,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Male_Adult_10.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_11",
@@ -467,7 +671,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_11.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_12",
@@ -476,7 +684,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_12.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_13",
@@ -485,7 +697,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_13.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_14",
@@ -494,7 +710,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_14.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_15",
@@ -503,7 +723,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_15.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_16",
@@ -512,7 +736,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_16.jpg",
    "uso": "rua",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_17",
@@ -521,7 +749,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_17.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_18",
@@ -530,7 +762,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_18.jpg",
    "uso": "rua",
-   "clima": "agasalho"
+   "clima": "agasalho",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_19",
@@ -539,7 +775,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_19.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_20",
@@ -548,7 +788,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_20.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Male_Adult_21",
@@ -557,7 +801,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_21.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Medical_Female_01",
@@ -566,7 +814,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Medical_Female_01.jpg",
    "uso": "saúde",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Medical_Female_02",
@@ -575,7 +827,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Medical_Female_02.jpg",
    "uso": "saúde",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Medical_Female_03",
@@ -585,7 +841,11 @@
    "ficha": "fichas/Medical_Female_03.jpg",
    "uso": "reservado",
    "motivo": "uniforme de socorrista com \"PARAMEDIC\" escrito em inglês e distintivo genérico: fica guardado para o SAMU (recado CH 2), com a textura refeita",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Medical_Male_01",
@@ -594,7 +854,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Medical_Male_01.jpg",
    "uso": "saúde",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Medical_Male_02",
@@ -604,7 +868,11 @@
    "ficha": "fichas/Medical_Male_02.jpg",
    "uso": "reservado",
    "motivo": "uniforme de socorrista com \"PARAMEDIC\" escrito em inglês e distintivo genérico: fica guardado para o SAMU (recado CH 2), com a textura refeita",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Medical_Male_03",
@@ -613,7 +881,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Medical_Male_03.jpg",
    "uso": "saúde",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Medical_Male_04",
@@ -623,7 +895,11 @@
    "ficha": "fichas/Medical_Male_04.jpg",
    "uso": "fora",
    "motivo": "roupa de centro cirúrgico, com touca e máscara: não anda na rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Medical_Male_05",
@@ -633,7 +909,11 @@
    "ficha": "fichas/Medical_Male_05.jpg",
    "uso": "fora",
    "motivo": "avental de proteção de sala de exame, com touca e máscara: não anda na rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Security_Female_01",
@@ -643,7 +923,11 @@
    "ficha": "fichas/Security_Female_01.jpg",
    "uso": "reservado",
    "motivo": "colete tático com \"SECURITY\" escrito em inglês: fica guardado até a textura ser refeita em português",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Security_Male_01",
@@ -653,7 +937,11 @@
    "ficha": "fichas/Security_Male_01.jpg",
    "uso": "reservado",
    "motivo": "farda de guarda com quepe e distintivo genérico de outro país: fica guardada até a textura ser refeita",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Sports_Female_01",
@@ -663,7 +951,11 @@
    "ficha": "fichas/Sports_Female_01.jpg",
    "uso": "fora",
    "motivo": "biquíni: roupa de praia",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Sports_Female_02",
@@ -672,7 +964,11 @@
    "cabelo_a_parte": true,
    "ficha": "fichas/Sports_Female_02.jpg",
    "uso": "esporte",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.981,
+    1.21
+   ]
   },
   {
    "nome": "Sports_Male_01",
@@ -682,7 +978,11 @@
    "ficha": "fichas/Sports_Male_01.jpg",
    "uso": "fora",
    "motivo": "sunga e descalço: roupa de praia",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Sports_Male_02",
@@ -692,7 +992,11 @@
    "ficha": "fichas/Sports_Male_02.jpg",
    "uso": "fora",
    "motivo": "uniforme completo de jogo de futebol, com meião e chuteira, e patrocínio estampado no peito",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Sports_Male_03",
@@ -702,7 +1006,11 @@
    "ficha": "fichas/Sports_Male_03.jpg",
    "uso": "fora",
    "motivo": "uniforme completo de jogo de futebol, com meião e chuteira, e patrocínio estampado no peito",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Sports_Male_04",
@@ -711,7 +1019,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Sports_Male_04.jpg",
    "uso": "esporte",
-   "clima": "leve"
+   "clima": "leve",
+   "passo": [
+    0.836,
+    0.835
+   ]
   },
   {
    "nome": "Wood_Male_01",
@@ -720,7 +1032,11 @@
    "cabelo_a_parte": false,
    "ficha": "fichas/Wood_Male_01.jpg",
    "uso": "rua",
-   "clima": "neutro"
+   "clima": "neutro",
+   "passo": [
+    0.836,
+    0.835
+   ]
   }
  ],
  "uso": {

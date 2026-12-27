@@ -1,14 +1,14 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=36';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=36';
-import { makeEnv, MODES } from './env.js?v=36';
-import { assetsReady } from './assets.js?v=36';
-import { buildCity, vents, updateTrees } from './city.js?v=36';
-import { makeGround } from './ground.js?v=36';
-import { makeAtmosphere } from './atmos.js?v=36';
-import { makeLife } from './life.js?v=36';
-import { fazMotoristas } from './motoristas.js?v=36';
-import { fazVozes } from './vozes.js?v=36';
+import { makeSunShadow } from './shadow.js?v=37';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=37';
+import { makeEnv, MODES } from './env.js?v=37';
+import { assetsReady } from './assets.js?v=37';
+import { buildCity, vents, updateTrees } from './city.js?v=37';
+import { makeGround } from './ground.js?v=37';
+import { makeAtmosphere } from './atmos.js?v=37';
+import { makeLife } from './life.js?v=37';
+import { fazMotoristas } from './motoristas.js?v=37';
+import { fazVozes } from './vozes.js?v=37';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -18,6 +18,7 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 
 const T0 = performance.now();
 const STILL = !!window.__STILL__;
+const SEMDESENHO = new URLSearchParams(location.search).has('semdesenho');
 const $ = (id) => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp;
 // parâmetros de teste no endereço: ?ir= ?x= ?y= ?z= ?yaw= ?pitch= ?drone= ?modo= ?hora= ?q= ?res= ?auto= ?entrar= ?hud= ?debug= ?bench= ?mouse=livre
@@ -107,7 +108,17 @@ $('teste').addEventListener('change', (e) => { env.setMode(e.target.value || 'no
 // budget = pixels da imagem interna a 100%. O teto é 1080p (2,07 megapixels) mesmo em monitor de alta densidade:
 // acima disso a imagem é ampliada pelo navegador, com um filtro de nitidez no último passe.
 const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .33, aa: 0, taps: 4, rain: .3, drops: 0, cars: 16, trees: 26 }, med: { budget: 1.45e6, refl: 768, rs: .4, aa: 1, taps: 6, rain: .6, drops: 1, cars: 34, trees: 36 }, ultra: { budget: 2.07e6, refl: 896, rs: .38, aa: 1, taps: 9, rain: 1, drops: 1, cars: 34, trees: 46 } };
-let quality = touch ? 'low' : 'ultra', resScale = 1, manualQ = false, fixedRes = null;
+// placa de vídeo detectada (recado CQ): toda medição passa a vir com a máquina junto, e a placa integrada entra em Média com a resolução limitada (meta: 30 quadros estáveis);
+// a dedicada entra em Ultra (meta: 12 ms de GPU). O nome vem do próprio navegador; a classificação é pelo nome, então placa que eu não reconheço fica como antes (Ultra, com a qualidade automática cuidando)
+const PLACA = (() => { let nome = ''; try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); nome = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (err) { /* sem nome */ }
+  const forcada = new URLSearchParams(location.search).get('placa');       // só para teste: ?placa=integrada ou ?placa=dedicada
+  const tipo = forcada || (/SwiftShader|llvmpipe|Software|Basic Render/i.test(nome) ? 'software' : /NVIDIA|GeForce|RTX|GTX|Quadro|Radeon (RX|Pro)|Radeon\s+\w*\s*\d{4}|Arc(\(TM\))? [AB]\d{3}/i.test(nome) ? 'dedicada' : /Intel|Iris|UHD|HD Graphics|Arc|Radeon\(TM\) Graphics|Vega|Adreno|Mali|PowerVR|Apple/i.test(nome) ? 'integrada' : 'desconhecida');
+  const partes = nome.replace(/^ANGLE \((.*)\)$/, '$1').split(/,\s+/), curto = (partes[1] || partes[0] || '').replace(/\s*\(0x[0-9A-Fa-f]+\)/g, '').replace(/\s+(Direct3D|D3D|OpenGL|vs_\d).*$/i, '').trim().slice(0, 90) || 'não informada pelo navegador';
+  return { nome, curto, tipo, integrada: tipo === 'integrada' }; })();
+const META = PLACA.integrada ? { gpuPesado: 31, gpuFolgado: 24, gpuAlvo: 26, fpsPesado: 27, fpsFolgado: 40, teto: 'med', resMax: .8, texto: 'meta: 30 quadros estáveis em Média, resolução até 80%' }
+  : { gpuPesado: 15.5, gpuFolgado: 11, gpuAlvo: 12.5, fpsPesado: 52, fpsFolgado: 58.5, teto: 'ultra', resMax: 1, texto: 'meta: GPU até 12 ms no Ultra' };
+window.__placa = PLACA;
+let quality = touch ? 'low' : META.teto, resScale = META.resMax, manualQ = false, fixedRes = null;
 const QNAME = { low: 'Baixa', med: 'Média', ultra: 'Ultra' };
 function resize(){
   const w = Math.max(innerWidth, 2), h = Math.max(innerHeight, 2), q = QUAL[quality];
@@ -130,7 +141,7 @@ let rainShown = -1;
 function applyRain(){ const q = QUAL[quality], r = U.rain.value; rainShown = r; atmos.setRain(q.rain, r); fx.uniforms.uDrops.value = q.drops * THREE.MathUtils.smoothstep(r, .05, .4); }
 addEventListener('resize', resize);
 // clicar num preset trava a qualidade nele; "Auto" devolve o ajuste automático (que sempre avisa na tela quando muda)
-function setQuality(q, lock){ if (!QUAL[q]) return; quality = q; if (lock !== undefined) manualQ = lock; resScale = fixedRes ?? 1; resize(); }
+function setQuality(q, lock){ if (!QUAL[q]) return; quality = q; if (lock !== undefined) manualQ = lock; resScale = fixedRes ?? (manualQ ? 1 : META.resMax); resize(); }
 document.querySelectorAll('#tools [data-q]').forEach((b) => b.addEventListener('click', () => { setQuality(b.dataset.q, true); toast(`Qualidade travada em ${QNAME[quality]}`); }));
 $('auto').addEventListener('click', () => { manualQ = !manualQ; resize(); toast(manualQ ? `Qualidade travada em ${QNAME[quality]}` : 'Qualidade automática ligada: se o fps cair, ela baixa e avisa aqui'); });
 
@@ -407,10 +418,10 @@ async function runDiag(){
       rows.push({ ponto: pt, sem: nome, ...r });
     }
   }
-  window.__diag = { rows, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, preset: quality, focoPerdido: bench.lost };
+  window.__diag = { rows, placa: PLACA.nome, tipoDePlaca: PLACA.tipo, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, preset: quality, focoPerdido: bench.lost };
   manualQ = saved.manualQ; fixedRes = saved.fixedRes; resScale = saved.resScale; P.fromArray(saved.p); yaw = lastYaw = saved.yaw; pitch = saved.pitch; fly = saved.fly; resize(); bench.on = false;
   const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
-  const lines = [`DIAGNÓSTICO · preset ${QNAME[quality]} · imagem ${sz.x}×${sz.y} · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio}`,
+  const lines = [`DIAGNÓSTICO · placa ${PLACA.curto} (${PLACA.tipo}) · preset ${QNAME[quality]} · imagem ${sz.x}×${sz.y} · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio}`,
     bench.lost ? 'ATENÇÃO: a aba perdeu o foco durante o teste. Estes números NÃO valem.' : 'Aba em foco durante todo o teste. Cada linha desliga UMA parte; quanto mais o tempo cai, mais ela custa.',
     'ponto    sem              fps   intervalo ms   GPU ms   CPU ms'];
   for (const r of rows) lines.push(`${r.ponto.padEnd(8)} ${r.sem.padEnd(14)} ${f(r.fps)}   ${f(r.med)}       ${f(r.gpu)}   ${f(r.cpu)}`);
@@ -446,10 +457,11 @@ function debugText(){
   const i = renderer.info, sz = renderer.getDrawingBufferSize(new THREE.Vector2()), sorted = frameMs.slice().sort((a, b) => a - b), n = sorted.length || 1;
   const avg = sorted.reduce((a, b) => a + b, 0) / n, p99 = sorted[Math.min(n - 1, Math.floor(n * .99))] || 0, med = sorted[Math.floor(n / 2)] || 0;
   $('dbg').textContent = [
+    `placa de vídeo: ${PLACA.curto} (${PLACA.tipo}; ${META.texto})`,
     `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
     `GPU ${gpuAvg === null ? 'sem medição neste navegador' : gpuAvg.toFixed(1) + ' ms'} · CPU ${(cpuUpd + cpuDraw).toFixed(1)} ms (lógica ${cpuUpd.toFixed(1)} + envio do desenho ${cpuDraw.toFixed(1)})`,
     `por partes · lógica: trânsito e pessoas ${tp.vida.toFixed(1)} + sombras ${tp.sombra.toFixed(1)} · envio: reflexo ${tp.refl.toFixed(1)} + cena ${tp.cena.toFixed(1)} + pós ${tp.pos.toFixed(1)} ms`,
-    `pessoas na rua ${life.pessoasNaRua}${life.people && life.people.assado ? ' · com esqueleto ' + life.people.stats.perto + ' · figuras planas ' + life.people.stats.longe : (erroPessoas ? ' · AVATARES FALHARAM: ' + erroPessoas : (life.people ? ' (montando os retratos de longe)' : ' (avatares ainda carregando; por enquanto bonecos simples)'))} · veículos ${life.vehicles.length}`,
+    `pessoas na rua ${life.pessoasNaRua}${life.people && life.people.retratos ? ' · com esqueleto ' + life.people.stats.perto + (life.people.temPele ? '' : ' (modelos ainda chegando)') + ' · figuras planas ' + life.people.stats.longe : (erroPessoas ? ' · AVATARES FALHARAM: ' + erroPessoas : (life.people ? ' (montando os retratos de longe)' : ' (avatares ainda carregando; por enquanto bonecos simples)'))} · veículos ${life.vehicles.length}`,
     `intervalo entre quadros: mediana ${med.toFixed(1)} ms${desligadas.length ? ' · DESLIGADO: ' + desligadas.join(', ') : ''}`,
     `draw calls ${dbgCalls} · triângulos ${(dbgTris / 1e6).toFixed(2)} mi`,
     `geometrias ${i.memory.geometries} · texturas ${i.memory.textures} · programas ${i.programs ? i.programs.length : '?'}`,
@@ -465,11 +477,12 @@ let dbgCalls = 0, dbgTris = 0;
 function mostraAtlas(){
   let c = document.getElementById('atlasVer'); if (c){ c.remove(); return; }
   const pp = life.people; c = document.createElement('div'); c.id = 'atlasVer'; c.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:70;background:#000c;border:1px solid #fff4;border-radius:8px;padding:8px;color:#ddd;font:12px system-ui;max-width:min(70vw,720px)';
-  if (!pp || !pp.assado){ c.textContent = pp ? 'Retratos ainda sendo montados. Aperte R de novo em alguns segundos.' : 'Os avatares ainda não chegaram. Aperte R de novo em alguns segundos.'; document.body.appendChild(c); return; }
-  const a = pp.atlas, buf = new Uint8Array(a.width * a.height * 4); renderer.readRenderTargetPixels(a, 0, 0, a.width, a.height, buf);
-  const cv = document.createElement('canvas'); cv.width = a.width; cv.height = a.height; cv.style.cssText = 'display:block;width:100%;height:auto;background:repeating-conic-gradient(#333 0 25%,#555 0 50%) 0 0/16px 16px';
-  const g = cv.getContext('2d'), im = g.createImageData(a.width, a.height); for (let y = 0; y < a.height; y++) im.data.set(buf.subarray((a.height - 1 - y) * a.width * 4, (a.height - y) * a.width * 4), y * a.width * 4); g.putImageData(im, 0, 0);
-  const n = pp.avatares.length * 4; let vazias = 0; for (let k = 0; k < n; k++){ const x0 = (k % 8) * 128, y0 = a.height - (Math.floor(k / 8) + 1) * 256; let q = 0; for (let y = 0; y < 256; y += 8) for (let x = 0; x < 128; x += 8) if (buf[((y0 + y) * a.width + x0 + x) * 4 + 3] > 127) q++; if (q < 26) vazias++; }
+  if (!pp || !pp.retratos){ c.textContent = pp ? 'Retratos ainda sendo montados. Aperte R de novo em alguns segundos.' : 'Os avatares ainda não chegaram. Aperte R de novo em alguns segundos.'; document.body.appendChild(c); return; }
+  const [cols, lins, cw, ch] = pp.grade, a = { width: cols * cw, height: lins * ch }, cv = document.createElement('canvas'); cv.width = a.width; cv.height = a.height; cv.style.cssText = 'display:block;width:100%;height:auto;background:repeating-conic-gradient(#333 0 25%,#555 0 50%) 0 0/16px 16px';
+  const g = cv.getContext('2d');
+  if (pp.atlas){ const buf = new Uint8Array(a.width * a.height * 4); renderer.readRenderTargetPixels(pp.atlas, 0, 0, a.width, a.height, buf); const im = g.createImageData(a.width, a.height); for (let y = 0; y < a.height; y++) im.data.set(buf.subarray((a.height - 1 - y) * a.width * 4, (a.height - y) * a.width * 4), y * a.width * 4); g.putImageData(im, 0, 0); }
+  else g.drawImage(pp.atlasTela, 0, 0);
+  const n = pp.avatares.length * 4, vazias = pp.celulasVazias(renderer);
   const t = document.createElement('div'); t.id = 'atlasTxt'; t.textContent = `Retratos de longe: ${a.width}×${a.height} pontos · ${n} células (${pp.avatares.length} avatares × 4 lados) · vazias: ${vazias} · proporção de pontos da tela ${renderer.getPixelRatio().toFixed(2)} · R fecha`;
   c.appendChild(t); c.appendChild(cv); document.body.appendChild(c);
 }
@@ -489,9 +502,9 @@ async function runBench(){
       rows.push({ preset: QNAME[q], ponto: pt, ...r, mp: renderer.getDrawingBufferSize(new THREE.Vector2()) });
     }
   }
-  Object.assign(window, { __bench: { rows, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, modo: env.mode, focoPerdido: bench.lost } });
+  Object.assign(window, { __bench: { rows, placa: PLACA.nome, tipoDePlaca: PLACA.tipo, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, modo: env.mode, focoPerdido: bench.lost } });
   quality = saved.quality; manualQ = saved.manualQ; fixedRes = saved.fixedRes; resScale = saved.resScale; P.fromArray(saved.p); yaw = lastYaw = saved.yaw; pitch = saved.pitch; fly = saved.fly; resize(); bench.on = false;
-  const lines = [`BENCHMARK · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio} · modo ${env.mode} · resolução travada em 100% (teto de 1080p no Ultra)`,
+  const lines = [`BENCHMARK · placa ${PLACA.curto} (${PLACA.tipo}) · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio} · modo ${env.mode} · resolução travada em 100% (teto de 1080p no Ultra)`,
     bench.lost ? 'ATENÇÃO: a aba perdeu o foco ou ficou oculta durante o teste. Estes números NÃO valem; repita com a aba na frente.' : 'Aba em foco durante todo o teste.',
     'preset   ponto     imagem       fps médio   fps mínimo   intervalo   GPU       CPU'];
   for (const r of rows) lines.push(`${r.preset.padEnd(8)} ${r.ponto.padEnd(9)} ${(r.mp.x + '×' + r.mp.y).padEnd(11)} ${r.fps.toFixed(1).padStart(7)}     ${r.min.toFixed(1).padStart(7)}     ${r.med.toFixed(1).padStart(5)} ms   ${r.gpu === null ? '   —   ' : r.gpu.toFixed(1).padStart(5) + ' ms'}   ${r.cpu === null ? '—' : r.cpu.toFixed(1) + ' ms'}`);
@@ -506,7 +519,7 @@ function loop(now){
   const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
   renderer.info.reset();
   tReflQ = tCenaQ = 0;
-  const c0 = performance.now(); update(dt, t); const c1 = performance.now(); gpuBegin(); if (direto) renderer.render(scene, camera); else composer.render(); gpuEnd(); const c2 = performance.now();
+  const c0 = performance.now(); update(dt, t); const c1 = performance.now(); gpuBegin(); if (SEMDESENHO){ /* só para o teste da entrada: mede o JavaScript sem o custo do desenho */ } else if (direto) renderer.render(scene, camera); else composer.render(); gpuEnd(); const c2 = performance.now();
   if (direto) tCenaQ = c2 - c1; tp.refl += (tReflQ - tp.refl) * .1; tp.cena += (tCenaQ - tReflQ - tp.cena) * .1; tp.pos += (c2 - c1 - tCenaQ - tp.pos) * .1;
   cpuUpd += (c1 - c0 - cpuUpd) * .1; cpuDraw += (c2 - c1 - cpuDraw) * .1; if (bench.cpu) bench.cpu.push(c2 - c0);
   dbgCalls = renderer.info.render.calls; dbgTris = renderer.info.render.triangles;
@@ -522,15 +535,15 @@ function loop(now){
     { const sm = frameMs.slice().sort((a, b) => a - b), med = sm[Math.floor(sm.length / 2)] || 0; limiteExt = med > 31 && med < 36 && (gpuAvg ?? 0) + cpuUpd + cpuDraw < 22; }
     if (entered && !STILL && !bench.on && !document.hidden && fixedRes === null){
       // com medição de GPU, quem decide é o tempo da placa de vídeo (meta: 12 ms). Sem ela, o fps, e nunca quando o limite é externo
-      const pesado = gpuAvg !== null ? gpuAvg > 15.5 : (fps < 52 && seen && !limiteExt), folgado = gpuAvg !== null ? gpuAvg < 11 : fps > 58.5;
+      const pesado = gpuAvg !== null ? gpuAvg > META.gpuPesado : (fps < META.fpsPesado && seen && !limiteExt), folgado = gpuAvg !== null ? gpuAvg < META.gpuFolgado : fps > META.fpsFolgado, resTeto = manualQ ? 1 : META.resMax;
       if (pesado && calmo){
         good = 0;
-        if (resScale > .6){ resScale = Math.max(.6, resScale * (gpuAvg !== null ? clamp(Math.sqrt(13 / gpuAvg), .8, .95) : .88)); resize(); }
-        else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = 1; resize(); toast(`Placa de vídeo no limite: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
+        if (resScale > .6){ resScale = Math.max(.6, resScale * (gpuAvg !== null ? clamp(Math.sqrt((META.gpuAlvo + .5) / gpuAvg), .8, .95) : .88)); resize(); }
+        else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = META.resMax; resize(); toast(`Placa de vídeo no limite: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
       } else if (folgado && ++good >= 2){
         // sobe de uma vez o quanto a folga permite (o custo cresce com o número de pontos, então o passo é a raiz da folga), até 30% por vez
-        if (resScale < 1){ good = 0; resScale = Math.min(1, resScale * (gpuAvg !== null ? clamp(Math.sqrt(12 / Math.max(gpuAvg, 1)), 1.05, 1.3) : clamp(Math.sqrt(fps / 62), 1.07, 1.25))); resize(); }
-        else if (!manualQ && !raised && good >= 8 && quality !== 'ultra' && !touch){ good = 0; raised = true; const from = quality; quality = quality === 'low' ? 'med' : 'ultra'; resize(); toast(`Placa de vídeo com folga: qualidade automática subiu de ${QNAME[from]} para ${QNAME[quality]}.`, 6); }
+        if (resScale < resTeto){ good = 0; resScale = Math.min(resTeto, resScale * (gpuAvg !== null ? clamp(Math.sqrt((META.gpuAlvo - .5) / Math.max(gpuAvg, 1)), 1.05, 1.3) : clamp(Math.sqrt(fps / 62), 1.07, 1.25))); resize(); }
+        else if (!manualQ && !raised && good >= 8 && quality !== META.teto && quality !== 'ultra' && !touch){ good = 0; raised = true; const from = quality; quality = quality === 'low' ? 'med' : 'ultra'; resize(); toast(`Placa de vídeo com folga: qualidade automática subiu de ${QNAME[from]} para ${QNAME[quality]}.`, 6); }
       }
     }
   }
@@ -567,7 +580,7 @@ function start(d){
   for (const nome of (Q.get('sem') || '').split(',').filter((v) => PARTES.includes(v))) parte(nome, false);
   if (qn('x') !== null && qn('z') !== null){ P.set(qn('x'), qn('y') ?? EYE + L.SWH, qn('z')); fly = Q.get('drone') === '1' || P.y > 3; }
   if (qn('yaw') !== null) yaw = lastYaw = qn('yaw') * Math.PI / 180; if (qn('pitch') !== null) pitch = clamp(qn('pitch') * Math.PI / 180, -1.45, 1.45);
-  if (QUAL[Q.get('q')]){ quality = Q.get('q'); manualQ = true; } if (Q.get('auto') === '0') manualQ = true;
+  if (QUAL[Q.get('q')]){ quality = Q.get('q'); manualQ = true; resScale = 1; } if (Q.get('auto') === '0') manualQ = true;
   if (qn('res') !== null){ fixedRes = clamp(qn('res') / 100, .3, 1); resScale = fixedRes; }
   if (Q.get('hud') === '0') document.body.classList.add('nohud');
   resize();
@@ -582,19 +595,22 @@ function start(d){
   life.horaCena = () => env.horaCena(); life.temperatura = () => env.temperatura();
   // ordem da carga: cenário primeiro; as pessoas só começam a baixar depois dele (no teste parado, na hora)
   life.carsReady.then(() => { if (window.__carga) window.__carga('carros', 1, 1); });
-  if (STILL) life.carregarPessoas(); else assetsReady.then(() => setTimeout(() => life.carregarPessoas(), 300));
+  // pessoas em duas etapas (defeito 56, travada da entrada): a lista e os retratos prontos chegam já (são leves) e todo mundo aparece como figura plana;
+  // os modelos com esqueleto só começam a baixar depois do cenário, e entram com as texturas enviadas uma por quadro e os materiais compilados sem bloquear
+  life.carregarPessoas(); if (STILL) life.liberarPele(); else assetsReady.then(() => setTimeout(() => life.liberarPele(), 300));
+  life.peopleReady.then(() => { if (life.people) life.people.usar(renderer, camera); });
   PRONTO.then(() => { if (window.__carga) window.__carga('pessoas', 1, 1); tudoPronto = performance.now(); });
   // retratos dos pedestres de longe: nos dois modos (jogo e teste). Sem eles, todo pedestre seria desenhado com esqueleto, a qualquer distância
-  const retratos = life.peopleReady.then(async () => { try { if (life.people) await life.people.assar(renderer); } catch (e) { erroPessoas = String(e && e.message || e); console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
+  const retratos = life.peopleReady.then(async () => { try { if (life.people){ await life.people.pele; await life.people.assar(renderer); } } catch (e) { erroPessoas = String(e && e.message || e); console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
   // motoristas e pilotos: montados quando os carros e as pessoas já chegaram
   const sentados = Promise.all([retratos, life.carsReady]).then(() => { try { if (life.cars && life.people) life.cars.setMotoristas(fazMotoristas(life.people)); } catch (e) { console.warn('Motoristas não ficaram prontos:', e); } });
   resolvePronto(Promise.all([assetsReady, retratos, life.carsReady, sentados]));
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
-    window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
+    window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra, tp };
     Promise.all([assetsReady, retratos, life.carsReady, sentados]).then(() => { window.__ready = true; });
   } else {
-    window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
+    window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra, tp };
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
   }
 }
