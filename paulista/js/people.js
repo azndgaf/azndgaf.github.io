@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=35';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=36';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -10,16 +10,35 @@ const MAXPELE = 8;                // no máximo 8 avatares com esqueleto por qua
 const CAMADA_PELE = 1;            // camada 1: a câmera do reflexo do chão não enxerga (lá entra a figura plana no lugar)
 const CARREGADOS = 16;            // quantos avatares diferentes ficam na memória por vez (cada um ocupa cerca de 13 MB de textura)
 // peso de cada tipo no sorteio dos avatares da sessão (estimado; a mistura por dia e hora virá de um JSON)
-const PESO = { adulto: 1, 'negócios': 1.1, obra: .5, 'saúde': .55, esporte: .6, entrega: 1.5, 'segurança': .9, festa: .4, cozinha: .5, jardinagem: .4, oficina: .4 };
+// Roupa que faça sentido (recado CH): o peso de cada avatar no sorteio vem do uso da roupa (campo uso de pessoas.json), da hora, do dia da semana e do tempo.
+// Só a roupa entra na conta; rosto, pele e cabelo não. Uniforme aparece pouco; "fora" e "reservado" nunca.
+export function pesoRoupa(x, c){
+  const h = c.h, util = c.dia >= 1 && c.dia <= 5, noite = h >= 20 || h < 4, dia = h >= 6 && h < 18; let w;
+  switch (x.uso){
+    case 'fora': case 'reservado': return 0;
+    case 'social': w = util && h >= 7 && h < 20 ? 1.6 : .25; break;
+    case 'esporte': w = (h >= 5 && h < 9) || c.dia === 0 ? 1.2 : .3; if (c.chuva > .3 || c.temp < 15) w *= .2; break;
+    case 'festa': w = noite ? (c.dia === 5 || c.dia === 6 || (c.dia === 0 && h < 4) ? 1.3 : .7) : .25; break;
+    case 'saúde': w = util && dia ? .15 : .04; break;
+    case 'obra': w = util && dia ? .1 : .01; break;
+    case 'cozinha': w = h >= 10 && h < 23 ? .12 : .02; break;
+    case 'jardinagem': w = dia ? .1 : .01; break;
+    default: w = 1;
+  }
+  if (x.clima === 'leve') w *= c.temp < 16 ? .25 : c.temp > 26 ? 1.5 : (c.chuva > .3 ? .6 : 1);
+  else if (x.clima === 'agasalho') w *= c.temp < 16 ? 1.7 : c.temp > 26 ? .3 : (c.chuva > .3 ? 1.3 : 1);
+  return w;
+}
 const CLIPS = { m: ['m_walk_neutral_01', 'm_walk_cool_01', 'm_idle_neutral_01'], f: ['f_walk_neutral_01', 'f_walk_fast_01', 'f_idle_neutral_01'] };
 
-export async function makePeople(scene, peds){
+export async function makePeople(scene, peds, contexto){
   // avisa a barra de carga da página a cada arquivo que chega
   let feitos = 0, totalArq = 1; const conta = (x) => { feitos++; if (window.__carga) window.__carga('pessoas', feitos, totalArq); return x; };
   const man = new THREE.LoadingManager(); const gl = new GLTFLoader(man), tl = new THREE.TextureLoader(man);
   // sorteio dos avatares desta sessão entre todos os convertidos (pessoas.json), metade homens e metade mulheres quando dá
   const todos = (await (await fetch(DIR + 'pessoas.json')).json()).avatares, rnd = window.__STILL__ ? ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(12345) : Math.random;
-  const sorteia = (lista, n) => { const fora = [], resto = lista.slice(); while (fora.length < n && resto.length){ const tot = resto.reduce((a, x) => a + (PESO[x.tipo] || .5), 0); let r = rnd() * tot, k = 0; while (k < resto.length - 1 && (r -= (PESO[resto[k].tipo] || .5)) > 0) k++; fora.push(resto.splice(k, 1)[0]); } return fora; };
+  const ctx = { h: 13, dia: 3, chuva: 0, temp: 22, ...(contexto ? contexto() : {}) }, peso = (x) => pesoRoupa(x, ctx);       // hora, dia da semana, chuva e temperatura do momento em que as pessoas são sorteadas
+  const sorteia = (lista, n) => { const fora = [], resto = lista.filter((x) => peso(x) > 0); while (fora.length < n && resto.length){ const tot = resto.reduce((a, x) => a + peso(x), 0); let r = rnd() * tot, k = 0; while (k < resto.length - 1 && (r -= peso(resto[k])) > 0) k++; fora.push(resto.splice(k, 1)[0]); } return fora; };
   const escolhidos = [...sorteia(todos.filter((x) => x.sexo === 'f'), CARREGADOS / 2), ...sorteia(todos.filter((x) => x.sexo === 'm'), CARREGADOS / 2)];
   const AVATARS = []; for (let i = 0; i < escolhidos.length / 2; i++){ AVATARS.push(escolhidos[i], escolhidos[i + escolhidos.length / 2]); }      // alterna mulher e homem
   const T = (name, srgb) => new Promise((res) => tl.load(DIR + name, (t) => { t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData.foto = true; conta(); res(t); }, undefined, () => { conta(); res(null); }));
@@ -138,7 +157,7 @@ export async function makePeople(scene, peds){
     posI.array[k * 3] = p.x; posI.array[k * 3 + 1] = groundH(p.x, p.z); posI.array[k * 3 + 2] = p.z; aCel.array[k * 4 + 2] = g.avatar * 4 + r; aCel.array[k * 4 + 3] = 2 * p.sc; };
   const rosto = (p, g) => p.olha !== undefined ? p.olha : (g.idle && p.v === 0 ? (p.z > 0 ? Math.PI : 0) : (p.vz ? Math.atan2(p.dir * Math.max(p.va || p.v, .5), p.vz) : (p.dir > 0 ? Math.PI / 2 : -Math.PI / 2)));      // parado olha para a rua; andando, para onde vai; falando com o jogador, para ele
   return {
-    groups, assar, stats, avatares: AVATARS, total: todos.length, atlas, get assado(){ return assado; },
+    groups, assar, stats, avatares: AVATARS, contexto: ctx, total: todos.length, atlas, get assado(){ return assado; },
     sexo(i){ return AVATARS[assign[i].avatar].sexo; },
     vRapida(i){ return rapidoDe[i].speed; }, altura(i){ return 1.78 * peds[i].sc; },
     // na passada do reflexo do chão não há avatar com esqueleto (camada 1): quem está perto entra como figura plana, só ali

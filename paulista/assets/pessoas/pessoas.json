@@ -6,553 +6,734 @@
    "sexo": "f",
    "tipo": "negócios",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Business_Female_01.jpg"
+   "ficha": "fichas/Business_Female_01.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Business_Female_02",
    "sexo": "f",
    "tipo": "negócios",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Business_Female_02.jpg"
+   "ficha": "fichas/Business_Female_02.jpg",
+   "uso": "social",
+   "clima": "agasalho"
   },
   {
    "nome": "Business_Female_03",
    "sexo": "f",
    "tipo": "negócios",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Business_Female_03.jpg"
+   "ficha": "fichas/Business_Female_03.jpg",
+   "uso": "social",
+   "clima": "agasalho"
   },
   {
    "nome": "Business_Female_04",
    "sexo": "f",
    "tipo": "negócios",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Business_Female_04.jpg"
+   "ficha": "fichas/Business_Female_04.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Business_Male_01",
    "sexo": "m",
    "tipo": "negócios",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Business_Male_01.jpg"
+   "ficha": "fichas/Business_Male_01.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Business_Male_02",
    "sexo": "m",
    "tipo": "negócios",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Business_Male_02.jpg"
+   "ficha": "fichas/Business_Male_02.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Business_Male_03",
    "sexo": "m",
    "tipo": "negócios",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Business_Male_03.jpg"
+   "ficha": "fichas/Business_Male_03.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Business_Male_04",
    "sexo": "m",
    "tipo": "negócios",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Business_Male_04.jpg"
+   "ficha": "fichas/Business_Male_04.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Business_Male_05",
    "sexo": "m",
    "tipo": "negócios",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Business_Male_05.jpg"
+   "ficha": "fichas/Business_Male_05.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Business_Male_06",
    "sexo": "m",
    "tipo": "negócios",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Business_Male_06.jpg"
+   "ficha": "fichas/Business_Male_06.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Business_Male_07",
    "sexo": "m",
    "tipo": "negócios",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Business_Male_07.jpg"
+   "ficha": "fichas/Business_Male_07.jpg",
+   "uso": "social",
+   "clima": "neutro"
   },
   {
    "nome": "Chef_Female_01",
    "sexo": "f",
    "tipo": "cozinha",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Chef_Female_01.jpg"
+   "ficha": "fichas/Chef_Female_01.jpg",
+   "uso": "cozinha",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Female_01",
    "sexo": "f",
    "tipo": "obra",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Construction_Female_01.jpg"
+   "ficha": "fichas/Construction_Female_01.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Male_01",
    "sexo": "m",
    "tipo": "obra",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Construction_Male_01.jpg"
+   "ficha": "fichas/Construction_Male_01.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Male_02",
    "sexo": "m",
    "tipo": "obra",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Construction_Male_02.jpg"
+   "ficha": "fichas/Construction_Male_02.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Male_03",
    "sexo": "m",
    "tipo": "obra",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Construction_Male_03.jpg"
+   "ficha": "fichas/Construction_Male_03.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Male_04",
    "sexo": "m",
    "tipo": "obra",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Construction_Male_04.jpg"
+   "ficha": "fichas/Construction_Male_04.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Male_05",
    "sexo": "m",
    "tipo": "obra",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Construction_Male_05.jpg"
+   "ficha": "fichas/Construction_Male_05.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Male_06",
    "sexo": "m",
    "tipo": "obra",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Construction_Male_06.jpg"
+   "ficha": "fichas/Construction_Male_06.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Male_07",
    "sexo": "m",
    "tipo": "obra",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Construction_Male_07.jpg"
+   "ficha": "fichas/Construction_Male_07.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Construction_Male_08",
    "sexo": "m",
    "tipo": "obra",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Construction_Male_08.jpg"
+   "ficha": "fichas/Construction_Male_08.jpg",
+   "uso": "obra",
+   "clima": "neutro"
   },
   {
    "nome": "Delivery_Male_01",
    "sexo": "m",
    "tipo": "entrega",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Delivery_Male_01.jpg"
+   "ficha": "fichas/Delivery_Male_01.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Female_Adult_01",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_01.jpg"
+   "ficha": "fichas/Female_Adult_01.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Female_Adult_02",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_02.jpg"
+   "ficha": "fichas/Female_Adult_02.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Female_Adult_03",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_03.jpg"
+   "ficha": "fichas/Female_Adult_03.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Female_Adult_04",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_04.jpg"
+   "ficha": "fichas/Female_Adult_04.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Female_Adult_05",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_05.jpg"
+   "ficha": "fichas/Female_Adult_05.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Female_Adult_06",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_06.jpg"
+   "ficha": "fichas/Female_Adult_06.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Female_Adult_07",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_07.jpg"
+   "ficha": "fichas/Female_Adult_07.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Female_Adult_08",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_08.jpg"
+   "ficha": "fichas/Female_Adult_08.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Female_Adult_09",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_09.jpg"
+   "ficha": "fichas/Female_Adult_09.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Female_Adult_10",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_10.jpg"
+   "ficha": "fichas/Female_Adult_10.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Female_Adult_11",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_11.jpg"
+   "ficha": "fichas/Female_Adult_11.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Female_Adult_12",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_12.jpg"
+   "ficha": "fichas/Female_Adult_12.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Female_Adult_13",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_13.jpg"
+   "ficha": "fichas/Female_Adult_13.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Female_Adult_14",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_14.jpg"
+   "ficha": "fichas/Female_Adult_14.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Female_Adult_15",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_15.jpg"
+   "ficha": "fichas/Female_Adult_15.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Female_Adult_17",
    "sexo": "f",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Adult_17.jpg"
+   "ficha": "fichas/Female_Adult_17.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Female_Party_01",
    "sexo": "f",
    "tipo": "festa",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Party_01.jpg"
+   "ficha": "fichas/Female_Party_01.jpg",
+   "uso": "festa",
+   "clima": "leve"
   },
   {
    "nome": "Female_Party_02",
    "sexo": "f",
    "tipo": "festa",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Female_Party_02.jpg"
+   "ficha": "fichas/Female_Party_02.jpg",
+   "uso": "festa",
+   "clima": "leve"
   },
   {
    "nome": "Gardener_Male_01",
    "sexo": "m",
    "tipo": "jardinagem",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Gardener_Male_01.jpg"
+   "ficha": "fichas/Gardener_Male_01.jpg",
+   "uso": "jardinagem",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_01",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_01.jpg"
+   "ficha": "fichas/Male_Adult_01.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Male_Adult_02",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_02.jpg"
+   "ficha": "fichas/Male_Adult_02.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_03",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_03.jpg"
+   "ficha": "fichas/Male_Adult_03.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_04",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_04.jpg"
+   "ficha": "fichas/Male_Adult_04.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_05",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_05.jpg"
+   "ficha": "fichas/Male_Adult_05.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_06",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_06.jpg"
+   "ficha": "fichas/Male_Adult_06.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Male_Adult_07",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_07.jpg"
+   "ficha": "fichas/Male_Adult_07.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_08",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_08.jpg"
+   "ficha": "fichas/Male_Adult_08.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Male_Adult_09",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_09.jpg"
+   "ficha": "fichas/Male_Adult_09.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Male_Adult_10",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Male_Adult_10.jpg"
+   "ficha": "fichas/Male_Adult_10.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_11",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_11.jpg"
+   "ficha": "fichas/Male_Adult_11.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Male_Adult_12",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_12.jpg"
+   "ficha": "fichas/Male_Adult_12.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_13",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_13.jpg"
+   "ficha": "fichas/Male_Adult_13.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_14",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_14.jpg"
+   "ficha": "fichas/Male_Adult_14.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Male_Adult_15",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_15.jpg"
+   "ficha": "fichas/Male_Adult_15.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Male_Adult_16",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_16.jpg"
+   "ficha": "fichas/Male_Adult_16.jpg",
+   "uso": "rua",
+   "clima": "leve"
   },
   {
    "nome": "Male_Adult_17",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_17.jpg"
+   "ficha": "fichas/Male_Adult_17.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_18",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_18.jpg"
+   "ficha": "fichas/Male_Adult_18.jpg",
+   "uso": "rua",
+   "clima": "agasalho"
   },
   {
    "nome": "Male_Adult_19",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_19.jpg"
+   "ficha": "fichas/Male_Adult_19.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Male_Adult_20",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_20.jpg"
+   "ficha": "fichas/Male_Adult_20.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Male_Adult_21",
    "sexo": "m",
    "tipo": "adulto",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Male_Adult_21.jpg"
+   "ficha": "fichas/Male_Adult_21.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   },
   {
    "nome": "Medical_Female_01",
    "sexo": "f",
    "tipo": "saúde",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Medical_Female_01.jpg"
+   "ficha": "fichas/Medical_Female_01.jpg",
+   "uso": "saúde",
+   "clima": "neutro"
   },
   {
    "nome": "Medical_Female_02",
    "sexo": "f",
    "tipo": "saúde",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Medical_Female_02.jpg"
+   "ficha": "fichas/Medical_Female_02.jpg",
+   "uso": "saúde",
+   "clima": "neutro"
   },
   {
    "nome": "Medical_Female_03",
    "sexo": "f",
    "tipo": "saúde",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Medical_Female_03.jpg"
+   "ficha": "fichas/Medical_Female_03.jpg",
+   "uso": "reservado",
+   "motivo": "uniforme de socorrista com \"PARAMEDIC\" escrito em inglês e distintivo genérico: fica guardado para o SAMU (recado CH 2), com a textura refeita",
+   "clima": "neutro"
   },
   {
    "nome": "Medical_Male_01",
    "sexo": "m",
    "tipo": "saúde",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Medical_Male_01.jpg"
+   "ficha": "fichas/Medical_Male_01.jpg",
+   "uso": "saúde",
+   "clima": "neutro"
   },
   {
    "nome": "Medical_Male_02",
    "sexo": "m",
    "tipo": "saúde",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Medical_Male_02.jpg"
+   "ficha": "fichas/Medical_Male_02.jpg",
+   "uso": "reservado",
+   "motivo": "uniforme de socorrista com \"PARAMEDIC\" escrito em inglês e distintivo genérico: fica guardado para o SAMU (recado CH 2), com a textura refeita",
+   "clima": "neutro"
   },
   {
    "nome": "Medical_Male_03",
    "sexo": "m",
    "tipo": "saúde",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Medical_Male_03.jpg"
+   "ficha": "fichas/Medical_Male_03.jpg",
+   "uso": "saúde",
+   "clima": "neutro"
   },
   {
    "nome": "Medical_Male_04",
    "sexo": "m",
    "tipo": "saúde",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Medical_Male_04.jpg"
+   "ficha": "fichas/Medical_Male_04.jpg",
+   "uso": "fora",
+   "motivo": "roupa de centro cirúrgico, com touca e máscara: não anda na rua",
+   "clima": "neutro"
   },
   {
    "nome": "Medical_Male_05",
    "sexo": "m",
    "tipo": "saúde",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Medical_Male_05.jpg"
+   "ficha": "fichas/Medical_Male_05.jpg",
+   "uso": "fora",
+   "motivo": "avental de proteção de sala de exame, com touca e máscara: não anda na rua",
+   "clima": "neutro"
   },
   {
    "nome": "Security_Female_01",
    "sexo": "f",
    "tipo": "segurança",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Security_Female_01.jpg"
+   "ficha": "fichas/Security_Female_01.jpg",
+   "uso": "reservado",
+   "motivo": "colete tático com \"SECURITY\" escrito em inglês: fica guardado até a textura ser refeita em português",
+   "clima": "neutro"
   },
   {
    "nome": "Security_Male_01",
    "sexo": "m",
    "tipo": "segurança",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Security_Male_01.jpg"
+   "ficha": "fichas/Security_Male_01.jpg",
+   "uso": "reservado",
+   "motivo": "farda de guarda com quepe e distintivo genérico de outro país: fica guardada até a textura ser refeita",
+   "clima": "neutro"
   },
   {
    "nome": "Sports_Female_01",
    "sexo": "f",
    "tipo": "esporte",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Sports_Female_01.jpg"
+   "ficha": "fichas/Sports_Female_01.jpg",
+   "uso": "fora",
+   "motivo": "biquíni: roupa de praia",
+   "clima": "neutro"
   },
   {
    "nome": "Sports_Female_02",
    "sexo": "f",
    "tipo": "esporte",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Sports_Female_02.jpg"
+   "ficha": "fichas/Sports_Female_02.jpg",
+   "uso": "esporte",
+   "clima": "leve"
   },
   {
    "nome": "Sports_Male_01",
    "sexo": "m",
    "tipo": "esporte",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Sports_Male_01.jpg"
+   "ficha": "fichas/Sports_Male_01.jpg",
+   "uso": "fora",
+   "motivo": "sunga e descalço: roupa de praia",
+   "clima": "neutro"
   },
   {
    "nome": "Sports_Male_02",
    "sexo": "m",
    "tipo": "esporte",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Sports_Male_02.jpg"
+   "ficha": "fichas/Sports_Male_02.jpg",
+   "uso": "fora",
+   "motivo": "uniforme completo de jogo de futebol, com meião e chuteira, e patrocínio estampado no peito",
+   "clima": "neutro"
   },
   {
    "nome": "Sports_Male_03",
    "sexo": "m",
    "tipo": "esporte",
    "cabelo_a_parte": true,
-   "ficha": "fichas/Sports_Male_03.jpg"
+   "ficha": "fichas/Sports_Male_03.jpg",
+   "uso": "fora",
+   "motivo": "uniforme completo de jogo de futebol, com meião e chuteira, e patrocínio estampado no peito",
+   "clima": "neutro"
   },
   {
    "nome": "Sports_Male_04",
    "sexo": "m",
    "tipo": "esporte",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Sports_Male_04.jpg"
+   "ficha": "fichas/Sports_Male_04.jpg",
+   "uso": "esporte",
+   "clima": "leve"
   },
   {
    "nome": "Wood_Male_01",
    "sexo": "m",
    "tipo": "oficina",
    "cabelo_a_parte": false,
-   "ficha": "fichas/Wood_Male_01.jpg"
+   "ficha": "fichas/Wood_Male_01.jpg",
+   "uso": "rua",
+   "clima": "neutro"
   }
- ]
+ ],
+ "uso": {
+  "comentario": "Recado CH (27/12/2026): o que cada avatar veste decide se, quando e quanto ele aparece na avenida. Olhado avatar por avatar nas fichas. O rosto, o tom de pele e o cabelo não entram nesta conta: só a roupa.",
+  "rua": "roupa comum de rua: entra sempre",
+  "social": "terno, tailleur e camisa social: concentrado em dia útil, das 7 às 20 h",
+  "esporte": "roupa de treino: mais de manhã cedo e no domingo; some no frio e na chuva",
+  "festa": "roupa de sair à noite: mais das 20 às 4 h, sobretudo sexta e sábado",
+  "saúde": "branco ou jaleco: proporção pequena, em dia útil, de dia",
+  "obra": "capacete e macacão: proporção pequena, em dia útil, das 6 às 18 h",
+  "cozinha": "uniforme de cozinha: proporção pequena",
+  "jardinagem": "macacão, luva e bota de borracha: proporção pequena, de dia",
+  "reservado": "uniforme com texto em inglês ou distintivo genérico: fora do sorteio até a textura ser refeita",
+  "fora": "não cabe na avenida: fora do sorteio"
+ }
 }

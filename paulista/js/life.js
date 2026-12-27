@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=35';
-import { makePeople } from './people.js?v=35';
-import { QUADRAS } from './quadras.js?v=35';
-import { makeCars } from './cars.js?v=35';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=36';
+import { makePeople } from './people.js?v=36';
+import { QUADRAS } from './quadras.js?v=36';
+import { makeCars } from './cars.js?v=36';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -247,7 +247,7 @@ export function makeLife(scene, GU, atmos){
   // ---------- quanta gente há na rua agora: curva por hora (estimada), menos gente com chuva
   let HORA = { maximo: NP, chuva: .45, dia_util: [.04, .03, .02, .02, .03, .08, .22, .5, .75, .7, .65, .75, 1, .95, .75, .7, .75, .9, 1, .85, .6, .45, .28, .12] }; HORA.sabado = HORA.domingo = HORA.dia_util;
   fetch('data/pessoas_hora.json').then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.dia_util) HORA = j; }).catch(() => {});
-  let horaCena = null, nAtivos = -1, tAlvo = 0, tVida = 0;
+  let horaCena = null, tempAgora = null, nAtivos = -1, tAlvo = 0, tVida = 0;
   function alvoPessoas(){
     const hc = horaCena ? horaCena() : { h: 21, dia: 3 }, tab = hc.dia === 0 ? HORA.domingo : (hc.dia === 6 ? HORA.sabado : HORA.dia_util), h0 = Math.floor(hc.h) % 24, f = hc.h - Math.floor(hc.h);
     const v = tab[h0] + (tab[(h0 + 1) % 24] - tab[h0]) * f;
@@ -352,10 +352,10 @@ export function makeLife(scene, GU, atmos){
   let people = null;
   // só começam a baixar quando main.js pede (depois do cenário), para não disputar a rede e o processador com a primeira imagem
   let pedir = null; const peopleReady = new Promise((ok) => { pedir = () => { pedir = () => {};
-    makePeople(scene, peds).then((p) => { people = p; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
+    makePeople(scene, peds, () => ({ ...(horaCena ? horaCena() : {}), chuva: U.rain.value, temp: tempAgora ? tempAgora() : 22 })).then((p) => { people = p; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
 
   return {
-    vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, set horaCena(f){ horaCena = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
+    vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, set horaCena(f){ horaCena = f; }, set temperatura(f){ tempAgora = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
     jogador: jog, VLADO, corredor: { zMax, cLo, iA, iB, rota }, get desviando(){ return nDesvio; },
     // a pessoa mais próxima na frente de quem olha, até 2,4 m
     perto(px, pz, fx, fz){ let m = -1, md = 2.4 * 2.4; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = p.x - px, dz = p.z - pz, d2 = dx * dx + dz * dz; if (d2 < md && d2 > .01 && dx * fx + dz * fz > .72 * Math.sqrt(d2)){ md = d2; m = i; } } return m; },

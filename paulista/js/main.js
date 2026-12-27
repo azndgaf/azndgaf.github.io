@@ -1,14 +1,14 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=35';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=35';
-import { makeEnv, MODES } from './env.js?v=35';
-import { assetsReady } from './assets.js?v=35';
-import { buildCity, vents, updateTrees } from './city.js?v=35';
-import { makeGround } from './ground.js?v=35';
-import { makeAtmosphere } from './atmos.js?v=35';
-import { makeLife } from './life.js?v=35';
-import { fazMotoristas } from './motoristas.js?v=35';
-import { fazVozes } from './vozes.js?v=35';
+import { makeSunShadow } from './shadow.js?v=36';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=36';
+import { makeEnv, MODES } from './env.js?v=36';
+import { assetsReady } from './assets.js?v=36';
+import { buildCity, vents, updateTrees } from './city.js?v=36';
+import { makeGround } from './ground.js?v=36';
+import { makeAtmosphere } from './atmos.js?v=36';
+import { makeLife } from './life.js?v=36';
+import { fazMotoristas } from './motoristas.js?v=36';
+import { fazVozes } from './vozes.js?v=36';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -579,7 +579,7 @@ function start(d){
   if ((Q.get('entrar') === '1' || Q.get('bench') === '1') && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }
   if (Q.get('bench') === '1' && !STILL) setTimeout(runBench, 2500);
   if (Q.get('diag') === '1' && !STILL) setTimeout(runDiag, 2500);
-  life.horaCena = () => env.horaCena();
+  life.horaCena = () => env.horaCena(); life.temperatura = () => env.temperatura();
   // ordem da carga: cenário primeiro; as pessoas só começam a baixar depois dele (no teste parado, na hora)
   life.carsReady.then(() => { if (window.__carga) window.__carga('carros', 1, 1); });
   if (STILL) life.carregarPessoas(); else assetsReady.then(() => setTimeout(() => life.carregarPessoas(), 300));

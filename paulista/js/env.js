@@ -1,6 +1,6 @@
 // Ambiente: hora do dia e tempo. "Noite de chuva" (fixo), "Ao vivo" (hora real de São Paulo + Open-Meteo) e modos de teste.
-import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=35';
-import { hdr, EQUI } from './assets.js?v=35';
+import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=36';
+import { hdr, EQUI } from './assets.js?v=36';
 
 export const LAT = -23.5614, LON = -46.6559;
 const RAD = Math.PI / 180, sm = THREE.MathUtils.smoothstep, mix = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
@@ -156,6 +156,8 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
     shiftClock(hours){ clockOff += hours * 3600e3; if (mode === 'vivo') liveTarget(); else fixedTarget(); text(); },
     horaTxt(){ return hhmm(agora()); },
     // hora e dia da semana que a cena representa (horário de São Paulo): no Ao vivo e com hora simulada, o relógio; na noite fixa, 21 h de dia útil; nos outros testes, 13 h de dia útil
+    // temperatura do ar para escolher a roupa das pessoas: a real no modo Ao vivo (quando o Open-Meteo já respondeu); nos cenários fixos, um valor de referência (estimado)
+    temperatura(){ return mode === 'vivo' && live && live.current ? live.current.temperature_2m : (mode === 'noite' ? 18 : 23); },
     horaCena(){ if (mode !== 'vivo' && !clockOff) return { h: mode === 'noite' ? 21 : (mode === 'tarde' ? 17.5 : 13), dia: 3 }; const d = new Date(agora().getTime() - 3 * 3600e3); return { h: d.getUTCHours() + d.getUTCMinutes() / 60, dia: d.getUTCDay() }; }, _mock(j){ live = j; liveAt = new Date(); liveErr = ''; lastFetch = Date.now(); if (mode === 'vivo'){ liveTarget(); text(); } },
     // aproxima o estado atual do alvo (transição suave) e envia aos shaders
     update(dt, t, snap){
