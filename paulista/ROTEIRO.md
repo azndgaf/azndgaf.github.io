@@ -146,7 +146,7 @@ em `paulista/assets/` com um manifesto de origem e licença.
 
 | Fonte | O que tem | Licença (conferida onde) | Uso previsto | Estado |
 |---|---|---|---|---|
-| Poly Haven | HDRIs, texturas PBR fotografadas, modelos | CC0 (página de licença do site; API gratuita com identificação do app) | etapa A e D | lista pronta; baixar pelo workflow |
+| Poly Haven | HDRIs, texturas PBR fotografadas, modelos | CC0 (página de licença do site; API gratuita com identificação do app) | etapa A e D | **primeiro lote baixado** pelo workflow em 27/12/2026: 3 céus HDRI (noite urbana, dia nublado, dia de sol) e 5 materiais (asfalto, calçada, concreto, paralelepípedo, casca de árvore), 15 MB no total; ainda não aplicados na cena |
 | ambientCG | materiais PBR | CC0 | complemento da etapa A | pendente |
 | microsoft/Microsoft-Rocketbox | 115 avatares com esqueleto comum e centenas de animações (andar, parado, celular, sacola), em FBX; textura de 2048 px em TGA | MIT, Copyright (c) 2020 Microsoft (LICENSE.md lido no repositório) | etapa B | alcanço daqui; conversão FBX → GLB pendente |
 | @pmndrs/assets (npm) | HDRIs do Poly Haven em baixa resolução | CC0-1.0 (campo de licença do pacote) | reserva para a etapa A | conferido, não usado ainda |
@@ -213,3 +213,4 @@ Só entram aqui números medidos no computador do Victor.
 |---|---|---|
 | 27/12/2026 | v3 levada para `paulista/` | abre em azndgaf.github.io/paulista/ |
 | 27/12/2026 | marcas fictícias nas posições reais, mobiliário real, modo Ao vivo, correções da v3 | ver o relatório desta etapa na conversa |
+| 27/12/2026 | ROTEIRO.md, ARQUITETURA.md, CREDITOS.md e workflow de assets (primeiro lote do Poly Haven em `assets/`) | arquivos visíveis no repositório; nada muda na cena |

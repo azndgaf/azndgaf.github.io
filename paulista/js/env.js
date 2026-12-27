@@ -58,6 +58,7 @@ function derive(s){
     wind: [wx, wz],
   };
 }
+const TC = new THREE.Color();
 const NUM = ['day', 'cloud', 'rain', 'wet', 'fogAmt', 'dens', 'lampOn', 'halo', 'exposure', 'bloom', 'sunDisc'], VEC = ['sunDir', 'sunCol', 'zen', 'hor', 'fog', 'amb'];
 
 /* ---------- Open-Meteo ---------- */
@@ -100,7 +101,7 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
     U.sunDir.value.set(...cur.sunDir).normalize(); U.sunCol.value.setRGB(...cur.sunCol); U.wind.value.set(...tgt.wind);
     scene.fog.color.copy(U.fogColor.value); scene.fog.density = cur.dens;
     renderer.toneMappingExposure = cur.exposure; bloom.strength = cur.bloom;
-    hemi.intensity = .5; hemi.color.setRGB(.34, .25, .27).lerp(new THREE.Color(...cur.amb), cur.day); hemi.groundColor.setRGB(.05, .05, .07).lerp(new THREE.Color(.16, .15, .14), cur.day);
+    hemi.intensity = .5; hemi.color.setRGB(.34, .25, .27).lerp(TC.setRGB(...cur.amb), cur.day); hemi.groundColor.setRGB(.05, .05, .07).lerp(TC.setRGB(.16, .15, .14), cur.day);
     sun.position.set(...cur.sunDir).multiplyScalar(400); sun.color.setRGB(...cur.sunCol); sun.intensity = cur.day > .01 ? 1.1 : 0;
     for (const [m, base, dayK] of nightGlows) m.color.copy(base).multiplyScalar(mix(dayK, 1, cur.lampOn));
     for (const [m, base, dayK] of nightEmis) m.emissiveIntensity = base * mix(dayK, 1, cur.lampOn);

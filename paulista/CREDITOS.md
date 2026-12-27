@@ -19,10 +19,25 @@ estão em ROTEIRO.md, seção 4. Cada item novo é conferido arquivo por arquivo
 
 ## Arte
 
-Nesta versão, toda a geometria, as texturas e o som são gerados por código do próprio
-projeto. Não há modelos nem imagens de terceiros no repositório, além do que constar em
-`assets/manifest.json` (preenchido pelo workflow de download, com origem e licença de cada
-arquivo).
+Nesta versão, toda a geometria, as texturas em uso e o som são gerados por código do
+próprio projeto. Os únicos arquivos de terceiros no repositório são os da tabela abaixo.
+
+## Texturas e céus do Poly Haven (no repositório; entram na cena na etapa de luz e materiais)
+
+Baixados pelo workflow `paulista-assets` a partir de `assets/lista.json`. O Poly Haven publica
+todo o acervo em CC0, que não exige crédito; os autores estão listados por cortesia. O
+registro completo, com o endereço de cada arquivo, está em `assets/manifest.json`.
+
+| Pasta | Asset | Autores | Licença | Conferido em | Alterações |
+|---|---|---|---|---|---|
+| `assets/hdri/noite_urbana/` | [Rooftop Night](https://polyhaven.com/a/rooftop_night) | Greg Zaal | CC0 1.0 | 27/12/2026 (página de licença do Poly Haven e visualização de cada arquivo) | resolução de 1k, sem outras alterações |
+| `assets/hdri/dia_nublado/` | [Kloofendal Overcast (Pure Sky)](https://polyhaven.com/a/kloofendal_overcast_puresky) | Greg Zaal | CC0 1.0 | 27/12/2026 (página de licença do Poly Haven e visualização de cada arquivo) | resolução de 1k, sem outras alterações |
+| `assets/hdri/dia_sol/` | [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | Greg Zaal, Jarod Guest | CC0 1.0 | 27/12/2026 (página de licença do Poly Haven e visualização de cada arquivo) | resolução de 1k, sem outras alterações |
+| `assets/tex/asfalto/` | [Asphalt 02](https://polyhaven.com/a/asphalt_02) | Rob Tuytel | CC0 1.0 | 27/12/2026 (página de licença do Poly Haven e visualização de cada arquivo) | resolução de 1k, sem outras alterações |
+| `assets/tex/calcada/` | [Concrete Pavement](https://polyhaven.com/a/concrete_pavement) | Charlotte Baglioni | CC0 1.0 | 27/12/2026 (página de licença do Poly Haven e visualização de cada arquivo) | resolução de 1k, sem outras alterações |
+| `assets/tex/concreto/` | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Charlotte Baglioni, Dario Barresi | CC0 1.0 | 27/12/2026 (página de licença do Poly Haven e visualização de cada arquivo) | resolução de 1k, sem outras alterações |
+| `assets/tex/paralelepipedo/` | [Cobblestone Floor 08](https://polyhaven.com/a/cobblestone_floor_08) | Rob Tuytel | CC0 1.0 | 27/12/2026 (página de licença do Poly Haven e visualização de cada arquivo) | resolução de 1k, sem outras alterações |
+| `assets/tex/casca/` | [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) | Rob Tuytel | CC0 1.0 | 27/12/2026 (página de licença do Poly Haven e visualização de cada arquivo) | resolução de 1k, sem outras alterações |
 
 ## Marcas dos letreiros
 
