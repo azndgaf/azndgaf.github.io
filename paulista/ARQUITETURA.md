@@ -29,7 +29,7 @@ Parâmetros no endereço (podem ser combinados):
 | `debug=1` | abre o painel de depuração |
 | `bench=1` | roda o benchmark ao abrir |
 | `diag=1` | roda o diagnóstico ao abrir |
-| `sem=folhas,msaa` | desliga partes para medir o custo: `reflexo`, `bloom`, `efeitos`, `msaa`, `pos`, `chuva`, `halos`, `ceu`, `folhas`, `troncos`, `fachadas`, `carros`, `pedestres` |
+| `sem=folhas,msaa` | desliga partes para medir o custo: `reflexo`, `bloom`, `efeitos`, `aa`, `pos`, `chuva`, `halos`, `ceu`, `folhas`, `troncos`, `fachadas`, `carros`, `pedestres` |
 | `mouse=livre` | nunca trava o ponteiro; arrastar gira a câmera e os botões ficam sempre clicáveis |
 
 Exemplo: `?entrar=1&mouse=livre&debug=1&x=-88&z=-15.5&yaw=29&modo=seca&q=ultra&res=100`

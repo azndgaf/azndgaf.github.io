@@ -96,6 +96,7 @@ dpr 1,8, imagem de 2108×1334 a 100%): ver a seção 8. Conclusões do teste e o
 Etapas:
 - [x] 2.0 Desempenho: teto de resolução com nitidez, folhagem barata, CPU no painel, diagnóstico por partes. **Aguardando benchmark e diagnóstico.**
 - [x] 2.1 Postes em LED branco frio e céu noturno escuro (só cores)
+- [x] (a) MSAA trocado por SMAA; reflexo e bloom em meia resolução. Medido antes (Ultra, 2101×985): 20,4 ms de GPU no MASP, dos quais cerca de 12 eram MSAA. A medir depois.
 - [ ] 2.2 Texturas fotográficas no chão. Atenção à referência da Prefeitura: a calçada é placa grande de concreto moldado com filete de latão, então a textura de blocos baixada (`tex/calcada`) **não serve** para a calçada; usar concreto liso com juntas de latão. Asfalto com remendos, trincas, trilhas, óleo, bueiros em decal e faixas gastas; ciclovia desbotada com linha amarela, bordas brancas e pictogramas.
 - [ ] 2.3 HDRI nos reflexos (noite) e no céu (dia)
 - [ ] 2.4 Sombras em cascata no modo dia; sombra de contato e oclusão de ambiente em tela
@@ -261,7 +262,9 @@ Só entram aqui números medidos no computador do Victor.
 | fase 1 | benchmark (B), aba em foco, janela 1171×741, dpr 1,8, imagem 2108×1334 | | Ultra 29 a 31 fps, GPU 25 a 32 ms, mínimo de 9 fps no Trianon; Média 30 a 33 fps, GPU 21 a 27 ms; Baixa 31 a 38 fps, GPU 12 a 14 ms |
 | fase 1 | à mão, Ultra travado, resolução automática, em frente ao MASP | | 58 fps a 68%; quadro 17,2 ms; pior 1% 33,3 ms; GPU 15,3 ms; 144 draw calls; 1,06 mi de triângulos |
 | fase 1 | à mão, olhando para o Trianon (`?x=92&z=-15&yaw=0`) | | 20 fps a 60% |
-| etapa 2.0 | benchmark e diagnóstico | a medir | a medir |
+| etapa 2.0 | benchmark, dpr 1,8, monitor de 120 Hz, formato fps / GPU ms | | Ultra 1808×1144: MASP 30 / 21,6; vão 32 / 20,2; FIESP 37 / 19,1; Trianon 39 / 22,8; aérea 50 / 18,3. Média 1513×957: 56 a 68 fps, 12,7 a 16,1 ms. Baixa: 78 a 93 fps, 8,2 a 10,1 ms |
+| etapa 2.0 | diagnóstico no Ultra, 2101×985 | | MASP 20,4 ms: MSAA cerca de 12, reflexo 4, bloom 3; folhagem deixou de pesar. Trianon olhando a mata: 54,7 fps a 77% (antes 20 a 60%) |
+| (a) sem MSAA | benchmark | a medir | a medir (meta: até 10 ms de GPU no Ultra) |
 
 Orçamento por quadro no Ultra: 300 draw calls, 2 milhões de triângulos, 12 ms de GPU, 2 MP.
 Situação medida na fase 1: 144 draw calls e 1,06 mi de triângulos (dentro); GPU 25 a 32 ms a

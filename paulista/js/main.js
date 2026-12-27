@@ -10,6 +10,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 
 const T0 = performance.now();
 const STILL = !!window.__STILL__;
@@ -46,7 +47,7 @@ const life = makeLife(scene, GU, atmos);
 
 /* ---------- pós-processamento ---------- */
 const touch = matchMedia('(pointer:coarse)').matches;
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: touch ? 0 : 4 }));
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 }));      // sem MSAA: no teste real ele custava 12 dos 20 ms; o serrilhado é tratado pelo SMAA no fim
 composer.addPass(new RenderPass(scene, camera));
 // limita o brilho máximo antes do bloom, para um farol colado na câmera não estourar a tela inteira
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
@@ -83,6 +84,7 @@ const fx = new ShaderPass({
 });
 composer.addPass(fx);
 composer.addPass(new OutputPass());
+const smaa = new SMAAPass(4, 4); composer.addPass(smaa);                       // anti-serrilhado sobre a imagem final
 
 /* ---------- hora e tempo: Noite de chuva, Ao vivo e modos de teste ---------- */
 const env = makeEnv({ renderer, scene, hemi, sun, bloom: bloomPass, onText(o){
@@ -97,13 +99,15 @@ $('teste').addEventListener('change', (e) => { env.setMode(e.target.value || 'no
 /* ---------- qualidade e resolução dinâmica ---------- */
 // budget = pixels da imagem interna a 100%. O teto é 1080p (2,07 megapixels) mesmo em monitor de alta densidade:
 // acima disso a imagem é ampliada pelo navegador, com um filtro de nitidez no último passe.
-const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .4, taps: 4, rain: .3, drops: 0, cars: 16, trees: 26 }, med: { budget: 1.45e6, refl: 1024, rs: .5, taps: 6, rain: .6, drops: 1, cars: 34, trees: 36 }, ultra: { budget: 2.07e6, refl: 1536, rs: .6, taps: 9, rain: 1, drops: 1, cars: 34, trees: 46 } };
+const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .33, aa: 0, taps: 4, rain: .3, drops: 0, cars: 16, trees: 26 }, med: { budget: 1.45e6, refl: 768, rs: .4, aa: 1, taps: 6, rain: .6, drops: 1, cars: 34, trees: 36 }, ultra: { budget: 2.07e6, refl: 1024, rs: .45, aa: 1, taps: 9, rain: 1, drops: 1, cars: 34, trees: 46 } };
 let quality = touch ? 'low' : 'ultra', resScale = 1, manualQ = false, fixedRes = null;
 const QNAME = { low: 'Baixa', med: 'Média', ultra: 'Ultra' };
 function resize(){
   const w = Math.max(innerWidth, 2), h = Math.max(innerHeight, 2), q = QUAL[quality];
   const pr = Math.min(devicePixelRatio || 1, Math.sqrt(q.budget / (w * h))) * resScale;
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false); composer.setPixelRatio(pr); composer.setSize(w, h);
+  bloomPass.setSize(Math.round(w * pr / 2), Math.round(h * pr / 2));       // brilho em meia resolução
+  smaa.enabled = !!q.aa && !desligadas.includes('aa');
   camera.aspect = w / h; camera.updateProjectionMatrix();
   // reflexo em meia resolução da tela: o borrão do asfalto esconde a diferença e o custo cai pela metade
   const rw = Math.max(256, Math.min(q.refl, Math.round(w * pr * q.rs))); ground.getRenderTarget().setSize(rw, Math.max(128, Math.round(rw * Math.min(1, h / w))));
@@ -307,14 +311,14 @@ let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A p
 const gl = renderer.getContext(), tq = gl.getExtension && gl.getExtension('EXT_disjoint_timer_query_webgl2');
 let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto = false; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, cpu: null, lost: false }, desligadas = [];
 // diagnóstico: desliga uma parte da cena ou do pós-processamento para medir quanto ela custa (?sem=a,b ou Shift+B)
-const PARTES = ['reflexo', 'bloom', 'efeitos', 'msaa', 'pos', 'chuva', 'halos', 'ceu', 'folhas', 'troncos', 'fachadas', 'carros', 'pedestres'];
+const PARTES = ['reflexo', 'bloom', 'efeitos', 'aa', 'pos', 'chuva', 'halos', 'ceu', 'folhas', 'troncos', 'fachadas', 'carros', 'pedestres'];
 const mirrorRender = ground.onBeforeRender;
 function parte(nome, ligada){
   const i = desligadas.indexOf(nome); if (ligada && i >= 0) desligadas.splice(i, 1); else if (!ligada && i < 0) desligadas.push(nome);
   if (nome === 'reflexo') ground.onBeforeRender = ligada ? mirrorRender : () => {};
   else if (nome === 'bloom') bloomPass.enabled = ligada;
   else if (nome === 'efeitos') fx.enabled = ligada;
-  else if (nome === 'msaa'){ for (const rt of [composer.renderTarget1, composer.renderTarget2]){ rt.samples = ligada && !touch ? 4 : 0; rt.dispose(); } }
+  else if (nome === 'aa') smaa.enabled = ligada && !!QUAL[quality].aa;
   else if (nome === 'pos') direto = !ligada;
   else scene.traverse((o) => { if (o.userData.part === nome){ if (!ligada){ if (o.userData.mask === undefined) o.userData.mask = o.layers.mask; o.layers.mask = 0; } else if (o.userData.mask !== undefined){ o.layers.mask = o.userData.mask; delete o.userData.mask; } } });
 }
