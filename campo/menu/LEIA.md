@@ -67,3 +67,5 @@ Título: "Cr1me Hed1ondo" com uma munição de fuzil no lugar de cada I (duas ba
 Protótipo 3 (20:35): a munição do título agora é `municao-762.png` (348x1866, fundo transparente), imagem nossa calculada do perfil real do cartucho 7,62x51, com latão, cobre e luz de estúdio. O Victor pediu "uma munição real na letra". Usar esta no lugar do desenho em SVG.
 
 20:34: o Victor tirou o "011" depois de São Paulo. O subtítulo é só "São Paulo", na largura do título.
+
+20:34, decisão final do Victor: o título é SÓ "Cr1me Hed1ondo" com as munições. Sem "São Paulo", sem 011 e sem o 0 em cima.
