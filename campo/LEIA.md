@@ -19,6 +19,7 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 | `sinalizacao-e-pixo.md` | Placa de rua no padrão da CET, nome da rua na tela, minimapa giratório e regras da pixação com grupos inventados | a cidade toda |
 | `menu/` | Título, capa e menu do jogo: especificação (`LEIA.md`) e protótipo que roda (`index.html`) | o jogo |
 | `fisica-rodas-agua.md` | Rodas, capacete, pintura, asfalto com relevo e poças, física de pessoas e veículos | o jogo |
+| `interacao-celular-armas.md` | Voz do jogador, diálogo em três etapas, gente ao telefone, celular com aplicativos, denúncia de crime, armas e comerciante | o jogo |
 | `PENDENTE.md` | O que falta levantar, na ordem | |
 
 ## Formato de um lote
