@@ -59,6 +59,8 @@ seção 8.
 | 35 | V: vozes posicionais geradas com Kokoro ou Piper, banco de falas originais, comportamentos | anotado; fase 3, depois de modelos e caminhada |
 | 36 | W: 1% ao celular e 1% digitando (taxas em JSON), bicicletas esparsas, tecla E para qualquer veículo, ficha física por veículo | anotado |
 | 37 | X: veículos de serviço com taxas definidas (polícia 2%, ambulância 2%, funerário 0,5%, três vans de entrega 2% cada) e marcas fictícias | anotado; item (e) |
+| 38 | Y: vozes pelo ElevenLabs via workflow, primeiras falas, pessoas em situação de rua com dignidade, roubos como evento raro | workflow `paulista-vozes` e `data/falas.json` (31 falas, meta 150) feitos, **não testados** (falta a chave); taxas em `data/eventos_rua.json` e `data/comportamento.json`; o resto na fase 10 |
+| 39 | Z: roubo 70% a pé, 20% de moto, 10% de carro; meta de 25 variações por tipo | taxas gravadas em `data/eventos_rua.json`; fase 10 |
 
 ---
 
@@ -275,7 +277,8 @@ Só entram aqui números medidos no computador do Victor.
 | fase 1 | à mão, olhando para o Trianon (`?x=92&z=-15&yaw=0`) | | 20 fps a 60% |
 | etapa 2.0 | benchmark, dpr 1,8, monitor de 120 Hz, formato fps / GPU ms | | Ultra 1808×1144: MASP 30 / 21,6; vão 32 / 20,2; FIESP 37 / 19,1; Trianon 39 / 22,8; aérea 50 / 18,3. Média 1513×957: 56 a 68 fps, 12,7 a 16,1 ms. Baixa: 78 a 93 fps, 8,2 a 10,1 ms |
 | etapa 2.0 | diagnóstico no Ultra, 2101×985 | | MASP 20,4 ms: MSAA cerca de 12, reflexo 4, bloom 3; folhagem deixou de pesar. Trianon olhando a mata: 54,7 fps a 77% (antes 20 a 60%) |
-| (a) sem MSAA | benchmark | a medir | a medir (meta: até 10 ms de GPU no Ultra) |
+| (a)+(b)+(c) | benchmark, janela 1600×750, formato GPU ms / CPU ms (fps não vale: aba limitada a 30 pelo navegador) | | Ultra 2101×985: MASP 11,3 / 4,2; vão 10,6 / 5,7; FIESP 13,9 / 4,5; Trianon 18,2 / 4,9; aérea 14,0 / 5,6. Média 1758×824: 11,0 a 13,1 ms. Baixa 1423×667: 7,8 a 8,9 ms. Média igual ou mais cara que o Ultra no MASP e no vão: sem explicação ainda |
+| (d) pessoas | benchmark | a medir | a medir |
 
 Orçamento por quadro no Ultra: 300 draw calls, 2 milhões de triângulos, 12 ms de GPU, 2 MP.
 Situação medida na fase 1: 144 draw calls e 1,06 mi de triângulos (dentro); GPU 25 a 32 ms a

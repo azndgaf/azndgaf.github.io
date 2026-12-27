@@ -1,0 +1,266 @@
+{
+ "comentario": "Falas originais do projeto (primeira leva; a meta é 150). Reticências são a pausa de quem ouve o outro lado. Nenhuma fala cita pessoa real.",
+ "vozes_por_fala": 2,
+ "falas": [
+  {
+   "id": "tel_chegando",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Alô? Oi, tô chegando, tô aqui na Paulista já... não, o metrô tava parado... cinco minutinhos."
+  },
+  {
+   "id": "tel_mae_almoco",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Mãe, eu já almocei... já, mãe... arroz, feijão e bife... tá bom, eu levo o casaco."
+  },
+  {
+   "id": "tel_reuniao",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Não, a reunião é às três... três, não duas... então remarca, ué."
+  },
+  {
+   "id": "tel_museu",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Cê tá onde?... Em frente ao museu?... Eu também tô em frente ao museu!... De que lado?"
+  },
+  {
+   "id": "tel_boleto",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "O boleto vence hoje, cara... hoje... eu sei que é sexta."
+  },
+  {
+   "id": "tel_motoboy",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "O motoboy disse que já saiu... faz quarenta minutos que ele já saiu."
+  },
+  {
+   "id": "tel_pao",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Amor, quer que eu leve pão?... Francês ou de forma?... Os dois não, né."
+  },
+  {
+   "id": "tel_pix",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Passa o Pix que eu te mando agora... não, a chave é o celular."
+  },
+  {
+   "id": "tel_jogo",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Meu, cê viu o jogo ontem?... Que gol perdido foi aquele... não dá."
+  },
+  {
+   "id": "tel_internet",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Fala pro chefe que caiu a internet... caiu aqui também... pois é, coincidência."
+  },
+  {
+   "id": "tel_estacao",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Eu falei pra descer na Trianon, não na Consolação... agora anda, ué."
+  },
+  {
+   "id": "tel_vo",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Vó, aperta o botão verde... o verde, vó... isso, agora eu tô te vendo."
+  },
+  {
+   "id": "tel_chuva",
+   "tipo": "telefone",
+   "contexto": [
+    "chuva"
+   ],
+   "texto": "Não vou conseguir, tá um dilúvio... tô debaixo da marquise esperando passar."
+  },
+  {
+   "id": "tel_calor",
+   "tipo": "telefone",
+   "contexto": [
+    "calor"
+   ],
+   "texto": "Trinta graus e eu de blusa de frio, saí de casa era inverno."
+  },
+  {
+   "id": "dup_almoco",
+   "tipo": "dupla",
+   "contexto": [
+    "almoco"
+   ],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Vamo almoçar onde?"
+    },
+    {
+     "quem": "B",
+     "texto": "No quilo de sempre."
+    },
+    {
+     "quem": "A",
+     "texto": "De novo?"
+    },
+    {
+     "quem": "B",
+     "texto": "É bom e é perto."
+    }
+   ]
+  },
+  {
+   "id": "dup_fila",
+   "tipo": "dupla",
+   "contexto": [],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Essa fila é pra quê?"
+    },
+    {
+     "quem": "B",
+     "texto": "Não sei, mas se tem fila deve ser bom."
+    }
+   ]
+  },
+  {
+   "id": "dup_guarda_chuva",
+   "tipo": "dupla",
+   "contexto": [
+    "chuva"
+   ],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Cê trouxe guarda-chuva?"
+    },
+    {
+     "quem": "B",
+     "texto": "Trouxe. Tá em casa."
+    }
+   ]
+  },
+  {
+   "id": "dup_bike",
+   "tipo": "dupla",
+   "contexto": [],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Domingo fecha a avenida, vamo de bike?"
+    },
+    {
+     "quem": "B",
+     "texto": "Se não chover. Vai chover."
+    }
+   ]
+  },
+  {
+   "id": "dup_cafe",
+   "tipo": "dupla",
+   "contexto": [],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Quanto tá o café ali?"
+    },
+    {
+     "quem": "B",
+     "texto": "Mais caro que o almoço."
+    }
+   ]
+  },
+  {
+   "id": "dup_onibus",
+   "tipo": "dupla",
+   "contexto": [
+    "ponto_onibus"
+   ],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "O ônibus passou?"
+    },
+    {
+     "quem": "B",
+     "texto": "Passaram três. Nenhum era o nosso."
+    }
+   ]
+  },
+  {
+   "id": "amb_agua",
+   "tipo": "ambulante",
+   "contexto": [],
+   "texto": "Olha a água, água gelada!"
+  },
+  {
+   "id": "amb_chuva",
+   "tipo": "ambulante",
+   "contexto": [
+    "chuva"
+   ],
+   "texto": "Guarda-chuva, capa de chuva, olha a chuva aí!"
+  },
+  {
+   "id": "amb_milho",
+   "tipo": "ambulante",
+   "contexto": [],
+   "texto": "Milho verde, pamonha, tá quentinho!"
+  },
+  {
+   "id": "amb_capinha",
+   "tipo": "ambulante",
+   "contexto": [],
+   "texto": "Capinha, película, carregador!"
+  },
+  {
+   "id": "ent_endereco",
+   "tipo": "entregador",
+   "contexto": [],
+   "texto": "Paulista mil quatrocentos e noventa e nove... é do outro lado, claro."
+  },
+  {
+   "id": "tur_museu",
+   "tipo": "turista",
+   "contexto": [],
+   "texto": "Com licença, o museu é esse prédio vermelho?"
+  },
+  {
+   "id": "esb_reclama",
+   "tipo": "esbarrao",
+   "contexto": [],
+   "texto": "Ô, olha por onde anda!"
+  },
+  {
+   "id": "esb_desculpa",
+   "tipo": "esbarrao",
+   "contexto": [],
+   "texto": "Opa, foi mal."
+  },
+  {
+   "id": "rua_trocado",
+   "tipo": "pedido",
+   "contexto": [],
+   "texto": "Moço, tem um trocado pra um café?"
+  },
+  {
+   "id": "rua_bencao",
+   "tipo": "pedido",
+   "contexto": [],
+   "texto": "Deus abençoe, bom dia."
+  },
+  {
+   "id": "roubo_vitima",
+   "tipo": "roubo",
+   "contexto": [],
+   "texto": "Ei, meu celular! Pega ladrão!"
+  }
+ ]
+}

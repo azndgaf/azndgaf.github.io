@@ -1,0 +1,14 @@
+{
+ "comentario": "Eventos raros de rua, com as taxas definidas pelo Victor. A leitura 'sorteio a cada minuto de jogo' é do testador e ainda precisa da confirmação dele. A aparência do ladrão sai do conjunto geral de pedestres. Ainda não são lidos pelo jogo.",
+ "intervalo_do_sorteio_s": 60,
+ "roubo": {
+  "chance_de_ver": 0.001,
+  "chance_contra_o_jogador": 0.0008,
+  "metodo": {
+   "a_pe": 0.7,
+   "de_moto": 0.2,
+   "de_carro": 0.1
+  },
+  "meta_de_variacoes_por_metodo": 25
+ }
+}

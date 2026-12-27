@@ -411,6 +411,10 @@ async function runBench(){
     bench.lost ? 'ATENÇÃO: a aba perdeu o foco ou ficou oculta durante o teste. Estes números NÃO valem; repita com a aba na frente.' : 'Aba em foco durante todo o teste.',
     'preset   ponto     imagem       fps médio   fps mínimo   intervalo   GPU       CPU'];
   for (const r of rows) lines.push(`${r.preset.padEnd(8)} ${r.ponto.padEnd(9)} ${(r.mp.x + '×' + r.mp.y).padEnd(11)} ${r.fps.toFixed(1).padStart(7)}     ${r.min.toFixed(1).padStart(7)}     ${r.med.toFixed(1).padStart(5)} ms   ${r.gpu === null ? '   —   ' : r.gpu.toFixed(1).padStart(5) + ' ms'}   ${r.cpu === null ? '—' : r.cpu.toFixed(1) + ' ms'}`);
+  // limite externo: o navegador segura a animação em cerca de 30 quadros quando a aba não é a que está de fato na tela, mesmo dizendo que tem foco
+  const ext = rows.filter((r) => r.med > 30 && r.med < 37 && (r.gpu ?? 99) + (r.cpu ?? 99) < 20).length;
+  if (ext >= rows.length / 2) lines.splice(2, 0, 'AVISO: LIMITE EXTERNO DE CERCA DE 30 FPS. O intervalo entre quadros ficou em 33 ms com GPU + CPU abaixo de 20 ms: o navegador está segurando a animação (aba fora da tela). O fps desta rodada não vale; julgue por GPU + CPU.');
+  window.__bench.limiteExterno = ext >= rows.length / 2;
   lines.push('O fps nunca passa da taxa do monitor; quando ele encosta nela, compare pelo tempo de GPU (16,6 ms = 60 fps).', 'Tecla B repete. Tecla H esconde os painéis. Os mesmos números ficam em window.__bench.');
   el.textContent = lines.join('\n');
 }

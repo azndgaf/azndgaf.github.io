@@ -1,0 +1,8 @@
+{
+ "comentario": "Taxas definidas pelo Victor, para ajustar depois de comparar com vídeo real. Ainda não são lidas pelo jogo.",
+ "pedestres": {
+  "falando_ao_celular": 0.01,
+  "digitando_no_celular": 0.01,
+  "duplas_conversando": 0.04
+ }
+}
