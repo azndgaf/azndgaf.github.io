@@ -1,9 +1,9 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js?v=23';
-import { OSM } from './osm.js?v=23';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=23';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js?v=24';
+import { OSM } from './osm.js?v=24';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=24';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=23';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=24';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.

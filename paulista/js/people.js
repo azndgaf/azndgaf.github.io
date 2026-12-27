@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=23';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=24';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -102,9 +102,13 @@ export async function makePeople(scene, peds){
     // A área de cada retrato é definida NO ALVO (atlas.viewport), em pontos do atlas. Antes eu usava renderer.setViewport, que multiplica pela
     // proporção de pontos da tela: com ela diferente de 1 (o caso do monitor do Victor, 0,65) os retratos caíam fora do lugar e a pessoa de longe sumia.
     const cena = new THREE.Scene(), cam = new THREE.OrthographicCamera(-.5, .5, 2, 0, .1, 10); cam.layers.enableAll(); const I = new THREE.Matrix4(), cor = new THREE.Color();
-    const noAtlas = (fn) => { const rtAntes = renderer.getRenderTarget(), aAntes = renderer.getClearAlpha(), auto = renderer.autoClear; renderer.getClearColor(cor);
+    // tudo o que o desenho do retrato mexe no renderizador é guardado antes e devolvido depois, mesmo se der erro no meio: alvo, área e recorte da tela, cor de limpeza, limpeza automática.
+    // (v18 a v22 deixavam a área de desenho da tela do tamanho de um retrato: a imagem do jogo aparecia espremida num canto até a janela mudar de tamanho)
+    const vpAntes = new THREE.Vector4(), scAntes = new THREE.Vector4();
+    const noAtlas = (fn) => { const rtAntes = renderer.getRenderTarget(), aAntes = renderer.getClearAlpha(), auto = renderer.autoClear, stAntes = renderer.getScissorTest(); renderer.getClearColor(cor); renderer.getViewport(vpAntes); renderer.getScissor(scAntes);
       renderer.setClearColor(0x000000, 0); renderer.autoClear = false;
-      try { fn(); } finally { atlas.viewport.set(0, 0, atlas.width, atlas.height); atlas.scissor.set(0, 0, atlas.width, atlas.height); atlas.scissorTest = false; renderer.setRenderTarget(rtAntes); renderer.setClearColor(cor, aAntes); renderer.autoClear = auto; } };
+      try { fn(); } finally { atlas.viewport.set(0, 0, atlas.width, atlas.height); atlas.scissor.set(0, 0, atlas.width, atlas.height); atlas.scissorTest = false;
+        renderer.setViewport(vpAntes); renderer.setScissor(scAntes); renderer.setScissorTest(stAntes); renderer.setRenderTarget(rtAntes); renderer.setClearColor(cor, aAntes); renderer.autoClear = auto; } };
     noAtlas(() => { atlas.viewport.set(0, 0, atlas.width, atlas.height); atlas.scissorTest = false; renderer.setRenderTarget(atlas); renderer.clear(); });
     for (let a = 0; a < AVATARS.length; a++){
       noAtlas(() => {

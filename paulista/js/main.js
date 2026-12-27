@@ -1,12 +1,12 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=23';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=23';
-import { makeEnv, MODES } from './env.js?v=23';
-import { assetsReady } from './assets.js?v=23';
-import { buildCity, vents, updateTrees } from './city.js?v=23';
-import { makeGround } from './ground.js?v=23';
-import { makeAtmosphere } from './atmos.js?v=23';
-import { makeLife } from './life.js?v=23';
+import { makeSunShadow } from './shadow.js?v=24';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=24';
+import { makeEnv, MODES } from './env.js?v=24';
+import { assetsReady } from './assets.js?v=24';
+import { buildCity, vents, updateTrees } from './city.js?v=24';
+import { makeGround } from './ground.js?v=24';
+import { makeAtmosphere } from './atmos.js?v=24';
+import { makeLife } from './life.js?v=24';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -215,6 +215,7 @@ addEventListener('keydown', (e) => {
     else if (e.code === 'KeyT'){ manualQ = !manualQ; resize(); toast(manualQ ? `Qualidade travada em ${QNAME[quality]}` : 'Qualidade automática ligada'); }
     else if (e.code === 'Digit7') { setQuality('low', true); toast('Qualidade travada em Baixa'); } else if (e.code === 'Digit8') { setQuality('med', true); toast('Qualidade travada em Média'); } else if (e.code === 'Digit9') { setQuality('ultra', true); toast('Qualidade travada em Ultra'); }
     else if (e.code === 'KeyG') setDebug(!debugOn);
+    else if (e.code === 'KeyR') mostraAtlas();
     else if (e.code === 'KeyH') document.body.classList.toggle('nohud');
     else if (e.code === 'KeyB'){ if (e.shiftKey) runDiag(); else runBench(); }
     else if (e.code === 'KeyU'){ history.replaceState(null, '', viewURL()); toast('Endereço desta vista gravado na barra do navegador'); }
@@ -407,6 +408,19 @@ function debugText(){
   ].join('\n');
 }
 let dbgCalls = 0, dbgTris = 0;
+// tecla R: mostra na tela o atlas de retratos das pessoas de longe, como está na placa de vídeo, com a conta de células vazias
+function mostraAtlas(){
+  let c = document.getElementById('atlasVer'); if (c){ c.remove(); return; }
+  const pp = life.people; c = document.createElement('div'); c.id = 'atlasVer'; c.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:70;background:#000c;border:1px solid #fff4;border-radius:8px;padding:8px;color:#ddd;font:12px system-ui;max-width:min(70vw,720px)';
+  if (!pp || !pp.assado){ c.textContent = pp ? 'Retratos ainda sendo montados. Aperte R de novo em alguns segundos.' : 'Os avatares ainda não chegaram. Aperte R de novo em alguns segundos.'; document.body.appendChild(c); return; }
+  const a = pp.atlas, buf = new Uint8Array(a.width * a.height * 4); renderer.readRenderTargetPixels(a, 0, 0, a.width, a.height, buf);
+  const cv = document.createElement('canvas'); cv.width = a.width; cv.height = a.height; cv.style.cssText = 'display:block;width:100%;height:auto;background:repeating-conic-gradient(#333 0 25%,#555 0 50%) 0 0/16px 16px';
+  const g = cv.getContext('2d'), im = g.createImageData(a.width, a.height); for (let y = 0; y < a.height; y++) im.data.set(buf.subarray((a.height - 1 - y) * a.width * 4, (a.height - y) * a.width * 4), y * a.width * 4); g.putImageData(im, 0, 0);
+  const n = pp.avatares.length * 4; let vazias = 0; for (let k = 0; k < n; k++){ const x0 = (k % 8) * 128, y0 = a.height - (Math.floor(k / 8) + 1) * 256; let q = 0; for (let y = 0; y < 256; y += 8) for (let x = 0; x < 128; x += 8) if (buf[((y0 + y) * a.width + x0 + x) * 4 + 3] > 127) q++; if (q < 26) vazias++; }
+  const t = document.createElement('div'); t.id = 'atlasTxt'; t.textContent = `Retratos de longe: ${a.width}×${a.height} pontos · ${n} células (${pp.avatares.length} avatares × 4 lados) · vazias: ${vazias} · proporção de pontos da tela ${renderer.getPixelRatio().toFixed(2)} · R fecha`;
+  c.appendChild(t); c.appendChild(cv); document.body.appendChild(c);
+}
+window.__atlas = mostraAtlas;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // benchmark: percorre os cinco pontos de teleporte em cada preset, com resolução travada em 100%, e mostra fps médio e mínimo
 async function runBench(){
