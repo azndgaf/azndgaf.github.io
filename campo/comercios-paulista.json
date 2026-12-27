@@ -1,0 +1,4713 @@
+{
+"sobre": "Pontos do OpenStreetMap num corredor de 85 m de cada lado do eixo da Avenida Paulista, do começo (Paraíso) ao fim (Consolação). Servem para saber QUE TIPO de comércio ou equipamento existe em cada ponto. O nome real é só referência: no jogo toda empresa vira marca fictícia com cores próprias; museu, parque, metrô, centros culturais públicos e órgãos públicos mantêm o nome. Nomes de consultório e escritório de profissional liberal foram deixados em branco.",
+"fonte": "© colaboradores do OpenStreetMap, licença ODbL; consulta Overpass em 2026-12-27",
+"origem": {
+"lat": -23.56167,
+"lng": -46.65614,
+"rumo_do_eixo_graus": 312
+},
+"como_ler": "x_m: metros ao longo do eixo a partir do MASP, positivo no sentido da Consolação. afastamento_m: metros para o lado, positivo = lado par (MASP), negativo = lado ímpar (parque). Ponto com afastamento maior que 45 m costuma estar dentro de galeria, shopping ou numa transversal.",
+"total": 470,
+"pontos": [
+{
+"x_m": -1759,
+"afastamento_m": -10,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú",
+"lat": -23.572316,
+"lng": -46.643397
+},
+{
+"x_m": -1704,
+"afastamento_m": 34,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Kyoto Oriental Fast Food",
+"lat": -23.571691,
+"lng": -46.643509
+},
+{
+"x_m": -1687,
+"afastamento_m": 35,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Ponto Chic",
+"lat": -23.571582,
+"lng": -46.643627
+},
+{
+"x_m": -1668,
+"afastamento_m": -64,
+"lado": "impar",
+"tipo_osm": "shop=hairdresser",
+"categoria_no_jogo": "salão",
+"nome_real": "Maria Bonita",
+"lat": -23.572129,
+"lng": -46.644414
+},
+{
+"x_m": -1667,
+"afastamento_m": -5,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Farma Ponte",
+"lat": -23.571729,
+"lng": -46.644035
+},
+{
+"x_m": -1665,
+"afastamento_m": 62,
+"lado": "par",
+"tipo_osm": "shop=beauty",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "maison depil",
+"lat": -23.57127,
+"lng": -46.64361
+},
+{
+"x_m": -1665,
+"afastamento_m": 80,
+"lado": "par",
+"tipo_osm": "shop=cosmetics",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Natura",
+"lat": -23.571149,
+"lng": -46.643492
+},
+{
+"x_m": -1662,
+"afastamento_m": -61,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "98 Cafeteria e Fast Food",
+"lat": -23.572073,
+"lng": -46.644438
+},
+{
+"x_m": -1658,
+"afastamento_m": -52,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Estação HCor",
+"lat": -23.571989,
+"lng": -46.644408
+},
+{
+"x_m": -1657,
+"afastamento_m": -26,
+"lado": "impar",
+"tipo_osm": "amenity=post_office",
+"categoria_no_jogo": "serviços",
+"nome_real": "AC Rafael de Barros",
+"lat": -23.571809,
+"lng": -46.644245
+},
+{
+"x_m": -1653,
+"afastamento_m": -55,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Ragazzo Express",
+"lat": -23.571979,
+"lng": -46.644464
+},
+{
+"x_m": -1642,
+"afastamento_m": -65,
+"lado": "impar",
+"tipo_osm": "shop=optician",
+"categoria_no_jogo": "ótica",
+"nome_real": "Óticas DigiMax",
+"lat": -23.57198,
+"lng": -46.64461
+},
+{
+"x_m": -1641,
+"afastamento_m": -68,
+"lado": "impar",
+"tipo_osm": "amenity=bar",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Cheers Cocktail Bar",
+"lat": -23.571994,
+"lng": -46.644637
+},
+{
+"x_m": -1640,
+"afastamento_m": -10,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Praça Oswaldo Cruz",
+"lat": -23.5716,
+"lng": -46.644264
+},
+{
+"x_m": -1640,
+"afastamento_m": -71,
+"lado": "impar",
+"tipo_osm": "shop=chocolate",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Cacau Show",
+"lat": -23.572008,
+"lng": -46.644664
+},
+{
+"x_m": -1636,
+"afastamento_m": 78,
+"lado": "par",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "",
+"lat": -23.570988,
+"lng": -46.643716
+},
+{
+"x_m": -1631,
+"afastamento_m": 83,
+"lado": "par",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "",
+"lat": -23.570925,
+"lng": -46.64372
+},
+{
+"x_m": -1617,
+"afastamento_m": -17,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.571509,
+"lng": -46.644477
+},
+{
+"x_m": -1602,
+"afastamento_m": 57,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.570924,
+"lng": -46.644101
+},
+{
+"x_m": -1598,
+"afastamento_m": 57,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.5709,
+"lng": -46.644131
+},
+{
+"x_m": -1594,
+"afastamento_m": -13,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú",
+"lat": -23.571344,
+"lng": -46.644619
+},
+{
+"x_m": -1589,
+"afastamento_m": 76,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "intimität",
+"lat": -23.570719,
+"lng": -46.644071
+},
+{
+"x_m": -1589,
+"afastamento_m": 67,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "intimität kids",
+"lat": -23.570779,
+"lng": -46.64413
+},
+{
+"x_m": -1583,
+"afastamento_m": 53,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Banco Santander",
+"lat": -23.570837,
+"lng": -46.644266
+},
+{
+"x_m": -1564,
+"afastamento_m": 51,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.570736,
+"lng": -46.644417
+},
+{
+"x_m": -1554,
+"afastamento_m": 44,
+"lado": "par",
+"tipo_osm": "amenity=arts_centre",
+"categoria_no_jogo": "cultura",
+"nome_real": "Japan House",
+"lat": -23.570722,
+"lng": -46.644536
+},
+{
+"x_m": -1549,
+"afastamento_m": 44,
+"lado": "par",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Japan House",
+"lat": -23.570692,
+"lng": -46.644573
+},
+{
+"x_m": -1548,
+"afastamento_m": 54,
+"lado": "par",
+"tipo_osm": "amenity=drinking_water",
+"categoria_no_jogo": "bebedouro",
+"nome_real": "",
+"lat": -23.570619,
+"lng": -46.644514
+},
+{
+"x_m": -1545,
+"afastamento_m": -68,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Casa das Rosas Ristoro",
+"lat": -23.571416,
+"lng": -46.645336
+},
+{
+"x_m": -1544,
+"afastamento_m": 44,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Japan House",
+"lat": -23.570662,
+"lng": -46.644609
+},
+{
+"x_m": -1543,
+"afastamento_m": 66,
+"lado": "par",
+"tipo_osm": "tourism=artwork",
+"categoria_no_jogo": "arte ou atração",
+"nome_real": "Sem título",
+"lat": -23.570509,
+"lng": -46.644472
+},
+{
+"x_m": -1538,
+"afastamento_m": 44,
+"lado": "par",
+"tipo_osm": "amenity=library",
+"categoria_no_jogo": "cultura",
+"nome_real": "Fundação Japão",
+"lat": -23.570626,
+"lng": -46.644653
+},
+{
+"x_m": -1535,
+"afastamento_m": -20,
+"lado": "impar",
+"tipo_osm": "shop=books",
+"categoria_no_jogo": "livraria",
+"nome_real": "Giostri Livraria",
+"lat": -23.571036,
+"lng": -46.645094
+},
+{
+"x_m": -1534,
+"afastamento_m": 31,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.570689,
+"lng": -46.644767
+},
+{
+"x_m": -1533,
+"afastamento_m": -32,
+"lado": "impar",
+"tipo_osm": "amenity=arts_centre",
+"categoria_no_jogo": "cultura",
+"nome_real": "CASA DAS ROSAS",
+"lat": -23.571104,
+"lng": -46.645187
+},
+{
+"x_m": -1530,
+"afastamento_m": 44,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Bradesco",
+"lat": -23.570578,
+"lng": -46.644711
+},
+{
+"x_m": -1504,
+"afastamento_m": 37,
+"lado": "par",
+"tipo_osm": "office=it",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "BR⚡LN Clube",
+"lat": -23.570468,
+"lng": -46.644946
+},
+{
+"x_m": -1467,
+"afastamento_m": -45,
+"lado": "impar",
+"tipo_osm": "amenity=theatre",
+"categoria_no_jogo": "cultura",
+"nome_real": "Treato Sesc Avenida Paulista",
+"lat": -23.570794,
+"lng": -46.645753
+},
+{
+"x_m": -1466,
+"afastamento_m": -32,
+"lado": "impar",
+"tipo_osm": "amenity=college",
+"categoria_no_jogo": "ensino",
+"nome_real": "Cursos SESC",
+"lat": -23.570701,
+"lng": -46.645675
+},
+{
+"x_m": -1464,
+"afastamento_m": -23,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Cafeteria do SESC",
+"lat": -23.570629,
+"lng": -46.645631
+},
+{
+"x_m": -1461,
+"afastamento_m": -30,
+"lado": "impar",
+"tipo_osm": "amenity=library",
+"categoria_no_jogo": "cultura",
+"nome_real": "Biblioteca do SESC",
+"lat": -23.570657,
+"lng": -46.645698
+},
+{
+"x_m": -1458,
+"afastamento_m": 24,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  200",
+"lat": -23.570279,
+"lng": -46.645366
+},
+{
+"x_m": -1458,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "amenity=toy_library",
+"categoria_no_jogo": "cultura",
+"nome_real": "Espaço Crianças - SESC",
+"lat": -23.570673,
+"lng": -46.645753
+},
+{
+"x_m": -1456,
+"afastamento_m": -25,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Comedoria SESC",
+"lat": -23.570594,
+"lng": -46.645702
+},
+{
+"x_m": -1454,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "tourism=viewpoint",
+"categoria_no_jogo": "arte ou atração",
+"nome_real": "",
+"lat": -23.570515,
+"lng": -46.645651
+},
+{
+"x_m": -1446,
+"afastamento_m": 35,
+"lado": "par",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "",
+"lat": -23.570133,
+"lng": -46.645382
+},
+{
+"x_m": -1440,
+"afastamento_m": 34,
+"lado": "par",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "",
+"lat": -23.570103,
+"lng": -46.645432
+},
+{
+"x_m": -1438,
+"afastamento_m": -32,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Itaú Cultural",
+"lat": -23.570532,
+"lng": -46.645879
+},
+{
+"x_m": -1432,
+"afastamento_m": -65,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "Vaz",
+"lat": -23.570717,
+"lng": -46.646139
+},
+{
+"x_m": -1431,
+"afastamento_m": -32,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Café IC",
+"lat": -23.57049,
+"lng": -46.64593
+},
+{
+"x_m": -1426,
+"afastamento_m": 77,
+"lado": "par",
+"tipo_osm": "amenity=place_of_worship",
+"categoria_no_jogo": "igreja",
+"nome_real": "Santa Catarina de Siena",
+"lat": -23.569732,
+"lng": -46.645252
+},
+{
+"x_m": -1413,
+"afastamento_m": 29,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.569974,
+"lng": -46.645661
+},
+{
+"x_m": -1413,
+"afastamento_m": -7,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.570215,
+"lng": -46.645897
+},
+{
+"x_m": -1400,
+"afastamento_m": -9,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  171",
+"lat": -23.57015,
+"lng": -46.646005
+},
+{
+"x_m": -1372,
+"afastamento_m": -7,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca 5° Avenida",
+"lat": -23.569968,
+"lng": -46.646196
+},
+{
+"x_m": -1362,
+"afastamento_m": -7,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.569908,
+"lng": -46.646269
+},
+{
+"x_m": -1361,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "shop=medical_supply",
+"categoria_no_jogo": "loja geral",
+"nome_real": "Retatrutide Comprar",
+"lat": -23.570042,
+"lng": -46.646414
+},
+{
+"x_m": -1327,
+"afastamento_m": 72,
+"lado": "par",
+"tipo_osm": "amenity=taxi",
+"categoria_no_jogo": "ponto de táxi",
+"nome_real": "Ponto de Táxi 230",
+"lat": -23.56917,
+"lng": -46.646005
+},
+{
+"x_m": -1310,
+"afastamento_m": -23,
+"lado": "impar",
+"tipo_osm": "tourism=artwork",
+"categoria_no_jogo": "arte ou atração",
+"nome_real": "",
+"lat": -23.569702,
+"lng": -46.646752
+},
+{
+"x_m": -1307,
+"afastamento_m": -78,
+"lado": "impar",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "Garageinn",
+"lat": -23.570052,
+"lng": -46.647135
+},
+{
+"x_m": -1305,
+"afastamento_m": -9,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.569579,
+"lng": -46.646697
+},
+{
+"x_m": -1302,
+"afastamento_m": 28,
+"lado": "par",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogaria São Paulo",
+"lat": -23.569314,
+"lng": -46.646476
+},
+{
+"x_m": -1299,
+"afastamento_m": 26,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.569309,
+"lng": -46.646511
+},
+{
+"x_m": -1289,
+"afastamento_m": 28,
+"lado": "par",
+"tipo_osm": "shop=tea",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Rei do Mate",
+"lat": -23.569235,
+"lng": -46.646571
+},
+{
+"x_m": -1282,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "office=association",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Coopersucar",
+"lat": -23.569567,
+"lng": -46.646989
+},
+{
+"x_m": -1277,
+"afastamento_m": 29,
+"lado": "par",
+"tipo_osm": "amenity=internet_cafe",
+"categoria_no_jogo": "serviços",
+"nome_real": "GoWork co-working",
+"lat": -23.569157,
+"lng": -46.646651
+},
+{
+"x_m": -1272,
+"afastamento_m": 27,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Caixa Econômica Federal",
+"lat": -23.56914,
+"lng": -46.646701
+},
+{
+"x_m": -1268,
+"afastamento_m": 27,
+"lado": "par",
+"tipo_osm": "office=lawyer",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "",
+"lat": -23.569116,
+"lng": -46.64673
+},
+{
+"x_m": -1257,
+"afastamento_m": -11,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "",
+"lat": -23.569303,
+"lng": -46.647059
+},
+{
+"x_m": -1256,
+"afastamento_m": 27,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Lanchonete Garoa Paulista",
+"lat": -23.569044,
+"lng": -46.646817
+},
+{
+"x_m": -1251,
+"afastamento_m": -22,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "",
+"lat": -23.569341,
+"lng": -46.647175
+},
+{
+"x_m": -1241,
+"afastamento_m": 26,
+"lado": "par",
+"tipo_osm": "shop=department_store",
+"categoria_no_jogo": "loja de departamento",
+"nome_real": "Americanas Express",
+"lat": -23.56896,
+"lng": -46.646933
+},
+{
+"x_m": -1233,
+"afastamento_m": 26,
+"lado": "par",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Restaurante Aspargus",
+"lat": -23.568912,
+"lng": -46.646991
+},
+{
+"x_m": -1227,
+"afastamento_m": 25,
+"lado": "par",
+"tipo_osm": "amenity=ice_cream",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Chiquinho",
+"lat": -23.568883,
+"lng": -46.647042
+},
+{
+"x_m": -1225,
+"afastamento_m": -13,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metro Brigadeiro",
+"lat": -23.569124,
+"lng": -46.647305
+},
+{
+"x_m": -1222,
+"afastamento_m": 20,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metro Brigadeiro",
+"lat": -23.568886,
+"lng": -46.647111
+},
+{
+"x_m": -1220,
+"afastamento_m": 25,
+"lado": "par",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Constance",
+"lat": -23.56884,
+"lng": -46.647093
+},
+{
+"x_m": -1216,
+"afastamento_m": 25,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Fran's Café",
+"lat": -23.568816,
+"lng": -46.647122
+},
+{
+"x_m": -1211,
+"afastamento_m": 45,
+"lado": "par",
+"tipo_osm": "shop=confectionery",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "",
+"lat": -23.568653,
+"lng": -46.647027
+},
+{
+"x_m": -1211,
+"afastamento_m": 41,
+"lado": "par",
+"tipo_osm": "shop=lottery",
+"categoria_no_jogo": "lotérica",
+"nome_real": "Lotérica Carlos Sampaio",
+"lat": -23.568679,
+"lng": -46.647053
+},
+{
+"x_m": -1210,
+"afastamento_m": 50,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Lanchonete La Villetto",
+"lat": -23.568613,
+"lng": -46.647002
+},
+{
+"x_m": -1209,
+"afastamento_m": 67,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Lanches 345",
+"lat": -23.568494,
+"lng": -46.646897
+},
+{
+"x_m": -1209,
+"afastamento_m": 73,
+"lado": "par",
+"tipo_osm": "shop=stationery",
+"categoria_no_jogo": "papelaria",
+"nome_real": "Bruno Papelaria",
+"lat": -23.568454,
+"lng": -46.646858
+},
+{
+"x_m": -1208,
+"afastamento_m": 34,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.568708,
+"lng": -46.647121
+},
+{
+"x_m": -1208,
+"afastamento_m": 84,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.568374,
+"lng": -46.646793
+},
+{
+"x_m": -1191,
+"afastamento_m": -11,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.568906,
+"lng": -46.64754
+},
+{
+"x_m": -1189,
+"afastamento_m": 24,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Pastel da Maria",
+"lat": -23.568661,
+"lng": -46.647325
+},
+{
+"x_m": -1189,
+"afastamento_m": 68,
+"lado": "par",
+"tipo_osm": "shop=mall",
+"categoria_no_jogo": "galeria ou shopping",
+"nome_real": "Boulevard Monti Mare",
+"lat": -23.568367,
+"lng": -46.647037
+},
+{
+"x_m": -1186,
+"afastamento_m": 27,
+"lado": "par",
+"tipo_osm": "shop=computer",
+"categoria_no_jogo": "eletrônicos",
+"nome_real": "SimpleWare Informática",
+"lat": -23.568623,
+"lng": -46.647327
+},
+{
+"x_m": -1165,
+"afastamento_m": -25,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Torra",
+"lat": -23.568844,
+"lng": -46.647821
+},
+{
+"x_m": -1159,
+"afastamento_m": 22,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Marisa",
+"lat": -23.568494,
+"lng": -46.647557
+},
+{
+"x_m": -1131,
+"afastamento_m": -26,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú",
+"lat": -23.568646,
+"lng": -46.648075
+},
+{
+"x_m": -1118,
+"afastamento_m": 17,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metro Brigadeiro",
+"lat": -23.56828,
+"lng": -46.647888
+},
+{
+"x_m": -1113,
+"afastamento_m": 17,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.56825,
+"lng": -46.647924
+},
+{
+"x_m": -1101,
+"afastamento_m": -31,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Camisaria Colombo",
+"lat": -23.568499,
+"lng": -46.648326
+},
+{
+"x_m": -1079,
+"afastamento_m": 30,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Starbucks",
+"lat": -23.567959,
+"lng": -46.648087
+},
+{
+"x_m": -1068,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Domínio Lanches e Restaurante",
+"lat": -23.56828,
+"lng": -46.648547
+},
+{
+"x_m": -1066,
+"afastamento_m": 10,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  500",
+"lat": -23.568014,
+"lng": -46.648312
+},
+{
+"x_m": -1062,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "SpielBerg",
+"lat": -23.568244,
+"lng": -46.648591
+},
+{
+"x_m": -1058,
+"afastamento_m": -30,
+"lado": "impar",
+"tipo_osm": "shop=books",
+"categoria_no_jogo": "livraria",
+"nome_real": "Livraria Martins Fontes",
+"lat": -23.568234,
+"lng": -46.648633
+},
+{
+"x_m": -1055,
+"afastamento_m": -23,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Estação 92 Brigadeiro",
+"lat": -23.568169,
+"lng": -46.648609
+},
+{
+"x_m": -1054,
+"afastamento_m": 27,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.567829,
+"lng": -46.648288
+},
+{
+"x_m": -1050,
+"afastamento_m": -78,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.568506,
+"lng": -46.649006
+},
+{
+"x_m": -1047,
+"afastamento_m": -74,
+"lado": "impar",
+"tipo_osm": "shop=hairdresser",
+"categoria_no_jogo": "salão",
+"nome_real": "Cabeleireiros Junkos Hair Desi",
+"lat": -23.568461,
+"lng": -46.649001
+},
+{
+"x_m": -1047,
+"afastamento_m": -21,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metrò Brigadeiro",
+"lat": -23.568107,
+"lng": -46.648654
+},
+{
+"x_m": -1045,
+"afastamento_m": -70,
+"lado": "impar",
+"tipo_osm": "shop=books",
+"categoria_no_jogo": "livraria",
+"nome_real": "Martins Fontes",
+"lat": -23.568423,
+"lng": -46.64899
+},
+{
+"x_m": -1045,
+"afastamento_m": -22,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Metrô Brigadeiro",
+"lat": -23.568102,
+"lng": -46.648675
+},
+{
+"x_m": -1042,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "shop=confectionery",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "",
+"lat": -23.568124,
+"lng": -46.648736
+},
+{
+"x_m": -1041,
+"afastamento_m": -21,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.568071,
+"lng": -46.648698
+},
+{
+"x_m": -1038,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Fatty Calçados",
+"lat": -23.5681,
+"lng": -46.648765
+},
+{
+"x_m": -1037,
+"afastamento_m": 15,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Ismael",
+"lat": -23.567807,
+"lng": -46.648491
+},
+{
+"x_m": -1037,
+"afastamento_m": -54,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Martinez",
+"lat": -23.568268,
+"lng": -46.648943
+},
+{
+"x_m": -1036,
+"afastamento_m": -27,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Paulista News",
+"lat": -23.568081,
+"lng": -46.648773
+},
+{
+"x_m": -1034,
+"afastamento_m": -20,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Paulista News",
+"lat": -23.568022,
+"lng": -46.648742
+},
+{
+"x_m": -1032,
+"afastamento_m": -30,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogaria São Paulo",
+"lat": -23.568077,
+"lng": -46.648822
+},
+{
+"x_m": -1031,
+"afastamento_m": -82,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Caffé Latte",
+"lat": -23.568418,
+"lng": -46.64917
+},
+{
+"x_m": -1029,
+"afastamento_m": -39,
+"lado": "impar",
+"tipo_osm": "amenity=taxi",
+"categoria_no_jogo": "ponto de táxi",
+"nome_real": "",
+"lat": -23.568119,
+"lng": -46.648903
+},
+{
+"x_m": -1027,
+"afastamento_m": -30,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Sport Shoes",
+"lat": -23.568047,
+"lng": -46.648859
+},
+{
+"x_m": -1026,
+"afastamento_m": 22,
+"lado": "par",
+"tipo_osm": "amenity=university",
+"categoria_no_jogo": "ensino",
+"nome_real": "Fundação Getulio Vargas",
+"lat": -23.567694,
+"lng": -46.648525
+},
+{
+"x_m": -1026,
+"afastamento_m": -47,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "R. Manoel da Nóbrega",
+"lat": -23.568155,
+"lng": -46.648977
+},
+{
+"x_m": -1026,
+"afastamento_m": -70,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.568308,
+"lng": -46.649128
+},
+{
+"x_m": -1023,
+"afastamento_m": -42,
+"lado": "impar",
+"tipo_osm": "amenity=telephone",
+"categoria_no_jogo": "telefone público",
+"nome_real": "",
+"lat": -23.568103,
+"lng": -46.648966
+},
+{
+"x_m": -1021,
+"afastamento_m": -66,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "La Bárbara Forneria",
+"lat": -23.568251,
+"lng": -46.649138
+},
+{
+"x_m": -1018,
+"afastamento_m": 22,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Banco do Brasil",
+"lat": -23.567646,
+"lng": -46.648583
+},
+{
+"x_m": -1016,
+"afastamento_m": -44,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "Bolsão para motos",
+"lat": -23.568074,
+"lng": -46.649031
+},
+{
+"x_m": -1004,
+"afastamento_m": -52,
+"lado": "impar",
+"tipo_osm": "shop=mobile_phone",
+"categoria_no_jogo": "telefonia",
+"nome_real": "",
+"lat": -23.568056,
+"lng": -46.64917
+},
+{
+"x_m": -1000,
+"afastamento_m": -84,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Ragazzo",
+"lat": -23.568245,
+"lng": -46.649409
+},
+{
+"x_m": -1000,
+"afastamento_m": -80,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Snoppy Restaurante e Lanchonet",
+"lat": -23.568219,
+"lng": -46.649383
+},
+{
+"x_m": -999,
+"afastamento_m": -72,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista",
+"lat": -23.568159,
+"lng": -46.649338
+},
+{
+"x_m": -979,
+"afastamento_m": -56,
+"lado": "impar",
+"tipo_osm": "shop=convenience",
+"categoria_no_jogo": "mercado",
+"nome_real": "Carrefour Express",
+"lat": -23.567932,
+"lng": -46.649379
+},
+{
+"x_m": -971,
+"afastamento_m": -39,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Burger King",
+"lat": -23.56777,
+"lng": -46.649325
+},
+{
+"x_m": -966,
+"afastamento_m": -18,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.5676,
+"lng": -46.649224
+},
+{
+"x_m": -954,
+"afastamento_m": -22,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Paulista II",
+"lat": -23.567555,
+"lng": -46.649338
+},
+{
+"x_m": -942,
+"afastamento_m": 9,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Centenária",
+"lat": -23.567275,
+"lng": -46.649222
+},
+{
+"x_m": -934,
+"afastamento_m": 7,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.567241,
+"lng": -46.649293
+},
+{
+"x_m": -923,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "shop=chocolate",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Chocolates Brasil Cacau",
+"lat": -23.567455,
+"lng": -46.649649
+},
+{
+"x_m": -923,
+"afastamento_m": 14,
+"lado": "par",
+"tipo_osm": "tourism=artwork",
+"categoria_no_jogo": "arte ou atração",
+"nome_real": "Painel do Edifício Nações Unid",
+"lat": -23.567128,
+"lng": -46.649327
+},
+{
+"x_m": -921,
+"afastamento_m": -27,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  659",
+"lat": -23.56739,
+"lng": -46.649611
+},
+{
+"x_m": -920,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "shop=confectionery",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Estação Paulista",
+"lat": -23.567437,
+"lng": -46.649671
+},
+{
+"x_m": -916,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Lanchonete Laranjinha",
+"lat": -23.567413,
+"lng": -46.6497
+},
+{
+"x_m": -914,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Baroni",
+"lat": -23.567401,
+"lng": -46.649714
+},
+{
+"x_m": -911,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Paulista",
+"lat": -23.567383,
+"lng": -46.649736
+},
+{
+"x_m": -909,
+"afastamento_m": 15,
+"lado": "par",
+"tipo_osm": "leisure=fitness_centre",
+"categoria_no_jogo": "lazer",
+"nome_real": "Smart Fit",
+"lat": -23.567037,
+"lng": -46.649423
+},
+{
+"x_m": -907,
+"afastamento_m": 7,
+"lado": "par",
+"tipo_osm": "amenity=waste_basket",
+"categoria_no_jogo": "lixeira",
+"nome_real": "",
+"lat": -23.567078,
+"lng": -46.64949
+},
+{
+"x_m": -899,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Pastel da Maria",
+"lat": -23.567311,
+"lng": -46.649823
+},
+{
+"x_m": -895,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Donna Je",
+"lat": -23.567287,
+"lng": -46.649853
+},
+{
+"x_m": -895,
+"afastamento_m": 16,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú",
+"lat": -23.566946,
+"lng": -46.649518
+},
+{
+"x_m": -892,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Baby Fruta",
+"lat": -23.567269,
+"lng": -46.649874
+},
+{
+"x_m": -890,
+"afastamento_m": -25,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.56719,
+"lng": -46.649823
+},
+{
+"x_m": -890,
+"afastamento_m": 21,
+"lado": "par",
+"tipo_osm": "office=government",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Conselho Regional de Odontolog",
+"lat": -23.566882,
+"lng": -46.649522
+},
+{
+"x_m": -886,
+"afastamento_m": 16,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú",
+"lat": -23.566892,
+"lng": -46.649584
+},
+{
+"x_m": -883,
+"afastamento_m": -34,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Lupo",
+"lat": -23.567208,
+"lng": -46.649933
+},
+{
+"x_m": -882,
+"afastamento_m": 28,
+"lado": "par",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "laranjinha",
+"lat": -23.566788,
+"lng": -46.649534
+},
+{
+"x_m": -880,
+"afastamento_m": 7,
+"lado": "par",
+"tipo_osm": "amenity=waste_basket",
+"categoria_no_jogo": "lixeira",
+"nome_real": "",
+"lat": -23.566916,
+"lng": -46.649686
+},
+{
+"x_m": -868,
+"afastamento_m": 17,
+"lado": "par",
+"tipo_osm": "shop=stationery",
+"categoria_no_jogo": "papelaria",
+"nome_real": "",
+"lat": -23.566777,
+"lng": -46.649708
+},
+{
+"x_m": -866,
+"afastamento_m": 25,
+"lado": "par",
+"tipo_osm": "office=lawyer",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "",
+"lat": -23.566711,
+"lng": -46.64967
+},
+{
+"x_m": -863,
+"afastamento_m": 17,
+"lado": "par",
+"tipo_osm": "shop=travel_agency",
+"categoria_no_jogo": "serviços",
+"nome_real": "CI",
+"lat": -23.566747,
+"lng": -46.649745
+},
+{
+"x_m": -858,
+"afastamento_m": -32,
+"lado": "impar",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "",
+"lat": -23.567044,
+"lng": -46.650102
+},
+{
+"x_m": -858,
+"afastamento_m": -34,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.567057,
+"lng": -46.650115
+},
+{
+"x_m": -851,
+"afastamento_m": -31,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Bovinu's Fast Grill",
+"lat": -23.566995,
+"lng": -46.650147
+},
+{
+"x_m": -848,
+"afastamento_m": 19,
+"lado": "par",
+"tipo_osm": "shop=supermarket",
+"categoria_no_jogo": "mercado",
+"nome_real": "HIrota Food Express",
+"lat": -23.566643,
+"lng": -46.649841
+},
+{
+"x_m": -834,
+"afastamento_m": -61,
+"lado": "impar",
+"tipo_osm": "amenity=drinking_water",
+"categoria_no_jogo": "bebedouro",
+"nome_real": "",
+"lat": -23.567093,
+"lng": -46.650467
+},
+{
+"x_m": -825,
+"afastamento_m": -27,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.566812,
+"lng": -46.65031
+},
+{
+"x_m": -824,
+"afastamento_m": 16,
+"lado": "par",
+"tipo_osm": "amenity=college",
+"categoria_no_jogo": "ensino",
+"nome_real": "Senai",
+"lat": -23.566519,
+"lng": -46.650035
+},
+{
+"x_m": -805,
+"afastamento_m": 16,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "Estacione Amira Park",
+"lat": -23.566405,
+"lng": -46.650174
+},
+{
+"x_m": -801,
+"afastamento_m": -31,
+"lado": "impar",
+"tipo_osm": "shop=mobile_phone",
+"categoria_no_jogo": "telefonia",
+"nome_real": "Claro",
+"lat": -23.566695,
+"lng": -46.650511
+},
+{
+"x_m": -792,
+"afastamento_m": 16,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Bradesco",
+"lat": -23.566326,
+"lng": -46.650268
+},
+{
+"x_m": -789,
+"afastamento_m": -31,
+"lado": "impar",
+"tipo_osm": "shop=mobile_phone",
+"categoria_no_jogo": "telefonia",
+"nome_real": "TIM",
+"lat": -23.566622,
+"lng": -46.650598
+},
+{
+"x_m": -779,
+"afastamento_m": -26,
+"lado": "impar",
+"tipo_osm": "shop=cosmetics",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Natura",
+"lat": -23.566529,
+"lng": -46.650638
+},
+{
+"x_m": -776,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Via Lins",
+"lat": -23.566524,
+"lng": -46.650673
+},
+{
+"x_m": -768,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "CNS Calçados",
+"lat": -23.566476,
+"lng": -46.650731
+},
+{
+"x_m": -759,
+"afastamento_m": 9,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Top Center",
+"lat": -23.566175,
+"lng": -46.650554
+},
+{
+"x_m": -757,
+"afastamento_m": -56,
+"lado": "impar",
+"tipo_osm": "office=company",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Unimed Sudeste Paulista - Sede",
+"lat": -23.566597,
+"lng": -46.650995
+},
+{
+"x_m": -756,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Droga Raia",
+"lat": -23.566404,
+"lng": -46.650819
+},
+{
+"x_m": -756,
+"afastamento_m": -41,
+"lado": "impar",
+"tipo_osm": "amenity=studio",
+"categoria_no_jogo": "estúdio de rádio ou TV",
+"nome_real": "Jovem Pan",
+"lat": -23.566491,
+"lng": -46.650904
+},
+{
+"x_m": -754,
+"afastamento_m": 19,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "McDonald's",
+"lat": -23.566078,
+"lng": -46.650525
+},
+{
+"x_m": -749,
+"afastamento_m": 33,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "McCafé",
+"lat": -23.565954,
+"lng": -46.65047
+},
+{
+"x_m": -748,
+"afastamento_m": -27,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Café Creme",
+"lat": -23.566349,
+"lng": -46.65087
+},
+{
+"x_m": -742,
+"afastamento_m": -77,
+"lado": "impar",
+"tipo_osm": "amenity=bar",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Pier Paulista",
+"lat": -23.566647,
+"lng": -46.651242
+},
+{
+"x_m": -742,
+"afastamento_m": -82,
+"lado": "impar",
+"tipo_osm": "amenity=bar",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Asterix",
+"lat": -23.56668,
+"lng": -46.651275
+},
+{
+"x_m": -742,
+"afastamento_m": -48,
+"lado": "impar",
+"tipo_osm": "amenity=bar",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Eugenio Bar",
+"lat": -23.566453,
+"lng": -46.651052
+},
+{
+"x_m": -742,
+"afastamento_m": -71,
+"lado": "impar",
+"tipo_osm": "amenity=bar",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Prainha Paulista",
+"lat": -23.566607,
+"lng": -46.651203
+},
+{
+"x_m": -724,
+"afastamento_m": -79,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "Brasil Park",
+"lat": -23.566552,
+"lng": -46.651386
+},
+{
+"x_m": -721,
+"afastamento_m": -77,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.566521,
+"lng": -46.651395
+},
+{
+"x_m": -719,
+"afastamento_m": 69,
+"lado": "par",
+"tipo_osm": "amenity=toilets",
+"categoria_no_jogo": "banheiro público",
+"nome_real": "",
+"lat": -23.565533,
+"lng": -46.650452
+},
+{
+"x_m": -718,
+"afastamento_m": 69,
+"lado": "par",
+"tipo_osm": "amenity=drinking_water",
+"categoria_no_jogo": "bebedouro",
+"nome_real": "",
+"lat": -23.565527,
+"lng": -46.65046
+},
+{
+"x_m": -718,
+"afastamento_m": 54,
+"lado": "par",
+"tipo_osm": "amenity=bureau_de_change",
+"categoria_no_jogo": "banco",
+"nome_real": "DayCambio",
+"lat": -23.565628,
+"lng": -46.650558
+},
+{
+"x_m": -712,
+"afastamento_m": 18,
+"lado": "par",
+"tipo_osm": "shop=mall",
+"categoria_no_jogo": "galeria ou shopping",
+"nome_real": "Top Center Shopping",
+"lat": -23.565832,
+"lng": -46.650838
+},
+{
+"x_m": -708,
+"afastamento_m": -23,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.566082,
+"lng": -46.651136
+},
+{
+"x_m": -708,
+"afastamento_m": 39,
+"lado": "par",
+"tipo_osm": "office=diplomatic",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Consulado Geral do Japão",
+"lat": -23.565668,
+"lng": -46.650729
+},
+{
+"x_m": -699,
+"afastamento_m": 27,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Starbucks",
+"lat": -23.565694,
+"lng": -46.650873
+},
+{
+"x_m": -699,
+"afastamento_m": 69,
+"lado": "par",
+"tipo_osm": "shop=tattoo",
+"categoria_no_jogo": "loja geral",
+"nome_real": "",
+"lat": -23.565413,
+"lng": -46.650598
+},
+{
+"x_m": -696,
+"afastamento_m": -22,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.566003,
+"lng": -46.651216
+},
+{
+"x_m": -690,
+"afastamento_m": 17,
+"lado": "par",
+"tipo_osm": "shop=sports",
+"categoria_no_jogo": "esporte",
+"nome_real": "Decathlon",
+"lat": -23.565706,
+"lng": -46.651004
+},
+{
+"x_m": -686,
+"afastamento_m": 10,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Gazeta",
+"lat": -23.565729,
+"lng": -46.651079
+},
+{
+"x_m": -678,
+"afastamento_m": 17,
+"lado": "par",
+"tipo_osm": "amenity=cinema",
+"categoria_no_jogo": "cultura",
+"nome_real": "Reserva Cultural",
+"lat": -23.565634,
+"lng": -46.651092
+},
+{
+"x_m": -668,
+"afastamento_m": 17,
+"lado": "par",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Bistro Reserva",
+"lat": -23.565574,
+"lng": -46.651165
+},
+{
+"x_m": -663,
+"afastamento_m": -25,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  901",
+"lat": -23.565824,
+"lng": -46.651476
+},
+{
+"x_m": -658,
+"afastamento_m": 43,
+"lado": "par",
+"tipo_osm": "office=foundation",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Fundação Cásper Líbero",
+"lat": -23.56534,
+"lng": -46.651067
+},
+{
+"x_m": -655,
+"afastamento_m": 26,
+"lado": "par",
+"tipo_osm": "amenity=university",
+"categoria_no_jogo": "ensino",
+"nome_real": "Faculdade Cásper Líbero",
+"lat": -23.565436,
+"lng": -46.6512
+},
+{
+"x_m": -649,
+"afastamento_m": 79,
+"lado": "par",
+"tipo_osm": "amenity=studio",
+"categoria_no_jogo": "estúdio de rádio ou TV",
+"nome_real": "Gazeta",
+"lat": -23.565046,
+"lng": -46.650896
+},
+{
+"x_m": -645,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Sicredi",
+"lat": -23.565736,
+"lng": -46.651627
+},
+{
+"x_m": -642,
+"afastamento_m": 41,
+"lado": "par",
+"tipo_osm": "amenity=school",
+"categoria_no_jogo": "ensino",
+"nome_real": "Colégio Objetivo",
+"lat": -23.565257,
+"lng": -46.651196
+},
+{
+"x_m": -641,
+"afastamento_m": 21,
+"lado": "par",
+"tipo_osm": "amenity=university",
+"categoria_no_jogo": "ensino",
+"nome_real": "Unip",
+"lat": -23.565385,
+"lng": -46.651335
+},
+{
+"x_m": -640,
+"afastamento_m": 10,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "",
+"lat": -23.565452,
+"lng": -46.651414
+},
+{
+"x_m": -631,
+"afastamento_m": 30,
+"lado": "par",
+"tipo_osm": "amenity=theatre",
+"categoria_no_jogo": "cultura",
+"nome_real": "Teatro Gazeta",
+"lat": -23.565265,
+"lng": -46.651349
+},
+{
+"x_m": -625,
+"afastamento_m": 14,
+"lado": "par",
+"tipo_osm": "amenity=drinking_water",
+"categoria_no_jogo": "bebedouro",
+"nome_real": "",
+"lat": -23.565335,
+"lng": -46.651497
+},
+{
+"x_m": -592,
+"afastamento_m": -40,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.565498,
+"lng": -46.652092
+},
+{
+"x_m": -586,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogasil",
+"lat": -23.565428,
+"lng": -46.652103
+},
+{
+"x_m": -573,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Puppy",
+"lat": -23.56535,
+"lng": -46.652197
+},
+{
+"x_m": -568,
+"afastamento_m": -44,
+"lado": "impar",
+"tipo_osm": "office=diplomatic",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Consulado Geral da República d",
+"lat": -23.56538,
+"lng": -46.652293
+},
+{
+"x_m": -561,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Cada Qual",
+"lat": -23.565278,
+"lng": -46.652285
+},
+{
+"x_m": -558,
+"afastamento_m": -23,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca de Jornal",
+"lat": -23.56518,
+"lng": -46.652228
+},
+{
+"x_m": -556,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Dunes",
+"lat": -23.565248,
+"lng": -46.652321
+},
+{
+"x_m": -554,
+"afastamento_m": 34,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Banco Itaú Personalite",
+"lat": -23.564775,
+"lng": -46.651883
+},
+{
+"x_m": -550,
+"afastamento_m": 42,
+"lado": "par",
+"tipo_osm": "amenity=taxi",
+"categoria_no_jogo": "ponto de táxi",
+"nome_real": "Ponte de Taxi Paulista",
+"lat": -23.564697,
+"lng": -46.65186
+},
+{
+"x_m": -549,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "shop=convenience",
+"categoria_no_jogo": "mercado",
+"nome_real": "kamisana Doces e Conveniências",
+"lat": -23.565206,
+"lng": -46.652372
+},
+{
+"x_m": -545,
+"afastamento_m": -79,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.565475,
+"lng": -46.65269
+},
+{
+"x_m": -540,
+"afastamento_m": -21,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.565058,
+"lng": -46.652346
+},
+{
+"x_m": -524,
+"afastamento_m": 63,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "Globo Park",
+"lat": -23.564401,
+"lng": -46.651911
+},
+{
+"x_m": -516,
+"afastamento_m": -44,
+"lado": "impar",
+"tipo_osm": "shop=books",
+"categoria_no_jogo": "livraria",
+"nome_real": "Livraria da Vila",
+"lat": -23.565067,
+"lng": -46.652671
+},
+{
+"x_m": -507,
+"afastamento_m": 12,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca de Jornal",
+"lat": -23.564639,
+"lng": -46.65237
+},
+{
+"x_m": -500,
+"afastamento_m": 16,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Alameda Campinas",
+"lat": -23.56457,
+"lng": -46.652394
+},
+{
+"x_m": -481,
+"afastamento_m": 16,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "Estapar",
+"lat": -23.564456,
+"lng": -46.652533
+},
+{
+"x_m": -457,
+"afastamento_m": 15,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Renner",
+"lat": -23.564318,
+"lng": -46.652714
+},
+{
+"x_m": -446,
+"afastamento_m": -49,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Citibank",
+"lat": -23.56468,
+"lng": -46.653214
+},
+{
+"x_m": -427,
+"afastamento_m": 77,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Lupo",
+"lat": -23.563724,
+"lng": -46.652526
+},
+{
+"x_m": -427,
+"afastamento_m": 74,
+"lado": "par",
+"tipo_osm": "shop=mobile_phone",
+"categoria_no_jogo": "telefonia",
+"nome_real": "Claro",
+"lat": -23.563744,
+"lng": -46.652546
+},
+{
+"x_m": -426,
+"afastamento_m": 46,
+"lado": "par",
+"tipo_osm": "shop=cosmetics",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Bel Cosmeticos",
+"lat": -23.563925,
+"lng": -46.652737
+},
+{
+"x_m": -425,
+"afastamento_m": 65,
+"lado": "par",
+"tipo_osm": "shop=cosmetics",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Natura",
+"lat": -23.563792,
+"lng": -46.652619
+},
+{
+"x_m": -425,
+"afastamento_m": 54,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Calvin Klein",
+"lat": -23.563865,
+"lng": -46.652691
+},
+{
+"x_m": -418,
+"afastamento_m": 60,
+"lado": "par",
+"tipo_osm": "shop=jewelry",
+"categoria_no_jogo": "roupa",
+"nome_real": "Pandora",
+"lat": -23.563783,
+"lng": -46.652703
+},
+{
+"x_m": -418,
+"afastamento_m": 41,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Youcom",
+"lat": -23.56391,
+"lng": -46.652828
+},
+{
+"x_m": -417,
+"afastamento_m": 79,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Mixue",
+"lat": -23.56365,
+"lng": -46.652586
+},
+{
+"x_m": -416,
+"afastamento_m": 56,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "1908 Coffee Station",
+"lat": -23.563798,
+"lng": -46.652744
+},
+{
+"x_m": -415,
+"afastamento_m": 68,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Anacapri",
+"lat": -23.563712,
+"lng": -46.652672
+},
+{
+"x_m": -414,
+"afastamento_m": 15,
+"lado": "par",
+"tipo_osm": "tourism=attraction",
+"categoria_no_jogo": "arte ou atração",
+"nome_real": "Ghost Bike Márcia Prado",
+"lat": -23.56406,
+"lng": -46.653027
+},
+{
+"x_m": -413,
+"afastamento_m": -25,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú",
+"lat": -23.564321,
+"lng": -46.653297
+},
+{
+"x_m": -412,
+"afastamento_m": 46,
+"lado": "par",
+"tipo_osm": "shop=cosmetics",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Creamy",
+"lat": -23.563841,
+"lng": -46.652838
+},
+{
+"x_m": -409,
+"afastamento_m": 77,
+"lado": "par",
+"tipo_osm": "shop=perfumery",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Boticario",
+"lat": -23.563616,
+"lng": -46.652657
+},
+{
+"x_m": -408,
+"afastamento_m": 54,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Acium",
+"lat": -23.563763,
+"lng": -46.652815
+},
+{
+"x_m": -405,
+"afastamento_m": 72,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Brooksfield",
+"lat": -23.563625,
+"lng": -46.652719
+},
+{
+"x_m": -403,
+"afastamento_m": 59,
+"lado": "par",
+"tipo_osm": "shop=perfumery",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Granado",
+"lat": -23.5637,
+"lng": -46.652819
+},
+{
+"x_m": -396,
+"afastamento_m": 80,
+"lado": "par",
+"tipo_osm": "shop=jewelry",
+"categoria_no_jogo": "roupa",
+"nome_real": "Vivara",
+"lat": -23.563517,
+"lng": -46.652732
+},
+{
+"x_m": -396,
+"afastamento_m": 70,
+"lado": "par",
+"tipo_osm": "shop=mall",
+"categoria_no_jogo": "galeria ou shopping",
+"nome_real": "Shopping Cidade São Paulo",
+"lat": -23.563584,
+"lng": -46.652798
+},
+{
+"x_m": -390,
+"afastamento_m": 14,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca de Jornal",
+"lat": -23.563922,
+"lng": -46.653208
+},
+{
+"x_m": -388,
+"afastamento_m": 56,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Kopenhagen",
+"lat": -23.563629,
+"lng": -46.652948
+},
+{
+"x_m": -384,
+"afastamento_m": 83,
+"lado": "par",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Artwalk",
+"lat": -23.563425,
+"lng": -46.6528
+},
+{
+"x_m": -375,
+"afastamento_m": 84,
+"lado": "par",
+"tipo_osm": "amenity=drinking_water",
+"categoria_no_jogo": "bebedouro",
+"nome_real": "",
+"lat": -23.563364,
+"lng": -46.652859
+},
+{
+"x_m": -374,
+"afastamento_m": 82,
+"lado": "par",
+"tipo_osm": "amenity=toilets",
+"categoria_no_jogo": "banheiro público",
+"nome_real": "",
+"lat": -23.563372,
+"lng": -46.652879
+},
+{
+"x_m": -358,
+"afastamento_m": -33,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogaria São Paulo",
+"lat": -23.564044,
+"lng": -46.65375
+},
+{
+"x_m": -354,
+"afastamento_m": -19,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metro Trianon MASP",
+"lat": -23.563926,
+"lng": -46.653687
+},
+{
+"x_m": -346,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "shop=sports",
+"categoria_no_jogo": "esporte",
+"nome_real": "Centauro",
+"lat": -23.563985,
+"lng": -46.65385
+},
+{
+"x_m": -316,
+"afastamento_m": -30,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú",
+"lat": -23.563771,
+"lng": -46.654036
+},
+{
+"x_m": -312,
+"afastamento_m": 10,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metro Trianon MASP",
+"lat": -23.56348,
+"lng": -46.653803
+},
+{
+"x_m": -304,
+"afastamento_m": 20,
+"lado": "par",
+"tipo_osm": "office=it",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Codus Tecnologia",
+"lat": -23.563365,
+"lng": -46.653795
+},
+{
+"x_m": -274,
+"afastamento_m": 22,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú Personalite",
+"lat": -23.563171,
+"lng": -46.654001
+},
+{
+"x_m": -273,
+"afastamento_m": -20,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "",
+"lat": -23.563445,
+"lng": -46.654283
+},
+{
+"x_m": -268,
+"afastamento_m": -31,
+"lado": "impar",
+"tipo_osm": "amenity=arts_centre",
+"categoria_no_jogo": "cultura",
+"nome_real": "Centro Cultural Fiesp",
+"lat": -23.563489,
+"lng": -46.654392
+},
+{
+"x_m": -268,
+"afastamento_m": 10,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metro Trianon Masp",
+"lat": -23.563215,
+"lng": -46.654123
+},
+{
+"x_m": -258,
+"afastamento_m": 11,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Trianon Masp",
+"lat": -23.563148,
+"lng": -46.654189
+},
+{
+"x_m": -252,
+"afastamento_m": -31,
+"lado": "impar",
+"tipo_osm": "amenity=theatre",
+"categoria_no_jogo": "cultura",
+"nome_real": "Teatro SESI-SP",
+"lat": -23.563393,
+"lng": -46.654508
+},
+{
+"x_m": -224,
+"afastamento_m": 13,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  1374",
+"lat": -23.56293,
+"lng": -46.654424
+},
+{
+"x_m": -220,
+"afastamento_m": -22,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "",
+"lat": -23.56314,
+"lng": -46.654682
+},
+{
+"x_m": -219,
+"afastamento_m": 11,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metro Trianon Masp",
+"lat": -23.562914,
+"lng": -46.654473
+},
+{
+"x_m": -214,
+"afastamento_m": -32,
+"lado": "impar",
+"tipo_osm": "amenity=courthouse",
+"categoria_no_jogo": "órgão público",
+"nome_real": "Juizado Especial Federal",
+"lat": -23.563171,
+"lng": -46.654792
+},
+{
+"x_m": -203,
+"afastamento_m": 30,
+"lado": "par",
+"tipo_osm": "amenity=studio",
+"categoria_no_jogo": "estúdio de rádio ou TV",
+"nome_real": "CNN Brasil",
+"lat": -23.562691,
+"lng": -46.654465
+},
+{
+"x_m": -195,
+"afastamento_m": -30,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.563043,
+"lng": -46.654917
+},
+{
+"x_m": -187,
+"afastamento_m": -21,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca III Milênio",
+"lat": -23.562935,
+"lng": -46.654916
+},
+{
+"x_m": -172,
+"afastamento_m": 19,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Banco Santander",
+"lat": -23.562578,
+"lng": -46.654763
+},
+{
+"x_m": -168,
+"afastamento_m": -23,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "",
+"lat": -23.562834,
+"lng": -46.655068
+},
+{
+"x_m": -167,
+"afastamento_m": 82,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "Estapar",
+"lat": -23.562127,
+"lng": -46.654386
+},
+{
+"x_m": -165,
+"afastamento_m": 10,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "",
+"lat": -23.562596,
+"lng": -46.654873
+},
+{
+"x_m": -157,
+"afastamento_m": 25,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.562447,
+"lng": -46.654833
+},
+{
+"x_m": -147,
+"afastamento_m": -30,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Bradesco",
+"lat": -23.562754,
+"lng": -46.655266
+},
+{
+"x_m": -144,
+"afastamento_m": 74,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Bradesco",
+"lat": -23.562042,
+"lng": -46.654606
+},
+{
+"x_m": -140,
+"afastamento_m": 85,
+"lado": "par",
+"tipo_osm": "amenity=taxi",
+"categoria_no_jogo": "ponto de táxi",
+"nome_real": "",
+"lat": -23.561944,
+"lng": -46.654563
+},
+{
+"x_m": -121,
+"afastamento_m": 24,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Bradesco",
+"lat": -23.562237,
+"lng": -46.655102
+},
+{
+"x_m": -106,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Benjamin",
+"lat": -23.562495,
+"lng": -46.655552
+},
+{
+"x_m": -103,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "shop=optician",
+"categoria_no_jogo": "ótica",
+"nome_real": "Ótica Pró-visão",
+"lat": -23.562476,
+"lng": -46.655574
+},
+{
+"x_m": -100,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "office=it",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "D2D IT SERVICES",
+"lat": -23.562458,
+"lng": -46.655595
+},
+{
+"x_m": -98,
+"afastamento_m": -29,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "BubbleKill",
+"lat": -23.562453,
+"lng": -46.655617
+},
+{
+"x_m": -98,
+"afastamento_m": -45,
+"lado": "impar",
+"tipo_osm": "office=it",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Anglus Software",
+"lat": -23.56256,
+"lng": -46.655721
+},
+{
+"x_m": -93,
+"afastamento_m": -29,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Bar e Lanchonete Petite",
+"lat": -23.562423,
+"lng": -46.655653
+},
+{
+"x_m": -92,
+"afastamento_m": 18,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.562103,
+"lng": -46.655352
+},
+{
+"x_m": -84,
+"afastamento_m": 19,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Banco do Brasil",
+"lat": -23.562048,
+"lng": -46.655404
+},
+{
+"x_m": -80,
+"afastamento_m": -27,
+"lado": "impar",
+"tipo_osm": "shop=chocolate",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Chocolates Brasil Cacau",
+"lat": -23.562331,
+"lng": -46.655735
+},
+{
+"x_m": -77,
+"afastamento_m": 12,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.562053,
+"lng": -46.655501
+},
+{
+"x_m": -73,
+"afastamento_m": -27,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Starbucks",
+"lat": -23.562289,
+"lng": -46.655785
+},
+{
+"x_m": -68,
+"afastamento_m": -27,
+"lado": "impar",
+"tipo_osm": "office=diplomatic",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Consulado Geral do Haiti",
+"lat": -23.562259,
+"lng": -46.655822
+},
+{
+"x_m": -66,
+"afastamento_m": 85,
+"lado": "par",
+"tipo_osm": "amenity=pub",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Choperia Opção",
+"lat": -23.561499,
+"lng": -46.655102
+},
+{
+"x_m": -66,
+"afastamento_m": 31,
+"lado": "par",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "A Baianeira MASP",
+"lat": -23.56186,
+"lng": -46.655456
+},
+{
+"x_m": -63,
+"afastamento_m": 77,
+"lado": "par",
+"tipo_osm": "office=government",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "ADVOCACIA-GERAL DA UNIÃO",
+"lat": -23.561535,
+"lng": -46.655176
+},
+{
+"x_m": -62,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "amenity=bar",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Charme da Paulista",
+"lat": -23.56223,
+"lng": -46.655872
+},
+{
+"x_m": -37,
+"afastamento_m": 69,
+"lado": "par",
+"tipo_osm": "amenity=waste_basket",
+"categoria_no_jogo": "lixeira",
+"nome_real": "",
+"lat": -23.561432,
+"lng": -46.655418
+},
+{
+"x_m": -35,
+"afastamento_m": 12,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "MASP Suplicy",
+"lat": -23.5618,
+"lng": -46.655806
+},
+{
+"x_m": -29,
+"afastamento_m": -19,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Trianon II",
+"lat": -23.561971,
+"lng": -46.656053
+},
+{
+"x_m": -11,
+"afastamento_m": -27,
+"lado": "impar",
+"tipo_osm": "amenity=police",
+"categoria_no_jogo": "segurança",
+"nome_real": "Base Comunitária de Segurança",
+"lat": -23.561917,
+"lng": -46.656237
+},
+{
+"x_m": -9,
+"afastamento_m": -57,
+"lado": "impar",
+"tipo_osm": "leisure=playground",
+"categoria_no_jogo": "lazer",
+"nome_real": "",
+"lat": -23.562105,
+"lng": -46.656448
+},
+{
+"x_m": 0,
+"afastamento_m": -20,
+"lado": "impar",
+"tipo_osm": "tourism=artwork",
+"categoria_no_jogo": "arte ou atração",
+"nome_real": "Estátua de Anhanguera",
+"lat": -23.561804,
+"lng": -46.656271
+},
+{
+"x_m": 3,
+"afastamento_m": -60,
+"lado": "impar",
+"tipo_osm": "amenity=drinking_water",
+"categoria_no_jogo": "bebedouro",
+"nome_real": "",
+"lat": -23.562053,
+"lng": -46.656555
+},
+{
+"x_m": 33,
+"afastamento_m": -60,
+"lado": "impar",
+"tipo_osm": "tourism=artwork",
+"categoria_no_jogo": "arte ou atração",
+"nome_real": "Joaquim Eugenio de Lima",
+"lat": -23.561872,
+"lng": -46.656774
+},
+{
+"x_m": 38,
+"afastamento_m": -22,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  1578",
+"lat": -23.561588,
+"lng": -46.656561
+},
+{
+"x_m": 45,
+"afastamento_m": 30,
+"lado": "par",
+"tipo_osm": "amenity=taxi",
+"categoria_no_jogo": "ponto de táxi",
+"nome_real": "",
+"lat": -23.561199,
+"lng": -46.656271
+},
+{
+"x_m": 62,
+"afastamento_m": 15,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca M   Z",
+"lat": -23.561197,
+"lng": -46.656493
+},
+{
+"x_m": 63,
+"afastamento_m": 47,
+"lado": "par",
+"tipo_osm": "office=architect",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "UTOP Engenharia",
+"lat": -23.560977,
+"lng": -46.656291
+},
+{
+"x_m": 65,
+"afastamento_m": 33,
+"lado": "par",
+"tipo_osm": "shop=electronics",
+"categoria_no_jogo": "eletrônicos",
+"nome_real": "KriptoBR",
+"lat": -23.561059,
+"lng": -46.656397
+},
+{
+"x_m": 65,
+"afastamento_m": 63,
+"lado": "par",
+"tipo_osm": "office=accountant",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "",
+"lat": -23.560858,
+"lng": -46.6562
+},
+{
+"x_m": 74,
+"afastamento_m": 29,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.561031,
+"lng": -46.656489
+},
+{
+"x_m": 104,
+"afastamento_m": -14,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Trianon I",
+"lat": -23.561138,
+"lng": -46.656989
+},
+{
+"x_m": 137,
+"afastamento_m": 68,
+"lado": "par",
+"tipo_osm": "amenity=waste_basket",
+"categoria_no_jogo": "lixeira",
+"nome_real": "",
+"lat": -23.560392,
+"lng": -46.656692
+},
+{
+"x_m": 142,
+"afastamento_m": -29,
+"lado": "impar",
+"tipo_osm": "office=accountant",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "",
+"lat": -23.56101,
+"lng": -46.657364
+},
+{
+"x_m": 152,
+"afastamento_m": 34,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Caixa Econômica Federal",
+"lat": -23.560529,
+"lng": -46.657024
+},
+{
+"x_m": 153,
+"afastamento_m": -20,
+"lado": "impar",
+"tipo_osm": "shop=cosmetics",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Vonný Cosméticos",
+"lat": -23.560883,
+"lng": -46.657385
+},
+{
+"x_m": 167,
+"afastamento_m": 18,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Caminho Suave",
+"lat": -23.560545,
+"lng": -46.657238
+},
+{
+"x_m": 174,
+"afastamento_m": 29,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Brooksfield",
+"lat": -23.56043,
+"lng": -46.657217
+},
+{
+"x_m": 175,
+"afastamento_m": 26,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Brooksfield",
+"lat": -23.560444,
+"lng": -46.657244
+},
+{
+"x_m": 179,
+"afastamento_m": 45,
+"lado": "par",
+"tipo_osm": "office=diplomatic",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Consulado Geral da Suíça",
+"lat": -23.560293,
+"lng": -46.657148
+},
+{
+"x_m": 185,
+"afastamento_m": 28,
+"lado": "par",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogaria São Paulo",
+"lat": -23.56037,
+"lng": -46.657303
+},
+{
+"x_m": 195,
+"afastamento_m": 42,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.560217,
+"lng": -46.657285
+},
+{
+"x_m": 196,
+"afastamento_m": -32,
+"lado": "impar",
+"tipo_osm": "office=it",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "ICMP Consultoria em TI",
+"lat": -23.560705,
+"lng": -46.657777
+},
+{
+"x_m": 206,
+"afastamento_m": -40,
+"lado": "impar",
+"tipo_osm": "office=company",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Ochsendorf   Lima Claro Advoga",
+"lat": -23.560698,
+"lng": -46.657902
+},
+{
+"x_m": 209,
+"afastamento_m": 27,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  1754",
+"lat": -23.560233,
+"lng": -46.657485
+},
+{
+"x_m": 216,
+"afastamento_m": 52,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.560024,
+"lng": -46.657372
+},
+{
+"x_m": 245,
+"afastamento_m": 29,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Parque Prefeito Mário Covas",
+"lat": -23.560003,
+"lng": -46.657734
+},
+{
+"x_m": 251,
+"afastamento_m": -77,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "Hakka Sushi",
+"lat": -23.560675,
+"lng": -46.658472
+},
+{
+"x_m": 285,
+"afastamento_m": -9,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca de Jornal",
+"lat": -23.560016,
+"lng": -46.658274
+},
+{
+"x_m": 295,
+"afastamento_m": -34,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.560123,
+"lng": -46.658511
+},
+{
+"x_m": 296,
+"afastamento_m": -6,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.55993,
+"lng": -46.658335
+},
+{
+"x_m": 303,
+"afastamento_m": 55,
+"lado": "par",
+"tipo_osm": "amenity=courthouse",
+"categoria_no_jogo": "órgão público",
+"nome_real": "Tribunal Regional Federal 3a R",
+"lat": -23.55948,
+"lng": -46.657986
+},
+{
+"x_m": 312,
+"afastamento_m": -33,
+"lado": "impar",
+"tipo_osm": "leisure=picnic_table",
+"categoria_no_jogo": "lazer",
+"nome_real": "",
+"lat": -23.560014,
+"lng": -46.658628
+},
+{
+"x_m": 319,
+"afastamento_m": -51,
+"lado": "impar",
+"tipo_osm": "leisure=picnic_table",
+"categoria_no_jogo": "lazer",
+"nome_real": "",
+"lat": -23.560092,
+"lng": -46.658797
+},
+{
+"x_m": 342,
+"afastamento_m": 29,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Frei Caneca 1",
+"lat": -23.559419,
+"lng": -46.65844
+},
+{
+"x_m": 363,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.559674,
+"lng": -46.658967
+},
+{
+"x_m": 371,
+"afastamento_m": -24,
+"lado": "impar",
+"tipo_osm": "shop=mall",
+"categoria_no_jogo": "galeria ou shopping",
+"nome_real": "Shopping Market Paulista",
+"lat": -23.559599,
+"lng": -46.658999
+},
+{
+"x_m": 380,
+"afastamento_m": -28,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.559572,
+"lng": -46.659091
+},
+{
+"x_m": 381,
+"afastamento_m": 30,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Paulista V",
+"lat": -23.559178,
+"lng": -46.658718
+},
+{
+"x_m": 392,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "office=diplomatic",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Consulado Geral da Itália em S",
+"lat": -23.559413,
+"lng": -46.659093
+},
+{
+"x_m": 395,
+"afastamento_m": 81,
+"lado": "par",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.558753,
+"lng": -46.658485
+},
+{
+"x_m": 397,
+"afastamento_m": 45,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Marla Cozinha Árabe",
+"lat": -23.558982,
+"lng": -46.658736
+},
+{
+"x_m": 407,
+"afastamento_m": -60,
+"lado": "impar",
+"tipo_osm": "amenity=bureau_de_change",
+"categoria_no_jogo": "banco",
+"nome_real": "",
+"lat": -23.559623,
+"lng": -46.659497
+},
+{
+"x_m": 411,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Rei do Mate",
+"lat": -23.559298,
+"lng": -46.659231
+},
+{
+"x_m": 417,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "shop=mall",
+"categoria_no_jogo": "galeria ou shopping",
+"nome_real": "",
+"lat": -23.559262,
+"lng": -46.659275
+},
+{
+"x_m": 421,
+"afastamento_m": 28,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Ivan",
+"lat": -23.558951,
+"lng": -46.659022
+},
+{
+"x_m": 421,
+"afastamento_m": -14,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Armazém Erva Doce",
+"lat": -23.559231,
+"lng": -46.659297
+},
+{
+"x_m": 424,
+"afastamento_m": -20,
+"lado": "impar",
+"tipo_osm": "shop=optician",
+"categoria_no_jogo": "ótica",
+"nome_real": "Dax",
+"lat": -23.559254,
+"lng": -46.659358
+},
+{
+"x_m": 424,
+"afastamento_m": -14,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Pastel do Juca",
+"lat": -23.559213,
+"lng": -46.659319
+},
+{
+"x_m": 425,
+"afastamento_m": -50,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Arezzo",
+"lat": -23.559448,
+"lng": -46.659562
+},
+{
+"x_m": 425,
+"afastamento_m": -44,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Canal Concept",
+"lat": -23.559408,
+"lng": -46.659523
+},
+{
+"x_m": 425,
+"afastamento_m": -38,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Mantegeria Lisboa",
+"lat": -23.559368,
+"lng": -46.659484
+},
+{
+"x_m": 425,
+"afastamento_m": -31,
+"lado": "impar",
+"tipo_osm": "shop=yes",
+"categoria_no_jogo": "loja geral",
+"nome_real": "Borelli",
+"lat": -23.559321,
+"lng": -46.659438
+},
+{
+"x_m": 425,
+"afastamento_m": -25,
+"lado": "impar",
+"tipo_osm": "shop=jewelry",
+"categoria_no_jogo": "roupa",
+"nome_real": "Provence",
+"lat": -23.559281,
+"lng": -46.659399
+},
+{
+"x_m": 426,
+"afastamento_m": -83,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Liquid",
+"lat": -23.559662,
+"lng": -46.659786
+},
+{
+"x_m": 426,
+"afastamento_m": -58,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Barred's",
+"lat": -23.559495,
+"lng": -46.659622
+},
+{
+"x_m": 426,
+"afastamento_m": -14,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Bonono Split",
+"lat": -23.559201,
+"lng": -46.659334
+},
+{
+"x_m": 428,
+"afastamento_m": -72,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.559577,
+"lng": -46.659729
+},
+{
+"x_m": 438,
+"afastamento_m": 35,
+"lado": "par",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Starbucks",
+"lat": -23.558802,
+"lng": -46.6591
+},
+{
+"x_m": 439,
+"afastamento_m": -53,
+"lado": "impar",
+"tipo_osm": "amenity=taxi",
+"categoria_no_jogo": "ponto de táxi",
+"nome_real": "Ponto de Táxi 1272",
+"lat": -23.559384,
+"lng": -46.659684
+},
+{
+"x_m": 444,
+"afastamento_m": -57,
+"lado": "impar",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "",
+"lat": -23.55938,
+"lng": -46.659747
+},
+{
+"x_m": 445,
+"afastamento_m": -62,
+"lado": "impar",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "",
+"lat": -23.559408,
+"lng": -46.659787
+},
+{
+"x_m": 448,
+"afastamento_m": -48,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Khelf",
+"lat": -23.559296,
+"lng": -46.659717
+},
+{
+"x_m": 451,
+"afastamento_m": 35,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Bradesco",
+"lat": -23.558724,
+"lng": -46.659194
+},
+{
+"x_m": 458,
+"afastamento_m": -48,
+"lado": "impar",
+"tipo_osm": "shop=chocolate",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Brasil Cacau",
+"lat": -23.559236,
+"lng": -46.65979
+},
+{
+"x_m": 463,
+"afastamento_m": -36,
+"lado": "impar",
+"tipo_osm": "shop=gift",
+"categoria_no_jogo": "loja geral",
+"nome_real": "Dafyne Presentes",
+"lat": -23.559126,
+"lng": -46.659747
+},
+{
+"x_m": 469,
+"afastamento_m": -47,
+"lado": "impar",
+"tipo_osm": "shop=cosmetics",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "O Boticário",
+"lat": -23.559163,
+"lng": -46.659863
+},
+{
+"x_m": 471,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Droga Raia",
+"lat": -23.558937,
+"lng": -46.659668
+},
+{
+"x_m": 473,
+"afastamento_m": 36,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "McDonald's",
+"lat": -23.558585,
+"lng": -46.659348
+},
+{
+"x_m": 476,
+"afastamento_m": -4,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "",
+"lat": -23.558834,
+"lng": -46.659632
+},
+{
+"x_m": 479,
+"afastamento_m": -47,
+"lado": "impar",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Sandoca Sandwiches",
+"lat": -23.559103,
+"lng": -46.659936
+},
+{
+"x_m": 486,
+"afastamento_m": -37,
+"lado": "impar",
+"tipo_osm": "shop=hairdresser_supply",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "mundo do cabeleireiro",
+"lat": -23.558994,
+"lng": -46.659921
+},
+{
+"x_m": 487,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "shop=hairdresser_supply",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Mundo do cabeleireiro",
+"lat": -23.558841,
+"lng": -46.659784
+},
+{
+"x_m": 489,
+"afastamento_m": 40,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Itaú",
+"lat": -23.558462,
+"lng": -46.659438
+},
+{
+"x_m": 489,
+"afastamento_m": -64,
+"lado": "impar",
+"tipo_osm": "amenity=cinema",
+"categoria_no_jogo": "cultura",
+"nome_real": "Marquise",
+"lat": -23.559157,
+"lng": -46.66012
+},
+{
+"x_m": 490,
+"afastamento_m": -47,
+"lado": "impar",
+"tipo_osm": "shop=hairdresser_supply",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "enamore hair",
+"lat": -23.559037,
+"lng": -46.660016
+},
+{
+"x_m": 498,
+"afastamento_m": -38,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Track Field",
+"lat": -23.558929,
+"lng": -46.660015
+},
+{
+"x_m": 502,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Vans",
+"lat": -23.558751,
+"lng": -46.659894
+},
+{
+"x_m": 505,
+"afastamento_m": 32,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Shopping Center 3",
+"lat": -23.558419,
+"lng": -46.659607
+},
+{
+"x_m": 506,
+"afastamento_m": -64,
+"lado": "impar",
+"tipo_osm": "shop=department_store",
+"categoria_no_jogo": "loja de departamento",
+"nome_real": "Galeria Magalu",
+"lat": -23.559054,
+"lng": -46.660244
+},
+{
+"x_m": 508,
+"afastamento_m": -49,
+"lado": "impar",
+"tipo_osm": "shop=convenience",
+"categoria_no_jogo": "mercado",
+"nome_real": "Carrefour Express",
+"lat": -23.558942,
+"lng": -46.66016
+},
+{
+"x_m": 511,
+"afastamento_m": -9,
+"lado": "impar",
+"tipo_osm": "shop=mall",
+"categoria_no_jogo": "galeria ou shopping",
+"nome_real": "Conjunto Nacional",
+"lat": -23.558657,
+"lng": -46.65992
+},
+{
+"x_m": 513,
+"afastamento_m": -22,
+"lado": "impar",
+"tipo_osm": "shop=bakery",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Mundo Pão do Olivier",
+"lat": -23.558732,
+"lng": -46.66002
+},
+{
+"x_m": 518,
+"afastamento_m": -64,
+"lado": "impar",
+"tipo_osm": "shop=chocolate",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Cacau Show",
+"lat": -23.558982,
+"lng": -46.660331
+},
+{
+"x_m": 520,
+"afastamento_m": 44,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Santander",
+"lat": -23.558249,
+"lng": -46.659638
+},
+{
+"x_m": 521,
+"afastamento_m": -13,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Caixa Econômica Federal",
+"lat": -23.558623,
+"lng": -46.660019
+},
+{
+"x_m": 528,
+"afastamento_m": -49,
+"lado": "impar",
+"tipo_osm": "amenity=arts_centre",
+"categoria_no_jogo": "cultura",
+"nome_real": "CONJUNTO NACIONAL",
+"lat": -23.558822,
+"lng": -46.660306
+},
+{
+"x_m": 531,
+"afastamento_m": -4,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.558503,
+"lng": -46.660033
+},
+{
+"x_m": 531,
+"afastamento_m": -64,
+"lado": "impar",
+"tipo_osm": "shop=books",
+"categoria_no_jogo": "livraria",
+"nome_real": "Drummond Livraria",
+"lat": -23.558904,
+"lng": -46.660426
+},
+{
+"x_m": 533,
+"afastamento_m": -14,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogaria São Paulo",
+"lat": -23.558558,
+"lng": -46.660113
+},
+{
+"x_m": 541,
+"afastamento_m": -64,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Lupo",
+"lat": -23.558844,
+"lng": -46.660499
+},
+{
+"x_m": 541,
+"afastamento_m": -58,
+"lado": "impar",
+"tipo_osm": "shop=nutrition_supplements",
+"categoria_no_jogo": "loja geral",
+"nome_real": "We Protein",
+"lat": -23.558804,
+"lng": -46.66046
+},
+{
+"x_m": 541,
+"afastamento_m": -53,
+"lado": "impar",
+"tipo_osm": "shop=nutrition_supplements",
+"categoria_no_jogo": "loja geral",
+"nome_real": "Nutra Fit",
+"lat": -23.55877,
+"lng": -46.660427
+},
+{
+"x_m": 541,
+"afastamento_m": -48,
+"lado": "impar",
+"tipo_osm": "shop=bakery",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Benjamin",
+"lat": -23.558737,
+"lng": -46.660394
+},
+{
+"x_m": 544,
+"afastamento_m": -41,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Vila Romana",
+"lat": -23.558672,
+"lng": -46.66037
+},
+{
+"x_m": 545,
+"afastamento_m": 47,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Banco Safra",
+"lat": -23.558078,
+"lng": -46.6598
+},
+{
+"x_m": 545,
+"afastamento_m": -13,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "New Balance",
+"lat": -23.558479,
+"lng": -46.660194
+},
+{
+"x_m": 552,
+"afastamento_m": -36,
+"lado": "impar",
+"tipo_osm": "shop=optician",
+"categoria_no_jogo": "ótica",
+"nome_real": "Joá Ótica",
+"lat": -23.558591,
+"lng": -46.660395
+},
+{
+"x_m": 557,
+"afastamento_m": -13,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Nissei",
+"lat": -23.558407,
+"lng": -46.660281
+},
+{
+"x_m": 562,
+"afastamento_m": -45,
+"lado": "impar",
+"tipo_osm": "shop=mobile_phone",
+"categoria_no_jogo": "telefonia",
+"nome_real": "Vivo",
+"lat": -23.558591,
+"lng": -46.660527
+},
+{
+"x_m": 567,
+"afastamento_m": -39,
+"lado": "impar",
+"tipo_osm": "shop=mall",
+"categoria_no_jogo": "galeria ou shopping",
+"nome_real": "",
+"lat": -23.55852,
+"lng": -46.660524
+},
+{
+"x_m": 569,
+"afastamento_m": -44,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "",
+"lat": -23.558542,
+"lng": -46.660572
+},
+{
+"x_m": 583,
+"afastamento_m": -7,
+"lado": "impar",
+"tipo_osm": "amenity=police",
+"categoria_no_jogo": "segurança",
+"nome_real": "Posto Policial",
+"lat": -23.55821,
+"lng": -46.660431
+},
+{
+"x_m": 583,
+"afastamento_m": -55,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.558531,
+"lng": -46.660746
+},
+{
+"x_m": 583,
+"afastamento_m": -45,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.558464,
+"lng": -46.66068
+},
+{
+"x_m": 583,
+"afastamento_m": 71,
+"lado": "par",
+"tipo_osm": "shop=perfumery",
+"categoria_no_jogo": "cosméticos",
+"nome_real": "Soneda",
+"lat": -23.557689,
+"lng": -46.65992
+},
+{
+"x_m": 584,
+"afastamento_m": -71,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "",
+"lat": -23.558632,
+"lng": -46.660858
+},
+{
+"x_m": 584,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Casa Bauducco",
+"lat": -23.558258,
+"lng": -46.660491
+},
+{
+"x_m": 587,
+"afastamento_m": -84,
+"lado": "impar",
+"tipo_osm": "amenity=clinic",
+"categoria_no_jogo": "saúde",
+"nome_real": "",
+"lat": -23.558701,
+"lng": -46.660965
+},
+{
+"x_m": 589,
+"afastamento_m": 38,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Consolação",
+"lat": -23.557874,
+"lng": -46.66018
+},
+{
+"x_m": 592,
+"afastamento_m": -1,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Consolação",
+"lat": -23.558116,
+"lng": -46.660457
+},
+{
+"x_m": 593,
+"afastamento_m": -8,
+"lado": "impar",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Banco do Brasil",
+"lat": -23.558157,
+"lng": -46.66051
+},
+{
+"x_m": 601,
+"afastamento_m": 35,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metrô Consolação",
+"lat": -23.557822,
+"lng": -46.660287
+},
+{
+"x_m": 606,
+"afastamento_m": -3,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metrô Consolação",
+"lat": -23.558045,
+"lng": -46.660572
+},
+{
+"x_m": 610,
+"afastamento_m": 43,
+"lado": "par",
+"tipo_osm": "office=company",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "fCN Brazil",
+"lat": -23.557714,
+"lng": -46.6603
+},
+{
+"x_m": 619,
+"afastamento_m": 41,
+"lado": "par",
+"tipo_osm": "amenity=university",
+"categoria_no_jogo": "ensino",
+"nome_real": "Faculdade Mundial",
+"lat": -23.557673,
+"lng": -46.660378
+},
+{
+"x_m": 622,
+"afastamento_m": 42,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Burger King",
+"lat": -23.557649,
+"lng": -46.660394
+},
+{
+"x_m": 633,
+"afastamento_m": 3,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.557843,
+"lng": -46.660729
+},
+{
+"x_m": 638,
+"afastamento_m": 36,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Banca Bruno",
+"lat": -23.557592,
+"lng": -46.66055
+},
+{
+"x_m": 641,
+"afastamento_m": 42,
+"lado": "par",
+"tipo_osm": "amenity=fast_food",
+"categoria_no_jogo": "lanchonete",
+"nome_real": "Look Lanches",
+"lat": -23.557534,
+"lng": -46.660532
+},
+{
+"x_m": 643,
+"afastamento_m": -58,
+"lado": "impar",
+"tipo_osm": "amenity=parking_entrance",
+"categoria_no_jogo": "entrada de garagem",
+"nome_real": "",
+"lat": -23.55819,
+"lng": -46.661202
+},
+{
+"x_m": 655,
+"afastamento_m": -6,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Hering",
+"lat": -23.557771,
+"lng": -46.660949
+},
+{
+"x_m": 664,
+"afastamento_m": 0,
+"lado": "impar",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metrô Consolação",
+"lat": -23.557677,
+"lng": -46.660975
+},
+{
+"x_m": 664,
+"afastamento_m": 42,
+"lado": "par",
+"tipo_osm": "shop=mall",
+"categoria_no_jogo": "galeria ou shopping",
+"nome_real": "Paulista Mall",
+"lat": -23.557396,
+"lng": -46.6607
+},
+{
+"x_m": 665,
+"afastamento_m": 34,
+"lado": "par",
+"tipo_osm": "entrada do metrô",
+"categoria_no_jogo": "entrada do metrô",
+"nome_real": "Metro Consolação",
+"lat": -23.557443,
+"lng": -46.660759
+},
+{
+"x_m": 666,
+"afastamento_m": -1,
+"lado": "impar",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.557671,
+"lng": -46.660996
+},
+{
+"x_m": 677,
+"afastamento_m": -6,
+"lado": "impar",
+"tipo_osm": "shop=shoes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Melissa",
+"lat": -23.557638,
+"lng": -46.661109
+},
+{
+"x_m": 683,
+"afastamento_m": -6,
+"lado": "impar",
+"tipo_osm": "amenity=cafe",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Gocoffee",
+"lat": -23.557602,
+"lng": -46.661153
+},
+{
+"x_m": 691,
+"afastamento_m": -58,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "",
+"lat": -23.557902,
+"lng": -46.661552
+},
+{
+"x_m": 691,
+"afastamento_m": -68,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "",
+"lat": -23.557968,
+"lng": -46.661617
+},
+{
+"x_m": 704,
+"afastamento_m": 84,
+"lado": "par",
+"tipo_osm": "shop=supermarket",
+"categoria_no_jogo": "mercado",
+"nome_real": "Empório Santa Rita",
+"lat": -23.556875,
+"lng": -46.660715
+},
+{
+"x_m": 707,
+"afastamento_m": -35,
+"lado": "impar",
+"tipo_osm": "amenity=parking",
+"categoria_no_jogo": "estacionamento",
+"nome_real": "Bandeira Park",
+"lat": -23.557652,
+"lng": -46.661517
+},
+{
+"x_m": 715,
+"afastamento_m": 53,
+"lado": "par",
+"tipo_osm": "amenity=bank",
+"categoria_no_jogo": "banco",
+"nome_real": "Banco do Brasil",
+"lat": -23.557016,
+"lng": -46.660999
+},
+{
+"x_m": 716,
+"afastamento_m": -4,
+"lado": "impar",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "Riachuelo",
+"lat": -23.55739,
+"lng": -46.66138
+},
+{
+"x_m": 736,
+"afastamento_m": -4,
+"lado": "impar",
+"tipo_osm": "amenity=restaurant",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "America",
+"lat": -23.55727,
+"lng": -46.661525
+},
+{
+"x_m": 739,
+"afastamento_m": 45,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.556925,
+"lng": -46.661226
+},
+{
+"x_m": 739,
+"afastamento_m": 59,
+"lado": "par",
+"tipo_osm": "office=consulting",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "BR Saúde",
+"lat": -23.556831,
+"lng": -46.661134
+},
+{
+"x_m": 757,
+"afastamento_m": 55,
+"lado": "par",
+"tipo_osm": "shop=mobile_phone",
+"categoria_no_jogo": "telefonia",
+"nome_real": "",
+"lat": -23.55675,
+"lng": -46.661291
+},
+{
+"x_m": 758,
+"afastamento_m": -3,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Avenida Paulista  2319",
+"lat": -23.557131,
+"lng": -46.661679
+},
+{
+"x_m": 762,
+"afastamento_m": -15,
+"lado": "impar",
+"tipo_osm": "office=diplomatic",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Consulado Geral da República A",
+"lat": -23.557187,
+"lng": -46.661787
+},
+{
+"x_m": 767,
+"afastamento_m": 56,
+"lado": "par",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogaria São Paulo",
+"lat": -23.556683,
+"lng": -46.661358
+},
+{
+"x_m": 771,
+"afastamento_m": 56,
+"lado": "par",
+"tipo_osm": "shop=convenience",
+"categoria_no_jogo": "mercado",
+"nome_real": "Carrefour Express",
+"lat": -23.556659,
+"lng": -46.661387
+},
+{
+"x_m": 785,
+"afastamento_m": 4,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "Bella Paulista",
+"lat": -23.556922,
+"lng": -46.66183
+},
+{
+"x_m": 809,
+"afastamento_m": -9,
+"lado": "impar",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogaria São Paulo",
+"lat": -23.556865,
+"lng": -46.66209
+},
+{
+"x_m": 820,
+"afastamento_m": -37,
+"lado": "impar",
+"tipo_osm": "amenity=post_office",
+"categoria_no_jogo": "serviços",
+"nome_real": "DHL",
+"lat": -23.556985,
+"lng": -46.662353
+},
+{
+"x_m": 820,
+"afastamento_m": -47,
+"lado": "impar",
+"tipo_osm": "shop=convenience",
+"categoria_no_jogo": "mercado",
+"nome_real": "Carrefour Express",
+"lat": -23.557052,
+"lng": -46.662419
+},
+{
+"x_m": 821,
+"afastamento_m": -66,
+"lado": "impar",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Rua Bela Cintra  1165",
+"lat": -23.557173,
+"lng": -46.662551
+},
+{
+"x_m": 836,
+"afastamento_m": 50,
+"lado": "par",
+"tipo_osm": "amenity=pharmacy",
+"categoria_no_jogo": "farmácia",
+"nome_real": "Drogasil",
+"lat": -23.556308,
+"lng": -46.661899
+},
+{
+"x_m": 840,
+"afastamento_m": 50,
+"lado": "par",
+"tipo_osm": "shop=chocolate",
+"categoria_no_jogo": "café ou doce",
+"nome_real": "Chocolates Brasil Cacau",
+"lat": -23.556284,
+"lng": -46.661929
+},
+{
+"x_m": 844,
+"afastamento_m": 0,
+"lado": "impar",
+"tipo_osm": "shop=stationery",
+"categoria_no_jogo": "papelaria",
+"nome_real": "Kalunga",
+"lat": -23.556594,
+"lng": -46.662286
+},
+{
+"x_m": 849,
+"afastamento_m": -26,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.556738,
+"lng": -46.662492
+},
+{
+"x_m": 860,
+"afastamento_m": 55,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.55613,
+"lng": -46.662041
+},
+{
+"x_m": 873,
+"afastamento_m": -5,
+"lado": "impar",
+"tipo_osm": "office=ngo",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Instituto Cervantes",
+"lat": -23.556453,
+"lng": -46.662529
+},
+{
+"x_m": 879,
+"afastamento_m": 52,
+"lado": "par",
+"tipo_osm": "shop=copyshop",
+"categoria_no_jogo": "loja geral",
+"nome_real": "",
+"lat": -23.556036,
+"lng": -46.662199
+},
+{
+"x_m": 882,
+"afastamento_m": 52,
+"lado": "par",
+"tipo_osm": "shop=clothes",
+"categoria_no_jogo": "roupa",
+"nome_real": "",
+"lat": -23.556018,
+"lng": -46.662221
+},
+{
+"x_m": 889,
+"afastamento_m": -7,
+"lado": "impar",
+"tipo_osm": "office=diplomatic",
+"categoria_no_jogo": "escritório (portaria)",
+"nome_real": "Consulado Geral do Peru",
+"lat": -23.55637,
+"lng": -46.662659
+},
+{
+"x_m": 918,
+"afastamento_m": 51,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.555808,
+"lng": -46.66249
+},
+{
+"x_m": 920,
+"afastamento_m": 28,
+"lado": "par",
+"tipo_osm": "amenity=bicycle_rental",
+"categoria_no_jogo": "bicicletas compartilhadas",
+"nome_real": "Praça do Ciclista",
+"lat": -23.55595,
+"lng": -46.662655
+},
+{
+"x_m": 934,
+"afastamento_m": 71,
+"lado": "par",
+"tipo_osm": "amenity=cinema",
+"categoria_no_jogo": "cultura",
+"nome_real": "REAG Belas Artes",
+"lat": -23.555578,
+"lng": -46.662475
+},
+{
+"x_m": 936,
+"afastamento_m": 20,
+"lado": "par",
+"tipo_osm": "amenity=taxi",
+"categoria_no_jogo": "ponto de táxi",
+"nome_real": "Ponto de Táxi Paulista",
+"lat": -23.555907,
+"lng": -46.662824
+},
+{
+"x_m": 956,
+"afastamento_m": -69,
+"lado": "impar",
+"tipo_osm": "amenity=social_facility",
+"categoria_no_jogo": "serviço social",
+"nome_real": "Ocupação Penha Pietra",
+"lat": -23.556381,
+"lng": -46.663553
+},
+{
+"x_m": 958,
+"afastamento_m": 76,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Paulista C/B",
+"lat": -23.555401,
+"lng": -46.662617
+},
+{
+"x_m": 961,
+"afastamento_m": 14,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "Paulista B/C",
+"lat": -23.555797,
+"lng": -46.663046
+},
+{
+"x_m": 963,
+"afastamento_m": -82,
+"lado": "impar",
+"tipo_osm": "shop=supermarket",
+"categoria_no_jogo": "mercado",
+"nome_real": "Pão de Açúcar",
+"lat": -23.556426,
+"lng": -46.66369
+},
+{
+"x_m": 974,
+"afastamento_m": 84,
+"lado": "par",
+"tipo_osm": "leisure=dance",
+"categoria_no_jogo": "lazer",
+"nome_real": "Clube Latino",
+"lat": -23.555251,
+"lng": -46.662681
+},
+{
+"x_m": 975,
+"afastamento_m": 60,
+"lado": "par",
+"tipo_osm": "shop=newsagent",
+"categoria_no_jogo": "banca de jornal",
+"nome_real": "",
+"lat": -23.555405,
+"lng": -46.662846
+},
+{
+"x_m": 975,
+"afastamento_m": 75,
+"lado": "par",
+"tipo_osm": "shop=vacant",
+"categoria_no_jogo": "loja geral",
+"nome_real": "",
+"lat": -23.555305,
+"lng": -46.662748
+},
+{
+"x_m": 985,
+"afastamento_m": -4,
+"lado": "impar",
+"tipo_osm": "shop=erotic",
+"categoria_no_jogo": "loja geral",
+"nome_real": "Exclusiva",
+"lat": -23.555773,
+"lng": -46.663338
+},
+{
+"x_m": 987,
+"afastamento_m": 54,
+"lado": "par",
+"tipo_osm": "amenity=bar",
+"categoria_no_jogo": "bar ou restaurante",
+"nome_real": "",
+"lat": -23.555373,
+"lng": -46.662973
+},
+{
+"x_m": 991,
+"afastamento_m": 51,
+"lado": "par",
+"tipo_osm": "amenity=taxi",
+"categoria_no_jogo": "ponto de táxi",
+"nome_real": "Ponto de Táxi Paulista",
+"lat": -23.555369,
+"lng": -46.663022
+},
+{
+"x_m": 1008,
+"afastamento_m": -81,
+"lado": "impar",
+"tipo_osm": "amenity=bicycle_parking",
+"categoria_no_jogo": "paraciclo",
+"nome_real": "",
+"lat": -23.556149,
+"lng": -46.664011
+},
+{
+"x_m": 1024,
+"afastamento_m": 53,
+"lado": "par",
+"tipo_osm": "ponto de ônibus",
+"categoria_no_jogo": "ponto de ônibus",
+"nome_real": "",
+"lat": -23.555157,
+"lng": -46.663249
+}
+]
+}
