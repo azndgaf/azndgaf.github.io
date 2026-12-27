@@ -109,6 +109,34 @@ def escolher(sexo, n=5):
     return fora
 
 
+# ---------- MODO=extras: so as amostras novas pedidas depois da aprovacao (mulher nordestina, idoso, idosa, crianca)
+if os.environ.get('MODO') == 'extras':
+    FORA = {'Buzunga - Calm'}
+    usadas = {v['id'] for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'vozes.json'), encoding='utf-8'))['vozes']}
+    pop = lambda L: sorted([v for v in L if v['nome'] not in FORA and v['id'] not in usadas], key=lambda v: (-('convers' in v['uso'] or 'social' in v['uso']), -v['popular']))
+    crianca = lambda v: any(p in (v['descr'] + ' ' + v['nome']).lower() for p in ('child', 'criança', 'crianca', 'kid ', 'kids', 'infantil', 'menino', 'menina', 'little boy', 'little girl'))
+    grupos = [('mulher nordestina', pop([v for v in bib if v['sexo'] == 'female' and v['sotaque'] == 'nordestino'])[:2]), ('homem idoso', pop([v for v in bib if v['sexo'] == 'male' and v['idade'] == 'old'])[:2]),
+              ('mulher idosa', pop([v for v in bib if v['sexo'] == 'female' and v['idade'] == 'old'])[:2]), ('voz de criança (pela descrição da biblioteca)', pop([v for v in bib if crianca(v)])[:2])]
+    ex_path = os.path.join(SAIDA, 'amostras', 'extras.json'); os.makedirs(os.path.dirname(ex_path), exist_ok=True)
+    ex = {'frase': FRASE, 'modelo': MODELO, 'grupos': []}
+    total = len(FRASE) * sum(len(g) for _, g in grupos)
+    print(f"TOTAL DE CARACTERES das amostras novas: {total}. Livres: {livres}.")
+    for nome, vs in grupos:
+        print(f"  {nome}: " + ('; '.join(f"{v['nome']} ({v['idade']}, {v['sotaque'] or 'brasileiro'}) {v['descr'][:110]}" for v in vs) or 'NENHUMA ENCONTRADA'))
+        g = {'grupo': nome, 'vozes': []}
+        for i, v in enumerate(vs):
+            item = {'nome': v['nome'], 'sexo': v['sexo'], 'idade': v['idade'], 'sotaque': v['sotaque'], 'id': v['id'], 'descr': v['descr'], 'previa': v.get('previa'), 'arquivo': None}
+            if CONFIRMAR and total <= livres:
+                arq = f"amostras/extra_{len(ex['grupos'])}_{i}.mp3"
+                try:
+                    open(os.path.join(SAIDA, arq), 'wb').write(req(f"/v1/text-to-speech/{v['id']}?output_format=mp3_44100_96", {'text': FRASE, 'model_id': MODELO, 'language_code': 'pt'}, binario=True)); item['arquivo'] = arq; print('   ok', arq, flush=True)
+                except Exception as e:  # noqa: BLE001
+                    item['erro'] = str(e)[:200]; print('   FALHOU', v['nome'], e, flush=True)
+            g['vozes'].append(item)
+        ex['grupos'].append(g)
+    json.dump(ex, open(ex_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('Gerado de verdade.' if CONFIRMAR else 'NADA FOI GERADO (so conferencia).'); sys.exit(0)
+
 amostra = {'male': escolher('male'), 'female': escolher('female')}
 for sexo, vs in amostra.items():
     for v in vs:

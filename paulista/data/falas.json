@@ -1,5 +1,5 @@
 {
- "comentario": "Falas originais do projeto (primeira leva; a meta é 150). Reticências são a pausa de quem ouve o outro lado. Nenhuma fala cita pessoa real.",
+ "comentario": "Falas originais do projeto. Meta do recado AC: 110 falas curtas e 40 conversas completas. Hoje: 31 falas curtas e 12 conversas. Reticências são a pausa de quem ouve o outro lado; marcações entre colchetes são instruções de emoção para o modelo de voz e não são lidas. Nenhuma fala cita pessoa, clube ou marca real.",
  "vozes_por_fala": 2,
  "falas": [
   {
@@ -261,6 +261,774 @@
    "tipo": "roubo",
    "contexto": [],
    "texto": "Ei, meu celular! Pega ladrão!"
+  }
+ ],
+ "conversas": [
+  {
+   "id": "colegas_reuniao",
+   "titulo": "Dois colegas, reunião de sexta",
+   "contexto": [
+    "trabalho"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Mano, cê viu o e-mail do chefe?"
+    ],
+    [
+     1,
+     "Vi não. Que que foi?"
+    ],
+    [
+     0,
+     "Reunião sexta. Cinco da tarde."
+    ],
+    [
+     1,
+     "[incrédulo] Sexta? Cinco? Ah, não, meu."
+    ],
+    [
+     0,
+     "Pois é. E é presencial, tá?"
+    ],
+    [
+     1,
+     "[suspira] Eu vou ficar doente sexta."
+    ],
+    [
+     0,
+     "[ri] Cê ficou doente na última, lembra?"
+    ],
+    [
+     1,
+     "Então, tipo... eu tenho a saúde frágil, né."
+    ],
+    [
+     0,
+     "Frágil. Sei. Bora almoçar que eu tô morrendo de fome."
+    ],
+    [
+     1,
+     "Bora. Mas hoje é por quilo, que o mês tá longo."
+    ]
+   ]
+  },
+  {
+   "id": "amigas_audio",
+   "titulo": "Duas amigas, o áudio de quatro minutos",
+   "contexto": [
+    "namoro"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "f",
+     "idade": "adulto"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Aí ele falou que ia ligar."
+    ],
+    [
+     1,
+     "E ligou?"
+    ],
+    [
+     0,
+     "Mandou áudio. De quatro minutos."
+    ],
+    [
+     1,
+     "[espantada] Nossa. Cê ouviu?"
+    ],
+    [
+     0,
+     "No dobro da velocidade, né."
+    ],
+    [
+     1,
+     "[ri] E aí, falou o quê?"
+    ],
+    [
+     0,
+     "Então... nada. Quatro minutos de \"é que assim, sabe, tipo\"."
+    ],
+    [
+     1,
+     "Ai, amiga. Bloqueia."
+    ],
+    [
+     0,
+     "[hesitante] É... mas ele é legal, vai."
+    ],
+    [
+     1,
+     "[suspira] Tá. Então responde com um áudio de cinco."
+    ]
+   ]
+  },
+  {
+   "id": "casal_mapa",
+   "titulo": "Casal perdido com o mapa",
+   "contexto": [
+    "turista",
+    "passeio"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "adulto"
+    },
+    {
+     "sexo": "f",
+     "idade": "adulto"
+    }
+   ],
+   "falas": [
+    [
+     1,
+     "É pra lá ou pra cá?"
+    ],
+    [
+     0,
+     "O mapa fala que é pra lá."
+    ],
+    [
+     1,
+     "O mapa falou isso faz vinte minutos."
+    ],
+    [
+     0,
+     "[irritado] Então pergunta pra alguém."
+    ],
+    [
+     1,
+     "Pergunta você."
+    ],
+    [
+     0,
+     "Eu não. Eu tenho o mapa."
+    ],
+    [
+     1,
+     "[ri] O mapa que tá de cabeça pra baixo?"
+    ],
+    [
+     0,
+     "[pausa] ...Tá de cabeça pra baixo."
+    ],
+    [
+     1,
+     "Ó, o museu é aquele vermelhão ali. Dá pra ver daqui."
+    ],
+    [
+     0,
+     "Eu sabia. Eu só tava conferindo."
+    ]
+   ]
+  },
+  {
+   "id": "lanche_completo",
+   "titulo": "No carrinho de lanche",
+   "contexto": [
+    "comida",
+    "almoco"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto",
+     "sotaque": "nordestino"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Me vê um completo."
+    ],
+    [
+     1,
+     "Com tudo?"
+    ],
+    [
+     0,
+     "Com tudo. Sem ervilha."
+    ],
+    [
+     1,
+     "[ri] Então não é com tudo, né, chefe."
+    ],
+    [
+     0,
+     "Tá, com quase tudo. E sem milho também."
+    ],
+    [
+     1,
+     "Sem ervilha, sem milho... purê pode?"
+    ],
+    [
+     0,
+     "Purê pode. Capricha no purê."
+    ],
+    [
+     1,
+     "Ó, aqui o purê é à vontade, só não pode levar o pote."
+    ],
+    [
+     0,
+     "[ri] Quanto que é?"
+    ],
+    [
+     1,
+     "Doze. E o refri sai por mais cinco, geladinho."
+    ],
+    [
+     0,
+     "Fecha. Me vê os dois."
+    ]
+   ]
+  },
+  {
+   "id": "onibus_nao_vem",
+   "titulo": "O ônibus que não vem",
+   "contexto": [
+    "onibus",
+    "ponto"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "adulto"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto",
+     "sotaque": "mineiro"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Faz tempo que o senhor tá esperando?"
+    ],
+    [
+     1,
+     "Uai, uns vinte minutos já."
+    ],
+    [
+     0,
+     "Nossa. E o aplicativo fala que chega em dois."
+    ],
+    [
+     1,
+     "Ele fala em dois desde que eu cheguei, sô."
+    ],
+    [
+     0,
+     "[ri] Dois minutos de aplicativo é outra coisa, né."
+    ],
+    [
+     1,
+     "É igual \"tô chegando\" de parente."
+    ],
+    [
+     0,
+     "[suspira] Eu vou perder a consulta."
+    ],
+    [
+     1,
+     "Ó lá, ó lá, tá vindo um!"
+    ],
+    [
+     0,
+     "[pausa] ...É o outro."
+    ],
+    [
+     1,
+     "É sempre o outro."
+    ]
+   ]
+  },
+  {
+   "id": "preco_cafe",
+   "titulo": "Duas amigas e o preço do café",
+   "contexto": [
+    "preco",
+    "comida"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "f",
+     "idade": "jovem",
+     "sotaque": "interior"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Dezoito reais num café."
+    ],
+    [
+     1,
+     "Dezoito? Com o quê dentro?"
+    ],
+    [
+     0,
+     "Com espuma. E um desenhinho de folha."
+    ],
+    [
+     1,
+     "[ri] Lá em casa com dezoito cê toma café o mês inteiro."
+    ],
+    [
+     0,
+     "Mas não tem o desenhinho."
+    ],
+    [
+     1,
+     "Minha vó faz desenho com a colher, se pedir."
+    ],
+    [
+     0,
+     "[ri] Tá, mas o lugar é bonito, vai."
+    ],
+    [
+     1,
+     "É bonito. Cê pagou dezoito pra sentar num caixote."
+    ],
+    [
+     0,
+     "É estilo industrial."
+    ],
+    [
+     1,
+     "Na minha terra isso chama depósito."
+    ]
+   ]
+  },
+  {
+   "id": "futebol_segunda",
+   "titulo": "Segunda-feira depois do jogo",
+   "contexto": [
+    "futebol",
+    "trabalho"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "jovem",
+     "sotaque": "carioca"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "E aí, viu o jogo ontem?"
+    ],
+    [
+     1,
+     "Não quero falar sobre isso."
+    ],
+    [
+     0,
+     "[ri] Três a zero, cara."
+    ],
+    [
+     1,
+     "Eu falei que não quero falar."
+    ],
+    [
+     0,
+     "O goleiro de vocês saiu pra tomar um café no segundo gol."
+    ],
+    [
+     1,
+     "[suspira] O juiz tava comprado."
+    ],
+    [
+     0,
+     "Em todos os três?"
+    ],
+    [
+     1,
+     "Em todos os três. E no gramado também."
+    ],
+    [
+     0,
+     "[ri] Semana que vem melhora."
+    ],
+    [
+     1,
+     "Semana que vem eu não vou nem ligar a televisão."
+    ],
+    [
+     0,
+     "Vai sim."
+    ],
+    [
+     1,
+     "[pausa] ...Vou."
+    ]
+   ]
+  },
+  {
+   "id": "mae_domingo",
+   "titulo": "Mãe e filho, almoço de domingo",
+   "contexto": [
+    "familia"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "adulto"
+    },
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Cê vem domingo?"
+    ],
+    [
+     1,
+     "Vou, mãe."
+    ],
+    [
+     0,
+     "Vem que horas?"
+    ],
+    [
+     1,
+     "Meio-dia, uma hora."
+    ],
+    [
+     0,
+     "Meio-dia ou uma hora? Porque a lasanha não espera."
+    ],
+    [
+     1,
+     "[ri] Meio-dia, mãe."
+    ],
+    [
+     0,
+     "E vê se traz aquela menina."
+    ],
+    [
+     1,
+     "Que menina?"
+    ],
+    [
+     0,
+     "A que cê fala que é só amiga."
+    ],
+    [
+     1,
+     "[sem graça] Mãe... é só amiga."
+    ],
+    [
+     0,
+     "Então traz a amiga. Eu faço mais lasanha."
+    ],
+    [
+     1,
+     "[suspira] Tá bom. Meio-dia."
+    ]
+   ]
+  },
+  {
+   "id": "entrega_portaria",
+   "titulo": "Entregador e porteiro",
+   "contexto": [
+    "entrega",
+    "trabalho"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto",
+     "sotaque": "nordestino"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Boa tarde, entrega pro oitavo andar."
+    ],
+    [
+     1,
+     "Qual o nome?"
+    ],
+    [
+     0,
+     "Aqui tá escrito... \"Ju\"."
+    ],
+    [
+     1,
+     "Ju de quê, meu filho? Aqui tem quatro Ju."
+    ],
+    [
+     0,
+     "[ri] Só Ju. E um coraçãozinho."
+    ],
+    [
+     1,
+     "Com coraçãozinho é a do oitocentos e dois. Deixa eu interfonar."
+    ],
+    [
+     0,
+     "Valeu. Posso deixar a moto aqui rapidinho?"
+    ],
+    [
+     1,
+     "Rapidinho pode. Rapidinho de dois minutos, não de entregador."
+    ],
+    [
+     0,
+     "[ri] Dois minutos, juro."
+    ],
+    [
+     1,
+     "Ó, ela tá descendo. E falou que é sem cebola."
+    ]
+   ]
+  },
+  {
+   "id": "chuva_guarda_chuva",
+   "titulo": "Começou a chover",
+   "contexto": [
+    "clima",
+    "chuva"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Começou a pingar."
+    ],
+    [
+     1,
+     "Imagina, isso aí é do ar-condicionado."
+    ],
+    [
+     0,
+     "Do ar-condicionado do céu?"
+    ],
+    [
+     1,
+     "[ri] Relaxa, não vai chover. Eu vi a previsão."
+    ],
+    [
+     0,
+     "Cê viu a previsão de onde?"
+    ],
+    [
+     1,
+     "[pausa] ...De Curitiba. Mas é perto."
+    ],
+    [
+     0,
+     "[ri] Eu trouxe guarda-chuva."
+    ],
+    [
+     1,
+     "Cabe dois?"
+    ],
+    [
+     0,
+     "Cabe um e meio."
+    ],
+    [
+     1,
+     "Eu sou o meio. Vai, abre isso."
+    ],
+    [
+     0,
+     "Agora cê acredita na chuva, né."
+    ]
+   ]
+  },
+  {
+   "id": "estudantes_trabalho",
+   "titulo": "Três estudantes e o trabalho em grupo",
+   "contexto": [
+    "estudo"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "f",
+     "idade": "jovem",
+     "sotaque": "interior"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Gente, o trabalho é pra amanhã."
+    ],
+    [
+     1,
+     "Amanhã, amanhã?"
+    ],
+    [
+     0,
+     "Amanhã de amanhã. Oito da manhã."
+    ],
+    [
+     2,
+     "Eu fiz a minha parte."
+    ],
+    [
+     1,
+     "[surpreso] Cê fez?"
+    ],
+    [
+     2,
+     "Fiz a capa."
+    ],
+    [
+     0,
+     "[ri] A capa não é parte, amiga."
+    ],
+    [
+     2,
+     "Tem o nome de todo mundo e tá em negrito."
+    ],
+    [
+     1,
+     "Tá, eu faço a conclusão."
+    ],
+    [
+     0,
+     "Conclusão de quê, se não tem o meio?"
+    ],
+    [
+     1,
+     "Eu concluo que precisava de mais prazo."
+    ],
+    [
+     2,
+     "[ri] Bora pra biblioteca. Eu levo a capa."
+    ]
+   ]
+  },
+  {
+   "id": "transito_atraso",
+   "titulo": "Carona atrasada",
+   "contexto": [
+    "transito"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "adulto"
+    },
+    {
+     "sexo": "f",
+     "idade": "adulto",
+     "sotaque": "carioca"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Cê tá onde?"
+    ],
+    [
+     1,
+     "Tô saindo."
+    ],
+    [
+     0,
+     "Saindo de casa ou saindo do banho?"
+    ],
+    [
+     1,
+     "[ri] Saindo. De um modo geral."
+    ],
+    [
+     0,
+     "A gente combinou sete horas."
+    ],
+    [
+     1,
+     "E são sete e pouco."
+    ],
+    [
+     0,
+     "São sete e quarenta."
+    ],
+    [
+     1,
+     "Então, pouco. Ó, o trânsito tá horrível, tá?"
+    ],
+    [
+     0,
+     "Cê ainda nem entrou no carro."
+    ],
+    [
+     1,
+     "Mas eu tô vendo pela janela. Tá horrível."
+    ],
+    [
+     0,
+     "[suspira] Eu vou pedindo a entrada."
+    ],
+    [
+     1,
+     "Pede pra mim também. Sem cebola."
+    ]
+   ]
   }
  ]
 }

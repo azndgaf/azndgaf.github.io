@@ -1,0 +1,81 @@
+{
+ "comentario": "Vozes aprovadas de ouvido pelo Victor em 27/12/2026 (página vozes.html). Sexo, idade e sotaque vêm dos rótulos da biblioteca do ElevenLabs; a energia foi tirada do nome e da descrição de cada voz, não de escuta, e pode ser corrigida. Faltam: mulher nordestina, idoso, idosa e criança (amostras em avaliação).",
+ "modelo": "eleven_v4",
+ "reprovadas": [
+  "Buzunga - Calm"
+ ],
+ "vozes": [
+  {
+   "nome": "Victor Hugo - Warm & Casual",
+   "sexo": "m",
+   "idade": "jovem",
+   "sotaque": "paulistano",
+   "energia": "calma",
+   "id": "paUfgHnvaBNQWKvXvvvD"
+  },
+  {
+   "nome": "MarcusAlemao - Warm, Casual",
+   "sexo": "m",
+   "idade": "adulto",
+   "sotaque": "paulistano",
+   "energia": "baixa",
+   "id": "5IjRROLPhTcQfWNFH7GD"
+  },
+  {
+   "nome": "Fabio - Confident",
+   "sexo": "m",
+   "idade": "adulto",
+   "sotaque": "nordestino",
+   "energia": "firme",
+   "id": "r8HSMCtN8enikEaw40jM"
+  },
+  {
+   "nome": "Vilaca - Energetic",
+   "sexo": "m",
+   "idade": "adulto",
+   "sotaque": "mineiro",
+   "energia": "alta",
+   "id": "VTOydm0boYf1E4rUz1Qx"
+  },
+  {
+   "nome": "Rafael - Carioca Accent",
+   "sexo": "m",
+   "idade": "jovem",
+   "sotaque": "carioca",
+   "energia": "media",
+   "id": "OnbWuebEBkyajRrZM9LQ"
+  },
+  {
+   "nome": "Larissa Diniz",
+   "sexo": "f",
+   "idade": "jovem",
+   "sotaque": "paulistano",
+   "energia": "media",
+   "id": "4PNBmCCUBwRktp7B7R1y"
+  },
+  {
+   "nome": "Lala B. - Upbeat",
+   "sexo": "f",
+   "idade": "adulto",
+   "sotaque": "paulistano",
+   "energia": "alta",
+   "id": "Jcktwk9Pl4yzm5vqSdT1"
+  },
+  {
+   "nome": "Jenifer",
+   "sexo": "f",
+   "idade": "jovem",
+   "sotaque": "interior",
+   "energia": "media",
+   "id": "GOkMqfyKMLVUcYfO2WbB"
+  },
+  {
+   "nome": "Dani - Warm Brazilian Social Media Voice",
+   "sexo": "f",
+   "idade": "adulto",
+   "sotaque": "carioca",
+   "energia": "media",
+   "id": "PznTnBc8X6pvixs9UkQm"
+  }
+ ]
+}
