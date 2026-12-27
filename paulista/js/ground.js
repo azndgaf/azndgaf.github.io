@@ -1,17 +1,18 @@
 // O chão molhado: reflexo plano da cena, distorcido pela rugosidade, com calçadas e canteiro elevados.
-import { THREE, L, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=51';
+import { THREE, L, MUNDO, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=52';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { pbr, tex } from './assets.js?v=51';
+import { pbr, tex } from './assets.js?v=52';
 
 export const NCARS = 40;
 const NST = STREETS.length;
 
 const FRAG = /* glsl */`#define NCARS ${NCARS}
 #define NST ${NST}
+#define NXS ${XS.length}
 uniform vec3 color; uniform sampler2D tDiffuse; varying vec4 vUv; varying vec3 vW; varying float vNy;
 uniform float uTime, uFlash, uWet, uRain; uniform vec3 uCam; uniform vec4 uCars[NCARS]; uniform int uCarCount, uTaps;
-uniform vec3 uSt[NST]; uniform vec3 uXs;
+uniform vec3 uSt[NST]; uniform float uXs[NXS];
 uniform sampler2D tAsf, tAsfN, tAsfA, tCon, tConN, tConA, tCob, tCobN, tCobA, tPark; uniform float uTex;
 ${NOISE} ${LAMP} ${LEDG} ${FOGU}
 vec2 ripples(vec2 p, float t){
@@ -26,7 +27,7 @@ vec2 ripples(vec2 p, float t){
 }
 void main(){
   float x = vW.x, z = vW.z, az = abs(z);
-  float di = min(min(abs(x-uXs.x), abs(x-uXs.y)), abs(x-uXs.z));     // distância ao cruzamento com semáforo mais próximo
+  float di = 1e9; for(int i=0;i<NXS;i++) di = min(di, abs(x-uXs[i]));     // distância ao cruzamento com semáforo mais próximo
   bool cross = false;
   for(int i=0;i<NST;i++){ vec3 s = uSt[i]; if(abs(x-s.x) < s.y && (s.z == 0. || s.z*z > 0.)) cross = true; }
   bool median = az <= 2.0 && di >= 13.5;
@@ -185,7 +186,7 @@ void main(){
 }`;
 
 export function makeGround(scene){
-  const ground = new Reflector(new THREE.PlaneGeometry(720, 216), {
+  const ground = new Reflector(new THREE.PlaneGeometry(1460, 216), {
     textureWidth: 1024, textureHeight: 512, clipBias: 0.003,
     shader: {
       uniforms: {
@@ -193,7 +194,7 @@ export function makeGround(scene){
         uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uWet: U.wet, uRain: U.rain, ...ENVU(),
         uCars: { value: Array.from({ length: NCARS }, () => new THREE.Vector4()) }, uCarCount: { value: NCARS }, uTaps: { value: 8 }, uFlash: { value: 0 },
         uLed: { value: new THREE.Color() },
-        uSt: { value: STREETS.map(([x, hw, sd]) => new THREE.Vector3(x, hw, sd)) }, uXs: { value: new THREE.Vector3(...XS) },
+        uSt: { value: STREETS.map(([x, hw, sd]) => new THREE.Vector3(x, hw, sd)) }, uXs: { value: XS },
       },
       vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vW; varying float vNy;
         void main(){ vUv = textureMatrix*vec4(position,1.); vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vNy = 1.; gl_Position = projectionMatrix*viewMatrix*w; }`,
@@ -201,7 +202,7 @@ export function makeGround(scene){
     },
   });
   // desenhado por último entre os opacos: o que estiver escondido por prédios e calçadas nem chega a ser sombreado
-  ground.rotateX(-Math.PI / 2); ground.position.set(0, 0, -38); ground.frustumCulled = false; ground.renderOrder = 9; ground.updateMatrixWorld(); scene.add(ground);
+  ground.rotateX(-Math.PI / 2); ground.position.set(370, 0, -38); ground.frustumCulled = false; ground.renderOrder = 9; ground.updateMatrixWorld(); scene.add(ground);
   const GU = ground.material.uniforms; GU.uLed = U.led; Object.assign(GU, { uFogColor: U.fogColor, uFogDensity: U.fogDensity, uWet: U.wet, uRain: U.rain }, ENVU());
   { const A = pbr('tex/asfalto'), C = pbr('tex/concreto'), K = pbr('tex/paralelepipedo');
     Object.assign(GU, { tAsf: { value: A.c }, tAsfN: { value: A.n }, tAsfA: { value: A.a }, tCon: { value: C.c }, tConN: { value: C.n }, tConA: { value: C.a }, tCob: { value: K.c }, tCobN: { value: K.n }, tCobA: { value: K.a }, tPark: { value: tex('tex/folhagem/cor.jpg', true) }, uTex: U.tex }); }
@@ -210,7 +211,7 @@ export function makeGround(scene){
   // Ficam na camada 2 para não entrarem na imagem refletida. As ruas transversais interrompem as lajes.
   const slabs = [];
   const slab = (x0, x1, z0, z1, h) => { if (x1 - x0 < .5) return; const g = new THREE.BoxGeometry(x1 - x0, h, z1 - z0); g.translate((x0 + x1) / 2, h / 2, (z0 + z1) / 2); slabs.push(g); };
-  const segments = (cuts) => { const out = []; let a = -360; for (const [c0, c1] of cuts.sort((p, q) => p[0] - q[0])){ out.push([a, c0]); a = c1; } out.push([a, 360]); return out; };
+  const segments = (cuts) => { const out = []; let a = -360, fim = 1100; for (const [c0, c1] of cuts.sort((p, q) => p[0] - q[0])){ out.push([a, c0]); a = c1; } out.push([a, fim]); return out; };
   for (const s of [-1, 1]){
     const cuts = STREETS.filter(([, , sd]) => sd === 0 || sd === s).map(([x, hw]) => [x - hw, x + hw]);
     for (const [a, b] of segments(cuts)) s > 0 ? slab(a, b, L.CURB, 70, L.SWH) : slab(a, b, -146, -L.CURB, L.SWH);

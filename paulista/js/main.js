@@ -1,17 +1,17 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=51';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores } from './shared.js?v=51';
-import { makeEnv, MODES } from './env.js?v=51';
-import { assetsReady, pbr } from './assets.js?v=51';
-import { buildCity, vents, updateTrees } from './city.js?v=51';
-import { makeGround } from './ground.js?v=51';
-import { makeAtmosphere } from './atmos.js?v=51';
-import { makeLife } from './life.js?v=51';
-import { fazMotoristas } from './motoristas.js?v=51';
-import { fazVozes } from './vozes.js?v=51';
-import { fazDialogo } from './dialogo.js?v=51';
-import { fazDirigir } from './dirigir.js?v=51';
-import { montaRua } from './som_carro.js?v=51';
+import { makeSunShadow } from './shadow.js?v=52';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=52';
+import { makeEnv, MODES } from './env.js?v=52';
+import { assetsReady, pbr } from './assets.js?v=52';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=52';
+import { makeGround } from './ground.js?v=52';
+import { makeAtmosphere } from './atmos.js?v=52';
+import { makeLife } from './life.js?v=52';
+import { fazMotoristas } from './motoristas.js?v=52';
+import { fazVozes } from './vozes.js?v=52';
+import { fazDialogo } from './dialogo.js?v=52';
+import { fazDirigir } from './dirigir.js?v=52';
+import { montaRua } from './som_carro.js?v=52';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -153,7 +153,7 @@ const EYE = 1.6;
 // pontos de teleporte (teclas 1 a 5 ou os botões do topo)
 const SPOTS = {
   masp: [-16, EYE + L.SWH, -19.5, -2.72, .12, 0], vao: [-30, EYE + L.SWH, 30, -1.75, .1, 0], fiesp: [-246, EYE + L.SWH, 19, .35, .5, 0],
-  trianon: [8, EYE + L.SWH, -19, .35, .1, 0], aerea: [160, 150, -70, 1.2, -.6, 1],
+  trianon: [8, EYE + L.SWH, -19, .35, .1, 0], aerea: [160, 150, -70, 1.2, -.6, 1], augusta: [552, EYE + L.SWH, -18.5, -2.2, .1, 0],
 };
 const P = new THREE.Vector3(...SPOTS.masp.slice(0, 3)); let yaw = SPOTS.masp[3], pitch = SPOTS.masp[4], roll = 0, fly = false, entered = false;
 const keys = {}, vel = new THREE.Vector3(); let yawRate = 0, lastYaw = yaw;
@@ -235,14 +235,14 @@ function movePlayer(dt){
     const acc = run ? 70 : 26, up = (keys.KeyE || keys.Space ? 1 : 0) - (keys.KeyQ ? 1 : 0);
     vel.x += (-sy * f + cy * s) * acc * dt; vel.z += (-cy * f - sy * s) * acc * dt; vel.y += (up + Math.sin(pitch) * f * .6) * acc * .7 * dt;
     const drag = Math.exp(-dt * 1.5); vel.multiplyScalar(drag);
-    P.addScaledVector(vel, dt); P.y = clamp(P.y, Q.get('carro') !== null ? .25 : 1.3, 260); P.x = clamp(P.x, -325, 325); P.z = clamp(P.z, -140, 96);
+    P.addScaledVector(vel, dt); P.y = clamp(P.y, Q.get('carro') !== null ? .25 : 1.3, 260); P.x = clamp(P.x, -325, 930); P.z = clamp(P.z, -140, 96);
     collide(P, true);
   } else {
     const sp = run ? 7.5 : 3.2, k = 1 - Math.exp(-dt * 10);
     vel.x += ((-sy * f + cy * s) * sp - vel.x) * k; vel.z += ((-cy * f - sy * s) * sp - vel.z) * k; vel.y = 0;
     P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false);
     { const q = life.esbarra(P, Math.hypot(vel.x, vel.z) < .5); if (q >= 0){ collide(P, false); if (esbT <= 0 && Math.hypot(vel.x, vel.z) > 2.4 && !life.peds[q].parado){ esbT = 3; if (!(vozes && soundOn && vozes.esbarrao(q))) dialogo.acontece('esbarrao', .8, 120); } } }      // não atravessa ninguém; quem leva o esbarrão reclama (voz gravada, com legenda)
-    P.x = clamp(P.x, -300, 300); P.z = clamp(P.z, -109.5, 60.4);
+    P.x = clamp(P.x, -300, 928); P.z = clamp(P.z, -109.5, 60.4);
     P.y += (groundH(P.x, P.z) + EYE - P.y) * Math.min(1, dt * (P.y > 4 ? 2.5 : 9));      // pouso suave ao sair do drone, degrau do meio-fio
   }
 }
@@ -283,6 +283,7 @@ function conversa(dt){
   if (legT > 0 && (legT -= dt) <= 0){ $('legenda').style.display = 'none'; legTxt = ''; }
 }
 window.__camPos = () => camera.position.clone(); window.__cam = camera;
+window.__medida = () => ({ chamadas: dbgCalls, triangulos: dbgTris, blocos: BLOCOS.map((b) => [b.k, Math.round(b.geo.index ? b.geo.index.count / 3 : 0), b.na ? 1 : 0]) });
 window.__fala = { passos(n, dt = 1 / 60){ let t = U.time.value; for (let k = 0; k < n; k++){ t += dt; update(dt, t); } }, vai(x, z, y){ P.x = x; P.z = z; P.y = groundH(x, z) + EYE; yaw = lastYaw = y; pitch = 0; vel.set(0, 0, 0); }, get pos(){ return [P.x, P.z, yaw]; }, perto: pertoAgora, abre: abreFala, escolhe: escolheFala,
   get menu(){ return menuFala; }, get legenda(){ return { texto: legTxt, ligada: legOn, visivel: getComputedStyle($('legenda')).display === 'block', resta: +legT.toFixed(2) }; }, mostra: legenda, troca: trocaLegendas };
 function place(){
@@ -292,7 +293,8 @@ function place(){
   else if (P.x > -78 && P.x < -59 && P.z > 14){ n = 'Edifício Pietro Maria Bardi'; s = 'Av. Paulista, 1510 · a torre nova do MASP'; }
   else if (P.x > PARK[0] && P.x < PARK[1] && (P.z < -24.6 || (Math.abs(P.x) < 6 && P.z < -17))){ n = 'Parque Trianon'; s = 'Mata atlântica no meio da avenida'; }
   else if (P.x > -288 && P.x < -238 && P.z < 24){ n = 'FIESP'; s = 'Av. Paulista, 1313 · centro cultural e teatro'; }
-  else if (METRO.some(([mx, ms]) => Math.abs(P.x - mx) < 8 && ms * P.z > 13)){ n = 'Metrô Trianon-MASP'; s = 'Linha 2-Verde · entrada da estação'; }
+  else if (METRO.some(([mx, ms]) => Math.abs(P.x - mx) < 8 && ms * P.z > 13)){ n = P.x > 400 ? 'Metrô Consolação' : 'Metrô Trianon-MASP'; s = 'Linha 2-Verde · entrada da estação'; }
+  else if (P.x > 335){ const RUAS = [[401, 1, 'Rua Frei Caneca'], [433.5, -1, 'Rua Padre João Manuel'], [571, 0, 'Rua Augusta'], [695, 0, 'Rua Haddock Lobo'], [825, 0, 'Rua Bela Cintra'], [958, 0, 'Rua da Consolação']], r = RUAS.find(([x, sd]) => Math.abs(P.x - x) < 26 && (sd === 0 || sd * P.z > 0)); if (r){ n = 'Avenida Paulista'; s = 'Esquina com a ' + r[2]; } }
   const el = $('place'); if (el.firstChild.nodeValue !== n) el.firstChild.nodeValue = n; el.querySelector('small').textContent = s;
   modeTxt = dirigir.dirigindo ? 'Dirigindo' : (fly ? 'Drone' : 'A pé');
 }
@@ -305,7 +307,7 @@ addEventListener('keydown', (e) => {
   if (escolheMenu && !e.repeat && /^Digit[1-4]$/.test(e.code)){ escolheFala(+e.code[5]); return; }
   if (e.code === 'KeyE' && entered && !fly && !e.repeat) abreFala();
   if (e.code === 'Escape') fechaFala();
-  if (entered && /^Digit[1-5]$/.test(e.code)) goTo(Object.keys(SPOTS)[+e.code[5] - 1]);
+  if (entered && /^Digit[1-6]$/.test(e.code)) goTo(Object.keys(SPOTS)[+e.code[5] - 1]);
   if (!e.repeat && entered){
     // atalhos de teste: tudo o que os botões fazem, sem precisar do mouse
     if (e.code === 'KeyM' && document.pointerLockElement) document.exitPointerLock();
@@ -419,7 +421,7 @@ function update(dt, t){
   GU.uTime.value = t; GU.uCam.value.copy(camera.position); GU.uFlash.value = U.flash.value;
   fx.uniforms.uTime.value = t;
   const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);
-  const a0 = performance.now(); life.update(dt, t, camera); const a1 = performance.now(); desenhaPensa(); atmos.update(camera); sombra.update(camera); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
+  const a0 = performance.now(); JAN.segue(camera.position.x); atualizaBlocos(camera.position.x); life.update(dt, t, camera); const a1 = performance.now(); desenhaPensa(); atmos.update(camera); sombra.update(camera); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
   tp.vida += (a1 - a0 - tp.vida) * .1; tp.sombra += (a2 - a1 - tp.sombra) * .1;
 }
 // tempo de processador por parte, em ms (média móvel): lógica (trânsito e pessoas, sombras) e envio do desenho (reflexo, cena, pós)
@@ -644,6 +646,12 @@ function start(d){
     let d = 5, s = 1; const vai = (m) => { P.set(-290 + m, 2.2, 6.4 + 2.6); yaw = lastYaw = Math.atan2(m, 2.6); pitch = -Math.atan2(1.45, m); vel.set(0, 0, 0); }; vai(5); window.__distancia = { vai }; if (Q.get('parado') !== null) return;
     setInterval(() => { d += s * .25; if (d > 400) s = -1; if (d < 5) s = 1; vai(d); toast(`${life.cars.modelos[k].id} a ${Math.round(d)} m · degraus: 45, 120 e 350 m`, 2); }, 33); });
   // ?teste=dirigir: abre a pé ao lado de um carro parado na travessa do nº 1525 (fora do trânsito), de frente para a avenida. F entra.
+  // ?teste=divisa: a câmera corre a 80 km/h pelo canteiro, de +240 a +925, cruzando as divisas dos blocos de 230 m, e mostra o pior quadro de cada trecho (critério: nenhum acima de 50 ms)
+  if (Q.get('teste') === 'divisa') PRONTO.then(() => setTimeout(() => { fly = false; let x = 240, ant = performance.now(); const q = [], div = [345, 575, 805]; window.__divisa = { q, fim: false };
+    const anda = (t) => { const ms = t - ant; ant = t; if (x > 242) q.push([x, ms]); x += 80 / 3.6 * Math.min(ms, 200) / 1000; P.set(x, 1.75, 0); yaw = lastYaw = -Math.PI / 2; pitch = .04; vel.set(0, 0, 0);
+      if (x < 925){ requestAnimationFrame(anda); return; } const pior = (a, b) => Math.max(0, ...q.filter(([u]) => u >= a && u < b).map((v) => v[1])); window.__divisa.fim = true;
+      toast('Divisas dos blocos a 80 km/h, pior quadro: ' + div.map((d) => `+${d}: ${pior(d - 30, d + 30).toFixed(0)} ms`).join(' · ') + ` · corrida inteira: ${pior(0, 999).toFixed(0)} ms · acima de 50 ms: ${q.filter((v) => v[1] > 50).length} de ${q.length} quadros`, 60); };
+    requestAnimationFrame((t) => { ant = t; requestAnimationFrame(anda); }); }, 4000));
   if (Q.get('teste') === 'dirigir') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return;
     const ids = ['hyundai-hb20', 'vw-voyage', 'fiat-uno'], cand = life.vehicles.filter((v) => { const m = life.cars.modelos[v.model]; return m && m.tipo < 3 && m.rodas; }), c = cand.find((v) => life.cars.modelos[v.model].id === (Q.get('modelo') ? life.cars.modelos.find((m) => m.id.includes(Q.get('modelo')))?.id : ids[0])) || cand[0]; if (!c) return;
     dirigir.estaciona(c, -54, -27, -Math.PI / 2); P.set(-51.6, groundH(-51.6, -27) + EYE, -26.2); yaw = lastYaw = Math.PI / 2; pitch = -.08; fly = false; vel.set(0, 0, 0);
@@ -651,7 +659,7 @@ function start(d){
   if (Q.get('carro') !== null) life.carsReady.then(() => { const cq = Q.get('carro'), k = /^\d+$/.test(cq) ? +cq : (life.cars ? life.cars.modelos.findIndex((m) => m.id.includes(cq.toLowerCase())) : -1);
     life.congela = true; const ps = poseCarro(k, Q.get('parte') || 'pintura', Q.get('estado')); if (!ps) return; P.set(ps[0], ps[1], ps[2]); yaw = lastYaw = ps[3]; pitch = ps[4]; fly = true; });
   // ?num=1811 leva à calçada em frente a esse número, olhando para a fachada
-  if (qn('num') !== null){ const nn = qn('num'), odd = Math.round(nn) % 2 === 1; P.set(clamp(nn - 1578, -300, 300), EYE + L.SWH, odd ? -17.5 : 17.5); yaw = lastYaw = odd ? 0 : Math.PI; pitch = .08; fly = false; }
+  if (qn('num') !== null){ const nn = qn('num'), odd = Math.round(nn) % 2 === 1; P.set(clamp(nn - 1578, -300, 925), EYE + L.SWH, odd ? -17.5 : 17.5); yaw = lastYaw = odd ? 0 : Math.PI; pitch = .08; fly = false; }
   for (const nome of (Q.get('sem') || '').split(',').filter((v) => PARTES.includes(v))) parte(nome, false);
   if (qn('x') !== null && qn('z') !== null){ P.set(qn('x'), qn('y') ?? EYE + L.SWH, qn('z')); fly = Q.get('drone') === '1' || P.y > 3; }
   if (qn('yaw') !== null) yaw = lastYaw = qn('yaw') * Math.PI / 180; if (qn('pitch') !== null) pitch = clamp(qn('pitch') * Math.PI / 180, -1.45, 1.45);

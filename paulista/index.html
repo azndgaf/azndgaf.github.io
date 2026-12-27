@@ -115,11 +115,12 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
         <button type="button" data-go="fiesp">3 FIESP</button>
         <button type="button" data-go="trianon">4 Trianon</button>
         <button type="button" data-go="aerea">5 Aérea</button>
+        <button type="button" data-go="augusta">6 Augusta</button>
       </div>
     </div>
   </div>
   <div class="row" style="align-items:flex-end">
-    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém (respostas em <b>1 a 4</b>) · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 5</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
+    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém (respostas em <b>1 a 4</b>) · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 6</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
     <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se, Milan_reVel1 (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · Conteúdo original © 2026 azndgaf, todos os direitos reservados; material de terceiros conforme <a href="LICENCAS.md" target="_blank" rel="noopener">LICENCAS.md</a> e <a href="CREDITOS.md" target="_blank" rel="noopener">CREDITOS.md</a> · <span class="ver"></span></div></div>
   </div>
 </div>
@@ -161,7 +162,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
       <li><b>Shift</b> correr</li>
       <li><b>F</b> entrar no carro mais próximo e sair · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera</li>
       <li><b>Z</b> alternar a pé e drone (Q/E desce e sobe)</li>
-      <li><b>1 a 5</b> teleporte: MASP, vão, FIESP, Trianon, aérea</li>
+      <li><b>1 a 6</b> teleporte: MASP, vão, FIESP, Trianon, aérea, Augusta</li>
       <li><b>No celular</b> arraste à esquerda para andar, à direita para olhar</li>
     </ul>
     <div id="err">Seu navegador não conseguiu iniciar o WebGL 2. Tente no Chrome ou Edge atualizado, com aceleração de hardware ligada.</div>
@@ -171,7 +172,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=51"></script>
+<script type="module" src="js/main.js?v=52"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -185,7 +186,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 51;
+window.__VERSAO__ = 52;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

@@ -2,12 +2,12 @@
 // O carro do jogador é um veículo do motor Jolt (js/veiculo.js): motor, câmbio, diferencial, suspensão e pneu por roda.
 // O mundo físico é montado com o que a avenida já tem: pista, calçadas, canteiro, caixas de colisão (prédios, bancas, postes) e troncos.
 // Os outros carros do trânsito entram como corpos levados pelo trânsito: o jogador bate neles, mas eles ainda não reagem (isso é a próxima versão).
-import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=51';
-import { banco } from './motoristas.js?v=51';
-import { MundoV, Carro } from './veiculo.js?v=51';
-import { fazMarcas } from './marcas.js?v=51';
-import { montaSomCarro } from './som_carro.js?v=51';
-import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=51';
+import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=52';
+import { banco } from './motoristas.js?v=52';
+import { MundoV, Carro } from './veiculo.js?v=52';
+import { fazMarcas } from './marcas.js?v=52';
+import { montaSomCarro } from './som_carro.js?v=52';
+import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=52';
 // osso do avatar que segue cada peça do boneco físico (o mesmo mapa do laboratório, js/boneco_tela.js)
 const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spine2', cabeca: 'Bip01_Head', bracoE: 'Bip01_L_UpperArm', antebracoE: 'Bip01_L_Forearm', maoE: 'Bip01_L_Hand', bracoD: 'Bip01_R_UpperArm', antebracoD: 'Bip01_R_Forearm', maoD: 'Bip01_R_Hand',
   coxaE: 'Bip01_L_Thigh', pernaE: 'Bip01_L_Calf', peE: 'Bip01_L_Foot', coxaD: 'Bip01_R_Thigh', pernaD: 'Bip01_R_Calf', peD: 'Bip01_R_Foot' };
@@ -32,20 +32,20 @@ export function fazDirigir(life, scene, U){
     return carga;
   }
   function monta(){
-    mundo = new MundoV(Jolt); const E = 470;
+    mundo = new MundoV(Jolt); const E = 470, F = 1090;      // de -470 a +1090
     // o mundo do carro passa a aceitar o boneco articulado do laboratório: mesmo jeito de criar peça e a mesma tabela de quem não colide com quem dentro do corpo
     mundo.filtro = new Jolt.GroupFilterTable(PECAS.length); mundo.filtro.AddRef(); mundo._corpo = MundoB.prototype._corpo; { const ix = (n) => PECAS.findIndex((q) => q[0] === n); PECAS.forEach(([n, pai], i) => { if (pai) mundo.filtro.DisableCollision(i, ix(pai)); });
       for (const [a, b] of [['abdomen', 'coxaE'], ['abdomen', 'coxaD'], ['torax', 'cabeca'], ['coxaE', 'coxaD'], ['bacia', 'torax'], ['abdomen', 'bracoE'], ['abdomen', 'bracoD']]) mundo.filtro.DisableCollision(ix(a), ix(b)); }
     life.aoAtropelar = viraBoneco;
-    mundo.estatico(-E, E, -2, 0, -260, 260);                                                   // a pista
+    mundo.estatico(-E, F, -2, 0, -260, 260);                                                   // a pista
     for (const s of [1, -1]){                                                                  // calçadas, abertas onde há rua transversal
       const cortes = STREETS.filter(([, , sd]) => sd === 0 || sd === s).map(([x, hw]) => [x - hw, x + hw]).sort((a, b) => a[0] - b[0]); let x0 = -E;
-      for (const [a, b] of [...cortes, [E, E]]){ if (a > x0) mundo.laje(x0, a, s > 0 ? L.CURB : -260, s > 0 ? 260 : -L.CURB, L.SWH, [s > 0 ? 'z-' : 'z+', ...(x0 > -E ? ['x-'] : []), ...(a < E ? ['x+'] : [])]); x0 = Math.max(x0, b); }
+      for (const [a, b] of [...cortes, [F, F]]){ if (a > x0) mundo.laje(x0, a, s > 0 ? L.CURB : -260, s > 0 ? 260 : -L.CURB, L.SWH, [s > 0 ? 'z-' : 'z+', ...(x0 > -E ? ['x-'] : []), ...(a < F ? ['x+'] : [])]); x0 = Math.max(x0, b); }
     }
-    { let x0 = -E; for (const [a, b] of [...XS.map((x) => [x - 13.5, x + 13.5]).sort((a, b) => a[0] - b[0]), [E, E]]){ if (a > x0) mundo.laje(x0, a, -L.MED, L.MED, L.MEDH, ['z-', 'z+', ...(x0 > -E ? ['x-'] : []), ...(a < E ? ['x+'] : [])]); x0 = Math.max(x0, b); } }      // canteiro central
+    { let x0 = -E; for (const [a, b] of [...XS.map((x) => [x - 13.5, x + 13.5]).sort((a, b) => a[0] - b[0]), [F, F]]){ if (a > x0) mundo.laje(x0, a, -L.MED, L.MED, L.MEDH, ['z-', 'z+', ...(x0 > -E ? ['x-'] : []), ...(a < F ? ['x+'] : [])]); x0 = Math.max(x0, b); } }      // canteiro central
     for (const b of boxes){ if ((b[5] || 0) > 2.2 || b[4] < .3 || b[1] - b[0] < .05 || b[3] - b[2] < .05) continue; mundo.estatico(b[0], b[1], b[5] || 0, Math.min(b[4], 12), b[2], b[3]); }      // prédios, bancas, postes, bancos
     for (const t of trees) mundo.cilindro(t[0], t[1], .24, 4);                                 // troncos
-    for (const [a, b, c, d] of [[-346, -341, -200, 200], [341, 346, -200, 200], [-346, 346, -118, -113], [-346, 346, 64, 69]]) mundo.estatico(a, b, 0, 8, c, d);      // fim do trecho construído
+    for (const [a, b, c, d] of [[-346, -341, -200, 200], [941, 946, -200, 200], [-346, 946, -118, -113], [-346, 946, 64, 69]]) mundo.estatico(a, b, 0, 8, c, d);      // fim do trecho construído
   }
 
   /* ---------- BONECO FÍSICO NA AVENIDA (recado DA b): quem é atingido por um carro vira o boneco de 15 peças do laboratório, com tônus (motores fracos nas juntas), dentro do mesmo mundo do carro.
@@ -135,7 +135,7 @@ export function fazDirigir(life, scene, U){
   }
   // volta para o trânsito, na faixa mais próxima, se estiver na pista, de rodas no chão e mais ou menos no rumo da mão
   function devolve(m){
-    const c = m.c, mao = c.z > 0 ? 1 : -1, az = Math.abs(c.z), des = Math.abs(volta(c.yawF - (mao > 0 ? 0 : PI))); if (az < 2.6 || az > 13.4 || des > .45 || m.e.cima < .9 || Math.abs(c.x) > 335) return false;
+    const c = m.c, mao = c.z > 0 ? 1 : -1, az = Math.abs(c.z), des = Math.abs(volta(c.yawF - (mao > 0 ? 0 : PI))); if (az < 2.6 || az > 13.4 || des > .45 || m.e.cima < .9 || c.x < -335 || c.x > 935) return false;
     m.fis.tira(); c.din = false; c.pisca = false; c.fis = null; c.rod4 = null; c.sus4 = null; c.steer = 0; c.dano = c.dano || null; life.devolver(c, mao); return true;
   }
   // amassado simples: guarda no carro o ponto da pancada (no eixo dele), a fundura e o raio; o desenho empurra a lataria para dentro ali
@@ -177,12 +177,12 @@ export function fazDirigir(life, scene, U){
       m.c.brake = m.c.pisca ? (performance.now() % 700 < 350) : true;
       if (m.estado === 'susto' && m.t > 1.4){ if (devolve(m)) npc.splice(i, 1); else { m.estado = 'batido'; m.t = 0; m.c.pisca = true; } }
       else if (m.estado === 'batido' && m.c.v < .3 && m.t > 9 && !(Math.hypot(m.c.x - c.x, m.c.z - c.z) < 7) && devolve(m)) npc.splice(i, 1);
-      if (!Number.isFinite(m.e.y) || m.e.y < -4){ m.fis.poe(clamp(m.c.x || 0, -330, 330), .3, clamp(m.c.z || 0, -100, 55), 0); } }
+      if (!Number.isFinite(m.e.y) || m.e.y < -4){ m.fis.poe(clamp(m.c.x || 0, -330, 930), .3, clamp(m.c.z || 0, -100, 55), 0); } }
     // capotado e parado por 2,5 s: volta para as rodas no mesmo lugar (não há como sair do carro de cabeça para baixo ainda)
     if (est.cima < .25 && c.v < 1.2){ if ((tombadoT += dt) > 2.5){ meu.fis.poe(c.x, .3, c.z, c.yawF); meu.vx = meu.vz = 0; tombadoT = 0; } } else tombadoT = 0;
     { const ok = Number.isFinite(est.x + est.y + est.z + est.q[0] + est.q[1] + est.q[2] + est.q[3] + est.v) && est.y > -4 && est.y < 30 && Math.abs(est.v) < 110;
       if (ok){ bom[0] = est.x; bom[1] = est.z; bom[2] = c.yawF; }
-      else { recolocado++; meu.fis.poe(clamp(bom[0], -330, 330), .3, clamp(bom[1], -100, 55), bom[2] || 0); meu.vx = meu.vz = 0; le(); c.dano = null; } }
+      else { recolocado++; meu.fis.poe(clamp(bom[0], -330, 930), .3, clamp(bom[1], -100, 55), bom[2] || 0); meu.vx = meu.vz = 0; le(); c.dano = null; } }
     for (const k of cones){ const t = k.b.GetPosition(), r = k.b.GetRotation(); k.me.position.set(t.GetX(), t.GetY(), t.GetZ()); k.me.quaternion.set(r.GetX(), r.GetY(), r.GetZ(), r.GetW()); }
     { const fo = (r) => r.chao ? Math.min(1, Math.max((r.esc - .15) / .6, (r.der - 9) / 26, r.trav ? .8 : 0)) : 0;
       marcas.passo(dt, est.rodas.map((r, i) => { const R0 = meu.fis.rodas[i], x = c.x + c.ux * R0[0] - c.uz * R0[2], z = c.z + c.uz * R0[0] + c.ux * R0[2]; return { x, z, forca: Math.max(0, fo(r)), dx: r.vx, dz: r.vz }; }), Math.min(1, U.wet.value), .17, innerHeight); }

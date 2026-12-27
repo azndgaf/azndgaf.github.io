@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=51';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=52';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -46,11 +46,11 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   const par = new URLSearchParams(location.search), lote = par.has('lote') ? +par.get('lote') : -1; if (lote >= 0){ AVATARS.length = 0; AVATARS.push(...todos.slice(lote * CARREGADOS, (lote + 1) * CARREGADOS)); }
   // ================= ETAPA 1 (leve, logo na entrada): quem é cada pessoa e o retrato de longe de cada avatar, que já vem pronto do repositório =================
   // quem está lado a lado na calçada nunca recebe o mesmo avatar: andando ao longo de cada calçada, ninguém repete o avatar dos dois vizinhos de cada lado nem o do par
-  const avatarDe = new Array(peds.length).fill(-1);
+  const avatarDe = new Array(peds.length).fill(-1); let raros = 0;      // traje tradicional: no máximo 3 pessoas em 900 (1 em 300), mesmo na sessão em que esse avatar é sorteado
   for (const lado of [1, -1]){ const ordem = []; peds.forEach((p, i) => { if ((p.z > 0 ? 1 : -1) === lado) ordem.push(i); }); ordem.sort((a, b) => peds[a].x - peds[b].x);
     ordem.forEach((i, k) => { const usados = new Set(); for (const d of [-2, -1, 1, 2]){ const j = ordem[k + d]; if (j !== undefined && avatarDe[j] >= 0) usados.add(avatarDe[j]); }
       const pr = peds[i].lider !== undefined ? avatarDe[peds[i].lider] : (peds[i].seg !== undefined ? avatarDe[peds[i].seg] : -1); if (pr >= 0) usados.add(pr);
-      let a = (i * 5) % AVATARS.length, g = 0; while (usados.has(a) && g++ < AVATARS.length) a = (a + 1) % AVATARS.length; avatarDe[i] = a; }); }
+      let a = (i * 5) % AVATARS.length, g = 0; while ((usados.has(a) || (AVATARS[a].uso === 'tradicional' && ++raros > 3)) && g++ < AVATARS.length) a = (a + 1) % AVATARS.length; avatarDe[i] = a; }); }
   // passo natural de cada caminhada (m/s), medido uma vez pela ferramenta e guardado em pessoas.json: assim ninguém muda de velocidade quando o esqueleto chega
   const passoDe = (a, k) => (AVATARS[a].passo || [])[k] || 0;
   const andar = (i) => { const a = avatarDe[i], v = passoDe(a, i % 2); if (peds[i].v > 0 && v > 0) peds[i].v = v * (0.96 + (i % 5) * .02); };

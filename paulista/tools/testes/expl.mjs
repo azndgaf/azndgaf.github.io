@@ -1,0 +1,14 @@
+// fotos do trecho novo: node expl.mjs "x,z,yaw,pitch,y;..." prefixo [q] [modo]
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = '/home/claude/paulista', porta = 8980 + Math.floor(Math.random() * 100), pts = process.argv[2].split(';').map((s) => s.split(',').map(Number)), pre = process.argv[3], q = process.argv[4] || 'med', modo = process.argv[5] || 'sol';
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(porta);
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const page = await b.newPage({ viewport: { width: 1171, height: 660 } }); page.on('pageerror', (e) => { console.log('[pageerror]', e.message, (e.stack || '').split('\n')[1]); if (!window_ok) process.exit(1); }); page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/ReadPixels|ERR_FAILED|GPU stall|404/.test(t)) console.log('[error]', t.slice(0, 500)); });
+await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/(three@0\.160\.0|jolt-physics@1\.1\.2)\/(.*)$/); if (m) return route.fulfill({ path: path.join(dir, 'node_modules', m[1].split('@')[0], m[2]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:' + porta)) return route.continue(); return route.abort(); });
+let window_ok = false; const t0 = Date.now(); await page.goto(`http://localhost:${porta}/index.html?entrar=1&q=${q}&modo=${modo}&hora=${process.env.HORA || 15}&x=${pts[0][0]}&z=${pts[0][1]}&yaw=0&mouse=livre&res=${process.env.RES || 100}`);
+await page.waitForFunction(() => window.__dbg && window.__dbg.life.people && window.__dbg.life.people.assado && window.__dbg.life.cars, null, { timeout: 500000 });
+window_ok = true;
+for (const [i, [x, z, y, p, h]] of pts.entries()){ await page.evaluate(([x, z, y, p, h]) => { window.__olha ? window.__olha(x, z, y, p, h) : window.__fala.vai(x, z, y); window.__fala.passos(3); }, [x, z, y, p, h]); await page.waitForTimeout(4500); await page.screenshot({ path: `out/${pre}_${i}.png` }); console.log(i, x, await page.evaluate(() => { const r = window.__dbg.renderer || {}, d = window.__medida ? window.__medida() : null; return JSON.stringify(d || {}); })); }
+await b.close(); srv.close();

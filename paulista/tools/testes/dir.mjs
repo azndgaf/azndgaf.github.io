@@ -28,8 +28,9 @@ const z0 = e.z; await E(() => window.__dirigir.tecla('KeyW', true)); await anda(
 ok('W acelera para a frente', a.z - z0 > 8 && a.kmh > 20, { andouM: +(a.z - z0).toFixed(1), kmh: a.kmh, marcha: a.marcha, rpm: a.rpm, giroDasRodas: a.giro });
 await page.waitForTimeout(1200); await page.screenshot({ path: path.join(out, 'dir_3_andando.png') });
 // vira à direita (para +x? o carro aponta para +z; direita dele é -x) e confere o esterço e o rumo
-await E(() => window.__dirigir.tecla('KeyD', true)); await anda(50); const b = await est(); await page.waitForTimeout(1200); await page.screenshot({ path: path.join(out, 'dir_4_curva.png') });
-ok('D vira o volante para a direita e o carro muda de rumo para a direita', b.esterco < -3 && b.x < a.x, { estercoGraus: b.esterco, rumoAntes: a.rumo, rumoDepois: b.rumo, x: [a.x, b.x] });
+await E(() => { const L = window.__dbg.life; for (const c of L.vehicles) if (!c.fora && Math.abs(c.x + 54) < 60) c.x += c.dir > 0 ? 130 : -130; window.__dirigir.tecla('KeyD', true); }); await anda(50); const b = await est();      // tira o trânsito do cruzamento: aqui se mede o volante, não a batida
+ await page.waitForTimeout(1200); await page.screenshot({ path: path.join(out, 'dir_4_curva.png') });
+ok('D vira o volante para a direita e o carro muda de rumo para a direita', b.esterco < -3 && b.x < a.x, { estercoGraus: b.esterco, rumoAntes: a.rumo, rumoDepois: b.rumo, x: [a.x, b.x], z: [a.z, b.z], kmh: [a.kmh, b.kmh], batidas: await E(() => window.__dirigir.d.batidas) });
 await E(() => { window.__dirigir.tecla('KeyD', false); window.__dirigir.tecla('KeyW', false); }); await anda(30); const v1 = (await est()).kmh; await E(() => window.__dirigir.tecla('KeyS', true)); let nq = 0, f = await est(); while (f.kmh > 2 && nq < 60){ await anda(6); nq++; f = await est(); }
 ok('S freia até parar', f.kmh <= 2, { deKmh: v1, segundos: +(nq * .1).toFixed(1), kmh: f.kmh });
 await anda(110); f = await est(); ok('S com o carro parado engata a ré', f.kmh < -3 && f.marcha < 0, { kmh: f.kmh, marcha: f.marcha });
