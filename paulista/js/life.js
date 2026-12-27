@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet, LAMP, ENVU } from './shared.js';
-import { makePeople } from './people.js';
-import { QUADRAS } from './quadras.js';
-import { makeCars } from './cars.js';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet, LAMP, ENVU } from './shared.js?v=23';
+import { makePeople } from './people.js?v=23';
+import { QUADRAS } from './quadras.js?v=23';
+import { makeCars } from './cars.js?v=23';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -217,7 +217,7 @@ export function makeLife(scene, GU, atmos){
   // ---------- quanta gente há na rua agora: curva por hora (estimada), menos gente com chuva
   let HORA = { maximo: NP, chuva: .45, dia_util: [.04, .03, .02, .02, .03, .08, .22, .5, .75, .7, .65, .75, 1, .95, .75, .7, .75, .9, 1, .85, .6, .45, .28, .12] }; HORA.sabado = HORA.domingo = HORA.dia_util;
   fetch('data/pessoas_hora.json').then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.dia_util) HORA = j; }).catch(() => {});
-  let horaCena = null, nAtivos = -1, tAlvo = 0;
+  let horaCena = null, nAtivos = -1, tAlvo = 0, tVida = 0;
   function alvoPessoas(){
     const hc = horaCena ? horaCena() : { h: 21, dia: 3 }, tab = hc.dia === 0 ? HORA.domingo : (hc.dia === 6 ? HORA.sabado : HORA.dia_util), h0 = Math.floor(hc.h) % 24, f = hc.h - Math.floor(hc.h);
     const v = tab[h0] + (tab[(h0 + 1) % 24] - tab[h0]) * f;
@@ -228,27 +228,29 @@ export function makeLife(scene, GU, atmos){
   for (const q of QUADRAS){ const lin = q.lado > 0 ? 1 : 0; for (let x = Math.max(-350, q.x0 - 1); x < Math.min(350, q.x1 + 1); x++) zMax[lin][x + 350] = Math.min(zMax[lin][x + 350], Math.max(16.2, q.frente - .9)); }
   function updatePeds(dt){
     // entra e sai gente aos poucos, sempre longe da câmera, para ninguém aparecer do nada na frente do jogador
-    if (nAtivos < 0) nAtivos = alvoPessoas();
+    tVida += dt;
+    if (nAtivos < 0 || tVida < 6) nAtivos = alvoPessoas();      // nos primeiros segundos acerta de uma vez (a hora do endereço chega logo depois da primeira imagem)
     else if ((tAlvo += dt) > .5){ tAlvo = 0; const alvo = alvoPessoas(), cx = camAtual ? camAtual.position.x : 0;
       for (let k = 0; k < 8 && nAtivos < alvo; k++){ const p = peds[nAtivos]; if (Math.abs(p.x - cx) < 110 && p.v > 0){ let x = cx + (Math.random() < .5 ? -1 : 1) * (110 + Math.random() * 170); if (x > 300) x -= 600; if (x < -300) x += 600; if (Math.abs(x - cx) >= 110) p.x = x; } nAtivos++; }
       for (let k = 0; k < 8 && nAtivos > alvo; k++){ if (Math.abs(peds[nAtivos - 1].x - cx) < 110) break; nAtivos--; } }
-    const n = nAtivos;
+    const n = nAtivos, pronto = !!(people && people.assado);     // os avatares só assumem quando os retratos de longe estão prontos; até lá, os bonecos simples
+    if (pedMesh.visible === pronto) pedMesh.visible = !pronto;
     for (let i = 0; i < n; i++){ const p = peds[i];
       p.x += p.dir * p.v * dt; if (p.x * p.dir > 300) p.x -= p.dir * 600;
       if (p.v > 0){ const lim = zMax[p.z > 0 ? 1 : 0][Math.max(0, Math.min(699, Math.round(p.x + p.dir * 3) + 350))], alvoZ = Math.sign(p.z0) * Math.min(Math.abs(p.z0), lim); p.z += (alvoZ - p.z) * Math.min(1, dt * 1.2); }
       const y = groundH(p.x, p.z);
       M.makeTranslation(p.x, y + .1, p.z); blob.setMatrixAt(i, M);
-      if (!people && i < 84){ M.compose(v3.set(p.x, y, p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M); }     // bonecos simples só enquanto os avatares não chegam, e no máximo 84 (cada um pesa 1,6 mil triângulos)
+      if (!pronto && i < 84){ M.compose(v3.set(p.x, y, p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M); }     // bonecos simples só enquanto os avatares não chegam, e no máximo 84 (cada um pesa 1,6 mil triângulos)
     }
     blob.count = n; blob.instanceMatrix.needsUpdate = true;
-    if (!people){ one.set(1, 1, 1); pedMesh.count = Math.min(n, 84); pedMesh.instanceMatrix.needsUpdate = true; }
-    if (people) people.update(dt, camAtual, n);
+    if (!pronto){ one.set(1, 1, 1); pedMesh.count = Math.min(n, 84); pedMesh.instanceMatrix.needsUpdate = true; }
+    else people.update(dt, camAtual, n);
   }
   // avatares com esqueleto: quando terminam de carregar, tomam o lugar dos bonecos de blocos
   let people = null;
   // só começam a baixar quando main.js pede (depois do cenário), para não disputar a rede e o processador com a primeira imagem
   let pedir = null; const peopleReady = new Promise((ok) => { pedir = () => { pedir = () => {};
-    makePeople(scene, peds).then((p) => { people = p; pedMesh.visible = false; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
+    makePeople(scene, peds).then((p) => { people = p; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
 
   return {
     vehicles: veh, set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, set horaCena(f){ horaCena = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },

@@ -11,7 +11,7 @@ page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/);
   if (m) return route.fulfill({ path: path.join(dir, 'node_modules/three', m[1]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:8766')) return route.continue(); return route.abort(); });
 const t0 = Date.now(); await page.goto('http://localhost:8766/' + url);
-await page.waitForFunction(() => window.__dbg && window.__dbg.life.people && window.__dbg.life.cars, null, { timeout: 240000 }); console.log('pronto em', Date.now() - t0, 'ms');
+await page.waitForFunction(() => window.__dbg && window.__dbg.life.people && window.__dbg.life.people.assado && window.__dbg.life.cars, null, { timeout: 240000 }); console.log('pronto em', Date.now() - t0, 'ms');
 await page.evaluate(() => { document.querySelector('#tools [data-q="ultra"]').click(); const g = document.getElementById('go'); if (g) g.click(); });
 await page.waitForTimeout(espera);
 await page.evaluate(() => { const r = window.__dbg.renderer, base = r.render.bind(r); window.__pass = []; r.render = function (s, c){ const a = r.info.render.calls, t = r.info.render.triangles; const nivel = (window.__niv = (window.__niv || 0) + 1); const idx = window.__pass.push(null) - 1; base(s, c); window.__niv--; window.__pass[idx] = [nivel, r.info.render.calls - a, r.info.render.triangles - t, c.isOrthographicCamera ? 'orto' : 'persp']; }; });

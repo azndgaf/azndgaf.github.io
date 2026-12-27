@@ -10,6 +10,28 @@
    "extras": [
     "portico"
    ],
+   "recuo_tem": [
+    "jardim",
+    "palmeiras"
+   ],
+   "corpos": [
+    {
+     "x0": -316,
+     "x1": -291,
+     "recuo": 9,
+     "prof": 30,
+     "alt": 77,
+     "andares": 22,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_preto",
+     "base": {
+      "tipo": "lobby",
+      "alt": 7
+     },
+     "medida": "altura estimada (o mapa só traz a base)"
+    }
+   ],
    "nota": "torre de vidro escuro atrás de pórtico de concreto de 8 m, jardim; sem loja"
   },
   {
@@ -18,6 +40,44 @@
    "lado": 1,
    "tipo": "lobby",
    "frente": 23,
+   "recuo_tem": [
+    "praca",
+    "palmeiras"
+   ],
+   "corpos": [
+    {
+     "x0": -285,
+     "x1": -267,
+     "recuo": 7,
+     "prof": 28,
+     "alt": 70,
+     "andares": 20,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "base": {
+      "tipo": "lobby",
+      "alt": 6
+     },
+     "medida": "altura estimada"
+    },
+    {
+     "x0": -263,
+     "x1": -246,
+     "recuo": 7,
+     "prof": 28,
+     "alt": 70,
+     "andares": 20,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "base": {
+      "tipo": "lobby",
+      "alt": 6
+     },
+     "medida": "altura estimada"
+    }
+   ],
    "nota": "duas torres de vidro bronze, praça; sem loja"
   },
   {
@@ -26,6 +86,30 @@
    "lado": 1,
    "tipo": "lobby",
    "frente": 22,
+   "corpos": [
+    {
+     "x0": -232,
+     "x1": -161,
+     "recuo": 1,
+     "prof": 40,
+     "alt": 44,
+     "andares": 10,
+     "forma": "caixa",
+     "janela": "cortina",
+     "cor": "vidro_preto",
+     "base": {
+      "tipo": "lobby",
+      "alt": 7,
+      "recuo": 3
+     },
+     "faixa": {
+      "alt": 7,
+      "esp": 1.4,
+      "cor": "terracota"
+     },
+     "medida": "altura estimada (o mapa traz de 3 a 14 m)"
+    }
+   ],
    "nota": "caixa de vidro preto sobre faixa terracota a 7 m; uma agência de banco de 20 m; entrada com treliça de madeira"
   },
   {
@@ -34,6 +118,23 @@
    "lado": 1,
    "tipo": "classica",
    "frente": 26,
+   "corpos": [
+    {
+     "x0": -141,
+     "x1": -103,
+     "prof": 34,
+     "alt": 63,
+     "andares": 18,
+     "forma": "torre",
+     "janela": "quadrada",
+     "cor": "granito_rosa",
+     "base": {
+      "tipo": "classica",
+      "alt": 8
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
    "nota": "torre de granito bege-rosado, base clássica de aberturas altas; sem loja"
   },
   {
@@ -58,7 +159,25 @@
    "lado": 1,
    "tipo": "classica",
    "frente": 22,
-   "nota": "torre branca de janelas quadradas e torre creme sobre colunata; sem loja"
+   "corpos": [
+    {
+     "x0": 99,
+     "x1": 119,
+     "recuo": 2,
+     "prof": 32,
+     "alt": 67,
+     "andares": 19,
+     "forma": "torre",
+     "janela": "quadrada",
+     "cor": "branco",
+     "base": {
+      "tipo": "classica",
+      "alt": 9
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre branca de janelas quadradas e torre creme sobre colunata (a creme ainda não entrou); sem loja"
   },
   {
    "x0": 139,
@@ -66,7 +185,38 @@
    "lado": 1,
    "tipo": "classica",
    "frente": 26,
-   "nota": "embasamento de granito marrom de 4 andares, pilares de pedra, agência de banco"
+   "corpos": [
+    {
+     "x0": 139,
+     "x1": 188,
+     "prof": 30,
+     "alt": 14,
+     "andares": 4,
+     "forma": "caixa",
+     "janela": "pedra",
+     "cor": "granito_marrom",
+     "base": {
+      "tipo": "classica",
+      "alt": 5
+     },
+     "topo": "jardim",
+     "medida": "estimada pelo levantamento"
+    },
+    {
+     "x0": 141,
+     "x1": 162,
+     "recuo": 7,
+     "prof": 22,
+     "de": 14,
+     "alt": 66,
+     "andares": 19,
+     "forma": "torre",
+     "janela": "fita",
+     "cor": "granito_marrom",
+     "medida": "altura do OpenStreetMap; material da torre a conferir"
+    }
+   ],
+   "nota": "embasamento de granito marrom de 4 andares com jardim no topo, pilares de pedra, agência de banco"
   },
   {
    "x0": 218,
@@ -74,6 +224,26 @@
    "lado": 1,
    "tipo": "pilotis",
    "frente": 37,
+   "recuo_tem": [
+    "praca"
+   ],
+   "corpos": [
+    {
+     "x0": 219,
+     "x1": 248,
+     "prof": 30,
+     "alt": 82,
+     "andares": 21,
+     "forma": "torre",
+     "janela": "grelha",
+     "cor": "concreto_azul",
+     "base": {
+      "tipo": "pilotis",
+      "alt": 7.5
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
    "nota": "torre de vidro azul com grelha de concreto sobre pilotis de pé-direito duplo, praça"
   },
   {
@@ -82,6 +252,27 @@
    "lado": 1,
    "tipo": "lobby",
    "frente": 34,
+   "recuo_tem": [
+    "palmeiras",
+    "cerca_viva"
+   ],
+   "corpos": [
+    {
+     "x0": 274,
+     "x1": 306,
+     "prof": 32,
+     "alt": 93,
+     "andares": 25,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_verde",
+     "base": {
+      "tipo": "lobby",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
    "nota": "cortina de vidro azul-esverdeado, palmeiras-imperiais e cerca viva"
   },
   {

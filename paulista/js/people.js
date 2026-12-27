@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=23';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -58,13 +58,13 @@ export async function makePeople(scene, peds){
     });
   }
   // velocidade natural de cada caminhada: quanto o pé anda para trás enquanto está no chão (assim o pé não desliza)
-  const foot = new THREE.Vector3();
+  const foot = new THREE.Vector3(); let medidos = 0;
   for (const g of groups){
     if (g.idle) continue; const d = g.clip.duration, bone = g.rig.getObjectByName('Bip01_L_Foot'); let lo = 1e9, hi = -1e9, fwd = 'z';
     const xs = [], zs = [];
     for (let i = 0; i < 40; i++){ g.mixer.setTime(d * i / 40); g.rig.updateMatrixWorld(true); bone.getWorldPosition(foot); xs.push(foot.x); zs.push(foot.z); }
     const rx = Math.max(...xs) - Math.min(...xs), rz = Math.max(...zs) - Math.min(...zs); g.fwdAxis = rz >= rx ? 'z' : 'x'; g.speed = Math.max(rx, rz) / (d * .62);
-    g.mixer.setTime(0);
+    g.mixer.setTime(0); if (++medidos % 4 === 0) await new Promise((r) => setTimeout(r, 0));      // devolve a vez ao navegador a cada 4 grupos
   }
   // distribui os pedestres: quem está parado no ponto de ônibus usa a espera; os outros, uma das três caminhadas do seu avatar
   // quem está lado a lado na calçada nunca recebe o mesmo avatar: a ordem ao longo de cada calçada decide o avatar, em rodízio
@@ -97,24 +97,30 @@ export async function makePeople(scene, peds){
       void main(){ vec4 t = texture2D(tAtlas, vUv); if(t.a < .5) discard; gl_FragColor = vec4(mix(t.rgb*vL, uFogColor, vF), 1.); }` });
   const imp = new THREE.InstancedMesh(geoI, matI, peds.length + MAXPELE); imp.frustumCulled = false; imp.count = 0; imp.userData.part = 'pedestres'; scene.add(imp);
   let assado = false;
-  function assar(renderer){
-    // cada avatar é desenhado sozinho, só com a cor das texturas (sem luz), de frente, de lado, de costas e do outro lado
-    const cena = new THREE.Scene(), cam = new THREE.OrthographicCamera(-.5, .5, 2, 0, .1, 10); cam.layers.enableAll(); const rtAntes = renderer.getRenderTarget(), corAntes = renderer.getClearColor(new THREE.Color()), aAntes = renderer.getClearAlpha(), auto = renderer.autoClear;
-    renderer.setRenderTarget(atlas); renderer.setClearColor(0x000000, 0); renderer.autoClear = false; renderer.setScissorTest(true);
-    renderer.setViewport(0, 0, atlas.width, atlas.height); renderer.setScissor(0, 0, atlas.width, atlas.height); renderer.clear();
-    const I = new THREE.Matrix4();
+  async function assar(renderer){
+    // cada avatar é desenhado sozinho, só com a cor das texturas (sem luz), de frente, de lado, de costas e do outro lado.
+    // A área de cada retrato é definida NO ALVO (atlas.viewport), em pontos do atlas. Antes eu usava renderer.setViewport, que multiplica pela
+    // proporção de pontos da tela: com ela diferente de 1 (o caso do monitor do Victor, 0,65) os retratos caíam fora do lugar e a pessoa de longe sumia.
+    const cena = new THREE.Scene(), cam = new THREE.OrthographicCamera(-.5, .5, 2, 0, .1, 10); cam.layers.enableAll(); const I = new THREE.Matrix4(), cor = new THREE.Color();
+    const noAtlas = (fn) => { const rtAntes = renderer.getRenderTarget(), aAntes = renderer.getClearAlpha(), auto = renderer.autoClear; renderer.getClearColor(cor);
+      renderer.setClearColor(0x000000, 0); renderer.autoClear = false;
+      try { fn(); } finally { atlas.viewport.set(0, 0, atlas.width, atlas.height); atlas.scissor.set(0, 0, atlas.width, atlas.height); atlas.scissorTest = false; renderer.setRenderTarget(rtAntes); renderer.setClearColor(cor, aAntes); renderer.autoClear = auto; } };
+    noAtlas(() => { atlas.viewport.set(0, 0, atlas.width, atlas.height); atlas.scissorTest = false; renderer.setRenderTarget(atlas); renderer.clear(); });
     for (let a = 0; a < AVATARS.length; a++){
-      const g = groups.find((x) => x.avatar === a && !x.idle), pai = g.rig.parent, guardados = [];
-      const visAntes = g.rig.visible; g.rig.visible = true; g.mixer.setTime(g.clip.duration * .28); cena.add(g.rig); g.rig.updateMatrixWorld(true);
-      for (const m of g.meshes){ guardados.push([m, m.material, m.count]); const mm = m.material; m.material = new THREE.MeshBasicMaterial({ map: mm.map, alphaTest: mm.alphaTest || 0, side: mm.side });
-        L.multiplyMatrices(m.userData.inv, I).multiply(m.matrixWorld); L.toArray(m.instanceMatrix.array, 0); m.instanceMatrix.needsUpdate = true; m.count = 1; }
-      for (let k = 0; k < 4; k++){ const ang = k * Math.PI / 2, cel = a * 4 + k, x = (cel % COLS) * CW, y = atlas.height - (Math.floor(cel / COLS) + 1) * CH;
-        cam.position.set(Math.sin(ang) * 4, 0, Math.cos(ang) * 4); cam.lookAt(0, 0, 0); cam.position.y = 0; cam.up.set(0, 1, 0); cam.updateMatrixWorld(true);
-        renderer.setViewport(x, y, CW, CH); renderer.setScissor(x, y, CW, CH); renderer.render(cena, cam); }
-      for (const [m, mat, n] of guardados){ m.material.dispose(); m.material = mat; m.count = n; }
-      pai.add(g.rig); g.mixer.setTime(0); g.rig.updateMatrixWorld(true); g.rig.visible = visAntes; g.ativo = false;
+      noAtlas(() => {
+        const g = groups.find((x) => x.avatar === a && !x.idle), pai = g.rig.parent, guardados = [];
+        const visAntes = g.rig.visible; g.rig.visible = true; g.mixer.setTime(g.clip.duration * .28); cena.add(g.rig); g.rig.updateMatrixWorld(true);
+        for (const m of g.meshes){ guardados.push([m, m.material, m.count]); const mm = m.material; m.material = new THREE.MeshBasicMaterial({ map: mm.map, alphaTest: mm.alphaTest || 0, side: mm.side });
+          L.multiplyMatrices(m.userData.inv, I).multiply(m.matrixWorld); L.toArray(m.instanceMatrix.array, 0); m.instanceMatrix.needsUpdate = true; m.count = 1; }
+        for (let k = 0; k < 4; k++){ const ang = k * Math.PI / 2, cel = a * 4 + k, x = (cel % COLS) * CW, y = atlas.height - (Math.floor(cel / COLS) + 1) * CH;
+          cam.position.set(Math.sin(ang) * 4, 0, Math.cos(ang) * 4); cam.lookAt(0, 0, 0); cam.position.y = 0; cam.up.set(0, 1, 0); cam.updateMatrixWorld(true);
+          atlas.viewport.set(x, y, CW, CH); atlas.scissor.set(x, y, CW, CH); atlas.scissorTest = true; renderer.setRenderTarget(atlas); renderer.render(cena, cam); }
+        for (const [m, mat, n] of guardados){ m.material.dispose(); m.material = mat; m.count = n; }
+        pai.add(g.rig); g.mixer.setTime(0); g.rig.updateMatrixWorld(true); g.rig.visible = visAntes; g.ativo = false;
+      });
+      if (!window.__STILL__) await new Promise((r) => setTimeout(r, 50));      // um avatar por vez, com folga entre eles: a imagem do jogo não congela
     }
-    renderer.setScissorTest(false); renderer.setRenderTarget(rtAntes); renderer.setClearColor(corAntes, aAntes); renderer.autoClear = auto; assado = true;
+    assado = true;
   }
   const stats = { perto: 0, longe: 0, grupos: 0, ossos: 0 };
   const fr = new THREE.Frustum(), pv = new THREE.Matrix4(), esf = new THREE.Sphere(new THREE.Vector3(), 1.6), cand = [], peleAntes = new Uint8Array(peds.length), pele = new Uint8Array(peds.length);

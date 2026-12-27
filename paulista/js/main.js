@@ -1,12 +1,12 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js';
-import { makeEnv, MODES } from './env.js';
-import { assetsReady } from './assets.js';
-import { buildCity, vents, updateTrees } from './city.js';
-import { makeGround } from './ground.js';
-import { makeAtmosphere } from './atmos.js';
-import { makeLife } from './life.js';
+import { makeSunShadow } from './shadow.js?v=23';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=23';
+import { makeEnv, MODES } from './env.js?v=23';
+import { assetsReady } from './assets.js?v=23';
+import { buildCity, vents, updateTrees } from './city.js?v=23';
+import { makeGround } from './ground.js?v=23';
+import { makeAtmosphere } from './atmos.js?v=23';
+import { makeLife } from './life.js?v=23';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -315,7 +315,8 @@ function update(dt, t){
 // tempo de processador por parte, em ms (média móvel): lógica (trânsito e pessoas, sombras) e envio do desenho (reflexo, cena, pós)
 const tp = { vida: 0, sombra: 0, refl: 0, cena: 0, pos: 0 }; let tReflQ = 0, tCenaQ = 0;
 { const rp = composer.passes[0], base = rp.render.bind(rp); rp.render = (...a) => { const t0 = performance.now(); base(...a); tCenaQ = performance.now() - t0; }; }
-let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '', raised = false, tudoPronto = 0;
+let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '', raised = false, tudoPronto = 0, erroPessoas = '', limiteExt = false;
+let resolvePronto; const PRONTO = new Promise((ok) => { resolvePronto = ok; });
 /* ---------- medição: tempo de quadro, tempo de GPU, painel de depuração e benchmark ---------- */
 const gl = renderer.getContext(), tq = gl.getExtension && gl.getExtension('EXT_disjoint_timer_query_webgl2');
 let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto = false; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, cpu: null, lost: false }, desligadas = [];
@@ -394,7 +395,7 @@ function debugText(){
     `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
     `GPU ${gpuAvg === null ? 'sem medição neste navegador' : gpuAvg.toFixed(1) + ' ms'} · CPU ${(cpuUpd + cpuDraw).toFixed(1)} ms (lógica ${cpuUpd.toFixed(1)} + envio do desenho ${cpuDraw.toFixed(1)})`,
     `por partes · lógica: trânsito e pessoas ${tp.vida.toFixed(1)} + sombras ${tp.sombra.toFixed(1)} · envio: reflexo ${tp.refl.toFixed(1)} + cena ${tp.cena.toFixed(1)} + pós ${tp.pos.toFixed(1)} ms`,
-    `pessoas na rua ${life.pessoasNaRua}${life.people ? ' · com esqueleto ' + life.people.stats.perto + ' · figuras planas ' + life.people.stats.longe : ' (avatares ainda carregando)'} · veículos ${life.vehicles.length}`,
+    `pessoas na rua ${life.pessoasNaRua}${life.people && life.people.assado ? ' · com esqueleto ' + life.people.stats.perto + ' · figuras planas ' + life.people.stats.longe : (erroPessoas ? ' · AVATARES FALHARAM: ' + erroPessoas : (life.people ? ' (montando os retratos de longe)' : ' (avatares ainda carregando; por enquanto bonecos simples)'))} · veículos ${life.vehicles.length}`,
     `intervalo entre quadros: mediana ${med.toFixed(1)} ms${desligadas.length ? ' · DESLIGADO: ' + desligadas.join(', ') : ''}`,
     `draw calls ${dbgCalls} · triângulos ${(dbgTris / 1e6).toFixed(2)} mi`,
     `geometrias ${i.memory.geometries} · texturas ${i.memory.textures} · programas ${i.programs ? i.programs.length : '?'}`,
@@ -450,21 +451,25 @@ function loop(now){
     // qualidade automática: só com a aba visível e em foco (aba em segundo plano tem o fps cortado pelo navegador) e sempre com aviso
     // enquanto a carga não termina (e nos 4 s seguintes) os engasgos são da carga, não da cena: a resolução não desce por causa deles
     const calmo = tudoPronto && performance.now() - tudoPronto > 4000;
+    // limite externo: o navegador segura a animação em cerca de 30 quadros (intervalo de 33 ms) com GPU e CPU folgados. Aí o fps não diz nada sobre a cena
+    { const sm = frameMs.slice().sort((a, b) => a - b), med = sm[Math.floor(sm.length / 2)] || 0; limiteExt = med > 31 && med < 36 && (gpuAvg ?? 0) + cpuUpd + cpuDraw < 22; }
     if (entered && !STILL && !bench.on && !document.hidden && fixedRes === null){
-      if (fps < 52 && calmo && seen){
+      // com medição de GPU, quem decide é o tempo da placa de vídeo (meta: 12 ms). Sem ela, o fps, e nunca quando o limite é externo
+      const pesado = gpuAvg !== null ? gpuAvg > 15.5 : (fps < 52 && seen && !limiteExt), folgado = gpuAvg !== null ? gpuAvg < 11 : fps > 58.5;
+      if (pesado && calmo){
         good = 0;
-        if (resScale > .6){ resScale = Math.max(.6, resScale * .88); resize(); }
-        else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = 1; resize(); toast(`Fps baixo: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
-      } else if (fps > 58.5 && ++good >= 2){
-        // sobe mais depressa quando sobra muito: o passo acompanha a folga do fps (até 25% por vez)
-        if (resScale < 1){ good = 0; resScale = Math.min(1, resScale * clamp(Math.sqrt(fps / 62), 1.07, 1.25)); resize(); }
-        else if (!manualQ && !raised && good >= 8 && quality !== 'ultra' && !touch){ good = 0; raised = true; const from = quality; quality = quality === 'low' ? 'med' : 'ultra'; resize(); toast(`Fps sobrando: qualidade automática subiu de ${QNAME[from]} para ${QNAME[quality]}.`, 6); }
+        if (resScale > .6){ resScale = Math.max(.6, resScale * (gpuAvg !== null ? clamp(Math.sqrt(13 / gpuAvg), .8, .95) : .88)); resize(); }
+        else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = 1; resize(); toast(`Placa de vídeo no limite: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
+      } else if (folgado && ++good >= 2){
+        // sobe de uma vez o quanto a folga permite (o custo cresce com o número de pontos, então o passo é a raiz da folga), até 30% por vez
+        if (resScale < 1){ good = 0; resScale = Math.min(1, resScale * (gpuAvg !== null ? clamp(Math.sqrt(12 / Math.max(gpuAvg, 1)), 1.05, 1.3) : clamp(Math.sqrt(fps / 62), 1.07, 1.25))); resize(); }
+        else if (!manualQ && !raised && good >= 8 && quality !== 'ultra' && !touch){ good = 0; raised = true; const from = quality; quality = quality === 'low' ? 'med' : 'ultra'; resize(); toast(`Placa de vídeo com folga: qualidade automática subiu de ${QNAME[from]} para ${QNAME[quality]}.`, 6); }
       }
     }
   }
   if (t - hudT > .25){
     hudT = t; place();
-    $('stats').textContent = `${modeTxt} · ${Math.round(fpsShown)} fps · resolução ${Math.round(resScale * 100)}% · ${QNAME[quality]} ${manualQ ? 'travado' : 'auto'}${seen ? '' : ' · aba sem foco'}${loadTxt}`;
+    $('stats').textContent = `${modeTxt} · ${Math.round(fpsShown)} fps · resolução ${Math.round(resScale * 100)}% · ${QNAME[quality]} ${manualQ ? 'travado' : 'auto'}${seen ? '' : ' · aba sem foco'}${limiteExt ? ' · LIMITE EXTERNO de 30 quadros (o navegador está segurando; o fps não vale, veja GPU e CPU)' : ''}${loadTxt}`;
     if (debugOn) debugText(); updateAudio();
   }
   requestAnimationFrame(loop);
@@ -510,14 +515,14 @@ function start(d){
   // ordem da carga: cenário primeiro; as pessoas só começam a baixar depois dele (no teste parado, na hora)
   life.carsReady.then(() => { if (window.__carga) window.__carga('carros', 1, 1); });
   if (STILL) life.carregarPessoas(); else assetsReady.then(() => setTimeout(() => life.carregarPessoas(), 300));
-  life.peopleReady.then(() => { if (window.__carga) window.__carga('pessoas', 1, 1); });
-  Promise.all([assetsReady, life.peopleReady, life.carsReady]).then(() => { tudoPronto = performance.now(); });
+  PRONTO.then(() => { if (window.__carga) window.__carga('pessoas', 1, 1); tudoPronto = performance.now(); });
   // retratos dos pedestres de longe: nos dois modos (jogo e teste). Sem eles, todo pedestre seria desenhado com esqueleto, a qualquer distância
-  life.peopleReady.then(() => { try { if (life.people) life.people.assar(renderer); } catch (e) { console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
+  const retratos = life.peopleReady.then(async () => { try { if (life.people) await life.people.assar(renderer); } catch (e) { erroPessoas = String(e && e.message || e); console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
+  resolvePronto(Promise.all([assetsReady, retratos, life.carsReady]));
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
-    Promise.all([assetsReady, life.peopleReady, life.carsReady]).then(() => { window.__ready = true; });
+    Promise.all([assetsReady, retratos, life.carsReady]).then(() => { window.__ready = true; });
   } else {
     window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
