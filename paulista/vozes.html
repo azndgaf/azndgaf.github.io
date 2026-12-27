@@ -39,6 +39,9 @@
   <h1>Vozes para aprovar</h1>
   <p>Nove vozes já aprovadas, as amostras novas de idade e cinco conversas do lote para ouvir o resultado. Toque, ouça e marque quais ficam. No fim, copie a escolha e cole na conversa.</p>
   <div id="erro"></div>
+  <h2>A voz do nosso personagem: Lax Whisper (para confirmar)</h2>
+  <p>Achei UMA voz com esse nome na biblioteca do ElevenLabs. Ouça a fala de teste e confirme se é a mesma que você tem aberta no site. Não a acrescentei à conta: ela funciona direto pelo código, e a conta é de onde o escritório sorteia narrador.</p>
+  <div class="grid" id="lax" style="grid-template-columns:minmax(300px, 520px)"></div>
   <h2>A voz do nosso personagem: dez candidatas</h2>
   <p>Vozes profissionais do Brasil tiradas da biblioteca do ElevenLabs, das menos usadas (a biblioteca tem 773 de homem e 200 de mulher nessa categoria). Nenhuma está no elenco das pessoas da rua. Ouça a mesma fala nas dez e marque UMA. Ao lado de cada uma: quantas letras foram geradas com ela no último ano e quantas pessoas a adicionaram.</p>
   <div class="frase" id="fraseJog"></div>
@@ -117,6 +120,11 @@ fetch(BASE + 'amostras/jogador.json', { cache: 'no-store' }).then((r) => r.ok ? 
     t.append(el('div', 'nome', v.nome), el('div', 'meta', [v.sexo === 'm' ? 'homem' : 'mulher', IDADE[v.idade] || v.idade, mil(v.letras_ano) + ' letras no ano', v.adicionaram + ' adicionaram', v.posicao + 'ª menos usada de ' + v.de].filter(Boolean).join(' · ')));
     const d = el('div', 'pick'), b = el('button', 'f', 'É esta'); b.onclick = () => { vozJog = vozJog === v.nome ? null : v.nome; cards.forEach(([cc, n]) => cc.classList.toggle('fica', n === vozJog)); resumo(); }; d.append(b);
     c.append(botao(BASE + v.arquivo), t, d); cards.push([c, v.nome]); document.getElementById('jogador').append(c); }
+}).catch(() => {});
+fetch(BASE + 'amostras/busca_lax.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m || !m.arquivo || !m.exatas || !m.exatas[0]) return; const v = m.exatas[0], c = el('div', 'card'), t = el('div'), nome = v.nome + ' (id ' + v.id + ')';
+  t.append(el('div', 'nome', nome), el('div', 'meta', ['homem', IDADE[v.idade] || v.idade, 'português do Brasil', mil(v.letras_ano) + ' letras no ano', v.adicionaram + ' adicionaram', v.descr].filter(Boolean).join(' · ')));
+  const d = el('div', 'pick'), b = el('button', 'f', 'É esta, pode gravar'); b.onclick = () => { vozJog = vozJog === nome ? null : nome; c.classList.toggle('fica', vozJog === nome); resumo(); }; d.append(b);
+  c.append(botao(BASE + m.arquivo), t, d); document.getElementById('lax').append(c);
 }).catch(() => {});
 fetch(BASE + 'amostras/extras.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m) return;
   for (const g of m.grupos) for (const v of g.vozes){ if (!v.arquivo) continue; const c = el('div', 'card'), t = el('div');
