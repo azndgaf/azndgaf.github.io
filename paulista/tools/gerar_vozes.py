@@ -34,7 +34,8 @@ def livres():
 
 falas = json.load(open(os.path.join(DADOS, 'falas.json'), encoding='utf-8'))
 vz = json.load(open(os.path.join(DADOS, 'vozes.json'), encoding='utf-8'))
-MODELO, VOZES = vz.get('modelo', 'eleven_v4'), vz['vozes']
+MODELO = vz.get('modelo', 'eleven_v4')
+VOZES = [v for v in vz['vozes'] if str(v.get('estado', 'aprovada')).startswith(('aprovada', 'mantida')) and 'observacao' not in v]   # so o elenco aprovado; pendentes e a narradora infantil ficam de fora
 os.makedirs(SAIDA, exist_ok=True)
 man_path = os.path.join(SAIDA, 'manifest.json')
 man = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {'arquivos': {}}

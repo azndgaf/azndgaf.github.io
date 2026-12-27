@@ -98,7 +98,7 @@ seção 8.
 | 74 | BL: regra permanente de qualidade: teste automático a cada publicação, lista de defeitos, defeito grave na frente, o que procurar, e dizer o que foi testado | lista de defeitos aberta abaixo; teste automático no Actions ainda não existe (hoje rodo o mesmo roteiro aqui antes de publicar) |
 | 75 | BM: marcas e nomes fictícios de paródia para fabricantes e modelos, com emblema original em SVG; `data/marcas_carros.json`; o Victor aprova a lista antes | fase futura, depois do resto; nome só entra depois de conferir que não é marca ou modelo que já existe |
 | 76 | BN e BO: nomes fictícios aprovados (Myownnight 420, Kaassouffle, Doppelgänger Tor e Fuchs, Vau Balada, Fiasco Um, Kazan Cidadão, Bússola, Spektra, Origami Coroa, Altaluz e Coroa Cruz) | guardados em `data/marcas_carros.json`, com três nomes a conferir (Fuchs, 420, Coroa); fase futura |
-| 77 | BP: escolha de vozes do Victor (9 das dez, 4 idosos, 19 das 20 novas, 36 reservas); gravar tudo em `vozes.json` sem repetição, com sexo, idade, sotaque e timbre; dizer se sobra voz masculina; custo das falas restantes | na fila, depois dos itens em andamento |
+| 77 | BP: escolha de vozes do Victor (9 das dez, 4 idosos, 19 das 20 novas, 36 reservas); gravar tudo em `vozes.json` sem repetição, com sexo, idade, sotaque e timbre; dizer se sobra voz masculina; custo das falas restantes | `vozes.json` refeito: 65 vozes distintas (64 em uso, a Scheila pendente), 45 mulheres e 19 homens; faltam umas 10 a 15 vozes masculinas; custo estimado do que falta escrever e gravar: cerca de 22.700 caracteres, com 84.787 de crédito |
 
 ---
 
