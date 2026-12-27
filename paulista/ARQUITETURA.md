@@ -15,7 +15,8 @@ Parâmetros no endereço (podem ser combinados):
 | Parâmetro | Efeito |
 |---|---|
 | `ir=masp` | começa num ponto de teleporte: `masp`, `vao`, `fiesp`, `trianon`, `aerea` |
-| `x=`, `y=`, `z=` | posição em metros (ver o sistema de coordenadas); `y` é opcional |
+| `num=1811` | vai para a calçada em frente a esse número da avenida, olhando para a fachada (ímpar = lado do Trianon, par = lado do MASP) |
+| `x=`, `y=`, `z=` | posição em metros **da cena** (ver o sistema de coordenadas); `y` é opcional. Atenção: o x da cena é o inverso do x dos dados brutos do OpenStreetMap |
 | `yaw=`, `pitch=` | direção do olhar em graus. `yaw=0` olha para o lado do Trianon (z negativo); `yaw=180` olha para o lado do MASP; `yaw=90` olha para x negativo; `pitch` positivo olha para cima |
 | `drone=1` | começa voando |
 | `modo=` | `noite`, `vivo`, ou um teste: `sol`, `nublado`, `garoa`, `temporal`, `tarde`, `seca`, `neblina` |
@@ -27,6 +28,8 @@ Parâmetros no endereço (podem ser combinados):
 | `hud=0` | esconde os painéis (para captura de tela) |
 | `debug=1` | abre o painel de depuração |
 | `bench=1` | roda o benchmark ao abrir |
+| `diag=1` | roda o diagnóstico ao abrir |
+| `sem=folhas,msaa` | desliga partes para medir o custo: `reflexo`, `bloom`, `efeitos`, `msaa`, `pos`, `chuva`, `halos`, `ceu`, `folhas`, `troncos`, `fachadas`, `carros`, `pedestres` |
 | `mouse=livre` | nunca trava o ponteiro; arrastar gira a câmera e os botões ficam sempre clicáveis |
 
 Exemplo: `?entrar=1&mouse=livre&debug=1&x=-88&z=-15.5&yaw=29&modo=seca&q=ultra&res=100`
@@ -34,7 +37,8 @@ Exemplo: `?entrar=1&mouse=livre&debug=1&x=-88&z=-15.5&yaw=29&modo=seca&q=ultra&r
 Teclas: WASD anda, **setas giram a câmera**, Shift corre, F drone, Q/E desce e sobe, 1 a 5
 teleporte, N noite de chuva, L ao vivo, C próximo clima de teste, O/P hora -1/+1, T trava ou
 destrava a qualidade, 7/8/9 Baixa/Média/Ultra, G painel de depuração, B benchmark, H esconde
-os painéis, U grava na barra do navegador o endereço da vista atual, M ou Esc solta o mouse.
+os painéis, U grava na barra do navegador o endereço da vista atual, M ou Esc solta o mouse,
+Shift+B roda o diagnóstico.
 
 Benchmark (tecla B ou `bench=1`): passa pelos cinco pontos de teleporte em Ultra, Média e
 Baixa, com a resolução travada em 100%; cada ponto aquece 1,3 s e mede 3,6 s. Mostra fps
@@ -43,13 +47,23 @@ quadro, que é o número certo para comparar quando o fps encosta na taxa do mon
 perder o foco durante o teste, o resultado sai marcado como inválido. Os números ficam
 também em `window.__bench`.
 
+Diagnóstico (Shift+B ou `diag=1`): em dois pontos (MASP e Trianon), no preset atual e com a
+resolução em 100%, mede a cena inteira e depois com **uma parte desligada por vez**. A queda
+no tempo de GPU de cada linha é o custo daquela parte. Mostra também o tempo de CPU por
+quadro e a mediana do intervalo entre quadros. Os números ficam em `window.__diag`.
+
+"100%" de resolução significa a imagem interna do preset: até 2,07 megapixels (1080p) no
+Ultra, 1,45 na Média e 0,95 na Baixa, qualquer que seja a densidade do monitor. Acima disso a
+imagem é ampliada pelo navegador, com filtro de nitidez no último passe.
+
 ## Sistema de coordenadas
 
 - Unidade: 1 = 1 metro. Eixo **y** para cima.
 - Eixo **x** ao longo da avenida, crescendo de Paraíso para Consolação (rumo de 312 graus a partir do norte). **x = 0 é o centro do MASP** (número 1578).
 - A numeração da avenida é métrica: `x = número do imóvel - 1578`, com erro de poucos metros.
 - Eixo **z** atravessa a avenida: **z > 0 é o lado do MASP** (números pares, Bela Vista); **z < 0 é o lado do Trianon e da FIESP** (ímpares, Jardins).
-- Os dados brutos do OpenStreetMap chegam com o x invertido (x do dado = -x da cena); a conversão é feita uma vez, em `fromOSM()`.
+- Os dados brutos do OpenStreetMap chegam com o x invertido (x do dado = -x da cena); a conversão é feita uma vez, em `fromOSM()`. Exemplo: o Parque Trianon vai de -118 a 45 nos dados e de -45 a 118 na cena; o café e a ótica que nos dados estão em x = 60 a 105 ficam em x = -60 a -105 na cena (números 1518 a 1473, lado ímpar).
+- De pé no MASP olhando para o Trianon, a Consolação (x positivo, números maiores) fica à direita, como na avenida real.
 - Faixas do eixo z (constante `L` em `js/shared.js`): canteiro central até 2 m, pista até 13,8 m, calçada até 24 m (linha dos prédios).
 
 ## Módulos

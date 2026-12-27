@@ -1,5 +1,5 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js';
 import { OSM } from './osm.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -481,6 +481,8 @@ function leafTex(){
 }
 
 export const FI = { x: -268.5, z: -65.5, bw: 28, bd: 45, tw: 14, td: 38, h: 92 };
+// troca de nível de detalhe das árvores conforme a distância (definida em buildCity)
+export let updateTrees = () => {};
 export const vents = [[-14, .1, 9], [70, .1, -6.4], [-150, .1, 5], [150, .3, -16.2], [22, .3, 15.6], [-96, .1, -9.4]];
 
 // obra: esqueleto de concreto, tapume e grua
@@ -629,8 +631,10 @@ export function buildCity(scene, camera){
       boxes.push([a, b, FZ - .3, FZ + .3, 2.5]);
       for (let x = a; x <= b + .01; x += 10.45) add('stone', box(.6, 2.85, .6), x, 1.42, FZ);
     }
+    const parkLamps = [];
     for (const sx of [-1, 1]){ add('stone', box(1.3, 4.5, 1.3), sx * 3.6, 2.25, FZ); add('stone', box(1.7, .3, 1.7), sx * 3.6, 4.6, FZ); halo(sx * 3.6, 5, FZ, .8, .6, .36, 2.2); add('warmStrip', box(.4, .4, .4), sx * 3.6, 4.95, FZ); }
-    for (let i = 0; i < 14; i++){ const x = PX0 + 6 + R() * (PX1 - PX0 - 12), z = -34 - R() * 70; add('plain', cyl(.05, .07, 3.6, 6), x, 1.95, z); add('warmStrip', box(.3, .22, .3), x, 3.85, z); halo(x, 3.85, z, .8, .58, .32, 3); U.parkL.value[i].set(x, 3.85, z); }
+    for (let i = 0; i < 14; i++){ const x = PX0 + 6 + R() * (PX1 - PX0 - 12), z = -34 - R() * 70; add('plain', cyl(.05, .07, 3.6, 6), x, 1.95, z); add('warmStrip', box(.3, .22, .3), x, 3.85, z); halo(x, 3.85, z, .8, .58, .32, 3); parkLamps.push([x, z]); }
+    bakeParkMap(parkLamps);
     boxes.push([PX0 - .3, PX1 + .3, -111, -110, 3], [PX0 - .3, PX0 + .3, -110, FZ, 2.5], [PX1 - .3, PX1 + .3, -110, FZ, 2.5]);
     for (const x of [PX0, PX1]){ add('iron', box(.09, .09, 85), x, 2.2, FZ - 42.7); add('concrete', box(.4, .45, 85), x, .22, FZ - 42.7); }
   }
@@ -724,6 +728,7 @@ export function buildCity(scene, camera){
     const geo = mergeGeometries(list);
     const dm = new THREE.Mesh(geo, depthMat); dm.matrixAutoUpdate = false; dm.renderOrder = -6; dm.layers.set(layer); scene.add(dm);
     const fm = new THREE.Mesh(geo, facadeMat); fm.matrixAutoUpdate = false; fm.renderOrder = -5; fm.layers.set(layer); scene.add(fm);
+    dm.userData.part = fm.userData.part = 'fachadas';
     // no reflexo do chão as janelas usam o caminho barato
     fm.onBeforeRender = (r, sc, cam) => { const v = cam === camera ? 0 : 1; if (facadeMat.uniforms.uSimple.value !== v){ facadeMat.uniforms.uSimple.value = v; facadeMat.uniformsNeedUpdate = true; } };
   }
@@ -762,35 +767,66 @@ export function buildCity(scene, camera){
     for (let i = 0; i < 300; i++){ const x = PX0 + 2.5 + R() * (PX1 - PX0 - 5), z = -28.5 - R() * 80; if (Math.abs(x) < 3.2) continue; T.push([x, z, 1.25 + R() * .9]); }
     for (let i = 0; i < 26; i++){ const x = 271 + R() * 66, z = -27 - R() * 36; if (x < 290 && z > -45 && z < -29) continue; T.push([x, z, .8 + R() * .5]); }      // Parque Mário Covas
     for (const s of [-1, 1]) for (let x = -304; x <= 304; x += 32){ if (inStreet(x, s) || (s > 0 && x > -42 && x < 40)) continue; T.push([x, s * 21, .62 + R() * .25]); }
-    const leafMat = new THREE.ShaderMaterial({
-      side: THREE.DoubleSide, alphaToCoverage: true,
-      uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uLeaf: { value: leafTex() }, uWind: U.wind, ...ENVU() },
-      vertexShader: `uniform float uTime; uniform vec2 uWind; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vS;
-        void main(){ vUv = uv; vec3 p = position;
-          vec3 o = instanceMatrix[3].xyz; vS = fract(o.x*.37+o.z*.71);
-          float sw = sin(uTime*1.1 + o.x*.21 + o.z*.17) + .5*sin(uTime*2.7 + p.x*.8 + o.x);
-          p.xz += (vec2(.9,.5)*sw*.0009 + uWind*(.00022+.00012*sw))*p.y*p.y; p += normal*sin(uTime*3.1 + p.x*2. + p.z*2.3 + o.x)*.04;
-          vec4 w = modelMatrix*instanceMatrix*vec4(p,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
-          gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: LAMP + LEDG + FOGU + `uniform sampler2D uLeaf; uniform float uFlash; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vS;
-        void main(){ vec4 t = texture2D(uLeaf, vUv); if(t.a < .12) discard;
-          vec3 N = normalize(vN);
-          float sn_ = dot(N,uSunDir); vec3 light = uAmb*(.55+.75*max(N.y,0.)) + uSunCol*(max(sn_,0.)*.55 + max(-sn_,0.)*.16) + lampLight(vW, N)*.22 + lampGlow(vW)*.05 + parkLight(vW)*.35 + ledLight(vW,N) + uFlash*vec3(.5,.56,.72);
-          vec3 col = mix(t.rgb, vec3(dot(t.rgb,vec3(.3,.5,.2)))*vec3(.8,1.,.6), .45*uDay)*(.75+.6*vS)*light*mix(2.2,.62,uDay);
-          float d = length(cameraPosition - vW);
-          gl_FragColor = vec4(mix(col, uFogColor, fogAmt(d)), smoothstep(.12,.6,t.a)); }`,
-    });
-    const leaf = new THREE.InstancedMesh(leafG, leafMat, T.length);
-    const core = new THREE.InstancedMesh(coreG, std({ color: 0x0b1a0d, roughness: 1 }), T.length);
-    const trunk = new THREE.InstancedMesh(trunkG, std({ color: 0x1b1612, roughness: .8 }), T.length);
-    const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+    // nível distante: dois cartões cruzados por tufo (14 quadriláteros em vez de 65)
+    const P2 = [], UV2 = [], NR2 = [];
+    for (const [lx, ly, lz, lr] of LOBES) for (let k = 0; k < 2; k++){
+      const a = k * 1.571 + lx, t1 = new THREE.Vector3(Math.cos(a), 0, Math.sin(a)), t2 = new THREE.Vector3(0, .82, 0), c = new THREE.Vector3(lx, ly - .1 * lr, lz), sz = lr * 1.22;
+      const out = new THREE.Vector3(lx, (ly - 9.6) * 1.2 + .6, lz).normalize();
+      for (const [qa, qb] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]){ const v = c.clone().addScaledVector(t1, qa * sz).addScaledVector(t2, qb * sz); P2.push(v.x, v.y, v.z); UV2.push(qa * .5 + .5, qb * .5 + .5); NR2.push(out.x, out.y * .6 + .5, out.z); }
+    }
+    const leafFar = new THREE.BufferGeometry();
+    leafFar.setAttribute('position', new THREE.Float32BufferAttribute(P2, 3)); leafFar.setAttribute('uv', new THREE.Float32BufferAttribute(UV2, 2)); leafFar.setAttribute('normal', new THREE.Float32BufferAttribute(NR2, 3));
+    // Folhagem barata: a luz é calculada por vértice, o recorte é por alpha test e um pré-passe de profundidade
+    // garante que cada pixel de folha seja pintado uma vez só, por mais cartões que haja um atrás do outro.
+    const leafU = { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uLeaf: { value: leafTex() }, uWind: U.wind, ...ENVU() };
+    const leafVert = `invariant gl_Position;
+` + LAMP + LEDG + FOGU + `uniform float uTime, uFlash; uniform vec2 uWind; varying vec2 vUv; varying vec3 vL; varying float vF;
+      void main(){ vUv = uv; vec3 p = position;
+        vec3 o = instanceMatrix[3].xyz; float vS = fract(o.x*.37+o.z*.71);
+        float sw = sin(uTime*1.1 + o.x*.21 + o.z*.17) + .5*sin(uTime*2.7 + p.x*.8 + o.x);
+        p.xz += (vec2(.9,.5)*sw*.0009 + uWind*(.00022+.00012*sw))*p.y*p.y; p += normal*sin(uTime*3.1 + p.x*2. + p.z*2.3 + o.x)*.04;
+        vec4 w = modelMatrix*instanceMatrix*vec4(p,1.); vec3 N = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
+        float sn_ = dot(N,uSunDir);
+        vec3 light = uAmb*(.55+.75*max(N.y,0.)) + uSunCol*(max(sn_,0.)*.55 + max(-sn_,0.)*.16) + lampLight(w.xyz, N)*.22 + lampGlow(w.xyz)*.05 + parkLight(w.xyz)*.35 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
+        vL = light*(.75+.6*vS)*mix(2.2,.62,uDay); vF = fogAmt(length(cameraPosition - w.xyz));
+        gl_Position = projectionMatrix*viewMatrix*w; }`;
+    const leafMat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: leafU, vertexShader: leafVert, depthFunc: THREE.EqualDepth, depthWrite: false,
+      fragmentShader: `uniform sampler2D uLeaf; uniform vec3 uFogColor; uniform float uDay; varying vec2 vUv; varying vec3 vL; varying float vF;
+        void main(){ vec4 t = texture2D(uLeaf, vUv); if(t.a < .4) discard;
+          vec3 c = mix(t.rgb, vec3(dot(t.rgb,vec3(.3,.5,.2)))*vec3(.8,1.,.6), .45*uDay)*vL;
+          gl_FragColor = vec4(mix(c, uFogColor, vF), 1.); }` });
+    const leafDepth = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: leafU, vertexShader: leafVert, colorWrite: false,
+      fragmentShader: `uniform sampler2D uLeaf; varying vec2 vUv; varying vec3 vL; varying float vF; void main(){ if(texture2D(uLeaf, vUv).a < .4) discard; gl_FragColor = vec4(0.); }` });
+    const N = T.length, mk = (g, mat, ro, part) => { const m = new THREE.InstancedMesh(g, mat, N); m.frustumCulled = false; m.renderOrder = ro; m.userData.part = part; scene.add(m); return m; };
+    const nearC = mk(leafG, leafMat, -3, 'folhas'), nearD = mk(leafG, leafDepth, -4, 'folhas'), farC = mk(leafFar, leafMat, -3, 'folhas'), farD = mk(leafFar, leafDepth, -4, 'folhas');
+    nearD.instanceMatrix = nearC.instanceMatrix; farD.instanceMatrix = farC.instanceMatrix;
+    // tronco e miolo da copa: material simples com luz por vértice, desenhado depois das folhas (o que fica escondido nem é pintado)
+    const woodMat = (r, g, b) => new THREE.ShaderMaterial({ uniforms: { uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uTint: { value: new THREE.Color(r, g, b) }, ...ENVU() },
+      vertexShader: LAMP + LEDG + FOGU + `uniform float uFlash; uniform vec3 uTint; varying vec3 vC; varying float vF;
+        void main(){ vec4 w = modelMatrix*instanceMatrix*vec4(position,1.); vec3 N = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
+          vec3 light = uAmb*(.5+.6*max(N.y,0.)) + sunLight(N)*.8 + lampLight(w.xyz, N)*.32 + parkLight(w.xyz)*.5 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
+          vC = uTint*light; vF = fogAmt(length(cameraPosition - w.xyz)); gl_Position = projectionMatrix*viewMatrix*w; }`,
+      fragmentShader: `uniform vec3 uFogColor; varying vec3 vC; varying float vF; void main(){ gl_FragColor = vec4(mix(vC, uFogColor, vF), 1.); }` });
+    const core = mk(coreG, woodMat(.012, .03, .014), -2, 'troncos'), trunk = mk(trunkG, woodMat(.05, .04, .032), -2, 'troncos');
+    const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), TM = [];
     T.forEach(([x, z, s], i) => {
       const sy = s * (.9 + R() * .3);
       q.setFromAxisAngle(up, R() * 6.28); M.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(s, sy, s));
-      leaf.setMatrixAt(i, M); core.setMatrixAt(i, M); trunk.setMatrixAt(i, M);
+      core.setMatrixAt(i, M); trunk.setMatrixAt(i, M); TM.push(M.clone());
       trees.push([x, z, 3.5 * s, 6.4 * sy, 12.4 * sy]);      // para a colisão: raio da copa, base e topo
     });
-    for (const m of [leaf, core, trunk]){ m.frustumCulled = false; scene.add(m); }
+    // perto da câmera a copa completa; longe, a versão de 14 cartões. Refeito algumas vezes por segundo.
+    let lastX = 1e9, lastZ = 1e9, lastD = -1, lastH = -1;
+    updateTrees = (cam, nearDist) => {
+      const hi = cam.y < 12 ? 0 : 1;
+      if (Math.abs(cam.x - lastX) < 2 && Math.abs(cam.z - lastZ) < 2 && nearDist === lastD && hi === lastH) return; lastX = cam.x; lastZ = cam.z; lastD = nearDist; lastH = hi;
+      let a = 0, b = 0; const d2 = nearDist * nearDist;
+      // da calçada, as copas a mais de 50 m para dentro da mata ficam escondidas atrás das da frente: não são desenhadas
+      const fora = cam.y < 12 && cam.z > FZ - 2;
+      for (let i = 0; i < N; i++){ const dx = T[i][0] - cam.x, dz = T[i][1] - cam.z, q2 = dx * dx + dz * dz; if (fora && T[i][1] < -76 && q2 > 3600) continue; if (q2 < d2) nearC.setMatrixAt(a++, TM[i]); else farC.setMatrixAt(b++, TM[i]); }
+      nearC.count = nearD.count = a; farC.count = farD.count = b; nearC.instanceMatrix.needsUpdate = farC.instanceMatrix.needsUpdate = true;
+    };
+    updateTrees({ x: 0, y: 99, z: 0 }, 45);
     const bars = []; for (const [a, b] of [[PX0, -3.2], [3.2, PX1]]) for (let x = a; x <= b; x += .33) bars.push(x);
     const bar = new THREE.InstancedMesh(cyl(.022, .022, 2.1, 5), MAT.iron, bars.length);
     bars.forEach((x, i) => { M.makeTranslation(x, 1.35, FZ); bar.setMatrixAt(i, M); }); scene.add(bar);

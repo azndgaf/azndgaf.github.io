@@ -1,7 +1,7 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
 import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js';
 import { makeEnv, MODES } from './env.js';
-import { buildCity, vents } from './city.js';
+import { buildCity, vents, updateTrees } from './city.js';
 import { makeGround } from './ground.js';
 import { makeAtmosphere } from './atmos.js';
 import { makeLife } from './life.js';
@@ -54,9 +54,9 @@ composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
   fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse,vUv).rgb; float m = max(c.r,max(c.g,c.b)); if(isnan(m) || isinf(m) || !(m >= 0.) || !(m < 1e6)) c = vec3(0.); gl_FragColor = vec4(m > 5. ? c*(5./m) : c, 1.); }` }));
 const bloomPass = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.75, 1.0); composer.addPass(bloomPass);
 const fx = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1 }, uDrops: { value: 1 }, uRes: { value: new THREE.Vector2(1, 1) }, uBlur: { value: new THREE.Vector2() } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1 }, uDrops: { value: 1 }, uRes: { value: new THREE.Vector2(1, 1) }, uBlur: { value: new THREE.Vector2() }, uSharp: { value: .2 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: NOISE + `uniform sampler2D tDiffuse; uniform float uTime, uAspect, uDrops; uniform vec2 uRes, uBlur; varying vec2 vUv;
+  fragmentShader: NOISE + `uniform sampler2D tDiffuse; uniform float uTime, uAspect, uDrops, uSharp; uniform vec2 uRes, uBlur; varying vec2 vUv;
     vec2 drop(vec2 uv, float sc, float t){
       vec2 g = uv*vec2(uAspect,1.)*sc; vec2 id = floor(g), f = fract(g)-.5; float n = hash21(id);
       if(n < .82) return vec2(0.);
@@ -68,6 +68,9 @@ const fx = new ShaderPass({
       vec2 uv = vUv - (drop(vUv,6.,uTime) + drop(vUv+3.7,11.,uTime*1.3))*uDrops;
       vec2 c = uv-.5; float r2 = dot(c,c); vec2 ca = c*r2*.0007;
       vec3 col = vec3(texture2D(tDiffuse,uv-ca).r, texture2D(tDiffuse,uv).g, texture2D(tDiffuse,uv+ca).b);
+      // nitidez: realça a diferença para os quatro vizinhos, sem passar do mais claro nem do mais escuro deles
+      vec2 px = 1./uRes; vec3 a = texture2D(tDiffuse,uv+vec2(px.x,0.)).rgb, b = texture2D(tDiffuse,uv-vec2(px.x,0.)).rgb, c2 = texture2D(tDiffuse,uv+vec2(0.,px.y)).rgb, d2 = texture2D(tDiffuse,uv-vec2(0.,px.y)).rgb;
+      col = clamp(col + (col*4.-a-b-c2-d2)*uSharp, min(col,min(min(a,b),min(c2,d2))), max(col,max(max(a,b),max(c2,d2))));
       // desfoque de movimento sutil (só no drone em velocidade)
       vec2 mb = uBlur*(.3+2.*r2);
       if(dot(mb,mb) > 1e-7) col = (col + texture2D(tDiffuse,uv+mb).rgb + texture2D(tDiffuse,uv-mb).rgb + texture2D(tDiffuse,uv+mb*.5).rgb + texture2D(tDiffuse,uv-mb*.5).rgb)*.2;
@@ -92,7 +95,9 @@ document.querySelectorAll('#modes [data-m]').forEach((b) => b.addEventListener('
 $('teste').addEventListener('change', (e) => { env.setMode(e.target.value || 'noite'); e.target.blur(); });
 
 /* ---------- qualidade e resolução dinâmica ---------- */
-const QUAL = { low: { budget: 1.0e6, refl: 512, rs: .4, taps: 4, rain: .3, drops: 0, cars: 16 }, med: { budget: 2.3e6, refl: 1024, rs: .5, taps: 6, rain: .6, drops: 1, cars: 34 }, ultra: { budget: 5.2e6, refl: 1536, rs: .6, taps: 9, rain: 1, drops: 1, cars: 34 } };
+// budget = pixels da imagem interna a 100%. O teto é 1080p (2,07 megapixels) mesmo em monitor de alta densidade:
+// acima disso a imagem é ampliada pelo navegador, com um filtro de nitidez no último passe.
+const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .4, taps: 4, rain: .3, drops: 0, cars: 16, trees: 26 }, med: { budget: 1.45e6, refl: 1024, rs: .5, taps: 6, rain: .6, drops: 1, cars: 34, trees: 36 }, ultra: { budget: 2.07e6, refl: 1536, rs: .6, taps: 9, rain: 1, drops: 1, cars: 34, trees: 46 } };
 let quality = touch ? 'low' : 'ultra', resScale = 1, manualQ = false, fixedRes = null;
 const QNAME = { low: 'Baixa', med: 'Média', ultra: 'Ultra' };
 function resize(){
@@ -104,6 +109,7 @@ function resize(){
   const rw = Math.max(256, Math.min(q.refl, Math.round(w * pr * q.rs))); ground.getRenderTarget().setSize(rw, Math.max(128, Math.round(rw * Math.min(1, h / w))));
   U.pscale.value = h * pr / (2 * Math.tan(camera.fov * Math.PI / 360));
   fx.uniforms.uAspect.value = w / h; fx.uniforms.uRes.value.set(w * pr, h * pr);
+  fx.uniforms.uSharp.value = .16 + .3 * clamp(1 - pr / (devicePixelRatio || 1), 0, 1);       // mais nitidez quanto mais a imagem é ampliada
   GU.uTaps.value = q.taps; GU.uCarCount.value = q.cars; applyRain();
   document.querySelectorAll('#tools [data-q]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === quality)));
   $('auto').setAttribute('aria-pressed', String(!manualQ)); $('auto').textContent = manualQ ? 'Travado' : 'Auto';
@@ -174,7 +180,7 @@ function movePlayer(dt){
   }
 }
 function place(){
-  let n = 'Avenida Paulista', s = 'Trecho do MASP';
+  let n = 'Avenida Paulista', s = `Altura do nº ${Math.round((1578 + P.x) / 2) * 2 + (P.z < 0 ? 1 : 0)} · lado ${P.z < 0 ? 'ímpar (Trianon)' : 'par (MASP)'}`;
   if (Math.abs(P.x) < 42 && P.z > 13 && P.z < 56){ n = 'MASP'; s = 'Av. Paulista, 1578 · vão livre de 74 m'; }
   else if (Math.abs(P.x) < 42 && P.z > -24 && P.z <= 13 && !(Math.abs(P.x) < 6 && P.z < -17)){ s = 'Em frente ao MASP, nº 1578'; }
   else if (P.x > -78 && P.x < -59 && P.z > 14){ n = 'Edifício Pietro Maria Bardi'; s = 'Av. Paulista, 1510 · a torre nova do MASP'; }
@@ -201,7 +207,7 @@ addEventListener('keydown', (e) => {
     else if (e.code === 'Digit7') { setQuality('low', true); toast('Qualidade travada em Baixa'); } else if (e.code === 'Digit8') { setQuality('med', true); toast('Qualidade travada em Média'); } else if (e.code === 'Digit9') { setQuality('ultra', true); toast('Qualidade travada em Ultra'); }
     else if (e.code === 'KeyG') setDebug(!debugOn);
     else if (e.code === 'KeyH') document.body.classList.toggle('nohud');
-    else if (e.code === 'KeyB') runBench();
+    else if (e.code === 'KeyB'){ if (e.shiftKey) runDiag(); else runBench(); }
     else if (e.code === 'KeyU'){ history.replaceState(null, '', viewURL()); toast('Endereço desta vista gravado na barra do navegador'); }
   }
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
@@ -294,12 +300,49 @@ function update(dt, t){
   GU.uTime.value = t; GU.uCam.value.copy(camera.position); GU.uFlash.value = U.flash.value;
   fx.uniforms.uTime.value = t;
   const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);
-  life.update(dt, t); atmos.update(camera);
+  life.update(dt, t); atmos.update(camera); updateTrees(camera.position, QUAL[quality].trees);
 }
 let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '', raised = false;
 /* ---------- medição: tempo de quadro, tempo de GPU, painel de depuração e benchmark ---------- */
 const gl = renderer.getContext(), tq = gl.getExtension && gl.getExtension('EXT_disjoint_timer_query_webgl2');
-let debugOn = false, gpuQ = null, gpuAvg = null; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, lost: false };
+let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto = false; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, cpu: null, lost: false }, desligadas = [];
+// diagnóstico: desliga uma parte da cena ou do pós-processamento para medir quanto ela custa (?sem=a,b ou Shift+B)
+const PARTES = ['reflexo', 'bloom', 'efeitos', 'msaa', 'pos', 'chuva', 'halos', 'ceu', 'folhas', 'troncos', 'fachadas', 'carros', 'pedestres'];
+const mirrorRender = ground.onBeforeRender;
+function parte(nome, ligada){
+  const i = desligadas.indexOf(nome); if (ligada && i >= 0) desligadas.splice(i, 1); else if (!ligada && i < 0) desligadas.push(nome);
+  if (nome === 'reflexo') ground.onBeforeRender = ligada ? mirrorRender : () => {};
+  else if (nome === 'bloom') bloomPass.enabled = ligada;
+  else if (nome === 'efeitos') fx.enabled = ligada;
+  else if (nome === 'msaa'){ for (const rt of [composer.renderTarget1, composer.renderTarget2]){ rt.samples = ligada && !touch ? 4 : 0; rt.dispose(); } }
+  else if (nome === 'pos') direto = !ligada;
+  else scene.traverse((o) => { if (o.userData.part === nome){ if (!ligada){ if (o.userData.mask === undefined) o.userData.mask = o.layers.mask; o.layers.mask = 0; } else if (o.userData.mask !== undefined){ o.layers.mask = o.userData.mask; delete o.userData.mask; } } });
+}
+async function medir(ms){ bench.dts = []; bench.gpu = []; bench.cpu = []; await wait(ms); const d = bench.dts.sort((a, b) => a - b), g = bench.gpu, c = bench.cpu; bench.dts = bench.gpu = bench.cpu = null;
+  const sum = d.reduce((a, b) => a + b, 0) || 1, avg = (v) => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  return { fps: d.length / sum, min: 1 / (d[Math.min(d.length - 1, Math.floor(d.length * .99))] || 1), med: (d[Math.floor(d.length / 2)] || 0) * 1000, gpu: avg(g), cpu: avg(c) }; }
+async function runDiag(){
+  if (bench.on || STILL) return; if (!entered) $('go').click();
+  const saved = { manualQ, resScale, fixedRes, p: P.toArray(), yaw, pitch, fly }, rows = [], el = $('bench'), f = (v, n = 1) => v === null ? '   —' : v.toFixed(n).padStart(6);
+  bench.on = true; bench.lost = false; fixedRes = 1; manualQ = true; resScale = 1; resize(); el.style.display = 'block';
+  for (const pt of ['masp', 'trianon']){
+    goTo(pt);
+    for (const nome of ['(tudo ligado)', ...PARTES]){
+      el.textContent = `Diagnóstico em andamento: ${pt} · sem ${nome} (${rows.length + 1} de ${2 * (PARTES.length + 1)}). Não troque de aba.`;
+      if (nome[0] !== '(') parte(nome, false); await wait(900); const r = await medir(2200); if (nome[0] !== '(') parte(nome, true);
+      rows.push({ ponto: pt, sem: nome, ...r });
+    }
+  }
+  window.__diag = { rows, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, preset: quality, focoPerdido: bench.lost };
+  manualQ = saved.manualQ; fixedRes = saved.fixedRes; resScale = saved.resScale; P.fromArray(saved.p); yaw = lastYaw = saved.yaw; pitch = saved.pitch; fly = saved.fly; resize(); bench.on = false;
+  const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
+  const lines = [`DIAGNÓSTICO · preset ${QNAME[quality]} · imagem ${sz.x}×${sz.y} · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio}`,
+    bench.lost ? 'ATENÇÃO: a aba perdeu o foco durante o teste. Estes números NÃO valem.' : 'Aba em foco durante todo o teste. Cada linha desliga UMA parte; quanto mais o tempo cai, mais ela custa.',
+    'ponto    sem              fps   intervalo ms   GPU ms   CPU ms'];
+  for (const r of rows) lines.push(`${r.ponto.padEnd(8)} ${r.sem.padEnd(14)} ${f(r.fps)}   ${f(r.med)}       ${f(r.gpu)}   ${f(r.cpu)}`);
+  lines.push('pos = todo o pós-processamento; efeitos = último passe (gotas, nitidez, cor). Os mesmos números ficam em window.__diag.');
+  el.textContent = lines.join('\n');
+}
 function gpuBegin(){ if (!tq || gpuQ || !(debugOn || bench.on) || gpuPend.length > 8) return; gpuQ = gl.createQuery(); gl.beginQuery(tq.TIME_ELAPSED_EXT, gpuQ); }
 function gpuEnd(){
   if (gpuQ){ gl.endQuery(tq.TIME_ELAPSED_EXT); gpuPend.push(gpuQ); gpuQ = null; }
@@ -311,15 +354,16 @@ function gpuEnd(){
 function setDebug(on){ debugOn = on; $('dbg').style.display = on ? 'block' : 'none'; }
 function debugText(){
   const i = renderer.info, sz = renderer.getDrawingBufferSize(new THREE.Vector2()), sorted = frameMs.slice().sort((a, b) => a - b), n = sorted.length || 1;
-  const avg = sorted.reduce((a, b) => a + b, 0) / n, p99 = sorted[Math.min(n - 1, Math.floor(n * .99))] || 0;
+  const avg = sorted.reduce((a, b) => a + b, 0) / n, p99 = sorted[Math.min(n - 1, Math.floor(n * .99))] || 0, med = sorted[Math.floor(n / 2)] || 0;
   $('dbg').textContent = [
     `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
-    `GPU ${gpuAvg === null ? 'sem medição neste navegador' : gpuAvg.toFixed(1) + ' ms'}`,
+    `GPU ${gpuAvg === null ? 'sem medição neste navegador' : gpuAvg.toFixed(1) + ' ms'} · CPU ${(cpuUpd + cpuDraw).toFixed(1)} ms (lógica ${cpuUpd.toFixed(1)} + envio do desenho ${cpuDraw.toFixed(1)})`,
+    `intervalo entre quadros: mediana ${med.toFixed(1)} ms${desligadas.length ? ' · DESLIGADO: ' + desligadas.join(', ') : ''}`,
     `draw calls ${dbgCalls} · triângulos ${(dbgTris / 1e6).toFixed(2)} mi`,
     `geometrias ${i.memory.geometries} · texturas ${i.memory.textures} · programas ${i.programs ? i.programs.length : '?'}`,
     `imagem ${sz.x}×${sz.y} (${Math.round(resScale * 100)}%) · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio}`,
     `preset ${QNAME[quality]} ${manualQ ? 'travado' : 'auto'} · modo ${env.mode}`,
-    `x ${P.x.toFixed(1)} · y ${P.y.toFixed(1)} · z ${P.z.toFixed(1)} · yaw ${deg(yaw)}° · pitch ${deg(pitch)}°`,
+    `x ${P.x.toFixed(1)} · y ${P.y.toFixed(1)} · z ${P.z.toFixed(1)} · yaw ${deg(yaw)}° · pitch ${deg(pitch)}° · altura do nº ${Math.round(1578 + P.x)}`,
     `aba ${document.hidden ? 'oculta' : 'visível'} · ${document.hasFocus() ? 'com foco' : 'SEM FOCO (fps pode estar limitado pelo navegador)'}`,
   ].join('\n');
 }
@@ -335,26 +379,24 @@ async function runBench(){
     setQuality(q, true);
     for (const pt of pts){
       goTo(pt); el.textContent = `Benchmark em andamento: ${QNAME[q]} · ${pt} (${rows.length + 1} de ${seq.length * pts.length}). Não troque de aba.`;
-      await wait(1300); bench.dts = []; bench.gpu = []; await wait(3600);
-      const d = bench.dts.sort((a, b) => a - b), g = bench.gpu; bench.dts = null; bench.gpu = null;
-      const sum = d.reduce((a, b) => a + b, 0), p99 = d[Math.min(d.length - 1, Math.floor(d.length * .99))] || 1;
-      rows.push({ preset: QNAME[q], ponto: pt, fps: d.length / sum, min: 1 / p99, gpu: g.length ? g.reduce((a, b) => a + b, 0) / g.length : null });
+      await wait(1300); const r = await medir(3600);
+      rows.push({ preset: QNAME[q], ponto: pt, ...r, mp: renderer.getDrawingBufferSize(new THREE.Vector2()) });
     }
   }
-  const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
   Object.assign(window, { __bench: { rows, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, modo: env.mode, focoPerdido: bench.lost } });
   quality = saved.quality; manualQ = saved.manualQ; fixedRes = saved.fixedRes; resScale = saved.resScale; P.fromArray(saved.p); yaw = lastYaw = saved.yaw; pitch = saved.pitch; fly = saved.fly; resize(); bench.on = false;
-  const lines = [`BENCHMARK · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio} · modo ${env.mode} · resolução travada em 100%`,
+  const lines = [`BENCHMARK · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio} · modo ${env.mode} · resolução travada em 100% (teto de 1080p no Ultra)`,
     bench.lost ? 'ATENÇÃO: a aba perdeu o foco ou ficou oculta durante o teste. Estes números NÃO valem; repita com a aba na frente.' : 'Aba em foco durante todo o teste.',
-    'preset   ponto     fps médio   fps mínimo (pior 1%)   GPU por quadro'];
-  for (const r of rows) lines.push(`${r.preset.padEnd(8)} ${r.ponto.padEnd(9)} ${r.fps.toFixed(1).padStart(8)}   ${r.min.toFixed(1).padStart(8)}               ${r.gpu === null ? 'sem medição' : r.gpu.toFixed(1) + ' ms'}`);
+    'preset   ponto     imagem       fps médio   fps mínimo   intervalo   GPU       CPU'];
+  for (const r of rows) lines.push(`${r.preset.padEnd(8)} ${r.ponto.padEnd(9)} ${(r.mp.x + '×' + r.mp.y).padEnd(11)} ${r.fps.toFixed(1).padStart(7)}     ${r.min.toFixed(1).padStart(7)}     ${r.med.toFixed(1).padStart(5)} ms   ${r.gpu === null ? '   —   ' : r.gpu.toFixed(1).padStart(5) + ' ms'}   ${r.cpu === null ? '—' : r.cpu.toFixed(1) + ' ms'}`);
   lines.push('O fps nunca passa da taxa do monitor; quando ele encosta nela, compare pelo tempo de GPU (16,6 ms = 60 fps).', 'Tecla B repete. Tecla H esconde os painéis. Os mesmos números ficam em window.__bench.');
   el.textContent = lines.join('\n');
 }
 function loop(now){
   const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
   renderer.info.reset();
-  update(dt, t); gpuBegin(); composer.render(); gpuEnd();
+  const c0 = performance.now(); update(dt, t); const c1 = performance.now(); gpuBegin(); if (direto) renderer.render(scene, camera); else composer.render(); gpuEnd(); const c2 = performance.now();
+  cpuUpd += (c1 - c0 - cpuUpd) * .1; cpuDraw += (c2 - c1 - cpuDraw) * .1; if (bench.cpu) bench.cpu.push(c2 - c0);
   dbgCalls = renderer.info.render.calls; dbgTris = renderer.info.render.triangles;
   const seen = !document.hidden && document.hasFocus();
   if (!document.hidden && raw < 1.5){ acc += raw; nfr++; frameMs.push(raw * 1000); if (frameMs.length > 240) frameMs.shift(); if (bench.dts) bench.dts.push(raw); }
@@ -389,6 +431,9 @@ function start(d){
   env.setMode(STILL ? (window.__MODE__ || 'noite') : (m0 || 'noite')); env.update(0, 0, true);
   // parâmetros de teste do endereço
   if (SPOTS[Q.get('ir')]) goTo(Q.get('ir'));
+  // ?num=1811 leva à calçada em frente a esse número, olhando para a fachada
+  if (qn('num') !== null){ const nn = qn('num'), odd = Math.round(nn) % 2 === 1; P.set(clamp(nn - 1578, -300, 300), EYE + L.SWH, odd ? -17.5 : 17.5); yaw = lastYaw = odd ? 0 : Math.PI; pitch = .08; fly = false; }
+  for (const nome of (Q.get('sem') || '').split(',').filter((v) => PARTES.includes(v))) parte(nome, false);
   if (qn('x') !== null && qn('z') !== null){ P.set(qn('x'), qn('y') ?? EYE + L.SWH, qn('z')); fly = Q.get('drone') === '1' || P.y > 3; }
   if (qn('yaw') !== null) yaw = lastYaw = qn('yaw') * Math.PI / 180; if (qn('pitch') !== null) pitch = clamp(qn('pitch') * Math.PI / 180, -1.45, 1.45);
   if (QUAL[Q.get('q')]){ quality = Q.get('q'); manualQ = true; } if (Q.get('auto') === '0') manualQ = true;
@@ -401,6 +446,7 @@ function start(d){
   if (Q.get('debug') === '1') setDebug(true);
   if ((Q.get('entrar') === '1' || Q.get('bench') === '1') && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }
   if (Q.get('bench') === '1' && !STILL) setTimeout(runBench, 2500);
+  if (Q.get('diag') === '1' && !STILL) setTimeout(runDiag, 2500);
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env };

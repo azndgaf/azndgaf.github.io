@@ -49,11 +49,10 @@ float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<4;i++){ s+=a*vnoise(p); p=p*2
 export const LAMP = /* glsl */`
 const vec3 LAMP_COL = vec3(0.86, 0.94, 1.0);       // LED branco frio, como os postes novos da avenida
 uniform float uLampOn, uDay; uniform vec3 uSunDir, uSunCol, uAmb;
-#define NPARK 14
-uniform vec3 uParkL[NPARK];
-// postes baixos dos caminhos do Parque Trianon: só valem dentro do parque
-vec3 parkLight(vec3 P){ if(P.z > -25. || P.z < -112. || P.x < ${PARK[0] - 2}. || P.x > ${PARK[1] + 2}.) return vec3(0.);
-  vec3 a = vec3(0.); for(int i=0;i<NPARK;i++){ vec3 d = uParkL[i]-P; a += vec3(1.,.8,.55)*(26./(dot(d,d)+7.)); } return a*uLampOn; }
+uniform sampler2D uParkMap;
+// postes baixos dos caminhos do Parque Trianon: a soma das 14 luzes fica num mapa pronto, lido uma vez
+vec3 parkLight(vec3 P){ vec2 uv = vec2((P.x-(${PARK[0] - 2}.))/${PARK[1] - PARK[0] + 4}., (P.z+112.)/87.); if(uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec3(0.);
+  return vec3(1.,.8,.55)*(texture2D(uParkMap, uv).r*uLampOn*exp(-max(P.y-4.,0.)*.1)); }
 vec3 sunLight(vec3 N){ return uSunCol*max(dot(N,uSunDir),0.); }
 vec3 lampSide(vec3 P, vec3 N, float side, float useN){
   float lx = floor(P.x/32. + .5)*32.;
@@ -89,10 +88,16 @@ export const U = {
   wet: { value: 1 }, rain: { value: .85 }, wind: { value: new THREE.Vector2(-4, 1.8) },
   day: { value: 0 }, amb: { value: FOG.clone() }, halo: { value: 1 }, cloud: { value: 1 }, sunDisc: { value: 0 },
   zen: { value: new THREE.Color(.053, .046, .055) }, hor: { value: new THREE.Color(.095, .082, .084) },
-  parkL: { value: Array.from({ length: 14 }, () => new THREE.Vector3(0, -99, 0)) },
+  parkMap: { value: Object.assign(new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1), { needsUpdate: true }) },
 };
 // uniforms de ambiente que todo shader com luz de poste ou de sol precisa receber
-export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uParkL: U.parkL });
+export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uParkMap: U.parkMap });
+// grava o mapa de luz do parque a partir da posição dos postes dos caminhos (1 m por ponto)
+export function bakeParkMap(lampsXZ){
+  const x0 = PARK[0] - 2, w = PARK[1] - PARK[0] + 4, h = 87, d = new Uint16Array(w * h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++){ const px = x0 + i + .5, pz = -112 + j + .5; let a = 0; for (const [lx, lz] of lampsXZ){ const dx = lx - px, dz = lz - pz; a += 26 / (dx * dx + dz * dz + 14.8 + 7); } d[j * w + i] = THREE.DataUtils.toHalfFloat(a); }
+  const t = new THREE.DataTexture(d, w, h, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; U.parkMap.value = t;
+}
 export const nightGlows = [];       // materiais que só brilham à noite: [material, cor base, fração de dia]
 export const nightEmis = [];        // idem, para materiais com mapa emissivo: [material, intensidade base, fração de dia]
 

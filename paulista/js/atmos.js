@@ -17,7 +17,7 @@ function haloPoints(scene, list){
   list.forEach((h, i) => { P.set(h.slice(0, 3), i * 3); C.set(h.slice(3, 6), i * 3); S[i] = h[6]; B[i] = h[7] || 0; });
   g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aColor', new THREE.BufferAttribute(C, 3));
   g.setAttribute('aSize', new THREE.BufferAttribute(S, 1)); g.setAttribute('aBlink', new THREE.BufferAttribute(B, 1));
-  const p = new THREE.Points(g, haloMat); p.frustumCulled = false; p.renderOrder = 5; scene.add(p); return p;
+  const p = new THREE.Points(g, haloMat); p.frustumCulled = false; p.renderOrder = 5; p.userData.part = 'halos'; scene.add(p); return p;
 }
 
 export function makeAtmosphere(scene, vents){
@@ -48,7 +48,7 @@ export function makeAtmosphere(scene, vents){
         if(h < 0.) col = uFogColor;
         gl_FragColor = vec4(col,1.); }`,
   }));
-  sky.frustumCulled = false; sky.renderOrder = 10; scene.add(sky);       // por último: só pinta onde não há prédio
+  sky.frustumCulled = false; sky.renderOrder = 10; sky.userData.part = 'ceu'; scene.add(sky);       // por último: só pinta onde não há prédio
 
   haloPoints(scene, halos);
   // halos que se movem (faróis, semáforos, helicóptero)
@@ -70,7 +70,7 @@ export function makeAtmosphere(scene, vents){
           float a = pow(e,1.5)*(.06+.94*vH*vH*vH)*.12*mix(.55,streak,uRain)*uLampOn*mix(.35,1.,uRain); float fd = uFogDensity*d; a *= exp(-fd*fd)*smoothstep(1.,6.,d);
           gl_FragColor = vec4(vec3(.86,.94,1.)*a,1.); }`,
     }), pos.length);
-    const M = new THREE.Matrix4(); pos.forEach((p, i) => { M.makeTranslation(...p); m.setMatrixAt(i, M); }); m.frustumCulled = false; m.renderOrder = 4; scene.add(m);
+    const M = new THREE.Matrix4(); pos.forEach((p, i) => { M.makeTranslation(...p); m.setMatrixAt(i, M); }); m.frustumCulled = false; m.renderOrder = 4; m.userData.part = 'halos'; scene.add(m);
   }
 
   /* chuva, camada 1: riscos perto da câmera, inclinados pelo vento */
@@ -91,7 +91,7 @@ export function makeAtmosphere(scene, vents){
         vC = (vec3(.4,.45,.55)*(.010+uFlash*.4) + uAmb*uDay*.05 + lampGlow(p)*.02)*a*mix(.45,1.,uRain); }`,
     fragmentShader: `varying vec3 vC; void main(){ gl_FragColor = vec4(vC,1.); }`,
   }));
-  rain.frustumCulled = false; rain.layers.set(1); rain.renderOrder = 6; scene.add(rain);
+  rain.frustumCulled = false; rain.layers.set(1); rain.renderOrder = 6; rain.userData.part = 'chuva'; scene.add(rain);
 
   /* chuva, camada 2: cortinas mais distantes, visíveis onde há luz */
   const curtains = [];
@@ -106,7 +106,7 @@ export function makeAtmosphere(scene, vents){
           if(abs(vW.x)<35. && vW.z>17. && vW.z<47. && vW.y<8.2) s = 0.;
           gl_FragColor = vec4((vec3(.4,.45,.55)*(.006+uFlash*.4) + uAmb*uDay*.035 + lampGlow(vW)*.014)*s*uK*step(.1,vW.y)*smoothstep(.2,.8,uRain), 1.); }`,
     }));
-    m.frustumCulled = false; m.layers.set(1); m.renderOrder = 6; scene.add(m); curtains.push(m);
+    m.frustumCulled = false; m.layers.set(1); m.renderOrder = 6; m.userData.part = 'chuva'; scene.add(m); curtains.push(m);
   }
 
   /* respingos no chão */

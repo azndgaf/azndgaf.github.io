@@ -8,7 +8,7 @@ export function makeLife(scene, GU, atmos){
   const M = new THREE.Matrix4(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI), v3 = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
   let hi = 0; const H = (x, y, z, r, g, b, s) => { if (hi < atmos.dynCount) atmos.setHalo(hi++, x, y, z, r, g, b, s); };
   const nb = (g) => g.toNonIndexed();
-  const IM = (g, m, n) => { const im = new THREE.InstancedMesh(g, m, n); im.frustumCulled = false; scene.add(im); return im; };
+  const IM = (g, m, n) => { const im = new THREE.InstancedMesh(g, m, n); im.frustumCulled = false; im.userData.part = 'carros'; scene.add(im); return im; };
 
   /* ---------- semáforos ---------- */
   // ciclo de 50 s: avenida verde 30 s, amarelo 3 s, vermelho 17 s (pedestres atravessam)
@@ -189,7 +189,7 @@ export function makeLife(scene, GU, atmos){
           vTint = aKind < .5 ? aCloth : (aKind < 1.5 ? vec3(.36,.27,.21) : (aKind < 2.5 ? aUmb : (aKind < 3.5 ? vec3(.02,.02,.022) : aCloth*.45+vec3(.012))));`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTint;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vTint;');
     });
-    pedMesh = IM(g, mat, NP);
+    pedMesh = IM(g, mat, NP); pedMesh.userData.part = 'pedestres';
   }
   function updatePeds(dt){
     peds.forEach((p, i) => {
