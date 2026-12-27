@@ -97,6 +97,7 @@ seção 8.
 | 73 | BK: conserto automático de modelos em Blender sem interface no workflow, com quatro imagens por modelo e tabela antes e depois | anotado como etapa da linha de montagem; hoje o conserto é feito pelo programa `tools/carros/proc.mjs` (sem Blender) |
 | 74 | BL: regra permanente de qualidade: teste automático a cada publicação, lista de defeitos, defeito grave na frente, o que procurar, e dizer o que foi testado | lista de defeitos aberta abaixo; teste automático no Actions ainda não existe (hoje rodo o mesmo roteiro aqui antes de publicar) |
 | 75 | BM: marcas e nomes fictícios de paródia para fabricantes e modelos, com emblema original em SVG; `data/marcas_carros.json`; o Victor aprova a lista antes | fase futura, depois do resto; nome só entra depois de conferir que não é marca ou modelo que já existe |
+| 76 | BN e BO: nomes fictícios aprovados (Myownnight 420, Kaassouffle, Doppelgänger Tor e Fuchs, Vau Balada, Fiasco Um, Kazan Cidadão, Bússola, Spektra, Origami Coroa, Altaluz e Coroa Cruz) | guardados em `data/marcas_carros.json`, com três nomes a conferir (Fuchs, 420, Coroa); fase futura |
 
 ---
 
