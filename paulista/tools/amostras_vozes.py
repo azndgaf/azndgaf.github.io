@@ -53,7 +53,7 @@ MODELO = next((m for p in ('eleven_v4', 'eleven_v3') for m in modelos if m == p)
 print('Modelo escolhido:', MODELO)
 
 # ---------- 3. vozes brasileiras: da conta e da biblioteca
-SOTAQUES = {'paulistano': ('paulist', 'são paulo', 'sao paulo'), 'nordestino': ('nordest', 'baian', 'pernambuc', 'cearens', 'recife'), 'carioca': ('carioca', 'rio de janeiro'), 'mineiro': ('mineir', 'minas'), 'interior': ('interior', 'caipira'), 'gaúcho': ('gaúch', 'gauch')}
+SOTAQUES = {'interior': ('interior', 'caipira', 'countryside'), 'nordestino': ('nordest', 'northeast', 'north-east', 'baian', 'bahia', 'pernambuc', 'cear', 'recife', 'paraib', 'maranh', 'sergip', 'alagoa', 'potiguar'), 'paulistano': ('paulist', 'são paulo', 'sao paulo'), 'carioca': ('carioca', 'rio de janeiro'), 'mineiro': ('mineir', 'minas'), 'gaúcho': ('gaúch', 'gauch', 'rio grande do sul')}
 
 
 def sotaque(txt):
@@ -95,13 +95,17 @@ print(f"Vozes brasileiras na biblioteca (idioma pt, sotaque/local do Brasil): {l
 
 
 def escolher(sexo, n=5):
-    """Idades variadas, sotaques variados, conversa antes de narracao; conta primeiro, depois as mais usadas da biblioteca."""
-    cands = [v for v in conta if v['br'] and v['sexo'] == sexo] + sorted([v for v in bib if v['sexo'] == sexo], key=lambda v: (-('convers' in v['uso'] or 'social' in v['uso']), -v['popular']))
+    """So voz nativa do Brasil (as vozes prontas da conta sao estrangeiras e ficam de fora). Maioria paulistana, mais um nordestino,
+    um do interior ou mineiro e um carioca, com idades diferentes; dentro de cada sotaque, conversa antes de narracao e as mais usadas."""
+    cands = [v for v in conta if v['br'] and v['sexo'] == sexo and v['cat'] != 'premade'] + sorted([v for v in bib if v['sexo'] == sexo], key=lambda v: (-('convers' in v['uso'] or 'social' in v['uso']), -v['popular']))
     fora, vistos = [], set()
-    for regra in (lambda v: v['sotaque'] and v['sotaque'] not in {x['sotaque'] for x in fora}, lambda v: v['idade'] not in {x['idade'] for x in fora}, lambda v: True):
-        for v in cands:
-            if len(fora) < n and v['id'] not in vistos and regra(v):
-                fora.append(v); vistos.add(v['id'])
+    for alvo in (('paulistano',), ('paulistano',), ('nordestino',), ('interior', 'mineiro'), ('carioca',), ('',), ('',), ('',), ('',), ('',)):
+        if len(fora) >= n:
+            break
+        ops = [v for v in cands if v['id'] not in vistos and v['nome'] not in {x['nome'] for x in fora} and (not alvo[0] or v['sotaque'] in alvo)]
+        ops.sort(key=lambda v: v['idade'].replace('-', '_') in {x['idade'].replace('-', '_') for x in fora})   # idade ainda nao usada primeiro
+        if ops:
+            fora.append(ops[0]); vistos.add(ops[0]['id'])
     return fora
 
 
