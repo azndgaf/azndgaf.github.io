@@ -23,7 +23,7 @@ DIALOGOS = [
 
 if not CHAVE:
     print('Falta o segredo ELEVENLABS_API_KEY.'); sys.exit(1)
-if os.environ.get('MODO') == 'jogador':   # voz do nosso personagem (recado CV): programa proprio
+if (os.environ.get('MODO') or '').startswith('jogador'):   # voz do nosso personagem (recado CV): programa proprio
     import runpy
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voz_jogador.py'), run_name='__main__'); sys.exit(0)
 

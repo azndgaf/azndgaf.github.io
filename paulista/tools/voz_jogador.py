@@ -36,6 +36,36 @@ modelos = [m['model_id'] for m in req('/v1/models') if m.get('can_do_text_to_spe
 MODELO = next((m for p in ('eleven_v4', 'eleven_v3') for m in modelos if m == p), None) or next((m for m in modelos if 'v4' in m or 'v3' in m), 'eleven_multilingual_v2')
 print('Modelos:', ', '.join(modelos)); print('Modelo escolhido (o mais novo que a conta enxerga):', MODELO)
 
+# ---------- MODO=jogador_falas: grava as falas do nosso personagem (data/falas_jogador.json) na voz escolhida pelo Victor (recado DK)
+if os.environ.get('MODO') == 'jogador_falas':
+    F = json.load(open(os.path.join(AQUI, '..', 'data', 'falas_jogador.json'), encoding='utf-8')); voz = F['voz']; pasta = os.path.join(SAIDA, 'jogador'); os.makedirs(pasta, exist_ok=True)
+    mp = os.path.join(pasta, 'manifesto.json'); man = json.load(open(mp, encoding='utf-8')) if os.path.exists(mp) else {'voz': voz, 'modelo': MODELO, 'falas': {}}
+    # pula o que ja esta gravado com o mesmo texto
+    falta = [f for f in F['falas'] if not (os.path.exists(os.path.join(pasta, f['id'] + '.opus')) and man['falas'].get(f['id'], {}).get('texto') == f['texto'])]
+    total = sum(len(f['texto']) for f in falta)
+    print(f"Falas do jogador: {len(F['falas'])} no arquivo, {len(falta)} por gravar, {total} letras. Voz: {voz['nome']}. Creditos livres: {livres}. Estimativa: {int(total * .45)} creditos.")
+    if not CONFIRMAR:
+        print('NADA FOI GERADO (so conferencia).'); sys.exit(0)
+    if total * .6 > livres * .95:
+        print('NAO CABE no credito com a reserva de 5%. Parei sem gastar.'); sys.exit(1)
+    feitas, erros = 0, []
+    for f in falta:
+        alvo = os.path.join(pasta, f['id'] + '.opus')
+        try:
+            dados = req(f"/v1/text-to-speech/{voz['id']}?output_format=opus_48000_96", {'text': f['texto'], 'model_id': MODELO, 'language_code': 'pt'}, binario=True)
+            open(alvo, 'wb').write(dados); man['falas'][f['id']] = {'arquivo': 'jogador/' + f['id'] + '.opus', 'ato': f['ato'], 'situacao': f.get('situacao', ''), 'texto': f['texto'], 'bytes': len(dados)}; feitas += 1
+            if feitas % 20 == 0:
+                print(f'   {feitas} gravadas', flush=True); json.dump(man, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        except Exception as e:  # noqa: BLE001
+            erros.append((f['id'], str(e)[:160])); print('   FALHOU', f['id'], f['texto'], '|', str(e)[:160], flush=True)
+            if '429' in str(e):
+                time.sleep(20)
+        time.sleep(.25)
+    json.dump(man, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    time.sleep(8); fim, _ = credito()
+    print(f"Gravadas agora: {feitas}. Falharam: {len(erros)}. Creditos antes: {livres}; depois: {fim}; gasto: {livres - fim}. Letras: {total}.")
+    sys.exit(0)
+
 br = lambda t: ('brazil' in t.lower() or 'brasil' in t.lower() or 'pt-br' in t.lower()) and 'portugal' not in t.lower() and 'european' not in t.lower()
 cfg = json.load(open(ESCOLHA, encoding='utf-8')) if os.path.exists(ESCOLHA) else {}
 FRASE = cfg.get('frase') or 'E aí, beleza? Esse ônibus demora sempre assim? Ô, olha por onde anda, meu! Calma, calma. Não foi por mal. Foi mal, me desculpa aí. Valeu, hein. Bom trabalho pra você.'
