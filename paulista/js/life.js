@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=41';
-import { makePeople } from './people.js?v=41';
-import { QUADRAS } from './quadras.js?v=41';
-import { makeCars } from './cars.js?v=41';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=42';
+import { makePeople } from './people.js?v=42';
+import { QUADRAS } from './quadras.js?v=42';
+import { makeCars } from './cars.js?v=42';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -296,6 +296,52 @@ export function makeLife(scene, GU, atmos){
     const j0 = Math.max(0, k - 6), j1 = Math.min(699, k1 + 6); for (let j = j0; j <= j1; j++) pe = Math.max(pe, cLo[lin][j]);
     for (let j = j0; j <= j1; j++){ rota[lin][j] = a - pe >= 1 ? 1 : 2; iA[lin][j] = a; iB[lin][j] = b; } k = k1 + 7; }
   for (const t of trees){ const a = Math.abs(t[1]); if (a < 19.5 || a > 22) continue; const lin = t[1] > 0 ? 1 : 0; for (let x = Math.round(t[0]) - 1; x <= Math.round(t[0]) + 1; x++) if (x >= -350 && x < 350) zMax[lin][x + 350] = Math.min(zMax[lin][x + 350], a - .6); }      // árvores da calçada: ninguém atravessa o tronco
+  /* ---------- CÉREBRO, camada rápida (recados CG, CM e DC 3): cada pessoa pensa cerca de uma vez por segundo, sem modelo de linguagem.
+     A ficha sai de um sorteio fixo pelo número da pessoa (a mesma pessoa é sempre a mesma) e NUNCA de cor de pele, origem ou roupa.
+     Intenção: pela hora e pelo dia. O que ela faz agora: pelo que acontece em volta (fome, ambulante, conhecido, chuva, carro, batida). ---------- */
+  const rs = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const INT = { trabalho: 'indo trabalhar', almoco: 'saindo para almoçar', casa: 'voltando para casa', passeio: 'passeando', compras: 'fazendo compras', onibus: 'esperando o ônibus', vender: 'vendendo', metro: 'indo para o metrô', acompanha: 'acompanhando alguém' };
+  let iPensa = 0, batida = null, compras = 0, encontros = 0, olharam = 0; const vendFim = [];
+  function ficha(p, i, hc){
+    const util = hc.dia >= 1 && hc.dia <= 5, h = hc.h, r = rs(i, 1); let it;
+    if (p.vendedor) it = 'vender'; else if (p.v === 0) it = 'onibus'; else if (p.lider !== undefined) it = 'acompanha';
+    else if (util && h >= 6 && h < 10) it = r < .6 ? 'trabalho' : r < .8 ? 'metro' : 'passeio';
+    else if (h >= 11 && h < 14.5) it = r < .45 ? 'almoco' : r < .65 ? 'compras' : r < .85 ? 'trabalho' : 'passeio';
+    else if (util && h >= 17 && h < 20.5) it = r < .5 ? 'casa' : r < .7 ? 'metro' : r < .85 ? 'compras' : 'passeio';
+    else it = r < .5 ? 'passeio' : r < .75 ? 'compras' : r < .9 ? 'casa' : 'metro';
+    p.ficha = { it, hora: Math.floor(h), pressa: rs(i, 2), fome: rs(i, 3) * (it === 'almoco' ? 1 : .6), sociavel: rs(i, 4), curioso: rs(i, 5), medroso: rs(i, 6), guarda: rs(i, 7) < .4, narua: rs(i, 10) < .12 };
+  }
+  function pensa(p, i, hc, chuva){
+    if (!p.ficha || p.ficha.hora !== Math.floor(hc.h)){ const f0 = p.ficha ? p.ficha.fome : undefined; ficha(p, i, hc); if (f0 !== undefined) p.ficha.fome = f0; }
+    const f = p.ficha, livre = !(p.paraT > 0) && !(p.caiT > 0) && p.v > 0 && p.lider === undefined && !p.crianca && !p.vendedor;
+    f.fome = Math.min(1, f.fome + .004 * (f.it === 'almoco' ? 3 : 1));
+    if (batida && tVida - batida.t < 1.5 && livre && Math.abs(p.x - batida.x) < 40 && Math.abs(p.z - batida.z) < 45){
+      if (f.curioso > .6){ const T = 4 + f.curioso * 6; p.paraT = T; p.viuAte = tVida + T; p.fx = batida.x; p.fz = batida.z; olharam++; }
+      else if (f.medroso > .55){ p.pressaT = 5; p.sustoAte = tVida + 5; }
+      return; }
+    if (!livre) return;
+    // só parte das pessoas compra na rua (12% da ficha), e cada ambulante atende no máximo 3 de cada vez
+    if (f.narua && (f.fome > .62 || (f.it === 'compras' && f.fome > .3))){ for (let k = 0; k < vendedores.length; k++){ const vx = vendedores[k][0], vz = vendedores[k][1]; if ((vz > 0) !== (p.z > 0) || Math.abs(vx - p.x) > 1.6 + (p.va || 1) * .5) continue;
+        const fila = vendFim[k] = (vendFim[k] || []).filter((t) => t > tVida); if (fila.length >= 3) continue;
+        const T = 7 + rs(i, 8) * 8; fila.push(tVida + T); p.paraT = T; p.compraAte = tVida + T; p.fx = vx; p.fz = vz; f.fome = 0; compras++; return; } }
+    if (f.sociavel > .35){ const c = (p.z > 0 ? 151 : 0) + Math.max(0, Math.min(149, (p.x + 300) >> 2));
+      for (let j = cab[c]; j >= 0; j = prox[j]){ if (j === i) continue; const o = peds[j];
+        if (o.dir === p.dir || o.v === 0 || o.paraT > 0 || o.caiT > 0 || o.lider !== undefined || o.crianca || o.vendedor || !o.ficha || o.ficha.sociavel <= .35) continue;
+        if (Math.abs(o.x - p.x) > 1.8 || Math.abs(o.z - p.z) > 1.6 || ((i * 31 + j * 17) % 461) !== 0 || p.papoAte > tVida - 300 || o.papoAte > tVida - 300) continue;
+        const T = 6 + rs(i + j, 9) * 7; for (const [a, b] of [[p, o], [o, p]]){ a.paraT = T; a.papoAte = tVida + T; a.fx = b.x; a.fz = b.z; } encontros++; return; } }
+    if (chuva > .35 && !f.guarda){ p.pressaT = Math.max(p.pressaT || 0, 2); p.chuvaAte = tVida + 2; }
+  }
+  function oQueFaz(p){
+    const f = p.ficha;
+    if (p.caiT > 0) return 'caiu, está no chão'; if (p.cai > 0) return 'levantando';
+    if (p.alertaAte > tVida) return tVida >= p.reageEm ? 'fugindo do carro' : 'viu o carro vindo';
+    if (p.viuAte > tVida) return 'parou para olhar a batida'; if (p.sustoAte > tVida) return 'afastando-se da batida';
+    if (p.papoAte > tVida) return 'encontrou um conhecido e parou'; if (p.compraAte > tVida) return 'comprando no ambulante';
+    if (p.vendedor) return 'atendendo'; if (p.v === 0) return 'olhando se o ônibus vem';
+    if (p.paraT > 0) return 'parou para falar com você';
+    if (p.chuvaAte > tVida) return 'apertando o passo na chuva'; if (p.pressaT > 0) return 'andando com pressa';
+    return f.fome > .8 ? 'andando, com fome' : 'andando';
+  }
   let perigos = [], atropelados = 0, fugas = 0, nCaidos = 0;
   function updatePeds(dt){
     // entra e sai gente aos poucos, sempre longe da câmera, para ninguém aparecer do nada na frente do jogador
@@ -322,9 +368,10 @@ export function makeLife(scene, GU, atmos){
     if (dt > 0 && nCaidos > 0){ nCaidos = 0; for (let i = 0; i < n; i++){ const p = peds[i]; if (!(p.caiT > 0)){ if (p.cai > 0){ p.cai = Math.max(0, p.cai - dt * 1.1); nCaidos++; } continue; }
         nCaidos++; p.caiT -= dt; p.cai = Math.min(1, (p.cai || 0) + dt * 3.4); p.x += p.kx * dt; p.z += p.kz * dt; const k = Math.exp(-dt * 3.2); p.kx *= k; p.kz *= k; if (p.caiT > 0) p.paraT = Math.max(p.paraT, .4); } }
     cab.fill(-1); for (let i = 0; i < n; i++){ const p = peds[i], c = (p.z > 0 ? 151 : 0) + Math.max(0, Math.min(149, (p.x + 300) >> 2)); prox[i] = cab[c]; cab[c] = i; }
+    if (dt > 0 && n > 0){ const hc = horaCena ? horaCena() : { h: 15, dia: 3 }, chuva = U.rain.value, q = Math.max(1, Math.ceil(n * dt)); for (let k = 0; k < q; k++){ iPensa = (iPensa + 1) % n; pensa(peds[iPensa], iPensa, hc, chuva); } }
     nDesvio = 0; vez++; const camX = camAtual ? camAtual.position.x : 0;
     for (let i = 0; i < n; i++){ const p = peds[i], segue = p.lider !== undefined && p.lider < n;
-      if (p.paraT > 0) p.paraT -= dt; if (p.pressaT > 0) p.pressaT -= dt;
+      if (p.paraT > 0) p.paraT -= dt; else if (p.fx !== undefined) p.fx = undefined; if (p.pressaT > 0) p.pressaT -= dt;
       if (segue){ const Ld = peds[p.lider]; p.dir = Ld.dir; p.x = Ld.x - Ld.dir * .15; p.z = Ld.z + p.dzPar; p.parado = Ld.parado; p.pressaT = Ld.pressaT; p.va = Ld.va; p.espera = Ld.espera; }
       else { p.parado = p.paraT > 0;
         if (p.v > 0 && !p.parado){
@@ -363,7 +410,7 @@ export function makeLife(scene, GU, atmos){
       }
       // rosto: quem parou para falar vira para o jogador; depois volta aos poucos para onde estava olhando
       if (p.parado || p.olha !== undefined){ const nat = p.v === 0 ? (p.z > 0 ? Math.PI : 0) : (p.dir > 0 ? 1.5708 : -1.5708);
-        if (p.parado){ if (p.olha === undefined) p.olha = nat; p.olha += volta(Math.atan2(jog.x - p.x, jog.z - p.z) - p.olha) * Math.min(1, dt * 7); }
+        if (p.parado){ if (p.olha === undefined) p.olha = nat; p.olha += volta(Math.atan2((p.fx !== undefined ? p.fx : jog.x) - p.x, (p.fx !== undefined ? p.fz : jog.z) - p.z) - p.olha) * Math.min(1, dt * 7); }
         else { const d = volta(nat - p.olha); p.olha += d * Math.min(1, dt * 7); if (Math.abs(d) < .04) p.olha = undefined; } }
       const y = groundH(p.x, p.z);
       M.makeTranslation(p.x, y + .1, p.z); blob.setMatrixAt(i, M);
@@ -386,13 +433,18 @@ export function makeLife(scene, GU, atmos){
     tomar(c){ if (c.fora) return; const l = lanesMap.get(c.lane); if (l){ const k = l.indexOf(c); if (k >= 0) l.splice(k, 1); } c.fora = true; c.antiga = null; c.zAlvo = undefined; c.vlat = 0; c.rumo = 0; c.rumoM = 0; c.pitch = 0; c.ux = c.dir; c.uz = 0; },
     // o carro batido volta para o trânsito, na faixa mais próxima da mão em que está
     devolver(c, mao){ const az = Math.abs(c.z); let k = 0; for (let i = 1; i < 4; i++) if (Math.abs(L.LANES[i] - az) < Math.abs(L.LANES[k] - az)) k = i; c.dir = mao; c.lane = mao * (k + 1); let l = lanesMap.get(c.lane); if (!l){ l = []; lanesMap.set(c.lane, l); lanes.push(l); } l.push(c); c.fora = false; c.zAlvo = mao * L.LANES[k]; c.vlat = 0; c.espera = 20; c.v = 0; c.brake = false; },
-    set perigos(v){ perigos = v || []; }, get atropelados(){ return atropelados; }, get desvios(){ return desvios; }, get fugas(){ return fugas; }, get caidos(){ return peds.filter((p, i) => i < nAtivos && p.caiT > 0).length; },
+    set perigos(v){ perigos = v || []; }, set batida(v){ batida = v ? { x: v.x, z: v.z, t: tVida } : null; },
+    get cerebro(){ return { compras, encontros, olharam }; },
+    // o que as pessoas mais próximas da câmera estão pensando e fazendo (tecla I): [{ x, y, z, txt }]
+    pensamentos(cam, max = 24){ const out = [], cx = cam.position.x, cz = cam.position.z; for (let i = 0; i < nAtivos; i++){ const p = peds[i], d2 = (p.x - cx) * (p.x - cx) + (p.z - cz) * (p.z - cz); if (d2 < 1100 && p.ficha) out.push([d2, i]); }
+      out.sort((a, b) => a[0] - b[0]); return out.slice(0, max).map(([, i]) => { const p = peds[i]; return { i, x: p.x, y: groundH(p.x, p.z) + 1.78 * p.sc * (1 - .8 * (p.cai || 0)) + .2, z: p.z, txt: INT[p.ficha.it] + ' · ' + oQueFaz(p) }; }); },
+    intencoes(){ const c = {}; for (let i = 0; i < nAtivos; i++){ const f = peds[i].ficha; if (f) c[INT[f.it]] = (c[INT[f.it]] || 0) + 1; } return c; }, get atropelados(){ return atropelados; }, get desvios(){ return desvios; }, get fugas(){ return fugas; }, get caidos(){ return peds.filter((p, i) => i < nAtivos && p.caiT > 0).length; },
     set congela(v){ congela = !!v; }, carregarPessoas(){ pedir(); }, liberarPele(){ liberarPele(); }, set horaCena(f){ horaCena = f; }, set temperatura(f){ tempAgora = f; }, get pessoasNaRua(){ return Math.max(0, nAtivos); }, peopleReady, carsReady, get cars(){ return cars; }, peds, get people(){ return people; },
     jogador: jog, VLADO, corredor: { zMax, cLo, iA, iB, rota }, get desviando(){ return nDesvio; },
     // a pessoa mais próxima na frente de quem olha, até 2,4 m
     perto(px, pz, fx, fz){ let m = -1, md = 2.4 * 2.4; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = p.x - px, dz = p.z - pz, d2 = dx * dx + dz * dz; if (d2 < md && d2 > .01 && dx * fx + dz * fz > .72 * Math.sqrt(d2)){ md = d2; m = i; } } return m; },
     // conversar: a pessoa (e o par dela) para e vira para o jogador; insultar: responde e aperta o passo. Sem empurrão: isso depende do boneco articulado
-    abordar(i, tipo){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; if (tipo === 'conversar') dono.paraT = 4.5; else { dono.paraT = 1.3; if (dono.v > 0) dono.pressaT = 9; } },
+    abordar(i, tipo){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; dono.fx = undefined; dono.compraAte = dono.papoAte = dono.viuAte = 0; if (tipo === 'conversar') dono.paraT = 4.5; else { dono.paraT = 1.3; if (dono.v > 0) dono.pressaT = 9; } },
     // o jogador a pé não atravessa ninguém: é afastado para fora do corpo da pessoa; quem está andando cede um pouco para o lado
     esbarra(P, parado){ let quem = -1; const R = .55; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = P.x - p.x; if (dx > R || dx < -R) continue; const dz = P.z - p.z, d2 = dx * dx + dz * dz; if (d2 >= R * R) continue;
         const d = Math.sqrt(d2), falta = R - d, nx = d > .002 ? dx / d : 0, nz = d > .002 ? dz / d : 1, cede = p.v > 0 && !p.parado && !(p.lider !== undefined && p.lider < nAtivos) ? .35 : 0;

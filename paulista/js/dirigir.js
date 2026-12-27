@@ -2,9 +2,9 @@
 // O carro do jogador é um veículo do motor Jolt (js/veiculo.js): motor, câmbio, diferencial, suspensão e pneu por roda.
 // O mundo físico é montado com o que a avenida já tem: pista, calçadas, canteiro, caixas de colisão (prédios, bancas, postes) e troncos.
 // Os outros carros do trânsito entram como corpos levados pelo trânsito: o jogador bate neles, mas eles ainda não reagem (isso é a próxima versão).
-import { THREE, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=41';
-import { banco } from './motoristas.js?v=41';
-import { MundoV, Carro } from './veiculo.js?v=41';
+import { THREE, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=42';
+import { banco } from './motoristas.js?v=42';
+import { MundoV, Carro } from './veiculo.js?v=42';
 
 const RAIO = 3.6, PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), volta = (a) => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
 
@@ -107,7 +107,7 @@ export function fazDirigir(life){
     // pancada: mudança brusca de velocidade (mais do que freio e motor conseguem) em qualquer carro com peso
     perigos.length = 0;
     for (const d of [meu, ...npc]){ const lv = d.fis.corpo.GetLinearVelocity(), vx = lv.GetX(), vz = lv.GetZ(), dvx = vx - d.vx, dvz = vz - d.vz, forca = Math.hypot(dvx, dvz); d.vx = vx; d.vz = vz;
-      if (forca > 13 * dt + .7){ amassa(d, dvx, dvz, forca); batidas++; maiorBatida = Math.max(maiorBatida, forca); sons.push({ tipo: 'batida', x: d.c.x, z: d.c.z, f: forca });
+      if (forca > 13 * dt + .7){ amassa(d, dvx, dvz, forca); batidas++; maiorBatida = Math.max(maiorBatida, forca); sons.push({ tipo: 'batida', x: d.c.x, z: d.c.z, f: forca }); if (forca > 1.5) life.batida = { x: d.c.x, z: d.c.z };
         if (d !== meu){ if (d.estado !== 'batido'){ d.estado = 'batido'; d.t = 0; d.buzina = .25 + Math.random() * .5; } d.c.pisca = true; } }
       if (Math.hypot(vx, vz) > 1.5) perigos.push({ x: d.c.x, z: d.c.z, ux: d.c.ux, uz: d.c.uz, vx, vz, v: Math.hypot(vx, vz), hl: d.info.len / 2, hw: d.info.larg / 2 }); }
     life.perigos = perigos;

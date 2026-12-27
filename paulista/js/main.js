@@ -1,15 +1,15 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=41';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=41';
-import { makeEnv, MODES } from './env.js?v=41';
-import { assetsReady } from './assets.js?v=41';
-import { buildCity, vents, updateTrees } from './city.js?v=41';
-import { makeGround } from './ground.js?v=41';
-import { makeAtmosphere } from './atmos.js?v=41';
-import { makeLife } from './life.js?v=41';
-import { fazMotoristas } from './motoristas.js?v=41';
-import { fazVozes } from './vozes.js?v=41';
-import { fazDirigir } from './dirigir.js?v=41';
+import { makeSunShadow } from './shadow.js?v=42';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=42';
+import { makeEnv, MODES } from './env.js?v=42';
+import { assetsReady } from './assets.js?v=42';
+import { buildCity, vents, updateTrees } from './city.js?v=42';
+import { makeGround } from './ground.js?v=42';
+import { makeAtmosphere } from './atmos.js?v=42';
+import { makeLife } from './life.js?v=42';
+import { fazMotoristas } from './motoristas.js?v=42';
+import { fazVozes } from './vozes.js?v=42';
+import { fazDirigir } from './dirigir.js?v=42';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -181,6 +181,17 @@ function collide(p, flying){
 }
 function goTo(name){ const s = SPOTS[name]; if (!s) return; if (dirigir.dirigindo){ toast('Saia do carro (F, com ele parado) para usar o teleporte.', 3); return; } P.set(s[0], s[1], s[2]); yaw = lastYaw = s[3]; pitch = s[4]; fly = !!s[5]; vel.set(0, 0, 0); roll = 0; canvas.focus(); }
 const stick = { id: -1, x: 0, y: 0, ox: 0, oy: 0 }, look = { id: -1, x: 0, y: 0 };
+/* ---------- tecla I (recado DC 3): mostra, em cima da cabeça das 24 pessoas mais próximas, a intenção de cada uma e o que ela está fazendo agora ---------- */
+let pensaOn = false; const pensaEls = [], pensaV = new THREE.Vector3();
+function trocaPensa(){ pensaOn = !pensaOn; if (!pensaOn) for (const e of pensaEls) e.style.display = 'none'; toast(pensaOn ? 'Pensamentos ligados: em cima de cada pessoa, a intenção e o que ela faz agora (I desliga)' : 'Pensamentos desligados', 3); return pensaOn; }
+function desenhaPensa(){
+  if (!pensaOn) return; const L2 = life.pensamentos(camera, 24), w = innerWidth, h = innerHeight; let k = 0;
+  for (const t of L2){ pensaV.set(t.x, t.y, t.z).project(camera); if (pensaV.z > 1 || Math.abs(pensaV.x) > 1.05 || Math.abs(pensaV.y) > 1.05) continue;
+    let e = pensaEls[k]; if (!e){ e = document.createElement('div'); e.style.cssText = 'position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;font:500 12px/1.25 Barlow,system-ui,sans-serif;color:#fff;background:rgba(7,9,14,.74);border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:2px 7px;will-change:transform'; document.body.appendChild(e); pensaEls.push(e); }
+    if (e.textContent !== t.txt) e.textContent = t.txt; e.style.display = 'block'; e.style.transform = `translate(${((pensaV.x * .5 + .5) * w).toFixed(0)}px, ${((-pensaV.y * .5 + .5) * h).toFixed(0)}px) translate(-50%, -100%)`; k++; }
+  for (; k < pensaEls.length; k++) pensaEls[k].style.display = 'none';
+}
+window.__pensa = { troca: trocaPensa, get ligado(){ return pensaOn; }, get visiveis(){ return pensaEls.filter((e) => e.style.display === 'block').map((e) => e.textContent); } };
 /* ---------- dirigir (recado DC 1): F entra no carro mais próximo e sai; a física do carro é do motor Jolt (js/dirigir.js e js/veiculo.js) ---------- */
 const dirigir = fazDirigir(life); let yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
 function entraNoCarro(c){
@@ -306,6 +317,7 @@ addEventListener('keydown', (e) => {
     else if (e.code === 'KeyK') trocaLegendas();
     else if (e.code === 'KeyG') setDebug(!debugOn);
     else if (e.code === 'KeyR') mostraAtlas();
+    else if (e.code === 'KeyI') trocaPensa();
     else if (e.code === 'KeyH') document.body.classList.toggle('nohud');
     else if (e.code === 'KeyB'){ if (e.shiftKey) runDiag(); else runBench(); }
     else if (e.code === 'KeyU'){ history.replaceState(null, '', viewURL()); toast('Endereço desta vista gravado na barra do navegador'); }
@@ -405,7 +417,7 @@ function update(dt, t){
   GU.uTime.value = t; GU.uCam.value.copy(camera.position); GU.uFlash.value = U.flash.value;
   fx.uniforms.uTime.value = t;
   const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);
-  const a0 = performance.now(); life.update(dt, t, camera); const a1 = performance.now(); atmos.update(camera); sombra.update(camera); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
+  const a0 = performance.now(); life.update(dt, t, camera); const a1 = performance.now(); desenhaPensa(); atmos.update(camera); sombra.update(camera); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
   tp.vida += (a1 - a0 - tp.vida) * .1; tp.sombra += (a2 - a1 - tp.sombra) * .1;
 }
 // tempo de processador por parte, em ms (média móvel): lógica (trânsito e pessoas, sombras) e envio do desenho (reflexo, cena, pós)
@@ -489,6 +501,7 @@ function debugText(){
   const avg = sorted.reduce((a, b) => a + b, 0) / n, p99 = sorted[Math.min(n - 1, Math.floor(n * .99))] || 0, med = sorted[Math.floor(n / 2)] || 0;
   $('dbg').textContent = [
     `placa de vídeo: ${PLACA.curto} (${PLACA.tipo}; ${META.texto})`,
+    `cérebro (tecla I mostra): ${life.cerebro.compras} compras no ambulante · ${life.cerebro.encontros} encontros de conhecidos · ${life.cerebro.olharam} pararam para olhar batida`,
     ...(dirigir.ativo ? [`batidas ${dirigir.batidas} (a mais forte: ${dirigir.maiorBatida.toFixed(1)} m/s) · carros batidos com peso ${dirigir.batidos.length}/8 · pessoas: ${life.atropelados} derrubadas, ${life.fugas} fugiram, ${life.caidos} no chão`] : []),
     ...(dirigir.ativo && dirigir.estado ? [`carro: ${(dirigir.estado.v * 3.6).toFixed(0)} km/h · marcha ${dirigir.estado.marcha} · ${Math.round(dirigir.estado.rpm)} rpm · molas ${dirigir.meu.sus4.map((v) => (v * 100).toFixed(0)).join(' ')} cm · rodas no chão ${dirigir.estado.rodas.filter((r) => r.chao).length}/4 · física ${dirigir.passoMs.toFixed(2)} ms por quadro · ${dirigir.corposParados} corpos parados`] : []),
     `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
