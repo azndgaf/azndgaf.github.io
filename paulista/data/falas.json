@@ -261,6 +261,390 @@
    "tipo": "roubo",
    "contexto": [],
    "texto": "Ei, meu celular! Pega ladrão!"
+  },
+  {
+   "id": "resp_conversar_00",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Opa, tudo certo? Tô meio na correria, mas fala."
+  },
+  {
+   "id": "resp_conversar_01",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Bom dia! Tá procurando algum lugar?"
+  },
+  {
+   "id": "resp_conversar_02",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "O museu? É ali na frente, o prédio suspenso de vão livre. Não tem erro."
+  },
+  {
+   "id": "resp_conversar_03",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "O metrô mais perto fica a uns dois quarteirões, seguindo reto."
+  },
+  {
+   "id": "resp_conversar_04",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Rapaz, hoje o trânsito tá de matar. Vim a pé e cheguei antes do ônibus."
+  },
+  {
+   "id": "resp_conversar_05",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Tá calor, né? E dizem que à tarde cai aquela chuva."
+  },
+  {
+   "id": "resp_conversar_06",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Desculpa, tô atrasada pra reunião. Mas boa sorte aí!"
+  },
+  {
+   "id": "resp_conversar_07",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Você não é daqui, né? Dá pra ver pelo jeito de olhar pros prédios."
+  },
+  {
+   "id": "resp_conversar_08",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "O parque é do outro lado da avenida. Bom pra dar uma respirada."
+  },
+  {
+   "id": "resp_conversar_09",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Olha, eu trabalho aqui há dez anos e ainda me perco nas galerias."
+  },
+  {
+   "id": "resp_conversar_10",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Se quiser um café bom, tem um na esquina que não decepciona."
+  },
+  {
+   "id": "resp_conversar_11",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Tô esperando um amigo que nunca chega na hora. Clássico."
+  },
+  {
+   "id": "resp_conversar_12",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Hoje é dia de pagamento, a avenida fica assim, cheia."
+  },
+  {
+   "id": "resp_conversar_13",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Cuidado com o celular na mão, viu? Guarda no bolso da frente."
+  },
+  {
+   "id": "resp_conversar_14",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Adoro essa avenida no fim da tarde, quando as luzes acendem."
+  },
+  {
+   "id": "resp_conversar_15",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Não sei te informar, não. Pergunta pro pessoal da banca, eles sabem tudo."
+  },
+  {
+   "id": "resp_conversar_16",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Que horas são? Perdi a noção, saí correndo de casa."
+  },
+  {
+   "id": "resp_conversar_17",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Se for pegar ônibus, o ponto é logo ali, depois do semáforo."
+  },
+  {
+   "id": "resp_conversar_18",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Aos domingos fecham pra carro e vira uma festa. Vale a pena vir."
+  },
+  {
+   "id": "resp_conversar_19",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Tô indo almoçar. A fila do quilo já deve estar dobrando a esquina."
+  },
+  {
+   "id": "resp_conversar_20",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Bonito dia pra andar, né? Pena que eu tô indo é pro escritório."
+  },
+  {
+   "id": "resp_conversar_21",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Ô, licença, mas você deixou o cadarço desamarrado."
+  },
+  {
+   "id": "resp_conversar_22",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Trabalho naquele prédio de vidro ali. Vista linda, ar-condicionado gelado demais."
+  },
+  {
+   "id": "resp_conversar_23",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Vim resolver um documento e já tô na terceira fila do dia."
+  },
+  {
+   "id": "resp_conversar_24",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Se chover, corre pra debaixo da marquise. Aqui molha em dois minutos."
+  },
+  {
+   "id": "resp_conversar_25",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Opa! Achei que era um conhecido. Mas tudo bem, prazer."
+  },
+  {
+   "id": "resp_conversar_26",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Essa hora o melhor é ir andando mesmo. De carro você não sai do lugar."
+  },
+  {
+   "id": "resp_conversar_27",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Tem um músico tocando lá na frente que é bom demais. Passa lá."
+  },
+  {
+   "id": "resp_conversar_28",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Fala rápido que o meu horário de almoço tá acabando."
+  },
+  {
+   "id": "resp_conversar_29",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Valeu por perguntar, tô bem sim. Bom trabalho pra você!"
+  },
+  {
+   "id": "resp_conversar_30",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Eu, hein, que susto. Achei que ia pedir pra eu assinar alguma coisa."
+  },
+  {
+   "id": "resp_conversar_31",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Segue reto, passa duas transversais e você já vê. É pertinho."
+  },
+  {
+   "id": "resp_insultar_00",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Eu, hein! Te fiz alguma coisa?"
+  },
+  {
+   "id": "resp_insultar_01",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Que falta de educação. Vai procurar o que fazer."
+  },
+  {
+   "id": "resp_insultar_02",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tá maluco? Nem te conheço."
+  },
+  {
+   "id": "resp_insultar_03",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Olha o respeito, rapaz. Tem gente trabalhando aqui."
+  },
+  {
+   "id": "resp_insultar_04",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Acordou com o pé esquerdo, foi? Desconta em outro."
+  },
+  {
+   "id": "resp_insultar_05",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Sai pra lá. Não tô com paciência hoje."
+  },
+  {
+   "id": "resp_insultar_06",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Fala isso de novo, fala. Quero ver."
+  },
+  {
+   "id": "resp_insultar_07",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tá nervosinho? Toma uma água e senta."
+  },
+  {
+   "id": "resp_insultar_08",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Meu filho, eu tenho idade pra ser sua mãe. Respeita."
+  },
+  {
+   "id": "resp_insultar_09",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Deve estar me confundindo com alguém. Segue teu rumo."
+  },
+  {
+   "id": "resp_insultar_10",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Nossa, que pessoa agradável. Parabéns pela criação."
+  },
+  {
+   "id": "resp_insultar_11",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Ih, mais um. Essa avenida tá cada dia pior."
+  },
+  {
+   "id": "resp_insultar_12",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Vou fingir que não ouvi, pro seu bem."
+  },
+  {
+   "id": "resp_insultar_13",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Você fala assim com todo mundo ou hoje eu fui sorteado?"
+  },
+  {
+   "id": "resp_insultar_14",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Cresce e aparece. Tenho mais o que fazer."
+  },
+  {
+   "id": "resp_insultar_15",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Grita mais alto que eu não escutei direito."
+  },
+  {
+   "id": "resp_insultar_16",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Qual é o seu problema? Sério, qual é?"
+  },
+  {
+   "id": "resp_insultar_17",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tá querendo arrumar confusão, é? Aqui não."
+  },
+  {
+   "id": "resp_insultar_18",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Educação mandou lembrança. Passar bem."
+  },
+  {
+   "id": "resp_insultar_19",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Olha, eu não vou descer no seu nível. Tchau."
+  },
+  {
+   "id": "resp_insultar_20",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Repete na minha cara, vai. Com calma."
+  },
+  {
+   "id": "resp_insultar_21",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Que papelão, hein. No meio da rua."
+  },
+  {
+   "id": "resp_insultar_22",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Vai catar coquinho, vai."
+  },
+  {
+   "id": "resp_insultar_23",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Não tenho tempo pra gente mal-educada."
+  },
+  {
+   "id": "resp_insultar_24",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "É cada uma que me aparece. Deus me livre."
+  },
+  {
+   "id": "resp_insultar_25",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tá de brincadeira comigo? Hoje não."
+  },
+  {
+   "id": "resp_insultar_26",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Ô, baixa a bola. Ninguém te deve nada."
+  },
+  {
+   "id": "resp_insultar_27",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Se eu fosse você, pedia desculpa e ia embora."
+  },
+  {
+   "id": "resp_insultar_28",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Engraçadinho. Quer que eu chame o segurança?"
+  },
+  {
+   "id": "resp_insultar_29",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Fala com a minha mão. Fui."
+  },
+  {
+   "id": "resp_insultar_30",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Você deve ser muito feliz em casa, pra tratar os outros assim."
+  },
+  {
+   "id": "resp_insultar_31",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tô gravando, tá? Continua que eu quero ver."
   }
  ],
  "conversas": [

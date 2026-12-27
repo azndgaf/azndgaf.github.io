@@ -111,7 +111,7 @@ def escolher(sexo, n=5):
 
 # ---------- MODO=extras: so as amostras novas pedidas depois da aprovacao (mulher nordestina, idoso, idosa, crianca)
 if os.environ.get('MODO') == 'extras':
-    FORA = {'Buzunga - Calm'}
+    FORA = {'Buzunga - Calm', 'Scheila - Serious and Direct'}   # fora do elenco por decisao do Victor (recado CB)
     usadas = {v['id'] for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'vozes.json'), encoding='utf-8'))['vozes']}
     pop = lambda L: sorted([v for v in L if v['nome'] not in FORA and v['id'] not in usadas], key=lambda v: (-('convers' in v['uso'] or 'social' in v['uso']), -v['popular']))
     def busca(termos, sexo=None):

@@ -1,5 +1,5 @@
 {
- "comentario": "Elenco de vozes do jogo depois das escolhas do Victor de 27/12/2026 (recados AY, BC e BP), sem repetição pelo identificador. Sexo, idade e sotaque vêm dos rótulos da biblioteca do ElevenLabs; o timbre foi tirado do nome e da descrição de cada voz, não de escuta. Só entram no sorteio as vozes com estado aprovada ou mantida. Voz de criança: pendente.",
+ "comentario": "Elenco de vozes do jogo depois das escolhas do Victor de 27/12/2026 (recados AY, BC e BP), sem repetição pelo identificador. Sexo, idade e sotaque vêm dos rótulos da biblioteca do ElevenLabs; o timbre foi tirado do nome e da descrição de cada voz, não de escuta. Só entram no sorteio as vozes com estado aprovada ou mantida. Recado CB (27/12/2026): Buzunga e Scheila saíram do elenco por decisão do Victor; criança não fala por enquanto, não há voz infantil a procurar.",
  "modelo": "eleven_v4",
  "vozes": [
   {
@@ -89,19 +89,6 @@
    "energia": "alta",
    "id": "Jcktwk9Pl4yzm5vqSdT1",
    "estado": "aprovada",
-   "secoes": [
-    "dez vozes"
-   ]
-  },
-  {
-   "nome": "Buzunga - Calm",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "nordestino",
-   "timbre": "suave",
-   "energia": "calma",
-   "id": "jZ1uFUCh5oVe0vvJzEif",
-   "estado": "mantida até o Victor confirmar",
    "secoes": [
     "dez vozes"
    ]
@@ -393,19 +380,6 @@
    "energia": null,
    "id": "rAFvBumcIzoQhGK1A4HZ",
    "estado": "aprovada",
-   "secoes": [
-    "mais vozes"
-   ]
-  },
-  {
-   "nome": "Scheila - Serious and Direct",
-   "sexo": "f",
-   "idade": "adulto",
-   "sotaque": "brasileiro (sem região no rótulo)",
-   "timbre": "suave",
-   "energia": null,
-   "id": "cyD08lEy76q03ER1jZ7y",
-   "estado": "pendente (veio sem marca)",
    "secoes": [
     "mais vozes"
    ]

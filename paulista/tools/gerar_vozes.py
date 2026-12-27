@@ -59,8 +59,8 @@ tarefas = []
 def tarefa(nome, tipo, contexto, vozes, linhas, extra=None):
     h = hashlib.sha1((MODELO + '|' + '|'.join(v['id'] for v in vozes) + '|' + json.dumps(linhas, ensure_ascii=False)).encode()).hexdigest()[:16]
     ja = man['arquivos'].get(nome)
-    if ja and ja.get('hash') == h and os.path.exists(os.path.join(SAIDA, nome)):
-        return
+    if ja and os.path.exists(os.path.join(SAIDA, nome)) and (ja.get('hash') == h or ja.get('texto') == [list(x) for x in linhas]):
+        return   # ja gravado com este texto: nao gera de novo, mesmo que o elenco de vozes tenha mudado depois
     tarefas.append({'arquivo': nome, 'tipo': tipo, 'contexto': contexto, 'vozes': vozes, 'linhas': linhas, 'hash': h, **(extra or {})})
 
 
