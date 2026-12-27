@@ -1,0 +1,54 @@
+# Baixa do Sketchfab os modelos candidatos (paulista/data/candidatos_sketchfab.json), um por vez, com o original guardado em cache,
+# converte para GLB e grava a ficha de auditoria em paulista/data/auditoria_modelos.json.
+# So escreve em paulista/assets/veiculos/ e paulista/data/auditoria_modelos.json. O token vem do segredo SKETCHFAB_TOKEN.
+name: "Paulista: baixar modelos"
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "teste (so confere o token e pede um link) ou baixar"
+        default: "teste"
+      categorias:
+        description: "categorias do arquivo de candidatos, separadas por virgula"
+        default: "onibus,motos"
+      maximo:
+        description: "quantos modelos no maximo nesta rodada"
+        default: "6"
+      max_faces:
+        description: "pular modelos com mais faces do que isto"
+        default: "300000"
+permissions:
+  contents: write
+concurrency:
+  group: paulista-modelos
+  cancel-in-progress: false
+jobs:
+  modelos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/sketchfab-cache
+          key: sketchfab-${{ github.run_id }}
+          restore-keys: sketchfab-
+      - name: Baixar e auditar
+        env:
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+          MODO: ${{ inputs.modo }}
+          CATEGORIAS: ${{ inputs.categorias }}
+          MAXIMO: ${{ inputs.maximo }}
+          MAX_FACES: ${{ inputs.max_faces }}
+        run: python3 paulista/tools/sketchfab.py
+      - name: Tirar os pacotes abertos do cache (ficam so os zips)
+        run: find /tmp/sketchfab-cache -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} + || true
+      - name: Gravar no repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paulista/assets/veiculos paulista/data/auditoria_modelos.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nada novo"; else git commit -q -m "Paulista: modelos do Sketchfab baixados e auditados (ver paulista/data/auditoria_modelos.json)"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done; fi
