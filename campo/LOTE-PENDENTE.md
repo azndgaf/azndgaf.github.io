@@ -32,3 +32,12 @@ O Victor pediu (27/12, 15:08) para eu juntar um lote considerável antes de mand
 7. **Banco do motorista (V, HB20)**: retrovisores são placas brancas lisas; o quadro de instrumentos está vazio; não há mãos nem braços; volante facetado; painel é uma superfície cinza única, sem textura, rádio nem saída de ar; faltam forro do teto e coluna do para-brisa bem definidos.
 8. **Motorista deitado**: no HB20 parado, visto da calçada, a cabeça da motorista aparece na linha de baixo do vidro e o corpo reclinado, com os braços esticados. Quadril no assento, tronco a 100-110 graus, olhos a ~60% da altura do vidro.
 9. **Carga**: 38,3 s na primeira vez que a v47 abriu (28 s na v45 e na v46, 2,5 s com tudo guardado). Meta: jogável em 10 s, resto chegando depois.
+
+## Testes das v48 a v52 no notebook (27/12, 19:45 a 19:50) — enviados no recado DX
+
+10. **Divisas**: de +240 a +925 a 80 km/h, 959 quadros, pior 42 ms, nenhum acima de 50 (navegador limitado a 30 fps). Parado em +925: placa 7,0 ms, processador 5,7 ms, 169 chamadas, 0,67 mi de triângulos.
+11. **Drift**: molhado, 52 km/h, volante no batente e Espaço por 0,8 s: deriva chegou a 77 graus, 120 fps, nenhum erro. Fumaça branca aparece no molhado; devia ser só leque de água.
+12. **Conversa**: três etapas completas, nenhum erro. A corrigir: (a) as opções trocam de número entre etapas (1 era Continuar, depois 1 virou Despedir-se); (b) "Eu também acho, viu." como resposta a "Vim conhecer e acabei ficando." não encaixa; (c) a pessoa saiu do quadro andando durante a conversa: deve parar e virar para o jogador.
+13. **Grupos**: 5 a 6 pessoas andando em fila lado a lado, no mesmo passo, perto de x -150.
+14. **Carga**: 41,6 s na primeira abertura da v52.
+

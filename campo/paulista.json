@@ -4,11 +4,10 @@
  "cobertura": {
   "feito_m": [
    -640,
-   790
+   960
   ],
   "parcial": "de -640 a -300 só alguns pontos, com confiança baixa ou média; refazer de perto",
   "falta": [
-   "Paulista de +790 a +950 (Consolação)",
    "Paulista de -640 até o começo (Paraíso), cerca de 900 m",
    "Rua Augusta",
    "Rua da Consolação",
@@ -818,6 +817,134 @@
    "centro_lng": -46.651699,
    "visto_em": "2026-12-27",
    "confianca": "media"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 780,
+   "x1_m": 815,
+   "lado": "impar",
+   "tipo": "torre com embasamento inclinado",
+   "tem_loja_de_rua": false,
+   "descricao": "torre marrom-acinzentada de janelas pequenas em grade regular; ao lado, embasamento de concreto em plano inclinado com frisos verdes em leque; jardineira com cerca viva e entrada em arco de vidro na calçada",
+   "centro_lat": -23.556869,
+   "centro_lng": -46.661946,
+   "visto_em": "2026-12-27",
+   "confianca": "media",
+   "imagem_de": "2017 (foto de visitante)"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 815,
+   "x1_m": 850,
+   "lado": "par",
+   "tipo": "agência baixa e residencial branco",
+   "tem_loja_de_rua": true,
+   "descricao": "na esquina com a Bela Cintra, agência bancária de térreo azul; em cima e atrás, prédio branco de janelas em fita",
+   "centro_lat": -23.556658,
+   "centro_lng": -46.662201,
+   "visto_em": "2026-12-27",
+   "confianca": "media",
+   "imagem_de": "2017 (foto de visitante)"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 850,
+   "x1_m": 885,
+   "lado": "par",
+   "tipo": "centro cultural de vidro",
+   "tem_loja_de_rua": true,
+   "descricao": "caixa vertical de vidro translúcido esverdeado, uns 8 andares altos, base aberta; no quinto andar um saguão público com forro de painéis vermelho-ferrugem, piso de mosaico português preto e branco em faixas, café e livraria com estantes de luz quente; terraço com vista para a avenida",
+   "centro_lat": -23.556448,
+   "centro_lng": -46.662455,
+   "visto_em": "2026-12-27",
+   "confianca": "alta",
+   "imagem_de": "2017 e 2020 (fotos de visitantes)",
+   "obs": "museu real: nome verdadeiro permitido pela regra do projeto; não copiar obras expostas nem logotipo"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 885,
+   "x1_m": 945,
+   "lado": "par",
+   "tipo": "lâmina residencial longa",
+   "tem_loja_de_rua": true,
+   "descricao": "dois prédios residenciais largos e claros, uns 12 andares, janelas em fita com varandas contínuas; térreo comercial baixo",
+   "centro_lat": -23.556162,
+   "centro_lng": -46.662801,
+   "visto_em": "2026-12-27",
+   "confianca": "media",
+   "imagem_de": "2016"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 820,
+   "x1_m": 850,
+   "lado": "impar",
+   "tipo": "hotel e torre de concreto",
+   "tem_loja_de_rua": true,
+   "descricao": "hotel bege de topo arredondado em meia-lua; depois torre alta de concreto cinza-esverdeado com janelas verticais estreitas",
+   "centro_lat": -23.556643,
+   "centro_lng": -46.662219,
+   "visto_em": "2026-12-27",
+   "confianca": "media",
+   "imagem_de": "2020 (vista do terraço em frente)"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 850,
+   "x1_m": 870,
+   "lado": "impar",
+   "tipo": "torre de vidro azul",
+   "tem_loja_de_rua": false,
+   "descricao": "torre estreita de vidro azul espelhado, uns 14 andares, com um andar aberto em terraço a 4 andares do chão e base escura; ligada no alto à torre vizinha por uma viga branca",
+   "centro_lat": -23.556493,
+   "centro_lng": -46.662401,
+   "visto_em": "2026-12-27",
+   "confianca": "alta",
+   "imagem_de": "2020 (vista do terraço em frente)"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 870,
+   "x1_m": 900,
+   "lado": "impar",
+   "tipo": "torre de grelha escura",
+   "tem_loja_de_rua": true,
+   "descricao": "lâmina larga de 17 andares, moldura escura e grelha de brises claros verticais iguais em toda a fachada; pilotis brancos, bandeiras na entrada; instituto cultural e consulado no prédio",
+   "centro_lat": -23.556342,
+   "centro_lng": -46.662583,
+   "visto_em": "2026-12-27",
+   "confianca": "alta",
+   "imagem_de": "2020 (vista do terraço em frente)"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 900,
+   "x1_m": 925,
+   "lado": "impar",
+   "tipo": "prédio de vidro azul em faixas",
+   "tem_loja_de_rua": false,
+   "descricao": "vidro azul com lajes marcadas por peças vermelhas na lateral, uns 12 andares",
+   "centro_lat": -23.556177,
+   "centro_lng": -46.662783,
+   "visto_em": "2026-12-27",
+   "confianca": "media",
+   "imagem_de": "2020 (vista do terraço em frente)"
+  },
+  {
+   "rua": "Avenida Paulista",
+   "x0_m": 925,
+   "x1_m": 960,
+   "lado": "impar",
+   "tipo": "muro e obra",
+   "tem_loja_de_rua": false,
+   "descricao": "muro longo com pintura mural e arame farpado, terreno em obra atrás; ao fundo torre residencial marrom em três corpos verticais",
+   "centro_lat": -23.555996,
+   "centro_lng": -46.663001,
+   "visto_em": "2026-12-27",
+   "confianca": "baixa",
+   "imagem_de": "2016",
+   "obs": "imagem antiga: provavelmente já construído; conferir com imagem nova"
   }
  ],
  "georreferencia": {
@@ -830,5 +957,17 @@
  },
  "numeracao": {
   "nota": "O número do imóvel acompanha os metros com erro de 20 a 80 m (número ≈ x + 1578). Calibração por pontos de ônibus do OpenStreetMap: nº 200 em x -1458; nº 500 em x -1066; nº 901 em x -663; nº 1374 em x -224; nº 1578 em x +38; nº 1754 em x +209; nº 2319 em x +758. A avenida vai de x -1760 (Praça Oswaldo Cruz) a x +950 (Consolação)."
+ },
+ "esquina_consolacao": {
+  "visto_em": "2026-12-27",
+  "itens": [
+   "a avenida se abre em leque: ilha com zebrado branco, faixa de pedestre larga, placa verde de direção pendurada em braço",
+   "corredor de ônibus no meio da Rua da Consolação, com ônibus articulados",
+   "praça em cima de um túnel: a passagem subterrânea corre por baixo da esquina, com paredes de concreto cobertas de murais, luz amarelada no teto e um vão aberto no meio que deixa entrar o céu",
+   "bicicletas compartilhadas e ponto de táxi junto da praça",
+   "calçada da Consolação em mosaico geométrico preto e branco"
+  ],
+  "regra": "murais e desenho do piso têm autor: criar desenhos originais no mesmo espírito, sem copiar",
+  "fontes": "imagens de 2016, 2019 e novembro de 2024, só como referência"
  }
 }
