@@ -89,6 +89,8 @@ seção 8.
 | 65 | BB: fila de trabalho sem esperar teste: sombras do sol; LOD e instância das pessoas; luz única; motoristas; para-brisa e vidro; mais modelos da biblioteca; modo foto; copas; conversas e áudio posicional; documentação num commit | item 1 publicado (ver abaixo) |
 | 66 | BC: a Buzunga fica (10 vozes aprovadas); o texto copiado da página precisa trazer todas as seções | `vozes.json` com as 10; o botão de copiar agora lista cada seção, com o que ficou sem marca |
 | 67 | BD: mais candidatos do Sketchfab; rodas que giram e esterçam; página `fisica.html` com carro, três pedestres de ragdoll ativo, lixeira, cone e poste | candidatos somados ao JSON; fila nova: 1 sombras, 2 LOD das pessoas, 3 rodas, 4 `fisica.html`, 5 luz única, 6 motoristas |
+| 68 | BE: 30 reações de quem é agredido e 80 falas de reação; mais 20 vozes para escolher; os 115 avatares do Rocketbox e `pessoas.html` junto com o LOD das pessoas | 20 amostras novas na página; reações e falas anotadas para o item das conversas; avatares entram no item 2 da fila |
+| 69 | BF: nível de procurado em 5 graus apoiado na percepção, minimapa pelo OpenStreetMap, velocímetro em terceira pessoa, painel funcional em primeira pessoa | anotado; fases de ações do jogador e de dirigir |
 
 ---
 

@@ -157,6 +157,55 @@ if os.environ.get('MODO') == 'extras':
     json.dump(ex, open(ex_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('Gerado de verdade.' if CONFIRMAR else 'NADA FOI GERADO (so conferencia).'); sys.exit(0)
 
+# ---------- MODO=mais: mais 20 vozes para escolher (10 homens, 10 mulheres), diferentes das que ja estao na pagina, variando idade, timbre e energia
+if os.environ.get('MODO') == 'mais':
+    ja = {v['id'] for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'vozes.json'), encoding='utf-8'))['vozes']}
+    ex_old = os.path.join(SAIDA, 'amostras', 'extras.json')
+    if os.path.exists(ex_old):
+        ja |= {v['id'] for g in json.load(open(ex_old, encoding='utf-8'))['grupos'] for v in g['vozes']}
+    TIMBRE = {'grave': ('deep', 'grave', 'low-pitched', 'baritone', 'bass'), 'rouco': ('raspy', 'rouc', 'husky', 'gravel'), 'suave': ('soft', 'suave', 'gentle', 'calm', 'smooth', 'velvet'), 'agudo': ('high-pitched', 'agud', 'bright', 'light voice'), 'energico': ('energetic', 'energ', 'upbeat', 'lively', 'vibrant', 'enthusias')}
+    def timbre(v):
+        t = (v['descr'] + ' ' + v['nome']).lower()
+        return next((k for k, ps in TIMBRE.items() if any(p in t for p in ps)), 'neutro')
+    def idade(v):
+        return v['idade'].replace('-', '_') or 'sem idade'
+    def pega(sexo, n=10):
+        cands = sorted([v for v in bib if v['sexo'] == sexo and v['id'] not in ja], key=lambda v: (-('convers' in v['uso'] or 'social' in v['uso'] or 'character' in v['uso']), -v['popular']))
+        fora, nomes = [], set()
+        # primeiro uma de cada combinacao idade x timbre que existir, depois completa com as mais usadas
+        for alvo_i in ('young', 'middle_aged', 'old'):
+            for alvo_t in ('grave', 'rouco', 'suave', 'agudo', 'energico', 'neutro'):
+                v = next((v for v in cands if idade(v) == alvo_i and timbre(v) == alvo_t and v['nome'] not in nomes), None)
+                if v and len(fora) < n and sum(1 for x in fora if idade(x) == alvo_i) < (4 if alvo_i != 'old' else 2):
+                    fora.append(v); nomes.add(v['nome'])
+        for v in cands:
+            if len(fora) < n and v['nome'] not in nomes:
+                fora.append(v); nomes.add(v['nome'])
+        return fora
+    sel = {'male': pega('male'), 'female': pega('female')}
+    total = len(FRASE) * sum(len(x) for x in sel.values())
+    print(f"TOTAL DE CARACTERES das 20 amostras: {total}. Livres: {livres}.")
+    out = {'frase': FRASE, 'modelo': MODELO, 'vozes': []}
+    for sexo, vs in sel.items():
+        for i, v in enumerate(vs):
+            item = {'nome': v['nome'], 'sexo': sexo, 'idade': v['idade'], 'sotaque': v['sotaque'], 'timbre': timbre(v), 'id': v['id'], 'descr': v['descr'], 'arquivo': None}
+            print(f"  {sexo} | {v['nome']} | {v['idade']} | {timbre(v)} | {v['sotaque'] or 'brasileiro'}")
+            if CONFIRMAR and total <= livres:
+                arq = f"amostras/mais_{sexo[0]}{i + 1}.mp3"
+                try:
+                    open(os.path.join(SAIDA, arq), 'wb').write(req(f"/v1/text-to-speech/{v['id']}?output_format=mp3_44100_96", {'text': FRASE, 'model_id': MODELO, 'language_code': 'pt'}, binario=True)); item['arquivo'] = arq
+                except Exception as e:  # noqa: BLE001
+                    item['erro'] = str(e)[:200]; print('   FALHOU', v['nome'], e, flush=True)
+                time.sleep(.4)
+            out['vozes'].append(item)
+    os.makedirs(os.path.join(SAIDA, 'amostras'), exist_ok=True)
+    json.dump(out, open(os.path.join(SAIDA, 'amostras', 'mais.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    try:
+        s2 = req('/v1/user').get('subscription', {}); print('Creditos livres depois:', int(s2.get('character_limit', 0)) - int(s2.get('character_count', 0)))
+    except Exception:  # noqa: BLE001
+        pass
+    print(f"Geradas: {sum(1 for x in out['vozes'] if x['arquivo'])} de {len(out['vozes'])}." if CONFIRMAR else 'NADA FOI GERADO (so conferencia).'); sys.exit(0)
+
 amostra = {'male': escolher('male'), 'female': escolher('female')}
 for sexo, vs in amostra.items():
     for v in vs:
