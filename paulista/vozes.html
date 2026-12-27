@@ -16,7 +16,7 @@
   p { color:var(--mut); margin:0 0 14px; max-width:70ch; }
   .frase { color:var(--txt); border-left:3px solid var(--acc); padding:2px 0 2px 14px; margin:14px 0 4px; font-size:18px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px; margin-top:16px; }
-  #vozes { grid-template-columns:repeat(5, 1fr); } @media (max-width:1100px){ #vozes { grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); } }
+  #vozes { grid-template-columns:repeat(5, 1fr); } @media (max-width:1100px){ #vozes, #jogador { grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; grid-template-columns:52px 1fr; gap:12px; align-items:center; transition:border-color .15s; }
   .card.fica { border-color:var(--ok); } .card.sai { border-color:var(--no); opacity:.6; }
   .play { width:52px; height:52px; border-radius:50%; border:0; background:var(--acc); color:#16120a; font-size:20px; cursor:pointer; display:grid; place-items:center; }
@@ -39,6 +39,10 @@
   <h1>Vozes para aprovar</h1>
   <p>Nove vozes já aprovadas, as amostras novas de idade e cinco conversas do lote para ouvir o resultado. Toque, ouça e marque quais ficam. No fim, copie a escolha e cole na conversa.</p>
   <div id="erro"></div>
+  <h2>A voz do nosso personagem: dez candidatas</h2>
+  <p>Vozes profissionais do Brasil tiradas da biblioteca do ElevenLabs, das menos usadas (a biblioteca tem 773 de homem e 200 de mulher nessa categoria). Nenhuma está no elenco das pessoas da rua. Ouça a mesma fala nas dez e marque UMA. Ao lado de cada uma: quantas letras foram geradas com ela no último ano e quantas pessoas a adicionaram.</p>
+  <div class="frase" id="fraseJog"></div>
+  <div class="grid" id="jogador" style="grid-template-columns:repeat(5, 1fr)"></div>
   <h2>A mesma frase em dez vozes</h2>
   <div class="frase" id="frase"></div>
   <div class="grid" id="vozes"></div>
@@ -61,7 +65,7 @@
 <div id="barra"><span id="resumo">Nenhuma voz marcada ainda.</span><button id="copiar">Copiar minha escolha</button></div>
 <script>
 const BASE = 'assets/voz/', SEXO = { male: 'homem', female: 'mulher' }, IDADE = { young: 'jovem', middle_aged: 'adulto', 'middle-aged': 'adulto', old: 'idoso' };
-const audio = new Audio(); let tocando = null; const escolha = {};
+const audio = new Audio(); let tocando = null, vozJog = null; const escolha = {};
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 function botao(src, aoTempo){
   const b = el('button', 'play', '▶'); b.setAttribute('aria-label', 'Tocar');
@@ -75,7 +79,7 @@ function botao(src, aoTempo){
 audio.onpause = audio.onended = () => { if (tocando){ tocando.classList.remove('on'); tocando.textContent = '▶'; } };
 function resumo(){
   const f = Object.values(escolha).filter((v) => v === 'fica').length, s = Object.values(escolha).filter((v) => v === 'sai').length;
-  document.getElementById('resumo').textContent = f + s ? `${f} fica${f === 1 ? '' : 'm'}, ${s} sai${s === 1 ? '' : 'em'}.` : 'Nenhuma voz marcada ainda.';
+  document.getElementById('resumo').textContent = (vozJog ? 'Voz do jogador: ' + vozJog.split(' - ')[0] + '. ' : '') + (f + s ? `${f} fica${f === 1 ? '' : 'm'}, ${s} sai${s === 1 ? '' : 'em'}.` : (vozJog ? '' : 'Nenhuma voz marcada ainda.'));
 }
 const secoes = {};
 function marcar(card, nome, secao = 'reservas da biblioteca'){
@@ -106,6 +110,14 @@ fetch(BASE + 'amostras/amostras.json', { cache: 'no-store' }).then((r) => { if (
     c.append(botao(v.previa), t, marcar(c, v.nome)); document.getElementById('outras').append(c);
   }
 }).catch((e) => { document.getElementById('erro').textContent = 'Não consegui carregar as amostras: ' + e.message; });
+const mil = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' milhão' + (n >= 2e6 ? 'es' : '') : n >= 1000 ? Math.round(n / 1000) + ' mil' : String(n);
+fetch(BASE + 'amostras/jogador.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m) return;
+  document.getElementById('fraseJog').textContent = '“' + m.frase + '”'; const cards = [];
+  for (const v of m.vozes){ if (!v.arquivo) continue; const c = el('div', 'card'), t = el('div');
+    t.append(el('div', 'nome', v.nome), el('div', 'meta', [v.sexo === 'm' ? 'homem' : 'mulher', IDADE[v.idade] || v.idade, mil(v.letras_ano) + ' letras no ano', v.adicionaram + ' adicionaram', v.posicao + 'ª menos usada de ' + v.de].filter(Boolean).join(' · ')));
+    const d = el('div', 'pick'), b = el('button', 'f', 'É esta'); b.onclick = () => { vozJog = vozJog === v.nome ? null : v.nome; cards.forEach(([cc, n]) => cc.classList.toggle('fica', n === vozJog)); resumo(); }; d.append(b);
+    c.append(botao(BASE + v.arquivo), t, d); cards.push([c, v.nome]); document.getElementById('jogador').append(c); }
+}).catch(() => {});
 fetch(BASE + 'amostras/extras.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((m) => { if (!m) return;
   for (const g of m.grupos) for (const v of g.vozes){ if (!v.arquivo) continue; const c = el('div', 'card'), t = el('div');
     t.append(el('div', 'nome', v.nome), el('div', 'meta', g.grupo + ' · ' + (v.sotaque || 'sotaque não informado')));
@@ -127,7 +139,7 @@ fetch(BASE + 'manifest.json', { cache: 'no-store' }).then((r) => r.ok ? r.json()
 document.getElementById('copiar').onclick = async (ev) => {
   const f = Object.keys(escolha).filter((k) => escolha[k] === 'fica'), s = Object.keys(escolha).filter((k) => escolha[k] === 'sai');
   const parte = (sec) => { const ns = secoes[sec] || [], fi = ns.filter((n) => escolha[n] === 'fica'), sa = ns.filter((n) => escolha[n] === 'sai'), sm = ns.filter((n) => !escolha[n]); return `${sec.toUpperCase()}: ficam ${fi.join('; ') || 'nenhuma'}; saem ${sa.join('; ') || 'nenhuma'}` + (sec === 'reservas da biblioteca' || sec === 'mais vozes' ? '' : `; sem marca ${sm.join('; ') || 'nenhuma'}`) + '.'; };
-  const txt = 'Vozes da Paulista. ' + ['dez vozes', 'idosos', 'mais vozes', 'reservas da biblioteca'].map(parte).join(' ');
+  const txt = 'Vozes da Paulista. VOZ DO JOGADOR: ' + (vozJog || 'nenhuma marcada') + '. ' + ['dez vozes', 'idosos', 'mais vozes', 'reservas da biblioteca'].map(parte).join(' ');
   try { await navigator.clipboard.writeText(txt); ev.target.textContent = 'Copiado'; } catch (e) { prompt('Copie o texto:', txt); }
   setTimeout(() => { ev.target.textContent = 'Copiar minha escolha'; }, 1800);
 };
