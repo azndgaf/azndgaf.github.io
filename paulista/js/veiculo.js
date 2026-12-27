@@ -16,10 +16,10 @@ export const FICHAS = {
   'onibus-ecoss':         { massa: 13500, torque: 1050, rpmMax: 2600, final: 5.6, cv: 280, tracao: 't', marchas: [6.6, 3.7, 2.2, 1.45, 1, .75], freio: 14000 },
   'micro-micruss':        { massa: 7200, torque: 560, rpmMax: 2800, final: 4.9, cv: 160, tracao: 't', marchas: [5.6, 3.1, 1.9, 1.3, 1, .78], freio: 8000 },
 };
-// Suspensão (recado DN, campo/dirigibilidade-e-motos.md, seção 1): curso total de 18 cm no carro de passeio e 22 cm no SUV, mola de 1,35 Hz, amortecimento de 0,6 do crítico,
-// barra estabilizadora nos dois eixos, roda testada por cilindro. O carro parado fica com 8 cm de curso para cima e o resto para baixo (a mola tem pré-carga para isso).
-export const AJUSTE = { hz: 1.35, amort: .6, susMin: .13, curso: .18, cursoAlto: .22, sobe: .08, esterco: .61, passos: 1, vySobe: 1.0 };
-const ASSENTO = 9.81 / Math.pow(2 * Math.PI * AJUSTE.hz, 2);        // quanto a mola cederia só com o peso do carro, sem pré-carga (m)
+// Suspensão (recado DN, campo/dirigibilidade-e-motos.md, seção 1): curso total de 18 cm no carro de passeio e 22 cm no SUV, mola de 1,35 Hz, amortecimento de 0,5 do crítico,
+// barra estabilizadora nos dois eixos, roda testada por cilindro. O carro parado fica com 10 cm de curso para cima e o resto para baixo (a mola tem pré-carga para isso).
+export const AJUSTE = { hz: 1.35, amort: .5, susMin: .13, curso: .18, cursoAlto: .22, sobe: .1, esterco: .61, passos: 1, vySobe: .6, giraMax: .7 };
+const assento = () => 9.81 / Math.pow(2 * Math.PI * AJUSTE.hz, 2);        // quanto a mola cederia só com o peso do carro, sem pré-carga (m)
 
 export class MundoV {
   constructor(Jolt){
@@ -72,7 +72,7 @@ export class Carro {
     const pesado = F.massa > 5000, freio = F.freio || 1700;
     ord.forEach((r, i) => { const w = new J.WheelSettingsWV(), frente = i < 2;
       w.mPosition = new J.Vec3(r[0], r[3] + repouso, r[2]); w.mSuspensionDirection = new J.Vec3(0, -1, 0); w.mSteeringAxis = new J.Vec3(0, 1, 0); w.mWheelUp = new J.Vec3(0, 1, 0); w.mWheelForward = new J.Vec3(1, 0, 0);
-      w.mRadius = r[3]; w.mWidth = pesado ? .28 : .185; w.mSuspensionMinLength = AJUSTE.susMin; w.mSuspensionMaxLength = susMax; w.mSuspensionPreloadLength = Math.max(0, ASSENTO - (susMax - repouso)); w.mSuspensionSpring.mFrequency = AJUSTE.hz; w.mSuspensionSpring.mDamping = AJUSTE.amort;
+      w.mRadius = r[3]; w.mWidth = pesado ? .28 : .185; w.mSuspensionMinLength = AJUSTE.susMin; w.mSuspensionMaxLength = susMax; w.mSuspensionPreloadLength = Math.max(0, assento() - (susMax - repouso)); w.mSuspensionSpring.mFrequency = AJUSTE.hz; w.mSuspensionSpring.mDamping = AJUSTE.amort;
       w.mMaxSteerAngle = frente ? AJUSTE.esterco : 0; w.mMaxBrakeTorque = freio * (frente ? 1 : .55); w.mMaxHandBrakeTorque = frente ? 0 : freio * 1.6; w.mInertia = pesado ? 9 : .9;
       vs.mWheels.push_back(w); });
     const c = new J.WheeledVehicleControllerSettings(); c.mEngine.mMaxTorque = F.torque; c.mEngine.mMinRPM = pesado ? 600 : 850; c.mEngine.mMaxRPM = F.rpmMax; c.mEngine.mInertia = pesado ? 2.5 : .18;
@@ -97,8 +97,10 @@ export class Carro {
     const alvo = lado * lim, taxa = (Math.abs(alvo) < Math.abs(this.dir) ? 3.2 : 1.9) * dt; this.dir += Math.max(-taxa, Math.min(taxa, alvo - this.dir));
     this.ctl.SetDriverInput(frente, this.dir, freio, mao ? 1 : 0); this.m.bi.ActivateBody(this.corpo.GetID());
     const lv = this.corpo.GetLinearVelocity(), vx = lv.GetX(), vz = lv.GetZ(), sp = Math.hypot(vx, vz);
-    // limite de impulso vertical: a quina da guia nunca lança o carro para cima mais depressa do que 1 m/s
-    if (lv.GetY() > AJUSTE.vySobe){ this.tmp.Set(vx, AJUSTE.vySobe, vz); this.m.bi.SetLinearVelocity(this.corpo.GetID(), this.tmp); }
+    // limite de impulso vertical: a quina da guia nunca lança o carro para cima mais depressa do que 0,6 m/s até 50 km/h
+    if (sp < 14){ // até 50 km/h a guia não pode jogar o nariz para cima nem deitar o carro de uma vez: o giro em torno dos eixos deitados tem teto (acima disso pode voar)
+      const av = this.corpo.GetAngularVelocity(), wx = av.GetX(), wz = av.GetZ(), g = Math.hypot(wx, wz); if (g > AJUSTE.giraMax){ const k = AJUSTE.giraMax / g; this.tmp.Set(wx * k, av.GetY(), wz * k); this.m.bi.SetAngularVelocity(this.corpo.GetID(), this.tmp); } }
+    if (lv.GetY() > AJUSTE.vySobe && sp < 14){ this.tmp.Set(vx, AJUSTE.vySobe, vz); this.m.bi.SetLinearVelocity(this.corpo.GetID(), this.tmp); }
     if (sp > .05){ const f = .6 * this.cda * sp * sp + this.F.massa * 9.81 * .013 * Math.min(1, sp / .5); this.tmp.Set(-vx / sp * f, 0, -vz / sp * f); this.corpo.AddForce(this.tmp); }
   }
   // teclas W e S como num jogo: W acelera; S freia e, parado, engata a ré; W com o carro indo de ré freia

@@ -1,9 +1,9 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS } from './shared.js?v=48';
-import { OSM } from './osm.js?v=48';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=48';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS } from './shared.js?v=49';
+import { OSM } from './osm.js?v=49';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=49';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=48';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=49';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -785,7 +785,7 @@ export function buildCity(scene, camera){
     }
     for (let x = -288; x <= 288; x += 64){
       const bx = x + 14; if (inStreet(bx, s) || inStreet(bx + 3, s) || METRO.some(([m, ms]) => ms === s && Math.abs(m - bx) < 9) || stops.some(([m, ms]) => ms === s && Math.abs(m - bx) < 9) || BANCAS.some(([m, ms]) => ms === s && Math.abs(m - bx) < 6)) continue;
-      for (let k = 0; k < 4; k++){ const rx = bx + k * .85; for (const dz of [-.33, .33]) add('steel', cyl(.022, .022, .8, 6), rx, .55, s * 15.5 + dz); add('steel', box(.045, .045, .7), rx, .95, s * 15.5); }
+      for (let k = 0; k < 4; k++){ const rx = bx + k * .85; boxes.push([rx - .04, rx + .04, s * 15.5 - .37, s * 15.5 + .37, .88]); for (const dz of [-.33, .33]) add('steel', cyl(.022, .022, .8, 6), rx, .55, s * 15.5 + dz); add('steel', box(.045, .045, .7), rx, .95, s * 15.5); }
       // placa de trânsito
       const px = x + 26; if (!inStreet(px, s)){ add('plain', cyl(.035, .035, 2.9, 6), px, 1.6, s * 14.25); const dg = new THREE.CylinderGeometry(.3, .3, .025, 24); dg.rotateZ(Math.PI / 2); add('signE', dg, px, 2.75, s * 14.25); }
     }
