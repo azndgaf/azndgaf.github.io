@@ -297,6 +297,31 @@
    "lado": -1,
    "tipo": "lobby",
    "frente": 25,
+   "corpos": [
+    {
+     "x0": -244,
+     "x1": -206,
+     "prof": 13,
+     "alt": 6,
+     "andares": 1,
+     "forma": "caixa",
+     "janela": "fita",
+     "cor": "creme",
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": -240,
+     "x1": -212,
+     "recuo": 15,
+     "prof": 24,
+     "alt": 49,
+     "andares": 14,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
    "nota": "pavilhão baixo e torre de vidro marrom; quiosque de teto vermelho na calçada"
   },
   {
@@ -339,6 +364,37 @@
    "extras": [
     "marquise_marrom"
    ],
+   "corpos": [
+    {
+     "x0": -87.5,
+     "x1": -60.5,
+     "prof": 28,
+     "alt": 15,
+     "andares": 3,
+     "forma": "caixa",
+     "janela": "fita",
+     "cor": "granito_marrom",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4,
+      "cor": "granito_marrom"
+     },
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": -85,
+     "x1": -63,
+     "recuo": 6,
+     "prof": 20,
+     "de": 15,
+     "alt": 62,
+     "andares": 14,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "medida": "altura estimada"
+    }
+   ],
    "nota": "torre de vidro bronze sobre embasamento com marquise marrom a 6 m, 4 m de balanço"
   },
   {
@@ -351,7 +407,32 @@
    "extras": [
     "marquise_marca"
    ],
-   "nota": "loja de departamento de moda em dois andares, marquise contínua a 4,5 m, nome nas duas pontas"
+   "corpos": [
+    {
+     "x0": 133.5,
+     "x1": 181.5,
+     "prof": 30,
+     "alt": 9.4,
+     "andares": 2,
+     "forma": "caixa",
+     "janela": "vitrine",
+     "cor": "creme",
+     "medida": "pelo levantamento (dois andares, cerca de 9 m)"
+    },
+    {
+     "x0": 150,
+     "x1": 180,
+     "recuo": 9,
+     "prof": 19,
+     "de": 9.4,
+     "alt": 85,
+     "andares": 25,
+     "forma": "torre",
+     "janela": "varanda",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "loja de departamento de moda em dois andares de vitrine, marquise contínua a 4,5 m com 1,2 m de espessura, nome nas duas pontas; torre residencial recuada em cima"
   },
   {
    "x0": 191,
@@ -359,15 +440,55 @@
    "lado": -1,
    "tipo": "classica",
    "frente": 22,
+   "corpos": [
+    {
+     "x0": 192,
+     "x1": 203,
+     "prof": 30,
+     "alt": 60,
+     "andares": 17,
+     "forma": "torre",
+     "janela": "quadrada",
+     "cor": "branco",
+     "base": {
+      "tipo": "classica",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 206,
+     "x1": 223,
+     "prof": 28,
+     "alt": 30,
+     "andares": 8,
+     "forma": "torre",
+     "janela": "quadrada",
+     "cor": "creme",
+     "base": {
+      "tipo": "classica",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
    "nota": "torre estreita clara e torre clássica bege"
   },
   {
    "x0": 226,
-   "x1": 248,
+   "x1": 250,
    "lado": -1,
-   "tipo": "lojas",
-   "frente": 22,
-   "nota": "casarão histórico branco de 2 andares, hoje lanchonete (pendente: ainda é um prédio comum no jogo)"
+   "tipo": "casa",
+   "frente": 28.5,
+   "corpos": [],
+   "extras": [
+    "casarao"
+   ],
+   "recuo_tem": [
+    "jardim",
+    "gradil"
+   ],
+   "nota": "casarão eclético branco de 2 andares, isolado no lote: balaustrada, colunas na entrada, janelas altas, jardim com gradil. Medidas estimadas (contorno do mapa: 22 m de frente, 9 m de altura)"
   }
  ]
 }

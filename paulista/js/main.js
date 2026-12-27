@@ -1,12 +1,12 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=24';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=24';
-import { makeEnv, MODES } from './env.js?v=24';
-import { assetsReady } from './assets.js?v=24';
-import { buildCity, vents, updateTrees } from './city.js?v=24';
-import { makeGround } from './ground.js?v=24';
-import { makeAtmosphere } from './atmos.js?v=24';
-import { makeLife } from './life.js?v=24';
+import { makeSunShadow } from './shadow.js?v=25';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=25';
+import { makeEnv, MODES } from './env.js?v=25';
+import { assetsReady } from './assets.js?v=25';
+import { buildCity, vents, updateTrees } from './city.js?v=25';
+import { makeGround } from './ground.js?v=25';
+import { makeAtmosphere } from './atmos.js?v=25';
+import { makeLife } from './life.js?v=25';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
