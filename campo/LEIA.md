@@ -1,0 +1,32 @@
+# Levantamento de campo
+
+Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View e o mapa. É a camada de acabamento que entra por cima do mapa gerado por dados abertos.
+
+## Regras
+
+- É só referência de forma, medida, material e cor da arquitetura. **Nenhuma imagem do Google é guardada aqui** nem vira textura.
+- Marcas de empresa não são registradas: no jogo elas são fictícias, com cores próprias. Museu, parque, metrô e órgãos públicos mantêm o nome.
+- Mural e grafite entram como "há um mural aqui"; a arte no jogo é original.
+- Medidas são estimativas pela proporção com portas e pessoas. A posição final de cada lote vem dos contornos do mapa aberto.
+
+## Arquivos
+
+| Arquivo | Conteúdo | Cobertura |
+|---|---|---|
+| `paulista.json` | Avenida Paulista, lote a lote, dos dois lados | de 300 m antes do MASP até 790 m depois, sentido Consolação |
+| `PENDENTE.md` | O que falta levantar, na ordem | |
+
+## Formato de um lote
+
+- `rua`, `lado` (`par` ou `impar`)
+- `x0_m`, `x1_m`: começo e fim do lote em metros ao longo do eixo da rua, a partir da origem dada em `georreferencia`
+- `centro_lat`, `centro_lng`: coordenada aproximada do meio do lote, para achar no mapa
+- `tipo`: o que é o térreo ou o lote (torre recuada, loja, parque, rua transversal...)
+- `tem_loja_de_rua`: se há loja abrindo para a calçada
+- `descricao`: forma, altura, material, cor, marquise, o que há no recuo e na calçada
+- `visto_em`: data da observação
+- `confianca`: `alta` (visto de perto), `media` (visto do eixo da rua), `baixa` (visto de longe ou encoberto)
+
+## Como consultar
+
+No repositório do jogo: `git fetch origin campo` e `git show origin/campo:campo/paulista.json`.
