@@ -47,3 +47,6 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 No repositório do jogo: `git fetch origin campo` e `git show origin/campo:campo/paulista.json`.
 | `dirigibilidade-e-motos.md` | Carro quicando na guia, dirigibilidade, motos pilotáveis (3 tipos, nomes fictícios) |
 | `rodas-medidas.md` e `ferramentas/roda_check.py` | Medida do desalinhamento de cada roda em cada modelo (Voyage: dianteiras esterçadas 30° na origem) e conserto |
+| `distancia-e-sumico.md` | Carros ao longe: degraus de modelo, troca sem corte, sumiço distante |
+| `expansao-cidade.md` | Ordem para expandir: blocos, Consolação, Brigadeiro, Paraíso, Augusta |
+| `qualidade-blender.md` | Esteira do Blender: capacete, carros, texturas assadas, portão de qualidade |

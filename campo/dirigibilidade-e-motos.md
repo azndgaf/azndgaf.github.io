@@ -60,3 +60,16 @@ Nomes de marca fictícia (o Victor pode trocar):
 Modelos 3D: procurar CC BY ou CC0 (ainda não procurei); o que não houver, modelar no Blender do repositório. Som por modelo conforme `som.md` (monocilíndrico pequeno, scooter com chiado de correia, bicilíndrico de giro alto).
 
 Página de teste: `?teste=moto&modelo=pup|burgues|shinobi`, com slalom de cones e uma guia.
+
+## 4. Freio de mão e drift (pedido do Victor, 27/12, 16:42)
+
+O freio de mão já existe (Espaço; torque só atrás em `veiculo.js:76`), mas não vira drift: não há curva própria de aderência do pneu no código, então a traseira trava e o carro só para.
+
+- **Curva lateral por pneu**: pico perto de 8 graus de deriva, caindo para 75% do pico a 25 graus e 65% a 45 graus. Traseira com o freio de mão puxado: 45% da aderência lateral, voltando ao normal em 0,35 s ao soltar.
+- **Entrar**: Espaço com volante virado acima de 35 km/h, transferência de peso (soltar o acelerador no meio da curva) ou potência nos carros de tração traseira.
+- **Segurar**: o volante busca sozinho até 60% do contraesterço necessário e o jogador faz o resto; o acelerador controla o ângulo. Tração dianteira gira e se alinha ao acelerar; tração traseira sustenta.
+- **Sair**: ao soltar, a traseira retoma sem chicotear (amortecimento do giro crescente abaixo de 10 graus).
+- **Efeitos**: marca de pneu no asfalto conforme a deriva e a carga da roda, fumaça no seco, leque de água no molhado, som que sobe com a deriva, câmera que acompanha a direção do movimento.
+- Freio de mão parado segura o carro na ladeira.
+- **Critério** (pista seca, HB20): a 50 km/h, volante no batente e Espaço por 0,8 s giram o carro entre 80 e 120 graus sem capotar; a 60 km/h dá para manter de 15 a 35 graus de deriva por 3 s num carro de tração traseira; soltando tudo, alinha em menos de 1,5 s. Curva normal a 40 km/h sem Espaço não escapa no seco.
+- Página: `?teste=drift`, pátio vazio com cones e leitura do ângulo de deriva.
