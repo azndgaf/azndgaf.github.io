@@ -68,4 +68,5 @@ Protótipo 3 (20:35): a munição do título agora é `municao-762.png` (348x186
 
 20:34: o Victor tirou o "011" depois de São Paulo. O subtítulo é só "São Paulo", na largura do título.
 
-20:34, decisão final do Victor: o título é SÓ "Cr1me Hed1ondo" com as munições. Sem "São Paulo", sem 011 e sem o 0 em cima.
+
+20:35, versão que vale: "Cr1me Hed1ondo" com as munições, "São Paulo" embaixo na largura do título, sem o 011 no fim. O 0 em contorno acima das balas continua.
