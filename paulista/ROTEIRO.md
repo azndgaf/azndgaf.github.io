@@ -35,7 +35,24 @@ seção 8.
 | 11 | Direção para pessoas e para veículos; fontes de carros; decisão de liberar as réplicas | registrado (PROMPT-MESTRE.md, seções 4 e 5) |
 | 12 | Hiper-realismo de perto como requisito; pipeline de pessoas com Blender headless | registrado (regra 8 e seção 4 do PROMPT-MESTRE); execução na fase 3 |
 | 13 | PROMPT-MESTRE.md como documento único, e ROTEIRO.md alinhado a ele | feito |
-| 14 | Ferramentas de teste sem mouse | feito (fase 1) |
+| 14 | Ferramentas de teste sem mouse | feito (fase 1), conferido |
+| 15 | Mapa do nº 620 ao 2100, com as âncoras conferidas | registrado (PROMPT-MESTRE, seção 3); fase 9 |
+| 16 | Colisão em tudo | registrado (seção 7); completa na fase 7, e o que nascer antes já nasce com colisor |
+| 17 | Texturas: densidade mínima, itens obrigatórios por superfície, KTX2 | registrado (seção 12); fase 2 |
+| 18 | Letreiros com alturas, formatos e técnicas variados | registrado (seção 4); fase 5 |
+| 19 | Orçamento por quadro: 300 draw calls, 2 mi de triângulos, 12 ms de GPU, 2 MP | registrado (seção 13); teto de 2 MP feito |
+| 20 | Critério de aceite de cada etapa | registrado (seção 14) |
+| 21 | Controles padrão | registrado (seção 8); entram com as ações do jogador |
+| 22 | Ao vivo com movimento por dia e hora, eventos.json e trânsito medido se houver fonte gratuita | registrado (seção 10); fase 10; pesquisa de fontes na seção 10 deste roteiro |
+| 23 | Pessoas: prioridade em pele, roupa, andar e figurino; fontes (Ara 3D Gen primeiro) | registrado (seção 5); fase 3 |
+| 24 | Física de verdade: veículos e ragdoll ativo, um motor só, protótipos isolados | registrado (seção 7); fases 3b e 8 |
+| 25 | Regra: usar o que existe pronto e hiper-realista com licença livre | registrado (regra 9) |
+| 26 | Levantamento ampliado de assets prontos | registrado (seção 16) |
+| 27 | Referências da Prefeitura e da imprensa (calçada, mobiliário, parques, ônibus, sinalização) | registrado (seção 4) |
+| 28 | Caminho de expansão: grade da cidade, chunks, manifestos, três anéis, chunk de teste | registrado (seção 15 e ARQUITETURA.md); fase 11 |
+| 29 | Metrô funcional detalhado (substitui o resumo do pedido 6) | registrado (seção 8); fase 9 |
+| 30 | Nada só com cor; 4K onde der; contadores no painel | registrado (seção 12); contadores feitos; fase 2 em diante |
+| 31 | Volumétricos de verdade | registrado (seção 12); fase 2 |
 
 ---
 
@@ -52,7 +69,7 @@ seção 8.
 | Trianon quase todo preto na noite seca | Os 14 postes dos caminhos passaram a iluminar chão, troncos e folhas; a noite sem nuvens ficou um pouco menos escura. |
 | Fps sem confiança por causa da aba | Benchmark (B) com aviso se a aba perder o foco; linha de status mostra "aba sem foco". |
 | Carros e motos são blocos | fase 4 |
-| Letreiros não conferidos de perto | setas giram a câmera; `?x=&z=&yaw=` leva a qualquer ponto |
+| Letreiros não conferidos de perto | setas giram a câmera; `?x=&z=&yaw=` leva a qualquer ponto. **Conferidos em 27/12** (Malha Fina, Banco Garoa, Alô Paulista Telecom, Banco Capivara, Hot Dog Prensadão, Boteco Saldo Zero): originais, legíveis, nenhum lembra marca real. Ainda denuncia: todos na mesma altura e no mesmo formato (fase 5), vitrines quase vazias (fase 7), pedestres rígidos (fase 3), lixeira e postes pretos chapados (etapa 2.9) |
 | Braço erguido sem guarda-chuva quando não chove | corrigido: sem chuva o braço desce |
 
 Ferramentas de teste (detalhe em ARQUITETURA.md):
@@ -64,55 +81,93 @@ Ferramentas de teste (detalhe em ARQUITETURA.md):
 - [x] Qualidade automática com aviso e trava
 
 ### Fase 2. Luz e materiais: **em andamento**
-- [x] 2.1 Luz de LED branco frio nos postes e céu noturno escuro com brilho urbano discreto (era alaranjado). Só cores: não muda o custo por quadro.
-- A etapa 2.2 mexe no shader do chão, que pesa no fps; por isso só entra depois do benchmark da fase 1, para haver número de comparação.
-- [ ] 2.2 Texturas PBR fotografadas no asfalto, na calçada e no vão (já baixadas), com quebra de repetição e máscara de umidade
+
+Teste da fase 1 que orientou esta fase (27/12, benchmark com a aba em foco, janela 1171×741,
+dpr 1,8, imagem de 2108×1334 a 100%): ver a seção 8. Conclusões do teste e o que foi feito:
+
+| Conclusão do teste | Etapa 2.0 (publicada, a medir) |
+|---|---|
+| 100% eram 2,8 megapixels, mais que 1080p | A imagem interna agora tem teto de 2,07 MP no Ultra (1,45 na Média, 0,95 na Baixa) em qualquer densidade de monitor; acima disso o navegador amplia, com filtro de nitidez. "100%" passou a significar isso. |
+| Em Baixa a GPU marcava 13 ms e o fps ficava em 31 a 38 | Ainda **sem explicação**. O painel agora mostra o tempo de CPU por quadro (lógica + envio do desenho) e a mediana do intervalo entre quadros, e o diagnóstico (Shift+B) desliga uma parte por vez. No renderizador sem placa de vídeo a CPU gasta 2 a 6 ms por quadro, o que não explica 30 ms; a suspeita é algo fora do que o timer mede (apresentação do quadro ou composição dos painéis com desfoque por cima da cena). Só a medição no PC do Victor decide. |
+| Olhar para o Trianon derruba para 20 fps a 60% | Folhagem refeita: luz por vértice em vez de por pixel, recorte por alpha test, pré-passe de profundidade, nível distante com 14 cartões em vez de 65, copas escondidas no fundo da mata não desenhadas, troncos e miolo com material simples, luz dos postes do parque num mapa pronto. No renderizador sem placa de vídeo o quadro dessa vista caiu de 2600 para 1680 ms (-35%); o ganho real precisa do benchmark. Isso é um paliativo: árvore de verdade com LOD e impostor entra na fase 5. |
+| Parque largo demais ou deslocado? | Não: é a convenção dos eixos. O x dos dados do OpenStreetMap é o inverso do x da cena. O parque vai de -118 a 45 nos dados e de -45 a 118 na cena; em `?x=92` (altura do nº 1670, lado ímpar) é parque mesmo, e o café, a chocolateria e a ótica ficam em x = -60 a -105 (nº 1518 a 1473). Para não confundir mais: `?num=1499` leva direto a um número, e o rótulo mostra a altura do número e o lado. |
+
+Etapas:
+- [x] 2.0 Desempenho: teto de resolução com nitidez, folhagem barata, CPU no painel, diagnóstico por partes. **Aguardando benchmark e diagnóstico.**
+- [x] 2.1 Postes em LED branco frio e céu noturno escuro (só cores)
+- [ ] 2.2 Texturas fotográficas no chão. Atenção à referência da Prefeitura: a calçada é placa grande de concreto moldado com filete de latão, então a textura de blocos baixada (`tex/calcada`) **não serve** para a calçada; usar concreto liso com juntas de latão. Asfalto com remendos, trincas, trilhas, óleo, bueiros em decal e faixas gastas; ciclovia desbotada com linha amarela, bordas brancas e pictogramas.
 - [ ] 2.3 HDRI nos reflexos (noite) e no céu (dia)
 - [ ] 2.4 Sombras em cascata no modo dia; sombra de contato e oclusão de ambiente em tela
 - [ ] 2.5 Letreiros e vitrines que iluminam a calçada e a rua
-- [ ] 2.6 Reflexo em tela (SSR) nas poças e fachadas
-- [ ] 2.7 Anti-aliasing (SMAA ou TAA), LUT de cor, profundidade de campo sutil
+- [ ] 2.6 Volumétricos: neblina que recebe a luz de cada fonte, névoa baixa, vapor, fumaça, raios de luz, nuvens com volume; custo em ms no painel
+- [ ] 2.7 Reflexo em tela (SSR) nas poças e fachadas
+- [ ] 2.8 Anti-aliasing (SMAA ou TAA), LUT de cor, profundidade de campo sutil
+- [ ] 2.9 Regra "nada só com cor": zerar a contagem de materiais sem textura fotográfica, começando por postes e lixeiras, prédios de fundo e copas (carros e pedestres nas fases 3 e 4). Hoje: 60 de 60.
+- [ ] KTX2 e versões por distância carregadas sob demanda
 - [x] Aberração cromática quase nula; ACES com exposição por modo
 
 ### Fase 3. Pessoas: pendente
-- [ ] Pipeline do LOD próximo: Blender headless no GitHub Actions, MPFB2/MakeHuman ou Vitruvian Project, GLB com LODs
-- [ ] Rocketbox convertido para LOD médio e distante; animações por retarget
-- [ ] Elenco, figurino, guarda-chuvas, acessórios, cachorro na guia
-- [ ] Animações e mistura; pés sem deslizar
-- [ ] Closes de rosto no relatório de cada etapa
+- [ ] Testar o Ara 3D Gen (`npx ara3d export --random 1-50 --formats glb`): licença, qualidade de perto, peso; se não servir, Blender headless com MPFB2 ou Vitruvian Project
+- [ ] Rocketbox convertido para LOD médio e distante
+- [ ] Caminhadas variadas (CMU Motion Capture, animações do gerador), pés sem deslizar, mistura suave
+- [ ] Figurino, guarda-chuvas, acessórios, cachorro na guia (lacuna: cachorro realista com animação ainda sem fonte)
+- [ ] Entrega: closes de rosto e trecho de caminhada de pelo menos seis pessoas
+
+### Fase 3b. Ragdoll ativo: pendente
+- [ ] Escolher o motor (Jolt ou Rapier), um só para tudo
+- [ ] Protótipo isolado: um personagem sendo empurrado, com endereço para teste
+- [ ] Integrar só nos personagens perto do jogador
 
 ### Fase 4. Veículos: pendente
 - [ ] Conferir licença modelo por modelo em `pedrosoandre/carros` (só CC BY) e retirar emblemas e nomes
 - [ ] Tela de créditos dentro do jogo
-- [ ] Frota, ônibus (alguns articulados), motos de entrega, táxis brancos, viaturas com identificação fictícia
-- [ ] Materiais, luzes, rodas, limpador, spray; LODs
+- [ ] Frota, táxis brancos, viaturas com identificação fictícia, motos (lacuna: moto realista ainda sem fonte)
+- [ ] Ônibus de 12 a 13,2 m, 15 m e articulado de 21 m, em pintura fictícia cinza (área central), sem logotipo oficial
+- [ ] Placas genéricas no formato Mercosul
+- [ ] Materiais, luzes, rodas, limpador; efeitos de chuva (spray, leque de água, rastro que seca, gotas no para-brisa)
 
 ### Fase 5. Vegetação, mobiliário, pichação e set dressing: pendente
-- [ ] Árvores com modelo de verdade; floreiras grandes de concreto com palmeiras
-- [ ] Mobiliário completo; ambulantes com guarda-sol amarelo; gradis do canteiro
-- [ ] Pixo e grafite originais, na densidade da avenida
-- [ ] Decalques de chão (remendos, óleo, faixas gastas)
+- [ ] Árvores prontas: modelos escaneados do Poly Haven reduzidos com LODs, EZ-Tree para variar espécies, impostor ao longe, vento
+- [ ] Objetos de rua prontos (Poly Haven, Urban Street Kit do grab3d, mint.gg), avaliados de perto
+- [ ] Canteiros com grade de contenção, lixeiras e porta-bitucas, floreiras e vasos grandes, ambulantes com guarda-sol amarelo, gradis do canteiro central
+- [ ] Sinalização no padrão brasileiro, semáforos com contador, placas azuis de rua
+- [ ] Letreiros variados: caixa luminosa, letra-caixa, neon, lona, adesivo na vitrine, totem, em alturas diferentes
+- [ ] Pixo e grafite originais; decalques de chão
 - Já existe em versão simples: bancas, entradas do metrô, pontos de ônibus, canteiros, bicicletários, placas, totens, base comunitária, posto de informações, estátua.
 
 ### Fase 6. Fidelidade dos hero assets: pendente
 - [ ] MASP: caixa de vidro com montantes escuros e laje de concreto aparente; vermelho só nos quatro pilares e nas duas vigas; desenhos curvos claros no piso do vão (hoje a fachada está em painéis creme, o que está errado)
 - [ ] Canteiro central: ciclovia vermelha com linha amarela e bordas brancas, gradis, postes altos de vários braços
 - [ ] FIESP; casarões com jardim e grade; nº 1811 como casarão baixo, colorido e recuado
-- [ ] Prédios: pele de vidro verde ou azulada, concreto em faixas, pedra bege, torres de antena treliçadas; silhuetas de fundo menos chapadas
+- [ ] Prédios: pele de vidro verde ou azulada, concreto em faixas, pedra bege, torres de antena treliçadas; prédios de fundo que hoje viram blocos na neblina
+- [ ] Trianon com árvores centenárias e esculturas; Parque Mário Covas com cerca de 5 mil m²
 
-### Fase 7. Interiores e portas, pelo menos 5 prédios: pendente
+### Fase 7. Interiores, portas e colisão completa, pelo menos 5 prédios: pendente
 - [ ] Vitrines com interior montado e visível da calçada (hoje são salas quase vazias)
-- [ ] Portas que abrem; entrar e sair
+- [ ] Portas com colisor móvel e gatilho de carregamento
+- [ ] Cápsula do jogador (0,35 m × 1,75 m, degrau de 0,30 m, pulo de 1 m, agachado 1,10 m); BVH do estático, grade dos móveis, camadas
+- [ ] Aceite: percorrer o trecho a pé, de carro e de drone sem atravessar nada, sem ficar preso e sem cair do mapa
 
-### Fase 8. Dirigir: pendente
-### Fase 9. Metrô entre as três estações: pendente (referências na seção 7)
-### Fase 10. Sistemas de mundo vivo e atividades: pendente
+### Fase 8. Dirigir, com física de veículos: pendente
+- [ ] Protótipo isolado: um carro num pátio molhado, com endereço para teste
+- [ ] Integração: entrar e sair, primeira e terceira pessoa, trânsito que reage, som
+
+### Fase 9. Metrô e extensão do mapa: pendente
+- [ ] Gerador de trecho pelo OpenStreetMap em workflow, do nº 620 ao 2100; divergências com o Google Maps anotadas aqui
+- [ ] Estações Trianon-MASP, Brigadeiro e Consolação; trem em escala real com dados de fonte oficial citados; embarque, viagem, freio de emergência, túnel a pé; operação nos dois sentidos (referências na seção 7)
+
+### Fase 10. Mundo vivo, movimento e eventos ao vivo, atividades: pendente
+- [ ] Perfis de movimento por dia da semana e hora, modulados por clima e feriados; nível de movimento na tela, com "medido" ou "estimado"
+- [ ] `eventos.json` com cada data confirmada em fonte oficial
+- [ ] Trânsito medido, se o Victor criar a conta gratuita (seção 10 deste roteiro)
+- [ ] Trânsito com IA, rotinas de pedestres, atividades, dinheiro e progresso
 - Em aberto, por decisão do Victor: tom da polícia, perseguição e nível de procurado.
-- [ ] Avenida aberta só para pedestres aos domingos e feriados
 
 ### Fase 11. Expansão: pendente
-- [x] ARQUITETURA.md
-- [ ] Gerador de trecho a partir do OpenStreetMap; chunks com streaming; registro de assets e marcas; hero assets por região
+- [x] ARQUITETURA.md, com a grade da cidade descrita
+- [ ] Chunk de teste da Alameda Santos, só com volumes, para validar grade e streaming
+- [ ] Chunks de 250 m com três anéis de carregamento; manifesto por bairro
+- [ ] Ordem: avenida inteira; paralelas e transversais; Jardins e Bela Vista; Paraíso e Higienópolis; Centro, Liberdade, Ibirapuera e Pinheiros
 
 ---
 
@@ -200,7 +255,14 @@ Só entram aqui números medidos no computador do Victor.
 | v2 | à mão | | 52 a 58 fps, resolução 60 a 77% |
 | v3 | à mão | 81 fps a 100% | 51 a 70 fps, resolução 64 a 77% (de frente para o MASP 51; vão 70 a 64%; FIESP 67 a 69%) |
 | marcas + Ao vivo | à mão, janela 1568×735, **aba possivelmente em segundo plano** | | 42 fps a 68% já em Média; 57 a 65 fps em Baixa (não confiável) |
-| fase 1 | benchmark (B) | a medir | a medir |
+| fase 1 | benchmark (B), aba em foco, janela 1171×741, dpr 1,8, imagem 2108×1334 | | Ultra 29 a 31 fps, GPU 25 a 32 ms, mínimo de 9 fps no Trianon; Média 30 a 33 fps, GPU 21 a 27 ms; Baixa 31 a 38 fps, GPU 12 a 14 ms |
+| fase 1 | à mão, Ultra travado, resolução automática, em frente ao MASP | | 58 fps a 68%; quadro 17,2 ms; pior 1% 33,3 ms; GPU 15,3 ms; 144 draw calls; 1,06 mi de triângulos |
+| fase 1 | à mão, olhando para o Trianon (`?x=92&z=-15&yaw=0`) | | 20 fps a 60% |
+| etapa 2.0 | benchmark e diagnóstico | a medir | a medir |
+
+Orçamento por quadro no Ultra: 300 draw calls, 2 milhões de triângulos, 12 ms de GPU, 2 MP.
+Situação medida na fase 1: 144 draw calls e 1,06 mi de triângulos (dentro); GPU 25 a 32 ms a
+2,8 MP (fora). A etapa 2.0 reduz os pixels em 26% no mesmo monitor e alivia a folhagem; falta medir.
 
 Comparação feita sem placa de vídeo entre a v3 e a versão atual, só como indício: o custo por
 quadro mudou entre -8% e +8% nos seis pontos testados. Não há sinal de regressão grande, mas
@@ -218,3 +280,22 @@ só o benchmark no computador do Victor decide.
 | 27/12/2026 | fase 1: ferramentas de teste e correções | benchmark; troca para Ao vivo; clique nos modos com `?mouse=livre`; Trianon na noite seca |
 | 27/12/2026 | PROMPT-MESTRE.md e roteiro realinhado | leitura |
 | 27/12/2026 | etapa 2.1: postes em LED branco frio e céu noturno escuro | comparar com a referência real: cor da luz e do céu |
+| 27/12/2026 | etapa 2.0: desempenho (teto de 1080p, folhagem, CPU no painel, diagnóstico) | benchmark (B) e diagnóstico (Shift+B) no Ultra; nitidez da imagem ampliada; árvores de perto |
+| 27/12/2026 | PROMPT-MESTRE ampliado (itens A a R), ARQUITETURA com a grade da cidade, contadores de textura no painel | leitura; painel (G) mostra memória de textura e materiais sem textura fotográfica |
+
+---
+
+## 10. Trânsito medido: o que existe de graça
+
+Levantamento de 27/12/2026, pelas páginas de preço dos próprios serviços. Nada foi contratado.
+
+| Serviço | Plano gratuito | O que o Victor precisaria criar | Serve? |
+|---|---|---|---|
+| TomTom Traffic Flow | A página de preços fala em 2.500 requisições por dia sem mapa, de graça e sem cartão de crédito; uma página mais nova de preços fala em cotas mensais por API (20 mil por mês para dados de fluxo por trecho). Conferir qual vale na hora de criar a conta. | Conta de desenvolvedor e uma chave | Sim: uma leitura a cada 10 minutos são 144 por dia, dentro das duas cotas |
+| HERE Traffic | 5.000 transações de trânsito por mês de graça; desde 2025 a conta de entrada exige cadastrar forma de pagamento | Conta com cartão cadastrado | Em volume, sim (uma leitura a cada 10 minutos dá cerca de 4.300 por mês); descartado por exigir cartão, que foge da regra de custo zero sem risco |
+| Waze | Não tem API pública | | Não |
+
+Forma segura, se o Victor criar a chave do TomTom: guardar em Secrets do repositório; um
+workflow agendado lê o fluxo da avenida e publica um `transito.json` pequeno; a página lê
+só esse arquivo. A chave nunca aparece no site. Sem a chave, o movimento é estimado por
+perfil de dia e hora, e a tela diz "estimado".

@@ -91,6 +91,19 @@ Fluxo de um quadro: `env.update` (ambiente) → relâmpago → jogador → `life
 - **Estado do tempo** (`env.js`): altura e azimute do sol, nuvens, chuva, chão molhado, vento, neblina, trovoada. Tudo o que a cena mostra é derivado desse estado.
 - **Assets baixados** (`assets/manifest.json`): um registro por arquivo, com origem, autor e licença.
 
+## Caminho de expansão: a grade da cidade
+
+Decidido pelo Victor em 27/12/2026 e ainda **não implementado**; fica aqui para que nada
+novo seja construído contra isso.
+
+- **Grade**: plano métrico local ancorado no MASP (leste e norte, em metros), dividido em chunks quadrados de tamanho fixo (250 m como referência). Identificador do chunk pela posição na grade, por exemplo `c_+02_-01`.
+- **Arquivo por chunk**: `dados/<id>.json` com prédios, ruas, pontos, árvores e mobiliário, sempre gerado pelo mesmo script a partir do OpenStreetMap.
+- **Sistema da avenida** (x ao longo, z atravessado, girado 312 graus em relação ao norte): passa a ser só uma transformação sobre a grade, usada pelo que é próprio da Paulista (numeração, canteiro, postes).
+- **Manifesto por bairro**: limites, hero assets, registro de marcas, perfil de movimento por horário, checklist de fidelidade.
+- **Três anéis de carregamento**: perto com tudo; meio com LODs e sem interiores; longe só com volumes e luzes.
+- **Prova do caminho**: um chunk de teste da Alameda Santos, só com volumes, para validar grade e streaming antes de qualquer bairro novo.
+- **Ordem**: avenida inteira (Praça Oswaldo Cruz à Rua da Consolação); paralelas e transversais imediatas; Jardins e Bela Vista; Paraíso e Higienópolis; Centro, Liberdade, Ibirapuera e Pinheiros. Um bairro só abre quando o anterior fecha com benchmark dentro do orçamento e checklist conferido.
+
 ## Preparação para crescer (pedido 7)
 
 O que já ajuda:

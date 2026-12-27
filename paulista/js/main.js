@@ -352,7 +352,23 @@ function gpuEnd(){
   }
 }
 function setDebug(on){ debugOn = on; $('dbg').style.display = on ? 'block' : 'none'; }
+// memória de textura em uso (estimada) e quantos materiais ainda não usam textura fotográfica (regra: tem de chegar a zero)
+let tex = { bytes: 0, flat: 0, total: 0 }, texAt = -1e9;
+function texStats(){
+  const seen = new Set(), mats = new Set(); let bytes = 0, flat = 0;
+  scene.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of (Array.isArray(o.material) ? o.material : [o.material])){
+      if (!m || mats.has(m) || m.colorWrite === false) continue; mats.add(m); let foto = false;
+      const add = (t) => { if (!t || !t.isTexture) return; if (t.userData.foto) foto = true; if (seen.has(t)) return; seen.add(t); const im = t.image || {}; bytes += (im.width || 0) * (im.height || 0) * 4 * (t.generateMipmaps ? 1.33 : 1); };
+      for (const k in m){ const v = m[k]; if (v && v.isTexture) add(v); } if (m.uniforms) for (const k in m.uniforms) add(m.uniforms[k].value);
+      if (!foto) flat++;
+    }
+  });
+  tex = { bytes, flat, total: mats.size };
+}
 function debugText(){
+  if (performance.now() - texAt > 2000){ texAt = performance.now(); texStats(); }
   const i = renderer.info, sz = renderer.getDrawingBufferSize(new THREE.Vector2()), sorted = frameMs.slice().sort((a, b) => a - b), n = sorted.length || 1;
   const avg = sorted.reduce((a, b) => a + b, 0) / n, p99 = sorted[Math.min(n - 1, Math.floor(n * .99))] || 0, med = sorted[Math.floor(n / 2)] || 0;
   $('dbg').textContent = [
@@ -361,6 +377,7 @@ function debugText(){
     `intervalo entre quadros: mediana ${med.toFixed(1)} ms${desligadas.length ? ' · DESLIGADO: ' + desligadas.join(', ') : ''}`,
     `draw calls ${dbgCalls} · triângulos ${(dbgTris / 1e6).toFixed(2)} mi`,
     `geometrias ${i.memory.geometries} · texturas ${i.memory.textures} · programas ${i.programs ? i.programs.length : '?'}`,
+    `memória de textura ≈ ${(tex.bytes / 1048576).toFixed(0)} MB (estimativa, sem os alvos de renderização) · materiais sem textura fotográfica: ${tex.flat} de ${tex.total}`,
     `imagem ${sz.x}×${sz.y} (${Math.round(resScale * 100)}%) · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio}`,
     `preset ${QNAME[quality]} ${manualQ ? 'travado' : 'auto'} · modo ${env.mode}`,
     `x ${P.x.toFixed(1)} · y ${P.y.toFixed(1)} · z ${P.z.toFixed(1)} · yaw ${deg(yaw)}° · pitch ${deg(pitch)}° · altura do nº ${Math.round(1578 + P.x)}`,
