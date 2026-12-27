@@ -9,6 +9,8 @@ O Victor pediu (27/12, 15:08) para eu juntar um lote considerável antes de mand
 4. **Menos gente, mais vida** (`vida-na-rua.md`): baixar o máximo de 900 para 450 no trecho, 15 a 25% das pessoas em concentrações sorteadas por visita (fila de banco, lotérica, carrinho de comida, ponto de ônibus, skatistas, artista de rua, manifestação como evento raro), variação por pessoa em cima do mesmo avatar, jeitos de andar e grupos.
 
 ## Aguardando o Victor
-- Escolha da voz do personagem na `vozes.html` (prazo do crédito: 4/1/2027).
 - Opinião sobre a v42: comportamentos frequentes ou raros demais.
 - Conferência de perto do amassado e da pessoa caída da v41.
+
+## Já resolvido fora do lote
+- Voz do personagem: o Victor escolheu MarcusAlemao - Warm, Casual (27/12, 15:23); enviado no recado DK.
