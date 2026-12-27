@@ -24,6 +24,7 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 | `primeira-pessoa-controles-radio.md` | Primeira pessoa com corpo, mira e mouse, rádio do carro e aplicativo de música | o jogo |
 | `fisica-musculos.md` | Músculos, equilíbrio, limites anatômicos, formas de colisão, custo e conserto dos pontos fracos da v39 | o jogo |
 | `dano-veiculos.md` | Carro em peças independentes, lataria que amassa por energia e rigidez, dano funcional, etapas e testes | o jogo |
+| `som.md` | Som de motor por modelo e por carro, buzinas únicas, pneu, batida, espaço e custo | o jogo |
 | `PENDENTE.md` | O que falta levantar, na ordem | |
 
 ## Formato de um lote
