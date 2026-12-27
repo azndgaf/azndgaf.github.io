@@ -58,6 +58,10 @@
    },
    "fem": {
     "cq2": "Tudo na paz, meu. Obrigada por perguntar."
+   },
+   "ganho": {
+    "m": 1.27,
+    "f": 0.81
    }
   },
   {
@@ -118,6 +122,10 @@
    "fem": {
     "cm": "Tô varada de fome. Vou agora mesmo.",
     "vb": "É coisa boa. Eu mesma uso."
+   },
+   "ganho": {
+    "m": 1.73,
+    "f": 0.93
    }
   },
   {
@@ -175,7 +183,11 @@
     "vb": "É ótimo! Se não gostar, volta aqui.",
     "vt": "Cinco anos! Conheço todo mundo."
    },
-   "fem": {}
+   "fem": {},
+   "ganho": {
+    "m": 1.46,
+    "f": 1.04
+   }
   },
   {
    "id": "g04",
@@ -227,7 +239,11 @@
     "dq2": "Falou! Até a próxima.",
     "df": "Vai lá, vai."
    },
-   "fem": {}
+   "fem": {},
+   "ganho": {
+    "m": 0.9,
+    "f": 0.97
+   }
   },
   {
    "id": "g05",
@@ -282,6 +298,10 @@
    "fem": {
     "ct": "O dia cansa mais quando a gente é velha.",
     "cb": "Acordo cedo desde menina. É costume."
+   },
+   "ganho": {
+    "m": 1.19,
+    "f": 1.85
    }
   },
   {
@@ -337,6 +357,10 @@
    "fem": {
     "cq1": "Tudo em ordem, obrigada. E com você?",
     "ss2": "Reconhecer o erro é raro. Obrigada."
+   },
+   "ganho": {
+    "m": 0.55,
+    "f": 2.3
    }
   },
   {
@@ -389,7 +413,11 @@
     "dq2": "Valeu. Até.",
     "df": "Uhum."
    },
-   "fem": {}
+   "fem": {},
+   "ganho": {
+    "m": 1.55,
+    "f": 1.18
+   }
   },
   {
    "id": "g08",
@@ -443,6 +471,10 @@
    },
    "fem": {
     "ss2": "Obrigada por falar. Desculpa aceita."
+   },
+   "ganho": {
+    "m": 1.3,
+    "f": 1.63
    }
   },
   {
@@ -496,6 +528,9 @@
    },
    "fem": {
     "vt": "Desde menina! Aprendi com meu tio."
+   },
+   "ganho": {
+    "m": 0.85
    }
   },
   {
@@ -550,6 +585,10 @@
    },
    "fem": {
     "ss1": "Sem problema. Obrigada por dizer."
+   },
+   "ganho": {
+    "m": 1.01,
+    "f": 1.84
    }
   },
   {
@@ -607,7 +646,11 @@
     "vb": "Se fosse ruim, eu já tinha mudado de ponto.",
     "vt": "Tempo demais. Essa calçada já me conhece."
    },
-   "fem": {}
+   "fem": {},
+   "ganho": {
+    "m": 0.7,
+    "f": 1.32
+   }
   }
  ]
 }

@@ -1,0 +1,37 @@
+// Teste da v51: diálogo em até três etapas (js/dialogo.js), voz única por pessoa, sem repetição, limites, pensamentos. Uso: node dlg.mjs [jogador|jogadora]
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = process.env.DIR_JOGO || '/home/claude/paulista', quem = process.argv[2] || 'jogador', porta = 8880 + Math.floor(Math.random() * 100), pedidos = [];
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.json': 'application/json', '.opus': 'audio/ogg' };
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ if (f.includes('/voz/')) pedidos.push('404 ' + path.basename(f)); r.writeHead(404); r.end(); } else { if (f.endsWith('.opus')) pedidos.push(path.basename(f)); r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(porta);
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+const page = await browser.newPage({ viewport: { width: 1171, height: 741 } }); const erros = []; let ruins = 0;
+page.on('pageerror', (e) => erros.push(e.message));
+await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/(three@0\.160\.0|jolt-physics@1\.1\.2)\/(.*)$/);
+  if (m) return route.fulfill({ path: path.join('/home/claude/paulista/node_modules', m[1].split('@')[0], m[2]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:' + porta)) return route.continue(); return route.abort(); });
+await page.goto(`http://localhost:${porta}/index.html?q=low&modo=sol&hora=15&x=-150&z=19.4&yaw=90&mouse=livre&res=50&personagem=${quem}`);
+const E = (f, a) => page.evaluate(f, a), diz = (ok, t, d) => { if (!ok) ruins++; console.log(ok ? 'OK  ' : 'FALHOU', t, JSON.stringify(d).slice(0, 420)); };
+await page.waitForFunction(() => window.__dbg && window.__dbg.life.people && window.__dbg.life.people.assado && window.__dbg.life.cars, null, { timeout: 400000 });
+await page.screenshot({ path: 'out/dlg_0.png' }); await page.click('#go'); await page.waitForTimeout(1500);
+diz(await E(() => window.__dialogo.est.prontos === 1 && window.__dialogo.est.personagem), 'textos carregados, personagem ' + quem, await E(() => window.__dialogo.est));
+const chega = (n) => E((n) => { const L = window.__dbg.life, P = L.peds, f = window.__fala; let m = -1, md = 1e9; for (let i = 0; i < L.pessoasNaRua; i++){ const p = P[i]; if (p.dlg || p.crianca || p.vendedor || p.v === 0 || p.lider !== undefined || p.seg !== undefined || p.caiT > 0) continue; const d = Math.abs(p.x - f.pos[0]); if (d < md){ md = d; m = i; } } const p = P[m]; f.vai(p.x + 1.4 * p.dir, p.z + .25, Math.atan2(1.4 * p.dir, .25)); f.passos(1); return m; }, n);
+// (1) uma conversa inteira em tempo real, com som
+await chega(); await page.keyboard.press('KeyE'); await page.waitForTimeout(400); const menu = await E(() => ({ i: window.__dialogo.aberto, t: document.getElementById('fala').innerText, v: document.getElementById('fala').style.display })); await page.screenshot({ path: 'out/dlg_1.png' });
+diz(menu.v === 'block' && /Conversar/.test(menu.t) && /Insultar/.test(menu.t), 'E abre o menu', menu);
+const passo = async (k) => { const r = page.waitForFunction((n) => window.__dialogo.est.registro.length > n, await E(() => window.__dialogo.est.registro.length)); await page.keyboard.press('Digit' + k); await r; await page.waitForTimeout(700); const leg = await E(() => window.__fala.legenda.texto); await page.waitForFunction(() => window.__dialogo.fase !== 'falando', null, { timeout: 40000 }); return { leg, ...(await E(() => window.__dialogo.est.ultima)), fase: await E(() => window.__dialogo.fase), menu: await E(() => document.getElementById('fala').innerText.replace(/\n/g, ' ')) }; };
+const a = await passo(1); await page.screenshot({ path: 'out/dlg_2.png' }); diz(a.eu && a.ela && a.leg.startsWith('Você: '), 'etapa 1, conversar', a);
+if (a.fase === 'escolha'){ const b = await passo(1); diz(b.eu && b.ato === 'C', 'etapa 2, continuar', b); if (b.fase === 'escolha'){ const c = await passo(1); diz(c.ato === 'D' && c.fase === '', 'etapa 3, despedir encerra', c); } }
+// (2) sem som: 60 conversas rápidas ao acaso, para conferir voz, repetição e limites
+await E(() => { window.__st = window.setTimeout; window.setTimeout = (f, ms, ...x) => window.__st(f, ms > 100 ? ms / 60 : ms, ...x); document.getElementById('snd').click(); });
+const caminhos = {}, vozes = {}; let conversas = 0, erradas = [], mudos = 0; const textos = [];
+for (let n = 0; n < 40; n++){ await chega(); const i = await E(() => window.__fala.abre()); if (i < 0) continue; conversas++; let cam = '';
+  for (let e = 0; e < 4; e++){ const r = await E(async (rnd) => { const D = window.__dialogo; if (D.fase !== 'escolha') return null; const o = D.ops, k = Math.floor(rnd * o.length); const x = await window.__fala.escolhe(k + 1); return { ...x, i: D.aberto, fase: D.fase, disp: o.join('') }; }, Math.random()); if (!r) break; cam += r.ato; textos.push(r); if (!r.ela) mudos++; if (r.voz){ const v = r.voz.split('_').slice(0, 2).join('_'); (vozes[i] = vozes[i] || new Set()).add(v); const sx = await E((i) => window.__dbg.life.people.sexo(i), i); if (v.slice(-1) !== sx) erradas.push(r.voz); } if (r.fase !== 'escolha') break; }
+  caminhos[cam] = (caminhos[cam] || 0) + 1; if (cam.length > 3) erradas.push('longo ' + cam); await E(() => window.__fala.passos(3)); }
+diz(conversas > 25 && Object.values(vozes).every((s) => s.size === 1) && !erradas.length, 'cada pessoa usa uma voz só, do sexo certo, em até três etapas', { conversas, erradas, caminhos });
+const eus = textos.map((t) => t.eu), rep = eus.length - new Set(eus).size; diz(mudos < textos.length * .1, 'respostas presentes', { trocas: textos.length, mudos, falasDoJogadorRepetidas: rep });
+fs.writeFileSync('out/dlg_' + quem + '.txt', textos.map((t) => `${t.ato} (humor ${t.humorAntes} para ${t.humor}) VOCÊ: ${t.eu}  |  PESSOA: ${t.ela}`).join('\n'));
+// (3) pensamentos: por situação e sem som na fila
+const pen = await E(async () => { const D = window.__dialogo, r = {}; for (const s of ['chuva', 'fome', 'batida', 'atropelo', 'volante', 'velocidade', 'entalado', 'transito', 'parado', 'museu', 'parque', 'noite']) { r[s] = await D.pensa(s); window.__fala.passos(600, .05); } return r; }); diz(Object.values(pen).filter(Boolean).length >= 11, 'pensamentos por situação', pen);
+const cri = await E(() => { const L = window.__dbg.life, i = L.peds.findIndex((p, k) => p.crianca && k < L.pessoasNaRua); if (i < 0) return null; window.__dialogo.acaba(); window.__dialogo.abre(i); const o = [...window.__dialogo.ops]; window.__dialogo.acaba(); return o; }); diz(cri === null || cri.join() === 'C', 'criança: só conversar', cri);
+const falhas = await E(() => window.__dialogo.est.falhas); diz(!erros.length, 'nenhum erro de página', { erros, falhas: falhas.slice(0, 5), pedidos: pedidos.slice(-12), sem: pedidos.filter((p) => p.startsWith('404')).length });
+console.log(ruins ? ruins + ' FALHARAM' : 'tudo passou'); await browser.close(); srv.close();

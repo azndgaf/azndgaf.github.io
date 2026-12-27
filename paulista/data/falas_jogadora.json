@@ -2,7 +2,8 @@
  "comentario": "Falas e pensamentos da PROTAGONISTA MULHER (recado DW, 27/12/2026). Voz Bah, reservada só para ela. Mesmos números das falas do jogador, para o jogo trocar só a pasta; textos revistos para o feminino e com o jeito dela: direta, irônica, calorosa quando quer. Ela ainda não aparece no jogo.",
  "voz": {
   "nome": "Bah",
-  "id": "Elem61ktaoH7KEkgpgSF"
+  "id": "Elem61ktaoH7KEkgpgSF",
+  "ganho": 1.33
  },
  "falas": [
   {

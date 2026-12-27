@@ -100,4 +100,6 @@ Metrô Trianon-MASP, Avenida Paulista, base comunitária de segurança, informa�
 
 ## Vozes
 
+Desde a v51, a tecla E usa as gravações das pastas `assets/voz/jogador`, `jogadora` e `respostas`, também escritas por nós e geradas no mesmo serviço, nas vozes listadas em `data/vozes.json`.
+
 As falas do jogo (respostas da tecla E, esbarrão e as conversas gravadas) foram **escritas por nós**: nenhuma conversa real foi gravada ou reaproveitada, e nenhuma pessoa, clube ou marca real é citada. O áudio foi gerado com o serviço **ElevenLabs** (modelo `eleven_v4`), na assinatura do Victor, com vozes da biblioteca do serviço escolhidas por ele de ouvido. A lista das vozes aprovadas, com sexo, idade e sotaque, está em `data/vozes.json`; qual voz gravou cada arquivo está em `assets/voz/manifest.json`. O texto de cada fala está em `data/falas.json` e `data/interacao.json`.

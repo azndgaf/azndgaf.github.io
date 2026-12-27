@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=50';
-import { makePeople } from './people.js?v=50';
-import { QUADRAS } from './quadras.js?v=50';
-import { makeCars } from './cars.js?v=50';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=51';
+import { makePeople } from './people.js?v=51';
+import { QUADRAS } from './quadras.js?v=51';
+import { makeCars } from './cars.js?v=51';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -447,6 +447,9 @@ export function makeLife(scene, GU, atmos){
     // a pessoa mais próxima na frente de quem olha, até 2,4 m
     perto(px, pz, fx, fz){ let m = -1, md = 2.4 * 2.4; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = p.x - px, dz = p.z - pz, d2 = dx * dx + dz * dz; if (d2 < md && d2 > .01 && dx * fx + dz * fz > .72 * Math.sqrt(d2)){ md = d2; m = i; } } return m; },
     // conversar: a pessoa (e o par dela) para e vira para o jogador; insultar: responde e aperta o passo. Sem empurrão: isso depende do boneco articulado
+    // conversa em andamento: segura a pessoa parada e virada para o jogador por mais seg segundos; solta: segue a vida (brava aperta o passo; foge sai bem mais rápido)
+    segura(i, seg){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; if (!(dono.paraT > 0)) this.abordar(i, 'conversar'); dono.paraT = Math.max(dono.paraT, seg); },
+    solta(i, brava, foge){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; dono.paraT = foge ? .05 : brava ? .2 : .9; if (dono.v > 0 && (brava || foge)) dono.pressaT = foge ? 14 : 9; },
     abordar(i, tipo){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; dono.fx = undefined; dono.compraAte = dono.papoAte = dono.viuAte = 0; if (tipo === 'conversar') dono.paraT = 4.5; else { dono.paraT = 1.3; if (dono.v > 0) dono.pressaT = 9; } },
     // o jogador a pé não atravessa ninguém: é afastado para fora do corpo da pessoa; quem está andando cede um pouco para o lado
     esbarra(P, parado){ let quem = -1; const R = .55; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = P.x - p.x; if (dx > R || dx < -R) continue; const dz = P.z - p.z, d2 = dx * dx + dz * dz; if (d2 >= R * R) continue;

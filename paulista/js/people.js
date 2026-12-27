@@ -1,6 +1,6 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // Cada grupo (avatar + animação) tem um esqueleto animado só, desenhado uma vez para todos os pedestres do grupo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=50';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=51';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
@@ -205,7 +205,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
     get groups(){ return groups; }, assar, stats, avatares: AVATARS, contexto: ctx, total: todos.length, get atlas(){ return atlas; }, atlasTela: tela, grade: [COLS, linhas, CW, CH], celulasVazias,
     // retratos: as figuras planas já podem aparecer (cedo). temPele: os avatares com esqueleto chegaram. assado: as duas coisas (é o "pronto" que os testes esperam)
     get retratos(){ return assado; }, get temPele(){ return temPele; }, get assado(){ return assado && temPele; }, pele: chegaPele, usar(renderer, camera){ usar({ renderer, camera }); },
-    sexo(i){ return AVATARS[avatarDe[i]].sexo; },
+    sexo(i){ return AVATARS[avatarDe[i]].sexo; }, avatar(i){ return AVATARS[avatarDe[i]].nome; },
     rigBoneco(i){ const a = avatarDe[i]; if (!temPele || !fabricaRig[a]) return null; const r = fabricaRig[a](), ossos = {}; r.rig.traverse((o) => { if (o.isBone) ossos[o.name] = o; }); return { rig: r.rig, meshes: r.meshes, ossos, face: rosto(peds[i]) }; },
     soltaRig(r){ scene.remove(r.rig); for (const m of r.meshes) if (m.skeleton) m.skeleton.dispose(); },
     vRapida(i){ return rapidoDe ? rapidoDe[i].speed : (Math.max(passoDe(avatarDe[i], 0), passoDe(avatarDe[i], 1)) || peds[i].v * 1.15); }, altura(i){ return 1.78 * peds[i].sc; },

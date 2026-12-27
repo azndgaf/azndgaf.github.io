@@ -73,7 +73,7 @@ body.nohud #veloc,body.nohud #dicaCarro{display:none!important}
 #dica b,#fala b{display:inline-block;min-width:20px;padding:0 5px;margin-right:6px;border:1px solid rgba(255,255,255,.45);border-radius:5px;font-family:var(--display);font-weight:700}
 /* legenda de filme: uma ou duas linhas centralizadas embaixo, com o tipo de quem fala antes do texto */
 #legenda{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);display:none;max-width:min(760px,84vw);padding:6px 14px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font:500 19px/1.35 var(--body);text-align:center;text-shadow:0 1px 3px #000;pointer-events:none;z-index:3}
-#legenda b{font-weight:500;color:#f1d27a;margin-right:2px}
+#legenda b{font-weight:500;color:#f1d27a;margin-right:2px}#legenda.pensa{font-style:italic;background:rgba(0,0,0,.4);color:#dfe6f2}
 body.nohud #dica{display:none!important}
 #dbg,#bench{position:fixed;margin:0;background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre;display:none;z-index:4;pointer-events:none}
 #dbg{left:16px;bottom:64px}
@@ -119,7 +119,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
     </div>
   </div>
   <div class="row" style="align-items:flex-end">
-    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 5</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
+    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém (respostas em <b>1 a 4</b>) · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 5</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
     <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se, Milan_reVel1 (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · Conteúdo original © 2026 azndgaf, todos os direitos reservados; material de terceiros conforme <a href="LICENCAS.md" target="_blank" rel="noopener">LICENCAS.md</a> e <a href="CREDITOS.md" target="_blank" rel="noopener">CREDITOS.md</a> · <span class="ver"></span></div></div>
   </div>
 </div>
@@ -128,7 +128,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 <button type="button" id="dica"><b>E</b>falar</button>
 <button type="button" id="dicaCarro"><b>F</b>entrar no carro</button>
 <div id="veloc" aria-live="off"><span id="velKm">0</span><small>km/h</small><em id="velMarcha">1</em><u id="velDer" style="display:block;text-decoration:none;font-size:15px;opacity:.85"></u><i><b id="velRpm"></b></i></div>
-<div id="fala" role="group" aria-label="Falar com a pessoa"><button type="button" id="fala1"><b>1</b>Conversar</button><button type="button" id="fala2"><b>2</b>Insultar</button><small><b>E</b>fecha</small></div>
+<div id="fala" role="group" aria-label="Falar com a pessoa"></div>
 <div id="legenda" role="status" aria-live="polite"></div>
 <pre id="dbg" aria-label="Painel de depuração"></pre>
 <pre id="bench" aria-label="Resultado do benchmark"></pre>
@@ -140,10 +140,12 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 #card h1{font-family:var(--display);font-weight:700;font-size:clamp(52px,11vw,88px);line-height:.9;text-transform:uppercase;margin:10px 0 14px;text-wrap:balance}
 #card h1 em{font-style:normal;color:var(--red)}
 #card p{margin:0 0 20px;color:var(--dim);font-size:16px;line-height:1.5;max-width:36ch}
+#quem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-size:15px;color:var(--dim)}#quem button{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font:500 15px var(--body);cursor:pointer}#quem button[aria-pressed=true]{background:var(--ink);color:#0b0d13}
 #go{background:var(--red);border:0;border-radius:8px;padding:14px 26px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
 #go:hover{filter:brightness(1.12)}
 #card ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:6px;font-size:14px;color:var(--dim)}
 #card li b{color:var(--ink);font-weight:500;display:inline-block;min-width:92px}
+#card li b:not(:first-child){min-width:0}
 #err{display:none;margin-top:16px;color:#ffb3b3;font-size:14px}
 </style>
 <div id="start">
@@ -152,6 +154,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
     <div class="kicker">São Paulo · Avenida Paulista</div>
     <h1>Paulista <em>ao vivo</em></h1>
     <p>O quarteirão do MASP, o Parque Trianon e a FIESP numa noite de tempestade, ou na hora e no tempo que faz agora em São Paulo. Ande pela calçada ou voe de drone por cima.</p>
+    <div id="quem" role="group" aria-label="Voz do seu personagem"><span>Seu personagem fala com voz de</span><button type="button" data-quem="jogador" aria-pressed="true">homem</button><button type="button" data-quem="jogadora" aria-pressed="false">mulher</button></div>
     <button type="button" id="go">Entrar</button>
     <ul>
       <li><b>WASD</b> andar, com o mouse ou as setas para olhar</li>
@@ -168,7 +171,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=50"></script>
+<script type="module" src="js/main.js?v=51"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -182,7 +185,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 50;
+window.__VERSAO__ = 51;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

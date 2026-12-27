@@ -1,16 +1,17 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=50';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std } from './shared.js?v=50';
-import { makeEnv, MODES } from './env.js?v=50';
-import { assetsReady, pbr } from './assets.js?v=50';
-import { buildCity, vents, updateTrees } from './city.js?v=50';
-import { makeGround } from './ground.js?v=50';
-import { makeAtmosphere } from './atmos.js?v=50';
-import { makeLife } from './life.js?v=50';
-import { fazMotoristas } from './motoristas.js?v=50';
-import { fazVozes } from './vozes.js?v=50';
-import { fazDirigir } from './dirigir.js?v=50';
-import { montaRua } from './som_carro.js?v=50';
+import { makeSunShadow } from './shadow.js?v=51';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores } from './shared.js?v=51';
+import { makeEnv, MODES } from './env.js?v=51';
+import { assetsReady, pbr } from './assets.js?v=51';
+import { buildCity, vents, updateTrees } from './city.js?v=51';
+import { makeGround } from './ground.js?v=51';
+import { makeAtmosphere } from './atmos.js?v=51';
+import { makeLife } from './life.js?v=51';
+import { fazMotoristas } from './motoristas.js?v=51';
+import { fazVozes } from './vozes.js?v=51';
+import { fazDialogo } from './dialogo.js?v=51';
+import { fazDirigir } from './dirigir.js?v=51';
+import { montaRua } from './som_carro.js?v=51';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -240,50 +241,45 @@ function movePlayer(dt){
     const sp = run ? 7.5 : 3.2, k = 1 - Math.exp(-dt * 10);
     vel.x += ((-sy * f + cy * s) * sp - vel.x) * k; vel.z += ((-cy * f - sy * s) * sp - vel.z) * k; vel.y = 0;
     P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false);
-    { const q = life.esbarra(P, Math.hypot(vel.x, vel.z) < .5); if (q >= 0){ collide(P, false); if (esbT <= 0 && Math.hypot(vel.x, vel.z) > 2.4 && !life.peds[q].parado){ esbT = 3; if (vozes && soundOn) vozes.esbarrao(q); } } }      // não atravessa ninguém; quem leva o esbarrão reclama (voz gravada, com legenda)
+    { const q = life.esbarra(P, Math.hypot(vel.x, vel.z) < .5); if (q >= 0){ collide(P, false); if (esbT <= 0 && Math.hypot(vel.x, vel.z) > 2.4 && !life.peds[q].parado){ esbT = 3; if (!(vozes && soundOn && vozes.esbarrao(q))) dialogo.acontece('esbarrao', .8, 120); } } }      // não atravessa ninguém; quem leva o esbarrão reclama (voz gravada, com legenda)
     P.x = clamp(P.x, -300, 300); P.z = clamp(P.z, -109.5, 60.4);
     P.y += (groundH(P.x, P.z) + EYE - P.y) * Math.min(1, dt * (P.y > 4 ? 2.5 : 9));      // pouso suave ao sair do drone, degrau do meio-fio
   }
 }
 /* ---------- conversa com quem passa (tecla E) e esbarrão. As falas são nossas (data/interacao.json), gravadas em voz de homem e de mulher (assets/voz).
    Nada de balão: a fala é para ouvir e, com a legenda ligada (tecla V), aparece como legenda de filme embaixo, com o tipo de quem fala antes do texto ---------- */
-let FALAS = { conversar: ['Oi, tudo bem?'], insultar: ['Eu, hein!'] };
-fetch('data/interacao.json').then((r) => r.ok ? r.json() : null).then((j) => { if (j) FALAS = { ...FALAS, ...j }; }).catch(() => {});
 let legOn = true, legT = 0, legTxt = ''; try { legOn = localStorage.getItem('paulista-legendas') !== '0'; } catch (e) { /* sem armazenamento: fica ligada */ }
 function legenda(rotulo, texto, seg = 4){
-  legTxt = rotulo + ': ' + texto; legT = Math.max(1.8, seg + .5); if (!legOn) return;
-  const el = $('legenda'); el.textContent = ''; const b = document.createElement('b'); b.textContent = rotulo + ':'; el.append(b, ' ' + texto); el.style.display = 'block';
+  legTxt = (rotulo ? rotulo + ': ' : '') + texto; legT = Math.max(1.8, seg + .5); if (!legOn) return;
+  const el = $('legenda'); el.textContent = ''; el.classList.toggle('pensa', !rotulo); if (rotulo){ const b = document.createElement('b'); b.textContent = rotulo + ':'; el.append(b, ' ' + texto); } else el.textContent = texto; el.style.display = 'block';
 }
 function trocaLegendas(){ legOn = !legOn; try { localStorage.setItem('paulista-legendas', legOn ? '1' : '0'); } catch (e) { /* tudo bem */ } if (!legOn) $('legenda').style.display = 'none'; toast(legOn ? 'Legendas ligadas (tecla K desliga)' : 'Legendas desligadas (tecla K liga)', 2.5); }
-// sem repetição (recado CC): sorteio sem reposição, com o histórico guardado entre visitas; uma fala só volta depois de todas as outras e nunca em menos de 20 minutos; se não houver, silêncio
-let ouvidas = {}; try { ouvidas = JSON.parse(localStorage.getItem('paulista-falas-ouvidas') || '{}') || {}; } catch (e) { ouvidas = {}; }
-function inedita(tipo){
-  const n = FALAS[tipo].length, agora = Date.now(), novas = [], velhas = []; for (let k = 0; k < n; k++){ const q = ouvidas[tipo + k]; if (!q) novas.push(k); else if (agora - q > 20 * 60000) velhas.push([q, k]); }
-  let k = -1; if (novas.length) k = novas[Math.floor(Math.random() * novas.length)]; else if (velhas.length) k = velhas.sort((a, b) => a[0] - b[0])[0][1];
-  if (k >= 0){ ouvidas[tipo + k] = agora; try { localStorage.setItem('paulista-falas-ouvidas', JSON.stringify(ouvidas)); } catch (e) { /* sem armazenamento: vale só nesta visita */ } }
-  return k;
-}
-let menuFala = -1, menuT = 0, pertoT = 0, esbT = 0;
+let menuFala = -1, pertoT = 0, esbT = 0;
 const pertoAgora = () => life.perto(P.x, P.z, -Math.sin(yaw), -Math.cos(yaw));
 const quemE = (i) => life.peds[i].vendedor ? 'Ambulante' : (life.people && life.people.sexo(i) === 'f' ? 'Mulher' : 'Homem');
-function fechaFala(){ menuFala = -1; $('fala').style.display = 'none'; }
+// diálogo em até três etapas (js/dialogo.js): o menu mostra as opções do momento nas teclas 1 a 4
+let escolheMenu = null, paradoT = 0, batidasAntes = 0, atrAntes = 0, volanteT = 0, presoT = 0, farolT = 0;
+const PERSONAGEM = (() => { let q = Q.get('personagem'); if (q === 'ela') q = 'jogadora'; if (q === 'ele') q = 'jogador'; if (q !== 'jogador' && q !== 'jogadora'){ try { q = localStorage.getItem('paulista-personagem'); } catch (e) { q = ''; } } return q === 'jogadora' ? 'jogadora' : 'jogador'; })();
+function menuDialogo(rotulos, cb){ const el = $('fala'); escolheMenu = rotulos ? cb : null; if (!rotulos){ el.style.display = 'none'; menuFala = -1; return; } el.textContent = ''; rotulos.forEach((r, k) => { const b = document.createElement('button'), n = document.createElement('b'); b.type = 'button'; b.id = 'fala' + (k + 1); n.textContent = k + 1; b.append(n, r); b.addEventListener('click', () => { escolheFala(k + 1); canvas.focus(); }); el.append(b); }); const sm = document.createElement('small'), n = document.createElement('b'); n.textContent = 'E'; sm.append(n, 'encerra'); el.append(sm); el.style.display = 'block'; $('dica').style.display = 'none'; }
+function situacao(){ const c = env.horaCena(), e = env.state || {}; return { h: c.h, dia: c.dia, mes: new Date().getMonth() + 1, temp: env.temperatura(), chuva: e.rain || 0, sol: e.day > .5 && e.cloud < .6, x: P.x, z: P.z }; }
+const dialogo = fazDialogo({ life, som: () => ({ AC, geral, rua: master, ligado: !!AC && soundOn && AC.state === 'running' }), sit: situacao, legenda, menu: menuDialogo, personagem: PERSONAGEM }); window.__dialogo = dialogo;
+function fechaFala(){ dialogo.acaba(); menuFala = -1; $('fala').style.display = 'none'; }
 function abreFala(){
-  if (!entered || fly || dirigir.dirigindo) return -1; if (menuFala >= 0){ fechaFala(); return -1; }
+  if (!entered || fly || dirigir.dirigindo) return -1; if (dialogo.aberto !== null && dialogo.aberto !== undefined){ fechaFala(); return -1; }
   const i = pertoAgora(); if (i < 0){ toast('Ninguém perto o bastante: chegue a menos de 2,4 m de alguém e olhe para a pessoa.', 3); return -1; }
-  menuFala = i; menuT = 8; $('fala2').style.display = life.peds[i].crianca ? 'none' : ''; $('fala').style.display = 'block'; $('dica').style.display = 'none'; return i;      // criança só tem a opção conversar (e por enquanto não fala: não há criança no elenco)
+  if (!dialogo.abre(i)) return -1; menuFala = i; return i;
 }
-function escolheFala(n){
-  if (menuFala < 0) return null; const i = menuFala, p = life.peds[i]; if (n === 2 && p.crianca) return null;
-  const tipo = n === 1 ? 'conversar' : 'insultar'; life.abordar(i, tipo); fechaFala();
-  // cada pessoa responde uma vez só por visita (cada fala foi gravada numa voz; assim a mesma pessoa nunca aparece com duas vozes) e nenhuma fala repete enquanto houver inédita
-  const k = p.jaRespondeu ? -1 : inedita(tipo); if (k < 0) return { i, tipo, k, comVoz: false, texto: '' };       // sem fala nova: a pessoa só olha (ou aperta o passo), em silêncio
-  p.jaRespondeu = true; const comVoz = !!(vozes && soundOn && vozes.responde(i, tipo, k)); if (!comVoz) legenda(quemE(i), FALAS[tipo][k], 4);       // sem som (ou sem a gravação), fica só a legenda
-  return { i, tipo, k, comVoz, texto: FALAS[tipo][k] };
-}
+function escolheFala(n){ return escolheMenu ? escolheMenu(n) : null; }
 function conversa(dt){
   const ape = entered && !fly && !dirigir.dirigindo, j = life.jogador; j.on = ape; j.x = P.x; j.z = P.z; if (esbT > 0) esbT -= dt;
-  if ((pertoT -= dt) <= 0){ pertoT = .15; const gente = ape && menuFala < 0 && pertoAgora() >= 0; $('dica').style.display = gente ? 'block' : 'none'; $('dicaCarro').style.display = ape && menuFala < 0 && dirigir.maisPerto(P.x, P.z) ? 'block' : 'none'; $('dicaCarro').style.top = gente ? '66%' : '60%'; }
-  if (menuFala >= 0){ const p = life.peds[menuFala]; if ((menuT -= dt) <= 0 || !ape || Math.hypot(p.x - P.x, p.z - P.z) > 3.4) fechaFala(); }
+  if ((pertoT -= dt) <= 0){ pertoT = .15; const gente = ape && dialogo.fase === '' && pertoAgora() >= 0; $('dica').style.display = gente ? 'block' : 'none'; $('dicaCarro').style.display = ape && dialogo.fase === '' && dirigir.maisPerto(P.x, P.z) ? 'block' : 'none'; $('dicaCarro').style.top = gente ? '66%' : '60%'; }
+  // pensamentos: o que está acontecendo com o personagem agora
+  const st = situacao(), anda = Math.hypot(vel.x, vel.z) > .3, d = dirigir; paradoT = ape && !anda && dialogo.fase === '' ? paradoT + dt : 0; st.ape = ape; st.dentro = entered && !fly; st.paradoT = paradoT;
+  st.lugar = Math.abs(P.x) < 42 && P.z > 13 && P.z < 56 ? 'museu' : P.x > PARK[0] && P.x < PARK[1] && P.z < -24.6 ? 'parque' : ''; st.vendedorPerto = vendedores.some(([x, z]) => Math.hypot(x - P.x, z - P.z) < 7); st.genteOlhando = ape && !anda && pertoT > .1 && Math.random() < .004 && pertoAgora() >= 0;
+  if (d.dirigindo && d.estado){ const kmh = d.estado.v * 3.6, forca = keys.KeyW || keys.KeyS; volanteT += dt; if (volanteT > 2 && volanteT - dt <= 2) dialogo.acontece('volante', .1, 600); if (kmh > 95) dialogo.acontece('velocidade', .2, 240); presoT = forca && kmh < 1.5 ? presoT + dt : 0; if (presoT > 3.5){ presoT = 0; dialogo.acontece('entalado', .1, 90); } farolT = !forca && kmh < 1 && volanteT > 12 ? farolT + dt : 0; if (farolT > 14){ farolT = 0; dialogo.acontece('transito', .1, 180); }
+    if (d.batidas > batidasAntes && d.maiorBatida > 3) dialogo.acontece('batida', 1.6, 70); } else { volanteT = presoT = farolT = 0; }
+  batidasAntes = d.batidas || 0; const at = life.atropelados || 0; if (at > atrAntes && d.ativo) dialogo.acontece('atropelo', 1.9, 90); atrAntes = at;
+  dialogo.atualiza(dt, st); if (dialogo.aberto === null || dialogo.aberto === undefined) menuFala = -1;
   if (legT > 0 && (legT -= dt) <= 0){ $('legenda').style.display = 'none'; legTxt = ''; }
 }
 window.__camPos = () => camera.position.clone(); window.__cam = camera;
@@ -306,7 +302,7 @@ addEventListener('keydown', (e) => {
   keys[e.code] = true; if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'KeyZ' && entered && !e.repeat && !dirigir.dirigindo){ fly = !fly; if (fly){ vel.y = 6; } }
   if (e.code === 'KeyF' && entered && !e.repeat) teclaF();
-  if (menuFala >= 0 && !e.repeat && (e.code === 'Digit1' || e.code === 'Digit2')){ escolheFala(+e.code[5]); return; }
+  if (escolheMenu && !e.repeat && /^Digit[1-4]$/.test(e.code)){ escolheFala(+e.code[5]); return; }
   if (e.code === 'KeyE' && entered && !fly && !e.repeat) abreFala();
   if (e.code === 'Escape') fechaFala();
   if (entered && /^Digit[1-5]$/.test(e.code)) goTo(Object.keys(SPOTS)[+e.code[5] - 1]);
@@ -664,7 +660,8 @@ function start(d){
   if (Q.get('hud') === '0') document.body.classList.add('nohud');
   resize();
   document.querySelectorAll('#nav [data-go]').forEach((b) => b.addEventListener('click', () => { if (!entered) $('go').click(); goTo(b.dataset.go); }));
-  $('dica').addEventListener('click', () => { abreFala(); canvas.focus(); }); $('dicaCarro').addEventListener('click', () => { teclaF(); canvas.focus(); }); $('fala1').addEventListener('click', () => { escolheFala(1); canvas.focus(); }); $('fala2').addEventListener('click', () => { escolheFala(2); canvas.focus(); });
+  $('dica').addEventListener('click', () => { abreFala(); canvas.focus(); }); $('dicaCarro').addEventListener('click', () => { teclaF(); canvas.focus(); });
+  for (const b of document.querySelectorAll('[data-quem]')){ const marca = () => { for (const x of document.querySelectorAll('[data-quem]')) x.setAttribute('aria-pressed', String(x.dataset.quem === dialogo.est.personagem)); }; marca(); b.addEventListener('click', () => { dialogo.troca(b.dataset.quem); try { localStorage.setItem('paulista-personagem', b.dataset.quem); } catch (e) { /* vale só agora */ } marca(); }); }
   $('go').addEventListener('click', () => { entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch && !mouseFree){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
   if (touch) $('keys').textContent = 'Arraste à esquerda para andar e à direita para olhar';
   if (Q.get('debug') === '1') setDebug(true);

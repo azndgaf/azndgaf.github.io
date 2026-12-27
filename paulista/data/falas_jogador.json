@@ -2,7 +2,8 @@
  "comentario": "Falas e pensamentos do NOSSO personagem homem. Voz Lax Whisper, confirmada de ouvido pelo Victor em 27/12/2026 às 17:00 (recado DU). Atos: C conversar, I insultar (xingamento comum, nunca sobre cor, origem, sexo, orientação, religião, deficiência ou condição social), A apaziguar, S desculpar-se, D despedir, P pensamento (toca só para o jogador, com reverb leve feito no jogo, legenda em itálico; situacao diz quando). Textos originais.",
  "voz": {
   "nome": "Lax Whisper",
-  "id": "EeTjZnu1OfgjhGKT6ywY"
+  "id": "EeTjZnu1OfgjhGKT6ywY",
+  "ganho": 0.93
  },
  "falas": [
   {
