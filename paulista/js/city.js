@@ -1,6 +1,7 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
 import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo } from './shared.js';
 import { OSM } from './osm.js';
+import { QUADRAS, TIPO_COD } from './quadras.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { tex, pbr, hdr, EQUI } from './assets.js';
 
@@ -92,16 +93,22 @@ function signAtlas(){
 //          7 residencial de pastilha · 8 faixa luminosa · 9 letreiro · 10 toldo
 const FVERT = /* glsl */`attribute vec4 aInfo; varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vI;
   void main(){ vUv = uv; vI = aInfo; vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*w; }`;
+function loteTex(){
+  const d = new Uint8Array(700 * 2 * 4);
+  for (const q of QUADRAS){ const lin = q.lado > 0 ? 1 : 0; for (let x = Math.max(-350, q.x0); x < Math.min(350, q.x1); x++){ const o = (lin * 700 + (x + 350)) * 4;
+    d[o] = TIPO_COD[q.tipo]; d[o + 1] = q.marca || 0; d[o + 2] = (x - q.x0 < 7 || q.x1 - x < 7) ? 255 : 0; d[o + 3] = 255; } }
+  const t = new THREE.DataTexture(d, 700, 2, THREE.RGBAFormat, THREE.UnsignedByteType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
+}
 const facadeMat = new THREE.ShaderMaterial({
   uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 }, ...ENVU(), uTex: U.tex, uCloudF: U.cloud,
     tEnvN: { value: hdr('hdri/noite_urbana/hdri.hdr') }, tEnvO: { value: hdr('hdri/dia_nublado/hdri.hdr') }, tEnvS: { value: hdr('hdri/dia_sol/hdri.hdr') },
     tWcon: { value: tex('tex/concreto/cor.jpg', true) }, tWreb: { value: tex('tex/reboco/cor.jpg', true) }, tWpas: { value: tex('tex/pastilha/cor.jpg', true) }, tWgra: { value: tex('tex/granito/cor.jpg', true) },
     tDoor: { value: tex('tex/porta_aco/cor.jpg', true) }, tGlass: { value: tex('acg/fachada_a/cor.jpg', true) }, tFarE: { value: tex('acg/fachada_b/emissao.jpg', true) },
-    uPoi: { value: POIS.map(([x, sd, cat, hw]) => new THREE.Vector4(x, sd, cat, hw)) }, uPoiB: { value: POIS.map((p) => p[4] ?? -1) } },
+    uPoi: { value: POIS.map(([x, sd, cat, hw]) => new THREE.Vector4(x, sd, cat, hw)) }, uPoiB: { value: POIS.map((p) => p[4] ?? -1) }, tLote: { value: loteTex() } },
   vertexShader: FVERT,
   fragmentShader: /* glsl */`varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vI;
     #define NPOI ${POIS.length}
-    uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI];
+    uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns, tLote; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI];
     ${NOISE} ${LAMP} ${LEDG} ${FOGU}
     ${EQUI}
     uniform sampler2D tEnvN, tEnvO, tEnvS, tWcon, tWreb, tWpas, tWgra, tDoor, tGlass, tFarE; uniform float uTex, uCloudF;
@@ -159,6 +166,15 @@ const facadeMat = new THREE.ShaderMaterial({
         // marca do vão: o índice anda de 13 em 13 ao longo da calçada, então o mesmo letreiro só volta mais de 100 m adiante
         vec3 cw = vW - T*(f.x-.5)*cs.x; float kb = floor((abs(N.z) > .5 ? cw.x : cw.z+311.)/3.6);
         float sidx = mod(kb*13. + (vW.z > 0. ? 7. : 0.), 56.), cat = sidx < 32. ? floor(sidx/4.) : mod(sidx-32.,8.), showSign = 1.;
+        if(gf && abs(N.z) > .5 && N.z*vW.z < 0.){
+          // térreo real do lote (js/quadras.js): onde não há loja de verdade, some a fileira de lojinhas
+          vec4 lo = texelFetch(tLote, ivec2(clamp(int(floor(cw.x + 350.)), 0, 699), vW.z > 0. ? 1 : 0), 0); float lt = floor(lo.r*255. + .5);
+          if(lt > .5 && lt < 1.5){ gt = .23; showSign = 0.; }                        // lobby de vidro
+          else if(lt > 1.5 && lt < 2.5){ gt = .05; showSign = 0.; }                  // cego: porta de aço ou muro
+          else if(lt > 2.5 && lt < 4.5){ gt = .23; showSign = 0.; }                  // base clássica e pilotis: vão alto e escuro, sem placa
+          else if(lt > 4.5 && lt < 5.5){ gt = .5; cat = 3.; sidx = floor(lo.g*255. + .5); showSign = lo.b > .5 ? 1. : 0.; }   // loja de departamento: uma marca só, nome nas pontas
+          else if(lt > 5.5){ gt = .05; showSign = 0.; }                              // tapume de obra
+        }
         if(gf && abs(N.z) > .5 && N.z*vW.z < 0.){
           // pontos reais: posição e tipo de negócio vêm do OpenStreetMap e dos endereços conferidos; a marca é fictícia
           for(int i=0;i<NPOI;i++){ vec4 p = uPoi[i]; if(p.y*vW.z > 0. && abs(cw.x-p.x) < max(p.w, cs.x*.5)){
@@ -391,8 +407,9 @@ function building(x, z, w, h, d, side, o = {}){
     fbox(x, bh / 2, z, w + .4, bh, d + .4, seed, 4);
     const rel = (style === 1 || style === 3) ? 6 : 5;
     if (R() < .55) fbox(x, bh + .13, front - side * 1.4, w + .4, .26, 2.8, seed, rel);
-    else for (let bx = x - w / 2 + 2.6; bx < x + w / 2 - 2; bx += 4.6){ if (R() < .45){ const s2 = sd(); fbox(bx, bh - 1.0, front - side * .85, 3.4, .1, 1.5, s2, 10); fbox(bx, bh - 1.17, front - side * 1.58, 3.4, .32, .05, s2, 10); } }
-    for (let k = 0, n = Math.floor(R() * 3); k < n; k++) fbox(x - w / 2 + 2 + R() * (w - 4), bh - 1.5, front - side * .8, .14, .75, 1.35, sd(), 9);
+    // toldos: um por vão de loja (os vãos têm 3,6 m, contados do zero do mapa), logo abaixo da faixa do letreiro, para não tampar o nome
+    else for (let kb = Math.ceil((x - w / 2 + .4) / 3.6); (kb + 1) * 3.6 < x + w / 2 - .4; kb++){ if (R() < .4){ const s2 = sd(), bx = (kb + .5) * 3.6, ty = bh * .76 - .1; fbox(bx, ty, front - side * .7, 3.3, .08, 1.3, s2, 10); fbox(bx, ty - .16, front - side * 1.33, 3.3, .3, .05, s2, 10); } }
+    // as placas de bandeira (perpendiculares à fachada) saíram: mostravam uma marca sorteada, diferente da loja, e ficavam na frente do letreiro (defeito 24)
   }
   boxes.push([x - w / 2 - .25, x + w / 2 + .25, z - d / 2 - .25, z + d / 2 + .25, h + 4.4]);
 }
@@ -739,7 +756,31 @@ export function buildCity(scene, camera){
   boxes.push([-9.4, -7.8, -23.4, -21.8, 5]);
 
   /* materiais e malhas */
+  /* térreos reais (js/quadras.js): o que a fachada sozinha não mostra */
+  for (const q of QUADRAS){ const sd = q.lado, fz = sd * q.frente, w = q.x1 - q.x0, cx = (q.x0 + q.x1) / 2;
+    for (const e of (q.extras || [])){
+      if (e === 'marquise_marca'){ add('marca', box(w, 1, 3.2), cx, 5, fz - sd * 1.4); add('warmStrip', box(w - 1, .05, .12), cx, 4.47, fz - sd * 2.6); }                // laje contínua na cor da marca, luz embaixo
+      if (e === 'marquise_marrom'){ add('bronze', box(w, .45, 4.2), cx, 6, fz - sd * 1.9); for (let x = q.x0 + 2; x < q.x1; x += 6) add('bronze', box(.3, .5, 4), x, 6.4, fz - sd * 1.9); }
+      if (e === 'arcada'){ const n = 4, vao = w / n;                                                                                                                      // quatro arcos em cogumelo: pilar que abre em capitel
+        for (let i = 0; i <= n; i++){ const x = q.x0 + i * vao; add('creme', box(.9, 4.6, .9), x, 2.3, fz - sd * 2.2); add('creme', box(2.6, .7, 1.6), x, 4.95, fz - sd * 2.2); add('creme', box(4.4, .7, 2.2), x, 5.65, fz - sd * 2.2); boxes.push([x - .45, x + .45, fz - sd * 2.2 - .45, fz - sd * 2.2 + .45, 6]); }
+        add('creme', box(w + 1, .9, 2.6), cx, 6.45, fz - sd * 2.0); }
+      if (e === 'telao'){ add('pretoLoja', box(15, 9, .5), q.x0 + 8, 4.5 + 4.6, fz - sd * .3); add('telaoLoja', box(9, 4, .12), q.x0 + 8, 6.6 + 4.2 * 0, fz - sd * .62); halo(q.x0 + 8, 6.6, fz - sd * 1.2, .5, .6, 1.0, 7); }
+      if (e === 'letreiro_topo'){ add('pretoLoja', box(12, 1.9, .4), q.x1 - 8, 12.6, fz - sd * .1); add('letreiroLoja', box(9.5, 1.1, .1), q.x1 - 8, 12.6, fz - sd * .36); }
+      if (e === 'portico'){ for (const x of [q.x0 + 1, q.x1 - 1]){ add('concrete', box(1.2, 8, 1.2), x, 4, fz - sd * 6); boxes.push([x - .6, x + .6, fz - sd * 6 - .6, fz - sd * 6 + .6, 8]); } add('concrete', box(w, 1.3, 1.6), cx, 8.3, fz - sd * 6); }
+    } }
   const MAT = {
+    marca: stdFoto(0x0f6e6a, 'tex/reboco', { roughness: .6 }), creme: stdFoto(0xd6cdb6, 'tex/concreto', { roughness: .8 }, true), pretoLoja: stdFoto(0x141416, 'tex/reboco', { roughness: .5 }),
+    // telão de LED da loja: desenho abstrato original que se move devagar, com a grade dos pontos de luz visível de perto
+    telaoLoja: new THREE.ShaderMaterial({ uniforms: { uTime: U.time, uDay: U.day, uFogColor: U.fogColor, uFogDensity: U.fogDensity },
+      vertexShader: `varying vec2 vUv; varying float vD; void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position, 1.); vD = length(mv.xyz); gl_Position = projectionMatrix*mv; }`,
+      fragmentShader: `uniform float uTime, uDay, uFogDensity; uniform vec3 uFogColor; varying vec2 vUv; varying float vD;
+        void main(){ vec2 p = vUv*vec2(9., 4.); float t = uTime*.12;
+          float a = sin(p.x*.9 + t*5.) + sin(p.y*1.7 - t*3.) + sin((p.x + p.y)*.6 + t*2.);
+          vec3 c = mix(vec3(.04, .16, .8), vec3(.8, .12, .45), smoothstep(-1.5, 1.5, a)); c = mix(c, vec3(1., .75, .25), smoothstep(1.2, 2.6, a));
+          vec2 px = abs(fract(vUv*vec2(180., 80.)) - .5); float led = 1. - smoothstep(.3, .48, max(px.x, px.y));
+          c *= mix(.7, 1., led)*mix(.85, .7, uDay);
+          gl_FragColor = vec4(mix(c, uFogColor, clamp(1. - exp(-uFogDensity*uFogDensity*vD*vD), 0., 1.)), 1.); }` }),
+    letreiroLoja: glow(1.6, 1.5, 1.3),
     plain: stdFoto(0x2c2d31, 'acg/porta_enrolar', { roughness: .55, metalness: .3 }),
     concrete: stdFoto(0x77746e, 'tex/concreto', { roughness: .78 }, true),
     stone: stdFoto(0x4a4640, 'tex/concreto_piso', { roughness: .85 }),
@@ -765,7 +806,7 @@ export function buildCity(scene, camera){
   for (let i = 0; i < 4; i++) MAT['ad' + i] = new THREE.MeshBasicMaterial({ map: adTex(i), color: new THREE.Color(1.0, 1.0, 1.0) });
   for (const [k, dk] of [['metro', .45], ['banca', .5], ['stair', .25], ['boothSign', .6], ['infoSign', .6], ['ad0', .6], ['ad1', .6], ['ad2', .6], ['ad3', .6]]) nightGlows.push([MAT[k], MAT[k].color.clone(), dk]);
   for (const k of ['maspGlass', 'pietro']) nightEmis.push([MAT[k], MAT[k].emissiveIntensity, .12]);
-  const UVS = { plain: 1.2, concrete: 3, stone: 2, iron: 1.2, red: 3, booth: 3, soil: 3, steel: 1.2, bronze: .8 };
+  const UVS = { marca: 3, creme: 3, pretoLoja: 3, plain: 1.2, concrete: 3, stone: 2, iron: 1.2, red: 3, booth: 3, soil: 3, steel: 1.2, bronze: .8 };
   for (const k in G){
     const geo = mergeGeometries(G[k]); if (UVS[k]) worldUV(geo, UVS[k]);
     if (k === 'maspGlass'){ const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (Math.abs(n.getZ(i)) > .5 ? p.getX(i) : p.getZ(i)) / 23.2, (p.getY(i) - 9.2) / 11.6); }

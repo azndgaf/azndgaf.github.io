@@ -103,6 +103,7 @@ seção 8.
 | 79 | BR e BT: levantamento da avenida real, quadra por quadra; `data/quadras.json` com um registro por lote; cinco tipos de placa (faixa, telão, letreiro no topo, andar inteiro, painel liso com marca no canto); loja de departamento em dois andares; arcada; casarão do Burgão 1891 | próximo item da fila (prioridade 1 do recado BS) |
 | 80 | BS: interação conversar ou insultar (30 respostas cada), esbarrão e colisão exata; ordem de prioridade: térreos reais, piloto e motorista, rodas, orçamento, interação | rodas na v19; orçamento na v18; térreos em seguida |
 | 81 | BU: queda de desempenho da v18 e v19 (36 fps, 359 draw calls, 2,61 mi); cinco correções pedidas para os pedestres e o reflexo; mudança de faixa; toldo e placa tortos no nº 1499; interior das lojas; barra de carga; equilíbrio de mulheres e homens | v20: causa achada e corrigida, itens 1, 3, 4 e 5 e barra de carga; item 2 (uma chamada por avatar), mudança de faixa, nº 1499, interiores e equilíbrio ficam abertos |
+| 82 | BV: teste da v20 (dia 103 a 106 fps, noite 74 fps, 149 chamadas, 1,2 mi); sobrou: envio do desenho alto (13,4 ms à noite), resolução interna presa em 69%, primeira carga de 33 s, calçada quase vazia (subir pessoas conforme a hora e mostrar o número no painel), micro-ônibus colado no meio-fio | aberto, é a v22 |
 
 ---
 
@@ -358,6 +359,7 @@ só o benchmark no computador do Victor decide.
 | 27/12/2026 | **v19**: rodas girando (carros, ônibus, moto), mergulho na freada, telão da FIESP apagado de dia, roda do ônibus cinza, três texturas de pessoa que faltavam | seguir um carro de lado; `?carro=uno&parte=roda`; FIESP ao meio-dia |
 
 | 27/12/2026 | **v20**: correção do desempenho (retratos dos pedestres no jogo real, 8 esqueletos no máximo e só no campo de visão, reflexo sem esqueleto e com carro leve, reflexo do Ultra de 45% para 38% da largura), barra de carga, pessoas depois do cenário | Shift+B e B no ponto x -20 z 7, noite e dia; comparar com a v17 (61 fps, GPU 13,9, CPU 15,4, 285 chamadas) e com a v19 (36 fps, 359 chamadas, 2,61 mi); ler na barra os tempos de carga |
+| 27/12/2026 | **v21**: térreos reais por lote (`data/quadras.json`, `js/quadras.js`), loja de departamento com marquise, arcada, marquise marrom, telão de LED, letreiro no topo, pórtico; toldos abaixo do letreiro e fim das placas de bandeira | `?num=1711` (loja de departamento), `?num=1479` (arcada), `?num=1415` (telão), `?num=1499` (toldo e placa), `?num=1260` par (pórtico, sem loja); conferir que as torres do lado par não têm mais lojinhas |
 As versões anteriores, na ordem: v3 primeira publicação; v4 marcas e Ao vivo; v5 fase 1; v6 etapa 2.1; v7 etapa 2.0.
 
 ---
@@ -439,12 +441,17 @@ Cada defeito com onde aparece, como reproduzir, gravidade e estado. Os que o tes
 | 18 | Micro-ônibus com a roda dianteira torta, entrando no asfalto (BQ 14) | qualquer micro de perto | média | aberto |
 | 19 | Ônibus e micro sem vidro que reflita, sem motorista, sem letreiro de destino e sem número de linha (BQ 15) | qualquer ônibus | média | aberto |
 | 20 | FIESP é uma caixa reta; de dia deveria ser pirâmide inclinada de metal escuro perfurado (BQ 16) | `?ir=fiesp&modo=sol` | alta | telão apagado de dia na v19; a forma entra com os térreos reais (BR) |
-| 21 | Todo térreo é uma fileira de lojinhas de 4 m com a mesma placa (BR) | qualquer trecho | alta | aberto (próximo item) |
+| 21 | Todo térreo é uma fileira de lojinhas de 4 m com a mesma placa (BR) | qualquer trecho | alta | em parte na v21: 20 lotes seguem o levantamento. Falta: palmeiras, casarão do nº 1811, pirâmide da FIESP por lote, torre anexa plissada, alturas de loja variadas, os cinco tipos de placa completos (entraram telão e letreiro no topo), nome no letreiro do topo |
 | 22 | GRAVE (v18 e v19): os retratos das pessoas de longe só eram montados no modo de teste parado; no jogo de verdade todas as 82 pessoas eram desenhadas com esqueleto, a qualquer distância, e de novo no reflexo. Medido no modo real: v19 359 draw calls e 2,62 mi de triângulos; v20 cerca de 150 e 1,2 mi (BU) | x -20, z 7, Ultra, painel G | grave | corrigido na v20; o teste antes de publicar agora roda também o laço real (`tools/testes/real.mjs`), que era o que faltava |
 | 23 | Cada avatar ainda sai em 2 ou 3 chamadas (corpo, cabeça, cabelo) em vez de uma (BU 2) | pessoa a menos de 34 m | média | aberto: precisa juntar as texturas de cada avatar numa só, para os 79 |
-| 24 | Nº 1499: toldo verde-claro flutua na frente do letreiro do café e uma placa amarela torta fica pendurada no meio do vão (BU c) | `?num=1499` | média | aberto, entra com os térreos reais |
+| 24 | Nº 1499: toldo verde-claro flutua na frente do letreiro do café e uma placa amarela torta fica pendurada no meio do vão (BU c) | `?num=1499` | média | corrigido na v21: toldo alinhado ao vão e abaixo do letreiro; as placas de bandeira saíram (mostravam marca sorteada, diferente da loja) |
 | 25 | Interior das lojas vazio e em cor chapada (BU d) | qualquer loja de perto | média | aberto |
 | 26 | Trânsito não muda de faixa, então o esterço das rodas nunca aparece (BU b) | seguir um carro | baixa | aberto |
 | 27 | Primeira carga de 22,7 s na v19, antes 9 s (BU e). No meu teste a primeira imagem sai em 2 s nas duas versões, então não reproduzi a causa | abrir com o cache limpo | média | v20 põe barra de carga com o tempo de cada fase e baixa as pessoas depois do cenário; falta o testador medir de novo |
 | 28 | Elenco convertido tem 30 mulheres e 49 homens (BU f) | `pessoas.html` | baixa | aberto: os próximos convertidos serão mulheres até igualar |
 | 29 | Troncos das árvores somam 267 mil triângulos por passada (medido), e entram duas vezes por causa do reflexo | painel G | média | aberto: tronco leve para longe e para o reflexo |
+| 30 | Envio do desenho alto para o número de chamadas: 13,4 ms à noite com 149 chamadas na v20 (BV 1) | painel G, noite | alta | aberto: medir por partes |
+| 31 | Resolução interna presa em 69% no Ultra mesmo com 105 fps (BV 2) | Ultra, dia | alta | aberto |
+| 32 | Primeira carga de 33 s na v20 (BV 3) | abrir com cache limpo | alta | aberto |
+| 33 | Calçada quase vazia: uma pessoa em 200 m às 15h (BV 4) | x -150, 15h | alta | aberto: quantidade conforme a hora e número no painel |
+| 34 | Micro-ônibus colado no meio-fio, lateral rente ao poste (BV 5) | seguir o micro-ônibus | média | aberto |
