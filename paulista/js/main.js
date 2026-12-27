@@ -1,15 +1,15 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=46';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=46';
-import { makeEnv, MODES } from './env.js?v=46';
-import { assetsReady } from './assets.js?v=46';
-import { buildCity, vents, updateTrees } from './city.js?v=46';
-import { makeGround } from './ground.js?v=46';
-import { makeAtmosphere } from './atmos.js?v=46';
-import { makeLife } from './life.js?v=46';
-import { fazMotoristas } from './motoristas.js?v=46';
-import { fazVozes } from './vozes.js?v=46';
-import { fazDirigir } from './dirigir.js?v=46';
+import { makeSunShadow } from './shadow.js?v=47';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=47';
+import { makeEnv, MODES } from './env.js?v=47';
+import { assetsReady } from './assets.js?v=47';
+import { buildCity, vents, updateTrees } from './city.js?v=47';
+import { makeGround } from './ground.js?v=47';
+import { makeAtmosphere } from './atmos.js?v=47';
+import { makeLife } from './life.js?v=47';
+import { fazMotoristas } from './motoristas.js?v=47';
+import { fazVozes } from './vozes.js?v=47';
+import { fazDirigir } from './dirigir.js?v=47';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -284,6 +284,7 @@ function conversa(dt){
   if (menuFala >= 0){ const p = life.peds[menuFala]; if ((menuT -= dt) <= 0 || !ape || Math.hypot(p.x - P.x, p.z - P.z) > 3.4) fechaFala(); }
   if (legT > 0 && (legT -= dt) <= 0){ $('legenda').style.display = 'none'; legTxt = ''; }
 }
+window.__camPos = () => camera.position.clone();
 window.__fala = { passos(n, dt = 1 / 60){ let t = U.time.value; for (let k = 0; k < n; k++){ t += dt; update(dt, t); } }, vai(x, z, y){ P.x = x; P.z = z; P.y = groundH(x, z) + EYE; yaw = lastYaw = y; pitch = 0; vel.set(0, 0, 0); }, get pos(){ return [P.x, P.z, yaw]; }, perto: pertoAgora, abre: abreFala, escolhe: escolheFala,
   get menu(){ return menuFala; }, get legenda(){ return { texto: legTxt, ligada: legOn, visivel: getComputedStyle($('legenda')).display === 'block', resta: +legT.toFixed(2) }; }, mostra: legenda, troca: trocaLegendas };
 function place(){

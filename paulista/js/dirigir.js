@@ -2,10 +2,10 @@
 // O carro do jogador é um veículo do motor Jolt (js/veiculo.js): motor, câmbio, diferencial, suspensão e pneu por roda.
 // O mundo físico é montado com o que a avenida já tem: pista, calçadas, canteiro, caixas de colisão (prédios, bancas, postes) e troncos.
 // Os outros carros do trânsito entram como corpos levados pelo trânsito: o jogador bate neles, mas eles ainda não reagem (isso é a próxima versão).
-import { THREE, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=46';
-import { banco } from './motoristas.js?v=46';
-import { MundoV, Carro } from './veiculo.js?v=46';
-import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=46';
+import { THREE, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=47';
+import { banco } from './motoristas.js?v=47';
+import { MundoV, Carro } from './veiculo.js?v=47';
+import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=47';
 // osso do avatar que segue cada peça do boneco físico (o mesmo mapa do laboratório, js/boneco_tela.js)
 const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spine2', cabeca: 'Bip01_Head', bracoE: 'Bip01_L_UpperArm', antebracoE: 'Bip01_L_Forearm', maoE: 'Bip01_L_Hand', bracoD: 'Bip01_R_UpperArm', antebracoD: 'Bip01_R_Forearm', maoD: 'Bip01_R_Hand',
   coxaE: 'Bip01_L_Thigh', pernaE: 'Bip01_L_Calf', peE: 'Bip01_L_Foot', coxaD: 'Bip01_R_Thigh', pernaD: 'Bip01_R_Calf', peD: 'Bip01_R_Foot' };
@@ -182,6 +182,16 @@ export function fazDirigir(life){
     passoMs += (performance.now() - t0 - passoMs) * .05;
   }
 
+  // fração livre (0 a 1) do segmento que sai de (x, y, z) na direção (dx, dy, dz), contra as caixas da avenida e os troncos, com 35 cm de folga
+  let fCam = 1, camCurta = 1;
+  function raioCamera(x, y, z, dx, dy, dz){
+    let f = 1; const M = .35, comp2 = dx * dx + dz * dz;
+    for (const b of boxes){ if (b[4] < .9) continue; if ((dx > 0 ? b[0] - M > x + dx || b[1] + M < x : b[1] + M < x + dx || b[0] - M > x) || (dz > 0 ? b[2] - M > z + dz || b[3] + M < z : b[3] + M < z + dz || b[2] - M > z)) continue;
+      let t0 = 0, t1 = f; const eixo = (o, d, lo, hi) => { if (Math.abs(d) < 1e-6){ if (o < lo || o > hi) t1 = -1; return; } let a = (lo - o) / d, c = (hi - o) / d; if (a > c){ const k = a; a = c; c = k; } if (a > t0) t0 = a; if (c < t1) t1 = c; };
+      eixo(x, dx, b[0] - M, b[1] + M); eixo(z, dz, b[2] - M, b[3] + M); eixo(y, dy, (b[5] || 0) - M, b[4] + M); if (t0 < t1 && t0 > 0 && t0 < f) f = t0; }
+    if (comp2 > 1e-4) for (const t of trees){ const ox = x - t[0], oz = z - t[1]; if (Math.abs(ox) > 12 || Math.abs(oz) > 12) continue; const R2 = .3, r = .24 + R2, bb = ox * dx + oz * dz, cc = ox * ox + oz * oz - r * r, D = bb * bb - comp2 * cc; if (D <= 0 || cc < 0) continue; const k = (-bb - Math.sqrt(D)) / comp2; if (k > 0 && k < f) f = k; }
+    return f;
+  }
   // câmera: 0 = atrás do carro, em terceira pessoa; 1 = no banco do motorista. dY e dP são o que o mouse ou as setas pediram neste quadro.
   function camera(cam, dt, dY, dP){
     const c = meu.c, e = est, info = meu.info; q.set(e.q[0], e.q[1], e.q[2], e.q[3]);
@@ -194,6 +204,9 @@ export function fazDirigir(life){
     }
     rumoCam += volta(c.yawF - rumoCam) * (1 - Math.exp(-dt * 5.5)); const th = rumoCam - PI / 2 + camYaw, cp = Math.cos(camPitch), dist = info.len * 1.05 + 2.7;
     const ax = e.x, ay = e.y + info.alt * .62 + .4, az = e.z; let px = ax + Math.sin(th) * cp * dist, py = ay - Math.sin(camPitch) * dist, pz = az + Math.cos(th) * cp * dist;
+    // a câmera não atravessa prédio, banca, poste nem tronco (recado DP 2): raio do carro até ela; encurta depressa (com folga para nunca entrar na parede), volta devagar, e sobe quando fica curta para não entrar no próprio carro
+    { const livre = raioCamera(ax, ay, az, px - ax, py - ay, pz - az), alvo = Math.min(1, livre); fCam += (alvo - fCam) * (1 - Math.exp(-dt * (alvo < fCam ? 26 : 2.2))); const folga = .28 / dist; if (fCam > alvo + folga) fCam = alvo + folga; camCurta = fCam;
+      px = ax + (px - ax) * fCam; pz = az + (pz - az) * fCam; py = ay + (py - ay) * fCam + (1 - fCam) * 1.5; }
     py = Math.max(py, groundH(px, pz) + .35); if (!Number.isFinite(px + py + pz + th)){ cam.position.copy(camBoa); return { yaw: cam.rotation.y, pitch: cam.rotation.x }; } camBoa.set(px, py, pz); cam.position.set(px, py, pz); cam.rotation.set(Math.atan2(ay - py, Math.hypot(ax - px, az - pz)) + .09, th, 0, 'YXZ');
     return { yaw: th, pitch: cam.rotation.x };
   }
@@ -218,7 +231,7 @@ export function fazDirigir(life){
   }
 
   return {
-    carregar, maisPerto, get pronto(){ return !!mundo; }, get erro(){ return erro; }, get falha(){ return falha; }, get desentalou(){ return desentalou; }, get recolocado(){ return recolocado; }, get dirigindo(){ return dirigindo; }, get ativo(){ return !!meu; }, get meu(){ return meu && meu.c; }, get estado(){ return est; }, get camModo(){ return camModo; }, get passoMs(){ return passoMs; }, get corposParados(){ return mundo ? mundo.nEst : 0; }, get batidos(){ return npc.map((m) => ({ c: m.c, estado: m.estado, t: m.t })); }, get batidas(){ return batidas; }, get bonecos(){ return bonecos.map((x) => ({ i: x.i, t: x.t, v: x.v, y: x.y, parado: x.parado, forte: x.forte, kmh: x.vKmh, excesso: x.b.excesso() })); }, get bonecosFeitos(){ return bonecosFeitos; }, get bonecoMs(){ return bonecoMs; }, get piorY(){ return piorY; },
+    carregar, maisPerto, get pronto(){ return !!mundo; }, get erro(){ return erro; }, get falha(){ return falha; }, get desentalou(){ return desentalou; }, get recolocado(){ return recolocado; }, get camCurta(){ return camCurta; }, get dirigindo(){ return dirigindo; }, get ativo(){ return !!meu; }, get meu(){ return meu && meu.c; }, get estado(){ return est; }, get camModo(){ return camModo; }, get passoMs(){ return passoMs; }, get corposParados(){ return mundo ? mundo.nEst : 0; }, get batidos(){ return npc.map((m) => ({ c: m.c, estado: m.estado, t: m.t })); }, get batidas(){ return batidas; }, get bonecos(){ return bonecos.map((x) => ({ i: x.i, t: x.t, v: x.v, y: x.y, parado: x.parado, forte: x.forte, kmh: x.vKmh, excesso: x.b.excesso() })); }, get bonecosFeitos(){ return bonecosFeitos; }, get bonecoMs(){ return bonecoMs; }, get piorY(){ return piorY; },
     // endereço de teste: o carro anda sozinho por alguns segundos (pé embaixo, sem ninguém ao volante)
     demo(seg){ autoT = seg; }, get maiorBatida(){ return maiorBatida; },
     passo(dt, k){ passo(dt, k); if (est) est.pedal = dirigindo && (k.KeyW || k.KeyS) ? 1 : 0; }, camera, audio,
