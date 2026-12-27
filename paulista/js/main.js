@@ -1,12 +1,13 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=25';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=25';
-import { makeEnv, MODES } from './env.js?v=25';
-import { assetsReady } from './assets.js?v=25';
-import { buildCity, vents, updateTrees } from './city.js?v=25';
-import { makeGround } from './ground.js?v=25';
-import { makeAtmosphere } from './atmos.js?v=25';
-import { makeLife } from './life.js?v=25';
+import { makeSunShadow } from './shadow.js?v=26';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=26';
+import { makeEnv, MODES } from './env.js?v=26';
+import { assetsReady } from './assets.js?v=26';
+import { buildCity, vents, updateTrees } from './city.js?v=26';
+import { makeGround } from './ground.js?v=26';
+import { makeAtmosphere } from './atmos.js?v=26';
+import { makeLife } from './life.js?v=26';
+import { fazMotoristas } from './motoristas.js?v=26';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -532,11 +533,13 @@ function start(d){
   PRONTO.then(() => { if (window.__carga) window.__carga('pessoas', 1, 1); tudoPronto = performance.now(); });
   // retratos dos pedestres de longe: nos dois modos (jogo e teste). Sem eles, todo pedestre seria desenhado com esqueleto, a qualquer distância
   const retratos = life.peopleReady.then(async () => { try { if (life.people) await life.people.assar(renderer); } catch (e) { erroPessoas = String(e && e.message || e); console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
-  resolvePronto(Promise.all([assetsReady, retratos, life.carsReady]));
+  // motoristas e pilotos: montados quando os carros e as pessoas já chegaram
+  const sentados = Promise.all([retratos, life.carsReady]).then(() => { try { if (life.cars && life.people) life.cars.setMotoristas(fazMotoristas(life.people)); } catch (e) { console.warn('Motoristas não ficaram prontos:', e); } });
+  resolvePronto(Promise.all([assetsReady, retratos, life.carsReady, sentados]));
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
-    Promise.all([assetsReady, retratos, life.carsReady]).then(() => { window.__ready = true; });
+    Promise.all([assetsReady, retratos, life.carsReady, sentados]).then(() => { window.__ready = true; });
   } else {
     window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });

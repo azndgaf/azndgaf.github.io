@@ -1,6 +1,7 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { THREE, U, lit } from './shared.js?v=25';
+import { THREE, U, lit } from './shared.js?v=26';
+import { banco } from './motoristas.js?v=26';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -137,11 +138,20 @@ export async function makeCars(scene, veh){
     const vid = mk(junta(perto, ['vidro'], n), mVi); if (vid) vid.renderOrder = 3;
     return { info: m, perto: mk(junta(perto, ['pintura', 'luz', 'resto'], n), mOp), vidro: vid, longe: mk(junta(longe, ['pintura', 'luz', 'resto', 'vidro'], n), mOp), np: 0, nl: 0 };
   });
+  let motoristas = null; const MB = new THREE.Matrix4();
   const tris = (im) => im ? im.geometry.index.count / 3 : 0;
   return {
     modelos: lista, total: carros.length, tem: (t) => t < 3 || tipos.has(t),
     // matriz de cada carro já vem pronta de quem move o trânsito
+    // quem dirige: peças já sentadas (js/motoristas.js), desenhadas por instância só nos veículos a menos de 70 m; camada 1 = fora do reflexo do chão
+    setMotoristas(def){ motoristas = {}; for (const k of Object.keys(def)) motoristas[k] = def[k].map((pecas) => pecas.map(({ geo, mat }) => { const im = new THREE.InstancedMesh(geo, mat, 16); im.frustumCulled = false; im.count = 0; im.layers.set(1); im.userData.part = 'carros'; scene.add(im); return im; })); },
+    get temMotoristas(){ return !!motoristas; },
     update(cam, matriz){
+      if (motoristas){ for (const k in motoristas) for (const v of motoristas[k]) v.n = 0;
+        for (const c of carros){ const dx = c.x - cam.position.x, dz = c.z - cam.position.z; if (dx * dx + dz * dz > 4900) continue; const info = modelos[c.model].info, lista = motoristas[info.tipo === 4 ? 'moto' : (info.tipo === 3 ? 'onibus' : 'carro')];
+          if (c.quem === undefined) c.quem = Math.floor(Math.random() * 3); const v = lista[c.quem % lista.length]; if (v.n >= 16) continue; const b = banco(info);
+          matriz(c, M); MB.makeTranslation(b[0], b[1], b[2]); M.multiply(MB); for (const im of v) im.setMatrixAt(v.n, M); v.n++; }
+        for (const k in motoristas) for (const v of motoristas[k]) for (const im of v){ im.count = v.n; if (v.n) im.instanceMatrix.needsUpdate = true; } }
       for (const m of modelos){ m.np = 0; m.nl = 0; }
       const grava = (im, k, c) => { if (!im) return; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 3] = (c.rod || 0) % 2000; mv.array[k * 3 + 1] = c.steer || 0; mv.array[k * 3 + 2] = c.pitch || 0; };
       const deperto = [];
