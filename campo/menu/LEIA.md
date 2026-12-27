@@ -63,3 +63,5 @@ Setas ou W/S escolhem; setas laterais ou A/D mudam valor; Enter ou espaço confi
 ## Protótipo 2 (27/12, 20:25)
 
 Título: "Cr1me Hed1ondo" com uma munição de fuzil no lugar de cada I (duas balas, o 11 do 011); desenho próprio em SVG, função `bala()`. As balas entram de cima ao abrir, recebem um brilho ao trocar de tela, e a bala deitada é o marcador de seleção, com recuo curto ao confirmar. Opções novas: dicas de teclas (só no começo, sempre, escondidas), relógio e clima, minimapa escondido, tela de Controles. No jogo, **H** esconde tudo da tela e mostra de novo. A prévia desenhada do personagem é só marcador: no jogo entra a tela de `personagem.md`.
+
+Protótipo 3 (20:35): a munição do título agora é `municao-762.png` (348x1866, fundo transparente), imagem nossa calculada do perfil real do cartucho 7,62x51, com latão, cobre e luz de estúdio. O Victor pediu "uma munição real na letra". Usar esta no lugar do desenho em SVG.
