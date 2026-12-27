@@ -1,0 +1,558 @@
+{
+ "comentario": "Avatares do Microsoft Rocketbox (MIT) convertidos para o jogo: malha com esqueleto em GLB, corpo e rosto em 1024 px, cabelo e cílios em 512 px. O jogo carrega 16 por vez. Ficaram de fora por enquanto: crianças (só entram com adulto acompanhando), bombeiros, militares, pilotos e policiais (uniformes de outro país) e dois avatares com esqueleto diferente.",
+ "avatares": [
+  {
+   "nome": "Business_Female_01",
+   "sexo": "f",
+   "tipo": "negócios",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Business_Female_01.jpg"
+  },
+  {
+   "nome": "Business_Female_02",
+   "sexo": "f",
+   "tipo": "negócios",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Business_Female_02.jpg"
+  },
+  {
+   "nome": "Business_Female_03",
+   "sexo": "f",
+   "tipo": "negócios",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Business_Female_03.jpg"
+  },
+  {
+   "nome": "Business_Female_04",
+   "sexo": "f",
+   "tipo": "negócios",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Business_Female_04.jpg"
+  },
+  {
+   "nome": "Business_Male_01",
+   "sexo": "m",
+   "tipo": "negócios",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Business_Male_01.jpg"
+  },
+  {
+   "nome": "Business_Male_02",
+   "sexo": "m",
+   "tipo": "negócios",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Business_Male_02.jpg"
+  },
+  {
+   "nome": "Business_Male_03",
+   "sexo": "m",
+   "tipo": "negócios",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Business_Male_03.jpg"
+  },
+  {
+   "nome": "Business_Male_04",
+   "sexo": "m",
+   "tipo": "negócios",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Business_Male_04.jpg"
+  },
+  {
+   "nome": "Business_Male_05",
+   "sexo": "m",
+   "tipo": "negócios",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Business_Male_05.jpg"
+  },
+  {
+   "nome": "Business_Male_06",
+   "sexo": "m",
+   "tipo": "negócios",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Business_Male_06.jpg"
+  },
+  {
+   "nome": "Business_Male_07",
+   "sexo": "m",
+   "tipo": "negócios",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Business_Male_07.jpg"
+  },
+  {
+   "nome": "Chef_Female_01",
+   "sexo": "f",
+   "tipo": "cozinha",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Chef_Female_01.jpg"
+  },
+  {
+   "nome": "Construction_Female_01",
+   "sexo": "f",
+   "tipo": "obra",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Construction_Female_01.jpg"
+  },
+  {
+   "nome": "Construction_Male_01",
+   "sexo": "m",
+   "tipo": "obra",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Construction_Male_01.jpg"
+  },
+  {
+   "nome": "Construction_Male_02",
+   "sexo": "m",
+   "tipo": "obra",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Construction_Male_02.jpg"
+  },
+  {
+   "nome": "Construction_Male_03",
+   "sexo": "m",
+   "tipo": "obra",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Construction_Male_03.jpg"
+  },
+  {
+   "nome": "Construction_Male_04",
+   "sexo": "m",
+   "tipo": "obra",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Construction_Male_04.jpg"
+  },
+  {
+   "nome": "Construction_Male_05",
+   "sexo": "m",
+   "tipo": "obra",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Construction_Male_05.jpg"
+  },
+  {
+   "nome": "Construction_Male_06",
+   "sexo": "m",
+   "tipo": "obra",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Construction_Male_06.jpg"
+  },
+  {
+   "nome": "Construction_Male_07",
+   "sexo": "m",
+   "tipo": "obra",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Construction_Male_07.jpg"
+  },
+  {
+   "nome": "Construction_Male_08",
+   "sexo": "m",
+   "tipo": "obra",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Construction_Male_08.jpg"
+  },
+  {
+   "nome": "Delivery_Male_01",
+   "sexo": "m",
+   "tipo": "entrega",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Delivery_Male_01.jpg"
+  },
+  {
+   "nome": "Female_Adult_01",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_01.jpg"
+  },
+  {
+   "nome": "Female_Adult_02",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_02.jpg"
+  },
+  {
+   "nome": "Female_Adult_03",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_03.jpg"
+  },
+  {
+   "nome": "Female_Adult_04",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_04.jpg"
+  },
+  {
+   "nome": "Female_Adult_05",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_05.jpg"
+  },
+  {
+   "nome": "Female_Adult_06",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_06.jpg"
+  },
+  {
+   "nome": "Female_Adult_07",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_07.jpg"
+  },
+  {
+   "nome": "Female_Adult_08",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_08.jpg"
+  },
+  {
+   "nome": "Female_Adult_09",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_09.jpg"
+  },
+  {
+   "nome": "Female_Adult_10",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_10.jpg"
+  },
+  {
+   "nome": "Female_Adult_11",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_11.jpg"
+  },
+  {
+   "nome": "Female_Adult_12",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_12.jpg"
+  },
+  {
+   "nome": "Female_Adult_13",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_13.jpg"
+  },
+  {
+   "nome": "Female_Adult_14",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_14.jpg"
+  },
+  {
+   "nome": "Female_Adult_15",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_15.jpg"
+  },
+  {
+   "nome": "Female_Adult_17",
+   "sexo": "f",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Adult_17.jpg"
+  },
+  {
+   "nome": "Female_Party_01",
+   "sexo": "f",
+   "tipo": "festa",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Party_01.jpg"
+  },
+  {
+   "nome": "Female_Party_02",
+   "sexo": "f",
+   "tipo": "festa",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Female_Party_02.jpg"
+  },
+  {
+   "nome": "Gardener_Male_01",
+   "sexo": "m",
+   "tipo": "jardinagem",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Gardener_Male_01.jpg"
+  },
+  {
+   "nome": "Male_Adult_01",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_01.jpg"
+  },
+  {
+   "nome": "Male_Adult_02",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_02.jpg"
+  },
+  {
+   "nome": "Male_Adult_03",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_03.jpg"
+  },
+  {
+   "nome": "Male_Adult_04",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_04.jpg"
+  },
+  {
+   "nome": "Male_Adult_05",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_05.jpg"
+  },
+  {
+   "nome": "Male_Adult_06",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_06.jpg"
+  },
+  {
+   "nome": "Male_Adult_07",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_07.jpg"
+  },
+  {
+   "nome": "Male_Adult_08",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_08.jpg"
+  },
+  {
+   "nome": "Male_Adult_09",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_09.jpg"
+  },
+  {
+   "nome": "Male_Adult_10",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Male_Adult_10.jpg"
+  },
+  {
+   "nome": "Male_Adult_11",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_11.jpg"
+  },
+  {
+   "nome": "Male_Adult_12",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_12.jpg"
+  },
+  {
+   "nome": "Male_Adult_13",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_13.jpg"
+  },
+  {
+   "nome": "Male_Adult_14",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_14.jpg"
+  },
+  {
+   "nome": "Male_Adult_15",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_15.jpg"
+  },
+  {
+   "nome": "Male_Adult_16",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_16.jpg"
+  },
+  {
+   "nome": "Male_Adult_17",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_17.jpg"
+  },
+  {
+   "nome": "Male_Adult_18",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_18.jpg"
+  },
+  {
+   "nome": "Male_Adult_19",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_19.jpg"
+  },
+  {
+   "nome": "Male_Adult_20",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_20.jpg"
+  },
+  {
+   "nome": "Male_Adult_21",
+   "sexo": "m",
+   "tipo": "adulto",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Male_Adult_21.jpg"
+  },
+  {
+   "nome": "Medical_Female_01",
+   "sexo": "f",
+   "tipo": "saúde",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Medical_Female_01.jpg"
+  },
+  {
+   "nome": "Medical_Female_02",
+   "sexo": "f",
+   "tipo": "saúde",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Medical_Female_02.jpg"
+  },
+  {
+   "nome": "Medical_Female_03",
+   "sexo": "f",
+   "tipo": "saúde",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Medical_Female_03.jpg"
+  },
+  {
+   "nome": "Medical_Male_01",
+   "sexo": "m",
+   "tipo": "saúde",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Medical_Male_01.jpg"
+  },
+  {
+   "nome": "Medical_Male_02",
+   "sexo": "m",
+   "tipo": "saúde",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Medical_Male_02.jpg"
+  },
+  {
+   "nome": "Medical_Male_03",
+   "sexo": "m",
+   "tipo": "saúde",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Medical_Male_03.jpg"
+  },
+  {
+   "nome": "Medical_Male_04",
+   "sexo": "m",
+   "tipo": "saúde",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Medical_Male_04.jpg"
+  },
+  {
+   "nome": "Medical_Male_05",
+   "sexo": "m",
+   "tipo": "saúde",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Medical_Male_05.jpg"
+  },
+  {
+   "nome": "Security_Female_01",
+   "sexo": "f",
+   "tipo": "segurança",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Security_Female_01.jpg"
+  },
+  {
+   "nome": "Security_Male_01",
+   "sexo": "m",
+   "tipo": "segurança",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Security_Male_01.jpg"
+  },
+  {
+   "nome": "Sports_Female_01",
+   "sexo": "f",
+   "tipo": "esporte",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Sports_Female_01.jpg"
+  },
+  {
+   "nome": "Sports_Female_02",
+   "sexo": "f",
+   "tipo": "esporte",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Sports_Female_02.jpg"
+  },
+  {
+   "nome": "Sports_Male_01",
+   "sexo": "m",
+   "tipo": "esporte",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Sports_Male_01.jpg"
+  },
+  {
+   "nome": "Sports_Male_02",
+   "sexo": "m",
+   "tipo": "esporte",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Sports_Male_02.jpg"
+  },
+  {
+   "nome": "Sports_Male_03",
+   "sexo": "m",
+   "tipo": "esporte",
+   "cabelo_a_parte": true,
+   "ficha": "fichas/Sports_Male_03.jpg"
+  },
+  {
+   "nome": "Sports_Male_04",
+   "sexo": "m",
+   "tipo": "esporte",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Sports_Male_04.jpg"
+  },
+  {
+   "nome": "Wood_Male_01",
+   "sexo": "m",
+   "tipo": "oficina",
+   "cabelo_a_parte": false,
+   "ficha": "fichas/Wood_Male_01.jpg"
+  }
+ ]
+}

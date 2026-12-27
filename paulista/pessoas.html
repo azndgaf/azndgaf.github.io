@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paulista ao vivo · pessoas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0e1013; --card:#171a1f; --line:#272c34; --txt:#e9ecf0; --mut:#98a1ad; --acc:#ffb347; --no:#ef6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.5 Barlow, system-ui, sans-serif; }
+  main { max-width:1320px; margin:0 auto; padding:44px 22px 120px; }
+  h1 { font:600 40px/1.05 "Barlow Condensed", sans-serif; letter-spacing:.02em; text-transform:uppercase; margin:0 0 10px; }
+  p { color:var(--mut); margin:0 0 14px; max-width:78ch; }
+  #total { font:600 64px/1 "Barlow Condensed", sans-serif; color:var(--acc); margin:18px 0 2px; }
+  #meta { color:var(--mut); margin-bottom:18px; }
+  #filtros { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 18px; }
+  #filtros button { background:transparent; color:var(--mut); border:1px solid var(--line); border-radius:999px; padding:5px 14px; font:500 14px Barlow, sans-serif; cursor:pointer; }
+  #filtros button.on { background:var(--acc); border-color:var(--acc); color:#16120a; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .card.ruim { border-color:var(--no); }
+  .card img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#22262d; }
+  .card div { padding:10px 12px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .nome { font-weight:600; } .sub { color:var(--mut); font-size:13px; }
+  .card button { background:transparent; color:var(--mut); border:1px solid var(--line); border-radius:6px; padding:4px 10px; font:500 13px Barlow, sans-serif; cursor:pointer; }
+  .ruim button { background:var(--no); border-color:var(--no); color:#200a0a; }
+  button:focus-visible { outline:2px solid var(--txt); outline-offset:2px; }
+  #barra { position:fixed; left:0; right:0; bottom:0; background:#14171ce6; backdrop-filter:blur(8px); border-top:1px solid var(--line); padding:12px 22px; display:flex; gap:14px; align-items:center; justify-content:center; }
+  #copiar { background:var(--acc); color:#16120a; border:0; border-radius:8px; padding:10px 18px; font:600 15px Barlow, sans-serif; cursor:pointer; }
+  #resumo { color:var(--mut); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pessoas do jogo</h1>
+  <p>Todos os modelos de pessoa já convertidos, com o retrato oficial de cada um. O jogo carrega 16 por vez e sorteia de novo a cada visita. Marque os que ficaram ruins e copie a lista.</p>
+  <div id="total">…</div>
+  <div id="meta"></div>
+  <div id="filtros"></div>
+  <div class="grid" id="grade"></div>
+</main>
+<div id="barra"><span id="resumo">Nenhum marcado como ruim.</span><button id="copiar">Copiar os ruins</button></div>
+<script>
+const BASE = 'assets/pessoas/', ruins = new Set(); let filtro = 'todos';
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const rotulo = (n) => n.replace(/_/g, ' ').replace(/Female/, 'mulher').replace(/Male/, 'homem').replace(/Adult/, '').replace(/\s+/g, ' ').trim();
+fetch(BASE + 'pessoas.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+  const L = d.avatares, tipos = ['todos', ...new Set(L.map((x) => x.tipo))];
+  document.getElementById('total').textContent = L.length + ' pessoas diferentes';
+  document.getElementById('meta').textContent = `${L.filter((x) => x.sexo === 'f').length} mulheres e ${L.filter((x) => x.sexo === 'm').length} homens · meta: passar de 200 · origem: Microsoft Rocketbox (licença MIT)`;
+  const desenha = () => { const g = document.getElementById('grade'); g.textContent = '';
+    for (const x of L.filter((x) => filtro === 'todos' || x.tipo === filtro)){ const c = el('div', 'card' + (ruins.has(x.nome) ? ' ruim' : '')), im = el('img'), d2 = el('div'), t = el('span'), b = el('button', '', 'Ruim');
+      im.loading = 'lazy'; im.alt = rotulo(x.nome); if (x.ficha) im.src = BASE + x.ficha; t.append(el('span', 'nome', x.tipo), el('br'), el('span', 'sub', (x.sexo === 'f' ? 'mulher' : 'homem') + ' · ' + x.nome));
+      b.onclick = () => { ruins.has(x.nome) ? ruins.delete(x.nome) : ruins.add(x.nome); c.classList.toggle('ruim'); document.getElementById('resumo').textContent = ruins.size ? ruins.size + ' marcado(s) como ruim.' : 'Nenhum marcado como ruim.'; };
+      d2.append(t, b); c.append(im, d2); g.append(c); } };
+  const f = document.getElementById('filtros');
+  for (const t of tipos){ const b = el('button', t === filtro ? 'on' : '', t + (t === 'todos' ? '' : ' (' + L.filter((x) => x.tipo === t).length + ')')); b.onclick = () => { filtro = t; f.querySelectorAll('button').forEach((q) => q.classList.remove('on')); b.classList.add('on'); desenha(); }; f.append(b); }
+  desenha();
+}).catch((e) => { document.getElementById('total').textContent = 'Não consegui carregar a lista: ' + e.message; });
+document.getElementById('copiar').onclick = async (ev) => { const txt = 'Pessoas da Paulista marcadas como ruins: ' + ([...ruins].join('; ') || 'nenhuma') + '.'; try { await navigator.clipboard.writeText(txt); ev.target.textContent = 'Copiado'; } catch (e) { prompt('Copie o texto:', txt); } setTimeout(() => { ev.target.textContent = 'Copiar os ruins'; }, 1800); };
+</script>
+</body>
+</html>

@@ -21,8 +21,8 @@ html,body{height:100%;margin:0;background:var(--night);color:var(--ink);font-fam
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.ver{font-size:11px;letter-spacing:.04em;color:var(--dim);opacity:.85}
-#start>#ver{position:absolute;left:18px;bottom:14px}
+.ver{font-size:11px;letter-spacing:.04em;color:var(--dim);opacity:.85;pointer-events:none}
+#start>#ver{position:absolute;left:14px;top:10px;pointer-events:none}
 #velha{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#15181dee;border:1px solid #ffb34766;color:#ffd9a0;border-radius:8px;padding:8px 14px;font-size:13px;display:none}
 </style>
 </head>
@@ -145,7 +145,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none
 <div id="velha"></div>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 17;
+window.__VERSAO__ = 18;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

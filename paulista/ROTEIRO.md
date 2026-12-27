@@ -98,6 +98,7 @@ seção 8.
 | 74 | BL: regra permanente de qualidade: teste automático a cada publicação, lista de defeitos, defeito grave na frente, o que procurar, e dizer o que foi testado | lista de defeitos aberta abaixo; teste automático no Actions ainda não existe (hoje rodo o mesmo roteiro aqui antes de publicar) |
 | 75 | BM: marcas e nomes fictícios de paródia para fabricantes e modelos, com emblema original em SVG; `data/marcas_carros.json`; o Victor aprova a lista antes | fase futura, depois do resto; nome só entra depois de conferir que não é marca ou modelo que já existe |
 | 76 | BN e BO: nomes fictícios aprovados (Myownnight 420, Kaassouffle, Doppelgänger Tor e Fuchs, Vau Balada, Fiasco Um, Kazan Cidadão, Bússola, Spektra, Origami Coroa, Altaluz e Coroa Cruz) | guardados em `data/marcas_carros.json`, com três nomes a conferir (Fuchs, 420, Coroa); fase futura |
+| 77 | BP: escolha de vozes do Victor (9 das dez, 4 idosos, 19 das 20 novas, 36 reservas); gravar tudo em `vozes.json` sem repetição, com sexo, idade, sotaque e timbre; dizer se sobra voz masculina; custo das falas restantes | na fila, depois dos itens em andamento |
 
 ---
 
@@ -349,6 +350,7 @@ só o benchmark no computador do Victor decide.
 | 27/12/2026 | **v15**: sombras do sol em duas cascatas, sombra de carro e de pessoa | mesma calçada às 9h, 12h e 17h; GPU e CPU |
 | 27/12/2026 | **v16**: número da versão na tela e aviso de página antiga; `NOVIDADES.md` | canto da tela inicial e rodapé |
 | 27/12/2026 | **v17**: ônibus urbano, micro-ônibus e moto reais (Sketchfab, CC BY) | os três de perto, de dia e de noite; cor por área; contagem de triângulos |
+| 27/12/2026 | **v18**: LOD das pessoas (figura plana além de 34 m), 79 avatares convertidos com 16 por visita, `pessoas.html`, correção do rótulo da versão sobre o botão Entrar | contagem de triângulos e draw calls em x -20, z 7; `pessoas.html`; entrar com a janela pequena |
 
 As versões anteriores, na ordem: v3 primeira publicação; v4 marcas e Ao vivo; v5 fase 1; v6 etapa 2.1; v7 etapa 2.0.
 
@@ -413,14 +415,17 @@ Cada defeito com onde aparece, como reproduzir, gravidade e estado. Os que o tes
 |---|---|---|---|---|
 | 1 | Rodas não giram nem esterçam | seguir qualquer carro | média | aberto (fila, item 3) |
 | 2 | Veículos sem motorista; moto sem piloto | `?carro=hb20&parte=interior`; qualquer moto | alta | aberto (fila, item 6) |
-| 3 | Duas pessoas iguais lado a lado | nº 1499, esperar | média | aberto (fila, item 2) |
+| 3 | Duas pessoas iguais lado a lado | nº 1499, esperar | média | reduzido na v18: vizinhos de calçada recebem avatares diferentes e são 16 por visita; quem anda em sentidos opostos ainda pode se cruzar igual |
 | 4 | Voyage com janela sem vidro; Uno sem interior | `?carro=voyage`, `?carro=uno&parte=interior` | média | aberto |
 | 5 | Pessoas mais claras que o ambiente; não recebem luz de vitrine e poste | noite, nº 1499 | alta | aberto (fila, item 5); já recebem a sombra do sol e têm sombra de contato desde a v15 |
 | 6 | Dia sem sombra do sol | `?modo=sol&hora=15` | alta | resolvido na v15, a conferir no PC do Victor |
-| 7 | Orçamento de triângulos estourado (2,45 mi no teste AV) e CPU de envio dobrada | Ultra, x -20, z 7 | alta | aberto (fila, item 2) |
+| 7 | Orçamento de triângulos estourado (2,45 mi no teste AV) e CPU de envio dobrada | Ultra, x -20, z 7 | alta | v18: no meu teste a mesma vista deu 200 chamadas e 1,43 mi de triângulos; CPU a conferir no PC do Victor |
 | 8 | Moto e ônibus em blocos | qualquer trecho | média | resolvido na v17; falta o articulado |
 | 9 | Interior de loja em cor chapada | nº 1499 | média | aberto |
 | 10 | Lataria ondulada de perto (HB20, Logan) | `?carro=hb20&parte=pintura` | média | aberto; depende dos originais do Sketchfab |
 | 11 | Calota do Uno com buraco no miolo | `?carro=uno&parte=roda` | baixa | aberto |
 | 12 | Folhas não projetam sombra recortada; pessoas e carros não fazem sombra em parede | `?modo=sol` | baixa | aberto |
 | 13 | Ônibus com cubo de roda verde ou azul (vem do modelo) | qualquer ônibus de perto | baixa | aberto |
+| 14 | Em janela baixa ou estreita o número da versão ficava por cima do botão Entrar (v16 e v17) | janela de 640×360 | alta | resolvido na v18 (achado pelo teste automático local) |
+| 15 | Pessoa longe é figura plana parada na mesma pose; a troca para o avatar com esqueleto acontece a 34 m | olhar ao longo da calçada | baixa | aberto |
+| 16 | Rosto e roupa em 1024 px (era 2048 no rosto) para caber 16 avatares na memória | pessoa a 0,5 m | média | aberto; volta com texturas comprimidas (KTX2) |

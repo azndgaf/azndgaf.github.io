@@ -105,7 +105,7 @@ export function makeLife(scene, GU, atmos){
   const lanes = [...lanesMap.values()];
   const stopsP = XS.map((X) => X - 13.6), stopsN = XS.map((X) => X + 13.6);
 
-  let cars = null, congela = false; const zero = new THREE.Vector3(0, 0, 0);
+  let cars = null, congela = false, camAtual = null; const zero = new THREE.Vector3(0, 0, 0);
   const carsReady = makeCars(scene, veh).then((c) => { cars = c; for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.visible = false;
     if (c.tem(3)) for (const im of [busBody, busTop, busDark, busWin, busSign]) im.visible = false; if (c.tem(4)) for (const im of [motoBody, motoL]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
   const matCar = (c, m) => m.compose(v3.set(c.x, 0, c.z), c.dir > 0 ? q0 : q1, one);
@@ -218,7 +218,7 @@ export function makeLife(scene, GU, atmos){
       M.compose(v3.set(p.x, groundH(p.x, p.z), p.z), p.dir > 0 ? q0 : q1, one.set(p.sc, p.sc, p.sc)); pedMesh.setMatrixAt(i, M);
     });
     one.set(1, 1, 1); pedMesh.instanceMatrix.needsUpdate = true;
-    if (people) people.update(dt);
+    if (people) people.update(dt, camAtual);
   }
   // avatares com esqueleto: quando terminam de carregar, tomam o lugar dos bonecos de blocos
   let people = null;
@@ -229,7 +229,7 @@ export function makeLife(scene, GU, atmos){
     update(dt, t, cam){
       hi = 0;
       const ph = phase(t);
-      updateSignals(ph); updateVehicles(congela ? 0 : dt, ph, cam); updatePeds(dt);
+      camAtual = cam; updateSignals(ph); updateVehicles(congela ? 0 : dt, ph, cam); updatePeds(dt);
       // helicóptero ao longe
       const a = t * .035, hx = Math.cos(a) * 260, hz = -60 + Math.sin(a) * 200, bl = (t * 1.3) % 1 < .12 ? 1 : 0;
       H(hx, 190, hz, .9, .9, 1, 5); H(hx + 3, 189, hz, 1.6 * bl, .05, .05, 7); H(hx - 3, 189, hz, .05, 1.2 * (1 - bl), .2, 4);

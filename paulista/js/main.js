@@ -490,6 +490,7 @@ function start(d){
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra };
+    life.peopleReady.then(() => { try { if (life.people) life.people.assar(renderer); } catch (e) { console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
     Promise.all([assetsReady, life.peopleReady, life.carsReady]).then(() => { window.__ready = true; });
   } else {
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });

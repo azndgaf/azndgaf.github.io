@@ -4,6 +4,7 @@ Uma linha por versão, da mais nova para a mais antiga. O número aparece no can
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| v18 | 27/12/2026 | Pessoas mais leves e mais variadas: 79 modelos convertidos (16 por visita, sorteados), quem está longe vira figura plana, vizinhos de calçada nunca são iguais. Página `pessoas.html` com todos. Corrigido: em janela pequena o número da versão ficava por cima do botão Entrar. |
 | v17 | 27/12/2026 | Ônibus urbano, micro-ônibus e moto de verdade no lugar dos blocos, na cor da área. Carro tipo SUV não vira mais ônibus por engano (defeito que nunca chegou a ser publicado). |
 | v16 | 27/12/2026 | Número da versão na tela, com aviso quando a página aberta está desatualizada. Mais 20 vozes para escolher em `vozes.html`. |
 | v15 | 27/12/2026 | Sombras do sol: prédios, árvores e marquises fazem sombra de dia e ela muda com a hora. Carros com sombra no asfalto, pessoas com sombra nos pés. Fachadas claras de dia. |
