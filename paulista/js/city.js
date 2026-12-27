@@ -630,7 +630,7 @@ export function buildCity(scene, camera){
       for (let x = a; x <= b + .01; x += 10.45) add('stone', box(.6, 2.85, .6), x, 1.42, FZ);
     }
     for (const sx of [-1, 1]){ add('stone', box(1.3, 4.5, 1.3), sx * 3.6, 2.25, FZ); add('stone', box(1.7, .3, 1.7), sx * 3.6, 4.6, FZ); halo(sx * 3.6, 5, FZ, .8, .6, .36, 2.2); add('warmStrip', box(.4, .4, .4), sx * 3.6, 4.95, FZ); }
-    for (let i = 0; i < 14; i++){ const x = PX0 + 6 + R() * (PX1 - PX0 - 12), z = -34 - R() * 70; add('plain', cyl(.05, .07, 3.6, 6), x, 1.95, z); add('warmStrip', box(.3, .22, .3), x, 3.85, z); halo(x, 3.85, z, .8, .58, .32, 3); }
+    for (let i = 0; i < 14; i++){ const x = PX0 + 6 + R() * (PX1 - PX0 - 12), z = -34 - R() * 70; add('plain', cyl(.05, .07, 3.6, 6), x, 1.95, z); add('warmStrip', box(.3, .22, .3), x, 3.85, z); halo(x, 3.85, z, .8, .58, .32, 3); U.parkL.value[i].set(x, 3.85, z); }
     boxes.push([PX0 - .3, PX1 + .3, -111, -110, 3], [PX0 - .3, PX0 + .3, -110, FZ, 2.5], [PX1 - .3, PX1 + .3, -110, FZ, 2.5]);
     for (const x of [PX0, PX1]){ add('iron', box(.09, .09, 85), x, 2.2, FZ - 42.7); add('concrete', box(.4, .45, 85), x, .22, FZ - 42.7); }
   }
@@ -775,7 +775,7 @@ export function buildCity(scene, camera){
       fragmentShader: LAMP + LEDG + FOGU + `uniform sampler2D uLeaf; uniform float uFlash; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vS;
         void main(){ vec4 t = texture2D(uLeaf, vUv); if(t.a < .12) discard;
           vec3 N = normalize(vN);
-          float sn_ = dot(N,uSunDir); vec3 light = uAmb*(.55+.75*max(N.y,0.)) + uSunCol*(max(sn_,0.)*.55 + max(-sn_,0.)*.16) + lampLight(vW, N)*.22 + lampGlow(vW)*.05 + ledLight(vW,N) + uFlash*vec3(.5,.56,.72);
+          float sn_ = dot(N,uSunDir); vec3 light = uAmb*(.55+.75*max(N.y,0.)) + uSunCol*(max(sn_,0.)*.55 + max(-sn_,0.)*.16) + lampLight(vW, N)*.22 + lampGlow(vW)*.05 + parkLight(vW)*.35 + ledLight(vW,N) + uFlash*vec3(.5,.56,.72);
           vec3 col = mix(t.rgb, vec3(dot(t.rgb,vec3(.3,.5,.2)))*vec3(.8,1.,.6), .45*uDay)*(.75+.6*vS)*light*mix(2.2,.62,uDay);
           float d = length(cameraPosition - vW);
           gl_FragColor = vec4(mix(col, uFogColor, fogAmt(d)), smoothstep(.12,.6,t.a)); }`,

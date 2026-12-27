@@ -32,15 +32,18 @@ export function makeAtmosphere(scene, vents){
         vec2 cuv = d.xz/(max(h,0.)+.18); float c = fbm(cuv*1.1+drift), c2 = fbm(cuv*2.7-drift*1.4), n = c*.7+c2*.3;
         // noite: nuvens baixas acesas por baixo pela cidade. dia: azul ou cinza, com nuvens que cobrem conforme a nebulosidade
         vec3 night = mix(uHor, uZen, smoothstep(0.,.75,h))*(.7+.6*smoothstep(.3,.75,n)*mix(.25,1.,uCloud));
-        float sd = max(dot(d,uSunDir),0.);
-        vec3 sky = mix(uHor, uZen, pow(smoothstep(0.,1.,h),.55));
-        sky += uSunCol*(pow(sd,6.)*.06 + pow(sd,48.)*.25);
-        float lo = mix(.78,.2,uCloud), cov = smoothstep(lo,lo+.26,n)*smoothstep(-.02,.12,h);
-        float thick = smoothstep(lo,lo+.5,n);
-        vec3 cl = mix(uHor*1.25+uSunCol*.16*(1.+2.*pow(sd,4.)), uZen*mix(.55,.8,uCloud)+uHor*.25, thick*mix(.55,.9,uCloud));
-        sky = mix(sky, cl, cov);
-        sky += uSunCol*uSunDisc*(1.-cov*.97)*(smoothstep(.99965,.9998,sd)*14. + pow(sd,900.)*1.2);
-        vec3 col = mix(night, sky, uDay);
+        vec3 col = night;
+        if(uDay > .002){                                   // a parte de dia só é calculada quando há luz do dia
+          float sd = clamp(dot(d,uSunDir),0.,1.);
+          vec3 sky = mix(uHor, uZen, pow(clamp(h,0.,1.)+1e-4,.55));
+          sky += uSunCol*(pow(sd,6.)*.06 + pow(sd,48.)*.25);
+          float lo = mix(.78,.2,uCloud), cov = smoothstep(lo,lo+.26,n)*smoothstep(-.02,.12,h);
+          float thick = smoothstep(lo,lo+.5,n);
+          vec3 cl = mix(uHor*1.25+uSunCol*.16*(1.+2.*pow(sd,4.)), uZen*mix(.55,.8,uCloud)+uHor*.25, thick*mix(.55,.9,uCloud));
+          sky = mix(sky, cl, cov);
+          sky += uSunCol*uSunDisc*(1.-cov*.97)*(smoothstep(.99965,.9998,sd)*14. + pow(sd,900.)*1.2);
+          col = mix(night, sky, uDay);
+        }
         col += uFlash*vec3(.55,.6,.82)*(.2+1.3*smoothstep(.4,.8,c))*smoothstep(-.1,.2,h);
         if(h < 0.) col = uFogColor;
         gl_FragColor = vec4(col,1.); }`,

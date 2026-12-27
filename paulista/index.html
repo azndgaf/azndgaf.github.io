@@ -50,6 +50,11 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #keys b{color:var(--ink);font-weight:500}
 #mode{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px #000}
 body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit,body:not(.in) #wx{visibility:hidden}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:min(560px,70vw);background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.4;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
+#dbg,#bench{position:fixed;margin:0;background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre;display:none;z-index:4;pointer-events:none}
+#dbg{left:16px;bottom:64px}
+#bench{left:50%;top:50%;transform:translate(-50%,-50%);max-width:94vw;overflow:auto;font-size:13px}
+body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast{display:none!important}
 #stick{position:fixed;width:96px;height:96px;border:1px solid var(--line);border-radius:50%;display:none;pointer-events:none}
 #stick i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(255,255,255,.28)}
 </style>
@@ -63,6 +68,7 @@ body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #cre
         <button type="button" data-q="low" aria-pressed="false">Baixa</button>
         <button type="button" data-q="med" aria-pressed="false">Média</button>
         <button type="button" data-q="ultra" aria-pressed="false">Ultra</button>
+        <button type="button" id="auto" aria-pressed="true" title="Qualidade automática ou travada">Auto</button>
         <button type="button" id="snd" aria-pressed="true">Som</button>
       </div>
       <div id="modes" class="bar" role="group" aria-label="Hora e tempo">
@@ -89,11 +95,14 @@ body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #cre
     </div>
   </div>
   <div class="row" style="align-items:flex-end">
-    <div><div id="keys"><b>WASD</b> andar · <b>Shift</b> correr · <b>F</b> drone · <b>Q/E</b> descer/subir · <b>1 a 5</b> teleporte · <b>Esc</b> soltar o mouse</div>
+    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> drone · <b>Q/E</b> descer/subir · <b>1 a 5</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>B</b> benchmark · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
     <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Marcas dos letreiros são fictícias</div></div>
   </div>
 </div>
 <div id="stick"><i></i></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<pre id="dbg" aria-label="Painel de depuração"></pre>
+<pre id="bench" aria-label="Resultado do benchmark"></pre>
 
 <style>
 #start{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,rgba(5,6,10,.25),rgba(5,6,10,.78))}
@@ -115,7 +124,7 @@ body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #cre
     <p>O quarteirão do MASP, o Parque Trianon e a FIESP numa noite de tempestade, ou na hora e no tempo que faz agora em São Paulo. Ande pela calçada ou voe de drone por cima.</p>
     <button type="button" id="go">Entrar</button>
     <ul>
-      <li><b>WASD</b> andar, com o mouse para olhar</li>
+      <li><b>WASD</b> andar, com o mouse ou as setas para olhar</li>
       <li><b>Shift</b> correr</li>
       <li><b>F</b> alternar a pé e drone (Q/E desce e sobe)</li>
       <li><b>1 a 5</b> teleporte: MASP, vão, FIESP, Trianon, aérea</li>

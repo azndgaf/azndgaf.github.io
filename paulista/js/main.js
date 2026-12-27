@@ -15,6 +15,11 @@ const T0 = performance.now();
 const STILL = !!window.__STILL__;
 const $ = (id) => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp;
+// parâmetros de teste no endereço: ?ir= ?x= ?y= ?z= ?yaw= ?pitch= ?drone= ?modo= ?hora= ?q= ?res= ?auto= ?entrar= ?hud= ?debug= ?bench= ?mouse=livre
+const Q = new URLSearchParams(location.search), qn = (k) => (Q.get(k) !== null && Q.get(k) !== '' && isFinite(+Q.get(k)) ? +Q.get(k) : null);
+const mouseFree = Q.get('mouse') === 'livre';
+let toastT = 0;
+function toast(msg, sec = 4){ const el = $('toast'); el.textContent = msg; el.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => { el.style.opacity = 0; }, sec * 1000); }
 
 /* ---------- renderizador e cena ---------- */
 const canvas = $('c');
@@ -23,6 +28,7 @@ try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPrefer
 catch (e) { $('err').style.display = 'block'; $('go').disabled = true; throw e; }
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
+renderer.info.autoReset = false;        // contagem de draw calls somada entre todas as passadas do quadro
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(FOG.clone(), U.fogDensity.value);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.15, 3200);
@@ -45,7 +51,7 @@ composer.addPass(new RenderPass(scene, camera));
 // limita o brilho máximo antes do bloom, para um farol colado na câmera não estourar a tela inteira
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse,vUv).rgb; float m = max(c.r,max(c.g,c.b)); if(!(m >= 0.) || !(m < 1e6)) c = vec3(0.); gl_FragColor = vec4(m > 5. ? c*(5./m) : c, 1.); }` }));
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse,vUv).rgb; float m = max(c.r,max(c.g,c.b)); if(isnan(m) || isinf(m) || !(m >= 0.) || !(m < 1e6)) c = vec3(0.); gl_FragColor = vec4(m > 5. ? c*(5./m) : c, 1.); }` }));
 const bloomPass = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.75, 1.0); composer.addPass(bloomPass);
 const fx = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1 }, uDrops: { value: 1 }, uRes: { value: new THREE.Vector2(1, 1) }, uBlur: { value: new THREE.Vector2() } },
@@ -78,6 +84,7 @@ composer.addPass(new OutputPass());
 /* ---------- hora e tempo: Noite de chuva, Ao vivo e modos de teste ---------- */
 const env = makeEnv({ renderer, scene, hemi, sun, bloom: bloomPass, onText(o){
   $('wx-t').textContent = o.titulo; $('wx-l').textContent = o.linha; $('wx-f').textContent = o.fonte;
+  if (o.mudou && entered) toast(`Mudando para ${MODES[o.mode].nome}: a luz muda aos poucos, em alguns segundos`, 4);
   document.querySelectorAll('#modes [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === o.mode)));
   const sel = $('teste'); sel.value = o.mode in MODES && o.mode !== 'noite' && o.mode !== 'vivo' ? o.mode : '';
 } });
@@ -86,7 +93,8 @@ $('teste').addEventListener('change', (e) => { env.setMode(e.target.value || 'no
 
 /* ---------- qualidade e resolução dinâmica ---------- */
 const QUAL = { low: { budget: 1.0e6, refl: 512, rs: .4, taps: 4, rain: .3, drops: 0, cars: 16 }, med: { budget: 2.3e6, refl: 1024, rs: .5, taps: 6, rain: .6, drops: 1, cars: 34 }, ultra: { budget: 5.2e6, refl: 1536, rs: .6, taps: 9, rain: 1, drops: 1, cars: 34 } };
-let quality = touch ? 'low' : 'ultra', resScale = 1, manualQ = false;
+let quality = touch ? 'low' : 'ultra', resScale = 1, manualQ = false, fixedRes = null;
+const QNAME = { low: 'Baixa', med: 'Média', ultra: 'Ultra' };
 function resize(){
   const w = Math.max(innerWidth, 2), h = Math.max(innerHeight, 2), q = QUAL[quality];
   const pr = Math.min(devicePixelRatio || 1, Math.sqrt(q.budget / (w * h))) * resScale;
@@ -98,12 +106,16 @@ function resize(){
   fx.uniforms.uAspect.value = w / h; fx.uniforms.uRes.value.set(w * pr, h * pr);
   GU.uTaps.value = q.taps; GU.uCarCount.value = q.cars; applyRain();
   document.querySelectorAll('#tools [data-q]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === quality)));
+  $('auto').setAttribute('aria-pressed', String(!manualQ)); $('auto').textContent = manualQ ? 'Travado' : 'Auto';
 }
 // chuva: a quantidade de riscos e as gotas na lente seguem a intensidade do tempo atual
 let rainShown = -1;
 function applyRain(){ const q = QUAL[quality], r = U.rain.value; rainShown = r; atmos.setRain(q.rain, r); fx.uniforms.uDrops.value = q.drops * THREE.MathUtils.smoothstep(r, .05, .4); }
 addEventListener('resize', resize);
-document.querySelectorAll('#tools [data-q]').forEach((b) => b.addEventListener('click', () => { quality = b.dataset.q; manualQ = true; resScale = 1; resize(); }));
+// clicar num preset trava a qualidade nele; "Auto" devolve o ajuste automático (que sempre avisa na tela quando muda)
+function setQuality(q, lock){ if (!QUAL[q]) return; quality = q; if (lock !== undefined) manualQ = lock; resScale = fixedRes ?? 1; resize(); }
+document.querySelectorAll('#tools [data-q]').forEach((b) => b.addEventListener('click', () => { setQuality(b.dataset.q, true); toast(`Qualidade travada em ${QNAME[quality]}`); }));
+$('auto').addEventListener('click', () => { manualQ = !manualQ; resize(); toast(manualQ ? `Qualidade travada em ${QNAME[quality]}` : 'Qualidade automática ligada: se o fps cair, ela baixa e avisa aqui'); });
 
 /* ---------- jogador ---------- */
 const EYE = 1.6;
@@ -141,7 +153,10 @@ function collide(p, flying){
 function goTo(name){ const s = SPOTS[name]; if (!s) return; P.set(s[0], s[1], s[2]); yaw = lastYaw = s[3]; pitch = s[4]; fly = !!s[5]; vel.set(0, 0, 0); roll = 0; canvas.focus(); }
 const stick = { id: -1, x: 0, y: 0, ox: 0, oy: 0 }, look = { id: -1, x: 0, y: 0 };
 function movePlayer(dt){
-  const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y, s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + stick.x;
+  const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x;
+  // setas giram a câmera (para testar sem mouse)
+  const lk = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0), lp = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0);
+  if (lk || lp){ const w = (keys.ShiftLeft || keys.ShiftRight ? 2.6 : 1.3) * dt; yaw += lk * w; pitch = clamp(pitch + lp * w * .7, -1.45, 1.45); }
   const run = keys.ShiftLeft || keys.ShiftRight, sy = Math.sin(yaw), cy = Math.cos(yaw);
   if (fly){
     // drone: aceleração com inércia e arrasto
@@ -169,8 +184,31 @@ function place(){
   const el = $('place'); if (el.firstChild.nodeValue !== n) el.firstChild.nodeValue = n; el.querySelector('small').textContent = s;
   modeTxt = fly ? 'Drone' : 'A pé';
 }
-addEventListener('keydown', (e) => { keys[e.code] = true; if (e.code === 'KeyF' && entered && !e.repeat){ fly = !fly; if (fly){ vel.y = 6; } }
-  if (entered && /^Digit[1-5]$/.test(e.code)) goTo(Object.keys(SPOTS)[+e.code[5] - 1]); if (['Space', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); });
+const TESTES = ['sol', 'nublado', 'garoa', 'temporal', 'tarde', 'seca', 'neblina'];
+addEventListener('keydown', (e) => {
+  if (e.target && /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  keys[e.code] = true; if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'KeyF' && entered && !e.repeat){ fly = !fly; if (fly){ vel.y = 6; } }
+  if (entered && /^Digit[1-5]$/.test(e.code)) goTo(Object.keys(SPOTS)[+e.code[5] - 1]);
+  if (!e.repeat && entered){
+    // atalhos de teste: tudo o que os botões fazem, sem precisar do mouse
+    if (e.code === 'KeyM' && document.pointerLockElement) document.exitPointerLock();
+    else if (e.code === 'KeyN') env.setMode('noite');
+    else if (e.code === 'KeyL') env.setMode('vivo');
+    else if (e.code === 'KeyC') env.setMode(TESTES[(TESTES.indexOf(env.mode) + 1) % TESTES.length]);
+    else if (e.code === 'KeyO') env.shiftClock(-1); else if (e.code === 'KeyP') env.shiftClock(1);
+    else if (e.code === 'KeyT'){ manualQ = !manualQ; resize(); toast(manualQ ? `Qualidade travada em ${QNAME[quality]}` : 'Qualidade automática ligada'); }
+    else if (e.code === 'Digit7') { setQuality('low', true); toast('Qualidade travada em Baixa'); } else if (e.code === 'Digit8') { setQuality('med', true); toast('Qualidade travada em Média'); } else if (e.code === 'Digit9') { setQuality('ultra', true); toast('Qualidade travada em Ultra'); }
+    else if (e.code === 'KeyG') setDebug(!debugOn);
+    else if (e.code === 'KeyH') document.body.classList.toggle('nohud');
+    else if (e.code === 'KeyB') runBench();
+    else if (e.code === 'KeyU'){ history.replaceState(null, '', viewURL()); toast('Endereço desta vista gravado na barra do navegador'); }
+  }
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+});
+const deg = (r) => Math.round(r * 1800 / Math.PI) / 10;
+function viewURL(){ return `?x=${P.x.toFixed(1)}&y=${P.y.toFixed(1)}&z=${P.z.toFixed(1)}&yaw=${deg(yaw)}&pitch=${deg(pitch)}${fly ? '&drone=1' : ''}&modo=${env.mode}${env.clockOff ? '&hora=' + env.horaTxt() : ''}&q=${quality}&entrar=1`; }
+document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas){ look.id = -1; if (entered) toast('Mouse solto. Clique na cena para voltar a olhar com o mouse; as setas também giram a câmera.', 5); } });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const turn = (dx, dy, k) => { yaw -= dx * k; pitch = clamp(pitch - dy * k, -1.45, 1.45); };
@@ -181,7 +219,7 @@ canvas.addEventListener('pointerdown', (e) => {
     else if (look.id < 0) Object.assign(look, { id: e.pointerId, x: e.clientX, y: e.clientY });
   } else {
     look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY;
-    if (document.pointerLockElement !== canvas){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+    if (!mouseFree && document.pointerLockElement !== canvas){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
   }
   try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
 });
@@ -258,32 +296,111 @@ function update(dt, t){
   const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);
   life.update(dt, t); atmos.update(camera);
 }
-let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '';
-function loop(now){
-  const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
-  update(dt, t); composer.render();
-  if (!document.hidden && raw < .25){ acc += raw; nfr++; }
-  if (acc > 1.2){
-    const fps = nfr / acc; acc = nfr = 0; fpsShown = fps;
-    if (entered && !STILL){
-      // resolução dinâmica: baixa quando o fps cai, sobe de volta devagar
-      if (fps < 52){ good = 0; if (resScale > .6){ resScale = Math.max(.6, resScale * .88); resize(); } else if (!manualQ && quality !== 'low'){ quality = quality === 'ultra' ? 'med' : 'low'; resScale = 1; resize(); } }
-      else if (fps > 58.5 && resScale < 1 && ++good >= 3){ good = 0; resScale = Math.min(1, resScale * 1.07); resize(); }
+let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A pé', loadTxt = '', raised = false;
+/* ---------- medição: tempo de quadro, tempo de GPU, painel de depuração e benchmark ---------- */
+const gl = renderer.getContext(), tq = gl.getExtension && gl.getExtension('EXT_disjoint_timer_query_webgl2');
+let debugOn = false, gpuQ = null, gpuAvg = null; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, lost: false };
+function gpuBegin(){ if (!tq || gpuQ || !(debugOn || bench.on) || gpuPend.length > 8) return; gpuQ = gl.createQuery(); gl.beginQuery(tq.TIME_ELAPSED_EXT, gpuQ); }
+function gpuEnd(){
+  if (gpuQ){ gl.endQuery(tq.TIME_ELAPSED_EXT); gpuPend.push(gpuQ); gpuQ = null; }
+  while (gpuPend.length && gl.getQueryParameter(gpuPend[0], gl.QUERY_RESULT_AVAILABLE)){
+    const q = gpuPend.shift(), bad = gl.getParameter(tq.GPU_DISJOINT_EXT), ms = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(q);
+    if (!bad && ms > 0){ gpuAvg = gpuAvg === null ? ms : gpuAvg + (ms - gpuAvg) * .08; if (bench.gpu) bench.gpu.push(ms); }
+  }
+}
+function setDebug(on){ debugOn = on; $('dbg').style.display = on ? 'block' : 'none'; }
+function debugText(){
+  const i = renderer.info, sz = renderer.getDrawingBufferSize(new THREE.Vector2()), sorted = frameMs.slice().sort((a, b) => a - b), n = sorted.length || 1;
+  const avg = sorted.reduce((a, b) => a + b, 0) / n, p99 = sorted[Math.min(n - 1, Math.floor(n * .99))] || 0;
+  $('dbg').textContent = [
+    `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
+    `GPU ${gpuAvg === null ? 'sem medição neste navegador' : gpuAvg.toFixed(1) + ' ms'}`,
+    `draw calls ${dbgCalls} · triângulos ${(dbgTris / 1e6).toFixed(2)} mi`,
+    `geometrias ${i.memory.geometries} · texturas ${i.memory.textures} · programas ${i.programs ? i.programs.length : '?'}`,
+    `imagem ${sz.x}×${sz.y} (${Math.round(resScale * 100)}%) · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio}`,
+    `preset ${QNAME[quality]} ${manualQ ? 'travado' : 'auto'} · modo ${env.mode}`,
+    `x ${P.x.toFixed(1)} · y ${P.y.toFixed(1)} · z ${P.z.toFixed(1)} · yaw ${deg(yaw)}° · pitch ${deg(pitch)}°`,
+    `aba ${document.hidden ? 'oculta' : 'visível'} · ${document.hasFocus() ? 'com foco' : 'SEM FOCO (fps pode estar limitado pelo navegador)'}`,
+  ].join('\n');
+}
+let dbgCalls = 0, dbgTris = 0;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// benchmark: percorre os cinco pontos de teleporte em cada preset, com resolução travada em 100%, e mostra fps médio e mínimo
+async function runBench(){
+  if (bench.on || STILL) return; if (!entered) $('go').click();
+  const saved = { quality, manualQ, resScale, fixedRes, p: P.toArray(), yaw, pitch, fly }, rows = [], el = $('bench');
+  bench.on = true; bench.lost = false; fixedRes = 1; manualQ = true; el.style.display = 'block';
+  const pts = Object.keys(SPOTS), seq = ['ultra', 'med', 'low'];
+  for (const q of seq){
+    setQuality(q, true);
+    for (const pt of pts){
+      goTo(pt); el.textContent = `Benchmark em andamento: ${QNAME[q]} · ${pt} (${rows.length + 1} de ${seq.length * pts.length}). Não troque de aba.`;
+      await wait(1300); bench.dts = []; bench.gpu = []; await wait(3600);
+      const d = bench.dts.sort((a, b) => a - b), g = bench.gpu; bench.dts = null; bench.gpu = null;
+      const sum = d.reduce((a, b) => a + b, 0), p99 = d[Math.min(d.length - 1, Math.floor(d.length * .99))] || 1;
+      rows.push({ preset: QNAME[q], ponto: pt, fps: d.length / sum, min: 1 / p99, gpu: g.length ? g.reduce((a, b) => a + b, 0) / g.length : null });
     }
   }
-  if (t - hudT > .25){ hudT = t; place(); $('stats').textContent = `${modeTxt} · ${Math.round(fpsShown)} fps · resolução ${Math.round(resScale * 100)}%${loadTxt}`; updateAudio(); }
+  const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
+  Object.assign(window, { __bench: { rows, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, modo: env.mode, focoPerdido: bench.lost } });
+  quality = saved.quality; manualQ = saved.manualQ; fixedRes = saved.fixedRes; resScale = saved.resScale; P.fromArray(saved.p); yaw = lastYaw = saved.yaw; pitch = saved.pitch; fly = saved.fly; resize(); bench.on = false;
+  const lines = [`BENCHMARK · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio} · modo ${env.mode} · resolução travada em 100%`,
+    bench.lost ? 'ATENÇÃO: a aba perdeu o foco ou ficou oculta durante o teste. Estes números NÃO valem; repita com a aba na frente.' : 'Aba em foco durante todo o teste.',
+    'preset   ponto     fps médio   fps mínimo (pior 1%)   GPU por quadro'];
+  for (const r of rows) lines.push(`${r.preset.padEnd(8)} ${r.ponto.padEnd(9)} ${r.fps.toFixed(1).padStart(8)}   ${r.min.toFixed(1).padStart(8)}               ${r.gpu === null ? 'sem medição' : r.gpu.toFixed(1) + ' ms'}`);
+  lines.push('O fps nunca passa da taxa do monitor; quando ele encosta nela, compare pelo tempo de GPU (16,6 ms = 60 fps).', 'Tecla B repete. Tecla H esconde os painéis. Os mesmos números ficam em window.__bench.');
+  el.textContent = lines.join('\n');
+}
+function loop(now){
+  const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
+  renderer.info.reset();
+  update(dt, t); gpuBegin(); composer.render(); gpuEnd();
+  dbgCalls = renderer.info.render.calls; dbgTris = renderer.info.render.triangles;
+  const seen = !document.hidden && document.hasFocus();
+  if (!document.hidden && raw < 1.5){ acc += raw; nfr++; frameMs.push(raw * 1000); if (frameMs.length > 240) frameMs.shift(); if (bench.dts) bench.dts.push(raw); }
+  if (bench.on && !seen) bench.lost = true;
+  if (acc > 1.2){
+    const fps = nfr / acc; acc = nfr = 0; fpsShown = fps;
+    // qualidade automática: só com a aba visível e em foco (aba em segundo plano tem o fps cortado pelo navegador) e sempre com aviso
+    if (entered && !STILL && !bench.on && seen && fixedRes === null){
+      if (fps < 52){
+        good = 0;
+        if (resScale > .6){ resScale = Math.max(.6, resScale * .88); resize(); }
+        else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = 1; resize(); toast(`Fps baixo: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
+      } else if (fps > 58.5 && ++good >= 3){
+        if (resScale < 1){ good = 0; resScale = Math.min(1, resScale * 1.07); resize(); }
+        else if (!manualQ && !raised && good >= 8 && quality !== 'ultra' && !touch){ good = 0; raised = true; const from = quality; quality = quality === 'low' ? 'med' : 'ultra'; resize(); toast(`Fps sobrando: qualidade automática subiu de ${QNAME[from]} para ${QNAME[quality]}.`, 6); }
+      }
+    }
+  }
+  if (t - hudT > .25){
+    hudT = t; place();
+    $('stats').textContent = `${modeTxt} · ${Math.round(fpsShown)} fps · resolução ${Math.round(resScale * 100)}% · ${QNAME[quality]} ${manualQ ? 'travado' : 'auto'}${seen ? '' : ' · aba sem foco'}${loadTxt}`;
+    if (debugOn) debugText(); updateAudio();
+  }
   requestAnimationFrame(loop);
 }
 
 function start(d){
   if (d && d.p){ P.fromArray(d.p); yaw = lastYaw = d.yaw; pitch = d.pitch; fly = !!d.fly; if (QUAL[d.q]) quality = d.q; if (d.in){ entered = true; $('start').style.display = 'none'; document.body.classList.add('in'); } }
   window.claude?.hot?.snapshot?.(() => ({ p: P.toArray(), yaw, pitch, fly, q: quality, in: entered, m: env.mode }));
-  let m0 = d && d.m; try { m0 = m0 || new URLSearchParams(location.search).get('modo') || localStorage.getItem('paulista-modo'); } catch (_) {}
+  let m0 = d && d.m; try { m0 = m0 || Q.get('modo') || localStorage.getItem('paulista-modo'); } catch (_) {}
+  if (Q.get('hora')) env.setClock(Q.get('hora'));
   env.setMode(STILL ? (window.__MODE__ || 'noite') : (m0 || 'noite')); env.update(0, 0, true);
+  // parâmetros de teste do endereço
+  if (SPOTS[Q.get('ir')]) goTo(Q.get('ir'));
+  if (qn('x') !== null && qn('z') !== null){ P.set(qn('x'), qn('y') ?? EYE + L.SWH, qn('z')); fly = Q.get('drone') === '1' || P.y > 3; }
+  if (qn('yaw') !== null) yaw = lastYaw = qn('yaw') * Math.PI / 180; if (qn('pitch') !== null) pitch = clamp(qn('pitch') * Math.PI / 180, -1.45, 1.45);
+  if (QUAL[Q.get('q')]){ quality = Q.get('q'); manualQ = true; } if (Q.get('auto') === '0') manualQ = true;
+  if (qn('res') !== null){ fixedRes = clamp(qn('res') / 100, .3, 1); resScale = fixedRes; }
+  if (Q.get('hud') === '0') document.body.classList.add('nohud');
   resize();
   document.querySelectorAll('#nav [data-go]').forEach((b) => b.addEventListener('click', () => { if (!entered) $('go').click(); goTo(b.dataset.go); }));
-  $('go').addEventListener('click', () => { entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
+  $('go').addEventListener('click', () => { entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch && !mouseFree){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
   if (touch) $('keys').textContent = 'Arraste à esquerda para andar e à direita para olhar';
+  if (Q.get('debug') === '1') setDebug(true);
+  if ((Q.get('entrar') === '1' || Q.get('bench') === '1') && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }
+  if (Q.get('bench') === '1' && !STILL) setTimeout(runBench, 2500);
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { scene, ground, composer, renderer, THREE, env };

@@ -144,7 +144,8 @@ export function makeLife(scene, GU, atmos){
   const NP = 84, peds = [];
   let pedMesh;
   {
-    // aKind: 0 casaco · 1 pele · 2 guarda-chuva · 3 escuro (cabelo, sapato, cabo) · 4 calça. aPart: 0 fixo · 1/2 pernas · 3 braço livre
+    // aKind: 0 casaco · 1 pele · 2 guarda-chuva · 3 escuro (cabelo, sapato, cabo) · 4 calça.
+    // aPart: 0 fixo · 1/2 pernas · 3 braço livre · 4 braço erguido com o guarda-chuva (só com chuva) · 5 o mesmo braço solto (só sem chuva)
     const tag = (g, kind, part) => { const n = g.attributes.position.count; g.setAttribute('aKind', new THREE.BufferAttribute(new Float32Array(n).fill(kind), 1)); g.setAttribute('aPart', new THREE.BufferAttribute(new Float32Array(n).fill(part), 1)); return g; };
     const tube = (a, b, r, seg = 6) => { const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va), g = cyl(r, r, d.length(), seg); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); return nb(g); };
     const hand = [.2, 1.28, -.15], top = [.06, 2.04, -.04];
@@ -157,8 +158,9 @@ export function makeLife(scene, GU, atmos){
       tag(nb(cyl(.078, .06, .86, 8).translate(0, .45, .085)), 4, 1), tag(nb(box(.24, .07, .095).translate(.05, .035, .085)), 3, 1),
       tag(nb(cyl(.078, .06, .86, 8).translate(0, .45, -.085)), 4, 2), tag(nb(box(.24, .07, .095).translate(.05, .035, -.085)), 3, 2),
       tag(nb(cyl(.048, .04, .6, 6).translate(0, 1.14, .215)), 0, 3), tag(nb(new THREE.SphereGeometry(.042, 6, 5).translate(0, .83, .215)), 1, 3),
-      tag(tube([0, 1.43, -.21], [.05, 1.16, -.23], .048), 0, 0), tag(tube([.05, 1.16, -.23], hand, .042), 0, 0), tag(nb(new THREE.SphereGeometry(.045, 6, 5).translate(...hand)), 1, 0),
-      tag(tube([hand[0] + .02, hand[1] - .1, hand[2]], top, .011, 5), 3, 0), tag(nb(dome), 2, 0),
+      tag(tube([0, 1.43, -.21], [.05, 1.16, -.23], .048), 0, 4), tag(tube([.05, 1.16, -.23], hand, .042), 0, 4), tag(nb(new THREE.SphereGeometry(.045, 6, 5).translate(...hand)), 1, 4),
+      tag(tube([hand[0] + .02, hand[1] - .1, hand[2]], top, .011, 5), 3, 4), tag(nb(dome), 2, 4),
+      tag(nb(cyl(.048, .04, .6, 6).translate(0, 1.14, -.215)), 0, 5), tag(nb(new THREE.SphereGeometry(.042, 6, 5).translate(0, .83, -.215)), 1, 5),
     ];
     const g = mergeGeometries(parts);
     const ph = new Float32Array(NP * 2), cloth = new Float32Array(NP * 3), umb = new Float32Array(NP * 3);
@@ -179,11 +181,11 @@ export function makeLife(scene, GU, atmos){
         .replace('#include <begin_vertex>', `#include <begin_vertex>
           float ph = uTime*aPh.y*4.6 + aPh.x, mv = step(.01, aPh.y);
           float a = 0., piv = .9;
-          if(aPart > .5 && aPart < 1.5) a = sin(ph)*.5; else if(aPart > 1.5 && aPart < 2.5) a = -sin(ph)*.5; else if(aPart > 2.5){ a = -sin(ph)*.4; piv = 1.44; }
+          if(aPart > .5 && aPart < 1.5) a = sin(ph)*.5; else if(aPart > 1.5 && aPart < 2.5) a = -sin(ph)*.5; else if(aPart > 2.5 && aPart < 3.5){ a = -sin(ph)*.4; piv = 1.44; } else if(aPart > 4.5){ a = sin(ph)*.4; piv = 1.44; }
           a *= mv;
           if(aPart > .5){ float dy = transformed.y - piv, dx = transformed.x, ca = cos(a), sa = sin(a); transformed.x = dx*ca - dy*sa; transformed.y = piv + dx*sa + dy*ca; }
           transformed.y += abs(sin(ph))*.022*mv;
-          if(aKind > 1.5 && aKind < 2.5 && uRain < .06) transformed = vec3(0.);      // sem chuva, sem guarda-chuva aberto
+          if((aPart > 3.5 && aPart < 4.5 && uRain < .06) || (aPart > 4.5 && uRain >= .06)) transformed = vec3(0.);      // sem chuva: guarda-chuva some e o braço desce
           vTint = aKind < .5 ? aCloth : (aKind < 1.5 ? vec3(.36,.27,.21) : (aKind < 2.5 ? aUmb : (aKind < 3.5 ? vec3(.02,.02,.022) : aCloth*.45+vec3(.012))));`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTint;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vTint;');
     });

@@ -49,6 +49,11 @@ float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<4;i++){ s+=a*vnoise(p); p=p*2
 export const LAMP = /* glsl */`
 const vec3 LAMP_COL = vec3(1.0, 0.9, 0.78);
 uniform float uLampOn, uDay; uniform vec3 uSunDir, uSunCol, uAmb;
+#define NPARK 14
+uniform vec3 uParkL[NPARK];
+// postes baixos dos caminhos do Parque Trianon: só valem dentro do parque
+vec3 parkLight(vec3 P){ if(P.z > -25. || P.z < -112. || P.x < ${PARK[0] - 2}. || P.x > ${PARK[1] + 2}.) return vec3(0.);
+  vec3 a = vec3(0.); for(int i=0;i<NPARK;i++){ vec3 d = uParkL[i]-P; a += vec3(1.,.8,.55)*(26./(dot(d,d)+7.)); } return a*uLampOn; }
 vec3 sunLight(vec3 N){ return uSunCol*max(dot(N,uSunDir),0.); }
 vec3 lampSide(vec3 P, vec3 N, float side, float useN){
   float lx = floor(P.x/32. + .5)*32.;
@@ -83,9 +88,10 @@ export const U = {
   wet: { value: 1 }, rain: { value: .85 }, wind: { value: new THREE.Vector2(-4, 1.8) },
   day: { value: 0 }, amb: { value: FOG.clone() }, halo: { value: 1 }, cloud: { value: 1 }, sunDisc: { value: 0 },
   zen: { value: new THREE.Color(.087, .058, .052) }, hor: { value: new THREE.Color(.157, .105, .08) },
+  parkL: { value: Array.from({ length: 14 }, () => new THREE.Vector3(0, -99, 0)) },
 };
 // uniforms de ambiente que todo shader com luz de poste ou de sol precisa receber
-export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb });
+export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uParkL: U.parkL });
 export const nightGlows = [];       // materiais que só brilham à noite: [material, cor base, fração de dia]
 export const nightEmis = [];        // idem, para materiais com mapa emissivo: [material, intensidade base, fração de dia]
 
@@ -104,7 +110,7 @@ export function lit(m, hook){
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vLW; varying vec3 vLN;\n' + LAMP + LEDG)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.32 + ledLight(vLW, normalize(vLN)) + (sunLight(normalize(vLN))*.7 + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay);`)
+        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.32 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + (sunLight(normalize(vLN))*.7 + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay);`)
       .replace('#include <fog_fragment>', `#include <fog_fragment>
         #ifdef USE_FOG
           gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(115.,205.,vLW.y)*.96);

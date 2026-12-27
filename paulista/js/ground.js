@@ -49,7 +49,7 @@ void main(){
     }
     light += hl*1.7*mix(1.,.2,uDay);
   }
-  light += uFlash*vec3(.5,.56,.72)*.5;
+  light += uFlash*vec3(.5,.56,.72)*.5 + parkLight(vW);
   vec3 Vv = uCam - vW; float dist = length(Vv); Vv /= dist; float cosT = max(Vv.y, .001);
   if(vNy < .5){
     // face do meio-fio

@@ -43,9 +43,9 @@ function derive(s){
   const dusk = low * day * (.25 + .75 * clear);
   let zen = c3([.15, .33, .72], mul([.5, .53, .58], dim), s.cloud), hor = c3([.6, .73, .9], mul([.66, .68, .71], dim), s.cloud);
   zen = c3(zen, [.2, .22, .42], dusk * .7); hor = c3(hor, [1., .56, .3], dusk * .75);
-  const nk = .55 + .45 * s.cloud;                         // noite sem nuvem reflete menos a luz da cidade
+  const nk = .68 + .32 * s.cloud;                         // noite sem nuvem reflete menos a luz da cidade
   const zenN = [NIGHT[0] * .6 * nk, NIGHT[1] * .6 * nk, NIGHT[2] * .7 * nk], horN = mul(NIGHT, 1.08 * (.7 + .3 * s.cloud));
-  const fogN = mul(NIGHT, .7 + .3 * s.cloud);
+  const fogN = mul(NIGHT, .82 + .18 * s.cloud);
   const ambD = c3(c3([.55, .68, .95], [1., .78, .6], dusk * .6), mul([1., 1.04, 1.1], 1.05 * dim), s.cloud);
   const [sx, sz] = toScene(s.az), ce = Math.cos(Math.max(s.elev, 1) * RAD), se = Math.sin(Math.max(s.elev, 1) * RAD);
   const [wx, wz] = s.windXZ || toScene(s.windDir + 180).map((v) => v * Math.min(s.wind / 3.6, 13));
@@ -79,7 +79,9 @@ const hhmm = (d) => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Pa
 
 /* ---------- o controlador ---------- */
 export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
-  let mode = 'noite', cur = null, tgt = derive(MODES.noite.s), live = null, liveErr = '', liveAt = null, timer = 0, lastFetch = 0, pmAt = -1e9, pmKey = '';
+  let mode = 'noite', cur = null, tgt = derive(MODES.noite.s), live = null, liveErr = '', liveAt = null, timer = 0, lastFetch = 0, pmAt = -1e9, pmKey = '', clockOff = 0;
+  const agora = () => new Date(Date.now() + clockOff);        // relógio da cena: o real, ou deslocado para teste (parâmetro hora, teclas O e P)
+  const simul = () => clockOff ? ' (hora simulada)' : '';
   // ambiente dos reflexos (lataria, vidro): o céu atual, pré-filtrado
   const eu = { uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uNight: { value: 1 } };
   const es = new THREE.Scene();
@@ -106,16 +108,20 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
     for (const [m, base, dayK] of nightGlows) m.color.copy(base).multiplyScalar(mix(dayK, 1, cur.lampOn));
     for (const [m, base, dayK] of nightEmis) m.emissiveIntensity = base * mix(dayK, 1, cur.lampOn);
   }
-  function text(){
-    if (mode !== 'vivo'){ onText({ mode, titulo: MODES[mode].nome, linha: mode === 'noite' ? 'Cenário fixo, sempre igual' : 'Cenário de teste, não é o tempo real', fonte: '' }); return; }
-    const now = new Date();
-    if (!live){ onText({ mode, titulo: `Ao vivo · São Paulo ${hhmm(now)}`, linha: liveErr || 'Buscando o tempo na Avenida Paulista…', fonte: liveErr ? 'Só a hora é real: o céu usa um tempo nublado padrão' : '' }); return; }
-    const c = live.current, tempo = WMO[c.weather_code] || 'Tempo indefinido';
-    onText({ mode, titulo: `Ao vivo · São Paulo ${hhmm(now)}`,
-      linha: `${Math.round(c.temperature_2m)} °C · ${tempo} · vento ${Math.round(c.wind_speed_10m)} km/h · umidade ${Math.round(c.relative_humidity_2m)}%`,
-      fonte: `Fonte: Open-Meteo.com · dado das ${c.time.slice(11, 16)} · lido às ${hhmm(liveAt)}${liveErr ? ' · ' + liveErr : ''}` });
+  function text(mudou){
+    const out = onText; onText = (o) => out({ ...o, mudou: !!mudou }); try { text2(); } finally { onText = out; }
   }
-  function liveTarget(){ const now = new Date(); tgt = derive(live ? weatherToState(live, now) : S({ ...sunPos(now), cloud: .7 })); }
+  function text2(){
+    if (mode !== 'vivo'){ onText({ mode, titulo: MODES[mode].nome, linha: mode === 'noite' ? 'Cenário fixo, sempre igual' : 'Cenário de teste, não é o tempo real', fonte: clockOff && mode !== 'noite' ? `Sol na posição das ${hhmm(agora())} (hora simulada)` : '' }); return; }
+    const now = agora();
+    if (!live){ onText({ mode, titulo: `Ao vivo · São Paulo ${hhmm(now)}${simul()}`, linha: liveErr || 'Buscando o tempo na Avenida Paulista…', fonte: liveErr ? 'Só a hora é real: o céu usa um tempo nublado padrão' : '' }); return; }
+    const c = live.current, tempo = WMO[c.weather_code] || 'Tempo indefinido';
+    onText({ mode, titulo: `Ao vivo · São Paulo ${hhmm(now)}${simul()}`,
+      linha: `${Math.round(c.temperature_2m)} °C · ${tempo} · vento ${Math.round(c.wind_speed_10m)} km/h · umidade ${Math.round(c.relative_humidity_2m)}%`,
+      fonte: `Fonte: Open-Meteo.com (modelo de previsão, não é estação no local) · dado das ${c.time.slice(11, 16)} · lido às ${hhmm(liveAt)}${liveErr ? ' · ' + liveErr : ''}` });
+  }
+  function liveTarget(){ const now = agora(); tgt = derive(live ? weatherToState(live, now) : S({ ...sunPos(now), cloud: .7 })); }
+  function fixedTarget(){ tgt = derive(clockOff && mode !== 'noite' ? { ...MODES[mode].s, ...sunPos(agora()) } : MODES[mode].s); }
   async function fetchLive(){
     lastFetch = Date.now();
     try {
@@ -130,12 +136,19 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
   function setMode(m){
     if (!MODES[m]) m = 'noite'; mode = m; clearInterval(timer);
     if (m === 'vivo'){ liveTarget(); if (Date.now() - lastFetch > 60000) fetchLive(); timer = setInterval(() => { if (!document.hidden && Date.now() - lastFetch > 595000) fetchLive(); else { liveTarget(); text(); } }, 20000); }
-    else tgt = derive(MODES[m].s);
-    text(); try { localStorage.setItem('paulista-modo', m); } catch (_) {}
+    else fixedTarget();
+    text(true); try { localStorage.setItem('paulista-modo', m); } catch (_) {}
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && mode === 'vivo' && Date.now() - lastFetch > 600000) fetchLive(); });
   return {
-    setMode, get mode(){ return mode; }, get state(){ return cur; }, _mock(j){ live = j; liveAt = new Date(); liveErr = ''; lastFetch = Date.now(); if (mode === 'vivo'){ liveTarget(); text(); } },
+    setMode, get mode(){ return mode; }, get state(){ return cur; }, get clockOff(){ return clockOff; },
+    // hora simulada: 'HH:MM' no horário de São Paulo, ou null para voltar ao relógio real
+    setClock(hm){
+      if (!hm){ clockOff = 0; } else { const [h, mi] = hm.split(':').map(Number); if (!isFinite(h)) return; const sp = new Date(Date.now() - 3 * 3600e3); clockOff = Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate(), h + 3, mi || 0) - Date.now(); }
+      if (mode === 'vivo') liveTarget(); else fixedTarget(); text();
+    },
+    shiftClock(hours){ clockOff += hours * 3600e3; if (mode === 'vivo') liveTarget(); else fixedTarget(); text(); },
+    horaTxt(){ return hhmm(agora()); }, _mock(j){ live = j; liveAt = new Date(); liveErr = ''; lastFetch = Date.now(); if (mode === 'vivo'){ liveTarget(); text(); } },
     // aproxima o estado atual do alvo (transição suave) e envia aos shaders
     update(dt, t, snap){
       const k = !cur || snap ? 1 : 1 - Math.exp(-dt * .9);
