@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet, LAMP, ENVU } from './shared.js?v=26';
-import { makePeople } from './people.js?v=26';
-import { QUADRAS } from './quadras.js?v=26';
-import { makeCars } from './cars.js?v=26';
+import { THREE, R, pick, L, XS, U, std, glow, box, cyl, boxes, stops, groundH, inStreet, LAMP, ENVU } from './shared.js?v=27';
+import { makePeople } from './people.js?v=27';
+import { QUADRAS } from './quadras.js?v=27';
+import { makeCars } from './cars.js?v=27';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -109,14 +109,20 @@ export function makeLife(scene, GU, atmos){
   let cars = null, congela = false, camAtual = null; const zero = new THREE.Vector3(0, 0, 0);
   const carsReady = makeCars(scene, veh).then((c) => { cars = c; for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.visible = false;
     if (c.tem(3)) for (const im of [busBody, busTop, busDark, busWin, busSign]) im.visible = false; if (c.tem(4)) for (const im of [motoBody, motoL]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
-  const matCar = (c, m) => m.compose(v3.set(c.x, 0, c.z), c.dir > 0 ? q0 : q1, one);
+  const qRumo = new THREE.Quaternion(), eixoY = new THREE.Vector3(0, 1, 0); let tMuda = 0;
+  // durante a mudança de faixa o carro aponta para onde vai (c.rumo); fora dela, reto
+  const matCar = (c, m) => m.compose(v3.set(c.x, 0, c.z), c.rumo ? qRumo.setFromAxisAngle(eixoY, (c.dir > 0 ? 0 : Math.PI) + c.rumo) : (c.dir > 0 ? q0 : q1), one);
   function updateVehicles(dt, ph, cam){
+    const saindo = veh.filter((v) => v.antiga);
     for (const lane of lanes){
       lane.sort((a, b) => (a.x - b.x) * a.dir);
       const n = lane.length;
       for (let i = 0; i < n; i++){
         const c = lane[i], lead = lane[(i + 1) % n];
         let gap = n > 1 ? ((lead.x - c.x) * c.dir + SPAN) % SPAN - (lead.len + c.len) / 2 - 1.6 : 1e9;
+        // quem está saindo desta faixa ainda ocupa espaço nela até cruzar a linha
+        if (c.antiga) for (const o of c.antiga){ const d = ((o.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2) gap = Math.min(gap, d - (o.len + c.len) / 2 - .6); }      // e quem sai ainda respeita o carro que estava à sua frente
+        for (const g of saindo) if (g.antiga === lane && g !== c){ const d = ((g.x - c.x) * c.dir + SPAN) % SPAN; if (d < SPAN / 2) gap = Math.min(gap, d - (g.len + c.len) / 2 - 1.6); }
         if (ph !== 0){
           const front = c.x + c.dir * c.len / 2;
           for (const line of (c.dir > 0 ? stopsP : stopsN)){
@@ -124,14 +130,32 @@ export function makeLife(scene, GU, atmos){
             if (ds > -.6 && ds < 90 && (ph === 2 || ds > c.v * c.v / 9)) gap = Math.min(gap, ds);
           }
         }
-        const target = gap <= .05 ? 0 : Math.min(c.v0, Math.sqrt(5.6 * gap));
+        const target = gap <= .05 ? 0 : Math.min(c.v0, Math.sqrt(5.6 * gap)); c.folga = gap;
         c.brake = target < c.v - .2;
         c.v += THREE.MathUtils.clamp(target - c.v, -7 * dt, 2.2 * dt); if (c.v < .02) c.v = 0;
       }
     }
+    // mudança de faixa: quem está preso atrás de um carro mais lento, ou de vez em quando por vontade, passa para a faixa ao lado se houver espaço (carros e motos da mesma mão)
+    if ((tMuda += dt) > .6){ tMuda = 0;
+      for (const c of veh){ const li = Math.abs(c.lane); c.espera = (c.espera || 0) - .6; if (c.type >= 3 || li > 3 || c.zAlvo !== undefined || c.v < 4 || c.espera > 0) continue;
+        // sair de trás de alguém leva uns 15 m de pista (1,6 m de lado a 11% da velocidade): mais perto que isso, espera
+        if (c.folga < 15 || !((c.folga < 32 && c.v < c.v0 - 1.2) || Math.random() < .008)) continue;
+        const op = [li - 1, li + 1].filter((k) => k >= 1 && k <= 3), novo = op[Math.floor(Math.random() * op.length)], alvo = lanesMap.get(c.dir * novo); if (!alvo) continue;
+        const dist = (o) => (((o.x - c.x) * c.dir) % SPAN + SPAN * 1.5) % SPAN - SPAN / 2;
+        if (!alvo.every((o) => { const d = dist(o); return d > 10 + c.v * .7 || d < -(9 + o.v * .9); })) continue;
+        if (veh.some((o) => o.type === 4 && o.dir === c.dir && Math.abs(dist(o)) < 16)) continue;
+        const atual = lanesMap.get(c.lane); atual.splice(atual.indexOf(c), 1); alvo.push(c); c.antiga = atual; c.espera = 18 + Math.random() * 22; c.lane = c.dir * novo; c.zAlvo = c.dir * L.LANES[novo - 1]; } }
     const cnt = [0, 0, 0]; let b = 0, m = 0, lb = 0;
     veh.forEach((c, i) => {
       c.x += c.dir * c.v * dt; if (c.x * c.dir > HALF) c.x -= c.dir * SPAN;
+      if (c.zAlvo !== undefined && dt > 0){
+        // desliza para a faixa nova em cerca de 3 s; o rumo da carroceria e o esterço das rodas da frente saem da velocidade lateral
+        const dz = c.zAlvo - c.z, vmax = Math.max(.22, Math.min(1.15, c.v * .11)), vl = Math.abs(dz) < .03 ? 0 : THREE.MathUtils.clamp(dz * 1.1, -vmax, vmax); if (c.antiga && Math.abs(dz) < 1.3) c.antiga = null; c.vlat = (c.vlat || 0) + (vl - (c.vlat || 0)) * Math.min(1, dt * 2.2); c.z += c.vlat * dt;
+        const rumoM = THREE.MathUtils.clamp(Math.atan2(c.vlat * c.dir, Math.max(c.v, 2)), -.14, .14), taxa = (rumoM - (c.rumoM || 0)) / dt; c.rumoM = rumoM; c.rumo = -rumoM;
+        // esterço pela geometria (entre-eixos de 2,5 m), dobrado para dar para ver: na velocidade da avenida o ângulo real é de 1 a 3 graus
+        c.steer = (c.steer || 0) + (-THREE.MathUtils.clamp(2 * Math.atan(2.5 * taxa / Math.max(c.v, 2)) + rumoM * .6, -.32, .32) - (c.steer || 0)) * Math.min(1, dt * 6);
+        if (vl === 0 && Math.abs(c.vlat) < .03){ c.antiga = null; c.z = c.zAlvo; c.zAlvo = undefined; c.vlat = 0; c.rumo = 0; c.rumoM = 0; c.steer = 0; }
+      }
       c.rod = (c.rod || 0) + c.v * dt;                                    // metros rodados: é o que gira as rodas
       if (dt > 0){ const ac = (c.v - (c.vAnt ?? c.v)) / dt; c.vAnt = c.v; c.acS = (c.acS || 0) + (ac - (c.acS || 0)) * Math.min(1, dt * 5); c.pitch = Math.max(-.022, Math.min(.014, c.acS * .0035)) * (c.type === 3 ? .5 : 1); }
       const q = c.dir > 0 ? q0 : q1, fx = c.x + c.dir * (c.len / 2 + .05), rx = c.x - c.dir * (c.len / 2 + .05), tb = c.brake || c.v < .5 ? 2.1 : 1;
