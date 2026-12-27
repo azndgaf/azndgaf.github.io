@@ -2,15 +2,16 @@
 """Gera as falas de paulista/data/falas.json no ElevenLabs e grava em Opus em paulista/assets/voz/.
 Sem CONFIRMAR=sim so lista as vozes escolhidas e o total de caracteres (nao gasta credito).
 Cada fala guarda o hash do texto + voz: o que ja foi gerado nunca e gerado de novo."""
-import hashlib, json, os, subprocess, sys, time, urllib.request
+import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-SAIDA = os.path.join(RAIZ, 'assets', 'voz')
+SAIDA = os.environ.get('SAIDA') or os.path.join(RAIZ, 'assets', 'voz')   # no repositorio do escritorio: SAIDA=paulista-vozes
 API = 'https://api.elevenlabs.io'
 CHAVE = os.environ.get('ELEVENLABS_API_KEY', '')
 MODELO = 'eleven_multilingual_v2'
 CONFIRMAR = os.environ.get('CONFIRMAR', '').lower() == 'sim'
 LIMITE = int(os.environ.get('LIMITE_CARACTERES', '60000'))
+MAX_FALAS = int(os.environ.get('MAX_FALAS', '0') or 0)   # 3 = so as tres primeiras falas (teste da chave); 0 = todas
 
 if not CHAVE:
     print('Falta o segredo ELEVENLABS_API_KEY (Settings > Secrets and variables > Actions).')
@@ -20,15 +21,30 @@ if not CHAVE:
 def req(caminho, corpo=None, binario=False):
     r = urllib.request.Request(API + caminho, data=json.dumps(corpo).encode() if corpo is not None else None,
                                headers={'xi-api-key': CHAVE, 'Content-Type': 'application/json', 'Accept': 'audio/mpeg' if binario else 'application/json'})
-    with urllib.request.urlopen(r, timeout=180) as f:
-        d = f.read()
+    try:
+        with urllib.request.urlopen(r, timeout=180) as f:
+            d = f.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"ElevenLabs respondeu {e.code}: {e.read().decode('utf-8', 'replace')[:300]}") from None
     return d if binario else json.loads(d.decode('utf-8'))
+
+
+def creditos():
+    s = req('/v1/user').get('subscription', {})
+    return s.get('tier', '?'), int(s.get('character_limit', 0)) - int(s.get('character_count', 0)), s.get('next_character_count_reset_unix')
 
 
 dados = json.load(open(os.path.join(RAIZ, 'data', 'falas.json'), encoding='utf-8'))
 os.makedirs(SAIDA, exist_ok=True)
 man_path = os.path.join(SAIDA, 'manifest.json')
 man = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {'modelo': MODELO, 'vozes': [], 'arquivos': {}}
+
+try:
+    plano, livres, zera = creditos()
+    print(f"CHAVE OK. Plano: {plano}. Creditos livres: {livres} caracteres." + (f" Zeram em {time.strftime('%d/%m/%Y', time.gmtime(zera))}." if zera else ''))
+except Exception as e:  # noqa: BLE001
+    print('A CHAVE NAO FUNCIONOU (vencida, apagada ou sem permissao de leitura da conta):', e)
+    sys.exit(1)
 
 # ---------- vozes da conta: pelo menos 6 masculinas e 6 femininas, de preferencia marcadas como portugues do Brasil
 vozes = req('/v1/voices').get('voices', [])
@@ -58,7 +74,7 @@ if not todas:
 # ---------- lista do que falta gerar
 tarefas = []
 k = 0
-for f in dados['falas']:
+for f in (dados['falas'][:MAX_FALAS] if MAX_FALAS else dados['falas']):
     partes = f.get('partes') or [{'quem': '', 'texto': f['texto']}]
     for variante in range(int(dados.get('vozes_por_fala', 2))):
         dupla = {}
@@ -77,7 +93,10 @@ for f in dados['falas']:
             tarefas.append({'arquivo': nome, 'fala': f['id'], 'tipo': f['tipo'], 'contexto': f.get('contexto', []), 'quem': p['quem'], 'voz': voz, 'texto': texto, 'hash': h})
 
 total = sum(len(t['texto']) for t in tarefas)
-print(f"Falas no arquivo: {len(dados['falas'])}. Arquivos a gerar: {len(tarefas)}. TOTAL DE CARACTERES (creditos): {total}.")
+print(f"Falas no arquivo: {len(dados['falas'])}" + (f' (teste: so as {MAX_FALAS} primeiras)' if MAX_FALAS else '') + f". Arquivos a gerar: {len(tarefas)}. TOTAL DE CARACTERES (creditos): {total}. Livres na conta: {livres}.")
+if total > livres:
+    print('NAO HA CREDITO SUFICIENTE na conta para esta rodada.')
+    sys.exit(1)
 if not CONFIRMAR:
     print('Nada foi gerado. Para gerar, rode o workflow de novo com confirmar = sim.')
     sys.exit(0)
@@ -100,4 +119,8 @@ for t in tarefas:
     time.sleep(0.4)
 man['vozes'] = todas
 json.dump(man, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('Gerados nesta rodada:', len(tarefas))
+print('Gerados nesta rodada:', sum(1 for t in tarefas if t['arquivo'] in man['arquivos']), 'de', len(tarefas))
+try:
+    print('Creditos livres depois:', creditos()[1])
+except Exception:  # noqa: BLE001
+    pass
