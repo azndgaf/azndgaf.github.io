@@ -1,0 +1,20 @@
+name: "Paulista: contornos do mapa"
+# Baixa do OpenStreetMap (gratis, ODbL) os contornos da avenida inteira para paulista/data/osm_avenida.json. So mexe na pasta paulista/.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 paulista/tools/osm_avenida.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paulista/data/osm_avenida.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Paulista: contornos do OpenStreetMap da avenida inteira"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
