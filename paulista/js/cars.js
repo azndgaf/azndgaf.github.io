@@ -1,7 +1,7 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { THREE, U, lit } from './shared.js?v=30';
-import { banco } from './motoristas.js?v=30';
+import { THREE, U, lit } from './shared.js?v=31';
+import { banco } from './motoristas.js?v=31';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -111,14 +111,15 @@ function matCarro(){
   });
 }
 
-function matVidro(){
-  const m = new THREE.MeshPhysicalMaterial({ color: 0x0a1013, metalness: 0, roughness: .03, transparent: true, opacity: .5, depthWrite: false, envMapIntensity: 1.6 });
+// minA = quanto o vidro esconde quando visto de frente (carro .42; ônibus, de vidro fumê, .68); de lado sempre vira espelho
+function matVidro(minA = .42, cor = 0x0a1013, env = 1.6){
+  const m = new THREE.MeshPhysicalMaterial({ color: cor, metalness: 0, roughness: .03, transparent: true, opacity: .5, depthWrite: false, envMapIntensity: env });
   return lit(m, (s) => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMov;').replace('#include <begin_vertex>', `#include <begin_vertex>
       { float pa = aMov.z; vec2 pd = transformed.xy - vec2(0., .32); transformed.xy = vec2(0., .32) + vec2(cos(pa)*pd.x - sin(pa)*pd.y, sin(pa)*pd.x + cos(pa)*pd.y); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
       float frV = pow(1. - abs(dot(normalize(vViewPosition), normal)), 3.);
-      gl_FragColor.a = mix(.42, .96, frV);                         // de frente deixa ver o interior; de lado vira espelho do céu`);
+      gl_FragColor.a = mix(${minA.toFixed(2)}, .97, frV);                         // de frente deixa ver o interior; de lado vira espelho do céu`);
   });
 }
 
@@ -131,12 +132,23 @@ export async function makeCars(scene, veh){
     // idade e sujeira sorteadas por carro, coerentes com o modelo: Uno, Voyage e Civic antigos tendem a estar mais gastos
     const r1 = Math.abs(Math.sin(i * 12.9898 + 1.3) * 43758.5453) % 1, r2 = Math.abs(Math.sin(i * 78.233 + 4.1) * 43758.5453) % 1, base = IDADE[lista[c.model].id] ?? .2;
     c.age = Math.min(1, Math.max(0, base + (r1 - .5) * .7)); c.dirt = Math.min(1, (r2 < .6 ? r2 * .25 : r2 < .9 ? .3 + (r2 - .6) : .75 + (r2 - .9) * 2.5) + c.age * .15); });
-  const mOp = matCarro(), mVi = matVidro(), M = new THREE.Matrix4(), col = new THREE.Color();
+  const mOp = matCarro(), mVi = matVidro(), mViBus = matVidro(.68, 0x05080a, 2.6), M = new THREE.Matrix4(), col = new THREE.Color();
+  // letreiro de destino dos ônibus: painel de pontos de luz âmbar, com linha e destino inventados (nenhuma linha ou empresa real)
+  const LINHAS = ['P-41 TERMINAL AURORA', 'P-17 JD. DAS ACÁCIAS', 'P-63 VILA DO SOSSEGO', 'P-08 LARGO DO MIRANTE'];
+  const texLetreiro = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#050505'; g.fillRect(0, 0, 512, 256);
+    g.font = '700 40px "Courier New", monospace'; g.textBaseline = 'middle'; g.fillStyle = '#ffb21f'; LINHAS.forEach((t, i) => { g.fillText(t, 10, i * 64 + 34, 492); });
+    g.fillStyle = 'rgba(0,0,0,.55)'; for (let x = 0; x < 512; x += 4) g.fillRect(x, 0, 1, 256); for (let y = 0; y < 256; y += 4) g.fillRect(0, y, 512, 1);       // grade dos pontos de LED
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
+  const matLetreiro = new THREE.MeshBasicMaterial({ map: texLetreiro });
+  matLetreiro.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aLin;').replace('#include <uv_vertex>', '#include <uv_vertex>\n vMapUv = vec2(vMapUv.x, (vMapUv.y + 3. - aLin)/4.);'); };
+  // onde fica o painel na frente de cada ônibus: [x, y, largura, altura] (medido no modelo; ajuste em carros.json com "letreiro")
+  const LETREIRO = { 'onibus-ecoss': [5.585, 2.93, 1.75, .28], 'micro-micruss': [3.86, 1.5, 1.0, .17] };
   const modelos = lista.map((m, k) => {
     const n = Math.max(1, carros.filter((c) => c.model === k).length), raiz = glbs[k].scene, perto = raiz.getObjectByName('perto'), longe = raiz.getObjectByName('longe');
     const mk = (g, mat) => { if (!g) return null; const im = new THREE.InstancedMesh(g, mat, n); im.frustumCulled = false; im.userData.part = 'carros'; im.count = 0; im.setColorAt(0, col.set(1, 1, 1)); scene.add(im); return im; };
-    const vid = mk(junta(perto, ['vidro'], n), mVi); if (vid) vid.renderOrder = 3;
-    return { info: m, perto: mk(junta(perto, ['pintura', 'luz', 'resto'], n), mOp), vidro: vid, longe: mk(junta(longe, ['pintura', 'luz', 'resto', 'vidro'], n), mOp), np: 0, nl: 0 };
+    const vid = mk(junta(perto, ['vidro'], n), m.tipo === 3 ? mViBus : mVi); if (vid) vid.renderOrder = 3;
+    let letreiro = null; const lt = m.letreiro || LETREIRO[m.id]; if (m.tipo === 3 && lt){ const g = new THREE.PlaneGeometry(lt[2], lt[3]); g.rotateY(Math.PI / 2); g.translate(lt[0], lt[1], 0); g.setAttribute('aLin', new THREE.InstancedBufferAttribute(new Float32Array(n), 1)); letreiro = new THREE.InstancedMesh(g, matLetreiro, n); letreiro.frustumCulled = false; letreiro.count = 0; letreiro.userData.part = 'carros'; scene.add(letreiro); }
+    return { info: m, perto: mk(junta(perto, ['pintura', 'luz', 'resto'], n), mOp), vidro: vid, longe: mk(junta(longe, ['pintura', 'luz', 'resto', 'vidro'], n), mOp), letreiro, np: 0, nl: 0 };
   });
   let motoristas = null; const MB = new THREE.Matrix4();
   const tris = (im) => im ? im.geometry.index.count / 3 : 0;
@@ -152,7 +164,9 @@ export async function makeCars(scene, veh){
           if (c.quem === undefined) c.quem = Math.floor(Math.random() * 3); const v = lista[c.quem % lista.length]; if (v.n >= 16) continue; const b = banco(info);
           matriz(c, M); MB.makeTranslation(b[0], b[1], b[2]); M.multiply(MB); for (const im of v) im.setMatrixAt(v.n, M); v.n++; }
         for (const k in motoristas) for (const v of motoristas[k]) for (const im of v){ im.count = v.n; if (v.n) im.instanceMatrix.needsUpdate = true; } }
-      for (const m of modelos){ m.np = 0; m.nl = 0; }
+      for (const m of modelos){ m.np = 0; m.nl = 0; m.nt = 0; }
+      for (const c of carros){ const m = modelos[c.model]; if (!m.letreiro) continue; matriz(c, M); m.letreiro.setMatrixAt(m.nt, M); m.letreiro.geometry.attributes.aLin.array[m.nt] = (c.linha ?? (c.linha = Math.floor(Math.abs(Math.sin(c.x0 ?? (c.x0 = c.x)) * 9973) % 4))); m.nt++; }
+      for (const m of modelos) if (m.letreiro){ m.letreiro.count = m.nt; m.letreiro.instanceMatrix.needsUpdate = true; m.letreiro.geometry.attributes.aLin.needsUpdate = true; }
       const grava = (im, k, c) => { if (!im) return; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 3] = (c.rod || 0) % 2000; mv.array[k * 3 + 1] = c.steer || 0; mv.array[k * 3 + 2] = c.pitch || 0; };
       const deperto = [];
       for (const c of carros){
