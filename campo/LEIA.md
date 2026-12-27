@@ -21,6 +21,7 @@ Anotações do que existe em cada rua, lote a lote, feitas olhando o Street View
 | `fisica-rodas-agua.md` | Rodas, capacete, pintura, asfalto com relevo e poças, física de pessoas e veículos | o jogo |
 | `interacao-celular-armas.md` | Voz do jogador, diálogo em três etapas, gente ao telefone, celular com aplicativos, denúncia de crime, armas e comerciante | o jogo |
 | `relevo-paulista.json` | Altitude e inclinação: Paulista e quatro linhas perpendiculares (Augusta, museu, Brigadeiro, Consolação), primeira estimativa | 1,5 km para cada lado da avenida |
+| `primeira-pessoa-controles-radio.md` | Primeira pessoa com corpo, mira e mouse, rádio do carro e aplicativo de música | o jogo |
 | `PENDENTE.md` | O que falta levantar, na ordem | |
 
 ## Formato de um lote
