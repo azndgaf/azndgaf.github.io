@@ -1,6 +1,6 @@
 {
   "gerado_por": "tools/baixar_assets.py",
-  "fonte": "Poly Haven, https://polyhaven.com (assets em CC0)",
+  "fonte": "Poly Haven (https://polyhaven.com) e ambientCG (https://ambientcg.com), assets em CC0",
   "itens": [
     {
       "pasta": "hdri/noite_urbana",
@@ -213,6 +213,415 @@
           "arquivo": "tex/casca/arm.jpg",
           "bytes": 232742,
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/concreto_piso",
+      "id": "concrete_floor_02",
+      "nome": "Concrete Floor 02",
+      "origem": "https://polyhaven.com/a/concrete_floor_02",
+      "autores": [
+        "Rob Tuytel"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/concreto_piso/cor.jpg",
+          "bytes": 776097,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/concreto_piso/normal.jpg",
+          "bytes": 192757,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/concreto_piso/arm.jpg",
+          "bytes": 146483,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/reboco",
+      "id": "painted_plaster_wall",
+      "nome": "Painted Plaster Wall",
+      "origem": "https://polyhaven.com/a/painted_plaster_wall",
+      "autores": [
+        "Amal Kumar"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/reboco/cor.jpg",
+          "bytes": 686726,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/reboco/normal.jpg",
+          "bytes": 900461,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/reboco/arm.jpg",
+          "bytes": 511105,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/granito",
+      "id": "granite_tile",
+      "nome": "Granite Tile",
+      "origem": "https://polyhaven.com/a/granite_tile",
+      "autores": [
+        "Charlotte Baglioni"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/granito/cor.jpg",
+          "bytes": 676597,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/granito/normal.jpg",
+          "bytes": 592362,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/granito/arm.jpg",
+          "bytes": 718960,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/pastilha",
+      "id": "square_tiles_02",
+      "nome": "Square Tiles 02",
+      "origem": "https://polyhaven.com/a/square_tiles_02",
+      "autores": [
+        "Charlotte Baglioni"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/pastilha/cor.jpg",
+          "bytes": 802181,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/square_tiles_02/square_tiles_02_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/pastilha/normal.jpg",
+          "bytes": 845831,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/square_tiles_02/square_tiles_02_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/pastilha/arm.jpg",
+          "bytes": 520419,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/square_tiles_02/square_tiles_02_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/porta_aco",
+      "id": "corrugated_iron",
+      "nome": "Corrugated Iron",
+      "origem": "https://polyhaven.com/a/corrugated_iron",
+      "autores": [
+        "Dimitrios Savva",
+        "Jenelle van Heerden"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/porta_aco/cor.jpg",
+          "bytes": 719557,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/porta_aco/normal.jpg",
+          "bytes": 755185,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/porta_aco/arm.jpg",
+          "bytes": 513485,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/metal",
+      "id": "metal_plate",
+      "nome": "Metal Plate",
+      "origem": "https://polyhaven.com/a/metal_plate",
+      "autores": [
+        "Rob Tuytel"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/metal/cor.jpg",
+          "bytes": 692234,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/metal/normal.jpg",
+          "bytes": 770307,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/metal/arm.jpg",
+          "bytes": 1004043,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "tex/folhagem",
+      "id": "leafy_grass",
+      "nome": "Leafy Grass",
+      "origem": "https://polyhaven.com/a/leafy_grass",
+      "autores": [
+        "Charlotte Baglioni"
+      ],
+      "licenca": "CC0 1.0 (Poly Haven)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "tex/folhagem/cor.jpg",
+          "bytes": 1195394,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "tex/folhagem/normal.jpg",
+          "bytes": 1466049,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg"
+        },
+        {
+          "mapa": "arm",
+          "arquivo": "tex/folhagem/arm.jpg",
+          "bytes": 1010081,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "pasta": "acg/fachada_a",
+      "id": "Facade001",
+      "nome": "Facade 001",
+      "origem": "https://ambientcg.com/view?id=Facade001",
+      "autores": [
+        "ambientCG (Lennart Demes)"
+      ],
+      "licenca": "CC0 1.0 (ambientCG)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "acg/fachada_a/cor.jpg",
+          "bytes": 511178,
+          "url": "https://ambientcg.com/get?file=Facade001_1K-JPG.zip"
+        },
+        {
+          "mapa": "metal",
+          "arquivo": "acg/fachada_a/metal.jpg",
+          "bytes": 106593,
+          "url": "https://ambientcg.com/get?file=Facade001_1K-JPG.zip"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "acg/fachada_a/normal.jpg",
+          "bytes": 266605,
+          "url": "https://ambientcg.com/get?file=Facade001_1K-JPG.zip"
+        },
+        {
+          "mapa": "rugosidade",
+          "arquivo": "acg/fachada_a/rugosidade.jpg",
+          "bytes": 271991,
+          "url": "https://ambientcg.com/get?file=Facade001_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "pasta": "acg/fachada_b",
+      "id": "Facade009",
+      "nome": "Facade 009",
+      "origem": "https://ambientcg.com/view?id=Facade009",
+      "autores": [
+        "ambientCG (Lennart Demes)"
+      ],
+      "licenca": "CC0 1.0 (ambientCG)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "acg/fachada_b/cor.jpg",
+          "bytes": 533600,
+          "url": "https://ambientcg.com/get?file=Facade009_1K-JPG.zip"
+        },
+        {
+          "mapa": "emissao",
+          "arquivo": "acg/fachada_b/emissao.jpg",
+          "bytes": 473068,
+          "url": "https://ambientcg.com/get?file=Facade009_1K-JPG.zip"
+        },
+        {
+          "mapa": "metal",
+          "arquivo": "acg/fachada_b/metal.jpg",
+          "bytes": 238132,
+          "url": "https://ambientcg.com/get?file=Facade009_1K-JPG.zip"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "acg/fachada_b/normal.jpg",
+          "bytes": 859313,
+          "url": "https://ambientcg.com/get?file=Facade009_1K-JPG.zip"
+        },
+        {
+          "mapa": "rugosidade",
+          "arquivo": "acg/fachada_b/rugosidade.jpg",
+          "bytes": 563203,
+          "url": "https://ambientcg.com/get?file=Facade009_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "pasta": "acg/vidro_fachada",
+      "id": "Facade005",
+      "nome": "Facade 005",
+      "origem": "https://ambientcg.com/view?id=Facade005",
+      "autores": [
+        "ambientCG (Lennart Demes)"
+      ],
+      "licenca": "CC0 1.0 (ambientCG)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "acg/vidro_fachada/cor.jpg",
+          "bytes": 736066,
+          "url": "https://ambientcg.com/get?file=Facade005_1K-JPG.zip"
+        },
+        {
+          "mapa": "metal",
+          "arquivo": "acg/vidro_fachada/metal.jpg",
+          "bytes": 236645,
+          "url": "https://ambientcg.com/get?file=Facade005_1K-JPG.zip"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "acg/vidro_fachada/normal.jpg",
+          "bytes": 574121,
+          "url": "https://ambientcg.com/get?file=Facade005_1K-JPG.zip"
+        },
+        {
+          "mapa": "rugosidade",
+          "arquivo": "acg/vidro_fachada/rugosidade.jpg",
+          "bytes": 375047,
+          "url": "https://ambientcg.com/get?file=Facade005_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "pasta": "acg/pastilha",
+      "id": "Tiles074",
+      "nome": "Tiles 074",
+      "origem": "https://ambientcg.com/view?id=Tiles074",
+      "autores": [
+        "ambientCG (Lennart Demes)"
+      ],
+      "licenca": "CC0 1.0 (ambientCG)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "cor",
+          "arquivo": "acg/pastilha/cor.jpg",
+          "bytes": 1152913,
+          "url": "https://ambientcg.com/get?file=Tiles074_1K-JPG.zip"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "acg/pastilha/normal.jpg",
+          "bytes": 227039,
+          "url": "https://ambientcg.com/get?file=Tiles074_1K-JPG.zip"
+        },
+        {
+          "mapa": "rugosidade",
+          "arquivo": "acg/pastilha/rugosidade.jpg",
+          "bytes": 463120,
+          "url": "https://ambientcg.com/get?file=Tiles074_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "pasta": "acg/porta_enrolar",
+      "id": "CorrugatedSteel005",
+      "nome": "Corrugated Steel 005",
+      "origem": "https://ambientcg.com/view?id=CorrugatedSteel005",
+      "autores": [
+        "ambientCG (Lennart Demes)"
+      ],
+      "licenca": "CC0 1.0 (ambientCG)",
+      "resolucao": "1k",
+      "arquivos": [
+        {
+          "mapa": "ao",
+          "arquivo": "acg/porta_enrolar/ao.jpg",
+          "bytes": 234486,
+          "url": "https://ambientcg.com/get?file=CorrugatedSteel005_1K-JPG.zip"
+        },
+        {
+          "mapa": "cor",
+          "arquivo": "acg/porta_enrolar/cor.jpg",
+          "bytes": 1039858,
+          "url": "https://ambientcg.com/get?file=CorrugatedSteel005_1K-JPG.zip"
+        },
+        {
+          "mapa": "metal",
+          "arquivo": "acg/porta_enrolar/metal.jpg",
+          "bytes": 436913,
+          "url": "https://ambientcg.com/get?file=CorrugatedSteel005_1K-JPG.zip"
+        },
+        {
+          "mapa": "normal",
+          "arquivo": "acg/porta_enrolar/normal.jpg",
+          "bytes": 999551,
+          "url": "https://ambientcg.com/get?file=CorrugatedSteel005_1K-JPG.zip"
+        },
+        {
+          "mapa": "rugosidade",
+          "arquivo": "acg/porta_enrolar/rugosidade.jpg",
+          "bytes": 638135,
+          "url": "https://ambientcg.com/get?file=CorrugatedSteel005_1K-JPG.zip"
         }
       ]
     }
