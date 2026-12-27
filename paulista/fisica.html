@@ -37,7 +37,7 @@ a{color:#9fc4ff}
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","@dimforge/rapier3d-compat":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"}}
 </script>
 <script type="module">
-import { abre } from './js/fisica.js?v=29';
+import { abre } from './js/fisica.js?v=30';
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => { document.getElementById('ver').textContent = '· v' + v.versao; }).catch(() => {});
 abre(document.getElementById('tela'), document.getElementById('ui')).catch((e) => { document.getElementById('estado').textContent = 'A física não carregou: ' + e.message; });
 </script>

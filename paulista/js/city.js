@@ -1,9 +1,9 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS } from './shared.js?v=29';
-import { OSM } from './osm.js?v=29';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=29';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS } from './shared.js?v=30';
+import { OSM } from './osm.js?v=30';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=30';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=29';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=30';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -297,9 +297,42 @@ const facadeMat = new THREE.ShaderMaterial({
               sc = wc;
             } else if(t == txy.y){
               if(dc.y > 0.){ float lum = (1.-step(.3,abs(fract(hp.x*2.)-.5)))*(1.-step(.2,abs(fract(hp.z*2.5)-.5))); sc = mix(vec3(.7), vec3(3.), lum); }
-              else sc = vec3(.16,.14,.12)*(1.6+.6*hp.z);
+              else if(gf && !garage){
+                // piso de loja: placas claras de 60 cm com junta, e o brilho das luminárias refletido
+                vec2 pm = vec2(hp.x*cs.x, -hp.z*depth); vec2 pl = abs(fract(pm/.6)-.5);
+                sc = mix(vec3(.5,.49,.46), vec3(.36,.35,.33), step(.47, max(pl.x,pl.y))) * (lobby ? vec3(.8,.72,.62) : vec3(1.));
+                sc += vec3(.5)*(1.-step(.3,abs(fract(hp.x*2.)-.5)))*(1.-step(.2,abs(fract(hp.z*2.5)-.5)))*.35;
+              } else sc = vec3(.16,.14,.12)*(1.6+.6*hp.z);
+            } else if(gf && !garage && !lobby){
+              // paredes laterais: prateleiras com produtos até 2,2 m, parede lisa acima
+              float ym = hp.y*cs.y, zm = -hp.z*depth, pr = hash21(vec2(floor(zm*5.), floor(ym/.42)) + rid + 3.);
+              sc = mix(vec3(.62,.6,.56), mix(vec3(.2,.17,.14), pal(pr)*.5+.28, step(.25,pr)*smoothstep(.05,.12,fract(ym/.42))), step(ym, 2.2)*step(.25, ym)*(cat < .5 ? 0. : 1.));      // banco não tem prateleira: parede lisa
             } else sc = gf ? vec3(.3,.28,.26) : vec3(.5,.48,.45);
-            room = sc*lc*b*mix(1.,.5,-hp.z)*(gf ? .62 : 1.25);
+            float zf = -hp.z;
+            if(gf && !garage){
+              // dentro da loja, entre a vitrine e o fundo: balcão ou gôndola a 60% da profundidade e até três pessoas em profundidades diferentes
+              float inv = 1./max(-dc.z, 1e-4);
+              { float zp = lobby ? .72 : .6, tp = zp*inv;
+                if(tp < t){ vec2 q = f + dc.xy*tp; float X = q.x*cs.x, Y = q.y*cs.y, larg = lobby ? .34 : (cat < .5 ? .8 : .6), c0 = lobby ? .5 : mix(.32,.68,r1);
+                  float dentro = step(abs(q.x-c0), larg*.5)*step(Y, 1.04)*step(0.,q.y)*step(0.,q.x)*step(q.x,1.);
+                  vec3 cb = mix(vec3(.3,.22,.15), vec3(.52,.52,.54), step(.5,r3)); cb = mix(cb, vec3(.82,.81,.78), step(.95,Y));
+                  if(cat > .5 && !lobby){ float pr = hash21(vec2(floor(X*7.), floor(Y*5.)) + rid); cb = mix(cb, pal(pr)*.55+.25, step(.3,Y)*step(Y,.9)*step(.3,pr)*step(.14,fract(X*7.))*step(.1,fract(Y*5.))*.85); }
+                  else if(cat < .5) cb = mix(cb, vec3(.6,.85,1.)*.9, step(1.,Y)*0. + step(abs(fract(X*.8)-.5),.04)*step(.95,Y));       // banco: balcão liso
+                  sc = mix(sc, cb, dentro); zf = mix(zf, zp, dentro); } }
+              for(int k = 0; k < 3; k++){
+                float fk = float(k), hk = hash21(rid + 71. + fk*13.); if(hk < (lobby ? .5 : .32)) continue;
+                float zp = .24 + .2*fk + .1*hk, tp = zp*inv; if(tp >= t) continue;
+                vec2 q = f + dc.xy*tp; if(q.x < 0. || q.x > 1. || q.y < 0.) continue;
+                float anda = step(.72,hk)*sin(uTime*.22 + hk*40.)*.22;                                   // alguns andam devagar de um lado para o outro
+                float px = (q.x - (.2 + .6*fract(hk*7.3) + anda))*cs.x, py = q.y*cs.y, alt = 1.56 + .22*fract(hk*3.1);
+                float pernas = step(py, alt*.47)*step(abs(abs(px)-.09), .075), tronco = step(alt*.47, py)*step(py, alt*.86)*step(abs(px), .2 - .04*smoothstep(alt*.7, alt*.86, py)), cabeca = step(length(vec2(px, py - alt*.93)), .105);
+                float sil = min(pernas + tronco + cabeca, 1.);
+                vec3 roupa = pal(fract(hk*5.7))*.45+.12, pele = mix(vec3(.86,.66,.5), vec3(.42,.27,.18), fract(hk*11.3));
+                vec3 cp = mix(mix(roupa*.45+.04, roupa, tronco), pele, cabeca); cp = mix(cp, vec3(.05), cabeca*step(alt*.96, py)*step(.4, fract(hk*2.9)));   // cabelo
+                sc = mix(sc, cp, sil); zf = mix(zf, zp, sil);
+              }
+            }
+            room = sc*lc*b*mix(1.,.5,zf)*(gf ? .7 : 1.25);
             room = mix(room, (uTex > .5 && !gf && !resid) ? texture2D(tFarE, vec2(vUv.x/38. + seed*7., c.y/16. + seed*3.)).rgb*(1.1+1.6*h3) : lc*b*.5, kd) + sc*vec3(.004,.005,.008)*(1.-on);
             if(on < .5 && r2 > .88 && resid) room += vec3(.2,.3,.55)*(.25+.75*vnoise(vec2(uTime*4.+r1*50.,r2*9.)))*.3;
             if(!gf){
@@ -313,7 +346,7 @@ const facadeMat = new THREE.ShaderMaterial({
               room = mix(room, mix(pal(hash21(vec2(mi,9.)+rid))*.4+.12, vec3(.75,.7,.62), step(1.62,py))*lc*b*.75, man*(1.-kd));
             }
           }
-          room *= mix(1., gf ? .55 : .2, uDay);          // de dia o interior some atrás do reflexo do céu
+          room *= mix(1., gf ? .85 : .2, uDay);          // de dia o interior dos andares some atrás do reflexo do céu; o das lojas, que é iluminado, continua aparecendo
           vec3 glass = room*(1.-fr) + skyRef(Rg)*fr*1.3 + uSunCol*pow(max(dot(Rg,uSunDir),0.),220.)*1.5;
           // pele de vidro: cada painel pega o tom do painel correspondente numa foto de fachada envidraçada
           if(uTex > .5 && style == 1){ vec3 gt = textureGrad(tGlass, c/vec2(16.,10.), wx/(cs*vec2(16.,10.)), wy/(cs*vec2(16.,10.))).rgb*12.; glass = glass*mix(vec3(1.), gt, .65) + gt*light*.012; }
@@ -787,7 +820,8 @@ export function buildCity(scene, camera){
         forma.lineTo(w, 0); forma.lineTo(w, alt); forma.lineTo(0, alt); forma.lineTo(0, 0);
         const ga = new THREE.ExtrudeGeometry(forma, { depth: 2.4, bevelEnabled: false, curveSegments: 18 }); add('creme', ga, q.x0, 0, sd < 0 ? fz + 1 : fz - 3.4);
         for (let i = 0; i <= n; i++){ const x = q.x0 + i * vao, zc = (sd < 0 ? fz + 1 : fz - 3.4) + 1.2; boxes.push([x - meio, x + meio, zc - 1.2, zc + 1.2, alt]); }
-        add('concrete', box(w, .4, 1.2), cx, alt - .2, fz - sd * .5); }
+        add('concrete', box(w, .4, 1.2), cx, alt - .2, fz - sd * .5);
+        add('warmStrip', box(w - 1.5, .07, .12), cx, 4.6, fz - sd * .22); for (let i = 0; i < n; i++) halo(q.x0 + (i + .5) * vao, 4.3, fz - sd * .8, 1.0, .78, .5, 3.2); }
 
       // loja preta de dois níveis: o telão fica todo acima da marquise do prédio (que chega a 6,1 m), para nada atravessar a frente dele
       if (e === 'telao'){ add('pretoLoja', box(15, 9.4, .5), q.x0 + 8, 6.3 + 4.7, fz - sd * .3); add('telaoLoja', box(9, 4, .12), q.x0 + 8, 9.4, fz - sd * .62); halo(q.x0 + 8, 9.4, fz - sd * 1.2, .5, .6, 1.0, 7); }
