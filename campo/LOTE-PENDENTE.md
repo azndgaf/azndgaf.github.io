@@ -13,4 +13,4 @@ O Victor pediu (27/12, 15:08) para eu juntar um lote considerável antes de mand
 - Conferência de perto do amassado e da pessoa caída da v41.
 
 ## Já resolvido fora do lote
-- Voz do personagem: o Victor escolheu MarcusAlemao - Warm, Casual (27/12, 15:23); enviado no recado DK.
+- Voz do personagem: o Victor escolheu primeiro MarcusAlemao (15:23, recado DK) e trocou para **Lax Whisper**, da biblioteca do ElevenLabs, em tudo (15:32, recado DL). MarcusAlemao volta ao elenco dos pedestres. Pensamentos do personagem falados na mesma voz, com reverb leve.

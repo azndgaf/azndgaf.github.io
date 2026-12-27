@@ -123,3 +123,8 @@ Cada superfície do mundo ganha uma etiqueta de material. O tiro consulta a etiq
 - Peças do degrau 3 cortadas antes, no Blender, por fratura em células; no jogo só trocam de inteiras para quebradas e viram corpos físicos.
 - Entulho e cacos têm peso, podem ser chutados e somem depois de um tempo ou quando a limpeza passa. A cidade conserta com o tempo (item já pedido: obras que reconstroem).
 - Carro em batida forte também quebra o que está no degrau 2.
+
+## 11. Voz escolhida e pensamentos do personagem (27/12, 15:32)
+- Voz do personagem principal: **Lax Whisper**, da biblioteca do ElevenLabs, nas falas e nos pensamentos (decisão do Victor; substitui a escolha anterior, MarcusAlemao, que volta ao elenco dos pedestres).
+- Pensamentos: falas curtas na cabeça do personagem, na mesma voz, com reverb leve (cauda curta, uns 15% de efeito, um pouco mais abafado), sem posição no espaço, legenda em itálico. Disparados pela situação: chuva, fome, polícia por perto, batida, alguém conhecido, lugar novo. Nunca repetem enquanto houver inédito; no máximo um a cada 40 s.
+- Orçamento: umas 60 falas de pensamento, cerca de 2.400 letras.
