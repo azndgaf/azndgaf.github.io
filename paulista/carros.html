@@ -56,7 +56,7 @@ Promise.all([fetch('assets/carros/carros.json').then((r) => r.json()), fetch('da
   document.getElementById('grade').innerHTML = l.map((m) => `<article class="card"><img loading="lazy" src="assets/carros/fotos/${esc(m.id)}.jpg" alt="${esc(m.obra)} visto de lado, no jogo">
     <div class="t"><span class="tipo">${TIPO[m.tipo] || ''}</span><h3>${esc(m.obra)}</h3>
     <dl><dt>Autor</dt><dd><a href="${esc(m.autor_url)}" rel="noopener">${esc(m.autor)}</a></dd><dt>Licença</dt><dd>${esc(m.licenca)}</dd><dt>Origem</dt><dd><a href="${esc(m.origem)}" rel="noopener">página do modelo</a></dd>
-    <dt>Tamanho</dt><dd>${String(m.len).replace('.', ',')} m de comprimento</dd><dt>Detalhe</dt><dd>${mil(m.tris[0])} triângulos de perto, ${mil(m.tris[1])} de longe</dd></dl></div></article>`).join('');
+    <dt>Tamanho</dt><dd>${String(m.len).replace('.', ',')} m de comprimento</dd><dt>Detalhe</dt><dd>${mil(m.tris[0])} triângulos de perto, ${mil(m.tris[2] || m.tris[1])} de longe</dd></dl></div></article>`).join('');
   document.getElementById('fora').innerHTML = a.avaliados.map((x) => `<tr><td>${esc(x.modelo)}</td><td><span class="s ${esc(x.situacao)}">${esc(x.situacao)}</span></td><td>${esc(x.autor)}</td><td>${esc(x.motivo)}</td></tr>`).join('');
 });
 </script>

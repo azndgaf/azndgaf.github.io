@@ -1,10 +1,10 @@
 // Motorista nos carros e ônibus e piloto na moto: um avatar de verdade (Rocketbox, MIT) posto sentado por cálculo (pernas e braços levados até pedais, estribos, volante e guidão)
 // e "congelado" numa malha sem esqueleto, que é desenhada por instância junto de cada veículo perto da câmera. Custa como um objeto parado, não como uma pessoa animada.
-import { THREE, std } from './shared.js?v=47';
+import { THREE, std } from './shared.js?v=48';
 
 // medidas em metros a partir do quadril: [para a frente, para cima, para o lado]. recl = inclinação do tronco (positivo deita para trás). Estimadas; ajuste por modelo em carros.json ("banco").
 export const POSES = {
-  carro: { recl: .38, pe: [.80, -.20, .13], mao: [.44, .50, .17], esc: .96 },
+  carro: { recl: .24, pe: [.80, -.20, .13], mao: [.44, .50, .17], esc: .96 },
   onibus: { recl: .10, pe: [.50, -.42, .16], mao: [.46, .40, .22], esc: .98 },
   moto: { recl: -.24, pe: [.12, -.52, .21], mao: [.60, .24, .30], esc: .97, capacete: true },
 };
@@ -13,7 +13,7 @@ export function banco(info){
   if (info.banco) return info.banco;
   if (info.tipo === 4) return [-.30, .80, 0];
   if (info.tipo === 3) return info.len > 9 ? [info.len / 2 - 1.6, 1.52, -.80] : [info.len / 2 - 1.45, 1.06, -.62];
-  return [info.len / 2 - 2.12, .40, -.36];
+  return [info.len / 2 - 2.12, Math.min(.5, info.alt * .3), -.36];
 }
 
 const va = new THREE.Vector3(), vb = new THREE.Vector3(), vc = new THREE.Vector3(), d1 = new THREE.Vector3(), d2 = new THREE.Vector3(), qd = new THREE.Quaternion(), qw = new THREE.Quaternion(), qp = new THREE.Quaternion();

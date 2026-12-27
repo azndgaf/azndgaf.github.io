@@ -1,15 +1,15 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=47';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=47';
-import { makeEnv, MODES } from './env.js?v=47';
-import { assetsReady } from './assets.js?v=47';
-import { buildCity, vents, updateTrees } from './city.js?v=47';
-import { makeGround } from './ground.js?v=47';
-import { makeAtmosphere } from './atmos.js?v=47';
-import { makeLife } from './life.js?v=47';
-import { fazMotoristas } from './motoristas.js?v=47';
-import { fazVozes } from './vozes.js?v=47';
-import { fazDirigir } from './dirigir.js?v=47';
+import { makeSunShadow } from './shadow.js?v=48';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=48';
+import { makeEnv, MODES } from './env.js?v=48';
+import { assetsReady } from './assets.js?v=48';
+import { buildCity, vents, updateTrees } from './city.js?v=48';
+import { makeGround } from './ground.js?v=48';
+import { makeAtmosphere } from './atmos.js?v=48';
+import { makeLife } from './life.js?v=48';
+import { fazMotoristas } from './motoristas.js?v=48';
+import { fazVozes } from './vozes.js?v=48';
+import { fazDirigir } from './dirigir.js?v=48';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -284,7 +284,7 @@ function conversa(dt){
   if (menuFala >= 0){ const p = life.peds[menuFala]; if ((menuT -= dt) <= 0 || !ape || Math.hypot(p.x - P.x, p.z - P.z) > 3.4) fechaFala(); }
   if (legT > 0 && (legT -= dt) <= 0){ $('legenda').style.display = 'none'; legTxt = ''; }
 }
-window.__camPos = () => camera.position.clone();
+window.__camPos = () => camera.position.clone(); window.__cam = camera;
 window.__fala = { passos(n, dt = 1 / 60){ let t = U.time.value; for (let k = 0; k < n; k++){ t += dt; update(dt, t); } }, vai(x, z, y){ P.x = x; P.z = z; P.y = groundH(x, z) + EYE; yaw = lastYaw = y; pitch = 0; vel.set(0, 0, 0); }, get pos(){ return [P.x, P.z, yaw]; }, perto: pertoAgora, abre: abreFala, escolhe: escolheFala,
   get menu(){ return menuFala; }, get legenda(){ return { texto: legTxt, ligada: legOn, visivel: getComputedStyle($('legenda')).display === 'block', resta: +legT.toFixed(2) }; }, mostra: legenda, troca: trocaLegendas };
 function place(){
@@ -634,6 +634,11 @@ function start(d){
     dirigir.estaciona(c, -54, -44, -Math.PI / 2); const quem = life.plantar(-54, -30, 40); window.__atropelo = { quem };
     toast('Teste do boneco físico: o carro branco vem sozinho pela travessa e atinge a pessoa parada. I mostra o que ela pensa; depois, F entra no carro.', 9);
     setTimeout(() => dirigir.demo(3.4), STILL ? 0 : 2500); });
+  // ?teste=distancia&modelo=voyage: um carro parado na avenida e a câmera se afastando dele, de 5 a 400 m, indo e voltando, com a distância na tela
+  if (Q.get('teste') === 'distancia') life.carsReady.then(() => { if (!life.cars) return; const cq = (Q.get('modelo') || 'voyage').toLowerCase(), k = Math.max(0, life.cars.modelos.findIndex((m) => m.id.includes(cq))), c = life.vehicles.find((v) => v.model === k); if (!c) return;
+    life.congela = true; for (const v of life.vehicles) if (v !== c) v.x = 900; life.tomar(c); c.x = -290; c.z = 6.4; c.v = 0; c.ux = 1; c.uz = 0; c.fis = new THREE.Matrix4().makeTranslation(-290, 0, 6.4); fly = true;
+    let d = 5, s = 1; const vai = (m) => { P.set(-290 + m, 2.2, 6.4 + 2.6); yaw = lastYaw = Math.atan2(m, 2.6); pitch = -Math.atan2(1.45, m); vel.set(0, 0, 0); }; vai(5); window.__distancia = { vai }; if (Q.get('parado') !== null) return;
+    setInterval(() => { d += s * .25; if (d > 400) s = -1; if (d < 5) s = 1; vai(d); toast(`${life.cars.modelos[k].id} a ${Math.round(d)} m · degraus: 45, 120 e 350 m`, 2); }, 33); });
   // ?teste=dirigir: abre a pé ao lado de um carro parado na travessa do nº 1525 (fora do trânsito), de frente para a avenida. F entra.
   if (Q.get('teste') === 'dirigir') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return;
     const ids = ['hyundai-hb20', 'vw-voyage', 'fiat-uno'], cand = life.vehicles.filter((v) => { const m = life.cars.modelos[v.model]; return m && m.tipo < 3 && m.rodas; }), c = cand.find((v) => life.cars.modelos[v.model].id === (Q.get('modelo') ? life.cars.modelos.find((m) => m.id.includes(Q.get('modelo')))?.id : ids[0])) || cand[0]; if (!c) return;
