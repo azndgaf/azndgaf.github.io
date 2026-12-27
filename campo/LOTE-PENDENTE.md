@@ -24,3 +24,11 @@ O Victor pediu (27/12, 15:08) para eu juntar um lote considerável antes de mand
 2. **Paraciclos sem colisão (conferir)**: indo até essa árvore, o carro passou pela fileira de paraciclos em frente ao nº 1499 e o contador só registrou a batida na árvore. Devem parar ou entortar com o carro.
 3. **Interior repetido**: o café e a sorveteria do nº 1499 mostram estante de livros por dentro. Interior por tipo de comércio.
 4. **Roupa repetida**: duas mulheres iguais (camiseta rosa, jeans) a menos de 10 m uma da outra. Regra: nenhum par igual no mesmo quadro.
+
+## Teste da v47 no notebook (27/12, 16:50) — enviado no recado DT, junto com os itens 2, 3 e 4 acima
+
+5. **Canteiro central**: atravessado em diagonal a ~16 km/h em x -74, sem entalar. Mas ficou 0,54 s com 2 rodas ou menos no chão (o critério é 0,3 s); molas em -14 cm.
+6. **Batida em SUV a 6,3 m/s (23 km/h)**: o carro parou encostado; de trás não se vê amassado nem peça fora do lugar.
+7. **Banco do motorista (V, HB20)**: retrovisores são placas brancas lisas; o quadro de instrumentos está vazio; não há mãos nem braços; volante facetado; painel é uma superfície cinza única, sem textura, rádio nem saída de ar; faltam forro do teto e coluna do para-brisa bem definidos.
+8. **Motorista deitado**: no HB20 parado, visto da calçada, a cabeça da motorista aparece na linha de baixo do vidro e o corpo reclinado, com os braços esticados. Quadril no assento, tronco a 100-110 graus, olhos a ~60% da altura do vidro.
+9. **Carga**: 38,3 s na primeira vez que a v47 abriu (28 s na v45 e na v46, 2,5 s com tudo guardado). Meta: jogável em 10 s, resto chegando depois.
