@@ -1,15 +1,15 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=45';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=45';
-import { makeEnv, MODES } from './env.js?v=45';
-import { assetsReady } from './assets.js?v=45';
-import { buildCity, vents, updateTrees } from './city.js?v=45';
-import { makeGround } from './ground.js?v=45';
-import { makeAtmosphere } from './atmos.js?v=45';
-import { makeLife } from './life.js?v=45';
-import { fazMotoristas } from './motoristas.js?v=45';
-import { fazVozes } from './vozes.js?v=45';
-import { fazDirigir } from './dirigir.js?v=45';
+import { makeSunShadow } from './shadow.js?v=46';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH } from './shared.js?v=46';
+import { makeEnv, MODES } from './env.js?v=46';
+import { assetsReady } from './assets.js?v=46';
+import { buildCity, vents, updateTrees } from './city.js?v=46';
+import { makeGround } from './ground.js?v=46';
+import { makeAtmosphere } from './atmos.js?v=46';
+import { makeLife } from './life.js?v=46';
+import { fazMotoristas } from './motoristas.js?v=46';
+import { fazVozes } from './vozes.js?v=46';
+import { fazDirigir } from './dirigir.js?v=46';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -232,7 +232,7 @@ function movePlayer(dt){
     const acc = run ? 70 : 26, up = (keys.KeyE || keys.Space ? 1 : 0) - (keys.KeyQ ? 1 : 0);
     vel.x += (-sy * f + cy * s) * acc * dt; vel.z += (-cy * f - sy * s) * acc * dt; vel.y += (up + Math.sin(pitch) * f * .6) * acc * .7 * dt;
     const drag = Math.exp(-dt * 1.5); vel.multiplyScalar(drag);
-    P.addScaledVector(vel, dt); P.y = clamp(P.y, 1.3, 260); P.x = clamp(P.x, -325, 325); P.z = clamp(P.z, -140, 96);
+    P.addScaledVector(vel, dt); P.y = clamp(P.y, Q.get('carro') !== null ? .25 : 1.3, 260); P.x = clamp(P.x, -325, 325); P.z = clamp(P.z, -140, 96);
     collide(P, true);
   } else {
     const sp = run ? 7.5 : 3.2, k = 1 - Math.exp(-dt * 10);
@@ -619,7 +619,7 @@ function start(d){
   // ?carro=0..4 (ou parte do nome: uno, civic, hb20, voyage, logan) para o trânsito e leva a câmera a 0,5 m de um carro desse modelo.
   // &parte=pintura | farol | roda | interior | geral | capo escolhe o que olhar; &estado=limpo | sujo | velho força o estado daquele carro.
   const poseCarro = (k, parte, estado) => { const cars = life.cars; if (!cars) return null; const m = cars.modelos[k], c = life.vehicles.find((v) => v.model === k && Math.abs(v.x) < 260) || life.vehicles.find((v) => v.model === k); if (!m || !c) return null;
-    const hw = m.larg / 2 - .1, V = { pintura: [.1, 1.05, hw + .5, .1, .85, 0], farol: [m.len / 2 + .5, .75, .35, m.len / 2 - .1, .66, .45], roda: [m.len * .3, .42, hw + .5, m.len * .3, .3, hw - .2], interior: [.15, 1.15, hw + .3, 0, .95, 0], geral: [m.len * .62, 1.3, hw + 2.1, 0, .68, 0], capo: [m.len * .3, 1.35, hw + .35, m.len * .3, .95, 0] }[parte] || null; if (!V) return null;
+    const hw = m.larg / 2 - .1, V = { pintura: [.1, 1.05, hw + .5, .1, .85, 0], farol: [m.len / 2 + .5, .75, .35, m.len / 2 - .1, .66, .45], roda: (() => { const rr = (m.rodas || []).filter((r) => r[0] > 0 && r[2] > 0)[0] || [m.len * .3, .3, hw - .1, .3]; return [rr[0] + .35, .5, Math.max(rr[2], m.larg / 2) + .85, rr[0], rr[1], rr[2]]; })(), interior: [.15, 1.15, hw + .3, 0, .95, 0], geral: [m.len * .62, 1.3, hw + 2.1, 0, .68, 0], capo: [m.len * .3, 1.35, hw + .35, m.len * .3, .95, 0] }[parte] || null; if (!V) return null;
     const E = { limpo: [0, 0], sujo: [.9, .15], velho: [.5, 1] }[estado]; if (E){ c.dirt = E[0]; c.age = E[1]; }
     const px = c.x + c.dir * V[0], pz = c.z + c.dir * V[2], dx = c.x + c.dir * V[3] - px, dz = c.z + c.dir * V[5] - pz, dy = V[4] - V[1]; return [px, V[1], pz, Math.atan2(-dx, -dz), Math.atan2(dy, Math.hypot(dx, dz))]; };
   window.__carroPose = poseCarro;
