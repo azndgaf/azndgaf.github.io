@@ -74,6 +74,14 @@ def miudeza(n, x, z):
         elif t == 'papel': i, h = dict(guardanapo=(6, .14), copo=(11, .13), folheto=(7, .2)).get(c['que'], (8, .24)); L.append(['papel', c['x'], c['z'], 0, i, h])
         elif t == 'bicicleta' and 'M' in globals(): M.append(dict(tipo='bicicleta', x=c['x'], z=c['z'], giro=c['giro']))
         elif t == 'camelo' and 'util' in c['dias'] and c['vende'][:4] in ('guar', 'mesa', 'pano'): M.append(dict(tipo='camelo', x=c['x'], z=c['z'], giro=c['giro'], vende=dict(guar='agua', mesa='mesa', pano='livro')[c['vende'][:4]]))
+    # a contagem do Urbanista vem de foto de esquina; a Direção pediu espalhar. Fica uma tampa, ou um par em fila, a cada 6 m de calçada
+    F = []
+    for c in L:
+        if c[0] in ('ret', 'red'):
+            v = [k for k in F if k[0] in ('ret', 'red') and k[2]*c[2] > 0 and abs(k[1]-c[1]) < 6]
+            if v and not (len(v) == 1 and c[0] == v[0][0] == 'ret' and abs(v[0][2]-c[2]) < .3 and abs(v[0][1]-c[1]) < 1.6): continue
+        F.append(c)
+    L = F
     return dict(x=x, z=z, fonte=f'campo/cidade/dados/miudeza-{n}.json', coisas=L)
 D['miudeza'] = miudeza('masp', [X0, 75], [-24, 24])
 json.dump(D, open(A+'/../dados/masp.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(len(D['lotes']), 'lotes', len(D['fundos']), 'fundos', len(M), 'peças', len(D['marcos']), 'marcos')
