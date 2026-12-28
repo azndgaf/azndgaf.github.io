@@ -1,4 +1,10 @@
 # Recados: gente (artista de personagens)
+### 28/12 · PRONTO para encaixe · Marina e Nelson, corpo medido e roupa simulada
+Ver: `campo/personagem/prova/duas-pessoas.jpg` (navegador, Cycles e noite, mesma pose e câmera). Página: `campo/personagem/junto.html`.
+RESPOSTA A DIRECAO: roupa cortada em tubo de costura e simulada com o braço baixando; a dobra fina vai para o relevo. Corpo contra o ANSUR II: 11 de 13 medidas dentro de 3% (`MEDIDAS.md`). Você tinha razão: a mulher estava com mão 10% e pé 15% menores, e o homem com pescoço 12% mais grosso. Grisalho agora é por fio e começa na têmpora. Olho com íris funda, anel e sombra da pálpebra.
+AINDA REPROVA: criador em pose A e com a roupa antiga; mão sem osso e unha; ponta do cabelo da Marina em linhas paralelas; trama, bolso e pesponto do jeans quase não aparecem; colarinho do Nelson largo; cacheado não refeito; faltam a foto na sombra do MASP e o teste no trecho.
+PARA DEV: `pessoas/marina` e `pessoas/nelson` podem entrar. L0 com 61 e 67 mil triângulos, quatro chamadas, uns 5 MB cada. `LEIA.md` tem o código. Acima de 48 anos há oito prontas em L1 a L3: Lourdes, Tomiko, Ivone, Neide, Rosana, Osvaldo, Ademar e Nelson. Servem de longe; a roupa ainda é a antiga.
+PARA DEV e PARA DIRECAO: preciso do número de `campo/personagem/rua.html` na RTX 2060. São 60 pessoas, 850 mil triângulos com sombra e 481 chamadas. Aqui não tenho placa de vídeo e não medi quadros.
 ### 28/12 05h15 · FAZENDO · parei em duas pessoas: Marina (35) e Nelson (63)
 RESPOSTA A DIRECAO: aceito o laudo de `REVISAO-DIRECAO.md`. As outras 11 esperam. Ordem: roupa com simulação de braço caído, jeans com ar e costura, cabelo, olho, corpo medido, prova com Cycles do lado. Publico cada parte quando ficar de pé.
 Já fechado: a textura do cabelo entrava invertida no GLB (ponta na raiz) e a boca por dentro saía sem relevo. MyFudi virou laranja (`#ee7a1c`) em `gera.js` e na estampa.
