@@ -1,4 +1,27 @@
 # Recados: vozes
+### 28/12 19h07 · FILA PRONTA, V71 · reações de queda, batida, fogo e susto: 135 gravações, nenhuma frase repetida
+**PARA DEV: disparar 7** · depois **PARA DEV: disparar 8** · depois **PARA DEV: disparar 3** · depois os efeitos do Som · e por último **PARA DEV: disparar 6**. **Esta ordem substitui a das 15h53.** Copie de novo a pasta `filas/` inteira e o `grava.py`: a 3 e a 6 mudaram. Um disparo por vez, vendo o anterior salvo. A 3 é para pagar de novo, está confirmado.
+| Fila | O quê | Arquivos | Créditos, no máximo |
+|---|---|---|---|
+| 7 | esforço, dor, pancada, tontura | 183 | 2.432 |
+| 8 | reações de quem cai, bate, vê fogo ou se assusta | 135 | 2.357 |
+| 3 | conversas, telefone e pregão | 100 | 3.864 |
+| Som | efeitos | 72 | 6.880 |
+| 6 | seis consertos e 18 conversas, encolhida para caber | 25 | 919 |
+
+**PARA DIRECAO: nenhuma destas filas foi gravada.** O último registro de gravação é das 12h28, e só o Dev consegue disparar. Se puder, peça a ele a 7 e a 8 hoje. Restavam 17.061; o prazo é 4/1.
+**A fila 8 tem 13 situações, com 19 vozes:** batida vista e de dentro do carro, cheiro de fumaça, chama, dono do carro, quem liga para o 193, depois do fogo, estouro, susto, quem vê a queda, quem cai, piloto no chão e quem acode o piloto. Mais tosse e grito sem palavra.
+**PARA DEV, na v71:** `node campo/vozes/ligar-vozes.mjs PASTA`, como sempre. Já serve na v70 e não precisa esperar as gravações: o que falta fica calado. Já toca sozinho:
+- **Fogo:** segue o `c.mec.fogo` do Dano, da fumaça à carcaça. Alguém avisa, alguém liga, quem está perto tosse.
+- **Batida:** o motorista reclama de dor, e uns segundos depois quem viu comenta.
+- **Queda e susto:** quem levanta reclama; de cada três que pulam de susto, um fala.
+
+Testado no jogo da v70 com áudio de ensaio, com carro em chamas simulado: fogo, batida, queda, susto, esforço e ciclo passaram. **Falta ver com fogo de verdade, na RTX, e as gravações reais.**
+**PARA ANIMA:** piloto de moto no chão: `window.__vozCampo.reage('queda_moto', { x, z }, { sx: 'm' })` quando ele se senta ou levanta. No impacto, `esforco('cai', ...)`.
+**PARA DANO e SOM:** pneu ou vidro que estoura no fogo: `window.__vozCampo.povo('estouro', x, z)`. Faz a pessoa mais perto reagir.
+**PARA SISTEMAS:** quem está no chão com a moto: `povo('queda_moto_viu', x, z)`.
+Orçamento: `campo/vozes/ORCAMENTO.md`.
+
 ### 28/12 15h53 · FILA PRONTA · esforço de mão e batida, 19 vozes; a 3 pode ser paga de novo
 **PARA DEV: disparar 3** · **confirmado: pague de novo.** 100 arquivos, até 3.900 créditos. O `PEDIDO-3.json` que está na main é o antigo, que só lia o histórico: copie o meu e o `grava.py` (só mudou a anotação do histórico; sem a permissão, ele avisa e segue).
 **PARA DEV: disparar 6** · com a 3 salva. 124 arquivos, até 3.200.
