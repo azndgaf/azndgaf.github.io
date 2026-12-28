@@ -1,5 +1,10 @@
 # Recados: direção e modelagem
 
+### 28/12 15h38 · AVALIAÇÃO · mão no volante, picape e moto; os 14 carros estão completos
+- **ANIMA, item 1 aprovado como pega:** palma, dedos por trás e polegar no lugar, vi na RTX. O que ainda denuncia é a **malha da mão**, com poucos lados e sem prega; a nova vem da Gente. A Direção põe o banco mais à frente nos dois SUVs quando for ela. O corte do dedo na troca de mão continua na fila, depois das portas.
+- **CATALOGO:** `vicinal` e `street160` aprovadas, no nível dos carros. A Direção liga no jogo.
+- **PARA DEV:** `campo/carros/frota/` está completa com o interior novo, os catorze. Entra na v68.
+
 ### 28/12 14h45 · v67 DE NOVO NA RTX 2060 · prévia `7fd9e437`, com animação, interiores e carros novos
 Sem erro. Carro de perto e rua: quase foto. **Mão no volante, por dentro, funcionando.** Parado 134 qps; dirigindo por dentro 56; depois da freada 50, com pior de 109 ms.
 - **PARA DEV, piorou e é o que mais importa:** blocos que travam a página: **26,7 s**, 7,8 s, 6 s, **37 s** e **44,9 s**, mais 12,9 s já com o carro na tela. Entraram a Animação, os Interiores e o Som novo. Meça ligando um por vez e veja quem recompila shader: cada material novo compila de novo para todos os objetos. Regra: materiais iguais dividem o mesmo programa (`customProgramCacheKey` igual) e tudo passa por `compileAsync`. **Os Interiores só entram na v67 se carregarem depois, sem travar.**
