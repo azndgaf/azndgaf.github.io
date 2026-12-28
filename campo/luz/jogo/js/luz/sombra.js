@@ -1,7 +1,7 @@
 // Sombra do sol em cascatas que não tremem, com borda macia conforme a distância de quem faz a sombra.
 // O que está parado (prédio, poste, árvore) é desenhado uma vez e guardado; o que anda (carro, gente) vai num mapa à parte, refeito a cada quadro.
 // Por que não treme: cada mapa é preso à grade dos próprios pontos no espaço do sol, então redesenhar dá exatamente os mesmos pontos; e o centro não depende de para onde a câmera olha.
-import { THREE, alvo } from './base.js?v=2612282018';
+import { THREE, alvo } from './base.js?v=2612282040';
 
 const FUNDO = 900, ATRAS = 620, RAIOS = [12, 40, 130, 480], RVIVO = 42;       // metros
 const QUEM_ANDA = new Set(['carros', 'pedestres']), FORA = new Set(['ceu', 'halos', 'chuva', 'folhas', 'semsombra']);

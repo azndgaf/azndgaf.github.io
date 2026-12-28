@@ -1,20 +1,20 @@
 // Ponto único de entrada da luz: junta céu, sombra, sondas, noite e revelação. O jogo só fala com este arquivo.
-import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=2612282018';
-import { Fumaca } from './fumaca.js?v=2612282018';
-import { Neblina } from './neblina.js?v=2612282018';
-import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=2612282018';
-import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=2612282018';
-import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=2612282018';
-import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=2612282018';
-import { Revelacao, tomDe } from './cor.js?v=2612282018';
-import { Mapa } from './mapa.js?v=2612282018';
-import { Assado } from './assado.js?v=2612282018';
-import { Lataria } from './lataria.js?v=2612282018';
+import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=2612282040';
+import { Fumaca } from './fumaca.js?v=2612282040';
+import { Neblina } from './neblina.js?v=2612282040';
+import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=2612282040';
+import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=2612282040';
+import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=2612282040';
+import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=2612282040';
+import { Revelacao, tomDe } from './cor.js?v=2612282040';
+import { Mapa } from './mapa.js?v=2612282040';
+import { Assado } from './assado.js?v=2612282040';
+import { Lataria } from './lataria.js?v=2612282040';
 const SC = new THREE.Color();
-import * as ASTRO from './astro.js?v=2612282018';
+import * as ASTRO from './astro.js?v=2612282040';
 export { ASTRO, QUALIDADES };
-export * from './noite.js?v=2612282018';
-export * from './pedir.js?v=2612282018';
+export * from './noite.js?v=2612282040';
+export * from './pedir.js?v=2612282040';
 
 // uniforms que todo material da cidade recebe (junto dos que ele já tem: uSunDir, uSunCol, uAmb, uLampOn, uDay)
 export const ULUZ = { uFsN: { value: 0 }, uFsA: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFsB: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFsR: { value: [0, 1, 2].map(() => new THREE.Vector2()) }, ...uniformesSombra(), ...uniformesNoite(), ...uniformesSonda(), ...uniformesNuvemRua() };

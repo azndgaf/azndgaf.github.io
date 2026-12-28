@@ -1,8 +1,8 @@
 // O que os outros pedem para a luz: letreiro que ilumina a calçada, lâmpada de cômodo e luz que entra pela janela.
 // Unidade única do jogo: 1 = 10 lux no chão. Um poste de LED da avenida dá 2,6 (26 lux) logo embaixo. Intensidade = candela / 10.
-import { THREE } from './base.js?v=2612282018';
-import * as ASTRO from './astro.js?v=2612282018';
-import { Ar } from './ceu.js?v=2612282018';
+import { THREE } from './base.js?v=2612282040';
+import * as ASTRO from './astro.js?v=2612282040';
+import { Ar } from './ceu.js?v=2612282040';
 const lin = (hex) => { const c = new THREE.Color(hex); return [c.r, c.g, c.b]; };       // três converte sRGB para luz linear
 
 /* ---------- 1. letreiro ---------- */

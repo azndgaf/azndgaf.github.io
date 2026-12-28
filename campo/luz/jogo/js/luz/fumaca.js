@@ -2,7 +2,7 @@
 // Até ~15 m é volume; longe e nas coisas miúdas (escapamento, vapor), cartão com luz de seis direções tirado da MESMA simulação.
 // A luz é a do jogo: sol com a sombra dos prédios, céu, postes e faróis da grade, e o próprio fogo.
 //   const f = luz.fumaca.solta('motor', { x, y, z });   f.x = ...; f.forca = .7; f.vx/vz = velocidade de quem carrega; f.fim();
-import { THREE, passe, pinta, alvo } from './base.js?v=2612282018'; import { Brasa } from './brasa.js?v=2612282018';
+import { THREE, passe, pinta, alvo } from './base.js?v=2612282040'; import { Brasa } from './brasa.js?v=2612282040';
 const TEMPOS = 11, FOGOP = 6;
 // sig: quanto tapa por metro na densidade cheia; alb: cor que devolve; vol: simulação; esc: tamanho; jato: arranque na horizontal (m/s); cartao: nunca vira volume
 export const TIPOS = {
@@ -86,7 +86,7 @@ vec3 quente(float h){ float K = max(293.*(1. + h*uTmax), 500.); return exp(-vec3
 void main(){
   vec4 g = uPI*vec4(vUv*2. - 1., 1., 1.); vec3 dv = normalize(g.xyz/g.w), d = mat3(uCam)*dv, o = uCamP; float z = texelFetch(tProf, ivec2(gl_FragCoord.xy)*2, 0).r; vec4 h = uPI*vec4(vec3(vUv, z)*2. - 1., 1.); float fim = z >= .999999 ? 1e4 : length(h.xyz/h.w), ini = 0., F = 1.;
   if(uEsp > .5){ // espelho do chão molhado: o mesmo volume, visto pelo raio que bateu no asfalto
-    if(z >= .999999 || d.y > -.01) discard; vec3 P = o + d*fim; if(abs(P.y - uBase.y) > .5) discard; vec2 r = texture(tR, vec3(P.xz*.9, uT*.13)).rg - .5; vec3 N = normalize(vec3(r.x*.05, 1., r.y*.05)); F = (.03 + .97*pow(1. - max(dot(-d, N), 0.), 5.))*uMolha; if(F < .012) discard; o = P; d = reflect(d, N); d.y = max(d.y, .002); fim = 60.; }
+    if(z >= .999999 || d.y > -.01) discard; vec3 P = o + d*fim; if(abs(P.y - uBase.y) > .15) discard; vec2 r = texture(tR, vec3(P.xz*.9, uT*.13)).rg - .5; vec3 N = normalize(vec3(r.x*.05, 1., r.y*.05)); F = (.03 + .97*pow(1. - max(dot(-d, N), 0.), 5.))*uMolha; if(F < .012) discard; o = P; d = reflect(d, N); d.y = max(d.y, .002); fim = 60.; }
   vec2 b = caixa(o, d); b.y = min(b.y, fim); if(b.y <= b.x + .01) discard;
   float n = uEsp > .5 ? 14. : clamp(ceil((b.y - b.x)/(uDim.x*uK.x*(uK.w > .001 ? .027 : uDim.x > 4. ? .042 : .026))), 8., float(PASSOS)), pa = (b.y - b.x)/n, jit = fract((mod(floor(gl_FragCoord.x), 4.)*4. + mod(mod(floor(gl_FragCoord.y), 4.)*7. + mod(floor(gl_FragCoord.x), 4.)*5., 16.))/16. + (mod(floor(gl_FragCoord.y), 4.)*4. + mod(floor(gl_FragCoord.x), 4.))/16.), T = 1.; vec3 C = vec3(0.); float t = b.x + pa*jit, dist = 0., dw = 0.;
   for(int i = 0; i < PASSOS; i++){ if(float(i) >= n || T < .015) break; vec3 w = o + d*t; float so = min(1., (fim - t)/(uCar.w > .5 ? .03 : .22)); vec2 q = gas(w, 0.)*vec2(so, 1.);

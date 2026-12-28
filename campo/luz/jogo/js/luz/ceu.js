@@ -1,8 +1,8 @@
 // Céu físico: dispersão Rayleigh, Mie e ozônio calculada na CPU numa tabela pequena, sol e lua na posição real, estrelas e nuvens volumétricas.
 // Nuvens: o domo do céu inteiro é uma imagem redesenhada em 64 pedaços, um por quadro (custo fixo). As duas últimas versões são levadas pelo vento e misturadas:
 // como a imagem é do CÉU e não da TELA, girar a câmera não deixa rastro nenhum. A mesma nuvem que se vê joga a sombra na rua.
-import { THREE, passe, pinta, alvo } from './base.js?v=2612282018';
-import * as ASTRO from './astro.js?v=2612282018';
+import { THREE, passe, pinta, alvo } from './base.js?v=2612282040';
+import * as ASTRO from './astro.js?v=2612282040';
 const { sin, cos, exp, sqrt, max, min, PI, acos } = Math, lerp = THREE.MathUtils.lerp, sm = THREE.MathUtils.smoothstep;
 
 /* ---------- atmosfera ---------- */

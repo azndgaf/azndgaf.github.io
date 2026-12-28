@@ -1,6 +1,6 @@
 // Peças compartilhadas: medidas da avenida, ruído, luz dos postes, neblina e ajudantes de geometria.
 import * as THREE from 'three';
-import { GLSL_LUZ, ULUZ } from './luz/luz.js?v=2612282018';
+import { GLSL_LUZ, ULUZ } from './luz/luz.js?v=2612282040';
 import { QUADRAS } from './quadras.js?v=64';
 export { THREE };
 

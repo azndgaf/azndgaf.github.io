@@ -1,6 +1,6 @@
 // Neblina baixa, em volume: uma camada rente ao chão, mais grossa embaixo, em manchas que andam com o vento, acesa pelos postes, faróis, fogo e porta aberta.
 //   luz.baixa.op = { y: altura do chão, alto: metros até quase sumir, dens: por metro no chão, longe: alcance };   null desliga
-import { THREE, passe, pinta, alvo } from './base.js?v=2612282018'; import { ruido3, mLimpa, mJunta } from './fumaca.js?v=2612282018';
+import { THREE, passe, pinta, alvo } from './base.js?v=2612282040'; import { ruido3, mLimpa, mJunta } from './fumaca.js?v=2612282040';
 export class Neblina {
   constructor({ camera, U, uniforms, glsl }){ this.cam = camera; this.U = U; this.uni = uniforms; this.glsl = glsl; this.op = null; }
   monta(){ const U = this.U, m4 = () => ({ value: new THREE.Matrix4() }); this.rui = ruido3(); this.m = passe({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uShOn: U.shOn, ...this.uni, tProf: { value: null }, tR: { value: this.rui }, uPI: m4(), uCam: m4(), uCamP: { value: new THREE.Vector3() }, uN: { value: new THREE.Vector4() }, uV: { value: new THREE.Vector3() } }, `precision highp sampler3D; varying vec2 vUv; ${this.glsl} uniform highp sampler2D tProf; uniform sampler3D tR; uniform mat4 uPI, uCam; uniform vec3 uCamP, uV; uniform vec4 uN;
