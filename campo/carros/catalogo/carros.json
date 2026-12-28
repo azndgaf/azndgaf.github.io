@@ -168,7 +168,7 @@
   "cx": 0.45,
   "fonte": "medido",
   "observacao": "Frota: fatia estimada de 33% dos 2.088.120 Gols de todas as gerações.",
-  "peso_no_transito": 0.01307
+  "peso_no_transito": 0.01139
  },
  {
   "id": "tor-bolota",
@@ -340,7 +340,7 @@
   "cx": 0.35,
   "fonte": "estimado",
   "observacao": "Frota: fatia estimada de 22% dos 2.088.120 Gols.",
-  "peso_no_transito": 0.01902
+  "peso_no_transito": 0.01658
  },
  {
   "id": "tor-terceirao",
@@ -510,7 +510,7 @@
   "cx": 0.34,
   "fonte": "medido",
   "observacao": "Frota: fatia estimada de 20% dos 2.088.120 Gols (terceira e quarta gerações).",
-  "peso_no_transito": 0.02561
+  "peso_no_transito": 0.02232
  },
  {
   "id": "tor-quintal",
@@ -681,7 +681,7 @@
   "cx": 0.34,
   "fonte": "medido",
   "observacao": "Mesmas proporções do hatch de prova em campo/carros/hatch.py: serve para fechar aquele modelo. Frota: fatia estimada de 25% dos 2.088.120 Gols.",
-  "peso_no_transito": 0.05939
+  "peso_no_transito": 0.05177
  },
  {
   "id": "fiasco-um",
@@ -857,7 +857,7 @@
   "cx": 0.36,
   "fonte": "estimado",
   "observacao": "Nome aprovado pelo Victor. Medidas do Uno europeu de 1989, mesma carroceria.",
-  "peso_no_transito": 0.08847
+  "peso_no_transito": 0.07712
  },
  {
   "id": "pareo",
@@ -1034,7 +1034,7 @@
   "cx": 0.33,
   "fonte": "estimado",
   "observacao": "Não achei a ficha desta geração nas buscas; medidas estimadas de cabeça, conferir antes de usar como referência.",
-  "peso_no_transito": 0.0809
+  "peso_no_transito": 0.07052
  },
  {
   "id": "racha",
@@ -1204,7 +1204,7 @@
   "cx": 0.35,
   "fonte": "medido",
   "observacao": "Ficha do equivalente europeu 1.0 de 1993, mesma carroceria.",
-  "peso_no_transito": 0.01339
+  "peso_no_transito": 0.01167
  },
  {
   "id": "druida",
@@ -1378,7 +1378,7 @@
   "abs": false,
   "cx": 0.35,
   "fonte": "estimado",
-  "peso_no_transito": 0.05515
+  "peso_no_transito": 0.04808
  },
  {
   "id": "balada",
@@ -1549,7 +1549,7 @@
   "cx": 0.34,
   "fonte": "medido",
   "observacao": "Nome aprovado pelo Victor.",
-  "peso_no_transito": 0.04542
+  "peso_no_transito": 0.0396
  },
  {
   "id": "cade",
@@ -1717,7 +1717,7 @@
   "cx": 0.35,
   "fonte": "medido",
   "observacao": "Frota conta todas as gerações do Ka.",
-  "peso_no_transito": 0.01234
+  "peso_no_transito": 0.01076
  },
  {
   "id": "fuchs",
@@ -1891,7 +1891,7 @@
   "cx": 0.35,
   "fonte": "estimado",
   "observacao": "Nome aprovado pelo Victor. Fuchs também é marca real de lubrificante e de roda: ver FONTES.md.",
-  "peso_no_transito": 0.05242
+  "peso_no_transito": 0.04569
  },
  {
   "id": "bijuteria",
@@ -1969,7 +1969,7 @@
    },
    "grade": {
     "forma": "peça única em meia-lua deitada, com malha de argolas de 22 mm; sem barra dourada na frente",
-    "limites_mm": {"y_meia_largura": 380, "z_baixo": 560, "z_alto": 700}
+    "limites_mm": {"y_meia_largura": 360, "z_baixo": 560, "z_alto": 700}
    },
    "parachoque": "lábio inferior preto de 60 mm e nichos em meia-lua para neblina"
   },
@@ -2066,7 +2066,7 @@
   "abs": true,
   "cx": 0.35,
   "fonte": "estimado",
-  "peso_no_transito": 0.06566
+  "peso_no_transito": 0.05724
  },
  {
   "id": "420",
@@ -2242,7 +2242,7 @@
   "cx": 0.33,
   "fonte": "medido",
   "observacao": "Nome sugerido pelo Victor. 420 coincide com número de modelo real: ver FONTES.md.",
-  "peso_no_transito": 0.05479
+  "peso_no_transito": 0.04776
  },
  {
   "id": "chinelo",
@@ -2412,7 +2412,7 @@
   "cx": 0.36,
   "fonte": "medido",
   "observacao": "Ficha do equivalente europeu de 2008, mesma carroceria.",
-  "peso_no_transito": 0.02379
+  "peso_no_transito": 0.02074
  },
  {
   "id": "fofoca",
@@ -2585,7 +2585,7 @@
   "cx": 0.48,
   "fonte": "estimado",
   "observacao": "Potência líquida estimada; a base cita 54 hp brutos.",
-  "peso_no_transito": 0.00377
+  "peso_no_transito": 0.00329
  },
  {
   "id": "trambolho",
@@ -2756,7 +2756,7 @@
   "abs": false,
   "cx": 0.45,
   "fonte": "medido",
-  "peso_no_transito": 0.01264
+  "peso_no_transito": 0.01102
  },
  {
   "id": "taguatinga",
@@ -2929,7 +2929,7 @@
   "abs": false,
   "cx": 0.46,
   "fonte": "medido",
-  "peso_no_transito": 0.00084
+  "peso_no_transito": 0.00073
  },
  {
   "id": "chaveco",
@@ -3100,7 +3100,7 @@
   "abs": false,
   "cx": 0.43,
   "fonte": "medido",
-  "peso_no_transito": 0.00183
+  "peso_no_transito": 0.0016
  },
  {
   "id": "taruma",
@@ -3273,7 +3273,7 @@
   "abs": false,
   "cx": 0.39,
   "fonte": "medido",
-  "peso_no_transito": 0.00548
+  "peso_no_transito": 0.00477
  },
  {
   "id": "recruta",
@@ -3443,7 +3443,7 @@
   "cx": 0.32,
   "fonte": "medido",
   "observacao": "Ficha do equivalente europeu 1.8i de 90 hp, mesma carroceria.",
-  "peso_no_transito": 0.0022
+  "peso_no_transito": 0.00192
  },
  {
   "id": "turmalina",
@@ -3618,7 +3618,7 @@
   "abs": false,
   "cx": 0.43,
   "fonte": "estimado",
-  "peso_no_transito": 0.00155
+  "peso_no_transito": 0.00135
  },
  {
   "id": "minuano",
@@ -3793,7 +3793,7 @@
   "cx": 0.42,
   "fonte": "estimado",
   "observacao": "A ficha da base trazia medidas da geração seguinte e foi rejeitada. Tudo estimado de cabeça.",
-  "peso_no_transito": 0.00072
+  "peso_no_transito": 0.00063
  },
  {
   "id": "bate-volta",
@@ -3967,7 +3967,7 @@
   "cx": 0.43,
   "fonte": "estimado",
   "observacao": "Frota conta todas as gerações do Voyage. Desempenho estimado pelo hatch irmão de mesmo motor (10,9 s e 166 km/h).",
-  "peso_no_transito": 0.00638
+  "peso_no_transito": 0.00557
  },
  {
   "id": "vice-rei",
@@ -4136,7 +4136,7 @@
   "abs": false,
   "cx": 0.42,
   "fonte": "medido",
-  "peso_no_transito": 0.0013
+  "peso_no_transito": 0.00114
  },
  {
   "id": "santinho",
@@ -4307,7 +4307,7 @@
   "abs": false,
   "cx": 0.4,
   "fonte": "medido",
-  "peso_no_transito": 0.00235
+  "peso_no_transito": 0.00205
  },
  {
   "id": "171",
@@ -4485,7 +4485,7 @@
   "cx": 0.47,
   "fonte": "estimado",
   "observacao": "Medidas do 127 europeu de 1977, base do carro brasileiro.",
-  "peso_no_transito": 0.00042
+  "peso_no_transito": 0.00036
  },
  {
   "id": "vicinal",
@@ -4659,7 +4659,7 @@
   "abs": true,
   "cx": 0.38,
   "fonte": "medido",
-  "peso_no_transito": 0.05886
+  "peso_no_transito": 0.05131
  },
  {
   "id": "bocha",
@@ -4833,7 +4833,7 @@
   "cx": 0.33,
   "fonte": "estimado",
   "observacao": "Ficha europeia 1.0 turbo de 115 hp. Frota conta todas as gerações do Polo hatch.",
-  "peso_no_transito": 0.0357
+  "peso_no_transito": 0.03112
  },
  {
   "id": "quilo",
@@ -5005,7 +5005,7 @@
   "abs": true,
   "cx": 0.34,
   "fonte": "estimado",
-  "peso_no_transito": 0.00508
+  "peso_no_transito": 0.00443
  },
  {
   "id": "travessa",
@@ -5186,7 +5186,7 @@
   "cx": 0.35,
   "fonte": "estimado",
   "observacao": "A ficha encontrada é da versão europeia, mais curta (entre-eixos 2.560 mm). As medidas da versão brasileira são estimadas de cabeça.",
-  "peso_no_transito": 0.03016
+  "peso_no_transito": 0.02629
  },
  {
   "id": "largo",
@@ -5264,7 +5264,7 @@
    },
    "grade": {
     "forma": "quatro rasgos largos que encurtam da esquerda para a direita, preto fosco",
-    "limites_mm": {"y_meia_largura": 400, "z_baixo": 560, "z_alto": 740}
+    "limites_mm": {"y_meia_largura": 380, "z_baixo": 560, "z_alto": 740}
    },
    "parachoque": "boca unida à grade, lábio preto de 70 mm"
   },
@@ -5358,7 +5358,7 @@
   "abs": true,
   "cx": 0.33,
   "fonte": "medido",
-  "peso_no_transito": 0.01934
+  "peso_no_transito": 0.01686
  },
  {
   "id": "boto",
@@ -5525,7 +5525,7 @@
   "abs": true,
   "cx": 0.29,
   "fonte": "estimado",
-  "peso_no_transito": 0.00349
+  "peso_no_transito": 0.00304
  },
  {
   "id": "grisalho",
@@ -5696,7 +5696,7 @@
   "cx": 0.28,
   "fonte": "medido",
   "observacao": "Frota conta todas as gerações do Corolla.",
-  "peso_no_transito": 0.04684
+  "peso_no_transito": 0.04083
  },
  {
   "id": "cidadao",
@@ -5869,7 +5869,7 @@
   "cx": 0.29,
   "fonte": "estimado",
   "observacao": "Nome aprovado pelo Victor. Frota conta todas as gerações do Civic.",
-  "peso_no_transito": 0.03832
+  "peso_no_transito": 0.0334
  },
  {
   "id": "bussola",
@@ -6039,7 +6039,7 @@
   "cx": 0.38,
   "fonte": "estimado",
   "observacao": "Nome aprovado pelo Victor.",
-  "peso_no_transito": 0.02284
+  "peso_no_transito": 0.01991
  },
  {
   "id": "renegociado",
@@ -6213,7 +6213,7 @@
   "abs": true,
   "cx": 0.37,
   "fonte": "estimado",
-  "peso_no_transito": 0.0288
+  "peso_no_transito": 0.0251
  },
  {
   "id": "treta",
@@ -6389,7 +6389,7 @@
   "cx": 0.35,
   "fonte": "estimado",
   "observacao": "Não achei a ficha nas buscas; medidas estimadas de cabeça.",
-  "peso_no_transito": 0.02546
+  "peso_no_transito": 0.02219
  },
  {
   "id": "cruzado",
@@ -6565,7 +6565,7 @@
   "cx": 0.36,
   "fonte": "estimado",
   "observacao": "Comprimento e entre-eixos da versão brasileira; o resto é estimado.",
-  "peso_no_transito": 0.00263
+  "peso_no_transito": 0.00229
  },
  {
   "id": "garrote",
@@ -6639,8 +6639,8 @@
     "limites_mm": {"y_dentro": 430, "y_fora": 870, "z_baixo": 690, "z_alto": 800}
    },
    "grade": {
-    "forma": "quatro rasgos que encurtam, chapa preta de 880 mm",
-    "limites_mm": {"y_meia_largura": 440, "z_baixo": 700, "z_alto": 900}
+    "forma": "quatro rasgos que encurtam, chapa preta de 840 mm",
+    "limites_mm": {"y_meia_largura": 420, "z_baixo": 700, "z_alto": 900}
    },
    "parachoque": "queixo de plástico com protetor de 560 mm"
   },
@@ -6736,7 +6736,7 @@
   "abs": true,
   "cx": 0.4,
   "fonte": "estimado",
-  "peso_no_transito": 0.01905
+  "peso_no_transito": 0.0166
  },
  {
   "id": "agroluxo",
@@ -6812,7 +6812,7 @@
    },
    "grade": {
     "forma": "painel dobrado em W com malha de triângulos, moldura cromada de 30 mm só embaixo",
-    "limites_mm": {"y_meia_largura": 470, "z_baixo": 720, "z_alto": 1030}
+    "limites_mm": {"y_meia_largura": 410, "z_baixo": 720, "z_alto": 1030}
    },
    "parachoque": "aço com placa prata dobrada"
   },
@@ -6905,6 +6905,1717 @@
   "abs": true,
   "cx": 0.42,
   "fonte": "medido",
-  "peso_no_transito": 0.01453
+  "peso_no_transito": 0.01266
+ },
+ {
+  "id": "merreca",
+  "montadora": "mequetrefe",
+  "nome": "Merreca",
+  "versao": "1.0 Zen Dinheiro",
+  "inspirado_em": [
+   "Renault Kwid",
+   "Datsun redi-GO (perfil)",
+   "Citroën C3 2023 (frente)"
+  ],
+  "ano": 2023,
+  "raridade": 1,
+  "frota_sp_out2026": 153659,
+  "emplacamentos_br_nov2026": 4870,
+  "zonas": [
+   "Paulista",
+   "Mooca",
+   "periferia",
+   "Augusta",
+   "Zona Leste"
+  ],
+  "carroceria": "subcompacto alto, 5 portas",
+  "portas": 5,
+  "medidas_mm": {
+   "comprimento": 3678,
+   "largura": 1580,
+   "altura": 1478,
+   "entre_eixos": 2423,
+   "balanco_diant": 690,
+   "balanco_tras": 565,
+   "altura_solo": 180
+  },
+  "pneu": "165/70 R14",
+  "aro": 14,
+  "raio_roda_mm": 293,
+  "peso_kg": 798,
+  "motor": "1.0 transversal flex, 3 cil.",
+  "cv": 71,
+  "tracao": "dianteira",
+  "zero_a_cem": 13.2,
+  "final_kmh": 156,
+  "cores": [
+   {"nome": "Branco chapado", "hex": "#E8E6DE"},
+   {"nome": "Laranja troco", "hex": "#C65D22"},
+   {"nome": "Prata areia", "hex": "#B9BCBE"},
+   {"nome": "Vermelho centavo", "hex": "#A5241F"},
+   {"nome": "Preto breu", "hex": "#121316"},
+   {"nome": "Verde nota rasgada", "hex": "#6B8258"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 590, "z": 870},
+   "base_parabrisa": {"x": -180, "z": 1030},
+   "topo_parabrisa": {"x": -800, "z": 1420},
+   "teto_mais_alto": {"x": -1400, "z": 1472},
+   "topo_vidro_tras": {"x": -2550, "z": 1380},
+   "base_vidro_tras": {"x": -2850, "z": 1030},
+   "cintura_frente": {"x": -280, "z": 990},
+   "cintura_tras": {"x": -2560, "z": 1070},
+   "topo_parachoque_diant": {"x": 685, "z": 640},
+   "topo_parachoque_tras": {"x": -2970, "z": 680},
+   "coluna_b": {"x": -1330, "largura": 90},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -370, "x_tras": -1310},
+    {"porta": "tras", "x_frente": -1320, "x_tras": -2230}
+   ],
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "dois andares: risco de 300 x 30 mm em cima e copo de 125 mm embaixo, com pestana de 20 mm",
+    "limites_mm": {"y_dentro": 380, "y_fora": 740, "z_baixo": 640, "z_alto": 800}
+   },
+   "grade": {
+    "forma": "fechada com três moedas em relevo (60, 48 e 36 mm) deslocadas para a esquerda",
+    "limites_mm": {"y_meia_largura": 330, "z_baixo": 700, "z_alto": 790}
+   },
+   "parachoque": "plástico preto alto com tomada fora do centro"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "quadrado de 180 x 220 mm com pestana",
+    "limites_mm": {"y_dentro": 560, "y_fora": 740, "z_baixo": 760, "z_alto": 980}
+   },
+   "tampa": "tampa mínima com um limpador só, à esquerda",
+   "placa": "na tampa, centro a 700 mm"
+  },
+  "lateral": {
+   "vincos": "bojo simples com um vinco baixo",
+   "frisos": "moldura preta de 50 mm",
+   "macaneta": "alça preta de 140 mm"
+  },
+  "rodas": "aço de 14 pol. com três parafusos à mostra e calota que finge ser liga",
+  "interior": {
+   "painel": "painel de uma peça só com mostrador digital de 110 mm",
+   "volante": "três raios, 365 mm",
+   "bancos": "tecido cinza fino, encosto inteiriço",
+   "radio_ou_tela": "tela de 8 pol. maior que o porta-luvas"
+  },
+  "o_que_muda": [
+   {
+    "peca": "grade",
+    "no_real": "barras com emblema grande no centro",
+    "no_jogo": "fechada com três moedas de 60, 48 e 36 mm"
+   },
+   {
+    "peca": "farol",
+    "no_real": "dois andares com LED nas pontas",
+    "no_jogo": "risco de 300 x 30 mm com pestana de 20 mm"
+   },
+   {
+    "peca": "lanterna",
+    "no_real": "bloco com desenho em C",
+    "no_jogo": "quadrado de 180 x 220 mm com aba"
+   },
+   {
+    "peca": "friso",
+    "no_real": "moldura contínua",
+    "no_jogo": "quebra de 4° entre as portas"
+   },
+   {
+    "peca": "emblema",
+    "no_real": "losango",
+    "no_jogo": "cartola torta de 70 mm, 80 mm à esquerda"
+   },
+   {
+    "peca": "calota",
+    "no_real": "imita liga",
+    "no_jogo": "três tampas redondas falsas de 40 mm"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "locadora", "chance_pct": 25},
+   {"estado": "app", "chance_pct": 10},
+   {"estado": "primeiro carro", "chance_pct": 10},
+   {"estado": "batidinha", "chance_pct": 20}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "pneu",
+    "peso_kg",
+    "cv",
+    "zero_a_cem",
+    "final_kmh",
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://www.autoevolution.com/cars/renault-kwid-2015.html",
+   "https://guiacarros.com.br/frota/estado/sao-paulo",
+   "https://terrabrasilnoticias.com/2026/12/fiat-strada-lidera-carros-mais-vendidos-de-novembro/"
+  ],
+  "tipo": 0,
+  "idade_media": 3,
+  "massa": 798,
+  "rpm_cv": 5500,
+  "torque": 10.0,
+  "rpm_torque": 4250,
+  "marchas": 5,
+  "abs": true,
+  "cx": 0.36,
+  "fonte": "estimado",
+  "peso_no_transito": 0.0193
+ },
+ {
+  "id": "garoa",
+  "montadora": "doppelganger",
+  "nome": "Garoa",
+  "versao": "200 Terra Da",
+  "inspirado_em": [
+   "VW Nivus",
+   "Renault Arkana (caimento)",
+   "Audi Q3 Sportback (ombro)"
+  ],
+  "ano": 2025,
+  "raridade": 1,
+  "frota_sp_out2026": 105457,
+  "zonas": [
+   "Paulista",
+   "Pinheiros",
+   "Augusta",
+   "Mooca"
+  ],
+  "carroceria": "SUV cupê compacto, 5 portas",
+  "portas": 5,
+  "medidas_mm": {
+   "comprimento": 4266,
+   "largura": 1757,
+   "altura": 1499,
+   "entre_eixos": 2566,
+   "balanco_diant": 860,
+   "balanco_tras": 840,
+   "altura_solo": 176
+  },
+  "pneu": "205/55 R17",
+  "aro": 17,
+  "raio_roda_mm": 329,
+  "peso_kg": 1199,
+  "motor": "1.0 turbo transversal flex, 3 cil.",
+  "cv": 128,
+  "tracao": "dianteira",
+  "zero_a_cem": 10.0,
+  "final_kmh": 189,
+  "cores": [
+   {"nome": "Cinza garoa", "hex": "#8A9296"},
+   {"nome": "Branco neblina", "hex": "#E9EBEA"},
+   {"nome": "Preto breu", "hex": "#121316"},
+   {"nome": "Azul guarda-chuva", "hex": "#2B466F"},
+   {"nome": "Vermelho lanterna molhada", "hex": "#93191F"},
+   {"nome": "Prata poça", "hex": "#ADB3B6"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 770, "z": 850},
+   "base_parabrisa": {"x": -230, "z": 1050},
+   "topo_parabrisa": {"x": -990, "z": 1430},
+   "teto_mais_alto": {"x": -1620, "z": 1494},
+   "topo_vidro_tras": {"x": -2720, "z": 1360},
+   "base_vidro_tras": {"x": -3290, "z": 1080},
+   "cintura_frente": {"x": -330, "z": 1000},
+   "cintura_tras": {"x": -2900, "z": 1110},
+   "topo_parachoque_diant": {"x": 855, "z": 640},
+   "topo_parachoque_tras": {"x": -3390, "z": 700},
+   "coluna_b": {"x": -1450, "largura": 100},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -440, "x_tras": -1430},
+    {"porta": "tras", "x_frente": -1440, "x_tras": -2470}
+   ],
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "lâmina de 440 x 120 mm com risco de luz duplo e pingos de LED (seis de 9 mm)",
+    "limites_mm": {"y_dentro": 400, "y_fora": 840, "z_baixo": 690, "z_alto": 810}
+   },
+   "grade": {
+    "forma": "dois filetes finos, o de baixo aceso à noite só no centro (200 mm)",
+    "limites_mm": {"y_meia_largura": 400, "z_baixo": 680, "z_alto": 790}
+   },
+   "parachoque": "boca em trapézio com dois rasgos gêmeos verticais"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "dois quadrados de 120 mm por lado com efeito de gota no vidro",
+    "limites_mm": {"y_dentro": 560, "y_fora": 850, "z_baixo": 900, "z_alto": 1040}
+   },
+   "tampa": "tampa longa inclinada com lábio duplo",
+   "placa": "no para-choque, centro a 610 mm"
+  },
+  "lateral": {
+   "vincos": "vinco duplo sobre as maçanetas, 22 mm",
+   "frisos": "moldura de 50 mm na cor do carro nas versões caras",
+   "macaneta": "alça de 165 mm"
+  },
+  "rodas": "liga de 17 pol. com cinco pares de raios cortados",
+  "interior": {
+   "painel": "painel escuro com quadro digital",
+   "volante": "três raios, base reta, 365 mm",
+   "bancos": "tecido cinza-azulado",
+   "radio_ou_tela": "tela de 10 pol."
+  },
+  "o_que_muda": [
+   {
+    "peca": "lanterna",
+    "no_real": "barra ligada de ponta a ponta",
+    "no_jogo": "dois quadrados de 120 mm com seis pingos de 9 mm"
+   },
+   {
+    "peca": "farol",
+    "no_real": "em gancho",
+    "no_jogo": "risco duplo de 6 mm e pingos"
+   },
+   {
+    "peca": "grade",
+    "no_real": "filete aceso inteiro",
+    "no_jogo": "aceso só nos 200 mm do centro"
+   },
+   {
+    "peca": "coluna C",
+    "no_real": "inclinada com chapa larga",
+    "no_jogo": "rasgos gêmeos de 60 x 9 mm"
+   },
+   {
+    "peca": "defletor",
+    "no_real": "peça única preta",
+    "no_jogo": "duplo, com vão de 22 mm"
+   },
+   {
+    "peca": "placa",
+    "no_real": "na tampa",
+    "no_jogo": "no para-choque a 610 mm"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "novo", "chance_pct": 30},
+   {"estado": "app executivo", "chance_pct": 10},
+   {"estado": "insulfilm", "chance_pct": 25}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "largura",
+    "altura_solo",
+    "pneu",
+    "zero_a_cem",
+    "final_kmh",
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/",
+   "https://www.autoevolution.com/cars/volkswagen-nivus-2020.html",
+   "https://guiacarros.com.br/frota/estado/sao-paulo"
+  ],
+  "tipo": 2,
+  "idade_media": 1,
+  "massa": 1199,
+  "rpm_cv": 5000,
+  "torque": 20.4,
+  "rpm_torque": 2000,
+  "marchas": 6,
+  "abs": true,
+  "cx": 0.34,
+  "fonte": "estimado",
+  "peso_no_transito": 0.01336
+ },
+ {
+  "id": "trocado",
+  "montadora": "fiasco",
+  "nome": "Trocado",
+  "versao": "1.4 Resistência",
+  "inspirado_em": [
+   "Fiat Fiorino (2014)",
+   "Peugeot Partner (baú)",
+   "Renault Express (teto)"
+  ],
+  "ano": 2025,
+  "raridade": 1,
+  "frota_sp_out2026": 206094,
+  "zonas": [
+   "Paulista",
+   "Mooca",
+   "Zona Leste",
+   "periferia",
+   "Augusta"
+  ],
+  "carroceria": "furgão pequeno, 2 portas e duas folhas atrás",
+  "portas": 2,
+  "medidas_mm": {
+   "comprimento": 4407,
+   "largura": 1643,
+   "altura": 1899,
+   "entre_eixos": 2716,
+   "balanco_diant": 810,
+   "balanco_tras": 881,
+   "altura_solo": 176
+  },
+  "pneu": "175/70 R14",
+  "aro": 14,
+  "raio_roda_mm": 300,
+  "peso_kg": 1131,
+  "motor": "1.4 transversal flex, 4 cil.",
+  "cv": 86,
+  "tracao": "dianteira",
+  "zero_a_cem": 13.7,
+  "final_kmh": 160,
+  "cores": [
+   {"nome": "Branco firma", "hex": "#ECECE8"},
+   {"nome": "Prata lata", "hex": "#AEB2B3"},
+   {"nome": "Vermelho entrega", "hex": "#A2201F"},
+   {"nome": "Amarelo frete", "hex": "#D6A427"},
+   {"nome": "Azul encomenda", "hex": "#2E558C"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 720, "z": 850},
+   "base_parabrisa": {"x": -150, "z": 1080},
+   "topo_parabrisa": {"x": -850, "z": 1530},
+   "teto_mais_alto": {"x": -1750, "z": 1893},
+   "topo_vidro_tras": {"x": -3500, "z": 1850},
+   "base_vidro_tras": {"x": -3560, "z": 1200},
+   "cintura_frente": {"x": -260, "z": 1030},
+   "cintura_tras": {"x": -1400, "z": 1090},
+   "topo_parachoque_diant": {"x": 805, "z": 620},
+   "topo_parachoque_tras": {"x": -3580, "z": 620},
+   "coluna_b": {"x": -1420, "largura": 130},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -350, "x_tras": -1390}
+   ],
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "bloco de 380 x 170 mm com degrau de 18 mm no lado de dentro",
+    "limites_mm": {"y_dentro": 380, "y_fora": 770, "z_baixo": 610, "z_alto": 800}
+   },
+   "grade": {
+    "forma": "quatro rasgos que encurtam, plástico preto",
+    "limites_mm": {"y_meia_largura": 360, "z_baixo": 640, "z_alto": 760}
+   },
+   "parachoque": "preto inteiro sem pintura, 300 mm de altura"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "três blocos em escada em pé, 95 x 440 mm",
+    "limites_mm": {"y_dentro": 710, "y_fora": 810, "z_baixo": 700, "z_alto": 1150}
+   },
+   "tampa": "duas folhas desiguais (60 e 40%) com dobradiça à vista",
+   "placa": "na folha maior, centro a 760 mm"
+  },
+  "lateral": {
+   "vincos": "baú com dois ressaltos de 12 mm que descem um degrau",
+   "frisos": "borracha preta de 60 mm",
+   "macaneta": "alça preta de 150 mm"
+  },
+  "rodas": "aço de 14 pol. sem calota, tampinha preta de 60 mm",
+  "interior": {
+   "painel": "painel cinza com prancheta moldada",
+   "volante": "três raios, 375 mm",
+   "bancos": "tecido preto lavável",
+   "radio_ou_tela": "rádio com cabo pendurado"
+  },
+  "o_que_muda": [
+   {
+    "peca": "baú",
+    "no_real": "ressalto retangular grande",
+    "no_jogo": "dois ressaltos de 1.100 x 220 mm com degrau"
+   },
+   {
+    "peca": "portas traseiras",
+    "no_real": "iguais",
+    "no_jogo": "desiguais, 60 e 40%"
+   },
+   {
+    "peca": "lanterna",
+    "no_real": "em pé lisa",
+    "no_jogo": "três blocos de 146 mm em escada"
+   },
+   {
+    "peca": "grade",
+    "no_real": "larga com emblema",
+    "no_jogo": "quatro rasgos de 180, 140, 100 e 60 mm"
+   },
+   {
+    "peca": "teto",
+    "no_real": "liso",
+    "no_jogo": "três nervuras de 15 mm e degrau de 18 mm sobre a cabine"
+   },
+   {
+    "peca": "farol",
+    "no_real": "amêndoa grande",
+    "no_jogo": "bloco de 380 x 170 mm com degrau"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "com escada no teto", "chance_pct": 25},
+   {"estado": "adesivo de entregadora fictícia Rio", "chance_pct": 10},
+   {"estado": "amassado na folha direita", "chance_pct": 25},
+   {"estado": "sujo, escrito LAVE-ME", "chance_pct": 10}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://carrolens.com.br/veiculos/fiat-fiorino-2025-endurance-evo-1-4-flex-8v-2p",
+   "https://guiacarros.com.br/ficha-carro/fiat-fiorino-furgao-endurance-14-2025",
+   "https://guiacarros.com.br/frota/estado/sao-paulo"
+  ],
+  "tipo": 6,
+  "idade_media": 1,
+  "massa": 1131,
+  "rpm_cv": 5750,
+  "torque": 12.2,
+  "rpm_torque": 3500,
+  "marchas": 5,
+  "abs": true,
+  "cx": 0.4,
+  "fonte": "medido",
+  "peso_no_transito": 0.0261
+ },
+ {
+  "id": "maratona",
+  "montadora": "uberpreis",
+  "nome": "Maratona",
+  "versao": "313 Sem Pausa",
+  "inspirado_em": [
+   "Mercedes Sprinter (furgão, 2019)",
+   "Volkswagen LT (frente)",
+   "Iveco Daily (porta)"
+  ],
+  "ano": 2019,
+  "raridade": 2,
+  "zonas": [
+   "Paulista",
+   "Mooca",
+   "Zona Leste",
+   "Pinheiros"
+  ],
+  "carroceria": "furgão grande, 2 portas, corrediça e folhas atrás",
+  "portas": 3,
+  "medidas_mm": {
+   "comprimento": 5910,
+   "largura": 1993,
+   "altura": 2430,
+   "entre_eixos": 3665,
+   "balanco_diant": 1000,
+   "balanco_tras": 1245,
+   "altura_solo": 170
+  },
+  "pneu": "225/75 R16",
+  "aro": 16,
+  "raio_roda_mm": 372,
+  "peso_kg": 2197,
+  "motor": "2.1 turbodiesel longitudinal, 4 cil.",
+  "cv": 129,
+  "tracao": "traseira",
+  "zero_a_cem": 17.0,
+  "final_kmh": 155,
+  "cores": [
+   {"nome": "Branco nota fiscal", "hex": "#EEEEEA"},
+   {"nome": "Prata pedágio", "hex": "#AAAEB0"},
+   {"nome": "Cinza madrugada", "hex": "#5B5F63"},
+   {"nome": "Azul transportadora", "hex": "#27477A"},
+   {"nome": "Preto executivo", "hex": "#141518"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 900, "z": 1080},
+   "base_parabrisa": {"x": 270, "z": 1320},
+   "topo_parabrisa": {"x": -480, "z": 2090},
+   "teto_mais_alto": {"x": -1500, "z": 2425},
+   "topo_vidro_tras": {"x": -4780, "z": 2380},
+   "base_vidro_tras": {"x": -4870, "z": 1450},
+   "cintura_frente": {"x": 60, "z": 1290},
+   "cintura_tras": {"x": -1000, "z": 1330},
+   "topo_parachoque_diant": {"x": 985, "z": 680},
+   "topo_parachoque_tras": {"x": -4890, "z": 620},
+   "coluna_b": {"x": -1010, "largura": 150},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -80, "x_tras": -990},
+    {"porta": "corredica", "x_frente": -1090, "x_tras": -2300}
+   ],
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "etiqueta em pé: pentágono de 370 x 290 mm com furo de luz de 60 mm no alto",
+    "limites_mm": {"y_dentro": 560, "y_fora": 930, "z_baixo": 800, "z_alto": 1090}
+   },
+   "grade": {
+    "forma": "pentágono em pé de 660 x 320 mm com malha de losangos, ponta para cima",
+    "limites_mm": {"y_meia_largura": 330, "z_baixo": 760, "z_alto": 1080}
+   },
+   "parachoque": "três partes de plástico cinza, trocáveis"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "coluna de 130 x 400 mm com dois cortes diagonais",
+    "limites_mm": {"y_dentro": 850, "y_fora": 980, "z_baixo": 900, "z_alto": 1300}
+   },
+   "tampa": "duas folhas que abrem 270°",
+   "placa": "na folha esquerda, centro a 900 mm"
+  },
+  "lateral": {
+   "vincos": "nervura larga a 1.120 mm e trilho da corrediça",
+   "frisos": "borracha de 90 mm",
+   "macaneta": "alça vertical de 180 mm"
+  },
+  "rodas": "aço de 16 pol. com seis furos e tampa cônica",
+  "interior": {
+   "painel": "painel alto com porta-garrafas e alavanca de câmbio no painel",
+   "volante": "quatro raios, 400 mm",
+   "bancos": "tecido grosso cinza, banco duplo ao lado",
+   "radio_ou_tela": "rádio com telefone, tela de 5 pol."
+  },
+  "o_que_muda": [
+   {
+    "peca": "grade",
+    "no_real": "trapézio com três barras e estrela",
+    "no_jogo": "pentágono de 660 x 320 mm, etiqueta de preço"
+   },
+   {
+    "peca": "farol",
+    "no_real": "triangular alto",
+    "no_jogo": "pentágono de 370 x 290 mm com furo de 60 mm"
+   },
+   {
+    "peca": "lanterna",
+    "no_real": "retangular em pé",
+    "no_jogo": "dois cortes diagonais de 90 x 8 mm"
+   },
+   {
+    "peca": "lateral",
+    "no_real": "ressalto oval grande",
+    "no_jogo": "nervura reta de 60 mm e três painéis lisos"
+   },
+   {
+    "peca": "coluna B",
+    "no_real": "lisa",
+    "no_jogo": "dois cortes diagonais a 60°, 90 x 8 mm"
+   },
+   {
+    "peca": "capô",
+    "no_real": "curto redondo",
+    "no_jogo": "ponta central de 25 mm em V"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "entregadora fictícia Rio", "chance_pct": 15},
+   {"estado": "executivo de aeroporto", "chance_pct": 10},
+   {"estado": "oficina, com escada", "chance_pct": 10},
+   {"estado": "raspado na altura do retrovisor", "chance_pct": 25}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "balanco_diant",
+    "altura_solo",
+    "zero_a_cem",
+    "pneu",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://www.mobiauto.com.br/catalogo/carros/mercedes-benz/sprinter/2016/furgao-311-cdi-street-9m",
+   "https://www.mobiauto.com.br/catalogo/carros/mercedes-benz/sprinter/2019/furgao-313-cdi-street-9m"
+  ],
+  "tipo": 6,
+  "idade_media": 7,
+  "massa": 2197,
+  "rpm_cv": 3800,
+  "torque": 28.6,
+  "rpm_torque": 2400,
+  "marchas": 6,
+  "abs": true,
+  "cx": 0.38,
+  "fonte": "estimado",
+  "observacao": "Comprimento e altura da ficha de 2016, mesma geração.",
+  "peso_no_transito": 0.00732
+ },
+ {
+  "id": "chalana",
+  "montadora": "doppelganger",
+  "nome": "Chalana",
+  "versao": "1.6 Robusta",
+  "inspirado_em": [
+   "VW Saveiro cabine simples (2020)",
+   "Skoda Pickup (caçamba)",
+   "Fiat Strada antiga (santantônio)"
+  ],
+  "ano": 2020,
+  "raridade": 2,
+  "frota_sp_out2026": 397533,
+  "zonas": [
+   "Mooca",
+   "periferia",
+   "Zona Leste",
+   "Paulista"
+  ],
+  "carroceria": "picape compacta, cabine simples, 2 portas",
+  "portas": 2,
+  "medidas_mm": {
+   "comprimento": 4474,
+   "largura": 1713,
+   "altura": 1521,
+   "entre_eixos": 2753,
+   "balanco_diant": 830,
+   "balanco_tras": 891,
+   "altura_solo": 165
+  },
+  "pneu": "175/70 R14",
+  "aro": 14,
+  "raio_roda_mm": 300,
+  "peso_kg": 1010,
+  "motor": "1.6 transversal flex, 4 cil.",
+  "cv": 104,
+  "tracao": "dianteira",
+  "zero_a_cem": 10.9,
+  "final_kmh": 171,
+  "cores": [
+   {"nome": "Branco chapado", "hex": "#E8E6DE"},
+   {"nome": "Prata areia", "hex": "#B9BCBE"},
+   {"nome": "Preto breu", "hex": "#121316"},
+   {"nome": "Vermelho cais", "hex": "#9E1C20"},
+   {"nome": "Azul travessia", "hex": "#28508A"},
+   {"nome": "Cinza âncora", "hex": "#5C6064"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 710, "z": 790},
+   "base_parabrisa": {"x": -250, "z": 1040},
+   "topo_parabrisa": {"x": -1000, "z": 1465},
+   "teto_mais_alto": {"x": -1350, "z": 1515},
+   "topo_vidro_tras": {"x": -1620, "z": 1480},
+   "base_vidro_tras": {"x": -1760, "z": 1050},
+   "cintura_frente": {"x": -330, "z": 985},
+   "cintura_tras": {"x": -1650, "z": 1040},
+   "topo_parachoque_diant": {"x": 825, "z": 610},
+   "topo_parachoque_tras": {"x": -3630, "z": 650},
+   "coluna_b": {"x": -1570, "largura": 110},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -430, "x_tras": -1530}
+   ],
+   "cacamba": {"x_frente": -1790, "x_tras": -3590, "z_piso": 700, "z_borda": 1050},
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "retângulo de 430 x 160 mm com dois copos quadrados de 110 mm",
+    "limites_mm": {"y_dentro": 360, "y_fora": 790, "z_baixo": 630, "z_alto": 790}
+   },
+   "grade": {
+    "forma": "dois filetes pretos a 22 mm",
+    "limites_mm": {"y_meia_largura": 350, "z_baixo": 640, "z_alto": 740}
+   },
+   "parachoque": "preto até 560 mm com par de rasgos por lado"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "dois quadrados empilhados de 130 mm",
+    "limites_mm": {"y_dentro": 690, "y_fora": 830, "z_baixo": 720, "z_alto": 1010}
+   },
+   "tampa": "tampa com dois ressaltos paralelos",
+   "placa": "no para-choque, centro a 560 mm"
+  },
+  "lateral": {
+   "vincos": "vinco duplo da porta ao fim da caçamba",
+   "frisos": "borracha preta de 45 mm",
+   "macaneta": "alça preta de 160 mm"
+  },
+  "rodas": "aço de 14 pol. com oito rasgos em pares",
+  "interior": {
+   "painel": "painel preto simples",
+   "volante": "três raios, 370 mm",
+   "bancos": "tecido cinza com listra dupla",
+   "radio_ou_tela": "rádio de 2 DIN"
+  },
+  "o_que_muda": [
+   {
+    "peca": "lanterna",
+    "no_real": "em pé recortada na caçamba",
+    "no_jogo": "dois quadrados de 130 mm empilhados"
+   },
+   {
+    "peca": "farol",
+    "no_real": "duplo com moldura",
+    "no_jogo": "copos quadrados de 110 mm"
+   },
+   {
+    "peca": "caçamba",
+    "no_real": "borda com degrau atrás da cabine",
+    "no_jogo": "reta com dois frisos gêmeos a 22 mm"
+   },
+   {
+    "peca": "santantônio",
+    "no_real": "barra única",
+    "no_jogo": "dois tubos de 40 mm paralelos"
+   },
+   {
+    "peca": "tampa",
+    "no_real": "nome grande",
+    "no_jogo": "dois ressaltos de 10 x 900 mm"
+   },
+   {
+    "peca": "coluna B",
+    "no_real": "lisa",
+    "no_jogo": "rasgos gêmeos de 60 x 9 mm"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "rebaixada com paredão", "chance_pct": 25},
+   {"estado": "de obra, com cimento", "chance_pct": 20},
+   {"estado": "capota preta", "chance_pct": 25},
+   {"estado": "roda 17", "chance_pct": 15}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "altura_solo",
+    "peso_kg",
+    "pneu",
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://lista.mercadolivre.com.br/veiculos/carros-caminhonetes/catalogo/volkswagen/saveiro/2020/",
+   "https://www.webmotors.com.br/volkswagen/saveiro/2020",
+   "https://www.mobiauto.com.br/catalogo/carros/volkswagen/saveiro/2020/robust-1.6-msi-cd-flex",
+   "https://guiacarros.com.br/frota/estado/sao-paulo"
+  ],
+  "tipo": 5,
+  "idade_media": 6,
+  "massa": 1010,
+  "rpm_cv": 5250,
+  "torque": 15.6,
+  "rpm_torque": 2500,
+  "marchas": 5,
+  "abs": true,
+  "cx": 0.4,
+  "fonte": "estimado",
+  "observacao": "Desempenho da ficha da cabine dupla. A largura e a altura vêm da tabela por versão; o texto do Webmotors repete 1.728 mm nas duas por engano. Frota conta todas as gerações.",
+  "peso_no_transito": 0.04903
+ },
+ {
+  "id": "carreto",
+  "montadora": "doppelganger",
+  "nome": "Carreto",
+  "versao": "9-150 Tudo Incluso",
+  "inspirado_em": [
+   "VW Delivery 9.170",
+   "Mercedes Accelo (degrau)",
+   "Isuzu NPR (para-brisa)"
+  ],
+  "ano": 2021,
+  "raridade": 2,
+  "zonas": [
+   "Mooca",
+   "Zona Leste",
+   "Paulista",
+   "periferia"
+  ],
+  "carroceria": "caminhão 3/4 de cabine avançada com baú, 2 portas",
+  "portas": 2,
+  "medidas_mm": {
+   "comprimento": 6535,
+   "largura": 2150,
+   "altura": 3050,
+   "entre_eixos": 4000,
+   "balanco_diant": 1260,
+   "balanco_tras": 1275,
+   "altura_solo": 200,
+   "bitola_diant": 1764,
+   "bitola_tras": 1674
+  },
+  "pneu": "215/75 R17.5",
+  "aro": 17.5,
+  "raio_roda_mm": 384,
+  "peso_kg": 4100,
+  "motor": "3.8 turbodiesel longitudinal, 4 cil.",
+  "cv": 165,
+  "tracao": "traseira",
+  "zero_a_cem": 32.0,
+  "final_kmh": 115,
+  "cores": [
+   {"nome": "Branco frete", "hex": "#EDEDE9"},
+   {"nome": "Vermelho mudança", "hex": "#9C2520"},
+   {"nome": "Azul doca", "hex": "#2A4A7A"},
+   {"nome": "Prata galpão", "hex": "#A9ADAF"},
+   {"nome": "Amarelo caçamba", "hex": "#D3A02A"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 1250, "z": 1290},
+   "base_parabrisa": {"x": 1200, "z": 1450},
+   "topo_parabrisa": {"x": 960, "z": 2290},
+   "teto_mais_alto": {"x": 450, "z": 2435},
+   "topo_vidro_tras": {"x": -480, "z": 2390},
+   "base_vidro_tras": {"x": -520, "z": 1500},
+   "cintura_frente": {"x": 1050, "z": 1420},
+   "cintura_tras": {"x": -300, "z": 1430},
+   "topo_parachoque_diant": {"x": 1258, "z": 820},
+   "topo_parachoque_tras": {"x": -5240, "z": 880},
+   "coluna_b": {"x": -190, "largura": 160},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": 900, "x_tras": -150}
+   ],
+   "bau_frente": {"x": -640, "z": 1000},
+   "bau_topo_frente": {"x": -640, "z": 3050},
+   "bau_topo_tras": {"x": -5250, "z": 3050},
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "bloco no para-choque com dois copos quadrados de 130 mm",
+    "limites_mm": {"y_dentro": 640, "y_fora": 1000, "z_baixo": 700, "z_alto": 880}
+   },
+   "grade": {
+    "forma": "preta fechada com dois filetes cromados a 40 mm um do outro",
+    "limites_mm": {"y_meia_largura": 560, "z_baixo": 950, "z_alto": 1200}
+   },
+   "parachoque": "três peças de plástico cinza com degrau de 300 mm"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "dois quadrados de 110 mm por lado, na travessa do chassi",
+    "limites_mm": {"y_dentro": 780, "y_fora": 1030, "z_baixo": 560, "z_alto": 680}
+   },
+   "tampa": "baú de alumínio com duas folhas e travas; faixas refletivas",
+   "placa": "na travessa, centro a 560 mm"
+  },
+  "lateral": {
+   "vincos": "vinco duplo na porta, 40 mm entre eles",
+   "frisos": "degrau de chapa furada",
+   "macaneta": "alça vertical preta de 200 mm"
+  },
+  "rodas": "aço de 17,5 pol. com seis furos, rodado duplo atrás",
+  "interior": {
+   "painel": "painel em curva de plástico cinza com prancheta",
+   "volante": "quatro raios, 440 mm",
+   "bancos": "tecido azul listrado, três lugares",
+   "radio_ou_tela": "rádio com rastreador do lado"
+  },
+  "o_que_muda": [
+   {
+    "peca": "grade",
+    "no_real": "boca larga com emblema redondo",
+    "no_jogo": "fechada com dois filetes a 40 mm e emblema de 150 mm à esquerda"
+   },
+   {
+    "peca": "farol",
+    "no_real": "em pé no canto",
+    "no_jogo": "dois copos quadrados de 130 mm no para-choque"
+   },
+   {
+    "peca": "para-brisa",
+    "no_real": "curvo com base reta",
+    "no_jogo": "base com dois recortes de 60 mm para as palhetas"
+   },
+   {
+    "peca": "porta",
+    "no_real": "janela com degrau",
+    "no_jogo": "base reta e janelinha de 300 x 160 mm embaixo"
+   },
+   {
+    "peca": "defletor",
+    "no_real": "peça lisa",
+    "no_jogo": "duas asas gêmeas de 500 mm com vão de 40 mm"
+   },
+   {
+    "peca": "para-choque",
+    "no_real": "inteiriço",
+    "no_jogo": "três peças de 700 mm trocáveis"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "de mudança, colchão amarrado", "chance_pct": 20},
+   {"estado": "frase no para-choque", "chance_pct": 30},
+   {"estado": "fumando no semáforo", "chance_pct": 10},
+   {"estado": "baú pichado com grupo inventado", "chance_pct": 20}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "altura",
+    "altura_solo",
+    "peso_kg",
+    "zero_a_cem",
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://vwcamionesybuses.com.pa/wp-content/uploads/2024/04/Delivery-9170-Espanhol-WEB.pdf",
+   "https://www.olhonocarro.com.br/catalogo/resultado-ficha-tecnica/VOLKSWAGEN_9-170_2021_DELIVERY%202P%20(DIESEL)(E5)_dcc81adfa6801b/",
+   "https://torquezonemotogarage.com/caminhoes/ficha-tecnica-de-volkswagen-delivery-9-170-ano-2021/"
+  ],
+  "tipo": 8,
+  "idade_media": 5,
+  "massa": 4100,
+  "rpm_cv": 2600,
+  "torque": 61.2,
+  "rpm_torque": 1300,
+  "marchas": 6,
+  "abs": true,
+  "cx": 0.6,
+  "fonte": "estimado",
+  "observacao": "Chassi e cabine medidos (cabine com 2.440 mm); baú e altura total são estimados. Peso já com baú vazio.",
+  "peso_no_transito": 0.00498
+ },
+ {
+  "id": "recreio",
+  "montadora": "mequetrefe",
+  "nome": "Recreio",
+  "versao": "2.3 Tia Cida",
+  "inspirado_em": [
+   "Renault Master escolar",
+   "Fiat Ducato (nariz)",
+   "Peugeot Boxer (porta)"
+  ],
+  "ano": 2019,
+  "raridade": 2,
+  "frota_sp_out2026": 64044,
+  "zonas": [
+   "Mooca",
+   "Paulista",
+   "Zona Leste",
+   "Pinheiros",
+   "periferia"
+  ],
+  "carroceria": "van escolar, 2 portas, corrediça e folhas atrás",
+  "portas": 3,
+  "medidas_mm": {
+   "comprimento": 5548,
+   "largura": 2070,
+   "altura": 2499,
+   "entre_eixos": 3682,
+   "balanco_diant": 840,
+   "balanco_tras": 1026,
+   "altura_solo": 180
+  },
+  "pneu": "225/65 R16",
+  "aro": 16,
+  "raio_roda_mm": 349,
+  "peso_kg": 2300,
+  "motor": "2.3 turbodiesel transversal, 4 cil.",
+  "cv": 130,
+  "tracao": "dianteira",
+  "zero_a_cem": 16.0,
+  "final_kmh": 150,
+  "cores": [
+   {"nome": "Branco com faixa amarela de escolar", "hex": "#EFEDE4"},
+   {"nome": "Amarelo recreio (faixa)", "hex": "#E2A81C"},
+   {"nome": "Prata com faixa", "hex": "#B2B6B8"},
+   {"nome": "Preto (letras)", "hex": "#151515"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 770, "z": 1120},
+   "base_parabrisa": {"x": 330, "z": 1360},
+   "topo_parabrisa": {"x": -420, "z": 2110},
+   "teto_mais_alto": {"x": -1450, "z": 2493},
+   "topo_vidro_tras": {"x": -4560, "z": 2430},
+   "base_vidro_tras": {"x": -4660, "z": 1420},
+   "cintura_frente": {"x": 90, "z": 1310},
+   "cintura_tras": {"x": -1000, "z": 1350},
+   "topo_parachoque_diant": {"x": 835, "z": 700},
+   "topo_parachoque_tras": {"x": -4690, "z": 640},
+   "coluna_b": {"x": -1000, "largura": 150},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -60, "x_tras": -980},
+    {"porta": "corredica", "x_frente": -1060, "x_tras": -2270}
+   ],
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "gota em pé de 390 x 310 mm com pestana de 25 mm",
+    "limites_mm": {"y_dentro": 560, "y_fora": 950, "z_baixo": 860, "z_alto": 1170}
+   },
+   "grade": {
+    "forma": "faixa preta com filete que para antes do fim, 90 mm à esquerda",
+    "limites_mm": {"y_meia_largura": 420, "z_baixo": 840, "z_alto": 960}
+   },
+   "parachoque": "preto alto com tomada fora do centro"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "três gomos em pé com pestana",
+    "limites_mm": {"y_dentro": 890, "y_fora": 1010, "z_baixo": 900, "z_alto": 1380}
+   },
+   "tampa": "duas folhas com vidro e aviso de embarque em letra nossa",
+   "placa": "na folha direita, centro a 950 mm"
+  },
+  "lateral": {
+   "vincos": "faixa amarela de 400 mm de altura a meia carroceria, nos dois lados, atrás e na frente",
+   "frisos": "borracha de 80 mm que quebra 4° na corrediça",
+   "macaneta": "alça vertical de 180 mm"
+  },
+  "rodas": "aço de 16 pol. com tampa de copo",
+  "interior": {
+   "painel": "painel cinza com prateleiras e caixa de lápis",
+   "volante": "quatro raios, 400 mm",
+   "bancos": "quinze lugares, tecido azul lavável com cinto",
+   "radio_ou_tela": "rádio com fones pendurados"
+  },
+  "o_que_muda": [
+   {
+    "peca": "grade",
+    "no_real": "boca escura com emblema enorme",
+    "no_jogo": "faixa de 840 x 120 mm com filete interrompido"
+   },
+   {
+    "peca": "farol",
+    "no_real": "em pé e pontudo",
+    "no_jogo": "gota de 390 x 310 mm com pestana de 25 mm"
+   },
+   {
+    "peca": "nariz",
+    "no_real": "volume único",
+    "no_jogo": "degrau de 40 mm entre capô e grade"
+   },
+   {
+    "peca": "lanterna",
+    "no_real": "em pé alta",
+    "no_jogo": "três gomos de 160 mm com aba"
+   },
+   {
+    "peca": "friso",
+    "no_real": "reto",
+    "no_jogo": "quebra de 4° na corrediça"
+   },
+   {
+    "peca": "teto",
+    "no_real": "nervuras retas",
+    "no_jogo": "cinco nervuras de 12 mm, a do meio 60 mm fora do centro"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "parada em fila dupla, 7h e 12h", "chance_pct": 35},
+   {"estado": "adesivo de desenho inventado", "chance_pct": 15},
+   {"estado": "piscando alerta", "chance_pct": 20}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "comprimento",
+    "largura",
+    "altura",
+    "entre_eixos",
+    "altura_solo",
+    "peso_kg",
+    "cv",
+    "zero_a_cem",
+    "final_kmh",
+    "pneu",
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://guiacarros.com.br/frota/estado/sao-paulo"
+  ],
+  "tipo": 6,
+  "idade_media": 7,
+  "massa": 2300,
+  "rpm_cv": 3500,
+  "torque": 31.6,
+  "rpm_torque": 1500,
+  "marchas": 6,
+  "abs": true,
+  "cx": 0.37,
+  "fonte": "estimado",
+  "observacao": "Não achei a ficha nas buscas; medidas estimadas. A faixa amarela com a palavra ESCOLAR em preto é exigência de trânsito, não desenho de marca.",
+  "peso_no_transito": 0.00782
+ },
+ {
+  "id": "espigao",
+  "montadora": "misso",
+  "nome": "Espigão",
+  "versao": "GT-Rê",
+  "inspirado_em": [
+   "Nissan Skyline GT-R R34",
+   "Mitsubishi Galant VR-4 (frente)",
+   "Toyota Chaser (perfil)"
+  ],
+  "ano": 1999,
+  "raridade": 5,
+  "zonas": [
+   "Paulista de madrugada",
+   "Augusta",
+   "Mooca"
+  ],
+  "carroceria": "cupê esportivo 3 volumes, 2 portas",
+  "portas": 2,
+  "medidas_mm": {
+   "comprimento": 4600,
+   "largura": 1786,
+   "altura": 1359,
+   "entre_eixos": 2664,
+   "balanco_diant": 840,
+   "balanco_tras": 1096,
+   "altura_solo": 145,
+   "bitola_diant": 1481,
+   "bitola_tras": 1491
+  },
+  "pneu": "245/40 R18",
+  "aro": 18,
+  "raio_roda_mm": 327,
+  "peso_kg": 1560,
+  "motor": "2.6 biturbo longitudinal, 6 cil. em linha",
+  "cv": 280,
+  "tracao": "integral",
+  "zero_a_cem": 4.9,
+  "final_kmh": 249,
+  "cores": [
+   {"nome": "Azul neon apagado", "hex": "#27489B"},
+   {"nome": "Branco arroz", "hex": "#ECEBE4"},
+   {"nome": "Prata panela", "hex": "#A6AAAD"},
+   {"nome": "Vermelho missô", "hex": "#97261E"},
+   {"nome": "Preto shoyu", "hex": "#141210"},
+   {"nome": "Roxo madrugada", "hex": "#3A2A55"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 770, "z": 690},
+   "base_parabrisa": {"x": -520, "z": 935},
+   "topo_parabrisa": {"x": -1080, "z": 1305},
+   "teto_mais_alto": {"x": -1550, "z": 1355},
+   "topo_vidro_tras": {"x": -2210, "z": 1290},
+   "base_vidro_tras": {"x": -2790, "z": 975},
+   "cintura_frente": {"x": -590, "z": 895},
+   "cintura_tras": {"x": -2620, "z": 950},
+   "topo_parachoque_diant": {"x": 835, "z": 560},
+   "topo_parachoque_tras": {"x": -3750, "z": 600},
+   "coluna_b": {"x": -1840, "largura": 100},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -560, "x_tras": -1800}
+   ],
+   "tampa_tras_quina": {"x": -3690, "z": 960},
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "trapézio de 380 x 120 mm com três barras de vapor acesas inclinadas 10°",
+    "limites_mm": {"y_dentro": 420, "y_fora": 800, "z_baixo": 590, "z_alto": 710}
+   },
+   "grade": {
+    "forma": "fenda única de 660 x 80 mm com três divisões verticais",
+    "limites_mm": {"y_meia_largura": 330, "z_baixo": 600, "z_alto": 680}
+   },
+   "parachoque": "boca de 900 x 170 mm com resfriador à mostra, 1 trapézio de cada lado"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "tigela: um trapézio de fundo redondo por lado, 380 x 140 mm, com aro aceso",
+    "limites_mm": {"y_dentro": 430, "y_fora": 810, "z_baixo": 720, "z_alto": 860}
+   },
+   "tampa": "aerofólio de duas alturas, 1.350 mm, montado em dois pés",
+   "placa": "no para-choque, centro a 480 mm"
+  },
+  "lateral": {
+   "vincos": "para-lama dianteiro 35 mm mais alto que o capô; ombro traseiro largo",
+   "frisos": "saia de 90 mm com três fendas",
+   "macaneta": "gatilho rente de 130 mm"
+  },
+  "rodas": "liga forjada de 18 pol. com seis raios paralelos",
+  "interior": {
+   "painel": "painel reto com visor de três janelas no alto",
+   "volante": "três raios, 360 mm",
+   "bancos": "concha de tecido grafite com três fendas",
+   "radio_ou_tela": "toca-CD e manômetros"
+  },
+  "o_que_muda": [
+   {
+    "peca": "lanterna",
+    "no_real": "quatro círculos",
+    "no_jogo": "uma tigela por lado, 380 x 140 mm, sem nenhum círculo"
+   },
+   {
+    "peca": "grade",
+    "no_real": "fenda com emblema",
+    "no_jogo": "três divisões verticais de 12 mm"
+   },
+   {
+    "peca": "farol",
+    "no_real": "bloco inclinado com dois projetores",
+    "no_jogo": "três barras de 90 x 14 mm a 10°"
+   },
+   {
+    "peca": "para-lama",
+    "no_real": "respiro atrás da roda",
+    "no_jogo": "três fendas verticais de 120 x 14 mm em cima"
+   },
+   {
+    "peca": "aerofólio",
+    "no_real": "duas lâminas com regulagem",
+    "no_jogo": "uma lâmina de 1.350 mm em dois níveis de 40 mm"
+   },
+   {
+    "peca": "rodas",
+    "no_real": "seis raios em estrela",
+    "no_jogo": "seis raios paralelos de 38 mm"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "preparado, 500 cv de conversa", "chance_pct": 40},
+   {"estado": "original de garagem", "chance_pct": 10},
+   {"estado": "sem placa da frente", "chance_pct": 15}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://www.autoevolution.com/cars/nissan-skyline-gt-r-v-spec-r34-1999.html"
+  ],
+  "tipo": 7,
+  "idade_media": 27,
+  "massa": 1560,
+  "rpm_cv": 6800,
+  "torque": 40.0,
+  "rpm_torque": 4400,
+  "marchas": 6,
+  "abs": true,
+  "cx": 0.34,
+  "fonte": "medido",
+  "observacao": "Potência declarada na época; não verificada.",
+  "peso_no_transito": 0.0
+ },
+ {
+  "id": "48x",
+  "montadora": "uberpreis",
+  "nome": "48X",
+  "versao": "30 Cê-í Sem Juros",
+  "inspirado_em": [
+   "BMW 330Ci E46",
+   "Mercedes CLK (vidro sem coluna)",
+   "Audi 80 Coupé (frente)"
+  ],
+  "ano": 2003,
+  "raridade": 4,
+  "zonas": [
+   "Paulista",
+   "Pinheiros",
+   "Augusta",
+   "Mooca"
+  ],
+  "carroceria": "cupê 3 volumes, 2 portas",
+  "portas": 2,
+  "medidas_mm": {
+   "comprimento": 4488,
+   "largura": 1758,
+   "altura": 1369,
+   "entre_eixos": 2725,
+   "balanco_diant": 760,
+   "balanco_tras": 1003,
+   "altura_solo": 130,
+   "bitola_diant": 1471,
+   "bitola_tras": 1483
+  },
+  "pneu": "225/45 R17",
+  "aro": 17,
+  "raio_roda_mm": 317,
+  "peso_kg": 1430,
+  "motor": "3.0 longitudinal, 6 cil. em linha",
+  "cv": 231,
+  "tracao": "traseira",
+  "zero_a_cem": 6.5,
+  "final_kmh": 250,
+  "cores": [
+   {"nome": "Prata carnê", "hex": "#A9ADB1"},
+   {"nome": "Preto SPC", "hex": "#111214"},
+   {"nome": "Azul consórcio", "hex": "#26406B"},
+   {"nome": "Cinza boleto vencido", "hex": "#54585C"},
+   {"nome": "Vermelho saldo", "hex": "#8E1B20"},
+   {"nome": "Verde entrada zero", "hex": "#24453A"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 700, "z": 690},
+   "base_parabrisa": {"x": -560, "z": 935},
+   "topo_parabrisa": {"x": -1150, "z": 1315},
+   "teto_mais_alto": {"x": -1650, "z": 1363},
+   "topo_vidro_tras": {"x": -2380, "z": 1290},
+   "base_vidro_tras": {"x": -2960, "z": 970},
+   "cintura_frente": {"x": -640, "z": 900},
+   "cintura_tras": {"x": -2780, "z": 945},
+   "topo_parachoque_diant": {"x": 755, "z": 560},
+   "topo_parachoque_tras": {"x": -3715, "z": 600},
+   "coluna_b": {"x": -1950, "largura": 70},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -600, "x_tras": -1910}
+   ],
+   "tampa_tras_quina": {"x": -3660, "z": 960},
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "dois copos redondos cortados por pálpebra reta, vidro com base em dois dentes de 25 mm",
+    "limites_mm": {"y_dentro": 400, "y_fora": 790, "z_baixo": 585, "z_alto": 705}
+   },
+   "grade": {
+    "forma": "etiqueta única em pé: pentágono de 260 x 180 mm, ponta para cima",
+    "limites_mm": {"y_meia_largura": 130, "z_baixo": 560, "z_alto": 740}
+   },
+   "parachoque": "liso com boca de 700 x 110 mm e neblina em pentágono"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "L deitado com dois cortes diagonais escuros",
+    "limites_mm": {"y_dentro": 480, "y_fora": 830, "z_baixo": 740, "z_alto": 880}
+   },
+   "tampa": "porta-malas com lábio de 18 mm",
+   "placa": "na tampa, centro a 700 mm"
+  },
+  "lateral": {
+   "vincos": "vinco fino na altura da maçaneta e dois cortes diagonais a 60° atrás da roda",
+   "frisos": "friso de 45 mm na cor do carro",
+   "macaneta": "alça de 160 mm"
+  },
+  "rodas": "liga de 17 pol. com cinco pares de raios em cruz",
+  "interior": {
+   "painel": "painel virado para o motorista com etiqueta de couro",
+   "volante": "três raios, 375 mm",
+   "bancos": "couro preto com furos",
+   "radio_ou_tela": "toca-CD com tela laranja"
+  },
+  "o_que_muda": [
+   {
+    "peca": "grade",
+    "no_real": "dois rins",
+    "no_jogo": "um pentágono de 260 x 180 mm"
+   },
+   {
+    "peca": "coluna C",
+    "no_real": "dobra em gancho no pé",
+    "no_jogo": "ângulo reto de 90° com filete de 6 mm"
+   },
+   {
+    "peca": "farol",
+    "no_real": "quatro anéis",
+    "no_jogo": "dois copos de 110 mm sob pálpebra reta"
+   },
+   {
+    "peca": "lanterna",
+    "no_real": "L com faixa clara",
+    "no_jogo": "L com dois cortes de 90 x 8 mm a 60°"
+   },
+   {
+    "peca": "para-lama",
+    "no_real": "respiro só no esportivo",
+    "no_jogo": "dois cortes diagonais de 90 x 8 mm"
+   },
+   {
+    "peca": "capô",
+    "no_real": "quatro nervuras até a grade",
+    "no_jogo": "duas nervuras que formam a ponta da etiqueta, 260 mm de abertura"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "importado cansado, luz da injeção acesa", "chance_pct": 35},
+   {"estado": "impecável", "chance_pct": 20},
+   {"estado": "rebaixado com roda 19", "chance_pct": 20},
+   {"estado": "leilão", "chance_pct": 5}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://www.autoevolution.com/cars/bmw-3-series-coupe-e46-2003.html"
+  ],
+  "tipo": 7,
+  "idade_media": 23,
+  "massa": 1430,
+  "rpm_cv": 5900,
+  "torque": 30.6,
+  "rpm_torque": 3500,
+  "marchas": 6,
+  "abs": true,
+  "cx": 0.32,
+  "fonte": "medido",
+  "peso_no_transito": 0.00038
+ },
+ {
+  "id": "turmalina-seis-bocas",
+  "montadora": "kaassouffle",
+  "nome": "Turmalina Seis Bocas",
+  "versao": "4100 envenenado",
+  "inspirado_em": [
+   "GM Opala SS cupê (1976 a 1980)",
+   "Ford Maverick GT (faixas)",
+   "Holden Monaro (caimento)"
+  ],
+  "ano": 1979,
+  "raridade": 5,
+  "zonas": [
+   "Mooca",
+   "Augusta",
+   "Paulista de madrugada",
+   "Zona Leste"
+  ],
+  "carroceria": "cupê grande de caimento longo, 2 portas",
+  "portas": 2,
+  "medidas_mm": {
+   "comprimento": 4671,
+   "largura": 1758,
+   "altura": 1330,
+   "entre_eixos": 2667,
+   "balanco_diant": 830,
+   "balanco_tras": 1174,
+   "altura_solo": 115
+  },
+  "pneu": "225/60 R15",
+  "aro": 15,
+  "raio_roda_mm": 326,
+  "peso_kg": 1190,
+  "motor": "4.1 longitudinal, 6 cil. em linha, três carburadores duplos, preparado",
+  "cv": 250,
+  "tracao": "traseira",
+  "zero_a_cem": 7.2,
+  "final_kmh": 205,
+  "cores": [
+   {"nome": "Laranja dendê", "hex": "#C8531A"},
+   {"nome": "Preto fumaça", "hex": "#151413"},
+   {"nome": "Amarelo gema de estrada", "hex": "#D79B1C"},
+   {"nome": "Verde turmalina", "hex": "#1F4A3D"},
+   {"nome": "Prata cromo gasto", "hex": "#9A9C99"},
+   {"nome": "Vermelho seis bocas", "hex": "#8D1B18"}
+  ],
+  "silhueta": {
+   "ponta_capo": {"x": 790, "z": 750},
+   "base_parabrisa": {"x": -560, "z": 915},
+   "topo_parabrisa": {"x": -1040, "z": 1275},
+   "teto_mais_alto": {"x": -1500, "z": 1325},
+   "topo_vidro_tras": {"x": -2150, "z": 1265},
+   "base_vidro_tras": {"x": -2960, "z": 920},
+   "cintura_frente": {"x": -620, "z": 885},
+   "cintura_tras": {"x": -2560, "z": 915},
+   "topo_parachoque_diant": {"x": 825, "z": 480},
+   "topo_parachoque_tras": {"x": -3800, "z": 510},
+   "coluna_b": {"x": -1830, "largura": 70},
+   "corte_portas": [
+    {"porta": "diant", "x_frente": -590, "x_tras": -1800}
+   ],
+   "tampa_tras_quina": {"x": -3740, "z": 860},
+   "estimado": true
+  },
+  "frente": {
+   "farol": {
+    "forma": "um copo redondo de 178 mm por lado dentro de nicho em meia-lua",
+    "limites_mm": {"y_dentro": 520, "y_fora": 760, "z_baixo": 560, "z_alto": 740}
+   },
+   "grade": {
+    "forma": "colmeia preta de argolas de 32 mm com três furos à direita",
+    "limites_mm": {"y_meia_largura": 480, "z_baixo": 570, "z_alto": 720}
+   },
+   "parachoque": "lâmina cromada fina de 85 mm, sem garras"
+  },
+  "traseira": {
+   "lanterna": {
+    "forma": "três meias-luas de 110 mm por lado, seis no total (as seis bocas)",
+    "limites_mm": {"y_dentro": 380, "y_fora": 760, "z_baixo": 640, "z_alto": 750}
+   },
+   "tampa": "caimento longo com lábio de 25 mm",
+   "placa": "abaixo do para-choque, centro a 380 mm"
+  },
+  "lateral": {
+   "vincos": "garrafa: ombro que sobe 45 mm sobre a roda traseira",
+   "frisos": "duas faixas pretas no capô com fim em meia-lua e o número 4100 dentro de um círculo",
+   "macaneta": "gatilho cromado de 130 mm"
+  },
+  "rodas": "aço de 15 pol. talas 7 e 9 com sete furos redondos",
+  "interior": {
+   "painel": "painel preto com conta-giros de 125 mm fora do lugar, em cima",
+   "volante": "três raios de madeira, 350 mm",
+   "bancos": "concha de courvin preto e cinto de quatro pontas",
+   "radio_ou_tela": "toca-fitas e três relógios embaixo"
+  },
+  "o_que_muda": [
+   {
+    "peca": "lanterna",
+    "no_real": "redondas simples",
+    "no_jogo": "três meias-luas de 110 mm por lado"
+   },
+   {
+    "peca": "faixas",
+    "no_real": "contornam o capô e descem a lateral",
+    "no_jogo": "duas de 280 mm só no capô, com ponta em meia-lua"
+   },
+   {
+    "peca": "grade",
+    "no_real": "barras com sigla",
+    "no_jogo": "argolas de 32 mm e furos de 24, 18 e 12 mm"
+   },
+   {
+    "peca": "capô",
+    "no_real": "liso ou com ressalto",
+    "no_jogo": "meia-lua aberta de 420 x 60 mm mostrando os três filtros"
+   },
+   {
+    "peca": "coluna C",
+    "no_real": "vinil e emblema",
+    "no_jogo": "três furos cromados de 24, 18 e 12 mm"
+   },
+   {
+    "peca": "escapamento",
+    "no_real": "um tubo",
+    "no_jogo": "seis bocas de 45 mm, três de cada lado, abaixo da saia"
+   }
+  ],
+  "estado_tipico": [
+   {"estado": "de arrancada, pneu largo atrás", "chance_pct": 30},
+   {"estado": "pega de madrugada", "chance_pct": 20},
+   {"estado": "restaurado, só sai domingo", "chance_pct": 20}
+  ],
+  "estimado": {
+   "tem_estimativa": true,
+   "campos": [
+    "altura",
+    "altura_solo",
+    "peso_kg",
+    "cv",
+    "zero_a_cem",
+    "final_kmh",
+    "balanco_diant",
+    "balanco_tras",
+    "silhueta",
+    "limites_mm de frente e traseira",
+    "rpm_cv",
+    "torque",
+    "rpm_torque",
+    "cx"
+   ]
+  },
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
+  "fontes": [
+   "https://jkcarros.com.br/ficha-tecnica-carros-opala-comodoro-coupe-4100-ano-1979/",
+   "https://classicmoto.rs/news/chevrolet-opala-por-que-este-ja-foi-o-carro-mais-desejado-do-brasil-20250423.html"
+  ],
+  "tipo": 7,
+  "idade_media": 47,
+  "massa": 1190,
+  "rpm_cv": 5600,
+  "torque": 38.0,
+  "rpm_torque": 3800,
+  "marchas": 4,
+  "abs": false,
+  "cx": 0.44,
+  "fonte": "estimado",
+  "observacao": "O carro de base tem 171 cv brutos e 1.359 mm de altura; preparação, peso e desempenho são estimados.",
+  "peso_no_transito": 1e-05
  }
 ]

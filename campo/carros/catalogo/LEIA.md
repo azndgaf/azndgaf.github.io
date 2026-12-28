@@ -1,6 +1,6 @@
 # Catálogo de carros autorais, lote 1 de 150 (50 carros)
 
-**40 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
+**50 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
 
 ## Eixos e unidades
 - Silhueta: milímetros, **origem no centro do eixo dianteiro e no chão**; x positivo para a frente, negativo para trás; z para cima.
@@ -12,6 +12,8 @@
 - **O que pode copiar do real:** só proporção e medida geral. **O que não pode:** as peças listadas em `o_que_muda`. Em caso de dúvida vale a coluna `no_jogo`.
 - `inspirado_em` cita marcas reais só para pesquisa. Nada disso vai para o jogo, para nome de arquivo nem para textura.
 - `silhueta.corte_portas`: arestas de frente e de trás de cada porta na altura da maçaneta; perto da caixa de roda o corte real faz a curva do para-lama.
+- `portas` conta a tampa traseira nos hatches e SUVs (3 ou 5), como se fala na rua; nos furgões conta só as laterais; sedã, cupê e picape não contam a tampa.
+- `perfis.png`: os 50 perfis desenhados direto dos números da silhueta, só para conferir proporção.
 - `estado_tipico`: chance em % de cada variação; o que falta para 100 é o carro comum, limpo.
 - Física para o dev: `tipo` (0 hatch, 1 sedã, 2 SUV, 3 ônibus; os códigos novos 5 picape, 6 furgão ou van, 7 cupê e 8 caminhão são proposta minha), `massa` (kg), `cv`, `rpm_cv`, `torque` (kgfm), `rpm_torque`, `tracao`, `marchas`, `pneu`, `abs`, `cx`.
 - `peso_no_transito`: soma 1 nos carros já entregues, então **muda a cada lote até fechar os 50**. Conta: frota registrada em SP (out/2026) x sobrevivência pela idade x afinidade com a Paulista. Os dois últimos fatores são estimativa minha. A frota registrada inclui carro que já virou sucata sem baixa.
@@ -80,3 +82,13 @@
 | 38 | Origami Cruzado | 2026 | 2 | fora da lista | estimado |
 | 39 | Fiasco Garrote | 2025 | 2 | 131.098 | estimado |
 | 40 | Origami Agroluxo | 2022 | 2 | 101.198 | medido |
+| 41 | Méquetrèfe Merreca | 2023 | 1 | 153.659 | estimado |
+| 42 | Doppelgänger Garoa | 2025 | 1 | 105.457 | estimado |
+| 43 | Fiasco Trocado | 2025 | 1 | 206.094 | medido |
+| 44 | Überpreis Maratona | 2019 | 2 | fora da lista | estimado |
+| 45 | Doppelgänger Chalana | 2020 | 2 | 397.533 | estimado |
+| 46 | Doppelgänger Carreto | 2021 | 2 | fora da lista | estimado |
+| 47 | Méquetrèfe Recreio | 2019 | 2 | 64.044 | estimado |
+| 48 | Missô Espigão | 1999 | 5 | fora da lista | medido |
+| 49 | Überpreis 48X | 2003 | 4 | fora da lista | medido |
+| 50 | Kaassouffle Turmalina Seis Bocas | 1979 | 5 | fora da lista | estimado |

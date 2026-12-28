@@ -72,6 +72,16 @@ Cada montadora e cada modelo foi comparado, palavra inteira, com os 11.530 pares
 | Cruzado | 0 |  |
 | Garrote | 0 |  |
 | Agroluxo | 0 |  |
+| Merreca | 0 |  |
+| Garoa | 0 |  |
+| Trocado | 0 |  |
+| Maratona | 0 |  |
+| Chalana | 0 |  |
+| Carreto | 0 |  |
+| Recreio | 0 | Palavra comum. |
+| Espigão | 0 |  |
+| 48X | 0 |  |
+| Turmalina Seis Bocas | 0 |  |
 
 Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Interlagos (Willys), Jangada (Simca), Combo (Opel), Penta (motores Volvo). **Spectra**, que o Victor pensou para o Vectra, é um Kia de verdade: precisa de outro nome.
 
@@ -122,3 +132,13 @@ Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Inte
 - **Cruzado** (Toyota Yaris Cross (Brasil)): https://www.mixvale.com.br/2025/07/04/novo-vw-tera-enfrenta-toyota-yaris-cross-disputa-acirrada-entre-suvs-compactos/ https://www.autoevolution.com/cars/toyota-yaris-cross-2020.html
 - **Garrote** (Fiat Toro (2022)): https://www.webmotors.com.br/fiat/toro/2025 https://www.mobiauto.com.br/catalogo/carros/fiat/toro/2025/endurance-1-3-turbo-270
 - **Agroluxo** (Toyota Hilux (2020)): https://www.autoevolution.com/cars/toyota-hilux-double-cab-2020.html
+- **Merreca** (Renault Kwid): https://www.autoevolution.com/cars/renault-kwid-2015.html
+- **Garoa** (VW Nivus): https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/ https://www.autoevolution.com/cars/volkswagen-nivus-2020.html
+- **Trocado** (Fiat Fiorino (2014)): https://carrolens.com.br/veiculos/fiat-fiorino-2025-endurance-evo-1-4-flex-8v-2p https://guiacarros.com.br/ficha-carro/fiat-fiorino-furgao-endurance-14-2025
+- **Maratona** (Mercedes Sprinter (furgão, 2019)): https://www.mobiauto.com.br/catalogo/carros/mercedes-benz/sprinter/2016/furgao-311-cdi-street-9m https://www.mobiauto.com.br/catalogo/carros/mercedes-benz/sprinter/2019/furgao-313-cdi-street-9m
+- **Chalana** (VW Saveiro cabine simples (2020)): https://lista.mercadolivre.com.br/veiculos/carros-caminhonetes/catalogo/volkswagen/saveiro/2020/ https://www.webmotors.com.br/volkswagen/saveiro/2020 https://www.mobiauto.com.br/catalogo/carros/volkswagen/saveiro/2020/robust-1.6-msi-cd-flex
+- **Carreto** (VW Delivery 9.170): https://vwcamionesybuses.com.pa/wp-content/uploads/2024/04/Delivery-9170-Espanhol-WEB.pdf https://www.olhonocarro.com.br/catalogo/resultado-ficha-tecnica/VOLKSWAGEN_9-170_2021_DELIVERY%202P%20(DIESEL)(E5)_dcc81adfa6801b/ https://torquezonemotogarage.com/caminhoes/ficha-tecnica-de-volkswagen-delivery-9-170-ano-2021/
+- **Recreio** (Renault Master escolar): sem ficha encontrada, medidas estimadas
+- **Espigão** (Nissan Skyline GT-R R34): https://www.autoevolution.com/cars/nissan-skyline-gt-r-v-spec-r34-1999.html
+- **48X** (BMW 330Ci E46): https://www.autoevolution.com/cars/bmw-3-series-coupe-e46-2003.html
+- **Turmalina Seis Bocas** (GM Opala SS cupê (1976 a 1980)): https://jkcarros.com.br/ficha-tecnica-carros-opala-comodoro-coupe-4100-ano-1979/ https://classicmoto.rs/news/chevrolet-opala-por-que-este-ja-foi-o-carro-mais-desejado-do-brasil-20250423.html
