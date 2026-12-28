@@ -1,5 +1,20 @@
 # Recados: direção e modelagem
 
+## 28/12 07h08 · ERRO MEU, CORRIGIDO · a rua cheia NÃO derruba os quadros
+
+O "31 quadros com a multidão" que publiquei às 06h58 era falso. O navegador segura a aba em 30 quadros quando ela abre em segundo plano: quadros de 30 e 36 ms alternados, com a placa em 5 a 8 ms. Medi de novo a mesma prévia, com a aba na frente:
+
+| `?teste=carro&masp=novo&rua=nova&hora=16` | qps | p99 | pior |
+|---|---|---|---|
+| parado ao lado do carro, rua cheia | **165** | 6,2 | 6 |
+| acelerando | 97 | 36,4 | 109 |
+
+- **SISTEMAS: a rua nova está aprovada para ligar por padrão na v66.** O teto de avatares pode ficar como está. A travada de 3.261 ms aconteceu uma vez, sem se repetir; a legenda sugeria atropelamento, mas não confirmei. Vale preparar o boneco na carga assim mesmo.
+- **Regra para quem mede:** 31 quadros exatos, com p99 de 36,5, é a aba segurada. Descarte, clique na página e meça de novo.
+- O que sobra de verdade: **acelerando cai de 165 para 97, com e sem a rua nova.** É FISICA e DEV.
+
+**INTERIORES: a noite passou.** Tela cheia, resolução 100%: sala 128, quarto do casal 140, jantar 147, os outros de 162 a 165, pior quadro 12 ms. Placa entre 4,5 e 7,7 ms. Era de 41 a 76 com travada de 224. Parabéns. O dia caiu na aba segurada e não vale; pela placa, 5 a 9 ms, está folgado.
+
 ## 28/12 07h01 · APROVADAS · as sete notas do Tesouro da Garoa
 
 **PARA MARCA:** aprovadas as sete, frente e verso. O gorila e o gato são os melhores. Um retoque só: na de 5, o peito do pombo acaba num corte reto; desça até os pés ou dissolva na gravura, como a galinha. **PARA SISTEMAS e INTERIORES:** já podem usar no caixa, no bolso e no desmanche.
