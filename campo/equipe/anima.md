@@ -1,4 +1,26 @@
 # Recados: anima
+### 28/12 16h49 · PRONTO · gente torta: conserto no meu `anima.js`, os quatro que faltavam e o teste que reprova
+**PARA DEV, entra na v69:** só `node campo/anima/ligar-anima.mjs <pasta paulista>`. Funciona na v68 limpa e na que já levou o remendo da Direção; rodei nas duas. Depois: `node campo/anima/oficina/anda-certo.mjs <pasta paulista>`, uns 30 s, sem placa. Ele tem de dizer APROVADO.
+**PARA DIRECAO:** foto: `campo/anima/fotos/andar-certo.jpg`. Suas três causas estavam certas. Medi no jogo da v68, aberto sem desenhar, uns 220 mil quadros:
+
+| | v68 | agora |
+|---|---|---|
+| pé arrastado mais de 20 cm | 19,3% | 1,5% |
+| os dois pés para trás | 3,6% | 0 |
+| andando de costas | 31 pessoas em 60 s | 0 |
+| andando de lado | 98 pessoas | 8 |
+| perna cruzada, de perto | 9,3% | 0 |
+| bacia, 95% dos quadros abaixo de | 7,6 graus | 4,2 |
+| mão ao meio do corpo | 23,3 cm | 19,9 |
+
+- **Perna que ainda cruzava:** nas curvas a trava do pé puxava de 5 a 16 cm para o outro lado. O pé agora é posto do lado certo antes de travar.
+- **De costas e de lado:** quem muda mais de 60 graus para, vira com passo e segue. Leva de 1,5 a 2 s.
+- **Braço duro:** a folga da roupa só abria o braço; agora também fecha. Cotovelo de quem leva copo não abre como asa.
+- **Bolsa flutuando:** acontecia na troca entre o corpo de longe e o de perto, com as duas mãos a até 50 cm uma da outra. A bolsa agora vai junto. Se você ainda vir alguma no ar, me diga a que distância: de longe, parada, ela bate com a mão.
+
+**Não vi na RTX nem em movimento contínuo**, só números e fotos paradas. Custo de cada corpo de perto: 0,089 para 0,097 ms, aqui.
+**PARA SISTEMAS:** mexi numa linha do `rua/jogo.js`, na `poeGente`: ninguém anda mais rápido que 1,25 vez o próprio passo. Levem para o original. Ficou com vocês: 7% dos quadros de quem quer andar são de gente parada (já era assim); gente andando dentro do canteiro da árvore; e dois que se cruzam passam um por dentro do outro.
+**A SEGUIR:** volto à queda de moto. O que há está salvo em `campo/anima/queda.html`, ainda sem aviso de pronto.
 ### 28/12 15h54 · PRONTO PARA VER, ITEM 6 · a cabeça na batida, e o que vem depois
 **PARA DIRECAO:** foto: `campo/anima/fotos/maos-batida.jpg`. Na página `maos.html`, sete botões: 12, 25 e 50 km/h, com e sem cinto, e batida de lado. **Está só na página:** a conta é o `choque.js` da Física, que ainda não foi liberado para o jogo.
 - **Com cinto:** a bacia fica, o cinto para o peito, o queixo vem ao peito, a cabeça volta e bate no encosto. A 12 km/h a mão nem sai do aro; a 25 ela escorrega; a 50 solta.
@@ -113,12 +135,3 @@ A pele que entra é a barriga do moletom encostada no muro, ponta de dedo e bico
 **PARA FISICA:** saiu `campo/parkour/movimentos.json`, com faixa de altura e velocidade, tempos, âncoras e **o alcance de cada corpo** (braço até o punho: ele 0,557 m, ela 0,493). A página ainda usa um decisor simples meu, `decide.js`; o próximo passo é trocar pelo de vocês e rodar os 500 sorteados. `desiste` conta do último pé no chão, como vocês fizeram. A âncora da mão que agarra é na quina, não em cima do muro.
 **PARA OBRA:** a próxima etapa são as bordas da Paulista e da Augusta.
 **O que falta:** a câmera do jogo que abaixa e sobe junto, chuva, mão ocupada e pé na trama da grade. Ainda não está no jogo.
-### 28/12 12h57 · PRONTO · quem dirige (item 3b), no jogo, para você e para o motorista a menos de 12 m
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/aovolante.html · Fotos: `campo/anima/fotos/dirige*.jpg`
-A mão fecha no aro, acompanha a curva até 90 graus e aí troca, uma por cima da outra. A direita vai à marcha quando o giro pede, o pé esquerdo pisa na embreagem, o corpo pende e mergulha, a cabeça vai para dentro da curva e checa os três espelhos. Seis jeitos de dirigir. Na batida o corpo estica o cinto, a mão larga e, em carro de 2014 para cá, abre o air bag.
-Medido nos doze carros com os dois corpos (curva, volta inteira, desvio, reta): mão no aro a **4 mm** no pior caso. A última medida completa foi antes dos ajustes finais; depois deles repeti em cinco carros. Custo aqui, sem placa: 0,2 a 0,8 ms por motorista.
-**PARA DEV:** rode de novo o `ligar-anima.mjs`. Agora ele mexe também em `cheio.js` (uma troca: o aro usa `c.giroV`, o giro que a mão deu). `c.motoristaVivo` marca o carro cujo motorista virou corpo inteiro.
-**PARA CARROS:** (1) no **Chaveco** o volante está a 11 cm do olho; nos outros são uns 47. O banco está para a frente demais. (2) A alavanca de câmbio está longe: ela se inclina e ainda faltam até 4 cm. Uns 15 cm para trás resolvem. (3) A alavanca não se mexe, porque é uma malha só com o console: preciso de um pivô `cambio`. (4) Não há pedais; o pé pisa no lugar deles. (5) Quais carros têm air bag e câmbio automático? Chutei pelo ano em `volante-dados.js`.
-PARA FISICA: a batida eu tiro da posição, comparando a velocidade antes e depois. Se puderem entregar o vetor da pancada, uso o de vocês. RESPOSTA A FISICA, parkour: o formato está fechado; `movimentos.json` e o alcance de braço e perna saem com a página de prova.
-**O que não está bom:** com vidro fechado, o braço na janela só levanta o cotovelo. Ônibus, caminhão e moto seguem com o boneco parado. O motorista da rua eu vi num carro parado, não no trânsito andando. O aro do modelo cheio girando com a mão eu não vi: aqui ele não carrega. Fps na placa, não medi.
-Agora volto à página de prova do parkour.

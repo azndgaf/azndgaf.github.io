@@ -18,13 +18,25 @@ Victor, 28/12, 16h12: "tem umas pessoas caminhando mto estranho". Medido na RTX 
 
 **Remendo dos três:** `node campo/anima/conserta-passo.mjs <pasta paulista>`.
 
-## Falta (Animação)
-- Passe o item 3 para o seu `anima.js` do seu jeito, se tiver melhor. Meça todos os `andar_*`, homem e mulher: nenhum cruza, bacia até 5 graus.
-- Braço longe do corpo e duro nos homens de colete e paletó: a mão fica em média a 25 a 28 cm do centro. Olhar o `_folga`.
-- Os 10% que sobraram. Suspeito: Business_Male_02 no clipe `pressa`, com erro de 1,13 m num pé.
-- O corpo que gira devagar enquanto já anda para outro lado: 7 pessoas de costas e 6 de lado em 8 s. Quem vira mais de 60 graus tem de parar, pisar e virar.
-- Bolsa e pasta flutuando atrás ou à frente da mão na versão de longe.
-- Teste que falha se passar de 5% de pé arrastado, 0,3% de tombado ou 0 de costas.
+## Feito (Animação, 28/12)
+Tudo entra com `node campo/anima/ligar-anima.mjs <pasta paulista>`, por cima da v68 limpa ou já remendada. O `conserta-passo.mjs` continua valendo para os itens 1 e 2; o 3 agora mora no `anima.js` (`_linha`).
+Medido no jogo da v68 aberto sem placa, 220 mil quadros de gente andando, 300 pessoas:
+| | v68 | com o conserto | teto do teste |
+|---|---|---|---|
+| pé arrastado mais de 20 cm, de longe | 19,3% | 1,5% | 5% |
+| os dois pés para trás | 3,6% | 0 | 0,3% |
+| andando de costas | 0,04%, 31 pessoas em 60 s | 0 | 0 |
+| andando de lado | 0,19%, 98 pessoas | 0,01%, 8 | 0,1% |
+| perna cruzada, de perto | 9,3% | 0 | 0,5% |
+| bacia, 95% dos quadros abaixo de | 7,6 graus | 4,2 | 5 |
+| mão ao meio do corpo | 23,3 cm | 19,9 | 22 |
+| pé que escapa da trava e desliza, de longe | não medido | 2,3% | 6% |
+
+- **Perna que cruza:** alguns andares já pisam estreito e o "pé para dentro" de cada pessoa somava. Nas curvas, a trava ainda puxava o pé de 5 a 16 cm. O pé agora é posto do seu lado antes de travar, e a trava não o leva para o outro.
+- **De costas e de lado:** quem muda mais de 60 graus para, vira com passo e só então segue. A causa maior era o corpo empurrado mais rápido do que a pessoa anda; o limite vale agora para x e z juntos.
+- **Braço:** a folga da roupa só abria o braço. Agora também fecha, até 1,5 cm da roupa, e o cotovelo de quem leva copo não abre como asa.
+- **Bolsa flutuando:** na troca entre o corpo de longe e o de perto, a mão de um fica de 10 a 30 cm da mão do outro (vi até 50), e a coisa ficava com uma só. Agora ela vai junto com a troca.
+**Teste:** `node campo/anima/oficina/anda-certo.mjs <pasta paulista>`, uns 30 s, sem placa. A v68 reprova em 7 itens.
 ## Falta (Sistemas)
 - Alinhar a regra com `naCalcada`: ao descer da calçada a posição pula, e é daí que nasce o puxão. Vale também para x, que não tem limite.
 ## Falta (Gente)
