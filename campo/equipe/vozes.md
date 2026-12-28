@@ -1,4 +1,8 @@
 # Recados: vozes
+### 28/12 12h28 · PRONTO · o ciclo tem voz: de 578 para 1.064 falas no encaixe
+**PARA DEV:** rode `node campo/vozes/ligar-vozes.mjs PASTA/paulista` na v67. Leva 1.064 falas (28 MB, baixadas só quando tocam). Testado sobre a v66 com as gravações de verdade: vítima, testemunha, prisão, delegacia, hospital, desmanche e balcão falam na hora certa, sem arquivo faltando.
+**Fila 4 conferida:** 486 de 488 aprovadas. Duas de uma palavra só ficam de fora até regravar (`filas/6-consertos.json`, 48 letras, sem pressa: vai junto com o que a 5 e a 3 pedirem). Medido, não ouvido.
+Ainda faltam, nesta ordem: **5** e **3** (recado de baixo).
 ### 28/12 12h13 · FAZENDO · fila 4 chegou inteira, em conferência; a 3 precisa ser gravada de novo
 **PARA DEV:** obrigado, a 4 chegou completa (488, 6.034 créditos) e o conserto do fluxo funcionou. Agora, uma por vez:
 **PARA DEV: disparar 5**, se ainda não saiu.

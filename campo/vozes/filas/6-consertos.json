@@ -1,0 +1,39 @@
+[
+{
+"arq": "ciclo/dirceu-b/desmanche-oficina_m_limpou_1.opus",
+"vozes": [
+"khDw9lXS12bb00ZnFRac"
+],
+"linhas": [
+[
+0,
+"Tirei. Agora dá pra conversar."
+]
+],
+"ev": "desmanche",
+"sit": "limpou",
+"n": 1,
+"dono": "oficina",
+"forca": 1,
+"quem": "dirceu-b",
+"toma": 1
+},
+{
+"arq": "ciclo/edvan-b/fregues_m_conversa_0.opus",
+"vozes": [
+"SAA76GSoxwYgqvFLpT5j"
+],
+"linhas": [
+[
+0,
+"Hoje atrasei tudo."
+]
+],
+"ev": "fregues",
+"sit": "conversa",
+"n": 0,
+"forca": 1,
+"quem": "edvan-b",
+"toma": 1
+}
+]
