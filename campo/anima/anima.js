@@ -10,13 +10,16 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, suave = (t) => { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }, volta = (a) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI, lim = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------- clipes ----------
+const bufO = [0, 0, 0, 1];
 class Clipe { // leitura direta das trilhas: dá para misturar por osso, sem criar objeto por quadro
-  constructor(c, ficha){ this.nome = c.name; this.dur = c.duration; this.ficha = ficha || {}; this.t = {}; this.pos = null; for (const k of c.tracks){ const i = k.name.lastIndexOf('.'), o = k.name.slice(0, i); if (k.name.endsWith('.quaternion')) this.t[o] = k; else if (o === 'Bip01') this.pos = k; } }
+  constructor(c, ficha){ this.nome = c.name; this.dur = c.duration; this.ficha = ficha || {}; this.t = {}; this.obj = {}; this.pos = null; for (const k of c.tracks){ const i = k.name.lastIndexOf('.'), o = k.name.slice(0, i); if (o.startsWith('obj_')) (this.obj[o.slice(4)] ||= {})[k.name.endsWith('.quaternion') ? 'q' : 'p'] = k; else if (k.name.endsWith('.quaternion')) this.t[o] = k; else if (o === 'Bip01') this.pos = k; } }
   static acha(T, t){ let a = 0, b = T.length - 1; if (b < 1 || t <= T[0]) return 0; if (t >= T[b]) return b; while (b - a > 1){ const m = (a + b) >> 1; if (T[m] <= t) a = m; else b = m; } return a; }
+  // objeto da cena (arma, bolsa, sacola...) no referencial da cena
+  leObj(nome, t, p, q){ const o = this.obj[nome]; if (!o) return false; const L = (k, n, saida) => { const T = k.times, v = k.values, a = Clipe.acha(T, t), b = Math.min(T.length - 1, a + 1), u = b > a ? lim((t - T[a]) / (T[b] - T[a]), 0, 1) : 0; if (n === 4) Qt.slerpFlat(saida, 0, v, a * 4, v, b * 4, u); else for (let e = 0; e < 3; e++) saida[e] = v[a * 3 + e] + (v[b * 3 + e] - v[a * 3 + e]) * u; }; L(o.p, 3, bufO); p.fromArray(bufO); L(o.q, 4, bufO); q.fromArray(bufO); return true; }
   le(ossos, t, q, p, passo = 1){ for (let i = 0; i < ossos.length; i += 1){ const k = this.t[ossos[i]]; if (!k) continue; const T = k.times, v = k.values, a = Clipe.acha(T, t), o = i * 4; if (a >= T.length - 1){ for (let e = 0; e < 4; e++) q[o + e] = v[a * 4 + e]; continue; } Qt.slerpFlat(q, o, v, a * 4, v, a * 4 + 4, lim((t - T[a]) / (T[a + 1] - T[a]), 0, 1)); }
     if (p && this.pos){ const T = this.pos.times, v = this.pos.values, a = Clipe.acha(T, t), b = Math.min(T.length - 1, a + 1), u = b > a ? lim((t - T[a]) / (T[b] - T[a]), 0, 1) : 0; for (let e = 0; e < 3; e++) p[e] = v[a * 3 + e] + (v[b * 3 + e] - v[a * 3 + e]) * u; } }
 }
-export async function abreBanco(dir, { partes = ['base', 'roubo'] } = {}){ const gl = new GLTFLoader(), fichas = await (await fetch(dir + 'clipes.json')).json(), b = { m: {}, f: {}, fichas }; await Promise.all(partes.flatMap((p) => ['m', 'f'].map(async (s) => { const g = await gl.loadAsync(`${dir}${p}-${s}.glb`), F = fichas[`${p}-${s}`] || {}; for (const c of g.animations) b[s][c.name] = new Clipe(c, F[c.name]); }))); return b; }
+export async function abreBanco(dir, { partes = ['base', 'roubo', 'carga'] } = {}){ const gl = new GLTFLoader(), fichas = await (await fetch(dir + 'clipes.json')).json(), b = { m: {}, f: {}, fichas }; await Promise.all(partes.flatMap((p) => ['m', 'f'].map(async (s) => { const g = await gl.loadAsync(`${dir}${p}-${s}.glb`), F = fichas[`${p}-${s}`] || {}; for (const c of g.animations) b[s][c.name] = new Clipe(c, F[c.name]); }))); return b; }
 
 // ---------- alcance de dois ossos ----------
 const a1 = new V3(), a2 = new V3(), a3 = new V3(), d1 = new V3(), d2 = new V3(), pl = new V3(), q1 = new Qt(), q2 = new Qt(), q3 = new Qt();
@@ -102,3 +105,19 @@ export function novoRoubo(banco, { carro, ladrao, vitima = null, cena = null, av
     // câmera de fora: acompanha pela diagonal de trás e termina atrás do carro; nos eixos do carro
     camera3(pos, alvo){ const k = suave((t - F.toma + 1.2) / 2.2), a = suave(t / 1.2); pos.set(3.5 - .5 * a - 2.7 * k, 1.75 + .25 * k, -2.5 + .5 * a - 3.4 * k); alvo.set(.95 - .8 * k, 1.0, -.1 + 1.2 * k); pos.applyQuaternion(carro.raiz.quaternion).add(carro.raiz.position); alvo.applyQuaternion(carro.raiz.quaternion).add(carro.raiz.position); } };
   return r; }
+
+// ---------- cena com objeto e móvel (porta-malas, loja, casa) ----------
+// raiz: Object3D do referencial da cena (o carro nas de porta-malas; nas outras, o ponto onde a pessoa começa, de frente para +Z).
+// objetos: { arma: Object3D, ... }: seguem a trilha e ficam onde a cena os deixar. desvio(alvo) -> Vector3: quanto o seu ponto difere do padrão (encaixe da ficha), no referencial da cena.
+export function novaCena(banco, { ator, nome, raiz, objetos = {}, desvio = null, aviso = () => {}, aoFim = null }){
+  const c = ator.C[nome]; if (!c) return null; const F = c.ficha, ev = [...(F.eventos || [])].sort((a, b) => a[0] - b[0]), CT = F.contatos || [], P = new V3(), q = new Qt(), D = {}, W = new V3(); let t = 0, ie = 0; ator.quebra(.3); const des = (a) => (D[a] ||= (desvio && desvio(a)) || new V3());
+  // o objeto só se afasta da trilha perto de onde pousa ou de onde é pego; na mão ele volta para a mão
+  const pesoO = (o) => { if (F.solta && F.solta[o] !== undefined) return suave((t - F.solta[o] + .7) / .7); if (F.pega && F.pega[o] !== undefined) return 1 - suave((t - F.pega[o]) / .7); return 1; };
+  const r = { nome, ficha: F, tampa: 0, folha: 0, pronto: false, get t(){ return t; }, vaiPara(x){ t = x; ie = ev.findIndex((e) => e[0] >= t); if (ie < 0) ie = ev.length; r.pronto = false; r._quadro(0); },
+    _quadro(dt){ const x = F.laco ? t % c.dur : Math.min(t, c.dur); if (F.tampa) r.tampa = linear(F.tampa, x) * Math.PI / 180; if (F.folha) r.folha = linear(F.folha, x) * Math.PI / 180; raiz.updateWorldMatrix(true, false); ator.rig.position.setFromMatrixPosition(raiz.matrixWorld); raiz.getWorldQuaternion(ator.rig.quaternion); ator.temAlvo = true; ator.mao('L', null); ator.mao('R', null); ator.pose(nome, t, dt);
+      for (const o in objetos) if (objetos[o] && c.leObj(o, x, P, q)){ const k = pesoO(o); if (desvio) P.addScaledVector(des(o), k); objetos[o].position.copy(P).applyMatrix4(raiz.matrixWorld); objetos[o].quaternion.copy(q).premultiply(raiz.getWorldQuaternion(q2)); objetos[o].updateMatrixWorld(true); }
+      if (desvio) for (const k of CT){ const w = suave((x - k.de + .25) / .25) * suave((k.ate + .25 - x) / .25) * (F.solta?.[k.alvo] !== undefined || F.pega?.[k.alvo] !== undefined ? pesoO(k.alvo) : 1); if (w <= 0) continue; const d = des(k.alvo); if (d.lengthSq() < 1e-6) continue; const h = ator.O(k.mao + '_Hand'); W.copy(d).multiplyScalar(w).applyQuaternion(raiz.getWorldQuaternion(q1)).add(h.getWorldPosition(a1)); const g = h.getWorldQuaternion(new Qt()); alcanca(ator.O(k.mao + '_UpperArm'), ator.O(k.mao + '_Forearm'), h, W); h.parent.getWorldQuaternion(q3); h.quaternion.copy(q3.invert().multiply(g)); h.updateMatrixWorld(true); } },
+    passo(dt){ if (r.pronto) return r; t += dt; while (ie < ev.length && ev[ie][0] <= t){ aviso({ tipo: ev[ie][1], t: ev[ie][0] }); ie++; } r._quadro(dt); if (!F.laco && t >= c.dur){ r.pronto = true; ator.quebra(.25); if (aoFim) aoFim(r); } return r; } };
+  return r; }
+// objeto preso ao corpo em laço (arma nas costas, bolsa, sacola): pendura no osso certo. Devolve o que pendurou, para tirar depois
+export function prende(ator, nomeClipe, objetos){ const F = (ator.C[nomeClipe] || {}).ficha; if (!F || !F.prende) return []; const out = []; for (const o in F.prende){ const p = F.prende[o], x = objetos[o]; if (!x || !p.p) continue; ator.rig.getObjectByName(p.osso.replace(/ /g, '_')).add(x); x.position.fromArray(p.p); x.quaternion.fromArray(p.q); out.push(x); } return out; }

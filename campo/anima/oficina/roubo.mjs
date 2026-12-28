@@ -8,10 +8,10 @@ import { RB, CMU, avatar, cicloRb } from './base.mjs';
 const FPS = 30, SAI = new URL('../clipes/', import.meta.url).pathname;
 // mão por trechos: [t0, t1, estado ou função(t), tipo da ida]. Entre os trechos a mão viaja; 'soco' acelera até o fim, 'pega' chega macio
 // estado com "r": posição relativa ao ombro, nos eixos do peito (x para fora do corpo, y cima, z frente), e direções também do peito
-const est = (e, t, c) => { let x = typeof e === 'function' ? e(t) : e; if (x.r && c){ const m = (v) => Q.v(c.R, [v[0] * c.s, v[1], v[2]]); x = { ...x, p: V.s(c.o, m(x.r)), f: m(x.f), n: m(x.n), polo: x.polo && m(x.polo) }; } if (c && x.p && !x.polo) x = { ...x, polo: Q.v(c.R, V.u([c.s * .55, -.8, -.45])) }; return x; };
+export const est = (e, t, c) => { let x = typeof e === 'function' ? e(t, c) : e; if (x.r && c){ const m = (v) => Q.v(c.R, [v[0] * c.s, v[1], v[2]]); x = { ...x, p: V.s(c.o, m(x.r)), f: m(x.f), n: m(x.n), polo: x.polo && m(x.polo) }; } if (c && x.p && !x.polo) x = { ...x, polo: Q.v(c.R, V.u([c.s * .55, -.8, -.45])) }; return x; };
 export function maos(K){ return (t, c) => { let i = K.findIndex((k) => t <= k[1]); if (i < 0) i = K.length - 1; const a = K[i]; if (t >= a[0] || i === 0) return est(a[2], t, c); const b = K[i - 1], u = (t - b[1]) / (a[0] - b[1]), s = a[3] === 'soco' ? Math.pow(u, 1.9) : a[3] === 'volta' ? 1 - Math.pow(1 - u, 2.2) : suave(u), x = est(b[2], b[1], c), y = est(a[2], t, c), g = (z) => (Array.isArray(z.g) ? z.g : [z.g ?? .3, z.g ?? .3, z.g ?? .3, z.g ?? .3, z.g ?? .3]);
   if (!x.p && !y.p) return { w: 0 }; const px = x.p || y.p, py = y.p || x.p; let p = V.m(px, py, s); const D = V.l(V.d(py, px)); if (a[4]) p = V.s(p, V.k(a[4], Math.sin(Math.PI * s))); const fx = x.f || y.f, fy = y.f || x.f, nx = x.n || y.n, ny = y.n || x.n; return { p, f: V.u(V.s(V.m(fx, fy, s), [1e-4, 2e-4, 0])), n: V.u(V.s(V.m(nx, ny, s), [2e-4, 0, 1e-4])), g: g(x).map((q, j) => q + (g(y)[j] - q) * s), w: (x.w ?? 1) + ((y.w ?? 1) - (x.w ?? 1)) * s, polo: x.polo && y.polo ? V.u(V.m(x.polo, y.polo, s)) : x.polo || y.polo }; }; }
-const LIVRE = { w: 0 };
+export const LIVRE = { w: 0 };
 // ponto preso ao corpo de alguém: osso + deslocamento medido em pé de frente
 const presoEm = (E, W, osso, d) => { const R = Q.m(W.q[osso], Q.i(E.rep.q[osso])); return { p: V.s(W.p[osso], Q.v(R, d)), R }; };
 // pancadas: [t, {cab, col, bac}, força]; sobe em 2 quadros e volta com mola
@@ -20,8 +20,8 @@ const golpe = (L, k) => (t) => { let r = [0, 0, 0]; for (const [t0, g, dur = .55
 const RAIO = (E) => [[0, .105], [E.B.c2, .11], [E.B.cab, .085], [E.B.L.perna, .055], [E.B.R.perna, .055], [E.B.L.ante, .042], [E.B.R.ante, .042], [E.B.L.mao, .028], [E.B.R.mao, .028], [E.B.L.pe, .05], [E.B.R.pe, .05], [E.B.L.dedo, .02], [E.B.R.dedo, .02]];
 function fora(E, f){ const W = E.mundo(f); let d = 0; for (const [o, r] of RAIO(E)) d = Math.max(d, r - W.p[o][1]); if (d > 0) f.p = [f.p[0], f.p[1] + d, f.p[2]]; return f; }
 // tira a quina de um quadro só, sem amolecer o golpe
-const macio = (E, c, sig = .62) => alisa(E, c, [...Array(E.n).keys()].filter((i) => !/Eye|M[A-Z]|Lip|Cheek|Foot|Toe|Calf|Thigh/.test(E.nomes[i])), sig);
-const roda = (N, fn) => { const f = []; for (let k = 0; k <= N; k++) f.push(fn(k / FPS)); return { fps: FPS, f }; };
+export const macio = (E, c, sig = .62) => alisa(E, c, [...Array(E.n).keys()].filter((i) => !/Eye|M[A-Z]|Lip|Cheek|Foot|Toe|Calf|Thigh/.test(E.nomes[i])), sig);
+export const roda = (N, fn) => { const f = []; for (let k = 0; k <= N; k++) f.push(fn(k / FPS)); return { fps: FPS, f }; };
 
 // ---------- motorista sentado ----------
 export const QUADRIL = { m: [.345, .52, -.075], f: [.345, .545, -.045] }, RECL = { m: -23, f: -20 };
@@ -49,10 +49,10 @@ function abre(ta, ang){ const mac = (t) => { const a = ang(t), r = portaQ(a); re
 
 const cx = (a, b, ta) => [...a, ...b.filter((k) => k[0] >= ta)];
 // ---------- monta o ladrão ----------
-function ladrao(E, s, D, base, k, extra = {}){ const N = Math.round(D * FPS), bac = curva(k.bac), gir = curva(k.gir), col = curva(k.col), cab = curva(k.cab || [0, 0, 0]), ol = curva(k.olhar), ow = curva(k.olharW || [[0, .85]]), mL = maos(k.mL), mR = maos(k.mR), pL = pisa(k.pL), pR = pisa(k.pR), wb = curva(k.wb || [[0, .6]]);
+export function ladrao(E, s, D, base, k, extra = {}){ const N = Math.round(D * FPS), bac = curva(k.bac), gir = curva(k.gir), col = curva(k.col), cab = curva(k.cab || [0, 0, 0]), ol = curva(k.olhar), ow = curva(k.olharW || [[0, .85]]), mL = maos(k.mL), mR = maos(k.mR), pL = pisa(k.pL), pR = pisa(k.pR), wb = curva(k.wb || [[0, .6]]);
   const alt = E.rep.p[0][1] / .895, aj = Array.from({ length: N + 1 }, () => [0, 0, 0]); let c;
   // mão que não alcança puxa o corpo: a falta vira um passo de aproximação macio, em três voltas
-  for (let it = 0; it < 6; it++){ c = roda(N, (t) => { const b0 = bac(t), b = V.s(b0, aj[Math.round(t * FPS)]); if (t < extra.chega) b[0] = Math.max(b[0], Math.min(b0[0], 1.10)); const emPe = entre(b[1], .62, .86); return posa(E, { base: amostra(base, (t + 1) % (dur(base) - 1)), wb: wb(t), bac: [b[0], b[1] * (1 + (alt - 1) * emPe), b[2]], gir: gir(t), col: col(t), cab: cab(t), olhar: ol(t), olharW: ow(t), mL: (c) => mL(t, c), mR: (c) => mR(t, c), pL: pL(t), pR: pR(t), fixo: b[1] < .62 }); });
+  for (let it = 0; it < 6; it++){ c = roda(N, (t) => { const b0 = bac(t), b = V.s(b0, aj[Math.round(t * FPS)]); if (t < extra.chega) b[0] = Math.max(b[0], Math.min(b0[0], 1.10)); const emPe = entre(b[1], .62, .86); return posa(E, { base: amostra(base, (t + 1) % (dur(base) - 1)), wb: wb(t), bac: [b[0], b[1] * (1 + (alt - 1) * emPe), b[2]], gir: gir(t), col: col(t), cab: cab(t), olhar: ol(t), olharW: ow(t), mL: (c) => mL(t, c), mR: (c) => mR(t, c), pL: pL(t), pR: pR(t), fixo: b[1] < .62 || extra.fixo }); });
     if (it === 5 || !extra.chega) break; const F = c.f.map((f, i) => (i / FPS > extra.chega ? [0, 0, 0] : V.l(f.fm.L) > V.l(f.fm.R) ? f.fm.L : f.fm.R)), S = 3; F.forEach((_, i) => { let m = [0, 0, 0], w = 0; for (let d = -10; d <= 10; d++){ const x = F[Math.max(0, Math.min(N, i + d))], q = Math.exp(-d * d / (2 * S * S)) * (V.l(x) > .001 ? 1 : .2); m = V.s(m, V.k(x, q)); w += q; } m = V.k(m, 1.1 / w); aj[i] = V.s(aj[i], [m[0], m[1] * .15, m[2]]); }); }
   return macio(E, c); }
 
@@ -64,7 +64,7 @@ const agarra = (Ev, cv, q, f, n, g = .88, rec = .03) => (t) => { const W = Ev.mu
 
 
 // gestos do braço, relativos ao ombro
-const GUARDA = { r: [-.06, -.13, .27], f: V.u([-.25, .85, .45]), n: V.u([-.8, .1, -.5]), g: .92, polo: V.u([.45, -.85, .1]) }, ARMA = { r: [.05, -.12, .12], f: V.u([-.2, .55, .8]), n: V.u([-.75, -.3, .3]), g: 1, polo: V.u([.55, -.5, -.75]) }, SUSTO = { r: [-.10, .02, .26], f: V.u([-.35, .9, .15]), n: V.u([-.1, -.1, 1]), g: .3, polo: V.u([.7, -.7, .1]) }, COLO = { r: [-.05, -.42, .20], f: V.u([-.3, -.6, .75]), n: V.u([-.2, -.7, -.6]), g: .35, polo: V.u([.5, -.6, -.6]) }, RENDE = { r: [.16, .20, .12], f: V.u([.05, 1, .05]), n: V.u([-.1, 0, 1]), g: .12, polo: V.u([.75, -.65, 0]) }, FRENTE = { r: [-.04, -.10, .44], f: V.u([-.1, -.15, .95]), n: V.u([0, -.95, .3]), g: .15, polo: V.u([.6, -.7, -.2]) };
+export const GUARDA = { r: [-.06, -.13, .27], f: V.u([-.25, .85, .45]), n: V.u([-.8, .1, -.5]), g: .92, polo: V.u([.45, -.85, .1]) }, ARMA = { r: [.05, -.12, .12], f: V.u([-.2, .55, .8]), n: V.u([-.75, -.3, .3]), g: 1, polo: V.u([.55, -.5, -.75]) }, SUSTO = { r: [-.10, .02, .26], f: V.u([-.35, .9, .15]), n: V.u([-.1, -.1, 1]), g: .3, polo: V.u([.7, -.7, .1]) }, COLO = { r: [-.05, -.42, .20], f: V.u([-.3, -.6, .75]), n: V.u([-.2, -.7, -.6]), g: .35, polo: V.u([.5, -.6, -.6]) }, RENDE = { r: [.16, .20, .12], f: V.u([.05, 1, .05]), n: V.u([-.1, 0, 1]), g: .12, polo: V.u([.75, -.65, 0]) }, FRENTE = { r: [-.04, -.10, .44], f: V.u([-.1, -.15, .95]), n: V.u([0, -.95, .3]), g: .15, polo: V.u([.6, -.7, -.2]) };
 
 // ---------- vítima arrancada do banco e jogada no chão: do puxão (tp) à queda (ts + 0,5), seguindo na captura de levantar ----------
 function arrancada(EV, sV, bV, CAP, { tp, ts, gt, gc, mole = () => 0, mL, mR, olV, olW, pre = () => [0, 0, 0], preG = () => [0, 0, 0], queda = 'lado', solta = 0 }){
@@ -169,7 +169,7 @@ export function cenas(sL, sV, ES, BASE, CAP){ // k_pegas: alvos das mãos do lad
   { const T = 10, bs = laco(EL, corta(BASE[sL].sentado, 4, 4 + T + .6), { mistura: .6 }), ol = curva([[0, [.2, 1.15, 9]], [2.2, [.2, 1.15, 9]], [2.5, [-.05, 1.30, .45]], [3.0, [-.05, 1.30, .45]], [3.3, [.2, 1.15, 9]], [6.2, [.6, 1.1, 8]], [6.6, [1.05, 1.02, .62]], [7.1, [1.05, 1.02, .62]], [7.5, [.2, 1.15, 9]], [T, [.2, 1.15, 9]]]);
     const c = roda(T * FPS, (t) => { const g = 4 * Math.sin(t / T * 2 * Math.PI * 2) + 2.5 * Math.sin(t / T * 2 * Math.PI * 5); return posa(EL, senta(EL, sL, amostra(bs, t % dur(bs)), t, { olhar: ol(t), olharW: .9, giro: g, wb: .55 })); }); c.f[c.f.length - 1] = { q: c.f[0].q.slice(), p: c.f[0].p.slice() }; c.laco = true; out.ao_volante = { l: c, v: null, porta: [[0, 0]], ev: [], toma: 0, contatos: { l: [['L', 'volante', 0, 99], ['R', 'volante', 0, 99]] } }; }
   return out; }
-const roda1 = (fn, D) => { const k = []; for (let i = 0; i <= Math.round(D * 15); i++) k.push([+(i / 15).toFixed(3), +fn(i / 15).toFixed(1)]); return k.filter((x, i, a) => i === 0 || i === a.length - 1 || Math.abs(x[1] - a[i - 1][1]) > .05 || Math.abs(x[1] - a[i + 1][1]) > .05); };
+export const roda1 = (fn, D) => { const k = []; for (let i = 0; i <= Math.round(D * 15); i++) k.push([+(i / 15).toFixed(3), +fn(i / 15).toFixed(1)]); return k.filter((x, i, a) => i === 0 || i === a.length - 1 || Math.abs(x[1] - a[i - 1][1]) > .05 || Math.abs(x[1] - a[i + 1][1]) > .05); };
 
 export function preparo(){ const ES = { m: esqueleto(avatar.m), f: esqueleto(avatar.f) }, BASE = {}, CAP = {}; for (const s of ['m', 'f']){ const E = ES[s]; BASE[s] = { pe: aoChao(E, RB(E, s + (s === 'm' ? '_idle_neutral_02' : '_idle_neutral_03'))), sentado: RB(E, s + '_sit_chair_idle_neutral_01'), pique: cicloRb(E, s + '_run_fast_01') }; CAP[s] = { brucos: aoChao(E, CMU(E, '140_01', 1.2)), lado: aoChao(E, CMU(E, '140_01', 1.2)), sentado: aoChao(E, CMU(E, '140_03', 1)) }; } return { ES, BASE, CAP }; }
 if (process.argv[1] === new URL(import.meta.url).pathname){ const { ES, BASE, CAP } = preparo(), L = { m: [], f: [] }, man = JSON.parse(fs.readFileSync(SAI + 'clipes.json')); man.roubo = {}; const so = process.argv[2];
