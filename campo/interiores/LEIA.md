@@ -4,6 +4,22 @@ Um número (semente) vira uma casa inteira: primeiro quem mora, depois os móvei
 
 **Andar dentro:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/ver.html ou `python3 -m http.server` nesta pasta. Clique para olhar, W A S D anda, E abre e fecha, L troca a luz do cômodo, N dia e noite. `?semente=6&hora=20.5&nublado=1&rumo=285`.
 
+## No jogo: `ligar-interiores.mjs`
+```
+node campo/interiores/ligar-interiores.mjs PASTA/paulista        (por último na receita; --ver só confere; --padrao já vem ligado)
+```
+Abrir com `?masp=novo&augusta=nova&interior=novo`. Seis trocas de texto em `main.js`; se faltar um trecho, diz qual e não grava nada.
+
+| Lugar | Onde | O que dá para fazer |
+|---|---|---|
+| Portaria do 1745 | `?x=161&z=-20`, calçada de frente para o parque | entrar, chamar o elevador, subir ao 8º, abrir a porta do 81 e andar no apartamento |
+| Flor da Augusta | Augusta, vão `o1:2`, das 5h30 às 22h | pegar da prateleira, pedir no balcão, pagar |
+| Trapo | Augusta, vão `o1:3`, das 10h às 20h | pegar, provar no espelho (1 a 9), pagar, sair vestido |
+
+Teclas: **F** age no que está na mira (E também), **Q** devolve o último. Fora da mira, F e E continuam sendo do jogo.
+Carrega a 42 m (portaria, 45) e solta a 62 (portaria, 70). O andar de cima só existe enquanto alguém está no prédio.
+`jogo/comodo.js` põe e tira um cômodo; `comercio.js` é a mão e o caixa; `lojas.js` e `predio.js` são os lugares; `jogo.js` junta tudo e guarda `window.__interiores`.
+
 ## Ligar no jogo
 ```js
 import { criaInterior, tempoSP } from './interiores/js/interior.js';

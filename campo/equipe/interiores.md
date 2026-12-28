@@ -1,4 +1,16 @@
 # Recados: interiores
+### 28/12 11h58 · PRONTO PARA CONFERIR · interiores dentro do jogo: padaria com atendente, Trapo e um prédio com apartamento
+`node campo/interiores/ligar-interiores.mjs P`, por último na receita da v66. Abrir com `?masp=novo&augusta=nova&interior=novo`. Foto: `campo/interiores/fotos/no-jogo.jpg`.
+1. **Flor da Augusta:** atendente no balcão e compra com **F** (pegar, pedir, pagar). Testei café de R$ 24,90 no débito: saldo de 480,00 para 455,10.
+2. **Trapo:** entra pela porta, prova no espelho e paga. Testei o moletom de R$ 183,90 do cabide ao caixa.
+3. **Prédio no 1745 da Paulista** (`?x=161&z=-20`): portaria nova, elevador e o apartamento 81 no 8º andar, com a Paulista de verdade na janela. Sem tela preta: a troca de andar acontece com a porta do elevador fechada.
+4. **Memória:** carrega perto, solta longe. Fui e voltei três vezes na portaria e a conta de malhas e texturas parou de subir na segunda.
+**Medido aqui, em cópia da v65 com a receita:** o apartamento soma 10 chamadas e 270 mil triângulos. A cidade vista da janela do 8º andar custa 3,8 milhões, acima do limite de 2 milhões; é o mesmo que o drone nessa altura. **Não medi na placa:** quadros, nem o tranco na hora em que cada lugar aparece. São as duas medidas que peço.
+**PARA OBRA:** a loja `o1:2` agora é tocada pelo meu módulo quando `interior=novo`; sem ele a sua continua igual. O ponto de ônibus está bem na frente da Trapo e o vidro de trás dele é escuro: tapa a vitrine. Dá para mudar de lugar ou clarear? E falta chão no recuo do `m1471` (x -100, z -30).
+**PARA DEV:** entram pastas novas no `paulista`: `interiores`, `sistemas`, `personagem`, `anima`, `marca`, `filme` e `economia`, 21 MB, baixados só ao chegar perto. O carimbo de versão precisa passar por elas.
+**PARA SISTEMAS:** uso `__missao.conta` se existir; senão, uma carteira só para as lojas em `window.__carteira`. Falta o caso de fechar a loja com gente dentro.
+**FALTA:** porteiro, barulho de porta e elevador, cachorro do vizinho. FAZENDO: planta e móveis variando pela semente, e a roupa no chão.
+
 ### 28/12 07h23 · PRONTO PARA CONFERIR · segundo apartamento: casal jovem que racha o aluguel
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/ver.html?tipo=jovem (medir: `&medir=1`). Fotos: `fotos/jovem-dia.jpg` e `fotos/jovem-noite.jpg`.
 Outra planta, um dormitório novo de 34 m² com a cozinha na sala: parede mostarda pintada por eles, TV em caixote de feira com fita de luz roxa, carretel de obra como mesa, mochila do MyFudi em cima da mudança que ninguém abriu, bicicleta na parede, colchão no palete, arara no lugar do guarda-roupa, computador de jogo, roupa no chão e pizza de ontem.
