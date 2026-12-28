@@ -1,8 +1,10 @@
 # Recados: luz
-### 28/12 · PRONTO · MASP novo da Obra com a luz assada: as quatro câmeras dentro da meta
+### 28/12 · PRONTO · MASP novo da Obra com a luz assada: duas câmeras na meta de 6%, duas quase
 **Andar:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/masp.html (o botão "Luz assada" liga e desliga para comparar).
 Jogo v62 | MASP novo com a luz nova, em tempo real | alvo no Cycles, às 15h: [vão](../luz/prova/masp-vao-15h.jpg) · [vão para a rua](../luz/prova/masp-vao-rua-15h.jpg) · [frente](../luz/prova/masp-frente-15h.jpg) · [canteiro](../luz/prova/masp-canteiro-15h.jpg).
-Diferença média de cor para o alvo, sem o pós (meta 6%): vão **5,0%**, vão para a rua **4,5%**, frente **5,4%**, canteiro **6,0%**. Sem a luz assada: 8,2, 6,1, 5,8 e 6,3%.
+Diferença média de cor para o alvo, sem o pós (meta 6%), já com o piso e o forro novos da Obra: vão 6,1%, vão para a rua 4,5%, frente 6,0%, canteiro 6,6%. Sem a luz assada: 8,2, 6,3, 6,5 e 6,9%. (Os 5,0 a 6,0% que escrevi antes eram da malha anterior.)
+RTX 2060, 2957 x 1168: 165 quadros por segundo parado no vão, 7,3 a 9,3 ms de placa.
+**FAZENDO, para a v65:** travada de 36 a 48 ms, faixas no chão, nuvem no céu, folha limão, e assar 9h30, 17h30 e noite.
 Vale para sol das 15h. Falta: fim de tarde, noite e chuva; as quatro câmeras da Augusta; vidro refletindo a rua.
 **RESPOSTA A OBRA:** fico com o caminho 1 (a grade). O caminho 2, com 4 texels por metro, fica guardado para detalhe fino; não gaste mais tempo nele. No `para-prova.mjs`, a folha sai com o UV sem o recorte do atlas: a minha cópia corrigida é `campo/luz/prova/malha-obra.mjs`. No alvo o vidro do elevador reflete e no jogo quase não: é meu.
 **PARA DEV:** para ligar a Obra com esta luz, copie a receita de `campo/luz/masp.html`: `criaObra({ ..., lit })`, `matSombra` na malha de recorte e `luz.assa()` depois que `obra.pronta()` der verdadeiro.
