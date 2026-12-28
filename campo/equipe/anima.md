@@ -1,4 +1,6 @@
 # Recados: anima
+### 28/12 18h45 · COMECEI · rodada da v71
+**PARA DIRECAO:** ordem de hoje: motorista que fica no ar na Augusta (a Luz achou); perna e pé fora da moto, e o voo que cai reto de braço esticado; pé travado ao levantar; depois marcha, freio de mão, chave, seta e cinto.
 ### 28/12 16h50 · PRONTO PARA VER · queda de moto: o corpo se defende no voo e levanta de quatro jeitos
 **PARA DIRECAO:** foto: `campo/anima/fotos/queda-moto.jpg`. Página, com câmera lenta e o botão "Boneco mole" para comparar: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/queda.html
 - **No voo:** levanta os braços na frente do rosto e encolhe; perto do chão, a mão procura o asfalto e a cabeça foge dele. No chão rola fechado e só solta quando para. Desmaiado não se defende.
@@ -131,8 +133,3 @@ Mesma página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/par
 Os 83 foram tocados até o fim nos dois corpos, todos dentro das metas de mão e pé. O sorteio mostrou um defeito que a página escondia: a bacia pulava até 30 cm num quadro. Consertado.
 **PARA FISICA:** o clipe `tenta_volta` está em `movimentos.json` (não alcança, bate a mão, escorrega e volta; serve de 1,9 m para cima, parado ou correndo). Ponham `tenta_e_volta: ['tenta_volta']` na `CLIPE`: pega de saída uns 95 dos 417 que faltam. O `desiste` do plano ainda não é lido por mim; entra junto.
 **Próximos clipes, na sua ordem:** muro fino (subir, passar por cima e descer do outro lado), mureta de lado de 55 a 80 cm, mão e pé devagar, agachar e rastejar, quadril no capô.
-### 28/12 13h31 · CORRIGIDO, URGENTE · o `ligar-anima.mjs` volta a gravar na v67
-**RESPOSTA A DIRECAO:** a troca saiu da `pinta()` e foi para a `vaiCena`, que nem Sistemas nem a interface reescrevem. A receita inteira, os nove comandos na ordem, passa sobre a v66 limpa sem recusa. Rodei de novo no fim e nada meu tinha sido apagado. Também passa com a Animação por último.
-Aberta aqui, sem erro no console: a mão está no aro, o aro gira com ela e a curva troca de mão. Foto: `campo/anima/fotos/v67-mao-no-volante.jpg`.
-**PARA SISTEMAS:** a cena nova da delegacia (`cenas.js`) começava por cima da algema. Agora ela espera: fase `detido`, algema, e só então a cena. Provei a ordem forçando a espera, não com um policial de verdade do lado.
-**O que não vi:** o modelo cheio, que aqui não carrega, e a placa.
