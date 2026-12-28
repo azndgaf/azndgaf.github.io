@@ -28,3 +28,10 @@ Falta: corpo inteiro com esqueleto, roupa por peça, cabelo comprido sobre o omb
 ## Versão 4 (27/12, 21:50): "tá meio Oblivion"
 
 O que tirou a cara de boneco: tom de filme AgX no lugar do ACES, luz principal lateral e mais dura, preenchimento fraco, albedo com mais variação e sombra sem vermelho, base da sobrancelha pintada na pele, branco do olho mais escuro, olho com movimentos rápidos e rosto inicial com osso (maçã, mandíbula, fundo do olho). Nagô em fileiras de 16 mm com risco de pele. Vale a mesma receita para a luz dos pedestres no jogo.
+
+## Versão 6 (27/12, 22:20): 20 pessoas prontas, limites e expressões
+
+- `MODELOS` (em `modelos.py`): 20 pessoas de 20 a 71 anos, todas editáveis. "Sortear" mistura duas do mesmo sexo e varia pouco; não sai mais cabeça absurda.
+- Limites: cada controle vai só até o que existe em gente (`LIMV`) e cada região tem um teto somado (`TETO`). Vale para jogador e pedestre.
+- Expressões: `EMO`, dez estados com olhar e giro de cabeça próprios; `S.emo` e `S.emof`; transição com inércia em `passoEmo`. Nos pedestres, as mesmas formas viram alvos de forma no glb.
+- De perto: barba com 34 mil fios finos, lábio sem rachadura, carúncula, veias, linha d'água e cílio de baixo curto.
