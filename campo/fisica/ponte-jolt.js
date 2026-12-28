@@ -1,6 +1,6 @@
 // PONTE com o jogo de hoje (Jolt 1.1.2, js/veiculo.js). Mesma cara da classe Carro de lá: entrada, comando, estado, poe, tranco, tira, v, freiaRodas, corpo, rodas, F, repouso.
 // O Jolt continua dono do mundo (prédio, peça solta, boneco). O carro anda com carro.js e a lataria amassa com batida.js; no Jolt ele é uma caixa MENOR (sem a zona que amassa), que só serve de última barreira e de corpo para as peças e pessoas baterem.
-import { Carro as Fisico } from './carro.js'; import { ficha } from './fichas.js'; import { Terreno } from './terreno.js'; import { Batidas, carcaca, casca } from './batida.js'; import { lim } from './nucleo.js';
+import { Carro as Fisico } from './carro.js'; import { ficha } from './fichas.js'; import { Terreno } from './terreno.js'; import { Batidas, carcaca, casca } from './batida.js'; import { lim } from './nucleo.js'; import { Mundo } from './mundo.js';
 const KGFM = 9.80665;
 // ficha antiga do jogo (FICHAS do veiculo.js) -> formato do catálogo. Serve para os modelos que ainda não têm carro nosso
 export function doJogo(info, rodas, F){
@@ -11,11 +11,11 @@ export function doJogo(info, rodas, F){
 // liga(mundoV): chame UMA vez, logo depois de new MundoV(Jolt) e ANTES de monta() criar chão, laje e prédio. Guarda uma cópia analítica de tudo.
 export function liga(mv, opcoes = {}){
   if (mv.fis) return mv.fis; const ter = opcoes.terreno || new Terreno(), bat = new Batidas(), carros = [], est = mv.estatico.bind(mv), laje = mv.laje.bind(mv), cil = mv.cilindro.bind(mv), passo = mv.passo.bind(mv); let dentro = 0;
-  mv.fis = { ter, bat, carros, eventos: bat.eventos };
+  const M = new Mundo({ terreno: ter }); M.batidas = bat; mv.fis = { ter, bat, carros, eventos: bat.eventos, mundo: M };      // mundo.poePessoa e mundo.poeMoto funcionam aqui também
   mv.estatico = (x0, x1, y0, y1, z0, z1, at) => { if (!dentro && y1 > .45 && y0 < 1.2) bat.poe({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hz: (z1 - z0) / 2, y0, y1 }); return est(x0, x1, y0, y1, z0, z1, at); };
   mv.laje = (x0, x1, z0, z1, h, b) => { dentro++; ter.laje(x0, x1, z0, z1, h); const r = laje(x0, x1, z0, z1, h, b); dentro--; return r; };
   mv.cilindro = (x, z, r, h) => { bat.poe({ tipo: 'poste', x, z, r, y1: h }); return cil(x, z, r, h); };
-  mv.passo = (dt = 1 / 120) => { for (const c of carros) c.leJolt(); const fs = carros.map((c) => c.fis); bat.passo(dt, fs); for (const c of carros){ carcaca(c.fis, ter, dt); c.fis.passo(dt, ter, c.jogador || !c.longe ? 2 : 1); c.poeJolt(dt); } passo(dt); };
+  mv.passo = (dt = 1 / 120) => { for (const c of carros) c.leJolt(); const fs = carros.map((c) => c.fis); M.carros = fs; bat.passo(dt, fs); M.corposNoChao(); for (const c of carros){ carcaca(c.fis, ter, dt); c.fis.passo(dt, ter, c.jogador || !c.longe ? 2 : 1); c.poeJolt(dt); } if (M.gente.length || M.motos.length){ M.nivelGente(); M.passoGente(dt); for (const c of carros) c.poeJolt(dt); } passo(dt); };
   return mv.fis;
 }
 export class Carro {

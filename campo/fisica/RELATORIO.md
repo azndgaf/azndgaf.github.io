@@ -1,0 +1,228 @@
+# Relatório de física: simulado ao lado do real
+
+28/12/2026. Tudo aqui saiu de `node testes/relatorio.mjs` e das baterias de teste. **É simulação em Node: ninguém dirigiu ainda.**
+Três palavras usadas abaixo: **ajustado** = o número real foi usado para calibrar, então bater não prova nada; **previsto** = o número real não foi usado; **sem fonte** = estimativa minha.
+
+## 1. Carro
+
+### Previsto: freada em outras velocidades
+Só a freada de 80 km/h entrou na calibração. As de 60 e 120 são previsão do modelo.
+| Carro do jogo | Referência real | 60 a 0 (m) sim. / real | 80 a 0 (m) sim. / real | 120 a 0 (m) sim. / real |
+|---|---|---|---|---|
+| `420` | HB20 1.0 2016 no 80; Gol 1.0 2016 no 60 e no 120 | 16,8 / 16,3 | 28,4 / 28,4 (ajustado) | 62,8 / 66,2 |
+| `eletrico-prova` | BYD Dolphin | 14,6 / 14,3 | 25,6 / 25,5 (ajustado) | 56,4 / 58,4 |
+| `vicinal` | Fiat Strada 1.3 2021 | sem dado | 24,2 / 24,1 (ajustado) | 51,4 / 56,4 |
+| `fofoca` | VW Fusca (parente próximo) | sem dado | 29,1 / 29,1 (ajustado) | sem dado |
+| `turmalina` | Opala 4.1 1976 | sem dado | 28,4 / 27,35 (ajustado em parte) | sem dado |
+
+A 120 km/h o simulador para de 3% a 9% antes do real. Falta o freio perder força ao esquentar.
+
+### Previsto: curva
+| Medida | Simulado | Real |
+|---|---|---|
+| Aderência lateral, popular antigo (`minuano`) | 0,72 g | 0,79 g (Ford Fiesta de primeira geração) |
+| Inclinação a 0,5 g, mesmo carro | 3,5 graus | 3,9 graus (Fiesta) |
+| SUV compacto (`travessa`) | 0,81 g | sem dado do mesmo tipo; utilitários grandes dos anos 90 e 2000 ficam entre 0,65 e 0,73 g na lista da Car and Driver |
+
+**Não achei aderência lateral medida de nenhum carro brasileiro do catálogo.** As revistas daqui não publicam. Os outros valores da coluna "g" da tabela grande não têm com o que comparar.
+
+### Ajustado: 0 a 100 e velocidade máxima dos 50 carros
+"Cru" é o 0 a 100 antes de calibrar. "Força" é o multiplicador que fez bater: junta perda na transmissão, motor que rende mais ou menos que a ficha e jeito do teste. Perto de 0,90 é o esperado; longe disso, desconfie da ficha.
+| Carro | Classe | 0-100 ficha | 0-100 cru | 0-100 simulado | Máx. ficha | Máx. simulada | 80-0 pé fundo (m) | Lateral (g) | Inclina (graus/g) | Força | Ficha |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tor-caixote | antigo | 13,0 | 13,6 | 13,0 | 155 | 155 | 33,0 | 0,75 | 7,1 | 0,96 | medido |
+| tor-bolota | antigo | 17,8 | 21,5 | 17,9 | 148 | 148 | 33,1 | 0,76 | 7,1 | 1,07 | estimado |
+| tor-terceirao | popular | 14,6 | 16,3 | 14,6 | 160 | 160 | 33,1 | 0,76 | 6,5 | 1,00 | medido |
+| tor-quintal | popular | 13,4 | 15,1 | 13,4 | 166 | 166 | 32,2 | 0,78 | 6,7 | 1,01 | medido |
+| fiasco-um | popular | 15,4 | 16,3 | 15,5 | 151 | 151 | 32,0 | 0,78 | 6,3 | 0,97 | estimado |
+| pareo | popular | 15,6 | 17,6 | 15,7 | 155 | 155 | 32,1 | 0,79 | 6,6 | 1,02 | estimado |
+| racha | antigo | 18,0 | 20,3 | 18,0 | 150 | 150 | 33,2 | 0,75 | 7,1 | 1,00 | medido |
+| druida | popular | 14,2 | 13,9 | 14,3 | 158 | 158 | 32,0 | 0,78 | 6,5 | 0,93 | estimado |
+| balada | popular | 18,2 | 18,4 | 18,3 | 150 | 150 | 32,1 | 0,78 | 6,8 | 0,92 | medido |
+| cade | antigo | 15,4 | 17,2 | 15,4 | 154 | 154 | 33,1 | 0,75 | 7,2 | 1,01 | medido |
+| fuchs | popular | 15,0 | 17,3 | 15,0 | 157 | 157 | 32,2 | 0,77 | 6,5 | 1,03 | estimado |
+| bijuteria | popular | 13,3 | 14,9 | 13,3 | 167 | 167 | 28,1 | 0,82 | 6,8 | 1,01 | estimado |
+| 420 | popular | 14,9 | 14,0 | 14,9 | 160 | 160 | 28,4 | 0,80 | 6,6 | 0,86 | medido |
+| chinelo | popular | 11,5 | 12,9 | 11,5 | 174 | 174 | 32,2 | 0,77 | 6,6 | 1,02 | medido |
+| fofoca | motorAtras | 23,0 | 23,7 | 23,0 | 126 | 126 | 29,1 | 0,83 | 7,7 | 0,91 | estimado |
+| trambolho | furgao | 40,4 | 25,9 | 40,4 | 112 | 112 | 32,5 | 0,78 | 7,6 | 0,70 | medido |
+| taguatinga | motorAtras | 22,0 | 18,8 | 21,8 | 138 | 138 | 32,8 | 0,75 | 8,2 | 0,77 | medido |
+| chaveco | tracaoTras | 14,1 | 14,4 | 14,2 | 151 | 151 | 32,6 | 0,77 | 6,8 | 0,94 | medido |
+| taruma | seda | 10,5 | 11,5 | 10,5 | 170 | 172 | 32,9 | 0,75 | 5,7 | 1,06 | medido |
+| recruta | antigo | 11,5 | 11,7 | 11,5 | 180 | 180 | 33,2 | 0,77 | 7,1 | 0,92 | medido |
+| turmalina | tracaoTras | 15,5 | 16,0 | 15,5 | 165 | 165 | 28,4 | 0,91 | 7,4 | 0,92 | estimado |
+| minuano | antigo | 13,8 | 14,1 | 13,8 | 160 | 160 | 33,6 | 0,72 | 6,9 | 0,93 | estimado |
+| bate-volta | seda | 11,0 | 11,8 | 11,0 | 168 | 168 | 33,0 | 0,75 | 5,5 | 1,00 | estimado |
+| vice-rei | seda | 13,9 | 14,7 | 14,0 | 156 | 156 | 33,0 | 0,75 | 5,6 | 0,97 | medido |
+| santinho | seda | 11,9 | 13,1 | 12,0 | 171 | 171 | 33,0 | 0,75 | 5,6 | 1,12 | medido |
+| 171 | antigo | 18,7 | 18,9 | 18,6 | 140 | 140 | 33,7 | 0,73 | 6,6 | 0,90 | estimado |
+| vicinal | picape | 11,2 | 12,8 | 11,2 | 168 | 168 | 24,2 | 0,97 | 7,2 | 1,02 | medido |
+| bocha | moderno | 9,5 | 11,3 | 9,5 | 200 | 200 | 27,3 | 0,82 | 5,3 | 1,06 | estimado |
+| quilo | suv | 11,7 | 11,0 | 11,7 | 184 | 184 | 27,4 | 0,82 | 6,8 | 0,84 | estimado |
+| travessa | suv | 10,0 | 10,6 | 10,0 | 192 | 192 | 27,9 | 0,81 | 6,8 | 0,95 | estimado |
+| largo | moderno | 11,5 | 12,8 | 11,5 | 172 | 172 | 27,8 | 0,81 | 5,3 | 1,02 | medido |
+| boto | eletrico | 14,9 | 14,6 | 14,9 | 130 | 132 | 28,0 | 0,83 | 4,5 | 0,91 | estimado |
+| grisalho | moderno | 10,9 | 10,1 | 10,9 | 180 | 180 | 28,2 | 0,82 | 5,6 | 0,85 | medido |
+| cidadao | moderno | 10,9 | 8,3 | 10,9 | 195 | 195 | 28,6 | 0,83 | 5,6 | 0,69 | estimado |
+| bussola | suv | 9,0 | 8,8 | 9,0 | 206 | 207 | 27,6 | 0,81 | 7,0 | 0,88 | estimado |
+| renegociado | suv | 11,1 | 10,9 | 11,1 | 182 | 182 | 29,5 | 0,80 | 6,8 | 0,88 | estimado |
+| treta | suv | 11,5 | 11,5 | 11,5 | 180 | 180 | 27,9 | 0,81 | 6,7 | 0,90 | estimado |
+| cruzado | suv | 11,5 | 10,7 | 11,5 | 170 | 170 | 28,3 | 0,79 | 6,5 | 0,84 | estimado |
+| garrote | picape | 10,6 | 9,5 | 10,6 | 202 | 201 | 27,7 | 0,83 | 7,4 | 0,80 | estimado |
+| agroluxo | picape | 10,7 | 9,4 | 10,7 | 175 | 175 | 27,6 | 0,82 | 7,5 | 0,81 | medido |
+| merreca | moderno | 13,2 | 14,2 | 13,2 | 156 | 156 | 28,2 | 0,80 | 4,8 | 0,99 | estimado |
+| garoa | suv | 10,0 | 10,1 | 10,0 | 189 | 189 | 27,8 | 0,81 | 6,8 | 0,91 | estimado |
+| trocado | furgao | 13,7 | 15,6 | 13,7 | 160 | 160 | 27,7 | 0,83 | 7,2 | 1,01 | medido |
+| maratona | furgao | 17,0 | 16,5 | 16,9 | 155 | 155 | 26,9 | 0,83 | 8,5 | 0,86 | estimado |
+| chalana | picape | 10,9 | 11,8 | 10,9 | 171 | 171 | 27,6 | 0,83 | 7,3 | 0,98 | estimado |
+| carreto | furgao | 32,0 | 24,3 | 32,6 | 115 | 115 | 27,0 | 0,66 | 10,7 | 0,78 | estimado |
+| recreio | furgao | 16,0 | 17,6 | 16,0 | 150 | 150 | 27,0 | 0,80 | 8,5 | 0,97 | estimado |
+| espigao | esportivo | 4,9 | 6,1 | 5,4 | 249 | 249 | 27,4 | 0,91 | 4,3 | 1,12 | medido |
+| 48x | esportivo | 6,5 | 7,6 | 6,7 | 250 | 250 | 25,3 | 0,91 | 4,5 | 1,12 | medido |
+| turmalina-seis-bocas | tracaoTras | 7,2 | 8,2 | 7,9 | 205 | 216 | 33,0 | 0,74 | 7,5 | 1,12 | estimado |
+| eletrico-prova | eletrico | 12,3 | 13,2 | 12,3 | 150 | 150 | 25,6 | 0,92 | 4,7 | 0,94 | estimado |
+
+- Fora da curva: `espigao` faz 5,4 s e a ficha diz 4,9; `turmalina-seis-bocas` faz 7,9 contra 7,2. A potência declarada não basta para o tempo declarado.
+- `trambolho` precisou de força 0,70: 40,4 s é lento demais para 58 cv. Vale o catálogo conferir.
+- `cx`, giro e quase todo torque são estimativa do catálogo. Relações de marcha, molas, amortecedores, barras, centro de massa e distribuição de peso são **estimativa minha por classe**.
+
+### Pisos (carro `420` com ABS, `tor-quintal` sem ABS)
+| Piso | 60-0 com ABS (m) | 60-0 sem ABS (m) | 100-0 com ABS (m) | Lateral (g) |
+|---|---|---|---|---|
+| asfalto seco | 16,8 | 18,3 | 43,9 | 0,81 |
+| asfalto molhado | 22,6 | 28,0 | 63,8 | 0,58 |
+| lâmina de 3 mm | 24,6 | 31,2 | 89,0 | 0,51 |
+| lâmina de 6 mm | 29,4 | 36,4 | 324,6 | 0,42 |
+| paralelepípedo seco | 20,4 | 23,3 | 56,4 | 0,62 |
+| paralelepípedo molhado | 30,9 | 39,9 | 84,7 | 0,42 |
+| faixa pintada molhada | 34,1 | 45,9 | 93,9 | 0,38 |
+| terra | 22,1 | 23,4 | 60,2 | 0,56 |
+| areia | 30,3 | 31,7 | 82,1 | 0,37 |
+
+Com fonte: asfalto seco e molhado e terra seguem a tabela de coeficientes (seco 0,80 a 0,90 no pico e 0,75 deslizando; molhado 0,50 a 0,70 e 0,45 a 0,60; terra 0,68 e 0,65), multiplicada pela classe do pneu. A aquaplanagem usa a fórmula de Horne (6,35 × raiz da pressão em kPa, em km/h: 91 km/h a 205 kPa). **Sem fonte:** paralelepípedo, faixa pintada, calçada, grama e areia.
+
+### Freio de ré
+| Carro | 40 a 0 de frente (m) | 40 a 0 de ré (m) | Roda travada de ré |
+|---|---|---|---|
+| `tor-quintal`, sem ABS | 8,3 | 10,4 | 1,4 s |
+| `420`, com ABS | 7,7 | 9,4 | 0 s |
+| `travessa`, com ABS | 7,5 | 9,4 | 0 s |
+
+De ré demora mais porque o freio é mais forte na frente, e de ré o peso vai para trás. O ABS compara a roda com o chão no sentido em que o carro anda. Sem medida real para comparar.
+
+### Guia de 15 cm (metas de `dirigibilidade-e-motos.md`: menos de 6 graus, menos de 0,3 s no ar, menos de 8 cm)
+| Carro | Situação | Arfagem (graus) | Roda no ar (s) | Sobe além da guia (cm) |
+|---|---|---|---|---|
+| `tor-quintal` | 20 km/h de frente | **6,2** | **0,37** | 6,8 |
+| `tor-quintal` | 30 km/h a 45 graus | 4,3 | 0,05 | 0,6 |
+| `420` | 20 km/h de frente | 6,0 | **0,40** | 7,7 |
+| `fofoca` | 20 km/h de frente | **9,6** | **0,72** | 6,0 |
+| `travessa` | 20 km/h de frente | 5,3 | 0,13 | 1,4 |
+
+Em negrito, fora da meta. De frente a 20 km/h os populares ainda levantam uma roda um pouco mais do que o pedido; o motor atrás, com a frente leve, bem mais.
+
+### Freio de mão e deriva
+Hatch a 50 km/h, 0,8 s de freio de mão: gira 74 graus (meta 80 a 120), não capota, alinha em 0,6 s (meta 1,5). Deriva sustentada a 60 km/h (meta 3 s): **só o `turmalina-seis-bocas` no molhado chega, 3,1 s**; no seco faz 1,6 s, o `48x` 1,2 s. Popular não tem força para isso, e o piloto do teste é um programa simples: na mão pode dar mais.
+
+## 2. Batida
+| Contra parede rígida | Amassado simulado (m) | Ensaios reais: mediana (faixa de 5% a 95%) |
+|---|---|---|
+| popular a 33 km/h | 0,30 | 0,31 (0,24 a 0,42) |
+| popular a 48 | 0,49 | 0,50 (0,39 a 0,68) |
+| popular a 56 | 0,59 | 0,60 (0,47 a 0,83) |
+| SUV a 56 | 0,61 | 0,63 (0,50 a 0,87) |
+
+- **Ajustado:** a rigidez da frente saiu dessa mesma curva de ensaios. O que é resultado do modelo: o pico de 27 a 31 g e a duração de 80 a 90 ms, que não foram ajustados.
+- Restituição: 0,36 a 3 km/h, 0,23 a 8, 0,13 a 20, 0,09 a 56. Na literatura: de 0,03 a 0,2 em parede, conforme a velocidade, e perto de 0,1 acima de 24 km/h entre carros. A curva entre esses pontos é minha.
+- Frente com frente a 50 km/h cada, SUV contra Uno: variação de 45 e 65 km/h, na razão das massas. Erro de quantidade de movimento: 0,2%. A chapa gasta 92% da energia perdida; o resto é atrito e pneu.
+- Poste rígido no meio da frente: 0,68 m a 40 km/h, 1,07 a 60, 1,19 a 80. **Sem fonte.** O de 60 me parece fundo demais.
+- Rigidez da lateral e da traseira: proporção das categorias do programa CRASH3, **de memória**.
+- Não atravessa: muro de 20 cm até 250 km/h e poste de 16 cm até 200 km/h, em todas as combinações testadas.
+
+## 3. Moto
+| Moto do jogo | Medida | Simulado | Real |
+|---|---|---|---|
+| Shinobi 400 | 0 a 60 mph | 5,5 s | 4,15 a 4,63 s (Ninja 400) |
+| Shinobi 400 | 60 mph a 0 | 43,8 m | 41,0 m |
+| Shinobi 400 | máxima | 187 km/h | 190 km/h |
+| scooter com motor de PCX 125 | 0 a 60 / 80 / 100 km/h | 5,7 / 10,5 / 23,5 s | 5,2 / 9,4 / 17,2 s |
+| scooter com motor de PCX 125 | máxima | 103 km/h | 111 km/h |
+
+- Todas arrancam um pouco menos que o real. Pup 100, Street 160 e Burguês 125 estão **sem fonte confiável**: a única ficha de desempenho que achei da CG 160 parece gerada automaticamente e se contradiz, então não usei.
+- Em curva parada no equilíbrio, a tangente da inclinação bate com velocidade × giro ÷ g com erro menor que 3%. O guidão vai de 1,6 a 1,9 grau para fora antes de a moto deitar.
+- Comando aleatório de teclado por 20 minutos, no seco: a Burguês cai a cada 6 minutos, a Street a cada 73 s, a Shinobi a cada 28 s. É teste cruel, mas a Shinobi merece afinação com gente pilotando.
+- Subir guia de 15 cm a 20 km/h empina de 20 a 25 graus: seco demais, falta afinar.
+
+## 4. Corpo
+### Previsto: distância de lançamento, carro freando no toque
+Nada aqui foi ajustado.
+| Velocidade (km/h) | Hatch simulado (m) | Real ou simulador de perícia (m) |
+|---|---|---|
+| 30 | 7,2 | 7,56 (PC-Crash) |
+| 32,2 | 7,0 | 7,9 (ensaio) |
+| 40 | 12,3 | 11,85 (PC-Crash) |
+| 48,3 | 16,8 | 13,4, 17,4 e 20,7 (três ensaios) |
+| 50 | 16,7 | 16,87 (PC-Crash) |
+| 60 | 20,5 | 23,2 (PC-Crash) |
+| 70 | 30,5 | 34,25 (PC-Crash) |
+
+O resultado muda até uns 15% com detalhe pequeno (posição do pé, instante do toque), como na vida. Sobe a 2,4 m no hatch a 55 km/h, 1,8 m no SUV e fica em 1,0 m no ônibus, que joga para a frente.
+
+### Previsto: até onde a pessoa se inclina e ainda se salva com um passo
+| Direção | Simulado (graus) | Medido em adultos jovens (graus) |
+|---|---|---|
+| para a frente | 24,5 | 30,9 ± 3,1 |
+| para trás | 15 | 16,4 ± 3,1 |
+| de lado | 17 | 23,1 ± 5,2 e 20,8 ± 3,8 |
+
+Tempos de reação, de passo e tamanho máximo do passo vêm desse mesmo estudo (6 pessoas); o ângulo é resultado. O nosso é um pouco menos ágil que gente jovem.
+
+- Empurrão no peito: aguenta 125 N·s de trás para a frente, 105 para trás, 85 de lado. **Sem fonte direta.**
+- Cabeça na queda, média de 11: 3,8 m/s de frente e de lado contra 4,5 de um corpo desacordado; de costas, 4,9 contra 5,2. De costas o reflexo ajuda pouco.
+- Juntas: passam no máximo uns 13 graus do limite, por instantes, no impacto. Meta do `fisica-musculos.md`: 5. **Não atingida.**
+- Lesão de 0 a 1 é escala de jogo, não medida médica.
+- Criança: 20 situações com carro e ônibus de 10 a 120 km/h. Sempre em pé, sempre zero.
+
+## 5. Desempenho
+Tempo de processador por quadro a 60 qps, num Xeon de 2,6 GHz, uma linha só. **Não medi no PC do Victor.** Física não usa a placa de vídeo, então a RTX 2060 não entra na conta.
+| Cena | Médio (ms) | 95% dos quadros até (ms) |
+|---|---|---|
+| 40 carros espalhados, 60 pessoas de pé | 2,6 a 3,0 | 4,4 a 6,0 |
+| idem, 8 bonecos caindo | 3,3 a 3,6 | 4,4 a 5,1 |
+| engarrafamento em volta do jogador (30 carros completos), 60 pessoas, 8 bonecos | 3,9 a 4,5 | 4,6 a 6,2 |
+| idem, 20 bonecos | 5,2 a 5,8 | 6,5 a 7,1 |
+
+- Duas rodadas; o pior quadro isolado chegou a 14 ms, no aquecimento. Não inclui o Jolt, o desenho nem a lógica do trânsito. O quadro inteiro tem 16,7 ms.
+- Níveis: 240 Hz até 35 m, 120 Hz até 90 m, modelo de uma linha depois. Na troca, em 15 situações, o maior desvio num quadro foi 0,4 cm e 0,16 grau.
+
+## Fontes
+Freada, arrancada e curva
+- HB20, Fox e Up: https://www.car.blog.br/2015/09/novo-hyundai-hb20-2016-desempenho.html (a página não diz quem mediu a freada)
+- Gol 1.0 2016, teste da Quatro Rodas: https://exame.com/casual/novo-gol-e-jogada-de-craque-ou-lance-perdido/
+- Strada 2021: https://novoguscar.blogspot.com/2020/07/lancamento-fiat-strada-2021.html (cita a Quatro Rodas)
+- Dolphin e Dolphin Mini: https://www.dailymotion.com/video/xa5k404 (só li a descrição do vídeo)
+- Fusca: http://vw85.blogspot.com/2013/12/descricao-tecnicas-fuscas-1200-1300.html (só li o trecho da busca; não diz qual motor)
+- Opala, Quatro Rodas de março de 1976: https://museumcar.blogspot.com/2011/09/opala.html
+- Fiesta, 0,79 g e 3,9 graus: https://www.researchgate.net/publication/358198903 (só o trecho da busca)
+- Lista da Car and Driver: http://ksl-web.stanford.edu/people/kpfleger/auto/handling.html (só o trecho da busca)
+- 0 a 100 e máxima: `campo/carros/catalogo/FONTES.md`
+
+Pneu e piso
+- Coeficientes: https://hpwizard.com/tire-friction-coefficient.html
+- Pacejka, *Tyre and Vehicle Dynamics*; Milliken, *Race Car Vehicle Dynamics*; Gillespie, *Fundamentals of Vehicle Dynamics*: usei a forma das equações, **de memória, sem abrir os livros agora**. Horne: do mesmo jeito.
+
+Batida
+- 10.876 ensaios, amassado por velocidade e massa: https://engrxiv.org/preprint/download/7697/12575/10872
+- Rigidez e restituição em parede: https://jsheld.com/uploads/Vehicle-Frontal-Crush-Stiffness-Coefficients-Trends.pdf
+- Restituição cai com a velocidade: https://saemobilus.sae.org/content/931842 e https://saemobilus.sae.org/papers/determination-mechanisms-motor-vehicle-structural-restitution-crash-test-data-1999-01-0097
+
+Moto
+- Ninja 400: https://motorcyclistonline.com/story/buyers-guide/2021-kawasaki-ninja-400 , https://motostatz.com/?p=369 , https://www.slashgear.com/1911763/kawasaki-ninja-400-how-fast-top-speed-acceleration-times/
+- PCX 125: https://en.wikipedia.org/wiki/Honda_PCX
+- Cossalter, Sharp: forma do modelo, de memória.
+
+Corpo
+- Lançamento de pedestre, ensaios e PC-Crash: https://arxiv.org/vc/arxiv/papers/0803/0803.2402v1.pdf
+- Inclinação máxima, reação e passo: https://media.isbweb.org/images/conf/2005/abstracts/0430.pdf
+- SIMBICON: https://www.cs.ubc.ca/~van/papers/2007-siggraph-simbicon.pdf ; Zordan e Hodgins: https://www.ri.cmu.edu/publications/motion-capture-driven-simulations-that-hit-and-react (li só os resumos; deles vieram as ideias, não os números)
+- Massas das peças: as de `js/boneco.js`. Método do boneco: Müller e outros, 2020 (XPBD em corpos rígidos), de memória.

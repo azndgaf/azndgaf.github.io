@@ -18,7 +18,7 @@ export function freada(f, v0 = 80, ter = new Terreno(), piloto = 'fundo', sentid
 // lateral máxima: volante aumenta bem devagar a velocidade constante. Dá também a inclinação por g e a tendência de sair de frente (graus por g)
 export function lateral(f, ter = new Terreno(), kmh = 65){
   const c = new Carro(f); c.ajuda = 0; const v0 = kmh / 3.6; c.embala(v0); let max = 0, rola = 0, d0 = null, sub = 0, giro = 0, capota = false; for (let t = 0; t < 30; t += DT){
-    const dir = t * .022; c.pedais(Math.max(0, Math.min(1, (v0 - c.v) * .6 + .12)), 0, dir); c.passo(DT, ter); const g = Math.abs(c.wy * c.v) / 9.81; const s = c.__s = (c.__s ?? 0) + (g - (c.__s ?? 0)) * DT * 3; if (s > max && Math.abs(c.deriva) < .14) max = s; const inc = Math.asin(-c.r12) * 57.3;
+    const dir = t * .022; c.pedais(Math.max(0, Math.min(1, (v0 - c.v) * .6 + .12)), 0, dir); c.passo(DT, ter); const g = Math.abs(c.az) / 9.81; const s = c.__s = (c.__s ?? 0) + (g - (c.__s ?? 0)) * DT * 3; if (s > max && Math.abs(c.deriva) < .14) max = s; const inc = Math.asin(-c.r12) * 57.3;
     if (s > .4 && d0 === null){ rola = Math.abs(inc) / s; d0 = 1; sub = (c.dir * f.vira * 57.3 - f.L * c.wy * -1 / c.v * 57.3) / s; } if (c.r11 < .5){ capota = true; break; } giro = c.deriva * 57.3; if (s < max * .8 && t > 5) break; }
   return { g: max, rolaPorG: rola, subPorG: sub, derivaFim: giro, capota };
 }

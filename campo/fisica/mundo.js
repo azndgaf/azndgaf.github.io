@@ -17,7 +17,7 @@ function veste(c, yaw, ter, rx, rz, dt){
 // Carro de longe: linha com massa, motor, freio, aderência e inclinação. Escreve nos MESMOS campos do carro completo.
 export function passoLonge(c, dt, ter){
   const f = c.f, v = c.v0 ?? (c.v0 = Math.hypot(c.vx, c.vz) * Math.sign(c.v || 1)), va = Math.abs(v), yaw = c.yaw0 ?? (c.yaw0 = c.rumo), mu = c.muSentido();
-  let F = 0; if (c.gas > .02){ const R = f.R; if (c.sentido > 0) c.marcha = c.melhorMarcha(v, c.gas); else c.marcha = -1; const g = c.rel(), w = Math.max(va / R * g, f.motor.eletrico ? 0 : f.motor.wT * .75), T = torqueMotor(f.motor, w, c.gas) * f.rend * c.dano.torque; F = Math.min(T * g / R, mu * f.massa * G * .5) * c.sentido; c.wm = w; } else { F = -Math.sign(v) * Math.min(va * 60, f.massa * .35); c.wm = Math.max(f.motor.wMin, va / f.R * c.rel()); } c.rpm = c.wm * 30 / Math.PI;
+  let F = 0; if (c.gas > .02){ const R = f.R; if (c.sentido > 0) { if (f.cvt){ c.marcha = 1; c.razao = lim((f.motor.wT * .5 + (f.motor.wP - f.motor.wT * .5) * c.gas) / Math.max(1, va / R), f.marchas[1], f.marchas[0]); } else c.marcha = c.melhorMarcha(v, c.gas); } else c.marcha = -1; const g = c.rel(), w = Math.max(va / R * g, f.motor.eletrico ? 0 : f.motor.wT * .75), T = torqueMotor(f.motor, w, c.gas) * f.rend * c.dano.torque; F = Math.min(T * g / R, mu * f.massa * G * .5) * c.sentido; c.wm = w; } else { F = -Math.sign(v) * Math.min(va * 60, f.massa * .35); c.wm = Math.max(f.motor.wMin, va / f.R * c.rel()); } c.rpm = c.wm * 30 / Math.PI;
   c.pressao += lim(c.freio - c.pressao, -12 * dt, dt / f.freioAtraso); const Ff = Math.min((c.pressao + c.mao * .35) * f.freioTotal, mu * f.massa * G * (f.abs ? .97 : .85)); let ax = (F - Math.sign(v) * (.585 * f.CdA * v * v + .013 * f.massa * G)) / f.massa; let nv = v + ax * dt; const df = Ff / f.massa * dt; nv = Math.abs(nv) <= df ? 0 : nv - Math.sign(nv) * df; if (v * nv < 0 && c.gas < .02) nv = 0; ax = (nv - v) / dt;
   const est = Math.tan(c.dir * f.vira), giro = lim(-nv * est / (f.L * (1 + nv * nv * f.sub / (G * f.L))), -mu * G * .92 / Math.max(va, .5), mu * G * .92 / Math.max(va, .5)); c.wy += (giro - c.wy) * Math.min(1, dt * 9); const al = -c.wy * nv;                 // aceleração para a direita
   const ny = yaw + c.wy * dt, bt = -c.wy * f.b / Math.max(4, va) * Math.sign(nv || 1) * -1 - lim(al / (mu * G), -1, 1) * c.rodas[2].ky * .42, m = ny - bt * 0; c.beta = (c.beta ?? 0) + (bt - (c.beta ?? 0)) * Math.min(1, dt * 8);
@@ -41,17 +41,29 @@ export class Mundo {
   poeMoto(m){ m.nivel = 0; m.prev = [m.x, m.y, m.z, 0, 0, 0, 1]; this.motos.push(m); return m; }
   poePessoa(p){ this.gente.push(p); return p; }
   niveis(){ const { x, z } = this.foco; for (const c of this.carros){ const d = Math.hypot(c.x - x, c.z - z), at = c.nivel, tem = this.t - (c.bateuT ?? -9) < 4 || c.r11 < .9; let q = c.jogador || tem || d < NIVEL.perto + (at === 0 ? NIVEL.folga : 0) ? 0 : d < NIVEL.meio + (at <= 1 ? NIVEL.folga : 0) ? 1 : 2; if (q === at) continue; if (q === 2){ if (Math.abs(c.deriva) > .12 || c.noChao < 4) continue; paraLonge(c); } else if (at === 2) paraPerto(c, this.ter); c.nivel = q; } }
+  // boneco completo só para os 8 mais perto (até 25 m); os outros usam menos microinstantes
+  nivelGente(){ const { x, z } = this.foco, L = this._rg ||= []; L.length = 0; for (const p of this.gente) if (p.rag){ p._d = Math.hypot(p.x - x, p.z - z); L.push(p); } L.sort((a, b) => a._d - b._d); L.forEach((p, i) => { p.nivel = i < 8 && p._d < 25 ? 0 : 1; }); }
   // chame uma vez por quadro com o tempo real. Devolve a fração para interpolar o desenho
-  quadro(seg){ this.sobra = Math.min(this.sobra + seg, DT * this.maxPassos); this.niveis(); while (this.sobra >= DT - 1e-9){ this.passo(); this.sobra -= DT; } return this.sobra / DT; }
+  quadro(seg){ this.sobra = Math.min(this.sobra + seg, DT * this.maxPassos); this.niveis(); this.nivelGente(); while (this.sobra >= DT - 1e-9){ this.passo(); this.sobra -= DT; } return this.sobra / DT; }
   passo(){
     this.t += DT; this.n++; this.conta[0] = this.conta[1] = this.conta[2] = this.conta[3] = 0; const { ter } = this;
     for (const c of this.carros){ if (c.dorme && (c.gas > .02 || Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) > .06)){ c.dorme = false; c.quieto = 0; } const p = c.prev; p[0] = c.x; p[1] = c.y; p[2] = c.z; p[3] = c.qx; p[4] = c.qy; p[5] = c.qz; p[6] = c.qw; }
     const antes = this.batidas.eventos.length; this.batidas.passo(DT, this.carros); for (let i = antes; i < this.batidas.eventos.length; i++){ const e = this.batidas.eventos[i]; for (const c of [e.a, e.b]) if (c){ if (c.nivel === 2){ paraPerto(c, ter); c.nivel = 0; } c.bateuT = this.t; } }
+    this.corposNoChao();
     for (let i = 0; i < this.carros.length; i++){ const c = this.carros[i]; if (c.dorme){ this.conta[3]++; continue; } this.conta[c.nivel]++;
-      if (c.nivel === 2){ c.fase = (c.fase || 0) + 1; if ((this.n + i) % 3 === 0) passoLonge(c, DT * 3, ter); continue; } if (c.nivel === 0 || c.r11 < .94) carcaca(c, ter, DT); c.passo(DT, ter, c.nivel === 0 ? 2 : 1);
+      if (c.nivel === 2){ c.fase = (c.fase || 0) + 1; if ((this.n + i) % 3 === 0) passoLonge(c, DT * 3, ter); continue; } if (c.freiaCrianca){ c.freiaCrianca--; c.gas = 0; c.freio = 1; } if (c.nivel === 0 || c.r11 < .94) carcaca(c, ter, DT); c.passo(DT, ter, c.nivel === 0 ? 2 : 1);
       if (Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) < .03 && Math.abs(c.wx) + Math.abs(c.wy) + Math.abs(c.wz) < .03 && c.gas < .02 && !c.jogador && (c.freio > .1 || c.mao || c.r11 < .3)){ c.quieto = (c.quieto || 0) + DT; if (c.quieto > .8){ c.dorme = true; c.vx = c.vy = c.vz = c.wx = c.wy = c.wz = 0; } } else c.quieto = 0; }
-    for (const m of this.motos) m.passoMundo(DT, this); for (let i = 0; i < this.gente.length; i++) this.gente[i].passoMundo(DT, this, i);
+    this.passoGente(DT);
     if (this.aposPasso) this.aposPasso(this);
+  }
+  corposNoChao(){
+    // corpo no chão: a roda sobe nele de verdade
+    for (const c of this.carros) c.sobre = null; for (const p of this.gente) if (p.rag && !p.crianca && p.modo !== 'levanta') for (const c of this.carros) if ((c.x - p.x) ** 2 + (c.z - p.z) ** 2 < 20 + c.raioGiro ** 2){ for (const k of [0, 1, 2, 10, 13]){ const b = p.rag.B[k]; if (b.y > .5) continue; (c.sobre ||= []).push({ x: b.x, z: b.z, y: b.y + .07, r: k > 2 ? .10 : .17, p }); } }
+  }
+  // motos e pessoas (a ponte do Jolt também usa esta parte)
+  passoGente(dt){
+    for (const c of this.carros) if (c.sobre) for (const b of c.sobre) if (b.pisado){ b.p.fere(b.r > .12 ? 'torax' : 'pernaE', 160); }
+    for (const m of this.motos) m.passoMundo(dt, this); for (let i = 0; i < this.gente.length; i++) this.gente[i].passoMundo(dt, this, i);
   }
   // pose para desenhar, entre o passo anterior e o atual (origem do modelo no chão, meio dos eixos)
   pose(c, a, o = {}){ const p = c.prev, q = [c.x, c.y, c.z, c.qx, c.qy, c.qz, c.qw], s = p[3] * q[3] + p[4] * q[4] + p[5] * q[5] + p[6] * q[6] < 0 ? -1 : 1, r = o.v ||= new Array(7); for (let i = 0; i < 7; i++) r[i] = p[i] + (q[i] * (i > 2 ? s : 1) - p[i]) * a; const l = Math.hypot(r[3], r[4], r[5], r[6]), x = r[3] / l, y = r[4] / l, z = r[5] / l, w = r[6] / l; o.q = [x, y, z, w]; const gx = c.cgx || 0, h = c.f.h; o.x = r[0] - (1 - 2 * (y * y + z * z)) * gx - 2 * (x * y - w * z) * h; o.y = r[1] - 2 * (x * y + w * z) * gx - (1 - 2 * (x * x + z * z)) * h; o.z = r[2] - 2 * (x * z - w * y) * gx - 2 * (y * z + w * x) * h; return o; }

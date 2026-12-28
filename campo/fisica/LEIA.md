@@ -1,3 +1,94 @@
-# Física (carro e batida prontos; moto, corpo e desempenho em andamento)
-Ligar no jogo: `import { liga, Carro } from '.../ponte-jolt.js'` no lugar do `Carro` do `veiculo.js` e `liga(mundo)` logo depois de `new MundoV(Jolt)`. Exemplo completo em `testes/ponte.mjs`.
-Testes: `node testes/carro.mjs` e `node testes/batida.mjs`. API completa vem na próxima entrega.
+# Física do Cr1me Hed1ondo
+
+Módulos ES puros, sem Three.js e sem DOM. Rodam no navegador e no Node. Custo zero, nenhuma dependência.
+Eixos do jogo: **+X frente, +Y cima, +Z direita**. Metro, segundo, quilo. Origem do carro: chão, no meio dos eixos. Pessoa: `rumo` 0 olha para +Z.
+Medidas e fontes: `RELATORIO.md`. O que é aproximação está no fim deste arquivo e no relatório.
+
+| Arquivo | O que faz |
+|---|---|
+| `carro.js` | carro completo: 4 rodas com massa, mola, batente, barra, pneu, motor, câmbio, diferencial, freio, ABS, controle de tração e estabilidade |
+| `pneu.js`, `terreno.js` | aderência combinada, água, aquaplanagem; pisos, guia, poça, lombada, ladeira |
+| `fichas.js`, `calibrado.json` | transforma um item do `carros.json` em ficha de física |
+| `batida.js` | carro com carro, prédio, poste, mureta, objeto solto; amassado por faixa; capotagem |
+| `moto.js` | quatro motos com inclinação, contraesterço, empinada, queda e corredor |
+| `corpo.js`, `ragdoll.js` | pessoa: equilíbrio, passo, tropeço, empurrão, queda, atropelo, levantar |
+| `mundo.js` | passo fixo, níveis de detalhe, sono, interpolação |
+| `ponte-jolt.js` | liga tudo isso no Jolt do jogo, com a mesma cara do `Carro` de `veiculo.js` |
+
+## Ligar no jogo de hoje (caminho curto)
+```js
+import { MundoV } from './veiculo.js';
+import { liga, Carro } from '<pasta>/ponte-jolt.js';          // no lugar do Carro do veiculo.js
+import { Pessoa } from '<pasta>/corpo.js';
+
+mundo = new MundoV(Jolt);
+const fis = liga(mundo);                                       // ANTES de criar chão, laje, prédio e tronco
+// ... mundo.estatico(...), mundo.laje(...), mundo.cilindro(...) como hoje
+
+info.catalogo = carros.find((c) => c.id === 'tor-quintal');    // item do catálogo; ou:
+info.F = FICHAS['hyundai-hb20'];                               // ficha antiga, para modelo que ainda não é nosso
+info.ajuste = calibrado['tor-quintal'];                        // só com item do catálogo
+const c = new Carro(mundo, info, info.rodas, x, y, z, yaw);
+c.jogador = true;                                              // física a 240 Hz; os outros podem usar c.longe = true (120 Hz)
+```
+`entrada`, `comando`, `estado`, `poe`, `tranco`, `tira`, `v`, `deriva`, `absAtivo`, `carga`, `piso` e `vc.GetWheel(i)` continuam iguais.
+**Sem `info.catalogo` ou `info.F` o construtor falha.** O que muda para você:
+- **Amassado:** leia `c.golpes` (lista que só cresce, no formato de `c.golpes` do jogo, mais `dv` e `face`). Não use `mundo.contatos` para lataria: no Jolt o carro passou a ser uma caixa menor, sem a zona que amassa, e só encosta em peça solta, boneco e como última barreira.
+- **Batidas:** `fis.eventos` (esvazie a cada quadro). `toque` no primeiro contato, `batida` no fim da compressão, `raspao`, `caiu` (poste que cedeu).
+- **Tire** do seu código o teto de giro, o limite de subida e o `mMaxPitchRollAngle`: aqui o carro capota de verdade e a guia não lança.
+- **Trânsito:** os carros `cinematico` não entram na `batida.js`. Continue convertendo antes do toque, como já faz em `converte`.
+- **Pessoa e moto dentro do Jolt:** `fis.mundo.poePessoa(p)` e `fis.mundo.poeMoto(m)`; o passo já é chamado por `mundo.passo`.
+
+## Sem Jolt
+```js
+import { Mundo } from './mundo.js'; import { Terreno } from './terreno.js'; import { ficha } from './fichas.js'; import { Carro } from './carro.js';
+const M = new Mundo({ terreno: new Terreno({ molhado: 0 }) });
+M.ter.laje(x0, x1, z0, z1, .15); M.ter.zona(x0, x1, z0, z1, 'paralelepipedo'); M.ter.poca(x, z, raio, mm);
+M.batidas.poe({ x, z, hx, hz, yaw, y0, y1 });                                  // prédio, banca, mureta
+M.batidas.poe({ tipo: 'poste', x, z, r: .1, y1: 8, resiste: 90000, energia: 40000 });
+M.batidas.poe({ x, z, hx: .25, hz: .25, y1: 1, massa: 12 });                   // lixeira: voa
+const c = M.poeCarro(new Carro(ficha(item, calibrado[item.id]), x, y, z, yaw)); c.jogador = true;
+M.foco = c; const a = M.quadro(segundosDoQuadro); const pose = M.pose(c, a);   // { x, y, z, q } já interpolada
+```
+
+## carro.js
+- `comando(w, s, lado, mao, dt)`: teclado, com mão humana no volante e contraesterço assistido. `ajuda` de 0 a 1 (padrão 1).
+- `pedais(gas, freio, volante, mao)` + `sentido` (1 ou -1): controle direto, para trânsito e volante de verdade. Volante de -1 (esquerda) a 1.
+- `manual = true` e `pedeMarcha(n)`: câmbio na mão.
+- `dano`: `{ torque, freio[4], aderencia[4], puxa }`, os mesmos números de `mecanica.efeito`. `rodas[i].furo` (0 a 1), `.torto` (rad), `.travada`.
+- `estado()`: igual ao do jogo, mais `carga`, `piso`, `agua` e `flutua` (0 a 1, aquaplanando) por roda. `absAtivo`, `tcAtivo`, `espAtivo`.
+- `eventos`: `pancadaRoda` (aro bateu), `guiaLado`, `latariaNoChao`, `giroAlto`, `motoBateu`. Esvazie você.
+- Pisos em `terreno.js`: asfalto, concreto, faixa, paralelepipedo, calcada, terra, areia, grama, metal.
+- `adota(carro, terreno, { x, z, yaw, v, ax, giro })` em `mundo.js`: carro que vem do trânsito nasce com a mola já assentada, sem pulo.
+
+## batida.js
+- `carro.casca.am.f / t / e / d`: quanto cada faixa da frente, traseira, esquerda e direita está amassada, em metros. `casca.golpes`: lista para o desenho. `consertar(casca)`.
+- Evento `batida`: `{ a, b, o, x, y, z, nx, nz, v, dvA, dvB, energia, fundoA, fundoB, faceA, faceB, dura, raspa }`. `dvA` em m/s é o número que machuca ocupante e quebra mecânica.
+
+## moto.js
+- `new Moto('pup100' | 'street160' | 'burgues125' | 'shinobi400')`. `comando(w, s, lado, mao, dt)` (Espaço freia só atrás) ou `comandos(gas, freioFrente, freioTras, inclina)`.
+- `estado()`: posição, `yaw`, `inclina` (positivo = direita), `arfagem`, `esterco`, `garfo`, `balanca`, giro das rodas, `pe` (pé no chão), `raspando`, `caida` e `q` quando caída.
+- `ajuda = 1` dosa freio, corta empinada e segura a moto parada. `ajuda = 0`: física crua, cai fácil.
+- `corredor(carros)`: `{ esq, dir, cabe, centro }` para o trânsito. `levanta(terreno)` põe em pé.
+- Evento `queda` com `causa` e `piloto`: `M.poePessoa(Pessoa.doPiloto(evento, { sexo }))`.
+
+## corpo.js
+```js
+const p = M.poePessoa(new Pessoa({ sexo: 'f', altura: 1.62, massa: 60, idoso: false, forca: 1, crianca: false, esq: esqueleto.mulher }, x, y, z, rumo));
+if (p.modo === 'de_pe') p.segue(x, y, z, rumo, vx, vz);        // a animação do jogo manda; chame a cada quadro
+else pinta(p.pose(M.ter));                                     // 16 peças { nome, p, q }: mesmos nomes do boneco.js
+```
+- `q` é a rotação desde a pose de descanso do avatar. No seu `viraBoneco`, use `q0` = giro só do rumo.
+- `modo`: `de_pe`, `equilibra`, `cai`, `chao`, `levanta`. Ao voltar para `de_pe` sai o evento `recuperou` ou `levantou` com posição e rumo.
+- `bate(peca, jx, jy, jz)` em N·s (tapa 5 a 10, soco 15 a 40, chute 40 a 80), `empurra(jx, jz)`, `tropeca()`, `esbarra(a, b)`, `cai(causa, { pecas })` para nascer exatamente na pose da animação, `levantaJa()`.
+- `lesao`: cabeça, tronco, braço e perna, de 0 a 1. `grave` fica no chão até `levantaJa()`.
+- Carro chegando: reage em 0,35 a 0,67 s e emite `desviou`.
+- **Criança (`crianca: true`): toda pancada devolve `false`. Não cai, não se machuca, não vira boneco. O carro freia sozinho por ela (inclusive o do jogador) e ela sai pelo lado.** Testado de 10 a 120 km/h.
+
+## Testes
+`node testes/carro.mjs`, `batida.mjs`, `moto.mjs`, `corpo.mjs`, `desempenho.mjs`. Saem com 1 se algo falha. `ponte.mjs` precisa de `JOLT=` e `VEICULO=` (veja o topo do arquivo). `calibra.mjs` refaz o `calibrado.json`: rode quando o catálogo mudar. `relatorio.mjs` gera os números do relatório.
+
+## O que ainda não faz
+- Boneco não bate em boneco (pilha de gente se atravessa). Objeto solto só bate em carro.
+- Lataria amassa em planta, por faixas; não há caminhão montando em cima do capô.
+- Nada disto foi rodado no navegador nem sentido no volante. Os testes são em Node, e a ponte foi testada com o Jolt 1.1.2 e o `veiculo.js` da v60.
