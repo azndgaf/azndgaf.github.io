@@ -7,6 +7,7 @@ import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js';
 import { Revelacao, tomDe } from './cor.js';
 import { Mapa } from './mapa.js';
 import { Assado } from './assado.js';
+import { Lataria } from './lataria.js';
 const SC = new THREE.Color();
 import * as ASTRO from './astro.js';
 export { ASTRO, QUALIDADES };
@@ -48,9 +49,9 @@ export class Luz {
   deriva(s, velho, data = new Date()){
     const cob = s.cloud, turvo = 2.4 + 1.6 * (1 - Math.abs(cob - .4)) + s.fog * 3, el = ASTRO.refrata(s.elev), C = this.ceu.mede(Math.max(el, -14), turvo), cheio = sm(cob, .78, .99), dia = velho.day, alto = Math.max(0, Math.sin(Math.max(el, 0) * Math.PI / 180)), E = this.uCeu.uE0.value / Math.PI;
     const sol = vz(C.sol, (1 - cheio) * (1 - s.fog * .85) * (1 - Math.min(1, s.rain * 1.6))), cinza = E * (.05 + .3 * Math.pow(alto, .9)) * sm(el, -7, 6) * (1 - .45 * s.rain - .15 * s.fog), nub = [cinza * .95, cinza, cinza * 1.07];
-    const amb = c3(vz(C.amb, 1.3 + cob * .4), nub, cheio).map((v, i) => v + velho.amb[i] * (1 - dia) * .34), hor = c3(c3(C.hor, C.frente, .35), vz(nub, .92), Math.max(cheio, s.fog)), nebl = hor.map((v, i) => v * .9 + velho.fog[i] * (1 - dia) * (.16 + .1 * cob));
+    const amb = c3(vz(C.amb, 1.3 + cob * .4), nub, cheio).map((v, i) => v + velho.amb[i] * (1 - dia) * .34), hor = c3(c3(C.hor, C.frente, .35), vz(nub, .92), Math.max(cheio, s.fog)), nebl = hor.map((v, i) => v * .9 + velho.fog[i] * (1 - dia) * (.075 + .055 * cob));
     for (const [v, k] of [[amb, .5 - .22 * dia], [hor, .5], [nebl, .5]]){ const g = v[0] * .3 + v[1] * .55 + v[2] * .15; for (let i = 0; i < 3; i++) v[i] = g + (v[i] - g) * k; }      // o olho (e a câmera) compensa parte do azul da sombra
-    const L = ASTRO.lua(data); this.e = { solDir: ASTRO.paraCena(s.az, el), solElev: el, luaDir: ASTRO.paraCena(L.az, L.elev), luaFase: L.fase, luaElev: L.elev, sideral: ASTRO.sideral(data), cob, chuva: s.rain, neblina: s.fog, turvo, vento: velho.wind, nebl, solCru: C.sol, solNuvem: vz(C.sol, 1 - s.rain * .55), ambNuvem: c3(C.amb, nub, cheio * .8).map((v) => v * 1.05), cidade: [.0098, .0084, .0082].map((v) => v * (1 - sm(el, -8, 1)) * (.55 + .75 * cob)) };
+    const L = ASTRO.lua(data); this.e = { solDir: ASTRO.paraCena(s.az, el), solElev: el, luaDir: ASTRO.paraCena(L.az, L.elev), luaFase: L.fase, luaElev: L.elev, sideral: ASTRO.sideral(data), cob, chuva: s.rain, neblina: s.fog, turvo, vento: velho.wind, nebl, solCru: C.sol, solNuvem: vz(C.sol, 1 - s.rain * .55), ambNuvem: c3(C.amb, nub, cheio * .8).map((v) => v * 1.05), cidade: [.0048, .0041, .0040].map((v) => v * (1 - sm(el, -8, 1)) * (.55 + .75 * cob)) };
     const d = this.e.solDir; if (d[1] < .02) d[1] = Math.max(d[1], el * Math.PI / 180); this.tom = tomDe({ elev: el, cob, chuva: s.rain });
     return { ...velho, sunDir: [...d], sunCol: sol, amb, hor, fog: nebl, zen: c3(C.amb, nub, cheio).map((v, i) => v * .8 + velho.zen[i] * (1 - dia)), sunDisc: 1, exposure: 1, bloom: 0, dens: velho.dens * mix(.62, .8 - .38 * (1 - Math.min(1, cob + s.rain + s.fog * 4)), dia) };
   }
@@ -69,6 +70,10 @@ export class Luz {
     this.noite.anda(U.lampOn.value > .02 ? this.vivas : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
     const y = Math.atan2(c.matrixWorld.elements[8], c.matrixWorld.elements[10]); let g = this.yaw === null ? 0 : y - this.yaw; g -= Math.round(g / 6.28318) * 6.28318; this.yaw = y; if (tudo) this.revela.zera = true;
     this.revela.ajusta({ tom: this.tv, solDir: sd, solCor: U.sunCol.value, solVe, neblina: e.neblina, dens: U.fogDensity.value, dt, t, chuva: this.q.taps ? sm(U.rain.value, .05, .4) * .8 : 0, feixes: U.lampOn.value > .05 ? { fixas: this.lista || [], vivas: this.vivas, forca: U.lampOn.value * (.0014 + .0085 * U.rain.value + .02 * (e.neblina || 0)) } : null, giro: [Math.max(-.02, Math.min(.02, g * .35)), 0] });
+    // gente: { x, y (chão), z, r }; as 28 mais perto fazem sombra de contato
+    { const G = this.gente || [], A = this.genteP ||= []; A.length = 0; for (const p of G){ const d = Math.hypot(p.x - c.position.x, p.z - c.position.z); if (d < 45){ p._d = d; A.push(p); } } A.sort((a, b) => a._d - b._d); const u = this.revela.mTela.uniforms, n = Math.min(28, A.length); for (let i = 0; i < n; i++) u.uPe.value[i].set(A[i].x, A[i].y || 0, A[i].z, A[i].r || .27); u.uPeN.value = n; }
+    if (this.q.lataria && this.pronta && !this.semLataria){ this.lataria ||= new Lataria({ renderer: this.r, scene: this.scene, U, lado: this.q.lataria }); this.rel.mede('lataria', () => this.lataria.passo(c, t, tudo, this.ceu.mCeu.uniforms)); }
+    this.revela.treme();
   }
   // ---- pedidos dos colegas ----
   // luzes paradas de alguém (letreiros de uma loja, uma obra): chave é o dono; lista vazia tira. Rebate na grade no próximo quadro, uma vez só por mais que chamem
