@@ -1,0 +1,1177 @@
+{
+ "unidade": "mm",
+ "eixo": "y positivo é à direita de quem olha a traseira (na grade, à direita de quem olha a frente); z a partir do chão; centro_mm é o meio da peça",
+ "aviso": "Conferência em bases públicas e busca comum. Não é parecer de advogado nem pesquisa no INPI.",
+ "carros": [
+  {
+   "id": "tor-caixote",
+   "montadora": "doppelganger",
+   "nome": "Tor Pátio",
+   "versao": "1.6 DK",
+   "nome_antigo": "Tor Caixote 1.6 CL-ichê",
+   "tom": "malícia",
+   "porque": "Tor é gol em alemão, então cada geração leva um lugar de jogar bola. Pátio de escola em 1991; e pátio, em São Paulo, também é onde o carro apreendido dorme.",
+   "plaquinhas": [
+    {
+     "texto": "TOR",
+     "lado": "esquerda",
+     "altura_mm": 22,
+     "material": "preto brilhante",
+     "letra": "caixa larga, quinas cortadas a 45 graus",
+     "estilo": "dop-80",
+     "onde": "tampa",
+     "largura_mm": 93.4,
+     "centro_mm": {
+      "y": -433,
+      "z": 790
+     },
+     "relevo_mm": 2.5,
+     "traco_min_mm": 4.11,
+     "camadas": {
+      "letra": "preto brilhante"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       93.37,
+       22.94
+      ],
+      "linha_de_base_y": 32.3
+     }
+    },
+    {
+     "texto": "1.6 DK",
+     "lado": "direita",
+     "altura_mm": 15,
+     "material": "preto brilhante",
+     "letra": "caixa larga, quinas cortadas a 45 graus",
+     "estilo": "dop-80",
+     "onde": "tampa",
+     "largura_mm": 90.1,
+     "centro_mm": {
+      "y": 435,
+      "z": 787
+     },
+     "relevo_mm": 2.5,
+     "traco_min_mm": 2.58,
+     "camadas": {
+      "letra": "preto brilhante"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       46.94,
+       90.11,
+       15.79
+      ],
+      "linha_de_base_y": 62.3
+     }
+    },
+    {
+     "texto": "PÁTIO",
+     "lado": "dois lados",
+     "altura_mm": 30,
+     "material": "adesivo",
+     "letra": "adesivo dos anos 80, redondo e largo",
+     "estilo": "ade-80",
+     "onde": "lateral",
+     "largura_mm": 155.2,
+     "centro_mm": {
+      "z": 777
+     },
+     "relevo_mm": 0.15,
+     "traco_min_mm": 5.38,
+     "camadas": {
+      "letra": "#D9D4C4"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       76.73,
+       155.17,
+       41.31
+      ],
+      "linha_de_base_y": 117.4
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual",
+     "DK": "nada igual"
+    },
+    "web": "não buscado na web",
+    "data": "2026-12-28"
+   }
+  },
+  {
+   "id": "tor-terceirao",
+   "montadora": "doppelganger",
+   "nome": "Tor Terrão",
+   "versao": "1.0 16V",
+   "nome_antigo": "Tor Terceirão 1.0 16V Power Bank",
+   "tom": "sério",
+   "porque": "Terrão é o campo de terra batida da várzea, onde muito jogador daqui começou. Terceira geração, mesma ideia do Pátio e do Quintal.",
+   "plaquinhas": [
+    {
+     "texto": "TOR",
+     "lado": "esquerda",
+     "altura_mm": 26,
+     "material": "cromo",
+     "letra": "reta, larga, ponta amaciada",
+     "estilo": "dop-00",
+     "onde": "tampa",
+     "largura_mm": 83.4,
+     "centro_mm": {
+      "y": -498,
+      "z": 815
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 4.76,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       83.42,
+       27.0
+      ],
+      "linha_de_base_y": 36.51
+     }
+    },
+    {
+     "texto": "16V",
+     "lado": "direita",
+     "altura_mm": 20,
+     "material": "cromo",
+     "letra": "reta, larga, ponta amaciada",
+     "estilo": "dop-00",
+     "onde": "tampa",
+     "largura_mm": 56.9,
+     "centro_mm": {
+      "y": 512,
+      "z": 815
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 3.57,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       51.0,
+       56.93,
+       20.78
+      ],
+      "linha_de_base_y": 71.39
+     }
+    },
+    {
+     "texto": "Terrão",
+     "lado": "dois lados",
+     "altura_mm": 30,
+     "material": "adesivo",
+     "letra": "adesivo itálico de vinil recortado",
+     "estilo": "ade-00",
+     "onde": "lateral",
+     "largura_mm": 146.4,
+     "centro_mm": {
+      "z": 771
+     },
+     "relevo_mm": 0.15,
+     "traco_min_mm": 3.15,
+     "camadas": {
+      "letra": "#C9CED2"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       85.78,
+       146.43,
+       32.49
+      ],
+      "linha_de_base_y": 117.69
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual"
+    },
+    "web": "não buscado na web",
+    "data": "2026-12-28"
+   }
+  },
+  {
+   "id": "tor-quintal",
+   "montadora": "doppelganger",
+   "nome": "Tor Quintal",
+   "versao": "1.0 Flex",
+   "nome_antigo": "Tor Quintal 1.0 Trêndi",
+   "tom": "malícia",
+   "porque": "Já aprovado pelo Victor e continua: é o lugar de bola mais brasileiro que existe, e é a quinta geração sem ninguém precisar contar.",
+   "plaquinhas": [
+    {
+     "texto": "TOR",
+     "lado": "esquerda",
+     "altura_mm": 26,
+     "material": "cromo",
+     "letra": "reta, aberta, traço constante",
+     "estilo": "dop-10",
+     "onde": "tampa",
+     "largura_mm": 85.6,
+     "centro_mm": {
+      "y": -497,
+      "z": 784
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 4.39,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       85.56,
+       26.65
+      ],
+      "linha_de_base_y": 36.32
+     }
+    },
+    {
+     "texto": "QUINTAL",
+     "lado": "esquerda",
+     "altura_mm": 11,
+     "material": "cromo",
+     "letra": "reta, aberta, traço constante",
+     "estilo": "dop-10",
+     "onde": "tampa",
+     "largura_mm": 79.1,
+     "centro_mm": {
+      "y": -500,
+      "z": 750
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 1.93,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       50.65,
+       79.14,
+       13.59
+      ],
+      "linha_de_base_y": 61.79
+     }
+    },
+    {
+     "texto": "1.0",
+     "lado": "direita",
+     "altura_mm": 24,
+     "material": "cromo",
+     "letra": "reta, aberta, traço constante",
+     "estilo": "dop-10",
+     "onde": "tampa",
+     "largura_mm": 50.3,
+     "centro_mm": {
+      "y": 515,
+      "z": 783
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 4.4,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       78.24,
+       50.28,
+       24.61
+      ],
+      "linha_de_base_y": 102.54
+     }
+    },
+    {
+     "texto": "FLEX",
+     "lado": "direita",
+     "altura_mm": 9,
+     "material": "adesivo",
+     "letra": "reta, aberta, traço constante",
+     "estilo": "dop-10",
+     "onde": "tampa",
+     "largura_mm": 35.6,
+     "centro_mm": {
+      "y": 522,
+      "z": 752
+     },
+     "relevo_mm": 0.15,
+     "traco_min_mm": 1.4,
+     "camadas": {
+      "letra": "#C9CED2"
+     },
+     "svg": {
+      "grupo": "p4",
+      "caixa_mm": [
+       10,
+       116.85,
+       35.6,
+       9.0
+      ],
+      "linha_de_base_y": 125.85
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual"
+    },
+    "web": "não buscado na web",
+    "data": "2026-12-28"
+   }
+  },
+  {
+   "id": "fiasco-um",
+   "montadora": "fiasco",
+   "nome": "Um",
+   "versao": "Milheiro 1.0 Flex",
+   "nome_antigo": "Um Milheiro 1.0",
+   "tom": "malícia",
+   "porque": "Um já era do Victor. Milheiro é como se compra tijolo e panfleto: palavra de quem trabalha, e o motor é mil.",
+   "plaquinhas": [
+    {
+     "texto": "UM",
+     "lado": "esquerda",
+     "altura_mm": 32,
+     "material": "preto brilhante",
+     "letra": "itálica leve, ponta macia",
+     "estilo": "fia-00",
+     "onde": "tampa",
+     "largura_mm": 73.7,
+     "centro_mm": {
+      "y": -528,
+      "z": 800
+     },
+     "relevo_mm": 2.5,
+     "traco_min_mm": 5.12,
+     "camadas": {
+      "letra": "preto brilhante"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       73.7,
+       32.95
+      ],
+      "linha_de_base_y": 42.19
+     }
+    },
+    {
+     "texto": "MILHEIRO",
+     "lado": "direita",
+     "altura_mm": 15,
+     "material": "preto brilhante",
+     "letra": "itálica leve, ponta macia",
+     "estilo": "fia-00",
+     "onde": "tampa",
+     "largura_mm": 103.1,
+     "centro_mm": {
+      "y": 513,
+      "z": 808
+     },
+     "relevo_mm": 2.5,
+     "traco_min_mm": 2.4,
+     "camadas": {
+      "letra": "preto brilhante"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       56.95,
+       103.13,
+       15.7
+      ],
+      "linha_de_base_y": 72.3
+     }
+    },
+    {
+     "texto": "1.0 FLEX",
+     "lado": "direita",
+     "altura_mm": 10,
+     "material": "adesivo",
+     "letra": "reta e estreita, para versão e motor",
+     "estilo": "fia-ap",
+     "onde": "tampa",
+     "largura_mm": 62.9,
+     "centro_mm": {
+      "y": 534,
+      "z": 783
+     },
+     "relevo_mm": 0.15,
+     "traco_min_mm": 1.83,
+     "camadas": {
+      "letra": "#2F3338"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       86.65,
+       62.87,
+       10.32
+      ],
+      "linha_de_base_y": 96.81
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": {
+      "senatran": [
+       29,
+       [
+        "RENAULT/MAST ECOXT UM.CH (107)",
+        "RENAULT/M SOBERANA UM.CH (58)",
+        "SR/LORANDA MOLDE UM (52)",
+        "MARCOPOLO/SITNEI UM.ON (36)"
+       ]
+      ]
+     },
+     "Milheiro": "nada igual"
+    },
+    "web": "não buscado na web",
+    "data": "2026-12-28"
+   }
+  },
+  {
+   "id": "421",
+   "montadora": "myownnight",
+   "nome": "421",
+   "versao": "Sereno 1.0",
+   "nome_antigo": "421 1.0 Confortinho",
+   "tom": "malícia",
+   "porque": "O 421 é do Victor e lê como número de apartamento. Sereno é a umidade da madrugada: carro de garagem é justamente o que não pega sereno.",
+   "plaquinhas": [
+    {
+     "texto": "421",
+     "lado": "esquerda",
+     "altura_mm": 30,
+     "material": "cromo",
+     "letra": "algarismo redondo e largo, de número de porta",
+     "estilo": "myo-10",
+     "onde": "tampa",
+     "largura_mm": 74.8,
+     "centro_mm": {
+      "y": -463,
+      "z": 892
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 4.76,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       74.78,
+       30.47
+      ],
+      "linha_de_base_y": 40.47
+     }
+    },
+    {
+     "texto": "1.0",
+     "lado": "direita",
+     "altura_mm": 18,
+     "material": "cromo",
+     "letra": "algarismo redondo e largo, de número de porta",
+     "estilo": "myo-10",
+     "onde": "tampa",
+     "largura_mm": 35.6,
+     "centro_mm": {
+      "y": 482,
+      "z": 905
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 2.86,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       54.47,
+       35.62,
+       18.56
+      ],
+      "linha_de_base_y": 72.75
+     }
+    },
+    {
+     "texto": "SERENO",
+     "lado": "direita",
+     "altura_mm": 9,
+     "material": "cromo",
+     "letra": "maiúsculas largas, soltas na tampa",
+     "estilo": "myo-20",
+     "onde": "tampa",
+     "largura_mm": 79.1,
+     "centro_mm": {
+      "y": 460,
+      "z": 879
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 1.63,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       87.03,
+       79.09,
+       9.31
+      ],
+      "linha_de_base_y": 96.21
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual",
+     "Sereno": "nada igual"
+    },
+    "web": "não buscado na web",
+    "data": "2026-12-28"
+   }
+  },
+  {
+   "id": "bijuteria",
+   "montadora": "kaassouffle",
+   "nome": "Bijuteria",
+   "versao": "KN 1.0",
+   "nome_antigo": "Bijuteria 1.0 Falsa Brilhante",
+   "tom": "piada",
+   "porque": "Aprovado pelo Victor. A marca batiza por pedra, e a mais vendida é a que não é pedra de verdade. A versão agora é só sigla: KN, de Kaassouffle.",
+   "plaquinhas": [
+    {
+     "texto": "BIJUTERIA",
+     "lado": "esquerda",
+     "altura_mm": 18,
+     "material": "cromo",
+     "letra": "redonda como a meia-lua da marca",
+     "estilo": "kaa-10",
+     "onde": "tampa",
+     "largura_mm": 152.6,
+     "centro_mm": {
+      "y": -464,
+      "z": 893
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 3.11,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       152.61,
+       19.26
+      ],
+      "linha_de_base_y": 28.5
+     }
+    },
+    {
+     "texto": "KN",
+     "lado": "direita",
+     "altura_mm": 18,
+     "material": "cromo",
+     "letra": "redonda como a meia-lua da marca",
+     "estilo": "kaa-10",
+     "onde": "tampa",
+     "largura_mm": 38.2,
+     "centro_mm": {
+      "y": 521,
+      "z": 893
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 3.13,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       43.26,
+       38.22,
+       19.14
+      ],
+      "linha_de_base_y": 61.76
+     }
+    },
+    {
+     "texto": "1.0",
+     "lado": "direita",
+     "altura_mm": 10,
+     "material": "cromo",
+     "letra": "redonda como a meia-lua da marca",
+     "estilo": "kaa-10",
+     "onde": "tampa",
+     "largura_mm": 22.9,
+     "centro_mm": {
+      "y": 529,
+      "z": 864
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 1.76,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       76.4,
+       22.92,
+       10.76
+      ],
+      "linha_de_base_y": 86.74
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual",
+     "KN": "nada igual"
+    },
+    "web": "não buscado na web",
+    "data": "2026-12-28"
+   }
+  },
+  {
+   "id": "vicinal",
+   "montadora": "fiasco",
+   "nome": "Vicinal",
+   "versao": "Comitiva 1.3 Flex",
+   "nome_antigo": "Vicinal 1.3 Vulcanizada",
+   "tom": "sério",
+   "porque": "Vicinal é a estrada de terra que liga o sítio ao asfalto. Picape de trabalho com nome de caminho; comitiva é quem toca o gado por ele.",
+   "plaquinhas": [
+    {
+     "texto": "VICINAL",
+     "lado": "centro",
+     "altura_mm": 60,
+     "material": "relevo na chapa",
+     "letra": "bloco de estampo, pensado para a chapa",
+     "estilo": "fia-20",
+     "onde": "tampa",
+     "largura_mm": 429.0,
+     "centro_mm": {
+      "y": 0,
+      "z": 992
+     },
+     "relevo_mm": 4.0,
+     "traco_min_mm": 11.55,
+     "camadas": {
+      "letra": "relevo na chapa"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       428.98,
+       60.86
+      ],
+      "linha_de_base_y": 70.0
+     }
+    },
+    {
+     "texto": "COMITIVA",
+     "lado": "esquerda",
+     "altura_mm": 15,
+     "material": "preto brilhante",
+     "letra": "reta e estreita, para versão e motor",
+     "estilo": "fia-ap",
+     "onde": "tampa",
+     "largura_mm": 112.9,
+     "centro_mm": {
+      "y": -614,
+      "z": 772
+     },
+     "relevo_mm": 2.5,
+     "traco_min_mm": 2.97,
+     "camadas": {
+      "letra": "preto brilhante"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       84.86,
+       112.87,
+       15.48
+      ],
+      "linha_de_base_y": 100.1
+     }
+    },
+    {
+     "texto": "1.3 FLEX",
+     "lado": "direita",
+     "altura_mm": 13,
+     "material": "preto brilhante",
+     "letra": "reta e estreita, para versão e motor",
+     "estilo": "fia-ap",
+     "onde": "tampa",
+     "largura_mm": 79.1,
+     "centro_mm": {
+      "y": 630,
+      "z": 772
+     },
+     "relevo_mm": 2.5,
+     "traco_min_mm": 2.08,
+     "camadas": {
+      "letra": "preto brilhante"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       114.34,
+       79.13,
+       13.41
+      ],
+      "linha_de_base_y": 127.54
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual",
+     "Comitiva": "nada igual"
+    },
+    "web": "busca comum \"Vicinal\" e \"Comitiva\" com picape: nada de montadora",
+    "data": "2026-12-28"
+   }
+  },
+  {
+   "id": "grisalho",
+   "montadora": "origami",
+   "nome": "Jaçanã",
+   "versao": "OX 1.8 Híbrido",
+   "nome_antigo": "Grisalho 1.8 Meia-Idade Híbrida",
+   "tom": "sério",
+   "porque": "A Origami batiza por pássaro, por causa do tsuru. Jaçanã anda em cima da folha sem afundar, como um híbrido em silêncio, e é o bairro do último trem.",
+   "plaquinhas": [
+    {
+     "texto": "JAÇANÃ",
+     "lado": "esquerda",
+     "altura_mm": 19,
+     "material": "cromo",
+     "letra": "quina dobrada: todo canto é um corte reto",
+     "estilo": "ori-20",
+     "onde": "tampa",
+     "largura_mm": 138.5,
+     "centro_mm": {
+      "y": -331,
+      "z": 845
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 2.04,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       138.49,
+       30.75
+      ],
+      "linha_de_base_y": 34.43
+     }
+    },
+    {
+     "texto": "HÍBRIDO",
+     "lado": "direita",
+     "altura_mm": 10,
+     "material": "cromo",
+     "letra": "quina dobrada: todo canto é um corte reto",
+     "estilo": "ori-20",
+     "onde": "tampa",
+     "largura_mm": 75.5,
+     "centro_mm": {
+      "y": 362,
+      "z": 837
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 1.54,
+     "camadas": {
+      "letra": "cromo",
+      "detalhe": "azul esmalte"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       54.75,
+       75.47,
+       13.29
+      ],
+      "linha_de_base_y": 67.94
+     }
+    },
+    {
+     "texto": "OX",
+     "lado": "direita",
+     "altura_mm": 17,
+     "material": "cromo",
+     "letra": "quina dobrada: todo canto é um corte reto",
+     "estilo": "ori-20",
+     "onde": "tampa",
+     "largura_mm": 38.9,
+     "centro_mm": {
+      "y": 381,
+      "z": 868
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 2.77,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       82.04,
+       38.92,
+       17.34
+      ],
+      "linha_de_base_y": 99.21
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual",
+     "OX": "nada igual"
+    },
+    "web": "busca comum \"Jaçanã carro\": nada de montadora",
+    "data": "2026-12-28"
+   },
+   "nota": "Troca Grisalho, que era piada com o dono. A marca vira passarinho em todos os modelos."
+  },
+  {
+   "id": "espigao",
+   "montadora": "misso",
+   "nome": "Espigão",
+   "versao": "BT6",
+   "nome_antigo": "Espigão GT-Rê",
+   "tom": "sério",
+   "porque": "Espigão é o alto onde a Paulista passa, e é prédio alto na boca do povo. BT6 é biturbo, seis cilindros: três toques secos, com o 6 em vermelho.",
+   "plaquinhas": [
+    {
+     "texto": "ESPIGÃO",
+     "lado": "esquerda",
+     "altura_mm": 17,
+     "material": "cromo",
+     "letra": "larga, inclinada 11 graus, serifa cortada",
+     "estilo": "mis-90",
+     "onde": "tampa",
+     "largura_mm": 129.4,
+     "centro_mm": {
+      "y": -625,
+      "z": 693
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 1.59,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       129.43,
+       22.11
+      ],
+      "linha_de_base_y": 32.11
+     }
+    },
+    {
+     "texto": "BT6",
+     "lado": "direita",
+     "altura_mm": 32,
+     "material": "cromo",
+     "letra": "sigla de pista: bloco itálico com cortes retos",
+     "estilo": "mis-sg",
+     "onde": "tampa",
+     "largura_mm": 100.6,
+     "centro_mm": {
+      "y": 640,
+      "z": 688
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 6.92,
+     "camadas": {
+      "letra": "cromo",
+      "detalhe": "vermelho esmalte"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       46.11,
+       100.56,
+       33.28
+      ],
+      "linha_de_base_y": 78.75
+     }
+    },
+    {
+     "texto": "BT6",
+     "lado": "frente",
+     "altura_mm": 28,
+     "material": "cromo",
+     "letra": "sigla de pista: bloco itálico com cortes retos",
+     "estilo": "mis-sg",
+     "onde": "grade",
+     "largura_mm": 88.0,
+     "centro_mm": {
+      "y": 230,
+      "z": 600
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 6.06,
+     "camadas": {
+      "letra": "cromo",
+      "detalhe": "vermelho esmalte"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       93.39,
+       87.99,
+       29.12
+      ],
+      "linha_de_base_y": 121.95
+     }
+    },
+    {
+     "texto": "BITURBO",
+     "lado": "dois lados",
+     "altura_mm": 12,
+     "material": "cromo",
+     "letra": "larga, inclinada 11 graus, serifa cortada",
+     "estilo": "mis-90",
+     "onde": "para-lama dianteiro",
+     "largura_mm": 92.3,
+     "centro_mm": {
+      "z": 640
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 1.13,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p4",
+      "caixa_mm": [
+       10,
+       136.51,
+       92.27,
+       12.0
+      ],
+      "linha_de_base_y": 148.51
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual",
+     "BT6": "nada igual"
+    },
+    "web": "busca comum \"Espigão\" e \"BT6\" com carro: nada de montadora",
+    "data": "2026-12-28"
+   }
+  },
+  {
+   "id": "turmalina-seis-bocas",
+   "montadora": "kaassouffle",
+   "nome": "Carbonado",
+   "versao": "SB 4.1",
+   "nome_antigo": "Turmalina Seis Bocas 4100 envenenado",
+   "tom": "sério",
+   "porque": "Carbonado é o diamante negro da Bahia. SB quer dizer seis bocas, gíria de oficina para os seis cilindros respirando sozinhos, e as seis argolas estão na placa do para-lama.",
+   "plaquinhas": [
+    {
+     "texto": "Carbonado",
+     "lado": "direita",
+     "altura_mm": 27,
+     "material": "cromo",
+     "letra": "pincel deitado, com a barra que emenda a palavra",
+     "estilo": "kaa-70",
+     "onde": "tampa",
+     "largura_mm": 190.5,
+     "centro_mm": {
+      "y": 664,
+      "z": 821
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 1.71,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p1",
+      "caixa_mm": [
+       10,
+       10,
+       190.47,
+       27.99
+      ],
+      "linha_de_base_y": 36.69
+     }
+    },
+    {
+     "texto": "SB",
+     "lado": "esquerda",
+     "altura_mm": 22,
+     "material": "cromo",
+     "letra": "serifa grossa de placa de motor",
+     "estilo": "kaa-sg",
+     "onde": "tampa",
+     "largura_mm": 63.4,
+     "centro_mm": {
+      "y": -727,
+      "z": 822
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 3.45,
+     "camadas": {
+      "letra": "cromo",
+      "base": "preto brilhante",
+      "detalhe": "vermelho esmalte"
+     },
+     "svg": {
+      "grupo": "p2",
+      "caixa_mm": [
+       10,
+       51.99,
+       63.42,
+       36.82
+      ],
+      "linha_de_base_y": 81.42
+     }
+    },
+    {
+     "texto": "4.1 e seis argolas",
+     "lado": "dois lados",
+     "altura_mm": 20,
+     "material": "cromo",
+     "letra": "serifa grossa de placa de motor",
+     "estilo": "kaa-sg",
+     "onde": "para-lama dianteiro",
+     "largura_mm": 73.0,
+     "centro_mm": {
+      "z": 600
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 2.01,
+     "camadas": {
+      "letra": "cromo"
+     },
+     "svg": {
+      "grupo": "p3",
+      "caixa_mm": [
+       10,
+       102.82,
+       72.99,
+       20.33
+      ],
+      "linha_de_base_y": 122.82
+     }
+    },
+    {
+     "texto": "SB",
+     "lado": "frente",
+     "altura_mm": 26,
+     "material": "cromo",
+     "letra": "serifa grossa de placa de motor",
+     "estilo": "kaa-sg",
+     "onde": "grade",
+     "largura_mm": 71.7,
+     "centro_mm": {
+      "y": 300,
+      "z": 590
+     },
+     "relevo_mm": 3.0,
+     "traco_min_mm": 4.08,
+     "camadas": {
+      "letra": "cromo",
+      "base": "preto brilhante",
+      "detalhe": "vermelho esmalte"
+     },
+     "svg": {
+      "grupo": "p4",
+      "caixa_mm": [
+       10,
+       137.15,
+       71.68,
+       40.97
+      ],
+      "linha_de_base_y": 170.65
+     }
+    }
+   ],
+   "conferido": {
+    "bases": {
+     "nome": "nada igual",
+     "SB": {
+      "senatran": [
+       45,
+       [
+        "FORD/FIESTA HA 1.5L SB (8919)",
+        "VW/NOVO FOX CL SB (4156)",
+        "VW/FOX CONNECT SB (3777)",
+        "VW/VOYAGE CL SB (2219)"
+       ]
+      ]
+     }
+    },
+    "web": "busca comum \"Carbonado\" com carro: nada. \"Turmalina\" caiu aqui (mod de GTA V)",
+    "data": "2026-12-28"
+   },
+   "nota": "Turmalina saiu: é o nome do carro equivalente num mod conhecido de GTA V (Declasse Turmalina)."
+  }
+ ]
+}

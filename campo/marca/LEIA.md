@@ -1,0 +1,50 @@
+# Marca e nomes
+Abrir: `ver.html` (lista com as plaquinhas desenhadas). Dados: `nomes.json`. Contornos: `placas/<id>.svg`. Os vinte candidatos de cada carro: `candidatos.md`.
+
+**Conferência:** bases públicas e busca comum. **Não é parecer de advogado nem pesquisa no INPI.** Antes de vender o jogo, alguém faz essa consulta.
+
+## Como cada montadora batiza
+| Montadora | De onde vêm os nomes | Versões |
+|---|---|---|
+| Doppelgänger | O **Tor** (gol, em alemão) leva lugar de jogar bola: Pátio, Várzea, Terrão, Quintal. O resto é tempo: vento, chuva, neblina. O que carrega peso tem nome de carga. Os mais velhos ganharam apelido do povo | DK no comum, DG no esportivo, DGi depois da injeção |
+| Fiasco | Caminho e lida do interior: Vicinal, Páreo, Garrote, Largo | Milheiro, Lida, Comitiva, Estância |
+| Kaassouffle | Pedra e madeira. A mais barata é a que não é pedra: Bijuteria | KN no comum, SB no esportivo, SBi com injeção |
+| Vau | Festa para o povo, título para o patrão | VL, Corte |
+| Kazan | Gente: Cidadão | Duas letras: ZN, ZL, ZS |
+| Origami | Pássaro, por causa do tsuru | OX |
+| Myownnight | O compacto tem número de porta; o SUV, nome da noite | Sereno, Vigília |
+| Perrengue | O que se leva na trilha: Bússola, Lampião | Travessia, Picada |
+| Méquetrèfe | Calçado e roupa de trabalho | Palavra francesa fácil: Prestance, Pratique |
+| Tomada | Bicho de rio | Só a bateria, em kWh |
+| Überpreis | Número com X: em quantas vezes se paga. Furgão tem nome próprio | Motor em litros |
+| Missô | Relevo de São Paulo | BT6: biturbo, seis cilindros |
+
+## Letra por época
+- **Anos 70:** cursiva inclinada, cromada, emendada por uma barra: é uma peça só, com dois pinos.
+- **Anos 80 a 95:** maiúscula larga, em plástico preto no carro básico e cromo no caro; sigla em chapinha com moldura; série especial em adesivo na lateral.
+- **1996 a 2007:** itálica ou de ponta macia, letra solta cromada, 20 a 34 mm. Motor sempre à direita.
+- **2008 a 2017:** reta e aberta; versão pequena embaixo do motor; "Flex" em adesivo.
+- **2018 em diante:** maiúsculas espaçadas atravessando a tampa, ou nome estampado na chapa da picape. Pouca informação de motor.
+
+## Para modelar
+- SVG em milímetros, só contorno fechado, `fill-rule` par e ímpar. Um grupo por plaquinha (`p1`, `p2`...), na ordem de `nomes.json`. Dentro dele, um contorno por camada: `base`, `moldura`, `letra`, `detalhe`, cada um com `data-material`.
+- `centro_mm` é o meio da peça. **y positivo é à direita de quem olha a traseira**; z é do chão. `svg.caixa_mm` diz onde o grupo está dentro do arquivo.
+- `relevo_mm`: cromo 3, plástico 2,5, adesivo 0,15, estampo 4.
+- `gera.py` para com erro se a peça bater em lanterna, vidro ou placa, pelas medidas do catálogo. A superfície curva só dá para conferir no modelo.
+- `altura_mm` é a da maiúscula; acento e cedilha passam dela.
+
+## Refazer
+`python3 ferramentas/gera.py` (precisa de `shapely`, `fonttools`, `uharfbuzz`). Mude só `ferramentas/dados.py`.
+Bases da conferência, que não vão para o repositório: registro da Senatran de out/2026, com 40.611 marcas e modelos (github.com/MatheusJulidori/frota-senatran); autoevolution, 7.207 (github.com/ilyasozkurt/automobile-models-and-specs); github.com/serhatkildaci/global-car-models; github.com/filippofilip95/car-logos-dataset.
+
+## Letras
+Todas OFL, via Fontsource. Licença de cada uma em `letras/licencas/`. O texto virou contorno e foi redesenhado (largura, peso, quina), então a fonte não vai para o jogo.
+
+## O que caiu na conferência
+| Nome | Por quê |
+|---|---|
+| Turmalina | É o carro equivalente num mod de GTA V, "Declasse Turmalina" |
+| Terral | Ônibus sobre chassi VW registrado na Senatran |
+| Minuano, Regência | Carretas registradas |
+| DL | Versão do Chevette |
+| XD, KL, GRi | Toyota/Scion e Nissan; Jeep; Peugeot 405 |
