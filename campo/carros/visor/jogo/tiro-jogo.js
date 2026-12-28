@@ -23,7 +23,9 @@ export function tiroNoCarro({ cars, pecas, c, info, chao }, o, u, forca = 1){ co
   T.v = (T.v || 0) + 1; const a = C[0], u0 = [a.p[2], a.p[1], -a.p[0]]; pecas.ruidos.push({ tipo: 'lata', x: c.x, z: c.z, f: .35 }); const dl = new THREE.Vector3(...u).transformDirection(inv), dentro = c.mec && a.tipo !== 'pneu' && c.mec.tiro ? c.mec.tiro([u0[0] - cz, u0[1], u0[2]], [dl.x, dl.y, dl.z], forca * .8) : []; const p = mundo(a.p).toArray(), n = new THREE.Vector3(a.n[2], a.n[1], -a.n[0]).transformDirection(W).toArray();
   return { d: s0 + a.t, parte: a.roda !== undefined ? 'roda' + a.roda : chave.get(a.nome) || 'corpo', em: a.tipo, ponto: p, normal: n, passou: C.map((h) => h.tipo + ':' + h.nome), dentro, vidro }; }
 export function poeTirosNo(m, c){ const u = m.userData.uTiro; if (!u) return; const T = c && c.tiros; u.uNF.value = T ? T.f.length : 0; u.uNB.value = T ? T.b.length : 0; if (T){ T.f.forEach((q, i) => u.uFuro.value[i].set(...q)); T.b.forEach((q, i) => u.uBala.value[i].set(...q)); } }
-export const uTiro = () => ({ uFuro: { value: Array.from({ length: MAX_FURO }, () => new THREE.Vector4()) }, uNF: { value: 0 }, uBala: { value: Array.from({ length: MAX_BALA }, () => new THREE.Vector4()) }, uNB: { value: 0 } });
+// tinta cozinhando em cima do motor. info = ficha do jogo
+export function queimaNo(m, c, D){ const u = m.userData.uTiro; if (!u) return; const F = D.mod.ficha, b = F && F.caixas && F.caixas.motor, q = c && c.mec ? c.mec.est.queima || 0 : 0; u.uQueima.value.set((b ? b.c[2] : F.rodas.f_e.z + .13) - (D.cz || 0), F.alt * .56, b ? -b.c[0] : 0, q); }
+export const uTiro = () => ({ uFuro: { value: Array.from({ length: MAX_FURO }, () => new THREE.Vector4()) }, uNF: { value: 0 }, uBala: { value: Array.from({ length: MAX_BALA }, () => new THREE.Vector4()) }, uNB: { value: 0 }, uQueima: { value: new THREE.Vector4() } });
 
 // ---------- pneu murcho e banda que se solta. Atributo por roda (aMur): x = murcho, y = quanto da borracha já foi; uPn: raio da roda e altura do flanco
 export const E_PNEU = /^(pneu|pneu_lado|banda)$/;

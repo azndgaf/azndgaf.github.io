@@ -55,7 +55,16 @@ const depois = () => {
     troca(D, 'somB.raspa(ligado ? pecas.raspando : 0,', 'somB.raspa(ligado ? Math.max(pecas.raspando, fum && fum.soa || 0) : 0,');
     troca(D, '    carregar, maisPerto, get pronto()', "    // tiro em qualquer carro de tipo 0 a 2: o = origem, u = direção, no mundo. Devolve null ou { d, parte, ponto, normal, passou, dentro, vidro }\n    tiro(c, o, u, forca){ const info = infoDe(c); if (!info || info.tipo > 2 || !life.cars) return null; const d = [meu, ...npc].find((q) => q && q.c === c); if (d) fazMec(d); return tiroNoCarro({ cars: life.cars, pecas, c, info, chao: groundH }, o, u, forca); },\n    carregar, maisPerto, get pronto()"); }
   // a mecânica do jogo é cópia da minha: troca pela atual (tiro, banda do pneu, radiador)
-  if (!le('mecanica.js').includes('notasDe')) F['mecanica.js'] = fs.readFileSync(path.join(AQ, '../mecanica.js'), 'utf8');
+  // fogo: as bocas saem da malha do modelo cheio, e a tinta do capô cozinha
+  if (!le('cheio.js').includes('queimaNo')){ const C = 'cheio.js'; troca(C, 'import { poeTirosNo,', 'import { queimaNo, poeTirosNo,'); troca(C, "      if (S.tv !== (c.tiros ?", "      if (c.mec || S.fq){ S.fq = !!c.mec; queimaNo(pint, c, D); }\n      if (S.tv !== (c.tiros ?"); }
+  if (le('dirigir.js').includes('fum.motor(d.c, d.info, vv, dt);')) troca('dirigir.js', 'fum.motor(d.c, d.info, vv, dt);', 'fum.motor(d.c, d.info, vv, dt, (life.cars.cheios.find((x) => x.k === d.c.model) || {}).t);');
+  if (!le('dirigir.js').includes('resistencia.js')){ const D = 'dirigir.js', imp = le(D).match(/import \{ criaMecanica[^\n]*\n/); if (!imp) throw new Error('dirigir.js: não achei o import de mecanica.js'); troca(D, imp[0], imp[0] + `import { notas } from './resistencia.js?v=${V}';\n`);
+    troca(D, 'semente: 1 + (d.c.iDano || 0) });', 'semente: 1 + (d.c.iDano || 0), notas: notas(info.id, { tipo: info.tipo, massa: d.fis.F.massa, idade: d.c.age || 0 }) });');
+    troca(D, 'dv: forca, larg: Math.max(.4, larg || 1) });', 'dv: forca, larg: Math.max(.4, larg || 1), energia: g.energia });'); if (le(D).includes('tinta: clamp(g.tinta || .3, 0, 1) }; anota(d.c, h);')) troca(D, 'tinta: clamp(g.tinta || .3, 0, 1) }; anota(d.c, h);', 'tinta: clamp(g.tinta || .3, 0, 1), energia: g.energia }; anota(d.c, h);'); }
+  // o painel acende a luz certa, na ordem em que cada peça avisa
+  if (!le('main.js').includes('m.luzes()')) troca('main.js', "if (q){ if (q.motor < .8) av.push('motor'); if (q.nivelOleo < .5) av.push('oleo'); if (q.bateria < .6) av.push('bateria'); if (q.temp > 105) av.push('temperatura'); }", 'if (q) av.push(...m.luzes());');
+  F['resistencia.js'] = fs.readFileSync(path.join(AQ, '../resistencia.js'), 'utf8');
+  if (!le('mecanica.js').includes('queima: 0')) F['mecanica.js'] = fs.readFileSync(path.join(AQ, '../mecanica.js'), 'utf8');
 };
 const fecha = (msg) => { depois(); const o = path.join(AQ, 'pronto/frestas'), d = path.join(J, 'frestas'); fs.mkdirSync(d, { recursive: true }); for (const f of fs.readdirSync(o)) fs.copyFileSync(path.join(o, f), path.join(d, f)); for (const n in F) fs.writeFileSync(path.join(J, n), F[n]); for (const f of ['d_chapa.js', 'd_abre.js']) fs.copyFileSync(path.join(AQ, 'pronto', f), path.join(J, f)); fs.mkdirSync(path.join(J, 'fumo'), { recursive: true }); for (const f of ['fumaca.webp', 'fogo.webp']) fs.copyFileSync(path.join(AQ, 'pronto/fumo', f), path.join(J, 'fumo', f)); console.log(`${msg} na v${V}: ${Object.keys(F).join(', ')}, d_chapa.js, d_abre.js e frestas/`); process.exit(0); };
 

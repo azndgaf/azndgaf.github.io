@@ -9,6 +9,8 @@ Outro carro: `?carro=../pasta/base` (procura `base-l0..l3.glb`), arrastar um `.g
 | `colisao.js` | ponte com `MundoV` e `Carro` do `veiculo.js` | Jolt |
 | `carro.js` | abre o GLB, acha dobradiças, rodas, volante, luzes | three |
 | `materiais.js` | materiais pelo nome, com os ganchos do dano; veste `campo/carros/texturas/` | three |
+| `resistencia.js` | quanto cada um dos 50 carros aguenta (lataria, frente, mecânica, vidro, por baixo). Gerado de `carros.json` por `node jogo/notas.mjs` | nada |
+| `bocas.js` | por onde o fogo do motor sai: grade, frestas do capô, caixas de roda, por baixo | three |
 | `particulas.js` | vapor, fumaça, cacos, faísca | three |
 | `cofre.js` | motor e radiador provisórios; some se o GLB tiver o nó `motor` | three |
 | `ambiente.js`, `visor.js`, `pista.js` | só o visor | |
@@ -38,6 +40,8 @@ const o = kit.liga({ mundo, fis, semente: 7 });      // fis = o Carro que o jogo
 - **Tiro:** `dirigir.tiro(c, [x, y, z], [dx, dy, dz], forca)` no mundo, `forca` de 0 a 1 (pistola .6, fuzil 1). Devolve `null` ou `{ d, parte, em, ponto, normal, passou, dentro, vidro }`. Faz o furo na chapa (12 por carro), a teia no laminado (8), estoura o temperado, fura pneu, radiador e tanque, quebra farol. **Já mexe na mecânica: não chame também o `noCarro` de `armas.js`.** Entra em `guarda()`/`devolve()`.
 - **Pneu:** `mec.fura(i)` murcha; rodando murcho, a borracha sai em tiras em uns 250 m (`est.banda`) e sobra o aro (`efeito.aro`, de 0 a 1), com faísca e sulco no asfalto.
 - **Vapor, fumaça e fogo:** `fumoDaRua(scene, { chao, U })` em `d_chapa.js`, texturas em `js/fumo/`. Vêm de uma simulação de fluido nossa: `fumo/assa.c` e `fumo/assa.py`.
+- **Fogo não atravessa chapa:** `P.incendio` (`bocas.js`) acha as saídas na malha do carro, sem arquivo a mais, na primeira vez que ele pega fogo. Capô fechado: línguas pelas frestas. Amassado: a língua cresce com a fresta medida na malha. Aberto ou arrancado: chama alta, do motor. Abrir com fogo dentro faz a chama crescer por 1,5 s. Quem manda é `mec.est.fogo` (0 a 1); `mec.fogo = { q, onde }` é para o Som e a Luz. A tinta em cima do motor cozinha com `mec.est.queima` e isso vai no carro guardado.
+- **Motor por energia:** a pancada em joules gasta a estrutura e só o que sobra chega em cada peça, conforme as notas do carro. `mec.est` tem radiador, correia, ignicao, oleo, escape, cambio, bateria, direcao (`folga`), motor; `mec.sintoma` é para o Som; `mec.efeito` para a Física; `mec.luzes()` para o painel.
 - **Lataria:** dobra, tinta lascada e risco. O jogo segue dono da pintura, da luz da rua e da física.
 - **Para-brisa:** `c.pecas.vF.trin` guarda até 4 teias. `est` só vira 3 quando a coluna entra mais de 14 cm nele; aí ele sai inteiro.
 - **Vidro lateral e traseiro:** estoura em grão, que fica no chão (5000 no máximo, os mais velhos somem primeiro), e deixa dente na moldura.

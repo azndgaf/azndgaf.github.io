@@ -46,6 +46,9 @@ export const TINTA = /* glsl */`
       dSemV = smoothstep(.05, .16, D); dFundo = smoothstep(.36, .43, D); dNu = smoothstep(.66, .74, D);
       normal = relevoN(normal, -(dSemV*.10 + dFundo*.55 + dNu*.35)*.00042*(1. - smoothstep(.0008, .003, px)));
     }
+    // fogo por baixo: a tinta escurece em volta de cima do motor, empola em bolha e descasca no meio. uQueima = ponto e quanto (0 a 1)
+    if (uQueima.w > .01){ vec3 e = (vRep - uQueima.xyz)*vec3(1., .75, 1.); float r = length(e) + (nC(vRep*7.) - .5)*.16 + (nC(vRep*31.) - .5)*.05, R = .12 + .78*uQueima.w; dQueima = smoothstep(R, R*.45, r);
+      float bo = nC(vRep*95.), bg = nC(vRep*42. + 3.), px = length(fwidth(vRep)); normal = relevoN(normal, smoothstep(.52, .80, bo*.55 + bg*.5)*dQueima*.0016*(1. - smoothstep(.002, .008, px))); float des = smoothstep(.62, .95, dQueima)*smoothstep(.54, .60, nC(vRep*17. + 8.)*.72 + nC(vRep*70.)*.25 + nC(vRep*210.)*.10)*smoothstep(.35, .8, uQueima.w); dFundo = max(dFundo, des*.8); dNu = max(dNu, des*smoothstep(.55, .75, nC(vRep*55. + 1.))); }
     // furo de tiro: buraco, borda virada para dentro com o metal à mostra, tinta lascada em volta e uma mossa rasa. uFuro[i] = ponto de fábrica e raio
     if (uNF > 0){ float pxF = length(fwidth(vRep))*.7 + 1e-6; for (int i = 0; i < 12; i++){ if (i >= uNF) break; vec3 e = vRep - uFuro[i].xyz; float R = uFuro[i].w, r = length(e); if (r > R*9.) continue; float nq = nC(vRep*620. + float(i)*7.), an = r*(.82 + .36*nq), la = r*(.70 + .60*nC(vRep*300. + float(i)*3.));
         float bur = smoothstep(R + pxF, R - pxF, r)*min(1., R*2.2/pxF), nu = smoothstep(R*2.1 + pxF, R*1.6 - pxF, an), fu = smoothstep(R*4.4 + pxF, R*3.3 - pxF, la); dFuro = max(dFuro, bur); dNu = max(dNu, nu); dFundo = max(dFundo, fu); dSemV = max(dSemV, fu);
@@ -66,6 +69,7 @@ export const APLICA = /* glsl */`
     material.roughness = max(material.roughness, mix(material.roughness, .62, dSemV*(1. - dNu)));
     material.diffuseColor *= 1. - .97*dFuro; material.specularColor *= 1. - dFuro; material.roughness = mix(material.roughness, 1., dFuro);
     float fuli = clamp(vDan.z, 0., 1.)*(.6 + .4*nC(vRep*9.)); material.diffuseColor *= 1. - .93*fuli; material.specularColor *= 1. - .8*fuli; material.roughness = mix(material.roughness, .95, fuli);
+    if (dQueima > .001){ vec3 tq = mix(material.diffuseColor*vec3(.62, .45, .30), vec3(.018, .016, .014), smoothstep(.18, .75, dQueima)); material.diffuseColor = mix(material.diffuseColor, mix(tq, vec3(.13, .125, .12), dNu*.5), smoothstep(0., .35, dQueima)); material.specularColor = mix(material.specularColor, vec3(.03), dQueima*.97); material.roughness = mix(material.roughness, .92, dQueima); fuli = max(fuli, dQueima*.97); totalEmissiveRadiance *= 1. - .95*dQueima*(1. - .45*dNu); }      // no jogo, a luz da rua já entrou em totalEmissiveRadiance
     #ifdef USE_CLEARCOAT
       material.clearcoat *= (1. - dSemV)*(1. - fuli)*(1. - dFuro); material.clearcoatRoughness = mix(material.clearcoatRoughness, .22, smoothstep(.05, .5, vDan.x + vDan.y*.4));
     #endif

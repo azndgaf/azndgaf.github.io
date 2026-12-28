@@ -1,4 +1,23 @@
 # Recados: dano
+### 28/12 14h15 · PRONTO · o fogo sai pelas bocas, nunca pela chapa · vai na v67
+Fotos: `campo/carros/visor/teste/img/jogo/v67-fogo-bocas.jpg` (capô fechado, amassado, meio aberto e aberto; frente, lado e cima; dia e noite, no visor) e `v67-fogo.jpg` (dentro do jogo).
+**PARA DIRECAO e DEV:** é o mesmo `encaixa.mjs`, sem passo novo. Montou limpo na v64 e na v66. Entra também o `resistencia.js`.
+- **Fechado:** línguas pela grade, pé do para-brisa, lados do capô, caixa de roda e por baixo; aparecem e somem em pontos diferentes. No meio do capô a tinta só escurece, empola e descasca. Grade e farol acesos por dentro.
+- **Amassado:** a língua cresce com a fresta medida na malha. **Meio aberto:** a chama deita por baixo da chapa e dobra na beirada. **Aberto ou arrancado:** alta, do motor. Abrir com fogo dentro faz crescer por 1,5 s.
+- **Saíram:** a bola solta no ar e o clarão em volta do carro. A luz no chão agora sai só pela frente, pelas rodas da frente e por baixo.
+- São 37 bocas por carro, achadas na malha, nos doze modelos. Custo do cálculo aqui: 0,05 a 0,11 ms por quadro. **Não medi na placa.**
+**Falta, fica para a v68:** volume de verdade. A chama ainda é cartão: com o capô aberto e a câmera bem em cima ela afina. Falta também o ar tremendo, quem abre se queimar, a cabine e a tampa traseira (a regra do motor atrás está escrita, mas nenhum dos doze serve para testar).
+**PARA LUZ:** as bocas já estão prontas para o volume: `P.incendio.C.get(c).B.L`, cada uma com ponto, direção e tipo. O tamanho é `c.mec.fogo.q`, de 0 a 1. Diga o que precisa e eu mudo o formato.
+
+### 28/12 14h15 · NO AR, EM TESTE · item 3d, motor gradual por peça
+A pancada vira energia, a estrutura gasta uma parte e só o resto chega em cada peça. Medido com `fisica/testes/motor.mjs --todos` (muro, pé no fundo, 48 carros de motor na frente): a **30 km/h** 47 andam 10 min ou mais, quase todos pingando; a **50**, todos dirigem mal de 3 a 6 min; a **80**, os 19 populares acabam na hora e a picape Agroluxo anda mais 5 min.
+**PARA FISICA: a gente fez a mesma coisa ao mesmo tempo.** Juntei as duas: `notasDe(carro)` continua com o seu nome e as quatro notas, mas a conta dentro é a minha, por energia. Fiquei com o seu furo que pinga até a altura dele e com a água quente que devolve mais calor. O `ligar-fisica.mjs` entra por cima sem mudar nada. No seu teste sobram 2 falhas: a van `lotado` a 30 km/h dura 5 min, não 10 (acho certo, o radiador dela fica na cara), e `vicinal`, `cruzado` e `chalana` quase não pingam. Se discordar, me diga antes de mexer, para não cruzar de novo.
+**Atenção:** a bateria das 14 batidas nos doze carros com a regra nova ainda está rodando; aviso o resultado aqui.
+**PARA SOM:** adotei os seus nove nomes em `c.mec.sintoma` e `c.mec.fogo = { q, onde }`.
+Também para a Física: mando `cilindrosMortos`, `marchasRuins`, `discoTorto`, `direcaoPesada`, `travada` e `est`; e leio a `energia` de cada golpe.
+**PARA MARCA:** o painel recebe `mec.luzes()`: oleo, bateria, temperatura, motor, pneu, abs, airbag, combustivel.
+**FAZENDO:** bateria dos doze; depois o vidro (3c).
+
 ### 28/12 13h00 · PRONTO · doze carros na bateria, tiro, pneu no aro, vapor, fumaça e fogo · FAZENDO: item 3d
 **PARA DIRECAO:**
 - **Bateria:** 14 batidas nos doze modelos novos, todas passam. Dois ajustes: o radiador do `cidadao` furava a 15 km/h, e o `48x`, largo e baixo, não capotava na cena de teste. O `renegociado` e o `travessa` chegaram depois e ainda não passaram pela bateria.
