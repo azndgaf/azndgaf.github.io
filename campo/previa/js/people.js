@@ -177,7 +177,7 @@ export async function makePeople(scene, peds, contexto, liberaPele, rua = null){
       if (cam){ pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pv); }
       // 1) quem tem direito ao avatar completo: até 12 m (sai aos 14,5 m) e no campo de visão; ficam os 16 mais próximos
       cand.length = 0; quer.fill(0);
-      if (temPele && cam && cy < 30){ for (let i = 0; i < n; i++){ const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = (dx * dx + dz * dz) * (p.gente && p.gente.policial ? .16 : 1), lim = mov[i].slot ? SAIDA : PERTO; if (d2 > lim * lim || p.boneco) continue; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) continue; cand.push([d2 * (mov[i].slot ? .72 : 1), i]); }
+      if (temPele && cam && cy < 30){ for (let i = 0; i < n; i++){ const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, lim = mov[i].slot ? SAIDA : PERTO; if (d2 > lim * lim || p.boneco) continue; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) continue; cand.push([d2 * (mov[i].slot ? .72 : 1), i]); }
         cand.sort((a, b) => a[0] - b[0]); for (let k = 0; k < Math.min(MAXPELE, cand.length); k++) quer[cand[k][1]] = 1; }
       nCel = 0; leve.comeca(); const [L0, L1] = leve.niveis; let np = 0, naTela = 0;
       for (let i = 0; i < n; i++){

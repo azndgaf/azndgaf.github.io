@@ -103,6 +103,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
   }
   const conexao = (a, la, b, lb) => { mapa.ponto(a, a.len, la, ab); mapa.ponto(b, 0, lb, bb); const d = Math.hypot(ab[0] - bb[0], ab[1] - bb[1]), cos = ab[2] * bb[2] + ab[3] * bb[3]; return Math.max(1, d * (cos > .5 ? 1 : 1.12)); };
 
+  const grupoNo = (no, c) => no.sinal ? 'g' + c.via.grupo : c.via.id;
   // pode passar da linha? sinal, cruzamento vazio de quem cruza, lugar do outro lado e pedestre na faixa
   function podeEntrar(c, dist, faixaOcupada){
     const no = c.via.para; if (!c.vai) return true;
@@ -110,18 +111,18 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
     if (no.portal) return true;
     const comSirene = c.sirene || (no.sirene > t && no.sireneVia === c.via && c.f === c.via.cor);      // quem está na frente da sirene, no corredor, tem de sair da frente
     if (no.sirene > t && !comSirene) return false;
-    const g = no.sinal ? 'g' + c.via.grupo : c.via.id;
+    const g = grupoNo(no, c);
     if (no.sinal && !comSirene){ const s = sinal(t, c.via.grupo); if (s === 'vermelho') return false; if (s === 'amarelo' && c.v * c.v / (2 * (c.amarelo > .6 ? 2.6 : 3.4)) < dist) return false; if (s === 'amarelo' && dist > c.v * (restoAmarelo(t, c.via.grupo) + .4) && c.v * c.v / 9 < dist) return false; }
     if (no.total > (no.dentro.get(g) || 0)) return false;                                     // tem alguém cruzando
-    if (!no.sinal && !c.sirene && no.espera && no.espera !== c.via.id && t - no.tEspera > 3 && (no.dentro.get(g) || 0) > 0) return false;      // esquina sem sinal: um de cada lado
-    if (faixaOcupada && c.giro !== 0 && faixaOcupada(no, c.vai, t)) return false;
+    if (!no.sinal && !c.sirene && no.espera && no.espera !== c.via.id && t - no.tEspera > 3 && (no.dentro.get(g) || no.total) > 0) return false;      // esquina sem sinal: um de cada lado
+    if (faixaOcupada && (c.giro !== 0 || c.via.travessa) && faixaOcupada(no, c.vai, t)) return false;
     c.vaiF = faixaDestino(c); if (c.tParado > 5 && c.via.nf > 1 && c.vai.nf > 1 && !c.sirene && !cabe(c.vai, c.vaiF, c.len + S0 + .4)) for (const f of [c.vaiF + 1, c.vaiF - 1]) if (f >= 0 && f < c.vai.nf && cabe(c.vai, f, c.len + S0 + .4)){ c.vaiF = f; break; }      // a faixa da frente está fechada: entra pela do lado
     if (c.giro === 0 && c.vaiF !== c.f && !c.sirene && c.via.nf > 1 && !(c.f === c.via.cor && c.vaiF === c.vai.cor)){ const q = F(c.vai, c.vaiF), u = q.l[0]; if (dist > 12 || q.reserva > 0 || (u && u.s - u.len < 1)) return false; }      // duas faixas virando uma: um de cada vez
     if (c.sirene && !cabe(c.vai, c.vaiF, c.len + 1)) for (let f = 0; f < c.vai.nf; f++) if (cabe(c.vai, f, c.len + 1)){ c.vaiF = f; break; }
     if (!cabe(c.vai, c.vaiF, c.len + (c.sirene ? 1 : S0 + .4))) return false;
     return true;
   }
-  function reserva(c){ const no = c.via.para, g = no.sinal ? 'g' + c.via.grupo : c.via.id; c.reservou = true; c.entrou = false; if (no.portal) return; if (c.no) solta(c); c.no = no; c.grupo = g; no.dentro.set(g, (no.dentro.get(g) || 0) + 1); no.total++; if (no.espera === c.via.id) no.espera = null; F(c.vai, c.vaiF).reserva += c.len + S0 + .4; c.prometido = c.len + S0 + .4; }
+  function reserva(c){ const no = c.via.para, g = grupoNo(no, c); c.reservou = true; c.entrou = false; if (no.portal) return; if (c.no) solta(c); c.no = no; c.grupo = g; no.dentro.set(g, (no.dentro.get(g) || 0) + 1); no.total++; if (no.espera === c.via.id) no.espera = null; F(c.vai, c.vaiF).reserva += c.len + S0 + .4; c.prometido = c.len + S0 + .4; }
 
   const idm = (v, v0, T, a, b, gap, dv) => { const q = v / v0, qq = q * q, ss = S0 + Math.max(0, v * T + v * dv / (2 * Math.sqrt(a * b))), g = Math.max(gap, .1); return a * (1 - qq * qq - (gap < 1e8 ? (ss / g) * (ss / g) : 0)); };
 

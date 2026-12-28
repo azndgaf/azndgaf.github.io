@@ -125,7 +125,9 @@ export function criaDenuncia({ semente = 3, cameras = [], raio = 90 } = {}){
         default: w.fim = true; } }
     let k = 0; for (const w of test) if (!w.fim) test[k++] = w; test.length = k; }
 
-  return { crime, passo, interrompe, fila, est, frase, get testemunhas(){ return test; }, set cameras(l){ cameraLista = l; },
+  // quem já respondeu pelo crime não volta a ser procurado por ele: a câmera de cinco minutos atrás e quem ainda ia ligar
+  function esquece(id){ for (const w of test) if (w.autor === id) w.fim = true; fila.le(); }
+  return { crime, passo, interrompe, esquece, fila, est, frase, get testemunhas(){ return test; }, set cameras(l){ cameraLista = l; },
     // para o minimapa e a tela: quem está ligando agora
     ligando(){ const l = []; for (const w of test) if (!w.fim && w.p && (w.fase === 'chamando' || w.fase === 'falando')) l.push({ id: w.p.id, x: w.p.x, z: w.p.z, falta: w.fase === 'falando' ? w.tf : w.tf + 15, progresso: w.fase === 'falando' ? w.dito : 0 }); return l; },
     // o que mostrar no corpo de uma pessoa

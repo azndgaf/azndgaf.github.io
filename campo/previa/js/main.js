@@ -15,7 +15,7 @@ import { makeAtmosphere } from './atmos.js?v=66';
 import { makeLife } from './life.js?v=66';
 import { fazMotoristas } from './motoristas.js?v=66';
 import { fazVozes } from './vozes.js?v=66';
-import { fazCorpo, LIGADA as ANIMA_LIGADA } from './anima/jogador.js?v=66';
+import { fazCorpo } from './anima/jogador.js?v=66';
 import { livre as raioLivre, braco, PE } from './camera3.js?v=66';
 import * as ABRE from './abertura.js?v=66';
 import { fazDica } from './dica.js?v=66';
@@ -90,7 +90,7 @@ const life = makeLife(scene, GU, atmos);
 const filaGL = criaFila(renderer);
 const BRILHO_LOJA = { lojas: 1, departamento: 1, lobby: .45, classica: .2, pilotis: .25, cego: .04, tapume: .03, casa: .12 };
 const luzTrav = postesTravessa(scene, STREETS, { material: std({ color: 0x55585c, roughness: .6, metalness: .5 }), vidro: glow(9, 4.4, 1.3) });
-const luz = new Luz({ area: Q.get('augusta') === 'nova' ? { prof: 376 } : undefined, renderer, scene, camera, U, qualidade: touch0() ? 'baixa' : 'alta',
+const luz = new Luz({ area: Q.get('augusta') === 'nova' ? { prof: 480 /* prof: 376 */ } : undefined, renderer, scene, camera, U, qualidade: touch0() ? 'baixa' : 'alta',
   pegaLuzes(){ const l = lamps.map(([x, z]) => poste(x, z)).concat(luzTrav); for (const h of halos){ const [x, y, z, r, g, b, t, pisca] = h; if (h.semLuz || pisca || y > 12 || Math.abs(y - 10.22) < .01 || z < -110 || z > 66 || x < -345 || x > 950) continue; const m = Math.max(r, g, b), f = t * .9; l.push(lampada(x, Math.max(y - .2, .6), z, [r * f, g * f, b * f], Math.min(13, 4 + t * 2.2))); } return l; },
   loja(x, s){ for (const q of QUADRAS) if ((q.lado > 0) === (s > 0) && x >= q.x0 && x < q.x1) return BRILHO_LOJA[q.tipo] ?? .8; return .8; } });
 ligaLuz(luz); PANO.value = luz.ceu.pano.texture; U.shOn.value = 0; scene.updateMatrixWorld(true); luz.assa(); window.__luz = luz; luz.assado(new URL(maspNovo ? './luz/masp-15' : './luz/vao-15', import.meta.url).href).catch((e) => console.warn('Luz: ' + e.message));
@@ -284,7 +284,7 @@ function teclaF(){ if (window.__tomar && window.__tomar.tecla()) return; if (MIS
   if (dirigir.pronto) entraNoCarro(c); else { toast('Carregando a física do carro…', 3); dirigir.carregar().then((ok) => { if (!ok){ toast('A física do carro não carregou: ' + dirigir.erro, 6); return; } const c2 = dirigir.maisPerto(P.x, P.z); if (c2) entraNoCarro(c2); else toast('Física pronta. Chegue perto de um carro e aperte F.', 3); }); }
 }
 // tomar o carro com a animação nova (campo/anima/jogo/tomar.js): F ao lado do carro; ?teste=tomar
-if (ANIMA_LIGADA) import('./anima/tomar.js?v=66').then((M) => { window.__tomar = M.criaTomar({ life, scene, P, camera, dirigir, entra: (c) => entraNoCarro(c), corpo: () => corpo, cam: () => camPe, rumo: () => yaw, poeRumo: (y, p, k = 1) => { yaw = lastYaw = y; if (p !== undefined) pitch += (p - pitch) * Math.min(1, k); }, olho: EYE, toast, teste: Q.get('teste') === 'tomar' }); }).catch((e) => console.warn('Tomar o carro não abriu:', e));
+if (new URLSearchParams(location.search).get('anima') === 'nova') import('./anima/tomar.js?v=66').then((M) => { window.__tomar = M.criaTomar({ life, scene, P, camera, dirigir, entra: (c) => entraNoCarro(c), corpo: () => corpo, cam: () => camPe, rumo: () => yaw, poeRumo: (y, p, k = 1) => { yaw = lastYaw = y; if (p !== undefined) pitch += (p - pitch) * Math.min(1, k); }, olho: EYE, toast, teste: Q.get('teste') === 'tomar' }); }).catch((e) => console.warn('Tomar o carro não abriu:', e));
 let sdAntes = 1, painelT = 0;
 // uma vez por quadro, antes de desenhar: anda a física e, dirigindo, põe a câmera no carro
 function passoDirigir(dt){
@@ -303,6 +303,7 @@ function passoDirigir(dt){
 }
 /* ---------- comandos na tela (recado EF 3): começam escondidos; H mostra e esconde; uma mensagem de celular avisa 4 s depois de dar para andar ---------- */
 const DICA = window.DICA = fazDica(() => (AC && soundOn && AC.state === 'running' ? { AC, saida: geral } : null));
+if (life.rua) life.rua.audio = () => (AC && soundOn && AC.state === 'running' ? { AC, saida: master || geral } : null);
 function trocaComandos(on){ document.body.classList.remove('nohud'); const v = document.body.classList.toggle('cmd', on); DICA.fecha(); return v; }
 let andaDesde = 0, avisouH = false;
 function avisaH(){ if (avisouH || !entered || !window.__jogavel) return; if (document.body.classList.contains('cmd')){ avisouH = true; return; } if (!andaDesde) andaDesde = performance.now(); if (performance.now() - andaDesde < 4000) return; avisouH = true;
@@ -310,7 +311,7 @@ function avisaH(){ if (avisouH || !entered || !window.__jogavel) return; if (doc
 if (Q.get('cmd') === '1') trocaComandos(true); $('ajuda').addEventListener('click', () => trocaComandos()); if (!Q.get('teste')) setInterval(avisaH, 250);
 { const m = $('missao'); if (m){ if (life.rua && Q.get('missao') !== '1'){ m.hidden = false; const u = new URL(location.href); for (const k of ['teste', 'hora', 'modo', 'ir', 'num']) u.searchParams.delete(k); u.searchParams.set('missao', '1'); u.searchParams.set('entrar', '1'); m.href = u; } else m.remove(); } }
 window.__abre = ABRE; ABRE.terminou.then(() => { last = performance.now() / 1000; const g = $('go'); if (!entered && g && !UI.ui) g.focus({ preventScroll: true }); });
-let MISSAO = null; { const q = new URLSearchParams(location.search); let pede = null; window.__abreMissao = () => { if (MISSAO || !life.rua) return Promise.resolve(MISSAO); return pede ||= import('./rua/missao.js?v=66').then((M) => M.criaMissao({ life, P, dirigir, entra: (c) => entraNoCarro(c), sai: () => saiDoCarro(), relogio: (h) => env.setClock(String(h | 0).padStart(2, '0') + ':' + String((h % 1) * 60 | 0).padStart(2, '0')), toast })).then((m) => MISSAO = window.__missao = m).catch((e) => { console.error('Missão:', e); toast('A missão não abriu: ' + e.message, 8); }).finally(() => { pede = null; }); }; window.__fechaMissao = () => { if (MISSAO){ MISSAO.fecha(); MISSAO = window.__missao = null; } }; if (q.get('missao') === '1') window.__abreMissao(); }
+let MISSAO = null; { const q = new URLSearchParams(location.search); let pede = null; window.__abreMissao = () => { if (MISSAO || !life.rua) return Promise.resolve(MISSAO); return pede ||= import('./rua/missao.js?v=66').then((M) => M.criaMissao({ life, P, dirigir, entra: (c) => entraNoCarro(c), sai: () => saiDoCarro(), relogio: (h) => env.setClock(String(h | 0).padStart(2, '0') + ':' + String((h % 1) * 60 | 0).padStart(2, '0')), toast, scene, chao: groundH, bate: (v) => collide(v, false), corta: () => { env.update(0, performance.now() / 1000, true); luz.agora(); }, vira: (y) => { yaw = lastYaw = y; pitch = 0; vel.set(0, 0, 0); }, olhar: () => [yaw, pitch], teclas: () => keys })).then((m) => MISSAO = window.__missao = m).catch((e) => { console.error('Missão:', e); toast('A missão não abriu: ' + e.message, 8); }).finally(() => { pede = null; }); }; window.__fechaMissao = () => { if (MISSAO){ MISSAO.fecha(); MISSAO = window.__missao = null; } }; if (q.get('missao') === '1') window.__abreMissao(); }
 window.__dirigir = { get d(){ return dirigir; }, entra(c){ return entraNoCarro(c || dirigir.maisPerto(P.x, P.z)); }, sai: saiDoCarro, f: teclaF, tecla(k, on){ keys[k] = !!on; }, get P(){ return [P.x, P.y, P.z, yaw, pitch]; } };
 function movePlayer(dt){ if (window.__tomar && window.__tomar.ativo){ vel.set(0, 0, 0); return; }
   const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x;
@@ -330,7 +331,7 @@ function movePlayer(dt){ if (window.__tomar && window.__tomar.ativo){ vel.set(0,
     vel.x += ((-sy * f + cy * s) * sp - vel.x) * k; vel.z += ((-cy * f - sy * s) * sp - vel.z) * k; vel.y = 0;
     P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false); if (augusta && !fly) augusta.empurra(P);
     { const q = life.esbarra(P, Math.hypot(vel.x, vel.z) < .5); if (q >= 0){ collide(P, false); if (esbT <= 0 && Math.hypot(vel.x, vel.z) > 2.4 && !life.peds[q].parado){ esbT = 3; if (!(soundOn && falas.diz(q, Math.hypot(vel.x, vel.z) > 5 ? 'esbarrao_forte' : 'esbarrao', { sempre: true })) && !(vozes && soundOn && vozes.esbarrao(q))) dialogo.acontece('esbarrao', .8, 120); } } }      // não atravessa ninguém; quem leva o esbarrão reclama (voz gravada, com legenda)
-    P.x = clamp(P.x, -300, 928); P.z = clamp(P.z, -109.5, augusta ? augusta.fim(P.x) : 60.4);
+    P.x = clamp(P.x, -300, 928); P.z = clamp(P.z, -109.5, augusta ? augusta.fim(P.x, P.z) : 60.4);
     P.y += (groundH(P.x, P.z) + EYE - P.y) * Math.min(1, dt * (P.y > 4 ? 2.5 : 9));      // pouso suave ao sair do drone, degrau do meio-fio
   }
 }
@@ -387,7 +388,7 @@ function place(){
   else if (P.x > -288 && P.x < -238 && P.z < 24){ n = 'FIESP'; s = 'Av. Paulista, 1313 · centro cultural e teatro'; }
   else if (METRO.some(([mx, ms]) => Math.abs(P.x - mx) < 8 && ms * P.z > 13)){ n = P.x > 400 ? 'Metrô Consolação' : 'Metrô Trianon-MASP'; s = 'Linha 2-Verde · entrada da estação'; }
   else if (P.x > 335){ const RUAS = [[401, 1, 'Rua Frei Caneca'], [433.5, -1, 'Rua Padre João Manuel'], [571, 0, 'Rua Augusta'], [695, 0, 'Rua Haddock Lobo'], [825, 0, 'Rua Bela Cintra'], [958, 0, 'Rua da Consolação']], r = RUAS.find(([x, sd]) => Math.abs(P.x - x) < 26 && (sd === 0 || sd * P.z > 0)); if (r){ n = 'Avenida Paulista'; s = 'Esquina com a ' + r[2]; } }
-  if (augusta && P.z > 27 && P.x > 545 && P.x < 600){ n = 'Rua Augusta'; s = 'Da Paulista à Luís Coelho'; }
+  if (augusta && augusta.casas && P.z > 118 && P.x > 632 && P.x < 748){ n = 'Rua Jatobá-Mirim'; s = 'Casas e sobrados'; } else if (augusta && P.z > 165 && P.z < 192 && P.x > 600 && P.x < 632){ n = 'Rua Luís Coelho'; s = 'Travessa da Augusta'; } else if (augusta && P.z > 27 && P.x > 545 && P.x < 600){ n = 'Rua Augusta'; s = 'Da Paulista à Luís Coelho'; }
   UI.lugar(n, s);
   modeTxt = dirigir.dirigindo ? 'Dirigindo' : (fly ? 'Drone' : 'A pé');
 }
@@ -448,12 +449,16 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 
 /* ---------- som (sintetizado, sem arquivos) ---------- */
 let volume = .8, AC = null, master = null, geral = null, rua = null, soundOn = true, vozes = null; const snd = {};
+// som novo (campo/som): módulo e arquivos só descem com a chave ligada. Até ele ficar pronto, ou se falhar, toca o de antes
+let SOM = null; const SOM_M = !STILL && new URLSearchParams(location.search).get('som') === 'novo' ? import('./som/jogo.js?v=66') : null; if (SOM_M) SOM_M.catch(() => {});
+let somNovo = false; const quadroSom = () => { somNovo = !!SOM && SOM.quadro({ fly }); };
 function noiseBuf(sec, brown){ const b = AC.createBuffer(1, AC.sampleRate * sec, AC.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++){ const w = Math.random() * 2 - 1; if (brown){ l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; } return b; }
 function loopNoise(buf, type, freq, q, gain){ const s = AC.createBufferSource(); s.buffer = buf; s.loop = true; const f = AC.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q; const g = AC.createGain(); g.gain.value = gain; s.connect(f).connect(g).connect(master); s.start(); return g; }
 function startAudio(){
   if (AC || STILL) return;
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)(); geral = AC.createGain(); geral.gain.value = soundOn ? volume : 0; geral.connect(AC.destination); rua = montaRua(AC, geral); master = rua.entrada;
+    if (SOM_M) SOM_M.then((M) => { SOM = window.__som = M.criaSomDoJogo({ AC, destino: geral, voz: saidas().voz, life, dirigir, camera, P, U, situacao, PARK, vendedores, leve: matchMedia('(pointer: coarse)').matches }); }).catch((e) => console.warn('O som novo não abriu; fica o de antes:', e));
     const white = noiseBuf(3, false), brown = noiseBuf(4, true);
     snd.rainHi = loopNoise(white, 'highpass', 1800, .3, .1); snd.rainMid = loopNoise(white, 'bandpass', 700, .6, .13); snd.city = loopNoise(brown, 'lowpass', 160, .4, .5);
     snd.tires = loopNoise(white, 'bandpass', 1300, .8, 0);          // pneus no asfalto molhado, conforme os carros passam
@@ -466,7 +471,8 @@ function updateAudio(){
   if (AC && master && !vozes){ vozes = fazVozes(AC, saidas().voz, life, env, legenda, (...a) => falas.boca(...a)); window.__vozes = vozes; }
   if (vozes && soundOn) vozes.update(camera); { const antes = falasB; falasB = dirigir.batidos.filter((m) => m.estado === 'batido').map((m) => m.c); for (const c of falasB) if (!antes.includes(c)) setTimeout(() => { if (Math.hypot(c.x - P.x, c.z - P.z) < 14) vozCampo.motorista(c) || falas.motorista(c); }, 900 + Math.random() * 700); if (life.atropelados > falasA){ falasA = life.atropelados; const c = dirigir.meu; if (c) setTimeout(() => vozCampo.viu(c.x, c.z) || falas.viu(c.x, c.z), 1300); } }
   if (!AC) return;
-  rua.poe(dirigir.noBanco, AC.currentTime); dirigir.audio(AC, master, soundOn, geral, camera.position);
+  rua.poe(dirigir.noBanco, AC.currentTime); if (somNovo){ if (SOM.calando){ dirigir.audio(AC, master, false, geral, camera.position); for (const k of ['rainHi', 'rainMid', 'city', 'tires', 'wind', 'propGain']) snd[k].gain.setTargetAtTime(0, AC.currentTime, .3); } return; }
+  snd.city.gain.setTargetAtTime(.5, AC.currentTime, .3); dirigir.audio(AC, master, soundOn, geral, camera.position);
   let near = 0; for (const c of life.vehicles){ const d = Math.hypot(c.x - P.x, c.z - P.z, P.y - 1); near = Math.max(near, (1 - Math.min(d / 38, 1)) * Math.min(c.v / 11, 1)); }
   const t = AC.currentTime, sp = vel.length();
   snd.tires.gain.setTargetAtTime(near * near * .22, t, .15);
@@ -478,7 +484,7 @@ function updateAudio(){
   snd.rainHi.gain.setTargetAtTime(.1 * under * rk, t, .3); snd.rainMid.gain.setTargetAtTime(.13 * under * rk, t, .3);
 }
 function thunder(){
-  if (!AC) return;
+  if (!AC) return; if (SOM && SOM.trovao(U.time.value - boltT)) return;
   const s = AC.createBufferSource(); s.buffer = noiseBuf(5, true); const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(500, AC.currentTime); f.frequency.exponentialRampToValueAtTime(50, AC.currentTime + 4.5);
   const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime); g.gain.linearRampToValueAtTime(1.6, AC.currentTime + .12); g.gain.exponentialRampToValueAtTime(.01, AC.currentTime + 4.8);
   s.connect(f).connect(g).connect(master); s.start(); s.stop(AC.currentTime + 5);
@@ -506,7 +512,7 @@ function update(dt, t){
   const side = vel.x * Math.cos(yaw) - vel.z * Math.sin(yaw);
   roll += ((fly ? clamp(-side * .012 + yawRate * .07, -.4, .4) : 0) - roll) * Math.min(1, dt * 5);
   camera.position.copy(P); camera.rotation.set(pitch, yaw, roll, 'YXZ'); abreCampo = 0;
-  passoDirigir(dt); passoCorpo(dt); if (window.__tomar) window.__tomar.passo(dt);
+  passoDirigir(dt); passoCorpo(dt); if (MISSAO) MISSAO.filma(camera, dt); if (window.__tomar) window.__tomar.passo(dt);
   if (!fly && entered && !dirigir.dirigindo && !camPe){ const v = Math.hypot(vel.x, vel.z); camera.position.y += Math.sin(t * (v > 5 ? 12 : 8.5)) * Math.min(v, 5) * .007; }
   U.cam.value.copy(camera.position);
   // cor média do painel da FIESP, para tingir o entorno
@@ -681,7 +687,7 @@ function loop(now){
   const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
   renderer.info.reset();
   tReflQ = tCenaQ = 0;
-  const c0 = performance.now(); if (!UI.pausa) update(dt, t); const c1 = performance.now(); gpuBegin(); if (SEMDESENHO){ /* só para o teste da entrada: mede o JavaScript sem o custo do desenho */ } else if (direto) renderer.render(scene, camera); else composer.render(); gpuEnd(); UI.quadro(canvas, dt); const c2 = performance.now();
+  const c0 = performance.now(); if (!UI.pausa) update(dt, t); if (SOM) quadroSom(); const c1 = performance.now(); gpuBegin(); if (SEMDESENHO){ /* só para o teste da entrada: mede o JavaScript sem o custo do desenho */ } else if (direto) renderer.render(scene, camera); else composer.render(); gpuEnd(); UI.quadro(canvas, dt); const c2 = performance.now();
   if (direto) tCenaQ = c2 - c1; tp.refl += (tReflQ - tp.refl) * .1; tp.cena += (tCenaQ - tReflQ - tp.cena) * .1; tp.pos += (c2 - c1 - tCenaQ - tp.pos) * .1;
   cpuUpd += (c1 - c0 - cpuUpd) * .1; cpuDraw += (c2 - c1 - cpuDraw) * .1; if (bench.cpu) bench.cpu.push(c2 - c0);
   dbgCalls = renderer.info.render.calls; dbgTris = renderer.info.render.triangles;

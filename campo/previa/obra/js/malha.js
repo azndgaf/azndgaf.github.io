@@ -3,6 +3,8 @@
 export const T = { PAREDE: 0, VIDRO: 1, LETREIRO: 2, PISTA: 3, CALCADA: 4, LUZ: 5, LONGE: 6, GRADE: 7, FOLHA: 8, PIXO: 9, PLACA: 10 };
 export const C = { REBOCO: 0, CONCRETO: 1, PASTILHA: 2, XADREZ: 3, GRANITO: 4, ENROLAR: 5, METAL: 6, ASFALTO: 7, CIMENTO: 8, PLACA: 9, PARALELO: 10, CASCA: 11, ZINCO: 12, FOLHAGEM: 13, CHAPA: 14, TIJOLO: 15 };
 export const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+// matéria de que a borda é feita, para a mão, o pé e o som
+export const materia = (t, c) => t === T.VIDRO ? 'vidro' : t === T.LETREIRO || t === T.PLACA || t === T.LUZ ? 'plastico' : t !== T.PAREDE ? 'outro' : ({ [C.CONCRETO]: 'concreto', [C.CIMENTO]: 'concreto', [C.PASTILHA]: 'azulejo', [C.GRANITO]: 'pedra', [C.METAL]: 'metal', [C.ENROLAR]: 'metal', [C.CHAPA]: 'metal', [C.ZINCO]: 'telha', [C.TIJOLO]: 'tijolo', 16: 'concreto' })[c] || 'reboco';
 export const mix = (a, b, t) => a + (b - a) * t, sat = (x) => Math.min(1, Math.max(0, x));
 export const cmix = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 // sorteio por endereço: a mesma chave dá sempre o mesmo número, em qualquer nível de detalhe
@@ -43,8 +45,11 @@ export class Malha {
     if (this.cartas){ const l = Math.hypot(...e) || 1, b1 = l > 1e-7 ? e.map((v) => v / l) : [f[0], f[1], f[2]].map((v) => v / (Math.hypot(...f) || 1)), b2 = [n[1] * b1[2] - n[2] * b1[1], n[2] * b1[0] - n[0] * b1[2], n[0] * b1[1] - n[1] * b1[0]], S = P.map((p) => { const d = [p[0] - a[0], p[1] - a[1], p[2] - a[2]]; return [d[0] * b1[0] + d[1] * b1[1] + d[2] * b1[2], d[0] * b2[0] + d[1] * b2[1] + d[2] * b2[2]]; }), x0 = Math.min(...S.map((p) => p[0])), y0 = Math.min(...S.map((p) => p[1])); this.carta(i0, 4, Math.max(...S.map((p) => p[0])) - x0, Math.max(...S.map((p) => p[1])) - y0, (i) => [S[i][0] - x0, S[i][1] - y0]); }
     this.tri(i0, i0 + 1, i0 + 2); this.tri(i0, i0 + 2, i0 + 3); }
   painel(u0, u1, y0, y1, w, o){ if (u1 - u0 > 1e-4 && y1 - y0 > 1e-4) this.q([u0, y0, w], [u1, y0, w], [u1, y1, w], [u0, y1, w], o); }
+  // ---- parkour: com `b` ligado (só na ferramenta), cada caixa anota onde está, de que é feita e se tem topo. Quem lê é ferramentas/bordas.mjs
+  solido(u0, u1, y0, y1, w0, w1, topo = true, feito){ if (!this.b || Math.max(u1 - u0, w1 - w0) < .28 || y1 - y0 < .012) return; const p = this.mundo((u0 + u1) / 2, y0, (w0 + w1) / 2); this.b.push({ x: p[0], z: p[2], tx: this.tx, tz: this.tz, hx: (u1 - u0) / 2, hz: (w1 - w0) / 2, y0: p[1], y1: p[1] + y1 - y0, k: feito || materia(this.t, this.c), topo, dono: this.dono }); }
+  perigo(u0, u1, y, w, tipo){ if (this.b) this.perigos.push({ a: this.mundo(u0, y, w), b: this.mundo(u1, y, w), tipo }); }
   // caixa; faces: f frente, b trás, t topo, s sob, e esquerda, d direita
-  caixa(u0, u1, y0, y1, w0, w1, f = 'fbtsed', o){
+  caixa(u0, u1, y0, y1, w0, w1, f = 'fbtsed', o){ if (this.b) this.solido(u0, u1, y0, y1, w0, w1, f.includes('t'));
     if (f.includes('f')) this.q([u0, y0, w1], [u1, y0, w1], [u1, y1, w1], [u0, y1, w1], o); if (f.includes('b')) this.q([u1, y0, w0], [u0, y0, w0], [u0, y1, w0], [u1, y1, w0], o);
     if (f.includes('t')) this.q([u0, y1, w1], [u1, y1, w1], [u1, y1, w0], [u0, y1, w0], o); if (f.includes('s')) this.q([u0, y0, w0], [u1, y0, w0], [u1, y0, w1], [u0, y0, w1], o);
     if (f.includes('e')) this.q([u0, y0, w0], [u0, y0, w1], [u0, y1, w1], [u0, y1, w0], o); if (f.includes('d')) this.q([u1, y0, w1], [u1, y0, w0], [u1, y1, w0], [u1, y1, w1], o); }
