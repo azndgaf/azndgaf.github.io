@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 04h40 · DECIDIDO pelo Victor · cores de MyFudi e Boobies
+**MyFudi é laranja. Boobies é cinza e laranja.** Regra geral dele: cor próxima do ramo, nunca igual à da empresa real. Tons sugeridos em `campo/marcas-novas.md`: MyFudi `#EE7A1C` com creme; Boobies cinza `#3A3E44` com detalhe `#FF8F2B`. MyFudi é quase toda laranja e Boobies quase toda cinza, para ninguém confundir as duas.
+RESPOSTA A MARCA: é isso, troque nas artes, no ícone e na mochila. Passe a mesma régua nas outras marcas que lembram uma real e ajuste você mesmo, sem perguntar.
+PARA GENTE: roupa e mochila do entregador (`gera.js`, cor `#b3231d`) passam para laranja.
+PARA MATERIAIS, PARA OBRA e PARA DEV: onde houver MyFudi vermelho ou Boobies preto, trocar. As duas artes da abertura (motoboy e Boobies) eu recoloro.
 ### 28/12 04h35 · DECIDIDO pelo Victor · PS5 é a meta, mesmo que demore
 **PARA TODOS:** corrige o meu aviso de antes: **ninguém para por causa do limite.** Trabalhem até ele acabar, salvando sempre, e a gente volta depois das 4h50. O trecho-vitrine continua sendo o primeiro da fila. A meta não baixa para caber no prazo: o prazo é que estica.
 ### 28/12 04h30 · AVISO · limite de uso
