@@ -56,21 +56,24 @@ const T = [
   ['env.js', 'reflexo acompanha o céu', 'if (key === pmKey || (!force && t - pmAt < 1.5)) return;', () => 'if (LUZ){ eu.tPano.value = LUZ.ceu.pano.texture; if (force) pmKey = ""; } if ((key === pmKey && !(LUZ && t - pmAt > 20)) || (!force && t - pmAt < 1.5)) return;'],
   ['env.js', 'luz chapada', 'hemi.intensity = .5;', () => 'hemi.intensity = .16;'],
   // ---- main.js
-  ['main.js', 'import', "import { makeSunShadow } from './shadow.js", (m) => "import { Luz, postesTravessa, poste, lampada, farol, giroflex } from './luz/luz.js';\nimport { PANO } from './city.js?v=__V__';\nimport { halos, lamps, STREETS, glow, inStreet } from './shared.js?v=__V__';\nimport { QUADRAS } from './quadras.js?v=__V__';\nimport { ligaLuz } from './env.js?v=__V__';\n" + m],
+  ['main.js', 'import', "import { makeSunShadow } from './shadow.js", (m) => "import { Luz, postesTravessa, poste, lampada, farol, giroflex } from './luz/luz.js';\nimport { PANO } from './city.js?v=__V__';\nimport { halos, lamps, STREETS, glow, inStreet } from './shared.js?v=__V__';\nimport { QUADRAS } from './quadras.js?v=__V__';\nimport { ligaLuz } from './env.js?v=__V__';\nimport { criaFila } from './luz/fila.js';\n" + m],
   ['main.js', 'sombra antiga', 'const sombra = makeSunShadow(renderer, scene);', () => 'const sombra = { update(){}, desenhos: 0 };'],
   ['main.js', 'cria a luz', "/* ---------- pós-processamento ---------- */", (m) => `/* ---------- luz (js/luz/, do diretor de iluminação) ---------- */
+const filaGL = criaFila(renderer);
 const BRILHO_LOJA = { lojas: 1, departamento: 1, lobby: .45, classica: .2, pilotis: .25, cego: .04, tapume: .03, casa: .12 };
 const luzTrav = postesTravessa(scene, STREETS, { material: std({ color: 0x55585c, roughness: .6, metalness: .5 }), vidro: glow(9, 4.4, 1.3) });
 const luz = new Luz({ renderer, scene, camera, U, qualidade: touch0() ? 'baixa' : 'alta',
   pegaLuzes(){ const l = lamps.map(([x, z]) => poste(x, z)).concat(luzTrav); for (const [x, y, z, r, g, b, t, pisca] of halos){ if (pisca || y > 12 || Math.abs(y - 10.22) < .01 || z < -110 || z > 66 || x < -345 || x > 950) continue; const m = Math.max(r, g, b), f = t * .9; l.push(lampada(x, Math.max(y - .2, .6), z, [r * f, g * f, b * f], Math.min(13, 4 + t * 2.2))); } return l; },
   loja(x, s){ for (const q of QUADRAS) if ((q.lado > 0) === (s > 0) && x >= q.x0 && x < q.x1) return BRILHO_LOJA[q.tipo] ?? .8; return .8; } });
-ligaLuz(luz); PANO.value = luz.ceu.pano.texture; U.shOn.value = 0; scene.updateMatrixWorld(true); luz.assa(); window.__luz = luz; luz.assado(new URL('./luz/vao', import.meta.url).href).catch((e) => console.warn('Luz: ' + e.message));
+ligaLuz(luz); PANO.value = luz.ceu.pano.texture; U.shOn.value = 0; scene.updateMatrixWorld(true); luz.assa(); window.__luz = luz; luz.assado(new URL('./luz/vao-15', import.meta.url).href).catch((e) => console.warn('Luz: ' + e.message));
 function touch0(){ return matchMedia('(pointer:coarse)').matches; }
 function luzesDoTransito(){ const L = luz.vivas; L.length = 0; if (U.lampOn.value < .02) return; for (const c of life.vehicles){ if (c.fora || Math.abs(c.x - camera.position.x) > 230) continue; const dx = c.ux !== undefined ? c.ux * (c.dir || 1) : (c.dir || 1), dz = c.uz !== undefined ? c.uz * (c.dir || 1) : 0, m = (c.len || 4) / 2; L.push(farol(c.x + dx * m, .72, c.z + dz * m, dx, dz)); } }
 
 ` + m],
   ['main.js', 'profundidade', "new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 })", () => "Object.assign(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 }), { depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) })"],
   ['main.js', 'revelação', /const smaa = new SMAAPass\(4, 4\); composer\.addPass\(smaa\);/, (m) => 'for (const p of composer.passes.slice(1)) p.enabled = false; composer.insertPass(luz.revela, 1);      // limitador, bloom, efeitos e saída antigos dão lugar à revelação\n' + m],
+  ['main.js', 'fila', 'if (seguraAbertura(now)){ setTimeout(() => requestAnimationFrame(loop), 90); return; }', (m) => m + '\n  if (!filaGL.cabe()){ requestAnimationFrame(loop); return; }      // a placa ainda tem dois quadros na fila: esperar evita a travada de 36 a 48 ms (js/luz/fila.js)'],
+  ['main.js', 'fila, fim do quadro', /  requestAnimationFrame\(loop\);\n\}/, () => '  filaGL.mandou(); requestAnimationFrame(loop);\n}'],
   ['main.js', 'por quadro', 'sombra.update(camera);', () => 'luzesDoTransito(); luz.update(dt, t);'],
   ['main.js', 'raio e hemisfério', 'hemi.intensity = .5 + f * 5;', () => 'hemi.intensity = .16 + f * 5;'],
   ['main.js', 'qualidade', "  smaa.enabled = !!q.aa && !desligadas.includes('aa');", (m) => "  luz.qualidade(window.__luzQ || quality);\n" + m],

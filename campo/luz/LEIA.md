@@ -17,7 +17,7 @@
 ## Ligar (dev)
 ```bash
 node campo/luz/ligar.mjs paulista --ver     # só confere se os trechos existem
-node campo/luz/ligar.mjs paulista           # copia para paulista/js/luz/ e faz 46 trocas em 7 arquivos
+node campo/luz/ligar.mjs paulista           # copia para paulista/js/luz/ e faz 48 trocas em 7 arquivos
 node campo/luz/teste/estabilidade.mjs --dir=. --npm=pasta/node_modules --q=med --rapido   # cerca de 10 min em 2 núcleos sem placa; --q=ultra leva mais
 ```
 Se a versão mudou um trecho, o script diz qual e **não grava nada**. Rode uma vez só por cópia. `shadow.js` deixa de ser usado.

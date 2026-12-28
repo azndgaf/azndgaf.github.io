@@ -1,31 +1,33 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=62';
-import { classifica } from './pecas.js?v=62';
-import { matrizPeca, chaveDe } from './solta.js?v=62';
-import { THREE, U, lit, JAN } from './shared.js?v=62';
-import { banco } from './motoristas.js?v=62';
+import { fazCheio } from './cheio.js?v=64';
+import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=64';
+import { classifica } from './pecas.js?v=64';
+import { matrizPeca, chaveDe } from './solta.js?v=64';
+import { THREE, U, lit, JAN } from './shared.js?v=64';
+import { banco } from './motoristas.js?v=64';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { liberaFotos } from './assets.js?v=62';
-import { abrePac } from './pac.js?v=62';
+import { liberaFotos } from './assets.js?v=64';
+import { abrePac } from './pac.js?v=64';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], DEGRAU = [45, 120, 350], FAIXA = 10, SOME = [312, 344];      // troca de degrau a 45, 120 e 350 m, ao longo de 10 m em que os dois modelos aparecem juntos, pontilhados; na ponta do trecho o carro se desfaz entre x 312 e 344
 // os modelos começam a baixar assim que o código chega, antes de a cidade ser montada: são eles que faltam para dar para jogar
 const ADIANTE = fetch(BASE + 'carros.json').then((r) => r.json()).then((lista) => ({ lista, brutos: lista.map((m) => fetch(BASE + m.id + '.a.pac')) }));
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
-const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08 };   // estimado: o quanto o modelo costuma estar gasto
+const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3 };   // estimado: o quanto o modelo costuma estar gasto
 
 // inv = o arquivo do modelo veio com a frente virada para trás: gira meia volta em torno do eixo vertical (x e z trocam de sinal), inclusive o centro de cada roda
 function junta(node, nomes, n, inv){
-  const gs = [];
+  const gs = []; let nomesP = null;
   node.traverse((o) => { if (!o.isMesh || !nomes.includes(o.material.name)) return; const g = new THREE.BufferGeometry(); g.setIndex(new THREE.BufferAttribute(new Uint32Array(o.geometry.index.array), 1));
     for (const k of ['position', 'normal', 'color']){ const a = o.geometry.attributes[k], f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++){ f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); } if (inv && k !== 'color') for (let i = 0; i < a.count; i++){ f[i * 3] = -f[i * 3]; f[i * 3 + 2] = -f[i * 3 + 2]; } g.setAttribute(k, new THREE.BufferAttribute(f, 3)); }   // o arquivo vem intercalado
     g.setAttribute('aCls', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(CLS[o.material.name]), 1));
     const rd = o.geometry.attributes._roda, fr = new Float32Array(g.attributes.position.count * 4); if (rd) for (let i = 0; i < rd.count; i++){ fr[i * 4] = rd.getX(i); fr[i * 4 + 1] = rd.getY(i); fr[i * 4 + 2] = rd.getZ(i); fr[i * 4 + 3] = rd.getW(i); if (inv){ fr[i * 4] = -fr[i * 4]; fr[i * 4 + 3] = -fr[i * 4 + 3]; } }
-    g.setAttribute('aRoda', new THREE.BufferAttribute(fr, 4)); gs.push(g); });   // aRoda: centro x, centro y, raio e centro z da roda a que o vértice pertence (raio 0 = não é roda)
+    g.setAttribute('aRoda', new THREE.BufferAttribute(fr, 4)); if (o.geometry.attributes.aPeca){ g.setAttribute('aPeca', o.geometry.attributes.aPeca); nomesP = o.geometry.userData.pecas; } gs.push(g); });   // aRoda: centro x, centro y, raio e centro z da roda a que o vértice pertence (raio 0 = não é roda)
   if (!gs.length) return null;
-  const g = mergeGeometries(gs); g.setAttribute('aInst', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('aMov', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4));
+  const g = mergeGeometries(gs); if (nomesP){ g.userData.peca = g.attributes.aPeca.array; g.userData.pecas = nomesP; g.deleteAttribute('aPeca'); }
+  g.setAttribute('aInst', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('aMov', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4));
   // carro levado pela física: ângulo de giro e curso da suspensão de cada roda (frente esquerda, frente direita, trás esquerda, trás direita)
   g.setAttribute('aRod4', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('aSus4', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4));
   g.setAttribute('aDano', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); return g;      // amassado: ponto (x, z no eixo do carro), fundura e raio   // aMov: metros rodados, ângulo do volante, mergulho da carroceria
@@ -164,10 +166,11 @@ varying float vFade; varying float vTr; varying vec3 vLV;
 export async function makeCars(scene, veh){
   const { lista, brutos } = await ADIANTE, tipos = new Set(lista.map((m) => m.tipo)), carros = veh.filter((v) => v.type < 3 || tipos.has(v.type));   // 0 a 2 carros, 3 ônibus, 4 moto
   // pacote (js/pac.js) ou, se ele não abrir neste navegador, o .glb original inteiro
-  let inteiro = false; const original = () => { inteiro = true; const ld = new GLTFLoader(); return Promise.all(lista.map((m) => ld.loadAsync(BASE + m.id + '.glb').then((g) => g.scene))); };
+  let inteiro = false; const original = () => { inteiro = true; for (let k = lista.length - 1; k >= 0; k--) if (lista[k].nosso) lista.splice(k, 1); const ld = new GLTFLoader(); return Promise.all(lista.map((m) => ld.loadAsync(BASE + m.id + '.glb').then((g) => g.scene))); };
   const glbs = await Promise.all(brutos.map(async (b) => { const r = await b; if (!r.ok) throw new Error(r.status); return abrePac(r); })).catch((e) => { console.warn('Carros empacotados não abriram, vão os originais:', e); return original(); }); liberaFotos();
   // cada veículo do trânsito recebe um modelo do seu tipo (hatch, sedã, SUV, ônibus, moto); carro sem modelo do tipo (SUV, por enquanto) recebe qualquer carro, nunca ônibus ou moto
-  carros.forEach((c, i) => { const ops = lista.map((m, k) => k).filter((k) => lista[k].tipo === c.type), todos = ops.length ? ops : lista.map((m, k) => k).filter((k) => lista[k].tipo < 3); c.model = todos[(i * 7 + (i >> 2)) % todos.length]; c.len = lista[c.model].len; if (c.type === 4) c.col = [0x8a1216, 0x101114, 0x1c2e52, 0xe8e8e8, 0x101114, 0x8a1216][i % 6];
+  carros.forEach((c, i) => { const ops = lista.map((m, k) => k).filter((k) => lista[k].tipo === c.type), todos = (ops.length ? ops : lista.map((m, k) => k).filter((k) => lista[k].tipo < 3)).flatMap((k) => lista[k].nosso ? [k, k] : [k]); c.model = todos[(i * 7 + (i >> 2)) % todos.length]; if (lista[c.model].cores) c.col = parseInt(lista[c.model].cores[(i * 5 + (i >> 1)) % lista[c.model].cores.length].slice(1), 16);      // carro nosso aparece em dobro e usa a cartela dele
+    c.len = lista[c.model].len; if (c.type === 4) c.col = [0x8a1216, 0x101114, 0x1c2e52, 0xe8e8e8, 0x101114, 0x8a1216][i % 6];
     const cc = new THREE.Color(c.col), mx = Math.max(cc.r, cc.g, cc.b), mn = Math.min(cc.r, cc.g, cc.b); c.metal = (mn > .75 || (mx - mn > .35 && cc.r === mx)) ? 0 : 1;   // branco, vermelho e amarelo sólidos; o resto metálico
     // idade e sujeira sorteadas por carro, coerentes com o modelo: Uno, Voyage e Civic antigos tendem a estar mais gastos
     const r1 = Math.abs(Math.sin(i * 12.9898 + 1.3) * 43758.5453) % 1, r2 = Math.abs(Math.sin(i * 78.233 + 4.1) * 43758.5453) % 1, base = IDADE[lista[c.model].id] ?? .2;
@@ -222,7 +225,7 @@ export async function makeCars(scene, veh){
     const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.BufferAttribute(P, 3)); h.setAttribute('normal', new THREE.BufferAttribute(cop('normal', 3), 3)); h.setAttribute('color', new THREE.BufferAttribute(cop('color', 3), 3)); h.setAttribute('aCls', new THREE.BufferAttribute(cop('aCls', 1), 1)); h.setAttribute('aRoda', new THREE.BufferAttribute(new Float32Array(de.length * 4), 4)); h.setIndex(idx); for (const a of ['aInst', 'aMov', 'aRod4', 'aSus4', 'aDano']) h.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(4), 4)); h.attributes.aInst.array.set([0, c.metal || 0, c.dirt || 0, c.age || 0]);
     const im = new THREE.InstancedMesh(h, mOp, 1); im.setColorAt(0, new THREE.Color().setHex(c.col)); im.frustumCulled = false; im.layers.set(1); im.userData.part = 'carros'; scene.add(im); const um = new THREE.Vector3(1, 1, 1), mm = new THREE.Matrix4(); return { centro: ce, meia, im, poe(p, q){ im.setMatrixAt(0, mm.compose(p, q, um)); im.instanceMatrix.needsUpdate = true; }, tira(){ scene.remove(im); h.dispose(); im.dispose(); } }; }
   // cofre simples embaixo do capô: fundo, bloco, tampa de válvulas, radiador, bateria, reservatório, filtro e mangueiras (medidas pelo próprio carro)
-  function cofre(k){ const m = modelos[k]; if (m.cofre) return m.cofre; const K = corte(k, 1), q = K.medidas, cap = K.pecas.find((p) => p.t === 'capo'); if (!cap) return null; const x0 = Math.max(cap.a[0] + .1, q.xF - .42), x1 = q.xN - .36, w = Math.min(q.W * .66, Math.abs(cap.b[2]) - .04), topo = cap.a[1] - .02, piso = q.H * .2, gs = []; const cor = (g, r, gg, b, sem = 2) => { const n = g.attributes.position.count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.set([r * .4, gg * .4, b * .4], i * 3); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.deleteAttribute('uv'); g.setAttribute('aCls', new THREE.BufferAttribute(new Float32Array(n).fill(sem), 1)); g.setAttribute('aRoda', new THREE.BufferAttribute(new Float32Array(n * 4), 4)); gs.push(g.index ? g.toNonIndexed() : g); }, cx = (a, b, c, x, y, z, r, g, l) => cor(new THREE.BoxGeometry(a, b, c).translate(x, y, z), r, g, l), cano = (r, h, x, y, z, eixo, a, b, c) => { const g = new THREE.CylinderGeometry(r, r, h, 12); if (eixo === 'x') g.rotateZ(Math.PI / 2); if (eixo === 'z') g.rotateX(Math.PI / 2); g.translate(x, y, z); cor(g, a, b, c); }, L = x1 - x0, xm = (x0 + x1) / 2;
+  function cofre(k){ const m = modelos[k]; if (m.info.nosso) return null; if (m.cofre) return m.cofre; const K = corte(k, 1), q = K.medidas, cap = K.pecas.find((p) => p.t === 'capo'); if (!cap) return null; const x0 = Math.max(cap.a[0] + .1, q.xF - .42), x1 = q.xN - .36, w = Math.min(q.W * .66, Math.abs(cap.b[2]) - .04), topo = cap.a[1] - .02, piso = q.H * .2, gs = []; const cor = (g, r, gg, b, sem = 2) => { const n = g.attributes.position.count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.set([r * .4, gg * .4, b * .4], i * 3); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.deleteAttribute('uv'); g.setAttribute('aCls', new THREE.BufferAttribute(new Float32Array(n).fill(sem), 1)); g.setAttribute('aRoda', new THREE.BufferAttribute(new Float32Array(n * 4), 4)); gs.push(g.index ? g.toNonIndexed() : g); }, cx = (a, b, c, x, y, z, r, g, l) => cor(new THREE.BoxGeometry(a, b, c).translate(x, y, z), r, g, l), cano = (r, h, x, y, z, eixo, a, b, c) => { const g = new THREE.CylinderGeometry(r, r, h, 12); if (eixo === 'x') g.rotateZ(Math.PI / 2); if (eixo === 'z') g.rotateX(Math.PI / 2); g.translate(x, y, z); cor(g, a, b, c); }, L = x1 - x0, xm = (x0 + x1) / 2;
     cx(L, .03, w * 2, xm, piso, 0, .03, .03, .032); cx(.03, topo - piso, w * 2, x0, (topo + piso) / 2, 0, .035, .035, .037); for (const s of [-1, 1]){ cx(L * .55, (topo - piso) * .8, .03, x0 + L * .27, piso + (topo - piso) * .4, s * w, .05, .05, .052); cx(L + .16, .11, .07, xm + .08, piso + .12, s * w * .92, .06, .06, .062); } cx(.07, .1, w * 1.9, x1 + .1, piso + .13, 0, .07, .07, .072); cx(.03, .04, w * 1.9, x1 + .02, topo - .03, 0, .05, .05, .052);
     const by = piso + .08, bh = (topo - by) * .62; cx(L * .42, bh, w * .82, x0 + L * .4, by + bh / 2, w * .08, .2, .2, .205); cx(L * .3, (topo - by) * .2, w * .74, x0 + L * .4, by + bh + (topo - by) * .1, w * .08, .045, .045, .05); cano(.022, .05, x0 + L * .34, topo - .03, w * .3, 'y', .5, .33, .02); for (let i = 0; i < 4; i++) cano(.03, .1, x0 + L * .62, by + bh * .7, w * (-.2 + i * .19), 'x', .26, .25, .24);
     cx(.05, (topo - piso) * .74, w * 1.5, x1 - .02, piso + (topo - piso) * .42, 0, .07, .07, .075); for (let i = 0; i < 9; i++) cx(.056, .008, w * 1.44, x1 - .02, piso + (topo - piso) * (.1 + i * .08), 0, .15, .15, .155); cx(.06, .04, w * 1.52, x1 - .02, topo - .05, 0, .02, .02, .022);
@@ -230,6 +233,7 @@ export async function makeCars(scene, veh){
     return m.cofre = mergeGeometries(gs); }
   // divide os modelos em peças com calma, um por vez, para a primeira batida não engasgar
   perto.then(async () => { for (let k = 0; k < modelos.length; k++) if (modelos[k].info.tipo < 3) for (const d of [0, 1]){ await new Promise((ok) => setTimeout(ok, 120)); try { corte(k, d); } catch (e) { console.warn('Peças de ' + modelos[k].info.id, e); } } });
+  const cheios = [];
   let motoristas = null; const MB = new THREE.Matrix4();
   const tris = (im) => im ? im.geometry.index.count / 3 : 0;
   return {
@@ -237,7 +241,9 @@ export async function makeCars(scene, veh){
     // matriz de cada carro já vem pronta de quem move o trânsito
     // quem dirige: peças já sentadas (js/motoristas.js), desenhadas por instância só nos veículos a menos de 70 m; camada 1 = fora do reflexo do chão
     setMotoristas(def){ motoristas = {}; for (const k of Object.keys(def)) motoristas[k] = def[k].map((pecas) => pecas.map(({ geo, mat }) => { const im = new THREE.InstancedMesh(geo, mat, 16); im.frustumCulled = false; im.count = 0; im.layers.set(1); im.userData.part = 'carros'; scene.add(im); return im; })); },
-    get temMotoristas(){ return !!motoristas; },
+    get temMotoristas(){ return !!motoristas; }, cheios,
+    // main.js entrega o renderizador e a câmera depois que a cidade está pronta: baixa e compila o modelo cheio sem travar
+    async ligaCheio(renderer, camera){ for (let k = 0; k < modelos.length; k++) if (modelos[k].info.nosso){ const t = await fazCheio(scene, modelos[k].info, chaveDe); await t.aquece(renderer, camera); cheios.push({ k, t, donos: [] }); } return cheios.length; },
     update(cam, matriz){
       if (motoristas){ for (const k in motoristas) for (const v of motoristas[k]) v.n = 0;
         for (const c of carros){ const dx = c.x - cam.position.x, dz = c.z - cam.position.z; if (dx * dx + dz * dz > 13200 || c.semMotorista) continue; const info = modelos[c.model].info, lista = motoristas[info.tipo === 4 ? 'moto' : (info.tipo === 3 ? 'onibus' : 'carro')];
@@ -250,7 +256,9 @@ export async function makeCars(scene, veh){
       for (const m of modelos) if (m.letreiro){ m.letreiro.count = m.nt; m.letreiro.instanceMatrix.needsUpdate = true; m.letreiro.geometry.attributes.aLin.needsUpdate = true; }
       const grava = (im, k, c, e, proprio) => { if (!im) return; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = (c.brake || (c.v < .5 && !c.re) ? 1 : 0) + (c.re ? 2 : 0); a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 4] = c.fora ? 0 : (c.rod || 0) % 2000; mv.array[k * 4 + 1] = c.steer || 0; mv.array[k * 4 + 2] = c.pitch || 0; mv.array[k * 4 + 3] = e;
         const r4 = im.geometry.attributes.aRod4, s4 = im.geometry.attributes.aSus4; if (r4){ for (let w = 0; w < 4; w++){ r4.array[k * 4 + w] = c.rod4 ? c.rod4[w] : 0; s4.array[k * 4 + w] = c.sus4 ? c.sus4[w] : 0; } } const dn = im.geometry.attributes.aDano; if (dn){ dn.array[k * 4] = c.golpes && c.golpes.length && !proprio ? c.iDano + 1 : 0; dn.array[k * 4 + 1] = lista[c.model].len; dn.array[k * 4 + 2] = lista[c.model].alt; dn.array[k * 4 + 3] = modelos[c.model].reZ; } };
-      const deperto = [], poe = (m, d, c, e) => { if (d < 2 && c.golpes && c.golpes.length && lataria(m, d, c, cam)){ const L = c.cascas[d]; for (const im of [L.op, L.vi]) if (im){ grava(im, 0, c, e, true); im.visible = true; im.count = 1; im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; for (const a of ['aInst', 'aMov', 'aRod4', 'aSus4', 'aDano']) im.geometry.attributes[a].needsUpdate = true; }
+      // carro nosso dirigido ou encostado no jogador: entra o modelo cheio, com os materiais de verdade (js/cheio.js), no máximo 2
+      if (cheios.length){ cheios[0].t.chuva(Math.min(1, U.rain.value), U.time.value); for (const X of cheios){ const q = []; if (X.t.pronto) for (const c of carros){ if (c.model !== X.k) continue; const dx = c.x - cam.position.x, dz = c.z - cam.position.z, dd = Math.hypot(dx, dz, cam.position.y - .8), eu = c.meu ? -100 : 0; if (dd < (X.donos.includes(c) ? 9.5 : 8) || (c.meu && dd < 40)) q.push([dd + eu, c]); } q.sort((a, b) => a[0] - b[0]); const quer = q.slice(0, X.t.vagas.length).map((v) => v[1]); for (const S of X.t.vagas) if (S.dono && !quer.includes(S.dono)) S.larga(); for (const c of quer) if (!X.t.vagas.some((S) => S.dono === c)){ const S = X.t.vagas.find((v) => !v.dono); if (S) S.novo = c; } X.donos = quer; for (const S of X.t.vagas){ const c = S.novo || S.dono; S.novo = null; if (!c){ S.some(); continue; } matriz(c, M); S.poe(c, M, { noite: U.lampOn.value > .4 ? 1 : 0, t: U.time.value }); } } }
+      const noCheio = (c) => cheios.some((X) => X.donos.includes(c)), deperto = [], poe = (m, d, c, e) => { if (d < 2 && c.golpes && c.golpes.length && lataria(m, d, c, cam)){ const L = c.cascas[d]; for (const im of [L.op, L.vi]) if (im){ grava(im, 0, c, e, true); im.visible = true; im.count = 1; im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; for (const a of ['aInst', 'aMov', 'aRod4', 'aSus4', 'aDano']) im.geometry.attributes[a].needsUpdate = true; }
         if (c.pecas) for (const s of L.soltas || []){ const q = c.pecas[s.chave]; if (!q) continue; const im = s.im; grava(im, 0, c, e, true); im.setMatrixAt(0, MP.copy(M).multiply(matrizPeca(q, m.info, MQ))); im.visible = true; im.count = 1; im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; for (const a of ['aInst', 'aMov', 'aRod4', 'aSus4', 'aDano']) im.geometry.attributes[a].needsUpdate = true; }
         if (c.pecas && c.pecas.capo && c.pecas.capo.est){ if (!c.cofre){ const g0 = cofre(c.model); if (g0){ const g = g0.clone(); for (const a of ['aInst', 'aMov', 'aRod4', 'aSus4', 'aDano']) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(4), 4)); const im = c.cofre = new THREE.InstancedMesh(g, mOp, 1); im.setColorAt(0, col); im.frustumCulled = false; im.layers.set(1); im.userData.part = 'carros'; scene.add(im); cofres.push(c); } } if (c.cofre){ grava(c.cofre, 0, c, e, true); if (c.cofreV !== c.danoV){ c.cofreV = c.danoV; const K = corte(c.model, 1), md = K.medidas; campo(c.golpes || [], md.xN - .1, md.H * .4, 0, m.info, UC); c.cofreK = [Math.max(.45, 1 + UC[0] / (md.xN - md.xF + .3)), md.xF - .42]; }      // a frente empurrada para trás encurta o cofre
           c.cofre.setMatrixAt(0, MP.copy(M).multiply(MQ.makeTranslation(c.cofreK[1], 0, 0)).multiply(MR.makeScale(c.cofreK[0], 1, 1)).multiply(MQ.makeTranslation(-c.cofreK[1], 0, 0))); c.cofre.visible = true; c.cofre.count = 1; c.cofre.instanceMatrix.needsUpdate = true; for (const a of ['aInst', 'aMov']) c.cofre.geometry.attributes[a].needsUpdate = true; } }
@@ -259,6 +267,7 @@ export async function makeCars(scene, veh){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dist = Math.sqrt(dx * dx + dz * dz + cam.position.y * cam.position.y);
         // e = 0 inteiro. Na ponta do trecho construído o carro se desfaz em pontos (até a avenida ser estendida)
         const ponta = c.fora ? 0 : Math.max(0, Math.min(1, (Math.abs(c.x - JAN.c) - SOME[0]) / (SOME[1] - SOME[0]))); if (ponta >= 1) continue;
+        if (cheios.length && noCheio(c)){ deperto.push(c); continue; }
         matriz(c, M); col.setHex(c.col); let d = 0; while (d < 3 && dist > DEGRAU[d] + FAIXA / 2) d++;
         const w = d < 3 && (d > 0 || m.niveis[0].op) ? (dist - DEGRAU[d] + FAIXA / 2) / FAIXA : 0; if (d === 0 && !m.niveis[0].op) d = 1;
         if (w > 0 && ponta === 0){ poe(m, d, c, w); poe(m, d + 1, c, -w); } else poe(m, d, c, ponta);

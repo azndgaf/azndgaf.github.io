@@ -1,5 +1,5 @@
 // Marca de pneu no asfalto, fumaça no seco e leque de água no molhado (recado DR 3): saem do escorregamento de cada roda, calculado pela física.
-import { THREE, U, FOGU, groundH } from './shared.js?v=62';
+import { THREE, U, FOGU, groundH } from './shared.js?v=64';
 const NQ = 1400, NF = 700;
 export function fazMarcas(scene){
   const pos = new Float32Array(NQ * 12), cor = new Float32Array(NQ * 16), idx = new Uint32Array(NQ * 6); for (let i = 0; i < NQ; i++) idx.set([i * 4, i * 4 + 2, i * 4 + 1, i * 4 + 1, i * 4 + 2, i * 4 + 3], i * 6);

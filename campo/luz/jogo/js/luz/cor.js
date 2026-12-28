@@ -11,8 +11,8 @@ export const TONS = {
   chuva: { contraste: 1.12, sat: 1.05, sombra: [.9, 1.02, 1.12], luz: [1.02, 1, .97], chave: .078, min: .55, max: 1.7 },
   azul: { contraste: 1.04, sat: 1.06, sombra: [.9, .98, 1.16], luz: [1.05, 1, .93], chave: .1, min: .4, max: 3 },
   dourada: { contraste: 1.08, sat: 1.12, sombra: [.94, .99, 1.1], luz: [1.07, 1, .9], chave: .175, min: .3, max: 2.6 },
-  dia: { contraste: 1.1, sat: 1.08, sombra: [.95, 1, 1.07], luz: [1.02, 1, .97], chave: .21, min: .22, max: 2.6 },
-  nublado: { contraste: 1.1, sat: 1, sombra: [.96, 1, 1.05], luz: [1, 1, 1], chave: .19, min: .3, max: 2.4 },
+  dia: { contraste: 1.1, sat: 1.08, sombra: [.985, 1, 1.02], luz: [1.02, 1, .97], chave: .21, min: .22, max: 2.6 },
+  nublado: { contraste: 1.1, sat: 1, sombra: [.985, 1, 1.02], luz: [1, 1, 1], chave: .19, min: .3, max: 2.4 },
 };
 export function tomDe({ elev, cob, chuva }){
   const s = THREE.MathUtils.smoothstep, dia = s(elev, 4, 18), azul = s(elev, -9, -3) * (1 - s(elev, -2, 2)), noite = 1 - s(elev, -9, -3), dourada = Math.max(0, 1 - dia - azul - noite), nu = s(cob, .75, .98) * (1 - noite), ch = chuva > .1 ? 1 : 0;

@@ -7,6 +7,8 @@ const CV = 735.5;
 const M5 = [3.55, 1.96, 1.31, .97, .78], RE = [3.4];
 export const FICHAS = {
   // massa = em ordem de marcha + motorista de 75 kg; cx = área de arrasto (m²); rend = quanto da força do motor chega ao chão; lat e lon = aderência de pico do pneu; arb = rigidez da barra estabilizadora
+  // carro nosso, números do catálogo (campo/carros/catalogo): 934 kg + motorista, 10,6 kgfm, 72 cv a 5.250, sem ABS
+  'tor-quintal':          { massa: 1010, torque: 104, rpmMax: 6300, final: 4.45, cv: 72,  tracao: 'd', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135 },
   'fiat-uno':             { massa: 890,  torque: 90,  rpmMax: 6200, final: 4.36, cv: 66,  tracao: 'd', cx: .684, rend: .88, lat: .58, lon: .84, arb: 120 },
   'honda-civic':          { abs: 1, massa: 1300, torque: 171, rpmMax: 6600, final: 4.29, cv: 140, tracao: 'd', cx: .66, rend: .92, lat: .72, lon: 1.26, arb: 300 },
   'hyundai-hb20':         { abs: 1, massa: 1065, torque: 100, rpmMax: 6500, final: 4.60, cv: 80,  tracao: 'd', cx: .70, rend: .89, lat: .66, lon: 1.17, arb: 160 },
@@ -112,8 +114,9 @@ export class Carro {
     const vel = Math.abs(this.v), lim0 = 1 / (1 + Math.pow(vel / 16, 2) * 1.15), lim = mao && vel > 6 ? Math.max(lim0, .75) : lim0;       // em velocidade o volante vira menos: 35 graus parado, perto de 8 a 100 km/h; com o freio de mão puxado, mais
     // deriva da carroceria: ângulo entre para onde o carro aponta e para onde ele vai (positivo = escorregando para a direita)
     const q0 = this.corpo.GetRotation(), l0 = this.corpo.GetLinearVelocity(), fx = q0.RotateAxisX(), rx = q0.RotateAxisZ(), vf = fx.GetX() * l0.GetX() + fx.GetZ() * l0.GetZ(), vl = rx.GetX() * l0.GetX() + rx.GetZ() * l0.GetZ(); this.deriva = Math.hypot(vf, vl) > 2 ? Math.atan2(vl, vf) : 0;
+    const dn = this.dano; if (dn){ frente *= dn.torque; lado = Math.max(-1, Math.min(1, lado * dn.esterco + dn.puxa / 35 * Math.min(1, vel / 3))); }      // carro batido: motor fraco, direção que puxa para o lado torto (js/mecanica.js)
     this.solta = mao && vel > 3 ? 1 : Math.max(0, this.solta - dt / PNEU.volta);                      // traseira solta com o freio de mão; volta em 0,35 s
-    { const kt = this.piso * (1 - (1 - PNEU.mao) * (this.pesado ? 0 : this.solta)); if (Math.abs(kt - this.kTras) > .02 || Math.abs(this.piso - this.kPiso) > .02 || (kt === this.piso && this.kTras !== kt)){ for (let i = 0; i < 4; i++){ const ws = this.J.castObject(this.vc.GetWheel(i).GetSettings(), this.J.WheelSettingsWV); curva(ws.mLateralFriction, PNEU.lat, (this.F.lat || PNEU.mu) * (i > 1 ? kt : this.piso)); if (Math.abs(this.piso - this.kPiso) > .02) curva(ws.mLongitudinalFriction, PNEU.lon, (this.F.lon || PNEU.mu) * this.piso); } this.kTras = kt; this.kPiso = this.piso; } }
+    { const kt = this.piso * (1 - (1 - PNEU.mao) * (this.pesado ? 0 : this.solta)); if (Math.abs(kt - this.kTras) > .02 || Math.abs(this.piso - this.kPiso) > .02 || (kt === this.piso && this.kTras !== kt) || (dn && dn.aderencia.some((a, i) => Math.abs(a - ((this.kAd ||= [1, 1, 1, 1])[i])) > .03))){ if (dn) this.kAd = [...dn.aderencia]; const ad = this.kAd || [1, 1, 1, 1]; for (let i = 0; i < 4; i++){ const ws = this.J.castObject(this.vc.GetWheel(i).GetSettings(), this.J.WheelSettingsWV); curva(ws.mLateralFriction, PNEU.lat, (this.F.lat || PNEU.mu) * (i > 1 ? kt : this.piso) * ad[i]); if (dn || Math.abs(this.piso - this.kPiso) > .02) curva(ws.mLongitudinalFriction, PNEU.lon, (this.F.lon || PNEU.mu) * this.piso * ad[i]); } this.kTras = kt; this.kPiso = this.piso; } }
     // contraesterço: sem o freio de mão, o volante busca sozinho 60% do que falta para apontar as rodas para onde o carro vai
     const ab = Math.abs(this.deriva), ajuda = !mao && vf > 5 && ab > .07 && ab < 1.6 ? PNEU.contra * Math.min(1, (ab - .07) / .1) * this.deriva / AJUSTE.esterco : 0;
     const alvo = Math.max(-1, Math.min(1, lado * lim + ajuda)), taxa = (ajuda ? 5 : Math.abs(alvo) < Math.abs(this.dir) ? 3.2 : mao ? 3.4 : 1.9) * dt; this.dir += Math.max(-taxa, Math.min(taxa, alvo - this.dir));
@@ -129,13 +132,13 @@ export class Carro {
     if (!mao && sp > 4 && this.solta < .5 && ab < .3 && Math.abs(lado) < .1){ const av = this.corpo.GetAngularVelocity(), k = Math.exp(-dt * 3.2 * (1 - ab / .3)); this.tmp.Set(av.GetX(), av.GetY() * k, av.GetZ()); this.m.bi.SetAngularVelocity(this.corpo.GetID(), this.tmp); }
     // giro que continua depois de soltar o freio de mão: os pneus arrastando de lado freiam a rotação
     if (!mao && sp > 2 && ab >= .3 && frente <= .2){ const av = this.corpo.GetAngularVelocity(), k = Math.exp(-dt * PNEU.arrasta); this.tmp.Set(av.GetX(), av.GetY() * k, av.GetZ()); this.m.bi.SetAngularVelocity(this.corpo.GetID(), this.tmp); }
-    if (sp > .05){ const f = .6 * this.cda * sp * sp + this.F.massa * 9.81 * .013 * Math.min(1, sp / .5); this.tmp.Set(-vx / sp * f, 0, -vz / sp * f); this.corpo.AddForce(this.tmp); }
+    if (sp > .05){ const f = .6 * this.cda * sp * sp + this.F.massa * 9.81 * (.013 + (dn ? (dn.arrasto[0] + dn.arrasto[1] + dn.arrasto[2] + dn.arrasto[3]) * .11 : 0)) * Math.min(1, sp / .5); this.tmp.Set(-vx / sp * f, 0, -vz / sp * f); this.corpo.AddForce(this.tmp); }
   }
   // freio roda por roda. Com ABS, cada roda recebe no máximo o que o pneu dela segura com o peso que está em cima dela NAQUELE instante: a roda fica no limite e nunca trava, e o carro continua obedecendo ao volante. Sem ABS, passa do limite e trava, como num Uno de verdade.
   freiaRodas(freio, vel, dt){
-    this.absAtivo = false; const F = this.F; this.carga ||= [0, 0, 0, 0];
+    this.absAtivo = false; const F = this.F, dn = this.dano; this.carga ||= [0, 0, 0, 0];
     for (let i = 0; i < 4; i++){ const w = this.vc.GetWheel(i), ws = this.J.castObject(w.GetSettings(), this.J.WheelSettingsWV); this.tmax ||= []; this.tmax[i] ??= ws.mMaxBrakeTorque;
-      const N = w.HasContact() ? w.GetSuspensionLambda() / dt : 0; this.carga[i] += (N - this.carga[i]) * Math.min(1, dt / .03); let t = this.tmax[i];
+      const N = w.HasContact() ? w.GetSuspensionLambda() / dt : 0; this.carga[i] += (N - this.carga[i]) * Math.min(1, dt / .03); let t = this.tmax[i] * (dn ? dn.freio[i] : 1);
       if (F.abs && freio > .1 && vel > 2.2){ const e = 1 - w.GetAngularVelocity() * this.rodas[i][3] / this.v, cap = Math.sqrt((F.lon || .95) * this.piso) * this.carga[i] * this.rodas[i][3] * (e > .6 ? 0 : e > .3 ? .6 : e > .2 ? .85 : .97) / freio; if (cap < t){ t = cap; this.absAtivo = true; } }
       ws.mMaxBrakeTorque = t; }
   }

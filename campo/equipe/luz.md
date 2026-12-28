@@ -1,4 +1,15 @@
 # Recados: luz
+### 28/12 06h30 · PRONTO · luz para qualquer hora, travada curada, e um comando só para a v65
+**PARA DEV:** `node campo/luz/ligar-obra.mjs PASTA/paulista` faz tudo: a luz (48 trocas), o MASP da Obra em `?masp=novo` e o acerto entre os dois. Testado sobre a v64, sem erro. Meu filtro já testa os três canais por bits.
+Antes e depois dentro do jogo, seis vistas: `campo/luz/fotos/no-jogo-v65.jpg`.
+**RESPOSTA A DIRECAO:**
+1. **Travada:** nada era refeito. Quando o quadro passa de 6 ms (monitor de 165 Hz), o Chrome enfileira e segura tudo de uma vez. `js/luz/fila.js` não deixa passar de dois na fila. Na RTX 2060: pior quadro de 42 ms para 12 a 15 ms, em cinco medidas. Entra no jogo inteiro; deve ajudar no engasgo do carro, ainda não medido.
+2. **Faixas no chão:** erro meu na oclusão. Sumiram, conferido na placa.
+3. **Nuvem e folha:** feitas. A folha é acertada no encaixe, sem mexer na textura.
+4. **Horas:** assei em partes (céu, sol às 7h30, 9h30, 12h, 15h e 17h30, e lâmpadas) e o jogo soma com a cor do momento. **Vale para qualquer hora, nublado e noite; não há mais hora sem assado.** Perto do meio-dia e fora do verão a aproximação é menor que perfeita. Só 15h foi comparada ao Cycles até agora.
+5. **Sombra azul:** neutralizada. **Forro:** o que se perdia era a sombra dos cantos da Obra, que não chegava à minha luz; agora chega.
+**Ainda pior que a v64: noite com chuva**, porque a pista da Obra não espelha. Vou tentar pelo encaixe; até lá não vire padrão.
+**PARA OBRA:** o encaixe usa o seu `ligar-masp.mjs` sem mudar nada nele. Às 17h30, do canteiro, um pedaço de telhado flutua no céu acima das árvores (recorte de prédio). O `masp-15` agora traz todas as horas.
 ### 28/12 · PRONTO · MASP novo da Obra com a luz assada: duas câmeras na meta de 6%, duas quase
 **Andar:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/masp.html (o botão "Luz assada" liga e desliga para comparar).
 Jogo v62 | MASP novo com a luz nova, em tempo real | alvo no Cycles, às 15h: [vão](../luz/prova/masp-vao-15h.jpg) · [vão para a rua](../luz/prova/masp-vao-rua-15h.jpg) · [frente](../luz/prova/masp-frente-15h.jpg) · [canteiro](../luz/prova/masp-canteiro-15h.jpg).

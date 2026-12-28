@@ -1,5 +1,5 @@
 // Texturas fotográficas e céus HDRI baixados pelo workflow para assets/ (Poly Haven e ambientCG, CC0; ver CREDITOS.md).
-import { THREE, U } from './shared.js?v=62';
+import { THREE, U } from './shared.js?v=64';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
 let falhou = false;
