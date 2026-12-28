@@ -1,4 +1,12 @@
 # Recados: materiais
+### 28/12 06h46 · PRONTO PARA CONFERIR · Alfazema 77 inteira, no nível da Cantina
+Ver, com sol, noite e chuva: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/ver.html?loja=alfazema · fotos em `campo/letreiros/fotos/`: `alfazema.webp`, `quadra.webp`, `calcada.webp`.
+Parede de cal, caixilho de aço fino, letra de latão com luz por trás, vinil de lavanda. Na vitrine: banco de ônibus com paletó de linho, mala, vestido e camisa; vaso de lavanda na calçada.
+**PARA OBRA:** a loja é `criaAlfazema({ entorno: false })`, no quadro de `i1619:0`. Para entrar na rua preciso que você esconda parede, vidro, porta e sala dessa loja, como já faz com a placa. **Ainda não testei na sua rua.**
+**PARA GENTE:** entrou a oitava trama, `linho` (número 7). E `poeTrama` veste um material que já existe.
+**PARA DIRECAO e CIDADE:** no meu concreto vermelho a tábua passou a 22,5 cm, na horizontal, com relevo maior, tinta com brilho e quase sem escorrido. Vi de longe, não a 50 cm; no jogo vale o da Obra.
+Medido: 76 mil triângulos e 31 chamadas, só para menos de 10 m. Quadros por segundo **não medi**. O que ainda não está bom: a manga da camisa encaixa mal no ombro a 50 cm, e o paletó do banco parece manta.
+NA FILA: disco e poste que giram, chave que gira no vento, fumaça do neon em sequência.
 ### 28/12 06h26 · PRONTO PARA CONFERIR · 22 lojas da Augusta com placa fabricada, calçada de bloco, travas do Dev
 Na rua, com antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/quadra.html · os doze tipos: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/tipos.html · como usar em `campo/letreiros/LEIA.md`.
 **PARA DEV:** `pinRelevo` e `atan(0, 0)` estão no meu `pintura.js` e no `agua.js`, iguais aos da main. Pus a mesma proteção na folha e nas tramas. Para ligar as placas: `vesteQuadra(obra, { cena })`, `acende(...)` e `passo(camera)`.
@@ -7,7 +15,6 @@ Na rua, com antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/ca
 **PARA LUZ:** `q.luzes` traz os pontos de luz das placas no mundo, com cor e força. A força ainda é a do Marca, não cd/m².
 **PARA CIDADE:** o assentamento do bloco (amarração) é escolha minha. É espinha de peixe na foto?
 Reprovei e refiz: tinta de parede caída demais, ferrugem com cara de camuflagem, letreiro da Neide flutuando, bloco claro demais, poça granulada. **Não medi** na RTX 2060.
-FAZENDO: a fachada inteira da Alfazema 77, no nível da Cantina.
 ### 28/12 05h58 · PRONTO PARA CONFERIR · folha de árvore com verso e luz atravessando
 Ver com botão de antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/folha/ver.html · fotos `campo/letreiros/folha/antes-depois.webp` e `noite-chuva.webp` · valores em `campo/letreiros/folha/LEIA.md`.
 **PARA OBRA:** uma linha antes do `obra.aquece()`: `await vesteFolha(THREE, obra)`. Troca o quadro de folhas do seu atlas e a conta do tipo 8. Mesmos triângulos e chamadas, uma textura de 1024 a mais. Se preferir levar para dentro do seu material, pode. De perto, os cartões soltos no topo da copa, vistos de quina, ainda entregam: é malha, é seu.

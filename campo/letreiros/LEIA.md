@@ -44,6 +44,10 @@ q.luzes                                         // [{ p, cor, f, loja }] no mund
 
 Idade, defeito e montagem vêm da ficha. Feitos: tubo morto e tubo que pisca, lâmpada mais branca, vinco na lona, coluna queimada no painel, letra caída no hotel, D de outro material no salão, neon morrendo, fita no acrílico trincado. Faltam: disco e poste girando, chave que gira no vento, fumaça em sequência, amassado do estacionamento.
 
+## Alfazema 77: `js/alfazema.js`
+Ver: `ver.html?loja=alfazema`. `criaAlfazema({ noite, entorno: false })` devolve a loja inteira (parede de cal, caixilho, vidro, sala de 3,4 m, vitrine e lavanda na calçada). Mesmo espaço da Cantina: `position` e `rotation.y` da loja `i1619:0`. 76 mil triângulos e 31 chamadas, **só para menos de 10 m**; de longe fica a loja da Obra com as placas de `vesteQuadra`.
+A roupa usa a trama `linho` de `tecido/`. Banco de ônibus, mala, vestido, camisas e cortina são geometria nossa, em código.
+
 ## O que é provisório ou falta
 - A vitrine tem mureta de tijolo e esquadria de madeira; a ficha da Obra pede vidro do piso a 2,64 m. Falta decidir qual fica.
 - "Vinhos" e a taça em tubo, no segundo vidro, são proposta minha: não estão na ficha do Marca.

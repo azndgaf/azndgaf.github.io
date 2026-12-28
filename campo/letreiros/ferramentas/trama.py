@@ -15,11 +15,11 @@ def grava(nome,cm,h_mm,lum,seg,rug,**k):
     lum=lum/lum.mean(); det=b(nx*nz*.5+.5,ny*nz*.5+.5,d(rug)); cor=b(d(lum)*.5,d(seg),d(al)); cv2.imwrite(f'{O}/{nome}_det.webp',det,[cv2.IMWRITE_WEBP_QUALITY,94]); cv2.imwrite(f'{O}/{nome}_cor.webp',cor,[cv2.IMWRITE_WEBP_QUALITY,94]); J[nome]=dict(cm=cm,**k); print(nome,cm,'cm','inclinação média %.2f'%float(np.hypot(gx,gy).mean()),'segundo fio %.0f%%'%(100*seg.mean()))
 def tecido_plano(nome,cm,ends,picks,over,d1,d2,torce=1.,**k):
     """over(i,j) = 1 quando o fio do comprimento passa por cima. d1, d2 = grossura em mm; fio vizinho aperta o do lado"""
-    px=cm*10; vf=k.pop('vario',1.); amp1=rg.normal(0,vf,ends); amp2=rg.normal(0,vf,picks); u=(X+ruido(2,24,1.)*.0009)*ends; v=(Y+ruido(2,24,1.)*.0009)*picks; i=np.floor(u); j=np.floor(v); fu=u-i-.5; fv=v-j-.5; I=volta(i,ends); K=volta(j,picks); M=np.array([[over(a,b) for b in range(picks)] for a in range(ends)],np.float32); ss=lambda t:t*t*(3-2*t); s1=px/ends; s2=px/picks
+    px=cm*10; vf=k.pop('vario',1.); no=k.pop('no',0.); nos=lambda k:np.clip(gaussian_filter(rg.normal(size=(k,N)),(0,N*.035),mode='wrap')*np.sqrt(N*.035*3.5),-1.2,2.6).astype(np.float32) if no else np.zeros((k,1),np.float32); N1=nos(ends); N2=nos(picks); JY=(np.arange(N)[:,None]*np.ones((1,N),int))%N1.shape[1]; JX=(np.arange(N)[None]*np.ones((N,1),int))%N2.shape[1]; amp1=rg.normal(0,vf,ends); amp2=rg.normal(0,vf,picks); u=(X+ruido(2,24,1.)*.0009)*ends; v=(Y+ruido(2,24,1.)*.0009)*picks; i=np.floor(u); j=np.floor(v); fu=u-i-.5; fv=v-j-.5; I=volta(i,ends); K=volta(j,picks); M=np.array([[over(a,b) for b in range(picks)] for a in range(ends)],np.float32); ss=lambda t:t*t*(3-2*t); s1=px/ends; s2=px/picks
     ab=ss(np.abs(fv)*2)*.5; vj=np.where(fv>0,K+1,K-1)%picks; aw=ss(np.abs(fu)*2)*.5; vi=np.where(fu>0,I+1,I-1)%ends; Z1=np.full((N,N),-9.,np.float32); Z2=Z1.copy(); W1=I.copy(); W2=K.copy()
     for q in (-1,0,1):
-        a=(I+q)%ends; m=M[a,K]*(1-ab)+M[a,vj]*ab; r=d1/2*(1+.07*amp1[a]); x=np.abs(fu-q)*s1; z=np.where(x<r,np.sqrt(np.clip(1-(x/r)**2,0,1))*r*.9+(m-.5)*d2*.9,-9); t=z>Z1; Z1=np.where(t,z,Z1); W1=np.where(t,a,W1)
-        a=(K+q)%picks; m=(1-M[I,a])*(1-aw)+(1-M[vi,a])*aw; r=d2/2*(1+.07*amp2[a]); x=np.abs(fv-q)*s2; z=np.where(x<r,np.sqrt(np.clip(1-(x/r)**2,0,1))*r*.9+(m-.5)*d1*.9-k.get('fundo',0),-9); t=z>Z2; Z2=np.where(t,z,Z2); W2=np.where(t,a,W2)
+        a=(I+q)%ends; m=M[a,K]*(1-ab)+M[a,vj]*ab; r=d1/2*(1+.07*amp1[a]+no*N1[a,JY]); x=np.abs(fu-q)*s1; z=np.where(x<r,np.sqrt(np.clip(1-(x/r)**2,0,1))*r*.9+(m-.5)*d2*.9,-9); t=z>Z1; Z1=np.where(t,z,Z1); W1=np.where(t,a,W1)
+        a=(K+q)%picks; m=(1-M[I,a])*(1-aw)+(1-M[vi,a])*aw; r=d2/2*(1+.07*amp2[a]+no*N2[a,JX]); x=np.abs(fv-q)*s2; z=np.where(x<r,np.sqrt(np.clip(1-(x/r)**2,0,1))*r*.9+(m-.5)*d1*.9-k.get('fundo',0),-9); t=z>Z2; Z2=np.where(t,z,Z2); W2=np.where(t,a,W2)
     k.pop('fundo',0); cima=Z1>=Z2; D=max(d1,d2); h=np.maximum(np.maximum(Z1,Z2),-.5*D); tw=np.where(cima,np.sin((v*s2+(u-W1)*s1*1.5*torce)*2*np.pi/.20+amp1[W1]*9),np.sin((u*s1+(v-W2)*s2*1.5)*2*np.pi/.20+amp2[W2]*9)); fib=ruido(120,700,.3); h=h+tw*.008+fib*.005
     fun=np.clip((h+.45*D)/(1.15*D),0,1); lum=(.30+.70*fun)*(1+.05*tw+.08*fib)*np.where(cima,1+.07*amp1[W1],1+.05*amp2[W2]); grava(nome,cm,h,lum,(~cima).astype(np.float32)*np.clip(fun*1.5,.2,1)*(1+.12*fib),np.clip(k.pop('rug',.78)+.05*fib+.10*(1-fun),0,1),fios_cm=[round(ends/cm,1),round(picks/cm,1)],**k)
 def malha(nome,cm,wales,courses,d,rib=0,pelo=.3,**k):
@@ -37,6 +37,7 @@ sarja=lambda a,b:0 if (a-b)%4==0 else 1
 com=lambda **k:k
 tecido_plano('jeans',2.,48,32,sarja,.50,.44,fundo=.05,vario=.7,peso='14,5 oz',tom='jeans',tom_cm=27.1,forca=.75,rug=.76,sheen=.10,segundo='#d8d0bd',nota='sarja 3x1: três fios azuis por cima de um cru')
 tecido_plano('popeline',1.,48,28,lambda a,b:(a+b)%2,.21,.32,vario=.15,peso='115 g/m2',tom=None,forca=.8,rug=.70,sheen=.12,segundo=None,nota='camisa de algodão, tela 1x1')
+tecido_plano('linho',3.,54,48,lambda a,b:(a+b)%2,.42,.44,no=.13,vario=.22,peso='190 g/m2',tom=None,forca=.75,rug=.82,sheen=.10,segundo=None,nota='tela aberta, fio irregular com nó')
 malha('malha',2.,28,38,.30,peso='160 g/m2',tom='malha',tom_cm=26.4,forca=.85,rug=.84,sheen=.22,segundo=None,nota='camiseta, meia-malha, lado direito')
 malha('moletom',3.,33,42,.40,pelo=1.,peso='320 g/m2',tom='moletom',tom_cm=27.3,forca=.8,rug=.90,sheen=.38,segundo=None,nota='lado de fora')
 malha('ribana',2.,24,32,.36,rib=.40,pelo=.6,peso='300 g/m2',tom='malha',tom_cm=26.4,forca=.55,rug=.86,sheen=.26,segundo=None,nota='punho, barra e gola: uma coluna alta, uma baixa')

@@ -2,7 +2,7 @@
 //   await carregaTramas(THREE);                      uma vez; 3 texturas para o jogo inteiro
 //   vestePessoa(raiz, base, nome); vesteTrama(THREE, raiz, ficha, { chuva });   chuva: o {value} do jogo.js da Gente
 //   materialTecido(THREE, 'moletom', { color })      peça avulsa, malha em metros
-export const PANO = ['jeans', 'popeline', 'malha', 'moletom', 'ribana', 'flanelado', 'couro'];
+export const PANO = ['jeans', 'popeline', 'malha', 'moletom', 'ribana', 'flanelado', 'couro', 'linho'];
 export const DE_PECA = { jeans: 0, calca: 1, social: 1, bermuda: 1, shorts: 1, short: 1, camisa: 1, camisa_curta: 1, saia: 1, vestido: 1, camiseta: 2, regata: 2, polo: 2, legging: 2, moletom: 3, casaco: 3, calca_moletom: 3, blusa: 3, jaqueta_jeans: 0, jaqueta: 6, jaqueta_couro: 6, bolsa: 6 };
 const AQUI = new URL('./tex/', import.meta.url).href; let T = null;
 export async function carregaTramas(THREE, base = AQUI) {
@@ -28,7 +28,7 @@ const VERT2 = `{ vec3 q=position*100.*uEsc,m=normal;
  vTp=q;vTn=m; }`;
 const FRAG = `
 precision highp sampler2DArray;
-varying vec3 vTp,vTn;flat varying int vPano;uniform sampler2DArray tTrDet,tTrCor;uniform sampler2D tTrTom;uniform vec4 uTr[7];uniform vec3 uFio2;uniform float uMolha;uniform float uTrama;
+varying vec3 vTp,vTn;flat varying int vPano;uniform sampler2DArray tTrDet,tTrCor;uniform sampler2D tTrTom;uniform vec4 uTr[8];uniform vec3 uFio2;uniform float uTrMolha;uniform float uTrama;
 vec2 trR=vec2(0.);float trA=-1.,trPeso=0.,trPelo=0.;vec2 trU,trUx,trUy;
 void trama(inout vec3 cor){
  if(vPano<0||uTrama<.5)return; vec4 P=uTr[vPano]; vec3 a=abs(vTn)/max(length(vTn),1e-6); vec3 dx=dFdx(vTp),dy=dFdy(vTp); trPelo=P.z;
@@ -40,24 +40,26 @@ void trama(inout vec3 cor){
  float tx=max(length(trUx),length(trUy))*P.x*512.; trPeso=1.-smoothstep(14.,30.,tx); if(trPeso<=0.)return;
  vec3 q=vec3(trU*P.x,float(vPano)); vec4 d=textureGrad(tTrDet,q,trUx*P.x,trUy*P.x),c=textureGrad(tTrCor,q,trUx*P.x,trUy*P.x);
  float m=f?1.-w:w; if(m>.02){ vec2 u2=f?uL:uF,x2=f?Lx:Fx,y2=f?Ly:Fy; vec3 q2=vec3(u2*P.x,q.z); d=mix(d,textureGrad(tTrDet,q2,x2*P.x,y2*P.x),m); c=mix(c,textureGrad(tTrCor,q2,x2*P.x,y2*P.x),m); }
- trR=(d.rg*2.-1.)*P.y*trPeso; trA=d.b; cor*=mix(1.,c.r*2.,trPeso*(1.-.35*uMolha));
+ trR=(d.rg*2.-1.)*P.y*trPeso; trA=d.b; cor*=mix(1.,c.r*2.,trPeso*(1.-.35*uTrMolha));
  if(vPano==0) cor=max(cor+(c.g-.13)*(uFio2*(.35+.65*smoothstep(0.,.12,dot(cor,vec3(.33))))-cor)*trPeso*.55,0.);
 }`;
 function liga(THREE, m, o, atr) {
-  const antes = m.onBeforeCompile, chave = m.customProgramCacheKey?.bind(m), u = { tTrDet: { value: T.det }, tTrCor: { value: T.cor }, tTrTom: { value: T.tom }, uTr: { value: T.P }, uFio2: { value: new THREE.Color('#cfc6b2') }, uMolha: o.chuva || { value: 0 }, uTrama: o.liga || { value: 1 }, uBra: { value: o.bra || new THREE.Matrix3() }, uPano: { value: o.pano ?? 0 }, uEsc: { value: o.escala ?? 1 } };
+  const antes = m.onBeforeCompile, chave = m.customProgramCacheKey?.bind(m), u = { tTrDet: { value: T.det }, tTrCor: { value: T.cor }, tTrTom: { value: T.tom }, uTr: { value: T.P }, uFio2: { value: new THREE.Color('#cfc6b2') }, uTrMolha: o.chuva || { value: 0 }, uTrama: o.liga || { value: 1 }, uBra: { value: o.bra || new THREE.Matrix3() }, uPano: { value: o.pano ?? 0 }, uEsc: { value: o.escala ?? 1 } };
   m.defines = { ...(m.defines || {}), ...(atr ? { TRAMA_ATR: '' } : {}) };
   m.onBeforeCompile = (s, r) => { antes?.call(m, s, r); Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + VERT).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + VERT2);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + FRAG).replace('#include <color_fragment>', '#include <color_fragment>\ntrama(diffuseColor.rgb);')
-      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nif(trA>=0.)roughnessFactor=mix(roughnessFactor,trA*mix(1.,.62,uMolha),.9*trPeso);')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nif(trA>=0.)roughnessFactor=mix(roughnessFactor,trA*mix(1.,.62,uTrMolha),.9*trPeso);')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 if(trPeso>0.){vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition),a=cross(q1,normal),b=cross(normal,q0),X=a*trUx.x+b*trUy.x,Y=a*trUx.y+b*trUy.y;float e=inversesqrt(max(max(dot(X,X),dot(Y,Y)),1e-20));vec3 nt=normal+(X*trR.x+Y*trR.y)*e*faceDirection;if(dot(nt,nt)>1e-12)normal=normalize(nt);}`)
       // penugem: fibra em pé na borda pega a luz que chega, mesmo em pano escuro
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
-if(trPelo>0.){float z=pow(1.-saturate(dot(normalize(vViewPosition),normal)),2.5)*trPelo*(1.-.8*uMolha);vec3 E=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.03));reflectedLight.indirectDiffuse+=E*z*mix(vec3(.28),diffuseColor.rgb,.6)*.55;}`); };
+if(trPelo>0.){float z=pow(1.-saturate(dot(normalize(vViewPosition),normal)),2.5)*trPelo*(1.-.8*uTrMolha);vec3 E=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.03));reflectedLight.indirectDiffuse+=E*z*mix(vec3(.28),diffuseColor.rgb,.6)*.55;}`); };
   m.customProgramCacheKey = () => 'trama' + (atr ? 'A' : 'U') + (chave ? chave() : ''); m.needsUpdate = true; return m;
 }
 export const materialTecido = (THREE, pano, { chuva, liga: l, escala, ...o } = {}) => liga(THREE, new THREE.MeshStandardMaterial({ roughness: .85, side: THREE.DoubleSide, ...o }), { chuva, liga: l, escala, pano: PANO.indexOf(pano) }, false);
+/** põe a trama num material que já existe (posição em metros) */
+export const poeTrama = (THREE, m, pano, { chuva, liga: l, escala } = {}) => liga(THREE, m, { chuva, liga: l, escala, pano: PANO.indexOf(pano) }, false);
 /** ficha.cores = { jeans:'#33475f', camiseta:… }. Se a malha já trouxer o atributo _PANO (0 a 6, -1 = sem trama) ele vale; senão descobre pela cor, peça por peça */
 export async function vesteTrama(THREE, raiz, ficha, o = {}) {
   await carregaTramas(THREE); const M = []; raiz.updateWorldMatrix(true, true); raiz.traverse((x) => { if (x.isMesh && x.material.map && /roupa/.test(x.material.name + x.name + (x.userData.parte || '') + (x.material.map.image?.src || x.material.map.source?.data?.src || ''))) M.push(x); });

@@ -38,7 +38,7 @@ Nada repete: tábua, placa e pedra sorteiam a própria amostra pelo número, e a
 
 | | Cor linear | Rugosidade |
 |---|---|---|
-| vermelho | 0,37 0,040 0,031 | 0,58 |
+| vermelho | 0,37 0,040 0,031 | 0,40 (era 0,58; corrigido pela foto da Cidade) |
 | aparente | 0,27 0,255 0,225 | 0,80 |
 | vidro | reflexo 0,10; passa 0,53 0,55 0,53 | 0,03 |
 | paralelepípedo | 0,23 0,222 0,208 | 0,70 |
@@ -51,5 +51,6 @@ São valores escolhidos por mim ao escrever os materiais, não medidos no result
 - Pintura de 1989 e 1990, impermeabilizante, por cima do concreto: publicação do CAU/SP sobre a estrutura do MASP e reportagens dos 50 anos.
 - Belvedere em paralelepípedo: citado numa análise acadêmica do projeto. Não achei fonte oficial.
 - Calçada da Paulista em concreto moldado no local com junta de latão: Prefeitura, 23/7/2007.
-- **Largura da tábua, passo da emenda e tamanho da placa são estimativa.** Não vi foto de referência ao lado: a comparação foi de cabeça.
+- Vermelho: tábua horizontal de 22,5 cm, relevo saltado, tinta com brilho e quase sem escorrido, como a Cidade conferiu em foto.
+- **Passo da emenda e tamanho da placa são estimativa.** Não vi foto de referência ao lado: a comparação foi de cabeça.
 - Fotos escaneadas CC0: `../CREDITOS.md`.

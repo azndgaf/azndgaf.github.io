@@ -21,6 +21,7 @@ Não usa UV: mede a roupa em repouso, em centímetros. Na manga o fio acompanha 
 | 4 | `ribana` | 2 cm | 12 x 16 | punho, barra, gola |
 | 5 | `flanelado` | 4 cm | não se aplica | avesso do moletom, forro do capuz |
 | 6 | `couro` | 8 cm | não se aplica | couro sintético |
+| 7 | `linho` | 3 cm | 18 x 16 | linho, fio irregular com nó |
 
 A contagem do jeans segue a construção publicada para 14,5 oz (60 a 64 fios por polegada no comprimento, 38 a 42 na largura). As outras são valores comuns do tecido, **sem amostra medida**. A escala do couro é estimada pelo tamanho do grão.
 

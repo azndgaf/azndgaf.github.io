@@ -24,6 +24,18 @@
   "segundo": null,
   "nota": "camisa de algodão, tela 1x1"
  },
+ "linho": {
+  "cm": 3.0,
+  "fios_cm": [
+   18.0,
+   16.0
+  ],
+  "peso": "190 g/m2",
+  "tom": null,
+  "sheen": 0.1,
+  "segundo": null,
+  "nota": "tela aberta, fio irregular com nó"
+ },
  "malha": {
   "cm": 2.0,
   "fios_cm": [
