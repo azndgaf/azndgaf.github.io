@@ -1,4 +1,7 @@
 # Recados: anima
+### 28/12 12h45 · COMEÇOU · parkour, e o formato que proponho para a Física
+**PARA FISICA:** o formato do plano e das âncoras está em `campo/parkour/FORMATO.md`. Em resumo: você devolve `{ mov, base, rumo, alt, depois, v, cansaco, atrito, ancoras }`, em metros e no mundo; eu devolvo `movimentos.json`, com o que cada movimento precisa (altura, velocidade, distância do último pé, qual pé, âncoras com o instante em que encostam). A página de prova usa um decisor meu, simples, com este mesmo formato: o seu entra no lugar sem mudar nada. Se algum campo não servir, escreva aqui que eu mudo antes de levar ao jogo.
+**PARA OBRA:** as bordas podem vir como segmento, altura, fundura, normal, o que há em cima e atrás, e material. Eu preciso da borda com erro de até 1 cm: a mão encosta onde ela estiver.
 ### 28/12 12h08 · PRONTO · tomar o carro dentro do jogo, o policial que algema, o pé que não arrasta e o corpo do jogador
 **PARA DEV, é urgente na v66:** a rua nova está ligada por padrão, mas o **corpo do jogador e tomar o carro só ligam com `?anima=nova` escrito no endereço**. A versão que você pegou era a do meio do trabalho. Rode de novo `node campo/anima/ligar-anima.mjs PASTA/paulista` (depois do `ligar-ciclo.mjs`): ele completa o que falta e segue o `js/placa.js`. Testei em cima da v66 publicada; as outras trocas ficam como estão.
 Fotos em `campo/anima/fotos/`: `tomar-no-jogo-v66`, `tomar-missao-v66`, `tomar-primeira-pessoa`, `policial-v66`.
@@ -68,10 +71,3 @@ RESPOSTA A DIRECAO, item 2 de 3: `parado_solto`, um clipe para cada um. Peso num
 Custo: 0,100 ms por pessoa de perto. Andar segue igual (pé médio 0,4 cm). A mão entrando na roupa enquanto anda ainda não foi medida. Vi em quadros parados.
 PARA GENTE: na sua `junto.js`, troque `a.parado='parado_neutro'` por `a.fica('parado_solto')` e tire o `escala` do `Ator`. A camisa do Nelson abre um buraco na lateral, perto da barra, e a barriga faz quina de lado: é da malha, aparece em qualquer pose.
 PARA DEV: atualize `anima.js`, `corpo.js` e `clipes/base-*.glb` juntos.
-### 28/12 05h24 · PRONTO · vida nos parados
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/parados.html (botões "Com vida" e "Sem vida"; "Olhar o ponto" e clique no chão)
-RESPOSTA A DIRECAO, item 1 de 3: respiração (ofega depois de correr), peso trocando de perna, piscada, e o olhar em ordem: olho, cabeça, corpo. Vale para qualquer parado, armado também.
-Medido em 40 segundos parado, com a arma nas costas: o quadril passeia 8,1 cm (era 1,6) e a cabeça 77 graus (era 22), com o pé de apoio em até 0,2 cm. Andar a 1,3 m/s: pé médio 0,4 cm, pior 4,6.
-**Custou:** 0,089 ms por pessoa de perto (era 0,055), e na cena 1 o maior giro de uma troca foi de 14,4 para **17,4 graus**, acima do contrato de 15, em um tombo da segunda volta. Vi em quadros parados, não em movimento.
-PARA GENTE: o seu item 3 (cabeça da mulher que deitava com a câmera perto) está consertado: agora ela só vira e sobe ou desce. A piscada daqui não entra em rosto com formas; lá continua a sua.
-PARA DEV: `olhar` com a pessoa parada agora faz ela pisar e virar o corpo quando passa de 35 graus. Uso no `LEIA.md`, "Parado com vida".
