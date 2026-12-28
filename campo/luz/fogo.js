@@ -1,5 +1,5 @@
 // Página de prova do fogo e da fumaça: põe os efeitos na avenida, em frente ao MASP, com a luz do jogo. Aberta por fogo.html.
-import { TIPOS } from './jogo/js/luz/fumaca.js?v=2612281647';
+import { TIPOS } from './jogo/js/luz/fumaca.js?v=2612281648';
 const NOMES = { motor: 'Motor fervendo', oleo: 'Óleo queimando', azulada: 'Motor queimando óleo', vapor: 'Vapor do radiador', escape: 'Escapamento', bueiro: 'Vapor de bueiro', mato: 'Mato e papel', fogo: 'Fogo no cofre' };
 // carro inteiro da casa (campo/carros/frota), com materiais simples: aqui interessa o fogo, não a pintura
 const CORES = { pintura: [0x8f9499, .35, .1], pintura_fosca: [0x6d7175, .8], pneu: [0x121212, .9], banda: [0x101010, .95], pneu_lado: [0x141414, .9], borracha: [0x161616, .85], preto: [0x0d0d0d, .7], preto_liso: [0x0a0a0a, .3], plastico: [0x18191a, .65], vidro: [0x0a0d0f, .06], lente: [0xb9bfc2, .1], motor_bloco: [0x3a3b3c, .6, .5], motor_tampa: [0x1c1d1e, .5], cromado: [0xc9c9c9, .2, 1], aro: [0x9a9c9e, .4, .8], calota: [0xa5a7a9, .4, .7], aco: [0x777777, .4, .8], refletor: [0xd0d0d0, .15, 1], farol_fundo: [0x888888, .4, .5], lanterna: [0x8a0d08, .2], ambar: [0xb35a0a, .2], placa: [0xd8d8d4, .5], radiador: [0x2b2c2d, .6, .5], tecido: [0x33363b, 1], tecido2: [0x26282c, 1], painel: [0x1a1b1c, .8] };
