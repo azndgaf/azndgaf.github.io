@@ -257,14 +257,14 @@ telefone: Oi, vó... não, aqui não tem rio... tem, mas não é pra entrar, vó
 perto_demais: Opa. Tudo certo?
 despede: Falou, mano. | Até mais, valeu.
 curta: Tenso. | Pior que é.'''),
-'wara': ('Wara, dona de confecção', 'f', 41, 'adulto', 'boliviano, falando português', 'fino e firme', 'Português fluente, com vogal curta e R suave. Fala de negócio com segurança. Nada de portunhol de piada.', '''
+'ruben': ('Rubén, dono de confecção', 'm', 43, 'adulto', 'boliviano, falando português', 'suave e baixo', 'Português fluente, vogal curta, voz mansa. Fala de negócio com segurança. Nada de portunhol de piada.', '''
 passa: Vinte máquinas, dezoito funcionários e um prazo que não existe. | Cheguei com uma mala. Hoje eu preciso de caminhão. | O tecido subiu de novo. O cliente quer que a roupa desça.
 cumprimenta: Bom dia, tudo bem com o senhor? | Oi, boa tarde.
 pressa: Desculpe, a entrega é hoje ao meio-dia.
 esbarrao: Ai, perdão. | Não foi nada, pode passar.
 esbarrao_forte: Cuidado! Isso aqui é encomenda, está passado!
 insulto1: Não entendi. E acho que nem quero entender.
-insulto2: [seca] Eu pago imposto, pago salário e pago aluguel. Paciência com você eu não devo.
+insulto2: [seco] Eu pago imposto, pago salário e pago aluguel. Paciência com você eu não devo.
 insulto3: [gritando] Vai embora! Vai embora daqui!
 assaltado: Está bem, está bem. Leve o dinheiro. A nota fiscal não serve pra você.
 arma: Por favor. Por favor, eu tenho filhos.
@@ -273,7 +273,7 @@ viu_crime: Moço, moço! Caiu uma pessoa ali!
 chuva: Cobre a mercadoria! Rápido, cobre tudo!
 telefone: Quantas peças?... Pra quando?... Não, pra sexta não dá... pra sexta com outro preço, dá.
 perto_demais: Com licença, por favor.
-despede: Até logo, boa semana. | Obrigada, tchau.
+despede: Até logo, boa semana. | Obrigado, tchau.
 curta: Ai, não. | Está certo.'''),
 'jean': ('Jean, professor de francês', 'm', 39, 'adulto', 'haitiano, falando português', 'grave e redondo', 'Português correto, ritmo próprio, sílaba forte no fim. Elegante e bem-humorado.', '''
 passa: Meus alunos querem falar francês em três meses. Eu queria o inverno em três dias. | Falo quatro línguas. Na padaria eu ainda aponto com o dedo. | Esta avenida, domingo de manhã, é a minha preferida no mundo.

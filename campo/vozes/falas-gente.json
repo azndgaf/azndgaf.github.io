@@ -955,14 +955,14 @@
     ]
    }
   },
-  "wara": {
-   "nome": "Wara, dona de confecção",
-   "sexo": "f",
-   "idade": 41,
+  "ruben": {
+   "nome": "Rubén, dono de confecção",
+   "sexo": "m",
+   "idade": 43,
    "faixa": "adulto",
    "sotaque": "boliviano, falando português",
-   "timbre": "fino e firme",
-   "nota": "Português fluente, com vogal curta e R suave. Fala de negócio com segurança. Nada de portunhol de piada.",
+   "timbre": "suave e baixo",
+   "nota": "Português fluente, vogal curta, voz mansa. Fala de negócio com segurança. Nada de portunhol de piada.",
    "falas": {
     "passa": [
      "Vinte máquinas, dezoito funcionários e um prazo que não existe.",
@@ -987,7 +987,7 @@
      "Não entendi. E acho que nem quero entender."
     ],
     "insulto2": [
-     "[seca] Eu pago imposto, pago salário e pago aluguel. Paciência com você eu não devo."
+     "[seco] Eu pago imposto, pago salário e pago aluguel. Paciência com você eu não devo."
     ],
     "insulto3": [
      "[gritando] Vai embora! Vai embora daqui!"
@@ -1015,7 +1015,7 @@
     ],
     "despede": [
      "Até logo, boa semana.",
-     "Obrigada, tchau."
+     "Obrigado, tchau."
     ],
     "curta": [
      "Ai, não.",

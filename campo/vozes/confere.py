@@ -31,8 +31,10 @@ def bate(pedido, ouvido):
 
 def julga(t, m):
     ruim = []; n = len(semtag(t['texto'])); vel = n / max(.2, m['d'] - m['antes'] - m['depois'])
+    som_so = t.get('ev') == 'reacao'      # grito, tosse, riso: nao tem palavra para conferir
+    if som_so: n = 0; ruim += ['falou demais'] if m['d'] > 5 else []
     if n and m['texto'] < .8: ruim.append('texto')
-    elif any(len(a) > 3 and len(b) > 3 and SequenceMatcher(None, som([a]), som([b])).ratio() < .6 for a, b in m['dif']): ruim.append('palavra trocada')
+    elif not som_so and any(len(a) > 3 and len(b) > 3 and SequenceMatcher(None, som([a]), som([b])).ratio() < .6 for a, b in m['dif']): ruim.append('palavra trocada')
     tags = [normal(x) for x in re.findall(r'\[([^\]]*)\]', t['texto'])]; ouv = normal(m['ouvido']); ped = normal(t['texto'])
     if any(len(w) > 3 and w in ouv and w not in ped for tg in tags for w in tg): ruim.append('leu a marca')
     if 'c' in m['corta']: ruim.append('corta o começo')
