@@ -1,1 +1,227 @@
-{}
+{
+ "reboco": {
+  "origem": "ambientcg",
+  "id": "PaintedPlaster017",
+  "pagina": "https://ambientcg.com/a/PaintedPlaster017",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 2.0,
+  "emenda": [
+   1.0,
+   0.96
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "reboco_velho": {
+  "origem": "ambientcg",
+  "id": "PaintedPlaster015",
+  "pagina": "https://ambientcg.com/a/PaintedPlaster015",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 2.0,
+  "emenda": [
+   1.4,
+   0.89
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "madeira": {
+  "origem": "ambientcg",
+  "id": "Wood027",
+  "pagina": "https://ambientcg.com/a/Wood027",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 1.0,
+  "emenda": [
+   0.96,
+   0.98
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "madeira_pintada": {
+  "origem": "polyhaven",
+  "id": "wood_peeling_paint_weathered",
+  "pagina": "https://polyhaven.com/a/wood_peeling_paint_weathered",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 1.0,
+  "emenda": [
+   0.73,
+   0.91
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "tijolo": {
+  "origem": "polyhaven",
+  "id": "red_brick",
+  "pagina": "https://polyhaven.com/a/red_brick",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 1.6,
+  "emenda": [
+   0.65,
+   0.95
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "xadrez_piso": {
+  "origem": "ambientcg",
+  "id": "Tiles012",
+  "pagina": "https://ambientcg.com/a/Tiles012",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 1.6,
+  "emenda": [
+   0.33,
+   0.9
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "calcada": {
+  "origem": "ambientcg",
+  "id": "PavingStones112",
+  "pagina": "https://ambientcg.com/a/PavingStones112",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 2.0,
+  "emenda": [
+   1.03,
+   0.96
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "cimento": {
+  "origem": "ambientcg",
+  "id": "Concrete036",
+  "pagina": "https://ambientcg.com/a/Concrete036",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 2.0,
+  "emenda": [
+   1.09,
+   1.09
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "granilite": {
+  "origem": "ambientcg",
+  "id": "Terrazzo005",
+  "pagina": "https://ambientcg.com/a/Terrazzo005",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 1.0,
+  "emenda": [
+   1.01,
+   1.05
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "azulejo": {
+  "origem": "ambientcg",
+  "id": "Tiles133A",
+  "pagina": "https://ambientcg.com/a/Tiles133A",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 1.0,
+  "emenda": [
+   0.08,
+   0.51
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "papel": {
+  "origem": "ambientcg",
+  "id": "Paper003",
+  "pagina": "https://ambientcg.com/a/Paper003",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 0.6,
+  "emenda": [
+   0.46,
+   0.76
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ }
+}
