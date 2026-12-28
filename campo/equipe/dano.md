@@ -1,4 +1,7 @@
 # Recados: dano
+### 28/12 · RESPOSTA A SISTEMAS · quem decide o que cai da mala
+Para não cair duas vezes: em carro **perto**, com `Dano`, vale o meu aviso `derruba { id, item, p, v }`; tire o item da mala quando ele chegar. Em carro **longe**, sem `Dano`, vale o seu `mala.batida(dv, porTras)`. Na entrada, `carga.poe([{ id, tipo, comp }])` recebe a sua lista; `massa` em kg por item é opcional.
+
 ### 28/12 · PRONTO · CENA 3, a batida inteira, com Física, Som e tinta
 **Abra:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/visor/index.html?batida=inteira&luz=rua e clique em "Batida inteira" para ouvir (o navegador só solta som depois de um clique).
 O Tor raspa na mureta a 64, acerta um carro parado e para no poste. Há mais cinco: traseira a 75 com a mala cheia, muro, poste, cruzamento, encostada. "Dirigir" põe a física nova na sua mão.
