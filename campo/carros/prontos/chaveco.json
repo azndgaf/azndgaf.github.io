@@ -54,7 +54,7 @@
   "porta_f_e": [
    0.7179,
    0.6,
-   0.5223
+   0.5204
   ],
   "roda_f_e": [
    0.65,
@@ -74,7 +74,7 @@
   "porta_f_d": [
    -0.7179,
    0.6,
-   0.5223
+   0.5204
   ],
   "roda_f_d": [
    -0.65,
@@ -108,8 +108,8 @@
   ],
   "parachoque_t": [
    0.0,
-   0.3727,
-   -1.4855
+   0.3723,
+   -1.4872
   ],
   "volante": [
    0.3279,
@@ -227,11 +227,11 @@
  },
  "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
  "triangulos": {
-  "l0": 121317,
-  "l1": 45117,
-  "l2": 11193,
-  "l3": 3519,
-  "l4": 519
+  "l0": 120877,
+  "l1": 43936,
+  "l2": 11239,
+  "l3": 3559,
+  "l4": 536
  },
  "encaixe_teto": {
   "giroflex": [
