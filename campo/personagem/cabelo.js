@@ -14,7 +14,7 @@ export const CORTES={
  crespo_curto:{nome:'Crespo curto',n:4200,t:[.008,.028],l:[.005,.018],fade:.55,w:.010,seg:2,tile:[5],vol:1,rig:1,crespo:1,sombra:.95,quem:'todos'},
  black:{nome:'Black',n:4200,t:[.035,.105],l:[.03,.09],w:.024,seg:3,tile:[5],vol:1,rig:1,crespo:1,sombra:.95,quem:'todos'},
  cacheado:{nome:'Cacheado',n:1150,t:[.12,.30],l:[.11,.28],w:.013,seg:17,tile:[4],vol:.5,rig:.28,cacho:[.0085,.030],sombra:.85,quem:'todos'},
- ondulado:{nome:'Ondulado',n:1150,t:[.18,.42],l:[.16,.38],w:.020,seg:12,tile:[4,1],vol:.34,rig:.3,onda:[.010,.075],sombra:.8,risca:1,quem:'todos'},
+ ondulado:{nome:'Ondulado',n:760,t:[.18,.42],l:[.16,.38],w:.0255,seg:12,tile:[1,0],vol:.34,rig:.3,onda:[.010,.075],sombra:.8,risca:1,quem:'todos'},
  chanel:{nome:'Chanel',n:1150,t:[.17,.27],l:[.13,.20],w:.019,seg:9,tile:[0,1],vol:.26,rig:.3,sombra:.8,risca:1,reto:1,quem:'todos'},
  longo:{nome:'Longo',n:1050,t:[.32,.56],l:[.30,.52],w:.023,seg:15,tile:[0,1,2],vol:.24,rig:.26,onda:[.004,.16],sombra:.8,risca:1,quem:'todos'},
  rabo:{nome:'Rabo de cavalo',n:1000,t:[.12,.12],l:[.12,.12],w:.018,seg:6,tile:[0,1],preso:1,cauda:[.16,.42],vol:.05,rig:.1,sombra:.95,quem:'todos'},
@@ -55,12 +55,12 @@ void RE_Direct_Pelo( const in IncidentLight directLight, const in vec3 geometryP
 `;
 let TEX; export function texFios(base){ if(TEX)return TEX; TEX=new THREE.TextureLoader().load(base+'pele/fios.webp');TEX.wrapT=THREE.RepeatWrapping;TEX.anisotropy=8;TEX.colorSpace=THREE.NoColorSpace;TEX.premultiplyAlpha=false;return TEX; }
 export function materialPelo(tex,op={}){ const u={uCor:{value:new THREE.Color('#1a0f08')},uPonta:{value:new THREE.Color('#8a5f33')},uGris:{value:0},uMec:{value:0},uBr:{value:1},uMolh:{value:0},uCresp:{value:0},uLin:{value:new THREE.Vector3()},uT:{value:0},uVento:{value:.0},tF:{value:tex},uRaiz:{value:op.raiz??1},uCorte:{value:op.corte??.42},uGanho:{value:op.ganho??1.35}};
-  const m=new THREE.MeshPhysicalMaterial({roughness:.55,side:THREE.DoubleSide,alphaToCoverage:true,envMapIntensity:.55,specularIntensity:.35}); m.userData.u=u; m.customProgramCacheKey=()=>'pelo8';
+  const m=new THREE.MeshPhysicalMaterial({roughness:.55,side:THREE.DoubleSide,alphaToCoverage:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.ZeroFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor,envMapIntensity:.55,specularIntensity:.35}); m.userData.u=u; m.customProgramCacheKey=()=>'pelo8';
   const vs=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 tg;attribute vec4 ex;varying vec3 vTg;varying vec4 vEx;varying vec2 vU;uniform vec3 uLin;uniform float uT,uVento;').replace('#include <begin_vertex>',`#include <begin_vertex>
  vEx=ex;vU=uv;vTg=normalize((viewMatrix*modelMatrix*vec4(tg,0.)).xyz); { float q=ex.x; vec3 w=uLin*q; w.x+=(sin(uT*1.7+position.y*9.+ex.y*2.)*.4+.6*sin(uT*.6))*uVento*q; w.z+=cos(uT*1.3+position.y*7.+ex.y*2.)*uVento*.4*q; transformed+=w; transformed.y+=dot(w.xz,w.xz)*1.2; }`);};
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);vs(s); s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vU;uniform sampler2D tF;uniform float uCorte,uGanho,uRaiz;').replace('#include <lights_physical_pars_fragment>','#include <lights_physical_pars_fragment>\n'+RE_PELO)
    .replace('#include <map_fragment>',`vec4 f=texture2D(tF,vU); vec2 dt=fwidth(vU*vec2(2048.,1024.)); float mip=clamp(.5*log2(max(max(dot(dFdx(vU*vec2(2048.,1024.)),dFdx(vU*vec2(2048.,1024.))),dot(dFdy(vU*vec2(2048.,1024.)),dFdy(vU*vec2(2048.,1024.)))),1.)),0.,4.); float a=clamp(f.a*(uGanho+mip*.30),0.,1.); a*=mix(1.,smoothstep(-.005,.075,vEx.w),uRaiz); if(a<.06)discard; diffuseColor.a=a;
-    float v=f.r-.42; gCorP=uCor*(1.+v*1.25+(vEx.y-.5)*.55); float gr=step(fract(vEx.y*7.13+floor(f.r*23.)*.377),uGris*1.02); gCorP=mix(gCorP,vec3(.40,.39,.375)*(.75+v*.9+vEx.y*.3),gr*.95); gCorP=mix(gCorP,uPonta*(1.+v),smoothstep(1.02-uMec,1.3-uMec,vEx.w+(vEx.y-.5)*.35)*step(.01,uMec)); gCorP=max(gCorP,vec3(.0025))*mix(1.,.45,uMolh);
+    float v=f.r-.42; gCorP=uCor*(1.+v*1.25+(vEx.y-.5)*.55); float gr=step(fract(vEx.y*7.13+fract(sin(floor(vU.x*150.)*12.9898)*437.58)),uGris*1.02); gCorP=mix(gCorP,vec3(.34,.33,.315)*(.75+v*.9+vEx.y*.3),gr*.82); gCorP=mix(gCorP,uPonta*(1.+v),smoothstep(1.02-uMec,1.3-uMec,vEx.w+(vEx.y-.5)*.35)*step(.01,uMec)); gCorP=max(gCorP,vec3(.0025))*mix(1.,.45,uMolh);
     gOcl=mix(.42,1.,f.g)*mix(.30,1.,vEx.z)*mix(.55,1.,smoothstep(0.,.30,vEx.w)); diffuseColor.rgb=gCorP*mix(.55,1.,gOcl);`)
    .replace('#include <opaque_fragment>','gl_FragColor=vec4(outgoingLight,diffuseColor.a);')
    .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;float faceDirection=1.;')
@@ -87,7 +87,7 @@ export class Pelos{
     this.cab.geometry.dispose();this.cab.geometry=T.nv?T.geo():new THREE.BufferGeometry();this.cab.visible=T.nv>0;this.triCab=T.i.length/3; }
   amarra(K){ // ponto onde o cabelo é preso, atrás e no alto
     const P=this.f.p.P,N=this.f.p.N;let b=0,m=1e9;const y=K.coque?9.5:5.5;for(let i=0;i<this.f.D.nPele;i++){const x=this.rf[i*3],yy=this.rf[i*3+1],z=this.rf[i*3+2];if(z>-3)continue;const d=x*x+(yy-y)**2;if(d<m){m=d;b=i;}}return{p:[0,P[b*3+1],P[b*3+2]],n:nz([0,N[b*3+1]+.1,N[b*3+2]])}; }
-  fio(T,K,S,c,o,r,g,len,ca,E){ const rr=r.r,q=o.q,n=o.n,seg0=K.seg,seg=K.crespo?K.seg:Math.max(seg0,Math.min(70,Math.ceil(len/.008))),ds=len/seg,topoq=[.8,14.2,-3.6]; let pente;
+  fio(T,K,S,c,o,r,g,len,ca,E){ const Q_=this.qual,rr=r.r,q=o.q,n=o.n,seg0=K.seg,seg=K.crespo?K.seg:Math.max(seg0,Math.min(70,Math.ceil(len/.008))),ds=len/seg,topoq=[.8,14.2,-3.6]; let pente;
     const longo0=len>.12,frente=sm(1.5,6,q[2]),lado=Math.abs(q[0])/7;
     if(K.crespo){pente=n.slice();}
     else if(K.preso){pente=[E.amarra.p[0]-o.p[0],E.amarra.p[1]-o.p[1],E.amarra.p[2]-o.p[2]];}
@@ -110,8 +110,8 @@ export class Pelos{
     const onda=K.onda||[0,.08],am=(K.onda?mix(.35,1.7,c.onda??.5):(c.onda||0)*.9)*(onda[0]||.004),pas=mix(onda[1]*1.5,onda[1]*.75,c.onda??.5),fa=g.r[3]*6.28+(rr[2]-.5)*1.3; const lat=pts.map((e,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(seg,i+1)];return nz(cr([b[0]-a[0],b[1]-a[1],b[2]-a[2]],ns[i]));});
     if(K.cacho){const R=K.cacho[0]*mix(.65,1.35,g.r[0])*mix(1.25,.75,c.onda??.5),Z=K.cacho[1]*mix(.8,1.3,g.r[1]);const s=g.r[2]>.5?1:-1;for(let i=1;i<=seg;i++){const a=(i*ds/Z)*6.28*s+rr[2]*6.28,e=R*sm(0,.25,i/seg);for(let k=0;k<3;k++)pts[i][k]+=lat[i][k]*Math.cos(a)*e+ns[i][k]*(Math.sin(a)*e+R*.8*sm(0,.2,i/seg));}}
     else if(am>0&&len>.03)for(let i=1;i<=seg;i++){const y=i*ds/pas*6.28+fa,e=am*sm(0,.35,i/seg)*(.8+.4*rr[1]);for(let k=0;k<3;k++)pts[i][k]+=lat[i][k]*Math.sin(y)*e+ns[i][k]*Math.cos(y*.9)*e*.55;}
-    const friz=(c.frizz??.25)*.004*(len>.05?1:.3);for(let i=1;i<=seg;i++)for(let k=0;k<3;k++)pts[i][k]+=(Math.sin(i*2.1+rr[k]*40)*friz);
-    let segF=seg;if(seg>seg0){const A=[],B=[];for(let i=0;i<=seg0;i++){const u=Math.pow(i/seg0,K.cacho?1:1.35)*seg,a=Math.min(seg-1,u|0),f=u-a;A.push([0,1,2].map(k=>mix(pts[a][k],pts[a+1][k],f)));B.push(nz([0,1,2].map(k=>mix(ns[a][k],ns[a+1][k],f))));}pts=A;ns=B;segF=seg0;for(let i=0;i<=seg0;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(seg0,i+1)];lat[i]=nz(cr([b[0]-a[0],b[1]-a[1],b[2]-a[2]],ns[i]));}}
+    const friz=(c.frizz??.25)*.004*(len>.05?1:.3);for(let i=1;i<=seg;i++)for(let k=0;k<3;k++)pts[i][k]+=(Math.sin(i*ds*(len>.05?105:262)+rr[k]*40)*friz);
+    let segF=seg;/* cada onda precisa de pontos, senão vira quina */const segO=!K.cacho&&am>.0025&&len>.08&&!(Q_&&Q_.n<.3)?Math.min(seg,24,Math.max(seg0,Math.ceil(len/pas*(Q_?3.6:6)))):seg0;if(seg>segO){const seg0=segO,A=[],B=[];for(let i=0;i<=seg0;i++){const u=Math.pow(i/seg0,K.cacho?1:segO>K.seg?1.08:1.35)*seg,a=Math.min(seg-1,u|0),f=u-a;A.push([0,1,2].map(k=>mix(pts[a][k],pts[a+1][k],f)));B.push(nz([0,1,2].map(k=>mix(ns[a][k],ns[a+1][k],f))));}pts=A;ns=B;segF=seg0;for(let i=0;i<=seg0;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(seg0,i+1)];lat[i]=nz(cr([b[0]-a[0],b[1]-a[1],b[2]-a[2]],ns[i]));}}
     const solto=!K.crespo&&!K.corda&&rr[5]>.955,tile=solto?3:K.tile[Math.floor(rr[1]*K.tile.length)%K.tile.length]; const ex=[clamp(len*2.2,0,1.2),rr[0],K.crespo?mix(.55,1,rr[4]):clamp(.25+camada*.95,0,1)];
     if(K.corda){T.corda(pts,ns,K.w*(K.dread?mix(.75,1.15,rr[0]):.5*mix(.85,1.15,rr[0])),7,ex,K.dread?.42:.115,K.lados||6);return;}
     const giro=(rr[2]-.5)*(K.crespo?3.1:.75),W=K.w*(solto?.8:1)*(.75+.5*rr[1])*.5; const nn=ns.map((e,i)=>nz([e[0]*Math.cos(giro)+lat[i][0]*Math.sin(giro),e[1]*Math.cos(giro)+lat[i][1]*Math.sin(giro),e[2]*Math.cos(giro)+lat[i][2]*Math.sin(giro)]));

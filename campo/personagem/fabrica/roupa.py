@@ -205,7 +205,10 @@ def acaba(g,c,tipo):
         if k in('camisa','polo') :
             H=.021 if k=='camisa' else .016; W=(.038+.030*np.exp(-(fr/.085)**2))*(1 if not tipo.get('fora') else 1.15); lat=np.sign(u-.5)*-1; ab=.006*np.exp(-(fr/.02)**2)
             an=[P+up*0-out*.001,P+up*H*.6-out*.004,P+up*H-out*.006,P+up*(H+.004)+out*.000,P+up*(H-.004)+out*.0065]
-            cai=np.exp(-(fr/.09)**2); f1=an[-1]+(-up*.55+out*.35)*(W*.5)[:,None]+out*.001; f2=an[-1]+(-up*(.86+.10*cai)[:,None]+out*(.42-.12*cai)[:,None])*W[:,None]; an+=[f1,f2,f2-out*.0022-up*.0005,f1-out*.0024]
+            cai=np.exp(-(fr/.09)**2); f1=an[-1]+(-up*.55+out*.35)*(W*.5)[:,None]+out*.001; f2=an[-1]+(-up*(.86+.10*cai)[:,None]+out*(.42-.12*cai)[:,None])*W[:,None]; f0=(an[-1]+f1)/2;f3=(f1+f2)/2; an+=[f0,f1,f3,f2,f2-out*.0022-up*.0005,f1-out*.0024]
+            kt=cKDTree(p.x[:p.N0])  # a folha da gola nunca entra no peito da camisa
+            for i,mg_ in((5,.0110),(6,.0135),(7,.0140),(8,.0135),(9,.0095),(10,.0095)):
+                d,j=kt.query(an[i],k=6);h=((an[i][:,None]-p.x[j])*n[j]).sum(2).min(1);em=np.maximum(0,mg_-h);em=np.maximum(em,np.convolve(np.r_[em[0],em,em[-1]],[.25,.5,.25],'valid'));m_=n[j].mean(1);an[i]=an[i]+m_/np.linalg.norm(m_,axis=1,keepdims=True)*np.minimum(em,.03)[:,None]
         elif k=='capuz':
             tr=ss(.10,.42,fr); an=[P-up*.012+out*.0065,P+up*.004+out*.0085,P+up*(.020+.016*tr)[:,None]+out*(.009+.002*tr)[:,None],P+up*(.030+.022*tr)[:,None]+out*(.012+.016*tr)[:,None],P+up*(.018+.010*tr)[:,None]+out*(.022+.036*tr)[:,None],P+up*(-.004-.020*tr)[:,None]+out*(.022+.052*tr)[:,None],P+up*(-.012-.070*tr)[:,None]+out*(.016+.050*tr)[:,None],P+up*(-.012-.110*tr)[:,None]+out*(.008+.030*tr)[:,None]]
             gz=np.random.default_rng(3);on=.0045*np.sin(u*47)+.003*np.sin(u*83+1); an=[a+out*(on*tr*(i>1))[:,None] for i,a in enumerate(an)]
