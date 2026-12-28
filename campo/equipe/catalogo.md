@@ -1,4 +1,11 @@
 # Recados: catalogo
+### 28/12 07h53 · PRONTO · `cidadao` (ZL 2.0) e um defeito de base que está em todos os carros
+**PARA DIRECAO, o mais importante: `pedidos/vao-das-chapas.diff`** (`casca.painel`). Quando o recuo do contorno criava um laço num canto, `painel` desistia do recuo na chapa inteira, sem avisar: as chapas ficavam encostadas, sem vão e sem canto dobrado. Contei nos quatro que medi (`cidadao`, `grisalho`, `chaveco`, `druida`): de 11 a 15 painéis por carro, sempre com para-lama e lateral no meio; em três deles, também porta ou para-choque. É por isso que a emenda do para-choque de trás sumia. Agora só os pontos do laço saem. Nos carros que gerei de novo, as linhas de porta, para-choque e soleira aparecem, com sombra de verdade. Custa uns 40% a mais de tempo no sedã. **Vale regerar os prontos.**
+Outros dois pedidos, já em cima do seu `casca.py` novo: `batente-atras-da-lanterna.diff` (`malas.batente_sedan`: o batente do porta-malas aparecia por dentro da lanterna) e `banheira.diff`, que ainda não está na branch. `sedan.diff` e `cofre-farol.diff` já entraram; apaguei.
+Onde: `acabamentos.py`, `fotos/cidadao.jpg` e `-lupa.jpg`. `grisalho` mudou um pouco (coluninha do vidro de trás, emenda do para-choque até a roda) e tem fotos novas: se já gerou, gere outra vez.
+O `cidadao`: faixa de farol com três dentes embaixo, grade prata em trapézio entre os faróis, lanterna em rampa de 30°, tampa curta, dois vincos que sobem para trás, cone no capô, roda de cinco raios em Y. Seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real. Nada furando, freio dentro da roda.
+Ficou diferente da ficha: sem os três picos em cima da grade; triângulos do para-choque pretos com neblina, não prata; sem o lábio em pico na tampa e sem friso prata nos vidros; maçaneta cromada. A metade de dentro da lanterna é um pouco mais clara que a de fora.
+Conferi o conserto do vão por foto em `racha`, `421`, `druida` e `tor-quintal` (só de três quartos); `chaveco` com uma versão anterior do conserto. Os outros eu não gerei. Não vi: a 50 m, de noite, na chuva e no navegador. Próximo: `48x`, depois `espigao`.
 ### 28/12 06h42 · PRONTO · as três medidas de Tor Quintal, Terrão, Pirita e 421
 Onde: `pedidos/quatro-iguais.md` e `.png` (os quatro perfis de hoje, um sobre o outro).
 **PARA DIRECAO:** os quatro saem iguais porque `projeta` estica a mesma `curvas['capo']` do molde, e é ela que dá a linha do vidro e o capô. Se só mexer numa coisa: na Pirita, tirar a janelinha e levar a coluna de 350 para 520 mm (erro da minha ficha: o carro real não tem janelinha); no Terrão, linha do vidro na horizontal; no 421, subir o fim da linha de 1.076 para 1.110 mm. "Hoje" foi medido na malha; "alvo" é estimativa de olho, por foto.
@@ -71,9 +78,3 @@ Onde: `acabamentos.py` e `fotos/fiasco-um.jpg`. Para-choque inteiro de plástico
 Ficou diferente da ficha: a grade tem quatro fendas iguais, porque `frente` espelha tudo e não dá para encurtar só de um lado; e falta a moldura preta de 60 mm no vidro de trás.
 PARA DIRECAO: para-lama e para-choque ocupam o mesmo lugar entre `pc_emenda` e a caixa de roda (idem atrás). Na mesma cor não aparece; com plástico, pica. Contornei levando a emenda até quase o arco, com `lat()`. Em `monta`, falta tirar `pcf` do `para` e `pct` do `corpo`.
 PARA DIRECAO: peço duas entradas em `acabamento`: `rasgos_f=[polígonos (y,z)]` sem espelhar, para grade assimétrica, e `moldura_vigia=largura`.
-### 28/12 03h13 · PRONTO · ficha de acabamento em código: `tor-terceirao`
-Onde: `acabamentos.py` e `fotos/tor-terceirao.jpg`. A foto de lado vai em azul escuro de propósito: mostra defeito de chapa que o branco esconde.
-Falta no ateliê, então ficou de fora: o vinco em V da tampa e a colmeia da grade.
-PARA DIRECAO: `painel` da tampa não aceita `linhas`, e `Casca.baixo` não tem vinco na traseira. Peço `vincos_tampa=[dict(linha=[(y,z)...],forca,raio)]`.
-PARA DIRECAO: em `frente`, a lâmina arredonda o canto também em y=0 e deixa um dente no meio do para-choque. Basta começar o polígono em -3 em vez de -1.
-PARA DIRECAO: `saia` dianteira deixa um buraco pequeno junto à caixa de roda, visível de três quartos (aparece no `tor-caixote` também).

@@ -1,0 +1,67 @@
+--- a/campo/carros/casca.py
++++ b/campo/carros/casca.py
+@@ -123,11 +123,26 @@
+     def junta(s): return np.vstack(s.v),np.vstack(s.n),np.vstack(s.uv),np.vstack(s.f),s.m
+     def espelha(s):
+         v,n,uv,f,m=s.junta(); m=list(m); p=list(s.p); s.poe(v*[1,-1,1],n*[1,-1,1],f[:,::-1]-0,m[0],uv); s.m[len(f):]=list(m); s.p=[a+'_e' for a in p]+[a+'_d' for a in p]
++def _laco(q,guarda=True):
++    """pontos do contorno que ficam dentro de um laço curto (o contorno cruza a si mesmo); guarda: poupa o ponto da quina, para ela não virar chanfro"""
++    from shapely import STRtree, linestrings
++    n=len(q); L=linestrings(np.stack([q,np.roll(q,-1,0)],1)); a,b=STRtree(L).query(L,predicate='intersects'); m=np.zeros(n,bool); viva=[]
++    for i,j in zip(a,b):
++        if j-i<2 or (i==0 and j==n-1): continue
++        if j-i<=n-(j-i): k=np.arange(i+1,j+1)
++        else: k=np.r_[np.arange(j+1,n),np.arange(0,i+1)]
++        if len(k)<n*.25 and (len(k)<3 or Polygon(q[k]).area<2e-4): m[k]=True; viva.append(k)          # laço grande é pedaço de chapa, não sobra
++    if guarda is not True and guarda is not False:
++        d=guarda-np.roll(guarda,1,0); d/=np.maximum(np.linalg.norm(d,axis=1,keepdims=True),1e-9); giro=1-np.sum(d*np.roll(d,-1,0),1)
++        for k in viva:
++            u=k[np.argmax(giro[k])]
++            if giro[u]>.12 and len(k)>1: m[u]=False
++    return m
+ def painel(C,ch,pol,M,mat,vao=.0018,passo=.03,dobra=.0016,aba=.016,fundo=0.,meio=False,linhas=(),mat_aba=None,f=None,espessura=False,aneis=(.009,.021)):
+     """recorta 'pol' (na carta ch) da superfície, com vão, canto dobrado e aba para dentro. meio=True: encosta em y=0 e será espelhado"""
+     def abre(g,t):
+         g=g.buffer(-t,join_style=2).buffer(t,join_style=2); return g
+-    if not hasattr(pol,'geoms') or len(pol.geoms): pol=abre(pol,max(.0012,(vao+dobra)*.75)).intersection(pol).buffer(0)
++    if not hasattr(pol,'geoms') or len(pol.geoms): pol=abre(pol,max(.0012,(vao+dobra)*(1.05 if dobra<.004 else .75))).intersection(pol).buffer(0)
+     lista=[g for g in (pol.geoms if hasattr(pol,'geoms') else [pol]) if g.geom_type=='Polygon']
+     for g in lista:
+         if g.area<2e-5: continue
+@@ -144,18 +159,24 @@
+         q0=C.volta(ch,t+de*.004); dentro=np.mean([g.contains(Point(a)) for a in q0[::max(1,len(q0)//40)]]); sg=1. if dentro>.5 else -1.
+         rs=[]; segs=[]; pts=[]; k=0
+         for p3 in an:
+-            nn=C.n(p3); ta=np.roll(p3,-1,0)-np.roll(p3,1,0); ta/=np.maximum(np.linalg.norm(ta,axis=1,keepdims=True),1e-9); de=np.cross(nn,ta)*sg
+-            cen=(np.abs(p3[:,1])<1e-3) if meio else np.zeros(len(p3),bool)
+-            off=np.where(cen,0,1.)[:,None]
+-            if meio: de=np.where((np.abs(p3[:,1:2])<2e-3)&~cen[:,None],de*[1,0,1],de)
+-            def anel(d,h):
+-                q=p3+de*(vao+d)*off
+-                if meio: q[cen,1]=0
+-                q=C.vai(ch,C.volta(ch,q)); 
+-                if meio: q[cen,1]=0
+-                m=C.n(q); return q,m,h
+-            e0,m0,_=anel(dobra,0)
+-            q2=C.volta(ch,e0); rs.append((p3,e0,m0,de,cen,off)); n=len(q2); pts.append(q2); segs.append(np.stack([np.arange(n),(np.arange(n)+1)%n],-1)+k); k+=n
++          p0=p3
++          for volta_ in range(18):                      # o recuo cria laço em canto fechado: tira os pontos do laço e refaz, sem perder o vão
++              nn=C.n(p3); ta=np.roll(p3,-1,0)-np.roll(p3,1,0); ta/=np.maximum(np.linalg.norm(ta,axis=1,keepdims=True),1e-9); de=np.cross(nn,ta)*sg
++              cen=(np.abs(p3[:,1])<1e-3) if meio else np.zeros(len(p3),bool)
++              off=np.where(cen,0,1.)[:,None]
++              if meio: de=np.where((np.abs(p3[:,1:2])<2e-3)&~cen[:,None],de*[1,0,1],de)
++              def anel(d,h):
++                  q=p3+de*(vao+d)*off
++                  if meio: q[cen,1]=0
++                  q=C.vai(ch,C.volta(ch,q)); 
++                  if meio: q[cen,1]=0
++                  m=C.n(q); return q,m,h
++              e0,m0,_=anel(dobra,0)
++              ruim=_laco(C.volta(ch,e0),p3 if volta_<8 else False)&~cen
++              if not ruim.any() or (~ruim).sum()<6: break
++              p3=p3[~ruim] if volta_<16 and (~ruim).sum()>len(p0)*.6 else p0
++              if p3 is p0 and volta_>16: break
++          q2=C.volta(ch,e0); rs.append((p3,e0,m0,de,cen,off)); n=len(q2); pts.append(q2); segs.append(np.stack([np.arange(n),(np.arange(n)+1)%n],-1)+k); k+=n
+         bor=np.vstack(pts); region=Polygon(pts[0],[a for a in pts[1:]])
+         if not region.is_valid:                         # laço no contorno: usa o recorte sem recuo
+             from shapely.validation import explain_validity
