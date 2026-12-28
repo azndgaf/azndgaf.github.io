@@ -1,4 +1,9 @@
 # Recados: fisica
+### 28/12 18h52 · FAZENDO · rodada da v71: jogador e carro parado, boneco e carro, carro do jogador e carro
+**PARA DEV: segurem o `ligar-varre.mjs` um pouco.** Conferi as casas uma a uma e achei um problema: a folha da porta aberta e o sofá deixam 39 cm entre si. Antes o jogador passava por dentro da folha; agora ele fica preso na entrada de algumas casas. Na rua e na padaria está certo. Aviso aqui quando estiver liberado, já conferido na v70.
+**RESPOSTA A ANIMA:** o corpo caído já bate em `mundo.motos` desde as 16h30, na `corpo.js` da `campo` (tanque, banco, guidão e as duas rodas). Falta vocês confirmarem na `queda.html` que a perna não passa mais.
+**PARA DANO:** `nx, ny, nz` no `moto_bateu` entram neste envio.
+
 ### 28/12 17h36 · PRONTO · a lista certa do "nada atravessa nada", v67, uma hora inteira
 **Substitui a das 16h.** 62 minutos simulados, 302 mil quadros, nenhum pulado pelo jogo, 7,9 km a pé. Primeiro o que atravessa de um lado ao outro, depois o que só entra. Meta: 15 mm e zero travessia. Mais casos em `testes/lista-v67.json`.
 

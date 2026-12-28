@@ -1,5 +1,5 @@
 // Põe o jogador varrido no jogo. Uso: node ligar-varre.mjs PASTA/paulista        (rode depois do encaixa.mjs; roda duas vezes sem estragar)
-// Troca três pedaços de js/main.js e copia varre.js como js/f_varre.js. Se algum pedaço mudou, não escreve nada e diz qual.
+// Troca quatro pedaços de js/main.js e um de obra/js/casas.js, e copia varre.js como js/f_varre.js. Se algum pedaço mudou, não escreve nada e diz qual.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; const P = process.argv[2]; if (!P) throw new Error('diga a pasta do jogo'); const f = path.join(P, 'js/main.js'); let s = fs.readFileSync(f, 'utf8'); if (s.includes('f_varre.js')){ fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'varre.js'), path.join(P, 'js/f_varre.js')); console.log('já estava ligado; varre.js atualizado'); process.exit(0); }
 const V = (s.match(/\?v=(\d+)/) || [])[1], troca = (a, b, o) => { if (s.split(a).length !== 2){ console.error('NADA FOI ESCRITO. Não achei: ' + o); process.exit(1); } s = s.replace(a, () => b); };
 troca("import * as ABRE from ", `import { Varre } from './f_varre.js?v=${V}'; import * as ABRE from `, 'o import da abertura');
@@ -7,4 +7,6 @@ troca('const keys = {}, vel = new THREE.Vector3();', `const keys = {}, vel = new
 // a pé, o caminho do quadro é varrido contra parede, tronco, carro e cômodo (campo/fisica/varre.js)
 function andaVarrido(dt){ const z = Math.floor(P.x / 40) * 1000 + Math.floor(P.z / 40); if (z !== varreZ){ varreZ = z; varre.refaz(); } return varre.anda(P, vel, dt, { carros: varre.perto(life.vehicles, P, infoCarro, rumoCarro), extra: augusta ? empurraP : null }); }`, 'const keys / vel');
 troca('P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false); if (augusta && !fly) augusta.empurra(P);', 'andaVarrido(dt);', 'o passo a pé'); troca('if (q >= 0){ collide(P, false);', 'if (q >= 0){ andaVarrido(0);', 'o empurrão depois do esbarrão');
+// nas casas, a folha da porta aberta e o sofá deixam 39 cm: antes o jogador passava por dentro da folha. Enquanto o móvel não sai do caminho, o corpo passa de lado (18 cm de raio em vez de 22)
+const fc = path.join(P, 'obra/js/casas.js'); if (fs.existsSync(fc)){ const c = fs.readFileSync(fc, 'utf8'), v = 'casa.empurra(a, b, .22)'; if (c.split(v).length !== 2){ console.error('NADA FOI ESCRITO. Não achei em obra/js/casas.js: ' + v); process.exit(1); } fs.writeFileSync(fc, c.replace(v, 'casa.empurra(a, b, .18)')); }
 fs.writeFileSync(f, s); fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'varre.js'), path.join(P, 'js/f_varre.js')); console.log('jogador varrido ligado');
