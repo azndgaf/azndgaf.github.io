@@ -1,5 +1,9 @@
 # O engasgo ao acelerar (28/12)
 
+**Situação na v65:** o Dev achou o mesmo culpado 1 e já consertou. O `--engasgo` ficou só com os culpados 2 e 3, que continuam na v65. As tabelas de antes e depois abaixo são da v64 e da v66 montada sobre ela, com os três consertos juntos.
+
+Na v65, com `masp=novo`, andando sem bater: 12,7 ms de média sem o `--engasgo` e 13,1 com ele, isto é, **nenhum ganho no andar liso**. Nas rodadas com batida, o pior quadro foi 249 ms sem (6 pancadas) e 204 com (4 pancadas): ganho pequeno, com uma rodada de cada. O material do MASP ainda nascia de novo na imagem (1,9 s) e com o conserto deixa de nascer, mas o véu de carga da v65 pode já esconder essa travada: no teste do atropelamento o pior quadro ficou igual (2,4 s, logo depois de entrar).
+
 Medido aqui no processador, sem placa de vídeo e com o desenho desligado: é o tempo de JavaScript por quadro, não quadros por segundo da RTX 2060. Mesma reta, 20 s de pé no fundo, câmera de fora.
 
 | Culpado | Onde | O que faz | Custo |

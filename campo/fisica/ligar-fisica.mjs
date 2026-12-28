@@ -1,10 +1,10 @@
 // Encaixa a física de hoje no jogo com um comando. Confere tudo antes; se um trecho mudou, diz qual e não grava NADA.
 //   node campo/fisica/ligar-fisica.mjs PASTA/paulista              grava
 //   node campo/fisica/ligar-fisica.mjs PASTA/paulista --ver        só confere
-//   ... --engasgo      também conserta o engasgo ao acelerar (mexe em paineis.js, cheio.js, main.js e obra/js/carga.js, que não são da Física: só com o sim do Dev)
+//   ... --engasgo      também conserta o engasgo ao acelerar (mexe em cheio.js e obra/js/carga.js, que não são da Física: só com o sim do Dev)
 //   ... --por-cima     copia mesmo se alguém tiver mexido num f_*.js no jogo
 // O que faz: 1) js/f_*.js com os módulos de hoje (corpo.js com encosta.js, masp.js); 2) assets/carros/fisica.json com a calibração e o jeito de cada carro;
-// 3) com ?masp=novo, e só com ele: rampas, esquinas e balizadores do MASP. Pode rodar antes ou depois de ligar.mjs (Luz) e ligar-masp.mjs (Obra), e quantas vezes quiser.
+// 3) com o MASP novo ligado, e só com ele: rampas, esquinas e balizadores do MASP. Pode rodar antes ou depois de ligar.mjs (Luz) e ligar-masp.mjs (Obra), e quantas vezes quiser.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { infoDoPronto } from './pronto.js'; import { ficha } from './fichas.js';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), arg = process.argv.slice(2), P = path.resolve(arg.find((a) => !a.startsWith('--')) || 'paulista'), VER = arg.includes('--ver'), falta = [], sai = new Map(), avisos = [];
 const le = (f) => { if (sai.has(f)) return sai.get(f); try { return fs.readFileSync(path.join(P, f), 'utf8'); } catch { return null; } };
@@ -39,16 +39,13 @@ let ALTURA = null; export const ligaAltura = (f) => { ALTURA = f; };
 export function groundH(x, z){ const y = groundH0(x, z); return ALTURA ? ALTURA(x, z, y) : y; }
 function groundH0(x, z){
 `);
-troca('js/main.js', 'começo da cena (makeAtmosphere)', '__maspFisica', /^const atmos = makeAtmosphere\(/m, (m) => `// física do MASP novo (campo/fisica/masp.js): só quando a Obra ligou o trecho (?masp=novo)
+troca('js/main.js', 'começo da cena (makeAtmosphere)', '__maspFisica', /^const atmos = makeAtmosphere\(/m, (m) => `// física do MASP novo (campo/fisica/masp.js): só quando o MASP novo está ligado
 if (window.__limpou){ const [F, S] = await Promise.all([import('./f_masp.js?v=${V}'), import('./shared.js?v=${V}')]); S.boxes.push(...F.caixasDoMasp([])); S.ligaAltura(F.alturaMasp); window.__maspFisica = F; }
 ` + m);
 troca('js/dirigir.js', 'chão do carro (troncos, em monta())', '__maspFisica', /^    for \(const t of trees\) mundo\.cilindro\(/m, (m) => `    if (window.__maspFisica && mundo.fis) window.__maspFisica.poeMasp(mundo.fis.ter);      // rampas e esquinas redondas do MASP novo\n` + m);
 
 // ---- opcional: o engasgo ao acelerar. Medidas em campo/fisica/ENGASGO.md
 if (arg.includes('--engasgo')){
-  troca('js/main.js', 'painel do carro', 'dirigir.noBanco && (painelT', 'if (life.cars && life.cars.cheios.length && (painelT -= dt) <= 0){', () => 'if (life.cars && life.cars.cheios.length && dirigir.noBanco && (painelT -= dt) <= 0){');      // de fora ninguém lê o ponteiro
-  troca('js/paineis.js', 'tamanho do mostrador', 'lo.longe ? 512 : 1024', 'lo.longe ? 512 : 1600', () => 'lo.longe ? 512 : 1024');
-  troca('js/paineis.js', 'envio do mostrador', 'this.apagada', 'this.cor.needsUpdate = this.luz.needsUpdate = true;', () => 'this.cor.needsUpdate = true; if (aceso || e.avisos.length || !this.apagada) this.luz.needsUpdate = true; this.apagada = !aceso && !e.avisos.length;');      // de dia, sem aviso, a imagem de luz é toda preta: não reenvia
   // cada peça do carro detalhado refazia a conta do tamanho da malha INTEIRA (73 mil vértices, 2 ms, umas 60 peças por pancada). O tamanho é um só; amassar mexe no máximo 35 cm
   troca('js/cheio.js', 'peças do carro detalhado', 'g.boundingSphere = D.geo.boundingSphere', 'g.setIndex(new THREE.BufferAttribute(I, 1)); return g; };', () => 'g.setIndex(new THREE.BufferAttribute(I, 1)); if (!D.geo.boundingSphere) D.geo.computeBoundingSphere(); g.boundingSphere = D.geo.boundingSphere; return g; };');
   // MASP novo: o aquecimento compilava para a tela, e o jogo desenha numa imagem interna; o material nascia de novo no primeiro quadro em que o museu aparecia (2,1 s). Rode por último: ligar-masp.mjs copia a pasta obra/ de novo

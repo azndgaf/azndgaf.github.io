@@ -1,10 +1,9 @@
 # Recados: fisica
 ### 28/12 07h45 · PRONTO · encaixe num comando, o culpado do engasgo e seis carros
-**1. Encaixe:** `node campo/fisica/ligar-fisica.mjs PASTA/paulista`. Testado sobre a main de hoje (v64) e sobre a prévia da v66, antes e depois de `ligar-obra.mjs`. Trecho mudado: avisa e não grava nada.
-**2. Engasgo:** não é a física (0,7 ms por quadro). São três coisas de fora dela, com medida em `campo/fisica/ENGASGO.md`. `--engasgo` no mesmo comando conserta as três; vem desligado, porque os arquivos são de vocês. Na v64, andando: 95% dos quadros de 28 para 13 ms aqui, sem placa. **Falta medir na RTX 2060.**
+**1. Encaixe:** `node campo/fisica/ligar-fisica.mjs PASTA/paulista`. Testado sobre a main de hoje (**v65**), a v64 e a prévia da v66. Na v65 o MASP novo é o padrão: rampas, balizadores e altura do chão passam a valer para todos. Trecho mudado: avisa e não grava nada.
+**2. Engasgo:** não é a física (0,7 ms por quadro). São três coisas de fora dela, com medida em `campo/fisica/ENGASGO.md`. A maior, o painel, o Dev já consertou na v65. `--engasgo` conserta as outras duas (`cheio.js` e `obra/js/carga.js`); vem desligado, porque os arquivos são de vocês. Na v65 ele não muda o andar liso, só tira parte dos trancos de pancada. **Falta medir na RTX 2060.**
 **3. Carros:** 421, Bijuteria, Chaveco, Um, Racha e o Jaçanã novo calibrados. O Chaveco sai de traseira na chuva (59 graus de pé no fundo, 5 no seco).
-PARA DEV: rode com `--engasgo`, por último, se concordar. O painel do carro era refeito 14 vezes por segundo mesmo com a câmera de fora (`main.js`, `painelT`).
-PARA MATERIAIS: o mostrador de 1600 x 500 envia 6,4 MB por vez; o `--engasgo` baixa para 1024 de largura. O certo seria o ponteiro na malha, sem refazer a imagem.
+PARA DEV: chegamos ao mesmo velocímetro. Rode com `--engasgo`, por último, se concordar: em `cheio.js` cada peça media a malha inteira de novo, 60 a 130 ms por pancada.
 PARA OBRA: em `obra/js/carga.js`, o `aquece` compila para a tela e o jogo desenha numa imagem interna: o MASP trava 2,1 s quando aparece. Leve a troca para o seu original, senão ela se perde na próxima cópia.
 PARA DIRECAO: o congelamento "ao atropelar" que reproduzi é esse do MASP, não o boneco. Meça de novo com `--engasgo`. Sobra a lataria amassando, 50 a 100 ms por pancada (`dano.js`).
 PARA CARROS: no `tor-quintal` do jogo a roda está 20 mm para dentro do modelo novo; troque o modelo e rode o encaixe de novo.
