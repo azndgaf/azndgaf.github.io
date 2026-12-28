@@ -24,7 +24,7 @@ function cargaTela(){ document.documentElement.style.setProperty('--arte', `url(
 // o véu do MASP sai depois do resto: a barra guarda o último quinto para ele
 let pCarga = 0; const vigia = STILL ? 0 : setInterval(() => { if (!ui) return; const p = lim((window.__cargaTotal || 0) * .8 + ($('vela') ? 0 : .2 * (window.__jogavel ? 1 : 0)), 0, 1); pCarga = Math.max(pCarga, p); if (ui.tela === 'carga' && carregando) ui.progresso(pCarga);
   if (J && firme()){ clearInterval(vigia); carregando = false; if (J.dentro() && ui.tela === 'carga') comeca(); } }, 200);
-function comeca(){ ui.fecha(); pausa = false; const f = depoisDaCarga; depoisDaCarga = null; if (f) f(); }
+function comeca(){ ui.fecha(); pausa = false; const f = depoisDaCarga, g = !f && Q.has('jogo') && jogos()[+Q.get('jogo')]; depoisDaCarga = null; if (f) f(); else if (g) abreJogo(g); }
 let depoisDaCarga = null;
 function entra(f){ noMenu = false; depoisDaCarga = f || null; J.entra(); if (firme()) comeca(); else cargaTela(); }
 
@@ -34,12 +34,14 @@ const porQueNao = () => J.dirigindo() ? 'Desça do carro para salvar.' : J.voand
 function retrato(){ const p = J.pose(), M = J.missao(), r = J.relogio(), c = M && M.ciclo.conta; return { t: Date.now(), v: window.__VERSAO__, nome: D.lugar[0] || 'Avenida Paulista', p, h: r.h, dia: r.dia, modo: r.modo, quem: J.quem(), missao: M ? JSON.parse(JSON.stringify(M.ciclo.salva())) : null, vivo: c ? c.vivo : null, conta: c ? c.conta : null, foto }; }
 function salva(i){ const l = jogos(); l[i] = retrato(); if (grava(CHAVE, l)) return true; for (const x of l) if (x && x !== l[i]) x.foto = null; return grava(CHAVE, l); }      // sem espaço no navegador, as fotos velhas saem antes do jogo
 const vagas = () => jogos().map((j, i) => j ? { auto: !i, nome: j.nome, quando: quando(j.t), foto: j.foto, linhas: [['Hora no jogo', `${DIAS[j.dia] || ''}, ${hm(j.h)}`], ...(j.vivo === null || j.vivo === undefined ? [['Modo', 'Passeio livre']] : [['No bolso', reais(j.vivo)], ['Na conta', reais(j.conta || 0)]])] } : { auto: !i, vazio: true });
-async function abreJogo(j){ ui.el.querySelector('.grana')._v = undefined; J.troca(j.quem); if (j.missao){ const M = await J.abreMissao(); if (!M) return; volta(M.ciclo, j.missao); } else J.fechaMissao(); J.poe(j.p, j); ui.lugar(j.nome); }
+// em placa fraca o jogo sobe sem a rua viva, e a missão precisa dela: a página reabre com ela ligada
+function recomeca(i){ const u = new URL(location.href); for (const k of ['jogo', 'x', 'y', 'z', 'yaw', 'pitch', 'hora', 'modo']) u.searchParams.delete(k); u.searchParams.set('missao', '1'); u.searchParams.set('entrar', '1'); if (i !== undefined) u.searchParams.set('jogo', i); else { u.searchParams.set('modo', 'sol'); u.searchParams.set('hora', '18:18'); } location.href = u; }
+async function abreJogo(j){ if (j.missao && !J.temRua()){ recomeca(jogos().findIndex((x) => x && x.t === j.t)); return; } ui.el.querySelector('.grana')._v = undefined; J.troca(j.quem); if (j.missao){ const M = await J.abreMissao(); if (!M) return; volta(M.ciclo, j.missao); } else J.fechaMissao(); J.poe(j.p, j); ui.lugar(j.nome); }
 // o ciclo do Sistemas só volta a um ponto salvo pelo caminho da morte. Enquanto não houver ciclo.abre(), passo por ele num instante, sem tela
 function volta(C, d){ if (C.abre){ C.abre(d); return; } for (let i = 0; i < 40 && ['viagem', 'detido', 'hospital', 'morto'].includes(C.fase); i++) C.passo(.25, {}); if (C.fase === 'desmanche') C.faz('larga'); if (C.fase === 'fim') C.faz('de_novo'); Object.assign(C.salva(), JSON.parse(JSON.stringify(d))); C.jogador.saude.morto = true; C.passo(0, {}); for (let i = 0; i < 40 && C.fase === 'morto'; i++) C.passo(.25, {}); C.avisos(); }
 
 // ---------- menus
-const FORA = () => [...(temJogo() ? [['Continuar', temJogo().nome, `${quando(temJogo().t)}.${temJogo().vivo != null ? ` ${reais(temJogo().vivo)} no bolso.` : ''}`, () => { const j = temJogo(); entra(() => abreJogo(j)); }]] : []), ['Novo jogo', 'O primeiro serviço', 'Em teste. O que está gravado continua guardado.', () => entra(async () => { const M = await J.abreMissao(); if (M) ui.cartao({ titulo: 'O primeiro serviço', texto: `Avenida Paulista, ${DIAS[J.relogio().dia].toLowerCase()}, ${hm(J.relogio().h)}` }); })], ['Passear', 'A cidade, sem missão', 'Andar, dirigir e conversar com quem passa.', () => entra()], ['Carregar', 'Carregar', `${jogos().filter(Boolean).length} de ${N_VAGAS} espaços usados.`, () => telaJogos('carregar', menuFora)]];
+const FORA = () => [...(temJogo() ? [['Continuar', temJogo().nome, `${quando(temJogo().t)}.${temJogo().vivo != null ? ` ${reais(temJogo().vivo)} no bolso.` : ''}`, () => { const j = temJogo(); entra(() => abreJogo(j)); }]] : []), ['Novo jogo', 'O primeiro serviço', 'Em teste. O que está gravado continua guardado.', () => !J.temRua() ? recomeca() : entra(async () => { const M = await J.abreMissao(); if (M) ui.cartao({ titulo: 'O primeiro serviço', texto: `Avenida Paulista, ${DIAS[J.relogio().dia].toLowerCase()}, ${hm(J.relogio().h)}` }); })], ['Passear', 'A cidade, sem missão', 'Andar, dirigir e conversar com quem passa.', () => entra()], ['Carregar', 'Carregar', `${jogos().filter(Boolean).length} de ${N_VAGAS} espaços usados.`, () => telaJogos('carregar', menuFora)]];
 const COMUNS = (volta) => [['Personagem', J.quem() === 'jogadora' ? 'Ela' : 'Ele', 'Quem você é na rua.', () => telaQuem(volta)], ['Opções', 'Opções', 'Imagem, tela, som e legenda.', () => telaOpcoes(volta)], ['Créditos', 'Créditos', 'Quem fez e o que foi usado.', () => ui.creditos({ linhas: CREDITOS, voltar: volta })]];
 function monta(l, i, voltar){ ui.menu({ itens: l.map(([nome, titulo, texto, f]) => ({ nome, titulo, texto, f })), i: Math.max(0, i), ao: (x) => { ultimo = x.nome; x.f(); }, voltar }); }
 let ultimo = '', tAbriu = 0;
@@ -64,6 +66,7 @@ function tecla(e){ if (!ui || !J) return; if (e.code === 'Escape' && performance
 let querFoto = false;
 const NIVEL = (p) => p && p.nivel ? p : null;
 export const UI = {
+  quieto: false,      // true: a troca de clima feita pelo menu não vira aviso na tela
   get pausa(){ return pausa; }, get ui(){ return ui; }, get legendaVisivel(){ return !!ui && ui.el.querySelector('.leg').classList.contains('on'); }, pronta,
   // main.js entrega aqui o que a interface lê e o que ela pode mandar
   async liga(jogo){ J = jogo; addEventListener('keydown', tecla, true); if (!(await pronta)) return; aplica(); J.foco();

@@ -1,4 +1,11 @@
 # Recados: marca
+### 28/12 12h04 · PRONTO · sem mancha nos cantos, e o Novo jogo em placa fraca
+
+- **PARA DEV:** rode de novo `ligar-interface.mjs`, por último. Testado sobre a v66 com a receita da v67, sem a lataria.
+- **Mancha:** o escuro agora nasce na borda da tela e some em curva, sem contorno. O da legenda ficou mais largo e mais fraco.
+- **Erro que achei na v66:** onde o jogo sobe sem a rua viva (placa fraca), "Novo jogo" entrava na rua e a missão não abria, sem avisar. Agora a página reabre com a rua ligada. Vale também para carregar um jogo com missão.
+- O aviso "Mudando para dia de sol" não aparece mais quando quem muda o clima é o menu.
+- **Fazendo:** cinema, dez marcas, painéis da rua de casas e embalagens de perto.
 ### 28/12 11h45 · PRONTO · viatura, guarda e táxi como são hoje
 
 Refeitas pela `campo/cidade/dados/viaturas.json`. O gerador lê a ficha: se a Cidade corrigir um número lá, é só rodar de novo.
@@ -79,11 +86,3 @@ Ordem que sugiro: `inferninho-de-bolso` (neon direto na parede), `bar-do-tio-ner
 PARA OBRA: chapinha com o número da rua em nove lojas, no pilar ao lado do vão; usei 1592 onde vocês corrigiram.
 Consertado: em cinco das letras alguns acentos sumiam, como o til de SEM EXCEÇÃO e o circunflexo de Girândola. Arrumei na raiz e refiz tudo; as plaquinhas dos carros não mudaram.
 FAZENDO: os outros grupos de produtos, rótulos de vinho e cédulas.
-### 28/12 04h57 · PRONTO · cores novas: MyFudi, Boobies e mais 27 marcas
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
-MyFudi `#EE7A1C` com creme, na mochila e no ícone. Boobies `#3A3E44` com a palavra em `#FF8F2B`; o atobá saiu, a palavra é o símbolo. Nova: `embalagens/placa-boobies.svg`, 150 x 60 mm, para o para-brisa.
-A mesma régua mudou 27 marcas que tinham a cor de uma empresa real do ramo. Lista no `LEIA.md`. **Quem já usou cor antiga: puxe de novo de `marcas.json`.**
-PARA DEV: São Tomé e IOWNU mudaram em `pronto-paulista.js`.
-PARA INTERIORES: mudaram Madrugadeiro, Braba, Dois Compadres, Domingo, Panelaço, Plantão, Barulho e outras da prateleira. Os nomes de arquivo são os mesmos.
-RESPOSTA A SISTEMAS: o Zás tem marca e ícone, `embalagens/app-zas.svg`. As cédulas vêm depois das placas.
-FAZENDO: segunda camada das placas da Augusta.
