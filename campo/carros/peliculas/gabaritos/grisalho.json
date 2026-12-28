@@ -1,0 +1,72 @@
+{
+ "lado-direito": {
+  "img": "grisalho-lado-direito.webp",
+  "u": [
+   -2.396,
+   2.346
+  ],
+  "v": [
+   0.0,
+   1.431
+  ],
+  "mm_por_px": 2,
+  "eixo_u": "x para a direita (frente do carro à direita)",
+  "eixo_v": "altura"
+ },
+ "lado-esquerdo": {
+  "img": "grisalho-lado-esquerdo.webp",
+  "u": [
+   -2.396,
+   2.346
+  ],
+  "v": [
+   0.0,
+   1.431
+  ],
+  "mm_por_px": 2,
+  "eixo_u": "x para a esquerda (frente do carro à esquerda)",
+  "eixo_v": "altura"
+ },
+ "frente": {
+  "img": "grisalho-frente.webp",
+  "u": [
+   -1.05,
+   1.05
+  ],
+  "v": [
+   0.0,
+   1.431
+  ],
+  "mm_por_px": 2,
+  "eixo_u": "y para a direita (esquerda do carro à direita)",
+  "eixo_v": "altura"
+ },
+ "tras": {
+  "img": "grisalho-tras.webp",
+  "u": [
+   -1.05,
+   1.05
+  ],
+  "v": [
+   0.0,
+   1.431
+  ],
+  "mm_por_px": 2,
+  "eixo_u": "y para a esquerda",
+  "eixo_v": "altura"
+ },
+ "cima": {
+  "img": "grisalho-cima.webp",
+  "u": [
+   -2.396,
+   2.346
+  ],
+  "v": [
+   -1.05,
+   1.05
+  ],
+  "mm_por_px": 2,
+  "eixo_u": "x para a direita (frente à direita)",
+  "eixo_v": "y para cima (esquerda do carro em cima)"
+ }
+}
