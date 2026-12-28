@@ -1,7 +1,7 @@
 // Reflexo de verdade na lataria: uma sonda acompanha a câmera e fotografa a rua e o céu em volta (sem carro, gente nem chuva), uma face por quadro.
 // A direção do reflexo é corrigida pela distância: o carro a 15 m da sonda espelha o prédio que está na frente DELE. Vale para tinta, cromo e vidro de carro.
-import { THREE } from './base.js?v=2612281937';
-import { TX } from './noite.js?v=2612281937';
+import { THREE } from './base.js?v=2612282015';
+import { TX } from './noite.js?v=2612282015';
 const FORA = new Set(['carros', 'pedestres', 'chuva', 'halos']);
 export class Lataria {
   constructor({ renderer, scene, U, lado = 256 }){

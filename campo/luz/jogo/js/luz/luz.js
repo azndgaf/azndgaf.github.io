@@ -1,23 +1,23 @@
 // Ponto único de entrada da luz: junta céu, sombra, sondas, noite e revelação. O jogo só fala com este arquivo.
-import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=2612281937';
-import { Fumaca } from './fumaca.js?v=2612281937';
-import { Neblina } from './neblina.js?v=2612281937';
-import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=2612281937';
-import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=2612281937';
-import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=2612281937';
-import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=2612281937';
-import { Revelacao, tomDe } from './cor.js?v=2612281937';
-import { Mapa } from './mapa.js?v=2612281937';
-import { Assado } from './assado.js?v=2612281937';
-import { Lataria } from './lataria.js?v=2612281937';
+import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=2612282015';
+import { Fumaca } from './fumaca.js?v=2612282015';
+import { Neblina } from './neblina.js?v=2612282015';
+import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=2612282015';
+import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=2612282015';
+import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=2612282015';
+import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=2612282015';
+import { Revelacao, tomDe } from './cor.js?v=2612282015';
+import { Mapa } from './mapa.js?v=2612282015';
+import { Assado } from './assado.js?v=2612282015';
+import { Lataria } from './lataria.js?v=2612282015';
 const SC = new THREE.Color();
-import * as ASTRO from './astro.js?v=2612281937';
+import * as ASTRO from './astro.js?v=2612282015';
 export { ASTRO, QUALIDADES };
-export * from './noite.js?v=2612281937';
-export * from './pedir.js?v=2612281937';
+export * from './noite.js?v=2612282015';
+export * from './pedir.js?v=2612282015';
 
 // uniforms que todo material da cidade recebe (junto dos que ele já tem: uSunDir, uSunCol, uAmb, uLampOn, uDay)
-export const ULUZ = { ...uniformesSombra(), ...uniformesNoite(), ...uniformesSonda(), ...uniformesNuvemRua() };
+export const ULUZ = { uFsN: { value: 0 }, uFsA: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFsB: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFsR: { value: [0, 1, 2].map(() => new THREE.Vector2()) }, ...uniformesSombra(), ...uniformesNoite(), ...uniformesSonda(), ...uniformesNuvemRua() };
 // Trecho de GLSL que substitui o LAMP do shared.js. Mantém os nomes antigos (sunLight, sunShadow, lampLight, lampGlow, vitrineLight, parkLight), então nenhum shader precisa ser reescrito.
 export const GLSL_LUZ = /* glsl */`
 precision highp sampler3D;
@@ -26,7 +26,10 @@ const vec3 LAMP_COL = vec3(0.93, 0.97, 1.0);
 uniform float uLampOn, uDay; uniform vec3 uSunDir, uSunCol, uAmb;
 ${GLSL_SOMBRA}${GLSL_NOITE}${GLSL_SONDA}${GLSL_NUVEM_RUA}
 vec3 sunLight(vec3 N){ return uSunCol*max(dot(N, uSunDir), 0.); }
-float sunShadow(vec3 w, vec3 N){ if(uSunDir.y < -.02) return 1.; return sombraSol(w, N)*nuvemSombra(w); }
+// sombra da coluna de fumaça: do ponto ao sol, quanto passa perto do eixo dela. Sem fumaça, um teste só
+uniform int uFsN; uniform vec4 uFsA[3], uFsB[3]; uniform vec2 uFsR[3];
+float sombraFumaca(vec3 w){ float s = 0.; for(int i = 0; i < 3; i++){ if(i >= uFsN) break; vec3 a = uFsA[i].xyz, e = uFsB[i].xyz - a, d = uSunDir, r = a - w; if(dot(r.xz, r.xz) > 900.) continue; float b = dot(d, e), ee = dot(e, e), dn = max(ee - b*b, 1e-3), k = clamp((b*dot(d, r) - dot(e, r))/dn, 0., 1.), t = max(dot(a + e*k - w, d), 0.); vec3 q = a + e*k - w - d*t; float R = mix(uFsR[i].x, uFsR[i].y, k), m = dot(q, q)/(R*R); s += uFsA[i].w*exp(-m*1.6)*(.72 + .28*sin(k*17. - uFsB[i].w + q.x*2.)); } return exp(-s); }
+float sunShadow(vec3 w, vec3 N){ if(uSunDir.y < -.02) return 1.; float s = sombraSol(w, N)*nuvemSombra(w); if(uFsN > 0 && s > .01) s *= sombraFumaca(w); return s; }
 float sunShadow(vec3 w){ return sunShadow(w, uSunDir*.8); }
 vec3 lampLight(vec3 P, vec3 N){ return luzes(P, N, 1.); }
 vec3 lampGlow(vec3 P){ return luzesNoAr(P); }
@@ -70,6 +73,7 @@ export class Luz {
     this.rel.mede('ceu', () => this.ceu.update(c, e, dt, t, tudo)); this.rel.mede('sombra', () => this.sombra.update(c, sd, solVe > .02 ? Math.min(1, solVe * 1.5) : 0, t, tudo));
     if (this.sujo && this.pronta){ this.sujo = false; this.lista = this.base.concat(...this.donos.values()); this.noite.assa(this.lista); if (this.noite.cheias) console.warn(`Luz: ${this.noite.cheias} casas de 8 m com mais de 16 luzes paradas; as mais fracas dali não entram`); }
     const trocou = this.escolheTrecho(tudo); if (this.ass){ const nt = this.ass.j.lampadas ? 1 : 1 - Math.min(1, U.lampOn.value * 1.5); ULUZ.uAs0.value.w = this.semAssado ? 0 : nt; if (nt > .003 && !this.semAssado) this.rel.mede('assado', () => this.ass.passo(sd, SC.copy(U.sunCol.value).multiplyScalar(solVe > .02 ? 1 : 0), U.amb.value, U.lampOn.value, trocou)); }
+    { const S = this.fumaca.viva ? this.fumaca.sombras : [], n = ULUZ.uFsN.value = sd.y > .02 ? Math.min(3, S.length) : 0; for (let i = 0; i < n; i++){ const s = S[i]; ULUZ.uFsA.value[i].set(s.x, s.y, s.z, s.k); ULUZ.uFsB.value[i].set(s.tx, s.ty, s.tz, t * 1.7 % 6283); ULUZ.uFsR.value[i].set(s.r0, s.r1); } }
     if (this.fumaca.viva){ this.fumaca.passo(dt, t); const n = this.scene.fog; this.revela.nev = n ? { r: n.color.r, g: n.color.g, b: n.color.b, d: Math.min(n.density, .004) } : null; }
     else if (!this.fumaca.quente && this.pronta && (this.espFum = (this.espFum || 0) + dt) > 12) this.fumaca.aquece().catch(() => {});
     { const Q = this.fumaca.viva ? this.fumaca.luzes.concat(this.cena) : this.cena, D = (l) => (l.x - c.position.x) ** 2 + (l.z - c.position.z) ** 2; if (Q.length > 6) Q.sort((a, b) => D(a) - D(b)); const n = ULUZ.uFoN.value = Math.min(6, Q.length); for (let i = 0; i < n; i++){ const l = Q[i]; ULUZ.uFoP.value[i].set(l.x, l.y, l.z, l.alc); ULUZ.uFoC.value[i].set(...l.cor, l.mole ?? 1); } }

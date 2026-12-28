@@ -1,9 +1,9 @@
 // Revelação: oclusão e rebatida de tela, raios de sol, realce suave, exposição automática lenta com limites, curva de cinema única, preto com cor e grão discreto.
 // Entra no EffectComposer no lugar do limitador, do bloom, do passe de efeitos e do OutputPass. Sai pronto para o SMAA.
-import { THREE, passe, pinta, alvo } from './base.js?v=2612281937';
-import { Foco } from './foco.js?v=2612281937';
-import { matTela, matReflexo } from './rebatida.js?v=2612281937';
-import { GLSL_SOMBRA } from './sombra.js?v=2612281937';
+import { THREE, passe, pinta, alvo } from './base.js?v=2612282015';
+import { Foco } from './foco.js?v=2612282015';
+import { matTela, matReflexo } from './rebatida.js?v=2612282015';
+import { GLSL_SOMBRA } from './sombra.js?v=2612282015';
 
 const NAN = 'vec3 limpa(vec3 c){ uvec3 bt = floatBitsToUint(c) & 0x7fffffffu; if(any(greaterThanEqual(bt, uvec3(0x7f800000u)))) return vec3(0.); return clamp(c, 0., 60.); }';
 // tom de cada hora: contraste, saturação, cor das sombras, cor das luzes, chave (quanto de cinza médio a exposição procura) e limites da exposição

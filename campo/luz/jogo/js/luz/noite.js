@@ -2,7 +2,7 @@
 // Cada ponto da imagem só soma as luzes da sua casa da grade (16 fixas e 12 que andam, no máximo), haja 50 ou 900 na rua.
 // Não atravessa parede: cada luz fixa guarda, em 64 direções, a distância até a primeira parede (tirada do mapa de alturas).
 // Não pisca: a luz que anda entra e sai com peso contínuo; a última da lista tem sempre peso zero.
-import { THREE } from './base.js?v=2612281937';
+import { THREE } from './base.js?v=2612282015';
 
 export const L = 512, CASA = 8, SF = 16, SV = 12, TX = (SF + SV) / 4, NF = 960, NV = 64, DIRS = 64;       // largura da textura, casa da grade, lugares fixos e vivos por casa, luzes fixas e vivas
 export const uniformesNoite = () => ({ tLuz: { value: null }, uG: { value: new THREE.Vector4(-360, -160, 165, 30) }, uGl: { value: new THREE.Vector4() }, uNoiteOn: { value: 1 }, uCabP: { value: new THREE.Vector4() }, uCabD: { value: new THREE.Vector4(1, 0, .5, -1.7) }, uCabH: { value: new THREE.Vector4(1.4, .95, .74, 1.05) }, uPoA: { value: new THREE.Vector4() }, uPoN: { value: new THREE.Vector4(1, 0, 1, 2.3) }, uPoC: { value: new THREE.Vector4() }, uFoN: { value: 0 }, uFoP: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, uFoC: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } });
