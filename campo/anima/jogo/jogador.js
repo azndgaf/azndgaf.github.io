@@ -4,7 +4,7 @@ import { fazCorpo as fazCorpo0 } from '../corpo.js?v=__V__';
 import { groundH } from '../shared.js?v=__V__';
 import * as THREE from 'three';
 import { Ator } from './anima.js?v=__V__';
-import { abrePerto, LIGADA } from './jogo.js?v=__V__';
+import { abrePerto, LIGADA } from './jogo.js?v=__V__'; export { LIGADA };
 const volta = (a) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI, lim = (x, a, b) => Math.max(a, Math.min(b, x)), V3 = THREE.Vector3;
 export async function fazCorpo(scene, quem){
   const B = await fazCorpo0(scene, quem); if (!LIGADA) return B; let banco = null; try { banco = await abrePerto(); } catch (e){ console.warn('O corpo do jogador segue com a animação de antes:', e); return B; }
@@ -12,13 +12,13 @@ export async function fazCorpo(scene, quem){
   const ator = new Ator(rig, banco, { sexo: quem === 'jogadora' ? 'f' : 'm', jeito: 'firme', idade: 29, semente: 21, chao: groundH }), mira = new V3(), est = B.est, sobra = new V3(); let nasceu = false, rumoQ = 0, jeito = null;
   // o corpo do jogador é o que mais se vê: trejeito pequeno, passada do clipe
   Object.assign(ator.trej, { tronco: 1.5, ombro: 0, giro: 0, pe: 2, passada: 1, braco: 1 });
-  const corpo = { ...B, ator, banco, rig, est, preso: false, encara: null, get visivel(){ return rig.visible; },
+  const corpo = { ...B, ator, banco, rig, est, preso: false, encara: null, fixa: null, get visivel(){ return rig.visible; },
     mostra(on, primeira){ if (corpo.dono) return; B.mostra(on, primeira); }, reflexo: B.reflexo, osso: B.osso, forca: (on, primeira) => B.mostra(on, primeira),
     reage: (n, o) => !corpo.preso && ator.reage(n, o),
     passo(dt, x, y, z, vx, vz, encara, olhar, primeira){
       if (corpo.preso || !(dt > 0)) return; dt = Math.min(dt, .1); const v = Math.hypot(vx, vz), fr = volta(olhar + Math.PI); est.v += (v - est.v) * Math.min(1, dt * 12); if (est.y === null || Math.abs(y - est.y) > 1.2) est.y = y; est.y += (y - est.y) * Math.min(1, dt * 14);
       if (!nasceu || Math.hypot(rig.position.x - x, rig.position.z - z) > 1.6 || est.rumo !== rumoQ){ ator.muda(x, est.y, z, nasceu ? est.rumo : fr); ator.temTela = false; ator.acao = null; sobra.set(0, 0, 0); nasceu = true; }
-      const q = primeira ? 'parado_solto' : null; if (q !== jeito){ jeito = q; if (!ator.acao) ator.fica(q, .5); }      // na primeira pessoa ninguém coça o rosto na frente da câmera
+      const q = corpo.fixa || (primeira ? 'parado_solto' : null); if (q !== jeito && !ator.acao){ jeito = q; ator.fica(q, .3); }      // na primeira pessoa ninguém coça o rosto na frente da câmera
       // primeira pessoa: o tronco segue o olhar, as pernas viram até 60 graus para o lado do passo, e andar de costas roda a passada ao contrário
       let rumo, sent = 1; if (primeira && v > .2){ let df = volta(Math.atan2(vx, vz) - fr); if (Math.abs(df) > 1.75){ sent = -1; df = volta(df + Math.PI); } rumo = volta(fr + lim(df * .75, -1.05, 1.05)); }
       const rec = primeira ? .17 + .05 * Math.min(1, est.v / 5) : 0, X = x - Math.sin(fr) * rec + sobra.x, Z = z - Math.cos(fr) * rec + sobra.z;
