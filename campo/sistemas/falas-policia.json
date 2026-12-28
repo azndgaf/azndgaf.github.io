@@ -1,0 +1,233 @@
+{
+ "sobre": "Falas dos sistemas (polícia, 190, 192, 193, socorro, trânsito, carro tomado, comércio). Textos originais, sem marca, pessoa ou clube real e sem ofensa por cor, origem, sexo, orientação, religião, deficiência ou condição social. A chave de dentro é o evento ou a reação que o módulo devolve.",
+ "falas_total": 117,
+ "letras": 3517,
+ "credito_estimado": 1547,
+ "falas": {
+  "policial": {
+   "parado": [
+    "Parado aí! Mão onde eu veja!",
+    "Ô, para! Para agora!",
+    "Polícia! Encosta na parede!",
+    "Não corre não, que é pior."
+   ],
+   "sai_do_carro": [
+    "Desliga o carro e desce devagar.",
+    "Mão pra fora da janela! Agora!",
+    "Desce do veículo, cidadão."
+   ],
+   "larga_a_arma": [
+    "Larga a arma! Larga!",
+    "Põe no chão! Devagar!",
+    "Solta isso e deita no chão!"
+   ],
+   "revista": [
+    "Documento, por favor.",
+    "Vira de costas. De onde o senhor tá vindo?",
+    "Fica tranquilo que é rapidinho."
+   ],
+   "liberado": [
+    "Tá liberado. A descrição batia, desculpa o incômodo.",
+    "Não é ele, não. Pode ir, bom dia.",
+    "Foi engano. Obrigado pela paciência."
+   ],
+   "preso": [
+    "Acabou. Você tá preso.",
+    "Tem direito de ficar calado. Aproveita.",
+    "Põe na viatura. Cuidado com a cabeça."
+   ],
+   "perdeu": [
+    "Perdi de vista! Perdi!",
+    "Sumiu na esquina. Alguém viu?",
+    "Fecha a quadra, ele tá por aqui."
+   ],
+   "radio": [
+    "Central, em perseguição, solicito apoio.",
+    "Indivíduo a pé, sentido Consolação.",
+    "Negativo no local. Vamos rodar a área.",
+    "Copiado. Chegando em dois minutos.",
+    "Fecha a rua de baixo que eu fecho a de cima."
+   ],
+   "patrulha": [
+    "Boa tarde. Tudo certo por aqui?",
+    "Moço, o celular no bolso, hein.",
+    "Pode seguir, pode seguir."
+   ],
+   "testemunha": [
+    "Calma. Respira e me conta como ele era.",
+    "Pra que lado ele foi?",
+    "Fica aqui que a gente resolve."
+   ]
+  },
+  "atendente_190": {
+   "atende": [
+    "Emergência, qual é a ocorrência?",
+    "Polícia, pode falar."
+   ],
+   "pergunta": [
+    "Ele tá armado?",
+    "Consegue descrever a roupa?",
+    "Viu a placa do carro?",
+    "Qual a altura da avenida, mais ou menos?"
+   ],
+   "fecha": [
+    "Viatura a caminho. Fica num lugar seguro.",
+    "Registrado. Não chega perto dele.",
+    "Entendi. Já mandei pra equipe."
+   ],
+   "trote": [
+    "Senhor, essa linha é pra emergência."
+   ]
+  },
+  "atendente_192": {
+   "atende": [
+    "Emergência médica, o que aconteceu?"
+   ],
+   "pergunta": [
+    "A pessoa tá respirando?",
+    "Tá sangrando muito?"
+   ],
+   "orienta": [
+    "Não mexe nela. A ambulância já saiu.",
+    "Fica do lado e me avisa se mudar."
+   ]
+  },
+  "atendente_193": {
+   "atende": [
+    "Bombeiros, qual a emergência?"
+   ],
+   "pergunta": [
+    "Tem alguém preso?",
+    "Tá saindo fumaça?"
+   ],
+   "orienta": [
+    "Afasta todo mundo. Estamos indo."
+   ]
+  },
+  "socorrista": {
+   "chega": [
+    "Dá espaço, gente. Dá espaço.",
+    "Tá me ouvindo? Qual o seu nome?"
+   ],
+   "leva": [
+    "Vamos levar. Um, dois, três.",
+    "Tá estável. Bora."
+   ]
+  },
+  "testemunha_ligando": {
+   "comeca": [
+    "Alô, acabou de ter um roubo aqui na avenida.",
+    "Moça, tem um cara batendo no outro aqui.",
+    "Ouvi tiro. Foi tiro, tenho certeza."
+   ],
+   "descreve": [
+    "Tava de moletom, saiu correndo.",
+    "Entrou num carro prata, não peguei a placa toda.",
+    "Não deu pra ver o rosto, tava longe."
+   ],
+   "nervosa": [
+    "Manda alguém logo, pelo amor de Deus.",
+    "Ele tá olhando pra cá, vou desligar."
+   ]
+  },
+  "transito": {
+   "troca_telefone": [
+    "Foi só a lanterna. Anota meu número.",
+    "Tá tudo bem? Desculpa, eu me distraí.",
+    "Tira foto da placa e a gente resolve.",
+    "Encosta ali pra não parar a rua."
+   ],
+   "bate_boca": [
+    "Você não olha pra frente, não?",
+    "Eu tava parado! Parado!",
+    "Freou do nada, queria o quê?",
+    "E quem vai pagar isso aqui?",
+    "Tava no celular que eu vi."
+   ],
+   "bate_boca_forte": [
+    "Aprendeu a dirigir onde, hein?",
+    "Sai do carro! Sai do carro, vai!",
+    "Acabei de tirar da oficina, meu!",
+    "Não grita comigo que eu não sou seu filho."
+   ],
+   "empurra": [
+    "Não encosta em mim!",
+    "Tira a mão! Tira a mão!",
+    "Segura ele, gente, segura!"
+   ],
+   "ajuda": [
+    "Não se mexe, já chamei a ambulância.",
+    "Tá me escutando? Fala comigo.",
+    "Alguém liga pro 192!"
+   ],
+   "motoboy_fechada": [
+    "Olha o retrovisor, ô!",
+    "Quase me matou, tio!",
+    "Seta serve pra quê, parceiro?"
+   ],
+   "farol": [
+    "Abriu, meu filho!",
+    "Vai, tartaruga!",
+    "Tá esperando ficar mais verde?"
+   ],
+   "tiozinho": [
+    "Calma que ninguém vai tirar o pai da forca.",
+    "Buzina mais, vai ver que anda."
+   ]
+  },
+  "vitima_carro": {
+   "entrega": [
+    "Leva, leva! Só não me machuca!",
+    "Tá aqui, ó, a chave tá aí.",
+    "Pelo amor de Deus, leva logo."
+   ],
+   "implora": [
+    "Moço, eu ainda tô pagando esse carro!",
+    "Deixa eu pegar minha bolsa, por favor."
+   ],
+   "xinga": [
+    "Vai trabalhar, vagabundo!",
+    "Tomara que acabe a gasolina!"
+   ],
+   "arranca": [
+    "Hoje não, amigo!",
+    "Sai da frente!"
+   ],
+   "luta": [
+    "Aqui não! Aqui não!",
+    "Solta! Solta, seu folgado!"
+   ],
+   "depois": [
+    "Levaram meu carro. Levaram.",
+    "Trinta e seis parcelas. Faltavam trinta e seis."
+   ]
+  },
+  "comerciante": {
+   "recebe": [
+    "Fala baixo e fecha a porta.",
+    "Quem te mandou aqui?",
+    "Olha com o olho, não com a mão."
+   ],
+   "recusa": [
+    "Tá com a polícia na cola e vem aqui? Some.",
+    "Com essa educação eu não vendo nem bala de hortelã.",
+    "Sem dinheiro eu só vendo conselho."
+   ],
+   "vende": [
+    "Boa escolha. Eu nunca te vi.",
+    "Pagou, acabou a conversa."
+   ]
+  },
+  "desmanche": {
+   "compra": [
+    "Esse tá limpo. Fechou.",
+    "Dou isso e tô sendo bonzinho."
+   ],
+   "recusa": [
+    "Tá quente demais, volta semana que vem.",
+    "Isso aí tá apitando pro mundo todo. Tira daqui.",
+    "Hoje tá fechado, chefe."
+   ]
+  }
+ }
+}

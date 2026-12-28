@@ -1,0 +1,3 @@
+#!/bin/sh
+# roda tudo: sh campo/sistemas/testes/roda.sh   (as 24 horas corridas: node testes/cidade.mjs --inteiro)
+cd "$(dirname "$0")" && r=0; for t in transito denuncia policia armas rotina roubo cidade; do echo "== $t"; node $t.mjs || r=1; done; exit $r

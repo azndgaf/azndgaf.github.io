@@ -38,7 +38,7 @@ export function criaPolicia({ mapa, transito, semente = 5, patrulhas = 3 } = {})
   function maisPerto(x, z, serve){ let m = null, melhor = 1e9; const q = praOnde(x, z); for (const u of unid){ if (!serve(u)) continue; const g = mapa.rota(u.veic.via, Math.max(0, u.veic.s), q.via, q.s); if (g && g.tempo < melhor){ melhor = g.tempo; m = u; } } return m; }
   function despacha(c, tipo = 'viatura'){ const o = pontoDe(c); let u = maisPerto(o.x, o.z, (q) => q.estado === 'patrulha' && q.agentes.length === 0); if (!u){ const v = longe(o.x, o.z); u = novaUnidade(tipo, v, 8); }
     u.estado = 'chamada'; u.caso = c; u.espera = r.entre(3, 9); u.tChamada = t; est.despachos++; fila.poe({ tipo: 'despacho', unidade: u.id, caso: c.id, texto: c.desc ? frase(c.desc) : 'verificar disparo', x: o.x, z: o.z }); return u; }
-  function recolhe(u){ u.caso = null; u.bloqueio = null; transito.sirene(u.veic.id, false); if (u.agentes.length){ u.estado = 'volta'; return; } if (u.fixa || unid.filter((q) => q.estado === 'patrulha').length < patrulhas){ u.fixa = true; u.estado = 'patrulha'; transito.patrulha(u.veic.id); return; }
+  function recolhe(u){ const kb = bloq.findIndex((b) => b.u === u); if (kb >= 0) bloq.splice(kb, 1); u.caso = null; u.bloqueio = null; transito.sirene(u.veic.id, false); if (u.agentes.length){ u.estado = 'volta'; return; } if (u.fixa || unid.filter((q) => q.estado === 'patrulha').length < patrulhas){ u.fixa = true; u.estado = 'patrulha'; transito.patrulha(u.veic.id); return; }
     u.estado = 'vai_embora'; const l = mapa.vias.filter((v) => v.para.portal); let m = null, b = 1e9; for (const v of l){ const g = mapa.rota(u.veic.via, Math.max(0, u.veic.s), v, v.len - 3); if (g && g.tempo < b){ b = g.tempo; m = v; } } if (m) transito.destino(u.veic.id, m, m.len - 3); }
 
   // ---------- casos
@@ -108,11 +108,11 @@ export function criaPolicia({ mapa, transito, semente = 5, patrulhas = 3 } = {})
       if (u.estado === 'averigua'){ if (v.chegou && (u.espera = (u.espera || 0) + dt) > 15){ u.espera = 0; recolhe(u); } continue; }
       if (u.estado === 'vai_embora'){ if (v.chegou || (v.via.para.portal && v.via.len - v.s < 5)){ transito.remove(v.id); unid.splice(i, 1); } continue; }
       if (u.estado === 'vai_fechar'){ if (!c.nivel){ recolhe(u); continue; } if (v.chegou){ u.estado = 'fechou'; u.tFecha = t; mapa.ponto(u.bloqueio.via, u.bloqueio.s, u.bloqueio.via.off[0], P); const b = { caso: c, via: u.bloqueio.via, u, x: P[0], z: P[1], ux: P[2], uz: P[3], livre: u.bloqueio.via.nf > 1 ? u.bloqueio.via.nf - 1 : -1 }; bloq.push(b); est.bloqueios++; desce(u); for (const a of u.agentes) a.estado = 'bloqueia'; transito.sirene(v.id, false); fila.poe({ tipo: 'bloqueio', x: P[0], z: P[1], caso: c.id }); } continue; }
-      if (u.estado === 'fechou'){ const o = pontoDe(c), far = dist2(v.x, v.z, o.x, o.z) > 420 * 420; if (!c.nivel || NIVEIS[c.nivel].cerco === 0 || far || t - u.tFecha > 75){ const k = bloq.findIndex((b) => b.u === u); if (k >= 0) bloq.splice(k, 1); recolhe(u); } else for (const a of u.agentes){ a.tf = Math.max(0, a.tf - dt); if (c.visual) olhaPara(a, c); } continue; }
+      if (u.estado === 'fechou'){ const o = pontoDe(c), far = dist2(v.x, v.z, o.x, o.z) > 420 * 420; if (!c.nivel || NIVEIS[c.nivel].cerco === 0 || far || t - u.tFecha > 75)recolhe(u); else for (const a of u.agentes){ a.tf = Math.max(0, a.tf - dt); if (c.visual) olhaPara(a, c); } continue; }
       if (u.estado === 'volta'){ if (pe(u, dt, amb) && u.dentro > 0 && !u.agentes.length) recolhe(u); continue; }
       if (u.estado === 'patrulha') continue; if (!c || !c.nivel){ recolhe(u); continue; }
       const s = amb.suspeitos.get(c.id), o = pontoDe(c), d = Math.hypot(v.x - o.x, v.z - o.z);
-      if (u.agentes.length){ pe(u, dt, amb); const sumiu = d > 80 || (s && s.noCarro && c.visual && (s.v || 0) > 4); if (sumiu && t - u.tSaiu > 4){ let volta = true; for (let k = u.agentes.length - 1; k >= 0; k--){ const a = u.agentes[k]; if (anda(a, v.x, v.z, 4.6, dt, amb) < 2.2){ u.agentes.splice(k, 1); u.dentro++; } else volta = false; } if (volta){ u.estado = 'a_caminho'; manda(u, o.x, o.z); } } continue; }
+      if (u.agentes.length){ pe(u, dt, amb); const perto = s && u.agentes.some((a) => dist2(a.x, a.z, s.x, s.z) < 45 * 45), sumiu = (d > 80 && !(c.visual && perto)) || (s && s.noCarro && c.visual && (s.v || 0) > 4); if (sumiu && t - u.tSaiu > 4){ let volta = true; for (let k = u.agentes.length - 1; k >= 0; k--){ const a = u.agentes[k]; if (anda(a, v.x, v.z, 4.6, dt, amb) < 2.2){ u.agentes.splice(k, 1); u.dentro++; } else volta = false; } if (volta){ u.estado = 'a_caminho'; manda(u, o.x, o.z); } } continue; }
       if (d < 26 && !u.contou && u.tChamada){ u.contou = true; est.chegadas++; est.tempoChegada.push(t - u.tChamada); fila.poe({ tipo: 'chegou', unidade: u.id, x: v.x, z: v.z, demorou: t - u.tChamada }); }
       if (c.visual && s && !s.noCarro && d < 34){ freia(u); if (v.v < 1) desce(u); continue; }
       if (c.visual && s && s.noCarro && (s.v || 0) < 1 && d < 22){ freia(u); if (v.v < 1) desce(u); continue; }
@@ -125,13 +125,13 @@ export function criaPolicia({ mapa, transito, semente = 5, patrulhas = 3 } = {})
       if (c.parou > (s.rende ? 1.5 : 3.5) || c.agarra > 1.3) prende(c, s); }
   }
   const VAZIO = new Map();
-  function freia(u){ const v = u.veic; if (!v.dest || v.dest.via !== v.via || v.dest.s > v.s + v.v * v.v / 6 + 3) { v.rota = [v.via]; v.dest = { via: v.via, s: Math.min(v.via.len - 1, v.s + v.v * v.v / 6 + 1.5) }; v.chegou = false; } }
+  const freia = (u) => transito.para(u.veic.id);
   // divide a área de busca: cada unidade pega o pedaço que ninguém olhou há mais tempo
   function setor(u, c){ if (!c.setores.length || c.setoresR < c.raio * .7){ c.setores = []; c.setoresR = c.raio; for (let k = 0; k < 14; k++){ const a = k * 2.39996, R = Math.max(30, c.raio) * Math.sqrt((k + .5) / 14); c.setores.push({ x: c.x + Math.cos(a) * R, z: c.z + Math.sin(a) * R, t: -1e9 }); } } let m = null, b = 1e9; for (const q of c.setores){ const n = q.t + Math.hypot(q.x - u.veic.x, q.z - u.veic.z) * .3; if (n < b){ b = n; m = q; } } m.t = t; manda(u, m.x, m.z); if (u.estado !== 'a_caminho') u.estado = 'a_caminho'; }
 
   return { passo, denuncia, flagrante, radar, rastreador, averigua, fila, est, unidades: unid, casos, bloqueios: bloq, NIVEIS,
     // fala do jogador na delegacia: solto() devolve a pessoa para a rua, limpa
-    solto(id){ casos.delete(id); }, nivelDe: (id) => (casos.get(id) || { nivel: 0 }).nivel,
+    solto(id){ const c = casos.get(id); if (!c) return; c.nivel = 0; c.visual = false; for (const u of unid) if (u.caso === c) recolhe(u); casos.delete(id); }, nivelDe: (id) => (casos.get(id) || { nivel: 0 }).nivel,
     // policiais a pé (para denuncia.js, rotina.js e a tela)
     aPe(){ const l = []; for (const u of unid) for (const a of u.agentes) l.push(a); return l; },
     // carros atravessados nos bloqueios, para o trânsito e para a física. Sobra uma faixa: a fila passa devagar
@@ -149,6 +149,7 @@ export function criaSocorro({ mapa, transito, semente = 9, max = 3 } = {}){
   function passo(dt, amb = {}){ if (amb.t !== undefined) t = amb.t; else t += dt;
     for (let i = espera.length - 1; i >= 0; i--){ const e = espera[i]; if ((e.tf -= dt) > 0 || l.length >= max) continue; espera.splice(i, 1); const g = e.tipo === 'guincho', q = mapa.viaPerto(e.x, e.z); let m = null, b = 1e9; for (const v of mapa.entradas){ const c = mapa.rota(v, 10, q.via, q.s); if (c && c.tempo < b){ b = c.tempo; m = v; } } const c = transito.cria({ perfil: 'ambulancia', via: m, s: 10, carro: { modelo: g ? 'guincho' : 'ambulancia', nome: g ? 'Guincho' : 'Ambulância', tipo: g ? 8 : 6, cor: '#f0f0ee', len: g ? 7 : 5.6, larg: 2, massa: 3500, placa: 'SOC00S1', crianca: false } }); if (!g) transito.sirene(c.id, true); transito.destino(c.id, q.via, q.s); l.push({ c, e, fase: 'vai', tf: 0, t }); fila.poe({ tipo: 'socorro_saiu', id: c.id, para: e }); }
     for (let i = l.length - 1; i >= 0; i--){ const a = l[i]; if (a.c.fim){ l.splice(i, 1); continue; }
+      if (a.fase !== 'atende' && !a.c.chegou && !a.c.dest && !a.c.fora){ const q = a.fase === 'vai' ? mapa.viaPerto(a.e.x, a.e.z) : null; if (q) transito.destino(a.c.id, q.via, q.s); else { transito.remove(a.c.id); l.splice(i, 1); continue; } }      // perdeu o caminho: refaz
       if (a.fase === 'vai' && a.c.chegou){ a.fase = 'atende'; a.tf = r.entre(25, 60); est.tempos.push(t - a.e.t); fila.poe({ tipo: 'socorro_chegou', id: a.c.id, para: a.e, demorou: t - a.e.t }); }
       else if (a.fase === 'atende' && (a.tf -= dt) <= 0){ a.fase = 'leva'; fila.poe({ tipo: 'socorro_levou', id: a.c.id, para: a.e }); if (a.e.libera) for (const id of a.e.libera) transito.libera(id); let m = null, b = 1e9; for (const v of mapa.vias) if (v.para.portal){ const g = mapa.rota(a.c.via, a.c.s, v, v.len - 3); if (g && g.tempo < b){ b = g.tempo; m = v; } } transito.destino(a.c.id, m, m.len - 3); }
       else if (a.fase === 'leva' && a.c.chegou){ transito.remove(a.c.id); l.splice(i, 1); } } }

@@ -9,7 +9,8 @@ export function sinal(t, grupo){ const c = ((t % CICLO) + CICLO) % CICLO;
   return c >= 35 && c < 45 ? 'verde' : c >= 45 && c < 48 ? 'amarelo' : 'vermelho'; }
 export const restoAmarelo = (t, grupo) => (grupo === 0 ? 33 : 48) - ((t % CICLO) + CICLO) % CICLO;
 // pedestre: atravessa a avenida no vermelho dela, e a transversal enquanto a avenida anda. Só começa se der tempo de terminar.
-export function sinalPedestre(t, atravessa){ const c = ((t % CICLO) + CICLO) % CICLO; return atravessa === 'avenida' ? c >= 33.5 && c < 37 : c >= .5 && c < 20; }
+// A avenida se atravessa em duas partes, com o canteiro central no meio, como na rua de verdade.
+export function sinalPedestre(t, atravessa){ const c = ((t % CICLO) + CICLO) % CICLO; return atravessa === 'avenida' ? c >= 33.5 && c < 39 : c >= .5 && c < 17; }
 
 export function criaMapa({ nos, vias, pontos = [], nome = 'mapa' }){
   const N = new Map(), V = [];
