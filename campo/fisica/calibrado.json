@@ -5,10 +5,28 @@
   "cru": 18.85
  },
  "421": {
-  "mu": 0.986,
-  "rend": 0.856,
-  "ar": 1.08,
-  "cru": 14
+  "jeito": {
+   "hz": [
+    1.36,
+    1.56
+   ],
+   "am": 0.4,
+   "rola": 5.4,
+   "cg": 0.365,
+   "frente": 0.61,
+   "sub": 2.3,
+   "vira": 36,
+   "lento": 0.5,
+   "curso": 0.16,
+   "barraF": 0.7,
+   "troca": 0.32,
+   "baixo": 0.66,
+   "respira": 0.03
+  },
+  "mu": 1.009,
+  "rend": 0.847,
+  "ar": 1.05,
+  "cru": 13.86
  },
  "tor-caixote": {
   "jeito": {
@@ -67,9 +85,27 @@
   "cru": 15.12
  },
  "fiasco-um": {
-  "rend": 0.967,
-  "ar": 1.27,
-  "cru": 16.29
+  "jeito": {
+   "hz": [
+    1.3,
+    1.58
+   ],
+   "am": 0.31,
+   "rola": 7.9,
+   "cg": 0.385,
+   "frente": 0.6,
+   "sub": 2.1,
+   "vira": 38,
+   "lento": 0.68,
+   "curso": 0.145,
+   "barraF": 0.68,
+   "troca": 0.42,
+   "baixo": 0.22,
+   "respira": 0.05
+  },
+  "rend": 0.97,
+  "ar": 1.25,
+  "cru": 16.37
  },
  "pareo": {
   "rend": 1.023,
@@ -77,9 +113,27 @@
   "cru": 17.62
  },
  "racha": {
+  "jeito": {
+   "hz": [
+    1.16,
+    1.34
+   ],
+   "am": 0.33,
+   "rola": 7.6,
+   "cg": 0.375,
+   "frente": 0.6,
+   "sub": 2.4,
+   "vira": 37,
+   "lento": 0.62,
+   "curso": 0.17,
+   "barraF": 0.72,
+   "troca": 0.4,
+   "baixo": 0.3,
+   "respira": 0.06
+  },
   "rend": 1.003,
-  "ar": 1.08,
-  "cru": 20.32
+  "ar": 1.07,
+  "cru": 20.34
  },
  "druida": {
   "jeito": {
@@ -120,9 +174,27 @@
   "cru": 17.27
  },
  "bijuteria": {
-  "rend": 1.006,
-  "ar": 1.05,
-  "cru": 14.87
+  "jeito": {
+   "hz": [
+    1.26,
+    1.42
+   ],
+   "am": 0.42,
+   "rola": 6.2,
+   "cg": 0.37,
+   "frente": 0.62,
+   "sub": 2.9,
+   "vira": 35,
+   "lento": 0.6,
+   "curso": 0.17,
+   "barraF": 0.76,
+   "troca": 0.34,
+   "baixo": 0.58,
+   "respira": 0.04
+  },
+  "rend": 0.987,
+  "ar": 1.02,
+  "cru": 14.77
  },
  "chinelo": {
   "rend": 1.023,
@@ -146,9 +218,27 @@
   "cru": 18.79
  },
  "chaveco": {
-  "rend": 0.943,
-  "ar": 1.27,
-  "cru": 14.43
+  "jeito": {
+   "hz": [
+    1.14,
+    1.36
+   ],
+   "am": 0.29,
+   "rola": 7.6,
+   "cg": 0.385,
+   "frente": 0.545,
+   "sub": 1.7,
+   "vira": 39,
+   "lento": 0.72,
+   "curso": 0.17,
+   "barraF": 0.58,
+   "troca": 0.46,
+   "baixo": 0.26,
+   "respira": 0.11
+  },
+  "rend": 0.962,
+  "ar": 1.29,
+  "cru": 14.69
  },
  "taruma": {
   "rend": 1.065,

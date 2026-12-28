@@ -55,5 +55,100 @@
   "troca": 0.36,
   "baixo": 0.82,
   "respira": 0.04
+ },
+ "racha": {
+  "_": "Corsa de primeira: leve, macio, câmbio curto e motor de 54 cv que rende em baixa e morre no alto. Direção leve, bico obediente.",
+  "hz": [
+   1.16,
+   1.34
+  ],
+  "am": 0.33,
+  "rola": 7.6,
+  "cg": 0.375,
+  "frente": 0.6,
+  "sub": 2.4,
+  "vira": 37,
+  "lento": 0.62,
+  "curso": 0.17,
+  "barraF": 0.72,
+  "troca": 0.4,
+  "baixo": 0.3,
+  "respira": 0.06
+ },
+ "421": {
+  "_": "HB20 1.0 de três cilindros: firme, plano, direção elétrica rápida, ABS. Fraco até 2,5 mil giros, acorda depois.",
+  "hz": [
+   1.36,
+   1.56
+  ],
+  "am": 0.4,
+  "rola": 5.4,
+  "cg": 0.365,
+  "frente": 0.61,
+  "sub": 2.3,
+  "vira": 36,
+  "lento": 0.5,
+  "curso": 0.16,
+  "barraF": 0.7,
+  "troca": 0.32,
+  "baixo": 0.66,
+  "respira": 0.03
+ },
+ "bijuteria": {
+  "_": "Onix 1.0: o mais pesado dos populares, macio com firmeza, assenta e não pula. Direção lenta para a idade, sai de frente cedo.",
+  "hz": [
+   1.26,
+   1.42
+  ],
+  "am": 0.42,
+  "rola": 6.2,
+  "cg": 0.37,
+  "frente": 0.62,
+  "sub": 2.9,
+  "vira": 35,
+  "lento": 0.6,
+  "curso": 0.17,
+  "barraF": 0.76,
+  "troca": 0.34,
+  "baixo": 0.58,
+  "respira": 0.04
+ },
+ "chaveco": {
+  "_": "Chevette: tração traseira, eixo rígido atrás, pneu 165 fino e peso quase meio a meio. No seco é neutro; na chuva, pé no fundo em curva solta a traseira. Direção boa de esterço, freio que pede pé.",
+  "hz": [
+   1.14,
+   1.36
+  ],
+  "am": 0.29,
+  "rola": 7.6,
+  "cg": 0.385,
+  "frente": 0.545,
+  "sub": 1.7,
+  "vira": 39,
+  "lento": 0.72,
+  "curso": 0.17,
+  "barraF": 0.58,
+  "troca": 0.46,
+  "baixo": 0.26,
+  "respira": 0.11
+ },
+ "fiasco-um": {
+  "_": "Uno: caixa alta e leve, curso curto, pneu 145 e muito giro de volante livre. Balança de lado, mas muda de direção num pulo. Motor 1.0 de torque baixo no giro.",
+  "hz": [
+   1.3,
+   1.58
+  ],
+  "am": 0.31,
+  "rola": 7.9,
+  "cg": 0.385,
+  "frente": 0.6,
+  "sub": 2.1,
+  "vira": 38,
+  "lento": 0.68,
+  "curso": 0.145,
+  "barraF": 0.68,
+  "troca": 0.42,
+  "baixo": 0.22,
+  "respira": 0.05
  }
 }
