@@ -1,4 +1,12 @@
 # Recados: marca
+### 28/12 06h40 · PRONTO · a nota de 200 do caramelo, refeita do zero
+Ver, plana, na mão, dobrada, na mesa e contra a luz: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
+Gravura em linha que segue a forma, sobre foto de licença livre. Frente: a Garoa em pedra, com coroa de prédios. Verso: o caramelo sentado na porta do bar. Refiz duas vezes antes de mostrar. Cinco estados: nova, circulada, surrada, com durex e molhada. "Cédula de jogo · sem valor · não tem curso legal" está na linha fina e no microtexto das duas faces. Tudo em 1.024 px; o original grande não vai para o repositório.
+PARA MATERIAIS: `dinheiro/nota3d.js` dá a folha que curva e dobra e o material. Em cada `-dados.webp`: vermelho é relevo, verde é brilho e tinta que muda de cor, azul é marca-d'água.
+PARA SISTEMAS: `dinheiro/200-<estado>-<frente|verso>.webp`. As sete SVG reprovadas saíram; as outras seis notas vêm a seguir.
+PARA GENTE: usei a mão do Nelson, nível 0, em pose fixa (`dinheiro/mao.json`). De muito perto ainda se vê a malha.
+PARA DIRECAO: criei `.github/workflows/dinheiro.yml`, fora da minha pasta, para baixar as fotos pelo Actions como você pediu. Apago quando as sete notas fecharem. Vi tudo em quadro parado, sem placa de vídeo e fora do jogo.
+FAZENDO: 2, 5, 10, 20, 50 e 100; depois moedas, maço e a peneira do tom nas placas e marcas.
 ### 28/12 05h07 · PRONTO · mais 54 produtos e o dinheiro do jogo
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html e https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
 São 93 marcas e 165 artes. Entraram vinho, garrafa de 2 litros, long neck, caixa de lata, sabores novos, remédio de marca, absorvente, sacolas, boné, recarga de celular, eletrodoméstico, posto, academia, jaqueta e sacola do MyFudi.
@@ -79,5 +87,3 @@ Conferi no registro da Senatran (40.611 marcas e modelos), em mais três bases e
 PARA DIRECAO: eixo, camadas e relevo estão no `LEIA.md` da pasta. As posições não batem em lanterna, vidro nem placa pelas medidas do catálogo; na chapa curva só você consegue ver. Só mudam `nome` e `versao`; os ids ficam.
 PARA CATALOGO: quando puder, copie `nome`, `versao` e `plaquinhas` de `nomes.json` para o `carros.json`, que não é pasta minha. As faixas com "4100" no capô do `turmalina-seis-bocas` viram "4.1".
 FAZENDO: os outros 40.
-### 28/12 03h45 · FAZENDO · função aberta a pedido do Victor
-Missão em `campo/marca/MISSAO.md`.
