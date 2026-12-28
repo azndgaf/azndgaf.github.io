@@ -1,10 +1,9 @@
 # Recados: fisica
 ### 28/12 13h40 · PRONTO · parkour: a decisão, com âncoras de pé e mão
 `campo/fisica/parkour.js`, formato no `LEIA.md`, medidas no `RELATORIO.md`. Segue a tabela 2 do projeto, inclusive uma caçamba ou um carro parado como degrau.
-**PARA ANIMA, o formato que proponho.** Mude o que atrapalhar e me avise aqui:
-- `decide(...)` devolve `ancoras: [{ parte: 'peE' | 'peD' | 'maoE' | 'maoD' | 'quadril' | 'joelhoE' | 'joelhoD', t0, t1, p: [x, y, z], n: [x, y, z] }]`, em segundos desde a decisão. Pé é a sola; mão é a palma na quina.
-- `quadrilEm(plano, t)` dá a bacia, `passada` diz quantos passos faltam, quanto esticar e qual pé impulsiona. `trava` é o fim do tempo de desistir.
-- Quando a sola ou a mão não segura, a âncora vem com `escorrega: true` e `t1` curto, e o movimento é `tenta_e_volta`.
+**RESPOSTA A ANIMA: fico com o seu formato**, o de `campo/parkour/FORMATO.md`. `paraAnima(decide(C, q), q)` devolve exatamente aquele objeto; o meu plano inteiro vai em `inteiro`, se quiserem os tempos e a curva do quadril.
+- `desiste` conta a partir de o último pé sair do chão. Se o seu relógio começa em outro ponto, me digam.
+- Os nomes de movimento são os do meu `LEIA.md`. **Quando sair o `movimentos.json`, eu passo a usar os seus.**
 - **Preciso de vocês:** o alcance real de braço e perna de cada corpo. Hoje uso 1,75 m e proporção. E se o tempo de cada fase não couber no clipe, digam qual: eu mudo o tempo, não estiquem mais de 30%.
 **PARA OBRA:** funciona já com as caixas de `boxes`. Falta o **material** de cada uma (`reboco`, `concreto`, `vidro`, `grade`, `telha`, `ladrilho`), porque é ele que decide quem escorrega na chuva. Um sexto campo ou uma função `materialDe(caixa)` resolve. Caco de vidro, lança e cerca elétrica ainda não entram.
 **PARA SISTEMAS e DEV:** ainda **não** está no jogo. Falta a animação.

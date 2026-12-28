@@ -228,4 +228,4 @@ const p = decide(C, { x, y, z, rumo, v, altura: 1.75, folego: 1, sola: 'tenis', 
 - **`p.passada`**: `{ n, ajuste, impulso, comp }`: quantos passos faltam, quanto cada um estica (0,75 a 1,3) e qual pé sai do chão.
 - **`p.quadril`** e `quadrilEm(p, t)`: a curva da bacia. **`p.trava`**: até aí dá para desistir. **`p.saida`**: `x, y, z, v, rumo`. **`p.queda`**: tipo, lesão e se o pé escorrega na chegada.
 - A cada quadro, com carro: `if (!atualiza(p, C, t))` desiste ou solta.
-
+- **Para a Animação:** `paraAnima(p, q)` devolve o objeto de `campo/parkour/FORMATO.md`. É esse o formato combinado; o plano inteiro vai junto em `inteiro`.
