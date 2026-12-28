@@ -16,7 +16,20 @@ Outro carro: `?carro=../pasta/base` (procura `base-l0..l3.glb`), arrastar um `.g
 
 Eixos: `dano.js` e `carro.js` usam os do ateliê (+Z frente, +X esquerda). `mecanica.js` usa os do jogo (+X frente, +Z direita). Conversão: `doJogo([x,y,z])` e `paraJogo([x,y,z])`, em `dano.js`.
 
-## Ligar no jogo
+## Ligar no jogo: `ligar.js`
+```js
+import { abreDano } from 'campo/carros/visor/ligar.js';
+const kit = await abreDano({ cena, base: 'campo/carros/prontos/tor-quintal', texturas: 'campo/carros/texturas/', cor: '#a9adb0', floco: 1 });      // na tela de carga
+const o = kit.liga({ mundo, fis, semente: 7 });      // fis = o Carro que o jogo já criou: js/veiculo.js de hoje ou ponte-jolt.js
+// passo (h = 1/120), depois do comando():   kit.antes(h);  mundo.contatos.length = 0;  mundo.passo(h);  kit.depois(h);
+// quadro:                                   kit.quadro(dt, chuva, alturaDaTela);
+```
+- Ele descobre sozinho qual das duas físicas está em uso e onde fica o centro do carro. Traz lataria, vidro, peças soltas, partículas, fumaça, poça e mecânica.
+- `kit.P.graos.chao = (x, z) => altura` faz o vidro assentar na calçada; sem isso o chão é 0. `o.saude()`, `o.dano`, `o.mec`, `o.ouve(f)`, `o.guarda(itens, malhas)` para o porta-malas, `o.solta()` tira o carro da cena.
+- O corpo do carro no jogo antigo troca de caixa de colisão quando amassa (`encolhe`). Quem já lê `mundo.contatos` deve ler **antes** do próximo `length = 0`.
+- Exemplo inteiro em 25 linhas: `teste/ligar.html` (`?fisica=nova` usa a ponte).
+
+## Ligar peça por peça
 ```js
 import { carrega, Carro } from './carro.js';
 import { criaMateriais } from './materiais.js';
@@ -62,7 +75,7 @@ Motor atrás: `criaMecanica({ ..., motorAtras: true })`; motor a ar: `semRadiado
 - Carro inteiro: `new THREE.InstancedMesh(inteiro(mod), materialUnico(), n)`, com `aInst` = (freio, farol, seta, floco) e cor por instância. Um desenho por modelo e nível.
 - Carro batido: `new Carro(mod, { materiais, unico: materialUnico({ instanciado: false }) })` e `new Dano(...)`. As peças viram uma malha só, um desenho (dois com a sombra), e continuam abrindo, pendendo e caindo. O vidro é opaco nesse modo.
 - Carro do jogador: `const bib = await biblioteca(base, veste)` uma vez, depois `new Carro(mod, { materiais, completo: true, bib })` e `carro.atualiza()` a cada quadro. São **3 desenhos**: opaco, vidro e sombra. Porta, capô, tampa, roda e volante continuam se mexendo, porque a posição de cada peça vai num vetor lido pelo shader. No visor, `?separado` volta ao modo antigo para comparar.
-- O Tor completo tem 126 mil triângulos no arquivo e 150 mil depois de a chapa ser subdividida para amassar: acima dos 120 mil do contrato. A sombra só desenha o que muda a silhueta (`FAZ_SOMBRA`, em `completo.js`).
+- O Tor completo tem 126 mil triângulos no arquivo e 119 mil no visor, já subdividido para amassar: `enxuga.mjs` gera `leve/tor-quintal-l0.glb` (106 mil), sem mexer em nome, material ou UV. `?inteiro` abre o original para comparar. Carro novo: rode o `enxuga.mjs` e ponha o nome em `LEVES`, em `carro.js`. A sombra só desenha o que muda a silhueta (`FAZ_SOMBRA`, em `completo.js`).
 
 ## Batida inteira, com a Física e o Som (`real.js`)
 Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `muro`, `poste`, `cruzamento`, `capota`, `toque`). O navegador só solta o som depois de um clique.
@@ -73,6 +86,12 @@ Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `m
 
 - Altura do contato: `y0` e `y1` da Física; para-choque de SUV amassa mais alto que o de hatch. Capotamento: os golpes com `dy` de `c.golpes` viram pancada `chao`, com a fundura dela, e `carro.fis.arrasta` vira raspada. O teto para de ceder perto de 20 cm por ponto, porque a coluna segura (com as dobras, o pior vértice chegou a 33).
 
+## Tinta e vidro de perto (`chapa.js`)
+- Tudo é desenhado no shader, em metros, na posição de fábrica: não depende da malha nem de textura, e só custa onde há dano.
+- Tinta: verniz moído, cor, fundo cinza, metal. Lasca em placas na quina do vinco; risco no sentido do deslize (`aRis`); chapa apertada sem deslizar marca e lasca, não risca.
+- Para-brisa laminado: teia a partir do ponto da pancada, afunda e fica no lugar; muito batido, rasga só no centro. Vidro temperado: vira grão, sobra dente na borda, e o grão cai como corpo e **fica** no chão (até 6 mil, um desenho; depois recicla os mais velhos).
+- Fotos a 50 cm: `teste/img/perto/`.
+
 ## Porta-malas (`malas.js`)
 - `const carga = new Carga(carro.F.malas); const sobrou = carga.poe([{ id, tipo: 'bolsa' }, { id, tipo: 'arma', comp: 1.05 }]); dano.guarda(carga);` Usa os encaixes do `<id>.json`. `sobrou` traz o que não coube. `carga.tira(id)` devolve o volume.
 - Passe `acelBruta` (aceleração do carro sem filtro, m/s², eixo do carro) em `dano.passo`: é ela que joga a carga contra a tampa.
@@ -81,7 +100,7 @@ Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `m
 
 ## Custo
 Medido na máquina de teste, dois núcleos e sem placa de vídeo: 7 carros batidos parados, 1,4 ms por quadro no total. Durante a batida o trabalho é fatiado: `dano.orcamento` (5 ms) é o alvo por quadro, com picos de 10 a 45 ms quando uma peça grande passa inteira. A primeira vez de cada modelo custa perto de 0,5 s em `prepara(mod)` (`malha.js`): chame na tela de carga.
-Rua com 40 carros: 23 desenhos e 915 mil triângulos, já com a sombra. **60 qps com 40 carros numa RTX 2060 ainda não foi medido.** Para medir: `index.html?medir=tudo&luz=rua` e ler `window.__medida` (uns 60 s com a aba na frente). `resumo` traz a rua com 40 e se passou de 60 qps; as outras etapas são carro sozinho, câmera andando, uma batida por segundo e duas cenas da aba Batida.
+Rua com 40 carros: 23 desenhos e 845 mil triângulos, já com a sombra. **60 qps com 40 carros numa RTX 2060 ainda não foi medido.** Para medir: `index.html?medir=tudo&luz=rua` e ler `window.__medida` (uns 60 s com a aba na frente). `resumo` traz a rua com 40 e se passou de 60 qps; as outras etapas são carro sozinho, câmera andando, uma batida por segundo e duas cenas da aba Batida.
 
 ## Testes
 - `node teste/mecanica.mjs`: 22 casos, sem navegador.

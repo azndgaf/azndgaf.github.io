@@ -21,12 +21,13 @@ export function fichaCompleta(mat, peca, bib){
   return { vidro, cor: x ? x.cor : t.cor, mat: [x ? 1 : t.r, x ? x.metal : t.m, vidro ? t.vidro : (t.env ?? (t.dentro ? .55 : 1)), vidro ? 2 : t.tinta ? (t.fosca ? 8 : 1) : t.v ? 7 : 0], fic: [x ? x.c : -1, x ? x.escala : 1, codigoLuz(peca, mat), marcas + 8 * (pneu ? roda : 0)] }; }
 
 const VC = `
-  attribute vec4 aMat; attribute vec4 aFic; attribute float aPeca; uniform mat4 uPecas[${MAX_P}]; uniform float uEstP[${MAX_P}]; uniform vec3 uLuz[${N_LUZ}]; uniform vec4 uRodaC[4]; uniform vec2 uRodaG[4];
+  attribute vec4 aMat; attribute vec4 aFic; attribute float aPeca; uniform mat4 uPecas[${MAX_P}]; uniform float uEstP[${MAX_P}]; uniform vec3 uLuz[${N_LUZ}]; uniform vec4 uRodaC[4]; uniform vec2 uRodaG[4]; uniform vec4 uTrin[4];
   flat varying vec4 vMat; flat varying vec4 vFic; flat varying float vEstP; flat varying vec3 vLuz; varying vec2 vUvP; varying vec3 vCor;`;
 const VPECA = `
   int iP = int(aPeca + .5);`;
 const VPOS = `
   { int mr = int(aFic.w + .5), ro = mr/8 - 1; if (ro >= 0 && uRodaG[ro].y > .001){ vec4 R = uRodaC[ro]; vec2 q = transformed.yz - R.yz; float cg = cos(uRodaG[ro].x), sg = sin(uRodaG[ro].x), mu = uRodaG[ro].y; q = vec2(cg*q.x - sg*q.y, sg*q.x + cg*q.y); float ch = -R.w*(1. - .17*mu), alt = smoothstep(0., -R.w, q.x)*mu, d = max(0., ch - q.x); q.x = max(q.x, ch); transformed.x += sign(transformed.x - R.x)*(alt*.018 + d*.5)*smoothstep(R.w*.55, R.w*.75, length(q)); q.y *= 1. + d*.6; transformed.yz = R.yz + vec2(cg*q.x + sg*q.y, -sg*q.x + cg*q.y); } }
+  if (uEstP[iP] > .5 && aMat.w > 1.5 && aMat.w < 2.5 && aFic.w > .5 && aFic.w < 1.5){ float a = 0.; for (int i = 0; i < 4; i++) if (uTrin[i].w > 0.){ float r = length(aRep.xyz - uTrin[i].xyz)/(uTrin[i].w*.55); a = max(a, .055*uTrin[i].w*exp(-r*r)); } transformed += vec3(0., -.75, -.66)*a*smoothstep(0., .14, aDan.w); }      // o laminado cede para dentro onde bateu e não solta
   transformed = (uPecas[iP]*vec4(transformed, 1.)).xyz; vEstP = uEstP[iP]; vMat = aMat; vFic = aFic; vUvP = uv; vCor = color; int cL = int(aFic.z + .5); vLuz = uLuz[cL]*(vEstP > 1.5 && cL < 14 ? 0. : 1.);`;
 const FC = `
   flat varying vec4 vMat; flat varying vec4 vFic; flat varying float vEstP; flat varying vec3 vLuz; varying vec2 vUvP; varying vec3 vCor; uniform vec3 uCor; uniform float uFloco;
@@ -45,7 +46,7 @@ const G = GLSL, troca = (s, L) => { for (const [a, b] of L){ if (!s.includes(a))
 const T_NORMAL = troca(G.NORMAL, [['DUREZA', 'fDur']]);
 const T_TINTA = troca(G.TINTA, [['  #ifndef BORRACHA\n', '  if (!fBor)\n'], ['  #else\n    dFundo =', '  else dFundo ='], ['fosca\n  #endif\n', 'fosca\n']]);
 const T_APLICA = troca(G.APLICA, [['#ifdef CHAPA', 'if (fChapa){'], ['#else', '} else {'], ['.8, dNu);\n    #endif', '.8, dNu); }']]);
-const T_VIDRO = troca(G.VIDRO, [['uEst.x', 'vEstP'], ['uEst.y', 'vFic.w'], ['uMinA', 'vMat.z']]), T_VIDRO_COMUM = troca(G.VIDRO_COMUM, [['uniform vec4 uEst; uniform float uMinA;', '']]);
+const T_VIDRO = troca(G.VIDRO, [['uEst.x', 'vEstP'], ['uMinA', 'vMat.z']]), T_VIDRO_N = troca(G.VIDRO_N, [['uEst.x', 'vEstP'], ['uEst.y', 'vFic.w']]), T_VIDRO_COMUM = troca(G.VIDRO_COMUM, [['uniform vec4 uEst; uniform float uMinA;', '']]);
 
 export function materiaisCompletos({ U0, bib }){
   const vazia = (() => { const t = new THREE.DataArrayTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, 1); t.needsUpdate = true; return t; })();
@@ -57,19 +58,19 @@ export function materiaisCompletos({ U0, bib }){
     .replace('#include <color_fragment>', FTEX + `
       float cl = floor(vMat.w + .5); diffuseColor.rgb = vCor*xA.rgb; if (fPin){ diffuseColor.rgb = uCor*(cl == 8. ? .62 : 1.); if (cl == 1.){ float vis = abs(dot(normalize(vViewPosition), normalize(vNormal))); diffuseColor.rgb *= mix(1., mix(.55, 1.18, vis), uFloco*.8); } }`)
     .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = cl == 1. ? mix(.5, .34, uFloco) : clamp(vMat.x*xB.z, 0., 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = cl == 1. ? .62*uFloco : cl == 8. ? 0. : vMat.y*xB.w;')
-    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = normalize(normal + xN);\n' + T_NORMAL + `
+    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = normalize(normal + xN);\n' + T_NORMAL + T_TINTA + `
       if (cl == 1. && uFloco > .01){ float perto = smoothstep(.0016, .0003, length(fwidth(vRep))); if (perto > 0.){ vec3 f1 = hC3(floor(vRep*1500.)) - .5, f2 = hC3(floor(vRep*3400.)) - .5; normal = normalize(normal + (f1 + f2*.6)*.24*uFloco*perto); } }`)
     .replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
-      if (vDan.y > .01) clearcoatNormal = normal; if (cl == 1.){ float pt = smoothstep(.003, .0006, length(fwidth(vRep))); if (pt > 0.){ vec3 q = vRep*420.; float a0 = nC(q); clearcoatNormal = normalize(clearcoatNormal + normalMatrix*(vec3(nC(q + vec3(.5,0,0)), nC(q + vec3(0,.5,0)), nC(q + vec3(0,0,.5))) - a0)*.010*pt); } }`)
+      if (vDan.x + vDan.y + vEst > .01) clearcoatNormal = normal; if (cl == 1.){ float pt = smoothstep(.003, .0006, length(fwidth(vRep))); if (pt > 0.){ vec3 q = vRep*420.; float a0 = nC(q); clearcoatNormal = normalize(clearcoatNormal + normalMatrix*(vec3(nC(q + vec3(.5,0,0)), nC(q + vec3(0,.5,0)), nC(q + vec3(0,0,.5))) - a0)*.010*pt); } }`)
     .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += vLuz;')
-    .replace('#include <lights_physical_fragment>', T_TINTA + `
+    .replace('#include <lights_physical_fragment>', `
       #include <lights_physical_fragment>
       material.clearcoat = cl == 1. ? 1. : cl == 7. ? .5 : 0.; if (cl == 7.) material.clearcoatRoughness = .1; if (fPin && !gl_FrontFacing){ material.clearcoat = 0.; material.diffuseColor *= .38; material.roughness = .7; material.specularColor *= .6; }` + T_APLICA)
     .replace('#include <aomap_fragment>', '{ float ao = mix(1., xA.a, .8); reflectedLight.indirectDiffuse *= ao*fEnv; reflectedLight.indirectSpecular *= mix(1., ao, .7)*fEnv; }'); };
   vidro.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = vert(s.vertexShader); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + G.FRAG_COMUM + FC + T_VIDRO_COMUM)
-    .replace('#include <color_fragment>', 'diffuseColor.rgb = vCor;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = 0.;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += vLuz;')
+    .replace('#include <color_fragment>', 'diffuseColor.rgb = vCor;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = 0.;').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + T_VIDRO_N).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += vLuz;')
     .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n float luzV = dot(reflectedLight.indirectDiffuse + reflectedLight.directDiffuse, vec3(.33))*6.;' + T_VIDRO); };
-  opaco.customProgramCacheKey = () => 'completo1'; vidro.customProgramCacheKey = () => 'completoV1';
+  opaco.customProgramCacheKey = () => 'completo2'; vidro.customProgramCacheKey = () => 'completoV2';
   const sombra = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); sombra.onBeforeCompile = (s) => { s.uniforms.uPecas = U.uPecas; s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n attribute float aPeca; uniform mat4 uPecas[${MAX_P}];`).replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (uPecas[int(aPeca + .5)]*vec4(transformed, 1.)).xyz;'); }; sombra.customProgramCacheKey = () => 'completoS1';
   return { U, opaco, vidro, sombra, env(k){ opaco.envMapIntensity = k; vidro.envMapIntensity = k * 1.33; } }; }
 

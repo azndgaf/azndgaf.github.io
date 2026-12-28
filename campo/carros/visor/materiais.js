@@ -6,6 +6,7 @@
 //   materialUnico()  tudo num material só, por atributo de vértice: um desenho por malha, para trânsito instanciado
 //   tabela()         os números crus, para quem quiser montar de outro jeito
 import * as THREE from 'three';
+import { COMUM, NORMAL as FRAG_NORMAL, TINTA as FRAG_TINTA, APLICA as FRAG_TINTA_APLICA, VIDRO_COMUM as FRAG_VIDRO_COMUM, VIDRO_N as FRAG_VIDRO_N, VIDRO as FRAG_VIDRO } from './chapa.js';
 
 const c = (r, g, b) => [r, g, b];
 // cor em espaço linear (os mesmos números do ateliê, foto.py). r rugosidade, m metal, v verniz, env força do reflexo, base = o que há debaixo da tinta (metal | plastico)
@@ -93,94 +94,14 @@ const VERT = /* glsl */`
   #endif`;
 const FRAG_COMUM = /* glsl */`
   #ifdef DANO
-    varying vec4 vDan; varying vec3 vRis; varying float vEst; float dSemV = 0., dFundo = 0., dNu = 0.;
+    varying vec4 vDan; varying vec3 vRis; varying float vEst; float dSemV = 0., dFundo = 0., dNu = 0., dVinco = 0.;
   #endif
-  uniform mat3 normalMatrix; varying vec3 vRep; varying vec3 vNl;` + RUIDO;
-// normal: onde a chapa enrugou, mistura a normal da face (dobra seca, com quina) e pequenas mossas. É isto que tira a cara de borracha
-const FRAG_NORMAL = /* glsl */`
-  #ifdef DANO
-  if (vDan.y > .01){
-    vec3 fN = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); if (dot(fN, normal) < 0.) fN = -fN;
-    float am = clamp(vDan.y, 0., 1.);
-    normal = normalize(mix(normal, fN, .55*DUREZA*smoothstep(.08, .6, am)));
-    vec3 q = vRep*26.; float e = .35, n0 = nC(q); vec3 gr = vec3(nC(q + vec3(e,0,0)), nC(q + vec3(0,e,0)), nC(q + vec3(0,0,e))) - n0;
-    vec3 q2 = vRep*61.; float n2 = nC(q2); gr += .45*(vec3(nC(q2 + vec3(e,0,0)), nC(q2 + vec3(0,e,0)), nC(q2 + vec3(0,0,e))) - n2);
-    normal = normalize(normal - normalMatrix*gr*.30*smoothstep(.25, .9, am)*DUREZA);
-  }
-  #endif`;
-// tinta em camadas: verniz, tinta, fundo (primer) e o que houver embaixo. O risco corre no sentido em que o obstáculo deslizou
-const FRAG_TINTA = /* glsl */`
-  #ifdef DANO
-  #ifndef BORRACHA
-  { float rasp = clamp(vDan.x, 0., 1.), am = clamp(vDan.y, 0., 1.), est = clamp(vEst, 0., 1.);
-    if (rasp + am + est > .01){
-      vec3 nR = abs(normalize(vNl)), dR = abs(vRis); float al, at;                     // o risco corre num dos eixos do carro: direção interpolada vértice a vértice faria redemoinho
-      if (dR.z >= dR.x && dR.z >= dR.y){ al = vRep.z; at = nR.x > nR.y ? vRep.y : vRep.x; } else if (dR.x >= dR.y){ al = vRep.x; at = nR.z > nR.y ? vRep.y : vRep.z; } else { al = vRep.y; at = nR.x > nR.z ? vRep.z : vRep.x; }
-      float torto = (nC(vRep*4.) - .5)*.03;
-      float r1 = nC(vec3(al*3., (at + torto)*230., 1.)), r2 = nC(vec3(al*7. + 9., (at - torto*.5)*620., 5.)), r3 = nC(vec3(al*1.4, (at + torto)*46., 8.));
-      float px = length(fwidth(vRep)); float longe = smoothstep(.0022, .009, px);                       // de longe o risco fino vira média, sem chuvisco
-      r1 = mix(r1, .5, longe); r2 = mix(r2, .5, longe);
-      float risco = smoothstep(1.02 - rasp*.62, 1.10 - rasp*.52, max(r1, max(r2*.97, r3*1.02)) + rasp*.16);
-      float lasca = nC(vRep*52.)*.45 + nC(vRep*140.)*.35 + nC(vec3(al*20., at*150., 3.))*.2;                                                // lascas onde a chapa dobrou seco
-      float solta = smoothstep(.0, .05, est*.9 + rasp*.20 - lasca);
-      dSemV = clamp(max(risco, max(solta, smoothstep(.15, .7, rasp)*.7)), 0., 1.);
-      dFundo = max(risco*smoothstep(.2, .6, rasp), solta);
-      dNu = max(risco*smoothstep(.42, .75, rasp)*smoothstep(.35, .62, r3 + rasp*.25), smoothstep(.10, .17, est*.9 + rasp*.20 - lasca));
-    } }
-  #else
-    dFundo = .30*clamp(vDan.x, 0., 1.)*nC(vRep*40.);      // borracha ralada: só fica mais clara e fosca
-  #endif
-  #endif`;
+  uniform mat3 normalMatrix; varying vec3 vRep; varying vec3 vNl;` + RUIDO + COMUM;
 const AVESSO = `if (!gl_FrontFacing){\n#ifdef USE_CLEARCOAT\n material.clearcoat = 0.;\n#endif\n material.diffuseColor *= .38; material.roughness = .7; material.specularColor *= .6; }\n`;
-const FRAG_TINTA_APLICA = /* glsl */`
-  #ifdef DANO
-    material.diffuseColor = mix(material.diffuseColor, vec3(.23, .235, .24), dFundo*.92);                // fundo cinza da fábrica
-    #ifdef CHAPA
-      material.diffuseColor = mix(material.diffuseColor, vec3(.13, .131, .135), dNu); material.specularColor = mix(material.specularColor, vec3(.36, .365, .37), dNu); material.roughness = mix(material.roughness, .46, dNu);
-    #else
-      material.diffuseColor = mix(material.diffuseColor, vec3(.035, .034, .033), dNu); material.roughness = mix(material.roughness, .8, dNu);
-    #endif
-    material.roughness = max(material.roughness, mix(material.roughness, .62, dSemV*(1. - dNu)));
-    float fuli = clamp(vDan.z, 0., 1.)*(.6 + .4*nC(vRep*9.)); material.diffuseColor *= 1. - .93*fuli; material.specularColor *= 1. - .8*fuli; material.roughness = mix(material.roughness, .95, fuli);
-    #ifdef USE_CLEARCOAT
-      material.clearcoat *= (1. - dSemV)*(1. - fuli); material.clearcoatRoughness = mix(material.clearcoatRoughness, .22, smoothstep(.05, .5, vDan.x + vDan.y*.4));
-    #endif
-  #endif`;
-
 // vidro: opaco no rasante, claro de frente, reflexo por cima sem segunda passada (nada de transmission, que redesenha a cena inteira).
 // uTrin[i] = xyz do ponto da pancada, w = força. uEst: x = 0 inteiro, 1 trincado, 2 estilhaçado; y = 1 laminado (para-brisa, teia) ou 0 temperado (vira farelo)
-const FRAG_VIDRO_COMUM = /* glsl */`
-  uniform vec4 uTrin[4]; uniform vec4 uEst; uniform float uMinA;
-  vec2 hV(vec2 p){ vec3 q = hC3(vec3(p, 3.7)); return q.xy; }
-  float celula(vec2 p, out vec2 id){ vec2 i = floor(p), f = fract(p); float a = 9., b = 9.; id = i; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){ vec2 g = vec2(x, y), o = hV(i + g)*.86 + .07; float d = length(g + o - f); if (d < a){ b = a; a = d; id = i + g; } else if (d < b) b = d; } return b - a; }
-  // teia: raios que saem do ponto e anéis quebrados entre eles, como no para-brisa de verdade
-  float teia(vec3 p, vec3 u, vec3 v, vec4 g){ vec3 e = p - g.xyz; vec2 q = vec2(dot(e, u), dot(e, v)); float r = length(q), R = g.w; if (R <= 0. || r > R*1.25) return 0.;
-    float an = atan(q.y, q.x), nr = 17., k = an/6.2831853*nr, w = nC(vec3(q*9., g.x*7.))*.55 + nC(vec3(q*31., 2.))*.16, kk = k + (w - .35)*.9, id = floor(kk), fr = abs(fract(kk) - .5);
-    float px = fwidth(r)*1.2 + .0007, len = R*(.45 + .8*hC(vec3(mod(id, nr), g.y*9., 4.)));
-    float raio = smoothstep(px*2., px*.4, (.5 - fr)*6.2831853/nr*max(r, .012))*step(r, len);
-    float an2 = r*(24. - 26.*min(r/R, .75)) + hC(vec3(id, 8., g.z*5.))*1.1, anel = smoothstep(px*46., px*9., abs(fract(an2) - .5)*1.6)*step(hC(vec3(id, floor(an2), 2.)), .92 - r/R*.95);
-    float moido = smoothstep(.055, .012, r*(.8 + nC(vec3(q*60., 1.))*.6));
-    return max(max(raio, anel*.75), moido); }`;
-const FRAG_VIDRO = /* glsl */`
-  float frV = pow(1. - abs(dot(normalize(vViewPosition), normal)), 3.2); float aV = mix(uMinA, .96, frV);
-  #ifdef DANO
-  if (uEst.x > .5){
-    vec3 nV = normalize(vNl), uV = normalize(abs(nV.y) < .8 ? cross(vec3(0,1,0), nV) : cross(vec3(1,0,0), nV)), wV = cross(nV, uV); float tr = 0.;
-    if (uEst.y > .5) for (int i = 0; i < 4; i++) tr = max(tr, teia(vRep, uV, wV, uTrin[i]));
-    vec2 pV = vec2(dot(vRep, uV), dot(vRep, wV)); vec2 id, id2; float px2 = fwidth(pV.x) + fwidth(pV.y);
-    if (uEst.y < .5 || uEst.x > 1.5){                                                                     // temperado: farelo de 8 a 12 mm no vidro inteiro
-      float d1 = celula(pV*95., id), d2 = celula(pV*17. + 5., id2); float f = smoothstep(.20 + px2*70., .02, d1)*mix(1., .45, smoothstep(.002, .012, px2)), gl = hC(vec3(id, 1.));
-      if (uEst.y < .5) tr = max(tr, f*.85 + gl*.16);
-      if (uEst.x > 1.5){                                                                                  // já estourou: só sobram dentes presos na borda (ou um buraco, no laminado)
-        float dente = .014 + .05*pow(hC(vec3(id2, 6.)), 3.) + .012*hC(vec3(id, 9.));
-        if (uEst.y < .5){ if (vDan.w > dente) discard; } else for (int i = 0; i < 4; i++) if (uTrin[i].w > 0. && length(vRep - uTrin[i].xyz) < uTrin[i].w*.34*(.7 + .6*hC(vec3(id2, 4.)))) discard; } }
-    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.60, .66, .67)*(.25 + dot(gl_FragColor.rgb, vec3(.6)) + luzV), tr*.8); aV = max(aV, tr*.92);
-  }
-  #endif
-  gl_FragColor.a = aV;`;
-
 // os trechos de shader, para completo.js montar o carro de três desenhos com a mesma cara
-export const GLSL = { VERT_COMUM, VERT, FRAG_COMUM, NORMAL: FRAG_NORMAL, TINTA: FRAG_TINTA, APLICA: FRAG_TINTA_APLICA, VIDRO_COMUM: FRAG_VIDRO_COMUM, VIDRO: FRAG_VIDRO };
+export const GLSL = { VERT_COMUM, VERT, FRAG_COMUM, NORMAL: FRAG_NORMAL, TINTA: FRAG_TINTA, APLICA: FRAG_TINTA_APLICA, VIDRO_COMUM: FRAG_VIDRO_COMUM, VIDRO_N: FRAG_VIDRO_N, VIDRO: FRAG_VIDRO };
 // que textura veste cada material (nomes de campo/carros/texturas/indice.json). Troque aqui, ou em criaMateriais({ veste: {...} }), para outra época ou carro gasto
 export const VESTE_PADRAO = { tecido: { t: 'tecido/malha_preta' }, tecido2: { t: 'tecido/pontilhado' }, painel: { t: 'plastico/painel_areia' }, painel_claro: { t: 'plastico/painel_areia', cor: [5.6, 5.4, 5.1] }, couro: { t: 'tecido/couro_liso' }, forro: { t: 'tecido/forro' }, carpete: { t: 'tecido/carpete' }, plastico: { t: 'plastico/parachoque_novo' }, preto_liso: { t: 'plastico/preto_brilhante' }, borracha: { t: 'plastico/borracha' },
   aro: { t: 'metal/liga' }, calota: { t: 'metal/liga', cor: [.86, .86, .88], metal: .75 }, tambor: { t: 'metal/fundido' }, pinca: { t: 'metal/fundido' }, pneu: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, pneu_lado: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, banda: { t: 'pneu/banda_comum_novo', uv: 1 }, disco: { t: 'metal/disco_riscado', uv: 1 }, aco: { t: 'metal/roda_aco' }, motor_bloco: { t: 'metal/fundido' }, motor_tampa: { t: 'cofre/aluminio' }, radiador: { t: 'cofre/radiador' }, escape: { t: 'cofre/escape' } };
@@ -202,7 +123,7 @@ export function criaMateriais(op = {}){ const VESTE = { ...VESTE_PADRAO, ...op.v
     m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U, Um);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + VERT_COMUM).replace('#include <begin_vertex>', '#include <begin_vertex>' + VERT);
       let f = s.fragmentShader.replace('#include <common>', '#include <common>' + FRAG_COMUM + (t.tinta ? '\n uniform vec3 uCor; uniform float uFloco;' : '') + (t.vidro ? FRAG_VIDRO_COMUM : ''));
-      f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (t.vidro ? '' : FRAG_NORMAL) + (t.tinta ? `
+      f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (t.vidro ? FRAG_VIDRO_N : FRAG_NORMAL + FRAG_TINTA) + (t.tinta ? `
         { float pxF = length(fwidth(vRep)), perto = smoothstep(.0016, .0003, pxF);                        // floco de alumínio: brilha só de perto; de longe entra na conta do metal
           if (uFloco > .01){ vec3 f1 = hC3(floor(vRep*1500.)) - .5, f2 = hC3(floor(vRep*3400.)) - .5; normal = normalize(normal + (f1 + f2*.6)*.24*uFloco*perto); } }` : ''));
       if (t.tinta){
@@ -212,17 +133,17 @@ export function criaMateriais(op = {}){ const VESTE = { ...VESTE_PADRAO, ...op.v
           .replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
           #ifdef USE_CLEARCOAT
             #ifdef DANO
-              if (vDan.y > .01) clearcoatNormal = normal;
+              if (vDan.x + vDan.y + vEst > .01) clearcoatNormal = normal;
             #endif
             { float px = length(fwidth(vRep)), pt = smoothstep(.003, .0006, px); vec3 q = vRep*420.; float a0 = nC(q); clearcoatNormal = normalize(clearcoatNormal + normalMatrix*(vec3(nC(q + vec3(.5,0,0)), nC(q + vec3(0,.5,0)), nC(q + vec3(0,0,.5))) - a0)*.010*pt); }        // casca de laranja
           #endif`); }
       if (m.defines.TRI) f = f.replace('#include <common>', '#include <common>' + TRI_COMUM).replace('#include <map_fragment>', 'tW = pow(abs(normalize(vNl)), vec3(8.)); tW /= tW.x + tW.y + tW.z; tA = vRep.zy*uM; tB = vRep.xz*uM + vec2(.41, .17); tD = vRep.xy*uM + vec2(.23, 0.); diffuseColor.rgb *= trS(tC); vec3 tOrm = trS(tO);')
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(roughness*tOrm.g, 0., 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness*tOrm.b;').replace('#include <aomap_fragment>', '{ float ao = mix(1., tOrm.r, .8); reflectedLight.indirectDiffuse *= ao; reflectedLight.indirectSpecular *= mix(1., ao, .7); }')
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n { vec2 a = trI(tA), b = trI(tB), d = trI(tD); vec3 q = vec3(0., a.y, a.x)*tW.x + vec3(b.x, 0., b.y)*tW.y + vec3(d.x, d.y, 0.)*tW.z; normal = normalize(normal + normalize(normalMatrix*q + 1e-6)*length(q)); }');
-      if (!t.vidro) f = f.replace('#include <lights_physical_fragment>', FRAG_TINTA + '\n#include <lights_physical_fragment>\n' + (t.tinta ? AVESSO : '') + FRAG_TINTA_APLICA);
+      if (!t.vidro) f = f.replace('#include <lights_physical_fragment>', '\n#include <lights_physical_fragment>\n' + (t.tinta ? AVESSO : '') + FRAG_TINTA_APLICA);
       else f = f.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n float luzV = dot(reflectedLight.indirectDiffuse + reflectedLight.directDiffuse, vec3(.33))*6.;' + FRAG_VIDRO);
       s.fragmentShader = f; };
-    m.customProgramCacheKey = () => ['carro4', t.tinta ? 't' : t.vidro ? 'v' : 'c', JSON.stringify(m.defines)].join('|');
+    m.customProgramCacheKey = () => ['carro5', t.tinta ? 't' : t.vidro ? 'v' : 'c', JSON.stringify(m.defines)].join('|');
     poeTex(nome, m); if (!proprio) cache.set(chave, m); todos.push(m); return m;
   }
   // texturas do ateliê (campo/carros/texturas, do artista de materiais): lê indice.json e veste pelo nome. Sem a pasta, fica a cor lisa.
@@ -266,8 +187,8 @@ export function materialUnico({ dano = false, instanciado = true } = {}){
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + FRAG_COMUM + (dano ? '\n varying float vEstP;' : '') + '\n varying vec4 vMat; varying vec4 vInst; varying vec3 vCorI;')
       .replace('#include <color_fragment>', (dano ? 'if (abs(vMat.w - 2.) < .5 && vEstP > 1.5 && vDan.w > .012 + .05*pow(nC(vRep*30.), 3.)) discard;\n' : '') + 'bool pin = abs(vMat.w - 1.) < .5; diffuseColor.rgb = pin ? vCorI : vColor; if (pin){ float vis = abs(dot(normalize(vViewPosition), normalize(vNormal))); diffuseColor.rgb *= mix(1., mix(.55, 1.18, vis), vInst.w*.8); }')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pin ? mix(.5, .34, vInst.w) : vMat.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = pin ? .62*vInst.w : vMat.y;')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FRAG_NORMAL)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FRAG_NORMAL + FRAG_TINTA)
       .replace('#include <emissivemap_fragment>', '\n{ float k = floor(vMat.w + .5);' + (dano ? ' if (vEstP > .5 && k > 2.) k = 0.;' : '') + ' if (k == 3.) totalEmissiveRadiance += vec3(1., .95, .85)*2.6*vInst.y; else if (k == 4.) totalEmissiveRadiance += vec3(1., .03, .015)*(.45*vInst.y + 2.2*vInst.x); else if (k == 5.) totalEmissiveRadiance += vec3(1., .33, .02)*3.*step(.5, vInst.z*sign(vRep.x)); }')
-      .replace('#include <lights_physical_fragment>', FRAG_TINTA + '\n#include <lights_physical_fragment>\n' + (dano ? ' if (abs(vMat.w - 2.) < .5 && vEstP > .5){ float tv = smoothstep(.55, .75, nC(vRep*vec3(60.)))*.6; material.diffuseColor = mix(material.diffuseColor, vec3(.5, .55, .55), .25 + tv); material.roughness = .4; }\n' : '') + ' #ifdef USE_CLEARCOAT\n if (!pin || !gl_FrontFacing) material.clearcoat = 0.; if (!gl_FrontFacing) material.diffuseColor *= .38;\n #endif\n' + FRAG_TINTA_APLICA); };
+      .replace('#include <lights_physical_fragment>', '\n#include <lights_physical_fragment>\n' + (dano ? ' if (abs(vMat.w - 2.) < .5 && vEstP > .5){ float tv = smoothstep(.55, .75, nC(vRep*vec3(60.)))*.6; material.diffuseColor = mix(material.diffuseColor, vec3(.5, .55, .55), .25 + tv); material.roughness = .4; }\n' : '') + ' #ifdef USE_CLEARCOAT\n if (!pin || !gl_FrontFacing) material.clearcoat = 0.; if (!gl_FrontFacing) material.diffuseColor *= .38;\n #endif\n' + FRAG_TINTA_APLICA); };
   m.customProgramCacheKey = () => 'unico3|' + JSON.stringify(m.defines); return m;
 }

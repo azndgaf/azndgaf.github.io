@@ -4,7 +4,7 @@
 //  3. monta a armação: uma grade de nós de uns 24 cm com barras que esmagam e não voltam, e prende cada vértice na célula dele
 import { fichaVertice } from './materiais.js';
 import { pontos } from './cofre.js';
-const FINO = { pintura: .08, plastico: .13, vidro: .10, lanterna: .10, lente: .10, forro: .28, preto: .40, placa: .10 };      // o Tor já vem com aresta curta: só parte o que passar disto
+const FINO = { pintura: .10, plastico: .18, vidro: .14, lanterna: .14, lente: .14, forro: .40, preto: .50, placa: .10 };      // o Tor já vem com aresta curta: só parte o que passar disto
 const DENTRO = /^(forro|painel|painel_claro|tecido2?|carpete|preto|preto_liso|disco|borracha|refletor|cromado|bulbo|farol_fundo|aro_escuro|aco|cinza|motor_bloco|motor_tampa|radiador|escape|bateria_polo|reservatorio|pintura_fosca)$/;
 const MOLE = { pintura: 1, plastico: .45, forro: .5, preto: .5, carpete: .4, placa: 0, cromado: .3, vidro: 0, serigrafia: 0, lente: 0, lanterna: 0, espelho: 0 };
 

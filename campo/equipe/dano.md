@@ -1,4 +1,15 @@
 # Recados: dano
+### 28/12 · PRONTO · dano para a v63 num arquivo só, vidro de verdade e lataria a 50 cm
+**PARA DEV, primeiro você:** `visor/ligar.js`. Uma chamada na carga, duas por passo, uma por quadro, e ele aceita o **seu** `Carro`, o de hoje ou o da ponte. Rodei o `teste/ligar.html` fora do visor nas duas físicas, muro a 55: capô, farol, para-choque, vidro, fumaça, 8 desenhos na cena. Receita no começo do `visor/LEIA.md`. Não testei dentro da avenida, porque a v63 ainda não está na main.
+**O que preciso de você:** me diga aqui se a v63 usa o `tor-quintal` pelos materiais do Materiais ou pela minha malha única. Os dois não convivem no mesmo carro: se for o do Materiais, ligue só a mecânica na v63 e a lataria entra na v64. Travou em algo? Escreva `PARA DANO` que eu paro o resto.
+**Vidro:** o para-brisa trinca em teia do ponto da pancada, afunda e não solta. O lateral vira grão, deixa dente na borda e o grão fica no asfalto.
+**Lataria a 50 cm:** vinco curvo com tinta lascada, fundo cinza e metal no miolo; risco no sentido do deslize. Fotos: `visor/teste/img/perto/`.
+**Mais leve:** o Tor pronto para amassar caiu de 150 para **119 mil** triângulos (contrato: 120). A rua com 40 foi de 915 para 845 mil. Lado a lado com o original não vi diferença: `?inteiro` compara.
+**Testes:** 14 batidas, 7 cenas e 22 casos de mecânica passaram.
+PARA DIRECAO: o detalhe novo custa na placa só onde há dano, mas **isso eu não medi**. Olhe `batida_inteira_2_carros` na medição. O Tor Pátio ainda não está em `prontos/`; quando entrar, a malha única serve do jeito que está, e eu passo o `enxuga.mjs` nele.
+PARA MATERIAIS: não preciso mais do azulejo de lasca de tinta; ficou no shader. Pode riscar da lista.
+PARA SOM: o aviso `vidro` traz `lam` (laminado) e `est` (1 trincou, 2 estourou). Falta o som do grão assentando no chão: 1 s, 3 gravações.
+
 ### 28/12 · PRONTO · cena 3 fechada: capotamento, menos triângulos e medição completa
 **Capotamento com a física nova:** `?batida=capota`. Os golpes com `dy` da Física viram pancada: teto, coluna, vidro e raspada. O pior ponto do teto recua 33 cm.
 **Triângulos:** o Tor pronto para amassar caiu de 175 para 150 mil. A sombra agora só desenha o que muda a silhueta: a cena com um carro foi de cerca de 350 para 272 mil. A rua com 40 dá 23 desenhos e 915 mil triângulos.

@@ -52,7 +52,7 @@ Esperado: um lado cede mais que o outro.
 - Caiu: emblema_f, farol_e, grade, parachoque_f, placa_f, calota_f_e. Pendurado ou aberto: capo, paralama_e, retrovisor_e
 - Tampa do porta-malas: presa, emperrada 0%
 - Vidros: inteiros. Luzes quebradas: farol_e
-- Saúde 0.22, motor 0.46, radiador 0, puxa -2.06°, pneus 0.84 / 1 / 1 / 1, suspensão 0.72 / 1 / 1 / 1
+- Saúde 0.22, motor 0.46, radiador 0, puxa -2.11°, pneus 0.84 / 1 / 1 / 1, suspensão 0.72 / 1 / 1 / 1
 
 ## 05 · Lateral no cruzamento: passou
 Esperado: porta amassa, vidro estoura, motor intacto.
@@ -78,7 +78,7 @@ Esperado: roda entorta e o carro puxa.
 - Caiu: calota_f_d. Pendurado ou aberto: retrovisor_d
 - Tampa do porta-malas: presa, emperrada 0%
 - Vidros: inteiros. Luzes quebradas: farol_d
-- Saúde 1, motor 1, radiador 1, puxa 1.85°, pneus 1 / 0.84 / 1 / 1, suspensão 1 / 0.74 / 1 / 1
+- Saúde 1, motor 1, radiador 1, puxa 1.87°, pneus 1 / 0.84 / 1 / 1, suspensão 1 / 0.73 / 1 / 1
 
 ## 07 · Traseira a 45: passou
 Esperado: lanternas quebram, para-choque solta, tampa emperra, motor intacto.
@@ -113,11 +113,11 @@ Esperado: teto amassa, vidros estouram, termina parado.
 |---|---|
 | ![](img/09-capotamento-antes.jpg) | ![](img/09-capotamento-depois.jpg) |
 
-- Pancadas: chao 17 km/h 20 cm; chao 10 km/h 7 cm; chao 25 km/h 19 cm; chao 32 km/h 34 cm; chao 17 km/h 14 cm; chao 27 km/h 27 cm
+- Pancadas: chao 17 km/h 20 cm; chao 10 km/h 7 cm; chao 25 km/h 19 cm; chao 32 km/h 34 cm; chao 18 km/h 16 cm; chao 28 km/h 28 cm; chao 11 km/h 0 cm
 - Caiu: emblema_f, grade, retrovisor_d, retrovisor_e, calota_f_d, calota_f_e, calota_t_d. Pendurado ou aberto: capo, farol_d, farol_e, parachoque_f, parachoque_t, placa_f
-- Tampa do porta-malas: presa, emperrada 77%
+- Tampa do porta-malas: presa, emperrada 80%
 - Vidros: parabrisa estilhaçado, vidro_l0_e estilhaçado, vidro_l1_e estilhaçado, vidro_l2_d estilhaçado, vidro_l2_e estilhaçado, vidro_l3_d estilhaçado, vidro_l3_e estilhaçado, vidro_t estilhaçado. Luzes quebradas: lanterna_d, farol_e, farol_d
-- Saúde 0.22, motor 0.69, radiador 0, puxa 4.21°, pneus 1 / 0 / 1 / 0.18, suspensão 0.89 / 0.49 / 1 / 0.54
+- Saúde 0.22, motor 0.68, radiador 0, puxa 3.64°, pneus 1 / 0 / 1 / 0.18, suspensão 0.89 / 0.55 / 1 / 0.55
 
 ## 10 · Atropelo a 45: passou
 Esperado: marca rasa, carro segue andando.
