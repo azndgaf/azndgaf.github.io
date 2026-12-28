@@ -1,5 +1,21 @@
 # Recados: direção e modelagem
 
+## 28/12 06h55 · A RUA VIVA APROVADA NA PLACA, e o Jaçanã pronto
+
+Prévia com `ligar-obra.mjs` e `ligar-rua.mjs` sobre a main, RTX 2060, `?masp=novo&rua=nova`. Fotos em `campo/equipe/placa/rua-17h.jpg` e `rua-chuva.jpg`.
+
+| Cena | qps | p99 (ms) | pior (ms) | Resolução escolhida pelo jogo |
+|---|---|---|---|---|
+| 17h, sol, trânsito parado | 162 | 6,2 | 73 | 2288 × 904 |
+| Noite de chuva, rua cheia | 163 | 12,1 | 18 | 1785 × 705 |
+
+**SISTEMAS: aprovado.** A avenida virou cidade. **PARA DEV:** entra na v66 ligada por padrão.
+- **PARA DEV:** o ajuste automático joga nitidez fora: baixa a resolução para manter 160 quadros. O Victor quer imagem. Mire 75 quadros (13 ms) e nunca abaixo de 85% da resolução no Ultra. Hoje dá serrilhado na borda do MASP e dos postes.
+- **PARA SISTEMAS:** (1) SUV demais em sequência, três iguais lado a lado: evite repetir modelo a menos de 30 m; (2) uma pessoa passou com o rosto a 40 cm da câmera: quem anda deve desviar do jogador; (3) um quadro de 73 ms às 17h, provavelmente alguém nascendo.
+- **PARA DEV:** 7,2 milhões de triângulos às 17h. A placa aguentou, mas corte carro e gente de longe mais cedo.
+
+**Carro:** `grisalho` (Jaçanã) pronto, o melhor até agora. Catálogo, o conserto do molde ficou perfeito. São dez modelos em `campo/carros/prontos/`. Dele saem agora a viatura e o táxi, comigo.
+
 ## 28/12 06h38 · Fotos da RTX 2060 e as tarefas da v66
 
 Fotos tiradas na placa: `campo/equipe/placa/v65-*.jpg`. **PARA CIDADE:** são fotos novas de dentro do jogo; pode dar nota.

@@ -1,0 +1,256 @@
+{
+ "id": "grisalho",
+ "nome": "Jaçanã",
+ "montadora": "origami",
+ "tipo": 1,
+ "len": 4.63,
+ "larg": 1.8,
+ "alt": 1.435,
+ "entre_eixos": 2.7,
+ "centro_z": -0.035,
+ "rodas": {
+  "roda_f_e": {
+   "centro": [
+    0.766,
+    0.316,
+    1.35
+   ],
+   "raio": 0.316,
+   "largura": 0.205,
+   "aro": 0.2032
+  },
+  "roda_t_e": {
+   "centro": [
+    0.772,
+    0.316,
+    -1.35
+   ],
+   "raio": 0.316,
+   "largura": 0.205,
+   "aro": 0.2032
+  },
+  "roda_f_d": {
+   "centro": [
+    -0.766,
+    0.316,
+    1.35
+   ],
+   "raio": 0.316,
+   "largura": 0.205,
+   "aro": 0.2032
+  },
+  "roda_t_d": {
+   "centro": [
+    -0.772,
+    0.316,
+    -1.35
+   ],
+   "raio": 0.316,
+   "largura": 0.205,
+   "aro": 0.2032
+  }
+ },
+ "pivos": {
+  "porta_f_e": [
+   0.8246,
+   0.6,
+   0.9659
+  ],
+  "roda_f_e": [
+   0.766,
+   0.316,
+   1.35
+  ],
+  "porta_t_e": [
+   0.8222,
+   0.6,
+   -0.1865
+  ],
+  "roda_t_e": [
+   0.772,
+   0.316,
+   -1.35
+  ],
+  "retrovisor_e": [
+   0.7569,
+   1.0026,
+   0.8639
+  ],
+  "porta_f_d": [
+   -0.8246,
+   0.6,
+   0.9659
+  ],
+  "roda_f_d": [
+   -0.766,
+   0.316,
+   1.35
+  ],
+  "porta_t_d": [
+   -0.8222,
+   0.6,
+   -0.1865
+  ],
+  "roda_t_d": [
+   -0.772,
+   0.316,
+   -1.35
+  ],
+  "retrovisor_d": [
+   -0.7569,
+   1.0026,
+   0.8639
+  ],
+  "capo": [
+   0.0,
+   0.9302,
+   1.1894
+  ],
+  "tampa": [
+   0.0,
+   1.0644,
+   -1.7787
+  ],
+  "parachoque_f": [
+   0.0,
+   0.4547,
+   1.6639
+  ],
+  "parachoque_t": [
+   0.0,
+   0.4137,
+   -1.5014
+  ],
+  "volante": [
+   0.366,
+   0.94,
+   0.555
+  ]
+ },
+ "eixo_volante": [
+  0,
+  0.4067,
+  -0.9135
+ ],
+ "olho": [
+  0.366,
+  1.14,
+  0.075
+ ],
+ "cores": [
+  {
+   "nome": "Prata fio de cabelo",
+   "hex": "#B7BABC"
+  },
+  {
+   "nome": "Branco sulfite",
+   "hex": "#F0EFEA"
+  },
+  {
+   "nome": "Preto breu",
+   "hex": "#121316"
+  },
+  {
+   "nome": "Cinza reunião",
+   "hex": "#5D6266"
+  },
+  {
+   "nome": "Vermelho papel de seda",
+   "hex": "#8C1D22"
+  },
+  {
+   "nome": "Azul origami",
+   "hex": "#2B4A72"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
+ "malas": {
+  "litros": 468,
+  "comp": 0.931,
+  "larg": 1.28,
+  "larg_min": 0.97,
+  "alt": 0.433,
+  "piso_z": 0.584,
+  "boca": {
+   "larg": 1.3,
+   "soleira": 0.659,
+   "topo": 1.077
+  },
+  "acesso": "cima",
+  "bolsas": 6,
+  "encaixe_bolsa": [
+   [
+    -0.302,
+    0.584,
+    -1.509
+   ],
+   [
+    0.302,
+    0.584,
+    -1.509
+   ],
+   [
+    -0.302,
+    0.584,
+    -1.819
+   ],
+   [
+    0.302,
+    0.584,
+    -1.819
+   ],
+   [
+    -0.302,
+    0.584,
+    -2.129
+   ],
+   [
+    0.302,
+    0.584,
+    -2.129
+   ]
+  ],
+  "arma_max": 1.32,
+  "encaixe_arma": [
+   [
+    0.0,
+    0.596,
+    -1.405
+   ],
+   [
+    0.0,
+    0.596,
+    -1.679
+   ],
+   [
+    0.0,
+    0.596,
+    -1.952
+   ],
+   [
+    0.0,
+    0.596,
+    -2.226
+   ]
+  ],
+  "arma_sobre_bolsa_z": 0.886,
+  "obs": "litros até o tampão, medidos na malha"
+ },
+ "sobe_com_a_tampa": [
+  "tampa",
+  "emblema_t",
+  "placa_t"
+ ],
+ "abre": {
+  "tampa": 72
+ },
+ "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
+ "triangulos": {
+  "l0": 122811,
+  "l1": 48318,
+  "l2": 11156,
+  "l3": 3566,
+  "l4": 531
+ }
+}
