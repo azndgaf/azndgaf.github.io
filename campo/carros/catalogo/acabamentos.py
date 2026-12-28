@@ -271,21 +271,22 @@ def bijuteria(_,q,g):
 def chaveco(_,q,g):
     c=refaz(q); T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']; ed=c['ed']; c['bit']=.650
     # vinco no ombro e friso fino a meia altura
-    n,t=c['nariz_x'],c['tras_x']; c['vincos']=[dict(linha=[(n-.05,.668),(ed,.690),(0,.700),(et,.706),(t+.05,.708)],ini=t+.03,fim=n-.05,some=.08,forca=.20,raio=.008,alcance=.40)]; c['vincos']+=trilho(c['vincos'][0],.012)
+    n,t=c['nariz_x'],c['tras_x']; c['vincos']=[dict(linha=[(n-.05,.668),(ed,.690),(0,.700),(et,.706),(t+.05,.708)],ini=t+.03,fim=n-.05,some=.08,forca=.20,raio=.008,alcance=.40)]; c['vincos']+=trilho(c['vincos'][0],.012)+cinta(c,-1.32,.55)
     c['friso']=[(c['colb']-.030,c['parabrisa'][0][0]-.230,.430),(et+.345,c['colb']-.115,.430)]; c['friso_larg']=.0125
     c['conchas']=[(c['colb']+.080,.760,.065,.024,.011)]; c['mac_mat']='cromado'; c['retro']=dict(caixa=True,mat='plastico'); c['apoio_t']=False
     # recorte da tampa: desce quase reto; pontos juntos, porque com poucos a curva estoura e corta a tampa em duas
-    c['tampa']=[(float(x),float(z)) for x,z in zip(np.linspace(37.9,37.1,9),np.linspace(.826,.590,9))]; c['tampa_base']=[(37.1,.572),(36.2,.561),(33.5,.556),(17,.555),(0,.555)]; c['pt_topo']=[(k,.543) for k,_ in c['pt_topo']]; c['pt_emenda']=[(et-.42,.543),(et-.418,.51)]
+    m0=c['mala_lado']; c['mala_lado']=m0[:-1]+[(-2.185+(-.018),m0[-1][1]-.002)]; zz=np.linspace(.832,.590,14); c['tampa']=[(float(T([(.634-.010*(.832-z)/.242,z)])[0][0]),float(z)) for z in zz]
+    k=c['tampa'][-1][0]; c['tampa_base']=[(k,.5635),(k-.2,.5595),(k-.6,.5585),(17,.558),(0,.558)]; c['pt_topo']=denso(c,[(0,.5585),(20,.5585),(lat(c,'t',et-.300,.5585),.5585)]); c['pt_emenda']=[(et-.300,.5585),(et-.296,.50)]
     # farol: retângulo com o lado de dentro em meia-lua, pisca âmbar na quina
     zb,za=.556,.690; a=lambda y:F([(y,.62)])[0][0]; m=np.radians(np.linspace(90,270,13)); meia=[(a(.442+.067*np.cos(w)),.623+.067*np.sin(w)) for w in m]
     c['farol_pts']=[[(a(.443),zb),(a(.705),zb)],[(a(.710),zb+.004),(a(.712),za-.004)],[(a(.705),za),(a(.443),za)]]+[[meia[k],meia[k+1]] for k in range(0,12,2)]+[[meia[12],(meia[12][0]+.05,meia[12][1])]]
-    c['farol']=dict(lente='lente',fundo='refletor',prof=.080,enc=.96,copos=[(a(.485),.623,.058,.055,'baixo'),(a(.655),.623,.034,.045,'seta')])
+    c['farol']=dict(lente='lente',fundo='refletor',prof=.080,enc=.96,copos=[(a(.485),.623,.058,.055,'baixo'),(a(.655),.623,.034,.060,'seta')])
     c['capo_frente']=[(k,.6935) for k,_ in c['capo_frente']]
     # grade: cinco barras finas, da ponta de um farol à do outro
-    f=c['frente_']; ga=a(.352); f.update(g_folga=.004,g_cima=[(0,.690),(ga*.6,.690),(ga,.690)],g_baixo=[(0,.558),(ga*.6,.558),(ga,.558)],ga=ga-.4,barras=[.580,.602,.624,.646,.668],b_inc=0,mat_barra='cromado',esp=.0030,emb=(.624,.032),saia=.225)
-    # para-choque de plástico cinza com friso cromado
-    c['laminas']=[('f',.392,.522,66,.050,'cinza'),('t',.400,.530,66,.048,'cinza'),('f',.452,.462,66.4,.0530,'cromado'),('t',.460,.470,66.4,.0510,'cromado')]
-    c['pc_topo']=[(k,.5555) for k,_ in c['pc_topo']]; c['pc_emenda']=[(ed+.42,.5555),(ed+.42,.53),(ed+.418,.50)]; c['placa_f']=.352; c['placa_f_dx']=.030
+    f=c['frente_']; ga=a(.340); f.update(g_folga=.004,g_cima=[(0,.690),(ga*.6,.690),(ga,.690)],g_baixo=[(0,.558),(ga*.6,.558),(ga,.558)],ga=ga-.4,barras=[.580,.602,.624,.646,.668],b_inc=0,mat_barra='cromado',esp=.0030,emb=(.624,.032),saia=.225)
+    # para-choque de plástico com friso cromado
+    c['laminas']=[('f',.392,.522,66,.050,'plastico'),('t',.400,.530,66,.048,'plastico'),('f',.444,.470,66.4,.0530,'cromado'),('t',.452,.478,66.4,.0510,'cromado')]
+    k=lat(c,'f',ed+.296,.5555)/c['pc_topo'][-1][0]; c['pc_topo']=[(x*k,.5555) for x,_ in c['pc_topo']]; c['pc_emenda']=[(ed+.296,.5555),(ed+.294,.53),(ed+.288,.49)]; c['placa_f']=.352; c['placa_f_dx']=.030
     # lanterna: meia-lua deitada, reta embaixo, dois gomos
     b=lambda y:T([(y,.68)])[0][0]; w=np.linspace(0,np.pi,25); arco=[(b(.577+.150*np.cos(v)),.616+.143*np.sin(v)**.8) for v in w]
     c['lant_pts']=[[(b(.430),.612),(b(.724),.612)]]+[[arco[k],arco[k+1]] for k in range(0,24,2)]+[[arco[24],(arco[24][0]-.03,.613)]]
@@ -293,12 +294,13 @@ def chaveco(_,q,g):
     c['placa_t']=.690; c['emb_t']=(.815,.024)
     # coluna C: respiro em meia-lua de 110 mm, em cinco lâminas
     o=[]
-    for d,h in ((-.044,.030),(-.022,.047),(0,.053),(.022,.047),(.044,.030)):
-        x,z=et-.075+d,1.030; o.append([np.array(p) for p in ((x-.0045,z),(x+.0045,z),(x+.0045,z+h),(x-.0045,z+h))])
+    for d,h in ((-.036,.024),(-.018,.038),(0,.043),(.018,.038),(.036,.024)):
+        x,z=et-.052+d,.968; o.append([np.array(p) for p in ((x-.0035,z),(x+.0035,z),(x+.0035,z+h),(x-.0035,z+h))])
     c['rasgos']=o
+    c['xbanco_t']=-.585; c['xbanco']=-.02
     c['extra'].update(escape=(.46,.215),pisca=(ed+.42,.600),antena=.35)
     c['roda']=dict(tipo='aco',raios=8,aro=.1651,larg=.165,face=.0775)
     k=b(.40); c['letras']=[('CHAVECO','t',k,.800,.020),('KN 1.6','t',-k,.800,.020)]
     return c
 
-ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria}
+ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco}

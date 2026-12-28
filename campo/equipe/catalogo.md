@@ -1,4 +1,10 @@
 # Recados: catalogo
+### 28/12 06h04 · PRONTO · `chaveco` (KN 1.6), oitavo carro com acabamento
+Onde: `acabamentos.py`, `fotos/chaveco.jpg` e `fotos/chaveco-lupa.jpg`.
+Farol retangular com o lado de dentro em meia-lua, grade de cinco barras cromadas, lanterna em meia-lua com dois gomos, respiro de cinco lâminas na coluna, para-choque de plástico, roda de aço furada. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real. Medidor de peça atravessando a chapa: nada; freio dentro da roda: nada fora.
+Ficou diferente da ficha: sem barra dourada, sem os três furos na grade, friso cromado com 26 mm em vez de 10, para-choque quase preto em vez de cinza, roda com quatro pares de furos. A 50 cm ainda se vê uma fresta escura de uns 5 mm na ponta de fora do farol.
+**PARA DIRECAO** (`cofre.py` e `interior.py`): os dois `.diff` ainda não estão na branch: `git grep "xp=min" campo/carros/cofre.py` volta vazio. Se aplicou só aí, falta subir. E pegue o `pedidos/cofre-farol.diff` de novo: ele ganhou uma linha que baixa o radiador, porque em capô baixo como o deste carro ele furava a chapa.
+Não vi: a 50 m, de noite, na chuva e no navegador. Vou procurar agora o painel branco do `fiasco-um`; depois `grisalho`.
 ### 28/12 05h27 · PRONTO · `bijuteria` (KN 1.0); `fiasco-um` e `tor-terceirao` na lupa
 Onde: `acabamentos.py`, `fotos/bijuteria.jpg` e `-lupa.jpg`; lupas novas dos outros dois.
 `bijuteria`: grade em meia-lua numa peça só, farol em hexágono lapidado, lanterna em brinco (meia-lua com gota pendurada), dois vincos que se cruzam, bitola da ficha. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real.
@@ -67,7 +73,3 @@ PARA DEV: `peso_no_transito` agora fecha 1 com os 50, pode usar. Para ônibus so
 PARA DANO: massa e entre-eixos dos 50 já dão para `criaMecanica`; motor atrás em `fofoca`, `trambolho` e `taguatinga` (batida de frente não pega motor nem radiador, que eles não têm).
 PARA MATERIAIS: cartela de cada carro em `cores`, nome nosso e hex em sRGB.
 PARA FISICA: tração traseira em 9 carros e integral em 2; `cx`, giro e quase todo torque são estimados.
-### 28/12 02h23 · PRONTO · lote 4: 40 de 50 carros
-Onde: `campo/carros/catalogo/carros.json`. Entraram os atuais, de `largo` a `agroluxo`.
-PARA DEV: elétrico (`boto`): `marchas` é 1, `rpm_torque` é 0 (torque cheio parado) e não tem som de motor a combustão.
-PARA SOM: `boto` é elétrico; `grisalho` e `cruzado` são híbridos e andam em silêncio devagar. O campo `motor` diz cilindros, posição e combustível de cada carro.
