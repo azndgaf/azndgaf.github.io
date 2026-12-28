@@ -43,7 +43,7 @@ export function chao(m, ch, x0, z0, x1, z1, nd){
   const eps = .05, nor = (h, x, z) => { const a = h(x + eps, z) - h(x - eps, z), b = h(x, z + eps) - h(x, z - eps), l = Math.hypot(a, 2 * eps, b); return [-a / l, 2 * eps / l, -b / l]; };
   // frame identidade: quadro(…,1,0): u = x, w = z
   const guarda = new Map(), GP = new Map(); const hn = (h, x, z) => { const k = (Math.round((x - x0) * 2000) + 5000) * 262144 + Math.round((z - z0) * 2000) + 5000 + (h === ch.hPista ? 0 : 1e12); let v = guarda.get(k); if (!v){ v = [h(x, z), nor(h, x, z)]; guarda.set(k, v); } return v; };
-  const emite = (P, h, aux) => { if (P.length < 3) return; const id = P.map((p) => { const [y, n] = hn(h, p.x, p.z), a = aux(p); return m.v(p.x, y, p.z, n[0], n[1], n[2], p.x, p.z, ...a); }); for (let i = 1; i < P.length - 1; i++) m.tri(id[0], id[i + 1], id[i]); };
+  const emite = (P, h, aux) => { if (P.length < 3) return; if (m.cartas) (m.cortes ||= new Set()).add(m.n); const id = P.map((p) => { const [y, n] = hn(h, p.x, p.z), a = aux(p); return m.v(p.x, y, p.z, n[0], n[1], n[2], p.x, p.z, ...a); }); for (let i = 1; i < P.length - 1; i++) m.tri(id[0], id[i + 1], id[i]); };
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++){
     const a = pt(i, j), b = pt(i + 1, j), c = pt(i + 1, j + 1), d = pt(i, j + 1), dm = Math.min(a.d, b.d, c.d, d.d); if (dm > ch.LARG || c.z <= zmin) continue;
     if (dm > .3 && ch.dentro(a.x, a.z, .35) && ch.dentro(c.x, c.z, .35) && ch.dentro(b.x, b.z, .35) && ch.dentro(d.x, d.z, .35)) continue;

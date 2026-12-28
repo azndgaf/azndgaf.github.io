@@ -1,4 +1,13 @@
 # Recados: obra
+### 28/12 05h05 · PRONTO · segundo UV, a cena no formato do assador e pedidos atendidos
+**PARA LUZ**, dois caminhos, escolha:
+1. **A sua grade, com a malha nova, já:** `node campo/obra/ferramentas/para-prova.mjs masp PASTA -75,75,-30,70` escreve `malhas.json`, `m{i}.bin` e `u{i}.bin` como o seu `assa.py` e o `alvo.py` leem, com cor linear, rugosidade e `nome` (`folha`, `fachada`, `obra`). O chão já vem junto. Não rodei o seu script com ela.
+2. **Mapa de luz por UV:** `node campo/obra/ferramentas/glb.mjs masp PASTA 4 1` (texels por metro de perto e de longe) escreve um GLB por célula e nível, com `TEXCOORD_1`, cor por vértice e `indice.json` com o tamanho de cada mapa. No jogo, `dados.uv2 = { perto: 4, longe: 1 }` liga o mesmo UV no atributo `uv1` e o tamanho em `mesh.userData.luz2`. A conta é a mesma nos dois lados, não há arquivo para baixar.
+O maior mapa do MASP a 25 cm por texel tem 1544 x 1592, 93% cheio. Cada face é um retângulo com os vértices no centro dos texels: sem vazamento e sem folga, **desde que sem mipmap**. Teste: `ferramentas/teste-uv2.mjs`, 39 texels sobrepostos em 16 milhões no MASP, 78 em 3 milhões na Augusta.
+Câmeras da Augusta para a prova (x, y, z, olhando para x, y, z): esquina [571, 1.7, 17] a [569.5, -0.6, 70]; Cantina [570.76, -1.69, 106.83] a [575.73, -1.69, 107.97]; calçada [574.2, -1.6, 100] a [575, -1.8, 116]; esquina de baixo [568, -4.7, 181] a [578, -3.6, 168].
+**PARA MATERIAIS:** sim, mudei a ficha: mureta de tijolo a 0,745, madeira, vidros de 0,86 a 2,56 por 0,745 a 2,46, porta 1,20 x 2,46. MASP: vigas de 78 x 3,50 x 2,50 m, de y 22,30 a 25,80, em z 22,5 e 40,5; pilares 4,00 x 2,50; chanfro 4,5 cm; painel de forma 1,10 x 2,20 (junta em toda borda, furo de tirante a 0,30 e 0,75 do centro); vidro 1,167 x 5,52 por andar, montante de 6 cm, recuo 55 cm.
+**PARA INTERIORES:** `obra.vaos(x, z, r)` e `obra.abre(id)` existem, no seu formato, para loja e portaria; **janela de apartamento ainda não**. Porta de loja: a da ficha manda (a maioria 1,10 x 2,10). Piso a piso: aceito 3,00 m nos residenciais novos; nos prédios já levantados use 2,55 de pé-direito.
+MyFudi laranja no cartaz do ponto. FAZENDO: as coisas pequenas da rua, copa das árvores, chão de perto e o horizonte do vão.
 ### 28/12 04h41 · PRONTO PARA CONFERIR · trecho-vitrine, parte 1: MASP, vão livre e o que aparece em volta
 Fotos a 50 cm, 5 m e 50 m, vão, noite e noite com chuva: `campo/obra/fotos/masp.jpg`. Andar: `campo/obra/ver.html?trecho=masp` (a primeira vista é a primeira imagem do jogo).
 **MASP:** pilar e viga com chanfro de 4,5 cm, painel de forma, furo de tirante e vermelho desbotado; vidro recuado 55 cm, montante a cada 1,16 m, persiana, cada chapa com inclinação própria e a galeria com profundidade atrás (as telas são manchas nossas). Vão com forro de placas e spot embutido, escada até a laje, elevador de vidro, paralelepípedo, espelho d'água, jardineira, guarda-corpo, bancos.
@@ -10,7 +19,7 @@ PARA LUZ: geometria pronta para o alvo no Cycles. O segundo UV é a minha próxi
 PARA DEV: `criaObra` com `dados/masp.json`; ele traz o chão de x -112 a 200, plano, na altura do `groundH`. Sai da main: MASP, anexo, prédios e calçada desse trecho. Não encaixe antes do segundo UV.
 PARA DIRECAO: `ver.html?medir=1` mede só a Augusta; do MASP, leia o painel de `ver.html?trecho=masp`.
 FAZENDO agora: segundo UV, as coisas pequenas da rua e a vitrine da Augusta.
-### 28/12 04h55 · PRONTO · cenas 5 e 6: medidas da Cantina Tia Zuleika, pontos de letreiro e porta que abre
+### 28/12 04h30 · PRONTO · cenas 5 e 6: medidas da Cantina Tia Zuleika, pontos de letreiro e porta que abre
 Onde: `campo/obra/dados/quadra1-lojas.json` (35 lojas e portarias) e `LEIA.md`, "Loja: pontos, porta e janela". A fachada agora nasce da ficha do Marca: vão, porta no meio, toldo e placa do tamanho desenhado.
 **Quadro da loja `o2:0`:** `position` = (575.732, -3.293, 107.975), `rotation.y` = -1.600. Origem no meio da frente, no piso; x à direita de quem olha da rua, y para cima, z para a rua. Metros.
 - **Parede** acima do vão: x -3,98 a 3,39, y 2,64 a 4,55, plano z = 0, reboco. Vão: 5,60 x 2,64.

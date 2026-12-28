@@ -22,7 +22,10 @@ export function criaPortas({ THREE, grupo, camada, D, esconde }){
         corre(0, -A, A, (a, b, y) => pre(a, b, B - e, B, y)); corre(1, -B, B - e, (a, b, y) => pre(A - e, A, a, b, y)); corre(2, -B, B - e, (a, b, y) => pre(-A, -A + e, a, b, y)); pre(-A + e, A - e, -B, -B + e); }
       return sai; },
     api(fx){ fichas = fx; const pega = (id) => { const f = fx.get(id); if (!f) throw Error('loja ainda não carregada ou inexistente: ' + id); return f; };
-      return { // some com a placa de textura (e com o toldo) quando a peça fabricada entra; false devolve
+      return { // vãos perto de um ponto, no formato que Interiores pediu; ponto no meio da soleira, rumo em graus (0 = +z, 90 = +x)
+        vaos(x, z, raio = 40){ const L = []; for (const f of fx.values()){ const [ox, oy, oz] = f.origem; if (Math.hypot(ox - x, oz - z) > raio) continue; const p = f.porta || f.vao, c = (p.x0 + p.x1) / 2; L.push({ id: f.id, lote: f.lote, tipo: f.tipo === 'loja' ? 'loja' : 'portaria', ramo: f.ramo, andar: 0, larg: p.x1 - p.x0, alt: p.altura, peitoril: 0, recuo: -(p.z ?? 0), x: ox + c * Math.cos(f.giro), y: oy, z: oz - c * Math.sin(f.giro), rumo: ((f.giro * 180 / Math.PI) % 360 + 360) % 360, planta: f.planta, semente: f.semente }); } return L; },
+        abre(id, sim = true){ return this.interior(id, sim); },
+        // some com a placa de textura (e com o toldo) quando a peça fabricada entra; false devolve
         fabricado(id, sim = true, { toldo = true } = {}){ const f = pega(id); esconde(num(f, 'letreiro'), sim); if (toldo) esconde(num(f, 'toldo'), sim); },
         // abertura de 0 a 1; já = true pula a animação. Só abre com o interior ligado: porta aberta para uma sala desenhada no vidro denuncia o truque
         porta(id, abertura = 1, ja = false){ const f = pega(id); const v = vivas.get(id); if (f.porta?.tipo !== 'vidro' || !v?.dentro) return false; v.alvo = Math.min(1, Math.max(0, abertura)); if (ja) v.a = v.alvo; aplica(v); return true; },

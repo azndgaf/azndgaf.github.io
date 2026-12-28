@@ -54,6 +54,7 @@ for f in FX:
     if F: p = F[0]; alvo['placa'] = [p['x'], p['y'], p['larg'], p['alt'], p['luz']]
     for p in pc:
         if p['tecnica'] == 'toldo': alvo['toldo'] = [p['x'], min(p['y']+p['alt']/2, alvo['vao']+.07) if F else p['y']+p['alt']/2, p['larg'], p['alt'], p['fundo']]
+    if f['id'] == 'cantina-tia-zuleika': alvo['frente_loja'] = dict(porta=[1.2, 2.46], vidro=[.86, 2.56, .745, 2.46])      # medida fabricada pelo Materiais
     alvo['bandeira'] = any(p['tecnica'] == 'bandeirola' for p in pc)
 D['lotes'].sort(key=lambda l: (l['lado'], l['frente'][0][1]))
 D['fundos'] = [dict(altura_m=f['altura_m'], contorno=f['contorno']) for f in L['fundos'] if 495 < sum(p[0] for p in f['contorno'])/len(f['contorno']) < 645 and 66 < sum(p[1] for p in f['contorno'])/len(f['contorno']) < 172]

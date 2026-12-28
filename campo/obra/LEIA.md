@@ -51,3 +51,6 @@ Quadro da loja: `grupo.position = origem`, `grupo.rotation.y = giro`; origem no 
 ## Trecho do MASP (`dados/masp.json`, `js/marco.js`)
 `ferramentas/masp.py CAMINHO/paulista` gera os dados (contornos do OpenStreetMap, ODbL). O que é único na cidade fica em `js/marco.js` e entra por `marcos: [{ tipo, x, z, r, h }]`: `masp`, `vao`, `esqueleto`, `trianon`, `canteiro`. Campos novos: `plano: true` (rua sem caimento, na altura do `groundH`), `corte` (até onde o chão vai), rua com `fecha: true` (começa no primeiro ponto), lote com `solto: true` (fachada nas quatro faces), lote `tipo: 'praca'` (só reserva o chão).
 Material novo: camada 16, concreto de forma. Prédio de fundo: janela com recuo calculado no material.
+
+## Luz assada: segundo UV
+`dados.uv2 = { perto, longe }` (texels por metro) cria o atributo `uv1`; `js/uv2.js` faz a conta, igual no jogo e no exportador. Um mapa por malha, sem mipmap. `ferramentas/glb.mjs` exporta para o Blender, `ferramentas/para-prova.mjs` exporta no formato de `campo/luz/prova`, `ferramentas/teste-uv2.mjs` confere.
