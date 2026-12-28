@@ -21,7 +21,7 @@ css=r''':root{--cal:#f4f2ec;--disp:"Big Shoulders Display",Impact,sans-serif;--c
 .tit.on .logo i{animation:bate .34s cubic-bezier(.5,0,.9,.4) .85s both}.tit.on .logo i:nth-of-type(2){animation-delay:1.35s}@keyframes bate{from{opacity:0;transform:translateY(-1.1em) rotate(-9deg)}30%{opacity:1}to{opacity:1;transform:none}}
 .tit.on .sp{animation:surge 1.6s ease 2.1s both}
 button{font:600 17px/1 var(--cond);letter-spacing:.03em;color:var(--cal);background:rgba(8,11,15,.62);border:1px solid rgba(244,242,236,.3);border-radius:3px;padding:14px 20px;cursor:pointer}button:hover{background:rgba(30,34,40,.9)}button:focus-visible{outline:2px solid var(--cal);outline-offset:3px}
-#ini{position:fixed;inset:0;display:grid;place-content:center;z-index:9}#ini button{font-size:22px;padding:18px 32px}.tri{justify-self:center;margin-top:20px;font:600 17px/1 var(--cond);letter-spacing:.03em;color:#b9bec4;cursor:pointer;border-bottom:1px solid rgba(244,242,236,.3);padding:8px 2px}.tri:hover{color:var(--cal)}.tri:focus-within{outline:2px solid var(--cal);outline-offset:4px}.tri input{position:absolute;width:1px;height:1px;opacity:0}#pula{position:fixed;right:clamp(16px,3vw,40px);top:clamp(16px,4vh,36px);z-index:8;opacity:.75}
+#ini{position:fixed;inset:0;display:grid;place-content:center;z-index:9}#ini button{font-size:22px;padding:18px 32px}#pula{position:fixed;right:clamp(16px,3vw,40px);top:clamp(16px,4vh,36px);z-index:8;opacity:.75}
 @media(max-width:720px){.pe{flex-direction:column;align-items:flex-start;gap:14px}}'''
 html=r'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abertura de Cr1me Hed1ondo</title>
@@ -32,11 +32,12 @@ html=r'''<!DOCTYPE html>
 <div class="car" id="car"><div class="veu"></div><div class="pe"><div class="dica" id="dica" aria-live="polite"></div><div class="pente" id="pente" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100"></div></div></div>
 <div class="tit" id="tit"><div class="logo" role="img" aria-label="Cr1me Hed1ondo"><span>CR</span><i></i><span>ME</span><span>HED</span><i></i><span>ONDO</span></div><div class="sp">São Paulo</div></div>
 <canvas id="cena" role="img" aria-label="Num muro escuro, um pixador escreve em branco: Escrito por Victor Asen. Uma sirene passa, ele corre e a latinha cai. No rótulo: Produção Asen Studios."></canvas><div class="preto" id="preto"></div>
-<div id="ini"><button id="toca" type="button" disabled>Preparando</button><label class="tri" id="tri" tabindex="0"><span id="trn">Escolher a trilha em mp3</span><input type="file" id="arq" accept="audio/*"></label></div><button id="pula" type="button" hidden>Pular</button>
+<div id="ini"><button id="toca" type="button" disabled>Preparando</button></div><button id="pula" type="button" hidden>Pular</button>
 <script type="module">
 import * as T from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{Reflector}from'three/addons/objects/Reflector.js';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
 /* ============ ROTEIRO, em segundos ============ */
-const ESC0=1.3,ESC1=9.9,SIRENE=8.6,SUSTO=11.2,CAI=11.45,PASSA=12.35,FECHA=15.0,QUEDA=20,MUSICA='tema.mp3';
+// casado com o tema "Midnight Rain on the Avenida": trecho quieto aos 17 s, cordas aos 19 s, batida aos 25,40 s
+const ESC0=1.4,ESC1=14.4,SIRENE=13.3,SUSTO=16.2,CAI=16.45,PASSA=17.35,FECHA=20.3,QUEDA=25.4,VIRADA=25.4,MUSICA='tema.mp3';
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),su=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mx=(a,b,k)=>a+(b-a)*k;
 let sem=11;const R=()=>{sem=(sem*16807)%2147483647;return sem/2147483647};
 /* ============ LETRAS: eixo dos traços da fonte Pixo Reto SP, de Bruno Corrente (SIL OFL) ============ */
@@ -104,7 +105,7 @@ function quadro(t,dt){if(t<CAI+4||mudou)pinta(t);if(mudou){tp.needsUpdate=true;m
  const ner=.0012+.012*Math.exp(-Math.pow((t-PASSA)/.8,2)),sx=(Math.sin(t*1.7)+Math.sin(t*2.9+1)*.6+Math.sin(t*11)*.25)*ner,sy=(Math.cos(t*1.3)+Math.sin(t*3.7)*.5+Math.cos(t*13)*.25)*ner;
  const A=vr.set(mx(pcx[0],.16,abre)+sx,mx(pcx[1],1.42,abre)+sy,z).clone(),Al=new T.Vector3(mx(pcx[0],.16,abre)+sx*.6,mx(pcx[1],1.50,abre)+sy*.6,0);
  /* da parede para a latinha */
- const kc=su(CAI+1.0,FECHA,t),prox=mx(.56,.37,su(FECHA-.6,QUEDA,t)),B=pf.clone().addScaledVector(nf,prox*.80).add(new T.Vector3(0,prox*.60,0)),Bl=pf.clone().add(new T.Vector3(0,.004,0));
+ const kc=su(CAI+1.0,FECHA,t),prox=mx(.62,.35,cl((t-FECHA+.8)/(QUEDA-FECHA+.8))),B=pf.clone().addScaledVector(nf,prox*.80).add(new T.Vector3(0,prox*.60,0)),Bl=pf.clone().add(new T.Vector3(0,.004,0));
  cam.position.lerpVectors(A,B,kc);cam.position.y+=Math.sin(kc*Math.PI)*.10;al.lerpVectors(Al,Bl,su(CAI+.75,FECHA-.8,t));cam.position.x+=sx*.12*kc;cam.lookAt(al);
  /* luz que acompanha a escrita */
  const es=su(.7,ESC0+.4,t)*(1-su(SUSTO,SUSTO+.8,t));lm.position.set(mx(hx,0,abre)*.9,2.3,4.2);lm.target.position.set(mx(hx,0,abre),mx(hy,1.6,.5),0);lm.angle=mx(.30,.92,abre);
@@ -141,11 +142,11 @@ function som(){ac=new(window.AudioContext||webkitAudioContext)();mes=ac.createGa
  /* latinha: cada batida com a força que a física deu, e o rolar */
  for(const[q,v]of PO.bat){const k=cl(v/5.5,.12,1);tine(Z+CAI+q,870+Math.random()*90,.16*k,.32);tine(Z+CAI+q+.004,1930,.07*k,.14);for(let i=0;i<3;i++)tine(Z+CAI+q+.03+i*.05+Math.random()*.03,2300+Math.random()*500,.022*k,.05);}
  {const s=ac.createBufferSource(),l=ac.createBiquadFilter(),G=ac.createGain();s.buffer=N;l.type='bandpass';l.frequency.value=1250;l.Q.value=3;const ini=Z+CAI+1.0,fim=Z+CAI+PO.q.length/420-.25;G.gain.setValueAtTime(0,ini);for(let i=0;i<16;i++)G.gain.linearRampToValueAtTime((i%2?.05:.012)*(1-i/16),ini+(fim-ini)*i/16+.01);G.gain.linearRampToValueAtTime(0,fim+.05);s.connect(l).connect(G).connect(mes);G.connect(rua);s.start(ini);s.stop(fim+.1);}
- (TRI?Promise.resolve(TRI.slice(0)):fetch(MUSICA).then(r=>r.ok?r.arrayBuffer():null)).then(b=>b&&ac.decodeAudioData(b)).then(b=>{if(!b)return;virada=achaVirada(b);mus=ac.createBufferSource();mus.buffer=b;mus.loop=true;vm=ac.createGain();mus.connect(vm).connect(ac.destination);
+ TEMA.then(b=>b&&ac.decodeAudioData(b.slice(0))).then(b=>{if(!b)return;mus=ac.createBufferSource();mus.buffer=b;mus.loop=true;vm=ac.createGain();mus.connect(vm).connect(ac.destination);
   /* a virada da batida cai exatamente em QUEDA: a música entra antes ou depois para isso */
-  const ini=inicio+QUEDA-virada,ag=ac.currentTime+.03,q=Math.max(ini,ag);vm.gain.setValueAtTime(0,q);vm.gain.linearRampToValueAtTime(.9,q+(ini<ag?.6:.05));mus.start(q,Math.max(0,q-ini));}).catch(()=>{});}
-let TRI=null,virada=QUEDA;function achaVirada(b){const d=b.getChannelData(0),J=b.sampleRate*.05|0,n=Math.min(d.length/J|0,900),e=new Float32Array(n);for(let i=0;i<n;i++){let s=0,l=0;for(let k=0;k<J;k+=2){const v=d[i*J+k];l+=(v-l)*.05;s+=l*l+v*v*.25;}e[i]=Math.sqrt(s/J*2);}let me=0,on=QUEDA;for(let i=80;i<n-40;i++){let a=0,p=0;for(let k=1;k<=12;k++)a+=e[i-k]/12;for(let k=0;k<24;k++)p+=e[i+k]/24;const v=p-a*1.05;if(v>me){me=v;on=i*.05;}}return on;}
-$('#arq').onchange=async e=>{const f=e.target.files[0];if(!f)return;TRI=await f.arrayBuffer();$('#trn').textContent=f.name;};
+  const ini=inicio+QUEDA-VIRADA,ag=ac.currentTime+.03,q=Math.max(ini,ag);vm.gain.setValueAtTime(0,q);vm.gain.linearRampToValueAtTime(.9,q+(ini<ag?.6:.05));mus.start(q,Math.max(0,q-ini));}).catch(()=>{});}
+/* o tema começa a baixar junto com a página, para o primeiro clique já ter som */
+const TEMA=fetch(MUSICA).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 /* ============ ARTES DO CARREGAMENTO ============ */
 const ARTES=[['arte-motoboy.webp','68%','34%'],['arte-domino.webp','60%','40%'],['arte-elevado.webp','66%','34%'],['arte-boobies.webp','66%','36%'],['arte-rio.webp','66%','34%'],['arte-fuga.webp','66%','36%'],['arte-metro.webp','74%','30%'],['arte-farol.webp','49%','30%'],['arte-pixador.webp','76%','32%']];
 const DICAS=['Aperte E perto de alguém para puxar conversa. O humor da pessoa muda com o que você diz.','Espaço puxa o freio de mão. Vire o volante antes e solte cedo para o carro voltar.','No molhado o carro para bem mais longe. Olhe a pista antes de acelerar.','Quem viu um crime precisa ligar ou achar um policial para denunciar. Isso leva tempo.','H esconde tudo da tela. Aperte de novo para voltar.','O tempo e a hora no jogo seguem São Paulo ao vivo.'];
@@ -159,9 +160,9 @@ async function artes(){$('#dica').textContent=DICAS[d];$('#car').classList.add('
 /* o jogo usa: ABERTURA.toca() (promessa que termina no título), ABERTURA.progresso(0 a 1) e ABERTURA.pronto() quando tudo estiver carregado E a primeira cena já desenhada */
 let viva=false,t0=0,tu=0,fimAb=null,salto=0,md=.016,ultq=0;function volta(){if(!viva)return;const t=(ac&&ac.state==='running'?ac.currentTime-inicio:(performance.now()-t0)/1000)+salto;quadro(Math.max(0,t),cl(t-tu,0,.1));if(t>1&&t-tu>0){md=md*.95+(t-tu)*.05;if(md>.027&&re.getPixelRatio()>.6&&t-ultq>1){re.setPixelRatio(re.getPixelRatio()*.8);ultq=t;md=.02;}}tu=t;if(t<QUEDA)requestAnimationFrame(volta);else acaba();}
 function acaba(){viva=false;cv.remove();$('#preto').remove();$('#pula').hidden=true;re.dispose();artes();}
-window.ABERTURA={async toca(){$('#ini').hidden=true;$('#pula').hidden=false;try{som();await Promise.race([ac.resume(),espera(300)]);}catch(e){}t0=performance.now();viva=true;requestAnimationFrame(volta);return new Promise(r=>fimAb=r);},progresso(p){const n=Math.round(p*N);[...$('#pente').children].forEach((b,i)=>b.classList.toggle('on',i<n));$('#pente').setAttribute('aria-valuenow',Math.round(p*100));},pronto(){this.progresso(1);pronto=true;},pula(){if(!viva)return;if(ac){mes.gain.linearRampToValueAtTime(0,ac.currentTime+.4);setTimeout(()=>{if(gj)gj.disconnect();},500);if(mus&&vm){const b=mus.buffer;vm.gain.linearRampToValueAtTime(0,ac.currentTime+.25);const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;s.loop=true;v.gain.setValueAtTime(0,ac.currentTime+.25);v.gain.linearRampToValueAtTime(.85,ac.currentTime+.4);s.connect(v).connect(ac.destination);s.start(ac.currentTime+.25,virada);mus=s;vm=v;}}acaba();},quadro,cena:{ce,cam,re}};
+window.ABERTURA={async toca(){$('#ini').hidden=true;$('#pula').hidden=false;try{som();await Promise.race([ac.resume(),espera(300)]);}catch(e){}t0=performance.now();viva=true;requestAnimationFrame(volta);return new Promise(r=>fimAb=r);},progresso(p){const n=Math.round(p*N);[...$('#pente').children].forEach((b,i)=>b.classList.toggle('on',i<n));$('#pente').setAttribute('aria-valuenow',Math.round(p*100));},pronto(){this.progresso(1);pronto=true;},pula(){if(!viva)return;if(ac){mes.gain.linearRampToValueAtTime(0,ac.currentTime+.4);setTimeout(()=>{if(gj)gj.disconnect();},500);if(mus&&vm){const b=mus.buffer;vm.gain.linearRampToValueAtTime(0,ac.currentTime+.25);const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;s.loop=true;v.gain.setValueAtTime(0,ac.currentTime+.25);v.gain.linearRampToValueAtTime(.85,ac.currentTime+.4);s.connect(v).connect(ac.destination);s.start(ac.currentTime+.25,VIRADA);mus=s;vm=v;}}acaba();},quadro,cena:{ce,cam,re}};
 $('#pula').onclick=()=>ABERTURA.pula();addEventListener('keydown',e=>{if(viva&&(e.key==='Escape'||e.key==='Enter'))ABERTURA.pula();});
-carregou.then(()=>{re.compile(ce,cam);const b=$('#toca');b.disabled=false;b.textContent='Começar';b.focus();window.CENA_PRONTA=1;}).catch(e=>{$('#toca').disabled=false;$('#toca').textContent='Começar';console.warn(e);});
-$('#toca').onclick=()=>{ABERTURA.toca();if(!window.JOGO){let p=0;const T_=performance.now(),k=setInterval(()=>{p=Math.min(1,(performance.now()-T_)/58000);ABERTURA.progresso(p);if(p>=1){clearInterval(k);ABERTURA.pronto();}},300);}};
+Promise.all([carregou,TEMA]).then(()=>{re.compile(ce,cam);const b=$('#toca');b.disabled=false;b.textContent='Começar';b.focus();window.CENA_PRONTA=1;}).catch(e=>{$('#toca').disabled=false;$('#toca').textContent='Começar';console.warn(e);});
+$('#toca').onclick=()=>{ABERTURA.toca();if(!window.JOGO){let p=0;const T_=performance.now(),k=setInterval(()=>{p=Math.min(1,(performance.now()-T_)/66000);ABERTURA.progresso(p);if(p>=1){clearInterval(k);ABERTURA.pronto();}},300);}};
 </script></body></html>'''
 open('web/index.html','w').write(html.replace('LATA',lata,1).replace('CSS',css,1).replace('BALA',bala,1))

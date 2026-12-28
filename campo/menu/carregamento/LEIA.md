@@ -1,3 +1,5 @@
+> SUBSTITUÍDO por `campo/menu/abertura` (27/12, 23:05). Não usar mais esta pasta.
+
 # Tela de carregamento (pedido do Victor, 27/12, 20:47)
 
 "Bem GTA like, com artes conceituais do jogo, não quero com cara de IA."
