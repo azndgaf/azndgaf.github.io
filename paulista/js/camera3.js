@@ -1,5 +1,5 @@
 // Braço da câmera em terceira pessoa (recado EG 1): uma esfera de 20 cm sai da cabeça e vai até o lugar da câmera; se encontra parede, poste, tronco ou carro, a câmera encurta depressa e volta devagar.
-import { boxes, trees } from './shared.js?v=61';
+import { boxes, trees } from './shared.js?v=62';
 const M = .2;
 // fração livre (0 a 1) do segmento que sai de (x, y, z) na direção (dx, dy, dz)
 export function livre(x, y, z, dx, dy, dz, veiculos, menos, m = M){

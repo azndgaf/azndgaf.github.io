@@ -118,3 +118,5 @@ As falas do jogo (respostas da tecla E, esbarrão e as conversas gravadas) foram
 **Sons de batida (v60), todos CC0 (domínio público), do Freesound.org**, em `assets/sons/batida/`: 237375 (squareal), 592388 (magnuswaker), 151624 (qubodup), 73198 (snardin42), 321482 (dslrguide) e 669718 (vestibule-door). Página de cada um: `https://freesound.org/s/<número>/`. CC0 não exige crédito; fica aqui por agradecimento.
 
 **Abertura, efeitos gravados (v61), todos CC0:** Free Firearm Sound Library, BigSoundBank e Freesound; a lista de cada arquivo está em `campo/som/fonte/FREESOUND.txt`, na branch `campo`. O jogo usa cópias em opus. Texturas do título: Concrete Floor 02 e Asphalt 02 (Poly Haven, CC0).
+
+**Falas por jeito (v62):** textos escritos para o projeto (branch `campo`, `campo/dialogo`), gravados no ElevenLabs (modelo `eleven_v4`), na assinatura do Victor, com as mesmas vozes aprovadas. Nenhuma pessoa, clube ou marca real é citada. Arquivos em `assets/voz/jeito/`.

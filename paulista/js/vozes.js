@@ -8,7 +8,8 @@ const MAX = 3, ALCANCE = 24;                  // vozes ao mesmo tempo; distânci
 const limpa = (t) => t.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();        // as marcas de interpretação ([ri], [suspira]) não vão para a legenda
 const AMBIENTE = false;                     // vozes soltas da rua (duplas num arquivo só, telefone sem gesto, pregão a qualquer distância): desligadas pelo recado CC
 const PERTO_LEG = 7;                         // vozes da rua só ganham legenda se quem fala está até esta distância (m); resposta ao jogador, sempre
-export function fazVozes(AC, saida, life, env, legenda = () => {}){
+export function fazVozes(AC, saida, life, env, legenda = () => {}, boca = null){
+  let TAB = {}; fetch('data/vozes_ganho.json').then((r) => r.json()).then((j) => { TAB = j; }).catch(() => {});
   const estado = { pronto: false, tocadas: 0, erros: 0, tocando: 0, ultima: '', carregados: 0 };
   let M = null; const buffers = new Map(), fontes = [], descanso = new Map();        // descanso: quando cada pessoa pode falar de novo
   fetch(DIR + 'manifest.json').then((r) => r.json()).then((j) => { M = Object.entries(j.arquivos).map(([arq, v]) => ({ arq, ...v })); estado.pronto = true; }).catch(() => { estado.erros++; });
@@ -30,7 +31,7 @@ export function fazVozes(AC, saida, life, env, legenda = () => {}){
     const vaga = { item, quem, no: null, pan: null, fim: agora() + 60 }; fontes.push(vaga);              // reserva a vaga já, para não passar do limite enquanto o arquivo baixa
     const buf = await baixa(item.arq); if (!buf){ fontes.splice(fontes.indexOf(vaga), 1); return; }
     const src = AC.createBufferSource(); src.buffer = buf; const pan = AC.createPanner(); pan.panningModel = 'equalpower'; pan.distanceModel = 'inverse'; pan.refDistance = 2.2; pan.rolloffFactor = 1.4; pan.maxDistance = 60;
-    const g = AC.createGain(); g.gain.value = item.tipo === 'ambulante' ? 1.25 : 1; src.connect(g).connect(pan).connect(saida);
+    const g = AC.createGain(); g.gain.value = (item.tipo === 'ambulante' ? 1.25 : 1) * (TAB[item.arq] || 1); src.connect(g).connect(pan).connect(saida); if (boca && quem.length === 1) boca(AC, g, quem[0], buf.duration);
     vaga.no = src; vaga.pan = pan; vaga.fim = agora() + buf.duration; posiciona(vaga); src.start(); estado.tocadas++; estado.ultima = item.arq; legendas(vaga, buf.duration, sempre);
     src.onended = () => { const k = fontes.indexOf(vaga); if (k >= 0) fontes.splice(k, 1); };
   }

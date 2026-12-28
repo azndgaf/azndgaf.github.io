@@ -1,21 +1,22 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=61';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=61';
-import { makeEnv, MODES } from './env.js?v=61';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=61';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=61';
-import { makeGround } from './ground.js?v=61';
-import { makeAtmosphere } from './atmos.js?v=61';
-import { makeLife } from './life.js?v=61';
-import { fazMotoristas } from './motoristas.js?v=61';
-import { fazVozes } from './vozes.js?v=61';
-import { fazCorpo } from './corpo.js?v=61';
-import { livre as raioLivre, braco, PE } from './camera3.js?v=61';
-import * as ABRE from './abertura.js?v=61';
-import { fazDica } from './dica.js?v=61';
-import { fazDialogo } from './dialogo.js?v=61';
-import { fazDirigir } from './dirigir.js?v=61';
-import { montaRua } from './som_carro.js?v=61';
+import { makeSunShadow } from './shadow.js?v=62';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=62';
+import { makeEnv, MODES } from './env.js?v=62';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=62';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=62';
+import { makeGround } from './ground.js?v=62';
+import { makeAtmosphere } from './atmos.js?v=62';
+import { makeLife } from './life.js?v=62';
+import { fazMotoristas } from './motoristas.js?v=62';
+import { fazVozes } from './vozes.js?v=62';
+import { fazCorpo } from './corpo.js?v=62';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=62';
+import * as ABRE from './abertura.js?v=62';
+import { fazDica } from './dica.js?v=62';
+import { fazDialogo } from './dialogo.js?v=62';
+import { fazFalas, NOMES } from './falas.js?v=62';
+import { fazDirigir } from './dirigir.js?v=62';
+import { montaRua } from './som_carro.js?v=62';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -274,7 +275,7 @@ function movePlayer(dt){
     const sp = run ? 7.5 : 3.2, k = 1 - Math.exp(-dt * 10);
     vel.x += ((-sy * f + cy * s) * sp - vel.x) * k; vel.z += ((-cy * f - sy * s) * sp - vel.z) * k; vel.y = 0;
     P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false);
-    { const q = life.esbarra(P, Math.hypot(vel.x, vel.z) < .5); if (q >= 0){ collide(P, false); if (esbT <= 0 && Math.hypot(vel.x, vel.z) > 2.4 && !life.peds[q].parado){ esbT = 3; if (!(vozes && soundOn && vozes.esbarrao(q))) dialogo.acontece('esbarrao', .8, 120); } } }      // não atravessa ninguém; quem leva o esbarrão reclama (voz gravada, com legenda)
+    { const q = life.esbarra(P, Math.hypot(vel.x, vel.z) < .5); if (q >= 0){ collide(P, false); if (esbT <= 0 && Math.hypot(vel.x, vel.z) > 2.4 && !life.peds[q].parado){ esbT = 3; if (!(soundOn && falas.diz(q, Math.hypot(vel.x, vel.z) > 5 ? 'esbarrao_forte' : 'esbarrao', { sempre: true })) && !(vozes && soundOn && vozes.esbarrao(q))) dialogo.acontece('esbarrao', .8, 120); } } }      // não atravessa ninguém; quem leva o esbarrão reclama (voz gravada, com legenda)
     P.x = clamp(P.x, -300, 928); P.z = clamp(P.z, -109.5, 60.4);
     P.y += (groundH(P.x, P.z) + EYE - P.y) * Math.min(1, dt * (P.y > 4 ? 2.5 : 9));      // pouso suave ao sair do drone, degrau do meio-fio
   }
@@ -295,7 +296,11 @@ let escolheMenu = null, paradoT = 0, batidasAntes = 0, atrAntes = 0, volanteT = 
 const PERSONAGEM = (() => { let q = Q.get('personagem'); if (q === 'ela') q = 'jogadora'; if (q === 'ele') q = 'jogador'; if (q !== 'jogador' && q !== 'jogadora'){ try { q = localStorage.getItem('paulista-personagem'); } catch (e) { q = ''; } } return q === 'jogadora' ? 'jogadora' : 'jogador'; })();
 function menuDialogo(rotulos, cb){ const el = $('fala'); escolheMenu = rotulos ? cb : null; if (!rotulos){ el.style.display = 'none'; menuFala = -1; return; } el.textContent = ''; rotulos.forEach(([num, r]) => { const b = document.createElement('button'), n = document.createElement('b'); b.type = 'button'; b.id = 'fala' + num; n.textContent = num; b.append(n, r); b.addEventListener('click', () => { escolheFala(num); canvas.focus(); }); el.append(b); }); const sm = document.createElement('small'), n = document.createElement('b'); n.textContent = 'E'; sm.append(n, 'encerra'); el.append(sm); el.style.display = 'block'; $('dica').style.display = 'none'; }
 function situacao(){ const c = env.horaCena(), e = env.state || {}; return { h: c.h, dia: c.dia, mes: new Date().getMonth() + 1, temp: env.temperatura(), chuva: e.rain || 0, sol: e.day > .5 && e.cloud < .6, x: P.x, z: P.z }; }
-const dialogo = fazDialogo({ life, som: () => ({ AC, geral, rua: master, ligado: !!AC && soundOn && AC.state === 'running' }), sit: situacao, legenda, menu: menuDialogo, personagem: PERSONAGEM }); window.__dialogo = dialogo;
+// todas as vozes passam por um limitador: a tabela de ganhos iguala o volume e o pico não estoura
+let semRua = false, limV = null, limG = null; const limita = (AC, para) => { const c = AC.createDynamicsCompressor(); c.threshold.value = -4; c.knee.value = 3; c.ratio.value = 16; c.attack.value = .002; c.release.value = .12; c.connect(para); return c; };
+const saidas = () => { if (AC && master && !limV){ limV = limita(AC, master); limG = limita(AC, geral); } return { voz: limV, lim: limG }; };
+const falas = fazFalas({ life, sit: () => situacao(), legenda: (...a) => legenda(...a), personagem: () => PERSONAGEM, ocupado: () => dialogo.aberto !== null && dialogo.aberto !== undefined, som: () => ({ AC, ...saidas(), ligado: !!AC && soundOn && AC.state === 'running' }), jogador: () => ({ x: P.x, z: P.z, fx: -Math.sin(yaw), fz: -Math.cos(yaw), ape: !fly && !dirigir.dirigindo }) }); window.__falas = falas; let falasB = [], falasA = 0;
+const dialogo = fazDialogo({ life, jeito: falas, som: () => ({ AC, geral, rua: master, ...saidas(), boca: (no, p, d) => falas.boca(AC, no, p, d), ligado: !!AC && soundOn && AC.state === 'running' }), sit: situacao, legenda, menu: menuDialogo, personagem: PERSONAGEM }); window.__dialogo = dialogo;
 function fechaFala(){ dialogo.acaba(); menuFala = -1; $('fala').style.display = 'none'; }
 function abreFala(){
   if (!entered || fly || dirigir.dirigindo) return -1; if (dialogo.aberto !== null && dialogo.aberto !== undefined){ fechaFala(); return -1; }
@@ -312,7 +317,7 @@ function conversa(dt){
   if (d.dirigindo && d.estado){ const kmh = d.estado.v * 3.6, forca = keys.KeyW || keys.KeyS; volanteT += dt; if (volanteT > 2 && volanteT - dt <= 2) dialogo.acontece('volante', .1, 600); if (kmh > 95) dialogo.acontece('velocidade', .2, 240); presoT = forca && kmh < 1.5 ? presoT + dt : 0; if (presoT > 3.5){ presoT = 0; dialogo.acontece('entalado', .1, 90); } farolT = !forca && kmh < 1 && volanteT > 12 ? farolT + dt : 0; if (farolT > 14){ farolT = 0; dialogo.acontece('transito', .1, 180); }
     if (d.batidas > batidasAntes && d.maiorBatida > 3) dialogo.acontece('batida', 1.6, 70); } else { volanteT = presoT = farolT = 0; }
   batidasAntes = d.batidas || 0; const at = life.atropelados || 0; if (at > atrAntes && d.ativo) dialogo.acontece('atropelo', 1.9, 90); atrAntes = at;
-  dialogo.atualiza(dt, st); if (dialogo.aberto === null || dialogo.aberto === undefined) menuFala = -1;
+  falas.atualiza(dt, entered && !semRua); dialogo.atualiza(dt, st); if (dialogo.aberto === null || dialogo.aberto === undefined) menuFala = -1;
   if (legT > 0 && (legT -= dt) <= 0){ $('legenda').style.display = 'none'; legTxt = ''; }
 }
 window.__camPos = () => camera.position.clone(); window.__cam = camera;
@@ -403,8 +408,8 @@ function startAudio(){
   } catch (_) { AC = null; }
 }
 function updateAudio(){
-  if (AC && master && !vozes){ vozes = fazVozes(AC, master, life, env, legenda); window.__vozes = vozes; }
-  if (vozes && soundOn) vozes.update(camera);
+  if (AC && master && !vozes){ vozes = fazVozes(AC, saidas().voz, life, env, legenda, (...a) => falas.boca(...a)); window.__vozes = vozes; }
+  if (vozes && soundOn) vozes.update(camera); { const antes = falasB; falasB = dirigir.batidos.filter((m) => m.estado === 'batido').map((m) => m.c); for (const c of falasB) if (!antes.includes(c)) setTimeout(() => { if (Math.hypot(c.x - P.x, c.z - P.z) < 14) falas.motorista(c); }, 900 + Math.random() * 700); if (life.atropelados > falasA){ falasA = life.atropelados; const c = dirigir.meu; if (c) setTimeout(() => falas.viu(c.x, c.z), 1300); } }
   if (!AC) return;
   rua.poe(dirigir.noBanco, AC.currentTime); dirigir.audio(AC, master, soundOn, geral, camera.position);
   let near = 0; for (const c of life.vehicles){ const d = Math.hypot(c.x - P.x, c.z - P.z, P.y - 1); near = Math.max(near, (1 - Math.min(d / 38, 1)) * Math.min(c.v / 11, 1)); }
@@ -707,6 +712,16 @@ function start(d){
       toast('Divisas dos blocos a 80 km/h, pior quadro: ' + div.map((d) => `+${d}: ${pior(d - 30, d + 30).toFixed(0)} ms`).join(' · ') + ` · corrida inteira: ${pior(0, 999).toFixed(0)} ms · acima de 50 ms: ${q.filter((v) => v[1] > 50).length} de ${q.length} quadros`, 60); };
     requestAnimationFrame((t) => { ant = t; requestAnimationFrame(anda); }); }, 4000));
   // ?teste=gente&dist=80: uma pessoa vem andando na sua direção a partir dessa distância, em volta sem fim; a tela diz a distância e qual versão está sendo desenhada
+  // ?teste=npc&n=24: gente em grade debaixo do vão do museu, com a ficha de cada um. Sortear troca as sementes; clicar numa pessoa faz ela falar
+  if (Q.get('teste') === 'npc') Promise.all([life.peopleReady, falas.pronto]).then(() => { const n = clamp(+(Q.get('n') || 24), 1, 40), W = Math.ceil(n / 4), quem = [], cx = document.createElement('div'), SIT = Object.keys(falas.dados.jeitos.clt.falas); semRua = true;
+    cx.innerHTML = '<div style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:8px;font:600 14px system-ui"><button id="npcS" style="padding:9px 14px">Sortear</button><button id="npcT" style="padding:9px 14px">Uma cena</button><select id="npcF" style="padding:8px"></select><select id="npcH" style="padding:8px"><option value="">hora do jogo</option><option value="13">13 h</option><option value="22">22 h</option></select></div>'; document.body.append(cx);
+    const sel = cx.querySelector('#npcF'); for (const x of SIT){ const o = document.createElement('option'); o.value = x; o.textContent = x.replace('_', ' '); sel.append(o); } const hr = cx.querySelector('#npcH');
+    P.set(0, 4.6, 20.6); yaw = lastYaw = Math.PI; pitch = -.36; fly = true; vel.set(0, 0, 0); let d = 0; for (let k = 0; k < n; k++){ const i = life.plantar((k % W - (W - 1) / 2) * 2.1 + (Math.floor(k / W) % 2 ? 1.05 : 0), 26 + Math.floor(k / W) * 2.3, 1e6, d); if (i < 0) break; d = i + 1; quem.push(i); life.peds[i].teste = 1; }
+    const tags = quem.map(() => { const e = document.createElement('div'); e.style.cssText = 'position:fixed;z-index:50;transform:translate(-50%,-100%);background:#0b0d12cc;color:#eee;font:11px/1.25 system-ui;padding:3px 6px;border-radius:5px;white-space:nowrap;cursor:pointer;text-align:center'; cx.append(e); return e; });
+    const sorteia = () => { for (const i of quem){ const p = life.peds[i]; p.semente = Math.floor(Math.random() * 4e9); p.npc = null; if (hr.value){ const f = life.people.ficha(i); p.npc = falas.gera(i, +hr.value); } } escreve(); }, escreve = () => quem.forEach((i, k) => { const g = falas.dele(i); tags[k].innerHTML = '<b>' + NOMES[g.jeito] + '</b><br>' + g.anos + ' anos, ' + g.temperamento + '<br>' + g.passo; });
+    tags.forEach((e, k) => e.addEventListener('click', () => { const t = falas.diz(quem[k], sel.value, { sempre: true }); if (!t) toast(soundOn && AC ? 'Todas as falas dessa situação já tocaram nos últimos 12 minutos.' : 'Clique uma vez na cena e ligue o som.', 3); })); cx.querySelector('#npcS').onclick = sorteia; hr.onchange = sorteia;
+    cx.querySelector('#npcT').onclick = () => { for (const i of quem) life.peds[i].paraT = 0; const c = falas.cena(); for (const i of quem) life.peds[i].paraT = 1e6; toast(c ? 'Conversa ' + c : 'Ninguém aqui combina com uma cena inédita. Sorteie de novo.', 3); }; escreve();
+    const v = new THREE.Vector3(); const poe = () => { quem.forEach((i, k) => { const p = life.peds[i]; v.set(p.x, groundH(p.x, p.z) + 1.86 * p.sc + .06, p.z).project(camera); const on = v.z < 1; tags[k].style.display = on ? 'block' : 'none'; tags[k].style.left = (v.x * .5 + .5) * innerWidth + 'px'; tags[k].style.top = (-v.y * .5 + .5) * innerHeight + 'px'; tags[k].style.zIndex = 50 - Math.floor(p.z - 26); }); requestAnimationFrame(poe); }; poe(); window.__npc = { quem, sorteia }; });
   if (Q.get('teste') === 'gente') life.peopleReady.then(() => { const D = clamp(+(Q.get('dist') || 80), 4, 280), L = life.peds, i = L.findIndex((p, k) => k > 40 && p.v > 0 && p.lider === undefined && p.seg === undefined), p = L[i]; P.set(290, 1.78, .5); yaw = lastYaw = -Math.PI / 2; pitch = 0; window.__gente = { i, D }; const volta = () => { p.x = P.x + D; p.z = p.z0 = -.4; p.dir = -1; };
     volta(); let ant = ''; setInterval(() => { if (p.dir !== -1 || p.x < P.x + 2.6 || p.x > P.x + D + 2) volta(); p.z0 = -.4; const m = life.people.mov[i], d = p.x - P.x, txt = `${Math.round(d / 2) * 2} m · ${m.slot ? (m.pele < 1 ? 'trocando para o avatar completo' : 'avatar completo') : d < 25 ? 'versão leve, 1.500 triângulos' : 'versão mais leve, 420 triângulos'}`; if (txt !== ant){ ant = txt; toast(txt, 3); } }, 100); });
   if (Q.get('teste') === 'dirigir') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return;
