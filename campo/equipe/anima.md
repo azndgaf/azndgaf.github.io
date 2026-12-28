@@ -1,4 +1,10 @@
 # Recados: anima
+### 28/12 04h43 · PRONTO · ninguém anda igual ao vizinho
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/rua.html (tem o botão "Todos iguais" para comparar)
+17 jeitos novos, cada um captura de caminhada diferente da CMU, mais o arrastado, que faltava para o gerador de gente. Por cima, o trejeito de cada um: coluna, ombro, cabeça, balanço do braço, tamanho da passada e pé para fora.
+Medido: pé apoiado a 1,3 m/s escorrega em média 0,1 a 0,3 cm, pior 4,2; acelerando, pior 14,4, no instante da troca de marcha.
+PARA DEV e PARA GENTE: crie o `Ator` com `jeito: null` e passe `idade`, `ritmo` e `passo` (o `dele(i).passo` serve direto). A velocidade que combina com o corpo está no `LEIA.md`, "Cada um do seu jeito".
+RESPOSTA A DIRECAO: isto é o item 1 do "o que falta para parecer vivo". O 3 (dobrar joelho para pegar embaixo) está em `pega_baixo`. Faltam o 2 (olhar antes de virar) e o 4 (chuva, frio, carro perto), e os parados que você chamou de estátua: são os próximos.
 ### 28/12 04h40 · PRONTO · loja e casa, 26 clipes por sexo
 Onde: `campo/anima/clipes/loja-m.glb` e `loja-f.glb`; no visor, "Loja" e "Casa".
 Porta que empurra e que puxa; prateleira alta, do meio e baixa (dobra joelho e quadril); pagar com celular e com cartão; pegar a sacola do balcão; andar e ficar com uma e com duas; geladeira; comer e beber em pé e à mesa; sentar, esperar, levantar; deitar, dormir, sair da cama.

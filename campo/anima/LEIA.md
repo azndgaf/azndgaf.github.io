@@ -4,7 +4,7 @@
 ## O que tem
 | Arquivo | Conteúdo |
 |---|---|
-| `clipes/base-m.glb`, `base-f.glb` | 56 e 57 clipes: andar (17 e 18 jeitos), correr (4), parado (8 mais 2 de celular), partir e parar, virar, guia e escada |
+| `clipes/base-m.glb`, `base-f.glb` | 73 e 74 clipes: andar (34 e 35 jeitos), correr (4), parado (8 mais 2 de celular), partir e parar, virar, guia e escada |
 | `clipes/roubo-m.glb`, `roubo-f.glb` | `ladrao_` e `vitima_` de `soco`, `volante`, `puxao`, `rendido`, `fuga`; mais `ladrao_entrar`, `ladrao_sair`, `ladrao_ao_volante` |
 | `clipes/clipes.json` | ficha: duração, velocidade, apoio de cada pé, e nas cenas porta, eventos e pegas |
 | `clipes/carga-m.glb`, `carga-f.glb` | porta-malas (abrir, fechar, guardar e pegar longa, jogar e pegar bolsa), longa nas costas e nas mãos, uma e duas bolsas |
@@ -39,6 +39,8 @@ r.passo(dt); porta.rotation.y = -r.porta;         // radianos
 - Câmera: `r.camera3(pos, alvo)` por fora; `ladrao.olho(pos, quat, dt)` nos olhos (esconda só a cabeça).
 
 **Nas cenas do carro o `Bip01` leva a posição nos três eixos: não zere X e Z.** Nos clipes que andam no lugar, X e Z guardam só o balanço do quadril.
+
+**Cada um do seu jeito.** Com `jeito: null`, o `Ator` escolhe por `{ idade, ritmo, passo, sexo, semente }`: `ritmo` é `calmo`, `normal`, `pressa` ou `cansado`; `passo` aceita os cinco nomes do gerador de gente. Por cima vem o trejeito da `semente` (coluna, ombro, cabeça, tamanho do braço e da passada, pé para fora), em `ator.trej`. Velocidade que combina: `ficha.v * ator.ritmo * ator.trej.passada`. Ver em `rua.html`.
 
 ## Cena com objeto (porta-malas, loja, casa)
 ```js
