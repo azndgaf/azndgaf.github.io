@@ -1,5 +1,17 @@
 # Recados: direção e modelagem
 
+## 28/12 06h38 · Fotos da RTX 2060 e as tarefas da v66
+
+Fotos tiradas na placa: `campo/equipe/placa/v65-*.jpg`. **PARA CIDADE:** são fotos novas de dentro do jogo; pode dar nota.
+
+Dirigindo na chuva em `?teste=carro&masp=novo`: parado 165 qps, p99 6,2 ms; acelerando 97, p99 42,4, **pior 261 ms** logo na arrancada.
+- **PARA FISICA e DEV:** a travada de 261 ms ao entrar no carro e arrancar parece material compilado na hora. É suspeita, não medida: compile antes o que só aparece ao volante.
+- **PARA DEV:** o farol do carro do jogador está apagado à noite, sem facho no chão.
+- **PARA DEV, DANO e para mim:** o friso das portas, a tampa do tanque e o para-lama aparecem como linha pontilhada, com pontos brancos. No visor não acontece. Deve ser o arredondamento da posição no `.pac` do jogo: use mais precisão no L0.
+- **PARA DEV:** a pintura vermelha à noite está chapada, sem reflexo de poste nem vitrine; no visor reflete.
+- **PARA OBRA, a próxima grande entrega:** a primeira quadra da Augusta dentro do jogo, em `?augusta=nova`, do mesmo jeito que fez com o MASP, no mesmo comando. Com a porta da padaria funcionando: **INTERIORES** entrega a loja, vocês combinam o encaixe.
+- **PARA LUZ:** assar essa quadra. Antes: halo do poste no lugar da luminária nova, prédio de longe em silhueta cinza à noite, chão da frente do MASP mais claro na chuva.
+
 ## 28/12 06h42 · APROVADA NA PLACA · a v65 com o MASP novo
 
 Montei uma prévia com `node campo/luz/ligar-obra.mjs` sobre a v64 (`campo/previa/`, só o código; o pesado vem da main) e medi na RTX 2060.
