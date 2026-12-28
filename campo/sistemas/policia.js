@@ -129,7 +129,9 @@ export function criaPolicia({ mapa, transito, semente = 5, patrulhas = 3 } = {})
   // divide a área de busca: cada unidade pega o pedaço que ninguém olhou há mais tempo
   function setor(u, c){ if (!c.setores.length || c.setoresR < c.raio * .7){ c.setores = []; c.setoresR = c.raio; for (let k = 0; k < 14; k++){ const a = k * 2.39996, R = Math.max(30, c.raio) * Math.sqrt((k + .5) / 14); c.setores.push({ x: c.x + Math.cos(a) * R, z: c.z + Math.sin(a) * R, t: -1e9 }); } } let m = null, b = 1e9; for (const q of c.setores){ const n = q.t + Math.hypot(q.x - u.veic.x, q.z - u.veic.z) * .3; if (n < b){ b = n; m = q; } } m.t = t; manda(u, m.x, m.z); if (u.estado !== 'a_caminho') u.estado = 'a_caminho'; }
 
-  return { passo, denuncia, flagrante, radar, rastreador, averigua, fila, est, unidades: unid, casos, bloqueios: bloq, NIVEIS,
+  // uma patrulha que já vinha pela rua, a `d` metros atrás do ponto. Devolve a unidade, ou null se não há onde
+  function passando(x, z, d = 120){ const q = praOnde(x, z); if (!q || q.s < d + 12) { const l = q ? q.via.de.entra.filter((v) => v.len > d && v.sai.some((o) => o.via === q.via)) : []; if (!l.length) return null; const v = l[0], u = novaUnidade('viatura', v, Math.max(10, v.len + q.s - d)); transito.patrulha(u.veic.id); return u; } const u = novaUnidade('viatura', q.via, q.s - d); transito.patrulha(u.veic.id); return u; }
+  return { passo, passando, denuncia, flagrante, radar, rastreador, averigua, fila, est, unidades: unid, casos, bloqueios: bloq, NIVEIS,
     // fala do jogador na delegacia: solto() devolve a pessoa para a rua, limpa
     solto(id){ const c = casos.get(id); if (!c) return; c.nivel = 0; c.visual = false; for (const u of unid) if (u.caso === c) recolhe(u); casos.delete(id); }, nivelDe: (id) => (casos.get(id) || { nivel: 0 }).nivel,
     // policiais a pé (para denuncia.js, rotina.js e a tela)
