@@ -21,7 +21,7 @@ jobs:
         run: python3 campo/vozes/grava.py
       - name: Salvar no repositório
         if: always()
-        run: bash campo/vozes/salva.sh "vozes: rodada do ElevenLabs"
+        run: bash campo/vozes/salva.sh "Vozes - rodada do ElevenLabs"
       - name: Guardar os originais
         if: always()
         uses: actions/upload-artifact@v4
