@@ -2,15 +2,13 @@
 // A malha vem de tools/carros/nosso0.mjs, já nos eixos do jogo. A chapa amassa com a MESMA lista de pancadas do resto do jogo (js/dano.js) e solta as mesmas peças (js/solta.js).
 import { THREE, U, lit } from './shared.js?v=66';
 import { abre, criaMateriais, pronto } from './materiais.js?v=66';
-import { refleteRua, UPEL } from './lataria.js?v=66';
-import { criaPintura, texturasPintura, PADRAO } from './pintura.js?v=66';
+import { criaPintura, texturasPintura } from './pintura.js?v=66';
 import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=66';
 import { agua } from './agua.js?v=66';
 import './paineis.js';
 import { abreCarro, vez, clona, enviaTextura, latariaAosPoucos, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=66';
 const AO_VOLANTE = { t: -1e9 };
 import { matrizPeca } from './solta.js?v=66';
-PADRAO.pelicula = UPEL;
 const TEX = 'assets/carros/tex/', I4 = new THREE.Matrix4();
 async function leCheio(url){
   let b = await (await fetch(url)).arrayBuffer(); const g = new Uint8Array(b, 0, 2); if (g[0] === 0x1f && g[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -27,7 +25,7 @@ async function leCheio(url){
 // metal polido só reflete: não espalha a luz do sol e do poste como tinta
 // ponto inválido não sai do material (v64): um só canal ruim, com o bloom, apagava a tela na RTX 2060. ?teste=nan pinta de rosa onde ele nasceria
 const VENAN = new URLSearchParams(location.search).get('teste') === 'nan', LIMPO = `{ uvec4 bt = floatBitsToUint(gl_FragColor) & 0x7fffffffu; if (any(greaterThanEqual(bt, uvec4(0x7f800000u)))) gl_FragColor = vec4(${VENAN ? 'vec3(4., 0., 4.)' : 'min(diffuseColor.rgb, vec3(1.)) * .25'}, 1.); }`;
-const naRua = (m) => { if (m.userData._rua) return m; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey, chave = ck.call(m); lit(m, (s) => { ob.call(m, s); s.fragmentShader = s.fragmentShader.replace('totalEmissiveRadiance += diffuseColor.rgb * (', 'totalEmissiveRadiance += diffuseColor.rgb * (1. - .93 * metalnessFactor) * ('); s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' + LIMPO); if (m.clearcoat > 0 || m.userData._reflete) refleteRua(s); }); m.customProgramCacheKey = () => 'rua' + chave; m.userData = { ...m.userData, _rua: 1 }; return m; };
+const naRua = (m) => { if (m.userData._rua) return m; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey, chave = ck.call(m); lit(m, (s) => { ob.call(m, s); s.fragmentShader = s.fragmentShader.replace('totalEmissiveRadiance += diffuseColor.rgb * (', 'totalEmissiveRadiance += diffuseColor.rgb * (1. - .93 * metalnessFactor) * ('); s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' + LIMPO); }); m.customProgramCacheKey = () => 'rua' + chave; m.userData = { ...m.userData, _rua: 1 }; return m; };
 const nomeChave = (n) => n;      // mesmas chaves de js/solta.js: capo, portaF-1, retro1...
 const JOGOS = {}, respira = () => new Promise((ok) => setTimeout(ok, 0));
 export async function fazCheio(scene, info, chaveDe){
@@ -70,7 +68,7 @@ export async function fazCheio(scene, info, chaveDe){
     const A = new THREE.Matrix4(), B = new THREE.Matrix4(), q = new THREE.Quaternion(), ez = new THREE.Vector3(0, 0, 1), ey = new THREE.Vector3(0, 1, 0), v1 = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3(), eV = new THREE.Vector3(...info.eixoVolante).normalize(), q2 = new THREE.Quaternion(), cor = new THREE.Color();
     S.poe = (c, Mc, luz) => { if (S.dono === c && S.lata !== c.lataNova){ latas.delete(c); S.dono = null; }      // carro devolvido da garagem: lataria do zero
       if (S.dono !== c){ S.dono = c; S.k = latas.get(c) || null; S.lata = c.lataNova; S.pv = -1; S.geo = S.k ? S.k.g : D.geo; cor.setHex(c.col); pint.color.copy(cor).multiplyScalar(.8); pint.metalness = c.metal ? .66 : 0; pint.roughness = c.metal ? .40 : .52; pint.specularIntensity = c.metal ? 1 : .1; P.floco.value = c.metal ? .55 : 0; P.flop.value = c.metal ? .62 : 0; if (meus.pintura_fosca) meus.pintura_fosca.color.copy(cor).multiplyScalar(1.5);
-        P.pelicula.value = c.pel && c.pelM === c.model ? c.pel : 0; P.sujeira.value = .10 + c.dirt * .72; P.poeira.value = .06 + c.dirt * .34; P.barro.value = Math.max(0, c.dirt - .5) * .5; P.risco.value = c.age * .18; P.pingo.value = c.dirt * .1; P.queimado.value = Math.max(0, c.age - .55) * .9; P.ferrugem.value = Math.max(0, c.age - .8) * .8; P.lascado.value = Math.max(0, c.age - .75) * .35; }
+        P.sujeira.value = c.dirt * .32; P.poeira.value = c.dirt * .3; P.barro.value = Math.max(0, c.dirt - .5) * .5; P.risco.value = c.age * .18; P.pingo.value = c.dirt * .1; P.queimado.value = Math.max(0, c.age - .55) * .9; P.ferrugem.value = Math.max(0, c.age - .8) * .8; P.lascado.value = Math.max(0, c.age - .75) * .35; }
       if (c.meu) andaPainel(M.mostrador); pedeReserva(c); const G = c.golpes || []; if ((S.k ? S.k.feitos : 0) < G.length){ if (!S.k){ S.k = lata(c); S.geo = S.k.g; S.pv = -1; } S.k.segue(G, c.golpesJa || 0, 4); } else if (S.k) S.k.avanca(4);
       if (S.pv !== (c.pecasV || 0)) monta(c); raiz.visible = true;
       // carroceria mergulha na freada, como no trânsito
