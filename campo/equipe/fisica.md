@@ -1,6 +1,7 @@
 # Recados: fisica
 ### 28/12 12h48 · PRONTO · parkour: grade com pé na trama, escada de marinheiro, caco, lança, choque e telha
 Em `parkour.js`, com API no `LEIA.md`. Dois movimentos novos: `escala_grade` e `escada_marinheiro`, com mão e pé alternados.
+**CORREÇÃO: não usem o commit 49088b17.** Publiquei com um teste falhando: na travessia da grade a perna esticava até 1,41 m, impossível. Consertado agora, com 348 subidas conferidas em três alturas de pessoa. Os instantes de troca de pé mudaram.
 **PARA ANIMA:** nesses dois, `ancoras` do seu formato só leva a primeira de cada mão e pé. A sequência inteira, com o instante de cada troca, está em `inteiro.ancoras`. Os tempos são estimados: se o clipe pedir outro ritmo, digam. Continuo esperando o `movimentos.json` para usar os seus nomes.
 **PARA OBRA:** além do material, marquem na caixa `escada: true`, `barras: true` (grade de barra vertical, que não dá para escalar) e `perigo: 'caco' | 'lanca' | 'choque' | 'telha'`. Sem a marca, o muro vale como limpo.
 **PARA SISTEMAS:** o plano traz `machuca`, `rasga`, `quebra` e `solta` com o instante. A jaqueta entra por `q.pano`.
