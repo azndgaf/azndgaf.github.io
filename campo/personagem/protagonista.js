@@ -1,7 +1,8 @@
 // Ela e ele: veste os GLB de protagonistas/ com pele e cabelo do Materiais (letreiros/pele/pele.js) e a luz do jogo (lit). Olho, camiseta e sombra de perto são daqui.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { vestePeleJogo, vesteCabelo } from '../letreiros/pele/pele.js';
+import { vestePeleJogo } from '../letreiros/pele/pele.js';
+import { materialFio } from './fio.js';
 const BASE = new URL('./protagonistas/', import.meta.url).href;
 const tex = (u, srgb, an = 8) => new Promise((ok, no) => new THREE.TextureLoader().load(BASE + u, (t) => { t.flipY = false; t.anisotropy = an; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; ok(t); }, undefined, no));
 export const FICHAS = { ela: { nome: 'Ela', palp: .28, fio: [.030, .0165, .0095], iris: [.018, .0088, .0048], iris2: [.050, .022, .0095], pano: [.55, .50, .42] }, ele: { nome: 'Ele', palp: .16, fio: [.030, .0185, .0115], iris: [.020, .0105, .0060], iris2: [.060, .029, .013], pano: [.050, .075, .085] } };
@@ -24,7 +25,7 @@ export function vive(raiz, t){ const u = raiz.userData.vida, r = REPOUSO[raiz.us
 /* ---------- sombra de perto: um mapa de 1024 só desta pessoa, uns 0,6 mm por ponto ---------- */
 export class SombraPerto {
   constructor(raio = .34, lado = 1024){ this.raio = raio; this.lado = lado; this.rt = new THREE.WebGLRenderTarget(lado, lado, { type: THREE.FloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); this.cam = new THREE.OrthographicCamera(-raio, raio, raio, -raio, .01, 4); this.cena = new THREE.Scene(); this.pares = [];
-    const mt = (fio, n, vida) => new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { tF: { value: fio }, ...vida }, vertexShader: V_PARS(n) + 'varying float d;varying vec2 u;void main(){u=uv;vec4 p=modelViewMatrix*vec4(pPos(position),1.);d=-p.z;gl_Position=projectionMatrix*p;}', fragmentShader: `varying float d;varying vec2 u;uniform sampler2D tF;void main(){${fio ? 'if(texture2D(tF,u).a<.30+.65*fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583)))))discard;' : ''}gl_FragColor=vec4(d);}` }); this.mt = mt;
+    const mt = (fio, n, vida) => new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { tF: { value: fio }, ...vida }, vertexShader: V_PARS(n) + 'varying float d;varying vec2 u;void main(){u=uv;vec4 p=modelViewMatrix*vec4(pPos(position),1.);d=-p.z;gl_Position=projectionMatrix*p;}', fragmentShader: `varying float d;varying vec2 u;uniform sampler2D tF;void main(){${fio ? 'if(texture2D(tF,u).a<.50+.48*fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583)))))discard;' : ''}gl_FragColor=vec4(d);}` }); this.mt = mt;
     this.u = { tPerto: { value: this.rt.texture }, uPM: { value: new THREE.Matrix4() }, uPS: { value: new THREE.Vector3(0, 1, 0) }, uPR: { value: new THREE.Vector4(raio, lado, 0, 0) } }; }
   poe(o, fio, vida){ const m = new THREE.Mesh(o.geometry, this.mt(fio, o.name, vida)); m.matrixAutoUpdate = false; m.frustumCulled = false; this.cena.add(m); this.pares.push([o, m]); }
   /** dir: para o sol; centro: meio da cabeça, no mundo */
@@ -48,7 +49,7 @@ function pele(cor, det, chuva){ const m = new THREE.MeshStandardMaterial({ map: 
     f = troca(f, '#include <common>', '#include <common>\nuniform sampler2D tDet;uniform float uChuva;vec4 gDet;varying float vCeu,vFino;');
         f = troca(f, '#include <map_fragment>', 'vec4 tc=texture2D(map,vMapUv);gDet=texture2D(tDet,vMapUv);{float l=dot(tc.rgb,vec3(.2126,.7152,.0722));tc.rgb=max(mix(vec3(l),tc.rgb,1.16),0.)*vec3(1.13,1.075,1.06);}diffuseColor.rgb*=tc.rgb;');
     f = troca(f, '#include <roughnessmap_fragment>', 'float roughnessFactor=gDet.b*mix(1.,.55,uChuva);');
-    f = troca(f, '#include <normal_fragment_maps>', '{vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vMapUv),s1=dFdy(vMapUv);vec3 a=cross(q1,normal),b=cross(normal,q0),T=normalize(a*s0.x+b*s1.x+1e-9),B=normalize(a*s0.y+b*s1.y+1e-9);vec2 r=gDet.rg*2.-1.;normal=normalize(normal-(T*r.x-B*r.y)*faceDirection);}\n#include <normal_fragment_maps>');
+    f = troca(f, '#include <normal_fragment_maps>', '{vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vMapUv),s1=dFdy(vMapUv);vec3 a=cross(q1,normal),b=cross(normal,q0),T=normalize(a*s0.x+b*s1.x+1e-9),B=normalize(a*s0.y+b*s1.y+1e-9);vec2 r=(gDet.rg*2.-1.)*1.35;normal=normalize(normal-(T*r.x-B*r.y)*faceDirection);}\n#include <normal_fragment_maps>');
     s.fragmentShader = f; }]; }
 
 function olho(F){ const m = new THREE.MeshStandardMaterial({ roughness: .06, envMapIntensity: .15 });
@@ -81,30 +82,19 @@ function pano(F, chuva, listra){ const m = new THREE.MeshStandardMaterial({ colo
     f = troca(f, '#include <roughnessmap_fragment>', 'float roughnessFactor=mix(.92,.5,uChuva);');
     f = troca(f, '#include <normal_fragment_maps>', '{ float px=fwidth(vP.x)+fwidth(vP.y),a=1.-smoothstep(.02,.09,px),g=step(-1.85,vP.y); vec3 tx=normalize(dFdx(-vViewPosition)*dFdx(vP.x)+dFdy(-vViewPosition)*dFdy(vP.x)+1e-9); normal=normalize(normal+tx*sin(vP.x*31.4)*.45*g*a+(vec3(vn(vQ*9.),vn(vQ*9.+5.),vn(vQ*9.+9.))-.5)*.28*(1.-g)); }');
     s.fragmentShader = f; }]; }
-function umido(chuva){ const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(.40, .19, .15), roughness: .09, envMapIntensity: 1.6 }); return [m, () => {}]; }
+function umido(chuva){ const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(.34, .20, .17), roughness: .09, envMapIntensity: 1.6 }); return [m, () => {}]; }
 
-function fio(F, folha, chuva, pelo){ const m = new THREE.MeshStandardMaterial({ map: folha, vertexColors: true, color: new THREE.Color(...F.fio).multiplyScalar(pelo ? .50 : 1.7), roughness: .55, side: THREE.DoubleSide, envMapIntensity: .22, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
-  return [m, (s) => { s.uniforms.uChuva = chuva; let f = troca(s.fragmentShader, '#include <common>', '#include <common>\nuniform float uChuva;vec3 gTf;');
-    // a normal já vem para fora da cabeça: não vira no verso do cartão
-    f = troca(f, '#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{normal=normalize(vNormal);vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vMapUv),s1=dFdy(vMapUv);gTf=normalize(cross(q1,normal)*s0.y+cross(normal,q0)*s1.y+1e-9);}');
-    f = troca(f, '#include <opaque_fragment>', 'gl_FragColor=vec4(outgoingLight,diffuseColor.a);'); s.fragmentShader = f; }]; }
-
-// o cabelo tem de 5 a 8 cartões no mesmo ponto e cada um pagava a luz inteira. Aqui vai só a profundidade, com um alfa um pouco menor; depois só o cartão da frente é iluminado
-function preveCabelo(o, folha, vida){ const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, colorWrite: false, alphaToCoverage: true, uniforms: { tF: { value: folha }, ...vida }, vertexShader: V_PARS('cabelo') + 'varying vec2 u;void main(){u=uv;vec4 mvPosition=vec4(pPos(position),1.);mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;}',
-    fragmentShader: `varying vec2 u;uniform sampler2D tF;void main(){float a0=texture2D(tF,u).a;vec2 gx=dFdx(u)*2048.,gy=dFdy(u)*2048.;float mip=max(0.,.5*log2(max(max(dot(gx,gx),dot(gy,gy)),1e-6))),al=a0*(1.+mip*.22),ag=clamp((al-.42)/max(fwidth(al),.06)+.5,0.,1.),a=mix(ag,clamp(a0*1.5,0.,1.),smoothstep(.2,1.8,mip))-.22;if(a<.2)discard;gl_FragColor=vec4(0.,0.,0.,a);}`, polygonOffset: true, polygonOffsetFactor: .5, polygonOffsetUnits: 4 });
-  const p = new THREE.Mesh(o.geometry, m); p.name = 'preve'; p.frustumCulled = false; p.renderOrder = -5; p.userData.part = 'semsombra'; return p; }
-
-/** monta uma pessoa. lit: a função do shared.js do jogo */
-export async function criaProtagonista(nome, { lit, chuva = { value: 0 }, suor = { value: 0 }, tempo = { value: 0 }, preve = true }){
+/** monta uma pessoa. jogo: { lit, U, ENVU, LAMP, LEDG } do shared.js */
+export async function criaProtagonista(nome, { jogo, chuva = { value: 0 }, suor = { value: 0 }, tempo = { value: 0 } }){
   const F = FICHAS[nome], [g, cor, det, mapa, folha] = await Promise.all([new GLTFLoader().loadAsync(BASE + nome + '.glb'), tex(nome + '_cabeca_cor.webp', true), tex(nome + '_cabeca_det.webp', false), tex(nome + '_pele.webp', false, 4), tex('fios.webp', false)]), raiz = g.scene, som = new SombraPerto(), partes = {};
   raiz.traverse((o) => { if (o.isMesh) partes[o.name] = o; if (o.userData.olhos) raiz.userData.olhos = o.userData.olhos; }); const vida = novaVida(raiz.userData.olhos);
-  for (const [n, o] of Object.entries(partes)){ const [m, faz] = n === 'cabeca' ? pele(cor, det, chuva) : n === 'olho' ? olho(F) : n === 'camisa' ? pano(F, chuva) : n === 'umido' ? umido(chuva) : fio(F, folha, chuva, n === 'pelo');
-    m.customProgramCacheKey = () => 'prota-' + n; lit(m, faz); o.material = m; o.frustumCulled = false; o.userData.part = 'semsombra'; o.geometry.computeBoundingSphere();
-    if (n === 'cabeca'){ vestePeleJogo(THREE, o, { mapa, chuva, suor, tempo, fundo: .60 }); const ob = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { ob.call(m, s, r); s.fragmentShader = troca(s.fragmentShader, 'pOcl = pm.b;', 'pOcl = pow(max(pm.b*clamp(vCeu, 0., 1.), 0.), 1.55); pEsp = mix(40., pEsp, clamp(vFino, 0., 1.));'); s.fragmentShader = troca(s.fragmentShader, 'vec3(.55, .95, 1.10)); }', 'vec3(.82, .98, 1.05)); }'); s.fragmentShader = s.fragmentShader.replace('vec3(pOcl), vec3(.55, .85, 1.)', 'vec3(pOcl), vec3(.84, .96, 1.)');
+  for (const [n, o] of Object.entries(partes)){ o.frustumCulled = false; o.userData.part = 'semsombra'; o.renderOrder = { cabeca: -4, camisa: -3, olho: -4, umido: -4, cabelo: -2, pelo: -2 }[n];      // rosto antes: o cabelo de trás nem é calculado
+    if (n === 'cabelo' || n === 'pelo'){ o.material = materialFio({ ...jogo, folha, cor: F.fio.map((v) => v * (n === 'pelo' ? 1.5 : 1.7)), chuva, vida, som, V_PARS, PERTO, nome: n }); som.poe(o, folha, vida); continue; }
+    const [m, faz] = n === 'cabeca' ? pele(cor, det, chuva) : n === 'olho' ? olho(F) : n === 'camisa' ? pano(F, chuva) : umido(chuva);
+    m.customProgramCacheKey = () => 'prota-' + n; jogo.lit(m, faz); o.material = m; o.geometry.computeBoundingSphere();
+    if (n === 'cabeca'){ vestePeleJogo(THREE, o, { mapa, chuva, suor, tempo, fundo: .36 }); const ob = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { ob.call(m, s, r); s.fragmentShader = troca(s.fragmentShader, 'pOcl = pm.b;', 'pOcl = pow(max(pm.b*clamp(vCeu, 0., 1.), 0.), 1.55); pEsp = mix(40., pEsp, clamp(vFino, 0., 1.));'); s.fragmentShader = troca(s.fragmentShader, 'vec3(.55, .95, 1.10)); }', 'vec3(.97, 1., 1.01)); }'); s.fragmentShader = s.fragmentShader.replace('vec3(pOcl), vec3(.55, .85, 1.)', 'vec3(pOcl), vec3(.84, .96, 1.)');
         // gota: relevo menor e o brilho do poste e do céu, senão de noite parece bolha
         s.fragmentShader = troca(s.fragmentShader, '(pNM*ag.xyz)*.55', '(pNM*ag.xyz)*.34'); s.fragmentShader = s.fragmentShader.replace('float fz = pOk(1. -', '{ vec3 rr = reflect(-Vp, Nd); float fg = pOk(1. - clamp(dot(Nd, Vp), 0., 1.), 4.); totalEmissiveRadiance += (l0*.30 + am*.12)*max(pGota, pUmi*.22)*(.35*fg + 1.6*pOk(clamp(rr.y*.85 + .15, 0., 1.), 14.)); } float fz = pOk(1. -'); }; }
-    if (n === 'cabelo' || n === 'pelo'){ vesteCabelo(THREE, o, { chuva }); const ob = m.onBeforeCompile;       // de longe o cartão vale a cobertura média dos fios, não vira lasca cheia; um sorteio fino espalha os 5 degraus do MSAA
-      m.onBeforeCompile = (s, r) => { ob.call(m, s, r); s.fragmentShader = troca(s.fragmentShader, 'diffuseColor.a = clamp((al - .42)/max(fwidth(al), .06) + .5, 0., 1.);', `float a0=diffuseColor.a,ag=clamp((al-.42)/max(fwidth(al),.06)+.5,0.,1.),ds=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))+vUv2D(vMapUv)));diffuseColor.a=clamp(mix(ag,clamp(a0*${n === 'pelo' ? '1.6' : '1.5'},0.,1.),smoothstep(.2,1.8,mip)),0.,1.);`); s.fragmentShader = s.fragmentShader.replace('vec3 am = ambiente(vLW, nOk(Nm + vec3(0., .25, 0.)));', 'vec3 am = ambiente(vLW, nOk(Nm + vec3(0., .25, 0.))); am = mix(am, vec3(dot(am, vec3(.333)))*vec3(1.08, 1., .90), .75);').replaceAll('(.030 + .25*sqrt(', '(.010 + .15*sqrt(').replaceAll('totalEmissiveRadiance += am*pOk(', 'totalEmissiveRadiance += mix(am, vec3(dot(am, vec3(.333)))*vec3(1.06, 1., .92), .8)*pOk(').replace('vec3 gTf;', 'vec3 gTf;float vUv2D(vec2 u){return fract(sin(floor(u.x*64.)*12.9)*437.5);}'); }; }
-    comSombra(m, som, n, vida); if (n !== 'umido' && n !== 'olho') som.poe(o, n === 'cabelo' || n === 'pelo' ? folha : null, vida); }
-  if (preve) raiz.add(preveCabelo(partes.cabelo, folha, vida));
+    comSombra(m, som, n, vida); if (n !== 'umido' && n !== 'olho') som.poe(o, null, vida); }
+
   raiz.userData.part = 'semsombra'; raiz.userData.partes = partes; raiz.userData.vida = vida; raiz.userData.nome = nome; vive(raiz, 0); raiz.userData.sombra = som; return raiz; }

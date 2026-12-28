@@ -20,7 +20,8 @@ def barba(x,y,z):
     """onde ele tem barba: 0..1"""
     ax=np.abs(x);cima=np.interp(ax,[0,1.2,2.6,3.6,4.6,5.6,6.6,7.4],[-4.95,-5.0,-5.2,-6.3,-6.4,-5.2,-3.2,-2.0]);d=sm(0,.9,cima-y)
     d*=sm(-14.2,-11.6,y+np.clip(-z-1.5,0,9)*.62)*sm(-8.2,-6.6,z);m=1-np.exp(-((ax-2.1)/.75)**2-((y+8.6)/.7)**2)*.65;return d*m
+FALHA=(-4.05,.11)          # falha pequena na sobrancelha direita dela: marca de nascença, ajuda a reconhecer
 RISCA=1.5          # a risca dela sai da linha do cabelo, do lado esquerdo, e vai até o alto
 def risca(x,y,z):
     """1 em cima da risca, 0 fora: couro à vista"""
-    c=RISCA-.35*sm(0,-9,z)+.05*np.sin(z*.9);return np.exp(-((x-c)/.062)**2)*sm(-8.5,-5.5,z)*(y>4.5)
+    c=RISCA-.35*sm(0,-9,z)+.07*np.sin(z*.9)+.05*np.sin(z*2.7+1)+.03*np.sin(z*6.1);return np.exp(-((x-c)/.062)**2)*sm(-8.5,-5.5,z)*(y>4.5)

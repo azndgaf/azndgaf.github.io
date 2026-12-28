@@ -140,14 +140,14 @@ pal=sm(1.55,1.15,y)*sm(-1.7,-1.0,y)*sm(1.35,1.8,ax)*sm(5.6,4.9,ax)*(zz>-2.5);H+=
 le=np.arctan2(y+.05,ax-3.9);H+=-.0060*np.clip(np.sin(le*15+gr(r*1.5,14)*2),0,1)*sm(4.75,5.1,ax)*sm(6.3,5.4,ax)*sm(1.1,.5,np.abs(y+.15))*(zz>-3)
 for y0,am,fa,se in((-13.3,.020,0,61),(-15.6,.015,.6,62)):
     q=gr(np.stack([x*.5,y*0+se,zz*.3],1),se);H-=am*np.exp(-((y-y0+.45*np.cos(x*.42+fa)+.45*q)/.24)**2)*np.clip(.5+1.6*gr(np.stack([x*.35,y*0,zz*.35],1),se+5),0,1)*(zz>-8)*sm(5.5,2,ax)
-H+=.011*gr(r*.75,21)+.0065*gr(r*2.1,22)+.0032*gr(r*5.,23)*seco                                     # pele nunca é lisa
+H+=.011*gr(r*.75,21)+.0065*gr(r*2.1,22)+.0052*gr(r*5.,23)*seco+.0046*gr(r*9.5,24)*seco                                     # pele nunca é lisa
 sx=[1.15,1.7,2.6,3.6,4.6,5.45];ey=np.interp(ax,sx,[1.72,1.92,2.18,2.40,2.36,1.98])+np.where(x>0,.07,-.02);lg=np.interp(ax,sx,[.20,.33,.31,.25,.17,.05]);sob=np.exp(-((y-ey)/lg)**4)*sm(1.0,1.35,ax)*sm(5.6,5.0,ax)*(zz>-3)
 tx=np.linspace(1,5.7,200);G=np.cumsum(np.interp(tx,[1.1,1.5,2.1,3,4.4,5.5],[2.6,1.6,.75,.30,.06,-.10]))*(tx[1]-tx[0]);dy_=(y-ey)/np.maximum(lg,.05)
 fv=(y-ey)-np.interp(ax,tx,G)*(1-.45*np.clip(dy_,-.4,1));uu=ax+.4*y
 H+=.25*sob*(.012+.052*np.clip(gr(np.stack([uu*1.1,fv*9,zz*0],1),51)+.7*gr(np.stack([uu*1.9,fv*17,zz*0],1),52),-.4,.75))
 if NIV:
     nar=np.exp(-((ax/1.9)**2+((y+3.0)/1.6)**2))*(zz>1.0);boc=sm(5.2,2.0,ax)*sm(-6.0,-2.0,y)*sm(.0,-1.2,y)*(zz>-1);tes=sm(1.8,3.,y)*sm(5.5,3,ax);po=np.clip(.42+.75*nar+.40*boc+.18*tes+.15*sm(-7.5,-9,y),0,1.25)*cab*seco*(1-pal*.75)
-    f1,f2,i_=cel(r*11.5,31);H-=po*(.0088*(.35+.65*i_))*np.exp(-(f1/.30)**2)*(i_>.15)              # poro, uns 0,9 mm de passo
+    f1,f2,i_=cel(r*11.5,31);H-=po*(.0125*(.35+.65*i_))*np.exp(-(f1/.30)**2)*(i_>.15)              # poro, uns 0,9 mm de passo
     f1,f2,i_=cel(np.stack([x*17,y*15,zz*17],1),33);H-=.0022*np.exp(-((f2-f1)/.14)**2)*seco*sm(-26,-16,y)*(.6+.6*cab)   # malha fina entre os poros
     H+=.0016*gr(r*24,34)*seco
 S=V+N*H[:,None]

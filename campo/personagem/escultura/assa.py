@@ -58,7 +58,7 @@ esc=W/4096;cav=np.clip((hh-borra(hh,7*esc))/.008,-1.6,1.)
 # ---------- cor: melanina e sangue por ponto
 x,y,z=r.T;ax=np.abs(x);G=lambda cx,cy,cz,rx,ry,rz:np.exp(-(((ax-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2));dy=0 if ELA else -.35
 n1=gr(r*.55,1);n2=gr(r*1.7,2);n3=gr(r*5.2,3);n4=gr(r*15,4);n5=gr(r*.9+7,5)
-mel=FICHA['mel']*(1+.16*n1+.13*n2+.10*n3+.07*n4);san=FICHA['san']*(1+.55*n5+.45*gr(r*2.6,6)+.40*gr(r*8,7))
+mel=FICHA['mel']*(1+.16*n1+.13*n2+.13*n3+.11*n4);san=FICHA['san']*(1+.55*n5+.45*gr(r*2.6,6)+.40*gr(r*8,7))
 san+=.62*(.36*G(4.6,-2.9+dy,0,2.0,1.7,3)*(1+.5*n2)+.46*G(0,-3.1+dy,4,1.3,1.2,2)+.40*G(1.75,-3.9+dy,2,.35,.7,1.2)+.22*G(0,-9.8,2,1.6,1.1,2)+.50*((ax>7.1)*sm(-5.4,-6.2,z)*sm(-11.5,-10.4,z)*sm(-6.4,-5.4,y)*sm(1.6,.8,y))+.16*G(0,-4.9+dy,3,1.2,.6,1.5))
 palp=G(3.35,.55,1,2.0,.75,2);oli=G(2.7,-1.15,1,1.5,.55,2);mel+=FICHA['mel']*(.12*palp+.24*oli+.14*G(0,-6.9+dy,3,3.4,1.9,3)-.05*G(0,4,1,4,2,4));san+=-.12*palp-.05*oli-.07*G(0,4.5,1,4,2,4);mel+=.05*palp
 marg=np.exp(-((np.hypot((ax-3.32)/1.55,(y+.02)/.60)-1)/.10)**2)*(z>-.6);                                                            # beira da pálpebra
@@ -71,25 +71,27 @@ for ev in(d['eL'],d['eR']):
 f1,f2,i_=cel(r*3.1,21);sa=np.exp(-(f1/.20)**2)*(i_>.52)*(sm(6.5,3.5,ax)*sm(-6.2,-3.2,y)*sm(.9,-.8,y)*(z>-3)+.25);mel+=FICHA['sard']*sa*(.35+.65*i_)*.55
 f1,f2,i_=cel(r*7.3,22);mel+=FICHA['sard']*np.exp(-(f1/.22)**2)*(i_>.70)*sm(6,3.5,ax)*sm(-5,-2.8,y)*sm(.9,-.6,y)*(z>-3)*.40
 for px,py,pr in(((2.9,-5.35,.075),(-5.6,-4.3,.06),(-3.1,-12.9,.09),(5.9,1.0,.05)) if ELA else ((-4.9,-3.4,.08),(1.6,3.6,.055),(4.2,-12.5,.10))): mel+=1.5*np.exp(-((np.hypot(x-px,y-py)+.02*n4)/pr)**4)*(z>-6)
-s_,t_,on=labio(NOME,x,y,z);wob=.035*gr(r*3.,31)+.02*n4;lab=sm(-.06,.07,s_+wob)*sm(-.06,.07,t_+wob)*on;mel=mel*(1-lab)+lab*(FICHA['mel']*(1.22 if ELA else .95)+.10*n3+.14*np.exp(-(np.minimum(s_,t_)/.10)**2));san=san*(1-lab)+lab*(FICHA['lab']*(1+.18*n2+.14*n4))
+s_,t_,on=labio(NOME,x,y,z);wob=.035*gr(r*3.,31)+.02*n4;lab=sm(-.13,.15,s_+wob)*sm(-.13,.15,t_+wob)*on;mel=mel*(1-lab)+lab*(FICHA['mel']*(1.22 if ELA else .95)+.10*n3+.30*sm(.25,.75,np.minimum(s_,0*s_+9)*0+np.where(y>np.interp(ax,[0,3],[-6.72 if ELA else -7.12]*2),s_,t_))+.16*gr(r*np.array([13,2.2,3]),73));san=san*(1-lab)+lab*(FICHA['lab']*(1+.18*n2+.14*n4))
 veia=np.exp(-(gr(r*.62,41)/.045)**2)*sm(4.2,5.6,ax)*sm(6.5,4.,y)*sm(.6,1.6,y)+.8*np.exp(-(gr(r*np.array([.55,.22,.55]),42)/.04)**2)*sm(-11.5,-13,y)
 P0=np.array([.700,.545,.435]);cor=P0*np.exp(-np.maximum(mel,.02)[:,None]*np.array([1.02,1.33,1.62])-np.maximum(san,0)[:,None]*np.array([.055,.72,.60]))
 cor*=np.array([.99,1.015,.96]);cor*=1+veia[:,None]*np.array([-.07,-.015,.02])
-cor*=1+np.minimum(cav,.5)[:,None]*np.array([.14,.17,.18])
+cor*=1+np.clip(cav,-1.5,.4)[:,None]*np.array([.20,.24,.25])
 def fio(ang,fa,fl,s):            # traço de pelo pintado na pele, na direção ang
     ca,sa_=np.cos(ang),np.sin(ang);u_=x*ca+y*sa_;v_=-x*sa_+y*ca;return gr(np.stack([u_*fl,v_*fa,z*fl*.6],1),s)
+# vasinho na asa do nariz e olheira
+vn_=np.exp(-(gr(r*np.array([3.2,2.2,2.6]),75)/.05)**2)*G(1.55,-3.7+dy,2,.75,.9,2);cor*=1-vn_[:,None]*np.array([.03,.16,.13])
+ol_=G(2.6,-1.25,1,1.2,.42,2);cor*=1-ol_[:,None]*np.array([.13,.12,.05])
 # sobrancelha: sombra na pele (os fios vêm em malha)
-w,_,rr=sobr(NOME,x,y,z);w=w*(.50 if ELA else .52)*(.7+.6*np.clip(n4+.3,0,1));cor=cor*(1-w[:,None])+(PELO*.6+cor*.05)*w[:,None]
+w,_,rr=sobr(NOME,x,y,z);w=w*(1-(np.exp(-((x+.35*(y-1.6)-FALHA[0])/FALHA[1])**4) if ELA else 0));w=w*(.60 if ELA else .62)*(.7+.6*np.clip(n4+.3,0,1));cor=cor*(1-w[:,None])+(PELO*.6+cor*.05)*w[:,None]
 # couro cabeludo: raiz escura que rareia na borda
 h=linha(NOME,x,y,z);bor=h+.55*gr(r*2.2,51)+.35*gr(r*6,52);f1,f2,i_=cel(r*13,53);pon=np.exp(-(f1/.33)**2)
 if ELA: bor=bor+.45*fio(np.radians(np.interp(ax,[0,3,5,7],[90,105,140,165]))*1.,9,1.1,55);w=(1-.62*risca(x,y,z))*sm(-.45,.85,bor)*np.clip(.45+.55*pon+.55*sm(.2,1.2,bor),0,1)*.99
-else: w=np.where(z>-2.5,sm(-.45,.9,bor),sm(-.10,2.4,bor)**.8)*(.62+.38*pon)*.985
+else: tr_=np.clip(fio(np.radians(-105),25,5,56)*1.9+.35,0,1);w=np.where(z>-2.5,sm(-.45,.9,bor)*(.62+.38*pon),sm(-.35,3.0,bor)*(.35+.65*np.maximum(tr_,sm(1.5,4,bor))))*.985
 cor=cor*(1-w[:,None])+(PELO*np.array([.40,.47,.52])+cor*.01)*w[:,None]
 if not ELA:                      # barba de três dias: ponto a ponto e sombra fria por baixo
-    bb=barba(x,y,z)*(.75+.5*np.clip(gr(r*1.1,61)+.4,0,1))*(1-lab);f1,f2,i_=cel(r*np.array([12.5,12.5,12.5]),62);p1=np.exp(-(f1/.23)**4)*(i_>.12);f1,f2,i_=cel(r*17.,63);p2=np.exp(-(f1/.23)**4)*(i_>.35)
-    cor*=1-(bb*.24)[:,None]*np.array([1.,.86,.72]);w=np.clip(bb*(.62*p1+.42*p2),0,.70);cor=cor*(1-w[:,None])+(PELO*1.2+cor*.10)*w[:,None]
+    bb=barba(x,y,z)*(.75+.5*np.clip(gr(r*1.1,61)+.4,0,1))*(1-lab);p1=np.clip(fio(np.radians(np.where(y>-6.4,np.where(x>0,-52,-128),-90)),24,5.5,62)*2.6-.35,0,1);p2=np.clip(fio(np.radians(-80),29,7,63)*2.6-.45,0,1);w=np.clip(bb*(.62*p1+.42*p2),0,.70);cor=cor*(1-w[:,None])+(PELO*1.2+cor*.10)*w[:,None]
 cor=np.clip(cor,.002,1)
-asp=.66+.05*n2+.03*n4-.20*(G(0,-2.6+dy,3,1.6,1.8,3)+.8*G(0,4.2,2,3.2,1.6,4)+.4*G(0,-9.8,2,1.4,1,2))-.05*np.clip(cav,-1,1);asp=asp*(1-lab)+lab*(.40+.05*n3);asp-=.12*marg
+asp=.66+.05*n2+.03*n4-.20*(G(0,-2.6+dy,3,1.6,1.8,3)+.8*G(0,4.2,2,3.2,1.6,4)+.4*G(0,-9.8,2,1.4,1,2))-.17*np.clip(cav,-1.3,.6)+.07*gr(r*24,71)+.05*gr(r*9,72);asp=asp*(1-lab)+lab*(.46+.05*n3-.16*np.exp(-((y-(-6.72 if ELA else -7.12))/.22)**2));asp-=.12*marg
 tons=np.where(cor<=.0031308,cor*12.92,1.055*np.power(cor,1/2.4)-.055)
 def grava(nome,ch,q):
     im=np.zeros((W*W,3),'f4');im[ix]=ch;im=im.reshape(W,W,3);w=mk.reshape(W,W).astype('f4')
