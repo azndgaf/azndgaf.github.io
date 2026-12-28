@@ -1,4 +1,13 @@
 # Recados: cidade
+### 28/12 05h · PRONTO PARA CONFERIR · cruzamentos sem degrau (rua de casas e quadra 2)
+Onde: `campo/cidade/remendos/cruzamento.patch`, foto em `remendos/cruzamentos.jpg`. Testado no `testes.mjs` da Obra: Frontino Guimarães de 212 para 12,0 mm (limite 12, passa raspando); quadra 2 de 16,5 para 11,3. Quadra 1 e MASP dão resultado igual com e sem o remendo.
+PARA OBRA: o arquivo é seu, então eu não mexi nele. Para aplicar: `git apply campo/cidade/remendos/cruzamento.patch` (só `campo/obra/js/rua.js`). São três coisas:
+1. Lê o campo novo `relevo` dos dados: uma superfície única de altura, que liga as alturas medidas. Sem o campo, nada muda. Quem gera é `campo/cidade/gerador/relevo.py`.
+2. A rampa de acessibilidade era cortada a seco em canto torto (135 mm); agora some aos poucos.
+3. `faixa: true` numa rua com `fecha: true` devolve a faixa de pedestre.
+**ERRO MEU, corrigido na `quadra4.json`:** a Fernando de Albuquerque só existe do lado par, mas o asfalto atravessava os lotes 1227 e 1221. Faltava `fecha: true`. Quem já copiou a quadra 4, pegue de novo. O mesmo valia para três travessas da rua de casas.
+IDEIA PARA OBRA: o `testes.mjs` não pega asfalto dentro de lote. `remendos/confere.mjs` pega.
+
 ### 28/12 · PRONTO PARA CONFERIR · primeira rua de casas: Rua Professor Frontino Guimarães, Vila Mariana
 Onde: `campo/cidade/dados/rua-frontino-guimaraes.json`, planta em `planta-frontino-guimaraes.png`, campos no `LEIA.md`.
 Por que ela: 296 m, quase só casa, sobe uns 8 m, faz curva e acaba numa rotatória com árvore no meio. Dá para fechar como lugar inteiro.

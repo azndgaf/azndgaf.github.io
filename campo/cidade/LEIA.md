@@ -74,3 +74,6 @@ Cada lote: `id` (`p` par ou `i` ímpar + número), `lado`, `numero`, `s0`, `s1`,
 | L3 | além | 29 mil | 0,5 MB |
 
 Nas fotos de teste: de 167 a 303 mil triângulos e de 9 a 22 chamadas por quadro, já com sombra. **Taxa de quadros não medida:** aqui não há placa de vídeo.
+
+## Remendos
+`remendos/cruzamento.patch` é para o `rua.js` da Obra. `relevo` (nas ruas com cruzamento torto) é uma B-spline cúbica em malha de 2 m, em milímetros, feita por `gerador/relevo.py`: liga as alturas medidas, não é medida nova.

@@ -2,6 +2,7 @@
 e grava ../dados/rua-frontino-guimaraes.json e a planta. Eixos próprios: z anda pela rua (da Rio Grande para a rotatória), x para a esquerda de quem anda, y para cima.
 Número de porta real NÃO entra: aqui mora gente. numero_jogo é inventado, fora da numeração da rua."""
 import json
+from relevo import ajusta
 from scipy.optimize import linear_sum_assignment
 from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import median_filter
@@ -111,7 +112,7 @@ def trav(id_,nome,t,pts,nota=''):
             if g: v+=[g[0],min(6,sum(1 for a in g if a-g[0]<6)*.08)]
         if len(v)==4: W.append(v)
     w=np.median(W,0) if W else [3.5,1.5,3.5,1.5]
-    n=len(Q3); return dict(id=id_,nome=nome,tipo='local',piso='asfalto',faixas=2,mao='a confirmar',sentido=1,eixo=[loc(*c[:2])+[round(c[2]-Z0,2)] for c in Q3],meia=[[round(float(w[0]),1),round(float(w[2]),1)]]*n,calcada=[[round(float(w[1]),1),round(float(w[3]),1)]]*n,nota=nota or None)
+    n=len(Q3); return dict(**({} if id_=='rio-grande' else dict(fecha=True,faixa=True)),id=id_,nome=nome,tipo='local',piso='asfalto',faixas=2,mao='a confirmar',sentido=1,eixo=[loc(*c[:2])+[round(c[2]-Z0,2)] for c in Q3],meia=[[round(float(w[0]),1),round(float(w[2]),1)]]*n,calcada=[[round(float(w[1]),1),round(float(w[3]),1)]]*n,nota=nota or None)
 hs=lambda x:float(H(sx(0,x)))
 travs=[trav('rio-grande','Rua Rio Grande',0,[(320,775,None),(332,575,None),(330,553,None),(320,517,780),(303,448,781),(286,392,781.9),(263,303,783),(240,232,784),(225,190,785),(204,105,786),(186,45,787)]),
  trav('maragliano','Rua Maragliano',0,[(1232,391,hs(1232)),(1200,340,789),(1152,282,790),(1137,251,None),(1126,220,None),(1123,197,790.9),(1131,168,791.28),(1145,115,792),(1205,5,None)]),
@@ -181,6 +182,7 @@ J=dict(formato='obra-1',sobre='Rua Professor Frontino Guimarães, Vila Mariana: 
  lotes=lot,fundos=[],mobilia=mob)
 if __name__=='__main__':
     json.dump(J,open('../dados/rua-frontino-guimaraes.json','w'),ensure_ascii=False,separators=(',',':'),default=float)
+    from pathlib import Path; J['relevo']=ajusta(Path('../dados/rua-frontino-guimaraes.json').resolve()); json.dump(J,open('../dados/rua-frontino-guimaraes.json','w'),ensure_ascii=False,separators=(',',':'),default=float)
     for o in lot: print(o['id'],o['s'],o['testada_m'],o['fundo'],'T',o['terreno_m2'],'C',o['construida_m2'],'h',o['altura_m'],'a',o['andares'],o['uso'],o['uso_codigo'],o.get('modelo'),(o['casa'] or {}).get('recuo_m'),o.get('vagas'),o.get('quintal_m'),o['fonte']['cadastro'][:6])
     print(len(lot),'lotes',len(cs),'casas',len(ent),'entráveis',{t:sum(m['tipo']==t for m in mob) for t in('arvore','poste','lixeira')},len(arv)); print(J['ruas'][0]['meia'][::6],J['ruas'][0]['calcada'][::6]); [print(t['id'],t['meia'][0],t['calcada'][0],t['eixo']) for t in travs]
     # planta

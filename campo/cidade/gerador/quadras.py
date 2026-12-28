@@ -45,7 +45,7 @@ for k,(nome,s,pf,lados) in TRV.items():
     y0=Y(s+w['desvio']); eixo=[]
     for d in ds:
         y=y0 if abs(d)<=6 else float(f(np.clip(d,pts[0][0],pts[-1][0]))); y=y0+(y-y0)*(lambda k:k*k*(3-2*k))(min(1,max(0,(abs(d)-7)/17))); eixo.append(em(s+w['desvio'],-d)+[round(y,2)])
-    ruasT[k]=dict(id=k,nome=nome,tipo='local',piso='asfalto',faixas=2,mao='a confirmar',sentido=1,eixo=eixo,meia=[w['meia']]*len(eixo),calcada=[w['calcada']]*len(eixo),s=s,lados=['leste'] if lados==(1,0) else ['leste','oeste'],fonte='ladeira: curvas de 1 m do GeoSampa; largura: camada calcada do GeoSampa'+('' if m else ' (não lida, estimada)'),mao_nota='sem dado aberto lido; estimar')
+    ruasT[k]=dict(id=k,nome=nome,tipo='local',piso='asfalto',faixas=2,mao='a confirmar',sentido=1,eixo=eixo,meia=[w['meia']]*len(eixo),calcada=[w['calcada']]*len(eixo),s=s,**(dict(fecha=True,faixa=True) if lados!=(1,1) else {}),lados=['leste'] if lados==(1,0) else ['leste','oeste'],fonte='ladeira: curvas de 1 m do GeoSampa; largura: camada calcada do GeoSampa'+('' if m else ' (não lida, estimada)'),mao_nota='sem dado aberto lido; estimar')
 # ---- lotes
 USO=dict([('10','residência'),('13','residência coletiva'),('14','residência com comércio'),('15','residência com comércio'),('22','apartamentos com loja'),('30','escritórios'),('31','escritórios'),('40','loja'),('41','loja com residência'),('42','loja com residência'),('43','comércio ou serviço'),('44','comércio ou serviço'),('62','estacionamento'),('61','estacionamento'),('70','cinema'),('80','hotel'),('00','terreno'),('91','outro')])
 livres={p for p in IP if IP[p]['uso']=='XX'}
@@ -151,6 +151,7 @@ zg=lambda s:min(R['eixo'],key=lambda e:abs(e[1]-em(s,0)[1]))[1]
 Z=[204.97,zg(291.1+20),zg(399.9+20),zg(508.2+20)]
 Q=[monta(2,190,291.1,185.7,291.1,(Z[0],Z[1]),set()),monta(3,291.1,399.9,291.1,399.9,(Z[1],Z[2]),set()),monta(4,399.9,522,399.9,508.2,(Z[2],Z[3]),set())]
 if __name__=='__main__':
+    from relevo import ajusta; from pathlib import Path; f=Path('../dados/quadra2.json').resolve(); Q[0]['relevo']=ajusta(f); json.dump(Q[0],open(f,'w'),ensure_ascii=False,separators=(',',':'),default=float)   # a Antônio Carlos cruza em ladeira
     for J in Q:
         print(J['vaos']); print('QUADRA',J['quadra'],J['emenda_anterior']['z'],J['emenda_anterior']['y'],'lotes',len(J['lotes']),'fundos',len(J['fundos']),'mob',len(J['mobilia']))
         for o in J['lotes']: print(' ',o['id'],o['lado'][0],o['testada_m'],'h',o['altura_m'],'and',o['andares'],o['uso'],'→',o['uso_jogo'],o['apartamentos'] and (o['apartamentos']['por_andar'],o['apartamentos']['area_media_m2']),o['tipo'],[t.get('ramo',t['tipo']) for t in o['terreo']],o.get('esquina',''),'NOVO' if 'predio_mais_novo_que_o_mapa' in o else '')
