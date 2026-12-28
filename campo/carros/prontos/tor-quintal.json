@@ -4,7 +4,7 @@
  "montadora": "doppelganger",
  "tipo": 0,
  "len": 3.838,
- "larg": 1.663,
+ "larg": 1.664,
  "alt": 1.45,
  "entre_eixos": 2.464,
  "centro_z": 0.122,
@@ -235,11 +235,11 @@
  },
  "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
  "triangulos": {
-  "l0": 126337,
-  "l1": 51738,
-  "l2": 10907,
-  "l3": 3431,
-  "l4": 459
+  "l0": 123812,
+  "l1": 47023,
+  "l2": 11254,
+  "l3": 3404,
+  "l4": 482
  },
  "encaixe_teto": {
   "giroflex": [

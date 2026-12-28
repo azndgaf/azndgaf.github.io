@@ -235,11 +235,11 @@
  },
  "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
  "triangulos": {
-  "l0": 124510,
-  "l1": 48710,
-  "l2": 11175,
-  "l3": 3490,
-  "l4": 518
+  "l0": 123091,
+  "l1": 46254,
+  "l2": 11196,
+  "l3": 3434,
+  "l4": 449
  },
  "encaixe_teto": {
   "giroflex": [

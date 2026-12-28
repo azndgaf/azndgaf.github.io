@@ -118,8 +118,8 @@
   ],
   "parachoque_t": [
    0.0,
-   0.4137,
-   -1.5014
+   0.4136,
+   -1.4803
   ],
   "volante": [
    0.366,
@@ -247,11 +247,11 @@
  },
  "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
  "triangulos": {
-  "l0": 122811,
-  "l1": 48318,
-  "l2": 11156,
-  "l3": 3566,
-  "l4": 531
+  "l0": 121241,
+  "l1": 44264,
+  "l2": 11189,
+  "l3": 3617,
+  "l4": 585
  },
  "encaixe_teto": {
   "giroflex": [
