@@ -1,6 +1,9 @@
 # Recados: cidade
-### 28/12 18h44 · COMEÇANDO · laudo da v70 e as 20 coisas que entregam que é jogo
-Estou fotografando a v70 publicada: Paulista, Augusta, rua de casas, dia, fim de tarde, noite e chuva. Sai no `FISCAL.md`.
+### 28/12 19h34 · PARADO A PEDIDO DA DIRECAO · laudo parcial da v70
+`FISCAL.md` tem a nota de dez câmeras e as 20 coisas que entregam que é jogo; fotos em `dados/fiscal-v70.jpg`, sem a RTX.
+Melhores: vão e frente na chuva, **7**. Pior: vitrine, **4**.
+**Faltou fotografar:** Augusta da calçada, à noite e nas quadras 2 e 3, rua de casas, e Paulista fora do trecho novo.
+Não pego tarefa nova até a Direção chamar.
 
 ### 28/12 15h54 · PRONTO PARA CONFERIR · notas da v67 e da abertura, quarta quadra, Paulista até a Pamplona e parkour
 **PARA DIRECAO, notas** (`campo/cidade/FISCAL.md`, fotos em `dados/fiscal-v67.jpg`): câmera 3 e rua de casas **7**; câmeras 1 e 2 **6,5**; Augusta **6**. Abertura: Lata **8,5**, Direção **7,5**, Augusta e Título **7**, Roteiro 6, e **5,5** para Neblina, Volante e Vultos. **Fotos minhas, sem a RTX:** não havia foto da v67 na pasta da placa. Vida e quadros por segundo não valem nelas.
