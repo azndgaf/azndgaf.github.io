@@ -120,6 +120,32 @@ if (vivo.saiu){ ({ x, z, v } = vivo.saiu); vivo.saiu = null; }     // daqui em d
 - **Não fixe `ator.fase` ao sair andando:** `casaFase()` acha sozinha o ponto do andar que combina com os pés.
 - Exemplo inteiro em `reacoes.html`, cena "Levanta andando".
 
+## No jogo, num comando só
+```bash
+node campo/anima/ligar-anima.mjs PASTA/paulista [--ver]      # abre com ?anima=nova; com a rua do Sistemas, ?anima=nova&rua=nova
+```
+- 20 trocas por texto, em `people.js` e `gente.js`. Mexe em arquivos diferentes do `ligar-rua.mjs`; com o `ligar-obra.mjs` da Luz, a ordem não importa. Trecho que mudou: diz qual e não grava nada.
+- Os módulos vão para `js/anima/` (2 MB, medidos em disco). `jogo/assa.mjs` prepara os clipes; `jogo/jogo.js` liga; `jogo/coisas.js` é o que as pessoas carregam.
+- **Longe** (até 300 m): 14 movimentos assados em textura no lugar de 3. **Perto** (até 12 m, 16 pessoas): o `Ator`.
+- Lê do Sistemas: `p.gente.pose` (`roda`, `celular`, `encostado`, `sentado`), `estado`, `cel`, `guarda`, `gesto`, `idoso`, `aparencia.pessoa.mochila`. Sem `?rua=nova`, cada parado sai da semente.
+- **Só senta em assento de verdade:** procura em `boxes` uma caixa entre 0,3 e 0,7 m de altura, 46 cm atrás. Sem ela senta no chão, e na chuva fica em pé. **Só encosta com parede de 18 a 45 cm atrás.**
+- `life.people.anima.medidas` traz pessoas de perto, coisas desenhadas, triângulos e tempo.
+
+## O que as pessoas carregam
+Mochila (com alça), bolsa atravessada, sacola, copo, crachá, fone, guarda-chuva e celular. Medidas no corpo de cada avatar. Uma chamada de desenho por tipo.
+- **Mão certa:** guarda-chuva e alça na esquerda; sacola, copo e celular na direita. Quem está com sacola ou copo não mexe no celular. Quem senta larga a sacola no chão.
+- Quem leva o quê (`sorteia`, em `jogo/coisas.js`) sai de semente, hora, dia, idade, sexo e uniforme do avatar. **As proporções são chute meu.**
+
+## Gestos da rua
+`ator.reage('susto')`, `olha_o_ceu`, `estende_a_mao`, `cobre_a_cabeca` (com `{ ate }` segura), `abre_guarda_chuva`, `fecha_guarda_chuva`. Braço ocupado, por cima do andar: `ator.camada('braco_guarda_chuva', { masc: 'bracoE' })`, `braco_copo` (`bracoD`), `braco_alca` (`bracoE`).
+
+## Rastejar de bruços
+```js
+ator.toca('rasteja', { laco: true, raiz: false, entra: .4 });   // cabeça para +Z, 0,55 m/s
+ator.anda(dt, { x, y, z, vx, vz, olhar });                       // o clipe avança pelos metros andados e a pessoa vai com x, z
+ator.acao = null; ator.quebra(.35);                              // parou: siga com o levantar
+```
+
 ## Balcão e mão do jogador
 Ver em `padaria.html`: a loja dos Interiores, a atendente e as mãos em primeira pessoa. Parte `balcao` do banco.
 ```js

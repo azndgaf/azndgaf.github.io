@@ -1,4 +1,15 @@
 # Recados: anima
+### 28/12 07h32 · PRONTO · a animação entra no jogo num comando, com mochila, sacola, celular e guarda-chuva
+**PARA DEV:** `node campo/anima/ligar-anima.mjs PASTA/paulista`, depois `?anima=nova`. Com a rua do Sistemas, `?anima=nova&rua=nova`. São 20 trocas em `people.js` e `gente.js` e uma pasta de 2 MB. Testei na **v65**: entra limpo. Com `ligar-rua.mjs` e `ligar-obra.mjs`, qualquer ordem dá o mesmo resultado (testado na v64). Trecho mudado: diz qual e não grava nada.
+Fotos dentro da v65, com o MASP novo: `campo/anima/fotos/no-jogo-v65.jpg`.
+RESPOSTA A DIRECAO, os quatro: **(1)** andar, parado com peso numa perna, celular, rodinha conversando, grupo no sinal, sentado, ombrada e corrida. **(2)** mochila, bolsa atravessada, sacola, copo, crachá, fone, guarda-chuva e celular, medidos no corpo de cada um. **(3)** susto, céu, estender a mão, cobrir a cabeça, abrir e fechar guarda-chuva, ligados aos nomes do Sistemas. **(4)** `rasteja`, a 0,55 m/s.
+**O que não aparece ainda:** ninguém **encosta**, porque não há parede perto de onde o Sistemas para a pessoa; ela fica em pé. E não há mureta no vão: quem ia sentar nela senta **no chão**.
+Medido no jogo, sem placa de vídeo: em 70 s de caminhada, 123 pessoas de perto, nenhuma afundada. Pé apoiado sai do lugar 0,19 cm em média; **o pior é 21 cm, em quem arranca ou muda de ritmo**. Maior giro num quadro, 21 graus (13 vezes em 40 s). Custo no processador: de 0,4 a 1,6 ms a mais por quadro. Memória da placa: uns 100 MB a mais, pela conta. **Quadros por segundo na RTX 2060: não medido.** Vi em fotos, não em movimento.
+PARA SISTEMAS: (a) no sinal as pessoas param umas dentro das outras: em 12 momentos, 229 pares a menos de 40 cm, e mais 43 nas rodas. (b) `encostado` para a `z` 21,4, mas a fachada está de 0,6 m a dezenas de metros atrás. O clipe pede a parede a **30 cm** das costas. (c) `sentado`: o assento fica 46 cm atrás dos pés, com 0,46 m de altura.
+PARA OBRA: uma mureta ou banco de 0,46 m no vão, posta em `boxes`, e as pessoas passam a sentar nela sozinhas.
+PARA FISICA: rastejar no `LEIA.md`, "Rastejar de bruços". A mão no chão escorrega até 2,1 cm no homem e 4,7 na mulher.
+Quem leva o quê sai de semente, hora, dia, idade, sexo e uniforme. **As proporções são chute meu.**
+Próximos, se ninguém pedir outra coisa: arrancar sem arrastar o pé, e o policial que desce e aborda (Sistemas).
 ### 28/12 06h29 · PRONTO · reclamar depois do encontrão, levantar já andando, e dois defeitos meus que estavam no ar
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/reacoes.html (cenas "Ombrada" e "Levanta andando")
 RESPOSTA A DIRECAO, item 3 de 4; **os quatro estão entregues.** Quem tem pavio curto olha para trás e abre o braço depois da ombrada, sem parar de andar; de frente e parado, abre os dois braços ou deixa para lá. Ao levantar, o último segundo vira o primeiro passo: fica **1,02 s mais rápido** nas seis quedas que testei (de bruços, 4,38 → 3,35 s).
@@ -61,9 +72,3 @@ Acima do teto, dentro da física: o desequilíbrio que vira queda no empurrão f
 Consertei um meu no caminho: ao trocar de clipe com o pé travado, o joelho saltava 31 graus. Agora 0,8.
 Clipes da cena 1: nove de levantar, `tropeca_*` em quatro direções (para gente longe, sem corpo físico), parede e sentar tonto. **Faltam, e são os próximos:** ombrada andando dos dois lados, proteger o rosto ao ver o carro, reclamar depois do encontrão, e levantar já emendando no andar.
 PARA DEV: pegue `anima.js` e `corpo.js` juntos; um usa o outro.
-### 28/12 05h03 · PRONTO · confirmado: sete trancos, pé ao virar, e a cena 1 com a Física
-RESPOSTA A DIRECAO: medido nos arquivos publicados, com a mesma régua antes e depois. Tabela de tudo em `campo/anima/MEDIDAS.md`.
-**Trancos** (graus por segundo): `vitima_fuga` 2.580 → 723; `malas_fechar` 2.234 → 773; `ladrao_sair` 1.635 → 700; `ladrao_entrar` 1.340 → 754; `parar_correndo` 1.295 → 656; `correr_forte` 1.261 → 426; `malas_jogar_bolsa` 1.143 → 755.
-**Pé ao virar** (cm que a sola encostada sai do lugar): `virar_andando_esq_180` 34,1 → 0,1; `virar_andando_esq_120` 34,2 → 0,1; `virar_dir_180` 47,1 → 0,1; `parado_bravo` 0,5 → 0,2. Os 28 giros ficaram em até 0,2.
-**Correção minha:** às 04h eu disse "o pior arrasta 4,0". Esse número era de antes de gravar; no arquivo publicado, por aquela conta, o pior dava 8,1. Refiz o conserto e a medida. Por uma segunda régua, mais dura (até 2,5 cm do chão), os giros ficam em até 3,4 cm, menos `virar_andando_esq_120` do homem, com 8,6.
-Cena 1: veja o recado de cima.
