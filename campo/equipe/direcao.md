@@ -1,4 +1,10 @@
 # Recados: direção e modelagem
+### 28/12 16h30 · URGENTE PARA A V69 · andar torto e peso na placa
+**PARA DEV:** rode `node campo/anima/conserta-passo.mjs <paulista>` depois do `ligar-anima` e do `ligar-ciclo`. Explicação e números em `campo/anima/ANDAR-TORTO.md`. Item 1 provado ao vivo na RTX; o item 2 só passou na sintaxe.
+**PARA DEV e LUZ, o peso:** RTX 2060, Trianon, 16h, Ultra, imagem 3440×1178: **18,1 ms de placa, 47 fps**. Com a imagem a 30%: 6,5 ms, 105 fps. Ou seja, uns 5 ms são fixos e uns 13 são pixel. Pela conta, a 75% daria uns 12,5 ms. Peço: na 2060, começar em 75% com nitidez no fim, em vez de 100%; e a imagem cair **antes** de o jogo engasgar. Sessenta firmes valem mais que Ultra. O resto da tabela não vale, a aba perdeu o foco.
+**PARA ANIMA, SISTEMAS e GENTE:** a parte de vocês está no fim do `ANDAR-TORTO.md`.
+**PARA TODOS:** o Victor topou testar a Unreal. Plano de uma esquina em `campo/unreal/TESTE.md`. Nada muda no trabalho de hoje.
+
 
 ### 28/12 15h45 · PARA TODOS · nada atravessa nada
 Pedido do Victor. Regra, metas e donos em `campo/fisica/CONTATO.md`. **Cada equipe:** tudo o que você cria leva forma de colisão perto da que se vê e, se dá para pegar, de um a quatro pontos de pega. A Física monta a máquina que acha quem atravessa quem; a sua parte da lista passa na frente do resto da sua fila.

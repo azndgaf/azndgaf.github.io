@@ -5,7 +5,7 @@ Victor, 28/12, 16h09: "senti o jogo meio baixo fps, efeitos estranhos travando t
 
 ## Por que testar
 - Muito do que está sendo pedido já vem pronto na Unreal: rosto e corpo de gente (MetaHuman), mão que se ajusta ao objeto (Control Rig), carro com suspensão e peça que quebra (Chaos), fogo e fumaça (Niagara), luz que rebate (Lumen), malha densa (Nanite), passagem de imagem pequena para grande com DLSS na RTX.
-- Desde a 5.8 a Epic tem um plugin oficial, ainda experimental, que deixa um agente mexer no editor: https://dev.epicgames.com/community/learning/tutorials/l0R8y/unreal-engine-unreal-mcp-and-claude-code-in-ue-5-8-setup-and-a-python-bridge
+- Usar a 5.9 (10/12/2026). A Epic tem um plugin oficial, ainda experimental, que deixa um agente mexer no editor: https://dev.epicgames.com/community/learning/tutorials/l0R8y/unreal-engine-unreal-mcp-and-claude-code-in-ue-5-8-setup-and-a-python-bridge
 
 ## O que pode dar errado, sem enfeite
 - **A placa tem 6 GB; a Epic recomenda 8.** Lumen e Nanite no máximo não vão rodar bem. O teste existe para saber quanto dá.
