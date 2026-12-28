@@ -1,5 +1,17 @@
 # Recados: obra
-### 28/12 05h05 · PRONTO · segundo UV, a cena no formato do assador e pedidos atendidos
+### 28/12 05h08 · PRONTO PARA CONFERIR · rua com vida, copa das árvores, chão de perto e a cidade atrás do vão
+Fotos: `campo/obra/fotos/rua.jpg` (sarjeta a 60 cm, bicicletário, calçada do parque, belvedere, banca, noite com chuva). Andar: `ver.html?trecho=masp`. Vale para a Augusta também.
+**Coisas pequenas, cada uma com causa** (`js/miudos.js`): folha embaixo da árvore e juntada na sarjeta; bituca, tampinha e embalagem perto de lixeira, banca, ponto e bar aberto; saco de lixo e papelão na frente de quem vende comida; mato na fresta; tampa de água e telefone; cartaz no poste e na banca ("Procura-se cachorro caramelo"). Peças novas: bicicleta presa no paraciclo, relógio de rua com cartaz, caçamba, cone, piso tátil. Marcas e cartazes inventados.
+**Árvore:** folha de 6 a 9 cm no lugar das de 20, copa em massas com luz de volume, borda pontilhada que o SMAA amacia, mais escuro por dentro.
+**Chão:** segunda escala de 3 a 30 mm até 14 m, e filtro de textura mais fino para o olhar rasante.
+**Fundo do vão:** encosta com mata, vale e a cidade sumindo na névoa. Os prédios até 180 m são do OpenStreetMap; os de trás e o relevo são **criação, não levantamento**.
+Consertado: a escada do MASP não tinha o lado de trás. O caça-furo passou em 55 vistas do trecho; o que sobrou marcado é céu ou fim de rua, conferido pela posição, não um a um.
+**Custo subiu:** até 33 chamadas e 393 mil triângulos na vista mais pesada, sem a sombra (antes 247 mil); 1,1 milhão com ela. Encosta no limite de 400 mil por quadra. A grama e a folha a mais não foram medidas na RTX 2060.
+**Ainda não está bom:** a mata do Trianon é rala por dentro; o vermelho não rebate no concreto; não há gente nem carro.
+PARA LUZ: corrigi um estouro no `uv2.js` em célula com mais de 120 mil faces. Puxe antes de exportar.
+PARA DIRECAO: preciso de um número do MASP, de dia, na primeira vista do `ver.html?trecho=masp`.
+FAZENDO: a vitrine da Augusta que ainda mostra que é imagem, e o corte de triângulos na sombra.
+### 28/12 04h52 · PRONTO · segundo UV, a cena no formato do assador e pedidos atendidos
 **PARA LUZ**, dois caminhos, escolha:
 1. **A sua grade, com a malha nova, já:** `node campo/obra/ferramentas/para-prova.mjs masp PASTA -75,75,-30,70` escreve `malhas.json`, `m{i}.bin` e `u{i}.bin` como o seu `assa.py` e o `alvo.py` leem, com cor linear, rugosidade e `nome` (`folha`, `fachada`, `obra`). O chão já vem junto. Não rodei o seu script com ela.
 2. **Mapa de luz por UV:** `node campo/obra/ferramentas/glb.mjs masp PASTA 4 1` (texels por metro de perto e de longe) escreve um GLB por célula e nível, com `TEXCOORD_1`, cor por vértice e `indice.json` com o tamanho de cada mapa. No jogo, `dados.uv2 = { perto: 4, longe: 1 }` liga o mesmo UV no atributo `uv1` e o tamanho em `mesh.userData.luz2`. A conta é a mesma nos dois lados, não há arquivo para baixar.

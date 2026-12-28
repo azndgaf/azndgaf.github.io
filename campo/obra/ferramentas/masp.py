@@ -25,11 +25,15 @@ lote('m1510', 1510, P, -75, -61, 26, 30, 70, 14, tipo='museu', solto=True, decad
 lote('m1490', 1490, P, -95, -78, 25, 23, 40.75, 12, tipo='comercial', solto=True, decada=1972, material='granilite', cor='#c8bfae', estado=.35, terreo=[loja(5.6,'cafe'), porta(2.6), loja(5.6,'papelaria')])
 lote('m1499', 1499, I, -88, -60, 25, 40, 14.7, 4, tipo='comercial', decada=1998, material='granilite', cor='#b8b0a2', estado=.2, terreo=[loja(5.4,'livraria'), loja(5.4,'cafe'), porta(3.4), loja(5.4,'lanchonete', aberta=True), loja(4.4,'papelaria')])
 lote('m1471', 1471, I, -107, -93, 34, 16, 58.8, 18, tipo='anos60', solto=True, decada=1964, material='pastilha', cor='#c9b79a', estado=.4, terreo=[porta(3), sala(6)], com=False)
+lote('m1745', 1745, I, 138, 184, 26, 36, 84.9, 26, tipo='anos60', solto=True, decada=1956, material='pastilha', cor='#cfc8b8', estado=.4, terreo=[loja(6,'cafe'), sala(5), porta(5), sala(5), loja(6,'livraria')])
 D['lotes'] += [dict(id='masp', numero=1578, rua='paulista', tipo='praca', frente=[[39.0,24],[-41,24]], fundo=30, altura_m=26, andares=2, estado=.4, piso='granito', cor='#888888', terreo=[]),
   dict(id='trianon', numero=1700, rua='paulista', tipo='praca', frente=[[-45,-24.6],[118,-24.6]], fundo=36, altura_m=1, andares=1, estado=.4, piso='concreto', cor='#888888', terreo=[])]
 for l in D['lotes']: l.setdefault('piso', 'concreto')
 D['marcos'] = [dict(tipo='masp', x=0, z=32, r=40, h=26), dict(tipo='vao', x=0, z=37, r=42, h=1), dict(tipo='esqueleto', x=88.5, z=41, r=20, h=36, x0=81, x1=96, z0=23, z1=61), dict(tipo='trianon', x=36, z=-24.6, r=60, h=5, x0=-45, x1=118)]
 for a, b in [(X0, -66), (-39, 113.5), (140.5, X1)]: D['marcos'].append(dict(tipo='canteiro', x=(a+b)/2, z=0, r=(b-a)/2, h=.2, x0=a, x1=b))
+D['marcos'].append(dict(tipo='horizonte', x=0, z=130, r=600, h=120))
+for z, L in ((17.9, [(X0, -62), (53.5, 118), (136, X1)]), (-18.4, [(X0, -62), (-43, 118), (136, X1)])):
+    for a, b in L: D['marcos'].append(dict(tipo='tatil', x=(a+b)/2, z=z, r=(b-a)/2, h=.2, x0=a, x1=b))
 # fundos: tudo que o mapa tem em volta e que não virou lote
 ocup = [(min(l['frente'][0][0], l['frente'][1][0]), max(l['frente'][0][0], l['frente'][1][0]), *sorted((l['frente'][0][1], l['frente'][0][1]+(l['fundo'] if l['lado' ] == 'par' else -l['fundo'])))) for l in D['lotes'] if 'lado' in l] + [(-41,39,14,56),(79,98,20,68),(-45,118,-62,-24)]
 for p in O['predios']:
@@ -41,7 +45,7 @@ for p in O['predios']:
     ax, az = (a+b)/2, (c+d)/2
     if any(x0-1 < ax < x1+1 and z0-1 < az < z1+1 for x0, x1, z0, z1 in ocup) or abs(az) < 26: continue
     if any(min(b, x1)-max(a, x0) > 1 and min(d, z1)-max(c, z0) > 1 for x0, x1, z0, z1 in ocup): continue
-    D['fundos'].append(dict(altura_m=round(h, 1), contorno=[list(v) for v in q]))
+    D['fundos'].append(dict(altura_m=round(h, 1), contorno=[list(v) for v in q], **(dict(fundura=-34) if az > 50 else {})))
 # rua: poste, árvore, lixeira, banca, placa. Posições das bancas e do ponto: OpenStreetMap; o resto é criação, no passo de 32 m que o jogo já usa
 M = D['mobilia']; mm = lambda t, x, z, g=0, **k: M.append(dict(tipo=t, x=x, z=z, giro=g, **k))
 for x in range(-96, 200, 32):
@@ -50,8 +54,13 @@ for x in range(-96, 200, 32):
 for x in (56, 63, 70, 101, 109, 117, 139, 147, 155, 170, 178, 186, -64, -73, -86, -95): mm('arvore', x, 15.4, porte=[.5,.8,.62][x % 3])
 for x in (-62, -71, -80, -90, -36, 30, 52, 66, 80, 95, 110): mm('arvore', x, -15.4, porte=[.55,.75,.9][x % 3])
 for i, x in enumerate(range(-40, 116, 9)): mm('arvore', x+2*math.sin(x), -31-(i*7) % 11, porte=[1.15,.95,1.3][i % 3])
+for i in range(30):
+    x = -42+158*((i*.618) % 1); z = -41-17*((i*.377) % 1)
+    if abs(x) > 5: mm('arvore', round(x, 1), round(z, 1), porte=[1.35,1.6,1.15,1.5][i % 4])
 mm('banca', 61, 16.7, 180); mm('banca', -78, 16.7, 180); mm('banca', -30, -16.7, 0); mm('banca', 102, -16.7, 0); mm('ponto', 38.5, -15.0, 0)
 for x, sd in ((-40, 1), (-12, 1), (20, 1), (74, 1), (-58, -1), (4, -1), (48, -1), (90, -1)): mm('lixeira', x, sd*14.4, 180 if sd < 0 else 0)
 for x, sd in ((-44.4, 1), (-60.6, -1)): mm('semaforo_ped', x, sd*14.4, 0 if sd < 0 else 180)
 mm('hidrante', 27, 15); mm('hidrante', -84, -15); mm('caixa_eletrica', 52, 22.8, 180); mm('caixa_eletrica', -42, -22.6); mm('orelhao', 72.5, 17.5, 180); mm('placa', -34, -14.4, 0, qual='velocidade_40'); mm('placa', 14, 14.4, 180, qual='proibido_estacionar')
+mm('relogio', -26, -14.9, 90); mm('relogio', 92, 14.9, 90); mm('paraciclo', 6, 22.4, 0, n=5); mm('bicicleta', 5.15, 22.46, 90); mm('bicicleta', 6.95, 22.36, -92); mm('bicicleta', -63.4, -15.0, 4); mm('cacamba', 87, 15.1, 0)
+for x, z in ((83.4, 15.0), (90.7, 14.9), (90.4, 16.4)): mm('cone', x, z)
 json.dump(D, open(A+'/../dados/masp.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(len(D['lotes']), 'lotes', len(D['fundos']), 'fundos', len(M), 'peças', len(D['marcos']), 'marcos')

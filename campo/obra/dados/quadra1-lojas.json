@@ -615,11 +615,12 @@
      "onde": "fachada, dado pela cervejaria",
      "x": 0,
      "y": 3.08,
-     "z": 0,
+     "z": 0.14,
      "larg": 2.35,
      "alt": 0.6,
      "fundo_max": 0.15,
-     "apoio": "parede"
+     "apoio": "parede",
+     "suporte": "calço de 14 cm: a cornija passa por trás"
     },
     {
      "ponto": "letreiro_2",
@@ -635,7 +636,8 @@
      "apoio": "vidro",
      "provisorio": true
     }
-   ]
+   ],
+   "afasta": 0.14
   },
   {
    "id": "i1593:1",
@@ -773,13 +775,15 @@
      "onde": "chapa esmaltada",
      "x": 0,
      "y": 2.8,
-     "z": 0,
+     "z": 0.14,
      "larg": 1.5,
      "alt": 0.44,
      "fundo_max": 0.15,
-     "apoio": "parede"
+     "apoio": "parede",
+     "suporte": "calço de 14 cm: a cornija passa por trás"
     }
    ],
+   "afasta": 0.14,
    "recuo_da_vitrine": 0
   },
   {
@@ -1020,13 +1024,15 @@
      "onde": "chave de chapa que gira no vento",
      "x": 1,
      "y": 3.3,
-     "z": 0,
+     "z": 0.14,
      "larg": 0.279,
      "alt": 0.742,
      "fundo_max": 0.15,
-     "apoio": "parede"
+     "apoio": "parede",
+     "suporte": "calço de 14 cm: a cornija passa por trás"
     }
-   ]
+   ],
+   "afasta": 0.14
   },
   {
    "id": "i1619:0",
