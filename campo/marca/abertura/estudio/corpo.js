@@ -1,0 +1,1 @@
+window.SOME=()=>{const c=__dbg.cam.position,v=new T3.Vector3(),o=[];__dbg.scene.traverse(m=>{if(!m.isSkinnedMesh||!m.visible)return;let p=m;while(p){if(p===CENA)return;p=p.parent}m.skeleton.bones[0].getWorldPosition(v);if(v.distanceTo(c)<2.2){m.visible=false;o.push(m.name)}});return o};return SOME()

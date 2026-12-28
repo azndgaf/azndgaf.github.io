@@ -6,7 +6,7 @@ from shapely.affinity import translate,scale
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
-AQUI=os.path.dirname(os.path.abspath(__file__)); SAI=os.path.join(AQUI,'../../interface/fontes'); U=70; T=1.12; W=3.5
+AQUI=os.path.dirname(os.path.abspath(__file__)); SAI=os.path.join(AQUI,'../../abertura/letra'); U=70; T=1.12; W=3.5
 O=[(1,10),(0,9),(0,1),(1,0),(2.5,0),(W,1),(W,9),(2.5,10),(1,10)]
 C=[(W,7.5),(W,9),(2.5,10),(1,10),(0,9),(0,1),(1,0),(2.5,0),(W,1),(W,2.5)]
 P=[(0,0),(0,10),(2.5,10),(W,9),(W,5.6),(2.5,4.6),(0,4.6)]

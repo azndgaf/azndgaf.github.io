@@ -1,0 +1,13 @@
+CENA.clear();const T=T3,D=__dbg;if(D.env.mode!=='MODO')D.env.setMode('MODO');HORA&&D.env.setClock(HORA);D.life.congela=true;GENTE_FORA(556,584,78,116);LIMPA(556,584,70,120);
+const G=new T.Group();G.position.set(576.112,-2.629,95.4);G.rotation.y=-1.596697;CENA.add(G);const abre=.92,H=2.72,W=4.42,r=await REP('porta_aco',2.2,1.35);
+const N=68,g=new T.PlaneGeometry(W,H,1,N*4);{const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.011*Math.sin((p.getY(i)/H)*N*Math.PI*2));g.computeVertexNormals()}
+const f=new T.Mesh(g,MK({...r,color:COR,roughness:.5,metalness:.5}));f.scale.y=(H-abre)/H;f.position.set(0,(H+abre)/2,-.035);G.add(f);const ba=new T.Mesh(new T.BoxGeometry(W,.09,.05),MK({color:'#4a4d52',roughness:.6,metalness:.6}));ba.position.set(0,abre+.03,-.015);G.add(ba);
+const p=await PIXO('roteiro',3.55,1.355);p.position.set(-.05,abre+.96,-.012);G.add(p);
+// luz quente que vaza por baixo da porta: chão da calçada, guia e o molhado da rua
+const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d'),im=x.createImageData(512,512);for(let j=0;j<512;j++)for(let i=0;i<512;i++){const u=i/511*2-1,v=j/511,w=.62+.38*v,b=Math.max(0,1-Math.pow(Math.abs(u)/w,4)),a=b*Math.exp(-v*3.1)*(1-Math.exp(-(1-v)*6));const k=(j*512+i)*4;im.data[k]=255*a;im.data[k+1]=172*a;im.data[k+2]=92*a;im.data[k+3]=255}x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;
+const lz=new T.Mesh(new T.PlaneGeometry(6.4,4.6),new T.MeshBasicMaterial({map:t,color:new T.Color(FORCA,FORCA,FORCA),transparent:true,blending:T.AdditiveBlending,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8}));lz.rotation.x=-Math.PI/2;lz.position.set(0,0,2.32);lz.renderOrder=4;const pv=new T.Group();pv.position.set(0,-.118,0);pv.rotation.z=-.0545;pv.add(lz);G.add(pv);
+// vapor do café
+const cv=document.createElement('canvas');cv.width=cv.height=256;{const y=cv.getContext('2d');let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<70;i++){const X=128+(R()-.5)*120,Y=128+(R()-.5)*150,q=20+R()*46,gr=y.createRadialGradient(X,Y,0,X,Y,q);gr.addColorStop(0,'rgba(255,214,170,.055)');gr.addColorStop(1,'rgba(255,214,170,0)');y.fillStyle=gr;y.fillRect(0,0,256,256)}}const vt=new T.CanvasTexture(cv);vt.colorSpace=T.SRGBColorSpace;
+for(let i=0;i<9;i++){const s=new T.Sprite(new T.SpriteMaterial({map:vt,transparent:true,depthWrite:false,opacity:.2-.012*i,rotation:i*1.3,blending:T.AdditiveBlending}));const k=i/10;s.position.set(-1.7+((i*7)%9)*.4,.2+k*.6,.25+k*.55);s.scale.setScalar(1+k*.7);s.renderOrder=6;G.add(s)}
+G.updateMatrixWorld(true);const w=(...a)=>new T.Vector3(...a).applyMatrix4(G.matrixWorld).toArray();window.W4=w;
+return CLIQUE({antes:SOME,p:w(PP),a:w(AA),fov:FF,nome:NN,n:NQ})

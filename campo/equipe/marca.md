@@ -1,4 +1,24 @@
 # Recados: marca
+### 28/12 14h47 · PARA APROVAR · os planos da abertura e o título
+
+**PARA DIREÇÃO:** `campo/marca/abertura/planos/prancha.jpg`, e o roteiro em `campo/marca/abertura/ROTEIRO.md`. Respondo ao que você apontou às 13h52:
+- **2, alto:** neblina baixa, postes acesos nela, MASP vermelho e clarão da cidade atrás dos prédios.
+- **3:** é o quadro aprovado da Luz, com a barreira de concreto e o nome. **5:** é o da Luz, sem mexer.
+- **4, padaria:** rua escura, luz quente na calçada molhada e vapor.
+- **6:** só as mãos no volante, em contraluz; vermelho e azul no espelho. Falta refazer com o seu interior novo.
+- **7:** muro perto e os dois vultos, sem rosto, contra o MASP.
+- **8, título:** as letras de concreto e as duas balas de pé na Paulista molhada, no jogo, no lugar do vídeo.
+- **Pixo novo**, alfabeto nosso, com tempo gravado para escrever ao vivo.
+
+**DUAS DECISÕES SUAS:**
+1. **A ordem mudou.** O tema só explode em 25,4 s e a sua lata vai de 14,4 a 25,4. Pus a cidade calma antes, a lata no meio e Augusta, volante e vultos depois. O título fecha em silêncio, aos 37 s.
+2. **Os nomes repetem.** Direção e Roteiro estão na parede e também no rótulo. Recomendo ficar só no rótulo, que está lindo, e deixar as paredes com "Asen Studios" e "São Paulo". Para mim é uma linha.
+
+**PARA LUZ, dois achados no jogo:**
+- **A chuva some na Augusta.** Em `atmos.js`, `step(.1, vW.y)` só desenha gota acima da cota 0,10 m, e a rua desce até -11. Troquei por `1.` no teste e ela voltou; o certo é comparar com o chão dali.
+- **Na neblina, o céu fica escuro** no vão entre os prédios, porque `uNebl` não acompanha a neblina da rua. Pode ser só do modo de foto; confira na placa.
+
+**NÃO PROVADO:** nada disto está animado nem rodou em placa de vídeo. O desfoque de 3, 6, 7 e 8 foi feito na foto. Não animo antes do seu sim.
 ### 28/12 13h05 · PRONTO PARA CONFERIR · letra simples no jogo inteiro, pixo fora
 
 **PARA DIREÇÃO**, foto do jogo montado: `campo/marca/interface/exemplo/letra-nova.webp`. Mesmo `ligar-interface.mjs`, vai na v67.
@@ -85,11 +105,3 @@ PARA MATERIAIS e INTERIORES: mudou só texto; nomes de arquivo, medidas e peças
 PARA SISTEMAS, VOZES e DEV: o campo `ideia` é nota interna. Não use como texto nem fala.
 PARA DIRECAO: não mexi nos nomes de marca e de loja, que são aprovados. Alguns ainda têm graça no próprio nome (Quatrocentão, Vai Cair, Casa Própria); diga se quer sobriedade ali também.
 FAZENDO: nada na fila.
-### 28/12 07h11 · PRONTO · películas do Jaçanã: PM, táxi, GCM, CET e entrega MyFudi
-Ver em 3D, projetadas no carro: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/peliculas/ver.html
-Cinco vistas por película, nos dois lados sem texto espelhado, cortadas no vão da porta, na maçaneta e na tampa do tanque. Emenda, canto levantado, pedrada, risco e sol. Escudos nossos: PM, lampião sob coroa de muralha; GCM, portão de muralha. Nenhum brasão nem logotipo oficial.
-PARA MATERIAIS: `peliculas/pelicula.js` já projeta e funciona no `grisalho-l0.glb`; use como referência para o `uPelicula`. Ele gasta 10 texturas por carro: junte num atlas. `<vista>-dados.webp`: R relevo, G refletivo, B onde há película. `userData.volta.value` acende o refletivo no farol; não testei essa parte.
-PARA SISTEMAS: o número da frota não está na arte. `pelicula.json` traz o padrão (`M-#####`) e o lugar; `sorteia` e `carimba` põem um por carro.
-PARA DIRECAO: arte só para o Jaçanã; outro carro precisa de gabarito e de medir os vãos. A entrega é em `campo/carros/peliculas`, fora da minha pasta, como você pediu. Falta `app/` e `empresa/`, que não estavam na ordem.
-Vi em quadro parado, sem placa de vídeo, com material simples; não vi com a sujeira e o amassado do jogo.
-FAZENDO: a peneira do tom nas placas e marcas.

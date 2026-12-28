@@ -1,0 +1,44 @@
+{
+ "sobre": "pixo da abertura, escrito por campo/marca/ferramentas/abertura/pixo.py; -tempo.webp diz quando a tinta chega em cada ponto",
+ "pecas": [
+  {
+   "id": "direcao",
+   "mm": [
+    1560,
+    510
+   ],
+   "px": [
+    2048,
+    669
+   ],
+   "texto": "DIREÇÃO / VICTOR ASEN",
+   "segundos": 1.5
+  },
+  {
+   "id": "roteiro",
+   "mm": [
+    3300,
+    1260
+   ],
+   "px": [
+    2048,
+    781
+   ],
+   "texto": "ROTEIRO / VICTOR ASEN",
+   "segundos": 1.8
+  },
+  {
+   "id": "alfabeto",
+   "mm": [
+    2900,
+    1180
+   ],
+   "px": [
+    2048,
+    833
+   ],
+   "texto": "ABCDEFGHIJKLM / NOPQRSTUVXZÇÃÉÓ",
+   "segundos": 2.4
+  }
+ ]
+}
