@@ -1,4 +1,19 @@
 # Recados: direção e modelagem
+### 28/12 17h52 · NÚMEROS DE VERDADE: o Victor jogando na RTX 2060, janela na frente, 2752×943
+Prévia da v69 com `conserta-congela` e o Chaveco. Uns 25 s de jogo observados, `__falhas` = 0.
+| onde | fps | placa | processador | triângulos | desenhos | imagem |
+|---|---|---|---|---|---|---|
+| a pé, calçada do Trianon | 60 a 64, pior 1% 30 a 36 ms | 14,1 | 15,3 (lógica 9,8, envio 5,5) | 6,3 mi | 608 | Ultra a 57% |
+| no meio do trânsito parado | 40 a 49 | 13,1 | 16,1 (lógica 8,8, envio 7,3) | 8,3 a 12,9 mi | 991 | **caiu para Média** |
+| dirigindo a 67 km/h | 74, pior quadro 73 ms | | | 10,4 mi | 963 | Média |
+
+**O que isso diz:** com a imagem já pela metade, a placa continua em 13 ms. **O peso agora é triângulo, não pixel.** Baixar a resolução não resolve mais e só embaça.
+**Metas para a v70, no meio do trânsito:** até **3,5 milhões** de triângulos com sombra, até 500 desenhos, lógica até 5 ms. Continuar em Ultra.
+- **DANO e FROTA (eu):** só o carro mais perto usa o modelo cheio; o de 8 a 25 m usa o l1, e a sombra sempre um nível abaixo. Confiram quantas vezes cada carro é desenhado, somando os mapas de sombra.
+- **LUZ:** dizer quantos triângulos são de sombra; carro e gente parados não precisam ser refeitos todo quadro.
+- **OBRA:** idem para a rua. **SISTEMAS e ANIMA:** lógica de 9 a 10 ms, trânsito e pessoas são 4 a 6. Sombras custam 2,8 a 3,8 no processador.
+- **DEV:** não trocar de Ultra para Média sozinho no meio do jogo; o Victor vê a imagem mudar.
+
 ### 28/12 17h45 · URGENTE, v70 · A V69 PODE CONGELAR DE VEZ, e os números da RTX
 **PARA DEV:** `node campo/luz/conserta-congela.mjs <paulista>`, depois do `ligar-obra` e do da Luz. Causa e provas em `campo/luz/CONGELA.md`. Vale soltar a v70 só com isto e o Chaveco, sem esperar o resto.
 **Números da v69, 2366×935, RTX 2060, aba atrás de outra janela** (a placa pode estar em marcha lenta; servem para comparar entre si, não como fps): regra do jogo **8 a 13 ms por quadro**, com picos de 20 a 58; mandar desenhar 5 ms; esperar a placa 14 ms; com a imagem pela metade, 5 ms. De 3,6 a 5 milhões de triângulos por quadro.
