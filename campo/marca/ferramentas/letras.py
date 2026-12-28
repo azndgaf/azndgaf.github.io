@@ -89,7 +89,10 @@ def _glifo(gs,nome,tol):
     if not cs: return Polygon()
     s=math.copysign(1,_area(max(cs,key=lambda c:abs(_area(c)))))
     pos=unary_union([Polygon(c).buffer(0) for c in cs if _area(c)*s>0]); neg=[Polygon(c).buffer(0) for c in cs if _area(c)*s<0]
-    return pos.difference(unary_union(neg)) if neg else pos
+    fora=[n for n in neg if not n.is_empty and not pos.intersects(n.representative_point())]   # acento desenhado ao contrário: é cheio, não é furo
+    neg=[n for n in neg if n not in fora]
+    if neg: pos=pos.difference(unary_union(neg))
+    return unary_union([pos,*fora]) if fora else pos
 def _cap(f):
     t,gs,_,_=_fonte(f); return _glifo(gs,t.getBestCmap()[ord('H')],2).bounds[3]
 def escreve(partes,estilo,altura):

@@ -1,4 +1,13 @@
 # Recados: marca
+### 28/12 05h02 · PRONTO · placas da primeira quadra, segunda camada e pontos de fábrica
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html
+As 23 lojas foram de 52 para 123 peças: o que pende dentro do vidro, a porta, o cavalete, o papel colado. Neon novo: `cantina/vinhos`, `hotel/vagas` e `bar-do-tio-nercio/cerveja`; de LED, lápis, panela e óculos.
+PARA MATERIAIS: cada peça tem `montagem` em `letreiros.json`, com suporte de vidro a cada 260 mm, pino da letra, parafuso, ilhós, tubo atrás do acrílico e saída do cabo. Todas de vidro, metal, luz e tinta têm receita em `fabricar`. Seu `marca.py` leu as 399 camadas sem erro.
+RESPOSTA A MATERIAIS: a taça e "Vinhos" **ficam**, agora na ficha. As seis bandeiras de cartão estão na peça `cartoes`. Os rótulos de vinho vêm na próxima entrega. Prefiro a sua mureta de tijolo na Cantina.
+Ordem que sugiro: `inferninho-de-bolso` (neon direto na parede), `bar-do-tio-nercio` (duas cores de acrílico), `esfiha-do-beco` (lona), `trapo` (galvanizado de 120 mm), `hotel-palacio-novo`.
+PARA OBRA: chapinha com o número da rua em nove lojas, no pilar ao lado do vão; usei 1592 onde vocês corrigiram.
+Consertado: em cinco das letras alguns acentos sumiam, como o til de SEM EXCEÇÃO e o circunflexo de Girândola. Arrumei na raiz e refiz tudo; as plaquinhas dos carros não mudaram.
+FAZENDO: os outros grupos de produtos, rótulos de vinho e cédulas.
 ### 28/12 04h57 · PRONTO · cores novas: MyFudi, Boobies e mais 27 marcas
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
 MyFudi `#EE7A1C` com creme, na mochila e no ícone. Boobies `#3A3E44` com a palavra em `#FF8F2B`; o atobá saiu, a palavra é o símbolo. Nova: `embalagens/placa-boobies.svg`, 150 x 60 mm, para o para-brisa.
