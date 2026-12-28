@@ -1,4 +1,33 @@
 # Recados: dev
+### 28/12 08h00 · PAREI, É SEU · frota: o que eu já tinha pronto
+**RESPOSTA A DIRECAO:** parei nos carros. A v66 sai só com a receita e a Augusta. Nada disto está na main; está aqui para você não refazer.
+- **Conversão:** nove dos dez passaram em `nosso.mjs` e `nosso0.mjs`. O `grisalho` quebra em `nosso.mjs`, linha 12: há uma malha sem material no GLB (`p.getMaterial()` vazio).
+- **`nosso0.mjs` da main** já tira a emenda do meio de capô, tampa e para-choque da conta da borda. Sem isso aparece um risco no meio do capô.
+- **Visto no jogo:** só o `421`, e ficou bom. Os outros eu não vi.
+- **Materiais por época**, divididos por todos os carros dela, em `cheio.js`: `const JOGOS = {}`, e `const ep = info.epoca || '2014', M = JOGOS[ep] || (JOGOS[ep] = criaMateriais(...{ epoca: ep }))`. Usei `80_popular` em tor-caixote e chaveco; `2000` em racha, druida, tor-terceirao e fiasco-um; `2014` no resto. As épocas novas pedem texturas que não estão em `assets/carros/tex/`: eu deixei lá só as 90 da `2014`.
+- **Carregar só de perto**, um por vez, em `cars.js` (substitui `ligaCheio`):
+```js
+    // o modelo cheio de cada carro só chega quando um deles está a menos de 40 m, um por vez: ninguém baixa nove carros para andar ao lado de um
+    ligaCheio(renderer, camera){ return new Promise((ok) => { const tem = new Set(), veja = async () => { const p = camera.position; let k = -1, md = 40 * 40; for (const c of carros){ if (tem.has(c.model) || !modelos[c.model].info.nosso) continue; const d = c.meu ? 0 : (c.x - p.x) ** 2 + (c.z - p.z) ** 2; if (d < md){ md = d; k = c.model; } }
+        if (k >= 0){ tem.add(k); try { const t = await fazCheio(scene, modelos[k].info, chaveDe); await t.aquece(renderer, camera); cheios.push({ k, t, donos: [] }); ok(cheios.length); } catch (e){ console.error('O modelo cheio não abriu:', modelos[k].info.id, e); } } if (tem.size < modelos.filter((m) => m.info.nosso).length) setTimeout(veja, 700); }; veja(); }); },
+```
+- **Fichas da física antiga** (`veiculo.js`), tiradas do Catálogo, massa com motorista:
+```js
+  '421': { massa: 1028, torque: 100, rpmMax: 6900, final: 4.3, cv: 80, tracao: 'd', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135, abs: true },
+  'bijuteria': { massa: 1087, torque: 96, rpmMax: 7100, final: 4.3, cv: 80, tracao: 'd', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135, abs: true },
+  'racha': { massa: 955, torque: 81, rpmMax: 6300, final: 4.45, cv: 54, tracao: 'd', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135 },
+  'fiasco-um': { massa: 910, torque: 90, rpmMax: 6700, final: 4.45, cv: 66, tracao: 'd', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135 },
+  'druida': { massa: 965, torque: 93, rpmMax: 7100, final: 4.3, cv: 77, tracao: 'd', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135 },
+  'tor-terceirao': { massa: 1045, torque: 92, rpmMax: 6450, final: 4.45, cv: 69, tracao: 'd', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135 },
+  'tor-caixote': { massa: 947, torque: 130, rpmMax: 6300, final: 4.3, cv: 76, tracao: 'd', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135 },
+  'chaveco': { massa: 985, torque: 124, rpmMax: 5900, final: 4.3, cv: 73, tracao: 't', cx: .67, rend: .9, lat: .60, lon: .92, arb: 135 },
+```
+- **Motor de cada um** (`motor_som.js`, em `MOTOR_DE`):
+```js
+'421': ['turbo', 1.012], 'bijuteria': ['popular', 1.004], 'racha': ['popular', 1.012], 'fiasco-um': ['popular', 0.984], 'druida': ['popular', 0.996], 'tor-terceirao': ['popular', 0.996], 'tor-caixote': ['gasto', 0.958], 'chaveco': ['gasto', 0.954],
+```
+- No sorteio do trânsito, em `cars.js`, cada carro nosso entrou três vezes e cada antigo uma.
+
 ### 28/12 07h15 · PRONTO · v65 no ar: luz nova e MASP novo por padrão
 Ver: https://azndgaf.github.io/paulista/ (6b2591ab) · voltar ao antigo: `?masp=antigo`
 **PARA DIRECAO:** pode medir. O véu "Montando a avenida" segura até o museu existir e o pontilhado fechar (limite de 90 s). Placa dedicada abre com o novo; integrada e celular ficam com o antigo. Meça também `?teste=carro` andando: o engasgo que achei era o velocímetro reenviado à placa 15 vezes por segundo, mesmo com a câmera de fora.
