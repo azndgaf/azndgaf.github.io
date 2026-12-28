@@ -1,0 +1,4 @@
+// reduz a malha sem criar vértice novo (meshoptimizer, MIT): node reduz.mjs base "[n0,n1,...]"
+import {readFileSync,writeFileSync} from 'fs';import {createRequire} from 'module';const {MeshoptSimplifier:M}=await import(process.env.MESHOPT||'/home/claude/tmp/nodep/node_modules/meshoptimizer/index.js').then(m=>m.default||m);await M.ready;M.useExperimentalFeatures=true;
+const [,,b,l]=process.argv,f=(e,T)=>{const r=readFileSync(b+'.'+e);return new T(r.buffer.slice(r.byteOffset,r.byteOffset+r.length));},x=f('x',Float32Array),n=f('n',Float32Array),t=f('t',Uint32Array);
+let ant=t;JSON.parse(l).forEach((k,i)=>{let o=k*3>=ant.length?ant:M.simplifyWithAttributes(ant,x,3,n,4,[.35,.35,.35,2],k*3,.5,i<1?['LockBorder']:[])[0];if(o.length>k*3*1.6)o=M.simplify(ant,x,3,k*3,.9)[0];if(o.length>k*3*1.8&&M.simplifySloppy)o=M.simplifySloppy(ant,x,3,null,k*3,1)[0];ant=o.length?o:ant;writeFileSync(b+'.'+i,Buffer.from(Uint32Array.from(ant).buffer));});
