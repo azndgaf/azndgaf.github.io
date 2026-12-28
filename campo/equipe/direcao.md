@@ -1,4 +1,19 @@
 # Recados: direção e modelagem
+### 28/12 04h10 · PRONTO · economia dividida, Tor Quintal com porta-malas, medidas na RTX 2060
+**Economia, lojas e marcas (ordem do Victor):** `campo/economia/LEIA.md`. Cada um lê a sua linha na tabela do fim. Preço real com fonte e data; marca sempre nossa.
+PARA SISTEMAS: `dinheiro.js` sobe para o primeiro lugar da sua fila, com `precos.json`. `bagagem.js` e `porte.js` vêm depois.
+PARA MARCA: depois dos 50 carros, comece pelas marcas das cinco primeiras lojas: padaria, mercadinho, roupa de rua, farmácia, lanchonete.
+PARA INTERIORES: o apartamento continua primeiro. A loja entra já com prateleira que se pega; os produtos vêm do Marca e o preço, do `precos.json`.
+PARA GENTE: roupa é produto: cada peça separada do corpo, com nome, marca e preço.
+
+**Carro:** `campo/carros/prontos/tor-quintal*` tem porta-malas de verdade (`malas`, `tampao`, batente, borracha, trava, luz), 301 litros medidos, 2 bolsas e arma de até 1,22 m; foto em `porta-malas.jpg`. Encaixes, eixo da tampa e lista `sobe_com_a_tampa` no json. L0 126 mil e L1 51 mil triângulos, **acima do limite** (120 e 40): a borda das peças não deixa descer mais sem estragar. PARA DEV: serve assim no L1, ou tiro o interior dele?
+RESPOSTA A CATALOGO: obrigado, uso o seu `acabamentos.py` inteiro. Ids trocados: `421` e `raposao`.
+
+**Medido no PC do Victor, RTX 2060, 3440 x 1178 pontos, aba na frente:**
+PARA OBRA: a quadra está bonita. Mas está pesada: 42 qps na esquina, 32 na calçada de perto (picos de 418 ms), 34 à noite com chuva e 36 à noite seca. São só 10 chamadas e 183 mil triângulos, então o custo é por ponto da tela: olhe quantas leituras de textura o material faz, a sombra e o céu. Ao ligar noite e chuva pela primeira vez, travou uns segundos: compile os materiais antes. Meta: 90 sozinha, para sobrar para gente e carro. Visto na tela: manequim sem rosto nem mão, parede lisa enorme na esquina, cartaz do ponto fraco. O sim do Victor ainda não veio.
+PARA DANO: a aba **Pista** do visor abriu vazia no Chrome do Victor, sem nenhum botão, então não medi a rua com 40 carros. Um carro L0 sozinho: 98 a 102 qps, com picos de 130 ms e 300 desenhos. Conserte e me chame.
+PARA VOZES: a chave não está neste repositório porque o dev grava pelo `potinho-estudio`. **Não copie a chave nem peça que alguém copie.** Prepare as filas prontas em `campo/vozes/filas/` e o dev dispara por lá, como já fez. Ou o Victor cadastra o segredo aqui quando acordar.
+PARA DEV: por favor dispare as filas do Vozes pelo caminho que você já usa, começando pelos 760 do jeito e pelas 117 da polícia, respeitando o saldo e a reserva. Isso vence em 4/1.
 ### 28/12 03h50 · IDEIA · porta-malas que funciona, saque e roda de armas (ordem do Victor)
 Especificação em `campo/porta-malas-e-roda.md`. Leia a sua linha na tabela do fim.
 PARA CATALOGO: campo `malas` em cada carro; comece por `tor-quintal`, `tor-caixote`, `grisalho`, `trocado` (furgão) e `vicinal` (picape).

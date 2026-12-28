@@ -92,7 +92,7 @@ def monta(c=CFG,passo=.03):
     fxa=dict(A=C.de_cima(np.stack([x0+cv*(.36-.74*yy**2/max(y0**2,.01)*y0**2)*1.0+.012,yy],-1)),B=C.de_cima(np.stack([xb-cv*yy**2-.040,yy],-1)))
     corpo=corpo.difference(churr.buffer(.002)); para=para.difference(churr.buffer(.0005)); tem=lambda g,p:min(g.geoms,key=lambda a:a.distance(Point(p))) if hasattr(g,'geoms') else g
     para=big(para); teto=big(teto); corpo=unary_union([g for g in getattr(corpo,'geoms',[corpo]) if g.area>.0025 and g.centroid.y<cen-.20 and g.centroid.x<xa+.05 and g.centroid.x>C.volta(ch,np.array(lant3))[:,0].min()-.02]); limpo=lambda g:big(g.buffer(-.002).buffer(.002))
-    return C,dict(teto=teto,para=limpo(para),corpo=corpo.buffer(-.002).buffer(.002),churr=churr,lanl=lanl,base=base,ad=ad,at=at,capo=capo,pb=pb,pd=pd,ptr=ptr,dlo=dlo,vidros=vidros,farol3=farol3,farl=farl,pcf=pcf,pcl=pcl,tampa=tampa,tampal=tampal,lant3=lant3,vig=vig,pct=pct,pctl=pctl,colB=colB,fxa=fxa)
+    return C,dict(teto=teto,para=limpo(para),corpo=corpo.buffer(-.002).buffer(.002),churr=churr,lanl=lanl,base=base,ad=ad,at=at,capo=capo,pb=pb,pd=pd,ptr=ptr,dlo=dlo,vidros=vidros,farol3=farol3,farl=farl,pcf=pcf,pcl=pcl,tampa=tampa,tampal=tampal,lant3=lant3,vig=vig,pct=pct,pctl=pctl,colB=colB,fxa=fxa,boca=(np.vstack([np.abs(tampa3),np.abs(base_t)*[1,1,1]]) if c.get('tipo','hatch')=='hatch' else None),boca3=tampa3,base3=base_t)
 def farol(M,C,ch,p3,cfg):
     M.peca='farol' if ch=='f' else 'lanterna'; g=1 if ch=='f' else -1; pol=Polygon(C.volta(ch,p3)).buffer(0); fr=cfg.get('faixas')
     if not fr: painel(C,ch,pol,M,cfg['lente'],passo=.016,vao=.0016,dobra=.0022,aba=.006)
@@ -285,6 +285,9 @@ def constroi(c=CFG,passo=.03):
     if c.get('interior',True):
         import interior; interior.monta(M,C,c,r)
     acabamento(M,C,c,r)
+    if r.get('boca') is not None:
+        import malas; malas.abre_boca(M,C,c,r)
+        if c.get('interior',True): malas.monta(M,C,c,r)
     M.espelha()
     if c.get('interior',True): interior.centro(M,C,c)
     if c.get('cofre',True):
@@ -292,7 +295,11 @@ def constroi(c=CFG,passo=.03):
     M.peca='limpador'; xp,cv_=c['parabrisa'][0][0],c['parabrisa'][2]; k_=c['pb_base'] if 'pb_base' in c else .655; [limpador(M,C,(xp-.050-cv_*a_*a_,a_),(xp-.105-cv_*b_*b_-abs(b_-a_)*.05,b_)) for a_,b_ in ((.02,k_*.86),(-k_*.92,-.10))]
     if c.get('extra',{}).get('escape') and not c.get('escape_duplo'): y,z=c['extra']['escape']; M.peca='escapamento'; revolve(M,[[(.024,-.16),(.024,.0),(.0235,.002),(.0215,.002),(.021,0),(.021,-.10)]],(c['tras_x']+.035,-y,z),(-1,0,-.06),'cromado',n=32)
     tr3=C.volta_em('t',[[0,c['placa_t']]])[0]; M.peca='placa_t'; placa(M,tr3+np.array([-.004-c.get('placa_t_dx',0),0,0]),C.n(tr3[None])[0]); f3=C.volta_em('f',[[0,c['placa_f']]])[0]; M.peca='placa_f'; placa(M,f3+np.array([.006+c.get('placa_f_dx',0),0,0]),(1,0,0))
-    for (txt,chn,an_,z,alt) in c.get('letras',[]): M.peca='emblema_'+chn; letreiro(M,C,txt,chn,an_,z,alt)
+    if c.get('placas'):
+        import plaquinha
+        for i_ in c['placas']: M.peca='emblema_t'; plaquinha.poe(M,C,i_)
+    else:
+        for (txt,chn,an_,z,alt) in c.get('letras',[]): M.peca='emblema_'+chn; letreiro(M,C,txt,chn,an_,z,alt)
     if c['frente_'].get('emb_y'): M.peca='emblema_f'; s=C.da_ponta([[c['frente_']['emb_y'],c['frente_']['emb'][0]]],1)[0]; emblema(M,c,s+np.array([.002,0,0]),(1,0,.04),c['frente_']['emb'][1])
     if not c['frente_'].get('emb_y'): M.peca='emblema_f'; s=C.volta_em('f',[[0,c['frente_']['emb'][0]]])[0]; emblema(M,c,s+np.array([.013,0,0]),(1,0,.10),c['frente_']['emb'][1])
     M.peca='emblema_t'; e3=C.volta_em('t',[[0,c['emb_t'][0]]])[0]; emblema(M,c,e3-np.array([.002,0,0]),C.n(e3[None])[0],c['emb_t'][1])
