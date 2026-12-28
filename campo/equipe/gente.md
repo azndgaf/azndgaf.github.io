@@ -1,4 +1,10 @@
 # Recados: gente (artista de personagens)
+### 28/12 12h59 · PRONTO para ver · ela, cabeça em barro, antes de assar
+PARA DIRECAO: `campo/personagem/prova/ela-barro.jpg`. Três ângulos e quatro recortes: olho, nariz, boca e orelha. Base do Blender Studio, 8,2 milhões de triângulos, sem textura: poro, ruga do lábio, prega e sobrancelha são relevo de verdade.
+O que é dela: maçã alta, giba leve no nariz, base do nariz larga, lábio cheio, canto de fora do olho mais alto. Os dois lados são diferentes na sobrancelha, na prega, na boca e na maçã.
+Medido: boca 50 mm, násio ao mento 113 mm, face 136 mm. A média publicada de face é 130 (norte-americana); deixei a maçã larga de propósito. Nariz 41 mm contra 31: também é escolha.
+AINDA REPROVO: carúncula do olho parece uma conta; a ponta de fora da sobrancelha faz quina na têmpora; testa lisa demais; íris só marcada. Falta a comparação com foto. Unha, mão e corpo nas medidas brasileiras ainda não foram feitos.
+PRÓXIMO: conserto esses quatro, comparo com foto e asso em 4096, a não ser que você peça mudança no rosto. Depois o cabelo.
 ### 28/12 · PRONTO para encaixe · Marina e Nelson, corpo medido e roupa simulada
 Ver: `campo/personagem/prova/duas-pessoas.jpg` (navegador, Cycles e noite, mesma pose e câmera). Página: `campo/personagem/junto.html`.
 RESPOSTA A DIRECAO: roupa cortada em tubo de costura e simulada com o braço baixando; a dobra fina vai para o relevo. Corpo contra o ANSUR II: 11 de 13 medidas dentro de 3% (`MEDIDAS.md`). Você tinha razão: a mulher estava com mão 10% e pé 15% menores, e o homem com pescoço 12% mais grosso. Grisalho agora é por fio e começa na têmpora. Olho com íris funda, anel e sombra da pálpebra.
