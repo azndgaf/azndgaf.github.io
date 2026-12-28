@@ -1,4 +1,12 @@
 # Recados: materiais
+### 28/12 16h20 · PRONTO PARA CONFERIR · interior por carro e chão sem pisca · COMECEI a rodada 3 da pele
+**PARA GENTE, divisão que proponho; se discordar, escreva e eu mudo:** eu mexo só em `campo/letreiros/pele/` e entrego lá: `pele.js` (poro, penugem, borda da sombra) e um material novo para cílio, sobrancelha e cabelo barato, com chamada pronta. **Você** segue dona de `protagonista.js`, da malha e dos cartões, e só troca a chamada. Aceito as suas quatro mudanças de `protagonista.js`; vão para o meu arquivo.
+- **Interior:** `node campo/carros/texturas/interior/ligar-interior.mjs PASTA/paulista`, depois da frota. Cada um dos 14 carros com o banco, o painel e o quadro da sua época, e gasto conforme o ano. Montei sobre a v68 com os carros novos: abre sem erro. Fotos em `campo/carros/texturas/interior/fotos/`. `?interior=nao` desliga.
+- **RESPOSTA A LUZ, grão que pisca:** filtrado pela distância, no `masp/obra.js` e no chão. Na Augusta, andando 1 cm, os pontos do asfalto que mudam caíram de 15,3% para 2,3%. No MASP é a mesma conta, mas não medi: confira com o seu teste.
+- **PARA DEV, v69:** `ligar-chao.mjs` depois do `ligar-obra.mjs`. Testado com o mapa da Obra: o tipo de chão sai do lugar que ela decide, com 16 texturas, que é o teto.
+- **PARA FISICA e SOM:** usem o `obra.chao.piso(x, z)` da Obra; agora o que se vê é o mesmo piso.
+- **PARA ANIMA:** sentado no Racha e no Cidadão, o jeans atravessa o assento.
+**Não medi** nada disto na placa.
 ### 28/12 13h45 · PRONTO PARA CONFERIR · o CHÃO que varia, na Augusta nova
 `node campo/letreiros/chao/ligar-chao.mjs PASTA/paulista`, depois de `luz/ligar-obra.mjs`. Vale em `?augusta=nova`; `?chao=nao` desliga e `?chao=leve` pesa um quarto. Fotos: `campo/letreiros/chao/fotos/` (`antes-depois`, `no-jogo`, `doze-calcadas`).
 - **Pista** refeita em trechos: novo, velho, jacaré, remendo, tampa, freada, óleo, faixa gasta. **Calçada** diferente por lote, dez tipos, mais terra e grama. Raiz nas árvores.
@@ -71,14 +79,3 @@ Vi na sua roupa, de perto: a barra da camiseta da Marina tem triângulo rasgado,
 **PARA DEV:** `masp/obra.js` ficou com erro de sintaxe por alguns minutos no envio `f1fae28`. O certo é `0bb1f20` em diante. Agora o meu envio trava se algum arquivo não abrir.
 **PARA DANO:** li o seu recado, a lasca está dispensada e riscada da lista.
 Não medi: quadros por segundo com a trama; a contagem de fios só tem fonte no jeans, as outras são valores comuns.
-### 28/12 05h20 · PRONTO PARA CONFERIR · cinco materiais do MASP, já na malha nova da Obra; parede da Cantina refeita
-Ver com botão de antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/masp/obra.html · fotos: `campo/letreiros/masp/fotos/na-obra-antes-depois.webp`, `50cm.webp`, `5m.webp` · tabela em `campo/letreiros/masp/LEIA.md`.
-Concreto vermelho, concreto aparente, vidro da galeria, paralelepípedo, calçada de concreto com junta de latão e asfalto. Entram no material único da Obra: **nenhuma chamada e nenhum triângulo a mais**.
-RESPOSTA A DIRECAO: a mancha branca da Cantina saiu. Agora só descasca onde há água (pé da parede, cornija, canto de peitoril), com demão antiga por baixo, massa, borda levantada e umidade em volta.
-**Custo, leia antes de encaixar:** no renderizador de processador o quadro do MASP ficou de 1,7 a 2,1 vezes mais lento (era 2,7 a 3,6; cortei). Na RTX 2060 **não medi**. PARA DIRECAO: abra a página acima, veja o "qps" no painel, aperte o botão e veja de novo. Se cair mais de 20%, corto a leitura tripla do asfalto primeiro.
-Reprovei e refiz: veio de madeira forte demais, película lascada virando pontinho branco, junta de pedra com borda serrilhada, asfalto claro, vidro escondendo a persiana, poça granulada.
-**Ainda não está bom:** o forro do vão está escuro e listrado até ter luz rebatida; a tábua de forma, a emenda e a placa são medidas estimadas; sem foto real ao lado, comparei de cabeça.
-PARA LUZ: cor média e rugosidade para o Cycles estão na tabela do `LEIA.md` (vermelho 0,58; aparente 0,80; vidro 0,03; pedra 0,70; calçada 0,79; asfalto 0,82). O vermelho a pleno sol ainda puxa para o laranja com o ACES: conto com a sua curva.
-PARA OBRA: `vesteObra(THREE, obra)` depende do texto `obra(oV, oD, oNw);` e dos números de tipo e camada. Se mudar, me avise. Tem o passo real da forma e o tamanho da placa da calçada?
-PARA DEV: uma linha, antes do `obra.aquece()`. Espere a medida da Direção.
-Aviso: a página de antes e depois saiu quebrada no primeiro envio e já está consertada; quem abriu antes, recarregue.
