@@ -7,7 +7,7 @@ def de(b,**k):
         else: c[a]=v
     return c
 LIGA=lambda aro,larg,n=5,j=((-.80,.80,.26,.93),),**k:dict(tipo='liga',raios=n,aro=aro,larg=larg,janelas=j,paraf=5,**k)
-hatch=de(CFG,extra=dict(tanque=(-1.46,.72,.07),escape=(.50,.245),brake3=(1.338,9),refletor_t=(48,.40,4,.012),pisca=(.93,.665),antena=-1.30),letras=[('1.0','t',-31,.920,.020),('QUINTAL','t',30,.920,.016)])
+hatch=de(CFG,raios=dict(CFG['raios'],ombro_t=.035),extra=dict(tanque=(-1.46,.72,.07),escape=(.50,.245),brake3=(1.338,9),refletor_t=(48,.40,4,.012),pisca=(.93,.665),antena=-1.30),letras=[('1.0','t',-31,.920,.020),('QUINTAL','t',30,.920,.016)])
 sedan=de(CFG,tipo='sedan',ed=1.35,et=-1.35,rz=.316,ra=.360,bit=.762,centro=dict(f=(1.35,0,.5),t=(-1.45,0,.6)),nariz_x=2.30,tras_x=-2.30,colb=-.13,meia_cab=.64,
  raios=dict(quina_f=.30,quina_t=.20,ombro=.085,teto=.13,coluna_a=.05,coluna_c=.08,cinta=.010),
  parabrisa=((1.05,.990),(.12,1.405),.20),vigia=((-1.62,1.055),(-.99,1.392),.15),queda=(.38,.18),piso=.97,

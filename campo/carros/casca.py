@@ -39,7 +39,9 @@ class Casca:
         for v in c.get('vincos_capo',[]): 
             yl=sp(v['linha'])(x); m=degrau((x-v['ini'])/v['some'])*degrau((v['fim']-x)/v['some']); zc=zc-m*v['forca']*rampa((y-yl)*v.get('lado',1),v.get('raio',.006))*np.exp(-np.maximum((y-yl)*v.get('lado',1),0)/v.get('alcance',9))
         fc=(z-zc)*.96
-        a=rmax(fl,ff,r['quina_f']); a=rmax(a,ft,r['quina_t']); return rmax(a,fc,r['ombro'])
+        a=rmax(fl,ff,r['quina_f']); a=rmax(a,ft,r['quina_t']); ro=r['ombro']
+        if 'ombro_t' in r: ro=ro+(r['ombro_t']-ro)*degrau((c['et']-.18-x)/.28)
+        return rmax(a,fc,ro)
     def cima(s,p):
         x,y,z=p[...,0],np.abs(p[...,1]),p[...,2]; c=s.c; k=s.k; r=c['raios']; h=z-.95
         h0=k['capo'](x)-c['coroa']*.5-.962; ex=np.maximum(h0-h,0); hm=np.maximum(h,h0); fs=(y-(k['cabine'](x)-c['queda'][0]*hm-c['queda'][1]*hm*hm-1.2*ex))*np.where(ex>0,.64,.94)
@@ -51,6 +53,7 @@ class Casca:
         (xb,zb),(xt,zt),cv=c['vigia']; L=np.hypot(xt-xb,zt-zb); t=((x-xb)*(xt-xb)+(z-zb)*(zt-zb))/L**2; bo=c.get('bojo',.018)*4*np.clip(t,0,1)*(1-np.clip(t,0,1))
         fv=(-(zt-zb)*(x-xt-cv*y*y)+(xt-xb)*(z-zt))/L-bo
         ft=z-(k['teto'](x)-c['abaula']*y*y)
+        zt_=k['capo'](x)-c['coroa']*y**2-.012; rec=1.3*np.maximum(zt_-z,0); fp=fp+rec; fv=fv+rec
         a=rmax(fs,ft,r['teto']); a=rmax(a,fp,r['coluna_a']); a=rmax(a,fv,r['coluna_c']); return np.maximum(a,(k['capo'](x)-c['coroa']*y**2-min(.05,c['raios']['ombro']*.9+.012)-z)*.96)
     def f(s,p): return rmin(s.baixo(p),s.cima(p),s.c['raios']['cinta'])
     def n(s,p,h=4e-4,f=None):

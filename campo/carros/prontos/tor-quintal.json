@@ -1,0 +1,175 @@
+{
+ "id": "tor-quintal",
+ "nome": "Tor Quintal",
+ "montadora": "doppelganger",
+ "tipo": 0,
+ "len": 3.838,
+ "larg": 1.663,
+ "alt": 1.45,
+ "entre_eixos": 2.464,
+ "centro_z": 0.122,
+ "rodas": {
+  "roda_f_e": {
+   "centro": [
+    0.709,
+    0.288,
+    1.232
+   ],
+   "raio": 0.288,
+   "largura": 0.175,
+   "aro": 0.1651
+  },
+  "roda_t_e": {
+   "centro": [
+    0.709,
+    0.288,
+    -1.232
+   ],
+   "raio": 0.288,
+   "largura": 0.175,
+   "aro": 0.1651
+  },
+  "roda_f_d": {
+   "centro": [
+    -0.709,
+    0.288,
+    1.232
+   ],
+   "raio": 0.288,
+   "largura": 0.175,
+   "aro": 0.1651
+  },
+  "roda_t_d": {
+   "centro": [
+    -0.709,
+    0.288,
+    -1.232
+   ],
+   "raio": 0.288,
+   "largura": 0.175,
+   "aro": 0.1651
+  }
+ },
+ "pivos": {
+  "porta_f_e": [
+   0.7522,
+   0.6,
+   0.7931
+  ],
+  "roda_f_e": [
+   0.709,
+   0.288,
+   1.232
+  ],
+  "porta_t_e": [
+   0.7556,
+   0.6,
+   -0.1993
+  ],
+  "roda_t_e": [
+   0.709,
+   0.288,
+   -1.232
+  ],
+  "retrovisor_e": [
+   0.7148,
+   1.0031,
+   0.6859
+  ],
+  "porta_f_d": [
+   -0.7522,
+   0.6,
+   0.7931
+  ],
+  "roda_f_d": [
+   -0.709,
+   0.288,
+   1.232
+  ],
+  "porta_t_d": [
+   -0.7556,
+   0.6,
+   -0.1993
+  ],
+  "roda_t_d": [
+   -0.709,
+   0.288,
+   -1.232
+  ],
+  "retrovisor_d": [
+   -0.7148,
+   1.0031,
+   0.6859
+  ],
+  "capo": [
+   0.0,
+   0.9265,
+   1.0061
+  ],
+  "tampa": [
+   0.0,
+   1.357,
+   -1.186
+  ],
+  "parachoque_f": [
+   0.0,
+   0.4473,
+   1.5221
+  ],
+  "parachoque_t": [
+   0.0,
+   0.441,
+   -1.505
+  ],
+  "volante": [
+   0.3454,
+   0.935,
+   0.402
+  ]
+ },
+ "eixo_volante": [
+  0,
+  0.4067,
+  -0.9135
+ ],
+ "olho": [
+  0.3454,
+  1.132,
+  -0.068
+ ],
+ "cores": [
+  {
+   "nome": "Prata areia",
+   "hex": "#B9BCBE"
+  },
+  {
+   "nome": "Branco lençol",
+   "hex": "#F1F1EE"
+  },
+  {
+   "nome": "Preto breu",
+   "hex": "#121316"
+  },
+  {
+   "nome": "Cinza cano",
+   "hex": "#6C7177"
+  },
+  {
+   "nome": "Vermelho varal",
+   "hex": "#B8141F"
+  },
+  {
+   "nome": "Azul tanque de roupa",
+   "hex": "#23457E"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
+ "triangulos": {
+  "l0": 121516,
+  "l1": 46461,
+  "l2": 10990,
+  "l3": 3478,
+  "l4": 484
+ }
+}

@@ -36,6 +36,8 @@ def projeta(id_,molde=None,**mais):
     from scipy.interpolate import UnivariateSpline
     for a_,tol in (('capo',.0016),('teto',.0014),('cabine',.0016),('planta',.0012)):      # alisa: reflexo sem ondinha
         q_=np.array(sorted(c['curvas'][a_])); w_=np.ones(len(q_)); u_=UnivariateSpline(q_[:,0],q_[:,1],w=w_,k=min(4,len(q_)-1),s=len(q_)*tol**2); g_=np.linspace(q_[0,0],q_[-1,0],15); c['curvas'][a_]=[(float(x),float(u_(x))) for x in g_]
+    if t.get('tipo','hatch')=='hatch':              # traseira do hatch: a chapa sobe até a base do vidro
+        vz_=Z('base_vidro_tras'); c['curvas']['capo']=[(x,max(z,z+(vz_+.016-z)*min(1,max(0,(-wb/2-.06-x)/.22)))) for x,z in c['curvas']['capo']]
     # cabine alta demais ou baixa demais: recalcula a queda para manter a largura do teto
     ht,hc=teto_t-.95,hz-.95; f_=ht/max(hc,.2); c['queda']=(t['queda'][0]*f_,t['queda'][1]*f_*f_)
     c['curvas']['cabine']=[(x,y+.0) for x,y in c['curvas']['cabine']]
@@ -101,6 +103,10 @@ def projeta(id_,molde=None,**mais):
     ar=q.get('aro',14)*.0127; mp=re.match(r'(\d+)/(\d+)',str(q.get('pneu',''))); lg=(int(mp[1]) if mp else 175)/1000; c['roda']=dict(t['roda'],aro=ar,larg=lg)
     em=MONT.get(q['montadora'],{}).get('emblema',{}); 
     if isinstance(em,dict) and em.get('poligonos'): c['emblema']=[[(x*.9,y*.9) for x,y in p] for p in em['poligonos']]
+    if not str(molde or MOLDE.get(id_,'hatch')).startswith('quad') and (molde or MOLDE.get(id_,'hatch'))=='hatch':      # para-choque sobe até a base do farol e da grade
+        lo=c['farol_pts'][0]; gb=c['frente_']['g_baixo']; fim=c['pc_topo'][-1]; c['pc_topo']=[(0.,gb[0][1]+.004),(gb[-1][0]*.55,gb[1][1]+.004),(gb[-1][0]+.5,gb[-1][1]+.005)]+[(a,z+.012) for a,z in lo[1:] if gb[-1][0]+3<a<fim[0]-3]+[(fim[0],max(fim[1],[z for a,z in lo if a<fim[0]+4][-1]+.006))]; c['pc_emenda']=[(c['pc_emenda'][0][0],c['pc_topo'][-1][1])]+c['pc_emenda'][1:]
+    c['pt_emenda']=[(c['pt_emenda'][0][0],c['pt_topo'][-1][1]),(c['pt_emenda'][-1][0],c['pt_topo'][-1][1]-.03)]
+    if q['montadora']=='doppelganger': c['moldura']=8
     esp_=ESP.get(id_); 
     if esp_: c=esp_(c,q,dict(X=X,Z=Z,wb=wb,W=W,ang=lambda ch,y,z:float(np.degrees(np.arctan2(y,abs(Casca(c).da_ponta([[y,z]],1 if ch=='f' else -1)[0][0]-c['centro'][ch][0]))))))
     c['cor']=q['cores'][0]['hex']; c['nome']=q['nome']; c['id']=id_; return de(c,**{a:v for a,v in mais.items() if not a.startswith('usa_')})

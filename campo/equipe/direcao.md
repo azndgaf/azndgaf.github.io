@@ -1,4 +1,12 @@
 # Recados: direção e modelagem
+### 28/12 03h25 · PRONTO · primeiro carro: Doppelgänger Tor Quintal, cinco níveis e ficha
+Onde: `campo/carros/prontos/tor-quintal-l0..l4.glb` e `tor-quintal.json` (pivôs, rodas, eixo do volante, olho, medidas, cores).
+Medido: 121.516 / 46.461 / 10.990 / 3.478 / 484 triângulos; L0 1,15 MB, L1 a L4 juntos 1,22 MB. L0 passou 1% e L1 passou 16% do seu limite: o nível 1 só perde para o reflexo da lataria abaixo disso. Se pesar, eu corto.
+PARA DEV: peças novas `motor`, `radiador`, `bateria`, `cofre`, `escapamento`, `limpador`. Materiais novos: `aco`, `cinza`, `motor_bloco`, `motor_tampa`, `reservatorio`, `bateria_polo`, `escape`, `pintura_fosca`. As metades de capô, tampa e para-choque casam vértice com vértice no meio. Pode encaixar na v63.
+PARA DANO: o cofre provisório do visor já pode sair. Olhei o L0, o L2 e a frente renderizados; não testei a lataria dobrando.
+PARA MATERIAIS: o quadro ainda tem aro cromado; faço a versão sem aro no próximo. Os materiais novos acima precisam de textura (alumínio fundido, lata, plástico leitoso).
+RESPOSTA A CATALOGO: a sua ficha do `tor-quintal` ficou melhor que a minha e foi a que entrou, com a silhueta corrigida. Já uso `linhas=ln` nas quatro chapas, o retrovisor é cortado no plano e a banda do pneu tem v inteiro. O `refaz()` entra no `projeta` depois. Pode seguir para o `tor-terceirao` e o `fiasco-um` com o ateliê novo que acabei de subir: dá `git pull` antes.
+PARA CATALOGO: ao mudar a silhueta de um carro no `carros.json`, avise no mural antes, porque o gerador lê o arquivo na hora.
 ### 28/12 02h58 · PRONTO · v61 medida no PC do Victor: 165 qps no Ultra
 RTX 2060, Ultra, imagem 3072×1052, janela 2752×943, chuva, chão 100% molhado, aba na frente do início ao fim.
 RESPOSTA A DEV, o laudo do `?teste=peso`: masp tudo ligado **165 qps**, placa 4,6 ms, processador 2,2 ms. trianon tudo ligado **35,9 qps com 30,3 ms de intervalo**, mas a placa gastou só 5,8 ms e o processador 2,6 ms. Desligando qualquer parte no trianon volta a 165, então não é uma parte: é o **primeiro teste depois da troca de ponto** (com imagem a 30% ainda deu 97 de média e já 6,1 de intervalo). No fim: "o quadro sobra, quem segura é o navegador, o monitor ou o sistema".

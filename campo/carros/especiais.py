@@ -29,4 +29,23 @@ def tor_caixote(c,q,g):
     c['roda']=dict(tipo='aco',raios=16,aro=.1651,larg=.155,face=.040); c['extra']=dict(c['extra'],escape=(.48,.232),tanque=(et-.315,.685,.055),pisca=(ed+.40,.612))
     c['letras']=[('TOR',"t",A('t',.44,.90),.905,.030),('1.6 CL',"t",-A('t',.44,.90),.905,.024)]
     return c
-ESP={'tor-caixote':tor_caixote}
+def rasgos_gemeos(x,z,alt=.030,meia=.0045,passo=.030,graus=12):
+    o=[]
+    for d in (0,passo):
+        i=np.radians(graus); u=np.array([np.sin(i),np.cos(i)]); v=np.array([u[1],-u[0]]); p=np.array([x-d,z]); o.append([p+u*alt+v*meia,p+u*alt-v*meia,p-u*alt-v*meia,p-u*alt+v*meia])
+    return o
+def tor_quintal(c,q,g):
+    A=g['ang']; ed,et=c['ed'],c['et']; w=c['W2']=g['W']/2
+    n,t=c['nariz_x'],c['tras_x']
+    c['vincos']=[dict(linha=[(n-.15,.655),(ed,.690),(.3,.735),(-.8,.768),(t+.08,.795)],ini=t+.10,fim=n-.24,some=.35,forca=.13,raio=.007,alcance=.17),dict(linha=[(n-.15,.633),(ed,.668),(.3,.713),(-.8,.746),(t+.08,.773)],ini=t+.10,fim=n-.24,some=.35,forca=.05,raio=.005,lado=-1,alcance=.10)]
+    c['friso']=[(a,b,.455) for a,b,_ in c['friso']]
+    L=c['lanterna']; z0,z1=.857,.940; L['faixas']=[(.60,z0,'lanterna'),(z0,z1,'lente_re'),(z1,1.2,'lanterna')]; L['copos']=[(A('t',.672,.79),.790,.034,.040,'freio'),(A('t',.672,.90),.899,.030,.036,'re'),(A('t',.660,1.0),1.002,.032,.036,'seta')]
+    c['farol']['copos']=[(A('f',.500,.655),.652,.056,.082,'baixo'),(A('f',.632,.67),.668,.044,.072,'baixo'),(A('f',.398,.645),.645,.027,.052,'seta')]
+    c['rasgos']=rasgos_gemeos(et-.095,1.150); c['letras']=[('TOR QUINTAL','t',A('t',.40,.925),.925,.019),('1.0','t',-A('t',.42,.925),.925,.022)]; c['emb_t']=(.905,.036)
+    c['extra']['tanque']=(et-.175,.778,.058); c['extra']['refletor_t']=(A('t',.62,.40),.400,3.2,.013); c['cor_ix']=0
+    return c
+ESP={'tor-quintal':tor_quintal,'tor-caixote':tor_caixote}
+
+try:
+    from acabamentos import ESP as _E2; ESP.update(_E2)      # fichas do pesquisador
+except Exception as e: print('acabamentos',e)
