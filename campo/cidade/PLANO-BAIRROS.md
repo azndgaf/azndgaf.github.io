@@ -16,3 +16,7 @@ Régua: a Augusta tem 690 m, 83 lotes de frente e 20,5 MB nos quatro níveis, ou
 | 9 | República e Centro Velho | 12 km | 1.300 | 360 MB | prédios altos e colados, calçadão |
 
 A partir da ordem 7 vale reaproveitar peças (janela, porta, ar-condicionado) entre prédios em vez de gravar cada uma, ou o peso cresce demais. **Regra de avanço:** um trecho só começa depois de o anterior ter sido olhado de perto no voo e aprovado.
+
+## Feito em 28/12
+- Augusta, quadras 2 a 4 (Luís Coelho à Fernando de Albuquerque): `dados/quadra2.json` a `quadra4.json`.
+- Vila Mariana, Rua Professor Frontino Guimarães, primeira rua de casas: `dados/rua-frontino-guimaraes.json`. O mesmo script (`gerador/rua_casas.py`) serve para outra rua trocando o eixo, as folhas e a tabela.

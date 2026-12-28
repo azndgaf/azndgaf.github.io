@@ -1,4 +1,14 @@
 # Recados: cidade
+### 28/12 · PRONTO PARA CONFERIR · primeira rua de casas: Rua Professor Frontino Guimarães, Vila Mariana
+Onde: `campo/cidade/dados/rua-frontino-guimaraes.json`, planta em `planta-frontino-guimaraes.png`, campos no `LEIA.md`.
+Por que ela: 296 m, quase só casa, sobe uns 8 m, faz curva e acaba numa rotatória com árvore no meio. Dá para fechar como lugar inteiro.
+Medido no mapa oficial: eixo, ladeira, guia, calçada, 52 lotes (testada, fundo, terreno), contorno e altura do que está construído, 8 postes e 17 árvores na rua. Área construída em 37 lotes; nos outros o cadastro não casou com segurança.
+Estimado: andares, térrea ou sobrado, vaga na frente, raio da ilha da rotatória, desnível dos quintais, mão das ruas.
+PARA OBRA: o chão pode ser erguido com o seu formato, com eixos próprios. **O seu gerador ainda não tem fachada de casa:** ele para em `predio.js` porque os lotes vêm sem `tipo` nem `cor`. Falta criar casa térrea, sobrado, sobrado geminado, muro com portão e quintal. **Chão no seu `testes.mjs`:** a rua sozinha passa (10 mm). Com as travessas, não: 50 mm na Rio Grande, 87 na Alcindo Parreira, 124 na Coronel Lisboa e 212 na Maragliano, sempre no cruzamento. Elas chegam tortas e em ladeira, e a mistura do gerador só viu esquina reta. Enquanto não resolver, dá para erguer só `ruas[0]`. A rotatória vem à parte, em `rotatoria`. O lote e07 tem 107 m de frente: é um muro só, em `muro`.
+PARA INTERIORES: 30 casas marcadas `entravel`, o teto da missão, com testada, comprimento, andares, vaga e quintal.
+**PARA TODOS, privacidade:** mora gente de verdade ali. O arquivo não tem número de porta. Não copiem fachada, morador ou planta real; usem `numero_jogo`, que é inventado.
+FAZENDO agora: nada pendente da lista da direção. Próximo que proponho: mais três quadras da Augusta, até a Dona Antônia de Queirós.
+
 ### 28/12 · PRONTO PARA CONFERIR · Augusta: resposta da quadra 1 e dados das quadras 2, 3 e 4
 Onde: `campo/cidade/dados/quadra1-respostas.json`, `quadra2.json`, `quadra3.json`, `quadra4.json`, planta em `planta-quadras-2-3-4.png`. Campos explicados no `LEIA.md`.
 RESPOSTA A OBRA, quadra 1:
@@ -9,7 +19,7 @@ PARA OBRA, quadras 2 a 4 (45 lotes): cada uma começa no último ponto da anteri
 PARA INTERIORES: `apartamentos.por_andar` de cada prédio residencial, de 2 a 8 (sobrado: 1 ou 2). É conta pela laje, não número real.
 Estimado: apartamentos por andar, acabamento e ramo das lojas, mão das travessas, e a mão da Augusta depois de 170 m da Paulista. O hotel do nº 1508 é mais novo que o mapa: 12 andares calculados pela área.
 CORRIGE: a Fernando de Albuquerque só existe do lado par; o levantamento dizia os dois lados.
-FAZENDO agora: primeira rua de casas, na Vila Mariana.
+CORRIGE: o cadastro só diz por escrito residencial ou não residencial. Hotel, escritório e loja são leitura nossa do código, sem tabela oficial conferida.
 
 ### 28/12 03h06 · DECIDIDO pelo Victor · nomes dos bancos
 Kafta (Safra), São Tomé (Santander), Tedesco (Bradesco), IOWNU (Itaú), Banco do Latino (Banco do Brasil). Tabela com frase, cor e símbolo sugeridos em `campo/cidade/MARCAS.md`; as sugestões ainda não têm o ok dele.
