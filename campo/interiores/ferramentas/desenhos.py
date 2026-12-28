@@ -2,7 +2,7 @@
 """Desenhos da casa (quadro, tapete, azulejo, rótulo, folha, mancha, painel de aparelho), todos nossos, em código.
 Sai tex/desenhos.webp (2048 x 2048, com transparência) e tex/desenhos.json com a caixa de cada um. Uso: python3 desenhos.py"""
 import cairocffi as cairo, math, random, json, os, numpy as np, cv2
-A=os.path.dirname(os.path.abspath(__file__)); S=A+'/../tex/'; W=2048; HT=1400
+A=os.path.dirname(os.path.abspath(__file__)); S=A+'/../tex/'; W=2048; HT=2048
 sur=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,W); g=cairo.Context(sur); R=random.Random(7); CX={}
 import ctypes
 try:
@@ -12,11 +12,18 @@ try:
 except Exception: pass
 def cor(h,a=1): g.set_source_rgba((h>>16&255)/255,(h>>8&255)/255,(h&255)/255,a)
 pos=[4,4,0]
-def caixa(nome,w,h,f,fundo=None):
-    if pos[0]+w+4>W: pos[0]=4; pos[1]+=pos[2]+8; pos[2]=0
-    x,y=pos[0],pos[1]; assert y+h<W,(nome,y+h); pos[0]+=w+8; pos[2]=max(pos[2],h); g.save(); g.rectangle(x-3,y-3,w+6,h+6); g.clip(); g.translate(x,y); g.new_path()
-    if fundo is not None: cor(fundo); g.paint()
-    f(w,h); g.restore(); CX[nome]=[round((x+.5)/W,5),round(1-(y+h-.5)/HT,5),round((x+w-.5)/W,5),round(1-(y+.5)/HT,5)]
+FILA=[]
+def caixa(nome,w,h,f,fundo=None): FILA.append((nome,w,h,f,fundo))
+def encaixa():   # prateleiras da mais alta para a mais baixa; desenha na ordem em que foi pedido
+    P={}; x=y=4; alt=0
+    for nome,w,h,f,fundo in sorted(FILA,key=lambda q:-q[2]):
+        if x+w+4>W: x=4; y+=alt+8; alt=0
+        P[nome]=(x,y); x+=w+8; alt=max(alt,h); assert y+h+4<HT,(nome,y+h)
+    pos[1],pos[2]=y,alt
+    for nome,w,h,f,fundo in FILA:
+        x,y=P[nome]; g.save(); g.rectangle(x-3,y-3,w+6,h+6); g.clip(); g.translate(x,y); g.new_path()
+        if fundo is not None: cor(fundo); g.paint()
+        f(w,h); g.restore(); CX[nome]=[round((x+.5)/W,5),round(1-(y+h-.5)/HT,5),round((x+w-.5)/W,5),round(1-(y+.5)/HT,5)]
 def ret(x,y,w,h,c,a=1): cor(c,a); g.rectangle(x,y,w,h); g.fill()
 def disco(x,y,r,c,a=1): cor(c,a); g.new_path(); g.arc(x,y,r,0,7); g.fill()
 def poli(p,c,a=1): cor(c,a); g.new_path(); [g.line_to(*q) for q in p]; g.close_path(); g.fill()
@@ -257,10 +264,37 @@ def sujo(tipo):
         im[...,3]=a*255; st=cairo.ImageSurface.create_for_data(bytearray(im.tobytes()),cairo.FORMAT_ARGB32,w,h); g.set_source_surface(st,0,0); g.paint()
     return f
 for i,(n,w,h) in enumerate([('mofo',240,160),('risco',260,60),('mao',110,110),('escorrido',90,220),('copo',72,72)]): caixa(n,w,h,sujo(i))
+# ---------------- embalagens e nome da padaria: arte do Marca (campo/marca), só a frente; lata e garrafa entram abertas
+import cairosvg, io
+MA=A+'/../../marca/'; MJ={q['id']:q for b0 in json.load(open(MA+'marcas.json'))['marcas'] for q in b0.get('produtos',[])}
+def arte(nome,svg,px,aberta=False):
+    q=MJ.get(svg); W0,H0=q['arte_mm']; fr=q['frente_mm'] if not aberta else dict(x=0,y=0,larg=W0,alt=H0); e=px; im=cairosvg.svg2png(url=MA+q['arte'],output_width=int(W0*e*2),output_height=int(H0*e*2)); si=cairo.ImageSurface.create_from_png(io.BytesIO(im))
+    def f(w,h):
+        for d in ((0,W0) if fr['x']<0 else (0,)):
+            g.save(); g.rectangle(-2,-2,w+4,h+4); g.clip(); g.translate((-fr['x']-d)*e,-fr['y']*e); g.scale(.5,.5); g.set_source_surface(si,0,0); g.get_source().set_filter(cairo.FILTER_BEST); g.paint(); g.restore()
+    caixa(nome,int(fr['larg']*e),int(fr['alt']*e),f,None); TAM[nome]=[fr['larg']/1000,fr['alt']/1000]
+TAM={}
+for n,e in [('cafe-500',1.15),('leite',1.15),('leite-po',.9),('acucar',1.15),('farinha',.95),('macarrao',1.0),('polvilho',.85),('saco-pao',.75),('caixa-bolo',.7),('arroz',.55),('feijao',.8),('sabao-po',.8),('extrato',1.0),('bolacha',1.35),('bolacha-doce',1.35),('recheado',1.35),('manteiga',1.2),('margarina',1.1),('chocolate',1.35),('pao-forma',1.0),('salgadinho',.8),('chiclete',1.3),('bala',1.0),('detergente',1.0)]:
+    if n in MJ: arte('m_'+n,n,e)
+    else: print('sem',n)
+for n,e in [('guarana',1.0),('cerveja',1.0),('agua',1.0),('ideal',.9),('copo-cafe',1.0)]: arte('l_'+n,n,e,True)
+def flor(w,h):
+    im=cairosvg.svg2png(url=MA+'logos/flor-da-augusta.svg',output_width=w*2); si=cairo.ImageSurface.create_from_png(io.BytesIO(im)); g.scale(.5,.5); g.set_source_surface(si,0,0); g.get_source().set_filter(cairo.FILTER_BEST); g.paint()
+caixa('flor',620,159,flor,0xf3e2bd); TAM['flor']=[3.4,.872]
+for c in '0123456789R$,/kgun': caixa('c_'+c,20,30,lambda w,h,c=c: letra(c,w/2,25,29,0x1c1a17),0xfbf6e6)
+def lousa(w,h):
+    for _ in range(60): x,y=R.uniform(0,w),R.uniform(0,h); pincel(x,y,x+R.uniform(20,90),y+R.uniform(-8,8),30,0x3a4640,8,.10)
+    letra('HOJE TEM',w/2,34,30,0xf0ead8); 
+    for i,t in enumerate(['Café coado','Pão na chapa','Pão de queijo','Misto quente','Bauru','Suco de laranja']): letra(t,14,72+i*27,23,0xf0ead8,meio=False,neg=False); cor(0xf0ead8,.35); g.set_line_width(1.5); g.set_dash([2,5]); g.move_to(150,70+i*27); g.line_to(w-14,70+i*27); g.stroke(); g.set_dash([])
+caixa('lousa',300,240,lousa,0x27302b); TAM['lousa']=[1.2,.96]
+encaixa()
+for ap,n in [('r_cafe','m_cafe-500'),('r_arroz','m_arroz'),('r_feijao','m_feijao'),('r_sabao','m_sabao-po'),('r_leite','m_leite'),('r_molho','m_extrato'),('r_neutro','m_detergente')]:
+    if n in CX: CX[ap]=CX[n]
+CX['_mm']=TAM
 b=np.frombuffer(sur.get_data(),np.uint8).reshape(W,W,4).astype(np.float32); a=b[...,3:]/255; rgb=np.where(a>0,b[...,:3]/np.maximum(a,1e-3),0); al=b[...,3]
 assert pos[1]+pos[2]<HT
 # espalha a cor para fora do recorte: sem borda preta no mipmap
 q=rgb*(a>.5); p=(a>.5).astype(np.float32)[...,0]
 for k in (3,7,15,31): z=cv2.blur(p,(k,k)); m=(p<.5)&(z>1e-3); q[m]=(cv2.blur(q,(k,k))/np.maximum(z[...,None],1e-3))[m]; p[m]=1
-rgb=np.where(a>.02,rgb,q); o=np.dstack([np.clip(rgb,0,255),al]).astype(np.uint8)[:HT]; al=al[:HT]; h=(pos[1]+pos[2]+8); print('altura usada',h,'de',W,len(CX))
+rgb=np.where(a>.02,rgb,q); o=np.dstack([np.clip(rgb,0,255),al]).astype(np.uint8)[:HT]; al=al[:HT]; h=(pos[1]+pos[2]+8); print('altura usada',h,'de',HT,len(CX))
 cv2.imwrite(S+'desenhos_cor.webp',o[...,:3],[cv2.IMWRITE_WEBP_QUALITY,88]); cv2.imwrite(S+'desenhos_alfa.webp',o[...,3],[cv2.IMWRITE_WEBP_QUALITY,90]); json.dump(CX,open(S+'desenhos.json','w')); cv2.imwrite('/tmp/d.jpg',(o[...,:3]*(al[...,None]/255.)+90*(1-al[...,None]/255.)).astype(np.uint8)[:h])

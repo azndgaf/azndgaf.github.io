@@ -1,7 +1,7 @@
 // Construtor de malha dos interiores. Medida em metro, Y para cima. Tudo de uma sala cai numa malha só (uma chamada de desenho);
 // o que se mexe (porta, gaveta, tampa) vira uma `parte` com dobradiça.
-// Atributos: position f32x3 · normal i8x4 · uvm f32x2 (metros, u no sentido do veio) · tinta u8x4 (cor sRGB, desgaste) · mater u8x4 (tipo, camada, p1, p2) · peca u8x4 (sorteio da peça, oclusão, livre, livre)
-export const T = { PINTURA: 0, MADEIRA: 1, TACO: 2, AZULEJO: 3, GRANILITE: 4, TECIDO: 5, METAL: 6, ATLAS: 7, LUZ: 8, CAQUINHO: 9, TELA: 10, FOLHA: 11, PAREDE: 12, LADRILHO: 13, PEDRA: 14, PLASTICO: 15, LOUCA: 16, LIVRO: 17, VIDRO: 18, MARCA: 19, ESPELHO: 20 };
+// Atributos: position f32x3 · normal i8x4 · uvm f32x2 (metros, u no sentido do veio) · tinta u8x4 (cor sRGB, desgaste) · mater u8x4 (tipo, camada, p1, p2) · peca u8x4 (sorteio da peça, oclusão, grupo de produto, unidade no grupo)
+export const T = { PINTURA: 0, MADEIRA: 1, TACO: 2, AZULEJO: 3, GRANILITE: 4, TECIDO: 5, METAL: 6, ATLAS: 7, LUZ: 8, CAQUINHO: 9, TELA: 10, FOLHA: 11, PAREDE: 12, LADRILHO: 13, PEDRA: 14, PLASTICO: 15, LOUCA: 16, LIVRO: 17, VIDRO: 18, MARCA: 19, ESPELHO: 20, MASSA: 21 };
 const hex = (c) => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
 class Vet { // vetor que cresce, sem virar lista de JavaScript
   constructor(C, n){ this.a = new C(n); this.n = 0; }
@@ -11,7 +11,7 @@ class Vet { // vetor que cresce, sem virar lista de JavaScript
 let conta = 0;
 export class Malha {
   constructor(nome = 'sala', n = 4096){ this.nome = nome; this.P = new Vet(Float32Array, n * 3); this.N = new Vet(Int8Array, n * 4); this.U = new Vet(Float32Array, n * 2); this.K = new Vet(Uint8Array, n * 4); this.M = new Vet(Uint8Array, n * 4); this.Q = new Vet(Uint8Array, n * 4); this.I = new Vet(Uint32Array, n * 6); this.v = 0;
-    this.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]; this.pilha = []; this.tom = [200, 200, 200, 0]; this.mt = [0, 0, 0, 0]; this.oc = 255; this.id = 1; this.fixo = false; }
+    this.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]; this.pilha = []; this.tom = [200, 200, 200, 0]; this.mt = [0, 0, 0, 0]; this.oc = 255; this.id = 1; this.fixo = false; this.gr = 0; this.un = 0; }
   // ---- material: mat(tipo, camada, cor, {p1, p2, gasto})
   mat(tipo, camada = 0, cor = 0xffffff, { p1 = 0, p2 = 0, gasto = 0 } = {}){ this.mt = [tipo, camada, Math.round(Math.min(1, Math.max(0, p1)) * 255), Math.round(Math.min(1, Math.max(0, p2)) * 255)]; const c = hex(cor); this.tom = [c[0], c[1], c[2], Math.round(Math.min(1, gasto) * 255)]; return this; }
   peca(){ this.id = (conta = (conta * 73 + 41) % 251); return this; }
@@ -23,7 +23,7 @@ export class Malha {
   vert(x, y, z, nx, ny, nz, u, v){ const g = this.m, P = this.P, N = this.N, U = this.U; P.cabe(3); N.cabe(4); U.cabe(2); this.K.cabe(4); this.M.cabe(4); this.Q.cabe(4);
     P.a[P.n++] = g[0] * x + g[1] * y + g[2] * z + g[9]; P.a[P.n++] = g[3] * x + g[4] * y + g[5] * z + g[10]; P.a[P.n++] = g[6] * x + g[7] * y + g[8] * z + g[11];
     let a = g[0] * nx + g[1] * ny + g[2] * nz, b = g[3] * nx + g[4] * ny + g[5] * nz, c = g[6] * nx + g[7] * ny + g[8] * nz; const l = 127 / (Math.hypot(a, b, c) || 1); N.a[N.n++] = Math.round(a * l); N.a[N.n++] = Math.round(b * l); N.a[N.n++] = Math.round(c * l); N.a[N.n++] = 0;
-    U.a[U.n++] = u; U.a[U.n++] = v; const K = this.K, M = this.M, Q = this.Q; for (let i = 0; i < 4; i++){ K.a[K.n++] = this.tom[i]; M.a[M.n++] = this.mt[i]; } Q.a[Q.n++] = this.id; Q.a[Q.n++] = this.oc; Q.a[Q.n++] = 0; Q.a[Q.n++] = 0; return this.v++; }
+    U.a[U.n++] = u; U.a[U.n++] = v; const K = this.K, M = this.M, Q = this.Q; for (let i = 0; i < 4; i++){ K.a[K.n++] = this.tom[i]; M.a[M.n++] = this.mt[i]; } Q.a[Q.n++] = this.id; Q.a[Q.n++] = this.oc; Q.a[Q.n++] = this.gr; Q.a[Q.n++] = this.un; return this.v++; }
   tri(a, b, c){ const I = this.I; I.cabe(3); I.a[I.n++] = a; I.a[I.n++] = b; I.a[I.n++] = c; }
   quad(a, b, c, d){ this.tri(a, b, c); this.tri(a, c, d); }
   get triangulos(){ return this.I.n / 3; }
