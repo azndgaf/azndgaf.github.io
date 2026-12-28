@@ -16,9 +16,30 @@ Abrir com `?masp=novo&augusta=nova&interior=novo`. Seis trocas de texto em `main
 | Flor da Augusta | Augusta, vão `o1:2`, das 5h30 às 22h | pegar da prateleira, pedir no balcão, pagar |
 | Trapo | Augusta, vão `o1:3`, das 10h às 20h | pegar, provar no espelho (1 a 9), pagar, sair vestido |
 
+| Quitanda do Nélson | Augusta, `o2:2`, das 7h às 22h | 31 produtos: pegar e pagar no caixa |
+| Bar do Tio Nércio | Augusta, `i1593:0` | pegar, pedir no balcão, pagar |
+| Drogaria Sossego | Augusta, `p1562:5` | pegar, pedir remédio no balcão, pagar |
+| Casas d22, d25 (com andar de cima) e d31 | rua de casas | abrir porta e gaveta, ligar tevê, subir a escada |
+
 Teclas: **F** age no que está na mira (E também), **Q** devolve o último. Fora da mira, F e E continuam sendo do jogo.
 Carrega a 42 m (portaria, 45) e solta a 62 (portaria, 70). O andar de cima só existe enquanto alguém está no prédio.
 `jogo/comodo.js` põe e tira um cômodo; `comercio.js` é a mão e o caixa; `lojas.js` e `predio.js` são os lugares; `jogo.js` junta tudo e guarda `window.__interiores`.
+
+## Carrega depois que o jogo abre
+Na abertura só entra `jogo/vao.js`. O resto vem com a tela de carga fora e 90 quadros calmos seguidos, ou 30 s. Textura abre num operário (`js/texturas.js`) e sobe em fatias; gente e cômodo passam por `compileAsync` antes de aparecer.
+
+## Contato: nada atravessa nada
+- **A forma que bate é a que se vê.** O operário transforma a malha fixa de cada cômodo num volume de células de 3 cm (`js/volume.js`, 0,4 a 1,4 MB). Mesa tem vão embaixo, cadeira tem perna. Quem encosta para até 3 cm antes da superfície.
+- **Corpo** (`js/encosta.js`): anda em passos de 4 cm, encosta e escorrega. Porta, gaveta aberta e gente também seguram.
+- **Porta e gaveta** abrem até onde encostam (`parte.max`) e esperam quando há alguém no caminho.
+- **Câmera** em terceira pessoa: bola de 15 cm. **Sacola na mão** recolhe perto de móvel.
+- **Pegas**: `js/pegas.js`, no formato de `campo/anima/PEGAS.md`; a lista inteira está em `pegas/objetos.json`.
+```js
+__interiores.solido(x, y, z, r)   // mundo, metros: null, ou { falta, n }: quanto a bola está dentro e para onde sai
+__interiores.pega()               // o que está na mira: { id, forma, matriz, parte, pegas: [{ tipo, p, palma, dedos, r, mao, preso, curso }] }, no mundo
+__interiores.semJanela            // true: nada da rua pode aparecer
+```
+Conferir: `node ferramentas/contato.mjs` (alcance, portas e 12 mil passos por cômodo; `--mapa` desenha) e `node ferramentas/pegas.mjs`. Móvel novo: rode os dois.
 
 ## Ligar no jogo
 ```js

@@ -10,6 +10,9 @@
 | Letra dos desenhos (só a imagem) | Barlow Condensed (Jeremy Tribby) | SIL OFL 1.1 |
 | Corpo da atendente (`Chef_Female_01`, já usado no jogo) | Microsoft Rocketbox | MIT |
 | `provador/` e `tex/pecas.json`: corpo, cabeça e roupa | nossos (Gente), sobre MakeHuman (CC0) e ICT-FaceKit | CC0 / MIT |
+| `som/*.mp3` (18 arquivos) | montados em `ferramentas/sons.py` com gravações CC0 que o Som já trouxe (`campo/som/arquivos`, com autor e fonte no crédito de lá); bipe e sino do elevador são gerados | CC0 |
+| Plantas das casas d22, d25 e d31 (`js/casas-planta.js`) | Cidade, `campo/cidade/dados/casas-entrar.json`, sobre o GeoSampa | CC BY-SA |
+| Porteiro, quitandeiro, dono do bar e farmacêutica | Microsoft Rocketbox | MIT |
 | three.js r160, por CDN | autores do three.js | MIT |
 
 Quadros, cartaz, tapetes, azulejos e rótulos são criação nossa: nenhum copia obra, marca ou produto que existe. Na padaria, embalagens, logotipo e saco são do Marca (`campo/marca`); a voz é do Vozes e os sons, do Som, com crédito nas pastas deles.

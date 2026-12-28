@@ -18,7 +18,7 @@ export const novaParte = (m, o) => { const q = new Malha(o.nome, 300), g = m.m, 
 export const viraPlanta = (P) => { const n = P.nx - 1, v = (o) => o.ex === 'x' ? { ...o, i: n - o.i } : { ...o, a: n - o.b, b: n - o.a }, r = ([a, b, c, d]) => [n - c, b, n - a, d]; return { ...P, nome: P.nome + '-virada', virada: 1, salas: Object.fromEntries(Object.entries(P.salas).map(([k, q]) => [k, r(q)])), fora: (P.fora || []).map(r), portas: P.portas.map(v), janelas: P.janelas.map(v) }; };
 export class Malha {
   constructor(nome = 'sala', n = 4096){ this.nome = nome; this.P = new Vet(Float32Array, n * 3); this.N = new Vet(Int8Array, n * 4); this.U = new Vet(Float32Array, n * 2); this.K = new Vet(Uint8Array, n * 4); this.M = new Vet(Uint8Array, n * 4); this.Q = new Vet(Uint8Array, n * 4); this.I = new Vet(Uint32Array, n * 6); this.v = 0;
-    this.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]; this.pilha = []; this.tom = [200, 200, 200, 0]; this.mt = [0, 0, 0, 0]; this.oc = 255; this.id = 1; this.fixo = false; this.gr = 0; this.un = 0; }
+    this.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]; this.pilha = []; this.tom = [200, 200, 200, 0]; this.mt = [0, 0, 0, 0]; this.oc = 255; this.id = 1; this.fixo = false; this.gr = 0; this.un = 0; this.postos = []; }
   // ---- material: mat(tipo, camada, cor, {p1, p2, gasto})
   mat(tipo, camada = 0, cor = 0xffffff, { p1 = 0, p2 = 0, gasto = 0 } = {}){ this.mt = [tipo, camada, Math.round(Math.min(1, Math.max(0, p1)) * 255), Math.round(Math.min(1, Math.max(0, p2)) * 255)]; const c = hex(cor); this.tom = [c[0], c[1], c[2], Math.round(Math.min(1, gasto) * 255)]; return this; }
   peca(){ this.id = (conta = (conta * 73 + 41) % 251); return this; }
@@ -27,6 +27,10 @@ export class Malha {
     if (incX){ const a = Math.cos(incX), b = Math.sin(incX); R = mul(R, [1, 0, 0, 0, a, -b, 0, b, a]); } if (incZ){ const a = Math.cos(incZ), b = Math.sin(incZ); R = mul(R, [a, -b, 0, b, a, 0, 0, 0, 1]); }
     this.m = [...mul(g, R), g[0] * x + g[1] * y + g[2] * z + g[9], g[3] * x + g[4] * y + g[5] * z + g[10], g[6] * x + g[7] * y + g[8] * z + g[11]]; f(this); this.m = this.pilha.pop(); return this; }
   ponto(x, y, z){ const g = this.m; return [reb(g[0] * x + g[1] * y + g[2] * z + g[9]), g[3] * x + g[4] * y + g[5] * z + g[10], g[6] * x + g[7] * y + g[8] * z + g[11]]; }
+  // ponto de pega (js/pegas.js): guarda qual objeto é e onde ele ficou, no quadro da sala ou, em peça que mexe, no dela
+  marca(mod, un = this.un){ const g = this.m, e = REB.s; this.postos.push({ mod, gr: this.gr, un, m: [e * g[0], e * g[1], e * g[2], g[3], g[4], g[5], g[6], g[7], g[8], this.solta ? e * g[9] : reb(g[9]), g[10], g[11]] }); return this; }
+  // volta de um vértice já gravado para o quadro atual
+  desfaz(X, y, z){ const g = this.m, a = (this.solta ? X * REB.s : (X - REB.t) * REB.s) - g[9], b = y - g[10], c = z - g[11]; return [g[0] * a + g[3] * b + g[6] * c, g[1] * a + g[4] * b + g[7] * c, g[2] * a + g[5] * b + g[8] * c]; }
   vert(x, y, z, nx, ny, nz, u, v){ const g = this.m, P = this.P, N = this.N, U = this.U; P.cabe(3); N.cabe(4); U.cabe(2); this.K.cabe(4); this.M.cabe(4); this.Q.cabe(4);
     const e = REB.s, X = g[0] * x + g[1] * y + g[2] * z + g[9]; P.a[P.n++] = e < 0 ? this.solta ? -X : REB.t - X : X + (this.solta ? 0 : REB.t); P.a[P.n++] = g[3] * x + g[4] * y + g[5] * z + g[10]; P.a[P.n++] = g[6] * x + g[7] * y + g[8] * z + g[11];
     let a = g[0] * nx + g[1] * ny + g[2] * nz, b = g[3] * nx + g[4] * ny + g[5] * nz, c = g[6] * nx + g[7] * ny + g[8] * nz; const l = 127 / (Math.hypot(a, b, c) || 1); N.a[N.n++] = Math.round(e * a * l); N.a[N.n++] = Math.round(b * l); N.a[N.n++] = Math.round(c * l); N.a[N.n++] = 0;
