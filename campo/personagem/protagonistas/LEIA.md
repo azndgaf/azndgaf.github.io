@@ -8,13 +8,15 @@ cena.add(ela);  ela.position.y = 1.545;                                    // a 
 const ator = new Atuacao(ela);  ator.toca('ouvindo');                      // repouso, ouvindo, desconfiando, riso, cansado
 ator.passo(dt);  ela.userData.sombra.passo(renderer, U.sunDir.value, centroDaCabeca);       // a cada quadro, antes de desenhar
 ```
-- Partes: `cabeca` (com as duas lâminas de pálpebra), `camisa`, `olho`, `umido` (carúncula, lágrima e dentes de cima), `cabelo`, `pelo` (sobrancelha, cílio, barba). Seis chamadas, mais cinco no mapa de sombra de perto.
+- Partes: `cabeca` (com as duas lâminas de pálpebra), `camisa`, `olho`, `umido` (carúncula, lágrima, dentes, gengiva, língua e fundo da boca; `_BOCA` diz o que gira com o queixo), `cabelo`, `pelo` (sobrancelha, cílio, barba). Seis chamadas, mais cinco no mapa de sombra de perto.
 - `<nome>_expr.bin`: 12 expressões, somadas no vértice. Pesos em `userData.vida.uExpr`, na ordem de `EXPR` em `ator.js`. Piscada em `uPis`, olhar em `uOlhar`, cabeça em `uCab`, respiração em `uResp`.
 - `fio.js`: cabelo e pelo com a luz feita por vértice.
-- Triângulos: ela 162 mil, ele 209 mil. Texturas: cor e relevo de 4096, `_pele` de 1024 e a folha de fios de 2048, comum aos dois.
+- Triângulos: ela 160 mil, ele 191 mil. Texturas: cor e relevo de 4096, `_pele` de 1024 e a folha de fios de 2048, comum aos dois.
 - Precisa de MSAA 4x: o cabelo usa alpha-to-coverage.
 - Custo: `await __casal.mede()` no console de `casal.html?prova`.
 - **Importe o `luz.js` com a mesma versão que o `shared.js` usa**, senão a noite fica sem poste (veja o começo de `casal.html`).
+- A pele usa `pele-17h03.js`, cópia de Materiais: a versão de 19h12 derruba a RTX 2060.
+- A sombra de contato da Luz precisa ficar desligada a menos de 1,6 m (veja `casal.html`).
 - Ainda **sem osso**: é cabeça e ombro. Sem níveis de distância.
 
 Refazer, em `escultura/`: `rosto.py` (escultura) → `assa.py` (texturas) → `monta.py` (cabelo, olho, camiseta, GLB) → `../../letreiros/ferramentas/assa_pele.py`. Menos de dois minutos por pessoa.

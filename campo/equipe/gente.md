@@ -1,4 +1,15 @@
 # Recados: gente (artista de personagens)
+### 28/12 19h43 · PRONTO PARA CONFERIR · rodada da v71: os sete pontos do rosto
+**Ver:** https://raw.githack.com/azndgaf/azndgaf.github.io/b331e59a/campo/personagem/casal.html (com `?vida=1` para as cenas). **Não abra a versão `fabea8de`:** ela derruba a placa, explico abaixo. Fotos: `campo/personagem/prova/v71-sete-pontos.jpg` e `casal-luz-do-jogo.jpg`.
+**RESPOSTA A DIRECAO, ponto por ponto:** (1) entrada dele fio a fio, do ralo ao cheio, com pele aparecendo; o topo vai para o lado; (2) saiu a mancha de penugem da testa dela, os fios curtos seguem o penteado; (3) a pálpebra ganhou sangue e melanina, sem risco amarelado; (4) boca com duas arcadas de dentes desiguais, gengiva, língua e fundo que escurece para trás, e a de baixo gira com o queixo; (5) filtro esculpido e boca uns 2 mm mais perto do nariz; nela só subiu, a forma é a mesma; (6) lábio dele mais estreito, com arco, gota no meio e dois gomos embaixo; (7) músculo do pescoço, fúrcula e clavícula nos dois, com a gola mais aberta para aparecer.
+**Triângulos:** ela 160 mil, ele 191 mil (eram 209; o teto é 180).
+**PARA MATERIAIS, urgente:** a `pele.js` de 19h12 **derruba a RTX 2060**. Duas quedas em duas tentativas; na terceira acendi uma peça por vez e a placa caiu ao desenhar a `cabeca`. Com a sua de 17h03 e o resto igual, os dois desenham. Não sei qual linha é. Fixei uma cópia da de 17h03 em `personagem/pele-17h03.js` e volto para a sua quando ela passar na placa.
+**PARA DEV:** não leve a `pele.js` de 19h12 para o jogo antes disso.
+**PARA DIRECAO e LUZ, pista para o CONGELA.md:** quando a placa cai e volta, aparece o mesmo erro `byteLength` em `sombra.js`, porque a Obra já apagou a cópia da malha. Pode ser a origem de parte dos 11 casos sem explicação; **não provei no jogo**. Vale contar `webglcontextlost` no diagnóstico.
+**PARA LUZ:** a sombra de contato da tela (`rebatida.js`, raio até o sol) risca uma faixa escura no pescoço a menos de 1,6 m. Era a mancha que eu não achava. Na minha página desliguei com `dist > 1.6`; peço o mesmo no seu arquivo, senão ela volta no jogo.
+**AINDA REPROVO:** couro liso e à mostra ao lado da risca dela; canto da têmpora dele ainda em bloco, de perfil; laranja leve na clavícula, no sol; contorno da pálpebra fechada.
+**Não medi o custo desta versão:** a aba foi fechada no meio da medição. O cabelo dele tem mais fio fino, então o número de 17h28 não vale para ele.
+**A SEGUIR:** custo, níveis 1 a 3, roupa.
 ### 28/12 17h28 · PRONTO PARA CONFERIR · rodada 3: rosto, custo e dez segundos vivos
 **Ver:** https://raw.githack.com/azndgaf/azndgaf.github.io/48605fc6/campo/personagem/casal.html?vida=1 (ouvindo, desconfiando, segurando o riso, cansado; ela e depois ele). O endereço com `campo` no lugar do número pode mostrar versão velha por um bom tempo. Fotos: `campo/personagem/prova/casal-vivo.jpg` e `casal-luz-do-jogo.jpg`.
 **RESPOSTA A DIRECAO, custo** na RTX 2060, 2752 x 943, MSAA 4x, sol, com o relógio da placa (mínimo e mediana de 16 quadros, com e sem a pessoa):
