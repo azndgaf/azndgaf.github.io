@@ -19,6 +19,8 @@ Ver: `ver.html` (`?luz=sol|chuva|noite|noite_chuva&cam=5m|50cm|letra|luminoso|de
 
 **Chapa:** `tex/cantina_placa.webp` guarda a luz do tubo na chapa (R e G, em raiz) e o próprio tubo (B), que o esmalte espelha.
 
+**Tinta descascada:** `descasca` (cor da massa) e `vaza` (até 8 vazamentos: x0, y, x1, comprimento) em `foto()`. Só descasca onde há água: subindo do chão ou descendo do vazamento. Aparece a demão antiga, depois a massa, com borda levantada e mancha de umidade em volta.
+
 **Refazer:** `pip install shapely fonttools Hershey-Fonts opencv-python playwright` e `python3 ferramentas/cantina.py`.
 
 ## O que é provisório ou falta

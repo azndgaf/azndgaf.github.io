@@ -13,6 +13,12 @@
 | `fonte/granilite_*` | ambientcg | https://ambientcg.com/a/Terrazzo005 |
 | `fonte/azulejo_*` | ambientcg | https://ambientcg.com/a/Tiles133A |
 | `fonte/papel_*` | ambientcg | https://ambientcg.com/a/Paper003 |
+| `fonte/forma_a_*` | polyhaven | https://polyhaven.com/a/concrete_wall_007 |
+| `fonte/forma_b_*` | polyhaven | https://polyhaven.com/a/concrete_wall_006 |
+| `fonte/sujo_c_*` | polyhaven | https://polyhaven.com/a/dirty_concrete |
+| `fonte/grao_c_*` | polyhaven | https://polyhaven.com/a/gravel_concrete_03 |
+| `fonte/asfalto_h_*` | ambientcg | https://ambientcg.com/a/Asphalt031 |
+| `fonte/trinca_c_*` | polyhaven | https://polyhaven.com/a/cracked_concrete_02 |
 
 A escala em metros de cada foto está em `js/mat.js` e foi estimada pelo desenho (tamanho do tijolo, da laje), não medida.
 

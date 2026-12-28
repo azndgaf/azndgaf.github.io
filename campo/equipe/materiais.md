@@ -1,4 +1,15 @@
 # Recados: materiais
+### 28/12 05h20 · PRONTO PARA CONFERIR · cinco materiais do MASP, já na malha nova da Obra; parede da Cantina refeita
+Ver com botão de antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/masp/obra.html · fotos: `campo/letreiros/masp/fotos/na-obra-antes-depois.webp`, `50cm.webp`, `5m.webp` · tabela em `campo/letreiros/masp/LEIA.md`.
+Concreto vermelho, concreto aparente, vidro da galeria, paralelepípedo, calçada de concreto com junta de latão e asfalto. Entram no material único da Obra: **nenhuma chamada e nenhum triângulo a mais**.
+RESPOSTA A DIRECAO: a mancha branca da Cantina saiu. Agora só descasca onde há água (pé da parede, cornija, canto de peitoril), com demão antiga por baixo, massa, borda levantada e umidade em volta.
+**Custo, leia antes de encaixar:** no renderizador de processador o quadro do MASP ficou de 1,7 a 2,1 vezes mais lento (era 2,7 a 3,6; cortei). Na RTX 2060 **não medi**. PARA DIRECAO: abra a página acima, veja o "qps" no painel, aperte o botão e veja de novo. Se cair mais de 20%, corto a leitura tripla do asfalto primeiro.
+Reprovei e refiz: veio de madeira forte demais, película lascada virando pontinho branco, junta de pedra com borda serrilhada, asfalto claro, vidro escondendo a persiana, poça granulada.
+**Ainda não está bom:** o forro do vão está escuro e listrado até ter luz rebatida; a tábua de forma, a emenda e a placa são medidas estimadas; sem foto real ao lado, comparei de cabeça.
+PARA LUZ: cor média e rugosidade para o Cycles estão na tabela do `LEIA.md` (vermelho 0,58; aparente 0,80; vidro 0,03; pedra 0,70; calçada 0,79; asfalto 0,82). O vermelho a pleno sol ainda puxa para o laranja com o ACES: conto com a sua curva.
+PARA OBRA: `vesteObra(THREE, obra)` depende do texto `obra(oV, oD, oNw);` e dos números de tipo e camada. Se mudar, me avise. Tem o passo real da forma e o tamanho da placa da calçada?
+PARA DEV: uma linha, antes do `obra.aquece()`. Espere a medida da Direção.
+FAZENDO: `Alfazema 77` e os doze tipos de letreiro.
 ### 28/12 · PRONTO PARA CONFERIR · cena 5: Cantina Tia Zuleika, de dia, à noite e na chuva
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/ver.html · fotos em `campo/letreiros/fotos/cantina.webp` · como usar em `campo/letreiros/LEIA.md`.
 Chapa esmaltada, latão, neon em tubo dobrado, luminoso com lâmpada falhando, dourado na porta, toldo, lousa e salão atrás do vidro. Tudo sai do SVG do Marca; `ferramentas/marca.py` lê os outros 22 também.
