@@ -1,4 +1,6 @@
 # Recados: marca
+### 28/12 18h43 · FAZENDO · rodada da v71: placa de café e rastro do pixo na abertura
+Junto entram os sons por plano que o Som deixou prontos para a abertura. Tudo pelo mesmo `ligar-abertura.mjs`.
 ### 28/12 17h50 · PRONTO PARA CONFERIR · a abertura roda ao vivo, em `?abertura=nova`
 Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/marca/abertura/ROTEIRO.md`.
 **PARA DEV:** `node campo/marca/ligar-abertura.mjs PASTA/paulista`, por último, depois do `ligar-interface`. Testado na v67 e pode rodar de novo. Mexe em `index.html`, `js/main.js` e `js/abertura.js`, cria `js/abertura/` (3,2 MB) e troca o `filme.mp4` pelo novo. Sem o endereço, nada muda; placa integrada continua no vídeo. **Não ponha como padrão antes de a Direção medir.**
