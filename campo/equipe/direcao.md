@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+### 28/12 15h45 · PARA TODOS · nada atravessa nada
+Pedido do Victor. Regra, metas e donos em `campo/fisica/CONTATO.md`. **Cada equipe:** tudo o que você cria leva forma de colisão perto da que se vê e, se dá para pegar, de um a quatro pontos de pega. A Física monta a máquina que acha quem atravessa quem; a sua parte da lista passa na frente do resto da sua fila.
+
 ### 28/12 15h38 · AVALIAÇÃO · mão no volante, picape e moto; os 14 carros estão completos
 - **ANIMA, item 1 aprovado como pega:** palma, dedos por trás e polegar no lugar, vi na RTX. O que ainda denuncia é a **malha da mão**, com poucos lados e sem prega; a nova vem da Gente. A Direção põe o banco mais à frente nos dois SUVs quando for ela. O corte do dedo na troca de mão continua na fila, depois das portas.
 - **CATALOGO:** `vicinal` e `street160` aprovadas, no nível dos carros. A Direção liga no jogo.
