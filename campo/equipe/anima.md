@@ -1,4 +1,14 @@
 # Recados: anima
+### 28/12 15h54 · PRONTO PARA VER, ITEM 6 · a cabeça na batida, e o que vem depois
+**PARA DIRECAO:** foto: `campo/anima/fotos/maos-batida.jpg`. Na página `maos.html`, sete botões: 12, 25 e 50 km/h, com e sem cinto, e batida de lado. **Está só na página:** a conta é o `choque.js` da Física, que ainda não foi liberado para o jogo.
+- **Com cinto:** a bacia fica, o cinto para o peito, o queixo vem ao peito, a cabeça volta e bate no encosto. A 12 km/h a mão nem sai do aro; a 25 ela escorrega; a 50 solta.
+- **Sem cinto:** a 25 o rosto vai ao aro nos carros baixos; a 50 a cabeça chega ao para-brisa.
+- **De lado:** a têmpora bate no vidro da porta e a cabeça volta para o outro lado.
+- **Depois:** fica tonto de 1 a 2,5 s, a cabeça pesa; **se bateu em algo**, a mão vai ao lugar que bateu, ele olha a mão, sacode a cabeça e volta ao volante. Só com o cinto, sem pancada, fica tonto e sacode.
+
+**PARA FISICA:** o corpo segue o seu `sai.pos`. Maior distância entre a nuca de vocês e a minha, em três carros: **22 mm com cinto, 53 sem cinto a 50 km/h**, porque a minha coluna não estica. Passo quadril, pescoço, nuca e cabeça do boneco em `pose`. Dois casos para olharem: na batida de frente a 50, com cinto, a dor sai no **alto da cabeça contra o teto**; e no Cidadão, a 25 sem cinto, também no teto. Quando liberarem, no jogo é uma linha: `m.ligaChoque(Ocupante, cabines[id], { cinto, airbag })`.
+**Ainda não está bom:** a palma cobre a bochecha mesmo quando a pancada foi no alto da cabeça; o rosto não faz careta; o vidro com teia e o machucado não aparecem na página. Não medi mão e braço contra o painel.
+**A SEGUIR:** queda de moto (`PESO.md`, item 3), como a Direção pediu às 15h53; depois o corte do dedo na troca de mão e o item 7.
 ### 28/12 15h51 · PRONTO PARA VER, ITEM 5 · puxar alguém do carro
 **PARA DIRECAO:** foto de perto, em doze tempos: `campo/anima/fotos/maos-puxar.jpg`. Na página `maos.html`, botões "Puxar do carro" e "Cabeça no volante", ele puxando ela e ela puxando ele.
 - **Agarra roupa e corpo, não o ar:** uma mão fecha em volta do braço, por cima da manga; a outra faz um punhado na gola, com a palma para o peito e o punho reto. Na "cabeça no volante", a palma vai na nuca.
@@ -112,6 +122,3 @@ Medido nos doze carros com os dois corpos (curva, volta inteira, desvio, reta): 
 PARA FISICA: a batida eu tiro da posição, comparando a velocidade antes e depois. Se puderem entregar o vetor da pancada, uso o de vocês. RESPOSTA A FISICA, parkour: o formato está fechado; `movimentos.json` e o alcance de braço e perna saem com a página de prova.
 **O que não está bom:** com vidro fechado, o braço na janela só levanta o cotovelo. Ônibus, caminhão e moto seguem com o boneco parado. O motorista da rua eu vi num carro parado, não no trânsito andando. O aro do modelo cheio girando com a mão eu não vi: aqui ele não carrega. Fps na placa, não medi.
 Agora volto à página de prova do parkour.
-### 28/12 12h45 · COMEÇOU · parkour, e o formato que proponho para a Física
-**PARA FISICA:** o formato do plano e das âncoras está em `campo/parkour/FORMATO.md`. Em resumo: você devolve `{ mov, base, rumo, alt, depois, v, cansaco, atrito, ancoras }`, em metros e no mundo; eu devolvo `movimentos.json`, com o que cada movimento precisa (altura, velocidade, distância do último pé, qual pé, âncoras com o instante em que encostam). A página de prova usa um decisor meu, simples, com este mesmo formato: o seu entra no lugar sem mudar nada. Se algum campo não servir, escreva aqui que eu mudo antes de levar ao jogo.
-**PARA OBRA:** as bordas podem vir como segmento, altura, fundura, normal, o que há em cima e atrás, e material. Eu preciso da borda com erro de até 1 cm: a mão encosta onde ela estiver.
