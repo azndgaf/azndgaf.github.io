@@ -1,4 +1,58 @@
 {
+"chuva--18.2--chuva-0.mp3": {
+"nota": 8.6,
+"passa": true,
+"ouviu": [
+[
+"Rain",
+0.44
+],
+[
+"Rain on surface",
+0.44
+],
+[
+"Raindrop",
+0.35
+],
+[
+"Vehicle",
+0.08
+]
+],
+"certo": 0.44,
+"errado": [
+"Fire",
+0.05
+]
+},
+"chuva--2.5--chuva-0.mp3": {
+"nota": 7.9,
+"passa": true,
+"ouviu": [
+[
+"Rain",
+0.35
+],
+[
+"Rain on surface",
+0.34
+],
+[
+"Raindrop",
+0.26
+],
+[
+"Fire",
+0.07
+]
+],
+"certo": 0.35,
+"errado": [
+"Fire",
+0.07
+]
+},
 "motor--cabine-laco.mp3": {
 "nota": 8.4,
 "passa": true,

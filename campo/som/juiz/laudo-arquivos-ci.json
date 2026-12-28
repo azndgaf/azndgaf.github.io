@@ -3774,30 +3774,30 @@
 "gabarito": "pneu"
 },
 "pneu-asfalto": {
-"nota": 6.7,
-"passa": true,
+"nota": 3.5,
+"passa": false,
 "ouviu": [
 [
+"Waves, surf",
+0.25
+],
+[
+"Ocean",
+0.23
+],
+[
 "Vehicle",
-0.18
+0.15
 ],
 [
-"Rain on surface",
-0.07
-],
-[
-"Rain",
-0.06
-],
-[
-"White noise",
-0.06
+"Wind",
+0.14
 ]
 ],
-"certo": 0.18,
+"certo": 0.15,
 "errado": [
-"Rain on surface",
-0.07
+"Waves, surf",
+0.25
 ],
 "gabarito": "pneu-asfalto"
 },
@@ -3858,30 +3858,30 @@
 "gabarito": "pneu"
 },
 "pneu-molhado": {
-"nota": 7.4,
+"nota": 6.1,
 "passa": true,
 "ouviu": [
 [
 "Vehicle",
-0.4
-],
-[
-"Skidding",
-0.38
+0.18
 ],
 [
 "Car",
-0.16
+0.09
 ],
 [
-"Race car, auto racing",
-0.12
+"Waves, surf",
+0.09
+],
+[
+"Ocean",
+0.09
 ]
 ],
-"certo": 0.38,
+"certo": 0.18,
 "errado": [
-"Race car, auto racing",
-0.12
+"Waves, surf",
+0.09
 ],
 "gabarito": "pneu-molhado"
 },
@@ -5706,32 +5706,60 @@
 "gabarito": "luta"
 },
 "passo-brita": {
-"nota": 7.0,
+"nota": 7.1,
 "passa": true,
 "ouviu": [
 [
-"Walk, footsteps",
-0.14
+"Sound effect",
+0.17
 ],
 [
-"Sound effect",
-0.12
+"Walk, footsteps",
+0.13
 ],
 [
 "Crackle",
-0.04
+0.03
 ],
 [
 "Rustle",
 0.03
 ]
 ],
-"certo": 0.14,
+"certo": 0.13,
 "errado": [
 "Crackle",
-0.04
+0.03
 ],
 "gabarito": "passo-brita"
+},
+"passo-calcada": {
+"nota": 6.9,
+"passa": true,
+"ouviu": [
+[
+"Walk, footsteps",
+0.16
+],
+[
+"Sound effect",
+0.07
+],
+[
+"Crackle",
+0.05
+],
+[
+"Rustle",
+0.04
+]
+],
+"certo": 0.16,
+"errado": [
+"Crackle",
+0.05
+],
+"gabarito": "passo"
 },
 "passo-concreto-corrida": {
 "nota": 9.0,
@@ -5762,85 +5790,85 @@
 "gabarito": "passo-concreto-corrida"
 },
 "passo-concreto-salto": {
-"nota": 5.1,
-"passa": false,
+"nota": 8.3,
+"passa": true,
 "ouviu": [
 [
 "Walk, footsteps",
-0.16
+0.45
 ],
 [
 "Plop",
-0.13
+0.07
 ],
 [
 "Sound effect",
-0.08
+0.06
 ],
 [
-"Knock",
+"Tap",
 0.05
 ]
 ],
-"certo": 0.16,
+"certo": 0.45,
 "errado": [
 "Plop",
-0.13
+0.07
 ],
 "gabarito": "passo"
 },
 "passo-concreto-sapato": {
-"nota": 9.3,
+"nota": 8.8,
 "passa": true,
 "ouviu": [
 [
 "Walk, footsteps",
-0.49
+0.37
 ],
 [
 "Sound effect",
-0.13
+0.11
 ],
 [
 "Tap",
-0.02
+0.03
 ],
 [
-"Rustle",
-0.02
+"Basketball bounce",
+0.01
 ]
 ],
-"certo": 0.49,
+"certo": 0.37,
 "errado": [
 "Tap",
-0.02
+0.03
 ],
 "gabarito": "passo"
 },
 "passo-concreto-tenis": {
-"nota": 8.7,
+"nota": 9.2,
 "passa": true,
 "ouviu": [
 [
 "Walk, footsteps",
-0.34
+0.52
 ],
 [
 "Sound effect",
-0.14
+0.11
 ],
 [
-"Clapping",
-0.03
+"Run",
+0.04
 ],
 [
 "Flap",
-0.02
+0.03
 ]
 ],
-"certo": 0.34,
+"certo": 0.52,
 "errado": [
-"Clapping",
+"Flap",
 0.03
 ],
 "gabarito": "passo"
@@ -6069,6 +6097,34 @@
 ],
 "gabarito": "chuva"
 },
+"chuva-bueiro": {
+"nota": 6.9,
+"passa": true,
+"ouviu": [
+[
+"Raindrop",
+0.42
+],
+[
+"Rain",
+0.31
+],
+[
+"Rain on surface",
+0.25
+],
+[
+"Speech",
+0.17
+]
+],
+"certo": 0.42,
+"errado": [
+"Speech",
+0.17
+],
+"gabarito": "chuva-bueiro"
+},
 "chuva-forte-teto": {
 "nota": 7.0,
 "passa": true,
@@ -6238,58 +6294,58 @@
 "gabarito": "chuva"
 },
 "chuva-teto-carro": {
-"nota": 3.7,
-"passa": false,
+"nota": 8.7,
+"passa": true,
 "ouviu": [
 [
+"Rain",
+0.4
+],
+[
+"Rain on surface",
+0.35
+],
+[
+"Raindrop",
+0.15
+],
+[
 "Vehicle",
-0.28
-],
-[
-"Engine",
-0.07
-],
-[
-"Car",
-0.06
-],
-[
-"Motorboat, speedboat",
-0.06
+0.08
 ]
 ],
-"certo": 0.05,
+"certo": 0.4,
 "errado": [
-"Engine",
-0.07
+"Thunder",
+0.04
 ],
-"gabarito": "chuva-teto"
+"gabarito": "chuva-teto-carro"
 },
 "trovao-perto": {
-"nota": 8.8,
+"nota": 8.9,
 "passa": true,
 "ouviu": [
 [
 "Thunder",
-0.35
+0.73
 ],
 [
 "Thunderstorm",
-0.21
+0.57
 ],
 [
-"Sound effect",
-0.06
+"Rain",
+0.22
 ],
 [
-"Explosion",
-0.05
+"Fireworks",
+0.07
 ]
 ],
-"certo": 0.35,
+"certo": 0.73,
 "errado": [
-"Burst, pop",
-0.03
+"Fireworks",
+0.07
 ],
 "gabarito": "trovao"
 },
