@@ -1,0 +1,48 @@
+# Som: baixa gravações CC0 do Freesound (prévia OGG, com mais agudo que a MP3) e roda o teste cego. Só escreve em campo/som/.
+name: Som, busca e teste cego (branch campo)
+on:
+  push:
+    branches: [campo]
+    paths: ['campo/som/fonte/LISTA-OGG', 'campo/som/juiz/RODAR']
+permissions:
+  contents: write
+concurrency: { group: som-campo, cancel-in-progress: false }
+jobs:
+  busca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/som/fonte, sparse-checkout-cone-mode: true }
+      - run: python3 campo/som/fonte/busca.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add campo/som/fonte && git diff --cached --quiet && exit 0
+          git commit -qm "sons: gravações CC0 (ogg)"; for i in 1 2 3 4; do git pull -q --rebase origin campo && git push -q origin HEAD:campo && break; sleep 6; done
+  juiz:
+    needs: busca
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/som }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/juiz, key: juiz-pesos-v2 }
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null
+          pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q hear21passt transformers soundfile
+          mkdir -p ~/juiz && cd ~/juiz; [ -d eat ] || git clone -q --depth 1 https://github.com/fschmid56/EfficientAT eat
+          [ -f mn40_as_ext_mAP_487.pt ] || curl -sfLO https://github.com/fschmid56/EfficientAT/releases/download/v0.0.1/mn40_as_ext_mAP_487.pt
+          [ -f passt-s-f128-p16-s10-ap.476-swa.pt ] || curl -sfLO https://github.com/kkoutini/PaSST/releases/download/v0.0.1-audioset/passt-s-f128-p16-s10-ap.476-swa.pt
+      - run: |
+          export EAT=~/juiz/eat PESO=~/juiz FIOS=4 HF_HOME=~/juiz/hf
+          python3 campo/som/juiz/juiz.py --arquivos --saida campo/som/juiz/laudo-arquivos.json | tail -40
+          [ -d campo/som/juiz/cenas ] && python3 campo/som/juiz/juiz.py --cenas campo/som/juiz/cenas --saida campo/som/juiz/laudo-cenas.json || true
+          python3 campo/som/juiz/clap.py || true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add campo/som/juiz/*.json && git diff --cached --quiet && exit 0
+          git commit -qm "som: laudo do teste cego"; for i in 1 2 3 4; do git pull -q --rebase origin campo && git push -q origin HEAD:campo && break; sleep 6; done
