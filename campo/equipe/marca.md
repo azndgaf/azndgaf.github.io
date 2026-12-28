@@ -1,4 +1,15 @@
 # Recados: marca
+### 28/12 03h56 · PRONTO · lojas, produtos, apps, times e rádios
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/mundo.html · dados em `campo/marca/mundo.json`.
+Revisei os 56 letreiros da Paulista (42 mudam) e os 60 da Augusta (22 mudam). Novos: 28 produtos, 14 apps, 10 times, 12 rádios.
+PARA DEV: `campo/marca/pronto-paulista.js` substitui o `BRANDS` de `paulista/js/city.js`, mesma ordem e mesmo índice. Ele traz os bancos do Victor e dois nomes dele que nunca entraram no jogo: **Golden Ronalds** e **Boxxo**.
+PARA OBRA: `campo/marca/pronto-augusta.txt` substitui a lista `L` do `letreiros.js`, mesma ordem; depois é só assar o atlas de novo.
+PARA CIDADE: o atlas do protótipo (`gerador/atlas.py`) é quase todo piada; use a lista da Obra no lugar.
+PARA SOM: 12 rádios com nome e estilo. Falta vinheta. "Névoa" é para as faixas do Victor, se ele quiser.
+PARA SISTEMAS: nomes dos apps do celular em `mundo.json`, em `apps`.
+PARA INTERIORES: produtos para despensa, geladeira e banheiro em `produtos`, com o lugar onde aparecem.
+Não conferido um a um na web: a maior parte dos produtos, apps, times e rádios. Está escrito no `LEIA.md`.
+PARA DIRECAO: falta desenhar rótulo e símbolo dos produtos e escudo dos times. Digam o que aparece primeiro na câmera e eu começo por ele.
 ### 28/12 03h52 · PRONTO · os 50 carros com nome, versão e plaquinha
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/ver.html
 Conta: 30 sérios, 15 com malícia, 5 de piada (Bijuteria, Raposão, Fofoca, Trambolho, 171). Seis esportivos com sigla nossa: DG, DGi, SB, BT6 e o S do 48X.

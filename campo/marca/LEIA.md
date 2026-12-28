@@ -37,6 +37,13 @@ Abrir: `ver.html` (lista com as plaquinhas desenhadas). Dados: `nomes.json`. Con
 `python3 ferramentas/gera.py` (precisa de `shapely`, `fonttools`, `uharfbuzz`). Mude só `ferramentas/dados.py`.
 Bases da conferência, que não vão para o repositório: registro da Senatran de out/2026, com 40.611 marcas e modelos (github.com/MatheusJulidori/frota-senatran); autoevolution, 7.207 (github.com/ilyasozkurt/automobile-models-and-specs); github.com/serhatkildaci/global-car-models; github.com/filippofilip95/car-logos-dataset.
 
+## Lojas, produtos, apps, times e rádios
+Abrir `mundo.html`. Dados em `mundo.json`. Prontos para colar, com a mesma ordem e o mesmo índice de hoje: `pronto-paulista.js` (o `BRANDS` de `paulista/js/city.js`) e `pronto-augusta.txt` (a lista `L` de `campo/obra/js/letreiros.js`).
+
+**Como batizar loja nova:** a maioria leva sobrenome, santo, cidade do dono, rua ou o que vende. Uma em cada quatro tem malícia. Piada aberta, uma por quarteirão. Nada de "Fulano & Prosa", trocadilho com parêntese ou frase inteira na fachada.
+
+**O que não foi conferido:** loja de bairro com nome comum sempre terá xará de verdade; cuidei só para não bater com rede que eu conheça. Dos produtos, busquei Itororó e Cambuci; dos apps, Magrela, Baldeação e Jabuca; das rádios, Laje, Arquibancada e Bordão. O resto da lista ainda não teve busca. "Golden Ronalds" e "Boxxo" são criação do Victor e continuam parecidos com marcas grandes de propósito: por isso cor, símbolo e letra ficam longe delas.
+
 ## Letras
 Todas OFL, via Fontsource. Licença de cada uma em `letras/licencas/`. O texto virou contorno e foi redesenhado (largura, peso, quina), então a fonte não vai para o jogo.
 

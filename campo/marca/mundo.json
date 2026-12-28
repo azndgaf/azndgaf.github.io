@@ -1,0 +1,1709 @@
+{
+ "aviso": "Lojas de bairro com nome comum sempre terão xará na vida real: nenhuma aqui é rede conhecida. Não é parecer de advogado.",
+ "paulista": [
+  {
+   "indice": 0,
+   "ramo": "banco",
+   "antes": "BANCO GAROA",
+   "nome": "BANCO KAFTA",
+   "muda": true,
+   "porque": "nome do Victor",
+   "fundo": "#5a1626",
+   "tinta": "#f3e4c4",
+   "simbolo": "fork"
+  },
+  {
+   "indice": 1,
+   "ramo": "banco",
+   "antes": "BANCO TAMANDUÁ",
+   "nome": "SÃO TOMÉ",
+   "muda": true,
+   "porque": "nome do Victor",
+   "fundo": "#5b2a86",
+   "tinta": "#ffffff",
+   "simbolo": "glasses"
+  },
+  {
+   "indice": 2,
+   "ramo": "banco",
+   "antes": "COFRE PAULISTA",
+   "nome": "TEDESCO",
+   "muda": true,
+   "porque": "nome do Victor",
+   "fundo": "#123c2a",
+   "tinta": "#e0ae2c",
+   "simbolo": "coin"
+  },
+  {
+   "indice": 3,
+   "ramo": "banco",
+   "antes": "BANCO CAPIVARA",
+   "nome": "IOWNU",
+   "muda": true,
+   "porque": "nome do Victor",
+   "fundo": "#101210",
+   "tinta": "#b8f02c",
+   "simbolo": "key"
+  },
+  {
+   "indice": 4,
+   "ramo": "bar ou restaurante",
+   "antes": "BAR DO ZÉ GAROA",
+   "nome": "BAR TRÁS-OS-MONTES",
+   "muda": true,
+   "porque": "boteco paulistano é de português, com nome de lá",
+   "fundo": "#151515",
+   "tinta": "#ffb52e",
+   "simbolo": "glass"
+  },
+  {
+   "indice": 5,
+   "ramo": "bar ou restaurante",
+   "antes": "PADOCA TRÊS ESPIGAS",
+   "nome": "PANIFICADORA TRÊS ESPIGAS",
+   "muda": true,
+   "porque": "na placa é panificadora; padoca é na boca",
+   "fundo": "#f3e3c0",
+   "tinta": "#7a3b12",
+   "simbolo": "wheat"
+  },
+  {
+   "indice": 6,
+   "ramo": "bar ou restaurante",
+   "antes": "CANTINA NONNA BRISA",
+   "nome": "CANTINA AVELLINO",
+   "muda": true,
+   "porque": "cantina de verdade leva nome de cidade do sul da Itália",
+   "fundo": "#12351f",
+   "tinta": "#f4efe2",
+   "simbolo": "fork"
+  },
+  {
+   "indice": 7,
+   "ramo": "bar ou restaurante",
+   "antes": "PF DO ESPIGÃO",
+   "nome": "PRATO FUNDO",
+   "muda": true,
+   "porque": "curto e com fome",
+   "fundo": "#c7401f",
+   "tinta": "#fff3d6",
+   "simbolo": "plate"
+  },
+  {
+   "indice": 8,
+   "ramo": "farmácia",
+   "antes": "FARMÁCIA PÍLULA DOURADA",
+   "nome": "DROGARIA ARAÇÁ",
+   "muda": true,
+   "porque": "fruta e bairro antigo, sem trocadilho",
+   "fundo": "#f6f6f2",
+   "tinta": "#6a2fb5",
+   "simbolo": "pill"
+  },
+  {
+   "indice": 9,
+   "ramo": "farmácia",
+   "antes": "DROGARIA SARA CURA",
+   "nome": "DROGARIA SARACURA",
+   "muda": true,
+   "porque": "sara e cura estavam ali o tempo todo: é o córrego que passa embaixo do Bixiga",
+   "fundo": "#0c8c86",
+   "tinta": "#ffffff",
+   "simbolo": "cross"
+  },
+  {
+   "indice": 10,
+   "ramo": "farmácia",
+   "antes": "FARMA JÁ PASSA",
+   "nome": "FARMA JÁ PASSA",
+   "muda": false,
+   "porque": "piada que funciona",
+   "fundo": "#ff7a1a",
+   "tinta": "#1c1c1c",
+   "simbolo": "pill"
+  },
+  {
+   "indice": 11,
+   "ramo": "farmácia",
+   "antes": "BOTICA DO TRIANON",
+   "nome": "BOTICA DO TRIANON",
+   "muda": false,
+   "porque": "nome de lugar",
+   "fundo": "#22304f",
+   "tinta": "#e8d9a8",
+   "simbolo": "leaf"
+  },
+  {
+   "indice": 12,
+   "ramo": "roupa",
+   "antes": "MALHA FINA",
+   "nome": "MALHA FINA",
+   "muda": false,
+   "porque": "roupa fina e Receita Federal, duas palavras",
+   "fundo": "#111111",
+   "tinta": "#f2f2f2",
+   "simbolo": "hanger"
+  },
+  {
+   "indice": 13,
+   "ramo": "roupa",
+   "antes": "ALFAIATARIA TRIANON",
+   "nome": "ALFAIATARIA MORENO & FILHO",
+   "muda": true,
+   "porque": "alfaiate assina o próprio nome",
+   "fundo": "#2b1d16",
+   "tinta": "#d9b77a",
+   "simbolo": "needle"
+  },
+  {
+   "indice": 14,
+   "ramo": "roupa",
+   "antes": "MODA GAROA",
+   "nome": "CASA ESTEVES",
+   "muda": true,
+   "porque": "a loja de roupa que a avó conhece",
+   "fundo": "#e9e2f5",
+   "tinta": "#4a2a7a",
+   "simbolo": "hanger"
+  },
+  {
+   "indice": 15,
+   "ramo": "roupa",
+   "antes": "BRECHÓ DA ESQUINA",
+   "nome": "BRECHÓ DA ESQUINA",
+   "muda": false,
+   "porque": "verdadeiro",
+   "fundo": "#f2c84b",
+   "tinta": "#3a1f4f",
+   "simbolo": "star"
+  },
+  {
+   "indice": 16,
+   "ramo": "loja geral",
+   "antes": "ALÔ PAULISTA TELECOM",
+   "nome": "LINHA CRUZADA",
+   "muda": true,
+   "porque": "operadora com nome de defeito, sem explicar",
+   "fundo": "#0f1c24",
+   "tinta": "#ff7b5a",
+   "simbolo": "wave"
+  },
+  {
+   "indice": 17,
+   "ramo": "loja geral",
+   "antes": "LIVRARIA TRAÇA FELIZ",
+   "nome": "LIVRARIA CONSOANTE",
+   "muda": true,
+   "porque": "sóbria; a traça ficou com o sebo da Augusta",
+   "fundo": "#f5efe0",
+   "tinta": "#8a2a1c",
+   "simbolo": "book"
+  },
+  {
+   "indice": 18,
+   "ramo": "loja geral",
+   "antes": "ÓTICA QUATRO OLHOS",
+   "nome": "ÓTICA LINCE",
+   "muda": true,
+   "porque": "Quatro Olhos é apelido de xingar criança",
+   "fundo": "#0e2a3a",
+   "tinta": "#7fe3ff",
+   "simbolo": "glasses"
+  },
+  {
+   "indice": 19,
+   "ramo": "loja geral",
+   "antes": "ELETRO FAÍSCA",
+   "nome": "ELETRO FAÍSCA",
+   "muda": false,
+   "porque": "bom nome de loja de rádio e fio",
+   "fundo": "#ffe12e",
+   "tinta": "#141414",
+   "simbolo": "bolt"
+  },
+  {
+   "indice": 20,
+   "ramo": "café ou doce",
+   "antes": "CAFÉ PINGADO & CIA",
+   "nome": "CAFÉ PINGADO",
+   "muda": true,
+   "porque": "sem o \"& Cia\"",
+   "fundo": "#3a2418",
+   "tinta": "#f1dfc2",
+   "simbolo": "cup"
+  },
+  {
+   "indice": 21,
+   "ramo": "café ou doce",
+   "antes": "CAFÉ COADO NA HORA",
+   "nome": "CAFÉ ALTA PAULISTA",
+   "muda": true,
+   "porque": "região do café no interior e a avenida mais alta da cidade",
+   "fundo": "#efe7d6",
+   "tinta": "#a8452a",
+   "simbolo": "cup"
+  },
+  {
+   "indice": 22,
+   "ramo": "café ou doce",
+   "antes": "DOCERIA QUINDIM",
+   "nome": "DOCERIA QUINDIM",
+   "muda": false,
+   "porque": "é o que vende",
+   "fundo": "#ffd23a",
+   "tinta": "#7a3a0c",
+   "simbolo": "sun"
+  },
+  {
+   "indice": 23,
+   "ramo": "café ou doce",
+   "antes": "BOMBOM DA SERRA",
+   "nome": "CHOCOLATES SERRA FRIA",
+   "muda": true,
+   "porque": "fábrica de cidade de inverno",
+   "fundo": "#4a2416",
+   "tinta": "#f3c9a0",
+   "simbolo": "heart"
+  },
+  {
+   "indice": 24,
+   "ramo": "lanchonete",
+   "antes": "BURGÃO 1891",
+   "nome": "GOLDEN RONALDS",
+   "muda": true,
+   "porque": "nome do Victor que nunca tinha entrado no jogo. Sem M, sem arco, sem palhaço, sem vermelho com amarelo",
+   "fundo": "#1d3b2a",
+   "tinta": "#f1c04a",
+   "simbolo": "burger"
+  },
+  {
+   "indice": 25,
+   "ramo": "lanchonete",
+   "antes": "X-TUDO PAULISTA",
+   "nome": "LANCHES ITACOLOMI",
+   "muda": true,
+   "porque": "lanchonete de esquina tem nome de rua ou de morro",
+   "fundo": "#ffe9a8",
+   "tinta": "#1f3a8a",
+   "simbolo": "burger"
+  },
+  {
+   "indice": 26,
+   "ramo": "lanchonete",
+   "antes": "PASTEL DO BEXIGA",
+   "nome": "PASTELARIA TAKESHI",
+   "muda": true,
+   "porque": "pastel de feira em São Paulo é história japonesa",
+   "fundo": "#f4f0e6",
+   "tinta": "#0f7a4a",
+   "simbolo": "pastel"
+  },
+  {
+   "indice": 27,
+   "ramo": "lanchonete",
+   "antes": "COXINHA EXPRESS",
+   "nome": "TELEVISÃO DE CACHORRO",
+   "muda": true,
+   "porque": "é como se chama a máquina de frango; aqui virou a loja",
+   "fundo": "#ff8a1f",
+   "tinta": "#3a1606",
+   "simbolo": "drop"
+  },
+  {
+   "indice": 28,
+   "ramo": "serviços",
+   "antes": "CINE ESPIGÃO",
+   "nome": "CINE TROPICAL",
+   "muda": true,
+   "porque": "Espigão agora é carro",
+   "fundo": "#12121a",
+   "tinta": "#ff4fd8",
+   "simbolo": "reel"
+  },
+  {
+   "indice": 29,
+   "ramo": "serviços",
+   "antes": "ATLETA DE SOFÁ ESPORTES",
+   "nome": "CASA OLÍMPIO ESPORTES",
+   "muda": true,
+   "porque": "loja antiga de chuteira e troféu",
+   "fundo": "#0e1e12",
+   "tinta": "#c8ff3a",
+   "simbolo": "ball"
+  },
+  {
+   "indice": 30,
+   "ramo": "serviços",
+   "antes": "LOTÉRICA QUASE LÁ",
+   "nome": "LOTÉRICA QUASE LÁ",
+   "muda": false,
+   "porque": "todo mundo já disse",
+   "fundo": "#3a1a5c",
+   "tinta": "#ffe45a",
+   "simbolo": "clover"
+  },
+  {
+   "indice": 31,
+   "ramo": "serviços",
+   "antes": "PÓ DE ARROZ COSMÉTICOS",
+   "nome": "PERFUMARIA LILÁS",
+   "muda": true,
+   "porque": "pó de arroz carrega história de racismo no futebol",
+   "fundo": "#f7dfe6",
+   "tinta": "#8a1f4f",
+   "simbolo": "flower"
+  },
+  {
+   "indice": 32,
+   "ramo": "banco",
+   "antes": "BANCO DO TROCO",
+   "nome": "BANCO DO LATINO",
+   "muda": true,
+   "porque": "nome do Victor",
+   "fundo": "#b8502e",
+   "tinta": "#7fe0d4",
+   "simbolo": "star"
+  },
+  {
+   "indice": 33,
+   "ramo": "bar ou restaurante",
+   "antes": "BOTECO SALDO ZERO",
+   "nome": "BAR DO LUIZÃO",
+   "muda": true,
+   "porque": "existe um em cada bairro",
+   "fundo": "#2a1638",
+   "tinta": "#ffcf5a",
+   "simbolo": "glass"
+  },
+  {
+   "indice": 34,
+   "ramo": "farmácia",
+   "antes": "DROGARIA ATCHIM",
+   "nome": "DROGARIA PAMPLONA",
+   "muda": true,
+   "porque": "nome da rua",
+   "fundo": "#e9f6f2",
+   "tinta": "#c2452f",
+   "simbolo": "cross"
+  },
+  {
+   "indice": 35,
+   "ramo": "roupa",
+   "antes": "CAMISARIA VÃO LIVRE",
+   "nome": "CAMISARIA VÃO LIVRE",
+   "muda": false,
+   "porque": "vão da camisa e do museu",
+   "fundo": "#1a2a44",
+   "tinta": "#e9e3d2",
+   "simbolo": "hanger"
+  },
+  {
+   "indice": 36,
+   "ramo": "loja geral",
+   "antes": "PAPELARIA RASCUNHO",
+   "nome": "PAPELARIA RASCUNHO",
+   "muda": false,
+   "porque": "certo",
+   "fundo": "#fff4c9",
+   "tinta": "#23408f",
+   "simbolo": "book"
+  },
+  {
+   "indice": 37,
+   "ramo": "café ou doce",
+   "antes": "CAFÉ SEM AÇÚCAR",
+   "nome": "TORRA ESCURA",
+   "muda": true,
+   "porque": "cafeteria nova, duas palavras",
+   "fundo": "#1d1d1d",
+   "tinta": "#e8c9a0",
+   "simbolo": "cup"
+  },
+  {
+   "indice": 38,
+   "ramo": "lanchonete",
+   "antes": "ESFIHA ABERTA 24H",
+   "nome": "ESFIHA ABERTA 24H",
+   "muda": false,
+   "porque": "o melhor trocadilho da avenida",
+   "fundo": "#f6efe2",
+   "tinta": "#b0461f",
+   "simbolo": "sun"
+  },
+  {
+   "indice": 39,
+   "ramo": "serviços",
+   "antes": "ACADEMIA SEGUNDA EU COMEÇO",
+   "nome": "ACADEMIA SEGUNDA-FEIRA",
+   "muda": true,
+   "porque": "a promessa sem a frase inteira",
+   "fundo": "#101418",
+   "tinta": "#9dff5a",
+   "simbolo": "bolt"
+  },
+  {
+   "indice": 40,
+   "ramo": "banco",
+   "antes": "BANCO BOLETO FELIZ",
+   "nome": "BANCO TARIFÃO",
+   "muda": true,
+   "porque": "banco pequeno que já estava no atlas da Cidade",
+   "fundo": "#2b2f6b",
+   "tinta": "#ffd9a0",
+   "simbolo": "star"
+  },
+  {
+   "indice": 41,
+   "ramo": "bar ou restaurante",
+   "antes": "QUILO & PROSA",
+   "nome": "BALANÇA RESTAURANTE",
+   "muda": true,
+   "porque": "comida por quilo; \"& Prosa\" é nome de robô",
+   "fundo": "#e7f0dc",
+   "tinta": "#3a5a1f",
+   "simbolo": "plate"
+  },
+  {
+   "indice": 42,
+   "ramo": "farmácia",
+   "antes": "FARMÁCIA DOR DE COTOVELO",
+   "nome": "DROGARIA BELA CINTRA",
+   "muda": true,
+   "porque": "nome da rua",
+   "fundo": "#3b1f4a",
+   "tinta": "#ffd0e4",
+   "simbolo": "heart"
+  },
+  {
+   "indice": 43,
+   "ramo": "roupa",
+   "antes": "BAINHA PRONTA",
+   "nome": "BAINHA PRONTA",
+   "muda": false,
+   "porque": "é a placa que se vê",
+   "fundo": "#f3ede6",
+   "tinta": "#b5651d",
+   "simbolo": "needle"
+  },
+  {
+   "indice": 44,
+   "ramo": "loja geral",
+   "antes": "SEBO PÁGINA VIRADA",
+   "nome": "SEBO AURÉLIO",
+   "muda": true,
+   "porque": "sem página, sem virada",
+   "fundo": "#3a2a1c",
+   "tinta": "#e9d7a8",
+   "simbolo": "book"
+  },
+  {
+   "indice": 45,
+   "ramo": "café ou doce",
+   "antes": "BRIGADERIA COLHER DE PAU",
+   "nome": "DOCES DONA CELINA",
+   "muda": true,
+   "porque": "doceira tem nome",
+   "fundo": "#4b2a1a",
+   "tinta": "#ffd6e0",
+   "simbolo": "heart"
+  },
+  {
+   "indice": 46,
+   "ramo": "lanchonete",
+   "antes": "HOT DOG PRENSADÃO",
+   "nome": "DOG DO PAULINHO",
+   "muda": true,
+   "porque": "carrinho que virou loja",
+   "fundo": "#1f2f5a",
+   "tinta": "#ffe9b0",
+   "simbolo": "pastel"
+  },
+  {
+   "indice": 47,
+   "ramo": "serviços",
+   "antes": "BARBEARIA NAVALHA CEGA",
+   "nome": "SALÃO NÁPOLES",
+   "muda": true,
+   "porque": "barbeiro italiano dos anos 60",
+   "fundo": "#141414",
+   "tinta": "#d8c08a",
+   "simbolo": "needle"
+  },
+  {
+   "indice": 48,
+   "ramo": "banco",
+   "antes": "BANCO JACARANDÁ",
+   "nome": "BANCO JACARANDÁ",
+   "muda": false,
+   "porque": "pode ser banco de verdade",
+   "fundo": "#4a2b5e",
+   "tinta": "#f0e6d2",
+   "simbolo": "leaf"
+  },
+  {
+   "indice": 49,
+   "ramo": "bar ou restaurante",
+   "antes": "TEMAKERIA PEIXE FORA D'ÁGUA",
+   "nome": "KOMBU TEMAKERIA",
+   "muda": true,
+   "porque": "a alga do caldo",
+   "fundo": "#10282e",
+   "tinta": "#ff9f80",
+   "simbolo": "drop"
+  },
+  {
+   "indice": 50,
+   "ramo": "farmácia",
+   "antes": "FARMÁCIA SANA SANA",
+   "nome": "FARMÁCIA ARNICA",
+   "muda": true,
+   "porque": "homeopatia de bairro",
+   "fundo": "#fdf3d0",
+   "tinta": "#1f6b5a",
+   "simbolo": "leaf"
+  },
+  {
+   "indice": 51,
+   "ramo": "roupa",
+   "antes": "MEIA ESTAÇÃO MODAS",
+   "nome": "MEIA ESTAÇÃO MODAS",
+   "muda": false,
+   "porque": "é o tempo de São Paulo",
+   "fundo": "#c9d6c2",
+   "tinta": "#2a2a2a",
+   "simbolo": "hanger"
+  },
+  {
+   "indice": 52,
+   "ramo": "loja geral",
+   "antes": "TUDO A PREÇO DE BANANA",
+   "nome": "BOXXO",
+   "muda": true,
+   "porque": "nome do Victor que nunca tinha entrado. Cores nossas, sem vermelho com amarelo",
+   "fundo": "#3a1f6b",
+   "tinta": "#ffb14a",
+   "simbolo": "bolt"
+  },
+  {
+   "indice": 53,
+   "ramo": "café ou doce",
+   "antes": "SORVETERIA FRIO NA BARRIGA",
+   "nome": "SORVETERIA NEVASCA",
+   "muda": true,
+   "porque": "frio, direto",
+   "fundo": "#dff3f6",
+   "tinta": "#d4477a",
+   "simbolo": "sun"
+  },
+  {
+   "indice": 54,
+   "ramo": "lanchonete",
+   "antes": "AÇAÍ DA LADEIRA",
+   "nome": "AÇAÍ MARAJÓ",
+   "muda": true,
+   "porque": "vem de lá",
+   "fundo": "#2c0f3a",
+   "tinta": "#d7f06a",
+   "simbolo": "drop"
+  },
+  {
+   "indice": 55,
+   "ramo": "serviços",
+   "antes": "CHAVEIRO ABRE-TE SÉSAMO",
+   "nome": "CHAVEIRO ABRE-TE SÉSAMO",
+   "muda": false,
+   "porque": "chaveiro pode",
+   "fundo": "#e8e2d2",
+   "tinta": "#7a1f1f",
+   "simbolo": "key"
+  }
+ ],
+ "augusta": [
+  {
+   "indice": 0,
+   "ramo": "boteco",
+   "antes": "Bar do Tio Nércio",
+   "nome": "Bar do Tio Nércio",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#b3271e",
+   "tinta": "#fff2c8",
+   "fonte": "lobster",
+   "desenho": 1
+  },
+  {
+   "indice": 1,
+   "ramo": "boteco",
+   "antes": "Boteco Meia-Dúzia",
+   "nome": "Bar Meia Dúzia",
+   "muda": true,
+   "porque": "sem hífen e sem \"boteco\": boteco não se chama de boteco",
+   "fundo": "#1d5a3a",
+   "tinta": "#ffe27a",
+   "fonte": "alfa",
+   "desenho": 2
+  },
+  {
+   "indice": 2,
+   "ramo": "boteco",
+   "antes": "Bar Pé de Pano",
+   "nome": "Bar Quixadá",
+   "muda": true,
+   "porque": "bar com a cidade do dono",
+   "fundo": "#e9b51f",
+   "tinta": "#5a1410",
+   "fonte": "shrikhand",
+   "desenho": 1
+  },
+  {
+   "indice": 3,
+   "ramo": "bar",
+   "antes": "VISCONDE",
+   "nome": "VISCONDE",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#141216",
+   "tinta": "#ff5a86",
+   "fonte": "monoton",
+   "desenho": 4
+  },
+  {
+   "indice": 4,
+   "ramo": "bar",
+   "antes": "Bar Última Lombada",
+   "nome": "Bar Lombada",
+   "muda": true,
+   "porque": "uma palavra a menos",
+   "fundo": "#20304a",
+   "tinta": "#ffd9a0",
+   "fonte": "bungee",
+   "desenho": 2
+  },
+  {
+   "indice": 5,
+   "ramo": "bar",
+   "antes": "INFERNINHO DE BOLSO",
+   "nome": "INFERNINHO DE BOLSO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#1a0d12",
+   "tinta": "#ff8a3c",
+   "fonte": "bebas",
+   "desenho": 4
+  },
+  {
+   "indice": 6,
+   "ramo": "cafe",
+   "antes": "Café Dona Garoa",
+   "nome": "Café Catuaí",
+   "muda": true,
+   "porque": "variedade de café",
+   "fundo": "#efe4cd",
+   "tinta": "#5a3018",
+   "fonte": "abril",
+   "desenho": 2
+  },
+  {
+   "indice": 7,
+   "ramo": "cafe",
+   "antes": "coado & torto",
+   "nome": "coador",
+   "muda": true,
+   "porque": "cafeteria nova escreve pequeno e curto",
+   "fundo": "#2f4a42",
+   "tinta": "#f3e6c8",
+   "fonte": "righteous",
+   "desenho": 0
+  },
+  {
+   "indice": 8,
+   "ramo": "padaria",
+   "antes": "Panificadora Nova Aurorinha",
+   "nome": "Panificadora Flor da Augusta",
+   "muda": true,
+   "porque": "como se batizava nos anos 60",
+   "fundo": "#f3d98a",
+   "tinta": "#8a2318",
+   "fonte": "lobster",
+   "desenho": 1
+  },
+  {
+   "indice": 9,
+   "ramo": "roupa",
+   "antes": "MARESIA NENHUMA",
+   "nome": "RUA DE BAIXO",
+   "muda": true,
+   "porque": "Maresia é marca de surfe de verdade",
+   "fundo": "#101010",
+   "tinta": "#f2f2ee",
+   "fonte": "anton",
+   "desenho": 0
+  },
+  {
+   "indice": 10,
+   "ramo": "roupa",
+   "antes": "Alfazema 77",
+   "nome": "Alfazema 77",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#e6cdd2",
+   "tinta": "#4a2036",
+   "fonte": "abril",
+   "desenho": 0
+  },
+  {
+   "indice": 11,
+   "ramo": "roupa",
+   "antes": "TRAPO NOBRE",
+   "nome": "TRAPO",
+   "muda": true,
+   "porque": "loja cara com nome barato",
+   "fundo": "#d9d3c4",
+   "tinta": "#1c1c1c",
+   "fonte": "bebas",
+   "desenho": 2
+  },
+  {
+   "indice": 12,
+   "ramo": "mercado",
+   "antes": "Mercadinho Boa Prosa",
+   "nome": "Mercado Irmãos Tanaka",
+   "muda": true,
+   "porque": "família na placa",
+   "fundo": "#1c7a44",
+   "tinta": "#fff6d8",
+   "fonte": "alfa",
+   "desenho": 1
+  },
+  {
+   "indice": 13,
+   "ramo": "mercado",
+   "antes": "EMPÓRIO 24 E POUCO",
+   "nome": "EMPÓRIO 24 E POUCO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#e4572e",
+   "tinta": "#fffbe8",
+   "fonte": "anton",
+   "desenho": 3
+  },
+  {
+   "indice": 14,
+   "ramo": "papelaria",
+   "antes": "Papelaria Borrão",
+   "nome": "Papelaria Borrão",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#f4e04d",
+   "tinta": "#1f3b8a",
+   "fonte": "righteous",
+   "desenho": 1
+  },
+  {
+   "indice": 15,
+   "ramo": "papelaria",
+   "antes": "Xerox do Seu Abílio",
+   "nome": "Xerox do Seu Abílio",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#f2f2ee",
+   "tinta": "#b8202a",
+   "fonte": "bebas",
+   "desenho": 1
+  },
+  {
+   "indice": 16,
+   "ramo": "chaveiro",
+   "antes": "CHAVEIRO GIRA-MUNDO",
+   "nome": "CHAVEIRO GIRA-MUNDO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#ffd400",
+   "tinta": "#141414",
+   "fonte": "anton",
+   "desenho": 3
+  },
+  {
+   "indice": 17,
+   "ramo": "barbearia",
+   "antes": "Barbearia Dois Bigodes",
+   "nome": "Barbearia Calabrês",
+   "muda": true,
+   "porque": "todo mundo é barbearia de bigode",
+   "fundo": "#18222c",
+   "tinta": "#e8d2a0",
+   "fonte": "limelight",
+   "desenho": 2
+  },
+  {
+   "indice": 18,
+   "ramo": "barbearia",
+   "antes": "Navalha & Prosa",
+   "nome": "Salão Ideal",
+   "muda": true,
+   "porque": "anos 70, espelho fumê",
+   "fundo": "#6a1a1a",
+   "tinta": "#f4e6cc",
+   "fonte": "abril",
+   "desenho": 2
+  },
+  {
+   "indice": 19,
+   "ramo": "salao",
+   "antes": "Salão Cachos Soltos",
+   "nome": "Salão da Neide",
+   "muda": true,
+   "porque": "cabeleireira tem nome",
+   "fundo": "#8a3a78",
+   "tinta": "#ffe4f2",
+   "fonte": "shrikhand",
+   "desenho": 0
+  },
+  {
+   "indice": 20,
+   "ramo": "salao",
+   "antes": "STUDIO MADEIXA",
+   "nome": "STUDIO MADEIXA",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#f1ece6",
+   "tinta": "#20201f",
+   "fonte": "limelight",
+   "desenho": 0
+  },
+  {
+   "indice": 21,
+   "ramo": "livraria",
+   "antes": "Livraria Orelha de Livro",
+   "nome": "Livraria Colofão",
+   "muda": true,
+   "porque": "quem é do ramo sorri",
+   "fundo": "#234a40",
+   "tinta": "#f1e6c8",
+   "fonte": "abril",
+   "desenho": 2
+  },
+  {
+   "indice": 22,
+   "ramo": "livraria",
+   "antes": "SEBO TRAÇA GORDA",
+   "nome": "SEBO TRAÇA GORDA",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#d8a13a",
+   "tinta": "#2a1a12",
+   "fonte": "alfa",
+   "desenho": 2
+  },
+  {
+   "indice": 23,
+   "ramo": "restaurante",
+   "antes": "Cantina Tia Zuleika",
+   "nome": "Cantina Tia Zuleika",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#7a1a1a",
+   "tinta": "#ffe9c0",
+   "fonte": "lobster",
+   "desenho": 2
+  },
+  {
+   "indice": 24,
+   "ramo": "restaurante",
+   "antes": "LADEIRA GRILL",
+   "nome": "CHURRASCARIA LADEIRA",
+   "muda": true,
+   "porque": "a rua é uma ladeira",
+   "fundo": "#1a1a1a",
+   "tinta": "#ff9a3c",
+   "fonte": "bungee",
+   "desenho": 1
+  },
+  {
+   "indice": 25,
+   "ramo": "restaurante",
+   "antes": "Arroz de Terça",
+   "nome": "Restaurante Virado",
+   "muda": true,
+   "porque": "virado à paulista, prato de segunda",
+   "fundo": "#f0e8d4",
+   "tinta": "#2f5a34",
+   "fonte": "righteous",
+   "desenho": 0
+  },
+  {
+   "indice": 26,
+   "ramo": "lanchonete",
+   "antes": "LANCHES RECREIO",
+   "nome": "LANCHES RECREIO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#f2c21a",
+   "tinta": "#c01f1f",
+   "fonte": "alfa",
+   "desenho": 1
+  },
+  {
+   "indice": 27,
+   "ramo": "lanchonete",
+   "antes": "Esfiha do Beco",
+   "nome": "Esfiha do Beco",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#c4381e",
+   "tinta": "#fff4d6",
+   "fonte": "shrikhand",
+   "desenho": 1
+  },
+  {
+   "indice": 28,
+   "ramo": "lanchonete",
+   "antes": "PASTEL & CIA LTDA",
+   "nome": "PASTEL & CIA LTDA",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#1f4a9a",
+   "tinta": "#ffe14a",
+   "fonte": "bungee",
+   "desenho": 1
+  },
+  {
+   "indice": 29,
+   "ramo": "farmacia",
+   "antes": "Drogaria Sossego",
+   "nome": "Drogaria Sossego",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#0f8a6a",
+   "tinta": "#ffffff",
+   "fonte": "righteous",
+   "desenho": 1
+  },
+  {
+   "indice": 30,
+   "ramo": "farmacia",
+   "antes": "FARMA ESPINHAÇO",
+   "nome": "FARMÁCIA ANCHIETA",
+   "muda": true,
+   "porque": "nome de rua e de estrada",
+   "fundo": "#e8f4f2",
+   "tinta": "#0b5f8a",
+   "fonte": "anton",
+   "desenho": 1
+  },
+  {
+   "indice": 31,
+   "ramo": "otica",
+   "antes": "ÓTICA VISTA GROSSA",
+   "nome": "ÓTICA VISTA GROSSA",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#1c3a7a",
+   "tinta": "#f8f8f4",
+   "fonte": "bebas",
+   "desenho": 1
+  },
+  {
+   "indice": 32,
+   "ramo": "discos",
+   "antes": "LADO B DISCOS",
+   "nome": "LADO B DISCOS",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#151515",
+   "tinta": "#ffcf3a",
+   "fonte": "bungee",
+   "desenho": 4
+  },
+  {
+   "indice": 33,
+   "ramo": "discos",
+   "antes": "Agulha Torta",
+   "nome": "Discoteca Martins",
+   "muda": true,
+   "porque": "loja de disco de 1978",
+   "fundo": "#e4602e",
+   "tinta": "#1a1210",
+   "fonte": "shrikhand",
+   "desenho": 0
+  },
+  {
+   "indice": 34,
+   "ramo": "instrumentos",
+   "antes": "MUSICAL SEMITOM",
+   "nome": "MUSICAL SEMITOM",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#22262e",
+   "tinta": "#f0d9a8",
+   "fonte": "limelight",
+   "desenho": 2
+  },
+  {
+   "indice": 35,
+   "ramo": "instrumentos",
+   "antes": "Casa do Trinca-Ferro",
+   "nome": "Casa do Trinca-Ferro",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#8a5a24",
+   "tinta": "#fff0cf",
+   "fonte": "abril",
+   "desenho": 1
+  },
+  {
+   "indice": 36,
+   "ramo": "tatuagem",
+   "antes": "AGULHA SANTA TATTOO",
+   "nome": "SANTA AGULHA",
+   "muda": true,
+   "porque": "sem a palavra do ramo",
+   "fundo": "#0f0f11",
+   "tinta": "#e83a4a",
+   "fonte": "anton",
+   "desenho": 4
+  },
+  {
+   "indice": 37,
+   "ramo": "tatuagem",
+   "antes": "Tinta & Destino",
+   "nome": "Tatuagem Caju",
+   "muda": true,
+   "porque": "apelido do tatuador",
+   "fundo": "#e8e0cf",
+   "tinta": "#16161a",
+   "fonte": "abril",
+   "desenho": 2
+  },
+  {
+   "indice": 38,
+   "ramo": "brecho",
+   "antes": "Brechó Vovó Era Punk",
+   "nome": "Brechó Vovó Era Punk",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#d43a7a",
+   "tinta": "#fff36a",
+   "fonte": "shrikhand",
+   "desenho": 3
+  },
+  {
+   "indice": 39,
+   "ramo": "brecho",
+   "antes": "OUTRA VIDA BRECHÓ",
+   "nome": "OUTRA VIDA BRECHÓ",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#3a6a62",
+   "tinta": "#ffd9a8",
+   "fonte": "righteous",
+   "desenho": 2
+  },
+  {
+   "indice": 40,
+   "ramo": "hotel",
+   "antes": "Hotel Palácio Novo",
+   "nome": "Hotel Palácio Novo",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#7a1f24",
+   "tinta": "#ffe6b0",
+   "fonte": "limelight",
+   "desenho": 2
+  },
+  {
+   "indice": 41,
+   "ramo": "hotel",
+   "antes": "HOTEL ATLÂNTIDA",
+   "nome": "HOTEL ATLÂNTIDA",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#1d2f52",
+   "tinta": "#ffd98a",
+   "fonte": "limelight",
+   "desenho": 2
+  },
+  {
+   "indice": 42,
+   "ramo": "galeria",
+   "antes": "GALERIA ZODÍACO",
+   "nome": "GALERIA ZODÍACO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#d8d0ba",
+   "tinta": "#7a2a1a",
+   "fonte": "righteous",
+   "desenho": 2
+  },
+  {
+   "indice": 43,
+   "ramo": "galeria",
+   "antes": "GALERIA MEIO-FIO",
+   "nome": "GALERIA MEIO-FIO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#20242a",
+   "tinta": "#ffb83a",
+   "fonte": "bungee",
+   "desenho": 4
+  },
+  {
+   "indice": 44,
+   "ramo": "estacionamento",
+   "antes": "ESTACIONAMENTO",
+   "nome": "ESTACIONAMENTO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#f2c500",
+   "tinta": "#15161a",
+   "fonte": "anton",
+   "desenho": 3
+  },
+  {
+   "indice": 45,
+   "ramo": "estacionamento",
+   "antes": "ESTACIONE AQUI 24H",
+   "nome": "ESTACIONE AQUI 24H",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#123f8a",
+   "tinta": "#ffffff",
+   "fonte": "anton",
+   "desenho": 1
+  },
+  {
+   "indice": 46,
+   "ramo": "boteco",
+   "antes": "Lanches Zé Penumbra",
+   "nome": "Lanches Dois Irmãos",
+   "muda": true,
+   "porque": "um para o balcão, outro para a chapa",
+   "fundo": "#f4efe0",
+   "tinta": "#a8201c",
+   "fonte": "lobster",
+   "desenho": 1
+  },
+  {
+   "indice": 47,
+   "ramo": "bar",
+   "antes": "Clube Asfalto",
+   "nome": "Clube Asfalto",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#2a1238",
+   "tinta": "#7af0d8",
+   "fonte": "monoton",
+   "desenho": 4
+  },
+  {
+   "indice": 48,
+   "ramo": "roupa",
+   "antes": "Costura Reta",
+   "nome": "Costura Reta",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#b9c4b0",
+   "tinta": "#26302a",
+   "fonte": "abril",
+   "desenho": 0
+  },
+  {
+   "indice": 49,
+   "ramo": "banco",
+   "antes": "Banco Kafta",
+   "nome": "Banco Kafta",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#5a1626",
+   "tinta": "#f3e4c4",
+   "fonte": "abril",
+   "desenho": 2
+  },
+  {
+   "indice": 50,
+   "ramo": "mercado",
+   "antes": "Quitanda Sol na Laje",
+   "nome": "Quitanda do Nélson",
+   "muda": true,
+   "porque": "quitanda tem dono",
+   "fundo": "#2f8a3a",
+   "tinta": "#ffe36a",
+   "fonte": "lobster",
+   "desenho": 1
+  },
+  {
+   "indice": 51,
+   "ramo": "livraria",
+   "antes": "PÁGINA SOLTA",
+   "nome": "FOLHA DE ROSTO",
+   "muda": true,
+   "porque": "mais seco",
+   "fundo": "#f0e9da",
+   "tinta": "#c0392b",
+   "fonte": "bebas",
+   "desenho": 0
+  },
+  {
+   "indice": 52,
+   "ramo": "banco",
+   "antes": "SÃO TOMÉ",
+   "nome": "SÃO TOMÉ",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#5b2a86",
+   "tinta": "#ffffff",
+   "fonte": "righteous",
+   "desenho": 0
+  },
+  {
+   "indice": 53,
+   "ramo": "banco",
+   "antes": "TEDESCO",
+   "nome": "TEDESCO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#123c2a",
+   "tinta": "#e0ae2c",
+   "fonte": "anton",
+   "desenho": 1
+  },
+  {
+   "indice": 54,
+   "ramo": "discos",
+   "antes": "33 ROTAÇÕES",
+   "nome": "33 ROTAÇÕES",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#c8c0ae",
+   "tinta": "#b02a20",
+   "fonte": "bungee",
+   "desenho": 2
+  },
+  {
+   "indice": 55,
+   "ramo": "banco",
+   "antes": "IOWNU",
+   "nome": "IOWNU",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#101210",
+   "tinta": "#b8f02c",
+   "fonte": "bungee",
+   "desenho": 0
+  },
+  {
+   "indice": 56,
+   "ramo": "banco",
+   "antes": "Banco do Latino",
+   "nome": "Banco do Latino",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#b8502e",
+   "tinta": "#7fe0d4",
+   "fonte": "shrikhand",
+   "desenho": 0
+  },
+  {
+   "indice": 57,
+   "ramo": "aviso",
+   "antes": "PUXE",
+   "nome": "PUXE",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#f4f4f0",
+   "tinta": "#1a1a1a",
+   "fonte": "anton",
+   "desenho": 0
+  },
+  {
+   "indice": 58,
+   "ramo": "aviso",
+   "antes": "ACEITAMOS CARTÃO",
+   "nome": "ACEITAMOS CARTÃO",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#f4f4f0",
+   "tinta": "#1f4a9a",
+   "fonte": "anton",
+   "desenho": 0
+  },
+  {
+   "indice": 59,
+   "ramo": "aviso",
+   "antes": "SEG A SÁB 9H ÀS 20H",
+   "nome": "SEG A SÁB 9H ÀS 20H",
+   "muda": false,
+   "porque": "fica",
+   "fundo": "#1a1a1a",
+   "tinta": "#f4f4f0",
+   "fonte": "anton",
+   "desenho": 0
+  }
+ ],
+ "produtos": [
+  {
+   "nome": "Itororó",
+   "o_que_e": "água mineral",
+   "onde_aparece": "garrafa, bar, mercado, geladeira",
+   "porque": "o córrego da cantiga, que corre embaixo da 23 de Maio"
+  },
+  {
+   "nome": "Cambuci",
+   "o_que_e": "cerveja pilsen",
+   "onde_aparece": "lata, garrafa de 600, guarda-sol, cadeira de bar",
+   "porque": "fruta da mata daqui e bairro"
+  },
+  {
+   "nome": "Madureira Preta",
+   "o_que_e": "cerveja escura",
+   "onde_aparece": "garrafa",
+   "porque": "malte tostado, rótulo antigo"
+  },
+  {
+   "nome": "Cola Bandeirante",
+   "o_que_e": "refrigerante de cola",
+   "onde_aparece": "lata, máquina, luminoso",
+   "porque": "tem em todo carrinho de lanche"
+  },
+  {
+   "nome": "Guaraci",
+   "o_que_e": "guaraná",
+   "onde_aparece": "lata, garrafa de vidro",
+   "porque": "sol, em tupi"
+  },
+  {
+   "nome": "Tubaína Ideal",
+   "o_que_e": "tubaína",
+   "onde_aparece": "garrafa de vidro",
+   "porque": "o refrigerante do interior"
+  },
+  {
+   "nome": "Pau-a-Pique",
+   "o_que_e": "cachaça",
+   "onde_aparece": "prateleira do bar",
+   "porque": "parede de barro, rótulo de barro"
+  },
+  {
+   "nome": "Plantão",
+   "o_que_e": "energético",
+   "onde_aparece": "lata no chão, caixa do mercado",
+   "porque": "de quem dobrou o turno"
+  },
+  {
+   "nome": "Três Marias",
+   "o_que_e": "café em pó",
+   "onde_aparece": "casa, padaria, anúncio pintado em muro",
+   "porque": "constelação no pacote"
+  },
+  {
+   "nome": "Rebouças",
+   "o_que_e": "biscoito água e sal",
+   "onde_aparece": "despensa, sala de espera",
+   "porque": "avenida e engenheiros"
+  },
+  {
+   "nome": "Vento Leste",
+   "o_que_e": "polvilho no saco",
+   "onde_aparece": "farol, praia, trem",
+   "porque": "o que vai no banco de trás"
+  },
+  {
+   "nome": "Tesouro",
+   "o_que_e": "chocolate em barra",
+   "onde_aparece": "banca, caixa do mercado",
+   "porque": "papel dourado"
+  },
+  {
+   "nome": "Panelaço",
+   "o_que_e": "macarrão instantâneo",
+   "onde_aparece": "kitnet, república, lixo",
+   "porque": "três minutos e barulho"
+  },
+  {
+   "nome": "Bom Pasto",
+   "o_que_e": "leite de caixinha",
+   "onde_aparece": "geladeira, café da manhã",
+   "porque": "fazenda no rótulo"
+  },
+  {
+   "nome": "Lavadeira",
+   "o_que_e": "sabão em pó",
+   "onde_aparece": "área de serviço",
+   "porque": "caixa azul no tanque"
+  },
+  {
+   "nome": "Pinho Velho",
+   "o_que_e": "desinfetante",
+   "onde_aparece": "portaria, banheiro de bar",
+   "porque": "o cheiro do corredor"
+  },
+  {
+   "nome": "Fulô",
+   "o_que_e": "sabonete",
+   "onde_aparece": "box, farmácia",
+   "porque": "flor dita em casa"
+  },
+  {
+   "nome": "Tatame",
+   "o_que_e": "chinelo de borracha",
+   "onde_aparece": "camelô, pé de quase todo mundo",
+   "porque": "tira e sola"
+  },
+  {
+   "nome": "Várzea Preta",
+   "o_que_e": "chuteira e tênis",
+   "onde_aparece": "vitrine, varal, fio de luz",
+   "porque": "preta, de couro, antiga"
+  },
+  {
+   "nome": "Jabuca",
+   "o_que_e": "celular",
+   "onde_aparece": "loja, mão do pedestre, anúncio",
+   "porque": "fruta que nasce no tronco. O símbolo é o galho com as frutas, nunca uma fruta mordida"
+  },
+  {
+   "nome": "Gás Alvorada",
+   "o_que_e": "botijão",
+   "onde_aparece": "cozinha, caminhão com música",
+   "porque": "chega cedo e acorda a rua"
+  },
+  {
+   "nome": "Petrogama",
+   "o_que_e": "posto de combustível",
+   "onde_aparece": "posto, lona, uniforme",
+   "porque": "sério, de estatal"
+  },
+  {
+   "nome": "Posto Trevo Novo",
+   "o_que_e": "posto de bandeira branca",
+   "onde_aparece": "posto, faixa de preço",
+   "porque": "o que é mais barato"
+  },
+  {
+   "nome": "Diário do Espigão",
+   "o_que_e": "jornal",
+   "onde_aparece": "banca, porta de prédio, chão",
+   "porque": "a avenida olhando para si"
+  },
+  {
+   "nome": "O Suplente",
+   "o_que_e": "jornal de esporte",
+   "onde_aparece": "banca, balcão de bar",
+   "porque": "quem escreve do banco de reservas"
+  },
+  {
+   "nome": "Expresso Jaguaré",
+   "o_que_e": "ônibus urbano",
+   "onde_aparece": "lataria, uniforme",
+   "porque": "bairro, como as viações"
+  },
+  {
+   "nome": "Transportadora Dois Vales",
+   "o_que_e": "caminhão de mudança",
+   "onde_aparece": "baú, doca",
+   "porque": "Paraíba e Ribeira"
+  },
+  {
+   "nome": "Guincho Bom Samaritano",
+   "o_que_e": "guincho",
+   "onde_aparece": "porta do caminhão, ímã de geladeira",
+   "porque": "socorro com fé e taxa"
+  }
+ ],
+ "apps": [
+  {
+   "nome": "Boobies",
+   "o_que_faz": "corrida",
+   "porque": "do Victor"
+  },
+  {
+   "nome": "MyFudi",
+   "o_que_faz": "entrega de comida",
+   "porque": "do Victor"
+  },
+  {
+   "nome": "Rio",
+   "o_que_faz": "loja e entrega",
+   "porque": "do Victor"
+  },
+  {
+   "nome": "Recado",
+   "o_que_faz": "mensagem e áudio",
+   "porque": "o que a gente manda, a palavra de antes"
+  },
+  {
+   "nome": "Baldeação",
+   "o_que_faz": "metrô, trem e ônibus",
+   "porque": "o verbo de todo dia"
+  },
+  {
+   "nome": "Por Onde",
+   "o_que_faz": "mapa e trânsito",
+   "porque": "a pergunta, sem interrogação"
+  },
+  {
+   "nome": "Magrela",
+   "o_que_faz": "bicicleta compartilhada",
+   "porque": "é como se chama a bicicleta"
+  },
+  {
+   "nome": "Zás",
+   "o_que_faz": "transferência na hora",
+   "porque": "mais rápido que dizer o CPF"
+  },
+  {
+   "nome": "Passa Adiante",
+   "o_que_faz": "coisa usada",
+   "porque": "sofá, geladeira, guitarra"
+  },
+  {
+   "nome": "Vitrola",
+   "o_que_faz": "música",
+   "porque": "também abre as rádios"
+  },
+  {
+   "nome": "Mural",
+   "o_que_faz": "fotos e vizinhos",
+   "porque": "a rede em que se posta foto da rua alagada"
+  },
+  {
+   "nome": "Pisca",
+   "o_que_faz": "vídeo curto",
+   "porque": "dura isso"
+  },
+  {
+   "nome": "Meia-Entrada",
+   "o_que_faz": "cinema, jogo e show",
+   "porque": "carteirinha não inclusa"
+  },
+  {
+   "nome": "Achei Vaga",
+   "o_que_faz": "estacionamento",
+   "porque": "otimista"
+  }
+ ],
+ "times": [
+  {
+   "nome": "Cortinas",
+   "cidade": "São Paulo",
+   "cores": "preto e branco",
+   "porque": "do Victor. Escudo com a cortina de teatro aberta"
+  },
+  {
+   "nome": "Coqueiros",
+   "cidade": "São Paulo",
+   "cores": "verde",
+   "porque": "do Victor. Escudo com um coqueiro"
+  },
+  {
+   "nome": "Colegial",
+   "cidade": "São Paulo",
+   "cores": "grená e cinza",
+   "porque": "nasceu num pátio de colégio, tem o estádio no alto do morro"
+  },
+  {
+   "nome": "Estivadores",
+   "cidade": "Santos",
+   "cores": "azul-petróleo e areia",
+   "porque": "time do porto; branco inteiro, não"
+  },
+  {
+   "nome": "Caravela",
+   "cidade": "São Paulo",
+   "cores": "vinho e azul",
+   "porque": "colônia portuguesa, bolinho no intervalo"
+  },
+  {
+   "nome": "Tecelão",
+   "cidade": "Mooca",
+   "cores": "cobre e preto",
+   "porque": "time de fábrica de tecido, campo pequeno e lotado"
+  },
+  {
+   "nome": "Ferroviários do Brás",
+   "cidade": "São Paulo",
+   "cores": "laranja e chumbo",
+   "porque": "campo ao lado da linha do trem"
+  },
+  {
+   "nome": "Bondinho",
+   "cidade": "Rio de Janeiro",
+   "cores": "amarelo e preto",
+   "porque": "o rival que vem de ônibus"
+  },
+  {
+   "nome": "Garimpo",
+   "cidade": "Belo Horizonte",
+   "cores": "ouro e marrom",
+   "porque": "torcida que canta sentada"
+  },
+  {
+   "nome": "Coxilha",
+   "cidade": "Porto Alegre",
+   "cores": "bege e verde-escuro",
+   "porque": "joga na lama e gosta"
+  }
+ ],
+ "radios": [
+  {
+   "nome": "Pista Local",
+   "toca": "notícia e trânsito",
+   "porque": "a marginal tem a expressa e a local; ela sempre está na local"
+  },
+  {
+   "nome": "Arquibancada",
+   "toca": "futebol o dia inteiro",
+   "porque": "narração, mesa-redonda e reclamação"
+  },
+  {
+   "nome": "Laje",
+   "toca": "funk e baile",
+   "porque": "vinheta com eco de telhado"
+  },
+  {
+   "nome": "Bordão",
+   "toca": "samba e pagode",
+   "porque": "a corda grossa do violão, e a frase repetida"
+  },
+  {
+   "nome": "Porteira",
+   "toca": "sertanejo",
+   "porque": "abre às cinco da manhã"
+  },
+  {
+   "nome": "Bueiro",
+   "toca": "rock e punk",
+   "porque": "cabo ruim, som bom"
+  },
+  {
+   "nome": "Concreto",
+   "toca": "rap",
+   "porque": "a cidade como base"
+  },
+  {
+   "nome": "Cobogó",
+   "toca": "MPB e bossa",
+   "porque": "o tijolo vazado que deixa passar o vento"
+  },
+  {
+   "nome": "Estrobo",
+   "toca": "eletrônica",
+   "porque": "só faz sentido depois da meia-noite"
+  },
+  {
+   "nome": "Vigília",
+   "toca": "louvor e música religiosa, tratada com respeito",
+   "porque": "coral, órgão e palavra"
+  },
+  {
+   "nome": "Goteira",
+   "toca": "lo-fi e jazz de madrugada",
+   "porque": "para dirigir na chuva"
+  },
+  {
+   "nome": "Névoa",
+   "toca": "cloud rap e autorais",
+   "porque": "lugar para as faixas do Victor, se ele quiser"
+  }
+ ]
+}
