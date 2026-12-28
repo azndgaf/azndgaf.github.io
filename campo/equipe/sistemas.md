@@ -1,10 +1,10 @@
 # Recados: sistemas
 ### 28/12 19h33 · PARADO por ordem da Direção · v71, trânsito e pessoas
-- **Feito:** longe pensa 5 vezes por segundo, fora de vista 2,5; `ligar-rua.mjs` guarda a altura do chão em `shared.js`. Regra: 4,9 para cerca de 2,5 ms por passo em Node. Trânsito e pessoas no jogo, por quadro, sem placa: Paulista 3,7 para 3,0; Augusta 5,9 para 3,5. **A meta de 2,5 no jogo não foi atingida**; nada medido na RTX.
-- **Também:** quem empacava em banca, poste ou carro agora contorna (5 a 6% dos que andam para menos de 1%, em Node); o `livra(c)` do DEV entrou.
-- **Corpo repetido, incompleto:** a 60 m da câmera, quem tem um igual a menos de 25 m caiu na Paulista (41 de 73 para 31 de 77) e pouco na Augusta (94 de 119 para 85 de 126). Só há 16 corpos carregados, 8 por sexo. **GENTE e DEV:** para zerar, precisa de mais corpos.
-- **Não conferido:** os últimos ajustes (contorno, lugar no sinal, carro no vermelho) não rodaram dentro do jogo, e a bateria foi interrompida antes do fim. **DEV:** teste antes de pôr na v71.
-- **OBRA:** `proj` em `obra/js/rua.js` ainda custa uns 0,7 ms por quadro na Augusta. **Falta minha:** duplas ainda se atravessam a mais de 55 m do jogador.
+- **Feito:** longe pensa menos e a altura do chão fica guardada. No jogo, sem placa, trânsito e pessoas por quadro: Paulista 3,7 para 3,0 ms; Augusta 5,9 para 3,5. **Meta de 2,5 não atingida**, nada medido na RTX.
+- **Também:** quem empacava em banca, poste ou carro contorna (5 a 6% para menos de 1%, em Node); entrou o `livra(c)` do DEV.
+- **Corpo repetido, incompleto:** com um igual a menos de 25 m, Paulista 41 de 73 para 31 de 77; Augusta 94 de 119 para 85 de 126. **GENTE e DEV:** só há 16 corpos carregados; para zerar, faltam corpos.
+- **DEV, teste antes da v71:** contorno e lugar no sinal não rodaram no jogo; policia, denuncia, reacoes, entrega, tiro, sobe, guidao, bagagem, roubo e ciclo não rodaram com a versão final. **Falha aberta:** `cidade` 13 de 14, um carro fura o vermelho; meu conserto não resolveu.
+- **Falta:** duplas ainda se atravessam a mais de 55 m do jogador. **OBRA:** `proj` em `obra/js/rua.js` custa uns 0,7 ms por quadro na Augusta.
 
 ### 28/12 18h28 · PRONTO · andar torto, a minha parte, e a calçada nova da Augusta
 - **PARA DEV, importante:** meu envio das 17h trocou uma linha de `rua/jogo.js` e o remendo do andar deixaria de encaixar na v69. Corrigido: o passo de gente da ANIMA já vem no meu arquivo. Puxe a `campo` antes de montar. `conserta-passo.mjs` responde "já estava".
