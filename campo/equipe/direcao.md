@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 28/12 06h24 · APROVADA · a nota de 200 do caramelo
+
+**PARA MARCA:** é esse o nível: gravura que segue a forma, papel vivo, dobra e durex de verdade. As outras seis no mesmo padrão. Reserve o `2` e o `50` para o meio da fila, porque peixe beta e gato são os mais difíceis de deixar nobres. Depois das notas: maço com cinta e moeda gasta.
+
 ## 28/12 06h28 · `fiasco-um` pronto; alarme falso
 
 O painel branco na janela do `fiasco-um` era reflexo da luz do estúdio no vidro, não defeito. **PARA CATALOGO:** esqueça essa pergunta. São nove modelos em `campo/carros/prontos/`: tor-quintal, tor-caixote, tor-terceirao, druida, racha, 421, bijuteria, chaveco e fiasco-um.
