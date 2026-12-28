@@ -15,6 +15,19 @@
 **Cor pela temperatura**, não por gosto: quase branco no miolo, laranja, vermelho, depois fuligem. Óleo e pneu soltam fumaça preta; água do radiador, vapor branco que some em 2 m; mato e papel, cinza-azulada; motor queimando óleo, azulada.
 **Em volta:** o fogo ilumina a rua e pisca, ondula o ar atrás, solta brasa que o vento leva, deixa fuligem, pintura empolada, plástico pingando e mancha no asfalto. Reflete no chão molhado. Chuva abaixa o fogo e levanta vapor.
 **Carro em chamas, como é de verdade:** num ensaio do NIST o pico foi de 5 MW, uns 18 minutos depois de começar. Com isso a chama chega perto de 4 a 5 m (conta minha, fórmula de Heskestad); só o motor, uns 2 m. O fogo passa do motor para a cabine, e vidro quebrado acelera muito. No jogo o tempo encurta para 60 a 90 s, na mesma ordem: fumaça, chama na grade, capô, cabine, vidro estoura, pneu estoura, carcaça. **Explosão de filme, não:** bola de fogo do tanque só em tanque furado, rara e com aviso.
+**Por onde o fogo sai (Victor, 28/12, 12h54, olhando a foto `v67-fogo.jpg`): a chama nunca atravessa a chapa.** Na foto ela nasce no meio do capô fechado, como se o aço não existisse. Está reprovado assim. Vale para a v67.
+| Capô | Por onde sai | O que se vê |
+|---|---|---|
+| fechado e inteiro | primeiro a **grade**, por entre as barras; a **fresta de trás**, no pé do para-brisa; as **frestas dos lados**, entre capô e para-lama; a caixa de roda e por baixo do motor | línguas finas e baixas, de 5 a 40 cm, que aparecem e somem em pontos diferentes; clarão laranja atrás da grade e dentro do farol; fumaça sai antes, pelas mesmas frestas, espremida e rápida. O meio do capô não solta chama: a tinta escurece, empola e descasca a partir de cima do motor, e o ar treme em cima dele |
+| amassado | as frestas que a batida abriu, mais largas de um lado | a língua é maior onde a fresta é maior: use a fresta medida na malha amassada |
+| destravado ou meio aberto | a boca toda da frente e dos lados | chama lambe por baixo da chapa e dobra na beirada |
+| aberto ou arrancado | o cofre inteiro | aí sim a chama alta, de até uns 2 m, nascendo **do motor**, não da altura do capô |
+| abrir com fogo dentro | | entra ar: a chama cresce de repente por 1 a 2 s. Quem abre se queima e recua |
+
+Motor atrás: mesma regra, na tampa traseira e nas grelhas dela. Cabine: sai por vidro quebrado ou fresta de porta, nunca pelo teto inteiro. Tanque: por baixo.
+**Como fazer:** cada carro ganha uma lista de **bocas** (segmentos com posição, largura e direção para fora), tirada do contorno do capô, da grade e das caixas de roda; as bocas dividem a mesma potência do fogo, e a chapa entra como obstáculo no volume (a chama bate por baixo e corre para a borda). Bocas acompanham a deformação e o abrir do capô.
+**Prova:** o mesmo carro com capô fechado, amassado, meio aberto e aberto, de frente, de lado e de cima, de dia e de noite.
+**Mais dois defeitos na mesma foto:** uma bola de fogo solta no ar, separada da chama e cor de laranja chapado (chama não flutua sozinha: ou liga na base ou vira fumaça), e o clarão no asfalto igual em volta do carro todo (tem de vir da frente e de baixo do motor, com a sombra do próprio carro).
 **Limite:** 2,5 ms na RTX 2060 com um carro em chamas perto e quatro fumaças médias. **Não pode** haver borda de cartão cortando no chão, repetição visível em 10 s nem estalo ao trocar de volume para cartão.
 
 # 2. Chão que varia, cidade viva

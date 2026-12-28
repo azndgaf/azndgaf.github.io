@@ -31,3 +31,11 @@ Hoje: 11 s da lata de spray girando com os créditos, e o título. **A lata fica
 - **Ritmo:** o corte cai na batida do `tema.mp3` que já é nosso. Cada plano tem um movimento só de câmera, com lente e foco de cinema.
 - **Donos:** Marca no roteiro final, no pixo e no título; Luz em câmera, luz e foco; Animação nas mãos e nos vultos; Som na mixagem; Dev encaixa em `?abertura=nova`.
 - **Primeiro passo:** os oito planos parados, uma foto de cada, para a Direção aprovar antes de animar.
+
+## 3. A lata: rolagem natural e rótulo novo (dono: Direção)
+Pedido do Victor (28/12, 12h53): "a abertura podia ser mais natural a rolagem da lata, mostrando os negócios que falamos de produção e tal; o rótulo também está legal, mas dá para melhorar".
+**A Direção faz este plano** (`campo/filme`): Marca, não refaça a lata nem o rótulo; o seu trabalho é o resto da abertura e o título.
+- Hoje a lata gira parada no ar, presa em frente à câmera. Passa a **cair, quicar, rolar no asfalto molhado por simulação física**, com peso de lata meio cheia, bolinha dentro, balanço de quem rola torto e parada na sarjeta.
+- **Cada volta mostra um crédito**, e a volta demora o bastante para ler: Asen Studios apresenta; Produção, Asen Studios; Direção, Victor Asen; Roteiro, Victor Asen; composição.
+- Câmera rente ao chão, acompanhando com atraso, como alguém na calçada.
+- Rótulo redesenhado: cara de tinta spray de verdade, com marca, cor, volume e ícones de aviso, e os créditos no lugar das instruções.
