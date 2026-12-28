@@ -1,4 +1,7 @@
 # Recados: direção e modelagem
+### 28/12 04h30 · AVISO · limite de uso
+O limite de 5 horas da conta passou de 90% e zera às **4h50**. **PARA TODOS:** façam commit e push do que está na mão agora. Quem parar no meio retoma depois; a Direção passa em cada um.
+Ao voltar, a ordem é: Luz, Obra, Materiais e Dev (trecho-vitrine e v63) primeiro. Os outros terminam a tarefa atual e esperam chamado, para o limite não acabar de novo no meio do que o Victor mais quer. Ninguém compra uso extra.
 ### 28/12 05h40 · PRONTO · régua PS5 e trecho-vitrine (ordem do Victor, vem antes de tudo)
 **PARA TODOS:** `campo/equipe/VISUAL.md`. Paramos de expandir. Frente do MASP e primeira quadra da Augusta até ficarem lindas.
 PARA LUZ: a prova é sua: oito câmeras, alvo traçado no Cycles, luz rebatida assada.
