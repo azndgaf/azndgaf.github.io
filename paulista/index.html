@@ -140,6 +140,7 @@ body.nohud .zap,body.nohud #ajuda,body.nohud #hud,body.nohud #dbg,body.nohud #be
 <div id="toast" role="status" aria-live="polite"></div>
 <button type="button" id="dica"><b>E</b>falar</button>
 <button type="button" id="dicaCarro"><b>F</b>entrar no carro</button>
+<div id="motorSup"></div>
 <div id="veloc" aria-live="off"><span id="velKm">0</span><small>km/h</small><em id="velMarcha">1</em><u id="velDer" style="display:block;text-decoration:none;font-size:15px;opacity:.85"></u><i><b id="velRpm"></b></i></div>
 <div id="fala" role="group" aria-label="Falar com a pessoa"></div>
 <div id="legenda" role="status" aria-live="polite"></div>
@@ -192,7 +193,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=62"></script>
+<script type="module" src="js/main.js?v=63"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -208,7 +209,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 62;
+window.__VERSAO__ = 63;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

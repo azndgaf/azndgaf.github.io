@@ -1,0 +1,991 @@
+{
+ "cofre/aluminio": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal059C"
+  ],
+  "metros": [
+   0.22,
+   0.22
+  ],
+  "script": "atlas.py"
+ },
+ "cofre/chapa": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal049C"
+  ],
+  "metros": [
+   0.4,
+   0.4
+  ],
+  "script": "atlas.py"
+ },
+ "cofre/escape": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal056C"
+  ],
+  "metros": [
+   0.35,
+   0.35
+  ],
+  "script": "atlas.py"
+ },
+ "cofre/radiador": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.06,
+   0.06
+  ],
+  "script": "atlas.py"
+ },
+ "lente/farol": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "script": "lentes.py"
+ },
+ "lente/gomo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.08,
+   0.08
+  ],
+  "script": "lentes.py"
+ },
+ "lente/prisma": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.048,
+   0.04988
+  ],
+  "script": "lentes.py"
+ },
+ "lente/ranhura": {
+  "arquivos": [
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.12,
+   0.12
+  ],
+  "script": "lentes.py"
+ },
+ "mascara/mascaras_a": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   1.0,
+   1.0
+  ],
+  "script": "mascaras.py"
+ },
+ "mascara/mascaras_b": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   0.5,
+   0.5
+  ],
+  "script": "mascaras.py"
+ },
+ "mascara/mascaras_c": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   0.8,
+   0.8
+  ],
+  "script": "mascaras.py"
+ },
+ "metal/disco_enferrujado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal009",
+   "ambientcg:Rust006"
+  ],
+  "metros": [
+   0.56549,
+   0.056
+  ],
+  "script": "fotos.py"
+ },
+ "metal/disco_riscado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal009",
+   "ambientcg:Rust006"
+  ],
+  "metros": [
+   0.56549,
+   0.056
+  ],
+  "script": "fotos.py"
+ },
+ "metal/ferrugem": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Rust006"
+  ],
+  "metros": [
+   0.35,
+   0.35
+  ],
+  "script": "fotos.py"
+ },
+ "metal/fundido": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal059C",
+   "ambientcg:Rust006"
+  ],
+  "metros": [
+   0.18,
+   0.18
+  ],
+  "script": "fotos.py"
+ },
+ "metal/liga": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal049C"
+  ],
+  "metros": [
+   0.4,
+   0.4
+  ],
+  "script": "fotos.py"
+ },
+ "metal/liga_usinada": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal009"
+  ],
+  "metros": [
+   0.46,
+   0.46
+  ],
+  "repete": false,
+  "script": "fotos.py"
+ },
+ "metal/roda_aco": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal053B"
+  ],
+  "metros": [
+   0.45,
+   0.45
+  ],
+  "script": "fotos.py"
+ },
+ "painel/painel_2000": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "painel/painel_2014": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "painel/painel_2026": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "painel/painel_70": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "painel/painel_80": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "pintura/casca": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "nota": "normal exagerada; o shader usa força 0,02 a 0,05",
+  "script": "mascaras.py"
+ },
+ "pintura/flocos": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   0.08,
+   0.08
+  ],
+  "script": "mascaras.py"
+ },
+ "placa/base_cinza": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.4,
+   0.13
+  ],
+  "repete": false,
+  "script": "placa.py"
+ },
+ "placa/base_mercosul": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.4,
+   0.13
+  ],
+  "repete": false,
+  "script": "placa.py"
+ },
+ "placa/placas_cinza": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "colunas": 2,
+  "linhas": 4,
+  "metros": [
+   0.8,
+   0.52
+  ],
+  "repete": false,
+  "script": "placa.py",
+  "sequencias": [
+   "LM7-9018",
+   "FE0-9650",
+   "XZ0-8185",
+   "DD1-3490",
+   "DW6-0863",
+   "JP4-8184",
+   "ED5-1153",
+   "JB4-0042"
+  ]
+ },
+ "placa/placas_mercosul": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "colunas": 2,
+  "linhas": 4,
+  "metros": [
+   0.8,
+   0.52
+  ],
+  "repete": false,
+  "script": "placa.py",
+  "sequencias": [
+   "WRM2HA0",
+   "KRS3KN0",
+   "WBB1FT0",
+   "URG2JW6",
+   "KXY6ND9",
+   "HTP3FK7",
+   "KLX2XC7",
+   "DTE7BX5"
+  ]
+ },
+ "plastico/borracha": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Rubber004"
+  ],
+  "metros": [
+   0.3,
+   0.3
+  ],
+  "script": "fotos.py"
+ },
+ "plastico/painel_areia": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic004"
+  ],
+  "metros": [
+   0.075,
+   0.075
+  ],
+  "script": "fotos.py"
+ },
+ "plastico/painel_couro": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic004"
+  ],
+  "metros": [
+   0.16,
+   0.16
+  ],
+  "script": "fotos.py"
+ },
+ "plastico/parachoque_desbotado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic018B",
+   "ambientcg:Plastic012A"
+  ],
+  "metros": [
+   0.75,
+   0.75
+  ],
+  "script": "fotos.py"
+ },
+ "plastico/parachoque_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic012A"
+  ],
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "script": "fotos.py"
+ },
+ "plastico/preto_brilhante": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic003"
+  ],
+  "metros": [
+   0.4,
+   0.4
+  ],
+  "script": "fotos.py"
+ },
+ "plastico/soft_touch": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic011"
+  ],
+  "metros": [
+   0.3,
+   0.3
+  ],
+  "script": "fotos.py"
+ },
+ "pneu/banda_comum_gasto": {
+  "altura_m": 0.002964,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "comum",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "metros": [
+   1.82,
+   0.15
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_comum_novo": {
+  "altura_m": 0.0078,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "comum",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "metros": [
+   1.82,
+   0.15
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_esportivo_gasto": {
+  "altura_m": 0.002964,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "esportivo",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "metros": [
+   1.98,
+   0.185
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_esportivo_novo": {
+  "altura_m": 0.0078,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "esportivo",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "metros": [
+   1.98,
+   0.185
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_misto_gasto": {
+  "altura_m": 0.0039900000000000005,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "misto",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "metros": [
+   2.33,
+   0.215
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_misto_novo": {
+  "altura_m": 0.0105,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "misto",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "metros": [
+   2.33,
+   0.215
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/lateral_175_70_r13_gasto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "marca": "MARIMBONDO",
+  "medida": "175/70 R13",
+  "metros": [
+   1.43571,
+   0.117
+  ],
+  "raio_talao_m": 0.17,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_175_70_r13_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "marca": "MARIMBONDO",
+  "medida": "175/70 R13",
+  "metros": [
+   1.43571,
+   0.117
+  ],
+  "raio_talao_m": 0.17,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_185_60_r15_gasto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "marca": "MARIMBONDO",
+  "medida": "185/60 R15",
+  "metros": [
+   1.56137,
+   0.107
+  ],
+  "raio_talao_m": 0.195,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_185_60_r15_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "marca": "MARIMBONDO",
+  "medida": "185/60 R15",
+  "metros": [
+   1.56137,
+   0.107
+  ],
+  "raio_talao_m": 0.195,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_205_55_r16_gasto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "marca": "TATURANA",
+  "medida": "205/55 R16",
+  "metros": [
+   1.64619,
+   0.108
+  ],
+  "raio_talao_m": 0.208,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_205_55_r16_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "marca": "TATURANA",
+  "medida": "205/55 R16",
+  "metros": [
+   1.64619,
+   0.108
+  ],
+  "raio_talao_m": 0.208,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_265_65_r17_gasto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "marca": "JAGUNÇO",
+  "medida": "265/65 R17",
+  "metros": [
+   1.90695,
+   0.165
+  ],
+  "raio_talao_m": 0.221,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_265_65_r17_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
+  "marca": "JAGUNÇO",
+  "medida": "265/65 R17",
+  "metros": [
+   1.90695,
+   0.165
+  ],
+  "raio_talao_m": 0.221,
+  "script": "pneu.py"
+ },
+ "rua/asfalto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Asphalt025C",
+   "ambientcg:Asphalt031"
+  ],
+  "metros": [
+   2.0,
+   2.0
+  ],
+  "script": "fotos.py"
+ },
+ "tecido/carpete": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Carpet012"
+  ],
+  "metros": [
+   0.22,
+   0.22
+  ],
+  "script": "fotos.py"
+ },
+ "tecido/couro_liso": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Leather037",
+   "ambientcg:Leather026"
+  ],
+  "metros": [
+   0.2,
+   0.2
+  ],
+  "script": "fotos.py",
+  "sheen": [
+   0.0,
+   0.5
+  ]
+ },
+ "tecido/couro_perfurado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Leather037"
+  ],
+  "metros": [
+   0.13,
+   0.13
+  ],
+  "script": "fotos.py",
+  "sheen": [
+   0.0,
+   0.5
+  ]
+ },
+ "tecido/forro": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Fabric086"
+  ],
+  "metros": [
+   0.16,
+   0.16
+  ],
+  "script": "fotos.py"
+ },
+ "tecido/malha_preta": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Fabric070"
+  ],
+  "metros": [
+   0.085,
+   0.085
+  ],
+  "script": "fotos.py",
+  "sheen": [
+   0.22,
+   0.55
+  ]
+ },
+ "tecido/pontilhado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Fabric061"
+  ],
+  "metros": [
+   0.2,
+   0.2
+  ],
+  "script": "fotos.py",
+  "sheen": [
+   0.25,
+   0.6
+  ]
+ },
+ "tecido/veludo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "medida",
+  "foto": [
+   "polyhaven:velour_velvet"
+  ],
+  "metros": [
+   0.28423,
+   0.28423
+  ],
+  "script": "fotos.py",
+  "sheen": [
+   0.9,
+   0.45
+  ]
+ },
+ "tecido/xadrez": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "medida",
+  "foto": [
+   "polyhaven:wool_boucle"
+  ],
+  "metros": [
+   0.31478,
+   0.31478
+  ],
+  "script": "fotos.py",
+  "sheen": [
+   0.3,
+   0.6
+  ]
+ },
+ "tela/multimidia_2014": {
+  "arquivos": [
+   "dia",
+   "noite"
+  ],
+  "metros": [
+   0.21,
+   0.112
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "tela/multimidia_2026": {
+  "arquivos": [
+   "dia",
+   "noite"
+  ],
+  "metros": [
+   0.21,
+   0.112
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "tela/radio_2000": {
+  "arquivos": [
+   "dia",
+   "noite"
+  ],
+  "metros": [
+   0.092,
+   0.018
+  ],
+  "repete": false,
+  "script": "painel.py"
+ }
+}

@@ -1,1 +1,619 @@
-[{"id":"fiat-uno","tipo":0,"len":3.69,"larg":1.82,"alt":1.46,"ficha":{"larg":1.55,"alt":1.45},"tris":[23388,10980,4291,907],"autor":"subishi","autor_url":"https://sketchfab.com/subishi","origem":"https://sketchfab.com/3d-models/f5e38b26c0af4ef2ab2f4c4b2e5aad5c","obra":"fiat uno - Turbo ie 1995","licenca":"CC BY 4.0","rodas":[[1.102,0.29,-0.706,0.29],[1.102,0.29,0.706,0.29],[-1.285,0.29,-0.706,0.29],[-1.285,0.29,0.706,0.29]]},{"id":"honda-civic","tipo":0,"len":4.07,"larg":1.79,"alt":1.32,"ficha":{"larg":1.7,"alt":1.35},"tris":[18193,11074,3771,896],"autor":"rifdanzz","autor_url":"https://sketchfab.com/rifdanzz","origem":"https://sketchfab.com/3d-models/f81da34570b145deb463fa091604d251","obra":"1991 Honda Civic EG6","licenca":"CC BY 4.0","rodas":[[1.25,0.287,-0.727,0.287],[1.25,0.287,0.727,0.287],[-1.318,0.287,-0.723,0.287],[-1.318,0.287,0.723,0.287]]},{"id":"hyundai-hb20","tipo":0,"len":3.9,"larg":1.84,"alt":1.57,"ficha":{"larg":1.68,"alt":1.47},"tris":[29393,16133,4077,1063],"autor":"Nieve5677","autor_url":"https://sketchfab.com/niev","origem":"https://sketchfab.com/3d-models/30ae986eac7b4e7d8d4980d41c189735","obra":"Hyundai HB20","licenca":"CC BY 4.0","rodas":[[1.183,0.309,-0.701,0.309],[1.183,0.309,0.701,0.309],[-1.353,0.309,-0.711,0.309],[-1.353,0.309,0.711,0.309]],"banco":[-0.05,0.47,-0.36]},{"id":"vw-voyage","tipo":1,"len":4.21,"larg":1.9,"alt":1.41,"ficha":{"larg":1.6,"alt":1.36},"tris":[35367,18830,3957,892],"autor":"lael.eugenio","autor_url":"https://sketchfab.com/lael.eugenio","origem":"https://sketchfab.com/3d-models/d5527fb1aff24ba0bc785370ffb14fba","obra":"Voyage GL 1.8","licenca":"CC BY 4.0","rodas":[[1.248,0.291,-0.724,0.291],[1.248,0.291,0.724,0.291],[-1.18,0.291,-0.738,0.291],[-1.18,0.291,0.738,0.291]]},{"id":"renault-logan","tipo":1,"len":4.25,"larg":2.03,"alt":1.59,"ficha":{"larg":1.74,"alt":1.53},"tris":[34223,21600,3990,888],"autor":"tiunov.se","autor_url":"https://sketchfab.com/tiunov.se","origem":"https://sketchfab.com/3d-models/f5ae16799df040d88ad155fb3fc7aacb","obra":"Renault Logan","licenca":"CC BY 4.0","rodas":[[1.336,0.336,-0.726,0.336],[1.336,0.336,0.726,0.336],[-1.293,0.335,-0.718,0.335],[-1.293,0.335,0.718,0.335]]},{"id":"toyota-corolla-cross","tipo":2,"len":4.46,"larg":2.14,"alt":1.63,"ficha":{"larg":1.825,"alt":1.62},"tris":[32330,13204,4711,1098],"banco":[0.13,0.62,-0.4],"autor":"Nieve5677","autor_url":"https://sketchfab.com/niev","origem":"https://sketchfab.com/3d-models/cc503d26ea694dce85e7d0f1491b0e30","obra":"Toyota Corolla Cross","licenca":"CC BY 4.0","rodas":[[1.276,0.349,-0.78,0.349],[1.276,0.349,0.78,0.349],[-1.36,0.348,-0.78,0.348],[-1.36,0.348,0.78,0.348]]},{"id":"hyundai-creta","tipo":2,"len":4.27,"larg":2.03,"alt":1.65,"ficha":{"larg":1.78,"alt":1.63},"tris":[44935,31050,3996,951],"banco":[0.13,0.62,-0.39],"autor":"Milan_reVel1","autor_url":"https://sketchfab.com/Milan_reVel1","origem":"https://sketchfab.com/3d-models/3204c8ebbc40450687a692c4c9c1de98","obra":"Hyundai Creta","licenca":"CC BY 4.0","rodas":[[-1.293,0.346,0.753,0.346],[-1.293,0.346,-0.753,0.346],[1.289,0.344,0.753,0.344],[1.289,0.344,-0.753,0.344]],"invertido":true},{"id":"onibus-ecoss","tipo":3,"len":11.47,"larg":2.99,"alt":3.33,"tris":[31739,18724,4277,924],"autor":"QCY","autor_url":"https://sketchfab.com/PaTHE","origem":"https://sketchfab.com/3d-models/busscar-ecoss-mb-of-1721-full-db6df9e45e17418c9f191f81af27bbcf","obra":"Busscar Ecoss MB OF-1721 - FULL","licenca":"CC BY 4.0","rodas":[[3.149,0.506,-1.084,0.506],[3.149,0.506,1.084,0.506],[-2.265,0.51,-0.912,0.51],[-2.265,0.51,0.912,0.51]]},{"id":"micro-micruss","tipo":3,"len":8.2,"larg":2.71,"alt":2.95,"tris":[29579,12138,4579,895],"autor":"Red Fox / nokillnando","autor_url":"https://sketchfab.com/nokillnando","origem":"https://sketchfab.com/3d-models/busscar-micruss-60c006be9a834849895438f15d4927c0","obra":"Busscar Micruss","licenca":"CC BY 4.0","rodas":[[3.132,0.361,-0.933,0.361],[3.132,0.361,0.933,0.361],[-1.437,0.361,-0.816,0.361],[-1.437,0.361,0.816,0.361]]},{"id":"moto-bros","tipo":4,"len":2.04,"larg":0.84,"alt":1.31,"tris":[27706,11182,3943,895],"autor":"andersonfo","autor_url":"https://sketchfab.com/andersonfo","origem":"https://sketchfab.com/3d-models/honda-nxr-bros-2003-2e88ff65e98e4d0c802242bdeccaf28d","obra":"Honda NXR Bros 2003","licenca":"CC BY 4.0","rodas":[[0.698,0.322,-0.002,0.322],[-0.64,0.322,0.002,0.322]]}]
+[
+ {
+  "id": "tor-quintal",
+  "tipo": 0,
+  "len": 3.838,
+  "larg": 1.663,
+  "alt": 1.45,
+  "tris": [
+   46461,
+   10990,
+   3478,
+   484
+  ],
+  "nosso": true,
+  "nome": "Tor Quintal",
+  "autor": "Asen Studios",
+  "obra": "Tor Quintal",
+  "licenca": "nossa",
+  "rodas": [
+   [
+    1.11,
+    0.288,
+    -0.709,
+    0.288
+   ],
+   [
+    1.11,
+    0.288,
+    0.709,
+    0.288
+   ],
+   [
+    -1.354,
+    0.288,
+    -0.709,
+    0.288
+   ],
+   [
+    -1.354,
+    0.288,
+    0.709,
+    0.288
+   ]
+  ],
+  "olho": [
+   -0.19,
+   1.132,
+   -0.345
+  ],
+  "pivos": {
+   "porta_f_e": [
+    0.6711,
+    0.6,
+    -0.7522
+   ],
+   "roda_f_e": [
+    1.11,
+    0.288,
+    -0.709
+   ],
+   "porta_t_e": [
+    -0.3213,
+    0.6,
+    -0.7556
+   ],
+   "roda_t_e": [
+    -1.354,
+    0.288,
+    -0.709
+   ],
+   "retrovisor_e": [
+    0.5639,
+    1.0031,
+    -0.7148
+   ],
+   "porta_f_d": [
+    0.6711,
+    0.6,
+    0.7522
+   ],
+   "roda_f_d": [
+    1.11,
+    0.288,
+    0.709
+   ],
+   "porta_t_d": [
+    -0.3213,
+    0.6,
+    0.7556
+   ],
+   "roda_t_d": [
+    -1.354,
+    0.288,
+    0.709
+   ],
+   "retrovisor_d": [
+    0.5639,
+    1.0031,
+    0.7148
+   ],
+   "capo": [
+    0.8841,
+    0.9265,
+    0
+   ],
+   "tampa": [
+    -1.308,
+    1.357,
+    0
+   ],
+   "parachoque_f": [
+    1.4001,
+    0.4473,
+    0
+   ],
+   "parachoque_t": [
+    -1.627,
+    0.441,
+    0
+   ],
+   "volante": [
+    0.28,
+    0.935,
+    -0.3454
+   ]
+  },
+  "eixoVolante": [
+   -0.9135,
+   0.4067,
+   0
+  ],
+  "centroZ": 0.122,
+  "cores": [
+   "#B9BCBE",
+   "#F1F1EE",
+   "#121316",
+   "#6C7177",
+   "#B8141F",
+   "#23457E"
+  ],
+  "banco": [
+   -0.21,
+   0.422,
+   -0.345
+  ]
+ },
+ {
+  "id": "fiat-uno",
+  "tipo": 0,
+  "len": 3.69,
+  "larg": 1.82,
+  "alt": 1.46,
+  "ficha": {
+   "larg": 1.55,
+   "alt": 1.45
+  },
+  "tris": [
+   23388,
+   10980,
+   4291,
+   907
+  ],
+  "autor": "subishi",
+  "autor_url": "https://sketchfab.com/subishi",
+  "origem": "https://sketchfab.com/3d-models/f5e38b26c0af4ef2ab2f4c4b2e5aad5c",
+  "obra": "fiat uno - Turbo ie 1995",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    1.102,
+    0.29,
+    -0.706,
+    0.29
+   ],
+   [
+    1.102,
+    0.29,
+    0.706,
+    0.29
+   ],
+   [
+    -1.285,
+    0.29,
+    -0.706,
+    0.29
+   ],
+   [
+    -1.285,
+    0.29,
+    0.706,
+    0.29
+   ]
+  ]
+ },
+ {
+  "id": "honda-civic",
+  "tipo": 0,
+  "len": 4.07,
+  "larg": 1.79,
+  "alt": 1.32,
+  "ficha": {
+   "larg": 1.7,
+   "alt": 1.35
+  },
+  "tris": [
+   18193,
+   11074,
+   3771,
+   896
+  ],
+  "autor": "rifdanzz",
+  "autor_url": "https://sketchfab.com/rifdanzz",
+  "origem": "https://sketchfab.com/3d-models/f81da34570b145deb463fa091604d251",
+  "obra": "1991 Honda Civic EG6",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    1.25,
+    0.287,
+    -0.727,
+    0.287
+   ],
+   [
+    1.25,
+    0.287,
+    0.727,
+    0.287
+   ],
+   [
+    -1.318,
+    0.287,
+    -0.723,
+    0.287
+   ],
+   [
+    -1.318,
+    0.287,
+    0.723,
+    0.287
+   ]
+  ]
+ },
+ {
+  "id": "hyundai-hb20",
+  "tipo": 0,
+  "len": 3.9,
+  "larg": 1.84,
+  "alt": 1.57,
+  "ficha": {
+   "larg": 1.68,
+   "alt": 1.47
+  },
+  "tris": [
+   29393,
+   16133,
+   4077,
+   1063
+  ],
+  "autor": "Nieve5677",
+  "autor_url": "https://sketchfab.com/niev",
+  "origem": "https://sketchfab.com/3d-models/30ae986eac7b4e7d8d4980d41c189735",
+  "obra": "Hyundai HB20",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    1.183,
+    0.309,
+    -0.701,
+    0.309
+   ],
+   [
+    1.183,
+    0.309,
+    0.701,
+    0.309
+   ],
+   [
+    -1.353,
+    0.309,
+    -0.711,
+    0.309
+   ],
+   [
+    -1.353,
+    0.309,
+    0.711,
+    0.309
+   ]
+  ],
+  "banco": [
+   -0.05,
+   0.47,
+   -0.36
+  ]
+ },
+ {
+  "id": "vw-voyage",
+  "tipo": 1,
+  "len": 4.21,
+  "larg": 1.9,
+  "alt": 1.41,
+  "ficha": {
+   "larg": 1.6,
+   "alt": 1.36
+  },
+  "tris": [
+   35367,
+   18830,
+   3957,
+   892
+  ],
+  "autor": "lael.eugenio",
+  "autor_url": "https://sketchfab.com/lael.eugenio",
+  "origem": "https://sketchfab.com/3d-models/d5527fb1aff24ba0bc785370ffb14fba",
+  "obra": "Voyage GL 1.8",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    1.248,
+    0.291,
+    -0.724,
+    0.291
+   ],
+   [
+    1.248,
+    0.291,
+    0.724,
+    0.291
+   ],
+   [
+    -1.18,
+    0.291,
+    -0.738,
+    0.291
+   ],
+   [
+    -1.18,
+    0.291,
+    0.738,
+    0.291
+   ]
+  ]
+ },
+ {
+  "id": "renault-logan",
+  "tipo": 1,
+  "len": 4.25,
+  "larg": 2.03,
+  "alt": 1.59,
+  "ficha": {
+   "larg": 1.74,
+   "alt": 1.53
+  },
+  "tris": [
+   34223,
+   21600,
+   3990,
+   888
+  ],
+  "autor": "tiunov.se",
+  "autor_url": "https://sketchfab.com/tiunov.se",
+  "origem": "https://sketchfab.com/3d-models/f5ae16799df040d88ad155fb3fc7aacb",
+  "obra": "Renault Logan",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    1.336,
+    0.336,
+    -0.726,
+    0.336
+   ],
+   [
+    1.336,
+    0.336,
+    0.726,
+    0.336
+   ],
+   [
+    -1.293,
+    0.335,
+    -0.718,
+    0.335
+   ],
+   [
+    -1.293,
+    0.335,
+    0.718,
+    0.335
+   ]
+  ]
+ },
+ {
+  "id": "toyota-corolla-cross",
+  "tipo": 2,
+  "len": 4.46,
+  "larg": 2.14,
+  "alt": 1.63,
+  "ficha": {
+   "larg": 1.825,
+   "alt": 1.62
+  },
+  "tris": [
+   32330,
+   13204,
+   4711,
+   1098
+  ],
+  "banco": [
+   0.13,
+   0.62,
+   -0.4
+  ],
+  "autor": "Nieve5677",
+  "autor_url": "https://sketchfab.com/niev",
+  "origem": "https://sketchfab.com/3d-models/cc503d26ea694dce85e7d0f1491b0e30",
+  "obra": "Toyota Corolla Cross",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    1.276,
+    0.349,
+    -0.78,
+    0.349
+   ],
+   [
+    1.276,
+    0.349,
+    0.78,
+    0.349
+   ],
+   [
+    -1.36,
+    0.348,
+    -0.78,
+    0.348
+   ],
+   [
+    -1.36,
+    0.348,
+    0.78,
+    0.348
+   ]
+  ]
+ },
+ {
+  "id": "hyundai-creta",
+  "tipo": 2,
+  "len": 4.27,
+  "larg": 2.03,
+  "alt": 1.65,
+  "ficha": {
+   "larg": 1.78,
+   "alt": 1.63
+  },
+  "tris": [
+   44935,
+   31050,
+   3996,
+   951
+  ],
+  "banco": [
+   0.13,
+   0.62,
+   -0.39
+  ],
+  "autor": "Milan_reVel1",
+  "autor_url": "https://sketchfab.com/Milan_reVel1",
+  "origem": "https://sketchfab.com/3d-models/3204c8ebbc40450687a692c4c9c1de98",
+  "obra": "Hyundai Creta",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    -1.293,
+    0.346,
+    0.753,
+    0.346
+   ],
+   [
+    -1.293,
+    0.346,
+    -0.753,
+    0.346
+   ],
+   [
+    1.289,
+    0.344,
+    0.753,
+    0.344
+   ],
+   [
+    1.289,
+    0.344,
+    -0.753,
+    0.344
+   ]
+  ],
+  "invertido": true
+ },
+ {
+  "id": "onibus-ecoss",
+  "tipo": 3,
+  "len": 11.47,
+  "larg": 2.99,
+  "alt": 3.33,
+  "tris": [
+   31739,
+   18724,
+   4277,
+   924
+  ],
+  "autor": "QCY",
+  "autor_url": "https://sketchfab.com/PaTHE",
+  "origem": "https://sketchfab.com/3d-models/busscar-ecoss-mb-of-1721-full-db6df9e45e17418c9f191f81af27bbcf",
+  "obra": "Busscar Ecoss MB OF-1721 - FULL",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    3.149,
+    0.506,
+    -1.084,
+    0.506
+   ],
+   [
+    3.149,
+    0.506,
+    1.084,
+    0.506
+   ],
+   [
+    -2.265,
+    0.51,
+    -0.912,
+    0.51
+   ],
+   [
+    -2.265,
+    0.51,
+    0.912,
+    0.51
+   ]
+  ]
+ },
+ {
+  "id": "micro-micruss",
+  "tipo": 3,
+  "len": 8.2,
+  "larg": 2.71,
+  "alt": 2.95,
+  "tris": [
+   29579,
+   12138,
+   4579,
+   895
+  ],
+  "autor": "Red Fox / nokillnando",
+  "autor_url": "https://sketchfab.com/nokillnando",
+  "origem": "https://sketchfab.com/3d-models/busscar-micruss-60c006be9a834849895438f15d4927c0",
+  "obra": "Busscar Micruss",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    3.132,
+    0.361,
+    -0.933,
+    0.361
+   ],
+   [
+    3.132,
+    0.361,
+    0.933,
+    0.361
+   ],
+   [
+    -1.437,
+    0.361,
+    -0.816,
+    0.361
+   ],
+   [
+    -1.437,
+    0.361,
+    0.816,
+    0.361
+   ]
+  ]
+ },
+ {
+  "id": "moto-bros",
+  "tipo": 4,
+  "len": 2.04,
+  "larg": 0.84,
+  "alt": 1.31,
+  "tris": [
+   27706,
+   11182,
+   3943,
+   895
+  ],
+  "autor": "andersonfo",
+  "autor_url": "https://sketchfab.com/andersonfo",
+  "origem": "https://sketchfab.com/3d-models/honda-nxr-bros-2003-2e88ff65e98e4d0c802242bdeccaf28d",
+  "obra": "Honda NXR Bros 2003",
+  "licenca": "CC BY 4.0",
+  "rodas": [
+   [
+    0.698,
+    0.322,
+    -0.002,
+    0.322
+   ],
+   [
+    -0.64,
+    0.322,
+    0.002,
+    0.322
+   ]
+  ]
+ }
+]

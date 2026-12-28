@@ -120,3 +120,91 @@ As falas do jogo (respostas da tecla E, esbarrão e as conversas gravadas) foram
 **Abertura, efeitos gravados (v61), todos CC0:** Free Firearm Sound Library, BigSoundBank e Freesound; a lista de cada arquivo está em `campo/som/fonte/FREESOUND.txt`, na branch `campo`. O jogo usa cópias em opus. Texturas do título: Concrete Floor 02 e Asphalt 02 (Poly Haven, CC0).
 
 **Falas por jeito (v62):** textos escritos para o projeto (branch `campo`, `campo/dialogo`), gravados no ElevenLabs (modelo `eleven_v4`), na assinatura do Victor, com as mesmas vozes aprovadas. Nenhuma pessoa, clube ou marca real é citada. Arquivos em `assets/voz/jeito/`.
+
+## Tor Quintal e materiais de carro (v63)
+Modelo, desenho, nome, fabricante, mostradores, placa, máscaras de desgaste, água e vidro: criação própria (equipe do jogo, `campo/carros`). As texturas de foto em `assets/carros/tex/` partem destas, todas CC0 1.0 (a tabela inclui as que ainda não entraram no jogo):
+
+| Material | Página | Usado em |
+|---|---|---|
+| velour_velvet (Poly Haven) | https://polyhaven.com/a/velour_velvet | tecido/veludo |
+| wool_boucle (Poly Haven) | https://polyhaven.com/a/wool_boucle | tecido/xadrez |
+| poly_wool_herringbone (Poly Haven) | https://polyhaven.com/a/poly_wool_herringbone | baixado, sem uso ainda |
+| Fabric061 (ambientCG) | https://ambientcg.com/a/Fabric061 | tecido/pontilhado |
+| Fabric062 (ambientCG) | https://ambientcg.com/a/Fabric062 | baixado, sem uso ainda |
+| Fabric070 (ambientCG) | https://ambientcg.com/a/Fabric070 | tecido/malha_preta |
+| Leather037 (ambientCG) | https://ambientcg.com/a/Leather037 | tecido/couro_liso, tecido/couro_perfurado |
+| Leather026 (ambientCG) | https://ambientcg.com/a/Leather026 | tecido/couro_liso |
+| Plastic012A (ambientCG) | https://ambientcg.com/a/Plastic012A | plastico/parachoque_desbotado, plastico/parachoque_novo |
+| Plastic012B (ambientCG) | https://ambientcg.com/a/Plastic012B | atlas do cofre |
+| Plastic004 (ambientCG) | https://ambientcg.com/a/Plastic004 | plastico/painel_areia, plastico/painel_couro |
+| Plastic011 (ambientCG) | https://ambientcg.com/a/Plastic011 | plastico/soft_touch |
+| Plastic003 (ambientCG) | https://ambientcg.com/a/Plastic003 | plastico/preto_brilhante |
+| Plastic018B (ambientCG) | https://ambientcg.com/a/Plastic018B | plastico/parachoque_desbotado |
+| Carpet012 (ambientCG) | https://ambientcg.com/a/Carpet012 | tecido/carpete |
+| Fabric086 (ambientCG) | https://ambientcg.com/a/Fabric086 | tecido/forro |
+| Rubber004 (ambientCG) | https://ambientcg.com/a/Rubber004 | plastico/borracha, pneu/banda_comum_gasto, pneu/banda_comum_novo, pneu/banda_esportivo_gasto, pneu/banda_esportivo_novo, pneu/banda_misto_gasto, pneu/banda_misto_novo, pneu/lateral_175_70_r13_gasto, pneu/lateral_175_70_r13_novo, pneu/lateral_185_60_r15_gasto, pneu/lateral_185_60_r15_novo, pneu/lateral_205_55_r16_gasto, pneu/lateral_205_55_r16_novo, pneu/lateral_265_65_r17_gasto, pneu/lateral_265_65_r17_novo |
+| Metal009 (ambientCG) | https://ambientcg.com/a/Metal009 | metal/disco_enferrujado, metal/disco_riscado, metal/liga_usinada |
+| Metal049C (ambientCG) | https://ambientcg.com/a/Metal049C | metal/liga |
+| Metal059C (ambientCG) | https://ambientcg.com/a/Metal059C | metal/fundido |
+| Metal053B (ambientCG) | https://ambientcg.com/a/Metal053B | metal/roda_aco |
+| Rust006 (ambientCG) | https://ambientcg.com/a/Rust006 | metal/disco_enferrujado, metal/disco_riscado, metal/ferrugem, metal/fundido |
+| Metal056C (ambientCG) | https://ambientcg.com/a/Metal056C | atlas do cofre |
+| Asphalt025C (ambientCG) | https://ambientcg.com/a/Asphalt025C | rua/asfalto |
+| Asphalt031 (ambientCG) | https://ambientcg.com/a/Asphalt031 | pneu/banda_comum_gasto, pneu/banda_comum_novo, pneu/banda_esportivo_gasto, pneu/banda_esportivo_novo, pneu/banda_misto_gasto, pneu/banda_misto_novo, pneu/lateral_175_70_r13_gasto, pneu/lateral_175_70_r13_novo, pneu/lateral_185_60_r15_gasto, pneu/lateral_185_60_r15_novo, pneu/lateral_205_55_r16_gasto, pneu/lateral_205_55_r16_novo, pneu/lateral_265_65_r17_gasto, pneu/lateral_265_65_r17_novo, rua/asfalto |
+
+Licenças: https://docs.ambientcg.com/license/ e https://polyhaven.com/license
+
+Letras do painel e da placa (só a imagem é distribuída):
+
+Inter (Rasmus Andersson, OFL 1.1) na lateral do pneu; Barlow Condensed (Jeremy Tribby, OFL 1.1) nos mostradores, telas e cabeçalho das placas. Letras das placas: desenho próprio.
+
+## Motor gravado (v63), `assets/sons/motor/`
+Todas CC0; o crédito fica por respeito a quem gravou. Cortadas e niveladas pelo diretor de som.
+
+| Arquivo do jogo | Gravação de origem | Autor | Acervo |
+|---|---|---|---|
+| `motor/motor-diesel-alivio-1000.mp3` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-alivio-1900.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-alivio-2500.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-alivio-3100.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-pe-1000.mp3` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-pe-1900.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-pe-2500.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-pe-3100.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-alivio-1080.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-alivio-1500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-alivio-2900.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-gasto-pe-1080.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-pe-1500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-pe-1900.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-pe-2700.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-gasto-pe-3500.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-gasto-pe-4400.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-popular-alivio-820.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-alivio-2400.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-alivio-3200.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-alivio-4200.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-820.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-1700.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187); [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-2500.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187); [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-3300.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187); [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-4300.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187); [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-alivio-940.mp3` | [car_idle_loop.wav](https://freesound.org/s/369053/) (369053) | AndrewAlexander | Freesound |
+| `motor/motor-seis-alivio-2400.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-alivio-3900.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-pe-940.mp3` | [car_idle_loop.wav](https://freesound.org/s/369053/) (369053) | AndrewAlexander | Freesound |
+| `motor/motor-seis-pe-2400.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-pe-3100.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-pe-3900.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-pe-4600.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-alivio-1200.mp3` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-pe-1200.mp3` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-pe-2650.mp3` | [Car on a Road (Peugeot 107)](https://bigsoundbank.com/detail-1286.html) (1286) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-pe-4000.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-pe-5200.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `batida/metal-arrasta.mp3` | [Door squeaks and rubs #1](https://bigsoundbank.com/detail-1159.html) (1159); [Hubcap1.wav](https://freesound.org/s/73198/) (73198) | Joseph Sardin; snardin42 | BigSoundBank, Freesound |
+| `batida/vapor-radiador.mp3` | [Hiss of steam train #1](https://bigsoundbank.com/detail-0227.html) (227); [Hiss of steam train #2](https://bigsoundbank.com/detail-0228.html) (228) | Joseph Sardin | BigSoundBank |
+| `carro/partida-diesel.flac` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
+| `carro/partida-dificil.mp3` | [Car: Difficult Start (Peugeot 106)](https://bigsoundbank.com/detail-0872.html) (872) | Joseph Sardin | BigSoundBank |
+| `carro/partida-gasto.flac` | [Car, Starting and Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0189.html) (189) | Joseph Sardin | BigSoundBank |
+| `carro/partida-popular.flac` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |

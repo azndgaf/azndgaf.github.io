@@ -1,7 +1,7 @@
 // Peças com vida própria (recado EI 1, parte 2). Cada peça do carro (js/pecas.js) perde vida com as pancadas perto dela e passa por: inteira, solta ou pendurada (dobradiça), e fora (corpo físico no Jolt).
 // c.pecas: { nome: { t, l, vida (1 a 0), est (0 inteira, 1 solta na dobradiça, 2 pendurada por um lado, 3 fora), a (ângulo), w (giro), lado } }. Nada volta: est só cresce.
-import { THREE, groundH } from './shared.js?v=62';
-import { TIPOS } from './pecas.js?v=62';
+import { THREE, groundH } from './shared.js?v=63';
+import { TIPOS } from './pecas.js?v=63';
 export const chaveDe = (p) => p.t + (p.l || '');
 const lim = (x, a, b) => Math.max(a, Math.min(b, x)), P0 = new THREE.Vector3(), Q0 = new THREE.Quaternion(), S1 = new THREE.Vector3(1, 1, 1), E0 = new THREE.Vector3(), M1 = new THREE.Matrix4(), M2 = new THREE.Matrix4(), M3 = new THREE.Matrix4();
 const DOBRA = { capo: 1, tampa: 1, portaF: 1, portaT: 1 }, PENDE = { chF: 1, chT: 1, retro: 1 };
@@ -17,7 +17,10 @@ export function machuca(c, corte, info, g, forca){
     if (est > q.est){ q.est = est; q.lado = -Math.sign(g.z || 1); q.w = DOBRA[q.t] ? 1.5 + forca * .25 : 1; q.a = Math.max(q.a, .03); mudou.push([k, q]); } }
   if (mudou.length) c.pecasV = (c.pecasV || 0) + 1; return mudou; }
 // eixo da dobradiça e matriz da peça no referencial do carro
-function dobradica(q, info){ const a = q.p.a, b = q.p.b; if (q.t === 'capo') return { x: a[0] + .02, y: b[1] - .04, z: 0, ex: 0, ey: 0, ez: 1, max: 1.25 };      // abre girando para cima, preso atrás
+function dobradica(q, info){ const a = q.p.a, b = q.p.b, pv = info.pivos;
+  if (pv && q.t === 'capo') return { x: pv.capo[0], y: pv.capo[1], z: 0, ex: 0, ey: 0, ez: 1, max: 1.15 };      // carro nosso: dobradiça medida no projeto
+  if (pv && q.t === 'tampa') return { x: pv.tampa[0], y: pv.tampa[1], z: 0, ex: 0, ey: 0, ez: -1, max: 1.35, hatch: 1 };
+  if (pv && (q.t === 'portaF' || q.t === 'portaT')){ const v = pv[(q.t === 'portaF' ? 'porta_f_' : 'porta_t_') + (q.l < 0 ? 'e' : 'd')]; return { x: v[0], y: 0, z: v[2], ex: 0, ey: q.l, ez: 0, max: 1.15 }; } if (q.t === 'capo') return { x: a[0] + .02, y: b[1] - .04, z: 0, ex: 0, ey: 0, ez: 1, max: 1.25 };      // abre girando para cima, preso atrás
   if (q.t === 'tampa'){ const hatch = b[1] - a[1] > .42; return hatch || info.tipo !== 1 ? { x: b[0] - .04, y: b[1] - .02, z: 0, ex: 0, ey: 0, ez: -1, max: 1.35, hatch: 1 } : { x: b[0] - .02, y: b[1] - .03, z: 0, ex: 0, ey: 0, ez: -1, max: 1.2 }; }
   if (q.t === 'portaF' || q.t === 'portaT') return { x: b[0] - .02, y: 0, z: q.l * (Math.max(Math.abs(a[2]), Math.abs(b[2])) - .04), ex: 0, ey: q.l, ez: 0, max: 1.15 };
   if (q.t === 'retro') return { x: q.p.centro[0], y: a[1] + .04, z: q.l * Math.min(Math.abs(a[2]), Math.abs(b[2])), ex: q.l > 0 ? 1 : -1, ey: 0, ez: 0, max: 2.1 };

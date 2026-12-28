@@ -87,6 +87,13 @@ Todos em **CC BY 4.0**: pede crédito ao autor e dizer o que foi mudado. Não é
 | `micro-micruss.glb` | Busscar Micruss | Red Fox / nokillnando | crédito |
 | `moto-bros.glb` | Honda NXR Bros 2003 | andersonfo | crédito |
 
+**Nossos, da v63 em diante:**
+
+| O quê | De onde | Licença | Obrigação |
+|---|---|---|---|
+| Tor Quintal (`tor-quintal`, v63) e `assets/carros/tex/` | criação própria; fotos de material da ambientCG e Poly Haven | própria e CC0 | nada a cumprir; lista em `CREDITOS.md` |
+| Motor gravado (`assets/sons/motor/`, v63) | BigSoundBank e Freesound | CC0 | nada a cumprir; lista em `CREDITOS.md` |
+
 Os endereços de origem estão em `CREDITOS.md` e em `assets/carros/carros.json`. As fotos de `assets/carros/fotos/` foram tiradas por nós dentro do jogo.
 
 Dois avisos que a licença do modelo não resolve:

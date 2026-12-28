@@ -12,7 +12,14 @@ function pedacos(g){
   const G = new Map(), de = new Int32Array(I.length / 3), L = []; for (let t = 0; t < de.length; t++){ const r = ach(id[I[t * 3]]); let k = G.get(r); if (k === undefined){ k = L.length; G.set(r, k); L.push({ c: C[I[t * 3]], roda: R[I[t * 3] * 4 + 2] > 0, n: 0, a: [1e9, 1e9, 1e9], b: [-1e9, -1e9, -1e9] }); } de[t] = k; const q = L[k]; q.n++; for (let j = 0; j < 3; j++) for (let e = 0; e < 3; e++){ const x = P[I[t * 3 + j] * 3 + e]; if (x < q.a[e]) q.a[e] = x; if (x > q.b[e]) q.b[e] = x; } }
   return { L, de };
 }
-export function classifica(gs, info){      // gs: [geometria opaca, geometria dos vidros]
+// carro nosso: o arquivo já diz de que peça é cada vértice (tools/carros/nosso.mjs), então não há o que adivinhar
+function pelosNomes(gs, info){
+  const r = info.rodas, H = info.alt, nomes = gs[0].userData.pecas, pecas = [], por = {}, ids = gs.map((g) => g && new Uint8Array(g.index.count / 3)); let xN = -9, xT = 9, W = 0;
+  gs.forEach((g, k) => { if (!g) return; const P = g.attributes.position.array, C = g.attributes.aCls.array, K = g.userData.peca, I = g.index.array; for (let i = 0; i < C.length; i++) if (C[i] === 0){ xN = Math.max(xN, P[i * 3]); xT = Math.min(xT, P[i * 3]); W = Math.max(W, Math.min(Math.abs(P[i * 3 + 2]), info.larg / 2)); }
+    for (let t = 0; t < ids[k].length; t++){ const n = nomes[K[I[t * 3]]]; if (!n) continue; let i = por[n]; if (i === undefined){ const [, a, b] = n.match(/^([a-zA-Z]+)(-?\d)?$/); i = por[n] = pecas.push({ t: a, l: +(b || 0), a: [1e9, 1e9, 1e9], b: [-1e9, -1e9, -1e9], tris: 0, preso: false, vale: true }) - 1; } const p = pecas[i]; p.tris++; ids[k][t] = i + 1;
+      for (let j = 0; j < 3; j++) for (let e = 0; e < 3; e++){ const v = P[I[t * 3 + j] * 3 + e]; if (v < p.a[e]) p.a[e] = v; if (v > p.b[e]) p.b[e] = v; } } }); for (const p of pecas) p.centro = p.a.map((v, e) => (v + p.b[e]) / 2);
+  return { pecas, ids, medidas: { xF: Math.max(...r.map((w) => w[0])), xR: Math.min(...r.map((w) => w[0])), xN, xT, W, H } }; }
+export function classifica(gs, info){ if (gs[0].userData.pecas) return pelosNomes(gs, info);      // gs: [geometria opaca, geometria dos vidros]
   const r = info.rodas, xF = Math.max(...r.map((w) => w[0])), xR = Math.min(...r.map((w) => w[0])), raio = r[0][3], H = info.alt, prontos = gs.map((g) => g && pedacos(g)); let xN = -9, xT = 9, W = 0;
   for (const q of prontos) if (q) for (const p of q.L) if (p.c === 0){ xN = Math.max(xN, p.b[0]); xT = Math.min(xT, p.a[0]); if (p.n > 150) W = Math.max(W, Math.min(p.b[2], info.larg / 2)); }
   const cab = (xF + xR) / 2 - .02, pecas = [], por = {}; const peca = (t, l) => { const k = t + (l || ''); return por[k] ?? (por[k] = pecas.push({ t, l: l || 0, a: [1e9, 1e9, 1e9], b: [-1e9, -1e9, -1e9], tris: 0 }) - 1); };
