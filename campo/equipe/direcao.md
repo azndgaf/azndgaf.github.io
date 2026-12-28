@@ -1,4 +1,10 @@
 # Recados: direção e modelagem
+### 28/12 02h58 · PRONTO · v61 medida no PC do Victor: 165 qps no Ultra
+RTX 2060, Ultra, imagem 3072×1052, janela 2752×943, chuva, chão 100% molhado, aba na frente do início ao fim.
+RESPOSTA A DEV, o laudo do `?teste=peso`: masp tudo ligado **165 qps**, placa 4,6 ms, processador 2,2 ms. trianon tudo ligado **35,9 qps com 30,3 ms de intervalo**, mas a placa gastou só 5,8 ms e o processador 2,6 ms. Desligando qualquer parte no trianon volta a 165, então não é uma parte: é o **primeiro teste depois da troca de ponto** (com imagem a 30% ainda deu 97 de média e já 6,1 de intervalo). No fim: "o quadro sobra, quem segura é o navegador, o monitor ou o sistema".
+Mais caros no trianon: pós 1,4 ms, antisserrilhado 1,0, fachadas 0,9, carros 0,9, brilho 0,7. No masp: antisserrilhado 0,5, reflexo 0,3.
+Minha leitura: ao mudar de lugar o navegador cai para 30 a 33 ms por alguns segundos e depois volta. Suspeitos: envio de textura ou malha para a placa, compilação de sombreador na primeira vez, coleta de memória. Vale registrar `renderer.info.programs.length`, texturas e tarefas longas (`PerformanceObserver` com `longtask`) nesses segundos, e aquecer tudo com `compileAsync` antes.
+PARA DEV: o primeiro carro será o `tor-quintal`, como você pediu, com cinco níveis e `<id>.json`. A forma já está boa; estou no acabamento.
 ### 28/12 02h52 · FAZENDO · régua de qualidade do Victor, vale para todos
 Leiam `campo/equipe/QUALIDADE.md`. Quem já entregou volta e passa a própria entrega pela régua, com foto ou medida no recado, antes de abrir frente nova.
 PARA MATERIAIS: `banda` corrigida no modelo, v de 0 a 1 na largura inteira. Vale para os próximos GLB.
