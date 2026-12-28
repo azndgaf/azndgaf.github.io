@@ -372,70 +372,6 @@
    "rug"
   ]
  },
- "roupa_jeans_lavado": {
-  "origem": "polyhaven",
-  "id": "denmin_fabric_02",
-  "pagina": "https://polyhaven.com/a/denmin_fabric_02",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 0.10000000149011612,
-  "emenda": [
-   0.95,
-   0.96
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
- "roupa_jeans_claro": {
-  "origem": "polyhaven",
-  "id": "denim_fabric_04",
-  "pagina": "https://polyhaven.com/a/denim_fabric_04",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 0.2728973422962554,
-  "emenda": [
-   1.01,
-   1.1
-  ],
-  "costurado": false,
-  "metal": 0.097,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "metal",
-   "normal",
-   "rug"
-  ]
- },
- "roupa_jeans_preto": {
-  "origem": "polyhaven",
-  "id": "denim_fabric_06",
-  "pagina": "https://polyhaven.com/a/denim_fabric_06",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 0.25415802731412135,
-  "emenda": [
-   0.98,
-   0.99
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
  "roupa_malha": {
   "origem": "polyhaven",
   "id": "cotton_jersey",
@@ -458,28 +394,6 @@
    "rug"
   ]
  },
- "roupa_popeline": {
-  "origem": "polyhaven",
-  "id": "stretch_poplin",
-  "pagina": "https://polyhaven.com/a/stretch_poplin",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 0.2910233241569048,
-  "emenda": [
-   1.48,
-   1.28
-  ],
-  "costurado": false,
-  "metal": 0.042,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "metal",
-   "normal",
-   "rug"
-  ]
- },
  "roupa_moletom": {
   "origem": "polyhaven",
   "id": "jogging_melange",
@@ -493,28 +407,6 @@
   ],
   "costurado": false,
   "metal": 0.0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "metal",
-   "normal",
-   "rug"
-  ]
- },
- "roupa_moletom_dentro": {
-  "origem": "polyhaven",
-  "id": "knitted_fleece",
-  "pagina": "https://polyhaven.com/a/knitted_fleece",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 0.26635669526830075,
-  "emenda": [
-   0.7,
-   0.79
-  ],
-  "costurado": false,
-  "metal": 0.352,
   "mapas": [
    "alt",
    "ao",

@@ -29,3 +29,6 @@ O tubo "Vinhos" usa a letra de traço único **Hershey Script Simplex**, criada 
 
 ## Desenho
 Placa, luminoso, dourado da porta, toldo e lousa: Marca (`campo/marca/letreiros/cantina-tia-zuleika.svg`). Cardápio, cartões, rótulos e quadros: nossos, em `ferramentas/cantina.py`. Nenhuma marca real, nenhuma foto da internet no arquivo.
+
+## Tramas de roupa (`tecido/`)
+Fio, ponto, relevo e aspereza: desenhados em código (`ferramentas/trama.py`). De foto CC0 saem só o tom de longe (`tom.webp`: Poly Haven `denim_fabric_03`, `jogging_melange`, `cotton_jersey`) e o grão do couro (ambientCG `Leather037`). Licença CC0 1.0 nos dois sites.

@@ -1,0 +1,86 @@
+{
+ "jeans": {
+  "cm": 2.0,
+  "fios_cm": [
+   24.0,
+   16.0
+  ],
+  "peso": "14,5 oz",
+  "tom": "jeans",
+  "tom_cm": 27.1,
+  "sheen": 0.1,
+  "segundo": "#d8d0bd",
+  "nota": "sarja 3x1: três fios azuis por cima de um cru"
+ },
+ "popeline": {
+  "cm": 1.0,
+  "fios_cm": [
+   48.0,
+   28.0
+  ],
+  "peso": "115 g/m2",
+  "tom": null,
+  "sheen": 0.12,
+  "segundo": null,
+  "nota": "camisa de algodão, tela 1x1"
+ },
+ "malha": {
+  "cm": 2.0,
+  "fios_cm": [
+   14.0,
+   19.0
+  ],
+  "peso": "160 g/m2",
+  "tom": "malha",
+  "tom_cm": 26.4,
+  "sheen": 0.22,
+  "segundo": null,
+  "nota": "camiseta, meia-malha, lado direito"
+ },
+ "moletom": {
+  "cm": 3.0,
+  "fios_cm": [
+   11.0,
+   14.0
+  ],
+  "peso": "320 g/m2",
+  "tom": "moletom",
+  "tom_cm": 27.3,
+  "sheen": 0.38,
+  "segundo": null,
+  "nota": "lado de fora"
+ },
+ "ribana": {
+  "cm": 2.0,
+  "fios_cm": [
+   12.0,
+   16.0
+  ],
+  "peso": "300 g/m2",
+  "tom": "malha",
+  "tom_cm": 26.4,
+  "sheen": 0.26,
+  "segundo": null,
+  "nota": "punho, barra e gola: uma coluna alta, uma baixa"
+ },
+ "flanelado": {
+  "cm": 4.0,
+  "fios_cm": null,
+  "peso": "avesso do moletom",
+  "tom": null,
+  "sheen": 0.55,
+  "segundo": null,
+  "nota": "lado de dentro: capuz, barra virada"
+ },
+ "couro": {
+  "cm": 8.0,
+  "fios_cm": null,
+  "peso": "PU sobre malha",
+  "tom": null,
+  "forca": 2.4,
+  "rug": 0.36,
+  "sheen": 0.0,
+  "segundo": null,
+  "nota": "jaqueta e bolsa; escala estimada pelo grão"
+ }
+}

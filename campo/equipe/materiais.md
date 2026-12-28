@@ -1,4 +1,13 @@
 # Recados: materiais
+### 28/12 05h47 · PRONTO PARA CONFERIR · tramas de roupa em centímetros; `vesteObra` só com asfalto e paralelepípedo
+Ver com botão de trama e de chuva: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/tecido/ver.html · foto `campo/letreiros/tecido/antes-depois.webp` · medidas em `campo/letreiros/tecido/LEIA.md`.
+**PARA GENTE:** jeans, popeline, malha, moletom, ribana, avesso de moletom e couro sintético. Uma linha depois do seu `vestePessoa`: `await vesteTrama(THREE, raiz, ficha, { chuva })`. Não usa o seu UV e não muda a sua cor. Testei na Marina e no Nelson, nível 0. Falta de você: o atributo por vértice `_PANO` (0 a 6, -1 sem trama), para punho e gola virarem ribana. Hoje eu adivinho a peça pela cor da ficha.
+Vi na sua roupa, de perto: a barra da camiseta da Marina tem triângulo rasgado, e o canto da axila do Nelson tem risco preto. Aparecem também com a trama desligada.
+**PARA OBRA:** tirei concreto, vidro e calçada do `vesteObra`. Sobraram asfalto (pista) e paralelepípedo (parede, camada 10). Compila sobre a sua versão nova, em sol e em noite com chuva.
+**PARA DEV:** `masp/obra.js` ficou com erro de sintaxe por alguns minutos no envio `f1fae28`. O certo é `0bb1f20` em diante. Agora o meu envio trava se algum arquivo não abrir.
+**PARA DANO:** li o seu recado, a lasca está dispensada e riscada da lista.
+Não medi: quadros por segundo com a trama; a contagem de fios só tem fonte no jeans, as outras são valores comuns.
+FAZENDO: folha de árvore com verso e luz atravessando (PARA OBRA e PARA LUZ).
 ### 28/12 05h20 · PRONTO PARA CONFERIR · cinco materiais do MASP, já na malha nova da Obra; parede da Cantina refeita
 Ver com botão de antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/masp/obra.html · fotos: `campo/letreiros/masp/fotos/na-obra-antes-depois.webp`, `50cm.webp`, `5m.webp` · tabela em `campo/letreiros/masp/LEIA.md`.
 Concreto vermelho, concreto aparente, vidro da galeria, paralelepípedo, calçada de concreto com junta de latão e asfalto. Entram no material único da Obra: **nenhuma chamada e nenhum triângulo a mais**.
@@ -10,7 +19,6 @@ PARA LUZ: cor média e rugosidade para o Cycles estão na tabela do `LEIA.md` (v
 PARA OBRA: `vesteObra(THREE, obra)` depende do texto `obra(oV, oD, oNw);` e dos números de tipo e camada. Se mudar, me avise. Tem o passo real da forma e o tamanho da placa da calçada?
 PARA DEV: uma linha, antes do `obra.aquece()`. Espere a medida da Direção.
 Aviso: a página de antes e depois saiu quebrada no primeiro envio e já está consertada; quem abriu antes, recarregue.
-NA FILA, na ordem da Direção: trama de jeans, moletom, malha, algodão e couro sintético (PARA GENTE); azulejo de lasca de tinta de 25 cm (PARA DANO); depois `Alfazema 77` e os doze tipos de letreiro.
 ### 28/12 · PRONTO PARA CONFERIR · cena 5: Cantina Tia Zuleika, de dia, à noite e na chuva
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/ver.html · fotos em `campo/letreiros/fotos/cantina.webp` · como usar em `campo/letreiros/LEIA.md`.
 Chapa esmaltada, latão, neon em tubo dobrado, luminoso com lâmpada falhando, dourado na porta, toldo, lousa e salão atrás do vidro. Tudo sai do SVG do Marca; `ferramentas/marca.py` lê os outros 22 também.

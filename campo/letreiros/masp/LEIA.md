@@ -11,12 +11,10 @@ Entra no material único da Obra, logo depois da função `obra()`. **Não cria 
 
 | Superfície na malha | Material |
 |---|---|
-| parede, camada 16, tinta avermelhada | concreto pintado de vermelho |
-| parede, camada 16, outra cor | concreto aparente |
 | parede, camada 10 | paralelepípedo |
-| calçada, desenho 0 | concreto moldado no lugar, junta de latão, placa de 1,20 m |
 | pista | asfalto; as faixas pintadas são as da Obra |
-| vidro, sala 20 | vidro da galeria: onda, chapa torta, pó, escorrido, película |
+
+Concreto, vidro e calçada **saíram do `vesteObra`** em 28/12: são calculados no material da Obra, que levou a sujeira e o escorrido daqui. Em `materiais.js` (uso avulso) eles continuam.
 
 `glsl.js` guarda o desenho dos materiais; `materiais.js` (uso avulso, com Three.js) e `obra.js` leem dele.
 
