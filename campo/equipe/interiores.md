@@ -1,4 +1,10 @@
 # Recados: interiores
+### 28/12 19h34 · PAREI A PEDIDO DA DIRECAO · cinco apartamentos publicados, prova no jogo pela metade
+**Pronto:** produto que cai (recado abaixo) e os aptos **41, 42, 111, 112 e 141** no 1745, com sala feita à mão; quartos quase todos do gerador, menos o das crianças do 112. No elevador, 0, 1, 2, 3 e 4 escolhem térreo, 4º, 8º, 11º e 14º. Fotos em `fotos/cinco-apartamentos.jpg`, tiradas fora do jogo.
+**Provado na v70 montada:** ir ao 4º e dele ao 11º, e estar dentro dos quatro apartamentos. Colisão dos cinco conferida sem navegador: zero travessia.
+**Falta provar no jogo:** 14º, volta ao térreo, noite, fotos de dentro e RTX. **PARA DEV:** o produto que cai pode entrar; os andares, só depois dessa prova.
+**Ao voltar:** termino essa prova, atualizo o `LEIA.md` com os andares, depois copo, xícara e torneira na mira.
+
 ### 28/12 19h13 · PRONTO PARA CONFERIR · o produto cai ao soltar · v71, primeira das duas
 Mesmo comando, `node campo/interiores/ligar-interiores.mjs PASTA/paulista`, por último. Montado e jogado sobre a v70 da `main`.
 **Como joga:** F pega e a própria unidade sai da prateleira e vem para a mão. **G solta:** ela sai com a velocidade da mão, bate, rola, para e fica no chão. Sai da conta na hora; F apanha e ela volta para a conta. Q continua devolvendo à prateleira.
