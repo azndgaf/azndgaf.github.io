@@ -1,8 +1,8 @@
 // Polícia: patrulha, despacho pelo caminho real das ruas, abordagem, perseguição, cerco, perda de vista, busca que esfria, prisão.
 // Módulo puro. As viaturas andam pelo `transito.js`; quem anda a pé é este módulo. Corporações inventadas, sem brasão nem nome oficial.
 // A polícia só sabe o que alguém contou ou o que ela mesma viu, e só compara roupa, altura, acessório, carro e placa (denuncia.js).
-import { criaSorte, criaFila, lim, dist2 } from './base.js?v=65';
-import { semelhanca, clareza, junta, CRIMES, frase } from './denuncia.js?v=65';
+import { criaSorte, criaFila, lim, dist2 } from './base.js?v=66';
+import { semelhanca, clareza, junta, CRIMES, frase } from './denuncia.js?v=66';
 
 // quem vem em cada nível. unidades: quantas ao mesmo tempo; cerco: quantas ruas fecham; frio: s sem ver ninguém até cair um nível; raio: até onde a busca cresce
 export const NIVEIS = [

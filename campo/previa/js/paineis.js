@@ -1,7 +1,7 @@
 // Mostrador vivo, tela, placa e lentes. Entra sozinho em criaMateriais() quando este arquivo é importado.
 import * as THREE from 'three';
-import { extras, textura } from './materiais.js?v=65';
-import { criaVidro } from './vidro.js?v=65';
+import { extras, textura } from './materiais.js?v=66';
+import { criaVidro } from './vidro.js?v=66';
 const imgs = {}, img = (u) => imgs[u] ??= new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('falta ' + u)); i.src = u; }), js = {}, dado = (u) => js[u] ??= fetch(u).then(r => r.json());
 const esp = []; export const paineisProntos = async () => { while (esp.length) await esp.shift(); };
 const L = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);

@@ -1,0 +1,80 @@
+{
+ "id": "gcm",
+ "nome": "Guarda Civil Metropolitana",
+ "carro": "grisalho",
+ "cor_base": "#141619",
+ "brilho": {
+  "fosco": {
+   "aspereza": 0.42
+  },
+  "refletivo": {
+   "aspereza": 0.3,
+   "volta_a_luz": true
+  },
+  "onde": "canal G de <vista>-dados.webp"
+ },
+ "dados": "R relevo (borda, emenda, bolha, canto), G refletivo, B onde há película",
+ "numero": {
+  "padrao": "G-####",
+  "exemplo": "G-1086",
+  "atlas": "numeros.webp",
+  "casas": "0123456789.-G",
+  "casa_px": [
+   128,
+   160
+  ],
+  "altura_da_letra_px": 120,
+  "linha_de_base_px": 140,
+  "avanco": {
+   "0": 0.6962,
+   "1": 0.4637,
+   "2": 0.6628,
+   "3": 0.6439,
+   "4": 0.6875,
+   "5": 0.6672,
+   "6": 0.6904,
+   "7": 0.6206,
+   "8": 0.7108,
+   "9": 0.6904,
+   ".": 0.3779,
+   "-": 0.4331,
+   "G": 0.7122
+  },
+  "espaco": 0.05,
+  "onde": {
+   "lado-direito": [
+    {
+     "x": 0.08941,
+     "base": 0.64615,
+     "altura_px": 36.28,
+     "gira": 0
+    }
+   ],
+   "lado-esquerdo": [
+    {
+     "x": 0.91059,
+     "base": 0.64615,
+     "altura_px": 36.28,
+     "gira": 0
+    }
+   ],
+   "cima": [
+    {
+     "x": 0.29523,
+     "base": 0.49905,
+     "altura_px": 89.83,
+     "gira": 1.5708
+    }
+   ],
+   "frente": [],
+   "tras": [
+    {
+     "x": 0.69333,
+     "base": 0.50629,
+     "altura_px": 33.16,
+     "gira": 0
+    }
+   ]
+  }
+ }
+}

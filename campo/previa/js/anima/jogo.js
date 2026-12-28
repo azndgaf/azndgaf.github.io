@@ -1,15 +1,19 @@
 // A animação nova dentro do jogo (paulista/js/people.js e gente.js), com os corpos que o jogo já tem. Entra por campo/anima/ligar-anima.mjs, só com ?anima=nova.
 // Longe: os clipes assados em textura, como o jogo já fazia, só que treze em vez de três. Até 12 m: o Ator, com vida, trava de pé, gesto e reação.
 // Com ?rua=nova lê a pessoa do Sistemas (p.gente); sem ela, decide o parado de cada um pela semente.
-import { THREE, U, std, groundH, boxes } from '../shared.js?v=65';
+import { THREE, U, std, groundH, boxes } from '../shared.js?v=66';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Ator, Clipe } from './anima.js?v=65';
-import { criaCoisas, medeCorpo, sorteia, encaixes, ALCANCE } from './coisas.js?v=65';
+import { Ator, Clipe } from './anima.js?v=66';
+import { criaCoisas, medeCorpo, sorteia, encaixes, ALCANCE } from './coisas.js?v=66';
 export const LONGE = ["andar","pressa","solto","peso","celular","fala","ouve","encosta","senta","anda_gc","para_gc","anda_cobre","corre","chao"], K = Object.fromEntries(LONGE.map((n, i) => [n, i]));
+export const abreGz = async (f) => { const gl = new GLTFLoader(); let d = await (await fetch(new URL('./' + f, import.meta.url).href)).arrayBuffer(); const g = new Uint8Array(d, 0, 2); if (g[0] === 31 && g[1] === 139) d = await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return (await gl.parseAsync(d, '')).animations; };
 export const CLIPS = { m: LONGE.map((n) => 'm_' + n), f: LONGE.map((n) => 'f_' + n), arquivo: new URL('./longe.lev', import.meta.url).href };
 const PARADO = 2, ANDA = LONGE.map((n) => /^(anda|pressa|corre)/.test(n)), V3 = THREE.Vector3, M4 = THREE.Matrix4, TAU = 6.283185, volta = (x) => x - Math.round(x / TAU) * TAU, lim = (x, a, b) => Math.max(a, Math.min(b, x)), OSSO = { maoE: 0, maoD: 1, peito: 2, cabeca: 3, bacia: 4 }, NOME = ['L_Hand', 'R_Hand', 'Spine2', 'Head', 'Pelvis'];
 
-async function abrePerto(){ const gl = new GLTFLoader(), u = (f) => new URL('./' + f, import.meta.url).href, F = await (await fetch(u('perto.json'))).json(), b = { m: {}, f: {} }; await Promise.all(Object.keys(F).map(async (k) => { const s = k.slice(-1); let d = await (await fetch(u(`perto-${k}.glbz`))).arrayBuffer(); const g = new Uint8Array(d, 0, 2); if (g[0] === 31 && g[1] === 139) d = await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const G = await gl.parseAsync(d, ''); for (const c of G.animations) b[s][c.name] = new Clipe(c, F[k][c.name]); })); return b; }
+// ?anima=nova liga e ?anima=velha desliga; sem nada no endereço vale o que o ligar-anima.mjs gravou (--padrao: ligada)
+export const LIGADA = new URLSearchParams(location.search).get('anima') === 'nova';
+let abrindo = null; export const abrePerto = () => (abrindo ||= abre0());
+async function abre0(){ const gl = new GLTFLoader(), u = (f) => new URL('./' + f, import.meta.url).href, F = await (await fetch(u('perto.json'))).json(), b = { m: {}, f: {} }; await Promise.all(Object.keys(F).map(async (k) => { const s = k.slice(-1); let d = await (await fetch(u(`perto-${k}.glbz`))).arrayBuffer(); const g = new Uint8Array(d, 0, 2); if (g[0] === 31 && g[1] === 139) d = await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const G = await gl.parseAsync(d, ''); for (const c of G.animations) b[s][c.name] = new Clipe(c, F[k][c.name]); })); return b; }
 
 export function ligaAnima({ scene, leve, peds, mov, avatarDe, AVATARS, rosto, ctx }){
   const C = criaCoisas(scene, std), corpos = AVATARS.map((_, a) => medeCorpo(leve, a, PARADO)); let banco = null, quadro = 0, tempo = 0, ms = 0; const prontos = abrePerto().then((b) => (banco = b));
@@ -86,4 +90,4 @@ export function ligaAnima({ scene, leve, peds, mov, avatarDe, AVATARS, rosto, ct
       if (it.copo !== undefined && d < ALCANCE.copo){ const h = palma('maoD'); C.poe('copo', emPe(h.x, h.y - .055, h.z, m.gira, 1, 1), it.copo); tot++; }
       if (m.gc > .001 || m.gcQ && m.slot){ const h = palma('maoE'), q = m.gc, r = .06 + .46 * q * q * (3 - 2 * q), rz = .10 * q, rx = ANDA[m.k] ? .07 : .02, s = Math.sin(m.gira), c = Math.cos(m.gira); C.poe('cabo', emPe(h.x, h.y, h.z, m.gira, 1, 1, rx, rz), 0xffffff); const Y = .74, ox = -Math.sin(rz) * Y, oz = Math.sin(rx) * Y; C.poe('pano', emPe(h.x + c * ox + s * oz, h.y + Math.cos(rz) * Y - (1 - q) * .10, h.z - s * ox + c * oz, m.gira, r, q < .98 ? 1 + (1 - q) * 2.2 : 1, rx, rz), it.guarda); tot += 2; } }
     C.termina(); est2.coisas = tot; est2.perto = vivos.length; encontroes(cam, dt); quadro++; tempo += dt; ms += (performance.now() - t0 - ms) * .05; }
-  return { anda, est, perto, depois, prontos, coisas: C, corpos, get medidas(){ return { ...est2, ms, tri: C.tri }; }, K, ANDA }; }
+  return { avatarDe, mov, AVATARS, anda, est, perto, depois, prontos, coisas: C, corpos, get medidas(){ return { ...est2, ms, tri: C.tri }; }, K, ANDA }; }

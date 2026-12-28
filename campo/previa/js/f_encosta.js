@@ -1,7 +1,7 @@
 // ENCOSTA: o boneco caído contra o que está em volta. Objetos de soltos.js (os dois se empurram), balcão, parede, vidraça e outros corpos.
 //   mundo.soltos = soltos    basta isto: Pessoa.passoMundo chama perto() e vizinhos() sozinha
 // Cada objeto vira um sólido no formato que Ragdoll.passo já usa: dist(x,y,z,o) com normal, velocidade no ponto e recebe(impulso).
-import { G } from './f_nucleo.js?v=65';
+import { G } from './f_nucleo.js?v=66';
 const k1 = (i, j) => (i + 32768) * 65536 + j + 32768;
 // distância de um ponto, nos eixos do objeto, até a forma dele. Normal em N
 const N = [0, 1, 0];

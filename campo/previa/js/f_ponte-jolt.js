@@ -1,6 +1,6 @@
 // PONTE com o jogo de hoje (Jolt 1.1.2, js/veiculo.js). Mesma cara da classe Carro de lá: entrada, comando, estado, poe, tranco, tira, v, freiaRodas, corpo, rodas, F, repouso.
 // O Jolt continua dono do mundo (prédio, peça solta, boneco). O carro anda com carro.js e a lataria amassa com batida.js; no Jolt ele é uma caixa MENOR (sem a zona que amassa), que só serve de última barreira e de corpo para as peças e pessoas baterem.
-import { Carro as Fisico } from './f_carro.js?v=65'; import { ficha } from './f_fichas.js?v=65'; import { Terreno } from './f_terreno.js?v=65'; import { Batidas, carcaca, casca } from './f_batida.js?v=65'; import { lim } from './f_nucleo.js?v=65'; import { Mundo } from './f_mundo.js?v=65';
+import { Carro as Fisico } from './f_carro.js?v=66'; import { ficha } from './f_fichas.js?v=66'; import { Terreno } from './f_terreno.js?v=66'; import { Batidas, carcaca, casca } from './f_batida.js?v=66'; import { lim } from './f_nucleo.js?v=66'; import { Mundo } from './f_mundo.js?v=66';
 const KGFM = 9.80665;
 // ficha antiga do jogo (FICHAS do veiculo.js) -> formato do catálogo. Serve para os modelos que ainda não têm carro nosso
 export function doJogo(info, rodas, F){
@@ -15,6 +15,8 @@ export function liga(mv, opcoes = {}){
   mv.estatico = (x0, x1, y0, y1, z0, z1, at) => { if (!dentro && y1 > .45 && y0 < 1.2) bat.poe({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hz: (z1 - z0) / 2, y0, y1 }); return est(x0, x1, y0, y1, z0, z1, at); };
   mv.laje = (x0, x1, z0, z1, h, b) => { dentro++; ter.laje(x0, x1, z0, z1, h); const r = laje(x0, x1, z0, z1, h, b); dentro--; return r; };
   mv.cilindro = (x, z, r, h) => { bat.poe({ tipo: 'poste', x, z, r, y1: h }); return cil(x, z, r, h); };
+  // carro contra carro é da batida.js. As caixas internas do Jolt, se se tocassem, erguiam um carro em cima do outro e ele ficava parado de bico no ar
+  mv.fis.ids = new Set(); if (mv.ouvinteC){ const J = mv.J, num = (q) => J.wrapPointer(q, J.Body).GetID().GetIndexAndSequenceNumber(); mv.ouvinteC.OnContactValidate = (a, b) => mv.fis.ids.has(num(a)) && mv.fis.ids.has(num(b)) ? J.ValidateResult_RejectAllContactsForThisBodyPair : J.ValidateResult_AcceptAllContactsForThisBodyPair; }
   mv.passo = (dt = 1 / 120) => { for (const c of carros) c.leJolt(); const fs = carros.map((c) => c.fis); M.carros = fs; bat.passo(dt, fs); M.corposNoChao(); for (const c of carros){ carcaca(c.fis, ter, dt); c.fis.passo(dt, ter, c.jogador || !c.longe ? 2 : 1); c.poeJolt(dt); } if (M.gente.length || M.motos.length){ M.nivelGente(); M.passoGente(dt); for (const c of carros) c.poeJolt(dt); } if (mv.fis.depois.length){ for (const f of mv.fis.depois) f(dt); for (const c of carros) c.poeJolt(dt); } passo(dt); };
   return mv.fis;
 }
@@ -24,7 +26,7 @@ export class Carro {
     this.rodas = [...rodas].sort((a, b) => b[0] - a[0] || a[2] - b[2]); this.xm = cat.xm ?? (this.rodas[0][0] + this.rodas[2][0]) / 2; this.fis = new Fisico(this.f); this.fis.casca = casca(this.f); this.repouso = .2; this.carga = [0, 0, 0, 0]; this.pesado = this.f.massa > 5000;
     const f = this.f, forma = this.forma();
     this.poeFis(x, y, z, yaw); const b = this.fis, cs = new J.BodyCreationSettings(forma, new J.RVec3(b.x, b.y, b.z), new J.Quat(b.qx, b.qy, b.qz, b.qw), J.EMotionType_Dynamic, 1); cs.mOverrideMassProperties = J.EOverrideMassProperties_CalculateInertia; cs.mMassPropertiesOverride.mMass = f.massa; cs.mFriction = .3; cs.mRestitution = 0; cs.mLinearDamping = cs.mAngularDamping = 0; cs.mAllowSleeping = false; cs.mGravityFactor = 0; if (J.EMotionQuality_LinearCast !== undefined) cs.mMotionQuality = J.EMotionQuality_LinearCast;
-    this.corpo = mundo.bi.CreateBody(cs); J.destroy(cs); mundo.bi.AddBody(this.corpo.GetID(), J.EActivation_Activate); this.v3 = new J.Vec3(0, 0, 0); this.w3 = new J.Vec3(0, 0, 0); this.dado = null; W.carros.push(this);
+    this.corpo = mundo.bi.CreateBody(cs); J.destroy(cs); mundo.bi.AddBody(this.corpo.GetID(), J.EActivation_Activate); this.v3 = new J.Vec3(0, 0, 0); this.w3 = new J.Vec3(0, 0, 0); this.dado = null; W.carros.push(this); W.ids.add(this.corpo.GetID().GetIndexAndSequenceNumber());
     // rodas vistas como no Jolt, para quem lê vc.GetWheel(i).SetAngularVelocity / GetSteerAngle
     this.vc = { GetWheel: (i) => ({ SetAngularVelocity: (w) => { this.fis.rodas[i].w = w; }, GetAngularVelocity: () => this.fis.rodas[i].w, GetSteerAngle: () => -this.fis.rodas[i].est, HasContact: () => this.fis.rodas[i].chao, GetRotationAngle: () => this.fis.rodas[i].giro, GetSuspensionLength: () => .2 - (this.fis.rodas[i].comp - this.f.sobe) }) };
   }
@@ -52,5 +54,5 @@ export class Carro {
   estado(){ const e = this.fis.estado(), c = this.fis; e.x -= c.r00 * this.xm; e.y -= c.r10 * this.xm; e.z -= c.r20 * this.xm; return e; }
   poe(x, y, z, yaw){ const J = this.J; this.poeFis(x, y, z, yaw); const c = this.fis, p = new J.RVec3(c.x, c.y, c.z), q = new J.Quat(c.qx, c.qy, c.qz, c.qw), o = this.off; void o; this.m.bi.SetPositionAndRotation(this.corpo.GetID(), p, q, J.EActivation_Activate); this.v3.Set(0, 0, 0); this.m.bi.SetLinearAndAngularVelocity(this.corpo.GetID(), this.v3, this.v3); J.destroy(p); J.destroy(q); this.dado = null; }
   tranco(s){ const c = this.fis; if (!this.dado) this.leJolt(); this.dado[6] += c.r00 * 1.6 * s; this.dado[7] += 1.3; this.dado[8] += c.r20 * 1.6 * s; }
-  tira(){ const m = this.m, l = this.w.carros, i = l.indexOf(this); if (i >= 0) l.splice(i, 1); if (m.cala) m.cala(this.corpo); m.bi.RemoveBody(this.corpo.GetID()); m.bi.DestroyBody(this.corpo.GetID()); this.J.destroy(this.v3); this.J.destroy(this.w3); }
+  tira(){ const m = this.m, l = this.w.carros, i = l.indexOf(this); if (i >= 0) l.splice(i, 1); this.w.ids.delete(this.corpo.GetID().GetIndexAndSequenceNumber()); if (m.cala) m.cala(this.corpo); m.bi.RemoveBody(this.corpo.GetID()); m.bi.DestroyBody(this.corpo.GetID()); this.J.destroy(this.v3); this.J.destroy(this.w3); }
 }

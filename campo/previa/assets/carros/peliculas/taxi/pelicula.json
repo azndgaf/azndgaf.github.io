@@ -1,0 +1,86 @@
+{
+ "id": "taxi",
+ "nome": "Táxi",
+ "carro": "grisalho",
+ "cor_base": "#f3f2ee",
+ "brilho": {
+  "fosco": {
+   "aspereza": 0.42
+  },
+  "refletivo": {
+   "aspereza": 0.3,
+   "volta_a_luz": true
+  },
+  "onde": "canal G de <vista>-dados.webp"
+ },
+ "dados": "R relevo (borda, emenda, bolha, canto), G refletivo, B onde há película",
+ "numero": {
+  "padrao": "##.###-##",
+  "exemplo": "30.417-26",
+  "atlas": "numeros.webp",
+  "casas": "0123456789.- ",
+  "casa_px": [
+   128,
+   160
+  ],
+  "altura_da_letra_px": 120,
+  "linha_de_base_px": 140,
+  "avanco": {
+   "0": 0.6471,
+   "1": 0.4057,
+   "2": 0.6257,
+   "3": 0.6229,
+   "4": 0.6914,
+   "5": 0.6271,
+   "6": 0.6286,
+   "7": 0.5814,
+   "8": 0.6286,
+   "9": 0.6214,
+   ".": 0.3186,
+   "-": 0.4729
+  },
+  "espaco": 0.05,
+  "onde": {
+   "lado-direito": [
+    {
+     "x": 0.6453,
+     "base": 0.66573,
+     "altura_px": 36.28,
+     "gira": 0
+    }
+   ],
+   "lado-esquerdo": [
+    {
+     "x": 0.3547,
+     "base": 0.66573,
+     "altura_px": 36.28,
+     "gira": 0
+    }
+   ],
+   "cima": [
+    {
+     "x": 0.29523,
+     "base": 0.49905,
+     "altura_px": 79.47,
+     "gira": 1.5708
+    }
+   ],
+   "frente": [
+    {
+     "x": 0.70667,
+     "base": 0.61538,
+     "altura_px": 23.41,
+     "gira": 0
+    }
+   ],
+   "tras": [
+    {
+     "x": 0.69333,
+     "base": 0.5007,
+     "altura_px": 33.16,
+     "gira": 0
+    }
+   ]
+  }
+ }
+}

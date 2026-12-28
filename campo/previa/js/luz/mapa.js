@@ -1,6 +1,6 @@
 // Mapa de alturas da cidade, tirado da própria cena: para cada metro quadrado, a altura do topo e, se houver vão embaixo (MASP, marquise), a altura do teto do vão.
 // É com ele que a luz sabe onde há parede (noite.js) e quanto céu cada lugar enxerga (rebatida.js).
-import { THREE } from './base.js?v=65';
+import { THREE } from './base.js?v=66';
 
 export class Mapa {
   constructor({ x0 = -360, z0 = -160, larg = 1320, prof = 240 } = {}){ Object.assign(this, { x0, z0, w: larg, h: prof }); this.topo = new Float32Array(larg * prof); this.vao = new Float32Array(larg * prof); this.pronto = false; }

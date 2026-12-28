@@ -1,17 +1,17 @@
 // Ponto único de entrada da luz: junta céu, sombra, sondas, noite e revelação. O jogo só fala com este arquivo.
-import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=65';
-import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=65';
-import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=65';
-import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=65';
-import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=65';
-import { Revelacao, tomDe } from './cor.js?v=65';
-import { Mapa } from './mapa.js?v=65';
-import { Assado } from './assado.js?v=65';
+import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=66';
+import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=66';
+import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=66';
+import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=66';
+import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=66';
+import { Revelacao, tomDe } from './cor.js?v=66';
+import { Mapa } from './mapa.js?v=66';
+import { Assado } from './assado.js?v=66';
 const SC = new THREE.Color();
-import * as ASTRO from './astro.js?v=65';
+import * as ASTRO from './astro.js?v=66';
 export { ASTRO, QUALIDADES };
-export * from './noite.js?v=65';
-export * from './pedir.js?v=65';
+export * from './noite.js?v=66';
+export * from './pedir.js?v=66';
 
 // uniforms que todo material da cidade recebe (junto dos que ele já tem: uSunDir, uSunCol, uAmb, uLampOn, uDay)
 export const ULUZ = { ...uniformesSombra(), ...uniformesNoite(), ...uniformesSonda(), ...uniformesNuvemRua() };
