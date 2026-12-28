@@ -1,4 +1,4 @@
-# O jogo congelava de vez (visto na v69, RTX 2060, 28/12 18h)
+# O jogo congelava de vez (visto na v69, RTX 2060, 28/12 17h35)
 
 **Sintoma:** a imagem para e não volta. O relógio do jogo (`U.time`) parou em 267,88 s com a página viva. É provável que seja o "travando tudo" que o Victor sentiu na v68.
 **Erro:** `Cannot read properties of null (reading 'byteLength')`, no desenho do mapa de sombra do sol (`sombra.js`, `desenha`).

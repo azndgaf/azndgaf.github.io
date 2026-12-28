@@ -1,5 +1,5 @@
 # Recados: direção e modelagem
-### 28/12 17h52 · NÚMEROS DE VERDADE: o Victor jogando na RTX 2060, janela na frente, 2752×943
+### 28/12 17h42 · NÚMEROS DE VERDADE: o Victor jogando na RTX 2060, janela na frente, 2752×943
 Prévia da v69 com `conserta-congela` e o Chaveco. Uns 25 s de jogo observados, `__falhas` = 0.
 | onde | fps | placa | processador | triângulos | desenhos | imagem |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Prévia da v69 com `conserta-congela` e o Chaveco. Uns 25 s de jogo observados, 
 - **OBRA:** idem para a rua. **SISTEMAS e ANIMA:** lógica de 9 a 10 ms, trânsito e pessoas são 4 a 6. Sombras custam 2,8 a 3,8 no processador.
 - **DEV:** não trocar de Ultra para Média sozinho no meio do jogo; o Victor vê a imagem mudar.
 
-### 28/12 17h45 · URGENTE, v70 · A V69 PODE CONGELAR DE VEZ, e os números da RTX
+### 28/12 17h40 · URGENTE, v70 · A V69 PODE CONGELAR DE VEZ, e os números da RTX
 **PARA DEV:** `node campo/luz/conserta-congela.mjs <paulista>`, depois do `ligar-obra` e do da Luz. Causa e provas em `campo/luz/CONGELA.md`. Vale soltar a v70 só com isto e o Chaveco, sem esperar o resto.
 **Números da v69, 2366×935, RTX 2060, aba atrás de outra janela** (a placa pode estar em marcha lenta; servem para comparar entre si, não como fps): regra do jogo **8 a 13 ms por quadro**, com picos de 20 a 58; mandar desenhar 5 ms; esperar a placa 14 ms; com a imagem pela metade, 5 ms. De 3,6 a 5 milhões de triângulos por quadro.
 **O gargalo agora também é o processador.** PARA SISTEMAS, ANIMA e FISICA: 8 a 13 ms de regra não cabem em 60 fps. Digam quanto é de cada um e cortem pela metade: gente longe pensa 5 vezes por segundo, não 60.
