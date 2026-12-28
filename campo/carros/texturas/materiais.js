@@ -44,7 +44,7 @@ const L = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSp
  * gasto (bool), farolAmarelo (0..1), roda ('liga'|'aco'), placa ('mercosul'|'cinza'), placaN (0..7), noite (bool), longe (bool)
  */
 export function criaMateriais(base = './', o = {}) {
-  const lo = { longe: !!o.longe }, E = EPOCAS[o.epoca || '2014'], T = (n, p, x) => triplanar(base, n, { ...lo, ...x }, p), U = (n, p, x) => porUV(base, n, { ...lo, ...x }, p), P = (p) => new THREE.MeshPhysicalMaterial(p), tem = (n) => !!_indice[n];
+  const lo = { longe: !!o.longe }, E = EPOCAS[o.epoca || '2014'] || EPOCAS['80_popular'], T = (n, p, x) => triplanar(base, n, { ...lo, ...x }, p), U = (n, p, x) => porUV(base, n, { ...lo, ...x }, p), P = (p) => new THREE.MeshPhysicalMaterial(p), tem = (n) => !!_indice[n];
   const g = o.gasto ? 'gasto' : 'novo', med = o.pneu || '185_60_r15', tp = texturasPintura(base, lo); const sh = (n) => { const s = _indice[n].sheen; return s && s[0] ? { sheen: s[0], sheenRoughness: s[1], sheenColor: L(.18, .18, .185) } : {}; };
   const pint = typeof o.pintura === 'object' ? criaPintura(o.pintura, tp) : pinturaDaRua(o.pintura || 'vermelho', tp, o.desgaste || {});
   const vid = (cor, al, x = {}) => P({ color: cor, roughness: .02, metalness: 0, transparent: true, opacity: al, specularIntensity: 1, ior: 1.52, clearcoat: 0, depthWrite: false, side: THREE.DoubleSide, ...x });
@@ -79,7 +79,8 @@ export function vesteCarro(raiz, M, { rodas = true } = {}) {
   raiz.updateMatrixWorld(true); const inv = raiz.matrixWorld.clone().invert(); vestePintura(raiz, M.pintura); const cen = {}, cx = new THREE.Box3(), falta = new Set(); const pecas = []; raiz.traverse((x) => { if (x.isMesh) pecas.push(x); });
   const no = (x) => { while (x && !/^roda_/.test(x.name)) x = x.parent; return x; };
   for (const x of pecas) { const n = x.material.name, r = no(x); if (rodas && r && !cen[r.name]) { cx.setFromObject(r).applyMatrix4(inv); cen[r.name] = cx.getCenter(new THREE.Vector3()); }
-    if (n === 'pintura') continue; const m = M[n]; if (!m) { falta.add(n); continue; } if (rodas && r && /^(pneu|pneu_lado|banda|disco)$/.test(n)) uvDaRoda(x, n, inv, cen[r.name]);
+    if (n === 'pintura') continue; let m = M[n]; if (n === 'tela' && M.tela_grande) { x.geometry.computeBoundingBox(); const b = x.geometry.boundingBox.clone().applyMatrix4(x.matrixWorld); if (b.max.x - b.min.x > .13) m = M.tela_grande; } if (!m) { falta.add(n); continue; } if (rodas && r && /^(pneu|pneu_lado|banda|disco)$/.test(n)) uvDaRoda(x, n, inv, cen[r.name]);
+    if (/^(mostrador|tela|placa)$/.test(n) && x.geometry.attributes.uv) { const g = x.geometry = x.geometry.clone(), s = g.attributes.uv, a = new Float32Array(s.count * 2); for (let i = 0; i < s.count; i++) { const u = s.getX(i), v = s.getY(i), z = Math.abs(u) < 1e-4 && Math.abs(v) < 1e-4; a[2 * i] = z ? 9 : u; a[2 * i + 1] = z ? 9 : v; } g.setAttribute('uv', new THREE.BufferAttribute(a, 2)); } // borda sem UV: cai no canto preto
     if (m.userData._tri) { const c = m.clone(); c.name = n; c.userData = { _tri: { ...m.userData._tri, uPeca: { value: inv.clone().multiply(x.matrixWorld) } } }; const f = m.onBeforeCompile; c.onBeforeCompile = (s) => { const g = m.userData._tri; m.userData._tri = c.userData._tri; f(s); m.userData._tri = g; }; c.customProgramCacheKey = m.customProgramCacheKey; x.material = c; } else x.material = m; }
   if (falta.size) console.error('sem material: ' + [...falta]); return raiz;
 }

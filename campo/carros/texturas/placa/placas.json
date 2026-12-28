@@ -1,0 +1,43 @@
+{
+ "ordem": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+ "colunas": 12,
+ "celula": [
+  112,
+  224
+ ],
+ "base": [
+  1024,
+  333
+ ],
+ "yc": {
+  "mercosul": 198,
+  "cinza": 204
+ },
+ "passo": {
+  "mercosul": 112,
+  "cinza": 118,
+  "traco": 52
+ },
+ "prontas": {
+  "mercosul": [
+   "WRM2HA0",
+   "KRS3KN0",
+   "WBB1FT0",
+   "URG2JW6",
+   "KXY6ND9",
+   "HTP3FK7",
+   "KLX2XC7",
+   "DTE7BX5"
+  ],
+  "cinza": [
+   "LM7-9018",
+   "FE0-9650",
+   "XZ0-8185",
+   "DD1-3490",
+   "DW6-0863",
+   "JP4-8184",
+   "ED5-1153",
+   "JB4-0042"
+  ]
+ }
+}

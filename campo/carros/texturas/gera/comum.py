@@ -51,7 +51,7 @@ def anota(nome,mundo,arqs,**k):
     with open(IDX+'.trava','w') as t:
         fcntl.flock(t,fcntl.LOCK_EX); d=json.load(open(IDX)) if os.path.exists(IDX) else {}
         d[nome]=dict(metros=[round(float(x),5) for x in mundo],arquivos=arqs,script=os.path.basename(sys.argv[0]),**k); json.dump(d,open(IDX,'w'),ensure_ascii=False,indent=1,sort_keys=True)
-def salva(nome,mundo,cor=None,H=None,N=None,rug=None,metal=None,ao=None,forca=1.,emis=None,qc=88,qn=90,qo=86,longe=512,extra=None,**info):
+def salva(nome,mundo,cor=None,H=None,N=None,rug=None,metal=None,ao=None,forca=1.,emis=None,qc=86,qn=84,qo=80,longe=512,extra=None,**info):
     """grava nome_cor, nome_normal, nome_orm (e nome_luz) na resolução cheia e em 512/. Rugosidade de longe recebe a variação da normal perdida (Toksvig)"""
     g=[]; 
     if N is None and H is not None: N=normal(H,mundo,forca)

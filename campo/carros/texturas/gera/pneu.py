@@ -58,7 +58,7 @@ def banda(nome,desenho,volta,larg,gasto):
     if not gasto: cor=np.array([.0280,.0276,.0278])*(1+.10*med+.10*gr)[...,None]; rug=.70+.05*med+.05*(1-topo); brilho=0
     else:
         po=np.clip(.30+.22*gr+.08*med,0,1)*(.45+.55*suave(.10,.02,np.minimum(vv,1-vv))); base_=np.array([.046,.0445,.043])*(1+.14*med+.10*fino)[...,None]; fundo=np.array([.060,.053,.044])*(1+.25*gr)[...,None]; cor=mistura(mistura(base_,np.array([.085,.076,.064]),po*.40),fundo,(1-topo)*.75); rug=.84+.05*med+.04*(1-topo)
-    cor=cor*(.35+.65*ao)[...,None]; salva(nome,m,cor=np.clip(cor,0,1).astype(np.float32),N=N.astype(np.float32),rug=np.clip(rug,0,1),ao=ao,longe=1024,qn=88,desenho=desenho,altura_m=P*res)
+    cor=cor*(.35+.65*ao)[...,None]; salva(nome,m,cor=np.clip(cor,0,1).astype(np.float32),N=N.astype(np.float32),rug=np.clip(rug,0,1),ao=ao,longe=1024,qn=82,desenho=desenho,altura_m=P*res)
 # ---- lateral
 F=lambda wd,t:(lambda f:(f.set_variation_by_axes([100,wd]) if False else f,f)[1])(ImageFont.truetype({'x':'/usr/share/fonts/opentype/inter/InterDisplay-Black.otf','b':'/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf','m':'/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'}[wd],t))
 def lateral(nome,marca,modelo,medida,indice,talao,ombro_mm,gasto,estilo,carga):
@@ -117,7 +117,7 @@ def lateral(nome,marca,modelo,medida,indice,talao,ombro_mm,gasto,estilo,carga):
     cor=np.array([.0270,.0266,.0268])*(1+.05*med+.22*am-.12*fx)[...,None]; rug=.58+.03*med+.12*fx+.02*fino-.13*am
     if gasto:
         po=np.clip(.40+.20*ny(ruido(h,w,.08,m,25,2.))+.10*med,0,1); frg=suave(O*.12,0,Yb); cor=np.array([.046,.044,.042])*(1+.10*med+.20*am)[...,None]; cor=mistura(cor,np.array([.105,.092,.075]),po*(.34*(1-.45*am)+.10*(1-ao)*3)); cor=mistura(cor,np.array([.040,.022,.012]),frg*(.45+.3*po)); cor=mistura(cor,np.array([.115,.110,.104]),ny(ral)*.5); cor=cor*(1-.45*ny(rach))[...,None]; rug=.82+.05*med+.05*po
-    cor=cor*(.55+.45*ao)[...,None]; salva(nome,m,cor=np.clip(cor,0,1).astype(np.float32),N=N.astype(np.float32),rug=np.clip(rug,0,1),ao=ao,longe=1024,qn=88,medida=medida,marca=marca,raio_talao_m=talao)
+    cor=cor*(.55+.45*ao)[...,None]; salva(nome,m,cor=np.clip(cor,0,1).astype(np.float32),N=N.astype(np.float32),rug=np.clip(rug,0,1),ao=ao,longe=1024,qn=82,medida=medida,marca=marca,raio_talao_m=talao)
 if __name__=='__main__':
     q=sys.argv[1:] 
     for g,s in ((0,'novo'),(1,'gasto')):

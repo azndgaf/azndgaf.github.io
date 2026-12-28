@@ -1,0 +1,692 @@
+{
+ "lado": 2048,
+ "aviso": "caixa=[x,y,largura,altura] em pixels a partir do CANTO DE CIMA da imagem; metros=tamanho real da caixa; faixa=true usa UV 0..1 (u repete, v não); pinta=true multiplica pela cor do carro",
+ "atlas": {
+  "interior": {
+   "tecido": {
+    "caixa": [
+     16,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.06,
+     0.06235
+    ]
+   },
+   "tecido_malha": {
+    "caixa": [
+     16,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.06,
+     0.06235
+    ]
+   },
+   "tecido_veludo": {
+    "caixa": [
+     528,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.22,
+     0.22
+    ]
+   },
+   "tecido_xadrez": {
+    "caixa": [
+     1040,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "tecido2": {
+    "caixa": [
+     1552,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.096,
+     0.096
+    ]
+   },
+   "tecido_pontilhado": {
+    "caixa": [
+     1552,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.096,
+     0.096
+    ]
+   },
+   "couro": {
+    "caixa": [
+     16,
+     528,
+     480,
+     480
+    ],
+    "metros": [
+     0.24,
+     0.24
+    ]
+   },
+   "couro_perfurado": {
+    "caixa": [
+     528,
+     528,
+     480,
+     480
+    ],
+    "metros": [
+     0.13,
+     0.13
+    ]
+   },
+   "painel": {
+    "caixa": [
+     1040,
+     528,
+     480,
+     480
+    ],
+    "metros": [
+     0.1,
+     0.1
+    ]
+   },
+   "painel_areia": {
+    "caixa": [
+     1552,
+     528,
+     480,
+     480
+    ],
+    "metros": [
+     0.06,
+     0.06
+    ]
+   },
+   "soft_touch": {
+    "caixa": [
+     16,
+     1040,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "preto_liso": {
+    "caixa": [
+     528,
+     1040,
+     480,
+     480
+    ],
+    "metros": [
+     0.25,
+     0.25
+    ]
+   },
+   "carpete": {
+    "caixa": [
+     1040,
+     1040,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "forro": {
+    "caixa": [
+     1552,
+     1040,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "painel_claro": {
+    "caixa": [
+     16,
+     1552,
+     480,
+     480
+    ],
+    "metros": [
+     0.06,
+     0.06
+    ]
+   },
+   "cinto": {
+    "caixa": [
+     528,
+     1552,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "serigrafia": {
+    "caixa": [
+     784,
+     1552,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "miolo": {
+    "caixa": [
+     1040,
+     1552,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "ponteiro": {
+    "caixa": [
+     1296,
+     1552,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "marca": {
+    "caixa": [
+     1552,
+     1552,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "cromado": {
+    "caixa": [
+     1808,
+     1552,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   }
+  },
+  "borracha_metal": {
+   "pneu_lado": {
+    "caixa": [
+     0,
+     8,
+     2048,
+     240
+    ],
+    "metros": [
+     1.56137,
+     0.107
+    ],
+    "faixa": true
+   },
+   "pneu": {
+    "caixa": [
+     0,
+     8,
+     2048,
+     240
+    ],
+    "metros": [
+     1.56137,
+     0.107
+    ],
+    "faixa": true
+   },
+   "pneu_lado_gasto": {
+    "caixa": [
+     0,
+     264,
+     2048,
+     240
+    ],
+    "metros": [
+     1.56137,
+     0.107
+    ],
+    "faixa": true
+   },
+   "banda": {
+    "caixa": [
+     0,
+     520,
+     2048,
+     240
+    ],
+    "metros": [
+     1.82,
+     0.15
+    ],
+    "faixa": true
+   },
+   "banda_gasta": {
+    "caixa": [
+     0,
+     776,
+     2048,
+     240
+    ],
+    "metros": [
+     1.82,
+     0.15
+    ],
+    "faixa": true
+   },
+   "disco": {
+    "caixa": [
+     0,
+     1032,
+     2048,
+     112
+    ],
+    "metros": [
+     0.56549,
+     0.056
+    ],
+    "faixa": true
+   },
+   "disco_enferrujado": {
+    "caixa": [
+     0,
+     1160,
+     2048,
+     112
+    ],
+    "metros": [
+     0.56549,
+     0.056
+    ],
+    "faixa": true
+   },
+   "borracha": {
+    "caixa": [
+     16,
+     1296,
+     480,
+     480
+    ],
+    "metros": [
+     0.1,
+     0.1
+    ]
+   },
+   "plastico": {
+    "caixa": [
+     528,
+     1296,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "plastico_desbotado": {
+    "caixa": [
+     1040,
+     1296,
+     480,
+     480
+    ],
+    "metros": [
+     0.5,
+     0.5
+    ]
+   },
+   "aro": {
+    "caixa": [
+     1552,
+     1296,
+     480,
+     480
+    ],
+    "metros": [
+     0.25,
+     0.25
+    ]
+   },
+   "calota": {
+    "caixa": [
+     1552,
+     1296,
+     480,
+     480
+    ],
+    "metros": [
+     0.25,
+     0.25
+    ]
+   },
+   "pinca": {
+    "caixa": [
+     16,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "tambor": {
+    "caixa": [
+     16,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "roda_aco": {
+    "caixa": [
+     272,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     0.25,
+     0.25
+    ]
+   },
+   "aro_escuro": {
+    "caixa": [
+     528,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "cromado": {
+    "caixa": [
+     784,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "refletor": {
+    "caixa": [
+     1040,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "farol_fundo": {
+    "caixa": [
+     1296,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "espelho": {
+    "caixa": [
+     1552,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   },
+   "preto": {
+    "caixa": [
+     1808,
+     1808,
+     224,
+     224
+    ],
+    "metros": [
+     1.0,
+     1.0
+    ],
+    "liso": true
+   }
+  },
+  "cofre": {
+   "cofre": {
+    "caixa": [
+     16,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.3,
+     0.3
+    ],
+    "pinta": true
+   },
+   "motor": {
+    "caixa": [
+     528,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.15,
+     0.15
+    ]
+   },
+   "aluminio": {
+    "caixa": [
+     528,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.15,
+     0.15
+    ]
+   },
+   "radiador": {
+    "caixa": [
+     1040,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.06,
+     0.06
+    ]
+   },
+   "escapamento": {
+    "caixa": [
+     1552,
+     16,
+     480,
+     480
+    ],
+    "metros": [
+     0.2,
+     0.2
+    ]
+   },
+   "manta": {
+    "caixa": [
+     16,
+     528,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "chicote": {
+    "caixa": [
+     528,
+     528,
+     480,
+     480
+    ],
+    "metros": [
+     0.06,
+     0.06
+    ]
+   },
+   "mangueira": {
+    "caixa": [
+     1040,
+     528,
+     480,
+     480
+    ],
+    "metros": [
+     0.1,
+     0.1
+    ]
+   },
+   "correia": {
+    "caixa": [
+     1552,
+     528,
+     480,
+     480
+    ],
+    "metros": [
+     0.05,
+     0.05
+    ]
+   },
+   "plastico_motor": {
+    "caixa": [
+     16,
+     1040,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "bateria": {
+    "caixa": [
+     16,
+     1040,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "ferro": {
+    "caixa": [
+     528,
+     1040,
+     480,
+     480
+    ],
+    "metros": [
+     0.12,
+     0.12
+    ]
+   },
+   "chapa_aco": {
+    "caixa": [
+     1040,
+     1040,
+     480,
+     480
+    ],
+    "metros": [
+     0.25,
+     0.25
+    ]
+   }
+  }
+ }
+}

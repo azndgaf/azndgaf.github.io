@@ -1,4 +1,51 @@
 {
+ "lente/farol": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "script": "lentes.py"
+ },
+ "lente/gomo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.08,
+   0.08
+  ],
+  "script": "lentes.py"
+ },
+ "lente/prisma": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.048,
+   0.04988
+  ],
+  "script": "lentes.py"
+ },
+ "lente/ranhura": {
+  "arquivos": [
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.12,
+   0.12
+  ],
+  "script": "lentes.py"
+ },
  "mascara/mascaras_a": {
   "arquivos": [
    ""
@@ -102,6 +149,66 @@
   ],
   "script": "superficies.py"
  },
+ "painel/painel_2000": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "painel/painel_2014": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "painel/painel_2026": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "painel/painel_70": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "painel/painel_80": {
+  "arquivos": [
+   "cor",
+   "luz"
+  ],
+  "metros": [
+   0.248,
+   0.0775
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
  "pintura/casca": {
   "arquivos": [
    ""
@@ -122,6 +229,82 @@
    0.08
   ],
   "script": "mascaras.py"
+ },
+ "placa/base_cinza": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.4,
+   0.13
+  ],
+  "repete": false,
+  "script": "placa.py"
+ },
+ "placa/base_mercosul": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.4,
+   0.13
+  ],
+  "repete": false,
+  "script": "placa.py"
+ },
+ "placa/placas_cinza": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "colunas": 2,
+  "linhas": 4,
+  "metros": [
+   0.8,
+   0.52
+  ],
+  "repete": false,
+  "script": "placa.py",
+  "sequencias": [
+   "LM7-9018",
+   "FE0-9650",
+   "XZ0-8185",
+   "DD1-3490",
+   "DW6-0863",
+   "JP4-8184",
+   "ED5-1153",
+   "JB4-0042"
+  ]
+ },
+ "placa/placas_mercosul": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "colunas": 2,
+  "linhas": 4,
+  "metros": [
+   0.8,
+   0.52
+  ],
+  "repete": false,
+  "script": "placa.py",
+  "sequencias": [
+   "WRM2HA0",
+   "KRS3KN0",
+   "WBB1FT0",
+   "URG2JW6",
+   "KXY6ND9",
+   "HTP3FK7",
+   "KLX2XC7",
+   "DTE7BX5"
+  ]
  },
  "plastico/borracha": {
   "arquivos": [
@@ -530,5 +713,41 @@
    0.25,
    0.6
   ]
+ },
+ "tela/multimidia_2014": {
+  "arquivos": [
+   "dia",
+   "noite"
+  ],
+  "metros": [
+   0.21,
+   0.112
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "tela/multimidia_2026": {
+  "arquivos": [
+   "dia",
+   "noite"
+  ],
+  "metros": [
+   0.21,
+   0.112
+  ],
+  "repete": false,
+  "script": "painel.py"
+ },
+ "tela/radio_2000": {
+  "arquivos": [
+   "dia",
+   "noite"
+  ],
+  "metros": [
+   0.092,
+   0.018
+  ],
+  "repete": false,
+  "script": "painel.py"
  }
 }

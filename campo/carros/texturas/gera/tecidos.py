@@ -38,7 +38,7 @@ def malha():
     R=.00074; fora=suave(R-.00006,R+.00010,rr); bor=np.exp(-((rr-R-.00022)/.00024)**2)
     # fios da face contornam o furo; embaixo, fios esticados
     fio=np.cos(2*np.pi*(rr/.00021+.35*np.sin(an*2)))*fora; tor=np.cos(2*np.pi*(an*9/np.pi+rr/.0005)); g=grao(n,n,21,.9); pil=.5+.5*np.cos(2*np.pi*(X*210+.4*np.sin(2*np.pi*Y*24)))
-    H=fora*.00050+bor*.00022+fio*.000040+tor*fora*.000014+(1-fora)*pil*.00004+g*.000008; cor=np.array([.0185,.0185,.0200])*(1+.22*fio+.12*g+.08*tor*fora)[...,None]*(.28+.72*fora+.25*(1-fora)*pil)[...,None]; fecha('tecido/malha_preta',m,np.clip(cor,0,1),H,.80+.06*g+.08*(1-fora),1.,ao_r=(.0003,.0008),sheen=[.18,.55])
+    H=fora*.00050+bor*.00022+fio*.000040+tor*fora*.000014+(1-fora)*pil*.00004+g*.000008; cor=np.array([.0185,.0185,.0200])*(1+.22*fio+.12*g+.08*tor*fora)[...,None]*(.28+.72*fora+.25*(1-fora)*pil)[...,None]; fecha('tecido/malha_preta',m,np.clip(cor,0,1),H,.80+.06*g+.08*(1-fora),1.,ao_r=(.0003,.0008),sheen=[.18,.55],qn=88)
 def grao_couro(m,s,esc=1.):
     a1,a2,i=celulas(n,n,int(m[0]*m[1]/(.00125*esc)**2),s,m,1.); wx,wy=(ruido(n,n,.004,m,s+1,2.4)*.55*mm for mm in (n*.0004/m[0],n*.0004/m[1])); e=a2-a1; e=desloca(e,wx,wy); q=np.random.default_rng(s+2).normal(0,1,i.max()+1)[i]; q=desloca(q,wx,wy)
     b1,b2,_=celulas(n,n,int(m[0]*m[1]/(.0045*esc)**2),s+3,m,1.); f=desloca(b2-b1,wx*2.4,wy*2.4); fund=.55+.45*suave(-1,1,ruido(n,n,.02,m,s+4)); vale=np.exp(-e/(.00016*esc))*fund; ruga=np.exp(-f/(.00026*esc))*suave(-.4,1.2,ruido(n,n,.03,m,s+5)); poro=np.maximum(-ruido(n,n,.0005,m,s+6,2.)-1.7,0); fino=ruido(n,n,.0006,m,s+7,1.8)

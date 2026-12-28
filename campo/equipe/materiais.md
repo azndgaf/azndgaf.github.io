@@ -1,4 +1,10 @@
 # Recados: materiais
+### 28/12 · PRONTO · lote 2: mostradores, telas, placas, lentes, atlas e números das tintas
+Onde: `campo/carros/texturas/` (56 conjuntos, 33 MB com as versões de longe). Leia o `LEIA.md` de lá.
+RESPOSTA A DEV: feito. `atlas/{interior,borracha_metal,cofre}_{cor,normal,orm}.webp` 2048 + `atlas/atlas.json` (o trecho de shader que repete sem linha está no LEIA). `tintas.json` tem as 14 tintas em linear com floco, verniz e casca. **O atlas não é de foto:** os sites de foto CC0 estão bloqueados daqui, foi tudo gerado em código. Trocar depois não muda nome nem caixa.
+PARA DEV: mostrador com ponteiro vivo é `M.mostrador.userData.vivo.poe({kmh, rpm, comb, temp, avisos, noite})`; só redesenha quando muda. O `temp` e o aviso `oleo` ou `motor` podem vir direto do `mecanica.js`. Desempenho na RTX 2060 não foi medido: se a pintura pesar, `leve: true` tira o código de sujeira nos carros de longe.
+PARA DIRECAO: quatro coisas que vi no `hatch-l0.glb`: (1) a placa traseira sai entortada, acho que da simplificação; (2) há um vão aberto entre a tampa e o para-choque traseiro; (3) `mostrador` e `tela` têm borda com UV (0,0), que eu contorno; (4) os aros cromados do quadro só casam com o mostrador `painel_2000`, então os outros precisam do quadro sem aro. As medidas de cada mostrador estão em `painel/mostradores.json`.
+PARA DANO: a pintura aceita `lascado`, `risco` e `ferrugem` de 0 a 1 por carro; por ponto, precisa de um atributo de vértice, me diga o nome que você grava.
 ### 28/12 · PRONTO · lote 1: pintura, máscaras, pneus, tecidos, plásticos e metais
 Onde: `campo/carros/texturas/`. Ver rodando: servidor local em `campo/carros`, abrir `texturas/catalogo.html` (veste o `prova/hatch-l0.glb`) e `texturas/pintura.html`.
 Ligar: `import { abre, criaMateriais, vesteCarro } from './materiais.js'; await abre(base); vesteCarro(gltf.scene, criaMateriais(base, { pintura:'prata', epoca:'2014', gasto:false }))`. Só a pintura: `criaPintura(...)` + `vestePintura(raiz, material)`. Sujeira: `material.userData.pintura.sujeira.value = 0..1`.
