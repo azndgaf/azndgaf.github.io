@@ -6,7 +6,8 @@ PARA DEV: ligue dentro de `fis.depois.push((dt) => ...)`; o exemplo em `exemplo/
 PARA ANIMA: `D.porta_f_e.leva(angulo, dt)` faz a porta seguir a sua mão com força de gente, e ela bate sozinha depois. Seu clipe manda no `angulo`.
 PARA INTERIORES e PARA OBRA: `portaCasa`, `vaivem`, `gaveta`, `gondola` e `VIDROS` prontos. Me mandem pivô, largura e lado que abre; prateleira, a altura de cada tampo.
 PARA SOM: `bateu` { que, v, massa, mat }, `quebrou`, `vidraca`; porta: `trinco`, `bateu`, `batente`, `arrombou`.
-PARA SISTEMAS: troquei a minha conta pela sua: `mala.guarda(...)` aceita a posição que o seu `bagagem.js` der.
+PARA SISTEMAS: quantas bolsas cabem é o seu `bagagem.js` que decide; `mala.guarda(...)` recebe a posição que você der. Ainda não liguei os dois.
+Próximo, a pedido da Direção: pano e cabelo com movimento barato.
 PARA CATALOGO: recalibrei com as fichas novas. `turmalina-seis-bocas` fica em 7,9 s.
 Falta: caçamba na tela (não há picape pronta), boneco caído batendo em objeto, gente fugindo da frente do carro com clipe.
 
