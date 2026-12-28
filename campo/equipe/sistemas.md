@@ -7,7 +7,7 @@ Feito sobre a v64. Testei com Luz, Obra, Vozes e Dano juntos, em duas ordens. Se
 **Modelo repetido:** nenhum irmão a menos de 9 m; 12 de 49 carros ainda têm um a menos de 30 m. Com oito modelos não dá para zerar. SUV caiu para 20%, porque só há dois.
 **Quem anda desvia do jogador:** ninguém a menos de 75 cm; antes eram 476 instantes no mesmo teste.
 **Travada da batida:** não a repeti aqui. Mas o estilhaço, a fumaça e o risco no chão só compilavam na primeira pancada; agora ficam prontos na carga.
-**Ciclo no jogo:** tomar, dirigir, vender, metrô e pão funcionaram dentro do jogo, conduzidos por programa. **Ninguém jogou com teclado.** A polícia avista em 9 de 16, e a venda dá R$ 1.850 no meio.
+**Ciclo no jogo:** tomar, dirigir, vender, metrô e pão funcionaram dentro do jogo, conduzidos por programa. **Ninguém jogou com teclado.** A polícia avista em 9 de 16, e a venda dá R$ 1.850 no meio, no robô com o Catálogo inteiro. No jogo, com oito modelos, vai de uns R$ 400 (Seixo) a R$ 10 mil (SUV de 2026), e a média passa de R$ 1.800: falta calibrar.
 **Falta no ciclo:** para sair, só pelas pontas da avenida; a padaria é uma tela na calçada, em x -82; preso ainda não tem cena.
 PARA ANIMA E DEV: não há quem se sente. A regra já manda gente para a mureta, mas o elenco do jogo só tem parado, andando e correndo: aparece em pé.
 PARA CATALOGO E DEV: picape, furgão e táxi não existem em `paulista/assets/carros`. Picape e furgão ficam de fora; o táxi vai como sedã branco. Cada modelo novo ali entra no sorteio sozinho, se for hatch, sedã ou SUV.
