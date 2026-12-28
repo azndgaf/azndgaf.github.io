@@ -16,7 +16,7 @@ const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], D
 // os modelos começam a baixar assim que o código chega, antes de a cidade ser montada: são eles que faltam para dar para jogar
 const ADIANTE = fetch(BASE + 'carros.json').then((r) => r.json()).then((lista) => ({ lista, brutos: lista.map((m) => fetch(BASE + m.id + '.a.pac')) }));
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
-const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3, 'tor-caixote': .62, 'tor-terceirao': .38, 'druida': .3, 'racha': .22, '421': .1, 'bijuteria': .08, 'chaveco': .68, 'fiasco-um': .55, 'grisalho': .07 };   // estimado: o quanto o modelo costuma estar gasto
+const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3, 'tor-caixote': .62, 'tor-terceirao': .38, 'druida': .3, 'racha': .22, '421': .1, 'bijuteria': .08, 'chaveco': .68, 'fiasco-um': .55, 'grisalho': .07, '48x': 0.14, 'cidadao': 0.1 };   // estimado: o quanto o modelo costuma estar gasto
 
 // inv = o arquivo do modelo veio com a frente virada para trás: gira meia volta em torno do eixo vertical (x e z trocam de sinal), inclusive o centro de cada roda
 function junta(node, nomes, n, inv){
