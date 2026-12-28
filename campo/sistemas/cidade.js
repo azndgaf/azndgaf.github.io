@@ -31,7 +31,7 @@ export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 20
     t = a.t ?? t + dt; hora = a.hora ?? (hora + dt / 3600) % 24; dia = a.dia ?? dia; chuva = a.chuva ?? chuva; luz = a.luz ?? luzDaHora(hora); cega = a.cega ?? cega; const amT = { t, hora, dia, chuva, faixaOcupada: rotina.faixaOcupada };
     // na pista: bloqueio da polícia, o jogador e quem está fugindo ou caído
     obst.length = 0; for (const o of policia.obstaculos()) obst.push(o); if (jogador.ativo && (jogador.noCarro || Math.abs(jogador.z) < 14)) obst.push({ x: jogador.x, z: jogador.z, ux: jogador.ux, uz: jogador.uz, len: jogador.noCarro ? 4.2 : .5, larg: jogador.noCarro ? 1.8 : .5, v: jogador.v, gente: !jogador.noCarro }); for (const p of rotina.pessoas) if ((p.fugindo || p.desacordado || p.reacao) && Math.abs(p.z) < 14 && Math.abs(p.z) > 2) obst.push({ x: p.x, z: p.z, ux: p.ux, uz: p.uz, len: .5, larg: .5, v: 0, gente: true });
-    if (a.obst) for (const o of a.obst) obst.push(o);      // carros que saíram do trânsito: o do jogador e os batidos
+    amT.jog = jogador.ativo && !jogador.noCarro ? jogador : null; if (a.obst) for (const o of a.obst) obst.push(o);      // carros que saíram do trânsito: o do jogador e os batidos
     if (fluxo){ amT.povo = rotina.povo; let n = 0; if (ruaAberta(amT.dia, amT.hora)) for (const c of transito.veics) if (!c.servico && c.via.id.startsWith('av')) n++; amT.carros = n; }      // domingo: um só entra na avenida quando o outro saiu
     transito.obstaculos(obst); transito.passo(dt, amT); rotina.passo(dt, amT);
     todos.length = 0; for (const p of rotina.pessoas) todos.push(p); for (const p of policia.aPe()) todos.push(p);

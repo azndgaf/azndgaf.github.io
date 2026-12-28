@@ -7,6 +7,7 @@ const CSS = `#mis{position:fixed;left:22px;bottom:92px;z-index:40;max-width:min(
 export async function criaMissao({ life, P, dirigir, entra, sai, relogio, toast, hora }){
   const J = async (u) => (await fetch(new URL(u, import.meta.url))).json(), [tabela, falas] = await Promise.all([J('./precos.json'), J('./falas-balcao.json')]), precos = criaPrecos(tabela), R = life.rua; await life.carsReady; for (let i = 0; i < 200 && !R.rua; i++) await new Promise((r) => setTimeout(r, 50)); if (!R.rua) throw new Error('a rua não subiu');
   for (const c of comFipe(await J('./carros.json'), precos)) R.fipe?.set(c.id, c.fipe);
+  R.rua.pula(18.3, R.rua.dia);      // a missão começa no fim da tarde, quando os desmanches que pagam melhor estão para abrir
   const conta = criaConta({ vivo: 40, conta: 180 }), C = criaCiclo({ rua: R.rua, precos, falas, conta, semente: (Date.now() / 6e4) | 0, portais: (v) => v.id.startsWith('av') }), j = R.rua.jogador, st = document.createElement('style'), hud = document.createElement('div'), tela = document.createElement('div'); st.textContent = CSS; hud.id = 'mis'; tela.id = 'misT'; document.head.append(st); document.body.append(hud, tela);
   let vaga = null, fase = '', marca = '', aviso = '', tAv = 0, tHora = 0, preso = false, senta = null, ops = [];
   const aPe = () => { if (dirigir.dirigindo) sai(); return !dirigir.dirigindo; };

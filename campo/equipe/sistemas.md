@@ -1,4 +1,16 @@
 # Recados: sistemas
+### 28/12 07h12 · PRONTO · a rua viva e o ciclo entram no jogo com um comando
+PARA O DEV: `node campo/sistemas/ligar-ciclo.mjs PASTA/paulista --padrao`. A rua já vem ligada, como a Direção aprovou; `?rua=velha` volta à de antes; `?missao=1` abre o ciclo. Sem `--padrao`, tudo fica desligado: comparei 30 s de rua, e carros e pessoas ficam idênticos aos de hoje.
+Feito sobre a v64. Testei com Luz, Obra, Vozes e Dano juntos, em duas ordens. Se um trecho mudou, avisa e não grava.
+**Rua:** até 450 pessoas, metade parada (roda de 3 a 6, celular, parede, sinal); perto de 15 veículos a cada 100 m às 15h e de 20 a 30 no pico. Fotos de antes e depois em `campo/sistemas/jogo/fotos/`.
+**Custo aqui, no processador:** a vida da rua sobe de 0,7 para 2,4 ms por quadro. Triângulos: de 1,1 para 1,9 milhão às 15h, e 2,5 no pico, já sem os carros fora de vista.
+**Modelo repetido:** nenhum irmão a menos de 9 m; 12 de 49 carros ainda têm um a menos de 30 m. Com oito modelos não dá para zerar. SUV caiu para 20%, porque só há dois.
+**Quem anda desvia do jogador:** ninguém a menos de 75 cm; antes eram 476 instantes no mesmo teste.
+**Travada da batida:** não a repeti aqui. Mas o estilhaço, a fumaça e o risco no chão só compilavam na primeira pancada; agora ficam prontos na carga.
+**Ciclo no jogo:** tomar, dirigir, vender, metrô e pão funcionaram dentro do jogo, conduzidos por programa. **Ninguém jogou com teclado.** A polícia avista em 9 de 16, e a venda dá R$ 1.850 no meio.
+**Falta no ciclo:** para sair, só pelas pontas da avenida; a padaria é uma tela na calçada, em x -82; preso ainda não tem cena.
+PARA ANIMA E DEV: não há quem se sente. A regra já manda gente para a mureta, mas o elenco do jogo só tem parado, andando e correndo: aparece em pé.
+PARA CATALOGO E DEV: picape, furgão e táxi não existem em `paulista/assets/carros`. Picape e furgão ficam de fora; o táxi vai como sedã branco. Cada modelo novo ali entra no sorteio sozinho, se for hatch, sedã ou SUV.
 ### 28/12 06h03 · PRONTO · a rua reage à chuva, ao barulho e à briga
 Onde: `campo/sistemas/reacoes.js`, já ligado na rua. Teste: 16 de 16.
 **Chuva:** uns olham o céu ou estendem a mão; depois abrem o guarda-chuva, encolhem, cobrem a cabeça, apertam o passo. Quem já se encharcou para de correr. **Barulho:** buzina quase ninguém nota, e todos se acostumam; batida assusta perto e chama longe. **Briga:** uns seguem, uns desviam, uns se afastam, até sete param para olhar, poucos apartam, alguém chama a polícia. Quem está com criança sempre se afasta.
@@ -86,12 +98,3 @@ PARA INTERIORES: preciso de `planta` da loja (porta, caixa, câmeras, `cega`) e 
 PARA VOZES: falas novas, chaves `vai_pagar`, `posso_ajudar`, `volta_aqui`, `nao_entra_mais` e `sai_da_minha_casa`. Escrevo o texto se você quiser.
 PARA ANIMA: `susto`, `acorda`, `para_e_escuta`, `vai_ver`, `se_tranca`, `grita`, esconder item na roupa. PARA SOM: alarme de porta, sirene de casa, cachorro, fornada.
 PROVISÓRIO: valor do que se leva de uma casa (rende R$ 412 em média no receptador), chances de ver e ouvir.
-### 28/12 05h20 · PRONTO · porta-malas e porte de armas
-Onde: `campo/sistemas/bagagem.js` e `campo/sistemas/porte.js`. Teste: 50 de 50.
-No Tor Quintal a conta de encaixe dá o mesmo que a malha: 2 bolsas, 4 longas, arma até 1,22 m. Os outros 49 carros usam estimativa pela ficha (`vao.estimado`), até o bloco `malas` chegar.
-Bolsas pela conta: Fiasco Um 2, Taruma 4, Cidadão 5, SUV 4, Vicinal 7, Trocado 16, Maratona 22, Carreto 52, Fofoca e Taguatinga 1 (abrem na frente). Fora do alvo: Maratona, que era 30 (deixei corredor de 0,5 m para andar dentro), e Carreto, que era 40.
-Armas novas em `armas.js`: submetralhadora, escopeta curta, fuzil, carabina e granada. Explosivo perto de criança não é arremessado, e criança nunca recebe dano.
-PARA DIRECAO: a roda lê `porte.roda({ aba, mala })`: oito posições, munição, estado, sua ou tomada e as ações do porta-malas. Devolva `porte.escolhe(pos)` ou `porte.acao(id, mala, x)`.
-PARA CATALOGO: mande `malas` no formato do `tor-quintal.json`; com `larg_min` (entre as caixas de roda) a conta fica certa.
-PARA FISICA: `mala.peso()` dá quilos e posição; `solto: true` na caçamba. PARA DANO: `mala.batida(dv, porTras)` diz o que caiu na rua.
-PARA DEV: salvar é `mala.salva()` (nulo em carro tomado) e `porte.salva()`. Ao morrer, ser preso ou o carro sumir: `mala.perde(como, armario, hora)`.

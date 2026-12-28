@@ -1,3 +1,13 @@
+# Encaixar no jogo com um comando
+
+```
+node campo/sistemas/ligar-ciclo.mjs PASTA/paulista            a rua viva e o ciclo, desligados por padrão
+node campo/sistemas/ligar-ciclo.mjs PASTA/paulista --padrao   a rua viva já vem ligada (?rua=velha volta à de antes)
+node campo/sistemas/ligar-rua.mjs PASTA/paulista [--padrao]   só a rua
+```
+`?rua=nova` liga a rua; `&missao=1` liga o ciclo. `--ver` só confere. Se um trecho do jogo mudou, o comando diz qual e não grava nada. Convive, em qualquer ordem, com os da Luz, da Obra, das Vozes e do Dano.
+Na missão: **F** faz a ação da tela; **2 a 9** escolhem as outras; nas telas, **1 a 9** ou o mouse.
+
 # Ligar a rua viva
 
 Uma chamada, uma lista por quadro. Nada aqui conhece Three.
