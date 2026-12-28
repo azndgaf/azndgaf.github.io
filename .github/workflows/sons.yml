@@ -1,0 +1,24 @@
+name: Buscar sons livres (branch campo)
+on:
+  push:
+    branches: [campo]
+    paths: ['campo/som/fonte/LISTA']
+permissions:
+  contents: write
+jobs:
+  busca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/som }
+      - run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null
+          cd campo/som/fonte; mkdir -p t
+          for n in $(cat LISTA); do
+            [ -f $n.flac ] && continue
+            for e in wav flac mp3; do for d in UPLOAD/$e UPLOAD/bwf-en UPLOAD/bwf-fr; do
+              curl -sfL -A 'Mozilla/5.0' -o t/$n.$e https://bigsoundbank.com/$d/$n.$e && [ $(stat -c%s t/$n.$e) -gt 8000 ] && ffprobe -v error t/$n.$e && break 2; rm -f t/$n.$e; done; done
+            f=$(ls t/$n.* 2>/dev/null | head -1); [ -n "$f" ] && ffmpeg -v error -y -i $f -t 40 $n.flac && echo "$n $f"
+          done; rm -rf t; ls -la
+          cd "$GITHUB_WORKSPACE"; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add campo/som/fonte && git commit -qm "sons: gravações CC0 do BigSoundBank" && git pull -q --rebase origin campo && git push -q origin HEAD:campo
