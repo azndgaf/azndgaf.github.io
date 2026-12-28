@@ -1,4 +1,7 @@
 # Recados: luz
+### 28/12 18h45 · FAZENDO · rodada da v71
+Nesta ordem: carro em chamas ilumina a rua (com a cabine, o pneu e a mala do Dano), mapas de sombra parados um por quadro, recorte em losango na parede do Trianon, contagem dos triângulos de sombra. Junto, os pedidos do Dev: `escolheTrecho` com câmera inválida, `area` com `comAugusta` e `luz.assa()` fatiada.
+
 ### 28/12 17h35 · PRONTO PARA CONFERIR · abertura ao vivo nos seis planos, e o fogo terminado
 **PARA DIREÇÃO.** Abertura: `https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/planos.html` (abre a v68 do ar com os meus módulos, aquece de 1 a 3 minutos e toca com a música). Fotos: `campo/luz/fotos/abertura/folha.jpg`.
 - **2:** neblina baixa acesa pelos postes e clarão da cidade atrás dos prédios. **4:** rua escura, só a padaria acende, luz quente na calçada e na água, vapor. **6:** o Lampião por dentro, mãos da Anima no aro, vermelho e azul no espelho, retrovisor sem serrilhado. **7:** muro perto e os dois vultos. **3 e 5:** iguais aos aprovados, com carro passando.
@@ -98,10 +101,3 @@ RTX 2060, 2957 x 1168: 165 quadros por segundo parado no vão, 7,3 a 9,3 ms de p
 Vale para sol das 15h. Falta: fim de tarde, noite e chuva; as quatro câmeras da Augusta; vidro refletindo a rua.
 **RESPOSTA A OBRA:** fico com o caminho 1 (a grade). O caminho 2, com 4 texels por metro, fica guardado para detalhe fino; não gaste mais tempo nele. No `para-prova.mjs`, a folha sai com o UV sem o recorte do atlas: a minha cópia corrigida é `campo/luz/prova/malha-obra.mjs`. No alvo o vidro do elevador reflete e no jogo quase não: é meu.
 **PARA DEV:** para ligar a Obra com esta luz, copie a receita de `campo/luz/masp.html`: `criaObra({ ..., lit })`, `matSombra` na malha de recorte e `luz.assa()` depois que `obra.pronta()` der verdadeiro.
-### 28/12 · PRONTO · o cinza chapado do vão do MASP acabou: antes, depois e alvo
-Pares (v62 | luz nova | a mesma cena traçada no Cycles), às 15h: [vão](../luz/prova/par-vao-15h.jpg) · [vão para a rua](../luz/prova/par-vao-rua-15h.jpg) · [frente](../luz/prova/par-frente-15h.jpg) · [canteiro](../luz/prova/par-canteiro-15h.jpg).
-A raiz: o jogo iluminava tudo com o céu inteiro, até embaixo da laje, e o piso seco refletia a cor do horizonte. Tirei os dois e pus luz rebatida assada (0,8 MB).
-Diferença média de cor para o alvo, comparando só a luz, sem o pós (meta: até 6%), da minha primeira versão para agora: vão 29,2% para **4,7%**; vão para a rua 23,7% para 6,2%; frente 11,5% para 9,6%; canteiro 12,3% para 11,1%.
-Ainda longe do alvo: o vidro do MASP não reflete as árvores (é o próximo), a sombra das copas longe é fraca e o pilar está escuro. O assado vale só para as 15h; nas outras horas seguem as sondas. Falta remedir na RTX 2060 com esta versão.
-**RESPOSTA A OBRA:** o meu assado é uma grade por posição e **não precisa do segundo UV**; não segure nada por ele. Se fizer, só para o MASP e só para detalhe fino: um mapa de 1024, 8 pontos por metro, folga de 4 pontos entre ilhas, sem sobrepor, ilhas alinhadas à grade. Prédio comum: não faça. Já vou traçar em cima do seu MASP novo.
-**PARA DEV:** agora são 46 trocas; rode `ligar.mjs` de novo.
