@@ -23,7 +23,7 @@ const T = [
   ['city.js', 'espelho no alfa (começo)', 'vec3 col;\n      if(style == 8){', () => 'vec3 col; float espK = 0.;\n      if(style == 8){'],
   ['city.js', 'folhas', 'vec3 light = uAmb*(.55+.75*max(N.y,0.)) + uSunCol*(max(sn_,0.)*.55 + max(-sn_,0.)*.16)', () => 'float shF = uDay > .01 ? sunShadow(w.xyz + uSunDir*.9, N) : 1.; vec3 light = ambiente(w.xyz, normalize(N + vec3(0.,.6,0.)))*1.25 + uSunCol*shF*(max(sn_,0.)*.62 + max(-sn_,0.)*.3)'],
   ['city.js', 'troncos', 'uAmb*(.5+.6*max(N.y,0.)) + sunLight(N)*.8*sunShadow(w.xyz + N*.3)', () => 'ambiente(w.xyz, N) + sunLight(N)*.8*sunShadow(w.xyz, N)'],
-  ['city.js', 'miolo da copa', 'woodMat(.012, .03, .014)', () => 'woodMat(.03, .062, .024)'],
+  ['city.js', 'miolo da copa', 'woodMat(.012, .03, .014)', () => 'woodMat(.019, .04, .016)'],
   ['city.js', 'sombra das copas', "    updateTrees({ x: 0, y: 99, z: 0 }, 45);", (m) => "    scene.userData.folhasSombra = { geo: leafG, M: TM, mapa: leafU.uLeaf.value };\n" + m],
   // ---- ground.js
   ['ground.js', 'luz do chão', '(uAmb*mix(.42,1.,uDay) + sunLight(N)*shG)*(1.-.62*vao*uDay*(1.-uShOn))', () => '(ambiente(vW, N) + sunLight(N)*shG)'],
@@ -69,5 +69,5 @@ const V = (fs.readFileSync(path.join(P, 'js/main.js'), 'utf8').match(/shared\.js
 for (const [f, nome, de, para] of T){ arq[f] ??= fs.readFileSync(path.join(P, 'js', f), 'utf8'); const s = arq[f], m = typeof de === 'string' ? (s.includes(de) ? de : null) : (s.match(de) || [null])[0]; if (m === null){ ruins.push(`${f}: ${nome}`); continue; } arq[f] = s.replace(m, () => para(m).replaceAll('__V__', V)); }
 if (ruins.length){ console.error('Não achei estes trechos (a versão mudou?):\n  ' + ruins.join('\n  ')); process.exit(1); }
 if (VER){ console.log(`Tudo no lugar: ${T.length} trocas em ${Object.keys(arq).length} arquivos (v${V}).`); process.exit(0); }
-fs.mkdirSync(path.join(P, 'js/luz'), { recursive: true }); for (const f of ['base', 'mapa', 'sombra', 'noite', 'rebatida', 'astro', 'ceu', 'cor', 'luz']) fs.copyFileSync(path.join(AQUI, f + '.js'), path.join(P, 'js/luz', f + '.js')); for (const f in arq) fs.writeFileSync(path.join(P, 'js', f), arq[f]);
+fs.mkdirSync(path.join(P, 'js/luz'), { recursive: true }); for (const f of ['base', 'mapa', 'sombra', 'noite', 'rebatida', 'astro', 'ceu', 'cor', 'pedir', 'luz']) fs.copyFileSync(path.join(AQUI, f + '.js'), path.join(P, 'js/luz', f + '.js')); for (const f in arq) fs.writeFileSync(path.join(P, 'js', f), arq[f]);
 console.log(`Luz ligada na v${V}: ${T.length} trocas em ${Object.keys(arq).join(', ')}.`);

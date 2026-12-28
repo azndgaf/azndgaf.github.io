@@ -1,10 +1,10 @@
 // Luzes da noite com orçamento fixo: postes, letreiros, vitrines, faróis e giroflex numa grade de 8 m no chão.
-// Cada ponto da imagem só soma as luzes da sua casa da grade (12 fixas e 8 que andam, no máximo), haja 50 ou 500 na rua.
+// Cada ponto da imagem só soma as luzes da sua casa da grade (16 fixas e 12 que andam, no máximo), haja 50 ou 900 na rua.
 // Não atravessa parede: cada luz fixa guarda, em 64 direções, a distância até a primeira parede (tirada do mapa de alturas).
 // Não pisca: a luz que anda entra e sai com peso contínuo; a última da lista tem sempre peso zero.
 import { THREE } from './base.js';
 
-const L = 512, CASA = 8, SF = 12, SV = 8, TX = (SF + SV) / 4, NF = 448, NV = 64, DIRS = 64;       // largura da textura, casa da grade, lugares fixos e vivos por casa, luzes fixas e vivas
+const L = 512, CASA = 8, SF = 16, SV = 12, TX = (SF + SV) / 4, NF = 960, NV = 64, DIRS = 64;       // largura da textura, casa da grade, lugares fixos e vivos por casa, luzes fixas e vivas
 export const uniformesNoite = () => ({ tLuz: { value: null }, uG: { value: new THREE.Vector4(-360, -160, 165, 30) }, uGl: { value: new THREE.Vector4() }, uNoiteOn: { value: 1 } });
 
 export const GLSL_NOITE = /* glsl */`
@@ -38,13 +38,16 @@ export class Noite {
   constructor({ uniforms, mapa, qualidade }){
     this.u = uniforms; this.m = mapa; const gx = Math.ceil(mapa.w / CASA), gz = Math.ceil(mapa.h / CASA), lg = Math.ceil(gx * gz * TX / L), ll = Math.ceil((NF + NV) * 3 / L), lp = Math.ceil(NF * 16 / L), ls = Math.ceil(2800 / 4 / L);
     this.gx = gx; this.gz = gz; this.linL = lg; this.linP = lg + ll; this.linS = lg + ll + lp; const alt = this.linS + ls; this.d = new Float32Array(L * alt * 4).fill(-1); this.t = new THREE.DataTexture(this.d, L, alt, THREE.RGBAFormat, THREE.FloatType); this.t.minFilter = this.t.magFilter = THREE.NearestFilter; this.t.generateMipmaps = false;
-    this.d.fill(0, this.linL * L * 4); uniforms.tLuz.value = this.t; uniforms.uG.value.set(mapa.x0, mapa.z0, gx, gz); uniforms.uGl.value.set(this.linL, this.linP, this.linS, 0); this.fixas = []; this.vivas = []; this.cheias = 0; this.q = qualidade; this.t.needsUpdate = true;
+    uniforms.tLuz.value = this.t; uniforms.uG.value.set(mapa.x0, mapa.z0, gx, gz); uniforms.uGl.value.set(this.linL, this.linP, this.linS, 0); this.fixas = []; this.vivas = []; this.cheias = 0; this.q = qualidade; this.t.needsUpdate = true;
   }
   qualidade(q){ this.q = q; }
   // luz: { x, y, z, cor: [r,g,b], alc (m), mole (m², suaviza perto), dir: [x,y,z] ou nada, abre (cosseno onde começa), larg (quanto leva para abrir) }
   grava(id, l, w = 1){ const o = this.linL * L * 4 + id * 12, d = this.d, g = l.larg || .7; d[o] = l.x; d[o + 1] = l.y; d[o + 2] = l.z; d[o + 3] = l.alc; d[o + 4] = l.cor[0] * w; d[o + 5] = l.cor[1] * w; d[o + 6] = l.cor[2] * w; d[o + 7] = l.mole ?? 4; const D = l.dir; d[o + 8] = D ? D[0] * g : 0; d[o + 9] = D ? D[1] * g : 0; d[o + 10] = D ? D[2] * g : 0; d[o + 11] = l.abre ?? -1; }
   casas(l, f){ const { x0, z0 } = this.m, a = l.alc, i0 = Math.max(0, Math.floor((l.x - a - x0) / CASA)), i1 = Math.min(this.gx - 1, Math.floor((l.x + a - x0) / CASA)), j0 = Math.max(0, Math.floor((l.z - a - z0) / CASA)), j1 = Math.min(this.gz - 1, Math.floor((l.z + a - z0) / CASA));
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++){ const cx = Math.max(x0 + i * CASA, Math.min(l.x, x0 + (i + 1) * CASA)), cz = Math.max(z0 + j * CASA, Math.min(l.z, z0 + (j + 1) * CASA)), d2 = (cx - l.x) ** 2 + (cz - l.z) ** 2; if (d2 < a * a) f(j * this.gx + i, d2); } }
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++){ const cx = Math.max(x0 + i * CASA, Math.min(l.x, x0 + (i + 1) * CASA)), cz = Math.max(z0 + j * CASA, Math.min(l.z, z0 + (j + 1) * CASA)), d2 = (cx - l.x) ** 2 + (cz - l.z) ** 2; if (d2 >= a * a) continue;
+      // facho (farol) só entra nas casas que ele alcança: sem isto a casa lota de farol de costas e a luz é cortada em linha reta
+      if (l.dir && l.abre > .3){ const vx = x0 + (i + .5) * CASA - l.x, vz = z0 + (j + .5) * CASA - l.z, m = Math.hypot(vx, vz), n = Math.hypot(l.dir[0], l.dir[2]) || 1; if (m > CASA && (vx * l.dir[0] + vz * l.dir[2]) / (m * n) < Math.cos(Math.min(Math.PI, Math.acos(l.abre) + Math.asin(CASA * .71 / m)))) continue; }
+      f(j * this.gx + i, d2); } }
   // distância até a parede em cada direção, na altura do peito: marquise e vão livre deixam passar, prédio e pilar não
   parede(l){ const r = new Float32Array(DIRS), m = this.m; for (let k = 0; k < DIRS; k++){ const a = (k + .5) / DIRS * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a); let t = 0, saiu = false; for (; t < l.alc; t += .5){ const q = m.idx(l.x + dx * t, l.z + dz * t); if (q < 0) continue; const c = m.cheio(q, Math.min(3.2, l.y)); if (!c) saiu = true; else if (saiu || t > 2.5) break; } r[k] = t >= l.alc ? 1e4 : t; } return r; }
   assa(lista){
@@ -56,8 +59,8 @@ export class Noite {
   // luzes que andam neste quadro. As mais próximas entram; o peso cai a zero na distância da primeira que ficou de fora, então ninguém acende nem apaga de repente
   anda(lista, cam){
     const max = Math.min(NV, this.q.luzesVivas), usadas = this.usadas ||= []; for (const o of usadas) this.d[o] = -1; usadas.length = 0; const P = cam.position; for (const l of lista) l._d = Math.hypot(l.x - P.x, l.z - P.z) - (l.alc || 0) * .3; lista.sort((a, b) => a._d - b._d);
-    const corte = Math.min(260, lista.length > max ? lista[max]._d : 260), cont = this.cont ||= new Uint8Array(this.gx * this.gz); cont.fill(0); let n = 0;
-    for (const l of lista){ if (n >= max || l._d >= corte) break; const t = Math.min(1, Math.max(0, (corte - l._d) / Math.max(10, corte * .25))), w = t * t * (3 - 2 * t); if (w < .004) continue; const id = NF + n++; this.grava(id, l, w); this.casas(l, (c) => { if (cont[c] >= SV) return; const o = c * TX * 4 + SF + cont[c]++; this.d[o] = id; usadas.push(o); }); }
+    const corte = Math.min(260, lista.length > max ? lista[max]._d : 260), cont = this.cont ||= new Uint8Array(this.gx * this.gz); cont.fill(0); this.sobrou = 0; let n = 0;
+    for (const l of lista){ if (n >= max || l._d >= corte) break; const t = Math.min(1, Math.max(0, (corte - l._d) / Math.max(10, corte * .25))), w = t * t * (3 - 2 * t); if (w < .004) continue; const id = NF + n++; this.grava(id, l, w); this.casas(l, (c) => { if (cont[c] >= SV){ this.sobrou++; return; } const o = c * TX * 4 + SF + cont[c]++; this.d[o] = id; usadas.push(o); }); }
     this.acesas = n; this.t.needsUpdate = true;
   }
 }
@@ -70,7 +73,7 @@ export const lampada = (x, y, z, cor, alc) => ({ x, y, z, cor, alc, mole: 1.2 })
 // par de faróis vira um facho só; dir é para onde o carro aponta
 export const farol = (x, y, z, dx, dz, forca = 1, lanterna = false) => lanterna ? { x, y, z, cor: vezes([1, .03, .015], 2.2 * forca), alc: 7, mole: 1.5, dir: [dx, -.1, dz], abre: -.1, larg: .8 } : { x, y, z, cor: vezes([1, .96, .88], 95 * forca), alc: 42, mole: 14, dir: [dx * .995, -.075, dz * .995], abre: .84, larg: .14 };
 // giroflex: vermelho e azul em rampa suave (nunca liga e desliga seco) e com brilho médio constante, que não ofusca a imagem inteira
-export const giroflex = (x, y, z, t) => { const a = .5 + .5 * Math.sin(t * 9), k = a * a * (3 - 2 * a); return { x, y, z, cor: [26 * k, .8, 30 * (1 - k)], alc: 26, mole: 6 }; };
+export const giroflex = (x, y, z, t) => { const a = .5 + .5 * Math.sin(t * 9), k = a * a * (3 - 2 * a); return { x, y, z, cor: [230 * k, 3, 14 + 250 * (1 - k)], alc: 32, mole: 16 }; };
 
 // postes de sódio das travessas: braço curvo, luminária âmbar. ruas: [x do eixo, meia largura, lado]. Devolve as luzes; as malhas entram na cena num só desenho cada
 export function postesTravessa(scene, ruas, { de = 34, ate = 142, passo = 27, lados = { '1': 66, '-1': 142 }, material, vidro } = {}){

@@ -1115,7 +1115,7 @@ export function buildCity(scene, camera){
             c = vC*mix(vec3(.2), t*3.4*mix(.75, 1.1, smoothstep(0., 2.5, vP.y)), uTex);     // pé do tronco mais escuro, como na rua
           #endif
           gl_FragColor = vec4(mix(c, uFogColor, vF), 1.); }` });
-    const core = mk(coreG, woodMat(.03, .062, .024), -5, 'troncos'), trunk = mk(trunkG, woodMat(.26, .24, .21, tex('tex/casca/cor.jpg', true)), -2, 'troncos');
+    const core = mk(coreG, woodMat(.019, .04, .016), -5, 'troncos'), trunk = mk(trunkG, woodMat(.26, .24, .21, tex('tex/casca/cor.jpg', true)), -2, 'troncos');
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), TM = [];
     T.forEach(([x, z, s], i) => {
       const sy = s * (.9 + R() * .3);

@@ -7,7 +7,7 @@ const { sin, cos, exp, sqrt, max, min, PI, acos } = Math, lerp = THREE.MathUtils
 
 /* ---------- atmosfera ---------- */
 const RT = 6371, RA = 6451, BR = [.005802, .013558, .0331], BO = [.00065, .001881, .000085], NH = 24, NM = 48, HR = 8, HM = 1.2;       // km
-class Ar {
+export class Ar {
   constructor(){ this.turvo = 0; this.T = new Float32Array(NH * NM * 3); this.ajusta(3); }
   ajusta(turvo){ if (Math.abs(turvo - this.turvo) < .05) return false; this.turvo = turvo; this.bM = .003996 * turvo; this.aM = this.bM * 1.11;
     for (let i = 0; i < NH; i++) for (let j = 0; j < NM; j++){ const h = (i / (NH - 1)) ** 2 * 79.5, mu = this.muDe(j / (NM - 1)), r = RT + h, o = [0, 0, 0]; const b = r * mu, disc = b * b - r * r + RT * RT; let bloqueia = mu < 0 && disc > 0; const tM = -b + sqrt(b * b - r * r + RA * RA), n = 24, dt = tM / n; for (let k = 0; k < n; k++){ const t = (k + .5) * dt, hh = sqrt(r * r + t * t + 2 * r * t * mu) - RT, dR = exp(-hh / HR), dM = exp(-hh / HM), dO = max(0, 1 - Math.abs(hh - 25) / 15); for (let c = 0; c < 3; c++) o[c] += (BR[c] * dR + this.aM * dM + BO[c] * dO) * dt; }

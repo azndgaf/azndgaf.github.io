@@ -26,7 +26,7 @@ export const alvo = (w, h, o = {}) => { const t = new THREE.WebGLRenderTarget(w,
 // Relógio da placa de vídeo por etapa (EXT_disjoint_timer_query_webgl2). Uma etapa por quadro, em rodízio, para não pesar nem aninhar consulta.
 export function relogio(renderer){
   const gl = renderer.getContext(), ext = gl.getExtension && gl.getExtension('EXT_disjoint_timer_query_webgl2'), ms = {}, pend = []; let nomes = [], vez = 0, aberto = null, ligado = false;
-  return { ms, tem: !!ext, liga(v){ ligado = !!v && !!ext; },
+  return { ms, tem: !!ext, liga(v){ v = !!v && !!ext; if (v && !ligado){ for (const p of pend) gl.deleteQuery(p.q); pend.length = 0; for (const k in ms) delete ms[k]; } ligado = v; },
     quadro(){ vez++; for (let i = pend.length - 1; i >= 0; i--){ const p = pend[i]; if (gl.getQueryParameter(p.q, gl.QUERY_RESULT_AVAILABLE)){ if (!gl.getParameter(ext.GPU_DISJOINT_EXT)){ const v = gl.getQueryParameter(p.q, gl.QUERY_RESULT) / 1e6; ms[p.n] = ms[p.n] === undefined ? v : ms[p.n] + (v - ms[p.n]) * .15; } gl.deleteQuery(p.q); pend.splice(i, 1); } } },
     mede(nome, f){ if (!ligado){ f(); return; } if (!nomes.includes(nome)) nomes.push(nome); if (aberto || nomes[vez % nomes.length] !== nome || pend.length > 12){ f(); return; } const q = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, q); aberto = q; try { f(); } finally { gl.endQuery(ext.TIME_ELAPSED_EXT); aberto = null; pend.push({ q, n: nome }); } },
   };

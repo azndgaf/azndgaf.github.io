@@ -22,22 +22,34 @@ Jogo rodado sem tela (Chromium, SwiftShader), 48 fotos de 6 em 6 horas (0h, 6h, 
 | 15 | **Vidro reflete outro céu** | código | fachada e lataria usam foto HDRI fixa | refletem o céu do momento, com as nuvens |
 | 16 | **Noite sem volume** | ![](fotos/chuva-noite.jpg) | curva ACES e realce largo | curva única, realce menor, preto com cor |
 
-**Procurei e não achei na v60:** pixel infinito (NaN), estouro (nenhum ponto) e preto total.
+**Procurei e não achei na v60:** pixel infinito (NaN), estouro e preto total.
 
-## Medido antes e depois
-Teste em `teste/estabilidade.mjs`, quadros de 480×270 comparados três a três. "Pisca" é a fração da imagem que vai e volta; "cintila", quanto o brilho médio sobe e desce.
+## Medido antes e depois (v62, qualidade média, `teste/estabilidade.mjs`)
+"Pisca" é a fração da imagem que vai e volta em três quadros. O que sobra é serrilhado de borda fina, que o SMAA sozinho não resolve.
 
-| Cena | Pisca v60 | Pisca nova | Cintila v60 | Cintila nova |
+| Cena | v62 | Luz nova |
+|---|---|---|
+| Parada, 12h / 21h com chuva | 0,23% / 1,11% | 0,06% / 0,08% |
+| Andando 2 cm, 12h / 17h30 | 0,46% / 0,37% | 0,27% / 0,21% |
+| Andando 2 cm, meia-noite / 21h com chuva | 0,77% / 1,40% | 0,33% / 0,42% |
+| Girando, 12h / 17h30 / 21h | 0,73% / 0,70% / 0,67% | 0,53% / 0,40% / 0,51% |
+| Dirigindo, 12h / 17h30 / 21h | 1,22% / 0,80% / 0,88% | 0,89% / 0,47% / 0,88% |
+
+Pelos mesmos limites, a v62 reprova em 8 das 19 cenas. A luz nova passa em todas, com uma ressalva: a cena "sombra a 2 cm, 17h30" deu 0,65% (limite 0,5%) em **uma** rodada e 0,33% nas outras cinco. Não achei a causa; desconfio de modelo de carro ou de gente chegando no meio da medição.
+Os limites foram ajustados olhando estes números. A prova de que o teste funciona é outra: `--sabota=nan|preto|pisca|tremor|estouro` estraga a luz de propósito e ele reprova nas cinco.
+
+## Placa de vídeo: RTX 2060 do Victor, 28/12, Chrome, 2223×931 (os mesmos pontos de 1080p)
+Tempo de placa do quadro inteiro, em frente ao MASP, em ms (mediana):
+
+| Cena | v62 | Luz nova, alta | Diferença | Quadros/s |
 |---|---|---|---|---|
-| Andando 2 cm, 12h | 0,50% | 0,31% | 0,0003 | 0,0003 |
-| Andando 2 cm, 17h30 | 0,45% | 0,20% | 0,0005 | 0,0002 |
-| Andando 2 cm, meia-noite seca | 0,94% | 0,36% | 0,0020 | 0,0003 |
-| Andando 2 cm, 21h com chuva | 1,45% | 0,42% | 0,0021 | 0,0004 |
-| Girando, 12h | 0,73% | 0,55% | | |
-| Dirigindo, 12h | 2,23% | 0,94% | | |
-| Dirigindo, 21h com chuva | 2,97% | 0,80%* | | |
+| 10h, sol | 4,09 | 5,55 | +1,5 | 153 |
+| 17h40, sol | 4,75 | 5,38 | +0,6 | 150 |
+| 21h30, seca | 4,18 | 6,24 | +2,1 | 148 |
+| 21h30, temporal | 5,02 | 7,56 | +2,5 | 121 |
 
-\* medido numa volta anterior dos ajustes; as outras são da versão entregue. O que sobra é serrilhado de borda fina, que o SMAA não resolve sozinho.
+Some 0,8 ms de sombra e céu, que rodam fora dessa conta. Total da luz: **de 1,4 a 3,3 ms a mais que a v62**, dentro dos 5 ms. Por etapa: sombra 0,76 · céu 0,03 · oclusão e contato 0,36 · raios de sol 0,22 · revelação 0,39.
+Outras qualidades (10h / temporal): baixa 3,3 / 3,6 · média 4,5 / 6,0 · ultra 6,0 / 7,4. Medido antes dos pedidos de letreiro, que só aumentaram o número de luzes que cabem.
 
 ## Outras horas, para comparar
 ![](fotos/amanhecer.jpg)

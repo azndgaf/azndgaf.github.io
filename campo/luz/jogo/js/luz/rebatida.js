@@ -21,7 +21,7 @@ vec3 ambiente(vec3 P, vec3 N){
 
 export class Sondas {
   constructor({ uniforms, mapa }){
-    this.u = uniforms; this.m = mapa; const nx = this.nx = Math.ceil(mapa.w / PX), nz = this.nz = Math.ceil(mapa.h / PX); this.n = nx * nz * NY; const D = THREE.DataUtils, zero = new Uint16Array(this.n * 3 * 4);
+    this.u = uniforms; this.m = mapa; const nx = this.nx = Math.ceil(mapa.w / PX), nz = this.nz = Math.ceil(mapa.h / PX); this.n = nx * nz * NY; this.ny = NY; const D = THREE.DataUtils, zero = new Uint16Array(this.n * 3 * 4);
     this.d = zero; this.t = new THREE.Data3DTexture(zero, nx, nz, NY * 3); Object.assign(this.t, { format: THREE.RGBAFormat, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping, wrapR: THREE.ClampToEdgeWrapping, generateMipmaps: false, unpackAlignment: 1 }); this.t.needsUpdate = true;
     uniforms.tSonda.value = this.t; uniforms.uSo.value.set(mapa.x0, mapa.z0, nx, nz); this.meio = D.toHalfFloat; this.ceu = new Float32Array(this.n * 4); this.sol = new Float32Array(this.n * 4); this.solNovo = new Float32Array(this.n * 4); this.rua = new Float32Array(this.n * 4); this.hit = new Uint32Array(this.n * RAIOS); this.alt = new Float32Array(mapa.w * mapa.h); this.solFeito = new THREE.Vector3(); this.tarefa = null; this.fase = 0;
     this.dir = new Float32Array(RAIOS * 3); for (let i = 0; i < RAIOS; i++){ const y = 1 - 2 * (i + .5) / RAIOS, r = Math.sqrt(1 - y * y), a = i * 2.399963; this.dir.set([Math.cos(a) * r, y, Math.sin(a) * r], i * 3); }

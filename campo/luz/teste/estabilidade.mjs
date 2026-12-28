@@ -72,7 +72,7 @@ for (const [hora, modo] of [['12:00', 'sol'], ['17:30', 'sol'], ['00:00', 'seca'
   CENAS.push({ nome: `dirigindo ${rot}`, tipo: 'mov', quadros: Array.from({ length: n(70) }, (_, i) => ({ ...q0(i), t: 80 + i / 60, pose: [AV[0] + i * .28, 1.25, 6.4, AV[3], .02] })) });
 }
 let ruins = 0; const tab = []; const t0 = Date.now();
-for (const c of CENAS){ if (A.so && !c.nome.includes(A.so)) continue;
+for (const c of CENAS){ if (A.so && !new RegExp(A.so).test(c.nome)) continue;
   const r = await roda({ quadros: c.quadros, giro: c.giro || 0, sabota: A.sabota || '', fino: c.tipo === 'fino', semVida: true }), e = estalo(r.dif), db = r.lum.slice(1).map((v, i) => Math.abs(v - r.lum[i])), falhas = [], ci = mx(r.lum.slice(2).map((v, i) => Math.abs(2 * r.lum[i + 1] - r.lum[i] - v)));
   const F = (nome, v, lim) => { if (v > lim) falhas.push(`${nome} ${v.toFixed(4)} > ${lim}`); };
   const noite = c.tipo === 'dia' || /seca|noite/.test(c.nome);
