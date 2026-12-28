@@ -226,3 +226,18 @@ Corpo
 - Inclinação máxima, reação e passo: https://media.isbweb.org/images/conf/2005/abstracts/0430.pdf
 - SIMBICON: https://www.cs.ubc.ca/~van/papers/2007-siggraph-simbicon.pdf ; Zordan e Hodgins: https://www.ri.cmu.edu/publications/motion-capture-driven-simulations-that-hit-and-react (li só os resumos; deles vieram as ideias, não os números)
 - Massas das peças: as de `js/boneco.js`. Método do boneco: Müller e outros, 2020 (XPBD em corpos rígidos), de memória.
+
+## Carga, objetos soltos, portas e corpo vivo (28/12)
+| O quê | Simulado | Real | Fonte |
+|---|---|---|---|
+| Tor Quintal com 36 kg na mala | traseira desce 1,4 cm; 0 a 100 de 13,5 para 13,9 s | sem medida publicada achada | |
+| Tor Quintal com 261 kg | desce 5,3 cm; 0 a 100 em 16,4 s; 80 a 0 de 32 para 36 m | carregado freia em mais espaço; o número por carro não achei | Federal Register, 17/07/2001, ensaios de Aberdeen |
+| Garrafa cheia caindo em piso duro | 25 cm: 0% quebra; 55 cm: 40%; 1,2 m: 100% | garrafa de 250 ml cheia quebra entre 45 e 56 cm no concreto | patente US 9.169.042 |
+| Porta-malas de hatch abrindo | 0,75 a 0,9 s, com a mão até 24 graus | 0,9 s é o pedido da Direção, não medida | `porta-malas-e-roda.md` |
+| Giro de osso na troca animação e física | até 12,2 graus; 18,9 no atropelamento | teto do contrato: 15 | `DUPLAS.md` |
+| Pé apoiado na troca | até 2,2 cm | teto do contrato: 3 | `DUPLAS.md` |
+| Oito corpos caindo | 1,55 ms por quadro (Xeon de 2,6 GHz) | teto do contrato: 1,5 | `DUPLAS.md` |
+
+**Aproximações novas.** Massas, atritos e torques de porta são estimados. A energia que quebra vidro foi ajustada para a queda da patente; em pancada com apoio macio a literatura mede 30 a 40 J (Bolliger, 2009), e o modelo só trata isso por um fator de maciez. Contato de objeto é por pontos: aresta contra aresta passa. Carga mais para um lado inclina o carro, mas não muda o centro de massa lateral na curva. Teto que amassa usa resistência estimada. Acima de 90 objetos mexendo o cálculo fica mais grosso para caber no tempo: o carro na loja pede uns 2 a 5 ms por quadro durante um segundo.
+**Ajuste perdido:** `turmalina-seis-bocas` faz 7,9 s e a ficha estimada diz 6,3; com aquela potência e aquele peso não dá.
+

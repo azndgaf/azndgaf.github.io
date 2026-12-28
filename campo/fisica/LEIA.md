@@ -13,6 +13,8 @@ Medidas e fontes: `RELATORIO.md`. O que é aproximação está no fim deste arqu
 | `batida.js` | carro com carro, prédio, poste, mureta, objeto solto; amassado por faixa; capotagem |
 | `carga.js` | peso levado, porta-malas, caçamba, bolsa que escorrega e cai |
 | `soltos.js` | objeto solto: garrafa, cadeira, gôndola, vidraça, cacos |
+| `dobradica.js` | porta de carro, de casa e de loja, vaivém, gaveta, tampa, capô |
+| `junto.html` | cena 1: corpo vivo, com a Animação |
 | `moto.js` | quatro motos com inclinação, contraesterço, empinada, queda e corredor |
 | `corpo.js`, `ragdoll.js` | pessoa: equilíbrio, passo, tropeço, empurrão, queda, atropelo, levantar |
 | `mundo.js` | passo fixo, níveis de detalhe, sono, interpolação |
@@ -63,6 +65,23 @@ mundo.passo(DT); mala.passo(DT); soltos.passo(DT);                        // nes
 for (const e of mala.poses()) desenha(e.tipo, e.p, e.q);                  // mala.eventos: 'cargaCaiu' { que, dono, massa, x, y, z, v }
 ```
 `c.poeCarga([{ massa, x, y, z }])` serve sozinho para passageiros. Porta-malas fechado não custa nada: a bolsa só vira corpo solto com o vão aberto e quando a aceleração passa do atrito.
+
+### Objetos soltos (`soltos.js`)
+```js
+const s = soltos.poe('garrafa', x, yDoChao, z, giro, { dorme: true });    // tipos em COISAS; próprio: { id, forma: caixas([[x,y,z,hx,hy,hz]]) ou giro([[y,raio]]), massa, mat, quebra }
+soltos.fixo({ x, y, z, hx, hy, hz, vidro: VIDROS.temperado });            // vitrine: carro, gente ou objeto com energia bastante estoura
+const a = soltos.ator(formaCarro(info.pronto), { massa, carro: c.fis }); fis.depois.push((dt) => { const e = c.estado(); soltos.leva(a, e.x, e.y, e.z, ...e.q); soltos.passo(dt); });
+```
+Quem empurra: `formaCarro`, `formaPessoa` (`{ mat: 'gente', massa: 75, forca: 450 }`) ou a folha de uma porta. Na ponte, chame tudo dentro de `fis.depois`: assim o empurrão de volta chega ao carro. `eventos` (esvazie): `bateu` { que, v, massa, mat }, `quebrou` { que, cacos, liquido }, `vidraca`. `Cacos` faz os estilhaços. Parado dorme: 2.310 objetos custam 0,07 ms por quadro.
+
+### Portas (`dobradica.js`)
+```js
+const D = dobradicasDoCarro(info.pronto);                                 // porta_f_e, porta_f_d, porta_t_e, porta_t_d, tampa, capo
+D.tampa.leva(1.36, dt, { v: 2, forca: 110 });                             // a mão; solte aos 24 graus que o amortecedor termina
+const s = sente(c.fis, guarda); D.porta_f_e.passo(dt, s.g, s.vento);      // o carro andando mexe na porta
+const p = portaCasa({ x, z, larg, aerea: true, tranca: true }); p.impulso(jx, jy, jz, x, y, z);   // chute: segura ou arromba
+```
+`a` é o ângulo em rad (metros na gaveta). Eventos: `trinco`, `trancada`, `bateu` { v, fechou }, `batente` { v }, `segurou`, `arrombou`, `arrancou`. No GLB: portas da esquerda giram `-a` em Y, as da direita `a`; `tampa` `a` em X; `capo` `-a` em X.
 
 ## Sem Jolt
 ```js
@@ -117,6 +136,6 @@ else pinta(p.pose(M.ter));                                     // 16 peças { no
 `node testes/carro.mjs`, `batida.mjs`, `moto.mjs`, `corpo.mjs`, `desempenho.mjs`. Saem com 1 se algo falha. `ponte.mjs` precisa de `JOLT=` e `VEICULO=` (veja o topo do arquivo). `calibra.mjs` refaz o `calibrado.json`: rode quando o catálogo mudar. `relatorio.mjs` gera os números do relatório.
 
 ## O que ainda não faz
-- Boneco não bate em boneco (pilha de gente se atravessa). Objeto solto só bate em carro.
+- Boneco não bate em boneco (pilha de gente se atravessa). O boneco ainda não bate nos objetos de `soltos.js`: quem empurra é o cilindro da pessoa em pé.
 - Lataria amassa em planta, por faixas; não há caminhão montando em cima do capô.
 - Ninguém dirigiu ainda. O exemplo abriu e andou no Chromium sem placa de vídeo; quadros por segundo no PC do Victor não foram medidos. A ponte foi testada com o Jolt 1.1.2 e o `veiculo.js` da v62.

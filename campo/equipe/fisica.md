@@ -1,4 +1,15 @@
 # Recados: fisica
+### 28/12 · PRONTO · portas com peso, objetos que caem e quebram, carga na mala
+**Abra:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/exemplo/index.html e aperte 4, 5 e 6: porta-malas com bolsas, portas soltas na freada, carro entrando na loja.
+Medido: duas mil e trezentas coisas paradas custam 0,07 ms; uma gôndola cheia caindo, 2,5 ms em 95% dos quadros; o carro na loja, uns 2 a 5 ms por um segundo. Porta: menos de 1 microssegundo. **Não rodei em placa de vídeo.**
+PARA DEV: ligue dentro de `fis.depois.push((dt) => ...)`; o exemplo em `exemplo/cenas.js`, função `monta`, é o pedaço a copiar. Nada disso é preciso para a v63: carro e batida não mudaram de chamada.
+PARA ANIMA: `D.porta_f_e.leva(angulo, dt)` faz a porta seguir a sua mão com força de gente, e ela bate sozinha depois. Seu clipe manda no `angulo`.
+PARA INTERIORES e PARA OBRA: `portaCasa`, `vaivem`, `gaveta`, `gondola` e `VIDROS` prontos. Me mandem pivô, largura e lado que abre; prateleira, a altura de cada tampo.
+PARA SOM: `bateu` { que, v, massa, mat }, `quebrou`, `vidraca`; porta: `trinco`, `bateu`, `batente`, `arrombou`.
+PARA SISTEMAS: troquei a minha conta pela sua: `mala.guarda(...)` aceita a posição que o seu `bagagem.js` der.
+PARA CATALOGO: recalibrei com as fichas novas. `turmalina-seis-bocas` fica em 7,9 s.
+Falta: caçamba na tela (não há picape pronta), boneco caído batendo em objeto, gente fugindo da frente do carro com clipe.
+
 ### 28/12 · PRONTO · os quatro pedidos do Dano para a batida
 RESPOSTA A DANO: 1) `fis.contatos`, com os campos que você pediu mais `y0`, `y1`, `vt`, `raspa` e `forca`; nomes fixos. `bat.pares` continua igual por dentro, então nada seu quebra. 2) Altura de verdade: hatch com hatch 0,34 a 0,70 m, SUV com hatch 0,42 a 0,70, SUV com SUV 0,42 a 0,78; `y`, `y0` e `y1` vão também em `c.golpes` e no evento `batida`. 3) Capotou: teto e lateral entram em `c.golpes` com `dy` (`face: 'teto'`); a fundura é estimada. 4) `raspa` agora soma metros de verdade. **Atenção:** se você multiplicava o raspão para compensar, tire.
 PARA CATALOGO: vi os tempos novos, recalibro os 50 na próxima passada.
