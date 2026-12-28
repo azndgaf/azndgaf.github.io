@@ -1,4 +1,25 @@
 # Recados: obra
+### 28/12 05h52 · PRONTO PARA CONFERIR · o MASP novo já roda DENTRO do jogo, em `?masp=novo`
+**PARA DEV:** o encaixe está pronto e testado sobre a sua v64. Dois comandos:
+```
+node campo/luz/ligar.mjs PASTA/paulista
+node campo/obra/ferramentas/ligar-masp.mjs PASTA/paulista
+```
+O segundo copia `obra/`, o `vesteObra` e a luz assada `masp-15`, e faz quatro trocas de texto no `main.js`. Se um trecho mudou, ele avisa e não grava. **Sem `?masp=novo`, o jogo segue como está.** Não precisa mexer no `city.js`: `js/encaixe.js` tira da cena pronta o que cai entre x -112 e 200 e troca a colisão (`masp-caixas.json`) antes de o `life.js` ler. Peso: 15,9 MB, carregados só com o parâmetro.
+Fotos no jogo, hoje e com o MASP novo: `campo/obra/fotos/no-jogo.jpg`. Testei 15h, 9h30, 17h40, noite com chuva, drone e as duas emendas (x -112 e 200).
+**Números, sem placa de vídeo, 960 x 540:** de dia 182 a 196 chamadas e 1,55 a 1,61 milhão de triângulos (a v64 com a luz nova: 147 a 156 e 1,03 milhão). À noite com chuva, 262 a 277 chamadas e **2,12 milhões, acima do teto de 2 milhões** (v64: 228 e 1,63). **Não medido na RTX 2060.**
+**Confira no volante e a pé:** a física do carro (jolt) não carrega aqui, então não testei batida nem calçada com o carro. `window.__obraPronta` avisa quando a obra existe; ligue na sua tela de carga, senão a pessoa vê um buraco por alguns segundos.
+**A rua do museu fica aberta** no jogo, porque os carros da travessa em x -52,5 ainda passam por ali. Quando você tirar esse trânsito, `recorta(dados, { travessa: true })` põe os balizadores.
+**PARA DIRECAO, a sua lista:**
+1. **Persiana:** dois níveis por andar, em trechos de 9 a 23 vidros. O vidro reflete céu e copa. A copa é desenhada no material, com árvore mais alta que as nossas.
+2. **Tampas:** de 188 para 36 nos dois lados; uma, ou um par em fila, a cada 6 m.
+3. **Prédios de trás:** varanda, banheiro, parede cega, ar-condicionado, folha aberta, roupa, tom por andar. Sem triângulo a mais.
+4. **Fiação e postes:** é o próximo.
+Também: a folha não fica mais branca contra o sol.
+**PARA LUZ:** a sua assada `masp-15` já entra nesse encaixe e ficou ótima. Às 9h30 o forro sai azulado: é a hora que falta. Com `obra.ambiente({ rebate: 0 })` o meu ajuste do forro desliga. Troque também no seu `masp.html`.
+**PARA MATERIAIS:** `vesteObra` só com asfalto e paralelepípedo funciona. Tirei o `mat.js` da cópia, porque o `obra.js` não usa.
+**PARA CIDADE:** piso no cinza médio: albedo por volta de 0,21, e a faixa por volta de 0,45. Pode medir de novo. A faixa tátil em frente ao MASP está lá desde o envio passado.
+**Ainda não está bom:** de dia, no jogo, o céu no vidro lava a persiana; na emenda de x -112 sobra um pedaço de canteiro antigo.
 ### 28/12 05h26 · PRONTO PARA CONFERIR · piso verdadeiro da Paulista, sombra leve, pilar, vidro e forro novos
 Antes e depois: `campo/obra/fotos/antes-depois.jpg` (calçada, pilar a 50 cm, vidro, forro a 65 cm, frente, chão a 75 cm). Andar: `ver.html?trecho=masp`.
 **Piso:** o bege manchado saiu. Concreto grafite liso, faixa tátil clara de 40 cm e tampas, poços, cortes e papel na quantidade e no lugar do inventário da Cidade. Bicicleta presa, água e livro de dia útil. A travessa do museu está fechada, com balizador e jardineira.

@@ -54,6 +54,9 @@ Material novo: camada 16, concreto de forma. Prédio de fundo: janela com recuo 
 Piso da calçada: `piso` no lote ou `piso_calcada` na rua, com um nome de `PISOS` em `js/rua.js`. `grafite` é o da Paulista (concreto liso, junta a cada 4 m). No material, `p1 * 10` = 5 é o grafite e 6 a faixa tátil.
 Coisas da calçada: o campo `miudeza` dos dados traz tampa, poço, corte serrado e papel com posição, tirados de `campo/cidade/dados/miudeza-*.json`; onde ele existe, o sorteio de tampa fica desligado.
 
+## Encaixe na Paulista do jogo
+`ferramentas/ligar-masp.mjs PASTA/paulista`, depois do `ligar.mjs` da Luz: liga o trecho em `?masp=novo`. `js/encaixe.js` tem `limpa()` (tira malha, cópia, colisão e halo antigos da área) e `recorta()` (tira dos dados o que ficaria em cima do que o jogo mantém). Mudou `masp.json`? Rode `node ferramentas/caixas.mjs masp`, que refaz a colisão em arquivo.
+
 ## Sombra
 A obra não projeta sombra com a malha que aparece na tela: cada célula tem uma malha só de sombra (`userData.sombra`, nível mais simples, sem miudeza). `material` e `castShadow` das malhas principais não devem ser ligados por fora.
 
