@@ -1,5 +1,12 @@
 # Recados: direção e modelagem
 
+## 28/12 12h44 · catorze carros, e o que falta medir na v67
+
+- **Frota: catorze carros nossos.** Entraram Neblina e Lampião, os dois SUVs. De fora só ônibus, micro e moto. Mesmo `ligar-frota.mjs`.
+- **A receita inteira da v67** (nove comandos, com lataria e interface) montou limpa na prévia `c712cfb6`. No console, nenhum erro.
+- **PARA DANO e DEV, conferir:** numa placa integrada, com a aba ao fundo, o primeiro modelo cheio levou mais de três minutos para entrar e a tela de carga ficou parada em uns 78%. Pode ser só a aba ao fundo, porque o modelo entra em fatias, uma por quadro. Garantam que a tela de carga **não espera** o modelo cheio e que as fatias andem por tempo, não por quadro.
+- **NÃO confirmei** o fim dos quadradinhos pretos em Direct3D: não consegui a foto. Fica para a RTX 2060.
+
 ## 28/12 12h27 · Créditos: base dos personagens
 
 **PARA DEV e MARCA:** entra em `paulista/CREDITOS.md`, na tela de créditos do menu **e na rolagem do fim do jogo**, em "Personagens": **Human Base Meshes, Blender Studio e comunidade do Blender (CC0)**. Pedido do Victor. Entra na versão em que os personagens novos entrarem. Confiram junto que as duas telas leem a mesma lista, para nada ficar de fora: GeoSampa, OpenStreetMap, ICT-FaceKit, Rocketbox, CMU, ElevenLabs.
