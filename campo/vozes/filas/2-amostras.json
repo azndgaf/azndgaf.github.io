@@ -1405,7 +1405,7 @@
 "linhas": [
 [
 0,
-"Fez o barulhinho, tá pago."
+"Caiu aqui, tá pago."
 ]
 ],
 "ev": "balcao",
@@ -1507,7 +1507,7 @@
 "linhas": [
 [
 0,
-"E aí, decidiu? A fila tá olhando feio pra você."
+"E aí, decidiu? Tem gente esperando."
 ]
 ],
 "ev": "balcao",
@@ -1711,7 +1711,7 @@
 "linhas": [
 [
 0,
-"Tô fechando, corre que ainda dá!"
+"Já fechei, chefe. Amanhã cedo tem."
 ]
 ],
 "ev": "balcao",
@@ -1949,7 +1949,7 @@
 "linhas": [
 [
 0,
-"[gritando] Ei! Isso é feio, viu?"
+"[gritando] Ei! Você não pagou isso aí!"
 ]
 ],
 "ev": "balcao",
@@ -3445,7 +3445,7 @@
 "linhas": [
 [
 0,
-"Fez o barulhinho, tá pago."
+"Caiu aqui, tá pago."
 ]
 ],
 "ev": "balcao",
@@ -3547,7 +3547,7 @@
 "linhas": [
 [
 0,
-"E aí, decidiu? A fila tá olhando feio pra você."
+"E aí, decidiu? Tem gente esperando."
 ]
 ],
 "ev": "balcao",
@@ -3751,7 +3751,7 @@
 "linhas": [
 [
 0,
-"Tô fechando, corre que ainda dá!"
+"Já fechei, chefe. Amanhã cedo tem."
 ]
 ],
 "ev": "balcao",
@@ -3989,7 +3989,7 @@
 "linhas": [
 [
 0,
-"[gritando] Ei! Isso é feio, viu?"
+"[gritando] Ei! Você não pagou isso aí!"
 ]
 ],
 "ev": "balcao",
@@ -4152,19 +4152,19 @@
 "quem": "gabriel"
 },
 {
-"arq": "amostra/ana-a/ana_f_passa_2.opus",
+"arq": "amostra/ana-a/ana_f_passa_0.opus",
 "vozes": [
 "LN9HWLkjLbIiKmQp8liz"
 ],
 "linhas": [
 [
 0,
-"Ai, eu só queria sentar cinco minutinhos."
+"Hoje a loja não parou um minuto, eu nem almocei direito."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 0,
 "jeito": "ana",
 "forca": 1,
 "quem": "ana-a"
@@ -4188,19 +4188,19 @@
 "quem": "ana-a"
 },
 {
-"arq": "amostra/ana-b/ana_f_passa_2.opus",
+"arq": "amostra/ana-b/ana_f_passa_0.opus",
 "vozes": [
 "xMGbstDe7gGBMg3DqxOc"
 ],
 "linhas": [
 [
 0,
-"Ai, eu só queria sentar cinco minutinhos."
+"Hoje a loja não parou um minuto, eu nem almocei direito."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 0,
 "jeito": "ana",
 "forca": 1,
 "quem": "ana-b"
@@ -4231,7 +4231,7 @@
 "linhas": [
 [
 0,
-"Aqui tinha um casarão. Bem aqui. Tinha até galinha."
+"Aqui tinha um casarão. Bem aqui. Derrubaram tudo."
 ]
 ],
 "ev": "gente",
@@ -4267,7 +4267,7 @@
 "linhas": [
 [
 0,
-"Aqui tinha um casarão. Bem aqui. Tinha até galinha."
+"Aqui tinha um casarão. Bem aqui. Derrubaram tudo."
 ]
 ],
 "ev": "gente",
@@ -4303,7 +4303,7 @@
 "linhas": [
 [
 0,
-"Essa cidade tem prédio demais e sombra de menos."
+"Tá um sol de rachar, e não tem uma sombra nessa calçada."
 ]
 ],
 "ev": "gente",
@@ -4339,7 +4339,7 @@
 "linhas": [
 [
 0,
-"Essa cidade tem prédio demais e sombra de menos."
+"Tá um sol de rachar, e não tem uma sombra nessa calçada."
 ]
 ],
 "ev": "gente",
@@ -4368,19 +4368,19 @@
 "quem": "zefa-b"
 },
 {
-"arq": "amostra/jussara-a/jussara_f_passa_0.opus",
+"arq": "amostra/jussara-a/jussara_f_passa_2.opus",
 "vozes": [
 "eabgQyq9no9rW5ZiGiaZ"
 ],
 "linhas": [
 [
 0,
-"Doze horas de plantão e meu pé é que devia tá internado."
+"Hoje foi pesado, viu? Mas deu tudo certo, graças a Deus."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 2,
 "jeito": "jussara",
 "forca": 1,
 "quem": "jussara-a"
@@ -4404,19 +4404,19 @@
 "quem": "jussara-a"
 },
 {
-"arq": "amostra/jussara-b/jussara_f_passa_0.opus",
+"arq": "amostra/jussara-b/jussara_f_passa_2.opus",
 "vozes": [
 "VNaz9wbhLsh3lLuHzAVP"
 ],
 "linhas": [
 [
 0,
-"Doze horas de plantão e meu pé é que devia tá internado."
+"Hoje foi pesado, viu? Mas deu tudo certo, graças a Deus."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 2,
 "jeito": "jussara",
 "forca": 1,
 "quem": "jussara-b"
@@ -4447,7 +4447,7 @@
 "linhas": [
 [
 0,
-"Esse prédio aí fui eu. Eu e mais duzentos, mas fui eu."
+"Eu trabalhei na obra desse prédio aí. Dois anos."
 ]
 ],
 "ev": "gente",
@@ -4483,7 +4483,7 @@
 "linhas": [
 [
 0,
-"Esse prédio aí fui eu. Eu e mais duzentos, mas fui eu."
+"Eu trabalhei na obra desse prédio aí. Dois anos."
 ]
 ],
 "ev": "gente",
@@ -4519,7 +4519,7 @@
 "linhas": [
 [
 0,
-"O rapaz do oitavo mudou de novo. Eu não disse nada."
+"O pessoal do oitavo mudou ontem. Foi embora de noite."
 ]
 ],
 "ev": "gente",
@@ -4555,7 +4555,7 @@
 "linhas": [
 [
 0,
-"O rapaz do oitavo mudou de novo. Eu não disse nada."
+"O pessoal do oitavo mudou ontem. Foi embora de noite."
 ]
 ],
 "ev": "gente",
@@ -4584,19 +4584,19 @@
 "quem": "severino-b"
 },
 {
-"arq": "amostra/lourdes-a/lourdes_f_passa_0.opus",
+"arq": "amostra/lourdes-a/lourdes_f_passa_2.opus",
 "vozes": [
 "f9bIZ86icwYeMIwU7aND"
 ],
 "linhas": [
 [
 0,
-"Corrigi oitenta provas. Vinte sabiam. Cinco confessaram."
+"Tem aluno meu que vem sem comer. Isso acaba com a gente."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 2,
 "jeito": "lourdes",
 "forca": 1,
 "quem": "lourdes-a"
@@ -4620,19 +4620,19 @@
 "quem": "lourdes-a"
 },
 {
-"arq": "amostra/lourdes-b/lourdes_f_passa_0.opus",
+"arq": "amostra/lourdes-b/lourdes_f_passa_2.opus",
 "vozes": [
 "mmTLZX6tO1YdiYVoUVN5"
 ],
 "linhas": [
 [
 0,
-"Corrigi oitenta provas. Vinte sabiam. Cinco confessaram."
+"Tem aluno meu que vem sem comer. Isso acaba com a gente."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 2,
 "jeito": "lourdes",
 "forca": 1,
 "quem": "lourdes-b"
@@ -4656,19 +4656,19 @@
 "quem": "lourdes-b"
 },
 {
-"arq": "amostra/geraldo-a/geraldo_m_passa_2.opus",
+"arq": "amostra/geraldo-a/geraldo_m_passa_0.opus",
 "vozes": [
 "NgMOW3xwiErtFOiAovrE"
 ],
 "linhas": [
 [
 0,
-"Esse caminho eu faço de olho fechado. Mas abro, né."
+"Quarenta ano de praça. Conheço essa cidade toda."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 0,
 "jeito": "geraldo",
 "forca": 1,
 "quem": "geraldo-a"
@@ -4692,19 +4692,19 @@
 "quem": "geraldo-a"
 },
 {
-"arq": "amostra/geraldo-b/geraldo_m_passa_2.opus",
+"arq": "amostra/geraldo-b/geraldo_m_passa_0.opus",
 "vozes": [
 "75FhDGLofkNSQ8G4Htts"
 ],
 "linhas": [
 [
 0,
-"Esse caminho eu faço de olho fechado. Mas abro, né."
+"Quarenta ano de praça. Conheço essa cidade toda."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 0,
 "jeito": "geraldo",
 "forca": 1,
 "quem": "geraldo-b"
@@ -4728,19 +4728,19 @@
 "quem": "geraldo-b"
 },
 {
-"arq": "amostra/renata-a/renata_f_passa_1.opus",
+"arq": "amostra/renata-a/renata_f_passa_0.opus",
 "vozes": [
 "0cbJtWrvYRsXFL9VQf9b"
 ],
 "linhas": [
 [
 0,
-"Eu amo São Paulo. Eu odeio São Paulo. É terça, eu tô no odeio."
+"O caminhão do palco tá parado na marginal até agora."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 1,
+"n": 0,
 "jeito": "renata",
 "forca": 1,
 "quem": "renata-a"
@@ -4764,19 +4764,19 @@
 "quem": "renata-a"
 },
 {
-"arq": "amostra/renata-b/renata_f_passa_1.opus",
+"arq": "amostra/renata-b/renata_f_passa_0.opus",
 "vozes": [
 "F29zjlh5Wug425uW3MAD"
 ],
 "linhas": [
 [
 0,
-"Eu amo São Paulo. Eu odeio São Paulo. É terça, eu tô no odeio."
+"O caminhão do palco tá parado na marginal até agora."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 1,
+"n": 0,
 "jeito": "renata",
 "forca": 1,
 "quem": "renata-b"
@@ -4807,7 +4807,7 @@
 "linhas": [
 [
 0,
-"Eu ia embora em oitenta e nove. Perdi o ônibus e fiquei."
+"Cheguei aqui em oitenta e nove. Era pra ficar um mês."
 ]
 ],
 "ev": "gente",
@@ -4825,7 +4825,7 @@
 "linhas": [
 [
 0,
-"[gritando] Aí, chega! Acabou o repertório!"
+"[gritando] Aí, chega! Chega! Sai daqui!"
 ]
 ],
 "ev": "gente",
@@ -4843,7 +4843,7 @@
 "linhas": [
 [
 0,
-"Eu ia embora em oitenta e nove. Perdi o ônibus e fiquei."
+"Cheguei aqui em oitenta e nove. Era pra ficar um mês."
 ]
 ],
 "ev": "gente",
@@ -4861,7 +4861,7 @@
 "linhas": [
 [
 0,
-"[gritando] Aí, chega! Acabou o repertório!"
+"[gritando] Aí, chega! Chega! Sai daqui!"
 ]
 ],
 "ev": "gente",
@@ -5016,19 +5016,19 @@
 "quem": "manu-b"
 },
 {
-"arq": "amostra/socorro-a/socorro_f_passa_2.opus",
+"arq": "amostra/socorro-a/socorro_f_passa_1.opus",
 "vozes": [
 "Fy0y2P2qP6NrsDcvbxmJ"
 ],
 "linhas": [
 [
 0,
-"Égua, que calor seco. Falta aquela chuva das duas."
+"O aluguel subiu de novo. Não sei como a gente aguenta."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 1,
 "jeito": "socorro",
 "forca": 1,
 "quem": "socorro-a"
@@ -5052,19 +5052,19 @@
 "quem": "socorro-a"
 },
 {
-"arq": "amostra/iago-a/iago_m_passa_0.opus",
+"arq": "amostra/iago-a/iago_m_passa_1.opus",
 "vozes": [
 "EssZfj8lCAGMndC5qRKO"
 ],
 "linhas": [
 [
 0,
-"Mudei pra cá pelo salário. O salário foi todo pro aluguel."
+"Fiquei doze horas na frente do computador hoje."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 1,
 "jeito": "iago",
 "forca": 1,
 "quem": "iago-a"
@@ -5088,19 +5088,19 @@
 "quem": "iago-a"
 },
 {
-"arq": "amostra/iago-b/iago_m_passa_0.opus",
+"arq": "amostra/iago-b/iago_m_passa_1.opus",
 "vozes": [
 "JNI7HKGyqNaHqfihNoCi"
 ],
 "linhas": [
 [
 0,
-"Mudei pra cá pelo salário. O salário foi todo pro aluguel."
+"Fiquei doze horas na frente do computador hoje."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 1,
 "jeito": "iago",
 "forca": 1,
 "quem": "iago-b"
@@ -5124,19 +5124,19 @@
 "quem": "iago-b"
 },
 {
-"arq": "amostra/ruben-a/ruben_m_passa_2.opus",
+"arq": "amostra/ruben-a/ruben_m_passa_1.opus",
 "vozes": [
 "3wMlqziAdnfHfuk4XY9k"
 ],
 "linhas": [
 [
 0,
-"O tecido subiu de novo. O cliente quer que a roupa desça."
+"Vinte anos que eu estou aqui. Meus filhos nasceram aqui."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 1,
 "jeito": "ruben",
 "forca": 1,
 "quem": "ruben-a"
@@ -5160,19 +5160,19 @@
 "quem": "ruben-a"
 },
 {
-"arq": "amostra/jean-a/jean_m_passa_1.opus",
+"arq": "amostra/jean-a/jean_m_passa_0.opus",
 "vozes": [
 "o7g0i2WCUnyMgGVcALaE"
 ],
 "linhas": [
 [
 0,
-"Falo quatro línguas. Na padaria eu ainda aponto com o dedo."
+"Dei aula desde as sete. Ainda tenho uma turma à noite."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 1,
+"n": 0,
 "jeito": "jean",
 "forca": 1,
 "quem": "jean-a"
@@ -5196,19 +5196,19 @@
 "quem": "jean-a"
 },
 {
-"arq": "amostra/jean-b/jean_m_passa_1.opus",
+"arq": "amostra/jean-b/jean_m_passa_0.opus",
 "vozes": [
 "uOTaQ3KfK7rOT2MpeNyr"
 ],
 "linhas": [
 [
 0,
-"Falo quatro línguas. Na padaria eu ainda aponto com o dedo."
+"Dei aula desde as sete. Ainda tenho uma turma à noite."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 1,
+"n": 0,
 "jeito": "jean",
 "forca": 1,
 "quem": "jean-b"
@@ -5232,19 +5232,19 @@
 "quem": "jean-b"
 },
 {
-"arq": "amostra/sunhee-a/sunhee_f_passa_2.opus",
+"arq": "amostra/sunhee-a/sunhee_f_passa_0.opus",
 "vozes": [
 "qNaZx6wRiQJf4VSKTneI"
 ],
 "linhas": [
 [
 0,
-"Hoje caminhei. O médico mandou. O médico não caminha."
+"Quarenta anos com a mesma loja. Na mesma rua."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 0,
 "jeito": "sunhee",
 "forca": 1,
 "quem": "sunhee-a"
@@ -5268,19 +5268,19 @@
 "quem": "sunhee-a"
 },
 {
-"arq": "amostra/sunhee-b/sunhee_f_passa_2.opus",
+"arq": "amostra/sunhee-b/sunhee_f_passa_0.opus",
 "vozes": [
 "ZjAPD4f11zlnEnZpKDgo"
 ],
 "linhas": [
 [
 0,
-"Hoje caminhei. O médico mandou. O médico não caminha."
+"Quarenta anos com a mesma loja. Na mesma rua."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 0,
 "jeito": "sunhee",
 "forca": 1,
 "quem": "sunhee-b"
@@ -5304,19 +5304,19 @@
 "quem": "sunhee-b"
 },
 {
-"arq": "amostra/emeka-a/emeka_m_passa_2.opus",
+"arq": "amostra/emeka-a/emeka_m_passa_1.opus",
 "vozes": [
 "ideEOMYLgcyF9rr94ycz"
 ],
 "linhas": [
 [
 0,
-"Todo mundo corre aqui. Ninguém me diz pra onde."
+"Hoje vendi bem. Tecido de festa, muito tecido de festa."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 1,
 "jeito": "emeka",
 "forca": 1,
 "quem": "emeka-a"
@@ -5340,19 +5340,19 @@
 "quem": "emeka-a"
 },
 {
-"arq": "amostra/emeka-b/emeka_m_passa_2.opus",
+"arq": "amostra/emeka-b/emeka_m_passa_1.opus",
 "vozes": [
 "t5u10n1XaSOPUv2E0CJ5"
 ],
 "linhas": [
 [
 0,
-"Todo mundo corre aqui. Ninguém me diz pra onde."
+"Hoje vendi bem. Tecido de festa, muito tecido de festa."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 1,
 "jeito": "emeka",
 "forca": 1,
 "quem": "emeka-b"
@@ -5376,19 +5376,19 @@
 "quem": "emeka-b"
 },
 {
-"arq": "amostra/yuli-a/yuli_f_passa_2.opus",
+"arq": "amostra/yuli-a/yuli_f_passa_0.opus",
 "vozes": [
 "fqf2iY1NwgXWQDrrPZjv"
 ],
 "linhas": [
 [
 0,
-"Aprendi português com novela e com cliente bravo."
+"Eu sou dentista. Aqui, por enquanto, eu sirvo mesa."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 0,
 "jeito": "yuli",
 "forca": 1,
 "quem": "yuli-a"
@@ -5412,19 +5412,19 @@
 "quem": "yuli-a"
 },
 {
-"arq": "amostra/yuli-b/yuli_f_passa_2.opus",
+"arq": "amostra/yuli-b/yuli_f_passa_0.opus",
 "vozes": [
 "bfzeMrk4OVi07v1gHaGo"
 ],
 "linhas": [
 [
 0,
-"Aprendi português com novela e com cliente bravo."
+"Eu sou dentista. Aqui, por enquanto, eu sirvo mesa."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 2,
+"n": 0,
 "jeito": "yuli",
 "forca": 1,
 "quem": "yuli-b"
@@ -5520,19 +5520,19 @@
 "quem": "tiao-b"
 },
 {
-"arq": "amostra/solange-a/solange_f_passa_0.opus",
+"arq": "amostra/solange-a/solange_f_passa_2.opus",
 "vozes": [
 "B2J9b1PGBDt65GMZeYtU"
 ],
 "linhas": [
 [
 0,
-"Seis viagens hoje. Na quarta eu já tava falando sozinha."
+"Meu descanso é de quinze minutos. Mal dá pro café."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 2,
 "jeito": "solange",
 "forca": 1,
 "quem": "solange-a"
@@ -5556,19 +5556,19 @@
 "quem": "solange-a"
 },
 {
-"arq": "amostra/solange-b/solange_f_passa_0.opus",
+"arq": "amostra/solange-b/solange_f_passa_2.opus",
 "vozes": [
 "4RyYr3owp1gnOgHKTs6D"
 ],
 "linhas": [
 [
 0,
-"Seis viagens hoje. Na quarta eu já tava falando sozinha."
+"Meu descanso é de quinze minutos. Mal dá pro café."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 2,
 "jeito": "solange",
 "forca": 1,
 "quem": "solange-b"
@@ -5599,7 +5599,7 @@
 "linhas": [
 [
 0,
-"Eu vendi uma empresa hoje. E ainda não achei uma vaga."
+"Saí da reunião agora. Quatro horas sem parar."
 ]
 ],
 "ev": "gente",
@@ -5635,7 +5635,7 @@
 "linhas": [
 [
 0,
-"Eu vendi uma empresa hoje. E ainda não achei uma vaga."
+"Saí da reunião agora. Quatro horas sem parar."
 ]
 ],
 "ev": "gente",
@@ -5671,7 +5671,7 @@
 "linhas": [
 [
 0,
-"Mano, esse corrimão novo ali... tipo... é um presente."
+"Mano, viu o corrimão novo ali? Dá pra andar, hein."
 ]
 ],
 "ev": "gente",
@@ -5707,7 +5707,7 @@
 "linhas": [
 [
 0,
-"Mano, esse corrimão novo ali... tipo... é um presente."
+"Mano, viu o corrimão novo ali? Dá pra andar, hein."
 ]
 ],
 "ev": "gente",
@@ -5743,7 +5743,7 @@
 "linhas": [
 [
 0,
-"De noite todo barulho é gato. Até o dia que não é."
+"De noite dá pra ouvir tudo. Até passo na outra calçada."
 ]
 ],
 "ev": "gente",
@@ -5779,7 +5779,7 @@
 "linhas": [
 [
 0,
-"De noite todo barulho é gato. Até o dia que não é."
+"De noite dá pra ouvir tudo. Até passo na outra calçada."
 ]
 ],
 "ev": "gente",
@@ -5808,19 +5808,19 @@
 "quem": "dirceu-b"
 },
 {
-"arq": "amostra/cleide-a/cleide_f_passa_0.opus",
+"arq": "amostra/cleide-a/cleide_f_passa_1.opus",
 "vozes": [
 "qzHwNMyj54EyR0Wl0DiD"
 ],
 "linhas": [
 [
 0,
-"Hoje vendi mais água que o mês passado inteiro. Bendito calor."
+"Meu filho passou na escola técnica. Graças a Deus."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 1,
 "jeito": "cleide",
 "forca": 1,
 "quem": "cleide-a"
@@ -5844,19 +5844,19 @@
 "quem": "cleide-a"
 },
 {
-"arq": "amostra/cleide-b/cleide_f_passa_0.opus",
+"arq": "amostra/cleide-b/cleide_f_passa_1.opus",
 "vozes": [
 "ltwuRv7ECcYttSkIv4p8"
 ],
 "linhas": [
 [
 0,
-"Hoje vendi mais água que o mês passado inteiro. Bendito calor."
+"Meu filho passou na escola técnica. Graças a Deus."
 ]
 ],
 "ev": "gente",
 "sit": "passa",
-"n": 0,
+"n": 1,
 "jeito": "cleide",
 "forca": 1,
 "quem": "cleide-b"
@@ -5887,7 +5887,7 @@
 "linhas": [
 [
 0,
-"Doze horas rodando. O banco já tem o meu formato."
+"Doze horas rodando. E ainda falta pra fechar o dia."
 ]
 ],
 "ev": "gente",
