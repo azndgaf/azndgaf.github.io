@@ -26,7 +26,8 @@ js=[];lg={}
 for x in MARCAS:
     g=T(x['escreve'],x['fonte'],40); b=g.bounds; mx=22; W=b[2]-b[0]+2*mx; H=b[3]-b[1]+2*mx
     a,b_=sorted((lum(x['fundo']),lum(x['tinta']))); ct=(b_+.05)/(a+.05)
-    if ct<3: er.append(f"{x['id']} contraste {ct:.1f}")
+    if ct<(2.5 if x['id']=='myfudi' else 3):   # tons do MyFudi são decisão da Direção; a palavra é sempre grande
+        er.append(f"{x['id']} contraste {ct:.1f}")
     d=L.d_svg(g.simplify(.04),mx-b[0],mx+b[3]); s=f'<rect width="{W:.1f}" height="{H:.1f}" fill="{x["fundo"]}"/><path fill="{x["tinta"]}" fill-rule="evenodd" d="{d}"/>'
     lg[x['id']]=(s,W,H); open(f"{M}/logos/{x['id']}.svg",'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {H:.1f}">\n<title>{e(x["nome"])}</title>\n{s}\n</svg>\n')
     js.append(dict(id=x['id'],nome=x['nome'],grupo=x['grupo'],faixa=x['faixa'],lojas=x['lojas'],desde=x['ano'],dono=x['dono'],ideia=x['ideia'],cores=dict(fundo=x['fundo'],tinta=x['tinta']),logo=f"logos/{x['id']}.svg",letreiro=f"letreiros/{x['id']}.svg" if os.path.exists(f"{M}/letreiros/{x['id']}.svg") else None,

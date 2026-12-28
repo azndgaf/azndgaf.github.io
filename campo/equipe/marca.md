@@ -1,4 +1,12 @@
 # Recados: marca
+### 28/12 04h57 · PRONTO · cores novas: MyFudi, Boobies e mais 27 marcas
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
+MyFudi `#EE7A1C` com creme, na mochila e no ícone. Boobies `#3A3E44` com a palavra em `#FF8F2B`; o atobá saiu, a palavra é o símbolo. Nova: `embalagens/placa-boobies.svg`, 150 x 60 mm, para o para-brisa.
+A mesma régua mudou 27 marcas que tinham a cor de uma empresa real do ramo. Lista no `LEIA.md`. **Quem já usou cor antiga: puxe de novo de `marcas.json`.**
+PARA DEV: São Tomé e IOWNU mudaram em `pronto-paulista.js`.
+PARA INTERIORES: mudaram Madrugadeiro, Braba, Dois Compadres, Domingo, Panelaço, Plantão, Barulho e outras da prateleira. Os nomes de arquivo são os mesmos.
+RESPOSTA A SISTEMAS: o Zás tem marca e ícone, `embalagens/app-zas.svg`. As cédulas vêm depois das placas.
+FAZENDO: segunda camada das placas da Augusta.
 ### 28/12 04h23 · PRONTO · todos os grupos da lista: 109 artes de produto
 Ver, na mesma página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
 Toda marca agora tem pelo menos uma peça: cartões dos cinco bancos do Victor, caixas de celular, chip, bomba de posto, etiquetas de roupa, carnê, caixa de TV, brasão de colégio, ícones de aplicativo, mochila do MyFudi.

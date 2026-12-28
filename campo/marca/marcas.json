@@ -174,7 +174,7 @@
    "ideia": "Manteiga com sal e sem pedir licença.",
    "cores": {
     "fundo": "#f4c430",
-    "tinta": "#7a1a12"
+    "tinta": "#1f4a3a"
    },
    "logo": "logos/braba.svg",
    "letreiro": null,
@@ -234,7 +234,7 @@
    "dono": "Torrefação Irmãos Bastos",
    "ideia": "Forte, porque quem compra acorda antes do galo.",
    "cores": {
-    "fundo": "#7d1a16",
+    "fundo": "#2b2145",
     "tinta": "#f6e3b4"
    },
    "logo": "logos/madrugadeiro.svg",
@@ -396,8 +396,8 @@
    "dono": "Compadre Alcides e Compadre Neto",
    "ideia": "Um planta, o outro vende. Não se falam desde 1991.",
    "cores": {
-    "fundo": "#ffffff",
-    "tinta": "#1d4f91"
+    "fundo": "#2f6b4a",
+    "tinta": "#ffffff"
    },
    "logo": "logos/dois-compadres.svg",
    "letreiro": null,
@@ -476,8 +476,8 @@
    "dono": "Massas Panelaço",
    "ideia": "Três minutos, uma panela e nenhum prato.",
    "cores": {
-    "fundo": "#c01e1e",
-    "tinta": "#ffe27a"
+    "fundo": "#1f6f5c",
+    "tinta": "#ffe9b0"
    },
    "logo": "logos/panelaco.svg",
    "letreiro": null,
@@ -514,7 +514,7 @@
    "dono": "Conservas Domingo",
    "ideia": "Molho que fica no fogo desde a missa.",
    "cores": {
-    "fundo": "#b3231c",
+    "fundo": "#a3441f",
     "tinta": "#fff2d6"
    },
    "logo": "logos/domingo.svg",
@@ -592,8 +592,8 @@
    "dono": "Óleos Girândola",
    "ideia": "Óleo de girassol. A flor gira, a frigideira também.",
    "cores": {
-    "fundo": "#f5d547",
-    "tinta": "#2f5d2b"
+    "fundo": "#f7e08a",
+    "tinta": "#5a2350"
    },
    "logo": "logos/girandola.svg",
    "letreiro": null,
@@ -632,8 +632,8 @@
    "dono": "Usina Engenho Novo",
    "ideia": "Açúcar. Só isso.",
    "cores": {
-    "fundo": "#f4f6f8",
-    "tinta": "#d2332b"
+    "fundo": "#f4f1e8",
+    "tinta": "#8a4a1f"
    },
    "logo": "logos/engenho-novo.svg",
    "letreiro": null,
@@ -849,8 +849,8 @@
    "dono": "Fibras Unha e Carne",
    "ideia": "Esponja de dois lados que não se largam.",
    "cores": {
-    "fundo": "#f3e04a",
-    "tinta": "#1d6b3c"
+    "fundo": "#ff9f45",
+    "tinta": "#1f2f57"
    },
    "logo": "logos/unha-e-carne.svg",
    "letreiro": null,
@@ -908,8 +908,8 @@
    "dono": "Papéis Folgado",
    "ideia": "Rolo grande para gente sem pressa.",
    "cores": {
-    "fundo": "#dfeaf4",
-    "tinta": "#3b6ea5"
+    "fundo": "#ece2f0",
+    "tinta": "#6b4a86"
    },
    "logo": "logos/folgado.svg",
    "letreiro": null,
@@ -1112,8 +1112,8 @@
    "dono": "Plantão Bebidas",
    "ideia": "Energético de quem dobrou o turno.",
    "cores": {
-    "fundo": "#0d0f12",
-    "tinta": "#c8f031"
+    "fundo": "#eef1ec",
+    "tinta": "#0d5b66"
    },
    "logo": "logos/plantao.svg",
    "letreiro": null,
@@ -1365,7 +1365,7 @@
    "dono": "Barulho Alimentos",
    "ideia": "Salgadinho que não se come escondido.",
    "cores": {
-    "fundo": "#e8442a",
+    "fundo": "#b81e63",
     "tinta": "#fff04d"
    },
    "logo": "logos/barulho.svg",
@@ -1815,8 +1815,8 @@
    "dono": "Grupo Carretel",
    "ideia": "A mesma blusa em todos os shoppings do país.",
    "cores": {
-    "fundo": "#e4412f",
-    "tinta": "#ffffff"
+    "fundo": "#efb59e",
+    "tinta": "#3a1e2b"
    },
    "logo": "logos/carretel.svg",
    "letreiro": null,
@@ -2009,8 +2009,8 @@
    "dono": "a família prefere não comentar",
    "ideia": "Bolsa cara com brasão que ninguém confere.",
    "cores": {
-    "fundo": "#2a1a14",
-    "tinta": "#caa45a"
+    "fundo": "#3b1226",
+    "tinta": "#dccbad"
    },
    "logo": "logos/quatrocentao.svg",
    "letreiro": null,
@@ -2047,8 +2047,8 @@
    "dono": "Relojoaria Meridiano",
    "ideia": "Relógio que atrasa com elegância.",
    "cores": {
-    "fundo": "#0f1e1a",
-    "tinta": "#d9c58f"
+    "fundo": "#141c33",
+    "tinta": "#dda98c"
    },
    "logo": "logos/meridiano.svg",
    "letreiro": null,
@@ -2348,8 +2348,8 @@
    "dono": "Laboratório Araucária",
    "ideia": "Protetor para quem espera ônibus sem cobertura.",
    "cores": {
-    "fundo": "#ffc928",
-    "tinta": "#b02c0c"
+    "fundo": "#ffd9a6",
+    "tinta": "#0f5560"
    },
    "logo": "logos/meio-dia.svg",
    "letreiro": null,
@@ -2386,8 +2386,8 @@
    "dono": "Laboratório Araucária",
    "ideia": "Repelente com o retrato do inimigo na frente.",
    "cores": {
-    "fundo": "#1f4d2b",
-    "tinta": "#f5e663"
+    "fundo": "#2a2f5a",
+    "tinta": "#dfe8a0"
    },
    "logo": "logos/maruim.svg",
    "letreiro": null,
@@ -2462,8 +2462,8 @@
    "dono": "Ademir e a chapa",
    "ideia": "A mesma chapa desde 1977. O gosto é dela.",
    "cores": {
-    "fundo": "#f2c21a",
-    "tinta": "#c01f1f"
+    "fundo": "#1f7a80",
+    "tinta": "#fff3d2"
    },
    "logo": "logos/lanches-recreio.svg",
    "letreiro": null,
@@ -2583,7 +2583,7 @@
    "ideia": "O sachê que nunca abre com uma.",
    "cores": {
     "fundo": "#fff4dd",
-    "tinta": "#c22a1e"
+    "tinta": "#8e1f3a"
    },
    "logo": "logos/duas-maos.svg",
    "letreiro": null,
@@ -2659,7 +2659,7 @@
    "dono": "Jabuca do Brasil",
    "ideia": "A fruta que nasce no tronco e o carregador que não serve em nada.",
    "cores": {
-    "fundo": "#f5f5f3",
+    "fundo": "#e9e1ee",
     "tinta": "#2a1833"
    },
    "logo": "logos/jabuca.svg",
@@ -2774,7 +2774,7 @@
    "dono": "Viva-Voz Telecom",
    "ideia": "Plano ilimitado, com limite.",
    "cores": {
-    "fundo": "#5a1fd1",
+    "fundo": "#0f7f7b",
     "tinta": "#fff25a"
    },
    "logo": "logos/viva-voz.svg",
@@ -2851,8 +2851,8 @@
    "dono": "do Victor",
    "ideia": "Só acredito vendo o extrato.",
    "cores": {
-    "fundo": "#5b2a86",
-    "tinta": "#ffffff"
+    "fundo": "#2f5d62",
+    "tinta": "#f6efe0"
    },
    "logo": "logos/sao-tome.svg",
    "letreiro": null,
@@ -2929,8 +2929,8 @@
    "dono": "do Victor",
    "ideia": "Relaxa, você já é nosso.",
    "cores": {
-    "fundo": "#101210",
-    "tinta": "#b8f02c"
+    "fundo": "#16222e",
+    "tinta": "#dd8f5e"
    },
    "logo": "logos/iownu.svg",
    "letreiro": null,
@@ -3007,8 +3007,8 @@
    "dono": "Companhia Petrogama",
    "ideia": "Séria como repartição, cara como combustível.",
    "cores": {
-    "fundo": "#0b3a6f",
-    "tinta": "#f4f4ec"
+    "fundo": "#14555a",
+    "tinta": "#f7e6d3"
    },
    "logo": "logos/petrogama.svg",
    "letreiro": null,
@@ -3050,7 +3050,7 @@
    "ideia": "Bandeira branca, faixa amarela, preço com três casas.",
    "cores": {
     "fundo": "#ffffff",
-    "tinta": "#1f8a3b"
+    "tinta": "#4d7f2a"
    },
    "logo": "logos/trevo-novo.svg",
    "letreiro": null,
@@ -3163,8 +3163,8 @@
    "dono": "Grupo Casa Própria",
    "ideia": "Vende o sofá em 24 vezes e o sonho em 360.",
    "cores": {
-    "fundo": "#ffdf2e",
-    "tinta": "#b3151f"
+    "fundo": "#f1c232",
+    "tinta": "#1d4d3a"
    },
    "logo": "logos/casa-propria.svg",
    "letreiro": null,
@@ -3239,8 +3239,8 @@
    "dono": "Refrigeração Geada",
    "ideia": "A geladeira que faz mais barulho que o vizinho.",
    "cores": {
-    "fundo": "#d9e8ef",
-    "tinta": "#1a4a78"
+    "fundo": "#dfe9e3",
+    "tinta": "#235b5e"
    },
    "logo": "logos/geada.svg",
    "letreiro": null,
@@ -3534,6 +3534,44 @@
    ]
   },
   {
+   "id": "zas",
+   "nome": "Zás",
+   "grupo": "banco",
+   "faixa": "mercado",
+   "lojas": [
+    "app"
+   ],
+   "desde": 2020,
+   "dono": "Câmara de Pagamentos",
+   "ideia": "Mais rápido que dizer o CPF.",
+   "cores": {
+    "fundo": "#1d3a8a",
+    "tinta": "#ffe14a"
+   },
+   "logo": "logos/zas.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "app-zas",
+     "nome": "Ícone",
+     "forma": "ícone de app",
+     "arte": "embalagens/app-zas.svg",
+     "arte_mm": [
+      100,
+      100
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 100
+     },
+     "material": "tela",
+     "precos": []
+    }
+   ]
+  },
+  {
    "id": "vale-almoco",
    "nome": "Vale Almoço",
    "grupo": "banco",
@@ -3545,7 +3583,7 @@
    "dono": "Vale Almoço Benefícios",
    "ideia": "Aceito em todo lugar, menos neste.",
    "cores": {
-    "fundo": "#ff6a2b",
+    "fundo": "#e6cb45",
     "tinta": "#3a1206"
    },
    "logo": "logos/vale-almoco.svg",
@@ -3660,8 +3698,8 @@
    "dono": "do Victor",
    "ideia": "O carro chega em três minutos há dez minutos.",
    "cores": {
-    "fundo": "#000000",
-    "tinta": "#ffffff"
+    "fundo": "#3a3e44",
+    "tinta": "#ff8f2b"
    },
    "logo": "logos/boobies.svg",
    "letreiro": null,
@@ -3683,9 +3721,28 @@
      },
      "material": "tela",
      "precos": []
+    },
+    {
+     "id": "placa-boobies",
+     "nome": "Plaquinha do para-brisa",
+     "forma": "acrílico aceso, 150 x 60",
+     "arte": "embalagens/placa-boobies.svg",
+     "arte_mm": [
+      150,
+      60
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 150,
+      "alt": 60
+     },
+     "material": "acrílico",
+     "precos": [],
+     "obs": "Só a palavra acende. Vai no canto de baixo do para-brisa, presa por ventosa."
     }
    ],
-   "cuidado": "Nome do Victor. Só preto e branco, letra redonda, como ele pediu."
+   "cuidado": "Nome do Victor. Cinza-chumbo manda, laranja só na palavra e no detalhe (28/12). Nunca preto e branco, sem rosa e sem atobá. A palavra é o símbolo."
   },
   {
    "id": "myfudi",
@@ -3699,8 +3756,8 @@
    "dono": "do Victor",
    "ideia": "Comida quente, entregador molhado.",
    "cores": {
-    "fundo": "#c8202b",
-    "tinta": "#ffffff"
+    "fundo": "#ee7a1c",
+    "tinta": "#fff3e0"
    },
    "logo": "logos/myfudi.svg",
    "letreiro": null,
@@ -3742,7 +3799,7 @@
      "precos": []
     }
    ],
-   "cuidado": "Nome do Victor. Vermelho pedido por ele; letra redonda minúscula diferente da rede real, sem sorriso no nome."
+   "cuidado": "Nome do Victor. Laranja por decisão dele (28/12): próximo do ramo, diferente do vermelho da empresa real. Nunca vermelho; sem sorriso no nome."
   },
   {
    "id": "rio",

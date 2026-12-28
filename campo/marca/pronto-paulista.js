@@ -1,6 +1,6 @@
 // Troca o BRANDS de paulista/js/city.js: mesma ordem, mesmo índice, mesmo formato [nome, fundo, tinta, símbolo].
 export const BRANDS = [
-  ['BANCO KAFTA', '#5a1626', '#f3e4c4', 'fork'], ['SÃO TOMÉ', '#5b2a86', '#ffffff', 'glasses'], ['TEDESCO', '#123c2a', '#e0ae2c', 'coin'], ['IOWNU', '#101210', '#b8f02c', 'key'],
+  ['BANCO KAFTA', '#5a1626', '#f3e4c4', 'fork'], ['SÃO TOMÉ', '#2f5d62', '#f6efe0', 'glasses'], ['TEDESCO', '#123c2a', '#e0ae2c', 'coin'], ['IOWNU', '#16222e', '#dd8f5e', 'key'],
   ['BAR TRÁS-OS-MONTES', '#151515', '#ffb52e', 'glass'], ['PANIFICADORA TRÊS ESPIGAS', '#f3e3c0', '#7a3b12', 'wheat'], ['CANTINA AVELLINO', '#12351f', '#f4efe2', 'fork'], ['PRATO FUNDO', '#c7401f', '#fff3d6', 'plate'],
   ['DROGARIA ARAÇÁ', '#f6f6f2', '#6a2fb5', 'pill'], ['DROGARIA SARACURA', '#0c8c86', '#ffffff', 'cross'], ['FARMA JÁ PASSA', '#ff7a1a', '#1c1c1c', 'pill'], ['BOTICA DO TRIANON', '#22304f', '#e8d9a8', 'leaf'],
   ['MALHA FINA', '#111111', '#f2f2f2', 'hanger'], ['ALFAIATARIA MORENO & FILHO', '#2b1d16', '#d9b77a', 'needle'], ['CASA ESTEVES', '#e9e2f5', '#4a2a7a', 'hanger'], ['BRECHÓ DA ESQUINA', '#f2c84b', '#3a1f4f', 'star'],
