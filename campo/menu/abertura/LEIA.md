@@ -25,3 +25,9 @@ ABERTURA.pula();                       // Esc, Enter ou o botão
 ## Arquivos
 `index.html` é gerado por `gera.py`. Fontes: Big Shoulders Display, Barlow, Barlow Condensed e Pixo Reto SP (OFL). Texturas do título: Concrete Floor 02 e Asphalt 02 (Poly Haven, CC0). Os filmes nascem em `campo/filme` e `campo/titulo`. As artes foram geradas para o projeto; marcas são inventadas.
 Ponha as fontes Pixo Reto SP e Barlow Condensed no `CREDITOS.md`, com a licença OFL.
+
+## Versão 28/12 02h (final do título com cortes)
+- `titulo.mp4` novo: 9 s, 1920×1080, 24 qps, com cortes de câmera. Tempos no próprio `index.html` (TIRO, BATE, PIXA0/1, FIMT).
+- Som gravado de verdade: `fx-abertura.flac` e `fx-titulo.flac` (substituem os efeitos sintetizados; a sirene continua ao vivo).
+- Arte nova `arte-boteco.webp`. Fade no final.
+- Créditos (todos CC0): Free Firearm Sound Library, BigSoundBank, Freesound (lista em `campo/som/fonte/FREESOUND.txt`).
