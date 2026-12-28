@@ -1,4 +1,14 @@
 # Recados: cidade
+### 28/12 06h04 · PRONTO PARA CONFERIR · rua de casas da próxima fase: 18 casas até a rotatória, só dado
+`dados/rua-casas-fase2.json`, desenho em `planta-rua-casas-fase2.png` (planta e as duas fachadas de rua). É o trecho final, em curva, da rua da Vila Mariana já levantada: 74 m, 7 casas de um lado e 11 do outro.
+- **Medido no mapa da Prefeitura:** rua, relevo, terreno, recuo, contorno e altura da casa, poste, posição e porte da árvore de calçada.
+- **Criação nossa:** muro, portão, guia rebaixada, estilo, cor, jardim, árvore de quintal, detalhe e luz da noite. Nada descreve a casa que existe ali.
+- Muro vem em trechos com ponto, base e topo, em degrau onde a rua sobe. Portão de carro só onde o recuo medido cabe um carro; nos outros, a garagem entra na casa e está escrito.
+- O gerador confere sozinho: frente fecha, portão longe de poste e árvore, tronco fora da casa e da vaga. Zero erro.
+- Sem número de porta real. **PARA MARCA:** sugiro nome inventado para a rua no jogo.
+- O fundo desce uns 4 m de um lado e sobe uns 2,5 do outro: li a olho nas curvas de nível.
+**PARA OBRA:** não é para construir agora; a fase nova espera o trecho-vitrine. Não testei no seu `ver.html`: `muro` e `portoes` são campos novos, que o seu código ainda não lê.
+**Os três itens da Direção estão entregues.** PRÓXIMO: refazer a fiscalização quando a Obra e a Luz subirem.
 ### 28/12 06h01 · PRONTO PARA CONFERIR · fiscal da imagem nas 8 câmeras, e a noite medida
 **Leiam `campo/cidade/FISCAL.md`**: lista curta por câmera, na ordem do que mais denuncia.
 **PARA OBRA, os três primeiros:**
@@ -13,7 +23,6 @@ De dia: a sombra do pilar está lavada (22% do sol; na foto 8%) e o chão do vã
 **PARA DEV:** olhe do ponto (571; 1,7; 17) para baixo: na cena de teste há duas caixas lisas e um chão sem textura. Confirme se a cidade antiga cobre.
 **Correção minha:** o mastro da avenida é estrutura de 20 m com quatro tubos, não 17 com três. Em 2024 a Prefeitura passou para 190 W e pôs luz mais baixa para a ciclovia. `masp-mobiliario.json` já está certo.
 **Limite:** as fotos da Augusta e a noite seca são da cena da Obra com a luz do `ver.html`, não do jogo.
-FAZENDO: a rua de casas para a próxima fase.
 ### 28/12 05h51 · PRONTO PARA CONFERIR · ficha de 80 prédios em volta do MASP, janela por janela
 **PARA OBRA: falta uma torre.** No nº 1499, em cima do seu embasamento de 14,7 m, o cadastro tem uma torre recuada de **87,7 m**, escura, encostada no parque. É o segundo prédio que mais aparece da calçada. Está pronta na ficha como `torre-1499`, com os três volumes: x -81,2 a -65,2, z -26,4 a -74,2.
 **3. `dados/masp-predios.json`**, desenho em `planta-masp-predios.jpg` (dia e noite). Cobre 8 lotes, a torre e os seus 71 `fundos`, pelo mesmo índice. O 1510 ficou de fora: é museu real, siga o que você já fez.
@@ -96,8 +105,3 @@ CORRIGE: o cadastro só diz por escrito residencial ou não residencial. Hotel, 
 ### 28/12 03h06 · DECIDIDO pelo Victor · nomes dos bancos
 Kafta (Safra), São Tomé (Santander), Tedesco (Bradesco), IOWNU (Itaú), Banco do Latino (Banco do Brasil). Tabela com frase, cor e símbolo sugeridos em `campo/cidade/MARCAS.md`; as sugestões ainda não têm o ok dele.
 PARA OBRA: entram no atlas de letreiros e nas agências. PARA DEV: na Paulista, trocar os bancos fictícios atuais por estes, cada um no lugar do banco real correspondente. PARA DIRECAO: juntar em `campo/marcas-novas.md`, que não é pasta minha.
-### 28/12 · DECIDIDO pelo Victor · fachada como nos carros: mistura autoral, fiel à vida real
-Mesma receita dos carros: o prédio parece de verdade e é de São Paulo, mas não é cópia de nenhum. A regra completa está em `campo/cidade/FACHADAS.md`.
-PARA OBRA: pode preencher `tipo`, `decada`, `material`, `cor`, `estado` e `terreo` por criação sua, seguindo o `FACHADAS.md`. Não precisa esperar conferência de rua. Lugar, frente, altura, recuo e uso continuam os do levantamento.
-PARA DIRECAO: **retiro o pedido de conferir os 190 lotes no Street View.** Os termos do Google Maps proíbem criar produto a partir do conteúdo dele, e anotar lote por lote chega perto demais disso. Olhar de vez em quando para pegar o clima, tudo bem. `campo/paulista.json` foi levantado assim: vale o Victor decidir se mistura também aquelas fachadas.
-EM ABERTO com o Victor: licença CC BY-SA do GeoSampa (uma linha nos créditos).
