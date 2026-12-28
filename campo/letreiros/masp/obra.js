@@ -23,6 +23,6 @@ export async function vesteObra(THREE, obra, { tam = 1024, gasto = 1 } = {}) {
       if(obMolha>.01){ float por=smoothstep(.35,.85,rug), mo=max(molha,0.); if(mist>.5){ oAlb*=mix(1.,mix(.86,.54,por),mo*(1.-metal)); oRug=mix(oRug,mix(.36,.24,step(.7,N.y)),mo*.94); oPoca=poca; oRug=mix(oRug,.045,poca); oTN=mix(oTN,vec3(0.,0.,1.),poca*.97); } }
     }`;
   const velho = m.onBeforeCompile, chave = m.customProgramCacheKey?.() || ''; m.onBeforeCompile = (s, r) => { velho.call(m, s, r); Object.assign(s.uniforms, u); const a = 'obra(oV, oD, oNw);'; if (!s.fragmentShader.includes(a)) { console.error('vesteObra: o material da Obra mudou, não achei a chamada de obra()'); return; }
-    s.fragmentShader = s.fragmentShader.replace('void main() {', GLSL + '\nvoid main() {').replace(a, `{ int tp0=int(vOM.x+.5), l0=int(vOM.y+.5); if(obMolha<=.01&&tp0==0&&l0==10){ oUx=dFdx(vOU); oUy=dFdy(vOU); oEmi=vec3(0.); oTN=vec3(0.,0.,1.); oMet=0.; oAO=1.; oPoca=0.; oRug=.8; oAlb=vec3(.2); } else obra(oV, oD, oNw); } maspVeste(oV, oD, oNw);`); // película de controle solar: 10% de reflexo de frente'); };
+    s.fragmentShader = s.fragmentShader.replace('void main() {', GLSL + '\nvoid main() {').replace(a, `{ int tp0=int(vOM.x+.5), l0=int(vOM.y+.5); if(obMolha<=.01&&tp0==0&&l0==10){ oUx=dFdx(vOU); oUy=dFdy(vOU); oEmi=vec3(0.); oTN=vec3(0.,0.,1.); oMet=0.; oAO=1.; oPoca=0.; oRug=.8; oAlb=vec3(.2); } else obra(oV, oD, oNw); } maspVeste(oV, oD, oNw);`); };
   m.customProgramCacheKey = () => chave + '_masp'; m.needsUpdate = true; return { u, gasto: (v) => { u.mGasto.value = v; } };
 }
