@@ -11,6 +11,6 @@ Cada pessoa das artes vira personagem fixo, refeito no criador com ficha própri
 | entregador da Rio | entra em qualquer prédio sem ser notado | missões de entrada e troca de pacotes |
 | piloto do hatch amarelo | piloto de fuga | corridas e perseguições |
 | senhora do metrô | viu o que não devia | testemunha que o jogador protege |
-| homem do farol, camisa Tropa do Lin Baden | assaltante que FINGE pedir dinheiro e esconde a arma | antagonista menor, depois informante |
+| homem do farol, camisa Tropinha dos Chave, patrocínio Padaria do Néia | assaltante que FINGE pedir dinheiro e esconde a arma | antagonista menor, depois informante |
 
 O homem do farol é um indivíduo com história. As outras pessoas em situação de rua do jogo continuam gente comum, sem ligação com assalto.
