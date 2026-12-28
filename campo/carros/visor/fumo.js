@@ -42,9 +42,9 @@ export class Fumo {
   // uma nuvem só, espremida por uma fresta: nasce fina e sai na direção n
   solta(p, v, tipo, q, tam, n, esp){ const T = TIPO[tipo], r = Math.random, j = 1.1 + r() * 1.1; this._p(p.x + (r() - .5) * esp, p.y + r() * .03, p.z + (r() - .5) * esp, v[0] * .3 + n[0] * j * (1 - tam * .8) + (r() - .5) * .3, T.sobe * (.8 + r() * .5) + n[1] * .5 * (1 - tam), v[2] * .3 + n[2] * j * (1 - tam * .8) + (r() - .5) * .3, T.cor * (.86 + r() * .28), T.a * (.4 + .5 * q), T.t0 * (.35 + .65 * tam), T.t1 * (.55 + .45 * tam) * (.6 + .45 * q), T.vida[0] + r() * 1.6, 0).q0 = r() * 8; }
   // chamar a cada quadro: língua de fogo numa fresta (n = para fora), brasa num plano, luz no chão saindo por uma abertura (n nulo = para todo lado)
-  lingua(p, n, alt, larg, forca, f, v, sobe){ if (this.linguas.length < 90) this.linguas.push([p.x - n.x * .03, p.y - alt * .15, p.z - n.z * .03, alt, larg - 1, forca, ((f % 64) + 64) % 64, lim(n.x * .6 + this.vento[0] * .15 - v[0] * .09, -1.5, 1.5), sobe - 1, lim(n.z * .6 + this.vento[1] * .15 - v[2] * .09, -1.5, 1.5)]); }
-  brilho(p, n, l, a, k){ if (this.brilhos.length < 40 && k > .01) this.brilhos.push([p.x, p.y, p.z, l, a, k, n.x, n.z]); }
-  noChao(p, n, r, k){ if (this.chaos.length < 16 && k > .01) this.chaos.push([p.x, p.z, r, k, n ? n.x : 0, n ? n.z : 0]); }
+  lingua(p, n, alt, larg, forca, f, v, sobe){ if (this.linguas.length < 200) this.linguas.push([p.x - n.x * .03, p.y - alt * .15, p.z - n.z * .03, alt, larg - 1, forca, ((f % 64) + 64) % 64, lim(n.x * .6 + this.vento[0] * .15 - v[0] * .09, -1.5, 1.5), sobe - 1, lim(n.z * .6 + this.vento[1] * .15 - v[2] * .09, -1.5, 1.5)]); }
+  brilho(p, n, l, a, k){ if (this.brilhos.length < 60 && k > .01) this.brilhos.push([p.x, p.y, p.z, l, a, k, n.x, n.z]); }
+  noChao(p, n, r, k){ if (this.chaos.length < 30 && k > .01) this.chaos.push([p.x, p.z, r, k, n ? n.x : 0, n ? n.z : 0]); }
   poeira(p, n = 10, cor = [.42, .40, .37]){ for (let i = 0; i < n; i++){ const r = Math.random; this._p(p.x + (r() - .5) * .8, p.y + r() * .35, p.z + (r() - .5) * .8, (r() - .5) * 2.4, r() * .7, (r() - .5) * 2.4, cor[0], .20 + r() * .10, .25 + r() * .2, .9 + r() * .8, .9 + r() * 1.1).q0 = 18 + r() * 16; } }
   // fogo no ponto p (cofre). Chamar por quadro enquanto queima; q = tamanho, de 0 a 1. Solta a fumaça preta junto
   // teto = altura livre até a chapa de cima (m); deita = [x, z] para onde ela corre por baixo da chapa
@@ -60,4 +60,4 @@ export class Fumo {
     const l = this.luz; this.U.uSol.value.set(...l.sol); this.U.uCorSol.value.setRGB(...l.cor, THREE.LinearSRGBColorSpace); this.U.uAmb.value.setRGB(...l.amb, THREE.LinearSRGBColorSpace); }
   limpa(){ this.L.length = 0; this.fogos.length = 0; this.o.geometry.instanceCount = 0; this.o.visible = false; }
 }
-const EXTRA = 200; const lim = (x, a, b) => x < a ? a : x > b ? b : x;
+const EXTRA = 330; const lim = (x, a, b) => x < a ? a : x > b ? b : x;

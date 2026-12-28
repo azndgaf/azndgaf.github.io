@@ -153,3 +153,11 @@ Página de prova: `moto/index.html` (clique bate; botões derrubam). Regra em `m
 - **`M.efeito()`** devolve o que muda para dirigir (`bate` e `bamba` em metros, por roda, `garfo`, `guidao`, `freioF`, `pe`). `M.solta(nome)` devolve a peça com peso e cascos. `M.guarda()` e `M.abre()` para o jogo salvo.
 - **Teste:** `NM=<node_modules> node teste/moto.mjs [pasta]`. Fotos em `teste/img/moto.jpg`.
 - **Estimado:** todos os limites em joules e os pesos das peças. **Custo:** 101 desenhos no L0, só para a moto que já apanhou; 175 a 240 ms para montar, sem placa. `M.daFisica(evento, moto)` está escrito, mas não foi testado com um evento de verdade.
+
+## Fogo no carro inteiro (28/12)
+Regra em `incendio.js`, sem Three; imagem no jogo em `jogo/queima-jogo.js`. Entra pelo `encaixa.mjs`.
+- **Ordem, no seco:** motor; capô aos 13 s; cabine aos 29; vidros aos 34; pneus aos 47; carcaça aos 89. Chuva atrasa, janela aberta acelera. Os tempos são escolha minha, dentro dos 60 a 90 s do pedido.
+- **`c.mec.fogo`:** `q` e `onde` continuam como eram (cofre). Novos: `fase` (0 a 6), `cabine`, `mala`, `pneu[4]`, `calorCabine`, `cinza` e `carvao`. `mec.poeFogo(q)` acende; `mec.apagaFogo(dt, forca)` é o extintor, por quadro.
+- **Chama só sai por abertura:** janela que caiu, caixa de roda, fresta ou vão da tampa. Vidro inteiro mostra brasa atrás.
+- **Tanque furado:** avisa antes; a bola de fogo saiu em 20 de 60 sorteios.
+- **Teste:** `node teste/incendio.mjs`. Foto: `teste/img/jogo/fogo-etapas.jpg`.

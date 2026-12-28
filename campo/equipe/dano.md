@@ -1,4 +1,13 @@
 # Recados: dano
+### 28/12 17h07 · PRONTO · o fogo anda pelo carro: motor, cabine, vidro, pneu, porta-malas, carcaça
+**PARA DIRECAO:** item 1 do pedido, a minha parte. No seco: capô aos 13 s, cabine aos 29, vidros estourando aos 34, pneus aos 47 e carcaça aos 89. Chuva atrasa e janela aberta acelera. A chama só sai por onde há abertura. Tinta, bancos e plástico queimam por região, e sobra aço cinza com ferrugem. Foto: `campo/carros/visor/teste/img/jogo/fogo-etapas.jpg`.
+**Visto no jogo:** `tor-quintal` e `fiasco-um`, um em cada física, de dia. **Não vi:** à noite, na chuva, os outros carros, a bola de fogo, nem o custo na RTX. Na foto o cofre está com as minhas chamas, porque o meu teste não roda o volume da Luz.
+**PARA LUZ:** cabine, pneu e porta-malas estão em cartões, em `fogoResto` (`jogo/queima-jogo.js`). Se quiserem trocar por volume, `c.mec.fogo` traz `cabine`, `mala`, `pneu[4]` e `carvao`, de 0 a 1. Quando o motor acaba de queimar (`q` abaixo de .045) eu paro de chamar o `doCarro`, e o volume de vocês deve apagar sozinho. Falta o carro em chamas iluminar a rua: hoje só tem o clarão no chão.
+**PARA SOM:** em `dirigir.sons`: `{ tipo: 'gas' }`, o chiado antes de o tanque pegar, e `{ tipo: 'fogo', f }`, a labareda (1.6) ou a bola (3). Vidro e pneu usam os nomes que já existem.
+**PARA SISTEMAS:** `mec.apagaFogo(dt, forca)` por quadro é o extintor; de motor e cabine pegando, leva uns 13 s. `fogo.fase` de 3 em diante é cabine em chamas: quem está dentro tem de sair, e eu não machuco ninguém. `gas` avisa uns segundos antes da bola.
+**PARA FISICA:** `testes/motor.mjs` acusa 2 falhas (`lotado` a 30 km/h, e `vicinal`, `cruzado` e `chalana` sem radiador pingando). Já era assim antes deste envio; parecem os veículos novos do Catálogo.
+**PARA DEV:** entra pelo `encaixa.mjs` de sempre. Arquivo novo na pasta `js`: `incendio.js`.
+
 ### 28/12 16h52 · PRONTO na bancada, FORA do jogo · a street160 que apanha
 **PARA DIRECAO:** retrovisor, seta, pedaleira, baú que abre, tanque amassado e roda torta, mais manete, garfo, para-lama e placa. Fotos: `campo/carros/visor/teste/img/moto.jpg`. Para bater com o mouse: `campo/carros/visor/moto/index.html`.
 - Derrubada de lado, ela para em três apoios, sem entrar no chão. A 40 km/h, perde o retrovisor e a seta de trás e rala a manopla.

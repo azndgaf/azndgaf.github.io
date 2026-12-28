@@ -4,6 +4,7 @@
 //   S.k.avanca(ms)                                             // a cada quadro: até 'ms' de conta, para a batida não travar o quadro
 //   vestePint(material)                                        // pintura do Materiais + vinco, lasca, fundo e metal
 // Eixos do jogo: +X frente, +Z direita, x = 0 no meio do comprimento. Do ateliê: +Z frente, +X esquerda.
+import { fogoResto } from './queima-jogo.js';
 import * as THREE from 'three';
 import { prepara } from '../malha.js';
 import { Graos } from '../particulas.js';
@@ -20,6 +21,7 @@ import { Particulas } from '../particulas.js';
 import { uCede, VERT_CEDE } from './vidro-jogo.js';
 export { vidroVivo, cuidaVidro } from './vidro-jogo.js';
 export { contato, dadosSolta, cascoDe, rodaDados, JEITO } from './contato.js';
+export { queimaVivo, tosta, carvaoNo } from './queima-jogo.js';
 export { tiroNoCarro, queimaNo, poeTirosNo, vestePneu, desceRoda, E_PNEU } from './tiro-jogo.js';
 const lim = (x, a, b) => x < a ? a : x > b ? b : x;
 
@@ -115,4 +117,5 @@ export function fumoDaRua(cena, { chao, U }){ const P = new Particulas(cena, { f
       sobra[i] += dt * (12 + 16 * q + 3.4 * Math.min(18, v)); while (sobra[i] >= 1){ sobra[i]--; p.set(c.x + c.ux * R0[0] - c.uz * R0[2], 0, c.z + c.uz * R0[0] + c.ux * R0[2]); { const tr = Math.random() * dt; p.x -= (r.vx || 0) * tr; p.z -= (r.vz || 0) * tr; } p.y = chao(p.x, p.z); P.f.borracha(p, [r.vx || 0, 0, r.vz || 0], q); } } P.quente = quente; };
   // t = o modelo cheio deste carro, se houver (cars.cheios[..].t): dá a malha para achar as frestas
   P.motor = (c, info, v, dt, t = null) => { const m = c.mec, e = m.efeito, F = e.fumaca; if (e.fogo){ const D = t && t.D, S = D && D.mod.preparado, la = S && t.lataDe && t.lataDe(c), q = c.pecas && c.pecas.capo; MA.set(0, 0, 1, -(D ? D.cz || 0 : 0), 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1).premultiply(c.fis); P.incendio.passo(c, { S: S || null, F: S ? D.mod.ficha : null, k: la ? la.chapa.k : null, capo: { ang: q ? q.a || 0 : 0, fora: !!q && q.est >= 3 }, M: MA, fora: la ? (n) => la.chapa.saidas.some((x) => x[0] === n) : null, v, q: m.fogo ? m.fogo.q : .5, dt, motorAtras: !!(m.notas && m.notas.motorAtras), padrao: { xF: info.rodas[0][0], len: info.len, larg: info.larg, alt: info.alt, raio: info.rodas[0][3], motorAtras: !!(m.notas && m.notas.motorAtras) } }); } else if (F.q > .02){ p.set(info.rodas[0][0] + .15, info.alt * .56, 0).applyMatrix4(c.fis); P.fumaca(p, v, F.tipo, F.q, dt); } };
+  P.resto = (c, info, v, dt) => fogoResto(P, c, info, v, dt);
   P.anda = (dt, alt) => { const d = U.day.value, s = U.sunCol.value, m = Math.max(s.r, s.g, s.b, .001), a = U.amb.value, k = Math.min(1.5, m) * .9; P.f.luz.sol = U.sunDir.value.toArray(); P.f.luz.cor = [s.r / m * k, s.g / m * k, s.b / m * k]; P.f.luz.amb = [a.r * 1.3 + .035 + d * .20, a.g * 1.3 + .033 + d * .21, a.b * 1.3 + .034 + d * .23]; if (U.wind) P.f.vento = [U.wind.value.x * .22, U.wind.value.y * .22]; P.sulco.luz = .25 + .75 * d; P.quadro(dt, alt); }; return P; }

@@ -94,7 +94,7 @@ const VERT = /* glsl */`
   #endif`;
 const FRAG_COMUM = /* glsl */`
   #ifdef DANO
-    varying vec4 vDan; varying vec3 vRis; varying float vEst; uniform vec4 uFuro[12]; uniform int uNF; uniform vec4 uQueima; float dQueima = 0.; float dFuro = 0., dSemV = 0., dFundo = 0., dNu = 0., dVinco = 0.;
+    varying vec4 vDan; varying vec3 vRis; varying float vEst; uniform vec4 uFuro[12]; uniform int uNF; uniform vec4 uQueima, uCarv, uCarvB, uCarvR, uCarvP; float dQueima = 0., dCinza = 0.; float dFuro = 0., dSemV = 0., dFundo = 0., dNu = 0., dVinco = 0.;
   #endif
   uniform mat3 normalMatrix; varying vec3 vRep; varying vec3 vNl;` + RUIDO + COMUM;
 const AVESSO = `if (!gl_FrontFacing){\n#ifdef USE_CLEARCOAT\n material.clearcoat = 0.;\n#endif\n material.diffuseColor *= .38; material.roughness = .7; material.specularColor *= .6; }\n`;
