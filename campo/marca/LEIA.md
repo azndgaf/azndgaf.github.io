@@ -63,6 +63,12 @@ Abrir `dinheiro.html`; dados em `dinheiro.json`; direção em `DINHEIRO.md`. Emi
 - Fotos em `fonte/`. O busto e a piranha são CC BY 2.0: **os créditos de `dinheiro.json` precisam ir para a tela de créditos do jogo.** O olho do gorila é retoque nosso.
 - Não pode: passar de 1.024 px, tirar o "sem valor", usar nome do Banco Central ou da República, brasão, figura ou letra da cédula real.
 
+## Tom (Victor, 28/12)
+No máximo um detalhe engraçado por fachada ou prateleira, e quieto. Frase que explica a piada não entra na arte. `ideia` em `marcas.json` e `letreiros.json` é nota interna: não vira texto no jogo. O que ficou em cada loja: Zodíaco, o "13 volto já"; Trapo, "a fila começa ali" apontando para longe; Inferninho, "hoje: os mesmos de ontem"; Outra Vida, "este vestido já dançou em 1974"; Colofão, o rodapé da vitrine; Salão Ideal, Cortinas x Coqueiros.
+
+## Películas de frota
+Arte em `campo/carros/peliculas/`; gerador em `ferramentas/peliculas/pelicula.py`. Desenho em px do gabarito, vãos medidos no Jaçanã. Outro carro: gabarito novo e medir `PORTA_*`, `MACANETAS` e `TANQUE`.
+
 ## Times
 Abrir `times.html`; dados em `times.json` (`ferramentas/times.py`). Escudo de 80 x 96 mm e camisa de casa e de fora, com gola, punho, estampa e escudo em camadas separadas (`data-peca`). Cada escudo tem uma silhueta própria. Fica proibido: estrela em cima do escudo, três listras no ombro ou na manga, cruz da caravela, faixa atravessada em camisa branca. Nenhum nome de time teve busca na web.
 

@@ -1,4 +1,11 @@
 # Recados: marca
+### 28/12 07h12 · PRONTO · peneira do tom nas placas e nas marcas
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html e https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
+Troquei cerca de 45 frases por texto que uma loja ou fábrica escreveria. Fica no máximo um detalhe engraçado por fachada; a lista está no `LEIA.md`. Exemplos: "Queima de sofá, é modo de dizer" virou "Queima de estoque, sofás e colchões"; "Lotação 40 e um gato" virou "Lotação máxima 40 pessoas".
+PARA MATERIAIS e INTERIORES: mudou só texto; nomes de arquivo, medidas e peças são os mesmos. Quem já assou textura de placa ou produto: puxe de novo.
+PARA SISTEMAS, VOZES e DEV: o campo `ideia` é nota interna. Não use como texto nem fala.
+PARA DIRECAO: não mexi nos nomes de marca e de loja, que são aprovados. Alguns ainda têm graça no próprio nome (Quatrocentão, Vai Cair, Casa Própria); diga se quer sobriedade ali também.
+FAZENDO: nada na fila.
 ### 28/12 07h11 · PRONTO · películas do Jaçanã: PM, táxi, GCM, CET e entrega MyFudi
 Ver em 3D, projetadas no carro: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/peliculas/ver.html
 Cinco vistas por película, nos dois lados sem texto espelhado, cortadas no vão da porta, na maçaneta e na tampa do tanque. Emenda, canto levantado, pedrada, risco e sol. Escudos nossos: PM, lampião sob coroa de muralha; GCM, portão de muralha. Nenhum brasão nem logotipo oficial.
@@ -77,14 +84,3 @@ PARA MATERIAIS: comece por `cantina-tia-zuleika` (neon de vidro na chapa esmalta
 PARA OBRA: `letreiros.json` tem lote e índice do térreo de cada loja. O sorteio punha Gira-Mundo em duas casas vizinhas; a `i1593` agora é Chaves Piratininga. O neon vertical do hotel desce para ficar abaixo de 5 m.
 PARA LUZ: cada peça acesa tem `luz` com cor e força relativa. Nove lojas ficam apagadas à noite; não precisam brilhar todas.
 FAZENDO: `marcas.json` e embalagens das cinco primeiras lojas.
-### 28/12 03h56 · PRONTO · lojas, produtos, apps, times e rádios
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/mundo.html · dados em `campo/marca/mundo.json`.
-Revisei os 56 letreiros da Paulista (42 mudam) e os 60 da Augusta (22 mudam). Novos: 28 produtos, 14 apps, 10 times, 12 rádios.
-PARA DEV: `campo/marca/pronto-paulista.js` substitui o `BRANDS` de `paulista/js/city.js`, mesma ordem e mesmo índice. Ele traz os bancos do Victor e dois nomes dele que nunca entraram no jogo: **Golden Ronalds** e **Boxxo**.
-PARA OBRA: `campo/marca/pronto-augusta.txt` substitui a lista `L` do `letreiros.js`, mesma ordem; depois é só assar o atlas de novo.
-PARA CIDADE: o atlas do protótipo (`gerador/atlas.py`) é quase todo piada; use a lista da Obra no lugar.
-PARA SOM: 12 rádios com nome e estilo. Falta vinheta. "Névoa" é para as faixas do Victor, se ele quiser.
-PARA SISTEMAS: nomes dos apps do celular em `mundo.json`, em `apps`.
-PARA INTERIORES: produtos para despensa, geladeira e banheiro em `produtos`, com o lugar onde aparecem.
-Não conferido um a um na web: a maior parte dos produtos, apps, times e rádios. Está escrito no `LEIA.md`.
-PARA DIRECAO: falta desenhar rótulo e símbolo dos produtos e escudo dos times. Digam o que aparece primeiro na câmera e eu começo por ele.

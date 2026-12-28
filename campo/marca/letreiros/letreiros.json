@@ -1431,7 +1431,7 @@
       "forca": 0.5
      },
      "idade": 0.7,
-     "defeito": "a palavra NÃO virou só um N torto que nunca apaga",
+     "defeito": "do NÃO só o N ainda acende",
      "fabricar": "Dois circuitos: o âmbar fica ligado; o vermelho é do NÃO e está morto pela metade.",
      "montagem": {
       "suportes": [
@@ -1569,7 +1569,7 @@
       "z": 1500
      },
      "largura_mm": 420,
-     "altura_mm": 427,
+     "altura_mm": 428,
      "fundo_mm": 0,
      "anuncio_na_fachada": false,
      "luz": null,
@@ -2756,8 +2756,8 @@
       "x": 0,
       "z": 1900
      },
-     "largura_mm": 400,
-     "altura_mm": 96,
+     "largura_mm": 278,
+     "altura_mm": 99,
      "fundo_mm": 0,
      "anuncio_na_fachada": false,
      "luz": null,
@@ -2775,7 +2775,7 @@
      "svg": {
       "grupo": "porta",
       "origem": [
-       220.0,
+       159.1,
        2603.1
       ]
      }
@@ -2844,7 +2844,7 @@
       "grupo": "cartoes",
       "origem": [
        159.0,
-       2758.5
+       2761.6
       ]
      }
     }
@@ -3502,7 +3502,7 @@
       "z": 1500
      },
      "largura_mm": 400,
-     "altura_mm": 92,
+     "altura_mm": 94,
      "fundo_mm": 0,
      "anuncio_na_fachada": false,
      "luz": null,
@@ -3589,7 +3589,7 @@
       "grupo": "cartoes",
       "origem": [
        159.0,
-       2316.0
+       2318.3
       ]
      }
     },
@@ -3651,7 +3651,7 @@
       "grupo": "numero",
       "origem": [
        145.0,
-       2512.0
+       2514.3
       ]
      }
     }
@@ -4116,7 +4116,7 @@
       "z": 1500
      },
      "largura_mm": 400,
-     "altura_mm": 93,
+     "altura_mm": 94,
      "fundo_mm": 0,
      "anuncio_na_fachada": false,
      "luz": null,
@@ -4134,7 +4134,7 @@
      "svg": {
       "grupo": "porta",
       "origem": [
-       220.1,
+       220.0,
        2305.9
       ]
      }
@@ -5728,7 +5728,7 @@
      "luz": null,
      "idade": 0.5,
      "defeito": null,
-     "fabricar": "Chapa esmaltada vermelha de 2 mm, a frase do gato pintada depois por outra mão.",
+     "fabricar": "Chapa esmaltada vermelha de 2 mm, letra a pincel.",
      "montagem": {
       "parafusos": [
        [
@@ -7220,8 +7220,8 @@
       "x": -1500,
       "z": 1700
      },
-     "largura_mm": 520,
-     "altura_mm": 158,
+     "largura_mm": 432,
+     "altura_mm": 164,
      "fundo_mm": 0,
      "anuncio_na_fachada": false,
      "luz": null,
@@ -7239,7 +7239,7 @@
      "svg": {
       "grupo": "espelho",
       "origem": [
-       280.0,
+       236.2,
        775.9
       ]
      }
@@ -7379,7 +7379,7 @@
       "grupo": "cerveja",
       "origem": [
        349.7,
-       1084.3
+       1090.2
       ]
      }
     },
@@ -7422,7 +7422,7 @@
       "grupo": "giz",
       "origem": [
        330.0,
-       1763.6
+       1769.6
       ]
      }
     },
@@ -7490,7 +7490,7 @@
       "grupo": "cartoes",
       "origem": [
        159.0,
-       2164.6
+       2170.6
       ]
      }
     }
@@ -8261,7 +8261,7 @@
      "luz": null,
      "idade": 0.6,
      "defeito": null,
-     "fabricar": "Chapa de ferro branca, letra a pincel; a última linha foi acrescentada depois.",
+     "fabricar": "Chapa de ferro branca, letra a pincel; as duas últimas linhas foram repintadas.",
      "montagem": {
       "parafusos": [
        [

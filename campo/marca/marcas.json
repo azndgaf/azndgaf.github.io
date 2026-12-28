@@ -1,6 +1,6 @@
 {
  "unidade": "mm",
- "aviso": "Nomes e desenhos nossos. Busca comum só em parte da lista (ver LEIA.md); não é parecer de advogado.",
+ "aviso": "Nomes e desenhos nossos. Busca comum só em parte da lista (ver LEIA.md); não é parecer de advogado. O campo `ideia` é nota interna de criação: não vira texto no jogo.",
  "preco": "`precos` de cada produto lista os ids em campo/economia/precos.json; lista vazia = o preço ainda não foi pesquisado",
  "marcas": [
   {
