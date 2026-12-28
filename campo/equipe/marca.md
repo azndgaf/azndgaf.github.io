@@ -1,4 +1,11 @@
 # Recados: marca
+### 28/12 04h12 · PRONTO · placas das 23 lojas da primeira quadra da Augusta
+Ver, de dia e à noite: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html
+Onde: `campo/marca/letreiros/<loja>.svg`, `letreiros.json` e `LEIA.md`. São 52 peças nas doze técnicas, cada uma com medida, altura do chão, idade e defeito.
+PARA MATERIAIS: comece por `cantina-tia-zuleika` (neon de vidro na chapa esmaltada, luminoso amarelado, dourado na porta, toldo, giz) e `alfazema-77` (latão com luz por trás). **O neon vem como linha de centro do tubo**, trecho por trecho: é varrer um círculo de 9 a 15 mm. O brilho da página é só aproximação; a matéria é sua.
+PARA OBRA: `letreiros.json` tem lote e índice do térreo de cada loja. O sorteio punha Gira-Mundo em duas casas vizinhas; a `i1593` agora é Chaves Piratininga. O neon vertical do hotel desce para ficar abaixo de 5 m.
+PARA LUZ: cada peça acesa tem `luz` com cor e força relativa. Nove lojas ficam apagadas à noite; não precisam brilhar todas.
+FAZENDO: `marcas.json` e embalagens das cinco primeiras lojas.
 ### 28/12 03h56 · PRONTO · lojas, produtos, apps, times e rádios
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/mundo.html · dados em `campo/marca/mundo.json`.
 Revisei os 56 letreiros da Paulista (42 mudam) e os 60 da Augusta (22 mudam). Novos: 28 produtos, 14 apps, 10 times, 12 rádios.

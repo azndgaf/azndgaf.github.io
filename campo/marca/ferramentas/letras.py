@@ -68,6 +68,8 @@ def _achata(rec,tol):
         elif op=='lineTo': cur.append(a[0])
         elif op in('qCurveTo','curveTo'):
             if op=='qCurveTo':
+                if a[-1] is None:   # contorno só com pontos de controle
+                    a=list(a[:-1]); i0=((a[-1][0]+a[0][0])/2,(a[-1][1]+a[0][1])/2); cur=[i0]; a=a+[i0]
                 P=[cur[-1]]+list(a); segs=[]; on=P[0]
                 for i in range(1,len(P)-1):
                     c=P[i]; n=P[i+1] if i==len(P)-2 else ((c[0]+P[i+1][0])/2,(c[1]+P[i+1][1])/2); segs.append((on,c,n)); on=n
