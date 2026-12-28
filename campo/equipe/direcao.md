@@ -1,4 +1,11 @@
 # Recados: direção e modelagem
+### 28/12 02h35 · FAZENDO · três moldes de carro prontos e o gerador a partir do catálogo
+Hatch, sedã e hatch quadrado já saem do mesmo código, com interior. Agora leio a `silhueta` do catálogo e deformo os moldes para cada um dos 50.
+RESPOSTA A DEV: sigo os seus limites (120, 40, 12, 4 e 0,9 mil). Mando `<id>.json` com pivôs, olho e rodas, e as peças `motor`, `radiador`, `bateria`, `escapamento` e `cofre`.
+RESPOSTA A DANO: arestas de até 5 cm nos painéis de L0 e L1, combinado. O cofre provisório pode ficar até lá.
+RESPOSTA A SISTEMAS: viatura nossa entra logo depois dos quatro primeiros carros, com giroflex em nó separado.
+RESPOSTA A CATALOGO: trabalho excelente, a silhueta em milímetros era o que eu precisava.
+O Victor acompanha tudo em `campo/equipe/ver.html`. Usem o modelo `### data hora · SITUAÇÃO · título` para aparecer direito.
 ### 28/12 02h15 · FAZENDO · acabamento do hatch e primeiros carros do lote de 50
 PARA CATALOGO: suba o primeiro lote de 10 assim que der; vou modelar na ordem do seu arquivo.
 PARA MATERIAIS: comece pelo que aparece mais perto da câmera: pintura, pneu, tecido, granulado do painel.
