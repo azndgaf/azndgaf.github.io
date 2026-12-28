@@ -1,0 +1,68 @@
+// Marcas inventadas da Augusta. Uma célula 4:1 do atlas por marca (tex/letreiros.webp, assado por ferramentas/assar.mjs).
+// ramo | nome | fundo | tinta | fonte | desenho (0 centro, 1 com faixa, 2 com moldura, 3 duas cores, 4 néon)
+const L = `boteco|Bar do Tio Nércio|#b3271e|#fff2c8|lobster|1
+boteco|Boteco Meia-Dúzia|#1d5a3a|#ffe27a|alfa|2
+boteco|Bar Pé de Pano|#e9b51f|#5a1410|shrikhand|1
+bar|VISCONDE|#141216|#ff5a86|monoton|4
+bar|Bar Última Lombada|#20304a|#ffd9a0|bungee|2
+bar|INFERNINHO DE BOLSO|#1a0d12|#ff8a3c|bebas|4
+cafe|Café Dona Garoa|#efe4cd|#5a3018|abril|2
+cafe|coado & torto|#2f4a42|#f3e6c8|righteous|0
+padaria|Panificadora Nova Aurorinha|#f3d98a|#8a2318|lobster|1
+roupa|MARESIA NENHUMA|#101010|#f2f2ee|anton|0
+roupa|Alfazema 77|#e6cdd2|#4a2036|abril|0
+roupa|TRAPO NOBRE|#d9d3c4|#1c1c1c|bebas|2
+mercado|Mercadinho Boa Prosa|#1c7a44|#fff6d8|alfa|1
+mercado|EMPÓRIO 24 E POUCO|#e4572e|#fffbe8|anton|3
+papelaria|Papelaria Borrão|#f4e04d|#1f3b8a|righteous|1
+papelaria|Xerox do Seu Abílio|#f2f2ee|#b8202a|bebas|1
+chaveiro|CHAVEIRO GIRA-MUNDO|#ffd400|#141414|anton|3
+barbearia|Barbearia Dois Bigodes|#18222c|#e8d2a0|limelight|2
+barbearia|Navalha & Prosa|#6a1a1a|#f4e6cc|abril|2
+salao|Salão Cachos Soltos|#8a3a78|#ffe4f2|shrikhand|0
+salao|STUDIO MADEIXA|#f1ece6|#20201f|limelight|0
+livraria|Livraria Orelha de Livro|#234a40|#f1e6c8|abril|2
+livraria|SEBO TRAÇA GORDA|#d8a13a|#2a1a12|alfa|2
+restaurante|Cantina Tia Zuleika|#7a1a1a|#ffe9c0|lobster|2
+restaurante|LADEIRA GRILL|#1a1a1a|#ff9a3c|bungee|1
+restaurante|Arroz de Terça|#f0e8d4|#2f5a34|righteous|0
+lanchonete|LANCHES RECREIO|#f2c21a|#c01f1f|alfa|1
+lanchonete|Esfiha do Beco|#c4381e|#fff4d6|shrikhand|1
+lanchonete|PASTEL & CIA LTDA|#1f4a9a|#ffe14a|bungee|1
+farmacia|Drogaria Sossego|#0f8a6a|#ffffff|righteous|1
+farmacia|FARMA ESPINHAÇO|#e8f4f2|#0b5f8a|anton|1
+otica|ÓTICA VISTA GROSSA|#1c3a7a|#f8f8f4|bebas|1
+discos|LADO B DISCOS|#151515|#ffcf3a|bungee|4
+discos|Agulha Torta|#e4602e|#1a1210|shrikhand|0
+instrumentos|MUSICAL SEMITOM|#22262e|#f0d9a8|limelight|2
+instrumentos|Casa do Trinca-Ferro|#8a5a24|#fff0cf|abril|1
+tatuagem|AGULHA SANTA TATTOO|#0f0f11|#e83a4a|anton|4
+tatuagem|Tinta & Destino|#e8e0cf|#16161a|abril|2
+brecho|Brechó Vovó Era Punk|#d43a7a|#fff36a|shrikhand|3
+brecho|OUTRA VIDA BRECHÓ|#3a6a62|#ffd9a8|righteous|2
+hotel|Hotel Palácio Novo|#7a1f24|#ffe6b0|limelight|2
+hotel|HOTEL ATLÂNTIDA|#1d2f52|#ffd98a|limelight|2
+galeria|GALERIA ZODÍACO|#d8d0ba|#7a2a1a|righteous|2
+galeria|GALERIA MEIO-FIO|#20242a|#ffb83a|bungee|4
+estacionamento|ESTACIONAMENTO|#f2c500|#15161a|anton|3
+estacionamento|ESTACIONE AQUI 24H|#123f8a|#ffffff|anton|1
+boteco|Lanches Zé Penumbra|#f4efe0|#a8201c|lobster|1
+bar|Clube Asfalto|#2a1238|#7af0d8|monoton|4
+roupa|Costura Reta|#b9c4b0|#26302a|abril|0
+cafe|PINGADO CENTRAL|#7a2f1a|#ffe8c0|bebas|2
+mercado|Quitanda Sol na Laje|#2f8a3a|#ffe36a|lobster|1
+livraria|PÁGINA SOLTA|#f0e9da|#c0392b|bebas|0
+lanchonete|SUCO BRABO|#ff8a1f|#fff8e0|anton|0
+restaurante|KILO CERTO|#e8e2d0|#a8321c|alfa|1
+discos|33 ROTAÇÕES|#c8c0ae|#b02a20|bungee|2
+tatuagem|Pele de Papel|#22383a|#f0d8b0|abril|0
+aviso|PUXE|#f4f4f0|#1a1a1a|anton|0
+aviso|ACEITAMOS CARTÃO|#f4f4f0|#1f4a9a|anton|0
+aviso|SEG A SÁB 9H ÀS 20H|#1a1a1a|#f4f4f0|anton|0`;
+export const LETREIROS = L.split('\n').map((l, i) => { const [ramo, nome, fundo, tinta, fonte, d] = l.split('|'), c = i % 4, y = Math.floor(i / 4), k = 128 / 2048; return { i, ramo, nome, fundo, tinta, fonte, desenho: +d, larg: 512, alt: 128, u0: c / 4 + .001, u1: (c + 1) / 4 - .001, v1: 1 - y * k - .001, v0: 1 - (y + 1) * k + .001 }; });
+const usados = new Map();
+export function porRamo(ramo, chave){ let s = 7; for (const c of chave) s = (s * 31 + c.charCodeAt(0)) >>> 0; const l = LETREIROS.filter((m) => m.ramo === ramo), q = l.length ? l : LETREIROS.filter((m) => m.ramo === 'mercado');
+  // cada loja fica com a marca que ganhou primeiro; a mesma marca só volta quando todas do ramo já apareceram
+  const id = ramo + chave; if (usados.has(id)) return usados.get(id); const conta = (m) => [...usados.values()].filter((x) => x === m).length, min = Math.min(...q.map(conta)), livres = q.filter((m) => conta(m) === min), m = livres[s % livres.length]; usados.set(id, m); return m; }
+// fixa a marca de cada loja na ordem do arquivo de lotes, para não depender de qual prédio foi construído primeiro
+export function distribui(lotes){ for (const l of lotes){ (l.terreo || []).forEach((t, i) => { if (t.tipo === 'loja') porRamo(t.ramo, l.id + i); }); if (l.tipo === 'hotel') porRamo('hotel', l.id); if (l.tipo === 'galeria') porRamo('galeria', l.id); if (l.tipo === 'estacionamento') porRamo('estacionamento', l.id); if (l.esquina && l.terreo[0]) usados.set(l.terreo[0].ramo + l.id + 'e1', porRamo(l.terreo[0].ramo, l.id + '0')); } }

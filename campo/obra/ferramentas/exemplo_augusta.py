@@ -3,10 +3,10 @@
 Frente, fundo e altura marcados "osm" saíram dos contornos do OpenStreetMap (ODbL). O resto está marcado "exemplo": é proposta minha até o Urbanista levantar."""
 import json, os
 import math
-EIXO = [[571,70],[570.2,78],[567.6,92],[568,99.5],[566.3,140],[565.2,178.5],[564.4,214]]
+EIXO = [[571,70],[570.8,72],[570.2,78],[567.6,92],[568,99.5],[566.3,140],[565.2,178.5],[564.4,214]]
 # relevo: média medida de 2,0% no sentido centro (relevo-paulista.json), com a saída plana em z = 70, onde encosta no chão que já existe
 def y(z):
-    d = max(0, z-70); return -(0.02*d*d/(2*26) if d < 26 else 0.02*(d-13))
+    d = max(0, z-72); return -(0.02*d*d/(2*26) if d < 26 else 0.02*(d-13))
 def fr(a, b): return [[round(a[0],2),round(a[1],2)],[round(b[0],2),round(b[1],2)]]
 L = []
 def lote(i, lado, a, b, fundo, tipo, dec, and_, alt, uso, mat, cor, est, terreo, fonte, **k):
@@ -42,7 +42,7 @@ D = dict(formato='obra-1', sobre='Primeira quadra da Rua Augusta, da Paulista à
  licenca='Contornos e alturas: © colaboradores do OpenStreetMap, ODbL 1.0', provisorio=True, emenda=dict(z=70, y=0, x=[561,581], nota='o chão da Paulista (ground.js) vai plano até z = 70; aqui começa a ladeira com inclinação zero'),
  ruas=[dict(id='augusta', nome='Rua Augusta', tipo='secundaria', piso='asfalto', faixas=3, mao='unica', sentido=1, eixo=[[a,b,round(y(b),3)] for a,b in EIXO],
    # por ponto do eixo: meia pista à esquerda (x menor) e à direita, e calçada de cada lado
-   meia=[[7.5,7.5],[7.0,6.4],[5.6,5.4],[5.6,5.4],[5.5,5.4],[5.5,5.4],[5.5,5.4]], calcada=[[2.5,2.5],[3.2,5],[3.2,3.2],[3.2,3.2],[3.2,3.2],[3.2,3.2],[3.2,3.2]]),
+   meia=[[7.5,7.5],[7.4,7.3],[7.0,6.4],[5.6,5.4],[5.6,5.4],[5.5,5.4],[5.5,5.4],[5.5,5.4]], calcada=[[2.5,2.5],[2.6,2.8],[3.2,5],[3.2,3.2],[3.2,3.2],[3.2,3.2],[3.2,3.2],[3.2,3.2]]),
   dict(id='transversal-1', nome='', nota='nome a confirmar pelo Urbanista', tipo='local', piso='asfalto', faixas=2, mao='unica', sentido=1, eixo=[[504,175.6,round(y(177),3)+.4],[565.2,178.5,round(y(178.5),3)],[628,180.6,round(y(178.5),3)-.9]], meia=[[4.5,4.5]]*3, calcada=[[2.8,2.8]]*3)],
  lotes=L, mobilia=[])
 M = D['mobilia']
@@ -65,7 +65,7 @@ m('banca', H(74.6,2.2), 76, giro=-90); m('ponto', G(120.5,1.0), 120.5, giro=90)
 m('orelhao', H(108.5,.6), 108.5, giro=90); m('orelhao', G(137.5,.6), 137.5, giro=-90)
 for z in (90,126,157.5): m('lixeira', G(z,.4), z, giro=90)
 for z in (86,121,150): m('lixeira', H(z,.4), z, giro=-90)
-m('semaforo', G(169.3,.5), 169.3, giro=180); m('semaforo_ped', H(169.6,.4), 170.2, giro=180)
+m('semaforo', H(169.3,.5), 169.3, giro=90); m('semaforo_ped', G(169.6,.4), 169.6, giro=90)
 m('placa_rua', H(171.5,1.2), 171.6, giro=0, nomes=['RUA AUGUSTA','']); m('placa_rua', G(171.5,1.2), 171.6, giro=0, nomes=['RUA AUGUSTA',''])
 m('placa', G(95,.4), 95, giro=0, qual='proibido_estacionar'); m('placa', H(133,.4), 133, giro=0, qual='velocidade_40'); m('placa', G(145,.4), 145, giro=0, qual='carga')
 m('caixa_eletrica', G(114,.5), 113, giro=90); m('hidrante', H(141,.5), 141, giro=0); m('fradinhos', G(143.0,.35), 143, n=0)
