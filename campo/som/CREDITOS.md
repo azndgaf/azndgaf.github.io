@@ -420,6 +420,7 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `chuva/chuva-forte-teto.mp3` | [Big rain on car roof](https://bigsoundbank.com/detail-1294.html) (1294) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-gotas.mp3` | [Rain on concrete](https://bigsoundbank.com/detail-1289.html) (1289) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-guarda-chuva.mp3` | [Rain Under an Umbrella](https://bigsoundbank.com/detail-2679.html) (2679) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-lata.mp3` | [Rain on wheelbarrow](https://bigsoundbank.com/detail-1291.html) (1291) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-parabrisa.mp3` | [Rain on car windshield](https://bigsoundbank.com/detail-1295.html) (1295) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-poca.mp3` | [Rain on Puddle](https://bigsoundbank.com/detail-1290.html) (1290) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-teto-carro.mp3` | [Rain on car roof](https://bigsoundbank.com/detail-1293.html) (1293) | Joseph Sardin | BigSoundBank |
@@ -449,11 +450,15 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `veiculo/moto-passa-3.mp3` | [2 motorcycle passing 90km/h](https://bigsoundbank.com/detail-0906.html) (906) | Joseph Sardin | BigSoundBank |
 | `veiculo/onibus-chega.mp3` | [bus coach ext pull up brake air release idle.wav](https://freesound.org/s/454420/) (454420) | kyles | Freesound |
 | `veiculo/onibus-sai.mp3` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
+| `ambiente/augusta-noite.mp3` | [Atmosphere Bar #2](https://bigsoundbank.com/detail-0480.html) (480); [Pedestrian Place](https://bigsoundbank.com/detail-0526.html) (526); [City Night field recording](https://freesound.org/s/590763/) (590763) | Joseph Sardin; LeoGuimaray99 | BigSoundBank, Freesound |
+| `ambiente/centro-dia.mp3` | [City ambience.wav](https://freesound.org/s/106839/) (106839) | chimerical | Freesound |
 | `ambiente/criancas-longe.mp3` | [Parisian park, children's games](https://bigsoundbank.com/detail-1082.html) (1082) | Joseph Sardin | BigSoundBank |
 | `ambiente/mooca-dia.mp3` | [Aubervilliers Street](https://bigsoundbank.com/detail-2722.html) (2722) | Joseph Sardin | BigSoundBank |
 | `ambiente/multidao.mp3` | [Pedestrian Place](https://bigsoundbank.com/detail-0526.html) (526); [Outdoor Market #1](https://bigsoundbank.com/detail-2728.html) (2728) | Joseph Sardin | BigSoundBank |
+| `ambiente/parque-folhas.mp3` | [Forest, Wind in the Trees](https://bigsoundbank.com/detail-0904.html) (904) | Joseph Sardin | BigSoundBank |
 | `ambiente/paulista-dia.mp3` | [Street Ambience in São Paulo, Brazil](https://freesound.org/s/255142/) (255142) | missionariojose | Freesound |
-| `ambiente/paulista-noite.mp3` | [Paris by Night](https://bigsoundbank.com/detail-0680.html) (680) | Joseph Sardin | BigSoundBank |
+| `ambiente/paulista-domingo.mp3` | [Pedestrian Place](https://bigsoundbank.com/detail-0526.html) (526); [Outdoor Market #1](https://bigsoundbank.com/detail-2728.html) (2728); [Parisian park, children's games](https://bigsoundbank.com/detail-1082.html) (1082); [Street Ambience in São Paulo, Brazil](https://freesound.org/s/255142/) (255142) | Joseph Sardin; missionariojose | BigSoundBank, Freesound |
+| `ambiente/paulista-noite.mp3` | [City Night field recording](https://freesound.org/s/590763/) (590763) | LeoGuimaray99 | Freesound |
 | `ambiente/paulista-obra.mp3` | [Ambience from 5th floor balcony in Sao Paulo Brazil traffic construction machine pile driv](https://freesound.org/s/561463/) (561463) | anapb | Freesound |
 | `ambiente/periferia-dia.mp3` | [street ambience brazil.WAV](https://freesound.org/s/234228/) (234228) | brenofurtado | Freesound |
 | `interface/ui-confirma.flac` | [Seat belt, in](https://bigsoundbank.com/detail-1506.html) (1506); [Car turn signals #5 (Citroën C3)](https://bigsoundbank.com/detail-3110.html) (3110) | Joseph Sardin | BigSoundBank |

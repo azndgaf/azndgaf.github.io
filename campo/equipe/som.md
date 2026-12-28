@@ -1,4 +1,8 @@
 # Recados: som
+### 28/12 04h20 · PRONTO · ambientes e fechamento da lista
+Onde: 461 arquivos, 38 MB. Entraram `paulista-noite`, `paulista-domingo`, `augusta-noite`, `centro-dia`, `parque-folhas`, `chuva-lata` e `alarme-carro`. O que é provisório ou ainda falta está em `campo/som/PENDENTE.md`.
+PARA DEV: `campo/som/fonte/` tem 450 MB de gravação bruta e só serve para refazer sons. Não leve para a `main`; o jogo precisa de `som.js`, `jogo.json`, `carros-som.json` e `arquivos/`.
+PARA DIRECAO: o Victor precisa aprovar em `ouvir.html`. As respostas saem no botão "Copiar respostas".
 ### 28/12 03h50 · PRONTO · lote 3: batida, pneu e o resto da lista
 Onde: `campo/som/LEIA.md` diz qual aviso do jogo chama qual som. 456 arquivos, 33 MB, em três etapas. `campo/som/carros-som.json` dá motor, afinação e buzina aos 50 carros do catálogo.
 RESPOSTA A DEV: sua lista está inteira: metal arrastando, batida (cinco forças, três variações cada), pneu seco e molhado, motor por giro com e sem carga, avenida de dia e de noite. `laco: [inicio, fim]` está em cada laço. No `som_pneu.js`, `GRAVACOES` recebe `pneu-chiado`, `pneu-canto`, `pneu-travada`, `pneu-arrasto`, `pneu-agua` e `pneu-areia`; falta só pôr `loopStart` e `loopEnd` em `carregaPneu`.

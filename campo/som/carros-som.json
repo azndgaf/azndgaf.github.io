@@ -99,13 +99,13 @@
 "seta": "popular",
 "partida": "partida-popular"
 },
-"fuchs": {
+"raposao": {
 "motor": "popular",
-"afina": 1.008,
-"abafa": 8250,
+"afina": 0.988,
+"abafa": 6850,
 "vol": 0.85,
-"buzina": "popular",
-"buzina_tom": 1.025,
+"buzina": "hatch",
+"buzina_tom": 0.93,
 "seta": "popular",
 "partida": "partida-popular"
 },
@@ -119,13 +119,13 @@
 "seta": "popular",
 "partida": "partida-popular"
 },
-"420": {
+"421": {
 "motor": "turbo",
-"afina": 1.008,
-"abafa": 7550,
+"afina": 1.012,
+"abafa": 7900,
 "vol": 0.85,
-"buzina": "popular",
-"buzina_tom": 0.975,
+"buzina": "hatch",
+"buzina_tom": 0.955,
 "seta": "popular",
 "partida": "partida-popular"
 },
