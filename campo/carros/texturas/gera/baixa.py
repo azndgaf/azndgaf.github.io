@@ -3,7 +3,7 @@ fonte/BUSCA: palavras; devolve folhas de miniaturas e candidatos.json para escol
 fonte/LISTA: 'nome origem id [lado_m]'; baixa a versão 2K, reduz, confere a emenda (conserta se precisar) e grava fonte/<nome>_{cor,normal,dados}.webp + ORIGEM.json."""
 import io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile, numpy as np
 from PIL import Image, ImageDraw
-F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','fonte')
+F=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','fonte')
 def pega(u,n=3,t=45):
     for i in range(n):
         t0=time.time()

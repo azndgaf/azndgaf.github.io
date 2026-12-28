@@ -2,7 +2,7 @@ name: Buscar materiais escaneados CC0 (branch campo)
 on:
   push:
     branches: [campo]
-    paths: ['campo/carros/texturas/fonte/LISTA', 'campo/carros/texturas/fonte/BUSCA']
+    paths: ['campo/carros/texturas/fonte/LISTA', 'campo/carros/texturas/fonte/BUSCA', 'campo/letreiros/fonte/LISTA', 'campo/letreiros/fonte/BUSCA']
 permissions:
   contents: write
 concurrency: { group: materiais, cancel-in-progress: false }
@@ -12,12 +12,12 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: { ref: campo, sparse-checkout: campo/carros/texturas }
+        with: { ref: campo, sparse-checkout: "campo/carros/texturas\ncampo/letreiros" }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: pip install -q numpy scipy pillow opencv-python-headless
-      - run: python3 -u campo/carros/texturas/gera/baixa.py
+      - run: python3 -u campo/carros/texturas/gera/baixa.py && python3 -u campo/carros/texturas/gera/baixa.py campo/letreiros/fonte
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add campo/carros/texturas/fonte && git commit -qm "materiais: fotos escaneadas CC0" || exit 0
+          git add campo/carros/texturas/fonte campo/letreiros/fonte && git commit -qm "materiais: fotos escaneadas CC0" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin campo && git push -q origin HEAD:campo && exit 0; sleep 5; done; exit 1
