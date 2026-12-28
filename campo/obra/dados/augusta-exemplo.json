@@ -1,0 +1,1112 @@
+{
+ "formato": "obra-1",
+ "sobre": "Primeira quadra da Rua Augusta, da Paulista à primeira transversal, sentido centro. Eixos do jogo: x rumo à Consolação, z rumo ao centro, y para cima, metros.",
+ "licenca": "Contornos e alturas: © colaboradores do OpenStreetMap, ODbL 1.0",
+ "provisorio": true,
+ "emenda": {
+  "z": 70,
+  "y": 0,
+  "x": [
+   561,
+   581
+  ],
+  "nota": "o chão da Paulista (ground.js) vai plano até z = 70; aqui começa a ladeira com inclinação zero"
+ },
+ "ruas": [
+  {
+   "id": "augusta",
+   "nome": "Rua Augusta",
+   "tipo": "secundaria",
+   "piso": "asfalto",
+   "faixas": 3,
+   "mao": "unica",
+   "sentido": 1,
+   "eixo": [
+    [
+     571,
+     70,
+     -0.0
+    ],
+    [
+     570.2,
+     78,
+     -0.025
+    ],
+    [
+     567.6,
+     92,
+     -0.186
+    ],
+    [
+     568,
+     99.5,
+     -0.33
+    ],
+    [
+     566.3,
+     140,
+     -1.14
+    ],
+    [
+     565.2,
+     178.5,
+     -1.91
+    ],
+    [
+     564.4,
+     214,
+     -2.62
+    ]
+   ],
+   "meia": [
+    [
+     7.5,
+     7.5
+    ],
+    [
+     7.0,
+     6.4
+    ],
+    [
+     5.6,
+     5.4
+    ],
+    [
+     5.6,
+     5.4
+    ],
+    [
+     5.5,
+     5.4
+    ],
+    [
+     5.5,
+     5.4
+    ],
+    [
+     5.5,
+     5.4
+    ]
+   ],
+   "calcada": [
+    [
+     2.5,
+     2.5
+    ],
+    [
+     3.2,
+     5
+    ],
+    [
+     3.2,
+     3.2
+    ],
+    [
+     3.2,
+     3.2
+    ],
+    [
+     3.2,
+     3.2
+    ],
+    [
+     3.2,
+     3.2
+    ],
+    [
+     3.2,
+     3.2
+    ]
+   ]
+  },
+  {
+   "id": "transversal-1",
+   "nome": "",
+   "nota": "nome a confirmar pelo Urbanista",
+   "tipo": "local",
+   "piso": "asfalto",
+   "faixas": 2,
+   "mao": "unica",
+   "sentido": 1,
+   "eixo": [
+    [
+     504,
+     175.6,
+     -1.48
+    ],
+    [
+     565.2,
+     178.5,
+     -1.91
+    ],
+    [
+     628,
+     180.6,
+     -2.81
+    ]
+   ],
+   "meia": [
+    [
+     4.5,
+     4.5
+    ],
+    [
+     4.5,
+     4.5
+    ],
+    [
+     4.5,
+     4.5
+    ]
+   ],
+   "calcada": [
+    [
+     2.8,
+     2.8
+    ],
+    [
+     2.8,
+     2.8
+    ],
+    [
+     2.8,
+     2.8
+    ]
+   ]
+  }
+ ],
+ "lotes": [
+  {
+   "id": "aug-o1",
+   "rua": "augusta",
+   "lado": "oeste",
+   "frente": [
+    [
+     557.8,
+     91.6
+    ],
+    [
+     558.85,
+     66.8
+    ]
+   ],
+   "fundo": 33,
+   "tipo": "comercial",
+   "decada": 1985,
+   "andares": 6,
+   "altura_m": 21.6,
+   "uso": "escritorio",
+   "material": "granilite",
+   "cor": "#b9ad97",
+   "estado": 0.35,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 6.2,
+     "ramo": "farmacia"
+    },
+    {
+     "tipo": "portaria",
+     "larg": 3.4
+    },
+    {
+     "tipo": "loja",
+     "larg": 5.2,
+     "ramo": "cafe"
+    },
+    {
+     "tipo": "loja",
+     "larg": 5.4,
+     "ramo": "otica"
+    },
+    {
+     "tipo": "loja",
+     "larg": 4.6,
+     "ramo": "roupa"
+    }
+   ],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-o2",
+   "rua": "augusta",
+   "lado": "oeste",
+   "frente": [
+    [
+     558.78,
+     114.4
+    ],
+    [
+     557.8,
+     91.8
+    ]
+   ],
+   "fundo": 40,
+   "tipo": "vidro",
+   "decada": 2016,
+   "andares": 4,
+   "altura_m": 16,
+   "uso": "escritorio",
+   "material": "vidro",
+   "cor": "#6f8791",
+   "estado": 0.05,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 7.5,
+     "ramo": "roupa"
+    },
+    {
+     "tipo": "portaria",
+     "larg": 5
+    },
+    {
+     "tipo": "loja",
+     "larg": 10.1,
+     "ramo": "restaurante"
+    }
+   ],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-o3",
+   "rua": "augusta",
+   "lado": "oeste",
+   "frente": [
+    [
+     558.51,
+     122.8
+    ],
+    [
+     558.78,
+     114.6
+    ]
+   ],
+   "fundo": 40,
+   "tipo": "anos40",
+   "decada": 1944,
+   "andares": 5,
+   "altura_m": 18.5,
+   "uso": "residencial",
+   "material": "reboco",
+   "cor": "#cdbb94",
+   "estado": 0.6,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 5.6,
+     "ramo": "boteco",
+     "aberta": true
+    },
+    {
+     "tipo": "portaria",
+     "larg": 1.9
+    }
+   ],
+   "fonte": {
+    "medidas": "osm (altura exemplo)",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-o4",
+   "rua": "augusta",
+   "lado": "oeste",
+   "frente": [
+    [
+     558.22,
+     132.0
+    ],
+    [
+     558.51,
+     122.9
+    ]
+   ],
+   "fundo": 11,
+   "tipo": "sobrado",
+   "decada": 1932,
+   "andares": 2,
+   "altura_m": 8.2,
+   "uso": "comercio",
+   "material": "reboco",
+   "cor": "#9c4a3c",
+   "estado": 0.65,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 4.7,
+     "ramo": "tatuagem"
+    },
+    {
+     "tipo": "portaria",
+     "larg": 1.2
+    },
+    {
+     "tipo": "loja",
+     "larg": 3.2,
+     "ramo": "brecho"
+    }
+   ],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-o5",
+   "rua": "augusta",
+   "lado": "oeste",
+   "frente": [
+    [
+     557.96,
+     140.2
+    ],
+    [
+     558.21,
+     132.1
+    ]
+   ],
+   "fundo": 36,
+   "tipo": "anos60",
+   "decada": 1962,
+   "andares": 4,
+   "altura_m": 14.2,
+   "uso": "residencial",
+   "material": "pastilha",
+   "cor": "#7fa6a0",
+   "estado": 0.5,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 5.4,
+     "ramo": "livraria"
+    },
+    {
+     "tipo": "portaria",
+     "larg": 2.1
+    }
+   ],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-o6",
+   "rua": "augusta",
+   "lado": "oeste",
+   "frente": [
+    [
+     557.49,
+     154.8
+    ],
+    [
+     557.95,
+     140.3
+    ]
+   ],
+   "fundo": 36,
+   "tipo": "estacionamento",
+   "decada": 1970,
+   "andares": 1,
+   "altura_m": 4.2,
+   "uso": "estacionamento",
+   "material": "reboco",
+   "cor": "#d2cdbf",
+   "estado": 0.7,
+   "terreo": [],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-o7",
+   "rua": "augusta",
+   "lado": "oeste",
+   "frente": [
+    [
+     557.24,
+     162.6
+    ],
+    [
+     557.48,
+     154.9
+    ]
+   ],
+   "fundo": 20,
+   "tipo": "sobrado",
+   "decada": 1928,
+   "andares": 2,
+   "altura_m": 7.6,
+   "uso": "comercio",
+   "material": "reboco",
+   "cor": "#d9c9a3",
+   "estado": 0.45,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 5.6,
+     "ramo": "barbearia"
+    },
+    {
+     "tipo": "portaria",
+     "larg": 1.3
+    }
+   ],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-o8",
+   "rua": "augusta",
+   "lado": "oeste",
+   "frente": [
+    [
+     557.0,
+     170.0
+    ],
+    [
+     557.23,
+     162.7
+    ]
+   ],
+   "fundo": 18,
+   "tipo": "sobrado",
+   "decada": 1938,
+   "andares": 2,
+   "altura_m": 7.9,
+   "uso": "bar",
+   "material": "reboco",
+   "cor": "#3f5f57",
+   "estado": 0.35,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 6.6,
+     "ramo": "boteco",
+     "aberta": true
+    }
+   ],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   },
+   "esquina": "esquerda"
+  },
+  {
+   "id": "aug-l1",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     581.4,
+     71.9
+    ],
+    [
+     581.4,
+     83.7
+    ]
+   ],
+   "fundo": 7,
+   "tipo": "sobrado",
+   "decada": 1950,
+   "andares": 2,
+   "altura_m": 8.4,
+   "uso": "comercio",
+   "material": "reboco",
+   "cor": "#e4dccb",
+   "estado": 0.4,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 5.4,
+     "ramo": "cafe"
+    },
+    {
+     "tipo": "portaria",
+     "larg": 1.3
+    },
+    {
+     "tipo": "loja",
+     "larg": 4.2,
+     "ramo": "papelaria"
+    }
+   ],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-l2",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     576.0,
+     84.0
+    ],
+    [
+     575.29,
+     103.6
+    ]
+   ],
+   "fundo": 32,
+   "tipo": "galeria",
+   "decada": 1964,
+   "andares": 4,
+   "altura_m": 15.4,
+   "uso": "galeria",
+   "material": "pastilha",
+   "cor": "#c9c2ae",
+   "estado": 0.45,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 5.4,
+     "ramo": "discos"
+    },
+    {
+     "tipo": "galeria",
+     "larg": 6.2
+    },
+    {
+     "tipo": "loja",
+     "larg": 6.6,
+     "ramo": "roupa"
+    }
+   ],
+   "fonte": {
+    "medidas": "osm (altura exemplo)",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-l3",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     575.29,
+     103.8
+    ],
+    [
+     574.92,
+     114.0
+    ]
+   ],
+   "fundo": 30,
+   "tipo": "hotel",
+   "decada": 1948,
+   "andares": 7,
+   "altura_m": 24.5,
+   "uso": "hotel",
+   "material": "reboco",
+   "cor": "#b98d6a",
+   "estado": 0.55,
+   "terreo": [
+    {
+     "tipo": "portaria",
+     "larg": 4.2,
+     "hotel": true
+    },
+    {
+     "tipo": "loja",
+     "larg": 5.2,
+     "ramo": "lanchonete",
+     "aberta": true
+    }
+   ],
+   "fonte": {
+    "medidas": "osm (divisão do lote e altura exemplo)",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-l4",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     574.91,
+     114.2
+    ],
+    [
+     574.53,
+     124.7
+    ]
+   ],
+   "fundo": 30,
+   "tipo": "atual",
+   "decada": 2019,
+   "andares": 17,
+   "altura_m": 55,
+   "uso": "residencial",
+   "material": "reboco",
+   "cor": "#dedad2",
+   "estado": 0.08,
+   "terreo": [
+    {
+     "tipo": "portaria",
+     "larg": 3.6
+    },
+    {
+     "tipo": "loja",
+     "larg": 6.0,
+     "ramo": "mercado"
+    }
+   ],
+   "fonte": {
+    "medidas": "osm (divisão do lote e altura exemplo)",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-l5",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     574.52,
+     125.0
+    ],
+    [
+     574.13,
+     136.0
+    ]
+   ],
+   "fundo": 28,
+   "tipo": "anos60",
+   "decada": 1958,
+   "andares": 8,
+   "altura_m": 27.2,
+   "uso": "residencial",
+   "material": "pastilha",
+   "cor": "#b7a07c",
+   "estado": 0.5,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 4.0,
+     "ramo": "salao"
+    },
+    {
+     "tipo": "portaria",
+     "larg": 2.3
+    },
+    {
+     "tipo": "loja",
+     "larg": 3.9,
+     "ramo": "bar",
+     "aberta": true
+    }
+   ],
+   "fonte": {
+    "medidas": "osm",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-l6",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     574.12,
+     136.1
+    ],
+    [
+     573.82,
+     144.6
+    ]
+   ],
+   "fundo": 22,
+   "tipo": "sobrado",
+   "decada": 1935,
+   "andares": 3,
+   "altura_m": 10.5,
+   "uso": "comercio",
+   "material": "reboco",
+   "cor": "#5d6f86",
+   "estado": 0.5,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 4.9,
+     "ramo": "instrumentos"
+    },
+    {
+     "tipo": "portaria",
+     "larg": 1.4
+    }
+   ],
+   "fonte": {
+    "medidas": "osm (divisão do lote exemplo)",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-l7",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     573.81,
+     144.7
+    ],
+    [
+     573.51,
+     153.0
+    ]
+   ],
+   "fundo": 26,
+   "tipo": "sobrado",
+   "decada": 1930,
+   "andares": 2,
+   "altura_m": 9.0,
+   "uso": "comercio",
+   "material": "reboco",
+   "cor": "#c7a24e",
+   "estado": 0.6,
+   "terreo": [
+    {
+     "tipo": "portaria",
+     "larg": 1.2
+    },
+    {
+     "tipo": "loja",
+     "larg": 5.6,
+     "ramo": "brecho",
+     "fechada": true
+    }
+   ],
+   "fonte": {
+    "medidas": "osm (divisão do lote exemplo)",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-l8",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     573.51,
+     153.1
+    ],
+    [
+     573.21,
+     161.4
+    ]
+   ],
+   "fundo": 26,
+   "tipo": "anos40",
+   "decada": 1941,
+   "andares": 3,
+   "altura_m": 10.5,
+   "uso": "comercio",
+   "material": "reboco",
+   "cor": "#a8a493",
+   "estado": 0.7,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 3.4,
+     "ramo": "lanchonete",
+     "aberta": true
+    },
+    {
+     "tipo": "portaria",
+     "larg": 1.3
+    },
+    {
+     "tipo": "loja",
+     "larg": 2.8,
+     "ramo": "chaveiro",
+     "fechada": true
+    }
+   ],
+   "fonte": {
+    "medidas": "osm (divisão do lote exemplo)",
+    "uso": "exemplo"
+   }
+  },
+  {
+   "id": "aug-l9",
+   "rua": "augusta",
+   "lado": "leste",
+   "frente": [
+    [
+     573.21,
+     161.5
+    ],
+    [
+     572.9,
+     170.1
+    ]
+   ],
+   "fundo": 26,
+   "tipo": "sobrado",
+   "decada": 1936,
+   "andares": 3,
+   "altura_m": 10.5,
+   "uso": "bar",
+   "material": "tijolo",
+   "cor": "#8e4b38",
+   "estado": 0.4,
+   "terreo": [
+    {
+     "tipo": "loja",
+     "larg": 7.6,
+     "ramo": "bar",
+     "aberta": true
+    }
+   ],
+   "fonte": {
+    "medidas": "osm (divisão do lote exemplo)",
+    "uso": "exemplo"
+   },
+   "esquina": "direita"
+  }
+ ],
+ "mobilia": [
+  {
+   "tipo": "poste",
+   "x": 562.9,
+   "z": 74,
+   "giro": 90,
+   "luz": true
+  },
+  {
+   "tipo": "poste",
+   "x": 561.85,
+   "z": 102,
+   "giro": 90,
+   "luz": true
+  },
+  {
+   "tipo": "poste",
+   "x": 560.71,
+   "z": 131,
+   "giro": 90,
+   "luz": true
+  },
+  {
+   "tipo": "poste",
+   "x": 559.75,
+   "z": 161,
+   "giro": 90,
+   "luz": true
+  },
+  {
+   "tipo": "poste",
+   "x": 574.48,
+   "z": 88,
+   "giro": -90,
+   "luz": true
+  },
+  {
+   "tipo": "poste",
+   "x": 573.12,
+   "z": 117,
+   "giro": -90,
+   "luz": true
+  },
+  {
+   "tipo": "poste",
+   "x": 571.98,
+   "z": 146,
+   "giro": -90,
+   "luz": true
+  },
+  {
+   "tipo": "poste",
+   "x": 571.32,
+   "z": 169,
+   "giro": -90,
+   "luz": true
+  },
+  {
+   "tipo": "arvore",
+   "x": 562.11,
+   "z": 82,
+   "porte": 0.5
+  },
+  {
+   "tipo": "arvore",
+   "x": 561.2,
+   "z": 111,
+   "porte": 0.9
+  },
+  {
+   "tipo": "arvore",
+   "x": 559.76,
+   "z": 150,
+   "porte": 1
+  },
+  {
+   "tipo": "arvore",
+   "x": 577.19,
+   "z": 79,
+   "porte": 1
+  },
+  {
+   "tipo": "arvore",
+   "x": 574.06,
+   "z": 96,
+   "porte": 0.8
+  },
+  {
+   "tipo": "arvore",
+   "x": 573.1,
+   "z": 127,
+   "porte": 0.55
+  },
+  {
+   "tipo": "arvore",
+   "x": 572.06,
+   "z": 157,
+   "porte": 0.9
+  },
+  {
+   "tipo": "banca",
+   "x": 579.61,
+   "z": 76,
+   "giro": -90
+  },
+  {
+   "tipo": "ponto",
+   "x": 560.57,
+   "z": 120.5,
+   "giro": 90
+  },
+  {
+   "tipo": "orelhao",
+   "x": 573.62,
+   "z": 108.5,
+   "giro": 90
+  },
+  {
+   "tipo": "orelhao",
+   "x": 560.3,
+   "z": 137.5,
+   "giro": -90
+  },
+  {
+   "tipo": "lixeira",
+   "x": 561.77,
+   "z": 90,
+   "giro": 90
+  },
+  {
+   "tipo": "lixeira",
+   "x": 560.95,
+   "z": 126,
+   "giro": 90
+  },
+  {
+   "tipo": "lixeira",
+   "x": 559.9,
+   "z": 157.5,
+   "giro": 90
+  },
+  {
+   "tipo": "lixeira",
+   "x": 574.94,
+   "z": 86,
+   "giro": -90
+  },
+  {
+   "tipo": "lixeira",
+   "x": 572.9,
+   "z": 121,
+   "giro": -90
+  },
+  {
+   "tipo": "lixeira",
+   "x": 571.81,
+   "z": 150,
+   "giro": -90
+  },
+  {
+   "tipo": "semaforo",
+   "x": 559.46,
+   "z": 169.3,
+   "giro": 180
+  },
+  {
+   "tipo": "semaforo_ped",
+   "x": 571.25,
+   "z": 170.2,
+   "giro": 180
+  },
+  {
+   "tipo": "placa_rua",
+   "x": 572.0,
+   "z": 171.6,
+   "giro": 0,
+   "nomes": [
+    "RUA AUGUSTA",
+    ""
+   ]
+  },
+  {
+   "tipo": "placa_rua",
+   "x": 558.7,
+   "z": 171.6,
+   "giro": 0,
+   "nomes": [
+    "RUA AUGUSTA",
+    ""
+   ]
+  },
+  {
+   "tipo": "placa",
+   "x": 561.76,
+   "z": 95,
+   "giro": 0,
+   "qual": "proibido_estacionar"
+  },
+  {
+   "tipo": "placa",
+   "x": 572.39,
+   "z": 133,
+   "giro": 0,
+   "qual": "velocidade_40"
+  },
+  {
+   "tipo": "placa",
+   "x": 560.26,
+   "z": 145,
+   "giro": 0,
+   "qual": "carga"
+  },
+  {
+   "tipo": "caixa_eletrica",
+   "x": 561.33,
+   "z": 113,
+   "giro": 90
+  },
+  {
+   "tipo": "hidrante",
+   "x": 572.17,
+   "z": 141,
+   "giro": 0
+  },
+  {
+   "tipo": "fradinhos",
+   "x": 560.36,
+   "z": 143,
+   "n": 0
+  }
+ ]
+}
