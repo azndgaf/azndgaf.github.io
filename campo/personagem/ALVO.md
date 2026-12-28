@@ -34,3 +34,55 @@ A RTX 2060 segurou 165 quadros em resolução nativa com MSAA 4x. Há folga: gas
 
 ## Vale sempre
 Rosto original, nenhum parecido com pessoa real. Só adultos no criador. Papel, crime e profissão nunca ligados a cor de pele ou a traço. Nada do GTA 6: nem rosto, nem roupa, nem pose.
+
+---
+# Rodada 3 · 28/12, 16h10 · melhor que o Jason e a Lucia
+
+Victor: "ainda precisa melhorar os personagens, quero melhor que Jason e Lucia, tá bom mas tem que melhorar."
+Vi a versão `2ac9bc09` na RTX 2060, de perto, sol e noite. **É um salto enorme: a dois metros, ela já passa por gente.** O que segue é o que ainda denuncia o boneco. A referência serve de **régua de qualidade**; nada de rosto, roupa, pose ou enquadramento de lá.
+
+## A. Rosto de perto (0,5 m), antes de tudo
+| # | Ela e ele | Como tem de ficar |
+|---|---|---|
+| 1 | cílio dela **amarelo** no sol, dele quase some | castanho-escuro, curvo, junta dois a dois na ponta; não deixa a luz passar como folha |
+| 2 | sobrancelha **mais clara que o cabelo**, nos dois | mesma cor do cabelo, meio tom acima; fio com direção, ralo no começo e fino no fim |
+| 3 | **pele de plástico** no meio do rosto: lisa e com cor igual | poro que se vê na bochecha, no nariz e na testa, com brilho quebrado por ele; penugem na borda contra a luz; mancha pequena, vaso no nariz, olheira leve |
+| 4 | borda da sombra **vermelha demais** no canto da boca e na bochecha dela | metade; a cor entra só em 1 a 2 mm |
+| 5 | lábio chapado, cor de batom, borda recortada | borda que some na pele, sulco vertical, mais escuro para dentro, umidade só na linha do meio |
+| 6 | risca dela reta e lisa como fita | irregular, com raiz e fio cruzando; couro cabeludo com sombra |
+| 7 | **degradê dele em bolinhas**, na lateral e na costeleta | fio curto e inclinado, que some aos poucos; perto da pele, sombra e pelo de 1 mm |
+| 8 | **barba dele pontilhada**, rala e do mesmo tamanho | mais densa no bigode e no queixo, falhada na bochecha, cada fio com direção |
+| 9 | franja dele em tufos iguais, cortada em linha reta | tamanhos misturados, fio solto, contorno que não se desenha |
+| 10 | canto interno do olho dele vermelho vivo | rosado e molhado |
+
+**Fica como está:** o nariz e a boca dela, as pintas, a assimetria, o olhar dele. São eles. Ninguém vira modelo de catálogo: a beleza vem da pele, do olho e da expressão.
+
+## B. Memorável
+Cada um precisa de **três coisas que se reconhecem de silhueta e de longe**, com história, sem ligar aparência a crime. Proposta para refinar: nela, a pinta no canto da boca, o fio que sempre escapa do rabo e uma falha pequena numa sobrancelha; nele, o nariz com um desvio de quem já quebrou, uma cicatriz fina no queixo e o topo mais comprido que cai quando anda. Roupa e postura completam: mandem duas propostas de cada.
+
+## C. Vivo: é aqui que se ganha
+Parado, muito jogo faz bonito. O que convence é **dez segundos sem corte**:
+- olho que nunca para: salto curto, pisca de jeitos diferentes, foca perto e longe, a pálpebra acompanha a íris;
+- respira no peito, na narina e no ombro; engole, umedece o lábio;
+- microexpressão que **começa no olho** e chega à boca depois; um lado antes do outro;
+- pele que dobra: testa, canto do olho, nariz; sangue que sobe com esforço e frio;
+- cabelo com peso, vento e chuva; fio que gruda na testa molhada;
+- fala com língua, dente e queixo.
+**Prova:** `casal.html?vida=1`, dez segundos de cada um: ouvindo alguém, desconfiando, segurando o riso, cansado depois de correr.
+
+## D. Corpo
+Mão nova com prega e unha; pescoço que torce sem virar tubo; ombro e clavícula; peso apoiado numa perna. Roupa com costura, dobra de verdade e tecido que se reconhece. **De corpo inteiro, a 4 m, tem de convencer pela postura.**
+
+## E. Custo, medido na RTX 2060 em 2752 x 943
+| Hoje, ela a 0,6 m | ms | Teto |
+|---|---|---|
+| pessoa inteira | **15,6** | 4,0 de perto; 1,2 a 3 m |
+| só o cabelo | **11,6** | 2,0 |
+O cabelo é o gargalo. Caminhos: menos camadas sobrepostas, desenhar opaco primeiro e só a ponta com transparência, cartão mais largo no meio e fio fino só na borda, metade das camadas quando ocupa a tela toda, e sem passar duas vezes pela profundidade se não ajudar. **Sem isso ela não entra no jogo.**
+
+## F. Todo mundo, não só os dois
+O mesmo processo vira **fábrica**: a base, os mapas e o cabelo dos protagonistas dão origem aos pedestres, com idade, corpo e rosto variados. Primeira leva: 12 pessoas que substituem as mais repetidas da rua. Regra de sempre: papel nunca sorteado por aparência.
+
+## Ordem
+1. itens 1, 2, 3, 7 e 8, que são os que mais gritam; 2. cabelo dentro do teto; 3. comparação lado a lado com foto livre de gente, no mesmo enquadramento; 4. dez segundos vivos; 5. corpo, mão e roupa; 6. entrar no jogo como jogador; 7. fábrica.
+**Aprovação:** mostro seis imagens misturadas, três fotos livres e três nossas, na mesma luz, do tamanho de um celular. Passa quando for difícil dizer qual é qual.
