@@ -19,8 +19,9 @@ aside header{padding:20px 20px 12px}h1{font-size:32px;line-height:1.02;margin:0;
 #lista button{display:flex;width:100%;text-align:left;align-items:center;gap:10px;justify-content:space-between}
 #lista button span:last-child{color:var(--fraco);font-size:13px;white-space:nowrap}#lista button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 #lista button[aria-current=true]{background:var(--forte);color:var(--sobre)}#lista button[aria-current=true] span{color:var(--sobre)}
+#cred{border-top:1px solid var(--linha);padding:10px 20px;font-size:13px;color:var(--fraco)}#cred summary{cursor:pointer;min-height:24px}
 </style>
-<aside><header><h1>Oficina de animação</h1><input id="busca" type="search" placeholder="Buscar movimento" aria-label="Buscar movimento"></header><nav id="lista" aria-label="Movimentos"></nav></aside>
+<aside><header><h1>Oficina de animação</h1><input id="busca" type="search" placeholder="Buscar movimento" aria-label="Buscar movimento"></header><nav id="lista" aria-label="Movimentos"></nav><details id="cred"><summary>Créditos</summary>Corpos e parte dos movimentos: Microsoft Rocketbox, licença MIT, Copyright (c) 2020 Microsoft. Capturas: CMU Graphics Lab Motion Capture Database, NSF EIA-0196217. Carro, cenas do carro e código: Asen Studios.</details></aside>
 <style>
 main{grid-area:palco;position:relative;overflow:hidden;background:#aeb4b6}canvas{display:block;width:100%;height:100%;touch-action:none}
 #info{position:absolute;left:20px;top:16px;max-width:min(60ch,70%);color:#17181a;pointer-events:none}#info b{display:block;font-size:28px;line-height:1.05;font-weight:800;font-stretch:75%}#info span{font-size:15px}
