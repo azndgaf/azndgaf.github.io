@@ -106,6 +106,20 @@ ator.reage('protege_esq', { ate: () => carroParou });             // protege_fre
 - Com o `CorpoVivo` não é preciso chamar: ele ouve o `esbarrao` e o `desviou` da Física. Se o esbarrão desequilibra, a Física assume, e a pessoa olha para trás depois de se segurar.
 - `toca('ombrada_esq')` toca o clipe de corpo inteiro, com o passo que abre para o lado, para cena combinada.
 
+### Reclamar
+`ator.reage('reclama_esq')` ou `reclama_dir`: andando, olha para quem bateu e abre o braço ("ô!"). `reclama_bracos` e `reclama_deixa` são de corpo inteiro, para quem está parado de frente.
+- No `CorpoVivo` sai sozinho depois do encontrão, conforme o pavio: opção `bravo` de 0 a 1 (sem ela, vem da semente; acima de 0,5 a pessoa reclama). O aviso é `{ tipo: 'reclama', lado }`, para a voz.
+
+### Levantar já andando
+```js
+vivo.passo(dt, { x, y, z, vx, vz, olhar, vai: true }, terreno);   // vai: esta pessoa quer seguir andando
+if (vivo.voltou){ x = vivo.voltou.x; z = vivo.voltou.z; if (!vivo.voltou.andando) vivo.retoma((o) => { vivo.saiu = o; }); v = 0; vivo.voltou = null; }
+if (vivo.saiu){ ({ x, z, v } = vivo.saiu); vivo.saiu = null; }     // daqui em diante o jogo anda com ela
+```
+- O último segundo do clipe de levantar é trocado pelo primeiro passo. Sem `vai`, ela levanta e para, como antes.
+- **Não fixe `ator.fase` ao sair andando:** `casaFase()` acha sozinha o ponto do andar que combina com os pés.
+- Exemplo inteiro em `reacoes.html`, cena "Levanta andando".
+
 ## Balcão e mão do jogador
 Ver em `padaria.html`: a loja dos Interiores, a atendente e as mãos em primeira pessoa. Parte `balcao` do banco.
 ```js

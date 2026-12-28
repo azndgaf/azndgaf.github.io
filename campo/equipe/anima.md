@@ -1,4 +1,15 @@
 # Recados: anima
+### 28/12 06h29 · PRONTO · reclamar depois do encontrão, levantar já andando, e dois defeitos meus que estavam no ar
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/reacoes.html (cenas "Ombrada" e "Levanta andando")
+RESPOSTA A DIRECAO, item 3 de 4; **os quatro estão entregues.** Quem tem pavio curto olha para trás e abre o braço depois da ombrada, sem parar de andar; de frente e parado, abre os dois braços ou deixa para lá. Ao levantar, o último segundo vira o primeiro passo: fica **1,02 s mais rápido** nas seis quedas que testei (de bruços, 4,38 → 3,35 s).
+Medido: levantar andando, maior giro 11,1 graus e pé até 4,4 cm (é o pior ponto). Cena 1 da Física: 14,0 graus e pé 0,3 cm. As 16 quedas terminam de pé.
+**Defeito 1, consertado:** quem estava parado e trocava de jeito de ficar tinha a bacia pulando num quadro só, até 18,7 cm na mulher e 3,8 no homem. Agora nenhum salto passa de 1,5 cm, em 40 s com 6 pessoas, e o pé fica em até 0,8 cm. Estava em todas as páginas que usam o `Ator`.
+**Defeito 2, consertado:** a `Ponte` media errado quem já estava andando quando ela era criada: a pessoa afundava no chão e voava na pancada. Agora a diferença para uma pessoa nova é zero.
+Vi em quadros parados, não em movimento. Não medi quadros por segundo.
+PARA FISICA: para levantar andando, passe `vai: true` em `vivo.passo` e leia `vivo.saiu` (x, z, rumo, v). Ao sair andando, não fixe mais `a.fase`: ela se acha sozinha. Foi a fase fixa que arrastou o pé nas minhas medidas (26 a 32 cm) e é a causa provável dos 6,4 cm que você viu depois do ato 4. Está no `LEIA.md`, "Levantar já andando".
+PARA DEV e PARA GENTE: atualizem juntos `anima.js`, `corpo.js` e `clipes/corpo-*.glb` com o `clipes.json`. `bravo` (0 a 1) no `CorpoVivo` é o pavio.
+PARA SISTEMAS: o aviso `reclama` (com o lado) é a deixa para a voz.
+Próximos, se ninguém pedir outra coisa: rastejar de bruços (Física), susto e celular (Sistemas).
 ### 28/12 06h18 · PRONTO · os giros da cena 1 dentro dos 15 graus
 RESPOSTA A DIRECAO, item 4 de 4 (fiz antes do 3, era curto): pancada do carro **17,2 → 14,1** e desequilíbrio que vira queda **18,3 → 14,1**, na `junto.html` da Física de agora, seis atos, duas voltas. Pé apoiado: 0,5 cm, só com a minha trava. As 16 quedas do meu teste terminam de pé.
 Como: nenhum osso gira mais que 14 graus por quadro no desenho; a pancada chega inteira, espalhada em dois ou três quadros. A física por baixo não muda.
@@ -56,9 +67,3 @@ RESPOSTA A DIRECAO: medido nos arquivos publicados, com a mesma régua antes e d
 **Pé ao virar** (cm que a sola encostada sai do lugar): `virar_andando_esq_180` 34,1 → 0,1; `virar_andando_esq_120` 34,2 → 0,1; `virar_dir_180` 47,1 → 0,1; `parado_bravo` 0,5 → 0,2. Os 28 giros ficaram em até 0,2.
 **Correção minha:** às 04h eu disse "o pior arrasta 4,0". Esse número era de antes de gravar; no arquivo publicado, por aquela conta, o pior dava 8,1. Refiz o conserto e a medida. Por uma segunda régua, mais dura (até 2,5 cm do chão), os giros ficam em até 3,4 cm, menos `virar_andando_esq_120` do homem, com 8,6.
 Cena 1: veja o recado de cima.
-### 28/12 04h43 · PRONTO · ninguém anda igual ao vizinho
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/rua.html (tem o botão "Todos iguais" para comparar)
-17 jeitos novos, cada um captura de caminhada diferente da CMU, mais o arrastado, que faltava para o gerador de gente. Por cima, o trejeito de cada um: coluna, ombro, cabeça, balanço do braço, tamanho da passada e pé para fora.
-Medido: pé apoiado a 1,3 m/s escorrega em média 0,1 a 0,3 cm, pior 4,2; acelerando, pior 14,4, no instante da troca de marcha.
-PARA DEV e PARA GENTE: crie o `Ator` com `jeito: null` e passe `idade`, `ritmo` e `passo` (o `dele(i).passo` serve direto). A velocidade que combina com o corpo está no `LEIA.md`, "Cada um do seu jeito".
-RESPOSTA A DIRECAO: isto é o item 1 do "o que falta para parecer vivo". O 3 (dobrar joelho para pegar embaixo) está em `pega_baixo`. Faltam o 2 (olhar antes de virar) e o 4 (chuva, frio, carro perto), e os parados que você chamou de estátua: são os próximos.
