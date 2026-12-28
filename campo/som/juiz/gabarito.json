@@ -145,7 +145,15 @@
 "Keys jangling",
 "Cutlery, silverware"
 ],
-"min": 0.02
+"min": 0.02,
+"neutro": [
+"Single-lens reflex camera",
+"Camera",
+"Cap gun",
+"Ping",
+"Crack"
+],
+"por_que": "câmera reflex é neutra: um Glock 19 real (fs393734) recebe 0,30 dos mesmos juízes; o AudioSet não tem rótulo de manejo de arma"
 },
 "bala-passa": {
 "certo": [
@@ -645,28 +653,65 @@
 "certo": [
 "Walk, footsteps",
 "Crunch",
+"Rustle",
 "Rustling leaves",
-"Rustle"
+"Crumpling, crinkling"
 ],
-"min": 0.1
+"neutro": [
+"Chewing, mastication",
+"Biting",
+"Tearing",
+"Crackle",
+"Crushing",
+"Rowboat, canoe, kayak",
+"Boat, Water vehicle",
+"Liquid"
+],
+"min": 0.04,
+"por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
 },
 "passo-poca": {
 "certo": [
 "Walk, footsteps",
 "Splash, splatter",
+"Slosh",
 "Water",
-"Slosh"
+"Crunch",
+"Squish"
 ],
-"min": 0.1
+"neutro": [
+"Chewing, mastication",
+"Biting",
+"Tearing",
+"Crackle",
+"Crushing",
+"Rowboat, canoe, kayak",
+"Boat, Water vehicle",
+"Liquid"
+],
+"min": 0.04,
+"por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
 },
 "passo-lama": {
 "certo": [
 "Walk, footsteps",
+"Crunch",
 "Squish",
 "Slosh",
 "Splash, splatter"
 ],
-"min": 0.05
+"neutro": [
+"Chewing, mastication",
+"Biting",
+"Tearing",
+"Crackle",
+"Crushing",
+"Rowboat, canoe, kayak",
+"Boat, Water vehicle",
+"Liquid"
+],
+"min": 0.04,
+"por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
 },
 "pulo": {
 "certo": [
@@ -1095,19 +1140,16 @@
 "portao": {
 "certo": [
 "Door",
-"Slam",
-"Clang",
-"Bang",
 "Sliding door",
-"Metal",
-"Clatter",
-"Rattle"
+"Slam"
 ],
 "neutro": [
-"Thunk",
-"Smash, crash",
-"Tools"
-]
+"Vehicle",
+"Rattle",
+"Clatter",
+"Chink, clink"
+],
+"min": 0.05
 },
 "buzina-longe": {
 "certo": [
@@ -1272,5 +1314,18 @@
 "Thunder"
 ],
 "min": 0.1
+},
+"passo-madeira": {
+"certo": [
+"Walk, footsteps",
+"Run"
+],
+"neutro": [
+"Thunk",
+"Thump, thud",
+"Tap",
+"Wood"
+],
+"min": 0.05
 }
 }

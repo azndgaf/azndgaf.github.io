@@ -2,10 +2,10 @@
 from oficina import *
 import pickle
 from scipy.ndimage import gaussian_filter1d
-PQ=.04
+PQ=.02
 def fase(x,t,f):
     # fase da ignição: demodula a ordem 1 e a 2 em volta do giro rastreado e corrige a integral
-    n=len(x);tt=np.arange(n)/SR;ff=np.interp(tt,t,f);ph=np.cumsum(ff)/SR;z=x*np.exp(-2j*np.pi*ph);w=int(.05*SR);k=np.hanning(w);k/=k.sum();z=S.fftconvolve(z,k,'same');d=np.unwrap(np.angle(z[::48]))/2/np.pi;d=gaussian_filter1d(d,15);return ph+np.interp(np.arange(n),np.arange(len(d))*48,d)
+    n=len(x);tt=np.arange(n)/SR;ff=np.interp(tt,t,f);ph=np.cumsum(ff)/SR;z=x*np.exp(-2j*np.pi*ph);w=int(max(.03,min(.05,2.2/np.median(f)))*SR);k=np.hanning(w);k/=k.sum();z=S.fftconvolve(z,k,'same');d=np.unwrap(np.angle(z[::48]))/2/np.pi;d=gaussian_filter1d(d,7);return ph+np.interp(np.arange(n),np.arange(len(d))*48,d)
 def ciclo(x,p,a,b,n=512,ordens=20):
     # onda média de um ciclo completo (4 ignições) entre as amostras a e b
     q=p[a:b];i0,i1=int(np.ceil(q[0]/4)),int(q[-1]/4)
@@ -13,10 +13,11 @@ def ciclo(x,p,a,b,n=512,ordens=20):
     g=np.interp(np.arange(i0*n,i1*n)*4/n,q,np.arange(a,b));y=np.interp(g,np.arange(len(x)),x).reshape(-1,n).mean(0);Y=np.fft.rfft(y);Y[0]=0;Y[ordens:]=0;return Y/(np.sqrt((np.abs(Y)**2).sum())+1e-9)
 def bandas(x,m=None):
     f,_,z=S.stft(x,SR,nperseg=2048,noverlap=1024);ce=np.exp(np.arange(np.log(60),np.log(17000),.25));p=np.abs(z)**2;return ce,np.array([10*np.log10(np.median(p[(f>=c/1.2)&(f<c*1.2+12)].mean(0))+1e-13) for c in ce])
+cil_hz=lambda c:1. if c==4 else c/30   # 4: popular (30 rpm por Hz). Nos outros, cil = rpm por Hz de ignição; a fase sai sempre em rpm/30, quatro por ciclo do motor
 def faz(o,id,cil,nivel,timbre=1.,ref=None,extra=None):
     Z=[]
     for k,a,b,x,t,f,c in o:
-        ok=np.isfinite(f);i0,i1=np.where(ok)[0][[0,-1]];t0,t1=t[i0]-a+.02,t[i1]-a-.02;f=np.interp(t-a,(t-a)[ok],f[ok]);x=hp(x,min(48,float(np.median(f))*.85),4);p=fase(x,t-a,f);A,B=int(t0*SR),int(t1*SR);x=x[A:B];p=p[A:B]-p[A];hz=np.gradient(gaussian_filter1d(p,400))*SR;cg=np.interp(np.arange(A,B)/SR,t-a,c.astype(float))>.5
+        ok=np.isfinite(f);i0,i1=np.where(ok)[0][[0,-1]];t0,t1=t[i0]-a+.02,t[i1]-a-.02;f=np.interp(t-a,(t-a)[ok],f[ok]);x=hp(x,min(48,float(np.median(f))*(.85 if cil in(4,30) else .6)),4);p=fase(x,t-a,f)*cil_hz(cil);A,B=int(t0*SR),int(t1*SR);x=x[A:B];p=p[A:B]-p[A];hz=np.gradient(gaussian_filter1d(p,400))*SR;cg=np.interp(np.arange(A,B)/SR,t-a,c.astype(float))>.5
         Z.append(dict(k=k,x=x,p=p,hz=hz,c=cg))
     # timbre: cada trecho segue a curva do conjunto de mesma carga, por gravação (só o que é do microfone, até 9 dB)
     G={}
@@ -63,7 +64,7 @@ def faz(o,id,cil,nivel,timbre=1.,ref=None,extra=None):
     pos=0;Y=[];tr=[]
     for z in Z:
         x=z['x'];Y+=[x,np.zeros(int(.03*SR))];s=int(PQ*SR);ix=np.arange(0,len(x),s);ph=z['p'][ix]-z['d'];ph=ph-np.floor(ph[0]/4)*4
-        tr.append(dict(a=pos,n=len(x),f=[round(float(v),2) for v in ph],c=''.join('1' if v else '0' for v in z['c'][ix])));pos+=len(x)+int(.03*SR)
+        tr.append(dict(a=pos,n=len(x),f=[round(float(v),3) for v in ph],c=''.join('1' if v else '0' for v in z['c'][ix])));pos+=len(x)+int(.03*SR)
     y=np.concatenate(Y);y=limita(y,-2.);print(id,'%.1f s de motor, pico %.2f'%(len(y)/SR,np.abs(y).max()));return y,dict(id=id,sr=SR,cil=cil,passo=int(PQ*SR),trechos=tr)
 if __name__=='__main__':
     import soundfile as sf

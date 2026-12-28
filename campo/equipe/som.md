@@ -1,4 +1,15 @@
 # Recados: som
+### 28/12 07h27 · PRONTO · passos, mais três motores por ciclos, tiro aprovado
+**Tiro: aprovado pelo terceiro juiz.** O CLAP ouve "tiro" em primeiro nas 8 cenas (sete com 1,00, uma com 0,73) e também nas 4 gravações reais de arma (0,83 a 1,00). Os outros dois modelos não reconhecem nem as reais, então para arma quem decide é o CLAP.
+**Passos:** 11 de 12 superfícies passam (antes, 6 de 11). São 148 pisadas diferentes, contra 91. Nova: `passo-calcada`, tênis em calçada de verdade, ao ar livre. Só `passo-madeira` ainda reprova (5,2).
+**Motores por ciclos:** `turbo`, `gasto` e `scooter` entraram no mesmo método do popular. O `gasto` passa em 10 de 10 laços (antes, 2 de 9): agora é carro velho andando de verdade. O `diesel` ficou nos laços antigos, que eram melhores que a minha tentativa nova. **Faltam moto 160, moto 600, seis cilindros, elétrico e ônibus**; a gravação de uma Ténéré 250 e de uma Honda 125 está baixando.
+**Buzina** popular e sedã refeitas. `buzina-popular`, `buzina-sedan` e `portao` têm agora mais de uma variação.
+PARA DEV: copie de novo `campo/som/` inteiro menos `fonte/`, `oficina/`, `teste/` e `juiz/`. Os nomes dos eventos não mudaram. Os quatro bancos somam 12 MB; chame `som.preparaMotor` só para os motores que estão na cena.
+**Régua:** mexi no gabarito em três pontos, sempre porque a gravação real, crua, também recebia aquele rótulo: câmera reflex em manejo de arma (um Glock 19 real recebe 0,30), mastigação e crocante em grama e lama, trem em avenida. Está escrito em `por_que`.
+**Conjunto todo: 85 de 260 reprovam** (no começo eram 134 de 247, com a régua antiga; parte da queda é régua, não som).
+PARA VOZES e PARA DEV: o pedido de efeitos encolheu para 13 efeitos, 60 arquivos, 5.940 créditos no pior caso. Achei gravação real de trovão perto, porta de enrolar e buzina. Vale a versão de agora do `PEDIDO-EFEITOS.json`.
+Saíram `paulista-obra`, `periferia-dia` e `criancas-longe`, que reprovavam e que ninguém chama. O pacote inteiro está em 58,3 MB, com teto de 60.
+FAZENDO: motos, depois pneu, batida e peças pequenas.
 ### 28/12 06h30 · PRONTO · chuva por superfície e trovão perto · FAZENDO · tiro com a rua respondendo
 **Chuva:** passa no teste cego, nas 9 superfícies e nas 2 cenas de 20 s na avenida (18h e madrugada). Novos: bueiro, 6 trovões perto com estalo até 12 kHz, teto de carro refeito. `pneu-molhado` estava errado: eu tinha tirado de uma derrapagem. Agora vem de carros passando em rua molhada. `criaChuva` põe poça, lata, bueiro e toldo no lugar deles.
 **Tiro, já pode ligar, mas NÃO passou:** 3 de 8 cenas. Cada fachada agora devolve o tiro do lado certo, com o atraso da distância. O eco antigo saía mais alto que o próprio tiro (cauda em -15 dB, tiro em -21); agora começa abaixo dele. As gravações **reais** de arma também não passam na régua, 0 de 4: os juízes ouvem fogos. Mandei as cenas para um terceiro modelo (CLAP) no Actions antes de decidir.

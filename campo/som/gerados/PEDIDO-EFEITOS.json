@@ -2,8 +2,8 @@
  "modelo": "eleven_text_to_sound_v2",
  "teto_creditos": 10000,
  "piso_do_saldo": 6200,
- "pior_caso_creditos": 6940,
- "segundos": 173.5,
+ "pior_caso_creditos": 5940,
+ "segundos": 148.5,
  "formato": "mp3_44100_192",
  "itens": [
   {
@@ -56,24 +56,10 @@
    "laco": false
   },
   {
-   "id": "porta-enrolar",
-   "segundos": 4,
-   "versoes": 5,
-   "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Metal roll-up shop shutter being pulled down fast and slamming on the pavement, loud rattling slats, city street",
-   "laco": false
-  },
-  {
    "id": "semaforo-pedestre",
    "segundos": 3,
    "versoes": 4,
    "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Audible pedestrian crossing signal for the blind, small street speaker, regular short electronic ticking tones, outdoors",
-   "laco": false
-  },
-  {
-   "id": "buzina-popular",
-   "segundos": 1,
-   "versoes": 5,
-   "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Single short honk of a cheap small hatchback car horn, thin nasal single tone, on a street",
    "laco": false
   },
   {

@@ -10,7 +10,7 @@ export const EVENTOS = {
   aviao:      { som: ['aviao'], media: 150, ref: 420, vol: .8, quando: (h) => faixa(h, 6, 23), lugar: 'ceu' },
   guarda:     { som: ['apito-guarda'], media: 95, ref: 9, vol: .8, quando: (h) => faixa(h, 22, 5), lugar: 'transversal', vezes: [2, 4], pausa: [5, 10] },
   passarinho: { som: ['passarinho'], media: 14, ref: 3.2, vol: .5, quando: (h, d) => faixa(h, 5.4, 18.4) * (d === 0 ? 1 : .7), lugar: 'arvore', vezes: [2, 6], pausa: [.35, 1.8], seco: true },
-  // portao: fica de fora até existir gravação que passe no teste cego (pedido em PENDENTE.md)
+  portao:     { som: ['portao'], media: 80, ref: 5, vol: .8, quando: (h) => Math.max(faixa(h, 6, 10), faixa(h, 17.5, 23), .12 * faixa(h, 9, 19)), lugar: 'fachada' },
   buzina:     { som: ['buzina-hatch', 'buzina-scooter', 'buzina-moto', 'buzina-van', 'buzina-onibus'], media: 17, ref: 12, vol: .75, quando: (h, d) => (.22 + .78 * faixa(h, 7, 21, 1.5)) * (d === 0 ? .4 : 1), lugar: 'longe', vezes: [1, 3], pausa: [.25, 1.1] },
   onibus:     { som: ['onibus-passa', 'onibus-sai'], media: 38, ref: 10, vol: .8, quando: (h) => .12 + .88 * faixa(h, 5, 23, 1), lugar: 'transversal' },
   moto:       { som: ['moto-corredor', 'moto-passa'], media: 26, ref: 10, vol: .8, quando: (h) => .3 + .7 * faixa(h, 7, 23, 1), lugar: 'transversal' },
