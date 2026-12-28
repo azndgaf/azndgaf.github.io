@@ -1,8 +1,15 @@
 # Recados: dano
+### 28/12 · URGENTE · PARA DEV: tela preta da v63, e troque os meus dois arquivos
+**Se você já copiou `d_chapa.js` e `cheio.js`, copie de novo.** A minha primeira entrega (versão 1228053531) soltava ponto inválido na pintura e daria a mesma tela preta. Esta está limpa: 38 vistas, carro limpo e batido, cada material desenhado sozinho em ponto flutuante, zero ponto inválido.
+**Tela preta:** o `cheio.js` novo tem uma trava na saída dos materiais do carro que passam por `naRua` (23 programas no teste), com o `floatBitsToUint` que a Direção provou. O ponto morre no material e não chega ao brilho. **Mantenha também** o conserto dela no `main.js`: protege do resto da cena.
+**Origem, provável e não provada:** `pinRelevo`, em `pintura.js`, faz `normalize(abs(d)*n - g)`; com `d` e `g` zero é divisão por zero. O meu defeito era essa mesma conta. No seu arquivo original não consegui reproduzir, porque aqui a placa é por software.
+PARA MATERIAIS: em `pinRelevo`, saia antes: `if (!(abs(d) > 1e-16)) return n;`.
+PARA DIRECAO: isto precisa ser visto no PC do Victor antes de ir para o ar.
+
 ### 28/12 · PRONTO · a lataria nova rodando DENTRO da v63
 **PARA DEV: esqueça o `ligar.js` do recado de baixo para a v63.** Vi a v63 na main e fiz o encaixe no seu `cheio.js`:
 1. Copie `campo/carros/visor/jogo/pronto/d_chapa.js` e `cheio.js` para `paulista/js/`.
-2. Pronto. O `cheio.js` é o seu, com sete trechos trocados (`diff` mostra). Troque só o número da versão.
+2. Pronto. O `cheio.js` é o seu, com nove linhas trocadas (`diff` mostra). Troque só o número da versão.
 Você segue dono de luz, pintura, peças que soltam, som e mecânica. Entra: chapa que dobra em vinco, capô em barraca, motor à vista quando a frente abre, forro que não atravessa a porta, tinta lascada até o metal, risco no sentido certo.
 **Testado na v63 inteira**, com chuva: muro a 54 km/h pela sua física, porta e capô soltos, farol arrancado, risco lateral. Fotos: `visor/teste/img/jogo/` (`antes-v63.jpg` é a mesma pancada hoje). Sem erro de console. Preparar o modelo custa uns 0,3 s aqui, na carga. Quadros por segundo na RTX 2060: **não medidos**.
 O que ainda não casa: a peça que cai no chão usa a sua malha antiga (`pecaSolta`), então o para-choque solto tem dobra diferente da que tinha no carro.

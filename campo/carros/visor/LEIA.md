@@ -30,7 +30,7 @@ const o = kit.liga({ mundo, fis, semente: 7 });      // fis = o Carro que o jogo
 - Exemplo inteiro em 25 linhas: `teste/ligar.html` (`?fisica=nova` usa a ponte).
 
 ## Na v63 do jogo: dois arquivos prontos
-`jogo/pronto/d_chapa.js` e `jogo/pronto/cheio.js` vão para `paulista/js/`. O segundo é o `cheio.js` da v63 com sete trechos trocados: o jogo segue dono da pintura, da luz da rua e das peças que soltam, e o Dano só amassa a chapa e lasca a tinta. Fonte: `jogo/chapa-jogo.js`, explicado no topo.
+`jogo/pronto/d_chapa.js` e `jogo/pronto/cheio.js` vão para `paulista/js/`. O segundo é o `cheio.js` da v63 com nove linhas trocadas: o jogo segue dono da pintura, da luz da rua e das peças que soltam, e o Dano só amassa a chapa e lasca a tinta. Fonte: `jogo/chapa-jogo.js`, explicado no topo.
 Refazer o pacote: `esbuild jogo/chapa-jogo.js --bundle --format=esm --external:three --outfile=jogo/pronto/d_chapa.js`.
 
 ## Ligar peça por peça

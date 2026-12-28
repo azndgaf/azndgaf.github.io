@@ -22,7 +22,10 @@ async function leCheio(url){
   return { geo, partes, rodas, K, pecas: cab.pecas, lamp, cz: cab.centroZ }; }
 // a luz da rua (postes, vitrines, sol, neblina) entra nos materiais da equipe pelo mesmo caminho de todos os outros do jogo
 // metal polido só reflete: não espalha a luz do sol e do poste como tinta
-const naRua = (m) => { if (m.userData._rua) return m; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey, chave = ck.call(m); lit(m, (s) => { ob.call(m, s); s.fragmentShader = s.fragmentShader.replace('totalEmissiveRadiance += diffuseColor.rgb * (', 'totalEmissiveRadiance += diffuseColor.rgb * (1. - .93 * metalnessFactor) * ('); }); m.customProgramCacheKey = () => 'rua' + chave; m.userData = { ...m.userData, _rua: 1 }; return m; };
+// ponto inválido ou estourado morre aqui, no material, antes de chegar ao brilho e apagar a tela (visto na RTX 2060 na v63)
+const TRAVA = `#include <dithering_fragment>
+ { uvec4 bt = floatBitsToUint(gl_FragColor) & 0x7fffffffu; if (any(greaterThanEqual(bt, uvec4(0x7f800000u)))) gl_FragColor = vec4(.02, .02, .02, 1.); gl_FragColor.rgb = clamp(gl_FragColor.rgb, vec3(0.), vec3(2e4)); }`;
+const naRua = (m) => { if (m.userData._rua) return m; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey, chave = ck.call(m); lit(m, (s) => { ob.call(m, s); s.fragmentShader = s.fragmentShader.replace('totalEmissiveRadiance += diffuseColor.rgb * (', 'totalEmissiveRadiance += diffuseColor.rgb * (1. - .93 * metalnessFactor) * (').replace('#include <dithering_fragment>', TRAVA); }); m.customProgramCacheKey = () => 'rua' + chave; m.userData = { ...m.userData, _rua: 1 }; return m; };
 const nomeChave = (n) => n;      // mesmas chaves de js/solta.js: capo, portaF-1, retro1...
 export async function fazCheio(scene, info, chaveDe){
   await abre(TEX); const D = afina(await leCheio(`assets/carros/${info.id}.c.pac`), info), paraEles = new THREE.Matrix4().set(0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, D.cz, 0, 0, 0, 1);      // do espaço do jogo para o do ateliê, onde as texturas foram medidas
