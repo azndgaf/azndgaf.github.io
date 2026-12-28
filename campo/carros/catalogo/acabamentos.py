@@ -113,7 +113,7 @@ def tor_terceirao(_,q,g):
     c['placa_t']=.735; c['emb_t']=(.885,.031); c['rasgos']=rasgos_gemeos(-1.300,1.120)
     c['extra'].update(tanque=(-1.375,.790,.066),refletor_t=None,pisca=(.86,.640),antena=-.95,brake3=None)
     c['roda']=dict(tipo='liga',raios=5,aro=.178,larg=.180,face=.079,janelas=((-.15,.15,.32,.92),(.33,1.67,.32,.93)),paraf=4)
-    k=T([(.42,.650)])[0][0]; c['letras']=[('TOR','t',k,.632,.026),('16V','t',-k,.632,.022)]
+    k=T([(.42,.650)])[0][0]; c['letras']=[('TOR','t',k,.632,.026),('1.0 16V','t',-k,.632,.022)]
     return c
 
 def fiasco_um(_,q,g):
@@ -173,7 +173,7 @@ def druida(_,q,g):
     c['placa_t']=.735; c['emb_t']=(.898,.028)
     c['extra'].update(tanque=(-1.350,.795,.064),refletor_t=None,pisca=(.90,.650),antena=.12,brake3=None)
     c['roda']=dict(tipo='calota',raios=3,aro=.1651,larg=.165,face=.068)
-    k=T([(.43,.655)])[0][0]; c['letras']=[('DRUIDA','t',k,.640,.024),('1.0','t',-k,.640,.022)]
+    k=T([(.43,.655)])[0][0]; c['letras']=[('PIRITA','t',k,.640,.024),('KN 1.0','t',-k,.640,.022)]
     return c
 
 ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida}

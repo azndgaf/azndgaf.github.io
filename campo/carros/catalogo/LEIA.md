@@ -42,53 +42,53 @@
 ## Carros
 | # | Carro | Ano | Raridade | Frota SP | Fonte |
 |---|---|---|---|---|---|
-| 1 | Doppelgänger Tor Caixote | 1991 | 3 | 689.000 | medido |
-| 2 | Doppelgänger Tor Bolota | 1997 | 3 | 459.000 | estimado |
-| 3 | Doppelgänger Tor Terceirão | 2001 | 2 | 418.000 | medido |
+| 1 | Doppelgänger Tor Pátio | 1991 | 3 | 689.000 | medido |
+| 2 | Doppelgänger Tor Várzea | 1997 | 3 | 459.000 | estimado |
+| 3 | Doppelgänger Tor Terrão | 2001 | 2 | 418.000 | medido |
 | 4 | Doppelgänger Tor Quintal | 2010 | 1 | 522.000 | medido |
 | 5 | Fiasco Um | 2005 | 1 | 1.045.682 | estimado |
 | 6 | Fiasco Páreo | 2005 | 1 | 956.146 | estimado |
-| 7 | Kaassouffle Racha | 1996 | 2 | 655.641 | medido |
-| 8 | Kaassouffle Druida | 2008 | 2 | 540.119 | estimado |
+| 7 | Kaassouffle Seixo | 1996 | 2 | 655.641 | medido |
+| 8 | Kaassouffle Pirita | 2008 | 2 | 540.119 | estimado |
 | 9 | Vau Balada | 2005 | 2 | 536.890 | medido |
-| 10 | Vau Cadê | 1999 | 2 | 429.317 | medido |
+| 10 | Vau Matinê | 1999 | 2 | 429.317 | medido |
 | 11 | Doppelgänger Raposão | 2009 | 1 | 485.612 | estimado |
 | 12 | Kaassouffle Bijuteria | 2014 | 1 | 508.054 | estimado |
 | 13 | Myownnight 421 | 2014 | 1 | 423.966 | medido |
-| 14 | Méquetrèfe Chinelo | 2010 | 2 | 209.092 | medido |
+| 14 | Méquetrèfe Mocassim | 2010 | 2 | 209.092 | medido |
 | 15 | Doppelgänger Fofoca | 1974 | 3 | 680.061 | estimado |
 | 16 | Doppelgänger Trambolho | 1995 | 2 | 383.549 | estimado |
 | 17 | Doppelgänger Taguatinga | 1977 | 3 | 239.441 | medido |
 | 18 | Kaassouffle Chaveco | 1990 | 3 | 189.939 | medido |
 | 19 | Kaassouffle Tarumã | 1989 | 3 | 354.090 | medido |
-| 20 | Kaassouffle Recruta | 1993 | 3 | 151.503 | medido |
-| 21 | Kaassouffle Turmalina | 1988 | 3 | 112.976 | estimado |
-| 22 | Doppelgänger Minuano | 1979 | 4 | 181.087 | estimado |
-| 23 | Doppelgänger Bate-Volta | 1991 | 2 | 336.685 | estimado |
+| 20 | Kaassouffle Sílex | 1993 | 3 | 151.503 | medido |
+| 21 | Kaassouffle Diamantina | 1988 | 3 | 112.976 | estimado |
+| 22 | Doppelgänger Pampeiro | 1979 | 4 | 181.087 | estimado |
+| 23 | Doppelgänger Viração | 1991 | 2 | 336.685 | estimado |
 | 24 | Vau Vice-Rei | 1990 | 3 | 75.663 | medido |
-| 25 | Doppelgänger Santinho | 1987 | 3 | 196.501 | medido |
+| 25 | Doppelgänger Alísio | 1987 | 3 | 196.501 | medido |
 | 26 | Fiasco 171 | 1979 | 4 | 104.131 | estimado |
 | 27 | Fiasco Vicinal | 2025 | 1 | 405.154 | medido |
-| 28 | Doppelgänger Bocha | 2024 | 1 | 246.737 | estimado |
-| 29 | Doppelgänger Quilo | 2026 | 2 | 34.806 | estimado |
-| 30 | Doppelgänger Travessa | 2025 | 1 | 207.585 | estimado |
+| 28 | Doppelgänger Mormaço | 2024 | 1 | 246.737 | estimado |
+| 29 | Doppelgänger Chuvisco | 2026 | 2 | 34.806 | estimado |
+| 30 | Doppelgänger Neblina | 2025 | 1 | 207.585 | estimado |
 | 31 | Fiasco Largo | 2024 | 1 | 133.664 | medido |
 | 32 | Tomada Boto | 2025 | 2 | fora da lista | estimado |
-| 33 | Origami Grisalho | 2024 | 1 | 323.676 | medido |
+| 33 | Origami Jaçanã | 2024 | 1 | 323.676 | medido |
 | 34 | Kazan Cidadão | 2018 | 2 | 276.514 | estimado |
 | 35 | Perrengue Bússola | 2023 | 1 | 158.489 | estimado |
-| 36 | Perrengue Renegociado | 2019 | 1 | 205.650 | estimado |
-| 37 | Myownnight Treta | 2025 | 1 | 175.211 | estimado |
-| 38 | Origami Cruzado | 2026 | 2 | fora da lista | estimado |
+| 36 | Perrengue Lampião | 2019 | 1 | 205.650 | estimado |
+| 37 | Myownnight Madrugada | 2025 | 1 | 175.211 | estimado |
+| 38 | Origami Curió | 2026 | 2 | fora da lista | estimado |
 | 39 | Fiasco Garrote | 2025 | 2 | 131.098 | estimado |
-| 40 | Origami Agroluxo | 2022 | 2 | 101.198 | medido |
-| 41 | Méquetrèfe Merreca | 2023 | 1 | 153.659 | estimado |
+| 40 | Origami Acauã | 2022 | 2 | 101.198 | medido |
+| 41 | Méquetrèfe Galocha | 2023 | 1 | 153.659 | estimado |
 | 42 | Doppelgänger Garoa | 2025 | 1 | 105.457 | estimado |
-| 43 | Fiasco Trocado | 2025 | 1 | 206.094 | medido |
+| 43 | Fiasco Balaio | 2025 | 1 | 206.094 | medido |
 | 44 | Überpreis Maratona | 2019 | 2 | fora da lista | estimado |
 | 45 | Doppelgänger Chalana | 2020 | 2 | 397.533 | estimado |
 | 46 | Doppelgänger Carreto | 2021 | 2 | fora da lista | estimado |
-| 47 | Méquetrèfe Recreio | 2019 | 2 | 64.044 | estimado |
+| 47 | Méquetrèfe Jaleco | 2019 | 2 | 64.044 | estimado |
 | 48 | Missô Espigão | 1999 | 5 | fora da lista | estimado |
 | 49 | Überpreis 48X | 2003 | 4 | fora da lista | medido |
-| 50 | Kaassouffle Turmalina Seis Bocas | 1979 | 5 | fora da lista | estimado |
+| 50 | Kaassouffle Carbonado | 1979 | 5 | fora da lista | estimado |

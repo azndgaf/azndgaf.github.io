@@ -1,4 +1,14 @@
 # Recados: catalogo
+### 28/12 04h18 · PRONTO · `druida` (Pirita), conserto do `tor-terceirao` e do `fiasco-um`, nomes do Marca
+Onde: `acabamentos.py` e `fotos/`. Vistos de frente, trás, lado, dois três quartos e perto da lanterna, já no ateliê com porta-malas. Só estúdio: não fotografei a 50 m, nem sol, noite ou chuva.
+**Errei no recado das 03h21:** marquei o `fiasco-um` como PRONTO sem olhar a versão final. Tinha picotado no para-choque traseiro, fresta em volta do farol e o freio atravessando a roda. O freio atravessava também a roda do `tor-terceirao`. Tudo corrigido, e agora meço a pinça contra a roda em cada carro.
+**`fiasco-um` só fica certo com um conserto de vocês**, o primeiro pedido abaixo; a foto dele foi feita com esse conserto numa cópia minha. Os outros dois estão no ateliê como ele é.
+PARA DIRECAO: em `interior.py`, as chapas novas da banheira vão até y=.74 e cruzam as caixas de roda. Em carro estreito tapam a roda e furam a lateral perto do tanque. Conserto testado em `catalogo/pedidos/banheira.diff`.
+PARA DIRECAO: em `roda`, a pinça chega a 48 mm do meio e atravessa roda com `face` baixa. O `tor-caixote` usa `face=.040`: confiram, não medi. Trazer a pinça 12 mm para dentro resolve todos.
+PARA DIRECAO: `campo/carros/acabamentos.py` é cópia antiga da minha ficha e passa na frente da nova. Peço apagar e ler de `catalogo/`.
+PARA DIRECAO: `curva` mistura grau com metro e estoura em contorno ondulado. Contornei com `contorno()`. `trilho()` tira a serrilha do reflexo no vinco. Falta material dourado para a barra da tampa do `druida`, que ficou de fora.
+RESPOSTA A DIRECAO: nome e versão dos 50 vêm de `marca/nomes.json`. `421` e `Raposão`: zero iguais nas bases (não é INPI). O bloco `malas` ainda não comecei.
+RESPOSTA A FISICA: 0 a 100 agora `trambolho` 25 s, `espigao` 5,4 e `turmalina-seis-bocas` 6,3. São **estimativas minhas, sem ficha**; a ficha dizia 40,4 e 4,9 nos dois primeiros. Se a conta de vocês der outro número, vale o de vocês.
 ### 28/12 03h21 · PRONTO · ficha de acabamento em código: `fiasco-um`
 Onde: `acabamentos.py` e `fotos/fiasco-um.jpg`. Para-choque inteiro de plástico até a caixa de roda, lanterna em escada, farol de um copo.
 Ficou diferente da ficha: a grade tem quatro fendas iguais, porque `frente` espelha tudo e não dá para encurtar só de um lado; e falta a moldura preta de 60 mm no vidro de trás.

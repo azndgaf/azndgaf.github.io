@@ -2,8 +2,8 @@
  {
   "id": "tor-caixote",
   "montadora": "doppelganger",
-  "nome": "Tor Caixote",
-  "versao": "1.6 CL-ichê",
+  "nome": "Tor Pátio",
+  "versao": "1.6 DK",
   "inspirado_em": [
    "VW Gol G1",
    "Audi 80 B2 (coluna traseira)",
@@ -173,8 +173,8 @@
  {
   "id": "tor-bolota",
   "montadora": "doppelganger",
-  "nome": "Tor Bolota",
-  "versao": "1.0 Mi-galha",
+  "nome": "Tor Várzea",
+  "versao": "DK 1.0",
   "inspirado_em": [
    "VW Gol G2 (bolinha)",
    "Fiat Bravo (ombro redondo)",
@@ -345,8 +345,8 @@
  {
   "id": "tor-terceirao",
   "montadora": "doppelganger",
-  "nome": "Tor Terceirão",
-  "versao": "1.0 16V Power Bank",
+  "nome": "Tor Terrão",
+  "versao": "1.0 16V",
   "inspirado_em": [
    "VW Gol G3",
    "Skoda Fabia (pestana do capô)",
@@ -516,7 +516,7 @@
   "id": "tor-quintal",
   "montadora": "doppelganger",
   "nome": "Tor Quintal",
-  "versao": "1.0 Trêndi",
+  "versao": "1.0 Flex",
   "inspirado_em": [
    "VW Gol G5",
    "Seat Ibiza (vinco)",
@@ -687,7 +687,7 @@
   "id": "fiasco-um",
   "montadora": "fiasco",
   "nome": "Um",
-  "versao": "Milheiro 1.0",
+  "versao": "Milheiro 1.0 Flex",
   "inspirado_em": [
    "Fiat Uno Mille",
    "Autobianchi Y10 (tampa preta)",
@@ -863,7 +863,7 @@
   "id": "pareo",
   "montadora": "fiasco",
   "nome": "Páreo",
-  "versao": "Fogaréu 1.0",
+  "versao": "Lida 1.0 Flex",
   "inspirado_em": [
    "Fiat Palio (reestilização de 2004)",
    "Alfa Romeo 147 (nariz)",
@@ -1039,8 +1039,8 @@
  {
   "id": "racha",
   "montadora": "kaassouffle",
-  "nome": "Racha",
-  "versao": "1.0 Vento",
+  "nome": "Seixo",
+  "versao": "KN 1.0",
   "inspirado_em": [
    "GM Corsa B (1994)",
    "Nissan Micra K11 (bochecha)",
@@ -1209,8 +1209,8 @@
  {
   "id": "druida",
   "montadora": "kaassouffle",
-  "nome": "Druida",
-  "versao": "1.0 Vida Longa",
+  "nome": "Pirita",
+  "versao": "KN 1.0 Flex",
   "inspirado_em": [
    "GM Celta (2007)",
    "Chevrolet Aveo (grade)",
@@ -1384,7 +1384,7 @@
   "id": "balada",
   "montadora": "vau",
   "nome": "Balada",
-  "versao": "1.0 Open Bar",
+  "versao": "VL 1.0",
   "inspirado_em": [
    "Ford Fiesta (2003)",
    "Mazda Demio (coluna)",
@@ -1554,8 +1554,8 @@
  {
   "id": "cade",
   "montadora": "vau",
-  "nome": "Cadê",
-  "versao": "1.3 Imagem",
+  "nome": "Matinê",
+  "versao": "VL 1.3",
   "inspirado_em": [
    "Ford Ka (1997)",
    "Renault Twingo (cara de surpresa)",
@@ -1723,7 +1723,7 @@
   "id": "raposao",
   "montadora": "doppelganger",
   "nome": "Raposão",
-  "versao": "1.0 Planejado",
+  "versao": "DK 1.0 Flex",
   "inspirado_em": [
    "VW Fox (2004)",
    "Honda Fit (altura do teto)",
@@ -1897,7 +1897,7 @@
   "id": "bijuteria",
   "montadora": "kaassouffle",
   "nome": "Bijuteria",
-  "versao": "1.0 Falsa Brilhante",
+  "versao": "KN 1.0",
   "inspirado_em": [
    "Chevrolet Onix (2012)",
    "Kia Rio 2011 (cintura)",
@@ -2072,7 +2072,7 @@
   "id": "421",
   "montadora": "myownnight",
   "nome": "421",
-  "versao": "1.0 Confortinho",
+  "versao": "Sereno 1.0",
   "inspirado_em": [
    "Hyundai HB20 (2012)",
    "Peugeot 208 (farol)",
@@ -2243,8 +2243,8 @@
  {
   "id": "chinelo",
   "montadora": "mequetrefe",
-  "nome": "Chinelo",
-  "versao": "1.6 Conforte",
+  "nome": "Mocassim",
+  "versao": "Prestance 1.6",
   "inspirado_em": [
    "Renault Sandero (2007)",
    "Fiat Palio Weekend (altura)",
@@ -2414,7 +2414,7 @@
   "id": "fofoca",
   "montadora": "doppelganger",
   "nome": "Fofoca",
-  "versao": "1500 Tititi",
+  "versao": "1.5",
   "inspirado_em": [
    "VW Fusca 1500",
    "Porsche 356 (cauda)",
@@ -2587,7 +2587,7 @@
   "id": "trambolho",
   "montadora": "doppelganger",
   "nome": "Trambolho",
-  "versao": "1600 Vai Todo Mundo",
+  "versao": "1.6",
   "inspirado_em": [
    "VW Kombi (T2 brasileira)",
    "Fiat 600 Multipla (frente)",
@@ -2760,7 +2760,7 @@
   "id": "taguatinga",
   "montadora": "doppelganger",
   "nome": "Taguatinga",
-  "versao": "1600 Superquadra",
+  "versao": "1.6",
   "inspirado_em": [
    "VW Brasília",
    "AMC Pacer (vidro)",
@@ -2933,7 +2933,7 @@
   "id": "chaveco",
   "montadora": "kaassouffle",
   "nome": "Chaveco",
-  "versao": "1.6 Lábia",
+  "versao": "KN 1.6",
   "inspirado_em": [
    "GM Chevette (1987)",
    "Isuzu Gemini (frente)",
@@ -3104,7 +3104,7 @@
   "id": "taruma",
   "montadora": "kaassouffle",
   "nome": "Tarumã",
-  "versao": "2.0 Classe SE-ntido",
+  "versao": "KN 2.0",
   "inspirado_em": [
    "GM Monza (1985)",
    "Saab 900 (vigia)",
@@ -3276,8 +3276,8 @@
  {
   "id": "recruta",
   "montadora": "kaassouffle",
-  "nome": "Recruta",
-  "versao": "1.8 Pelotão",
+  "nome": "Sílex",
+  "versao": "SB 1.8",
   "inspirado_em": [
    "GM Kadett (1989)",
    "Honda CRX (cauda)",
@@ -3446,8 +3446,8 @@
  {
   "id": "turmalina",
   "montadora": "kaassouffle",
-  "nome": "Turmalina",
-  "versao": "Diplomacia 2.5",
+  "nome": "Diamantina",
+  "versao": "Senado 2.5",
   "inspirado_em": [
    "GM Opala Diplomata (1988)",
    "Volvo 740 (vigia)",
@@ -3621,8 +3621,8 @@
  {
   "id": "minuano",
   "montadora": "doppelganger",
-  "nome": "Minuano",
-  "versao": "TSé 1.6",
+  "nome": "Pampeiro",
+  "versao": "DG 1.6",
   "inspirado_em": [
    "VW Passat TS (1979)",
    "Alfa Romeo Alfasud (cauda)",
@@ -3796,8 +3796,8 @@
  {
   "id": "bate-volta",
   "montadora": "doppelganger",
-  "nome": "Bate-Volta",
-  "versao": "1.8 GêéLe",
+  "nome": "Viração",
+  "versao": "DK 1.8",
   "inspirado_em": [
    "VW Voyage quadrado (1991)",
    "BMW 2002 (traseira)",
@@ -3971,7 +3971,7 @@
   "id": "vice-rei",
   "montadora": "vau",
   "nome": "Vice-Rei",
-  "versao": "Guia 1.8",
+  "versao": "Corte 1.8",
   "inspirado_em": [
    "Ford Del Rey Ghia",
    "Renault 18 (perfil)",
@@ -4139,8 +4139,8 @@
  {
   "id": "santinho",
   "montadora": "doppelganger",
-  "nome": "Santinho",
-  "versao": "Gê-Ele-Esse 1.8",
+  "nome": "Alísio",
+  "versao": "DK 1.8",
   "inspirado_em": [
    "VW Santana GLS (1987)",
    "Audi 100 C2 (traseira)",
@@ -4311,7 +4311,7 @@
   "id": "171",
   "montadora": "fiasco",
   "nome": "171",
-  "versao": "1050 Sem Lastro",
+  "versao": "1.05",
   "inspirado_em": [
    "Fiat 147 (1979)",
    "Autobianchi A112 (coluna)",
@@ -4489,7 +4489,7 @@
   "id": "vicinal",
   "montadora": "fiasco",
   "nome": "Vicinal",
-  "versao": "1.3 Vulcanizada",
+  "versao": "Comitiva 1.3 Flex",
   "inspirado_em": [
    "Fiat Strada (2020)",
    "Ford Maverick (tampa)",
@@ -4662,8 +4662,8 @@
  {
   "id": "bocha",
   "montadora": "doppelganger",
-  "nome": "Bocha",
-  "versao": "170 Têéssi",
+  "nome": "Mormaço",
+  "versao": "DGi Turbo",
   "inspirado_em": [
    "VW Polo (2018)",
    "Skoda Fabia (capô)",
@@ -4836,8 +4836,8 @@
  {
   "id": "quilo",
   "montadora": "doppelganger",
-  "nome": "Quilo",
-  "versao": "Alto 1.0 Turbo",
+  "nome": "Chuvisco",
+  "versao": "DK Turbo",
   "inspirado_em": [
    "VW Tera (2025)",
    "Skoda Kylaq (frente)",
@@ -5008,8 +5008,8 @@
  {
   "id": "travessa",
   "montadora": "doppelganger",
-  "nome": "Travessa",
-  "versao": "200 Esquina",
+  "nome": "Neblina",
+  "versao": "DK Turbo",
   "inspirado_em": [
    "VW T-Cross",
    "Seat Arona (coluna)",
@@ -5190,7 +5190,7 @@
   "id": "largo",
   "montadora": "fiasco",
   "nome": "Largo",
-  "versao": "1.3 da Batata",
+  "versao": "Lida 1.3 Flex",
   "inspirado_em": [
    "Fiat Argo (2017)",
    "Alfa Romeo MiTo (traseira)",
@@ -5362,7 +5362,7 @@
   "id": "boto",
   "montadora": "tomada",
   "nome": "Boto",
-  "versao": "Mini 30 kWh",
+  "versao": "30 kWh",
   "inspirado_em": [
    "BYD Dolphin Mini (Seagull)",
    "Honda e (faixa preta)",
@@ -5528,8 +5528,8 @@
  {
   "id": "grisalho",
   "montadora": "origami",
-  "nome": "Grisalho",
-  "versao": "1.8 Meia-Idade Híbrida",
+  "nome": "Jaçanã",
+  "versao": "OX 1.8 Híbrido",
   "inspirado_em": [
    "Toyota Corolla (2020)",
    "Mazda 3 sedã (capô)",
@@ -5700,7 +5700,7 @@
   "id": "cidadao",
   "montadora": "kazan",
   "nome": "Cidadão",
-  "versao": "2.0 Ex-Élite",
+  "versao": "ZL 2.0",
   "inspirado_em": [
    "Honda Civic (2017)",
    "Subaru Legacy (frente)",
@@ -5873,7 +5873,7 @@
   "id": "bussola",
   "montadora": "perrengue",
   "nome": "Bússola",
-  "versao": "T270 Longe de Casa",
+  "versao": "Travessia Turbo",
   "inspirado_em": [
    "Jeep Compass (2022)",
    "Mitsubishi Outlander (coluna)",
@@ -6042,8 +6042,8 @@
  {
   "id": "renegociado",
   "montadora": "perrengue",
-  "nome": "Renegociado",
-  "versao": "1.8 Entrada Mais 60",
+  "nome": "Lampião",
+  "versao": "Picada 1.8 Flex",
   "inspirado_em": [
    "Jeep Renegade",
    "Suzuki Jimny (capô)",
@@ -6216,8 +6216,8 @@
  {
   "id": "treta",
   "montadora": "myownnight",
-  "nome": "Treta",
-  "versao": "1.0 Turbo Barraco",
+  "nome": "Madrugada",
+  "versao": "Vigília 1.0 Turbo",
   "inspirado_em": [
    "Hyundai Creta (2025)",
    "Kia Seltos (perfil)",
@@ -6392,8 +6392,8 @@
  {
   "id": "cruzado",
   "montadora": "origami",
-  "nome": "Cruzado",
-  "versao": "1.5 Híbrido Plano",
+  "nome": "Curió",
+  "versao": "OX 1.5 Híbrido",
   "inspirado_em": [
    "Toyota Yaris Cross (Brasil)",
    "Suzuki Vitara (cintura)",
@@ -6569,7 +6569,7 @@
   "id": "garrote",
   "montadora": "fiasco",
   "nome": "Garrote",
-  "versao": "T270 Rancho",
+  "versao": "Estância Turbo",
   "inspirado_em": [
    "Fiat Toro (2022)",
    "Hyundai Santa Cruz (tampa)",
@@ -6739,8 +6739,8 @@
  {
   "id": "agroluxo",
   "montadora": "origami",
-  "nome": "Agroluxo",
-  "versao": "2.8 Safra Recorde",
+  "nome": "Acauã",
+  "versao": "OX 2.8 4x4",
   "inspirado_em": [
    "Toyota Hilux (2020)",
    "Isuzu D-Max (cabine)",
@@ -6908,8 +6908,8 @@
  {
   "id": "merreca",
   "montadora": "mequetrefe",
-  "nome": "Merreca",
-  "versao": "1.0 Zen Dinheiro",
+  "nome": "Galocha",
+  "versao": "Pratique 1.0 Flex",
   "inspirado_em": [
    "Renault Kwid",
    "Datsun redi-GO (perfil)",
@@ -7084,7 +7084,7 @@
   "id": "garoa",
   "montadora": "doppelganger",
   "nome": "Garoa",
-  "versao": "200 Terra Da",
+  "versao": "DK Turbo",
   "inspirado_em": [
    "VW Nivus",
    "Renault Arkana (caimento)",
@@ -7255,8 +7255,8 @@
  {
   "id": "trocado",
   "montadora": "fiasco",
-  "nome": "Trocado",
-  "versao": "1.4 Resistência",
+  "nome": "Balaio",
+  "versao": "1.4 Flex",
   "inspirado_em": [
    "Fiat Fiorino (2014)",
    "Peugeot Partner (baú)",
@@ -7423,7 +7423,7 @@
   "id": "maratona",
   "montadora": "uberpreis",
   "nome": "Maratona",
-  "versao": "313 Sem Pausa",
+  "versao": "42",
   "inspirado_em": [
    "Mercedes Sprinter (furgão, 2019)",
    "Volkswagen LT (frente)",
@@ -7592,7 +7592,7 @@
   "id": "chalana",
   "montadora": "doppelganger",
   "nome": "Chalana",
-  "versao": "1.6 Robusta",
+  "versao": "1.6 Flex",
   "inspirado_em": [
    "VW Saveiro cabine simples (2020)",
    "Skoda Pickup (caçamba)",
@@ -7765,7 +7765,7 @@
   "id": "carreto",
   "montadora": "doppelganger",
   "nome": "Carreto",
-  "versao": "9-150 Tudo Incluso",
+  "versao": "9 T",
   "inspirado_em": [
    "VW Delivery 9.170",
    "Mercedes Accelo (degrau)",
@@ -7939,8 +7939,8 @@
  {
   "id": "recreio",
   "montadora": "mequetrefe",
-  "nome": "Recreio",
-  "versao": "2.3 Tia Cida",
+  "nome": "Jaleco",
+  "versao": "2.3 Escolar",
   "inspirado_em": [
    "Renault Master escolar",
    "Fiat Ducato (nariz)",
@@ -8115,7 +8115,7 @@
   "id": "espigao",
   "montadora": "misso",
   "nome": "Espigão",
-  "versao": "GT-Rê",
+  "versao": "BT6",
   "inspirado_em": [
    "Nissan Skyline GT-R R34",
    "Mitsubishi Galant VR-4 (frente)",
@@ -8282,7 +8282,7 @@
   "id": "48x",
   "montadora": "uberpreis",
   "nome": "48X",
-  "versao": "30 Cê-í Sem Juros",
+  "versao": "S 3.0",
   "inspirado_em": [
    "BMW 330Ci E46",
    "Mercedes CLK (vidro sem coluna)",
@@ -8448,8 +8448,8 @@
  {
   "id": "turmalina-seis-bocas",
   "montadora": "kaassouffle",
-  "nome": "Turmalina Seis Bocas",
-  "versao": "4100 envenenado",
+  "nome": "Carbonado",
+  "versao": "SB 4.1",
   "inspirado_em": [
    "GM Opala SS cupê (1976 a 1980)",
    "Ford Maverick GT (faixas)",
