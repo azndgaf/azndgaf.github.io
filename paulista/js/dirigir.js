@@ -2,13 +2,14 @@
 // O carro do jogador é um veículo do motor Jolt (js/veiculo.js): motor, câmbio, diferencial, suspensão e pneu por roda.
 // O mundo físico é montado com o que a avenida já tem: pista, calçadas, canteiro, caixas de colisão (prédios, bancas, postes) e troncos.
 // Os outros carros do trânsito entram como corpos levados pelo trânsito: o jogador bate neles, mas eles ainda não reagem (isso é a próxima versão).
-import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=57';
-import { banco } from './motoristas.js?v=57';
-import { MundoV, Carro } from './veiculo.js?v=57';
-import { fazMarcas } from './marcas.js?v=57';
-import { livre as raio } from './camera3.js?v=57';
-import { montaSomCarro } from './som_carro.js?v=57';
-import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=57';
+import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=58';
+import { banco } from './motoristas.js?v=58';
+import { MundoV, Carro } from './veiculo.js?v=58';
+import { fazMarcas } from './marcas.js?v=58';
+import { anota } from './dano.js?v=58';
+import { livre as raio } from './camera3.js?v=58';
+import { montaSomCarro } from './som_carro.js?v=58';
+import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=58';
 // osso do avatar que segue cada peça do boneco físico (o mesmo mapa do laboratório, js/boneco_tela.js)
 const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spine2', cabeca: 'Bip01_Head', bracoE: 'Bip01_L_UpperArm', antebracoE: 'Bip01_L_Forearm', maoE: 'Bip01_L_Hand', bracoD: 'Bip01_R_UpperArm', antebracoD: 'Bip01_R_Forearm', maoD: 'Bip01_R_Hand',
   coxaE: 'Bip01_L_Thigh', pernaE: 'Bip01_L_Calf', peE: 'Bip01_L_Foot', coxaD: 'Bip01_R_Thigh', pernaD: 'Bip01_R_Calf', peD: 'Bip01_R_Foot' };
@@ -104,13 +105,13 @@ export function fazDirigir(life, scene, U){
       if (Math.abs(b.x - c.x) > 12 || Math.abs(b.z - c.z) > 6) mundo.poe(b.corpo, c.x, yy, c.z, y); else mundo.leva(b.corpo, c.x, yy, c.z, y, dt);
       b.x = c.x; b.z = c.z; }
   }
-  function solta(m){ m.c.semMotorista = false; m.c.din = false; m.fis.tira(); const b = corpoDe(m.c); b.x = 1e9; }      // o carro anterior vira obstáculo parado
+  function solta(m){ if (m.estado !== 'largado') m.c.semMotorista = false; m.c.din = false; m.fis.tira(); const b = corpoDe(m.c); b.x = 1e9; }      // o carro anterior vira obstáculo parado
   function pega(c){
     if (meu && meu.c === c) return; if (meu) solta(meu); { const k = npc.findIndex((m) => m.c === c); if (k >= 0){ npc[k].fis.tira(); npc.splice(k, 1); c.din = false; } }
     const info = infoDe(c), y = rumoDe(c), vel = c.fora ? 0 : c.v, fis = new Carro(mundo, info, info.rodas, c.x, c.fora ? (c.yF || .02) : .02, c.z, y, extra);
     if (vel > .1){ const l = new Jolt.Vec3(Math.cos(y) * vel, 0, -Math.sin(y) * vel); mundo.bi.SetLinearVelocity(fis.corpo.GetID(), l); Jolt.destroy(l); for (let i = 0; i < 4; i++) fis.vc.GetWheel(i).SetAngularVelocity(vel / fis.rodas[i][3]); }
     const b = cin.get(c); if (b){ mundo.poe(b.corpo, 0, -60, 0, 0); b.x = 1e9; }
-    life.tomar(c); c.fis = c.fis || new THREE.Matrix4(); c.meiaL = info.len / 2; c.din = true; c.pisca = false; meu = { c, fis, info, vx: 0, vz: 0 }; rumoCam = y; le();
+    life.tomar(c); c.fis = c.fis || new THREE.Matrix4(); c.meiaL = info.len / 2; c.din = true; c.pisca = false; meu = { c, fis, info, vx: Math.cos(y) * vel, vz: -Math.sin(y) * vel }; mundo.ouve(fis.corpo, meu); rumoCam = y; le();
   }
   // lê o carro na física e escreve no veículo do trânsito (é dali que o desenho, os faróis e o som tiram tudo)
   function leUm(m){
@@ -129,22 +130,34 @@ export function fazDirigir(life, scene, U){
   function converte(c){
     const info = infoDe(c); if (!info || info.tipo === 4 || !info.rodas || info.rodas.length < 4 || c.din) return null;      // moto ainda não (duas rodas)
     if (npc.length >= 8){ const k = npc.findIndex((m) => m.c.v < .3 && m.t > 3); if (k < 0) return null; const m = npc[k]; npc.splice(k, 1); solta(m); }      // o mais antigo parado vira obstáculo fixo
-    const y = rumoDe(c), vel = c.v, fis = new Carro(mundo, info, info.rodas, c.x, .02, c.z, y);
+    const largado = !!c.fora, y = rumoDe(c), vel = largado ? 0 : c.v, fis = new Carro(mundo, info, info.rodas, c.x, largado ? (c.yF || .02) : .02, c.z, y);      // carro largado também leva pancada, amassa e é empurrado; só não volta para o trânsito
     if (vel > .1){ const l = new Jolt.Vec3(Math.cos(y) * vel, 0, -Math.sin(y) * vel); mundo.bi.SetLinearVelocity(fis.corpo.GetID(), l); Jolt.destroy(l); for (let i = 0; i < 4; i++) fis.vc.GetWheel(i).SetAngularVelocity(vel / fis.rodas[i][3]); }
     const b = cin.get(c); if (b){ mundo.poe(b.corpo, 0, -60, 0, 0); b.x = 1e9; }
-    life.tomar(c); c.fis = c.fis || new THREE.Matrix4(); c.meiaL = info.len / 2; c.din = true; const m = { c, fis, info, estado: 'susto', t: 0, vx: Math.cos(y) * vel, vz: -Math.sin(y) * vel, buzina: 0 }; npc.push(m); leUm(m); return m;
+    life.tomar(c); c.fis = c.fis || new THREE.Matrix4(); c.meiaL = info.len / 2; c.din = true; const m = { c, fis, info, estado: largado ? 'largado' : 'susto', t: 0, vx: Math.cos(y) * vel, vz: -Math.sin(y) * vel, buzina: 0 }; mundo.ouve(fis.corpo, m); npc.push(m); leUm(m); return m;
   }
   // volta para o trânsito, na faixa mais próxima, se estiver na pista, de rodas no chão e mais ou menos no rumo da mão
   function devolve(m){
     const c = m.c, mao = c.z > 0 ? 1 : -1, az = Math.abs(c.z), des = Math.abs(volta(c.yawF - (mao > 0 ? 0 : PI))); if (az < 2.6 || az > 13.4 || des > .45 || m.e.cima < .9 || c.x < -335 || c.x > 935) return false;
-    m.fis.tira(); c.din = false; c.pisca = false; c.fis = null; c.rod4 = null; c.sus4 = null; c.steer = 0; c.dano = c.dano || null; life.devolver(c, mao); return true;
+    m.fis.tira(); c.din = false; c.pisca = false; c.fis = null; c.rod4 = null; c.sus4 = null; c.steer = 0; life.devolver(c, mao); return true;
   }
-  // amassado simples: guarda no carro o ponto da pancada (no eixo dele), a fundura e o raio; o desenho empurra a lataria para dentro ali
-  function amassa(m, dvx, dvz, forca){
-    if (!Number.isFinite(dvx + dvz + forca)) return;
-    const c = m.c, lx = dvx * c.ux + dvz * c.uz, lz = -dvx * c.uz + dvz * c.ux, n = Math.hypot(lx, lz) || 1, hl = m.info.len / 2, hw = m.info.larg / 2, k = Math.min(hl / Math.abs(lx / n || 1e-6), hw / Math.abs(lz / n || 1e-6));
-    const fundo = clamp((forca - 1.2) * .035, 0, .3); if (fundo <= 0 || (c.dano && c.dano[2] > fundo)) return; c.dano = [-lx / n * k, -lz / n * k, fundo, .6 + fundo * 1.6];      // a pancada veio do lado oposto à mudança de velocidade
+  // ---------- dano permanente (js/dano.js)
+  const inv = new THREE.Matrix4(), pD = new THREE.Vector3(), nD = new THREE.Vector3();
+  const local = (d, k) => { inv.copy(d.c.fis).invert(); pD.set(k.x, k.y, k.z).applyMatrix4(inv); nD.set(k.nx, k.ny, k.nz).transformDirection(inv); };
+  // uma batida: junta os toques deste quadro com cada coisa atingida e crava um amassado por coisa, no lugar e na direção em que a chapa foi empurrada
+  function pancada(d, dvx, dvz, forca){
+    if (!Number.isFinite(dvx + dvz + forca) || forca < 1.1) return; const info = d.info, hl = info.len / 2, hw = info.larg / 2, grupos = new Map();
+    for (const k of mundo.contatos){ if (k.d !== d || k.vn < .6) continue; const g = grupos.get(k.outro) || { p: 0, x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, larg: 0, vn: 0 }; const w = k.vn; g.p += w; for (const e of ['x', 'y', 'z', 'nx', 'ny', 'nz']) g[e] += k[e] * w; g.larg = Math.max(g.larg, k.larg); g.vn = Math.max(g.vn, k.vn); grupos.set(k.outro, g); }
+    let maior = 0; for (const g of grupos.values()) maior = Math.max(maior, g.vn);
+    if (!grupos.size){ const lx = dvx * d.c.ux + dvz * d.c.uz, lz = -dvx * d.c.uz + dvz * d.c.ux, n = Math.hypot(lx, lz) || 1; if (Math.abs(lx) + Math.abs(lz) < .5) return; const k = Math.min(hl / Math.abs(lx / n || 1e-6), hw / Math.abs(lz / n || 1e-6)); crava(d, -lx / n * k, .62, -lz / n * k, lx / n, 0, lz / n, forca, .5); return; }      // sem toque registrado: estima pela mudança de velocidade
+    for (const g of grupos.values()){ if (g.vn < maior * .35) continue; local(d, { x: g.x / g.p, y: g.y / g.p, z: g.z / g.p, nx: g.nx, ny: g.ny, nz: g.nz }); crava(d, pD.x, pD.y, pD.z, nD.x, nD.y, nD.z, forca, g.larg); }
   }
+  function crava(d, x, y, z, dx, dy, dz, forca, larg){
+    const info = d.info, emPe = Math.abs(dy) > .75; if (emPe && y < info.alt * .5) return;      // o fundo do carro raspando na guia não amassa a lataria
+    const fundo = clamp((forca - 1) * .032, .012, .35), l = Math.hypot(dx, dy, dz) || 1; if (!emPe){ dy *= .3; y = clamp(y, .38, info.alt * .62); }
+    anota(d.c, { x: clamp(x, -info.len / 2, info.len / 2), y, z: clamp(z, -info.larg / 2, info.larg / 2), dx: dx / l, dy: dy / l, dz: dz / l, fundo, raio: clamp(larg * .5 + .26 + fundo * 1.1, .3, 1.05), s: Math.random() * 6.283, tinta: clamp(.25 + forca / 9, 0, 1) });
+  }
+  // raspão: encostado e deslizando, a tinta sai sem amassar; fica mais fundo quanto mais rápido e por mais tempo
+  function raspa(dt){ for (const k of mundo.contatos){ if (k.vt < 1.5 || Math.abs(k.ny) > .7 || Math.random() > dt * 14) continue; local(k.d, k); const info = k.d.info; anota(k.d.c, { x: clamp(pD.x, -info.len / 2, info.len / 2) + (Math.random() - .5) * k.larg * .8, y: clamp(pD.y + (Math.random() - .5) * .25, .3, info.alt * .66), z: clamp(pD.z, -info.larg / 2, info.larg / 2), dx: nD.x, dy: 0, dz: nD.z, fundo: 0, raio: .16 + Math.random() * .14, s: Math.random() * 6, tinta: clamp(.3 + k.vt * .035 + Math.random() * .2, 0, .95) }); } }
   function passo(dt, k){
     if (!mundo || !meu || dt <= 0) return; dt = Math.min(dt, 1 / 12);      // abaixo de 12 quadros por segundo o carro anda em câmera lenta, para o passo da física nunca passar de 1/120 s
     const t0 = performance.now(), n = clamp(Math.round(dt * 120), 1, 10), h = dt / n, c = meu.c;
@@ -155,38 +168,41 @@ export function fazDirigir(life, scene, U){
     // quem está prestes a ser tocado por um carro com peso (o do jogador ou um já batido) passa a ter peso também
     const dins = [meu, ...npc];
     for (const d of dins){ if (d.c.v < .8 && d !== meu) continue; const yd = d.c.yawF || 0, folga = .35 + d.c.v * .22;
-      for (const o of life.vehicles){ if (o.din || o.fora || Math.abs(o.x - d.c.x) > 16 || Math.abs(o.z - d.c.z) > 16) continue; const io = infoDe(o); if (!io) continue; if (d === meu && d.c.v < .8 && o.v < .8) continue;
+      for (const o of life.vehicles){ if (o.din || Math.abs(o.x - d.c.x) > 16 || Math.abs(o.z - d.c.z) > 16) continue; const io = infoDe(o); if (!io) continue; if (d === meu && d.c.v < .8 && o.v < .8) continue;
         if (toca(d.c, yd, d.info, o, rumoDe(o), io, folga + o.v * .22)) converte(o); } }
     for (let i = 0; i < n; i++){ if (dirigindo || auto) meu.fis.comando(w, s, lado, mao, h); else meu.fis.entrada(0, 0, 1, true, h);
-      for (const m of npc) m.fis.entrada(0, 0, 1, m.c.v < .5, h);                                // o motorista do carro atingido pisa no freio
+      for (const m of npc) m.fis.entrada(0, 0, m.estado === 'largado' ? 0 : 1, m.estado === 'largado' || m.c.v < .5, h);                                // o motorista do carro atingido pisa no freio
       try { mundo.passo(h); } catch (e){ quebra(e); return; } }
     passoBonecos(dt);
     // carro entalado (acelerando, parado e com duas rodas ou menos no chão): depois de 1,2 s leva um tranco a cada 0,5 s; se em 4 s não saiu, é posto 1,5 m adiante
     { const noChao = meu.e ? meu.e.rodas.filter((r) => r.chao).length : 4, sent = s ? -1 : 1;
       if (dirigindo && (w || s) && c.v < .4 && noChao <= 2){ presoT += dt; if (presoT > 1.2 && (trancoT -= dt) <= 0){ meu.fis.tranco(sent); trancoT = .5; desentalou++; } if (presoT > 4){ meu.fis.poe(c.x + c.ux * 1.5 * sent, (c.yF || 0) + .3, c.z + c.uz * 1.5 * sent, c.yawF); meu.vx = meu.vz = 0; presoT = 0; } } else { presoT = 0; trancoT = 0; } }
-    le(); c.brake = dirigindo && (mao || (s && est.v > .6) || (w && est.v < -.6)); for (const m of npc) leUm(m);
+    le(); c.brake = dirigindo && !auto && (mao || (meu.fis.pedal || 0) > .05); c.re = dirigindo && meu.fis.sentido === -1; for (const m of npc) leUm(m);
     // pancada: mudança brusca de velocidade (mais do que freio e motor conseguem) em qualquer carro com peso
     perigos.length = 0;
+    raspa(dt);
     for (const d of [meu, ...npc]){ const lv = d.fis.corpo.GetLinearVelocity(), vx = lv.GetX(), vz = lv.GetZ(), dvx = vx - d.vx, dvz = vz - d.vz, forca = Math.hypot(dvx, dvz); d.vx = vx; d.vz = vz;
-      if (forca > 13 * dt + .7){ amassa(d, dvx, dvz, forca); batidas++; maiorBatida = Math.max(maiorBatida, forca); sons.push({ tipo: 'batida', x: d.c.x, z: d.c.z, f: forca }); if (forca > 1.5) life.batida = { x: d.c.x, z: d.c.z };
-        if (d !== meu){ if (d.estado !== 'batido'){ d.estado = 'batido'; d.t = 0; d.buzina = .25 + Math.random() * .5; } d.c.pisca = true; } }
+      if (forca > 13 * dt + .7){ pancada(d, dvx, dvz, forca); batidas++; maiorBatida = Math.max(maiorBatida, forca); sons.push({ tipo: 'batida', x: d.c.x, z: d.c.z, f: forca }); if (forca > 1.5) life.batida = { x: d.c.x, z: d.c.z };
+        if (d !== meu && d.estado === 'largado') d.t = 0; else if (d !== meu){ if (d.estado !== 'batido'){ d.estado = 'batido'; d.t = 0; d.buzina = .25 + Math.random() * .5; } d.c.pisca = true; } }
       if (Math.hypot(vx, vz) > 1.5) perigos.push({ x: d.c.x, z: d.c.z, ux: d.c.ux, uz: d.c.uz, vx, vz, v: Math.hypot(vx, vz), hl: d.info.len / 2, hw: d.info.larg / 2 }); }
     life.perigos = perigos;
     // o que o motorista atingido faz depois: buzina, para, liga o pisca-alerta e, se o carro ficou em condição, volta para a faixa; senão fica parado onde está
     for (let i = npc.length - 1; i >= 0; i--){ const m = npc[i]; m.t += dt;
       if (m.buzina > 0 && (m.buzina -= dt) <= 0) sons.push({ tipo: 'buzina', x: m.c.x, z: m.c.z, f: .5 + Math.random() * .6 });
       m.c.brake = m.c.pisca ? (performance.now() % 700 < 350) : true;
-      if (m.estado === 'susto' && m.t > 1.4){ if (devolve(m)) npc.splice(i, 1); else { m.estado = 'batido'; m.t = 0; m.c.pisca = true; } }
+      if (m.estado === 'largado'){ if (m.c.v < .15 && m.t > 2.5 && Math.hypot(m.c.x - c.x, m.c.z - c.z) > 7){ npc.splice(i, 1); solta(m); } }
+      else if (m.estado === 'susto' && m.t > 1.4){ if (devolve(m)) npc.splice(i, 1); else { m.estado = 'batido'; m.t = 0; m.c.pisca = true; } }
       else if (m.estado === 'batido' && m.c.v < .3 && m.t > 9 && !(Math.hypot(m.c.x - c.x, m.c.z - c.z) < 7) && devolve(m)) npc.splice(i, 1);
       if (!Number.isFinite(m.e.y) || m.e.y < -4){ m.fis.poe(clamp(m.c.x || 0, -330, 930), .3, clamp(m.c.z || 0, -100, 55), 0); } }
     // capotado e parado por 2,5 s: volta para as rodas no mesmo lugar (não há como sair do carro de cabeça para baixo ainda)
     if (est.cima < .25 && c.v < 1.2){ if ((tombadoT += dt) > 2.5){ meu.fis.poe(c.x, .3, c.z, c.yawF); meu.vx = meu.vz = 0; tombadoT = 0; } } else tombadoT = 0;
     { const ok = Number.isFinite(est.x + est.y + est.z + est.q[0] + est.q[1] + est.q[2] + est.q[3] + est.v) && est.y > -4 && est.y < 30 && Math.abs(est.v) < 110;
       if (ok){ bom[0] = est.x; bom[1] = est.z; bom[2] = c.yawF; }
-      else { recolocado++; meu.fis.poe(clamp(bom[0], -330, 930), .3, clamp(bom[1], -100, 55), bom[2] || 0); meu.vx = meu.vz = 0; le(); c.dano = null; } }
+      else { recolocado++; meu.fis.poe(clamp(bom[0], -330, 930), .3, clamp(bom[1], -100, 55), bom[2] || 0); meu.vx = meu.vz = 0; le(); } }      // recolocar o carro não conserta nada
     for (const k of cones){ const t = k.b.GetPosition(), r = k.b.GetRotation(); k.me.position.set(t.GetX(), t.GetY(), t.GetZ()); k.me.quaternion.set(r.GetX(), r.GetY(), r.GetZ(), r.GetW()); }
     { const fo = (r) => r.chao ? Math.min(1, Math.max((r.esc - .15) / .6, (r.der - 9) / 26, r.trav ? .8 : 0)) : 0;
       marcas.passo(dt, est.rodas.map((r, i) => { const R0 = meu.fis.rodas[i], x = c.x + c.ux * R0[0] - c.uz * R0[2], z = c.z + c.uz * R0[0] + c.ux * R0[2]; return { x, z, forca: Math.max(0, fo(r), meu.fis.absAtivo && c.v > 2 ? .35 : 0), abs: meu.fis.absAtivo && !r.trav && r.der < 12, peso: (meu.fis.carga ? meu.fis.carga[i] : 0) * 4 / (9.81 * meu.fis.F.massa) || 1, dx: r.vx, dz: r.vz }; }), Math.min(1, U.wet.value), .17, innerHeight); }
+    mundo.contatos.length = 0;
     passoMs += (performance.now() - t0 - passoMs) * .05;
   }
 
@@ -246,7 +262,7 @@ export function fazDirigir(life, scene, U){
     // entra no carro c (ou no mais próximo de x, z). Devolve o carro, ou null se não há carro ao alcance ou a física ainda não chegou.
     entra(c){ if (!mundo || !c) return null; pega(c); dirigindo = true; camYaw = 0; camPitch = camModo ? -.04 : -.16; olhaT = 9; c.semMotorista = camModo === 1; return c; },
     // sai pelo lado do motorista (esquerdo). Devolve [x, z, rumo do carro] para o jogador aparecer ao lado da porta, ou null se o carro ainda anda.
-    sai(){ if (!dirigindo || !est) return null; if (meu.c.v > 2 && !falha) return null; dirigindo = false; meu.c.semMotorista = false; const c = meu.c, lado = meu.info.larg / 2 + .75, bx = banco(meu.info)[0]; return [c.x + c.ux * bx + c.uz * lado, c.z + c.uz * bx - c.ux * lado, c.yawF]; },
+    sai(){ if (!dirigindo || !est) return null; if (meu.c.v > 2 && !falha) return null; dirigindo = false; meu.c.semMotorista = false; const c = meu.c, lado = meu.info.larg / 2 + .75, bx = banco(meu.info)[0]; const em = (a, b) => [c.x + c.ux * a - c.uz * b, c.z + c.uz * a + c.ux * b], hl = meu.info.len / 2 + .75; return { rumo: c.yawF, lugares: [em(bx, -lado), em(bx, lado), em(-hl, 0), em(hl, 0), em(-hl, -lado), em(-hl, lado)] }; },      // porta do motorista, do passageiro, atrás, na frente
     trocaCamera(qual){ camModo = qual === undefined ? [1, 2, 0][camModo] : qual; if (meu) meu.c.semMotorista = dirigindo && camModo === 1; camYaw = 0; camPitch = camModo === 1 ? -.04 : camModo === 2 ? -.12 : -.16; return camModo; }, get camModo(){ return camModo; },
     // estaciona um carro num ponto (endereço de teste): fica parado, pronto para o jogador entrar
     estaciona(c, x, z, yaw){ if (!mundo || !c) return null; c.x = x; c.z = z; c.v = 0; pega(c); meu.fis.poe(x, .05, z, yaw); meu.vx = meu.vz = 0; le(); return c; },

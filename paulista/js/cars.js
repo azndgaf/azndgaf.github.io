@@ -1,10 +1,11 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { THREE, U, lit, JAN } from './shared.js?v=57';
-import { banco } from './motoristas.js?v=57';
+import { casca, resumo, GLSL_DANO } from './dano.js?v=58';
+import { THREE, U, lit, JAN } from './shared.js?v=58';
+import { banco } from './motoristas.js?v=58';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { liberaFotos } from './assets.js?v=57';
-import { abrePac } from './pac.js?v=57';
+import { liberaFotos } from './assets.js?v=58';
+import { abrePac } from './pac.js?v=58';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], DEGRAU = [45, 120, 350], FAIXA = 10, SOME = [312, 344];      // troca de degrau a 45, 120 e 350 m, ao longo de 10 m em que os dois modelos aparecem juntos, pontilhados; na ponta do trecho o carro se desfaz entre x 312 e 344
@@ -28,6 +29,7 @@ function junta(node, nomes, n, inv){
   g.setAttribute('aDano', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); return g;      // amassado: ponto (x, z no eixo do carro), fundura e raio   // aMov: metros rodados, ângulo do volante, mergulho da carroceria
 }
 
+const T_DANO = { value: null };      // textura de dados com os amassados de cada carro (js/dano.js)
 // lataria, luzes e o resto num material só: a classe de cada vértice decide verniz, metal, brilho e emissão.
 // aInst por carro: x = freio, y = tinta metálica (0 sólida, 1 metálica), z = sujeira (0 a 1), w = idade (0 novo, 1 velho e maltratado)
 // pontilhado da troca de degrau: aMov.w = e. e > 0: some a fração e dos pontos; e < 0: aparece só a fração -e (o complemento exato do outro modelo); 0 = inteiro
@@ -36,8 +38,8 @@ const PONTOS = /* glsl */`
 function matCarro(){
   const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: .55, roughness: .3, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.15 });
   return lit(m, (s) => {
-    s.uniforms.uWetC = U.wet; s.uniforms.uTimeC = U.time;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCls; attribute vec4 aInst; attribute vec4 aRoda; attribute vec4 aMov; varying float vFade; attribute vec4 aRod4; attribute vec4 aSus4; attribute vec4 aDano; varying float vDano; varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl;')
+    s.uniforms.uWetC = U.wet; s.uniforms.uTimeC = U.time; s.uniforms.tDano = T_DANO;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCls; attribute vec4 aInst; attribute vec4 aRoda; attribute vec4 aMov; varying float vFade; attribute vec4 aRod4; attribute vec4 aSus4; attribute vec4 aDano; ' + GLSL_DANO + ' varying float vDano; varying float vReZ; varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl;')
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
         int rodaI = (aRoda.x > 0. ? 0 : 2) + (aRoda.w > 0. ? 1 : 0);
         float rodaA = aRoda.z > 0. ? aMov.x / aRoda.z + aRod4[rodaI] : 0., rodaS = sin(rodaA), rodaC = cos(rodaA);
@@ -50,17 +52,15 @@ function matCarro(){
         } else {                                                           // carroceria: mergulha na freada e levanta na arrancada
           float pa = aMov.z; vec2 pd = transformed.xy - vec2(0., .32); transformed.xy = vec2(0., .32) + vec2(cos(pa)*pd.x - sin(pa)*pd.y, sin(pa)*pd.x + cos(pa)*pd.y);
         }
-        vDano = 0.; vFade = aMov.w;
-        if (aDano.z > 0.){                                                 // amassado simples: a lataria perto do ponto da pancada é empurrada para dentro do carro
-          float dk = smoothstep(aDano.w, aDano.w * .2, length(vec3(transformed.xz - aDano.xy, (transformed.y - .55) * .8)));
-          transformed.xz += normalize(-aDano.xy + vec2(1e-4)) * aDano.z * dk; transformed.y -= aDano.z * dk * .12; vDano = dk * min(1., aDano.z * 6.);
-        }`)
+        vDano = 0.; vReZ = aDano.w; vFade = aMov.w;
+        if (aDano.x > .5 && aRoda.z <= 0.){ float tD; transformed += danoD(position, aDano.x, aDano.yz, tD); vDano = tD; }      // longe: a soma dos amassados vem da textura de dados
+        { float cF = floor(aCls + .5); vDano = max(vDano, (aCls - cF) / .45); }                                          // perto: a lataria própria traz a tinta machucada na parte quebrada da classe`)
       .replace('#include <color_vertex>', `#include <color_vertex>
-        vCls = aCls; vInst = aInst; vLP = position; vLNl = normal;
+        vCls = floor(aCls + .5); vInst = aInst; vLP = position; vLNl = normal;
         if (aCls > .5) vColor = color.rgb; else vColor *= .66;   // só a lataria recebe a cor do carro
         if (aCls > 2.5) vColor = vec3(.015, .02, .024);          // vidro da versão de longe`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl; varying float vDano; varying float vFade; uniform float uWetC, uTimeC;
+        varying float vCls; varying vec4 vInst; varying vec3 vLP; varying vec3 vLNl; varying float vDano; varying float vReZ; varying float vFade; uniform float uWetC, uTimeC;
         float hC(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
         float nC(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
           return mix(mix(mix(hC(i), hC(i+vec3(1,0,0)), f.x), mix(hC(i+vec3(0,1,0)), hC(i+vec3(1,1,0)), f.x), f.y), mix(mix(hC(i+vec3(0,0,1)), hC(i+vec3(1,0,1)), f.x), mix(hC(i+vec3(0,1,1)), hC(i+vec3(1,1,1)), f.x), f.y), f.z); }
@@ -116,17 +116,25 @@ function matCarro(){
           }
         #endif`)
       .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
-        material.diffuseColor = mix(material.diffuseColor, material.diffuseColor * .42 + vec3(.025), vDano * .8); material.roughness = mix(material.roughness, .75, vDano);      // tinta riscada e fosca no amassado
+        float metalD = 0., semV = 0.;
+        if (vDano > .02 && vCls < .5){                                 // pintura em camadas: verniz, tinta, fundo cinza e metal. O risco corre no sentido do contato: ao longo do carro nos lados, atravessado na frente e atrás
+          bool lado = abs(vLNl.z) > abs(vLNl.x); vec2 pR = lado ? vec2(vLP.x, vLP.y) : vec2(vLP.z, vLP.y);
+          float torto = nC(vLP * 5.) * .05, r1 = nC(vec3(pR.x * 5., (pR.y + torto) * 260., 1.)), r2 = nC(vec3(pR.x * 11. + 4., (pR.y - torto * .6) * 520., 5.)), lasca = nC(vLP * 42.) * .6 + nC(vLP * 110.) * .4;      // riscos finos e compridos (2 a 4 mm) e lascas de 1 a 2 cm
+          float fino = smoothstep(.72, .9, max(r1, r2 * .96)) * smoothstep(.04, .3, vDano), q = vDano * .78 + (lasca - .5) * .5;      // o miolo da pancada descasca; em volta ficam só riscos
+          semV = clamp(smoothstep(.12, .6, vDano) * .75 + fino, 0., 1.); float fundoD = max(smoothstep(.62, .7, q), fino * smoothstep(.2, .55, vDano) * .75); metalD = max(smoothstep(.78, .84, q), fino * smoothstep(.55, .85, vDano) * .7);
+          material.diffuseColor *= 1. - .18 * semV; material.diffuseColor = mix(material.diffuseColor, vec3(.15, .152, .155), fundoD); material.diffuseColor = mix(material.diffuseColor, vec3(.03), metalD); material.specularColor = mix(material.specularColor, vec3(.33, .335, .34), metalD); material.roughness = mix(material.roughness, mix(.62, .46, metalD), max(semV * .8, fundoD));
+        } else if (vDano > .1 && vCls > .5) { material.diffuseColor *= 1. - .35 * vDano; material.roughness = mix(material.roughness, .8, vDano); }
         #ifdef USE_CLEARCOAT
           if (vCls > .5) material.clearcoat = 0.;
-          material.clearcoat *= (1. - max(dustC, rustC)) * (1. - fadeC * .88) * (1. - vDano);
+          material.clearcoat *= (1. - max(dustC, rustC)) * (1. - fadeC * .88) * (1. - semV);
           material.clearcoatRoughness = mix(material.clearcoatRoughness, .4, max(fadeC, vInst.w * .12));
         #endif`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         if (vCls > .5 && vCls < 1.5){                              // faróis brancos na frente, lanternas vermelhas atrás, freio mais forte
-          float aceso = max(uLampOn, .25);
+          float aceso = max(uLampOn, .25) * (1. - smoothstep(.45, .7, vDano)); bool re = vInst.x > 1.5; float pisa = re ? vInst.x - 2. : vInst.x;      // lâmpada quebrada não acende; vInst.x: 1 = freio, 2 = ré, 3 = os dois
           if (vLP.x > 0.) totalEmissiveRadiance += mix(vec3(1.), vColor, .25) * vec3(1., .96, .88) * 2.6 * aceso * smoothstep(.12, .5, lumC);
-          else totalEmissiveRadiance += vec3(1., .04, .02) * (.5 * aceso + 2.4 * vInst.x) * smoothstep(.02, .2, vColor.r);
+          else if (re && abs(vLP.z) < vReZ){ diffuseColor.rgb = vec3(.5); totalEmissiveRadiance += vec3(1., .97, .9) * 2.4 * (1. - smoothstep(.45, .7, vDano)); }      // luz de ré: a parte de dentro da lanterna
+          else totalEmissiveRadiance += vec3(1., .04, .02) * (.5 * aceso + 2.4 * pisa * (1. - smoothstep(.45, .7, vDano))) * smoothstep(.02, .2, vColor.r);
         }`);
   });
 }
@@ -135,13 +143,19 @@ function matCarro(){
 function matVidro(minA = .42, cor = 0x0a1013, env = 1.6){
   const m = new THREE.MeshPhysicalMaterial({ color: cor, metalness: 0, roughness: .03, transparent: true, opacity: .5, depthWrite: false, envMapIntensity: env });
   return lit(m, (s) => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aMov; attribute vec4 aDano; varying float vFade;').replace('#include <begin_vertex>', `#include <begin_vertex>
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aMov; attribute vec4 aDano; attribute float aCls; ' + GLSL_DANO + ' varying float vFade; varying float vTr; varying vec3 vLV;').replace('#include <begin_vertex>', `#include <begin_vertex>
       vFade = aMov.w;
       { float pa = aMov.z; vec2 pd = transformed.xy - vec2(0., .32); transformed.xy = vec2(0., .32) + vec2(cos(pa)*pd.x - sin(pa)*pd.y, sin(pa)*pd.x + cos(pa)*pd.y); }
-      if (aDano.z > 0.){ float dk = smoothstep(aDano.w, aDano.w * .2, length(vec3(transformed.xz - aDano.xy, (transformed.y - .55) * .8))); transformed.xz += normalize(-aDano.xy + vec2(1e-4)) * aDano.z * dk; transformed.y -= aDano.z * dk * .12; }`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFade;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>' + PONTOS).replace('#include <dithering_fragment>', `#include <dithering_fragment>
+      vLV = position; vTr = (aCls - floor(aCls + .5)) / .45; if (aDano.x > .5){ float tD; transformed += danoD(position, aDano.x, aDano.yz, tD); vTr = max(vTr, tD); }`);
+    s.uniforms.tDano = T_DANO;
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying float vFade; varying float vTr; varying vec3 vLV;
+  vec2 hV(vec2 p){ return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+  float trinca(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9., b = 9.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){ vec2 g = vec2(x, y), o = hV(i + g); float d = length(g + o - f); if (d < a){ b = a; a = d; } else if (d < b) b = d; } return b - a; }      // distância até a borda da célula: a linha da trinca`).replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>' + PONTOS).replace('#include <dithering_fragment>', `#include <dithering_fragment>
       float frV = pow(1. - abs(dot(normalize(vViewPosition), normal)), 3.);
-      gl_FragColor.a = mix(${minA.toFixed(2)}, .97, frV);                         // de frente deixa ver o interior; de lado vira espelho do céu`);
+      gl_FragColor.a = mix(${minA.toFixed(2)}, .97, frV);
+      if (vTr > .12){ vec2 pV = vec2(vLV.z + vLV.x * .6, vLV.y) ; float l1 = smoothstep(.06, .0, trinca(pV * 9.)), l2 = smoothstep(.09, .0, trinca(pV * 34. + 3.)) * smoothstep(.35, .75, vTr), tV = max(l1, l2) * smoothstep(.12, .3, vTr); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.62, .68, .7) * (dot(gl_FragColor.rgb, vec3(.33)) * 1.4 + .12), tV); gl_FragColor.a = max(gl_FragColor.a, tV * .85); }      // vidro trincado perto da pancada
+      //                         // de frente deixa ver o interior; de lado vira espelho do céu`);
   });
 }
 
@@ -173,10 +187,23 @@ export async function makeCars(scene, veh){
     // os dois degraus de perto têm vidro transparente à parte; nos dois de longe o vidro é opaco e vai junto
     const nivel = (nome, d, raiz) => { const no = raiz.getObjectByName(nome); if (!no) return { op: null, vi: null, n: 0 }; const sep = d < 2, op = mk(junta(no, sep ? ['pintura', 'luz', 'resto'] : ['pintura', 'luz', 'resto', 'vidro'], n, m.invertido), mOp), vi = sep ? mk(junta(no, ['vidro'], n, m.invertido), m.tipo === 3 ? mViBus : mVi) : null; if (vi) vi.renderOrder = 3; return { op, vi, n: 0 }; }, niveis = NIVEIS.map((nome, d) => nivel(nome, d, raiz));
     let letreiro = null; const lt = m.letreiro || LETREIRO[m.id]; if (m.tipo === 3 && lt){ const g = new THREE.PlaneGeometry(lt[2], lt[3]); g.rotateY(Math.PI / 2); g.translate(lt[0], lt[1], 0); g.setAttribute('aLin', new THREE.InstancedBufferAttribute(new Float32Array(n), 1)); letreiro = new THREE.InstancedMesh(g, matLetreiro, n); letreiro.frustumCulled = false; letreiro.count = 0; letreiro.userData.part = 'carros'; scene.add(letreiro); }
-    return { info: m, niveis, letreiro, chegaPerto(raizB){ niveis[0] = nivel('perto', 0, raizB); } };
+    // onde acaba a parte de dentro da lanterna traseira (um terço da largura dela): é ali que acende a luz de ré
+    let z0 = 9, z1 = 0; { const g = (niveis[1].op || niveis[0].op).geometry, P = g.attributes.position.array, C = g.attributes.aCls.array; for (let i = 0; i < C.length; i++) if (C[i] === 1 && P[i * 3] < -m.len * .36){ const z = Math.abs(P[i * 3 + 2]); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } }
+    return { info: m, reZ: z1 > 0 ? z0 + (z1 - z0) * .34 : 0, niveis, letreiro, chegaPerto(raizB){ niveis[0] = nivel('perto', 0, raizB); } };
   });
   // o modelo de perto (o mais pesado) chega depois, um por vez; até lá, quem está a menos de 45 m usa o segundo degrau
   const perto = inteiro ? Promise.resolve() : (async () => { for (const m of modelos){ try { const r = await fetch(BASE + m.info.id + '.b.pac'); if (r.ok) m.chegaPerto(await abrePac(r)); } catch (e) { console.warn('Modelo de perto não chegou: ' + m.info.id, e); } await new Promise((ok) => setTimeout(ok, 60)); } })();
+  // ---------- dano permanente: textura dos amassados (todos os carros) e lataria própria dos que estão perto
+  const dadosD = new Float32Array(16 * 4 * Math.max(1, carros.length)), texD = new THREE.DataTexture(dadosD, 16, Math.max(1, carros.length), THREE.RGBAFormat, THREE.FloatType); texD.needsUpdate = true; T_DANO.value = texD; carros.forEach((c, i) => { c.iDano = i; });
+  const vivas = []; let quadroD = 0, obraD = 0;      // vivas: carros com lataria própria montada; obraD: quanto já se trabalhou neste quadro
+  function solta(c){ for (const L of c.cascas || []) if (L) for (const im of [L.op, L.vi]) if (im){ scene.remove(im); im.geometry.dispose(); im.dispose(); } c.cascas = null; const k = vivas.indexOf(c); if (k >= 0) vivas.splice(k, 1); }
+  // devolve true se a lataria própria deste degrau está em dia; monta ou atualiza aos poucos (uma obra por quadro, menos no carro do jogador, que é na hora)
+  function lataria(m, d, c){
+    const v = m.niveis[d]; if (!v.op) return false; if (!c.cascas){ if (vivas.length >= 24) solta(vivas.reduce((a, b) => (b.vistoD || 0) < (a.vistoD || 0) ? b : a)); c.cascas = [null, null]; vivas.push(c); } c.vistoD = quadroD;
+    let L = c.cascas[d]; if (L && L.de !== v.op.geometry){ for (const im of [L.op, L.vi]) if (im){ scene.remove(im); im.geometry.dispose(); im.dispose(); } L = c.cascas[d] = null; }      // o modelo de perto chegou depois: refaz em cima dele
+    if (L && L.feitos === c.golpes.length) return true; if (obraD && !c.din) return !!L; obraD++;
+    if (!L){ const nova = (im0) => { if (!im0) return null; const k = casca(THREE, im0.geometry, m.info), im = new THREE.InstancedMesh(k.g, im0.material, 1); im.setColorAt(0, col); im.frustumCulled = false; im.userData.part = 'carros'; im.renderOrder = im0.renderOrder; im.layers.set(1); im.k = k; scene.add(im); return im; }; L = c.cascas[d] = { op: nova(v.op), vi: nova(v.vi), feitos: 0, de: v.op.geometry }; }
+    for (; L.feitos < c.golpes.length; L.feitos++) for (const im of [L.op, L.vi]) if (im) im.k.aplica(c.golpes, c.golpes[L.feitos]); return true; }
   let motoristas = null; const MB = new THREE.Matrix4();
   const tris = (im) => im ? im.geometry.index.count / 3 : 0;
   return {
@@ -192,11 +219,12 @@ export async function makeCars(scene, veh){
           matriz(c, M); MB.makeTranslation(b[0], b[1], b[2]); M.multiply(MB); for (const im of v) im.setMatrixAt(v.n, M); v.n++; }
         for (const k in motoristas) for (const v of motoristas[k]) for (const im of v){ im.count = v.n; if (v.n) im.instanceMatrix.needsUpdate = true; } }
       for (const m of modelos){ for (const v of m.niveis) v.n = 0; m.nt = 0; }
+      quadroD++; obraD = 0; for (const c of vivas) for (const L of c.cascas) if (L) for (const im of [L.op, L.vi]) if (im) im.visible = false; for (const c of carros) if (c.danoV && c.danoV !== c.danoT){ c.danoT = c.danoV; resumo(c.golpes, dadosD, c.iDano * 64); texD.needsUpdate = true; }
       for (const c of carros){ const m = modelos[c.model]; if (!m.letreiro) continue; matriz(c, M); m.letreiro.setMatrixAt(m.nt, M); m.letreiro.geometry.attributes.aLin.array[m.nt] = (c.linha ?? (c.linha = Math.floor(Math.abs(Math.sin(c.x0 ?? (c.x0 = c.x)) * 9973) % 4))); m.nt++; }
       for (const m of modelos) if (m.letreiro){ m.letreiro.count = m.nt; m.letreiro.instanceMatrix.needsUpdate = true; m.letreiro.geometry.attributes.aLin.needsUpdate = true; }
-      const grava = (im, k, c, e) => { if (!im) return; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = c.brake || c.v < .5 ? 1 : 0; a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 4] = c.fora ? 0 : (c.rod || 0) % 2000; mv.array[k * 4 + 1] = c.steer || 0; mv.array[k * 4 + 2] = c.pitch || 0; mv.array[k * 4 + 3] = e;
-        const r4 = im.geometry.attributes.aRod4, s4 = im.geometry.attributes.aSus4; if (r4){ for (let w = 0; w < 4; w++){ r4.array[k * 4 + w] = c.rod4 ? c.rod4[w] : 0; s4.array[k * 4 + w] = c.sus4 ? c.sus4[w] : 0; } } const dn = im.geometry.attributes.aDano; if (dn){ const dv = c.dano && Number.isFinite(c.dano[0] + c.dano[1] + c.dano[2] + c.dano[3]) && c.dano[3] > .05 ? c.dano : null; for (let w = 0; w < 4; w++) dn.array[k * 4 + w] = dv ? dv[w] : 0; } };
-      const deperto = [], poe = (m, d, c, e) => { const v = m.niveis[d], k = v.n++; grava(v.op, k, c, e); grava(v.vi, k, c, e); };
+      const grava = (im, k, c, e, proprio) => { if (!im) return; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = (c.brake || (c.v < .5 && !c.re) ? 1 : 0) + (c.re ? 2 : 0); a.array[k * 4 + 1] = c.metal; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 4] = c.fora ? 0 : (c.rod || 0) % 2000; mv.array[k * 4 + 1] = c.steer || 0; mv.array[k * 4 + 2] = c.pitch || 0; mv.array[k * 4 + 3] = e;
+        const r4 = im.geometry.attributes.aRod4, s4 = im.geometry.attributes.aSus4; if (r4){ for (let w = 0; w < 4; w++){ r4.array[k * 4 + w] = c.rod4 ? c.rod4[w] : 0; s4.array[k * 4 + w] = c.sus4 ? c.sus4[w] : 0; } } const dn = im.geometry.attributes.aDano; if (dn){ dn.array[k * 4] = c.golpes && c.golpes.length && !proprio ? c.iDano + 1 : 0; dn.array[k * 4 + 1] = lista[c.model].len; dn.array[k * 4 + 2] = lista[c.model].alt; dn.array[k * 4 + 3] = modelos[c.model].reZ; } };
+      const deperto = [], poe = (m, d, c, e) => { if (d < 2 && c.golpes && c.golpes.length && lataria(m, d, c, cam)){ const L = c.cascas[d]; for (const im of [L.op, L.vi]) if (im){ grava(im, 0, c, e, true); im.visible = true; im.count = 1; im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; for (const a of ['aInst', 'aMov', 'aRod4', 'aSus4', 'aDano']) im.geometry.attributes[a].needsUpdate = true; } return; } const v = m.niveis[d], k = v.n++; grava(v.op, k, c, e); grava(v.vi, k, c, e); };
       for (const c of carros){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dist = Math.sqrt(dx * dx + dz * dz + cam.position.y * cam.position.y);
         // e = 0 inteiro. Na ponta do trecho construído o carro se desfaz em pontos (até a avenida ser estendida)
@@ -213,6 +241,6 @@ export async function makeCars(scene, veh){
     },
     // passada do reflexo do chão: nenhum modelo detalhado, todos os carros no modelo leve
 reflexo(dentro){ for (const m of modelos){ if (m.nr === undefined) continue; m.niveis.forEach((v, d) => { const n = d === 2 ? (dentro ? m.nr : v.n) : d === 3 ? v.n : (dentro ? 0 : v.n); if (v.op) v.op.count = n; if (v.vi) v.vi.count = n; }); } },
-    stats(){ const q = [0, 0, 0, 0]; let t = 0; for (const m of modelos) m.niveis.forEach((v, d) => { q[d] += v.n; t += v.n * (tris(v.op) + tris(v.vi)); }); return { perto: q[0], longe: q[1] + q[2] + q[3], degraus: q, tris: Math.round(t) }; },
+    get latarias(){ return vivas; }, stats(){ const q = [0, 0, 0, 0]; let t = 0; for (const m of modelos) m.niveis.forEach((v, d) => { q[d] += v.n; t += v.n * (tris(v.op) + tris(v.vi)); }); return { perto: q[0], longe: q[1] + q[2] + q[3], degraus: q, tris: Math.round(t) }; },
   };
 }

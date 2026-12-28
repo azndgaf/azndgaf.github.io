@@ -1,20 +1,20 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=57';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=57';
-import { makeEnv, MODES } from './env.js?v=57';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=57';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=57';
-import { makeGround } from './ground.js?v=57';
-import { makeAtmosphere } from './atmos.js?v=57';
-import { makeLife } from './life.js?v=57';
-import { fazMotoristas } from './motoristas.js?v=57';
-import { fazVozes } from './vozes.js?v=57';
-import { fazCorpo } from './corpo.js?v=57';
-import { livre as raioLivre, braco, PE } from './camera3.js?v=57';
-import { fazDica } from './dica.js?v=57';
-import { fazDialogo } from './dialogo.js?v=57';
-import { fazDirigir } from './dirigir.js?v=57';
-import { montaRua } from './som_carro.js?v=57';
+import { makeSunShadow } from './shadow.js?v=58';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=58';
+import { makeEnv, MODES } from './env.js?v=58';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=58';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=58';
+import { makeGround } from './ground.js?v=58';
+import { makeAtmosphere } from './atmos.js?v=58';
+import { makeLife } from './life.js?v=58';
+import { fazMotoristas } from './motoristas.js?v=58';
+import { fazVozes } from './vozes.js?v=58';
+import { fazCorpo } from './corpo.js?v=58';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=58';
+import { fazDica } from './dica.js?v=58';
+import { fazDialogo } from './dialogo.js?v=58';
+import { fazDirigir } from './dirigir.js?v=58';
+import { montaRua } from './som_carro.js?v=58';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -223,7 +223,9 @@ function entraNoCarro(c){
 }
 function saiDoCarro(){
   const r = dirigir.sai(); if (!r){ toast('Pare o carro para sair (abaixo de 7 km/h).', 2.5); return false; }
-  P.x = r[0]; P.z = r[1]; collide(P, false); P.y = groundH(P.x, P.z) + EYE; yaw = lastYaw = r[2] - Math.PI / 2; pitch = 0; vel.set(0, 0, 0); roll = 0; $('veloc').style.display = 'none'; return true;
+  // desce no primeiro lugar em que ninguém é empurrado de volta por parede, poste ou banca
+  let ok = null; for (const l of r.lugares){ P.x = l[0]; P.z = l[1]; collide(P, false); if (Math.hypot(P.x - l[0], P.z - l[1]) < .3){ ok = l; break; } } if (!ok){ P.x = r.lugares[0][0]; P.z = r.lugares[0][1]; }
+  P.y = groundH(P.x, P.z) + EYE; yaw = lastYaw = r.rumo - Math.PI / 2; pitch = 0; vel.set(0, 0, 0); roll = 0; $('veloc').style.display = 'none'; return true;
 }
 function teclaF(){
   if (dirigir.dirigindo){ saiDoCarro(); return; }

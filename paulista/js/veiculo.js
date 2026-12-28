@@ -31,12 +31,23 @@ export class MundoV {
     this.J = Jolt; const s = new Jolt.JoltSettings(), f = new Jolt.ObjectLayerPairFilterTable(2); f.EnableCollision(0, 1); f.EnableCollision(1, 1);
     const bp = new Jolt.BroadPhaseLayerInterfaceTable(2, 2); bp.MapObjectToBroadPhaseLayer(0, new Jolt.BroadPhaseLayer(0)); bp.MapObjectToBroadPhaseLayer(1, new Jolt.BroadPhaseLayer(1));
     s.mObjectLayerPairFilter = f; s.mBroadPhaseLayerInterface = bp; s.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(bp, 2, f, 2);
-    this.jolt = new Jolt.JoltInterface(s); Jolt.destroy(s); this.ps = this.jolt.GetPhysicsSystem(); this.bi = this.ps.GetBodyInterface(); this.nEst = 0;
+    this.jolt = new Jolt.JoltInterface(s); Jolt.destroy(s); this.ps = this.jolt.GetPhysicsSystem(); this.bi = this.ps.GetBodyInterface(); this.nEst = 0; this.contatos = []; this.ouvidos = new Map(); this.escuta();
   }
   corpo(shape, x, y, z, yaw, tipo, camada, atrito = .8, q = null){
     const J = this.J, cs = new J.BodyCreationSettings(shape, new J.RVec3(x, y, z), q ? new J.Quat(q[0], q[1], q[2], q[3]) : new J.Quat(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)), tipo, camada); cs.mFriction = atrito; cs.mRestitution = .05;
     const b = this.bi.CreateBody(cs); J.destroy(cs); this.bi.AddBody(b.GetID(), tipo === J.EMotionType_Static ? J.EActivation_DontActivate : J.EActivation_Activate); return b;
   }
+  // escuta os toques dos corpos registrados em ouvidos (número do corpo -> dono): onde encostou, para que lado a chapa é empurrada, e com que velocidade os dois se aproximavam ANTES de o motor resolver a batida
+  escuta(){ const J = this.J; if (!J.ContactListenerJS) return; const L = new J.ContactListenerJS(), num = (b) => b.GetID().GetIndexAndSequenceNumber();
+    const toca = (p1, p2, pm, novo) => { if (!this.ouvidos.size || this.contatos.length > 90) return; const b1 = J.wrapPointer(p1, J.Body), b2 = J.wrapPointer(p2, J.Body), d1 = this.ouvidos.get(num(b1)), d2 = this.ouvidos.get(num(b2)); if (!d1 && !d2) return;
+      const m = J.wrapPointer(pm, J.ContactManifold), nv = m.mWorldSpaceNormal, nx = nv.GetX(), ny = nv.GetY(), nz = nv.GetZ(), n = m.mRelativeContactPointsOn1.size(); let x = 0, y = 0, z = 0, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9; if (!n) return;
+      for (let i = 0; i < n; i++){ const p = m.GetWorldSpaceContactPointOn1(i), a = p.GetX(), b = p.GetY(), c = p.GetZ(); x += a; y += b; z += c; x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); z0 = Math.min(z0, c); z1 = Math.max(z1, c); } x /= n; y /= n; z /= n;
+      const vel = (b) => { const l = b.GetLinearVelocity(), lx = l.GetX(), ly = l.GetY(), lz = l.GetZ(), w = b.GetAngularVelocity(), wx = w.GetX(), wy = w.GetY(), wz = w.GetZ(), c = b.GetCenterOfMassPosition(), rx = x - c.GetX(), ry = y - c.GetY(), rz = z - c.GetZ(); return [lx + wy * rz - wz * ry, ly + wz * rx - wx * rz, lz + wx * ry - wy * rx]; };
+      const v1 = vel(b1), v2 = vel(b2), rx = v1[0] - v2[0], ry = v1[1] - v2[1], rz = v1[2] - v2[2], vn = rx * nx + ry * ny + rz * nz, tx = rx - vn * nx, ty = ry - vn * ny, tz = rz - vn * nz, larg = Math.hypot(x1 - x0, z1 - z0), alt = y1 - y0;      // vn > 0: aproximando
+      if (d1) this.contatos.push({ d: d1, outro: d2 || null, x, y, z, nx: -nx, ny: -ny, nz: -nz, vn, vt: Math.hypot(tx, ty, tz), larg, alt, novo }); if (d2) this.contatos.push({ d: d2, outro: d1 || null, x, y, z, nx, ny, nz, vn, vt: Math.hypot(tx, ty, tz), larg, alt, novo }); };
+    L.OnContactValidate = () => J.ValidateResult_AcceptAllContactsForThisBodyPair; L.OnContactAdded = (a, b, m) => toca(a, b, m, true); L.OnContactPersisted = (a, b, m) => toca(a, b, m, false); L.OnContactRemoved = () => {}; this.ouvinteC = L; this.ps.SetContactListener(L); }
+  ouve(corpo, dono){ this.ouvidos.set(corpo.GetID().GetIndexAndSequenceNumber(), dono); }
+  cala(corpo){ this.ouvidos.delete(corpo.GetID().GetIndexAndSequenceNumber()); }
   // caixa parada alinhada aos eixos: chão, calçada, canteiro, prédio, banca, poste
   estatico(x0, x1, y0, y1, z0, z1, atrito = .8){ const J = this.J; this.nEst++; return this.corpo(new J.BoxShape(new J.Vec3((x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2), Math.min(.05, (y1 - y0) / 4, (x1 - x0) / 4, (z1 - z0) / 4)), (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, 0, J.EMotionType_Static, 0, atrito); }
   // laje elevada (calçada, canteiro) com a guia chanfrada nas bordas pedidas ('x-', 'x+', 'z-', 'z+'): a parte de baixo da guia é reta e os 5 cm de cima são uma rampa de 45 graus, como a quina arredondada da guia de verdade
@@ -130,12 +141,14 @@ export class Carro {
   }
   // teclas W e S como num jogo: W acelera; S freia e, parado, engata a ré; W com o carro indo de ré freia
   comando(w, s, lado, mao, dt){
-    const v = this.v; let frente = 0, freio = 0;
-    if (w && !s){ if (v < -.6){ freio = 1; } else { frente = 1; this.sentido = 1; } }
-    else if (s && !w){ if (v > .6){ freio = 1; } else { frente = -1; this.sentido = -1; } }
-    else if (w && s){ freio = 1; }
+    const v = this.v; let frente = 0, freio = 0; this.queima = false;
+    // trocar de sentido (recado EG 3): freia até parar de verdade, pisa na embreagem por um instante (a marcha entra), e só então puxa
+    const quer = w && !s ? 1 : s && !w ? -1 : 0;
+    if (quer){ if (v * quer < -.25){ freio = 1; this.embreagem = 0; } else if (this.sentido !== quer){ this.embreagem = (this.embreagem || 0) + dt; freio = .5; if (this.embreagem > (this.pesado ? .55 : .24)){ this.sentido = quer; this.embreagem = 0; } } else frente = quer; }
+    else if (w && s){ // as duas teclas, parado: queima pneu, mas só em carro com força para isso (mais de 85 cv por tonelada)
+      if (Math.abs(v) < 2.2 && this.sentido === 1 && !this.pesado && this.F.cv / this.F.massa > .085){ frente = 1; mao = true; this.queima = true; } else freio = 1; }
     // o pedal desce aos poucos: um toque freia leve, segurar freia tudo em cerca de 0,7 s
-    this.pedal = freio ? Math.min(1, Math.max(.35, (this.pedal || 0) + dt * 3.2)) : 0;
+    this.pedal = freio ? Math.min(freio, Math.max(.35, (this.pedal || 0) + dt * 3.2)) : 0;
     this.entrada(frente, lado, freio ? this.pedal : 0, mao, dt);
   }
   // escorregamento da roda i: longitudinal (0 rolando, 1 travada ou patinando) e deriva em graus, pela velocidade do ponto da roda no chão
@@ -154,5 +167,5 @@ export class Carro {
   poe(x, y, z, yaw){ const J = this.J, p = new J.RVec3(x, y, z), q = new J.Quat(0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)), z0 = new J.Vec3(0, 0, 0); this.m.bi.SetPositionAndRotation(this.corpo.GetID(), p, q, J.EActivation_Activate); this.m.bi.SetLinearAndAngularVelocity(this.corpo.GetID(), z0, z0); J.destroy(p); J.destroy(q); J.destroy(z0); }
   // tranco para desentalar: empurra para a frente (ou para trás) e um pouco para cima
   tranco(sentido){ const q = this.corpo.GetRotation(), f = q.RotateAxisX(), k = this.F.massa; this.tmp.Set(f.GetX() * k * 1.6 * sentido, k * 1.3, f.GetZ() * k * 1.6 * sentido); this.corpo.AddImpulse(this.tmp); this.m.bi.ActivateBody(this.corpo.GetID()); }
-  tira(){ const m = this.m; m.ps.RemoveStepListener(this.ouvinte); m.ps.RemoveConstraint(this.vc); m.bi.RemoveBody(this.corpo.GetID()); m.bi.DestroyBody(this.corpo.GetID()); }
+  tira(){ const m = this.m; m.cala(this.corpo); m.ps.RemoveStepListener(this.ouvinte); m.ps.RemoveConstraint(this.vc); m.bi.RemoveBody(this.corpo.GetID()); m.bi.DestroyBody(this.corpo.GetID()); }
 }
