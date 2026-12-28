@@ -7,7 +7,7 @@ def pega(u):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
         except Exception as e: print('  falhou',u[:110],e); time.sleep(12*(i+1))
 def commons(q,lic_='unrestricted'):
-    u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrnamespace=6,gsrlimit=30,gsrsearch=q+' filetype:bitmap haslicense:'+lic_',prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=400))
+    u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrnamespace=6,gsrlimit=30,gsrsearch=q+' filetype:bitmap haslicense:'+lic_,prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=400))
     d=pega(u); o=[]
     for p in (json.loads(d).get('query',{}).get('pages',{}) if d else {}).values():
         i=p['imageinfo'][0]; m=i.get('extmetadata',{}); lic=m.get('LicenseShortName',{}).get('value','')
