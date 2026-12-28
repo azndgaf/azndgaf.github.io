@@ -115,7 +115,7 @@ export function makeLife(scene, GU, atmos){
     if (c.tem(3)) for (const im of [busBody, busTop, busDark, busWin, busSign]) im.visible = false; if (c.tem(4)) for (const im of [motoBody, motoL]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
   const qRumo = new THREE.Quaternion(), eixoY = new THREE.Vector3(0, 1, 0); let tMuda = 0;
   // durante a mudança de faixa o carro aponta para onde vai (c.rumo); fora dela, reto
-  const matCar = (c, m) => c.fis ? m.copy(c.fis) : m.compose(v3.set(c.x, 0, c.z), c.rumo ? qRumo.setFromAxisAngle(eixoY, (c.dir > 0 ? 0 : Math.PI) + c.rumo) : (c.dir > 0 ? q0 : q1), one);
+  const eixoZ = new THREE.Vector3(0, 0, 1), qLad = new THREE.Quaternion(), noChao = (x, z) => Math.min(0, groundH(x, z)), matCar = (c, m) => { if (c.fis) return m.copy(c.fis); const g = (c.dir > 0 ? 0 : Math.PI) + (c.rumo || 0), q = c.rumo ? qRumo.setFromAxisAngle(eixoY, g) : (c.dir > 0 ? q0 : q1); if (Math.abs(c.z) < 22) return m.compose(v3.set(c.x, 0, c.z), q, one); const e = c.len * .3, ux = Math.cos(g) * e, uz = -Math.sin(g) * e, a = noChao(c.x + ux, c.z + uz), b = noChao(c.x - ux, c.z - uz); if (!a && !b) return m.compose(v3.set(c.x, 0, c.z), q, one); return m.compose(v3.set(c.x, (a + b) / 2, c.z), qLad.setFromAxisAngle(eixoY, g).multiply(qTomb.setFromAxisAngle(eixoZ, Math.atan2(a - b, 2 * e))), one); }, qTomb = new THREE.Quaternion();
   let desvios = 0;
   const meiaLat = (o) => Math.abs(o.uz || 0) * o.len / 2 + Math.abs(o.ux === undefined ? 1 : o.ux) * .92;      // meia largura que o carro parado ocupa atravessado na pista
   function updateVehicles(dt, ph, cam){
