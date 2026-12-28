@@ -11,8 +11,9 @@ export const JEITOS = [
   { id: 'porta_destrancada', quem: 'vazio', t: 2.2, crime: 'furto_carro', precisa: 'aberto' }, { id: 'quebra_o_vidro', quem: 'vazio', t: 3.6, crime: 'furto_carro', barulho: 22 }, { id: 'chave_no_contato', quem: 'vazio', t: 2.0, crime: 'furto_carro', precisa: 'chave' }, { id: 'pega_a_chave', quem: 'vazio', t: 2.6, crime: 'furto_carro', precisa: 'dono_perto' }, { id: 'forca_a_porta', quem: 'vazio', t: 6.5, crime: 'furto_carro', barulho: 8 },
   { id: 'moto_derruba', quem: 'ocupado', moto: true, t: 2.2, crime: 'roubo_carro', susto: .6 }, { id: 'moto_puxa_pelo_colete', quem: 'ocupado', moto: true, t: 2.5, crime: 'roubo_carro', susto: .55 }, { id: 'moto_manda_descer', quem: 'ocupado', moto: true, t: 3.0, crime: 'roubo_carro', susto: .4 }, { id: 'moto_aponta', quem: 'ocupado', moto: true, t: 2.6, crime: 'roubo_carro', susto: .9, arma: true }, { id: 'moto_parada', quem: 'vazio', moto: true, t: 2.4, crime: 'furto_carro' } ];
 
-// valor de jogo: pela idade, raridade e potência do catálogo e pelo estado do carro agora (0 a 1)
-export function valor(m, estado = 1, ano = 2026){ const id = Math.max(0, ano - (m.ano || 2015)), novo = 18000 + (m.cv || 90) * 520, v = novo * Math.max(.1, Math.exp(-id * .085)); const classico = id > 28 && (m.raridade || 1) >= 3 ? 1 + (m.raridade - 2) * .9 : 1; return Math.round(v * classico * (.25 + .75 * lim(estado, 0, 1)) / 100) * 100; }
+// valor estimado: pela idade, raridade e potência do catálogo e pelo estado do carro agora (0 a 1). A curva foi acertada por dois carros da FIPE de dez/2026
+// (Um 2005: 16.765; Tor Quintal 2010: 26.203). Quem tiver preço próprio em campo/economia/precos.json usa precoCarro() de dinheiro.js.
+export function valor(m, estado = 1, ano = 2026){ const id = Math.max(0, ano - (m.ano || 2015)), novo = 18000 + (m.cv || 90) * 520, v = novo * Math.max(.1, Math.exp(-id * .0535)); const classico = id > 28 && (m.raridade || 1) >= 3 ? 1 + (m.raridade - 2) * .9 : 1; return Math.round(v * classico * (.25 + .75 * lim(estado, 0, 1)) / 100) * 100; }
 
 export function criaRoubo({ semente = 21, desmanches = DESMANCHES } = {}){
   const r = criaSorte(semente), fila = criaFila(), carros = new Map(); let t = 0; const est = { tentou: 0, levou: 0, recusou: 0, reagiu: 0, fugiu: 0, alarme: 0, rastreado: 0 };
