@@ -1,6 +1,6 @@
 # Catálogo de carros autorais, lote 1 de 150 (50 carros)
 
-**10 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
+**20 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
 
 ## Eixos e unidades
 - Silhueta: milímetros, **origem no centro do eixo dianteiro e no chão**; x positivo para a frente, negativo para trás; z para cima.
@@ -50,3 +50,13 @@
 | 8 | Kaassouffle Druida | 2008 | 2 | 540.119 | estimado |
 | 9 | Vau Balada | 2005 | 2 | 536.890 | medido |
 | 10 | Vau Cadê | 1999 | 2 | 429.317 | medido |
+| 11 | Doppelgänger Fuchs | 2009 | 1 | 485.612 | estimado |
+| 12 | Kaassouffle Bijuteria | 2014 | 1 | 508.054 | estimado |
+| 13 | Myownnight 420 | 2014 | 1 | 423.966 | medido |
+| 14 | Méquetrèfe Chinelo | 2010 | 2 | 209.092 | medido |
+| 15 | Doppelgänger Fofoca | 1974 | 3 | 680.061 | estimado |
+| 16 | Doppelgänger Trambolho | 1995 | 2 | 383.549 | medido |
+| 17 | Doppelgänger Taguatinga | 1977 | 3 | 239.441 | medido |
+| 18 | Kaassouffle Chaveco | 1990 | 3 | 189.939 | medido |
+| 19 | Kaassouffle Tarumã | 1989 | 3 | 354.090 | medido |
+| 20 | Kaassouffle Recruta | 1993 | 3 | 151.503 | medido |
