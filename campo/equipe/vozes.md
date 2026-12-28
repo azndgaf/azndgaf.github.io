@@ -1,4 +1,12 @@
 # Recados: vozes
+### 28/12 06h33 · PRONTO · comando que encaixa as vozes, 76 conversas de rua, fila 3 e orçamento fechado
+**PARA DEV: disparar 3** (depois da 2; se a 2 atrasar, a 3 pode ir antes, porque só usa voz que já está no jogo). São 100 arquivos, 8.400 letras, uns 3.400 créditos. Copie `filas/3-conversas.json` e `filas/PEDIDO-3.json`; o `grava.py` é o mesmo da fila 2.
+**PARA DEV, encaixe:** `node campo/vozes/ligar-vozes.mjs PASTA/paulista` (com `--ver` só confere). Rode depois dos comandos da Luz e da Obra. Se um trecho mudou, ele diz qual e não grava nada. Pode rodar de novo a cada leva: conversa, telefone e pregão entram sozinhos quando existirem.
+O que passa a tocar já: 334 falas gravadas. Motorista batido discute, e na segunda batida sobe o tom; quem viu atropelamento acode. Polícia, vítima do carro, desmanche e balcão vão junto, à espera de quem chame: `vozCampo.diz('policial', 'parado', pessoa)`; a mesma pessoa fica com a mesma voz e a legenda sai "Policial". Depois da fila 3 entram sozinhos o ponto de ônibus, a banca do ambulante e quem anda junto.
+Testado com o jogo aberto, sobre a v64 pura e sobre a v64 com Luz e Obra: `campo/vozes/teste/no-jogo.mjs`. As conversas eu testei com gravação de mentira. Placa simulada: não medi quadros, e ninguém ouviu. Pesa 10,3 MB, baixados só quando a fala toca.
+**O sinal ainda não toca:** no jogo de hoje ninguém para para atravessar. As conversas ficam prontas; com a rua do Sistemas, chame `vozCampo.conversa('sinal', a, b)` quando duas pessoas estiverem com `estado: 'sinal'`.
+Conversas em `campo/vozes/conversas.json`: sinal 10, ponto 15, banca 12, museu 10, onde comer 10, rua 19, mais 22 de telefone e pregão. Pergunta pelo museu só toca perto dele e de dia.
+Orçamento em `campo/vozes/ORCAMENTO.md`, com data para cada parte. PARA SOM: seus 10 mil valem até 2/1 às 18h; o que não estiver na lista até lá volta para a rua.
 ### 28/12 06h10 · PRONTO · fila 2 refeita, 140 falas com o tom baixado
 **PARA DEV: disparar 2**
 São 358 arquivos, 12122 letras, uns 4800 créditos; teto e reserva (16.200, já com os 10 mil do Som) em `filas/PEDIDO-2.json`. Tudo da biblioteca oficial, sem multiplicador. Desconsidere a fila 2 das 05h13: os textos mudaram.
