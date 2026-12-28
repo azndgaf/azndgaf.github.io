@@ -3,7 +3,7 @@
 (() => {
   const V = window.__prova, H = Math.hypot, G = V.groundH, lim = (x, a, b) => Math.max(a, Math.min(b, x));
   const CORPO = .20, OMBRO = .22, ALTO = 1.75;            // tronco de adulto como cilindro: 40 cm. É menor que o ombro a ombro (46 cm), então a medida perdoa braço
-  const S = window.__olho = { pares: {}, t: 0, quadros: 0, cena: '', hz: 60, malha: null, abertos: new Map(), ligado: true, calma: 0 };
+  const S = window.__olho = { pares: {}, t: 0, quadros: 0, cena: '', hz: 60, malha: null, abertos: new Map(), ligado: true, calma: 0, andou: {} };
   const novo = () => ({ n: 0, cruza: 0, t: 0, quadros: 0, pior: 0, casos: [], hz: {} });
   // um contato: abre, vai anotando o pior, e fecha quando some. Atravessou = entrou por um lado e saiu pelo outro, no referencial da coisa
   function nota(par, chave, pen, x, y, z, o){ if (!(pen > .003)) return; const k = par + '|' + chave; let c = S.abertos.get(k); if (!c){ c = { par, nasceu: S.t < S.calma, pior: 0, t: 0, q: 0, ini: o.l, ...o }; S.abertos.set(k, c); } c.q++; c.t += S.dt; c.visto = S.quadros; c.fim = o.l; if (pen > c.pior){ c.pior = pen; c.x = x; c.y = y; c.z = z; c.v = o.v; } }
@@ -22,7 +22,7 @@
   const contraCaixas = (par, chave, x, z, r, y0, y1, folga, v, que = '') => { for (const b of caixas(x, z)){ if ((b[5] || 0) > y1 || b[4] < y0 + .1 || b[6]) continue; const [a, c] = daCaixa(b, x, z), m = meioC(b), sd = sdRet(a, c, m[0] - folga, m[1] - folga), pen = r - sd; if (pen > .003) nota(par, chave + '|' + b[0] + ',' + b[2], pen, x, y0, z, { l: [a, c], meio: m, que: que + nomeB(b), v }); } };
   // ---- pessoas em pé perto do ponto de interesse
   let antes = null; const vel = new Map();
-  S.mede = (dt) => { S.dt = dt; S.t += dt; S.quadros++; if (!S.ligado) return; const P = V.P, D = V.dirigir, dirige = D.dirigindo, y0 = G(P.x, P.z), jv = antes ? H(P.x - antes[0], P.z - antes[1]) / dt : 0, carros = [], fx = P.x, fz = P.z;
+  S.mede = (dt) => { S.dt = dt; S.t += dt; S.quadros++; { const u = V.tempoDoJogo; if (u !== undefined){ if (S.uAnt !== undefined && u === S.uAnt) S.pulados = (S.pulados || 0) + 1; S.uAnt = u; } } if (!S.ligado) return; const P = V.P, D = V.dirigir, dirige = D.dirigindo, y0 = G(P.x, P.z), jv = antes ? H(P.x - antes[0], P.z - antes[1]) / dt : 0, carros = [], fx = P.x, fz = P.z;
     for (const c of V.life.vehicles){ if (Math.abs(c.x - fx) > 70 || Math.abs(c.z - fz) > 70) continue; const r = ret(c); if (r && r.y > -40) carros.push(r); }
     const gente = []; const nG = Math.min(V.life.peds.length, V.life.pessoasNaRua || 1e9); for (let i = 0; i < nG; i++){ const p = V.life.peds[i]; if (p.fora || p.caiT > 0 || p.cai > .3 || Math.abs(p.x - fx) > 45 || Math.abs(p.z - fz) > 45) continue; const o = vel.get(i), d = o ? H(p.x - o[0], p.z - o[1]) / dt : 0; vel.set(i, [p.x, p.z, d > 12 ? 0 : o ? o[2] + (d - o[2]) * Math.min(1, dt * 6) : 0]); if (o && d > 12 && / a pé|padaria|casa/.test(S.cena) && S.t > S.calma + 2 && H(p.x - P.x, p.z - P.z) < 30) nota('pessoa × mundo (aparece de repente perto)', i, d * dt, p.x, 0, p.z, { que: 'salto em um quadro' }); gente.push([p, i]); }
     if (!dirige && !V.fly){ // ---- o jogador a pé
@@ -37,7 +37,7 @@
         if (S.dentro) S.dentro(P, jv, nota); if (S.malha) contraMalha(P.x, P.z, y0, jv); }
       // pé no chão: a câmera mora a EYE do chão; o corpo de primeira pessoa segue ela
       const eye = 1.6; if (!teleporte && Math.abs(P.y - y0 - eye) > .02) nota('jogador × chão (degrau e ladeira)', 'chao', Math.abs(P.y - y0 - eye), P.x, y0, P.z, { que: P.y - y0 - eye < 0 ? 'pé dentro do chão' : 'pé no ar', v: jv });
-    } antes = [P.x, P.z];
+    } if (!dirige && antes && jv < 12) S.andou[S.cena] = (S.andou[S.cena] || 0) + jv * dt; antes = [P.x, P.z];
     // ---- pessoa contra o resto
     const cel = new Map(); for (const g of gente){ const k = Math.floor(g[0].x) * 1000 + Math.floor(g[0].z); let l = cel.get(k); if (!l) cel.set(k, l = []); l.push(g); }
     for (const [p, i] of gente){ const kx = Math.floor(p.x), kz = Math.floor(p.z), v = vel.get(i)[2], pose = p.gente?.pose, senta = pose === 'sentado' || pose === 'encostado'; for (let a = 0; a < 2; a++) for (let b = a ? -1 : 0; b < 2; b++) for (const [q, j] of cel.get((kx + a) * 1000 + kz + b) || []){ if (!a && !b && j <= i) continue; const d = H(p.x - q.x, p.z - q.z), pen = 2 * CORPO - d; if (pen > .003) nota('pessoa × pessoa', i * 1000 + j, pen, p.x, 0, p.z, { l: [p.x - q.x, p.z - q.z], meio: [.12, .12], que: (v > .3 ? 'andando' : 'parada') + ' com ' + (vel.get(j)[2] > .3 ? 'andando' : 'parada'), v }); }

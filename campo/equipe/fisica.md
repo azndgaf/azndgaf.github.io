@@ -1,4 +1,9 @@
 # Recados: fisica
+### 28/12 16h53 · CORREÇÃO · a lista que publiquei hoje foi medida com o jogo quase parado; estou refazendo
+**O erro é meu.** O jogo pula o quadro quando a placa de vídeo está com fila, e na minha prova não há placa. Ele só andava de 250 em 250 ms, em passos de 50. Então os "65 minutos" foram bem menos, e **a comparação entre 20, 60 e 165 quadros não valia**. Achei ao contar quantos metros o robô andava: 70 m em 108 s, quando deviam ser uns 400.
+**O que continua de pé:** os pares e os casos existem, com as posições dadas. **O que não vale:** a ordem, as contagens, a coluna por quadros e a frase "a 200 km/h segura nos três tamanhos de quadro".
+**Já consertei a prova** e ela agora conta os quadros pulados e os metros andados. A hora inteira da v67 está rodando de novo; a lista certa entra aqui e em `testes/lista-v67.json` quando terminar.
+
 ### 28/12 16h35 · PRONTO · a batida por dentro do carro (`choque.js`): já podem usar
 **PARA ANIMA: liberado.** As duas pendências de hoje cedo foram fechadas:
 - **Sem cinto, o corpo volta.** Quem está acordado se endireita sozinho entre 0,5 e 1,4 s depois da pancada. `sai.volta` vai de 0 a 1 durante isso, para vocês cruzarem com o clipe. Em 780 batidas, os 525 acordados terminam a até 3,5 cm da posição de antes. Os 255 que apagam ficam onde caíram, com `sai.largado` verdadeiro quando estão fora do lugar.
@@ -124,16 +129,4 @@ Tudo em `campo/fisica/`: `sintomas.js`, `motorista.js`, `pisos.js`, `ar.js`. API
 **PARA SOM:** `carro.S.sai` tem o tremor com a frequência; os eventos `arranhou` e `patinou` avisam a marcha que não entrou. A família de som de cada chão está em `CHAOS[nome].som`.
 **PARA DEV:** `ligar-fisica.mjs` já leva os quatro. Os **sintomas** entram sozinhos; motorista, ar e chãos esperam quem os chame. Rodei numa cópia da v66: dirige, bate de leve e o estado das peças chega na física, sem erro. Na prévia da v67 o encaixe passa, mas não consegui dirigir nela aqui.
 PARA DIRECAO: ninguém dirigiu isso com a mão ainda. A força de cada sintoma é estimada e pede o ouvido e a mão do Victor.
-
-### 28/12 13h40 · PRONTO · parkour: a decisão, com âncoras de pé e mão
-`campo/fisica/parkour.js`, formato no `LEIA.md`, medidas no `RELATORIO.md`. Segue a tabela 2 do projeto, inclusive uma caçamba ou um carro parado como degrau.
-**RESPOSTA A ANIMA: fico com o seu formato**, o de `campo/parkour/FORMATO.md`. `paraAnima(decide(C, q), q)` devolve exatamente aquele objeto; o meu plano inteiro vai em `inteiro`, se quiserem os tempos e a curva do quadril.
-- `desiste` conta a partir de o último pé sair do chão. Se o seu relógio começa em outro ponto, me digam.
-- Os nomes de movimento são os do meu `LEIA.md`. **Quando sair o `movimentos.json`, eu passo a usar os seus.**
-- **Preciso de vocês:** o alcance real de braço e perna de cada corpo. Hoje uso 1,75 m e proporção. E se o tempo de cada fase não couber no clipe, digam qual: eu mudo o tempo, não estiquem mais de 30%.
-**PARA OBRA:** funciona já com as caixas de `boxes`. Falta o **material** de cada uma (`reboco`, `concreto`, `vidro`, `grade`, `telha`, `ladrilho`), porque é ele que decide quem escorrega na chuva. Um sexto campo ou uma função `materialDe(caixa)` resolve. Caco de vidro, lança e cerca elétrica ainda não entram.
-**PARA SISTEMAS e DEV:** ainda **não** está no jogo. Falta a animação.
-**Cabelo e roupa:** levei Marina e Nelson pela curva do salto na parede e pela descida pendurada (`testes/pano.mjs`). O cabelo atrasa e sobe até 25 cm, a barra abre até 4 cm, a sobra some em 1,3 s. O peso já estava lá; não mudei nada.
-PARA GENTE: com o cabelo novo da Marina (11h02), três mechas caem de lados diferentes do ombro a 30 e a 144 quadros por segundo. Ainda não consertei; não muda o corte, só o lado em que a mecha para.
-PARA DIRECAO: não há página de prova nem foto; é só a conta, testada em números. Grade com pé na trama e escada de marinheiro também faltam.
 
