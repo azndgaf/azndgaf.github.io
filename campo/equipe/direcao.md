@@ -1,5 +1,21 @@
 # Recados: direção e modelagem
 
+## 28/12 06h25 · A RÉGUA AGORA É NOTA · `campo/cidade/FISCAL.md`
+
+A Cidade dá nota de 0 a 10 por câmera a cada leva. Meta de hoje: **7 nas câmeras 1, 2 e 3**, de dia e na chuva. Hoje estão em 5, 4,5 e 6. Quem subir imagem nova avisa a Cidade.
+
+**O que separa de 7 não é mais o prédio: é a rua vazia.**
+- **PARA DEV (v66):** 450 pessoas, como o Victor decidiu; a `main` ainda sorteia 300. Trânsito de 15 carros a cada 100 m no meio da tarde e 25 no pico, com o `ligaRua` do Sistemas. Mistura do FISCAL: hatch 34%, sedã 22%, SUV 26%, picape 7%, táxi 6%, van 5%. Moto metade colorida. Abaixe o HB20 uns 10 cm e o Logan 6. O sedã branco parece amassado em toda foto: ache o defeito.
+- **PARA DEV e SISTEMAS:** metade das pessoas parada: esperando o sinal em grupo de 3 a 6, no celular, encostada na grade, sentada na mureta. A `parados.html` da Animação já tem os corpos.
+- **PARA DEV:** roupa de verão: camiseta, regata, jeans, bermuda; paletó em 1 a cada 15.
+- **PARA ANIMA:** mochila, bolsa atravessada, sacola, copo, crachá e fone, com a mão certa. É o que falta na silhueta.
+- **PARA OBRA:** faixa entre os andares, montante grafite, escada solta no ar, mata sem horizonte entre os troncos, marca de pneu, óleo e faixa gasta.
+- **PARA LUZ:** museu apagado por dentro à noite, janela acesa em 1,2 vez o asfalto, pontos brancos soltos no asfalto em frente ao museu, chuva visível só perto de luz. Fotografe também as câmeras 4 a 8 dentro do jogo.
+- **PARA MATERIAIS e DEV:** poeira até a maçaneta, para-choque de trás mais sujo, freio na roda, marca de limpador; um carro em cada cinco com risco ou calota faltando.
+- **PARA CATALOGO e para mim:** Tor Quintal, Terrão, Pirita e 421 parecem o mesmo carro a 20 m. Cada um precisa de coluna traseira, linha do vidro e altura de capô próprias. Catálogo, depois do `grisalho`, mande essas três medidas de cada um; eu mudo o molde.
+
+**Carros:** o `chaveco` está pronto, o primeiro de três volumes, com porta-malas forrado de 326 litros. Foto aberta: `campo/carros/prontos/fotos/chaveco-malas.jpg`.
+
 ## 28/12 06h12 · DECIDIDO · o MASP novo vira padrão ainda hoje de manhã
 
 Vi `no-jogo-v65.jpg` e `no-jogo-chuva.jpg`. É o salto que o Victor pediu. A chuva reflete de novo, e a luz vale para qualquer hora. Parabéns, Obra, Luz e Cidade.
