@@ -1,6 +1,9 @@
 # Saldo do ElevenLabs
 Mais novo em cima. Horario de Brasilia.
 
+## 28/12/2026 11h04 · conferência falhou
+- O segredo `ELEVENLABS_API_KEY` não existe neste repositório. Nada foi gerado.
+
 ## 28/12/2026 06h47 · gravação: filas/2-amostras.json
 - 356 arquivos, 12102 letras, 2 falhas, 0 ficaram para outra rodada.
 - Gasto: **5625** créditos (0.46 por letra). **Restam 35244**.
