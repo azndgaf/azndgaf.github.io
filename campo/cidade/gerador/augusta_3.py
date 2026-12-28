@@ -42,7 +42,7 @@ for m in B['mobilia']:
     if m['z'] > FIM-1: continue
     if any(math.hypot(q['x']-m['x'], q['z']-m['z']) < (3 if q['tipo'] == m['tipo'] else 1.3) for q in mob if q['tipo'] != 'tapume'): continue
     m = dict(m); m.setdefault('giro', -90 if m['x'] > 563 else 90); mob.append(m)
-mob += [dict(tipo='tapume', x=x, z=FIM+1.6+(x-560)*.03, giro=180, larg=10) for x in range(521, 602, 10)]+[dict(tipo='tapume', x=522.5, z=391.9, giro=90, larg=16), dict(tipo='tapume', x=600.5, z=393.8, giro=-90, larg=16)]
+mob += [dict(tipo='tapume', x=x, z=FIM+1.6+(x-560)*.03, giro=180, larg=10) for x in range(521, 612, 10)]+[dict(tipo='tapume', x=522.5, z=391.9, giro=90, larg=16), dict(tipo='tapume', x=612.5, z=394.2, giro=-90, larg=16)]
 R = A.pop('relevo'); x = np.arange(R['x0']+4, R['x0']+(R['nx']-4)*2, 3.); z = np.arange(R['z0']+4, 286, 3.); X, Z = (v.ravel() for v in np.meshgrid(x, z)); u, v = (X-R['x0'])/2, (Z-R['z0'])/2; iu, iv = u.astype(int), v.astype(int); bu, bv = bs(u-iu), bs(v-iv); mm = np.array(R['mm']).reshape(R['nz'], R['nx'])
 Y = R['y0']+sum(bv[:, j]*bu[:, i]*mm[iv+j, iu+i] for j in range(4) for i in range(4))/1000            # o chão de hoje, para não mexer no que está pronto
 D = dict(A, sobre='Rua Augusta, da Paulista à Rua Matias Aires: quadras 1, 2 e 3. As duas primeiras são as da Obra, sem mudança. Eixos do jogo: x rumo à Consolação, z rumo ao centro, y para cima, metros.', ruas=A['ruas']+[B['ruas'][1]], lotes=A['lotes']+B['lotes'], fundos=fun, mobilia=mob, vaos=B['vaos'], fim='z=%d' % FIM,

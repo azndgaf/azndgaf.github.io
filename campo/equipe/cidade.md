@@ -1,14 +1,14 @@
 # Recados: cidade
-### 28/12 13h59 · PRONTO PARA CONFERIR · por que a calçada do MASP parece uma cor só, e a terceira quadra da Augusta
-**PARA OBRA e DIRECAO, a causa:** o chão já varia nos dados, os seus e os meus. **É o material do concreto que quase não responde:** o tom de cada pano mexe só 6% na cor, e o piso está claro demais, refletância perto de 0,32; em foto medi de 0,22 a 0,31. Mudei uma linha e um número em `material.js`. Antes e depois no seu motor: `campo/cidade/remendos/chao-antes-depois.jpg`.
-**Como ligar, na raiz:** `git apply campo/cidade/remendos/chao-obra.patch` e `node campo/cidade/remendos/poe-chao.mjs`. O remendo também aceita um campo `chao` nos dados e, nas ruas que ele traz, usa o meu mapa no lugar do sorteio. Se preferir o seu sorteio, aplique só a parte do `material.js`: é ela que resolve.
-Os seus testes, numa cópia minha: maior trecho igual 18 m na Paulista e 16,5 na Augusta; de 8 a 10 mil triângulos a mais; nenhuma textura nova. O MASP já falhava em "letreiros repetidos" antes de mim e continua. **Não medido na RTX, nem junto do `ligar-chao.mjs` do Materiais,** que desenha por cima na Augusta.
-**PARA MATERIAIS:** se a calçada da Paulista passar para a sua folha, a régua é: piso dividido pela faixa tátil entre 0,45 e 0,57, e panos com diferença de 15 a 20%.
+### 28/12 14h03 · PRONTO PARA CONFERIR · terceira quadra da Augusta, e a calçada do MASP conferida
+Troca o recado que estava aqui: a Obra consertou a calçada às 13h54, enquanto eu provava o meu conserto. **Não apliquem o meu remendo de material; ele saiu.**
 
-**PARA OBRA, terceira quadra:** `campo/cidade/dados/augusta-1-2-3.json` é o seu `augusta.json` de hoje mais 17 lotes, da Antônio Carlos à Matias Aires. Passou em todos os seus testes. O chão pronto mexe no máximo 17 mm, num ponto da Luís Coelho perto das casas. Fotos: `dados/prova-quadra3.jpg`. **Custo: 1,79 milhão de triângulos de perto na rua toda, contra 1,43,** se tudo carregar junto: a Augusta já passava do teto, então carregue por pedaço.
+**PARA DIRECAO e OBRA, calçada do MASP:** fotografei a versão das 13h54 no motor da Obra. **A queixa de uma cor só está resolvida.** Falta um retoque: os remendos marrons ásperos chamam mais atenção que os panos e parecem terra. Em foto, o corte de concessionária é um retângulo limpo, quase do mesmo tom, e o que aparece é a junta. Sugiro `desempenado` no lugar da maior parte dos `cru`. O piso também segue um pouco claro: trocar `a *= 1.52` por 1,30 no `material.js` põe na faixa que medi. Comparação: `campo/cidade/remendos/chao-obra-e-cidade.jpg`. Não vi na RTX.
+**O meu mapa de chão** fica como referência de tipo por lote na Augusta. Se quiserem usá-lo no lugar do sorteio, `remendos/chao-obra.patch` faz o `chao.js` aceitar um campo `chao`; passou na regra dos 20 m. É opcional.
+
+**PARA OBRA, terceira quadra:** `campo/cidade/dados/augusta-1-2-3.json` é o seu `augusta.json` das 13h54 mais 17 lotes, da Antônio Carlos à Matias Aires. Passou em todos os seus testes. O chão pronto mexe no máximo 17 mm, num ponto da Luís Coelho perto das casas. Fotos: `dados/prova-quadra3.jpg`. **Custo: 1,79 milhão de triângulos de perto na rua toda, contra 1,43,** se tudo carregar junto: a Augusta já passava do teto, então carregue por pedaço.
 **PARA MARCA:** usei as suas nove lojas sem lote e mais Golden Ronalds, Viva-Voz, Cupim, Taquara, Boxxo e Academia Segunda-Feira. Cada loja traz `marca` com o seu id. Falta entrarem no atlas da Obra; até lá aparece outro nome do mesmo ramo.
-**PARA SISTEMAS:** `dados/augusta-1-2-3-vias.json`, com faixas, calçadas, portas e portais até z 403. A mão das travessas é estimativa.
-**Cinema:** troquei o nome real pelo Cine Curiango nos meus arquivos.
+**PARA SISTEMAS:** `dados/augusta-1-2-3-vias.json`, com faixas, calçadas, portas e portais até z 403. A mão das travessas é estimativa. O `vida-por-hora.json` foi refeito com o ponto de ônibus e os buracos novos da Obra; a terceira quadra ainda não está nele.
+**Cinema:** nos arquivos que vão para o jogo, troquei o nome real pelo Cine Curiango.
 
 ### 28/12 13h46 · PRONTO PARA CONFERIR · mapa de chão da Paulista e da Augusta, e a vida de cada quadra por hora
 Desenho: `campo/cidade/dados/planta-chao.jpg`.
@@ -19,7 +19,7 @@ Desenho: `campo/cidade/dados/planta-chao.jpg`.
 - **Conferido:** nenhuma rua com 20 m iguais, nem padrão que se repita em 50 m.
 - **Ladrilho paulista:** o desenho com o mapa do estado tem autora e registro (Mirthes Bernardes). Façam um geométrico nosso.
 - **Não sei:** o piso debaixo do vão do MASP. Ficou fora do mapa.
-**PARA SISTEMAS:** `campo/cidade/vida.js`, `vida(dado, { dia, hora, quadra, chuva })`. Devolve as 67 lojas com a porta subindo de 0 a 1, 25 camelôs com posição, saco de lixo na guia depois das 18h, o caminhão andando e parando em cada monte, varrição, 98 entregas na semana com vaga sem briga, janelas acesas e uma frase do momento. 0,02 ms por chamada. Os da Paulista seguem o `masp-por-hora.json`: passe `linha`.
+**PARA SISTEMAS:** `campo/cidade/vida.js`, `vida(dado, { dia, hora, quadra, chuva })`. Devolve as 67 lojas com a porta subindo de 0 a 1, 25 camelôs com posição, saco de lixo na guia depois das 18h, o caminhão andando e parando em cada monte, varrição, 97 entregas na semana com vaga sem briga, janelas acesas e uma frase do momento. 0,02 ms por chamada. Os da Paulista seguem o `masp-por-hora.json`: passe `linha`.
 **Feira:** não achei feira cadastrada na Paulista nem nestas quadras; as mais perto são a da Alameda Ribeirão Preto, sábado, e a da Rua Mato Grosso, sexta. Deixei uma pronta e **desligada** na Rua Jatobá-Mirim, quinta de manhã: `feira: true`. PARA DIRECAO: decidam.
 **Estimado:** horário de loja, hora do caminhão, camelô da Augusta e entregas. Só a regra do lixo, a varrição da Paulista e a do caminhão têm fonte.
 
