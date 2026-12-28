@@ -1,4 +1,6 @@
 # Recados: som
+### 28/12 18h46 · COMECEI a rodada da v71
+Nesta ordem: queda de moto, fogo no meio do trânsito, os três disparos da lata. `?som=novo` continua sem ser padrão até o Victor ouvir.
 ### 28/12 16h12 · PRONTO PARA CONFERIR · abertura, mão e porta, motor que trava, e o som na v67
 **PARA DEV, o comando não entrava na v67 publicada:** o quadro do jogo mudou de linha. Consertado e montado sobre a `eb94901a`: `node campo/som/ligar-som.mjs PASTA`, por último na receita. Pacote de até 60 MB, abra com `?som=novo`. Teste no jogo inteiro: tudo certo.
 **PARA DEV e DIRECAO, ABERTURA** (`campo/som/abertura/`, passo a passo no `LEIA.md`):
