@@ -210,7 +210,7 @@ export async function makeCars(scene, veh){
     if (L && L.pv !== (c.pecasV || 0)) reparte(m, d, c, L);
     if (L && L.feitos === c.golpes.length) return true; if (obraD && !c.din) return !!L; obraD++;
     if (!L){ const nova = (im0) => { if (!im0) return null; const k = casca(THREE, im0.geometry, m.info), im = new THREE.InstancedMesh(k.g, im0.material, 1); im.setColorAt(0, col); im.frustumCulled = false; im.userData.part = 'carros'; im.renderOrder = im0.renderOrder; im.layers.set(1); im.k = k; scene.add(im); return im; }; L = c.cascas[d] = { op: nova(v.op), vi: nova(v.vi), feitos: 0, de: v.op.geometry }; }
-    for (; L.feitos < c.golpes.length; L.feitos++) for (const im of [L.op, L.vi]) if (im) im.k.aplica(c.golpes, c.golpes[L.feitos]); if (L.pv !== (c.pecasV || 0)) reparte(m, d, c, L); return true; }
+    for (const _t0 = performance.now(); L.feitos < c.golpes.length; L.feitos++){ if (performance.now() - _t0 > 3) break; for (const im of [L.op, L.vi]) if (im) im.k.aplica(c.golpes, c.golpes[L.feitos]); } if (L.pv !== (c.pecasV || 0)) reparte(m, d, c, L); return true; }
   // ---------- peças (js/pecas.js e js/solta.js): a divisão de cada modelo é feita uma vez; o carro que perdeu peça ganha um índice sem ela, e as que balançam viram malhas à parte com os mesmos vértices
   function corte(k, d = 0){ const m = modelos[k], v = m.niveis[d].op ? m.niveis[d] : m.niveis[1]; if (!v.op) return null; const n = v === m.niveis[0] ? 0 : 1; m.cortes = m.cortes || []; const C = m.cortes[n]; if (C && C.de === v.op.geometry) return C; const r = classifica([v.op.geometry, v.vi && v.vi.geometry], m.info); r.de = v.op.geometry; return m.cortes[n] = r; }
   const indice = (g, ids, quer) => { const I = g.index.array, o = []; for (let t = 0; t < ids.length; t++) if (quer(ids[t])) o.push(I[t * 3], I[t * 3 + 1], I[t * 3 + 2]); return new THREE.BufferAttribute(new Uint32Array(o), 1); };
@@ -266,7 +266,7 @@ export async function makeCars(scene, veh){
       for (const c of carros){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dist = Math.sqrt(dx * dx + dz * dz + cam.position.y * cam.position.y);
         // e = 0 inteiro. Na ponta do trecho construído o carro se desfaz em pontos (até a avenida ser estendida)
-        const ponta = c.fora ? 0 : Math.max(0, Math.min(1, (Math.abs(c.x - JAN.c) - SOME[0]) / (SOME[1] - SOME[0]))); if (ponta >= 1 || c.oculto) continue;
+        const ponta = c.fora ? 0 : Math.max(0, Math.min(1, (Math.abs(c.x - JAN.c) - SOME[0]) / (SOME[1] - SOME[0]))); if (ponta >= 1 || (c.oculto && !c.din)) continue;
         if (cheios.length && noCheio(c)){ deperto.push(c); continue; }
         matriz(c, M); col.setHex(c.col); let d = 0; while (d < 3 && dist > DEGRAU[d] + FAIXA / 2) d++;
         const w = d < 3 && (d > 0 || m.niveis[0].op) ? (dist - DEGRAU[d] + FAIXA / 2) / FAIXA : 0; if (d === 0 && !m.niveis[0].op) d = 1;

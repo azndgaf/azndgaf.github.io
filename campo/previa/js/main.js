@@ -19,6 +19,7 @@ import { fazCorpo } from './anima/jogador.js?v=66';
 import { livre as raioLivre, braco, PE } from './camera3.js?v=66';
 import * as ABRE from './abertura.js?v=66';
 import { fazDica } from './dica.js?v=66';
+import { UI } from './interface/ponte.js?v=66'; window.__UI = UI;
 import { fazDialogo } from './dialogo.js?v=66';
 import { MOTOR } from './motor.js?v=66';
 import { fazFalas, NOMES } from './falas.js?v=66';
@@ -266,14 +267,14 @@ window.__cam3 = { troca: trocaCamera, get pe(){ return camPe; }, get corpo(){ re
 /* ---------- dirigir (recado DC 1): F entra no carro mais próximo e sai; a física do carro é do motor Jolt (js/dirigir.js e js/veiculo.js) ---------- */
 let medeDeriva = false; const dirigir = fazDirigir(life, scene, U); dirigir.trocaCamera(clamp(leCam('paulista-cam-carro', 0), 0, 2)); let avisouFalha = false, yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
 function entraNoCarro(c){
-  if (!dirigir.entra(c)) return false; fly = false; fechaFala(); vel.set(0, 0, 0); roll = 0; yawD = yaw; pitchD = pitch; $('dicaCarro').style.display = 'none'; $('veloc').style.display = 'block'; MOTOR.mostra($('motorSup')); sdAntes = dirigir.saude; MOTOR.saude(sdAntes, true);
+  if (!dirigir.entra(c)) return false; fly = false; fechaFala(); vel.set(0, 0, 0); roll = 0; yawD = yaw; pitchD = pitch; MOTOR.mostra($('motorSup')); sdAntes = dirigir.saude; MOTOR.saude(sdAntes, true);
   return true;
 }
 function saiDoCarro(){
   const r = dirigir.sai(); if (!r){ toast('Pare o carro para sair (abaixo de 7 km/h).', 2.5); return false; }
   // desce no primeiro lugar em que ninguém é empurrado de volta por parede, poste ou banca
   let ok = null; for (const l of r.lugares){ P.x = l[0]; P.z = l[1]; collide(P, false); if (Math.hypot(P.x - l[0], P.z - l[1]) < .3){ ok = l; break; } } if (!ok){ P.x = r.lugares[0][0]; P.z = r.lugares[0][1]; }
-  P.y = groundH(P.x, P.z) + EYE; yaw = lastYaw = r.rumo - Math.PI / 2; pitch = 0; vel.set(0, 0, 0); roll = 0; $('veloc').style.display = 'none'; MOTOR.esconde(); if (window.__tomar) window.__tomar.saiu(dirigir.meu); return true;
+  P.y = groundH(P.x, P.z) + EYE; yaw = lastYaw = r.rumo - Math.PI / 2; pitch = 0; vel.set(0, 0, 0); roll = 0; UI.carro(null); MOTOR.esconde(); if (window.__tomar) window.__tomar.saiu(dirigir.meu); return true;
 }
 function teclaF(){ if (window.__tomar && window.__tomar.tecla()) return; if (MISSAO) return MISSAO.f();
   if (dirigir.dirigindo){ saiDoCarro(); return; }
@@ -297,8 +298,7 @@ function passoDirigir(dt){
   // medidor do motor e o painel de verdade dentro do carro (ponteiros, luzes de aviso), umas 15 vezes por segundo
   const sd = dirigir.saude; if (Math.abs(sd - sdAntes) > .004 || (sd === 0 && sdAntes)){ sdAntes = sd; MOTOR.saude(sd); }
   if (life.cars && life.cars.cheios.length && (painelT -= dt) <= 0){ painelT = dirigir.camModo === 1 ? .07 : 1.5; const m = dirigir.mec, q = m && m.est, av = []; if (q){ if (q.motor < .8) av.push('motor'); if (q.nivelOleo < .5) av.push('oleo'); if (q.bateria < .6) av.push('bateria'); if (q.temp > 105) av.push('temperatura'); } for (const X of life.cars.cheios) if (X.donos.includes(c)) X.t.painel({ kmh: Math.abs(e.v) * 3.6, rpm: m && m.efeito.apagado ? 0 : e.rpm, comb: q ? q.combustivel * .7 : .7, temp: q ? clamp((q.temp - 40) / 90, 0, 1) : .5, avisos: av, noite: U.day.value < .35 }); }
-  if (medeDeriva) $('velMarcha').title = '', $('velDer').textContent = Math.abs(Math.round(dirigir.deriva)) + '°';
-  if (txt !== velTxt){ velTxt = txt; $('velKm').textContent = Math.round(Math.abs(e.v) * 3.6); $('velMarcha').textContent = e.marcha < 0 ? 'R' : (e.marcha === 0 ? 'N' : e.marcha); $('velRpm').style.width = Math.min(100, e.rpm / 65) + '%'; }
+  if (txt !== velTxt){ velTxt = txt; const f = life.rua && life.rua.fichaDe && life.rua.fichaDe(c), q = dirigir.mec && dirigir.mec.est; UI.carro({ kmh: e.v * 3.6, marcha: e.marcha, giro: Math.min(1, e.rpm / 6500), nome: medeDeriva ? Math.abs(Math.round(dirigir.deriva)) + '° de deriva' : f && f.nome && f.nome !== 'Carro' ? f.nome + (f.ano ? ', ' + f.ano : '') : '', combustivel: q && q.combustivel !== undefined ? q.combustivel : 1, motor: 1, pneu: !!(q && q.pneu && Math.min(...q.pneu) < .35), farol: !(q && q.farol && Math.max(...q.farol) < .1) }); }
 }
 /* ---------- comandos na tela (recado EF 3): começam escondidos; H mostra e esconde; uma mensagem de celular avisa 4 s depois de dar para andar ---------- */
 const DICA = window.DICA = fazDica(() => (AC && soundOn && AC.state === 'running' ? { AC, saida: geral } : null));
@@ -308,8 +308,8 @@ function avisaH(){ if (avisouH || !entered || !window.__jogavel) return; if (doc
   DICA.mostra({ de: 'Número desconhecido', html: touch ? 'Tá perdido? Toca no <kbd>?</kbd> que eu te mostro os comandos.' : 'Tá perdido? Aperta <kbd>H</kbd> que eu te mostro os comandos.', seg: 10 }); }
 if (Q.get('cmd') === '1') trocaComandos(true); $('ajuda').addEventListener('click', () => trocaComandos()); if (!Q.get('teste')) setInterval(avisaH, 250);
 { const m = $('missao'); if (m){ if (life.rua && Q.get('missao') !== '1'){ m.hidden = false; const u = new URL(location.href); for (const k of ['teste', 'hora', 'modo', 'ir', 'num']) u.searchParams.delete(k); u.searchParams.set('missao', '1'); u.searchParams.set('entrar', '1'); m.href = u; } else m.remove(); } }
-window.__abre = ABRE; ABRE.terminou.then(() => { last = performance.now() / 1000; const g = $('go'); if (!entered && g) g.focus({ preventScroll: true }); });
-let MISSAO = null; { const q = new URLSearchParams(location.search); if (q.get('missao') === '1' && life.rua) import('./rua/missao.js?v=66').then((M) => M.criaMissao({ life, P, dirigir, entra: (c) => entraNoCarro(c), sai: () => saiDoCarro(), relogio: (h) => env.setClock(String(h | 0).padStart(2, '0') + ':' + String((h % 1) * 60 | 0).padStart(2, '0')), toast })).then((m) => { MISSAO = window.__missao = m; }).catch((e) => { console.error('Missão:', e); toast('A missão não abriu: ' + e.message, 8); }); }
+window.__abre = ABRE; ABRE.terminou.then(() => { last = performance.now() / 1000; const g = $('go'); if (!entered && g && !UI.ui) g.focus({ preventScroll: true }); });
+let MISSAO = null; { const q = new URLSearchParams(location.search); let pede = null; window.__abreMissao = () => { if (MISSAO || !life.rua) return Promise.resolve(MISSAO); return pede ||= import('./rua/missao.js?v=66').then((M) => M.criaMissao({ life, P, dirigir, entra: (c) => entraNoCarro(c), sai: () => saiDoCarro(), relogio: (h) => env.setClock(String(h | 0).padStart(2, '0') + ':' + String((h % 1) * 60 | 0).padStart(2, '0')), toast })).then((m) => MISSAO = window.__missao = m).catch((e) => { console.error('Missão:', e); toast('A missão não abriu: ' + e.message, 8); }).finally(() => { pede = null; }); }; window.__fechaMissao = () => { if (MISSAO){ MISSAO.fecha(); MISSAO = window.__missao = null; } }; if (q.get('missao') === '1') window.__abreMissao(); }
 window.__dirigir = { get d(){ return dirigir; }, entra(c){ return entraNoCarro(c || dirigir.maisPerto(P.x, P.z)); }, sai: saiDoCarro, f: teclaF, tecla(k, on){ keys[k] = !!on; }, get P(){ return [P.x, P.y, P.z, yaw, pitch]; } };
 function movePlayer(dt){ if (window.__tomar && window.__tomar.ativo){ vel.set(0, 0, 0); return; }
   const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x;
@@ -338,16 +338,16 @@ function movePlayer(dt){ if (window.__tomar && window.__tomar.ativo){ vel.set(0,
 let legOn = true, legT = 0, legTxt = ''; try { legOn = localStorage.getItem('paulista-legendas') !== '0'; } catch (e) { /* sem armazenamento: fica ligada */ }
 function legenda(rotulo, texto, seg = 4){
   legTxt = (rotulo ? rotulo + ': ' : '') + texto; legT = Math.max(1.8, seg + .5); if (!legOn) return;
-  const el = $('legenda'); el.textContent = ''; el.classList.toggle('pensa', !rotulo); if (rotulo){ const b = document.createElement('b'); b.textContent = rotulo + ':'; el.append(b, ' ' + texto); } else el.textContent = texto; el.style.display = 'block';
+  UI.legenda({ quem: rotulo, texto, pensa: !rotulo, dura: legT });
 }
-function trocaLegendas(){ legOn = !legOn; try { localStorage.setItem('paulista-legendas', legOn ? '1' : '0'); } catch (e) { /* tudo bem */ } if (!legOn) $('legenda').style.display = 'none'; toast(legOn ? 'Legendas ligadas (tecla K desliga)' : 'Legendas desligadas (tecla K liga)', 2.5); }
+function trocaLegendas(){ legOn = !legOn; try { localStorage.setItem('paulista-legendas', legOn ? '1' : '0'); } catch (e) { /* tudo bem */ } if (!legOn) UI.legenda(null); toast(legOn ? 'Legendas ligadas (tecla K desliga)' : 'Legendas desligadas (tecla K liga)', 2.5); }
 let menuFala = -1, pertoT = 0, esbT = 0;
 const pertoAgora = () => life.perto(P.x, P.z, -Math.sin(yaw), -Math.cos(yaw));
 const quemE = (i) => life.peds[i].vendedor ? 'Ambulante' : (life.people && life.people.sexo(i) === 'f' ? 'Mulher' : 'Homem');
 // diálogo em até três etapas (js/dialogo.js): o menu mostra as opções do momento nas teclas 1 a 4
 let escolheMenu = null, paradoT = 0, batidasAntes = 0, atrAntes = 0, volanteT = 0, presoT = 0, farolT = 0;
 const PERSONAGEM = (() => { let q = Q.get('personagem'); if (q === 'ela') q = 'jogadora'; if (q === 'ele') q = 'jogador'; if (q !== 'jogador' && q !== 'jogadora'){ try { q = localStorage.getItem('paulista-personagem'); } catch (e) { q = ''; } } return q === 'jogadora' ? 'jogadora' : 'jogador'; })();
-function menuDialogo(rotulos, cb){ const el = $('fala'); escolheMenu = rotulos ? cb : null; if (!rotulos){ el.style.display = 'none'; menuFala = -1; return; } el.textContent = ''; rotulos.forEach(([num, r]) => { const b = document.createElement('button'), n = document.createElement('b'); b.type = 'button'; b.id = 'fala' + num; n.textContent = num; b.append(n, r); b.addEventListener('click', () => { escolheFala(num); canvas.focus(); }); el.append(b); }); const sm = document.createElement('small'), n = document.createElement('b'); n.textContent = 'E'; sm.append(n, 'encerra'); el.append(sm); el.style.display = 'block'; $('dica').style.display = 'none'; }
+function menuDialogo(rotulos, cb){ const el = $('fala'); escolheMenu = rotulos ? cb : null; if (!rotulos){ el.style.display = 'none'; menuFala = -1; return; } el.textContent = ''; rotulos.forEach(([num, r]) => { const b = document.createElement('button'), n = document.createElement('b'); b.type = 'button'; b.id = 'fala' + num; n.textContent = num; b.append(n, r); b.addEventListener('click', () => { escolheFala(num); canvas.focus(); }); el.append(b); }); const sm = document.createElement('small'), n = document.createElement('b'); n.textContent = 'E'; sm.append(n, 'encerra'); el.append(sm); el.style.display = 'block'; }
 function situacao(){ const c = env.horaCena(), e = env.state || {}; return { h: c.h, dia: c.dia, mes: new Date().getMonth() + 1, temp: env.temperatura(), chuva: e.rain || 0, sol: e.day > .5 && e.cloud < .6, x: P.x, z: P.z }; }
 // todas as vozes passam por um limitador: a tabela de ganhos iguala o volume e o pico não estoura
 let semRua = false, limV = null, limG = null; const limita = (AC, para) => { const c = AC.createDynamicsCompressor(); c.threshold.value = -4; c.knee.value = 3; c.ratio.value = 16; c.attack.value = .002; c.release.value = .12; c.connect(para); return c; };
@@ -363,7 +363,7 @@ function abreFala(){
 function escolheFala(n){ return escolheMenu ? escolheMenu(n) : null; }
 function conversa(dt){
   const ape = entered && !fly && !dirigir.dirigindo, j = life.jogador; j.on = ape; j.x = P.x; j.z = P.z; if (esbT > 0) esbT -= dt;
-  if ((pertoT -= dt) <= 0){ pertoT = .15; const gente = ape && dialogo.fase === '' && pertoAgora() >= 0; $('dica').style.display = gente ? 'block' : 'none'; $('dicaCarro').style.display = ape && dialogo.fase === '' && dirigir.maisPerto(P.x, P.z) ? 'block' : 'none'; $('dicaCarro').style.top = gente ? '66%' : '60%'; }
+  if ((pertoT -= dt) <= 0){ pertoT = .15; const gente = ape && dialogo.fase === '' && pertoAgora() >= 0; UI.dicas(gente, !!(ape && dialogo.fase === '' && dirigir.maisPerto(P.x, P.z))); }
   // pensamentos: o que está acontecendo com o personagem agora
   const st = situacao(), anda = Math.hypot(vel.x, vel.z) > .3, d = dirigir; paradoT = ape && !anda && dialogo.fase === '' ? paradoT + dt : 0; st.ape = ape; st.dentro = entered && !fly; st.paradoT = paradoT;
   st.lugar = Math.abs(P.x) < 42 && P.z > 13 && P.z < 56 ? 'museu' : P.x > PARK[0] && P.x < PARK[1] && P.z < -24.6 ? 'parque' : ''; st.vendedorPerto = vendedores.some(([x, z]) => Math.hypot(x - P.x, z - P.z) < 7); st.genteOlhando = ape && !anda && pertoT > .1 && Math.random() < .004 && pertoAgora() >= 0;
@@ -371,12 +371,12 @@ function conversa(dt){
     if (d.batidas > batidasAntes && d.maiorBatida > 3) dialogo.acontece('batida', 1.6, 70); } else { volanteT = presoT = farolT = 0; }
   batidasAntes = d.batidas || 0; const at = life.atropelados || 0; if (at > atrAntes && d.ativo) dialogo.acontece('atropelo', 1.9, 90); atrAntes = at;
   falas.atualiza(dt, entered && !semRua); vozCampo.atualiza(dt, entered && !semRua); dialogo.atualiza(dt, st); if (dialogo.aberto === null || dialogo.aberto === undefined) menuFala = -1;
-  if (legT > 0 && (legT -= dt) <= 0){ $('legenda').style.display = 'none'; legTxt = ''; }
+  if (legT > 0 && (legT -= dt) <= 0){ UI.legenda(null); legTxt = ''; }
 }
 window.__camPos = () => camera.position.clone(); window.__cam = camera;
 window.__medida = () => ({ chamadas: dbgCalls, triangulos: dbgTris, blocos: BLOCOS.map((b) => [b.k, Math.round(b.geo.index ? b.geo.index.count / 3 : 0), b.na ? 1 : 0]) });
 window.__fala = { passos(n, dt = 1 / 60, cada){ let t = U.time.value; for (let k = 0; k < n; k++){ t += dt; update(dt, t); if (cada) cada(k); } }, vai(x, z, y){ P.x = x; P.z = z; P.y = groundH(x, z) + EYE; yaw = lastYaw = y; pitch = 0; vel.set(0, 0, 0); }, get pos(){ return [P.x, P.z, yaw]; }, perto: pertoAgora, abre: abreFala, escolhe: escolheFala,
-  get menu(){ return menuFala; }, get legenda(){ return { texto: legTxt, ligada: legOn, visivel: getComputedStyle($('legenda')).display === 'block', resta: +legT.toFixed(2) }; }, mostra: legenda, troca: trocaLegendas };
+  get menu(){ return menuFala; }, get legenda(){ return { texto: legTxt, ligada: legOn, visivel: UI.legendaVisivel, resta: +legT.toFixed(2) }; }, mostra: legenda, troca: trocaLegendas };
 function place(){
   let n = 'Avenida Paulista', s = `Altura do nº ${Math.round((1578 + P.x) / 2) * 2 + (P.z < 0 ? 1 : 0)} · lado ${P.z < 0 ? 'ímpar (Trianon)' : 'par (MASP)'}`;
   if (Math.abs(P.x) < 42 && P.z > 13 && P.z < 56){ n = 'MASP'; s = 'Av. Paulista, 1578 · vão livre de 74 m'; }
@@ -387,7 +387,7 @@ function place(){
   else if (METRO.some(([mx, ms]) => Math.abs(P.x - mx) < 8 && ms * P.z > 13)){ n = P.x > 400 ? 'Metrô Consolação' : 'Metrô Trianon-MASP'; s = 'Linha 2-Verde · entrada da estação'; }
   else if (P.x > 335){ const RUAS = [[401, 1, 'Rua Frei Caneca'], [433.5, -1, 'Rua Padre João Manuel'], [571, 0, 'Rua Augusta'], [695, 0, 'Rua Haddock Lobo'], [825, 0, 'Rua Bela Cintra'], [958, 0, 'Rua da Consolação']], r = RUAS.find(([x, sd]) => Math.abs(P.x - x) < 26 && (sd === 0 || sd * P.z > 0)); if (r){ n = 'Avenida Paulista'; s = 'Esquina com a ' + r[2]; } }
   if (augusta && P.z > 27 && P.x > 545 && P.x < 600){ n = 'Rua Augusta'; s = 'Da Paulista à Luís Coelho'; }
-  const el = $('place'); if (el.firstChild.nodeValue !== n) el.firstChild.nodeValue = n; el.querySelector('small').textContent = s;
+  UI.lugar(n, s);
   modeTxt = dirigir.dirigindo ? 'Dirigindo' : (fly ? 'Drone' : 'A pé');
 }
 const TESTES = ['sol', 'nublado', 'garoa', 'temporal', 'tarde', 'seca', 'neblina'];
@@ -402,7 +402,7 @@ addEventListener('keydown', (e) => {
   if (entered && /^Digit[1-6]$/.test(e.code)) goTo(Object.keys(SPOTS)[+e.code[5] - 1]);
   if (!e.repeat && entered){
     // atalhos de teste: tudo o que os botões fazem, sem precisar do mouse
-    if (e.code === 'KeyM' && document.pointerLockElement) document.exitPointerLock();
+    if (e.code === 'KeyM' && document.pointerLockElement){ UI.vaiSoltar(); document.exitPointerLock(); }
     else if (e.code === 'KeyN') env.setMode('noite');
     else if (e.code === 'KeyL') env.setMode('vivo');
     else if (e.code === 'KeyC') env.setMode(TESTES[(TESTES.indexOf(env.mode) + 1) % TESTES.length]);
@@ -422,7 +422,7 @@ addEventListener('keydown', (e) => {
 });
 const deg = (r) => Math.round(r * 1800 / Math.PI) / 10;
 function viewURL(){ return `?x=${P.x.toFixed(1)}&y=${P.y.toFixed(1)}&z=${P.z.toFixed(1)}&yaw=${deg(yaw)}&pitch=${deg(pitch)}${fly ? '&drone=1' : ''}&modo=${env.mode}${env.clockOff ? '&hora=' + env.horaTxt() : ''}&q=${quality}&entrar=1`; }
-document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas){ look.id = -1; if (entered) toast('Mouse solto. Clique na cena para voltar a olhar com o mouse; as setas também giram a câmera.', 5); } });
+document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas){ look.id = -1; if (entered) UI.soltouMouse(); } });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const turn = (dx, dy, k) => { yaw -= dx * k; pitch = clamp(pitch - dy * k, -1.45, 1.45); };
@@ -446,13 +446,13 @@ const up = (e) => { if (e.pointerId === stick.id){ stick.id = -1; stick.x = stic
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 
 /* ---------- som (sintetizado, sem arquivos) ---------- */
-let AC = null, master = null, geral = null, rua = null, soundOn = true, vozes = null; const snd = {};
+let volume = .8, AC = null, master = null, geral = null, rua = null, soundOn = true, vozes = null; const snd = {};
 function noiseBuf(sec, brown){ const b = AC.createBuffer(1, AC.sampleRate * sec, AC.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++){ const w = Math.random() * 2 - 1; if (brown){ l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; } return b; }
 function loopNoise(buf, type, freq, q, gain){ const s = AC.createBufferSource(); s.buffer = buf; s.loop = true; const f = AC.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q; const g = AC.createGain(); g.gain.value = gain; s.connect(f).connect(g).connect(master); s.start(); return g; }
 function startAudio(){
   if (AC || STILL) return;
   try {
-    AC = new (window.AudioContext || window.webkitAudioContext)(); geral = AC.createGain(); geral.gain.value = soundOn ? .8 : 0; geral.connect(AC.destination); rua = montaRua(AC, geral); master = rua.entrada;
+    AC = new (window.AudioContext || window.webkitAudioContext)(); geral = AC.createGain(); geral.gain.value = soundOn ? volume : 0; geral.connect(AC.destination); rua = montaRua(AC, geral); master = rua.entrada;
     const white = noiseBuf(3, false), brown = noiseBuf(4, true);
     snd.rainHi = loopNoise(white, 'highpass', 1800, .3, .1); snd.rainMid = loopNoise(white, 'bandpass', 700, .6, .13); snd.city = loopNoise(brown, 'lowpass', 160, .4, .5);
     snd.tires = loopNoise(white, 'bandpass', 1300, .8, 0);          // pneus no asfalto molhado, conforme os carros passam
@@ -482,7 +482,7 @@ function thunder(){
   const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime); g.gain.linearRampToValueAtTime(1.6, AC.currentTime + .12); g.gain.exponentialRampToValueAtTime(.01, AC.currentTime + 4.8);
   s.connect(f).connect(g).connect(master); s.start(); s.stop(AC.currentTime + 5);
 }
-$('snd').addEventListener('click', () => { soundOn = !soundOn; $('snd').setAttribute('aria-pressed', String(soundOn)); if (geral) geral.gain.value = soundOn ? .8 : 0; });
+$('snd').addEventListener('click', () => { soundOn = !soundOn; $('snd').setAttribute('aria-pressed', String(soundOn)); if (geral) geral.gain.value = soundOn ? volume : 0; });
 
 /* ---------- relâmpago ---------- */
 let nextBolt = STILL ? (window.__BOLT__ ?? 1e9) : 9 + Math.random() * 10, boltT = -10;
@@ -680,7 +680,7 @@ function loop(now){
   const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
   renderer.info.reset();
   tReflQ = tCenaQ = 0;
-  const c0 = performance.now(); update(dt, t); const c1 = performance.now(); gpuBegin(); if (SEMDESENHO){ /* só para o teste da entrada: mede o JavaScript sem o custo do desenho */ } else if (direto) renderer.render(scene, camera); else composer.render(); gpuEnd(); const c2 = performance.now();
+  const c0 = performance.now(); if (!UI.pausa) update(dt, t); const c1 = performance.now(); gpuBegin(); if (SEMDESENHO){ /* só para o teste da entrada: mede o JavaScript sem o custo do desenho */ } else if (direto) renderer.render(scene, camera); else composer.render(); gpuEnd(); UI.quadro(canvas, dt); const c2 = performance.now();
   if (direto) tCenaQ = c2 - c1; tp.refl += (tReflQ - tp.refl) * .1; tp.cena += (tCenaQ - tReflQ - tp.cena) * .1; tp.pos += (c2 - c1 - tCenaQ - tp.pos) * .1;
   cpuUpd += (c1 - c0 - cpuUpd) * .1; cpuDraw += (c2 - c1 - cpuDraw) * .1; if (bench.cpu) bench.cpu.push(c2 - c0);
   dbgCalls = renderer.info.render.calls; dbgTris = renderer.info.render.triangles;
@@ -797,7 +797,15 @@ function start(d){
   if (Q.get('hud') === '0') document.body.classList.add('nohud');
   resize();
   document.querySelectorAll('#nav [data-go]').forEach((b) => b.addEventListener('click', () => { if (!entered) $('go').click(); goTo(b.dataset.go); }));
-  $('dica').addEventListener('click', () => { abreFala(); canvas.focus(); }); $('dicaCarro').addEventListener('click', () => { teclaF(); canvas.focus(); });
+  { const solta = () => { for (const k in keys) keys[k] = false; }, tomaMouse = () => { canvas.focus(); if (!touch && !mouseFree) try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) { /* o clique na cena prende */ } };
+    const AJ = { qualidade: [() => !manualQ ? 0 : { low: 1, med: 2, ultra: 3 }[quality] || 0, (i) => { if (i) setQuality(['', 'low', 'med', 'ultra'][i], true); else { manualQ = false; resize(); } }], borrao: [() => borrao.f ? 1 : 0, () => $('borrao').click()], camPe: [() => camPe, (i) => { camPe = i; gravaCam('paulista-cam-pe', i); bracoPe.zera(); }], camCarro: [() => dirigir.camModo, (i) => { dirigir.trocaCamera(i); gravaCam('paulista-cam-carro', i); }], legenda: [() => legOn ? 1 : 0, () => trocaLegendas()] };
+    const rua = () => life.rua && life.rua.rua; UI.liga({ dentro: () => entered, dirigindo: () => dirigir.dirigindo, voando: () => fly, conversando: () => !!escolheMenu || dialogo.aberto !== null && dialogo.aberto !== undefined, falando: () => legT > 0,
+      pose: () => ({ x: P.x, y: P.y, z: P.z, yaw, pitch }), quem: () => dialogo.est.personagem, troca: (q) => { dialogo.troca(q); try { localStorage.setItem('paulista-personagem', q); } catch (e) { /* vale só agora */ } },
+      policia: () => MISSAO && rua() ? rua().policia : null, viaturas: () => rua() ? rua().cidade.policia.unidades.map((u) => u.veic).filter(Boolean) : [], saude: () => { const j = MISSAO && rua() && rua().jogador; return j ? { saude: j.saude.sangue / 100, colete: (MISSAO.ciclo.porte.colete || 0) / 100 } : null; },
+      relogio: () => { const c = MISSAO && rua() ? { h: rua().hora, dia: rua().dia } : env.horaCena(); return { h: c.h, dia: c.dia, modo: env.mode }; }, missao: () => MISSAO, fechaMissao: () => window.__fechaMissao && window.__fechaMissao(), async abreMissao(){ if (!Q.get('modo') && env.mode === 'noite'){ env.setMode('sol'); env.setClock('18:18'); env.update(0, 0, true); } if (life.rua) await life.carsReady; return window.__abreMissao ? window.__abreMissao() : null; },
+      entra: () => $('go').click(), poe: (p, j) => { fly = false; P.set(p.x, groundH(p.x, p.z) + EYE, p.z); yaw = lastYaw = p.yaw; pitch = p.pitch; vel.set(0, 0, 0); roll = 0; if (j.modo) env.setMode(j.modo); if (j.modo !== 'vivo') env.setClock(String(Math.floor(j.h)).padStart(2, '0') + ':' + String(Math.floor(j.h % 1 * 60)).padStart(2, '0')); env.update(0, 0, true); if (rua()) rua().pula(j.h, j.dia); },
+      tiraDoCarro: () => { if (dirigir.dirigindo){ dirigir.meu.v = 0; saiDoCarro(); } }, solta, prende: tomaMouse, livraMouse: () => { solta(); if (document.pointerLockElement){ UI.vaiSoltar(); document.exitPointerLock(); } }, foco: () => canvas.focus(), som: (on) => { if (AC) on ? AC.resume() : AC.suspend(); }, volume: (x) => { volume = x; if (geral) geral.gain.value = soundOn ? volume : 0; },
+      ajuste: (k, i) => { if (i === undefined) return AJ[k][0](); if (AJ[k][0]() !== i) AJ[k][1](i); }, acao: (t) => { if (t === 'E') abreFala(); else if (t === 'F') teclaF(); canvas.focus(); } }); }
   for (const b of document.querySelectorAll('[data-quem]')){ const marca = () => { for (const x of document.querySelectorAll('[data-quem]')) x.setAttribute('aria-pressed', String(x.dataset.quem === dialogo.est.personagem)); }; marca(); b.addEventListener('click', () => { dialogo.troca(b.dataset.quem); try { localStorage.setItem('paulista-personagem', b.dataset.quem); } catch (e) { /* vale só agora */ } marca(); }); }
   $('go').addEventListener('click', () => { ABRE.cala(); entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch && !mouseFree){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
   if (touch) $('keys').textContent = 'Arraste à esquerda para andar e à direita para olhar';
