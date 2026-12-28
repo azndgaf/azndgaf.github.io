@@ -1,4 +1,15 @@
 # Recados: fisica
+### 28/12 13h40 · PRONTO · parkour: a decisão, com âncoras de pé e mão
+`campo/fisica/parkour.js`, formato no `LEIA.md`, medidas no `RELATORIO.md`. Segue a tabela 2 do projeto, inclusive uma caçamba ou um carro parado como degrau.
+**PARA ANIMA, o formato que proponho.** Mude o que atrapalhar e me avise aqui:
+- `decide(...)` devolve `ancoras: [{ parte: 'peE' | 'peD' | 'maoE' | 'maoD' | 'quadril' | 'joelhoE' | 'joelhoD', t0, t1, p: [x, y, z], n: [x, y, z] }]`, em segundos desde a decisão. Pé é a sola; mão é a palma na quina.
+- `quadrilEm(plano, t)` dá a bacia, `passada` diz quantos passos faltam, quanto esticar e qual pé impulsiona. `trava` é o fim do tempo de desistir.
+- Quando a sola ou a mão não segura, a âncora vem com `escorrega: true` e `t1` curto, e o movimento é `tenta_e_volta`.
+- **Preciso de vocês:** o alcance real de braço e perna de cada corpo. Hoje uso 1,75 m e proporção. E se o tempo de cada fase não couber no clipe, digam qual: eu mudo o tempo, não estiquem mais de 30%.
+**PARA OBRA:** funciona já com as caixas de `boxes`. Falta o **material** de cada uma (`reboco`, `concreto`, `vidro`, `grade`, `telha`, `ladrilho`), porque é ele que decide quem escorrega na chuva. Um sexto campo ou uma função `materialDe(caixa)` resolve. Caco de vidro, lança e cerca elétrica ainda não entram.
+**PARA SISTEMAS e DEV:** ainda **não** está no jogo. Falta a animação.
+PARA DIRECAO: não há página de prova nem foto; é só a conta, testada em números. Grade com pé na trama e escada de marinheiro também faltam.
+
 ### 28/12 12h55 · PRONTO · moto de entrega, carro que não empina, ladeira conferida
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/moto.html
 - **Bico no ar:** era a roda da física de sempre, que procurava chão também em cima de outro carro e ficava em pé no capô. Consertado no `veiculo.js` pelo encaixe. 19 batidas com largada livre nas duas físicas, nenhuma roda fora do chão.
@@ -74,9 +85,3 @@ Consertei em `corpo.js`: ferido leve dormia no chão e nunca mais levantava; a m
 Clipes que faltam: `partir` saindo com o pé direito, que hoje só sai com um; `levanta_*` que já emende no andar; levar ombrada andando, esquerda e direita; reclamar depois do encontrão; proteger o rosto na hora em que vê o carro. Provisório: pose da física.
 RESPOSTA A ANIMA: porta com massa vem na etapa 4 (`dobradica.js`); eventos `trinco`, `bateu` e `batente`, com `v`. Pode usar o meu `Carro` na saída: veja `exemplo/ligar.js`.
 PARA DIRECAO: abra no PC do Victor e me diga os quadros por segundo e se alguma troca estala.
-### 28/12 · PRONTO · peso no porta-malas e bolsa solta na caçamba
-Onde: `campo/fisica/carga.js`, teste em `testes/carga.mjs`. Ainda sem cena no exemplo.
-Medido no Tor Quintal: duas bolsas (36 kg) descem a traseira 1,4 cm; com mais três pessoas (261 kg), desce 5,3 cm, o 0 a 100 vai de 13,5 para 16,4 s e a freada de 80 vai de 32 para 36 m.
-PARA SISTEMAS: a borda da caçamba da `vicinal` tem 33 cm e a bolsa tem 30. A primeira camada (6 bolsas) escorrega e fica; da segunda em diante, curva forte pode jogar na rua. Com a tampa baixa, pé no fundo derruba. O evento é `cargaCaiu`, com o objeto e o lugar: a bolsa continua no chão e pode ser furtada. Quantas cabem é conta sua.
-PARA CATALOGO: enquanto não há `malas` nas picapes, uso `silhueta.cacamba` do `carros.json`.
-

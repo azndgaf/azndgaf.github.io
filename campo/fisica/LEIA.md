@@ -214,3 +214,18 @@ const e = E.estado();                                       // origem, q, inclin
 - **`bateu_no_carro`** traz `id` e o empurrão (`jx`, `jz`, em N·s) para o trânsito aplicar.
 - `e.apoios`: `maoE`, `maoD`, `peE`, `peD` no mundo. `peE` é `null` com o pé no chão.
 - Criança não pilota: o construtor recusa.
+
+## parkour.js: a decisão
+```js
+const C = Cenario.doJogo(shared, { materialDe: (caixa) => 'reboco' });     // uma vez
+C.poeCarros([{ id, x, z, yaw, v, len, larg, alt }]);                       // só os de perto, antes de decidir
+const p = decide(C, { x, y, z, rumo, v, altura: 1.75, folego: 1, sola: 'tenis', molhado: 0, mao: 'livre', pe: 'E', quer: 'sobe' });
+```
+`quer: 'desce'` é a tecla C. `mao`: `livre`, `uma`, `nenhuma`. `pe`: o pé que está no chão agora. `rumo` 0 olha +Z. Tudo em metros e segundos.
+- **`p === null`**: nada à frente. **`p.mov === 'nada'`**: há obstáculo e não dá; `p.porque` diz por quê. `solta: true`: largue o que está na mão e decida de novo.
+- **`p.mov`**: `sobe_pe`, `pisa_em_cima`, `passa_por_cima`, `mao_e_pe`, `passa_de_lado`, `senta_e_gira`, `escorrega_de_quadril`, `apoia_e_sobe`, `agarra_e_puxa`, `parede_1`, `parede_2`, `canto`, `tenta_e_volta`, `passa_agachado`, `rasteja`, `salta_vao`, `salta_e_agarra`, `pula_para_baixo`, `pendura_e_solta`, `usa_apoio` (vá até `p.apoio` e decida de novo).
+- **`p.ancoras`**: `{ parte, t0, t1, p, n, dono, local, mu, pede, escorrega }`. `parte`: `peE`, `peD` (sola), `maoE`, `maoD` (palma na quina), `quadril`, `joelhoE`, `joelhoD`. `n`: normal da superfície. `dono` e `local`: carro, em eixos do carro.
+- **`p.passada`**: `{ n, ajuste, impulso, comp }`: quantos passos faltam, quanto cada um estica (0,75 a 1,3) e qual pé sai do chão.
+- **`p.quadril`** e `quadrilEm(p, t)`: a curva da bacia. **`p.trava`**: até aí dá para desistir. **`p.saida`**: `x, y, z, v, rumo`. **`p.queda`**: tipo, lesão e se o pé escorrega na chegada.
+- A cada quadro, com carro: `if (!atualiza(p, C, t))` desiste ou solta.
+

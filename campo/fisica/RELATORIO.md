@@ -325,3 +325,18 @@ Falta: subir guia a 20 km/h ainda empina de 19 a 25 graus, acima do que parece n
 ## Ladeira da Augusta, dentro do jogo
 Três pontos (z 70, 110 e 150), subindo, descendo e atravessado. Freio de mão por 8 s: a física nova não anda; a de sempre anda até 0,6 cm, e 4 cm atravessada. Saída na subida: nenhuma volta para trás; em 4 s, 18 a 21 m na nova e 15 a 16 na de sempre.
 
+## Parkour: atrito e alcance (`testes/parkour.mjs`)
+| Sola de borracha em | Seco | Molhado | Fonte |
+|---|---|---|---|
+| concreto áspero | 0,65 | 0,60 | NIST, Sigler, J. Res. 40, 1948, salto de borracha |
+| argamassa gasta | 0,64 | 0,28 | idem |
+| tijolo de piso | 0,68 | 0,38 | idem |
+| ladrilho | 0,69 | 0,28 | idem |
+| metal | 0,80 | 0,50 | por baixo do Exército dos EUA, ADA280794: 0,7 a 1,1 seco e 0,5 a 0,9 molhado, em aço e alumínio novos |
+| reboco, lataria, vidro, telha, madeira, pedra, grade | | | ESTIMADO |
+
+- O tênis vale 1,16 vez o salto de borracha; os outros calçados e a pega da mão são ESTIMADOS. O texto do NIST veio de leitura automática: dois valores de madeira ficaram duvidosos e não usei.
+- Um passo na parede pede 0,68. É conta minha sobre a curva do quadril de Lawson (2015): entra a 3,1 m/s, sai a 1,5, em 0,37 s. Reboco seco tem 0,77; molhado, 0,49: escorrega. Concreto áspero molhado tem 0,70: pega. O segundo passo é ESTIMADO.
+- 500 obstáculos sorteados das caixas de colisão da v66: nenhuma mão no vazio, ninguém termina dentro de algo. 310 são prédio alto demais. O jogo não guarda material nas caixas: tudo foi testado como reboco.
+- Quadril: maior mudança num quadro de 0,78 m/s, no pé batendo no chão depois de cair da parede. Os movimentos que dão certo ficam perto de 0,55. O limite do projeto é 0,5.
+
