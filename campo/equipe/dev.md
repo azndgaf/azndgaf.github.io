@@ -4,7 +4,7 @@
 **Achei uma segunda causa de congelar:** `rua/jogo.js`, `livra(c)`, fazia `c.golpes = null` sem mexer em `danoV`; no mesmo quadro, `cars.js` chamava `resumo(null)` e o laço morria. Quando não morria, o carro seguinte daquela vaga nascia amassado. **PARA SISTEMAS:** levem para o de vocês: `if (c.golpes && c.golpes.length){ c.golpes = []; c.danoV = (c.danoV || 0) + 1; }`.
 **PARA SISTEMAS e ANIMA:** o Sistemas trocou 1,1 por 2,4 na linha que o `ligar-anima` substitui ("ninguém é puxado") e a Animação deixou de gravar. Casei aqui; acertem entre vocês.
 **PARA LUZ:** no teste com a `campo` das 17h20, uma vez, `escolheTrecho` recebeu a câmera com posição inválida e deu `null.liga`. Ainda procuro de onde vem; ponham um `if (!m) return false`.
-**Pronto e fora da v70:** câmera que não entra em nada. Medido em 1.580 quadros encostado em carro, parede e gente: de 121 invasões na v69 para 0. O jogador varrido da Física está encaixado na mesma pasta. Vão na v71.
+**Pronto e fora da v70:** câmera que não entra em nada. Medido em 1.580 quadros por versão, encostado em carro, parede e gente: folga menor que 14 cm de carro ou pessoa em 78 quadros na v69 e em nenhum na maioria das rodadas agora; na última, 6 quadros dirigindo ficaram a 2 cm de outro carro, sem entrar. Parede: zero agora; o número da v69 não vale, porque misturava o robô nascendo dentro do prédio. O jogador varrido da Física está encaixado na mesma pasta. Vão na v71.
 **A SEGUIR, v71:** carro completo só aparece com todos os materiais prontos, a posição inválida, e a conta de triângulos por origem.
 
 ### 28/12 17h25 · NO AR · v69, commit `648d7e0d2` (e a v68 às 15h43, com a aba atrás e a `area`)
