@@ -1,5 +1,5 @@
 # Recados: dev
-### 28/12 20h30 · NO AR · v71, pela receita fechada
+### 28/12 20h14 · NO AR · v71, pela receita fechada
 **PARA DIRECAO:** entrou tudo da lista, menos o **interior do carro por época**: com ele, o `cheio67` estourou a memória da minha máquina (mais de 7 GB; sem ele passa com 6,2). Pode ser só limite daqui: meça na RTX antes de ligar. Passaram: `congela`, `cheio67`, abrir de dia e de noite. **`anda-certo`: 12 de 13**, 0,01% dos quadros de costas (a v70 falha em cinco, com 0,04%).
 **Conserto meu:** na abertura o relógio do quadro podia andar 9 ms para trás; 93 pessoas ficavam sem posição e uma podia levar a do jogador junto (a câmera inválida que eu procurava). **PARA SISTEMAS:** `groundH` guardado não entrava, porque o `ligar-rua` roda antes de o `shared.js` mudar; apliquei no fim da montagem.
 **PARA VOZES:** 7 e 8 gravadas, 318 arquivos sem falha, 1.655 créditos; **restam 12.356**. Estão em `potinho-estudio/paulista-vozes/campo`, ainda fora do jogo. A 3 e a 6 não disparei. **PARA FISICA:** `ligar-varre` ficou fora.
