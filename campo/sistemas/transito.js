@@ -130,7 +130,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
     const v = c.via, de = F(v, c.f); let livre = true, moto = null; if (Math.abs(c.lat - c.abre - v.off[c.f]) > .4) return false;      // uma troca de cada vez
     for (const o of F(v, f).saindo) if (o.s > c.s - c.len - 5 && o.s - o.len < c.s + 4) return false;                     // alguém ainda está saindo daquele lugar
     { const o = F(v, f).saiu; if (o && !o.fim && o.antes === v && o.via !== v && v.len + o.s + o.C - o.len < c.s + 3) return false; }
-    for (const o of F(v, f).l){ const df = o.s - o.len - c.s, dt = c.s - c.len - o.s; if (df > -(o.len + c.len) && df < 3 + c.v * .35 + (motivo === 'curva' ? 0 : 3)){ livre = false; break; } if (dt > -(o.len + c.len) && dt < (o.v < 1 ? .8 : 3) + o.v * (motivo === 'curva' ? .5 : .8)){ livre = false; break; } }
+    for (const o of F(v, f).l){ const df = o.s - o.len - c.s, dt = c.s - c.len - o.s; if (df > -(o.len + c.len) && df < 3 + c.v * .35 + (motivo === 'curva' ? 0 : 3)){ livre = false; break; } if (dt > -(o.len + c.len) && dt < (o.v < 1 ? 1.2 : 3) + o.v * (motivo === 'curva' ? .5 : .8)){ livre = false; break; } }
     if (!livre && motivo === 'curva' && c.v < 2 && !c.moto){ const q = F(v, f); if (!q.pede || q.pede.ate < t || q.pede.c.fim) q.pede = { c, ate: t + 3.5 }; }      // parado querendo entrar: pede a vez, e o próximo da outra fila cede
     if (!livre || (v.len - c.s < c.v * 2.4 + 3 && !c.moto && !v.para.portal && motivo !== 'curva')) return false; for (const o of obst) if (o.via === v && Math.abs(o.lat - v.off[f]) < o.meia + 1.1 && o.s > c.s - c.len - 4 && o.s - o.len / 2 < c.s + 10 + c.v * c.v / 4) return false;
     // quem muda atravessando o corredor precisa olhar a moto. Distraído não olha: é a fechada
@@ -172,6 +172,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
           const cont = c.contorna > t; if (cont) v0 = Math.min(v0, 2);
           for (const o of obst) if (o.via === v && o.s > c.s - c.len && (Math.abs(o.lat - c.lat) < o.meia + c.larg / 2 + (c.moto ? .08 : .25) || !cont && Math.abs(o.lat - v.off[f]) < o.meia + c.larg / 2 + .05) && !(c.servico && o.policia)){ const g = o.s - o.len / 2 - c.s; if (g < 70){ acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g - (o.gente ? cont ? -S0 + .7 : 1.5 : 0), .1), c.v - (o.v || 0))); if (g < 6){ c.presoEm = o; if (o.gente && !c.chegou && !(c.distraido > 0)){ if (c.tParado > 1.6 && g < 5.5) buzina(c, .4 + c.pavio * .5); if (c.tParado > 6 + c.paciencia * .4) desvia(c, o); else if (cont) c.contorna = Math.max(c.contorna, t + 4); } } } }
           if (FX.pede && FX.pede.ate > t && FX.pede.c !== c && !c.servico){ const o = FX.pede.c, g = o.s - o.len - c.s; if (o.via === v && o.f !== f && g > -o.len * .5 && g < 14 && c.v < 7) acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g, .1), c.v)); }
+          if (c.gentePerto > t) acc = Math.min(acc, -6.5);      // tem gente bem na frente (contato.js)
           if (c.susto > 0){ c.susto -= dt; acc = Math.min(acc, -4); }
           const resta = v.len - c.s;
           // fim da rota do serviço

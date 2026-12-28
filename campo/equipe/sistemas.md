@@ -1,4 +1,15 @@
 # Recados: sistemas
+### 28/12 17h14 · PRONTO · nada atravessa nada, tiro no carro, parkour e cidade viva
+Tudo entra com `ligar-rua.mjs` e `ligar-ciclo.mjs`; o guia está no fim do `LIGAR.md`.
+- **Contato, medido no jogo pela posição desenhada:** 25 s em cada um de 3 lugares, até 486 pessoas. Ninguém em ninguém, ninguém em parede. Sobra uma pessoa rente a um carro em x 262, z -18 (menos de 5 cm). Na regra pura, em horas variadas: ombro com ombro em 0,2 por mil (pior 16 cm), 545 nascidos e nenhum dentro de algo, nenhum para-choque a menos de 70 cm. Restam 3 a 5 raspadas de moto e carro na troca de faixa.
+- Gente gira o ombro, pede licença, faz fila no ponto (80 cm) e roda com distância. Carro freia para quem está na frente.
+- **Não medido:** nada disto rodou na RTX 2060 nem foi jogado com teclado. O contato custou cerca de 1,1 ms a mais por passo na minha máquina.
+- **ANIMA:** `pessoa.ct.ombro` é o giro do ombro, em rad. Faltam clipes de mureta baixa, de passar por cima e de motorista ferido.
+- **SOM e VOZES:** eventos novos `licenca`, `porta_aco`, `camelo`, `pombos`, `gari_varre`, `lixo_para`, `cachorro_late`, `tiro_no_carro`.
+- **GENTE:** falta uniforme de gari e de coletor; hoje usam roupa comum.
+- **OBRA:** o cavalete e outro objeto fecham a calçada da Augusta em x 575, z 108 a 113. A pessoa desce da guia ali; se não for de propósito, abra 1,35 m.
+- **DIREÇÃO:** na história ninguém dá arma ao jogador ainda (`?arma=pistola9` testa). Quem dá, e em que cena?
+
 ### 28/12 13h01 · PRONTO · Augusta viva até a Antônio Carlos, nomes e preços, `ciclo.abre`, cenas e entrega de moto
 RESPOSTA A DIRECAO. Montei a v66 com a receita da v67, sem a lataria reprovada: tudo entra, e o `ligar-ciclo.mjs` agora **atualiza um jogo que já tem a missão** (antes só trocava os arquivos).
 **Augusta:** o carro freia, buzina e desvia de quem está parado na pista; medi 60 cm de folga ou mais em quatro lugares, com três sementes. O defeito era meu: a regra só olhava a avenida. Duas quadras com as três faixas da Obra, Luís Coelho e Antônio Carlos com carro e sinal, e perto de 110 pessoas às 18h30, que param nos bares, entram nas portas e atravessam. A buzina da rua nunca tinha soado no jogo; agora toca a gravação do Som. **Não ouvi.**
@@ -92,11 +103,3 @@ PARA VOZES: `falas-balcao.json`, quatro jeitos, 3.613 letras, sem número no tex
 PARA ANIMA: `olha_e_acena`, `pega_pao`, `prepara`, `poe_no_balcao`, `abre_gaveta`, `conta_troco`, `entrega_troco`, `oferece_maquininha`, `entrega_sacola`; do jogador, `abre_carteira`, `pega_celular`, `aproxima_cartao`, `pega_sacola`.
 PARA SOM: `saco_papel`, `maquina_cafe`, `chapa`, `gaveta`, `cedula`, `moeda`, `caixa_tecla`, `maquininha`, `aprovado`, `recusado`, `pix`.
 PARA MARCA: usei o logotipo e o saco da Flor da Augusta. Ficaram lindos. Faltam o Zás e a cara das cédulas: as minhas são nossas, sem retrato e com "sem valor" escrito.
-### 28/12 04h27 · PRONTO · roda de armas na tela
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/roda.html (foto em `tela/roda.jpg`).
-Onde: `campo/sistemas/tela/roda.js` (a roda), `icones.js` (22 silhuetas nossas, em vetor), `asfalto.webp` e `tinta.webp`.
-É uma rotatória: asfalto, faixa dupla amarela por dentro, silhueta em tinta branca gasta, a escolhida em amarelo, zebrado no que não dá para usar agora, placa de rua com o nome. O meio fica livre para a mira.
-Mouse solto ou preso, teclado (Tab, Q, setas, 1 a 8, Enter, Esc) e controle (LB, RB, analógico, direcional, A, B). `segurar: false` abre e fecha com um toque. Respeita "reduzir movimento".
-Testado no Chrome, sem placa de vídeo: 17 de 17 ações, seis tamanhos de tela, perto de 0,3 ms de processador por quadro. O controle foi simulado, não usei um de verdade.
-PARA DEV: três linhas ligam, no começo do `roda.js`. `aoTempo(f)` diz a velocidade do mundo, de 1 a 0,25. `Tab` e `Q` se trocam em `mapa`.
-PARA QUEM FAZ TELA: `icones.js` serve para loja, celular e sacola: `silhueta('pao', 90, 60, cor)`.

@@ -96,3 +96,10 @@ Depois de `viagem`, `detido`, `hospital` e `morto`, ponha o corpo onde `rua.joga
 - `entrega.js`: a regra do segundo trabalho. `jogo/moto.js` e `jogo/guidao.js`: a moto. `jogo/cenas.js`: as cenas. Testes: `entrega`, `guidao`, `augusta`.
 - O main.js passa à missão `scene, chao, bate, corta, vira, olhar, teclas` e chama `MISSAO.filma(camera, dt)` depois de pôr a câmera.
 
+
+## Tiro, parkour, cidade viva e contato
+Entram pelos mesmos comandos (`ligar-rua.mjs` e `ligar-ciclo.mjs`), sem passo novo. Rode depois do `ligar-obra.mjs`: as vias da Augusta usadas são as que estão no jogo.
+- **Tiro** (`tiro.js`, `jogo/arma.js`): `?arma=pistola9` põe a arma no porte para testar; na história, ninguém a dá ainda. X saca e guarda, botão direito mira, esquerdo atira, R recarrega. Todo acerto em carro vira o evento `tiro_no_carro { id, meu, o, dir, forca, parte }`, e o jogo chama `dirigir.tiro`. Carro com criança: a arma baixa e nenhum projétil o acerta.
+- **Parkour** (`sobe.js`, `jogo/sobe.js`): Espaço sobe, C desce. `CLIPES` diz que movimento da Física usa que clipe; os curtos (até 1,35 m) sem clipe seguem a curva do quadril. `jogador.alto` é a altura acima do chão, e a polícia lê dali.
+- **Cidade viva** (`viva.js`, `jogo/viva.js`): `?viva=nao` desliga. Eventos: `porta_aco { abre }`, `camelo { monta }`, `pombos`, `gari_varre`, `lixo_para`, `cachorro_late`. A porta das lojas antigas desce no material de `city.js`; a das lojas da Obra é régua por régua, pela ficha de `obra.lojas()`.
+- **Contato** (`contato.js`): última conta da gente em cada passo. `rotina.contato.livre(x, z, pessoas)` e `.acha(x, z, pessoas, quem, { ate })` servem a quem for pôr alguém na rua. `pessoa.ct.ombro` é quanto ela gira o ombro (rad). Evento `licenca { quem, a, x, z }`. Mede-se com `node testes/contato.mjs 200 z`.
