@@ -25,6 +25,10 @@
 - Em cada um: medidas, `perfil` (lado), `secao` (frente), `planta` (cima), vidros, cortes de porta, peças de frente e traseira com material, o que se move e em que eixo, e o que muda do real. Desenho em quatro vistas: `fotos/desenho-ID.png`, feito com os mesmos números.
 - Mesmos eixos da silhueta. y positivo é a direita do carro.
 
+## Modelos que não saem do molde comum
+- `picape.py`: cabine do molde de hatch, caçamba e tampa próprias. Liga sozinho ao importar `acabamentos.py` e só age em quem tem `c['cacamba']`.
+- `prontos/`: GLB em cinco níveis e ficha, no mesmo contrato de `campo/carros/prontos`.
+
 ## Porta-malas (`malas`)
 - Mesmo formato do `prontos/tor-quintal.json`: metros, **x esquerda, y cima, z frente**, origem no chão e no meio dos eixos (não é o eixo da silhueta).
 - `litros` vem da ficha do carro real quando há `fonte_litros`; o comprimento é o que fecha esse volume dentro da silhueta. `estimado` diz o que é conta minha. No `tor-quintal` tudo foi medido na malha.

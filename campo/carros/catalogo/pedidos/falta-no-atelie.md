@@ -14,20 +14,11 @@ Os três primeiros são os pedidos pela direção em 28/12. Onde diz "nome suger
 | Barra dourada | `bijuteria` | 14 mm só entre as lanternas | nada | o mesmo `frisos_t` e o mesmo `dourado` |
 | Calota de argolas | `bijuteria`, `421` | seis argolas de 80 mm; cinco luas | recortes em trapézio | `calota` aceitar `furo='argola'` ou `'lua'` |
 
-## Defeitos de base, com conserto testado
+## Consertos de base
 
-Tudo num arquivo só, `atelie.diff`, contra a branch de 28/12. Da raiz do repositório: `git apply campo/carros/catalogo/pedidos/atelie.diff`
+Os de 28/12 de manhã já estão na branch. Em `atelie.diff` fica sempre só o que ainda falta aplicar: `git apply campo/carros/catalogo/pedidos/atelie.diff`. Hoje é uma mudança em `entrega.py`: a dobradiça da tampa da picape é embaixo.
 
-| Arquivo | Defeito | Conserto |
-|---|---|---|
-| `casca.py`, `painel` | o vão sumia na chapa inteira quando o contorno se cruzava em algum canto (11 a 15 chapas por carro) | tira só o laço |
-| `casca.py`, `painel` | bico de 2 mm no centro de toda emenda que cruza o meio do carro | o canto do meio recua junto com o vizinho |
-| `hatch.py`, `frente` | pela boca do para-choque via-se o chão | o fundo preto ficou 3 cm maior |
-| `hatch.py`, `roda` | raio da liga ondulado | tirei a borda dupla e afinei a malha |
-| `malas.py` | o batente aparecia pela lente da lanterna | recua atrás da caixa |
-| `interior.py` | a banheira atravessava a roda em carro estreito | acaba antes da caixa de roda |
-
-## Peças novas no mesmo arquivo: `aventura`, em `hatch.py`
+## Peças de SUV e picape: `aventura`, em `hatch.py`
 
 Desligadas por padrão; nada muda nos carros prontos.
 - `c['abas']`: moldura preta das rodas (redonda ou em trapézio) e faixa de baixo, cortadas em cada emenda. A parte da porta abre com a porta.

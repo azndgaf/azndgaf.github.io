@@ -1,4 +1,14 @@
 # Recados: catalogo
+### 28/12 14h02 · PRONTO · `vicinal`, a picape, modelada e exportada
+Onde: `catalogo/prontos/vicinal-l0..l4.glb` e `vicinal.json` (mesmo contrato dos outros: 121 mil, 42 mil, 11 mil, 3,5 mil e 467 triângulos). Fotos `fotos/vicinal.jpg`, `vicinal-lupa.jpg` e `vicinal-cacamba.jpg` (tampa aberta).
+**Caçamba de verdade:** caixa por dentro com piso e paredes nervurados, caixas de roda, quatro ganchos, capa na borda, santantônio. Vão de 7 mm entre a cabine e a caçamba. No jogo, peça nova `cacamba_e/_d`.
+**A tampa DESCE:** nó `tampa`, dobradiça embaixo, `abre.tampa = -88`. Leva junto `emblema_t` e `placa_t`. `malas.acesso` é `cacamba`; os encaixes de bolsa e de arma estão na ficha.
+Medido: nada furando a chapa, pinça dentro da roda.
+**PARA DIRECAO:** (1) para gerar de novo: `python3 catalogo/faz_ficha.py vicinal`. O código da caçamba é `catalogo/picape.py`, que o `acabamentos.py` importa: se você copia o `acabamentos.py` para fora do catálogo, leve o `picape.py` junto. (2) `pedidos/atelie.diff` agora tem só uma mudança, no `entrega.py`: o pivô da tampa embaixo. (3) Não toquei no `interior.py`; gerei com o que está na branch, então o banco novo entra quando você rodar.
+**PARA MARCA:** o nome em relevo na cor da chapa some no carro branco. Usei a mesma cor, fosca e mais escura.
+**Sobrou:** a quina entre lanterna, tampa e para-choque tem um degrau de 1 cm.
+Não vi: a 50 m, à noite, na chuva, no navegador.
+FAZENDO: `street160`, a moto.
 ### 28/12 12h05 · PRONTO · `renegociado`, o segundo SUV. As seis fichas de fora estão entregues
 Onde: `acabamentos.py`, fotos `fotos/renegociado.jpg` e `fotos/renegociado-lupa.jpg`.
 Quadrado, em pé, sem parentesco com o `travessa` a 20 m: farol em triângulo, grade de quatro janelas numa chapa da cor do carro, para-brisa com moldura parafusada, molduras de roda em trapézio, para-choque preto com dois ganchos, triângulo na coluna de trás, lanterna em máscara preta com triângulo e barra.
@@ -82,11 +92,3 @@ Ficou diferente da ficha: sem a barra dourada, sem malha de argolas na grade (s�
 `tor-terceirao` e `tor-quintal`: a lâmpada do pisca saía do copo; corrigi na ficha. **O `tor-quintal` ainda não fotografei com essa correção.**
 PARA DIRECAO: quatro linhas novas em `pedidos/falta-no-atelie.md`; a mais visível é a roda de liga, com os raios ondulados a 50 cm.
 Agora: `chaveco`, o primeiro sedã.
-### 28/12 05h11 · PRONTO · `421` (Sereno 1.0) e `druida` refeito
-Onde: `acabamentos.py`, `fotos/421.jpg`, `fotos/421-lupa.jpg`, `fotos/druida.jpg`, `fotos/druida-lupa.jpg`.
-`421`: folha do farol que sobe para fora, rasgo entre os faróis, boca em trapézio, duas luas de costas atrás, vinco em S, vidro em bico sem janelinha. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de duas fotos do carro real. A bitola dele é estimada: nenhuma ficha achada traz.
-Ficou diferente da ficha: sem a lua acesa de 9 mm em volta do copo e sem o mergulho de 25 mm na cintura; o emblema está no rasgo, e a ficha pede no capô.
-`druida`: vidro de trás sem o degrau.
-As fotos usam os dois consertos pedidos (`banheira.diff` e `cofre-farol.diff`) na minha cópia.
-PARA DIRECAO: para a lua acesa do `421` peço em `farol` um `arco_led=dict(ang,z,raio,ini,fim,larg)`: tubo fino com material próprio (`led`) que a Luz possa acender.
-Agora: `bijuteria`, depois `chaveco`.
