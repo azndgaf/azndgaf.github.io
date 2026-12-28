@@ -6,7 +6,7 @@ import { fichaVertice } from './materiais.js';
 import { pontos } from './cofre.js';
 const FINO = { pintura: .045, plastico: .07, vidro: .06, lanterna: .06, lente: .06, serigrafia: .09, forro: .12, preto: .12, carpete: .16, placa: .06 };
 const DENTRO = /^(forro|painel|painel_claro|tecido2?|carpete|preto|preto_liso|disco|borracha|refletor|cromado|bulbo|farol_fundo|aro_escuro)$/;
-const MOLE = { pintura: 1, plastico: .45, forro: .5, preto: .5, carpete: .4, placa: .8, cromado: .3, vidro: 0, serigrafia: 0, lente: 0, lanterna: 0, espelho: 0 };
+const MOLE = { pintura: 1, plastico: .45, forro: .5, preto: .5, carpete: .4, placa: 0, cromado: .3, vidro: 0, serigrafia: 0, lente: 0, lanterna: 0, espelho: 0 };
 
 // divide todas as arestas acima de L, em passadas, sem deixar emenda: a regra depende só do tamanho da aresta, então dois triângulos vizinhos decidem igual
 function divide(P, N, T, I, L){
@@ -18,7 +18,7 @@ function divide(P, N, T, I, L){
     idx = nova; if (!mexeu) break; }
   return { p, n, t, idx }; }
 
-export function prepara(mod, { fator = 1 } = {}){
+export function prepara(mod, { fator } = {}){ fator ??= mod.triangulos > 60000 ? 1 : mod.triangulos > 20000 ? 1.8 : 2.8;      // modelo de longe divide menos
   if (mod.preparado) return mod.preparado; const F = mod.ficha, S = { F, pecas: new Map() };
   // ---------- armação
   const h = .24, cx = mod.caixa, x0 = Math.min(cx.min.x, -F.larg / 2) - .02, y0 = cx.min.y - .02, z0 = cx.min.z - .03, X = Math.max(cx.max.x, F.larg / 2) + .02 - x0, Y = cx.max.y + .02 - y0, Z = cx.max.z + .03 - z0, nx = Math.max(4, Math.round(X / h)) + 1, ny = Math.max(4, Math.round(Y / h)) + 1, nz = Math.max(6, Math.round(Z / h)) + 1, hx = X / (nx - 1), hy = Y / (ny - 1), hz = Z / (nz - 1), nn = nx * ny * nz, id = (i, j, k) => (k * ny + j) * nx + i;
@@ -27,7 +27,7 @@ export function prepara(mod, { fator = 1 } = {}){
   // ---------- peças
   for (const [nome, d] of mod.pecas){
     const rigida = /^(roda|calota)_/.test(nome), Pp = [], Np = [], Tp = [], Ip = [], grupos = [], Cp = [], Mp = [], mole = [], den = []; let base = 0;
-    for (const { mat, g } of d.partes){ const at = g.attributes, L = (FINO[mat] || .3) * fator; const q = rigida ? { p: at.position.array, n: at.normal.array, t: at.uv.array, idx: g.index.array } : divide(at.position.array, at.normal.array, at.uv.array, g.index.array, L);
+    for (const { mat, g } of d.partes){ const at = g.attributes, L = fator > 1 && !/^(pintura|plastico|vidro|parabrisa)$/.test(mat) ? 9 : (FINO[mat] || .3) * fator; const q = rigida ? { p: at.position.array, n: at.normal.array, t: at.uv.array, idx: g.index.array } : divide(at.position.array, at.normal.array, at.uv.array, g.index.array, L);
       grupos.push({ mat, start: Ip.length, count: q.idx.length, v0: base, v1: base + q.p.length / 3 }); for (let i = 0; i < q.idx.length; i++) Ip.push(q.idx[i] + base); for (let i = 0; i < q.p.length; i++){ Pp.push(q.p[i]); Np.push(q.n[i]); } for (let i = 0; i < q.t.length; i++) Tp.push(q.t[i]);
       const f = fichaVertice(mat, nome), mo = MOLE[mat] ?? .25; for (let i = 0; i < q.p.length / 3; i++){ Cp.push(...f.cor); Mp.push(...f.mat); mole.push(mo); den.push(DENTRO.test(mat) ? 1 : 0); } base += q.p.length / 3; }
     const n = base, o = { nome, rigida, n, grupos, P0: new Float32Array(Pp), N0: new Float32Array(Np), uv: new Float32Array(Tp), idx: new Uint32Array(Ip), cor: new Float32Array(Cp), mat: new Float32Array(Mp), mole: new Float32Array(mole), dentro: new Uint8Array(den), cel: new Uint32Array(n), wt: new Float32Array(n * 3), grp: new Uint32Array(n), borda: new Float32Array(n).fill(1), caixa: d.caixa };

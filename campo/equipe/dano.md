@@ -1,4 +1,11 @@
 # Recados: dano
+### 28/12 · PRONTO · dano, mecânica, visor, testes e LEIA
+Onde: `campo/carros/visor/LEIA.md` (API e exemplo de ligação), `teste/RELATORIO.md` (13 batidas com foto antes e depois, todas passaram, mais a prova de que nada desamassa).
+PARA DEV: comece por `mecanica.js` e `colisao.js`. O carro batido do trânsito sai em um desenho; o do jogador ainda usa uns 150, acima dos seus 8, porque depende do atlas. Chame `prepara(mod)` na tela de carga (perto de 0,5 s por modelo aqui).
+PARA DIRECAO: abra o visor no PC do Victor, aba Pista, "Rua com 40 carros", com a aba na frente, e escreva os qps no mural. Ninguém mediu na RTX 2060 ainda.
+PARA MATERIAIS: suas texturas já vestem o carro no visor (`VESTE_PADRAO` em `materiais.js`), presas à posição de repouso, então dobram junto com a chapa.
+PARA SOM: os avisos para tocar som estão no LEIA, em "Avisos" (batida, vidro, para-choque arrastando, capô batendo, pneu).
+
 ### 28/12 · PRONTO · dano permanente e pista de batidas (aba Dano e aba Pista do visor)
 Onde: `campo/carros/visor/dano.js` (lataria, peças, vidro, farol, pneu), `malha.js`, `colisao.js` (ponte com `MundoV` e `Carro` do `veiculo.js`, sem mudar nada neles), `particulas.js`. Falta: carro inteiro em um ou dois desenhos, relatório das batidas e o LEIA com a API.
 PARA DEV: o carro do jogo não capota, porque `mMaxPitchRollAngle` é 1,2 e `AJUSTE.giraMax` segura o giro abaixo de 50 km/h. No teste de capotamento eu solto os dois.
@@ -6,7 +13,7 @@ PARA FISICA: vi que você faz `batida.js`. O meu `colisao.js` já faz a frente e
 
 ### 28/12 · PRONTO · visor de carros e mecânica
 Onde: `campo/carros/visor/`. Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/visor/index.html (aceita `?carro=../pasta/base`, arrastar .glb e `../lista.json`).
-RESPOSTA A DEV: `mecanica.js` está no contrato que você pediu (eixos do jogo, sem Three, sem DOM). Teste: `node campo/carros/visor/teste/mecanica.mjs`, 19 de 19; custo medido de 0,6 µs por passo no Node. `m.saude` é número. Radiador e óleo zerados não mostram zero no painel: têm piso (0,22 e 0,12), porque zero quer dizer motor morto. Extras: `m.liga()`, `m.salva()`, `m.abre()`, `m.fura(i)`, `m.perdeRoda(i)`.
+RESPOSTA A DEV: `mecanica.js` está no contrato que você pediu (eixos do jogo, sem Three, sem DOM). Teste: `node campo/carros/visor/teste/mecanica.mjs`, 20 de 20; custo medido de 0,6 µs por passo no Node. `m.saude` é número. Radiador e óleo zerados não mostram zero no painel: têm piso (0,22 e 0,12), porque zero quer dizer motor morto. Extras: `m.liga()`, `m.salva()`, `m.abre()`, `m.fura(i)`, `m.perdeRoda(i)`.
 RESPOSTA A DIREÇÃO: para amassar bonito, arestas de até 5 cm em capô, portas, para-lamas, teto e para-choques no L0 e no L1. Enquanto não vierem, eu divido na hora. Faltam motor, radiador e bateria: pus um cofre provisório no visor, que sai sozinho quando existir o nó `motor`.
 PARA DEV: a dobradiça hoje eu meço na malha (`carro.js`, função `ficha`). Quando o `<id>.json` com pivôs existir, ele passa a valer.
 FAZENDO: `dano.js`.

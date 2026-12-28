@@ -1,6 +1,6 @@
 // materiais.js: monta os materiais dos carros pelo NOME (campo/carros/LEIA.md) e já deixa neles os ganchos do dano.
 //   const mats = criaMateriais({ cor: '#7a0d0b' });   mats.get('pintura', { peca: 'capo', dano: true })
-//   await mats.texturas('../texturas/');              // lê texturas.json, se existir, e pluga (formato no LEIA.md)
+//   await mats.texturas('../texturas/');              // veste com as texturas do artista de materiais (indice.json)
 // Três famílias:
 //   criaMateriais()  um material por nome: carro do jogador e carros a poucos metros
 //   materialUnico()  tudo num material só, por atributo de vértice: um desenho por malha, para trânsito instanciado
@@ -170,7 +170,12 @@ const FRAG_VIDRO = /* glsl */`
   #endif
   gl_FragColor.a = aV;`;
 
-export function criaMateriais(op = {}){
+// que textura veste cada material (nomes de campo/carros/texturas/indice.json). Troque aqui, ou em criaMateriais({ veste: {...} }), para outra época ou carro gasto
+export const VESTE_PADRAO = { tecido: { t: 'tecido/malha_preta' }, tecido2: { t: 'tecido/pontilhado' }, painel: { t: 'plastico/painel_areia' }, painel_claro: { t: 'plastico/painel_areia', cor: [5.6, 5.4, 5.1] }, couro: { t: 'tecido/couro_liso' }, forro: { t: 'tecido/forro' }, carpete: { t: 'tecido/carpete' }, plastico: { t: 'plastico/parachoque_novo' }, preto_liso: { t: 'plastico/preto_brilhante' }, borracha: { t: 'plastico/borracha' },
+  aro: { t: 'metal/liga' }, calota: { t: 'metal/liga', cor: [.86, .86, .88], metal: .75 }, tambor: { t: 'metal/fundido' }, pinca: { t: 'metal/fundido' }, pneu: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, pneu_lado: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, banda: { t: 'pneu/banda_comum_novo', uv: 1 }, disco: { t: 'metal/disco_riscado', uv: 1 } };
+const TRI_COMUM = `
+  uniform sampler2D tC, tN, tO; uniform vec2 uM; vec3 tW; vec2 tA, tB, tD; vec3 trS(sampler2D t){ return texture2D(t, tA).rgb*tW.x + texture2D(t, tB).rgb*tW.y + texture2D(t, tD).rgb*tW.z; } vec2 trI(vec2 c){ vec3 n = texture2D(tN, c).rgb*2. - 1.; return n.xy/max(n.z, .25); }`;
+export function criaMateriais(op = {}){ const VESTE = { ...VESTE_PADRAO, ...op.veste };
   const U = { uCor: { value: new THREE.Color(op.cor || '#ab1a18') }, uFloco: { value: op.floco ?? 0 }, uMolhado: { value: 0 } }, cache = new Map(), tex = new Map(), todos = [];
   function faz(nome, { peca = '', dano = false, proprio = false, pneu = null } = {}){
     const t = TABELA[nome] || (console.warn('material sem ficha:', nome), { cor: [.5, 0, .5], r: .5, m: 0 }), plast = t.base === 'plastico' || /parachoque|retrovisor|calota|grade/.test(peca);
@@ -200,20 +205,22 @@ export function criaMateriais(op = {}){
             #endif
             { float px = length(fwidth(vRep)), pt = smoothstep(.003, .0006, px); vec3 q = vRep*420.; float a0 = nC(q); clearcoatNormal = normalize(clearcoatNormal + normalMatrix*(vec3(nC(q + vec3(.5,0,0)), nC(q + vec3(0,.5,0)), nC(q + vec3(0,0,.5))) - a0)*.010*pt); }        // casca de laranja
           #endif`); }
+      if (m.defines.TRI) f = f.replace('#include <common>', '#include <common>' + TRI_COMUM).replace('#include <map_fragment>', 'tW = pow(abs(normalize(vNl)), vec3(8.)); tW /= tW.x + tW.y + tW.z; tA = vRep.zy*uM; tB = vRep.xz*uM + vec2(.41, .17); tD = vRep.xy*uM + vec2(.23, 0.); diffuseColor.rgb *= trS(tC); vec3 tOrm = trS(tO);')
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(roughness*tOrm.g, 0., 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness*tOrm.b;').replace('#include <aomap_fragment>', '{ float ao = mix(1., tOrm.r, .8); reflectedLight.indirectDiffuse *= ao; reflectedLight.indirectSpecular *= mix(1., ao, .7); }')
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n { vec2 a = trI(tA), b = trI(tB), d = trI(tD); vec3 q = vec3(0., a.y, a.x)*tW.x + vec3(b.x, 0., b.y)*tW.y + vec3(d.x, d.y, 0.)*tW.z; normal = normalize(normal + normalize(normalMatrix*q + 1e-6)*length(q)); }');
       if (!t.vidro) f = f.replace('#include <lights_physical_fragment>', FRAG_TINTA + '\n#include <lights_physical_fragment>\n' + (t.tinta ? AVESSO : '') + FRAG_TINTA_APLICA);
       else f = f.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n float luzV = dot(reflectedLight.indirectDiffuse + reflectedLight.directDiffuse, vec3(.33))*6.;' + FRAG_VIDRO);
       s.fragmentShader = f; };
     m.customProgramCacheKey = () => ['carro4', t.tinta ? 't' : t.vidro ? 'v' : 'c', JSON.stringify(m.defines)].join('|');
     poeTex(nome, m); if (!proprio) cache.set(chave, m); todos.push(m); return m;
   }
-  // texturas: { cor, normal, rugosidade, metal, ao, escala, forca }; a escala é em voltas por metro, porque o UV do ateliê já está em metros nas chapas
-  function poeTex(nome, m){ const t = tex.get(nome); if (!t) return; const L = [['cor', 'map'], ['normal', 'normalMap'], ['rugosidade', 'roughnessMap'], ['metal', 'metalnessMap'], ['ao', 'aoMap']];
-    for (const [a, b] of L) if (t[a]) m[b] = t[a]; if (t.cor && !t.multiplica) m.color.set(1, 1, 1); if (t.rugosidade) m.roughness = 1; if (t.metal) m.metalness = 1; if (t.normal) m.normalScale.setScalar(t.forca ?? 1); m.needsUpdate = true; }
-  async function texturas(base){
-    const r = await fetch(base + 'texturas.json').catch(() => null); if (!r || !r.ok) return []; const j = await r.json(), ld = new THREE.TextureLoader(), feitas = [];
-    await Promise.all(Object.entries(j.materiais || j).map(async ([nome, d]) => { if (!TABELA[nome] || typeof d !== 'object') return; const o = { forca: d.forca, multiplica: d.multiplica };
-      for (const k of ['cor', 'normal', 'rugosidade', 'metal', 'ao']) if (d[k]) try { const x = await ld.loadAsync(base + d[k]); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.flipY = false; x.anisotropy = 8; const e = d.escala || 1; x.repeat.set(e, e); if (k === 'cor') x.colorSpace = THREE.SRGBColorSpace; o[k] = x; } catch (e){ console.warn('textura não abriu:', d[k]); }
-      tex.set(nome, o); for (const m of todos) if (m.name === nome) poeTex(nome, m); feitas.push(nome); })); return feitas; }
+  // texturas do ateliê (campo/carros/texturas, do artista de materiais): lê indice.json e veste pelo nome. Sem a pasta, fica a cor lisa.
+  // Superfície sem direção entra triplanar em metros, pela posição de REPOUSO (vRep): quando a chapa dobra, a textura dobra junto. Pneu e disco usam o UV
+  let ind = null, baseT = ''; const TL = new THREE.TextureLoader(), abre = (n, s, rep = true) => { const k = n + '_' + s; if (tex.has(k)) return tex.get(k); const x = TL.load(baseT + k + '.webp'); x.colorSpace = s === 'cor' ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.wrapS = x.wrapT = rep ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; x.anisotropy = 8; tex.set(k, x); return x; };
+  function poeTex(nome, m){ const d = ind && VESTE[nome]; if (!d || !ind[d.t]) return; const f = (s) => abre(d.t, s);
+    if (d.uv){ m.map = f('cor'); m.normalMap = f('normal'); m.roughnessMap = m.metalnessMap = f('orm'); m.roughness = m.metalness = 1; m.color.set(1, 1, 1); m.userData.escala = 1; }
+    else { const M = ind[d.t].metros; m.defines.TRI = 1; m.roughness = m.metalness = 1; if (d.metal !== undefined) m.metalness = d.metal; m.color.setRGB(...(d.cor || [1, 1, 1]), THREE.LinearSRGBColorSpace); Object.assign(m.userData.U, { tC: { value: f('cor') }, tN: { value: f('normal') }, tO: { value: f('orm') }, uM: { value: new THREE.Vector2(1 / M[0], 1 / M[1]) } }); } m.needsUpdate = true; }
+  async function texturas(base = '../texturas/'){ const r = await fetch(base + 'indice.json').catch(() => null); if (!r || !r.ok) return []; ind = await r.json(); baseT = base; const v = []; for (const m of todos){ poeTex(m.name, m); } for (const n in VESTE) if (ind[VESTE[n].t]) v.push(n); return v; }
   return { get: faz, U, texturas, todos, pinta(cor, floco){ U.uCor.value.set(cor); if (floco !== undefined) U.uFloco.value = floco; }, libera(){ for (const m of todos) m.dispose(); } };
 }
 
@@ -221,9 +228,11 @@ export function criaMateriais(op = {}){
 // atributos: color (cor linear), aMat = (rugosidade, metal, verniz, classe). classe: 0 comum, 1 pintura, 2 vidro, 3 farol, 4 lanterna, 5 seta, 6 ré. aInst (por carro) = (freio, faróis, seta esq/dir -1..1, floco)
 export const CLASSE = { pintura: 1, vidro: 2, serigrafia: 2, bulbo: 3, lente: 3, refletor: 3, lanterna: 4, ambar: 5, lente_re: 6 };
 export function fichaVertice(nome, peca = ''){ const t = TABELA[nome] || TABELA.preto; let k = CLASSE[nome] || 0; if (nome === 'refletor' && !/farol/.test(peca)) k = 0; if (nome === 'bulbo' && /lanterna/.test(peca)) k = 4; return { cor: t.vidro && k === 2 ? [.010, .013, .013] : t.cor, mat: [t.r, t.m, t.tinta ? 1 : 0, k] }; }
+export const MAX_PECAS = 48;      // peças por carro no material único com dano
 export function materialUnico({ dano = false, instanciado = true } = {}){
   const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, clearcoat: 1, clearcoatRoughness: .03, roughness: 1, metalness: 1, side: THREE.DoubleSide }); m.name = 'carro_unico'; m.defines = { ...m.defines, DUREZA: '1.', CHAPA: 1 }; if (dano) m.defines.DANO = 1; if (instanciado) m.defines.INST = 1;
-  const Um = m.userData.U = { uCor: { value: new THREE.Color('#ab1a18') }, uInst: { value: new THREE.Vector4(0, 0, 0, 0) } };
+  const Um = m.userData.U = { uCor: { value: new THREE.Color('#ab1a18') }, uInst: { value: new THREE.Vector4(0, 0, 0, 0) } }; if (dano){ Um.uPecas = { value: Array.from({ length: MAX_PECAS }, () => new THREE.Matrix4()) }; Um.uEstP = { value: new Float32Array(MAX_PECAS) }; } const PC = dano ? `attribute float aPeca; uniform mat4 uPecas[${MAX_PECAS}]; uniform float uEstP[${MAX_PECAS}]; varying float vEstP;\n` : '', PM = dano ? '\n transformed = (uPecas[int(aPeca + .5)]*vec4(transformed, 1.)).xyz; vEstP = uEstP[int(aPeca + .5)];' : '';
+  if (dano){ const dp = m.userData.sombra = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); dp.onBeforeCompile = (s) => { s.uniforms.uPecas = Um.uPecas; s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n attribute float aPeca; uniform mat4 uPecas[${MAX_PECAS}];`).replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (uPecas[int(aPeca + .5)]*vec4(transformed, 1.)).xyz;'); }; }
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, Um);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + VERT_COMUM + `
       attribute vec4 aMat; varying vec4 vMat; varying vec4 vInst; varying vec3 vCorI;
@@ -232,7 +241,7 @@ export function materialUnico({ dano = false, instanciado = true } = {}){
       #else
         uniform vec4 uInst;
       #endif
-      uniform vec3 uCor;`).replace('#include <begin_vertex>', '#include <begin_vertex>' + VERT + `
+      uniform vec3 uCor;\n` + PC).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>' + (dano ? '\n objectNormal = mat3(uPecas[int(aPeca + .5)])*objectNormal;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>' + VERT + PM + `
       vMat = aMat;
       #ifdef INST
         vInst = aInst;
@@ -243,12 +252,11 @@ export function materialUnico({ dano = false, instanciado = true } = {}){
       #ifdef USE_INSTANCING_COLOR
         vCorI = instanceColor.xyz;
       #endif`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + FRAG_COMUM + '\n varying vec4 vMat; varying vec4 vInst; varying vec3 vCorI;')
-      .replace('#include <color_fragment>', 'bool pin = abs(vMat.w - 1.) < .5; diffuseColor.rgb = pin ? vCorI : vColor; if (pin){ float vis = abs(dot(normalize(vViewPosition), normalize(vNormal))); diffuseColor.rgb *= mix(1., mix(.55, 1.18, vis), vInst.w*.8); }')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + FRAG_COMUM + (dano ? '\n varying float vEstP;' : '') + '\n varying vec4 vMat; varying vec4 vInst; varying vec3 vCorI;')
+      .replace('#include <color_fragment>', (dano ? 'if (abs(vMat.w - 2.) < .5 && vEstP > 1.5 && vDan.w > .012 + .05*pow(nC(vRep*30.), 3.)) discard;\n' : '') + 'bool pin = abs(vMat.w - 1.) < .5; diffuseColor.rgb = pin ? vCorI : vColor; if (pin){ float vis = abs(dot(normalize(vViewPosition), normalize(vNormal))); diffuseColor.rgb *= mix(1., mix(.55, 1.18, vis), vInst.w*.8); }')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pin ? mix(.5, .34, vInst.w) : vMat.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = pin ? .62*vInst.w : vMat.y;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FRAG_NORMAL)
-      .replace('#include <emissivemap_fragment>', `
-        { float k = floor(vMat.w + .5); if (k == 3.) totalEmissiveRadiance += vec3(1., .95, .85)*2.6*vInst.y; else if (k == 4.) totalEmissiveRadiance += vec3(1., .03, .015)*(.45*vInst.y + 2.2*vInst.x); else if (k == 5.) totalEmissiveRadiance += vec3(1., .33, .02)*3.*step(.5, vInst.z*sign(vRep.x)); }`)
-      .replace('#include <lights_physical_fragment>', FRAG_TINTA + '\n#include <lights_physical_fragment>\n #ifdef USE_CLEARCOAT\n if (!pin || !gl_FrontFacing) material.clearcoat = 0.; if (!gl_FrontFacing) material.diffuseColor *= .38;\n #endif\n' + FRAG_TINTA_APLICA); };
+      .replace('#include <emissivemap_fragment>', '\n{ float k = floor(vMat.w + .5);' + (dano ? ' if (vEstP > .5 && k > 2.) k = 0.;' : '') + ' if (k == 3.) totalEmissiveRadiance += vec3(1., .95, .85)*2.6*vInst.y; else if (k == 4.) totalEmissiveRadiance += vec3(1., .03, .015)*(.45*vInst.y + 2.2*vInst.x); else if (k == 5.) totalEmissiveRadiance += vec3(1., .33, .02)*3.*step(.5, vInst.z*sign(vRep.x)); }')
+      .replace('#include <lights_physical_fragment>', FRAG_TINTA + '\n#include <lights_physical_fragment>\n' + (dano ? ' if (abs(vMat.w - 2.) < .5 && vEstP > .5){ float tv = smoothstep(.55, .75, nC(vRep*vec3(60.)))*.6; material.diffuseColor = mix(material.diffuseColor, vec3(.5, .55, .55), .25 + tv); material.roughness = .4; }\n' : '') + ' #ifdef USE_CLEARCOAT\n if (!pin || !gl_FrontFacing) material.clearcoat = 0.; if (!gl_FrontFacing) material.diffuseColor *= .38;\n #endif\n' + FRAG_TINTA_APLICA); };
   m.customProgramCacheKey = () => 'unico3|' + JSON.stringify(m.defines); return m;
 }

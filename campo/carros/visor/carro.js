@@ -8,6 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { cofre } from './cofre.js';
 import { TRANSPARENTES, fichaVertice } from './materiais.js';
 
+const TX = await import('../texturas/materiais.js').catch(() => null);      // só para o UV certo de pneu e disco (uvDaRoda); sem a pasta, fica o UV do arquivo
 // peças que existem dos dois lados e são independentes; as outras com _e/_d são metades de uma peça só
 const DE_LADO = /^(paralama|porta_f|porta_t|farol|lanterna|retrovisor|vidro_l\d|roda_f|roda_t|banco_f|banco_t)$/;
 // o que é peça móvel; todo o resto vira o "corpo"
@@ -27,11 +28,13 @@ function modelo(cena, url){
   cena.traverse((o) => { if (!o.isMesh) return; let no = o; while (no.parent && no.parent !== cena && !no.name.match(/^[a-z]/)) no = no.parent; let nome = (o.parent && o.parent !== cena && o.parent.type === 'Group' && o.parent.name ? o.parent.name : o.name).replace(/\.\d+$/, '');
     const m = nome.match(/^(.*)_([ed])$/); if (m && !DE_LADO.test(m[1])) nome = m[1]; let mat = o.material.name.replace(/\.\d+$/, ''); tri += o.geometry.index.count / 3;
     if (/^roda_/.test(nome) && mat === 'calota') nome = nome.replace('roda', 'calota');
-    const alvo = MOVEL.test(nome) ? nome : 'corpo'; if (!pecas.has(alvo)) pecas.set(alvo, new Map()); const p = pecas.get(alvo); if (!p.has(mat)) p.set(mat, []); p.get(mat).push(limpa(o)); });
+    const alvo = MOVEL.test(nome) ? nome : /^(tecido2?|couro|painel|painel_claro|forro|carpete|tela|marca|mostrador|ponteiro|cinto)$/.test(mat) ? 'cabine' : 'corpo';      // o que é de dentro quase nunca amassa: fica à parte para não custar na batida
+    if (!pecas.has(alvo)) pecas.set(alvo, new Map()); const p = pecas.get(alvo); if (!p.has(mat)) p.set(mat, []); p.get(mat).push(limpa(o)); });
   const out = { url, triangulos: tri, pecas: new Map(), caixa: new THREE.Box3() };
   for (const [nome, mats] of pecas){ const L = []; const caixa = new THREE.Box3();
     for (const [mat, gs] of mats){ const g = gs.length > 1 ? mergeGeometries(gs) : gs[0]; g.computeBoundingBox(); g.computeBoundingSphere(); caixa.union(g.boundingBox); L.push({ mat, g }); } out.pecas.set(nome, { nome, partes: L, caixa }); if (!/retrovisor/.test(nome)) out.caixa.union(caixa); }
   out.ficha = ficha(out);
+  if (TX && TX.uvDaRoda) for (const k in out.ficha.rodas){ const R = out.ficha.rodas[k]; for (const q of out.pecas.get('roda_' + k).partes) if (/^(pneu|pneu_lado|banda|disco)$/.test(q.mat)) try { const f = { geometry: q.g, matrixWorld: new THREE.Matrix4() }; TX.uvDaRoda(f, q.mat, new THREE.Matrix4(), new THREE.Vector3(R.x, R.y, R.z)); q.g = f.geometry; } catch (e){ console.warn('uvDaRoda:', e.message); } }
   if (out.pecas.has('corpo') && !cena.getObjectByName('motor') && tri > 20000 && out.ficha.rodas.f_e) for (const { mat, gs } of cofre(out.ficha)){ const C = out.pecas.get('corpo'), q = C.partes.find((x) => x.mat === mat), G = mergeGeometries([...(q ? [q.g] : []), ...gs.map((g) => { const n = g.clone(); n.setIndex(new THREE.BufferAttribute(new Uint32Array(g.index.array), 1)); return n; })]); G.computeBoundingBox(); G.computeBoundingSphere(); tri += gs.reduce((s, g) => s + g.index.count / 3, 0); if (q) q.g = G; else C.partes.push({ mat, g: G }); }
   out.triangulos = tri; return out;
 }
@@ -44,6 +47,7 @@ function ficha(m){
       F.dobra[n] = { p: [s * (x - .035), 0, z - .02], eixo: [.03 * -s, 1, 0], abre: -s, max: 1.15, massa: 25 }; }
     if (n === 'capo'){ const b = p.caixa; let y = 0; varre(p, (a, h, c) => { if (c < b.min.z + .06) y = Math.max(y, h); }); F.dobra[n] = { p: [0, y - .03, b.min.z + .03], eixo: [1, 0, 0], abre: -1, max: 1.0, massa: 15 }; }
     if (n === 'tampa'){ const b = p.caixa; let z = -9; varre(p, (a, h, c) => { if (h > b.max.y - .04) z = Math.max(z, c); }); F.dobra[n] = { p: [0, b.max.y - .02, z - .02], eixo: [1, 0, 0], abre: 1, max: 1.35, massa: 14 }; } }
+  { const a = m.pecas.get('placa_t'), b = m.pecas.get('tampa'); F.placaNaTampa = !!(a && b && a.caixa.min.y > b.caixa.min.y - .03); }
   const v = m.pecas.get('volante'); if (v){ // eixo da coluna: a direção de menor espalhamento do aro
     const pt = []; for (const q of v.partes) if (q.mat === 'couro') varre({ partes: [q] }, (a, b, c) => pt.push([a, b, c])); if (!pt.length) varre(v, (a, b, c) => pt.push([a, b, c])); const c = [0, 1, 2].map((k) => pt.reduce((s, p) => s + p[k], 0) / pt.length); let n = [0, .35, -.93];
     const C = [0, 1, 2].map((i) => [0, 1, 2].map((j) => pt.reduce((s, p) => s + (p[i] - c[i]) * (p[j] - c[j]), 0) / pt.length)), tr = C[0][0] + C[1][1] + C[2][2]; for (let k = 0; k < 40; k++){ const w = [0, 1, 2].map((i) => tr * n[i] - C[i][0] * n[0] - C[i][1] * n[1] - C[i][2] * n[2]), l = Math.hypot(...w); n = w.map((x) => x / l); }      // potência em (tr·I − C): converge para o menor autovalor
@@ -55,7 +59,7 @@ function ficha(m){
 export function varre(p, f){ for (const q of p.partes){ const a = q.g.attributes.position.array; for (let i = 0; i < a.length; i += 3) f(a[i], a[i + 1], a[i + 2]); } }
 
 // quem anda junto com quem: vidro, retrovisor e emblema seguem a peça em que estão presos
-export const DONO = (n, F) => { let m; if ((m = n.match(/^vidro_l([0123])_([ed])$/))) return 'porta_' + (m[1] < 2 ? 'f' : 't') + '_' + m[2]; if ((m = n.match(/^retrovisor_([ed])$/))) return 'porta_f_' + m[1]; if (n === 'vidro_t' || n === 'emblema_t') return 'tampa'; if (n === 'placa_f') return 'parachoque_f'; if ((m = n.match(/^calota_(.*)$/))) return 'roda_' + m[1]; return null; };
+export const DONO = (n, F) => { let m; if ((m = n.match(/^vidro_l([0123])_([ed])$/))) return 'porta_' + (m[1] < 2 ? 'f' : 't') + '_' + m[2]; if ((m = n.match(/^retrovisor_([ed])$/))) return 'porta_f_' + m[1]; if (n === 'vidro_t' || n === 'emblema_t' || (n === 'placa_t' && F && F.placaNaTampa)) return 'tampa'; if (n === 'placa_f') return 'parachoque_f'; if ((m = n.match(/^calota_(.*)$/))) return 'roda_' + m[1]; return null; };
 
 const _q = new THREE.Quaternion(), _v = new THREE.Vector3();
 export class Carro {
@@ -67,7 +71,7 @@ export class Carro {
       else for (const { mat, g: geo } of d.partes){ const luz = /^(farol|lanterna)_/.test(nome) || (nome === 'parachoque_f' && /lente|refletor/.test(mat)) || /^(vidro_|parabrisa)/.test(nome); const M = materiais.get(mat, { peca: nome, dano, proprio: luz }), me = new THREE.Mesh(geo, M); me.name = nome + ':' + mat; me.castShadow = !TRANSPARENTES.includes(mat) || mat === 'lanterna'; me.receiveShadow = true;
         if (TRANSPARENTES.includes(mat)) me.renderOrder = /^(vidro|parabrisa)/.test(nome) ? 3 : 2; g.add(me); g.userData.malhas.push(me); if (luz) this.lamp.push({ peca: nome, mat, M }); } }
     // articulações: cada peça móvel ganha um grupo no ponto da dobradiça, e a malha entra deslocada para ficar no lugar
-    for (const nome in this.p){ const g = this.p[nome], dono = DONO(nome), pai = dono && this.p[dono] ? this.p[dono] : this.corpo; let piv = [0, 0, 0]; const D = F.dobra[nome]; if (D) piv = D.p; const r = nome.match(/^roda_(.*)$/); if (r){ const R = F.rodas[r[1]]; piv = [R.x, R.y, R.z]; } if (nome === 'volante' && F.volante) piv = F.volante.p;
+    for (const nome in this.p){ const g = this.p[nome], dono = DONO(nome, F), pai = dono && this.p[dono] ? this.p[dono] : this.corpo; let piv = [0, 0, 0]; const D = F.dobra[nome]; if (D) piv = D.p; const r = nome.match(/^roda_(.*)$/); if (r){ const R = F.rodas[r[1]]; piv = [R.x, R.y, R.z]; } if (nome === 'volante' && F.volante) piv = F.volante.p;
       g.userData.piv = new THREE.Vector3(...piv); g.userData.dono = pai === this.corpo ? null : dono; g.userData.pai = pai; }
     for (const nome in this.p){ const g = this.p[nome], u = g.userData, pp = u.dono ? this.p[u.dono].userData.piv : new THREE.Vector3(); if (u.dono && !F.dobra[nome]) u.piv.copy(pp); g.position.copy(u.piv).sub(pp); for (const m of u.malhas) m.position.copy(u.piv).negate(); u.pos0 = g.position.clone(); u.pai.add(g); }
     // a pinça do freio não gira com a roda: sai do nó e vai para o cubo, que só esterça

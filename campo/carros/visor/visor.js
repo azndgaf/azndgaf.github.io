@@ -12,7 +12,7 @@ export const avisa = (t) => { const a = $('#aviso'); a.textContent = t; a.classL
 
 let base = Q.get('carro') || '../prova/hatch', nivel = '0', modo = 'orbita', velo = 0, est = 0, cor = '#ab1a18', floco = 0; const L = { farol: 0, freio: 0, re: 0, seta: 0, milha: 0 }, aberto = {}, alvo = {};
 let mats = criaMateriais({ cor, floco }), carro = null, extras = []; V.mats = mats;
-mats.texturas('../texturas/').then((f) => { if (f.length) avisa('Texturas ligadas: ' + f.join(', ')); });
+const semTex = Q.has('liso'); if (!semTex) await mats.texturas('../texturas/');
 const url = (k) => /\.glb$/.test(base) ? base : `${base}-l${k}.glb`;
 function envia(){ const e = AMBIENTES[amb.atual || 'estudio'].env; scene.traverse((o) => { const m = o.material; if (m && m.envMapIntensity !== undefined && o !== amb.chao) m.envMapIntensity = (m.userData.ficha ? (m.userData.ficha.env ?? (m.userData.ficha.dentro ? .55 : 1)) : 1) * e; }); }
 V.envia = envia;
