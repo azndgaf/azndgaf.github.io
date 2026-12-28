@@ -41,7 +41,7 @@ def monta(car,f):
             usadas.append((q.buffer(-3),p['texto']))
         letra=d.get('letra'); tr=min(L.traco_min(v) for k,v in d.items() if k in('letra','detalhe') and not(k=='detalhe' and 'base' in d))
         cores={'letra':p['mat'] if not p['cor'] else p['cor']}; cores.update(p['cores'] or {}); cores={k:v for k,v in cores.items() if k in d}
-        if tr<1 and p['mat']!='adesivo': avisos.append(f"{car['id']} {p['texto']} traço {tr}")
+        if tr<1 and p['mat']!='adesivo': erros.append(f"{car['id']} {p['texto']} traço {tr}")
         out.append(dict(g=g,d=d,p=p,w=w,h=h,ctr=ab,traco=tr,cores=cores,tras=tras))
     return out
 def pinta(v,car): 

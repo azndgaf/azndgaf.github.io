@@ -104,7 +104,8 @@ def escreve(partes,estilo,altura):
     for c,gg in sai.items():
         g=af.scale(unary_union(gg),k*e.get('sx',1),k,origin=(0,0))
         if e.get('incl'): g=af.affine_transform(g,[1,math.tan(math.radians(e['incl'])),0,1,0,0])
-        if e.get('peso'): g=g.buffer(e['peso']*altura,join_style='mitre',mitre_limit=3)
+        pe=e.get('peso',0)+max(0,20-altura)*.003   # letra pequena engrossa, senão quebra no molde
+        if pe: g=g.buffer(pe*altura,join_style='mitre',mitre_limit=3)
         q=e.get('raio',0)*altura
         if e.get('canto')=='redondo': g=g.buffer(-q*.6).buffer(q*1.2).buffer(-q*.6)
         if e.get('canto')=='chanfro': g=g.buffer(-q,join_style='mitre').buffer(q,join_style='bevel')

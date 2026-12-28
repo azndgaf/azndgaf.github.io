@@ -49,13 +49,13 @@
      "letra": "caixa larga, quinas cortadas a 45 graus",
      "estilo": "dop-80",
      "onde": "tampa",
-     "largura_mm": 90.1,
+     "largura_mm": 90.6,
      "centro_mm": {
       "y": 435,
       "z": 787
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 2.58,
+     "traco_min_mm": 3.03,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -64,10 +64,10 @@
       "caixa_mm": [
        10,
        46.94,
-       90.11,
-       15.79
+       90.63,
+       16.27
       ],
-      "linha_de_base_y": 62.3
+      "linha_de_base_y": 62.56
      }
     },
     {
@@ -91,11 +91,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       76.73,
+       77.21,
        155.17,
        41.31
       ],
-      "linha_de_base_y": 117.4
+      "linha_de_base_y": 117.88
      }
     }
    ],
@@ -154,13 +154,13 @@
      "letra": "itálica de ombro redondo, fim dos anos 90",
      "estilo": "dop-90",
      "onde": "tampa",
-     "largura_mm": 31.6,
+     "largura_mm": 32.3,
      "centro_mm": {
       "y": 504,
       "z": 820
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.16,
+     "traco_min_mm": 2.33,
      "camadas": {
       "letra": "cromo"
      },
@@ -169,10 +169,10 @@
       "caixa_mm": [
        10,
        50.01,
-       31.59,
-       15.43
+       32.33,
+       15.88
       ],
-      "linha_de_base_y": 65.23
+      "linha_de_base_y": 65.46
      }
     },
     {
@@ -183,13 +183,13 @@
      "letra": "itálica de ombro redondo, fim dos anos 90",
      "estilo": "dop-90",
      "onde": "tampa",
-     "largura_mm": 23.6,
+     "largura_mm": 24.2,
      "centro_mm": {
       "y": 508,
       "z": 795
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.76,
+     "traco_min_mm": 2.21,
      "camadas": {
       "letra": "cromo"
      },
@@ -197,11 +197,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       79.45,
-       23.56,
-       12.45
+       79.9,
+       24.16,
+       13.02
       ],
-      "linha_de_base_y": 91.67
+      "linha_de_base_y": 92.41
      }
     },
     {
@@ -225,11 +225,11 @@
       "grupo": "p4",
       "caixa_mm": [
        10,
-       105.89,
+       106.92,
        145.25,
        34.21
       ],
-      "linha_de_base_y": 139.52
+      "linha_de_base_y": 140.55
      }
     }
    ],
@@ -392,13 +392,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 79.1,
+     "largura_mm": 79.7,
      "centro_mm": {
       "y": -500,
       "z": 750
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.93,
+     "traco_min_mm": 2.24,
      "camadas": {
       "letra": "cromo"
      },
@@ -407,10 +407,10 @@
       "caixa_mm": [
        10,
        50.65,
-       79.14,
-       13.59
+       79.73,
+       14.22
       ],
-      "linha_de_base_y": 61.79
+      "linha_de_base_y": 62.08
      }
     },
     {
@@ -435,11 +435,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       78.24,
+       78.87,
        50.28,
        24.61
       ],
-      "linha_de_base_y": 102.54
+      "linha_de_base_y": 103.17
      }
     },
     {
@@ -450,13 +450,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 35.6,
+     "largura_mm": 36.5,
      "centro_mm": {
       "y": 522,
       "z": 752
      },
      "relevo_mm": 0.15,
-     "traco_min_mm": 1.04,
+     "traco_min_mm": 0.36,
      "camadas": {
       "letra": "#C9CED2"
      },
@@ -464,11 +464,11 @@
       "grupo": "p4",
       "caixa_mm": [
        10,
-       116.85,
-       35.6,
-       9.0
+       117.47,
+       36.51,
+       9.59
       ],
-      "linha_de_base_y": 125.85
+      "linha_de_base_y": 126.77
      }
     }
    ],
@@ -526,13 +526,13 @@
      "letra": "itálica leve, ponta macia",
      "estilo": "fia-00",
      "onde": "tampa",
-     "largura_mm": 103.1,
+     "largura_mm": 103.7,
      "centro_mm": {
       "y": 513,
       "z": 808
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 2.4,
+     "traco_min_mm": 2.63,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -541,10 +541,10 @@
       "caixa_mm": [
        10,
        56.95,
-       103.13,
-       15.7
+       103.65,
+       16.15
       ],
-      "linha_de_base_y": 72.3
+      "linha_de_base_y": 72.53
      }
     },
     {
@@ -555,13 +555,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 62.9,
+     "largura_mm": 63.7,
      "centro_mm": {
-      "y": 534,
+      "y": 533,
       "z": 783
      },
      "relevo_mm": 0.15,
-     "traco_min_mm": 0.86,
+     "traco_min_mm": 1.08,
      "camadas": {
       "letra": "#2F3338"
      },
@@ -569,11 +569,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       86.65,
-       62.87,
-       10.32
+       87.1,
+       63.74,
+       10.95
       ],
-      "linha_de_base_y": 96.81
+      "linha_de_base_y": 97.59
      }
     }
    ],
@@ -642,13 +642,13 @@
      "letra": "itálica leve, ponta macia",
      "estilo": "fia-00",
      "onde": "tampa",
-     "largura_mm": 39.3,
+     "largura_mm": 40.0,
      "centro_mm": {
       "y": 535,
       "z": 832
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.13,
+     "traco_min_mm": 2.34,
      "camadas": {
       "letra": "cromo"
      },
@@ -657,10 +657,10 @@
       "caixa_mm": [
        10,
        58.53,
-       39.35,
-       13.16
+       39.98,
+       13.7
       ],
-      "linha_de_base_y": 71.61
+      "linha_de_base_y": 71.89
      }
     },
     {
@@ -671,13 +671,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 62.9,
+     "largura_mm": 63.7,
      "centro_mm": {
-      "y": 524,
+      "y": 523,
       "z": 807
      },
      "relevo_mm": 0.15,
-     "traco_min_mm": 0.86,
+     "traco_min_mm": 1.08,
      "camadas": {
       "letra": "#C9CED2"
      },
@@ -685,11 +685,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       85.69,
-       62.87,
-       10.32
+       86.24,
+       63.74,
+       10.95
       ],
-      "linha_de_base_y": 95.85
+      "linha_de_base_y": 96.73
      }
     }
    ],
@@ -748,13 +748,13 @@
      "letra": "itálica forte, cantos amassados",
      "estilo": "kaa-90",
      "onde": "tampa",
-     "largura_mm": 43.6,
+     "largura_mm": 43.9,
      "centro_mm": {
       "y": 548,
       "z": 822
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.83,
+     "traco_min_mm": 2.89,
      "camadas": {
       "letra": "cromo"
      },
@@ -763,10 +763,10 @@
       "caixa_mm": [
        10,
        52.63,
-       43.6,
-       18.0
+       43.87,
+       18.22
       ],
-      "linha_de_base_y": 70.63
+      "linha_de_base_y": 70.74
      }
     },
     {
@@ -777,13 +777,13 @@
      "letra": "itálica forte, cantos amassados",
      "estilo": "kaa-90",
      "onde": "tampa",
-     "largura_mm": 22.3,
+     "largura_mm": 22.9,
      "centro_mm": {
       "y": 559,
       "z": 796
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.97,
+     "traco_min_mm": 1.17,
      "camadas": {
       "letra": "cromo"
      },
@@ -791,11 +791,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       84.63,
-       22.26,
-       11.34
+       84.85,
+       22.94,
+       11.95
       ],
-      "linha_de_base_y": 95.8
+      "linha_de_base_y": 96.33
      }
     }
    ],
@@ -854,13 +854,13 @@
      "letra": "itálica forte, cantos amassados",
      "estilo": "kaa-90",
      "onde": "tampa",
-     "largura_mm": 41.2,
+     "largura_mm": 41.6,
      "centro_mm": {
       "y": 544,
       "z": 838
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.67,
+     "traco_min_mm": 2.76,
      "camadas": {
       "letra": "cromo"
      },
@@ -869,10 +869,10 @@
       "caixa_mm": [
        10,
        50.51,
-       41.18,
-       17.0
+       41.56,
+       17.31
       ],
-      "linha_de_base_y": 67.51
+      "linha_de_base_y": 67.66
      }
     },
     {
@@ -883,13 +883,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 56.6,
+     "largura_mm": 57.4,
      "centro_mm": {
-      "y": 537,
+      "y": 536,
       "z": 812
      },
      "relevo_mm": 0.15,
-     "traco_min_mm": 0.77,
+     "traco_min_mm": 0.06,
      "camadas": {
       "letra": "#C9CED2"
      },
@@ -897,11 +897,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       81.51,
-       56.58,
-       9.28
+       81.81,
+       57.45,
+       9.91
       ],
-      "linha_de_base_y": 90.65
+      "linha_de_base_y": 91.29
      }
     }
    ],
@@ -959,13 +959,13 @@
      "letra": "itálica ondulada, só a primeira letra maiúscula",
      "estilo": "vau-00",
      "onde": "tampa",
-     "largura_mm": 24.4,
+     "largura_mm": 24.8,
      "centro_mm": {
       "y": 588,
       "z": 868
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.31,
+     "traco_min_mm": 2.72,
      "camadas": {
       "letra": "cromo"
      },
@@ -974,10 +974,10 @@
       "caixa_mm": [
        10,
        52.99,
-       24.41,
-       16.47
+       24.85,
+       16.87
       ],
-      "linha_de_base_y": 69.47
+      "linha_de_base_y": 69.67
      }
     },
     {
@@ -988,13 +988,13 @@
      "letra": "itálica ondulada, só a primeira letra maiúscula",
      "estilo": "vau-00",
      "onde": "tampa",
-     "largura_mm": 27.1,
+     "largura_mm": 27.6,
      "centro_mm": {
       "y": 586,
       "z": 842
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.39,
+     "traco_min_mm": 1.97,
      "camadas": {
       "letra": "cromo"
      },
@@ -1002,11 +1002,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       83.47,
-       27.06,
-       12.73
+       83.86,
+       27.64,
+       13.32
       ],
-      "linha_de_base_y": 95.82
+      "linha_de_base_y": 96.51
      }
     }
    ],
@@ -1078,13 +1078,13 @@
      "letra": "itálica ondulada, só a primeira letra maiúscula",
      "estilo": "vau-00",
      "onde": "tampa",
-     "largura_mm": 35.6,
+     "largura_mm": 36.0,
      "centro_mm": {
       "y": 522,
       "z": 797
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.78,
+     "traco_min_mm": 2.36,
      "camadas": {
       "letra": "cromo"
      },
@@ -1093,10 +1093,10 @@
       "caixa_mm": [
        10,
        51.96,
-       35.58,
-       17.0
+       35.97,
+       17.39
       ],
-      "linha_de_base_y": 68.47
+      "linha_de_base_y": 68.66
      }
     },
     {
@@ -1107,13 +1107,13 @@
      "letra": "itálica ondulada, só a primeira letra maiúscula",
      "estilo": "vau-00",
      "onde": "tampa",
-     "largura_mm": 16.8,
+     "largura_mm": 17.5,
      "centro_mm": {
-      "y": 532,
+      "y": 531,
       "z": 773
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.59,
+     "traco_min_mm": 2.23,
      "camadas": {
       "letra": "cromo"
      },
@@ -1121,11 +1121,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       82.97,
-       16.79,
-       11.32
+       83.35,
+       17.46,
+       11.92
       ],
-      "linha_de_base_y": 94.29
+      "linha_de_base_y": 94.97
      }
     }
    ],
@@ -1154,13 +1154,13 @@
      "letra": "reta, larga, ponta amaciada",
      "estilo": "dop-00",
      "onde": "tampa",
-     "largura_mm": 148.5,
+     "largura_mm": 148.6,
      "centro_mm": {
       "y": -496,
       "z": 938
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.37,
+     "traco_min_mm": 2.44,
      "camadas": {
       "letra": "cromo"
      },
@@ -1169,10 +1169,10 @@
       "caixa_mm": [
        10,
        10,
-       148.5,
-       25.48
+       148.62,
+       25.6
       ],
-      "linha_de_base_y": 35.11
+      "linha_de_base_y": 35.17
      }
     },
     {
@@ -1183,13 +1183,13 @@
      "letra": "reta, larga, ponta amaciada",
      "estilo": "dop-00",
      "onde": "tampa",
-     "largura_mm": 38.7,
+     "largura_mm": 38.9,
      "centro_mm": {
       "y": 551,
       "z": 935
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.73,
+     "traco_min_mm": 1.8,
      "camadas": {
       "letra": "cromo"
      },
@@ -1197,11 +1197,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       49.48,
-       38.66,
-       18.69
+       49.6,
+       38.88,
+       18.91
       ],
-      "linha_de_base_y": 67.83
+      "linha_de_base_y": 68.06
      }
     },
     {
@@ -1212,13 +1212,13 @@
      "letra": "reta, larga, ponta amaciada",
      "estilo": "dop-00",
      "onde": "tampa",
-     "largura_mm": 31.2,
+     "largura_mm": 32.1,
      "centro_mm": {
       "y": 554,
       "z": 908
      },
      "relevo_mm": 0.15,
-     "traco_min_mm": 1.04,
+     "traco_min_mm": 1.2,
      "camadas": {
       "letra": "#C9CED2"
      },
@@ -1226,11 +1226,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       82.17,
-       31.23,
-       8.13
+       82.51,
+       32.09,
+       8.7
       ],
-      "linha_de_base_y": 90.24
+      "linha_de_base_y": 90.86
      }
     }
    ],
@@ -1260,13 +1260,13 @@
      "letra": "redonda como a meia-lua da marca",
      "estilo": "kaa-10",
      "onde": "tampa",
-     "largura_mm": 152.6,
+     "largura_mm": 152.8,
      "centro_mm": {
       "y": -464,
       "z": 893
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 3.11,
+     "traco_min_mm": 3.32,
      "camadas": {
       "letra": "cromo"
      },
@@ -1275,10 +1275,10 @@
       "caixa_mm": [
        10,
        10,
-       152.61,
-       19.26
+       152.82,
+       19.48
       ],
-      "linha_de_base_y": 28.5
+      "linha_de_base_y": 28.61
      }
     },
     {
@@ -1289,13 +1289,13 @@
      "letra": "redonda como a meia-lua da marca",
      "estilo": "kaa-10",
      "onde": "tampa",
-     "largura_mm": 38.2,
+     "largura_mm": 38.4,
      "centro_mm": {
       "y": 521,
       "z": 893
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 3.13,
+     "traco_min_mm": 3.34,
      "camadas": {
       "letra": "cromo"
      },
@@ -1303,11 +1303,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       43.26,
-       38.22,
-       19.14
+       43.48,
+       38.44,
+       19.35
       ],
-      "linha_de_base_y": 61.76
+      "linha_de_base_y": 62.09
      }
     },
     {
@@ -1318,13 +1318,13 @@
      "letra": "redonda como a meia-lua da marca",
      "estilo": "kaa-10",
      "onde": "tampa",
-     "largura_mm": 22.9,
+     "largura_mm": 23.5,
      "centro_mm": {
-      "y": 529,
+      "y": 528,
       "z": 864
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.76,
+     "traco_min_mm": 2.35,
      "camadas": {
       "letra": "cromo"
      },
@@ -1332,11 +1332,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       76.4,
-       22.92,
-       10.76
+       76.83,
+       23.51,
+       11.36
       ],
-      "linha_de_base_y": 86.74
+      "linha_de_base_y": 87.47
      }
     }
    ],
@@ -1395,13 +1395,13 @@
      "letra": "algarismo redondo e largo, de número de porta",
      "estilo": "myo-10",
      "onde": "tampa",
-     "largura_mm": 35.6,
+     "largura_mm": 35.8,
      "centro_mm": {
       "y": 482,
       "z": 905
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.77,
+     "traco_min_mm": 2.86,
      "camadas": {
       "letra": "cromo"
      },
@@ -1410,10 +1410,10 @@
       "caixa_mm": [
        10,
        54.47,
-       35.62,
-       18.56
+       35.83,
+       18.77
       ],
-      "linha_de_base_y": 72.75
+      "linha_de_base_y": 72.86
      }
     },
     {
@@ -1424,13 +1424,13 @@
      "letra": "maiúsculas largas, soltas na tampa",
      "estilo": "myo-20",
      "onde": "tampa",
-     "largura_mm": 79.1,
+     "largura_mm": 79.8,
      "centro_mm": {
       "y": 460,
       "z": 879
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.58,
+     "traco_min_mm": 1.96,
      "camadas": {
       "letra": "cromo"
      },
@@ -1438,11 +1438,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       87.03,
-       79.09,
-       9.31
+       87.24,
+       79.78,
+       9.9
       ],
-      "linha_de_base_y": 96.21
+      "linha_de_base_y": 96.72
      }
     }
    ],
@@ -1501,13 +1501,13 @@
      "letra": "geométrica magra, bem francesa",
      "estilo": "meq-10",
      "onde": "tampa",
-     "largura_mm": 104.1,
+     "largura_mm": 104.7,
      "centro_mm": {
       "y": 528,
       "z": 915
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.52,
+     "traco_min_mm": 1.79,
      "camadas": {
       "letra": "cromo"
      },
@@ -1516,10 +1516,10 @@
       "caixa_mm": [
        10,
        47.14,
-       104.08,
-       11.88
+       104.67,
+       12.48
       ],
-      "linha_de_base_y": 58.57
+      "linha_de_base_y": 58.87
      }
     },
     {
@@ -1530,13 +1530,13 @@
      "letra": "geométrica magra, bem francesa",
      "estilo": "meq-10",
      "onde": "tampa",
-     "largura_mm": 25.2,
+     "largura_mm": 25.6,
      "centro_mm": {
       "y": 567,
       "z": 886
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.22,
+     "traco_min_mm": 2.41,
      "camadas": {
       "letra": "cromo"
      },
@@ -1544,11 +1544,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       73.02,
-       25.18,
-       14.04
+       73.61,
+       25.63,
+       14.54
       ],
-      "linha_de_base_y": 86.9
+      "linha_de_base_y": 87.77
      }
     }
    ],
@@ -1607,13 +1607,13 @@
      "letra": "caixa larga, quinas cortadas a 45 graus",
      "estilo": "dop-80",
      "onde": "tampa",
-     "largura_mm": 34.2,
+     "largura_mm": 34.7,
      "centro_mm": {
       "y": 233,
       "z": 832
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.24,
+     "traco_min_mm": 2.77,
      "camadas": {
       "letra": "cromo"
      },
@@ -1622,10 +1622,10 @@
       "caixa_mm": [
        10,
        66.2,
-       34.19,
-       14.51
+       34.72,
+       15.04
       ],
-      "linha_de_base_y": 80.54
+      "linha_de_base_y": 80.82
      }
     }
    ],
@@ -1683,13 +1683,13 @@
      "letra": "caixa larga, quinas cortadas a 45 graus",
      "estilo": "dop-80",
      "onde": "tampa",
-     "largura_mm": 45.0,
+     "largura_mm": 45.2,
      "centro_mm": {
-      "y": 731,
+      "y": 730,
       "z": 1040
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 3.1,
+     "traco_min_mm": 3.32,
      "camadas": {
       "letra": "cromo"
      },
@@ -1698,10 +1698,10 @@
       "caixa_mm": [
        10,
        44.85,
-       44.98,
-       18.65
+       45.2,
+       18.88
       ],
-      "linha_de_base_y": 63.29
+      "linha_de_base_y": 63.41
      }
     }
    ],
@@ -1759,13 +1759,13 @@
      "letra": "caixa larga, quinas cortadas a 45 graus",
      "estilo": "dop-80",
      "onde": "tampa",
-     "largura_mm": 35.0,
+     "largura_mm": 35.5,
      "centro_mm": {
-      "y": -623,
+      "y": -622,
       "z": 800
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.41,
+     "traco_min_mm": 2.92,
      "camadas": {
       "letra": "cromo"
      },
@@ -1774,10 +1774,10 @@
       "caixa_mm": [
        10,
        67.3,
-       34.98,
-       14.51
+       35.5,
+       15.04
       ],
-      "linha_de_base_y": 81.64
+      "linha_de_base_y": 81.92
      }
     }
    ],
@@ -1806,13 +1806,13 @@
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 136.7,
+     "largura_mm": 137.2,
      "centro_mm": {
-      "y": -622,
+      "y": -621,
       "z": 835
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.07,
+     "traco_min_mm": 2.56,
      "camadas": {
       "letra": "cromo"
      },
@@ -1821,10 +1821,10 @@
       "caixa_mm": [
        10,
        10,
-       136.71,
-       15.2
+       137.21,
+       15.7
       ],
-      "linha_de_base_y": 24.6
+      "linha_de_base_y": 24.85
      }
     },
     {
@@ -1835,13 +1835,13 @@
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 72.2,
+     "largura_mm": 72.9,
      "centro_mm": {
       "y": 654,
       "z": 834
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.74,
+     "traco_min_mm": 0.95,
      "camadas": {
       "letra": "cromo"
      },
@@ -1849,11 +1849,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       39.2,
-       72.21,
-       13.03
+       39.7,
+       72.88,
+       13.6
       ],
-      "linha_de_base_y": 51.71
+      "linha_de_base_y": 52.5
      }
     }
    ],
@@ -1882,13 +1882,13 @@
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 139.1,
+     "largura_mm": 139.6,
      "centro_mm": {
       "y": -670,
       "z": 917
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.8,
+     "traco_min_mm": 2.0,
      "camadas": {
       "letra": "cromo"
      },
@@ -1897,10 +1897,10 @@
       "caixa_mm": [
        10,
        10,
-       139.09,
-       21.68
+       139.61,
+       22.06
       ],
-      "linha_de_base_y": 31.0
+      "linha_de_base_y": 31.19
      }
     },
     {
@@ -1911,13 +1911,13 @@
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 44.8,
+     "largura_mm": 45.2,
      "centro_mm": {
-      "y": 718,
+      "y": 717,
       "z": 915
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.98,
+     "traco_min_mm": 1.12,
      "camadas": {
       "letra": "cromo"
      },
@@ -1925,11 +1925,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       45.68,
-       44.79,
-       17.36
+       46.06,
+       45.2,
+       17.75
       ],
-      "linha_de_base_y": 62.36
+      "linha_de_base_y": 62.94
      }
     },
     {
@@ -1940,13 +1940,13 @@
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 29.5,
+     "largura_mm": 30.0,
      "centro_mm": {
       "y": 725,
       "z": 890
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.13,
+     "traco_min_mm": 1.33,
      "camadas": {
       "letra": "cromo"
      },
@@ -1954,11 +1954,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       77.04,
-       29.45,
-       11.48
+       77.81,
+       30.05,
+       12.08
       ],
-      "linha_de_base_y": 88.28
+      "linha_de_base_y": 89.35
      }
     }
    ],
@@ -2078,12 +2078,12 @@
      "letra": "itálica forte, cantos amassados",
      "estilo": "kaa-90",
      "onde": "para-lama dianteiro",
-     "largura_mm": 27.2,
+     "largura_mm": 27.7,
      "centro_mm": {
       "z": 610
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.24,
+     "traco_min_mm": 1.4,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -2092,10 +2092,10 @@
       "caixa_mm": [
        10,
        162.81,
-       27.15,
-       14.42
+       27.73,
+       14.93
       ],
-      "linha_de_base_y": 177.02
+      "linha_de_base_y": 177.28
      }
     }
    ],
@@ -2135,13 +2135,13 @@
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 181.5,
+     "largura_mm": 182.2,
      "centro_mm": {
       "y": -699,
       "z": 900
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.07,
+     "traco_min_mm": 2.39,
      "camadas": {
       "letra": "cromo"
      },
@@ -2150,10 +2150,10 @@
       "caixa_mm": [
        10,
        10,
-       181.52,
-       14.62
+       182.21,
+       15.12
       ],
-      "linha_de_base_y": 24.31
+      "linha_de_base_y": 24.56
      }
     },
     {
@@ -2164,13 +2164,13 @@
      "letra": "itálica com serifa, carro de chofer",
      "estilo": "vau-90",
      "onde": "tampa",
-     "largura_mm": 90.1,
+     "largura_mm": 90.5,
      "centro_mm": {
       "y": 745,
       "z": 903
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.41,
+     "traco_min_mm": 1.74,
      "camadas": {
       "letra": "cromo"
      },
@@ -2178,11 +2178,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       38.62,
-       90.1,
-       20.64
+       39.12,
+       90.49,
+       21.03
       ],
-      "linha_de_base_y": 58.45
+      "linha_de_base_y": 59.19
      }
     },
     {
@@ -2193,13 +2193,13 @@
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 28.0,
+     "largura_mm": 28.6,
      "centro_mm": {
       "y": 776,
       "z": 878
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.61,
+     "traco_min_mm": 0.83,
      "camadas": {
       "letra": "cromo"
      },
@@ -2207,11 +2207,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       73.26,
-       28.01,
-       10.86
+       74.15,
+       28.61,
+       11.45
       ],
-      "linha_de_base_y": 83.69
+      "linha_de_base_y": 84.88
      }
     }
    ],
@@ -2360,13 +2360,13 @@
      "letra": "caixa larga, quinas cortadas a 45 graus",
      "estilo": "dop-80",
      "onde": "tampa",
-     "largura_mm": 154.0,
+     "largura_mm": 154.4,
      "centro_mm": {
       "y": -623,
       "z": 835
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.9,
+     "traco_min_mm": 1.95,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -2375,10 +2375,10 @@
       "caixa_mm": [
        10,
        10,
-       154.02,
-       29.32
+       154.42,
+       29.62
       ],
-      "linha_de_base_y": 32.75
+      "linha_de_base_y": 32.91
      }
     },
     {
@@ -2389,13 +2389,13 @@
      "letra": "caixa larga, quinas cortadas a 45 graus",
      "estilo": "dop-80",
      "onde": "tampa",
-     "largura_mm": 89.3,
+     "largura_mm": 89.9,
      "centro_mm": {
       "y": 655,
       "z": 833
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 2.6,
+     "traco_min_mm": 3.04,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -2403,11 +2403,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       53.32,
-       89.35,
-       15.79
+       53.62,
+       89.87,
+       16.27
       ],
-      "linha_de_base_y": 68.68
+      "linha_de_base_y": 69.23
      }
     }
    ],
@@ -2466,13 +2466,13 @@
      "letra": "itálica com serifa, carro de chofer",
      "estilo": "vau-90",
      "onde": "tampa",
-     "largura_mm": 71.0,
+     "largura_mm": 71.2,
      "centro_mm": {
       "y": 704,
       "z": 864
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.52,
+     "traco_min_mm": 0.23,
      "camadas": {
       "letra": "cromo"
      },
@@ -2481,10 +2481,10 @@
       "caixa_mm": [
        10,
        52.01,
-       71.02,
-       19.71
+       71.24,
+       19.92
       ],
-      "linha_de_base_y": 70.86
+      "linha_de_base_y": 70.96
      }
     },
     {
@@ -2495,13 +2495,13 @@
      "letra": "itálica com serifa, carro de chofer",
      "estilo": "vau-90",
      "onde": "tampa",
-     "largura_mm": 23.3,
+     "largura_mm": 23.9,
      "centro_mm": {
       "y": 728,
       "z": 837
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.0,
+     "traco_min_mm": 1.58,
      "camadas": {
       "letra": "cromo"
      },
@@ -2509,11 +2509,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       85.72,
-       23.29,
-       13.14
+       85.93,
+       23.92,
+       13.72
       ],
-      "linha_de_base_y": 98.29
+      "linha_de_base_y": 98.78
      }
     }
    ],
@@ -2543,13 +2543,13 @@
      "letra": "caixa larga, quinas cortadas a 45 graus",
      "estilo": "dop-80",
      "onde": "tampa",
-     "largura_mm": 126.0,
+     "largura_mm": 126.1,
      "centro_mm": {
       "y": -687,
       "z": 884
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.54,
+     "traco_min_mm": 2.58,
      "camadas": {
       "letra": "cromo"
      },
@@ -2558,10 +2558,10 @@
       "caixa_mm": [
        10,
        10,
-       125.98,
-       26.49
+       126.14,
+       26.61
       ],
-      "linha_de_base_y": 36.27
+      "linha_de_base_y": 36.32
      }
     },
     {
@@ -2572,13 +2572,13 @@
      "letra": "caixa larga, quinas cortadas a 45 graus",
      "estilo": "dop-80",
      "onde": "tampa",
-     "largura_mm": 89.3,
+     "largura_mm": 89.9,
      "centro_mm": {
       "y": 705,
       "z": 878
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.6,
+     "traco_min_mm": 3.04,
      "camadas": {
       "letra": "cromo"
      },
@@ -2586,11 +2586,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       50.49,
-       89.35,
-       15.79
+       50.61,
+       89.87,
+       16.27
       ],
-      "linha_de_base_y": 65.86
+      "linha_de_base_y": 66.22
      }
     }
    ],
@@ -2648,13 +2648,13 @@
      "letra": "redonda e cheia, cara de eletrodoméstico dos anos 70",
      "estilo": "fia-70",
      "onde": "tampa",
-     "largura_mm": 38.2,
+     "largura_mm": 38.7,
      "centro_mm": {
       "y": 631,
       "z": 845
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.19,
+     "traco_min_mm": 2.41,
      "camadas": {
       "letra": "cromo"
      },
@@ -2663,10 +2663,10 @@
       "caixa_mm": [
        10,
        54.0,
-       38.2,
-       14.87
+       38.71,
+       15.37
       ],
-      "linha_de_base_y": 68.19
+      "linha_de_base_y": 68.44
      }
     }
    ],
@@ -2732,13 +2732,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 112.9,
+     "largura_mm": 113.4,
      "centro_mm": {
-      "y": -614,
+      "y": -613,
       "z": 772
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 2.84,
+     "traco_min_mm": 3.03,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -2747,10 +2747,10 @@
       "caixa_mm": [
        10,
        84.86,
-       112.87,
-       15.48
+       113.43,
+       15.93
       ],
-      "linha_de_base_y": 100.1
+      "linha_de_base_y": 100.32
      }
     },
     {
@@ -2761,13 +2761,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 79.1,
+     "largura_mm": 79.9,
      "centro_mm": {
       "y": 630,
       "z": 772
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.12,
+     "traco_min_mm": 1.32,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -2775,11 +2775,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       114.34,
-       79.13,
-       13.41
+       114.79,
+       79.92,
+       13.99
       ],
-      "linha_de_base_y": 127.54
+      "linha_de_base_y": 128.3
      }
     }
    ],
@@ -2809,13 +2809,13 @@
      "letra": "maiúsculas soltas, bem espaçadas, atravessando a tampa",
      "estilo": "dop-20",
      "onde": "tampa",
-     "largura_mm": 210.0,
+     "largura_mm": 210.2,
      "centro_mm": {
       "y": -395,
       "z": 879
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.87,
+     "traco_min_mm": 2.09,
      "camadas": {
       "letra": "cromo"
      },
@@ -2824,10 +2824,10 @@
       "caixa_mm": [
        10,
        10,
-       209.99,
-       25.07
+       210.23,
+       25.29
       ],
-      "linha_de_base_y": 28.51
+      "linha_de_base_y": 28.62
      }
     },
     {
@@ -2838,13 +2838,13 @@
      "letra": "sigla esportiva inclinada 9 graus, quinas cortadas",
      "estilo": "dop-sg",
      "onde": "tampa",
-     "largura_mm": 77.7,
+     "largura_mm": 78.0,
      "centro_mm": {
       "y": 461,
       "z": 894
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 3.55,
+     "traco_min_mm": 3.62,
      "camadas": {
       "letra": "cromo",
       "base": "preto brilhante",
@@ -2854,11 +2854,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       49.07,
-       77.75,
-       32.27
+       49.29,
+       77.98,
+       32.47
       ],
-      "linha_de_base_y": 75.34
+      "linha_de_base_y": 75.65
      }
     },
     {
@@ -2869,13 +2869,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 50.3,
+     "largura_mm": 50.9,
      "centro_mm": {
       "y": 475,
       "z": 860
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.46,
+     "traco_min_mm": 1.91,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -2883,11 +2883,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       95.34,
-       50.31,
-       9.22
+       95.76,
+       50.9,
+       9.82
       ],
-      "linha_de_base_y": 104.45
+      "linha_de_base_y": 105.17
      }
     },
     {
@@ -2914,11 +2914,11 @@
       "grupo": "p4",
       "caixa_mm": [
        10,
-       118.56,
+       119.58,
        98.33,
        39.02
       ],
-      "linha_de_base_y": 151.58
+      "linha_de_base_y": 152.6
      }
     }
    ],
@@ -2948,13 +2948,13 @@
      "letra": "maiúsculas soltas, bem espaçadas, atravessando a tampa",
      "estilo": "dop-20",
      "onde": "tampa",
-     "largura_mm": 228.1,
+     "largura_mm": 228.2,
      "centro_mm": {
       "y": 0,
       "z": 952
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 3.07,
+     "traco_min_mm": 3.19,
      "camadas": {
       "letra": "cromo"
      },
@@ -2963,10 +2963,10 @@
       "caixa_mm": [
        10,
        10,
-       228.08,
-       20.03
+       228.22,
+       20.14
       ],
-      "linha_de_base_y": 29.54
+      "linha_de_base_y": 29.6
      }
     },
     {
@@ -2977,13 +2977,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 30.4,
+     "largura_mm": 31.1,
      "centro_mm": {
-      "y": -775,
+      "y": -774,
       "z": 866
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.03,
+     "traco_min_mm": 2.21,
      "camadas": {
       "letra": "cromo"
      },
@@ -2991,11 +2991,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       44.03,
-       30.39,
-       14.25
+       44.14,
+       31.15,
+       14.75
       ],
-      "linha_de_base_y": 58.15
+      "linha_de_base_y": 58.52
      }
     },
     {
@@ -3006,13 +3006,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 61.5,
+     "largura_mm": 62.1,
      "centro_mm": {
       "y": 759,
       "z": 866
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.78,
+     "traco_min_mm": 2.28,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -3020,11 +3020,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       72.28,
-       61.49,
-       11.27
+       72.89,
+       62.08,
+       11.87
       ],
-      "linha_de_base_y": 83.41
+      "linha_de_base_y": 84.33
      }
     }
    ],
@@ -3082,13 +3082,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 32.6,
+     "largura_mm": 33.2,
      "centro_mm": {
-      "y": -784,
+      "y": -783,
       "z": 860
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.17,
+     "traco_min_mm": 2.33,
      "camadas": {
       "letra": "cromo"
      },
@@ -3097,10 +3097,10 @@
       "caixa_mm": [
        10,
        47.32,
-       32.56,
-       15.27
+       33.24,
+       15.71
       ],
-      "linha_de_base_y": 62.45
+      "linha_de_base_y": 62.67
      }
     },
     {
@@ -3111,13 +3111,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 61.5,
+     "largura_mm": 62.1,
      "centro_mm": {
       "y": 769,
       "z": 860
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.78,
+     "traco_min_mm": 2.28,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -3125,11 +3125,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       76.58,
-       61.49,
-       11.27
+       77.03,
+       62.08,
+       11.87
       ],
-      "linha_de_base_y": 87.72
+      "linha_de_base_y": 88.46
      }
     }
    ],
@@ -3187,13 +3187,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 48.3,
+     "largura_mm": 48.9,
      "centro_mm": {
       "y": -516,
       "z": 812
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.65,
+     "traco_min_mm": 2.87,
      "camadas": {
       "letra": "cromo"
      },
@@ -3202,10 +3202,10 @@
       "caixa_mm": [
        10,
        58.97,
-       48.31,
-       14.0
+       48.93,
+       14.5
       ],
-      "linha_de_base_y": 72.97
+      "linha_de_base_y": 73.22
      }
     },
     {
@@ -3216,13 +3216,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 73.0,
+     "largura_mm": 73.9,
      "centro_mm": {
       "y": 503,
       "z": 812
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.03,
+     "traco_min_mm": 1.24,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -3230,11 +3230,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       86.97,
-       73.04,
-       12.38
+       87.48,
+       73.88,
+       12.99
       ],
-      "linha_de_base_y": 99.16
+      "linha_de_base_y": 99.99
      }
     }
    ],
@@ -3292,13 +3292,13 @@
      "letra": "traço de circuito, cantos arredondados",
      "estilo": "tom-20",
      "onde": "tampa",
-     "largura_mm": 79.5,
+     "largura_mm": 80.1,
      "centro_mm": {
       "y": 740,
       "z": 818
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.37,
+     "traco_min_mm": 1.82,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -3307,10 +3307,10 @@
       "caixa_mm": [
        10,
        46.97,
-       79.5,
-       12.11
+       80.09,
+       12.71
       ],
-      "linha_de_base_y": 58.84
+      "linha_de_base_y": 59.14
      }
     }
    ],
@@ -3339,13 +3339,13 @@
      "letra": "quina dobrada: todo canto é um corte reto",
      "estilo": "ori-20",
      "onde": "tampa",
-     "largura_mm": 138.5,
+     "largura_mm": 138.6,
      "centro_mm": {
       "y": -331,
       "z": 845
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.0,
+     "traco_min_mm": 2.05,
      "camadas": {
       "letra": "cromo"
      },
@@ -3354,10 +3354,10 @@
       "caixa_mm": [
        10,
        10,
-       138.49,
-       30.75
+       138.63,
+       30.87
       ],
-      "linha_de_base_y": 34.43
+      "linha_de_base_y": 34.49
      }
     },
     {
@@ -3368,13 +3368,13 @@
      "letra": "quina dobrada: todo canto é um corte reto",
      "estilo": "ori-20",
      "onde": "tampa",
-     "largura_mm": 75.5,
+     "largura_mm": 76.1,
      "centro_mm": {
       "y": 362,
       "z": 837
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.61,
+     "traco_min_mm": 1.73,
      "camadas": {
       "letra": "cromo",
       "detalhe": "azul esmalte"
@@ -3383,11 +3383,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       54.75,
-       75.47,
-       13.29
+       54.87,
+       76.07,
+       13.89
       ],
-      "linha_de_base_y": 67.94
+      "linha_de_base_y": 68.35
      }
     },
     {
@@ -3398,13 +3398,13 @@
      "letra": "quina dobrada: todo canto é um corte reto",
      "estilo": "ori-20",
      "onde": "tampa",
-     "largura_mm": 38.9,
+     "largura_mm": 39.4,
      "centro_mm": {
-      "y": 381,
+      "y": 380,
       "z": 868
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.88,
+     "traco_min_mm": 1.98,
      "camadas": {
       "letra": "cromo"
      },
@@ -3412,11 +3412,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       82.04,
-       38.92,
-       17.34
+       82.75,
+       39.4,
+       17.65
       ],
-      "linha_de_base_y": 99.21
+      "linha_de_base_y": 100.08
      }
     }
    ],
@@ -3447,13 +3447,13 @@
      "letra": "larga, oitavada, traço reto",
      "estilo": "kaz-10",
      "onde": "tampa",
-     "largura_mm": 138.8,
+     "largura_mm": 139.1,
      "centro_mm": {
-      "y": -411,
+      "y": -410,
       "z": 847
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.66,
+     "traco_min_mm": 1.8,
      "camadas": {
       "letra": "cromo"
      },
@@ -3462,10 +3462,10 @@
       "caixa_mm": [
        10,
        10,
-       138.81,
-       21.97
+       139.09,
+       22.27
       ],
-      "linha_de_base_y": 31.97
+      "linha_de_base_y": 32.12
      }
     },
     {
@@ -3490,11 +3490,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       45.97,
+       46.27,
        40.98,
        20.0
       ],
-      "linha_de_base_y": 65.97
+      "linha_de_base_y": 66.27
      }
     },
     {
@@ -3505,13 +3505,13 @@
      "letra": "larga, oitavada, traço reto",
      "estilo": "kaz-10",
      "onde": "tampa",
-     "largura_mm": 28.6,
+     "largura_mm": 29.1,
      "centro_mm": {
-      "y": 466,
+      "y": 465,
       "z": 818
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.93,
+     "traco_min_mm": 1.15,
      "camadas": {
       "letra": "cromo"
      },
@@ -3519,11 +3519,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       79.97,
-       28.55,
-       11.0
+       80.27,
+       29.15,
+       11.59
       ],
-      "linha_de_base_y": 90.97
+      "linha_de_base_y": 91.57
      }
     }
    ],
@@ -3589,13 +3589,13 @@
      "letra": "retangular, quina de chapa cortada",
      "estilo": "per-10",
      "onde": "tampa",
-     "largura_mm": 127.2,
+     "largura_mm": 127.7,
      "centro_mm": {
       "y": 736,
       "z": 862
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.37,
+     "traco_min_mm": 2.92,
      "camadas": {
       "letra": "cromo"
      },
@@ -3604,10 +3604,10 @@
       "caixa_mm": [
        10,
        58.43,
-       127.15,
-       13.31
+       127.69,
+       13.86
       ],
-      "linha_de_base_y": 71.58
+      "linha_de_base_y": 71.86
      }
     },
     {
@@ -3618,13 +3618,13 @@
      "letra": "retangular, quina de chapa cortada",
      "estilo": "per-10",
      "onde": "tampa",
-     "largura_mm": 62.4,
+     "largura_mm": 63.0,
      "centro_mm": {
-      "y": 769,
+      "y": 768,
       "z": 838
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.04,
+     "traco_min_mm": 2.67,
      "camadas": {
       "letra": "vermelho esmalte"
      },
@@ -3632,11 +3632,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       85.74,
-       62.44,
-       11.26
+       86.28,
+       63.03,
+       11.86
       ],
-      "linha_de_base_y": 96.87
+      "linha_de_base_y": 97.71
      }
     }
    ],
@@ -3695,13 +3695,13 @@
      "letra": "retangular, quina de chapa cortada",
      "estilo": "per-10",
      "onde": "tampa",
-     "largura_mm": 96.5,
+     "largura_mm": 97.0,
      "centro_mm": {
       "y": 552,
       "z": 962
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.74,
+     "traco_min_mm": 3.19,
      "camadas": {
       "letra": "cromo"
      },
@@ -3710,10 +3710,10 @@
       "caixa_mm": [
        10,
        58.31,
-       96.54,
-       15.36
+       96.99,
+       15.81
       ],
-      "linha_de_base_y": 73.49
+      "linha_de_base_y": 73.71
      }
     },
     {
@@ -3724,13 +3724,13 @@
      "letra": "retangular, quina de chapa cortada",
      "estilo": "per-10",
      "onde": "tampa",
-     "largura_mm": 71.6,
+     "largura_mm": 72.2,
      "centro_mm": {
       "y": 564,
       "z": 935
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.39,
+     "traco_min_mm": 1.97,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -3738,11 +3738,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       87.67,
-       71.63,
-       10.24
+       88.12,
+       72.25,
+       10.84
       ],
-      "linha_de_base_y": 97.79
+      "linha_de_base_y": 98.54
      }
     }
    ],
@@ -3801,13 +3801,13 @@
      "letra": "maiúsculas largas, soltas na tampa",
      "estilo": "myo-20",
      "onde": "tampa",
-     "largura_mm": 97.2,
+     "largura_mm": 98.2,
      "centro_mm": {
       "y": -506,
       "z": 887
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.78,
+     "traco_min_mm": 1.01,
      "camadas": {
       "letra": "cromo"
      },
@@ -3816,10 +3816,10 @@
       "caixa_mm": [
        10,
        46.65,
-       97.24,
-       13.51
+       98.16,
+       14.23
       ],
-      "linha_de_base_y": 60.03
+      "linha_de_base_y": 60.45
      }
     },
     {
@@ -3830,13 +3830,13 @@
      "letra": "maiúsculas largas, soltas na tampa",
      "estilo": "myo-20",
      "onde": "tampa",
-     "largura_mm": 73.1,
+     "largura_mm": 73.7,
      "centro_mm": {
       "y": 518,
       "z": 885
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.7,
+     "traco_min_mm": 2.03,
      "camadas": {
       "letra": "cromo"
      },
@@ -3844,11 +3844,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       74.17,
-       73.1,
-       10.34
+       74.89,
+       73.7,
+       10.94
       ],
-      "linha_de_base_y": 84.37
+      "linha_de_base_y": 85.39
      }
     }
    ],
@@ -3907,13 +3907,13 @@
      "letra": "quina dobrada: todo canto é um corte reto",
      "estilo": "ori-20",
      "onde": "tampa",
-     "largura_mm": 36.6,
+     "largura_mm": 37.2,
      "centro_mm": {
-      "y": -792,
+      "y": -791,
       "z": 868
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.77,
+     "traco_min_mm": 1.9,
      "camadas": {
       "letra": "cromo"
      },
@@ -3922,10 +3922,10 @@
       "caixa_mm": [
        10,
        55.89,
-       36.63,
-       16.32
+       37.23,
+       16.7
       ],
-      "linha_de_base_y": 72.05
+      "linha_de_base_y": 72.24
      }
     },
     {
@@ -3936,13 +3936,13 @@
      "letra": "quina dobrada: todo canto é um corte reto",
      "estilo": "ori-20",
      "onde": "tampa",
-     "largura_mm": 75.5,
+     "largura_mm": 76.1,
      "centro_mm": {
       "y": 772,
       "z": 870
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.61,
+     "traco_min_mm": 1.73,
      "camadas": {
       "letra": "cromo",
       "detalhe": "azul esmalte"
@@ -3951,11 +3951,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       86.21,
-       75.47,
-       13.29
+       86.59,
+       76.07,
+       13.89
       ],
-      "linha_de_base_y": 99.39
+      "linha_de_base_y": 100.08
      }
     }
    ],
@@ -4014,13 +4014,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 112.2,
+     "largura_mm": 112.8,
      "centro_mm": {
       "y": -644,
       "z": 837
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.82,
+     "traco_min_mm": 0.94,
      "camadas": {
       "letra": "cromo"
      },
@@ -4029,10 +4029,10 @@
       "caixa_mm": [
        10,
        83.66,
-       112.22,
-       19.07
+       112.78,
+       19.52
       ],
-      "linha_de_base_y": 102.48
+      "linha_de_base_y": 102.71
      }
     },
     {
@@ -4043,13 +4043,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 79.8,
+     "largura_mm": 80.3,
      "centro_mm": {
       "y": 660,
       "z": 835
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.73,
+     "traco_min_mm": 3.03,
      "camadas": {
       "letra": "vermelho esmalte"
      },
@@ -4057,11 +4057,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       116.72,
-       79.85,
-       15.48
+       117.17,
+       80.3,
+       15.93
       ],
-      "linha_de_base_y": 131.96
+      "linha_de_base_y": 132.64
      }
     }
    ],
@@ -4178,13 +4178,13 @@
      "letra": "quina dobrada: todo canto é um corte reto",
      "estilo": "ori-20",
      "onde": "tampa",
-     "largura_mm": 110.5,
+     "largura_mm": 111.1,
      "centro_mm": {
-      "y": 685,
+      "y": 684,
       "z": 905
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.76,
+     "traco_min_mm": 2.15,
      "camadas": {
       "letra": "cromo"
      },
@@ -4193,10 +4193,10 @@
       "caixa_mm": [
        10,
        157.03,
-       110.51,
-       11.22
+       111.11,
+       11.81
       ],
-      "linha_de_base_y": 168.14
+      "linha_de_base_y": 168.44
      }
     }
    ],
@@ -4227,13 +4227,13 @@
      "letra": "geométrica larga e espaçada",
      "estilo": "meq-20",
      "onde": "tampa",
-     "largura_mm": 141.1,
+     "largura_mm": 141.7,
      "centro_mm": {
       "y": -469,
       "z": 885
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.28,
+     "traco_min_mm": 2.73,
      "camadas": {
       "letra": "cromo"
      },
@@ -4242,10 +4242,10 @@
       "caixa_mm": [
        10,
        10,
-       141.11,
-       15.56
+       141.67,
+       16.0
       ],
-      "linha_de_base_y": 25.28
+      "linha_de_base_y": 25.5
      }
     },
     {
@@ -4256,13 +4256,13 @@
      "letra": "geométrica larga e espaçada",
      "estilo": "meq-20",
      "onde": "tampa",
-     "largura_mm": 35.3,
+     "largura_mm": 35.9,
      "centro_mm": {
       "y": 522,
       "z": 885
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.21,
+     "traco_min_mm": 2.4,
      "camadas": {
       "letra": "cromo"
      },
@@ -4270,11 +4270,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       39.56,
-       35.34,
-       15.54
+       40.0,
+       35.88,
+       15.99
       ],
-      "linha_de_base_y": 54.83
+      "linha_de_base_y": 55.5
      }
     },
     {
@@ -4285,13 +4285,13 @@
      "letra": "geométrica larga e espaçada",
      "estilo": "meq-20",
      "onde": "tampa",
-     "largura_mm": 66.4,
+     "largura_mm": 66.9,
      "centro_mm": {
       "y": 507,
       "z": 861
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.05,
+     "traco_min_mm": 1.41,
      "camadas": {
       "letra": "cromo"
      },
@@ -4299,11 +4299,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       69.1,
-       66.36,
-       7.37
+       69.99,
+       66.91,
+       8.0
       ],
-      "linha_de_base_y": 76.26
+      "linha_de_base_y": 77.42
      }
     }
    ],
@@ -4362,13 +4362,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 32.6,
+     "largura_mm": 33.2,
      "centro_mm": {
-      "y": -784,
+      "y": -783,
       "z": 835
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.17,
+     "traco_min_mm": 2.33,
      "camadas": {
       "letra": "cromo"
      },
@@ -4377,10 +4377,10 @@
       "caixa_mm": [
        10,
        51.42,
-       32.56,
-       15.27
+       33.24,
+       15.71
       ],
-      "linha_de_base_y": 66.55
+      "linha_de_base_y": 66.78
      }
     },
     {
@@ -4391,13 +4391,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 61.5,
+     "largura_mm": 62.1,
      "centro_mm": {
       "y": 769,
       "z": 835
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.78,
+     "traco_min_mm": 2.28,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -4405,11 +4405,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       80.68,
-       61.49,
-       11.27
+       81.13,
+       62.08,
+       11.87
       ],
-      "linha_de_base_y": 91.82
+      "linha_de_base_y": 92.56
      }
     }
    ],
@@ -4467,13 +4467,13 @@
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "folha",
-     "largura_mm": 80.7,
+     "largura_mm": 81.5,
      "centro_mm": {
-      "y": 600,
+      "y": 599,
       "z": 1030
      },
      "relevo_mm": 2.5,
-     "traco_min_mm": 1.12,
+     "traco_min_mm": 1.32,
      "camadas": {
       "letra": "preto brilhante"
      },
@@ -4482,10 +4482,10 @@
       "caixa_mm": [
        10,
        54.86,
-       80.7,
-       13.21
+       81.5,
+       13.78
       ],
-      "linha_de_base_y": 68.06
+      "linha_de_base_y": 68.37
      }
     }
    ],
@@ -4619,13 +4619,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 32.8,
+     "largura_mm": 33.2,
      "centro_mm": {
-      "y": 654,
+      "y": 653,
       "z": 760
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 2.38,
+     "traco_min_mm": 2.53,
      "camadas": {
       "letra": "cromo"
      },
@@ -4634,10 +4634,10 @@
       "caixa_mm": [
        10,
        58.87,
-       32.79,
-       16.38
+       33.17,
+       16.79
       ],
-      "linha_de_base_y": 75.05
+      "linha_de_base_y": 75.26
      }
     },
     {
@@ -4648,13 +4648,13 @@
      "letra": "reta, aberta, traço constante",
      "estilo": "dop-10",
      "onde": "tampa",
-     "largura_mm": 31.6,
+     "largura_mm": 32.5,
      "centro_mm": {
       "y": 654,
       "z": 736
      },
      "relevo_mm": 0.15,
-     "traco_min_mm": 0.93,
+     "traco_min_mm": 0.41,
      "camadas": {
       "letra": "#C9CED2"
      },
@@ -4662,11 +4662,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       89.25,
-       31.65,
-       8.0
+       89.66,
+       32.53,
+       8.58
       ],
-      "linha_de_base_y": 97.25
+      "linha_de_base_y": 97.95
      }
     }
    ],
@@ -4846,13 +4846,13 @@
      "letra": "larga, inclinada 11 graus, serifa cortada",
      "estilo": "mis-90",
      "onde": "tampa",
-     "largura_mm": 129.4,
+     "largura_mm": 129.8,
      "centro_mm": {
       "y": -625,
       "z": 693
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.59,
+     "traco_min_mm": 1.9,
      "camadas": {
       "letra": "cromo"
      },
@@ -4861,10 +4861,10 @@
       "caixa_mm": [
        10,
        10,
-       129.43,
-       22.11
+       129.76,
+       22.42
       ],
-      "linha_de_base_y": 32.11
+      "linha_de_base_y": 32.26
      }
     },
     {
@@ -4890,11 +4890,11 @@
       "grupo": "p2",
       "caixa_mm": [
        10,
-       46.11,
+       46.42,
        100.56,
        33.28
       ],
-      "linha_de_base_y": 78.75
+      "linha_de_base_y": 79.06
      }
     },
     {
@@ -4920,11 +4920,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       93.39,
+       93.7,
        87.99,
        29.12
       ],
-      "linha_de_base_y": 121.95
+      "linha_de_base_y": 122.26
      }
     },
     {
@@ -4935,12 +4935,12 @@
      "letra": "larga, inclinada 11 graus, serifa cortada",
      "estilo": "mis-90",
      "onde": "para-lama dianteiro",
-     "largura_mm": 92.3,
+     "largura_mm": 92.9,
      "centro_mm": {
       "z": 640
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 1.13,
+     "traco_min_mm": 1.71,
      "camadas": {
       "letra": "cromo"
      },
@@ -4948,11 +4948,11 @@
       "grupo": "p4",
       "caixa_mm": [
        10,
-       136.51,
-       92.27,
-       12.0
+       136.82,
+       92.91,
+       12.58
       ],
-      "linha_de_base_y": 148.51
+      "linha_de_base_y": 149.1
      }
     }
    ],
