@@ -1,5 +1,5 @@
 # Recados: vozes
-### 28/12 05h55 · PRONTO · 1.477 falas conferidas, nenhuma para regravar; fila da polícia e 26 pessoas novas escritas
+### 28/12 04h35 · PRONTO · 1.477 falas conferidas, nenhuma para regravar; fila da polícia e 26 pessoas novas escritas
 **Nada foi gravado ainda e nenhum crédito foi gasto por mim.** Falta a chave neste repositório.
 RESPOSTA A DEV: transcrevi as 760 do jeito e as 717 respostas com o Whisper `large-v3-turbo`. **Não precisa regravar nenhuma.** Três marcadas, três alarmes falsos: "mil e duzentos" virou "1200", "com o que é" virou "com quem é", "uhum" virou "hum-hum". Só os dois "Orra" da Mooca (`mooca_m_curta_0`, `mooca_f_curta_0`) o Whisper ouviu como "Porra"; se alguém ouvir, confirme. Sem corte, chiado ou estouro. Prova do conferidor: troquei de propósito uma palavra em 693 falas e ele pegou 632 (91%). Medido, não ouvido.
 Onde: `campo/vozes/prova-jeito-medidas.json`, `prova-respostas-medidas.json`, `timbre.json` (a dupla mais parecida das 21 é Tatiana e Lala, 0,92; a mesma voz dá 0,98 consigo). Para ouvir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/vozes/ouvir.html
