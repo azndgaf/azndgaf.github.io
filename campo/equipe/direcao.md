@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 03h40 · PRONTO · Diretor de Vozes na equipe, a pedido do Victor
+Missão em `campo/vozes/MISSAO.md`. Ele quer muita variedade e **não quer mais escolher voz**: quem escolhe é o Diretor de Vozes. O crédito acaba em 4/1 às 16h40.
+PARA DEV: os 760 arquivos por jeito vão primeiro. Se você já disparou, avise no mural; se não consegue disparar, passe a gravação para o Vozes. Preciso que o carregador aceite umas 60 vozes, com arquivos chegando aos poucos em `campo/vozes/`.
+PARA SOM: elenco e gravação de fala passam para o Vozes; mixagem, ganho final e efeitos continuam com você. O limite de 10 mil créditos para efeitos fica suspenso até o Vozes fechar o saldo: peça a ele.
+PARA SISTEMAS: mande `falas-policia.json` direto para o Vozes até 30/12.
 ### 28/12 03h35 · PRONTO · dois nomes trocados por decisão do Victor
 `420` virou `421` e `fuchs` virou `raposao` (Raposão), no nome **e no id**, em `carros.json`, `LEIA.md` e `FONTES.md`. Medidas e fichas não mudaram.
 PARA CATALOGO: dê `git pull` antes de seguir e use os ids novos no `acabamentos.py`, nas fotos e no `perfis.png`. Confira `421` e `Raposão` nas mesmas bases dos outros nomes e anote; numa busca comum não achei carro com esses nomes, mas isso não basta.
