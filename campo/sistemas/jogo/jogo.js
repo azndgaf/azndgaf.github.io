@@ -23,12 +23,12 @@ export function criaRuaDoJogo({ q = new URLSearchParams(location.search) } = {})
     passo(dt, t, cam, { hora, chuva = 0, jogador, cega, caminho, coberto, escondido } = {}){ if (!rua || !dt) return; const a = performance.now(), hc = hora ? hora() : { h: 15, dia: 3 }; if (!S.missao && hAnt !== null && (Math.abs(hc.h - hAnt.h) > .4 && Math.abs(hc.h - hAnt.h) < 23.6 || hc.dia !== hAnt.dia && Math.abs(hc.h - hAnt.h) < 23)) { solta(); rua.cidade.fluxo.parte(volume(hc.h, hc.dia)); rua.pula(hc.h, hc.dia); } hAnt = { h: hc.h, dia: hc.dia };
       const j = rua.jogador; if (jogador && !S.missao){ const vx = (jogador.x - j.x) / dt, vz = (jogador.z - j.z) / dt; j.ativo = jogador.on; j.x = jogador.x; j.z = jogador.z; j.v = Math.min(12, Math.hypot(vx, vz)); }
       rua.cidade.fluxo.parte(volume(hc.h, hc.dia)); acc += dt; const passa = acc >= 1 / 31; if (passa){ fora.length = 0; for (const c of veh) if (c.fora && c.x < LONGE - 1) fora.push({ x: c.x, z: c.z, ux: c.ux ?? c.dir, uz: c.uz ?? 0, len: c.len, larg: 1.9, v: c.v || 0 }); const amb = { t, hora: hc.h, dia: hc.dia, chuva, obst: fora, cega, caminho, coberto, escondido }; for (const [id, i] of pes) prendeGente(id, peds[i], acc); (S.missao || rua).passo(Math.min(acc, .1), amb); acc = 0; casaCarros(); casaGente(cam); }
-      poeCarros(dt); poeGente(dt); const m = performance.now() - a; ms += (m - ms) * .05; pior = Math.max(pior * .995, m); nq++; },
+      poeCarros(dt); poeGente(dt); esconde(cam); const m = performance.now() - a; ms += (m - ms) * .05; pior = Math.max(pior * .995, m); nq++; },
     get n(){ return rua ? peds.length : 0; },
     // o jogador assume um carro, ou um carro batido vira corpo com peso: sai da regra e passa a ser obstáculo
-    toma(c){ if (c.sim){ rua.cidade.transito.remove(c.sim); sim.delete(c.sim); c.simAntes = c.ficha; c.sim = 0; c.perdido = true; } },
+    toma(c){ c.oculto = false; if (c.sim){ rua.cidade.transito.remove(c.sim); sim.delete(c.sim); c.simAntes = c.ficha; c.sim = 0; c.perdido = true; } },
     // a missão levou o carro: a vaga dele fica com o jogador
-    larga(id){ const c = sim.get(id); if (c){ sim.delete(id); c.sim = 0; c.simAntes = c.ficha; c.perdido = true; } return c; }, fipe: new Map(),
+    larga(id){ const c = sim.get(id); if (c){ c.oculto = false; sim.delete(id); c.sim = 0; c.simAntes = c.ficha; c.perdido = true; } return c; }, fipe: new Map(),
     devolve(c, mao){ c.fora = false; c.dir = mao; const y = c.rumo || 0, ux = mao * Math.cos(y), uz = -mao * Math.sin(y), n = c.simAntes && rua.cidade.transito.volta({ carro: c.simAntes, x: c.x, z: c.z, ux, uz }); if (n){ c.sim = n.id; c.perdido = false; sim.set(n.id, c); } else { c.fora = true; c.ux = ux; c.uz = uz; } },
     missao: null, get rua(){ return rua; }, get medidas(){ return { ms, pior, quadros: nq, veiculos: sim.size, pessoas: pes.size, semVaga: S.semVaga }; }, semVaga: 0, pedDe: (id) => pes.has(id) ? pes.get(id) : -1, vagaDe: (id) => sim.get(id) || null, fichaDe: (c) => c.ficha || c.simAntes || null };
   function solta(){ for (const c of sim.values()) livra(c); sim.clear(); for (const i of pes.values()) livraP(i); pes.clear(); }
@@ -49,6 +49,9 @@ export function criaRuaDoJogo({ q = new URLSearchParams(location.search) } = {})
     // carro batido ou largado longe do jogador é recolhido
     for (const c of veh) if (c.perdido && c.fora && !c.din && !c.meu && (c.recolhe || Math.abs(c.x - L.JAN.c) > 200) && !S.guarda?.(c)){ c.perdido = c.recolhe = false; c.fora = false; livra(c); } }
   function poeCarros(dt){ for (const c of sim.values()){ c.sx += c.rux * c.v * dt; c.sz += c.ruz * c.v * dt; if (dt === 0){ c.x = c.sx; c.z = c.sz; } else { const k = Math.min(1, dt * 14); c.x += c.rux * c.v * dt; c.z += c.ruz * c.v * dt; c.x += (c.sx - c.x) * k; c.z += (c.sz - c.z) * k; } const dir = c.rux >= 0 ? 1 : -1, y = Math.atan2(-c.ruz * dir, c.rux * dir), ant = c.rumo || 0; if (dt > 0){ let g = y - ant; if (Math.abs(g) > 1.6) g = 0; c.steer += (lim(-g / dt * 2.5 / Math.max(c.v, 2) * 1.5, -.5, .5) - c.steer) * Math.min(1, dt * 6); } c.dir = dir; c.rumo = Math.abs(y) < 1e-4 ? 0 : y; } }
+
+  // carro fora do campo de visão não vai para a placa (cars.js não corta sozinho). Perto fica sempre: a sombra e o reflexo dele aparecem
+  function esconde(cam){ if (!cam) return; const e = cam.matrixWorld.elements, n = Math.hypot(e[8], e[10]) || 1, fx = -e[8] / n, fz = -e[10] / n, alto = Math.abs(e[9]) > .6; for (const c of sim.values()){ const dx = c.x - cam.position.x, dz = c.z - cam.position.z, d = Math.hypot(dx, dz); c.oculto = !alto && d > 28 && (dx * fx + dz * fz) / d < .42; } }
 
   // ---------- gente
   // quem o jogo segurou (conversa, compra, queda, susto do carro) manda no próprio corpo; a regra só acompanha
