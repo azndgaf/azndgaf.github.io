@@ -1,0 +1,166 @@
+{
+ "171": {
+  "rend": 0.895,
+  "ar": 0.9,
+  "cru": 18.85
+ },
+ "420": {
+  "mu": 0.986,
+  "rend": 0.857,
+  "ar": 1.08,
+  "cru": 14
+ },
+ "tor-caixote": {
+  "rend": 0.961,
+  "ar": 1.15,
+  "cru": 13.63
+ },
+ "tor-bolota": {
+  "rend": 1.04,
+  "ar": 1.17,
+  "cru": 21.51
+ },
+ "tor-terceirao": {
+  "rend": 1.002,
+  "ar": 1.15,
+  "cru": 16.31
+ },
+ "tor-quintal": {
+  "rend": 1.011,
+  "ar": 1.03,
+  "cru": 15.12
+ },
+ "fiasco-um": {
+  "rend": 0.967,
+  "ar": 1.27,
+  "cru": 16.29
+ },
+ "pareo": {
+  "rend": 1.023,
+  "ar": 1.25,
+  "cru": 17.62
+ },
+ "racha": {
+  "rend": 1.003,
+  "ar": 1.08,
+  "cru": 20.32
+ },
+ "druida": {
+  "rend": 0.93,
+  "ar": 1.25,
+  "cru": 13.87
+ },
+ "balada": {
+  "rend": 0.918,
+  "ar": 1.15,
+  "cru": 18.35
+ },
+ "cade": {
+  "rend": 1.007,
+  "ar": 1.13,
+  "cru": 17.18
+ },
+ "fuchs": {
+  "rend": 1.031,
+  "ar": 1.11,
+  "cru": 17.27
+ },
+ "bijuteria": {
+  "rend": 1.006,
+  "ar": 1.05,
+  "cru": 14.87
+ },
+ "chinelo": {
+  "rend": 1.022,
+  "ar": 0.98,
+  "cru": 12.88
+ },
+ "fofoca": {
+  "mu": 1.007,
+  "rend": 0.913,
+  "ar": 0.99,
+  "cru": 23.67
+ },
+ "trambolho": {
+  "rend": 0.702,
+  "ar": 1,
+  "cru": 25.95
+ },
+ "taguatinga": {
+  "rend": 0.771,
+  "ar": 0.76,
+  "cru": 18.79
+ },
+ "chaveco": {
+  "rend": 0.943,
+  "ar": 1.27,
+  "cru": 14.43
+ },
+ "taruma": {
+  "rend": 1.04,
+  "ar": 1.5,
+  "cru": 11.54
+ },
+ "recruta": {
+  "rend": 0.923,
+  "ar": 1.05,
+  "cru": 11.72
+ },
+ "turmalina": {
+  "mu": 1.073,
+  "rend": 0.917,
+  "ar": 0.91,
+  "cru": 16.02
+ },
+ "minuano": {
+  "rend": 0.93,
+  "ar": 1.13,
+  "cru": 14.1
+ },
+ "bate-volta": {
+  "rend": 0.997,
+  "ar": 1.26,
+  "cru": 11.76
+ },
+ "vice-rei": {
+  "rend": 0.975,
+  "ar": 1.35,
+  "cru": 14.7
+ },
+ "santinho": {
+  "rend": 1.04,
+  "ar": 1.17,
+  "cru": 13.05
+ },
+ "vicinal": {
+  "mu": 1.246,
+  "rend": 1.018,
+  "ar": 1.2,
+  "cru": 12.82
+ },
+ "bocha": {
+  "rend": 1.04,
+  "ar": 0.87,
+  "cru": 11.29
+ },
+ "quilo": {
+  "rend": 0.843,
+  "ar": 0.82,
+  "cru": 11.03
+ },
+ "travessa": {
+  "rend": 0.945,
+  "ar": 0.88,
+  "cru": 10.58
+ },
+ "lotado": {
+  "ar": 1.5,
+  "cru": null
+ },
+ "eletrico-prova": {
+  "mu": 1.124,
+  "rend": 0.939,
+  "ar": 0.7,
+  "cru": 13.17
+ }
+}
