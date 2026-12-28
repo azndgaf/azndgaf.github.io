@@ -1,14 +1,38 @@
 // Põe o dano dentro do jogo. Lê os arquivos do Dev, troca só os trechos abaixo e grava no mesmo lugar. Se um trecho mudou, para e diz qual, sem gravar nada.
-//   node campo/carros/visor/jogo/encaixa.mjs paulista/js        (feito sobre a v64; rodar uma vez por versão, em arquivos ainda sem o encaixe)
+//   node campo/carros/visor/jogo/encaixa.mjs paulista/js        (serve nos arquivos originais do Dev e também por cima do encaixe da v65/v66: nesse caso só atualiza. Pode rodar de novo)
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const J = process.argv[2], AQ = path.dirname(fileURLToPath(import.meta.url)); if (!J) throw new Error('diga a pasta js do jogo'); const F = {}, le = (n) => F[n] ??= fs.readFileSync(path.join(J, n), 'utf8');
 const V = (le('cheio.js').match(/\?v=(\w+)/) || [])[1], troca = (n, a, b) => { const s = le(n), k = s.split(a).length - 1; if (k !== 1) throw new Error(`${n}: achei ${k} vezes, esperava 1: ${a.slice(0, 120)}`); F[n] = s.replace(a, () => b); };
-if (le('cheio.js').includes('d_chapa.js')) throw new Error('já está encaixado: use os arquivos originais da versão');
+// trechos que servem ao encaixe do zero e à atualização
+const IMPORTA = `import { afina, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=${V}';\nconst AO_VOLANTE = { t: -1e9 };`, AFINA = 'const D = afina(await leCheio(`assets/carros/${info.id}.c.pac`), info, await fetch(new URL(`./frestas/${info.id}.json`, import.meta.url)).then((r) => r.ok ? r.json() : null).catch(() => null))';
+const RESERVA = `  // uma lataria pronta e já na placa espera a batida, só dos modelos que passam perto de quem está ao volante: montar e enviar os 8 MB dela na hora da pancada travava o quadro
+  const reserva = []; let tReserva = 0, naPlaca = null; const guardaReserva = () => { tReserva = 0; if (reserva.length) return; const k = lataria(D, info); if (naPlaca) naPlaca(k.g); reserva.push(k); }, pedeReserva = (c) => { if (c.meu) AO_VOLANTE.t = performance.now(); if (!tReserva && !reserva.length && performance.now() - AO_VOLANTE.t < 4000) tReserva = (window.requestIdleCallback || setTimeout)(guardaReserva, window.requestIdleCallback ? { timeout: 2500 } : 300); };
+  const lata = (c) => { let k = latas.get(c); if (!k){ latas.set(c, k = reserva.pop() || lataria(D, info)); tReserva = setTimeout(() => { tReserva = 0; }, 6000); for (const n in c.pecas || {}) if (c.pecas[n].em !== undefined) k.saiu(n, c.pecas[n].em); } return k; };`;
+const AQUECE = `const cenaV = new THREE.Scene(), camV = new THREE.Camera(), rtV = new THREE.WebGLRenderTarget(4, 4), mV = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }), umTri = new THREE.BufferAttribute(new Uint32Array([0, 1, 2]), 1);
+    naPlaca = (g) => { const h = new THREE.BufferGeometry(); for (const a in g.attributes) h.setAttribute(a, g.attributes[a]); h.setIndex(umTri); const x = new THREE.Mesh(h, mV); x.frustumCulled = false; cenaV.add(x); const a0 = renderer.getRenderTarget(); renderer.setRenderTarget(rtV); renderer.render(cenaV, camV); renderer.setRenderTarget(a0); cenaV.remove(x); }; naPlaca(D.geo); await new Promise((r) => setTimeout(r, 12));
+    { const h = new THREE.BufferGeometry(); for (const a in D.geo.attributes) h.setAttribute(a, D.geo.attributes[a]); h.setIndex(umTri); for (const n of ['teia', 'dentes']){ const x = new THREE.Mesh(h, S.meus[n]); x.frustumCulled = false; x.layers.set(1); S.raiz.add(x); S.malhas.push(x); } }`;
+if (le('env.js').includes('pm.fromScene(es, 0.03)') && !le('env.js').includes('fundoPronto')) troca('env.js', 'const pm = new THREE.PMREMGenerator(renderer); let envRT = null;', "const pm = new THREE.PMREMGenerator(renderer); let envRT = null, fundoPronto = false; es.children[0].onAfterRender = () => { if (fundoPronto) return; const p = renderer.info.programs.find((q) => q.name === 'PMREM.Background'); if (p){ p.usedTimes++; fundoPronto = true; } };");
+const fecha = (msg) => { const o = path.join(AQ, 'pronto/frestas'), d = path.join(J, 'frestas'); fs.mkdirSync(d, { recursive: true }); for (const f of fs.readdirSync(o)) fs.copyFileSync(path.join(o, f), path.join(d, f)); for (const n in F) fs.writeFileSync(path.join(J, n), F[n]); fs.copyFileSync(path.join(AQ, 'pronto/d_chapa.js'), path.join(J, 'd_chapa.js')); console.log(`${msg} na v${V}: ${Object.keys(F).join(', ')}, d_chapa.js e frestas/`); process.exit(0); };
+
+// ---------- a versão já tem o encaixe da v65/v66 (com ou sem a frota por cima): troca só o que mudou de lá para cá
+if (le('cheio.js').includes('d_chapa.js')){ const C = 'cheio.js'; if (le(C).includes('AO_VOLANTE')) fecha('já estava em dia, só o pacote foi trocado');
+  troca(C, `import { afina, lataria, vestePint, vesteTeia } from './d_chapa.js?v=${V}';`, IMPORTA);
+  troca(C, 'const D = afina(await leCheio(`assets/carros/${info.id}.c.pac`), info)', AFINA);
+  troca(C, '  const latas = new WeakMap(), nomesD', "  ponteirosVivos(M.mostrador); D.partes = D.partes.filter((p) => p.mat !== 'ponteiro');      // o ponteiro modelado, parado, aparecia por cima do que anda\n  const latas = new WeakMap(), nomesD");
+  troca(C, "nomesD[i] === 'vT' :", "nomesD[i] === 'vT' && (c[1] + c[4]) / 2 < b[4]      /* no sedã o vidro de trás é da carroceria */ :");
+  troca(C, '  const fazPint = () =>', '  const fresta = materialFresta();\n  const fazPint = () =>');
+  troca(C, 'meus = { pintura: pint, teia, dentes, vidro:', 'meus = { pintura: pint, teia, dentes, fresta, vidro:');
+  troca(C, 'deSolta ||= { vidro:', 'deSolta ||= { fresta, vidro:');
+  troca(C, 'const G = c.golpes || []; if ((S.k', 'if (c.meu) andaPainel(M.mostrador); pedeReserva(c); const G = c.golpes || []; if ((S.k');
+  troca(C, '  const lata = (c) => { let k = latas.get(c); if (!k){ latas.set(c, k = lataria(D, info)); for (const n in c.pecas || {}) if (c.pecas[n].em !== undefined) k.saiu(n, c.pecas[n].em); } return k; };', RESERVA);
+  troca(C, 'const rt = new THREE.WebGLRenderTarget(4, 4), antes = renderer.getRenderTarget();', AQUECE + '\n    const rt = new THREE.WebGLRenderTarget(4, 4), antes = renderer.getRenderTarget();');
+  troca(C, 'painel(d){ const v = M.mostrador && M.mostrador.userData && M.mostrador.userData.vivo; if (v) v.poe(d); }', 'painel(d){ poePainel(M.mostrador, d); }');
+  fecha('atualizado'); }
 
 // ---------- cheio.js: lataria, para-brisa em teia, dente de vidro, porta que leva o vidro, peça solta com a mesma dobra
 const C = 'cheio.js';
-troca(C, `import { casca } from './dano.js?v=${V}';`, `import { afina, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=${V}';`);
-troca(C, 'const D = await leCheio(`assets/carros/${info.id}.c.pac`)', 'const D = afina(await leCheio(`assets/carros/${info.id}.c.pac`), info, await fetch(new URL(`./frestas/${info.id}.json`, import.meta.url)).then((r) => r.ok ? r.json() : null).catch(() => null))');
+troca(C, `import { casca } from './dano.js?v=${V}';`, IMPORTA);
+troca(C, 'const D = await leCheio(`assets/carros/${info.id}.c.pac`)', AFINA);
 troca(C, 'const lampDe =', `ponteirosVivos(M.mostrador); D.partes = D.partes.filter((p) => p.mat !== 'ponteiro');      // o ponteiro modelado, parado, aparecia por cima do que anda
   const latas = new WeakMap(), nomesD = D.pecas, caixaD = nomesD.map(() => [9, 9, 9, -9, -9, -9]);      // a lataria é do carro, não da vaga: trocar de vaga não refaz a conta
   { const P = D.geo.attributes.position.array; for (let i = 0; i < D.K.length; i++){ const b = caixaD[D.K[i]]; for (let e = 0; e < 3; e++){ b[e] = Math.min(b[e], P[i * 3 + e]); b[e + 3] = Math.max(b[e + 3], P[i * 3 + e]); } } }
@@ -34,9 +58,7 @@ troca(C, 'S.feitos = 0; S.pv = -1; if (S.k){ S.k = null; S.geo.dispose(); } S.ge
 troca(C, 'S.poe = (c, Mc, luz) => {', 'S.poe = (c, Mc, luz) => { if (S.dono === c && S.lata !== c.lataNova){ latas.delete(c); S.dono = null; }      // carro devolvido da garagem: lataria do zero');
 { const s = le(C), a = s.indexOf('if (S.feitos < G.length){ if (!S.k){ S.k = casca('), fim = 't.needsUpdate = true; }', b = s.indexOf(fim, a); if (a < 0 || b < 0) throw new Error('cheio.js: não achei a parte da casca');
   F[C] = s.slice(0, a) + `if ((S.k ? S.k.feitos : 0) < G.length){ if (!S.k){ S.k = lata(c); S.geo = S.k.g; S.pv = -1; } S.k.segue(G, c.golpesJa || 0, 4); } else if (S.k) S.k.avanca(4);` + s.slice(b + fim.length); }
-troca(C, '  const vagas = [vaga(), vaga()];', `  // duas latarias prontas e já na placa esperam a batida (carro contra carro usa as duas): montar e enviar os 8 MB de cada uma na hora da pancada travava o quadro
-  const reserva = []; let tReserva = 0, naPlaca = null; const guardaReserva = () => { if (reserva.length >= 2) return; const k = lataria(D, info); if (naPlaca) naPlaca(k.g); reserva.push(k); if (reserva.length < 2) tReserva = setTimeout(guardaReserva, 1500); };
-  const lata = (c) => { let k = latas.get(c); if (!k){ latas.set(c, k = reserva.pop() || lataria(D, info)); clearTimeout(tReserva); tReserva = setTimeout(guardaReserva, 6000); for (const n in c.pecas || {}) if (c.pecas[n].em !== undefined) k.saiu(n, c.pecas[n].em); } return k; };
+troca(C, '  const vagas = [vaga(), vaga()];', `${RESERVA}
   // peça que voa: a mesma chapa que estava no carro, com a mesma dobra, tinta lascada e risco. Divide a memória com a lataria do carro, então só custa o índice
   let deSolta = null; const pintSolta = new Map();
   function peca(c, chave){ const k = nomesD.indexOf(chave); if (k < 0 || !vagas.some((s) => s.dono === c)) return null; const L = lata(c), P = L.g.attributes.position.array, est = (i) => (c.pecas && c.pecas[nomesD[i]] || { est: 0 }).est, G = doGrupo(k, est), a0 = [9, 9, 9], b0 = [-9, -9, -9], fora = new THREE.Group(), geos = [];
@@ -51,11 +73,9 @@ troca(C, '  const vagas = [vaga(), vaga()];', `  // duas latarias prontas e já 
   const vagas = [vaga(), vaga()];`);
 troca(C, 'return { vagas, aquece,', 'return { vagas, peca, aquece,');
 troca(C, 'painel(d){ const v = M.mostrador && M.mostrador.userData && M.mostrador.userData.vivo; if (v) v.poe(d); }', 'painel(d){ poePainel(M.mostrador, d); }');
-troca(C, 'const G = c.golpes || [];', 'if (c.meu) andaPainel(M.mostrador); const G = c.golpes || [];');
+troca(C, 'const G = c.golpes || [];', 'if (c.meu) andaPainel(M.mostrador); pedeReserva(c); const G = c.golpes || [];');
 // o que só aparece depois da batida também se prepara antes: teia, dente de vidro e a malha da lataria
-troca(C, 'const rt = new THREE.WebGLRenderTarget(4, 4), antes = renderer.getRenderTarget();', `const cenaV = new THREE.Scene(), camV = new THREE.Camera(), rtV = new THREE.WebGLRenderTarget(4, 4), mV = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }), umTri = new THREE.BufferAttribute(new Uint32Array([0, 1, 2]), 1);
-    naPlaca = (g) => { const h = new THREE.BufferGeometry(); for (const a in g.attributes) h.setAttribute(a, g.attributes[a]); h.setIndex(umTri); const x = new THREE.Mesh(h, mV); x.frustumCulled = false; cenaV.add(x); const a0 = renderer.getRenderTarget(); renderer.setRenderTarget(rtV); renderer.render(cenaV, camV); renderer.setRenderTarget(a0); cenaV.remove(x); }; naPlaca(D.geo); await new Promise((r) => setTimeout(r, 12)); guardaReserva(); await new Promise((r) => setTimeout(r, 12));
-    { const h = new THREE.BufferGeometry(); for (const a in D.geo.attributes) h.setAttribute(a, D.geo.attributes[a]); h.setIndex(umTri); for (const n of ['teia', 'dentes']){ const x = new THREE.Mesh(h, S.meus[n]); x.frustumCulled = false; x.layers.set(1); S.raiz.add(x); S.malhas.push(x); } }
+troca(C, 'const rt = new THREE.WebGLRenderTarget(4, 4), antes = renderer.getRenderTarget();', `${AQUECE}
     const rt = new THREE.WebGLRenderTarget(4, 4), antes = renderer.getRenderTarget();`);
 
 // ---------- cars.js: a peça que voa vem da lataria de perto quando o carro está nela
@@ -79,7 +99,6 @@ troca(S, '    passo(dt, mundo, cars, dins, perto){\n', '    passo(dt, mundo, car
   troca('dirigir.js', 'const m = d.c.mec; if (!m) continue; if (d.fis.dano', 'if (d.c.mecGuardada) fazMec(d); const m = d.c.mec; if (!m) continue; if (d.fis.dano'); }
 
 // ---------- env.js: o reflexo do céu é refeito a cada 20 s ao vivo (ou 1,5 s quando o tempo muda) e, a cada vez, o three compilava de novo o mesmo material de fundo. Segura o programa pronto
-if (le('env.js').includes('pm.fromScene(es, 0.03)')) troca('env.js', 'const pm = new THREE.PMREMGenerator(renderer); let envRT = null;', "const pm = new THREE.PMREMGenerator(renderer); let envRT = null, fundoPronto = false; es.children[0].onAfterRender = () => { if (fundoPronto) return; const p = renderer.info.programs.find((q) => q.name === 'PMREM.Background'); if (p){ p.usedTimes++; fundoPronto = true; } };");
 
-{ const o = path.join(AQ, 'pronto/frestas'), d = path.join(J, 'frestas'); fs.mkdirSync(d, { recursive: true }); for (const f of fs.readdirSync(o)) fs.copyFileSync(path.join(o, f), path.join(d, f)); }
-for (const n in F) fs.writeFileSync(path.join(J, n), F[n]); fs.copyFileSync(path.join(AQ, 'pronto/d_chapa.js'), path.join(J, 'd_chapa.js')); console.log(`encaixado na v${V}: ${Object.keys(F).join(', ')} e d_chapa.js`);
+
+fecha('encaixado');

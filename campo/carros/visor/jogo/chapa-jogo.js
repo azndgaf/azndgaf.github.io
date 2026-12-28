@@ -60,9 +60,10 @@ export function lataria(D, info){ const cz = D.cz || 0, S = prepara(D.mod), g = 
 
 // pintura do Materiais (criaPintura) com o estrago de perto por cima. Chamar antes de naRua()
 export function vestePint(m){ if (m.userData._dano) return m; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey, comum = GLSL.FRAG_COMUM.replace('uniform mat3 normalMatrix; ', ''), poe = (s, a, b) => { if (!s.includes(a)) throw new Error('vestePint: não achei ' + a); return s.replace(a, b); };
-  m.defines = { ...m.defines, DANO: 1, CHAPA: 1, DUREZA: '1.' }; m.onBeforeCompile = (s, r) => { ob.call(m, s, r); s.vertexShader = poe(poe(s.vertexShader, '#include <common>', '#include <common>' + GLSL.VERT_COMUM), '#include <begin_vertex>', '#include <begin_vertex>' + GLSL.VERT);
+  m.defines = { ...m.defines, DANO: 1, CHAPA: 1, DUREZA: '1.' }; m.onBeforeCompile = (s, r) => { ob.call(m, s, r); s.fragmentShader = s.fragmentShader.replace(/\{ float lb = max\(\.0018[^}]*\}/, '');      // a beira escurecida de pintura.js era o remendo do vão; com a fita ela virava mancha tremida ao lado da linha
+    s.vertexShader = poe(poe(s.vertexShader, '#include <common>', '#include <common>' + GLSL.VERT_COMUM), '#include <begin_vertex>', '#include <begin_vertex>' + GLSL.VERT);
     let f = poe(s.fragmentShader, 'void main() {', comum + '\nvoid main() {'); f = poe(f, '#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + GLSL.NORMAL + GLSL.TINTA); f = poe(f, '#include <clearcoat_normal_fragment_maps>', '#include <clearcoat_normal_fragment_maps>\n#ifdef USE_CLEARCOAT\nif (vDan.x + vDan.y + vEst > .01) clearcoatNormal = normal;\n#endif'); f = poe(f, 'material.clearcoatF0 = vec3(pinF0);\n#endif', 'material.clearcoatF0 = vec3(pinF0);\n#endif' + GLSL.APLICA); s.fragmentShader = f; };
-  m.customProgramCacheKey = () => 'dano1' + ck.call(m); m.userData._dano = 1; return m; }
+  m.customProgramCacheKey = () => 'dano2' + ck.call(m); m.userData._dano = 1; return m; }
 
 // vidro do Materiais (vidro.js, vidroDaPeca) com trinca. tipo 1 = laminado: teia nos pontos de m.userData.uTrin; tipo 0 = temperado estourado: sobram só os dentes na moldura.
 // Chamar depois de vidroDaPeca() e antes de naRua()
