@@ -1,0 +1,28 @@
+// Ferramentas de caminhada: acha um ciclo limpo numa captura longa, alinha, trava o pé, põe no lugar e começa no pisar do pé esquerdo.
+import { V, Q, G, suave, leClipe, chaoDe, sola, planta, rumo, travaPes, mede, estalo, dur, corta, amostra, poePe, alisa } from './nucleo.mjs';
+// Rocketbox: a coxa também desliza alguns milímetros no arquivo original; o jogo só usa giros, então a perna é refeita para o pé cair no mesmo lugar
+import { leGlb, acc } from './nucleo.mjs';
+export function abreRb(E, arq){ const c = leClipe(E, arq), g = leGlb(arq), A = g.j.animations[0], C = {}; for (const ch of A.channels){ const n = g.j.nodes[ch.target.node].name; if (ch.target.path === 'translation' && /(Thigh|Calf|Foot|Spine|Spine1|Spine2|Neck|Pelvis)$/.test(n)){ const v = acc(g, A.samplers[ch.sampler].output); C[n] = v; } }
+  const fk = (f, k) => { const q = [], p = []; for (let i = 0; i < E.n; i++){ const a = E.pai[i], v = C[E.nomes[i]], n = v ? v.length / 3 : 0, j = Math.min(n - 1, k), t = v ? [v[j * 3], v[j * 3 + 1], v[j * 3 + 2]] : E.t0[i]; if (a < 0){ q[i] = f.q[i]; p[i] = f.p; } else { q[i] = Q.m(q[a], f.q[i]); p[i] = V.s(p[a], Q.v(q[a], t)); } } return { q, p }; };
+  // escala do esqueleto do clipe para o do avatar de referência: o alvo do pé é relativo à bacia
+  c.f.forEach((f, k) => { const O = fk(f, k), W = E.mundo(f); for (const L of ['L', 'R']){ const H = E.B[L]; poePe(E, f, W, L, O.p[H.pe], O.q[H.pe]); } }); return c; }
+export function aoChao(E, c){ const y = chaoDe(E, c); for (const f of c.f) f.p = [f.p[0], f.p[1] - y, f.p[2]]; return c; }
+// instantes em que o pé pisa (quadros)
+export function pisadas(E, c, L, ciclo = false){ const S = c.f.map((f) => sola(E, E.mundo(f), L)), N = c.f.length, out = []; const rz = c.f.map((f) => f.p); const rel = S.map((s, k) => { const h = rumo(E, c.f[k]), d = V.d(V.k(V.s(s.cal, s.bol), .5), rz[k]); return d[0] * Math.sin(h) + d[2] * Math.cos(h); });
+  const M = ciclo ? N - 1 : N, g = (i) => (ciclo ? rel[((i % M) + M) % M] : rel[Math.max(0, Math.min(N - 1, i))]); for (let k = ciclo ? 0 : 5; k < M - (ciclo ? 0 : 5); k++){ let mx = true; for (let j = -7; j <= 7; j++) if (j && (j < 0 ? g(k + j) > g(k) : g(k + j) >= g(k) + (0))) { mx = false; break; } if (mx && g(k) > .1) out.push(k); } return out; }
+const difPose = (E, a, b) => { let s = 0; for (const o of [E.B.c1, E.B.c2, E.B.cab, E.B.L.braco, E.B.R.braco, E.B.L.ante, E.B.R.ante, E.B.L.coxa, E.B.R.coxa, E.B.L.perna, E.B.R.perna]) s += Q.ang(a.q[o], b.q[o]); return s / 11; };
+// ciclo mais limpo de uma captura longa: reto, repetível, na velocidade pedida
+export function achaCiclo(E, c, { voltas = 1, vmin = .3, vmax = 9 } = {}){ const P = pisadas(E, c, 'L'), op = []; for (let i = 0; i + voltas < P.length; i++){ const a = P[i], b = P[i + voltas], fa = c.f[a], fb = c.f[b], T = (b - a) / 30; if (T < .5 * voltas || T > 2.2 * voltas) continue; const d = V.d(fb.p, fa.p), D = Math.hypot(d[0], d[2]), v = D / T; if (v < vmin || v > vmax) continue; const ha = rumo(E, fa), hb = rumo(E, fb), dh = Math.abs(Math.atan2(Math.sin(hb - ha), Math.cos(hb - ha))) / G, dir = Math.atan2(d[0], d[2]), dd = Math.abs(Math.atan2(Math.sin(dir - ha), Math.cos(dir - ha))) / G; op.push({ a, b, v, nota: difPose(E, fa, fb) + dh * .6 + Math.max(0, dd - 6) * .4 }); } op.sort((x, y) => x.nota - y.nota); return op; }
+// fecha o laço: espalha a diferença entre o fim e o começo ao longo do ciclo (nada de emenda num ponto só)
+export function fecha(E, c){ const N = c.f.length - 1, a = c.f[0], b = c.f[N]; const h = Math.atan2(b.p[0] - a.p[0], b.p[2] - a.p[2]); planta(c, 0, 0, -h, a.p[0], a.p[2]);
+  // tira a curva: o rumo do fim volta ao do começo aos poucos
+  const dh = Math.atan2(Math.sin(rumo(E, c.f[N]) - rumo(E, c.f[0])), Math.cos(rumo(E, c.f[N]) - rumo(E, c.f[0])));
+  const dq = c.f[0].q.map((q, i) => (i ? Q.m(Q.i(c.f[N].q[i]), q) : null)), f0 = c.f[0], q0 = Q.m(Q.e([0, 1, 0], -dh), c.f[N].q[0]), dr = Q.m(Q.i(q0), f0.q[0]), dx = c.f[N].p[0] - f0.p[0], dy = c.f[N].p[1] - f0.p[1];
+  c.f.forEach((f, k) => { const u = k / N, w = u - .5, wq = Math.abs(w); /* metade para cada lado: no meio não muda nada */ const s = w >= 0 ? w : w; f.q = f.q.map((q, i) => (i ? Q.m(q, s >= 0 ? Q.esc(dq[i], s) : Q.i(Q.esc(dq[i], -s))) : Q.m(Q.m(Q.e([0, 1, 0], -dh * u), q), s >= 0 ? Q.esc(dr, s) : Q.i(Q.esc(dr, -s))))); f.p = [f.p[0] - dx * u, f.p[1] - dy * w, f.p[2]]; }); return c; }
+// recebe um ciclo que anda; devolve no lugar, com a velocidade e o primeiro quadro no pisar do pé esquerdo
+export function noLugar(E, c, { ajuste = true, forca = 1, vel = .45, alt = .05 } = {}){ const N = c.f.length - 1; aoChao(E, c); let a = c.f[0], b = c.f[N]; const h = Math.atan2(b.p[0] - a.p[0], b.p[2] - a.p[2]); planta(c, 0, 0, -h, a.p[0], a.p[2]); a = c.f[0]; b = c.f[N]; const D = b.p[2] - a.p[2], T = N / c.fps, v = D / T; const dx = b.p[0] - a.p[0]; c.f.forEach((f, k) => (f.p[0] -= dx * k / N));
+  // centro do balanço lateral em zero
+  const mx = c.f.reduce((s, f) => s + f.p[0], 0) / (N + 1); c.f.forEach((f) => (f.p[0] -= mx));
+  let ap = null; if (ajuste){ travaPes(E, c, { ciclo: true, avanco: [0, D], forca, vel: vel + .1 * v, alt }); ap = c.apoio; }
+  const pi = pisadas(E, { ...c, f: c.f.map((f, k) => ({ q: f.q, p: f.p })) }, 'L', true)[0] || 0; const f = []; for (let k = 0; k <= N; k++){ const j = (pi + k) % N, x = c.f[j]; f.push({ q: x.q.slice(), p: [x.p[0], x.p[1], x.p[2] - v * j / c.fps] }); }
+  const mz = f.reduce((s, x) => s + x.p[2], 0) / f.length; f.forEach((x) => (x.p[2] -= mz)); const o = { fps: 30, f, v, laco: true, falta: c.falta }; if (ap) o.apoio = { L: ap.L.map((_, k) => ap.L[(pi + k) % N]), R: ap.R.map((_, k) => ap.R[(pi + k) % N]) }; return o; }

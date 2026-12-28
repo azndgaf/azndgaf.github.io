@@ -1,0 +1,51 @@
+# Animação
+`ver.html` mostra tudo: lista à esquerda, corpos embaixo, câmera livre, 1ª e 3ª pessoa. Abrir por servidor (`python3 -m http.server` na raiz do repositório). Os corpos vêm de `azndgaf.github.io/paulista/assets/pessoas/`; outro lugar: `?pessoas=/caminho/`. Ir direto: `?clipe=volante&corpo=4`.
+
+## O que tem
+| Arquivo | Conteúdo |
+|---|---|
+| `clipes/base-m.glb`, `base-f.glb` | 56 e 57 clipes: andar (17 e 18 jeitos), correr (4), parado (8 mais 2 de celular), partir e parar, virar, guia e escada |
+| `clipes/roubo-m.glb`, `roubo-f.glb` | `ladrao_` e `vitima_` de `soco`, `volante`, `puxao`, `rendido`, `fuga`; mais `ladrao_entrar`, `ladrao_sair`, `ladrao_ao_volante` |
+| `clipes/clipes.json` | ficha: duração, velocidade, apoio de cada pé, e nas cenas porta, eventos e pegas |
+| `anima.js` | o que o jogo chama |
+| `oficina/` | como os clipes são feitos |
+
+## Ligar no jogo
+```js
+import { abreBanco, Ator, novoRoubo, podeTomar } from './anima.js';
+const banco = await abreBanco('.../clipes/');
+const p = new Ator(rig, banco, { sexo: 'm', jeito: 'gingado', semente: i, chao: (x, z) => altura });
+p.anda(dt, { x, y, z, vx, vz, olhar, mira });   // escolhe e mistura parado, passo, trote, corrida e pique
+p.camada('andar_celular_orelha'); p.camada(null); // tronco separado das pernas
+p.toca('virar_esq_90', { fim: (o) => {} });       // o.x, o.z, o.rumo: onde a pessoa terminou
+p.nivel = 0;                                      // 0 perto; 1 sem dedos nem trava; 2 sem pé nem mão (longe)
+```
+**Tomar o carro.** Leve o ladrão até `x 1,42, z −0,52` do carro, rumo −72° (eixos do carro: +Z frente, +X esquerda, origem no chão entre os eixos), e chame:
+```js
+const r = novoRoubo(banco, { carro: { raiz, ocupantes, desvio }, ladrao, vitima, cena, aviso });
+r.passo(dt); porta.rotation.y = -r.porta;         // radianos
+```
+- `cena` vazia sorteia. Sem `vitima`, toca `entrar`. **Com `crianca: true` em `ocupantes`, devolve `null`: não começa.** `podeTomar(carro)` serve para esconder a dica da tecla F.
+- `aviso({ tipo })`: `macaneta`, `porta_abre`, `soco`, `cabeca_volante`, `buzina`, `puxa`, `empurra`, `cai`, `ordem`, `grito`, `porta_bate`, `marcha`, `tomado`, `no_volante`, `vitima_livre`.
+- `desvio(alvo)` devolve um `Vector3` com quanto a peça do seu carro difere do hatch de prova (`macaneta`, `porta_borda`, `porta_puxador`, `volante`): a mão vai atrás.
+- Boneco físico assume a vítima: `r.soltaVitima()`. Bom momento: evento `cai`.
+- Câmera: `r.camera3(pos, alvo)` por fora; `ladrao.olho(pos, quat, dt)` nos olhos (esconda só a cabeça).
+
+**Nas cenas do carro o `Bip01` leva a posição nos três eixos: não zere X e Z.** Nos clipes que andam no lugar, X e Z guardam só o balanço do quadril.
+
+## Medido em 28/12
+- Andar a 1,3 m/s em linha reta, quatro corpos: pé de apoio escorrega até 2,9 cm, média de 0,2 cm ou menos. A 3 m/s, 0,2 cm. Acelerando de 0 a 5,5 m/s: média de cerca de 1 cm, pior 12 cm no instante de trocar de marcha.
+- Escada: sola entra até 2 cm no degrau. Guia: até 2,8 cm.
+- Pega da mão na roupa, homem contra mulher e mulher contra homem: pior 10 cm, por poucos quadros.
+- 0,05 ms por pessoa perto, neste processador, sem contar o desenho.
+
+## Refazer
+```bash
+# FONTES/conv/glb/*.glb: FBX da Rocketbox por fbx2gltf (npm), com -b --anim-framerate bake30
+# FONTES/cmu/: clone de una-dinosauria/cmu-mocap
+export FONTES=... PESSOAS=.../paulista/assets/pessoas/
+node oficina/base.mjs -v && node oficina/roubo.mjs && node oficina/confere.mjs
+```
+
+## Falta
+Blocos 3 a 7, e do 8 a caminhada assada para a multidão de longe (hoje só há o nível 2, com esqueleto).
