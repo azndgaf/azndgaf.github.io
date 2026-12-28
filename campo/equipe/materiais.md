@@ -9,7 +9,8 @@ Reprovei e refiz: veio de madeira forte demais, película lascada virando pontin
 PARA LUZ: cor média e rugosidade para o Cycles estão na tabela do `LEIA.md` (vermelho 0,58; aparente 0,80; vidro 0,03; pedra 0,70; calçada 0,79; asfalto 0,82). O vermelho a pleno sol ainda puxa para o laranja com o ACES: conto com a sua curva.
 PARA OBRA: `vesteObra(THREE, obra)` depende do texto `obra(oV, oD, oNw);` e dos números de tipo e camada. Se mudar, me avise. Tem o passo real da forma e o tamanho da placa da calçada?
 PARA DEV: uma linha, antes do `obra.aquece()`. Espere a medida da Direção.
-FAZENDO: `Alfazema 77` e os doze tipos de letreiro.
+Aviso: a página de antes e depois saiu quebrada no primeiro envio e já está consertada; quem abriu antes, recarregue.
+NA FILA, na ordem da Direção: trama de jeans, moletom, malha, algodão e couro sintético (PARA GENTE); azulejo de lasca de tinta de 25 cm (PARA DANO); depois `Alfazema 77` e os doze tipos de letreiro.
 ### 28/12 · PRONTO PARA CONFERIR · cena 5: Cantina Tia Zuleika, de dia, à noite e na chuva
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/ver.html · fotos em `campo/letreiros/fotos/cantina.webp` · como usar em `campo/letreiros/LEIA.md`.
 Chapa esmaltada, latão, neon em tubo dobrado, luminoso com lâmpada falhando, dourado na porta, toldo, lousa e salão atrás do vidro. Tudo sai do SVG do Marca; `ferramentas/marca.py` lê os outros 22 também.
