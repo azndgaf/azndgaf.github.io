@@ -388,7 +388,7 @@ def grava(p,c,g,tipo,lod=(1.,.45,.12,.035)):
         while len(B)%4:B.append(0)
         a=np.ascontiguousarray(a,t);o=len(B);B.extend(a.tobytes());return[o,int(a.size),t]
     pl=lambda a:(lambda b:np.r_[b[0::2],b[1::2]])(np.ascontiguousarray(a.T,'i2').view('u1').ravel())
-    H['ix']=put(ix[u].T,'u2');H['iw']=put(wq[u].T,'u1');H['off']=put(np.round(off[u]*1e4).T,'i2');H['nor']=put(np.round(nrm[u]*127).T,'i1');H['bi']=put(bi[u].T,'u1');H['bw']=put(bq[u].T,'u1');H['campo']=put(np.round(np.clip(C[u],-320,320)*100).T,'i2');H['lod']=[put(l,'u2') for l in L]; nz_=np.nonzero(cob>0)[0]; H['cob']=[put(np.diff(np.r_[0,nz_]),'u2'),put(np.clip(cob[nz_]*20,0,255),'u1')]
+    H['ix']=put(ix[u].T,'u2');H['iw']=put(wq[u].T,'u1');H['off']=put(np.round(off[u]*1e4).T,'i2');H['ref']=put(np.round(p.x[u]*1e4).T,'i2');H['nor']=put(np.round(nrm[u]*127).T,'i1');H['bi']=put(bi[u].T,'u1');H['bw']=put(bq[u].T,'u1');H['campo']=put(np.round(np.clip(C[u],-320,320)*100).T,'i2');H['lod']=[put(l,'u2') for l in L]; nz_=np.nonzero(cob>0)[0]; H['cob']=[put(np.diff(np.r_[0,nz_]),'u2'),put(np.clip(cob[nz_]*20,0,255),'u1')]
     import gzip;j=json.dumps(H,separators=(',',':')).encode();j+=b' '*((4-len(j)%4)%4);raw=np.uint32(len(j)).tobytes()+j+bytes(B);o=gzip.compress(raw,9,mtime=0);os.makedirs('../roupa',exist_ok=True);open(f'../roupa/{p.nome}-{c.sx}.bin.gz','wb').write(o); print('  gravado',p.nome,c.sx,'v',len(u),'tri',[len(l)//3 for l in L],len(o)//1024,'KB',flush=True)
 def faz(c,n):
     if n in SAIAS: g=saia(c,n,*SAIAS[n]);t={};p=acaba(g,c,{})
