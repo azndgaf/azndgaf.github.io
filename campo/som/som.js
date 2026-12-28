@@ -5,7 +5,7 @@
 //   som.lugar({ tipo: 'avenida', largura: 48, altura: 60 });      // refaz o eco quando o jogador muda de rua
 //   a cada quadro:  som.ouvinte({ x, y, z, fx, fz, vx, vz, dentro, isola });  som.quadro(dt);
 //   som.tiro('pistola', { x, y, z, meu: true });   som.toca('batida-3', { x, y, z, forca: .8 });
-//   const m = som.motor('popular', { semente: carro.id });  m.poe({ x, y, z, vx, vz, rpm, carga });  m.para();
+//   const m = som.motor('popular', { semente: carro.id });   // tipo, afina e abafa de cada carro: carros-som.json  m.poe({ x, y, z, vx, vz, rpm, carga });  m.para();
 //
 // Metros, metros por segundo, segundos. X para a direita do mundo, Y para cima, Z para o sul, como no jogo.
 export const C_SOM = 343;
@@ -51,8 +51,8 @@ export function pesosDoGiro(giros, rpm){ const n = giros.length, w = new Array(n
 /* ---------- eco do lugar ----------
    A resposta ao impulso é calculada, não gravada: cada parede devolve o som com atraso de distância ÷ 343, mais fraco e mais abafado a cada volta. */
 export const LUGARES = {
-  avenida:  { largura: 48, altura: 55, dura: 3.4, nivel: -7,  perda: .62, abafa: 5200, aberto: .55 },
-  rua:      { largura: 14, altura: 30, dura: 2.2, nivel: -4,  perda: .70, abafa: 6000, aberto: .35 },
+  avenida:  { largura: 48, altura: 55, dura: 3.8, nivel: -4,  perda: .62, abafa: 5200, aberto: .55 },
+  rua:      { largura: 14, altura: 30, dura: 2.4, nivel: -2,  perda: .70, abafa: 6000, aberto: .35 },
   beco:     { largura: 5,  altura: 18, dura: 1.4, nivel: -1,  perda: .74, abafa: 6500, aberto: .25 },
   tunel:    { largura: 11, altura: 6,  dura: 4.2, nivel: 4,   perda: .90, abafa: 4200, aberto: 0 },
   interior: { largura: 7,  altura: 3,  dura: .9,  nivel: 1,   perda: .72, abafa: 6500, aberto: 0 },
@@ -117,7 +117,7 @@ export async function criaSom(AC, op = {}){
   function escolhe(ev, forca){ let L = EV.get(ev); if (!L){ if (!est.erros.includes('sem ' + ev)) est.erros.push('sem ' + ev); return null; } if (L.length > 1 && forca !== undefined){ const q = L.filter((a) => forca >= a.forca[0] - 1e-6 && forca <= a.forca[1] + 1e-6); if (q.length) L = q; } if (L.length === 1) return L[0]; const u = ultimo.get(ev), q = L.filter((a) => a.id !== u), a = q[Math.floor(acaso() * q.length)]; ultimo.set(ev, a.id); return a; }
   // para onde e com que força vai o som v agora. v: { x, y, z, vol, mesa, dois (sem posição), parede }
   function conta(v){ if (v.dois) return { g: v.vol, corte: 21000, lado: 0, e: 0, d: 0 }; const q = direcao(O, v.x, v.y, v.z), M = v.mesa, gd = pelaDistancia(q.d, v.ref || M.ref, v.alcance || M.alcance), o = v.par || 0;
-    return { d: q.d, g: v.vol * gd * (1 - .66 * o), corte: Math.min(corteDoAr(q.d), 21000 * Math.pow(.045, o)) * (1 - .25 * q.atras), lado: q.lado * (1 - .4 * o), e: v.vol * M.eco * (v.eco ?? 1) * Math.pow(gd, .62) * (1 - .25 * o) }; }
+    return { d: q.d, g: v.vol * gd * (1 - .66 * o), corte: Math.min(corteDoAr(q.d), v.abafa || 21000, 21000 * Math.pow(.045, o)) * (1 - .25 * q.atras), lado: q.lado * (1 - .4 * o), e: v.vol * M.eco * (v.eco ?? 1) * Math.pow(gd, .62) * (1 - .25 * o) }; }
   function aplica(c, k, t, tau){ if (tau){ c.g.gain.setTargetAtTime(k.g, t, tau); c.f.frequency.setTargetAtTime(k.corte, t, tau); c.p.pan.setTargetAtTime(k.lado, t, tau); c.e.gain.setTargetAtTime(k.e, t, tau); } else { for (const [p, x] of [[c.g.gain, k.g], [c.f.frequency, k.corte], [c.p.pan, k.lado], [c.e.gain, k.e]]){ p.cancelScheduledValues(0); p.setValueAtTime(x, t); p.value = x; } } }
   function larga(c, s = .015){ if (!c.src || c.saindo) return; c.saindo = true; const t = AC.currentTime; c.g.gain.cancelScheduledValues(t); c.g.gain.setTargetAtTime(0, t, s / 3); c.e.gain.cancelScheduledValues(t); c.e.gain.setTargetAtTime(0, t, s / 3); try { c.src.stop(t + s * 1.6); } catch (_) {} }
   function vaga(nota, mesaId, max){ const iguais = canais.filter((c) => c.src && !c.saindo && c.dono && c.dono.tipo === mesaId); if (iguais.length >= max){ const f = iguais.reduce((a, b) => a.nota < b.nota ? a : b); if (f.nota > nota){ est.recusadas++; return null; } larga(f); est.roubadas++; }
@@ -144,10 +144,10 @@ export async function criaSom(AC, op = {}){
   const camas = new Map(); function ambiente(alvo, s = 2.5){ for (const [k, c] of camas) if (!alvo[k]){ c.f.poe({ vol: 0 }); c.tau = s / 3; c.morre = AC.currentTime + s * 2; } for (const k in alvo){ let c = camas.get(k); if (!c){ c = { f: fonte(k, { dois: true, vol: 0, meu: true }), tau: s / 3 }; if (c.f.morta) continue; camas.set(k, c); } c.morre = 0; c.tau = s / 3; c.f.tau = s / 3; c.f.poe({ vol: alvo[k] }); } }
 
   /* motor de carro ou moto: até duas gravações vizinhas de giro em cada camada (pé embaixo e aliviando) */
-  function motor(tipo, p = {}){ const M = MOT.get(tipo); if (!M){ est.erros.push('sem motor ' + tipo); return { poe(){ return this; }, para(){} }; } const r = sorte((p.semente || 1) * 7919), des = 1 + (r() * 2 - 1) * .03, anda = new Map(); let treme = 0, carga = 0, vai = null, vivo = true;
+  function motor(tipo, p = {}){ const M = MOT.get(tipo); if (!M){ est.erros.push('sem motor ' + tipo); return { poe(){ return this; }, para(){} }; } const r = sorte((p.semente || 1) * 7919), des = (p.afina || 1) * (1 + (r() * 2 - 1) * .03), anda = new Map(); let treme = 0, carga = 0, vai = null, vivo = true;
     const m = { tipo, get vozes(){ return anda.size; }, poe(q){ if (!vivo) return m; const antes = vai || q; vai = { ...antes, ...q }; carga += (lim(vai.carga || 0, 0, 1) - carga) * .25; treme += ((r() * 2 - 1) - treme) * .12; const rpm = Math.max(300, vai.rpm) * (1 + treme * .012 * (1 - sobe(900, 2200, vai.rpm)));
         const quer = new Map(); for (const k of ['pe', 'alivio']){ const L = M[k]; if (!L.length) continue; const outro = M[k === 'pe' ? 'alivio' : 'pe'].length, gc = !outro ? .6 + .4 * carga : k === 'pe' ? Math.sin(carga * Math.PI / 2) : Math.cos(carga * Math.PI / 2) * .8; pesosDoGiro(L.map((a) => a.giro), rpm).forEach((w, i) => { if (w * gc > (p.meu ? .02 : .13)) quer.set(L[i], w * gc); }); }
-        const cheio = (vai.vol ?? 1) * (.55 + .45 * sobe(700, 5200, rpm)) * (.8 + .2 * carga); for (const [a, w] of quer){ let f = anda.get(a); if (!f){ f = fonte(a, { ...vai, vol: 0, bus: vai.cabine ? 'cabine' : undefined, meu: p.meu, eco: p.eco }); f.tau = .03; anda.set(a, f); } f.quer = 1; f.poe({ x: vai.x, y: vai.y, z: vai.z, vx: vai.vx, vy: vai.vy, vz: vai.vz, vol: w * cheio, tom: lim(rpm / a.giro, .5, 2) * des }); }
+        const cheio = (vai.vol ?? 1) * (.55 + .45 * sobe(700, 5200, rpm)) * (.8 + .2 * carga); for (const [a, w] of quer){ let f = anda.get(a); if (!f){ f = fonte(a, { ...vai, vol: 0, bus: vai.cabine ? 'cabine' : undefined, meu: p.meu, eco: p.eco }); f.tau = .03; if (f.v) f.v.abafa = p.abafa; anda.set(a, f); } f.quer = 1; f.poe({ x: vai.x, y: vai.y, z: vai.z, vx: vai.vx, vy: vai.vy, vz: vai.vz, vol: w * cheio, tom: lim(rpm / a.giro, .5, 2) * des }); }
         for (const [a, f] of anda) if (!quer.has(a)){ f.para(.1); anda.delete(a); } return m; }, para(s = .25){ vivo = false; for (const f of anda.values()) f.para(s); anda.clear(); } }; return m; }
 
   /* mixagem que abaixa: cada pedido é { db, ataque, segura, solta }; vale o mais fundo */

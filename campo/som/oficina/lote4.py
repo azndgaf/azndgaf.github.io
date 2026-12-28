@@ -24,13 +24,19 @@ def carro():
     curto('partida-moto',cor('fs211667',1.2,4),'carro',['fs211667'],'Partida, moto 600',fim=.7,ganho=-8);curto('partida-pedal',cor('fs202809',2.6,4),'carro',['fs202809'],'Partida no pedal, moto 160',fim=.4,ganho=-8)
     direto('cabine-asfalto','505',3,33,'carro','Rodando a 80 km/h, de dentro',bus='cabine',ganho=-6);direto('cabine-asfalto-2','fs237374',46,78,'carro','Rodando na cidade, de dentro',bus='cabine',ganho=-6)
     if os.path.exists(F+'fs795866.flac'):direto('cabine-molhado','fs795866',10,40,'carro','Rodando na chuva, de dentro',bus='cabine',ganho=-6)
-    if os.path.exists(F+'677.flac'):curto('escape-furado-passa',cor('677',2,14),'veiculo',['677'],'Escapamento furado arrancando',fim=1.5)
 def buzina():
     B=[('popular','969',1.45,2.05,'Buzina popular'),('hatch','850',4.4,6.9,'Buzina de hatch antigo'),('van','968',3.05,3.75,'Buzina de van'),('sedan','258',.12,1.5,'Buzina de sedã atual'),('antiga','256',.1,1.3,'Buzina de carro antigo'),('moto','3505',.06,.45,'Buzina de moto'),('scooter','fs721413',.5,.78,'Buzina de scooter'),('onibus','3594',.05,.62,'Buzina de ônibus'),('caminhao','2721',.08,.95,'Buzina de caminhão')]
     for n,k,a,b,nm in B:
         x=cor(k,a,b);t0=max(0,ataque(A(k),max(0,a-.5),a+.2)-.004) if k!='850' else .17
         curto(f'buzina-{n}',cor(k,t0,t0+(.42 if k in('969','850','968') else min(.9,b-t0))),'buzina',[k],nm+', toque',f'buzina-{n}',fim=.05,ganho=-4)
         textura(f'buzina-{n}-segura',[x],'buzina',[k],nm+', segurando',1.6,ov=min(.12,(b-a)/5),mx=3,ganho=-3)
+def alarme():
+    x=canal(A('968'))[int(3.03*SR):int(3.45*SR)] if not os.path.exists(F+'970.flac') else None
+    k='968' if x is not None else '970'
+    if x is None:
+        a=gol('970',.5,.3)[0];x=canal(A('970'))[int((a-.004)*SR):int((a+.4)*SR)]
+    z=np.zeros(int(.86*SR));x=borda(x,.003,.03);z[:len(x)]=x;grava('alarme-carro',np.tile(z,4),'buzina',sf([k]),'Alarme de carro disparado',loop=True,nivel=-20,evento='alarme-carro',ganho=-2,nota='toque de buzina gravado, repetido')
+    y=canal(A('fs157866'))[2*SR:10*SR];w,q=laco(hp(S.resample_poly(y,170,100),300),None,.03,bus=.8);grava('sirene-ambulancia',w,'sirene',sf(['fs157866']),'Sirene de ambulância',loop=True,nivel=-20,evento='sirene-ambulancia',ganho=-1,nota='a sirene de toque rápido, mais lenta e grave: provisória')
 def tiro_extra():
     for i,k in enumerate(['1355','1356','1357','1358','1359','1360'],1):
         a=ataque(A(k));x=cor(k,a-.003,a+.75);curto(f'capsula-concreto-{i}',x,'capsula',[k],f'Cápsula no concreto {i}','capsula-concreto',corte=400,ganho=-14)
@@ -69,6 +75,7 @@ def rua():
     curto('onibus-chega',cor('fs454420',0,12.5),'veiculo',['fs454420'],'Ônibus encostando e soltando o ar',fim=1,ini=.1);curto('onibus-sai',cor('fs607820',2.8,18),'veiculo',['fs607820'],'Ônibus soltando o freio e saindo',fim=1.5,ini=.1);curto('freio-a-ar',cor('1490',.1,.88),'veiculo',['1490'],'Freio a ar',ganho=-6)
     for i,(k,a,b) in enumerate([('fs536173',4,20),('533',0,5.6),('906',.5,9.5)],1):curto(f'moto-passa-{i}',cor(k,a,b),'veiculo',[k],f'Moto passando {i}','moto-passa',fim=1.2,ini=.3,ganho=-3)
     for i,(k,a,b) in enumerate([('2987',3,14),('2996',3,13)],1):curto(f'carro-passa-{i}',cor(k,a,b),'veiculo',[k],f'Carro passando a 50 km/h {i}','carro-passa',fim=1.5,ini=.5,ganho=-6)
+    for i,t in enumerate((5.4,18.45,31.1),3):curto(f'carro-passa-{i}',cor('556',t-4,t+4.2),'veiculo',['556'],f'Carro passando a 80 km/h {i}','carro-passa',fim=2,ini=1.2,ganho=-3)
     direto('helicoptero-perto','264',.2,4.8,'veiculo','Helicóptero perto',xf=.25,ganho=0);curto('helicoptero-passa',cor('861',14,39.5),'veiculo',['861'],'Helicóptero passando',fim=3,ini=2)
 def ambiente():
     P=dict(est=True);direto('paulista-dia','fs255142',3,79,'ambiente','Paulista de dia (gravada em São Paulo)',xf=2.,**P)
@@ -87,4 +94,4 @@ def interface():
     x=lento(lp(canal(A('2358'))[int(1.82*SR):int(3.*SR)],500),.55);n=len(x);e=np.minimum(1,np.arange(n)/SR/.18)*np.exp(-np.arange(n)/SR/.5);curto('ui-transicao',x*e,'interface',['2358'],'Transição, um "uom" grave',fim=.3,ini=.02,corte=30,ganho=-16)
     m=cor('644',0,1) if False else None
 if __name__=='__main__':
-    for f in (sys.argv[1:] or ['carro','buzina','tiro_extra','luta','passos','chuva','rua','ambiente','interface']):globals()[f]()
+    for f in (sys.argv[1:] or ['carro','buzina','alarme','tiro_extra','luta','passos','chuva','rua','ambiente','interface']):globals()[f]()

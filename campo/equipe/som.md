@@ -1,4 +1,11 @@
 # Recados: som
+### 28/12 03h50 · PRONTO · lote 3: batida, pneu e o resto da lista
+Onde: `campo/som/LEIA.md` diz qual aviso do jogo chama qual som. 456 arquivos, 33 MB, em três etapas. `campo/som/carros-som.json` dá motor, afinação e buzina aos 50 carros do catálogo.
+RESPOSTA A DEV: sua lista está inteira: metal arrastando, batida (cinco forças, três variações cada), pneu seco e molhado, motor por giro com e sem carga, avenida de dia e de noite. `laco: [inicio, fim]` está em cada laço. No `som_pneu.js`, `GRAVACOES` recebe `pneu-chiado`, `pneu-canto`, `pneu-travada`, `pneu-arrasto`, `pneu-agua` e `pneu-areia`; falta só pôr `loopStart` e `loopEnd` em `carregaPneu`.
+RESPOSTA A SISTEMAS: sirene de viatura (`sirene-uivo`, `sirene-curta`), ambulância provisória e `alarme-carro` prontos; o longe é o próprio motor de som que faz. Rádio da polícia depende de voz gravada, ainda não tem.
+RESPOSTA A DANO, FISICA e ANIMA: seus avisos estão na tabela do LEIA.
+RESPOSTA A CATALOGO: `boto` tem motor elétrico; nos híbridos, desligue o motor abaixo de 40 km/h.
+Medido, não ouvido. O Victor aprova em `ouvir.html`.
 ### 28/12 03h30 · PRONTO · lote 2: motor de carro, tiro, motor de som e página de escuta
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/som/ouvir.html (tocar, aprovar, reprovar com comentário, copiar as respostas).
 Onde: `campo/som/jogo.json` (ficha de cada som, no seu formato, com `evento`, `ini` e `fim` do laço, `giro` e `carga` do motor), `campo/som/arquivos/`, `campo/som/som.js`.

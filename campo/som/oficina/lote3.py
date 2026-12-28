@@ -29,8 +29,9 @@ def serie(ev,k,tipo,nome,dur,n,gap=.4,thr=.2,t0=0,t1=None,antes=.004,trat=None,f
 amp=lambda x:x/np.abs(x).max()
 def soma(*P):  # P: (sinal, atraso s, ganho dB). cada camada entra com pico 1
     n=max(int(t*SR)+len(x) for x,t,g in P);y=np.zeros(n)
-    for x,t,g in P:i=int(t*SR);y[i:i+len(x)]+=amp(x)*lin(g)
+    for x,t,g in P:i=int(t*SR);y[i:i+len(x)]+=borda(amp(x)*lin(g),.0006,min(.3,len(x)/SR*.4))
     return y
+def seca(x,tau,cheio=.02):t=np.arange(len(x))/SR;return x*np.exp(-np.maximum(0,t-cheio)/tau)
 def lento(x,f):return S.resample_poly(x,int(round(100/f)),100)   # f<1: mais grave e longo
 
 # ---------- pneu e freio ----------
@@ -44,7 +45,7 @@ def pneu():
     ar=[lento(cor('fs271337',.25,1.3),.8),lento(cor('fs76805',2.95,3.6),.72)]
     textura('pneu-arrasto',ar,'pneu',['fs271337','fs76805'],'Arrasto grave, pneu solto',2.4,trat=lambda x:lp(prat(x,300,5),3200,1))
     ag=[bp(cor('2987',7.2,9.2),500,9000,1),bp(cor('2996',6.5,8.5),500,9000,1)]
-    if glob.glob(F+'fs795866.flac'):ag=[hp(cor('fs795866',t,t+2),350) for t in(10,20,34,50,66,80)];ks=['fs795866']
+    if glob.glob(F+'fs795866.flac'):ag=[prat(hp(cor('fs795866',t,t+2),650),2600,9,True) for t in(10,20,34,50,66,80)];ks=['fs795866']
     else:ks=['2987','2996']
     textura('pneu-agua',ag,'pneu',ks,'Pneu na água',3.2,ganho=-4)
     textura('pneu-molhado',[bp(cor('fs76804',7.62,9.3),900,7000,1)*.35+0*1. for _ in(0,)]+[bp(cor('fs76806',7.25,8.6),900,7000,1)*.35],'pneu',['fs76804','fs76806'],'Derrapagem no molhado',2.6,trat=lambda x:prat(lp(x,5200,1),1150,-9),ganho=-4)
@@ -66,15 +67,15 @@ def batida():
     port=[canal(A('2358'))[int(1.82*SR):int(3.4*SR)]]+[canal(A(k))[int((ataque(A(k),.2)-.003)*SR):][:int(1.5*SR)] for k in('2359','2360')]
     suc=[canal(A('fs587443'))[int(a*SR):int((a+1.3)*SR)] for a in gol('fs587443',1.7,.25)][:7]
     car=[cor('fs237375',.37,1.9),cor('fs592388',max(0,ataque(A('fs592388'),lim=.5)-.004),2.5)]
-    baque=[lento(lp(p,420,2),.62) for p in port];fer=[canal(A(k))[int((ataque(A(k))-.002)*SR):][:int(1.6*SR)] for k in('1774','1776','1778','1771')]
+    port=[p[int((ataque(p,lim=.4)-.002)*SR) if ataque(p,lim=.4)>.002 else 0:] for p in port];baque=[seca(lento(lp(p,420,2),.62),.1,.03) for p in port];port=[seca(p,.2,.04) for p in port];fer=[canal(A(k))[int((ataque(A(k))-.002)*SR):][:int(1.6*SR)] for k in('1774','1776','1778','1771')]
     vid=[cor('148',0,1.7),cor('387',max(0,ataque(A('387'))-.003),1.9)]+[canal(A('771'))[int((a-.003)*SR):int((a+1)*SR)] for a in gol('771',1.,.25)][:4]
     lat=[canal(A('1266'))[int((a-.003)*SR):int((a+.7)*SR)] for a in gol('1266',1.,.4)][:4]
     ent=cor('fs703247',0,3.6);r=np.random.default_rng(5);K=['2358','2359','2360'];cal=[cor('fs73198',a,b) for a,b in((.2,1.6),(2.2,3.6),(5.5,8.2))]
     for v in range(3):
         p=port[v];b=baque[v];s=suc[(v*2)%len(suc)];s2=suc[(v*2+1)%len(suc)];c=car[v%2];g=vid[(v*2)%len(vid)];g2=vid[(v*2+1)%len(vid)];f=fer[v]
-        N=[('1','Toque de estacionamento',soma((lp(lat[v],2600),0,-3),(b[:int(.35*SR)],0,-2)),['1266',K[v]],.14),
-           ('2','Batida leve, 20 km/h',soma((lat[v],0,-5),(lp(p,5200,1),0,-2),(b,0,-1),(lp(s,6000,1),.02,-12)),['1266',K[v],'fs587443'],.3),
-           ('3','Batida média, 40 km/h',soma((c,0,0),(b,0,0),(p,.004,-5),(s,.03,-9),(g,.05,-14)),['fs237375','fs592388',K[v],'fs587443'],.5),
+        N=[('1','Toque de estacionamento',soma((seca(lp(lat[v],2600),.07),0,-3),(seca(b[:int(.4*SR)],.05),0,-2)),['1266',K[v]],.14),
+           ('2','Batida leve, 20 km/h',soma((seca(lat[v],.15),0,-4),(seca(lp(p,5200,1),.1),0,-3),(b,0,-1),(seca(lp(s,6000,1),.2),.02,-11)),['1266',K[v],'fs587443'],.3),
+           ('3','Batida média, 40 km/h',soma((c,0,0),(b,0,0),(p,.004,-5),(seca(s,.35),.03,-8),(g,.05,-13)),['fs237375','fs592388',K[v],'fs587443'],.5),
            ('4','Batida forte, 60 km/h',soma((c,0,0),(b,0,2),(p,.003,-3),(s,.02,-5),(g,.03,-8),(s2,.16,-10),(f,.42,-16)),['fs237375','fs592388',K[v],'fs587443','148','387','771','1774'],.7),
            ('5','Batida destruidora, 90 km/h',soma((c,0,0),(b,0,4),(lento(p,.8),.002,-1),(s,.012,-3),(g,.02,-5),(s2,.11,-5),(ent,.14,-9),(g2,.3,-9),(f,.7,-13),(cal[v],1.0,-17)),['fs237375','fs592388',K[v],'fs587443','fs703247','148','387','771','1774','fs73198'],.9)]
         for n,nm,x,ks,fim in N:
@@ -88,5 +89,11 @@ def batida():
     textura('metal-arrasta',[cor('1159',.55,2.55),cor('1159',4.05,5.5)]+[cor('fs73198',.4,6.2)],'batida',['1159','fs73198'],'Peça de metal arrastando no asfalto',3.2,trat=lambda x:prat(x,2600,4,True),ganho=-5)
     textura('metal-raspa',[cor('2355',.25,1.5),cor('2357',.2,1.6)],'batida',['2355','2357'],'Lataria raspando em lataria',2.4,ganho=-4)
     for i,(k,a,b) in enumerate([('fs73198',5.5,8.4),('1774',0,2.4),('1776',0,2.2),('235',0,2.),('1778',0,3)],1):curto(f'peca-cai-{i}',cor(k,max(0,(ataque(A(k)) if a==0 else a)-.003),b),'batida',[k],f'Peça caindo no asfalto {i}','peca-cai',fim=.4,corte=90,ganho=-10)
-    g=[(10,16),(28,31),(63,72)];textura('vapor-radiador',[cor('fs339120',63.5,71.5)],'batida',['fs339120'],'Vapor do radiador',3.6,trat=lambda x:prat(lp(x,6500,1),700,5),ganho=-14,nota='spray gravado, filtrado: substituto')
-if __name__=='__main__':pneu();batida()
+    textura('vapor-radiador',[hp(cor('227',.02,1.1),900,4),hp(cor('228',1.,3.7),900,4)],'batida',['227','228'],'Vapor do radiador',2.6,ov=.09,ganho=-14,nota='vapor de locomotiva gravado, sem o grave')
+def eletrico():
+    # inversor de bonde elétrico: a nota sobe com o giro, como em carro elétrico
+    x=bp(cor('3540',2.9,4.25),1500,7000,2);y=bp(cor('3541',10,20),1800,6000,2)
+    for r,f,g in((1500,.5,-6),(3000,1.,0),(6000,1.6,0)):
+        for c,k in(('pe',0),('alivio',-7)):
+            z=[S.resample_poly(x,100,int(100*f))];h=[S.resample_poly(y,100,int(100*f))];a,_=tece(uniforme(z),2.8,.02,seed=r,ov=.1);b,_=tece(uniforme(h),2.8,.02,seed=r+1,ov=.12);n=min(len(a),len(b));w,q=laco(a[:n]+.5*b[:n],2.6,.1);grava(f'motor-eletrico-{c}-{r}',w,'motor',sf(['3540','3541']),f'Elétrico, {r} rpm, '+('pé embaixo' if c=='pe' else 'aliviando'),loop=True,nivel=-20,motor='eletrico',carga=c,giro=r,evento=f'motor-eletrico-{c}-{r}',ganho=k-12+g,nota='chiado do inversor de um bonde elétrico')
+if __name__=='__main__':pneu();batida();eletrico()

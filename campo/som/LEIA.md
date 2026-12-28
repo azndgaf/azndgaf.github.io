@@ -1,0 +1,32 @@
+# Som: como ligar
+
+`som.js` é o motor, `jogo.json` a lista, `carros-som.json` diz o motor e a buzina de cada carro do catálogo. O exemplo de uso está no começo do `som.js`.
+
+## Quem chama o quê
+| Aviso do jogo | Chamada |
+|---|---|
+| batida, `f` de 0 a 1 | `som.toca('batida-' + (1 + Math.min(4, Math.floor(f * 5))), {x, y, z})` |
+| batida em poste, muro, plástico | `bate-poste`, `bate-concreto`, `bate-plastico` |
+| vidro lateral / para-brisa | `vidro` / `para-brisa` |
+| peça soltou / capô ou porta batendo | `peca-cai` / `impacto-lataria` com `forca: f` |
+| peça arrastando | `fonte('metal-arrasta')`, `vol` pela velocidade |
+| raspada de lado | `fonte('metal-raspa')` |
+| radiador furado | `fonte('vapor-radiador')` |
+| pneu | os seis laços de `som_pneu.js`: `pneu-chiado`, `pneu-canto`, `pneu-travada`, `pneu-arrasto`, `pneu-agua`, `pneu-areia`. Paralelepípedo: `pneu-pedra`. ABS: `pneu-abs-seco`, `pneu-abs-molhado` |
+| tiro | `som.tiro(arma, {x, y, z, meu, piso, calibre})`, arma: `pistola`, `revolver`, `submetralhadora`, `fuzil`, `fuzil762`, `calibre12` |
+| bala no ar | `som.bala(x0, y0, z0, x1, y1, z1, velocidade)` |
+| bala acertou | `impacto-parede`, `impacto-lataria`, `impacto-vidro`, `impacto-corpo` |
+| corpo caiu, soco, chute, tapa | `corpo-cai`, `soco`, `soco-forte`, `chute`, `tapa` |
+| passo | `passo-<piso>`: `concreto-sapato`, `concreto-tenis`, `concreto-salto`, `concreto-corrida`, `piso-chinelo`, `madeira`, `escada`, `brita`, `grama`, `poca`, `lama` |
+| viatura, ambulância | `fonte('sirene-uivo')`, `fonte('sirene-curta')`, `fonte('sirene-ambulancia')` |
+| alguém falando perto | `som.falando(segundos)`; ligue as vozes em `som.entrada('fala')` |
+| virou a esquina | `som.lugar({tipo, largura, altura})`; chame `som.preparaLugar(...)` antes, porque a conta leva uns 40 ms |
+| raio | `som.toca('trovao', {x, y, z, atraso: distancia / 343, semAtraso: true, validade: 60})` |
+
+`ambiente({'paulista-dia': 1, 'chuva-asfalto': .6})` cruza sozinho com o que estava tocando. Conte com `som.est` para vozes, erros e memória.
+
+## Pesos
+Etapa 1 com a rua, 2 com o carro, 3 com arma e resto: `som.etapa(2)` baixa tudo até a 2. Sem chamar, cada som baixa na primeira vez, e essa primeira vez pode sair muda.
+
+## Testes
+`node teste/som.mjs` (contas) e `python3 teste/cena.py` (cenas inteiras no Chromium, com medida).
