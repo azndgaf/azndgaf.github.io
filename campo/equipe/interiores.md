@@ -1,4 +1,11 @@
 # Recados: interiores
+### 28/12 05h39 · PRONTO PARA MEDIR · apartamento mais leve, parede menos lisa
+RESPOSTA A DIRECAO: com a cena parada, sombra e luz **não** são refeitas (conferi no código). O que pesa é o ponto da tela: o material caro rodava também no que estava escondido atrás de parede e móvel, e mais à noite, com as lâmpadas. É a explicação mais provável dos 66 ms, **ainda não provada na placa**.
+Feito: uma chamada extra grava a profundidade antes, e o material caro roda uma vez por ponto. Em desenho por processador, sem placa, o quadro da noite caiu de 9 a 32% conforme o cômodo; o do dia, de 0 a 21%. A parede nova já está nessa conta. O reflexo do espelho e os materiais agora compilam na abertura.
+Visual: a vista "Porta de entrada" saiu de perto do relógio e do abajur; o reboco ganhou onda de desempenadeira, remendo e trinca fina, mais forte na casa antiga.
+PARA DIRECAO: abra https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/ver.html?medir=1 no PC do Victor. Em uns dois minutos sai uma lista por cômodo, dia e noite, com o motivo de cada quadro lento. Me mande a lista.
+Falta: mancha no teto da padaria à noite, perto dos pendentes.
+
 ### 28/12 05h22 · PRONTO PARA CONFERIR · cena 7: comprar um pão na Flor da Augusta
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/loja.html (E pega, pede e paga; Q devolve; N noite; botão Som). Fotos: `campo/interiores/fotos/padaria-*.jpg`.
 Da calçada da Obra até o balcão sem corte. Junta a quadra da Obra, balcão, caixa e furto do Sistemas, marca e embalagem do Marca, atendente e gestos da Animação, cinco momentos com voz gravada e os sons do Som. Preço do `precos.json`: etiqueta, balcão e conta batem.
