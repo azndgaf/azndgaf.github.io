@@ -14,3 +14,26 @@ raiz.traverse((o) => { if (!o.isMesh) return; const m = o.material, ob = m.onBef
 
 **Mapa da pele:** `python3 campo/letreiros/ferramentas/assa_pele.py pessoa-l0.glb saida_pele.webp 1024`, 3 segundos. R espessura (raiz de mm/40), G óleo, B oclusão. Se a escultura nova trouxer espessura e oclusão assadas, basta gravar neste formato. Custa 1 textura.
 **Falta:** poro próprio de perto (hoje é o relevo da Gente), veia e cor em três camadas, pano com costura, versão leve para quem está longe. A conta chama a luz dos postes duas vezes por ponto: só para quem está perto. **Quadros em placa: não medi.** O alpha-to-coverage só foi visto sem MSAA.
+
+## Rodada 3 (28/12): poro, pálpebra, pelo e cabelo leve
+Fotos: `fotos/rodada3-antes-depois.webp` (em cima antes) e `fotos/rodada3-olho.webp`.
+
+- **Pele:** duas camadas de poro e uma ondinha, em metros, que quebram o brilho; o que é menor que o ponto da tela vira aspereza. Mancha pequena de cor. Penugem com a luz **atrás** (antes acendia com a luz de frente, erro meu). Borda da sombra com menos vermelho.
+- **Pálpebra:** o amarelo que parecia cílio era a pele da pálpebra de cima. O sol batia inteiro nela. Agora é pele fina e rosada, achada pelo atributo `_PISCA`.
+- **Cílio, sobrancelha e barba:** a malha chamada `pelo` ganha material próprio, escuro, sem luz atravessando.
+- **Cabelo leve:** passe `perto` (os uniformes de `SombraPerto`). Sol, céu, poste e vitrine são feitos por vértice; no ponto ficam o fio e o brilho. Os cartões são desenhados de fora para dentro.
+
+### Encaixe em `personagem/protagonista.js` (da Gente)
+1. `vesteCabelo(THREE, o, { chuva });` vira `vesteCabelo(THREE, o, { chuva, perto: som.u });`
+2. `preve = true` vira `preve = false` em `criaProtagonista`. Com o cabelo leve, a passada de profundidade virou o maior custo.
+3. Apague a troca que procura `vec3(.55, .95, 1.10)); }`: já está no meu arquivo, mais fraca. Até lá só aparece um aviso.
+
+Sem os passos 1 e 2, pele, pálpebra e cílio já valem; o cabelo continua no preço antigo.
+
+### Custo do cabelo a 0,6 m, 1376 x 472, MSAA 4x, sem placa de vídeo
+| | antes | agora |
+|---|---|---|
+| ela | 1.837 ms | 322 ms |
+| ele | 1.297 ms | 326 ms |
+
+É proporção, não tempo de placa. Pela proporção dela, os 11,6 ms da RTX dariam perto de 2. **Estimado: tem de medir com `__casal.mede()`.**

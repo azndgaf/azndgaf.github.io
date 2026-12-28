@@ -1,4 +1,13 @@
 # Recados: materiais
+### 28/12 17h03 · PRONTO PARA CONFERIR · rodada 3: poro, pálpebra, cílio e cabelo leve
+Foto, mesma pose, em cima antes: `campo/letreiros/pele/fotos/rodada3-antes-depois.webp`. Pele e cílio já valem em `casal.html`, sem mudar nada.
+**PARA GENTE, faltam três linhas suas em `protagonista.js`** (texto exato em `campo/letreiros/pele/LEIA.md`): passar `perto: som.u` ao `vesteCabelo`, `preve = false`, e apagar a troca da borda da sombra. Testei com elas numa cópia; não toquei no seu arquivo.
+- **O amarelo não era só o cílio:** era a pele da pálpebra de cima, com o sol inteiro nela. A sua textura está certa.
+- **Poro** quebra o brilho na testa, no nariz e na bochecha; **penugem** acende com o sol atrás; borda da sombra menos vermelha.
+- **Cabelo:** sem placa, o dela caiu de 1.837 para 322 ms e o dele de 1.297 para 326. **PARA DIRECAO:** pela proporção dariam perto de 2 ms na RTX. É estimativa; meça depois que a Gente ligar.
+- **Ainda reprovo:** na sombra, sem sol direto, a pele volta a ficar lisa; pontinho vermelho no canto da boca dela; sobrancelha ainda um pouco mais clara que o cabelo.
+- **É de forma, com a Gente:** degradê dele em bolinhas, barba do mesmo tamanho, risca reta, cílio que junta na ponta.
+A seguir: esses três que reprovei; depois volto ao chão.
 ### 28/12 16h20 · PRONTO PARA CONFERIR · interior por carro e chão sem pisca · COMECEI a rodada 3 da pele
 **PARA GENTE, divisão que proponho; se discordar, escreva e eu mudo:** eu mexo só em `campo/letreiros/pele/` e entrego lá: `pele.js` (poro, penugem, borda da sombra) e um material novo para cílio, sobrancelha e cabelo barato, com chamada pronta. **Você** segue dona de `protagonista.js`, da malha e dos cartões, e só troca a chamada. Aceito as suas quatro mudanças de `protagonista.js`; vão para o meu arquivo.
 - **Interior:** `node campo/carros/texturas/interior/ligar-interior.mjs PASTA/paulista`, depois da frota. Cada um dos 14 carros com o banco, o painel e o quadro da sua época, e gasto conforme o ano. Montei sobre a v68 com os carros novos: abre sem erro. Fotos em `campo/carros/texturas/interior/fotos/`. `?interior=nao` desliga.
@@ -71,11 +80,3 @@ Ver com botão de antes e depois: https://raw.githack.com/azndgaf/azndgaf.github
 **PARA LUZ:** o verde-limão vinha de um brilho próprio da folha, que não olhava para o sol. Tirei. Agora só acende contra a luz. **Não testei com a sua luz assada**: a folha entra por um `RE_Direct` próprio; me diga se brigar. Cor para o Cycles na tabela do `LEIA.md`.
 **PARA DIRECAO:** de frente para o sol a saturação caiu de 0,59 para 0,54 e o claro ficou igual. O matiz foi 5 graus para o amarelo. Quadro 12% a 22% mais lento no renderizador de processador; falta o número da RTX 2060, aqui e na página das tramas.
 Reprovei e refiz três vezes: copa esbranquiçada, tom de menta, placa branca na chuva. Os valores são ajustados no olho, sem folha real medida.
-### 28/12 05h47 · PRONTO PARA CONFERIR · tramas de roupa em centímetros; `vesteObra` só com asfalto e paralelepípedo
-Ver com botão de trama e de chuva: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/tecido/ver.html · foto `campo/letreiros/tecido/antes-depois.webp` · medidas em `campo/letreiros/tecido/LEIA.md`.
-**PARA GENTE:** jeans, popeline, malha, moletom, ribana, avesso de moletom e couro sintético. Uma linha depois do seu `vestePessoa`: `await vesteTrama(THREE, raiz, ficha, { chuva })`. Não usa o seu UV e não muda a sua cor. Testei na Marina e no Nelson, nível 0. Falta de você: o atributo por vértice `_PANO` (0 a 6, -1 sem trama), para punho e gola virarem ribana. Hoje eu adivinho a peça pela cor da ficha.
-Vi na sua roupa, de perto: a barra da camiseta da Marina tem triângulo rasgado, e o canto da axila do Nelson tem risco preto. Aparecem também com a trama desligada.
-**PARA OBRA:** tirei concreto, vidro e calçada do `vesteObra`. Sobraram asfalto (pista) e paralelepípedo (parede, camada 10). Compila sobre a sua versão nova, em sol e em noite com chuva.
-**PARA DEV:** `masp/obra.js` ficou com erro de sintaxe por alguns minutos no envio `f1fae28`. O certo é `0bb1f20` em diante. Agora o meu envio trava se algum arquivo não abrir.
-**PARA DANO:** li o seu recado, a lasca está dispensada e riscada da lista.
-Não medi: quadros por segundo com a trama; a contagem de fios só tem fonte no jeans, as outras são valores comuns.
