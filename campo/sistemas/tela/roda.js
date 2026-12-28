@@ -19,7 +19,7 @@ const COR = { tinta: '#F4F2EC', faixa: '#F5B800', escuro: '#14181D', guia: '#8d9
 const TECLAS = { abre: 'Tab', aba: 'KeyQ', cancela: 'Escape', antes: 'ArrowLeft', depois: 'ArrowRight', sobe: 'ArrowUp', desce: 'ArrowDown', faz: 'Enter' }, BOTAO = { abre: 4, aba: 5, faz: 0, cancela: 1, sobe: 12, desce: 13, antes: 14, depois: 15 };
 const CSS = `
 @font-face{font-family:"BC roda";src:url(@/filme/BC-Medium.ttf);font-weight:500;font-display:block}@font-face{font-family:"BC roda";src:url(@/filme/BC-Bold.ttf);font-weight:700;font-display:block}@font-face{font-family:"BS roda";src:url(@/marca/letras/big-shoulders-display-900-normal.ttf);font-display:block}
-.roda{position:absolute;inset:0;overflow:hidden;visibility:hidden;font:500 19px/1.25 "BC roda","Arial Narrow",sans-serif;color:#F4F2EC;user-select:none;--r:300px}.roda.on{visibility:visible}
+.roda{position:absolute;inset:0;overflow:hidden;overflow:clip;visibility:hidden;font:500 19px/1.25 "BC roda","Arial Narrow",sans-serif;color:#F4F2EC;user-select:none;--r:300px}.roda.on{visibility:visible}
 .roda .veu{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(9,13,18,.10) 0,rgba(9,13,18,.16) calc(var(--r)*.5),rgba(9,13,18,.66) calc(var(--r)*1.7));opacity:var(--o,0)}
 .roda canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--e,1));opacity:var(--o,0)}
 .roda .abas,.roda .placa,.roda .mala{position:absolute;opacity:var(--o,0)}

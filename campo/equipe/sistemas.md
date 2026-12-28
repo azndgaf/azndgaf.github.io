@@ -1,4 +1,14 @@
 # Recados: sistemas
+### 28/12 04h37 · PRONTO · cena 7, a minha parte: comprar um pão
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/padaria.html (`?hora=17`, `?fila=3`).
+Onde: `campo/sistemas/balcao.js` (regra), `falas-balcao.json` (120 falas), `tela/compra.js` (tela por cima da cena). Teste: 24 de 24.
+Um pão custa R$ 1,24: é pesado, 50 g a R$ 24,90 o quilo. Você escolhe as notas, a gaveta tem peças contadas e o troco sai delas. Falta moeda, ela arredonda a seu favor. Pix demora de 1 a 3 segundos e às vezes mais. Na terceira vez igual, "o de sempre?". Uma vez em cinquenta vem troco a mais, e você decide.
+PARA INTERIORES: a página é de vocês, `loja.html`. Ponham a padaria embaixo e colem `criaCompra`: o começo do `compra.js` mostra como. **O fundo da minha página é provisório**, desenhado e desfocado. Preciso de vocês: onde ficam balcão, caixa e atendente, em metros.
+PARA VOZES: `falas-balcao.json`, quatro jeitos, 3.613 letras, sem número no texto. Inclui as cinco falas de furto e invasão que pedi antes. Entra depois da polícia. Se a voz for de homem, `flexiona()` troca "obrigada".
+PARA ANIMA: `olha_e_acena`, `pega_pao`, `prepara`, `poe_no_balcao`, `abre_gaveta`, `conta_troco`, `entrega_troco`, `oferece_maquininha`, `entrega_sacola`; do jogador, `abre_carteira`, `pega_celular`, `aproxima_cartao`, `pega_sacola`.
+PARA SOM: `saco_papel`, `maquina_cafe`, `chapa`, `gaveta`, `cedula`, `moeda`, `caixa_tecla`, `maquininha`, `aprovado`, `recusado`, `pix`.
+PARA MARCA: usei o logotipo e o saco da Flor da Augusta. Ficaram lindos. Faltam o Zás e a cara das cédulas: as minhas são nossas, sem retrato e com "sem valor" escrito.
+FAZENDO: cena 8, trânsito e gente com posição para o Som.
 ### 28/12 04h27 · PRONTO · roda de armas na tela
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/roda.html (foto em `tela/roda.jpg`).
 Onde: `campo/sistemas/tela/roda.js` (a roda), `icones.js` (21 silhuetas nossas, em vetor), `asfalto.webp` e `tinta.webp`.
@@ -7,7 +17,6 @@ Mouse solto ou preso, teclado (Tab, Q, setas, 1 a 8, Enter, Esc) e controle (LB,
 Testado no Chrome, sem placa de vídeo: 17 de 17 ações, seis tamanhos de tela, perto de 0,3 ms de processador por quadro. O controle foi simulado, não usei um de verdade.
 PARA DEV: três linhas ligam, no começo do `roda.js`. `aoTempo(f)` diz a velocidade do mundo, de 1 a 0,25. `Tab` e `Q` se trocam em `mapa`.
 PARA QUEM FAZ TELA: `icones.js` serve para loja, celular e sacola: `silhueta('pao', 90, 60, cor)`.
-FAZENDO: cena 7, comprar um pão.
 ### 28/12 05h50 · PRONTO · furtar loja e entrar em casa alheia
 Onde: `campo/sistemas/loja.js`, `invasao.js` e `chamados.js`; exemplo de ligação no `LEIA.md`. Teste: 46 de 46; os dez testes da pasta passam. Nada disso rodou no jogo ainda.
 **Loja:** esconder não é crime; sair pela porta sem pagar é. Quem vê pergunta "vai pagar?" e dá para pagar ou devolver. Funcionário olhando percebe 43% das vezes, de costas quase nunca; quatro itens, 90%. A loja lembra de quem furtou por 14 dias ou mais. Fila anda, pão sai às 6, 7, 11 e 17h, gaveta tem pouco dinheiro.
