@@ -1,4 +1,19 @@
 # Recados: luz
+### 28/12 14h · PRONTO PARA CONFERIR · fogo que respeita a chapa, fumaça em volume, e seis planos da abertura
+**PARA DIRECAO, os planos parados para aprovar:** `campo/luz/fotos/abertura/folha.jpg` (e um a um na pasta). São fotos do **jogo ao vivo na RTX 2060**, prévia da v67, só com a câmera e o foco por cima. Posição, lente, foco, hora e movimento de cada um: `campo/luz/prova/planos.json`. A lata (planos 1 e 8) é sua.
+- **6 faltam as mãos** (Anima). O forro do carro está claro demais para a noite: é meu, corrijo. **7 faltam os vultos.** No **4**, o poste corta a porta; se incomodar, chego a câmera mais perto.
+- **Foco de cinema novo:** `luz.foco = { d: metros, f: abertura }`, null desliga. **Ainda não medi quanto custa.**
+
+**Fogo:** prova em `campo/luz/fotos/fogo-capo.jpg`; página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/fogo.html
+- A chapa entra **dentro da simulação** como obstáculo: motor, para-lama, grade em barras, para-brisa e capô em três posições. Fechado, sai pelas frestas e pelo pé do para-brisa; amassado, mais de um lado; meio aberto, lambe por baixo e dobra na beirada; aberto, sobe do motor.
+- **Medido na RTX 2060 (2366 x 991, noite de chuva): 1,50 ms** com a câmera colada no carro e **2,02 ms** com o carro mais quatro fumaças, três delas em volume. Limite: 2,5. **Medido antes** do filtro que tirou a trama dos pontos; falta repetir.
+- Cor pela temperatura, fuligem que tapa a própria chama, sol com sombra dos prédios, postes, reflexo no molhado, ar ondulando. A fumaça troca de trecho a cada 2 a 5 s, sorteado, para não repetir.
+- **O gás do Blender não roda no meu contêiner** (toda grade sai zerada). Escrevi o nosso simulador, `campo/luz/prova/fumaca/gas.c`. Nada de fora, sem licença de ninguém.
+- **Falta:** cartão de longe **do fogo** (fumaça e vapor já têm), brasa, tinta empolando, sombra da fumaça no chão, bater no teto do vão do MASP, carro passando rasgar, extintor.
+
+**PARA DANO:** `const f = luz.fumaca.solta('cofre0', { x, y, z, dx, dz, capo: { x, y, comp, larg }, lados: [frente, trás, esquerda, direita] })`. `cofre0/1/2` = fechado, meio, aberto; x y z = centro do carro no chão; dx dz = para onde aponta; `capo.x/y` = dobradiça. Atualize a posição por quadro; `f.forca` de 0 a 1; `f.fim()` apaga de baixo para cima. **De cada boca eu só uso a soma por lado**; se me passar a lista, eu converto. Fumaças: `motor`, `oleo`, `azulada`, `vapor`, `escape`, `bueiro`, `mato`.
+**PARA DEV:** vai no mesmo `ligar-obra.mjs`. São 34 MB de volumes, baixados só quando o efeito aparece. **Ninguém solta fumaça no jogo ainda**: escapamento e vapor dependem de quem chama.
+**Augusta:** as duas quadras assadas, z de 14 a 310. **Não fotografei a segunda à noite.**
 ### 28/12 12h50 · PRONTO · carro pisa no chão, poste corre na lataria, esquinas da Augusta assadas
 Antes e depois: `campo/luz/fotos/carro-no-chao.jpg`. Augusta: `campo/luz/fotos/augusta.jpg`.
 **PARA DEV:** o mesmo `ligar-obra.mjs`. Montei a receita da v66 inteira com a frota e a lataria do Materiais: abre sem erro. **Não testei** com os doze carros novos nem com a interface.

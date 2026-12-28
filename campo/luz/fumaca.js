@@ -14,9 +14,9 @@ export const TIPOS = {
   escape:  { vol: 'jato', sig: 7, alb: [.80, .83, .90], esc: .62, jato: 1.7, cartao: 1, agua: 1 },
   bueiro:  { vol: 'jato', sig: 4, alb: [.95, .96, .97], esc: 1.15, cartao: 1, agua: 1 },
   // fogo do cofre: a chapa entrou como obstáculo na simulação, então a chama só sai por onde há buraco. Um volume por posição do capô
-  cofre0:  { vol: 'fechado', sig: 17, alb: [.075, .068, .062], esc: 1, fogo: 1, cofre: 1 },
-  cofre1:  { vol: 'meio', sig: 13, alb: [.065, .06, .055], esc: 1, fogo: 1, cofre: 1 },
-  cofre2:  { vol: 'aberto', sig: 13, alb: [.055, .05, .047], esc: 1, fogo: 1, cofre: 1 },
+  cofre0:  { vol: 'fechado', sig: 38, alb: [.075, .068, .062], esc: 1, fogo: 1, cofre: 1 },
+  cofre1:  { vol: 'meio', sig: 20, alb: [.065, .06, .055], esc: 1, fogo: 1, cofre: 1 },
+  cofre2:  { vol: 'aberto', sig: 18, alb: [.055, .05, .047], esc: 1, fogo: 1, cofre: 1 },
   fogo:    { vol: 'chama', sig: 7.5, alb: [.055, .05, .047], esc: 1, fogo: 1 },
 };
 const COMUM = (GL) => /* glsl */`
@@ -37,7 +37,7 @@ vec2 gas(vec3 w, float det){
   if(w.y < uBase.y) return vec2(0.); vec3 p = dentro(w); if(p.y > uDim.y) return vec2(0.);
   float r = length(p.xz)/(uDim.x*.5); if(r > 1.45) return vec2(0.); float fino = 1., lado = 1., alto0 = uCar.w > .5 ? .92 : .1;
   if(uCar.w > .5){ vec2 q = p.xz + vec2(.15, 0.), a = max(vec2(q.x/.52, q.y/.66), 0.), b = max(-vec2(q.x/.52, q.y/.66), 0.); vec4 k = vec4(a.x, b.x, a.y, b.y); k *= k; k *= k; k += 1e-4; lado = mix(1., dot(k, uLado)/dot(k, vec4(1.)), smoothstep(.55, .9, p.y)*(1. - smoothstep(1.4, 3., p.y)));
-    if(uAceso < .5 && abs(q.x) < .43 && abs(q.y) < .57 && p.y > .76 && p.y < 1.) return vec2(0.); }      // a chapa fechada: nada aparece dentro dela, mesmo com o capô de verdade uns centímetros fora do simulado
+    if(uAceso < .5 && q.x > -.47 && q.x < .64 && abs(q.y) < .62 && p.y > .73 && p.y < 1.02 - .13*q.x) return vec2(0.); }      // a chapa fechada: nada aparece dentro dela, mesmo com o capô de verdade uns centímetros fora do simulado
   if(det > .5){ vec3 q = vec3(p.x, p.y - uT*1.15, p.z)*.42 + uGiro.z; vec3 n = texture(tR, q).rgb - .5, m = texture(tR, q*2.7 + n*.2).rgb - .5; p.xz += (n.xy*.34 + m.yz*.12)*smoothstep(alto0, alto0 + 1.5, p.y); p.y += n.z*.16*smoothstep(alto0, alto0 + .6, p.y); fino = clamp(.5 + m.x*1.5 + n.y*.7, 0., 1.); }
   vec3 c = vec3(p.x/uDim.x + .5, p.z/uDim.x + .5, p.y/uDim.y); if(any(lessThan(c, vec3(0.))) || any(greaterThan(c, vec3(1.)))) return vec2(0.);
   float ti = tempo(p.y), ti2 = tempo(p.y + .1*uDim.y), dz = .1/max(ti2 - ti, .01)/uTel.w; dz = min(dz, .09); vec2 s = par(c, uQ, dz); if(uQp.w > .001) s = mix(s, par(c, uQp, dz), uQp.w); s *= s;

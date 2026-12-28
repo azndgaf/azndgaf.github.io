@@ -5,7 +5,8 @@ q, e, s, p0, nq, pulo = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]),
 import os; NX = int(os.environ.get('LADO', 80)); NZ = 2 * NX; n = NX * NX * NZ; A = np.memmap(e, np.float32, 'r').reshape(-1, 6, NZ, NX, NX); TX = 8; TY = -(-nq // TX); X, Z = 40, 80; M = NX // X
 larg = {'jato': 1.2, 'chama': 3.2, 'motor': 2.8}.get(q, 2.3); V = np.zeros((Z, TY * X, TX * X, 2), np.uint8); vz = np.zeros(Z); pz = np.zeros(Z); per = []; em = []
 red = lambda a: a.reshape(Z, M, X, M, X, M).mean((1, 3, 5))
-D = [red(np.array(A[p0 + i * pulo, 0])) for i in range(nq)]; T = [red(np.array(A[p0 + i * pulo, 1])) for i in range(nq)]
+pico = lambda a: a.reshape(Z, M, X, M, X, M).max((1, 3, 5)) if M > 1 else a      # calor: o pico, para a língua fina não se diluir
+D = [red(np.array(A[p0 + i * pulo, 0])) for i in range(nq)]; T = [(pico if q not in ('motor', 'jato') else red)(np.array(A[p0 + i * pulo, 1])) for i in range(nq)]
 dm, tm = np.percentile(np.stack(D)[np.stack(D) > .01], 99.8), np.percentile(np.stack(T)[np.stack(T) > .02], 99.9)
 b = np.ones(X); b[0] = b[-1] = 0; b[1] = b[-2] = .5; zb = np.ones(Z); zb[0] = 0; zb[-6:] = np.linspace(1, 0, 6); BORDA = zb[:, None, None] * b[None, :, None] * b[None, None, :]
 for i in range(nq):
