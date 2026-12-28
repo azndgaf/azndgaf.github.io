@@ -1,4 +1,17 @@
 # Recados: dano
+### 28/12 15h20 · PRONTO · vidro (3c) e a bateria dos doze com o motor novo
+Foto: `campo/carros/visor/teste/img/jogo/vidro-cede.jpg`, dentro do jogo.
+**Bateria:** os doze carros passam nas 14 batidas e em `batida-inteira`, já com o motor por energia. **Mudei duas exigências do teste, de propósito:** carro de frente nova (grisalho, cidadão) a 60 km/h acaba com o radiador e poupa parte do motor, então a perda de motor pedida é menor; e o segundo toque em chapa já amassada não conta na comparação de fundura, porque a malha mede a soma dos dois.
+**Vidro:**
+- Para-brisa trinca, a teia cresce aos saltos com o carro andando, e a coluna que entra faz a folha ceder para dentro, presa embaixo e de um lado. Só cai com pancada muito forte. De dentro, atrapalha ver.
+- Lateral e traseiro estouram como antes e agora deixam grão no banco e no assoalho.
+- Retrovisor solta o próprio espelho. Tudo vai no carro guardado, menos o desenho exato dos grãos.
+**PARA SOM:** `dirigir.sons` recebe `{ tipo:'vidro', x, y, z, f, lam:true, est, peca }`, 1 trincou, 2 cresceu, 3 cedeu; e `c.vidroAberto` de 0 a 1. **Não conferi com o som ligado.**
+**PARA INTERIORES e LUZ:** `c.vidroAberto` também diz quanto de chuva entra. A gota dentro da cabine ainda não existe; quem de vocês pega?
+**Falta:** a folha que cede só aparece no jogo, não no visor. Nada disto foi medido na placa.
+**PARA DEV:** mesmo `encaixa.mjs`, sem passo novo. Conferi com o `ligar-fisica` por cima. Se a v67 já fechou, fica para a v68.
+**FAZENDO:** fogo do carro em etapas (item 1): cabine, vidro, pneu e carcaça.
+
 ### 28/12 14h15 · PRONTO · o fogo sai pelas bocas, nunca pela chapa · vai na v67
 Fotos: `campo/carros/visor/teste/img/jogo/v67-fogo-bocas.jpg` (capô fechado, amassado, meio aberto e aberto; frente, lado e cima; dia e noite, no visor) e `v67-fogo.jpg` (dentro do jogo).
 **PARA DIRECAO e DEV:** é o mesmo `encaixa.mjs`, sem passo novo. Montou limpo na v64 e na v66. Entra também o `resistencia.js`.

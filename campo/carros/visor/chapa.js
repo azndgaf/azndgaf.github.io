@@ -95,6 +95,8 @@ export const VIDRO_N = /* glsl */`
       // bala no laminado: furo redondo, vidro moído em volta e teia curta
       for (int i = 0; i < 8; i++){ if (i >= uNB) break; float r = length(vRep - uBala[i].xyz), R = uBala[i].w; if (r > .20) continue; if (r < R*(.85 + .3*nC(vRep*700.))) discard; vec4 q = teia(vRep, uV, wV, vec4(uBala[i].xyz, .125)); gTr = max(gTr, q.x); gPo = max(gPo, max(q.y*.8, smoothstep(R*4.6, R*2., r*(.75 + .5*nC(vRep*330.))))); inc += q.zw*.8; } }
     vec2 pV = vec2(dot(vRep, uV), dot(vRep, wV)), id, id2; float px2 = fwidth(pV.x) + fwidth(pV.y);
+    // folha que cedeu: o vidro inteiro moído, só o plástico do meio segura. uEst.z = quanto cedeu
+    if (uEst.y > .5 && uEst.z > .02){ float dc = celula(pV*44. + (nC(vec3(pV*14., 4.)) - .5)*3.4, id2), lc = smoothstep(.002, .012, px2), perto = smoothstep(1.1, .1, length(vRep - uTrin[0].xyz)/max(.3, uTrin[0].w)), qz = clamp(uEst.z*1.6, 0., 1.)*(.35 + .65*perto); gTr = max(gTr, mix(smoothstep(.030 + px2*22., .004, dc), .22, lc)*qz); gPo = max(gPo, qz*step(.70, hC(vec3(id2, 3.)))*.38); inc += (hC3(vec3(id2, 7.)).xy - .5)*.42*qz*(1. - lc*.7); }
     if (uEst.y < .5){ // temperado: a folha inteira vira cubinho de uns 9 mm
       float d1 = celula(pV*vec2(105., 92.) + (nC(vec3(pV*22., 1.)) - .5)*1.6, id), lg = smoothstep(.0012, .008, px2); vec2 h = hC3(vec3(id, 1.)).xy; gTr = max(gTr, mix(smoothstep(.16 + px2*60., .03, d1), .34, lg)); gPo = max(gPo, mix(step(.80, h.x)*.45*h.y, .10, lg)); inc = (h - .5)*.34*(1. - lg);
       if (uEst.x > 1.5){ celula(pV*17. + 5., id2); float dente = .010 + .055*pow(hC(vec3(id2, 6.)), 3.) + .012*hC(vec3(id, 9.)); if (vDan.w > dente) discard; } }
