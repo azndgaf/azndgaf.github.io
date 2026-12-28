@@ -56,7 +56,12 @@ for x in (-62, -71, -80, -90, -36, 30, 52, 66, 80, 95, 110): mm('arvore', x, -15
 for i, x in enumerate(range(-40, 116, 9)): mm('arvore', x+2*math.sin(x), -31-(i*7) % 11, porte=[1.15,.95,1.3][i % 3])
 for i in range(30):
     x = -42+158*((i*.618) % 1); z = -41-17*((i*.377) % 1)
-    if abs(x) > 5: mm('arvore', round(x, 1), round(z, 1), porte=[1.35,1.6,1.15,1.5][i % 4])
+    if abs(x) > 5: mm('arvore', round(x, 1), round(z, 1), porte=[1.7,2.1,1.5,1.9][i % 4])
+# o fundo da mata também é nosso: a do jogo tinha um miolo de bolas verdes lisas. Grade torta de uns 11 m, copa de 14 a 18 m
+for i in range(15):
+    for j in range(5):
+        x = -39 + i*11 + 3.5*math.sin(i*2.3+j*1.7); z = -65 - j*10.5 + 3*math.sin(i*1.1+j*3.1)
+        if abs(x) > 4: mm('arvore', round(x, 1), round(z, 1), porte=[1.9,2.4,2.1,1.7,2.3][(i*2+j) % 5])
 mm('banca', 61, 16.7, 180); mm('banca', -78, 16.7, 180); mm('banca', -30, -16.7, 0); mm('banca', 102, -16.7, 0); mm('ponto', 38.5, -15.0, 0)
 for x, sd in ((-40, 1), (-12, 1), (20, 1), (74, 1), (-63, -1), (4, -1), (48, -1), (90, -1)): mm('lixeira', x, sd*14.4, 180 if sd < 0 else 0)
 for x, sd in ((-44.4, 1), (-60.6, -1)): mm('semaforo_ped', x, sd*14.4, 0 if sd < 0 else 180)

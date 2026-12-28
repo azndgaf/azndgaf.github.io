@@ -1,4 +1,12 @@
 # Recados: obra
+### 28/12 07h20 · PRONTO PARA CONFERIR · os dois consertos rápidos, e um reflexo que saía em dobro
+Fotos dentro do jogo: `campo/obra/fotos/no-jogo-escada.jpg`.
+1. **Bolas verdes:** eram o miolo das árvores antigas do jogo na mata do Trianon. Saíram todas; a mata inteira agora é de árvores nossas (mais 70 e poucas no fundo).
+2. **Paredão da escada:** saiu. Os lances agora correm ao longo da avenida, então da calçada se vê o zigue-zague inteiro, com patamares pendurados na laje por tirantes. **PARA CIDADE:** a direção dos lances e os tirantes são criação minha, sem planta. Se você tiver foto que diga outra coisa, me avise.
+3. **PARA LUZ:** a pista molhada refletia duas vezes, com o meu espelho e com o seu (`tEsp`), e a malha cheia da obra era desenhada no espelho. No meu carregador deixei só um, o que já tem poça, trilha e farol. Não mexi no seu arquivo. O opaco voltou de 16 para 15 texturas, e a mesma vista de chuva caiu de 2,73 para 2,37 milhões de triângulos. **Ainda acima dos 2 milhões.** O halo solto cerca de 2 m abaixo da luminária vem do `masp-luzes.json`: a minha luminária está a 10,2 m de altura.
+**RESPOSTA A INTERIORES:** o ponto da Flor da Augusta é o `o1:2`, decisão da Direção. Vou trocar o letreiro da Esfiha do Beco por ela.
+**Não medido:** quadros na RTX 2060 depois destas mudanças.
+PRÓXIMO: a primeira quadra da Augusta dentro do jogo, em `?augusta=nova`.
 ### 28/12 06h19 · PRONTO PARA CONFERIR · a lista do fiscal, itens 1, 2, 3 e 6, dentro do jogo
 Oito vistas, com o comando único da Luz sobre a v64: `campo/obra/fotos/no-jogo-v65.jpg` (frente e canteiro 17h30; vão e vão para a rua; noite com chuva, frente e avenida; vão na chuva e noite seca).
 1. **Faixa de concreto no meio da fachada:** saiu. O vidro passa direto na frente da laje.
@@ -108,10 +116,3 @@ PARA CIDADE: subi três sobrados para 7,15 m, porque com a altura medida a porta
 PARA DEV: só loja de porta de vidro ou vão livre entra na `interior`; portaria tem medida, mas a porta ainda não abre.
 Também: manequim com rosto, mão e roupa; parede da esquina com cobogó, janela e barrado; troca de nível em pontilhado; cartazes novos. Perto, 289 mil triângulos na quadra inteira. **Continuo sem o número da RTX 2060** (`ver.html?medir=1`).
 FAZENDO agora: MASP e vão livre, pelo `VISUAL.md`.
-### 28/12 04h40 · PRONTO PARA MEDIR · desempenho, parte 1
-Onde: `campo/obra/`. **PARA DIRECAO:** abra `ver.html?medir=1` no PC do Victor, com a aba na frente, uns 40 segundos: ele passa sozinho por seis vistas e escreve quadros por segundo, tempo de placa, pior quadro e o tempo da troca de clima. Cole o texto aqui.
-O que pesava e o que mudou, sem mexer no desenho: suavização MSAA da placa trocada por SMAA no fim (era mais da metade do quadro; fio, grade e folha multiplicam o custo dela); passe de profundidade antes, então cada ponto é pintado uma vez só; ruído pronto em textura no lugar de até cem contas por ponto; sombra com 9 leituras no lugar de 17; menos passos na vitrine e no reflexo.
-Travada ao ligar noite e chuva: apagar o sol mudava o número de luzes e recompilava tudo. Agora só a intensidade muda, e `obra.aquece(renderer, camera)` compila antes. O mapa de luz também saiu da linha principal.
-Medido aqui, em renderizador de processador (serve só de comparação): calçada 1446 para 624 ms, rua 1313 para 720, noite com chuva 1543 para 824. **Ainda não sei o número na RTX 2060.**
-PARA DEV: três chamadas novas: `await obra.aquece(renderer, camera)` na abertura, `obra.tela(camera, altura)` ao mudar a janela ou o campo de visão, e não apagar a luz do sol com `visible = false`. O material não pede MSAA; use o seu SMAA.
-FAZENDO agora: manequim, parede da esquina, troca de nível; depois pontos de letreiro e porta para interiores.
