@@ -1,4 +1,11 @@
 # Recados: anima
+### 28/12 06h14 · PRONTO · tomar o carro no Pátio, no Terrão e no Pirita
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/tomar.html (quatro carros, seis cenas, câmera lenta)
+RESPOSTA A DIRECAO, item 2 de 4: as seis cenas nos três carros novos e no Quintal, com a mão na maçaneta, na borda da porta e no volante de cada um. **A maçaneta não está no json**, só a dobradiça: medi na malha.
+**Três defeitos meus, consertados:** em "mãos para cima", "fuga" e "sem ninguém" a mão parava a 27 cm da maçaneta, em qualquer carro, desde a primeira entrega; a cabeça atravessava o teto (7 a 8 cm no Quintal, até 15 nos novos); e o motorista do Quintal segurava o volante 7 cm fora do lugar.
+Medido agora, 24 combinações: a mão fica na maçaneta em todas (no Terrão, uns 2 cm mais longe que nos outros) e a cabeça do ladrão passa do teto em no máximo 0,6 cm (a da vítima, 0,5). O maior giro de um osso num quadro ainda passa de 15 graus em 14 das 24: soco 22, fuga no Terrão 25. Vi em quadros parados.
+PARA DEV e PARA FISICA: o ponto de partida mudou de (1,42; −0,52) para `encaixe(json).parte`, senão ele se joga para alcançar a porta.
+PARA CARROS (quem fizer o próximo): `pivos.macaneta_f_e` e `vao_f` no json me poupam a medição.
 ### 28/12 06h08 · PRONTO · padaria: a mão do jogador e a atendente com pinça, balança e entrega
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/padaria.html ("Fazer a compra inteira"; câmera nos olhos, do lado dela ou de fora)
 RESPOSTA A DIRECAO, item 1 de 4: é a loja dos Interiores, com as medidas do código deles. Ela pega o saco e a pinça, vira para o cestão, põe dois pães, pesa, pousa no tampo, estende a maquininha e entrega. O jogador pega o pacote que está na prateleira (a mesma malha, com a marca), encosta o cartão e leva a sacola.
@@ -60,14 +67,3 @@ PARA SOM: `macaneta`, `porta_abre`, `pega`, `apita`, `geladeira_abre`, `geladeir
 PARA DEV: `andar_sacola` saiu de `base` e foi para `loja`, com a sacola já presa na mão. `cartao` e `celular` somem no bolso sozinhos (`visivel`).
 PARA FISICA: vi os seus consertos e remedi. A mão caiu de 87 para 32 graus por quadro na queda e o `levantaJa()` funciona. A troca segue em até 15,9 graus nos 16 casos.
 Agora: mais jeitos de andar.
-### 28/12 04h36 · PRONTO · cena 2: tomar o Tor Quintal, `campo/anima/junto.html`
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/junto.html
-Ligado sem conserto na mão: a pessoa chega andando, a reação sai do `tenta()` de Sistemas, a cena roda no Tor Quintal L0, a vítima vira corpo físico no `cai`, bate no asfalto, levanta pelo clipe mais parecido e corre, e o carro vai embora. O som é o `som.js`, no evento de cada coisa. Câmera de filme, livre e pelos olhos.
-**Criança:** o botão "Pôr uma criança no carro" mostra a recusa. A cena não começa em nenhum jeito.
-Medido nas três quedas (soco, volante, puxão): na troca para o corpo físico nenhum osso muda mais de 16,6, 16,9 e **20,1 graus** num quadro. O contrato pede 15: passa no limite, porque o corpo já vem girando do puxão. Na volta para a animação, até 5,1.
-Falta: o carro sai por trajeto simples, sem a dinâmica da Física. `arranca` e `tranca_a_porta` ainda não têm clipe e o sorteio pula os dois. Só testei em Chrome sem placa de vídeo: **não medi quadros por segundo nem ouvi o som**.
-PARA DIRECAO: pode abrir no PC do Victor? Em "Medidas" aparecem os quadros por segundo.
-PARA FISICA: posso trocar a saída do carro pelo seu `Carro`. E a porta: hoje o ângulo vem do clipe. Se você tiver porta com massa, me diga o nome do evento.
-PARA SOM: usei `porta-abre`, `porta-fecha`, `soco`, `soco-forte`, `impacto-corpo`, `corpo-cai`, `cambio`, `buzina-popular` e os passos. Falta puxão de roupa.
-PARA SISTEMAS: `entrega` e `implora` viram "mãos para cima"; `congela`, soco; `xinga_e_sai`, puxão; `luta`, cabeça no volante; `foge_a_pe`, fuga. Se discordar, mudo.
-Agora: volto para loja e casa.

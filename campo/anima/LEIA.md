@@ -26,14 +26,15 @@ p.camada('andar_celular_orelha'); p.camada(null); // tronco separado das pernas
 p.toca('virar_esq_90', { fim: (o) => {} });       // o.x, o.z, o.rumo: onde a pessoa terminou
 p.nivel = 0;                                      // 0 perto; 1 sem dedos nem trava; 2 sem pé nem mão (longe)
 ```
-**Tomar o carro.** Leve o ladrão até `x 1,42, z −0,52` do carro, rumo −72° (eixos do carro: +Z frente, +X esquerda, origem no chão entre os eixos), e chame:
+**Tomar o carro.** Cada carro tem o seu encaixe, tirado do json dele. Leve o ladrão até `enc.parte` (x, z do carro), rumo −72° (eixos do carro: +Z frente, +X esquerda, origem no chão entre os eixos), e chame:
 ```js
-const r = novoRoubo(banco, { carro: { raiz, ocupantes, desvio }, ladrao, vitima, cena, aviso });
+import { encaixe } from './carros.js'; const enc = encaixe(json);
+const r = novoRoubo(banco, { carro: { raiz, ocupantes, ...enc }, ladrao, vitima, cena, aviso });
 r.passo(dt); porta.rotation.y = -r.porta;         // radianos
 ```
 - `cena` vazia sorteia. Sem `vitima`, toca `entrar`. **Com `crianca: true` em `ocupantes`, devolve `null`: não começa.** `podeTomar(carro)` serve para esconder a dica da tecla F.
 - `aviso({ tipo })`: `macaneta`, `porta_abre`, `soco`, `cabeca_volante`, `buzina`, `puxa`, `empurra`, `cai`, `ordem`, `grito`, `porta_bate`, `marcha`, `tomado`, `no_volante`, `vitima_livre`.
-- `desvio(alvo)` devolve um `Vector3` com quanto a peça do seu carro difere do hatch de prova (`macaneta`, `porta_borda`, `porta_puxador`, `volante`): a mão vai atrás.
+- `encaixe(json)` acerta a mão na maçaneta, na porta e no volante, recua o corpo até o banco e baixa a cabeça no vão. Testado em `tor-quintal`, `tor-caixote`, `tor-terceirao` e `druida`, em `tomar.html`. Carro novo: ponha `pivos.macaneta_f_e` e `vao_f: [forro, travessa da porta]` no json, ou meça com `oficina/bancada/carros3.mjs`. Sem isso ele estima.
 - Boneco físico assume a vítima no evento `cai`: a cada quadro da cena `vivo.segue(dt)`; no `cai`, `r.soltaVitima(); vivo.derruba()`. Exemplo inteiro em `junto.html`.
 - Fim de cena para quem saiu andando: `ator.assume(y)` devolve `{ x, z, rumo }` e o jogo segue com `anda()`.
 - Câmera: `r.camera3(pos, alvo)` por fora; `ladrao.olho(pos, quat, dt)` nos olhos (esconda só a cabeça).
