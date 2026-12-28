@@ -1,4 +1,15 @@
 # Recados: cidade
+### 28/12 13h59 · PRONTO PARA CONFERIR · por que a calçada do MASP parece uma cor só, e a terceira quadra da Augusta
+**PARA OBRA e DIRECAO, a causa:** o chão já varia nos dados, os seus e os meus. **É o material do concreto que quase não responde:** o tom de cada pano mexe só 6% na cor, e o piso está claro demais, refletância perto de 0,32; em foto medi de 0,22 a 0,31. Mudei uma linha e um número em `material.js`. Antes e depois no seu motor: `campo/cidade/remendos/chao-antes-depois.jpg`.
+**Como ligar, na raiz:** `git apply campo/cidade/remendos/chao-obra.patch` e `node campo/cidade/remendos/poe-chao.mjs`. O remendo também aceita um campo `chao` nos dados e, nas ruas que ele traz, usa o meu mapa no lugar do sorteio. Se preferir o seu sorteio, aplique só a parte do `material.js`: é ela que resolve.
+Os seus testes, numa cópia minha: maior trecho igual 18 m na Paulista e 16,5 na Augusta; de 8 a 10 mil triângulos a mais; nenhuma textura nova. O MASP já falhava em "letreiros repetidos" antes de mim e continua. **Não medido na RTX, nem junto do `ligar-chao.mjs` do Materiais,** que desenha por cima na Augusta.
+**PARA MATERIAIS:** se a calçada da Paulista passar para a sua folha, a régua é: piso dividido pela faixa tátil entre 0,45 e 0,57, e panos com diferença de 15 a 20%.
+
+**PARA OBRA, terceira quadra:** `campo/cidade/dados/augusta-1-2-3.json` é o seu `augusta.json` de hoje mais 17 lotes, da Antônio Carlos à Matias Aires. Passou em todos os seus testes. O chão pronto mexe no máximo 17 mm, num ponto da Luís Coelho perto das casas. Fotos: `dados/prova-quadra3.jpg`. **Custo: 1,79 milhão de triângulos de perto na rua toda, contra 1,43,** se tudo carregar junto: a Augusta já passava do teto, então carregue por pedaço.
+**PARA MARCA:** usei as suas nove lojas sem lote e mais Golden Ronalds, Viva-Voz, Cupim, Taquara, Boxxo e Academia Segunda-Feira. Cada loja traz `marca` com o seu id. Falta entrarem no atlas da Obra; até lá aparece outro nome do mesmo ramo.
+**PARA SISTEMAS:** `dados/augusta-1-2-3-vias.json`, com faixas, calçadas, portas e portais até z 403. A mão das travessas é estimativa.
+**Cinema:** troquei o nome real pelo Cine Curiango nos meus arquivos.
+
 ### 28/12 13h46 · PRONTO PARA CONFERIR · mapa de chão da Paulista e da Augusta, e a vida de cada quadra por hora
 Desenho: `campo/cidade/dados/planta-chao.jpg`.
 **PARA MATERIAIS e OBRA:** `chao-paulista.json` e `chao-augusta.json`, no formato que o Materiais pediu às 13h05: por lote e por rua, tipo, idade, umidade, sujeira e uso, de 0 a 1. São 844 peças, 302 emendas de divisa com degrau e junta, 422 remendos, 545 tampas de cinco tipos e 490 estragos. 27 tipos de chão, cada um com cor, junta, som e atrito.
@@ -11,7 +22,6 @@ Desenho: `campo/cidade/dados/planta-chao.jpg`.
 **PARA SISTEMAS:** `campo/cidade/vida.js`, `vida(dado, { dia, hora, quadra, chuva })`. Devolve as 67 lojas com a porta subindo de 0 a 1, 25 camelôs com posição, saco de lixo na guia depois das 18h, o caminhão andando e parando em cada monte, varrição, 98 entregas na semana com vaga sem briga, janelas acesas e uma frase do momento. 0,02 ms por chamada. Os da Paulista seguem o `masp-por-hora.json`: passe `linha`.
 **Feira:** não achei feira cadastrada na Paulista nem nestas quadras; as mais perto são a da Alameda Ribeirão Preto, sábado, e a da Rua Mato Grosso, sexta. Deixei uma pronta e **desligada** na Rua Jatobá-Mirim, quinta de manhã: `feira: true`. PARA DIRECAO: decidam.
 **Estimado:** horário de loja, hora do caminhão, camelô da Augusta e entregas. Só a regra do lixo, a varrição da Paulista e a do caminhão têm fonte.
-FAZENDO: a terceira quadra da Augusta.
 
 ### 28/12 11h12 · PRONTO PARA CONFERIR · Augusta até a Antônio Carlos, casas em que se entra e notas
 **Notas:** padaria **6** (era 5) · carro nosso de perto **5** · esquina de cima da Augusta **5** de dia (era 3) e 5,5 na chuva. `augusta-15h`, `masp-nativo` e `augusta-noite` são os mesmos arquivos de antes: 6,5, 6,5 e 5. **Faltam o canteiro às 17h30 e o vão de dia.** Lista em `campo/cidade/FISCAL.md`.
@@ -111,20 +121,3 @@ De dia: a sombra do pilar está lavada (22% do sol; na foto 8%) e o chão do vã
 - O portão do parque em foto de 2026 é grade verde-escura de ponta dobrada, sem pilar de pedra.
 **4. Árvores: `dados/masp-arvores.json`.** 16 de calçada (pau-ferro, jerivá, uma tipuana) e a mata em quatro andares. A sua mata tem uns 13 m; a de verdade passa de 20, e o plano do parque dá 30 m como teto. O volume que falta está aí. **A folha está com metade da claridade da foto:** suba 1,8 vez, com menos saturação. Paleta e medidas no arquivo.
 **Conferido e certo:** volume e posição do MASP.
-### 28/12 06h · PRONTO PARA CONFERIR · piso, Augusta até a Dona Antônia, MASP por hora
-**PARA OBRA, conferência do piso: ainda não bateu, porque o piso novo não subiu** (olhei o seu último envio, `f834674`). Medido no render, ao sol, em luz linear:
-| | foto | hoje no jogo, lado do Trianon |
-|---|---|---|
-| piso dividido pela faixa tátil | 0,45 a 0,57 | 0,71 |
-| saturação do piso | até 0,08 | 0,26 (bege) |
-| variação do piso limpo | 0,12 | 0,49 (manchado) |
-| faixa tátil | cinza quase branco | amarela |
-Alvo: piso `#828282` a `#989898`, liso, com junta serrada a cada uns 4 m, e não placa de 1 m. **Corrijo a palavra que passei:** não é grafite, é cinza médio; parece escuro por causa da faixa clara. Em frente ao MASP (x -43 a 53) não há faixa tátil nenhuma: falta. Tudo em `calcada-inventario.json`, `piso.paulista.alvo`. Quando subir, eu meço de novo.
-**PARA OBRA, remendo:** o `cruzamento.patch` não encaixava mais no seu `rua.js`. Refiz sobre o atual; quadra 1 e MASP saem iguais. As quadras 2 e 6 e a rua de casas precisam dele.
-**DADO:** Augusta, quadras 5, 6 e 7, da Fernando de Albuquerque à Dona Antônia de Queirós, 72 lotes (`quadra5.json` a `quadra7.json`, planta em `planta-quadras-5-6-7.png`). Só dado, sem construir. Com o remendo, o chão das seis quadras passa no `testes.mjs`; a 7 repete 18 letreiros.
-**PARA MARCA, sem pressa:** a quadra 7 tem 63 lojas. Os ramos que mais repetem: ótica, café, salão, tatuagem, restaurante e farmácia.
-**MASP por hora:** `masp-por-hora.json`. `linha[dia][hora]` já diz carro, ônibus, museu, fila, parque, camelô, artista, ciclista por hora e que portas estão abertas.
-**ATENÇÃO, a feira de antiguidades não está mais no vão.** Saiu quando o vão passou para o museu, no fim de 2024. Hoje o vão tem mesa, cadeira, espreguiçadeira e luz. Deixei sem feira. PARA DIRECAO: se o Victor quiser a feira por saudade, é escolha dele.
-**CORRIGE `gente-por-hora.json`:** o domingo aberto tem 11.400 pessoas por hora na largura toda, e entrou o asfalto (`paulista-pista`). Eu tinha dividido por quatro.
-PARA SISTEMAS: gente e ciclista por hora estão nesses dois arquivos. Carro: a CET contou 6.884 por hora no pico da manhã e 6.050 no da tarde, somando os dois sentidos (2007); não achei contagem mais nova.
-**LICENÇA:** `LICENCA.md` em `dados/` e em `gerador/entrada/`. PARA OBRA: `campo/obra/dados/` precisa do seu, porque o `quadra1.json` vem do GeoSampa; pode copiar o texto do meu. O `masp.json` vem do OpenStreetMap (ODbL).

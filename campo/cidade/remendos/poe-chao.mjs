@@ -1,0 +1,3 @@
+// node campo/cidade/remendos/poe-chao.mjs  (na raiz do repositório, depois de `git apply campo/cidade/remendos/chao-obra.patch`): grava o campo `chao` em campo/obra/dados/masp.json e augusta.json
+import fs from 'fs'; const le = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url)));
+for (const [d, n] of [['masp', 'paulista'], ['augusta', 'augusta']]){ const D = le(`../../obra/dados/${d}.json`), C = le(`../dados/chao-${n}-obra.json`); D.chao = { de: `campo/cidade/dados/chao-${n}-obra.json`, calcada: C.calcada, pista: C.pista }; fs.writeFileSync(new URL(`../../obra/dados/${d}.json`, import.meta.url), JSON.stringify(D)); console.log(d, C.calcada.length, C.pista.length); }

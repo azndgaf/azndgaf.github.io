@@ -42,3 +42,5 @@ Medidas do táxi: Manual de Identidade Visual da Modalidade Táxi (Portaria SMT 
 `chao-*.json`, `chao-*.png`, `planta-chao.jpg` e `vida-por-hora.json`: posições sobre GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0) e © colaboradores do OpenStreetMap (ODbL). Piso de cada lote, horário e quantidade: criação e estimativa nossas; as regras com fonte estão em `fontes` do `vida-por-hora.json`.
 
 **Ladrilho paulista:** o desenho com o mapa do estado tem autora, Mirthes Bernardes (concurso de 1966), e registro (Jornal da USP, https://jornal.usp.br/?p=961723). Não copiar: aqui o tipo se chama `ladrilho_paulista` e pede desenho geométrico nosso, preto e branco.
+
+`augusta-1-2-3.json` e `augusta-1-2-3-vias.json`: frente, contorno, altura, ladeira, árvore e poste do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0). Loja, cor e acabamento são nossos.
