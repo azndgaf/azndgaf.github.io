@@ -4,7 +4,7 @@
 // Não pisca: a luz que anda entra e sai com peso contínuo; a última da lista tem sempre peso zero.
 import { THREE } from './base.js?v=66';
 
-const L = 512, CASA = 8, SF = 16, SV = 12, TX = (SF + SV) / 4, NF = 960, NV = 64, DIRS = 64;       // largura da textura, casa da grade, lugares fixos e vivos por casa, luzes fixas e vivas
+export const L = 512, CASA = 8, SF = 16, SV = 12, TX = (SF + SV) / 4, NF = 960, NV = 64, DIRS = 64;       // largura da textura, casa da grade, lugares fixos e vivos por casa, luzes fixas e vivas
 export const uniformesNoite = () => ({ tLuz: { value: null }, uG: { value: new THREE.Vector4(-360, -160, 165, 30) }, uGl: { value: new THREE.Vector4() }, uNoiteOn: { value: 1 } });
 
 export const GLSL_NOITE = /* glsl */`
@@ -68,16 +68,16 @@ export class Noite {
 // ---------- receitas de luz de São Paulo (cor em luz linear)
 export const LED = [.93, .97, 1], SODIO = [1, .52, .17], QUENTE = [1, .74, .42];
 const vezes = (c, k) => c.map((v) => v * k);
-export const poste = (x, z, { y = 10.3, cor = LED, forca = 370, alc = 34 } = {}) => ({ x, y, z, cor: vezes(cor, forca), alc, mole: 34, dir: [0, -1, 0], abre: -.05, larg: .7 });
+export const poste = (x, z, { y = 10.3, cor = LED, forca = 640, alc = 36 } = {}) => ({ x, y, z, cor: vezes(cor, forca), alc, mole: 34, dir: [0, -1, 0], abre: -.05, larg: .7 });
 export const lampada = (x, y, z, cor, alc) => ({ x, y, z, cor, alc, mole: 1.2 });
 // par de faróis vira um facho só; dir é para onde o carro aponta
-export const farol = (x, y, z, dx, dz, forca = 1, lanterna = false) => lanterna ? { x, y, z, cor: vezes([1, .03, .015], 2.2 * forca), alc: 7, mole: 1.5, dir: [dx, -.1, dz], abre: -.1, larg: .8 } : { x, y, z, cor: vezes([1, .96, .88], 95 * forca), alc: 42, mole: 14, dir: [dx * .995, -.075, dz * .995], abre: .84, larg: .14 };
+export const farol = (x, y, z, dx, dz, forca = 1, lanterna = false) => lanterna ? { x, y, z, cor: vezes([1, .03, .015], 5 * forca), alc: 8, mole: 1.5, dir: [dx, -.1, dz], abre: -.1, larg: .8 } : { x, y, z, cor: vezes([1, .96, .88], 260 * forca), alc: 46, mole: 14, dir: [dx * .995, -.075, dz * .995], abre: .84, larg: .14 };
 // giroflex: vermelho e azul em rampa suave (nunca liga e desliga seco) e com brilho médio constante, que não ofusca a imagem inteira
 export const giroflex = (x, y, z, t) => { const a = .5 + .5 * Math.sin(t * 9), k = a * a * (3 - 2 * a); return { x, y, z, cor: [230 * k, 3, 14 + 250 * (1 - k)], alc: 32, mole: 16 }; };
 
 // postes de sódio das travessas: braço curvo, luminária âmbar. ruas: [x do eixo, meia largura, lado]. Devolve as luzes; as malhas entram na cena num só desenho cada
 export function postesTravessa(scene, ruas, { de = 34, ate = 142, passo = 27, lados = { '1': 66, '-1': 142 }, material, vidro } = {}){
-  const L = [], M = []; for (const [x, hw, sd] of ruas) for (const s of sd ? [sd] : [-1, 1]) for (let z = de, k = 0; z < Math.min(ate, lados[s]); z += passo, k++){ const e = k % 2 ? 1 : -1, px = x + e * (hw + .7); M.push([px, s * z, e]); L.push(poste(px - e * 2.1, s * z, { y: 7.7, cor: SODIO, forca: 250, alc: 27 })); }
+  const L = [], M = []; for (const [x, hw, sd] of ruas) for (const s of sd ? [sd] : [-1, 1]) for (let z = de, k = 0; z < Math.min(ate, lados[s]); z += passo, k++){ const e = k % 2 ? 1 : -1, px = x + e * (hw + .7); M.push([px, s * z, e]); L.push(poste(px - e * 2.1, s * z, { y: 7.7, cor: SODIO, forca: 420, alc: 27 })); }
   const g = []; const cil = (a, b, h) => new THREE.CylinderGeometry(a, b, h, 8); g.push(cil(.07, .11, 7).translate(0, 3.5, 0)); for (let i = 0; i < 5; i++){ const a0 = i / 5 * 1.45, a1 = (i + 1) / 5 * 1.45, p = (a) => [-(1 - Math.cos(a)) * 1.9, 7 + Math.sin(a) * .95], A = p(a0), B = p(a1), d = Math.hypot(B[0] - A[0], B[1] - A[1]); g.push(cil(.05, .055, d + .04).rotateZ(-Math.atan2(B[0] - A[0], B[1] - A[1])).translate((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 0)); } g.push(new THREE.BoxGeometry(.75, .13, .26).translate(-2.05, 7.93, 0));
   const junta = (l) => { const P = [], N = [], I = []; for (const q of l){ const b = P.length / 3; P.push(...q.attributes.position.array); N.push(...q.attributes.normal.array); for (const i of q.index.array) I.push(i + b); } const r = new THREE.BufferGeometry(); r.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); r.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); r.setIndex(I); return r; };
   const T = new THREE.Matrix4(), a = new THREE.InstancedMesh(junta(g), material, M.length), b = new THREE.InstancedMesh(new THREE.BoxGeometry(.55, .05, .2).translate(-2.05, 7.84, 0), vidro, M.length); M.forEach(([x, z, e], i) => { T.makeRotationY(e > 0 ? 0 : Math.PI).setPosition(x, 0, z); a.setMatrixAt(i, T); b.setMatrixAt(i, T); }); a.frustumCulled = b.frustumCulled = false; scene.add(a, b); return L; }

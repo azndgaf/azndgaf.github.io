@@ -33,7 +33,12 @@
 .ih .some{opacity:0;transform:translateY(calc(var(--u)*8));transition:opacity .34s linear,transform .34s var(--sai)}
 .ih .some.on{opacity:1;transform:none;transition-duration:.18s,.24s}
 .ih .canto{position:absolute;display:flex;flex-direction:column;text-shadow:var(--sombra)}
-.ih .canto::before{content:"";position:absolute;z-index:-1;inset:calc(var(--u)*-90) calc(var(--u)*-150);opacity:0;transition:opacity .3s;background:radial-gradient(closest-side,rgba(7,10,14,.74),rgba(7,10,14,.44) 52%,transparent)}
+/* o escuro nasce no canto da tela, como a sombra natural da lente, e some em curva: não desenha mancha no céu */
+.ih .canto::before{content:"";position:absolute;z-index:-1;width:calc(var(--u)*1150 + var(--lado));height:calc(var(--u)*560);opacity:0;transition:opacity .6s}
+.ih .no::before{top:calc(var(--borda)*-1);left:calc(var(--lado)*-1);background:radial-gradient(farthest-side at 0 0,rgba(7,10,14,0.500) 0%,rgba(7,10,14,0.485) 10%,rgba(7,10,14,0.441) 20%,rgba(7,10,14,0.375) 30%,rgba(7,10,14,0.294) 40%,rgba(7,10,14,0.210) 50%,rgba(7,10,14,0.132) 60%,rgba(7,10,14,0.069) 70%,rgba(7,10,14,0.027) 80%,rgba(7,10,14,0.005) 90%,rgba(7,10,14,0.000) 100%)}
+.ih .ne::before{top:calc(var(--borda)*-1);right:calc(var(--lado)*-1);background:radial-gradient(farthest-side at 100% 0,rgba(7,10,14,0.500) 0%,rgba(7,10,14,0.485) 10%,rgba(7,10,14,0.441) 20%,rgba(7,10,14,0.375) 30%,rgba(7,10,14,0.294) 40%,rgba(7,10,14,0.210) 50%,rgba(7,10,14,0.132) 60%,rgba(7,10,14,0.069) 70%,rgba(7,10,14,0.027) 80%,rgba(7,10,14,0.005) 90%,rgba(7,10,14,0.000) 100%)}
+.ih .so::before{bottom:calc(var(--borda)*-1);left:calc(var(--lado)*-1);background:radial-gradient(farthest-side at 0 100%,rgba(7,10,14,0.560) 0%,rgba(7,10,14,0.543) 10%,rgba(7,10,14,0.494) 20%,rgba(7,10,14,0.420) 30%,rgba(7,10,14,0.330) 40%,rgba(7,10,14,0.235) 50%,rgba(7,10,14,0.148) 60%,rgba(7,10,14,0.078) 70%,rgba(7,10,14,0.030) 80%,rgba(7,10,14,0.005) 90%,rgba(7,10,14,0.000) 100%)}
+.ih .se::before{bottom:calc(var(--borda)*-1);right:calc(var(--lado)*-1);background:radial-gradient(farthest-side at 100% 100%,rgba(7,10,14,0.560) 0%,rgba(7,10,14,0.543) 10%,rgba(7,10,14,0.494) 20%,rgba(7,10,14,0.420) 30%,rgba(7,10,14,0.330) 40%,rgba(7,10,14,0.235) 50%,rgba(7,10,14,0.148) 60%,rgba(7,10,14,0.078) 70%,rgba(7,10,14,0.030) 80%,rgba(7,10,14,0.005) 90%,rgba(7,10,14,0.000) 100%)}
 .ih .canto:has(.some.on)::before{opacity:1}
 .ih .ne{right:var(--lado);top:var(--borda);align-items:flex-end;gap:calc(var(--u)*10)}
 .ih .no{left:var(--lado);top:var(--borda);max-width:calc(var(--u)*520)}
@@ -100,7 +105,7 @@
 .ih .dica>span{display:flex;align-items:center;gap:calc(var(--u)*11);background:var(--chapa);border-radius:calc(var(--u)*5);padding:calc(var(--u)*7) calc(var(--u)*14) calc(var(--u)*7) calc(var(--u)*7);overflow:hidden}.ih .dica .segura{position:relative}.ih .dica .segura::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*4);background:linear-gradient(90deg,var(--faixa) calc(var(--p,0)*1%),var(--apaga) 0)}
 /* legenda */
 .ih .leg{position:absolute;left:50%;bottom:calc(var(--u)*78);translate:-50% 0;width:max-content;max-width:min(calc(var(--u)*900),56cqw);text-align:center;text-wrap:balance;font:500 calc(var(--u)*31*var(--leg))/1.32 var(--texto);text-shadow:var(--sombra)}
-.ih .leg::before{content:"";position:absolute;z-index:-1;inset:calc(var(--u)*-46) calc(var(--u)*-120);background:radial-gradient(closest-side,rgba(7,10,14,.66),rgba(7,10,14,.4) 55%,transparent)}.ih.fundo-legenda .leg::before{display:none}
+.ih .leg::before{content:"";position:absolute;z-index:-1;inset:calc(var(--u)*-90) calc(var(--u)*-260);background:radial-gradient(closest-side,rgba(7,10,14,0.500) 0%,rgba(7,10,14,0.485) 10%,rgba(7,10,14,0.441) 20%,rgba(7,10,14,0.375) 30%,rgba(7,10,14,0.294) 40%,rgba(7,10,14,0.210) 50%,rgba(7,10,14,0.132) 60%,rgba(7,10,14,0.069) 70%,rgba(7,10,14,0.027) 80%,rgba(7,10,14,0.005) 90%,rgba(7,10,14,0.000) 100%)}.ih.fundo-legenda .leg::before{display:none}
 .ih .leg b{font-weight:500;color:var(--faixa)}.ih .leg.pensa{font-style:italic}.ih .leg.radio b{color:#8cc2ff}
 .ih.fundo-legenda .leg{background:rgba(8,11,15,.82);padding:calc(var(--u)*6) calc(var(--u)*16);text-shadow:none}
 .ih:has(.so .some.on):has(.se .some.on) .leg{max-width:min(calc(var(--u)*900),calc(100cqw - 2*var(--lado) - var(--u)*820))}

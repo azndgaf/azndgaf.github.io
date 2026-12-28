@@ -5,9 +5,9 @@ export { THREE };
 // Quatro qualidades. Tudo que custa por quadro está aqui, com teto fixo.
 export const QUALIDADES = {
   baixa: { sombra: 1024, cascatas: 3, vivos: false, nucleo: 0, luzesVivas: 0, tela: 0, taps: 0, raios: 0, ssr: 0, domo: 768, passosNuvem: 18, ladrilhos: 64, brilho: 4 },
-  media: { sombra: 1024, cascatas: 4, vivos: true, nucleo: 1, luzesVivas: 12, tela: .5, taps: 8, raios: 0, ssr: 0, domo: 1024, passosNuvem: 22, ladrilhos: 64, brilho: 5 },
-  alta: { sombra: 1536, cascatas: 4, vivos: true, nucleo: 1, luzesVivas: 24, tela: .5, taps: 10, raios: 12, ssr: 0, domo: 1536, passosNuvem: 28, ladrilhos: 64, brilho: 5 },
-  ultra: { sombra: 2048, cascatas: 4, vivos: true, nucleo: 1, luzesVivas: 32, tela: .5, taps: 16, raios: 20, ssr: 24, domo: 2048, passosNuvem: 36, ladrilhos: 64, brilho: 6 },
+  media: { sombra: 1024, cascatas: 4, vivos: true, nucleo: 1, luzesVivas: 12, tela: .5, taps: 8, raios: 0, ssr: 0, lataria: 128, domo: 1024, passosNuvem: 22, ladrilhos: 64, brilho: 5 },
+  alta: { sombra: 1536, cascatas: 4, vivos: true, nucleo: 1, luzesVivas: 44, tela: .5, taps: 16, raios: 14, ssr: 20, taa: true, lataria: 256, domo: 1536, passosNuvem: 28, ladrilhos: 64, brilho: 5 },
+  ultra: { sombra: 2048, cascatas: 4, vivos: true, nucleo: 1, luzesVivas: 60, tela: .5, taps: 20, raios: 20, ssr: 28, taa: true, lataria: 256, domo: 2048, passosNuvem: 36, ladrilhos: 64, brilho: 6 },
 };
 export const APELIDO_Q = { low: 'baixa', med: 'media', ultra: 'alta' };       // nomes de hoje no jogo
 

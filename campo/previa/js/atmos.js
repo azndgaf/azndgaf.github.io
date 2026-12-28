@@ -67,7 +67,7 @@ export function makeAtmosphere(scene, vents){
       fragmentShader: NOISE + `varying vec3 vN, vW; varying float vH; uniform float uTime, uFogDensity, uLampOn, uRain;
         void main(){ vec3 V = cameraPosition - vW; float d = length(V); V /= d; float e = abs(dot(normalize(vN), V));
           float streak = .45+1.1*pow(vnoise(vec2(vW.x*7.+vW.z*7., vW.y*.5+uTime*10.)),2.);
-          float a = pow(e,1.5)*(.06+.94*vH*vH*vH)*.12*mix(.55,streak,uRain)*uLampOn*mix(.35,1.,uRain); float fd = uFogDensity*d; a *= exp(-fd*fd)*smoothstep(1.,6.,d);
+          float a = pow(e,1.5)*(.06+.94*vH*vH*vH)*.015*mix(.55,streak,uRain)*uLampOn*mix(.35,1.,uRain); float fd = uFogDensity*d; a *= exp(-fd*fd)*smoothstep(1.,6.,d);
           gl_FragColor = vec4(vec3(.86,.94,1.)*a,1.); }`,
     }), pos.length);
     const M = new THREE.Matrix4(); pos.forEach((p, i) => { M.makeTranslation(...p); m.setMatrixAt(i, M); }); m.frustumCulled = false; m.renderOrder = 4; m.userData.part = 'halos'; scene.add(m);
@@ -88,7 +88,7 @@ export function makeAtmosphere(scene, vents){
         vec4 mv = viewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv;
         float a = smoothstep(27.,16.,length(p.xz-uCam.xz))*smoothstep(.4,2.5,-mv.z);
         if(p.y < .1 || (abs(p.x)<35. && p.z>17. && p.z<47. && p.y<8.2)) a = 0.;
-        vC = (vec3(.4,.45,.55)*(.010+uFlash*.4) + uAmb*uDay*.05 + lampGlow(p)*.02)*a*mix(.45,1.,uRain); }`,
+        vC = (vec3(.4,.45,.55)*(.0015+uFlash*.4) + uAmb*uDay*.05 + lampGlow(p)*.014)*a*mix(.45,1.,uRain); }`,
     fragmentShader: `varying vec3 vC; void main(){ gl_FragColor = vec4(vC,1.); }`,
   }));
   rain.frustumCulled = false; rain.layers.set(1); rain.renderOrder = 6; rain.userData.part = 'chuva'; scene.add(rain);
@@ -104,7 +104,7 @@ export function makeAtmosphere(scene, vents){
         void main(){ float u = vUv.x*uRad*6.2831; float n = vnoise(vec2(u*26.+vW.y*1.4, vW.y*.2+uTime*(4.5+uK*2.)));
           float s = pow(n,7.)*smoothstep(0.,.15,vUv.y)*smoothstep(1.,.7,vUv.y);
           if(abs(vW.x)<35. && vW.z>17. && vW.z<47. && vW.y<8.2) s = 0.;
-          gl_FragColor = vec4((vec3(.4,.45,.55)*(.006+uFlash*.4) + uAmb*uDay*.035 + lampGlow(vW)*.014)*s*uK*step(.1,vW.y)*smoothstep(.2,.8,uRain), 1.); }`,
+          gl_FragColor = vec4((vec3(.4,.45,.55)*(.001+uFlash*.4) + uAmb*uDay*.035 + lampGlow(vW)*.014)*s*uK*step(.1,vW.y)*smoothstep(.2,.8,uRain), 1.); }`,
     }));
     m.frustumCulled = false; m.layers.set(1); m.renderOrder = 6; m.userData.part = 'chuva'; scene.add(m); curtains.push(m);
   }
@@ -125,7 +125,7 @@ export function makeAtmosphere(scene, vents){
           vec4 mv = viewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv; gl_PointSize = (.04+.15*life)*uScale/max(-mv.z,.1);
           float a = (1.-life)*smoothstep(22.,12.,length(p.xz-uCam.xz));
           if(abs(p.x)<35. && p.z>17. && p.z<47.) a = 0.;
-          vC = (vec3(.006) + uAmb*uDay*.05 + lampGlow(p)*.02)*a*step(aSeed, uRain*1.15); }`,
+          vC = (vec3(.0012) + uAmb*uDay*.05 + lampGlow(p)*.02)*a*step(aSeed, uRain*1.15); }`,
       fragmentShader: `varying vec3 vC; varying float vL; void main(){ float r = length(gl_PointCoord-.5)*2.; float ring = smoothstep(.25,0.,abs(r-(.5+.4*vL)))+smoothstep(.3,0.,r)*(1.-vL); gl_FragColor = vec4(vC*ring,1.); }`,
     }));
     m.frustumCulled = false; m.layers.set(1); m.renderOrder = 6; scene.add(m);

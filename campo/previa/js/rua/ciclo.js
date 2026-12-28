@@ -73,7 +73,7 @@ export function criaCiclo({ rua, precos, falas, conta, porte = criaPorte(), seme
 
   // ---------- o passo
   function passo(dt, amb = {}){ dt = Math.min(dt, .25); t += dt;
-    if (fase === 'viagem' || fase === 'detido' || fase === 'hospital' || fase === 'morto'){ if ((tf -= dt) <= 0){ if (fase === 'viagem'){ pula(REGRA.idaMin / 60); vai('desmanche'); avisa('chegou', abertos().length ? '' : 'Está tudo fechado. O primeiro abre às ' + (rua.hora < 8 ? '8h' : '19h') + '.'); } else solta(); } return api; }
+    if (fase === 'viagem' || fase === 'detido' || fase === 'hospital' || fase === 'morto'){ if (!(globalThis.__tomar && globalThis.__tomar.algema) && (tf -= dt) <= 0){ if (fase === 'viagem'){ pula(REGRA.idaMin / 60); vai('desmanche'); avisa('chegou', abertos().length ? '' : 'Está tudo fechado. O primeiro abre às ' + (rua.hora < 8 ? '8h' : '19h') + '.'); } else solta(); } return api; }
     if (fase === 'desmanche' || fase === 'fim') return api;
     // tela de compra: a rua continua lá fora, na mesma marcha
     if (fase === 'balcao'){ B.passo(dt); if (B.resultado){ const R = B.resultado; if (B.engano && (B.tEng = (B.tEng || 0) + dt) < 8) return api; B = null; j.z = padaria.z; if (R.ok){ vai('fim'); resumo = { ganho, vendas, prisoes, gastou: R.pago, vivo: conta.vivo, conta: conta.conta, itens: R.itens, tempo: t, hora: rua.hora }; avisa('comprou', `Pagou ${escreve(R.pago)}. No bolso, ${escreve(conta.vivo)}.`, resumo); salva(); } else vai('padaria'); } return api; }
