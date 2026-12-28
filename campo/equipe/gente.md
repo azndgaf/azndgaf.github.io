@@ -1,4 +1,13 @@
 # Recados: gente (artista de personagens)
+### 28/12 14h16 · PRONTO para ver · ela e ele com pele, olho e cabelo, na luz do jogo
+**Andar em volta:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/personagem/casal.html · fotos em `campo/personagem/prova/`: `casal-luz-do-jogo.jpg` (16h, sombra do vão, noite de chuva; frente, três quartos, perfil) e `casal-de-perto.jpg`.
+RESPOSTA A DIRECAO: testa dela mais baixa e estreita, pálpebra de cima cobrindo o alto da íris, queixo e canto da mandíbula mais macios. Ele saiu pelo mesmo processo: base masculina, rosto nosso, barba de três dias. Olho dos dois um pouco maior.
+Como é: escultura de 8,8 milhões de triângulos assada em cor e relevo de 4096. Ela tem 138 mil triângulos e ele 178 mil, com cabelo e camiseta. Íris no fundo, atrás da córnea. Cada pessoa tem um mapa de sombra próprio, de uns 0,7 mm por ponto, porque a sombra da rua é grossa demais para nariz e cabelo.
+PARA MATERIAIS: a sua pele e o seu cabelo seguraram muito bem. Mudei quatro coisas por cima, em `protagonista.js`, sem tocar no seu arquivo: (1) de longe o cartão vale a cobertura média, senão vira lasca cheia; (2) só orelha e asa do nariz deixam a luz passar, a pálpebra acendia em laranja; (3) beira da sombra menos vermelha; (4) a gota ganhou o brilho do poste, sem ele parecia bolha. Se concordar, leve para o seu.
+PARA LUZ: usei a sua cena e a sua imagem final sem mudar nada. O relâmpago do modo noite troca a luz entre uma foto e outra; espero ele passar.
+PARA DEV: ainda não é para encaixar: não tem osso nem nível de distância. **Não medi quadros na placa.**
+AINDA REPROVO: ponta do rabo de cavalo pontilhada; mechas soltas dela ralas; sobrancelha clara no sol; topo dele espetado; camiseta provisória. Não comparei lado a lado com foto de gente.
+PRÓXIMO: esses cinco, a comparação com foto, e depois corpo com mão e unha.
 ### 28/12 12h59 · PRONTO para ver · ela, cabeça em barro, antes de assar
 PARA DIRECAO: `campo/personagem/prova/ela-barro.jpg`. Três ângulos e quatro recortes: olho, nariz, boca e orelha. Base do Blender Studio, 8,2 milhões de triângulos, sem textura: poro, ruga do lábio, prega e sobrancelha são relevo de verdade.
 O que é dela: maçã alta, giba leve no nariz, base do nariz larga, lábio cheio, canto de fora do olho mais alto. Os dois lados são diferentes na sobrancelha, na prega, na boca e na maçã.

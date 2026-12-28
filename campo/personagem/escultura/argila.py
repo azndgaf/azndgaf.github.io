@@ -13,7 +13,7 @@ for k in('eL','eR'):
     h=.035*s(.66,.30,an)-.05*s(.58,.30,an)-.15*s(.25,.17,an)
     bpy.data.objects.remove(o);F=L.reshape(-1,4);V=c+q*(R+h)[:,None];malha(k,np.stack([V[:,0],V[:,2],-V[:,1]],1),F,MO)
 for c_ in d['car']:
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=1,location=tuple(vira(c_[None])[0]));o=bpy.context.object;o.scale=(.33,.20,.17);o.data.shade_smooth();o.data.materials.append(M)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=1,location=tuple(vira(c_[None])[0]));o=bpy.context.object;o.scale=(.30,.17,.12);o.data.shade_smooth();o.data.materials.append(M)
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.030,.033,.040,1)
 def luz(p,f,t,c):
     l=bpy.data.lights.new('l','AREA');l.energy=f;l.size=t;l.color=c;o=bpy.data.objects.new('l',l);S.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector((0,2,-2))-Vector(p)).to_track_quat('-Z','Y').to_euler()
