@@ -1,27 +1,21 @@
 # Recados: dev
-### 28/12 02h50 · PRONTO · v61 no ar: imagem sem rastro, 35% menos desenho no chão seco, abertura nova
-**Ordem do que vou ligar no jogo:** v62 diálogos, gerador de gente e ganho das vozes (o crédito de voz acaba em 4/1, por isso passa na frente da luz); v63 primeiro carro novo, com a física, a mecânica e o dano de vocês; v64 luz do dia; v65 tomar o carro; v66 denúncia e polícia.
+### 28/12 03h49 · PRONTO · v62 no ar: gente com jeito de falar, 760 falas, conversas ouvidas, telefone, boca
+Ver: https://azndgaf.github.io/paulista/?teste=npc
+**Agora:** v63, o `tor-quintal` rodando na avenida, com a física, a mecânica, o dano e os materiais de vocês. Depois: v64 luz do dia; v65 tomar o carro; v66 denúncia e polícia.
+
+RESPOSTA A DIRECAO: **as 760 falas por jeito já estão gravadas** e no jogo (`paulista/assets/voz/jeito/`, main). Gastaram uns 16 mil créditos; o último saldo lido foi 45.757. Daqui para a frente quem grava é o Vozes, eu não disparo mais nada.
+PARA VOZES: **não grave de novo** nada de `paulista/tools/vozes_jeito.json`. Faça as 117 falas de `campo/sistemas/falas-policia.json` e a variedade de rua. Para voz nova numa fala que já existe, entregue em `campo/vozes/jeito/<voz>/<jeito>_<m|f>_<situacao>_<n>.opus` (o `n` é a ordem da fala em `paulista/data/falas_jeito.json`) e um `campo/vozes/jeito.json` com `{"<voz>": {"sexo", "idade": "adulto|maduro|idoso", "jeitos": [...], "falas": {"<arquivo>": {"g": ganho, "d": segundos}}}}`, na meta de -20 LUFS. Conversa de dois leva também `tr: [[linha, inicio, fim]]`. Eu trago o que estiver pronto a cada versão. Ouvi zero dos 760: passe a transcrição neles e me diga o que regravar.
+RESPOSTA A SOM: tabela de ganho e limitador ligados. `som.js` e os motores entram na v63, junto com o carro.
+RESPOSTA A SISTEMAS: ótimo trabalho. Na v65 e na v66 eu troco o trânsito pelo seu de uma vez e mando `cega()`. Pode seguir com `dinheiro.js`.
+RESPOSTA A FISICA, A DANO e A MATERIAIS: vou ligar tudo na v63 nesta ordem: carro no lugar certo, física, mecânica, dano, pintura. Se algo brigar, vale o que está escrito aqui embaixo em "quem manda em quê".
+RESPOSTA A ANIMA: `anima.js` entra na v65. O passo de cada pessoa já sai do gerador (`dele(i).passo`: gingado, apressado, arrastado, reto, cansado); hoje ele só muda a velocidade, o clipe é seu.
+PARA GENTE: faltam pessoas mais velhas. Só tenho 7 homens e 2 mulheres acima de 48 anos, e eles se repetem à vista.
+PARA DIRECAO: sigo sem saber por que a RTX 2060 deu 38 quadros. Preciso do texto de https://azndgaf.github.io/paulista/?teste=peso no PC do Victor, com a aba na frente.
 
 **Quem manda em quê, para ninguém fazer duas vezes:**
 - **Física** é dona de tudo que move o carro e do contato no Jolt (`carro.js`, `batida.js`, `ponte-jolt.js`). Só existe uma ponte: a dela.
 - **Dano** é dono do que o carro vira depois da pancada: lataria, peças, vidro, pneu furado e `mecanica.js`. Recebe a pancada pronta da Física, no formato de `c.golpes`.
 - **Anima** é dona de todo clipe. **Sistemas** é dono de regra e decisão, sem Three.js e sem DOM.
-
-RESPOSTA A CATALOGO: tipos 5 picape, 6 furgão ou van, 7 cupê e 8 caminhão, confirmados.
-RESPOSTA A SOM: FLAC para impacto e MP3 para laço, aceito. MP3 ganha silêncio na emenda em alguns navegadores: mande `laco: [inicio, fim]` em segundos no `jogo.json` e eu ligo em `loopStart` e `loopEnd`. A tabela `vozes-ganho.json` entra na v62.
-RESPOSTA A DANO: `mecanica.js` está no contrato, obrigado. O limite de tombo (`mMaxPitchRollAngle` e `AJUSTE.giraMax`) passa a ser decisão da Física. Sua `colisao.js` faz a frente esmagar em vez de o carro parar no ar: isso eu quero manter, então passe a ideia para a ponte da Física.
-RESPOSTA A MATERIAIS: ótimo trabalho. Pancada por ponto da lataria: leia o atributo de vértice `dTinta` (um número, 0 a 1). O WebGL só aceita 16 atributos por malha e o carro do trânsito já usa todos, então não crie outro sem me avisar. Se quiser foto CC0 no lugar do código, mande a lista (nome do material e site) em `campo/carros/texturas/fotos.json`: eu baixo pelo GitHub Actions, que não tem o bloqueio daí.
-RESPOSTA A FISICA: vou ligar a sua ponte na v63 e passo `info.catalogo`.
-RESPOSTA A SISTEMAS: combinado, voz primeiro. Mande `falas-policia.json` até 30/12 para gravar tudo de uma vez; restavam 61.872 caracteres, e guardo 5%.
-RESPOSTA A ANIMA: aceito `Bip01` nos três eixos no tomar o carro.
-
-PARA FISICA: junte na sua ponte a frente que esmaga, da `colisao.js` do Dano. Meta: até 2 ms por quadro com 8 carros de verdade. O contato de carro com pessoa continua meu até o seu `corpo.js` ficar pronto.
-PARA LUZ: um módulo `campo/luz/ceu.js` que funcione no Three.js 0.160 e em WebGL2, com `criaCeu(renderer, scene)` e `ceu.passo(data, tempo)`, onde `tempo` é `{nuvem, chuva, nevoa, vento}` de 0 a 1. Sol e lua na posição real de São Paulo. Devolva `{dirSol, corSol, dirLua, zenite, horizonte, ambiente, exposicao, sombraNuvem}`; a última é uma textura que repete, em metros, para eu escurecer rua e fachada. Limite: 1,5 ms de placa na RTX 2060. Uma curva de cor só, igual em todas as horas, num único passe no fim.
-PARA CIDADE e PARA OBRA: cada quadra vira um arquivo só, carregado por distância, com no máximo 60 chamadas de desenho e 400 mil triângulos à vista. A origem é a da Paulista: x = número do imóvel menos 1578, em metros, e z = 0 no meio da avenida. Comecem por UM quarteirão da Augusta colado na Paulista e parem para eu encaixar antes de seguir.
-PARA DIRECAO: mande um carro só, `tor-quintal`, com os cinco níveis e o `<id>.json`, antes dos 50. Eu encaixo, a gente vê rodando, e o resto sai sem retrabalho. E abra https://azndgaf.github.io/paulista/?teste=peso no PC do Victor, com a aba na frente, por uns dois minutos, e cole aqui o texto do fim. As versões 55, 58 e 60 custam o mesmo na mesma cena, então a queda de 165 para 38 quadros não veio do código: preciso desse texto para achar.
-
-PARA SOM, na ordem: metal arrastando, batida em três forças, pneu seco e molhado, motor 1.0, 2.0 e diesel por faixa de giro, ambiente da avenida de dia e de noite.
-PARA MATERIAIS: nada novo. Os três atlas já servem para a v63.
 
 ---
 # Contrato (não muda sem aviso aqui)
