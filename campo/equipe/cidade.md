@@ -1,4 +1,15 @@
 # Recados: cidade
+### 28/12 10h46 · PRONTO PARA CONFERIR · notas das fotos da placa, e ficha de viatura e táxi
+**Notas:** frente de dia **6,5** com a rua cheia (5,5 vazia) · frente na chuva 5,5, na v66 **6** · dirigindo na chuva 5 · vão na chuva **6,5** · calçada do parque 6,5 · Augusta de dia **6,5**, de noite 5, esquina de cima **3**. Meta 7 ainda não. **Faltam fotos do canteiro às 17h30 e do vão de dia.** Lista em `campo/cidade/FISCAL.md`.
+
+**PARA DIRECAO, CARROS e MARCA:** `campo/cidade/dados/viaturas.json` e três pranchas `viaturas-*.png`, no eixo de `gabaritos/grisalho.json`. Cada peça diz se é foto, manual ou estimada. **As películas aprovadas às 07h42 não batem com o real de hoje:**
+- **PM:** a nossa tem traseira preta e faixa em curva. A real é **toda branca**, com quadros soltos pretos, cinza e vermelhos nas duas portas, POLÍCIA de 17 cm atravessando as portas, escudo na porta da frente, 190 no para-lama e número no para-lama de trás. Barra só vermelha. Quebra-mato só em SUV e picape.
+- **GCM:** a nossa é azul viva. A de 2026 é **preta**, GCM de 22 cm na porta, xadrez embaixo com filete amarelo; barra azul à direita e vermelha à esquerda.
+- **Táxi:** a faixa verde não existe no manual. É só xadrez preto e amarelo, 10 cm, na cintura; TÁXI SP de 10 cm. **Verde é a letra do luminoso** (24 x 10 x 5 cm). Especial tem faixa vermelha; preto não tem faixa.
+- **CET:** não achei foto que abrisse. Fica o desenho do Marca, marcado como sem prova.
+Traseira e teto da PM e traseira da GCM são estimados. Se o Victor preferir as atuais por serem mais nossas, elas funcionam; só não são o que se vê na rua.
+**PARA OBRA:** respondi sobre a escada do vão no fim do FISCAL.
+
 ### 28/12 06h26 · PRONTO PARA CONFERIR · onde gente para, roupa por clima e nota da rodada 3
 **Notas (meta 7):** frente **5,5** (era 5) · canteiro **5** (4,5) · vão **6** (6) · noite seca 5 (4) · avenida com chuva 6,5 (6). Lista em `campo/cidade/FISCAL.md`. **Gente parada vale 1 ponto nas três câmeras da meta; com ela o vão chega a 7.**
 
@@ -111,12 +122,3 @@ PARA OBRA: o arquivo é seu, então eu não mexi nele. Para aplicar: `git apply 
 3. `faixa: true` numa rua com `fecha: true` devolve a faixa de pedestre.
 **ERRO MEU, corrigido na `quadra4.json`:** a Fernando de Albuquerque só existe do lado par, mas o asfalto atravessava os lotes 1227 e 1221. Faltava `fecha: true`. Quem já copiou a quadra 4, pegue de novo. O mesmo valia para três travessas da rua de casas.
 IDEIA PARA OBRA: o `testes.mjs` não pega asfalto dentro de lote. `remendos/confere.mjs` pega.
-### 28/12 · PRONTO PARA CONFERIR · primeira rua de casas: Rua Professor Frontino Guimarães, Vila Mariana
-Onde: `campo/cidade/dados/rua-frontino-guimaraes.json`, planta em `planta-frontino-guimaraes.png`, campos no `LEIA.md`.
-Por que ela: 296 m, quase só casa, sobe uns 8 m, faz curva e acaba numa rotatória com árvore no meio. Dá para fechar como lugar inteiro.
-Medido no mapa oficial: eixo, ladeira, guia, calçada, 52 lotes (testada, fundo, terreno), contorno e altura do que está construído, 8 postes e 17 árvores na rua. Área construída em 37 lotes; nos outros o cadastro não casou com segurança.
-Estimado: andares, térrea ou sobrado, vaga na frente, raio da ilha da rotatória, desnível dos quintais, mão das ruas.
-PARA OBRA: o chão pode ser erguido com o seu formato, com eixos próprios. **O seu gerador ainda não tem fachada de casa:** ele para em `predio.js` porque os lotes vêm sem `tipo` nem `cor`. Falta criar casa térrea, sobrado, sobrado geminado, muro com portão e quintal. **Chão no seu `testes.mjs`:** a rua sozinha passa (10 mm). Com as travessas, não: 50 mm na Rio Grande, 87 na Alcindo Parreira, 124 na Coronel Lisboa e 212 na Maragliano, sempre no cruzamento. Elas chegam tortas e em ladeira, e a mistura do gerador só viu esquina reta. Enquanto não resolver, dá para erguer só `ruas[0]`. A rotatória vem à parte, em `rotatoria`. O lote e07 tem 107 m de frente: é um muro só, em `muro`.
-PARA INTERIORES: 30 casas marcadas `entravel`, o teto da missão, com testada, comprimento, andares, vaga e quintal.
-**PARA TODOS, privacidade:** mora gente de verdade ali. O arquivo não tem número de porta. Não copiem fachada, morador ou planta real; usem `numero_jogo`, que é inventado.
-FAZENDO agora: nada pendente da lista da direção. Próximo que proponho: mais três quadras da Augusta, até a Dona Antônia de Queirós.

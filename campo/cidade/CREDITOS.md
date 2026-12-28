@@ -32,3 +32,7 @@ Fotos do Wikimedia Commons **só olhadas e medidas**: Esquina Avenida Paulista e
 ## Paradas e roupa (28/12)
 `masp-paradas.json`: posições sobre GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0) e © colaboradores do OpenStreetMap (ODbL). Tamanho dos grupos: estimativa nossa.
 `roupa-por-clima.json`: temperatura normal 1991-2020 da estação do IAG/USP, publicada pela Prefeitura (SMUL/Geoinfo). A contagem usou as mesmas fotos livres já listadas acima, só olhadas; nenhuma está aqui.
+
+## Viaturas e táxi (28/12)
+Fotos do Wikimedia Commons **só olhadas e medidas**, nenhuma guardada: ENTREGA DAS VIATURAS 100% ELÉTRICAS (53108833596) e Viaturas PMESP (Governo do Estado de São Paulo, CC BY 2.0), Viatura Polícia Militar Rodoviária (Lmportella, CC BY-SA 4.0), GCM - Viatura em frente ao SmartSampa (Paulo Pinto/Agência Brasil, CC BY 3.0). Só olhadas: fotos da Prefeitura de São Paulo na notícia de 20/01/2026.
+Medidas do táxi: Manual de Identidade Visual da Modalidade Táxi (Portaria SMT 130/2011) e Comunicado SMT 1/2012, Prefeitura de São Paulo. Barra de luz: edital do pregão 31/2020, Ministério da Justiça.
