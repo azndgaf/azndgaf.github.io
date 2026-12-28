@@ -1,0 +1,181 @@
+{
+ "unidade": "metro na forma, mm no desenho",
+ "mapas": "<id>.webp cor; <id>-n.webp normal; <id>-orm.webp R oclusão, G aspereza, B metal",
+ "forma": "perto.js: cria(THREE, id, pasta)",
+ "objetos": [
+  {
+   "id": "saco",
+   "nome": "Saco de pão",
+   "marca": "flor-da-augusta",
+   "arte": "saco-pao",
+   "px": [
+    2048,
+    2048
+   ],
+   "recorte": true,
+   "uv": {
+    "frente": [
+     0.00195,
+     0.0957,
+     0.49414,
+     0.99805
+    ],
+    "lado": [
+     0.49805,
+     0.0957,
+     0.63477,
+     0.99805
+    ],
+    "costas": [
+     0.63867,
+     0.51465,
+     0.90234,
+     0.99805
+    ]
+   }
+  },
+  {
+   "id": "copo",
+   "nome": "Copo de café",
+   "marca": "flor-da-augusta",
+   "arte": "copo-cafe",
+   "px": [
+    2048,
+    1024
+   ],
+   "recorte": false,
+   "uv": {
+    "lateral": [
+     0.00195,
+     0.2832,
+     0.9668,
+     0.99609
+    ],
+    "cafe": [
+     0.00195,
+     0.01562,
+     0.13184,
+     0.27539
+    ],
+    "fundo": [
+     0.13672,
+     0.01562,
+     0.2666,
+     0.27539
+    ]
+   }
+  },
+  {
+   "id": "caixa",
+   "nome": "Caixa de bolo",
+   "marca": "flor-da-augusta",
+   "arte": "caixa-bolo",
+   "px": [
+    2048,
+    2048
+   ],
+   "recorte": false,
+   "uv": {
+    "tampa": [
+     0.00195,
+     0.35352,
+     0.64648,
+     0.99805
+    ],
+    "aba": [
+     0.00195,
+     0.03955,
+     0.64648,
+     0.13232
+    ],
+    "lado": [
+     0.00195,
+     0.13623,
+     0.58594,
+     0.34961
+    ]
+   }
+  },
+  {
+   "id": "sacola",
+   "nome": "Sacola da Trapo",
+   "marca": "trapo",
+   "arte": "sacola-trapo",
+   "px": [
+    2048,
+    2048
+   ],
+   "recorte": true,
+   "uv": {
+    "frente": [
+     0.00195,
+     0.05176,
+     0.74902,
+     0.99805
+    ],
+    "lado": [
+     0.75391,
+     0.4043,
+     0.92578,
+     0.99805
+    ],
+    "fundo": [
+     0.75391,
+     0.04883,
+     0.88281,
+     0.40039
+    ]
+   }
+  },
+  {
+   "id": "etiqueta",
+   "nome": "Etiqueta de pano",
+   "marca": "trapo",
+   "arte": "etiqueta-trapo",
+   "px": [
+    2048,
+    2048
+   ],
+   "recorte": true,
+   "uv": {
+    "etiqueta": [
+     0.00195,
+     0.11523,
+     0.79297,
+     0.51074
+    ],
+    "malha": [
+     0.00195,
+     0.51465,
+     0.64648,
+     0.99805
+    ]
+   }
+  },
+  {
+   "id": "tag",
+   "nome": "Etiqueta pendurada",
+   "marca": "trapo",
+   "arte": null,
+   "px": [
+    2048,
+    2048
+   ],
+   "recorte": true,
+   "uv": {
+    "frente": [
+     0.00195,
+     0.39502,
+     0.31934,
+     0.99805
+    ],
+    "verso": [
+     0.32422,
+     0.58057,
+     0.54395,
+     0.99805
+    ]
+   }
+  }
+ ]
+}

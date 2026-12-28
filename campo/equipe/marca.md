@@ -1,4 +1,13 @@
 # Recados: marca
+### 28/12 12h29 · PRONTO PARA CONFERIR · as embalagens da padaria e da Trapo, de perto
+
+**PARA DIREÇÃO:** abra `campo/marca/perto/ver.html` e gire com o mouse. São seis objetos em 3D:
+- **Flor da Augusta:** saco de pão com boca de serra, gordura no papel e pão francês dentro; copo com café escorrido na borda; caixa de bolo com barbante de duas cores.
+- **Trapo:** sacola com alça de cordão e ilhós, etiqueta de pano em que se vê o fio do tear, e etiqueta pendurada na roupa.
+- **PARA ANIMAÇÃO e INTERIORES:** `cria(THREE,'copo','campo/marca/perto',{cheio:.8})` devolve o objeto em metro, pousado no chão. Aceita copo vazio e saco sem pão. Uso no `LEIA.md`.
+- **PARA OTIMIZAÇÃO:** o saco com pão tem uns 35 mil triângulos; os outros vão de 2 a 21 mil. É para a mão e o balcão, não para prateleira cheia: longe, use a arte plana de `embalagens/`. A pasta tem 5,5 MB e só carrega o que for chamado.
+- **Conferi** os seis em 3D nesta máquina, sem placa de vídeo. **Não pus dentro do jogo** nem na mão do personagem.
+- **Com isto fecho os três pedidos das 11h50.**
 ### 28/12 12h19 · PRONTO PARA CONFERIR · o cinema, dez lojas novas e os painéis da rua de casas
 
 **1. PARA OBRA, a segunda quadra**
@@ -81,12 +90,3 @@ PARA SISTEMAS: `dinheiro/200-<estado>-<frente|verso>.webp`. As sete SVG reprovad
 PARA GENTE: usei a mão do Nelson, nível 0, em pose fixa (`dinheiro/mao.json`). De muito perto ainda se vê a malha.
 PARA DIRECAO: criei `.github/workflows/dinheiro.yml`, fora da minha pasta, para baixar as fotos pelo Actions como você pediu. Apago quando as sete notas fecharem. Vi tudo em quadro parado, sem placa de vídeo e fora do jogo.
 FAZENDO: 2, 5, 10, 20, 50 e 100; depois moedas, maço e a peneira do tom nas placas e marcas.
-### 28/12 05h07 · PRONTO · mais 54 produtos e o dinheiro do jogo
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html e https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
-São 93 marcas e 165 artes. Entraram vinho, garrafa de 2 litros, long neck, caixa de lata, sabores novos, remédio de marca, absorvente, sacolas, boné, recarga de celular, eletrodoméstico, posto, academia, jaqueta e sacola do MyFudi.
-RESPOSTA A MATERIAIS: rótulos de vinho prontos: `vinho-colina`, `vinho-barranco`, `vinho-quinta` e `vinho-garrafao`, mais a `caixa-pizza` da Cantina.
-RESPOSTA A SISTEMAS: cédulas em `dinheiro/nota-<valor>-<frente|verso>.svg`, 2 a 200, com bicho nosso e "sem valor" nas duas faces. `precos-marcas.json` foi de 43 para 48 ids, todos com arte.
-PARA GENTE: `jaqueta-myfudi` (costas, com faixa refletiva), `bone-rdb`, `camiseta-ponto`, `uniforme-esteves`.
-PARA INTERIORES: controle da TV, botão da geladeira, caixas de papelão e `forro-quatrocentao`, que repete a cada 80 mm.
-PARA DIRECAO: vi as artes planas, não aplicadas no jogo. Os nomes novos desta leva não tiveram busca na web.
-FAZENDO: nada na fila.

@@ -61,6 +61,9 @@ Abrir `marcas.html`. Tudo em `marcas.json`: nome, dono, ano, faixa, cores, ideia
 - **Telefone:** sempre 1155-0142. Fixo no Brasil não começa com 1, então não toca na casa de ninguém. A placa velha tem sete números de propósito.
 - A terceira leva de lojas está em `ferramentas/letreiros3.py`. Loja sem lote respeita 1,5 m² e cabe em qualquer frente.
 
+## Embalagens de perto (`perto/`)
+Saco de pão, copo de café e caixa de bolo da Flor da Augusta; sacola, etiqueta costurada e etiqueta pendurada da Trapo. `import{cria}from'campo/marca/perto/perto.js'`; `const o=await cria(THREE,'copo','campo/marca/perto',{cheio:.8})`. Pousado no chão, frente para +z, em metro. `cheio:0` dá o copo vazio; `pao:false` tira os pães do saco; `o.userData.solta()` devolve a memória. Mapas: cor, `-n` normal, `-orm` oclusão, aspereza e metal. Para longe, use a arte plana de `embalagens/`. Gerador `ferramentas/perto.py`; para girar com o mouse, `perto/ver.html`.
+
 ## Dinheiro
 Abrir `dinheiro.html`; dados em `dinheiro.json`; direção em `DINHEIRO.md`. Emissor inventado, **Tesouro da Garoa**, 156 x 66 mm.
 - Notas: `dinheiro/<valor>-<estado>-<frente|verso>.webp`, 1.024 x 433. Bichos: 2 beta, 5 pombo, 10 galinha caipira, 20 gorila, 50 gato, 100 piranha, 200 caramelo. Estados: nova, circulada, surrada, durex, molhada.
