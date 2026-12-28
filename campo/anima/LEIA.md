@@ -190,3 +190,11 @@ m.batida(dx, dz)    // quanto a velocidade mudou, m/s, eixos do carro
 m.olho(pos, dt)     // câmera de dentro
 ```
 Não há clipe: braço, perna e dedo são calculados a cada quadro sobre a respiração sentada, por isso serve a qualquer carro que diga onde estão o volante e o banco. Jeitos: `duas_maos`, `alta`, `janela`, `um_dedo`, `cambio`, `curvado`.
+
+## Parkour
+Abrir `../parkour/prova.html`. `clipes/parkour-m.glb` e `-f.glb` têm oito movimentos; `parkour.js` dobra cada um até o obstáculo de verdade (altura, borda, velocidade de chegada). Quem decide é a Física, no formato de `../parkour/FORMATO.md`; o que cada movimento pede está em `../parkour/movimentos.json` (gerado por `oficina/movimentos.mjs`).
+```js
+const p = novoParkour(banco, { ator, plano, aviso });      // banco aberto com a parte 'parkour'
+if (!comecou) comecou = p.prepara(dt, { x, y, z, v });     // andando até lá: passe p.prep.k no `sent` do ator.anda, e o pé certo pisa no ponto
+else p.passo(dt);                                          // até p.pronto; siga de p.saida = { x, y, z, rumo, v }
+```

@@ -1,0 +1,584 @@
+{
+ "aviso": "Metros e segundos. Zero no pé do obstáculo, +z para onde a pessoa vai, +x esquerda dela. sai: distância do último pé até a face. Âncora: ponto padrão na altura do clipe; a mão usa a que vier no plano.",
+ "corpo": {
+  "m": {
+   "braco_ate_o_punho": 0.557,
+   "punho_ate_a_ponta": 0.186,
+   "perna_ate_o_tornozelo": 0.796,
+   "tornozelo": 0.102,
+   "ombro": 1.428,
+   "quadril": 0.895
+  },
+  "f": {
+   "braco_ate_o_punho": 0.493,
+   "punho_ate_a_ponta": 0.183,
+   "perna_ate_o_tornozelo": 0.827,
+   "tornozelo": 0.1,
+   "ombro": 1.38,
+   "quadril": 0.923
+  }
+ },
+ "movimentos": {
+  "sobe_120": {
+   "alt": [1.05, 1.55],
+   "alt_do_clipe": 1.2,
+   "v": [0, 3.4],
+   "v_do_clipe": 2.6,
+   "v_na_saida": 0,
+   "sai": 0.6,
+   "comeca": {
+    "z": -0.862
+   },
+   "pe": "R",
+   "dur": {
+    "m": 1.4,
+    "f": 1.4
+   },
+   "desloca": [0, 0.45],
+   "desiste_ate": 0.19,
+   "folga": {
+    "em_cima": 1,
+    "fundo": 0.45
+   },
+   "ancoras": [
+    {
+     "membro": "mao_d",
+     "tipo": "palma",
+     "de": 0.15,
+     "ate": 0.68,
+     "ponto": [-0.1901, 1.2, 0.1451]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "palma",
+     "de": 0.17,
+     "ate": 0.6,
+     "ponto": [0.1901, 1.2, 0.1451]
+    }
+   ]
+  },
+  "muro_200": {
+   "alt": [1.6, 2.1],
+   "alt_do_clipe": 2,
+   "v": [0, 4.4],
+   "v_do_clipe": 3.2,
+   "v_na_saida": 0,
+   "sai": 0.62,
+   "comeca": {
+    "z": -0.921
+   },
+   "pe": "R",
+   "dur": {
+    "m": 2.567,
+    "f": 2.533
+   },
+   "desloca": [0, 0.43],
+   "desiste_ate": 0.18,
+   "folga": {
+    "em_cima": 1,
+    "fundo": 0.45
+   },
+   "ancoras": [
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 0.24,
+     "ate": 0.34,
+     "ponto": [0.1, 0.72, 0]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "gancho",
+     "de": 0.32,
+     "ate": 0.94,
+     "ponto": [0.23, 2, 0]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "gancho",
+     "de": 0.32,
+     "ate": 0.76,
+     "ponto": [-0.23, 2, 0]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "parede",
+     "de": 0.38,
+     "ate": 0.608,
+     "ponto": [-0.1, 0.98, 0]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 0.42,
+     "ate": 0.5,
+     "ponto": [0.1, 0.72, 0]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 0.74,
+     "ate": 1.02,
+     "ponto": [0.11, 0.98, 0]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "parede",
+     "de": 0.92,
+     "ate": 1.12,
+     "ponto": [-0.11, 1.1, 0]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "palma",
+     "de": 0.94,
+     "ate": 1.72,
+     "ponto": [-0.1901, 2, 0.1301]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "palma",
+     "de": 1.14,
+     "ate": 1.64,
+     "ponto": [0.1901, 2, 0.1301]
+    }
+   ]
+  },
+  "parede_1": {
+   "alt": [2.1, 2.8],
+   "alt_do_clipe": 2.5,
+   "v": [3.6, 5.6],
+   "v_do_clipe": 4.7,
+   "v_na_saida": 0,
+   "sai": 1.17,
+   "comeca": {
+    "z": -1.528
+   },
+   "pe": "R",
+   "dur": {
+    "m": 2.733,
+    "f": 2.667
+   },
+   "desloca": [0, 0.43],
+   "desiste_ate": 0.16,
+   "folga": {
+    "em_cima": 1,
+    "fundo": 0.45
+   },
+   "ancoras": [
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 0.22,
+     "ate": 0.54,
+     "ponto": [0.09, 1.01, 0]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "gancho",
+     "de": 0.38,
+     "ate": 1.025,
+     "ponto": [0.23, 2.5, 0]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "gancho",
+     "de": 0.38,
+     "ate": 0.838,
+     "ponto": [-0.23, 2.5, 0]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "parede",
+     "de": 0.442,
+     "ate": 0.68,
+     "ponto": [-0.1, 1.38, 0]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 0.484,
+     "ate": 0.567,
+     "ponto": [0.1, 1.01, 0]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 0.817,
+     "ate": 1.108,
+     "ponto": [0.11, 1.48, 0]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "parede",
+     "de": 1.004,
+     "ate": 1.212,
+     "ponto": [-0.11, 1.6, 0]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "palma",
+     "de": 1.025,
+     "ate": 1.836,
+     "ponto": [-0.1901, 2.5, 0.1301]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "palma",
+     "de": 1.233,
+     "ate": 1.753,
+     "ponto": [0.1901, 2.5, 0.1301]
+    }
+   ]
+  },
+  "parede_2": {
+   "alt": [2.8, 3.3],
+   "alt_do_clipe": 3.1,
+   "v": [4, 5.6],
+   "v_do_clipe": 4.7,
+   "v_na_saida": 0,
+   "sai": 1.17,
+   "comeca": {
+    "z": -1.528
+   },
+   "pe": "R",
+   "dur": {
+    "m": 4,
+    "f": 4
+   },
+   "desloca": [0, 0.43],
+   "desiste_ate": 0.16,
+   "folga": {
+    "em_cima": 1,
+    "fundo": 0.45
+   },
+   "ancoras": [
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 0.22,
+     "ate": 0.42,
+     "ponto": [0.08, 0.98, 0]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "parede",
+     "de": 0.45,
+     "ate": 0.78,
+     "ponto": [-0.08, 1.58, 0]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "gancho",
+     "de": 0.7,
+     "ate": 2.069,
+     "ponto": [0.23, 3.1, 0]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "gancho",
+     "de": 0.7,
+     "ate": 1.856,
+     "ponto": [-0.23, 3.1, 0]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "parede",
+     "de": 0.96,
+     "ate": 1.551,
+     "ponto": [-0.1, 1.8, 0]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 1.007,
+     "ate": 1.303,
+     "ponto": [0.1, 1.58, 0]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 1.833,
+     "ate": 2.163,
+     "ponto": [0.11, 2.08, 0]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "parede",
+     "de": 2.045,
+     "ate": 2.281,
+     "ponto": [-0.11, 2.2, 0]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "palma",
+     "de": 2.069,
+     "ate": 2.989,
+     "ponto": [-0.1901, 3.1, 0.1301]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "palma",
+     "de": 2.305,
+     "ate": 2.895,
+     "ponto": [0.1901, 3.1, 0.1301]
+    }
+   ]
+  },
+  "grade_mao": {
+   "alt": [0.8, 1.12],
+   "alt_do_clipe": 1.05,
+   "v": [2.4, 4.6],
+   "v_do_clipe": 3.4,
+   "v_na_saida": 2.8,
+   "sai": 0.86,
+   "comeca": {
+    "z": -1.121
+   },
+   "pe": "L",
+   "dur": {
+    "m": 1.133,
+    "f": 1.133
+   },
+   "desloca": [0, 1.98],
+   "desiste_ate": 0.15,
+   "folga": {
+    "depois": 2,
+    "larg_max": 0.12
+   },
+   "ancoras": [
+    {
+     "membro": "mao_e",
+     "tipo": "palma",
+     "de": 0.22,
+     "ate": 0.5,
+     "ponto": [0.1495, 1.052, 0.0621]
+    }
+   ]
+  },
+  "desce_pendurado": {
+   "alt": [1.9, 3.4],
+   "alt_do_clipe": 2.4,
+   "v": [0, 1.2],
+   "v_do_clipe": 0,
+   "v_na_saida": 0,
+   "sai": null,
+   "comeca": {
+    "z": 0.4,
+    "virado": 180
+   },
+   "pe": null,
+   "dur": {
+    "m": 3.867,
+    "f": 3.9
+   },
+   "desloca": [0, -0.45],
+   "desiste_ate": 0.3,
+   "folga": {
+    "atras": 0.6
+   },
+   "ancoras": [
+    {
+     "membro": "pe_e",
+     "tipo": "chao",
+     "de": 0,
+     "ate": 0.3,
+     "ponto": [-0.105, 2.4, 0.27]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "chao",
+     "de": 0,
+     "ate": 0.08,
+     "ponto": [0.105, 2.4, 0.27]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "chao",
+     "de": 0.46,
+     "ate": 0.86,
+     "ponto": [-0.13, 2.4, 0.33]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "chao",
+     "de": 0.66,
+     "ate": 1.2,
+     "ponto": [0.13, 2.4, 0.3]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "palma",
+     "de": 0.8,
+     "ate": 1.4,
+     "ponto": [0.2252, 2.4, 0.1837]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "palma",
+     "de": 0.86,
+     "ate": 1.56,
+     "ponto": [-0.2252, 2.4, 0.1837]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "parede",
+     "de": 1.36,
+     "ate": 1.82,
+     "ponto": [-0.1, 1.62, 0]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "gancho",
+     "de": 1.62,
+     "ate": 2.62,
+     "ponto": [0.23, 2.4, 0]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "gancho",
+     "de": 1.8,
+     "ate": 2.62,
+     "ponto": [-0.23, 2.4, 0]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 1.84,
+     "ate": 1.97,
+     "ponto": [0.1, 1.28, 0]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "chao",
+     "de": 2.983,
+     "ate": 3.323,
+     "ponto": [0.12, 0, -0.3]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "chao",
+     "de": 2.983,
+     "ate": 3.323,
+     "ponto": [-0.12, 0, -0.32]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "chao",
+     "de": 3.703,
+     "ate": 3.853,
+     "ponto": [0.12, 0, -0.3]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "chao",
+     "de": 3.703,
+     "ate": 3.853,
+     "ponto": [-0.12, 0, -0.32]
+    }
+   ]
+  },
+  "cai_agacha": {
+   "alt": [1.2, 2.4],
+   "alt_do_clipe": 1.8,
+   "v": [0, 2.6],
+   "v_do_clipe": 1.7,
+   "v_na_saida": 1.04,
+   "sai": 0.06,
+   "comeca": {
+    "z": -0.22
+   },
+   "pe": "L",
+   "dur": {
+    "m": 1.933,
+    "f": 1.933
+   },
+   "desloca": [0, 2.155],
+   "desiste_ate": 0.2,
+   "folga": {
+    "frente": 2.4
+   },
+   "ancoras": [
+    {
+     "membro": "pe_e",
+     "tipo": "chao",
+     "de": 0,
+     "ate": 0.2,
+     "ponto": [0.08, 1.8, -0.06]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "chao",
+     "de": 0.889,
+     "ate": 1.609,
+     "ponto": [0.13, 0, 1.5053]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "chao",
+     "de": 0.889,
+     "ate": 1.309,
+     "ponto": [-0.13, 0, 1.4053]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "palma",
+     "de": 1.009,
+     "ate": 1.189,
+     "ponto": [-0.2497, 0.002, 1.8743]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "chao",
+     "de": 1.649,
+     "ate": 1.929,
+     "ponto": [-0.09, 0, 1.9153]
+    }
+   ]
+  },
+  "rola": {
+   "alt": [2.4, 3.5],
+   "alt_do_clipe": 2.8,
+   "v": [2.4, 4.4],
+   "v_do_clipe": 3.3,
+   "v_na_saida": 1.13,
+   "sai": 0.06,
+   "comeca": {
+    "z": -0.284
+   },
+   "pe": "L",
+   "dur": {
+    "m": 2.767,
+    "f": 2.767
+   },
+   "desloca": [0, 6.846],
+   "desiste_ate": 0.15,
+   "folga": {
+    "frente": 6
+   },
+   "ancoras": [
+    {
+     "membro": "pe_e",
+     "tipo": "chao",
+     "de": 0,
+     "ate": 0.15,
+     "ponto": [0.08, 2.8, -0.06]
+    },
+    {
+     "membro": "pe_e",
+     "tipo": "chao",
+     "de": 0.914,
+     "ate": 1.004,
+     "ponto": [0.1707, 0, 3.5424]
+    },
+    {
+     "membro": "pe_d",
+     "tipo": "chao",
+     "de": 0.914,
+     "ate": 1.2306666666666668,
+     "ponto": [-0.1624, 0, 3.8424]
+    }
+   ]
+  }
+ }
+}

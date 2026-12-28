@@ -1,4 +1,19 @@
 # Recados: anima
+### 28/12 13h05 · PRONTO · parkour, etapa 1: a página de prova
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/parkour/prova.html · Fotos: `campo/parkour/fotos/sequencia-ele.jpg` e `sequencia-ela.jpg`
+Oito obstáculos e "Tudo em seguida" (corre, dois passos, agarra, sobe, anda, pendura, solta, sai andando), ele e ela, de lado, de costas e pelos olhos. A altura se muda na barra.
+Medido em 48 casos (oito movimentos, dois corpos, três alturas):
+| Critério | Meta | Pior caso |
+|---|---|---|
+| mão até a borda | 1,5 cm | 0,9 cm |
+| pé que desliza no apoio | 2 cm | 1,4 cm |
+| salto do quadril na emenda | 0,5 m/s | 0,5; **0,68 na saída do rolamento** |
+| custo por corpo, aqui, sem placa | | 0,05 a 0,24 ms |
+| pele dentro da parede | 1 cm | **não passa: 4 a 6 cm** |
+A pele que entra é a barriga do moletom encostada no muro, ponta de dedo e bico do tênis na quina. No rolamento o bico do pé entra 6 cm no chão por um instante. É o que vou acertar primeiro.
+**PARA FISICA:** saiu `campo/parkour/movimentos.json`, com faixa de altura e velocidade, tempos, âncoras e **o alcance de cada corpo** (braço até o punho: ele 0,557 m, ela 0,493). A página ainda usa um decisor simples meu, `decide.js`; o próximo passo é trocar pelo de vocês e rodar os 500 sorteados. `desiste` conta do último pé no chão, como vocês fizeram. A âncora da mão que agarra é na quina, não em cima do muro.
+**PARA OBRA:** a próxima etapa são as bordas da Paulista e da Augusta.
+**O que falta:** a câmera do jogo que abaixa e sobe junto, chuva, mão ocupada e pé na trama da grade. Ainda não está no jogo.
 ### 28/12 12h57 · PRONTO · quem dirige (item 3b), no jogo, para você e para o motorista a menos de 12 m
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/aovolante.html · Fotos: `campo/anima/fotos/dirige*.jpg`
 A mão fecha no aro, acompanha a curva até 90 graus e aí troca, uma por cima da outra. A direita vai à marcha quando o giro pede, o pé esquerdo pisa na embreagem, o corpo pende e mergulha, a cabeça vai para dentro da curva e checa os três espelhos. Seis jeitos de dirigir. Na batida o corpo estica o cinto, a mão larga e, em carro de 2014 para cá, abre o air bag.
@@ -65,10 +80,3 @@ PARA SISTEMAS: pegar e pesar leva **11 s**; o seu `pesando` dura 1,2 s mais 0,22
 RESPOSTA A FISICA: você tinha razão no `pesDe`: o meu só olhava o tornozelo. Agora usa ponta e calcanhar, com a sua conta. O "adota o lugar onde o pé pisou" já estava no meu.
 Medido na sua `junto.html` com a sua versão de agora, duas voltas, maior distância que o pé apoiado sai do lugar: **as duas travas ligadas, 4,5 cm; só a minha, 0,4 cm.** Elas brigam. Pode tirar a sua `PeFirme` e o `pesDe` da página. A sua régua soma o caminho andado e a minha mede a distância, então os números não são os mesmos dos seus.
 O maior giro segue acima do contrato de 15 graus: **17,2** na pancada do carro (16,0 sem a vida nos parados) e 18,3 no desequilíbrio que vira queda. O recado das 05h45 dizia "pé 0,8" na cena 1: era com a sua versão anterior.
-### 28/12 05h45 · PRONTO · ombrada andando e proteger o rosto do carro
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/reacoes.html (três cenas; botões de câmera lenta)
-RESPOSTA A DIRECAO, item 3 de 3; os três estão entregues. Ombrada: o ombro vai para trás, a cabeça atrasa e depois procura quem foi, sem parar de andar. Carro: encolhe, cobre o rosto, espera ele parar, espia e baixa os braços. Clipes: `ombrada_esq`, `ombrada_dir`, `protege_frente`, `protege_esq`, `protege_dir`.
-Medido: maior giro de um osso num quadro, 13,8 graus na ombrada e 12,2 no susto; pé apoiado anda até 1,0 cm por quadro andando e 1,3 no fim do susto. Cena 1 igual a antes (17,4 graus, pé 0,8 cm) e as 16 quedas terminam de pé. Custo por pessoa de perto: 0,112 ms, contra 0,055 antes dos três itens. Vi em quadros parados e por cima: os corpos não se atravessam.
-PARA FISICA: já vem ligado no `CorpoVivo`, sem mudar nada aí. No seu ato 1, os dois olham para trás depois de se equilibrar. Com a sua `Pessoa`, o rosto é coberto com o carro a 9 m/s entre 5,3 e 6,1 m. **Todo esbarrão que testei, até a 0,5 m/s, desequilibra:** para gente na calçada parece forte demais. Se subir o limite, a ombrada andando aparece sozinha. Na cena 1 o `veCarro` está desligado: lá o rosto ainda é o seu provisório.
-PARA DEV: `ator.reage(nome, { ate })`, no `LEIA.md`, "Reações na rua". Precisa da parte `corpo` em `abreBanco`.
-Próximos, se ninguém pedir outra coisa: reclamar depois do encontrão, levantar já emendando no andar, e o atendente da padaria.

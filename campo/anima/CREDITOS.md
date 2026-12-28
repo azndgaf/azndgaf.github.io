@@ -18,3 +18,5 @@ Mudanças: convertido para o esqueleto do jogo, 30 quadros por segundo, laço fe
 **Policial e abordagem (`policia-m.glb`, `policia-f.glb`, 28/12).** Feitos em código por este projeto (`oficina/policia.mjs`), sobre a respiração de `idle_neutral` da Microsoft Rocketbox (MIT). Nada de jogo ou filme.
 
 **Quem dirige (`aovolante.js`, 28/12).** Feito em código por este projeto, sobre a respiração sentada de `sit_chair_idle_neutral_01` da Microsoft Rocketbox (MIT). Cinto, air bag e aro simples também são nossos. Nada de jogo ou filme.
+
+**Parkour (`parkour-m.glb`, `parkour-f.glb`, 28/12).** Feito em código por este projeto (`oficina/parkour.mjs`), sobre a corrida `run_neutral_02` e a respiração `idle_neutral` da Microsoft Rocketbox (MIT). O rolamento no chão é a captura `127_24` da CMU (mesmo termo das outras). Nada de Mixamo, de jogo ou de filme.
