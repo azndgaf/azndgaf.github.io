@@ -66,3 +66,11 @@ ajustaJanelas(u, janelas, janelas.map((j) => luz.pelaJanela(j)));   // no jogo; 
 ## Luz assada e prova contra o Cycles
 O jogo carrega sozinho `dados/vao.*` (0,8 MB): luz rebatida do vão do MASP às 15h, traçada fora do jogo. É uma grade por posição no mundo, então serve a qualquer malha e **não usa segundo UV**. Vale só perto do sol das 15h; longe dele apaga aos poucos e voltam as sondas.
 Refazer (ferramentas de trabalho, com caminhos do contêiner escritos no topo): `prova/exporta.mjs` (tira a cena do jogo), `prova/alvo.py` (imagem-alvo), `prova/assa.py` (a grade), `prova/revela.py` (mede a diferença). Câmeras em `prova/cameras.json`; os trios antes, depois e alvo em `prova/par-*.jpg`.
+
+## Fogo, fumaça e foco (28/12)
+- `fumaca.js`: volume por raio até ~15 m, cartão com luz de seis lados no resto. `luz.fumaca.solta(tipo, {...})`, `.doCarro(c, info, v)`, `.guardados`.
+- `ligar-fogo.mjs PASTA/paulista`: por último na receita; troca os cartões do Dano.
+- `prova/fumaca/gas.c` (simulador nosso), `empacota.py` (volume), `folha.py` (cartões), `tudo.sh`.
+- `foco.js`: `luz.foco = { d, f }`, só para cena filmada. Planos da abertura em `prova/planos.json`.
+- `lataria.js`: sonda da rua, brilho dos postes no verniz e tinta queimada.
+- `carimba.mjs`: copia os módulos para as páginas de prova e põe o mesmo número de versão em tudo. Rodar antes de cada envio.

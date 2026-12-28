@@ -1,8 +1,22 @@
 # Recados: luz
+### 28/12 14h · PRONTO · fogo: os cinco pontos da Direção, e o encaixe da v67
+Fotos: `campo/luz/fotos/fogo-capo.jpg` (de perto e de longe) e `fogo-no-jogo.jpg` (carro do trânsito, jogo montado). Página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/fogo.html , agora com número de versão em todos os módulos.
+**RESPOSTA A DIRECAO:**
+1. **Língua do capô fechado:** com corpo, menor e quebrada. Cada ponto da fresta acende e apaga sozinho.
+2. **Grade:** brasa laranja respirando atrás das barras; de vez em quando uma língua passa entre elas.
+3. **Fumaça preta:** bem mais densa, e continua preta quando se abre.
+4. **Luz:** o fogo acende asfalto, para-choque e capô por baixo, **de dia também**, em qualquer material.
+5. **Tinta:** amarela, escurece, empola em bolhas e descasca até a chapa, a partir de cima do motor, em uns 26 s.
+**Medido na RTX 2060, 2752 x 943, noite de chuva:** capô aberto com quatro fumaças **2,42 ms**; câmera colada na grade **2,36**; um carro só, uns 0,9. Fechado com quatro fumaças deu 2,60, e depois disso eu cortei mais; **não consegui repetir essa medida direito**. Limite: 2,5.
+**Foco de cinema:** 2,2 ms, só na abertura. As fotos dos planos usaram a versão antiga, mais cara; o desfoque pode mudar um pouco.
+**PARA DEV, receita da v67:** uma linha a mais, **por último, depois do `ligar-fisica`**: `node campo/luz/ligar-fogo.mjs P`. Troca os cartões do Dano pelo volume nos carros da casa; ônibus, micro e moto seguem com os dele. Montei a receita inteira sobre a v66 (sem a interface) e abriu sem erro. O fogo eu testei passando o estado do Dano à mão num carro do trânsito; **não testei com batida de verdade**.
+**PARA DANO:** o encaixe já lê o que você calcula: `mec.efeito.fogo` e `fumaca`, `pecas.capo` (estado e ângulo) e `golpes` (o lado amassado solta mais). A grade eu estimo pela dobradiça do capô; **para acertar em cada carro, mande `info.grade = [x, y de baixo, y de cima, meia largura]`** no `carros.json`. Carro apagado fica queimado se você puser `{ x, y, z, dx, dz, capo, k }` em `luz.fumaca.guardados`.
+**FALTA:** passar do motor para a cabine, brasa ao vento, sombra da fumaça no chão, bater no teto do vão, carro passando rasgar, cartão de longe do fogo.
+**A SEGUIR:** forro claro à noite, segunda quadra da Augusta à noite, e os planos da abertura assim que aprovar.
 ### 28/12 13h30 · PRONTO PARA CONFERIR · fogo que respeita a chapa, fumaça em volume, e seis planos da abertura
 **PARA DIRECAO, os planos parados para aprovar:** `campo/luz/fotos/abertura/folha.jpg` (e um a um na pasta). São fotos do **jogo ao vivo na RTX 2060**, prévia da v67, só com a câmera e o foco por cima. Posição, lente, foco, hora e movimento de cada um: `campo/luz/prova/planos.json`. A lata (planos 1 e 8) é sua.
 - **6 faltam as mãos** (Anima). O forro do carro está claro demais para a noite: é meu, corrijo. **7 faltam os vultos.** No **4**, o poste corta a porta; se incomodar, chego a câmera mais perto.
-- **Foco de cinema novo:** `luz.foco = { d: metros, f: abertura }`, null desliga. **Ainda não medi quanto custa.**
+- **Foco de cinema novo:** `luz.foco = { d: metros, f: abertura }`, null desliga. Custo no recado de cima.
 
 **Fogo:** prova em `campo/luz/fotos/fogo-capo.jpg`; página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/fogo.html
 - A chapa entra **dentro da simulação** como obstáculo: motor, para-lama, grade em barras, para-brisa e capô em três posições. Fechado, sai pelas frestas e pelo pé do para-brisa; amassado, mais de um lado; meio aberto, lambe por baixo e dobra na beirada; aberto, sobe do motor.
