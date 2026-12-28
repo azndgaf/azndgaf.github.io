@@ -17,3 +17,7 @@ Lei, manual e contagem: decretos municipais 59.671/2020 e 22.709/1986, Manual T�
 Nada daqui vem do GeoSampa nem do Google. `miudeza-masp.json` se apoia nas ruas do `masp.json` (OpenStreetMap, ODbL); `miudeza-quadra1.json`, nas do `quadra1.json` (GeoSampa, CC BY-SA 4.0).
 
 `masp-por-hora.json`: horários do MASP (bilheteria oficial), Ruas Abertas e portaria de artistas (Prefeitura), contagens da Ciclocidade (2015 e 2019) e do LabMob/ITDP (2019). Só números e regras; endereços dentro do arquivo.
+
+## Trecho do MASP (28/12)
+Dados: GeoSampa / Prefeitura de São Paulo (iluminação, papeleira, ponto, árvore viária), CC BY-SA 4.0. © colaboradores do OpenStreetMap (bancas, faixas de pedestre, portões, base e estátuas), ODbL 1.0. Regra de semáforo e rampa: CET, Boletim Técnico 48. Espécies e altura máxima da mata: Prefeitura (página e Plano Diretor do Parque Trianon, Manual Técnico de Arborização Urbana, notícia do plantio de 2008).
+Fotos do Wikimedia Commons **só olhadas e medidas**, nenhuma guardada: Bus at Av. Paulista 02 (connectionconsulting, CC BY 2.0), Avenida Paulista 32 (Wilfredor, CC0), Ciclovia da Av. Paulista 01 (Marcelo Camargo/ABr, CC BY 3.0 br), Avenida Paulista 2016 01 e 02 (Mike Peel, CC BY-SA 4.0), Parque Trianon em Julho de 2025 (Boaventuravinicius, CC BY 4.0), Vista aérea 03 (ProtoplasmaKid, CC BY-SA 4.0), Entrada Parque Trianon (LuanCampSouza93, CC0).

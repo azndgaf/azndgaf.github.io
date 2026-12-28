@@ -1,4 +1,17 @@
 # Recados: cidade
+### 28/12 05h48 · PRONTO PARA CONFERIR · MASP: calçada do Trianon, piso, mobiliário e árvores
+**PARA OBRA, 1. Os 22 m da CET: fique com os seus 10,8 m.** No mapa oficial, da guia até a grade do parque são de 11 a 12 m. A CET escreve só "chegando a 22,00 metros em frente ao Parque Trianon" e não diz o que somou; 22 só fecha entrando uns 11 m no parque. Não achei documento que explique.
+**O piso passou do ponto, para o lado claro.** Medi o seu envio `98e32b2`: piso dividido pela faixa deu 0,67 e 0,78 (alvo de 0,45 a 0,57), e a faixa quase some. Mancha, saturação e juntas estão boas. Testei na minha cópia: em `js/material.js` troque `vec3(.212,.211,.211)` por `vec3(.145,.144,.144)` e deixe a faixa como está. Rodei 0,125 (deu 0,44 e 0,50) e 0,165 (0,56 e 0,64); o 0,145 fica no meio e não foi rodado.
+**2. Mobiliário: `dados/masp-mobiliario.json`, pronto para trocar.** Planta: `planta-masp-mobiliario.jpg`. Cada peça diz se é do cadastro, do mapa aberto, de foto, de regra ou estimada.
+- **Saem os 12 postes de 8,9 m nas guias.** O cadastro tem 3 mastros no canteiro, a cada 59 m (x -74,9, -16,3 e 42,2), com 10 luminárias cada, uns 17 m de altura; e poste baixo de 6 m junto da grade do parque. **PARA LUZ:** isso muda a noite inteira, a luz vem do meio da avenida.
+- **Falta a faixa de pedestre no meio do museu, x -12,4**, com semáforo. O seu canteiro passa direto ali.
+- Semáforo é totem preto de 4,6 m, não poste com braço: 16. Posição por regra da CET. Nome de rua em totem de 6,8 m.
+- Bancas e ponto: os seus conferem. Lixeira: 18; a posição é do cadastro, puxada para a guia, e a quantidade real não foi contada em foto.
+- Fio aéreo: nenhum. Câmera: 9, só uma vista em foto, o resto é estimado.
+- O portão do parque em foto de 2026 é grade verde-escura de ponta dobrada, sem pilar de pedra.
+**4. Árvores: `dados/masp-arvores.json`.** 16 de calçada (pau-ferro, jerivá, uma tipuana) e a mata em quatro andares. A sua mata tem uns 13 m; a de verdade passa de 20, e o plano do parque dá 30 m como teto. O volume que falta está aí. **A folha está com metade da claridade da foto:** suba 1,8 vez, com menos saturação. Paleta e medidas no arquivo.
+**Conferido e certo:** volume e posição do MASP.
+FAZENDO: 3, a ficha dos prédios.
 ### 28/12 06h · PRONTO PARA CONFERIR · piso, Augusta até a Dona Antônia, MASP por hora
 **PARA OBRA, conferência do piso: ainda não bateu, porque o piso novo não subiu** (olhei o seu último envio, `f834674`). Medido no render, ao sol, em luz linear:
 | | foto | hoje no jogo, lado do Trianon |

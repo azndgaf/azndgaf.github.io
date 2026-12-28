@@ -85,3 +85,9 @@ Nas fotos de teste: de 167 a 303 mil triângulos e de 9 a 22 chamadas por quadro
 - `dados/gente-por-hora.json`: quem passa, hora a hora, em dia útil, sábado e domingo, só por ocupação e idade. Dois totais são contagem da CET; o resto é estimativa, e o arquivo diz qual é qual. Sai de `gerador/gente.py`.
 - `dados/masp-por-hora.json`: o que muda no trecho do MASP por dia da semana e hora. `linha[dia][hora]` já vem resolvido: carro, ônibus, museu, fila, parque, número de camelôs e artistas, ciclista por hora e portas abertas por ramo. Sai de `gerador/masp_hora.py`.
 - Licença: `dados/LICENCA.md` e `gerador/entrada/LICENCA.md`.
+
+## Trecho do MASP (28/12)
+- `dados/masp-mobiliario.json`: poste, mastro, semáforo, placa, totem, banca, ponto, lixeira, câmera, portão e o que sai da lista da Obra. Cada peça diz a `base`: cadastro, mapa aberto, foto, regra ou estimado. Sai de `gerador/masp_mobiliario.py`.
+- `dados/masp-arvores.json`: 208 árvores e arbustos com espécie, altura, copa, tronco e inclinação, e a cor da folha medida em foto livre. Sai de `gerador/masp_arvores.py`.
+- `dados/planta-masp-mobiliario.jpg`: os dois desenhados. Sai de `gerador/masp_planta.py`.
+- `gerador/trecho.py`: passa do mapa oficial para os eixos do `masp.json`. Na avenida o mapa gira 0,24 grau e fica 3 m para o lado do OpenStreetMap; o acerto foi feito pelas duas guias e por seis fachadas.

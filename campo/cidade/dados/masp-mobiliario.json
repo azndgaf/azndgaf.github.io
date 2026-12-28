@@ -1,0 +1,1311 @@
+{
+ "formato": "mobilia-1",
+ "trecho": [
+  -112,
+  75
+ ],
+ "eixos": "os do campo/obra/dados/masp.json; giro em graus, 0 olha para +z",
+ "licenca": "Postes, ponto e lixeiras: GeoSampa / Prefeitura de São Paulo, CC BY-SA 4.0. Bancas, faixas, portões, base e estátuas: © colaboradores do OpenStreetMap, ODbL. Regras de semáforo: CET, Boletim Técnico 48.",
+ "como_usar": "tire do masp.json toda peça com x entre -112 e 75 dos tipos em `sai` e ponha `pecas`. Árvore vem em masp-arvores.json. Fora desse x, nada muda.",
+ "base": {
+  "cadastro": "posição oficial, erro de 1 a 3 m",
+  "mapa aberto": "OpenStreetMap",
+  "foto": "visto em foto livre, posição aproximada",
+  "regra": "norma da CET aplicada; não é posição medida",
+  "estimado": "criação plausível, sem fonte de posição"
+ },
+ "sai": {
+  "poste": 12,
+  "banca": 3,
+  "ponto": 1,
+  "lixeira": 7,
+  "semaforo_ped": 2,
+  "placa": 2,
+  "bicicleta": 12
+ },
+ "pecas": [
+  {
+   "tipo": "poste_parque",
+   "x": 59.31,
+   "z": -45.01,
+   "giro": 0,
+   "altura": 4,
+   "luminarias": 1,
+   "desenho": "ornamental do parque, globo leitoso",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "mastro",
+   "x": 42.22,
+   "z": 0.0,
+   "giro": 0,
+   "altura": 17,
+   "coroa": 15.7,
+   "luminarias": 10,
+   "luz": "LED branca, 5 para cada pista",
+   "desenho": "três tubos de aço finos juntos no pé, que abrem de leve para cima; pé de aço liso até 3 m; coroa de refletores retangulares e um anel menor 2 m abaixo",
+   "placas": [
+    {
+     "qual": "velocidade_50",
+     "y": 2.9
+    },
+    {
+     "qual": "proibido_estacionar",
+     "y": 2.35
+    }
+   ],
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": 46.15,
+   "z": -16.86,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": 74.06,
+   "z": -18.93,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": 61.03,
+   "z": -17.18,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": 51.6,
+   "z": 52.91,
+   "giro": 90,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": 51.6,
+   "z": 30.71,
+   "giro": 90,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste_parque",
+   "x": 17.12,
+   "z": -46.55,
+   "giro": 0,
+   "altura": 4,
+   "luminarias": 2,
+   "desenho": "ornamental do parque, globo leitoso",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste_parque",
+   "x": -3.51,
+   "z": -45.85,
+   "giro": 0,
+   "altura": 4,
+   "luminarias": 2,
+   "desenho": "ornamental do parque, globo leitoso",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste_parque",
+   "x": -14.92,
+   "z": -58.05,
+   "giro": 0,
+   "altura": 4,
+   "luminarias": 2,
+   "desenho": "ornamental do parque, globo leitoso",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste_parque",
+   "x": 43.7,
+   "z": -39.55,
+   "giro": 0,
+   "altura": 4,
+   "luminarias": 1,
+   "desenho": "ornamental do parque, globo leitoso",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -30.44,
+   "z": -32.49,
+   "giro": 90,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "mastro",
+   "x": -16.27,
+   "z": 0.0,
+   "giro": 0,
+   "altura": 17,
+   "coroa": 15.7,
+   "luminarias": 10,
+   "luz": "LED branca, 5 para cada pista",
+   "desenho": "três tubos de aço finos juntos no pé, que abrem de leve para cima; pé de aço liso até 3 m; coroa de refletores retangulares e um anel menor 2 m abaixo",
+   "placas": [
+    {
+     "qual": "velocidade_50",
+     "y": 2.9
+    },
+    {
+     "qual": "proibido_estacionar",
+     "y": 2.35
+    }
+   ],
+   "base": "cadastro"
+  },
+  {
+   "tipo": "mastro",
+   "x": -74.92,
+   "z": 0.0,
+   "giro": 0,
+   "altura": 17,
+   "coroa": 15.7,
+   "luminarias": 10,
+   "luz": "LED branca, 5 para cada pista",
+   "desenho": "três tubos de aço finos juntos no pé, que abrem de leve para cima; pé de aço liso até 3 m; coroa de refletores retangulares e um anel menor 2 m abaixo",
+   "placas": [
+    {
+     "qual": "velocidade_50",
+     "y": 2.9
+    },
+    {
+     "qual": "proibido_estacionar",
+     "y": 2.35
+    }
+   ],
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -45.61,
+   "z": -40.03,
+   "giro": 90,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -59.6,
+   "z": -24.0,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre, claro, junto da grade do parque",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -59.6,
+   "z": 52.26,
+   "giro": 270,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -30.0,
+   "z": -24.0,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre, claro, junto da grade do parque",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -28.43,
+   "z": -33.24,
+   "giro": 90,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -59.6,
+   "z": -50.52,
+   "giro": 270,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -24.67,
+   "z": -24.0,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre, claro, junto da grade do parque",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -43.04,
+   "z": -16.77,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -16.7,
+   "z": -28.12,
+   "giro": 90,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -8.95,
+   "z": -24.0,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre, claro, junto da grade do parque",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": 7.16,
+   "z": -24.0,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre, claro, junto da grade do parque",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": 37.08,
+   "z": -24.0,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre, claro, junto da grade do parque",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": 22.52,
+   "z": -24.0,
+   "giro": 180,
+   "so_luz": true,
+   "altura": 6,
+   "luminarias": 1,
+   "desenho": "poste baixo de pedestre, claro, junto da grade do parque",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "poste",
+   "x": -59.6,
+   "z": 29.7,
+   "giro": 270,
+   "so_luz": true,
+   "altura": 8.9,
+   "luminarias": 1,
+   "desenho": "braço da travessa",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -38.6,
+   "z": 14.35,
+   "giro": 270,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "museu-leste",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -44.4,
+   "z": -14.35,
+   "giro": 90,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "museu-leste",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -38.6,
+   "z": 0.55,
+   "giro": 270,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "museu-leste",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -44.4,
+   "z": -0.55,
+   "giro": 90,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "museu-leste",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -60.6,
+   "z": 14.35,
+   "giro": 270,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "museu-oeste",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -66.4,
+   "z": -14.35,
+   "giro": 90,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "museu-oeste",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -60.6,
+   "z": 0.55,
+   "giro": 270,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "museu-oeste",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -66.4,
+   "z": -0.55,
+   "giro": 90,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "museu-oeste",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -9.5,
+   "z": 14.35,
+   "giro": 270,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "meio-do-museu",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -15.3,
+   "z": -14.35,
+   "giro": 90,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "meio-do-museu",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -9.5,
+   "z": 0.55,
+   "giro": 270,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "meio-do-museu",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -15.3,
+   "z": -0.55,
+   "giro": 90,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "meio-do-museu",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -103.5,
+   "z": 14.35,
+   "giro": 270,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "nº 1460",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -109.3,
+   "z": -14.35,
+   "giro": 90,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "nº 1460",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -103.5,
+   "z": 0.55,
+   "giro": 270,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "nº 1460",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_semaforo",
+   "x": -109.3,
+   "z": -0.55,
+   "giro": 90,
+   "altura": 4.6,
+   "secao": [
+    0.45,
+    0.25
+   ],
+   "focos": [
+    "veiculo",
+    "pedestre"
+   ],
+   "cor": "preto fosco",
+   "travessia": "nº 1460",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_rua",
+   "x": -66.8,
+   "z": 14.5,
+   "giro": 270,
+   "altura": 6.8,
+   "secao": [
+    0.55,
+    0.25
+   ],
+   "texto": "R. Prof. Otávio Mendes",
+   "cor": "preto, letra branca na vertical, lida de baixo para cima",
+   "base": "foto"
+  },
+  {
+   "tipo": "totem_rua",
+   "x": -70.5,
+   "z": 0.5,
+   "giro": 270,
+   "altura": 6.8,
+   "secao": [
+    0.55,
+    0.25
+   ],
+   "texto": "R. Peixoto Gomide",
+   "seta": "para cima: é a próxima rua",
+   "placas": [
+    {
+     "qual": "proibido_retornar",
+     "y": 2.9
+    },
+    {
+     "qual": "ciclista",
+     "y": 2.3
+    }
+   ],
+   "base": "foto"
+  },
+  {
+   "tipo": "totem_rua",
+   "x": -36.0,
+   "z": -14.5,
+   "giro": 90,
+   "altura": 6.8,
+   "secao": [
+    0.55,
+    0.25
+   ],
+   "texto": "R. Casa Branca",
+   "base": "regra"
+  },
+  {
+   "tipo": "totem_rua",
+   "x": 36.5,
+   "z": 14.5,
+   "giro": 270,
+   "altura": 6.8,
+   "secao": [
+    0.55,
+    0.25
+   ],
+   "texto": "R. Plínio Figueiredo",
+   "base": "regra"
+  },
+  {
+   "tipo": "placa",
+   "x": 8.0,
+   "z": 14.45,
+   "giro": 180,
+   "qual": "faixa_onibus",
+   "altura": 2.9,
+   "base": "regra"
+  },
+  {
+   "tipo": "placa",
+   "x": 62.0,
+   "z": -14.45,
+   "giro": 0,
+   "qual": "faixa_onibus",
+   "altura": 2.9,
+   "base": "regra"
+  },
+  {
+   "tipo": "placa",
+   "x": -88.0,
+   "z": 14.45,
+   "giro": 180,
+   "qual": "proibido_estacionar",
+   "altura": 2.9,
+   "base": "regra"
+  },
+  {
+   "tipo": "placa",
+   "x": 24.0,
+   "z": -14.45,
+   "giro": 0,
+   "qual": "proibido_estacionar",
+   "altura": 2.9,
+   "base": "regra"
+  },
+  {
+   "tipo": "placa",
+   "x": 34.6,
+   "z": 15.2,
+   "giro": 0,
+   "qual": "museu",
+   "altura": 2.6,
+   "desenho": "placa marrom de ponto turístico, fundo marrom e letra branca",
+   "base": "regra"
+  },
+  {
+   "tipo": "banca",
+   "x": 59.2,
+   "z": 17.7,
+   "giro": 180,
+   "tam": [
+    5,
+    2.4,
+    2.8
+   ],
+   "cor": "cinza e aço (regra da Prefeitura)",
+   "onde": "nº 1636",
+   "base": "mapa aberto"
+  },
+  {
+   "tipo": "banca",
+   "x": -79.7,
+   "z": 17.7,
+   "giro": 180,
+   "tam": [
+    5,
+    2.4,
+    2.8
+   ],
+   "cor": "cinza e aço (regra da Prefeitura)",
+   "onde": "nº 1510",
+   "base": "mapa aberto"
+  },
+  {
+   "tipo": "banca",
+   "x": -32.5,
+   "z": -16.7,
+   "giro": 0,
+   "tam": [
+    5,
+    2.4,
+    2.8
+   ],
+   "cor": "cinza e aço (regra da Prefeitura)",
+   "onde": "parque, canto do museu",
+   "base": "mapa aberto"
+  },
+  {
+   "tipo": "ponto",
+   "x": 38.5,
+   "z": -15.0,
+   "giro": 0,
+   "placas": [
+    {
+     "qual": "ponto_onibus",
+     "nome": "Plínio Figueiredo",
+     "numero": 1578
+    }
+   ],
+   "nota": "o cadastro dá x 43,6 e o mapa aberto 33,7: a posição da Obra fica no meio e pode ficar",
+   "base": "cadastro"
+  },
+  {
+   "tipo": "base_policia",
+   "x": -14.8,
+   "z": -21.3,
+   "giro": 0,
+   "tam": [
+    3,
+    2.2,
+    2.7
+   ],
+   "desenho": "cabine de base comunitária, branca com faixa, vidro nos quatro lados",
+   "base": "mapa aberto"
+  },
+  {
+   "tipo": "estatua",
+   "x": -3.9,
+   "z": -15.9,
+   "giro": 0,
+   "altura": 4.5,
+   "desenho": "figura de pedra em pedestal de granito. Forma nossa: não copiar a obra real",
+   "base": "mapa aberto"
+  },
+  {
+   "tipo": "estatua",
+   "x": -2.9,
+   "z": -21.1,
+   "giro": 0,
+   "altura": 2.2,
+   "desenho": "peça pequena de metal, forma nossa",
+   "base": "mapa aberto"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -100.27,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -92.73,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -83.48,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -74.34,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -31.66,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -23.85,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -7.79,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": 14.39,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": 21.87,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": 37.67,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": 53.76,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": 62.47,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": 74.46,
+   "z": 14.5,
+   "giro": 180,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -101.76,
+   "z": -14.5,
+   "giro": 0,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -92.92,
+   "z": -14.5,
+   "giro": 0,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -37.58,
+   "z": -14.5,
+   "giro": 0,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": -27.74,
+   "z": -14.5,
+   "giro": 0,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "lixeira",
+   "x": 52.1,
+   "z": -14.5,
+   "giro": 0,
+   "base": "cadastro puxado para a guia"
+  },
+  {
+   "tipo": "camera",
+   "x": -16.3,
+   "z": 0,
+   "y": 7,
+   "giro": 0,
+   "onde": "no mastro do canteiro, giratória",
+   "base": "estimado"
+  },
+  {
+   "tipo": "camera",
+   "x": -38.6,
+   "z": -14.35,
+   "y": 4.9,
+   "giro": 90,
+   "onde": "no topo do totem, fixa",
+   "base": "estimado"
+  },
+  {
+   "tipo": "camera",
+   "x": -37.0,
+   "z": -27.5,
+   "y": 3.8,
+   "giro": 0,
+   "onde": "no poste depois do portão do parque, com caixa cinza",
+   "base": "foto"
+  },
+  {
+   "tipo": "camera",
+   "x": -14.8,
+   "z": -21.3,
+   "y": 3.1,
+   "giro": 0,
+   "onde": "na base da polícia",
+   "base": "estimado"
+  },
+  {
+   "tipo": "camera",
+   "x": -32,
+   "z": 18.2,
+   "y": 7.7,
+   "giro": 0,
+   "onde": "na quina do forro do museu",
+   "base": "estimado"
+  },
+  {
+   "tipo": "camera",
+   "x": 32,
+   "z": 18.2,
+   "y": 7.7,
+   "giro": 0,
+   "onde": "na quina do forro do museu",
+   "base": "estimado"
+  },
+  {
+   "tipo": "camera",
+   "x": 68,
+   "z": 25,
+   "y": 4.2,
+   "giro": 180,
+   "onde": "na portaria do 1636",
+   "base": "estimado"
+  },
+  {
+   "tipo": "camera",
+   "x": -68,
+   "z": 26,
+   "y": 4.2,
+   "giro": 180,
+   "onde": "na portaria do 1510",
+   "base": "estimado"
+  },
+  {
+   "tipo": "camera",
+   "x": -90,
+   "z": 25,
+   "y": 3.6,
+   "giro": 180,
+   "onde": "na loja do 1490",
+   "base": "estimado"
+  },
+  {
+   "tipo": "hidrante",
+   "x": 27,
+   "z": 15,
+   "giro": 0,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "hidrante",
+   "x": -84,
+   "z": -15,
+   "giro": 0,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "caixa_eletrica",
+   "x": 52,
+   "z": 22.8,
+   "giro": 180,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "caixa_eletrica",
+   "x": -42,
+   "z": -22.6,
+   "giro": 0,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "orelhao",
+   "x": 72.5,
+   "z": 17.5,
+   "giro": 180,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "relogio",
+   "x": -26,
+   "z": -14.9,
+   "giro": 90,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "paraciclo",
+   "x": 6,
+   "z": 22.4,
+   "giro": 0,
+   "n": 5,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "camelo",
+   "x": -102.59,
+   "z": 17.66,
+   "giro": 180,
+   "vende": "agua",
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "camelo",
+   "x": 12.93,
+   "z": 15.68,
+   "giro": 180,
+   "vende": "mesa",
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "camelo",
+   "x": -70.54,
+   "z": 17.69,
+   "giro": 180,
+   "vende": "agua",
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "camelo",
+   "x": -14.61,
+   "z": 16.62,
+   "giro": 180,
+   "vende": "agua",
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "camelo",
+   "x": 59.77,
+   "z": -17.35,
+   "giro": 0,
+   "vende": "mesa",
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "camelo",
+   "x": 48.02,
+   "z": -16.48,
+   "giro": 0,
+   "vende": "mesa",
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "camelo",
+   "x": 25.32,
+   "z": -15.46,
+   "giro": 0,
+   "vende": "livro",
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": 5.15,
+   "z": 22.46,
+   "giro": 90,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": 6.95,
+   "z": 22.36,
+   "giro": -92,
+   "base": "da Obra, fica"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": 46.15,
+   "z": -17.26,
+   "giro": 0,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": 74.06,
+   "z": -19.33,
+   "giro": 180,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": 61.03,
+   "z": -17.58,
+   "giro": 0,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": -59.6,
+   "z": -23.58,
+   "giro": 180,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": -30.0,
+   "z": -23.58,
+   "giro": 0,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": -24.67,
+   "z": -23.58,
+   "giro": 180,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": -43.04,
+   "z": -17.17,
+   "giro": 0,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": -8.95,
+   "z": -23.58,
+   "giro": 180,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": 7.16,
+   "z": -23.58,
+   "giro": 0,
+   "base": "miudeza, novo lugar"
+  },
+  {
+   "tipo": "bicicleta",
+   "x": 37.08,
+   "z": -23.58,
+   "giro": 180,
+   "base": "miudeza, novo lugar"
+  }
+ ],
+ "faixas": [
+  {
+   "id": "museu-leste",
+   "x": -41.5,
+   "larg": 4,
+   "semaforo": true,
+   "base": "desenho da Obra"
+  },
+  {
+   "id": "museu-oeste",
+   "x": -63.5,
+   "larg": 4,
+   "semaforo": true,
+   "base": "desenho da Obra"
+  },
+  {
+   "id": "meio-do-museu",
+   "x": -12.4,
+   "larg": 4,
+   "semaforo": true,
+   "base": "mapa aberto",
+   "falta": "o canteiro da Obra passa direto aqui: abrir 5 m, com piso rebaixado"
+  },
+  {
+   "id": "nº 1460",
+   "x": -106.4,
+   "larg": 4,
+   "semaforo": true,
+   "base": "mapa aberto",
+   "falta": "fica no limite do recorte"
+  }
+ ],
+ "portoes_do_parque": {
+  "itens": [
+   {
+    "x": 59.0,
+    "z": -24.6
+   },
+   {
+    "x": 15.5,
+    "z": -24.6
+   },
+   {
+    "x": -34.0,
+    "z": -24.6
+   }
+  ],
+  "larg": 6,
+  "base": "mapa aberto",
+  "desenho": "grade de ferro verde-escura, barra vertical a cada 11 cm, 2,6 m, ponta dobrada para fora. A foto de 2026 não mostra pilar de pedra nem mureta junto ao portão"
+ },
+ "canteiro": {
+  "ciclovia": "vermelha nos dois sentidos",
+  "gradil": "tubo preto, 1,10 m, dois travessões, montante a cada 2 m, nas duas bordas; para nas faixas",
+  "fonte": "foto de 2015 e 2016"
+ },
+ "fio": {
+  "aereo": 0,
+  "nota": "a Paulista não tem fio aéreo no trecho: tudo enterrado. Faixa de pano e fio de decoração só em evento"
+ },
+ "lixeiras_no_cadastro": {
+  "pontos": 50,
+  "nota": "o cadastro geocodifica por endereço e empilha pontos; a quantidade na rua é menor que a do cadastro e não foi contada em foto"
+ }
+}
