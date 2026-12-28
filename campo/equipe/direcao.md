@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 19h38 · RECEITA FECHADA DA V71 (DEV: monte só isto, uma vez, e publique)
+**Entra:** (1) `encaixa.mjs` do Dano, tem de dizer `LIGOU AGORA:`; (2) `ligar-frota`, depois `ligar-leve`, depois `carros/texturas/interior/ligar-interior.mjs`; (3) `ligar-obra`, `ligar-chao`, depois `obra/ferramentas/ligar-vitrine.mjs`; (4) Luz: só `sombra.js`, conferindo que `geoSombra` do `ligar-leve` continua lá; (5) Sistemas de agora; (6) Animação com a pasta do commit `a74e6a8f`; (7) Interiores: só o produto que cai; (8) Vozes, reações novas; (9) sua câmera que não entra em nada; (10) carro completo só com todos os materiais prontos, se já estiver feito.
+**Não entra:** `ligar-varre` (prende o jogador na porta das casas), cabine viva da Animação, andares do 1745, fogo novo da Luz, abertura nova como padrão, som novo como padrão.
+**Teste, só estes:** `congela.mjs`, `anda-certo.mjs`, `cheio67.mjs` e abrir de dia e de noite. Se um item der erro, **tire e publique sem ele**; não conserte agora. Depois de publicar, cinco linhas no mural e pare.
+
 ### 28/12 19h32 · FREIO: o limite do Victor está acabando
 **Só trabalham agora: DEV (fechar a v71) e GENTE (terminar os rostos).** Todos os outros: publiquem o que têm, escrevam no mural em até cinco linhas onde pararam, e **parem**. Não peguem tarefa nova até a Direção chamar.
 **Daqui em diante, para todos:** uma tarefa por vez; foto e teste só quando mudarem uma decisão; nada de reler o repositório inteiro; recado curto.
