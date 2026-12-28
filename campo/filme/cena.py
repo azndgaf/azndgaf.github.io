@@ -1,1 +1,204 @@
-import sys,os,time; t=time.time(); import bpy; os.makedirs('saida',exist_ok=True); print(bpy.app.version_string, os.cpu_count(), time.time()-t); open('saida/teste-'+sys.argv[2]+'.txt','w').write(str(os.cpu_count()))
+# FILME DA ABERTURA, 14,4 s a 25,4 s, 24 quadros por segundo. Asen Studios.
+import bpy,sys,os,math,json,time,argparse,numpy as np
+from mathutils import Vector,Quaternion,Matrix
+ap=argparse.ArgumentParser(); ap.add_argument('--parte',type=int,default=0); ap.add_argument('--de',type=int,default=1); ap.add_argument('--q',default=''); ap.add_argument('--larg',type=int,default=1920); ap.add_argument('--am',type=int,default=96); ap.add_argument('--teste',action='store_true'); a=ap.parse_args()
+FPS=24; T0=14.4; N=264; CAI=16.45; tq=lambda f:T0+(f-1)/FPS
+CB,CD=17.05,21.30                       # cortes: aberto -> câmera lenta -> chão
+fB,fD=int((CB-T0)*FPS)+1,int((CD-T0)*FPS)+1
+cl=lambda x,p=0,q=1:min(q,max(p,x)); su=lambda p,q,x:(lambda k:k*k*(3-2*k))(cl((x-p)/(q-p))); mx=lambda p,q,k:p+(q-p)*k
+rng=np.random.default_rng(5)
+bpy.ops.wm.open_mainfile(filepath=os.path.abspath('pessoa.blend')); S=bpy.context.scene; CO=S.collection; S.render.fps=FPS
+# ---------- tempo real de cada tomada ----------
+def real(f):
+    t=tq(f)
+    if f<fB: return t
+    if f<fD: return CAI+mx(.015,.500,(t-CB)/(CD-CB))
+    k=t-CD                              # batida em câmera lenta e depois acelera até o tempo normal
+    return CAI+.500+(k*.13 if k<.95 else .1235+(lambda z:.13*z+.87*(z*z/(2*.55) if z<.55 else z-.275))(k-.95))
+# ---------- latinha: pose da física, 240 amostras por segundo ----------
+P=json.load(open('lata240.json')); Q=np.array(P['q'])
+def pose(u):
+    i=cl(u*240,0,len(Q)-1.001); k=int(i); g=i-k; A,B=Q[k],Q[min(k+1,len(Q)-1)]; p=A[:3]*(1-g)+B[:3]*g; qa=Quaternion((A[6],A[3],-A[5],A[4])); qb=Quaternion((B[6],B[3],-B[5],B[4])); return Vector((p[0],-p[2],p[1])),qa.slerp(qb,g)
+pf,qf=pose(9); eixo=qf@Vector((0,0,1)); nf=Vector((-eixo.y,eixo.x,0)).normalized(); nf=nf if nf.y<0 else -nf; IMP=[b[0] for b in P['bat'] if b[0]>.1 and b[1]>1.2]; pim,_=pose(IMP[0]); print('batidas',IMP,'fim',pf[:],'impacto',pim[:])
+def mat(nome,**k):
+    m=bpy.data.materials.new(nome); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
+    for n,v in k.items(): b.inputs[n.replace('_',' ')].default_value=v
+    return m,b
+def malha(nome,V,Fc,m,liso=True):
+    me=bpy.data.meshes.new(nome); me.from_pydata(V if isinstance(V,list) else V.tolist(),[],Fc if isinstance(Fc,list) else Fc.tolist()); me.materials.append(m); o=bpy.data.objects.new(nome,me); CO.objects.link(o)
+    if liso: me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
+    return o
+def torno(nome,perfil,m,seg=96):
+    V=[(r*math.sin(t),-r*math.cos(t),z) for r,z in perfil for t in [2*math.pi*i/seg for i in range(seg)]]; F=[(j*seg+i,j*seg+(i+1)%seg,(j+1)*seg+(i+1)%seg,(j+1)*seg+i) for j in range(len(perfil)-1) for i in range(seg)]; return malha(nome,V,F,m)
+lata=bpy.data.objects.new('lata',None); CO.objects.link(lata); lata.rotation_mode='QUATERNION'
+aco,_=mat('aco',Base_Color=(.70,.71,.72,1),Metallic=1,Roughness=.22); br,_=mat('bico',Base_Color=(.86,.85,.82,1),Roughness=.38)
+rot,rb=mat('rotulo',Roughness=.34,Coat_Weight=.7,Coat_Roughness=.12); im=rot.node_tree.nodes.new('ShaderNodeTexImage'); im.image=bpy.data.images.load(os.path.abspath('rotulo.png')); rot.node_tree.links.new(im.outputs[0],rb.inputs['Base Color'])
+seg=160; H=.148; V=[(.0325*math.sin(2*math.pi*i/seg),-.0325*math.cos(2*math.pi*i/seg),z) for z in(-.092,.056) for i in range(seg+1)]; F=[(i,i+1,seg+2+i,seg+1+i) for i in range(seg)]; c=malha('corpo_lata',V,F,rot); uv=c.data.uv_layers.new()
+for l in c.data.loops: v=l.vertex_index; uv.data[l.index].uv=((v%(seg+1))/seg,0. if v<seg+1 else 1.)
+pcs=[c,torno('topo',[(.0325,.056),(.0338,.057),(.0342,.059),(.0338,.061),(.0318,.063),(.0292,.067),(.026,.0715),(.022,.0755),(.018,.0785),(.0165,.080),(.0170,.082),(.0150,.0835),(.0,.0835)],aco),torno('fundo',[(0,-.089),(.022,-.0885),(.028,-.0925),(.0325,-.0945),(.0342,-.0935),(.0340,-.0915),(.0325,-.0915)],aco),torno('bico',[(0,.0965),(.0050,.0964),(.0066,.0957),(.0072,.0945),(.0074,.0835),(.0150,.0832)],br)]
+for o in pcs: o.parent=lata; s=o.modifiers.new('b','BEVEL') if o.name=='x' else None
+# ---------- água ----------
+agua,ab=mat('agua',Base_Color=(1,1,1,1),Roughness=0.0,IOR=1.33,Transmission_Weight=1.0); chuva,cb=mat('chuva',Base_Color=(1,1,1,1),Roughness=.02,IOR=1.33,Transmission_Weight=1.0)
+def sombra_clara(m):                     # a água não faz sombra preta no que está embaixo dela
+    nt=m.node_tree; o=nt.nodes['Material Output']; p=nt.nodes['Principled BSDF']; lp=nt.nodes.new('ShaderNodeLightPath'); tr=nt.nodes.new('ShaderNodeBsdfTransparent'); mi=nt.nodes.new('ShaderNodeMixShader'); nt.links.new(lp.outputs['Is Shadow Ray'],mi.inputs[0]); nt.links.new(p.outputs[0],mi.inputs[1]); nt.links.new(tr.outputs[0],mi.inputs[2]); nt.links.new(mi.outputs[0],o.inputs[0])
+sombra_clara(agua)
+nt=chuva.node_tree; tl=nt.nodes.new('ShaderNodeBsdfTranslucent'); gl=nt.nodes.new('ShaderNodeBsdfDiffuse'); ad_=nt.nodes.new('ShaderNodeAddShader'); mi=nt.nodes.new('ShaderNodeMixShader'); mi.inputs[0].default_value=.55; nt.links.new(tl.outputs[0],ad_.inputs[0]); nt.links.new(gl.outputs[0],ad_.inputs[1]); nt.links.new(nt.nodes['Principled BSDF'].outputs[0],mi.inputs[1]); nt.links.new(ad_.outputs[0],mi.inputs[2]); nt.links.new(mi.outputs[0],nt.nodes['Material Output'].inputs[0])
+def ico(n=1):
+    import bmesh; b=bmesh.new(); bmesh.ops.create_icosphere(b,subdivisions=n,radius=1); v=np.array([x.co[:] for x in b.verts]); f=np.array([[y.index for y in x.verts] for x in b.faces]); b.free(); return v,f
+I1,I2=ico(1),ico(2)
+def junta(C,E,geo,M=None):              # C centros, E escala (n,3), M rotação opcional (n,3,3)
+    v,f=geo; X=v[None]*E[:,None,:]; X=np.einsum('nij,nkj->nki',M,X) if M is not None else X; X=X+C[:,None,:]; return X.reshape(-1,3),(f[None]+np.arange(len(C))[:,None,None]*len(v)).reshape(-1,3)
+# gotas paradas na lata: contas de água, muitas pequenas e poucas grandes
+n=1900; th=rng.uniform(0,2*np.pi,n); z=rng.uniform(-.090,.054,n); r=np.clip(np.exp(rng.normal(-7.55,.55,n)),.0002,.0023); ok=[]
+for i in np.argsort(-r):
+    p=np.array([.0325*th[i],z[i]]); 
+    if all(np.hypot(((p[0]-q0+.1021)%.2042)-.1021,p[1]-q1)>(r[i]+q2)*1.12 for q0,q1,q2 in ok): ok.append((p[0],p[1],r[i]))
+ok=np.array(ok); t_=ok[:,0]/.0325; nn=np.stack([np.sin(t_),-np.cos(t_),0*t_],1); tg=np.stack([np.cos(t_),np.sin(t_),0*t_],1); Mz=np.stack([tg,np.tile([0,0,1.],(len(ok),1)),nn],2); G=malha('gotas',*junta(nn*.0325+np.stack([0*t_,0*t_,ok[:,1]],1),np.stack([ok[:,2],ok[:,2]*rng.uniform(1,1.35,len(ok)),ok[:,2]*.62],1),I2,Mz),agua); G.parent=lata
+# chuva: colunas caindo a 8 m/s com um pouco de vento; no aberto cobre a cena, no fechado cerca a lata
+VC=Vector((-.9,.15,-8.0))
+def coluna(nome,cx,cy,lx,ly,z0,z1,dens,r0,r1,geo):
+    k=int(lx*ly*(z1-z0)*dens); C=np.stack([cx+rng.uniform(-lx/2,lx/2,k),cy+rng.uniform(-ly/2,ly/2,k),rng.uniform(z0,z1,k)],1); R=rng.uniform(r0,r1,k); o=malha(nome,*junta(C,np.stack([R,R,R*1.12],1),geo),chuva); return o
+ch1=coluna('chuva1',1.5,-3.2,15,6.6,-.2,26,46,.0019,.0036,I1 if False else (np.array([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1.]]),np.array([[0,2,4],[2,1,4],[1,3,4],[3,0,4],[2,0,5],[1,2,5],[3,1,5],[0,3,5]]))); ch1.data.polygons.foreach_set('use_smooth',[True]*len(ch1.data.polygons))
+ch2=coluna('chuva2',2.6,-.95,2.6,2.6,-.2,6.4,520,.0009,.0024,I2)
+ch3=coluna('chuva3',2.6,-1.5,3.2,3.0,-.1,34,95,.0011,.0022,I1)
+# ---------- quem corre ----------
+def tecido(nome,cor,rug,img=None,k=1):
+    m,b=mat(nome,Base_Color=cor,Roughness=rug); b.inputs['Sheen Weight'].default_value=.25; b.inputs['Sheen Roughness'].default_value=.4; nt=m.node_tree
+    if img:
+        i=nt.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(os.path.abspath(img)); h=nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Value'].default_value=k; h.inputs['Saturation'].default_value=.6; nt.links.new(i.outputs[0],h.inputs['Color']); nt.links.new(h.outputs[0],b.inputs['Base Color']); bp=nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.55; bp.inputs['Distance'].default_value=.012; nt.links.new(i.outputs[0],bp.inputs['Height']); nt.links.new(bp.outputs[0],b.inputs['Normal'])
+    return m
+gente=[]
+for nome,img,k in(('corpo','body.png',.26),('cab','head.png',.55)):
+    o=bpy.data.objects[nome]; o.data.materials.clear(); o.data.materials.append(tecido('m_'+nome,(.03,.03,.034,1),.72,img,k)); m=o.modifiers.new('cache','MESH_CACHE'); m.cache_format='PC2'; m.filepath=os.path.abspath(nome+'.pc2'); m.play_mode='CUSTOM'; m.time_mode='FRAME'; m.interpolation='LINEAR'; s=o.modifiers.new('s','SUBSURF'); s.levels=1; s.render_levels=2; o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); gente.append((o,m))
+# mochila que balança junto: presa às costas por três pontos do pano
+moc=bpy.data.objects.new('mochila',None); CO.objects.link(moc); mm=tecido('m_moc',(.022,.022,.024,1),.8); import bmesh; bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); bmesh.ops.scale(bm,vec=(.30,.17,.43),verts=bm.verts); bmesh.ops.subdivide_edges(bm,edges=bm.edges,cuts=5,use_grid_fill=True); 
+for v in bm.verts:
+    q=v.co; k=1-.35*abs(q.z/.215)**5; q.x*=1-.22*abs(q.y/.085)**3*.6; q.y*=k; q.x*=1-.18*max(0,q.z/.215)**3; q.y+= .012*math.sin(q.x*40+q.z*22)+.010*math.sin(q.z*37)
+me=bpy.data.meshes.new('moc'); bm.to_mesh(me); bm.free(); me.materials.append(mm); mo=bpy.data.objects.new('moc',me); CO.objects.link(mo); mo.parent=moc; s=mo.modifiers.new('s','SUBSURF'); s.levels=1; s.render_levels=2; me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); gente.append((mo,None))
+raw=np.fromfile('corpo.pc2',np.uint8)[32:].view(np.float32); nv=len(bpy.data.objects['corpo'].data.vertices); PCc=raw.reshape(-1,nv,3)
+def costas(i):
+    i=cl(i,0,len(PCc)-1.001); k=int(i); X=PCc[k]*(1-(i-k))+PCc[k+1]*(i-k); return X
+# ponto das costas: escolhido no quadro parado (ele está de costas para nós)
+X0_=PCc[4]; lo,hi=X0_.min(0),X0_.max(0); alvo=np.array([(lo[0]+hi[0])/2,0,lo[2]+(hi[2]-lo[2])*.72]); d=np.hypot(X0_[:,0]-alvo[0],X0_[:,2]-alvo[2])+(X0_[:,1]>np.median(X0_[:,1]))*9; idc=np.argsort(d)[:60]; d2=np.hypot(X0_[:,0]-alvo[0],X0_[:,2]-(alvo[2]-.26))+(X0_[:,1]>np.median(X0_[:,1]))*9; idb=np.argsort(d2)[:60]; d3=np.hypot(X0_[:,0]-alvo[0]-.13,X0_[:,2]-alvo[2])+(X0_[:,1]>np.median(X0_[:,1]))*9; idl=np.argsort(d3)[:60]
+def mochila(i):
+    X=costas(i); c_,b_,l_=X[idc].mean(0),X[idb].mean(0),X[idl].mean(0); up=Vector(c_-b_).normalized(); lx=Vector(l_-c_); lx=(lx-up*lx.dot(up)).normalized(); ny=up.cross(lx); Mx=Matrix((lx,ny,up)).transposed(); fora=ny if True else -ny; return Matrix.Translation(Vector((c_+b_)/2)-ny*.085)@Mx.to_4x4()
+# ---------- letras e clarão ----------
+le,lb=mat('letras',Base_Color=(0,0,0,1),Roughness=1); nt=le.node_tree; i=nt.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(os.path.abspath('letras.png')); em=nt.nodes.new('ShaderNodeEmission'); tr=nt.nodes.new('ShaderNodeBsdfTransparent'); mi=nt.nodes.new('ShaderNodeMixShader'); nt.links.new(i.outputs['Alpha'],mi.inputs[0]); nt.links.new(tr.outputs[0],mi.inputs[1]); nt.links.new(em.outputs[0],mi.inputs[2]); nt.links.new(mi.outputs[0],nt.nodes['Material Output'].inputs[0])
+LT=malha('letras',[(-3.4,0,.6),(3.4,0,.6),(3.4,0,3.0),(-3.4,0,3.0)],[(0,1,2,3)],le,False); u=LT.data.uv_layers.new()
+for k,p in enumerate(((0,0),(1,0),(1,1),(0,1))): u.data[k].uv=p
+ga,gb=mat('clarao'); nt=ga.node_tree; tc=nt.nodes.new('ShaderNodeTexCoord'); mp=nt.nodes.new('ShaderNodeMapping'); gr=nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type='SPHERICAL'; pw=nt.nodes.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.0; eg=nt.nodes.new('ShaderNodeEmission'); ml=nt.nodes.new('ShaderNodeMath'); ml.operation='MULTIPLY'; nt.links.new(tc.outputs['Object'],mp.inputs[0]); nt.links.new(mp.outputs[0],gr.inputs[0]); nt.links.new(gr.outputs[1],pw.inputs[0]); nt.links.new(pw.outputs[0],ml.inputs[0]); nt.links.new(ml.outputs[0],eg.inputs[1]); nt.links.new(eg.outputs[0],nt.nodes['Material Output'].inputs[0]); mp.inputs['Scale'].default_value=(.125,1,.17)
+CLR=malha('clarao',[(-25,1.6,-9),(25,1.6,-9),(25,1.6,12),(-25,1.6,12)],[(0,1,2,3)],ga,False)
+# ---------- chão: lâmina de água preta sobre asfalto, com ondas calculadas ----------
+agu,gb_=mat('chao',Base_Color=(.012,.012,.013,1),Roughness=.045,IOR=1.33); nt=agu.node_tree; tc=nt.nodes.new('ShaderNodeTexCoord'); mp2=nt.nodes.new('ShaderNodeMapping'); L_=1.5; ci=Vector((pf.x-.12,pf.y+.06,0)); mp2.inputs['Location'].default_value=(.5-ci.x/L_,.5-ci.y/L_,0); mp2.inputs['Scale'].default_value=(1/L_,1/L_,1); on=nt.nodes.new('ShaderNodeTexImage'); on.extension='EXTEND'; on.interpolation='Cubic'; ge=nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(ge.outputs['Position'],mp2.inputs[0]); nt.links.new(mp2.outputs[0],on.inputs[0]); b1=nt.nodes.new('ShaderNodeBump'); b1.inputs['Distance'].default_value=.0060; b1.inputs['Strength'].default_value=1; nt.links.new(on.outputs[0],b1.inputs['Height'])
+no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=230; no.inputs['Detail'].default_value=5; nt.links.new(ge.outputs['Position'],no.inputs[0]); n2=nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=5.5; n2.inputs['Detail'].default_value=3; nt.links.new(ge.outputs['Position'],n2.inputs[0]); rp=nt.nodes.new('ShaderNodeMapRange'); rp.inputs[1].default_value=.52; rp.inputs[2].default_value=.70; nt.links.new(n2.outputs[0],rp.inputs[0]); b2=nt.nodes.new('ShaderNodeBump'); b2.inputs['Distance'].default_value=.0022; nt.links.new(rp.outputs[0],b2.inputs['Strength']); nt.links.new(no.outputs[0],b2.inputs['Height']); nt.links.new(b1.outputs[0],b2.inputs['Normal']); nt.links.new(b2.outputs[0],gb_.inputs['Normal']); rr=nt.nodes.new('ShaderNodeMapRange'); rr.inputs[3].default_value=.035; rr.inputs[4].default_value=.30; nt.links.new(rp.outputs[0],rr.inputs[0]); nt.links.new(rr.outputs[0],gb_.inputs['Roughness'])
+CH=malha('chao',[(-14,-12,0),(14,-12,0),(14,6,0),(-14,6,0)],[(0,1,2,3)],agu,False)
+NG=640; ONDA={'t':None}
+gotch=rng.uniform(0,1,(1400,3)); gotch[:,2]=np.sort(gotch[:,2])*3.4+.25     # quando e onde cada pingo cai no chão
+def ondas(ur):
+    if ONDA['t'] is None or ONDA['t']>ur: ONDA.update(t=.25,h=np.zeros((NG,NG),np.float32),v=np.zeros((NG,NG),np.float32),k=0,b=0)
+    h,v=ONDA['h'],ONDA['v']; dx=L_/NG; dt=1/300; yy,xx=np.mgrid[-9:10,-9:10]; ker=np.exp(-(xx**2+yy**2)/7.)-.42*np.exp(-(xx**2+yy**2)/18.); ker=ker.astype(np.float32)
+    while ONDA['t']<ur:
+        ONDA['t']+=dt; t=ONDA['t']; lap=np.roll(h,1,0)+np.roll(h,-1,0)+np.roll(h,1,1)+np.roll(h,-1,1)-4*h; v+=(.36**2/dx**2*dt)*lap; v*=.9925; h+=v*dt
+        while ONDA['k']<len(gotch) and gotch[ONDA['k'],2]<t:
+            g=gotch[ONDA['k']]; ONDA['k']+=1; X,Y=int(12+g[0]*(NG-25)),int(12+g[1]*(NG-25)); h[Y-9:Y+10,X-9:X+10]-=ker*.34
+        for b in IMP[ONDA['b']:]:
+            if b<t:
+                p,_=pose(b); X=int((p.x-ci.x)/L_*NG+NG/2); Y=int((p.y-ci.y)/L_*NG+NG/2); y2,x2=np.mgrid[-40:41,-40:41]; k2=np.exp(-(x2**2+y2**2)/260.); h[max(0,Y-40):Y+41,max(0,X-40):X+41]-=(k2*(1.1 if ONDA['b']==0 else .5)).astype(np.float32)[:h[max(0,Y-40):Y+41,max(0,X-40):X+41].shape[0],:h[max(0,Y-40):Y+41,max(0,X-40):X+41].shape[1]]; ONDA['b']+=1
+    return h
+IMG=bpy.data.images.new('onda',NG,NG,float_buffer=True,alpha=False); IMG.colorspace_settings.name='Non-Color'; on.image=IMG
+# ---------- respingos ----------
+SP=[]   # (t0, origem, velocidades, raios)
+def leque(t0,p,nq,vr,vu,r0,r1,nrm=(0,0,1),seedd=0):
+    g=np.random.default_rng(seedd); n_=Vector(nrm).normalized(); a1=n_.orthogonal().normalized(); a2=n_.cross(a1); an=g.uniform(0,2*np.pi,nq); R=g.uniform(*vr,nq); U=g.uniform(*vu,nq); W=np.outer(np.cos(an)*R,a1)+np.outer(np.sin(an)*R,a2)+np.outer(U,n_); O=np.array(p[:])+(np.outer(np.cos(an),a1)+np.outer(np.sin(an),a2))*(.004 if nq<40 else .030); SP.append((t0,O,W,np.exp(g.uniform(np.log(r0),np.log(r1),nq))))
+for k,b in enumerate(IMP):
+    p,_=pose(b); leque(b,(p.x,p.y,.002),[620,220,120,60][min(k,3)],[(.25,1.35),(.2,.9),(.15,.6),(.1,.5)][min(k,3)],[(.5,2.5),(.4,1.6),(.3,1.1),(.2,.9)][min(k,3)],.00025,[.0021,.0016,.0012,.001][min(k,3)],seedd=100+k)
+near=[g for g in gotch if abs(g[0]-.5)<.34 and abs(g[1]-.5)<.30]
+for k,g in enumerate(near): leque(g[2],(ci.x+(g[0]-.5)*L_,ci.y+(g[1]-.5)*L_,.001),7,(.05,.28),(.35,1.0),.0002,.0007,seedd=300+k)
+g_=np.random.default_rng(77); EV=np.concatenate([np.linspace(.035,.46,11)+g_.uniform(-.012,.012,11),np.arange(1.0,4.2,.085)+g_.uniform(-.03,.03,38)])
+PIN=[]
+for k,e in enumerate(EV):                # pingos que batem na própria lata
+    p,q0=pose(e); a_=q0@Vector((0,0,1)); up=Vector((0,0,1)); nr=(up-a_*up.dot(a_)); nr=nr.normalized() if nr.length>.1 else up; ph=g_.uniform(-.75,.75); nr=(Quaternion(a_,ph)@nr); po=p+a_*g_.uniform(-.075,.05)+nr*.0330; leque(e,po,26,(.12,.62),(.25,1.15),.00018,.0007,nr,500+k); PIN.append((e,po))
+RES=[None]
+def respingos(ur):
+    if RES[0]: bpy.data.objects.remove(RES[0]); RES[0]=None
+    dt=.5/FPS*max(1e-4,(real(S.frame_current+.5)-real(S.frame_current-.5))*FPS); C,E,D=[],[],[]
+    for t0,O,W,R in SP:
+        s=ur-t0
+        if s<=0 or s>.62: continue
+        X=O+W*s; X[:,2]-=4.905*s*s; vv=W.copy(); vv[:,2]-=9.81*s; m_=X[:,2]>.0006
+        if not m_.any(): continue
+        C.append(X[m_]); E.append(R[m_]); D.append(vv[m_])
+    for e,po in PIN:                     # a gota antes de bater
+        s=e-ur
+        if 0<s<.05: C.append(np.array([po-VC*s])); E.append(np.array([.0019])); D.append(np.array([VC[:]]))
+    if not C: return
+    C,E,D=np.concatenate(C),np.concatenate(E),np.concatenate(D); sp=np.linalg.norm(D,axis=1); w=D/np.maximum(sp,1e-6)[:,None]; a1=np.cross(w,[.3,.5,.81]); a1/=np.linalg.norm(a1,axis=1)[:,None]; a2=np.cross(w,a1); es=np.stack([E,E,np.maximum(E*1.05,E+sp*dt*.5)],1); RES[0]=malha('respingo',*junta(C,es,I2 if len(C)<2500 else I1,np.stack([a1,a2,w],2)),agua)
+# coroa de água na primeira batida
+COR=[None]
+def coroa(ur):
+    if COR[0]: bpy.data.objects.remove(COR[0]); COR[0]=None
+    s=ur-IMP[0]
+    if s<=.0015 or s>.115: return
+    p,_=pose(IMP[0]); k=s/.115; nA,nB=220,14; r0=.036+.62*s**.72*.55; alt=max(0,1.55*s-4.9*s*s*1.9)*(1-k*k*.55); g=np.random.default_rng(9); fa=g.uniform(0,6.28,6); A=np.linspace(0,2*np.pi,nA,endpoint=False); on_=sum(np.sin(A*m+fa[j])*w for j,(m,w) in enumerate(((5,.22),(9,.20),(14,.18),(21,.16),(33,.12),(3,.12)))); hh=alt*(1+on_*.85*min(1,s/.02)); V=[]
+    for j in range(nB):
+        z=j/(nB-1); rr_=r0*(1+.34*z**1.6)+.0; V+= [(p.x+math.cos(a_)*rr_*1.18,p.y+math.sin(a_)*rr_*.92,max(0,hh[i_])*z) for i_,a_ in enumerate(A)]
+    F=[(j*nA+i_,j*nA+(i_+1)%nA,(j+1)*nA+(i_+1)%nA,(j+1)*nA+i_) for j in range(nB-1) for i_ in range(nA)]; o=malha('coroa',V,F,agua); so=o.modifiers.new('g','SOLIDIFY'); so.thickness=.0011*(1-.6*k); su_=o.modifiers.new('s','SUBSURF'); su_.levels=su_.render_levels=1; COR[0]=o
+# ---------- luz ----------
+def area(nome,s,sy=None):
+    L=bpy.data.lights.new(nome,'AREA'); L.shape='RECTANGLE'; L.size=s; L.size_y=sy or s; o=bpy.data.objects.new(nome,L); CO.objects.link(o); o.visible_camera=False; return o
+mira=lambda o,p:setattr(o,'rotation_euler',(Vector(p)-o.location).to_track_quat('-Z','Y').to_euler())
+VM,AZ,KY,PO=area('verm',1.6,.5),area('azul',1.6,.5),area('chave',1.4),area('poste',.5); VM.data.color=(1,.012,.008); AZ.data.color=(.015,.09,1); KY.data.color=(.80,.90,1); PO.data.color=(1,.90,.78)
+S.world=bpy.data.worlds.new('w'); S.world.use_nodes=True; S.world.node_tree.nodes['Background'].inputs[0].default_value=(0,0,0,1)
+cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); CO.objects.link(cam); S.camera=cam; cam.data.sensor_width=36; cam.rotation_mode='QUATERNION'
+# trajetória suavizada da lata, para a câmera do chão não tremer junto
+def seg_(f): 
+    w=[(pose(real(f+d)-CAI)[0],math.exp(-(d/5.)**2)) for d in range(-10,11)]; s=sum(x[1] for x in w); return sum((p*k for p,k in w),Vector())/s
+def camera(f):
+    t=tq(f); ur=real(f)-CAI
+    if f<fB:
+        Wd=8.6; h=math.tan(math.radians(17)); return Vector((.16+.02*math.sin(t*1.7),-Wd*9/16/2/h,1.40+.012*math.sin(t*2.3))),Vector((.16+.012*math.sin(t*1.3),0,1.40)),36/(2*h*16/9),5.6,7.2
+    if f<fD:
+        k=(f-fB)/(fD-fB); p=pose(ur)[0]; an=math.radians(mx(-24,20,k)); r=mx(.60,.44,su(0,1,k)); d=Vector((math.sin(an)*r,-math.cos(an)*r,mx(-.05,.13,k))); return p+d+Vector((.004*math.sin(f*.11),0,.003*math.sin(f*.17))),p+Vector((mx(.035,-.012,k),0,mx(.030,.0,k))),62,1.6,d.length
+    k=(t-CD)/(25.4-CD); a_=seg_(f); m=su(.0,.62,k); al=a_.lerp(pf,su(.35,.62,k)); r=mx(.70,.40,su(0,.95,k)); el=mx(.10,.62,su(.12,.7,k)); lado=Vector((-nf.y,nf.x,0)); d=(nf*math.cos(el)+Vector((0,0,1))*math.sin(el)+lado*mx(.45,0,su(0,.62,k))).normalized()*r; return al+d,al+Vector((0,0,mx(.045,.0,m))),mx(44,52,m),mx(2.8,4.0,m),r
+def por_quadro(f):
+    t=tq(f); ur=real(f)-CAI; A,B,C=f<fB,fB<=f<fD,f>=fD
+    # estado animado com chaves nos vizinhos, para o borrão de movimento sair certo
+    for g in(f-1,f,f+1):
+        gg=cl(g,1 if A else(fB if B else fD),fB-1 if A else(fD-1 if B else N+2)); ex=0
+        u=real(g)-CAI if (g>=fB)==(f>=fB) and (g>=fD)==(f>=fD) else ur+(g-f)*(real(f+.25)-real(f-.25))*2
+        p,q=pose(max(0,u)); lata.location=p; lata.rotation_quaternion=q; lata.keyframe_insert('location',frame=g); lata.keyframe_insert('rotation_quaternion',frame=g)
+        i=(CAI+u-T0)*FPS
+        for o,m in gente:
+            if m: m.eval_frame=cl(i,0,len(PCc)-1.01); m.keyframe_insert('eval_frame',frame=g)
+        Mx=mochila(i); moc.rotation_mode='QUATERNION'; moc.location=Mx.translation; moc.rotation_quaternion=Mx.to_quaternion(); moc.keyframe_insert('location',frame=g); moc.keyframe_insert('rotation_quaternion',frame=g)
+        for c_ in(ch1,ch2,ch3): c_.location=VC*(u if c_ is ch2 else u-(14.4-CAI) if c_ is ch1 else u-.45); c_.keyframe_insert('location',frame=g)
+        cp,ca,le_,fs,fo=camera(g if (g>=fB)==(f>=fB) and (g>=fD)==(f>=fD) else f); cam.location=cp; cam.rotation_quaternion=(ca-cp).to_track_quat('-Z','Y'); cam.keyframe_insert('location',frame=g); cam.keyframe_insert('rotation_quaternion',frame=g)
+    for ob in[lata,moc,cam,ch1,ch2,ch3]+[]:
+        for fc in curvas(ob): 
+            for k in fc.keyframe_points: k.interpolation='LINEAR'
+    cp,ca,le_,fs,fo=camera(f); cam.data.lens=le_; cam.data.dof.use_dof=not A; cam.data.dof.aperture_fstop=fs; cam.data.dof.focus_distance=fo
+    lata.hide_render=False
+    for o in pcs+[G]: o.hide_render=t<CAI
+    for o,_ in gente: o.hide_render=C or t<14.9
+    LT.hide_render=C; CLR.hide_render=C; ch1.hide_render=not A; ch2.hide_render=not B; ch3.hide_render=not C; CH.hide_render=A
+    # giroflex: vermelho e azul alternando; na câmera lenta, a luz também desacelera
+    fr=1.6; F_=t*2*math.pi*fr if A else CB*2*math.pi*fr+(t-CB)*2*math.pi*(.62 if B else .55); vm=max(0,math.sin(F_))**1.3; az=max(0,-math.sin(F_))**1.3
+    if A:
+        xc=mx(11,-11,cl((t-15.4)/2.6)); per=1/(1+(xc/6.5)**2); on_=su(14.4,16.0,t); cx=lambda k:Vector((xc+k,-3.0,1.5)); VM.location=cx(.5); AZ.location=cx(-.5); mira(VM,(xc*.35,-.6,1.1)); mira(AZ,(xc*.35,-.6,1.1)); e=on_*(.25+per)*1500; VM.data.energy=vm*e; AZ.data.energy=az*e*1.5; KY.data.energy=0; PO.data.energy=0
+        pu=cl((vm+az*.9)*min(1,per*1.25)*on_); a0=az/(vm+az+1e-4); col=[mx(.96,mx(1,.10,a0),pu),mx(.96,mx(.06,.24,a0),pu),mx(.95,mx(.05,1,a0),pu)]; em.inputs[0].default_value=(*col,1); em.inputs[1].default_value=7.0; eg.inputs[0].default_value=(mx(1,.012,a0),mx(.014,.07,a0),mx(.010,1,a0),1); ml.inputs[1].default_value=.16*(vm+az)*per*on_; mp.inputs['Location'].default_value=(-xc*.42*.125,0,-1.2*.17)
+    elif B:
+        p=pose(ur)[0]; VM.location=p+Vector((-.95,.35,.30)); AZ.location=p+Vector((.95,.40,.10)); VM.data.size=AZ.data.size=.55; VM.data.size_y=AZ.data.size_y=.9; mira(VM,p); mira(AZ,p); VM.data.energy=3+vm*34; AZ.data.energy=5+az*62; KY.location=p+Vector((-.35,-.75,.95)); KY.data.size=KY.data.size_y=.5; mira(KY,p); KY.data.energy=5.5; PO.location=p+Vector((.15,.9,1.1)); mira(PO,p); PO.data.energy=9; a0=az/(vm+az+1e-4); em.inputs[0].default_value=(mx(1,.35,a0),mx(.45,.5,a0),mx(.42,1,a0),1); em.inputs[1].default_value=.9; eg.inputs[0].default_value=(mx(1,.012,a0),mx(.014,.07,a0),mx(.010,1,a0),1); ml.inputs[1].default_value=.05*(vm+az); mp.inputs['Location'].default_value=(-1.6*.125,0,-.8*.17)
+    else:
+        k=(t-CD)/(25.4-CD); q=mx(1,.30,su(.25,.75,k)); VM.location=pf+Vector((-1.15,.75,.42)); AZ.location=pf+Vector((1.15,.70,.36)); VM.data.size=AZ.data.size=.7; VM.data.size_y=AZ.data.size_y=.5; mira(VM,pf); mira(AZ,pf); VM.data.energy=(2+vm*34)*q; AZ.data.energy=(3+az*60)*q; KY.location=pf+nf*.55+Vector((-.25,0,1.0)); KY.data.size=KY.data.size_y=.6; mira(KY,pf); KY.data.energy=mx(2.2,7.5,su(.35,.8,k)); PO.location=pf+Vector((.2,1.1,1.3)); mira(PO,pf); PO.data.energy=9
+    if B or C:
+        h=ondas(max(.26,ur)); px=np.ones((NG*NG,4),np.float32); px[:,:3]=(h.ravel()*.5+.5)[:,None]; IMG.pixels.foreach_set(px.ravel()); IMG.update()
+    S.frame_set(f); respingos(ur); coroa(ur)
+def curvas(o):
+    ad=o.animation_data; ac=ad.action
+    try: return list(ac.fcurves)
+    except AttributeError: return [fc for l in ac.layers for s in l.strips for b in s.channelbags for fc in b.fcurves]
+R=S.render; R.engine='CYCLES'; S.cycles.device='CPU'; R.resolution_x=a.larg; R.resolution_y=a.larg*9//16; S.cycles.samples=a.am; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=.02; S.cycles.use_denoising=True; S.cycles.denoiser='OPENIMAGEDENOISE'; S.cycles.max_bounces=9; S.cycles.transmission_bounces=7; S.cycles.transparent_max_bounces=12; S.cycles.caustics_refractive=False; S.cycles.caustics_reflective=False; S.cycles.sample_clamp_indirect=4; S.cycles.sample_clamp_direct=12
+R.use_motion_blur=True; R.motion_blur_shutter=.5; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGB'; R.use_persistent_data=False; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; os.makedirs('saida',exist_ok=True)
+fs=[int(x) for x in a.q.split(',')] if a.q else [f for f in range(1,N+1) if (f-1)%a.de==a.parte]
+for f in fs:
+    t=time.time(); por_quadro(f); t1=time.time(); R.filepath=os.path.abspath(f'saida/q{f:04d}.png'); bpy.ops.render.render(write_still=True); print('QUADRO',f,'monta',round(t1-t,1),'rende',round(time.time()-t1,1),flush=True)
