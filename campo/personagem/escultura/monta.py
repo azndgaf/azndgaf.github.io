@@ -155,7 +155,7 @@ for s in(1,-1):
     x_=.012
     for k,lg_ in enumerate(larg_):
         lg_=lg_*(1 if ELA else 1.07);xm=x_+lg_/2;x_+=lg_+.012;zc=(2.24 if ELA else 1.96)-.40*(xm/1.45)**2.0-.05*(xm/2.0)**4;an_=np.arctan2(.8*xm/1.45**2,1)*s+rn.normal(0,.03);al_=[.50,.44,.50,.42,.40,.38][k]
-        p,n,l,t_=globo(np.zeros(3),1,18,30);sup=np.sign(l)*np.abs(l)**np.array([.42,.40,.55]);v=sup*np.array([lg_/2,al_,.13]);v[:,1]+=.07*(sup[:,1]<-.5)*(k==1)+rn.normal(0,.008);v[:,2]+=.03*(sup[:,1]<0);nn=nor(np.sign(l)*np.abs(l)**np.array([1.3,1.3,1.0]));c_,s_=np.cos(an_),np.sin(an_);M=np.array([[c_,0,s_],[0,1,0],[-s_,0,c_]]);cor_=np.array([1.75,2.75,2.55])*(1-.10*(k==2))*(1-.10*k/5);C_=np.tile(cor_,(len(v),1))*np.interp(v[:,1],[-.4,.3],[1.0,.78])[:,None]
+        p,n,l,t_=globo(np.zeros(3),1,14,34);sup=np.sign(l)*np.abs(l)**np.array([.42,.40,.55]);v=sup*np.array([lg_/2,al_,.13]);v[:,1]+=.07*(sup[:,1]<-.5)*(k==1)+rn.normal(0,.008);v[:,2]+=.03*(sup[:,1]<0);nn=nor(np.sign(l)*np.abs(l)**np.array([1.3,1.3,1.0]));c_,s_=np.cos(an_),np.sin(an_);M=np.array([[c_,0,s_],[0,1,0],[-s_,0,c_]]);cor_=np.array([1.75,2.75,2.55])*(1-.10*(k==2))*(1-.10*k/5);C_=np.tile(cor_,(len(v),1))*np.interp(v[:,1],[-.4,.3],[1.0,.78])[:,None]
         UM.append(dict(P=v@M.T+np.array([s*xm,yd+al_-.10,zc]),N=nn@M.T,T=t_,C=C_))
 UM=junta(UM)
 # ---------- camiseta: pele do tronco afastada, amaciada, cortada na linha da gola
@@ -195,26 +195,44 @@ MA['camisa']=leve(CA,14000)
 # quanto céu cada ponto vê, com cabelo e camiseta no caminho (a folha _pele só conhece a própria cabeça)
 import trimesh;from trimesh.ray.ray_pyembree import RayMeshIntersector
 def rala(m,f): t=m['T'];return dict(P=m['P'],T=t[rn.random(len(t))<f])
-def pisca(P,pelo=False):
+# de cada ponto da malha leve para a base: pelo UV, que não confunde lábio com lábio nem um lado da dobra da pálpebra com o outro
+LUG={(0,0):(.555,-.028,-.024),(0,2):(.555,.472,-.024),(0,1):(.40,-.005,.34),(0,3):(.40,.247,.34),(1,1):(.40,.475,.33),(1,3):(.40,-.02,.555),(1,0):(.40,.745,.425),(1,2):(.40,.815,.425),(3,0):(.40,.17,.42),(3,2):(.40,.37,.42)}
+def empac(uv):
+    t=np.floor(uv.mean(1)).astype(int);o=np.empty_like(uv)
+    for k,(s,x,y) in LUG.items():
+        m=(t==k).all(1);o[m]=(uv[m]-np.array(k))*s+np.array([x,y])
+    return o.astype('f4')
+_ub=empac(b['uv']).reshape(-1,2);_uv=MA['cabeca']['UV'];KU=cKDTree(_ub);_e=[KU.query(np.c_[_uv[:,0],v_],k=1)[0].mean() for v_ in(_uv[:,1],1-_uv[:,1])];UVB=np.c_[_uv[:,0],_uv[:,1] if _e[0]<_e[1] else 1-_uv[:,1]];_d,_i=KU.query(UVB,k=4);IB=F.reshape(-1)[_i];WB=1/(_d+1e-5);WB/=WB.sum(1,keepdims=True);print('erro do UV',_e,'afastamento cm',np.percentile(np.linalg.norm(Q[IB[:,0]]-MA['cabeca']['P'],axis=1),[50,99,100]))
+# piscada: uma lâmina de pele guardada atrás da prega desce sobre o globo com os cílios na beira; a pele de fora não se mexe
+def lamina(nu=34,nv=14):
+    PR=[];PC=[];NR=[];UVs=[];T=[];k=0;hf=.44 if ELA else .27
+    for (c,R),B,s in zip(OLH,BOS,(1,-1)):
+        b=B[True];uu=np.linspace(b[0]-.03,b[1]+.03,nu);un=np.linspace(-1,1,nu);U=np.clip(uu,b[0],b[1]);yc=b[2](U);yb=np.minimum(B[False][2](U)-.03,yc);top=yc+hf*(1-un**6)+.02;t=np.linspace(0,1,nv)[:,None]
+        y0=top+(yc+.03-top)*t;y1=top+(yb-top)*t;r0=R+np.full_like(y0,.02);r1=R+np.interp(t[:,0],[0,.18,.45,1],[.10,.20,.19,.125])[:,None]-.05*np.abs(un)**4
+        z=lambda y,r:np.sqrt(np.clip(r**2-uu**2-y**2,.02,None));mk=lambda y,r:np.stack([np.broadcast_to(uu*s,y.shape),y,z(y,r)],-1).reshape(-1,3)
+        p0,p1=mk(y0,r0),mk(y1,r1);PR.append(p0+c);PC.append(p1-p0);NR.append(nor(p1))
+        q=Q-c;ys=(1.12,1.55) if ELA else (.85,1.25);f_=(np.abs(q[:,0])<1.2)&(q[:,1]>ys[0])&(q[:,1]<ys[1])&(q[:,2]>.8)&(N[:,2]>.2);iv=np.nonzero(f_[F].all(1))[0];vi=F[iv].ravel();uv=_ub.reshape(-1,4,2)[iv].reshape(-1,2);A=np.c_[q[vi][:,:2],q[vi][:,:2]**2,np.ones(len(vi))];M=np.linalg.lstsq(A,uv,rcond=None)[0];e=np.abs(A@M-uv).max();a_=np.broadcast_to(uu*s*.95,y0.shape).ravel();b_=np.broadcast_to(ys[1]+(ys[0]-ys[1])*t,y0.shape).ravel();w=np.c_[a_,b_,a_**2,b_**2,np.ones(len(a_))]@M;w[:,1]=w[:,1] if _e[0]<_e[1] else 1-w[:,1];UVs.append(w);print('lâmina: uv erro',e,'faces',len(iv))
+        g=(np.arange(nv-1)[:,None]*nu+np.arange(nu-1)).ravel()+k;f1=np.stack([g,g+nu,g+1],1);f2=np.stack([g+1,g+nu,g+nu+1],1);t_=np.concatenate([f1,f2]);T.append(t_ if s==1 else t_[:,::-1]);k+=nu*nv
+    return dict(P=np.concatenate(PR),N=np.concatenate(NR),UV=np.concatenate(UVs),T=np.concatenate(T)),np.concatenate(PC)
+def pisca_cilio(P):
     o=np.zeros_like(P)
     for (c,R),B,s in zip(OLH,BOS,(1,-1)):
-        q=P-c;u=q[:,0]*s;fc,fb=B[True],B[False];U=np.clip(u,-1.3,1.25);yc=fc[2](U);yb=fb[2](U);dy=np.minimum(yb+.03-yc,0)
-        if pelo: m=(np.linalg.norm(q,axis=1)<R+1.15)*(np.abs(u)<1.5)*(q[:,1]>yc-.12)*(q[:,1]<yc+.62)*(q[:,2]>.2)
-        else: m=np.clip(1-(u/1.45)**2,0,1)**.5*np.where(q[:,1]>yc-.10,np.clip(1-(q[:,1]-yc)/.72,0,1)**.8,0)*(q[:,2]>-.3)*sm(R+.8,R+.3,np.linalg.norm(q,axis=1))
-        o[:,1]+=dy*m;z0=np.sqrt(np.clip((R+.04)**2-u**2-(q[:,1]+dy*m)**2,0,None));z1=np.sqrt(np.clip((R+.04)**2-u**2-q[:,1]**2,0,None));o[:,2]+=(z0-z1)*m*.9
+        q=P-c;u=np.clip(q[:,0]*s,-1.3,1.25);yc=B[True][2](u);m=(np.linalg.norm(q,axis=1)<R+1.15)*(np.abs(q[:,0])<1.5)*(q[:,1]>yc-.12)*(q[:,1]<yc+.62)*(q[:,2]>.2);yt=B[False][2](u)+.0;zt=np.sqrt(np.clip((R+.125)**2-u**2-yt**2,.02,None));o[:,1]+=np.minimum(yt-yc,0)*m;o[:,2]+=(zt-B[True][3](u)-.03)*m*(yt<yc)
     return o
-MA['cabeca']['PI']=pisca(MA['cabeca']['P']);MA['pelo']['PI']=pisca(MA['pelo']['P'],True)
+NCB=len(MA['cabeca']['P']);LM,LD=lamina();cb_=MA['cabeca'];MA['cabeca']=dict(P=np.concatenate([cb_['P'],LM['P']]),N=np.concatenate([cb_['N'],LM['N']]),UV=np.concatenate([cb_['UV'],LM['UV']]),T=np.concatenate([cb_['T'],LM['T']+NCB]),PI=np.concatenate([np.zeros((NCB,3)),LD]))
+if os.environ.get('SEMPALP'): MA['cabeca']=dict(cb_,PI=np.zeros((NCB,3)))
+MA['pelo']['PI']=pisca_cilio(MA['pelo']['P'])
 # ---------- expressões: quanto cada ponto anda, em cm. O repouso não muda; tudo é soma
 EXPR=['dentro','fora_E','fora_D','franze','aperta_E','aperta_D','sorri_E','sorri_D','fecha','abre','narina','engole']
-KX=cKDTree(np.c_[Q,N*.5])          # posição e normal: os dois lábios se encostam, mas olham para lados opostos
+KX=cKDTree(np.c_[Q,N*.5]);from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import dijkstra
+E_=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,3]],F[:,[3,0]]])
 # lábio de cima ou de baixo? pelo caminho na pele: as duas bordas se encostam, mas por fora ficam longe
-from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import dijkstra
-E_=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,3]],F[:,[3,0]]]);fc_=(np.abs(X[:,0])<6)&(X[:,1]>-13)&(X[:,1]<-3)&(X[:,2]>-8);k_=fc_[E_].all(1);G_=coo_matrix((np.linalg.norm(X[E_[k_,0]]-X[E_[k_,1]],axis=1)+1e-4,(E_[k_,0],E_[k_,1])),shape=(len(X),len(X))).tocsr();G_=G_.maximum(G_.T)
+fc_=(np.abs(X[:,0])<6)&(X[:,1]>-13)&(X[:,1]<-3)&(X[:,2]>-8);k_=fc_[E_].all(1);G_=coo_matrix((np.linalg.norm(X[E_[k_,0]]-X[E_[k_,1]],axis=1)+1e-4,(E_[k_,0],E_[k_,1])),shape=(len(X),len(X))).tocsr();G_=G_.maximum(G_.T)
 LS,LI=(-6.25,-7.35) if ELA else (-6.75,-7.65)
 def semente(yl): c_=np.linspace(-1.9,1.9,25);al=np.stack([c_,yl+(.45 if yl==LI else -.35)*(np.abs(c_)/2.2)**2,np.full(25,3.4)],1);f_=np.nonzero(fc_&(X[:,2]>.8))[0];return np.unique(f_[cKDTree(X[f_]*[1,1,.15]).query(al*[1,1,.15])[1]])
 dS=dijkstra(G_,indices=semente(LS),min_only=True);dI=dijkstra(G_,indices=semente(LI),min_only=True);DB=np.where(np.isfinite(dS)&np.isfinite(dI),sm(-.55,.55,np.where(np.isfinite(dS),dS,0)-np.where(np.isfinite(dI),dI,0)),0)
 def expr(P,Np):
-    e_,i_=KX.query(np.c_[P,Np*.5]);r=X[i_]+(P-Q[i_]);x,y,z=r.T;ax=np.abs(x);sg=np.sign(x);fr=sm(-6.5,-2.5,z);O=[];dyb=0 if ELA else -.33
+    i_=IB[:,0] if len(P)==len(IB) else KX.query(np.c_[P,Np*.5])[1];r=X[i_]+(P-Q[i_]);x,y,z=r.T;ax=np.abs(x);sg=np.sign(x);fr=sm(-6.5,-2.5,z);O=[];dyb=0 if ELA else -.33
     g=lambda cx,cy,rx,ry:np.exp(-(((ax-cx)/rx)**2+((y-cy)/ry)**2))*fr
     v=lambda a_,b_,c_:np.stack([np.asarray(a_)*np.ones(len(x)),np.asarray(b_)*np.ones(len(x)),np.asarray(c_)*np.ones(len(x))],1)
     sob=lambda cx,rx:np.exp(-((ax-cx)/rx)**2)*np.where(y>1.4,np.exp(-((y-1.4)/3.0)**2),np.exp(-((y-1.4)/.62)**2))*fr          # testa sobe junto, pálpebra pouco
@@ -233,7 +251,7 @@ def expr(P,Np):
     return np.stack(O).astype('f4')
 XP={};KD0=cKDTree(Q)
 for n in('cabeca','pelo'):
-    P0=MA[n]['P'];NV0=nor(MA[n]['N']);D_=expr(P0,N[KD0.query(P0)[1]] if n=='pelo' else NV0)
+    P0=MA[n]['P'];NV0=nor(MA[n]['N']);D_=expr(P0,N[KD0.query(P0)[1]]) if n=='pelo' else np.pad(expr(P0[:NCB],NV0[:NCB]),((0,0),(0,len(P0)-NCB),(0,0)))
     if n=='cabeca':          # a normal também muda: refeita na malha soldada, só a diferença entra
         ch_=np.round(P0*1e4).astype(np.int64);_,gi=np.unique(ch_,axis=0,return_inverse=True);gi=gi.ravel();ng_=gi.max()+1;T_=gi[MA[n]['T']]
         def nm(Pp):
@@ -243,6 +261,7 @@ for n in('cabeca','pelo'):
             return nor(o_)[gi]
         n0_=nm(P0);sn=np.sign((n0_*NV0).sum(1).mean());DN=np.stack([(nm(P0+d_)-n0_)*sn for d_ in D_])
     else: DN=np.zeros_like(D_)
+    if n=='cabeca': DN[:,NCB:]=0
     XP[n]=(D_,DN)
 with open(SA+NOME+'_expr.bin','wb') as f_:
     f_.write(np.array([len(EXPR),len(MA['cabeca']['P']),len(MA['pelo']['P'])],'<i4').tobytes())
@@ -263,6 +282,7 @@ for n in('cabeca','camisa'):
     a=ceu(MA[n]['P'],nor(MA[n]['N']));MA[n]['C']=np.repeat(a[:,None],3,1)
     if n=='cabeca':        # só orelha e asa do nariz deixam a luz passar; a pálpebra é fina mas tem o olho atrás
         q=(X[cKDTree(Q).query(MA[n]['P'])[1]]);MA[n]['C'][:,1]=np.clip(sm(6.9,7.4,np.abs(q[:,0]))*(q[:,2]<-5)+np.exp(-((np.abs(q[:,0])-1.7)/.4)**2-((q[:,1]+3.9)/.7)**2)*.6,0,1)
+    if n=='cabeca': MA[n]['C'][NCB:]=[.72,0,0]
     print('céu',n,np.percentile(a,[5,50,95]).round(2))
 a=ceu(MA['cabelo']['P'],nor(MA['cabelo']['N']),40,8.,.06);MA['cabelo']['C']*=(.34+.80*a)[:,None]
 # ---------- GLB
