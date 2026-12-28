@@ -22,12 +22,12 @@ AC = {
  'p1470': dict(tipo='sobrado', cor='#c98f7c', terreo=[loja(4.4,'barbearia',atlas='Barbearia Calabrês'), porta(1.3), loja(4,'banco',atlas='Banco Kafta')]),
  'p1448': dict(tipo='anos60', cor='#8fa9a2', terreo=[loja(5,'boteco',atlas='Bar Meia Dúzia',aberta=True), porta(2.6), sala(4), gar(3.4)], terreo_lado=[loja(5.2,'bar',atlas='Bar Lombada'), cob(2.6), sala(4)]),
  'i1509': dict(tipo='anos60', cor='#9a7f6a', terreo=[loja(6.4,'roupa',atlas='Costura Reta'), sala(6), cob(2.8), porta(3), loja(6,'farmacia',atlas='FARMÁCIA ANCHIETA'), gar(3.4), loja(6.2,'livraria',atlas='FOLHA DE ROSTO')], terreo_lado=[loja(6,'cafe',atlas='Café Catuaí'), cob(2.8), sala(5), porta(1.8), sala(4)]),
- # o cadastro diz cinema. O nome real não entra (marca só inventada): vai como galeria, com o cinema no fundo, até o Marca batizar
- 'i1475': dict(tipo='galeria', cor='#c4bda9', terreo=[loja(5.2,'livraria',atlas='FOLHA DE ROSTO'), dict(tipo='galeria', larg=7, atlas='GALERIA MEIO-FIO'), loja(6.4,'cafe',atlas='coador')]),
+ # o cadastro diz cinema. O nome real não entra: Cine Curiango, batizado pelo Marca
+ 'i1475': dict(tipo='galeria', cor='#c4bda9', terreo=[loja(5.2,'livraria',atlas='FOLHA DE ROSTO'), dict(tipo='galeria', larg=7, atlas='CINE CURIANGO'), loja(6.4,'cafe',atlas='coador')]),
  'i1459': dict(tipo='anos60', material='pastilha', cor='#b9b39c', terreo=[loja(4.2,'lanchonete',atlas='PASTEL & CIA LTDA',aberta=True), porta(1.4), loja(3.6,'bar',atlas='VISCONDE')]),
  'i1449': dict(tipo='comercial', cor='#8d8f8e', terreo=[loja(5.2,'banco',atlas='TEDESCO'), porta(2.8)], terreo_lado=[gar(3.2), sala(4), porta(2), cob(2.6), loja(6,'bar',atlas='Clube Asfalto')]),
 }
-AC['i1509']['terreo'][-1] = loja(6.2,'banco',atlas='Banco do Latino'); AC['i1509']['terreo'][4] = loja(6,'otica',atlas='ÓTICA VISTA GROSSA'); AC['i1475']['terreo'][2] = loja(6.4,'banco',atlas='SÃO TOMÉ'); AC['i1509']['terreo_lado'][0] = loja(6,'boteco',atlas='Lanches Dois Irmãos',aberta=True)
+AC['i1509']['terreo'][-1] = loja(6.2,'banco',atlas='Banco do Latino'); AC['i1509']['terreo'][4] = loja(6,'otica',atlas='ÓTICA MEIO GRAU'); AC['i1475']['terreo'][2] = loja(6.4,'banco',atlas='SÃO TOMÉ'); AC['i1509']['terreo_lado'][0] = loja(6,'boteco',atlas='Lanches Dois Irmãos',aberta=True)
 CAMPOS = ('id','numero','rua','lado','frente','fundo','altura_m','andares','uso','comercio_no_terreo','tipo','decada','material','cor','estado','terreo','esquina')
 for l in Q['lotes']:
     o = {k: l[k] for k in CAMPOS if l.get(k) is not None}; o['fonte'] = 'GeoSampa; acabamento nosso'; o['fundo'] = min(o['fundo'], 40); o.update(copy.deepcopy(AC[l['id']])); D['lotes'].append(o)
