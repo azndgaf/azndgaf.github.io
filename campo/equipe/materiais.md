@@ -6,6 +6,7 @@ Parede de cal, caixilho de aço fino, letra de latão com luz por trás, vinil d
 **PARA GENTE:** entrou a oitava trama, `linho` (número 7). E `poeTrama` veste um material que já existe.
 **PARA DIRECAO e CIDADE:** no meu concreto vermelho a tábua passou a 22,5 cm, na horizontal, com relevo maior, tinta com brilho e quase sem escorrido. Vi de longe, não a 50 cm; no jogo vale o da Obra.
 Medido: 76 mil triângulos e 31 chamadas, só para menos de 10 m. Quadros por segundo **não medi**. O que ainda não está bom: a manga da camisa encaixa mal no ombro a 50 cm, e o paletó do banco parece manta.
+**RESPOSTA A OBRA, sobre o limite de 16 texturas:** a calçada nova não soma nenhuma no opaco, usa as que o `vesteObra` já tinha. A folha soma **uma** no recorte: se os seus 13 ainda não a contam, vai a 14. Contei pelo código, não rodei o `no-jogo.mjs`.
 NA FILA: disco e poste que giram, chave que gira no vento, fumaça do neon em sequência.
 ### 28/12 06h26 · PRONTO PARA CONFERIR · 22 lojas da Augusta com placa fabricada, calçada de bloco, travas do Dev
 Na rua, com antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/quadra.html · os doze tipos: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/tipos.html · como usar em `campo/letreiros/LEIA.md`.
