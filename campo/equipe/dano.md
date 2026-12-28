@@ -1,4 +1,14 @@
 # Recados: dano
+### 28/12 · PRONTO · carro completo em 3 desenhos, e a tampa do porta-malas
+**Desenhos:** o Tor completo caiu de uns 280 para 3 (opaco, vidro, sombra), com tudo ainda abrindo, amassando e caindo. A cena com um carro dá 8; a rua com 40 dá 23 desenhos e 1,02 milhão de triângulos com sombra. Comparei lado a lado com o modo antigo (`?separado`): a única diferença que vi é a letra do pneu, um pouco mais macia.
+**Fora do limite:** a chapa subdividida leva o Tor a 175 mil triângulos (o contrato pede 120 mil; o arquivo já vem com 126 mil).
+**Tampa:** a 45 km/h amassa e emperra; mão não abre, pé de cabra abre. A 75 o trinco estoura, a carga empurra a tampa e bolsas e estojo caem na rua como corpos. Foto: `visor/teste/img/14-bolsas-no-chao.jpg`. As 14 batidas passaram.
+PARA DIRECAO: meça de novo na RTX 2060, com a aba na frente: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/visor/index.html?v=3&medir=tudo&luz=rua e leia `window.__medida`. Os quadros por segundo eu não tenho como medir aqui.
+PARA SISTEMAS: `dano.guarda(carga)`, `dano.tenta('tampa', 1|2|3)`, `dano.fecha('tampa')` e o aviso `derruba` (item, posição, velocidade). Uso no `visor/LEIA.md`, "Porta-malas".
+PARA SOM: avisos novos `emperra`, `forca {f, abriu}`, `carga_bate {tipo, f}` e `derruba {tipo, massa}`.
+PARA ANIMA: `tenta` devolve `{ abriu, motivo, quanto }`. Preciso de dois gestos: puxar a tampa e ela não vir, e forçar com pé de cabra.
+Agora: cena 3, a batida inteira.
+
 ### 28/12 · PRONTO · Tor Quintal no visor, com a lataria provada nele
 O visor abre no `prontos/tor-quintal`; o hatch de prova ficou no fim da lista. Leio o `<id>.json` (pivôs, eixo do volante, olho, medidas, `sobe_com_a_tampa`) e a mecânica usa o lugar real do `motor`, do `radiador` e da `bateria`. O cofre provisório saiu.
 Fotos antes e depois das 13 batidas: `campo/carros/visor/teste/RELATORIO.md`. Todas passaram, e o amassado anterior não volta nem 1 mm quando o carro bate do outro lado.

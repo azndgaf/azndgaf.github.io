@@ -3,10 +3,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 // Versão: o githack e o navegador guardam arquivo velho. Cada módulo entra com ?v=, e a página troca de endereço sozinha se houver versão nova.
-const VERSAO = "1228041621"; window.__versao = VERSAO; window.__medida = { estado: 'nada medido', versao: VERSAO };
+const VERSAO = "1228042524"; window.__versao = VERSAO; window.__medida = { estado: 'nada medido', versao: VERSAO };
 document.write('<link rel="stylesheet" href="visor.css?v=' + VERSAO + '">');
 { const im = { three: 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', 'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/', 'jolt-physics': 'https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js' };
-  for (const n of ['visor', 'pista', 'carro', 'materiais', 'ambiente', 'dano', 'malha', 'mecanica', 'colisao', 'particulas', 'cofre', 'medir', 'jogo/veiculo']) im['./' + n + '.js'] = './' + n + '.js?v=' + VERSAO;
+  for (const n of ['visor', 'pista', 'carro', 'materiais', 'ambiente', 'dano', 'malha', 'mecanica', 'colisao', 'particulas', 'cofre', 'completo', 'biblioteca', 'malas', 'medir', 'jogo/veiculo']) im['./' + n + '.js'] = './' + n + '.js?v=' + VERSAO;
   document.write('<script type="importmap">' + JSON.stringify({ imports: im }) + '<\/script>'); }
 fetch('versao.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { const u = new URL(location.href); if (j.versao !== VERSAO && u.searchParams.get('v') !== j.versao){ u.searchParams.set('v', j.versao); location.replace(u); } }).catch(() => {});
 </script>
@@ -34,6 +34,7 @@ fetch('versao.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()
     <label class="linha">Força<input id="d-dv" type="range" min="5" max="90" step="1" value="35"><output>35 km/h</output></label>
     <h2>Mecânica</h2><div class="estado" id="d-mec"></div>
     <label class="linha chk"><input type="checkbox" id="d-anda"> Motor ligado e andando</label>
+    <h2>Porta-malas</h2><div class="chips"><button id="d-enche">Encher</button><button id="d-tampa">Abrir tampa</button><button id="d-forca">Pé de cabra</button></div>
     <h2>Lataria</h2><ul class="lista" id="d-lista"></ul>
     <button class="acao cheia" id="d-novo">Carro novo</button></section>
   <section data-aba="pista" hidden>

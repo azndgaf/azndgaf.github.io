@@ -179,6 +179,8 @@ const FRAG_VIDRO = /* glsl */`
   #endif
   gl_FragColor.a = aV;`;
 
+// os trechos de shader, para completo.js montar o carro de três desenhos com a mesma cara
+export const GLSL = { VERT_COMUM, VERT, FRAG_COMUM, NORMAL: FRAG_NORMAL, TINTA: FRAG_TINTA, APLICA: FRAG_TINTA_APLICA, VIDRO_COMUM: FRAG_VIDRO_COMUM, VIDRO: FRAG_VIDRO };
 // que textura veste cada material (nomes de campo/carros/texturas/indice.json). Troque aqui, ou em criaMateriais({ veste: {...} }), para outra época ou carro gasto
 export const VESTE_PADRAO = { tecido: { t: 'tecido/malha_preta' }, tecido2: { t: 'tecido/pontilhado' }, painel: { t: 'plastico/painel_areia' }, painel_claro: { t: 'plastico/painel_areia', cor: [5.6, 5.4, 5.1] }, couro: { t: 'tecido/couro_liso' }, forro: { t: 'tecido/forro' }, carpete: { t: 'tecido/carpete' }, plastico: { t: 'plastico/parachoque_novo' }, preto_liso: { t: 'plastico/preto_brilhante' }, borracha: { t: 'plastico/borracha' },
   aro: { t: 'metal/liga' }, calota: { t: 'metal/liga', cor: [.86, .86, .88], metal: .75 }, tambor: { t: 'metal/fundido' }, pinca: { t: 'metal/fundido' }, pneu: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, pneu_lado: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, banda: { t: 'pneu/banda_comum_novo', uv: 1 }, disco: { t: 'metal/disco_riscado', uv: 1 }, aco: { t: 'metal/roda_aco' }, motor_bloco: { t: 'metal/fundido' }, motor_tampa: { t: 'cofre/aluminio' }, radiador: { t: 'cofre/radiador' }, escape: { t: 'cofre/escape' } };

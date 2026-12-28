@@ -50,30 +50,37 @@ Motor atrás: `criaMecanica({ ..., motorAtras: true })`; motor a ar: `semRadiado
 
 ## Ler o estado
 - `dano.saude()` de 0 a 1, para `campo/menu/motor`. É o pior entre motor, radiador (piso 0,22) e óleo (piso 0,12). Zero só com motor morto, e motor morto não liga mais.
-- `dano.pecas[nome].est`: `presa`, `frouxa`, `aberta`, `pendurada`, `fora`; `.ang` em radianos; `.emperrada` na porta.
+- `dano.pecas[nome].est`: `presa`, `frouxa`, `aberta`, `pendurada`, `fora`; `.ang` em radianos; `.emperrada` de 0 (livre) a 1 (soldada), em porta, capô e tampa.
 - `dano.vidros[nome].est`: 0 inteiro, 1 trincado, 2 estilhaçado. `carro.quebradas.farol_e` e as outras luzes.
 - `mec.est` e `mec.efeito`: contrato do `dev.md`, mais `mec.efeito.vaza`, `marchas`, `arrasto`, `altura`, `estouro`. Ângulos em graus, + para a direita.
 - `dano.golpesDoJogo()` devolve `c.golpes` no formato do jogo, para o amassado visto de longe.
 - `dano.salva()` guarda só a lista de pancadas (menos de 100 bytes cada). `new Dano(c, { semente: o.semente, pelicula: o.pelicula }).refaz(o)` devolve o mesmo carro; a mecânica tem `mec.salva()` e `mec.abre()` à parte. Aro ralado não é salvo.
 
-**Avisos** de `dano.ouve(tipo, dados)`, para som e partícula (`p` no espaço do carro, `f` de 0 a 1): `batida {p,d,dv,fundo,forma,f}`, `raspa {p,vt,f}`, `vidro {peca,p,est,lam}`, `farol {peca,p}`, `abre {peca}`, `pende {peca}`, `solta {peca,massa,casca,vel,giro}`, `bate_peca {peca,f}` (capô ou porta batendo), `arrasta {peca,p,v,f}` (para-choque no chão), `pneu {roda,p}`, `forma {versao}` (a caixa de colisão mudou).
+**Avisos** de `dano.ouve(tipo, dados)`, para som e partícula (`p` no espaço do carro, `f` de 0 a 1): `batida {p,d,dv,fundo,forma,f}`, `raspa {p,vt,f}`, `vidro {peca,p,est,lam}`, `farol {peca,p}`, `abre {peca}`, `pende {peca}`, `solta {peca,massa,casca,vel,giro}`, `bate_peca {peca,f}` (capô ou porta batendo), `arrasta {peca,p,v,f}` (para-choque no chão), `pneu {roda,p}`, `emperra {peca,p,quanto}`, `forca {peca,p,f,abriu}` (alguém forçando), `carga_bate {id,tipo,p,f}` (volume batendo lá dentro), `derruba {id,item,p,v,giro,ang,meia,massa}` (caiu na rua: crie o corpo com isso), `forma {versao}` (a caixa de colisão mudou).
 
 ## Trânsito
 - Carro inteiro: `new THREE.InstancedMesh(inteiro(mod), materialUnico(), n)`, com `aInst` = (freio, farol, seta, floco) e cor por instância. Um desenho por modelo e nível.
 - Carro batido: `new Carro(mod, { materiais, unico: materialUnico({ instanciado: false }) })` e `new Dano(...)`. As peças viram uma malha só, um desenho (dois com a sombra), e continuam abrindo, pendendo e caindo. O vidro é opaco nesse modo.
-- Carro do jogador: materiais separados, uns 150 desenhos. **Acima dos 8 do contrato**; para chegar lá é preciso o atlas de texturas.
+- Carro do jogador: `const bib = await biblioteca(base, veste)` uma vez, depois `new Carro(mod, { materiais, completo: true, bib })` e `carro.atualiza()` a cada quadro. São **3 desenhos**: opaco, vidro e sombra. Porta, capô, tampa, roda e volante continuam se mexendo, porque a posição de cada peça vai num vetor lido pelo shader. No visor, `?separado` volta ao modo antigo para comparar.
+- O Tor completo tem 126 mil triângulos no arquivo e 175 mil depois de a chapa ser subdividida para amassar: acima dos 120 mil do contrato. A sombra desenha tudo de novo.
+
+## Porta-malas (`malas.js`)
+- `const carga = new Carga(carro.F.malas); const sobrou = carga.poe([{ id, tipo: 'bolsa' }, { id, tipo: 'arma', comp: 1.05 }]); dano.guarda(carga);` Usa os encaixes do `<id>.json`. `sobrou` traz o que não coube. `carga.tira(id)` devolve o volume.
+- Passe `acelBruta` (aceleração do carro sem filtro, m/s², eixo do carro) em `dano.passo`: é ela que joga a carga contra a tampa.
+- `dano.tenta('tampa', forca)`: 1 mão, 2 chute, 3 pé de cabra. Devolve `{ abriu, motivo, quanto }`. Vale para porta e capô. `dano.fecha('tampa')` devolve `false` se o trinco estourou.
+- Traseira a 45: a tampa amassa e emperra. A 75: o trinco estoura, a tampa abre e a carga cai na rua.
 
 ## Custo
 Medido na máquina de teste, dois núcleos e sem placa de vídeo: 7 carros batidos parados, 1,4 ms por quadro no total. Durante a batida o trabalho é fatiado: `dano.orcamento` (5 ms) é o alvo por quadro, com picos de 10 a 45 ms quando uma peça grande passa inteira. A primeira vez de cada modelo custa perto de 0,5 s em `prepara(mod)` (`malha.js`): chame na tela de carga.
-**60 qps com 40 carros numa RTX 2060 ainda não foi medido.** Para medir: visor, aba Pista, "Rua com 40 carros".
+Rua com 40 carros: 23 desenhos e 1,02 milhão de triângulos, já com a sombra. **60 qps com 40 carros numa RTX 2060 ainda não foi medido.** Para medir: `index.html?medir=tudo&luz=rua` e ler `window.__medida`.
 
 ## Testes
 - `node teste/mecanica.mjs`: 22 casos, sem navegador.
-- `node visor/teste/batidas.mjs`, em `campo/carros`: 13 batidas no Tor Quintal, com foto antes e depois e a prova de permanência. Resultado em `teste/RELATORIO.md`.
+- `node visor/teste/batidas.mjs`, em `campo/carros`: 14 batidas no Tor Quintal, com foto antes e depois e a prova de permanência. Resultado em `teste/RELATORIO.md`.
 
 ## Limites conhecidos
 - O carro do jogo não capota: `mMaxPitchRollAngle` é 1,2 e `AJUSTE.giraMax` segura o giro abaixo de 50 km/h. O teste solta os dois.
 - A pessoa do atropelo é uma cápsula rígida: marca a frente e o capô, mas não rola até o para-brisa. Isso vem com o boneco físico.
 - Em batida lateral funda, o forro da porta ainda pode furar a chapa em alguns pontos.
 - Pneu murcho só assenta no chão no carro completo; no de um desenho ele só baixa a roda.
-- Dobradiças são medidas na malha. Quando existir `<id>.json` com pivôs, falta ligar a leitura em `ficha()`.
+- As bolsas e o estojo do visor são formas de prova; no jogo entram os modelos de verdade nos mesmos encaixes. A carga não bate volume contra volume, só no vão do porta-malas.
