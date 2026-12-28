@@ -12,7 +12,7 @@
 - **Falta:** cartão de longe **do fogo** (fumaça e vapor já têm), brasa, tinta empolando, sombra da fumaça no chão, bater no teto do vão do MASP, carro passando rasgar, extintor.
 
 **PARA DANO:** `const f = luz.fumaca.solta('cofre0', { x, y, z, dx, dz, capo: { x, y, comp, larg }, lados: [frente, trás, esquerda, direita] })`. `cofre0/1/2` = fechado, meio, aberto; x y z = centro do carro no chão; dx dz = para onde aponta; `capo.x/y` = dobradiça. Atualize a posição por quadro; `f.forca` de 0 a 1; `f.fim()` apaga de baixo para cima. **De cada boca eu só uso a soma por lado**; se me passar a lista, eu converto. Fumaças: `motor`, `oleo`, `azulada`, `vapor`, `escape`, `bueiro`, `mato`.
-**PARA DEV:** vai no mesmo `ligar-obra.mjs`. São 34 MB de volumes, baixados só quando o efeito aparece. **Ninguém solta fumaça no jogo ainda**: escapamento e vapor dependem de quem chama.
+**PARA DEV:** vai no mesmo `ligar-obra.mjs`. São 26 MB de volumes, baixados só quando o efeito aparece. **Ninguém solta fumaça no jogo ainda**: escapamento e vapor dependem de quem chama.
 **Augusta:** as duas quadras assadas, z de 14 a 310. **Não fotografei a segunda à noite.**
 ### 28/12 12h50 · PRONTO · carro pisa no chão, poste corre na lataria, esquinas da Augusta assadas
 Antes e depois: `campo/luz/fotos/carro-no-chao.jpg`. Augusta: `campo/luz/fotos/augusta.jpg`.
