@@ -22,14 +22,17 @@ export class Carro {
   constructor(mundo, info, rodas, x, y, z, yaw, extra){
     const J = this.J = mundo.J, W = this.w = liga(mundo); this.m = mundo; this.info = info; const cat = (extra && extra.catalogo) || info.catalogo || doJogo(info, rodas, { ...(extra && extra.F || info.F), ...extra }); this.f = ficha(cat, (extra && extra.ajuste) || info.ajuste || {}); this.F = { massa: this.f.massa, cv: cat.cv, ...(info.F || {}), ...extra };
     this.rodas = [...rodas].sort((a, b) => b[0] - a[0] || a[2] - b[2]); this.xm = cat.xm ?? (this.rodas[0][0] + this.rodas[2][0]) / 2; this.fis = new Fisico(this.f); this.fis.casca = casca(this.f); this.repouso = .2; this.carga = [0, 0, 0, 0]; this.pesado = this.f.massa > 5000;
-    // caixa do Jolt sem a zona que amassa
-    const f = this.f, C = this.fis.casca, frente = C.cx + C.hl - C.max.f, tras = C.cx - C.hl + C.max.t, hx = (frente - tras) / 2, y0 = Math.max(.30, f.solo + .12), y1 = f.alt * .80, hz = f.larg / 2 - .16; this.off = [(frente + tras) / 2 - this.fis.cgx, (y0 + y1) / 2 - f.h, 0];
-    const cx = new J.BoxShapeSettings(new J.Vec3(hx, (y1 - y0) / 2, hz), .05), rt = new J.RotatedTranslatedShapeSettings(new J.Vec3(this.off[0], this.off[1], 0), new J.Quat(0, 0, 0, 1), cx), oc = new J.OffsetCenterOfMassShapeSettings(new J.Vec3(-this.off[0], -this.off[1], 0), rt), forma = oc.Create().Get();
+    const f = this.f, forma = this.forma();
     this.poeFis(x, y, z, yaw); const b = this.fis, cs = new J.BodyCreationSettings(forma, new J.RVec3(b.x, b.y, b.z), new J.Quat(b.qx, b.qy, b.qz, b.qw), J.EMotionType_Dynamic, 1); cs.mOverrideMassProperties = J.EOverrideMassProperties_CalculateInertia; cs.mMassPropertiesOverride.mMass = f.massa; cs.mFriction = .3; cs.mRestitution = 0; cs.mLinearDamping = cs.mAngularDamping = 0; cs.mAllowSleeping = false; cs.mGravityFactor = 0; if (J.EMotionQuality_LinearCast !== undefined) cs.mMotionQuality = J.EMotionQuality_LinearCast;
     this.corpo = mundo.bi.CreateBody(cs); J.destroy(cs); mundo.bi.AddBody(this.corpo.GetID(), J.EActivation_Activate); this.v3 = new J.Vec3(0, 0, 0); this.w3 = new J.Vec3(0, 0, 0); this.dado = null; W.carros.push(this);
     // rodas vistas como no Jolt, para quem lê vc.GetWheel(i).SetAngularVelocity / GetSteerAngle
     this.vc = { GetWheel: (i) => ({ SetAngularVelocity: (w) => { this.fis.rodas[i].w = w; }, GetAngularVelocity: () => this.fis.rodas[i].w, GetSteerAngle: () => -this.fis.rodas[i].est, HasContact: () => this.fis.rodas[i].chao, GetRotationAngle: () => this.fis.rodas[i].giro, GetSuspensionLength: () => .2 - (this.fis.rodas[i].comp - this.f.sobe) }) };
   }
+  // caixa do Jolt sem a zona que amassa, com o centro de massa onde ele está agora (a carga muda)
+  forma(){ const J = this.J, f = this.f, c = this.fis, C = c.casca, frente = C.cx + C.hl - C.max.f, tras = C.cx - C.hl + C.max.t, hx = (frente - tras) / 2, y0 = Math.max(.30, f.solo + .12), y1 = f.alt * .80, hz = f.larg / 2 - .16; this.off = [(frente + tras) / 2 - c.cgx, (y0 + y1) / 2 - c.f.h, 0];
+    const cx = new J.BoxShapeSettings(new J.Vec3(hx, (y1 - y0) / 2, hz), .05), rt = new J.RotatedTranslatedShapeSettings(new J.Vec3(this.off[0], this.off[1], 0), new J.Quat(0, 0, 0, 1), cx), oc = new J.OffsetCenterOfMassShapeSettings(new J.Vec3(-this.off[0], -this.off[1], 0), rt); return oc.Create().Get(); }
+  // peso levado: [{ massa, x, y, z }] na origem do modelo. Pode mudar com o carro andando
+  poeCarga(itens){ const J = this.J, c = this.fis, id = this.corpo.GetID(); if (!this.dado) this.leJolt(); c.poeCarga(itens); this.F.massa = c.m; const forma = this.forma(); this.m.bi.SetShape(id, forma, false, J.EActivation_Activate); this.corpo.GetMotionProperties().SetInverseMass(1 / c.m); const p = new J.RVec3(c.x, c.y, c.z), q = new J.Quat(c.qx, c.qy, c.qz, c.qw); this.m.bi.SetPositionAndRotation(id, p, q, J.EActivation_Activate); J.destroy(p); J.destroy(q); return this; }
   poeFis(x, y, z, yaw){ this.fis.poe(x + Math.cos(yaw) * this.xm, y, z - Math.sin(yaw) * this.xm, yaw); }
   // o que o Jolt mudou por conta própria (peça, boneco, prédio encostando na caixa interna, velocidade posta por fora) entra na física do carro
   leJolt(){

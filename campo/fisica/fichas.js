@@ -49,7 +49,7 @@ export function ficha(c, ajuste = {}){
     sobe: K.curso * .5, desce: K.curso * .5, Nest: [Nf, Nt], Nmola: [Mf * G, Mt * G], pneuMed: pn, R: pn.raio, larguraPneu: pn.larg, kPneu: pesado ? 900e3 : 150e3 + pn.larg * 320e3, Iroda: pesado ? 11 : .45 + 25 * pn.raio ** 2 * .22 * (pn.aro / 13),
     pneu: novoPneu({ mu, lat: ajuste.lat || (ano < 1985 ? .90 : .92), N0: massa * G / 4, sulco: ano < 2000 ? 4.5 : 5.5, kPa: pesado ? 750 : cl === 'suv' || eletrico ? 230 : 205, deriva: ano < 1985 ? 1.2 : 1, Lx: pn.raio * .55, Ly: pn.raio * 1.35 }),
     vira: K.vira * GRAU, sub: K.sub * GRAU, lento: K.lento, tracao: c.tracao, abs: !!c.abs, esp: c.esp ?? (!!c.abs && ano >= 2018), cvt, tetoV: eletrico ? vmax : 0, blocante: c.blocante || 0,
-    freioTotal: massa * G * 1.28, freioFrente: bc, freioAtraso: pesado ? .3 : .08, mao: Nt * 2 * 1.05,
+    freioTotal: (massa + (cl === 'picape' || cl === 'furgao' ? 350 : 0)) * G * 1.28, valvula: cl === 'picape' || cl === 'furgao' || cl === 'onibus', freioFrente: bc, freioAtraso: pesado ? .3 : .08, mao: Nt * 2 * 1.05,
     motor: { eletrico, Tmax, wT, wP, TP: Pmax / wP, wMax: eletrico ? (c.rpm_max ? c.rpm_max * RPM : vmax * 1.015 / R * (c.reducao || 10.5)) : wP * 1.08, wMin: eletrico ? 0 : (pesado ? 600 : 850) * RPM, I: eletrico ? .03 : pesado ? 2.4 : .07 + Tmax * .00055, freio: eletrico ? .22 : .11 },
     marchas, re: eletrico ? marchas[0] : marchas[0] * .97, auto, troca: eletrico ? 0 : cl === 'esportivo' ? .22 : auto ? .16 : ano < 1990 ? .55 : .42, rend: ajuste.rend || .90, CdA: (c.cx || .36) * area * (ajuste.ar || 1),
   };
