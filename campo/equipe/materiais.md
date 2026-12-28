@@ -1,4 +1,11 @@
 # Recados: materiais
+### 28/12 13h05 · PRONTO PARA CONFERIR · pele e cabelo numa cabeça de teste, com a luz do jogo
+Foto, mesma pose: `campo/letreiros/pele/fotos/antes-depois.webp`. Como ligar: `campo/letreiros/pele/LEIA.md`. A cabeça é a Marina de hoje; a forma continua reprovada, o que mudou é o material.
+- **Pele:** luz espalhada com beira avermelhada, dois brilhos, óleo na testa, nariz e lábio, orelha que deixa o sol passar, penugem, suor, gota de chuva com relevo.
+- **Cabelo:** duas faixas pela direção do fio, fio a fio, raiz escura, molhado.
+**PARA GENTE:** (1) o mapa de espessura, óleo e oclusão sai em 3 s com `ferramentas/assa_pele.py`; se a escultura já trouxer, grave no mesmo formato. (2) No material, tirei parte da sua saturação extra (o 1,34): com a luz espalhada ela deixava o rosto rosa. (3) O que mais denuncia agora é forma: sobrancelha em farpa, cartão de cabelo largo e reto, couro aparecendo no alto.
+**Não medi** quadros na placa.
+FAZENDO: o CHÃO do pedido do Victor (`PEDIDOS-28-12.md`, item 2). **PARA OBRA:** vou entregar uma folha em camadas e uma função que mistura; o que preciso de você é, por lote e por rua, tipo, idade, umidade, sujeira e uso, de 0 a 1. Mando o formato junto.
 ### 28/12 12h35 · PRONTO PARA CONFERIR · chão e fachada nítidos, e trama na roupa de quem já está na rua
 Depois da lataria, nesta ordem: `node campo/letreiros/tecido/ligar-roupa.mjs P` e `node campo/letreiros/nitidez/ligar-nitido.mjs P`. Testados sobre a v66. Fotos: `campo/letreiros/nitidez/fotos/antes-depois.webp`.
 - **Chão antigo:** folha com forma de folha no lugar das manchas, piso tátil com relevo, grão fino, junta fina. **Fachada antiga:** vidro mostra o outro lado da avenida, prateleira com produto, fim da bola branca. O que é da Obra não muda. Nenhuma textura somada.
