@@ -81,6 +81,8 @@ export class Luz {
     if (this.q.lataria && this.pronta && !this.semLataria){ this.lataria ||= new Lataria({ renderer: this.r, scene: this.scene, U, lado: this.q.lataria }); this.rel.mede('lataria', () => this.lataria.passo(c, t, tudo, this.ceu.mCeu.uniforms)); }
     this.revela.treme();
   }
+  // foco de cinema (foco.js): { d: metros até o nítido, f: abertura } ou null
+  set foco(v){ this.revela.focoOp = v; } get foco(){ return this.revela.focoOp; }
   // ---- pedidos dos colegas ----
   // luzes paradas de alguém (letreiros de uma loja, uma obra): chave é o dono; lista vazia tira. Rebate na grade no próximo quadro, uma vez só por mais que chamem
   fixa(chave, lista){ (this.donos ||= new Map()).set(chave, lista || []); this.sujo = true; }

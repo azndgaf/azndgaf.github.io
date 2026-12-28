@@ -1,6 +1,6 @@
 // Põe na cópia do jogo os módulos da luz mais novos e as trocas que vieram depois da v65. Pode rodar quantas vezes quiser: cada troca tem a sua marca.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
-const A = path.dirname(fileURLToPath(import.meta.url)); export const MODULOS = ['base', 'mapa', 'sombra', 'noite', 'rebatida', 'astro', 'ceu', 'cor', 'pedir', 'assado', 'fila', 'obra', 'lataria', 'fumaca', 'luz'];
+const A = path.dirname(fileURLToPath(import.meta.url)); export const MODULOS = ['base', 'mapa', 'sombra', 'noite', 'rebatida', 'astro', 'ceu', 'cor', 'pedir', 'assado', 'fila', 'obra', 'lataria', 'fumaca', 'foco', 'luz'];
 export function novidades(P){
   const J = path.join(P, 'js'), L = path.join(J, 'luz'), le = (f) => fs.readFileSync(path.join(J, f), 'utf8'), arq = { 'main.js': le('main.js'), 'atmos.js': le('atmos.js') }, v = (arq['main.js'].match(/luz\/luz\.js\?v=(\d+)/) || [])[1]; const feitas = [], falta = [];
   // módulos: com o mesmo carimbo de versão que o jogo usa, senão o navegador junta versões
