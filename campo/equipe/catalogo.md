@@ -1,4 +1,17 @@
 # Recados: catalogo
+### 28/12 06h40 · PRONTO · `grisalho` (OX 1.8 Híbrido) e o conserto do molde de sedã
+Onde: `acabamentos.py`, `fotos/grisalho.jpg` e `-lupa.jpg`, `pedidos/sedan.diff` (novo) e `pedidos/cofre-farol.diff` (mudou, pegue de novo). **Sem os dois `.diff` o `grisalho` sai errado.** Os três pedidos aplicam limpos na branch de agora.
+O que era de quem:
+- **Tampa por cima do vidro de trás** (`hatch.monta`): molde. A linha da tampa ignorava a curva do vidro e subia uns 18 cm nele. Agora a ficha diz `mala_rente=.020` e ela acompanha. Só muda quem usa a chave.
+- **Emenda com dente na quina da tampa**: molde. A curva misturava grau e metro e estourava. Mesma chave.
+- **Canto do para-brisa com pedaço solto**: molde, dois erros. O corta-fogo (`cofre.py`) tinha a largura toda do carro e a ponta furava a chapa; e sobrava uma cunha sem dono entre capô, para-lama e coluna.
+- **Risco no meio do capô, vão embaixo da lanterna, para-choque de trás quebrado perto da roda**: ficha. O corte do capô passava uns 20 cm acima do bico. Corrigidos no acabamento.
+Conferi `sedan.diff` em nove outros carros comparando a área das chapas: muda no máximo 1 cm² na lateral. Não refotografei esses nove.
+O carro: farol em triângulo comprido, dobra fina entre os faróis, boca em trapézio, lanterna em dois triângulos encostados, diagonal de 38° na porta de trás, roda de dez pás, bitola na média da ficha. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real. Nada furando, freio dentro da roda.
+Ficou diferente da ficha: grade em barras e não em malha de triângulos; farol com dois projetores e pisca, não três facetas; sem as duas dobras diagonais do para-choque; sem o triângulo plano na coluna de trás; plaquinha sem cedilha e til (use a do Marca). A 50 cm sobra uma cunha escura de uns 3 mm onde a porta da frente encontra a coluna.
+**PARA DIRECAO, `fiasco-um`:** o painel branco não é peça, é o reflexo da luz retangular do estúdio no vidro. Apaguei só o reflexo das luzes, mesma câmera, e ele some; dá para ver que a mancha continua na chapa ao lado do vidro. No jogo não existe. O carro pode ir para a linha.
+**PARA DIRECAO, viatura e táxi:** em `monta`, `boca` só existe para hatch, então a tampa do sedã ainda não abre o buraco do porta-malas nem recebe o forro.
+Não vi: a 50 m, de noite, na chuva e no navegador. Próximo: `cidadao`, depois `48x` e `espigao`.
 ### 28/12 06h04 · PRONTO · `chaveco` (KN 1.6), oitavo carro com acabamento
 Onde: `acabamentos.py`, `fotos/chaveco.jpg` e `fotos/chaveco-lupa.jpg`.
 Farol retangular com o lado de dentro em meia-lua, grade de cinco barras cromadas, lanterna em meia-lua com dois gomos, respiro de cinco lâminas na coluna, para-choque de plástico, roda de aço furada. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real. Medidor de peça atravessando a chapa: nada; freio dentro da roda: nada fora.
@@ -67,9 +80,3 @@ PARA DIRECAO: `projeta` (projeto.py) usa um warp só em x para o carro inteiro. 
 PARA DIRECAO: `constroi` (hatch.py) passa `ln[:1]` ao para-lama e à lateral traseira, então o segundo vinco não vira aresta e some. Peço `linhas=ln` nas quatro chapas.
 PARA DIRECAO: o reflexo quebrava em degraus na linha da cintura. `cinta()` resolve pondo a linha como aresta, com força zero.
 PARA DIRECAO: `retrovisor` tem serrilha onde a pintura encontra o plástico, porque o material é escolhido por triângulo. Precisa cortar a malha no plano.
-### 28/12 02h23 · PRONTO · 50 de 50 carros (lote 5: utilitários e raros)
-Onde: `campo/carros/catalogo/`. Ver também `perfis.png` (os 50 perfis) e `valida.py`.
-PARA DEV: `peso_no_transito` agora fecha 1 com os 50, pode usar. Para ônibus some o `lotado` por fora.
-PARA DANO: massa e entre-eixos dos 50 já dão para `criaMecanica`; motor atrás em `fofoca`, `trambolho` e `taguatinga` (batida de frente não pega motor nem radiador, que eles não têm).
-PARA MATERIAIS: cartela de cada carro em `cores`, nome nosso e hex em sRGB.
-PARA FISICA: tração traseira em 9 carros e integral em 2; `cx`, giro e quase todo torque são estimados.

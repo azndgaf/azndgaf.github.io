@@ -303,4 +303,71 @@ def chaveco(_,q,g):
     k=b(.40); c['letras']=[('CHAVECO','t',k,.800,.020),('KN 1.6','t',-k,.800,.020)]
     return c
 
-ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco}
+def malas_sedan(c,pts,yt,zb,zp=.655):
+    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
+    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
+    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
+    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
+    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(0,zb)]
+
+def malas_sedan(c,pts,yt,zb,zp=.655):
+    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
+    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
+    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
+    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
+    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(0,zb)]
+
+def malas_sedan(c,pts,yt,zb,zp=.655):
+    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
+    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
+    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
+    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
+    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(0,zb)]
+
+def malas_sedan(c,pts,yt,zb,zp=.655):
+    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
+    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
+    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
+    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
+    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(0,zb)]
+
+def malas_sedan(c,pts,yt,zb,zp=.655):
+    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
+    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
+    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
+    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
+    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(4,zb),(0,zb)]
+
+def malas_sedan(c,pts,yt,zb,zp=.655):
+    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
+    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
+    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
+    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
+    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(4,zb),(0,zb)]
+def grisalho(_,q,g):
+    c=refaz(q); T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']; ed=c['ed']; c['bit']=.769
+    # tampa do porta-malas nasce abaixo da base do vidro e sobe até a aba
+    k=[p for p in c['curvas']['capo'] if p[0]>-1.45]; c['curvas']['capo']=[(-2.42,1.060),(-2.28,1.066),(-2.10,1.063),(-1.84,1.052),(-1.62,1.049)]+k
+    malas_sedan(c,[(-1.764,.600),(-1.86,.632),(-1.98,.646),(-2.14,.650)],(.648,.625),.655); c['mala_rente']=.020; c['passo_lat']=.017
+    c['dlo'].update(fim=-1.500,ponta=[(-1.572,1.072)],quebras=[(-1.337,-1.361,.30)])
+    # ombro seco e diagonal de 38 graus na porta de trás
+    n,t=c['nariz_x'],c['tras_x']; c['calhas']=[]; c['vincos']=[dict(linha=[(n-.12,.765),(ed,.800),(.30,.842),(-.80,.888),(et-.30,.905),(t+.10,.905)],ini=-1.95,fim=n-.25,some=.35,forca=.24,raio=.005,alcance=.11)]
+    d=dict(linha=[(-.30,.420),(-.95,.420+.65*.781)],ini=-.93,fim=-.33,some=.14,forca=.42,raio=.005,alcance=.050); c['vincos']+=trilho(c['vincos'][0])+[d]+trilho(d)+cinta(c,-1.55,.95)
+    c['raios']=dict(c['raios'],coluna_a=.080)
+    # farol: triângulo comprido, ponta para dentro e ponta para o para-lama
+    P=[(.385,.703),(.535,.620),(.850,.752)]; a,b,e=F(P); c['farol_pts']=[[a,b],[b,e],[e,a]]
+    m=lambda y:F([(y,.68)])[0][0]; c['farol']=dict(lente='lente',fundo='farol_fundo',prof=.110,enc=.92,copos=[(m(.520),.668,.030,.055,'proj'),(m(.615),.686,.028,.055,'proj'),(m(.700),.712,.020,.045,'seta')])
+    # capô desce até a dobra fina que liga os faróis
+    c['capo_frente']=F([(0,.7135),(.15,.7135),(.30,.7125),(.392,.710)]); la=lat(c,'f',ed+.330,.700)
+    c['pc_topo']=denso_f([(0,.6975),(a[0]*.6,.6975)]+F([(.396,.6975),(.520,.640),(.560,.640),(.790,.729)])+[(la,.729)]); c['pc_emenda']=[(ed+.330,.729),(ed+.340,.66),(ed+.352,.58)]
+    f=c['frente_']; ga=a[0]-.8; f.update(g_folga=.003,g_cima=[(0,.7105),(ga*.6,.7105),(ga,.7085)],g_baixo=[(0,.7000),(ga*.6,.7000),(ga,.7010)],ga=ga-.5,barras=[.7053],b_inc=0,mat_barra='cromado',esp=.0030,emb=(.660,.037),filetes=6,saia=.195)
+    f['bocas']=[F([(0,.500),(.30,.497),(.420,.480),(.560,.262),(.50,.246),(0,.240)]),F([(.660,.290),(.800,.300),(.790,.410)])]; c['placa_f']=.405; c['placa_f_dx']=.012
+    # lanterna: dois triângulos encostados pela base
+    s=lat(c,'t',-1.880,.955); L=T([(.420,.930),(.655,1.000),(.655,.860)]); c['lant_pts']=[[L[0],L[1]],[L[1],(s,.965)],[(s,.965),L[2]],[L[2],L[0]]]
+    u=lambda y:T([(y,.93)])[0][0]; c['lanterna']=dict(lente='lanterna',fundo='refletor',prof=.060,enc=.92,copos=[(u(.600),.930,.032,.040,'freio'),(u(.720),.930,.032,.040,'freio'),(u(.520),.930,.020,.034,'re')])
+    zp=.655; xa=et-float(np.sqrt(c['ra']**2-(zp-c['rz'])**2))-.030; c['pt_topo']=denso(c,[(0,zp),(20,zp),(lat(c,'t',xa,zp),zp)]); c['pt_emenda']=[(xa,zp),(xa-.004,.60)]
+    c['placa_t']=.760; c['emb_t']=(.905,.037); x=c['extra']; x.pop('barra_luz',None); x.update(tanque=(-1.555,.800,.072),pisca=None,refletor_t=(T([(.62,.42)])[0][0],.420,4.5,.012))
+    k=T([(.44,.70)])[0][0]; c['letras']=[('JACANA','t',k,.700,.022),('OX 1.8','t',-k,.700,.022)]
+    return c
+
+ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco,'grisalho':grisalho}

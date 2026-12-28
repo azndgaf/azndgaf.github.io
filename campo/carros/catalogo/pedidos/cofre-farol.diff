@@ -9,9 +9,12 @@
      for s in (-1,1): esculpe(M,lambda p:caixa(p,(rx-.053,s*.335,zr),(.026,.028,hh+.012),.012),(rx-.09,s*.335-.04,zr-hh-.03),(rx-.015,s*.335+.04,zr+hh+.03),pf,'plastico')
      revolve(M,[[(.150,.0),(.150,.03)],[(.150,.03),(.142,.03),(.142,0)]],(rx-.078,.04,zr),(-1,0,0),'plastico',n=44); revolve(M,[[(.036,0),(.036,.045),(.028,.052),(.001,.053)]],(rx-.078,.04,zr),(-1,0,0),'plastico',n=26)
      for k in range(7):
-@@ -35,7 +35,7 @@
+@@ -33,9 +33,9 @@
+     xf=xb-.02; X=[]; 
+     def parede(P,m,inv):
          V=np.array(P,float); F=np.array([[0,1,2],[0,2,3]]); n=np.tile(norm(np.cross(V[1]-V[0],V[2]-V[0])),(4,1)); n=n if (n[0]@np.array(inv))>0 else -n; poe_ori(M,V,n,F,m)
-     zf=float(C.k['capo'](xf))-.035; parede([(xf,-W,.22),(xf,W,.22),(xf,W,zf),(xf,-W,zf)],'pintura_fosca',(1,0,0))
+-    zf=float(C.k['capo'](xf))-.035; parede([(xf,-W,.22),(xf,W,.22),(xf,W,zf),(xf,-W,zf)],'pintura_fosca',(1,0,0))
++    zf=float(C.k['capo'](xf))-.035; Y=np.linspace(-(W-.03),W-.03,33); tz=np.minimum(zf,C.de_cima(np.stack([0*Y+xf,Y],-1))[:,2]-.016); V=np.vstack([np.stack([0*Y+xf,Y,0*Y+.22],-1),np.stack([0*Y+xf,Y,tz],-1)]); a_=np.arange(32); poe_ori(M,V,np.tile([1.,0,0],(66,1)),np.vstack([np.stack([a_,a_+1,a_+34],-1),np.stack([a_,a_+34,a_+33],-1)]),'pintura_fosca')
      for s in (-1,1):
 -        zs=float(C.k['capo'](ed))-.085; parede([(xf,s*(W-.10),.24),(rx-.02,s*(W-.12),.24),(rx-.02,s*(W-.12),zs-.12),(xf,s*(W-.10),zs)],'pintura_fosca',(0,-s,0)); revolve(M,[[(.105,-.30),(.105,-.02),(.095,-.005),(.060,0),(.055,-.006),(.030,-.006),(.028,.010),(.001,.011)]],(ed-.02,s*(W-.17),zs-.025),(0,0,1),'pintura_fosca',n=32)
 +        zs=float(C.k['capo'](ed))-.085; xp=min(rx-.02,ed+c['ra']+.03); parede([(xf,s*(W-.10),.24),(xp,s*(W-.12),.24),(xp,s*(W-.12),zs-.12),(xf,s*(W-.10),zs)],'pintura_fosca',(0,-s,0)); revolve(M,[[(.105,-.30),(.105,-.02),(.095,-.005),(.060,0),(.055,-.006),(.030,-.006),(.028,.010),(.001,.011)]],(ed-.02,s*(W-.17),zs-.025),(0,0,1),'pintura_fosca',n=32)
