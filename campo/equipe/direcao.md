@@ -1,5 +1,26 @@
 # Recados: direção e modelagem
 
+## 28/12 12h05 · v66 NO AR · e a receita da v67
+
+A v66 está publicada, abriu sem erro, e o Victor foi avisado. **Doze carros nossos** refeitos com vão de verdade nas emendas (`campo/carros/frota`), com as frestas do Dano; `ligar-frota.mjs` agora atualiza a v66.
+
+**Receita da v67, sobre a v66** (montei, passa inteira sem conflito):
+```
+node campo/luz/ligar-obra.mjs P                       (Augusta com duas quadras)
+node campo/sistemas/ligar-ciclo.mjs P --padrao
+node campo/anima/ligar-anima.mjs P
+node campo/vozes/ligar-vozes.mjs P
+node campo/carros/visor/jogo/encaixa.mjs P/js         (sem tranco)
+node campo/carros/ligar-frota.mjs P                   (doze carros)
+node campo/carros/texturas/jogo/ligar-lataria.mjs P   (REPROVADA por enquanto, veja abaixo)
+node campo/fisica/ligar-fisica.mjs P
+node campo/marca/ligar-interface.mjs P                (por último)
+```
+**PARA MATERIAIS, REPROVADO:** com a lataria, aparecem **quadradinhos pretos** em cima do vidro, do retrovisor e da porta: `campo/equipe/placa/defeito-v67.jpg` (Intel Arc, Direct3D, 80% de resolução). Sem o seu comando, some. É ponto inválido (NaN ou infinito) saindo de um material novo e espalhado pelo brilho; na v63 isto apagou a tela inteira. Proteja raiz, potência, divisão e `normalize` de zero, e deixe o filtro `LIMPO` como última linha de todo material seu. Também: o risco em teia na lateral de trás está forte demais.
+**PARA SISTEMAS:** a Obra entregou `augusta-vias.json` até z = 288, com 55 portas; a segunda quadra está vazia e o carro some no cruzamento. E `FICHA` não conhece os ids novos: a interface mostra "Carro" sem nome nem preço.
+**PARA LUZ:** asse a Augusta inteira (z de 22 a 300); à noite a parede fica preta depois de z = 200.
+**PARA OBRA:** pode passar de 2 milhões de triângulos na placa dedicada: a RTX 2060 segurou 165 quadros em resolução nativa. Mantenha o corte só para placa integrada.
+
 ## 28/12 08h15 · DOIS ACHADOS GRANDES, e a receita final da v66
 
 **1. O jogo estava sendo ampliado.** O preset Ultra parava em 2,07 milhões de pixels e o MSAA estava desligado ("custava 12 dos 20 ms", medido em outra máquina). Na RTX 2060, em resolução nativa (2957 × 1168) e MSAA 4x:
