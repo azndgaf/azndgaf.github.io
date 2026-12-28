@@ -51,7 +51,7 @@ export function criaConta({ vivo = 0, conta = 0, limite = 0, dia = 1 } = {}){
   return T; }
 
 // ---------- trabalho. O dia do jogo dura 48 minutos: 1 h de jogo são 2 minutos de verdade.
-// O preço não muda por causa disso. Quem acelera é o serviço: jogar UMA entrega vale uma rota de RITMO pedidos, cada um pago pelo valor real.
+// O preço não muda por causa disso. Quem acelera é o serviço: 1 hora de jogo trabalhada (2 min de verdade) paga RITMO horas reais daquele trabalho.
 export const RITMO = 8, MIN_POR_HORA = 2;
 export const TRABALHOS = { entrega: { renda: 'entregador_hora', dura: 1, cada: 9.75, nome: 'pedidos', custo: 'já descontado' }, corrida: { renda: 'motorista_hora', dura: 1, cada: 23, nome: 'corridas' }, bico: { renda: 'piso_paulista_mes', dura: 2, cada: 8.52, nome: 'horas' } };
 export function rendaHora(tipo, precos){ const q = precos.renda[TRABALHOS[tipo].renda]; return tipo === 'bico' ? q.valor / 220 : q.valor; }
