@@ -2,7 +2,7 @@
 
 - **Cortinas**: time de futebol, preto e branco; escudo próprio com cortina de teatro aberta. **Coqueiros**: time rival, verde; escudo próprio com um coqueiro. Não copiar escudo, uniforme, mascote nem hino de clube real. Torcedor é gente comum; a camisa nunca marca quem comete crime.
 - **MyFudi**: entrega de comida, vermelho, jaqueta e bag do motoboy.
-- **Boobies**: aplicativo de corrida, rosa; mascote é o atobá de pés azuis (booby em inglês). Adesivo pequeno no para-brisa.
+- **Boobies**: aplicativo de corrida, só preto e branco, palavra em letra simples, grossa e arredondada, desenho nosso (Victor, 27/12 21:39: o adesivo rosa com o atobá não lembrava aplicativo de corrida; saiu). Plaquinha preta acesa no canto do para-brisa e tela preta no celular. Celular do motorista sempre com a tela virada para ele.
 - **Rio**: loja de internet e entregas; símbolo é um entregador de braços abertos no alto de um morro. NÃO desenhar a estátua do Cristo (a Arquidiocese do Rio reivindica direitos sobre o uso comercial da imagem; confirmar antes se um dia quiser usar).
 - **Dinheiro do jogo**: lembra o real, com animais diferentes dos verdadeiros e desenho próprio, nunca cópia da cédula.
 
