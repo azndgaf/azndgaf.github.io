@@ -474,9 +474,9 @@
  "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
  "triangulos": {
   "l0": 190540,
-  "l1": 90442,
+  "l1": 90538,
   "l2": 32044,
-  "l3": 6457,
-  "l4": 3195
+  "l3": 6451,
+  "l4": 3318
  }
 }

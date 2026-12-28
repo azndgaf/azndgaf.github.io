@@ -108,7 +108,7 @@ def constroi(id_):
         if k.startswith('porta_') and k[6].isdigit(): port['e'+k[6]]=(Ld(p,1),1,E(p))
     pm=m['so_esquerda'].get('porta_motorista'); jm=m['so_esquerda'].get('janela_motorista'); pmot=Ld(pm,1) if pm else Polygon()
     roda_=[Le([(x+r*np.cos(t),max(R+r*np.sin(t),zb-.1)) for t in np.radians(np.linspace(-35,215,40 if Q.n<3 else 14))],s) for x,r in arcos for s in (1,-1)]; furos=unary_union(roda_+[p[0] for p in port.values()]+[pmot])
-    xA=C.xf-(.36 if bus else .42); lim=lambda x,sg:float(C.lado(x,1.2,sg)[0]); sE,sD=lim(xA,1),lim(xA,-1); tE,tD=lim(C.xt+.30,1),lim(C.xt+.30,-1); faixa=lambda a,b,z0,z1:box(a,z0,b,z1)
+    xA=C.xf-(.36 if bus else .295); lim=lambda x,sg:float(C.lado(x,1.2,sg)[0]); sE,sD=lim(xA,1),lim(xA,-1); tE,tD=lim(C.xt+.30,1),lim(C.xt+.30,-1); faixa=lambda a,b,z0,z1:box(a,z0,b,z1)
     # curva da frente acompanha o para-brisa: a emenda lateral segue x constante
     fr=Polygon(np.vstack([C.lado(xA+0*np.linspace(zb,zc,30)+(np.minimum(0,C.ff(np.linspace(zb,zc,30))-C.xf))*.92,np.linspace(zb,zc,30),1),C.lado(xA+0*np.linspace(zc,zb,30)+(np.minimum(0,C.ff(np.linspace(zc,zb,30))-C.xf))*.92,np.linspace(zc,zb,30),-1)])).buffer(0); tz=faixa(tD-C.P,tE,zb,zc); esq=faixa(tE,C.sf,zb,zc).difference(fr); dir_=faixa(C.sf,tD,zb,zc).difference(fr)
     # ------------------------------------------------ laterais
@@ -143,6 +143,7 @@ def constroi(id_):
                 if g.contains(w): o.chapa('p',w,'ambar',vao=0,dobra=.001,aba=.006,fundo=-.004)
     # ------------------------------------------------ portas
     fic_portas=[]
+    FORA_=dict(d1=.18,d2=.085)            # micro: as folhas saem e correm por fora da chapa, porque os degraus ficam atrás delas
     zp_=m['interior']['piso'][0][1]/1000+.014
     for nome,(g,sg,pts) in port.items():
         px=[x for x,_ in pts]; z0,z1=min(z for _,z in pts)+.01,max(z for _,z in pts); xa,xb=max(px),min(px); unica=(not bus and nome=='d1'); folhas=[(xa,xb,'a')] if unica else [(xa,(xa+xb)/2,'a'),((xa+xb)/2,xb,'b')]
@@ -152,7 +153,7 @@ def constroi(id_):
             if Q.n<3: o.chapa('p',w.difference(vi),'plastico',vao=.006,dobra=0,aba=0,fundo=.036,avesso=True)
             if Q.n<2:                                    # borracha de encontro e pega-mão por dentro
                 b0=w.bounds; xm_=(xa+xb)/2; o.chapa('p',Le([(xm_-.013,z0+.01),(xm_+.013,z0+.01),(xm_+.013,z1-.02),(xm_-.013,z1-.02)],sg),'borracha',vao=0,dobra=.002,aba=.012,fundo=-.003) if not unica and f=='a' else None
-                q=np.array([[ (b0[0]+b0[2])/2,z] for z in (zm+.10,zm+.12,zm+.62,zm+.64)]); P=C.vai('p',q); n=C.n('p',q); P=P-n*np.array([.040,.085,.085,.040])[:,None]; tubo(M,P,.012,'aco',n=10,raio=.03)
+                q=C.lado(0*np.arange(4.)+(xb+.24 if unica else (a+b)/2),np.array([zm+.10,zm+.12,zm+.62,zm+.64]),sg); P=C.vai('p',q); n=C.n('p',q); P=P-n*np.array([.034,.085 if bus else .054,.085 if bus else .054,.034])[:,None]; tubo(M,P,.012,'aco',n=10,raio=.03)
         # vão da porta: marco preto, soleira de alumínio, régua de luz
         M.peca='portal'; so_=g.intersection(box(-9e3,0,9e3,zp_-.003)) if bus else Polygon(); o.chapa('p',so_,'preto_liso',vao=.002,aba=.05) if not so_.is_empty else None; mk_=g.buffer(.03,join_style=2).difference(g.buffer(-.002)); 
         if Q.n<3:
@@ -160,11 +161,11 @@ def constroi(id_):
             xs=np.array([xb,xa]); P=C.vai('p',C.lado(np.linspace(xb+.01,xa-.01,8),0*np.arange(8)+z0-.004,sg)); I=P-[0,sg*.14,0]; X=np.vstack([P,I]); poe_ori(M,X,np.tile([0,0,1.],(16,1)),grade(2,8,False),'aco')
         yj=float(C.vai('p',C.lado([(xa+xb)/2],[1.2],sg))[0,1])
         yp=[sg*(abs(float(C.vai('p',C.lado([x_],[z0+.02],sg))[0,1]))-.014) for x_ in (xa,xb)]
-        fic_portas.append(dict(nome=nome,lado='esquerda' if sg>0 else 'direita',largura=round(xa-xb,3),altura=round(z1-z0,3),x=[xb,xa],y=yj,z=z0,folhas=[dict(no=f'porta_{nome}_a',corre=[-(xa-xb)+.02,sg*.075,0])] if unica else [dict(no=f'porta_{nome}_a',pivo=[xa+.012,yp[0],z0],graus=90*sg),dict(no=f'porta_{nome}_b',pivo=[xb-.012,yp[1],z0],graus=-90*sg)]))
+        fic_portas.append(dict(nome=nome,lado='esquerda' if sg>0 else 'direita',largura=round(xa-xb,3),altura=round(z1-z0,3),x=[xb,xa],y=yj,z=z0,folhas=[dict(no=f'porta_{nome}_a',corre=[-(xa-xb)-.01,sg*FORA_[nome],0])] if unica else [dict(no=f'porta_{nome}_{f_}',corre=[k_*((xa-xb)/2+.01),sg*FORA_[nome],0]) for f_,k_ in (('a',1),('b',-1))] if not bus else [dict(no=f'porta_{nome}_a',pivo=[xa+.012,yp[0],z0],graus=90*sg),dict(no=f'porta_{nome}_b',pivo=[xb-.012,yp[1],z0],graus=-90*sg)]))
     if pm:
         M.peca='porta_motorista'; w=pmot; ja=red(w.buffer(-.055,join_style=2).intersection(box(-9e3,zv0,9e3,9)),.03); o.chapa('p',w.difference(ja),'pintura',vao=.003,aba=.03); o.chapa('p',ja.buffer(.03).difference(ja),'borracha',vao=0,dobra=.001,aba=.006,fundo=-.001); o.chapa('p',ja,'vidro',vao=.001,dobra=.0008,aba=.004,fundo=.004)
         if Q.n<3: o.chapa('p',w.difference(ja),'painel',vao=.004,dobra=0,aba=0,fundo=.05,avesso=True)
-        if Q.n<2: q=C.vai('p',C.lado([.46+d],[zv0-.10],1))[0]; n=C.n('p',C.lado([.46+d],[zv0-.10],1))[0]; relevo(M,box(-.075,-.014,.075,.014).buffer(.004),lambda a,b:.020+0*a,q,base(n),'preto_liso',passo=.05,lado=.018,bisel=.004); q=C.vai('p',C.lado([.95+d],[.52],1))[0]; tubo(M,[q+[.16,.0,0],q+[.14,.05,0],q+[-.14,.05,0],q+[-.16,0,0]],.013,'preto_liso',raio=.03)
+        if Q.n<2: q=C.vai('p',C.lado([.46+d],[zv0-.10],1))[0]; n=C.n('p',C.lado([.46+d],[zv0-.10],1))[0]; relevo(M,box(-.070,-.009,.070,.009).buffer(.009),lambda a,b:.020+0*a,q,base(n),'preto_liso',passo=.05,lado=.018,bisel=.004); q=C.vai('p',C.lado([.95+d],[.52],1))[0]; tubo(M,[q+[.16,.0,0],q+[.14,.05,0],q+[-.14,.05,0],q+[-.16,0,0]],.013,'preto_liso',raio=.03)
     # ------------------------------------------------ frente
     F_=m['frente']; clip=box(-9e3,zb,9e3,zc-.03); pch=Pt(F_['parachoque']['p'],1); zp=max(z for _,z in K(F_['parachoque']['p']))-.01; inf=fr.intersection(box(-9e3,zb,9e3,zp)); fa=[g for g in dois(F_['farol']['p'],1)]; FA=unary_union(fa)
     pb=red(Pt(F_['parabrisa']['p'],1),.05); le=[(y,z) for y,z in K(F_['letreiro']['p'])]; zl0,zl1=min(z for _,z in le),max(z for _,z in le); kz=lambda z:zl0-.01+(z-zl0)*min(1,(zc-.075-zl0)/(zl1-zl0)); let=red(Pt([(y,kz(z)) for y,z in le],1,True,False),.03)
@@ -207,7 +208,7 @@ def constroi(id_):
     if bus: o.chapa('p',vn,'preto',vao=0,dobra=0,aba=0,fundo=.022)
     for g in partes(vn) if Q.n<2 else []:
         a,b,c_,e_=g.bounds; q=np.c_[np.linspace(a+.004,c_-.004,8),0*np.arange(8)+(b+e_)/2]; P=C.vai('p',q); N=C.n('p',q); varre(M,P-N*.010,np.array([(-.018,.010),(.016,-.012),(.018,-.009),(-.016,.013)]),'plastico',cima=N,tampas=False)
-    if Q.n>2: M.peca='miolo_longe'; pl0=C.pol.buffer(-.10,join_style=1).simplify(.05); relevo(M,pl0,lambda a,b:0*a,(0,0,zv0+.16),np.eye(3),'painel',passo=9.,lado=max(.12,zv0+.16-2*R-.05))          # de longe: o miolo escuro no lugar do interior
+    if Q.n>2: M.peca='miolo_longe'; pl0=C.pol.buffer(-.10,join_style=1).simplify(.05).intersection(box(-99,-9,C.xf-(.45 if bus else .75),9)); relevo(M,pl0,lambda a,b:0*a,(0,0,zv0+.16),np.eye(3),'painel',passo=9.,lado=max(.12,zv0+.16-2*R-.05))          # de longe: o miolo escuro no lugar do interior
     M.peca='lanterna'; mol=LT.buffer(.022,join_style=1); o.chapa('p',mol.difference(LT),'preto_liso',vao=.001,dobra=.002,aba=.03,fundo=-.004)
     for i,g in enumerate(lt):
         k=i//2; mt='lanterna' if k!=1 or not bus else 'ambar'; mt='lente_re' if (k==2 and bus) else mt; g=red(g,.018); o.chapa('p',g,mt,vao=.001,dobra=.002,aba=.03,mat_aba='refletor',fundo=-.001); a,b,c_,e_=g.bounds; q=np.array([[(a+c_)/2,(b+e_)/2]]); p=C.vai('p',q)[0]; n=C.n('p',q)[0]; o.chapa('p',g.buffer(.004),'refletor',vao=0,dobra=0,aba=0,fundo=.034)
@@ -238,6 +239,7 @@ def constroi(id_):
     M.peca='chassi'; fl=planta_(C,C.zb+.01,.03).simplify(.01); cx=unary_union([box(x-ra,s*.60 if s>0 else -1.4,x+ra,1.4 if s>0 else -.60) for x,ra in arcos for s in (1,-1)]); relevo(M,fl.difference(cx),lambda a,b:0*a,(0,0,zb+.03),np.array([[1.,0,0],[0,-1.,0],[0,0,-1.]]),'preto',passo=2.,lado=.02); 
     if Q.n<2: [tubo(M,[(x,-.9,R-.02),(x,.9,R-.02)],.055,'preto',n=12) for x,_ in arcos]; [esculpe(M,lambda q_:caixa(q_-np.array([arcos[1][0],0,R]),(0,0,0),(.22,.20,.21),.12),(arcos[1][0]-.25,-.25,R-.25),(arcos[1][0]+.25,.25,R+.25),.04,'preto')]
     fic=dentro(M,C,o,m,bus,port,arcos,R,zc,zb) if Q.n<4 else {}
+    if pm: xh=pm[0][0]/1000+d-.012; fic['porta_motorista']=dict(pivo=[xh,abs(float(C.vai('p',C.lado([xh],[.9],1))[0,1]))-.012,pm[0][1]/1000],graus=-65)
     fic.update(cor=m['cor'],portas=fic_portas,D=d,R=R,comprimento=C.xf-C.xt,centro=(C.xf+C.xt)/2); return M,fic
 class Malha_:
     def __init__(s): s.v=[];s.n=[];s.uv=[];s.f=[];s.m=[];s.p=[];s.k=0;s.peca='carroceria'
@@ -296,8 +298,8 @@ def dentro(M,C,o,m,bus,port,arcos,R,zc,zb):
     else:                                                    # dois degraus em cada porta
         for k,p in port.items():
             s=p[1]; xa,xb=max(x for x,_ in p[2]),min(x for x,_ in p[2]); hs=(z0-.37)/2
-            for j,(y0,z) in enumerate(((.62,z0-hs),(.86,.37))): relevo(M,box(xb,min(s*y0,s*1.09),xa,max(s*y0,s*1.09)),lambda a,b:0*a,(0,0,z),up,'plastico',passo=1.,lado=.03,bisel=.002); relevo(M,box(xb,0,xa,hs),lambda a,b:0*a,(0,s*y0,z),np.array([[-s*1.,0,0],[0,0,1.],[0,s*1.,0]])*[1,1,1] if s>0 else np.array([[1.,0,0],[0,0,1.],[0,-1.,0]]),'plastico',passo=1.,lado=.01) if s<0 else None; relevo(M,box(xb,min(s*(y0+.0),s*(y0+.03)),xa,max(s*y0,s*(y0+.03))),lambda a,b:0*a+.002,(0,0,z+hs if j==0 else z+hs),up,'ambar',passo=1.,lado=.004,bisel=.001)
-            for xq,nx in ((xa,-1.),(xb,1.)): V=np.array([(xq,s*.62,.33),(xq,s*1.10,.33),(xq,s*1.10,z0),(xq,s*.62,z0)]); poe_ori(M,V,np.tile([nx,0,0],(4,1)),np.array([[0,1,2],[0,2,3]]),'painel_claro')
+            for j,(y0,z) in enumerate(((.62,z0-hs),(.86,.37))): relevo(M,box(xb,min(s*y0,s*1.4),xa,max(s*y0,s*1.4)).intersection(planta_(C,max(C.zb,z-.03),.045 if j else .055)),lambda a,b:0*a,(0,0,z),up,'plastico',passo=1.,lado=.03,bisel=.002); relevo(M,box(xb,0,xa,hs),lambda a,b:0*a,(0,s*y0,z),np.array([[-s*1.,0,0],[0,0,1.],[0,s*1.,0]])*[1,1,1] if s>0 else np.array([[1.,0,0],[0,0,1.],[0,-1.,0]]),'plastico',passo=1.,lado=.01) if s<0 else None; relevo(M,box(xb,min(s*(y0+.0),s*(y0+.03)),xa,max(s*y0,s*(y0+.03))),lambda a,b:0*a+.002,(0,0,z+hs if j==0 else z+hs),up,'ambar',passo=1.,lado=.004,bisel=.001)
+            for xq,nx in ((xa,-1.),(xb,1.)): yq=[s*(abs(float(C.vai('p',C.lado([xq],[z_],s))[0,1]))-.05) for z_ in (.34,z0)]; V=np.array([(xq,s*.62,.34),(xq,yq[0],.34),(xq,yq[1],z0),(xq,s*.62,z0)]); poe_ori(M,V,np.tile([nx,0,0],(4,1)),np.array([[0,1,2],[0,2,3]]),'painel_claro')
     for g,zt,zf,x,r,s,yi in cxs:
         if zt<=zf+.02: continue
         x0,x1=x-r,x+r; y1=s*(C.w0-.055); ys=s*yi; c_=.03; q=lambda P,n_:poe_ori(M,np.array(P,float),np.tile(np.array(n_,float),(4,1)),np.array([[0,1,2],[0,2,3]]),'painel_claro')          # sem parede do lado de fora: por ali se vê a roda
@@ -331,7 +333,7 @@ def dentro(M,C,o,m,bus,port,arcos,R,zc,zb):
     if bus: relevo(M,box(xm-.50,.18,C.xf-.42,larg-.02).intersection(bz.buffer(-.01)).buffer(-.03).buffer(.03),lambda a,b:0*a,(0,0,zp),up,'plastico',passo=1.,lado=zp-z0,bisel=.006)
     Q_=Q.n; b2=banco_(2 if not Q.n else Q.n); M.copia(b2,(xm,ym,zp+.03)); esculpe(M,lambda p:caixa(p-np.array([xm,ym,zp+.20]),(0,0,0),(.16,.15,.20),.05),(xm-.2,ym-.2,zp-.02),(xm+.2,ym+.2,zp+.42),.03,'plastico')
     xp=(C.xf-.62) if bus else (C.xf-.54); ztp=(1.13 if bus else 1.24); ff_=lambda y:C.vai('p',C.ponta(y,0*y+(1.12 if bus else 1.18),1))[:,0]
-    yy=np.linspace(-(C.w0-.12),C.w0-.12,24 if Q.n<3 else 8); yy=np.r_[yy[yy<-.52],-.52,-.49,yy[yy>-.49]] if bus else yy; fx=ff_(yy)-.05; xd1=max(x for x,_ in port['d1'][2])+.05; xp_=np.where(yy<-.50,np.maximum(xp,xd1),xp) if bus else xp+0*yy; Xf=np.stack([np.c_[fx,yy,0*yy+ztp-.02],np.c_[np.minimum(fx-.05,xp_+.10),yy,0*yy+ztp],np.c_[np.minimum(fx-.08,xp_),yy,0*yy+ztp-.05],np.c_[np.minimum(fx-.08,xp_+.05),yy,0*yy+.62 if bus else 0*yy+z0+.02]],0); V=Xf.reshape(-1,3); F=grade(4,len(yy),False); N=normais(V,F); N*=np.where((N@np.array([-.6,0,.8]))[:,None]<0,-1,1); poe_ori(M,V,N,F,'painel')
+    yy=np.linspace(-(C.w0-.12),C.w0-.12,24 if Q.n<3 else 8); ya=-.49 if bus else -.58; yy=np.r_[yy[yy<ya-.03],ya-.03,ya,yy[yy>ya]]; fx=ff_(yy)-.05; xd1=max(x for x,_ in port['d1'][2])+.05; xp_=np.where(yy<ya-.01,np.maximum(xp,xd1),xp); Xf=np.stack([np.c_[fx,yy,0*yy+ztp-.02],np.c_[np.minimum(fx-.05,xp_+.10),yy,0*yy+ztp],np.c_[np.minimum(fx-.08,xp_),yy,0*yy+ztp-.05],np.c_[np.minimum(fx-.08,xp_+.05),yy,0*yy+.62 if bus else 0*yy+z0+.02]],0); V=Xf.reshape(-1,3); F=grade(4,len(yy),False); N=normais(V,F); N*=np.where((N@np.array([-.6,0,.8]))[:,None]<0,-1,1); poe_ori(M,V,N,F,'painel')
     esculpe(M,lambda p:caixa(p-np.array([xp+.02,ym,ztp+.02]),(0,0,0),(.13,.30,.09),.05),(xp-.15,ym-.34,ztp-.10),(xp+.18,ym+.34,ztp+.14),.026,'painel'); e=norm(np.array([-.92,0,.38])); relevo(M,box(-.20,-.05,.20,.05).buffer(-.02).buffer(.02),lambda a,b:0*a+.002,(xp-.108,ym,ztp+.045),base(e),'mostrador',passo=.1,lado=.01)
     for dx in ((-.10,.0,.10) if Q.n<2 else ()): revolve(M,[[(.036,0),(.034,.004),(.032,.001)]],np.array([xp-.112,ym+dx,ztp+.047]),e,'cromado',n=24)
     M.peca='volante'; ov=np.array([xp-.22,ym,ztp-.02]); ev=norm(np.array([-.34,0,.94])); Bv=base(ev); t=np.linspace(0,2*np.pi,49 if Q.n<3 else 13); rv=.225 if bus else .205; varre(M,ov+(np.cos(t)[:,None]*Bv[0]+np.sin(t)[:,None]*Bv[1])*rv,oval(.015,.015,10),'couro',cima=ev,tampas=False); tubo(M,[ov-ev*.02,ov-ev*.25,ov-ev*.45+[.10,0,0]],.030,'painel',n=12); revolve(M,[[(.060,-.02),(.055,.006),(.001,.010)]],ov,ev,'painel',n=20); [varre(M,np.array([ov,ov+(np.cos(a)*Bv[0]+np.sin(a)*Bv[1])*rv*.5,ov+(np.cos(a)*Bv[0]+np.sin(a)*Bv[1])*rv]),oval(.013,.007,8),'painel',cima=ev,tampas=False) for a in (.2,2.94,4.71)]; M.peca='posto'
@@ -360,11 +362,11 @@ def dentro(M,C,o,m,bus,port,arcos,R,zc,zb):
         # luz do teto
         M.peca='luz_teto'
         for s in (1,-1):
-            for x in np.arange(C.xf-1.6,C.xt+1.2,-1.5): y=s*(.82 if bus else .70); relevo(M,box(-.60,-.05,.60,.05).buffer(-.01).buffer(.01),lambda a,b:0*a,(x-.6,y,hc(x-.6,y)-.004),np.array([[1.,0,0],[0,-1.,0],[0,0,-1.]]),'bulbo',passo=1.,lado=.02,bisel=.002)
+            for x in np.arange(C.xf-1.6,C.xt+(1.2 if bus else 1.7),-1.5): y=s*(.82 if bus else .70); relevo(M,box(-.60,-.05,.60,.05).buffer(-.01).buffer(.01),lambda a,b:0*a,(x-.6,y,hc(x-.6,y)-.004),np.array([[1.,0,0],[0,-1.,0],[0,0,-1.]]),'bulbo',passo=1.,lado=.02,bisel=.002)
     return dict(bancos=[[x+.0,y,z+.455] for x,y,z in fila],motorista=dict(assento=[xm,ym,zp+.485],olho=[(q['olho'][0]/1000+d),q['olho'][1]/1000,q['olho'][2]/1000],volante=ov.tolist(),eixo_volante=ev.tolist(),raio=rv,pes=[xm+.62,ym,zp+.03]),catraca=dict(pivo=oc.tolist(),eixo=ec.tolist()),piso=[[C.xf-.2,z0],[xd,z0],[xd-.4,z1],[C.xt+.2,z1]] if bus else [[C.xf-.2,z0],[C.xt+.2,z0]],corredor_y=round(2*(yc-larg_b/2),2))
 def entrega(id_,niveis,cx,EIX):
     D=np.load(f'/tmp/{id_}.npz'); f=json.load(open(f'/tmp/{id_}-ficha.json')); m=json.load(open(os.path.join(AQUI,'seis.json')))['modelos'][id_]; q=next(x for x in json.load(open(os.path.join(AQUI,'extras.json'))) if x['id']==id_); me=m['medidas_mm']; d,R=f['D'],f['R']
-    s2=('interior','catraca','catraca_giro','luz_teto','ferros','limpador','posto','portal','chassi'); t=niveis(id_,D,[190000,0,0,0,0],[(),(),(),('interior','luz_teto','ferros','posto','volante','bancos','portal','limpador'),('chassi','limpador')]); Wp=.275 if id_=='lotado' else .215
+    s2=('interior','catraca','catraca_giro','luz_teto','ferros','limpador','posto','portal','chassi'); t=niveis(id_,D,[190000,0,0,0,0],[(),(),(),('interior','luz_teto','ferros','posto','volante','bancos','portal','limpador'),('limpador',)]); Wp=.275 if id_=='lotado' else .215
     rd={}; 
     for s,l in ((1,'e'),(-1,'d')):
         for k,x,b in (('f',d,me['bitola_diant']),('t',-d,me['bitola_tras'])): rd[f'roda_{k}_{l}']=dict(centro=[round(s*b/2000,4),R,x],raio=R,largura=Wp if k=='f' else round(Wp*2+(.04 if id_=='lotado' else .02),3),aro=round(m['aro']*.0127,4),dupla=k=='t')
@@ -372,5 +374,5 @@ def entrega(id_,niveis,cx,EIX):
     for p in f['portas']: po.append(dict(nome=p['nome'],lado=p['lado'],largura=p['largura'],altura=p['altura'],entra_em=cx([sum(p['x'])/2,p['y'],p['z']]),folhas=[dict(no=a['no'],corre=cx(a['corre'])) if 'corre' in a else dict(no=a['no'],pivo=cx(a['pivo']),eixo=[0,1,0],graus=a['graus']) for a in p['folhas']]))
     mo=f['motorista']; fi=dict(id=id_,nome=q['nome'],tipo=3,len=round(f['comprimento'],3),larg=me['largura']/1000,alt=me['altura']/1000,entre_eixos=2*d,centro_z=round(f['centro'],4),rodas=rd,pivos={**{k:v['centro'] for k,v in rd.items()},'volante':cx(mo['volante']),'catraca_giro':cx(f['catraca']['pivo'])},eixo_volante=cx(mo['eixo_volante']),eixo_catraca=cx(f['catraca']['eixo']),portas=po,ajoelha=.07 if id_=='lotado' else 0,
       motorista=dict(assento=cx(mo['assento']),pes=cx(mo['pes']),raio_volante=mo['raio']),olho=cx(mo['olho']),bancos=[cx(a) for a in f['bancos']],obs_bancos='ponto do quadril no assento, todos olhando para a frente',piso=[[round(x,3),z] for x,z in f['piso']],obs_piso='pares [z para a frente, altura] do piso do corredor',corredor=f['corredor_y'],letreiros=dict(nos=['letreiro_f','letreiro_t'],obs='material `tela`, UV de 0 a 1 na peça inteira: escreva a linha numa textura'),cores=[dict(nome='Branco de frota',hex=m['cor'].upper())],eixos=EIX,triangulos=t)
-    if id_=='lotacao': fi['pivos']['porta_motorista']=cx([1.18+d-.02,1.12,.62]); fi['porta_motorista']=dict(graus=65)
+    if id_=='lotacao': fi['pivos']['porta_motorista']=cx(f['porta_motorista']['pivo']); fi['porta_motorista']=dict(eixo=[0,1,0],graus=f['porta_motorista']['graus'])
     json.dump(fi,open(f'saida/{id_}.json','w'),ensure_ascii=False,indent=1); print({k:v for k,v in fi.items() if k in('len','corredor','triangulos')},len(fi['bancos']),'bancos')
