@@ -17,7 +17,7 @@ export class Motorista {
   passo(dt, e){ const c = Math.cos(e.yaw || 0), s = Math.sin(e.yaw || 0); this._sente(dt, e.vx, e.vy || 0, e.vz, c, 0, -s, 0, 1, 0, s, 0, c); return this._anda(dt, e); }
   doCarro(dt, c){ const [bx, by, bz] = this.b, x = c.r00 * bx + c.r01 * by + c.r02 * bz, y = c.r10 * bx + c.r11 * by + c.r12 * bz, z = c.r20 * bx + c.r21 * by + c.r22 * bz;
     this._sente(dt, c.vx + c.wy * z - c.wz * y, c.vy + c.wz * x - c.wx * z, c.vz + c.wx * y - c.wy * x, c.r00, c.r10, c.r20, c.r01, c.r11, c.r21, c.r02, c.r12, c.r22);
-    return this._anda(dt, { dir: c.dir, vira: c.f.vira, gas: c.gas, freio: c.freio, marcha: c.marcha, proxima: c.trocaT > 0 ? c.proxima : 0, ré: c.marcha < 0, treme: c.S ? c.S.sai.tremeVolante : 0, puxa: c.dano.puxa, hz: c.S ? c.S.sai.hzVolante : 0, manual: !c.f.auto && !c.f.motor.eletrico, t: c.t }); }
+    return this._anda(dt, { dir: c.dir, vira: c.f.vira, gas: c.gas, freio: c.freio, marcha: c.marcha, proxima: c.trocaT > 0 ? c.proxima : 0, ré: c.marcha < 0, treme: (c.S ? c.S.sai.tremeVolante : 0) + (c.V ? c.V.sai.treme : 0), puxa: c.dano.puxa, hz: c.S && c.S.sai.tremeVolante > .3 ? c.S.sai.hzVolante : c.V ? c.V.sai.hz : 0, manual: !c.f.auto && !c.f.motor.eletrico, t: c.t }); }
   _anda(dt, e){
     const A = this.a, s = this.sai, k = this.j.mole, g = Math.hypot(A[0], A[2]) / G; s.g = g;
     // cinto: a bobina trava com 0,45 g (UN R16) e segura o tronco; sem cinto, o volante para o peito

@@ -405,3 +405,110 @@ Antes, de 7 a 16 km/h, D virava para a esquerda (a 11 km/h, 3,1 rad para o lado 
 
 ## Parkour com os corpos e os clipes da Animação (`testes/sorteados.mjs`)
 O alcance sai do ombro, do braço e de 55% da mão de cada corpo; o dela é 5,5% menor que o dele. Resultado dos 500 no mural de 28/12: 75 com clipe, mão até 1,1 cm da borda e pé até 1,4 cm, medidos no corpo animado da página, sem placa. A desaceleração antes do obstáculo (3,6 m/s²) é estimada.
+
+## Motor por carro (`testes/motor.mjs --todos`)
+Batida de frente em cheio contra muro, pé no fundo. Vida até 600 s; "chega" é a velocidade alcançada em 45 s.
+```
+    carro                 lata frente mec. vidro |  30: radiador vida | 50: motor chega vida | 80: motor chega vida
+    171                  1.11 0.96  0.84 0.85 | 0.65   600 s | 0.46   66  134 s | 0.00    0    0 s
+    421                  0.99 0.99  0.98 1.00 | 0.71   600 s | 0.65  100  181 s | 0.07   24   64 s
+    tor-caixote          0.90 0.90  0.92 0.85 | 0.61   600 s | 0.59   64  172 s | 0.00    0    0 s
+    tor-bolota           0.92 0.92  0.88 1.00 | 0.62   600 s | 0.56   63  164 s | 0.00    0    0 s
+    tor-terceirao        0.93 0.93  0.90 1.00 | 0.64   600 s | 0.61  100  172 s | 0.00    0    0 s
+    tor-quintal          0.95 0.95  0.96 1.00 | 0.67   600 s | 0.61  102  179 s | 0.00    4    6 s
+    fiasco-um            0.92 0.92  0.93 1.00 | 0.63   600 s | 0.48   65  148 s | 0.00    0    0 s
+    pareo                0.95 0.95  0.93 1.00 | 0.66   600 s | 0.59   66  172 s | 0.00    0    0 s
+    racha                0.90 0.90  0.87 1.00 | 0.59   600 s | 0.52   64  154 s | 0.00    0    0 s
+    druida               0.94 0.94  0.95 1.00 | 0.66   600 s | 0.58   66  171 s | 0.00    0    0 s
+    balada               0.98 0.98  0.93 1.00 | 0.69   600 s | 0.61   93  174 s | 0.02    5   21 s
+    cade                 0.90 0.90  0.89 1.00 | 0.60   600 s | 0.43   64  135 s | 0.00    0    0 s
+    raposao              1.00 1.00  0.95 1.00 | 0.72   600 s | 0.62   99  180 s | 0.04   21   46 s
+    bijuteria            1.00 1.00  0.98 1.00 | 0.72   600 s | 0.67  103  184 s | 0.10   30   70 s
+    chinelo              0.96 0.96  1.05 1.00 | 0.70   600 s | 0.63  114  188 s | 0.05   34   64 s
+    fofoca               1.15 1.00  0.90 0.85 | 1.00   600 s | 1.00   96  600 s | 1.00   92  600 s
+    trambolho            1.02 1.02  1.03 0.92 | 1.00   600 s | 1.00  111  600 s | 1.00   88  600 s
+    taguatinga           1.18 1.02  0.99 0.85 | 1.00   600 s | 1.00  100  600 s | 1.00   94  600 s
+    chaveco              0.91 0.91  0.92 0.85 | 0.62   600 s | 0.51   65  157 s | 0.00    0    0 s
+    taruma               0.96 0.96  0.92 0.85 | 0.67   600 s | 0.66  128  178 s | 0.04   38   53 s
+    recruta              0.92 0.92  0.94 1.00 | 0.64   600 s | 0.59   74  174 s | 0.00    0    0 s
+    turmalina            1.01 1.01  0.92 0.85 | 0.72   600 s | 0.70  139  191 s | 0.12   33   71 s
+    minuano              1.18 1.03  0.92 0.85 | 0.74   600 s | 0.71  140  186 s | 0.14   38   74 s
+    bate-volta           0.93 0.93  0.92 0.85 | 0.64   600 s | 0.62  118  175 s | 0.00    0    0 s
+    vice-rei             0.97 0.97  0.92 0.85 | 0.68   600 s | 0.68  107  183 s | 0.07   30   60 s
+    santinho             0.96 0.96  0.92 0.85 | 0.67   600 s | 0.68  151  183 s | 0.06   39   59 s
+    vicinal              1.20 1.20  1.05 1.05 | 0.86   600 s | 0.82  151  215 s | 0.36   67  132 s
+    bocha                1.04 1.01  0.96 1.05 | 0.73   600 s | 0.68  172  187 s | 0.10   35   71 s
+    quilo                1.08 1.05  0.98 1.05 | 0.76   600 s | 0.71  161  192 s | 0.16    6   86 s
+    travessa             1.11 1.08  0.97 1.05 | 0.78   600 s | 0.72  168  193 s | 0.19   34   91 s
+    largo                1.03 1.00  1.05 1.05 | 0.73   600 s | 0.68  152  191 s | 0.13   14   83 s
+    grisalho             1.08 1.05  1.15 1.05 | 0.79   600 s | 0.82  161  217 s | 0.32   74  132 s
+    cidadao              1.07 1.04  1.11 1.05 | 0.77   600 s | 0.78  168  207 s | 0.27   64  118 s
+    bussola              1.18 1.14  0.96 1.05 | 0.82   600 s | 0.83  180  201 s | 0.32   77  117 s
+    renegociado          1.11 1.08  1.12 1.05 | 0.80   600 s | 0.76  160  207 s | 0.26   50  118 s
+    treta                1.12 1.08  0.97 1.05 | 0.78   600 s | 0.76  159  193 s | 0.23   50  101 s
+    cruzado              1.10 1.07  1.06 1.05 | 0.79   600 s | 0.77  152  200 s | 0.25   58  111 s
+    garrote              1.33 1.33  0.97 1.05 | 0.91   600 s | 0.97  175  235 s | 0.54   77  167 s
+    agroluxo             1.66 1.66  1.85 1.05 | 0.99   600 s | 1.00  163  600 s | 0.87  158  324 s
+    merreca              0.97 0.94  1.04 1.05 | 0.68   600 s | 0.51   66  168 s | 0.00    0    0 s
+    garoa                1.10 1.07  0.97 1.05 | 0.77   600 s | 0.75  167  196 s | 0.22   49   99 s
+    trocado              1.08 1.05  1.05 0.97 | 0.77   600 s | 0.71  113  196 s | 0.18   42   92 s
+    maratona             1.61 1.61  1.81 0.97 | 0.99   600 s | 1.00  138  600 s | 0.85  134  306 s
+    chalana              1.10 1.10  1.12 1.05 | 0.81   600 s | 0.77  155  211 s | 0.28   49  123 s
+    carreto              2.02 2.02  1.84 0.97 | 1.00   600 s | 1.00  106  600 s | 1.00  106  414 s
+    recreio              1.34 1.30  1.62 0.97 | 0.93   600 s | 0.90  137  389 s | 0.57   69  230 s
+    espigao              1.07 0.99  0.69 1.00 | 0.64   600 s | 0.62  224  152 s | 0.00    0    0 s
+    48x                  1.08 0.99  0.77 1.00 | 0.67   600 s | 0.56   81  152 s | 0.00    0    0 s
+    turmalina-seis-bocas 1.23 0.99  0.65 0.85 | 0.63   600 s | 0.60  186  146 s | 0.00    0    0 s
+    lotado               2.18 2.12  1.01 1.05 | 1.00   600 s | 1.00   80  600 s | 1.00   80  248 s
+    lotacao              1.81 1.75  1.02 1.05 | 1.00   600 s | 1.00   94  600 s | 1.00   92  240 s
+certo  30 km/h: os 48 de motor na frente andam 10 min com o pé no fundo: todos
+certo  e quase todos com o radiador pingando: todos, fora os de mais de 1.600 kg
+certo  50 km/h: dirigem mal por mais de 100 s: todos
+certo  80 km/h: os 19 populares acabam: todos em menos de 100 s
+certo  80 km/h: picape de chassi ainda anda: agroluxo 324 s, 158 km/h
+tudo certo
+```
+As notas são contas com massa, ano, chassi, altura do solo, motor e idade. **São escolha de jogo**: não há medida de fábrica por trás. Elétricos ficaram de fora do teste.
+
+## Volante: carga, chuva e 24 chãos (`testes/volante.mjs`)
+```
+    chão                 treme°   Hz  desvio° banco  juntas | curva: N·m seco, molhado  leve seco, molhado
+    asfalto_novo          0.14     7    0.0   0.01     0    |   7.84   5.87     0.00   0.00
+    asfalto_velho         0.24     9    0.0   0.02     0    |   7.73   6.30     0.00   0.00
+    asfalto_remendo       0.42     6    2.8   0.04     8    |   7.72   5.93     0.00   0.00
+    asfalto_recape        0.20     3    0.0   0.02     4    |   7.83   6.06     0.00   0.00
+    asfalto_jacare        0.32    20    4.0   0.14     0    |   7.52   5.81     0.00   0.00
+    concreto_onibus       0.22     2    0.0   0.01     7    |   7.78   6.33     0.00   0.00
+    faixa_pintada         0.20     7    0.0   0.02     0    |   7.23   3.26     0.00   0.18
+    tampa_ferro           0.16    24    0.0   0.08     0    |   5.74   1.85     0.00   0.90
+    mosaico               0.23    24    2.7   0.19     0    |   6.46   2.82     0.00   0.72
+    ladrilho_paulista     0.17    24    0.1   0.10     0    |   7.05   3.40     0.00   0.08
+    cimento_liso          0.24     7    0.0   0.02    14    |   7.21   3.38     0.00   0.09
+    intertravado          0.21    24    1.6   0.15     0    |   7.18   4.87     0.00   0.00
+    placa_concreto        0.24    18    0.5   0.06    36    |   7.30   4.40     0.00   0.00
+    granito               0.15    12    0.0   0.01     0    |   6.69   2.33     0.00   0.86
+    caco_ceramica         0.14    24    0.0   0.06     0    |   6.46   2.33     0.00   0.86
+    miracema              0.25    24    3.2   0.13     0    |   6.92   4.14     0.00   0.00
+    tatil                 0.26    24    4.0   0.16     0    |   6.78   3.37     0.00   0.10
+    cimento_cru           0.37    14    1.9   0.05     0    |   7.32   5.20     0.00   0.00
+    paralelepipedo        0.31    24    6.3   0.18     0    |   6.72   3.86     0.00   0.00
+    terra_batida          0.53    12    6.6   0.10     0    |   6.52   3.48     0.00   0.40
+    grama_pisada          0.56    10    7.0   0.22     0    |   4.28   2.15     0.23   0.69
+    piso_posto            0.20     3    0.0   0.01    11    |   7.36   3.83     0.00   0.00
+    piso_garagem          0.14     4    0.0   0.01     0    |   6.82   2.66     0.00   0.82
+    piso_feira            0.24     9    0.0   0.02     0    |   7.55   4.57     0.00   0.00
+certo  os 24 chãos se distinguem no volante: nenhum par igual
+certo  paralelepípedo treme bem mais que asfalto novo: 0.31° contra 0.14°, volante anda 6.3°
+certo  chuva: o volante fica leve antes: na mesma curva a 60 km/h: 8.00 N·m seco, 4.39 molhado; leve 0.00 e 0.93
+certo  poça funda a 95 km/h: o carro boia e o volante solta: leve 0.98 contra 0.00
+certo  180 kg atrás do eixo: frente leve, volante mais mole: frente com 89% do peso (vazio 98%), 8.71 para 6.15 N·m
+certo  três pessoas no banco de trás: na mesma curva o carro fica 0.6 m fora da linha do vazio em 4 s
+certo  carga de um lado só: 120 kg na direita: o carro anda 1.0° torto e quase não puxa (1 cm em 4 s)
+certo  frear com um lado na grama puxa o volante: puxão 0.27, desvia 0.22 m
+certo  sem direção hidráulica pesa mais: Chaveco 7.83 N·m, 421 3.09
+tudo certo
+```
+O momento sai da força de lado do pneu vezes o braço (trilha) que encolhe até sumir no limite de aderência, que é o que faz o volante ficar leve. **Estimado:** comprimento da trilha, relação 16:1, ajuda da direção hidráulica, tamanho do tremor e das juntas. O ritmo do tremor é velocidade dividida pela onda do chão, com teto de 24 Hz.
+
+## Erro antigo no diferencial, corrigido em 28/12
+Em marcha baixa, a resistência da roda (rolagem, freio, pneu murcho) entrava multiplicada por até uns seis, porque a conta das duas rodas juntas com o motor somava em vez de repartir. No carro inteiro a calibração escondia; com dois pneus murchos ele não passava dos 15 a 35 km/h. Consertado em `carro.js` e **os 52 carros foram recalibrados**: o rendimento mudou até 5,7% (421: 0,847 para 0,799) e 0 a 100 e máxima continuam batendo com a ficha. A freada do 48x foi de 25,2 para 24,7 m a 80 km/h; o teste pedia mais de 25, limite de popular, e agora aceita 23,5 para esportivo.

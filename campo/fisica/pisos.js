@@ -1,29 +1,29 @@
 // CHÃOS da cidade: quanto segura o pneu e o pé em cada tipo, seco e molhado. terreno.js (PISOS) e parkour.js (SOLO) já somam esta lista: é só usar o nome.
-// pneu: [pico seco, desliza seco, pico molhado, desliza molhado, rolagem, rugosidade (m), onda (m)]; pé: [seco, molhado] com salto de borracha; som: família de passo e de pneu
+// pneu: [pico seco, desliza seco, pico molhado, desliza molhado, rolagem, rugosidade (m), onda (m)]; pé: [seco, molhado] com salto de borracha; som: família de passo e de pneu; junta: metros entre uma emenda e outra
 // de onde: M medido, D derivado de um medido, E estimado. Detalhe em RELATORIO.md
 export const CHAOS = {
   asfalto_novo:     { pneu: [1.02, .80, .68, .48, .013, .0005, 1.6], pe: [.72, .60], som: 'asfalto', de: 'D' },
   asfalto_velho:    { pneu: [.96, .78, .72, .54, .0145, .0014, 1.2], pe: [.72, .62], som: 'asfalto', de: 'D' },
-  asfalto_remendo:  { pneu: [.96, .78, .68, .50, .015, .0045, 1.9], pe: [.70, .58], som: 'asfalto', de: 'E' },
-  asfalto_recape:   { pneu: [1.00, .80, .70, .50, .013, .0010, 3.4], pe: [.70, .60], som: 'asfalto', de: 'E' },
+  asfalto_remendo:  { pneu: [.96, .78, .68, .50, .015, .0045, 1.9], pe: [.70, .58], som: 'asfalto', de: 'E', junta: 5 },
+  asfalto_recape:   { pneu: [1.00, .80, .70, .50, .013, .0010, 3.4], pe: [.70, .60], som: 'asfalto', de: 'E', junta: 9 },
   asfalto_jacare:   { pneu: [.90, .74, .66, .50, .017, .0052, .55], pe: [.70, .58], som: 'asfalto', de: 'E' },
-  concreto_onibus:  { pneu: [.98, .79, .72, .55, .013, .0012, 6.0], pe: [.68, .60], som: 'concreto', de: 'D' },
+  concreto_onibus:  { pneu: [.98, .79, .72, .55, .013, .0012, 6.0], pe: [.68, .60], som: 'concreto', de: 'D', junta: 6 },
   faixa_pintada:    { pneu: [.85, .68, .45, .30, .013, .0010, 1.6], pe: [.62, .34], som: 'asfalto', de: 'E' },
   tampa_ferro:      { pneu: [.65, .50, .28, .18, .013, .0020, .30], pe: [.58, .30], som: 'metal', de: 'E' },
   mosaico:          { pneu: [.72, .58, .40, .28, .017, .0040, .16], pe: [.60, .32], som: 'pedra', de: 'E' },
   ladrilho_paulista:{ pneu: [.80, .66, .46, .32, .015, .0022, .20], pe: [.66, .40], som: 'ladrilho', de: 'E' },
-  cimento_liso:     { pneu: [.84, .68, .46, .32, .014, .0015, 1.5], pe: [.64, .36], som: 'concreto', de: 'D' },
+  cimento_liso:     { pneu: [.84, .68, .46, .32, .014, .0015, 1.5], pe: [.64, .36], som: 'concreto', de: 'D', junta: 3 },
   intertravado:     { pneu: [.82, .68, .58, .42, .016, .0032, .22], pe: [.68, .54], som: 'concreto', de: 'E' },
-  placa_concreto:   { pneu: [.84, .70, .54, .40, .015, .0025, .60], pe: [.66, .52], som: 'concreto', de: 'D' },
+  placa_concreto:   { pneu: [.84, .70, .54, .40, .015, .0025, .60], pe: [.66, .52], som: 'concreto', de: 'D', junta: 1.2 },
   granito:          { pneu: [.76, .60, .34, .22, .013, .0006, .90], pe: [.58, .24], som: 'pedra', de: 'E' },
   caco_ceramica:    { pneu: [.72, .58, .34, .22, .014, .0015, .12], pe: [.60, .26], som: 'ladrilho', de: 'E' },
   miracema:         { pneu: [.78, .64, .52, .38, .017, .0045, .40], pe: [.68, .48], som: 'pedra', de: 'E' },
-  tatil:            { pneu: [.76, .62, .46, .32, .016, .0040, .10], pe: [.66, .42], som: 'ladrilho', de: 'E' },
+  tatil:            { pneu: [.76, .62, .46, .32, .016, .0050, .10], pe: [.66, .42], som: 'ladrilho', de: 'E' },
   cimento_cru:      { pneu: [.86, .70, .60, .46, .016, .0035, .80], pe: [.70, .58], som: 'concreto', de: 'E' },
   paralelepipedo:   { pneu: [.75, .62, .50, .34, .017, .0070, .42], pe: [.62, .40], som: 'pedra', de: 'M' },
   terra_batida:     { pneu: [.68, .62, .46, .38, .045, .0070, .90], pe: [.58, .38], som: 'terra', de: 'D' },
   grama_pisada:     { pneu: [.55, .45, .32, .24, .070, .0080, 1.0], pe: [.54, .32], som: 'grama', de: 'D' },
-  piso_posto:       { pneu: [.88, .70, .50, .34, .013, .0010, 4.0], pe: [.62, .36], som: 'concreto', de: 'E' },
+  piso_posto:       { pneu: [.88, .70, .50, .34, .013, .0010, 4.0], pe: [.62, .36], som: 'concreto', de: 'E', junta: 4 },
   piso_garagem:     { pneu: [.80, .60, .38, .24, .013, .0005, 3.0], pe: [.60, .26], som: 'concreto', de: 'E' },
   piso_feira:       { pneu: [.92, .74, .56, .38, .014, .0014, 1.2], pe: [.60, .34], som: 'asfalto', de: 'E' },
 };

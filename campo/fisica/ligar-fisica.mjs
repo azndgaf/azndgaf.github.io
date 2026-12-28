@@ -13,7 +13,7 @@ if (le('assets/carros/carros.json') === null) falta.push('assets/carros/carros.j
 const V = (le('js/dirigir.js').match(/shared\.js\?v=(\d+)/) || [])[1]; if (!V) falta.push('js/dirigir.js: número da versão nos imports (shared.js?v=NN)');
 
 // ---- 1) módulos: a raiz é o que o jogo chama ou vai chamar; o resto vem pelos imports
-const modulos = new Set(), junta = (n) => { if (modulos.has(n)) return; modulos.add(n); for (const m of fs.readFileSync(path.join(AQUI, n + '.js'), 'utf8').matchAll(/from '\.\/([\w-]+)\.js'/g)) junta(m[1]); }; ['ponte-jolt', 'corpo', 'moto', 'entrega', 'parkour', 'pronto', 'masp', 'sintomas', 'motorista', 'ar', 'pisos'].forEach(junta);
+const modulos = new Set(), junta = (n) => { if (modulos.has(n)) return; modulos.add(n); for (const m of fs.readFileSync(path.join(AQUI, n + '.js'), 'utf8').matchAll(/from '\.\/([\w-]+)\.js'/g)) junta(m[1]); }; ['ponte-jolt', 'corpo', 'moto', 'entrega', 'parkour', 'pronto', 'masp', 'sintomas', 'motorista', 'ar', 'pisos', 'volante'].forEach(junta);
 const doJogo = (s) => s.replace(/(['"])\.\/f_([\w-]+)\.js(?:\?v=\d+)?\1/g, "'./$2.js'"), paraJogo = (s) => s.replace(/from '\.\/([\w-]+)\.js'/g, (_, m) => `from './f_${m}.js?v=${V}'`);
 const git = (...a) => { try { return execFileSync('git', ['-C', AQUI, ...a], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 for (const m of modulos){ const f = `js/f_${m}.js`, novo = paraJogo(fs.readFileSync(path.join(AQUI, m + '.js'), 'utf8')), velho = le(f); if (velho === novo) continue;
@@ -23,7 +23,7 @@ for (const m of modulos){ const f = `js/f_${m}.js`, novo = paraJogo(fs.readFileS
 
 // ---- 2) fisica.json: carro que o jogo já tem usa a medida do modelo que está NO JOGO (é o que se vê encostar); os outros prontos vão junto, para quando o modelo chegar
 const L = (f) => JSON.parse(fs.readFileSync(path.join(AQUI, '..', f), 'utf8')), cat = L('carros/catalogo/carros.json'), cal = L('fisica/calibrado.json'), noJogo = JSON.parse(le('assets/carros/carros.json') || '[]'), fis = {};
-const USA = ['id', 'nome', 'ano', 'tipo', 'classe', 'motor', 'motorizacao', 'massa', 'massa_uso', 'cv', 'rpm_cv', 'torque', 'rpm_torque', 'rpm_max', 'reducao', 'tracao', 'marchas', 'automatico', 'abs', 'esp', 'cx', 'blocante', 'zero_a_cem', 'final_kmh', 'pneu', 'medidas_mm', 'roda', 'xm'];
+const USA = ['id', 'nome', 'ano', 'carroceria', 'tipo', 'classe', 'motor', 'motorizacao', 'massa', 'massa_uso', 'cv', 'rpm_cv', 'torque', 'rpm_torque', 'rpm_max', 'reducao', 'tracao', 'marchas', 'automatico', 'abs', 'esp', 'cx', 'blocante', 'zero_a_cem', 'final_kmh', 'pneu', 'medidas_mm', 'roda', 'xm'];
 for (const n of fs.readdirSync(path.join(AQUI, '../carros/prontos')).filter((n) => n.endsWith('.json')).sort()){ const j = L('carros/prontos/' + n), c = cat.find((x) => x.id === j.id); if (!c){ avisos.push(`${j.id}: pronto sem ficha no catálogo, ficou de fora`); continue; } if (!cal[j.id]){ avisos.push(`${j.id}: sem calibração, ficou de fora (node testes/calibra.mjs ${j.id})`); continue; }
   const g = noJogo.find((x) => x.id === j.id); if (g){ const r = g.rodas, k = ['roda_f_e', 'roda_f_d', 'roda_t_e', 'roda_t_d']; if (!r || r.length !== 4 || !(r[0][2] < 0 && r[1][2] > 0 && r[0][0] > r[2][0])) { falta.push(`assets/carros/carros.json: a ordem das rodas de ${j.id} mudou`); continue; }
     const dif = Math.abs(j.rodas.roda_f_e.centro[0] - -r[0][2]); if (dif > .005) avisos.push(`${j.id}: o modelo no jogo tem a roda ${Math.round(dif * 1000)} mm para dentro do modelo novo; usei a do jogo`); Object.assign(j, { len: g.len, larg: g.larg, alt: g.alt, centro_z: g.centroZ ?? j.centro_z }); k.forEach((q, i) => { j.rodas[q] = { ...j.rodas[q], centro: [-r[i][2], r[i][1], r[i][0]], raio: r[i][3] }; }); }
@@ -44,6 +44,9 @@ if (window.__limpou){ const [F, S] = await Promise.all([import('./f_masp.js?v=${
 ` + m);
 // sintomas.js lê também o estado de cada peça (roda torta, câmbio, folga), não só o efeito somado
 troca('js/dirigir.js', 'estado das peças para a física (poeDano)', 'ef.est = d.c.mec.est', 'const poeDano = (d, ef) => { ', (m) => m + 'if (d.c.mec) ef.est = d.c.mec.est; ');
+// notas de resistência de cada carro (regra em mecanica.js, notasDe). Só entra quando a mecânica do jogo já é a nova; senão avisa e segue
+if ((le('js/mecanica.js') || '').includes('notasDe')){ troca('js/dirigir.js', 'notas do carro (fazMec), import', 'criaMecanica, notasDe', /import \{ criaMecanica\b/, () => 'import { criaMecanica, notasDe'); troca('js/dirigir.js', 'notas do carro (fazMec)', 'notas: notasDe(', /criaMecanica\(\{ xF: info\.rodas\[0\]\[0\],/, () => 'criaMecanica({ notas: notasDe(d.fis.cat), xF: info.rodas[0][0],'); }
+else avisos.push('js/mecanica.js: ainda é a de antes das notas por carro. Rode o encaixa.mjs do Dano e depois este de novo');
 troca('js/dirigir.js', 'chão do carro (troncos, em monta())', '__maspFisica', /^    for \(const t of trees\) mundo\.cilindro\(/m, (m) => `    if (window.__maspFisica && mundo.fis) window.__maspFisica.poeMasp(mundo.fis.ter);      // rampas e esquinas redondas do MASP novo\n` + m);
 
 // ---- 4) física de sempre (veiculo.js): a roda procurava chão também em cima de outro carro. Na batida ela "pisava" no capô e a suspensão erguia o carro, que ficava parado de bico no ar. Camada 3: só enxerga o que é parado

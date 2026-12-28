@@ -264,6 +264,12 @@ const s = m.passo(dt, { vx, vy, vz, yaw });        // trânsito simples
 ```
 Graus: `lado` (+ direita), `frente` (+ para a frente), `cabLado`, `cabFrente` (relativos ao tronco), `olha`; `cima` em metros. `volante` em graus; `maoE` e `maoD` = ângulo da mão no aro (`null` = fora do volante); `trocaMao` 1 a 0; `maoMarcha`, `embreagem`, `acelerador`, `freio`, `cinto` de 0 a 1; `airbag`, `largou`, `g`.
 
+## O que a mão sente no volante: `volante.js`
+`carro.js` cria e chama sozinho, em todo carro, batido ou não. Leia `carro.V.sai`: `torque` (N·m na mão), `peso` 0 a 1, `leve` 0 a 1 (perto de escorregar, boiando ou com a frente vazia), `boia`, `treme` (graus) e `hz`, `banco` (m/s² no assento), `junta` (1 a 0, pancadinha de emenda de placa), `frente` (carga na frente, 1 = vazio), `puxa` (um lado segura mais), `piso` e `som`. Em chão ruim a roda desvia de verdade frações de grau. No jogo: `dirigir.d.meu.fis.fis.V.sai`. O `motorista.js` já soma o tremor ao volante.
+
+## Regra do motor e notas por carro (`campo/carros/visor/mecanica.js`, do Dano)
+`notasDe(itemDoCatalogo)` devolve `{ lataria, frente, mecanica, vidro }`; vai em `criaMecanica({ notas })`. O `ligar-fisica.mjs` faz isso no `fazMec` do jogo, **desde que o `encaixa.mjs` do Dano tenha rodado antes**. Teste com a física: `node testes/motor.mjs --todos`.
+
 ## Chãos da cidade: `pisos.js`
 24 nomes que valem em `ter.zona(x0, x1, z0, z1, nome)`, em `laje(..., { piso: nome })` e no `atrito(nome, molhado, sola)` do parkour. `CHAOS[nome].som` dá a família de som. `sujo('asfalto_velho', 'oleo', .7)` devolve o nome de um chão com camada: `oleo`, `folha`, `terra`, `areia`, `borracha`, `lixo`, `sabao`.
 

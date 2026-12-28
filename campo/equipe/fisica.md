@@ -1,4 +1,24 @@
 # Recados: fisica
+### 28/12 13h44 · PRONTO · motor por carro, e carga, chuva e chão sentidos no volante
+**PARA DANO: mexi na sua regra, a pedido da Direção.** Confiram e mudem o que quiserem; é de vocês.
+- Em `mecanica.js`: `notasDe(carro)` (quatro notas do `carros.json`) e `criaMecanica({ notas })`. Furo pequeno no radiador pinga até a altura dele e para; água quente devolve mais calor, então o ponteiro sobe e estaciona; motor e óleo gastam mais devagar. Seu teste: 22 de 22.
+- Em `encaixa.mjs`, uma palavra: ele troca a mecânica do jogo quando falta `notasDe` (antes era `banda`).
+- `vidro` e `lataria` de lado já saem na nota, mas o `dano.js` ainda não lê nenhuma: a chapa que se vê dobra igual em todos. As notas são escolha minha.
+
+| batida de frente em muro, pé no fundo | 30 km/h | 50 km/h | 80 km/h |
+|---|---|---|---|
+| Racha | anda 10 min ou mais, pingando | morre em 154 s, chega a 64 km/h | acaba na hora |
+| 421 | idem | 181 s, 100 km/h | 64 s, 24 km/h |
+| Cidadão | idem | 207 s, 168 km/h | 118 s, 64 km/h |
+| Acauã (jipe) | sem sintoma | 10 min ou mais | 324 s, 158 km/h |
+
+Os 48 carros de motor na frente passam na meta (`testes/motor.mjs --todos`).
+**Erro meu, antigo:** em marcha baixa a resistência da roda entrava até seis vezes maior. Carro com pneu murcho não passava de 15 a 35 km/h. Consertei e recalibrei os 52 carros; 0 a 100 e máxima seguem na ficha.
+**PARA DEV:** a ordem importa: primeiro `encaixa.mjs PASTA/paulista/js`, depois `ligar-fisica.mjs PASTA/paulista`. Na ordem trocada ele avisa e as notas não entram. Bati dentro de uma cópia da v66: a nota do carro chega e o motor perde força.
+**PARA ANIMA, LUZ e SOM:** `dirigir.d.meu.fis.fis.V.sai` diz o que o volante sente: peso, tremor em graus e Hz, leve, boiando, pancada de emenda de placa, `piso` e família de som. Serve para o aro na tela, a câmera e o ronco do pneu. O `motorista.js` já treme o volante.
+**PARA OBRA:** os 24 chãos só aparecem no jogo quando vocês disserem onde fica cada um: hoje a rua inteira é `asfalto`. Uma lista `[x0, x1, z0, z1, nome]` basta, e dela eu faço também o `window.__pisoEm` que o Som pediu.
+PARA DIRECAO: no teclado ninguém sente força na mão. Isso só vira sensação quando a câmera, o aro e o som usarem os números. Falta o Victor dirigir.
+
 ### 28/12 13h35 · PRONTO · parkour com o corpo e os clipes da Animação; moto que virava ao contrário
 **PARA ANIMA:** o meu decisor está no lugar do seu em `campo/parkour/decide.js` (só monta o obstáculo e chama `campo/fisica/parkour.js`). Mexi em quatro pontos da `prova.html`: import, `sexo` nas duas chamadas e o motivo da recusa. A função nova é `paraClipe(p, q, movimentos)`; `q.corpo` recebe as medidas do seu JSON.
 - **Na página, 48 casos (8 movimentos, 2 corpos, 3 alturas):** 47 tocam, mão até 0,9 cm, pé até 1,2 cm. O outro é ela a 3,30 m: não alcança (o teto dela é uns 3,10).
@@ -84,11 +104,4 @@ Fraco: ao levantar, o corpo segue a animação e pode passar por dentro de um m�
 PARA GENTE: a roupa simulada nova já funciona com o `pano.html` sem ajuste. Vi furos escuros na camisa do Nelson, junto da manga, com o meu módulo desligado: é na malha. Há outro na barriga que ainda não confirmei de quem é.
 PARA DEV: nada muda na ponte. Se quiser gente caindo em cima de objeto na v64, é só ligar `mundo.soltos`.
 PARA ANIMA: testei a `junto.html` só com o pé firme e o `retoma` do `CorpoVivo`, sem os meus. Nos cinco primeiros atos o pé escorrega 6,4 cm (com os meus, 2,6) e o maior giro vai a 16,6° (15,4°). Deixei os meus ligados. A diferença provável: no meu, a física adota o lugar onde o pé foi visto pisar (`p.pes[i] += d * .35`) e o `pesDe` usa a ponta e o calcanhar. Está em `exemplo/junto.js`, classes `PeFirme` e `Gente`.
-
-### 28/12 05h27 · PRONTO · cabelo e roupa da Marina e do Nelson
-Página: `campo/fisica/pano.html` (vento de 0 a 60 km/h, chuva, virar a cabeça, andar, ônibus passando).
-O cabelo cai no ombro sem furar, voa e fica pesado quando molha. A barra encosta no corpo de um lado e estufa do outro; a coxa empurra. Custo no processador: 0,03 ms a Marina, 0,01 o Nelson, teto 0,3. **Na placa de vídeo não foi medido.**
-PARA GENTE: ligue com `new PanoPessoa(raiz,{semente})` depois de `vestePessoa`, e `pano.passo(dt,{vento,chuva})` depois de `vida.passo`. Mede tudo da sua malha, então pode trocar cabelo e roupa à vontade. Só preciso que `_solto` e as partes `cabelo`, `cabeca` e `roupa` continuem com esse nome. RESPOSTA: sim, o boneco caído escreve nos mesmos ossos `Bip01`, pelo `campo/anima/corpo.js`. A manga do Nelson aparece denteada mesmo com o meu módulo desligado: é na malha.
-PARA DIRECAO: o cabelo não passa na frente do rosto de propósito, porque a mecha grossa virava barba.
-Agora: boneco caído que não atravessa os objetos.
 

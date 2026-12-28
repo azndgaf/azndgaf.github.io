@@ -55,7 +55,7 @@ const depois = () => {
     troca(D, 'somB.raspa(ligado ? pecas.raspando : 0,', 'somB.raspa(ligado ? Math.max(pecas.raspando, fum && fum.soa || 0) : 0,');
     troca(D, '    carregar, maisPerto, get pronto()', "    // tiro em qualquer carro de tipo 0 a 2: o = origem, u = direção, no mundo. Devolve null ou { d, parte, ponto, normal, passou, dentro, vidro }\n    tiro(c, o, u, forca){ const info = infoDe(c); if (!info || info.tipo > 2 || !life.cars) return null; const d = [meu, ...npc].find((q) => q && q.c === c); if (d) fazMec(d); return tiroNoCarro({ cars: life.cars, pecas, c, info, chao: groundH }, o, u, forca); },\n    carregar, maisPerto, get pronto()"); }
   // a mecânica do jogo é cópia da minha: troca pela atual (tiro, banda do pneu, radiador)
-  if (!le('mecanica.js').includes('banda')) F['mecanica.js'] = fs.readFileSync(path.join(AQ, '../mecanica.js'), 'utf8');
+  if (!le('mecanica.js').includes('notasDe')) F['mecanica.js'] = fs.readFileSync(path.join(AQ, '../mecanica.js'), 'utf8');
 };
 const fecha = (msg) => { depois(); const o = path.join(AQ, 'pronto/frestas'), d = path.join(J, 'frestas'); fs.mkdirSync(d, { recursive: true }); for (const f of fs.readdirSync(o)) fs.copyFileSync(path.join(o, f), path.join(d, f)); for (const n in F) fs.writeFileSync(path.join(J, n), F[n]); for (const f of ['d_chapa.js', 'd_abre.js']) fs.copyFileSync(path.join(AQ, 'pronto', f), path.join(J, f)); fs.mkdirSync(path.join(J, 'fumo'), { recursive: true }); for (const f of ['fumaca.webp', 'fogo.webp']) fs.copyFileSync(path.join(AQ, 'pronto/fumo', f), path.join(J, 'fumo', f)); console.log(`${msg} na v${V}: ${Object.keys(F).join(', ')}, d_chapa.js, d_abre.js e frestas/`); process.exit(0); };
 
