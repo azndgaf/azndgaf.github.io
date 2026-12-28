@@ -1,18 +1,20 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=56';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=56';
-import { makeEnv, MODES } from './env.js?v=56';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=56';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=56';
-import { makeGround } from './ground.js?v=56';
-import { makeAtmosphere } from './atmos.js?v=56';
-import { makeLife } from './life.js?v=56';
-import { fazMotoristas } from './motoristas.js?v=56';
-import { fazVozes } from './vozes.js?v=56';
-import { fazDica } from './dica.js?v=56';
-import { fazDialogo } from './dialogo.js?v=56';
-import { fazDirigir } from './dirigir.js?v=56';
-import { montaRua } from './som_carro.js?v=56';
+import { makeSunShadow } from './shadow.js?v=57';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=57';
+import { makeEnv, MODES } from './env.js?v=57';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=57';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=57';
+import { makeGround } from './ground.js?v=57';
+import { makeAtmosphere } from './atmos.js?v=57';
+import { makeLife } from './life.js?v=57';
+import { fazMotoristas } from './motoristas.js?v=57';
+import { fazVozes } from './vozes.js?v=57';
+import { fazCorpo } from './corpo.js?v=57';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=57';
+import { fazDica } from './dica.js?v=57';
+import { fazDialogo } from './dialogo.js?v=57';
+import { fazDirigir } from './dirigir.js?v=57';
+import { montaRua } from './som_carro.js?v=57';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -195,8 +197,26 @@ function desenhaPensa(){
   for (; k < pensaEls.length; k++) pensaEls[k].style.display = 'none';
 }
 window.__pensa = { troca: trocaPensa, get ligado(){ return pensaOn; }, get visiveis(){ return pensaEls.filter((e) => e.style.display === 'block').map((e) => e.textContent); } };
+/* ---------- câmeras (recado EG 1): V alterna 1ª pessoa, 3ª perto (atrás do ombro direito) e 3ª longe (corpo inteiro). A escolha fica guardada, uma para quando está a pé e outra para o carro ---------- */
+const NOMECAM = ['Primeira pessoa', 'Terceira pessoa, perto', 'Terceira pessoa, longe'], leCam = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : +v; } catch (_) { return d; } }, gravaCam = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* vale só nesta visita */ } };
+let camPe = Q.get('camera') !== null ? clamp(+Q.get('camera') || 0, 0, 2) : clamp(leCam('paulista-cam-pe', 0), 0, 2), corpo = null, abreCampo = 0, corpoErro = ''; const bracoPe = braco(), FOV0 = camera.fov;
+const corpos = {}; function carregaCorpo(){ const q = dialogo.est.personagem === 'jogadora' ? 'jogadora' : 'jogador'; if (corpos[q]){ if (corpos[q] !== corpo && corpos[q].passo){ if (corpo) corpo.mostra(false); corpo = corpos[q]; corpo.est.rumo = yaw + Math.PI; } return; } corpos[q] = {}; fazCorpo(scene, q).then((c) => { corpos[q] = c; }).catch((e) => { corpoErro = e.message; console.warn('O corpo do jogador não carregou:', e); }); }
+function trocaCamera(){ if (dirigir.dirigindo){ const m = dirigir.trocaCamera(); gravaCam('paulista-cam-carro', m); toast(m === 1 ? 'Câmera: no banco' : m === 2 ? 'Câmera: perto do carro' : 'Câmera: longe do carro', 1.6); return; }
+  if (fly) return; camPe = (camPe + 1) % 3; gravaCam('paulista-cam-pe', camPe); bracoPe.zera(); toast('Câmera: ' + NOMECAM[camPe].toLowerCase(), 1.6); }
+// a pé: anda o corpo e, em terceira pessoa, põe a câmera no fim do braço
+function passoCorpo(dt){
+  const pe = entered && !fly && !dirigir.dirigindo; if (camPe && pe) carregaCorpo();
+  if (corpo){ const conversa = !!(dialogo.aberto !== undefined && dialogo.aberto !== null && dialogo.aberto >= 0); if (pe) corpo.passo(dt, P.x, groundH(P.x, P.z), P.z, vel.x, vel.z, conversa, yaw); }
+  let perto1 = false;
+  if (pe && camPe && corpo){ const c = camPe === 1 ? PE.perto : PE.longe, sy = Math.sin(yaw), cy = Math.cos(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), y0 = P.y - .04, dx = sy * cp * c.atras + cy * c.lado, dz = cy * cp * c.atras - sy * c.lado; let dy = -sp * c.atras + c.sobe;
+    dy = Math.max(dy, groundH(P.x + dx, P.z + dz) + .25 - y0); const comp = Math.hypot(dx, dy, dz), f = bracoPe.passo(dt, Math.min(1, raioLivre(P.x, y0, P.z, dx, dy, dz, life.vehicles)), comp);
+    camera.position.set(P.x + dx * f, y0 + dy * f, P.z + dz * f); perto1 = comp * f < .55; }      // encostado na parede a câmera entra na cabeça: aí o corpo some
+  if (corpo) corpo.mostra(pe && camPe > 0 && !perto1);
+  const alvoF = FOV0 + abreCampo; if (Math.abs(camera.fov - alvoF) > .02){ camera.fov += (alvoF - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
+}
+window.__cam3 = { troca: trocaCamera, get pe(){ return camPe; }, get corpo(){ return corpo; }, get braco(){ return bracoPe.f; }, get erro(){ return corpoErro; } };
 /* ---------- dirigir (recado DC 1): F entra no carro mais próximo e sai; a física do carro é do motor Jolt (js/dirigir.js e js/veiculo.js) ---------- */
-let medeDeriva = false; const dirigir = fazDirigir(life, scene, U); let avisouFalha = false, yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
+let medeDeriva = false; const dirigir = fazDirigir(life, scene, U); dirigir.trocaCamera(clamp(leCam('paulista-cam-carro', 0), 0, 2)); let avisouFalha = false, yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
 function entraNoCarro(c){
   if (!dirigir.entra(c)) return false; fly = false; fechaFala(); vel.set(0, 0, 0); roll = 0; yawD = yaw; pitchD = pitch; $('dicaCarro').style.display = 'none'; $('veloc').style.display = 'block';
   return true;
@@ -219,7 +239,7 @@ function passoDirigir(dt){
   const lk = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0), lp = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0), w = 1.5 * dt;
   const r = dirigir.camera(camera, dt, (yaw - yawD) + lk * w, (pitch - pitchD) + lp * w * .7), c = dirigir.meu;
   if (!Number.isFinite(r.yaw + r.pitch + camera.position.x + camera.position.y + camera.position.z + c.x + c.z)){ camera.position.copy(P); camera.rotation.set(0, yawD, 0, 'YXZ'); return; }
-  yaw = lastYaw = yawD = r.yaw; pitch = pitchD = r.pitch; P.set(c.x, (c.yF || 0) + 1.2, c.z);
+  abreCampo = r.abre || 0; yaw = lastYaw = yawD = r.yaw; pitch = pitchD = r.pitch; P.set(c.x, (c.yF || 0) + 1.2, c.z);
   const e = dirigir.estado, txt = `${Math.round(Math.abs(e.v) * 3.6)}|${e.marcha}|${Math.round(e.rpm / 100)}`;
   if (medeDeriva) $('velMarcha').title = '', $('velDer').textContent = Math.abs(Math.round(dirigir.deriva)) + '°';
   if (txt !== velTxt){ velTxt = txt; $('velKm').textContent = Math.round(Math.abs(e.v) * 3.6); $('velMarcha').textContent = e.marcha < 0 ? 'R' : (e.marcha === 0 ? 'N' : e.marcha); $('velRpm').style.width = Math.min(100, e.rpm / 65) + '%'; }
@@ -255,7 +275,7 @@ function movePlayer(dt){
   }
 }
 /* ---------- conversa com quem passa (tecla E) e esbarrão. As falas são nossas (data/interacao.json), gravadas em voz de homem e de mulher (assets/voz).
-   Nada de balão: a fala é para ouvir e, com a legenda ligada (tecla V), aparece como legenda de filme embaixo, com o tipo de quem fala antes do texto ---------- */
+   Nada de balão: a fala é para ouvir e, com a legenda ligada (tecla K), aparece como legenda de filme embaixo, com o tipo de quem fala antes do texto ---------- */
 let legOn = true, legT = 0, legTxt = ''; try { legOn = localStorage.getItem('paulista-legendas') !== '0'; } catch (e) { /* sem armazenamento: fica ligada */ }
 function legenda(rotulo, texto, seg = 4){
   legTxt = (rotulo ? rotulo + ': ' : '') + texto; legT = Math.max(1.8, seg + .5); if (!legOn) return;
@@ -325,7 +345,7 @@ addEventListener('keydown', (e) => {
     else if (e.code === 'KeyO') env.shiftClock(-1); else if (e.code === 'KeyP') env.shiftClock(1);
     else if (e.code === 'KeyT'){ manualQ = !manualQ; resize(); toast(manualQ ? `Qualidade travada em ${QNAME[quality]}` : 'Qualidade automática ligada'); }
     else if (e.code === 'Digit7') { setQuality('low', true); toast('Qualidade travada em Baixa'); } else if (e.code === 'Digit8') { setQuality('med', true); toast('Qualidade travada em Média'); } else if (e.code === 'Digit9') { setQuality('ultra', true); toast('Qualidade travada em Ultra'); }
-    else if (e.code === 'KeyV'){ if (dirigir.dirigindo) toast(dirigir.trocaCamera() ? 'Câmera no banco do motorista (V volta para trás do carro)' : 'Câmera atrás do carro (V vai para o banco)', 2.5); else toast('V troca a câmera dentro do carro. As legendas agora são a tecla K.', 3); }
+    else if (e.code === 'KeyV') trocaCamera();
     else if (e.code === 'KeyK') trocaLegendas();
     else if (e.code === 'KeyG') setDebug(!debugOn);
     else if (e.code === 'KeyR') mostraAtlas();
@@ -420,9 +440,9 @@ function update(dt, t){
   yawRate += ((yaw - lastYaw) / Math.max(dt, 1e-3) - yawRate) * Math.min(1, dt * 6); lastYaw = yaw;
   const side = vel.x * Math.cos(yaw) - vel.z * Math.sin(yaw);
   roll += ((fly ? clamp(-side * .012 + yawRate * .07, -.4, .4) : 0) - roll) * Math.min(1, dt * 5);
-  camera.position.copy(P); camera.rotation.set(pitch, yaw, roll, 'YXZ');
-  passoDirigir(dt);
-  if (!fly && entered && !dirigir.dirigindo){ const v = Math.hypot(vel.x, vel.z); camera.position.y += Math.sin(t * (v > 5 ? 12 : 8.5)) * Math.min(v, 5) * .007; }
+  camera.position.copy(P); camera.rotation.set(pitch, yaw, roll, 'YXZ'); abreCampo = 0;
+  passoDirigir(dt); passoCorpo(dt);
+  if (!fly && entered && !dirigir.dirigindo && !camPe){ const v = Math.hypot(vel.x, vel.z); camera.position.y += Math.sin(t * (v > 5 ? 12 : 8.5)) * Math.min(v, 5) * .007; }
   U.cam.value.copy(camera.position);
   // cor média do painel da FIESP, para tingir o entorno
   ledC.setRGB(.25 + .2 * Math.sin(t * .5), .22 + .12 * Math.sin(t * .37 + 2), .5 + .25 * Math.sin(t * .29 + 4)); U.led.value.copy(ledC).multiplyScalar(.55 * U.lampOn.value);   // o telão da FIESP só acende quando os postes acendem
@@ -703,10 +723,10 @@ function start(d){
   resolvePronto(Promise.all([assetsReady, retratos, life.carsReady, sentados, life.carsReady.then(() => life.cars && life.cars.perto)]));
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
-    window.__dbg = { U, scene, ground, composer, renderer, THREE, env, life, sombra, tp };
+    window.__dbg = { U, cam: camera, scene, ground, composer, renderer, THREE, env, life, sombra, tp };
     Promise.all([assetsReady, retratos, life.carsReady, sentados]).then(() => { window.__ready = true; });
   } else {
-    window.__dbg = { U, scene, ground, composer, renderer, THREE, env, life, sombra, tp };
+    window.__dbg = { U, cam: camera, scene, ground, composer, renderer, THREE, env, life, sombra, tp };
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
   }
 }

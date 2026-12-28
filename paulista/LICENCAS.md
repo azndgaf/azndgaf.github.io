@@ -65,7 +65,7 @@ Feitos por nós ou pelo Claude no Chrome por observação, sem material de terce
 
 | Arquivo ou pasta | Autor | Origem | Licença exata | Modificado | Obrigação |
 |---|---|---|---|---|---|
-| `assets/pessoas/` (79 avatares `.glb`, texturas, 6 animações, `fichas/`, `retratos/`; e as versões leves `.lev` e `_lev.webp`, feitas a partir deles) | Microsoft (biblioteca criada pela Rocketbox Studios) | github.com/microsoft/Microsoft-Rocketbox | MIT, Copyright (c) 2020 Microsoft | sim: convertidos para GLB, texturas reduzidas, animações só com rotação; os retratos de `retratos/` foram desenhados por nós a partir dos modelos | manter o aviso de autoria e o texto da licença (está em `assets/pessoas/LICENCA-Rocketbox-MIT.md`) |
+| `assets/pessoas/` (79 avatares `.glb`, texturas, 12 animações, `fichas/`, `retratos/`; e as versões leves `.lev` e `_lev.webp`, feitas a partir deles) | Microsoft (biblioteca criada pela Rocketbox Studios) | github.com/microsoft/Microsoft-Rocketbox | MIT, Copyright (c) 2020 Microsoft | sim: convertidos para GLB, texturas reduzidas, animações só com rotação; os retratos de `retratos/` foram desenhados por nós a partir dos modelos | manter o aviso de autoria e o texto da licença (está em `assets/pessoas/LICENCA-Rocketbox-MIT.md`) |
 
 ## Veículos em uso (`assets/carros/`)
 

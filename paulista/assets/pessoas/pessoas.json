@@ -464,7 +464,7 @@
    "tipo": "adulto",
    "cabelo_a_parte": true,
    "ficha": "fichas/Female_Adult_14.jpg",
-   "uso": "rua",
+   "uso": "reservado",
    "clima": "agasalho",
    "passo": [
     0.981,
@@ -764,7 +764,7 @@
    "tipo": "adulto",
    "cabelo_a_parte": false,
    "ficha": "fichas/Male_Adult_18.jpg",
-   "uso": "rua",
+   "uso": "reservado",
    "clima": "agasalho",
    "passo": [
     0.836,
