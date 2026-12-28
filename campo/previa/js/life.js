@@ -111,7 +111,7 @@ export function makeLife(scene, GU, atmos){
   const stopsP = XS.map((X) => X - 13.6), stopsN = XS.map((X) => X + 13.6);
 
   let cars = null, congela = false, camAtual = null; const zero = new THREE.Vector3(0, 0, 0);
-  const carsReady = makeCars(scene, veh).then(async (c) => { cars = c; if (RUA) await RUA.prepara({ cars: c, JAN, MUNDO, corredor: { zMax, cLo, iA, iB, rota }, hora: () => horaCena ? horaCena() : { h: 15, dia: 3 }, pessoas: () => people }); for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.visible = false;
+  const carsReady = makeCars(scene, veh).then(async (c) => { cars = c; if (RUA) await RUA.prepara({ cars: c, scene, boxes, JAN, MUNDO, corredor: { zMax, cLo, iA, iB, rota }, hora: () => horaCena ? horaCena() : { h: 15, dia: 3 }, pessoas: () => people }); for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.visible = false;
     if (c.tem(3)) for (const im of [busBody, busTop, busDark, busWin, busSign]) im.visible = false; if (c.tem(4)) for (const im of [motoBody, motoL]) im.visible = false; return true; }).catch((e) => { console.warn('Carros em GLB não carregaram, ficam os blocos:', e); return false; });
   const qRumo = new THREE.Quaternion(), eixoY = new THREE.Vector3(0, 1, 0); let tMuda = 0;
   // durante a mudança de faixa o carro aponta para onde vai (c.rumo); fora dela, reto
@@ -178,7 +178,7 @@ export function makeLife(scene, GU, atmos){
       else if (c.type < 3){ const k = cnt[c.type]++, C = CAR[c.type]; C.body.setMatrixAt(k, M); C.dark.setMatrixAt(k, M); C.rim.setMatrixAt(k, M); }
       else { motoBody.setMatrixAt(m, M); motoL.setMatrixAt(m, M); m++; }
       if (c.type < 4){
-        const off = c.len / 2 - 2.2, ly = c.type === 3 ? .35 : (c.type === 2 ? .2 : 0);
+        const off = c.len / 2 - 2.2, ly = (c.type === 3 ? .35 : (c.type === 2 ? .2 : 0)) + (window.__augusta && !c.fora ? window.__augusta.pistaY(c.x, c.z) : 0);
         const sc = cars && cars.tem(c.type) ? zero : one;
         M.compose(v3.set(c.x + c.dir * off, ly, c.z), q, sc); headL.setMatrixAt(lb, M);
         M.compose(v3.set(c.x - c.dir * off, ly + (c.type === 3 ? .3 : 0), c.z), q, sc); tailL.setMatrixAt(lb, M); lb++;
@@ -187,7 +187,7 @@ export function makeLife(scene, GU, atmos){
       if (c.v > 4) H(rx - ux * 1.2, .5, rz - uz * 1.2, .016 * c.v, .018 * c.v, .022 * c.v, c.type === 3 ? 6 : 3.6);      // spray dos pneus
       if (i < GU.uCars.value.length) GU.uCars.value[i].set(c.x + c.dir * c.len / 2, c.z, c.dir, c.len);
     });
-    if (cars && cam) cars.update(cam, matCar); else for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.instanceMatrix.needsUpdate = true;
+    if (cars && cam) cars.update(cam, window.__augusta ? (c, m) => window.__augusta.carro(c, matCar(c, m)) : matCar); else for (const C of CAR) for (const im of [C.body, C.dark, C.rim]) im.instanceMatrix.needsUpdate = true;
     for (const im of [busBody, busTop, busDark, busWin, busSign, motoBody, headL, tailL, motoL]) im.instanceMatrix.needsUpdate = true;
   }
 
