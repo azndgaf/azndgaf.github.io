@@ -72,8 +72,8 @@
    -1.234
   ],
   "retrovisor_e": [
-   0.7133,
-   0.9695,
+   0.7154,
+   0.9643,
    0.5779
   ],
   "porta_f_d": [
@@ -97,14 +97,14 @@
    -1.234
   ],
   "retrovisor_d": [
-   -0.7133,
-   0.9695,
+   -0.7154,
+   0.9643,
    0.5779
   ],
   "capo": [
    0.0,
-   0.888,
-   0.8996
+   0.8834,
+   0.899
   ],
   "tampa": [
    0.0,
@@ -235,11 +235,11 @@
  },
  "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
  "triangulos": {
-  "l0": 126300,
-  "l1": 52660,
-  "l2": 10705,
-  "l3": 3366,
-  "l4": 454
+  "l0": 126338,
+  "l1": 52410,
+  "l2": 10752,
+  "l3": 3324,
+  "l4": 528
  },
  "encaixe_teto": {
   "giroflex": [

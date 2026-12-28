@@ -16,7 +16,16 @@ def warp(a,b,passo=.02):
     return lambda t:np.where(t<a0,b0+(t-a0)*s0,np.where(t>a1,b1+(t-a1)*s1,f(np.clip(t,a0,a1))))
 import os
 from especiais import ESP
-BIT=json.load(open('/home/claude/atelie/bitolas.json')); SVG='/home/claude/campo-repo/campo/marca/placas'
+BIT=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'bitolas.json'))); SVG='/home/claude/campo-repo/campo/marca/placas'
+# silhueta própria: deslocamentos em metros da linha do vidro (coluna A, coluna B, fim) e do capô (100, 400 e 700 mm do bico), medidos pelo Catálogo em pedidos/quatro-iguais.md
+SIL={'tor-terceirao':dict(cinta=(0,-.028,-.042),capo=(.005,-.024,-.022),dlo=dict(fim=-1.050,ponta=[(-1.135,1.180),(-1.195,1.035)],quebras=[(.41,.387,0),(-.850,-.873,-.012)])),
+ 'druida':dict(cinta=(-.007,-.031,-.018),capo=(-.028,-.015,.010),dlo=dict(fim=-.850,ponta=[(-.915,1.165),(-.945,1.055)],quebras=[(.50,.477,0)])),
+ '421':dict(cinta=(-.010,-.002,.034),capo=(.004,.010,.011))}
+def _silhueta(c,id_):
+    k=SIL.get(id_)
+    if not k: return
+    n=c['nariz_x']; xa=c['parabrisa'][0][0]-.12; f=k.get('dlo',{}).get('fim',-1.0); X=np.array([c['tras_x']-.05,c['tras_x']+.10,f-.10,f,c['colb'],xa,n-.70,n-.40,n-.10,n+.05]); D=np.array([0,0,k['cinta'][2],k['cinta'][2],k['cinta'][1],k['cinta'][0],k['capo'][2],k['capo'][1],k['capo'][0],k['capo'][0]*.5]); g=PchipInterpolator(X,D)
+    xs=np.linspace(min(x for x,_ in c['curvas']['capo']),max(x for x,_ in c['curvas']['capo']),31); a=np.array(sorted(c['curvas']['capo'])); z=PchipInterpolator(a[:,0],a[:,1])(xs); c['curvas']['capo']=[(float(x),float(v+g(np.clip(x,X[0],X[-1])))) for x,v in zip(xs,z)]
 def projeta(id_,molde=None,**mais):
     q=CAT[id_]; t=copy.deepcopy(CARROS[molde or MOLDE.get(id_,'hatch')]); m=q['medidas_mm']; s=q['silhueta']; wb=m['entre_eixos']/1000; X=lambda k:s[k]['x']/1000+wb/2; Z=lambda k:s[k]['z']/1000
     W=m['largura']/1000; H=m['altura']/1000; Ct=Casca(t); kt=Ct.k; (xb,zb),(xt,zt),cv=t['parabrisa']; (vb,vz),(vt,vzt),vcv=t['vigia']; teto_t=max(z for _,z in t['curvas']['teto']); xp=[x for x,z in t['curvas']['teto'] if z==teto_t][0]
@@ -42,7 +51,7 @@ def projeta(id_,molde=None,**mais):
         vz_=Z('base_vidro_tras'); c['curvas']['capo']=[(x,max(z,z+(vz_+.016-z)*min(1,max(0,(-wb/2-.06-x)/.22)))) for x,z in c['curvas']['capo']]
     # cabine alta demais ou baixa demais: recalcula a queda para manter a largura do teto
     ht,hc=teto_t-.95,hz-.95; f_=ht/max(hc,.2); c['queda']=(t['queda'][0]*f_,t['queda'][1]*f_*f_)
-    c['curvas']['cabine']=[(x,y+.0) for x,y in c['curvas']['cabine']]
+    c['curvas']['cabine']=[(x,y+.0) for x,y in c['curvas']['cabine']]; _silhueta(c,id_)
     Lx=lambda v:dict(v,linha=[(wx_(x),wz(x,z)) for x,z in v['linha']],ini=wx_(v['ini']),fim=wx_(v['fim'])); c['vincos']=[Lx(v) for v in t['vincos']]; c['calhas']=[Lx(v) for v in t['calhas']]; c['vincos_capo']=[dict(v,linha=L(v['linha']),ini=wx_(v['ini']),fim=wx_(v['fim'])) for v in t['vincos_capo']]
     p5=q['portas'] in (4,5); c['portas']=5 if p5 else 3; lb=.03
     zm=lambda x:float(wz(0,.80)); c['conchas']=[(c['colb']+.075,wz(0,t['conchas'][0][1]))+tuple(t['conchas'][0][2:])]
@@ -111,6 +120,7 @@ def projeta(id_,molde=None,**mais):
     if q['montadora']=='doppelganger': c['moldura']=8
     esp_=ESP.get(id_); 
     if esp_: c=esp_(c,q,dict(X=X,Z=Z,wb=wb,W=W,ang=lambda ch,y,z:float(np.degrees(np.arctan2(y,abs(Casca(c).da_ponta([[y,z]],1 if ch=='f' else -1)[0][0]-c['centro'][ch][0]))))))
+    if SIL.get(id_,{}).get('dlo'): c['dlo'].update(SIL[id_]['dlo'])
     c.setdefault('placa_f_dx',.012)      # suporte da placa: sem ele a chapa curva engole a borda de baixo
     b_=BIT.get(id_); 
     if b_: c['bit_f'],c['bit_t']=b_[0]/2000,b_[1]/2000        # bitola da ficha, no limite do que cabe na caixa de roda

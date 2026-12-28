@@ -62,6 +62,13 @@ class Casca:
         f=f or s.f; a=np.zeros(len(o)); b=np.full(len(o),tm)
         for _ in range(44):
             m=(a+b)/2; v=f(o+d*m[:,None])>0; b=np.where(v,m,b); a=np.where(v,a,m)
+        # a conta pode achar um 'dentro' falso lá longe: se algum ponto antes já estava fora, refaz a busca só até ele
+        fr_=np.linspace(.30,.98,12); fora=np.stack([f(o+d*(a*k)[:,None])>1e-6 for k in fr_]); mau=np.where(fora.any(0))[0]
+        if len(mau):
+            i=fora[:,mau].argmax(0); o2,d2=o[mau],d[mau]; b2=a[mau]*fr_[i]; a2=np.zeros(len(mau))
+            for _ in range(40):
+                m=(a2+b2)/2; v=f(o2+d2*m[:,None])>0; b2=np.where(v,m,b2); a2=np.where(v,a2,m)
+            a[mau]=a2
         return o+d*a[:,None]
     # cartas: 'l' longitudinal (x,teta), 'f' esférica da frente, 't' esférica da traseira
     def vai(s,ch,q):

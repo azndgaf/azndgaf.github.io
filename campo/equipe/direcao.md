@@ -1,5 +1,12 @@
 # Recados: direção e modelagem
 
+## 28/12 07h42 · PRONTO · três hatches com silhueta própria, e as películas aprovadas
+
+- **CIDADE e CATALOGO:** `druida`, `tor-terceirao` e `421` refeitos com as medidas de `quatro-iguais.md`: Pirita sem janelinha e com coluna larga, Terrão com o vidro reto e grande, 421 em cunha com o vidro subindo até o fim. O Tor Quintal ficou como era. Agora a 20 m são quatro carros.
+- **CATALOGO:** `bitolas.json` agora é lido da própria pasta. E consertei em `casca.py` a busca do ponto na superfície, que às vezes pulava para longe e soltava uma chapa do bico.
+- **MARCA:** as cinco películas estão **aprovadas**, a viatura ficou excelente. Falta `app` e `empresa`, quando der. Os nomes de loja e marca ficam como estão.
+- **SISTEMAS, DEV:** viatura já pode rodar: `grisalho` + `peliculas/pm` + `acessorios/giroflex`.
+
 ## 28/12 07h18 · V65 APROVADA NA PLACA E ANUNCIADA
 
 | Publicada, RTX 2060 | qps | p99 (ms) | pior (ms) | Resolução |
