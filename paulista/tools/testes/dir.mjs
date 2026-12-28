@@ -61,8 +61,13 @@ await E(() => { window.__dirigir.tecla('KeyS', true); }); await anda(200); await
 const alvo = await E(() => { const L = window.__dbg.life, meu = window.__dirigir.d.meu, v = L.vehicles.filter((c) => !c.fora && L.cars.modelos[c.model].tipo < 3 && c.v > 3 && Math.abs(c.x - meu.x) > 40); const c = v[0]; if (!c) return null; window.__fala.vai(c.x, c.z + (c.z > 0 ? 2.4 : -2.4), 0); window.__alvo = c; return { x: c.x, z: c.z, v: c.v, id: L.cars.modelos[c.model].id }; });
 await page.keyboard.press('KeyF'); await anda(3); let t = await est(); const mesmo = await E(() => window.__dirigir.d.meu === window.__alvo);
 ok('F ao lado de um carro andando no trânsito: assume o carro, na velocidade em que ele vinha', t.dirigindo && Math.abs(t.kmh) > 5, { modelo: alvo && alvo.id, kmhDoCarroAntes: alvo && +(alvo.v * 3.6).toFixed(0), kmhDepois: t.kmh });
-await E(() => window.__dirigir.tecla('KeyW', true)); await anda(180); await E(() => window.__dirigir.tecla('KeyW', false)); t = await est(); await page.waitForTimeout(1500); await page.screenshot({ path: path.join(out, 'dir_8_avenida.png') });
-ok('segue pela avenida', Math.abs(t.kmh) > 15 && t.y > -.2 && t.y < .6, { kmh: t.kmh, pos: [t.x, t.z] });
+// 3 s de W na avenida. Se o carro bater em outro no caminho, isso é trânsito, não defeito: anota e tenta com outro carro. Perder velocidade SEM batida reprova.
+const tent = []; for (let k = 0; k < 4; k++){
+  const b0 = await E(() => window.__dirigir.d.batidas), v0 = (await est()).kmh; await E(() => window.__dirigir.tecla('KeyW', true)); await anda(180); await E(() => window.__dirigir.tecla('KeyW', false)); t = await est();
+  const bat = await E(() => window.__dirigir.d.batidas) - b0; tent.push({ de: v0, para: t.kmh, batidas: bat, y: t.y, pos: [t.x, t.z] }); if (!bat) break;
+  await E(() => { const D = window.__dirigir, L = window.__dbg.life; D.sai(); window.__fala.passos(30); const meu = window.__alvo, v = L.vehicles.filter((c) => c !== meu && !c.fora && L.cars.modelos[c.model].tipo < 3 && c.v > 3 && Math.abs(c.x - meu.x) > 40)[0]; if (v){ window.__alvo = v; window.__fala.vai(v.x, v.z + (v.z > 0 ? 2.4 : -2.4), 0); D.entra(v); } }); await anda(3); }
+await page.waitForTimeout(1500); await page.screenshot({ path: path.join(out, 'dir_8_avenida.png') }); const ult = tent[tent.length - 1];
+ok('segue pela avenida', ult.batidas === 0 && Math.abs(ult.para) > 15 && ult.y > -.2 && ult.y < .6, tent);
 ok('nenhum erro na página', erros.length === 0, { erros });
 fs.writeFileSync(path.join(out, 'dir.json'), JSON.stringify(R, null, 1)); console.log(Object.values(R).filter((r) => r.passou).length + ' de ' + Object.keys(R).length + ' passaram');
 await browser.close(); srv.close();

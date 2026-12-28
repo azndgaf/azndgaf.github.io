@@ -1,17 +1,17 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=53';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=53';
-import { makeEnv, MODES } from './env.js?v=53';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=53';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=53';
-import { makeGround } from './ground.js?v=53';
-import { makeAtmosphere } from './atmos.js?v=53';
-import { makeLife } from './life.js?v=53';
-import { fazMotoristas } from './motoristas.js?v=53';
-import { fazVozes } from './vozes.js?v=53';
-import { fazDialogo } from './dialogo.js?v=53';
-import { fazDirigir } from './dirigir.js?v=53';
-import { montaRua } from './som_carro.js?v=53';
+import { makeSunShadow } from './shadow.js?v=54';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=54';
+import { makeEnv, MODES } from './env.js?v=54';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=54';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=54';
+import { makeGround } from './ground.js?v=54';
+import { makeAtmosphere } from './atmos.js?v=54';
+import { makeLife } from './life.js?v=54';
+import { fazMotoristas } from './motoristas.js?v=54';
+import { fazVozes } from './vozes.js?v=54';
+import { fazDialogo } from './dialogo.js?v=54';
+import { fazDirigir } from './dirigir.js?v=54';
+import { montaRua } from './som_carro.js?v=54';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -434,7 +434,7 @@ const gl = renderer.getContext(), tq = gl.getExtension && gl.getExtension('EXT_d
 let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto = false; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, cpu: null, lost: false }, desligadas = [];
 // diagnóstico: desliga uma parte da cena ou do pós-processamento para medir quanto ela custa (?sem=a,b ou Shift+B)
 const PARTES = ['reflexo', 'bloom', 'efeitos', 'aa', 'pos', 'chuva', 'halos', 'ceu', 'folhas', 'troncos', 'fachadas', 'carros', 'pedestres'];
-// passada do reflexo do chão: os avatares com esqueleto não entram (ficam na camada 1); no lugar vai a figura plana de cada um
+// passada do reflexo do chão: os avatares completos não entram (ficam na camada 1); no lugar vai a versão mais leve de cada um
 const mirrorBase = ground.onBeforeRender;
 const mirrorRender = function (r, sc, cam){ const pp = life.people, cc = life.cars, t0 = performance.now(); if (pp) pp.reflexo(true); if (cc) cc.reflexo(true); try { mirrorBase.call(this, r, sc, cam); } finally { if (pp) pp.reflexo(false); if (cc) cc.reflexo(false); tReflQ = performance.now() - t0; } };
 ground.onBeforeRender = mirrorRender;
@@ -512,7 +512,7 @@ function debugText(){
     `fps ${fpsShown.toFixed(1)} · quadro ${avg.toFixed(1)} ms (pior 1%: ${p99.toFixed(1)} ms)`,
     `GPU ${gpuAvg === null ? 'sem medição neste navegador' : gpuAvg.toFixed(1) + ' ms'} · CPU ${(cpuUpd + cpuDraw).toFixed(1)} ms (lógica ${cpuUpd.toFixed(1)} + envio do desenho ${cpuDraw.toFixed(1)})`,
     `por partes · lógica: trânsito e pessoas ${tp.vida.toFixed(1)} + sombras ${tp.sombra.toFixed(1)} · envio: reflexo ${tp.refl.toFixed(1)} + cena ${tp.cena.toFixed(1)} + pós ${tp.pos.toFixed(1)} ms`,
-    `pessoas na rua ${life.pessoasNaRua}${life.people && life.people.retratos ? ' · com esqueleto ' + life.people.stats.perto + (life.people.temPele ? '' : ' (modelos ainda chegando)') + ' · figuras planas ' + life.people.stats.longe : (erroPessoas ? ' · AVATARES FALHARAM: ' + erroPessoas : (life.people ? ' (montando os retratos de longe)' : ' (avatares ainda carregando; por enquanto bonecos simples)'))} · veículos ${life.vehicles.length}`,
+    `pessoas na rua ${life.pessoasNaRua}${life.people && life.people.retratos ? ' · com esqueleto ' + life.people.stats.perto + (life.people.temPele ? '' : ' (modelos ainda chegando)') + ' · versão leve ' + life.people.stats.longe : (erroPessoas ? ' · AVATARES FALHARAM: ' + erroPessoas : (life.people ? ' (montando os retratos de longe)' : ' (avatares ainda carregando; por enquanto bonecos simples)'))} · veículos ${life.vehicles.length}`,
     `intervalo entre quadros: mediana ${med.toFixed(1)} ms${desligadas.length ? ' · DESLIGADO: ' + desligadas.join(', ') : ''}`,
     `draw calls ${dbgCalls} · triângulos ${(dbgTris / 1e6).toFixed(2)} mi`,
     `geometrias ${i.memory.geometries} · texturas ${i.memory.textures} · programas ${i.programs ? i.programs.length : '?'}`,
@@ -529,12 +529,9 @@ function mostraAtlas(){
   let c = document.getElementById('atlasVer'); if (c){ c.remove(); return; }
   const pp = life.people; c = document.createElement('div'); c.id = 'atlasVer'; c.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:70;background:#000c;border:1px solid #fff4;border-radius:8px;padding:8px;color:#ddd;font:12px system-ui;max-width:min(70vw,720px)';
   if (!pp || !pp.retratos){ c.textContent = pp ? 'Retratos ainda sendo montados. Aperte R de novo em alguns segundos.' : 'Os avatares ainda não chegaram. Aperte R de novo em alguns segundos.'; document.body.appendChild(c); return; }
-  const [cols, lins, cw, ch] = pp.grade, a = { width: cols * cw, height: lins * ch }, cv = document.createElement('canvas'); cv.width = a.width; cv.height = a.height; cv.style.cssText = 'display:block;width:100%;height:auto;background:repeating-conic-gradient(#333 0 25%,#555 0 50%) 0 0/16px 16px';
-  const g = cv.getContext('2d');
-  if (pp.atlas){ const buf = new Uint8Array(a.width * a.height * 4); renderer.readRenderTargetPixels(pp.atlas, 0, 0, a.width, a.height, buf); const im = g.createImageData(a.width, a.height); for (let y = 0; y < a.height; y++) im.data.set(buf.subarray((a.height - 1 - y) * a.width * 4, (a.height - y) * a.width * 4), y * a.width * 4); g.putImageData(im, 0, 0); }
-  else g.drawImage(pp.atlasTela, 0, 0);
-  const n = pp.avatares.length * 4, vazias = pp.celulasVazias(renderer);
-  const t = document.createElement('div'); t.id = 'atlasTxt'; t.textContent = `Retratos de longe: ${a.width}×${a.height} pontos · ${n} células (${pp.avatares.length} avatares × 4 lados) · vazias: ${vazias} · proporção de pontos da tela ${renderer.getPixelRatio().toFixed(2)} · R fecha`;
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'), n = pp.avatares.length; cv.width = 768 * 2; cv.height = 256 * Math.ceil(n / 2); cv.style.cssText = 'display:block;width:100%;height:auto;max-height:70vh;background:repeating-conic-gradient(#333 0 25%,#555 0 50%) 0 0/16px 16px';
+  for (let a = 0; a < n; a++) g.drawImage(pp.leve.tela, 0, a * 256, 768, 256, (a % 2) * 768, Math.floor(a / 2) * 256, 768, 256);
+  const t = document.createElement('div'); t.id = 'atlasTxt'; t.textContent = `Gente ao longe: ${n} avatares desta visita, versão leve de ${pp.leve.tri.map((x) => Math.round(x)).join(' e ')} triângulos, caminhada assada em 32 passos · corpo, rosto e cabelo de cada um · R fecha`;
   c.appendChild(t); c.appendChild(cv); document.body.appendChild(c);
 }
 window.__atlas = mostraAtlas;
@@ -652,6 +649,9 @@ function start(d){
       if (x < 925){ requestAnimationFrame(anda); return; } const pior = (a, b) => Math.max(0, ...q.filter(([u]) => u >= a && u < b).map((v) => v[1])); window.__divisa.fim = true;
       toast('Divisas dos blocos a 80 km/h, pior quadro: ' + div.map((d) => `+${d}: ${pior(d - 30, d + 30).toFixed(0)} ms`).join(' · ') + ` · corrida inteira: ${pior(0, 999).toFixed(0)} ms · acima de 50 ms: ${q.filter((v) => v[1] > 50).length} de ${q.length} quadros`, 60); };
     requestAnimationFrame((t) => { ant = t; requestAnimationFrame(anda); }); }, 4000));
+  // ?teste=gente&dist=80: uma pessoa vem andando na sua direção a partir dessa distância, em volta sem fim; a tela diz a distância e qual versão está sendo desenhada
+  if (Q.get('teste') === 'gente') life.peopleReady.then(() => { const D = clamp(+(Q.get('dist') || 80), 4, 280), L = life.peds, i = L.findIndex((p, k) => k > 40 && p.v > 0 && p.lider === undefined && p.seg === undefined), p = L[i]; P.set(290, 1.78, .5); yaw = lastYaw = -Math.PI / 2; pitch = 0; window.__gente = { i, D }; const volta = () => { p.x = P.x + D; p.z = p.z0 = -.4; p.dir = -1; };
+    volta(); let ant = ''; setInterval(() => { if (p.dir !== -1 || p.x < P.x + 2.6 || p.x > P.x + D + 2) volta(); p.z0 = -.4; const m = life.people.mov[i], d = p.x - P.x, txt = `${Math.round(d / 2) * 2} m · ${m.slot ? (m.pele < 1 ? 'trocando para o avatar completo' : 'avatar completo') : d < 25 ? 'versão leve, 1.500 triângulos' : 'versão mais leve, 420 triângulos'}`; if (txt !== ant){ ant = txt; toast(txt, 3); } }, 100); });
   if (Q.get('teste') === 'dirigir') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return;
     const ids = ['hyundai-hb20', 'vw-voyage', 'fiat-uno'], cand = life.vehicles.filter((v) => { const m = life.cars.modelos[v.model]; return m && m.tipo < 3 && m.rodas; }), c = cand.find((v) => life.cars.modelos[v.model].id === (Q.get('modelo') ? life.cars.modelos.find((m) => m.id.includes(Q.get('modelo')))?.id : ids[0])) || cand[0]; if (!c) return;
     dirigir.estaciona(c, -54, -27, -Math.PI / 2); P.set(-51.6, groundH(-51.6, -27) + EYE, -26.2); yaw = lastYaw = Math.PI / 2; pitch = -.08; fly = false; vel.set(0, 0, 0);

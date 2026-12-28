@@ -1,8 +1,8 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=53';
-import { makePeople } from './people.js?v=53';
-import { QUADRAS } from './quadras.js?v=53';
-import { makeCars } from './cars.js?v=53';
+import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=54';
+import { makePeople } from './people.js?v=54';
+import { QUADRAS } from './quadras.js?v=54';
+import { makeCars } from './cars.js?v=54';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
@@ -188,7 +188,7 @@ export function makeLife(scene, GU, atmos){
   }
 
   /* ---------- pedestres: corpo articulado, braço segurando o cabo do guarda-chuva ---------- */
-  const NP = 900, peds = [];        // elenco máximo na rua; quantos aparecem depende da hora (data/pessoas_hora.json)
+  const NP = 300, peds = [];        // elenco máximo na rua; quantos aparecem depende da hora (data/pessoas_hora.json)
   let pedMesh;
   {
     // aKind: 0 casaco · 1 pele · 2 guarda-chuva · 3 escuro (cabelo, sapato, cabo) · 4 calça.
@@ -272,7 +272,7 @@ export function makeLife(scene, GU, atmos){
   const jog = { x: 0, z: 0, on: false, v: 0, parado: true }, cab = new Int16Array(302), prox = new Int16Array(NP), volta = (a) => a - Math.round(a / 6.2832) * 6.2832; let nDesvio = 0, vez = 0;
   // o que a pessoa p faz por causa de o (outra pessoa ou o jogador): guarda em urg, esc, sinal e vmax o caso mais urgente
   let urg = 0, esc = 0, sinal = 0, vmax = 0, toque = 0, nToque = 0;
-  const VLADO = [.8, 1.05];      // passo para o lado, em m/s: desviando de quem vem, e saindo de quem encostou
+  const VLADO = [.45, .75];      // passo para o lado, em m/s: desviando de quem vem, e saindo de quem encostou
   function ve(p, o, v, antes){
     const ax = (o.x - p.x) * p.dir; if (ax < -.55 || ax > 5) return; const dz = p.z - o.z, adz = Math.abs(dz); if (adz > .85) return;
     const anda = o.v > 0 && !o.parado, vem = anda && o.dir !== p.dir;
@@ -348,10 +348,10 @@ export function makeLife(scene, GU, atmos){
     tVida += dt;
     if (nAtivos < 0 || tVida < 6) nAtivos = alvoPessoas();      // nos primeiros segundos acerta de uma vez (a hora do endereço chega logo depois da primeira imagem)
     else if ((tAlvo += dt) > .5){ tAlvo = 0; const alvo = alvoPessoas(), cx = camAtual ? camAtual.position.x : 0;
-      for (let k = 0; k < 8 && nAtivos < alvo; k++){ const p = peds[nAtivos]; if (Math.abs(p.x - cx) < 110 && p.v > 0){ let x = cx + (Math.random() < .5 ? -1 : 1) * (110 + Math.random() * 170); if (x > JAN.c + 300) x -= 600; if (x < JAN.c - 300) x += 600; if (Math.abs(x - cx) >= 110) p.x = x; } nAtivos++; }
+      for (let k = 0; k < 8 && nAtivos < alvo; k++){ const p = peds[nAtivos]; if (p.v > 0 && p.lider === undefined){ let x = cx + (Math.random() < .5 ? -1 : 1) * (110 + Math.random() * 170); if (x > JAN.c + 300) x -= 600; if (x < JAN.c - 300) x += 600; if (Math.abs(x - cx) >= 110){ p.x = x; const k = Math.max(0, Math.min(MUNDO.n - 1, Math.round(x) + 350)); p.z = Math.sign(p.z0) * (zMax[p.z0 > 0 ? 1 : 0][k] + 1.6); } } nAtivos++; }      // sai de dentro de uma porta, andando, e entra na calçada
       for (let k = 0; k < 8 && nAtivos > alvo; k++){ if (Math.abs(peds[nAtivos - 1].x - cx) < 110) break; nAtivos--; } }
     const n = nAtivos, pronto = !!(people && people.retratos);     // os avatares só assumem quando os retratos de longe estão prontos; até lá, os bonecos simples
-    if (pedMesh.visible === pronto) pedMesh.visible = !pronto;
+    pedMesh.visible = false; blob.visible = pronto;      // ninguém aparece até a caminhada estar pronta: melhor a rua vazia por um instante do que boneco deslizando
     // grade ao longo da avenida (4 m por casa, uma fileira por calçada): cada um acha quem vem pela frente sem olhar o elenco inteiro
     // carro com peso por perto (o do jogador ou um batido, js/dirigir.js): quem está no caminho sai para o lado; quem é atingido cai (queda simples, sem boneco físico ainda) e levanta depois, ou fica no chão se a pancada foi forte.
     // criança e quem anda acompanhando alguém nunca caem: são empurrados para fora do carro.
@@ -400,14 +400,16 @@ export function makeLife(scene, GU, atmos){
           if (rt === 1){ const pe = Math.max(chao, par ? 16.4 : 15.9); az = Math.min(ia, pe + fr * (ia - pe)); }       // ilha no meio da calçada (entrada do metrô): todos passam pelo lado da rua, cada um na sua mão
           else if (rt === 2) az = (p.dir > 0) !== (lin === 1) ? (par ? 15.3 : 14.95 + fr * .3) : ib + .05 + fr * .4 + (par ? .5 : 0);       // banca de jornal colada na entrada do metrô: quem vai num sentido passa rente aos prédios, quem vem no outro passa entre a banca e o meio-fio
           const alvoZ = Math.sign(p.z0) * az;
-          const zAntes = p.z, aq = Math.abs(p.z), fora = rt === 2 ? Math.abs(aq - az) > .35 : (aq < chao - .05 || aq > lim + .2 || (rt === 1 && aq > ia + .05)); p.z += Math.max(-1.1 * dt, Math.min(1.1 * dt, (alvoZ - p.z) * Math.min(1, dt * 1.2))) * (fora ? 1 : 1 - esc);      // obstáculo fixo à frente manda mais do que o espaço entre as pessoas
+          const zAntes = p.z, aq = Math.abs(p.z), fora = rt === 2 ? Math.abs(aq - az) > .35 : (aq < chao - .05 || aq > lim + .2 || (rt === 1 && aq > ia + .05)); p.z += Math.max(-.6 * dt, Math.min(.6 * dt, (alvoZ - p.z) * Math.min(1, dt * 1.2))) * (fora ? 1 : 1 - esc);      // obstáculo fixo à frente manda mais do que o espaço entre as pessoas
           if (esc > 0){ nDesvio++; const passo = esc * (urg > 2 ? VLADO[1] : VLADO[0]) * dt, a0 = Math.abs(p.z); let hi = Math.max(a0, lim + .15), lo = Math.min(a0, Math.max(Math.min(17.1, lim - .6), chao - .15));
             if (rt === 1){ hi = Math.max(a0, Math.min(hi, ia + .15)); lo = Math.min(a0, Math.max(chao - .15, par ? 16.3 : 15.7)); } else if (rt === 2){ lo = Math.min(a0, az - .25); hi = Math.max(a0, az + .3); }      // o desvio não empurra ninguém para o meio-fio nem para dentro do prédio:
             let zn = p.z + sinal * passo, a1 = Math.abs(zn); if (a1 > hi || a1 < lo){ zn = p.z - sinal * passo; a1 = Math.abs(zn); }                                                // sem espaço daquele lado, vai pelo outro
             if (a1 <= hi && a1 >= lo) p.z = zn; }
           if (vmax < .2){ p.tEsp = (p.tEsp || 0) + dt; if (p.tEsp > 2.5) vmax = v * .6; if (p.tEsp > 5) p.tEsp = 0; } else p.tEsp = 0;       // paciência: depois de 2,5 s sem passagem, segue mesmo assim (melhor do que uma fila parada para sempre)
           if (vmax < .2) p.esperaT = .5; else if (p.esperaT > 0) p.esperaT -= dt; p.espera = p.esperaT > 0;       // sem passagem, espera atrás em vez de atravessar a pessoa
-          if (dt > 0 && Math.abs(p.z - zAntes) > 1.3 * dt) p.z = zAntes + Math.sign(p.z - zAntes) * 1.3 * dt;      // ninguém escorrega de lado mais depressa do que um passo largo
+          if (dt > 0 && Math.abs(p.z - zAntes) > .8 * dt) p.z = zAntes + Math.sign(p.z - zAntes) * .8 * dt;      // ninguém escorrega de lado mais depressa do que um passo largo
+          // o passo de lado ganha e perde velocidade aos poucos (2 m/s²): ninguém sai de lado num estalo
+          if (dt > 0){ const vl = (p.z - zAntes) / dt, va = p.vl || 0; p.vl = va + Math.max(-2 * dt, Math.min(2 * dt, vl - va)); p.z = zAntes + p.vl * dt; }
           if (dt > 0) p.vz = (p.vz || 0) + ((p.z - zAntes) / dt - (p.vz || 0)) * Math.min(1, dt * 5);      // para o corpo virar um pouco para o lado em que desvia, em vez de deslizar de lado
           p.va = Math.min(v, vmax); p.x += p.dir * p.va * dt;
         }

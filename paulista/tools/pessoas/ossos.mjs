@@ -1,0 +1,13 @@
+import fs from 'node:fs'; import zlib from 'node:zlib';
+const f = process.argv[2]; let b = fs.readFileSync(f); if (b[0] === 0x1f) b = zlib.gunzipSync(b);
+const jl = b.readUInt32LE(12), g = JSON.parse(b.subarray(20, 20 + jl).toString());
+const pai = {}; g.nodes.forEach((n, i) => (n.children || []).forEach((c) => pai[c] = i));
+const J = g.skins[0].joints;
+const mul = (a, b) => { const o = Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c*4+r] += a[k*4+r]*b[c*4+k]; return o; };
+const loc = (n) => { if (n.matrix) return n.matrix; const [x,y,z,w] = n.rotation || [0,0,0,1], s = n.scale || [1,1,1], t = n.translation || [0,0,0]; return [(1-2*(y*y+z*z))*s[0],2*(x*y+z*w)*s[0],2*(x*z-y*w)*s[0],0,2*(x*y-z*w)*s[1],(1-2*(x*x+z*z))*s[1],2*(y*z+x*w)*s[1],0,2*(x*z+y*w)*s[2],2*(y*z-x*w)*s[2],(1-2*(x*x+y*y))*s[2],0,...t,1]; };
+const M = (i) => pai[i] === undefined ? loc(g.nodes[i]) : mul(M(pai[i]), loc(g.nodes[i]));
+const out = J.map((i) => { const m = M(i), n = g.nodes[i]; return { osso: n.name, pai: g.nodes[pai[i]]?.name || null, posMundo: m.slice(12, 15).map((v) => +v.toFixed(4)), rotLocal: (n.rotation || [0,0,0,1]).map((v) => +v.toFixed(5)), transLocal: (n.translation || [0,0,0]).map((v) => +v.toFixed(5)), escala: n.scale }; });
+if (process.argv[3]) fs.writeFileSync(process.argv[3], '[\n' + out.map((o) => JSON.stringify(o)).join(',\n') + '\n]\n');
+if (!process.argv[4]) console.log(J.length, 'ossos'); for (const o of out) console.log(o.osso, '<-', o.pai, o.posMundo.join(' '), o.escala || '');
+if (!process.argv[4]) console.log('mats', g.materials?.map((m) => m.name), 'prims', g.meshes.map((m) => m.primitives.map((p) => [Object.keys(p.attributes).join(','), g.accessors[p.indices].count / 3, g.accessors[p.attributes.POSITION].componentType])));
+if (!process.argv[4]) console.log('anims', g.animations?.map((a) => [a.name, a.channels.length]), g.extensionsUsed);

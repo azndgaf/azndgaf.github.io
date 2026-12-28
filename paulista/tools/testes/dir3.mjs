@@ -18,8 +18,9 @@ const E = (f, a) => page.evaluate(f, a), anda = (n, dt = 1 / 60) => E(([n, dt]) 
 ok('o endereço de teste entra direto, sem a tela inicial', await E(() => getComputedStyle(document.getElementById('start')).display === 'none'), {});
 await anda(30); await page.keyboard.press('KeyF'); await anda(5);
 // arrancada com o passo de 45 quadros por segundo (recado DE): 4 s de W na travessa livre
-await tecla('KeyW', true); await anda(180, 1 / 45); let a = await E(() => { const d = window.__dirigir.d; return { kmh: +(d.estado.v * 3.6).toFixed(1), z: +d.meu.z.toFixed(1), marcha: d.estado.marcha }; }); await tecla('KeyW', false);
-ok('arrancada com quadros de 1/45 s: 4 s de W', a.kmh > 25, { kmh: a.kmh, andouM: +(a.z + 27).toFixed(1), marcha: a.marcha });
+await E(() => { const L = window.__dbg.life; L.congela = true; for (const c of L.vehicles) if (!c.fora && Math.abs(c.x + 54) < 60) c.x += c.dir > 0 ? 130 : -130; });      // cruzamento livre: aqui se mede a arrancada
+await tecla('KeyW', true); await anda(180, 1 / 45); let a = await E(() => { const d = window.__dirigir.d; return { kmh: +(d.estado.v * 3.6).toFixed(1), z: +d.meu.z.toFixed(1), marcha: d.estado.marcha }; }); await tecla('KeyW', false); await E(() => { window.__dbg.life.congela = false; });
+ok('arrancada com quadros de 1/45 s: 4 s de W', a.kmh > 25, { kmh: a.kmh, andouM: +(a.z + 27).toFixed(1), marcha: a.marcha, batidas: await E(() => window.__dirigir.d.batidas) });
 // batida por trás: põe o meu carro 22 m atrás de um carro do trânsito, na mesma faixa, e acelera
 const prep = await E(() => { const L = window.__dbg.life, d = window.__dirigir.d, me = d.meu, o = L.vehicles.filter((c) => !c.fora && L.cars.modelos[c.model].tipo < 3 && c.zAlvo === undefined && Math.abs(c.x) < 150 && c.v > 2).sort((p, q) => q.v - p.v).pop(); if (!o) return null;
   window.__o = o; o.espera = 99; d.estaciona(me, o.x - o.dir * 22, o.z, o.dir > 0 ? 0 : Math.PI); return { alvo: L.cars.modelos[o.model].id, vAlvoKmh: +(o.v * 3.6).toFixed(0), x: +o.x.toFixed(1), z: +o.z.toFixed(1) }; });

@@ -1,6 +1,6 @@
 // Motorista nos carros e ônibus e piloto na moto: um avatar de verdade (Rocketbox, MIT) posto sentado por cálculo (pernas e braços levados até pedais, estribos, volante e guidão)
 // e "congelado" numa malha sem esqueleto, que é desenhada por instância junto de cada veículo perto da câmera. Custa como um objeto parado, não como uma pessoa animada.
-import { THREE, std } from './shared.js?v=53';
+import { THREE, std } from './shared.js?v=54';
 
 // medidas em metros a partir do quadril: [para a frente, para cima, para o lado]. recl = inclinação do tronco (positivo deita para trás). Estimadas; ajuste por modelo em carros.json ("banco").
 export const POSES = {
@@ -24,7 +24,7 @@ function aponta(osso, filho, para){
   osso.quaternion.copy(qp.invert().multiply(qd).multiply(qw)); osso.updateMatrixWorld(true);
 }
 // dois ossos (coxa e canela, ou braço e antebraço) levam a ponta até o alvo; "polo" diz para que lado o joelho ou o cotovelo dobra
-function alcanca(a, b, c, alvo, polo){
+export function alcanca(a, b, c, alvo, polo){
   a.getWorldPosition(va); b.getWorldPosition(vb); c.getWorldPosition(vc); const la = va.distanceTo(vb), lb = vb.distanceTo(vc), pa = va.clone();
   const dir = alvo.clone().sub(pa), dist = Math.min(dir.length(), (la + lb) * .995); dir.normalize();
   const k = (la * la - lb * lb + dist * dist) / (2 * dist), h = Math.sqrt(Math.max(0, la * la - k * k)), perp = polo.clone().addScaledVector(dir, -polo.dot(dir)).normalize();

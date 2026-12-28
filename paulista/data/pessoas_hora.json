@@ -1,6 +1,6 @@
 {
   "comentario": "Quanta gente anda na calçada conforme a hora. Cada valor é a fração do máximo naquela hora cheia (0 h a 23 h, horário de São Paulo); entre uma hora e outra o jogo interpola. TODOS os valores são ESTIMADOS: não achei contagem pública de pedestres da avenida por hora. O formato da curva segue o que se sabe: pico no almoço e no fim da tarde em dia útil, madrugada quase vazia, domingo cheio no meio do dia (a avenida costuma ser aberta só para pedestres aos domingos; horário a conferir). O máximo é o tamanho do elenco na rua no trecho de 600 m: 900 pessoas dá cerca de 75 por quadra de 100 m em cada calçada (subiu de 420 na v29: o testador achou pouco às 15h).",
-  "maximo": 900,
+  "maximo": 300,
   "chuva": 0.45,
   "comentario_chuva": "fração das pessoas que some da calçada com chuva forte (estimado)",
   "dia_util": [
@@ -80,5 +80,6 @@
     0.22,
     0.14,
     0.08
-  ]
+  ],
+  "comentario_maximo": "300 no trecho em volta do jogador (recado DZ; era 900)"
 }

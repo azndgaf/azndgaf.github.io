@@ -120,7 +120,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
     </div>
   </div>
   <div class="row" style="align-items:flex-end">
-    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém (respostas em <b>1 a 5</b>) · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 6</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> retratos · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
+    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém (respostas em <b>1 a 5</b>) · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 6</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> gente em versão leve · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
     <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se, Milan_reVel1 (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · Conteúdo original © 2026 azndgaf, todos os direitos reservados; material de terceiros conforme <a href="LICENCAS.md" target="_blank" rel="noopener">LICENCAS.md</a> e <a href="CREDITOS.md" target="_blank" rel="noopener">CREDITOS.md</a> · <span class="ver"></span></div></div>
   </div>
 </div>
@@ -135,7 +135,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 <pre id="bench" aria-label="Resultado do benchmark"></pre>
 
 <style>
-#start{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,rgba(5,6,10,.25),rgba(5,6,10,.78))}
+#start{position:fixed;inset:0;display:grid;place-items:safe center;overflow:auto;padding:24px;background:linear-gradient(180deg,rgba(5,6,10,.25),rgba(5,6,10,.78))}
 #card{max-width:440px;width:100%}
 #card .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 #card h1{font-family:var(--display);font-weight:700;font-size:clamp(52px,11vw,88px);line-height:.9;text-transform:uppercase;margin:10px 0 14px;text-wrap:balance}
@@ -147,6 +147,8 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 #card ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:6px;font-size:14px;color:var(--dim)}
 #card li b{color:var(--ink);font-weight:500;display:inline-block;min-width:92px}
 #card li b:not(:first-child){min-width:0}
+/* tela baixa (celular deitado): cabe tudo, com o botão Entrar sempre à vista */
+@media (max-height:620px){#start{padding:12px 24px}#card h1{font-size:clamp(34px,13vh,60px);margin:4px 0 6px}#card p{display:none}#quem{margin:0 0 10px}#go{padding:9px 22px;font-size:19px}#card ul{margin:12px 0 0;gap:3px;font-size:13px}body:not(.in) #bars,body:not(.in) #carga{opacity:.25}}
 #err{display:none;margin-top:16px;color:#ffb3b3;font-size:14px}
 </style>
 <div id="start">
@@ -172,7 +174,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=53"></script>
+<script type="module" src="js/main.js?v=54"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -188,7 +190,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 53;
+window.__VERSAO__ = 54;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });
