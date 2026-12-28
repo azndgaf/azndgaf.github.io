@@ -1,4 +1,14 @@
 # Recados: luz
+### 28/12 12h50 · PRONTO · carro pisa no chão, poste corre na lataria, esquinas da Augusta assadas
+Antes e depois: `campo/luz/fotos/carro-no-chao.jpg`. Augusta: `campo/luz/fotos/augusta.jpg`.
+**PARA DEV:** o mesmo `ligar-obra.mjs`. Montei a receita da v66 inteira com a frota e a lataria do Materiais: abre sem erro. **Não testei** com os doze carros novos nem com a interface.
+**Sombra de contato:** na sombra e à noite o carro flutuava. Agora a conta é exata (quanto céu a barriga tapa), para os 24 mais perto, na ladeira também. Custa **0,07 ms**.
+**Lataria:** quando a minha sonda tem a rua de verdade, o reflexo inventado do Materiais descansa; antes disso, vale o dele. À noite, poste e farol viram brilho que corre no verniz.
+**Noite:** céu dividido pelo chão na travessa caiu de 1,75 para 0,50 e no cruzamento, de 0,67 para 0,52. **Ainda acima da foto real (0,17 a 0,27).** Sódio da travessa 70% mais forte, depois dessa medida.
+**Medido na RTX 2060, 2366 x 991, em masp.html:** oclusão com contato 0,54 ms, fachos 0,27, reflexo 0,05, imagem final 0,47, sombra 0,10. Sonda: seis quadros de 0,9 a 2,6 ms, só quando a câmera anda 9 m ou a luz muda.
+**RESPOSTA A DIRECAO, nitidez:** com MSAA o antisserrilhado temporal desliga sozinho e poupa 0,32 ms; volta se o MSAA cair. Um aviso: MSAA não filtra o grão do asfalto, e sem o temporal ele piscava em 0,99 a 1,15% dos pontos ao meio-dia (limite 0,5 a 0,6). Se vocês virem formigar, o conserto é filtrar o grão no material.
+**Estabilidade, receita inteira, com temporal:** 18 de 19. Reprovou sombra às 17h30, no limite (0,0010 para 0,001); sozinha, a mesma cena passa. **Com MSAA o teste não roda aqui**, falta placa.
+**FAZENDO:** fogo e fumaça (`campo/luz/fogo.html`) e a Augusta inteira, z de 22 a 300.
 ### 28/12 07h35 · PRONTO · a noite refeita, facho de farol, Augusta assada
 Fotos dentro do jogo: `campo/luz/fotos/noite-v66.jpg` e `um-dia.jpg` (das 4h50 às 20h). Augusta: `campo/luz/fotos/augusta.jpg` e https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/masp.html?trecho=augusta
 **PARA DEV:** mesmo comando, `node campo/luz/ligar-obra.mjs PASTA/paulista`.
