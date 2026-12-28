@@ -63,7 +63,7 @@ x,y,z=r.T;ax=np.abs(x);G=lambda cx,cy,cz,rx,ry,rz:np.exp(-(((ax-cx)/rx)**2+((y-c
 n1=gr(r*.55,1);n2=gr(r*1.7,2);n3=gr(r*5.2,3);n4=gr(r*15,4);n5=gr(r*.9+7,5)
 mel=FICHA['mel']*(1+.16*n1+.13*n2+.13*n3+.11*n4);san=FICHA['san']*(1+.55*n5+.45*gr(r*2.6,6)+.40*gr(r*8,7))
 san+=.62*(.36*G(4.6,-2.9+dy,0,2.0,1.7,3)*(1+.5*n2)+.46*G(0,-3.1+dy,4,1.3,1.2,2)+.40*G(1.75,-3.9+dy,2,.35,.7,1.2)+.22*G(0,-9.8,2,1.6,1.1,2)+.50*((ax>7.1)*sm(-5.4,-6.2,z)*sm(-11.5,-10.4,z)*sm(-6.4,-5.4,y)*sm(1.6,.8,y))+.16*G(0,-4.9+dy,3,1.2,.6,1.5))
-palp=G(3.35,.55,1,2.0,.75,2);oli=G(2.7,-1.15,1,1.5,.55,2);mel+=FICHA['mel']*(.12*palp+.24*oli+.14*G(0,-6.9+dy,3,3.4,1.9,3)-.05*G(0,4,1,4,2,4));san+=-.12*palp-.05*oli-.07*G(0,4.5,1,4,2,4);mel+=.05*palp
+palp=G(3.35,.55,1,2.0,.75,2);oli=G(2.7,-1.15,1,1.5,.55,2);mel+=FICHA['mel']*(.44*palp+.24*oli+.14*G(0,-6.9+dy,3,3.4,1.9,3)-.05*G(0,4,1,4,2,4));san+=.10*palp+.04*oli-.07*G(0,4.5,1,4,2,4);mel+=.05*palp
 marg=np.exp(-((np.hypot((ax-3.32)/1.55,(y+.02)/.60)-1)/.10)**2)*(z>-.6);                                                            # beira da pálpebra
 # raiz dos cílios: faixa fina e escura na beira de cima, mais leve embaixo
 for ev in(d['eL'],d['eR']):
@@ -88,9 +88,9 @@ ol_=G(2.6,-1.25,1,1.2,.42,2);cor*=1-ol_[:,None]*np.array([.13,.12,.05])
 w,_,rr=sobr(NOME,x,y,z);w=w*(1-(np.exp(-((x+.35*(y-1.6)-FALHA[0])/FALHA[1])**4) if ELA else 0));w=w*(.60 if ELA else .62)*(.7+.6*np.clip(n4+.3,0,1));cor=cor*(1-w[:,None])+(PELO*.6+cor*.05)*w[:,None]
 # couro cabeludo: raiz escura que rareia na borda
 h=linha(NOME,x,y,z);bor=h+.55*gr(r*2.2,51)+.35*gr(r*6,52);f1,f2,i_=cel(r*13,53);pon=np.exp(-(f1/.33)**2)
-if ELA: bor=bor+.45*fio(np.radians(np.interp(ax,[0,3,5,7],[90,105,140,165]))*1.,9,1.1,55);w=(1-.62*risca(x,y,z))*sm(-.45,.85,bor)*np.clip(.45+.55*pon+.55*sm(.2,1.2,bor),0,1)*.99
-else: tr_=np.clip(fio(np.radians(-105),25,5,56)*1.9+.35,0,1);w=np.where(z>-2.5,sm(-.45,.9,bor)*(.62+.38*pon),sm(-.35,3.0,bor)*(.35+.65*np.maximum(tr_,sm(1.5,4,bor))))*.985
-cor=cor*(1-w[:,None])+(PELO*np.array([.40,.47,.52])+cor*.01)*w[:,None]
+if ELA: bor=bor+.45*fio(np.radians(np.interp(ax,[0,3,5,7],[90,105,140,165]))*1.,9,1.1,55);w=(1-.50*risca(x,y,z))*sm(-.25,1.25,bor)*np.clip(.45+.55*pon+.55*sm(.2,1.2,bor),0,1)*.99
+else: tr_=np.clip(fio(np.radians(-105),25,5,56)*1.9+.35,0,1);w=np.where(z>-2.5,sm(-.2,2.6,bor)*(.35+.65*pon),sm(-.35,3.0,bor)*(.35+.65*np.maximum(tr_,sm(1.5,4,bor))))*.985
+cor=cor*(1-w[:,None])+(PELO*(np.array([.74,.60,.50]) if ELA else np.array([.60,.56,.55]))+cor*(.05 if ELA else .03))*w[:,None]
 if not ELA:                      # barba de três dias: ponto a ponto e sombra fria por baixo
     bb=barba(x,y,z)*(.75+.5*np.clip(gr(r*1.1,61)+.4,0,1))*(1-lab);p1=np.clip(fio(np.radians(np.where(y>-6.4,np.where(x>0,-52,-128),-90)),24,5.5,62)*2.6-.35,0,1);p2=np.clip(fio(np.radians(-80),29,7,63)*2.6-.45,0,1);w=np.clip(bb*(.62*p1+.42*p2),0,.70);cor=cor*(1-w[:,None])+(PELO*1.2+cor*.10)*w[:,None]
 cor=np.clip(cor,.002,1)
