@@ -35,6 +35,16 @@ def cinta(c,x0,x1,lados=(-.010,0,.010)):
         z=np.linspace(.80,1.16,361); P=lambda f:C.raio(np.stack([0*z+x,0*z,z],-1),np.tile([0,1.,0],(len(z),1)),f=f)[:,1]; d=P(C.baixo)-P(C.cima); i=np.where((d[:-1]>0)&(d[1:]<=0))[0]
         if len(i): L.append((float(x),float(z[i[0]])))
     return [dict(linha=[(x,z+d) for x,z in L],ini=L[0][0]+.004,fim=L[-1][0]-.004,some=.05,forca=0.,raio=.006) for d in lados] if len(L)>4 else []
+def tampa_vidro(c,baixo,zv,x_top=.040,abre=.095,borda=.048,canto=.035,topo_v=.046):
+    """contorno da tampa (tampa_yz) e do vidro (vig_yz) tirado da própria superfície: em cima, a linha da dobradiça segue x constante;
+    dos lados, o recorte para onde a chapa começa a virar. baixo: pontos (y,z) abaixo da cintura. zv: altura da base do vidro"""
+    C=Casca(c); (xb,_),(xt,_),_=c['vigia']; Z=np.arange(.86,1.60,.005)
+    X=lambda y:C.da_ponta(np.stack([0*Z+y,Z],-1),-1)[:,0]; Y=np.arange(0,.80,.02); G=np.stack([X(y) for y in Y])      # G[y,z]
+    zt=lambda y,xl:float(Z[np.where(G[int(round(y/.02))]<=xl)[0].max()]); ys=lambda z,d:float(Y[np.where(G[:,int(round((z-Z[0])/.005))]-G[0,int(round((z-Z[0])/.005))]<=d)[0].max()])
+    z0=zt(0,xt+x_top); ym=round(ys(z0-.075,abre)*.86/.02)*.02; L=[(0,z0),(round(ym*.55/.02)*.02,0),(ym,0)]; L=[(y,zt(y,xt+x_top)-(.004 if y==ym else 0)) for y,_ in L]
+    zs=np.linspace(z0-.085,zv+.02,4); c['tampa_yz']=L+[(ys(z,abre),float(z)) for z in zs]+list(baixo)
+    v=[(ys(z,abre)-borda,float(z)) for z in zs]; b=v[-1][0]-canto; zc=L[2][1]-topo_v
+    c['vig_yz']=[[(0,z0-topo_v),(L[1][0],L[1][1]-topo_v),(ym-canto*.6,zc)],[(v[0][0]-.012,min(v[0][1]+.018,zc-.018)),v[1],(v[3][0],zv+canto)],[(b,zv+.012),(b*.5,zv+.002),(0,zv)]]
 def rasgos_gemeos(x,z,alt=.060,larg=.009,graus=12,vao=.030):
     i=np.radians(graus); u=np.array([np.sin(i),np.cos(i)])*alt/2; v=np.array([np.cos(i),-np.sin(i)])*larg/2
     return [[p+u+v,p+u-v,p-u-v,p-u+v] for p in (np.array([x,z]),np.array([x-vao,z]))]
@@ -68,4 +78,30 @@ def tor_quintal(_,q,g):
     c['letras']=[('TOR','t',T([(.42,.665)])[0][0],.640,.026),('1.0','t',-T([(.42,.665)])[0][0],.640,.022)]
     return c
 
-ESP={'tor-quintal':tor_quintal}
+def tor_terceirao(_,q,g):
+    c=refaz(q); c['moldura']=8; T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']
+    c['dlo'].update(fim=-.965,ponta=[(-1.045,1.180),(-1.100,1.050)],quebras=[(.41,.387,0),(-.850,-.873,-.012)])
+    tampa_vidro(c,[(.600,.86),(.595,.70),(.580,.606)],.985)
+    c['tampa_base']=T([(.580,.606),(.545,.578),(.30,.567),(0,.565)])
+    ln=lambda d:[(1.80,.640+d),(.60,.668+d),(-.60,.690+d),(-1.75,.704+d)]      # dois riscos a 22 mm, na altura do topo da roda
+    c['vincos']=[dict(linha=ln(.022),ini=-1.68,fim=1.66,some=.25,forca=.20,raio=.0035,alcance=.16),dict(linha=ln(0),ini=-1.68,fim=1.66,some=.25,forca=.13,raio=.0035,lado=-1,alcance=.12)]; c['vincos']+=cinta(c,-1.25,.80)
+    c['friso']=[]; c['conchas']=[(c['colb']+.070,.812,.085,.030,.013),(et+.330,.838,.085,.030,.013)]
+    # trapézio com a ponta de fora 35 mm mais alta, dois copos cromados e pisca por dentro
+    c['farol_pts']=[[(22.9,.590),(35,.584),(50,.594),(62,.622)],[(62,.622),(70.5,.744)],[(70.5,.744),(58,.744),(44,.735),(32,.720),(24.2,.706)]]
+    c['farol']=dict(c['farol'],fundo='farol_fundo',prof=.120,copos=[(38,.660,.055,.076,'baixo'),(52.5,.676,.045,.070,'baixo'),(28.2,.650,.026,.055,'seta')])
+    c['capo_frente']=[(0,.702),(8,.7035),(16,.707),(24,.714),(31.4,.724)]
+    c['pc_topo']=[(0,.590),(10,.589),(19,.587),(22.9,.586),(35,.580),(50,.590),(61.9,.618)]; c['pc_emenda']=[(1.610,.622),(1.604,.580),(1.590,.525)]
+    f=c['frente_']; ga=21.8; f.update(g_cima=[(0,.700),(11,.703),(ga,.710)],g_baixo=[(0,.592),(11,.591),(ga,.588)],ga=ga,barras=[.634,.656],b_inc=-.001,esp=.0038,emb=(.645,.031),saia=.240)
+    f['bocas']=[F([(0,.372),(.24,.371),(.310,.362),(.285,.296),(0,.291)]),[(39.5,.372),(48,.374),(48,.302),(39.5,.300)]]
+    c['laminas']=[('f',.418,.458,63,.006,'plastico'),('t',.440,.480,63,.006,'plastico')]; c['placa_f']=.520
+    # prisma em pé com dois círculos de 85 mm
+    c['lant_pts']=[T([(.556,.900),(.572,.82),(.576,.712)]),[(47.4,.698),(56,.693),(65,.704),(68,.790),(66.5,.870),(60,.930),(53,.942),(47.8,.928)]]
+    c['lanterna']=dict(c['lanterna'],prof=.055,enc=.92,faixas=None,copos=[(55.5,.764,.0425,.042,'freio'),(55.5,.868,.0425,.042,'freio')])
+    c['pt_topo']=[(0,.558),(22,.560),(38,.570),(44.5,.606),(49,.678),(57,.686),(62,.688),(65.8,.690)]; c['pt_emenda']=[(-1.515,.690),(-1.522,.60),(-1.530,.518)]
+    c['placa_t']=.735; c['emb_t']=(.885,.031); c['rasgos']=rasgos_gemeos(-1.300,1.120)
+    c['extra'].update(tanque=(-1.375,.790,.066),refletor_t=None,pisca=(.86,.640),antena=-.95,brake3=None)
+    c['roda']=dict(tipo='liga',raios=5,aro=.178,larg=.180,janelas=((-.15,.15,.32,.92),(.33,1.67,.32,.93)),paraf=4)
+    k=T([(.42,.650)])[0][0]; c['letras']=[('TOR','t',k,.632,.026),('16V','t',-k,.632,.022)]
+    return c
+
+ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao}

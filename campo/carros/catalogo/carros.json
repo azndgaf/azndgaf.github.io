@@ -390,14 +390,14 @@
    {"nome": "Champanhe", "hex": "#BFB49C"}
   ],
   "silhueta": {
-   "ponta_capo": {"x": 780, "z": 700},
-   "base_parabrisa": {"x": -350, "z": 935},
-   "topo_parabrisa": {"x": -960, "z": 1345},
-   "teto_mais_alto": {"x": -1500, "z": 1410},
-   "topo_vidro_tras": {"x": -2380, "z": 1325},
-   "base_vidro_tras": {"x": -2790, "z": 1000},
+   "ponta_capo": {"x": 780, "z": 712},
+   "base_parabrisa": {"x": -350, "z": 945},
+   "topo_parabrisa": {"x": -940, "z": 1350},
+   "teto_mais_alto": {"x": -1420, "z": 1410},
+   "topo_vidro_tras": {"x": -2470, "z": 1325},
+   "base_vidro_tras": {"x": -2820, "z": 975},
    "cintura_frente": {"x": -440, "z": 915},
-   "cintura_tras": {"x": -2540, "z": 975},
+   "cintura_tras": {"x": -2400, "z": 975},
    "topo_parachoque_diant": {"x": 840, "z": 525},
    "topo_parachoque_tras": {"x": -2990, "z": 590},
    "coluna_b": {"x": -1360, "largura": 85},
@@ -421,7 +421,7 @@
   "traseira": {
    "lanterna": {
     "forma": "prisma em pé com dois círculos de 85 mm empilhados, visíveis pela lente fumê",
-    "limites_mm": {"y_dentro": 560, "y_fora": 785, "z_baixo": 690, "z_alto": 985}
+    "limites_mm": {"y_dentro": 560, "y_fora": 785, "z_baixo": 690, "z_alto": 955}
    },
    "tampa": "tampa com vinco em V muito aberto (170°) apontando para o emblema",
    "placa": "na tampa, centro a 710 mm"

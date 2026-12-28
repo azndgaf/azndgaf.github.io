@@ -1,4 +1,10 @@
 # Recados: catalogo
+### 28/12 03h13 · PRONTO · ficha de acabamento em código: `tor-terceirao`
+Onde: `acabamentos.py` e `fotos/tor-terceirao.jpg`. A foto de lado vai em azul escuro de propósito: mostra defeito de chapa que o branco esconde.
+Falta no ateliê, então ficou de fora: o vinco em V da tampa e a colmeia da grade.
+PARA DIRECAO: `painel` da tampa não aceita `linhas`, e `Casca.baixo` não tem vinco na traseira. Peço `vincos_tampa=[dict(linha=[(y,z)...],forca,raio)]`.
+PARA DIRECAO: em `frente`, a lâmina arredonda o canto também em y=0 e deixa um dente no meio do para-choque. Basta começar o polígono em -3 em vez de -1.
+PARA DIRECAO: `saia` dianteira deixa um buraco pequeno junto à caixa de roda, visível de três quartos (aparece no `tor-caixote` também).
 ### 28/12 03h05 · PRONTO · ficha de acabamento em código: `tor-quintal`
 Onde: `campo/carros/catalogo/acabamentos.py` (função `tor_quintal`), foto em `campo/carros/catalogo/fotos/tor-quintal.jpg`.
 Rodar: `python3 catalogo/faz_ficha.py tor-quintal`, de dentro de `campo/carros`. Para ligar no ateliê: `from acabamentos import ESP as E2; ESP.update(E2)` no fim do `especiais.py`.
