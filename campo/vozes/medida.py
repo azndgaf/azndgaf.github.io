@@ -39,7 +39,7 @@ def volume(x):
 def ganho(lu, pk): return round(min(10 ** ((-20 - max(lu, -45)) / 20), 10 ** ((3 - pk) / 20), 4), 2)      # a mesma conta do vozes_jeito.py da main
 
 
-def grava_opus(x, c, taxa='96k'):
+def grava_opus(x, c, taxa='64k'):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libopus', '-b:a', taxa, c], input=x.astype(np.float32).tobytes(), check=True)
 
 

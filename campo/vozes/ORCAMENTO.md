@@ -1,19 +1,17 @@
 # Orçamento fechado do crédito
-Saldo lido em 28/12 às 04h43: **41.255**. Acaba em **04/01/2027 às 16h40 de Brasília**. Conta feita pela taxa mais alta já medida (0,44 crédito por letra); a média das últimas rodadas foi 0,40, então deve sobrar um pouco. Nada aqui compra crédito nem muda o plano.
+Saldo lido em 28/12 às 07h, depois das filas 2 e 3: **31.453**. Acaba em **04/01/2027 às 16h40 de Brasília**. As últimas rodadas custaram 0,46 crédito por letra, mais que os 0,44 de antes, então a conta usa 0,46. Nada aqui compra crédito nem muda o plano.
 
-| Ordem | O quê | Arquivos | Letras | Créditos, no máximo | Disparar até |
+| Ordem | O quê | Arquivos | Letras | Créditos | Disparar até |
 |---|---|---|---|---|---|
-| fila 2 | regravações, balcão, amostras das 49 vozes, teste de reação | 358 | 12.122 | 5.334 | 28/12 |
-| fila 3 | conversas, telefone e pregão, com as vozes de hoje | 100 | 8.400 | 3.696 | 29/12 |
-| fila 4 | as 26 pessoas novas e as conversas delas | 580 | 21.322 | 9.382 | 30/12 |
-| Som | efeitos que o Som pedir | | | 10.000 | lista até 2/1, gravar até 3/1 às 12h |
-| fila 5 | grito, dor, susto, riso e tosse em todas as vozes; mais versões do que se ouve a cada minuto | | 12.370 | 5.443 | 2/1 |
-| consertos | regravar o que a conferência reprovar nas filas 2 a 5 | | | 1.200 | 3/1 |
-| reserva | só para defeito, até 3/1 às 18h | | | 6.200 | ver abaixo |
-| **Soma** | | | | **41.255** | |
+| fila 4 | ciclo jogável: polícia, central, vítima, testemunha, desmanche, padaria, delegado, hospital | 488 | 15.167 | 6.977 | 28/12 |
+| fila 5 | rua cheia: as 26 pessoas novas e as conversas delas | 580 | 21.322 | 9.808 | 29/12 |
+| Som | 15 efeitos, 70 arquivos, pior caso do `PEDIDO-EFEITOS.json` | 70 | | 6.940 | 30/12 |
+| consertos | regravar o que a conferência reprovar | | | 1.528 | 2/1 |
+| reserva | defeito até 2/1 às 18h; depois, mais versões de rua, polícia, padaria e desmanche | | | 6.200 | 3/1 |
+| **Soma** | | | | **31.453** | |
 
 ## Para nada vencer sem uso
-- **2/1, 18h:** o Som ainda não pediu? O que ele não listou volta para mais gente na rua.
-- **3/1, 18h:** a reserva deixa de ser reserva e vira a fila 6, que eu deixo escrita até 2/1, sobrando 500 créditos.
-- **4/1, 15h:** o programa se recusa a gravar depois disso. Sobra 1h40 antes de o crédito acabar, para ninguém ficar com rodada pela metade.
-- A escolha das 26 vozes depende da fila 2. Se ela atrasar, a fila 3 pode ir sozinha: não usa voz nova.
+- **2/1, 18h:** a reserva é liberada. Vira a fila 6 (mais versões do que se ouve a cada minuto, grito, dor, riso e tosse nas vozes novas), sobrando 500 créditos.
+- **4/1, 15h:** o programa se recusa a gravar depois disso, 1h40 antes de o crédito acabar.
+- **Atenção:** o Som para se o saldo cair a 6.200. As filas 4 e 5 já deixam 13.140 intocados, que são os 6.940 dele mais a reserva. Pode ser em qualquer ordem.
+- Rodada pequena perde pouco se falhar ao salvar. Por isso o que era a fila 4 virou duas.

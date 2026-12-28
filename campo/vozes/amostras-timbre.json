@@ -1,0 +1,933 @@
+{
+"LN9HWLkjLbIiKmQp8liz": {
+"pasta": "ana-a",
+"altura": 262,
+"altura_grito": 320,
+"parecidas": [
+[
+"socorro-a",
+0.844
+],
+[
+"zefa-b",
+0.818
+],
+[
+"manu-a",
+0.814
+]
+]
+},
+"xMGbstDe7gGBMg3DqxOc": {
+"pasta": "ana-b",
+"altura": 254,
+"altura_grito": 291,
+"parecidas": [
+[
+"socorro-a",
+0.838
+],
+[
+"cleide-a",
+0.831
+],
+[
+"renata-a",
+0.82
+]
+]
+},
+"362PVGN0qz9gh4Hb4qdA": {
+"pasta": "osvaldo-a",
+"altura": 154,
+"altura_grito": 356,
+"parecidas": [
+[
+"edvan-b",
+0.786
+],
+[
+"geraldo-b",
+0.78
+],
+[
+"Francisco Goulart",
+0.745
+]
+]
+},
+"zoe2cQFqDDW4DteHDEWI": {
+"pasta": "osvaldo-b",
+"altura": 186,
+"altura_grito": 356,
+"parecidas": [
+[
+"Edna",
+0.78
+],
+[
+"dirceu-b",
+0.778
+],
+[
+"geraldo-a",
+0.771
+]
+]
+},
+"tafm7ExcoJRarAhYvRDv": {
+"pasta": "zefa-a",
+"altura": 239,
+"altura_grito": 327,
+"parecidas": [
+[
+"Lala B.",
+0.856
+],
+[
+"Tatiana",
+0.848
+],
+[
+"Roberta",
+0.801
+]
+]
+},
+"9K5K6kEHsM7u8gMJHU9C": {
+"pasta": "zefa-b",
+"altura": 248,
+"altura_grito": 333,
+"parecidas": [
+[
+"lourdes-a",
+0.82
+],
+[
+"ana-a",
+0.818
+],
+[
+"ana-b",
+0.798
+]
+]
+},
+"eabgQyq9no9rW5ZiGiaZ": {
+"pasta": "jussara-a",
+"altura": 198,
+"altura_grito": 308,
+"parecidas": [
+[
+"manu-b",
+0.766
+],
+[
+"lourdes-a",
+0.763
+],
+[
+"zefa-b",
+0.756
+]
+]
+},
+"VNaz9wbhLsh3lLuHzAVP": {
+"pasta": "jussara-b",
+"altura": 160,
+"altura_grito": 314,
+"parecidas": [
+[
+"helena-a",
+0.793
+],
+[
+"lourdes-b",
+0.782
+],
+[
+"ana-b",
+0.78
+]
+]
+},
+"BbljysVaBxL76YAmLikO": {
+"pasta": "edvan-a",
+"altura": 118,
+"altura_grito": 271,
+"parecidas": [
+[
+"severino-b",
+0.821
+],
+[
+"severino-a",
+0.801
+],
+[
+"nilton-b",
+0.794
+]
+]
+},
+"SAA76GSoxwYgqvFLpT5j": {
+"pasta": "edvan-b",
+"altura": 145,
+"altura_grito": 286,
+"parecidas": [
+[
+"caue-a",
+0.815
+],
+[
+"Jonas",
+0.803
+],
+[
+"osvaldo-a",
+0.786
+]
+]
+},
+"cbaZLMqOjXT0XcuvXw4T": {
+"pasta": "severino-a",
+"altura": 116,
+"altura_grito": 302,
+"parecidas": [
+[
+"tiao-b",
+0.815
+],
+[
+"Betinho",
+0.808
+],
+[
+"nilton-b",
+0.803
+]
+]
+},
+"QSVsrNX0l9F1lo09N6DO": {
+"pasta": "severino-b",
+"altura": 150,
+"altura_grito": 314,
+"parecidas": [
+[
+"edvan-a",
+0.821
+],
+[
+"nilton-a",
+0.813
+],
+[
+"Vilaca",
+0.797
+]
+]
+},
+"f9bIZ86icwYeMIwU7aND": {
+"pasta": "lourdes-a",
+"altura": 222,
+"altura_grito": 283,
+"parecidas": [
+[
+"zefa-b",
+0.82
+],
+[
+"socorro-a",
+0.819
+],
+[
+"ana-a",
+0.801
+]
+]
+},
+"mmTLZX6tO1YdiYVoUVN5": {
+"pasta": "lourdes-b",
+"altura": 222,
+"altura_grito": 327,
+"parecidas": [
+[
+"helena-a",
+0.823
+],
+[
+"sunhee-b",
+0.817
+],
+[
+"yuli-b",
+0.807
+]
+]
+},
+"NgMOW3xwiErtFOiAovrE": {
+"pasta": "geraldo-a",
+"altura": 170,
+"altura_grito": 314,
+"parecidas": [
+[
+"caue-a",
+0.82
+],
+[
+"caue-b",
+0.808
+],
+[
+"severino-a",
+0.794
+]
+]
+},
+"75FhDGLofkNSQ8G4Htts": {
+"pasta": "geraldo-b",
+"altura": 127,
+"altura_grito": 320,
+"parecidas": [
+[
+"Francisco Goulart",
+0.787
+],
+[
+"osvaldo-a",
+0.78
+],
+[
+"wesley-a",
+0.775
+]
+]
+},
+"0cbJtWrvYRsXFL9VQf9b": {
+"pasta": "renata-a",
+"altura": 222,
+"altura_grito": 340,
+"parecidas": [
+[
+"yuli-a",
+0.836
+],
+[
+"ana-b",
+0.82
+],
+[
+"cleide-a",
+0.819
+]
+]
+},
+"F29zjlh5Wug425uW3MAD": {
+"pasta": "renata-b",
+"altura": 232,
+"altura_grito": 276,
+"parecidas": [
+[
+"ana-a",
+0.806
+],
+[
+"Lala B.",
+0.783
+],
+[
+"helena-a",
+0.773
+]
+]
+},
+"hhrmk2WJxNWyi9iMaMFt": {
+"pasta": "nilton-a",
+"altura": 186,
+"altura_grito": 320,
+"parecidas": [
+[
+"severino-b",
+0.813
+],
+[
+"Rafael",
+0.809
+],
+[
+"dirceu-b",
+0.809
+]
+]
+},
+"ybT9EL9NMy8gLjKo6TCr": {
+"pasta": "nilton-b",
+"altura": 120,
+"altura_grito": 308,
+"parecidas": [
+[
+"Betinho",
+0.83
+],
+[
+"tiao-b",
+0.817
+],
+[
+"severino-a",
+0.803
+]
+]
+},
+"S6JRAR6bdDn0imFzAhjA": {
+"pasta": "mauricio-a",
+"altura": 113,
+"altura_grito": 278,
+"parecidas": [
+[
+"mauricio-b",
+0.798
+],
+[
+"iago-a",
+0.795
+],
+[
+"Will Brian",
+0.766
+]
+]
+},
+"aTj4VBfbinmNWWCoROJZ": {
+"pasta": "mauricio-b",
+"altura": 111,
+"altura_grito": 302,
+"parecidas": [
+[
+"Betinho",
+0.831
+],
+[
+"mauricio-a",
+0.798
+],
+[
+"Will Brian",
+0.788
+]
+]
+},
+"MLAEAegxkMReslK34j8T": {
+"pasta": "manu-a",
+"altura": 211,
+"altura_grito": 296,
+"parecidas": [
+[
+"ana-a",
+0.814
+],
+[
+"lourdes-b",
+0.793
+],
+[
+"manu-b",
+0.789
+]
+]
+},
+"EsbcEfYoTFrRNrRCVEHp": {
+"pasta": "manu-b",
+"altura": 213,
+"altura_grito": 344,
+"parecidas": [
+[
+"Roberta",
+0.83
+],
+[
+"socorro-a",
+0.81
+],
+[
+"cleide-a",
+0.802
+]
+]
+},
+"Fy0y2P2qP6NrsDcvbxmJ": {
+"pasta": "socorro-a",
+"altura": 244,
+"altura_grito": 262,
+"parecidas": [
+[
+"ana-a",
+0.844
+],
+[
+"ana-b",
+0.838
+],
+[
+"cleide-a",
+0.827
+]
+]
+},
+"EssZfj8lCAGMndC5qRKO": {
+"pasta": "iago-a",
+"altura": 128,
+"altura_grito": 320,
+"parecidas": [
+[
+"mauricio-a",
+0.795
+],
+[
+"Lala B.",
+0.752
+],
+[
+"Tatiana",
+0.75
+]
+]
+},
+"JNI7HKGyqNaHqfihNoCi": {
+"pasta": "iago-b",
+"altura": 139,
+"altura_grito": 327,
+"parecidas": [
+[
+"jean-b",
+0.782
+],
+[
+"edvan-b",
+0.777
+],
+[
+"ruben-a",
+0.765
+]
+]
+},
+"3wMlqziAdnfHfuk4XY9k": {
+"pasta": "ruben-a",
+"altura": 140,
+"altura_grito": 291,
+"parecidas": [
+[
+"Francisco Goulart",
+0.82
+],
+[
+"emeka-b",
+0.785
+],
+[
+"jean-a",
+0.776
+]
+]
+},
+"o7g0i2WCUnyMgGVcALaE": {
+"pasta": "jean-a",
+"altura": 196,
+"altura_grito": 281,
+"parecidas": [
+[
+"Rafael",
+0.828
+],
+[
+"Francisco Goulart",
+0.802
+],
+[
+"geraldo-a",
+0.778
+]
+]
+},
+"uOTaQ3KfK7rOT2MpeNyr": {
+"pasta": "jean-b",
+"altura": 176,
+"altura_grito": 278,
+"parecidas": [
+[
+"iago-b",
+0.782
+],
+[
+"jean-a",
+0.745
+],
+[
+"ruben-a",
+0.744
+]
+]
+},
+"qNaZx6wRiQJf4VSKTneI": {
+"pasta": "sunhee-a",
+"altura": 222,
+"altura_grito": 239,
+"parecidas": [
+[
+"cleide-a",
+0.823
+],
+[
+"ana-b",
+0.802
+],
+[
+"sunhee-b",
+0.796
+]
+]
+},
+"ZjAPD4f11zlnEnZpKDgo": {
+"pasta": "sunhee-b",
+"altura": 216,
+"altura_grito": 364,
+"parecidas": [
+[
+"cleide-b",
+0.849
+],
+[
+"lourdes-b",
+0.817
+],
+[
+"Dani",
+0.809
+]
+]
+},
+"ideEOMYLgcyF9rr94ycz": {
+"pasta": "emeka-a",
+"altura": 160,
+"altura_grito": 291,
+"parecidas": [
+[
+"emeka-b",
+0.822
+],
+[
+"Vilaca",
+0.783
+],
+[
+"dirceu-a",
+0.766
+]
+]
+},
+"t5u10n1XaSOPUv2E0CJ5": {
+"pasta": "emeka-b",
+"altura": 136,
+"altura_grito": 308,
+"parecidas": [
+[
+"emeka-a",
+0.822
+],
+[
+"Fabio",
+0.788
+],
+[
+"ruben-a",
+0.785
+]
+]
+},
+"fqf2iY1NwgXWQDrrPZjv": {
+"pasta": "yuli-a",
+"altura": 258,
+"altura_grito": 254,
+"parecidas": [
+[
+"renata-a",
+0.836
+],
+[
+"cleide-a",
+0.823
+],
+[
+"Roberta",
+0.811
+]
+]
+},
+"bfzeMrk4OVi07v1gHaGo": {
+"pasta": "yuli-b",
+"altura": 254,
+"altura_grito": 267,
+"parecidas": [
+[
+"lourdes-b",
+0.807
+],
+[
+"helena-b",
+0.792
+],
+[
+"ana-a",
+0.787
+]
+]
+},
+"tgNw6tiDA4uX31lHaLu8": {
+"pasta": "tiao-a",
+"altura": 119,
+"altura_grito": 308,
+"parecidas": [
+[
+"severino-a",
+0.768
+],
+[
+"nilton-a",
+0.768
+],
+[
+"wesley-a",
+0.767
+]
+]
+},
+"sNOgqySaECh2Vh5sDQNY": {
+"pasta": "tiao-b",
+"altura": 139,
+"altura_grito": 340,
+"parecidas": [
+[
+"nilton-b",
+0.817
+],
+[
+"severino-a",
+0.815
+],
+[
+"edvan-a",
+0.787
+]
+]
+},
+"B2J9b1PGBDt65GMZeYtU": {
+"pasta": "solange-a",
+"altura": 225,
+"altura_grito": 364,
+"parecidas": [
+[
+"Edna",
+0.779
+],
+[
+"Tatiana",
+0.773
+],
+[
+"Bianca",
+0.76
+]
+]
+},
+"4RyYr3owp1gnOgHKTs6D": {
+"pasta": "solange-b",
+"altura": 222,
+"altura_grito": 356,
+"parecidas": [
+[
+"Rafaella",
+0.763
+],
+[
+"mauricio-b",
+0.754
+],
+[
+"Tatiana",
+0.748
+]
+]
+},
+"BQzELs93jJsUOf5rCb9p": {
+"pasta": "helena-a",
+"altura": 250,
+"altura_grito": 258,
+"parecidas": [
+[
+"lourdes-b",
+0.823
+],
+[
+"socorro-a",
+0.82
+],
+[
+"jussara-b",
+0.793
+]
+]
+},
+"9LwXyqQB0mUwtLRsS227": {
+"pasta": "helena-b",
+"altura": 225,
+"altura_grito": 242,
+"parecidas": [
+[
+"Lucinda",
+0.892
+],
+[
+"Roberta",
+0.809
+],
+[
+"cleide-b",
+0.797
+]
+]
+},
+"8KoOqokYEtaOaWYjC7vp": {
+"pasta": "caue-a",
+"altura": 167,
+"altura_grito": 308,
+"parecidas": [
+[
+"geraldo-a",
+0.82
+],
+[
+"edvan-b",
+0.815
+],
+[
+"Francisco Goulart",
+0.813
+]
+]
+},
+"E9a8LlXPNWtyvvSoZzrb": {
+"pasta": "caue-b",
+"altura": 144,
+"altura_grito": 308,
+"parecidas": [
+[
+"geraldo-a",
+0.808
+],
+[
+"dirceu-b",
+0.804
+],
+[
+"caue-a",
+0.789
+]
+]
+},
+"hwnuNyWkl9DjdTFykrN6": {
+"pasta": "dirceu-a",
+"altura": 93,
+"altura_grito": 291,
+"parecidas": [
+[
+"severino-b",
+0.795
+],
+[
+"Will Brian",
+0.767
+],
+[
+"emeka-a",
+0.766
+]
+]
+},
+"khDw9lXS12bb00ZnFRac": {
+"pasta": "dirceu-b",
+"altura": 157,
+"altura_grito": 314,
+"parecidas": [
+[
+"nilton-a",
+0.809
+],
+[
+"caue-b",
+0.804
+],
+[
+"severino-b",
+0.78
+]
+]
+},
+"qzHwNMyj54EyR0Wl0DiD": {
+"pasta": "cleide-a",
+"altura": 225,
+"altura_grito": 246,
+"parecidas": [
+[
+"ana-b",
+0.831
+],
+[
+"socorro-a",
+0.827
+],
+[
+"sunhee-a",
+0.823
+]
+]
+},
+"ltwuRv7ECcYttSkIv4p8": {
+"pasta": "cleide-b",
+"altura": 203,
+"altura_grito": 239,
+"parecidas": [
+[
+"sunhee-b",
+0.849
+],
+[
+"Lucinda",
+0.836
+],
+[
+"ana-b",
+0.799
+]
+]
+},
+"M6aJV5tF670ePQwE8Afi": {
+"pasta": "wesley-a",
+"altura": 128,
+"altura_grito": 314,
+"parecidas": [
+[
+"Francisco Goulart",
+0.778
+],
+[
+"geraldo-b",
+0.775
+],
+[
+"severino-a",
+0.772
+]
+]
+}
+}

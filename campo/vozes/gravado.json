@@ -13210,5 +13210,1045 @@
   "quem": "larissa",
   "g": 0.48,
   "d": 1.17
+ },
+ "jeito/ana/ana_f_passa_0.opus": {
+  "h": "e7c144d4e821",
+  "vozes": [
+   "LN9HWLkjLbIiKmQp8liz"
+  ],
+  "linhas": [
+   [
+    0,
+    "Hoje a loja não parou um minuto, eu nem almocei direito."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "ana",
+  "forca": 1,
+  "quem": "ana",
+  "g": 0.99,
+  "d": 3.88
+ },
+ "jeito/ana/ana_f_insulto3_0.opus": {
+  "h": "526207133c6c",
+  "vozes": [
+   "LN9HWLkjLbIiKmQp8liz"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Vai catar o que fazer, garoto!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "ana",
+  "forca": 3,
+  "quem": "ana",
+  "g": 0.5,
+  "d": 2.29
+ },
+ "jeito/osvaldo/osvaldo_m_passa_0.opus": {
+  "h": "c0940d84b7b8",
+  "vozes": [
+   "362PVGN0qz9gh4Hb4qdA"
+  ],
+  "linhas": [
+   [
+    0,
+    "Aqui tinha um casarão. Bem aqui. Derrubaram tudo."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "osvaldo",
+  "forca": 1,
+  "quem": "osvaldo",
+  "g": 1.23,
+  "d": 3.76
+ },
+ "jeito/osvaldo/osvaldo_m_insulto3_0.opus": {
+  "h": "59da0f1f0c08",
+  "vozes": [
+   "362PVGN0qz9gh4Hb4qdA"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Some da minha frente, moleque!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "osvaldo",
+  "forca": 3,
+  "quem": "osvaldo",
+  "g": 0.49,
+  "d": 2.06
+ },
+ "jeito/zefa/zefa_f_passa_2.opus": {
+  "h": "69f65d5ccb01",
+  "vozes": [
+   "9K5K6kEHsM7u8gMJHU9C"
+  ],
+  "linhas": [
+   [
+    0,
+    "Tá um sol de rachar, e não tem uma sombra nessa calçada."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 2,
+  "jeito": "zefa",
+  "forca": 1,
+  "quem": "zefa",
+  "g": 1.26,
+  "d": 4.63
+ },
+ "jeito/zefa/zefa_f_insulto3_0.opus": {
+  "h": "548f61b58219",
+  "vozes": [
+   "9K5K6kEHsM7u8gMJHU9C"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Me respeite, que eu tenho idade pra ser sua avó!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "zefa",
+  "forca": 3,
+  "quem": "zefa",
+  "g": 0.56,
+  "d": 3.42
+ },
+ "jeito/jussara/jussara_f_passa_2.opus": {
+  "h": "b4b0b35ff63a",
+  "vozes": [
+   "VNaz9wbhLsh3lLuHzAVP"
+  ],
+  "linhas": [
+   [
+    0,
+    "Hoje foi pesado, viu? Mas deu tudo certo, graças a Deus."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 2,
+  "jeito": "jussara",
+  "forca": 1,
+  "quem": "jussara",
+  "g": 1.27,
+  "d": 4.49
+ },
+ "jeito/jussara/jussara_f_insulto3_0.opus": {
+  "h": "268ac67b1f8d",
+  "vozes": [
+   "VNaz9wbhLsh3lLuHzAVP"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Chega! Chega, rapaz! Acabou!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "jussara",
+  "forca": 3,
+  "quem": "jussara",
+  "g": 0.5,
+  "d": 3.15
+ },
+ "jeito/edvan/edvan_m_passa_0.opus": {
+  "h": "3da2bb931d5f",
+  "vozes": [
+   "BbljysVaBxL76YAmLikO"
+  ],
+  "linhas": [
+   [
+    0,
+    "Eu trabalhei na obra desse prédio aí. Dois anos."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "edvan",
+  "forca": 1,
+  "quem": "edvan",
+  "g": 0.87,
+  "d": 3.0
+ },
+ "jeito/edvan/edvan_m_insulto3_0.opus": {
+  "h": "40214ac1da7d",
+  "vozes": [
+   "BbljysVaBxL76YAmLikO"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Pois venha! Venha, que eu tô parado bem aqui!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "edvan",
+  "forca": 3,
+  "quem": "edvan",
+  "g": 0.6,
+  "d": 3.34
+ },
+ "jeito/severino/severino_m_passa_1.opus": {
+  "h": "e9741a2014e4",
+  "vozes": [
+   "cbaZLMqOjXT0XcuvXw4T"
+  ],
+  "linhas": [
+   [
+    0,
+    "O pessoal do oitavo mudou ontem. Foi embora de noite."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 1,
+  "jeito": "severino",
+  "forca": 1,
+  "quem": "severino",
+  "g": 0.74,
+  "d": 3.68
+ },
+ "jeito/severino/severino_m_insulto3_0.opus": {
+  "h": "de62aa6e9a40",
+  "vozes": [
+   "cbaZLMqOjXT0XcuvXw4T"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Pra fora! Pra fora, agora!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "severino",
+  "forca": 3,
+  "quem": "severino",
+  "g": 0.64,
+  "d": 2.73
+ },
+ "jeito/lourdes/lourdes_f_passa_2.opus": {
+  "h": "a90d57a8bc42",
+  "vozes": [
+   "f9bIZ86icwYeMIwU7aND"
+  ],
+  "linhas": [
+   [
+    0,
+    "Tem aluno meu que vem sem comer. Isso acaba com a gente."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 2,
+  "jeito": "lourdes",
+  "forca": 1,
+  "quem": "lourdes",
+  "g": 1.88,
+  "d": 4.17
+ },
+ "jeito/lourdes/lourdes_f_insulto3_0.opus": {
+  "h": "505d5a00cf59",
+  "vozes": [
+   "f9bIZ86icwYeMIwU7aND"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Silêncio! Agora!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "lourdes",
+  "forca": 3,
+  "quem": "lourdes",
+  "g": 0.46,
+  "d": 2.04
+ },
+ "jeito/geraldo/geraldo_m_passa_0.opus": {
+  "h": "8fb881121d59",
+  "vozes": [
+   "NgMOW3xwiErtFOiAovrE"
+  ],
+  "linhas": [
+   [
+    0,
+    "Quarenta ano de praça. Conheço essa cidade toda."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "geraldo",
+  "forca": 1,
+  "quem": "geraldo",
+  "g": 0.52,
+  "d": 3.83
+ },
+ "jeito/geraldo/geraldo_m_insulto3_0.opus": {
+  "h": "600d75206fd0",
+  "vozes": [
+   "NgMOW3xwiErtFOiAovrE"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Desce do meu carro! Desce!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "geraldo",
+  "forca": 3,
+  "quem": "geraldo",
+  "g": 0.48,
+  "d": 2.43
+ },
+ "jeito/renata/renata_f_passa_0.opus": {
+  "h": "5118255841e9",
+  "vozes": [
+   "0cbJtWrvYRsXFL9VQf9b"
+  ],
+  "linhas": [
+   [
+    0,
+    "O caminhão do palco tá parado na marginal até agora."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "renata",
+  "forca": 1,
+  "quem": "renata",
+  "g": 0.88,
+  "d": 3.25
+ },
+ "jeito/renata/renata_f_insulto3_0.opus": {
+  "h": "5da6749ea014",
+  "vozes": [
+   "0cbJtWrvYRsXFL9VQf9b"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Vaza daqui! Vaza!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "renata",
+  "forca": 3,
+  "quem": "renata",
+  "g": 0.5,
+  "d": 2.25
+ },
+ "jeito/nilton/nilton_m_passa_2.opus": {
+  "h": "b31a02887ebc",
+  "vozes": [
+   "ybT9EL9NMy8gLjKo6TCr"
+  ],
+  "linhas": [
+   [
+    0,
+    "Cheguei aqui em oitenta e nove. Era pra ficar um mês."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 2,
+  "jeito": "nilton",
+  "forca": 1,
+  "quem": "nilton",
+  "g": 0.7,
+  "d": 3.56
+ },
+ "jeito/nilton/nilton_m_insulto3_0.opus": {
+  "h": "e474a958bf63",
+  "vozes": [
+   "ybT9EL9NMy8gLjKo6TCr"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Aí, chega! Chega! Sai daqui!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "nilton",
+  "forca": 3,
+  "quem": "nilton",
+  "g": 0.53,
+  "d": 2.69
+ },
+ "jeito/mauricio/mauricio_m_passa_0.opus": {
+  "h": "9d5107138e37",
+  "vozes": [
+   "S6JRAR6bdDn0imFzAhjA"
+  ],
+  "linhas": [
+   [
+    0,
+    "Bah, esse vento encanado entre os prédio parece o de casa."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "mauricio",
+  "forca": 1,
+  "quem": "mauricio",
+  "g": 0.94,
+  "d": 3.9
+ },
+ "jeito/mauricio/mauricio_m_insulto3_0.opus": {
+  "h": "34199a84d64b",
+  "vozes": [
+   "S6JRAR6bdDn0imFzAhjA"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Tu vai te arrepender disso, rapaz! Vem cá!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "mauricio",
+  "forca": 3,
+  "quem": "mauricio",
+  "g": 0.63,
+  "d": 2.65
+ },
+ "jeito/manu/manu_f_passa_0.opus": {
+  "h": "8edc2fd98b66",
+  "vozes": [
+   "EsbcEfYoTFrRNrRCVEHp"
+  ],
+  "linhas": [
+   [
+    0,
+    "Eu queria filmar isso. Essa luz batendo no ônibus, sabe?"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "manu",
+  "forca": 1,
+  "quem": "manu",
+  "g": 2.69,
+  "d": 4.22
+ },
+ "jeito/manu/manu_f_insulto3_0.opus": {
+  "h": "26a9cb56aecd",
+  "vozes": [
+   "EsbcEfYoTFrRNrRCVEHp"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Me deixa em paz!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "manu",
+  "forca": 3,
+  "quem": "manu",
+  "g": 0.6,
+  "d": 1.66
+ },
+ "jeito/socorro/socorro_f_passa_1.opus": {
+  "h": "231dd25a1628",
+  "vozes": [
+   "Fy0y2P2qP6NrsDcvbxmJ"
+  ],
+  "linhas": [
+   [
+    0,
+    "O aluguel subiu de novo. Não sei como a gente aguenta."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 1,
+  "jeito": "socorro",
+  "forca": 1,
+  "quem": "socorro",
+  "g": 1.41,
+  "d": 4.0
+ },
+ "jeito/socorro/socorro_f_insulto3_0.opus": {
+  "h": "81febbe2da5a",
+  "vozes": [
+   "Fy0y2P2qP6NrsDcvbxmJ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Vai-te embora daqui! Vai!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "socorro",
+  "forca": 3,
+  "quem": "socorro",
+  "g": 0.72,
+  "d": 2.58
+ },
+ "jeito/iago/iago_m_passa_1.opus": {
+  "h": "a7d773a044ba",
+  "vozes": [
+   "EssZfj8lCAGMndC5qRKO"
+  ],
+  "linhas": [
+   [
+    0,
+    "Fiquei doze horas na frente do computador hoje."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 1,
+  "jeito": "iago",
+  "forca": 1,
+  "quem": "iago",
+  "g": 1.08,
+  "d": 2.95
+ },
+ "jeito/iago/iago_m_insulto3_0.opus": {
+  "h": "0f697ab9217d",
+  "vozes": [
+   "EssZfj8lCAGMndC5qRKO"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Sai fora, mano! Sai fora!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "iago",
+  "forca": 3,
+  "quem": "iago",
+  "g": 0.42,
+  "d": 2.57
+ },
+ "jeito/ruben/ruben_m_passa_1.opus": {
+  "h": "c13c1a1bcc7b",
+  "vozes": [
+   "3wMlqziAdnfHfuk4XY9k"
+  ],
+  "linhas": [
+   [
+    0,
+    "Vinte anos que eu estou aqui. Meus filhos nasceram aqui."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 1,
+  "jeito": "ruben",
+  "forca": 1,
+  "quem": "ruben",
+  "g": 0.98,
+  "d": 3.92
+ },
+ "jeito/ruben/ruben_m_insulto3_0.opus": {
+  "h": "fbfa379ed3c5",
+  "vozes": [
+   "3wMlqziAdnfHfuk4XY9k"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Vai embora! Vai embora daqui!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "ruben",
+  "forca": 3,
+  "quem": "ruben",
+  "g": 0.62,
+  "d": 2.72
+ },
+ "jeito/jean/jean_m_passa_0.opus": {
+  "h": "e18b111b931a",
+  "vozes": [
+   "o7g0i2WCUnyMgGVcALaE"
+  ],
+  "linhas": [
+   [
+    0,
+    "Dei aula desde as sete. Ainda tenho uma turma à noite."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "jean",
+  "forca": 1,
+  "quem": "jean",
+  "g": 0.79,
+  "d": 3.85
+ },
+ "jeito/jean/jean_m_insulto3_0.opus": {
+  "h": "18745ec8e0c6",
+  "vozes": [
+   "o7g0i2WCUnyMgGVcALaE"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Basta! Basta, eu disse!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "jean",
+  "forca": 3,
+  "quem": "jean",
+  "g": 0.55,
+  "d": 2.35
+ },
+ "jeito/sunhee/sunhee_f_passa_0.opus": {
+  "h": "ea97f1b40f69",
+  "vozes": [
+   "qNaZx6wRiQJf4VSKTneI"
+  ],
+  "linhas": [
+   [
+    0,
+    "Quarenta anos com a mesma loja. Na mesma rua."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "sunhee",
+  "forca": 1,
+  "quem": "sunhee",
+  "g": 0.75,
+  "d": 3.85
+ },
+ "jeito/sunhee/sunhee_f_insulto3_0.opus": {
+  "h": "bb08fdb50bff",
+  "vozes": [
+   "qNaZx6wRiQJf4VSKTneI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Sai! Sai da minha porta!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "sunhee",
+  "forca": 3,
+  "quem": "sunhee",
+  "g": 0.55,
+  "d": 2.48
+ },
+ "jeito/emeka/emeka_m_passa_1.opus": {
+  "h": "733a4a93032b",
+  "vozes": [
+   "ideEOMYLgcyF9rr94ycz"
+  ],
+  "linhas": [
+   [
+    0,
+    "Hoje vendi bem. Tecido de festa, muito tecido de festa."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 1,
+  "jeito": "emeka",
+  "forca": 1,
+  "quem": "emeka",
+  "g": 1.0,
+  "d": 4.53
+ },
+ "jeito/emeka/emeka_m_insulto3_0.opus": {
+  "h": "2d4ae81e9b05",
+  "vozes": [
+   "ideEOMYLgcyF9rr94ycz"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Chega! Não fala mais comigo!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "emeka",
+  "forca": 3,
+  "quem": "emeka",
+  "g": 0.72,
+  "d": 2.4
+ },
+ "jeito/yuli/yuli_f_passa_0.opus": {
+  "h": "40ffbb2ccf04",
+  "vozes": [
+   "fqf2iY1NwgXWQDrrPZjv"
+  ],
+  "linhas": [
+   [
+    0,
+    "Eu sou dentista. Aqui, por enquanto, eu sirvo mesa."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "yuli",
+  "forca": 1,
+  "quem": "yuli",
+  "g": 0.91,
+  "d": 4.11
+ },
+ "jeito/yuli/yuli_f_insulto3_0.opus": {
+  "h": "7648953237f3",
+  "vozes": [
+   "fqf2iY1NwgXWQDrrPZjv"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Não me toca! Não me toca!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "yuli",
+  "forca": 3,
+  "quem": "yuli",
+  "g": 0.51,
+  "d": 2.54
+ },
+ "jeito/tiao/tiao_m_passa_1.opus": {
+  "h": "c84dcd6f9a89",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "De manhã cedo essa avenida é minha. Limpinha."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 1,
+  "jeito": "tiao",
+  "forca": 1,
+  "quem": "tiao",
+  "g": 0.69,
+  "d": 3.46
+ },
+ "jeito/tiao/tiao_m_insulto3_0.opus": {
+  "h": "e349f95d605d",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Respeita! Eu sou gente!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "tiao",
+  "forca": 3,
+  "quem": "tiao",
+  "g": 0.52,
+  "d": 2.29
+ },
+ "jeito/solange/solange_f_passa_2.opus": {
+  "h": "ab60bcfedb2c",
+  "vozes": [
+   "4RyYr3owp1gnOgHKTs6D"
+  ],
+  "linhas": [
+   [
+    0,
+    "Meu descanso é de quinze minutos. Mal dá pro café."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 2,
+  "jeito": "solange",
+  "forca": 1,
+  "quem": "solange",
+  "g": 0.4,
+  "d": 3.75
+ },
+ "jeito/solange/solange_f_insulto3_0.opus": {
+  "h": "000c51f73041",
+  "vozes": [
+   "4RyYr3owp1gnOgHKTs6D"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Desce! Desce agora!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "solange",
+  "forca": 3,
+  "quem": "solange",
+  "g": 0.38,
+  "d": 2.16
+ },
+ "jeito/helena/helena_f_passa_0.opus": {
+  "h": "569413dcbe34",
+  "vozes": [
+   "BQzELs93jJsUOf5rCb9p"
+  ],
+  "linhas": [
+   [
+    0,
+    "Saí da reunião agora. Quatro horas sem parar."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "helena",
+  "forca": 1,
+  "quem": "helena",
+  "g": 0.68,
+  "d": 4.07
+ },
+ "jeito/helena/helena_f_insulto3_0.opus": {
+  "h": "ba3dbc130e4a",
+  "vozes": [
+   "BQzELs93jJsUOf5rCb9p"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Tira a mão de mim!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "helena",
+  "forca": 3,
+  "quem": "helena",
+  "g": 0.65,
+  "d": 1.57
+ },
+ "jeito/caue/caue_m_passa_2.opus": {
+  "h": "a4973eb6b6c0",
+  "vozes": [
+   "8KoOqokYEtaOaWYjC7vp"
+  ],
+  "linhas": [
+   [
+    0,
+    "Mano, viu o corrimão novo ali? Dá pra andar, hein."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 2,
+  "jeito": "caue",
+  "forca": 1,
+  "quem": "caue",
+  "g": 0.91,
+  "d": 3.37
+ },
+ "jeito/caue/caue_m_insulto3_0.opus": {
+  "h": "7136e51ad796",
+  "vozes": [
+   "8KoOqokYEtaOaWYjC7vp"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Vem, então! Vem!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "caue",
+  "forca": 3,
+  "quem": "caue",
+  "g": 0.51,
+  "d": 2.1
+ },
+ "jeito/dirceu/dirceu_m_passa_2.opus": {
+  "h": "529f0d42cb52",
+  "vozes": [
+   "hwnuNyWkl9DjdTFykrN6"
+  ],
+  "linhas": [
+   [
+    0,
+    "De noite dá pra ouvir tudo. Até passo na outra calçada."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 2,
+  "jeito": "dirceu",
+  "forca": 1,
+  "quem": "dirceu",
+  "g": 1.08,
+  "d": 3.79
+ },
+ "jeito/dirceu/dirceu_m_insulto3_0.opus": {
+  "h": "a43c2f6df671",
+  "vozes": [
+   "hwnuNyWkl9DjdTFykrN6"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Parado! Não chega perto!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "dirceu",
+  "forca": 3,
+  "quem": "dirceu",
+  "g": 0.57,
+  "d": 2.12
+ },
+ "jeito/cleide/cleide_f_passa_1.opus": {
+  "h": "05d6a3dfa39d",
+  "vozes": [
+   "ltwuRv7ECcYttSkIv4p8"
+  ],
+  "linhas": [
+   [
+    0,
+    "Meu filho passou na escola técnica. Graças a Deus."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 1,
+  "jeito": "cleide",
+  "forca": 1,
+  "quem": "cleide",
+  "g": 1.43,
+  "d": 3.78
+ },
+ "jeito/cleide/cleide_f_insulto3_0.opus": {
+  "h": "fe18a8201679",
+  "vozes": [
+   "ltwuRv7ECcYttSkIv4p8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Saia da frente da minha banca!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "cleide",
+  "forca": 3,
+  "quem": "cleide",
+  "g": 0.69,
+  "d": 2.08
+ },
+ "jeito/wesley/wesley_m_passa_0.opus": {
+  "h": "4e76fb477d9d",
+  "vozes": [
+   "M6aJV5tF670ePQwE8Afi"
+  ],
+  "linhas": [
+   [
+    0,
+    "Doze horas rodando. E ainda falta pra fechar o dia."
+   ]
+  ],
+  "ev": "gente",
+  "sit": "passa",
+  "n": 0,
+  "jeito": "wesley",
+  "forca": 1,
+  "quem": "wesley",
+  "g": 2.43,
+  "d": 3.92
+ },
+ "jeito/wesley/wesley_m_insulto3_0.opus": {
+  "h": "a01758a4725a",
+  "vozes": [
+   "M6aJV5tF670ePQwE8Afi"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gritando] Vem falar aqui fora, então! Vem!"
+   ]
+  ],
+  "ev": "gente",
+  "sit": "insulto3",
+  "n": 0,
+  "jeito": "wesley",
+  "forca": 3,
+  "quem": "wesley",
+  "g": 0.82,
+  "d": 2.54
  }
 }

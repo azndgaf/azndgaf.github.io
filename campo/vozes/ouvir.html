@@ -10,7 +10,7 @@ header{padding:28px clamp(16px,4vw,56px) 8px;display:flex;flex-wrap:wrap;gap:8px
 h1{font:800 clamp(44px,8vw,92px)/.88 'Big Shoulders Display',Impact,sans-serif;letter-spacing:-.01em}
 header p{max-width:44ch;color:var(--fumaca)}
 main{flex:1;padding:8px clamp(16px,4vw,56px) 190px}
-#mapa{position:relative;height:clamp(420px,58vh,640px);border-bottom:2px solid var(--fio);margin-top:20px}
+#mapa{position:relative;height:1180px;border-bottom:2px solid var(--fio);margin-top:20px}
 #mapa i{position:absolute;top:0;bottom:0;width:1px;background:var(--fio)}
 #mapa i span{position:absolute;bottom:-30px;transform:translateX(-50%);font-style:normal;font-size:14px;color:var(--fumaca);white-space:nowrap}
 .eixo{display:flex;justify-content:space-between;color:var(--fumaca);font-size:14px;margin-top:38px}
@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .voz{position:absolute;transform:translate(-9px,-50%);display:flex;align-items:center;gap:8px;min-height:32px;padding:0;text-align:left;white-space:nowrap;line-height:1.1}
 .voz b{width:18px;height:18px;border-radius:50%;background:var(--m);flex:none;transition:transform .2s}
 .voz.f b{background:var(--f)}
-.voz span{font-weight:700;font-size:15px;text-shadow:0 0 6px var(--noite),0 0 6px var(--noite)}
+.voz span{font-weight:700;font-size:14px;text-shadow:0 0 6px var(--noite),0 0 6px var(--noite)}
 .voz small{display:block;font-weight:400;font-size:13px;color:var(--fumaca)}
 .voz:hover b,.voz.toca b{transform:scale(1.5)}
 .voz.toca{z-index:3}.voz.toca span{color:#fff}
@@ -41,13 +41,11 @@ const $=s=>document.querySelector(s),mapa=$('#mapa'),tag=t=>t.replace(/\[[^\]]*\
 fetch('ouvir.json').then(r=>r.json()).then(({vozes})=>{
   const lx=v=>Math.log(v),x0=lx(Math.min(...vozes.map(v=>v.x))*.95),x1=lx(Math.max(...vozes.map(v=>v.x))*1.06),ys=vozes.map(v=>v.y).sort((a,b)=>a-b),X=v=>(lx(v)-x0)/(x1-x0)*100;
   for(const h of [120,150,200,250]){const i=document.createElement('i');i.style.left=X(h)+'%';i.innerHTML=`<span>${h} Hz</span>`;mapa.append(i)}
-  vozes.sort((a,b)=>a.x-b.x);const postas=[];
-  for(const v of vozes){const b=document.createElement('button');b.className='voz '+v.s;const px=X(v.x);let py=92-(ys.indexOf(v.y)/(ys.length-1))*84;
-    if(px>78)b.classList.add('vira');
-    const L=mapa.clientWidth||1000,cx=px/100*L,w=cx=>px>78?[cx-190,cx+10]:[cx-10,cx+190],q=w(cx);let k=0;const livre=y=>!postas.some(p=>Math.abs(p.y-y)<7.6&&p.a<q[1]&&p.b>q[0]);
-    const base=py;while(!livre(py)&&k<60){k++;py=Math.max(4,Math.min(96,base+(k%2?1:-1)*Math.ceil(k/2)*1.6))}postas.push({y:py,a:q[0],b:q[1]});
-    b.style.left=px+'%';b.style.top=py+'%';b.innerHTML='<b></b><span></span>';b.querySelector('span').textContent=v.n;const s=document.createElement('small');s.textContent=[v.i,v.r].filter(Boolean).join(', ');b.querySelector('span').append(s);
-    v.b=b;v.k=0;b.onclick=()=>toca(v);mapa.append(b)}
+  vozes.sort((a,b)=>b.n.length-a.n.length);const postas=[];
+  for(const v of vozes){const b=document.createElement('button');b.className='voz '+v.s;b.innerHTML='<b></b><span></span>';const n=b.querySelector('span');n.textContent=v.n;const s=document.createElement('small');s.textContent=v.i;n.append(s);v.b=b;v.k=0;b.onclick=()=>toca(v);mapa.append(b);
+    const L=mapa.clientWidth,A=mapa.clientHeight,w=b.offsetWidth+10,cx=X(v.x)/100*L,alvo=(.95-ys.indexOf(v.y)/(ys.length-1)*.9)*A,cabe=(y,e)=>!postas.some(p=>Math.abs(p.y-y)<37&&p.a<e+w&&p.b>e);let y=alvo,e=cx-9;
+    acha:for(let k=0;k<400;k++){y=alvo+(k%2?1:-1)*Math.ceil(k/2)*4;if(y<20||y>A-20)continue;for(const l of cx+w>L?[cx+9-w]:[cx-9,cx+9-w]){if(l>=0&&cabe(y,l)){e=l;break acha}}}
+    if(e<cx-20)b.classList.add('vira');postas.push({y,a:e,b:e+w});b.style.left=cx+'px';b.style.top=y+'px'}
   $('#outra').onclick=()=>atual&&toca(atual);
 });
 function toca(v){if(som){som.onended=null;som.pause()}if(atual)atual.b.classList.remove('toca');atual=v;v.b.classList.add('toca');const f=v.f[v.k++%v.f.length];$('#quem').textContent=v.n+(f.nova?', gravação nova':'');$('#fala').textContent=tag(f.t);$('#outra').disabled=false;
