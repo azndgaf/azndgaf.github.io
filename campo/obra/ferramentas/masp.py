@@ -31,6 +31,7 @@ D['lotes'] += [dict(id='masp', numero=1578, rua='paulista', tipo='praca', frente
 for l in D['lotes']: l['piso'] = 'grafite'
 D['marcos'] = [dict(tipo='masp', x=0, z=32, r=40, h=26), dict(tipo='vao', x=0, z=37, r=42, h=1), dict(tipo='esqueleto', x=88.5, z=41, r=20, h=36, x0=81, x1=96, z0=23, z1=61), dict(tipo='trianon', x=36, z=-24.6, r=60, h=5, x0=-45, x1=118)]
 for a, b in [(X0, -66), (-39, 113.5), (140.5, X1)]: D['marcos'].append(dict(tipo='canteiro', x=(a+b)/2, z=0, r=(b-a)/2, h=.2, x0=a, x1=b))
+for x, w, p in ((-51.8, 21, 6.5), (45, 16.8, 6), (127, 19, 6.5)): D['marcos'].append(dict(tipo='fim_rua', x=x, z=60.6, r=10, h=2, larg=w, pista=p))      # as travessas acabam em cima do vale: mureta, para ninguém ver rua cortada
 D['marcos'].append(dict(tipo='horizonte', x=0, z=130, r=600, h=120))
 for z, L in ((19.6, [(X0, -60), (-45, 38), (52, 118), (136, X1)]), (-19.6, [(X0, -60), (-45, 118), (136, X1)])):
     for a, b in L: D['marcos'].append(dict(tipo='tatil', x=(a+b)/2, z=z, r=(b-a)/2, h=.2, x0=a, x1=b))

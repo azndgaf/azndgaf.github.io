@@ -35,7 +35,11 @@ for l in fonte:
     if l['id'] == 'p1592': l['id'] = 'p1594'      # a Cidade corrigiu o número; o id fica, porque letreiro e ficha de loja já apontam para ele
     a = AC.get(l['id'], {}); f = l['frente']; h = max(l['altura_m'], 3.7) if l['andares'] == 1 and a.get('tipo') != 'estacionamento' else l['altura_m']
     o = dict(id=l['id'], numero=l['numero'], rua='augusta', lado=l['lado_obra'], frente=f, fundo=min(l['fundo'], 40), altura_m=h, andares=l['andares'], uso=l['uso'], comercio_no_terreo=l.get('comercio_no_terreo'), fonte=l['fonte'] if isinstance(l['fonte'], str) else 'GeoSampa; acabamento nosso')
-    if l['ja_no_jogo']: o.update(tipo='base', ja_no_jogo=True, decada=1980, material='concreto', cor='#b0aca0', estado=.4, terreo=[])
+    # as duas esquinas com a Paulista eram os prédios do jogo antigo; desde a v66 são nossos, com loja nas duas ruas (as lojas são escolha nossa, não levantamento)
+    if l['id'] == 'p1712': o.update(tipo='anos60', solto=True, esquina='esquerda', frente=[[584.47,22.4],[584.0,43.25]], andares=17, decada=1964, material='pastilha', cor='#a9b3ab', estado=.35, comercio_no_terreo=True,
+        terreo=[loja(6.4,'farmacia',atlas='FARMÁCIA ANCHIETA'), porta(4.2), loja(6.2,'livraria',atlas='SEBO TRAÇA GORDA')], terreo_lado=[loja(6.4,'otica',atlas='ÓTICA VISTA GROSSA'), porta(4.6), loja(7.4,'cafe',atlas='Café Catuaí')])
+    elif l['id'] == 'i1693': o.update(tipo='comercial', solto=True, esquina='direita', frente=[[560.52,59.02],[561.2,22.4]], andares=26, decada=1974, material='concreto', cor='#b3b2aa', estado=.3, comercio_no_terreo=True,
+        terreo=[loja(8,'mercado',atlas='EMPÓRIO 24 E POUCO'), loja(5.6,'papelaria',atlas='Xerox do Seu Abílio'), porta(4.8), loja(7.6,'roupa',atlas='RUA DE BAIXO')], terreo_lado=[loja(7.4,'lanchonete',atlas='LANCHES RECREIO'), loja(6,'discos',atlas='Discoteca Martins'), porta(4.8), loja(7.4,'roupa',atlas='TRAPO')])
     o.update(a)
     if o.get('tipo') == 'sobrado' and o['andares'] == 2 and o['altura_m'] < 7.15: o['altura_medida'] = o['altura_m']; o['altura_m'] = 7.15      # térreo comercial da época tem uns 3,8 m de pé-direito; com menos, a placa não cabe acima da porta
     D['lotes'].append(o)

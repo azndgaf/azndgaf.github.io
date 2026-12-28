@@ -787,8 +787,8 @@
      "x": -1.5,
      "y": 1.7,
      "z": 0,
-     "larg": 0.52,
-     "alt": 0.158,
+     "larg": 0.432,
+     "alt": 0.164,
      "fundo_max": 0.15,
      "apoio": "vidro",
      "provisorio": true
@@ -1757,6 +1757,684 @@
    "letreiros": []
   },
   {
+   "id": "i1693:0",
+   "lote": "i1693",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "mercado",
+   "semente": 657184025,
+   "origem": [
+    560.634,
+    -0.671,
+    52.896
+   ],
+   "giro": 1.552,
+   "aberta": false,
+   "fechada": false,
+   "frente": 8,
+   "parede": {
+    "x0": -6.125,
+    "x1": 5.063,
+    "y0": 3.15,
+    "y1": 5.324,
+    "z": 0
+   },
+   "vao": {
+    "x0": -4,
+    "x1": 4,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.334,
+    "meio": -0.175,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -6.045,
+    "x1": 4.983,
+    "z0": -0.36,
+    "z1": -35.1,
+    "altura": 5.204
+   },
+   "vitrines": [
+    {
+     "x0": -2.9,
+     "x1": 4,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -4,
+     "x1": -2.9,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -4,
+    "x1": -2.9,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 3,
+    "x0": -4,
+    "x1": 4,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 4.237,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1693:1",
+   "lote": "i1693",
+   "terreo": 1,
+   "tipo": "loja",
+   "ramo": "papelaria",
+   "semente": 653670794,
+   "origem": [
+    560.799,
+    -0.357,
+    43.972
+   ],
+   "giro": 1.552,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.6,
+   "parede": {
+    "x0": -3.863,
+    "x1": 3.863,
+    "y0": 3.15,
+    "y1": 5.01,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.8,
+    "x1": 2.8,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.243,
+    "meio": -0.13,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -3.783,
+    "x1": 3.783,
+    "z0": -0.36,
+    "z1": -35.1,
+    "altura": 4.89
+   },
+   "vitrines": [
+    {
+     "x0": -1.7,
+     "x1": 2.8,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -2.8,
+     "x1": -1.7,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -2.8,
+    "x1": -1.7,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     58,
+     56,
+     54
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 3,
+    "x0": -2.8,
+    "x1": 2.8,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 4.08,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1693:2",
+   "lote": "i1693",
+   "terreo": 2,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 737033598,
+   "origem": [
+    560.935,
+    -0.057,
+    36.648
+   ],
+   "giro": 1.552,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.8,
+   "parede": {
+    "x0": -3.463,
+    "x1": 3.463,
+    "y0": 2.5,
+    "y1": 4.71,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.4,
+    "x1": 2.4,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.226,
+    "meio": -0.122,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -3.383,
+    "x1": 3.383,
+    "z0": -0.36,
+    "z1": -35.1,
+    "altura": 4.59
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1693:3",
+   "lote": "i1693",
+   "terreo": 3,
+   "tipo": "loja",
+   "ramo": "roupa",
+   "semente": 674584677,
+   "origem": [
+    561.09,
+    0.17,
+    28.324
+   ],
+   "giro": 1.552,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.6,
+   "parede": {
+    "x0": -4.863,
+    "x1": 5.925,
+    "y0": 3.15,
+    "y1": 4.483,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.8,
+    "x1": 3.8,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.146,
+    "meio": -0.025,
+    "direita": -0.019
+   },
+   "planta": {
+    "x0": -4.783,
+    "x1": 5.845,
+    "z0": -0.36,
+    "z1": -35.1,
+    "altura": 4.363
+   },
+   "vitrines": [
+    {
+     "x0": -3.8,
+     "x1": 2.7,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2.7,
+     "x1": 3.8,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2.7,
+    "x1": 3.8,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     58,
+     56,
+     54
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 2,
+    "x0": -3.8,
+    "x1": 3.8,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.817,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "i1693e:0",
+   "lote": "i1693e",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "lanchonete",
+   "semente": 59326346,
+   "origem": [
+    555.541,
+    0.165,
+    22.295
+   ],
+   "giro": 3.123,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.4,
+   "parede": {
+    "x0": -5.66,
+    "x1": 4.68,
+    "y0": 3.15,
+    "y1": 4.488,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.7,
+    "x1": 3.7,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.015,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -5.58,
+    "x1": 4.6,
+    "z0": -0.36,
+    "z1": -36.326,
+    "altura": 4.368
+   },
+   "vitrines": [
+    {
+     "x0": -3.7,
+     "x1": 2.6,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2.6,
+     "x1": 3.7,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2.6,
+    "x1": 3.7,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 1,
+    "x0": -3.7,
+    "x1": 3.7,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.819,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1693e:1",
+   "lote": "i1693e",
+   "terreo": 1,
+   "tipo": "loja",
+   "ramo": "discos",
+   "semente": 822919168,
+   "origem": [
+    546.882,
+    0.165,
+    22.134
+   ],
+   "giro": 3.123,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6,
+   "parede": {
+    "x0": -3.98,
+    "x1": 3.98,
+    "y0": 3.15,
+    "y1": 4.488,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3,
+    "x1": 3,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.015,
+    "direita": -0.016
+   },
+   "planta": {
+    "x0": -3.9,
+    "x1": 3.9,
+    "z0": -0.36,
+    "z1": -36.326,
+    "altura": 4.368
+   },
+   "vitrines": [
+    {
+     "x0": -3,
+     "x1": 1.9,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 1.9,
+     "x1": 3,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 1.9,
+    "x1": 3,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     96,
+     62,
+     40
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 8,
+    "x0": -3,
+    "x1": 3,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.819,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1693e:2",
+   "lote": "i1693e",
+   "terreo": 2,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 280619180,
+   "origem": [
+    539.524,
+    0.164,
+    21.997
+   ],
+   "giro": 3.123,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.8,
+   "parede": {
+    "x0": -3.38,
+    "x1": 3.38,
+    "y0": 2.5,
+    "y1": 4.489,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.4,
+    "x1": 2.4,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.016,
+    "direita": -0.017
+   },
+   "planta": {
+    "x0": -3.3,
+    "x1": 3.3,
+    "z0": -0.36,
+    "z1": -36.326,
+    "altura": 4.369
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1693e:3",
+   "lote": "i1693e",
+   "terreo": 3,
+   "tipo": "loja",
+   "ramo": "roupa",
+   "semente": 698254640,
+   "origem": [
+    531.465,
+    0.161,
+    21.848
+   ],
+   "giro": 3.123,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.4,
+   "parede": {
+    "x0": -4.68,
+    "x1": 5.66,
+    "y0": 3.15,
+    "y1": 4.492,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.7,
+    "x1": 3.7,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.018,
+    "direita": -0.022
+   },
+   "planta": {
+    "x0": -4.6,
+    "x1": 5.58,
+    "z0": -0.36,
+    "z1": -36.326,
+    "altura": 4.372
+   },
+   "vitrines": [
+    {
+     "x0": -3.7,
+     "x1": 2.6,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2.6,
+     "x1": 3.7,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2.6,
+    "x1": 3.7,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 2,
+    "x0": -3.7,
+    "x1": 3.7,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.821,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
    "id": "o1:0",
    "loja": "casa-do-trinca-ferro",
    "nome": "Casa do Trinca-Ferro",
@@ -1895,7 +2573,7 @@
      "y": 1.5,
      "z": -0.188,
      "larg": 0.4,
-     "alt": 0.093,
+     "alt": 0.094,
      "fundo_max": 0.15,
      "apoio": "vidro"
     }
@@ -2452,7 +3130,7 @@
      "y": 1.5,
      "z": 0,
      "larg": 0.42,
-     "alt": 0.427,
+     "alt": 0.428,
      "fundo_max": 0.15,
      "apoio": "vidro"
     }
@@ -3399,7 +4077,7 @@
      "y": 1.5,
      "z": -0.188,
      "larg": 0.4,
-     "alt": 0.092,
+     "alt": 0.094,
      "fundo_max": 0.15,
      "apoio": "vidro"
     },
@@ -4072,8 +4750,8 @@
      "x": 0,
      "y": 1.9,
      "z": -0.188,
-     "larg": 0.4,
-     "alt": 0.096,
+     "larg": 0.278,
+     "alt": 0.099,
      "fundo_max": 0.15,
      "apoio": "vidro"
     },
@@ -4092,6 +4770,488 @@
     }
    ],
    "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "p1712:0",
+   "lote": "p1712",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "farmacia",
+   "semente": 476596191,
+   "origem": [
+    584.375,
+    0.206,
+    26.613
+   ],
+   "giro": -1.593,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6.4,
+   "parede": {
+    "x0": -4.214,
+    "x1": 3.707,
+    "y0": 3.15,
+    "y1": 4.481,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.2,
+    "x1": 3.2,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.056,
+    "meio": -0.035,
+    "direita": -0.024
+   },
+   "planta": {
+    "x0": -4.134,
+    "x1": 3.627,
+    "z0": -0.36,
+    "z1": -24.8,
+    "altura": 4.361
+   },
+   "vitrines": [
+    {
+     "x0": -3.2,
+     "x1": 2.1,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2.1,
+     "x1": 3.2,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2.1,
+    "x1": 3.2,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 7,
+    "x0": -3.2,
+    "x1": 3.2,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.815,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1712:1",
+   "lote": "p1712",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 696558252,
+   "origem": [
+    584.233,
+    0.181,
+    32.925
+   ],
+   "giro": -1.593,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.2,
+   "parede": {
+    "x0": -2.607,
+    "x1": 2.607,
+    "y0": 2.5,
+    "y1": 4.507,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.1,
+    "x1": 2.1,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.079,
+    "direita": -0.17
+   },
+   "planta": {
+    "x0": -2.527,
+    "x1": 2.527,
+    "z0": -0.36,
+    "z1": -24.8,
+    "altura": 4.387
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "p1712:2",
+   "lote": "p1712",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "livraria",
+   "semente": 397037488,
+   "origem": [
+    584.093,
+    -0.018,
+    39.137
+   ],
+   "giro": -1.593,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6.2,
+   "parede": {
+    "x0": -3.607,
+    "x1": 4.114,
+    "y0": 3.15,
+    "y1": 4.705,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.1,
+    "x1": 3.1,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.146,
+    "direita": -0.275
+   },
+   "planta": {
+    "x0": -3.527,
+    "x1": 4.034,
+    "z0": -0.36,
+    "z1": -24.8,
+    "altura": 4.585
+   },
+   "vitrines": [
+    {
+     "x0": -3.1,
+     "x1": 2,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2,
+     "x1": 3.1,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2,
+    "x1": 3.1,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 5,
+    "x0": -3.1,
+    "x1": 3.1,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.928,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1712e:0",
+   "lote": "p1712e",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "otica",
+   "semente": 37702098,
+   "origem": [
+    604.69,
+    0.163,
+    22.856
+   ],
+   "giro": 3.119,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6.4,
+   "parede": {
+    "x0": -4.875,
+    "x1": 4.038,
+    "y0": 3.15,
+    "y1": 4.524,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.2,
+    "x1": 3.2,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.018,
+    "meio": -0.016,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -4.795,
+    "x1": 3.958,
+    "z0": -0.36,
+    "z1": -20.555,
+    "altura": 4.404
+   },
+   "vitrines": [
+    {
+     "x0": -2.1,
+     "x1": 3.2,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -3.2,
+     "x1": -2.1,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -3.2,
+    "x1": -2.1,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 7,
+    "x0": -3.2,
+    "x1": 3.2,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.837,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1712e:1",
+   "lote": "p1712e",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 462283778,
+   "origem": [
+    597.517,
+    0.165,
+    22.694
+   ],
+   "giro": 3.119,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.6,
+   "parede": {
+    "x0": -3.138,
+    "x1": 3.137,
+    "y0": 2.5,
+    "y1": 4.523,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.3,
+    "x1": 2.3,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.016,
+    "meio": -0.015,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -3.058,
+    "x1": 3.057,
+    "z0": -0.36,
+    "z1": -20.555,
+    "altura": 4.403
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "p1712e:2",
+   "lote": "p1712e",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "cafe",
+   "semente": 556596906,
+   "origem": [
+    589.844,
+    0.165,
+    22.521
+   ],
+   "giro": 3.119,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.4,
+   "parede": {
+    "x0": -4.538,
+    "x1": 5.375,
+    "y0": 3.15,
+    "y1": 4.522,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.7,
+    "x1": 3.7,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.015,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -4.458,
+    "x1": 5.295,
+    "z0": -0.36,
+    "z1": -20.555,
+    "altura": 4.402
+   },
+   "vitrines": [
+    {
+     "x0": -2.6,
+     "x1": 3.7,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -3.7,
+     "x1": -2.6,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -3.7,
+    "x1": -2.6,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 1,
+    "x0": -3.7,
+    "x1": 3.7,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.836,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
   }
  ]
 }

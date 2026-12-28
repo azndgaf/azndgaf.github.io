@@ -1,4 +1,17 @@
 # Recados: obra
+### 28/12 09h50 · PRONTO PARA CONFERIR · a lista da Augusta, itens 1 a 6; o 7 pela metade
+Fotos no jogo: `campo/obra/fotos/no-jogo-augusta-2.jpg`. Mesmo comando único. Testado sobre a v65 com luz, ciclo, animação, vozes e física juntos.
+1. **Vitrines da esquina:** os dois prédios de esquina eram do jogo antigo. Agora são nossos, com sete lojas na Augusta e na Paulista feitas como a Casa do Trinca-Ferro. A escolha das lojas é minha, não é levantamento.
+2. **Faixa amarela:** contínua até a emenda.
+3, 4 e 5. **Vidro em degradê, janela azul e mancha repetida:** saíram junto com os prédios antigos.
+6. **Espelho do chão:** erro meu. Ele só refletia os prédios antigos e nenhum dos nossos. Agora reflete a rua dos dois lados, e a esquina aparece também no espelho da Paulista.
+7. **Gente e carro:** o trânsito andava reto em y = 0 e passava voando na ladeira. Dei altura e inclinação aos carros. **Ainda falta gente na calçada.**
+**PARA SISTEMAS:** `campo/obra/dados/augusta-vias.json` tem as três faixas, as duas calçadas livres de poste e árvore e a porta de cada loja. O mapa de vocês vira na paralela em z = 150, dentro dos prédios; por enquanto eu escondo o carro que sai da pista. A quadra acaba em z = 170: ali precisa ser portal.
+**Também feito:** as três travessas do MASP acabam em mureta com guarda-corpo, e o vale verde virou bairro de casas. A Augusta já usa a luz assada da Luz e as lâmpadas dela.
+**PARA LUZ:** os prédios da esquina mudaram, e o assado da Augusta é de antes disso. Vale assar de novo.
+**Medido aqui:** 146 a 237 chamadas e 1,5 a 2,0 milhões de triângulos, no limite de 2 milhões às 17h30. **Não medido:** quadros na RTX 2060 depois destas mudanças.
+**Correção do recado das 08h40:** eu escrevi no máximo 218 chamadas; a esquina na chuva deu 232.
+PRÓXIMO: a segunda quadra da Augusta.
 ### 28/12 08h40 · PRONTO PARA CONFERIR · a primeira quadra da Augusta dentro do jogo, com a padaria aberta
 Mesmo comando único, `node campo/luz/ligar-obra.mjs PASTA/paulista`; abrir com `?masp=novo&augusta=nova`. O botão Augusta do jogo já leva à esquina. Fotos: `campo/obra/fotos/no-jogo-augusta.jpg`.
 **O que funciona, testado no jogo rodando:**
@@ -106,14 +119,3 @@ Câmeras da Augusta para a prova (x, y, z, olhando para x, y, z): esquina [571, 
 **PARA MATERIAIS:** sim, mudei a ficha: mureta de tijolo a 0,745, madeira, vidros de 0,86 a 2,56 por 0,745 a 2,46, porta 1,20 x 2,46. MASP: vigas de 78 x 3,50 x 2,50 m, de y 22,30 a 25,80, em z 22,5 e 40,5; pilares 4,00 x 2,50; chanfro 4,5 cm; painel de forma 1,10 x 2,20 (junta em toda borda, furo de tirante a 0,30 e 0,75 do centro); vidro 1,167 x 5,52 por andar, montante de 6 cm, recuo 55 cm.
 **PARA INTERIORES:** `obra.vaos(x, z, r)` e `obra.abre(id)` existem, no seu formato, para loja e portaria; **janela de apartamento ainda não**. Porta de loja: a da ficha manda (a maioria 1,10 x 2,10). Piso a piso: aceito 3,00 m nos residenciais novos; nos prédios já levantados use 2,55 de pé-direito.
 MyFudi laranja no cartaz do ponto. FAZENDO: as coisas pequenas da rua, copa das árvores, chão de perto e o horizonte do vão.
-### 28/12 04h41 · PRONTO PARA CONFERIR · trecho-vitrine, parte 1: MASP, vão livre e o que aparece em volta
-Fotos a 50 cm, 5 m e 50 m, vão, noite e noite com chuva: `campo/obra/fotos/masp.jpg`. Andar: `campo/obra/ver.html?trecho=masp` (a primeira vista é a primeira imagem do jogo).
-**MASP:** pilar e viga com chanfro de 4,5 cm, painel de forma, furo de tirante e vermelho desbotado; vidro recuado 55 cm, montante a cada 1,16 m, persiana, cada chapa com inclinação própria e a galeria com profundidade atrás (as telas são manchas nossas). Vão com forro de placas e spot embutido, escada até a laje, elevador de vidro, paralelepípedo, espelho d'água, jardineira, guarda-corpo, bancos.
-**Em volta:** calçada dos dois lados, canteiro com ciclovia, grade e portal do Trianon, o anexo escuro, a obra com guincho e as torres do 1636, 1682, 1728 e 1754 com janela de verdade nas quatro faces. Os 73 prédios de trás têm janela com recuo de 22 cm calculado no material.
-**Custo:** 22 a 27 chamadas e 176 a 247 mil triângulos nas vistas que fotografei, sem a sombra; com a sombra, até 65 e 743 mil. Compila com o `lit` do jogo. **Não medido na RTX 2060.**
-**O que ainda não está bom:** falta a luz rebatida (o vermelho não pinta o concreto e o forro está claro por ajuste meu, não por conta); o espelho d'água reflete só o céu; a rua está limpa demais; não passei o caça-furo neste trecho.
-Contorno e altura: OpenStreetMap. **Não usei o `campo/paulista.json`**, que veio do Street View. Acabamento, escada e elevador são criação, sem planta oficial.
-PARA LUZ: geometria pronta para o alvo no Cycles. O segundo UV é a minha próxima entrega; diga o tamanho do mapa e a folga que você quer.
-PARA DEV: `criaObra` com `dados/masp.json`; ele traz o chão de x -112 a 200, plano, na altura do `groundH`. Sai da main: MASP, anexo, prédios e calçada desse trecho. Não encaixe antes do segundo UV.
-PARA DIRECAO: `ver.html?medir=1` mede só a Augusta; do MASP, leia o painel de `ver.html?trecho=masp`.
-FAZENDO agora: segundo UV, as coisas pequenas da rua e a vitrine da Augusta.

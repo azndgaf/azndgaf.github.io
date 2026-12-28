@@ -1,15 +1,16 @@
 // Põe a primeira quadra da Augusta no jogo, atrás de ?augusta=nova. O ligar-masp.mjs chama sozinho; quem usa o comando único da Luz (campo/luz/ligar-obra.mjs) não precisa saber deste.
 //   node campo/obra/ferramentas/ligar-augusta.mjs PASTA/paulista
-// Trocas por texto em main.js, shared.js e dirigir.js. Sem o parâmetro o jogo responde como antes. Se um trecho não existir, avisa e não grava nada.
+// Trocas por texto em main.js, shared.js, life.js e dirigir.js. Sem o parâmetro o jogo responde como antes. Se um trecho não existir, avisa e não grava nada.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const C = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), P = path.resolve(process.argv[2] || 'paulista'), T = {}, falta = [], le = (f) => (T[f] ||= fs.readFileSync(`${P}/js/${f}`, 'utf8')), troca = (f, nome, a, b) => { const s = le(f), ok = typeof a === 'string' ? s.includes(a) : a.test(s); if (!ok) falta.push(`${f}: ${nome}`); else T[f] = s.replace(a, typeof b === 'function' ? b : () => b); };
 if (le('main.js').includes('Augusta nova (campo/obra)')) console.log('Augusta já ligada: só atualizo os arquivos'); else { const v = (le('main.js').match(/shared\.js\?v=(\d+)/) || [])[1] || '';
-  troca('shared.js', 'altura do chão', /export function groundH\(x, z\)\{\n/, (m) => `export const RELEVO = { h: null };      // trecho com ladeira: responde a altura ou undefined\n${m}  if (RELEVO.h){ const y = RELEVO.h(x, z); if (y !== undefined) return y; }\n`);
+  troca('shared.js', 'altura do chão', /(?:export function groundH|function groundH0)\(x, z\)\{\n/, (m) => `export const RELEVO = { h: null };      // trecho com ladeira: responde a altura ou undefined\n${m}  if (RELEVO.h){ const y = RELEVO.h(x, z); if (y !== undefined) return y; }\n`);
   troca('main.js', 'limpeza da cena', /^(?:if \(maspNovo\)\{ const S = await import.*|const \{ ground, GU \} = makeGround\(scene\);)\n(?!\/\/ -+ MASP novo)/m, (m) => m + `// ---------- Augusta nova (campo/obra), atrás de ?augusta=nova: a primeira quadra, da Paulista à Luís Coelho ----------
 const augusta = Q.get('augusta') === 'nova' ? await (await import('../obra/js/augusta.js')).prepara({ THREE, scene, S: await import('./shared.js?v=${v}') }) : null; window.__augusta = augusta;
 `);
   troca('main.js', 'montagem', /^ligaLuz\(luz\);.*\n(?:if \(maspNovo\) window\.__obraPronta[\s\S]*?\n\}\)\(\);\n|(?:if \(maspNovo\) window\.__obraPronta[\s\S]*?return o; \}\)\(\);\n))?/m, (m) => m + `if (augusta) window.__augustaPronta = (async () => { const irma = await Promise.resolve(window.__obraPronta).catch(() => null), { lit } = await import('./shared.js?v=${v}'); return augusta.monta({ lit, renderer, camera, U, irma, luz }); })();
 `);
+  if (/new Luz\(\{/.test(le('main.js')) && !le('main.js').includes('prof: 376')) troca('main.js', 'área da luz', /new Luz\(\{ /, (m) => m + "area: Q.get('augusta') === 'nova' ? { prof: 376 } : undefined, ");      // versões do jogo de antes de a Luz assar a Augusta
   troca('main.js', 'passo', /luz\.update\(dt, t\);/, 'if (augusta && augusta.passo(camera, dt, renderer.domElement.height, env.horaCena?.().h)) for (const c of luz.sombra.casc) if (!c.vivo) c.pronto = false; luz.update(dt, t);');
   troca('main.js', 'tela de carga', 'resolvePronto(Promise.all([', "resolvePronto(Promise.all([window.__obraPronta || window.__augustaPronta ? import('../obra/js/espera.js').then((m) => m.espera([window.__obraPronta, window.__augustaPronta], () => camera.position)) : null, ");
   troca('main.js', 'parede da loja', 'P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false);', 'P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false); if (augusta && !fly) augusta.empurra(P);');
@@ -17,6 +18,8 @@ const augusta = Q.get('augusta') === 'nova' ? await (await import('../obra/js/au
   troca('main.js', 'limite do drone', /P\.y = clamp\(P\.y, (Q\.get\('carro'\) !== null \? \.25 : 1\.3), 260\)(.*?)P\.z = clamp\(P\.z, -140, 96\)/, (_, a, b) => `P.y = clamp(P.y, (${a}) + (augusta ? Math.min(0, groundH(P.x, P.z)) : 0), 260)${b}P.z = clamp(P.z, -140, augusta ? 240 : 96)`);
   troca('main.js', 'nome do lugar', /^  const el = \$\('place'\); if \(el\.firstChild/m, (m) => `  if (augusta && P.z > 27 && P.x > 545 && P.x < 600){ n = 'Rua Augusta'; s = 'Da Paulista à Luís Coelho'; }\n${m}`);
   troca('main.js', 'teleporte', "augusta: [552, EYE + L.SWH, -18.5, -2.2, .1, 0],", "augusta: Q.get('augusta') === 'nova' ? [577.4, EYE + L.SWH, 21.5, 2.98, -.02, 0] : [552, EYE + L.SWH, -18.5, -2.2, .1, 0],");
+  troca('life.js', 'carro do trânsito na ladeira', 'cars.update(cam, matCar)', 'cars.update(cam, window.__augusta ? (c, m) => window.__augusta.carro(c, matCar(c, m)) : matCar)');
+  troca('life.js', 'farol do trânsito na ladeira', 'ly = c.type === 3 ? .35 : (c.type === 2 ? .2 : 0);', 'ly = (c.type === 3 ? .35 : (c.type === 2 ? .2 : 0)) + (window.__augusta && !c.fora ? window.__augusta.pistaY(c.x, c.z) : 0);');
   troca('dirigir.js', 'chão do carro', /    mundo\.estatico\(-E, F, -2, 0, -260, 260\);/, "    const rua = window.__augusta, FA = window.__augustaFisica; if (rua && FA) FA.pista(mundo, -E, F, -260, 260); else mundo.estatico(-E, F, -2, 0, -260, 260);");
   troca('dirigir.js', 'calçada do carro', 'if (a > x0) mundo.laje(x0, a, s > 0 ? L.CURB : -260,', 'if (a > x0) (rua && FA ? (...q) => FA.laje(mundo, ...q) : (...q) => mundo.laje(...q))(x0, a, s > 0 ? L.CURB : -260,');
   troca('dirigir.js', 'parede baixa na ladeira', 'b[4] < .3 ||', 'b[4] - Math.min(0, b[5] || 0) < .3 ||');
@@ -28,6 +31,7 @@ if (falta.length){ console.error('NÃO GRAVEI a Augusta. Não achei em: ' + falt
 for (const f in T){ const t = `${P}/js/.confere-${f.replace('.js', '.mjs')}`; fs.writeFileSync(t, T[f]); try { execFileSync('node', ['--check', t]); } catch (e){ console.error(`NÃO GRAVEI: ${f} ficaria com erro de sintaxe\n${e.stderr}`); process.exit(1); } finally { fs.unlinkSync(t); } }
 for (const f in T) fs.writeFileSync(`${P}/js/${f}`, T[f]);
 const cp = (a, b) => fs.cpSync(`${C}/${a}`, `${P}/${b}`, { recursive: true }); cp('obra/js', 'obra/js'); cp('obra/tex', 'obra/tex'); for (const f of ['quadra1.json', 'augusta-caixas.json', 'LICENCA.md']) cp('obra/dados/' + f, 'obra/dados/' + f); cp('obra/CREDITOS.md', 'obra/CREDITOS.md');
+for (const f of ['augusta-1.bin', 'augusta-1.json', 'augusta-luzes.json']) if (fs.existsSync(`${C}/luz/dados/${f}`)) cp(`luz/dados/${f}`, `js/luz/${f}`);
 // a padaria é dos Interiores e o preço é da Economia: vão junto, sem as fotos e as páginas de prova
 cp('interiores/js', 'interiores/js'); cp('interiores/tex', 'interiores/tex'); cp('interiores/CREDITOS.md', 'interiores/CREDITOS.md'); for (const f of ['dinheiro.js', 'base.js']) cp('sistemas/' + f, 'sistemas/' + f); cp('economia/precos.json', 'economia/precos.json');
 console.log('Augusta ligada em ?augusta=nova.');
