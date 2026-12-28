@@ -1,11 +1,11 @@
-import os,sys,base64,numpy as np,json,threading,http.server,os,subprocess
-AQUI=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,AQUI+'/../oficina');RAIZ=AQUI+'/../..';PASTA=AQUI
+import sys,base64,numpy as np,json,threading,http.server,os,subprocess
+sys.path.insert(0,'/home/claude')
 from mede import *
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
     def translate_path(s,p):
         p=p.split('?')[0]
-        return RAIZ+p if p.startswith('/som/') else PASTA+p
+        return '/home/claude/azndgaf.github.io/campo'+p if p.split('/')[1] in ('som','sistemas','carros','paulista.json','cidade') else '/home/claude/bancada'+p
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);PT=sv.server_port;threading.Thread(target=sv.serve_forever,daemon=True).start()
 from playwright.sync_api import sync_playwright
 def roda(L):
@@ -13,7 +13,7 @@ def roda(L):
     with sync_playwright() as p:
         b=p.chromium.launch();g=b.new_page();g.on('console',lambda m:print('C',m.text[:300]));g.on('pageerror',lambda e:print('E',str(e)[:400]));g.goto(f'http://127.0.0.1:{PT}/cena.html');g.wait_for_function('window.ok')
         for n,s in L:
-            r=g.evaluate(f"cena({s},'{n}')");x=np.stack([np.frombuffer(base64.b64decode(a),np.float32) for a in r.pop('o')],1).astype(float);R[n]=(x,r)
+            r=g.evaluate(f"cena({s},'{n}')");x=np.stack([np.frombuffer(base64.b64decode(a),np.float32) for a in r.pop('o')],1).astype(float);np.save(f'/home/claude/bancada/c_{n}',x);R[n]=(x,r)
         b.close()
     return R
 st=lambda x,a,b:round(lufs(x[int(a*48000):int(b*48000)],48000),1)

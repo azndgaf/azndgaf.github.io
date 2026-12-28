@@ -6087,30 +6087,30 @@
 "gabarito": "carro-passa"
 },
 "freio-a-ar": {
-"nota": 0.8,
-"passa": false,
+"nota": 8.4,
+"passa": true,
 "ouviu": [
 [
-"Silence",
-0.04
+"Vehicle",
+0.76
 ],
 [
-"Heart murmur",
-0.03
+"Air brake",
+0.61
 ],
 [
-"Heart sounds, heartbeat",
-0.03
+"Truck",
+0.42
 ],
 [
-"Sound effect",
-0.03
+"Bus",
+0.2
 ]
 ],
-"certo": 0.0,
+"certo": 0.61,
 "errado": [
-"Heart murmur",
-0.03
+"Reversing beeps",
+0.1
 ],
 "gabarito": "freio-a-ar"
 },
@@ -6535,19 +6535,19 @@
 "gabarito": "parque-folhas"
 },
 "paulista-dia": {
-"nota": 6.2,
+"nota": 6.8,
 "passa": true,
 "ouviu": [
 [
 "Vehicle",
-0.24
+0.27
+],
+[
+"Car",
+0.11
 ],
 [
 "Animal",
-0.13
-],
-[
-"Bird",
 0.11
 ],
 [
@@ -6555,66 +6555,66 @@
 0.1
 ]
 ],
-"certo": 0.24,
+"certo": 0.27,
 "errado": [
 "Animal",
-0.13
+0.11
 ],
 "gabarito": "ambiente"
 },
 "paulista-domingo": {
-"nota": 7.3,
+"nota": 7.0,
 "passa": true,
 "ouviu": [
 [
 "Speech",
-0.83
+0.84
 ],
 [
 "Outside, urban or manmade",
-0.31
+0.36
 ],
 [
 "Run",
-0.28
+0.33
 ],
 [
 "Crowd",
-0.11
+0.12
 ]
 ],
-"certo": 0.83,
+"certo": 0.84,
 "errado": [
 "Run",
-0.28
+0.33
 ],
 "gabarito": "paulista-domingo"
 },
 "paulista-noite": {
-"nota": 7.1,
+"nota": 7.2,
 "passa": true,
 "ouviu": [
 [
 "Vehicle",
-0.45
+0.44
 ],
 [
 "Train",
-0.16
-],
-[
-"Outside, urban or manmade",
-0.11
+0.15
 ],
 [
 "Railroad car, train wagon",
+0.11
+],
+[
+"Outside, urban or manmade",
 0.1
 ]
 ],
-"certo": 0.45,
+"certo": 0.44,
 "errado": [
 "Train",
-0.16
+0.15
 ],
 "gabarito": "ambiente"
 },
@@ -7102,5 +7102,201 @@
 ],
 "gabarito": "motor",
 "cravado": 0.9
+},
+"pneu-asfalto": {
+"nota": 6.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.18
+],
+[
+"Rain on surface",
+0.07
+],
+[
+"Rain",
+0.06
+],
+[
+"White noise",
+0.06
+]
+],
+"certo": 0.18,
+"errado": [
+"Rain on surface",
+0.07
+],
+"gabarito": "pneu-asfalto"
+},
+"apito-guarda": {
+"nota": 6.5,
+"passa": true,
+"ouviu": [
+[
+"Whistle",
+0.16
+],
+[
+"Music",
+0.07
+],
+[
+"Screaming",
+0.05
+],
+[
+"Animal",
+0.05
+]
+],
+"certo": 0.16,
+"errado": [
+"Music",
+0.07
+],
+"gabarito": "apito-guarda"
+},
+"aviao": {
+"nota": 9.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.84
+],
+[
+"Aircraft",
+0.77
+],
+[
+"Fixed-wing aircraft, airplane",
+0.66
+],
+[
+"Aircraft engine",
+0.45
+]
+],
+"certo": 0.77,
+"errado": [
+"Speech",
+0.02
+],
+"gabarito": "aviao"
+},
+"moto-corredor": {
+"nota": 6.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.42
+],
+[
+"Motorcycle",
+0.19
+],
+[
+"Clatter",
+0.1
+],
+[
+"Whoosh, swoosh, swish",
+0.08
+]
+],
+"certo": 0.19,
+"errado": [
+"Clatter",
+0.1
+],
+"gabarito": "moto-corredor"
+},
+"obra-rompedor": {
+"nota": 8.4,
+"passa": true,
+"ouviu": [
+[
+"Jackhammer",
+0.86
+],
+[
+"Chainsaw",
+0.15
+],
+[
+"Tools",
+0.14
+],
+[
+"Engine",
+0.11
+]
+],
+"certo": 0.86,
+"errado": [
+"Chainsaw",
+0.15
+],
+"gabarito": "obra-rompedor"
+},
+"onibus-passa": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.75
+],
+[
+"Bus",
+0.3
+],
+[
+"Truck",
+0.21
+],
+[
+"Traffic noise, roadway noise",
+0.12
+]
+],
+"certo": 0.3,
+"errado": [
+"Traffic noise, roadway noise",
+0.12
+],
+"gabarito": "onibus-passa"
+},
+"passarinho": {
+"nota": 9.0,
+"passa": true,
+"ouviu": [
+[
+"Bird",
+0.42
+],
+[
+"Chirp, tweet",
+0.34
+],
+[
+"Bird vocalization, bird call, bird song",
+0.28
+],
+[
+"Animal",
+0.04
+]
+],
+"certo": 0.42,
+"errado": [
+"Music",
+0.03
+],
+"gabarito": "passarinho"
 }
 }

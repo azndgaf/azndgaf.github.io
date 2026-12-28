@@ -38,3 +38,13 @@ Etapa 1 com a rua, 2 com o carro, 3 com arma e resto: `som.etapa(2)` baixa tudo 
 - Se o navegador não tiver AudioWorklet (página sem https, por exemplo), o som cai sozinho para os laços. Nada muda na chamada.
 - `som.preparaMotor('popular')` baixa o banco antes, na tela de carregamento. Dentro do carro: `som.motor('popular-cabine', { meu: true })` e `cabine: true` no `poe`.
 - Para o som ficar vivo, mande `rpm` e `carga` a cada quadro. Na troca de marcha, `carga: 0` por 0,3 s.
+
+## Avenida viva (novo): `rua-eventos.js`
+Obra, avião, guarda noturno, passarinho, ônibus e moto na transversal, buzina e sirene ao longe. Cada evento tem lugar, hora e dia; as variações saem de um saco sorteado, então nenhuma volta antes de todas tocarem.
+```js
+import { criaRua } from './rua-eventos.js';
+const rua = criaRua(som, { semente: 7 }); await rua.prepara(hora, dia);
+rua.quadro(dt, { x, z }, { hora, dia, chuva });   // antes do quadro do escuta.js
+```
+`fora: ['aviao']` desliga um evento; `ritmo: 2` deixa a rua duas vezes mais calma. `rua.est.diario` lista hora, evento, arquivo e posição.
+Pneu no asfalto seco (`pneu-asfalto`) entrou dentro de `som.motor`: sobe com `vx` e `vz`. `pneu: false` desliga.

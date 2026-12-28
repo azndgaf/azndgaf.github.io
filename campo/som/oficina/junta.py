@@ -6,6 +6,9 @@ FS={}
 for l in open(R+'fonte/FREESOUND.txt'):
     p=[a.strip() for a in l.split('|')];t=html.unescape(html.unescape(re.sub('<title>Freesound - ','',p[1])))
     if 'zero/1.0' in p[2]:n,a=t.rsplit(' by ',1);FS[p[0]]=(n,a)
+for l in open(R+'fonte/FREESOUND-OGG.txt'):
+    p=[a.strip() for a in l.split(' | ')]
+    if p[-1]=='CC0':n,a=p[1].rsplit(' by ',1);FS.setdefault(p[0],(n,a))
 import openpyxl
 W={str(r[0]):str(r[5]) for r in list(openpyxl.load_workbook('/home/claude/ffsl/sheet.xlsx').active.iter_rows(values_only=True))[1:] if r[0]}
 FFA='Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney';FFP='https://github.com/buddingmonkey/FreeFirearmsSFXLibrary'

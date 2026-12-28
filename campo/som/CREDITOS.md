@@ -201,6 +201,7 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `pneu/pneu-agua.mp3` | [Car Interior, Driving on Highway, Wet Pavement, with Slow Acceleration at Beginning and Ab](https://freesound.org/s/795866/) (795866) | bmacphail | Freesound |
 | `pneu/pneu-areia.mp3` | [tire_rolling_1.wav](https://freesound.org/s/390798/) (390798) | mhad | Freesound |
 | `pneu/pneu-arrasto.mp3` | [Car peels off](https://freesound.org/s/271337/) (271337); [AE0091 Volvo 740 GLE handbrake turn 02.flac](https://freesound.org/s/76805/) (76805) | therisingorder; audible-edge | Freesound |
+| `pneu/pneu-asfalto.mp3` | [car passing by.wav](https://freesound.org/s/441881/) (441881); [Car passing by.wav](https://freesound.org/s/343424/) (343424); [Single Car Passing By - City and Nature Ambience](https://freesound.org/s/877215/) (877215) | brunobegot; dankri2; tonu.muzic | Freesound |
 | `pneu/pneu-canto.mp3` | [Screeching Tires #1](https://bigsoundbank.com/detail-2368.html) (2368); [Screeching Tires #2](https://bigsoundbank.com/detail-2369.html) (2369); [Screeching Tires #3](https://bigsoundbank.com/detail-2370.html) (2370) | Joseph Sardin | BigSoundBank |
 | `pneu/pneu-chiado.mp3` | [Tire squeal](https://bigsoundbank.com/detail-0500.html) (500) | Joseph Sardin | BigSoundBank |
 | `pneu/pneu-molhado.mp3` | [AE0090 Volvo 740 GLE handbrake turn 01.flac](https://freesound.org/s/76804/) (76804); [AE0092 Volvo 740 GLE handbrake turn 03.flac](https://freesound.org/s/76806/) (76806) | audible-edge | Freesound |
@@ -436,25 +437,43 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `trovao/trovao-4.mp3` | [Thunder #4](https://bigsoundbank.com/detail-3115.html) (3115) | Joseph Sardin | BigSoundBank |
 | `trovao/trovao-5.mp3` | [Thunder #6](https://bigsoundbank.com/detail-3179.html) (3179) | Joseph Sardin | BigSoundBank |
 | `trovao/trovao-6.mp3` | [Thunder #7](https://bigsoundbank.com/detail-3180.html) (3180) | Joseph Sardin | BigSoundBank |
+| `sirene/apito-guarda-1.flac` | [São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil](https://freesound.org/s/640629/) (640629) | tferrino | Freesound |
 | `sirene/sirene-ambulancia.mp3` | [Whelen Yelp.wav](https://freesound.org/s/157866/) (157866) | Jefflix | Freesound |
 | `sirene/sirene-curta.mp3` | [Whelen Yelp.wav](https://freesound.org/s/157866/) (157866) | Jefflix | Freesound |
 | `sirene/sirene-uivo.mp3` | [Police siren](https://freesound.org/s/469411/) (469411) | sofialomba | Freesound |
+| `veiculo/aviao-1.mp3` | [Jet Plane 8](https://freesound.org/s/251966/) (251966) | clif_creates | Freesound |
+| `veiculo/aviao-2.mp3` | [airliner_approach_1.aif](https://freesound.org/s/51490/) (51490) | Heigh-hoo | Freesound |
 | `veiculo/carro-passa-1.mp3` | [Car passing 50km/h #3](https://bigsoundbank.com/detail-2987.html) (2987) | Joseph Sardin | BigSoundBank |
 | `veiculo/carro-passa-2.mp3` | [Car Passing 50km/h #12](https://bigsoundbank.com/detail-2996.html) (2996) | Joseph Sardin | BigSoundBank |
 | `veiculo/carro-passa-3.mp3` | [Cars: Passages](https://bigsoundbank.com/detail-0556.html) (556) | Joseph Sardin | BigSoundBank |
 | `veiculo/carro-passa-4.mp3` | [Cars: Passages](https://bigsoundbank.com/detail-0556.html) (556) | Joseph Sardin | BigSoundBank |
 | `veiculo/carro-passa-5.mp3` | [Cars: Passages](https://bigsoundbank.com/detail-0556.html) (556) | Joseph Sardin | BigSoundBank |
-| `veiculo/freio-a-ar.flac` | [Pneumatic brake released](https://bigsoundbank.com/detail-1490.html) (1490) | Joseph Sardin | BigSoundBank |
+| `veiculo/freio-a-ar-1.flac` | [bus coach ext pull up brake air release idle.wav](https://freesound.org/s/454420/) (454420) | kyles | Freesound |
+| `veiculo/freio-a-ar-2.flac` | [bus coach ext pull up brake air release idle.wav](https://freesound.org/s/454420/) (454420) | kyles | Freesound |
+| `veiculo/freio-a-ar-3.flac` | [bus coach ext pull up brake air release idle.wav](https://freesound.org/s/454420/) (454420) | kyles | Freesound |
+| `veiculo/freio-a-ar-4.flac` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
 | `veiculo/helicoptero-passa.mp3` | [Two helicopters flying](https://bigsoundbank.com/detail-0861.html) (861) | Joseph Sardin | BigSoundBank |
 | `veiculo/helicoptero-perto.mp3` | [Helicopter #2](https://bigsoundbank.com/detail-0264.html) (264) | Joseph Sardin | BigSoundBank |
 | `veiculo/metro-chega.mp3` | [Metro: Stopping and starting #2](https://bigsoundbank.com/detail-3041.html) (3041) | Joseph Sardin | BigSoundBank |
 | `veiculo/metro-dentro.mp3` | [Recent metro, interior](https://bigsoundbank.com/detail-3042.html) (3042) | Joseph Sardin | BigSoundBank |
 | `veiculo/metro-passa.mp3` | [Subway underpass #2](https://bigsoundbank.com/detail-3596.html) (3596) | Joseph Sardin | BigSoundBank |
 | `veiculo/metro-sai.mp3` | [Metro: Stopping and Leaving](https://bigsoundbank.com/detail-3043.html) (3043) | Joseph Sardin | BigSoundBank |
+| `veiculo/moto-corredor-1.mp3` | [scooters pass by slow and medium speed.flac](https://freesound.org/s/450702/) (450702) | kyles | Freesound |
+| `veiculo/moto-corredor-2.flac` | [PassingMotorCycles02.wav](https://freesound.org/s/3190/) (3190) | Pingel | Freesound |
+| `veiculo/moto-corredor-3.flac` | [PassingMotorCycles02.wav](https://freesound.org/s/3190/) (3190) | Pingel | Freesound |
+| `veiculo/moto-corredor-4.mp3` | [Motorcycle is passing by.wav](https://freesound.org/s/425170/) (425170) | Audeption | Freesound |
 | `veiculo/moto-passa-1.mp3` | [Motorcycle Passing By](https://freesound.org/s/536173/) (536173) | sebnx | Freesound |
 | `veiculo/moto-passa-2.mp3` | [Scooter Passage](https://bigsoundbank.com/detail-0533.html) (533) | Joseph Sardin | BigSoundBank |
 | `veiculo/moto-passa-3.mp3` | [2 motorcycle passing 90km/h](https://bigsoundbank.com/detail-0906.html) (906) | Joseph Sardin | BigSoundBank |
+| `veiculo/obra-rompedor-1.flac` | [Jack Hammer.wav](https://freesound.org/s/187920/) (187920) | Sailor55 | Freesound |
+| `veiculo/obra-rompedor-2.mp3` | [Jack Hammer.wav](https://freesound.org/s/187920/) (187920) | Sailor55 | Freesound |
+| `veiculo/obra-rompedor-3.mp3` | [Jackhammer.wav](https://freesound.org/s/323143/) (323143) | Michael-DB | Freesound |
+| `veiculo/obra-rompedor-4.mp3` | [Jackhammer.wav](https://freesound.org/s/323143/) (323143) | Michael-DB | Freesound |
+| `veiculo/obra-rompedor-5.mp3` | [Jackhammer.wav](https://freesound.org/s/323143/) (323143) | Michael-DB | Freesound |
+| `veiculo/obra-rompedor-6.mp3` | [Jackhammer.wav](https://freesound.org/s/323143/) (323143) | Michael-DB | Freesound |
 | `veiculo/onibus-chega.mp3` | [bus coach ext pull up brake air release idle.wav](https://freesound.org/s/454420/) (454420) | kyles | Freesound |
+| `veiculo/onibus-passa-1.mp3` | [bus.WAV](https://freesound.org/s/238965/) (238965) | Pixanaut | Freesound |
+| `veiculo/onibus-passa-2.mp3` | [bus.WAV](https://freesound.org/s/238965/) (238965) | Pixanaut | Freesound |
 | `veiculo/onibus-sai.mp3` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
 | `ambiente/augusta-noite.mp3` | [Atmosphere Bar #2](https://bigsoundbank.com/detail-0480.html) (480); [Pedestrian Place](https://bigsoundbank.com/detail-0526.html) (526); [City Night field recording](https://freesound.org/s/590763/) (590763) | Joseph Sardin; LeoGuimaray99 | BigSoundBank, Freesound |
 | `ambiente/centro-dia.mp3` | [City ambience.wav](https://freesound.org/s/106839/) (106839) | chimerical | Freesound |
@@ -462,6 +481,13 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `ambiente/mooca-dia.mp3` | [Aubervilliers Street](https://bigsoundbank.com/detail-2722.html) (2722) | Joseph Sardin | BigSoundBank |
 | `ambiente/multidao.mp3` | [Pedestrian Place](https://bigsoundbank.com/detail-0526.html) (526); [Outdoor Market #1](https://bigsoundbank.com/detail-2728.html) (2728) | Joseph Sardin | BigSoundBank |
 | `ambiente/parque-folhas.mp3` | [Forest, Wind in the Trees](https://bigsoundbank.com/detail-0904.html) (904) | Joseph Sardin | BigSoundBank |
+| `ambiente/passarinho-1.flac` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
+| `ambiente/passarinho-2.flac` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
+| `ambiente/passarinho-3.flac` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
+| `ambiente/passarinho-4.flac` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
+| `ambiente/passarinho-5.flac` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
+| `ambiente/passarinho-6.flac` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
+| `ambiente/passarinho-7.flac` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
 | `ambiente/paulista-dia.mp3` | [Street Ambience in São Paulo, Brazil](https://freesound.org/s/255142/) (255142) | missionariojose | Freesound |
 | `ambiente/paulista-domingo.mp3` | [Pedestrian Place](https://bigsoundbank.com/detail-0526.html) (526); [Outdoor Market #1](https://bigsoundbank.com/detail-2728.html) (2728); [Parisian park, children's games](https://bigsoundbank.com/detail-1082.html) (1082); [Street Ambience in São Paulo, Brazil](https://freesound.org/s/255142/) (255142) | Joseph Sardin; missionariojose | BigSoundBank, Freesound |
 | `ambiente/paulista-noite.mp3` | [City Night field recording](https://freesound.org/s/590763/) (590763) | LeoGuimaray99 | Freesound |

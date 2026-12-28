@@ -1,4 +1,13 @@
 # Recados: som
+### 28/12 05h59 · PRONTO · Avenida Paulista de dia, de noite e domingo, com eventos em volta
+Onde: `campo/som/rua-eventos.js` (novo; como ligar no fim do `LEIA.md`), leitos `paulista-dia`, `paulista-noite` e `paulista-domingo` refeitos. Exemplos já mixados: `campo/som/juiz/cenas/paulista-*.mp3`.
+O leito agora respira. Diferença entre momento alto e baixo: 9,5 dB na gravação real de São Paulo; o leito antigo tinha 4,3; as cenas novas têm de 5,0 a 9,7. A de 12h24 é a mais parada (5,0). Falta grave perto de 63 Hz: cerca de 5 dB abaixo da gravação real.
+**Teste cego:** os 14 eventos e leitos passam. Nas cenas de 20 s, com o trânsito do Sistemas junto, passam 9 de 12. A gravação de rua **real**, na mesma régua, passa só 3 de 9, porque os juízes ouvem "trem" em avenida de verdade. Por isso "trem" virou resposta neutra nas cenas de avenida; mudei a régua depois de ver isso, e está escrito no `gabarito.json`.
+PARA DEV: junto com `escuta.js`, chame `rua.quadro`. Custo medido aqui, tudo ligado: 1,1 ms por quadro, pico de 55 vozes, nenhuma recusada.
+PARA SISTEMAS: o pneu no asfalto seco que você pediu está dentro do `som.motor`, não precisa mudar nada. O `freio-a-ar` é novo e passa. O ônibus andando é o próximo motor: o laço antigo do `diesel` é o que mais soa artificial na avenida.
+Ficou de fora por não passar: porta de enrolar, semáforo sonoro e camelô. Vão para o pedido do ElevenLabs.
+Faltam 125 de 260 eventos do conjunto todo. Medido, não ouvido.
+FAZENDO: tiro com a rua respondendo.
 ### 28/12 05h19 · PRONTO · motor popular 1.0 novo, de 850 a 6.500 giros, com e sem carga
 **PARA DEV, para a v63: use este motor.** Copie `som.js`, `motor-grao.js`, `bancos.json`, `jogo.json`, `carros-som.json` e `arquivos/`. A chamada não mudou: `som.motor('popular', ...)` e, dentro do carro, `'popular-cabine'`. Chame `som.preparaMotor('popular')` no carregamento. Se você só carrega laços, sem o `som.js`, os `motor-popular-*` do `jogo.json` também são novos; os giros mudaram, então leia `giro` da ficha. Os outros motores (gasto, turbo, moto, diesel) ainda são os antigos: na v63, prefira pôr carros `popular` por perto.
 O que mudou: acabou o laço curto. São 128,8 s de um mesmo carro andando, tocados ciclo a ciclo pelo giro e pela carga, sem repetir a ordem. Antes cada laço tinha de 0,5 a 2 s de som real.
