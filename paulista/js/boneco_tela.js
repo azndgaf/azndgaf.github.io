@@ -2,9 +2,9 @@
 // Etapa 1 do recado CD: boneco solto (sem músculos), para conferir que o esqueleto está certo, cai como gente e não explode.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { glb } from './assets.js?v=60';
+import { glb } from './assets.js?v=61';
 import initJolt from 'jolt-physics';
-import { Mundo, testes, PECAS, AJUSTE, qMul, qInv, qGira } from './boneco.js?v=60';
+import { Mundo, testes, PECAS, AJUSTE, qMul, qInv, qGira } from './boneco.js?v=61';
 
 const DIR = 'assets/pessoas/';
 // qual osso do avatar acompanha cada peça física

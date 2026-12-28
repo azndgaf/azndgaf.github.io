@@ -1,7 +1,7 @@
 // Sombra do sol em duas cascatas (perto: 110 m de lado; longe: 520 m), só com o mundo parado.
 // Os mapas ficam guardados e só são redesenhados quando a câmera anda alguns metros ou o sol muda: no quadro comum o custo é só a leitura.
 // Carros e pessoas não entram nos mapas (custaria desenhar tudo de novo): o carro tem sombra calculada no chão e a pessoa tem sombra de contato.
-import { THREE, U } from './shared.js?v=60';
+import { THREE, U } from './shared.js?v=61';
 
 const TAM = 2048, R_PERTO = 55, R_LONGE = 260, DIST = 300;
 const FORA = new Set(['ceu', 'halos', 'chuva', 'folhas', 'pedestres', 'carros']);

@@ -1,21 +1,21 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=60';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=60';
-import { makeEnv, MODES } from './env.js?v=60';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=60';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=60';
-import { makeGround } from './ground.js?v=60';
-import { makeAtmosphere } from './atmos.js?v=60';
-import { makeLife } from './life.js?v=60';
-import { fazMotoristas } from './motoristas.js?v=60';
-import { fazVozes } from './vozes.js?v=60';
-import { fazCorpo } from './corpo.js?v=60';
-import { livre as raioLivre, braco, PE } from './camera3.js?v=60';
-import * as ABRE from './abertura.js?v=60';
-import { fazDica } from './dica.js?v=60';
-import { fazDialogo } from './dialogo.js?v=60';
-import { fazDirigir } from './dirigir.js?v=60';
-import { montaRua } from './som_carro.js?v=60';
+import { makeSunShadow } from './shadow.js?v=61';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=61';
+import { makeEnv, MODES } from './env.js?v=61';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=61';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=61';
+import { makeGround } from './ground.js?v=61';
+import { makeAtmosphere } from './atmos.js?v=61';
+import { makeLife } from './life.js?v=61';
+import { fazMotoristas } from './motoristas.js?v=61';
+import { fazVozes } from './vozes.js?v=61';
+import { fazCorpo } from './corpo.js?v=61';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=61';
+import * as ABRE from './abertura.js?v=61';
+import { fazDica } from './dica.js?v=61';
+import { fazDialogo } from './dialogo.js?v=61';
+import { fazDirigir } from './dirigir.js?v=61';
+import { montaRua } from './som_carro.js?v=61';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -87,8 +87,8 @@ const fx = new ShaderPass({
       // nitidez: realça a diferença para os quatro vizinhos, sem passar do mais claro nem do mais escuro deles
       vec2 px = 1./uRes; vec3 a = texture2D(tDiffuse,uv+vec2(px.x,0.)).rgb, b = texture2D(tDiffuse,uv-vec2(px.x,0.)).rgb, c2 = texture2D(tDiffuse,uv+vec2(0.,px.y)).rgb, d2 = texture2D(tDiffuse,uv-vec2(0.,px.y)).rgb;
       col = clamp(col + (col*4.-a-b-c2-d2)*uSharp, min(col,min(min(a,b),min(c2,d2))), max(col,max(max(a,b),max(c2,d2))));
-      // desfoque de movimento sutil (só no drone em velocidade)
-      vec2 mb = uBlur*(.3+2.*r2);
+      // borrão de movimento da câmera, só quando ligado nas opções
+      vec2 mb = uBlur;
       if(dot(mb,mb) > 1e-7) col = (col + texture2D(tDiffuse,uv+mb).rgb + texture2D(tDiffuse,uv-mb).rgb + texture2D(tDiffuse,uv+mb*.5).rgb + texture2D(tDiffuse,uv-mb*.5).rgb)*.2;
       float l = dot(col, vec3(.2126,.7152,.0722));
       col = mix(col*vec3(.9,1.,1.1), col*vec3(1.03,.995,.98), smoothstep(.04,.7,l));   // sombras frias, luzes quase neutras
@@ -124,7 +124,7 @@ const PLACA = (() => { let nome = ''; try { const gl = renderer.getContext(), e 
   return { nome, curto, tipo, integrada: tipo === 'integrada' }; })();
 const META = PLACA.integrada ? { gpuPesado: 31, gpuFolgado: 24, gpuAlvo: 26, fpsPesado: 27, fpsFolgado: 40, teto: 'med', resMax: .8, texto: 'meta: 30 quadros estáveis em Média, resolução até 80%' }
   : { gpuPesado: 15.5, gpuFolgado: 11, gpuAlvo: 12.5, fpsPesado: 52, fpsFolgado: 58.5, teto: 'ultra', resMax: 1, texto: 'meta: GPU até 12 ms no Ultra' };
-window.__placa = PLACA;
+window.__placa = PLACA; const RES_MIN = PLACA.integrada ? .6 : .78;      // piso da resolução automática: abaixo disso a imagem embaça mais do que a troca de qualidade
 let quality = touch ? 'low' : META.teto, resScale = META.resMax, manualQ = false, fixedRes = null;
 const QNAME = { low: 'Baixa', med: 'Média', ultra: 'Ultra' };
 function resize(){
@@ -453,7 +453,9 @@ function update(dt, t){
   ledC.setRGB(.25 + .2 * Math.sin(t * .5), .22 + .12 * Math.sin(t * .37 + 2), .5 + .25 * Math.sin(t * .29 + 4)); U.led.value.copy(ledC).multiplyScalar(.55 * U.lampOn.value);   // o telão da FIESP só acende quando os postes acendem
   GU.uTime.value = t; GU.uCam.value.copy(camera.position); GU.uFlash.value = U.flash.value;
   fx.uniforms.uTime.value = t;
-  const sp = fly ? vel.length() : 0; fx.uniforms.uBlur.value.set(clamp(-yawRate * .004 - side * .00006, -.012, .012), 0).multiplyScalar(sp > 14 || Math.abs(yawRate) > .8 ? 1 : 0);
+  const sp = fly ? vel.length() : 0; 
+  // borrão de movimento: desligado, a não ser que o jogador peça. Em 15%, o rastro tem 15% do que a câmera girou neste quadro
+  { let dy = yaw - borrao.y; dy -= Math.round(dy / 6.28318) * 6.28318; const vf = camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect), k = borrao.f * .5; if (k && !dirigir.dirigindo) fx.uniforms.uBlur.value.set(clamp(dy / hf * k, -.012, .012), clamp((pitch - borrao.p) / vf * k, -.012, .012)); else fx.uniforms.uBlur.value.set(0, 0); borrao.y = yaw; borrao.p = pitch; }
   const a0 = performance.now(); JAN.segue(camera.position.x); atualizaBlocos(camera.position.x); life.update(dt, t, camera); const a1 = performance.now(); desenhaPensa(); atmos.update(camera); sombra.update(camera); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
   tp.vida += (a1 - a0 - tp.vida) * .1; tp.sombra += (a2 - a1 - tp.sombra) * .1;
 }
@@ -464,12 +466,13 @@ let last = 0, hudT = 0, acc = 0, nfr = 0, good = 0, fpsShown = 0, modeTxt = 'A p
 let resolvePronto; const PRONTO = new Promise((ok) => { resolvePronto = ok; });
 /* ---------- medição: tempo de quadro, tempo de GPU, painel de depuração e benchmark ---------- */
 const gl = renderer.getContext(), tq = gl.getExtension && gl.getExtension('EXT_disjoint_timer_query_webgl2');
-let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto = false; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, cpu: null, lost: false }, desligadas = [];
+let gpuPula = 0, pesou = 0, debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto = false; const gpuPend = [], frameMs = [], bench = { on: false, dts: null, gpu: null, cpu: null, lost: false }, desligadas = [];
 // diagnóstico: desliga uma parte da cena ou do pós-processamento para medir quanto ela custa (?sem=a,b ou Shift+B)
 const PARTES = ['reflexo', 'bloom', 'efeitos', 'aa', 'pos', 'chuva', 'halos', 'ceu', 'folhas', 'troncos', 'fachadas', 'carros', 'pedestres'];
 // passada do reflexo do chão: os avatares completos não entram (ficam na camada 1); no lugar vai a versão mais leve de cada um
 const mirrorBase = ground.onBeforeRender;
-const mirrorRender = function (r, sc, cam){ const pp = life.people, cc = life.cars, t0 = performance.now(); if (pp) pp.reflexo(true); if (cc) cc.reflexo(true); if (corpo) corpo.reflexo(true); try { mirrorBase.call(this, r, sc, cam); } finally { if (pp) pp.reflexo(false); if (cc) cc.reflexo(false); if (corpo) corpo.reflexo(false); tReflQ = performance.now() - t0; } };
+// abaixo de 6% de água o reflexo quase não aparece no asfalto e custava um terço do quadro: some aos poucos entre 14% e 6% e deixa de ser desenhado
+const mirrorRender = function (r, sc, cam){ const esp = clamp((U.wet.value - .06) / .08, 0, 1); GU.uEspelho.value = esp; if (esp <= .002){ tReflQ = 0; return; } const pp = life.people, cc = life.cars, t0 = performance.now(); if (pp) pp.reflexo(true); if (cc) cc.reflexo(true); if (corpo) corpo.reflexo(true); try { mirrorBase.call(this, r, sc, cam); } finally { if (pp) pp.reflexo(false); if (cc) cc.reflexo(false); if (corpo) corpo.reflexo(false); tReflQ = performance.now() - t0; } };
 ground.onBeforeRender = mirrorRender;
 function parte(nome, ligada){
   const i = desligadas.indexOf(nome); if (ligada && i >= 0) desligadas.splice(i, 1); else if (!ligada && i < 0) desligadas.push(nome);
@@ -480,13 +483,16 @@ function parte(nome, ligada){
   else if (nome === 'pos') direto = !ligada;
   else scene.traverse((o) => { if (o.userData.part === nome){ if (!ligada){ if (o.userData.mask === undefined) o.userData.mask = o.layers.mask; o.layers.mask = 0; } else if (o.userData.mask !== undefined){ o.layers.mask = o.userData.mask; delete o.userData.mask; } } });
 }
+window.__parte = parte;
+const borrao = { f: 0, y: 0, p: 0 }; try { if (localStorage.getItem('paulista-borrao') === '15') borrao.f = .15; } catch (e) { /* tudo bem */ } window.__borrao = borrao; window.__fx = fx; window.__gira = (v) => { yaw += v; };
+{ const b = $('borrao'), ve = () => { b.textContent = borrao.f ? 'Borrão 15%' : 'Sem borrão'; b.setAttribute('aria-pressed', String(!!borrao.f)); }; b.addEventListener('click', () => { borrao.f = borrao.f ? 0 : .15; try { localStorage.setItem('paulista-borrao', borrao.f ? '15' : '0'); } catch (e) { /* tudo bem */ } ve(); b.blur(); }); ve(); }
 async function medir(ms){ bench.dts = []; bench.gpu = []; bench.cpu = []; await wait(ms); const d = bench.dts.sort((a, b) => a - b), g = bench.gpu, c = bench.cpu; bench.dts = bench.gpu = bench.cpu = null;
   const sum = d.reduce((a, b) => a + b, 0) || 1, avg = (v) => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
   return { fps: d.length / sum, min: 1 / (d[Math.min(d.length - 1, Math.floor(d.length * .99))] || 1), med: (d[Math.floor(d.length / 2)] || 0) * 1000, gpu: avg(g), cpu: avg(c) }; }
 async function runDiag(){
   if (bench.on || STILL) return; if (!entered) $('go').click();
-  const saved = { manualQ, resScale, fixedRes, p: P.toArray(), yaw, pitch, fly }, rows = [], el = $('bench'), f = (v, n = 1) => v === null ? '   —' : v.toFixed(n).padStart(6);
-  bench.on = true; bench.lost = false; fixedRes = 1; manualQ = true; resScale = 1; resize(); el.style.display = 'block';
+  const saved = { manualQ, resScale, fixedRes, p: P.toArray(), yaw, pitch, fly }, rows = [], el = $('bench'), quem = (r) => !r.gpu ? 'este navegador não mede a placa' : r.gpu > r.med * .8 ? 'quem segura é a PLACA DE VÍDEO' : r.cpu > r.med * .8 ? 'quem segura é o PROCESSADOR' : 'o quadro sobra: quem segura é o navegador, o monitor ou o sistema (aba, economia de energia, outra janela)', f = (v, n = 1) => v === null ? '   —' : v.toFixed(n).padStart(6);
+  el.style.display = 'block'; el.style.pointerEvents = 'auto'; el.style.userSelect = 'text'; el.textContent = 'Medindo o jogo como ele está, por 5 segundos. Não troque de aba.'; bench.on = true; const antes = { ...(await medir(5000)), q: QNAME[quality], res: Math.round(resScale * 100) }; bench.lost = false; fixedRes = 1; manualQ = true; resScale = 1; resize(); el.style.display = 'block';
   for (const pt of ['masp', 'trianon']){
     goTo(pt);
     // a linha "(imagem em 30%)" não desliga nada: desenha tudo igual com menos pontos. Se o envio do desenho cair junto, ele estava esperando a placa de vídeo, e não fazendo conta
@@ -498,22 +504,25 @@ async function runDiag(){
       rows.push({ ponto: pt, sem: nome, ...r });
     }
   }
-  window.__diag = { rows, placa: PLACA.nome, tipoDePlaca: PLACA.tipo, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, preset: quality, focoPerdido: bench.lost };
+  window.__diag = { rows, antes, placa: PLACA.nome, tipoDePlaca: PLACA.tipo, janela: [innerWidth, innerHeight], dpr: devicePixelRatio, preset: quality, focoPerdido: bench.lost };
   manualQ = saved.manualQ; fixedRes = saved.fixedRes; resScale = saved.resScale; P.fromArray(saved.p); yaw = lastYaw = saved.yaw; pitch = saved.pitch; fly = saved.fly; resize(); bench.on = false;
   const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
   const lines = [`DIAGNÓSTICO · placa ${PLACA.curto} (${PLACA.tipo}) · preset ${QNAME[quality]} · imagem ${sz.x}×${sz.y} · janela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio}`,
     bench.lost ? 'ATENÇÃO: a aba perdeu o foco durante o teste. Estes números NÃO valem.' : 'Aba em foco durante todo o teste. Cada linha desliga UMA parte; quanto mais o tempo cai, mais ela custa.',
+    `Como estava: ${antes.q}, imagem a ${antes.res}%, ${antes.fps.toFixed(0)} fps, quadro ${antes.med.toFixed(1)} ms, placa ${antes.gpu ? antes.gpu.toFixed(1) : '?'} ms, processador ${antes.cpu ? antes.cpu.toFixed(1) : '?'} ms: ${quem(antes)}.`,
+    ...['masp', 'trianon'].map((p) => { const L = rows.filter((r) => r.ponto === p), t = L[0], g = t.gpu ? 'gpu' : 'med'; return `Mais pesados em ${p}: ` + L.slice(2).map((r) => [r.sem, t[g] - r[g]]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => n + ' ' + v.toFixed(1) + ' ms').join(', '); }),
+    `Tempo: ${env.mode}, chão molhado ${Math.round(U.wet.value * 100)}%, versão ${window.__VERSAO__}.`,
     'ponto    sem              fps   intervalo ms   GPU ms   CPU ms'];
   for (const r of rows) lines.push(`${r.ponto.padEnd(8)} ${r.sem.padEnd(14)} ${f(r.fps)}   ${f(r.med)}       ${f(r.gpu)}   ${f(r.cpu)}`);
   lines.push('pos = todo o pós-processamento; efeitos = último passe (gotas, nitidez, cor). Os mesmos números ficam em window.__diag.');
   el.textContent = lines.join('\n');
 }
-function gpuBegin(){ if (!tq || gpuQ || !(debugOn || bench.on) || gpuPend.length > 8) return; gpuQ = gl.createQuery(); gl.beginQuery(tq.TIME_ELAPSED_EXT, gpuQ); }
+function gpuBegin(){ if (!tq || gpuQ || gpuPend.length > 8 || (!(debugOn || bench.on) && ++gpuPula % 6)) return; gpuQ = gl.createQuery(); gl.beginQuery(tq.TIME_ELAPSED_EXT, gpuQ); }
 function gpuEnd(){
   if (gpuQ){ gl.endQuery(tq.TIME_ELAPSED_EXT); gpuPend.push(gpuQ); gpuQ = null; }
   while (gpuPend.length && gl.getQueryParameter(gpuPend[0], gl.QUERY_RESULT_AVAILABLE)){
     const q = gpuPend.shift(), bad = gl.getParameter(tq.GPU_DISJOINT_EXT), ms = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(q);
-    if (!bad && ms > 0){ gpuAvg = gpuAvg === null ? ms : gpuAvg + (ms - gpuAvg) * .08; if (bench.gpu) bench.gpu.push(ms); }
+    if (!bad && ms > 0){ gpuAvg = gpuAvg === null ? ms : gpuAvg + (ms - gpuAvg) * (debugOn || bench.on ? .08 : .2); if (bench.gpu) bench.gpu.push(ms); }
   }
 }
 function setDebug(on){ debugOn = on; $('dbg').style.display = on ? 'block' : 'none'; }
@@ -627,10 +636,12 @@ function loop(now){
     { const sm = frameMs.slice().sort((a, b) => a - b), med = sm[Math.floor(sm.length / 2)] || 0; limiteExt = med > 31 && med < 36 && (gpuAvg ?? 0) + cpuUpd + cpuDraw < 22; }
     if (entered && !STILL && !bench.on && !document.hidden && fixedRes === null){
       // com medição de GPU, quem decide é o tempo da placa de vídeo (meta: 12 ms). Sem ela, o fps, e nunca quando o limite é externo
-      const pesado = gpuAvg !== null ? gpuAvg > META.gpuPesado : (fps < META.fpsPesado && seen && !limiteExt), folgado = gpuAvg !== null ? gpuAvg < META.gpuFolgado : fps > META.fpsFolgado, resTeto = manualQ ? 1 : META.resMax;
-      if (pesado && calmo){
-        good = 0;
-        if (resScale > .6){ resScale = Math.max(.6, resScale * (gpuAvg !== null ? clamp(Math.sqrt((META.gpuAlvo + .5) / gpuAvg), .8, .95) : .88)); resize(); }
+      // quadro lento por causa do processador não melhora com menos pontos na tela: só embaça. Então a imagem só cai quando é a placa que está lenta, por duas medições seguidas e com a aba na frente
+      const pesado = seen && (gpuAvg !== null ? gpuAvg > META.gpuPesado : (fps < META.fpsPesado && !limiteExt && cpuUpd + cpuDraw < 550 / fps)), folgado = gpuAvg !== null ? gpuAvg < META.gpuFolgado : fps > META.fpsFolgado, resTeto = manualQ ? 1 : (gpuAvg !== null && gpuAvg < 6.5 && !PLACA.integrada && quality === 'ultra' && renderer.getPixelRatio() < (devicePixelRatio || 1) - .01) ? 1.25 : Math.max(META.resMax, resScale);      // placa muito livre em tela densa: mais pontos, imagem mais nítida
+      pesou = pesado ? pesou + 1 : 0;
+      if (pesou >= 2 && calmo){
+        good = pesou = 0;
+        if (resScale > RES_MIN){ resScale = Math.max(RES_MIN, resScale * (gpuAvg !== null ? clamp(Math.sqrt((META.gpuAlvo + .5) / gpuAvg), .8, .95) : .88)); resize(); }
         else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = META.resMax; resize(); toast(`Placa de vídeo no limite: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
       } else if (folgado && ++good >= 2){
         // sobe de uma vez o quanto a folga permite (o custo cresce com o número de pontos, então o passo é a raiz da folga), até 30% por vez
@@ -721,7 +732,7 @@ function start(d){
   if (Q.get('debug') === '1') setDebug(true);
   if ((Q.get('entrar') === '1' || Q.get('bench') === '1' || Q.get('teste')) && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }
   if (Q.get('bench') === '1' && !STILL) setTimeout(runBench, 2500);
-  if (Q.get('diag') === '1' && !STILL) setTimeout(runDiag, 2500);
+  if ((Q.get('diag') === '1' || Q.get('teste') === 'peso') && !STILL) PRONTO.then(() => setTimeout(runDiag, 6000));
   life.horaCena = () => env.horaCena(); life.temperatura = () => env.temperatura();
   // ordem da carga: cenário primeiro; as pessoas só começam a baixar depois dele (no teste parado, na hora)
   life.carsReady.then(() => { if (window.__carga) window.__carga('carros', 1, 1); });

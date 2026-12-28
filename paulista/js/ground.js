@@ -1,8 +1,8 @@
 // O chão molhado: reflexo plano da cena, distorcido pela rugosidade, com calçadas e canteiro elevados.
-import { THREE, L, MUNDO, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=60';
+import { THREE, L, MUNDO, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=61';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { pbr, tex } from './assets.js?v=60';
+import { pbr, tex } from './assets.js?v=61';
 
 export const NCARS = 40;
 const NST = STREETS.length;
@@ -11,7 +11,7 @@ const FRAG = /* glsl */`#define NCARS ${NCARS}
 #define NST ${NST}
 #define NXS ${XS.length}
 uniform vec3 color; uniform sampler2D tDiffuse; varying vec4 vUv; varying vec3 vW; varying float vNy;
-uniform float uTime, uFlash, uWet, uRain; uniform vec3 uCam; uniform vec4 uCars[NCARS]; uniform int uCarCount, uTaps;
+uniform float uTime, uFlash, uWet, uRain; uniform vec3 uCam; uniform vec4 uCars[NCARS]; uniform int uCarCount, uTaps; uniform float uEspelho;
 uniform vec3 uSt[NST]; uniform float uXs[NXS];
 uniform sampler2D tAsf, tAsfN, tAsfA, tCon, tConN, tConA, tCob, tCobN, tCobA, tPark; uniform float uTex;
 ${NOISE} ${LAMP} ${LEDG} ${FOGU}
@@ -172,12 +172,13 @@ void main(){
   vec2 uv = vUv.xy/vUv.w + micro*wr*.03 + rip*.014 + N.xz*(.03*(1.-pud)*uTex);      // o grão do asfalto quebra o reflexo, como no asfalto molhado de verdade
   float jit = hash21(gl_FragCoord.xy + fract(uTime)*91.);
   float spread = wr*.1;
-  vec3 refl = vec3(0.); float ws = 0.;
+  vec3 refl = uFogColor; float ws = 0.;      // no seco o asfalto só pega a claridade do horizonte
+  if(uEspelho > .002){ refl = vec3(0.);
   for(int i=0;i<12;i++){ if(i>=uTaps) break;
     float o = (float(i)+jit)/float(uTaps)*2.-1.; float w = exp(-o*o*2.4);
     refl += texture2D(tDiffuse, uv + vec2(o*spread*.1, o*spread)).rgb*w; ws += w;
   }
-  refl /= ws;
+  refl = mix(uFogColor, refl/ws, uEspelho); }
   float fres = mix(.1, 1., pow(1.-cosT, 3.));
   float rs = fres*mix(.55, 1., pud)*rk*(1.-.6*occ)*mix(.1,1.,uWet);
   alb *= mix(1.25, mix(.7, .42, pud), uWet);
@@ -192,7 +193,7 @@ export function makeGround(scene){
       uniforms: {
         color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null },
         uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uWet: U.wet, uRain: U.rain, ...ENVU(),
-        uCars: { value: Array.from({ length: NCARS }, () => new THREE.Vector4()) }, uCarCount: { value: NCARS }, uTaps: { value: 8 }, uFlash: { value: 0 },
+        uCars: { value: Array.from({ length: NCARS }, () => new THREE.Vector4()) }, uCarCount: { value: NCARS }, uTaps: { value: 8 }, uEspelho: { value: 1 }, uFlash: { value: 0 },
         uLed: { value: new THREE.Color() },
         uSt: { value: STREETS.map(([x, hw, sd]) => new THREE.Vector3(x, hw, sd)) }, uXs: { value: XS },
       },
