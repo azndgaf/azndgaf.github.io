@@ -43,6 +43,7 @@ const T = [
   ['rua/missao.js', 'a tela espera a algema', 'function pinta(){ const cheia = TIT[C.fase],', () => 'function pinta(){ const cheia = globalThis.__tomar && globalThis.__tomar.algema ? null : TIT[C.fase],', '__tomar.algema'],
   ['rua/missao.js', 'começo da cena', "if (a.tipo === 'tomando'){ vaga = R.vagaDe(a.carro);", (m) => m + ' if (vaga && globalThis.__tomar) globalThis.__tomar.comeca(vaga, { cena: a.clipe, reacao: a.reacao, vit: a.vit, regra: true });'],
   ['rua/ciclo.js', 'quem dirigia', 'dura: e.t, carro: c.id,', (m) => m + ' vit: vit ? vit.id : 0,'],
+  ['rua/ciclo.js', 'a detenção espera a algema', '|| fase === \'morto\'){ if ((tf -= dt) <= 0){', (m) => m.replace('(tf -= dt)', '!(globalThis.__tomar && globalThis.__tomar.algema) && (tf -= dt)'), '__tomar.algema'],
   ['rua/ciclo.js', 'a cena fecha com a animação', '(cena.tf -= dt) <= 0', (m) => m + ' && !(globalThis.__tomar && globalThis.__tomar.segura)'],
 ];
 // quem já tinha a primeira versão ligada

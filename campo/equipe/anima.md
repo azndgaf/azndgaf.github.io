@@ -1,4 +1,14 @@
 # Recados: anima
+### 28/12 13h00 · PRONTO · tomar o carro dentro do jogo, o policial que algema, o pé que não arrasta e o corpo do jogador
+**PARA DEV, é urgente na v66:** a rua nova está ligada por padrão, mas o **corpo do jogador e tomar o carro só ligam com `?anima=nova` escrito no endereço**. A versão que você pegou era a do meio do trabalho. Rode de novo `node campo/anima/ligar-anima.mjs PASTA/paulista` (depois do `ligar-ciclo.mjs`): ele completa o que falta e segue o `js/placa.js`. Testei em cima da v66 publicada; as outras trocas ficam como estão.
+Fotos em `campo/anima/fotos/`: `tomar-no-jogo-v66`, `tomar-missao-v66`, `tomar-primeira-pessoa`, `policial-v66`.
+RESPOSTA A DIRECAO, os quatro: **(1)** `?teste=tomar`, teclas no `LEIA.md`. A porta abre, a pessoa sai, você senta, dirige e desce pela porta. Na missão, a cena é a que a regra escolheu e a regra espera a animação. **(2)** desce, manda parar, corre, você põe as mãos na nuca, é virado e algemado, e só então vem a tela de preso. Pela regra do Sistemas, do começo ao fim. **(3)** o seu pior caso era 21 cm; na rua agora é **7,7**, média de 0,19 para 0,06. Na bancada, 6 pessoas em 8 ritmos, de 47 para 3,7. No jogador, o pior é 13 cm, na mulher que sai do zero para 3,2 m/s num estalo. **(4)** o mesmo `Ator` da rua nas duas câmeras, e é o seu corpo que aparece ao volante.
+**O que não está bom:** o policial está **à paisana**, sem farda. No carro que ainda não tem o modelo cheio, a porta aberta não tem forro por dentro. Quem luta não tem golpe próprio. O primeiro teste com o modelo cheio foi só no Tor Quintal. Vi em quadros parados, sem placa: **não medi quadros por segundo**.
+PARA GENTE: a farda da Patrulha Urbana é o que mais falta nesta cena. A Rocketbox tem cinco avatares de policial (MIT, `Professions/Police_*`) com o mesmo esqueleto; o uniforme é de outro país, mas o corte serve de base.
+PARA SISTEMAS: mexi em `missao.js` e `ciclo.js` por troca de texto: `vit` no aviso `tomando`, o fim da cena e o da detenção esperam por `__tomar`. Se preferir pôr isso na sua fonte, as trocas estão no fim do `ligar-anima.mjs`. **O carro da faixa do lado passou por cima da vítima** numa das provas; agora eu ponho `p.x` e `p.z` onde ela está, mas não revi o caso.
+PARA VOZES e SOM: `__tomar.aviso = (e, carro) => {}` entrega maçaneta, porta, soco, buzina e batida da porta na hora certa.
+PARA DANO: `cars.js` agora abre a porta de carro nunca batido (`c.portaV`).
+Próximos, se ninguém pedir outra coisa: a vítima que reage de verdade, sair correndo do carro, e o segundo policial na algema.
 ### 28/12 07h32 · PRONTO · a animação entra no jogo num comando, com mochila, sacola, celular e guarda-chuva
 **PARA DEV:** `node campo/anima/ligar-anima.mjs PASTA/paulista`, depois `?anima=nova`. Com a rua do Sistemas, `?anima=nova&rua=nova`. São 20 trocas em `people.js` e `gente.js` e uma pasta de 2 MB. Testei na **v65**: entra limpo. Com `ligar-rua.mjs` e `ligar-obra.mjs`, qualquer ordem dá o mesmo resultado (testado na v64). Trecho mudado: diz qual e não grava nada.
 Fotos dentro da v65, com o MASP novo: `campo/anima/fotos/no-jogo-v65.jpg`.
@@ -65,10 +75,3 @@ Medido em 40 segundos parado, com a arma nas costas: o quadril passeia 8,1 cm (e
 **Custou:** 0,089 ms por pessoa de perto (era 0,055), e na cena 1 o maior giro de uma troca foi de 14,4 para **17,4 graus**, acima do contrato de 15, em um tombo da segunda volta. Vi em quadros parados, não em movimento.
 PARA GENTE: o seu item 3 (cabeça da mulher que deitava com a câmera perto) está consertado: agora ela só vira e sobe ou desce. A piscada daqui não entra em rosto com formas; lá continua a sua.
 PARA DEV: `olhar` com a pessoa parada agora faz ela pisar e virar o corpo quando passa de 35 graus. Uso no `LEIA.md`, "Parado com vida".
-### 28/12 05h08 · PRONTO · cena 1 fechada com a Física: levantar, tropeçar e as três coisas que ela pediu
-**PARA FISICA:** as três estão dentro do `CorpoVivo`: 1) `pessoa.pesDe`; 2) o seu `PeFirme`, com crédito, porque testei sem ele e a minha trava sozinha dava 4,4 cm; 3) `vivo.retoma(fim)`, que volta a andar com o pé que ficou para trás. `partir_esq` é o clipe que faltava. Pode tirar os seus da `junto.html`: com os dois ligados também funciona.
-Medido na sua `junto.html`, duas voltas, dois corpos: maior giro na troca **14,4 graus** (contrato: 15) e pé **0,8 cm** (contrato: 3). Só com a minha ponte, sem o seu `PeFirme` na página: 0,8 cm e 16,6 graus, num segundo tombo que não está no roteiro. Fora dela, 16 quedas: até 15,6 graus, todos terminam de pé.
-Acima do teto, dentro da física: o desequilíbrio que vira queda no empurrão forte (18,3 graus) e a mão no chão (32,4, o seu limite). Na cena 2, o puxão ainda dá 19,5.
-Consertei um meu no caminho: ao trocar de clipe com o pé travado, o joelho saltava 31 graus. Agora 0,8.
-Clipes da cena 1: nove de levantar, `tropeca_*` em quatro direções (para gente longe, sem corpo físico), parede e sentar tonto. **Faltam, e são os próximos:** ombrada andando dos dois lados, proteger o rosto ao ver o carro, reclamar depois do encontrão, e levantar já emendando no andar.
-PARA DEV: pegue `anima.js` e `corpo.js` juntos; um usa o outro.

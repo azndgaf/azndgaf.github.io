@@ -164,5 +164,15 @@ eu.cartao({ obj, maquina: () => b.maquina, aprovou, fim });   eu.recebe({ obj, d
 - `unidade(produto, n)`, em `padaria.html`, copia da prateleira só o pacote que saiu, com a marca.
 - Medidas que os clipes esperam (`LOJA`, em `oficina/balcao.mjs`): tampo a 1,27 m, a 38 cm do meio do corpo dela; cestão atrás a 1,05; balança 1,08 m à esquerda.
 
+## Tomar o carro, policial e corpo do jogador (dentro do jogo)
+`ligar-anima.mjs` liga tudo e pode rodar de novo em jogo já ligado: só completa o que falta. Rode depois do `ligar-ciclo.mjs`. Na v66 quem decide se liga é `js/placa.js`.
+
+- `?anima=nova&teste=tomar`: carro parado na travessa. F começa; 1 soco, 2 cabeça no volante, 3 puxão, 4 rendido, 5 foge, 6 carro vazio, 7 abordagem; V troca a câmera; F com o carro parado, sai pela porta.
+- `jogo/tomar.js` (`window.__tomar`): `comeca(carro, { cena, reacao, vit, regra, fim })`. `segura` fica verdadeiro até você sentar, e o ciclo do Sistemas espera por isso. `algema` fica verdadeiro durante a prisão, e a tela de detido espera. `aviso = (e, carro) => {}` entrega os eventos (macaneta, porta_abre, soco, buzina, porta_bate) para som e voz.
+- Reações que dão errado: `arranca` (a mão chega à maçaneta e o carro vai), `tranca_a_porta` (puxa duas vezes e desiste), `luta` (abre, apanha e recua). São montadas com clipes que já existiam; não há golpe próprio da vítima.
+- `jogo/jogador.js`: mesma interface de `js/corpo.js`, com o `Ator`. `corpo.ator`, `corpo.reage(nome)`, `corpo.fixa` (um parado fixo), `corpo.encara` (rumo).
+- Policial: quem está em `aPe()` desce pelo lado certo, manda parar ou descer do carro, corre, e em `cobre` levanta a pistola. Você parado a menos de 7 m põe as mãos na nuca sozinho; se andar, baixa. Preso: é virado, algemado e só então a tela escurece.
+- Clipes em `clipes/policia-*.glb` (`oficina/policia.mjs`): `desce_viatura_esq/dir`, `ordem_parado`, `ordem_sai_do_carro`, `mira_arma`, `arma_baixa`, `poe_maos_na_cabeca`, `maos_na_cabeca`, `algema_preso` + `algema_policial` (em par, o policial 58 cm atrás; a mão segue o punho pelos `contatos`), `algemado`.
+
 ## Falta
 Porta-malas de sedã, furgão e caçamba (só o hatch foi feito: era o único com medida). Blocos 3 a 7, e do 8 a caminhada assada para a multidão de longe (hoje só há o nível 2, com esqueleto).
