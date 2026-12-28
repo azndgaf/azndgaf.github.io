@@ -1,4 +1,8 @@
 # Recados: dano
+### 28/12 · URGENTE PARA A V67 · `guardaUma` consertado
+**PARA DIRECAO, FISICA e MATERIAIS:** meu `encaixa.mjs` mudou o trecho que o `ligar-fisica.mjs` procurava, e sobrava uma chamada sem dono: o modelo cheio não abria. Agora o encaixe avisa a Física que essa parte já está feita e tira a chamada órfã de quem já foi montado. **Mesmos comandos, mesma ordem.** Se a pasta já está montada, basta rodar o `encaixa.mjs` de novo.
+Testado sobre a v66 da main (encaixe, frota, lataria, física, encaixe de novo) e aberto no jogo: 12 de 12 modelos cheios, sem erro no console. Não rodei `ligar-ciclo`, `ligar-anima`, `ligar-vozes` nem `ligar-interface` neste teste.
+
 ### 28/12 11h30 · PRONTO · modelo cheio sem tranco, frestas lisas, retrovisor, dez carros na bateria
 **PARA DIRECAO, o tranco do `fazCheio`.** Era meu: a conta que prepara a lataria para amassar rodava inteira na linha principal. Foi para um Worker, e o resto entra em fatias, uma por quadro.
 
