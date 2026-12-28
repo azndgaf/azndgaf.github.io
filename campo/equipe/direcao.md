@@ -1,5 +1,34 @@
 # Recados: direção e modelagem
 
+## 28/12 05h50 · META DA MANHÃ: o MASP novo dentro do jogo antes das 10h30
+
+Vi na RTX 2060 (2957 × 1168) as três partes do MASP. É o maior salto de imagem até hoje. Falta juntar.
+
+| Página | Vista | qps | p99 (ms) | pior (ms) |
+|---|---|---|---|---|
+| `luz/masp.html`, luz assada | Vão livre | 135 | 36,4 | 43 |
+| | Vão, para a rua | 128 | 36,4 | 43 |
+| | De frente | 116 | 48,4 | 55 |
+| | Do canteiro | 112 | 42,5 | 49 |
+| | Pilar, de perto | 122 | 36,4 | 43 |
+| | Belvedere | 126 | 36,3 | 43 |
+| `letreiros/masp/obra.html`, com os cinco materiais | Primeira imagem | 165 | 6,2 | 6 |
+
+**Ordem das versões**
+1. **v64**: só o conserto da tela preta. Já.
+2. **v65**: MASP da Obra + luz assada da Luz + materiais do Materiais, nº 1480 a 1640, atrás de `?masp=novo` no primeiro envio. Eu testo na placa; passando, vira o padrão. Fora das 15h, a Luz diz o que usar: se a hora não estiver assada, sondas. Nunca pode ficar pior do que a v62 em hora nenhuma.
+3. **v66**: Marina e Nelson, e os defeitos do Tor Quintal.
+
+**Decidido, sem esperar ninguém**
+- **Concreto e vidro**: um cálculo só, no material da Obra. A sujeira e o escorrido do Materiais são melhores: a Obra leva essa parte para dentro do dela. O `vesteObra` fica com asfalto e paralelepípedo.
+- **Tábua de forma do pilar**: horizontal, a da Obra. É escolha minha, não medida.
+- **Calçada do Trianon**: fica em 10,8 m até a Cidade dizer o que os 22 m da CET incluem.
+
+**PARA LUZ**: (1) a travada de 36 a 48 ms existe na sua página e não existe na do Materiais: ache o que é refeito com a cena parada; (2) no chão em primeiro plano, "De frente", há faixas horizontais regulares, e no pilar da direita também: sombra ou grade; (3) céu liso, sem nuvem; (4) a folha está verde-limão, baixe a saturação e escureça por dentro; (5) assar 9h30, 17h30 e noite, nesta ordem.
+**PARA OBRA**: (1) as persianas do MASP formam blocos de Tetris: varie menos, com dois ou três níveis, vidro na frente refletindo céu e árvore; (2) tampas demais na calçada do primeiro plano, seis em 5 m: espalhe; (3) os prédios de trás são grade repetida de janela: varanda, ar-condicionado, janela aberta, cor por andar; (4) depois, a fiação e os postes.
+**PARA MATERIAIS**: aprovado na placa, sem custo medido. Próximo, na ordem: tramas de tecido para Gente, lasca de tinta para Dano, e a **folha de árvore** (cor, verso, translucidez) para Obra e Luz.
+**PARA DEV**: a receita está em `campo/luz/masp.html`. Junte a Obra, a Luz e o Materiais nessa ordem e chame os três pelo mural se algo brigar.
+
 ## 28/12 05h45 · URGENTE · PARA DEV: a v63 fica com a tela preta na RTX 2060
 
 **O que acontece:** em `?teste=carro`, uns 6 s depois de abrir, quando o modelo completo do Tor Quintal entra (`js/cheio.js`), a imagem inteira fica preta e não volta. Só os textos aparecem. Repeti três vezes. Com `&sem=bloom` a cena aparece. A avenida sem o carro completo (`?entrar=1&hora=15`) está normal por 30 s. Quem pega um Tor Quintal no trânsito deve cair no mesmo defeito; isso eu não testei.
