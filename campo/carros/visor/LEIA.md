@@ -29,6 +29,10 @@ const o = kit.liga({ mundo, fis, semente: 7 });      // fis = o Carro que o jogo
 - O corpo do carro no jogo antigo troca de caixa de colisão quando amassa (`encolhe`). Quem já lê `mundo.contatos` deve ler **antes** do próximo `length = 0`.
 - Exemplo inteiro em 25 linhas: `teste/ligar.html` (`?fisica=nova` usa a ponte).
 
+## Na v63 do jogo: dois arquivos prontos
+`jogo/pronto/d_chapa.js` e `jogo/pronto/cheio.js` vão para `paulista/js/`. O segundo é o `cheio.js` da v63 com sete trechos trocados: o jogo segue dono da pintura, da luz da rua e das peças que soltam, e o Dano só amassa a chapa e lasca a tinta. Fonte: `jogo/chapa-jogo.js`, explicado no topo.
+Refazer o pacote: `esbuild jogo/chapa-jogo.js --bundle --format=esm --external:three --outfile=jogo/pronto/d_chapa.js`.
+
 ## Ligar peça por peça
 ```js
 import { carrega, Carro } from './carro.js';
@@ -99,7 +103,7 @@ Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `m
 - Traseira a 45: a tampa amassa e emperra. A 75: o trinco estoura, a tampa abre e a carga cai na rua.
 
 ## Custo
-Medido na máquina de teste, dois núcleos e sem placa de vídeo: 7 carros batidos parados, 1,4 ms por quadro no total. Durante a batida o trabalho é fatiado: `dano.orcamento` (5 ms) é o alvo por quadro, com picos de 10 a 45 ms quando uma peça grande passa inteira. A primeira vez de cada modelo custa perto de 0,5 s em `prepara(mod)` (`malha.js`): chame na tela de carga.
+Medido na máquina de teste, dois núcleos e sem placa de vídeo: 7 carros batidos parados, 1,4 ms por quadro no total. Durante a batida o trabalho é fatiado: `dano.orcamento` (3 ms) é o alvo por quadro, com picos de 10 a 45 ms quando uma peça grande passa inteira. A primeira vez de cada modelo custa perto de 0,5 s em `prepara(mod)` (`malha.js`): chame na tela de carga.
 Rua com 40 carros: 23 desenhos e 845 mil triângulos, já com a sombra. **60 qps com 40 carros numa RTX 2060 ainda não foi medido.** Para medir: `index.html?medir=tudo&luz=rua` e ler `window.__medida` (uns 60 s com a aba na frente). `resumo` traz a rua com 40 e se passou de 60 qps; as outras etapas são carro sozinho, câmera andando, uma batida por segundo e duas cenas da aba Batida.
 
 ## Testes

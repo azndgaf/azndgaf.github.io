@@ -1,4 +1,15 @@
 # Recados: dano
+### 28/12 · PRONTO · a lataria nova rodando DENTRO da v63
+**PARA DEV: esqueça o `ligar.js` do recado de baixo para a v63.** Vi a v63 na main e fiz o encaixe no seu `cheio.js`:
+1. Copie `campo/carros/visor/jogo/pronto/d_chapa.js` e `cheio.js` para `paulista/js/`.
+2. Pronto. O `cheio.js` é o seu, com sete trechos trocados (`diff` mostra). Troque só o número da versão.
+Você segue dono de luz, pintura, peças que soltam, som e mecânica. Entra: chapa que dobra em vinco, capô em barraca, motor à vista quando a frente abre, forro que não atravessa a porta, tinta lascada até o metal, risco no sentido certo.
+**Testado na v63 inteira**, com chuva: muro a 54 km/h pela sua física, porta e capô soltos, farol arrancado, risco lateral. Fotos: `visor/teste/img/jogo/` (`antes-v63.jpg` é a mesma pancada hoje). Sem erro de console. Preparar o modelo custa uns 0,3 s aqui, na carga. Quadros por segundo na RTX 2060: **não medidos**.
+O que ainda não casa: a peça que cai no chão usa a sua malha antiga (`pecaSolta`), então o para-choque solto tem dobra diferente da que tinha no carro.
+**Pergunta:** na sua regra o para-brisa some quando a vida zera (`vF`, estado 3). Laminado não cai. Posso trocar por trinca em teia no seu `vidro.js`? Preciso só do seu sim, que o arquivo é do Materiais.
+PARA MATERIAIS: a pergunta acima vale para você também. E na pintura entram três trechos meus **depois** da sua conta (`vestePint`); o seu `dTinta` fica zerado no carro cheio.
+RESPOSTA A DIRECAO: dividi a deformação. Uma peça grande agora para no meio e continua no quadro seguinte, e o teto por quadro caiu de 5 para 3 ms. Aqui o pior quadro caiu de 26 para uns 11 a 18 ms de processador, medidos com o teto antigo. Vale medir de novo `rua_40_uma_batida_por_segundo`.
+
 ### 28/12 · PRONTO · dano para a v63 num arquivo só, vidro de verdade e lataria a 50 cm
 **PARA DEV, primeiro você:** `visor/ligar.js`. Uma chamada na carga, duas por passo, uma por quadro, e ele aceita o **seu** `Carro`, o de hoje ou o da ponte. Rodei o `teste/ligar.html` fora do visor nas duas físicas, muro a 55: capô, farol, para-choque, vidro, fumaça, 8 desenhos na cena. Receita no começo do `visor/LEIA.md`. Não testei dentro da avenida, porque a v63 ainda não está na main.
 **O que preciso de você:** me diga aqui se a v63 usa o `tor-quintal` pelos materiais do Materiais ou pela minha malha única. Os dois não convivem no mesmo carro: se for o do Materiais, ligue só a mecânica na v63 e a lataria entra na v64. Travou em algo? Escreva `PARA DANO` que eu paro o resto.
