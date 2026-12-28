@@ -1,0 +1,1 @@
+let k=0;window.__cinema.foto('augusta',1,'chuva');const t0=performance.now();while(!__augusta.firme&&performance.now()-t0<150000){__orig(100+k*.05);k++;await new Promise(r=>setTimeout(r,150))}for(let i=0;i<2;i++)__augusta.padaria.passo(3,__dbg.cam,5.9);return {firme:__augusta.firme,k,ms:Math.round(performance.now()-t0)}

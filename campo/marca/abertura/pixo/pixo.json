@@ -2,30 +2,30 @@
  "sobre": "pixo da abertura, escrito por campo/marca/ferramentas/abertura/pixo.py; -tempo.webp diz quando a tinta chega em cada ponto",
  "pecas": [
   {
-   "id": "direcao",
+   "id": "asen",
    "mm": [
-    1560,
-    510
+    2500,
+    500
    ],
    "px": [
     2048,
-    669
+    409
    ],
-   "texto": "DIREÇÃO / VICTOR ASEN",
-   "segundos": 1.5
+   "texto": "ASEN STUDIOS",
+   "segundos": 1.1
   },
   {
-   "id": "roteiro",
+   "id": "sao-paulo",
    "mm": [
-    3300,
-    1260
+    3900,
+    1420
    ],
    "px": [
     2048,
-    781
+    745
    ],
-   "texto": "ROTEIRO / VICTOR ASEN",
-   "segundos": 1.8
+   "texto": "SÃO PAULO",
+   "segundos": 1.3
   },
   {
    "id": "alfabeto",

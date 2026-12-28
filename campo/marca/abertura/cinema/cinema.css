@@ -1,0 +1,27 @@
+/* abertura ao vivo: só a tela de carga, o botão e o Pular. Libre Franklin, a mesma do jogo */
+@font-face{font-family:"Franklin";font-weight:400;font-display:swap;src:url(../../interface/fontes/libre-franklin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Franklin";font-weight:600;font-display:swap;src:url(../../interface/fontes/libre-franklin-latin-600-normal.woff2) format("woff2")}
+#cinema{position:fixed;inset:0;z-index:95;overflow:hidden;color:#fff;font:400 max(18px,1.85vh)/1.4 Franklin,system-ui,sans-serif;transition:opacity 1.2s ease;--m:clamp(24px,5.5vh,110px)}
+#cinema.some{opacity:0;pointer-events:none}
+#cinema .arte{position:absolute;inset:0;background:#000 center 28%/cover no-repeat;opacity:0;transition:opacity 1.3s ease;animation:cinema-chega 9s linear both}
+#cinema .arte.on{opacity:1}
+@keyframes cinema-chega{to{transform:scale(1.06)}}
+#cinema .veu{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,10,.86),rgba(6,8,10,.1) 46%)}
+#cinema.toca .arte,#cinema.toca .veu,#cinema.toca .barra,#cinema.toca .comeca,#cinema.toca .diz{display:none}
+#cinema.toca{cursor:none}
+#cinema.mexe{cursor:auto}
+#cinema video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#cinema .preto{position:absolute;inset:0;background:#000;visibility:hidden;opacity:0}
+#cinema.toca .preto{visibility:visible;opacity:1}
+#cinema .barra{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);height:2px;background:rgba(255,255,255,.24)}
+#cinema .barra i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s linear}
+#cinema .diz{position:absolute;left:var(--m);bottom:calc(var(--m) + 16px);margin:0}
+#cinema.pronta .barra,#cinema.pronta .diz{visibility:hidden}
+#cinema button{position:absolute;font:600 max(20px,2.1vh)/1 Franklin,system-ui,sans-serif;color:#fff;background:none;border:0;padding:14px 0;cursor:pointer}
+#cinema .comeca{left:var(--m);bottom:calc(var(--m) - 14px);font-size:max(26px,3vh)}
+#cinema .pula{right:var(--m);bottom:calc(var(--m) - 14px);opacity:0;transition:opacity .4s;text-shadow:0 0 12px rgba(0,0,0,.8)}
+#cinema.mexe .pula,#cinema .pula:focus-visible{opacity:1}
+#cinema button:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+#cinema button:focus-visible{outline:2px solid #fff;outline-offset:8px}
+#cinema [hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#cinema .arte{animation:none}}

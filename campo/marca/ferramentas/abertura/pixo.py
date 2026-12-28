@@ -76,7 +76,7 @@ def escreve(id,linhas,larg_mm,alt_mm,px=2048,tinta=(17,17,19),sem=3,bico=15,esco
     A*=.93+.07*cv2.resize(r.rand(H//3+1,px//3+1).astype(np.float32),(px,H)); os.makedirs(OUT,exist_ok=True); cor=np.zeros((H,px,4),np.uint8); cor[...,:3]=tinta; cor[...,3]=np.clip(A,0,1)*255; Image.fromarray(cor).save(f'{OUT}/{id}.webp',quality=90,method=6); t=np.clip(np.where(T>8,1,T),0,1); t=cv2.erode((t*255).astype(np.uint8),np.ones((5,5),np.uint8)); Image.fromarray(t).save(f'{OUT}/{id}-tempo.webp',quality=88)
     print(id,(px,H),'traço',round(tempo)); return dict(id=id,mm=[larg_mm,alt_mm],px=[px,H],texto=' / '.join(l[0] for l in linhas),segundos=round(tempo/5200,1))
 if __name__=='__main__':
-    J=[escreve('direcao',[('DIREÇÃO',112,86,345,.03),('VICTOR ASEN',225,80,62,.03)],1560,510,sem=5,bico=14),
-       escreve('roteiro',[('ROTEIRO',300,190,800,.03),('VICTOR ASEN',560,150,150,.03)],3300,1260,sem=8,bico=34,escorre=1.2),
+    J=[escreve('asen',[('ASEN STUDIOS',330,60,80,.03)],1930,480,sem=5,bico=19),
+       escreve('sao-paulo',[('SÃO PAULO',860,170,170,.03)],3900,1420,sem=8,bico=42,escorre=1.2),
        escreve('alfabeto',[('ABCDEFGHIJKLM',300,90,760,.03),('NOPQRSTUVXZÇÃÉÓ',300,90,220,.03)],2900,1180,sem=2,bico=19,escorre=.6)]
     json.dump(dict(sobre='pixo da abertura, escrito por campo/marca/ferramentas/abertura/pixo.py; -tempo.webp diz quando a tinta chega em cada ponto',pecas=J),open(OUT+'/pixo.json','w'),ensure_ascii=False,indent=1)
