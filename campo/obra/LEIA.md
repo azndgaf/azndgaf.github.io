@@ -35,7 +35,6 @@ Níveis de detalhe do prédio: até 42 m, 120 m, 330 m e além. Lote novo: siga 
 
 ## O que ainda não está bom
 - Taxa de quadros **não medida**: aqui não há placa de vídeo.
-- A troca de nível é seca (com folga de 10%), sem pontilhado.
 - Manequim e gente dentro das salas são simples; de lado e colado no vidro, a sala mostra que é imagem.
 - O tijolo usa foto de placa de concreto recortada em fiada. Fotos pedidas ao dev em `ferramentas/fotos.json`.
 - Altura dos dois prédios entre z = 84 e 124 (lado par) é nossa: o contorno vem do OpenStreetMap e não aparece no GeoSampa.
@@ -52,5 +51,11 @@ Quadro da loja: `grupo.position = origem`, `grupo.rotation.y = giro`; origem no 
 `ferramentas/masp.py CAMINHO/paulista` gera os dados (contornos do OpenStreetMap, ODbL). O que é único na cidade fica em `js/marco.js` e entra por `marcos: [{ tipo, x, z, r, h }]`: `masp`, `vao`, `esqueleto`, `trianon`, `canteiro`. Campos novos: `plano: true` (rua sem caimento, na altura do `groundH`), `corte` (até onde o chão vai), rua com `fecha: true` (começa no primeiro ponto), lote com `solto: true` (fachada nas quatro faces), lote `tipo: 'praca'` (só reserva o chão).
 Material novo: camada 16, concreto de forma. Prédio de fundo: janela com recuo calculado no material.
 
+Piso da calçada: `piso` no lote ou `piso_calcada` na rua, com um nome de `PISOS` em `js/rua.js`. `grafite` é o da Paulista (concreto liso, junta a cada 4 m). No material, `p1 * 10` = 5 é o grafite e 6 a faixa tátil.
+Coisas da calçada: o campo `miudeza` dos dados traz tampa, poço, corte serrado e papel com posição, tirados de `campo/cidade/dados/miudeza-*.json`; onde ele existe, o sorteio de tampa fica desligado.
+
+## Sombra
+A obra não projeta sombra com a malha que aparece na tela: cada célula tem uma malha só de sombra (`userData.sombra`, nível mais simples, sem miudeza). `material` e `castShadow` das malhas principais não devem ser ligados por fora.
+
 ## Luz assada: segundo UV
-`dados.uv2 = { perto, longe }` (texels por metro) cria o atributo `uv1`; `js/uv2.js` faz a conta, igual no jogo e no exportador. Um mapa por malha, sem mipmap. `ferramentas/glb.mjs` exporta para o Blender, `ferramentas/para-prova.mjs` exporta no formato de `campo/luz/prova`, `ferramentas/teste-uv2.mjs` confere.
+`dados.uv2 = { perto, longe }` (texels por metro) cria o atributo `uv1`; `js/uv2.js` faz a conta, igual no jogo e no exportador. Um mapa por malha, sem mipmap, no máximo 1600 x 1600 (`uv2.teto`): célula cheia demais baixa a densidade sozinha. Exemplo pronto em `malha/masp/`. `ferramentas/glb.mjs` exporta para o Blender, `ferramentas/para-prova.mjs` exporta no formato de `campo/luz/prova`, `ferramentas/teste-uv2.mjs` confere.

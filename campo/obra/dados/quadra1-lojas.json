@@ -86,6 +86,46 @@
      "alt": 2.3,
      "fundo_max": 0.15,
      "apoio": "outro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "luminoso",
+     "tecnica": "luminoso de acrílico",
+     "onde": "por dentro, sobre a geladeira, visto pela porta aberta",
+     "x": 1.4,
+     "y": 2.05,
+     "z": -0.45,
+     "larg": 0.6,
+     "alt": 0.6,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": -2.35,
+     "y": 0.357,
+     "z": 0.75,
+     "larg": 0.58,
+     "alt": 0.88,
+     "fundo_max": 0.04,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 2.3,
+     "y": 1.25,
+     "z": 0,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro",
+     "provisorio": true
     }
    ]
   },
@@ -335,6 +375,58 @@
      "alt": 0.83,
      "fundo_max": 0.15,
      "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "placar",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "lousa na vitrine",
+     "x": 1.633,
+     "y": 1.5,
+     "z": 0,
+     "larg": 0.62,
+     "alt": 0.46,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.45,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.09,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -2.595,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ],
    "recuo_da_vitrine": 0
@@ -500,9 +592,74 @@
      "alt": 0.176,
      "fundo_max": 0.15,
      "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "oculos",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro",
+     "x": 1.533,
+     "y": 1.75,
+     "z": -0.24,
+     "larg": 0.849,
+     "alt": 0.249,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "sarau",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na porta de vidro",
+     "x": 0,
+     "y": 1,
+     "z": -0.188,
+     "larg": 0.297,
+     "alt": 0.42,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.65,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.097,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 0.56,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -2.445,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ],
-   "recuo_da_vitrine": 0
+   "recuo_da_vitrine": 0.85
   },
   {
    "id": "i1585:1",
@@ -632,6 +789,46 @@
      "z": 0,
      "larg": 0.52,
      "alt": 0.158,
+     "fundo_max": 0.15,
+     "apoio": "vidro",
+     "provisorio": true
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "cerveja",
+     "tecnica": "neon de vidro",
+     "onde": "por dentro, na parede do fundo, visto pela porta aberta",
+     "x": 0.9,
+     "y": 1.95,
+     "z": -0.45,
+     "larg": 0.676,
+     "alt": 0.525,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "lousa na parede de azulejo",
+     "x": -1.5,
+     "y": 2.15,
+     "z": 0,
+     "larg": 0.62,
+     "alt": 0.56,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 1.65,
+     "y": 1.25,
+     "z": 0,
+     "larg": 0.278,
+     "alt": 0.122,
      "fundo_max": 0.15,
      "apoio": "vidro",
      "provisorio": true
@@ -781,10 +978,49 @@
      "fundo_max": 0.15,
      "apoio": "parede",
      "suporte": "calço de 14 cm: a cornija passa por trás"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "aberto",
+     "tecnica": "painel de LED",
+     "onde": "por dentro do vidro",
+     "x": 0,
+     "y": 2.15,
+     "z": -0.24,
+     "larg": 0.62,
+     "alt": 0.17,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "servico",
+     "tecnica": "adesivo no vidro",
+     "onde": "vitrine",
+     "x": 0,
+     "y": 1.45,
+     "z": -0.158,
+     "larg": 0.543,
+     "alt": 0.361,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": 0.845,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ],
    "afasta": 0.14,
-   "recuo_da_vitrine": 0
+   "recuo_da_vitrine": 0.85
   },
   {
    "id": "i1603:0",
@@ -902,6 +1138,58 @@
      "alt": 0.881,
      "fundo_max": 0.5,
      "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "flash",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na vitrine: desenhos para escolher",
+     "x": 1.4,
+     "y": 1.45,
+     "z": 0,
+     "larg": 0.594,
+     "alt": 0.841,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.085,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.05,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -2.245,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ],
    "recuo_da_vitrine": 0.85
@@ -1030,6 +1318,19 @@
      "fundo_max": 0.15,
      "apoio": "parede",
      "suporte": "calço de 14 cm: a cornija passa por trás"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "faixa",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de aço, adesivo de emergência",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.9,
+     "alt": 0.3,
+     "fundo_max": 0.15,
+     "apoio": "outro"
     }
    ],
    "afasta": 0.14
@@ -1163,6 +1464,32 @@
      "alt": 0.255,
      "fundo_max": 0.15,
      "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": 3.495,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartao",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na vitrine",
+     "x": 2.233,
+     "y": 0.42,
+     "z": 0,
+     "larg": 0.21,
+     "alt": 0.13,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ],
    "recuo_da_vitrine": 0.85
@@ -1328,9 +1655,61 @@
      "alt": 0.58,
      "fundo_max": 0.15,
      "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": 3,
+     "y": 0.511,
+     "z": 0.75,
+     "larg": 0.6,
+     "alt": 0.94,
+     "fundo_max": 0.04,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.089,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.05,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "panela",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro",
+     "x": 2.5,
+     "y": 1.7,
+     "z": -0.24,
+     "larg": 0.539,
+     "alt": 0.524,
+     "fundo_max": 0.5,
+     "apoio": "teto"
     }
    ],
-   "recuo_da_vitrine": 0
+   "recuo_da_vitrine": 0.85
   },
   {
    "id": "i1655:2",
@@ -1480,6 +1859,45 @@
      "alt": 0.7,
      "fundo_max": 0.15,
      "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "viola",
+     "tecnica": "adesivo no vidro",
+     "onde": "dourado por trás do vidro, na vitrine",
+     "x": -1.367,
+     "y": 1.45,
+     "z": -0.158,
+     "larg": 0.382,
+     "alt": 1.055,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "aula",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel com tirinhas, na vitrine",
+     "x": 1.367,
+     "y": 1.3,
+     "z": 0,
+     "larg": 0.21,
+     "alt": 0.294,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.093,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
     }
    ],
    "recuo_da_vitrine": 0
@@ -1613,6 +2031,46 @@
      "alt": 0.17,
      "fundo_max": 0.5,
      "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "cardapio",
+     "tecnica": "luminoso de acrílico",
+     "onde": "por dentro, em cima do balcão, visto da porta de enrolar",
+     "x": 0,
+     "y": 1.83,
+     "z": -0.45,
+     "larg": 2.3,
+     "alt": 0.43,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 1.6,
+     "y": 1.25,
+     "z": 0,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro",
+     "provisorio": true
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "chama",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel no balcão",
+     "x": -1.5,
+     "y": 1.05,
+     "z": 0,
+     "larg": 0.297,
+     "alt": 0.21,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ]
   },
@@ -1730,6 +2188,45 @@
      "z": -0.188,
      "larg": 0.3,
      "alt": 0.055,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "fila",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": 1.7,
+     "y": 0.247,
+     "z": 0.75,
+     "larg": 0.46,
+     "alt": 0.78,
+     "fundo_max": 0.025,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "luz",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro, no fundo da loja",
+     "x": -1.3,
+     "y": 1.75,
+     "z": -0.24,
+     "larg": 0.872,
+     "alt": 0.012,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 0.96,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
      "fundo_max": 0.15,
      "apoio": "vidro"
     }
@@ -1884,6 +2381,32 @@
      "alt": 0.9,
      "fundo_max": 0.04,
      "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "vinhos",
+     "tecnica": "neon de vidro",
+     "onde": "por dentro do vidro, segunda vitrine",
+     "x": 1.7,
+     "y": 1.75,
+     "z": -0.24,
+     "larg": 0.921,
+     "alt": 0.35,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.01,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
     }
    ],
    "recuo_da_vitrine": 0.85
@@ -1959,6 +2482,32 @@
      "alt": 2.115,
      "fundo_max": 0.15,
      "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "vagas",
+     "tecnica": "neon de vidro",
+     "onde": "por dentro do vidro, ao lado da recepção",
+     "x": 1.233,
+     "y": 1.95,
+     "z": -0.24,
+     "larg": 0.95,
+     "alt": 0.31,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, dourado por trás",
+     "x": 0,
+     "y": 1.5,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.427,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
     }
    ]
   },
@@ -2076,6 +2625,45 @@
      "z": 0,
      "larg": 0.34,
      "alt": 0.24,
+     "fundo_max": 0.15,
+     "apoio": "outro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": 2.25,
+     "y": 0.225,
+     "z": 0.75,
+     "larg": 0.56,
+     "alt": 0.88,
+     "fundo_max": 0.04,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "banana",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão nas caixas",
+     "x": 0.25,
+     "y": 0.9,
+     "z": 0,
+     "larg": 0.34,
+     "alt": 0.24,
+     "fundo_max": 0.15,
+     "apoio": "outro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "ovos",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão nas caixas",
+     "x": 1.3,
+     "y": 0.9,
+     "z": 0,
+     "larg": 0.3,
+     "alt": 0.22,
      "fundo_max": 0.15,
      "apoio": "outro"
     }
@@ -2301,6 +2889,58 @@
      "alt": 0.368,
      "fundo_max": 0.15,
      "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "cartaz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na vitrine",
+     "x": 1.133,
+     "y": 0.82,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.56,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.55,
+     "z": -0.188,
+     "larg": 0.311,
+     "alt": 0.1,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.1,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -1.845,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ],
    "recuo_da_vitrine": 0.85
@@ -2435,6 +3075,32 @@
      "fundo_max": 0.15,
      "apoio": "vidro",
      "provisorio": true
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "cartaz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel colado na parede, ao lado da entrada",
+     "x": 1.65,
+     "y": 1.5,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.594,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "lotacao",
+     "tecnica": "pintura à mão",
+     "onde": "plaquinha sobre a porta de ferro",
+     "x": 0,
+     "y": 2.08,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.11,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ]
   },
@@ -2567,6 +3233,58 @@
      "alt": 0.348,
      "fundo_max": 0.15,
      "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "lousa na parede de entrada",
+     "x": -2.15,
+     "y": 1.5,
+     "z": 0,
+     "larg": 0.52,
+     "alt": 0.76,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.092,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.05,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -2.595,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ],
    "recuo_da_vitrine": 0
@@ -2732,6 +3450,32 @@
      "alt": 0.309,
      "fundo_max": 0.5,
      "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "etiqueta",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão pendurado na porta de vidro",
+     "x": 0,
+     "y": 1.35,
+     "z": -0.188,
+     "larg": 0.38,
+     "alt": 0.6,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0.9,
+     "y": 0.9,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
     }
    ],
    "recuo_da_vitrine": 0.85
@@ -2852,9 +3596,74 @@
      "alt": 0.615,
      "fundo_max": 0.15,
      "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "lapis",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro",
+     "x": 2.167,
+     "y": 1.85,
+     "z": -0.24,
+     "larg": 0.864,
+     "alt": 0.195,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "aulas",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na vitrine",
+     "x": -2.167,
+     "y": 0.76,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.594,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.384,
+     "alt": 0.099,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.15,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": 3.395,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
     }
    ],
-   "recuo_da_vitrine": 0
+   "recuo_da_vitrine": 0.85
   },
   {
    "id": "p1680:1",
@@ -2927,6 +3736,32 @@
      "alt": 0.9,
      "fundo_max": 0.15,
      "apoio": "outro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "entrada",
+     "tecnica": "luminoso de acrílico",
+     "onde": "por dentro da entrada, pendurado no teto",
+     "x": 0,
+     "y": 2.15,
+     "z": -0.24,
+     "larg": 1.5,
+     "alt": 0.28,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "treze",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na porta 13, no fundo da entrada",
+     "x": 1.9,
+     "y": 1.45,
+     "z": 0,
+     "larg": 0.21,
+     "alt": 0.297,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
     }
    ]
   },
@@ -3057,6 +3892,58 @@
      "z": -0.188,
      "larg": 0.21,
      "alt": 0.297,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "adesivos",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, adesivo por cima de adesivo",
+     "x": 0,
+     "y": 0.9,
+     "z": -0.188,
+     "larg": 0.44,
+     "alt": 0.315,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "ladob",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão no caixote da calçada",
+     "x": 2.3,
+     "y": 0.457,
+     "z": 0.75,
+     "larg": 0.42,
+     "alt": 0.26,
+     "fundo_max": 0.003,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.9,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.096,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 0.56,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
      "fundo_max": 0.15,
      "apoio": "vidro"
     }

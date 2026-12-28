@@ -75,7 +75,7 @@ for q in L['mobilia']:
     if q['tipo'] == 'arvore' and s == G and 146.5 < z < 151.5: continue
     if q['tipo'] == 'arvore' and ruim(s, z, 1.6): z += 1.4
     usados.append((s, z)); i = len(M)
-    if q['tipo'] == 'poste': m('poste', s, z, .42, giro=90 if s < 0 else -90, luz=True)
+    if q['tipo'] == 'poste': m('poste', s, 172.6 if s == H and 173.5 < z < 175 else z, .42, giro=90 if s < 0 else -90, luz=True)
     elif q['tipo'] == 'arvore': m('arvore', s, z, .72, porte=[.55,.8,.45,.95,.65,.35][i % 6] if s > 0 else [.7,.5,.9][i % 3])
     elif q['tipo'] == 'ponto_onibus': m('ponto', s, z - 4.2 if s == H and 100 < z < 112 else z, 1.0, giro=90 if s < 0 else -90)
     else: m('lixeira', s, z, .4, giro=90 if s < 0 else -90)
@@ -87,4 +87,15 @@ m('placa_rua', G, 170.8, 1.5, giro=0, nomes=['RUA AUGUSTA']); m('placa_rua', H, 
 m('placa', G, 88, .4, giro=0, qual='proibido_estacionar'); m('placa', H, 121, .4, giro=0, qual='velocidade_40'); m('placa', G, 152.5, .4, giro=0, qual='proibido_estacionar'); m('hidrante', H, 78, .5, giro=0)
 # limite do mapa, até o dev abrir a quadra seguinte: tapume de obra
 M += [dict(tipo='tapume', x=566.5, z=190, giro=180, larg=24), dict(tipo='tapume', x=546, z=177.5, giro=90, larg=17), dict(tipo='tapume', x=592, z=178.6, giro=-90, larg=17)]
+# inventário da calçada, do Urbanista: tampa, poço, corte, papel, bicicleta e venda de rua de dia útil. Chiclete vai no material, na mesma densidade
+def miudeza(n, x, z):
+    Q = json.load(open(A+f'/../../cidade/dados/miudeza-{n}.json')); L = []
+    for c in Q['coisas']:
+        t = c['tipo']
+        if t in ('tampa_ret', 'tampa_redonda', 'corte'): L.append([dict(tampa_ret='ret', tampa_redonda='red', corte='corte')[t], c['x'], c['z'], c['giro'], *c['tam']])
+        elif t == 'papel': i, h = dict(guardanapo=(6, .14), copo=(11, .13), folheto=(7, .2)).get(c['que'], (8, .24)); L.append(['papel', c['x'], c['z'], 0, i, h])
+        elif t == 'bicicleta' and 'M' in globals(): M.append(dict(tipo='bicicleta', x=c['x'], z=c['z'], giro=c['giro']))
+        elif t == 'camelo' and 'util' in c['dias'] and c['vende'][:4] in ('guar', 'mesa', 'pano'): M.append(dict(tipo='camelo', x=c['x'], z=c['z'], giro=c['giro'], vende=dict(guar='agua', mesa='mesa', pano='livro')[c['vende'][:4]]))
+    return dict(x=x, z=z, fonte=f'campo/cidade/dados/miudeza-{n}.json', coisas=L)
+D['miudeza'] = miudeza('quadra1', [555, 582], [20, 150])
 json.dump(D, open(A+'/../dados/quadra1.json','w'), ensure_ascii=False, separators=(',',':')); print(len(D['lotes']),'lotes',len(D['fundos']),'fundos',len(M),'peças', os.path.getsize(A+'/../dados/quadra1.json')//1024,'KB'); print([(l['id'],l['lado'],l['frente'],l['altura_m'],l['andares']) for l in D['lotes']])

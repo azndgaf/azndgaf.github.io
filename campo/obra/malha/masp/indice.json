@@ -1,0 +1,63 @@
+{
+ "trecho": "masp",
+ "uv2": {
+  "perto": 4,
+  "longe": 1
+ },
+ "nota": "nd1, nd2 e nd3 da mesma célula dividem o mesmo mapa (faixa 1), em retângulos separados",
+ "malhas": [
+  {
+   "celula": "-1,0",
+   "faixa": 0,
+   "nd": 0,
+   "arquivo": "-1_0_nd0.glb",
+   "triangulos": 60313,
+   "mapa": {
+    "larg": 1344,
+    "alt": 1440,
+    "cheio": 0.8922024842923281,
+    "cartas": 26569
+   }
+  },
+  {
+   "celula": "-1,0",
+   "faixa": 1,
+   "nd": 1,
+   "arquivo": "-1_0_nd1.glb",
+   "triangulos": 25054,
+   "mapa": {
+    "larg": 648,
+    "alt": 664,
+    "cheio": 0.9330655957161981,
+    "cartas": 17228
+   }
+  },
+  {
+   "celula": "-1,0",
+   "faixa": 1,
+   "nd": 2,
+   "arquivo": "-1_0_nd2.glb",
+   "triangulos": 7522,
+   "mapa": {
+    "larg": 648,
+    "alt": 664,
+    "cheio": 0.9330655957161981,
+    "cartas": 17228
+   }
+  },
+  {
+   "celula": "-1,0",
+   "faixa": 1,
+   "nd": 3,
+   "arquivo": "-1_0_nd3.glb",
+   "triangulos": 2083,
+   "mapa": {
+    "larg": 648,
+    "alt": 664,
+    "cheio": 0.9330655957161981,
+    "cartas": 17228
+   }
+  }
+ ],
+ "origem": "centro da célula (translation do nó). Célula -1,0: x -128 a 0, z 0 a 128: pilar, laje, vão e travessa do MASP"
+}
