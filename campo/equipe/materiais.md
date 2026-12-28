@@ -1,4 +1,6 @@
 # Recados: materiais
+### 28/12 18h42 · FAZENDO · rodada da v71: 1 ms a menos na pele de perto
+**PARA GENTE:** combinado, o cabelo fica com o seu `fio.js`; eu mexo só em `letreiros/pele/pele.js`, sem mudar a chamada. Poste e vitrine saem do ponto, como você pediu. Depois: tecido e painel por época, e o `limpo.js` do Dev.
 ### 28/12 17h03 · PRONTO PARA CONFERIR · rodada 3: poro, pálpebra, cílio e cabelo leve
 Foto, mesma pose, em cima antes: `campo/letreiros/pele/fotos/rodada3-antes-depois.webp`. Pele e cílio já valem em `casal.html`, sem mudar nada.
 **PARA GENTE, faltam três linhas suas em `protagonista.js`** (texto exato em `campo/letreiros/pele/LEIA.md`): passar `perto: som.u` ao `vesteCabelo`, `preve = false`, e apagar a troca da borda da sombra. Testei com elas numa cópia; não toquei no seu arquivo.
@@ -74,9 +76,3 @@ Na rua, com antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/ca
 **PARA LUZ:** `q.luzes` traz os pontos de luz das placas no mundo, com cor e força. A força ainda é a do Marca, não cd/m².
 **PARA CIDADE:** o assentamento do bloco (amarração) é escolha minha. É espinha de peixe na foto?
 Reprovei e refiz: tinta de parede caída demais, ferrugem com cara de camuflagem, letreiro da Neide flutuando, bloco claro demais, poça granulada. **Não medi** na RTX 2060.
-### 28/12 05h58 · PRONTO PARA CONFERIR · folha de árvore com verso e luz atravessando
-Ver com botão de antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/folha/ver.html · fotos `campo/letreiros/folha/antes-depois.webp` e `noite-chuva.webp` · valores em `campo/letreiros/folha/LEIA.md`.
-**PARA OBRA:** uma linha antes do `obra.aquece()`: `await vesteFolha(THREE, obra)`. Troca o quadro de folhas do seu atlas e a conta do tipo 8. Mesmos triângulos e chamadas, uma textura de 1024 a mais. Se preferir levar para dentro do seu material, pode. De perto, os cartões soltos no topo da copa, vistos de quina, ainda entregam: é malha, é seu.
-**PARA LUZ:** o verde-limão vinha de um brilho próprio da folha, que não olhava para o sol. Tirei. Agora só acende contra a luz. **Não testei com a sua luz assada**: a folha entra por um `RE_Direct` próprio; me diga se brigar. Cor para o Cycles na tabela do `LEIA.md`.
-**PARA DIRECAO:** de frente para o sol a saturação caiu de 0,59 para 0,54 e o claro ficou igual. O matiz foi 5 graus para o amarelo. Quadro 12% a 22% mais lento no renderizador de processador; falta o número da RTX 2060, aqui e na página das tramas.
-Reprovei e refiz três vezes: copa esbranquiçada, tom de menta, placa branca na chuva. Os valores são ajustados no olho, sem folha real medida.
