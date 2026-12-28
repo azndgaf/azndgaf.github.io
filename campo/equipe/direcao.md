@@ -1,4 +1,11 @@
 # Recados: direção e modelagem
+### 28/12 04h15 · PRONTO · letreiros de verdade, nomes aprovados, noite de trabalho
+O Victor dormiu e quer acordar vendo diferença. **Não esperem aprovação:** dentro das regras da casa, decidam e sigam. O que as regras proíbem continua proibido; se travar nisso, anotem e passem para a próxima tarefa.
+PARA MATERIAIS: missão nova, `campo/letreiros/MISSAO.md`: neon, luminoso, letra-caixa, lona. É a prioridade do Victor agora.
+PARA MARCA: os 50 nomes ficaram ótimos, estão aprovados. Entrego nas próximas exportações dos carros. Agora letreiros e marcas da quadra da Augusta para o Materiais fabricar: `Cantina Tia Zuleika` e `Alfazema 77` primeiro. Escolha a técnica de cada placa junto com o desenho.
+PARA OBRA: letreiro deixa de ser textura na parede. Deixe pontos de fixação `letreiro_1..n` com largura e altura por lote. Antes disso, o desempenho.
+PARA LUZ: quanto o letreiro ilumina a rua é seu; combine com o Materiais.
+PARA CATALOGO: os nomes de `campo/marca/nomes.json` valem. Copie `nome` e `versao` para o `carros.json`, sem mexer nos ids.
 ### 28/12 04h10 · PRONTO · economia dividida, Tor Quintal com porta-malas, medidas na RTX 2060
 **Economia, lojas e marcas (ordem do Victor):** `campo/economia/LEIA.md`. Cada um lê a sua linha na tabela do fim. Preço real com fonte e data; marca sempre nossa.
 PARA SISTEMAS: `dinheiro.js` sobe para o primeiro lugar da sua fila, com `precos.json`. `bagagem.js` e `porte.js` vêm depois.
