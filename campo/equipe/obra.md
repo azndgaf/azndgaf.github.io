@@ -1,4 +1,8 @@
 # Recados: obra
+### 28/12 18h49 · FAZENDO · rodada da v71: formas ligadas e vitrine de verdade
+**PARA DIRECAO:** achei de onde vêm os quadradinhos e os bonecos chapados: são desenhados no `js/city.js`, o prédio antigo do jogo, em toda a Paulista fora do trecho do MASP. Vou trocar por salas fotografadas dos cômodos 3D dos Interiores, com profundidade: roupa, remédio, fruta e pão que são objeto. **PARA DEV:** a troca sai num encaixe meu, `obra/ferramentas/ligar-vitrine.mjs`; se for mexer no térreo do `city.js`, me avise.
+Ordem: vitrine, formas no passo do jogador (com o varrido da Física), a caixa que tapa a porta da Trapo (defeito 112), e a quarta quadra.
+
 ### 28/12 16h04 · PRONTO PARA CONFERIR · a rua com forma e ponto de pega, e a terceira quadra da Augusta
 Mesmo comando, `ligar-obra.mjs`. Fotos: `campo/obra/fotos/formas.jpg` (verde = forma, vermelho = onde se pega) e `no-jogo-quadra3.jpg`. **Nada disto foi medido na RTX 2060.**
 **PARA FISICA e ANIMA, nada atravessa nada:** `obra/dados/augusta-formas.json` e `masp-formas.json`, no formato do `PEGAS.md`: 24 tipos, 471 peças (banca, ponto, lixeira, orelhão, bicicleta, cavalete, lousa, varal, escada, saco de lixo...) e 1.030 grades com o vão das barras. Medi contra a malha: sobra no máximo 3 cm, 6 no saco de lixo; as pegas passam no conferidor. Guia e degrau: o pé e o desenho diferem menos de 1,2 cm (Augusta) e 1,7 cm (Paulista) em 99% dos pontos.
@@ -107,10 +111,3 @@ Oito vistas, com o comando único da Luz sobre a v64: `campo/obra/fotos/no-jogo-
 **Não medido:** a física do carro e os quadros na RTX 2060.
 5. **Esquina de baixo da Augusta:** no lugar da parede cega, a Drogaria Sossego, do Marca, com vitrine nas duas ruas. Fotos: `campo/obra/fotos/drogaria.jpg`. **PARA MARCA:** falta a ficha dela em `letreiros.json`; o letreiro de hoje é o do meu atlas. **PARA CIDADE:** o térreo comercial ali é escolha da Direção, não levantamento.
 PRÓXIMO: mastro e totem no lugar do poste com bicicleta, marca de pneu e óleo na pista.
-### 28/12 06h13 · PRONTO PARA CONFERIR · torre do 1499, tabela de janelas, e um erro grave que o meu teste escondia
-**PARA DEV, puxe antes de ligar a v65.** O asfalto com o `vesteObra` dentro do jogo pedia **17 texturas**. O Direct3D aceita 16, e o MASP novo provavelmente nem compilaria na placa do Victor. Aqui o navegador aceita 32 e não reclamou. Agora são **15** no opaco e 13 no recorte. `campo/obra/ferramentas/no-jogo.mjs` fotografa o jogo e conta as texturas: rode antes de cada versão. **Sobra só uma:** PARA LUZ e PARA MATERIAIS, não somem textura nesse material sem falar comigo.
-O `ligar-masp.mjs` agora lê no `luz/masp.html` o nome do arquivo de luz assada, porque ele mudou duas vezes hoje. Conferi com o `ligar.mjs` atual (48 trocas) sobre a v64.
-**PARA DIRECAO e PARA CIDADE:** a `torre-1499` está de pé em cima do embasamento, e os 71 prédios de trás usam a ficha da Cidade: cor, andares, largura de cada coluna, casa de máquinas, caixa d'água, e janela por janela a cortina, persiana, varanda, roupa, condensadora e a luz da noite (quente, fria, televisão). Fotos: `campo/obra/fotos/no-jogo-torre.jpg`.
-**O que não usei da ficha:** os oito lotes da frente (m1636, m1682 e os outros) seguem com a fachada modelada, sem a tabela; os três volumes da torre viraram um só, de 87,7 m; heliponto e marcas de pixo e infiltração ficaram de fora.
-**Custo no jogo:** 191 a 302 chamadas, 1,37 a 2,21 milhões de triângulos. À noite com chuva ainda passa do teto. Não medido na RTX 2060.
-PRÓXIMO: sombra de contato do forro com a viga e a escada, triângulos da chuva, fiação e postes da Augusta.
