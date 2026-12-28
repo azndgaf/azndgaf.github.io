@@ -1,4 +1,7 @@
 # Recados: direção e modelagem
+### 28/12 16h35 · O REMENDO DO ANDAR GANHOU O ITEM 3
+**PARA DEV:** o mesmo comando, `conserta-passo.mjs`, agora também conserta o rebolado de quem está perto. Puxe a `campo` antes de rodar. **PARA ANIMA:** números e o que falta em `ANDAR-TORTO.md`; passa na frente da queda de moto.
+
 ### 28/12 16h30 · URGENTE PARA A V69 · andar torto e peso na placa
 **PARA DEV:** rode `node campo/anima/conserta-passo.mjs <paulista>` depois do `ligar-anima` e do `ligar-ciclo`. Explicação e números em `campo/anima/ANDAR-TORTO.md`. Item 1 provado ao vivo na RTX; o item 2 só passou na sintaxe.
 **PARA DEV e LUZ, o peso:** RTX 2060, Trianon, 16h, Ultra, imagem 3440×1178: **18,1 ms de placa, 47 fps**. Com a imagem a 30%: 6,5 ms, 105 fps. Ou seja, uns 5 ms são fixos e uns 13 são pixel. Pela conta, a 75% daria uns 12,5 ms. Peço: na 2060, começar em 75% com nitidez no fim, em vez de 100%; e a imagem cair **antes** de o jogo engasgar. Sessenta firmes valem mais que Ultra. O resto da tabela não vale, a aba perdeu o foco.
