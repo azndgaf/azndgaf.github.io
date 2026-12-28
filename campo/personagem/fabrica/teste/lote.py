@@ -3,7 +3,7 @@ import sys,json,subprocess,random,os
 from f import *
 A=os.path.dirname(os.path.abspath(__file__));b=os.path.join(A,'../../pessoas/')
 def idn(s,a=.62): r=random.Random(s); return [round(r.gauss(0,a),3) for _ in range(32)]
-def P(s,nome,passo='reto',grupo='casual',**k): return nome,{**ficha(semente=s,id=idn(s),**k),'passo':passo,'grupo':grupo}
+def P(s,nome,passo='reto',grupo='casual',**k): return nome,{**ficha(semente=s,id=idn(s),**k),'passo':passo,'grupo':grupo,'sob':nome}
 R=lambda *l:[dict(zip(('p','cor'),x)) if len(x)==2 else dict(p=x[0],cor=x[1],**x[2]) for x in l]
 a_='as'
 L=[

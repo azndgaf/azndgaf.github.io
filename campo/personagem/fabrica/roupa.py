@@ -374,6 +374,7 @@ def grava(p,c,g,tipo,lod=(1.,.45,.12,.035)):
         for sd in'LR':a=OS.index(sd+' Thigh');t_=bw[:,a].copy();fk=np.where(p.x[:,2]>c.J['Spine1'][2],.72,.28);bw[:,a]=t_*fk;bw[:,pv]+=t_*(1-fk)
     for sd in 'LR': a,b=OS.index(sd+' Forearm'),OS.index(sd+' Torce');bw[:,a]+=bw[:,b];bw[:,b]=0
     bi=np.argsort(-bw,1)[:,:4];bq=np.take_along_axis(bw,bi,1);bq/=bq.sum(1,keepdims=True);bq=np.round(bq*255).astype(int);bq[:,0]+=255-bq.sum(1)
+    if hasattr(p,'sob'): bi,bq=p.bi,p.bq
     tmp='/home/claude/tmp/lod'; p.x.astype('f4').tofile(tmp+'.x');np.c_[nrm,C[:,7]*.2].astype('f4').tofile(tmp+'.n');p.T.astype('u4').tofile(tmp+'.t')
     alvo=json.dumps([int(len(p.T)*f) for f in lod]); r=subprocess.run(['node','reduz.mjs',tmp,alvo],capture_output=True,text=True); 
     if r.returncode: raise SystemExit(r.stderr)
@@ -388,8 +389,10 @@ def grava(p,c,g,tipo,lod=(1.,.45,.12,.035)):
         while len(B)%4:B.append(0)
         a=np.ascontiguousarray(a,t);o=len(B);B.extend(a.tobytes());return[o,int(a.size),t]
     pl=lambda a:(lambda b:np.r_[b[0::2],b[1::2]])(np.ascontiguousarray(a.T,'i2').view('u1').ravel())
-    H['ix']=put(ix[u].T,'u2');H['iw']=put(wq[u].T,'u1');H['off']=put(np.round(off[u]*1e4).T,'i2');H['ref']=put(np.round(p.x[u]*1e4).T,'i2');H['nor']=put(np.round(nrm[u]*127).T,'i1');H['bi']=put(bi[u].T,'u1');H['bw']=put(bq[u].T,'u1');H['campo']=put(np.round(np.clip(C[u],-320,320)*100).T,'i2');H['lod']=[put(l,'u2') for l in L]; nz_=np.nonzero(cob>0)[0]; H['cob']=[put(np.diff(np.r_[0,nz_]),'u2'),put(np.clip(cob[nz_]*20,0,255),'u1')]
-    import gzip;j=json.dumps(H,separators=(',',':')).encode();j+=b' '*((4-len(j)%4)%4);raw=np.uint32(len(j)).tobytes()+j+bytes(B);o=gzip.compress(raw,9,mtime=0);os.makedirs('../roupa',exist_ok=True);open(f'../roupa/{p.nome}-{c.sx}.bin.gz','wb').write(o); print('  gravado',p.nome,c.sx,'v',len(u),'tri',[len(l)//3 for l in L],len(o)//1024,'KB',flush=True)
+    H['ix']=put(ix[u].T,'u2');H['iw']=put(wq[u].T,'u1');H['off']=put(np.round(off[u]*1e4).T,'i2');H['ref']=put(np.round(p.x[u]*1e4).T,'i2');H['nor']=put(np.round(nrm[u]*127).T,'i1');H['bi']=put(bi[u].T,'u1');H['bw']=put(bq[u].T,'u1');H['campo']=put(np.round(np.clip(C[u],-320,320)*100).T,'i2');H['lod']=[put(l,'u2') for l in L]
+    if hasattr(p,'sob'): H['sob']=p.sob;H['pr']=put(np.round(p.pr[u]*1e4).T,'i2');H['ao']=put(np.round(p.ao[u]*200),'u1')
+    nz_=np.nonzero(cob>0)[0]; H['cob']=[put(np.diff(np.r_[0,nz_]),'u2'),put(np.clip(cob[nz_]*20,0,255),'u1')]
+    import gzip;j=json.dumps(H,separators=(',',':')).encode();j+=b' '*((4-len(j)%4)%4);raw=np.uint32(len(j)).tobytes()+j+bytes(B);o=gzip.compress(raw,9,mtime=0);os.makedirs('../roupa',exist_ok=True);open(f'../roupa/{p.nome}-{c.sx}.bin.gz' if not hasattr(p,'sob') else f'../roupa/{p.nome}@{p.sob}.bin.gz','wb').write(o); print('  gravado',p.nome,c.sx,'v',len(u),'tri',[len(l)//3 for l in L],len(o)//1024,'KB',flush=True)
 def faz(c,n):
     if n in SAIAS: g=saia(c,n,*SAIAS[n]);t={};p=acaba(g,c,{})
     elif n in CALCADO: return calcado(c,n),{},None
