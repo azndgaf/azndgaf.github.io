@@ -1,0 +1,677 @@
+{
+"motor--cabine-laco.mp3": {
+"nota": 8.4,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.63
+],
+[
+"Car",
+0.47
+],
+[
+"Accelerating, revving, vroom",
+0.13
+],
+[
+"Motor vehicle (road)",
+0.12
+]
+],
+"certo": 0.47,
+"errado": [
+"Whir",
+0.07
+]
+},
+"motor--cabine.mp3": {
+"nota": 8.3,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.55
+],
+[
+"Car",
+0.46
+],
+[
+"Accelerating, revving, vroom",
+0.13
+],
+[
+"Car passing by",
+0.11
+]
+],
+"certo": 0.46,
+"errado": [
+"Whir",
+0.07
+]
+},
+"motor--dirige-laco.mp3": {
+"nota": 9.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.71
+],
+[
+"Car",
+0.49
+],
+[
+"Motor vehicle (road)",
+0.2
+],
+[
+"Traffic noise, roadway noise",
+0.18
+]
+],
+"certo": 0.49,
+"errado": [
+"Motorcycle",
+0.03
+]
+},
+"motor--dirige.mp3": {
+"nota": 8.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.6
+],
+[
+"Car",
+0.42
+],
+[
+"Motor vehicle (road)",
+0.14
+],
+[
+"Outside, urban or manmade",
+0.12
+]
+],
+"certo": 0.42,
+"errado": [
+"Music",
+0.04
+]
+},
+"motor--passa-laco.mp3": {
+"nota": 6.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.5
+],
+[
+"Car",
+0.16
+],
+[
+"Outside, urban or manmade",
+0.12
+],
+[
+"Traffic noise, roadway noise",
+0.11
+]
+],
+"certo": 0.16,
+"errado": [
+"Train",
+0.06
+]
+},
+"motor--passa.mp3": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.55
+],
+[
+"Traffic noise, roadway noise",
+0.28
+],
+[
+"Car",
+0.22
+],
+[
+"Motor vehicle (road)",
+0.11
+]
+],
+"certo": 0.22,
+"errado": [
+"Speech",
+0.08
+]
+},
+"paulista--12.4-40.mp3": {
+"nota": 7.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.49
+],
+[
+"Traffic noise, roadway noise",
+0.21
+],
+[
+"Car",
+0.15
+],
+[
+"Outside, urban or manmade",
+0.1
+]
+],
+"certo": 0.21,
+"errado": [
+"Wind",
+0.04
+]
+},
+"paulista--18.2-40.mp3": {
+"nota": 7.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.49
+],
+[
+"Train",
+0.25
+],
+[
+"Rail transport",
+0.17
+],
+[
+"Traffic noise, roadway noise",
+0.16
+]
+],
+"certo": 0.16,
+"errado": [
+"Train horn",
+0.03
+]
+},
+"paulista--2.5-40.mp3": {
+"nota": 8.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.52
+],
+[
+"Traffic noise, roadway noise",
+0.3
+],
+[
+"Car",
+0.25
+],
+[
+"Outside, urban or manmade",
+0.2
+]
+],
+"certo": 0.3,
+"errado": [
+"Music",
+0.02
+]
+},
+"paulista--REAL-25.mp3": {
+"nota": 6.7,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.43
+],
+[
+"Train",
+0.12
+],
+[
+"Car",
+0.1
+],
+[
+"Outside, urban or manmade",
+0.08
+]
+],
+"certo": 0.1,
+"errado": [
+"Rustle",
+0.03
+]
+},
+"paulista--REAL-45.mp3": {
+"nota": 5.2,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.47
+],
+[
+"Train",
+0.26
+],
+[
+"Railroad car, train wagon",
+0.21
+],
+[
+"Rail transport",
+0.21
+]
+],
+"certo": 0.16,
+"errado": [
+"Train wheels squealing",
+0.13
+]
+},
+"paulista--REAL-85.mp3": {
+"nota": 5.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.49
+],
+[
+"Train",
+0.13
+],
+[
+"Railroad car, train wagon",
+0.11
+],
+[
+"Bus",
+0.11
+]
+],
+"certo": 0.11,
+"errado": [
+"Air brake",
+0.06
+]
+},
+"paulista-domingo--11-0.mp3": {
+"nota": 7.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.51
+],
+[
+"Traffic noise, roadway noise",
+0.21
+],
+[
+"Car",
+0.16
+],
+[
+"Outside, urban or manmade",
+0.12
+]
+],
+"certo": 0.21,
+"errado": [
+"Wind",
+0.06
+]
+},
+"tiro--REAL-C_24.mp3": {
+"nota": 4.4,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.13
+],
+[
+"Silence",
+0.11
+],
+[
+"Gunshot, gunfire",
+0.04
+],
+[
+"Firecracker",
+0.04
+]
+],
+"certo": 0.04,
+"errado": [
+"Burst, pop",
+0.03
+]
+},
+"tiro--REAL-D_27.mp3": {
+"nota": 3.6,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.18
+],
+[
+"Silence",
+0.11
+],
+[
+"Firecracker",
+0.08
+],
+[
+"Sound effect",
+0.07
+]
+],
+"certo": 0.03,
+"errado": [
+"Burst, pop",
+0.03
+]
+},
+"tiro--REAL-G_13.mp3": {
+"nota": 5.5,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.18
+],
+[
+"Firecracker",
+0.07
+],
+[
+"Gunshot, gunfire",
+0.04
+],
+[
+"Silence",
+0.03
+]
+],
+"certo": 0.04,
+"errado": [
+"Whip",
+0.01
+]
+},
+"tiro--REAL-O_17.mp3": {
+"nota": 4.3,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.15
+],
+[
+"Firecracker",
+0.07
+],
+[
+"Silence",
+0.07
+],
+[
+"Sound effect",
+0.06
+]
+],
+"certo": 0.04,
+"errado": [
+"Chop",
+0.03
+]
+},
+"tiro--calibre12-meu.mp3": {
+"nota": 5.2,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.16
+],
+[
+"Gunshot, gunfire",
+0.15
+],
+[
+"Clang",
+0.12
+],
+[
+"Firecracker",
+0.08
+]
+],
+"certo": 0.15,
+"errado": [
+"Clang",
+0.12
+]
+},
+"tiro--fuzil-meu.mp3": {
+"nota": 3.3,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.22
+],
+[
+"Clang",
+0.14
+],
+[
+"Firecracker",
+0.11
+],
+[
+"Gunshot, gunfire",
+0.08
+]
+],
+"certo": 0.08,
+"errado": [
+"Clang",
+0.14
+]
+},
+"tiro--fuzil-tras.mp3": {
+"nota": 1.7,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.59
+],
+[
+"Firecracker",
+0.24
+],
+[
+"Outside, urban or manmade",
+0.07
+],
+[
+"Speech",
+0.05
+]
+],
+"certo": 0.01,
+"errado": [
+"Arrow",
+0.05
+]
+},
+"tiro--fuzil762-longe.mp3": {
+"nota": 3.3,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.27
+],
+[
+"Vehicle",
+0.18
+],
+[
+"Firecracker",
+0.09
+],
+[
+"Outside, urban or manmade",
+0.09
+]
+],
+"certo": 0.02,
+"errado": [
+"Race car, auto racing",
+0.02
+]
+},
+"tiro--pistola-frente.mp3": {
+"nota": 3.5,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.14
+],
+[
+"Arrow",
+0.08
+],
+[
+"Firecracker",
+0.06
+],
+[
+"Gunshot, gunfire",
+0.05
+]
+],
+"certo": 0.05,
+"errado": [
+"Arrow",
+0.08
+]
+},
+"tiro--pistola-meu.mp3": {
+"nota": 6.3,
+"passa": true,
+"ouviu": [
+[
+"Gunshot, gunfire",
+0.13
+],
+[
+"Fireworks",
+0.1
+],
+[
+"Machine gun",
+0.08
+],
+[
+"Firecracker",
+0.07
+]
+],
+"certo": 0.13,
+"errado": [
+"Clang",
+0.06
+]
+},
+"tiro--revolver-frente.mp3": {
+"nota": 2.7,
+"passa": false,
+"ouviu": [
+[
+"Fireworks",
+0.35
+],
+[
+"Firecracker",
+0.14
+],
+[
+"Vehicle",
+0.11
+],
+[
+"Outside, urban or manmade",
+0.1
+]
+],
+"certo": 0.02,
+"errado": [
+"Animal",
+0.03
+]
+},
+"tiro--submetralhadora-longe.mp3": {
+"nota": 5.5,
+"passa": true,
+"ouviu": [
+[
+"Fireworks",
+0.15
+],
+[
+"Gunshot, gunfire",
+0.08
+],
+[
+"Speech",
+0.06
+],
+[
+"Artillery fire",
+0.05
+]
+],
+"certo": 0.08,
+"errado": [
+"Arrow",
+0.05
+]
+}
+}

@@ -1,0 +1,7360 @@
+{
+"motor-diesel-alivio-1000": {
+"nota": 7.4,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.48
+],
+[
+"Engine",
+0.4
+],
+[
+"Idling",
+0.38
+],
+[
+"Medium engine (mid frequency)",
+0.23
+]
+],
+"certo": 0.4,
+"errado": [
+"Vibration",
+0.12
+],
+"gabarito": "motor:diesel",
+"cravado": 7.6
+},
+"motor-diesel-alivio-1900": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.34
+],
+[
+"Engine",
+0.15
+],
+[
+"Heavy engine (low frequency)",
+0.12
+],
+[
+"Idling",
+0.1
+]
+],
+"certo": 0.15,
+"errado": [
+"Vibration",
+0.05
+],
+"gabarito": "motor:diesel",
+"cravado": 6.9
+},
+"motor-diesel-alivio-2500": {
+"nota": 7.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.32
+],
+[
+"Engine",
+0.24
+],
+[
+"Medium engine (mid frequency)",
+0.14
+],
+[
+"Heavy engine (low frequency)",
+0.14
+]
+],
+"certo": 0.24,
+"errado": [
+"Music",
+0.08
+],
+"gabarito": "motor:diesel",
+"cravado": 7.5
+},
+"motor-diesel-alivio-3100": {
+"nota": 7.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.36
+],
+[
+"Engine",
+0.17
+],
+[
+"Medium engine (mid frequency)",
+0.16
+],
+[
+"Car",
+0.13
+]
+],
+"certo": 0.17,
+"errado": [
+"Vibration",
+0.05
+],
+"gabarito": "motor:diesel",
+"cravado": 6.2
+},
+"motor-diesel-pe-1000": {
+"nota": 7.4,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.48
+],
+[
+"Engine",
+0.42
+],
+[
+"Idling",
+0.38
+],
+[
+"Medium engine (mid frequency)",
+0.24
+]
+],
+"certo": 0.42,
+"errado": [
+"Vibration",
+0.12
+],
+"gabarito": "motor:diesel",
+"cravado": 7.6
+},
+"motor-diesel-pe-1900": {
+"nota": 7.4,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.39
+],
+[
+"Engine",
+0.3
+],
+[
+"Idling",
+0.23
+],
+[
+"Heavy engine (low frequency)",
+0.14
+]
+],
+"certo": 0.3,
+"errado": [
+"Vibration",
+0.09
+],
+"gabarito": "motor:diesel",
+"cravado": 7.3
+},
+"motor-diesel-pe-2500": {
+"nota": 3.2,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.26
+],
+[
+"Engine",
+0.14
+],
+[
+"Vehicle",
+0.11
+],
+[
+"Cacophony",
+0.07
+]
+],
+"certo": 0.14,
+"errado": [
+"Music",
+0.26
+],
+"gabarito": "motor:diesel",
+"cravado": 4.1
+},
+"motor-diesel-pe-3100": {
+"nota": 7.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.31
+],
+[
+"Engine",
+0.29
+],
+[
+"Medium engine (mid frequency)",
+0.18
+],
+[
+"Idling",
+0.14
+]
+],
+"certo": 0.29,
+"errado": [
+"Vibration",
+0.1
+],
+"gabarito": "motor:diesel",
+"cravado": 6.5
+},
+"motor-eletrico-alivio-1500": {
+"nota": 0.5,
+"passa": false,
+"ouviu": [
+[
+"Siren",
+0.43
+],
+[
+"Police car (siren)",
+0.12
+],
+[
+"Vehicle",
+0.12
+],
+[
+"Civil defense siren",
+0.09
+]
+],
+"certo": 0.02,
+"errado": [
+"Siren",
+0.43
+],
+"gabarito": "motor:eletrico",
+"cravado": 5.5
+},
+"motor-eletrico-alivio-3000": {
+"nota": 3.0,
+"passa": false,
+"ouviu": [
+[
+"Tools",
+0.07
+],
+[
+"Jet engine",
+0.06
+],
+[
+"Vehicle",
+0.06
+],
+[
+"Drill",
+0.05
+]
+],
+"certo": 0.04,
+"errado": [
+"Tools",
+0.07
+],
+"gabarito": "motor:eletrico",
+"cravado": 4.5
+},
+"motor-eletrico-alivio-6000": {
+"nota": 1.1,
+"passa": false,
+"ouviu": [
+[
+"Drill",
+0.21
+],
+[
+"Tools",
+0.21
+],
+[
+"Power tool",
+0.11
+],
+[
+"Jet engine",
+0.07
+]
+],
+"certo": 0.03,
+"errado": [
+"Drill",
+0.21
+],
+"gabarito": "motor:eletrico",
+"cravado": 3.5
+},
+"motor-eletrico-pe-1500": {
+"nota": 0.5,
+"passa": false,
+"ouviu": [
+[
+"Siren",
+0.43
+],
+[
+"Police car (siren)",
+0.12
+],
+[
+"Vehicle",
+0.12
+],
+[
+"Civil defense siren",
+0.09
+]
+],
+"certo": 0.02,
+"errado": [
+"Siren",
+0.43
+],
+"gabarito": "motor:eletrico",
+"cravado": 5.5
+},
+"motor-eletrico-pe-3000": {
+"nota": 3.0,
+"passa": false,
+"ouviu": [
+[
+"Tools",
+0.07
+],
+[
+"Jet engine",
+0.06
+],
+[
+"Vehicle",
+0.06
+],
+[
+"Drill",
+0.05
+]
+],
+"certo": 0.04,
+"errado": [
+"Tools",
+0.07
+],
+"gabarito": "motor:eletrico",
+"cravado": 4.5
+},
+"motor-eletrico-pe-6000": {
+"nota": 1.1,
+"passa": false,
+"ouviu": [
+[
+"Drill",
+0.21
+],
+[
+"Tools",
+0.21
+],
+[
+"Power tool",
+0.11
+],
+[
+"Jet engine",
+0.07
+]
+],
+"certo": 0.03,
+"errado": [
+"Drill",
+0.21
+],
+"gabarito": "motor:eletrico",
+"cravado": 3.5
+},
+"motor-gasto-alivio-1080": {
+"nota": 5.3,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.39
+],
+[
+"Engine",
+0.17
+],
+[
+"Medium engine (mid frequency)",
+0.13
+],
+[
+"Clatter",
+0.13
+]
+],
+"certo": 0.17,
+"errado": [
+"Clatter",
+0.13
+],
+"gabarito": "motor",
+"cravado": 6.2
+},
+"motor-gasto-alivio-1500": {
+"nota": 2.5,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.38
+],
+[
+"Motorcycle",
+0.2
+],
+[
+"Car",
+0.07
+],
+[
+"Whir",
+0.06
+]
+],
+"certo": 0.07,
+"errado": [
+"Motorcycle",
+0.2
+],
+"gabarito": "motor",
+"cravado": 3.4
+},
+"motor-gasto-alivio-2900": {
+"nota": 4.1,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.23
+],
+[
+"Music",
+0.14
+],
+[
+"Car",
+0.11
+],
+[
+"Rumble",
+0.08
+]
+],
+"certo": 0.11,
+"errado": [
+"Music",
+0.14
+],
+"gabarito": "motor",
+"cravado": 2.6
+},
+"motor-gasto-pe-1080": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.38
+],
+[
+"Engine",
+0.2
+],
+[
+"Medium engine (mid frequency)",
+0.14
+],
+[
+"Idling",
+0.14
+]
+],
+"certo": 0.2,
+"errado": [
+"Clatter",
+0.12
+],
+"gabarito": "motor",
+"cravado": 6.8
+},
+"motor-gasto-pe-1500": {
+"nota": 0.8,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.26
+],
+[
+"Vehicle",
+0.1
+],
+[
+"Electronic music",
+0.07
+],
+[
+"Sound effect",
+0.05
+]
+],
+"certo": 0.03,
+"errado": [
+"Music",
+0.26
+],
+"gabarito": "motor",
+"cravado": 0.9
+},
+"motor-gasto-pe-1900": {
+"nota": 5.6,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.39
+],
+[
+"Engine",
+0.11
+],
+[
+"Car",
+0.1
+],
+[
+"Medium engine (mid frequency)",
+0.07
+]
+],
+"certo": 0.11,
+"errado": [
+"Music",
+0.06
+],
+"gabarito": "motor",
+"cravado": 4.9
+},
+"motor-gasto-pe-2700": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.34
+],
+[
+"Car",
+0.15
+],
+[
+"Whir",
+0.09
+],
+[
+"Engine",
+0.08
+]
+],
+"certo": 0.15,
+"errado": [
+"Whir",
+0.09
+],
+"gabarito": "motor",
+"cravado": 4.3
+},
+"motor-gasto-pe-3500": {
+"nota": 2.3,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.16
+],
+[
+"Vehicle",
+0.12
+],
+[
+"Buzz",
+0.07
+],
+[
+"Car",
+0.05
+]
+],
+"certo": 0.05,
+"errado": [
+"Music",
+0.16
+],
+"gabarito": "motor",
+"cravado": 0.8
+},
+"motor-gasto-pe-4400": {
+"nota": 7.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.45
+],
+[
+"Car",
+0.32
+],
+[
+"Accelerating, revving, vroom",
+0.16
+],
+[
+"Motor vehicle (road)",
+0.11
+]
+],
+"certo": 0.32,
+"errado": [
+"Whir",
+0.07
+],
+"gabarito": "motor",
+"cravado": 3.7
+},
+"motor-moto160-alivio-1440": {
+"nota": 6.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.45
+],
+[
+"Motorcycle",
+0.24
+],
+[
+"Idling",
+0.22
+],
+[
+"Engine",
+0.21
+]
+],
+"certo": 0.24,
+"errado": [
+"Clatter",
+0.1
+],
+"gabarito": "motor:moto160",
+"cravado": 6.8
+},
+"motor-moto160-alivio-3800": {
+"nota": 5.4,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.32
+],
+[
+"Motorcycle",
+0.14
+],
+[
+"Clatter",
+0.1
+],
+[
+"Engine",
+0.08
+]
+],
+"certo": 0.14,
+"errado": [
+"Clatter",
+0.1
+],
+"gabarito": "motor:moto160",
+"cravado": 5.1
+},
+"motor-moto160-alivio-4800": {
+"nota": 3.9,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.19
+],
+[
+"Music",
+0.11
+],
+[
+"Engine",
+0.08
+],
+[
+"Motorcycle",
+0.07
+]
+],
+"certo": 0.08,
+"errado": [
+"Music",
+0.11
+],
+"gabarito": "motor:moto160",
+"cravado": 2.6
+},
+"motor-moto160-alivio-5700": {
+"nota": 0.7,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.3
+],
+[
+"Sampler",
+0.07
+],
+[
+"Synthesizer",
+0.05
+],
+[
+"Cacophony",
+0.04
+]
+],
+"certo": 0.02,
+"errado": [
+"Music",
+0.3
+],
+"gabarito": "motor:moto160",
+"cravado": 0.7
+},
+"motor-moto160-pe-1440": {
+"nota": 7.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.44
+],
+[
+"Engine",
+0.26
+],
+[
+"Idling",
+0.24
+],
+[
+"Motorcycle",
+0.2
+]
+],
+"certo": 0.26,
+"errado": [
+"Heavy engine (low frequency)",
+0.09
+],
+"gabarito": "motor:moto160",
+"cravado": 7.1
+},
+"motor-moto160-pe-3800": {
+"nota": 4.4,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.18
+],
+[
+"Music",
+0.1
+],
+[
+"Engine",
+0.1
+],
+[
+"Idling",
+0.09
+]
+],
+"certo": 0.1,
+"errado": [
+"Music",
+0.1
+],
+"gabarito": "motor:moto160",
+"cravado": 4.9
+},
+"motor-moto160-pe-4800": {
+"nota": 0.5,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.3
+],
+[
+"Synthesizer",
+0.08
+],
+[
+"Sampler",
+0.08
+],
+[
+"Cacophony",
+0.05
+]
+],
+"certo": 0.02,
+"errado": [
+"Music",
+0.3
+],
+"gabarito": "motor:moto160",
+"cravado": 0.8
+},
+"motor-moto160-pe-5900": {
+"nota": 1.1,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.24
+],
+[
+"Synthesizer",
+0.08
+],
+[
+"Vehicle",
+0.06
+],
+[
+"Cacophony",
+0.06
+]
+],
+"certo": 0.03,
+"errado": [
+"Music",
+0.24
+],
+"gabarito": "motor:moto160",
+"cravado": 1.9
+},
+"motor-moto600-alivio-1200": {
+"nota": 5.5,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.38
+],
+[
+"Engine",
+0.16
+],
+[
+"Motorboat, speedboat",
+0.11
+],
+[
+"Medium engine (mid frequency)",
+0.1
+]
+],
+"certo": 0.16,
+"errado": [
+"Motorboat, speedboat",
+0.11
+],
+"gabarito": "motor:moto600",
+"cravado": 6.4
+},
+"motor-moto600-alivio-5300": {
+"nota": 4.7,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.53
+],
+[
+"Car",
+0.35
+],
+[
+"Car passing by",
+0.16
+],
+[
+"Accelerating, revving, vroom",
+0.16
+]
+],
+"certo": 0.16,
+"errado": [
+"Car passing by",
+0.16
+],
+"gabarito": "motor:moto600",
+"cravado": 3.6
+},
+"motor-moto600-alivio-6500": {
+"nota": 5.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.5
+],
+[
+"Car",
+0.3
+],
+[
+"Accelerating, revving, vroom",
+0.17
+],
+[
+"Car passing by",
+0.11
+]
+],
+"certo": 0.17,
+"errado": [
+"Car passing by",
+0.11
+],
+"gabarito": "motor:moto600",
+"cravado": 2.3
+},
+"motor-moto600-pe-1200": {
+"nota": 5.5,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.38
+],
+[
+"Engine",
+0.16
+],
+[
+"Motorboat, speedboat",
+0.11
+],
+[
+"Medium engine (mid frequency)",
+0.1
+]
+],
+"certo": 0.16,
+"errado": [
+"Motorboat, speedboat",
+0.11
+],
+"gabarito": "motor:moto600",
+"cravado": 6.4
+},
+"motor-moto600-pe-2280": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.41
+],
+[
+"Engine",
+0.37
+],
+[
+"Idling",
+0.27
+],
+[
+"Medium engine (mid frequency)",
+0.23
+]
+],
+"certo": 0.37,
+"errado": [
+"Vibration",
+0.15
+],
+"gabarito": "motor:moto600",
+"cravado": 6.6
+},
+"motor-moto600-pe-5300": {
+"nota": 5.2,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.56
+],
+[
+"Car",
+0.35
+],
+[
+"Accelerating, revving, vroom",
+0.18
+],
+[
+"Car passing by",
+0.15
+]
+],
+"certo": 0.18,
+"errado": [
+"Car passing by",
+0.15
+],
+"gabarito": "motor:moto600",
+"cravado": 3.2
+},
+"motor-moto600-pe-6200": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.4
+],
+[
+"Car",
+0.18
+],
+[
+"Accelerating, revving, vroom",
+0.12
+],
+[
+"Race car, auto racing",
+0.06
+]
+],
+"certo": 0.12,
+"errado": [
+"Race car, auto racing",
+0.06
+],
+"gabarito": "motor:moto600",
+"cravado": 2.3
+},
+"motor-moto600-pe-7000": {
+"nota": 4.8,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.56
+],
+[
+"Car",
+0.36
+],
+[
+"Accelerating, revving, vroom",
+0.15
+],
+[
+"Car passing by",
+0.15
+]
+],
+"certo": 0.15,
+"errado": [
+"Car passing by",
+0.15
+],
+"gabarito": "motor:moto600",
+"cravado": 1.3
+},
+"motor-onibus-pe-640": {
+"nota": 5.0,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.44
+],
+[
+"Engine",
+0.16
+],
+[
+"Idling",
+0.15
+],
+[
+"Clatter",
+0.14
+]
+],
+"certo": 0.16,
+"errado": [
+"Clatter",
+0.14
+],
+"gabarito": "motor:onibus",
+"cravado": 5.6
+},
+"motor-popular-alivio-820": {
+"nota": 7.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.58
+],
+[
+"Engine",
+0.38
+],
+[
+"Idling",
+0.32
+],
+[
+"Car",
+0.27
+]
+],
+"certo": 0.38,
+"errado": [
+"Vibration",
+0.13
+],
+"gabarito": "motor",
+"cravado": 7.0
+},
+"motor-popular-alivio-1600": {
+"nota": 7.4,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.41
+],
+[
+"Car",
+0.4
+],
+[
+"Rumble",
+0.12
+],
+[
+"Motor vehicle (road)",
+0.11
+]
+],
+"certo": 0.4,
+"errado": [
+"Rumble",
+0.12
+],
+"gabarito": "motor",
+"cravado": 6.8
+},
+"motor-popular-alivio-2400": {
+"nota": 8.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.48
+],
+[
+"Car",
+0.41
+],
+[
+"Accelerating, revving, vroom",
+0.12
+],
+[
+"Motor vehicle (road)",
+0.12
+]
+],
+"certo": 0.41,
+"errado": [
+"Race car, auto racing",
+0.05
+],
+"gabarito": "motor",
+"cravado": 7.0
+},
+"motor-popular-alivio-3200": {
+"nota": 7.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.51
+],
+[
+"Car",
+0.36
+],
+[
+"Motor vehicle (road)",
+0.11
+],
+[
+"Accelerating, revving, vroom",
+0.09
+]
+],
+"certo": 0.36,
+"errado": [
+"Rumble",
+0.08
+],
+"gabarito": "motor",
+"cravado": 6.2
+},
+"motor-popular-alivio-4200": {
+"nota": 6.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.53
+],
+[
+"Car",
+0.29
+],
+[
+"Accelerating, revving, vroom",
+0.15
+],
+[
+"Medium engine (mid frequency)",
+0.12
+]
+],
+"certo": 0.29,
+"errado": [
+"Motorcycle",
+0.11
+],
+"gabarito": "motor",
+"cravado": 4.4
+},
+"motor-popular-cabine-alivio-820": {
+"nota": 7.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.69
+],
+[
+"Car",
+0.3
+],
+[
+"Engine",
+0.16
+],
+[
+"Truck",
+0.13
+]
+],
+"certo": 0.3,
+"errado": [
+"Vibration",
+0.06
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 7.5
+},
+"motor-popular-cabine-alivio-2000": {
+"nota": 8.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.48
+],
+[
+"Car",
+0.43
+],
+[
+"Motor vehicle (road)",
+0.13
+],
+[
+"Rumble",
+0.13
+]
+],
+"certo": 0.43,
+"errado": [
+"Whir",
+0.08
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 8.4
+},
+"motor-popular-cabine-alivio-3200": {
+"nota": 8.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.56
+],
+[
+"Car",
+0.42
+],
+[
+"Motor vehicle (road)",
+0.14
+],
+[
+"Rumble",
+0.13
+]
+],
+"certo": 0.42,
+"errado": [
+"Clatter",
+0.04
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 8.3
+},
+"motor-popular-cabine-pe-820": {
+"nota": 6.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.59
+],
+[
+"Car",
+0.25
+],
+[
+"Engine",
+0.24
+],
+[
+"Idling",
+0.23
+]
+],
+"certo": 0.25,
+"errado": [
+"Vibration",
+0.09
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 6.9
+},
+"motor-popular-cabine-pe-1700": {
+"nota": 8.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.55
+],
+[
+"Car",
+0.47
+],
+[
+"Rumble",
+0.15
+],
+[
+"Accelerating, revving, vroom",
+0.15
+]
+],
+"certo": 0.47,
+"errado": [
+"Clatter",
+0.04
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 8.6
+},
+"motor-popular-cabine-pe-2500": {
+"nota": 8.4,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.45
+],
+[
+"Car",
+0.43
+],
+[
+"Accelerating, revving, vroom",
+0.13
+],
+[
+"Motor vehicle (road)",
+0.1
+]
+],
+"certo": 0.43,
+"errado": [
+"Rustle",
+0.06
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 8.5
+},
+"motor-popular-cabine-pe-3500": {
+"nota": 8.5,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.44
+],
+[
+"Car",
+0.39
+],
+[
+"Accelerating, revving, vroom",
+0.16
+],
+[
+"Motor vehicle (road)",
+0.07
+]
+],
+"certo": 0.39,
+"errado": [
+"Clatter",
+0.05
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 8.3
+},
+"motor-popular-cabine-pe-4600": {
+"nota": 5.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.57
+],
+[
+"Car",
+0.22
+],
+[
+"Motorboat, speedboat",
+0.14
+],
+[
+"Motorcycle",
+0.13
+]
+],
+"certo": 0.22,
+"errado": [
+"Motorboat, speedboat",
+0.14
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 2.7
+},
+"motor-popular-cabine-pe-5600": {
+"nota": 6.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.52
+],
+[
+"Car",
+0.28
+],
+[
+"Accelerating, revving, vroom",
+0.16
+],
+[
+"Motorcycle",
+0.15
+]
+],
+"certo": 0.28,
+"errado": [
+"Motorcycle",
+0.15
+],
+"gabarito": "motor:popular-cabine",
+"cravado": 0.7
+},
+"motor-popular-pe-820": {
+"nota": 7.0,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.57
+],
+[
+"Engine",
+0.39
+],
+[
+"Idling",
+0.33
+],
+[
+"Medium engine (mid frequency)",
+0.25
+]
+],
+"certo": 0.39,
+"errado": [
+"Vibration",
+0.15
+],
+"gabarito": "motor",
+"cravado": 6.6
+},
+"motor-popular-pe-1700": {
+"nota": 8.5,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.53
+],
+[
+"Car",
+0.47
+],
+[
+"Accelerating, revving, vroom",
+0.15
+],
+[
+"Motor vehicle (road)",
+0.11
+]
+],
+"certo": 0.47,
+"errado": [
+"Rumble",
+0.06
+],
+"gabarito": "motor",
+"cravado": 8.3
+},
+"motor-popular-pe-2500": {
+"nota": 8.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.51
+],
+[
+"Car",
+0.41
+],
+[
+"Accelerating, revving, vroom",
+0.14
+],
+[
+"Motor vehicle (road)",
+0.1
+]
+],
+"certo": 0.41,
+"errado": [
+"Speech",
+0.05
+],
+"gabarito": "motor",
+"cravado": 8.0
+},
+"motor-popular-pe-3300": {
+"nota": 8.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.52
+],
+[
+"Car",
+0.37
+],
+[
+"Accelerating, revving, vroom",
+0.16
+],
+[
+"Motor vehicle (road)",
+0.09
+]
+],
+"certo": 0.37,
+"errado": [
+"Rumble",
+0.06
+],
+"gabarito": "motor",
+"cravado": 5.6
+},
+"motor-popular-pe-4300": {
+"nota": 6.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.5
+],
+[
+"Car",
+0.26
+],
+[
+"Accelerating, revving, vroom",
+0.13
+],
+[
+"Motorcycle",
+0.12
+]
+],
+"certo": 0.26,
+"errado": [
+"Motorcycle",
+0.12
+],
+"gabarito": "motor",
+"cravado": 2.6
+},
+"motor-popular-pe-5500": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.43
+],
+[
+"Car",
+0.21
+],
+[
+"Accelerating, revving, vroom",
+0.13
+],
+[
+"Motorcycle",
+0.12
+]
+],
+"certo": 0.21,
+"errado": [
+"Motorcycle",
+0.12
+],
+"gabarito": "motor",
+"cravado": 0.9
+},
+"motor-scooter-alivio-3000": {
+"nota": 7.0,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.34
+],
+[
+"Motorcycle",
+0.25
+],
+[
+"Music",
+0.09
+],
+[
+"Engine",
+0.06
+]
+],
+"certo": 0.25,
+"errado": [
+"Music",
+0.09
+],
+"gabarito": "motor:scooter",
+"cravado": 5.5
+},
+"motor-scooter-alivio-4000": {
+"nota": 6.3,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.27
+],
+[
+"Motorcycle",
+0.16
+],
+[
+"Music",
+0.07
+],
+[
+"Clatter",
+0.07
+]
+],
+"certo": 0.16,
+"errado": [
+"Music",
+0.07
+],
+"gabarito": "motor:scooter",
+"cravado": 3.6
+},
+"motor-scooter-pe-3000": {
+"nota": 2.1,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.2
+],
+[
+"Music",
+0.16
+],
+[
+"Car",
+0.06
+],
+[
+"Motorcycle",
+0.05
+]
+],
+"certo": 0.05,
+"errado": [
+"Music",
+0.16
+],
+"gabarito": "motor:scooter",
+"cravado": 1.5
+},
+"motor-scooter-pe-3700": {
+"nota": 0.6,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.32
+],
+[
+"Vehicle",
+0.13
+],
+[
+"Car",
+0.05
+],
+[
+"Electronic music",
+0.04
+]
+],
+"certo": 0.02,
+"errado": [
+"Music",
+0.32
+],
+"gabarito": "motor:scooter",
+"cravado": 0.4
+},
+"motor-scooter-pe-4600": {
+"nota": 3.4,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.19
+],
+[
+"Music",
+0.12
+],
+[
+"Medium engine (mid frequency)",
+0.07
+],
+[
+"Accelerating, revving, vroom",
+0.07
+]
+],
+"certo": 0.07,
+"errado": [
+"Music",
+0.12
+],
+"gabarito": "motor:scooter",
+"cravado": 3.0
+},
+"motor-seis-alivio-940": {
+"nota": 3.8,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.24
+],
+[
+"Music",
+0.07
+],
+[
+"Motorboat, speedboat",
+0.06
+],
+[
+"Engine",
+0.06
+]
+],
+"certo": 0.06,
+"errado": [
+"Music",
+0.07
+],
+"gabarito": "motor",
+"cravado": 2.7
+},
+"motor-seis-alivio-2400": {
+"nota": 3.7,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.19
+],
+[
+"Music",
+0.07
+],
+[
+"Car",
+0.05
+],
+[
+"Sound effect",
+0.04
+]
+],
+"certo": 0.05,
+"errado": [
+"Music",
+0.07
+],
+"gabarito": "motor",
+"cravado": 2.7
+},
+"motor-seis-alivio-3900": {
+"nota": 4.7,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.21
+],
+[
+"Car",
+0.06
+],
+[
+"Motorboat, speedboat",
+0.05
+],
+[
+"Sound effect",
+0.05
+]
+],
+"certo": 0.06,
+"errado": [
+"Motorboat, speedboat",
+0.05
+],
+"gabarito": "motor",
+"cravado": 2.2
+},
+"motor-seis-pe-940": {
+"nota": 3.8,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.26
+],
+[
+"Music",
+0.1
+],
+[
+"Motorboat, speedboat",
+0.09
+],
+[
+"Engine",
+0.07
+]
+],
+"certo": 0.07,
+"errado": [
+"Music",
+0.1
+],
+"gabarito": "motor",
+"cravado": 3.0
+},
+"motor-seis-pe-2400": {
+"nota": 4.9,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.26
+],
+[
+"Engine",
+0.09
+],
+[
+"Car",
+0.07
+],
+[
+"Music",
+0.07
+]
+],
+"certo": 0.09,
+"errado": [
+"Music",
+0.07
+],
+"gabarito": "motor",
+"cravado": 4.7
+},
+"motor-seis-pe-3100": {
+"nota": 4.2,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.2
+],
+[
+"Siren",
+0.06
+],
+[
+"Music",
+0.06
+],
+[
+"Engine",
+0.06
+]
+],
+"certo": 0.06,
+"errado": [
+"Siren",
+0.06
+],
+"gabarito": "motor",
+"cravado": 4.4
+},
+"motor-seis-pe-3900": {
+"nota": 3.9,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.34
+],
+[
+"Siren",
+0.13
+],
+[
+"Car",
+0.1
+],
+[
+"Engine",
+0.07
+]
+],
+"certo": 0.1,
+"errado": [
+"Siren",
+0.13
+],
+"gabarito": "motor",
+"cravado": 2.9
+},
+"motor-seis-pe-4600": {
+"nota": 5.3,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.32
+],
+[
+"Car",
+0.13
+],
+[
+"Siren",
+0.1
+],
+[
+"Accelerating, revving, vroom",
+0.1
+]
+],
+"certo": 0.13,
+"errado": [
+"Siren",
+0.1
+],
+"gabarito": "motor",
+"cravado": 2.7
+},
+"motor-turbo-alivio-1200": {
+"nota": 6.4,
+"passa": true,
+"ouviu": [
+[
+"Engine",
+0.35
+],
+[
+"Vehicle",
+0.34
+],
+[
+"Idling",
+0.22
+],
+[
+"Vibration",
+0.18
+]
+],
+"certo": 0.35,
+"errado": [
+"Vibration",
+0.18
+],
+"gabarito": "motor",
+"cravado": 6.7
+},
+"motor-turbo-pe-1200": {
+"nota": 6.3,
+"passa": false,
+"ouviu": [
+[
+"Engine",
+0.35
+],
+[
+"Vehicle",
+0.34
+],
+[
+"Idling",
+0.22
+],
+[
+"Vibration",
+0.19
+]
+],
+"certo": 0.35,
+"errado": [
+"Vibration",
+0.19
+],
+"gabarito": "motor",
+"cravado": 6.6
+},
+"motor-turbo-pe-2650": {
+"nota": 6.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.33
+],
+[
+"Engine",
+0.18
+],
+[
+"Idling",
+0.1
+],
+[
+"Heavy engine (low frequency)",
+0.08
+]
+],
+"certo": 0.18,
+"errado": [
+"Vibration",
+0.07
+],
+"gabarito": "motor",
+"cravado": 7.0
+},
+"motor-turbo-pe-4000": {
+"nota": 6.5,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.3
+],
+[
+"Engine",
+0.17
+],
+[
+"Medium engine (mid frequency)",
+0.13
+],
+[
+"Accelerating, revving, vroom",
+0.1
+]
+],
+"certo": 0.17,
+"errado": [
+"Music",
+0.07
+],
+"gabarito": "motor",
+"cravado": 4.0
+},
+"motor-turbo-pe-5200": {
+"nota": 6.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.33
+],
+[
+"Car",
+0.19
+],
+[
+"Engine",
+0.16
+],
+[
+"Accelerating, revving, vroom",
+0.15
+]
+],
+"certo": 0.19,
+"errado": [
+"Music",
+0.08
+],
+"gabarito": "motor",
+"cravado": 2.8
+},
+"pistola-tiro": {
+"nota": 6.6,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.2
+],
+[
+"Gunshot, gunfire",
+0.14
+],
+[
+"Cap gun",
+0.09
+],
+[
+"Slap, smack",
+0.05
+]
+],
+"certo": 0.14,
+"errado": [
+"Slap, smack",
+0.05
+],
+"gabarito": "arma"
+},
+"pistola-longe": {
+"nota": 8.6,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.24
+],
+[
+"Gunshot, gunfire",
+0.21
+],
+[
+"Machine gun",
+0.16
+],
+[
+"Outside, rural or natural",
+0.02
+]
+],
+"certo": 0.21,
+"errado": [
+"Clatter",
+0.01
+],
+"gabarito": "arma"
+},
+"pistola-ferrolho": {
+"nota": 2.6,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.28
+],
+[
+"Scissors",
+0.11
+],
+[
+"Camera",
+0.1
+],
+[
+"Sound effect",
+0.04
+]
+],
+"certo": 0.11,
+"errado": [
+"Single-lens reflex camera",
+0.28
+],
+"gabarito": "arma-mec"
+},
+"pistola-pente-entra": {
+"nota": 5.2,
+"passa": false,
+"ouviu": [
+[
+"Scissors",
+0.11
+],
+[
+"Single-lens reflex camera",
+0.08
+],
+[
+"Tick",
+0.07
+],
+[
+"Sound effect",
+0.06
+]
+],
+"certo": 0.11,
+"errado": [
+"Single-lens reflex camera",
+0.08
+],
+"gabarito": "arma-mec"
+},
+"pistola-pente-sai": {
+"nota": 5.5,
+"passa": false,
+"ouviu": [
+[
+"Tick",
+0.16
+],
+[
+"Single-lens reflex camera",
+0.11
+],
+[
+"Sound effect",
+0.07
+],
+[
+"Tick-tock",
+0.06
+]
+],
+"certo": 0.16,
+"errado": [
+"Single-lens reflex camera",
+0.11
+],
+"gabarito": "arma-mec"
+},
+"pistola-seco": {
+"nota": 6.0,
+"passa": true,
+"ouviu": [
+[
+"Tick",
+0.19
+],
+[
+"Tick-tock",
+0.11
+],
+[
+"Clock",
+0.09
+],
+[
+"Ping",
+0.05
+]
+],
+"certo": 0.19,
+"errado": [
+"Tick-tock",
+0.11
+],
+"gabarito": "arma-mec"
+},
+"revolver-tiro": {
+"nota": 5.2,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.26
+],
+[
+"Gunshot, gunfire",
+0.06
+],
+[
+"Clapping",
+0.04
+],
+[
+"Slap, smack",
+0.03
+]
+],
+"certo": 0.06,
+"errado": [
+"Clapping",
+0.04
+],
+"gabarito": "arma"
+},
+"revolver-longe": {
+"nota": 8.3,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.4
+],
+[
+"Gunshot, gunfire",
+0.19
+],
+[
+"Machine gun",
+0.11
+],
+[
+"Clatter",
+0.02
+]
+],
+"certo": 0.19,
+"errado": [
+"Clatter",
+0.02
+],
+"gabarito": "arma"
+},
+"revolver-abre": {
+"nota": 4.7,
+"passa": false,
+"ouviu": [
+[
+"Tick",
+0.13
+],
+[
+"Clock",
+0.12
+],
+[
+"Scissors",
+0.12
+],
+[
+"Tick-tock",
+0.07
+]
+],
+"certo": 0.13,
+"errado": [
+"Clock",
+0.12
+],
+"gabarito": "arma-mec"
+},
+"revolver-cartucho": {
+"nota": 4.1,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.07
+],
+[
+"Tick",
+0.06
+],
+[
+"Scissors",
+0.05
+],
+[
+"Clock",
+0.04
+]
+],
+"certo": 0.06,
+"errado": [
+"Single-lens reflex camera",
+0.07
+],
+"gabarito": "arma-mec"
+},
+"revolver-fecha": {
+"nota": 2.6,
+"passa": false,
+"ouviu": [
+[
+"Ping",
+0.16
+],
+[
+"Scissors",
+0.06
+],
+[
+"Ding",
+0.06
+],
+[
+"Tick",
+0.06
+]
+],
+"certo": 0.06,
+"errado": [
+"Ping",
+0.16
+],
+"gabarito": "arma-mec"
+},
+"revolver-gira": {
+"nota": 1.6,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.09
+],
+[
+"Buzzer",
+0.04
+],
+[
+"Fire alarm",
+0.02
+],
+[
+"Rattle",
+0.02
+]
+],
+"certo": 0.01,
+"errado": [
+"Buzzer",
+0.04
+],
+"gabarito": "arma-mec"
+},
+"revolver-seco": {
+"nota": 5.7,
+"passa": true,
+"ouviu": [
+[
+"Scissors",
+0.17
+],
+[
+"Ping",
+0.11
+],
+[
+"Tick",
+0.08
+],
+[
+"Tick-tock",
+0.03
+]
+],
+"certo": 0.17,
+"errado": [
+"Ping",
+0.11
+],
+"gabarito": "arma-mec"
+},
+"submetralhadora-tiro": {
+"nota": 9.0,
+"passa": true,
+"ouviu": [
+[
+"Gunshot, gunfire",
+0.37
+],
+[
+"Sound effect",
+0.21
+],
+[
+"Machine gun",
+0.18
+],
+[
+"Cap gun",
+0.07
+]
+],
+"certo": 0.37,
+"errado": [
+"Slap, smack",
+0.02
+],
+"gabarito": "arma"
+},
+"submetralhadora-longe": {
+"nota": 8.7,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.25
+],
+[
+"Gunshot, gunfire",
+0.24
+],
+[
+"Machine gun",
+0.09
+],
+[
+"Artillery fire",
+0.04
+]
+],
+"certo": 0.24,
+"errado": [
+"Clatter",
+0.01
+],
+"gabarito": "arma"
+},
+"submetralhadora-ferrolho": {
+"nota": 3.3,
+"passa": false,
+"ouviu": [
+[
+"Cap gun",
+0.23
+],
+[
+"Single-lens reflex camera",
+0.15
+],
+[
+"Gunshot, gunfire",
+0.12
+],
+[
+"Sound effect",
+0.06
+]
+],
+"certo": 0.12,
+"errado": [
+"Cap gun",
+0.23
+],
+"gabarito": "arma-mec"
+},
+"submetralhadora-pente-entra": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Scissors",
+0.17
+],
+[
+"Cap gun",
+0.1
+],
+[
+"Sound effect",
+0.07
+],
+[
+"Gunshot, gunfire",
+0.06
+]
+],
+"certo": 0.17,
+"errado": [
+"Cap gun",
+0.1
+],
+"gabarito": "arma-mec"
+},
+"submetralhadora-pente-sai": {
+"nota": 5.8,
+"passa": true,
+"ouviu": [
+[
+"Tick",
+0.22
+],
+[
+"Tick-tock",
+0.14
+],
+[
+"Clock",
+0.14
+],
+[
+"Single-lens reflex camera",
+0.06
+]
+],
+"certo": 0.22,
+"errado": [
+"Tick-tock",
+0.14
+],
+"gabarito": "arma-mec"
+},
+"submetralhadora-seco": {
+"nota": 3.5,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.1
+],
+[
+"Cap gun",
+0.05
+],
+[
+"Ping",
+0.04
+],
+[
+"Tick",
+0.04
+]
+],
+"certo": 0.04,
+"errado": [
+"Cap gun",
+0.05
+],
+"gabarito": "arma-mec"
+},
+"fuzil-tiro": {
+"nota": 8.1,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.24
+],
+[
+"Gunshot, gunfire",
+0.2
+],
+[
+"Machine gun",
+0.07
+],
+[
+"Cap gun",
+0.04
+]
+],
+"certo": 0.2,
+"errado": [
+"Slap, smack",
+0.03
+],
+"gabarito": "arma"
+},
+"fuzil-longe": {
+"nota": 8.0,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.37
+],
+[
+"Gunshot, gunfire",
+0.16
+],
+[
+"Machine gun",
+0.07
+],
+[
+"Artillery fire",
+0.03
+]
+],
+"certo": 0.16,
+"errado": [
+"Clatter",
+0.02
+],
+"gabarito": "arma"
+},
+"fuzil-ferrolho": {
+"nota": 2.8,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.07
+],
+[
+"Sound effect",
+0.05
+],
+[
+"Camera",
+0.04
+],
+[
+"Cap gun",
+0.04
+]
+],
+"certo": 0.04,
+"errado": [
+"Single-lens reflex camera",
+0.07
+],
+"gabarito": "arma-mec"
+},
+"fuzil-pente-entra": {
+"nota": 0.3,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.49
+],
+[
+"Camera",
+0.09
+],
+[
+"Sound effect",
+0.08
+],
+[
+"Silence",
+0.03
+]
+],
+"certo": 0.01,
+"errado": [
+"Single-lens reflex camera",
+0.49
+],
+"gabarito": "arma-mec"
+},
+"fuzil-pente-sai": {
+"nota": 0.2,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.53
+],
+[
+"Camera",
+0.21
+],
+[
+"Silence",
+0.03
+],
+[
+"Sound effect",
+0.03
+]
+],
+"certo": 0.01,
+"errado": [
+"Single-lens reflex camera",
+0.53
+],
+"gabarito": "arma-mec"
+},
+"fuzil-seco": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Tick",
+0.36
+],
+[
+"Tick-tock",
+0.23
+],
+[
+"Clock",
+0.2
+],
+[
+"Ping",
+0.03
+]
+],
+"certo": 0.36,
+"errado": [
+"Tick-tock",
+0.23
+],
+"gabarito": "arma-mec"
+},
+"fuzil762-tiro": {
+"nota": 8.7,
+"passa": true,
+"ouviu": [
+[
+"Gunshot, gunfire",
+0.29
+],
+[
+"Sound effect",
+0.26
+],
+[
+"Machine gun",
+0.13
+],
+[
+"Cap gun",
+0.04
+]
+],
+"certo": 0.29,
+"errado": [
+"Slap, smack",
+0.02
+],
+"gabarito": "arma"
+},
+"fuzil762-longe": {
+"nota": 8.0,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.32
+],
+[
+"Gunshot, gunfire",
+0.18
+],
+[
+"Machine gun",
+0.1
+],
+[
+"Artillery fire",
+0.03
+]
+],
+"certo": 0.18,
+"errado": [
+"Fireworks",
+0.03
+],
+"gabarito": "arma"
+},
+"fuzil762-ferrolho": {
+"nota": 0.2,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.62
+],
+[
+"Camera",
+0.18
+],
+[
+"Sound effect",
+0.06
+],
+[
+"Silence",
+0.03
+]
+],
+"certo": 0.01,
+"errado": [
+"Single-lens reflex camera",
+0.62
+],
+"gabarito": "arma-mec"
+},
+"fuzil762-pente-entra": {
+"nota": 4.1,
+"passa": false,
+"ouviu": [
+[
+"Cap gun",
+0.36
+],
+[
+"Gunshot, gunfire",
+0.27
+],
+[
+"Sound effect",
+0.05
+],
+[
+"Silence",
+0.02
+]
+],
+"certo": 0.27,
+"errado": [
+"Cap gun",
+0.36
+],
+"gabarito": "arma-mec"
+},
+"fuzil762-pente-sai": {
+"nota": 5.4,
+"passa": false,
+"ouviu": [
+[
+"Tick",
+0.16
+],
+[
+"Single-lens reflex camera",
+0.12
+],
+[
+"Tick-tock",
+0.1
+],
+[
+"Scissors",
+0.09
+]
+],
+"certo": 0.16,
+"errado": [
+"Single-lens reflex camera",
+0.12
+],
+"gabarito": "arma-mec"
+},
+"fuzil762-seco": {
+"nota": 5.6,
+"passa": true,
+"ouviu": [
+[
+"Tick",
+0.11
+],
+[
+"Scissors",
+0.1
+],
+[
+"Tick-tock",
+0.06
+],
+[
+"Sound effect",
+0.06
+]
+],
+"certo": 0.11,
+"errado": [
+"Tick-tock",
+0.06
+],
+"gabarito": "arma-mec"
+},
+"calibre12-tiro": {
+"nota": 7.5,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.2
+],
+[
+"Gunshot, gunfire",
+0.17
+],
+[
+"Cap gun",
+0.06
+],
+[
+"Machine gun",
+0.04
+]
+],
+"certo": 0.17,
+"errado": [
+"Slap, smack",
+0.04
+],
+"gabarito": "arma"
+},
+"calibre12-longe": {
+"nota": 7.1,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.49
+],
+[
+"Gunshot, gunfire",
+0.1
+],
+[
+"Machine gun",
+0.05
+],
+[
+"Clatter",
+0.02
+]
+],
+"certo": 0.1,
+"errado": [
+"Clatter",
+0.02
+],
+"gabarito": "arma"
+},
+"calibre12-bombeia": {
+"nota": 0.1,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.53
+],
+[
+"Camera",
+0.18
+],
+[
+"Sound effect",
+0.04
+],
+[
+"Silence",
+0.02
+]
+],
+"certo": 0.0,
+"errado": [
+"Single-lens reflex camera",
+0.53
+],
+"gabarito": "arma-mec"
+},
+"calibre12-cartucho": {
+"nota": 0.4,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.51
+],
+[
+"Camera",
+0.3
+],
+[
+"Sound effect",
+0.04
+],
+[
+"Scissors",
+0.02
+]
+],
+"certo": 0.02,
+"errado": [
+"Single-lens reflex camera",
+0.51
+],
+"gabarito": "arma-mec"
+},
+"calibre12-seco": {
+"nota": 3.9,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.06
+],
+[
+"Ping",
+0.05
+],
+[
+"Tick",
+0.05
+],
+[
+"Clock",
+0.04
+]
+],
+"certo": 0.05,
+"errado": [
+"Ping",
+0.05
+],
+"gabarito": "arma-mec"
+},
+"bala-passa": {
+"nota": 0.1,
+"passa": false,
+"ouviu": [
+[
+"Tick",
+0.1
+],
+[
+"Silence",
+0.08
+],
+[
+"Tick-tock",
+0.04
+],
+[
+"Chop",
+0.04
+]
+],
+"certo": 0.0,
+"errado": [
+"Tick",
+0.1
+],
+"gabarito": "bala-passa"
+},
+"capsula-asfalto": {
+"nota": 5.5,
+"passa": false,
+"ouviu": [
+[
+"Chink, clink",
+0.08
+],
+[
+"Ding",
+0.07
+],
+[
+"Music",
+0.04
+],
+[
+"Ping",
+0.03
+]
+],
+"certo": 0.08,
+"errado": [
+"Music",
+0.04
+],
+"gabarito": "capsula"
+},
+"capsula-concreto": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Ding",
+0.09
+],
+[
+"Chink, clink",
+0.08
+],
+[
+"Music",
+0.05
+],
+[
+"Chime",
+0.04
+]
+],
+"certo": 0.09,
+"errado": [
+"Music",
+0.05
+],
+"gabarito": "capsula"
+},
+"capsula-metal": {
+"nota": 0.6,
+"passa": false,
+"ouviu": [
+[
+"Cowbell",
+0.55
+],
+[
+"Percussion",
+0.08
+],
+[
+"Music",
+0.06
+],
+[
+"Wood block",
+0.05
+]
+],
+"certo": 0.04,
+"errado": [
+"Cowbell",
+0.55
+],
+"gabarito": "capsula"
+},
+"capsula-poca": {
+"nota": 1.1,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.1
+],
+[
+"Crack",
+0.04
+],
+[
+"Silence",
+0.03
+],
+[
+"Crunch",
+0.02
+]
+],
+"certo": 0.01,
+"errado": [
+"Crack",
+0.04
+],
+"gabarito": "capsula"
+},
+"impacto-corpo": {
+"nota": 7.3,
+"passa": true,
+"ouviu": [
+[
+"Slap, smack",
+0.4
+],
+[
+"Clapping",
+0.13
+],
+[
+"Sound effect",
+0.12
+],
+[
+"Whip",
+0.05
+]
+],
+"certo": 0.4,
+"errado": [
+"Clapping",
+0.13
+],
+"gabarito": "impacto-corpo"
+},
+"impacto-lataria": {
+"nota": 6.3,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.13
+],
+[
+"Clang",
+0.09
+],
+[
+"Whoosh, swoosh, swish",
+0.03
+],
+[
+"Cowbell",
+0.03
+]
+],
+"certo": 0.09,
+"errado": [
+"Whoosh, swoosh, swish",
+0.03
+],
+"gabarito": "impacto"
+},
+"impacto-parede": {
+"nota": 5.8,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.24
+],
+[
+"Breaking",
+0.08
+],
+[
+"Crack",
+0.06
+],
+[
+"Whack, thwack",
+0.05
+]
+],
+"certo": 0.08,
+"errado": [
+"Whoosh, swoosh, swish",
+0.04
+],
+"gabarito": "impacto"
+},
+"impacto-vidro": {
+"nota": 3.8,
+"passa": false,
+"ouviu": [
+[
+"Chink, clink",
+0.4
+],
+[
+"Breaking",
+0.25
+],
+[
+"Glass",
+0.23
+],
+[
+"Smash, crash",
+0.06
+]
+],
+"certo": 0.25,
+"errado": [
+"Chink, clink",
+0.4
+],
+"gabarito": "impacto"
+},
+"freada-inteira": {
+"nota": 9.6,
+"passa": true,
+"ouviu": [
+[
+"Skidding",
+0.65
+],
+[
+"Vehicle",
+0.45
+],
+[
+"Car",
+0.4
+],
+[
+"Tire squeal",
+0.25
+]
+],
+"certo": 0.65,
+"errado": [
+"Speech",
+0.01
+],
+"gabarito": "pneu"
+},
+"freio-fim": {
+"nota": 0.2,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.14
+],
+[
+"Sonar",
+0.05
+],
+[
+"Beep, bleep",
+0.04
+],
+[
+"Glass",
+0.03
+]
+],
+"certo": 0.0,
+"errado": [
+"Music",
+0.14
+],
+"gabarito": "freio"
+},
+"freio-guincho": {
+"nota": 0.7,
+"passa": false,
+"ouviu": [
+[
+"Whistle",
+0.08
+],
+[
+"Smoke detector, smoke alarm",
+0.05
+],
+[
+"Inside, small room",
+0.03
+],
+[
+"Fire alarm",
+0.03
+]
+],
+"certo": 0.01,
+"errado": [
+"Whistle",
+0.08
+],
+"gabarito": "freio"
+},
+"pastilha": {
+"nota": 0.1,
+"passa": false,
+"ouviu": [
+[
+"Engine",
+0.11
+],
+[
+"Vehicle",
+0.1
+],
+[
+"Idling",
+0.08
+],
+[
+"Music",
+0.06
+]
+],
+"certo": 0.0,
+"errado": [
+"Engine",
+0.11
+],
+"gabarito": "pastilha"
+},
+"pneu-abs-molhado": {
+"nota": 0.1,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.4
+],
+[
+"Musical instrument",
+0.07
+],
+[
+"Flute",
+0.04
+],
+[
+"Animal",
+0.03
+]
+],
+"certo": 0.0,
+"errado": [
+"Music",
+0.4
+],
+"gabarito": "pneu"
+},
+"pneu-abs-seco": {
+"nota": 0.1,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.41
+],
+[
+"Musical instrument",
+0.05
+],
+[
+"Animal",
+0.04
+],
+[
+"Electronic music",
+0.04
+]
+],
+"certo": 0.0,
+"errado": [
+"Music",
+0.41
+],
+"gabarito": "pneu"
+},
+"pneu-agua": {
+"nota": 5.4,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.15
+],
+[
+"White noise",
+0.11
+],
+[
+"Engine",
+0.09
+],
+[
+"Heavy engine (low frequency)",
+0.07
+]
+],
+"certo": 0.15,
+"errado": [
+"White noise",
+0.11
+],
+"gabarito": "pneu-agua"
+},
+"pneu-areia": {
+"nota": 4.3,
+"passa": false,
+"ouviu": [
+[
+"Engine",
+0.17
+],
+[
+"Vehicle",
+0.14
+],
+[
+"Heavy engine (low frequency)",
+0.12
+],
+[
+"Idling",
+0.11
+]
+],
+"certo": 0.14,
+"errado": [
+"Engine",
+0.17
+],
+"gabarito": "pneu-areia"
+},
+"pneu-arrasto": {
+"nota": 0.1,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.12
+],
+[
+"Music",
+0.08
+],
+[
+"Engine",
+0.06
+],
+[
+"Fowl",
+0.05
+]
+],
+"certo": 0.0,
+"errado": [
+"Music",
+0.08
+],
+"gabarito": "pneu"
+},
+"pneu-asfalto": {
+"nota": 6.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.18
+],
+[
+"Rain on surface",
+0.07
+],
+[
+"Rain",
+0.06
+],
+[
+"White noise",
+0.06
+]
+],
+"certo": 0.18,
+"errado": [
+"Rain on surface",
+0.07
+],
+"gabarito": "pneu-asfalto"
+},
+"pneu-canto": {
+"nota": 8.5,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.34
+],
+[
+"Skidding",
+0.24
+],
+[
+"Car",
+0.15
+],
+[
+"Race car, auto racing",
+0.12
+]
+],
+"certo": 0.24,
+"errado": [
+"Speech",
+0.02
+],
+"gabarito": "pneu"
+},
+"pneu-chiado": {
+"nota": 0.1,
+"passa": false,
+"ouviu": [
+[
+"Animal",
+0.07
+],
+[
+"Whistle",
+0.06
+],
+[
+"Screaming",
+0.05
+],
+[
+"Domestic animals, pets",
+0.04
+]
+],
+"certo": 0.0,
+"errado": [
+"Animal",
+0.07
+],
+"gabarito": "pneu"
+},
+"pneu-molhado": {
+"nota": 7.4,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.4
+],
+[
+"Skidding",
+0.38
+],
+[
+"Car",
+0.16
+],
+[
+"Race car, auto racing",
+0.12
+]
+],
+"certo": 0.38,
+"errado": [
+"Race car, auto racing",
+0.12
+],
+"gabarito": "pneu-molhado"
+},
+"pneu-pedra": {
+"nota": 3.6,
+"passa": false,
+"ouviu": [
+[
+"Helicopter",
+0.25
+],
+[
+"Vehicle",
+0.16
+],
+[
+"Machine gun",
+0.08
+],
+[
+"Gunshot, gunfire",
+0.06
+]
+],
+"certo": 0.16,
+"errado": [
+"Helicopter",
+0.25
+],
+"gabarito": "pneu-pedra"
+},
+"pneu-travada": {
+"nota": 2.5,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.14
+],
+[
+"Car",
+0.07
+],
+[
+"Music",
+0.06
+],
+[
+"Speech",
+0.04
+]
+],
+"certo": 0.03,
+"errado": [
+"Music",
+0.06
+],
+"gabarito": "pneu"
+},
+"bate-concreto": {
+"nota": 5.2,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.26
+],
+[
+"Breaking",
+0.13
+],
+[
+"Clang",
+0.12
+],
+[
+"Crack",
+0.1
+]
+],
+"certo": 0.13,
+"errado": [
+"Crack",
+0.1
+],
+"gabarito": "batida"
+},
+"bate-plastico": {
+"nota": 3.6,
+"passa": false,
+"ouviu": [
+[
+"Drum",
+0.08
+],
+[
+"Music",
+0.06
+],
+[
+"Hammer",
+0.06
+],
+[
+"Bouncing",
+0.06
+]
+],
+"certo": 0.06,
+"errado": [
+"Drum",
+0.08
+],
+"gabarito": "bate-plastico"
+},
+"bate-poste": {
+"nota": 6.6,
+"passa": true,
+"ouviu": [
+[
+"Clang",
+0.25
+],
+[
+"Hammer",
+0.11
+],
+[
+"Sound effect",
+0.08
+],
+[
+"Chink, clink",
+0.05
+]
+],
+"certo": 0.25,
+"errado": [
+"Hammer",
+0.11
+],
+"gabarito": "batida"
+},
+"batida-1": {
+"nota": 0.2,
+"passa": false,
+"ouviu": [
+[
+"Knock",
+0.18
+],
+[
+"Music",
+0.06
+],
+[
+"Hammer",
+0.04
+],
+[
+"Sound effect",
+0.03
+]
+],
+"certo": 0.0,
+"errado": [
+"Knock",
+0.18
+],
+"gabarito": "batida"
+},
+"batida-2": {
+"nota": 4.7,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.14
+],
+[
+"Clang",
+0.1
+],
+[
+"Hammer",
+0.1
+],
+[
+"Bang",
+0.05
+]
+],
+"certo": 0.1,
+"errado": [
+"Hammer",
+0.1
+],
+"gabarito": "batida"
+},
+"batida-3": {
+"nota": 8.0,
+"passa": true,
+"ouviu": [
+[
+"Breaking",
+0.53
+],
+[
+"Glass",
+0.43
+],
+[
+"Sound effect",
+0.21
+],
+[
+"Chink, clink",
+0.11
+]
+],
+"certo": 0.53,
+"errado": [
+"Chink, clink",
+0.11
+],
+"gabarito": "batida"
+},
+"batida-4": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Breaking",
+0.35
+],
+[
+"Glass",
+0.2
+],
+[
+"Sound effect",
+0.16
+],
+[
+"Chink, clink",
+0.15
+]
+],
+"certo": 0.35,
+"errado": [
+"Chink, clink",
+0.15
+],
+"gabarito": "batida"
+},
+"batida-5": {
+"nota": 6.7,
+"passa": true,
+"ouviu": [
+[
+"Glass",
+0.17
+],
+[
+"Breaking",
+0.16
+],
+[
+"Sound effect",
+0.1
+],
+[
+"Shatter",
+0.09
+]
+],
+"certo": 0.17,
+"errado": [
+"Chink, clink",
+0.06
+],
+"gabarito": "batida"
+},
+"metal-arrasta": {
+"nota": 0.2,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.15
+],
+[
+"Vehicle",
+0.08
+],
+[
+"Speech",
+0.06
+],
+[
+"Rail transport",
+0.04
+]
+],
+"certo": 0.0,
+"errado": [
+"Music",
+0.15
+],
+"gabarito": "metal"
+},
+"metal-raspa": {
+"nota": 0.0,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.55
+],
+[
+"Musical instrument",
+0.16
+],
+[
+"Wind instrument, woodwind instrument",
+0.13
+],
+[
+"Flute",
+0.13
+]
+],
+"certo": 0.0,
+"errado": [
+"Music",
+0.55
+],
+"gabarito": "metal"
+},
+"para-brisa": {
+"nota": 3.5,
+"passa": false,
+"ouviu": [
+[
+"Chink, clink",
+0.17
+],
+[
+"Breaking",
+0.1
+],
+[
+"Glass",
+0.06
+],
+[
+"Music",
+0.05
+]
+],
+"certo": 0.1,
+"errado": [
+"Chink, clink",
+0.17
+],
+"gabarito": "para-brisa"
+},
+"peca-cai": {
+"nota": 0.6,
+"passa": false,
+"ouviu": [
+[
+"Cowbell",
+0.32
+],
+[
+"Music",
+0.1
+],
+[
+"Musical instrument",
+0.06
+],
+[
+"Percussion",
+0.05
+]
+],
+"certo": 0.02,
+"errado": [
+"Cowbell",
+0.32
+],
+"gabarito": "peca-cai"
+},
+"vapor-radiador": {
+"nota": 8.0,
+"passa": true,
+"ouviu": [
+[
+"Steam whistle",
+0.41
+],
+[
+"Steam",
+0.14
+],
+[
+"Music",
+0.09
+],
+[
+"Hiss",
+0.08
+]
+],
+"certo": 0.41,
+"errado": [
+"Music",
+0.09
+],
+"gabarito": "vapor-radiador"
+},
+"vidro": {
+"nota": 8.8,
+"passa": true,
+"ouviu": [
+[
+"Breaking",
+0.57
+],
+[
+"Glass",
+0.47
+],
+[
+"Chink, clink",
+0.35
+],
+[
+"Crack",
+0.06
+]
+],
+"certo": 0.57,
+"errado": [
+"Crack",
+0.06
+],
+"gabarito": "vidro"
+},
+"cabine-asfalto": {
+"nota": 7.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.43
+],
+[
+"Fixed-wing aircraft, airplane",
+0.15
+],
+[
+"Aircraft",
+0.14
+],
+[
+"Car",
+0.12
+]
+],
+"certo": 0.43,
+"errado": [
+"Fixed-wing aircraft, airplane",
+0.15
+],
+"gabarito": "cabine"
+},
+"cabine-asfalto-2": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.45
+],
+[
+"Aircraft",
+0.19
+],
+[
+"Fixed-wing aircraft, airplane",
+0.19
+],
+[
+"Field recording",
+0.18
+]
+],
+"certo": 0.45,
+"errado": [
+"Aircraft",
+0.19
+],
+"gabarito": "cabine"
+},
+"cabine-molhado": {
+"nota": 8.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.64
+],
+[
+"Car",
+0.26
+],
+[
+"Bus",
+0.08
+],
+[
+"Accelerating, revving, vroom",
+0.08
+]
+],
+"certo": 0.64,
+"errado": [
+"Bus",
+0.08
+],
+"gabarito": "cabine"
+},
+"cambio": {
+"nota": 4.7,
+"passa": false,
+"ouviu": [
+[
+"Tick",
+0.13
+],
+[
+"Clock",
+0.13
+],
+[
+"Tick-tock",
+0.08
+],
+[
+"Knock",
+0.06
+]
+],
+"certo": 0.13,
+"errado": [
+"Clock",
+0.13
+],
+"gabarito": "cambio"
+},
+"cinto-poe": {
+"nota": 3.3,
+"passa": false,
+"ouviu": [
+[
+"Scissors",
+0.09
+],
+[
+"Ping",
+0.08
+],
+[
+"Tick",
+0.05
+],
+[
+"Mechanisms",
+0.04
+]
+],
+"certo": 0.05,
+"errado": [
+"Scissors",
+0.09
+],
+"gabarito": "cinto"
+},
+"cinto-tira": {
+"nota": 2.8,
+"passa": false,
+"ouviu": [
+[
+"Mouse",
+0.04
+],
+[
+"Sound effect",
+0.04
+],
+[
+"Computer keyboard",
+0.03
+],
+[
+"Typing",
+0.03
+]
+],
+"certo": 0.03,
+"errado": [
+"Mouse",
+0.04
+],
+"gabarito": "cinto"
+},
+"freio-mao-puxa": {
+"nota": 0.8,
+"passa": false,
+"ouviu": [
+[
+"Oink",
+0.09
+],
+[
+"Pig",
+0.05
+],
+[
+"Animal",
+0.05
+],
+[
+"Clock",
+0.04
+]
+],
+"certo": 0.01,
+"errado": [
+"Oink",
+0.09
+],
+"gabarito": "freio-mao"
+},
+"freio-mao-solta": {
+"nota": 5.7,
+"passa": true,
+"ouviu": [
+[
+"Tick",
+0.11
+],
+[
+"Clicking",
+0.07
+],
+[
+"Computer keyboard",
+0.06
+],
+[
+"Chop",
+0.06
+]
+],
+"certo": 0.11,
+"errado": [
+"Computer keyboard",
+0.06
+],
+"gabarito": "freio-mao"
+},
+"limpador-chuva": {
+"nota": 3.7,
+"passa": false,
+"ouviu": [
+[
+"Heart sounds, heartbeat",
+0.1
+],
+[
+"Throbbing",
+0.09
+],
+[
+"Hum",
+0.08
+],
+[
+"Vehicle",
+0.07
+]
+],
+"certo": 0.07,
+"errado": [
+"Heart sounds, heartbeat",
+0.1
+],
+"gabarito": "limpador"
+},
+"limpador-seco": {
+"nota": 6.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.13
+],
+[
+"Music",
+0.05
+],
+[
+"Boat, Water vehicle",
+0.03
+],
+[
+"Throbbing",
+0.03
+]
+],
+"certo": 0.13,
+"errado": [
+"Music",
+0.05
+],
+"gabarito": "limpador"
+},
+"partida-diesel": {
+"nota": 8.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.69
+],
+[
+"Engine starting",
+0.57
+],
+[
+"Engine",
+0.52
+],
+[
+"Car",
+0.35
+]
+],
+"certo": 0.57,
+"errado": [
+"Vibration",
+0.05
+],
+"gabarito": "partida"
+},
+"partida-dificil": {
+"nota": 9.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.61
+],
+[
+"Engine starting",
+0.47
+],
+[
+"Car",
+0.36
+],
+[
+"Engine",
+0.27
+]
+],
+"certo": 0.47,
+"errado": [
+"Speech",
+0.02
+],
+"gabarito": "partida"
+},
+"partida-gasto": {
+"nota": 8.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.65
+],
+[
+"Engine starting",
+0.46
+],
+[
+"Engine",
+0.45
+],
+[
+"Car",
+0.31
+]
+],
+"certo": 0.46,
+"errado": [
+"Vibration",
+0.04
+],
+"gabarito": "partida"
+},
+"partida-moto": {
+"nota": 6.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.49
+],
+[
+"Car",
+0.29
+],
+[
+"Medium engine (mid frequency)",
+0.15
+],
+[
+"Engine",
+0.15
+]
+],
+"certo": 0.29,
+"errado": [
+"Rumble",
+0.11
+],
+"gabarito": "partida"
+},
+"partida-pedal": {
+"nota": 3.5,
+"passa": false,
+"ouviu": [
+[
+"Clatter",
+0.25
+],
+[
+"Motorcycle",
+0.15
+],
+[
+"Vehicle",
+0.13
+],
+[
+"Sound effect",
+0.08
+]
+],
+"certo": 0.15,
+"errado": [
+"Clatter",
+0.25
+],
+"gabarito": "partida"
+},
+"partida-popular": {
+"nota": 8.9,
+"passa": true,
+"ouviu": [
+[
+"Engine starting",
+0.68
+],
+[
+"Engine",
+0.56
+],
+[
+"Vehicle",
+0.53
+],
+[
+"Medium engine (mid frequency)",
+0.32
+]
+],
+"certo": 0.68,
+"errado": [
+"Vibration",
+0.06
+],
+"gabarito": "partida"
+},
+"porta-abre": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Door",
+0.16
+],
+[
+"Mechanisms",
+0.09
+],
+[
+"Sliding door",
+0.07
+],
+[
+"Drawer open or close",
+0.04
+]
+],
+"certo": 0.16,
+"errado": [
+"Mechanisms",
+0.09
+],
+"gabarito": "porta"
+},
+"porta-fecha": {
+"nota": 5.6,
+"passa": true,
+"ouviu": [
+[
+"Door",
+0.13
+],
+[
+"Sound effect",
+0.1
+],
+[
+"Slam",
+0.1
+],
+[
+"Knock",
+0.08
+]
+],
+"certo": 0.13,
+"errado": [
+"Knock",
+0.08
+],
+"gabarito": "porta"
+},
+"porta-fecha-dentro": {
+"nota": 1.7,
+"passa": false,
+"ouviu": [
+[
+"Knock",
+0.32
+],
+[
+"Sound effect",
+0.11
+],
+[
+"Door",
+0.07
+],
+[
+"Slam",
+0.04
+]
+],
+"certo": 0.07,
+"errado": [
+"Knock",
+0.32
+],
+"gabarito": "porta"
+},
+"seta-moderna": {
+"nota": 7.8,
+"passa": true,
+"ouviu": [
+[
+"Tick",
+0.2
+],
+[
+"Tick-tock",
+0.14
+],
+[
+"Clock",
+0.06
+],
+[
+"Music",
+0.04
+]
+],
+"certo": 0.2,
+"errado": [
+"Music",
+0.04
+],
+"gabarito": "seta"
+},
+"seta-popular": {
+"nota": 0.5,
+"passa": false,
+"ouviu": [
+[
+"Wood block",
+0.44
+],
+[
+"Music",
+0.35
+],
+[
+"Percussion",
+0.22
+],
+[
+"Drum",
+0.12
+]
+],
+"certo": 0.03,
+"errado": [
+"Wood block",
+0.44
+],
+"gabarito": "seta"
+},
+"trava-central": {
+"nota": 1.9,
+"passa": false,
+"ouviu": [
+[
+"Clock",
+0.23
+],
+[
+"Tick",
+0.17
+],
+[
+"Tick-tock",
+0.17
+],
+[
+"Door",
+0.06
+]
+],
+"certo": 0.06,
+"errado": [
+"Clock",
+0.23
+],
+"gabarito": "trava-central"
+},
+"vidro-eletrico-desce": {
+"nota": 9.3,
+"passa": true,
+"ouviu": [
+[
+"Power windows, electric windows",
+0.85
+],
+[
+"Vehicle",
+0.15
+],
+[
+"Car",
+0.07
+],
+[
+"Sliding door",
+0.04
+]
+],
+"certo": 0.85,
+"errado": [
+"Sliding door",
+0.04
+],
+"gabarito": "vidro-eletrico"
+},
+"vidro-eletrico-fora": {
+"nota": 9.3,
+"passa": true,
+"ouviu": [
+[
+"Power windows, electric windows",
+0.86
+],
+[
+"Vehicle",
+0.19
+],
+[
+"Car",
+0.08
+],
+[
+"Sliding door",
+0.04
+]
+],
+"certo": 0.86,
+"errado": [
+"Sliding door",
+0.04
+],
+"gabarito": "vidro-eletrico"
+},
+"vidro-eletrico-sobe": {
+"nota": 9.2,
+"passa": true,
+"ouviu": [
+[
+"Power windows, electric windows",
+0.66
+],
+[
+"Vehicle",
+0.3
+],
+[
+"Car",
+0.21
+],
+[
+"Motor vehicle (road)",
+0.04
+]
+],
+"certo": 0.66,
+"errado": [
+"Motor vehicle (road)",
+0.04
+],
+"gabarito": "vidro-eletrico"
+},
+"alarme-carro": {
+"nota": 4.7,
+"passa": false,
+"ouviu": [
+[
+"Vehicle horn, car horn, honking",
+0.14
+],
+[
+"Fire alarm",
+0.14
+],
+[
+"Buzzer",
+0.1
+],
+[
+"Beep, bleep",
+0.08
+]
+],
+"certo": 0.14,
+"errado": [
+"Fire alarm",
+0.14
+],
+"gabarito": "alarme-carro"
+},
+"buzina-antiga": {
+"nota": 1.3,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.24
+],
+[
+"Ringtone",
+0.21
+],
+[
+"Sound effect",
+0.07
+],
+[
+"Vehicle horn, car horn, honking",
+0.04
+]
+],
+"certo": 0.04,
+"errado": [
+"Music",
+0.24
+],
+"gabarito": "buzina"
+},
+"buzina-antiga-segura": {
+"nota": 0.5,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.37
+],
+[
+"Inside, small room",
+0.05
+],
+[
+"Electronic music",
+0.04
+],
+[
+"Musical instrument",
+0.03
+]
+],
+"certo": 0.02,
+"errado": [
+"Music",
+0.37
+],
+"gabarito": "buzina"
+},
+"buzina-caminhao": {
+"nota": 5.3,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.31
+],
+[
+"Air horn, truck horn",
+0.11
+],
+[
+"Vehicle horn, car horn, honking",
+0.11
+],
+[
+"Music",
+0.08
+]
+],
+"certo": 0.11,
+"errado": [
+"Music",
+0.08
+],
+"gabarito": "buzina"
+},
+"buzina-caminhao-segura": {
+"nota": 3.2,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.17
+],
+[
+"Sound effect",
+0.15
+],
+[
+"Air horn, truck horn",
+0.09
+],
+[
+"Vehicle horn, car horn, honking",
+0.06
+]
+],
+"certo": 0.09,
+"errado": [
+"Music",
+0.17
+],
+"gabarito": "buzina"
+},
+"buzina-hatch": {
+"nota": 8.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle horn, car horn, honking",
+0.45
+],
+[
+"Beep, bleep",
+0.09
+],
+[
+"Car alarm",
+0.05
+],
+[
+"Sound effect",
+0.05
+]
+],
+"certo": 0.45,
+"errado": [
+"Car alarm",
+0.05
+],
+"gabarito": "buzina"
+},
+"buzina-hatch-segura": {
+"nota": 0.7,
+"passa": false,
+"ouviu": [
+[
+"Siren",
+0.64
+],
+[
+"Civil defense siren",
+0.33
+],
+[
+"Beep, bleep",
+0.05
+],
+[
+"Sine wave",
+0.03
+]
+],
+"certo": 0.05,
+"errado": [
+"Siren",
+0.64
+],
+"gabarito": "buzina"
+},
+"buzina-moto": {
+"nota": 9.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle horn, car horn, honking",
+0.54
+],
+[
+"Vehicle",
+0.07
+],
+[
+"Sound effect",
+0.06
+],
+[
+"Silence",
+0.04
+]
+],
+"certo": 0.54,
+"errado": [
+"Beep, bleep",
+0.03
+],
+"gabarito": "buzina-moto"
+},
+"buzina-moto-segura": {
+"nota": 0.4,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.71
+],
+[
+"Musical instrument",
+0.16
+],
+[
+"Synthesizer",
+0.15
+],
+[
+"Keyboard (musical)",
+0.07
+]
+],
+"certo": 0.03,
+"errado": [
+"Music",
+0.71
+],
+"gabarito": "buzina-moto"
+},
+"buzina-onibus": {
+"nota": 8.0,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.23
+],
+[
+"Air horn, truck horn",
+0.19
+],
+[
+"Vehicle horn, car horn, honking",
+0.08
+],
+[
+"Beep, bleep",
+0.03
+]
+],
+"certo": 0.19,
+"errado": [
+"Fire alarm",
+0.03
+],
+"gabarito": "buzina"
+},
+"buzina-onibus-segura": {
+"nota": 3.4,
+"passa": false,
+"ouviu": [
+[
+"Siren",
+0.25
+],
+[
+"Air horn, truck horn",
+0.14
+],
+[
+"Vehicle horn, car horn, honking",
+0.07
+],
+[
+"Fire alarm",
+0.05
+]
+],
+"certo": 0.14,
+"errado": [
+"Siren",
+0.25
+],
+"gabarito": "buzina"
+},
+"buzina-popular": {
+"nota": 2.9,
+"passa": false,
+"ouviu": [
+[
+"Fire alarm",
+0.22
+],
+[
+"Smoke detector, smoke alarm",
+0.11
+],
+[
+"Beep, bleep",
+0.1
+],
+[
+"Vehicle horn, car horn, honking",
+0.1
+]
+],
+"certo": 0.1,
+"errado": [
+"Fire alarm",
+0.22
+],
+"gabarito": "buzina"
+},
+"buzina-popular-segura": {
+"nota": 1.6,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.13
+],
+[
+"Fire alarm",
+0.11
+],
+[
+"Buzzer",
+0.07
+],
+[
+"Alarm",
+0.04
+]
+],
+"certo": 0.03,
+"errado": [
+"Music",
+0.13
+],
+"gabarito": "buzina"
+},
+"buzina-scooter": {
+"nota": 9.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle horn, car horn, honking",
+0.46
+],
+[
+"Vehicle",
+0.11
+],
+[
+"Toot",
+0.06
+],
+[
+"Car",
+0.05
+]
+],
+"certo": 0.46,
+"errado": [
+"Music",
+0.02
+],
+"gabarito": "buzina"
+},
+"buzina-scooter-segura": {
+"nota": 4.8,
+"passa": false,
+"ouviu": [
+[
+"Vehicle horn, car horn, honking",
+0.17
+],
+[
+"Music",
+0.17
+],
+[
+"Synthesizer",
+0.07
+],
+[
+"Vehicle",
+0.06
+]
+],
+"certo": 0.17,
+"errado": [
+"Music",
+0.17
+],
+"gabarito": "buzina"
+},
+"buzina-sedan": {
+"nota": 5.3,
+"passa": false,
+"ouviu": [
+[
+"Vehicle horn, car horn, honking",
+0.12
+],
+[
+"Music",
+0.09
+],
+[
+"Beep, bleep",
+0.08
+],
+[
+"Sound effect",
+0.05
+]
+],
+"certo": 0.12,
+"errado": [
+"Music",
+0.09
+],
+"gabarito": "buzina"
+},
+"buzina-sedan-segura": {
+"nota": 1.0,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.35
+],
+[
+"Musical instrument",
+0.14
+],
+[
+"Wind instrument, woodwind instrument",
+0.11
+],
+[
+"Trumpet",
+0.07
+]
+],
+"certo": 0.04,
+"errado": [
+"Music",
+0.35
+],
+"gabarito": "buzina"
+},
+"buzina-van": {
+"nota": 8.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle horn, car horn, honking",
+0.34
+],
+[
+"Beep, bleep",
+0.09
+],
+[
+"Vehicle",
+0.07
+],
+[
+"Sound effect",
+0.06
+]
+],
+"certo": 0.34,
+"errado": [
+"Buzzer",
+0.04
+],
+"gabarito": "buzina"
+},
+"buzina-van-segura": {
+"nota": 2.7,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.1
+],
+[
+"Vehicle horn, car horn, honking",
+0.05
+],
+[
+"Buzzer",
+0.04
+],
+[
+"Sound effect",
+0.04
+]
+],
+"certo": 0.05,
+"errado": [
+"Music",
+0.1
+],
+"gabarito": "buzina"
+},
+"chute": {
+"nota": 0.5,
+"passa": false,
+"ouviu": [
+[
+"Knock",
+0.19
+],
+[
+"Chop",
+0.15
+],
+[
+"Tap",
+0.06
+],
+[
+"Sound effect",
+0.05
+]
+],
+"certo": 0.01,
+"errado": [
+"Knock",
+0.19
+],
+"gabarito": "luta"
+},
+"corpo-cai": {
+"nota": 4.6,
+"passa": false,
+"ouviu": [
+[
+"Bouncing",
+0.12
+],
+[
+"Slam",
+0.12
+],
+[
+"Thunk",
+0.1
+],
+[
+"Basketball bounce",
+0.1
+]
+],
+"certo": 0.12,
+"errado": [
+"Bouncing",
+0.12
+],
+"gabarito": "corpo-cai"
+},
+"soco": {
+"nota": 6.7,
+"passa": true,
+"ouviu": [
+[
+"Slap, smack",
+0.57
+],
+[
+"Clapping",
+0.26
+],
+[
+"Sound effect",
+0.14
+],
+[
+"Finger snapping",
+0.03
+]
+],
+"certo": 0.57,
+"errado": [
+"Clapping",
+0.26
+],
+"gabarito": "luta"
+},
+"soco-forte": {
+"nota": 5.6,
+"passa": false,
+"ouviu": [
+[
+"Slap, smack",
+0.34
+],
+[
+"Clapping",
+0.25
+],
+[
+"Sound effect",
+0.2
+],
+[
+"Finger snapping",
+0.03
+]
+],
+"certo": 0.34,
+"errado": [
+"Clapping",
+0.25
+],
+"gabarito": "luta"
+},
+"tapa": {
+"nota": 7.2,
+"passa": true,
+"ouviu": [
+[
+"Slap, smack",
+0.45
+],
+[
+"Clapping",
+0.16
+],
+[
+"Sound effect",
+0.14
+],
+[
+"Finger snapping",
+0.1
+]
+],
+"certo": 0.45,
+"errado": [
+"Clapping",
+0.16
+],
+"gabarito": "luta"
+},
+"passo-brita": {
+"nota": 7.0,
+"passa": true,
+"ouviu": [
+[
+"Walk, footsteps",
+0.14
+],
+[
+"Sound effect",
+0.12
+],
+[
+"Crackle",
+0.04
+],
+[
+"Rustle",
+0.03
+]
+],
+"certo": 0.14,
+"errado": [
+"Crackle",
+0.04
+],
+"gabarito": "passo-brita"
+},
+"passo-concreto-corrida": {
+"nota": 9.0,
+"passa": true,
+"ouviu": [
+[
+"Walk, footsteps",
+0.58
+],
+[
+"Sound effect",
+0.09
+],
+[
+"Plop",
+0.04
+],
+[
+"Tap",
+0.02
+]
+],
+"certo": 0.58,
+"errado": [
+"Plop",
+0.04
+],
+"gabarito": "passo-concreto-corrida"
+},
+"passo-concreto-salto": {
+"nota": 5.1,
+"passa": false,
+"ouviu": [
+[
+"Walk, footsteps",
+0.16
+],
+[
+"Plop",
+0.13
+],
+[
+"Sound effect",
+0.08
+],
+[
+"Knock",
+0.05
+]
+],
+"certo": 0.16,
+"errado": [
+"Plop",
+0.13
+],
+"gabarito": "passo"
+},
+"passo-concreto-sapato": {
+"nota": 9.3,
+"passa": true,
+"ouviu": [
+[
+"Walk, footsteps",
+0.49
+],
+[
+"Sound effect",
+0.13
+],
+[
+"Tap",
+0.02
+],
+[
+"Rustle",
+0.02
+]
+],
+"certo": 0.49,
+"errado": [
+"Tap",
+0.02
+],
+"gabarito": "passo"
+},
+"passo-concreto-tenis": {
+"nota": 8.7,
+"passa": true,
+"ouviu": [
+[
+"Walk, footsteps",
+0.34
+],
+[
+"Sound effect",
+0.14
+],
+[
+"Clapping",
+0.03
+],
+[
+"Flap",
+0.02
+]
+],
+"certo": 0.34,
+"errado": [
+"Clapping",
+0.03
+],
+"gabarito": "passo"
+},
+"passo-escada": {
+"nota": 8.2,
+"passa": true,
+"ouviu": [
+[
+"Walk, footsteps",
+0.41
+],
+[
+"Sound effect",
+0.14
+],
+[
+"Tap",
+0.07
+],
+[
+"Knock",
+0.04
+]
+],
+"certo": 0.41,
+"errado": [
+"Tap",
+0.07
+],
+"gabarito": "passo"
+},
+"passo-grama": {
+"nota": 4.9,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.09
+],
+[
+"Rustle",
+0.06
+],
+[
+"Crackle",
+0.04
+],
+[
+"Rustling leaves",
+0.03
+]
+],
+"certo": 0.06,
+"errado": [
+"Crackle",
+0.04
+],
+"gabarito": "passo-grama"
+},
+"passo-lama": {
+"nota": 2.4,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.17
+],
+[
+"Crunch",
+0.06
+],
+[
+"Liquid",
+0.04
+],
+[
+"Chewing, mastication",
+0.03
+]
+],
+"certo": 0.02,
+"errado": [
+"Crunch",
+0.06
+],
+"gabarito": "passo-lama"
+},
+"passo-madeira": {
+"nota": 1.7,
+"passa": false,
+"ouviu": [
+[
+"Knock",
+0.16
+],
+[
+"Door",
+0.12
+],
+[
+"Sound effect",
+0.06
+],
+[
+"Tap",
+0.06
+]
+],
+"certo": 0.04,
+"errado": [
+"Knock",
+0.16
+],
+"gabarito": "passo"
+},
+"passo-piso-chinelo": {
+"nota": 7.9,
+"passa": true,
+"ouviu": [
+[
+"Walk, footsteps",
+0.21
+],
+[
+"Sound effect",
+0.14
+],
+[
+"Basketball bounce",
+0.04
+],
+[
+"Tap",
+0.04
+]
+],
+"certo": 0.21,
+"errado": [
+"Basketball bounce",
+0.04
+],
+"gabarito": "passo"
+},
+"passo-poca": {
+"nota": 4.0,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.19
+],
+[
+"Water",
+0.03
+],
+[
+"Liquid",
+0.03
+],
+[
+"Music",
+0.02
+]
+],
+"certo": 0.03,
+"errado": [
+"Liquid",
+0.03
+],
+"gabarito": "passo-poca"
+},
+"pulo-concreto": {
+"nota": 4.3,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.17
+],
+[
+"Walk, footsteps",
+0.05
+],
+[
+"Chop",
+0.05
+],
+[
+"Knock",
+0.03
+]
+],
+"certo": 0.05,
+"errado": [
+"Chop",
+0.05
+],
+"gabarito": "pulo"
+},
+"chuva-asfalto": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Rain on surface",
+0.25
+],
+[
+"Rain",
+0.23
+],
+[
+"Raindrop",
+0.17
+],
+[
+"Animal",
+0.1
+]
+],
+"certo": 0.25,
+"errado": [
+"Animal",
+0.1
+],
+"gabarito": "chuva"
+},
+"chuva-forte-teto": {
+"nota": 7.0,
+"passa": true,
+"ouviu": [
+[
+"Rain",
+0.26
+],
+[
+"Rain on surface",
+0.22
+],
+[
+"Raindrop",
+0.09
+],
+[
+"Vehicle",
+0.09
+]
+],
+"certo": 0.26,
+"errado": [
+"Vehicle",
+0.09
+],
+"gabarito": "chuva"
+},
+"chuva-gotas": {
+"nota": 6.1,
+"passa": true,
+"ouviu": [
+[
+"Rain on surface",
+0.14
+],
+[
+"Rain",
+0.13
+],
+[
+"Raindrop",
+0.13
+],
+[
+"Fire",
+0.07
+]
+],
+"certo": 0.14,
+"errado": [
+"Fire",
+0.07
+],
+"gabarito": "chuva"
+},
+"chuva-guarda-chuva": {
+"nota": 9.3,
+"passa": true,
+"ouviu": [
+[
+"Rain on surface",
+0.71
+],
+[
+"Rain",
+0.66
+],
+[
+"Raindrop",
+0.49
+],
+[
+"Speech",
+0.03
+]
+],
+"certo": 0.71,
+"errado": [
+"Speech",
+0.03
+],
+"gabarito": "chuva"
+},
+"chuva-lata": {
+"nota": 8.3,
+"passa": true,
+"ouviu": [
+[
+"Rain on surface",
+0.52
+],
+[
+"Rain",
+0.51
+],
+[
+"Raindrop",
+0.3
+],
+[
+"Music",
+0.09
+]
+],
+"certo": 0.52,
+"errado": [
+"Music",
+0.09
+],
+"gabarito": "chuva"
+},
+"chuva-parabrisa": {
+"nota": 7.0,
+"passa": true,
+"ouviu": [
+[
+"Rain",
+0.18
+],
+[
+"Vehicle",
+0.15
+],
+[
+"Rain on surface",
+0.14
+],
+[
+"Thunderstorm",
+0.07
+]
+],
+"certo": 0.18,
+"errado": [
+"Thunder",
+0.06
+],
+"gabarito": "chuva-parabrisa"
+},
+"chuva-poca": {
+"nota": 8.8,
+"passa": true,
+"ouviu": [
+[
+"Raindrop",
+0.3
+],
+[
+"Rain on surface",
+0.25
+],
+[
+"Rain",
+0.22
+],
+[
+"Water",
+0.03
+]
+],
+"certo": 0.3,
+"errado": [
+"Frying (food)",
+0.02
+],
+"gabarito": "chuva"
+},
+"chuva-teto-carro": {
+"nota": 3.7,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.28
+],
+[
+"Engine",
+0.07
+],
+[
+"Car",
+0.06
+],
+[
+"Motorboat, speedboat",
+0.06
+]
+],
+"certo": 0.05,
+"errado": [
+"Engine",
+0.07
+],
+"gabarito": "chuva-teto"
+},
+"trovao-perto": {
+"nota": 8.8,
+"passa": true,
+"ouviu": [
+[
+"Thunder",
+0.35
+],
+[
+"Thunderstorm",
+0.21
+],
+[
+"Sound effect",
+0.06
+],
+[
+"Explosion",
+0.05
+]
+],
+"certo": 0.35,
+"errado": [
+"Burst, pop",
+0.03
+],
+"gabarito": "trovao"
+},
+"trovao": {
+"nota": 9.4,
+"passa": true,
+"ouviu": [
+[
+"Thunder",
+0.83
+],
+[
+"Thunderstorm",
+0.71
+],
+[
+"Rain",
+0.28
+],
+[
+"Rain on surface",
+0.03
+]
+],
+"certo": 0.83,
+"errado": [
+"Rain on surface",
+0.03
+],
+"gabarito": "trovao"
+},
+"apito-guarda": {
+"nota": 6.5,
+"passa": true,
+"ouviu": [
+[
+"Whistle",
+0.16
+],
+[
+"Music",
+0.07
+],
+[
+"Screaming",
+0.05
+],
+[
+"Animal",
+0.05
+]
+],
+"certo": 0.16,
+"errado": [
+"Music",
+0.07
+],
+"gabarito": "apito-guarda"
+},
+"sirene-ambulancia": {
+"nota": 9.6,
+"passa": true,
+"ouviu": [
+[
+"Siren",
+0.81
+],
+[
+"Emergency vehicle",
+0.66
+],
+[
+"Police car (siren)",
+0.48
+],
+[
+"Ambulance (siren)",
+0.35
+]
+],
+"certo": 0.81,
+"errado": [
+"Car",
+0.02
+],
+"gabarito": "sirene"
+},
+"sirene-curta": {
+"nota": 8.9,
+"passa": true,
+"ouviu": [
+[
+"Siren",
+0.81
+],
+[
+"Emergency vehicle",
+0.71
+],
+[
+"Ambulance (siren)",
+0.52
+],
+[
+"Police car (siren)",
+0.49
+]
+],
+"certo": 0.81,
+"errado": [
+"Car alarm",
+0.08
+],
+"gabarito": "sirene"
+},
+"sirene-uivo": {
+"nota": 9.0,
+"passa": true,
+"ouviu": [
+[
+"Police car (siren)",
+0.52
+],
+[
+"Emergency vehicle",
+0.51
+],
+[
+"Siren",
+0.47
+],
+[
+"Vehicle",
+0.11
+]
+],
+"certo": 0.52,
+"errado": [
+"Motor vehicle (road)",
+0.04
+],
+"gabarito": "sirene"
+},
+"aviao": {
+"nota": 9.6,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.84
+],
+[
+"Aircraft",
+0.77
+],
+[
+"Fixed-wing aircraft, airplane",
+0.66
+],
+[
+"Aircraft engine",
+0.45
+]
+],
+"certo": 0.77,
+"errado": [
+"Speech",
+0.02
+],
+"gabarito": "aviao"
+},
+"carro-passa": {
+"nota": 8.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.35
+],
+[
+"Car",
+0.19
+],
+[
+"Traffic noise, roadway noise",
+0.08
+],
+[
+"Field recording",
+0.06
+]
+],
+"certo": 0.19,
+"errado": [
+"Bus",
+0.02
+],
+"gabarito": "carro-passa"
+},
+"freio-a-ar": {
+"nota": 8.4,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.76
+],
+[
+"Air brake",
+0.61
+],
+[
+"Truck",
+0.42
+],
+[
+"Bus",
+0.2
+]
+],
+"certo": 0.61,
+"errado": [
+"Reversing beeps",
+0.1
+],
+"gabarito": "freio-a-ar"
+},
+"helicoptero-passa": {
+"nota": 4.2,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.75
+],
+[
+"Aircraft",
+0.56
+],
+[
+"Fixed-wing aircraft, airplane",
+0.27
+],
+[
+"Helicopter",
+0.21
+]
+],
+"certo": 0.21,
+"errado": [
+"Fixed-wing aircraft, airplane",
+0.27
+],
+"gabarito": "helicoptero"
+},
+"helicoptero-perto": {
+"nota": 9.3,
+"passa": true,
+"ouviu": [
+[
+"Helicopter",
+0.85
+],
+[
+"Vehicle",
+0.61
+],
+[
+"Aircraft",
+0.25
+],
+[
+"Speech",
+0.04
+]
+],
+"certo": 0.85,
+"errado": [
+"Speech",
+0.04
+],
+"gabarito": "helicoptero"
+},
+"metro-chega": {
+"nota": 7.7,
+"passa": true,
+"ouviu": [
+[
+"Subway, metro, underground",
+0.8
+],
+[
+"Train",
+0.75
+],
+[
+"Rail transport",
+0.63
+],
+[
+"Railroad car, train wagon",
+0.54
+]
+],
+"certo": 0.8,
+"errado": [
+"Clickety-clack",
+0.22
+],
+"gabarito": "metro"
+},
+"metro-dentro": {
+"nota": 5.1,
+"passa": false,
+"ouviu": [
+[
+"Speech",
+0.67
+],
+[
+"Vehicle",
+0.26
+],
+[
+"Train",
+0.13
+],
+[
+"Music",
+0.11
+]
+],
+"certo": 0.13,
+"errado": [
+"Music",
+0.11
+],
+"gabarito": "metro"
+},
+"metro-passa": {
+"nota": 4.5,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.36
+],
+[
+"Train",
+0.08
+],
+[
+"Car",
+0.07
+],
+[
+"Rail transport",
+0.05
+]
+],
+"certo": 0.08,
+"errado": [
+"Car",
+0.07
+],
+"gabarito": "metro"
+},
+"metro-sai": {
+"nota": 8.4,
+"passa": true,
+"ouviu": [
+[
+"Subway, metro, underground",
+0.83
+],
+[
+"Train",
+0.62
+],
+[
+"Rail transport",
+0.48
+],
+[
+"Railroad car, train wagon",
+0.41
+]
+],
+"certo": 0.83,
+"errado": [
+"Clickety-clack",
+0.14
+],
+"gabarito": "metro"
+},
+"moto-corredor": {
+"nota": 6.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.42
+],
+[
+"Motorcycle",
+0.19
+],
+[
+"Clatter",
+0.1
+],
+[
+"Whoosh, swoosh, swish",
+0.08
+]
+],
+"certo": 0.19,
+"errado": [
+"Clatter",
+0.1
+],
+"gabarito": "moto-corredor"
+},
+"moto-passa": {
+"nota": 6.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.6
+],
+[
+"Car",
+0.32
+],
+[
+"Motorcycle",
+0.13
+],
+[
+"Motor vehicle (road)",
+0.1
+]
+],
+"certo": 0.13,
+"errado": [
+"Clatter",
+0.04
+],
+"gabarito": "moto-passa"
+},
+"obra-rompedor": {
+"nota": 8.4,
+"passa": true,
+"ouviu": [
+[
+"Jackhammer",
+0.86
+],
+[
+"Chainsaw",
+0.15
+],
+[
+"Tools",
+0.14
+],
+[
+"Engine",
+0.11
+]
+],
+"certo": 0.86,
+"errado": [
+"Chainsaw",
+0.15
+],
+"gabarito": "obra-rompedor"
+},
+"onibus-chega": {
+"nota": 7.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.83
+],
+[
+"Truck",
+0.41
+],
+[
+"Air brake",
+0.31
+],
+[
+"Bus",
+0.27
+]
+],
+"certo": 0.41,
+"errado": [
+"Reversing beeps",
+0.1
+],
+"gabarito": "onibus"
+},
+"onibus-passa": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.75
+],
+[
+"Bus",
+0.3
+],
+[
+"Truck",
+0.21
+],
+[
+"Traffic noise, roadway noise",
+0.12
+]
+],
+"certo": 0.3,
+"errado": [
+"Traffic noise, roadway noise",
+0.12
+],
+"gabarito": "onibus-passa"
+},
+"onibus-sai": {
+"nota": 5.9,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.71
+],
+[
+"Bus",
+0.28
+],
+[
+"Truck",
+0.2
+],
+[
+"Traffic noise, roadway noise",
+0.18
+]
+],
+"certo": 0.28,
+"errado": [
+"Traffic noise, roadway noise",
+0.18
+],
+"gabarito": "onibus"
+},
+"augusta-noite": {
+"nota": 7.5,
+"passa": true,
+"ouviu": [
+[
+"Speech",
+0.63
+],
+[
+"Chink, clink",
+0.18
+],
+[
+"Inside, public space",
+0.11
+],
+[
+"Vehicle",
+0.08
+]
+],
+"certo": 0.63,
+"errado": [
+"Chink, clink",
+0.18
+],
+"gabarito": "augusta-noite"
+},
+"centro-dia": {
+"nota": 8.8,
+"passa": true,
+"ouviu": [
+[
+"Speech",
+0.73
+],
+[
+"Vehicle",
+0.41
+],
+[
+"Car",
+0.16
+],
+[
+"Outside, urban or manmade",
+0.15
+]
+],
+"certo": 0.41,
+"errado": [
+"Animal",
+0.03
+],
+"gabarito": "ambiente"
+},
+"criancas-longe": {
+"nota": 1.7,
+"passa": false,
+"ouviu": [
+[
+"Speech",
+0.75
+],
+[
+"Run",
+0.48
+],
+[
+"Outside, urban or manmade",
+0.35
+],
+[
+"Hubbub, speech noise, speech babble",
+0.1
+]
+],
+"certo": 0.1,
+"errado": [
+"Run",
+0.48
+],
+"gabarito": "criancas-longe"
+},
+"mooca-dia": {
+"nota": 9.0,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.76
+],
+[
+"Traffic noise, roadway noise",
+0.55
+],
+[
+"Bus",
+0.28
+],
+[
+"Car",
+0.27
+]
+],
+"certo": 0.76,
+"errado": [
+"Air brake",
+0.06
+],
+"gabarito": "ambiente"
+},
+"multidao": {
+"nota": 9.1,
+"passa": true,
+"ouviu": [
+[
+"Speech",
+0.69
+],
+[
+"Inside, public space",
+0.21
+],
+[
+"Outside, urban or manmade",
+0.07
+],
+[
+"Crowd",
+0.06
+]
+],
+"certo": 0.69,
+"errado": [
+"Music",
+0.05
+],
+"gabarito": "multidao"
+},
+"parque-folhas": {
+"nota": 2.7,
+"passa": false,
+"ouviu": [
+[
+"Rain",
+0.18
+],
+[
+"Rain on surface",
+0.14
+],
+[
+"Raindrop",
+0.12
+],
+[
+"Outside, rural or natural",
+0.11
+]
+],
+"certo": 0.06,
+"errado": [
+"Rain on surface",
+0.14
+],
+"gabarito": "parque-folhas"
+},
+"passarinho": {
+"nota": 9.0,
+"passa": true,
+"ouviu": [
+[
+"Bird",
+0.42
+],
+[
+"Chirp, tweet",
+0.34
+],
+[
+"Bird vocalization, bird call, bird song",
+0.28
+],
+[
+"Animal",
+0.04
+]
+],
+"certo": 0.42,
+"errado": [
+"Music",
+0.03
+],
+"gabarito": "passarinho"
+},
+"paulista-dia": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.27
+],
+[
+"Car",
+0.11
+],
+[
+"Animal",
+0.11
+],
+[
+"Traffic noise, roadway noise",
+0.1
+]
+],
+"certo": 0.27,
+"errado": [
+"Animal",
+0.11
+],
+"gabarito": "ambiente"
+},
+"paulista-domingo": {
+"nota": 7.0,
+"passa": true,
+"ouviu": [
+[
+"Speech",
+0.84
+],
+[
+"Outside, urban or manmade",
+0.36
+],
+[
+"Run",
+0.33
+],
+[
+"Crowd",
+0.12
+]
+],
+"certo": 0.84,
+"errado": [
+"Run",
+0.33
+],
+"gabarito": "paulista-domingo"
+},
+"paulista-noite": {
+"nota": 7.2,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.44
+],
+[
+"Train",
+0.15
+],
+[
+"Railroad car, train wagon",
+0.11
+],
+[
+"Outside, urban or manmade",
+0.1
+]
+],
+"certo": 0.44,
+"errado": [
+"Train",
+0.15
+],
+"gabarito": "ambiente"
+},
+"paulista-obra": {
+"nota": 4.7,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.13
+],
+[
+"Train",
+0.13
+],
+[
+"Rail transport",
+0.09
+],
+[
+"Railroad car, train wagon",
+0.08
+]
+],
+"certo": 0.13,
+"errado": [
+"Train",
+0.13
+],
+"gabarito": "ambiente"
+},
+"periferia-dia": {
+"nota": 2.0,
+"passa": false,
+"ouviu": [
+[
+"Speech",
+0.48
+],
+[
+"Animal",
+0.25
+],
+[
+"Bird",
+0.18
+],
+[
+"Pigeon, dove",
+0.09
+]
+],
+"certo": 0.07,
+"errado": [
+"Animal",
+0.25
+],
+"gabarito": "ambiente"
+},
+"ui-confirma": {
+"nota": 6.4,
+"passa": true,
+"ouviu": [
+[
+"Tick",
+0.24
+],
+[
+"Clock",
+0.12
+],
+[
+"Tick-tock",
+0.11
+],
+[
+"Sound effect",
+0.03
+]
+],
+"certo": 0.24,
+"errado": [
+"Clock",
+0.12
+],
+"gabarito": "interface"
+},
+"ui-erro": {
+"nota": 4.7,
+"passa": true,
+"ouviu": [
+[
+"Sound effect",
+0.07
+],
+[
+"Door",
+0.03
+],
+[
+"Silence",
+0.02
+],
+[
+"Knock",
+0.02
+]
+],
+"certo": 0.03,
+"errado": [
+"Knock",
+0.02
+],
+"gabarito": "interface"
+},
+"ui-liga": {
+"nota": 3.5,
+"passa": false,
+"ouviu": [
+[
+"Clock",
+0.25
+],
+[
+"Tick",
+0.14
+],
+[
+"Tick-tock",
+0.14
+],
+[
+"Sound effect",
+0.05
+]
+],
+"certo": 0.14,
+"errado": [
+"Clock",
+0.25
+],
+"gabarito": "interface"
+},
+"ui-passa": {
+"nota": 6.8,
+"passa": true,
+"ouviu": [
+[
+"Tick",
+0.28
+],
+[
+"Plop",
+0.11
+],
+[
+"Tick-tock",
+0.1
+],
+[
+"Clock",
+0.1
+]
+],
+"certo": 0.28,
+"errado": [
+"Plop",
+0.11
+],
+"gabarito": "interface"
+},
+"ui-transicao": {
+"nota": 5.8,
+"passa": false,
+"ouviu": [
+[
+"Whoosh, swoosh, swish",
+0.13
+],
+[
+"Sound effect",
+0.08
+],
+[
+"Music",
+0.07
+],
+[
+"Timpani",
+0.05
+]
+],
+"certo": 0.13,
+"errado": [
+"Music",
+0.07
+],
+"gabarito": "interface"
+},
+"ui-volta": {
+"nota": 3.9,
+"passa": false,
+"ouviu": [
+[
+"Clock",
+0.54
+],
+[
+"Tick-tock",
+0.38
+],
+[
+"Tick",
+0.35
+],
+[
+"Sound effect",
+0.03
+]
+],
+"certo": 0.35,
+"errado": [
+"Clock",
+0.54
+],
+"gabarito": "interface"
+}
+}
