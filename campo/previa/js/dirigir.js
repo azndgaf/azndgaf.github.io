@@ -169,17 +169,18 @@ export function fazDirigir(life, scene, U){
     const fundo = clamp((forca - 1) * .032, .012, .35), l = Math.hypot(dx, dy, dz) || 1; if (!emPe){ dy *= .3; y = clamp(y, .38, info.alt * .62); }
     const g = { x: clamp(x, -info.len / 2, info.len / 2), y, z: clamp(z, -info.larg / 2, info.larg / 2), dx: dx / l, dy: dy / l, dz: dz / l, fundo, raio: clamp(larg * .5 + .26 + fundo * 1.1, .3, 1.05), s: Math.random() * 6.283, tinta: clamp(.25 + forca / 9, 0, 1) }; anota(d.c, g); sofre(d, g, forca, larg);
   }
+  function fazMec(d){ const info = d.info; if (!d.c.mec) d.c.mec = criaMecanica({ xF: info.rodas[0][0], xR: info.rodas[2][0], len: info.len, larg: info.larg, alt: info.alt, massa: d.fis.F.massa, frente: info.len / 2, raio: info.rodas[0][3], semente: 1 + (d.c.iDano || 0) }); if (d.c.mecGuardada){ d.c.mec.abre(d.c.mecGuardada); d.c.mecGuardada = null; } return d.c.mec; }
   function sofre(d, g, forca, larg){
     const info = d.info;
     // por dentro: radiador, motor, óleo, direção, freio e pneu sofrem conforme onde e para onde a chapa andou (js/mecanica.js, do engenheiro de dano)
-    if (info.tipo < 3){ const m = d.c.mec || (d.c.mec = criaMecanica({ xF: info.rodas[0][0], xR: info.rodas[2][0], len: info.len, larg: info.larg, alt: info.alt, massa: d.fis.F.massa, frente: info.len / 2, raio: info.rodas[0][3], semente: 1 + (d.c.iDano || 0) })); m.bate({ x: g.x, y: g.y, z: g.z, dx: g.dx, dy: g.dy, dz: g.dz, dv: forca, larg: Math.max(.4, larg || 1) }); poeDano(d, m.efeito); }
+    if (info.tipo < 3){ const m = fazMec(d); m.bate({ x: g.x, y: g.y, z: g.z, dx: g.dx, dy: g.dy, dz: g.dz, dv: forca, larg: Math.max(.4, larg || 1) }); poeDano(d, m.efeito); }
     const lv = d.fis.corpo.GetLinearVelocity(); if (life.cars && info.tipo < 3) pecas.bate(mundo, life.cars, d.c, info, g, forca, [lv.GetX(), lv.GetZ()]);
   }
   // raspão: encostado e deslizando, a tinta sai sem amassar; fica mais fundo quanto mais rápido e por mais tempo
   function raspa(dt){ for (const k of mundo.contatos){ if (k.vt < 1.5 || Math.abs(k.ny) > .7 || Math.random() > dt * 14) continue; local(k.d, k); const info = k.d.info; anota(k.d.c, { x: clamp(pD.x, -info.len / 2, info.len / 2) + (Math.random() - .5) * k.larg * .8, y: clamp(pD.y + (Math.random() - .5) * .25, .3, info.alt * .66), z: clamp(pD.z, -info.larg / 2, info.larg / 2), dx: nD.x, dy: 0, dz: nD.z, fundo: 0, raio: .16 + Math.random() * .14, s: Math.random() * 6, tinta: clamp(.3 + k.vt * .035 + Math.random() * .2, 0, .95) }); } }
   // motor, água, óleo e fogo andam com o tempo; a fumaça sai da frente do carro, na cor que o estrago pede
   const pF = new THREE.Vector3();
-  function mecanica(dt, w, s){ for (const d of [meu, ...npc]){ const m = d.c.mec; if (!m) continue; if (d.fis.dano !== m.efeito) poeDano(d, m.efeito); const e = d === meu ? est : null, up = d.c.fis.elements[5]; m.passo(dt, { v: d.c.v, rpm: e ? e.rpm : 800, pedal: e && dirigindo && (w || s) ? 1 : 0, freio: 0, capotado: up < .2, chuva: U.rain.value > .2 });
+  function mecanica(dt, w, s){ for (const d of [meu, ...npc]){ if (d.c.mecGuardada) fazMec(d); const m = d.c.mec; if (!m) continue; if (d.fis.dano !== m.efeito) poeDano(d, m.efeito); const e = d === meu ? est : null, up = d.c.fis.elements[5]; m.passo(dt, { v: d.c.v, rpm: e ? e.rpm : 800, pedal: e && dirigindo && (w || s) ? 1 : 0, freio: 0, capotado: up < .2, chuva: U.rain.value > .2 });
       const F = m.efeito.fumaca; if (F.q > .02){ if (!fum){ fum = new Particulas(scene, { fumaca: 300, cacos: 1, faiscas: 1 }); for (const o of [fum.f.o, fum.x.o, fum.c]) o.layers.set(1); } const i = d.info; pF.set(i.rodas[0][0] + .25, i.alt * .66, 0).applyMatrix4(d.c.fis); fum.fumaca(pF, [d.vx || 0, 0, d.vz || 0], F.tipo, F.q, dt); } }
     if (fum){ fum.f.o.material.uniforms.uLuz.value.copy(U.amb.value).multiplyScalar(1.5).addScalar(.08 + U.day.value * .75); fum.quadro(dt, 800); } }
   function passo(dt, k){

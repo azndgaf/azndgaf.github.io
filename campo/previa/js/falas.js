@@ -5,7 +5,7 @@ import { gera, idadeDe } from './gerador.js?v=64';
 const DIR = 'assets/voz/jeito/', DOZE = 12 * 60000, lim = (v, a, b) => Math.max(a, Math.min(b, v)), um = (l) => l[Math.floor(Math.random() * l.length)];
 export const NOMES = { quebrada: 'cria da quebrada', raul: 'raul', clt: 'trabalhador exausto', escritorio: 'do escritório', boteco: 'tio do balcão', dona: 'dona do bairro', augusta: 'da noite da Augusta', doutor: 'formal de gravata', corre: 'entregador e ambulante', mooca: 'da Mooca' };
 export function fazFalas({ life, som, sit, legenda, jogador, personagem, ocupado }){
-  let D = null, G = null; const est = { prontos: 0, tocadas: 0, cenas: 0, telefones: 0, registro: [], erros: [] }, bufs = new Map(), vivas = [], ultimas = [], hist = {}, sessao = Math.floor(Math.random() * 1e6);
+  let D = null, G = null; let filtroCena = null; const est = { prontos: 0, tocadas: 0, cenas: 0, telefones: 0, registro: [], erros: [] }, bufs = new Map(), vivas = [], ultimas = [], hist = {}, sessao = Math.floor(Math.random() * 1e6);
   try { Object.assign(hist, JSON.parse(localStorage.getItem('paulista-falas') || '{}')); } catch (e) { /* começa do zero */ }
   const guarda = (k) => { hist[k] = Date.now(); try { localStorage.setItem('paulista-falas', JSON.stringify(hist)); } catch (e) { /* vale só nesta visita */ } };
   const pronto = Promise.all([fetch('data/falas_jeito.json').then((r) => r.json()), fetch(DIR + 'jeito.json').then((r) => r.json())]).then(([a, b]) => { D = a; G = b; est.prontos = 1; }).catch((e) => est.erros.push('' + e));
@@ -30,7 +30,7 @@ export function fazFalas({ life, som, sit, legenda, jogador, personagem, ocupado
   const voz = (n) => n.jeito + n.sexo, vozLivre = (i) => { const n = dele(i); return n && !ultimas.some((u) => u.v === voz(n) && u.i !== i); };
   function usou(i){ const n = dele(i); n.falou = true; const k = ultimas.findIndex((u) => u.i === i); if (k >= 0) ultimas.splice(k, 1); ultimas.push({ i, v: voz(n) }); if (ultimas.length > 6) ultimas.shift(); }
   // uma fala de uma pessoa numa situação. Devolve o texto, ou null quando não há fala inédita (quem chama decide o que fazer)
-  function diz(i, situacao, extra = {}){ const p = life.peds[i], n = D && dele(i); if (!n || p.crianca || falando(p) || !som().ligado) return null; if (!extra.sempre && (vozesPerto() >= 2 || !vozLivre(i))) return null; const o = sorteia(n.jeito, n.sexo, situacao); if (!o) return null; guarda(o.k); usou(i); toca(o.arq, [p], [o.t], [extra.rotulo || rotulo(i)], extra); return o.t; }
+  function diz(i, situacao, extra = {}){ const p = life.peds[i], n = D && dele(i); if (!n || p.crianca || p.soCampo || falando(p) || !som().ligado) return null; if (!extra.sempre && (vozesPerto() >= 2 || !vozLivre(i))) return null; const o = sorteia(n.jeito, n.sexo, situacao); if (!o) return null; guarda(o.k); usou(i); toca(o.arq, [p], [o.t], [extra.rotulo || rotulo(i)], extra); return o.t; }
   // para o diálogo da tecla E: a fala já escolhida, sem tocar (js/dialogo.js toca)
   function resposta(i, situacao){ const n = D && dele(i); if (!n || life.peds[i].vendedor) return null; const o = sorteia(n.jeito, n.sexo, situacao); return o && { arq: 'jeito/' + o.arq, texto: o.t, ganho: G[o.arq].g, usa(){ guarda(o.k); usou(i); } }; }
   // o motorista atingido reclama de dentro do carro: jeito sorteado por carro, voz de homem ou de mulher também
@@ -46,9 +46,10 @@ export function fazFalas({ life, som, sit, legenda, jogador, personagem, ocupado
       if (p.lider !== undefined && p.lider < n && bom(P[p.lider])){ cand.push([p.lider, i, d]); continue; } if (p.lider !== undefined || p.seg !== undefined) continue;
       for (let q = i + 1; q < n; q++){ const o = P[q]; if (Math.abs(o.x - p.x) > 1.7 || Math.abs(o.z - p.z) > 1.5 || o.lider !== undefined || o.seg !== undefined || !bom(o)) continue; if (Math.hypot(o.x - p.x, o.z - p.z) > .7) cand.push([i, q, d + 2]); } }
     cand.sort((a, b) => a[2] - b[2]); const sx = (i) => life.people.sexo(i), id = (i) => dele(i).idade === 'adulto' ? ['jovem', 'adulto'] : [dele(i).idade], cabe = (i, jt) => D.jeitos[jt].idades.some((a) => id(i).includes(a)) && (!dele(i).falou || dele(i).jeito === jt);
-    for (const [a, b] of cand) for (const [x, y] of [[a, b], [b, a]]){ const C = D.cenas.filter((c, k) => (k0 === undefined || k === k0) && G[c.id + '.opus'] && c.sexos[0] === sx(x) && c.sexos[1] === sx(y) && cabe(x, c.a) && cabe(y, c.b) && (!hist[c.id] || Date.now() - hist[c.id] > DOZE)); if (!C.length) continue;
+    for (const [a, b] of cand) for (const [x, y] of [[a, b], [b, a]]){ const C = D.cenas.filter((c, k) => (!filtroCena || filtroCena(c)) && (k0 === undefined || k === k0) && G[c.id + '.opus'] && c.sexos[0] === sx(x) && c.sexos[1] === sx(y) && cabe(x, c.a) && cabe(y, c.b) && (!hist[c.id] || Date.now() - hist[c.id] > DOZE)); if (!C.length) continue;
       const c = um(C.filter((q) => !hist[q.id])) || C.sort((p, q) => hist[p.id] - hist[q.id])[0], dur = G[c.id + '.opus'].d; for (const [i, o, jt] of [[x, y, c.a], [y, x, c.b]]){ const n = dele(i); n.jeito = jt; n.falou = true; P[i].paraT = dur + 1.2; P[i].fx = P[o].x; P[i].fz = P[o].z; P[i].papoAte = 0; cansou.set(i, performance.now() + 240000); }
       guarda(c.id); est.cenas++; toca(c.id + '.opus', [P[x], P[y]], c.falas, [rotulo(x), rotulo(y)]); return c.id; } return null; }
+  // filtroCena: campo/vozes diz se a conversa cabe no lugar
   let ritmado = false;
   function atualiza(dt, ativo){
     for (let k = bocas.length - 1; k >= 0; k--){ const b = bocas[k]; if (b.AC.currentTime > b.ate){ b.p.boca = 0; bocas.splice(k, 1); continue; } b.an.getFloatTimeDomainData(b.d); let e = 0; for (const x of b.d) e += x * x; b.p.boca = lim(Math.sqrt(e / b.d.length) * 5, 0, 1); }
@@ -69,5 +70,5 @@ export function fazFalas({ life, som, sit, legenda, jogador, personagem, ocupado
   }
   // alguém que viu a cena forte (atropelamento, batida séria) comenta, uma pessoa só
   let tViu = 0; function viu(x, z){ if (!D || performance.now() < tViu) return null; const P = life.peds, n = life.pessoasNaRua, L = []; for (let i = 0; i < n; i++){ const p = P[i], d = Math.hypot(p.x - x, p.z - z); if (d > 2.5 && d < 16 && ouvinte(p.x, p.z) < 18 && !p.crianca && !(p.caiT > 0) && !p.boneco) L.push([d, i]); } L.sort((a, b) => a[0] - b[0]); for (const [, i] of L.slice(0, 5)){ const t = diz(i, 'viu_crime'); if (t){ tViu = performance.now() + 30000; const p = P[i]; p.paraT = Math.max(p.paraT || 0, 3); p.fx = x; p.fz = z; return t; } } return null; }
-  return { pronto, est, dele, gera: geraA, diz, resposta, motorista, viu, cena, cala, atualiza, falando, boca, get vivas(){ return vivas; }, get dados(){ return D; }, get ganhos(){ return G; }, sorteia, marca: guarda, zera(){ for (const k in hist) delete hist[k]; }, relogio(c, t, p){ tCena = c; tTel = t; tPassa = p; } };
+  return { toca, vozesPerto, set filtroCena(f){ filtroCena = f; }, pronto, est, dele, gera: geraA, diz, resposta, motorista, viu, cena, cala, atualiza, falando, boca, get vivas(){ return vivas; }, get dados(){ return D; }, get ganhos(){ return G; }, sorteia, marca: guarda, zera(){ for (const k in hist) delete hist[k]; }, relogio(c, t, p){ tCena = c; tTel = t; tPassa = p; } };
 }

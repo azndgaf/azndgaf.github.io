@@ -3,8 +3,8 @@
 //   depois de buildCity e makeGround, ANTES de makeAtmosphere e makeLife:   limpa({ THREE, scene, boxes, trees, halos, lamps, caixas });
 //   depois, sem pressa:   criaObra({ THREE, scene, base, dados: recorta(dados), lit })
 export const AREA = { x0: -112, x1: 200, z0: -60, z1: 62 };
-// prédio que o trecho substitui: até onde vai a troca nos fundos. A mata do Trianon do jogo, atrás dos 46 m, continua: é o fundo da nossa.
-const FUNDO = { z0: -200, z1: 1500 }, MATA = { x0: -45, x1: 118, z: -46 };
+// prédio que o trecho substitui: até onde vai a troca nos fundos. O chão, a luz e os bancos do Trianon do jogo, atrás dos 60 m, continuam; as árvores não.
+const FUNDO = { z0: -200, z1: 1500 }, MATA = { x0: -45, x1: 118, z: -60 };
 // tira dos dados o que ficaria em cima do que o jogo mantém. travessa: true fecha a rua do museu com balizador, como na rua de verdade; o trânsito do jogo ainda passa por ela
 export function recorta(D, { travessa = false } = {}){ const d = { ...D }; d.fundos = (D.fundos || []).filter((f) => { const x = f.contorno.map((p) => p[0]), c = (Math.min(...x) + Math.max(...x)) / 2; return c > AREA.x0 && c < AREA.x1; }); if (!travessa) d.marcos = D.marcos.filter((m) => m.tipo !== 'boca_fechada'); return d; }
 const naFaixa = (x) => x > AREA.x0 && x < AREA.x1;
@@ -18,7 +18,7 @@ export function limpa({ THREE, scene, boxes, trees, halos, lamps, caixas = [] })
   const tira = (a, fora) => { if (a) for (let i = a.length - 1; i >= 0; i--) if (fora(a[i])) a.splice(i, 1); };
   scene.traverse((o) => { if (!o.isMesh || !o.geometry?.attributes?.position || o.isSkinnedMesh || o.material?.transparent && o.renderOrder > 20) return;
     if (o.isInstancedMesh){ // cópia dentro do trecho encolhe até sumir; as árvores são reescritas a cada passo, por isso a troca é no próprio setMatrixAt
-      const base = o.setMatrixAt.bind(o), zero = new THREE.Matrix4().makeScale(0, 0, 0), copa = o.userData.part === 'folhas' || o.userData.part === 'troncos', fora = (m) => { v.setFromMatrixPosition(m).applyMatrix4(o.matrixWorld); return copa ? cai(v.x, 0, v.z) : sai(v.x, v.y, v.z); }; for (let i = 0; i < o.count; i++){ o.getMatrixAt(i, M); if (fora(M)){ base(i, zero); conta.copias++; } } o.instanceMatrix.needsUpdate = true; if (copa) o.setMatrixAt = (i, m) => base(i, fora(m) ? zero : m); return; }
+      const base = o.setMatrixAt.bind(o), zero = new THREE.Matrix4().makeScale(0, 0, 0), copa = o.userData.part === 'folhas' || o.userData.part === 'troncos', fora = (m) => { v.setFromMatrixPosition(m).applyMatrix4(o.matrixWorld); return copa ? naFaixa(v.x) && v.z > -140 && v.z < 200 : sai(v.x, v.y, v.z); }; for (let i = 0; i < o.count; i++){ o.getMatrixAt(i, M); if (fora(M)){ base(i, zero); conta.copias++; } } o.instanceMatrix.needsUpdate = true; if (copa) o.setMatrixAt = (i, m) => base(i, fora(m) ? zero : m); return; }
     if (feitas.has(o.geometry)){ const f = feitas.get(o.geometry); if (f) o.geometry = f; else { o.visible = false; o.userData.tirada = true; } return; }       // a mesma geometria em duas malhas (profundidade e cor): uma vez só
     const g = o.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, chao = o.isReflector || o.layers.mask === 4, idx = [], W = []; let mexeu = 0, novos = null; if (n < 3 || g.isInstancedBufferGeometry) return;
     { if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox.clone().applyMatrix4(o.matrixWorld); if (b.max.x < -1150 || b.min.x > 1150 || b.max.z < FUNDO.z0) return; }
@@ -37,4 +37,4 @@ export function limpa({ THREE, scene, boxes, trees, halos, lamps, caixas = [] })
     const h = novos?.length ? new THREE.BufferGeometry() : g; if (novos?.length) for (const k of nomes){ const a = g.attributes[k], z = a.itemSize, F = a.normalized || !(a.array instanceof Float32Array) ? Float32Array : a.array.constructor, B = new F((P.count + novos.length) * z); for (let i = 0; i < P.count; i++) for (let c = 0; c < z; c++) B[i * z + c] = a.getComponent(i, c); novos.forEach((q, i) => B.set(q[k], (P.count + i) * z)); h.setAttribute(k, new THREE.BufferAttribute(B, z)); }
     h.setIndex(new THREE.BufferAttribute(new Uint32Array(idx), 1)); if (gr){ h.clearGroups(); for (const q of gr) if (q.count) h.addGroup(q.start, q.count, q.materialIndex); } if (h !== g){ h.computeBoundingSphere(); h.computeBoundingBox(); o.geometry = h; g.dispose(); } feitas.set(g, h); feitas.set(h, h); });
   // colisão, copa e luz: as listas do jogo perdem o que saiu e ganham as paredes novas
-  tira(boxes, (b) => cai((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2)); boxes?.push(...caixas); tira(trees, (t) => cai(t[0], 0, t[1])); tira(halos, (h) => !(Math.abs((h.y ?? h[1]) - 10.22) < .01 && naFaixa(h.x ?? h[0])) && sai(h.x ?? h[0], h.y ?? h[1], h.z ?? h[2])); void lamps; return conta; }
+  tira(boxes, (b) => cai((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2)); boxes?.push(...caixas); tira(trees, (t) => naFaixa(t[0]) && t[1] > -140 && t[1] < 200); tira(halos, (h) => !(Math.abs((h.y ?? h[1]) - 10.22) < .01 && naFaixa(h.x ?? h[0])) && sai(h.x ?? h[0], h.y ?? h[1], h.z ?? h[2])); void lamps; return conta; }

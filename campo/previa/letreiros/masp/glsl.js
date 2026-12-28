@@ -71,7 +71,7 @@ export const TIPOS = {
     vec2 qe=q+vec2((r1.g-.5)*.030+(r2.g-.5)*.010,0.); float f1=texture2D(tRu,vec2(qe.x*.33,q.y*.165)).b, f2=texture2D(tRu,vec2(q.x*.071+.5,q.y*.05)).b; float desce=exp(-topo/(alt*(.16+.55*r0.r))); float esc=lado*(.72+.5*r2.g)*smoothstep(.56,1.02,f1*.62+f2*.38+.24*desce-.10)*mix(.25,1.,desce); float largo=lado*smoothstep(.50,.85,f2*.7+r0.r*.3)*desce;
     float jun=lado*exp(-pow(max(0.,abs(q.x-(ei+step(.5,ef))*uEm))/.035,2.))*smoothstep(.45,.8,r1.b)*.8;
     float quina=1.; { vec3 d=min(vP-uCx0.xyz,uCx1.xyz-vP); d+=step(.6,abs(nl))*9.; quina=min(d.x,min(d.y,d.z)); }
-    gd=g*mix(1.,.55,uPint)*lado+ (gr(px<.014?tGr(tBn,uvT.yx/2.3+.3,X.yx*1.3,Y.yx*1.3).rgb:vec3(.5,.5,1.)).yx*.70*mix(1.,.62,uPint)+gr(sn)*.55*mix(1.,.30,uPint)); ao=mix(1.,.72,max(tJ,ej)*lado)*mix(1.,bd.b,.8);
+    gd=g*mix(1.,1.65,uPint)*lado+ (gr(px<.014?tGr(tBn,uvT.yx/2.3+.3,X.yx*1.3,Y.yx*1.3).rgb:vec3(.5,.5,1.)).yx*.70*mix(1.,.62,uPint)+gr(sn)*.55*mix(1.,.30,uPint)); ao=mix(1.,.72,max(tJ,ej)*lado)*mix(1.,bd.b,.8);
     vec3 cru=vec3(.335,.325,.300)*mix(.80,1.20,tom)*mix(.86,1.10,pano)*mix(1.,la,.70)*mix(1.,clamp(lb,.3,2.),.26)*mix(1.,ls,.42)*(.88+.24*r0.r);
     cru*=1.-.42*tJ-.55*ej; cru=mix(cru,cru*vec3(1.12,1.08,1.02)+.02,tampa*.7); cru*=1.-.5*anel; float bolha=per*step(.965,texture2D(tRu,q*3.1).g)*step(.55,r2.r); cru*=1.-.65*bolha;
     if(uPint<.5){ // concreto aparente: fungo preto onde a água corre, sal branco que sai da junta, ferrugem de espaçador
@@ -82,11 +82,11 @@ export const TIPOS = {
       // retoque de rolo: remendo retangular de outro lote de tinta
       vec2 re=vec2(3.7,1.9), ri=floor(q/re), rf=fract(q/re); vec2 rm=h2(ri+5.)*.35+.06; float rq=step(.72,h1(ri+17.))*step(rm.x,rf.x)*step(rf.x,rm.x+.45)*step(rm.y+(r1.g-.5)*.03,rf.y)*step(rf.y,rm.y+.5); t=mix(t,t*vec3(1.10,.80,.78),rq*.55*uGasto); sol*=1.-.55*rq;
       vec3 giz=vec3(.50,.150,.115)*(.9+.2*r1.r); cor=mix(t,giz,sol*.46); cor*=1.-.34*tJ*lado-.50*ej-.42*anel;
-      cor=mix(cor,vec3(.055,.030,.026)*(.8+.5*r1.g),clamp(esc*.78+largo*.38,0.,.9)*uGasto); float lava=lado*smoothstep(.80,.97,texture2D(tRu,vec2(q.x*.41+.3,q.y*.13)).b)*desce; cor=mix(cor,cor*1.22+vec3(.012),lava*.5*uGasto);
+      cor=mix(cor,vec3(.055,.030,.026)*(.8+.5*r1.g),clamp(esc*.16+largo*.10,0.,.9)*uGasto); float lava=lado*smoothstep(.80,.97,texture2D(tRu,vec2(q.x*.41+.3,q.y*.13)).b)*desce; cor=mix(cor,cor*1.22+vec3(.012),lava*.5*uGasto);
       // bolha estourada e lasca na quina: aparece o cinza de baixo, com a beira da película levantada
       float lm=ruL(q*.80+.3,2.).r*.93+r2.g*.05; float li=smoothstep(.948,.952,lm+.16*exp(-quina/.012)*uGasto+.012*smoothstep(1.2,.0,vP.y-uCx0.y)); float be=smoothstep(.937,.948,lm+.16*exp(-quina/.012)*uGasto+.012*smoothstep(1.2,.0,vP.y-uCx0.y))-li; li*=uGasto; cor=mix(cor,cru*.95,li); cor*=1.-.25*be*uGasto; ao*=1.-.25*li;
       float cas=per; vec2 cu=q*7.; float c0=texture2D(tRu,cu).g; gd+=(vec2(texture2D(tRu,cu+vec2(.004,0.)).g,texture2D(tRu,cu+vec2(0.,.004)).g)-c0)*.10*cas*(1.-li);
-      rug=mix(.57,.78,clamp(sol*.8+esc*.6,0.,1.))+.05*(r1.g-.5); rug=mix(rug,.86,li); }
+      rug=mix(.36,.62,clamp(sol*.8+esc*.6,0.,1.))+.05*(r1.g-.5); rug=mix(rug,.86,li); }
     // peitoril, topo e pé: pó no que olha para cima, respingo e mão até 1,6 m
     float po=smoothstep(.6,.9,nl.y); cor=mix(cor,vec3(.13,.115,.095),po*uGasto*(.45+.35*r1.r)); rug=mix(rug,.92,po*.7); float pe=uCx0.w*smoothstep(.55,.0,vP.y-uCx0.y+.35*(r1.r-.5)); cor=mix(cor,vec3(.060,.052,.044),pe*.70*uGasto); float mao=uCx0.w*smoothstep(1.9,1.2,vP.y-uCx0.y)*smoothstep(.5,.9,r0.r*.5+r1.r*.5); cor*=1.-.30*mao*uGasto; rug-=.10*mao;
     float fm=lado*uChuva*smoothstep(.45,.75,f1*.6+f2*.4+.35*desce); molha=max(fm,uChuva*po); }`,
