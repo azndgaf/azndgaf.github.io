@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { vestePeleJogo } from '../letreiros/pele/pele.js';
-import { materialFio } from './fio.js?v=2612281720';
+import { materialFio } from './fio.js?v=2612281725';
 const BASE = new URL('./protagonistas/', import.meta.url).href, VER = new URL(import.meta.url).search;       // a mesma versão do endereço vale para malha e textura
 const tex = (u, srgb, an = 8) => new Promise((ok, no) => new THREE.TextureLoader().load(BASE + u + VER, (t) => { t.flipY = false; t.anisotropy = an; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; ok(t); }, undefined, no));
 export const FICHAS = { ela: { nome: 'Ela', palp: .28, fio: [.030, .0165, .0095], iris: [.018, .0088, .0048], iris2: [.050, .022, .0095], pano: [.55, .50, .42] }, ele: { nome: 'Ele', palp: .16, fio: [.030, .0185, .0115], iris: [.020, .0105, .0060], iris2: [.060, .029, .013], pano: [.050, .075, .085] } };

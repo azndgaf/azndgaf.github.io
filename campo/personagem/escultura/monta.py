@@ -245,7 +245,7 @@ def expr(P,Np):
     for s_ in(1,-1): O.append((np.stack([sg*.42,.36*np.ones(len(x)),-.16*np.ones(len(x))],1)*g(cx_,by,1.05,.95)[:,None]+np.stack([sg*.12,.30*np.ones(len(x)),.20*np.ones(len(x))],1)*g(4.1,-3.0+dyb,1.7,1.5)[:,None]+v(0,.05,.02)*g(3.4,-.7,1.6,.5)[:,None])*meio_(s_)[:,None])
     O.append(np.stack([0*x,-.10*np.sign(y-by)*np.exp(-((y-by)/.9)**2),-.11*np.ones(len(x))],1)*g(0,by,2.7,1.0)[:,None])
     # queixo: gira para baixo em volta do côndilo; o lábio de baixo vai junto, o de cima fica
-    dentro_=(ax<cx_-.1)&(z>-3)&(y>by-1.6)&(y<by+1.6);livre_=sm(by+1.6,by-1.4,y)*sm(-9.5,-5,z);ww=DB[i_];lat=sm(cx_-.55,cx_+.35,ax);baixo=np.where(np.abs(y-by)<1.6,ww*(1-lat)+sm(by+1.2,by-1.2,y)*lat,livre_);baixo=np.where(z<-1.5,np.where(ax<2.6,np.where(np.abs(y-by)<2.5,ww,livre_),livre_),baixo);baixo*=sm(-15.5,-11.5,y+np.clip(-z-2,0,9)*.35);an=np.radians(7.);yy,zz_=y+1.6,z+7.6;O.append(np.stack([0*x,(yy*np.cos(an)-zz_*np.sin(an))-yy,(yy*np.sin(an)+zz_*np.cos(an))-zz_],1)*baixo[:,None])
+    dentro_=(ax<cx_-.1)&(z>-3)&(y>by-1.6)&(y<by+1.6);livre_=sm(by+1.6,by-1.4,y)*sm(-9.5,-5,z);ww=DB[i_];lat=sm(cx_-1.55,cx_+.15,ax);baixo=np.where(np.abs(y-by)<1.6,ww*(1-lat)+sm(by+1.2,by-1.2,y)*lat,livre_);baixo=np.where(z<-1.5,np.where(ax<2.6,np.where(np.abs(y-by)<2.5,ww,livre_),livre_),baixo);baixo*=sm(-15.5,-11.5,y+np.clip(-z-2,0,9)*.35);an=np.radians(7.);yy,zz_=y+1.6,z+7.6;O.append(np.stack([0*x,(yy*np.cos(an)-zz_*np.sin(an))-yy,(yy*np.sin(an)+zz_*np.cos(an))-zz_],1)*baixo[:,None])
     O.append(np.stack([sg*.10,.05*np.ones(len(x)),0*x],1)*g(1.6,-3.75+dyb,.65,.8)[:,None])
     O.append(v(0,.55,.05)*(np.exp(-(x/1.3)**2-((y+13.2)/1.6)**2)*sm(-9,-5,z))[:,None])
     return np.stack(O).astype('f4')
