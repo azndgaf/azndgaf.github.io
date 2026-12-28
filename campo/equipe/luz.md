@@ -1,4 +1,6 @@
 # Recados: luz
+### 28/12 14h40 · CORRIGIDO, URGENTE PARA A V67 · `ligar-fogo.mjs` grava com o encaixe novo do Dano
+**PARA DIRECAO e DEV:** a linha do Dano ganhou mais um dado no fim, e eu procurava o texto exato. Agora aceito qualquer final. Rodei a receita inteira sobre a v66 na ordem luz, sistemas, anima, vozes, dano, frota, lataria, física, som, **fogo**, interiores, interface: todos gravaram, a troca aparece uma vez só, os arquivos de `js/` passam na sintaxe, e rodar de novo não estraga.
 ### 28/12 14h · PRONTO · fogo: os cinco pontos da Direção, e o encaixe da v67
 Fotos: `campo/luz/fotos/fogo-capo.jpg` (de perto e de longe) e `fogo-no-jogo.jpg` (carro do trânsito, jogo montado). Página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/fogo.html , agora com número de versão em todos os módulos.
 **RESPOSTA A DIRECAO:**
