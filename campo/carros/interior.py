@@ -12,12 +12,12 @@ def banco(M,x,y,z,passo,peca,tras=False,larg=.255):
         as_=caixa(s,(0,0,0),(.255,larg,.070),.055); aba=.030*degrau((np.abs(v)-larg*.55)/(larg*.35)); as_=as_-aba*degrau((w+.02)/.05)+.006*np.exp(-((np.abs(v)-larg*.60)/.007)**2)*(w>0)+.005*np.exp(-((u-.02)/.007)**2)*(np.abs(v)<larg*.6)*(w>0)
         e=rot(p,(x-.075,y,z+.27),-.36); u2,v2,w2=e[:,0],e[:,1],e[:,2]; lg=larg-.035*degrau((w2-.30)/.30)
         q=np.stack([u2,v2*larg/lg,w2],-1); en=caixa(q,(0,0,.30),(.062,larg-.01,.325),.055)*.96; aba2=.034*degrau((np.abs(v2)-lg*.52)/(lg*.36))*degrau((w2-.02)/.1)*degrau((.60-w2)/.12); en=en-aba2*(u2>-.01)+.006*np.exp(-((np.abs(v2)-lg*.58)/.007)**2)*(u2>0)+.005*np.exp(-((w2-.42)/.007)**2)*(np.abs(v2)<lg*.58)*(u2>0)+.004*np.exp(-((w2-.22)/.007)**2)*(np.abs(v2)<lg*.58)*(u2>0)
-        c=caixa(e,(.012,0,.735),(.042,.125,.075),.040); return np.minimum(suave_min(as_,en,.02),c)
+        c=caixa(e,(.012,0,.735 if not tras else .665),(.042,.125,.075),.040); return np.minimum(suave_min(as_,en,.02),c)
     lo=(x-.45,y-larg-.07,z+.10); hi=(x+.50,y+larg+.07,z+1.10)
     def mt(c):
         e=rot(c,(x-.075,y,z+.27),-.36); s=rot(c,(x+.18,y,z+.235),.21); m=((np.abs(e[:,1])<larg*.56)&(e[:,0]>0)&(e[:,2]>.04)&(e[:,2]<.60))|((np.abs(s[:,1])<larg*.58)&(s[:,2]>.02)&(s[:,0]>-.2)); return np.where(m,'tecido2','tecido')
     esculpe(M,f,lo,hi,passo,'tecido',uv=lambda v:v[:,[1,2]]*4,mats=mt)
-    for sg in (-1,1): e=np.array([[.0,sg*.055,.60],[.006,sg*.055,.70]]); a=-.36; c,s=np.cos(-a),np.sin(-a); P=np.stack([e[:,0]*c-e[:,2]*s,e[:,1],e[:,0]*s+e[:,2]*c],-1)+np.array([x-.075,y,z+.27]); varre(M,np.array([P[0],P.mean(0),P[1]]),oval(.0055,.0055,10),'cromado',cima=(0,1,0),tampas=False)
+    for sg in (-1,1): e=np.array([[.0,sg*.055,.60-(.07 if tras else 0)],[.006,sg*.055,.70-(.07 if tras else 0)]]); a=-.36; c,s=np.cos(-a),np.sin(-a); P=np.stack([e[:,0]*c-e[:,2]*s,e[:,1],e[:,0]*s+e[:,2]*c],-1)+np.array([x-.075,y,z+.27]); varre(M,np.array([P[0],P.mean(0),P[1]]),oval(.0055,.0055,10),'cromado',cima=(0,1,0),tampas=False)
 def volante(M,o,inc,passo,R=.187):
     M.peca='volante'; e=np.array([-np.cos(inc),0,np.sin(inc)]); B=base(e); o=np.array(o,float); a=np.linspace(0,2*np.pi,73)[:-1]; b=np.linspace(0,2*np.pi,15)[:-1]; r=.0155+.0022*np.exp(-((np.abs(np.abs(a-np.pi/2)-1.15))/.22)**2)
     V=np.stack([((R+r[:,None]*np.cos(b))*np.cos(a)[:,None]),((R+r[:,None]*np.cos(b))*np.sin(a)[:,None]),r[:,None]*np.sin(b)],-1); N=np.stack([np.cos(b)*np.cos(a)[:,None],np.cos(b)*np.sin(a)[:,None],np.broadcast_to(np.sin(b),(72,14))],-1); F=[]
@@ -67,16 +67,17 @@ def monta(M,C,c,r):
     xb=c.get('xbanco',-.13)
     banco(M,xb,.345,z0,p,'banco_f'); banco(M,c.get('xbanco_t',-.94),.33,z0+.045,p,'banco_t',True,.32)
     # forro das portas, laterais e teto (casca deslocada para dentro)
-    por=r['pd'].union(r['ptr'].buffer(.004)); fx=lambda a,b:Polygon(C.volta('l',C.da_lateral(densa([(-1.6,a),(1.1,a),(1.1,b),(-1.6,b)],.02,True)))).buffer(0)
+    por=r['pd'].union(r['ptr'].buffer(.004)); fx=lambda a,b:Polygon(C.volta('l',C.da_lateral(densa([(c['tras_x']+.27,a),(c['parabrisa'][0][0]+.115,a),(c['parabrisa'][0][0]+.115,b),(c['tras_x']+.27,b)],.02,True)))).buffer(0)
     for nome,q in (('porta_f',r['pd']),('porta_t',r['ptr'])):
+        if q.is_empty: continue
         M.peca=nome; b=q.buffer(-.022).difference(r['dlo'].buffer(.004)); painel(C,'l',b.intersection(fx(.24,.985)),mat='painel',fundo=.062,vao=0,dobra=.010,aba=.03,**K); painel(C,'l',b.intersection(fx(.62,.86)).buffer(-.045).buffer(.02),mat='tecido2',fundo=.0655,vao=0,dobra=.004,aba=.006,**K); painel(C,'l',b.difference(fx(.0,.985)),mat='forro',fundo=.030,vao=0,aba=.02,dobra=.006,**K)
     M.peca='porta_f'
-    for (xa,xb_,z,pc) in ((-.05,.34,.700,'porta_f'),(-.78,-.42,.715,'porta_t')):
+    for (xa,xb_,z,pc) in [(c['colb']+.10,c['colb']+.49,.700,'porta_f'),(c['colb']-.63,c['colb']-.27,.715,'porta_t')][:1 if r['ptr'].is_empty else 2]:
         M.peca=pc; s=C.da_lateral([[xa,z],[(xa+xb_)/2,z+.012],[xb_,z+.03]]); s[:,1]-=.085; a_=s; esculpe(M,lambda q:np.minimum(capsula(q*[1,1,1.35],a_[0]*[1,1,1.35],a_[1]*[1,1,1.35],.030),capsula(q*[1,1,1.35],a_[1]*[1,1,1.35],a_[2]*[1,1,1.35],.028)),a_.min(0)-.05,a_.max(0)+.05,p*.8,'painel'); m=C.da_lateral([[xb_-.02,z+.12]])[0]; m[1]-=.072; revolve(M,[[(.030,0),(.030,-.004),(.026,-.007)],[(.026,-.007),(.001,-.003)]],m,(0,1,0),'preto_liso',n=30); varre(M,m+np.array([[.018,-.010,0],[-.01,-.013,0],[-.035,-.010,0]]),oval(.0045,.008,10,3),'cromado')
     M.peca='teto_int'; painel(C,'l',r['teto'].buffer(.05).intersection(Polygon([(-9,-9),(9,-9),(9,cen_),(-9,cen_)])),mat='forro',fundo=.030,vao=0,meio=True,aba=.01,**K); painel(C,'l',r['corpo'].buffer(-.012).difference(fx(-.1,.50)),mat='forro',fundo=.032,vao=0,aba=.012,**K)
-    s=C.de_cima([[.10,.33]])[0]; s[2]-=.040; relevo(M,Polygon([(-.16,-.07),(.16,-.07),(.16,.07),(-.16,.07)]).buffer(-.03).buffer(.03),lambda a,b:.004+0*a,s,np.array([[0,1.,0],[1.,0,-.42],[-.0,0,-1.]]),'forro',passo=.05,lado=.018,bisel=.007)
+    xt_=c['parabrisa'][1][0]; s=C.de_cima([[xt_-.115,.33]])[0]; s[2]-=.040; relevo(M,Polygon([(-.16,-.07),(.16,-.07),(.16,.07),(-.16,.07)]).buffer(-.03).buffer(.03),lambda a,b:.004+0*a,s,np.array([[0,1.,0],[1.,0,-.42],[-.0,0,-1.]]),'forro',passo=.05,lado=.018,bisel=.007)
     # assoalho e túnel
-    M.peca='chassi'; relevo(M,Polygon([(1.02,0),(1.02,.62),(-1.30,.62),(-1.30,0)]),lambda x,y:.055*np.exp(-(y/.11)**4)*degrau((x+1.05)/.2)+.10*degrau((x-.80)/.25),(0,0,z0+.008),np.eye(3),'carpete',passo=.045,lado=.01)
+    M.peca='chassi'; relevo(M,Polygon([(g['x']+.42,0),(g['x']+.42,.62),(c.get('xbanco_t',-.94)-.36,.62),(c.get('xbanco_t',-.94)-.36,0)]),lambda x,y:.055*np.exp(-(y/.11)**4)*degrau((x-c.get('xbanco_t',-.94)+.11)/.2)+.10*degrau((x-g['x']-.20)/.25),(0,0,z0+.008),np.eye(3),'carpete',passo=.045,lado=.01)
     ra=lambda pts,m,l=.02:None
 cen_=.8*np.pi/2
 def centro(M,C,c):
@@ -86,4 +87,4 @@ def centro(M,C,c):
     M.peca='console'; cx=g['x']-.30
     esculpe(M,lambda q:np.maximum(suave_min(caixa(q,(cx,0,z0+.095),(.34,.085,.075),.035),caixa(q,(cx+.26,0,z0+.20),(.12,.095,.17),.04),.05),-np.minimum(caixa(q,(cx-.02,0,z0+.19),(.075,.052,.03),.02),np.maximum(np.hypot(q[:,0]-cx+.17,q[:,1])-.036,-(q[:,2]-z0-.10)))),(cx-.36,-.11,z0),(cx+.40,.11,z0+.40),p*.8,'painel')
     a=np.array([cx+.09,0,z0+.16]); revolve(M,[[(.048,0),(.040,.022),(.026,.050),(.014,.075)]],a,(-.18,0,1),'couro',n=28); b=a+norm(np.array([-.18,0,1]))*.165; varre(M,np.array([a+norm(np.array([-.18,0,1]))*.05,(a+b)/2+[0,0,.02],b]),oval(.0055,.0055,10),'cromado',cima=(0,1,0)); esculpe(M,lambda q:np.linalg.norm((q-b)*[1,1.05,.78],axis=1)-.0225,b-.035,b+.035,.005,'preto_liso')
-    M.peca='teto_int'; pb=C.de_cima([[.30,0]])[0]; o=pb+np.array([-.045,0,-.075]); esculpe(M,lambda q:rmax((np.abs((q[:,1])/.120)**3+np.abs((q[:,2]-o[2])/.033)**3+1e-12)**(1/3)*.033-.033,np.abs(q[:,0]-o[0]-.012)-.015,.006),o+[-.03,-.14,-.05],o+[.05,.14,.05],.007,'preto_liso'); relevo(M,Polygon(oval(.113,.028,44,3)),lambda a,b:0*a,o+np.array([-.0045,0,0]),base((-1,0,0)),'espelho',passo=.05,lado=.002); varre(M,np.array([o+[.02,0,.02],(o+pb)/2+[.012,0,.012],pb+[0,0,-.004]]),oval(.007,.007,10),'preto_liso',cima=(0,1,0))
+    M.peca='teto_int'; pb=C.de_cima([[c['parabrisa'][1][0]+.085,0]])[0]; o=pb+np.array([-.045,0,-.075]); esculpe(M,lambda q:rmax((np.abs((q[:,1])/.120)**3+np.abs((q[:,2]-o[2])/.033)**3+1e-12)**(1/3)*.033-.033,np.abs(q[:,0]-o[0]-.012)-.015,.006),o+[-.03,-.14,-.05],o+[.05,.14,.05],.007,'preto_liso'); relevo(M,Polygon(oval(.113,.028,44,3)),lambda a,b:0*a,o+np.array([-.0045,0,0]),base((-1,0,0)),'espelho',passo=.05,lado=.002); varre(M,np.array([o+[.02,0,.02],(o+pb)/2+[.012,0,.012],pb+[0,0,-.004]]),oval(.007,.007,10),'preto_liso',cima=(0,1,0))

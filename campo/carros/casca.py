@@ -108,8 +108,12 @@ class Malha:
         v,n,uv,f,m=s.junta(); m=list(m); p=list(s.p); s.poe(v*[1,-1,1],n*[1,-1,1],f[:,::-1]-0,m[0],uv); s.m[len(f):]=list(m); s.p=[a+'_e' for a in p]+[a+'_d' for a in p]
 def painel(C,ch,pol,M,mat,vao=.0018,passo=.03,dobra=.0016,aba=.016,fundo=0.,meio=False,linhas=(),mat_aba=None,f=None,espessura=False):
     """recorta 'pol' (na carta ch) da superfície, com vão, canto dobrado e aba para dentro. meio=True: encosta em y=0 e será espelhado"""
-    for g in (pol.geoms if hasattr(pol,'geoms') else [pol]):
-        if g.area<1e-5: continue
+    def abre(g,t):
+        g=g.buffer(-t,join_style=2).buffer(t,join_style=2); return g
+    if not hasattr(pol,'geoms') or len(pol.geoms): pol=abre(pol,max(.0012,(vao+dobra)*.75)).intersection(pol).buffer(0)
+    lista=[g for g in (pol.geoms if hasattr(pol,'geoms') else [pol]) if g.geom_type=='Polygon']
+    for g in lista:
+        if g.area<2e-5: continue
         an=[]; 
         for r in [g.exterior,*g.interiors]:
             q=limpa(densa(np.array(r.coords)[:-1],min(passo,.014)),.003)
@@ -136,7 +140,16 @@ def painel(C,ch,pol,M,mat,vao=.0018,passo=.03,dobra=.0016,aba=.016,fundo=0.,meio
             e0,m0,_=anel(dobra,0)
             q2=C.volta(ch,e0); rs.append((p3,e0,m0,de,cen,off)); n=len(q2); pts.append(q2); segs.append(np.stack([np.arange(n),(np.arange(n)+1)%n],-1)+k); k+=n
         bor=np.vstack(pts); region=Polygon(pts[0],[a for a in pts[1:]])
-        if not region.is_valid: region=region.buffer(0)
+        if not region.is_valid:                         # laço no contorno: usa o recorte sem recuo
+            from shapely.validation import explain_validity
+            k=0; pts=[]; segs=[]; rs2=[]
+            for (p3,e0,m0,de,cen,off) in rs:
+                q2=C.volta(ch,p3); 
+                if not Polygon(q2).is_valid: q2=np.array([a for a in q2]); 
+                rs2.append((p3,p3.copy(),C.n(p3),de*0,cen,off)); n=len(q2); pts.append(q2); segs.append(np.stack([np.arange(n),(np.arange(n)+1)%n],-1)+k); k+=n
+            region=Polygon(pts[0],pts[1:])
+            if not region.is_valid: print('PAINEL RUIM',mat,ch,explain_validity(region),np.round(C.vai(ch,np.array([g.centroid.coords[0]]))[0],2)); continue
+            rs=rs2; bor=np.vstack(pts)
         x0,y0,x1,y1=region.bounds; h=passo*.866; ys=np.arange(y0,y1,h); gr=[]
         for i,yy in enumerate(ys): xs=np.arange(x0-(i%2)*passo/2,x1,passo); gr.append(np.stack([xs,0*xs+yy],-1))
         gr=np.vstack(gr); import shapely; ins=shapely.contains_xy(region.buffer(-passo*.42),gr[:,0],gr[:,1]); gr=gr[ins]
