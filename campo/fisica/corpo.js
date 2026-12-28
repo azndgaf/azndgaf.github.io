@@ -4,6 +4,7 @@
 //  C) levantando: da pose em que caiu, por apoios (mãos e joelhos, um joelho, de pé).
 // Referências: Hof (centro de massa extrapolado), Hsiao-Wecksler/Thiaux (limites de inclinação), Yin e outros (SIMBICON), Zordan e Hodgins (reação com captura de movimento).
 // REGRA DA CASA: criança (crianca: true) nunca vira alvo nem sofre dano. Todas as funções de pancada devolvem sem fazer nada e o carro não a toca: ela é tirada do caminho.
+import { perto, vizinhos, barra } from './encosta.js';
 import { G, GRAU, lim, suave } from './nucleo.js'; import { Ragdoll, molde, ESQ, IX, PECAS, alvoJunta, sep, qm, qc, qe, qv, qs, qn } from './ragdoll.js';
 // reação e passo de adulto jovem, medidos em soltura de inclinação (ISB 2005, resumo 0430): [reação s, tempo de passo s, passo máximo m]
 export const PASSO = { frente: [.153, .238, 1.03], lado: [.21, .184, .69], tras: [.206, .193, .72] };
@@ -142,8 +143,8 @@ export class Pessoa {
   // ---------- no mundo: carros, outras pessoas
   passoMundo(dt, M, idx){
     const prox = M._sol ||= []; prox.length = 0; if (this.modo === 'levanta' || this.modo === 'de_pe' || this.modo === 'equilibra'){ for (const c of M.carros){ const dx = c.x - this.x, dz = c.z - this.z, d2 = dx * dx + dz * dz; if (d2 < 900 && !c.dorme) this.veCarro(c, dx, dz, dt); if (d2 < (c.raioGiro + .8) ** 2 || d2 < (c.raioGiro + .8 + Math.hypot(c.vx, c.vz) * dt) ** 2) this.tocaCarro(c, dt); } }
-    if (this.rag && this.modo !== 'levanta'){ const x = this.x, z = this.z; for (const c of M.carros) if ((c.x - x) ** 2 + (c.z - z) ** 2 < (c.raioGiro + 1.6) ** 2) prox.push(solidoCarro(c, dt)); solidosFixos(M.batidas, x, z, prox); this.passo(dt, M.ter, prox); for (const c of M.carros) if (c.dorme && prox.some((s) => s.carro === c && s.jx * s.jx + s.jz * s.jz > 1e-6)) c.dorme = false; }
-    else { this.passo(dt, M.ter); if (this.modo === 'de_pe' && this.esq){ this.esq.t -= dt; const v = this.esq.t > 0 ? this.esq.v : 0; this.x += this.esq.dx * v * dt; this.z += this.esq.dz * v * dt; for (const p of this.pes){ p[0] += this.esq.dx * v * dt; p[1] += this.esq.dz * v * dt; } if (this.esq.t <= 0) this.esq = null; }
+    if (this.rag && this.modo !== 'levanta'){ const x = this.x, z = this.z; for (const c of M.carros) if ((c.x - x) ** 2 + (c.z - z) ** 2 < (c.raioGiro + 1.6) ** 2) prox.push(solidoCarro(c, dt)); solidosFixos(M.batidas, x, z, prox); if (M.soltos) perto(M.soltos, this.rag, dt, prox, this.dorme); { const V = M._rags ||= []; V.length = 0; for (const p of M.gente) if (p !== this && p.rag && p.modo !== 'levanta' && !(this.dorme && p.dorme)) V.push(p.rag); if (V.length) vizinhos(this.rag, V, prox, dt); } this.passo(dt, M.ter, prox); for (const c of M.carros) if (c.dorme && prox.some((s) => s.carro === c && s.jx * s.jx + s.jz * s.jz > 1e-6)) c.dorme = false; }
+    else { if (M.soltos && this.modo === 'equilibra') barra(this, M.soltos, dt); this.passo(dt, M.ter); if (this.modo === 'de_pe' && this.esq){ this.esq.t -= dt; const v = this.esq.t > 0 ? this.esq.v : 0; this.x += this.esq.dx * v * dt; this.z += this.esq.dz * v * dt; for (const p of this.pes){ p[0] += this.esq.dx * v * dt; p[1] += this.esq.dz * v * dt; } if (this.esq.t <= 0) this.esq = null; }
       const L = M.gente; for (let j = idx + 1; j < L.length; j++){ const q = L[j]; if (q.caido || this.caido) continue; const dx = q.x - this.x, dz = q.z - this.z; if (dx * dx + dz * dz < .2) esbarra(this, q, dx, dz); } }
   }
   // enxerga o carro que vem: reage em 0,35 a 0,67 s (ergue os braços, sai de lado). Criança sai sempre, e a tempo

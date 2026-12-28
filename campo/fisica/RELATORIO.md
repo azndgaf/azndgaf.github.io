@@ -257,3 +257,16 @@ Estes números são do simulador. **Não achei medida real de mecha cacheada nem
 | Custo por pessoa, processador deste computador de teste | 32 µs a Marina, 8 µs o Nelson (teto pedido: 300) |
 
 Fraco: o custo na placa de vídeo não foi medido; a normal não gira com a mecha, então o brilho do cabelo fica o do repouso; a 30 e a 144 quadros até 2 mechas podem cair de lados diferentes do ombro.
+
+## Boneco contra objetos (`testes/encosta.mjs`)
+
+| Situação | Resultado no simulador |
+|---|---|
+| Cai contra balcão fixo | pior instante 11 cm (a mão, por 3 quadros de 1/120 s), 0 no fim |
+| Cai de costas na cadeira de 2,4 kg | cadeira sai 1,7 m; pior instante 11 cm, 0 no fim |
+| Jogada numa gôndola cheia de 38 kg | móvel tomba, 28 de 28 produtos no chão, 0,3 cm no fim |
+| Gôndola tomba sobre quem está no chão | fica apoiada no corpo e quieta |
+| Um corpo cai em cima do outro | troncos não se misturam, 1,8 cm de deriva em 2 s |
+| Quatro corpos em quatro gôndolas cheias | 2,3 ms por passo em média, pior 7,9, nesta máquina sem placa |
+
+Sem medida real para comparar. Os valores são de coerência: não atravessar, não saltar, assentar.

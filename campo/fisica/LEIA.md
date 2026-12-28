@@ -155,3 +155,14 @@ vento.passa({ v: 14, dir, dist: .8, porte: 1.6 });                              
 - `preso: true` para capuz, boné ou coque: só a roupa se mexe. `vivo.molhado` vai de 0 a 1 sozinho (molha em 45 s de chuva forte, seca em 15 min); use em `chuva.value` do Gente.
 - Desliga a dobradiça da nuca e o balanço da camisa de `vida.js`, que passam a ser daqui. Longe da câmera (mais de 8 pessoas), não crie `PanoPessoa`: o balanço de `vida.js` continua valendo.
 - Saia comprida e casaco aberto ainda não: ninguém do elenco usa. Precisam de mais de um anel na barra.
+
+## Boneco caído contra objetos: `encosta.js`
+
+```js
+mundo.soltos = soltos;   // só isto. mundo.passo() cuida do corpo; continue chamando soltos.passo(dt) depois
+```
+- O corpo bate em balcão, parede, prateleira, cadeira, mercadoria e em outro corpo caído. Objeto leve cede, pesado segura, e os dois lados sentem.
+- Quem cambaleia em pé também enxerga o móvel: devagar apoia a mão e para (`pessoa.apoia`), depressa cai contra ele (`caiu`, causa "bateu num móvel").
+- Vidraça usa a mesma conta de `soltos.js`: comum e temperado estouram com o corpo, laminado segura.
+- Pessoa em pé que anda pela animação não é tratada aqui: use `soltos.ator(formaPessoa(...))` e tire o ator quando ela virar boneco.
+- Ao levantar, o corpo segue a animação e ainda pode passar por dentro de um móvel que esteja em cima dele.
