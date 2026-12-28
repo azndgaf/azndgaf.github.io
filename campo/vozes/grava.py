@@ -121,7 +121,7 @@ def faz(t):
 if __name__ == '__main__':
     ped = le('/tmp/PEDIDO.json') or le(P('PEDIDO.json'))      # o pedido e o do proprio disparo, nao o mais novo da branch
     if ped.get('ler_biblioteca'): print('vozes lidas', le_biblioteca())
-    if ped['modo'] == 'confere': print('so conferencia de arquivos que ja existem, sem credito'); sys.exit(0)
+    if ped['modo'] in ('confere', 'medir', 'previas'): print('so conferencia de arquivos que ja existem, sem credito'); sys.exit(0)
     if ped['modo'] == 'lista': print('vozes lidas', le_biblioteca()); sys.exit(0)
     if not CHAVE: print('Falta o segredo ELEVENLABS_API_KEY neste repositorio.'); anota('conferência falhou', ['O segredo `ELEVENLABS_API_KEY` não existe neste repositório. Nada foi gerado.']); sys.exit(1)
     try:
