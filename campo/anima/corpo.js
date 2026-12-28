@@ -45,7 +45,8 @@ export class PeFirme { constructor(a, chao){ this.a = a; this.chao = chao; this.
 // Ator e Pessoa juntos. Quem manda: a animação de pé, a física no desequilíbrio e na queda, a animação para levantar. A criança nunca entra: a própria Pessoa recusa a pancada.
 export class CorpoVivo {
   constructor(ator, pessoa, { aviso = () => {} } = {}){ this.a = ator; this.p = pessoa; this.ponte = new Ponte(ator); this.ponte.M = pessoa.M; this.aviso = aviso; this.firme = new PeFirme(ator, (x, z) => (ator.chao ? ator.chao(x, z) : this.pisoY || 0)); this.desde = 9; this.veio = ''; this.modo = 'anima'; this.ie = pessoa.eventos.length;
-    if (!pessoa.pesDe) pessoa.pesDe = () => ['L', 'R'].map((L, i) => { const q = ator.O(L + '_Foot').getWorldPosition(new V3()); return [q.x, q.z, q.y - (ator.chao ? ator.chao(q.x, q.z) : pessoa.y || 0) - ator.tornoz[i] * ator.rig.scale.y]; });
+    // onde o pé está de verdade: quem apoia só a ponta é contado pela ponta (conta da Física)
+    if (!pessoa.pesDe) pessoa.pesDe = () => ['L', 'R'].map((L) => { const ch = this.firme.chao, c = ator.pontoPe(L, 1, new V3()), b = ator.pontoPe(L, 2, new V3()), t = ator.O(L + '_Foot').getWorldPosition(new V3()), y = Math.min(c.y - ch(c.x, c.z), b.y - ch(b.x, b.z)), dx = b.x - t.x, dz = b.z - t.z, k = .138 * ator.escala / (Math.hypot(dx, dz) || 1); return y < .02 ? [b.x - dx * k, b.z - dz * k, y] : [t.x, t.z, y]; });
     // toda queda que nasce de pé leva a pose e o embalo do desenho, venha de carro, soco ou perna que falha
     const cai = pessoa.cai.bind(pessoa); pessoa.cai = (causa, op = {}) => { if (this.modo !== 'fisica' && !op.pecas && this.ponte.tem) op = { ...op, pecas: this.ponte.pecas.map((q) => ({ p: [...q.p], q: [...q.q] })), vel: op.vel || this.ponte.vel }; return cai(causa, op); };
     // a Física diz o que houve, o desenho reage: esbarrão que não derruba vira ombrada do lado certo; carro visto a tempo, braço no rosto

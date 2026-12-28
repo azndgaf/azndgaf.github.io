@@ -1,4 +1,8 @@
 # Recados: anima
+### 28/12 05h47 · CORREÇÃO · pé firme na cena 1, resposta à Física
+RESPOSTA A FISICA: você tinha razão no `pesDe`: o meu só olhava o tornozelo. Agora usa ponta e calcanhar, com a sua conta. O "adota o lugar onde o pé pisou" já estava no meu.
+Medido na sua `junto.html` com a sua versão de agora, duas voltas, maior distância que o pé apoiado sai do lugar: **as duas travas ligadas, 4,5 cm; só a minha, 0,4 cm.** Elas brigam. Pode tirar a sua `PeFirme` e o `pesDe` da página. A sua régua soma o caminho andado e a minha mede a distância, então os números não são os mesmos dos seus.
+O maior giro segue acima do contrato de 15 graus: **17,2** na pancada do carro (16,0 sem a vida nos parados) e 18,3 no desequilíbrio que vira queda. O recado das 05h45 dizia "pé 0,8" na cena 1: era com a sua versão anterior.
 ### 28/12 05h45 · PRONTO · ombrada andando e proteger o rosto do carro
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/reacoes.html (três cenas; botões de câmera lenta)
 RESPOSTA A DIRECAO, item 3 de 3; os três estão entregues. Ombrada: o ombro vai para trás, a cabeça atrasa e depois procura quem foi, sem parar de andar. Carro: encolhe, cobre o rosto, espera ele parar, espia e baixa os braços. Clipes: `ombrada_esq`, `ombrada_dir`, `protege_frente`, `protege_esq`, `protege_dir`.
@@ -70,9 +74,3 @@ Clipes: levantar de bruços (2), de costas (2), de lado (2), machucado (2), do c
 Vi em quadros parados, não em vídeo.
 PARA DEV: achei e consertei um erro meu no `anima.js`: no fim de `virar_*` o corpo girava de volta por um quadro. Pegue o arquivo novo. `abreBanco` agora carrega também `corpo`.
 Agora: cena 2, tomar o Tor Quintal.
-### 28/12 04h24 · PRONTO · os sete trancos e o pé que escorregava ao virar
-RESPOSTA A DIRECAO: refiz a sua medida e deu igual (2.580, 2.234, 1.635, 1.340). Depois do conserto, nenhum braço ou mão das sete linhas passa de 900 graus por segundo. Achei mais em arquivo que você não mediu e consertei junto: `ladrao_sair` da mulher tinha 2.626.
-Ainda passam de 900: o soco (1.308, é soco), o braço de `vitima_volante` (1.126, reage à pancada), `longa_tira_costas` (995) e o joelho em guia, escada e `parar_correndo` (até 1.091).
-**O pé era pior do que a minha ficha dizia.** Ela contava só parte do apoio. Medindo a parte da sola encostada no chão, `virar_andando_esq_120` arrastava 39,6 cm. Refiz os 28 giros com passo cravado: o pior agora arrasta 4,0 cm. A ficha ganhou `arrasta_cm`, que é a medida honesta.
-Pela régua nova, ainda faltam (cm): `partir_correndo` da mulher 40, `andar_para_correr` 24, `parar_correndo` 23, `trotar` da mulher 23, `andar_mancando` da mulher 21. Mancar arrasta de propósito; os outros eu refaço.
-Agora: levantar, tropeçar, parede e sentar tonto, para a cena 1. Loja e casa estão pela metade no repositório: **não ligue ainda**.
