@@ -12,20 +12,21 @@
   "solida": {
    "metal": 0,
    "rug": 0.52,
+   "espec": 0.1,
    "floco": 0,
    "flop": 0,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "metalica": {
-   "metal": 0.78,
-   "rug": 0.34,
+   "metal": 0.66,
+   "rug": 0.4,
    "floco": 0.55,
    "flop": 0.62,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "perolizada": {
    "metal": 0.42,
@@ -34,7 +35,7 @@
    "flop": 0.35,
    "verniz": 1,
    "vernizRug": 0.014,
-   "casca": 0.0036,
+   "casca": 0.0026,
    "perola": 1
   },
   "fosca": {
@@ -47,6 +48,7 @@
    "casca": 0.006
   },
   "vinil": {
+   "espec": 0.8,
    "metal": 0,
    "rug": 0.3,
    "floco": 0,
@@ -67,11 +69,12 @@
    "srgb": "#eceeec",
    "metal": 0,
    "rug": 0.52,
+   "espec": 0.1,
    "floco": 0,
    "flop": 0,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "prata": {
    "tipo": "metalica",
@@ -81,13 +84,13 @@
     0.521
    ],
    "srgb": "#b9bcbf",
-   "metal": 0.78,
-   "rug": 0.34,
+   "metal": 0.66,
+   "rug": 0.4,
    "floco": 0.55,
    "flop": 0.62,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "preto": {
    "tipo": "solida",
@@ -99,27 +102,28 @@
    "srgb": "#0a0a0b",
    "metal": 0,
    "rug": 0.52,
+   "espec": 0.1,
    "floco": 0,
    "flop": 0,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "cinza": {
    "tipo": "metalica",
    "cor_linear": [
-    0.0908,
-    0.0999,
-    0.1119
+    0.1529,
+    0.1651,
+    0.1845
    ],
-   "srgb": "#55595e",
-   "metal": 0.78,
-   "rug": 0.34,
+   "srgb": "#6d7177",
+   "metal": 0.66,
+   "rug": 0.4,
    "floco": 0.55,
    "flop": 0.62,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "vermelho": {
    "tipo": "solida",
@@ -131,11 +135,12 @@
    "srgb": "#9d0f12",
    "metal": 0,
    "rug": 0.52,
+   "espec": 0.1,
    "floco": 0,
    "flop": 0,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "vinho": {
    "tipo": "metalica",
@@ -145,13 +150,13 @@
     0.0091
    ],
    "srgb": "#5a0d18",
-   "metal": 0.78,
-   "rug": 0.34,
+   "metal": 0.66,
+   "rug": 0.4,
    "floco": 0.55,
    "flop": 0.62,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "azul": {
    "tipo": "metalica",
@@ -161,13 +166,13 @@
     0.147
    ],
    "srgb": "#16336b",
-   "metal": 0.78,
-   "rug": 0.34,
+   "metal": 0.66,
+   "rug": 0.4,
    "floco": 0.55,
    "flop": 0.62,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "verde_anos90": {
    "tipo": "metalica",
@@ -177,13 +182,13 @@
     0.0452
    ],
    "srgb": "#17463c",
-   "metal": 0.78,
-   "rug": 0.34,
+   "metal": 0.66,
+   "rug": 0.4,
    "floco": 0.55,
    "flop": 0.62,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "bege": {
    "tipo": "metalica",
@@ -193,13 +198,13 @@
     0.2159
    ],
    "srgb": "#a89a80",
-   "metal": 0.78,
-   "rug": 0.34,
+   "metal": 0.66,
+   "rug": 0.4,
    "floco": 0.55,
    "flop": 0.62,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "amarelo_taxi_antigo": {
    "tipo": "solida",
@@ -211,11 +216,12 @@
    "srgb": "#e0a70c",
    "metal": 0,
    "rug": 0.52,
+   "espec": 0.1,
    "floco": 0,
    "flop": 0,
    "verniz": 1,
    "vernizRug": 0.018,
-   "casca": 0.0042
+   "casca": 0.003
   },
   "branco_perola": {
    "tipo": "perolizada",
@@ -236,7 +242,7 @@
    "flop": 0.35,
    "verniz": 1,
    "vernizRug": 0.014,
-   "casca": 0.0036,
+   "casca": 0.0026,
    "perola": 1
   },
   "roxo_perola": {
@@ -258,7 +264,7 @@
    "flop": 0.35,
    "verniz": 1,
    "vernizRug": 0.014,
-   "casca": 0.0036,
+   "casca": 0.0026,
    "perola": 1
   },
   "cinza_fosco": {
@@ -285,6 +291,7 @@
     0.0685
    ],
    "srgb": "#51614a",
+   "espec": 0.8,
    "metal": 0,
    "rug": 0.3,
    "floco": 0,

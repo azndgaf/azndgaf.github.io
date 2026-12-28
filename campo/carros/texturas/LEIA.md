@@ -1,5 +1,5 @@
 # Texturas e materiais dos carros
-56 conjuntos em WebP, 33 MB no total com as versões de longe. Tudo gerado por código, repete sem emenda e tem tamanho real anotado em `indice.json`.
+58 conjuntos em WebP, 39 MB com as versões de longe (fora `fonte/`, que o jogo não carrega). Tecido, couro, plástico, carpete, forro, borracha, metal, ferrugem e asfalto vêm de **foto escaneada CC0**; pneu, mostrador, placa e máscaras são desenhados em código. O tamanho real está em `indice.json`; `escala: estimada` quer dizer que o site não informa a medida e ela foi acertada pelo grão.
 **Ver:** servidor local em `campo/carros` (ex.: `python3 -m http.server`), abrir `texturas/catalogo.html` (veste o `prova/hatch-l0.glb`) e `texturas/pintura.html`.
 **Refazer:** `sh gera/tudo.sh` (uns 3 minutos). `gera/confere.py` confere emenda, versões 512, normais e peso.
 
@@ -15,6 +15,18 @@ M.mostrador.userData.vivo.poe({ kmh: 62, rpm: 2400, comb: .5, temp: .5, avisos: 
 ```
 `epoca`: `70`, `80_popular`, `80_esportivo`, `2000`, `2014`, `2026`. `longe: true` usa a pasta `512/`. Carro distante: `criaPintura({ leve: true, ... })` tira o código de sujeira.
 
+## Chuva, vidro e luzes
+```js
+import { agua } from './texturas/agua.js'; import { acende } from './texturas/materiais.js';
+agua.uChuva.value = 0.8; agua.uTempo.value += dt;              // vale para a lataria e os vidros de todos os carros
+acende(gltf.scene, { farol: 1, lanterna: 1, freio: 0, seta_e: pisca, seta_d: 0, re: 0 });   // farol 2 = alto. 3o argumento: ganho, se a exposição do jogo for outra
+```
+- **Gota:** cresce, engorda e some; filete desce aos trancos, deixa rastro, lava a poeira. A gota some quando o pixel passa de 5 mm (uns 5 m de distância); dali em diante fica só a lâmina de água.
+- **Vidro** (`vidro.js`): `esp` em metros, absorção por espessura, segunda reflexão deslocada, beira verde pela distância até a borda, gota que inverte a rua. A mistura é pré-multiplicada (`CustomBlending`): se trocar por `NormalBlending`, o reflexo some.
+- **`medeBorda(malha)`** grava o atributo `borda` (metros até a beira da peça). `vesteCarro` já chama. É o que põe sujeira na fresta e ferrugem na quina. Roda uma vez no carregamento; em L2 para baixo dispense.
+- **Lâmpadas** são achadas pelas malhas `bulbo` e `ambar`; não precisa marcar nada no modelo.
+- **Trocar uma foto:** edite `fonte/LISTA` e dê push; o Actions baixa. Depois `python3 gera/fotos.py && python3 gera/atlas.py`.
+
 ## Convenções
 - Arquivos: `<nome>_cor` (sRGB), `<nome>_normal` (OpenGL, +Y para cima), `<nome>_orm` (R oclusão, G rugosidade, B metal). Mesmo nome em `512/`. Faixas de pneu e disco têm 1024 de comprimento em `512/`. Ali a rugosidade já compensa o relevo perdido, para não cintilar.
 - Escala: UV em metros dividido por `metros` do `indice.json`. `triplanar()` faz isso sozinho e funciona em malha sem UV.
@@ -24,12 +36,13 @@ M.mostrador.userData.vivo.poe({ kmh: 62, rpm: 2400, comb: .5, temp: .5, avisos: 
 | Nome | O que usa | Observação |
 |---|---|---|
 | `pintura` | `pintura.js`, `pintura/`, `mascara/` | 5 tipos, 14 cores prontas em `CORES` |
-| `vidro` | só números | verde claro, 42% |
+| `vidro` | `vidro.js` | 4 mm, `fume` 0 a 1 |
 | `lente` | `lente/farol` + `lente/ranhura` (anos 70 e 80) | `farolAmarelo` 0 a 1 |
-| `lanterna` | `lente/gomo`, vermelha | `emissiveIntensity` acende |
-| `lente_re` | `lente/gomo`, incolor | |
+| `lanterna` | `vidro.js` + `lente/gomo`, vermelha | `acende()` |
+| `lente_re` | `vidro.js` + `lente/gomo`, incolor | acende âmbar com a seta |
 | `refletivo` (novo) | `lente/prisma` | olho de gato no para-choque, se modelar |
 | `cromado`, `refletor`, `espelho`, `farol_fundo` | só números | |
+| `rua/asfalto` | foto | usado no chão das páginas de teste; serve para o jogo |
 | `aro` | `metal/liga` ou `metal/roda_aco` | `metal/liga_usinada`: face inteira de 46 cm, centro no meio, não repete; `_aniso` é o mapa de anisotropia |
 | `calota` | `metal/liga` escurecida | |
 | `disco` | `metal/disco_riscado`, `metal/disco_enferrujado` | u = volta, v = raio de dentro para fora |

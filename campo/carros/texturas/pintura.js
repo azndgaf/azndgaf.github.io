@@ -6,14 +6,14 @@ import { AGUA, agua } from './agua.js';
 
 export const TIPOS = {
   solida:     { metal: 0.0, rug: 0.52, espec: 0.10, floco: 0.0, flop: 0.0, verniz: 1.0, vernizRug: 0.018, casca: 0.0030 },
-  metalica:   { metal: 0.78, rug: 0.34, floco: 0.55, flop: 0.62, verniz: 1.0, vernizRug: 0.018, casca: 0.0030 },
+  metalica:   { metal: 0.66, rug: 0.40, floco: 0.55, flop: 0.62, verniz: 1.0, vernizRug: 0.018, casca: 0.0030 },
   perolizada: { metal: 0.42, rug: 0.36, floco: 0.30, flop: 0.35, verniz: 1.0, vernizRug: 0.014, casca: 0.0026, perola: 1.0 },
   fosca:      { metal: 0.25, rug: 0.55, floco: 0.12, flop: 0.25, verniz: 1.0, vernizRug: 0.46, casca: 0.006 },
   vinil:      { espec: 0.8, metal: 0.0, rug: 0.30, floco: 0.0, flop: 0.0, verniz: 0.0, vernizRug: 0.3, casca: 0.016 },
 };
 // cores comuns na rua de São Paulo (sRGB), sem nome de montadora
 export const CORES = {
-  branco: ['solida', 0xeceeec], prata: ['metalica', 0xb9bcbf], preto: ['solida', 0x0a0a0b], cinza: ['metalica', 0x55595e],
+  branco: ['solida', 0xeceeec], prata: ['metalica', 0xb9bcbf], preto: ['solida', 0x0a0a0b], cinza: ['metalica', 0x6d7177],
   vermelho: ['solida', 0x9d0f12], vinho: ['metalica', 0x5a0d18], azul: ['metalica', 0x16336b], verde_anos90: ['metalica', 0x17463c],
   bege: ['metalica', 0xa89a80], amarelo_taxi_antigo: ['solida', 0xe0a70c], branco_perola: ['perolizada', 0xe9e7e1, 0xcfd9ea], roxo_perola: ['perolizada', 0x3a1d5c, 0x1c5a78],
   cinza_fosco: ['fosca', 0x3c3f42], verde_vinil: ['vinil', 0x51614a],
@@ -65,7 +65,7 @@ const CORPO = /* glsl */`
     roughnessFactor = mix(sqrt(roughnessFactor*roughnessFactor + .06*uFloco), roughnessFactor*.80, k);
   }
   // --- casca de laranja só no verniz (ou na própria película, no vinil)
-  { vec3 c = (pinTriN(tCasca, vPin / .25, w) + .55*pinTriN(tCasca, vPin / .93 + .31, w)) * uCasca * mix(1.15, .70, smoothstep(.3, .9, abs(pinNo.y)));
+  { vec3 c = (pinTriN(tCasca, vPin / .25, w) + .55*pinTriN(tCasca, vPin / .93 + .31, w)) * uCasca * mix(.95, .65, smoothstep(.3, .9, abs(pinNo.y)));
     #ifdef USE_CLEARCOAT
       clearcoatNormal = normalize(clearcoatNormal + c);
     #else
@@ -126,7 +126,12 @@ const CORPO = /* glsl */`
   #ifdef PIN_SUJEIRA
   if (uChuva > .001) { float seco = 1. - pinVerniz;
     diffuseColor.rgb *= mix(1., .52, molha * seco);
-    pinVerniz = mix(pinVerniz, 1., molha * .88); float longe = smoothstep(.0016, .0050, pinPx); pinVernizRug = mix(pinVernizRug, .045 + .075*longe, molha * mix(.80, 1., max(ag.w, lav))); }
+    pinVerniz = mix(pinVerniz, 1., molha * .88); float longe = smoothstep(.0016, .0050, pinPx); pinVernizRug = mix(pinVernizRug, .045 + .045*longe, molha * mix(.80, 1., max(ag.w, lav)));
+    #ifdef USE_CLEARCOAT
+      // de longe a gota não se resolve, mas a lâmina de água continua ondulando o reflexo em faixas que descem
+      { vec3 q = vPin * vec3(1., .34, 1.); q.y += uTempo * .012; vec3 o = pinTriN(tCasca, q / 1.9, w) + .6*pinTriN(tCasca, q / .62 + .4, w); clearcoatNormal = normalize(clearcoatNormal + o * .011 * longe * molha); }
+    #endif
+  }
   #endif
   if (hh != 0. || fwidth(hh) > 0.) { float kh = 1. - smoothstep(.0015, .006, pinPx); vec3 pp = -vViewPosition; normal = pinRelevo(normal, pp, hh*kh, faceDirection);
     #ifdef USE_CLEARCOAT

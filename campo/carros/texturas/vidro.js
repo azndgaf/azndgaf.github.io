@@ -63,7 +63,7 @@ function ligaVidro(m, u) {
           #ifdef VI_PRISMA
             g=mix(1.,.30+1.45*pow(clamp(dot(normalize(N0+pr*1.5),V),0.,1.),4.),mix(.35,1.,fac));
           #endif
-          vec3 z=uLuz*(b*.85*g+e*1.1*g+.05); corpo+=z+vec3(.55,.20,.09)*uLuz.r*e*.45*g; al=max(al,clamp((b+e)*.8,0.,1.)); }
+          vec3 z=uLuz*(b*.85*g+e*1.1*g+.05*uTintaQ)*mix(.6,1.,uTintaQ); corpo+=z+vec3(.55,.20,.09)*uLuz.r*e*.45*g*uTintaQ; al=max(al,clamp((b+e)*.8,0.,1.)*uTintaQ); }
         #ifdef VI_AM
           if(uAm>0.){ vec3 a=viT(tAm,vVi*uAmM,w); float topo=mix(.45,1.,smoothstep(-.3,.9,normalize(vViN).y)); float k=uAm*topo*(.55+.75*(1.-a.b)); vec3 cz=pow(a,vec3(1.6)); corpo+=cz*difusa*k*.85; al=mix(al,1.,k*.62); spec*=1.-.55*k; }
         #endif
@@ -74,7 +74,7 @@ function ligaVidro(m, u) {
         float bd=uBordaV*(1.-smoothstep(uEsp*.12,uEsp*.45,vViB)); float bs=uBordaV*(1.-smoothstep(uEsp*.4,uEsp*1.6,vViB))*.18; 
         if(bd+bs>0.){ vec3 vd=vec3(.045,.135,.105); corpo+=vd*(difusa*.9+viAmb(-V,.6)*.5)*max(bd,bs*.5); al=mix(al,.93,bd); spec*=1.-.4*bd; }
         // gota: lente que mostra a rua de cabeça para baixo
-        if(ag.w>.01){ vec3 rf=refract(-V,Nf,1./1.33); rf=normalize(rf+(-Nf)*.55*(1.-c1)); vec3 g=viAmb(vec3(rf.x,-rf.y,rf.z),.10)*.80; corpo=mix(corpo,g*(.55+.45*c1),ag.w*.78); al=mix(al,.86,ag.w*.85); }
+        if(ag.w>.01){ vec3 rf=refract(-V,Nf,1./1.33); rf=normalize(rf+(-Nf)*.55*(1.-c1)); vec3 g=viAmb(vec3(rf.x,-rf.y,rf.z),.10)*.64; corpo=mix(corpo,g*(.55+.45*c1),ag.w*.78); al=mix(al,.86,ag.w*.85); }
         outgoingLight=corpo+spec; diffuseColor.a=clamp(al,0.,1.); }
         #include <opaque_fragment>`)
       .replace('void main() {', `vec3 _irr; vec3 irradianceDifusa(){ return _irr; }\nvoid main() {`)

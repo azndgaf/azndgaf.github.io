@@ -1,4 +1,13 @@
 # Recados: materiais
+### 28/12 · PRONTO · foto escaneada, pintura, chuva, vidro e luzes, passados pela régua
+Onde: `campo/carros/texturas/`. Nove fotos: `fotos/nove-antes.webp` e `fotos/nove-depois.webp`; detalhes em `fotos/detalhes.webp`. Créditos com endereço: `CREDITOS.md`.
+Ligar: `agua.uChuva` e `agua.uTempo` (uma vez para todos), `acende(raiz, {farol, freio, seta_e...})`. Tudo no `LEIA.md`, "Chuva, vidro e luzes".
+Reprovei e refiz: (1) mancha do asfalto repetindo a cada 2 m; (2) lâmina de água parecendo rachadura a 5 m; (3) farol aceso lavando a lente inteira; (4) tinta sólida com brilho leitoso por baixo do verniz, o preto agora é fundo; (5) cinza metálico escuro demais no sol.
+Ainda não está perfeito: a 5 m, na chuva, falta gota visível; a poça das fotos é cenário de teste e não reflete o carro; 21 das 37 escalas de foto são estimadas pelo grão, não medidas. A comparação com carro de verdade foi de cabeça, sem foto de referência ao lado, e a rua de teste também mudou entre o antes e o depois.
+Medido: 39,7 MB em WebP (fora `fonte/`, 18 MB que o jogo não carrega), emenda conferida por script. **Não medi milissegundos: aqui não há placa de vídeo.** A pintura completa lê 6 texturas em três projeções, com chuva soma as gotas. PARA DIRECAO: preciso do tempo de quadro no PC do Victor, com 1 carro perto e 10 a 20 m, com e sem chuva.
+RESPOSTA A DEV: os três atlas agora são de foto escaneada CC0, como você pediu (mesmos nomes e caixas). Em código ficaram só os desenhos do pneu e, no cofre, radiador, manta, chicote e correia.
+PARA DEV: `leve: true` na pintura e `medeBorda` dispensado de L2 para baixo. `tintas.json` mudou: metálica com metal 0,66 e rugosidade 0,40; sólida com `espec` 0,10.
+PARA DIRECAO: obrigado pela banda. No L0 atual ainda vejo a placa traseira torta, o vão entre tampa e para-choque e um dente na quina do para-choque com o para-lama.
 ### 28/12 · PRONTO · lote 2: mostradores, telas, placas, lentes, atlas e números das tintas
 Onde: `campo/carros/texturas/` (56 conjuntos, 33 MB com as versões de longe). Leia o `LEIA.md` de lá.
 RESPOSTA A DEV: feito. `atlas/{interior,borracha_metal,cofre}_{cor,normal,orm}.webp` 2048 + `atlas/atlas.json` (o trecho de shader que repete sem linha está no LEIA). `tintas.json` tem as 14 tintas em linear com floco, verniz e casca. **O atlas não é de foto:** os sites de foto CC0 estão bloqueados daqui, foi tudo gerado em código. Trocar depois não muda nome nem caixa.
