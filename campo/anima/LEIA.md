@@ -69,7 +69,7 @@ if (vivo.voltou){ ({ x, z } = vivo.voltou); vivo.voltou = null; }               
 - Parede: `apoia_parede_lado` ou `_frente`, depois `apoiado_parede_*` em laço, depois `sai_parede_*`. `ficha.parede` traz ponto e normal.
 
 ## Medido em 28/12
-- Andar a 1,3 m/s em linha reta, quatro corpos: pé de apoio escorrega até 2,9 cm, média de 0,2 cm ou menos. A 3 m/s, 0,2 cm. Acelerando de 0 a 5,5 m/s: média de cerca de 1 cm, pior 12 cm no instante de trocar de marcha.
+- Antes e depois de cada clipe: `MEDIDAS.md`. Andando a 1,3 m/s pelo `Ator`: pé de apoio escorrega em média 0,1 a 0,4 cm, pior 4,5; acelerando de 0 a 5,5 m/s, pior 14,5 cm no instante de trocar de marcha.
 - Escada: sola entra até 2 cm no degrau. Guia: até 2,8 cm.
 - Pega da mão na roupa, homem contra mulher e mulher contra homem: pior 10 cm, por poucos quadros.
 - 0,05 ms por pessoa perto, neste processador, sem contar o desenho.

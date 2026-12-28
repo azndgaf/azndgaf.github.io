@@ -1,0 +1,4 @@
+import puppeteer from 'puppeteer-core';import {serve} from './serve.mjs';import fs from 'fs';
+let B,S;export async function abre(){S=serve(8123);B=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await B.newPage();p.on('console',m=>{if(!/GPU stall|GL Driver/.test(m.text()))console.log('[pg]',m.text().slice(0,300))});p.on('pageerror',e=>console.log('[erro]',e.message));await p.goto('http://localhost:8123/folha.html');await p.waitForFunction('window.pronto');return p}
+export async function fecha(){await B.close();S.close()}
+export async function folha(p,J,arq){await p.evaluate(J=>window.folha(J),J);const d=await p.evaluate(()=>document.querySelector('canvas').toDataURL('image/jpeg',.86));fs.writeFileSync(arq,Buffer.from(d.split(',')[1],'base64'))}

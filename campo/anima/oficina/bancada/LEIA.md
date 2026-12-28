@@ -1,0 +1,2 @@
+# Bancada: como eu meço e fotografo
+Rodar numa pasta com `campo`, `paulista` e `three` (atalhos) e `puppeteer-core` instalado. `trancos.mjs` mede graus por segundo por osso direto do GLB; `antes-depois-*.mjs` comparam com os clipes antigos (`git show c73b2e1:campo/anima/clipes/base-m.glb`, em `/tmp/velho/`); `cena1p.mjs` roda a cena 1 da Física e diz o pior giro e o pior deslize de pé nas trocas; `vivo.mjs`, 16 quedas; `cena2.mjs`, fotos da cena do carro.
