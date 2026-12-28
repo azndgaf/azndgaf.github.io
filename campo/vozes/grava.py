@@ -10,7 +10,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 import medida as M
 API = 'https://api.elevenlabs.io'; MODELO = 'eleven_v4'
 CHAVE = os.environ.get('ELEVENLABS_API_KEY', '').strip()
-ORIG = os.environ.get('ORIGINAIS', '/tmp/originais'); ARQ = os.path.join(AQUI, 'arquivos'); MAN = os.path.join(AQUI, 'gravado.json')
+ORIG = os.environ.get('ORIGINAIS', '/tmp/originais'); ARQ = AQUI; MAN = os.path.join(AQUI, 'gravado.json')
 PRAZO = 1799085600          # 04/01/2027 18:00 UTC (15h00 de Brasilia): 1h40 antes de o credito acabar
 FIM = time.time() + 45 * 60  # cada rodada para sozinha em 45 min
 CUSTO = 0.50                 # credito por letra usado na conta de antes (medido: 0,39 a 0,44)

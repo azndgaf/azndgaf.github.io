@@ -9,7 +9,7 @@ def lista():
     ped = (le('/tmp/PEDIDO.json') or le(P('PEDIDO.json'), {}))
     if ped.get('modo') == 'confere': return le(P(ped['fila']), [])
     med, man = le(P('medidas.json'), {}), le(P('gravado.json'), {})
-    return [{'arq': a, 'caminho': P('arquivos', a), 'voz': '+'.join(t['vozes']), 'texto': ' '.join(x for _, x in t['linhas']), 'h': t['h']} for a, t in man.items() if med.get(a, {}).get('h') != t['h'] and os.path.exists(P('arquivos', a))]
+    return [{'arq': a, 'caminho': P(a), 'voz': '+'.join(t['vozes']), 'texto': ' '.join(x for _, x in t['linhas']), 'h': t['h']} for a, t in man.items() if med.get(a, {}).get('h') != t['h'] and os.path.exists(P(a))]
 
 
 if sys.argv[1] == 'falta': print('conferir=' + ('sim' if lista() else 'nao'))
