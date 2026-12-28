@@ -125,7 +125,7 @@ export class Carro {
     this.absAtivo = false; const F = this.F; this.carga ||= [0, 0, 0, 0];
     for (let i = 0; i < 4; i++){ const w = this.vc.GetWheel(i), ws = this.J.castObject(w.GetSettings(), this.J.WheelSettingsWV); this.tmax ||= []; this.tmax[i] ??= ws.mMaxBrakeTorque;
       const N = w.HasContact() ? w.GetSuspensionLambda() / dt : 0; this.carga[i] += (N - this.carga[i]) * Math.min(1, dt / .03); let t = this.tmax[i];
-      if (F.abs && freio > .1 && vel > 1.4){ const e = 1 - w.GetAngularVelocity() * this.rodas[i][3] / vel, cap = Math.sqrt((F.lon || .95) * this.piso) * this.carga[i] * this.rodas[i][3] * (e > .6 ? 0 : e > .3 ? .6 : e > .2 ? .85 : .97) / freio; if (cap < t){ t = cap; this.absAtivo = true; } }
+      if (F.abs && freio > .1 && vel > 2.2){ const e = 1 - w.GetAngularVelocity() * this.rodas[i][3] / this.v, cap = Math.sqrt((F.lon || .95) * this.piso) * this.carga[i] * this.rodas[i][3] * (e > .6 ? 0 : e > .3 ? .6 : e > .2 ? .85 : .97) / freio; if (cap < t){ t = cap; this.absAtivo = true; } }
       ws.mMaxBrakeTorque = t; }
   }
   // teclas W e S como num jogo: W acelera; S freia e, parado, engata a ré; W com o carro indo de ré freia

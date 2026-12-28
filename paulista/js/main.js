@@ -1,17 +1,18 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=55';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=55';
-import { makeEnv, MODES } from './env.js?v=55';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=55';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=55';
-import { makeGround } from './ground.js?v=55';
-import { makeAtmosphere } from './atmos.js?v=55';
-import { makeLife } from './life.js?v=55';
-import { fazMotoristas } from './motoristas.js?v=55';
-import { fazVozes } from './vozes.js?v=55';
-import { fazDialogo } from './dialogo.js?v=55';
-import { fazDirigir } from './dirigir.js?v=55';
-import { montaRua } from './som_carro.js?v=55';
+import { makeSunShadow } from './shadow.js?v=56';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=56';
+import { makeEnv, MODES } from './env.js?v=56';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=56';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=56';
+import { makeGround } from './ground.js?v=56';
+import { makeAtmosphere } from './atmos.js?v=56';
+import { makeLife } from './life.js?v=56';
+import { fazMotoristas } from './motoristas.js?v=56';
+import { fazVozes } from './vozes.js?v=56';
+import { fazDica } from './dica.js?v=56';
+import { fazDialogo } from './dialogo.js?v=56';
+import { fazDirigir } from './dirigir.js?v=56';
+import { montaRua } from './som_carro.js?v=56';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -198,7 +199,7 @@ window.__pensa = { troca: trocaPensa, get ligado(){ return pensaOn; }, get visiv
 let medeDeriva = false; const dirigir = fazDirigir(life, scene, U); let avisouFalha = false, yawD = 0, pitchD = 0, carroT = 0, velTxt = '';
 function entraNoCarro(c){
   if (!dirigir.entra(c)) return false; fly = false; fechaFala(); vel.set(0, 0, 0); roll = 0; yawD = yaw; pitchD = pitch; $('dicaCarro').style.display = 'none'; $('veloc').style.display = 'block';
-  toast('Dirigindo: W acelera · S freia e dá ré · A D volante · Espaço freio de mão · V câmera · F sai (parado)', 6); return true;
+  return true;
 }
 function saiDoCarro(){
   const r = dirigir.sai(); if (!r){ toast('Pare o carro para sair (abaixo de 7 km/h).', 2.5); return false; }
@@ -223,6 +224,13 @@ function passoDirigir(dt){
   if (medeDeriva) $('velMarcha').title = '', $('velDer').textContent = Math.abs(Math.round(dirigir.deriva)) + '°';
   if (txt !== velTxt){ velTxt = txt; $('velKm').textContent = Math.round(Math.abs(e.v) * 3.6); $('velMarcha').textContent = e.marcha < 0 ? 'R' : (e.marcha === 0 ? 'N' : e.marcha); $('velRpm').style.width = Math.min(100, e.rpm / 65) + '%'; }
 }
+/* ---------- comandos na tela (recado EF 3): começam escondidos; H mostra e esconde; uma mensagem de celular avisa 4 s depois de dar para andar ---------- */
+const DICA = window.DICA = fazDica(() => (AC && soundOn && AC.state === 'running' ? { AC, saida: geral } : null));
+function trocaComandos(on){ document.body.classList.remove('nohud'); const v = document.body.classList.toggle('cmd', on); DICA.fecha(); return v; }
+let andaDesde = 0, avisouH = false;
+function avisaH(){ if (avisouH || !entered || !window.__jogavel) return; if (document.body.classList.contains('cmd')){ avisouH = true; return; } if (!andaDesde) andaDesde = performance.now(); if (performance.now() - andaDesde < 4000) return; avisouH = true;
+  DICA.mostra({ de: 'Número desconhecido', html: touch ? 'Tá perdido? Toca no <kbd>?</kbd> que eu te mostro os comandos.' : 'Tá perdido? Aperta <kbd>H</kbd> que eu te mostro os comandos.', seg: 10 }); }
+if (Q.get('cmd') === '1') trocaComandos(true); $('ajuda').addEventListener('click', () => trocaComandos()); if (!Q.get('teste')) setInterval(avisaH, 250);
 window.__dirigir = { get d(){ return dirigir; }, entra(c){ return entraNoCarro(c || dirigir.maisPerto(P.x, P.z)); }, sai: saiDoCarro, f: teclaF, tecla(k, on){ keys[k] = !!on; }, get P(){ return [P.x, P.y, P.z, yaw, pitch]; } };
 function movePlayer(dt){
   const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x;
@@ -322,7 +330,7 @@ addEventListener('keydown', (e) => {
     else if (e.code === 'KeyG') setDebug(!debugOn);
     else if (e.code === 'KeyR') mostraAtlas();
     else if (e.code === 'KeyI') trocaPensa();
-    else if (e.code === 'KeyH') document.body.classList.toggle('nohud');
+    else if (e.code === 'KeyH'){ if (e.shiftKey) document.body.classList.toggle('nohud'); else trocaComandos(); }
     else if (e.code === 'KeyB'){ if (e.shiftKey) runDiag(); else runBench(); }
     else if (e.code === 'KeyU'){ history.replaceState(null, '', viewURL()); toast('Endereço desta vista gravado na barra do navegador'); }
   }
@@ -633,10 +641,12 @@ function start(d){
     setTimeout(() => dirigir.demo(3.4), STILL ? 0 : 2500); });
   // ?teste=drift (&tracao=t põe o motor nas rodas de trás): pátio vazio de asfalto com cones e a leitura da deriva
   if (Q.get('teste') === 'drift') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return; const tras = Q.get('tracao') === 't', cq = (Q.get('modelo') || (tras ? 'voyage' : 'hb20')).toLowerCase(), k = Math.max(0, life.cars.modelos.findIndex((m) => m.id.includes(cq))), c = life.vehicles.find((v) => v.model === k); if (!c) return;
-    const X = -1700, Z = 0, A = pbr('tex/asfalto'), g = new THREE.PlaneGeometry(320, 320); g.rotateX(-Math.PI / 2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 80, uv.getY(i) * 80); for (const t of [A.c, A.n]){ t.wrapS = t.wrapT = THREE.RepeatWrapping; }
-    const chao = new THREE.Mesh(g, std({ map: A.c, normalMap: A.n, roughness: .92, metalness: 0 })); chao.position.set(X, 0, Z); scene.add(chao); dirigir.patio(X, Z, 160, tras ? { tracao: 't', torque: 210 } : null);
+    const X = -2540, Z = 0, CX = -2000, MX = 600, MZ = 160, A = pbr('tex/asfalto'), g = new THREE.PlaneGeometry(MX * 2, MZ * 2);      // 1,2 km de reta (recado EH); X = começo
+    g.rotateX(-Math.PI / 2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * MX / 2, uv.getY(i) * MZ / 2); for (const t of [A.c, A.n]){ t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+    const chaoM = std({ map: A.c, normalMap: A.n, roughness: .92, metalness: 0 }); chaoM.polygonOffset = true; chaoM.polygonOffsetFactor = -2; chaoM.polygonOffsetUnits = -8; const chao = new THREE.Mesh(g, chaoM); chao.position.set(CX, .012, Z); scene.add(chao); dirigir.patio(CX, Z, MX, MZ, tras ? { tracao: 't', torque: 210 } : null);
     for (let i = 0; i < 8; i++) dirigir.cone(X + 20 + i * 12, Z + 12); for (let i = 0; i < 12; i++){ const a = i / 12 * Math.PI * 2; dirigir.cone(X + 60 + Math.cos(a) * 14, Z - 45 + Math.sin(a) * 14); }
-    dirigir.estaciona(c, X - 60, Z, 0); entraNoCarro(c); medeDeriva = true; toast('Pátio do drift: ganhe 50 km/h, vire o volante e segure Espaço. O número ao lado da velocidade é a deriva em graus. &tracao=t no endereço troca para tração traseira.', 10); });
+    dirigir.estaciona(c, X, Z, 0); entraNoCarro(c); medeDeriva = true;
+    setInterval(() => { const m = dirigir.meu; if (m && (m.x > CX + MX - 12 || m.x < CX - MX + 6 || Math.abs(m.z - Z) > MZ - 6)){ dirigir.estaciona(m, X, Z, 0); toast('Fim do pátio: de volta ao começo', 2.5); } }, 100); toast('Pátio do drift: ganhe 50 km/h, vire o volante e segure Espaço. O número ao lado da velocidade é a deriva em graus. &tracao=t no endereço troca para tração traseira.', 10); });
   // ?teste=distancia&modelo=voyage: um carro parado na avenida e a câmera se afastando dele, de 5 a 400 m, indo e voltando, com a distância na tela
   if (Q.get('teste') === 'distancia') life.carsReady.then(() => { if (!life.cars) return; const cq = (Q.get('modelo') || 'voyage').toLowerCase(), k = Math.max(0, life.cars.modelos.findIndex((m) => m.id.includes(cq))), c = life.vehicles.find((v) => v.model === k); if (!c) return;
     life.congela = true; for (const v of life.vehicles) if (v !== c) v.x = 900; life.tomar(c); c.x = -290; c.z = 6.4; c.v = 0; c.ux = 1; c.uz = 0; c.fis = new THREE.Matrix4().makeTranslation(-290, 0, 6.4); fly = true;
@@ -684,7 +694,7 @@ function start(d){
   life.carregarPessoas(); if (STILL) life.liberarPele(); else assetsReady.then(() => setTimeout(() => life.liberarPele(), 300));
   life.peopleReady.then(() => { if (life.people) life.people.usar(renderer, camera); });
   // dá para jogar quando os carros e as pessoas (ainda como figuras planas) chegaram; texturas finas, modelos com esqueleto e os outros céus entram depois, sem parar o jogo
-  Promise.all([life.carsReady, life.peopleReady]).then(() => { if (window.__podeJogar) window.__podeJogar(); });
+  Promise.all([life.carsReady, life.peopleReady]).then(() => { if (window.__podeJogar) window.__podeJogar(); window.__jogavel = true; });
   PRONTO.then(() => { setTimeout(pedeTodosCeus, 1500); if (window.__carga) window.__carga('pessoas', 1, 1); tudoPronto = performance.now(); window.__tudoPronto = tudoPronto; });
   // retratos dos pedestres de longe: nos dois modos (jogo e teste). Sem eles, todo pedestre seria desenhado com esqueleto, a qualquer distância
   const retratos = life.peopleReady.then(async () => { try { if (life.people){ await life.people.pele; await life.people.assar(renderer); } } catch (e) { erroPessoas = String(e && e.message || e); console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });

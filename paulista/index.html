@@ -53,8 +53,20 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #stats{margin-top:8px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}
 #credit a{color:inherit;pointer-events:auto}
 #credit{margin-top:4px;font-size:11px;color:var(--dim);opacity:.8;text-shadow:0 1px 8px #000}
-#keys{font-size:13px;color:var(--dim);text-shadow:0 1px 8px #000}
-#keys b{color:var(--ink);font-weight:500}
+#keys{display:flex;flex-wrap:wrap;gap:14px 30px;width:fit-content;max-width:calc(100vw - 32px);background:rgba(7,9,14,.8);border:1px solid var(--line);border-radius:14px;padding:14px 18px 15px;font-size:13.5px;color:#c9d1d5;backdrop-filter:blur(8px)}
+#keys h3{margin:0 0 8px;font:700 15px/1 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+#keys dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center}#keys dl div{display:contents}#keys dt{white-space:nowrap}#keys dd{margin:0}
+#keys kbd{display:inline-block;font:600 12.5px/1 var(--body);color:#0f1518;background:#e9edef;border-radius:5px;padding:3px 6px 4px;box-shadow:0 2px 0 #97a3a8;margin:0 2px 2px 0}
+/* comandos e botões começam escondidos; H (ou o ? no celular) mostra */
+body.in:not(.cmd) #keys,body.in:not(.cmd) #bars,body.in:not(.cmd) #stats,body.in:not(.cmd) #credit .longo,body.cmd #credit .curto{display:none}
+#ajuda{position:fixed;right:14px;top:14px;z-index:7;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(7,9,14,.72);color:var(--ink);font:700 22px/1 var(--display);display:none}
+@media (pointer:coarse){body.in #ajuda{display:block}body.cmd #bars{margin-top:52px}}
+@media (pointer:coarse) and (max-height:480px){body.cmd #wx,body.cmd #stats,body.cmd #credit .longo{display:none}body.cmd #credit .curto{display:inline}#hud{padding:12px}body.cmd #bars{margin-top:0;margin-right:56px}body.cmd #hud .row{flex-wrap:nowrap}#place{font-size:20px;white-space:nowrap}.bar button{padding:7px 8px;font-size:12.5px}}
+@media (max-height:760px){#keys{padding:10px 14px 11px;gap:8px 22px;font-size:12.5px}#keys dl{gap:3px}#keys h3{margin-bottom:5px}}
+.zap{position:fixed;right:clamp(14px,2vw,28px);bottom:206px;z-index:60;width:min(340px,calc(100vw - 28px));font:400 15px/1.35 var(--body);color:#e9edef;background:#1b2327;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.42);padding:11px 13px 12px;display:grid;grid-template-columns:42px 1fr;gap:3px 11px;transform:translateX(120%);opacity:0;transition:transform .42s cubic-bezier(.2,1.15,.35,1),opacity .25s;pointer-events:none}
+.zap.on{transform:none;opacity:1}.zap.bz{animation:zapbz .62s linear}@keyframes zapbz{0%,42%,58%,100%{translate:0 0;rotate:0deg}4%,12%,20%,28%,36%,62%,70%,78%,86%,94%{translate:-3px 0;rotate:-.5deg}8%,16%,24%,32%,40%,66%,74%,82%,90%,98%{translate:3px 0;rotate:.5deg}}
+.zap .fo{grid-row:1/3;width:42px;height:42px;border-radius:50%;background:#465861 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23465861'/%3E%3Ccircle cx='21' cy='16.5' r='7.6' fill='%238fa2ab'/%3E%3Cpath d='M5.5 42c0-10.5 6.6-15.4 15.5-15.4S36.5 31.5 36.5 42z' fill='%238fa2ab'/%3E%3C/svg%3E") center/cover}.zap b{font-weight:600}.zap .cb{display:flex;justify-content:space-between;gap:10px}.zap time{color:#8a989f;font-size:12.5px}.zap p{margin:0;color:#c9d1d5}.zap kbd{font:600 14px/1 var(--body);color:#0f1518;background:#e9edef;border-radius:5px;padding:3px 8px;box-shadow:0 2px 0 #97a3a8;margin:0 2px}
+@media(prefers-reduced-motion:reduce){.zap{transition:opacity .25s;transform:none}.zap.bz{animation:none}}
 #mode{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px #000}
 body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit,body:not(.in) #wx{visibility:hidden}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:min(560px,70vw);background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.4;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
@@ -78,7 +90,7 @@ body.nohud #dica{display:none!important}
 #dbg,#bench{position:fixed;margin:0;background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre;display:none;z-index:4;pointer-events:none}
 #dbg{left:16px;bottom:64px}
 #bench{left:50%;top:50%;transform:translate(-50%,-50%);max-width:94vw;overflow:auto;font-size:13px}
-body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #carga{display:none!important}
+body.nohud .zap,body.nohud #ajuda,body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #carga{display:none!important}
 #stick{position:fixed;width:96px;height:96px;border:1px solid var(--line);border-radius:50%;display:none;pointer-events:none}
 #stick i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(255,255,255,.28)}
 </style>
@@ -120,11 +132,12 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
     </div>
   </div>
   <div class="row" style="align-items:flex-end">
-    <div><div id="keys"><b>WASD</b> andar · <b>setas</b> olhar · <b>Shift</b> correr · <b>F</b> entrar e sair do carro · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera · <b>Z</b> drone · <b>Q/E</b> descer/subir · <b>E</b> a pé: falar com alguém (respostas em <b>1 a 5</b>) · <b>K</b> legendas · <b>I</b> pensamentos das pessoas · <b>1 a 6</b> teleporte · <b>N</b> noite · <b>L</b> ao vivo · <b>C</b> testar clima · <b>O/P</b> hora · <b>G</b> depuração · <b>R</b> gente em versão leve · <b>B</b> benchmark · <b>Shift+B</b> diagnóstico · <b>Esc</b> ou <b>M</b> soltar o mouse</div>
-    <div id="credit">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se, Milan_reVel1 (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · Conteúdo original © 2026 azndgaf, todos os direitos reservados; material de terceiros conforme <a href="LICENCAS.md" target="_blank" rel="noopener">LICENCAS.md</a> e <a href="CREDITOS.md" target="_blank" rel="noopener">CREDITOS.md</a> · <span class="ver"></span></div></div>
+    <div><div id="keys" role="group" aria-label="Comandos"><section><h3>A pé</h3><dl><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>andar</dd></div><div><dt><kbd>Shift</kbd></dt><dd>correr</dd></div><div><dt><kbd>Mouse</kbd> ou <kbd>setas</kbd></dt><dd>olhar</dd></div><div><dt><kbd>E</kbd></dt><dd>falar com alguém</dd></div><div><dt><kbd>1</kbd> a <kbd>5</kbd></dt><dd>escolher a resposta</dd></div><div><dt><kbd>F</kbd></dt><dd>entrar no carro</dd></div><div><dt><kbd>1</kbd> a <kbd>6</kbd></dt><dd>ir para um lugar</dd></div></dl></section><section><h3>No carro</h3><dl><div><dt><kbd>W</kbd></dt><dd>acelerar</dd></div><div><dt><kbd>S</kbd></dt><dd>frear e dar ré</dd></div><div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>virar</dd></div><div><dt><kbd>Espaço</kbd></dt><dd>freio de mão</dd></div><div><dt><kbd>V</kbd></dt><dd>câmera de dentro</dd></div><div><dt><kbd>F</kbd></dt><dd>sair do carro</dd></div></dl></section><section><h3>Tela e tempo</h3><dl><div><dt><kbd>H</kbd></dt><dd>mostrar ou esconder isto</dd></div><div><dt><kbd>Shift</kbd> + <kbd>H</kbd></dt><dd>esconder tudo</dd></div><div><dt><kbd>K</kbd></dt><dd>legendas</dd></div><div><dt><kbd>N</kbd></dt><dd>noite de chuva</dd></div><div><dt><kbd>L</kbd></dt><dd>tempo ao vivo</dd></div><div><dt><kbd>C</kbd></dt><dd>testar outro clima</dd></div><div><dt><kbd>O</kbd><kbd>P</kbd></dt><dd>mudar a hora</dd></div><div><dt><kbd>Esc</kbd> ou <kbd>M</kbd></dt><dd>soltar o mouse</dd></div></dl></section><section><h3>Testes</h3><dl><div><dt><kbd>Z</kbd></dt><dd>drone</dd></div><div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>drone desce e sobe</dd></div><div><dt><kbd>I</kbd></dt><dd>o que as pessoas pensam</dd></div><div><dt><kbd>R</kbd></dt><dd>gente em versão leve</dd></div><div><dt><kbd>G</kbd></dt><dd>depuração</dd></div><div><dt><kbd>B</kbd></dt><dd>medir quadros</dd></div><div><dt><kbd>Shift</kbd> + <kbd>B</kbd></dt><dd>diagnóstico</dd></div><div><dt><kbd>T</kbd></dt><dd>travar a qualidade</dd></div></dl></section></div>
+    <div id="credit"><span class="longo">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se, Milan_reVel1 (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · Conteúdo original © 2026 azndgaf, todos os direitos reservados; material de terceiros conforme <a href="LICENCAS.md" target="_blank" rel="noopener">LICENCAS.md</a> e <a href="CREDITOS.md" target="_blank" rel="noopener">CREDITOS.md</a> · </span><span class="curto">© colaboradores do OpenStreetMap · <a href="CREDITOS.md" target="_blank" rel="noopener">créditos</a> · </span><span class="ver"></span></div></div>
   </div>
 </div>
 <div id="stick"><i></i></div>
+<button type="button" id="ajuda" aria-label="Mostrar ou esconder os comandos">?</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <button type="button" id="dica"><b>E</b>falar</button>
 <button type="button" id="dicaCarro"><b>F</b>entrar no carro</button>
@@ -174,7 +187,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=55"></script>
+<script type="module" src="js/main.js?v=56"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -190,7 +203,7 @@ body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 55;
+window.__VERSAO__ = 56;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

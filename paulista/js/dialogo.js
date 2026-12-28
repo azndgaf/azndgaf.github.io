@@ -59,25 +59,28 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
   const textoDe = (q, k) => (q.sx === 'f' && q.g.g.fem[k]) || q.g.g.falas[k], arqDe = (q, k) => `respostas/${q.g.id}_${q.sx}_${k}.opus`, rotuloDe = (p, q) => p.vendedor ? 'Ambulante' : (q.sx === 'f' ? 'Mulher' : 'Homem');
   const chave = (q, nomes, forca) => { const l = nomes.filter((k) => q.g.g.falas[k] && !q.usadas.has(k)); if (!l.length) return null; const s = sorteia(l.map((k) => q.g.id + q.sx + '_' + k), forca !== false); return s && s.split('_')[1]; };
 
+  // resposta garantida: tenta cada lista com falas que a pessoa ainda não usou; se todas já foram, repete a que o jogador ouviu há mais tempo. Nunca devolve fala que não existe.
+  const resp = (q, ...listas) => { for (const l of listas){ const k = chave(q, l); if (k) return k; } const id = (k) => q.g.id + q.sx + '_' + k; return listas.flat().filter((k) => q.g.g.falas[k]).sort((a, b) => (ouvidas[id(a)] || 0) - (ouvidas[id(b)] || 0))[0] || null; };
+
   // escolhe a fala do jogador e a resposta para um ato, sem tocar nada (assim dá para baixar antes)
   function prepara(ato){
     const p = life.peds[D.i], q = D.q, s = sit(D.i), n = D.passos.length, minhas = (pre, ok) => sorteia(Object.keys(F).filter((id) => id[0] === pre && !D.minhas.has(id) && (!ok || ok(id))), true);
     s.vendedor = !!p.vendedor; s.brigou = q.insultos > 0; s.dica = !!D.dica;
     if (ato === 'C'){
       if (p.crianca) return { ato, eu: sorteia(['c001', 'c002', 'c009'], true), k: null, humor: 0 };                            // criança não responde com voz: só para e olha, junto do adulto
-      if (n && D.passos[n - 1] === 'C'){ let ops2 = SEGUE[D.assunto] || SEGUE.cs; if (D.assunto === 'cm' && q.g.id === 'g05') ops2 = ['c068']; const eu = minhas('c', (id) => ops2.includes(id) && (id !== 'c085' || VERAO(s))); return { ato, eu, assunto: 'cs', k: chave(q, ['cs1', 'cs2']), humor: 1 }; }
-      if (q.brava || q.humor <= -2){ const eu = minhas('c', (id) => ASSUNTO[id] && ASSUNTO[id][0] === 'cq' && (!ASSUNTO[id][1] || ASSUNTO[id][1](s))); return { ato, eu, k: chave(q, ['cf']), humor: 0, fim: true }; }
+      if (n && D.passos[n - 1] === 'C'){ let ops2 = SEGUE[D.assunto] || SEGUE.cs; if (D.assunto === 'cm' && q.g.id === 'g05') ops2 = ['c068']; const eu = minhas('c', (id) => ops2.includes(id) && (id !== 'c085' || VERAO(s))); return { ato, eu, assunto: 'cs', k: resp(q, ['cs1', 'cs2']), humor: 1 }; }
+      if (q.brava || q.humor <= -2){ const eu = minhas('c', (id) => ASSUNTO[id] && ASSUNTO[id][0] === 'cq' && (!ASSUNTO[id][1] || ASSUNTO[id][1](s))); return { ato, eu, k: resp(q, ['cf']), humor: 0, fim: true }; }
       const T = p.vendedor ? { ...VENDEDOR } : p.v === 0 ? { ...ASSUNTO, ...NO_PONTO } : ASSUNTO, valem = Object.keys(T).filter((id) => F[id] && !D.minhas.has(id) && (!T[id][1] || T[id][1](s))), tem = (k) => (k === 'cq' ? ['cq1', 'cq2', 'cn'] : [k]).some((x) => q.g.g.falas[x] && !q.usadas.has(x));
       // o assunto da situação vem antes do cumprimento genérico em dois de cada três casos; metade dos que estão no ponto falam do ônibus
-      const bons = valem.filter((id) => tem(T[id][0])), esp = bons.filter((id) => T[id][0] !== 'cq'), ponto = esp.filter((id) => NO_PONTO[id]), eu = sorteia(ponto.length && Math.random() < .6 ? ponto : esp.length && (n || Math.random() < .67) ? esp : bons, true); if (!eu) return { ato, eu: sorteia(['c001', 'c009'], true), k: chave(q, ['cf']), humor: 0, fim: true };
-      if (q.humor <= -1 && !p.vendedor && !n && Math.random() < .55) return { ato, eu, k: chave(q, ['cf']) || T[eu][0], humor: 0, fim: true };
-      const k = T[eu][0]; return { ato, eu, assunto: k, k: k === 'cq' ? chave(q, q.humor >= 1 ? ['cq1', 'cq2'] : ['cn', 'cq1']) || chave(q, ['cq1', 'cq2', 'cn']) : k, humor: 1 };
+      const bons = valem.filter((id) => tem(T[id][0])), esp = bons.filter((id) => T[id][0] !== 'cq'), ponto = esp.filter((id) => NO_PONTO[id]), eu = sorteia(ponto.length && Math.random() < .6 ? ponto : esp.length && (n || Math.random() < .67) ? esp : bons, true); if (!eu) return { ato, eu: sorteia(['c001', 'c009'], true), k: resp(q, ['cf']), humor: 0, fim: true };
+      if (q.humor <= -1 && !p.vendedor && !n && Math.random() < .55) return { ato, eu, k: resp(q, ['cf'], T[eu][0] === 'cq' ? ['cq1', 'cq2', 'cn'] : [T[eu][0]]), humor: 0, fim: true };
+      const k = T[eu][0]; return { ato, eu, assunto: k, k: k === 'cq' ? resp(q, q.humor >= 1 ? ['cq1', 'cq2'] : ['cn', 'cq1'], ['cq1', 'cq2', 'cn']) : k, humor: 1 };
     }
-    if (ato === 'I'){ const m = q.insultos; const eu = minhas('i'); if (m === 0){ const foge = q.medo > .82 && Math.random() < .5; return { ato, eu, k: foge ? null : chave(q, q.calmo > .6 ? ['ia1', 'ia3', 'ia2'] : ['ia2', 'ia1']), humor: -1, fim: foge, foge }; }
-      if (m === 1) return q.medo > .7 ? { ato, eu, k: chave(q, ['ic']), humor: -2, fim: true, foge: true } : { ato, eu, k: chave(q, ['ib1', 'ib2']), humor: -1 }; return { ato, eu, k: chave(q, ['ic']) || chave(q, ['ib1', 'ib2']), humor: -2, fim: true, foge: q.medo > .5 }; }
-    if (ato === 'A'){ const ok = Math.random() < lim(.4 + q.calmo * .5 - .22 * (q.insultos - 1), .08, .92); return { ato, eu: minhas('a'), k: chave(q, [ok ? 'ap' : 'ar']), humor: ok ? 1 : 0, aceitou: ok }; }
-    if (ato === 'S'){ const ok = Math.random() < lim(.9 - .25 * (q.insultos - 1), .2, .9); return { ato, eu: minhas('s', (id) => !SO_ESBARRAO.has(id)), k: ok ? chave(q, ['ss1', 'ss2']) : chave(q, ['sr']), humor: ok ? 1 : 0, aceitou: ok }; }
-    return { ato, eu: minhas('d', (id) => { const c = TCHAU[id]; return id in TCHAU && (!c || c(s)); }), k: q.humor >= 0 ? chave(q, ['dq1', 'dq2']) : chave(q, ['df']), humor: 0, fim: true };
+    if (ato === 'I'){ const m = q.insultos; const eu = minhas('i'); if (m === 0){ const foge = q.medo > .82 && Math.random() < .5; return { ato, eu, k: foge ? null : resp(q, q.calmo > .6 ? ['ia1', 'ia3', 'ia2'] : ['ia2', 'ia1']), humor: -1, fim: foge, foge }; }
+      if (m === 1) return q.medo > .7 ? { ato, eu, k: resp(q, ['ic']), humor: -2, fim: true, foge: true } : { ato, eu, k: resp(q, ['ib1', 'ib2']), humor: -1 }; return { ato, eu, k: resp(q, ['ic'], ['ib1', 'ib2']), humor: -2, fim: true, foge: q.medo > .5 }; }
+    if (ato === 'A'){ const ok = Math.random() < lim(.4 + q.calmo * .5 - .22 * (q.insultos - 1), .08, .92); return { ato, eu: minhas('a'), k: resp(q, [ok ? 'ap' : 'ar']), humor: ok ? 1 : 0, aceitou: ok }; }
+    if (ato === 'S'){ const ok = Math.random() < lim(.9 - .25 * (q.insultos - 1), .2, .9); return { ato, eu: minhas('s', (id) => !SO_ESBARRAO.has(id)), k: ok ? resp(q, ['ss1', 'ss2']) : resp(q, ['sr']), humor: ok ? 1 : 0, aceitou: ok }; }
+    return { ato, eu: minhas('d', (id) => { const c = TCHAU[id]; return id in TCHAU && (!c || c(s)); }), k: q.humor >= 0 ? resp(q, ['dq1', 'dq2']) : resp(q, ['df']), humor: 0, fim: true };
   }
   const ops = () => { const c = D.passos.join(''); if (D.passos.length >= 3) return []; const l = OPCOES[c] || []; return life.peds[D.i].crianca ? l.filter((a) => a === 'C' && !c) : l; };
   function abreOpcoes(seg){ const l = ops(); if (!l.length) return acaba(); D.plano = {}; for (const a of l){ const x = D.plano[a] = prepara(a); if (som().ligado){ if (x.eu) baixa(`${personagem}/${x.eu}.opus`); if (x.k) baixa(arqDe(D.q, x.k)); } } D.fase = 'escolha'; D.t = seg; D.ops = l; menu(l.map((a) => [NUMERO[a], ROTULO[a][Math.min(D.passos.filter((b) => b === a).length, ROTULO[a].length - 1)]]), escolhe); }
