@@ -201,3 +201,17 @@ const p = novoParkour(banco, { ator, plano, aviso });      // banco aberto com a
 if (!comecou) comecou = p.prepara(dt, { x, y, z, v });     // andando até lá: passe p.prep.k no `sent` do ator.anda, e o pé certo pisa no ponto
 else p.passo(dt);                                          // até p.pronto; siga de p.saida = { x, y, z, rumo, v }
 ```
+
+## Queda de moto (`queda.js`, `maonocorpo.js`, `corpo.js`; prova em `queda.html`)
+```js
+import { defende, jeitoDe } from './queda.js'; import { MaoNoCorpo } from './maonocorpo.js'; import { CorpoVivo, Ponte } from './corpo.js';
+const p = Pessoa.doPiloto(evento, { sexo, ...new Ponte(ator).medidas }); defende(p, { jaViu: true });   // jaViu: viu a batida chegando
+mundo.poePessoa(p); const vivo = new CorpoVivo(ator, p, { dor: { MaoNoCorpo, jeitoDe }, capacete }).jaCaindo();
+vivo.passo(dt, no, ter);   // vivo.jeito = { jeito: 'leve' | 'ombro' | 'perna' | 'cabeca' | 'grave', lado }
+```
+- `defende` só escolhe a pose que o músculo procura; a conta é da Física. Serve para qualquer `Pessoa` que cai.
+- Quem levanta de `perna` anda com `ator.poeJeito('mancando')`. Quando o giro parado do Ator acaba (`ator.fimAcao`), o jogo adota o x e o z que vêm nele.
+- Medir: `node campo/anima/oficina/queda.mjs --todos` (400 quedas, com e sem defesa); `queda-treina.mjs` procura números melhores.
+
+## Gente andando certo
+`node campo/anima/oficina/anda-certo.mjs <pasta paulista>` reprova pé arrastado, perna cruzada, gente de costas, bacia que rebola e braço longe do corpo. Causas e medidas em `ANDAR-TORTO.md`.

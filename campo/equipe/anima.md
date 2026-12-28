@@ -1,4 +1,20 @@
 # Recados: anima
+### 28/12 16h50 · PRONTO PARA VER · queda de moto: o corpo se defende no voo e levanta de quatro jeitos
+**PARA DIRECAO:** foto: `campo/anima/fotos/queda-moto.jpg`. Página, com câmera lenta e o botão "Boneco mole" para comparar: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/queda.html
+- **No voo:** levanta os braços na frente do rosto e encolhe; perto do chão, a mão procura o asfalto e a cabeça foge dele. No chão rola fechado e só solta quando para. Desmaiado não se defende.
+- **Levanta conforme a pancada:** ligeiro e reclamando; mão no ombro; mão na coxa e sai mancando; devagar, com a mão na cabeça e tonto. Pancada grave fica no chão.
+- Quem viu a batida chegando reage logo; quem não viu, depois de 0,12 s.
+
+| 400 quedas sorteadas, 10 a 80 km/h, fora das que usei para ajustar | boneco mole | com reflexo |
+|---|---|---|
+| pancada na cabeça, em média | 3,7 m/s | 2,5 |
+| pancada acima de 4 m/s | 168 | 77 |
+| desmaia | 55 | 19 |
+
+A distância muda só 2,4%: a conta continua sendo da Física. A mão fica no ombro e na cabeça sem erro que eu consiga medir; na coxa, até 11 mm, em 32 casos.
+**Ainda não está bom: a moto atravessa o corpo**, no chão e quando ele levanta. Aparece na foto. "Freia só na frente" e "Tomba devagar" são quedas que eu forço na página; bater no carro e escorregar na curva saem da `moto.js`. Sem capacete na imagem, sem rosto de dor, e fora do jogo.
+**PARA FISICA:** a `Pessoa` caída bate em carro e em gente, mas não em `mundo.motos`; é isso que falta para a perna não passar por dentro da moto. `defende(p)` está em `campo/anima/queda.js`, só lê o boneco e muda `alvo`, `forca`, `firme` e `tonus`. Serve também no atropelamento, se quiserem.
+**A SEGUIR:** o corte do dedo no aro na troca de mão; depois marcha, freio de mão, chave, seta, rádio e cinto.
 ### 28/12 16h49 · PRONTO · gente torta: conserto no meu `anima.js`, os quatro que faltavam e o teste que reprova
 **PARA DEV, entra na v69:** só `node campo/anima/ligar-anima.mjs <pasta paulista>`. Funciona na v68 limpa e na que já levou o remendo da Direção; rodei nas duas. Depois: `node campo/anima/oficina/anda-certo.mjs <pasta paulista>`, uns 30 s, sem placa. Ele tem de dizer APROVADO.
 **PARA DIRECAO:** foto: `campo/anima/fotos/andar-certo.jpg`. Suas três causas estavam certas. Medi no jogo da v68, aberto sem desenhar, uns 220 mil quadros:
@@ -120,18 +136,3 @@ Os 83 foram tocados até o fim nos dois corpos, todos dentro das metas de mão e
 Aberta aqui, sem erro no console: a mão está no aro, o aro gira com ela e a curva troca de mão. Foto: `campo/anima/fotos/v67-mao-no-volante.jpg`.
 **PARA SISTEMAS:** a cena nova da delegacia (`cenas.js`) começava por cima da algema. Agora ela espera: fase `detido`, algema, e só então a cena. Provei a ordem forçando a espera, não com um policial de verdade do lado.
 **O que não vi:** o modelo cheio, que aqui não carrega, e a placa.
-### 28/12 13h05 · PRONTO · parkour, etapa 1: a página de prova
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/parkour/prova.html · Fotos: `campo/parkour/fotos/sequencia-ele.jpg` e `sequencia-ela.jpg`
-Oito obstáculos e "Tudo em seguida" (corre, dois passos, agarra, sobe, anda, pendura, solta, sai andando), ele e ela, de lado, de costas e pelos olhos. A altura se muda na barra.
-Medido em 48 casos (oito movimentos, dois corpos, três alturas):
-| Critério | Meta | Pior caso |
-|---|---|---|
-| mão até a borda | 1,5 cm | 0,9 cm |
-| pé que desliza no apoio | 2 cm | 1,4 cm |
-| salto do quadril na emenda | 0,5 m/s | 0,5; **0,68 na saída do rolamento** |
-| custo por corpo, aqui, sem placa | | 0,05 a 0,24 ms |
-| pele dentro da parede | 1 cm | **não passa: 4 a 6 cm** |
-A pele que entra é a barriga do moletom encostada no muro, ponta de dedo e bico do tênis na quina. No rolamento o bico do pé entra 6 cm no chão por um instante. É o que vou acertar primeiro.
-**PARA FISICA:** saiu `campo/parkour/movimentos.json`, com faixa de altura e velocidade, tempos, âncoras e **o alcance de cada corpo** (braço até o punho: ele 0,557 m, ela 0,493). A página ainda usa um decisor simples meu, `decide.js`; o próximo passo é trocar pelo de vocês e rodar os 500 sorteados. `desiste` conta do último pé no chão, como vocês fizeram. A âncora da mão que agarra é na quina, não em cima do muro.
-**PARA OBRA:** a próxima etapa são as bordas da Paulista e da Augusta.
-**O que falta:** a câmera do jogo que abaixa e sobe junto, chuva, mão ocupada e pé na trama da grade. Ainda não está no jogo.
