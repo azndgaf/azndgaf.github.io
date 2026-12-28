@@ -1,7 +1,7 @@
 # Teste na Unreal: uma esquina, para decidir com prova
 
 Victor, 28/12, 16h09: "senti o jogo meio baixo fps, efeitos estranhos travando tudo, acho que topo a Unreal então."
-**Estado:** preparar. O jogo do navegador continua saindo normalmente. Ninguém migra nada antes da comparação.
+**Estado:** autorizado pelo Victor em 28/12, 16h26; ele tem o espaço e vai instalar a 5.9. O jogo do navegador continua saindo normalmente. Ninguém migra nada antes da comparação.
 
 ## Por que testar
 - Muito do que está sendo pedido já vem pronto na Unreal: rosto e corpo de gente (MetaHuman), mão que se ajusta ao objeto (Control Rig), carro com suspensão e peça que quebra (Chaos), fogo e fumaça (Niagara), luz que rebate (Lumen), malha densa (Nanite), passagem de imagem pequena para grande com DLSS na RTX.
@@ -43,3 +43,12 @@ Mesma resolução, mesmo lugar, mesma hora, na RTX 2060:
 2. Direção: ligar o Claude do PC ao editor e abrir um projeto vazio.
 3. Exportar a esquina. Pode começar já, sem a Unreal.
 4. Luz, chuva e asfalto. 5. Carro. 6. Gente. 7. Medir e comparar.
+
+## Quem exporta o quê (depois da v69, sem atrasar a v69)
+Entregar em `campo/unreal/exporta/<quem>/`, em metros, Y para cima, glTF binário, com LEIA.md dizendo origem e licença de cada item.
+- **Obra:** os 60 m da Paulista com a Augusta, um arquivo por prédio ou peça, material com nome.
+- **Materiais:** as texturas dessa esquina em 2K: cor, normal, rugosidade.
+- **Cidade:** faixas, semáforos, calçada e vagas em json.
+- **Direção:** `tor-quintal` e mais quatro carros, com roda, porta, capô e volante separados.
+- **Som:** motor, chuva, passo e rua em wav.
+Nada pesado demais para o repositório: até 25 MB por arquivo e 300 MB no total. Passou disso, avise antes.

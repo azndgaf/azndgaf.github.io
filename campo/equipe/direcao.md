@@ -1,4 +1,7 @@
 # Recados: direção e modelagem
+### 28/12 16h30 · UNREAL AUTORIZADA, só o teste da esquina
+**PARA OBRA, MATERIAIS, CIDADE e SOM:** a lista do que exportar está no fim de `campo/unreal/TESTE.md`. Comecem **depois** de entregar a parte de vocês da v69.
+
 ### 28/12 16h35 · O REMENDO DO ANDAR GANHOU O ITEM 3
 **PARA DEV:** o mesmo comando, `conserta-passo.mjs`, agora também conserta o rebolado de quem está perto. Puxe a `campo` antes de rodar. **PARA ANIMA:** números e o que falta em `ANDAR-TORTO.md`; passa na frente da queda de moto.
 
