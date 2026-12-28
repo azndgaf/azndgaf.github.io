@@ -2,13 +2,16 @@
 import * as THREE from 'three';
 import { Ator } from './anima.js?v=__V__';
 import { novoMotorista, novoCinto, novoAirbag, novoAro, estiloDe, sente } from './aovolante.js?v=__V__';
-import { cabineDe } from './volante-dados.js?v=__V__';
+import { groundH } from '../shared.js?v=__V__'; import { cabineDe } from './volante-dados.js?v=__V__';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, PI = Math.PI, lim = (x, a, b) => Math.max(a, Math.min(b, x)), EIXO = new V3(0, 1, 0), UM = new V3(1, 1, 1), PERTO = 12, LONGE = 14.5, MAX = 2;
 const REL = [13, 7.4, 4.9, 3.7, 2.9];
+// onde o carro está DESENHADO: a mesma conta do matCar do life.js, com ladeira (a Augusta desce 11 m). Quem senta nele usa isto, nunca a altura zero
+const chaoDe = (x, z) => Math.min(0, groundH(x, z)), ez = new V3(0, 0, 1), ey = new V3(0, 1, 0), qa = new Qt(), qb = new Qt(), pv = new V3(), um = new V3(1, 1, 1);
+export function matrizDoCarro(c, rumo, M){ if (c.fis) M.copy(c.fis); else { const u = c.len * .3 || 1.2, ux = Math.cos(rumo) * u, uz = -Math.sin(rumo) * u, a = chaoDe(c.x + ux, c.z + uz), b = chaoDe(c.x - ux, c.z - uz); M.compose(pv.set(c.x, (a + b) / 2, c.z), qa.setFromAxisAngle(ey, rumo).multiply(qb.setFromAxisAngle(ez, Math.atan2(a - b, 2 * u))), um); } if (window.__augusta && window.__augusta.carro) window.__augusta.carro(c, M); return M; }
 export function criaMotoristas({ life, scene, camera, dirigir, corpo, banco, infoDe, rumoDe, avatar, corpoDe }){
   const cab = new Map(), rua = new Map(); let eu = null, espera = 0; const p1 = new V3(), q1 = new Qt(), q2 = new Qt(), S1 = new V3(), frente = new V3(), e = {};
   const serve = (i) => i && i.nosso && i.pivos && i.pivos.volante && i.rodas && i.tipo !== 3 && i.tipo !== 4, x0De = (i) => { const xs = i.rodas.map((r) => r[0]); return (Math.max(...xs) + Math.min(...xs)) / 2; }, cabDe = (i) => { if (!cab.has(i.id)) cab.set(i.id, cabineDe(i)); return cab.get(i.id); };
-  function situa(R, c, x0){ if (c.fis && c.fora){ c.fis.decompose(R.position, q1, S1); R.position.add(p1.set(x0, 0, 0).applyQuaternion(q1)); R.quaternion.copy(q1).multiply(q2.setFromAxisAngle(EIXO, PI / 2)); } else { const y = rumoDe(c); R.position.set(c.x + Math.cos(y) * x0, c.yF || 0, c.z - Math.sin(y) * x0); R.quaternion.setFromAxisAngle(EIXO, y + PI / 2); if (c.pitch){ q1.setFromAxisAngle(p1.set(1, 0, 0), -c.pitch); R.quaternion.multiply(q1); } } R.updateMatrixWorld(true); }
+  const MC = new THREE.Matrix4(); function situa(R, c, x0){ matrizDoCarro(c, rumoDe(c), MC).decompose(R.position, q1, S1); R.position.add(p1.set(x0, 0, 0).applyQuaternion(q1)); R.quaternion.copy(q1).multiply(q2.setFromAxisAngle(EIXO, PI / 2)); if (c.pitch && !c.fis){ q1.setFromAxisAngle(p1.set(1, 0, 0), -c.pitch); R.quaternion.multiply(q1); } R.updateMatrixWorld(true); }
   function nasce(ator, c, info, op){ const raiz = new THREE.Object3D(), C = cabDe(info), m = novoMotorista(ator, { carro: C, raiz, ...op }), cinto = novoCinto(ator, C), bag = C.airbag ? novoAirbag(C) : null; const aro = novoAro(C); scene.add(cinto.malha, aro.malha); if (bag) scene.add(bag.malha); return { c, info, ator, raiz, x0: x0De(info), m, cinto, bag, aro, s: {}, mar: 1, tr: 0, golpes: (c.golpes || []).length, px: null }; }
   function morre(o){ o.cinto.tira(); o.aro.tira(); if (o.bag) o.bag.tira(); delete o.c.giroV; }
   // câmbio de conta para quem não tem física: marcha pelo giro
