@@ -43,7 +43,8 @@ export function concentracoes({ semente, dia, hora: h, chuva = 0, lugares, diaDo
 
 // ---------- a rua: quem está fora de casa, andando de verdade pela calçada, com semáforo, chuva, crime e acidente
 const CALC = 17.5, FUNDO = 21, TRAVESSA = 6.5;
-export function criaRotina({ lugares, semente = 1, max = 200, xs = XS, x0 = -340, x1 = 940, parados = 0 } = {}){
+export function criaRotina({ lugares, semente = 1, max = 200, xs = XS, x0 = -340, x1 = 940, parados = 0, cheia = 1 } = {}){
+  // cheia: quanto a curva sobe sem passar do teto. 1 é a curva da Cidade; no jogo vai 1,35, porque a Direção quer a rua cheia também fora do pico
   // parados: que parte de quem está na rua fica parada (campo/cidade/FISCAL.md pede metade): roda de conversa, celular, encosto, mureta, e grupo no sinal
   const r = criaSorte(semente * 11 + 3), fila = criaFila(), pes = [], grade = new Grade({ lado: 8, z0: -30, z1: 30, x0: x0 - 20, x1: x1 + 20 }), est = { entraram: 0, sairam: 0, abrigou: 0, guarda: 0, molhou: 0, olhou: 0, fugiu: 0, ajudou: 0 }, abrigos = lugares.filter((l) => l.coberto); let t = 0, prox = 1, dia = 3, h = 15, chuva = 0, vez = 0, tEntra = 0, livre = false, povo = 0; const faixaAv = xs.map(() => [0, 0, 0, 0]), faixaTr = xs.map(() => [0, 0]);
   const saidas = lugares.filter((l) => l.saida), lado = (z) => z > 0 ? 1 : -1;
@@ -104,7 +105,7 @@ export function criaRotina({ lugares, semente = 1, max = 200, xs = XS, x0 = -340
   const encara = (p, dt) => { const g = p.gesto; if (g && g.x !== undefined){ const dx = g.x - p.x, dz = g.z - p.z, n = Math.hypot(dx, dz) || 1, k = Math.min(1, dt * 5); p.ux += (dx / n - p.ux) * k; p.uz += (dz / n - p.uz) * k; } };
   function espalhaPanico(tipo, x, z, raio){ let n = 0; grade.perto(x, z, raio, (i) => { const p = pes[i]; if (p && !p.reacao && dist2(p.x, p.z, x, z) < raio * raio && reage(p, tipo, x, z)) n++; }); return n; }
 
-  const alvo = () => Math.round(max * lotacao(dia, h) * (1 - TAXAS.chuva_tira * chuva));      // curva da Cidade, em ritmo.js
+  const alvo = () => Math.round(max * Math.min(1, lotacao(dia, h) * cheia) * (1 - TAXAS.chuva_tira * chuva));      // curva da Cidade, em ritmo.js
   function passo(dt, amb = {}){ if (amb.t !== undefined) t = amb.t; else t += dt; if (amb.hora !== undefined) h = amb.hora; if (amb.dia !== undefined) dia = amb.dia; if (amb.chuva !== undefined) chuva = amb.chuva; livre = ruaAberta(dia, h) && !(amb.carros > 0); povo = 0; grade.monta(pes); passaBrigas(dt); cota(dt); for (const q of faixaAv) q.fill(0); for (const q of faixaTr) q[0] = q[1] = 0;
     if ((tEntra += dt) > .5){ tEntra = 0; const A = alvo(); for (let k = 0; k < 3 && pes.length < A; k++) nasce(); if (pes.length > A + 6){ const p = pes[Math.floor(r() * pes.length)]; if (!p.crianca && !p.reacao && !p.segura && p.fazendo !== 'voltando_para_casa') vai(p, acha(p, 'saida'), 'voltando_para_casa'); } } vez++;
     for (let i = pes.length - 1; i >= 0; i--){ const p = pes[i]; if (!p) continue; if (p.desacordado || p.segura){ p.v = 0; continue; }
