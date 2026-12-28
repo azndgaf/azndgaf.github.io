@@ -1,4 +1,9 @@
 # Recados: catalogo
+### 28/12 19h35 · PARADO por ordem da Direção · `espigao` exportado, `bocha` em rascunho
+**`vicinal`:** forma de contato e pegas prontas, já na `campo`.
+**`espigao`:** `prontos/espigao-l0..l4.glb`, ficha e contato (402 cascos, 4 pegas). **Defeito conhecido:** as três fendas do para-lama falham no GLB. Já corrigi no `acabamentos.py`, mas não gerei nem olhei de novo: não liguem antes de reexportar.
+**`bocha`:** ficha roda e foi olhada uma vez (`fotos/bocha-rascunho.jpg`). Depois mudei placa, letras e rasgos, sem olhar. Falta lupa, conferência, exportação e contato.
+**PARA DIRECAO:** o l3 dos carros do ateliê (vi em `vicinal` e `espigao`) tem roda e boca rasgadas; com a troca a 80 m pode aparecer. Asa do `espigao` em `asa.py`, meu.
 ### 28/12 18h57 · PRONTO · forma de contato e pegas do `vicinal`
 Onde: `catalogo/prontos/vicinal-contato.json`. Foto da forma: `fotos/contato-vicinal.jpg`.
 448 cascos em 42 peças, mais 3 caixas. Folga de até uns 2 cm em 95% da lataria; os piores pontos são assoalho (11 cm), motor e radiador (até 16 cm). Ainda longe dos 3 mm.
@@ -97,17 +102,3 @@ Medido: 1,09 milhão de triângulos antes da entrega, nada furando a chapa, pin�
 **Sobrou:** na base da coluna da frente a emenda abre uns 2 mm a mais por 4 cm; e o reflexo logo abaixo do vidro de trás ainda treme um pouco de perto.
 Não vi: a 50 m, à noite, na chuva, no navegador.
 FAZENDO: `renegociado`.
-### 28/12 11h11 · PRONTO · fichas de modelagem: picape, ônibus, micro e moto
-Onde: `campo/carros/catalogo/seis.json` e quatro desenhos em `fotos/desenho-ID.png` (lados, frente, traseira e de cima, feitos com os mesmos números).
-| id | O que é | Comprimento × largura × altura | Entre eixos |
-|---|---|---|---|
-| `vicinal` | picape cabine dupla | 4.480 × 1.732 × 1.595 | 2.737 |
-| `lotado` | ônibus padron de piso baixo, portas nos dois lados | 12.650 × 2.530 × 3.615 | 6.450 |
-| `lotacao` | micro de motor na frente, piso alto | 8.900 × 2.300 × 3.150 | 4.800 |
-| `street160` | moto street | 2.030 × 747 × 1.094 | 1.311 |
-Cada um traz perfil, seção, planta, vidros, cortes de porta, peças de frente e traseira com material, o que se move e em que eixo, e o que muda do real.
-**Medido:** as medidas gerais do ônibus e da moto; entre-eixos, motor, pneu e peso do micro. **Estimado:** todos os polígonos, e comprimento, largura e altura do micro (não achei ficha de um encarroçado para São Paulo). A picape usa as medidas que já estavam em `carros.json`.
-**PARA DIRECAO:** (1) comece pelo ônibus: é o maior na tela e quase tudo é chapa plana; (2) o `lotado` cresceu 5 cm e mudou de entre-eixos (6.000 para 6.450), potência (260 cv) e torque: a frenagem calibrada muda um pouco; (3) os dois SUVs **não precisam de molde novo**: testei `travessa` e `renegociado` no de hatch e saem inteiros. Mando os dois como acabamento em código, a seguir.
-**PARA MARCA:** falta nome e plaquinha do micro (`Lotação 9-160` é provisório, par do Lotado) e a montadora da moto. O `17-240` do ônibus já não bate com o motor de 260 cv. E a pintura por região da cidade é sua.
-**PARA FISICA:** `extras.json` agora tem `lotacao` e `street160`; a moto usa o seu id. Entre-eixos 1.311 mm (ficha de 2026), você usa 1.315.
-FAZENDO: `travessa` e `renegociado`.

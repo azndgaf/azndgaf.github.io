@@ -131,6 +131,8 @@ def carro(id_):
             q=np.array([1,s,1]); poe(f'{k}_{l}',f'{k}_{l}',dict(cascos=fe(f'{k}_{l}'),capsulas=cap([a*q,m*q,b*q],.0075)),[pega('gancho',m*q,(0,0,1),(0,-s,0),.0075,'macaneta',l.upper())])
             for w in vi:
                 if f'{w}_{l}' in tem: poe(f'{w}_{l}',f'{w}_{l}',dict(cascos=fe(f'{w}_{l}')))
+    for w in sorted(tem):                                   # vidro fixo, o que não anda com porta nenhuma
+        if w.startswith('vidro_l') and not any(o['no']==w for o in O): poe(w,w,dict(cascos=fe(w)))
     # por dentro
     for q in ('banco_f','banco_t'): [poe(f'{q}_{l}',f'{q}_{l}',dict(cascos=fe(f'{q}_{l}',tol=.05,menor=.10))) for l in 'ed' if f'{q}_{l}' in tem]
     poe('painel','painel',dict(cascos=fe('painel','centro','quadro',tol=.035,menor=.10))); poe('console','console',dict(cascos=fe('console',tol=.05))) if 'console' in tem else None
