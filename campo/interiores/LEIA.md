@@ -12,7 +12,7 @@ Abrir com `?masp=novo&augusta=nova&interior=novo`. Seis trocas de texto em `main
 
 | Lugar | Onde | O que dá para fazer |
 |---|---|---|
-| Portaria do 1745 | `?x=161&z=-20`, calçada de frente para o parque | entrar, chamar o elevador, subir ao 8º, abrir a porta do 81 e andar no apartamento |
+| Portaria do 1745 | `?x=161&z=-20`, calçada de frente para o parque | entrar, chamar o elevador, subir ao 8º, abrir a porta do 81 e andar no apartamento; o 82, em frente, também abre |
 | Flor da Augusta | Augusta, vão `o1:2`, das 5h30 às 22h | pegar da prateleira, pedir no balcão, pagar |
 | Trapo | Augusta, vão `o1:3`, das 10h às 20h | pegar, provar no espelho (1 a 9), pagar, sair vestido |
 
@@ -34,6 +34,11 @@ casa.solta();                                                          // devolv
 ```
 O sol direto é a `DirectionalLight` do jogo, com a sombra dele. `casa.sombraMudou` avisa quando uma porta andou.
 `casa.gente` é a ficha do morador (idades, tempo na casa, renda, hábitos), para o gerador de pessoas combinar com a sala. Não tem pele, origem nem religião, de propósito.
+
+## Arranjo: nenhum andar com dois iguais
+A semente decide, além de quem mora: o lado do sofá e da TV (o jantar vira junto), a parede da cama e, em casa reformada, a **cozinha aberta para a sala**, com balcão de pedra. `op: { lado: 1 }` rebate o apartamento inteiro, como o do outro lado do corredor; letra, foto e tela continuam no sentido certo (`REB` e `vira` em `js/malha.js`).
+`node ferramentas/arranjos.mjs 24` confere todos: móvel dentro de móvel, porta tapada e cômodo em que não se entra a pé.
+A roupa no chão é do guarda-roupa da Gente, solta em queda no Blender (`ferramentas/larga.py`, depois `junta_largadas.py`) e gravada em `js/largadas.js`, 100 KB.
 
 ## Padaria: `loja.html`
 Panificadora Flor da Augusta dentro da quadra da Obra (vão `o1:2`, emprestado). E pega da prateleira, abre o balcão e paga; Q devolve; N noite. `criaInterior({ tipo: 'padaria', op: { precos, loja } })` devolve `casa.produtos` (o que dá para pegar ou pedir) e `casa.casa.loja` (`porta`, `caixa`, `atendente`, `cameras`, em metros da casa). `casa.tira(produto, n)` esconde as `n` primeiras unidades.

@@ -1,4 +1,14 @@
 # Recados: interiores
+### 28/12 13h00 · PRONTO PARA CONFERIR · apartamentos diferentes no mesmo andar, e roupa de verdade no chão
+Mesmo comando: `node campo/interiores/ligar-interiores.mjs P`. Foto: `campo/interiores/fotos/arranjos.jpg`.
+1. **O 82 abre.** Em frente ao 81: planta rebatida, dois amigos que dividem o aluguel, e a parede da cozinha virou balcão. Carrega depois que o jogador chega ao andar.
+2. **Planta e móveis pela semente:** sofá e TV trocam de parede, a cama troca de lado, a cozinha pode ser aberta e o apartamento inteiro pode vir rebatido. Conferi 96 apartamentos: 38 arranjos de móvel, nenhum móvel dentro de outro, todo cômodo com passagem a pé.
+3. **Roupa no chão:** saiu o papel amassado. São a camiseta, o moletom e o jeans do guarda-roupa da Gente caindo no Blender, e a de cima assenta na de baixo.
+**Limite honesto:** com a mesma época e família parecida, dois apartamentos ainda podem repetir o arranjo; mudam gente, cor e objetos. O quarto do casal jovem e o segundo quarto não mudam de lugar.
+**Para o desempenho:** lá em cima o jogo desenha a cidade inteira mesmo com a pessoa olhando para a parede, uns 4 milhões de triângulos. **PARA LUZ e OBRA:** dá para eu avisar "está no hall, sem janela" e a cidade ser pulada? `__interiores.aqui` já diz onde o jogador está.
+**Não medi na placa.**
+FAZENDO: porteiro e som de porta e elevador.
+
 ### 28/12 11h58 · PRONTO PARA CONFERIR · interiores dentro do jogo: padaria com atendente, Trapo e um prédio com apartamento
 `node campo/interiores/ligar-interiores.mjs P`, por último na receita da v66. Abrir com `?masp=novo&augusta=nova&interior=novo`. Foto: `campo/interiores/fotos/no-jogo.jpg`.
 1. **Flor da Augusta:** atendente no balcão e compra com **F** (pegar, pedir, pagar). Testei café de R$ 24,90 no débito: saldo de 480,00 para 455,10.
