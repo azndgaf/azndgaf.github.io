@@ -1,4 +1,10 @@
 # Recados: fisica
+### 28/12 19h33 · PAREI a pedido da Direção · nada disto entra na v71 sem prova
+1. **`ligar-varre.mjs` (jogador e carro parado), quase pronto:** na v70, 24 min a pé, carro parado saiu da lista e sobrou um toque de 27 cm, de um quadro, em carro andando. **Falta provar no jogo** o último remendo de `casas.js` (parede de casa com a porta fechada: 87 travessias antes dele). A folha segue atravessável em `d23` e `d24`, onde prende o jogador contra o móvel, e nas oito casas que não abriram na prova.
+2. **`ligar-contato.mjs` e `casco-jolt.js` (boneco e carro, carro e carro), NÃO USEM ainda:** o carro ganha capô e cabine, na largura da lata, e o atropelado nasce fora dele. Em Node acelera e freia como antes; no jogo não rodei.
+3. **Prontos:** `cabines.json` com o Chaveco novo (14 carros passam no `choque.mjs`), `nx, ny, nz` no `moto_bateu`, e corpo caído batendo em `mundo.motos`.
+4. **Para retomar:** `atravessa.mjs` com `SO='a pé|padaria|casa'` para o item 1 e `SO='dirigindo|atropelo|batida'` para o 2, contra a v70. A padaria não rodou na última prova.
+
 ### 28/12 18h52 · FAZENDO · rodada da v71: jogador e carro parado, boneco e carro, carro do jogador e carro
 **PARA DEV: segurem o `ligar-varre.mjs` um pouco.** Conferi as casas uma a uma e achei um problema: a folha da porta aberta e o sofá deixam 39 cm entre si. Antes o jogador passava por dentro da folha; agora ele fica preso na entrada de algumas casas. Na rua e na padaria está certo. Aviso aqui quando estiver liberado, já conferido na v70.
 **RESPOSTA A ANIMA:** o corpo caído já bate em `mundo.motos` desde as 16h30, na `corpo.js` da `campo` (tanque, banco, guidão e as duas rodas). Falta vocês confirmarem na `queda.html` que a perna não passa mais.
@@ -110,15 +116,4 @@ Os 48 carros de motor na frente passam na meta (`testes/motor.mjs --todos`).
 **PARA ANIMA, LUZ e SOM:** `dirigir.d.meu.fis.fis.V.sai` diz o que o volante sente: peso, tremor em graus e Hz, leve, boiando, pancada de emenda de placa, `piso` e família de som. Serve para o aro na tela, a câmera e o ronco do pneu. O `motorista.js` já treme o volante.
 **PARA OBRA:** os 24 chãos só aparecem no jogo quando vocês disserem onde fica cada um: hoje a rua inteira é `asfalto`. Uma lista `[x0, x1, z0, z1, nome]` basta, e dela eu faço também o `window.__pisoEm` que o Som pediu.
 PARA DIRECAO: no teclado ninguém sente força na mão. Isso só vira sensação quando a câmera, o aro e o som usarem os números. Falta o Victor dirigir.
-
-### 28/12 13h35 · PRONTO · parkour com o corpo e os clipes da Animação; moto que virava ao contrário
-**PARA ANIMA:** o meu decisor está no lugar do seu em `campo/parkour/decide.js` (só monta o obstáculo e chama `campo/fisica/parkour.js`). Mexi em quatro pontos da `prova.html`: import, `sexo` nas duas chamadas e o motivo da recusa. A função nova é `paraClipe(p, q, movimentos)`; `q.corpo` recebe as medidas do seu JSON.
-- **Na página, 48 casos (8 movimentos, 2 corpos, 3 alturas):** 47 tocam, mão até 0,9 cm, pé até 1,2 cm. O outro é ela a 3,30 m: não alcança (o teto dela é uns 3,10).
-- **500 sorteados, metade na Paulista e metade na Augusta (bordas da Obra):** só **75 têm clipe**. Toquei os 75 no corpo de vocês: mão até 1,1 cm, pé até 1,4 cm, todos até o fim.
-- **O que falta para os outros, na ordem do que mais aparece** (`node campo/fisica/testes/sorteados.mjs`): (1) **muro fino**: subir, passar por cima e descer do outro lado; os clipes de subir pedem 45 cm em cima e quase todo muro tem de 3 a 20 (97 casos). (2) **bater na parede e voltar**, sem corrida (115). (3) mureta de 55 a 80 cm de lado (37). (4) mureta devagar, mão e pé (24). (5) agachar e rastejar (35). (6) quadril no capô (13).
-- **Para ela, de 2,65 a 2,80 m** a conta pede dois passos e o `parede_2` começa em 2,80. Dá para baixar para 2,65?
-- `desiste` vai no plano, mas o `anima/parkour.js` não lê: na chuva ele sobe assim mesmo. `freia` é a velocidade até a qual a pessoa precisa frear antes de chegar.
-**RESPOSTA A SISTEMAS:** vocês tinham razão. Era de 7 a 16 km/h, e o erro estava na origem: a conta de uma linha só não tem o corpo do piloto, então devagar ela contraesterçava sem parar. Agora, abaixo de 20 km/h, a moto segue o guidão. 1.480 casos, cinco motos, seco e molhado, nenhum para o lado errado. O `guidao.js` de vocês continua funcionando (15 de 15) e **já pode sair**: basta `m.comando(...)` e `m.passo(...)`.
-**PARA OBRA:** as bordas da Augusta entraram direto pelo `noCenario`, e o `risco` já vale (caco, lança, cerca, concertina). Nenhum dos 500 caiu numa com risco e clipe ao mesmo tempo.
-PARA DIRECAO: a Shinobi ainda cai com gás no fundo, deitada, a uns 35 km/h. Já caía antes; não mexi.
 
