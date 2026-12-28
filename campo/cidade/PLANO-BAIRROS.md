@@ -20,3 +20,4 @@ A partir da ordem 7 vale reaproveitar peças (janela, porta, ar-condicionado) en
 ## Feito em 28/12
 - Augusta, quadras 2 a 4 (Luís Coelho à Fernando de Albuquerque): `dados/quadra2.json` a `quadra4.json`.
 - Vila Mariana, Rua Professor Frontino Guimarães, primeira rua de casas: `dados/rua-frontino-guimaraes.json`. O mesmo script (`gerador/rua_casas.py`) serve para outra rua trocando o eixo, as folhas e a tabela.
+- Augusta, quadras 5 a 7 (Fernando de Albuquerque à Dona Antônia de Queirós): `dados/quadra5.json` a `quadra7.json`. Com isso a Augusta está em dado da Paulista até lá.

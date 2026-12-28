@@ -4,11 +4,39 @@
  "como_medi": "Fotos de licença livre, só olhadas: nenhuma entra no jogo. Pus o chão da foto em planta (câmera a 1,60 m) e contei. Erro de uns 30%. São duas fotos de 2009, perto de esquina: no meio da quadra deve ter menos tampa, por isso o valor de uso fica no meio da faixa medida.",
  "piso": {
   "paulista": {
-   "tipo": "concreto moldado no local, grafite, liso",
+   "tipo": "concreto moldado no local, cinza médio, liso, sem placa",
    "fonte": [
     "f_par",
+    "f_par2",
     "f_2026"
    ],
+   "alvo": {
+    "piso_dividido_pela_faixa_tatil": [
+     0.45,
+     0.57
+    ],
+    "albedo_do_piso": [
+     0.22,
+     0.31
+    ],
+    "cor_srgb": [
+     "#828282",
+     "#989898"
+    ],
+    "saturacao_max": 0.08,
+    "variacao": 0.12,
+    "faixa_tatil": {
+     "cor": "cinza muito claro, quase branco; nunca amarelo",
+     "albedo": [
+      0.45,
+      0.55
+     ],
+     "larg": 0.4
+    },
+    "junta": "serrada, fina, a cada uns 4 m; não é placa de 1 m"
+   },
+   "como_ler_o_alvo": "renderize ao sol, passe para luz linear, divida o piso pela faixa: a razão não depende da exposição. variacao = (p90 - p10) / mediana num pedaço limpo de sol. O albedo supõe faixa de concreto branco entre 0,45 e 0,55.",
+   "corrige": "eu tinha escrito grafite, que sugere quase preto. Pela medida é cinza médio; parece escuro porque a faixa ao lado é clara",
    "nota": "é assim desde a reforma de 2008. Mosaico português preto e branco é a Paulista de antes: não usar"
   },
   "augusta": {
@@ -154,7 +182,7 @@
       10,
       0.4
      ],
-     "nota": "claro sobre concreto grafite; é o desenho mais forte do chão. Alerta (bolinha) onde muda de direção"
+     "nota": "claro sobre concreto cinza médio; é o desenho mais forte do chão. Alerta (bolinha) onde muda de direção"
     },
     {
      "tipo": "poste",
@@ -482,7 +510,7 @@
       10,
       0.4
      ],
-     "nota": "claro sobre concreto grafite; é o desenho mais forte do chão. Alerta (bolinha) onde muda de direção"
+     "nota": "claro sobre concreto cinza médio; é o desenho mais forte do chão. Alerta (bolinha) onde muda de direção"
     },
     {
      "tipo": "poste",

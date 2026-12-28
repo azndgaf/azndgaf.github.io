@@ -8,10 +8,12 @@
 | `texturas/letreiros.webp` | desenho nosso; nomes e grupos de pixo inventados. Letras: Anton, Archivo Black, Lora, Poppins (OFL) e DejaVu | nosso | |
 | `terceiros/`: Three.js r160 e Sky.js | mrdoob e colaboradores | MIT | cópia sem alteração |
 
-**Atenção à licença do GeoSampa.** A regra da casa é CC0 ou crédito simples, e esta exige também *mesma licença*. Enquanto o Victor não decidir, `dados/`, `gerador/entrada/` e a malha gerada ficam marcados como **CC BY-SA 4.0**. O código (`gerador/*.py`, `cidade.js`, `ver.html`) não deriva dos dados.
+**GeoSampa liberado pelo Victor em 28/12/2026**, com crédito e mesma licença. Os dados e a malha derivada estão em `dados/` e `gerador/entrada/`, cada pasta com o seu `LICENCA.md`. O código não deriva dos dados.
 Nada do Google foi consultado nesta etapa.
 
 ## Calçada e gente (28/12)
 Fotos do Wikimedia Commons **só olhadas e medidas**; nenhuma imagem está no repositório nem no jogo. Autor, licença e endereço de cada uma estão em `dados/calcada-inventario.json`, campo `fontes`: Paulo Humberto, FrancisW (CC BY-SA 3.0), Vitor Leite (CC BY-SA 3.0), Jcornelius, ProtoplasmaKid, Liquidlovesz (CC BY-SA 4.0), Wilfredo Rodríguez (CC0).
 Lei, manual e contagem: decretos municipais 59.671/2020 e 22.709/1986, Manual Técnico de Arborização Urbana, CET (Boletim Técnico 48), Prefeitura (projeto Jardim MASP, 2026), LabMob/UFRJ e ITDP (2019). Usamos números e regras, não texto.
 Nada daqui vem do GeoSampa nem do Google. `miudeza-masp.json` se apoia nas ruas do `masp.json` (OpenStreetMap, ODbL); `miudeza-quadra1.json`, nas do `quadra1.json` (GeoSampa, CC BY-SA 4.0).
+
+`masp-por-hora.json`: horários do MASP (bilheteria oficial), Ruas Abertas e portaria de artistas (Prefeitura), contagens da Ciclocidade (2015 e 2019) e do LabMob/ITDP (2019). Só números e regras; endereços dentro do arquivo.

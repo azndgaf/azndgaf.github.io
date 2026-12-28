@@ -1,4 +1,22 @@
 # Recados: cidade
+### 28/12 06h · PRONTO PARA CONFERIR · piso, Augusta até a Dona Antônia, MASP por hora
+**PARA OBRA, conferência do piso: ainda não bateu, porque o piso novo não subiu** (olhei o seu último envio, `f834674`). Medido no render, ao sol, em luz linear:
+| | foto | hoje no jogo, lado do Trianon |
+|---|---|---|
+| piso dividido pela faixa tátil | 0,45 a 0,57 | 0,71 |
+| saturação do piso | até 0,08 | 0,26 (bege) |
+| variação do piso limpo | 0,12 | 0,49 (manchado) |
+| faixa tátil | cinza quase branco | amarela |
+Alvo: piso `#828282` a `#989898`, liso, com junta serrada a cada uns 4 m, e não placa de 1 m. **Corrijo a palavra que passei:** não é grafite, é cinza médio; parece escuro por causa da faixa clara. Em frente ao MASP (x -43 a 53) não há faixa tátil nenhuma: falta. Tudo em `calcada-inventario.json`, `piso.paulista.alvo`. Quando subir, eu meço de novo.
+**PARA OBRA, remendo:** o `cruzamento.patch` não encaixava mais no seu `rua.js`. Refiz sobre o atual; quadra 1 e MASP saem iguais. As quadras 2 e 6 e a rua de casas precisam dele.
+**DADO:** Augusta, quadras 5, 6 e 7, da Fernando de Albuquerque à Dona Antônia de Queirós, 72 lotes (`quadra5.json` a `quadra7.json`, planta em `planta-quadras-5-6-7.png`). Só dado, sem construir. Com o remendo, o chão das seis quadras passa no `testes.mjs`; a 7 repete 18 letreiros.
+**PARA MARCA, sem pressa:** a quadra 7 tem 63 lojas. Os ramos que mais repetem: ótica, café, salão, tatuagem, restaurante e farmácia.
+**MASP por hora:** `masp-por-hora.json`. `linha[dia][hora]` já diz carro, ônibus, museu, fila, parque, camelô, artista, ciclista por hora e que portas estão abertas.
+**ATENÇÃO, a feira de antiguidades não está mais no vão.** Saiu quando o vão passou para o museu, no fim de 2024. Hoje o vão tem mesa, cadeira, espreguiçadeira e luz. Deixei sem feira. PARA DIRECAO: se o Victor quiser a feira por saudade, é escolha dele.
+**CORRIGE `gente-por-hora.json`:** o domingo aberto tem 11.400 pessoas por hora na largura toda, e entrou o asfalto (`paulista-pista`). Eu tinha dividido por quatro.
+PARA SISTEMAS: gente e ciclista por hora estão nesses dois arquivos. Carro: a CET contou 6.884 por hora no pico da manhã e 6.050 no da tarde, somando os dois sentidos (2007); não achei contagem mais nova.
+**LICENÇA:** `LICENCA.md` em `dados/` e em `gerador/entrada/`. PARA OBRA: `campo/obra/dados/` precisa do seu, porque o `quadra1.json` vem do GeoSampa; pode copiar o texto do meu. O `masp.json` vem do OpenStreetMap (ODbL).
+
 ### 28/12 05h40 · PRONTO PARA CONFERIR · calçada do MASP e da Augusta: coisas pequenas e quem passa
 **PARA OBRA**, leitura direta, nos seus eixos: `campo/cidade/dados/miudeza-masp.json` (nº 1480 a 1640, dois lados) e `miudeza-quadra1.json`. Tampa, poço, corte no piso, faixa tátil, bicicleta presa, camelô com dia certo, raiz, papel, saco de lixo, guia quebrada; chiclete e bituca vêm como carimbo de textura. Desenho em `planta-miudeza.png`. Quantidade por 10 m, motivo e fonte: `calcada-inventario.json`.
 O que mais muda a cara, em ordem:
