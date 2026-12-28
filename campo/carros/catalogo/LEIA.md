@@ -57,7 +57,7 @@
 | 13 | Myownnight 421 | 2014 | 1 | 423.966 | medido |
 | 14 | Méquetrèfe Chinelo | 2010 | 2 | 209.092 | medido |
 | 15 | Doppelgänger Fofoca | 1974 | 3 | 680.061 | estimado |
-| 16 | Doppelgänger Trambolho | 1995 | 2 | 383.549 | medido |
+| 16 | Doppelgänger Trambolho | 1995 | 2 | 383.549 | estimado |
 | 17 | Doppelgänger Taguatinga | 1977 | 3 | 239.441 | medido |
 | 18 | Kaassouffle Chaveco | 1990 | 3 | 189.939 | medido |
 | 19 | Kaassouffle Tarumã | 1989 | 3 | 354.090 | medido |
@@ -89,6 +89,6 @@
 | 45 | Doppelgänger Chalana | 2020 | 2 | 397.533 | estimado |
 | 46 | Doppelgänger Carreto | 2021 | 2 | fora da lista | estimado |
 | 47 | Méquetrèfe Recreio | 2019 | 2 | 64.044 | estimado |
-| 48 | Missô Espigão | 1999 | 5 | fora da lista | medido |
+| 48 | Missô Espigão | 1999 | 5 | fora da lista | estimado |
 | 49 | Überpreis 48X | 2003 | 4 | fora da lista | medido |
 | 50 | Kaassouffle Turmalina Seis Bocas | 1979 | 5 | fora da lista | estimado |

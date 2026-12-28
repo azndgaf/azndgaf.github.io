@@ -42,9 +42,9 @@ Cada montadora e cada modelo foi comparado, palavra inteira, com os 11.530 pares
 | Druida | 0 |  |
 | Balada | 0 |  |
 | Cadê | 0 |  |
-| Raposão | a conferir | Entrou em 28/12/2026 no lugar de Fuchs (marca real de lubrificante e de roda), por decisão do Victor. |
+| Raposão | 0 | Entrou em 28/12/2026 no lugar de Fuchs (marca real de lubrificante e de roda), por decisão do Victor. |
 | Bijuteria | 0 |  |
-| 421 | a conferir | Entrou em 28/12/2026 no lugar de 420 (BMW 420i, quadriciclo Honda TRX 420), por decisão do Victor. |
+| 421 | 0 | Entrou em 28/12/2026 no lugar de 420 (BMW 420i, quadriciclo Honda TRX 420), por decisão do Victor. |
 | Chinelo | 0 |  |
 | Fofoca | 0 |  |
 | Trambolho | 0 |  |

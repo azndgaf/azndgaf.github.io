@@ -2217,7 +2217,10 @@
     "cx"
    ]
   },
-  "checagem_nome": {"iguais_encontrados": null, "exemplos": [], "nota": "421 ainda não conferido nas bases que o catálogo usa"},
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "exemplos": []
+  },
   "fontes": [
    "https://guiacarros.com.br/ficha-carro/hyundai-hb20-comfort-style-10-2014",
    "https://heycar.com.br/ficha-tecnica/ficha-tecnica-completa-do-hyundai-hb20-comfort-1-0-2014",
@@ -2620,7 +2623,7 @@
   "motor": "1.6 boxer a ar, traseiro, 4 cil.",
   "cv": 58,
   "tracao": "traseira",
-  "zero_a_cem": 40.4,
+  "zero_a_cem": 25.0,
   "final_kmh": 112,
   "cores": [
    {"nome": "Branco chapado", "hex": "#E8E6DE"},
@@ -2721,6 +2724,7 @@
    "tem_estimativa": true,
    "campos": [
     "balanco_diant",
+    "zero_a_cem",
     "balanco_tras",
     "silhueta",
     "limites_mm de frente e traseira",
@@ -2748,7 +2752,8 @@
   "marchas": 4,
   "abs": false,
   "cx": 0.45,
-  "fonte": "medido",
+  "fonte": "estimado",
+  "observacao": "A ficha consultada traz 40,4 s de 0 a 100 e 112 km/h. Os 40,4 s não fecham com 58 cv, segundo a conta da física; uso 25 s, estimado, sem fonte própria.",
   "peso_no_transito": 0.01102
  },
  {
@@ -8143,7 +8148,7 @@
   "motor": "2.6 biturbo longitudinal, 6 cil. em linha",
   "cv": 280,
   "tracao": "integral",
-  "zero_a_cem": 4.9,
+  "zero_a_cem": 5.4,
   "final_kmh": 249,
   "cores": [
    {"nome": "Azul neon apagado", "hex": "#27489B"},
@@ -8242,6 +8247,7 @@
   "estimado": {
    "tem_estimativa": true,
    "campos": [
+    "zero_a_cem",
     "balanco_diant",
     "balanco_tras",
     "silhueta",
@@ -8268,8 +8274,8 @@
   "marchas": 6,
   "abs": true,
   "cx": 0.34,
-  "fonte": "medido",
-  "observacao": "Potência declarada na época; não verificada.",
+  "fonte": "estimado",
+  "observacao": "Potência declarada na época. A ficha traz 4,9 s de 0 a 100, que não fecha com 280 cv; uso 5,4 s, estimado.",
   "peso_no_transito": 0.0
  },
  {
@@ -8475,7 +8481,7 @@
   "motor": "4.1 longitudinal, 6 cil. em linha, três carburadores duplos, preparado",
   "cv": 250,
   "tracao": "traseira",
-  "zero_a_cem": 7.2,
+  "zero_a_cem": 6.3,
   "final_kmh": 205,
   "cores": [
    {"nome": "Laranja dendê", "hex": "#C8531A"},
