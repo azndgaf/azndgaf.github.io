@@ -229,3 +229,43 @@ const p = decide(C, { x, y, z, rumo, v, altura: 1.75, folego: 1, sola: 'tenis', 
 - **`p.quadril`** e `quadrilEm(p, t)`: a curva da bacia. **`p.trava`**: até aí dá para desistir. **`p.saida`**: `x, y, z, v, rumo`. **`p.queda`**: tipo, lesão e se o pé escorrega na chegada.
 - A cada quadro, com carro: `if (!atualiza(p, C, t))` desiste ou solta.
 - **Para a Animação:** `paraAnima(p, q)` devolve o objeto de `campo/parkour/FORMATO.md`. É esse o formato combinado; o plano inteiro vai junto em `inteiro`.
+
+## Sintomas de peça quebrada: `sintomas.js`
+A **regra é do Dano** (`mecanica.js`): ele diz quanto cada peça perdeu. Aqui é só o que se sente ao dirigir. O `carro.js` chama sozinho quando `carro.dano` é o `efeito` do Dano; o `ligar-fisica.mjs` põe `efeito.est = mecanica.est` no `poeDano`.
+
+| Vem do Dano | O que o carro faz |
+|---|---|
+| `efeito.torque` | perde força |
+| `est.motor` abaixo de 0,5 | um cilindro morto: soluço no ritmo do giro (abaixo de 0,2, dois). A média de força não muda, quem tira é o `torque` |
+| `est.cambio` abaixo de 0,85 / 0,7 / 0,4 | troca lenta / uma marcha arranha e não entra / duas. `efeito.marchas` limita a mais alta |
+| `efeito.puxa`, `est.toe` | puxa de lado, volante fora do centro |
+| `est.cambagem`, `est.susp`, `est.roda` | aro torto: a carga da roda sobe e desce a cada volta, volante e carro tremem |
+| `efeito.altura` | canto arriado (mola). `est.susp` também tira amortecedor |
+| `est.folga` | o volante anda e a roda não |
+| `efeito.freio[i]` | freia menos daquele lado e puxa; disco torto pulsa |
+| `efeito.arrasto[i]` | pneu ou lata pegando, segura o carro |
+| `efeito.apagado`, `eletrica` abaixo de 0,5 | direção pesada devagar; sem motor o pedal endurece depois de umas três pisadas |
+
+O Dano pode mandar direto, e aí eu não deduzo: `efeito.cilindrosMortos`, `marchasRuins: [3]`, `discoTorto[4]`, `direcaoPesada` 0 a 1, `travada[4]`.
+**Para Som, Animação e painel**, `carro.S.sai`: `tremeVolante` (graus) e `hzVolante`, `treme` (m/s²) e `hz`, `cilindros`, `folga`, `pesada`, `pedalDuro`, `freioPuxa`. Eventos em `carro.eventos`: `{ tipo: 'arranhou', marcha }` no manual, `'patinou'` no automático. `carro.S` é `null` em carro sem dano.
+Cada pancada em `casca.golpes` leva agora `energia` em joules. A ficha tem `cilindros` e `direcaoAssistida`.
+
+## Corpo de quem dirige: `motorista.js`
+```js
+const m = new Motorista({ jeito: 'duas', cinto: true, airbag: false, semente: 3 });   // jeito: duas, umdedo, janela, curvado
+const s = m.doCarro(dt, carro);                    // carro da Física
+const s = m.passo(dt, { vx, vy, vz, yaw });        // trânsito simples
+```
+Graus: `lado` (+ direita), `frente` (+ para a frente), `cabLado`, `cabFrente` (relativos ao tronco), `olha`; `cima` em metros. `volante` em graus; `maoE` e `maoD` = ângulo da mão no aro (`null` = fora do volante); `trocaMao` 1 a 0; `maoMarcha`, `embreagem`, `acelerador`, `freio`, `cinto` de 0 a 1; `airbag`, `largou`, `g`.
+
+## Chãos da cidade: `pisos.js`
+24 nomes que valem em `ter.zona(x0, x1, z0, z1, nome)`, em `laje(..., { piso: nome })` e no `atrito(nome, molhado, sola)` do parkour. `CHAOS[nome].som` dá a família de som. `sujo('asfalto_velho', 'oleo', .7)` devolve o nome de um chão com camada: `oleo`, `folha`, `terra`, `areia`, `borracha`, `lixo`, `sabao`.
+
+## Ar da rua: `ar.js`
+```js
+const ar = new Ar({ media: 2, dir: 0, tetoEm: (x, z) => alturaDoTetoOuNull });
+ar.carro(id, x, z, yaw, v, { len, larg, alt, CdA }); ar.passo(dt);     // por quadro, cada carro perto
+ar.em(x, y, z, out);                                                    // [vx, vy, vz, rasgo]
+const f = ar.fogo(x, y, z, kW, diametro); f.kW = 3000; ar.apaga(f);
+```
+`rasgo` (m/s) é o quanto a fumaça se desmancha ali: use para mexer o ruído. Para o shader: `ar.paraShader(camX, camZ, float32de32)` e `GLSL` (`arDoCarro`), só com a esteira em linha reta. Também: `alturaChama`, `pluma`, `jatoTeto`, `empuxo`, `esfria`.

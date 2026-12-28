@@ -340,3 +340,59 @@ Três pontos (z 70, 110 e 150), subindo, descendo e atravessado. Freio de mão p
 - 500 obstáculos sorteados das caixas de colisão da v66: nenhuma mão no vazio, ninguém termina dentro de algo. 310 são prédio alto demais. O jogo não guarda material nas caixas: tudo foi testado como reboco.
 - Quadril: maior mudança num quadro de 0,78 m/s, no pé batendo no chão depois de cair da parede. Os movimentos que dão certo ficam perto de 0,55. O limite do projeto é 0,5.
 - Cabelo e roupa no movimento de parkour: ponta do cabelo da Marina sobe até 24,6 cm no passo na parede e 7,8 na descida; barra até 3,8 cm; sobra de 0 a 15 mm depois de 1,3 s. **Falha aberta:** 30 e 144 quadros por segundo divergem em três mechas, desde o cabelo novo das 11h02.
+
+## Peça quebrada ao dirigir (`testes/sintomas.mjs`)
+Chaveco, asfalto seco. Carro inteiro anda igual ao de antes, sem 1 mm de diferença em 6 s.
+- carro inteiro igual: 0.0e+0 m de diferença em 6 s
+- puxa de lado: 10.3 m fora da linha em 4 s a 50 km/h, sem mexer no volante
+- perde força: 0 a 60 em 5.5 s inteiro, 10.1 s com 55% da força
+- cilindro morto só dá soluço (a força quem tira é o Dano): 5.6 s sem o torque do Dano
+- soluço no ritmo do giro: força de 62% a 112%, banco treme 0.42 m/s² a 33 Hz
+- freio de um lado só puxa: 18.6 m inteiro; 29.5 m e 7.0 m de lado sem a dianteira direita
+- freio fraco: 33.3 m
+- sem motor o pedal endurece: 42% da ajuda depois de várias pisadas
+- perdeu marcha: não passa da 2ª, 67 km/h
+- marcha que não entra: 3ª arranha (9x), usou 1, 2, 4; 65 km/h em 30 s
+- roda torta sacode: carga na roda balança 927 N contra 10; volante treme 6.9° a 10 Hz
+- folga na direção: volante a 10% e o carro segue reto
+- mola quebrada arria o canto: 3.9 cm mais baixo
+
+Tamanho dos sintomas (aro torto por grau, folga, vácuo do freio, limiares do câmbio): **estimado**, não achei medida. Cilindro que morre uma vez a cada duas voltas do motor é da mecânica do quatro tempos.
+
+## Chãos (`testes/cidade.mjs`)
+Freada do Chaveco de 50 km/h, piloto que dosa, em metros; pé com tênis.
+
+| Chão | seco | molhado | pé seco | pé molhado | origem |
+|---|---|---|---|---|---|
+| asfalto_novo | 14.6 | 21.0 | 0.84 | 0.70 | derivado |
+| asfalto_velho | 15.1 | 19.7 | 0.84 | 0.72 | derivado |
+| asfalto_remendo | 15.1 | 20.8 | 0.81 | 0.67 | estimado |
+| asfalto_recape | 14.6 | 20.5 | 0.81 | 0.70 | estimado |
+| asfalto_jacare | 15.9 | 21.0 | 0.81 | 0.67 | estimado |
+| concreto_onibus | 14.9 | 19.4 | 0.79 | 0.70 | derivado |
+| faixa_pintada | 16.4 | 31.5 | 0.72 | 0.39 | estimado |
+| tampa_ferro | 20.9 | 51.8 | 0.67 | 0.35 | estimado |
+| mosaico | 19.1 | 34.2 | 0.70 | 0.37 | estimado |
+| ladrilho_paulista | 17.3 | 30.0 | 0.77 | 0.46 | estimado |
+| cimento_liso | 16.6 | 30.1 | 0.74 | 0.42 | derivado |
+| intertravado | 17.1 | 22.9 | 0.79 | 0.63 | estimado |
+| placa_concreto | 16.7 | 23.7 | 0.77 | 0.60 | derivado |
+| granito | 18.2 | 42.0 | 0.67 | 0.28 | estimado |
+| caco_ceramica | 19.0 | 42.0 | 0.70 | 0.30 | estimado |
+| miracema | 17.8 | 26.0 | 0.79 | 0.56 | estimado |
+| tatil | 18.5 | 30.1 | 0.77 | 0.49 | estimado |
+| cimento_cru | 16.3 | 22.2 | 0.81 | 0.67 | estimado |
+| paralelepipedo | 18.3 | 28.0 | 0.72 | 0.46 | medido |
+| terra_batida | 19.1 | 26.4 | 0.67 | 0.44 | derivado |
+| grama_pisada | 22.2 | 39.6 | 0.63 | 0.37 | derivado |
+| piso_posto | 16.0 | 28.1 | 0.72 | 0.42 | estimado |
+| piso_garagem | 17.4 | 38.1 | 0.70 | 0.30 | estimado |
+| piso_feira | 15.5 | 25.1 | 0.70 | 0.39 | estimado |
+
+Medido: paralelepípedo seco, pico de 0,53 a 0,85 a uns 40 km/h (BASt F117, https://opus4.hbz-nrw.de/opus45-bast/files/1820/F117_25.pdf); uso 0,75. **A maior parte da tabela é estimativa** encaixada entre os poucos valores medidos; óleo, folha e lixo também.
+
+## Corpo do motorista
+Ressonâncias: tronco de lado perto de 1 Hz e corpo todo na vertical perto de 5,5 Hz (Wu, Southampton, https://eprints.soton.ac.uk/447187/1/Jun_Wu_PhD_Dynamics_Group_20200615.pdf); rolagem de 0,7 a 1,5 Hz (Lin 2020, https://doaj.org/article/6d0cd261d69a42aa8fef0e545355f24a). Uso 1,05 e 5,0 Hz. **Estimado:** quantos graus o corpo pende por g (11 de lado, 8,5 à frente), as mãos, o olhar e a relação de direção 16:1. O cinto trava com 0,45 g, valor da norma UN R16 que não reabri. Na batida é uma mola com limite, para desenhar, não serve para lesão.
+
+## Ar atrás do carro e fogo
+Esteira: velocidade cai com a distância elevada a -2/3 (Howell 2011, https://saemobilus.sae.org/content/2011-01-0178). O tamanho sai do arrasto do carro: a conta devolve CdA 0,72 a 2, 10 e 30 m. A 50 km/h: 6,7 m/s a 0,5 m, 2,4 a 5 m e 1,4 a 20 m. Num ensaio de túnel em escala, com carros em fila, a queda foi de 40%, 20% e 10% a 3,1, 9,3 e 15,5 alturas (PolyU, https://theses.lib.polyu.edu.hk/bitstream/200/7213/1/b26526682.pdf); a minha dá perto de 20%, 14% e 11%: **fraca de perto, certa de longe**. A bolha colada na traseira, o giro e o `rasgo` são estimados. Chama (Heskestad), pluma (McCaffrey) e teto (Alpert) são fórmulas de engenharia de incêndio que escrevi sem reabrir os artigos: 5 MW dão 5,1 m de chama, dentro dos 4 a 5 m do pedido por pouco. Não é simulação de fluido: carro não faz sombra de vento em outro.

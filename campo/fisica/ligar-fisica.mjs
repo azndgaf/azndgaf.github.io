@@ -13,7 +13,7 @@ if (le('assets/carros/carros.json') === null) falta.push('assets/carros/carros.j
 const V = (le('js/dirigir.js').match(/shared\.js\?v=(\d+)/) || [])[1]; if (!V) falta.push('js/dirigir.js: número da versão nos imports (shared.js?v=NN)');
 
 // ---- 1) módulos: a raiz é o que o jogo chama ou vai chamar; o resto vem pelos imports
-const modulos = new Set(), junta = (n) => { if (modulos.has(n)) return; modulos.add(n); for (const m of fs.readFileSync(path.join(AQUI, n + '.js'), 'utf8').matchAll(/from '\.\/([\w-]+)\.js'/g)) junta(m[1]); }; ['ponte-jolt', 'corpo', 'moto', 'entrega', 'parkour', 'pronto', 'masp'].forEach(junta);
+const modulos = new Set(), junta = (n) => { if (modulos.has(n)) return; modulos.add(n); for (const m of fs.readFileSync(path.join(AQUI, n + '.js'), 'utf8').matchAll(/from '\.\/([\w-]+)\.js'/g)) junta(m[1]); }; ['ponte-jolt', 'corpo', 'moto', 'entrega', 'parkour', 'pronto', 'masp', 'sintomas', 'motorista', 'ar', 'pisos'].forEach(junta);
 const doJogo = (s) => s.replace(/(['"])\.\/f_([\w-]+)\.js(?:\?v=\d+)?\1/g, "'./$2.js'"), paraJogo = (s) => s.replace(/from '\.\/([\w-]+)\.js'/g, (_, m) => `from './f_${m}.js?v=${V}'`);
 const git = (...a) => { try { return execFileSync('git', ['-C', AQUI, ...a], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 for (const m of modulos){ const f = `js/f_${m}.js`, novo = paraJogo(fs.readFileSync(path.join(AQUI, m + '.js'), 'utf8')), velho = le(f); if (velho === novo) continue;
@@ -42,6 +42,8 @@ function groundH0(x, z){
 troca('js/main.js', 'começo da cena (makeAtmosphere)', '__maspFisica', /^const atmos = makeAtmosphere\(/m, (m) => `// física do MASP novo (campo/fisica/masp.js): só quando o MASP novo está ligado
 if (window.__limpou){ const [F, S] = await Promise.all([import('./f_masp.js?v=${V}'), import('./shared.js?v=${V}')]); S.boxes.push(...F.caixasDoMasp([])); S.ligaAltura(F.alturaMasp); window.__maspFisica = F; }
 ` + m);
+// sintomas.js lê também o estado de cada peça (roda torta, câmbio, folga), não só o efeito somado
+troca('js/dirigir.js', 'estado das peças para a física (poeDano)', 'ef.est = d.c.mec.est', 'const poeDano = (d, ef) => { ', (m) => m + 'if (d.c.mec) ef.est = d.c.mec.est; ');
 troca('js/dirigir.js', 'chão do carro (troncos, em monta())', '__maspFisica', /^    for \(const t of trees\) mundo\.cilindro\(/m, (m) => `    if (window.__maspFisica && mundo.fis) window.__maspFisica.poeMasp(mundo.fis.ter);      // rampas e esquinas redondas do MASP novo\n` + m);
 
 // ---- 4) física de sempre (veiculo.js): a roda procurava chão também em cima de outro carro. Na batida ela "pisava" no capô e a suspensão erguia o carro, que ficava parado de bico no ar. Camada 3: só enxerga o que é parado

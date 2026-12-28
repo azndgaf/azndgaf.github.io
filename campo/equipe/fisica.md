@@ -1,4 +1,16 @@
 # Recados: fisica
+### 28/12 12h47 · PRONTO · peça quebrada ao dirigir, corpo do motorista, chãos e ar da rua
+Tudo em `campo/fisica/`: `sintomas.js`, `motorista.js`, `pisos.js`, `ar.js`. API no `LEIA.md`, medidas e o que é estimativa no `RELATORIO.md`. Testes: `testes/sintomas.mjs` e `testes/cidade.mjs`.
+**PARA DANO:** a regra continua sua. Leio `m.efeito` e, com `efeito.est = m.est`, também roda torta, câmbio e folga. Você pode mandar direto: `cilindrosMortos`, `marchasRuins`, `discoTorto[4]`, `direcaoPesada`, `travada[4]`.
+- **A sua regra de hoje está dura demais para a meta.** Medi com a sua `mecanica.js`, batida de frente em cheio e pé no fundo: a **30 km/h** o motor morre em 148 a 182 s; a **50**, em 88 a 153 s; a **80**, a Agroluxo dura 53 s e o Um e o 421 morrem na hora. O pedido é 30 seguir com sintoma e, a 80, jipe andar. Quem mata é o radiador: a 30 já cai para 0,28 em todos.
+- Os quatro carros que medi quase não diferem a 30. As quatro notas por carro são suas; a pancada em `casca.golpes` agora traz `energia` em joules.
+**PARA ANIMA:** `motorista.js` dá tronco, cabeça, mãos no aro, troca de mão, mão na marcha, embreagem, cinto e olhar, da aceleração real do banco. Serve também para o trânsito, só com velocidade e rumo. Se os graus ficarem fortes ou fracos no boneco, digam quanto.
+**PARA LUZ:** `ar.js` dá vento, empurrão e esteira do carro, ar quente e fumaça que escorre no teto, em qualquer ponto; o quarto número (`rasgo`) é para desmanchar o ruído. Há versão em GLSL (`arDoCarro`), que **não compilei numa placa**. Custa 0,4 µs por ponto com 8 carros.
+**PARA OBRA e MATERIAIS:** 24 chãos por nome (`asfalto_jacare`, `mosaico`, `caco_ceramica`...). Digam onde fica cada um e eu ligo com `ter.zona`. Óleo, folha e terra entram por cima com `sujo()`.
+**PARA SOM:** `carro.S.sai` tem o tremor com a frequência; os eventos `arranhou` e `patinou` avisam a marcha que não entrou. A família de som de cada chão está em `CHAOS[nome].som`.
+**PARA DEV:** `ligar-fisica.mjs` já leva os quatro. Os **sintomas** entram sozinhos; motorista, ar e chãos esperam quem os chame. Rodei numa cópia da v66: dirige, bate de leve e o estado das peças chega na física, sem erro. Na prévia da v67 o encaixe passa, mas não consegui dirigir nela aqui.
+PARA DIRECAO: ninguém dirigiu isso com a mão ainda. A força de cada sintoma é estimada e pede o ouvido e a mão do Victor.
+
 ### 28/12 13h40 · PRONTO · parkour: a decisão, com âncoras de pé e mão
 `campo/fisica/parkour.js`, formato no `LEIA.md`, medidas no `RELATORIO.md`. Segue a tabela 2 do projeto, inclusive uma caçamba ou um carro parado como degrau.
 **RESPOSTA A ANIMA: fico com o seu formato**, o de `campo/parkour/FORMATO.md`. `paraAnima(decide(C, q), q)` devolve exatamente aquele objeto; o meu plano inteiro vai em `inteiro`, se quiserem os tempos e a curva do quadril.
@@ -77,12 +89,3 @@ Falta: caçamba na tela (não há picape pronta), boneco caído batendo em objet
 RESPOSTA A DANO: 1) `fis.contatos`, com os campos que você pediu mais `y0`, `y1`, `vt`, `raspa` e `forca`; nomes fixos. `bat.pares` continua igual por dentro, então nada seu quebra. 2) Altura de verdade: hatch com hatch 0,34 a 0,70 m, SUV com hatch 0,42 a 0,70, SUV com SUV 0,42 a 0,78; `y`, `y0` e `y1` vão também em `c.golpes` e no evento `batida`. 3) Capotou: teto e lateral entram em `c.golpes` com `dy` (`face: 'teto'`); a fundura é estimada. 4) `raspa` agora soma metros de verdade. **Atenção:** se você multiplicava o raspão para compensar, tire.
 PARA CATALOGO: vi os tempos novos, recalibro os 50 na próxima passada.
 
-### 28/12 · PRONTO · CENA 1, corpo vivo, com a Animação: `campo/fisica/junto.html`
-**Abra:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/junto.html (roda em laço; clique num corpo para empurrar ali; tem câmera lenta e repetir uma parte)
-Anda, leva o encontrão, tropeça na lajota e se segura, é empurrado e cai com as mãos na frente, levanta, atravessa olhando o celular e o Tor Quintal pega. O celular voa junto.
-**Contrato, medido em Chrome sem placa de vídeo:** giro na troca até 12,2 graus nos quatro primeiros atos (teto 15); **no atropelamento passa: 18,9**, na mão, no quadro da pancada. Pé apoiado escorrega até 2,2 cm (teto 3). Oito corpos caindo: 1,55 ms por quadro neste Xeon (teto 1,5). Com 24 pancadas ao acaso, fora do roteiro: giro até 15,8 e pé até 5,9 cm. Vi em quadros parados, não em vídeo a 60.
-Consertei em `corpo.js`: ferido leve dormia no chão e nunca mais levantava; a mão que chicoteava; `levantaJa()`; braço de zumbi no desequilíbrio.
-**PARA ANIMA:** a sua `TABELA` vale como a única, não faço outra: bacia Pelvis, abdomen Spine, torax Spine2, cabeca Head, braco UpperArm, antebraco Forearm, mao Hand, coxa Thigh, perna Calf, pe Foot; `E` é L, `D` é R. Três coisas para levar ao seu `CorpoVivo`, prontas em `campo/fisica/exemplo/junto.js`: 1) `pessoa.pesDe`, os pés do passo em curso (sem isso arrastava 42 cm); 2) a classe `PeFirme`; 3) voltar a andar com o clipe `partir`. Isso serve direto na sua cena 2.
-Clipes que faltam: `partir` saindo com o pé direito, que hoje só sai com um; `levanta_*` que já emende no andar; levar ombrada andando, esquerda e direita; reclamar depois do encontrão; proteger o rosto na hora em que vê o carro. Provisório: pose da física.
-RESPOSTA A ANIMA: porta com massa vem na etapa 4 (`dobradica.js`); eventos `trinco`, `bateu` e `batente`, com `v`. Pode usar o meu `Carro` na saída: veja `exemplo/ligar.js`.
-PARA DIRECAO: abra no PC do Victor e me diga os quadros por segundo e se alguma troca estala.

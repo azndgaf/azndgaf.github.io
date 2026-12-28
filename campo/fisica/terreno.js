@@ -1,5 +1,5 @@
 // O chão que a roda e o pé sentem: altura, tipo de piso, água, guia com quina. Sem malha: lajes, zonas e poças em grade.
-import { ruido, lim } from './nucleo.js';
+import { ruido, lim } from './nucleo.js'; import { PNEU, TABELAS } from './pisos.js';
 // PISOS. pico e desliza = coeficientes de atrito de referência com pneu de classe 1,0; kx e ky = escorregamento e deriva (tangente) no pico;
 // rola = resistência de rolagem; rugo = altura da irregularidade (m) e onda (m); vel = quanto a aderência cai por m/s. Fontes e o que é estimativa: RELATORIO.md
 export const PISOS = {
@@ -13,6 +13,7 @@ export const PISOS = {
   grama:          { seco: { pico: .55, desl: .45, kx: .15, ky: .18 }, molhado: { pico: .32, desl: .24, kx: .12, ky: .15 }, rola: .07, rugo: .008, onda: 1 },
   metal:          { seco: { pico: .65, desl: .50, kx: .09, ky: .12 }, molhado: { pico: .28, desl: .18, kx: .06, ky: .09 }, rola: .013, rugo: .002, onda: 1 },
 };
+for (const n in PNEU) PISOS[n] ??= PNEU[n]; TABELAS.pneu.push(PISOS);                   // os chãos da cidade (pisos.js)
 // quanto o rebaixo desce neste ponto, de 0 a 1. Mesma forma do chão da Obra (campo/obra/js/rua.js)
 const ss = (a, b, x) => { const t = x < a ? 0 : x > b ? 1 : (x - a) / (b - a); return t * t * (3 - 2 * t); };
 function desce(r, x, z){ const dx = x - r.x, dz = z - r.z, u = Math.abs(dx * r.tx + dz * r.tz), w = dx * r.nx + dz * r.nz; if (u > r.l / 2 + 1.25 || w > r.f || w < -1) return 0; return (1 - ss(r.l / 2, r.l / 2 + 1.25, u)) * (1 - ss(.15, r.f, w)); }

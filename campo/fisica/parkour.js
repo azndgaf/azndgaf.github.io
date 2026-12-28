@@ -2,12 +2,13 @@
 // Quem desenha é a Animação: estica o clipe até as âncoras. Projeto: campo/parkour/PROJETO.md. Rumo 0 olha +Z (como corpo.js). JS puro, sem DOM.
 //   const C = Cenario.doJogo(shared);  C.poeCarros([{ id, x, z, yaw, v, len, larg, alt }]);
 //   const plano = decide(C, { x, y, z, rumo, v, altura: 1.75, folego: 1, sola: 'tenis', molhado: 0, mao: 'livre', quer: 'sobe' });  if (plano) ...  atualiza(plano, C)
-import { lim, suave, mistura } from './nucleo.js';
+import { lim, suave, mistura } from './nucleo.js'; import { PE, TABELAS } from './pisos.js';
 const G = 9.81, CEL = 4;
 
 // ---------- atrito de sola: [seco, molhado] de salto de borracha. NIST (Sigler, 1948): concreto áspero 0,65/0,60; argamassa gasta 0,64/0,28; tijolo 0,68/0,38; ladrilho 0,69/0,28. Metal: Exército dos EUA, ADA280794, borrachas novas 0,8 a 1,0 / 0,6 a 0,9.
 // ESTIMADO: reboco (entre áspero e gasto), pintura de carro, vidro, telha, madeira, pedra e grade
 export const SOLO = { asfalto: [.70, .60], concreto: [.65, .60], cimento: [.64, .28], tijolo: [.68, .38], ladrilho: [.69, .28], reboco: [.66, .42], pedra: [.66, .36], metal: [.80, .50], lataria: [.62, .30], vidro: [.55, .14], telha: [.62, .30], madeira: [.60, .32], grade: [.80, .55], lona: [.60, .40], terra: [.60, .40] };
+for (const n in PE) SOLO[n] ??= PE[n]; TABELAS.pe.push(SOLO);                      // os chãos da cidade (pisos.js)
 export const SOLA = { tenis: 1.16, bota: 1.08, social: .72, salto: .55, chinelo: .80, descalco: .95 };      // vezes o salto de borracha. ESTIMADO
 export function atrito(mat = 'concreto', molhado = 0, sola = 'tenis'){ const [s, m] = SOLO[mat] || SOLO.concreto; return mistura(s, m, suave(0, .5, molhado)) * (SOLA[sola] ?? 1); }
 // quanto a mão segura numa borda (1 = barra seca). ESTIMADO
