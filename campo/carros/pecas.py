@@ -62,6 +62,21 @@ def esculpe(M,f,lo,hi,passo,mat,uv=None,mats=None):
     N=norm(gr(v))
     # junta vértices colados (triângulos em lasca)
     if mats is None: poe_ori(M,v,N,t,mat,uv(v) if uv else v[:,:2])
+    elif isinstance(mats,tuple):      # (campo, material dentro, material fora): corta o triângulo na divisa, que fica lisa em vez de serrote
+        g,md,mf=mats; q=g(v); V=[v]; NN=[N]; nv=len(v); ar={}; dentro=[]; fora=[]
+        def meio(i,j):
+            nonlocal nv
+            k=(min(i,j),max(i,j))
+            if k not in ar:
+                a=q[i]/(q[i]-q[j]); V.append((v[i]+(v[j]-v[i])*a)[None]); NN.append(norm((N[i]+(N[j]-N[i])*a)[None])); ar[k]=nv; nv+=1
+            return ar[k]
+        s=q<0; k=s[t].sum(1); dentro+=t[k==3].tolist(); fora+=t[k==0].tolist()
+        for T in t[(k==1)|(k==2)]:
+            um=1 if s[T].sum()==1 else 0; a=int(np.where(s[T]==bool(um))[0][0]); i,j,l=T[a],T[(a+1)%3],T[(a+2)%3]; m,n_=meio(i,j),meio(i,l)
+            (dentro if um else fora).append([i,m,n_]); (fora if um else dentro).extend([[m,j,l],[m,l,n_]])
+        v=np.vstack(V); N=np.vstack(NN)
+        for m,F_ in ((md,dentro),(mf,fora)):
+            if F_: T=np.array(F_); u,i=np.unique(T,return_inverse=True); poe_ori(M,v[u],N[u],i.reshape(-1,3),m,uv(v[u]) if uv else v[u][:,:2])
     else:
         c=mats(v[t].mean(1))
         for m in sorted(set(c)): q=t[c==m]; u,i=np.unique(q,return_inverse=True); poe_ori(M,v[u],N[u],i.reshape(-1,3),m,uv(v[u]) if uv else v[u][:,:2])
