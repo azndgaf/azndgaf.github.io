@@ -2,8 +2,8 @@
 //   const V = criaViva({ cid, vendedores: [[x, z]], bancas });  V.passo(dt, { hora, dia, chuva, jogador, carros });  V.eventos()
 // Eventos com os nomes que o Som já escuta: porta_aco { abre }, camelo { monta }, pombos, cachorro_late, gari_varre, lixo_para.
 // Bicho não apanha: carro para, tiro não acerta, ninguém chuta. Cachorro e pombo só saem da frente.
-import { criaSorte, lim, dist2 } from './base.js?v=70';
-import { ruaAberta } from './ritmo.js?v=70';
+import { criaSorte, lim, dist2 } from './base.js?v=71';
+import { ruaAberta } from './ritmo.js?v=71';
 
 // ---------- lojas. fase > 0: horas desde que fechou, ou que faltam para abrir; < 0: aberta. ESTIMADO, pelos horários de rotina.js
 export const HORARIO = [[10, 16], [11, 24], [7, 23], [10, 21], [10, 21], [7, 21], [10, 23], [8, 19]], SEM_PORTA = new Set([0, 8]), DOMINGO = { 3: [11, 18], 4: [11, 18], 7: null };

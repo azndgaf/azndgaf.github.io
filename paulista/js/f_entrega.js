@@ -2,7 +2,7 @@
 //   const T = terrenoDoJogo(shared), E = new Entrega({ ter: T.ter, batidas: T.batidas, modelo: 'trilha160', bau: { massa: 9 }, piloto: { sexo: 'm', massa: 74 } });
 //   E.poe(x, z, yaw);  E.passo(dt, { w, s, a, d, espaco }, veiculos, molhado);  desenha(E.estado());  for (const e of E.eventos.splice(0)) ...
 // veiculos: [{ id, x, z, yaw, v (ou vx, vz), len, larg, alt }] de qualquer tamanho; só os que estão a menos de 45 m entram na conta. yaw e eixos do jogo (+X frente, +Z direita)
-import { Moto, fichaMoto } from './f_moto.js?v=70'; import { Pessoa } from './f_corpo.js?v=70'; import { Carro } from './f_carro.js?v=70'; import { ficha } from './f_fichas.js?v=70'; import { Terreno } from './f_terreno.js?v=70'; import { Batidas } from './f_batida.js?v=70'; import { Mundo } from './f_mundo.js?v=70'; import { doJogo } from './f_ponte-jolt.js?v=70'; import { lim, suave } from './f_nucleo.js?v=70';
+import { Moto, fichaMoto } from './f_moto.js?v=71'; import { Pessoa } from './f_corpo.js?v=71'; import { Carro } from './f_carro.js?v=71'; import { ficha } from './f_fichas.js?v=71'; import { Terreno } from './f_terreno.js?v=71'; import { Batidas } from './f_batida.js?v=71'; import { Mundo } from './f_mundo.js?v=71'; import { doJogo } from './f_ponte-jolt.js?v=71'; import { lim, suave } from './f_nucleo.js?v=71';
 const DT = 1 / 120, APOIOS = { mao: [.30, 1.09, .33], pe: [-.05, .40, .17] };
 
 // chão e obstáculos do jogo, iguais aos de js/dirigir.js. S = shared.js; aug = { x0, x1, z0, z1 } da ladeira (campo/obra: FAIXA e Z0), quando existe

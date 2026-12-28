@@ -1,0 +1,33 @@
+// PUXAR ALGUÉM DO CARRO: a força passa pelos dois pontos de pega (ombro e antebraço), o outro segura o volante e os dedos soltam um a um, o cinto segura, o pé de quem puxa pode escorregar.
+// A pose é da Animação; daqui saem forças, dedos, quanto a bacia já correu e para que lado cada corpo inclina. Eixos do carro da Animação, do lado do motorista: +X para fora da porta, +Y cima, +Z frente.
+//   const p = new Puxao({ quem: { massa: 76, sexo: 'm' }, alvo: { massa: 70, sexo: 'm', cinto: true, resiste: 1 }, molhado: 0 });
+//   por passo:  p.puxa(esforco 0..1);  const s = p.passo(dt);   p.soltaCinto() quando alguém soltar a fivela
+//   s: { fase, ombro: [N em x, y, z], antebraco: [...], dedosE, dedosD (0 a 5), bacia: [x, y, z], inclina (rad, corpo de quem puxa), peEscorrega, canso, avanco (0 a 1) }
+//   eventos: agarrou, cinto_segura, dedo, mao_soltou, escorregou, saiu { v: [x, y, z] } -> corpo.js cai('puxado', { vel })
+// Criança nunca é puxada: new Puxao({ alvo: { crianca: true } }).ok é false e nada acontece.
+import { G, lim, suave } from './f_nucleo.js?v=71';
+// força de puxar parado, com as duas mãos: 400 N homem, 244 mulher (Das, medida isométrica). No tranco, por menos de meio segundo, passa disso em um terço (ESTIMADO)
+export const PUXA = { m: 400, f: 244, tranco: 1.33 };
+// quanto cada mão aguenta agarrada ao aro, com o braço puxado de lado, antes de abrir (N) e a parte de cada dedo, na ordem em que soltam: mínimo, anelar, médio, indicador, polegar. ESTIMADO
+export const PEGA = { m: 235, f: 155, dedos: [.12, .20, .28, .25, .15], ordem: ['minimo', 'anelar', 'medio', 'indicador', 'polegar'] };
+const SAI = .62, SOLEIRA = .34;        // m que a bacia corre até passar da soleira; a partir de SOLEIRA o peso já cai para fora
+export class Puxao {
+  constructor({ quem = {}, alvo = {}, molhado = 0, piso = .75 } = {}){ this.ok = !alvo.crianca && !quem.crianca; const s = (o) => (o.sexo === 'f' || o.sexo === 'mulher' ? 'f' : 'm'); this.q = { massa: quem.massa || 76, max: PUXA[s(quem)] * (quem.forca || 1) }; this.a = { massa: alvo.massa || 72, pega: PEGA[s(alvo)] * (alvo.forca || 1), cinto: !!alvo.cinto, resiste: alvo.resiste ?? 1, maos: alvo.maos ?? 2 }; this.mu = piso * (1 - .35 * molhado); this.t = 0; this.esf = 0; this.F = 0; this.x = 0; this.v = 0; this.folego = 1; this.dedos = [0, 1].map((i) => ({ n: i < this.a.maos && this.a.resiste > 0 ? 5 : 0, carga: 0, forca: 1 })); this.eventos = []; this.fase = this.ok ? 'agarra' : 'nada'; this.escorrega = 0; this.tranco = 0;
+    this.sai = { fase: this.fase, ombro: [0, 0, 0], antebraco: [0, 0, 0], dedosE: this.dedos[0].n, dedosD: this.dedos[1].n, bacia: [0, 0, 0], inclina: 0, peEscorrega: 0, canso: 0, avanco: 0 }; }
+  puxa(e){ if (e > .6 && this.esf <= .3) this.tranco = .45; this.esf = lim(e, 0, 1); }
+  soltaCinto(){ if (this.a.cinto){ this.a.cinto = false; this.eventos.push({ tipo: 'cinto_solto' }); } }
+  // força que uma mão ainda segura: a soma dos dedos fechados, já cansada
+  segura(d){ let k = 0; for (let i = 5 - d.n; i < 5; i++) k += PEGA.dedos[i]; return this.a.pega * k * d.forca * this.a.resiste; }
+  passo(dt){ const s = this.sai; if (!this.ok || this.fase === 'saiu' || this.fase === 'nada') return s; this.t += dt; if (this.fase === 'agarra'){ if (this.t > .28){ this.fase = 'puxa'; this.eventos.push({ tipo: 'agarrou' }); } return this._sai(0); }
+    // quem puxa: sobe a força em 0,15 s, cansa, e não passa do atrito do pé. Inclinar o corpo é o que segura: tan(inclinação) = força / peso
+    this.tranco = Math.max(0, this.tranco - dt); const quer = this.esf * this.q.max * this.folego * (this.tranco > 0 ? PUXA.tranco : 1); this.F += (quer - this.F) * Math.min(1, dt / .10); this.folego = lim(this.folego - this.esf * this.esf * .035 * dt + (1 - this.esf) * .08 * dt, .5, 1); const chao = this.mu * this.q.massa * G; if (this.F > chao){ this.F = chao; if (this.escorrega <= 0) this.eventos.push({ tipo: 'escorregou' }); this.escorrega = .35; } else this.escorrega = Math.max(0, this.escorrega - dt);
+    // o outro: cinto, mãos no aro, atrito no banco
+    let resto = this.F; this.preso = false; if (this.a.cinto){ if (this.x > .06){ this.preso = true; if (!this.avisou){ this.avisou = true; this.eventos.push({ tipo: 'cinto_segura' }); } } }
+    const fecha = this.dedos.filter((d) => d.n > 0), banco = this.x < SOLEIRA ? .45 * this.a.massa * G * .75 : 0, naMao = Math.max(0, this.x > .10 || this.a.cinto === false && this.x > .05 ? resto - banco * .5 - (this.preso ? resto * .8 : 0) : 0); let maos = 0;
+    for (const d of this.dedos){ if (!d.n) continue; const c = naMao / fecha.length, cap = this.segura(d); d.carga = c; d.forca = lim(d.forca - (.02 + .16 * (c / Math.max(1, cap)) ** 2) * dt, .25, 1); d.t = (d.t || 0) - dt; if (c > cap && d.t <= 0){ d.n--; d.t = .07 + .10 * lim(cap / c, 0, 1); this.eventos.push({ tipo: 'dedo', mao: this.dedos.indexOf(d) ? 'D' : 'E', dedo: PEGA.ordem[4 - d.n], restam: d.n }); if (!d.n) this.eventos.push({ tipo: 'mao_soltou', mao: this.dedos.indexOf(d) ? 'D' : 'E' }); } maos += Math.min(c, cap); }
+    // a bacia corre no banco. Enquanto a mão segura, o corpo só estica até o braço acabar (uns 22 cm)
+    const estica = this.dedos.some((d) => d.n) ? .22 : 9, m = this.a.massa, queda = this.x > SOLEIRA ? m * G * .35 * suave(SOLEIRA, SAI, this.x) : 0; let f = resto + queda - maos; const at = banco + 25; if (Math.abs(this.v) < .01 && Math.abs(f) < at) { this.v = 0; f = 0; } else f -= Math.sign(this.v || f) * at; this.v += (f / m - this.v * 1.2) * dt; const lim0 = this.preso || this.a.cinto ? .075 : estica; if (this.x + this.v * dt > lim0){ this.v = Math.min(this.v, (lim0 - this.x) / dt); } this.v = Math.max(this.v, this.x <= 0 ? 0 : -1); this.x += this.v * dt;
+    if (this.F < 40 && this.x > 0 && this.x < SOLEIRA && this.a.resiste > 0){ this.x = Math.max(0, this.x - .25 * dt); }          // largou? quem resiste volta para o banco
+    if (this.x >= SAI){ this.fase = 'saiu'; this.eventos.push({ tipo: 'saiu', v: [this.v + .3, -.6, -.1], x: this.x }); } return this._sai(resto); }
+  _sai(F){ const s = this.sai, u = this.x / SAI; s.fase = this.fase; s.dedosE = this.dedos[0].n; s.dedosD = this.dedos[1].n; const c = Math.cos(.35), k = Math.sin(.35); /* puxa para fora e um pouco para baixo depois da soleira, para cima antes */ const sobe = this.x < SOLEIRA ? .16 : -.20, ob = .6 * F, an = .4 * F; s.ombro = [ob * c, ob * sobe, -ob * k * .4]; s.antebraco = [an * c, an * sobe * .5, -an * k]; s.bacia = [this.x, this.x < SOLEIRA ? .03 * suave(0, SOLEIRA, this.x) : .03 - .30 * suave(SOLEIRA, SAI, this.x), -.04 * u]; s.inclina = Math.atan2(F, this.q.massa * G); s.peEscorrega = this.escorrega > 0 ? 1 : 0; s.canso = 1 - this.folego; s.avanco = lim(u, 0, 1); return s; }
+}

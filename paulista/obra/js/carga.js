@@ -2,14 +2,14 @@
 //   const obra = await criaObra({ THREE, scene, base: 'obra/', dados, lit: lit_do_jogo_ou_nada });
 //   a cada quadro: obra.atualiza(camera.position, dt); obra.ambiente({ noite, molha, chuva });
 //   física: obra.altura(x, z) e obra.colisores(x, z, raio)
-import { criaPortas } from './porta.js?v=70'; import { criaVida } from './vida.js?v=70'; import { criaMateriais, carregaTexturas } from './material.js?v=70'; import { criaChao } from './rua.js?v=70'; import { planeja, CEL } from './operario.js?v=70';
+import { criaPortas } from './porta.js?v=71'; import { criaVida } from './vida.js?v=71'; import { criaMateriais, carregaTexturas } from './material.js?v=71'; import { criaChao } from './rua.js?v=71'; import { planeja, CEL } from './operario.js?v=71';
 export { CEL };
 const LIMA = [16, 105, 330]; // torre: o detalhe de perto só vale colado nela
 const LIM = { lote: [42, 120, 330], fundo: [-1, 160, 400], peca: [26, 80, 230], marco: [55, 150, 420], fio: [30, 90, 260], chao: [70, 200, 1e9] };       // até onde vai cada nível, em metros da borda do objeto
 export async function criaObra({ THREE, scene, base = './', dados, lit, raio = 900, tam = 1024, noOperario = true, camada, espelho, texturas }){
   const D = dados, { cel } = planeja(D), ch = criaChao(D), tex = texturas || await carregaTexturas(THREE, base, tam, D.janelas) /* duas obras no mesmo jogo dividem as texturas */, mat = criaMateriais(THREE, tex, { lit, plano: !!D.plano }), grupo = new THREE.Group(); grupo.name = 'obra'; scene.add(grupo);
   let W = null, direto = null; const esp = new Map(), prontas = [];
-  if (noOperario && typeof Worker !== 'undefined'){ W = new Worker(new URL('./operario.js?v=70', import.meta.url), { type: 'module' }); W.onmessage = (e) => { const d = e.data; if (d.mapa) esp.get(d.id)?.(d.mapa); else if (!d.pronto) prontas.push(d); }; W.postMessage({ abre: D }); } else { direto = await import('./operario.js?v=70'); direto.abre(D); }
+  if (noOperario && typeof Worker !== 'undefined'){ W = new Worker(new URL('./operario.js?v=71', import.meta.url), { type: 'module' }); W.onmessage = (e) => { const d = e.data; if (d.mapa) esp.get(d.id)?.(d.mapa); else if (!d.pronto) prontas.push(d); }; W.postMessage({ abre: D }); } else { direto = await import('./operario.js?v=71'); direto.abre(D); }
   const st = new Map(); for (const [k, c] of cel){ const x = c.obj.map((o) => o.x), z = c.obj.map((o) => o.z); st.set(k, { k, c, x0: Math.min(...x) - 14, x1: Math.max(...x) + 14, z0: Math.min(...z) - 14, z1: Math.max(...z) + 14, faixas: [null, null], pedida: [0, 0], nd: null }); } const longe = (s) => typeof raio === 'function' ? raio(s) : raio;
   const dist = (s, p) => Math.hypot(Math.max(s.x0 - p.x, 0, p.x - s.x1), Math.max(s.z0 - p.z, 0, p.z - s.z1));
   const fichas = new Map(); let voando = 0, luzSuja = true; const medidas = { celulas: 0, ms: [], trocas: 0 };
@@ -55,7 +55,7 @@ export async function criaObra({ THREE, scene, base = './', dados, lit, raio = 9
   const portas = criaPortas({ THREE, grupo, camada, D, esconde: (n, v) => { fade[n * 4 + 3] = v ? 255 : 0; tf.needsUpdate = true; } });
   const vida = criaVida({ THREE, grupo, camada, D, ch, esconde: (n, v) => { fade[n * 4 + 3] = v ? 255 : 0; tf.needsUpdate = true; }, carros: espelho?.carros && { arr: espelho.carros, n: espelho.nCarros } }); vida.fonte(() => [...st.values()].flatMap((s) => s.faixas[0] && s.pingos || []));
   const O = { vida, peca: (n, v) => { fade[n * 4 + 3] = v ? 255 : 0; tf.needsUpdate = true; }, aquece, grupo, mat, texturas: tex, chao: ch, dados: D, medidas,
-    atualiza(p, dt = 0){ mat.u.obTempo.value += dt; const t = mat.u.obTempo.value % 58; mat.u.obSem.value.set(t < 24 ? 1 : .0, t >= 54 ? 1 : 0, t >= 24 && t < 54 ? 1 : 0);
+    atualiza(p, dt = 0){ grupo.visible = !globalThis.__interiores?.semJanela; /* corredor e elevador sem janela: nada da rua aparece, então nada se desenha */ mat.u.obTempo.value += dt; const t = mat.u.obTempo.value % 58; mat.u.obSem.value.set(t < 24 ? 1 : .0, t >= 54 ? 1 : 0, t >= 24 && t < 54 ? 1 : 0);
       if (espelho){ const v = espelho.forca.value > .002; for (const s of st.values()){ if (camada !== undefined) for (const G of s.faixas) if (G) for (const m of [G.op, G.re]) if (m && m.layers.mask & 1) m.layers.set(camada); /* a malha cheia não entra no espelho */ const F = s.faixas[1]; if (F) for (const m of [F.so, F.sr]) if (m) m.userData.espelho.visible = v && m.visible && m === F.so && dist(s, p) < 140; } } anda(dt); portas.anda(dt); vida.anda(dt, p, mat.u.obMolha.value); if (prontas.length) recebe(prontas.shift());          // uma célula por quadro
       let cand = null, cd = 1e9; for (const s of st.values()){ const d = dist(s, p); if (d > longe(s) * 1.15){ solta(s, 0); solta(s, 1); continue; } if (d > 175) solta(s, 0); if (voando < 2){ if (!s.pedida[1] && d < longe(s) && d < cd){ cd = d; cand = [s, 1]; } if (!s.pedida[0] && s.faixas[1] && d < 110 && d - 200 < cd){ cd = d - 200; cand = [s, 0]; } } } if (cand) pede(...cand);
       for (const s of st.values()) if (s.faixas[1] && niveis(s, p)) break;    // no máximo um índice refeito por quadro

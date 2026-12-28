@@ -1,6 +1,6 @@
 // Motorista nos carros e ônibus e piloto na moto: um avatar de verdade (Rocketbox, MIT) posto sentado por cálculo (pernas e braços levados até pedais, estribos, volante e guidão)
 // e "congelado" numa malha sem esqueleto, que é desenhada por instância junto de cada veículo perto da câmera. Custa como um objeto parado, não como uma pessoa animada.
-import { THREE, std } from './shared.js?v=70';
+import { THREE, std } from './shared.js?v=71';
 
 // medidas em metros a partir do quadril: [para a frente, para cima, para o lado]. recl = inclinação do tronco (positivo deita para trás). Estimadas; ajuste por modelo em carros.json ("banco").
 export const POSES = {

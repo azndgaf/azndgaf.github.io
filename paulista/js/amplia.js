@@ -1,7 +1,7 @@
 // Último passe: a cidade é desenhada menor que a tela (75% na RTX 2060) e ampliada aqui até a resolução cheia, com filtro bicúbico e nitidez que se adapta ao contraste.
 // O navegador ampliava com filtro borrado. Custa um desenho de tela cheia com cinco leituras; o que se poupa é todo o resto, que é quase só pixel (medida da Direção, 28/12/2026).
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { THREE } from './shared.js?v=70';
+import { THREE } from './shared.js?v=71';
 export class Amplia extends Pass {
   constructor(){ super(); this.enabled = false; this.needsSwap = true; this.m = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { tDiffuse: { value: null }, uS: { value: new THREE.Vector2(4, 4) }, uK: { value: .55 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',

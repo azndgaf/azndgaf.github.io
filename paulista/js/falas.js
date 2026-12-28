@@ -1,7 +1,7 @@
 // As falas da rua por jeito de falar (recado EK 4): 10 jeitos, 20 situações, 13 conversas ouvidas (data/falas_jeito.json, textos nossos; gravação em assets/voz/jeito/).
 // Regras: ninguém fala sem estar à vista e sem mexer a boca; no máximo 2 vozes a 12 m; uma fala só volta depois de 12 minutos E de todas as outras do mesmo jeito e situação;
 // a mesma voz só volta depois de 6 pessoas diferentes; tudo para quando algo acontece perto ou o jogador abre conversa.
-import { gera, idadeDe } from './gerador.js?v=70';
+import { gera, idadeDe } from './gerador.js?v=71';
 const DIR = 'assets/voz/jeito/', DOZE = 12 * 60000, lim = (v, a, b) => Math.max(a, Math.min(b, v)), um = (l) => l[Math.floor(Math.random() * l.length)];
 export const NOMES = { quebrada: 'cria da quebrada', raul: 'raul', clt: 'trabalhador exausto', escritorio: 'do escritório', boteco: 'tio do balcão', dona: 'dona do bairro', augusta: 'da noite da Augusta', doutor: 'formal de gravata', corre: 'entregador e ambulante', mooca: 'da Mooca' };
 export function fazFalas({ life, som, sit, legenda, jogador, personagem, ocupado }){

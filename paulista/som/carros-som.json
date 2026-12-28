@@ -7,7 +7,8 @@
 "buzina": "antiga",
 "buzina_tom": 0.955,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "tor-bolota": {
 "motor": "popular",
@@ -17,7 +18,8 @@
 "buzina": "hatch",
 "buzina_tom": 1.065,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "tor-terceirao": {
 "motor": "popular",
@@ -27,7 +29,8 @@
 "buzina": "popular",
 "buzina_tom": 1.08,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "tor-quintal": {
 "motor": "popular",
@@ -37,7 +40,8 @@
 "buzina": "popular",
 "buzina_tom": 1.025,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "fiasco-um": {
 "motor": "popular",
@@ -47,7 +51,8 @@
 "buzina": "popular",
 "buzina_tom": 0.94,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "pareo": {
 "motor": "popular",
@@ -57,7 +62,8 @@
 "buzina": "hatch",
 "buzina_tom": 1.065,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "racha": {
 "motor": "popular",
@@ -67,7 +73,8 @@
 "buzina": "hatch",
 "buzina_tom": 0.93,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "druida": {
 "motor": "popular",
@@ -77,7 +84,8 @@
 "buzina": "popular",
 "buzina_tom": 0.95,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "balada": {
 "motor": "popular",
@@ -87,7 +95,8 @@
 "buzina": "popular",
 "buzina_tom": 1.055,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "cade": {
 "motor": "popular",
@@ -97,7 +106,8 @@
 "buzina": "hatch",
 "buzina_tom": 0.955,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "raposao": {
 "motor": "popular",
@@ -107,7 +117,8 @@
 "buzina": "hatch",
 "buzina_tom": 0.93,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "bijuteria": {
 "motor": "popular",
@@ -117,7 +128,8 @@
 "buzina": "sedan",
 "buzina_tom": 0.99,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "421": {
 "motor": "turbo",
@@ -127,7 +139,8 @@
 "buzina": "hatch",
 "buzina_tom": 0.955,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "chinelo": {
 "motor": "popular",
@@ -137,7 +150,8 @@
 "buzina": "popular",
 "buzina_tom": 0.9,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "fofoca": {
 "motor": "gasto",
@@ -148,7 +162,8 @@
 "buzina_tom": 0.965,
 "seta": "popular",
 "partida": "partida-gasto",
-"nota": "falta gravação de motor boxer a ar; este é provisório"
+"nota": "falta gravação de motor boxer a ar; este é provisório",
+"porta": "antiga"
 },
 "trambolho": {
 "motor": "gasto",
@@ -159,7 +174,8 @@
 "buzina_tom": 1.015,
 "seta": "popular",
 "partida": "partida-gasto",
-"nota": "falta gravação de motor boxer a ar; este é provisório"
+"nota": "falta gravação de motor boxer a ar; este é provisório",
+"porta": "antiga"
 },
 "taguatinga": {
 "motor": "gasto",
@@ -170,7 +186,8 @@
 "buzina_tom": 1.0,
 "seta": "popular",
 "partida": "partida-gasto",
-"nota": "falta gravação de motor boxer a ar; este é provisório"
+"nota": "falta gravação de motor boxer a ar; este é provisório",
+"porta": "antiga"
 },
 "chaveco": {
 "motor": "gasto",
@@ -180,7 +197,8 @@
 "buzina": "antiga",
 "buzina_tom": 1.08,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "taruma": {
 "motor": "gasto",
@@ -190,7 +208,8 @@
 "buzina": "antiga",
 "buzina_tom": 1.02,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "recruta": {
 "motor": "gasto",
@@ -200,7 +219,8 @@
 "buzina": "antiga",
 "buzina_tom": 0.91,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "turmalina": {
 "motor": "gasto",
@@ -210,7 +230,8 @@
 "buzina": "antiga",
 "buzina_tom": 0.915,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "minuano": {
 "motor": "gasto",
@@ -220,7 +241,8 @@
 "buzina": "antiga",
 "buzina_tom": 1.095,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "bate-volta": {
 "motor": "gasto",
@@ -230,7 +252,8 @@
 "buzina": "antiga",
 "buzina_tom": 1.055,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "vice-rei": {
 "motor": "gasto",
@@ -240,7 +263,8 @@
 "buzina": "antiga",
 "buzina_tom": 0.925,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "santinho": {
 "motor": "gasto",
@@ -250,7 +274,8 @@
 "buzina": "antiga",
 "buzina_tom": 0.965,
 "seta": "popular",
-"partida": "partida-gasto"
+"partida": "partida-gasto",
+"porta": "antiga"
 },
 "171": {
 "motor": "popular",
@@ -260,7 +285,8 @@
 "buzina": "antiga",
 "buzina_tom": 0.915,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "vicinal": {
 "motor": "popular",
@@ -270,7 +296,8 @@
 "buzina": "hatch",
 "buzina_tom": 1.025,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "bocha": {
 "motor": "turbo",
@@ -280,7 +307,8 @@
 "buzina": "sedan",
 "buzina_tom": 0.97,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "quilo": {
 "motor": "turbo",
@@ -290,7 +318,8 @@
 "buzina": "sedan",
 "buzina_tom": 1.095,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "travessa": {
 "motor": "turbo",
@@ -300,7 +329,8 @@
 "buzina": "popular",
 "buzina_tom": 1.07,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "largo": {
 "motor": "popular",
@@ -310,7 +340,8 @@
 "buzina": "sedan",
 "buzina_tom": 0.9,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "boto": {
 "motor": "eletrico",
@@ -320,7 +351,8 @@
 "buzina": "hatch",
 "buzina_tom": 0.995,
 "seta": "moderna",
-"partida": null
+"partida": null,
+"porta": "moderna"
 },
 "grisalho": {
 "motor": "popular",
@@ -331,7 +363,8 @@
 "buzina_tom": 0.98,
 "seta": "moderna",
 "partida": "partida-popular",
-"nota": "abaixo de 40 km/h, motor desligado: tocar só pneu e o eletrico baixo"
+"nota": "abaixo de 40 km/h, motor desligado: tocar só pneu e o eletrico baixo",
+"porta": "moderna"
 },
 "cidadao": {
 "motor": "popular",
@@ -341,7 +374,8 @@
 "buzina": "hatch",
 "buzina_tom": 1.07,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "bussola": {
 "motor": "turbo",
@@ -351,7 +385,8 @@
 "buzina": "sedan",
 "buzina_tom": 1.055,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "renegociado": {
 "motor": "popular",
@@ -361,7 +396,8 @@
 "buzina": "popular",
 "buzina_tom": 1.025,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "treta": {
 "motor": "turbo",
@@ -371,7 +407,8 @@
 "buzina": "hatch",
 "buzina_tom": 1.09,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "cruzado": {
 "motor": "popular",
@@ -382,7 +419,8 @@
 "buzina_tom": 1.075,
 "seta": "moderna",
 "partida": "partida-popular",
-"nota": "abaixo de 40 km/h, motor desligado: tocar só pneu e o eletrico baixo"
+"nota": "abaixo de 40 km/h, motor desligado: tocar só pneu e o eletrico baixo",
+"porta": "moderna"
 },
 "garrote": {
 "motor": "turbo",
@@ -392,7 +430,8 @@
 "buzina": "popular",
 "buzina_tom": 0.95,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "agroluxo": {
 "motor": "diesel",
@@ -402,7 +441,8 @@
 "buzina": "sedan",
 "buzina_tom": 0.91,
 "seta": "moderna",
-"partida": "partida-diesel"
+"partida": "partida-diesel",
+"porta": "moderna"
 },
 "merreca": {
 "motor": "turbo",
@@ -412,7 +452,8 @@
 "buzina": "popular",
 "buzina_tom": 0.96,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "garoa": {
 "motor": "turbo",
@@ -422,7 +463,8 @@
 "buzina": "popular",
 "buzina_tom": 0.915,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "trocado": {
 "motor": "popular",
@@ -432,7 +474,8 @@
 "buzina": "van",
 "buzina_tom": 0.905,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "maratona": {
 "motor": "diesel",
@@ -442,7 +485,8 @@
 "buzina": "van",
 "buzina_tom": 1.1,
 "seta": "moderna",
-"partida": "partida-diesel"
+"partida": "partida-diesel",
+"porta": "moderna"
 },
 "chalana": {
 "motor": "popular",
@@ -452,7 +496,8 @@
 "buzina": "hatch",
 "buzina_tom": 1.01,
 "seta": "moderna",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "moderna"
 },
 "carreto": {
 "motor": "diesel",
@@ -462,7 +507,8 @@
 "buzina": "van",
 "buzina_tom": 1.03,
 "seta": "moderna",
-"partida": "partida-diesel"
+"partida": "partida-diesel",
+"porta": "moderna"
 },
 "recreio": {
 "motor": "diesel",
@@ -472,7 +518,8 @@
 "buzina": "van",
 "buzina_tom": 0.965,
 "seta": "moderna",
-"partida": "partida-diesel"
+"partida": "partida-diesel",
+"porta": "moderna"
 },
 "espigao": {
 "motor": "seis",
@@ -482,7 +529,8 @@
 "buzina": "popular",
 "buzina_tom": 0.985,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "48x": {
 "motor": "seis",
@@ -492,7 +540,8 @@
 "buzina": "popular",
 "buzina_tom": 1.055,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 },
 "turmalina-seis-bocas": {
 "motor": "seis",
@@ -502,6 +551,7 @@
 "buzina": "antiga",
 "buzina_tom": 0.905,
 "seta": "popular",
-"partida": "partida-popular"
+"partida": "partida-popular",
+"porta": "antiga"
 }
 }

@@ -1,15 +1,15 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { pede } from './placa.js?v=70';
-import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=70';
-import { makePeople } from './people.js?v=70';
-import { QUADRAS } from './quadras.js?v=70';
-import { makeCars } from './cars.js?v=70';
+import { pede } from './placa.js?v=71';
+import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=71';
+import { makePeople } from './people.js?v=71';
+import { QUADRAS } from './quadras.js?v=71';
+import { makeCars } from './cars.js?v=71';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
 
 // rua viva (campo/sistemas)
-const RUA_M = (pede('rua') || new URLSearchParams(location.search).get('missao') === '1') ? await import('./rua/jogo.js?v=70') : null;
+const RUA_M = (pede('rua') || new URLSearchParams(location.search).get('missao') === '1') ? await import('./rua/jogo.js?v=71') : null;
 
 export function makeLife(scene, GU, atmos){
   const RUA = RUA_M && RUA_M.criaRuaDoJogo();
@@ -464,7 +464,7 @@ export function makeLife(scene, GU, atmos){
     solta(i, brava, foge){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; dono.paraT = foge ? .05 : brava ? .2 : .9; if (dono.v > 0 && (brava || foge)) dono.pressaT = foge ? 14 : 9; },
     abordar(i, tipo){ const p = peds[i], dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p; p.fx = dono.fx = undefined; dono.compraAte = dono.papoAte = dono.viuAte = 0; if (tipo === 'conversar') dono.paraT = 4.5; else { dono.paraT = 1.3; if (dono.v > 0) dono.pressaT = 9; } },
     // o jogador a pé não atravessa ninguém: é afastado para fora do corpo da pessoa; quem está andando cede um pouco para o lado
-    esbarra(P, parado){ let quem = -1; const R = .55; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = P.x - p.x; if (dx > R || dx < -R) continue; const dz = P.z - p.z, d2 = dx * dx + dz * dz; if (d2 >= R * R) continue;
+    esbarra(P, parado){ let quem = -1; const R = .55; for (let i = 0; i < nAtivos; i++){ const p = peds[i], dx = P.x - p.x; if (dx > R || dx < -R) continue; const dz = P.z - p.z, d2 = dx * dx + dz * dz; if (!(d2 < R * R)) continue;
         const d = Math.sqrt(d2), falta = R - d, nx = d > .002 ? dx / d : 0, nz = d > .002 ? dz / d : 1, cede = p.v > 0 && !p.parado && !(p.lider !== undefined && p.lider < nAtivos) ? .35 : 0;
         const dono = p.lider !== undefined && p.lider < nAtivos ? peds[p.lider] : p;      // quem anda em dupla se move pelo da frente
         if (parado && dono.v > 0 && !dono.parado){ dono.z -= nz * falta; dono.x -= nx * falta; if (dono !== p){ p.z -= nz * falta; p.x -= nx * falta; } } else { P.x += nx * falta; P.z += nz * falta; p.z -= nz * falta * cede; } quem = i; } return quem; },      // quem está parado não é arrastado pela multidão: é a pessoa que contorna

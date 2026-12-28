@@ -1,8 +1,8 @@
 // Céu físico: dispersão Rayleigh, Mie e ozônio calculada na CPU numa tabela pequena, sol e lua na posição real, estrelas e nuvens volumétricas.
 // Nuvens: o domo do céu inteiro é uma imagem redesenhada em 64 pedaços, um por quadro (custo fixo). As duas últimas versões são levadas pelo vento e misturadas:
 // como a imagem é do CÉU e não da TELA, girar a câmera não deixa rastro nenhum. A mesma nuvem que se vê joga a sombra na rua.
-import { THREE, passe, pinta, alvo } from './base.js?v=70';
-import * as ASTRO from './astro.js?v=70';
+import { THREE, passe, pinta, alvo } from './base.js?v=71';
+import * as ASTRO from './astro.js?v=71';
 const { sin, cos, exp, sqrt, max, min, PI, acos } = Math, lerp = THREE.MathUtils.lerp, sm = THREE.MathUtils.smoothstep;
 
 /* ---------- atmosfera ---------- */
@@ -133,7 +133,7 @@ export class Ceu {
   cobre(c){ return c + .1 * sm(c, .02, .14) * (1 - sm(c, .3, .6)); }
   update(cam, e, dt, t, tudo = false){
     const u = this.u, nu = this.nuv, tp = tipoNuvem(e.cob, e.chuva), C = this.mCeu.uniforms; if (this.t0 === null) tudo = true; this.t0 = t; nu.uTipo.value.set(tp.base, tp.esp, tp.camada, tp.det); nu.uDens.value = tp.dens; nu.uCob.value = this.cobre(e.cob); u.uSolD.value.fromArray(e.solDir).normalize(); u.uLuaD.value.fromArray(e.luaDir).normalize(); this.tabela(e.solElev, e.turvo); this.vento.set(e.vento[0] * 1.6 + 2.5, e.vento[1] * 1.6 + .8); this.ida.set((t % 86400) * this.vento.x, (t % 86400) * this.vento.y);
-    const noite = 1 - sm(e.solElev, -14, -5), dia = sm(e.solElev, -6, 3); C.uNoite.value = noite * (1 - e.cob * .6); C.uLuaL.value = sm(e.luaElev, -1, .5) * (e.luaFase * .9 + .1) * lerp(.35, 2.2, noite) * (1 - e.neblina * .8); C.uNeblina.value = e.neblina; C.uNebl.value.setRGB(...e.nebl); C.uSolCor.value.setRGB(...e.solCru); C.uDiscoSol.value = (1 - e.neblina * .8); C.uTempo.value = t; u.uCidade.value.setRGB(...e.cidade);
+    const noite = 1 - sm(e.solElev, -14, -5), dia = sm(e.solElev, -6, 3); C.uNoite.value = noite * (1 - e.cob * .6); C.uLuaL.value = sm(e.luaElev, -1, .5) * (e.luaFase * .9 + .1) * lerp(.35, 2.2, noite) * (1 - e.neblina * .8); C.uNeblina.value = e.neblina; C.uNebl.value.setRGB(...e.nebl); C.uSolCor.value.setRGB(...e.solCru); C.uDiscoSol.value = (1 - e.neblina * .8); C.uTempo.value = t; { const k = this.clarao || 1, q = u.uCidade.value.setRGB(...e.cidade).multiplyScalar(k), n = C.uNebl.value, j = k > 1 ? 1.2 * (1 - 1 / k) : 0; n.r += q.r * j; n.g += q.g * j; n.b += q.b * j; }      // com a cidade acesa no céu, a névoa do horizonte também acende
     { const g = -e.sideral * PI / 180, la = ASTRO.LAT * PI / 180, b = ASTRO.RUMO * PI / 180, cs = (az, el) => ASTRO.paraCena(az, el); /* céu -> cena: colunas são os eixos equatoriais vistos daqui */ const eixo = (ra, de) => { const h = (e.sideral - ra) * PI / 180, d = de * PI / 180, el = Math.asin(sin(la) * sin(d) + cos(la) * cos(d) * cos(h)), az = Math.atan2(-cos(d) * sin(h), sin(d) * cos(la) - cos(d) * cos(h) * sin(la)); return cs(az * 180 / PI, el * 180 / PI); }; const X = eixo(0, 0), Y = eixo(0, 90), Z = eixo(90, 0); C.uGiro.value.set(X[0], X[1], X[2], Y[0], Y[1], Y[2], Z[0], Z[1], Z[2]); }
     // domo das nuvens, aos pedaços
     const M = this.mDomo.uniforms, q = this.q, lado = Math.round(sqrt(q.ladrilhos)); const luz = () => { M.uSolCor.value.setRGB(...e.solNuvem); M.uAmbN.value.setRGB(...e.ambNuvem); M.uChuva.value = e.chuva; M.uDia.value = dia; };

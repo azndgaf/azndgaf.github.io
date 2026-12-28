@@ -1,13 +1,13 @@
 // Parkour dentro do jogo: Espaço resolve o obstáculo, C desce. A regra é de sobe.js, a decisão é da Física, o corpo é da Animação, as bordas são da Obra.
 // Enquanto o corpo sobe, anda em cima ou desce, quem manda no jogador é este arquivo; no chão, volta tudo ao jogo.
-import { Cenario, decide, paraAnima, quadrilEm, atualiza } from './fisica_parkour.js?v=70';
-import { novoParkour } from './anima_parkour.js?v=70';
-import { abreBordas } from './bordas.js?v=70';
-import { criaSobe } from './sobe.js?v=70';
-import { bancoDe } from './clipes.js?v=70';
-import { fere } from './armas.js?v=70';
-import { METRO } from './avenida.js?v=70';
-import { boxes, trees, groundH } from '../shared.js?v=70';
+import { Cenario, decide, paraAnima, quadrilEm, atualiza } from './fisica_parkour.js?v=71';
+import { novoParkour } from './anima_parkour.js?v=71';
+import { abreBordas } from './bordas.js?v=71';
+import { criaSobe } from './sobe.js?v=71';
+import { bancoDe } from './clipes.js?v=71';
+import { fere } from './armas.js?v=71';
+import { METRO } from './avenida.js?v=71';
+import { boxes, trees, groundH } from '../shared.js?v=71';
 import * as THREE from 'three';
 
 const lim = (x, a, b) => Math.max(a, Math.min(b, x)), OLHO = 1.6, V3 = THREE.Vector3, CSS = 'position:fixed;left:50%;bottom:33%;transform:translateX(-50%);z-index:39;pointer-events:none;display:none;font:600 17px/1 Barlow,"Segoe UI",sans-serif;color:#f1eee6;text-shadow:0 1px 3px #000c;white-space:nowrap';

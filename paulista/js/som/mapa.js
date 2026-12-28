@@ -1,6 +1,6 @@
 // Malha de ruas: nós (cruzamentos e pontas) e vias (um sentido cada). Dá posição, rota, semáforo e a via mais próxima.
 // Eixos do jogo: x ao longo da avenida, z atravessa. Quem anda para +x tem a direita em +z.
-import { lim } from './base.js?v=70';
+import { lim } from './base.js?v=71';
 
 // mesmo ciclo do jogo (life.js): 50 s, avenida verde 30, amarelo 3, vermelho 17. A transversal anda dentro do vermelho da avenida.
 export const CICLO = 50;

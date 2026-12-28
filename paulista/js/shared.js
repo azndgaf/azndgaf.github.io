@@ -1,7 +1,7 @@
 // Peças compartilhadas: medidas da avenida, ruído, luz dos postes, neblina e ajudantes de geometria.
 import * as THREE from 'three';
-import { GLSL_LUZ, ULUZ } from './luz/luz.js?v=70';
-import { QUADRAS } from './quadras.js?v=70';
+import { GLSL_LUZ, ULUZ } from './luz/luz.js?v=71';
+import { QUADRAS } from './quadras.js?v=71';
 export { THREE };
 
 export function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -47,7 +47,10 @@ export const crossDist = (x) => Math.min(...XS.map((X) => Math.abs(x - X)));
 export const RELEVO = { h: null };      // trecho com ladeira: responde a altura ou undefined
 // altura(x, z, y): quem conhece um trecho melhor corrige a altura y daqui (campo/fisica/masp.js)
 let ALTURA = null; export const ligaAltura = (f) => { ALTURA = f; };
-export function groundH(x, z){ const y = groundH0(x, z); return ALTURA ? ALTURA(x, z, y) : y; }
+// chão guardado (campo/sistemas): mesmo x e z, mesma altura
+const CG_N = 8192, cgX = new Float64Array(CG_N).fill(NaN), cgZ = new Float64Array(CG_N), cgY = new Float64Array(CG_N), cgT = new Int32Array(CG_N); let cgN = 0, cgF = null, cgA = null;
+export function groundH(x, z){ const k = (Math.imul(x * 1024 | 0, 73856093) ^ Math.imul(z * 1024 | 0, 19349663)) >>> 19; cgN = cgN + 1 | 0; if (cgF !== RELEVO.h || cgA !== ALTURA){ cgF = RELEVO.h; cgA = ALTURA; cgX.fill(NaN); }
+  if (cgX[k] === x && cgZ[k] === z && cgN - cgT[k] < 16000) return cgY[k]; const y0 = groundH0(x, z), y = ALTURA ? ALTURA(x, z, y0) : y0; cgX[k] = x; cgZ[k] = z; cgY[k] = y; cgT[k] = cgN; return y; }
 function groundH0(x, z){
   if (RELEVO.h){ const y = RELEVO.h(x, z); if (y !== undefined) return y; }
   const az = Math.abs(z);

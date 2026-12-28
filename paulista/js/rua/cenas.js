@@ -1,6 +1,6 @@
 // Cenas curtas da missão: preso, hospital, morte e desmanche. Câmera, corte, legenda e, no desmanche e no corredor, um cenário de verdade embaixo da cidade.
 // Cada cena é uma lista de planos [segundos, prepara, filma, legenda]. Enter ou Espaço pula. Nada aqui muda a regra: quem decide horas, multa e dinheiro é ciclo.js.
-import { THREE, U, std, box, cyl, RELEVO } from '../shared.js?v=70';
+import { THREE, U, std, box, cyl, RELEVO } from '../shared.js?v=71';
 
 const FUNDO = -60, GX = 190, GZ = -70, HX = 172, HZ = -96, sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, mix = (a, b, k) => a + (b - a) * k;
 const pinta = (w, h, f, rx = 1, ry = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t; };

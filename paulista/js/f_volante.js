@@ -1,6 +1,6 @@
 // O QUE A MÃO SENTE NO VOLANTE: peso, tremor, puxão, e quando fica leve. Sai da força de lado de cada pneu da frente, do chão, da água e da carga. Sem Three, sem alocar por passo.
 // carro.js cria e chama sozinho: carro.V.sai. O jogador de teclado não sente força na mão: use os números para girar o volante na tela, tremer a câmera, o controle e o som
-import { CHAOS } from './f_pisos.js?v=70'; import { lim, suave, ruido } from './f_nucleo.js?v=70';
+import { CHAOS } from './f_pisos.js?v=71'; import { lim, suave, ruido } from './f_nucleo.js?v=71';
 const LISO = .0021;                      // rugosidade (m) até onde o chão não desvia a roda
 export class Volante {
   constructor(f){ this.f = f; this.d = 0; this.sacode = 0; this.nome = ''; this.chao = null; this.mz = 0; this.b = 0; this.ay = 0; this.jun = 0; this.pul = 0; const t = f.pneuMed.raio * .115, N = f.Nest[0];

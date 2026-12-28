@@ -2,9 +2,9 @@
 // Módulo puro, sem Three.js e sem DOM. Eixos do jogo. Velocidade em m/s, distância em m, tempo em s.
 // Cada veículo guarda `via`, `f` (faixa; a última é o corredor) e `s`, a posição do PARA-CHOQUE DA FRENTE.
 // s negativo quer dizer que ele ainda está atravessando o cruzamento anterior.
-import { criaSorte, criaFila, lim, placaDe } from './base.js?v=70';
-import { sinal, restoAmarelo } from './mapa.js?v=70';
-import { ruaAberta } from './ritmo.js?v=70';
+import { criaSorte, criaFila, lim, placaDe } from './base.js?v=71';
+import { sinal, restoAmarelo } from './mapa.js?v=71';
+import { ruaAberta } from './ritmo.js?v=71';
 
 // v0: fração do limite; T: tempo de seguimento; a, b: arranque e freada confortáveis; paciencia: s até buzinar; seta: chance de dar;
 // distrai: distrações por hora; pavio: 0 calmo a 1 estourado; troca: vontade de mudar de faixa. ESTIMADOS, para calibrar jogando.
@@ -130,7 +130,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
     const v = c.via, de = F(v, c.f); let livre = true, moto = null; if (Math.abs(c.lat - c.abre - v.off[c.f]) > .4) return false;      // uma troca de cada vez
     for (const o of F(v, f).saindo) if (o.s > c.s - c.len - 5 && o.s - o.len < c.s + 4) return false;                     // alguém ainda está saindo daquele lugar
     { const o = F(v, f).saiu; if (o && !o.fim && o.antes === v && o.via !== v && v.len + o.s + o.C - o.len < c.s + 3) return false; }
-    for (const o of F(v, f).l){ const df = o.s - o.len - c.s, dt = c.s - c.len - o.s; if (df > -(o.len + c.len) && df < 3 + c.v * .35 + (motivo === 'curva' ? 0 : 3)){ livre = false; break; } if (dt > -(o.len + c.len) && dt < (o.v < 1 ? .8 : 3) + o.v * (motivo === 'curva' ? .5 : .8)){ livre = false; break; } }
+    for (const o of F(v, f).l){ const df = o.s - o.len - c.s, dt = c.s - c.len - o.s; if (df > -(o.len + c.len) && df < 3 + c.v * .35 + (c.v > o.v && v.id.startsWith('av') ? (c.v * c.v - o.v * o.v) / 8 : 0) + (motivo === 'curva' ? 0 : 3)){ livre = false; break; } if (dt > -(o.len + c.len) && dt < (o.v < 1 ? 1.2 : 3) + o.v * (motivo === 'curva' ? .5 : .8)){ livre = false; break; } }
     if (!livre && motivo === 'curva' && c.v < 2 && !c.moto){ const q = F(v, f); if (!q.pede || q.pede.ate < t || q.pede.c.fim) q.pede = { c, ate: t + 3.5 }; }      // parado querendo entrar: pede a vez, e o próximo da outra fila cede
     if (!livre || (v.len - c.s < c.v * 2.4 + 3 && !c.moto && !v.para.portal && motivo !== 'curva')) return false; for (const o of obst) if (o.via === v && Math.abs(o.lat - v.off[f]) < o.meia + 1.1 && o.s > c.s - c.len - 4 && o.s - o.len / 2 < c.s + 10 + c.v * c.v / 4) return false;
     // quem muda atravessando o corredor precisa olhar a moto. Distraído não olha: é a fechada
@@ -172,6 +172,9 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
           const cont = c.contorna > t; if (cont) v0 = Math.min(v0, 2);
           for (const o of obst) if (o.via === v && o.s > c.s - c.len && (Math.abs(o.lat - c.lat) < o.meia + c.larg / 2 + (c.moto ? .08 : .25) || !cont && Math.abs(o.lat - v.off[f]) < o.meia + c.larg / 2 + .05) && !(c.servico && o.policia)){ const g = o.s - o.len / 2 - c.s; if (g < 70){ acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g - (o.gente ? cont ? -S0 + .7 : 1.5 : 0), .1), c.v - (o.v || 0))); if (g < 6){ c.presoEm = o; if (o.gente && !c.chegou && !(c.distraido > 0)){ if (c.tParado > 1.6 && g < 5.5) buzina(c, .4 + c.pavio * .5); if (c.tParado > 6 + c.paciencia * .4) desvia(c, o); else if (cont) c.contorna = Math.max(c.contorna, t + 4); } } } }
           if (FX.pede && FX.pede.ate > t && FX.pede.c !== c && !c.servico){ const o = FX.pede.c, g = o.s - o.len - c.s; if (o.via === v && o.f !== f && g > -o.len * .5 && g < 14 && c.v < 7) acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g, .1), c.v)); }
+          // no meio da troca de faixa: enquanto a lateral não livrou, quem está à frente na faixa velha (ou a moto no corredor) ainda conta
+          if (c.trocou && t - c.trocou < 3.6 && !c.moto && v.id.startsWith('av')) for (let f = 0; f < 5; f++){ const l = F(v, f)?.l; if (!l) continue; for (const o of l){ if (o === c || o === ld) continue; const g = o.s - o.len - c.s; if (o.s <= c.s + .2 || g > 12 || Math.abs(o.lat - c.lat) > (o.larg + c.larg) / 2 + .12) continue; if (g > -.6) acc = Math.min(acc, g < .9 && c.v > o.v ? -7 : idm(c.v, v0, .5, c.a, 5, Math.max(g, .3), c.v - o.v)); else if (c.v > .6) acc = Math.min(acc, -4); } }
+          if (c.gentePerto > t) acc = Math.min(acc, -6.5);      // tem gente bem na frente (contato.js)
           if (c.susto > 0){ c.susto -= dt; acc = Math.min(acc, -4); }
           const resta = v.len - c.s;
           // fim da rota do serviço
@@ -184,7 +187,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
               if (!ok && resta < 9 && (c.tCurva = (c.tCurva || 0) + dt) > 4){ c.tCurva = 0; const reto = v.sai.find((o) => o.giro === 0); if (reto && !c.rota){ c.vai = reto.via; c.giro = 0; ok = true; } else if (c.rota && reto){ c.vai = reto.via; c.giro = 0; c.refaz = true; ok = true; } else ok = true; }
               if (ok && (reta || c.sirene) && !ld && podeEntrar(c, resta, faixaOcupada)) reserva(c); else { acc = Math.min(acc, idm(c.v, v0, T, c.a, Math.max(c.b, 2.4), Math.max(resta + S0 - .8, .1), c.v)); if (!ld && v.para.espera === null && !v.para.sinal){ v.para.espera = v.id; v.para.tEspera = t; } } } }
           // fechou o sinal e ainda dá para parar: devolve a vaga e para
-          if (c.reservou && c.no && c.no === v.para && v.para.sinal && !c.sirene && resta > 0 && sinal(t, v.grupo) !== 'verde' && c.v * c.v / 8.5 + .4 < resta) cancela(c);
+          if (c.reservou && c.no && c.no === v.para && v.para.sinal && !c.sirene && resta > 0 && sinal(t, v.grupo) !== 'verde' && (c.v * c.v / 8.5 + .4 < resta || c.v < 1)) cancela(c);
           c.tVez = c.reservou && resta > 0 && c.v < .3 ? (c.tVez || 0) + dt : 0; if (c.tVez > 8 && !c.sirene){ cancela(c); c.cede = t + 4; c.tVez = 0; }      // pediu a vez e não conseguiu sair do lugar: passa para outro
           if (c.reservou && ld && resta > 0) cancela(c);      // alguém entrou na frente: a vez passa a ser dele
           if (c.s < 0 && c.giroEnt) acc = Math.min(acc, ((c.moto ? 6.5 : c.onibus ? 4 : 5.2) - c.v) * 1.5);
@@ -197,6 +200,8 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
             c.distraido = r.entre(.9, 2.6);
           acc = lim(acc, -(lead && alvo < c.v * .7 ? AP * molha * .6 : 6.5), c.a); c.ac += (acc - c.ac) * Math.min(1, dt * 9); if (acc < c.ac) c.ac = acc; c.freio = c.ac < -.5 || c.v < .1; const va = c.v; c.v = Math.max(0, c.v + c.ac * dt); c.s += (va + c.v) / 2 * dt;
           for (const o of FX.saindo) if (o !== c && o.s > c.s && c.s > o.s - o.len && va - o.v > .8){ c.s = Math.max(o.s - o.len - .02, c.s - 3 * dt); if (va - o.v > 2) bate(c, o, va - o.v, 'distração'); else c.v = Math.min(c.v, o.v); }      // encostar devagar não é batida: freia e segue
+          // parou colado: dá uma rezinha, se houver espaço atrás
+          if (ld && c.v < .25 && ld.v < .25 && c.estado === 'anda' && !c.moto){ const g = ld.s - ld.len - c.s; if (g < .8 && g > -1.5){ const l = F(v, c.f).l, b = l[l.indexOf(c) - 1], tras = b ? c.s - c.len - b.s : c.s - c.len; if (tras > Math.max(g, 0) + .15) c.s -= .4 * dt; } }
           if (ld && c.s > ld.s - ld.len){ const dvb = Math.max(.5, va - ld.v); c.s = Math.max(ld.s - ld.len - .02, c.s - 3 * dt); if (t - c.trocou > 2.5 && t - ld.trocou > 2.5 && dvb > .8) bate(c, ld, dvb, c.distraido > -.6 && c.distrai ? 'distração' : ld.estado === 'batido' ? 'freou tarde' : null); c.v = Math.min(c.v, ld.v); }
           if (!ld && lead && alvo < .3 && c.v > lead.v) c.v = lead.v;
           if (c.v < .3){ c.tParado += dt; const verde = !v.para.sinal || sinal(t, v.grupo) === 'verde'; if (ld && ld.v < .3 && verde && alvo < 6 && !c.sirene && !ld.servico) { if ((c.tAtras += dt) > c.paciencia){ c.tAtras = r.entre(-6, 0); buzina(c, .35 + c.pavio * .5); } } } else { c.tParado = 0; c.tAtras = Math.max(0, c.tAtras - dt); c.presoEm = null; }

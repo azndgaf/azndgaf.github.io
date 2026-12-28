@@ -1,8 +1,8 @@
 // Casa de rua: muro, portão, jardim, fachada com vão de verdade, telha uma a uma. Cada casa lê a ficha dela (dados/augusta.json, lotes de tipo `casa`, escritos por ferramentas/casas.py).
 // Da folha da porta para dentro é dos Interiores: a parede da frente abre exatamente onde a ficha diz. Medidas em metros.
-import { T, C, hex, mix, sat, cmix, sorte } from './malha.js?v=70';
-import { celula, janela, folhasVeneziana, gradil, cano, arSplit, arJanela, disco, lajeDe, toldo, moldura, pcDe, folhagem, pecaM } from './predio.js?v=70'; import { PECAS } from './pecas-casas.js?v=70';
-import { saco, uvM } from './miudos.js?v=70';
+import { T, C, hex, mix, sat, cmix, sorte } from './malha.js?v=71';
+import { celula, janela, folhasVeneziana, gradil, cano, arSplit, arJanela, disco, lajeDe, toldo, moldura, pcDe, folhagem, pecaM } from './predio.js?v=71'; import { PECAS } from './pecas-casas.js?v=71';
+import { saco, uvM } from './miudos.js?v=71';
 const P = (m, cam, cor, suj = .4, lustro = 0, metal = 0) => m.mat(T.PAREDE, cam, cor, suj, lustro, metal), FERRO = [44, 46, 46], ACO = [176, 178, 178], CONC = [172, 168, 158], CLARO = [232, 229, 220], MAD = [112, 72, 46];
 const tem = (s, ...w) => w.some((x) => (s || '').toLowerCase().includes(x)), ESPELHO = .17, PISO = .3;
 const dentroP = (Q, x, z) => { let d = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) if (Q[i][1] > z !== Q[j][1] > z && x < (Q[j][0] - Q[i][0]) * (z - Q[i][1]) / (Q[j][1] - Q[i][1]) + Q[i][0]) d = !d; return d; };

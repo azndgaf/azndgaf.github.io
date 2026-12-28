@@ -1,6 +1,6 @@
 // Motor de som do Cr1me Hed1ondo. Módulo puro: sem Three.js, sem DOM. Serve para AudioContext e OfflineAudioContext (testes).
 //
-//   import { criaSom } from './som.js?v=70';
+//   import { criaSom } from './som.js?v=71';
 //   const som = await criaSom(AC, { base: 'campo/som/', parede: (ax, ay, az, bx, by, bz) => 0 a 1 });
 //   som.lugar({ tipo: 'avenida', largura: 48, altura: 60 });      // refaz o eco quando o jogador muda de rua
 //   a cada quadro:  som.ouvinte({ x, y, z, fx, fz, vx, vz, dentro, isola });  som.quadro(dt);
@@ -81,8 +81,8 @@ export function ecoDoLugar(sr, op = {}){
 
 /* ---------- o motor ---------- */
 export async function criaSom(AC, op = {}){
-  const base = op.base ?? './', lista = op.lista || await (await fetch(base + 'jogo.json')).json(), MAX = op.vozes || 60, RESERVA = Math.round(MAX * .28), acaso = op.acaso || Math.random;
-  const opc = { zumbido: 1, eco: 1, ...op.opcoes }, est = { vozes: 0, pico: 0, roubadas: 0, recusadas: 0, virtuais: 0, erros: [], bytes: 0 };
+  const base = op.base ?? './', lista = op.lista || await (await fetch(base + 'jogo.json')).json(), acaso = op.acaso || Math.random;
+  let MAX = op.vozes || 60, RESERVA = Math.round(MAX * .28), HMAX = op.hrtf ?? 8; const opc = { zumbido: 1, eco: 1, ...op.opcoes }, est = { vozes: 0, pico: 0, roubadas: 0, recusadas: 0, virtuais: 0, erros: [], bytes: 0 };
   const EV = new Map(), MOT = new Map(); for (const a of lista){ if (a.motor){ const m = MOT.get(a.motor) || { pe: [], alivio: [] }; m[a.carga].push(a); MOT.set(a.motor, m); } const e = a.evento || a.id; if (!EV.has(e)) EV.set(e, []); EV.get(e).push(a); if (e !== a.id && !EV.has(a.id)) EV.set(a.id, [a]); }
   for (const m of MOT.values()) for (const k of ['pe', 'alivio']) m[k].sort((a, b) => a.giro - b.giro);
 
@@ -125,7 +125,7 @@ export async function criaSom(AC, op = {}){
   const canais = []; for (let i = 0; i < MAX + 10; i++){ const f = filtro(21000), g = no(0), p = AC.createStereoPanner(), e = no(0); f.connect(g); g.connect(p); f.connect(e); e.connect(ecoE); canais.push({ f, g, p, e, src: null, a: null, dono: null, bus: null, h: null }); }
   // ouvido 3D: os sons importantes mais próximos passam por HRTF, que distingue frente, trás e altura. Os demais só têm lado
   const HR = []; for (let i = 0; i < (op.hrtf ?? 8); i++){ const n = AC.createPanner(); n.panningModel = 'HRTF'; n.distanceModel = 'linear'; n.rolloffFactor = 0; n.positionZ.value = -1; HR.push({ n, livre: true }); } const IMPORTA = { arma: 3, batida: 3, buzina: 2, luta: 2, passo: 2, impacto: 2, sirene: 2, motor: 1, pneu: 1, veiculo: 1 };
-  function ouve3d(c, v, d){ const w = v.dois || v.meu ? 0 : IMPORTA[v.tipo] || 0; if (!w || d < 1 || d > (w > 2 ? 400 : 45)) return; const L = HR.filter((h) => h.livre); if (!L.length || (w < 2 && L.length <= 4)) return; c.h = L[0]; c.h.livre = false; }
+  function ouve3d(c, v, d){ const w = v.dois || v.meu ? 0 : IMPORTA[v.tipo] || 0; if (!w || d < 1 || d > (w > 2 ? 400 : 45)) return; const L = HR.filter((h) => h.livre); if (!L.length || HR.length - L.length >= HMAX || (w < 2 && L.length <= 4)) return; c.h = L[0]; c.h.livre = false; }
   const vivos = () => canais.reduce((s, c) => s + (c.src && !c.saindo ? 1 : 0), 0), ultimo = new Map();
   function escolhe(ev, forca){ let L = EV.get(ev); if (!L){ if (!est.erros.includes('sem ' + ev)) est.erros.push('sem ' + ev); return null; } if (L.length > 1 && forca !== undefined){ const q = L.filter((a) => forca >= a.forca[0] - 1e-6 && forca <= a.forca[1] + 1e-6); if (q.length) L = q; } if (L.length === 1) return L[0]; const u = ultimo.get(ev), q = L.filter((a) => a.id !== u), a = q[Math.floor(acaso() * q.length)]; ultimo.set(ev, a.id); return a; }
   // para onde e com que força vai o som v agora. v: { x, y, z, vol, mesa, dois (sem posição), parede }
@@ -212,7 +212,9 @@ export async function criaSom(AC, op = {}){
     est.vozes = vivos(); est.pico = Math.max(est.pico, est.vozes); est.virtuais = virt; }
 
   lugar(op.lugar || { tipo: 'avenida' });
-  return { AC, lista, est, opcoes: opc, bus: BUS, carrega: (id) => Promise.all((EV.get(id) || []).map(carrega)), etapa, lugar, preparaLugar: (l) => lugar(l, true), ouvinte, quadro, toca, fonte, motor, ambiente, tiro, capsula, bala, fachadas, get ouvido3d(){ return HR.filter((h) => !h.livre).length; }, abaixa, falando, machuca, preparaMotor: banco, get motoresVivos(){ return GR.nos.filter((n) => n.dono).length; }, eventos: () => [...EV.keys()], motores: () => [...MOT.keys()],
+  // aperta ou solta com o jogo andando: menos vozes, menos motores ao vivo, menos ouvido 3D. Nunca passa do que foi criado no começo
+  const V0 = MAX, M0 = GR.max; function limite({ vozes = V0, motores = M0, hrtf = HR.length } = {}){ MAX = Math.min(V0, vozes); RESERVA = Math.round(MAX * .28); GR.max = Math.min(M0, motores); HMAX = Math.min(HR.length, hrtf); return { vozes: MAX, motores: GR.max, hrtf: HMAX }; }
+  return { AC, lista, est, opcoes: opc, limite, bus: BUS, carrega: (id) => Promise.all((EV.get(id) || []).map(carrega)), etapa, lugar, preparaLugar: (l) => lugar(l, true), ouvinte, quadro, toca, fonte, motor, ambiente, tiro, capsula, bala, fachadas, get ouvido3d(){ return HR.filter((h) => !h.livre).length; }, abaixa, falando, machuca, preparaMotor: banco, get motoresVivos(){ return GR.nos.filter((n) => n.dono).length; }, eventos: () => [...EV.keys()], motores: () => [...MOT.keys()],
     // para ligar as vozes e a música que já existem no jogo: fala.connect(som.entrada('fala'))
     entrada: (b) => BUS[b].e, volume(b, x){ (b === 'geral' ? geral : BUS[b].vol).gain.setTargetAtTime(x, AC.currentTime, .05); }, calaTudo(){ for (const f of [...fontes]) f.para(.05); camas.clear(); for (const c of canais) larga(c, .05); } };
 }

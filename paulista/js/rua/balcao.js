@@ -1,7 +1,7 @@
 // Comprar no balcão: fila, pedido, balança, caixa, dinheiro com troco de verdade, Pix, cartão e a fala da atendente. Sem DOM.
 // A tela lê `opcoes()` e `estado`; a voz, a boca e os clipes leem `le()`. Tempo em segundos de verdade: conversa não acelera.
-import { criaSorte, lim } from './base.js?v=70';
-import { reais } from './dinheiro.js?v=70';
+import { criaSorte, lim } from './base.js?v=71';
+import { reais } from './dinheiro.js?v=71';
 
 export const PECAS = [200, 100, 50, 20, 10, 5, 2, 1, .5, .25, .1, .05], PESO = { pao_frances_kg: 50, pao_integral_kg: 50, sonho_kg: 90, pao_italiano_kg: 420, brioche_kg: 100 };      // gramas de uma unidade
 const C = (v) => Math.round(v * 100), PC = PECAS.map(C);

@@ -3,7 +3,7 @@
 //   preso no mundo:  agarra(ator, 'R', noMundo(g, obj3d), peso, g.g, pesoDedos)    a mão obedece ao objeto
 //   solto:           naMao(g, ator, 'R', obj3d)                                     o objeto obedece à mão
 //   largou:          const v = mao.solta()  ->  { v: V3, w: V3 }                    velocidade e giro para soltos.poe
-import * as THREE from 'three'; import { medeMao, fecha, maoQ, MOLE } from './maos.js?v=70';
+import * as THREE from 'three'; import { medeMao, fecha, maoQ, MOLE } from './maos.js?v=71';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, v3 = (a) => new V3(a[0], a[1], a[2]);
 export const TIPOS = ['cilindro_grosso', 'cilindro_fino', 'gancho', 'pinca', 'pinca_larga', 'palma'];
 // { caixas: [[x,y,z,hx,hy,hz]], giro: [[y,raio]], capsulas: [[ax,ay,az,bx,by,bz,r]], toros: [[x,y,z,nx,ny,nz,R,r]] }: as duas primeiras são as de fisica/soltos.js

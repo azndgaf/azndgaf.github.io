@@ -1,6 +1,6 @@
 // Clipes da Animação que o jogo ainda não leva no banco do jogador (mira e parkour). Entram no Ator quando alguém pede, uma vez, só do sexo do corpo.
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Clipe } from '../anima/anima.js?v=70';
+import { Clipe } from '../anima/anima.js?v=71';
 const pedidos = new Map();
 // devolve true quando todos os clipes pedidos já estão no Ator. Se o banco do jogo já os trouxer, usa os dele
 export function bancoDe(ator, parte, nomes = null){ const s = ator.sexo === 'f' ? 'f' : 'm', k = `${parte}-${s}`; let q = pedidos.get(k); if (nomes && nomes.every((n) => ator.C[n])) return true;

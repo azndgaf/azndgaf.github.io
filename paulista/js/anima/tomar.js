@@ -3,17 +3,17 @@
 //   Com a missão do Sistemas (?missao=1), a cena é a que a regra escolheu (jeito e reação), e a regra só fecha quando a animação acaba.
 //   ?teste=tomar: um carro parado na travessa, sem trânsito. 1 a 5 escolhem a cena, 6 é carro vazio, V troca a câmera.
 import * as THREE from 'three';
-import { groundH } from '../shared.js?v=70';
-import { livre } from '../camera3.js?v=70';
-import { chaveDe } from '../solta.js?v=70';
-import { Ator, Clipe, novoRoubo, CENAS } from './anima.js?v=70';
-import { encaixe, MACANETA } from './carros.js?v=70';
-import { comPegas, PORTA } from './portas.js?v=70';
-import { cabineDe } from './volante-dados.js?v=70';
+import { groundH } from '../shared.js?v=71';
+import { livre } from '../camera3.js?v=71';
+import { chaveDe } from '../solta.js?v=71';
+import { Ator, Clipe, novoRoubo, CENAS } from './anima.js?v=71';
+import { encaixe, MACANETA } from './carros.js?v=71';
+import { comPegas, PORTA } from './portas.js?v=71';
+import { cabineDe } from './volante-dados.js?v=71';
 // a mão fecha na maçaneta, no peitoril, no apoio e no aro deste carro; carro que não está em portas.js segue como antes
 const maos = (carro, A, D, info) => { try { return PORTA[D.J.id] ? comPegas(carro, A, D.J, cabineDe(info)) : carro; } catch (e){ console.warn('mãos na porta:', e); return carro; } };
-import { abreGz } from './jogo.js?v=70';
-import { criaMotoristas } from './motoristas.js?v=70';
+import { abreGz } from './jogo.js?v=71';
+import { criaMotoristas, matrizDoCarro } from './motoristas.js?v=71';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, PI = Math.PI, volta = (a) => a - Math.round(a / (2 * PI)) * 2 * PI, lim = (x, a, b) => Math.max(a, Math.min(b, x)), suave = (t) => { t = lim(t, 0, 1); return t * t * (3 - 2 * t); };
 const PARTIDA = -72 * PI / 180, EIXO = new V3(0, 1, 0);
 
@@ -33,7 +33,7 @@ export function criaTomar({ life, scene, P, camera, dirigir, entra, corpo, cam, 
   function situa(c, x0){ if (c.fis && c.fora){ c.fis.decompose(raiz.position, q1, S1); raiz.position.add(p1.set(x0, 0, 0).applyQuaternion(q1)); raiz.quaternion.copy(q1).multiply(q2.setFromAxisAngle(EIXO, PI / 2)); } else { const y = rumoDe(c); raiz.position.set(c.x + Math.cos(y) * x0, 0, c.z - Math.sin(y) * x0); raiz.quaternion.setFromAxisAngle(EIXO, y + PI / 2); } raiz.updateMatrixWorld(true); }
   const local = (x, z, y = 0) => raiz.localToWorld(p2.set(x, y, z)).clone(), dentroDo = (x, z) => raiz.worldToLocal(p2.set(x, 0, z)).clone();
   function porta(c, rad){ if (!c.pecas){ const K = corte(c); if (!K) return; c.pecas = {}; for (const p of K.pecas) if (p.vale) c.pecas[chaveDe(p)] = { t: p.t, l: p.l, vida: 1, est: 0, a: 0, w: 0, lado: 0, p }; } const q = c.pecas['portaF-1']; if (!q || q.est >= 2) return; c.golpes ||= []; c.portaV = rad > .004; const est = rad > .004 ? 1 : 0; q.a = rad; q.w = 0; if (q.est !== est){ q.est = est; c.pecasV = (c.pecasV || 0) + 1; } }
-  const estaca = (c) => { const y = rumoDe(c); if (!c.fora){ life.tomar(c); c.ux = Math.cos(y); c.uz = -Math.sin(y); c.yawF = y; } c.v = 0; if (!c.fis) c.fis = new THREE.Matrix4(); c.fis.compose(p1.set(c.x, c.yF && c.yF > .06 ? c.yF : 0, c.z), q1.setFromAxisAngle(EIXO, y), S1.set(1, 1, 1)); c.yawF = y; };
+  const estaca = (c) => { const y = rumoDe(c); if (!c.fora){ life.tomar(c); c.ux = Math.cos(y); c.uz = -Math.sin(y); c.yawF = y; } c.v = 0; if (!c.fis) c.fis = matrizDoCarro(c, y, new THREE.Matrix4()); else { const h = c.fis.elements[13]; c.fis.compose(p1.set(c.x, Math.abs(h) > .06 ? h : 0, c.z), q1.setFromAxisAngle(EIXO, y), S1.set(1, 1, 1)); } c.yF = c.fis.elements[13]; c.yawF = y; };
 
   // ---------- quem dirigia: um corpo inteiro, com o rosto que estava desenhado ao volante
   let ordem = null; function avatarDoVolante(c){ const A = life.people.avatares; if (!ordem){ const comum = new Set(['adulto', 'negócios', 'entrega', 'esporte']), nota = (x) => (x.uso === 'rua' || x.uso === 'social' ? 2 : 0) + (comum.has(x.tipo) ? 1 : 0); ordem = A.map((_, i) => i).sort((a, b) => nota(A[b]) - nota(A[a])).slice(0, 3); } return ordem[(c.quem ?? 0) % ordem.length]; }

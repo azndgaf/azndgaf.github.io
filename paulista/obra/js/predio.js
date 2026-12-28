@@ -1,9 +1,9 @@
 // Gerador de prédio: recebe um lote (formato em dados/augusta-exemplo.json) e escreve o prédio na malha, em quatro níveis de detalhe.
 // nd 0 = até 45 m (tudo modelado) · 1 = até 120 m (vão com profundidade, sem miudeza) · 2 = até 350 m (vão chapado) · 3 = silhueta com janela desenhada no material
-import { materia, T, C, hex, cmix, mix, sat, sorte } from './malha.js?v=70';
-import { LETREIROS, AVISOS, porRamo } from './letreiros.js?v=70'; import { PECAS as DO_MARCA } from './pecas-casas.js?v=70';
+import { materia, T, C, hex, cmix, mix, sat, sorte } from './malha.js?v=71';
+import { LETREIROS, AVISOS, porRamo } from './letreiros.js?v=71'; import { PECAS as DO_MARCA } from './pecas-casas.js?v=71';
 
-export const SALA = { banco: 10, boteco: 0, bar: 0, cafe: 1, padaria: 1, roupa: 2, mercado: 3, papelaria: 3, chaveiro: 18, barbearia: 4, salao: 4, livraria: 5, restaurante: 6, lanchonete: 1, farmacia: 7, otica: 7, discos: 8, instrumentos: 8, tatuagem: 9, portaria: 10, galeria: 11, brecho: 19 };
+export const SALA = { banco: 21, boteco: 0, bar: 0, cafe: 1, padaria: 1, roupa: 2, mercado: 3, papelaria: 5, celular: 23, perfumaria: 22, chaveiro: 18, barbearia: 4, salao: 4, livraria: 5, restaurante: 6, lanchonete: 1, farmacia: 7, otica: 22, discos: 8, instrumentos: 8, tatuagem: 9, portaria: 10, galeria: 11, brecho: 19 };
 const BRANCO = [236, 234, 226], PRETO = [28, 29, 31], ALU = [168, 171, 172], ALUESC = [58, 56, 54], FERRO = [52, 54, 52], CONC = [172, 168, 158], GRAN = [92, 92, 92], AO = [.42, .42, .75, .75];
 const P = (m, cam, cor, suj = .3, lustro = 0, metal = 0) => m.mat(T.PAREDE, cam, cor, suj, lustro, metal);
 
@@ -61,7 +61,7 @@ function folhasVeneziana(m, v, w, j, r, k, nd){ const L = (v.u1 - v.u0) / 2, yb 
     m.caixa(u0, u0 + .06, y0, y1, wb, wb + .035, 'fedt'); m.caixa(u1 - .06, u1, y0, y1, wb, wb + .035, 'fedt'); m.caixa(u0 + .06, u1 - .06, y0, y0 + .08, wb, wb + .035, 'ft'); m.caixa(u0 + .06, u1 - .06, y1 - .08, y1, wb, wb + .035, 'fst'); const n = Math.floor((y1 - y0 - .16) / .055); for (let i = 0; i < n; i++){ const y = y0 + .08 + (y1 - y0 - .16) * i / n, h = (y1 - y0 - .16) / n; m.q([u0 + .06, y, wb + .03], [u1 - .06, y, wb + .03], [u1 - .06, y + h, wb + .006], [u0 + .06, y + h, wb + .006], { ao: [1, 1, .4, .4] }); } } }
 const moldura = (m, v, w, l, e, cor, cam = C.REBOCO, topo = 0) => { P(m, cam, cor, .45); m.caixa(v.u0 - l, v.u0, v.y0, v.y1, w, w + e, 'fed'); m.caixa(v.u1, v.u1 + l, v.y0, v.y1, w, w + e, 'fed'); m.caixa(v.u0 - l, v.u1 + l, v.y1, v.y1 + l, w, w + e, 'ftsed'); if (topo) m.perfil(v.u0 - l - .08, v.u1 + l + .08, [[w, v.y1 + l], [w + topo * .5, v.y1 + l + .02], [w + topo, v.y1 + l + .1], [w + topo, v.y1 + l + .14], [w, v.y1 + l + .19]]); };
 // ---------- gradis, sacadas, ar-condicionado ----------
-function gradil(m, rec, u0, u1, y0, y1, w, nd, cor = FERRO, passo = .11, enfeite = 0){ if (m.b) m.solido(u0, u1, y0, y1 - .04, w - .015, w + .015, false, 'grade', 'barras');
+function gradil(m, rec, u0, u1, y0, y1, w, nd, cor = FERRO, passo = .11, enfeite = 0){ if (m.b) m.solido(u0, u1, y0, y1 - .04, w - .015, w + .015, false, 'grade', 'barras', (u1 - u0) / Math.max(2, Math.round((u1 - u0) / passo)));
   if (nd >= 2) return; if (nd === 1){ rec.mat(T.GRADE, C.METAL, cor, .4, .2, passo); rec.quadro(...m.salva()); rec.q([u0, y0, w], [u1, y0, w], [u1, y1, w], [u0, y1, w], { aux: [passo, u1 - u0, y1 - y0, 0], uv: [[0, 0], [u1 - u0, 0], [u1 - u0, y1 - y0], [0, y1 - y0]] }); return; }
   P(m, C.METAL, cor, .5, .3, .4); const n = Math.max(2, Math.round((u1 - u0) / passo)); m.caixa(u0, u1, y1 - .035, y1, w - .02, w + .02, 'fbtsed'); m.caixa(u0, u1, y0, y0 + .025, w - .012, w + .012, 'fbts'); for (let i = 0; i <= n; i++){ const u = mix(u0 + .008, u1 - .008, i / n); m.caixa(u - .007, u + .007, y0 + .025, y1 - .035, w - .007, w + .007, 'fbed'); if (enfeite && i < n && i % 2 === 0){ const a = (u1 - u0) / n * .5; const c = (y0 + y1) / 2; m.tubo([[u + a, c - .16, w], [u + a * 1.7, c - .08, w], [u + a, c, w], [u + a * .3, c + .08, w], [u + a, c + .16, w]], .006, 3); } } }
 function sacada(m, rec, u0, u1, y, prof, w, tipo, nd, r, k, cor){ const nova = tipo === 'vidro';

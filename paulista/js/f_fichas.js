@@ -1,7 +1,7 @@
 // Do catálogo (campo/carros/catalogo/carros.json) para a ficha de física. Quem chama lê o JSON e passa o objeto: aqui não há fetch nem disco.
 // O catálogo traz massa, potência, torque, pneu, tração, ABS e medidas. O resto (mola, amortecedor, relação de marcha, centro de massa) é ESTIMADO por classe e marcado em ficha.estimado.
-import { G, GRAU, lim } from './f_nucleo.js?v=70';
-import { novoPneu } from './f_pneu.js?v=70';
+import { G, GRAU, lim } from './f_nucleo.js?v=71';
+import { novoPneu } from './f_pneu.js?v=71';
 const CV = 735.5, KGFM = 9.80665, RPM = Math.PI / 30;
 // jeito de cada classe. hz: frequência da mola [frente, trás]; am: amortecimento; rola: graus de inclinação por g; cg: altura do centro de massa / altura do carro; frente: fração do peso na frente;
 // sub: quanto a roda da frente cede em curva (graus por g); vira: giro máximo da roda (graus); lento: segundos de batente a batente no teclado

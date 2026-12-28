@@ -26,6 +26,8 @@ export function criaGuarda(renderer){
   // em volta de um quadro do jogo. m: 1 ou 2
   G.abre = (m) => { modo = m; gasto = 0; quadro++; G.pulos = G.novos = 0; G.teto = m === 2 ? 40 : 8; };      // com a tela de carga na frente cabe mais por quadro
   G.fecha = () => { modo = 0; G.total += G.pulos; seguidos = G.pulos ? 0 : seguidos + 1; return G.pulos; };
+  // tudo o que se vê neste grupo já tem programa e textura na placa?
+  G.prontos = (raiz) => { let ok = true; const olha = (o) => { if (!ok || !o.visible) return; if (o.material && (o.isMesh || o.isPoints || o.isLine) && (!o.isInstancedMesh || o.count > 0)) for (const m of [].concat(o.material)){ if (m.visible === false) continue; const P = props.get(m), g = P.currentProgram; if (!g || pend.has(g.program) || !visto.has(m)){ ok = false; return; } } for (const f of o.children) olha(f); }; olha(raiz); return ok; };
   Object.defineProperty(G, 'limpos', { get: () => seguidos });
   G.relato = () => ({ paralelo: !!ext, pulados: G.total, naFila: pend.size, texturasEmFatias: G.texturas, msParado: Math.round(G.bloqueio), piorPrograma: Math.round(G.pior) });
   return G;

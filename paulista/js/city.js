@@ -1,10 +1,10 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=70';
-import { OSM } from './osm.js?v=70';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=70';
-import { FUNDOS_LESTE } from './osm_leste.js?v=70';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=71';
+import { OSM } from './osm.js?v=71';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=71';
+import { FUNDOS_LESTE } from './osm_leste.js?v=71';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=70';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=71';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -101,8 +101,9 @@ function loteTex(){
   const t = new THREE.DataTexture(d, MUNDO.n, 2, THREE.RGBAFormat, THREE.UnsignedByteType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
 }
 export const PANO = { value: null };      // panorama do céu (js/luz/ceu.js)
+import * as VIT from '../obra/js/vitrine.js?v=71'; VIT.liga(THREE).catch((e) => console.warn('vitrine', e));
 const facadeMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 }, ...ENVU(), uTex: U.tex, uCloudF: U.cloud,
+  uniforms: { ...VIT.uniformes, uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 }, ...ENVU(), uTex: U.tex, uCloudF: U.cloud,
     tPano: PANO,
     tWcon: { value: tex('tex/concreto/cor.jpg', true) }, tWreb: { value: tex('tex/reboco/cor.jpg', true) }, tWpas: { value: tex('tex/pastilha/cor.jpg', true) }, tWgra: { value: tex('tex/granito/cor.jpg', true) },
     tDoor: { value: tex('tex/porta_aco/cor.jpg', true) }, tGlass: { value: tex('acg/fachada_a/cor.jpg', true) }, tFarE: { value: tex('acg/fachada_b/emissao.jpg', true) },
@@ -116,6 +117,7 @@ const facadeMat = new THREE.ShaderMaterial({
     uniform sampler2D tPano, tWcon, tWreb, tWpas, tWgra, tDoor, tGlass, tFarE; uniform float uTex, uCloudF;
     // o que o vidro reflete: de dia o céu fotografado (HDRI), à noite o brilho da cidade com um resto das luzes do panorama noturno
     vec3 skyRef(vec3 r){ vec3 c = min(textureLod(tPano, equi(vec3(r.x, max(r.y, .01), r.z)), 1.5).rgb, vec3(6.)); vec3 rua = uAmb*.22 + uSunCol*max(uSunDir.y, 0.)*.05 + vec3(.07,.074,.082)*uLampOn; return mix(rua, c, smoothstep(-.04, .05, r.y)); }
+    ${VIT.GLSL}
     vec3 pal(float t){ return .55+.45*cos(6.2831*(t+vec3(0.,.33,.67))); }
     float n2(vec2 p){ return vnoise(p)*.65 + vnoise(p*2.3+7.)*.35; }
     vec3 signTex(float idx, vec2 sv){ float cx = mod(idx,4.), cy = floor(idx/4.); return texture2D(uSigns, vec2((cx+sv.x)/4., 1.-(cy+1.-sv.y)/16.)).rgb; }
@@ -266,7 +268,7 @@ const facadeMat = new THREE.ShaderMaterial({
             room = lc*b*.5;          // caminho barato: reflexo no chão e prédios muito distantes
             // de longe, as janelas acesas vêm de uma foto de fachada à noite (uma fileira da foto por andar)
             if(uTex > .5 && !gf && !resid) room = mix(room, texture2D(tFarE, vec2(vUv.x/38. + seed*7., c.y/16. + seed*3.)).rgb*(1.1+1.6*h3), .85);
-          } else {
+          } ${VIT.TROCA}else {
             // interior mapping: um raio entra pela janela e bate em parede, teto ou piso de uma sala imaginária
             vec3 d = vec3(dot(-V,T), -V.y, dot(-V,N));
             vec3 dc = d/vec3(cs.x, cs.y, depth);

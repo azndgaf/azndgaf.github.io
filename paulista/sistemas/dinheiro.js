@@ -1,7 +1,7 @@
 // Dinheiro: carteira, conta, Pix, cartão, contas a pagar, trabalho, saque, propina, compra e venda de carro.
 // Módulo puro. Tudo por dentro é CENTAVO INTEIRO, para nunca sumir nem nascer dinheiro por arredondamento; por fora entra e sai em reais.
 // Só dinheiro do jogo. Nada aqui compra com dinheiro de verdade, sorteia caixa nem imita cassino.
-import { criaSorte, lim } from './base.js?v=70';
+import { criaSorte, lim } from './base.js?v=71';
 
 export const cent = (v) => Math.round(v * 100), reais = (c) => c / 100;
 export const escreve = (v) => { const c = Math.abs(cent(v)), i = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+$)/g, '.'); return `${v < 0 ? '-' : ''}R$ ${i},${String(c % 100).padStart(2, '0')}`; };

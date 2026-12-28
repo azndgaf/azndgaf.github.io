@@ -1,10 +1,10 @@
 // A arma na mão do jogador, dentro do jogo. A regra é de tiro.js; o braço é o clipe mira_arma da Animação; a lataria furada é dirigir.tiro, do Dano; o som é do Som.
 // Botão direito mira, esquerdo atira, R recarrega, X guarda e saca. Sem arma no porte nada disto aparece.
-import { criaTiro } from './tiro.js?v=70';
-import { boxes, groundH } from '../shared.js?v=70';
+import { criaTiro } from './tiro.js?v=71';
+import { boxes, groundH } from '../shared.js?v=71';
 import * as THREE from 'three';
-import { std } from '../shared.js?v=70';
-import { alcanca } from '../anima/anima.js?v=70';
+import { std } from '../shared.js?v=71';
+import { alcanca } from '../anima/anima.js?v=71';
 
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, lim = (x, a, b) => Math.max(a, Math.min(b, x));
 // distância até a primeira caixa do cenário, num raio qualquer
