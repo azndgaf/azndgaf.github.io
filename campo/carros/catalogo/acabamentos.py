@@ -368,4 +368,33 @@ def cidadao(_,q,g):
     k=T([(.40,.68)])[0][0]; c['letras']=[('CIDADAO','t',k,.675,.022),('ZL 2.0','t',-k,.675,.022)]
     return c
 
-ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco,'grisalho':grisalho,'cidadao':cidadao}
+def _48x(_,q,g):
+    c=refaz(q); T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']; ed=c['ed']; c['bit']=.7385; c['raios']=dict(c['raios'],coluna_a=.075,quina_f=.25,ombro=.075)
+    # cupê: tampa comprida e reta, abaixo da base do vidro
+    k=[p for p in c['curvas']['capo'] if -1.15<p[0]<1.0]+[(1.22,.873),(1.55,.830),(1.85,.779),(2.03,.733),(2.18,.655)]; c['curvas']['capo']=[(-2.46,.946),(-2.30,.963),(-2.05,.963),(-1.80,.960),(-1.60,.956),(-1.36,.954)]+k
+    zb=.612; malas_sedan(c,[(-1.523,.600),(-1.70,.628),(-1.95,.640),(-2.15,.640)],(.636,.606),zb); c['mala_rente']=.020; c['passo_lat']=.017
+    # coluna de trás em ângulo reto; coluna do meio fina
+    c['dlo'].update(fim=-1.120,ponta=[],quebras=[],raio=.006); c['larg_b']=.080
+    # vinco fino na altura da maçaneta e dois cortes a 60 graus atrás da roda
+    c['calhas']=[]; c['vincos']=[dict(linha=[(2.00,.690),(ed,.742),(.50,.782),(-.60,.800),(et,.808),(-2.30,.806)],ini=-2.26,fim=1.98,some=.10,forca=.24,raio=.004,alcance=.12)]; c['vincos']+=trilho(c['vincos'][0])+cinta(c,-1.45,.62)
+    c['vincos_capo']=[dict(linha=[(.74,.52),(1.45,.37),(2.05,.150),(2.40,.08)],ini=.72,fim=2.45,some=.15,forca=.20,raio=.010,lado=1,alcance=.09)]
+    c['conchas']=[(c['colb']+.115,.752,.085,.028,.011)]; c['mac_mat']='pintura'; c['rasgos']=rasgos_gemeos(.880,.600,alt=.090,larg=.008,graus=30,vao=.034)
+    # farol: pálpebra reta em cima, dois dentes embaixo, dois copos redondos
+    a=F([(.400,.610),(.462,.610),(.476,.587),(.548,.587),(.562,.610),(.618,.610),(.632,.587),(.780,.598),(.787,.684),(.600,.692),(.400,.694)]); c['farol_pts']=[[a[i],a[(i+1)%len(a)]] for i in range(len(a))]
+    m=lambda y:F([(y,.65)])[0][0]; c['farol']=dict(lente='lente',fundo='farol_fundo',prof=.110,enc=.95,copos=[(m(.476),.643,.042,.070,'proj'),(m(.592),.643,.042,.070,'baixo'),(m(.705),.640,.030,.060,'seta')])
+    # etiqueta: pentágono de ponta para cima, o bico do capô acompanha
+    c['capo_frente']=F([(0,.7160),(.065,.7070),(.133,.6975),(.250,.6970),(.398,.6970)])
+    f=c['frente_']; ga=F([(.124,.64)])[0][0]; f.update(g_folga=.003,g_cima=F([(0,.7130),(.065,.7040),(.126,.6945)]),g_baixo=F([(0,.562),(.06,.562),(.118,.566)]),ga=ga-.6,barras=[.584,.606,.628,.650,.672,.692],b_inc=0,mat_barra='cromado',esp=.0045,emb=(.632,.034),filetes=4,saia=.205)
+    zp=.5555; xf=ed+float(np.sqrt(c['ra']**2-(zp-c['rz'])**2))+.008; la=lat(c,'f',xf,zp); c['pc_topo']=[(la*t,zp) for t in np.linspace(0,1,9)]; c['pc_emenda']=[(xf,zp),(xf+.004,.50),(xf+.014,.42)]
+    f['bocas']=[F([(0,.388),(.31,.386),(.350,.365),(.325,.288),(0,.280)]),F([(.450,.300),(.590,.300),(.620,.350),(.535,.392),(.450,.365)])]; c['placa_f']=.468; c['placa_f_dx']=.014
+    # lanterna: L deitado, ré clara em cima
+    s1=(lat(c,'t',-2.010,.742),.742); s2=(lat(c,'t',-1.975,.872),.872); L=T([(.480,.742),(.655,.884),(.655,.814),(.480,.810)]); c['lant_pts']=[[L[0],s1],[s1,s2],[s2,L[1]],[L[1],L[2]],[L[2],L[3]],[L[3],L[0]]]
+    u=lambda y:T([(y,.80)])[0][0]; c['lanterna']=dict(lente='lanterna',fundo='refletor',prof=.055,enc=.93,faixas=[(.60,.832,'lanterna'),(.832,1.0,'lente_re')],copos=[(u(.715),.784,.034,.040,'freio'),(u(.585),.776,.024,.034,'freio'),(u(.720),.856,.018,.034,'seta')])
+    xa=et-float(np.sqrt(c['ra']**2-(zb-c['rz'])**2))-.008; c['pt_topo']=denso(c,[(0,zb),(20,zb),(lat(c,'t',xa,zb),zb)]); c['pt_emenda']=[(xa,zb),(xa-.004,.55)]
+    c['placa_t']=.700; c['emb_t']=(.862,.036); x=c['extra']; x.pop('barra_luz',None); x.update(tanque=(-1.700,.720,.070),pisca=(ed-.47,.700),refletor_t=(T([(.62,.40)])[0][0],.400,4.5,.010))
+    c['roda']=dict(c['roda'],raios=5,paraf=5,janelas=[(.36,1.64,.30,.93),(-.13,.13,.36,.93)])
+    c['apoio_t']=False; c['xbanco']+=.05; c['xbanco_t']=c['xbanco']-.68
+    k=T([(.40,.66)])[0][0]; c['letras']=[('48X','t',k,.655,.024),('S 3.0','t',-k,.655,.024)]
+    return c
+
+ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco,'grisalho':grisalho,'cidadao':cidadao,'48x':_48x}

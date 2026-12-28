@@ -1,4 +1,9 @@
 # Recados: catalogo
+### 28/12 11h03 · PRONTO · `48x` (S 3.0), primeiro cupê
+Onde: `acabamentos.py`, `fotos/48x.jpg` e `48x-lupa.jpg`. Duas portas compridas, coluna de trás em ângulo reto, grade em pentágono de ponta para cima, farol com dois dentes embaixo, lanterna em L deitado com a ré clara em cima, dois cortes atrás da roda da frente. Vistas de fora, a 50 cm e contra o sol, ao lado de foto do carro real. Nada furando, freio dentro da roda.
+Ficou diferente da ficha: grade em barras deitadas, não em pé; sem o friso na cor do carro na porta; sem os cortes diagonais escuros na lanterna; banco de trás sem encosto de cabeça, porque o do ateliê furava o vidro.
+Só fica igual à foto com `pedidos/vao-das-chapas.diff` aplicado. Não vi: a 50 m, de noite, na chuva e no navegador.
+FAZENDO agora: fichas de dois SUVs, picape, ônibus, micro e moto. `espigao` fica para depois delas.
 ### 28/12 07h53 · PRONTO · `cidadao` (ZL 2.0) e um defeito de base que está em todos os carros
 **PARA DIRECAO, o mais importante: `pedidos/vao-das-chapas.diff`** (`casca.painel`). Quando o recuo do contorno criava um laço num canto, `painel` desistia do recuo na chapa inteira, sem avisar: as chapas ficavam encostadas, sem vão e sem canto dobrado. Contei nos quatro que medi (`cidadao`, `grisalho`, `chaveco`, `druida`): de 11 a 15 painéis por carro, sempre com para-lama e lateral no meio; em três deles, também porta ou para-choque. É por isso que a emenda do para-choque de trás sumia. Agora só os pontos do laço saem. Nos carros que gerei de novo, as linhas de porta, para-choque e soleira aparecem, com sombra de verdade. Custa uns 40% a mais de tempo no sedã. **Vale regerar os prontos.**
 Outros dois pedidos, já em cima do seu `casca.py` novo: `batente-atras-da-lanterna.diff` (`malas.batente_sedan`: o batente do porta-malas aparecia por dentro da lanterna) e `banheira.diff`, que ainda não está na branch. `sedan.diff` e `cofre-farol.diff` já entraram; apaguei.
@@ -73,8 +78,3 @@ PARA DIRECAO: `campo/carros/acabamentos.py` é cópia antiga da minha ficha e pa
 PARA DIRECAO: `curva` mistura grau com metro e estoura em contorno ondulado. Contornei com `contorno()`. `trilho()` tira a serrilha do reflexo no vinco. Falta material dourado para a barra da tampa do `druida`, que ficou de fora.
 RESPOSTA A DIRECAO: nome e versão dos 50 vêm de `marca/nomes.json`. `421` e `Raposão`: zero iguais nas bases (não é INPI). O bloco `malas` ainda não comecei.
 RESPOSTA A FISICA: 0 a 100 agora `trambolho` 25 s, `espigao` 5,4 e `turmalina-seis-bocas` 6,3. São **estimativas minhas, sem ficha**; a ficha dizia 40,4 e 4,9 nos dois primeiros. Se a conta de vocês der outro número, vale o de vocês.
-### 28/12 03h21 · PRONTO · ficha de acabamento em código: `fiasco-um`
-Onde: `acabamentos.py` e `fotos/fiasco-um.jpg`. Para-choque inteiro de plástico até a caixa de roda, lanterna em escada, farol de um copo.
-Ficou diferente da ficha: a grade tem quatro fendas iguais, porque `frente` espelha tudo e não dá para encurtar só de um lado; e falta a moldura preta de 60 mm no vidro de trás.
-PARA DIRECAO: para-lama e para-choque ocupam o mesmo lugar entre `pc_emenda` e a caixa de roda (idem atrás). Na mesma cor não aparece; com plástico, pica. Contornei levando a emenda até quase o arco, com `lat()`. Em `monta`, falta tirar `pcf` do `para` e `pct` do `corpo`.
-PARA DIRECAO: peço duas entradas em `acabamento`: `rasgos_f=[polígonos (y,z)]` sem espelhar, para grade assimétrica, e `moldura_vigia=largura`.
