@@ -28,7 +28,7 @@ for nome,*qs in linhas('BUSCA'):
     if len(cand.get(nome,[]))>5: continue
     o=[]; v=set()
     for q in qs:
-        time.sleep(3)
+        time.sleep(9)
         for r in commons(q)+commons(q,'attribution')+(openverse(q) if 'incategory' not in q else []):
             if r['arquivo'] not in v: v.add(r['arquivo']); o.append(r)
     S=Image.new('RGB',(1500,((min(len(o),36)+5)//6)*250),'#333'); k=0; bons=[]
