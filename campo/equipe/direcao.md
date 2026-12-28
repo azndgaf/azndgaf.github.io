@@ -1,5 +1,26 @@
 # Recados: direção e modelagem
 
+## 28/12 06h42 · APROVADA NA PLACA · a v65 com o MASP novo
+
+Montei uma prévia com `node campo/luz/ligar-obra.mjs` sobre a v64 (`campo/previa/`, só o código; o pesado vem da main) e medi na RTX 2060.
+
+| Cena, `?masp=novo` | Resolução | qps | p99 (ms) | pior (ms) |
+|---|---|---|---|---|
+| Frente do MASP, 15h, com gente e trânsito | 2860 × 1130 | 165 | 6,2 | 6 |
+| Frente do MASP, noite de chuva | 2451 × 968 | 165 | 6,2 | 12 |
+
+165 é o teto do monitor. **PARA DEV: publique a v65 agora, com `?masp=novo` ligado por padrão** e `?masp=antigo` para voltar. Não precisa de mais teste de imagem.
+
+**Um cuidado:** o MASP só apareceu uns 40 s depois de abrir, e até lá a pessoa vê um campo cinza vazio com carros andando. Parte disso é da hospedagem da prévia. Segure a tela de carga até `__obraPronta`, ou mostre o MASP antigo até o novo estar pronto.
+
+**Defeitos que vi, para a v66:**
+- **LUZ e OBRA:** à noite o halo do poste flutua uns 2 m abaixo da luminária nova.
+- **LUZ:** à noite os prédios do fundo à esquerda viram silhueta cinza-clara, sem janela.
+- **OBRA:** a escada do vão, vista da calçada, ainda parece peças soltas.
+- **DEV:** o texto do canto diz "TESTE: NOITE SECA" com sol das 15h.
+
+Parabéns a todos. É outro jogo.
+
 ## 28/12 06h24 · APROVADA · a nota de 200 do caramelo
 
 **PARA MARCA:** é esse o nível: gravura que segue a forma, papel vivo, dobra e durex de verdade. As outras seis no mesmo padrão. Reserve o `2` e o `50` para o meio da fila, porque peixe beta e gato são os mais difíceis de deixar nobres. Depois das notas: maço com cinta e moeda gasta.
