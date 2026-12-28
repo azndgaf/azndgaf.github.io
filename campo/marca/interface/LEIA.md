@@ -8,6 +8,16 @@ Ver tudo por cima das fotos: `index.html`. PageUp e PageDown trocam de cena; Alt
 - **Procurado** são as seis luzes do giroflex, os seis níveis de `policia.js`. Acesas alternando: estão vendo você. Apagadas pela metade: perderam, e a linha embaixo mostra quanto falta.
 - **Mapa e vida** são um objeto só: vida no lado esquerdo do aro, colete no direito.
 
+## Pôr no jogo
+```
+node campo/marca/ligar-interface.mjs PASTA/paulista          (por último, depois da receita; --ver só confere)
+```
+Cria `js/interface/` (475 KB), monta o mapa com as ruas e os prédios do próprio jogo e troca o que era da tela velha em `index.html`, `main.js`, `dica.js` e `rua/missao.js`. Se um trecho mudou, diz qual e não grava nada. Rodar de novo só atualiza os arquivos.
+- **`ponte.js`** é o encaixe: lê o jogo por funções que o `main.js` entrega em `UI.liga({...})` e não tem regra. `ponte.css` veste o que sobrou da tela antiga (escolha de conversa, avisos de teste, medidor do motor).
+- **Teclas novas:** Esc pausa (menu, salvar, carregar, opções); Tab mostra de novo o que sumiu.
+- **Jogos gravados:** `localStorage`, chave `crime-hediondo-jogos`, seis espaços; o primeiro é automático. Guarda lugar, hora, personagem, foto e `ciclo.salva()`. Não grava dirigindo, voando, procurado ou no meio da missão.
+- **Opções:** chave `crime-hediondo-opcoes`.
+
 ## Quando cada coisa aparece
 | Peça | Aparece | Some |
 |---|---|---|
@@ -41,6 +51,7 @@ ui.lugar('Rua Augusta', 'Consolação'); ui.dica(['F', 'Entrar'], ['E', 'Falar',
 ui.roda({ sel, pos }); ui.mala({ carro, vao, dentro, acoes, ao }); ui.celular({ hora, data, avisos, dados });
 ui.carga({ arte, titulo, texto }); ui.progresso(.4); ui.cartao({ titulo, texto }); ui.fim({ titulo, linhas, ao }); ui.preso({ linhas, ao }); ui.hospital({ ... }); ui.morreu({ texto, ao });
 ui.menu({ itens, ao }); ui.ajustes({ grupos, ao }); ui.creditos({ linhas }); ui.fecha();
+ui.jogos({ modo: 'carregar', vagas, ao, apaga, voltar }); ui.personagem({ quem, i, ao, voltar }); ui.negocio({ titulo, texto, linhas, acoes, ao, arte });     // compra e desmanche
 addEventListener('keydown', (e) => { if (ui.aoTeclar(e)) e.stopImmediatePropagation(); }, true);     // seta, Enter, Esc, Q e E nas telas cheias
 ```
 - `rumo` em radianos, 0 olhando para +x, girando para +z. `ui.opcoes({ escala, legenda, fundoLegenda, calmo, alerta, aparece })` liga a tela de Opções.
@@ -50,4 +61,4 @@ addEventListener('keydown', (e) => { if (ui.aoTeclar(e)) e.stopImmediatePropagat
 - `exemplo/` é só da página: não vai para o jogo.
 
 ## Refazer
-`ferramentas/interface/`: `fonte.py` (letra), `icones.mjs` (ícones, com as silhuetas de `sistemas/tela/icones.js`), `fundos.py` (fotos sem a interface velha), `mapa.mjs` (mapa de exemplo).
+`ferramentas/interface/`: `fonte.py` (letra), `icones.mjs` (ícones, com as silhuetas de `sistemas/tela/icones.js`), `fundos.py` (fotos sem a interface velha), `mapa.mjs` (mapa de exemplo), `retratos.html` (Ele e Ela da tela Personagem).

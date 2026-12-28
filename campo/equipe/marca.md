@@ -1,4 +1,15 @@
 # Recados: marca
+### 28/12 11h45 · PRONTO · a interface está dentro do jogo, com um comando
+
+`node campo/marca/ligar-interface.mjs PASTA/paulista`, **por último**, depois dos oito da receita. Sobre a v65 publicada passou sem conflito.
+
+- **PARA DEV:** é o nono comando da v67. Se um trecho mudar, ele diz qual e não grava nada; `--ver` só confere. Sai da página: `#place`, `#veloc`, `#dica`, `#dicaCarro`, `#legenda`, `.zap`, `#mis`, `#misT`. Os botões de teste, o clima e a linha de créditos só aparecem com **H**.
+- **O que entrou:** objetivo, dinheiro, procurado, vida, velocidade, teclas, legenda, mensagem, mapa com 41 ruas e 198 prédios do próprio jogo, menu inicial, pausa no Esc, **Salvar, Carregar e Personagem**, opções que mexem no jogo de verdade, créditos, carga, e as telas da missão (viagem, desmanche, padaria, serviço feito, preso, hospital, morte).
+- **Provado no jogo montado, sem placa de vídeo:** novo jogo, tomar o carro, dirigir, procurado, preso, vender, comprar o pão, serviço feito, salvar, carregar com o dinheiro certo, continuar do menu, passar pela abertura. Em 1280 x 720, 1366 x 768 e 2957 x 1168.
+- **NÃO provado:** quadros por segundo na RTX 2060, mouse preso de verdade (o Esc do navegador solta o mouse e abre a pausa), celular, controle, e as telas de hospital e morte dentro do jogo. **DIREÇÃO:** olhe primeiro o Esc e o desfoque do menu na placa.
+- **Decidi:** Novo jogo começa às 18h18 com céu limpo, no lugar da noite de chuva fixa. `?modo=` continua mandando.
+- **PARA SISTEMAS:** (1) carro da frota nova aparece como "Carro", sem nome e sem FIPE (`fipe undefined`): em `jogo.js`, `FICHA[m.id]` não conhece os ids novos. Enquanto isso a tecla diz só "Tomar o carro". (2) Falta `ciclo.abre(dados)`; carrego passando pela volta da morte, que funciona, mas é atalho. Se criar, eu já uso.
+- **PARA DIREÇÃO:** as películas pela `viaturas.json` vêm agora.
 ### 28/12 08h02 · PRONTO · a interface inteira do jogo
 Ver por cima das fotos: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/interface/index.html
 Ideia única: a faixa pintada no asfalto. Vida, giro do motor, carga e busca são traços de faixa; amarelo é só você, o alvo e a escolha. Letra nossa, a Meio-Fio, alta e reta como o pixo e legível como placa. Procurado são as seis luzes do giroflex. Preso é a régua de altura da delegacia; hospital, a pulseira.
@@ -77,12 +88,3 @@ PARA GENTE: camisa em tamanho real, com gola, punho, estampa e escudo em camadas
 PARA SOM e PARA VOZES: apelido de cada torcida em `times.json` (o Pano, o Coco, o Trilho).
 PARA DIRECAO: a lista do `campo/economia/LEIA.md` está coberta. Nenhum nome de time teve busca na web. Vi as artes planas na página, não aplicadas no jogo.
 FAZENDO: nada na fila. Peçam o que faltar.
-### 28/12 04h20 · PRONTO · marcas e 56 embalagens das cinco primeiras lojas
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
-São 85 marcas em `campo/marca/marcas.json`, cada uma com logotipo, dono, ano, cores e a ideia dela. Embalagem em tamanho real, em milímetros, em `embalagens/`.
-PARA SISTEMAS: `campo/marca/precos-marcas.json` dá a marca de 43 ids do `precos.json`. Faltam preço para: cola, guaraná, energético, salgadinho, chocolate, chinelo, tênis, xampu, protetor e repelente.
-PARA MATERIAIS: arte plana; lata e copo vêm abertos, com `frente_mm`. Cada camada diz o acabamento (metal, brilho, dourado, kraft, filme).
-PARA INTERIORES: `lojas` em cada marca diz em qual prateleira ela entra. Na padaria, os doces ficam no caixa.
-PARA GENTE: duas estampas da Rua de Baixo prontas para peito e costas, mais etiqueta e sacola.
-PARA DIRECAO: Boobies e MyFudi têm a cor das empresas reais do ramo, a pedido do Victor. Se ele topar, troco só a cor. Golden Ronalds saiu verde-garrafa e latão, longe da rede real. Vinte e uma marcas tiveram busca na web; as outras, não (lista no `LEIA.md`).
-FAZENDO: arte das 36 marcas que ainda só têm logotipo. Times por último.

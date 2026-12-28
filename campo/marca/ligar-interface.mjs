@@ -1,0 +1,75 @@
+// Põe a interface no jogo: objetivo, dinheiro, mapa, velocidade, teclas, legenda, mensagem, menu, salvar e carregar, personagem, opções, créditos e carga.
+//   node campo/marca/ligar-interface.mjs PASTA/paulista          (por último, depois dos outros comandos; --ver só confere)
+// Se um trecho do jogo mudou, diz qual e NÃO GRAVA NADA. Rodar de novo atualiza js/interface/.
+import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), P = path.resolve(process.argv[2] || 'paulista'), VER = process.argv.includes('--ver'), sai = (m) => { console.error('NÃO GRAVEI NADA. ' + m); process.exit(1); };
+for (const f of ['index.html', 'js/main.js', 'js/dica.js', 'js/osm.js']) if (!fs.existsSync(path.join(P, f))) sai('Não achei ' + path.join(P, f));
+const A = {}, le = (f) => A[f] ??= fs.readFileSync(path.join(P, f), 'utf8'), falta = [], v = (le('js/main.js').match(/shared\.js\?v=(\d+)/) || [0, '0'])[1], ja = le('js/main.js').includes('interface/ponte.js'), temMissao = fs.existsSync(path.join(P, 'js/rua/missao.js'));
+const troca = (f, l) => { let s = le(f); for (const [nome, de, para, vezes = 1] of l){ const re = typeof de === 'string' ? de : new RegExp(de.source, 'g' + de.flags.replace('g', '')), n = typeof de === 'string' ? s.split(de).length - 1 : (s.match(re) || []).length; if (n !== vezes){ falta.push(`${nome} (${path.basename(f)}${n ? `, aparece ${n} vezes` : ''})`); continue; } s = typeof de === 'string' ? s.split(de).join(typeof para === 'function' ? para(de) : para) : s.replace(re, para); } A[f] = s; };
+// apaga do texto, sem depender de quem mais mexeu na linha
+const tira = (nome, t, vezes) => [nome, t, '', vezes];
+
+// o que a interface lê do jogo e o que ela pode mandar. Entra no main.js no lugar dos cliques das dicas velhas
+const JOGO = `{ const solta = () => { for (const k in keys) keys[k] = false; }, tomaMouse = () => { canvas.focus(); if (!touch && !mouseFree) try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) { /* o clique na cena prende */ } };
+    const AJ = { qualidade: [() => !manualQ ? 0 : { low: 1, med: 2, ultra: 3 }[quality] || 0, (i) => { if (i) setQuality(['', 'low', 'med', 'ultra'][i], true); else { manualQ = false; resize(); } }], borrao: [() => borrao.f ? 1 : 0, () => $('borrao').click()], camPe: [() => camPe, (i) => { camPe = i; gravaCam('paulista-cam-pe', i); bracoPe.zera(); }], camCarro: [() => dirigir.camModo, (i) => { dirigir.trocaCamera(i); gravaCam('paulista-cam-carro', i); }], legenda: [() => legOn ? 1 : 0, () => trocaLegendas()] };
+    const rua = () => life.rua && life.rua.rua; UI.liga({ dentro: () => entered, dirigindo: () => dirigir.dirigindo, voando: () => fly, conversando: () => !!escolheMenu || dialogo.aberto !== null && dialogo.aberto !== undefined, falando: () => legT > 0,
+      pose: () => ({ x: P.x, y: P.y, z: P.z, yaw, pitch }), quem: () => dialogo.est.personagem, troca: (q) => { dialogo.troca(q); try { localStorage.setItem('paulista-personagem', q); } catch (e) { /* vale só agora */ } },
+      policia: () => MISSAO && rua() ? rua().policia : null, viaturas: () => rua() ? rua().cidade.policia.unidades.map((u) => u.veic).filter(Boolean) : [], saude: () => { const j = MISSAO && rua() && rua().jogador; return j ? { saude: j.saude.sangue / 100, colete: (MISSAO.ciclo.porte.colete || 0) / 100 } : null; },
+      relogio: () => { const c = MISSAO && rua() ? { h: rua().hora, dia: rua().dia } : env.horaCena(); return { h: c.h, dia: c.dia, modo: env.mode }; }, missao: () => MISSAO, fechaMissao: () => window.__fechaMissao && window.__fechaMissao(), async abreMissao(){ if (!Q.get('modo') && env.mode === 'noite'){ env.setMode('sol'); env.setClock('18:18'); env.update(0, 0, true); } if (life.rua) await life.carsReady; return window.__abreMissao ? window.__abreMissao() : null; },
+      entra: () => $('go').click(), poe: (p, j) => { fly = false; P.set(p.x, groundH(p.x, p.z) + EYE, p.z); yaw = lastYaw = p.yaw; pitch = p.pitch; vel.set(0, 0, 0); roll = 0; if (j.modo) env.setMode(j.modo); if (j.modo !== 'vivo') env.setClock(String(Math.floor(j.h)).padStart(2, '0') + ':' + String(Math.floor(j.h % 1 * 60)).padStart(2, '0')); env.update(0, 0, true); if (rua()) rua().pula(j.h, j.dia); },
+      tiraDoCarro: () => { if (dirigir.dirigindo){ dirigir.meu.v = 0; saiDoCarro(); } }, solta, prende: tomaMouse, livraMouse: () => { solta(); if (document.pointerLockElement){ UI.vaiSoltar(); document.exitPointerLock(); } }, foco: () => canvas.focus(), som: (on) => { if (AC) on ? AC.resume() : AC.suspend(); }, volume: (x) => { volume = x; if (geral) geral.gain.value = soundOn ? volume : 0; },
+      ajuste: (k, i) => { if (i === undefined) return AJ[k][0](); if (AJ[k][0]() !== i) AJ[k][1](i); }, acao: (t) => { if (t === 'E') abreFala(); else if (t === 'F') teclaF(); canvas.focus(); } }); }`;
+
+if (!ja){
+  troca('js/main.js', [
+    ['importa', /import \{ fazDica \} from '\.\/dica\.js\?v=\d+';/, (m) => m + `\nimport { UI } from './interface/ponte.js?v=${v}'; window.__UI = UI;`],
+    tira('entrar no carro: dica', "$('dicaCarro').style.display = 'none'; ", 1),
+    tira('entrar no carro: velocímetro', "$('veloc').style.display = 'block'; ", 1),
+    ['sair do carro: velocímetro', "$('veloc').style.display = 'none'; ", 'UI.carro(null); '],
+    ['velocímetro', /  if \(medeDeriva\) \$\('velMarcha'\)[^\n]*\n  if \(txt !== velTxt\)\{[^\n]*\}\n/, () => `  if (txt !== velTxt){ velTxt = txt; const f = life.rua && life.rua.fichaDe && life.rua.fichaDe(c), q = dirigir.mec && dirigir.mec.est; UI.carro({ kmh: e.v * 3.6, marcha: e.marcha, giro: Math.min(1, e.rpm / 6500), nome: medeDeriva ? Math.abs(Math.round(dirigir.deriva)) + '° de deriva' : f && f.nome && f.nome !== 'Carro' ? f.nome + (f.ano ? ', ' + f.ano : '') : '', combustivel: q && q.combustivel !== undefined ? q.combustivel : 1, motor: 1, pneu: !!(q && q.pneu && Math.min(...q.pneu) < .35), farol: !(q && q.farol && Math.max(...q.farol) < .1) }); }\n`],
+    ['teclas do menu inicial', "if (!entered && g) g.focus({ preventScroll: true });", "if (!entered && g && !UI.ui) g.focus({ preventScroll: true });"],
+    ['legenda', /  const el = \$\('legenda'\); el\.textContent = '';[^\n]*\n/, () => '  UI.legenda({ quem: rotulo, texto, pensa: !rotulo, dura: legT });\n'],
+    ['desligar a legenda', "$('legenda').style.display = 'none'", 'UI.legenda(null)', 2],
+    ['estado da legenda', "getComputedStyle($('legenda')).display === 'block'", 'UI.legendaVisivel'],
+    tira('menu de conversa: dica', " $('dica').style.display = 'none';", 1),
+    ['teclas na rua', /\$\('dica'\)\.style\.display = gente \? 'block' : 'none'; \$\('dicaCarro'\)\.style\.display = (.+?) \? 'block' : 'none'; \$\('dicaCarro'\)\.style\.top = gente \? '66%' : '60%';/, (m, c) => `UI.dicas(gente, !!(${c}));`],
+    ['lugar', /const el = \$\('place'\);[^\n]*/, () => 'UI.lugar(n, s);'],
+    ['mouse solto', /document\.pointerLockElement !== canvas\)\{ look\.id = -1; if \(entered\) toast\('Mouse solto[^']*', 5\); \}/, () => 'document.pointerLockElement !== canvas){ look.id = -1; if (entered) UI.soltouMouse(); }'],
+    ['tecla M', "if (e.code === 'KeyM' && document.pointerLockElement) document.exitPointerLock();", "if (e.code === 'KeyM' && document.pointerLockElement){ UI.vaiSoltar(); document.exitPointerLock(); }"],
+    ['volume', 'soundOn ? .8 : 0', 'soundOn ? volume : 0', 2],
+    ['volume, valor', /let AC = null, master = null,/, () => 'let volume = .8, AC = null, master = null,'],
+    ['pausa', /const c0 = performance\.now\(\); update\(dt, t\);/, () => 'const c0 = performance.now(); if (!UI.pausa) update(dt, t);'],
+    ['quadro', /gpuEnd\(\); const c2 = performance\.now\(\);/, () => 'gpuEnd(); UI.quadro(canvas, dt); const c2 = performance.now();'],
+    ['ligar', /\$\('dica'\)\.addEventListener\('click', [^\n]*?\}\); \$\('dicaCarro'\)\.addEventListener\('click', [^\n]*?\}\);/, () => JOGO],
+    ...(le('js/main.js').includes('criaMissao') ? [
+      ['missão', /if \(q\.get\('missao'\) === '1' && life\.rua\) import\((.+?)\)\.then\(\(M\) => M\.criaMissao\((.+)\)\)\.then\(\(m\) => \{ MISSAO = window\.__missao = m; \}\)\.catch\((.+?8\)); \}\); \}/, (m, arq, arg, erro) => `let pede = null; window.__abreMissao = () => { if (MISSAO || !life.rua) return Promise.resolve(MISSAO); return pede ||= import(${arq}).then((M) => M.criaMissao(${arg})).then((m) => MISSAO = window.__missao = m).catch(${erro}; }).finally(() => { pede = null; }); }; window.__fechaMissao = () => { if (MISSAO){ MISSAO.fecha(); MISSAO = window.__missao = null; } }; if (q.get('missao') === '1') window.__abreMissao(); }`]] : []) ]);
+  troca('js/dica.js', [['mensagem', /  function prox\(\)\{[\s\S]*?(?=\n  return \{ mostra)/, () => "  function prox(){ const d = fila[0]; if (!d) return; el = {}; if (UI.recado(d)) bz(); clearTimeout(rel); rel = setTimeout(fecha, (d.seg || 9) * 1000); }\n  function fecha(){ if (!el) return; el = null; clearTimeout(rel); UI.tiraRecado(); setTimeout(() => { fila.shift(); prox(); }, 450); }"], ['importa', /export function fazDica/, (m) => `import { UI } from './interface/ponte.js?v=${v}';\n` + m]]);
+  if (temMissao) troca('js/rua/missao.js', [
+    ['telas da missão', "document.head.append(st); document.body.append(hud, tela);", ''],
+    ['desenho da missão', /  function pinta\(\)\{[\s\S]*?(?=\n  function escolhe\()/, () => '  function pinta(){ ops = menuDe(); }\n  globalThis.__UI.missao({ C, conta, ops: () => ops, aviso: () => aviso, escolhe: (i) => escolhe(i) }); let fechou = false;'],
+    ['teclas da missão', "if (!d || e.repeat) return;", 'if (!d || e.repeat || fechou) return;'],
+    ['fechar a missão', 'return { ciclo: C,', 'return { ciclo: C, fecha(){ fechou = true; R.missao = null; globalThis.__UI.missao(null); globalThis.__UI.objetivo(null); },'] ]);
+  const E = "<style>"; troca('index.html', [
+    ['lugar', /<div id="place">.*?<\/div>\n/, () => '\n'], ['velocímetro', /<div id="veloc"[^\n]*\n/, () => ''], ['dicas', /<button type="button" id="dica">[^\n]*\n<button type="button" id="dicaCarro">[^\n]*\n/, () => ''], ['legenda', /<div id="legenda"[^\n]*\n/, () => ''],
+    ['estilo da mensagem', /\.zap\{[\s\S]*?(?=\n#mode)/, () => ''], ['estilo do velocímetro', /#veloc\{[\s\S]*?(?=\n#fala\{)/, () => ''], ['estilo da legenda', /#legenda\{[^\n]*\n#legenda b[^\n]*\n/, () => ''],
+    ['tela antiga escondida', /<script>\n\/\/ abertura: entra em toda visita/, (m) => `<script>if (!window.__STILL__) document.body.classList.add('ih-on');</script>\n` + m],
+    ['entrada', /<script type="module" src="js\/main\.js/, (m) => `<link rel="stylesheet" href="js/interface/interface.css?v=${v}">\n<link rel="stylesheet" href="js/interface/ponte.css?v=${v}">\n` + m] ]);
+  const sobra = [...A['js/main.js'].matchAll(/\$\('(place|veloc|velKm|velMarcha|velRpm|velDer|dica|dicaCarro|legenda)'\)/g)].map((m) => m[1]); if (sobra.length) falta.push('main.js ainda usa ' + [...new Set(sobra)].join(', '));
+}
+if (falta.length) sai('O jogo mudou nestes trechos: ' + falta.join('; ') + '.\nAvise a Marca no mural, com a versão do jogo.');
+for (const f of Object.keys(A)) if (f.endsWith('.js')){ const c = path.join(P, path.dirname(f), '.confere-interface.mjs'); fs.writeFileSync(c, A[f]); let ruim = ''; try { execFileSync('node', ['--check', c], { stdio: 'pipe' }); } catch (e){ ruim = String(e.stderr).slice(0, 500); } finally { fs.unlinkSync(c); } if (ruim) sai(f + ' ficaria com erro de sintaxe.\n' + ruim); }
+
+// ---------- o mapa sai do próprio jogo: ruas da regra do Sistemas, prédios que a cidade desenha
+async function mapa(){ const J = async (f) => { try { return await import(pathToFileURL(path.join(P, f)).href); } catch (e){ return {}; } }, predios = [], ret = (a, b, c, d) => predios.push([a, c, b, c, b, d, a, d].map((n) => Math.round(n * 10) / 10));
+  const O = (await J('js/osm.js')).OSM || ''; for (const l of O.split(';')){ const q = l.trim().split('|'); if (q.length < 4) continue; const p = q[3].trim().split(/\s+/).map((a) => a.split(',').map(Number)), xs = p.map((a) => a[0]); if (p.length > 2 && !p.flat().some(isNaN) && Math.max(...xs) - Math.min(...xs) < 200) predios.push(p.flatMap(([x, z]) => [-x, z])); }
+  for (const [a, b, c, d] of (await J('js/osm_leste.js')).FUNDOS_LESTE || []) ret(a, b, c, d); for (const q of (await J('js/quadras_leste.js')).QUADRAS_LESTE || []) for (const c of q.corpos || []){ const z = (q.frente || 22) + (c.recuo || 0); ret(c.x0, c.x1, q.lado * z, q.lado * (z + (c.prof || 24))); } ret(-37, 37, 15, 48);      // o MASP não está na lista: é modelo à parte
+  const M = await J('js/rua/mapa.js'), av = await J('js/rua/avenida.js'), vias = [], visto = new Set(); if (M.mapaPaulista) for (const w of M.mapaPaulista({}).vias){ const k = [w.de.id, w.para.id].sort().join(); if (visto.has(k)) continue; visto.add(k); vias.push({ nome: w.nome, larg: /Paulista/.test(w.nome) ? 34 : 11, pts: [w.de.x, w.de.z, w.para.x, w.para.z] }); } else vias.push({ nome: 'Avenida Paulista', larg: 34, pts: [-345, 0, 945, 0] });
+  const pontos = []; for (const [x, s] of av.METRO || []) if (!pontos.some((p) => Math.abs(p.x - x) < 90)) pontos.push({ x, z: s * 20, icone: 'metro' }); for (const [x, s] of av.BUS || av.PONTOS_AV || []) pontos.push({ x, z: s * 19, icone: 'onibus' });
+  return { fonte: '© colaboradores do OpenStreetMap, ODbL. Paralelas e transversais aproximadas (campo/sistemas/mapa.js).', vias, parque: [[-68, -24, 62, -24, 62, -140, -68, -140]], predios, pontos }; }
+const m = await mapa(); if (m.predios.length < 40 || m.vias.length < 5) sai(`O mapa saiu vazio demais (${m.vias.length} ruas, ${m.predios.length} prédios).`);
+if (VER){ console.log(ja ? 'A interface já está ligada.' : `Tudo no lugar. Mapa com ${m.vias.length} ruas e ${m.predios.length} prédios.`); process.exit(0); }
+if (!ja) for (const f in A) fs.writeFileSync(path.join(P, f), A[f]);
+const D = path.join(P, 'js/interface'), O = path.join(AQUI, 'interface'); fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(D, { recursive: true }); for (const f of ['interface.css', 'interface.js', 'ponte.css', 'ponte.js', 'papel.svg', 'bala.webp', 'fontes', 'icones', 'personagem']) if (fs.existsSync(path.join(O, f))) fs.cpSync(path.join(O, f), path.join(D, f), { recursive: true });
+fs.writeFileSync(path.join(D, 'ponte.js'), fs.readFileSync(path.join(D, 'ponte.js'), 'utf8').replace("'./interface.js'", `'./interface.js?v=${v}'`)); fs.writeFileSync(path.join(D, 'mapa.json'), JSON.stringify(m));
+const kb = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((a, x) => a + (x.isDirectory() ? kb(path.join(d, x.name)) : fs.statSync(path.join(d, x.name)).size), 0);
+console.log(`${ja ? 'A interface já estava ligada: atualizei' : 'Interface ligada (v' + v + ')' + (temMissao ? ', com a missão' : ', sem a missão (rode antes o ligar-ciclo)') + '. Criei'} js/interface/, ${(kb(D) / 1024).toFixed(0)} KB, com ${m.vias.length} ruas e ${m.predios.length} prédios no mapa.`);

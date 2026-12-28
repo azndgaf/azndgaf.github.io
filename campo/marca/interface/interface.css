@@ -205,3 +205,21 @@
 
 @media (prefers-reduced-motion:reduce){.ih *,.ih *::before,.ih *::after{animation:none!important;transition-duration:.01s!important}}
 .ih.calmo *,.ih.calmo *::before,.ih.calmo *::after{animation:none!important;transition-duration:.01s!important}
+
+/* salvar, carregar, personagem e negócio */
+.ih .t-jogos,.ih .t-quem{background:rgba(9,12,16,.86);backdrop-filter:blur(calc(var(--u)*7))}.ih .t-jogos h2,.ih .t-quem h2{position:absolute;left:var(--lado);top:var(--borda);font-size:calc(var(--u)*92)}
+.ih .vagas{position:absolute;left:var(--lado);top:calc(var(--borda) + var(--u)*150);width:calc(var(--u)*560);display:grid;gap:calc(var(--u)*6)}
+.ih .vagas button{display:block;width:100%;padding:calc(var(--u)*11) calc(var(--u)*20) calc(var(--u)*13);border-left:calc(var(--u)*6) solid transparent;outline:0}.ih .vagas button.on{border-color:var(--faixa);background:var(--chapa2)}
+.ih .vagas span{display:block;font:400 calc(var(--u)*42)/1.12 var(--titulo);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ih .vagas small{display:block;font-size:calc(var(--u)*24);color:var(--concreto)}.ih .vagas .nao span{color:rgba(244,242,236,.55)}
+.ih .t-jogos .mostra{position:absolute;right:var(--lado);top:calc(var(--borda) + var(--u)*150);width:calc(var(--u)*800)}
+.ih .t-jogos .foto{aspect-ratio:16/9;background:rgba(244,242,236,.06) center/cover;display:grid;place-items:center;color:var(--concreto);font-size:calc(var(--u)*28)}
+.ih .t-jogos .conta{width:100%;margin-top:calc(var(--u)*14)}.ih .t-jogos .diz{position:absolute;left:var(--lado);bottom:var(--borda);max-width:calc(var(--u)*760);font:400 calc(var(--u)*25)/1.35 var(--texto)}.ih .t-jogos .certeza{color:var(--faixa)}
+.ih .gente{position:absolute;inset:calc(var(--u)*70) 0 0;overflow:hidden;display:flex;justify-content:center;gap:calc(var(--u)*90)}.ih .gente button{position:relative;height:100%;width:calc(var(--u)*560);display:grid;justify-items:center;align-items:end;outline:0}
+.ih .gente img{height:calc(var(--u)*1230);width:auto;position:absolute;top:0;left:50%;translate:-50% 0;filter:brightness(.42) saturate(.55);transition:filter .22s}.ih .gente .on img{filter:none}
+.ih .gente::after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:36%;background:linear-gradient(transparent,rgba(9,12,16,.94) 78%);pointer-events:none}.ih .t-quem .pe,.ih .t-quem .nota,.ih .gente b{z-index:2}
+.ih .gente b{position:relative;font-size:calc(var(--u)*88);margin-bottom:calc(var(--u)*120);padding:0 calc(var(--u)*16);color:var(--concreto);text-shadow:var(--sombra)}.ih .gente .on b{color:var(--cal)}.ih .gente .on b::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--u)*-8);height:calc(var(--u)*7);background:var(--faixa)}
+.ih .t-quem .nota{position:absolute;left:var(--lado);bottom:var(--borda);max-width:calc(var(--u)*560);font:400 calc(var(--u)*25)/1.35 var(--texto)}
+.ih .t-nego{background:linear-gradient(90deg,rgba(9,12,16,.93),rgba(9,12,16,.74) 38%,transparent 72%),var(--arte,none) center/cover}.ih .t-nego .corpo{position:absolute;left:var(--lado);top:50%;translate:0 -50%;width:calc(var(--u)*640)}.ih .t-nego h2{font-size:calc(var(--u)*72)}.ih .t-nego p{font:400 calc(var(--u)*28)/1.35 var(--texto);margin-top:calc(var(--u)*10)}.ih .t-nego .lista{margin-top:calc(var(--u)*26)}.ih .t-nego .conta{width:100%}
+/* legenda e nome do lugar ao mesmo tempo: um não encosta no outro */
+.ih .lugar{max-width:calc(var(--u)*300)}.ih:has(.lugar.on) .leg{max-width:min(calc(var(--u)*900),calc(100cqw - 2*var(--lado) - var(--u)*1030))}
+.ih .grana{white-space:nowrap}.ih:has(.t-nego.on) .leg{z-index:3}
