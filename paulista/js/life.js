@@ -1,15 +1,15 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { pede } from './placa.js?v=68';
-import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=68';
-import { makePeople } from './people.js?v=68';
-import { QUADRAS } from './quadras.js?v=68';
-import { makeCars } from './cars.js?v=68';
+import { pede } from './placa.js?v=69';
+import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=69';
+import { makePeople } from './people.js?v=69';
+import { QUADRAS } from './quadras.js?v=69';
+import { makeCars } from './cars.js?v=69';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
 
 // rua viva (campo/sistemas)
-const RUA_M = (pede('rua') || new URLSearchParams(location.search).get('missao') === '1') ? await import('./rua/jogo.js?v=68') : null;
+const RUA_M = (pede('rua') || new URLSearchParams(location.search).get('missao') === '1') ? await import('./rua/jogo.js?v=69') : null;
 
 export function makeLife(scene, GU, atmos){
   const RUA = RUA_M && RUA_M.criaRuaDoJogo();

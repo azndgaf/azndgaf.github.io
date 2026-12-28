@@ -60,10 +60,30 @@ banco|Banco do Latino|#b8502e|#7fe0d4|shrikhand|0
 aviso|PUXE|#f4f4f0|#1a1a1a|anton|0
 aviso|ACEITAMOS CARTÃO|#f4f4f0|#1f4a9a|anton|0
 aviso|SEG A SÁB 9H ÀS 20H|#1a1a1a|#f4f4f0|anton|0`;
+// segunda folha (camada 3 do atlas), assada por ferramentas/marcas.py. Só entram onde a ficha do lote chama pelo nome: assim quem já tinha loja não muda de marca
+const L2 = `cinema|CINE CURIANGO|#1a1d22|#ff6a40|limelight|4
+otica|ÓTICA MEIO GRAU|#d9cbb8|#1d2a44|righteous|0
+farmacia|Farmácia Dona Cotinha|#f1ead8|#7a1f2b|abril|2
+cafe|compasso|#3a3f45|#e8e1d1|righteous|0
+salao|Salão Dona Iracy|#f6d7da|#a3215a|lobster|2
+tatuagem|CASA NANQUIM|#111112|#f3f0ea|bebas|4
+restaurante|Grão de Sal|#2d5c4b|#f4e6bf|alfa|0
+chaveiro|VOLTA E MEIA|#d63a22|#fff3d6|alfa|0
+lavanderia|Lavanderia Varal|#e2e4df|#2f7fa8|righteous|0
+sapataria|Sapataria Cadarço|#3a2418|#f0ddb0|abril|2
+sorveteria|Sorvetes Itaúna|#f7f1df|#d6452f|shrikhand|1
+lanchonete|Golden Ronalds|#143c2c|#d8b566|abril|2
+celular|Viva-Voz|#0f7f7b|#fff25a|righteous|0
+moveis|Cupim|#efeae1|#8a4b22|abril|0
+celular|Taquara|#1f7a53|#eaffef|righteous|0
+mercado|Boxxo|#3a1f6b|#ffb14a|alfa|3
+academia|ACADEMIA SEGUNDA-FEIRA|#17191c|#f2d13c|bungee|1`;
 export const LETREIROS = L.split('\n').map((l, i) => { const [ramo, nome, fundo, tinta, fonte, d] = l.split('|'), c = i % 4, y = Math.floor(i / 4), k = 128 / 2048; return { i, ramo, nome, fundo, tinta, fonte, desenho: +d, larg: 512, alt: 128, u0: c / 4 + .001, u1: (c + 1) / 4 - .001, v1: 1 - y * k - .001, v0: 1 - (y + 1) * k + .001 }; });
+const BASE = LETREIROS.length; L2.split('\n').forEach((l, i) => { const [ramo, nome, fundo, tinta, fonte, d] = l.split('|'), c = i % 4, y = Math.floor(i / 4), k = 128 / 2048; LETREIROS.push({ i: BASE + i, cam: 3, so: true, ramo, nome, fundo, tinta, fonte, desenho: +d, larg: 512, alt: 128, u0: c / 4 + .001, u1: (c + 1) / 4 - .001, v1: 1 - y * k - .001, v0: 1 - (y + 1) * k + .001 }); });
+export const AVISOS = LETREIROS.filter((m) => m.ramo === 'aviso').reverse();
 const usados = new Map();
 const fixa = new Map(); // nome mandado pela ficha do Marca
-export function porRamo(ramo, chave){ if (fixa.has(chave)) return fixa.get(chave); let s = 7; for (const c of chave) s = (s * 31 + c.charCodeAt(0)) >>> 0; const l = LETREIROS.filter((m) => m.ramo === ramo), q = l.length ? l : LETREIROS.filter((m) => m.ramo === 'mercado');
+export function porRamo(ramo, chave){ if (fixa.has(chave)) return fixa.get(chave); let s = 7; for (const c of chave) s = (s * 31 + c.charCodeAt(0)) >>> 0; const l = LETREIROS.filter((m) => !m.so && m.ramo === ramo), q = l.length ? l : LETREIROS.filter((m) => !m.so && m.ramo === 'mercado');
   // cada loja fica com a marca que ganhou primeiro; a mesma marca só volta quando todas do ramo já apareceram
   const id = ramo + chave; if (usados.has(id)) return usados.get(id); const conta = (m) => [...usados.values()].filter((x) => x === m).length, min = Math.min(...q.map(conta)), livres = q.filter((m) => conta(m) === min), m = livres[s % livres.length]; usados.set(id, m); return m; }
 // fixa a marca de cada loja na ordem do arquivo de lotes, para não depender de qual prédio foi construído primeiro

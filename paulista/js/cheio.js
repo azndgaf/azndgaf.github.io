@@ -1,15 +1,15 @@
 // O carro nosso inteiro, com os materiais de verdade (campo/carros/texturas), para quem o jogador dirige ou tem encostado: no máximo 2 por vez.
 // A malha vem de tools/carros/nosso0.mjs, já nos eixos do jogo. A chapa amassa com a MESMA lista de pancadas do resto do jogo (js/dano.js) e solta as mesmas peças (js/solta.js).
-import { THREE, U, lit } from './shared.js?v=68';
-import { abre, criaMateriais, pronto } from './materiais.js?v=68';
-import { refleteRua, UPEL, limpaShader, limpa } from './lataria.js?v=68';
-import { criaPintura, texturasPintura, PADRAO } from './pintura.js?v=68';
-import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=68';
-import { agua } from './agua.js?v=68';
+import { THREE, U, lit } from './shared.js?v=69';
+import { abre, criaMateriais, pronto } from './materiais.js?v=69';
+import { refleteRua, UPEL, limpaShader, limpa } from './lataria.js?v=69';
+import { criaPintura, texturasPintura, PADRAO } from './pintura.js?v=69';
+import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=69';
+import { agua } from './agua.js?v=69';
 import './paineis.js';
-import { poeTirosNo, vestePneu, desceRoda, E_PNEU, abreCarro, vez, clona, enviaTextura, latariaAosPoucos, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=68';
+import { queimaNo, cuidaVidro, poeTirosNo, vestePneu, desceRoda, E_PNEU, abreCarro, vez, clona, enviaTextura, latariaAosPoucos, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=69';
 const AO_VOLANTE = { t: -1e9 };
-import { matrizPeca } from './solta.js?v=68';
+import { matrizPeca } from './solta.js?v=69';
 PADRAO.pelicula = UPEL;
 const TEX = 'assets/carros/tex/', I4 = new THREE.Matrix4();
 async function leCheio(url){
@@ -76,6 +76,8 @@ export async function fazCheio(scene, info, chaveDe){
       if (S.pv !== (c.pecasV || 0)) monta(c); raiz.visible = true;
       // carroceria mergulha na freada, como no trânsito
       const pa = c.pitch || 0; raiz.matrix.copy(Mc); if (pa) raiz.matrix.multiply(A.makeTranslation(0, .32, 0)).multiply(B.makeRotationZ(pa)).multiply(A.makeTranslation(0, -.32, 0)); raiz.matrixWorldNeedsUpdate = true;
+      if (c.pecas) cuidaVidro(S, teia, c, D, raiz, naRua); else if (S.gr) S.gr.visible = false;
+      if (c.mec || S.fq){ S.fq = !!c.mec; queimaNo(pint, c, D); }
       if (S.tv !== (c.tiros ? c.tiros.id + ':' + c.tiros.v : 0) || S.tc !== c){ S.tv = c.tiros ? c.tiros.id + ':' + c.tiros.v : 0; S.tc = c; poeTirosNo(pint, c); poeTirosNo(teia, c); }
       // pneu murcho: a borracha assenta e o carro desce no canto dela. Na física nova quem desce é o corpo
       const de = [0, 1, 2, 3].map((i) => desceRoda(c.mec, i, flanco)); for (const [at, w] of S.mur) for (let k = 0; k < 2; k++){ const e = c.mec && c.mec.est, mu = e && e.roda[w + k] ? 1 - e.pneu[w + k] : 0, lo = mu > .85 && e.banda ? 1 - e.banda[w + k] : 0; if (at.array[k * 2] !== mu || at.array[k * 2 + 1] !== lo){ at.array[k * 2] = mu; at.array[k * 2 + 1] = lo; at.needsUpdate = true; } }
@@ -105,7 +107,7 @@ export async function fazCheio(scene, info, chaveDe){
       const g = new THREE.BufferGeometry(); for (const a of ['position', 'normal', 'uv', 'borda', 'dTinta', 'aRep', 'aDan', 'aRis']) g.setAttribute(a, L.g.attributes[a]); g.setIndex(new THREE.BufferAttribute(f, 1)); geos.push(g); const x = new THREE.Mesh(g, p.mat === 'pintura' ? pintSolta.get(cc) : p.mat === 'vidro' && teia ? teia : deSolta[p.mat] || comum(p.mat)); x.frustumCulled = false; x.layers.set(1); x.userData.part = 'carros'; x.renderOrder = x.material.transparent ? 3 : 0; x.matrixAutoUpdate = false; fora.add(x); }
     if (!geos.length) return null; const ce = a0.map((v, e) => (v + b0[e]) / 2), meia = a0.map((v, e) => (b0[e] - v) / 2), um = new THREE.Vector3(1, 1, 1); for (const x of fora.children) x.matrix.makeTranslation(-ce[0], -ce[1], -ce[2]); fora.matrixAutoUpdate = false; scene.add(fora); const em = (c.golpes || []).length; for (const i of G){ L.saiu(nomesD[i], em); if (c.pecas && c.pecas[nomesD[i]]) c.pecas[nomesD[i]].em = em; }
     return { centro: ce, meia, im: fora, poe(p, q){ fora.matrix.compose(p, q, um); fora.matrixWorldNeedsUpdate = true; }, tira(){ scene.remove(fora); for (const g of geos) soltaG(g); if (teia) teia.dispose(); } }; }
-  await vez(1); const vagas = [vaga()]; await vez(1); vagas.push(vaga()); await vez(1); let pode = false;
+  /* vestido ja ao nascer, antes de alguem compilar */ const vestida = (S) => { const lat = window.__luz && window.__luz.lataria; S.raiz.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)){ limpa(m); if (lat) lat.veste(m); } }); return S; }; await vez(1); const vagas = [vestida(vaga())]; await vez(1); vagas.push(vestida(vaga())); await vez(1); let pode = false;
   // materiais compilados e texturas na placa antes do primeiro uso: entrar no carro não engasga
   async function aquece(renderer, camera){ for (const S of vagas) S.raiz.traverse((o) => { if (o.isMesh) limpa(o.material); }); const c0 = { col: 0xb9bcbe, metal: 1, dirt: .2, age: .2, v: 0, golpes: [], pecas: { capo: { est: 1, a: 0, t: 'capo', l: 0, p: { a: [0, 0, 0], b: [0, 0, 0], centro: [0, 0, 0] }, lado: 1 } }, pecasV: 1 }, S = vagas[0]; S.poe(c0, I4.clone().makeTranslation(0, -60, 0), { noite: 1, t: 0 });
     const tex = new Set(); S.raiz.traverse((o) => { if (!o.isMesh) return; for (const k in o.material) if (o.material[k] && o.material[k].isTexture) tex.add(o.material[k]); const u = o.material.userData; for (const g of [u._tri, u._vidro, u._ref]) if (g) for (const k in g) if (g[k].value && g[k].value.isTexture) tex.add(g[k].value); }); for (const k in tp) if (tp[k] && tp[k].isTexture) tex.add(tp[k]);
@@ -115,6 +117,6 @@ export async function fazCheio(scene, info, chaveDe){
     // um vetor por fatia: os 8 MB de uma vez prendiam o quadro. Estas geometrias não levam dispose(): ele apagaria da placa o vetor que acabou de ir
     naPlaca = async (g) => { for (const n in g.attributes){ if (g.attributes[n].count < 3) continue; await vez(1); const h = new THREE.BufferGeometry(); h.setAttribute('position', g.attributes[n]); h.setIndex(umTri); h.boundingSphere = new THREE.Sphere(); const x = new THREE.Mesh(h, mV); x.frustumCulled = false; cenaV.add(x); const a0 = renderer.getRenderTarget(); renderer.setRenderTarget(rtV); renderer.render(cenaV, camV); renderer.setRenderTarget(a0); cenaV.remove(x); } }; await naPlaca(D.geo); await vez();
     { const h = new THREE.BufferGeometry(); for (const a in D.geo.attributes) h.setAttribute(a, D.geo.attributes[a]); h.setIndex(umTri); for (const n of ['teia', 'dentes']){ const x = new THREE.Mesh(h, S.meus[n]); x.frustumCulled = false; x.layers.set(1); S.raiz.add(x); S.malhas.push(x); } }
-    const rt = new THREE.WebGLRenderTarget(4, 4), antes = renderer.getRenderTarget(); const L = [], prs = []; for (const s of vagas){ if (s !== S){ await vez(1); s.poe({ ...c0 }, I4.clone().makeTranslation(0, -60, 0), { noite: 1, t: 0 }); s.raiz.visible = false; } const vi = new Set(); s.raiz.traverse((o) => { if (o.isMesh && !vi.has(o.material)){ vi.add(o.material); L.push(o); } }); } S.raiz.visible = false; for (const o of L){ await vez(1); const alvo = renderer.getRenderTarget(); try { renderer.setRenderTarget(rt); prs.push(renderer.compileAsync(o, camera, scene).catch(() => {})); } finally { renderer.setRenderTarget(alvo); } } await Promise.race([Promise.all(prs), new Promise((r) => setTimeout(r, 9000))]); rt.dispose(); for (const s of vagas) s.larga(); pode = true; }
+    const rt = new THREE.WebGLRenderTarget(4, 4), antes = renderer.getRenderTarget(); const L = [], prs = []; for (const s of vagas){ if (s !== S){ await vez(1); s.poe({ ...c0 }, I4.clone().makeTranslation(0, -60, 0), { noite: 1, t: 0 }); s.raiz.visible = false; } const vi = new Set(); s.raiz.traverse((o) => { if (o.isMesh && !vi.has(o.material)){ vi.add(o.material); L.push(o); } }); } S.raiz.visible = false; { const lat = window.__luz && window.__luz.lataria; for (const o of L) for (const m of [].concat(o.material)){ limpa(m); if (lat) lat.veste(m); } } for (const o of L){ await vez(1); const alvo = renderer.getRenderTarget(); try { renderer.setRenderTarget(rt); prs.push(renderer.compileAsync(o, camera, scene).catch(() => {})); } finally { renderer.setRenderTarget(alvo); } } await Promise.race([Promise.all(prs), new Promise((r) => setTimeout(r, 9000))]); rt.dispose(); for (const s of vagas) s.larga(); pode = true; }
   return { vagas, peca, aquece, lataDe: (c) => latas.get(c), get pronto(){ return pode; }, M, D, painel(d){ poePainel(M.mostrador, d); }, chuva(q, t, vento){ agua.uChuva.value = q; agua.uTempo.value = t; } };
 }

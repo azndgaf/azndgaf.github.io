@@ -1,6 +1,6 @@
 // O de dentro das casas, PROVISÓRIO até o dos Interiores chegar: paredes, portas e móveis são os deles (campo/interiores/js), a planta sai da ficha da Cidade e cada móvel procura parede livre.
 // Roda no operário. casaDentro(semente, D, { casa }) devolve o mesmo formato de decora.js. casa: { nx, nz, pd, porta: {x, larg, alt}, janelas (só as do térreo), andares, ano, planta? }
-import { T, Malha } from '../../interiores/js/malha.js?v=68'; import { fila } from '../../interiores/js/sorte.js?v=68'; import { ret, casca, porta, janela, C } from '../../interiores/js/planta.js?v=68'; import { morador } from '../../interiores/js/morador.js?v=68'; import * as V from '../../interiores/js/moveis.js?v=68'; import * as W from '../../interiores/js/moveis2.js?v=68';
+import { T, Malha } from '../../interiores/js/malha.js?v=69'; import { fila } from '../../interiores/js/sorte.js?v=69'; import { ret, casca, porta, janela, C } from '../../interiores/js/planta.js?v=69'; import { morador } from '../../interiores/js/morador.js?v=69'; import * as V from '../../interiores/js/moveis.js?v=69'; import * as W from '../../interiores/js/moveis2.js?v=69';
 const q = (m) => Math.round(m / C);
 export function planta(F){ const nx = F.nx, ny = Math.max(17, q(F.pd)), a0 = q(F.porta.x - F.porta.larg / 2), pt = [a0, a0 + q(F.porta.larg) - 1], jan = F.janelas.map((j, i) => ({ i, a: q(j.de), b: q(j.ate) - 1, y0: q(j.peitoril), y1: q(j.topo) }));
   if (F.planta){ const P = JSON.parse(JSON.stringify(F.planta)); for (const p of P.portas){ p.dob ??= 1; p.lado ??= 1; } P.fora ||= []; return P; }

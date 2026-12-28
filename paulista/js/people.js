@@ -1,16 +1,16 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // De perto, cada pessoa tem o próprio esqueleto; de longe, a mesma caminhada vem assada em textura (js/gente.js), na mesma fase do passo.
-import { pede } from './placa.js?v=68';
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=68';
+import { pede } from './placa.js?v=69';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=69';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { glb } from './assets.js?v=68';
-import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=68';
-import { alcanca } from './motoristas.js?v=68';
-import { idadeDe } from './gerador.js?v=68';
+import { glb } from './assets.js?v=69';
+import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=69';
+import { alcanca } from './motoristas.js?v=69';
+import { idadeDe } from './gerador.js?v=69';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 // animação nova (campo/anima): só com ?anima=nova
-const ANIMA_M = pede('anima') ? await import('./anima/jogo.js?v=68').catch((e) => { console.warn('Animação nova não abriu, segue a de antes:', e); return null; }) : null; let ANIMA = null;
+const ANIMA_M = pede('anima') ? await import('./anima/jogo.js?v=69').catch((e) => { console.warn('Animação nova não abriu, segue a de antes:', e); return null; }) : null; let ANIMA = null;
 const DIR = 'assets/pessoas/', q = new THREE.Quaternion(), qCai = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), eixoX = new THREE.Vector3(1, 0, 0);
 const PERTO = 12, SAIDA = 14.5, TROCA = 25, LONGE = 300;   // até 12 m: avatar completo com esqueleto; daí a 25 m: versão leve com a caminhada assada (js/gente.js); até 300 m: a mais leve. Ninguém é foto parada
 const MAXPELE = 16;               // no máximo 16 avatares completos por quadro, os mais próximos que estão na frente da câmera; os outros usam a versão leve

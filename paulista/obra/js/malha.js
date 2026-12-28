@@ -46,7 +46,7 @@ export class Malha {
     this.tri(i0, i0 + 1, i0 + 2); this.tri(i0, i0 + 2, i0 + 3); }
   painel(u0, u1, y0, y1, w, o){ if (u1 - u0 > 1e-4 && y1 - y0 > 1e-4) this.q([u0, y0, w], [u1, y0, w], [u1, y1, w], [u0, y1, w], o); }
   // ---- parkour: com `b` ligado (só na ferramenta), cada caixa anota onde está, de que é feita e se tem topo. Quem lê é ferramentas/bordas.mjs
-  solido(u0, u1, y0, y1, w0, w1, topo = true, feito){ if (!this.b || Math.max(u1 - u0, w1 - w0) < .28 || y1 - y0 < .012) return; const p = this.mundo((u0 + u1) / 2, y0, (w0 + w1) / 2); this.b.push({ x: p[0], z: p[2], tx: this.tx, tz: this.tz, hx: (u1 - u0) / 2, hz: (w1 - w0) / 2, y0: p[1], y1: p[1] + y1 - y0, k: feito || materia(this.t, this.c), topo, dono: this.dono }); }
+  solido(u0, u1, y0, y1, w0, w1, topo = true, feito, marca){ if (!this.b || Math.max(u1 - u0, w1 - w0) < .28 || y1 - y0 < .012) return; const p = this.mundo((u0 + u1) / 2, y0, (w0 + w1) / 2); this.b.push({ x: p[0], z: p[2], tx: this.tx, tz: this.tz, hx: (u1 - u0) / 2, hz: (w1 - w0) / 2, y0: p[1], y1: p[1] + y1 - y0, k: feito || materia(this.t, this.c), topo, dono: this.dono, marca }); }
   perigo(u0, u1, y, w, tipo){ if (this.b) this.perigos.push({ a: this.mundo(u0, y, w), b: this.mundo(u1, y, w), tipo }); }
   // caixa; faces: f frente, b trás, t topo, s sob, e esquerda, d direita
   caixa(u0, u1, y0, y1, w0, w1, f = 'fbtsed', o){ if (this.b) this.solido(u0, u1, y0, y1, w0, w1, f.includes('t'));

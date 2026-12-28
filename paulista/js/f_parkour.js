@@ -2,7 +2,7 @@
 // Quem desenha é a Animação: estica o clipe até as âncoras. Projeto: campo/parkour/PROJETO.md. Rumo 0 olha +Z (como corpo.js). JS puro, sem DOM.
 //   const C = Cenario.doJogo(shared);  C.poeCarros([{ id, x, z, yaw, v, len, larg, alt }]);
 //   const plano = decide(C, { x, y, z, rumo, v, altura: 1.75, folego: 1, sola: 'tenis', molhado: 0, mao: 'livre', quer: 'sobe' });  if (plano) ...  atualiza(plano, C)
-import { lim, suave, mistura } from './f_nucleo.js?v=68'; import { PE, TABELAS } from './f_pisos.js?v=68';
+import { lim, suave, mistura } from './f_nucleo.js?v=69'; import { PE, TABELAS } from './f_pisos.js?v=69';
 const G = 9.81, CEL = 4;
 
 // ---------- atrito de sola: [seco, molhado] de salto de borracha. NIST (Sigler, 1948): concreto áspero 0,65/0,60; argamassa gasta 0,64/0,28; tijolo 0,68/0,38; ladrilho 0,69/0,28. Metal: Exército dos EUA, ADA280794, borrachas novas 0,8 a 1,0 / 0,6 a 0,9.

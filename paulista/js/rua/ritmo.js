@@ -14,8 +14,8 @@
 //          Bicicleta: 2.112 num dia de setembro de 2015, depois da ciclovia (Ciclocidade).
 // ESTIMADO todas as outras horas, o sábado, o domingo antes das 9h e depois das 16h, as transversais e a divisão entre táxi, app e entrega.
 //          As curvas foram desenhadas para que a média das 7h às 10h e das 17h às 20h dê exatamente o que foi contado.
-import { criaSorte, lim } from './base.js?v=68';
-import { sinal, XS } from './mapa.js?v=68';
+import { criaSorte, lim } from './base.js?v=69';
+import { sinal, XS } from './mapa.js?v=69';
 
 export const TRECHO = { x0: -285, x1: 330 };          // 615 m: do metrô Trianon-MASP até depois da travessa do parque
 // veículos por minuto na avenida, somando os dois sentidos

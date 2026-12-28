@@ -1,5 +1,5 @@
 // Marca de pneu no asfalto, fumaça no seco e leque de água no molhado (recado DR 3): saem do escorregamento de cada roda, calculado pela física.
-import { THREE, U, FOGU, groundH } from './shared.js?v=68';
+import { THREE, U, FOGU, groundH } from './shared.js?v=69';
 const NQ = 1400, NF = 700;
 export function fazMarcas(scene){
   const pos = new Float32Array(NQ * 12), cor = new Float32Array(NQ * 16), idx = new Uint32Array(NQ * 6); for (let i = 0; i < NQ; i++) idx.set([i * 4, i * 4 + 2, i * 4 + 1, i * 4 + 1, i * 4 + 2, i * 4 + 3], i * 6);
@@ -26,7 +26,7 @@ export function fazMarcas(scene){
         if (u && Math.hypot(r.x - u.x, r.z - u.z) < 2.5 && op > .03){ pos.set([...u.a, ...u.b, ...novo.a, ...novo.b], q * 12); for (let k = 0; k < 4; k++) cor.set([1, 1, 1, k < 2 ? u.op : op], q * 16 + k * 4); q = (q + 1) % NQ; cheio = Math.min(NQ, cheio + 1); mudou = true; }
         ult[i] = novo; const v = Math.hypot(r.dx, r.dz);
         if (Math.random() < dt * (molhado > .4 ? 70 : 34) * r.forca){ const ax = (Math.random() - .5), az = (Math.random() - .5); if (molhado > .4) for (let k = 0; k < 4; k++){ const s = Math.random() < .5 ? -1 : 1, ab = .8 + Math.random() * 1.9; solta(r.x - r.dz / n * s * .08, y + .04, r.z + r.dx / n * s * .08, r.dx * (.25 + Math.random() * .3) - r.dz / n * s * ab, 1.1 + Math.random() * 2.1, r.dz * (.25 + Math.random() * .3) + r.dx / n * s * ab, .5, .035 + Math.random() * .05, 1); }      // leque: gotas pequenas para os dois lados da roda; nenhuma fumaça no molhado
-         else if (tEsc[i] > .25 && !r.abs) solta(r.x + ax * .2, y + .16, r.z + az * .2, r.dx * .12 + ax * .8, .5 + Math.random() * .5, r.dz * .12 + az * .8, .13 + .2 * r.forca * Math.min(1, v / 8), .7, 0); } });
+          } });
       if (mudou){ g.setDrawRange(0, cheio * 6); g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true; }
       vivos = 0; for (let i = 0; i < NF; i++){ if (vida[i] <= 0) continue; vida[i] -= dt; if (vida[i] <= 0){ fp[i * 3 + 1] = -99; fa[i * 3] = 0; continue; } vivos++; const w = fa[i * 3 + 2]; vel[i * 3 + 1] += (w ? -7 : -.1) * dt; for (let k = 0; k < 3; k++) fp[i * 3 + k] += vel[i * 3 + k] * dt; vel[i * 3] *= 1 - dt * 1.2; vel[i * 3 + 2] *= 1 - dt * 1.2; fa[i * 3] *= 1 - dt * (w ? 2.4 : 1.7); fa[i * 3 + 1] += dt * (w ? 0 : 1.5); }
       pts.visible = vivos > 0; fm.uniforms.uAlt.value = altPx / 2; if (vivos){ fg.attributes.position.needsUpdate = true; fg.attributes.aF.needsUpdate = true; }

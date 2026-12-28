@@ -1,6 +1,6 @@
 // Quem mora aqui. Sai antes de qualquer móvel: a casa é consequência. O gerador de pessoas (campo/dialogo/GERADOR.md) pode ler a mesma ficha.
 // Cor de pele, origem, religião e papel em crime NÃO existem aqui, de propósito: nada da casa nasce disso.
-import { fila } from './sorte.js?v=68';
+import { fila } from './sorte.js?v=69';
 export const HABITOS = ['musica', 'plantas', 'costura', 'leitura', 'cozinha', 'futebol', 'pintura', 'games', 'violao', 'estudo'];
 export function morador(semente){ const r = fila(semente, 'morador');
   const lar = r.peso([['so', .26], ['casal', .24], ['familia', .26], ['idoso', .14], ['amigos', .10]]), ps = [], p = (papel, a, b) => { const i = r.int(a, b); ps.push({ papel, idade: i, semente: semente * 10 + ps.length }); return i; };

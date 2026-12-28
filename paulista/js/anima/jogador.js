@@ -1,10 +1,10 @@
 // O corpo do jogador com a animação nova: mesma interface de js/corpo.js, com o Ator no lugar das cinco animações. Entra no lugar dele pelo ligar-anima.mjs.
 // Em terceira pessoa é o mesmo corpo da rua (respira, troca o peso, olha para onde você olha, sai do lugar com o pé certo). Em primeira, são as mesmas pernas, com a cabeça escondida só da câmera.
-import { fazCorpo as fazCorpo0 } from '../corpo.js?v=68';
-import { groundH } from '../shared.js?v=68';
+import { fazCorpo as fazCorpo0 } from '../corpo.js?v=69';
+import { groundH } from '../shared.js?v=69';
 import * as THREE from 'three';
-import { Ator } from './anima.js?v=68';
-import { abrePerto, LIGADA } from './jogo.js?v=68'; export { LIGADA };
+import { Ator } from './anima.js?v=69';
+import { abrePerto, LIGADA } from './jogo.js?v=69'; export { LIGADA };
 const volta = (a) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI, lim = (x, a, b) => Math.max(a, Math.min(b, x)), V3 = THREE.Vector3;
 export async function fazCorpo(scene, quem){
   const B = await fazCorpo0(scene, quem); if (!LIGADA) return B; let banco = null; try { banco = await abrePerto(); } catch (e){ console.warn('O corpo do jogador segue com a animação de antes:', e); return B; }

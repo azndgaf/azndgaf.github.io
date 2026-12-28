@@ -172,3 +172,10 @@ FBX2glTF (conversão dos avatares), ffmpeg (áudio), Pillow (imagens), Playwrigh
 | `interiores/` e texturas dos carros | CC0 | nada; crédito dado por cortesia |
 | `obra/dados/augusta*.json`, `casas-vias.json` e `js/rua/augusta-vias.json` (GeoSampa) | CC BY-SA | crédito, e o dado derivado sai na mesma licença |
 
+## Acréscimos da v69
+
+| O quê | Licença | O que ela pede |
+|---|---|---|
+| `personagem/` (ICT-FaceKit) | MIT | manter o texto da licença, que está na pasta |
+| `marca/dinheiro/`: duas fotos alteradas | CC BY 2.0 | crédito ao autor e aviso de que foi alterada: está em `CREDITOS.md` |
+| `som/`, `letreiros/chao/`, `interiores/`, Human Base Meshes, MakeHuman | CC0 | nada; crédito por respeito |

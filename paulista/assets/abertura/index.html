@@ -84,7 +84,7 @@ function som(){ac=new(window.AudioContext||webkitAudioContext)();mes=ac.createGa
  TEMA.then(b=>b&&ac.decodeAudioData(b.slice(0))).then(b=>{if(!b)return;mus=ac.createBufferSource();mus.buffer=b;mus.loop=true;vm=ac.createGain();const lm=ac.createBiquadFilter();lm.type='lowpass';lm.Q.value=.5;mus.connect(lm).connect(vm).connect(ac.destination);
   /* na câmera lenta a música também desacelera, como fita presa no dedo, e volta na batida da lata no chão.
      PERDE é o quanto ela atrasa nisso; ela entra esse tanto depois para a virada continuar caindo exatamente em QUEDA */
-  const L0=CORTE,L1=CORTE+.55,L2=21.20,L3=21.60,V=.5,PERDE=(1-V)*((L1-L0)/2+(L2-L1)+(L3-L2)/2),falta=t=>{const x=cl(t,L0,L1)-L0,y=cl(t,L1,L2)-L1,z=cl(t,L2,L3)-L2,d=1-V;return d*(x*x/2/(L1-L0)+y+z-z*z/2/(L3-L2));};
+  const L0=CORTE,L1=CORTE+.55,L2=22.85,L3=23.15,V=.5,PERDE=(1-V)*((L1-L0)/2+(L2-L1)+(L3-L2)/2),falta=t=>{const x=cl(t,L0,L1)-L0,y=cl(t,L1,L2)-L1,z=cl(t,L2,L3)-L2,d=1-V;return d*(x*x/2/(L1-L0)+y+z-z*z/2/(L3-L2));};
   const e0=QUEDA-VIRADA+PERDE,ini=inicio+e0,ag=ac.currentTime+.03,q=Math.max(ini,ag),r=mus.playbackRate;r.setValueAtTime(1,inicio+L0);r.linearRampToValueAtTime(V,inicio+L1);r.setValueAtTime(V,inicio+L2);r.linearRampToValueAtTime(1,inicio+L3);
   lm.frequency.setValueAtTime(18000,inicio+L0);lm.frequency.exponentialRampToValueAtTime(1100,inicio+L1);lm.frequency.setValueAtTime(1100,inicio+L2);lm.frequency.exponentialRampToValueAtTime(18000,inicio+L3+.25);
   vm.gain.setValueAtTime(0,q);vm.gain.linearRampToValueAtTime(.9,q+(ini<ag?.6:.05));mus.start(q,Math.max(0,q-ini-falta(q-inicio)));}).catch(()=>{});}

@@ -292,3 +292,23 @@ Lâmina e nervura da foto `Leaf001` (ambientCG, CC0 1.0), frente e verso; contor
 | Fumaça e fogo (`js/fumo/`, `js/luz/fumaca-*`) | equipe do jogo, simulação própria | nosso |
 | Películas de viatura, táxi e entrega (`assets/carros/peliculas/`) | equipe do jogo; desenhos inventados | nosso |
 | Mapa da interface (ruas e contornos) | © colaboradores do OpenStreetMap, modificados | ODbL 1.0 |
+
+## Entrou na v69
+
+| O quê | De quem | Licença |
+|---|---|---|
+| Base do corpo e da cabeça das pessoas novas (`personagem/`) | Human Base Meshes, Blender Studio e comunidade do Blender | CC0; crédito a pedido do Victor |
+| Cabeça e expressões (`personagem/`) | ICT-FaceKit, (c) 2020 USC Institute for Creative Technologies | MIT; texto em `personagem/LICENCA-ICT-MIT.txt` |
+| Malha base e alvos do corpo (`personagem/`) | MakeHuman | CC0 |
+| Interiores da padaria, da Trapo e do prédio 1745 (`interiores/`) | equipe do jogo; texturas de Poly Haven e ambientCG | nosso; texturas CC0. Lista em `interiores/CREDITOS.md` |
+| Som novo (`som/`), por enquanto só com `?som=novo` | gravações do BigSoundBank e do Freesound, uma por uma em `som/CREDITOS.md` | CC0 |
+| Efeitos da abertura (`assets/abertura/fx-abertura.opus`) | gravações CC0 do Freesound e do BigSoundBank, montadas pela equipe | CC0 |
+| Chão variado da Augusta (`letreiros/chao/`) | equipe do jogo; texturas de Poly Haven e ambientCG | nosso; texturas CC0 |
+| Desenho da cédula do jogo (`marca/dinheiro/`): busto da Garoa, foto alterada | [Mary Harrsch](https://commons.wikimedia.org/wiki/File:Marble_head_of_a_Roman_woman_Imperial_period_1st_century_CE_copy_of_a_Hellenistic_statue_of_the_3rd_or_2nd_century_BCE_(548381099).jpg) | CC BY 2.0 |
+| Desenho da cédula do jogo (`marca/dinheiro/`): piranha, foto alterada | [Allie_Caulfield](https://commons.wikimedia.org/wiki/File:Pygocentrus_nattereri_4.jpg) | CC BY 2.0 |
+| Desenho da cédula do jogo (`marca/dinheiro/`): pombo, foto alterada | [sloalan](https://www.flickr.com/photos/8101022@N05/51640987857) | CC0 |
+| Desenho da cédula do jogo (`marca/dinheiro/`): caramelo, foto alterada | [rawpixel](https://www.rawpixel.com/image/6039068) | CC0 |
+| Desenho da cédula do jogo (`marca/dinheiro/`): beta, foto alterada | [rawpixel](https://www.rawpixel.com/image/5913097) | CC0 |
+| Desenho da cédula do jogo (`marca/dinheiro/`): gorila, foto alterada | [rawpixel](https://www.rawpixel.com/image/6050740) | CC0 |
+| Desenho da cédula do jogo (`marca/dinheiro/`): gato, foto alterada | [rawpixel](https://www.rawpixel.com/image/3297051) | CC0 |
+| Desenho da cédula do jogo (`marca/dinheiro/`): galinha, foto alterada | [rawpixel](https://www.rawpixel.com/image/6067411) | CC0 |

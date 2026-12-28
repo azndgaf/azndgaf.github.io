@@ -1,10 +1,10 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=68';
-import { OSM } from './osm.js?v=68';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=68';
-import { FUNDOS_LESTE } from './osm_leste.js?v=68';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=69';
+import { OSM } from './osm.js?v=69';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=69';
+import { FUNDOS_LESTE } from './osm_leste.js?v=69';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=68';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=69';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -106,11 +106,11 @@ const facadeMat = new THREE.ShaderMaterial({
     tPano: PANO,
     tWcon: { value: tex('tex/concreto/cor.jpg', true) }, tWreb: { value: tex('tex/reboco/cor.jpg', true) }, tWpas: { value: tex('tex/pastilha/cor.jpg', true) }, tWgra: { value: tex('tex/granito/cor.jpg', true) },
     tDoor: { value: tex('tex/porta_aco/cor.jpg', true) }, tGlass: { value: tex('acg/fachada_a/cor.jpg', true) }, tFarE: { value: tex('acg/fachada_b/emissao.jpg', true) },
-    uPoi: { value: POIS.map(([x, sd, cat, hw]) => new THREE.Vector4(x, sd, cat, hw)) }, uPoiB: { value: POIS.map((p) => p[4] ?? -1) }, tLote: { value: loteTex() } },
+    uPoi: { value: POIS.map(([x, sd, cat, hw]) => new THREE.Vector4(x, sd, cat, hw)) }, uPoiB: { value: POIS.map((p) => p[4] ?? -1) }, uPorta: { value: (globalThis.__portas ||= { poi: new Float32Array(POIS.length), geral: new Float32Array(8).fill(-9) }).poi }, uGeral: { value: globalThis.__portas.geral }, tLote: { value: loteTex() } },
   vertexShader: FVERT,
   fragmentShader: /* glsl */`varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vI;
     #define NPOI ${POIS.length}
-    uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns, tLote; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI];
+    uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns, tLote; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI]; uniform float uPorta[NPOI]; uniform float uGeral[8];
     ${NOISE} ${LAMP} ${LEDG} ${FOGU}
     ${EQUI}
     uniform sampler2D tPano, tWcon, tWreb, tWpas, tWgra, tDoor, tGlass, tFarE; uniform float uTex, uCloudF;
@@ -161,7 +161,7 @@ const facadeMat = new THREE.ShaderMaterial({
         vec2 rid = id + floor(seed*1024.+.5)*vec2(.37,.61) + floor(N.x*3.+N.z*7.+.25)*13.;
         float r1 = hash21(rid), r2 = hash21(rid+7.7), r3 = hash21(rid+19.3);
         // tipo do vão no térreo: porta de aço, garagem, portaria, banco, bar, farmácia, loja de roupa, loja comum
-        float gt = r2; if(gf && h3 > .72) gt = r1 < .12 ? .16 : .23;
+        float porta = -1.; float gt = r2; if(gf && h3 > .72) gt = r1 < .12 ? .16 : .23;
         // marca do vão: o índice anda de 13 em 13 ao longo da calçada, então o mesmo letreiro só volta mais de 100 m adiante
         vec3 cw = vW - T*(f.x-.5)*cs.x; float kb = floor((abs(N.z) > .5 ? cw.x : cw.z+311.)/3.6);
         float sidx = mod(kb*13. + (vW.z > 0. ? 7. : 0.), 56.), cat = sidx < 32. ? floor(sidx/4.) : mod(sidx-32.,8.), showSign = 1.;
@@ -177,12 +177,13 @@ const facadeMat = new THREE.ShaderMaterial({
         if(gf && abs(N.z) > .5 && N.z*vW.z < 0.){
           // pontos reais: posição e tipo de negócio vêm do OpenStreetMap e dos endereços conferidos; a marca é fictícia
           for(int i=0;i<NPOI;i++){ vec4 p = uPoi[i]; if(p.y*vW.z > 0. && abs(cw.x-p.x) < max(p.w, cs.x*.5)){
-            if(p.z > 7.5) gt = .23; else { gt = .5; cat = p.z; float b = mod(float(i),7.); sidx = uPoiB[i] >= 0. ? uPoiB[i] : (b < 4. ? cat*4.+b : 32.+(b-4.)*8.+cat);
+            if(p.z > 7.5) gt = .23; else { porta = uPorta[i]; gt = .5; cat = p.z; float b = mod(float(i),7.); sidx = uPoiB[i] >= 0. ? uPoiB[i] : (b < 4. ? cat*4.+b : 32.+(b-4.)*8.+cat);
               showSign = abs(cw.x-p.x) < cs.x*.5 ? 1. : 0.; } } }      // loja de vários vãos: um letreiro só, no vão do meio
         }
         bool shut = gf && gt < .14, garage = gf && gt >= .14 && gt < .19, lobby = gf && gt >= .19 && gt < .28;
         vec4 wr = style==0 ? vec4(.13,.87,.27,.85) : (style==1 ? vec4(.02,.98,.26,.98) : (style==2 ? vec4(0.,1.,.32,.84) : (style==3 ? vec4(.27,.73,.07,.93) : (style==7 ? vec4(.12,.88,.06,.8) : vec4(.04,.96,0.,.745)))));
         if(garage) wr = vec4(.07,.93,0.,.8); if(lobby) wr = vec4(.03,.97,0.,.9);
+        if(gf && !shut && !garage && !lobby && cat > .5){ if(porta < 0.) porta = clamp((uGeral[int(cat)] - r1*.45)/.05, 0., 1.); if(porta > 0. && f.y < wr.w && f.y > wr.w*(1.-porta)) shut = true; }
         float win = 0.;
         if(style < 5 || style == 7) win = smoothstep(wr.x-fwc.x,wr.x+fwc.x,f.x)*(1.-smoothstep(wr.y-fwc.x,wr.y+fwc.x,f.x))*smoothstep(wr.z-fwc.y,wr.z+fwc.y,f.y)*(1.-smoothstep(wr.w-fwc.y,wr.w+fwc.y,f.y));
         // parede: material por prédio (concreto, pintura, pastilha, pedra, vidro), sujeira e água escorrida
@@ -879,7 +880,7 @@ export function buildCity(scene, camera){
     boxes.push([x0 - 1.4, x0 + n * .78, z - .3, z + 1.7, 1.2]); }
   // ambulantes: mesa com mercadoria, guarda-sol listrado e caixa térmica, encostados na fachada onde ela recua; o vendedor fica entre a mesa e o prédio
   const AMB = [[-228, -1, 0], [-103, -1, 1], [-70, -1, 0], [-126, 1, 1], [163, 1, 0], [286, 1, 1], [215, -1, 1], [-205, 1, 0], [388, -1, 0], [456, -1, 1], [620, -1, 0], [735, -1, 1], [842, -1, 0]];
-  const ambulante = ([x, s, tipo], k) => { const zm = s * 22.0, zv = s * 22.85;
+  const addFixo = add, ambulante = ([x, s, tipo], k) => { const add = globalThis.__ruaViva ? () => null : addFixo; (globalThis.__ambulantes ||= []).push([x, s, tipo]); const zm = s * 22.0, zv = s * 22.85;
     add('panoAmb', box(1.7, .74, .8), x, .52, zm); add('mercadoria', box(1.6, .1, .72), x, .94, zm);
     for (let i = 0; i < 9; i++) add('mercadoria', R() < .5 ? box(.16 + R() * .14, .1 + R() * .16, .16 + R() * .1) : cyl(.07 + R() * .04, .09 + R() * .04, .12 + R() * .12, 8), x - .68 + (i % 5) * .34 + (R() - .5) * .06, 1.06, zm + (i < 5 ? -.17 : .17));
     add('totem', cyl(.022, .022, 2.5, 6), x + .95, 1.4, zm); const cg = new THREE.ConeGeometry(1.3, .42, 8, 1, true); add(tipo ? 'guardaSolB' : 'guardaSolA', cg, x + .95, 2.6, zm);

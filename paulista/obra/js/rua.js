@@ -1,6 +1,6 @@
 // Chão da obra: relevo, pista, sarjeta, guia, calçada, rampas e raízes, tudo saindo de UMA função de altura. Sem degrau: quem usa o chão (malha, prédio, mobília, física) lê a mesma função.
-import { T, C, mix, sat } from './malha.js?v=68';
-import { fichaChao, CALCADAS, PISTAS, FISICA, FISICA_PISTA } from './chao.js?v=68';
+import { T, C, mix, sat } from './malha.js?v=69';
+import { fichaChao, CALCADAS, PISTAS, FISICA, FISICA_PISTA } from './chao.js?v=69';
 const ss = (a, b, x) => { const t = sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 // superfície única de altura (campo `relevo` dos dados): B-spline cúbica, malha regular. Acaba com o degrau no cruzamento torto e na dobra fechada
 function criaRelevo(R){ const { x0, z0, passo: h, nx, nz, mm, y0 } = R, b = (t) => [(1 - t) ** 3 / 6, (3 * t * t * t - 6 * t * t + 4) / 6, (-3 * t * t * t + 3 * t * t + 3 * t + 1) / 6, t * t * t / 6];

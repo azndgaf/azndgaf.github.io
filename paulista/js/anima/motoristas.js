@@ -1,8 +1,8 @@
 // Quem dirige, dentro do jogo: o seu corpo no carro que você toma e, a menos de 12 m, um corpo inteiro no lugar do motorista parado. Entra pelo tomar.js.
 import * as THREE from 'three';
-import { Ator } from './anima.js?v=68';
-import { novoMotorista, novoCinto, novoAirbag, novoAro, estiloDe, sente } from './aovolante.js?v=68';
-import { cabineDe } from './volante-dados.js?v=68';
+import { Ator } from './anima.js?v=69';
+import { novoMotorista, novoCinto, novoAirbag, novoAro, estiloDe, sente } from './aovolante.js?v=69';
+import { cabineDe } from './volante-dados.js?v=69';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, PI = Math.PI, lim = (x, a, b) => Math.max(a, Math.min(b, x)), EIXO = new V3(0, 1, 0), UM = new V3(1, 1, 1), PERTO = 12, LONGE = 14.5, MAX = 2;
 const REL = [13, 7.4, 4.9, 3.7, 2.9];
 export function criaMotoristas({ life, scene, camera, dirigir, corpo, banco, infoDe, rumoDe, avatar, corpoDe }){

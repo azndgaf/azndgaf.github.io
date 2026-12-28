@@ -3,7 +3,7 @@
 //  sh    luz que chega em cada ponto do ar (15 cm), com direção
 //  rad   luz que sai de cada superfície (15 cm), para o reflexo
 // Quem chama é o operario.js: monta uma vez, acende quantas vezes quiser. Trocar lâmpada ou hora não refaz a geometria.
-import { C, grade } from './planta.js?v=68';
+import { C, grade } from './planta.js?v=69';
 const PAD = 2, S3 = 3, FINO = C / S3, LIMITE = .64, TV = 18, TM = 19, TL = 8, TF = 11, NR = 128;
 const lin = Float32Array.from({ length: 256 }, (_, i) => { const c = i / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
 const fb = new Float32Array(1), ib = new Int32Array(fb.buffer); const meia = (v) => { fb[0] = v; const x = ib[0], s = (x >> 16) & 0x8000, e = ((x >> 23) & 255) - 112; if (e <= 0) return s; if (e > 30) return s | 0x7bff; return s | (e << 10) | ((x >> 13) & 1023); };

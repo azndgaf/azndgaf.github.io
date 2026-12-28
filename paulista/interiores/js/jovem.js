@@ -1,6 +1,6 @@
 // Um dormitório novo, 34 m², de um casal de vinte e poucos que racha o aluguel: sala com cozinha junto, colchão no palete, arara no lugar do guarda-roupa, caixa de mudança que ninguém abriu.
 // A bagunça tem motivo: cada coisa fora do lugar está onde alguém a largou.
-import { T, Malha, novaParte, reb, rebCaixa, vira } from './malha.js?v=68'; import { fila } from './sorte.js?v=68'; import { ret, casca, porta, janela, C } from './planta.js?v=68'; import * as V from './moveis.js?v=68'; import * as W from './moveis2.js?v=68'; import { LARGADAS, larga } from './largadas.js?v=68';
+import { T, Malha, novaParte, reb, rebCaixa, vira } from './malha.js?v=69'; import { fila } from './sorte.js?v=69'; import { ret, casca, porta, janela, C } from './planta.js?v=69'; import * as V from './moveis.js?v=69'; import * as W from './moveis2.js?v=69'; import { LARGADAS, larga } from './largadas.js?v=69';
 const { mad, pano, metal, plast, louca, ferro } = V;
 export const UM_DORM_NOVO = { nome: 'um-dorm-novo', nx: 46, ny: 18, nz: 41, salas: { sala: [1, 1, 24, 39], quarto: [26, 1, 44, 21], banho: [26, 23, 36, 39] }, fora: [],
   portas: [{ id: 'entrada', ex: 'z', i: 40, a: 16, b: 21, de: 'fora', para: 'sala', dob: 1, lado: -1, h: 14, fecha: 1 }, { id: 'quarto', ex: 'x', i: 25, a: 15, b: 20, de: 'sala', para: 'quarto', dob: 1, lado: 1, h: 14 }, { id: 'banho', ex: 'x', i: 25, a: 25, b: 29, de: 'sala', para: 'banho', dob: 0, lado: 1, h: 14 }],

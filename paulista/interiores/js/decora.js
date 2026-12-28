@@ -1,5 +1,5 @@
 // Decoração do dois-quartos dos anos 60: lê o morador e põe cada coisa no lugar que uma pessoa poria. Medidas em metro.
-import { T, Malha, novaParte, reb, rebCaixa, vira } from './malha.js?v=68'; import { fila } from './sorte.js?v=68'; import { DOIS_QUARTOS_60, ret, casca, porta, janela, C } from './planta.js?v=68'; import * as V from './moveis.js?v=68'; import * as W from './moveis2.js?v=68';
+import { T, Malha, novaParte, reb, rebCaixa, vira } from './malha.js?v=69'; import { fila } from './sorte.js?v=69'; import { DOIS_QUARTOS_60, ret, casca, porta, janela, C } from './planta.js?v=69'; import * as V from './moveis.js?v=69'; import * as W from './moveis2.js?v=69';
 const { mad, pano, metal, plast } = V;
 // paletas por época. parede da sala, dos quartos, de destaque
 const PAL = { antiga: { sala: [0xeadfc2, 0xdfe3cf, 0xe8d3bd, 0xd9dfd8], quarto: [0xd5dfe0, 0xe9d8cc, 0xe3dfc8, 0xd3dcc6], sofa: [0x8a4a34, 0x5f6b44, 0x9a7a3c, 0x54606a], cort: [0xe6dcc2, 0xd9c49a, 0xe9e3d3], colcha: [0xb98d76, 0x8fa39a, 0xd8c79f, 0x9a6f7a], mad: ['imbuia', 'jacaranda', 'mogno'] },

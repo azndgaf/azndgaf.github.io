@@ -1,9 +1,9 @@
 // A moto do jogador: a física é a da campo/fisica (js/f_moto.js, inclinação e contraesterço de verdade); a moto desenhada é uma vaga do elenco.
 // Pessoa na frente: a moto freia sozinha e não encosta. Ninguém é atropelado por esta moto, nunca.
-import { THREE } from '../shared.js?v=68';
-import { Moto } from '../f_moto.js?v=68';
-import { PISOS } from '../f_terreno.js?v=68';
-import { passoMoto } from './guidao.js?v=68';
+import { THREE } from '../shared.js?v=69';
+import { Moto } from '../f_moto.js?v=69';
+import { PISOS } from '../f_terreno.js?v=69';
+import { passoMoto } from './guidao.js?v=69';
 
 export function criaMoto({ life, R, chao, bate, U }){
   const S = { on: false, c: null, m: null, tranco: 0, caiu: 0 }, M1 = new THREE.Matrix4(), M2 = new THREE.Matrix4(), v3 = new THREE.Vector3(), um = new THREE.Vector3(1, 1, 1), eu = new THREE.Euler(), q = new THREE.Quaternion(), olho = new THREE.Vector3(), mira = new THREE.Vector3();

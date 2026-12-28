@@ -1,5 +1,5 @@
 // Interface de Cr1me Hed1ondo: monta as peças de interface.css e cuida do que aparece e some. Sem dependência, sem regra do jogo, sem texto do jogador em innerHTML.
-//   import { criaInterface } from './marca/interface/interface.js?v=68';
+//   import { criaInterface } from './marca/interface/interface.js?v=69';
 //   const ui = await criaInterface({ raiz: document.body, mapa });     // mapa: { vias, predios, parque }, em metros
 //   ui.dinheiro(conta.vivo); ui.objetivo(ciclo.objetivo()); ui.procurado(cid.policia.tela('eu')); ui.mapa({ x, z, rumo });
 // Pode chamar tudo a cada quadro: só mexe na página quando o valor muda.

@@ -1,19 +1,19 @@
 // Ponto único de entrada da luz: junta céu, sombra, sondas, noite e revelação. O jogo só fala com este arquivo.
-import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=68';
-import { Fumaca } from './fumaca.js?v=68';
-import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=68';
-import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=68';
-import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=68';
-import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=68';
-import { Revelacao, tomDe } from './cor.js?v=68';
-import { Mapa } from './mapa.js?v=68';
-import { Assado } from './assado.js?v=68';
-import { Lataria } from './lataria.js?v=68';
+import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=69';
+import { Fumaca } from './fumaca.js?v=69';
+import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=69';
+import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=69';
+import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=69';
+import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=69';
+import { Revelacao, tomDe } from './cor.js?v=69';
+import { Mapa } from './mapa.js?v=69';
+import { Assado } from './assado.js?v=69';
+import { Lataria } from './lataria.js?v=69';
 const SC = new THREE.Color();
-import * as ASTRO from './astro.js?v=68';
+import * as ASTRO from './astro.js?v=69';
 export { ASTRO, QUALIDADES };
-export * from './noite.js?v=68';
-export * from './pedir.js?v=68';
+export * from './noite.js?v=69';
+export * from './pedir.js?v=69';
 
 // uniforms que todo material da cidade recebe (junto dos que ele já tem: uSunDir, uSunCol, uAmb, uLampOn, uDay)
 export const ULUZ = { ...uniformesSombra(), ...uniformesNoite(), ...uniformesSonda(), ...uniformesNuvemRua() };

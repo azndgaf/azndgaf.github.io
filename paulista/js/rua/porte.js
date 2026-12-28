@@ -1,7 +1,7 @@
 // O que a pessoa leva no corpo e a roda de armas. Sem DOM: a tela lê `roda()` e devolve `escolhe()`.
 // Limite fixo: 2 curtas, 2 longas, 1 corpo a corpo, 1 tipo de explosivo, 1 de equipamento e até 2 bolsas. Nada aumenta.
-import { lim } from './base.js?v=68';
-import { ARMAS, PORTE, criaArma } from './armas.js?v=68';
+import { lim } from './base.js?v=69';
+import { ARMAS, PORTE, criaArma } from './armas.js?v=69';
 
 export const POSICOES = ['curta1', 'curta2', 'longa1', 'longa2', 'corpo', 'explosivo', 'equipamento', 'maos'], TEMPO_DA_RODA = .25;
 export const MAX_MUNICAO = { curta_38: 60, curta_9: 180, cartucho: 40, fuzil: 180 }, MAX_JOGAVEL = { granada: 4, fumaca: 4, lanterna: 1 };

@@ -1,7 +1,7 @@
 // Gente que anda a qualquer distância (recado DZ): a caminhada de cada avatar fica assada em textura (posição e normal de cada vértice em 32 linhas por movimento) e o shader lê a linha certa por pessoa.
 // Uma versão leve (~1500 triângulos) e uma mais leve (~420) com os mesmos vértices: todo mundo sai em duas chamadas de desenho, sem esqueleto no processador.
 // O pé não escorrega por construção: as linhas da caminhada são espaçadas pela distância que o pé de apoio percorre, e a fase de cada pessoa vem dos metros andados.
-import { THREE, U, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=68';
+import { THREE, U, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=69';
 export const NF = 32, ANDA = 0, RAPIDO = 1, PARADO = 2;
 const DIR = 'assets/pessoas/';
 async function abre(url){ const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); let b = await r.arrayBuffer(); const g = new Uint8Array(b, 0, 2); if (g[0] === 0x1f && g[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -39,6 +39,8 @@ function cozinha({ levs, andar, clipes, LV, NF, PARADO }){
       else for (let r = 0; r <= NF; r++) T[r] = r / NF;
       // onde estão os pontos da sola de cada pé em cada linha, e qual ponto de cada pé está no chão (0 a 2 esquerdo, 3 a 5 direito; -1 = pé no ar ou pessoa parada). No instante em que os dois pés tocam o chão, os dois valem
       const C = new Float32Array(NF * 12), ap = new Int8Array(NF * 2).fill(-1); for (let r = 0; r < NF; r++){ pose(l, cl, T[r], G, loc); const bh = [.022, .022]; sola.forEach((v, c) => { ponto(v, tmp); C[r * 12 + c * 2] = tmp[0]; C[r * 12 + c * 2 + 1] = tmp[2]; if (minY){ const h = tmp[1] - minY[c], s = c < 3 ? 0 : 1; if (h < bh[s]){ bh[s] = h; ap[r * 2 + s] = c; } } }); }
+      if (minY){ const velho = ap.slice(), z = (r, c) => C[((r + NF) % NF) * 12 + c * 2 + 1];      // pé baixo que ainda vai para a frente não é apoio: travar ali puxava as pernas para trás
+        for (let r = 0; r < NF; r++) for (let s = 0; s < 2; s++){ const c = velho[r * 2 + s]; if (c >= 0 && Math.abs((z(r + 1, c) - z(r - 1, c)) / 2 * NF + D) > .3 * D) ap[r * 2 + s] = -1; } }
       tb.push({ clipe: cl, dur, D, T, v: D / dur, C, ap });
       const bon = andar.ossos ? tb[tb.length - 1].bon = new Float32Array(NF * andar.ossos.length * 16) : null, iB = bon && andar.ossos.map((n) => l.ossos.findIndex((o) => o[0].replace(/_/g, ' ') === n));
       for (let r = 0; r < NF; r++){ pose(l, cl, T[r], G, loc); if (bon) iB.forEach((o, q) => bon.set(G.subarray(o * 16, o * 16 + 16), (r * iB.length + q) * 16)); l.juntas.forEach((o, j) => mul(S, j * 16, G, o * 16, b.inv, j * 16)); const lin = (a * H + k * NF + r) * LV * 4;
