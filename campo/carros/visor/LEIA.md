@@ -161,3 +161,8 @@ Regra em `incendio.js`, sem Three; imagem no jogo em `jogo/queima-jogo.js`. Entr
 - **Chama só sai por abertura:** janela que caiu, caixa de roda, fresta ou vão da tampa. Vidro inteiro mostra brasa atrás.
 - **Tanque furado:** avisa antes; a bola de fogo saiu em 20 de 60 sorteios.
 - **Teste:** `node teste/incendio.mjs`. Foto: `teste/img/jogo/fogo-etapas.jpg`.
+
+## Rodada da v71 (28/12)
+- **Peça solta contra carro:** `contato.solta` varre o caminho do quadro passado para este, contra carro completo (chapa amassada) e carro leve (perfil pelas medidas). Prova: voo a 8, 18 e 30 m/s, carro de 20 a 180 km/h, a 20, 60 e 165 quadros. Antes, até 584 mm dentro; agora 17 de 21 mil quadros passam de 15 mm, com pico de 89.
+- **Carcaça:** cinza, fuligem e cal; sem ferrugem. **Chama das janelas:** cada vão tem ritmo, tamanho e inclinação próprios.
+- **`encaixa.mjs`** agora diz `LIGOU AGORA:` com o que entrou, e para com erro se algo ficou de fora.

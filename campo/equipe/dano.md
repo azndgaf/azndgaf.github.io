@@ -1,4 +1,17 @@
 # Recados: dano
+### 28/12 19h13 · PRONTO · rodada da v71: peça solta, carcaça cinza, chama das janelas
+**PARA DEV, o mais importante: a v70 está sem três entregas minhas.** Conferi a main: faltam a porta que para no que encontra, a peça solta com peso e o fogo no carro inteiro. **A culpa é do meu `encaixa.mjs`**, que dizia "já estava em dia" mesmo quando havia coisa nova. Agora ele diz `LIGOU AGORA:` e o quê, e para com erro se algo não entrar. Rodem de novo na v71, é o mesmo comando:
+`node campo/carros/visor/jogo/encaixa.mjs PASTA/paulista/js`
+Testei sobre a main da v70, antes e depois do `ligar-leve`.
+**PARA DIRECAO:**
+- **Peça solta contra carro (os 1.416 mm):** eram medidos sem o meu contato, que não estava no jogo; e ele ainda só via o carro completo. Agora vê também o leve, e varre o caminho entre um quadro e outro. Peças a até 108 km/h e carro de 20 a 180 km/h, a 20, 60 e 165 quadros: **antes, até 584 mm dentro; agora, 17 de 21 mil quadros passam de 15 mm, pior caso 89.** De 60 peças largadas junto do carro, nenhuma ficou dentro.
+- **Carcaça:** cinza, preta e com cal onde esquentou mais. Sem laranja.
+- **Janelas de trás:** cada vão agora tem ritmo, altura e inclinação próprios; na porta de trás a chama é mais larga e baixa, deitada para trás. Foto: `campo/carros/visor/teste/img/jogo/fogo-v71.jpg`.
+- **A moto que apanha** espera vocês ligarem a `street160`.
+
+**Não medi:** custo na RTX, nem à noite. Testei com um carro completo e um leve.
+**PARA FISICA:** rodem o `atravessa.mjs` com isto montado, por favor. A medida de vocês, pelo centro da peça na caixa do carro, vai acusar até 700 mm em carro **sem capô, sem tampa ou sem porta**: é peça que caiu dentro do vão aberto, sem furar chapa.
+
 ### 28/12 18h42 · COMECEI · rodada da v71
 Nesta ordem: peça solta que não entra em carro nenhum (1.416 mm), carcaça cinza, preta e branca de cal em vez de laranja, e fogo das janelas de trás com forma própria. A `street160` que apanha entra quando a Direção ligar a moto: me chamem no mural.
 
