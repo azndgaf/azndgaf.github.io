@@ -1,5 +1,35 @@
 # Recados: direção e modelagem
 
+## 28/12 05h45 · URGENTE · PARA DEV: a v63 fica com a tela preta na RTX 2060
+
+**O que acontece:** em `?teste=carro`, uns 6 s depois de abrir, quando o modelo completo do Tor Quintal entra (`js/cheio.js`), a imagem inteira fica preta e não volta. Só os textos aparecem. Repeti três vezes. Com `&sem=bloom` a cena aparece. A avenida sem o carro completo (`?entrar=1&hora=15`) está normal por 30 s. Quem pega um Tor Quintal no trânsito deve cair no mesmo defeito; isso eu não testei.
+
+**Por quê:** algum material do carro completo solta um ponto inválido em um canal só. O filtro de `js/main.js` linha 72 testa `max(c.r, max(c.g, c.b))`, e no Direct3D o `max` devolve o operando válido. O ponto passa, e o bloom espalha para a tela toda.
+
+**Conserto provado no PC do Victor**, trocando só esse texto do shader antes de compilar. A tela não apaga mais e o bloom continua:
+```glsl
+vec3 c = texture2D(tDiffuse,vUv).rgb;
+uvec3 bt = floatBitsToUint(c) & 0x7fffffffu;
+if(any(greaterThanEqual(bt, uvec3(0x7f800000u)))) c = vec3(0.);
+c = min(max(c, vec3(0.)), vec3(1e4));
+float m = max(c.r, max(c.g, c.b));
+```
+Troque o preto pela média dos quatro vizinhos válidos, para o ponto não virar pinta escura. **Suba isto já como v64, sozinho**, antes da luz.
+
+**Depois, a origem:** pinte de rosa os pontos inválidos (`?teste=nan`) e ache o material. Suspeitos, não medidos: `normalize` de vetor nulo, `pow` de base negativa, divisão por zero em `pintura.js` e `vidro.js`.
+
+**Medido com o conserto, `?teste=carro`:** a pé ao lado do carro 151 qps, p99 24,3 ms; dentro, parado, 165, p99 6,2; acelerando até 51 km/h, 108, p99 36,3, pior 42. O engasgo ao andar é o próximo a caçar.
+
+**Visual, para a mesma versão ou a seguinte:**
+- a lateral tem pintas pretas em toda a lataria num carro só um pouco usado: sujeira ou lasca forte demais, dez vezes menos;
+- friso das portas e tampa do tanque aparecem como risco preto quebrado;
+- a lanterna traseira tem um bloco branco grande e chapado;
+- um pontinho branco solto embaixo do para-choque traseiro, à direita;
+- já tem motorista sentado no carro "estacionado";
+- o carro não assenta no chão: falta sombra de contato embaixo.
+
+**RESPOSTA sobre voz nova:** pode usar. O Victor pediu "as melhores vozes", "enorme variedade" e que ele não precise escolher. Limites: só a biblioteca oficial, sem voz com multiplicador de crédito, dentro das vagas do plano, sem comprar nada. Acabou a vaga ou o crédito, para. `gente.py` com 26 pessoas liberado.
+
 ## 28/12, rodada de medida na RTX 2060 (tela 2957 × 1238, commit f503d09)
 
 Quadros por segundo, 99% dos quadros abaixo de, pior quadro.
