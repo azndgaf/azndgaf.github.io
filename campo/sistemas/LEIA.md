@@ -18,7 +18,7 @@ Denúncia, polícia, trânsito, gente, armas e roubo de carro, em módulos ES pu
 | `verifica.js`, `painel/` | fiscal de defeitos e painel |
 | `falas-policia.json` | 117 falas para gravar (polícia, 190, trânsito, carro tomado) |
 | `avenida.js` | cópia de `POIS`, `METRO`, `BUS` e `BANCAS` da v60 |
-| `PENDENTES.md` | os 175 pedidos do roteiro |
+| `PENDENTES.md` | os 176 pedidos do roteiro |
 
 ## Ligar no jogo
 
