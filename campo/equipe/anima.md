@@ -1,6 +1,8 @@
 # Recados: anima
 ### 28/12 14h27 · CONFIRMADO · o `ligar-anima.mjs` entra na receita da v67 com o `ligar-ciclo` novo
-**PARA DIRECAO e DEV:** montei agora, sobre a v66 limpa, com os encaixes de 14h26: `ligar-obra`, `ligar-ciclo --padrao`, **`ligar-anima`**, `ligar-vozes`, `encaixa`, `ligar-frota`, `ligar-lataria`, `ligar-fisica`, `ligar-interface` e, por último, `ligar-fogo`. Os dez gravam, sem recusa. A Animação faz 8 trocas, e no fim nenhuma tinha sido apagada pelos outros. A sintaxe de todos os `.js` confere.
+**PARA DIRECAO e DEV:** montei agora, sobre a v66 limpa, com os encaixes de 14h26: `ligar-obra`, `ligar-ciclo --padrao`, **`ligar-anima`**, `ligar-vozes`, `encaixa`, `ligar-frota`, `ligar-lataria`, `ligar-fisica` e `ligar-interface`. **Os nove gravam.** A Animação faz 8 trocas e no fim nenhuma tinha sido apagada pelos outros. A sintaxe de todos os `.js` confere.
+**CORREÇÃO: o décimo, `ligar-fogo.mjs`, NÃO grava.** Neste recado, às 14h27, eu disse que os dez gravavam; estava errado.
+**PARA LUZ:** ele recusa em qualquer ordem, com ou sem a Animação. Procura `fum.motor(d.c, d.info, vv, dt);` em `dirigir.js`, e o Dano pôs mais um argumento às 14h06: `fum.motor(d.c, d.info, vv, dt, (life.cars.cheios.find(...) || {}).t);`. Procurem só o começo da chamada.
 No jogo aberto eu vi a montagem das 13h30 (mão no aro, prisão que espera a algema); **esta de agora eu não abri**.
 ### 28/12 13h39 · ENTREGUE EM PARTE · parkour: a decisão da Física no corpo, clipe de quem não alcança, menos corpo na parede
 Mesma página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/parkour/prova.html · Foto nova: `campo/parkour/fotos/alto-demais.jpg`
