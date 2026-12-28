@@ -41,7 +41,7 @@ liga.antes(h);  mundo.contatos.length = 0;  mundo.passo(h);  liga.depois(h);
 // a cada quadro:
 liga.quadro(dt, chuva);  soltas.quadro(dt);  MOTOR.saude(dano.saude());
 ```
-`mundo.tempo` começa em 0 e precisa existir. `LigaDano` troca `fis.entrada` por uma versão que passa pela mecânica; o arquivo do jogo não muda.
+Motor atrás: `criaMecanica({ ..., motorAtras: true })`; motor a ar: `semRadiador: true`. `mundo.tempo` começa em 0 e precisa existir. `LigaDano` troca `fis.entrada` por uma versão que passa pela mecânica; o arquivo do jogo não muda.
 
 **Sem Jolt** (batida de roteiro, tiro, teste): `dano.bate({ p, d, dv, forma, larg, alt, vt })` e `dano.passo(dt, { v, acel, grav, chao })`.
 - `p` ponto e `d` direção em que a chapa é empurrada, no espaço do carro; `dv` variação de velocidade, em m/s; `vt` velocidade com que o obstáculo desliza.
@@ -68,7 +68,7 @@ Medido na máquina de teste, dois núcleos e sem placa de vídeo: 7 carros batid
 **60 qps com 40 carros numa RTX 2060 ainda não foi medido.** Para medir: visor, aba Pista, "Rua com 40 carros".
 
 ## Testes
-- `node teste/mecanica.mjs`: 20 casos, sem navegador.
+- `node teste/mecanica.mjs`: 22 casos, sem navegador.
 - `node visor/teste/batidas.mjs`, em `campo/carros`: 13 batidas com foto antes e depois e a prova de permanência. Resultado em `teste/RELATORIO.md`.
 
 ## Limites conhecidos

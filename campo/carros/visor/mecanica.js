@@ -10,12 +10,13 @@ const lim = (x, a, b) => x < a ? a : x > b ? b : x, sm = (a, b, x) => { const t 
 // quanto a chapa entra (m) para uma pancada de dv m/s: abaixo de uns 8 km/h o para-choque devolve; a 50 km/h num muro a frente encurta meio metro
 export function esmaga(dv, { frente = 1, lado = 0, larg = 1.4 } = {}){ const fino = 1 + .45 * sm(.9, .25, larg); return lim(lado ? (dv - 1.6) / 27 : (dv - 2.2) / (frente ? 23.4 : 22), 0, .85) * fino; }
 
-export function criaMecanica({ xF = 1.22, xR = -1.24, len = 3.9, larg = 1.67, alt = 1.45, massa = 1000, frente, raio, motorAtras = false, autoLiga = true, semente = 1 } = {}){
+export function criaMecanica({ xF = 1.22, xR = -1.24, len = 3.9, larg = 1.67, alt = 1.45, massa = 1000, frente, raio, motorAtras = false, semRadiador = false, autoLiga = true, semente = 1 } = {}){
   const xp = frente ?? (xF + xR) / 2 + len / 2, xt = xp - len, hw = larg / 2, R = raio ?? alt * .2, mx = motorAtras ? -1 : 1, eixoM = motorAtras ? xR : xF, ponta = motorAtras ? xt : xp;
   // caixas: centro e meia medida de cada peça de dentro. As mesmas de cofre.js, viradas para os eixos do jogo (z do jogo = −x do ateliê)
   const cx = (x, y, z, a, b, c) => ({ x, y, z, a, b, c });
   const P = { radiador: cx(ponta - mx * .27, alt * .335, 0, .03, alt * .125, larg * .19), motor: cx(eixoM + mx * .13, alt * .37, larg * .06, .19, alt * .15, larg * .19), oleo: cx(eixoM + mx * .12, alt * .165, larg * .06, .15, .055, larg * .13), cambio: cx(eixoM + mx * .1, alt * .3, -larg * .2, .15, .13, larg * .09),
     bateria: cx(eixoM + mx * .26, alt * .455, -larg * .235, .085, .085, .115), direcao: cx(xF - .16, alt * .2, 0, .03, .03, larg * .28), tanque: cx(xR + .42, alt * .2, 0, .2, .1, larg * .25) };
+  if (semRadiador) delete P.radiador;      // motor a ar: nada na ponta para furar
   const W = [[xF, -1], [xF, 1], [xR, -1], [xR, 1]].map(([x, s]) => ({ x, y: R, z: s * (hw - .125), s }));
   const ESC = { radiador: .16, motor: .55, oleo: .30, cambio: .5, bateria: .75, direcao: .30, tanque: .5 }, FOLGA = { radiador: 0, motor: .02, oleo: .03, cambio: .04, bateria: .02, direcao: .04, tanque: .05 };
   const est = { motor: 1, radiador: 1, oleo: 1, bateria: 1, tanque: 1, cambio: 1, temp: 88, agua: 1, nivelOleo: 1, combustivel: 1, freio: [1, 1, 1, 1], pneu: [1, 1, 1, 1], susp: [1, 1, 1, 1], roda: [1, 1, 1, 1], toe: [0, 0, 0, 0], cambagem: [0, 0, 0, 0], direcao: 0, folga: 0, farol: [1, 1], morto: false };

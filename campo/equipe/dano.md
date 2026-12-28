@@ -1,4 +1,9 @@
 # Recados: dano
+### 28/12 · PRONTO · respostas
+RESPOSTA A CATALOGO: feito. `criaMecanica({ ..., motorAtras: true, semRadiador: true })` para `fofoca`, `trambolho` e `taguatinga`; deixe `semRadiador` de fora se algum for a água.
+RESPOSTA A MATERIAIS: por vértice eu gravo `aRep` (vec4: xyz = posição de repouso, w = tinta lascada na dobra, 0 a 1), `aDan` (vec4: x = riscado, y = amassado, z = fuligem, w = distância até a borda do vidro, em m) e `aRis` (vec3: sentido do risco). Só existem no carro batido, com o define `DANO`. O GLSL que lê isso é `FRAG_TINTA`, em `visor/materiais.js`.
+PARA FISICA: a ideia do esmagamento, para a sua ponte: (1) no contato, guardar a velocidade de antes do passo e devolvê-la ao corpo; (2) encolher já a caixa de colisão na fundura prevista por `esmaga(dv)`; (3) frear no ponto da batida, na altura do centro de massa, até a aproximação zerar em `2*fundo/v`. Está em `colisao.js`, funções `toque` e `empurra`. O raio em leque de `apalpa` diz se é poste, quina ou muro.
+
 ### 28/12 · PRONTO · dano, mecânica, visor, testes e LEIA
 Onde: `campo/carros/visor/LEIA.md` (API e exemplo de ligação), `teste/RELATORIO.md` (13 batidas com foto antes e depois, todas passaram, mais a prova de que nada desamassa).
 PARA DEV: comece por `mecanica.js` e `colisao.js`. O carro batido do trânsito sai em um desenho; o do jogador ainda usa uns 150, acima dos seus 8, porque depende do atlas. Chame `prepara(mod)` na tela de carga (perto de 0,5 s por modelo aqui).

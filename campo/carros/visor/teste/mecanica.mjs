@@ -15,6 +15,7 @@ m = novo(); m.bate({ x: 1.2, y: .1, z: .75, dx: -.7, dy: 0, dz: -.7, dv: 8, larg
 m = novo(); roda(m, 30, { v: 0, capotado: true, rpm: 900, pedal: 0 }); testa('capotado 30 s: perde óleo devagar, motor vivo', m.est.nivelOleo < .8 && m.est.nivelOleo > .4 && !m.est.morto, `óleo ${r(m.est.nivelOleo)}`);
 m = novo(); m.bate(muro(22)); const a = m.est.radiador; m.bate(muro(22)); testa('duas iguais somam', m.est.radiador < a - .02 || a === 0, `${r(a)} → ${r(m.est.radiador)}`);
 { const s = []; for (const k of [15, 25, 30, 35, 40, 50, 60, 70, 80]){ m = novo(); m.bate(muro(k)); s.push(k + ':' + r(m.saude) + '/' + r(m.est.motor)); } console.log('      muro km/h: saúde/motor  ' + s.join('  ')); }
+m = novo({ motorAtras: true, semRadiador: true }); m.bate(muro(45)); testa('motor atrás e a ar: batida de frente a 45 não pega motor', m.est.motor === 1 && m.est.radiador === 1); m.bate({ x: -1.87, y: .5, z: 0, dx: 1, dy: 0, dz: 0, dv: 50 * KM, larg: 1.4 }); testa('motor atrás: batida traseira a 50 pega', m.est.motor < .95, `motor ${r(m.est.motor)}`);
 m = novo(); m.bate(muro(35)); const j = m.salva(), n = novo(); n.abre(j); testa('salvar e abrir devolve igual', n.salva() === j);
 m = novo(); m.bate(muro(55)); const t0 = performance.now(); for (let i = 0; i < 100000; i++) m.passo(1 / 60, { v: 10, rpm: 2500, pedal: .5 }); const us = (performance.now() - t0) / 100; testa('custo abaixo de 0,05 ms por quadro', us < 50, `${r(us)} µs`);
 console.log(`${ok} passaram, ${ruim} falharam`); process.exit(ruim ? 1 : 0);
