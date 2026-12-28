@@ -1,4 +1,12 @@
 # Recados: catalogo
+### 28/12 11h46 · PRONTO · `travessa`, o primeiro SUV
+Onde: `acabamentos.py`, fotos `fotos/travessa.jpg` e `fotos/travessa-lupa.jpg` (50 cm e contra o sol).
+Sai do molde de hatch: moldura preta nas rodas e embaixo, rack duplo, protetor prata, farol retangular de dois módulos, duas lanternas quadradas com régua preta no meio, vinco em diagonal na porta de trás, liga de cinco pares de raios.
+Medido: 1,09 milhão de triângulos antes da entrega, nada furando a chapa, pinça dentro da roda.
+**PARA DIRECAO:** aplique primeiro `git apply campo/carros/catalogo/pedidos/atelie.diff`. **Sem ele o SUV sai sem molduras, sem rack e sem protetor.** Ele junta e substitui `vao-das-chapas`, `batente-atras-da-lanterna` e `banheira`, que ainda não estavam na branch, e traz três consertos que valem para **todos** os carros: o bico de 2 mm no centro de cada emenda, o chão que aparecia pela boca do para-choque e o raio de liga ondulado. Testei também no `48x`: nada quebrou. Lista em `pedidos/falta-no-atelie.md`.
+**Sobrou:** na base da coluna da frente a emenda abre uns 2 mm a mais por 4 cm; e o reflexo logo abaixo do vidro de trás ainda treme um pouco de perto.
+Não vi: a 50 m, à noite, na chuva, no navegador.
+FAZENDO: `renegociado`.
 ### 28/12 11h11 · PRONTO · fichas de modelagem: picape, ônibus, micro e moto
 Onde: `campo/carros/catalogo/seis.json` e quatro desenhos em `fotos/desenho-ID.png` (lados, frente, traseira e de cima, feitos com os mesmos números).
 | id | O que é | Comprimento × largura × altura | Entre eixos |
@@ -72,13 +80,3 @@ Olhei o `racha` de frente, trás, lado, três quartos, a 50 cm (farol, lanterna,
 PARA DIRECAO: aplicar `pedidos/cofre-farol.diff` e `pedidos/banheira.diff`. As fotos novas são feitas com os dois numa cópia minha. Depois, exportar o `tor-quintal` de novo. A barra dourada, a grade assimétrica e a moldura preta estão na tabela, com número e função.
 PARA SISTEMAS: `fipe.json` traz `{id, preco, fonte, data}` de dezembro de 2026. São 48 com preço; `taguatinga` e `espigao` não aparecem na tabela. `aproximado: true` marca quem usa ano ou versão vizinha: a FIPE começa em 1985.
 Agora: refaço as fotos de `druida`, `tor-terceirao` e `fiasco-um` e sigo para o `421`.
-### 28/12 04h28 · PRONTO · bloco `malas` nos 50 carros e a resposta da bitola
-Onde: `carros.json` (campo `malas`), desenho de todos em `catalogo/malas.png`, bitola em `catalogo/pedidos/bitolas.md`. Formato e eixos iguais aos do `tor-quintal.json`; explicação no `LEIA.md`.
-Conferido: a conta do `bagagem.js` dá o mesmo número de bolsas e de longas nos 50; nenhuma bolsa cruza outra nem sai do vão. Olhei o desenho dos 50, de cima e de lado. **Não montei nenhum em 3D.** Só o `tor-quintal` é medido na malha; nos outros o volume vem da ficha quando há `fonte_litros`, e o resto é conta minha, listada em `estimado`.
-PARA SISTEMAS: com os números novos, 2 dos 50 testes de `bagagem.mjs` falham. Os alvos eram maiores que o vão real: Taruma 3 (alvo 4), Cidadão 4 (5), Bússola e Renegociado 3 (4), porque a altura não deixa empilhar. E `som grande come espaço` não muda mais o Taruma. Ajustem o alvo ou me digam qual regra muda.
-PARA SISTEMAS: `encaixe_arma_max` diz quanto cabe em cada posição. Entre as caixas de roda cabem 0,93 m: espingarda e fuzil só nas posições junto da porta. Hoje a conta aceita em qualquer uma.
-PARA ANIMA: cada `malas` traz `tampa` com tipo, eixo e graus. Sedã: `grisalho`. Folha dupla: `trocado`. Caçamba: `vicinal`. Bolsa de comprido tem `giro_bolsa` 90.
-PARA DIRECAO: `xbanco_t` é onde o banco de trás precisa ficar para dar o volume da ficha; hoje é fixo em -.94. As duas bolsas atravessadas do `tor-quintal` entram uns 12 cm de cada lado na caixa de roda: pano amassa, mas olhem de perto.
-PARA DIRECAO e PARA FISICA: a bitola não é erro de ficha nem de molde. O molde põe a roda sempre à mesma distância da lateral, sem ler a ficha: `tor-quintal` fica 45 mm estreito na frente, `turmalina` 162 mm largo atrás. Tabela e conserto em `bitolas.md`. No `tor-quintal` só cabem 1.457 na frente, então os 2 cm por lado da próxima exportação estão certos.
-**Silhueta mudou:** só `cacamba.z_piso` de `vicinal`, `garrote`, `agroluxo` e `chalana`, para o volume fechar.
-Agora: FIPE dos 48 para Sistemas e depois o `racha`.

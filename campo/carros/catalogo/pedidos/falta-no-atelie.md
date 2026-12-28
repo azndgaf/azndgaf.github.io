@@ -11,16 +11,26 @@ Os três primeiros são os pedidos pela direção em 28/12. Onde diz "nome suger
 | Maçaneta redonda | `racha` | concha redonda de 95 mm, sem alça reta | concha quase redonda com alça reta | `macaneta(tipo='concha')`: só o buraco e uma aba em arco |
 | Vinco na tampa | `tor-terceirao` | V raso na tampa | tampa lisa | `vincos_tampa`, e `painel` da tampa aceitar `linhas` |
 | Lua acesa | `421` | arco de 200 graus, 9 mm, em volta do copo do farol | farol sem o arco | `arco_led=dict(ang,z,raio,ini,fim,larg)` em `farol`, com material `led` próprio |
-| Raios da liga | `tor-terceirao` | raio liso | a 50 cm os raios da roda aparecem ondulados | em `roda`, tipo liga: `relevo` com passo .0065 não acompanha a borda de 6 mm. Passo .003 na borda do raio |
 | Barra dourada | `bijuteria` | 14 mm só entre as lanternas | nada | o mesmo `frisos_t` e o mesmo `dourado` |
 | Calota de argolas | `bijuteria`, `421` | seis argolas de 80 mm; cinco luas | recortes em trapézio | `calota` aceitar `furo='argola'` ou `'lua'` |
 
 ## Defeitos de base, com conserto testado
 
+Tudo num arquivo só, `atelie.diff`, contra a branch de 28/12. Da raiz do repositório: `git apply campo/carros/catalogo/pedidos/atelie.diff`
+
 | Arquivo | Defeito | Conserto |
 |---|---|---|
-| `cofre.py` | a parede interna do para-lama entra no farol; a 50 cm aparece uma chapa pintada atravessando o copo, em todo hatch, inclusive no `tor-quintal` pronto | `cofre-farol.diff` |
-| `interior.py` | as chapas da banheira atravessam a roda em carro estreito | `banheira.diff` |
-| `projeto.py` | a roda não lê a bitola da ficha | `bitolas.md` |
+| `casca.py`, `painel` | o vão sumia na chapa inteira quando o contorno se cruzava em algum canto (11 a 15 chapas por carro) | tira só o laço |
+| `casca.py`, `painel` | bico de 2 mm no centro de toda emenda que cruza o meio do carro | o canto do meio recua junto com o vizinho |
+| `hatch.py`, `frente` | pela boca do para-choque via-se o chão | o fundo preto ficou 3 cm maior |
+| `hatch.py`, `roda` | raio da liga ondulado | tirei a borda dupla e afinei a malha |
+| `malas.py` | o batente aparecia pela lente da lanterna | recua atrás da caixa |
+| `interior.py` | a banheira atravessava a roda em carro estreito | acaba antes da caixa de roda |
 
-Aplicar, da raiz do repositório: `git apply campo/carros/catalogo/pedidos/banheira.diff campo/carros/catalogo/pedidos/cofre-farol.diff`
+## Peças novas no mesmo arquivo: `aventura`, em `hatch.py`
+
+Desligadas por padrão; nada muda nos carros prontos.
+- `c['abas']`: moldura preta das rodas (redonda ou em trapézio) e faixa de baixo, cortadas em cada emenda. A parte da porta abre com a porta.
+- `c['chapas']`: chapa rente de qualquer contorno na ponta do carro: protetor prata, régua, filete, neblina. Também resolve a **barra dourada** do `druida` e da `bijuteria`; só falta o material `dourado`.
+- `c['rack']`: barra de teto, simples ou dupla.
+- `c['passo_tampa']`: malha mais fina na tampa traseira.

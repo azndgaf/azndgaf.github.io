@@ -368,6 +368,8 @@ def cidadao(_,q,g):
     k=T([(.40,.68)])[0][0]; c['letras']=[('CIDADAO','t',k,.675,.022),('ZL 2.0','t',-k,.675,.022)]
     return c
 
+
+
 def _48x(_,q,g):
     c=refaz(q); T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']; ed=c['ed']; c['bit']=.7385; c['raios']=dict(c['raios'],coluna_a=.075,quina_f=.25,ombro=.075)
     # cupê: tampa comprida e reta, abaixo da base do vidro
@@ -397,4 +399,41 @@ def _48x(_,q,g):
     k=T([(.40,.66)])[0][0]; c['letras']=[('48X','t',k,.655,.024),('S 3.0','t',-k,.655,.024)]
     return c
 
-ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco,'grisalho':grisalho,'cidadao':cidadao,'48x':_48x}
+def travessa(_,q,g):
+    c=refaz(q); c['moldura']=8; T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']; ed=c['ed']
+    # corpo de SUV: ombro seco, cabine larga atrás, capô plano que cai só no fim
+    c['raios']=dict(c['raios'],ombro=.070,teto=.090,coluna_c=.060,coluna_a=.080); c['queda']=(.235,.085)
+    c['curvas']['cabine']=[(x,y+.030*min(1,max(0,(-.9-x)/.8))) for x,y in c['curvas']['cabine']]
+    c['curvas']['capo']=[p for p in c['curvas']['capo'] if p[0]<1.60]+[(1.80,1.012),(1.95,.975),(2.06,.930),(2.14,.870),(2.21,.790)]
+    c['dlo'].update(fim=-1.250,ponta=[(-1.335,1.350),(-1.405,1.190)],quebras=[(.56,.535,0),(-1.085,-1.110,-.012)])
+    tampa_vidro(c,[(.545,1.060),(.545,.900),(.560,.780),(.545,.640)],1.120)
+    c['tampa_base']=T([(.545,.640),(.505,.606),(.28,.592),(0,.590)])
+    # dois vincos que se cruzam a 30 graus atrás: a travessa
+    c['passo_tampa']=.013; c['calhas']=[]; c['vincos']=[dict(linha=[(1.95,.930),(1.2,.965),(.30,.985),(-.70,1.000),(-1.90,1.010)],ini=-1.86,fim=1.72,some=.40,forca=.22,raio=.005,alcance=.10)]
+    d=dict(linha=[(-.40,.470),(-1.25,.470+.85*.5774)],ini=-1.20,fim=-.45,some=.16,forca=.34,raio=.005,alcance=.060); c['vincos']+=trilho(c['vincos'][0])+[d]+trilho(d)+cinta(c,-1.80,.95)
+    c['friso']=[]; c['conchas']=[(c['colb']+.080,.905,.085,.032,.014),(et+.360,.925,.085,.032,.014)]
+    c['abas']=dict(larg=.058,soleira=.385,sai=.007); c['rack']=dict(x0=-1.42,x1=.22,y0=.530,y1=.545,alt=.030,dupla=True)
+    # farol retangular de 430 x 140 com dois módulos
+    s=lat(c,'f',1.865,.80); P=F([(.412,.742),(.720,.748)]); R=F([(.720,.888),(.412,.884)])
+    c['farol_pts']=[P,[P[1],(s,.768)],[(s,.768),(s+1.0,.868)],[(s+1.0,.868),R[0]],R,[R[1],P[0]]]
+    m=lambda y:F([(y,.81)])[0][0]; c['farol']=dict(lente='lente',fundo='farol_fundo',prof=.110,enc=.93,copo_larg=1.,copos=[(m(.480),.815,.045,.055,'proj'),(m(.605),.817,.045,.055,'proj'),(m(.715),.820,.022,.045,'seta')])
+    c['capo_frente']=[(0,.8875),(10,.8875),(20,.8872),(27,.8870),(33,.8905)]
+    c['pc_topo']=denso_f([(0,.722),(P[0][0]-.8,.722),(P[0][0],.7455),(P[1][0],.7515),(s-1,.770),(s+.3,.772)]); c['pc_emenda']=[(1.858,.772),(1.800,.695),(1.735,.590),(1.690,.490)]
+    f=c['frente_']; ga=P[0][0]-.7; f.update(g_folga=.003,g_cima=[(0,.8835),(ga*.6,.8835),(ga,.8830)],g_baixo=[(0,.7260),(ga*.6,.7260),(ga,.7260)],ga=ga-.5,barras=[.768,.838],b_inc=0,mat_barra='cromado',esp=.0045,emb=(.803,.046),filetes=3,saia=.392)
+    f['bocas']=[F([(0,.545),(.30,.545),(.400,.535),(.385,.458),(.33,.452),(0,.452)])]; c['placa_f']=.632; c['placa_f_dx']=.010
+    b=lambda y0,y1,z0,z1:F([(y0,z0),(y1,z0),(y1,z1),(y0,z1)])
+    c['chapas']=[dict(ch='f',pts=[P[0],P[1],(s-3,.766),(s-3,.757),(P[1][0],.7385),(P[0][0],.7325)],sai=.004,mat='cromado',canto=0),
+      dict(ch='f',pts=[(0,.250),(F([(.44,.25)])[0][0],.250),(F([(.50,.345)])[0][0],.345),(0,.345)],sai=.009,mat='aro',canto=.012,centro=True),
+      dict(ch='f',pts=b(.545,.655,.425,.560),sai=.004,canto=.010),dict(ch='f',pts=b(.572,.590,.438,.548),sai=.008,mat='lente_re',canto=.003),dict(ch='f',pts=b(.612,.630,.438,.548),sai=.008,mat='lente_re',canto=.003)]
+    # dois quadrados de 130 mm por lado, régua preta apagada entre eles
+    s=lat(c,'t',-1.835,.98); L=T([(.560,.905),(.700,.905)]); U=T([(.700,1.050),(.560,1.050)]); c['lant_pts']=[L,[L[1],(s,.905)],[(s,.905),(s,1.045)],[(s,1.045),U[0]],U,[U[1],L[0]]]
+    n=lambda y:T([(y,.98)])[0][0]; a0=n(.560); w=(s-a0); c['lant_tira']=[(a0+w*.47,a0+w*.53)]; c['lanterna']=dict(lente='lanterna',fundo='refletor',prof=.050,enc=.95,copo_larg=1.,copos=[(a0+w*.235,.977,.044,.034,'q_freio'),(a0+w*.715,.977,.044,.046,'q_freio')])
+    r=n(.538); c['chapas']+=[dict(ch='t',pts=[(0,.932),(r,.932),(r,1.022),(0,1.022)],sai=.004,mat='preto_liso',canto=0,centro=True,peca='tampa'),dict(ch='t',pts=[(0,.285),(n(.40),.285),(n(.46),.360),(0,.360)],sai=.008,mat='aro',canto=.012,centro=True)]
+    e=lat(c,'t',-1.735,.735); c['pt_topo']=denso(c,[(0,.582),(18,.584),(30,.600),(36,.640),(40,.705),(46,.728),(e,.735)]); c['pt_emenda']=[(-1.735,.735),(-1.712,.66),(-1.675,.56)]; c['saia_t']=.430
+    c['placa_t']=.800; c['placa_t_dx']=.010; c['emb_t']=(.977,.034)
+    c['extra'].update(tanque=(-1.590,.880,.070),pisca=None,antena=-1.30,escape=(.47,.235),refletor_t=(T([(.68,.47)])[0][0],.470,4.,.011))
+    c['roda']=dict(tipo='liga',raios=5,aro=.2159,larg=.205,face=.088,janelas=((-.15,.15,.34,.93),(.33,1.67,.32,.94)),paraf=5)
+    k=T([(.40,.690)])[0][0]; c['letras']=[('NEBLINA','t',k,.680,.024),('DK TURBO','t',-k,.680,.018)]
+    return c
+
+ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco,'grisalho':grisalho,'cidadao':cidadao,'48x':_48x,'travessa':travessa}
