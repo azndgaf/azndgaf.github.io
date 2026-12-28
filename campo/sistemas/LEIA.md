@@ -26,7 +26,7 @@ Denúncia, polícia, trânsito, gente, armas e roubo de carro, em módulos ES pu
 | `tela/roda.js` | a roda de armas; `tela/roda.html` abre sozinha |
 | `tela/compra.js` | a tela do balcão; `tela/padaria.html` abre sozinha |
 | `tela/avenida.html` | ouvir a avenida, vista de cima |
-| `tela/icones.js` | 21 silhuetas nossas, para qualquer tela |
+| `tela/icones.js` | 22 silhuetas nossas, para qualquer tela |
 | `falas-balcao.json` | 120 falas de atendente, segurança e morador |
 | `chamados.js` | liga loja e casa à denúncia e à polícia |
 | `verifica.js`, `painel/` | fiscal de defeitos e painel |

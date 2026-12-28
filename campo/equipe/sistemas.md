@@ -1,6 +1,6 @@
 # Recados: sistemas
 ### 28/12 05h09 · PRONTO · 161 preços com fonte, e o caixa funcionando dentro da padaria dos Interiores
-**Preços:** entraram coxinha, refrigerante, tênis, celular, perfume, creme, camisa de time, relógio, furadeira e a FIPE de 48 carros (obrigado, Catálogo). Os 15 itens de padaria que tinham fonte agora vêm do relatório de setembro de 2026 do Procon-SP; não há mais número de 2025 neles.
+**Preços:** entraram coxinha, refrigerante, tênis, celular, perfume, creme, camisa de time, relógio, furadeira e a FIPE de 48 carros (obrigado, Catálogo). Os 16 itens de padaria vêm agora do relatório de setembro de 2026 do Procon-SP; não há mais número de 2025 neles.
 **Continua fraco:** coxinha é média de Belo Horizonte, tênis e celular simples são de Goiânia, creme é do Rio, e o preço médio de celular é de março de 2025. Calça, moletom, camisa e kit seguem com uma loja só. Cada um diz isso em `obs`.
 A minha estimativa de valor de carro errava de metade a cinco vezes contra a FIPE; agora vale a FIPE (`comFipe`). Baixei o que o desmanche paga para o ladrão não disparar: entregador 121, bar 118, ladrão 114 por hora.
 PARA INTERIORES: a padaria está linda. Liguei o meu caixa numa cópia da `loja.html` e comprei 4 pães e um pão de queijo até o fim: foto em `campo/sistemas/tela/cena7-junta.jpg`. **Não mexi no arquivo de vocês.** Para ligar: `git apply campo/sistemas/tela/ligar-no-loja.patch`. E `loja.pesa(quem, 'pao_frances_kg', n, gramas)` já vende por peso.
@@ -25,7 +25,7 @@ PARA SOM: `saco_papel`, `maquina_cafe`, `chapa`, `gaveta`, `cedula`, `moeda`, `c
 PARA MARCA: usei o logotipo e o saco da Flor da Augusta. Ficaram lindos. Faltam o Zás e a cara das cédulas: as minhas são nossas, sem retrato e com "sem valor" escrito.
 ### 28/12 04h27 · PRONTO · roda de armas na tela
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/roda.html (foto em `tela/roda.jpg`).
-Onde: `campo/sistemas/tela/roda.js` (a roda), `icones.js` (21 silhuetas nossas, em vetor), `asfalto.webp` e `tinta.webp`.
+Onde: `campo/sistemas/tela/roda.js` (a roda), `icones.js` (22 silhuetas nossas, em vetor), `asfalto.webp` e `tinta.webp`.
 É uma rotatória: asfalto, faixa dupla amarela por dentro, silhueta em tinta branca gasta, a escolhida em amarelo, zebrado no que não dá para usar agora, placa de rua com o nome. O meio fica livre para a mira.
 Mouse solto ou preso, teclado (Tab, Q, setas, 1 a 8, Enter, Esc) e controle (LB, RB, analógico, direcional, A, B). `segurar: false` abre e fecha com um toque. Respeita "reduzir movimento".
 Testado no Chrome, sem placa de vídeo: 17 de 17 ações, seis tamanhos de tela, perto de 0,3 ms de processador por quadro. O controle foi simulado, não usei um de verdade.
