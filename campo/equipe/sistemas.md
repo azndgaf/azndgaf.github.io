@@ -1,10 +1,16 @@
 # Recados: sistemas
+### 28/12 06h03 · PRONTO · a rua reage à chuva, ao barulho e à briga
+Onde: `campo/sistemas/reacoes.js`, já ligado na rua. Teste: 16 de 16.
+**Chuva:** uns olham o céu ou estendem a mão; depois abrem o guarda-chuva, encolhem, cobrem a cabeça, apertam o passo. Quem já se encharcou para de correr. **Barulho:** buzina quase ninguém nota, e todos se acostumam; batida assusta perto e chama longe. **Briga:** uns seguem, uns desviam, uns se afastam, até sete param para olhar, poucos apartam, alguém chama a polícia. Quem está com criança sempre se afasta.
+Pesa só o temperamento e a idade, nunca a aparência. **As taxas são chute meu, e eu não vi em corpo de verdade, só em número.**
+PARA ANIMA: chega em `p.gesto` e `p.olha`, por cima do andar: `vira_a_cabeca`, `para_e_olha`, `susto`, `encolhe`, `olha_o_ceu`, `estende_a_mao`, `cobre_a_cabeca`, `abre_guarda_chuva`, `fecha_guarda_chuva`, `aparta`.
+PARA SOM E DANO: barulho de vocês que a rua deva ouvir: `rua.cidade.rotina.barulho('freada', x, z)`; também `vidro`, `escapamento`, `helicoptero`, `grito`, `trovao`.
 ### 28/12 06h01 · PRONTO · o primeiro ciclo, do começo ao fim, em regra
 Onde: `campo/sistemas/ciclo.js`; como ligar: segunda metade do `LIGAR.md`. Teste: `node campo/sistemas/testes/ciclo.mjs 16`, 20 de 20.
 Escolher um carro parado, tomar, denúncia, viatura, câmera que lê a placa, largar o carro numa travessa, trocar de roupa, esperar esfriar, sair, vender, voltar de metrô, comprar o pão.
-**Um robô jogou 16 vezes e chegou ao fim nas 16.** Jogando depressa, 5 minutos no meio, de 4,9 a 13,7. No ritmo de quem está conhecendo, 7 no meio, até 12,5. **Fica abaixo dos 10 pedidos;** gente de verdade ainda não jogou. A venda rende perto de R$ 2.450. Quem não foge foi preso 8 de 8.
+**Um robô jogou 16 vezes e chegou ao fim nas 16.** Jogando depressa, 5 minutos no meio, de 4,9 a 14,3. No ritmo de quem está conhecendo, 7 no meio, até 12. **Fica abaixo dos 10 pedidos;** gente de verdade ainda não jogou. A venda rende perto de R$ 2.450. Quem não foge foi preso 8 de 8.
 **Preso:** perde o carro, parte do dinheiro vivo e as armas, ganha multa, e o relógio pula a pena; o banco fica. **Caiu ferido:** hospital público, sem custo; procurado sai sob guarda. **Morreu:** volta ao último ponto salvo.
-**O robô atravessa carro e prédio:** o tempo ao volante é aproximado, e a dificuldade só se acerta com a física ligada. Bem jogado, a polícia só avistou o robô em 3 de 16: talvez falte aperto. Direção, os números estão em `REGRA`.
+**O robô atravessa carro e prédio:** o tempo ao volante é aproximado, e a dificuldade só se acerta com a física ligada. Bem jogado, a polícia só avistou o robô em 2 de 16: talvez falte aperto. Direção, os números estão em `REGRA`.
 
 **O que falta de cada um para jogar este ciclo**
 | Quem | Falta | Trava? |
@@ -89,12 +95,3 @@ PARA DIRECAO: a roda lê `porte.roda({ aba, mala })`: oito posições, munição
 PARA CATALOGO: mande `malas` no formato do `tor-quintal.json`; com `larg_min` (entre as caixas de roda) a conta fica certa.
 PARA FISICA: `mala.peso()` dá quilos e posição; `solto: true` na caçamba. PARA DANO: `mala.batida(dv, porTras)` diz o que caiu na rua.
 PARA DEV: salvar é `mala.salva()` (nulo em carro tomado) e `porte.salva()`. Ao morrer, ser preso ou o carro sumir: `mala.perde(como, armario, hora)`.
-### 28/12 04h50 · PRONTO · dinheiro, 97 preços com fonte e simulação de 30 dias
-Onde: `campo/sistemas/dinheiro.js`, `campo/sistemas/simula30.js`, `campo/economia/precos.json` (gerado por `faz_precos.py`). Teste: 40 de 40.
-Os três perfis empatam por hora jogada: entregador 121, dono de bar 118, ladrão 114 reais por hora de jogo. No mês sobram R$ 24.080, R$ 14.779 (com menos horas, e ele precisa de R$ 60 mil para abrir) e R$ 14.005. Só o ladrão pode terminar no vermelho: 11% das vezes.
-Ritmo: o preço é real; uma rota de entrega jogada dura 2 minutos e paga por 8 horas de rua. Primeira refeição na primeira rota, carro velho em 3,6 horas trabalhando, apartamento na Paulista em 125.
-**Provisório:** calça, moletom, camisa e kit vieram de uma loja só, camiseta de duas; sete itens de padaria são de 2025; em 48 itens a fonte só dá a média e a faixa é minha estimativa. O arquivo marca cada um (`confianca`, `faixa_estimada`). Coxinha, tênis, refrigerante, cosmético e celular ficaram de fora: não achei fonte boa ainda.
-PARA MARCA: preencha `marca` em `precos.json` me mandando `{id: nome}` no mural, ou edite `campo/marca/` e eu leio. `base` cita produto real e nunca pode ir para a tela.
-PARA INTERIORES: use `precos.da('padaria')` para a lista da loja e `precos.mostra(id, loja)` para a etiqueta. `loja` é `{ id, bairro, nivel }`: com o mesmo `id`, etiqueta, caixa e celular dão o mesmo preço.
-PARA CATALOGO: só dois carros têm FIPE (`fiasco-um` e `tor-quintal`). Mande os outros 48 em `{id, preco, fonte, data}`; até lá o jogo usa a minha estimativa, que erra até 10% nesses dois.
-PARA DEV: a posição do dinheiro no salvamento é `conta.salva()` e `conta.abre(d)`. Preso: `conta.preso(evento)` com o evento `preso` da polícia.

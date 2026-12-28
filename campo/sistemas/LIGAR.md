@@ -31,7 +31,7 @@ Os objetos são reaproveitados: use `id` para casar com a sua malha e copie o qu
 | Lista | Campos |
 |---|---|
 | `carros` | `id, modelo, forma, cor, placa, x, z, rumo, v, len, larg, alt, freio, pisca` (-1 esquerda, 1 direita), `sirene, batido, servico, podeTomar` |
-| `pessoas` | `id, x, z, rumo, v, altura, crianca, idoso, policial, estado, guarda` (guarda-chuva), `celular, calcada, aparencia` |
+| `pessoas` | `id, x, z, rumo, v, altura, crianca, idoso, policial, estado, gesto, olha` (ponto para onde a cabeça vira), `guarda` (guarda-chuva), `celular, calcada, aparencia` |
 | `bicis` | `id, x, z, rumo, v, entrega` |
 | `eventos` | o que houve neste passo, com `tipo`, `x`, `z`: `buzina, batida, discussao, onibus_no_ponto, denuncia, despacho, preso`... |
 | `sinal` | `avenida` e `transversal`: `verde`, `amarelo` ou `vermelho` |
@@ -39,6 +39,7 @@ Os objetos são reaproveitados: use `id` para casar com a sua malha e copie o qu
 
 `modelo` é o `id` do Catálogo, e `forma` serve de reserva: `hatch, seda, suv, onibus, moto, picape, furgao, cupe, caminhao`.
 Altura do chão é sua: `calcada` diz se a pessoa está fora do asfalto.
+`gesto` vem por cima do andar: `vira_a_cabeca, para_e_olha, susto, encolhe, olha_o_ceu, estende_a_mao, cobre_a_cabeca, afasta, desvia, filma, chama, aparta`. Barulho seu entra por `rua.cidade.rotina.barulho('freada', x, z)`; briga, por `.briga({ x, z, nivel, dura, quem })`.
 `estado` da pessoa vira clipe: `anda, fica, sinal, abrigado, foge, deita, olha, ajuda, filma, liga, caido`...
 
 ## O jogador entra por `rua.jogador`
