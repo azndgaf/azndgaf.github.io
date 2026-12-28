@@ -111,6 +111,7 @@ def projeta(id_,molde=None,**mais):
     if q['montadora']=='doppelganger': c['moldura']=8
     esp_=ESP.get(id_); 
     if esp_: c=esp_(c,q,dict(X=X,Z=Z,wb=wb,W=W,ang=lambda ch,y,z:float(np.degrees(np.arctan2(y,abs(Casca(c).da_ponta([[y,z]],1 if ch=='f' else -1)[0][0]-c['centro'][ch][0]))))))
+    c.setdefault('placa_f_dx',.012)      # suporte da placa: sem ele a chapa curva engole a borda de baixo
     b_=BIT.get(id_); 
     if b_: c['bit_f'],c['bit_t']=b_[0]/2000,b_[1]/2000        # bitola da ficha, no limite do que cabe na caixa de roda
     if 'placas_svg' not in c and os.path.exists(f'{SVG}/{id_}.svg'): c['placas_svg']=id_
