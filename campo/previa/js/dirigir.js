@@ -12,8 +12,9 @@ import { livre as raio } from './camera3.js?v=66';
 import { montaSomCarro } from './som_carro.js?v=66';
 import { montaSomBatida } from './som_batida.js?v=66';
 import { fazMotorSom } from './motor_som.js?v=66';
-import { criaMecanica } from './mecanica.js?v=66';
-import { fumoDaRua, tiroNoCarro } from './d_chapa.js?v=66';
+import { criaMecanica, notasDe } from './mecanica.js?v=66';
+import { notas } from './resistencia.js?v=66';
+import { vidroVivo, fumoDaRua, tiroNoCarro } from './d_chapa.js?v=66';
 import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=66';
 // osso do avatar que segue cada peça do boneco físico (o mesmo mapa do laboratório, js/boneco_tela.js)
 const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spine2', cabeca: 'Bip01_Head', bracoE: 'Bip01_L_UpperArm', antebracoE: 'Bip01_L_Forearm', maoE: 'Bip01_L_Hand', bracoD: 'Bip01_R_UpperArm', antebracoD: 'Bip01_R_Forearm', maoD: 'Bip01_R_Hand',
@@ -39,7 +40,7 @@ export function fazDirigir(life, scene, U){
   const poeDano = (d, ef) => { if (d.c.mec) ef.est = d.c.mec.est; d.fis.dano = ef; if (d.fis.fis) d.fis.fis.dano = ef; };
   // na física nova quem sabe da batida é ela (a lataria cede com força por metro de chapa): cada amassado novo entra na mesma lista de sempre, com a mecânica e as peças
   function batidasNovas(){ const ev = mundo.fis.eventos, L = [meu, ...npc]; ev.length = 0;
-    for (const d of L){ const G = d.fis.golpes; d.gN ??= 0; while (d.gN < G.length){ const g = G[d.gN++], dv = Math.abs(g.dv || 0); if (dv < .6 && g.fundo < .01) continue; const h = { x: g.x, y: clamp(g.y || .6, .38, d.info.alt * .62), z: g.z, dx: g.dx, dy: 0, dz: g.dz, fundo: clamp(g.fundo, 0, .42), raio: clamp(g.raio, .26, 1.05), s: Math.random() * 6.283, tinta: clamp(g.tinta || .3, 0, 1) }; anota(d.c, h); sofre(d, h, dv, h.raio * 1.6);
+    for (const d of L){ const G = d.fis.golpes; d.gN ??= 0; while (d.gN < G.length){ const g = G[d.gN++], dv = Math.abs(g.dv || 0); if (dv < .6 && g.fundo < .01) continue; const h = { x: g.x, y: clamp(g.y || .6, .38, d.info.alt * .62), z: g.z, dx: g.dx, dy: 0, dz: g.dz, fundo: clamp(g.fundo, 0, .42), raio: clamp(g.raio, .26, 1.05), s: Math.random() * 6.283, tinta: clamp(g.tinta || .3, 0, 1), energia: g.energia }; anota(d.c, h); sofre(d, h, dv, h.raio * 1.6);
         batidas++; maiorBatida = Math.max(maiorBatida, dv); sons.push({ tipo: 'batida', x: d.c.x, z: d.c.z, f: dv }); if (dv > 1.5) life.batida = { x: d.c.x, z: d.c.z }; if (d !== meu){ if (d.estado === 'largado') d.t = 0; else { if (d.estado !== 'batido'){ d.estado = 'batido'; d.t = 0; d.buzina = .25 + Math.random() * .5; } d.c.pisca = true; } } } } }
   function carregar(){
     if (carga) return carga;
@@ -170,20 +171,20 @@ export function fazDirigir(life, scene, U){
     const fundo = clamp((forca - 1) * .032, .012, .35), l = Math.hypot(dx, dy, dz) || 1; if (!emPe){ dy *= .3; y = clamp(y, .38, info.alt * .62); }
     const g = { x: clamp(x, -info.len / 2, info.len / 2), y, z: clamp(z, -info.larg / 2, info.larg / 2), dx: dx / l, dy: dy / l, dz: dz / l, fundo, raio: clamp(larg * .5 + .26 + fundo * 1.1, .3, 1.05), s: Math.random() * 6.283, tinta: clamp(.25 + forca / 9, 0, 1) }; anota(d.c, g); sofre(d, g, forca, larg);
   }
-  function fazMec(d){ const info = d.info; if (!d.c.mec) d.c.mec = criaMecanica({ xF: info.rodas[0][0], xR: info.rodas[2][0], len: info.len, larg: info.larg, alt: info.alt, massa: d.fis.F.massa, frente: info.len / 2, raio: info.rodas[0][3], semente: 1 + (d.c.iDano || 0) }); if (d.c.mecGuardada){ d.c.mec.abre(d.c.mecGuardada); d.c.mecGuardada = null; } return d.c.mec; }
+  function fazMec(d){ const info = d.info; if (!d.c.mec) d.c.mec = criaMecanica({ notas: notasDe(d.fis.cat), xF: info.rodas[0][0], xR: info.rodas[2][0], len: info.len, larg: info.larg, alt: info.alt, massa: d.fis.F.massa, frente: info.len / 2, raio: info.rodas[0][3], semente: 1 + (d.c.iDano || 0), notas: notas(info.id, { tipo: info.tipo, massa: d.fis.F.massa, idade: d.c.age || 0 }) }); if (d.c.mecGuardada){ d.c.mec.abre(d.c.mecGuardada); d.c.mecGuardada = null; } return d.c.mec; }
   function sofre(d, g, forca, larg){
     const info = d.info;
     // por dentro: radiador, motor, óleo, direção, freio e pneu sofrem conforme onde e para onde a chapa andou (js/mecanica.js, do engenheiro de dano)
-    if (info.tipo < 3){ const m = fazMec(d); m.bate({ x: g.x, y: g.y, z: g.z, dx: g.dx, dy: g.dy, dz: g.dz, dv: forca, larg: Math.max(.4, larg || 1) }); poeDano(d, m.efeito); }
+    if (info.tipo < 3){ const m = fazMec(d); m.bate({ x: g.x, y: g.y, z: g.z, dx: g.dx, dy: g.dy, dz: g.dz, dv: forca, larg: Math.max(.4, larg || 1), energia: g.energia }); poeDano(d, m.efeito); }
     const lv = d.fis.corpo.GetLinearVelocity(); if (life.cars && info.tipo < 3) pecas.bate(mundo, life.cars, d.c, info, g, forca, [lv.GetX(), lv.GetZ()]);
   }
   // raspão: encostado e deslizando, a tinta sai sem amassar; fica mais fundo quanto mais rápido e por mais tempo
   function raspa(dt){ for (const k of mundo.contatos){ if (k.vt < 1.5 || Math.abs(k.ny) > .7 || Math.random() > dt * 14) continue; local(k.d, k); const info = k.d.info; anota(k.d.c, { x: clamp(pD.x, -info.len / 2, info.len / 2) + (Math.random() - .5) * k.larg * .8, y: clamp(pD.y + (Math.random() - .5) * .25, .3, info.alt * .66), z: clamp(pD.z, -info.larg / 2, info.larg / 2), dx: nD.x, dy: 0, dz: nD.z, fundo: 0, raio: .16 + Math.random() * .14, s: Math.random() * 6, tinta: clamp(.3 + k.vt * .035 + Math.random() * .2, 0, .95) }); } }
   // motor, água, óleo e fogo andam com o tempo; a fumaça sai da frente do carro, na cor que o estrago pede
   const pF = new THREE.Vector3();
-  function mecanica(dt, w, s){ for (const d of [meu, ...npc]){ if (d.c.mecGuardada) fazMec(d); const m = d.c.mec; if (!m) continue; if (d.fis.dano !== m.efeito) poeDano(d, m.efeito); const e = d === meu ? est : null, up = d.c.fis.elements[5]; m.passo(dt, { v: d.c.v, rpm: e ? e.rpm : 800, pedal: e && dirigindo && (w || s) ? 1 : 0, freio: 0, capotado: up < .2, chuva: U.rain.value > .2 });
+  function mecanica(dt, w, s){ for (const d of [meu, ...npc]){ if (d.c.mecGuardada) fazMec(d); const m = d.c.mec; if (!m) continue; if (d.fis.dano !== m.efeito) poeDano(d, m.efeito); const e = d === meu ? est : null, up = d.c.fis.elements[5]; m.passo(dt, { v: d.c.v, rpm: e ? e.rpm : 800, pedal: e && dirigindo && (w || s) ? 1 : 0, freio: 0, capotado: up < .2, chuva: U.rain.value > .2 }); vidroVivo(d.c, d.info, dt, sons, pecas);
       const F = m.efeito, gira = d.fis.fis && d.fis.fis.rodas; d.c.pneuFisico = !!gira; if (gira) for (let i = 0; i < 4; i++){ const mu = m.est.roda[i] ? 1 - m.est.pneu[i] : 1, lo = mu > .85 && m.est.banda ? 1 - m.est.banda[i] : 0; gira[i].furo = .775 * mu + .475 * lo; }
-      if (F.fogo || F.fumaca.q > .02 || (F.aro && Math.max(...m.est.pneu.map((q) => 1 - q)) > .85)){ if (!fum) fum = fumoDaRua(scene, { chao: groundH, U }); const vv = [d.vx || 0, 0, d.vz || 0]; fum.motor(d.c, d.info, vv, dt); fum.raspa = Math.max(fum.raspa || 0, fum.aro(d.c, d.info, vv, dt)); } }
+      if (F.fogo || F.fumaca.q > .02 || (F.aro && Math.max(...m.est.pneu.map((q) => 1 - q)) > .85)){ if (!fum) fum = fumoDaRua(scene, { chao: groundH, U }); const vv = [d.vx || 0, 0, d.vz || 0]; fum.motor(d.c, d.info, vv, dt, (life.cars.cheios.find((x) => x.k === d.c.model) || {}).t); fum.raspa = Math.max(fum.raspa || 0, fum.aro(d.c, d.info, vv, dt)); } }
     if (fum){ fum.anda(dt, innerHeight); fum.soa = fum.raspa || 0; fum.raspa = 0; } }
   function passo(dt, k){
     if (!mundo || !meu || dt <= 0) return; dt = Math.min(dt, 1 / 12);      // abaixo de 12 quadros por segundo o carro anda em câmera lenta, para o passo da física nunca passar de 1/120 s

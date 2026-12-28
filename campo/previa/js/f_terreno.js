@@ -20,7 +20,7 @@ function desce(r, x, z){ const dx = x - r.x, dz = z - r.z, u = Math.abs(dx * r.t
 const CEL = 8, chave = (i, j) => (i + 32768) * 65536 + (j + 32768);
 export class Terreno {
   // altura(x, z): relevo de fundo em metros (opcional); molhado de 0 a 1; agua: lâmina em mm fora das poças
-  constructor({ altura = null, piso = 'asfalto', molhado = 0, agua = null } = {}){ this.altura = altura; this.piso = piso; this.molhado = molhado; this.lamina = agua; this.cel = new Map(); this.tem = false; }
+  constructor({ altura = null, piso = 'asfalto', molhado = 0, agua = null } = {}){ this.altura = altura; this.piso = piso; this.molhado = molhado; this.lamina = agua; this.pisoDe = null; this.cel = new Map(); this.tem = false; }
   _poe(o, x0, x1, z0, z1){ this.tem = true; const f = .6; for (let i = Math.floor((x0 - f) / CEL); i <= Math.floor((x1 + f) / CEL); i++) for (let j = Math.floor((z0 - f) / CEL); j <= Math.floor((z1 + f) / CEL); j++){ const k = chave(i, j); let c = this.cel.get(k); if (!c) this.cel.set(k, c = { lajes: [], zonas: [], pocas: [], rebaixos: [], cantos: [] }); c[o.lista].push(o); } return o; }
   // calçada ou canteiro: guia de altura h com a quina de cima chanfrada (5 cm a 45 graus). rampa > 0 faz lombada ou rebaixo: chanfro desse comprimento
   laje(x0, x1, z0, z1, h = .15, { piso = 'calcada', rampa = 0 } = {}){ const c = rampa || Math.min(.05, h * .4); return this._poe({ lista: 'lajes', x0, x1, z0, z1, h, c, dq: rampa ? h : c, piso }, x0, x1, z0, z1); }
@@ -39,7 +39,8 @@ _h(l, x, z){
     const b = this.altura ? this.altura(x, z) : 0; let y = b, nome = this.piso, agua = this.lamina ?? this.molhado * .6; o.nx = 0; o.ny = 1; o.nz = 0;
     if (this.altura){ const e = .25, gx = (this.altura(x + e, z) - this.altura(x - e, z)) / (2 * e), gz = (this.altura(x, z + e) - this.altura(x, z - e)) / (2 * e), l = 1 / Math.sqrt(1 + gx * gx + gz * gz); o.nx = -gx * l; o.ny = l; o.nz = -gz * l; }
     const c = this.celula(x, z);
-    if (c){ for (const q of c.zonas) if (x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1) nome = q.piso; for (const l of c.lajes){ const h = this._h(l, x, z); if (h !== null && b + h > y){ y = b + h; nome = l.piso; if (c.rebaixos.length){ const e = .06, a0 = this._h(l, x - e, z), a1 = this._h(l, x + e, z), b0 = this._h(l, x, z - e), b1 = this._h(l, x, z + e); if (a0 !== null && a1 !== null && b0 !== null && b1 !== null){ const gx = (a1 - a0) / (2 * e), gz = (b1 - b0) / (2 * e); if (gx * gx + gz * gz < .25){ const q = 1 / Math.sqrt(1 + gx * gx + gz * gz); o.nx = -gx * q; o.ny = q; o.nz = -gz * q; } } } } }
+    if (this.pisoDe) nome = this.pisoDe(x, z, nome) || nome;      // quem sabe o chão de cada ponto (Materiais, Obra) responde aqui, com um nome de PISOS
+    if (c){ for (const q of c.zonas) if (x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1) nome = q.piso; for (const l of c.lajes){ const h = this._h(l, x, z); if (h !== null && b + h > y){ y = b + h; nome = this.pisoDe && l.piso === 'calcada' && this.pisoDe(x, z, 'calcada') || l.piso; if (c.rebaixos.length){ const e = .06, a0 = this._h(l, x - e, z), a1 = this._h(l, x + e, z), b0 = this._h(l, x, z - e), b1 = this._h(l, x, z + e); if (a0 !== null && a1 !== null && b0 !== null && b1 !== null){ const gx = (a1 - a0) / (2 * e), gz = (b1 - b0) / (2 * e); if (gx * gx + gz * gz < .25){ const q = 1 / Math.sqrt(1 + gx * gx + gz * gz); o.nx = -gx * q; o.ny = q; o.nz = -gz * q; } } } } }
       for (const p of c.pocas){ const d = Math.hypot(x - p.x, z - p.z); if (d < p.r) agua = Math.max(agua, p.mm * (1 - (d / p.r) ** 4)); } }
     o.y = y; o.piso = PISOS[nome]; o.nome = nome; o.agua = agua; return o;
   }

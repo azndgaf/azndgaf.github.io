@@ -7,7 +7,7 @@ import { criaPintura, texturasPintura, PADRAO } from './pintura.js?v=66';
 import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=66';
 import { agua } from './agua.js?v=66';
 import './paineis.js';
-import { poeTirosNo, vestePneu, desceRoda, E_PNEU, abreCarro, vez, clona, enviaTextura, latariaAosPoucos, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=66';
+import { queimaNo, cuidaVidro, poeTirosNo, vestePneu, desceRoda, E_PNEU, abreCarro, vez, clona, enviaTextura, latariaAosPoucos, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=66';
 const AO_VOLANTE = { t: -1e9 };
 import { matrizPeca } from './solta.js?v=66';
 PADRAO.pelicula = UPEL;
@@ -76,6 +76,8 @@ export async function fazCheio(scene, info, chaveDe){
       if (S.pv !== (c.pecasV || 0)) monta(c); raiz.visible = true;
       // carroceria mergulha na freada, como no trânsito
       const pa = c.pitch || 0; raiz.matrix.copy(Mc); if (pa) raiz.matrix.multiply(A.makeTranslation(0, .32, 0)).multiply(B.makeRotationZ(pa)).multiply(A.makeTranslation(0, -.32, 0)); raiz.matrixWorldNeedsUpdate = true;
+      if (c.pecas) cuidaVidro(S, teia, c, D, raiz, naRua); else if (S.gr) S.gr.visible = false;
+      if (c.mec || S.fq){ S.fq = !!c.mec; queimaNo(pint, c, D); }
       if (S.tv !== (c.tiros ? c.tiros.id + ':' + c.tiros.v : 0) || S.tc !== c){ S.tv = c.tiros ? c.tiros.id + ':' + c.tiros.v : 0; S.tc = c; poeTirosNo(pint, c); poeTirosNo(teia, c); }
       // pneu murcho: a borracha assenta e o carro desce no canto dela. Na física nova quem desce é o corpo
       const de = [0, 1, 2, 3].map((i) => desceRoda(c.mec, i, flanco)); for (const [at, w] of S.mur) for (let k = 0; k < 2; k++){ const e = c.mec && c.mec.est, mu = e && e.roda[w + k] ? 1 - e.pneu[w + k] : 0, lo = mu > .85 && e.banda ? 1 - e.banda[w + k] : 0; if (at.array[k * 2] !== mu || at.array[k * 2 + 1] !== lo){ at.array[k * 2] = mu; at.array[k * 2 + 1] = lo; at.needsUpdate = true; } }
@@ -83,7 +85,7 @@ export async function fazCheio(scene, info, chaveDe){
       for (const s of S.soltas){ const p = c.pecas[s.chave]; if (p){ matrizPeca(p, info, s.g.matrix); s.g.matrixWorldNeedsUpdate = true; } }
       const mec = c.mec, ef = mec && mec.efeito; for (const { x, tras, gira } of rd){ for (let k = 0; k < 2; k++){ const w = (tras ? 2 : 0) + k, r = info.rodas[w], ang = (c.fora ? 0 : (c.rod || 0) % 2000) / r[3] + (c.rod4 ? c.rod4[w] : 0); q.setFromAxisAngle(ey, tras ? 0 : (c.steer || 0) * -1 * -1); if (k) q.multiply(q2.setFromAxisAngle(ey, Math.PI)); if (gira) q.multiply(q2.setFromAxisAngle(ez, k ? ang : -ang)); if (ef && mec.est.cambagem[w]) q.multiply(q2.setFromAxisAngle(v.set(1, 0, 0), mec.est.cambagem[w] / 57.3 * (k ? -1 : 1)));
           x.setMatrixAt(k, A.compose(v.set(r[0], r[1] + (c.sus4 ? c.sus4[w] : 0), r[2]), q, v1)); } x.instanceMatrix.needsUpdate = true; }
-      vg.matrix.compose(v.set(...info.pivos.volante), q.setFromAxisAngle(eV, (c.steer || 0) * 13), v1); vg.matrixWorldNeedsUpdate = true;
+      vg.matrix.compose(v.set(...info.pivos.volante), q.setFromAxisAngle(eV, (c.giroV ?? (c.steer || 0) * 13)), v1); vg.matrixWorldNeedsUpdate = true;
       // luzes: farol e lanterna acendem com a rua; freio, ré e pisca-alerta com o carro; farol quebrado não ilumina
       const fr = c.brake || (c.v < .5 && !c.re) ? 1 : 0, vivo = c.pecas || {}, tem = (n, l) => !(vivo[n + l] && vivo[n + l].est === 3) && (!ef || n !== 'farol' || (l < 0 ? ef.farol.e : ef.farol.d)), n = luz.noite, pis = c.pisca && (luz.t * 1.5) % 1 < .5 ? 1 : 0; let algumF = 0, algumT = 0;
       LF.forEach((l, i) => { const k = n * (tem('farol', dir(l.dono) ? 1 : -1) ? 1 : 0); foco[i].w = k * 1.1; lF[i].w = k; algumF = Math.max(algumF, k); }); LT.forEach((l, i) => { const k = tem('lanterna', dir(l.dono) ? 1 : -1) ? 1 : 0; lT[i].w = k; algumT = Math.max(algumT, k); });

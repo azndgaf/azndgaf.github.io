@@ -22,7 +22,7 @@ export function liga(mv, opcoes = {}){
 }
 export class Carro {
   constructor(mundo, info, rodas, x, y, z, yaw, extra){
-    const J = this.J = mundo.J, W = this.w = liga(mundo); this.m = mundo; this.info = info; const cat = (extra && extra.catalogo) || info.catalogo || doJogo(info, rodas, { ...(extra && extra.F || info.F), ...extra }); this.f = ficha(cat, (extra && extra.ajuste) || info.ajuste || {}); this.F = { massa: this.f.massa, cv: cat.cv, ...(info.F || {}), ...extra };
+    const J = this.J = mundo.J, W = this.w = liga(mundo); this.m = mundo; this.info = info; const cat = (extra && extra.catalogo) || info.catalogo || doJogo(info, rodas, { ...(extra && extra.F || info.F), ...extra }); this.cat = cat; this.f = ficha(cat, (extra && extra.ajuste) || info.ajuste || {}); this.F = { massa: this.f.massa, cv: cat.cv, ...(info.F || {}), ...extra };
     this.rodas = [...rodas].sort((a, b) => b[0] - a[0] || a[2] - b[2]); this.xm = cat.xm ?? (this.rodas[0][0] + this.rodas[2][0]) / 2; this.fis = new Fisico(this.f); this.fis.casca = casca(this.f); this.repouso = .2; this.carga = [0, 0, 0, 0]; this.pesado = this.f.massa > 5000;
     const f = this.f, forma = this.forma();
     this.poeFis(x, y, z, yaw); const b = this.fis, cs = new J.BodyCreationSettings(forma, new J.RVec3(b.x, b.y, b.z), new J.Quat(b.qx, b.qy, b.qz, b.qw), J.EMotionType_Dynamic, 1); cs.mOverrideMassProperties = J.EOverrideMassProperties_CalculateInertia; cs.mMassPropertiesOverride.mMass = f.massa; cs.mFriction = .3; cs.mRestitution = 0; cs.mLinearDamping = cs.mAngularDamping = 0; cs.mAllowSleeping = false; cs.mGravityFactor = 0; if (J.EMotionQuality_LinearCast !== undefined) cs.mMotionQuality = J.EMotionQuality_LinearCast;

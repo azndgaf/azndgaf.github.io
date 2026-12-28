@@ -1,5 +1,5 @@
 // Encaixe das cenas de tomar o carro em cada carro. As cenas foram feitas num hatch de prova; daqui sai quanto cada peça do seu carro difere dele.
-//   import { encaixe } from './carros.js?v=66';  novoRoubo(banco, { carro: { raiz, ocupantes, ...encaixe(json) }, ... })
+//   import { encaixe } from './carros.js';  novoRoubo(banco, { carro: { raiz, ocupantes, ...encaixe(json) }, ... })
 // Do json do carro vêm a dobradiça (pivos.porta_f_e) e o volante. A maçaneta de fora não está no json: foi medida na malha L0, no meio da peça. Se um dia entrar em json.pivos.macaneta_f_e, ela manda.
 import * as THREE from 'three'; const V3 = THREE.Vector3;
 const REF = { dobra: [.792, 0, .805], volante: [.345, .935, .475], macaneta: [.842, .815, 0], porta_borda: [.715, 1.03, .16], porta_puxador: [.735, .73, .06], peitoril: 1.042 };

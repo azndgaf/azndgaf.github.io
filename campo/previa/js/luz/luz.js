@@ -70,7 +70,8 @@ export class Luz {
     if (this.sujo && this.pronta){ this.sujo = false; this.lista = this.base.concat(...this.donos.values()); this.noite.assa(this.lista); if (this.noite.cheias) console.warn(`Luz: ${this.noite.cheias} casas de 8 m com mais de 16 luzes paradas; as mais fracas dali não entram`); }
     const trocou = this.escolheTrecho(tudo); if (this.ass){ const nt = this.ass.j.lampadas ? 1 : 1 - Math.min(1, U.lampOn.value * 1.5); ULUZ.uAs0.value.w = this.semAssado ? 0 : nt; if (nt > .003 && !this.semAssado) this.rel.mede('assado', () => this.ass.passo(sd, SC.copy(U.sunCol.value).multiplyScalar(solVe > .02 ? 1 : 0), U.amb.value, U.lampOn.value, trocou)); }
     if (this.fumaca.viva){ this.fumaca.passo(dt, t); const n = this.scene.fog; this.revela.nev = n ? { r: n.color.r, g: n.color.g, b: n.color.b, d: Math.min(n.density, .004) } : null; }
-    this.noite.anda(U.lampOn.value > .02 ? (this.fumaca.viva ? this.fumaca.luzes.concat(this.vivas) : this.vivas) : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
+    else if (!this.fumaca.quente && this.pronta && (this.espFum = (this.espFum || 0) + dt) > 12) this.fumaca.aquece().catch(() => {});
+    this.noite.anda(U.lampOn.value > .02 ? this.vivas : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
     const y = Math.atan2(c.matrixWorld.elements[8], c.matrixWorld.elements[10]); let g = this.yaw === null ? 0 : y - this.yaw; g -= Math.round(g / 6.28318) * 6.28318; this.yaw = y; if (tudo) this.revela.zera = true;
     this.revela.ajusta({ tom: this.tv, solDir: sd, solCor: U.sunCol.value, solVe, neblina: e.neblina, dens: U.fogDensity.value, dt, t, chuva: this.q.taps ? sm(U.rain.value, .05, .4) * .8 : 0, feixes: U.lampOn.value > .05 ? { fixas: this.lista || [], vivas: this.vivas, forca: U.lampOn.value * (.0014 + .0085 * U.rain.value + .02 * (e.neblina || 0)) } : null, giro: [Math.max(-.02, Math.min(.02, g * .35)), 0] });
     // carros: { x, y (chão), z, dx, dz (para onde aponta), c (comprimento), l (largura), h (altura), vao (vão livre), cai (caída do chão por metro no eixo) }; os 24 mais perto
@@ -78,9 +79,11 @@ export class Luz {
       for (let i = 0; i < n; i++){ const k = A[i]; u.uCa.value[i].set(k.x, k.y || 0, k.z, k.vao || .2); u.uCb.value[i].set(k.c / 2, k.l / 2, k.dx, k.dz); u.uCc.value[i].set(k.cai || 0, (k.h || 1.45) * .62); } u.uCaN.value = n; }
     // gente: { x, y (chão), z, r }; as 28 mais perto fazem sombra de contato
     { const G = this.gente || [], A = this.genteP ||= []; A.length = 0; for (const p of G){ const d = Math.hypot(p.x - c.position.x, p.z - c.position.z); if (d < 45){ p._d = d; A.push(p); } } A.sort((a, b) => a._d - b._d); const u = this.revela.mTela.uniforms, n = Math.min(28, A.length); for (let i = 0; i < n; i++) u.uPe.value[i].set(A[i].x, A[i].y || 0, A[i].z, A[i].r || .27); u.uPeN.value = n; }
-    if (this.q.lataria && this.pronta && !this.semLataria){ this.lataria ||= new Lataria({ renderer: this.r, scene: this.scene, U, lado: this.q.lataria }); this.rel.mede('lataria', () => this.lataria.passo(c, t, tudo, this.ceu.mCeu.uniforms)); }
+    if (this.q.lataria && this.pronta && !this.semLataria){ this.lataria ||= new Lataria({ renderer: this.r, scene: this.scene, U, lado: this.q.lataria }); this.rel.mede('lataria', () => this.lataria.queima(this.fumaca), this.lataria.passo(c, t, tudo, this.ceu.mCeu.uniforms)); }
     this.revela.treme();
   }
+  // foco de cinema (foco.js): { d: metros até o nítido, f: abertura } ou null
+  set foco(v){ this.revela.focoOp = v; } get foco(){ return this.revela.focoOp; }
   // ---- pedidos dos colegas ----
   // luzes paradas de alguém (letreiros de uma loja, uma obra): chave é o dono; lista vazia tira. Rebate na grade no próximo quadro, uma vez só por mais que chamem
   fixa(chave, lista){ (this.donos ||= new Map()).set(chave, lista || []); this.sujo = true; }

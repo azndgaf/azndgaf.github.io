@@ -1,6 +1,7 @@
 // Revelação: oclusão e rebatida de tela, raios de sol, realce suave, exposição automática lenta com limites, curva de cinema única, preto com cor e grão discreto.
 // Entra no EffectComposer no lugar do limitador, do bloom, do passe de efeitos e do OutputPass. Sai pronto para o SMAA.
 import { THREE, passe, pinta, alvo } from './base.js?v=66';
+import { Foco } from './foco.js?v=66';
 import { matTela, matReflexo } from './rebatida.js?v=66';
 import { GLSL_SOMBRA } from './sombra.js?v=66';
 
@@ -99,6 +100,7 @@ export class Revelacao {
     let limpo; this.rel.mede('revelacao', () => {
       this.mJunta.uniforms.tCor.value = le.texture; this.mJunta.uniforms.uOcl.value = this.op.oclusao; pinta(r, this.mJunta, this.hdr); limpo = this.junta2(r, prof); });
     if (this.fumaca && prof && this.fumaca.viva) limpo = this.fumaca.pinta(r, limpo, prof, this.rel, this.nev);
+    if (this.focoOp && prof) this.rel.mede('foco', () => { limpo = (this.foco ||= new Foco()).pinta(r, limpo, prof, this.cam, this.focoOp); });
     this.rel.mede('imagem', () => { let f = limpo; const D = this.mDesce.uniforms; this.mips.forEach((m, i) => { D.tT.value = f.texture; D.uPx.value.set(1 / f.width, 1 / f.height); D.uPrim.value = i ? 0 : 1; pinta(r, this.mDesce, m); f = m; });
       const E = this.mExp.uniforms, T = this.tom, me = this.mips[Math.min(3, this.mips.length - 1)]; E.tT.value = me.texture; E.tA.value = this.exp[0].texture; E.uE.value.set(T.chave, T.min, T.max, 1 - Math.exp(-Math.min(this.dt, .1) * .9)); E.uZ.value = this.zera ? 1 : 0; this.zera = false; pinta(r, this.mExp, this.exp[1]); this.exp.reverse();
       const S = this.mSobe.uniforms; for (let i = this.mips.length - 2; i >= 0; i--){ const a = this.mips[i + 1], b = this.mips[i]; (this.sobe ||= {}); let d = this.sobe[i]; if (!d || d.width !== b.width || d.height !== b.height){ if (d) d.dispose(); d = this.sobe[i] = alvo(b.width, b.height); } S.tT.value = i === this.mips.length - 2 ? a.texture : this.sobe[i + 1].texture; S.tB.value = b.texture; S.uPx.value.set(1 / a.width, 1 / a.height); S.uK.value = .62; pinta(r, this.mSobe, d); }
