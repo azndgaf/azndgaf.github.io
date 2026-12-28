@@ -247,6 +247,8 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
     // para onde está, assim que der, e devolve a vez do cruzamento
     para(id){ const c = acha(id); if (!c || c.chegou) return; const f = Math.max(c.v * c.v / 6 + 1.5, 26 - c.s); if (c.s < 0 || c.s + f > c.via.len - .5) return; if (c.dest && c.rota && c.rota.length === 1 && c.dest.s <= c.s + f + 3) return; cancela(c); c.rota = [c.via]; c.vai = null; c.giro = 0; c.dest = { via: c.via, s: c.s + f }; },
     libera(id){ const c = acha(id); if (c && c.estado === 'batido') c.tEst = 0; },
+    // carro que volta para a rua onde está (o jogador largou, ou a batida acabou)
+    volta({ carro, x, z, ux, uz, perfil = 'comum' }){ const q = mapa.viaPerto(x, z, [ux, uz]); if (!q || q.d > 14 || q.s < carro.len + 1 || q.s > q.via.len - 2) return null; const f = q.via.off.slice(0, q.via.nf).reduce((m, o, i, l) => Math.abs(o - q.lat) < Math.abs(l[m] - q.lat) ? i : m, 0); if (F(q.via, f).l.some((o) => o.s > q.s - carro.len - 2 && o.s - o.len < q.s + 2)) return null; const c = criaVeic(perfil, { via: q.via, carro }); poe(c, q.via, f, q.s + carro.len / 2, 0); c.lat = q.lat; posiciona(c); return c; },
     // tira um carro do trânsito e devolve a ficha dele: é o que o jogo chama quando o jogador assume o volante
     toma(id){ const c = acha(id); if (!c || c.carro.crianca) return null; some(c); return c; },
     // coisas na pista que os carros respeitam: o carro do jogador, gente, cone, bloqueio. Refaça a lista a cada quadro. { x, z, ux, uz, len, larg, v, gente, policia }

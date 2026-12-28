@@ -11,11 +11,11 @@ import { criaFluxo, ruaAberta } from './ritmo.js';
 import { criaArma, criaSaude, fere, passoSaude, usa, recarrega, passoArma } from './armas.js';
 import { POIS, METRO, BUS, BANCAS } from './avenida.js';
 
-export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 200, maxCarros = 80, trecho = null, parte = 1, mapa = mapaPaulista(trecho || {}), raridade = 1, robo = false } = {}){
+export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 200, maxCarros = 80, trecho = null, parte = 1, mapa = mapaPaulista(trecho || {}), raridade = 1, robo = false, parados = 0, frota = null } = {}){
   // trecho: { x0, x1 }, por exemplo TRECHO de ritmo.js, o do MASP: menos rua e movimento de verdade. parte: fração do movimento contado (1 = todo)
   const cabe = (x) => !trecho || (x > trecho.x0 && x < trecho.x1), corta = (l) => l.filter((q) => cabe(q[0])), xs = XS.filter((x) => !trecho || (x > trecho.x0 + 45 && x < trecho.x1 - 45)), fluxo = trecho ? criaFluxo({ semente, parte }) : null;
-  const r = criaSorte(semente * 97), frota = criaFrota(catalogo, extras), lugares = lugaresDaAvenida({ pois: corta(POIS), metro: corta(METRO), onibus: corta(BUS), bancas: corta(BANCAS) });
-  const transito = criaTransito({ mapa, frota, semente, max: maxCarros, fluxo }), rotina = criaRotina({ lugares, semente, max: maxPessoas, ...(trecho ? { xs, x0: trecho.x0, x1: trecho.x1 } : {}) }), denuncia = criaDenuncia({ semente, cameras: camerasDaAvenida(corta(POIS)) }), policia = criaPolicia({ mapa, transito, semente }), socorro = criaSocorro({ mapa, transito, semente }), roubo = criaRoubo({ semente });
+  frota = frota || criaFrota(catalogo, extras); const r = criaSorte(semente * 97), lugares = lugaresDaAvenida({ pois: corta(POIS), metro: corta(METRO), onibus: corta(BUS), bancas: corta(BANCAS) });
+  const transito = criaTransito({ mapa, frota, semente, max: maxCarros, fluxo }), rotina = criaRotina({ lugares, semente, max: maxPessoas, parados, ...(trecho ? { xs, x0: trecho.x0, x1: trecho.x1 } : {}) }), denuncia = criaDenuncia({ semente, cameras: camerasDaAvenida(corta(POIS)) }), policia = criaPolicia({ mapa, transito, semente }), socorro = criaSocorro({ mapa, transito, semente }), roubo = criaRoubo({ semente });
   let t = 0, hora = 12, dia = 3, chuva = 0, luz = 1, cega = null, saida = [], tMin = 0, tSir = 0, tr = 0; const suspeitos = new Map(), feridos = new Set(), todos = [], obst = [], est = { crimes: 0, roubosNPC: 0, discussoes: 0, criancaFerida: 0, mortes: 0, carroComCrianca: 0 };
   const jogador = { id: 'eu', x: 0, z: 18, vx: 0, vz: 0, v: 0, ux: 1, uz: 0, aparencia: { pessoa: { sexo: 'm', altura: 1.78, corCima: 'preto', corBaixo: 'azul-escuro', peca: 'moletom', bone: false, mochila: false } }, noCarro: false, armado: false, atirando: false, rende: false, escondido: false, saude: criaSaude(), ativo: false };
   const amb = { get pessoas(){ return todos; }, get luz(){ return luz; }, get chuva(){ return chuva; }, get cega(){ return cega; }, autores: suspeitos };
@@ -31,6 +31,7 @@ export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 20
     t = a.t ?? t + dt; hora = a.hora ?? (hora + dt / 3600) % 24; dia = a.dia ?? dia; chuva = a.chuva ?? chuva; luz = a.luz ?? luzDaHora(hora); cega = a.cega ?? cega; const amT = { t, hora, dia, chuva, faixaOcupada: rotina.faixaOcupada };
     // na pista: bloqueio da polícia, o jogador e quem está fugindo ou caído
     obst.length = 0; for (const o of policia.obstaculos()) obst.push(o); if (jogador.ativo && (jogador.noCarro || Math.abs(jogador.z) < 14)) obst.push({ x: jogador.x, z: jogador.z, ux: jogador.ux, uz: jogador.uz, len: jogador.noCarro ? 4.2 : .5, larg: jogador.noCarro ? 1.8 : .5, v: jogador.v, gente: !jogador.noCarro }); for (const p of rotina.pessoas) if ((p.fugindo || p.desacordado || p.reacao) && Math.abs(p.z) < 14 && Math.abs(p.z) > 2) obst.push({ x: p.x, z: p.z, ux: p.ux, uz: p.uz, len: .5, larg: .5, v: 0, gente: true });
+    if (a.obst) for (const o of a.obst) obst.push(o);      // carros que saíram do trânsito: o do jogador e os batidos
     if (fluxo){ amT.povo = rotina.povo; let n = 0; if (ruaAberta(amT.dia, amT.hora)) for (const c of transito.veics) if (!c.servico && c.via.id.startsWith('av')) n++; amT.carros = n; }      // domingo: um só entra na avenida quando o outro saiu
     transito.obstaculos(obst); transito.passo(dt, amT); rotina.passo(dt, amT);
     todos.length = 0; for (const p of rotina.pessoas) todos.push(p); for (const p of policia.aPe()) todos.push(p);
