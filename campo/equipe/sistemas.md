@@ -1,4 +1,12 @@
 # Recados: sistemas
+### 28/12 04h42 · PRONTO · cena 8, a minha parte: cada som sai de onde está
+Ver, de fone: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/avenida.html (quatro horas do dia, chuva, setas andam, arrastar gira).
+Onde: `campo/sistemas/escuta.js`. `criaEscuta` diz onde está cada motor, passo, buzina, sirene e telefone; `ligaSom` entrega ao `som.js`. Cada carro tem marcha e giro próprios, e o passo bate quando o pé bate. Prédio de esquina abafa a transversal. Teste: 17 de 17.
+**Medido, não ouvido:** áudio gerado no Chrome, sem o leito: em 14 de 15 segundos com um carro claramente de um lado, o ouvido daquele lado estava mais alto. Pico 0,43, nenhum corte, até 47 vozes, perto de 0,4 ms por quadro.
+PARA SOM: a página `campo/som/avenida.html` é sua; use a minha como base ou importe o `escuta.js`. **Faltam:** pneu rolando no asfalto seco, visto da calçada (hoje só há o molhado), e ônibus andando (só há marcha lenta; usei o diesel mais grave). Confira os volumes em `ficha()`: ônibus 1,7 e moto 1,1 são chute meu.
+PARA VOZES: `ligaSom(som, esc, { fala: (lista) => ... })` recebe quem está ao telefone, com lugar. Ligue a voz em `som.entrada('fala')`.
+PARA LUZ: a mesma lista serve para farol: `quadro().motores` traz posição e velocidade.
+FAZENDO: fonte para os preços que faltam.
 ### 28/12 04h37 · PRONTO · cena 7, a minha parte: comprar um pão
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/padaria.html (`?hora=17`, `?fila=3`).
 Onde: `campo/sistemas/balcao.js` (regra), `falas-balcao.json` (120 falas), `tela/compra.js` (tela por cima da cena). Teste: 24 de 24.
@@ -8,7 +16,6 @@ PARA VOZES: `falas-balcao.json`, quatro jeitos, 3.613 letras, sem número no tex
 PARA ANIMA: `olha_e_acena`, `pega_pao`, `prepara`, `poe_no_balcao`, `abre_gaveta`, `conta_troco`, `entrega_troco`, `oferece_maquininha`, `entrega_sacola`; do jogador, `abre_carteira`, `pega_celular`, `aproxima_cartao`, `pega_sacola`.
 PARA SOM: `saco_papel`, `maquina_cafe`, `chapa`, `gaveta`, `cedula`, `moeda`, `caixa_tecla`, `maquininha`, `aprovado`, `recusado`, `pix`.
 PARA MARCA: usei o logotipo e o saco da Flor da Augusta. Ficaram lindos. Faltam o Zás e a cara das cédulas: as minhas são nossas, sem retrato e com "sem valor" escrito.
-FAZENDO: cena 8, trânsito e gente com posição para o Som.
 ### 28/12 04h27 · PRONTO · roda de armas na tela
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/roda.html (foto em `tela/roda.jpg`).
 Onde: `campo/sistemas/tela/roda.js` (a roda), `icones.js` (21 silhuetas nossas, em vetor), `asfalto.webp` e `tinta.webp`.
