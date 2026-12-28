@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visor de carros · Cr1me Hed1ondo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="visor.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}</script>
+</head><body>
+<canvas id="tela" aria-label="Carro em 3D"></canvas>
+<div id="solte" hidden>Solte o arquivo .glb aqui</div>
+<aside id="painel">
+  <header><h1>Visor de carros</h1><button id="recolhe" aria-label="Recolher painel" title="Recolher painel (H)">‹</button></header>
+  <nav role="tablist"><button role="tab" data-aba="carro" aria-selected="true">Carro</button><button role="tab" data-aba="dano" aria-selected="false">Dano</button><button role="tab" data-aba="pista" aria-selected="false">Pista</button></nav>
+  <section data-aba="carro">
+    <h2>Luz</h2><div class="seg" id="luz"><button data-v="estudio">Estúdio</button><button data-v="rua">Dia</button><button data-v="noite">Noite</button></div>
+    <h2>Câmera</h2><div class="seg" id="cam"><button data-v="orbita">Órbita</button><button data-v="motorista">Motorista</button></div>
+    <div class="chips" id="vistas"><button data-v="fq">Frente</button><button data-v="l">Lado</button><button data-v="tq">Traseira</button><button data-v="cima">Cima</button><button data-v="farol">Farol</button><button data-v="roda">Roda</button></div>
+    <h2>Pintura</h2><div id="cores"></div>
+    <h2>Abrir</h2><div class="chips" id="abrir"></div>
+    <h2>Rodas</h2><label class="linha">Volante<input id="est" type="range" min="-1" max="1" step=".01" value="0"><output></output></label><label class="linha">Giro<input id="vel" type="range" min="-20" max="120" step="1" value="0"><output></output></label>
+    <h2>Luzes do carro</h2><div class="chips" id="luzes"><button data-l="farol">Farol</button><button data-l="alto">Alto</button><button data-l="milha">Milha</button><button data-l="freio">Freio</button><button data-l="re">Ré</button><button data-l="setaE">Seta esq.</button><button data-l="setaD">Seta dir.</button><button data-l="alerta">Alerta</button></div>
+    <h2>Detalhe</h2><div class="seg" id="lod"><button data-v="0">L0</button><button data-v="1">L1</button><button data-v="2">L2</button><button data-v="3">L3</button><button data-v="todos">Lado a lado</button></div>
+    <label class="linha chk"><input type="checkbox" id="unico"> Material único (trânsito)</label><label class="linha chk"><input type="checkbox" id="arame"> Aramado</label>
+    <h2>Modelo</h2><div class="linha"><select id="modelo" aria-label="Modelo"></select></div><p class="dica">Ou arraste um .glb para a tela.</p>
+  </section>
+  <section data-aba="dano" hidden></section>
+  <section data-aba="pista" hidden></section>
+</aside>
+<div id="medidas"><span><b id="m-tri">–</b> triângulos</span><span><b id="m-des">–</b> desenhos</span><span><b id="m-qps">–</b> qps</span><span id="m-ex"></span></div>
+<div id="aviso" role="status"></div>
+<script type="module" src="visor.js"></script>
+</body></html>
