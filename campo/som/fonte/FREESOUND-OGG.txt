@@ -24,6 +24,7 @@
 87567 | breaking glass (4x).wav by FreqMan | NAO: licença ['licenses/by']
 94341 | Fotsteg i gräs.wav by Ryding | CC0
 104026 | Tires Squeaking.aif by RutgerMuller | CC0
+104361 | Metal Pipe Scraped on Concrete in Basement.aif by RutgerMuller | CC0
 104954 | Pigeons taking off.wav by Glaneur de sons | NAO: licença ['licenses/by']
 106839 | City ambience.wav by chimerical | CC0
 110129 | Bus driving.wav by Ryding | CC0
@@ -40,6 +41,7 @@
 141269 | auto1.wav by escortmarius | CC0
 141459 | auto5.wav by escortmarius | CC0
 145564 | Glass Steps.wav by Black Snow | NAO: licença ['licenses/by']
+147069 | METAL Screech  by metrostock99 | CC0
 148868 | motorbike crm 250 cc onboard ride pullaway.wav by martian | CC0
 151624 | Clank Car Crash Collision by qubodup | CC0
 152661 | Car Acceleration Inside Car.wav by alexftw123 | CC0
@@ -102,6 +104,7 @@
 275190 | Footfalls.wav by sardan1972 | CC0
 319512 | pigeon.wav by squashy555 | CC0
 321482 | Metal Hit 2  by dslrguide | CC0
+321488 | Scraping Stone  by dslrguide | CC0
 323143 | Jackhammer.wav by Michael-DB | CC0
 324119 | Electric car start-up and drive away by evsecrets | CC0
 327463 | Spray.wav by C_J | NAO: licença ['licenses/by-nc']
@@ -153,6 +156,7 @@
 437457 | CAR, INTERIOR, INSIDE, KEY, IGNITION, DRIVING Stereo atmos atmosphere wildtrack ambience.mp3 by Anya_Media | CC0
 437460 | SUBURBAN ROAD : STREET, BUS STOP, Stereo atmos atmosphere wildtrack ambience.mp3 by Anya_Media | CC0
 438002 | G13-20-Small Motorcycle.wav by craigsmith | CC0
+438259 | G21-05-Wing Flutter.wav by craigsmith | CC0
 438638 | G39-21-Tire Squeals.wav by craigsmith | CC0
 441881 | car passing by.wav by brunobegot | CC0
 443983 | Fire.m4a by smont154 | NAO: licença ['licenses/by-nc']
@@ -240,6 +244,7 @@
 703247 | Big falling debris (crash) by xkeril | CC0
 705049 | Small city ambience with traffic, motors, horn, siren, slight passerby hubbub by felix.blume | CC0
 705051 | Walking in a pedestrian street, passerby voices, hubbub, street sellers, screams, traffic hum by felix.blume | CC0
+709408 | Pigeons flapping in Piazza della Signoria by nps32 | CC0
 710785 | car driving by 12 by veetitapio | CC0
 721413 | Honk Honk High Pitched Car Horn by FartMuffin | CC0
 755522 | breaking_concrete by zatar | CC0
