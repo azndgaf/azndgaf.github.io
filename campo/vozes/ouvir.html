@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>As vozes da rua</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+:root{--noite:#14181d;--asfalto:#1e242b;--faixa:#e9e4d6;--sodio:#f2a541;--fumaca:#8d979f;--fio:#333c45;--m:#6fb7c9;--f:#f2a541}
+*{box-sizing:border-box;margin:0}
+body{background:var(--noite);color:var(--faixa);font:17px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:28px clamp(16px,4vw,56px) 8px;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end}
+h1{font:800 clamp(44px,8vw,92px)/.88 'Big Shoulders Display',Impact,sans-serif;letter-spacing:-.01em}
+header p{max-width:44ch;color:var(--fumaca)}
+main{flex:1;padding:8px clamp(16px,4vw,56px) 190px}
+#mapa{position:relative;height:clamp(420px,58vh,640px);border-bottom:2px solid var(--fio);margin-top:20px}
+#mapa i{position:absolute;top:0;bottom:0;width:1px;background:var(--fio)}
+#mapa i span{position:absolute;bottom:-30px;transform:translateX(-50%);font-style:normal;font-size:14px;color:var(--fumaca);white-space:nowrap}
+.eixo{display:flex;justify-content:space-between;color:var(--fumaca);font-size:14px;margin-top:38px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.voz{position:absolute;transform:translate(-9px,-50%);display:flex;align-items:center;gap:8px;min-height:32px;padding:0;text-align:left;white-space:nowrap;line-height:1.1}
+.voz b{width:18px;height:18px;border-radius:50%;background:var(--m);flex:none;transition:transform .2s}
+.voz.f b{background:var(--f)}
+.voz span{font-weight:700;font-size:15px;text-shadow:0 0 6px var(--noite),0 0 6px var(--noite)}
+.voz small{display:block;font-weight:400;font-size:13px;color:var(--fumaca)}
+.voz:hover b,.voz.toca b{transform:scale(1.5)}
+.voz.toca{z-index:3}.voz.toca span{color:#fff}
+.voz.vira{transform:translate(calc(-100% + 9px),-50%);flex-direction:row-reverse;text-align:right}
+:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:4px}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--asfalto);border-top:3px solid var(--sodio);padding:16px clamp(16px,4vw,56px) 18px;display:flex;gap:20px;align-items:center;min-height:120px}
+#fala{flex:1;font-size:clamp(20px,2.6vw,32px);line-height:1.25;text-wrap:balance}
+#quem{color:var(--fumaca);font-size:15px;min-height:1.4em}
+#outra{background:var(--sodio);color:#1a1206;font-weight:700;padding:12px 20px;border-radius:4px;white-space:nowrap}
+#outra:disabled{opacity:.35;cursor:default}
+.chave{display:inline-flex;align-items:center;gap:6px;margin-right:16px}.chave::before{content:'';width:12px;height:12px;border-radius:50%;background:var(--m)}.chave.f::before{background:var(--f)}
+@media(max-width:760px){#mapa{height:auto;border:0;display:grid;gap:4px}#mapa i,.eixo{display:none}.voz,.voz.vira{position:static;transform:none;flex-direction:row;text-align:left;min-height:48px;border-bottom:1px solid var(--fio);width:100%}.voz small{display:inline;margin-left:8px}footer{flex-wrap:wrap}#fala{flex-basis:100%}main{padding-bottom:230px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>As vozes<br>da rua</h1><p>Toque em uma voz para ouvir uma fala dela. Nada aqui precisa ser escolhido nem aprovado, é só para ouvir.<br><span class="chave">homens</span><span class="chave f">mulheres</span></p></header>
+<main><div id="mapa"></div><div class="eixo"><span>voz grossa</span><span>quanto mais alto no mapa, mais brilhante o som</span><span>voz fina</span></div></main>
+<footer><div style="flex:1"><div id="quem"></div><div id="fala">Escolha uma voz no mapa.</div></div><button id="outra" disabled>Outra fala</button></footer>
+<script>
+const $=s=>document.querySelector(s),mapa=$('#mapa'),tag=t=>t.replace(/\[[^\]]*\]/g,'').trim();let atual=null,som=null,AC=null;
+fetch('ouvir.json').then(r=>r.json()).then(({vozes})=>{
+  const lx=v=>Math.log(v),x0=lx(Math.min(...vozes.map(v=>v.x))*.95),x1=lx(Math.max(...vozes.map(v=>v.x))*1.06),ys=vozes.map(v=>v.y).sort((a,b)=>a-b),X=v=>(lx(v)-x0)/(x1-x0)*100;
+  for(const h of [120,150,200,250]){const i=document.createElement('i');i.style.left=X(h)+'%';i.innerHTML=`<span>${h} Hz</span>`;mapa.append(i)}
+  vozes.sort((a,b)=>a.x-b.x);const postas=[];
+  for(const v of vozes){const b=document.createElement('button');b.className='voz '+v.s;const px=X(v.x);let py=92-(ys.indexOf(v.y)/(ys.length-1))*84;
+    if(px>78)b.classList.add('vira');
+    const L=mapa.clientWidth||1000,cx=px/100*L,w=cx=>px>78?[cx-190,cx+10]:[cx-10,cx+190],q=w(cx);let k=0;const livre=y=>!postas.some(p=>Math.abs(p.y-y)<7.6&&p.a<q[1]&&p.b>q[0]);
+    const base=py;while(!livre(py)&&k<60){k++;py=Math.max(4,Math.min(96,base+(k%2?1:-1)*Math.ceil(k/2)*1.6))}postas.push({y:py,a:q[0],b:q[1]});
+    b.style.left=px+'%';b.style.top=py+'%';b.innerHTML='<b></b><span></span>';b.querySelector('span').textContent=v.n;const s=document.createElement('small');s.textContent=[v.i,v.r].filter(Boolean).join(', ');b.querySelector('span').append(s);
+    v.b=b;v.k=0;b.onclick=()=>toca(v);mapa.append(b)}
+  $('#outra').onclick=()=>atual&&toca(atual);
+});
+function toca(v){if(som){som.onended=null;som.pause()}if(atual)atual.b.classList.remove('toca');atual=v;v.b.classList.add('toca');const f=v.f[v.k++%v.f.length];$('#quem').textContent=v.n+(f.nova?', gravação nova':'');$('#fala').textContent=tag(f.t);$('#outra').disabled=false;
+  som=new Audio(f.u);som.volume=Math.min(1,f.g*.6);const meu=som;som.onended=()=>v.b.classList.remove('toca');som.onerror=()=>{if(som===meu)$('#quem').textContent='Esta gravação não abriu. Tente outra fala.'};som.play().catch(()=>{})}
+</script></body></html>

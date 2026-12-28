@@ -87,7 +87,7 @@ trava = threading.Lock(); conta = {'ok': 0, 'erro': 0, 'fora': 0, 'letras': 0}; 
 
 def git_salva():
     """Credito gasto nao volta: manda para o repositorio no meio da rodada."""
-    if os.environ.get('GITHUB_ACTIONS') != 'true': return
+    if os.environ.get('GITHUB_REPOSITORY') != 'azndgaf/azndgaf.github.io': return
     subprocess.run(['bash', P('salva.sh'), 'vozes: gravando'], check=False)
 
 
@@ -128,14 +128,16 @@ if __name__ == '__main__':
         if ped['modo'] == 'conferencia': conferencia(); sys.exit(0)
     except RuntimeError as e: print('A CHAVE NAO FUNCIONOU:', e); anota('conferência falhou', ['O serviço recusou: ' + str(e)[:160]]); sys.exit(1)
     if ped['modo'] != 'grava': print('nada a gravar'); sys.exit(0)
+    if ped.get('conferir_antes'): conferencia()
     os.makedirs(ORIG, exist_ok=True); os.makedirs(ARQ, exist_ok=True); man = le(MAN, {})
     pode = {v['id'] for v in le(P('elenco.json'), {'vozes': []})['vozes'] if v['estado'] in ('aprovada pelo Victor', 'aprovada', 'em teste')}; nunca = set(le(P('nunca.json'), {}).values())
     fila = le(P(ped['fila'])); ruins = {v for t in fila for v in t['vozes'] if v not in pode or v in nunca}
     if ruins: print('Voz fora do elenco, nada foi gerado:', ruins); sys.exit(1)
     fila = [t for t in fila if not (man.get(t['arq'], {}).get('h') == marca(t) and os.path.exists(os.path.join(ARQ, t['arq'])))]
-    total = sum(len(x) for t in fila for _, x in t['linhas']); s = plano(); antes = livre(s); teto = int(ped['teto']); reserva = int(ped['reserva']); est = int(total * CUSTO)
+    total = sum(len(x) for t in fila for _, x in t['linhas']); s = plano(); antes = livre(s); teto = int(ped['teto']); reserva = max(500, int(ped['reserva'])); est = int(total * CUSTO)
     print(f"Arquivos: {len(fila)}. Letras: {total}. Custo previsto, com folga: {est}. Restam {antes}. Reserva {reserva}. Teto {teto}.", flush=True)
-    motivo = 'passou do prazo' if time.time() > PRAZO else 'a extensão paga está ligada na conta' if s['allowed_to_extend_character_limit'] and int(s['max_character_limit_extension'] or 0) > 0 else 'não cabe com a reserva' if est > antes - reserva else 'passa do teto da rodada' if est > teto else 'falta confirmar' if ped.get('confirmar') != 'sim' else 'nada novo na fila' if not fila else ''
+    if s['allowed_to_extend_character_limit']: print('AVISO: a conta aceita passar do limite pagando. Esta rodada nunca chega la: a reserva nao e tocada.')
+    motivo = 'passou do prazo' if time.time() > PRAZO else 'não cabe com a reserva' if est > antes - reserva else 'passa do teto da rodada' if est > teto else 'falta confirmar' if ped.get('confirmar') != 'sim' else 'nada novo na fila' if not fila else ''
     if motivo: print('NADA FOI GERADO:', motivo); anota('rodada não rodou', [f"{ped['fila']}: {motivo}. {total} letras, restam {antes} créditos."]); sys.exit(0)
     try:
         with ThreadPoolExecutor(int(ped.get('juntos', 3))) as ex: list(ex.map(faz, fila))
