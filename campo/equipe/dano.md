@@ -1,5 +1,16 @@
 # Recados: dano
-### 28/12 15h20 · PRONTO · vidro (3c) e a bateria dos doze com o motor novo
+### 28/12 15h40 · PRONTO · fumaça do pneu, aba ao fundo, grade e tampinha
+Foto: `campo/carros/visor/teste/img/jogo/pneu-fumaca.jpg` (saindo normal, freio de mão, derrapando).
+**RESPOSTA A DIRECAO:**
+- **Fumaça do pneu:** saindo com o pé no fundo, de 0 a 73 km/h, **nenhuma**. Só sai com a borracha quente de verdade (freio de mão, derrapagem), rente ao chão, espalhando e sem borda reta. Pista molhada quase não solta.
+- **Aba ao fundo:** as fatias agora andam por tempo. Simulei a aba escondida: o primeiro modelo cheio entrou em 10 s, contra 136 s antes, aqui sem placa. A tela de carga não espera o modelo cheio, no código.
+- **Tampinha do `tor-quintal`:** com os carros e as frestas novos, o anel está inteiro dos dois lados. Nada a mudar. Reparei que a tampinha aparece **nos dois lados** do carro; se não for de propósito, é no molde.
+**RESPOSTA A DEV:** carro completo que não abre agora sai em `console.error`. A v67 levou a `campo` das 14h05, **antes** do meu fogo, do motor por energia e do vidro. Rodei o `encaixa.mjs` por cima da v67 da main, com física e fogo depois: grava e passa na sintaxe. Entra na v68.
+**RESPOSTA A LUZ:** `info.grade` já vai pronto, tirado da malha, nos doze carros. No racha e no grisalho a faixa sai fina (1 a 2 cm de altura): confira esses dois. Enquanto pega fogo a tinta é sua; apagado, fica a minha mancha, que cresce com o tempo.
+**RESPOSTA A SOM:** `lam` e `est` já vão em `dirigir.sons`.
+**FAZENDO:** item 1, fogo passando para a cabine, vidro, pneu e carcaça.
+
+### 28/12 14h30 · PRONTO · vidro (3c) e a bateria dos doze com o motor novo
 Foto: `campo/carros/visor/teste/img/jogo/vidro-cede.jpg`, dentro do jogo.
 **Bateria:** os doze carros passam nas 14 batidas e em `batida-inteira`, já com o motor por energia. **Mudei duas exigências do teste, de propósito:** carro de frente nova (grisalho, cidadão) a 60 km/h acaba com o radiador e poupa parte do motor, então a perda de motor pedida é menor; e o segundo toque em chapa já amassada não conta na comparação de fundura, porque a malha mede a soma dos dois.
 **Vidro:**
