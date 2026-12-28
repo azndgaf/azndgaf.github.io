@@ -11,3 +11,17 @@ Hoje `som_carro.js` é todo sintetizado: dois tons desafinados mais ruído. É p
 6. **ABS**: não canta; é um rosnado cortado de 8 a 12 vezes por segundo, mais o tec-tec do pedal na cabine.
 7. **Freio em si**: raspado baixo de pastilha crescendo com a pressão, guincho curto só nos últimos 5 km/h e em poucos carros, e o balanço da carroceria ao parar.
 8. **Lugar**: eco dos prédios da Paulista, abafado de dentro do carro, e quem está na calçada ouve chegando e passando.
+
+## Gravações (procuradas em 27/12, 23:35)
+Já em `campo/som/pneu/`:
+| arquivo | origem | licença |
+|---|---|---|
+| freada-longe.mp3 | "Distant car tire screetch", Sadiquecat, Freesound 737192 (via github SmartALB/dogfight-44) | CC0 |
+| canto-curto.mp3 | "[SFX] car screech 2", waveplaySFX, Freesound (via github visionexmanager/vision-bright-access) | CC0 |
+| derrapagem-kenney.ogg | Kenney, Starter Kit Racing | conferir o LICENSE do repositório antes de usar |
+
+**O lote principal, baixar pelo seu processo de assets (como em paulista-assets.yml), todos CC0, de Joseph Sardin, BigSoundBank:**
+- bigsoundbank.com/screeching-tires-1-s2368.html, -2-s2369, -3 (detail-2370) e -4-s2371: quatro freadas longas, 4 pneus. Base do travado e do pico.
+- bigsoundbank.com/tire-squeal-s0500.html: 17 cantos de pneu em manobra. Base do canto leve de curva.
+NÃO usar: tire_squeal do Stunt Rally e VDrift (licença não serve), batidas do Halleck (compartilha igual). O "Car tire squeal skid loop" do OpenGameArt é CC BY 3.0: serve, com crédito a Tom Haigh.
+Corte: achar o miolo estável de cada um, laço de 1,5 a 3 s com emenda cruzada de 80 ms, mono, 44,1 kHz, volume igualado em -18 LUFS. Eu não ouço; o Victor aprova de ouvido.
