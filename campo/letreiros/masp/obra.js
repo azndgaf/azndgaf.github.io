@@ -1,7 +1,7 @@
 // Veste a malha da Obra com os materiais do trecho-vitrine sem criar chamada de desenho: entra no material único dela, depois da função `obra()`, e só
 // troca o que é de concreto de forma, vidro da galeria, paralelepípedo, placa da avenida e asfalto. A luz, a sombra e a chuva continuam as de lá.
 //   import { vesteObra } from './letreiros/masp/obra.js';  await vesteObra(THREE, obra);   // uma vez, antes do obra.aquece()
-import { COMUM, TIPOS, TABUA, FOTO } from './materiais.js';
+import { COMUM, TIPOS, TABUA, FOTO } from './glsl.js';
 const RAIZ = new URL('../', import.meta.url).href, CAM = ['forma_a_cor', 'forma_b_cor', 'sujo_c_cor', 'asfalto_h_cor', 'grao_c_cor', 'trinca_c_cor', 'forma_b_normal', 'sujo_c_normal', 'asfalto_h_normal', 'grao_c_normal', 'forma_b_dados', 'asfalto_h_dados'], NCOR = 6;
 async function pixels(url, n) { const b = await createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), c = Object.assign(document.createElement('canvas'), { width: n, height: n }), g = c.getContext('2d', { willReadFrequently: true }); g.translate(0, n); g.scale(1, -1); g.drawImage(b, 0, 0, n, n); b.close(); return g.getImageData(0, 0, n, n).data; }
 export async function vesteObra(THREE, obra, { tam = 1024, gasto = 1 } = {}) {

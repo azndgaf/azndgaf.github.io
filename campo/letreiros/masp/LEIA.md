@@ -18,6 +18,8 @@ Entra no material único da Obra, logo depois da função `obra()`. **Não cria 
 | pista | asfalto; as faixas pintadas são as da Obra |
 | vidro, sala 20 | vidro da galeria: onda, chapa torta, pó, escorrido, película |
 
+`glsl.js` guarda o desenho dos materiais; `materiais.js` (uso avulso, com Three.js) e `obra.js` leem dele.
+
 ## As três camadas
 | | Base | Desgaste e a causa | Só de perto |
 |---|---|---|---|
