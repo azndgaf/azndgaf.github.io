@@ -84,4 +84,12 @@ def miudeza(n, x, z):
     L = F
     return dict(x=x, z=z, fonte=f'campo/cidade/dados/miudeza-{n}.json', coisas=L)
 D['miudeza'] = miudeza('masp', [X0, 75], [-24, 24])
+# ficha de fachada do Urbanista (campo/cidade/dados/masp-predios.json): cor, andares, coluna de janela, o que há no topo; a tabela de janelas vai em dados/masp-janelas.png
+import shutil
+PR = json.load(open(A+'/../../cidade/dados/masp-predios.json'))['predios']; shutil.copy(A+'/../../cidade/dados/masp-predios.png', A+'/../dados/masp-janelas.png'); D['janelas'] = 'dados/masp-janelas.png'
+def ficha(p):
+    c = p['cor']; return dict(tipo=p['tipo'], cor=[int(c[i:i+2], 16) for i in (1, 3, 5)], faixa=dict(zip(('mais clara', 'mais escura'), (1, -1))).get(p.get('cor_faixa'), 0), andares=p['andares'], piso=p['piso_a_piso'], terreo=p['terreo'], plat=p['platibanda'], estado=p['estado'], y=p['png']['y'], topo=[{k: t[k] for k in ('t', 'em', 'sobre', 'tam', 'alt') if k in t} for t in p['topo'] if 'em' in t], faces=[dict(lado=f['lado'], func=f['func'], col=f['col'], x=f['png_x']) for f in p['faces']])
+for p in PR:
+    if p['lista'] == 'fundos': D['fundos'][p['i']]['ficha'] = ficha(p)
+    elif p['lista'] == 'novo': D['fundos'].append(dict(nome=p['id'], altura_m=p['altura_obra'], base_y=p['base_y'], contorno=[[-81.2, -26.4], [-65.2, -26.4], [-65.2, -74.2], [-81.2, -74.2]], ficha=ficha(p)))
 json.dump(D, open(A+'/../dados/masp.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(len(D['lotes']), 'lotes', len(D['fundos']), 'fundos', len(M), 'peças', len(D['marcos']), 'marcos')

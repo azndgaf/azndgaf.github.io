@@ -7,6 +7,7 @@ Vale só para os arquivos daqui e para a malha básica de prédio, lote e rua ti
 | `quadra1.json`, `quadra1-lojas.json` | Dados de lotes, prédios e ruas: GeoSampa, Prefeitura de São Paulo (CC BY-SA 4.0), modificados. Levantamento de `campo/cidade` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br) |
 | `quadra1.json`, só os dois contornos `o1` e `o2` | © colaboradores do OpenStreetMap | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | `masp.json` (contorno, altura e rua) | © colaboradores do OpenStreetMap, modificados | ODbL 1.0 |
+| `masp.json`, campo `ficha` dos fundos e a `torre-1499`; `masp-janelas.png` | Levantamento de `campo/cidade` (`masp-predios.json`): altura oficial do GeoSampa, Prefeitura de São Paulo, modificada; cor, coluna e janela são criação nossa | altura e volume: CC BY-SA 4.0 |
 | `masp.json`, campo `miudeza` | Inventário de `campo/cidade`; posição por sorteio com regra, não é levantamento | nossa |
 | `augusta-exemplo.json` | © colaboradores do OpenStreetMap | ODbL 1.0 |
 

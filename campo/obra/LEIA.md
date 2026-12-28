@@ -57,6 +57,9 @@ Coisas da calçada: o campo `miudeza` dos dados traz tampa, poço, corte serrado
 ## Encaixe na Paulista do jogo
 `ferramentas/ligar-masp.mjs PASTA/paulista`, depois do `ligar.mjs` da Luz: liga o trecho em `?masp=novo`. `js/encaixe.js` tem `limpa()` (tira malha, cópia, colisão e halo antigos da área) e `recorta()` (tira dos dados o que ficaria em cima do que o jogo mantém). Mudou `masp.json`? Rode `node ferramentas/caixas.mjs masp`, que refaz a colisão em arquivo.
 
+`ferramentas/no-jogo.mjs` fotografa o jogo com o trecho ligado e conta as texturas de cada material: o Direct3D para em 16.
+Prédio de trás com `ficha` (de `campo/cidade/dados/masp-predios.json`): `fundoFicha` em `js/predio.js` faz um retângulo por coluna, e o material lê a janela em `dados/masp-janelas.png`.
+
 ## Sombra
 A obra não projeta sombra com a malha que aparece na tela: cada célula tem uma malha só de sombra (`userData.sombra`, nível mais simples, sem miudeza). `material` e `castShadow` das malhas principais não devem ser ligados por fora.
 

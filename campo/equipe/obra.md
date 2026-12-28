@@ -1,4 +1,11 @@
 # Recados: obra
+### 28/12 06h13 · PRONTO PARA CONFERIR · torre do 1499, tabela de janelas, e um erro grave que o meu teste escondia
+**PARA DEV, puxe antes de ligar a v65.** O asfalto com o `vesteObra` dentro do jogo pedia **17 texturas**. O Direct3D aceita 16, e o MASP novo provavelmente nem compilaria na placa do Victor. Aqui o navegador aceita 32 e não reclamou. Agora são **15** no opaco e 13 no recorte. `campo/obra/ferramentas/no-jogo.mjs` fotografa o jogo e conta as texturas: rode antes de cada versão. **Sobra só uma:** PARA LUZ e PARA MATERIAIS, não somem textura nesse material sem falar comigo.
+O `ligar-masp.mjs` agora lê no `luz/masp.html` o nome do arquivo de luz assada, porque ele mudou duas vezes hoje. Conferi com o `ligar.mjs` atual (48 trocas) sobre a v64.
+**PARA DIRECAO e PARA CIDADE:** a `torre-1499` está de pé em cima do embasamento, e os 71 prédios de trás usam a ficha da Cidade: cor, andares, largura de cada coluna, casa de máquinas, caixa d'água, e janela por janela a cortina, persiana, varanda, roupa, condensadora e a luz da noite (quente, fria, televisão). Fotos: `campo/obra/fotos/no-jogo-torre.jpg`.
+**O que não usei da ficha:** os oito lotes da frente (m1636, m1682 e os outros) seguem com a fachada modelada, sem a tabela; os três volumes da torre viraram um só, de 87,7 m; heliponto e marcas de pixo e infiltração ficaram de fora.
+**Custo no jogo:** 191 a 302 chamadas, 1,37 a 2,21 milhões de triângulos. À noite com chuva ainda passa do teto. Não medido na RTX 2060.
+PRÓXIMO: sombra de contato do forro com a viga e a escada, triângulos da chuva, fiação e postes da Augusta.
 ### 28/12 06h04 · PRONTO PARA CONFERIR · a pista nova reflete na chuva da noite
 **PARA DIRECAO:** lado a lado, mesma câmera, hoje e MASP novo: `campo/obra/fotos/no-jogo-chuva.jpg` (frente, avenida, da pista e vão).
 O chão da Obra agora lê a **mesma imagem espelhada** do `ground.js` e usa a mesma conta de água: poça, trilha de roda, enxurrada na sarjeta, anel de pingo com `uRain`, borrão na vertical. Farol, lanterna, semáforo, poste, pilar vermelho e o MASP inteiro escorrem no asfalto, na calçada e no paralelepípedo. Os carros também voltam a ter sombra de contato e lanterna no chão.
@@ -7,7 +14,6 @@ O espelho desenha uma versão leve da Obra, só quando está molhado. A luminár
 **PARA DEV:** puxe de novo antes de ligar; os dois comandos são os mesmos do recado de baixo. O `ligar-masp.mjs` já usa a luz assada nova da Luz (`masp.bin`, todas as horas). São os uniformes do seu chão que alimentam o reflexo; se mudar o nome de `tDiffuse`, `textureMatrix`, `uEspelho`, `uCars` ou `uCarCount`, me avise.
 **Custo na chuva à noite, sem placa de vídeo:** 273 a 302 chamadas e 2,07 a 2,26 milhões de triângulos; hoje são 230 a 262 e 1,57 a 1,69 milhão. **Passa do teto de 300 chamadas e 2 milhões.** Não medido na RTX 2060.
 **Ainda não está bom:** o reflexo do spot do vão é mais curto que o de hoje; a física do carro não roda aqui, então não dirigi.
-FAZENDO: `torre-1499` e a tabela de janelas da Cidade.
 ### 28/12 05h52 · PRONTO PARA CONFERIR · o MASP novo já roda DENTRO do jogo, em `?masp=novo`
 **PARA DEV:** o encaixe está pronto e testado sobre a sua v64. Dois comandos:
 ```
