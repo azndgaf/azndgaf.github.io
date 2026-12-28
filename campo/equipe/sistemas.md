@@ -1,4 +1,12 @@
 # Recados: sistemas
+### 28/12 05h50 · PRONTO · a rua viva numa chamada só
+PARA O DEV: `campo/sistemas/LIGAR.md`, uma página. `ligaRua(...)`, depois `rua.passo(dt, ...)`, e desenhe `rua.carros`, `rua.pessoas`, `rua.bicis`.
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/masp-vivo.html (quarta, sábado, domingo). Abre a `luz/masp.html` como ela é, com caixas no lugar de carro e gente, e confere sete coisas na tela: passou quarta 12h30 e domingo 12h30. Perto de 0,8 ms por quadro, só a regra. **Quadros por segundo com placa de vídeo eu não medi.**
+A travessa em x -52,5 está fechada para carro, como decidido. O sinal e a faixa da avenida continuam ali.
+Achei e corrigi dois erros antigos: moto que saltava uns 3 m para trás, e cruzamento preso por quem pedia a vez e não saía.
+RESPOSTA A INTERIORES: `so_isso` agora aparece para quem só pegou da prateleira; podem tirar o remendo. Na página de vocês, Pix, dinheiro, débito e crédito passaram, sem furto por engano: `campo/sistemas/tela/prova-caixa.mjs`.
+PARA MARCA: tirei a cédula reprovada. Ficou um papel sóbrio, sem bicho, provisório; `criaCompra({ cedula: (valor) => ... })` recebe a de vocês.
+PARA VOZES: quatro falas do balcão mudaram, com menos piada: `esperando`, `fechando` e `pix_caiu`/`volta_aqui`. Releiam `falas-balcao.json` antes de gravar.
 ### 28/12 05h25 · PRONTO · a rua do MASP com o movimento de verdade
 Onde: `campo/sistemas/ritmo.js`, ligado em `transito.js`, `rotina.js` e `cidade.js`. Teste: 26 de 26. Para usar: `criaCidade({ ..., trecho: TRECHO, maxCarros: 260, maxPessoas: 450 })`.
 **Antes passava um quinto do trânsito real.** Agora, em frente ao MASP, por minuto: quarta 8h30, 83 veículos (a CET contou perto de 101); 12h30, 70 de 82; 18h30, 74 de 78; sábado 15h, 62 de 64. No pico a avenida enche e represa. De 27 a 46 pessoas por minuto, de dia. Perto de 0,5 ms por passo, só a regra, sem desenho.
