@@ -43,3 +43,11 @@ export function criaRua(som, { semente = 11, acaso, fora = [], volume = 1, ritmo
   // baixa antes o que pode tocar nesta hora
   const prepara = (hora = 15, dia = 3) => Promise.all(E.filter((e) => e.quando(hora, dia) > .01).flatMap((e) => e.som.filter((s) => tem.has(s)).map((s) => som.carrega(s))));
   return { quadro, prepara, est, para(){ for (const v of vivos) if (v.f) v.f.para(.3); vivos.length = 0; } }; }
+
+// chuva em cada superfície, no lugar dela: os pontos mais próximos tocam. pontos: [{ tipo: 'poca' | 'lata' | 'bueiro' | 'toldo' | 'carro', x, y, z }]
+//   const ch = criaChuva(som, pontos);  ch.quadro({ x, z }, chuva);      // chuva de 0 a 1. O fundo continua em som.ambiente (chuva-asfalto)
+const PISO = { poca: ['chuva-poca', 2.2, .8], lata: ['chuva-lata', 2.6, .8], bueiro: ['chuva-bueiro', 2, .9], toldo: ['chuva-guarda-chuva', 3, .7], carro: ['chuva-lata', 2.2, .45] };
+export function criaChuva(som, pontos = [], { max = 5, alcance = 16 } = {}){ const vivos = new Map(); let P = pontos; return { set pontos(l){ P = l; }, get tocando(){ return vivos.size; },
+  quadro(o, chuva){ const q = chuva > .08 ? P.map((p, i) => ({ p, i, d: Math.hypot(p.x - o.x, p.z - o.z) * (vivos.has(p) ? .8 : 1) })).filter((k) => k.d < alcance).sort((a, b) => a.d - b.d).slice(0, max) : [], fica = new Set(q.map((k) => k.p));
+    for (const [p, f] of vivos) if (!fica.has(p)){ f.para(.6); vivos.delete(p); } for (const { p } of q){ const [ev, ref, vol] = PISO[p.tipo] || PISO.poca, v = vol * Math.pow(Math.min(1, chuva), .8); let f = vivos.get(p); if (!f) vivos.set(p, f = som.fonte(ev, { x: p.x, y: p.y ?? .1, z: p.z, ref, alcance: alcance * 1.6, vol: 0, entra: .5, tom: .94 + .12 * ((Math.abs(p.x * 13.7 + p.z * 7.3)) % 1) })); f.poe({ vol: v }); } },
+  para(){ for (const f of vivos.values()) f.para(.3); vivos.clear(); } }; }

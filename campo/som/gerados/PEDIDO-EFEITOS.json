@@ -2,8 +2,8 @@
  "modelo": "eleven_text_to_sound_v2",
  "teto_creditos": 10000,
  "piso_do_saldo": 6200,
- "pior_caso_creditos": 7940,
- "segundos": 198.5,
+ "pior_caso_creditos": 6940,
+ "segundos": 173.5,
  "formato": "mp3_44100_192",
  "itens": [
   {
@@ -53,13 +53,6 @@
    "segundos": 3,
    "versoes": 5,
    "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Plastic car bumper dragging and scraping on asphalt, hollow rattling plastic, no metal",
-   "laco": false
-  },
-  {
-   "id": "trovao-perto",
-   "segundos": 5,
-   "versoes": 5,
-   "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Very close lightning strike, violent tearing crack followed by heavy boom and rolling thunder, outdoors",
    "laco": false
   },
   {

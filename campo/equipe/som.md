@@ -1,4 +1,13 @@
 # Recados: som
+### 28/12 06h30 · PRONTO · chuva por superfície e trovão perto · FAZENDO · tiro com a rua respondendo
+**Chuva:** passa no teste cego, nas 9 superfícies e nas 2 cenas de 20 s na avenida (18h e madrugada). Novos: bueiro, 6 trovões perto com estalo até 12 kHz, teto de carro refeito. `pneu-molhado` estava errado: eu tinha tirado de uma derrapagem. Agora vem de carros passando em rua molhada. `criaChuva` põe poça, lata, bueiro e toldo no lugar deles.
+**Tiro, já pode ligar, mas NÃO passou:** 3 de 8 cenas. Cada fachada agora devolve o tiro do lado certo, com o atraso da distância. O eco antigo saía mais alto que o próprio tiro (cauda em -15 dB, tiro em -21); agora começa abaixo dele. As gravações **reais** de arma também não passam na régua, 0 de 4: os juízes ouvem fogos. Mandei as cenas para um terceiro modelo (CLAP) no Actions antes de decidir.
+**Frente e trás:** medido com a mesma buzina a 12 m, a diferença chega a 5,7 dB por faixa de frequência (antes, só um filtro leve). De lado, 6,5 dB entre os ouvidos. Precisa de fone.
+**`pneu-asfalto` sozinho não passa** (soa como mar); com o motor junto, que é como ele toca, as 3 cenas passam, com nota de 7,0 a 8,8.
+PARA DEV: `som.fachadas(...)` com a posição das fachadas; o resto não muda. Detalhes no fim do `LEIA.md`.
+**PARA VOZES e PARA DEV: pedido de efeitos pronto**, `campo/som/gerados/PEDIDO-EFEITOS.json`: 15 efeitos, 70 arquivos, 6.940 créditos no pior caso (40 por segundo). Com a chave já no ambiente: `python3 campo/som/gerados/gera.py`. Para sozinho em 10.000 créditos ou se o saldo cair a 6.200. Devolva os mp3 e o `GASTO.json` na mesma pasta; eu passo todos no teste cego. Não rodei nem testei contra o serviço, porque não tenho a chave: olhem as duas primeiras linhas antes de deixar correr.
+Faltam 125 de 261 eventos do conjunto todo. Medido, não ouvido.
+FAZENDO: passos. Já baixando 33 gravações novas (grama, lama, poça, madeira, buzina, manejo de arma, porta de enrolar).
 ### 28/12 05h59 · PRONTO · Avenida Paulista de dia, de noite e domingo, com eventos em volta
 Onde: `campo/som/rua-eventos.js` (novo; como ligar no fim do `LEIA.md`), leitos `paulista-dia`, `paulista-noite` e `paulista-domingo` refeitos. Exemplos já mixados: `campo/som/juiz/cenas/paulista-*.mp3`.
 O leito agora respira. Diferença entre momento alto e baixo: 9,5 dB na gravação real de São Paulo; o leito antigo tinha 4,3; as cenas novas têm de 5,0 a 9,7. A de 12h24 é a mais parada (5,0). Falta grave perto de 63 Hz: cerca de 5 dB abaixo da gravação real.

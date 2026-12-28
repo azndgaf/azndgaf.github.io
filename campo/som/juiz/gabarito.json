@@ -239,15 +239,19 @@
 },
 "pneu-molhado": {
 "certo": [
-"Tire squeal",
-"Skidding",
-"Car passing by",
-"Car"
+"Vehicle",
+"Car",
+"Traffic noise, roadway noise",
+"Rain on surface",
+"Car passing by"
 ],
 "neutro": [
-"Vehicle",
-"Motor vehicle (road)"
-]
+"Rain",
+"Motor vehicle (road)",
+"Skidding",
+"Raindrop"
+],
+"min": 0.05
 },
 "pneu-areia": {
 "certo": [
@@ -1199,5 +1203,74 @@
 ],
 "min": 0.05,
 "por_que": "fogos e rojão são neutros: as gravações profissionais de arma, cruas, recebem Fireworks de até 0,33 e Gunshot de no máximo 0,11 dos mesmos juízes"
+},
+"chuva-bueiro": {
+"certo": [
+"Rain",
+"Raindrop",
+"Water",
+"Drip",
+"Rain on surface",
+"Stream",
+"Gurgling",
+"Trickle, dribble"
+],
+"neutro": [
+"Liquid"
+]
+},
+"chuva-teto-carro": {
+"certo": [
+"Rain",
+"Rain on surface",
+"Raindrop"
+],
+"neutro": [
+"Vehicle",
+"Car",
+"Thunderstorm"
+]
+},
+"cena:chuva": {
+"certo": [
+"Rain",
+"Rain on surface",
+"Raindrop",
+"Thunderstorm"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Truck",
+"Car passing by",
+"Motorcycle",
+"Engine",
+"Siren",
+"Emergency vehicle",
+"Police car (siren)",
+"Ambulance (siren)",
+"Fire engine, fire truck (siren)",
+"Bird",
+"Bird vocalization, bird call, bird song",
+"Chirp, tweet",
+"Aircraft",
+"Fixed-wing aircraft, airplane",
+"Speech",
+"Jackhammer",
+"Accelerating, revving, vroom",
+"Rain",
+"Rain on surface",
+"Raindrop",
+"Toot",
+"Train",
+"Rail transport",
+"Railroad car, train wagon",
+"Subway, metro, underground",
+"Vehicle",
+"Car",
+"Traffic noise, roadway noise",
+"Thunder"
+],
+"min": 0.1
 }
 }

@@ -45,7 +45,12 @@ def monta(L,parado=False):  # como o som chega ao ouvido: laço rodando 10 s; so
         x=le(os.path.join(SOM,L[0]['arquivo']));a,b=int(L[0]['ini']*SR),int(L[0]['fim']*SR);y=x[a:b]
         if L[0]['tipo']=='motor' and not parado:  # motor nunca fica num giro cravado: o som.js acelera e solta o laço; aqui, 10% para cima e para baixo
             t=np.arange(n)/SR;q=np.cumsum(1+.1*np.sin(2*np.pi*t/4.6)+.03*np.sin(2*np.pi*t/1.7))%(len(y)-1);k=q.astype(int);return (y[k]+(y[k+1]-y[k])*(q-k)).astype(np.float32)
-        return np.tile(y,-(-n//len(y)))[:n]
+        y=np.tile(y,-(-n//len(y)))[:n]
+        if (L[0].get('evento') or '') in('pneu-asfalto','pneu-molhado'):  # ouvido da calçada, os carros passam: 8 a 16 m/s, a 4 a 8 m, um a cada 1,2 a 4,6 s
+            g=np.zeros(n);t0=.8;r=np.random.default_rng(4);t=np.arange(n)/SR
+            while t0<10:v,d=r.uniform(8,16),r.uniform(4,8);g=np.maximum(g,4/np.sqrt(d*d+(v*(t-t0))**2));t0+=r.uniform(1.2,4.6)
+            y=(y*g).astype(np.float32)
+        return y
     y=np.zeros(n+SR*3,np.float32);passo={'passo':.56,'capsula':1.1,'luta':1.3}.get(L[0]['tipo'],None);t=.25;i=0;X=[le(os.path.join(SOM,a['arquivo'])) for a in L]
     while t<9.2:
         x=X[i%len(X)];k=int(t*SR);y[k:k+len(x)]+=x[:len(y)-k]*rng.uniform(.75,1);i+=1;t+=(passo or max(1.6,len(x)/SR+.5))*rng.uniform(.95,1.06)

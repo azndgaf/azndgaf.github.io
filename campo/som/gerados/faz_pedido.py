@@ -7,7 +7,6 @@ P=[('turbo-alivio',1.5,5,'Turbocharger blow-off valve release on a small turbo p
 ('ambulancia',8,4,'Ambulance electronic siren, slow wail rising and falling, recorded on a city street from ten metres, slight street reflection',True),
 ('radio-chiado',2.5,5,'Police two-way radio squelch: click, burst of static, short beep and click off. No words'),
 ('parachoque-raspa',3,5,'Plastic car bumper dragging and scraping on asphalt, hollow rattling plastic, no metal'),
-('trovao-perto',5,5,'Very close lightning strike, violent tearing crack followed by heavy boom and rolling thunder, outdoors'),
 ('porta-enrolar',4,5,'Metal roll-up shop shutter being pulled down fast and slamming on the pavement, loud rattling slats, city street'),
 ('semaforo-pedestre',3,4,'Audible pedestrian crossing signal for the blind, small street speaker, regular short electronic ticking tones, outdoors'),
 ('buzina-popular',1,5,'Single short honk of a cheap small hatchback car horn, thin nasal single tone, on a street'),

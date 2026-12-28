@@ -204,7 +204,7 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `pneu/pneu-asfalto.mp3` | [car passing by.wav](https://freesound.org/s/441881/) (441881); [Car passing by.wav](https://freesound.org/s/343424/) (343424); [Single Car Passing By - City and Nature Ambience](https://freesound.org/s/877215/) (877215) | brunobegot; dankri2; tonu.muzic | Freesound |
 | `pneu/pneu-canto.mp3` | [Screeching Tires #1](https://bigsoundbank.com/detail-2368.html) (2368); [Screeching Tires #2](https://bigsoundbank.com/detail-2369.html) (2369); [Screeching Tires #3](https://bigsoundbank.com/detail-2370.html) (2370) | Joseph Sardin | BigSoundBank |
 | `pneu/pneu-chiado.mp3` | [Tire squeal](https://bigsoundbank.com/detail-0500.html) (500) | Joseph Sardin | BigSoundBank |
-| `pneu/pneu-molhado.mp3` | [AE0090 Volvo 740 GLE handbrake turn 01.flac](https://freesound.org/s/76804/) (76804); [AE0092 Volvo 740 GLE handbrake turn 03.flac](https://freesound.org/s/76806/) (76806) | audible-edge | Freesound |
+| `pneu/pneu-molhado.mp3` | [Cars passing in a rainy street.WAV](https://freesound.org/s/399822/) (399822); [cars passing close by wet road.WAV](https://freesound.org/s/174820/) (174820); [Cars and trucks passing by on a wet road](https://freesound.org/s/648786/) (648786) | BonnyOrbit; goose278; klau78 | Freesound |
 | `pneu/pneu-pedra.mp3` | [tire_rolling_1.wav](https://freesound.org/s/390798/) (390798) | mhad | Freesound |
 | `pneu/pneu-travada.mp3` | [AE0090 Volvo 740 GLE handbrake turn 01.flac](https://freesound.org/s/76804/) (76804); [AE0092 Volvo 740 GLE handbrake turn 03.flac](https://freesound.org/s/76806/) (76806); [AE0091 Volvo 740 GLE handbrake turn 02.flac](https://freesound.org/s/76805/) (76805) | audible-edge | Freesound |
 | `batida/bate-concreto-1.flac` | [Metal barrier: Closure #1](https://bigsoundbank.com/detail-2358.html) (2358); [breaking_concrete](https://freesound.org/s/755522/) (755522); [Scrap metal dropping / crashing](https://freesound.org/s/587443/) (587443) | Joseph Sardin; zatar; SamsterBirdies | BigSoundBank, Freesound |
@@ -424,19 +424,26 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `passo/passo-poca-9.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
 | `passo/pulo-concreto.flac` | [Jumping on Concrete #2](https://bigsoundbank.com/detail-1836.html) (1836) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-asfalto.mp3` | [Summer Rain on Terrace](https://bigsoundbank.com/detail-1019.html) (1019) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-bueiro.mp3` | [city after rain wet traffic cars buses drippy sewer drain trickle and neighbour activity M](https://freesound.org/s/455679/) (455679) | kyles | Freesound |
 | `chuva/chuva-forte-teto.mp3` | [Big rain on car roof](https://bigsoundbank.com/detail-1294.html) (1294) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-gotas.mp3` | [Rain on concrete](https://bigsoundbank.com/detail-1289.html) (1289) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-guarda-chuva.mp3` | [Rain Under an Umbrella](https://bigsoundbank.com/detail-2679.html) (2679) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-lata.mp3` | [Rain on wheelbarrow](https://bigsoundbank.com/detail-1291.html) (1291) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-parabrisa.mp3` | [Rain on car windshield](https://bigsoundbank.com/detail-1295.html) (1295) | Joseph Sardin | BigSoundBank |
 | `chuva/chuva-poca.mp3` | [Rain on Puddle](https://bigsoundbank.com/detail-1290.html) (1290) | Joseph Sardin | BigSoundBank |
-| `chuva/chuva-teto-carro.mp3` | [Rain on car roof](https://bigsoundbank.com/detail-1293.html) (1293) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-teto-carro.mp3` | [Big rain on car roof](https://bigsoundbank.com/detail-1294.html) (1294) | Joseph Sardin | BigSoundBank |
 | `trovao/trovao-1.mp3` | [Thunder #2](https://bigsoundbank.com/detail-3113.html) (3113) | Joseph Sardin | BigSoundBank |
 | `trovao/trovao-2.mp3` | [Thunder #1](https://bigsoundbank.com/detail-2718.html) (2718) | Joseph Sardin | BigSoundBank |
 | `trovao/trovao-3.mp3` | [Thunder #3](https://bigsoundbank.com/detail-3114.html) (3114) | Joseph Sardin | BigSoundBank |
 | `trovao/trovao-4.mp3` | [Thunder #4](https://bigsoundbank.com/detail-3115.html) (3115) | Joseph Sardin | BigSoundBank |
 | `trovao/trovao-5.mp3` | [Thunder #6](https://bigsoundbank.com/detail-3179.html) (3179) | Joseph Sardin | BigSoundBank |
 | `trovao/trovao-6.mp3` | [Thunder #7](https://bigsoundbank.com/detail-3180.html) (3180) | Joseph Sardin | BigSoundBank |
+| `trovao/trovao-perto-1.mp3` | [Thunderclap](https://freesound.org/s/534023/) (534023) | Fission9 | Freesound |
+| `trovao/trovao-perto-2.mp3` | [thunder crack.wav](https://freesound.org/s/347853/) (347853) | cognito perceptu | Freesound |
+| `trovao/trovao-perto-3.mp3` | [peal of thunder close](https://freesound.org/s/243778/) (243778) | bastipictures | Freesound |
+| `trovao/trovao-perto-4.mp3` | [Lightning Strike.mp3](https://freesound.org/s/523905/) (523905) | fattirewhitey | Freesound |
+| `trovao/trovao-perto-5.mp3` | [Thunder Clap And Rumble #1](https://freesound.org/s/397952/) (397952) | Kinoton | Freesound |
+| `trovao/trovao-perto-6.mp3` | [Thunderstorm lightning strike](https://freesound.org/s/243614/) (243614) | foad | Freesound |
 | `sirene/apito-guarda-1.flac` | [São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil](https://freesound.org/s/640629/) (640629) | tferrino | Freesound |
 | `sirene/sirene-ambulancia.mp3` | [Whelen Yelp.wav](https://freesound.org/s/157866/) (157866) | Jefflix | Freesound |
 | `sirene/sirene-curta.mp3` | [Whelen Yelp.wav](https://freesound.org/s/157866/) (157866) | Jefflix | Freesound |

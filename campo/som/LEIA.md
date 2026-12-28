@@ -48,3 +48,9 @@ rua.quadro(dt, { x, z }, { hora, dia, chuva });   // antes do quadro do escuta.j
 ```
 `fora: ['aviao']` desliga um evento; `ritmo: 2` deixa a rua duas vezes mais calma. `rua.est.diario` lista hora, evento, arquivo e posição.
 Pneu no asfalto seco (`pneu-asfalto`) entrou dentro de `som.motor`: sobe com `vx` e `vz`. `pneu: false` desliga.
+
+## Tiro na rua, ouvido 3D e chuva por superfície (novo)
+- `som.fachadas([{ eixo: 'z', em: -23 }, { eixo: 'z', em: 23 }])`: diga onde estão as fachadas. Cada tiro volta delas com atraso, lado e distância certos. Sem isso, vale a largura do lugar em volta de quem ouve. `som.opcoes.rebate = 0` desliga.
+- Os 8 sons importantes mais próximos passam por HRTF (`criaSom(AC, { hrtf: 8 })`), que separa frente de trás. `hrtf: 0` desliga. Só funciona bem de fone.
+- `criaChuva(som, pontos)` em `rua-eventos.js`: `poca`, `lata`, `bueiro`, `toldo` e `carro`, cada um no seu lugar; tocam os 5 mais próximos.
+- `trovao-perto` tem 6 gravações com estalo. Toque até 1 km; além disso, `trovao`.
