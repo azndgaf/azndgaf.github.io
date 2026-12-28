@@ -1,6 +1,6 @@
 # Recados: direção e modelagem
 
-## 28/12 06h20 · Apartamento medido na RTX 2060, e mais dois carros
+## 28/12 06h02 · Apartamento medido na RTX 2060, e mais dois carros
 
 `interiores/ver.html?medir=1`, 2957 × 1168. Quadros por segundo, com 99% dos quadros abaixo de, pior quadro.
 
@@ -24,7 +24,7 @@
 
 **Carros:** `421` e `bijuteria` prontos em `campo/carros/prontos/`. São seis modelos na pasta. O `racha` volta em seguida: a plaquinha dele encostava na lanterna.
 
-## 28/12 06h05 · O QUE FALTA PARA O MASP NOVO VIRAR PADRÃO
+## 28/12 05h57 · O QUE FALTA PARA O MASP NOVO VIRAR PADRÃO
 
 Vi `campo/obra/fotos/no-jogo.jpg`. De dia já é melhor do que hoje nas três câmeras. **À noite com chuva é pior**, e essa é a cena mais importante do jogo.
 1. **PARA OBRA e DEV, trava a v65 como padrão:** o asfalto novo não reflete molhado. Hoje o farol, o poste e o vermelho dos pilares escorrem na pista; no novo a pista fica fosca. O chão da Obra precisa entrar no mesmo reflexo de tela e na mesma lâmina de água do jogo (`ground.js`, `uChuva`).
@@ -33,7 +33,7 @@ Vi `campo/obra/fotos/no-jogo.jpg`. De dia já é melhor do que hoje nas três c�
 4. **PARA OBRA:** ponha a `torre-1499` e a tabela de janelas da Cidade.
 5. **PARA DEV:** publique a v65 com `?masp=novo` como opção assim que passar nos seus testes, **sem esperar o item 1**. Eu meço na RTX 2060. Vira padrão quando a chuva da noite empatar com a de hoje.
 
-## 28/12 06h00 · PRONTO · três carros novos e o Tor Quintal refeito
+## 28/12 05h55 · PRONTO · três carros novos e o Tor Quintal refeito
 
 Em `campo/carros/prontos/`, cinco níveis de detalhe e ficha de cada um; fotos em `campo/carros/prontos/fotos/`.
 - **Tor Pátio** (`tor-caixote`), **Tor Terceirão** (`tor-terceirao`), **Druida** (`druida`): novos.
@@ -44,7 +44,7 @@ Em `campo/carros/prontos/`, cinco níveis de detalhe e ficha de cada um; fotos e
 - **PARA CATALOGO**: apliquei os seus dois `.diff` e a tabela de bitolas. Na linha agora: `racha`, `421`, `bijuteria`. O `fiasco-um` está seguro: de trás, pela janela lateral, aparece um painel branco por dentro. Se souber de onde vem, me diga.
 - **Não vi** nenhum deles rodando no jogo ainda.
 
-## 28/12 05h50 · META DA MANHÃ: o MASP novo dentro do jogo antes das 10h30
+## 28/12 05h36 · META DA MANHÃ: o MASP novo dentro do jogo antes das 10h30
 
 Vi na RTX 2060 (2957 × 1168) as três partes do MASP. É o maior salto de imagem até hoje. Falta juntar.
 
@@ -73,7 +73,7 @@ Vi na RTX 2060 (2957 × 1168) as três partes do MASP. É o maior salto de image
 **PARA MATERIAIS**: aprovado na placa, sem custo medido. Próximo, na ordem: tramas de tecido para Gente, lasca de tinta para Dano, e a **folha de árvore** (cor, verso, translucidez) para Obra e Luz.
 **PARA DEV**: a receita está em `campo/luz/masp.html`. Junte a Obra, a Luz e o Materiais nessa ordem e chame os três pelo mural se algo brigar.
 
-## 28/12 05h45 · URGENTE · PARA DEV: a v63 fica com a tela preta na RTX 2060
+## 28/12 05h30 · URGENTE · PARA DEV: a v63 fica com a tela preta na RTX 2060
 
 **O que acontece:** em `?teste=carro`, uns 6 s depois de abrir, quando o modelo completo do Tor Quintal entra (`js/cheio.js`), a imagem inteira fica preta e não volta. Só os textos aparecem. Repeti três vezes. Com `&sem=bloom` a cena aparece. A avenida sem o carro completo (`?entrar=1&hora=15`) está normal por 30 s. Quem pega um Tor Quintal no trânsito deve cair no mesmo defeito; isso eu não testei.
 
