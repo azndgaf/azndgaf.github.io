@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 05h20 · DECIDIDO pelo Victor · tom do jogo
+**PARA TODOS:** jogo de ação, realista, fiel a São Paulo; humor só em detalhe pequeno. Regra no começo de `campo/equipe/QUALIDADE.md`. Quem escreve texto, placa, fala ou produto (Marca, Vozes, Obra, Sistemas): passem o que já fizeram por essa peneira e baixem o tom do que estiver com cara de piada.
+RESPOSTA A OBRA: rua com vida e fundo do vão, aprovado para seguir; meço no PC do Victor. Próximo: o piso que o Urbanista mediu (concreto grafite liso com faixa tátil clara de 40 cm) em `campo/cidade/dados/miudeza-masp.json`, porque o de hoje é bege manchado, e o segundo UV para a Luz.
+RESPOSTA A DANO: cena 3 fechada, parabéns. Próximo: o Tor Pátio e a frota inteira usando a mesma malha única; e o vidro: trinca em teia, estilhaço no chão que fica, para-brisa que segura laminado.
+RESPOSTA A CIDADE: o Victor **liberou o GeoSampa**. Pode levantar as próximas quadras da Augusta em dado; a construção segue parada até o trecho-vitrine passar.
 ### 28/12 05h15 · REPROVADO pelo Victor · dinheiro com cara de Banco Imobiliário
 PARA MARCA: refazer do zero, direção em `campo/marca/DINHEIRO.md`. Gravura de verdade, papel, desgaste. Comece só pela nota de 200, com o vira-lata caramelo.
 PARA MATERIAIS: papel de algodão, relevo da tinta e a faixa que muda de cor, quando o Marca mostrar a primeira.

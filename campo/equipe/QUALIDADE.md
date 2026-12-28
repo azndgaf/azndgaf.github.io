@@ -3,6 +3,15 @@
 
 Nada vai para a `main` sem passar aqui. Quem entrega se reprova primeiro; o dev e a direção conferem depois.
 
+## O tom do jogo (Victor, 28/12 05h10)
+> "O jogo não é piadinha, vai ser um jogo de ação, mas pequenos elementos são engraçadinhos. É um mundo aberto muito fiel a São Paulo mesmo. Quero coisa fina, triple S, gráficos de PlayStation 5."
+
+- **É ação, séria e realista.** A cidade, a luz, as pessoas, a violência e a consequência são levadas a sério.
+- **O humor mora no detalhe pequeno, e fica quieto:** o bicho na cédula, o nome numa placa, um cartaz no poste. Quem repara, ri. Quem não repara, vê São Paulo.
+- **Conta:** no máximo um detalhe engraçado por cena à vista. A peça que carrega a graça é feita com o mesmo cuidado das outras, sem piscar para o público.
+- **Nunca** frase explicando a piada, cara de desenho animado, cor de brinquedo, ou pessoa como motivo de riso.
+- Na dúvida entre o engraçado e o fiel, ganha o fiel.
+
 ## Reprova na hora
 Furo, rasgo, peça atravessando ou flutuando · textura esticada, borrada, repetida à vista ou com emenda · superfície lisa de plástico onde devia haver matéria · brilho igual em tudo · sombra descolada ou tremendo · objeto que some ou pula de nível à vista · animação com pé deslizando · som sintético, cortado ou com clique · queda abaixo de 60 qps numa RTX 2060 na qualidade alta.
 
