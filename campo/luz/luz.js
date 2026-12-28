@@ -23,7 +23,7 @@ vec3 sunLight(vec3 N){ return uSunCol*max(dot(N, uSunDir), 0.); }
 float sunShadow(vec3 w, vec3 N){ if(uSunDir.y < -.02) return 1.; return sombraSol(w, N)*nuvemSombra(w); }
 float sunShadow(vec3 w){ return sunShadow(w, uSunDir*.8); }
 vec3 lampLight(vec3 P, vec3 N){ return luzes(P, N, 1.); }
-vec3 lampGlow(vec3 P){ return luzes(P, vec3(0., 1., 0.), 0.); }
+vec3 lampGlow(vec3 P){ return luzesNoAr(P); }
 vec3 parkLight(vec3 P){ return vec3(0.); }          // os postes do parque agora são luzes da grade
 vec3 vitrineLight(vec3 P, vec3 N){ float lado = P.z > 0. ? 1. : -1., az = abs(P.z); if(az < 13.5 || az > 40. || P.y > 9. || uLampOn < .02) return vec3(0.);
   float d = max(23. - az, 0.); return vec3(1., .8, .55)*(loja(P.x, lado)*uLampOn*(1./(1. + d*d*.09))*(.35 + .65*max(dot(N, vec3(0., 0., lado)), 0.))*exp(-max(P.y - 3., 0.)*.5)); }

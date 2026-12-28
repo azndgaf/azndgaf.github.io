@@ -15,15 +15,20 @@ vec3 umaLuz(int id, vec3 P, vec3 N, float usaN){
   vec4 b = lz(id*3 + 1, uGl.x), c = lz(id*3 + 2, uGl.x); vec3 l = d*inversesqrt(d2 + 1e-4); float j = d2/(a.w*a.w), ate = (1. - j)*(1. - j)/(d2 + b.w);
   float lg = length(c.xyz); if(lg > .001) ate *= smoothstep(c.w, c.w + lg, dot(-l, c.xyz/lg));
   ate *= mix(1., max(dot(N, l), 0.), usaN);
+  if(ate*max(b.r, max(b.g, b.b)) < .006) return vec3(0.);
   if(id < ${NF}){          // parede entre a luz e o ponto
     float dh = length(d.xz), an = (atan(-d.z, -d.x)*.15915494 + 1.)*${DIRS}. - .5; int i0 = int(floor(an)) & ${DIRS - 1}, i1 = (i0 + 1) & ${DIRS - 1}; float f = fract(an);
     float p0 = lz(id*16 + (i0 >> 2), uGl.y)[i0 & 3], p1 = lz(id*16 + (i1 >> 2), uGl.y)[i1 & 3]; ate *= mix(smoothstep(p0 + .9, p0 - .1, dh), smoothstep(p1 + .9, p1 - .1, dh), f); }
   return b.rgb*ate; }
 vec3 luzes(vec3 P, vec3 N, float usaN){
-  vec2 q = (P.xz - uG.xy)/${CASA}.; if(uNoiteOn < .004 || q.x < 0. || q.y < 0. || q.x >= uG.z || q.y >= uG.w) return vec3(0.);
+  vec2 q = (P.xz - uG.xy)/${CASA}.; if(uNoiteOn < .004 || P.y > 45. || q.x < 0. || q.y < 0. || q.x >= uG.z || q.y >= uG.w) return vec3(0.);
   int base = (int(q.y)*int(uG.z) + int(q.x))*${TX}; vec3 s = vec3(0.);
   for(int k = 0; k < ${SF / 4}; k++){ vec4 v = lz(base + k, 0.); for(int e = 0; e < 4; e++){ if(v[e] < 0.) break; s += umaLuz(int(v[e]), P, N, usaN); } if(v.w < 0.) break; }
   for(int k = ${SF / 4}; k < ${TX}; k++){ vec4 v = lz(base + k, 0.); for(int e = 0; e < 4; e++){ if(v[e] < 0.) break; s += umaLuz(int(v[e]), P, N, usaN); } if(v.w < 0.) break; }
+  return s*uNoiteOn; }
+// versão barata para chuva, vapor e respingo (milhares de pontos): só as quatro luzes mais fortes da casa, sem parede e sem normal
+vec3 luzesNoAr(vec3 P){ vec2 q = (P.xz - uG.xy)/${CASA}.; if(uNoiteOn < .004 || P.y > 26. || q.x < 0. || q.y < 0. || q.x >= uG.z || q.y >= uG.w) return vec3(0.);
+  vec4 v = lz((int(q.y)*int(uG.z) + int(q.x))*${TX}, 0.); vec3 s = vec3(0.); for(int e = 0; e < 4; e++){ if(v[e] < 0.) break; int i = int(v[e])*3; vec4 a = lz(i, uGl.x); vec3 d = a.xyz - P; float d2 = dot(d, d), j = d2/(a.w*a.w); if(j >= 1.) continue; vec4 b = lz(i + 1, uGl.x); s += b.rgb*(1. - j)*(1. - j)/(d2 + b.w)*smoothstep(-.05, .65, d.y*inversesqrt(d2 + 1e-4)); }
   return s*uNoiteOn; }
 // brilho das vitrines por metro de calçada, lido e emendado
 float loja(float x, float lado){ float u = clamp(x + 350., 0., 1398.); int i = int(u), o = lado > 0. ? 1400 : 0; float a = lz((o + i) >> 2, uGl.z)[(o + i) & 3], b = lz((o + i + 1) >> 2, uGl.z)[(o + i + 1) & 3]; return mix(a, b, fract(u)); }

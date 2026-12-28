@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // as fotos, os carros e as pessoas vêm da versão publicada; só o código da luz vem desta pasta. ?base= troca o endereço (teste sem internet)
-window.__AQUI = new URL('.', location.href).href; { const q = new URLSearchParams(location.search), b = document.createElement('base'); b.href = q.get('base') || 'https://azndgaf.github.io/paulista/'; document.head.append(b); const I = window.Image; window.Image = function(w, a){ const i = new I(w, a); i.crossOrigin = 'anonymous'; return i; }; window.Image.prototype = I.prototype; if (q.get('entrar') === null){ q.set('entrar', '1'); if (!q.get('modo')) q.set('modo', 'sol'); if (!q.get('hora')) q.set('hora', '17:40'); q.set('auto', '0'); q.set('q', 'ultra'); q.set('res', '100'); history.replaceState(null, '', location.pathname + '?' + q); } }
+window.__AQUI = new URL('.', location.href).href; { const q = new URLSearchParams(location.search), b = document.createElement('base'); b.href = q.get('base') || 'https://azndgaf.github.io/paulista/'; document.head.append(b); const I = window.Image; window.Image = function(w, a){ const i = new I(w, a); i.crossOrigin = 'anonymous'; return i; }; window.Image.prototype = I.prototype; if (q.get('entrar') === null){ q.set('entrar', '1'); if (!q.get('modo')) q.set('modo', 'sol'); if (!q.get('hora')) q.set('hora', '17:40'); q.set('auto', '0'); q.set('q', 'ultra'); q.set('res', '100'); history.replaceState(null, '', location.origin + location.pathname + '?' + q); } }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luz · Cr1me Hed1ondo</title>
