@@ -29,12 +29,12 @@ const LUZES = /* glsl */`
 export function foto(nome, o = {}) {
   const [m, rl] = FOTOS[nome] || [1, 1], base = 'fonte/' + nome, M = new THREE.MeshPhysicalMaterial({ roughness: 1, metalness: o.metal || 0, clearcoat: o.verniz || 0, clearcoatRoughness: .22, side: o.lado ?? THREE.FrontSide, envMapIntensity: o.env ?? 1 });
   const T = (s, c) => tex(base + '_' + s + '.webp', { cor: c }), u = { tC: { value: T('cor', true) }, tN: { value: T('normal') }, tD: { value: T('dados') }, uM: { value: 1 / (m * (o.escala || 1)) }, uRl: { value: (o.relevo ?? 1) * rl }, uTin: { value: o.tinta || L(1, 1, 1) }, uMis: { value: o.mistura ?? 0 }, uClaro: { value: o.claro || .5 }, uRug: { value: o.rug ?? 1 }, uSujo: { value: o.sujo ?? .5 }, uExp: { value: o.exposto ?? .3 }, uChao: { value: o.chao ?? 0 }, uMolha: agua.uChuva, uChuva: agua.uChuva, uTempo: agua.uTempo, ...(o.derrame || {}) };
-  if (o.parede) { u.tPar = { value: o.parede }; M.defines.PAREDE = ''; } if (o.derrame) M.defines.DERRAME = ''; if (o.dentro) M.defines.DENTRO = ''; if (o.descasca) { M.defines.DESCASCA = ''; u.uFundo = { value: o.descasca }; }
+  if (o.parede) { u.tPar = { value: o.parede }; M.defines.PAREDE = ''; } if (o.derrame) M.defines.DERRAME = ''; if (o.dentro) M.defines.DENTRO = ''; if (o.descasca) { M.defines.DESCASCA = ''; u.uFundo = { value: o.descasca }; u.tRu = { value: tex('tex/ruido.webp') }; u.uVaza = { value: Array.from({ length: 8 }, (_, i) => new THREE.Vector4(...((o.vaza || [])[i] || [0, 0, 0, 0]))) }; }
   if (o.reflexo) { M.defines.REFLEXO = ''; Object.assign(u, o.reflexo); } if (o.piso) M.defines.PISO = '';
   M.userData.u = u; M.onBeforeCompile = (s) => { Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aux; varying vec3 vP, vNl; varying vec4 vA;\n#ifdef REFLEXO\nuniform mat4 uRefM; varying vec4 vRef;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position; vNl=normal; vA=aux;\n#ifdef REFLEXO\nvRef=uRefM*modelMatrix*vec4(position,1.);\n#endif');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + GERAL + /* glsl */`
-      uniform sampler2D tC, tN, tD, tPar; uniform float uM, uRl, uMis, uClaro, uRug, uSujo, uExp, uChao; uniform vec3 uTin, uFundo; vec3 fW, fD; vec2 fa, fb, fc; float fMol, fAO, fPoca;
+      uniform sampler2D tC, tN, tD, tPar; uniform float uM, uRl, uMis, uClaro, uRug, uSujo, uExp, uChao; uniform vec3 uTin, uFundo; vec3 fW, fD; vec2 fa, fb, fc; float fMol, fAO, fPoca, fPele=0.; vec2 gPele=vec2(0.); uniform sampler2D tRu; uniform vec4 uVaza[8];
       #ifdef REFLEXO
       uniform sampler2D tRef; varying vec4 vRef;
       #endif
@@ -48,7 +48,19 @@ export function foto(nome, o = {}) {
         #endif
         vec3 f0=S3(tC); fD=S3(tD); float lum=dot(f0,vec3(.3,.6,.1)); vec3 tin=uTin*clamp(lum/uClaro,0.,2.2); vec3 cor=mix(f0*uTin,tin,uMis); cor*=.92+.16*fract(vA.y*13.7); fAO=mix(1.,fD.b,.9)*vA.z;
         #ifdef DESCASCA
-          { float d=smoothstep(.71,.735,fA(vP.xy*2.3+4.)+.22*(fA(vP.xy*19.)-.5)+vA.w*.35); cor=mix(cor,uFundo*(.75+.5*lum/uClaro),d); }
+          { // causa: água que sobe do chão e água que vaza de peitoril e cornija. Sem causa, a tinta fica.
+            vec2 q=vP.xy; float r0=textureLod(tRu,q*.13+.2,3.).r, cau=smoothstep(1.05+.9*(r0-.5),.10,q.y)*.95; for(int i=0;i<8;i++){ vec4 v=uVaza[i]; if(v.w<=0.) continue; float dy=(v.y-q.y)/(v.w*(.45+1.1*textureLod(tRu,vec2(q.x*.35,.2+float(i)*.17),2.).r)); float dx=max(max(v.x-q.x,q.x-v.z),0.); cau=max(cau,step(0.,dy)*exp(-dy*1.5)*exp(-dx*dx/.006)); }
+            #define PEL(p) (textureLod(tRu,(p)*.47+.31,1.6).r*.62+textureLod(tRu,(p)*1.9+.7,1.).r*.26+texture2D(tRu,(p)*2.7).g*.05)
+            float h=PEL(q), k=h+cau*.46, px=length(fwidth(q)), z=max(.004,px*1.4); fPele=smoothstep(.985,.985+z,k); float cru=smoothstep(1.070,1.070+z,k+.05*(texture2D(tRu,q*1.3).r-.5));
+            float um=clamp(cau*1.25-.15,0.,1.)*smoothstep(.25,.75,r0*.5+h*.6); cor*=1.-.30*um; cor=mix(cor,cor*vec3(1.05,.98,.86),um); // mancha de umidade em volta, amarelada na beira
+            float sal=smoothstep(.55,.9,cau)*smoothstep(.70,.95,texture2D(tRu,q*.9+.4).r)*(1.-fPele); cor=mix(cor,vec3(.55,.52,.46),sal*.35);
+            vec3 velha=uFundo*vec3(.62,.86,.80)*(.80+.4*texture2D(tRu,q*2.2).g)*mix(1.,lum/uClaro,.5), massa=uFundo*vec3(.80,.76,.70)*(.62+.6*texture2D(tRu,q*3.1).g)*mix(1.,lum/uClaro,.9);
+            vec3 por=mix(velha,massa,cru); por*=1.-.35*um; // demão antiga primeiro, massa no meio
+            float bei=smoothstep(.940,.985,k)*(1.-fPele)*(1.-smoothstep(.002,.010,px)); cor=mix(cor,cor*1.28+.02,bei*.8); // película seca que levantou pega luz
+            float som=fPele*(1.-smoothstep(.985,1.012,k))*(1.-smoothstep(.003,.014,px)); por*=1.-.62*som; cor=mix(cor,por,fPele);
+            // trinca de contração em volta do que vai cair
+            float tri=smoothstep(.90,.95,k)*(1.-fPele)*smoothstep(.055,.0,abs(texture2D(tRu,q*1.1+.13).r-.5))*(1.-smoothstep(.0015,.006,px)); cor*=1.-.45*tri;
+            float e=max(.0022,px); vec2 g=vec2(PEL(q+vec2(e,0.)),PEL(q+vec2(0.,e)))-h; float de=smoothstep(.945,.985,k)*(1.-smoothstep(.985,1.004,k)); gPele=g/e*(.030*de+.020*exp(-pow((k-1.070)/.012,2.)))*(1.-smoothstep(.003,.012,px)); }
         #endif
         vec3 nl=normalize(vNl); float cima=smoothstep(.5,.9,nl.y);
         #ifdef PAREDE
@@ -68,8 +80,8 @@ export function foto(nome, o = {}) {
           fMol=0.;
         #endif
         cor*=mix(1.,mix(.86,.52,smoothstep(.2,.8,fD.r)),fMol); diffuseColor.rgb=cor;`)
-      .replace('#include <roughnessmap_fragment>', `float roughnessFactor=clamp(fD.r*uRug+uSujo*.10*cima,.04,1.); roughnessFactor=mix(roughnessFactor,mix(.30,.22,cima),fMol*.85); roughnessFactor=mix(roughnessFactor,.045,fPoca);`)
-      .replace('#include <normal_fragment_maps>', `{ vec3 q=vec3(0.); if(fW.x>.01){ vec2 g=G2(fa); q+=vec3(0.,g.y,g.x)*fW.x; } if(fW.y>.01){ vec2 g=G2(fb); q+=vec3(g.x,0.,g.y)*fW.y; } if(fW.z>.01){ vec2 g=G2(fc); q+=vec3(g.x,g.y,0.)*fW.z; } q*=uRl*(1.-.45*fMol)*(1.-.97*fPoca);
+      .replace('#include <roughnessmap_fragment>', `float roughnessFactor=clamp(fD.r*uRug+uSujo*.10*cima,.04,1.); roughnessFactor=mix(roughnessFactor,mix(.30,.22,cima),fMol*.85); roughnessFactor=mix(roughnessFactor,.95,fPele*(1.-fMol)); roughnessFactor=mix(roughnessFactor,.045,fPoca);`)
+      .replace('#include <normal_fragment_maps>', `{ vec3 q=vec3(0.); if(fW.x>.01){ vec2 g=G2(fa); q+=vec3(0.,g.y,g.x)*fW.x; } if(fW.y>.01){ vec2 g=G2(fb); q+=vec3(g.x,0.,g.y)*fW.y; } if(fW.z>.01){ vec2 g=G2(fc); q+=vec3(g.x,g.y,0.)*fW.z; } q*=uRl*(1.-.45*fMol)*(1.-.97*fPoca); q+=vec3(gPele,0.)*step(.5,abs(vNl.z));
         #ifdef PISO
           if(uChuva>0.){ for(int k=0;k<2;k++){ vec2 g=vP.xz*(7.+float(k)*4.)+float(k)*3.3, id=floor(g), f=fract(g)-.5; float h=hA(id+float(k)*9.), t=fract(uTempo*(.9+.5*h)+h*7.); vec2 c=f-(vec2(hA(id+3.),hA(id+7.))-.5)*.5; float r=length(c), w=sin((r-t*.42)*70.)*exp(-abs(r-t*.42)*26.)*(1.-t)*step(h,.8*uChuva); q+=vec3(c.x/max(r,.01),0.,c.y/max(r,.01))*w*.16*(.25+.75*fPoca); } }
         #endif
