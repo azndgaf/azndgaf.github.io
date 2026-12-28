@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pintura automotiva · Cr1me Hed1ondo</title>
+<style>
+html,body{margin:0;height:100%;background:#15171a;color:#e8e6e1;font:14px/1.35 "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;overflow:hidden}
+canvas{display:block}#p{position:fixed;left:16px;top:16px;width:230px;max-height:calc(100% - 32px);overflow:auto;background:rgba(18,20,23,.88);padding:14px 16px;box-sizing:border-box;border-left:3px solid #d8a21a}
+h1{font-size:19px;font-weight:600;margin:0 0 10px}label{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;margin:5px 0}input[type=range]{width:100%;accent-color:#d8a21a}
+select,button{font:inherit;color:inherit;background:#262a2f;border:1px solid #454b52;padding:5px 8px;width:100%;margin:3px 0}button:focus-visible,select:focus-visible{outline:2px solid #d8a21a}
+@media(max-width:640px){#p{left:0;right:0;top:auto;bottom:0;width:auto;max-height:42%}}
+</style>
+<div id="p"><h1>Pintura automotiva</h1><select id="cor" aria-label="Cor do capô"></select><div id="s"></div><button id="n">Noite</button><button id="l">Zerar desgaste</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; import { criaPintura, pinturaDaRua, texturasPintura, CORES } from './pintura.js'; import { criaAmbiente } from './ambiente.js';
+const Q = new URLSearchParams(location.search), R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: Q.has('teste') }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.25; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(R.domElement); if (Q.has('teste')) document.getElementById('p').style.display = 'none';
+const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .01, 200), ct = new OrbitControls(cam, R.domElement); const pc = (Q.get('cam') || '0.25,1.45,2.15,0,0.62,0.1').split(',').map(Number); cam.position.set(...pc.slice(0, 3)); ct.target.set(...pc.slice(3)); ct.enableDamping = true; ct.minDistance = .12; ct.maxDistance = 30;
+let noite = Q.has('noite'); const sol = new THREE.DirectionalLight(0xfff0dc, 3.2); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2 }); sol.shadow.bias = -.0004; sol.shadow.normalBias = .01; S.add(sol);
+function amb() { const a = criaAmbiente(R, { noite }); S.environment = a.env; S.background = a.fundo; S.backgroundBlurriness = .06; sol.position.copy(a.sol).multiplyScalar(6); sol.intensity = noite ? .25 : 3.2; R.toneMappingExposure = noite ? 1.7 : .72; }
+amb(); const tex = texturasPintura('./', { longe: Q.has('longe'), anisotropia: 8 });
+const chao = new THREE.Mesh(new THREE.CircleGeometry(4.2, 96), new THREE.MeshStandardMaterial({ color: 0x3a3a3c, roughness: .9 })); chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; S.add(chao);
+// capô curvo: chapa com abaulado, dois vincos, quina dobrada e aba
+function capo() { const L = 1.32, C = .98, nx = 220, nz = 170, V = [], I = []; const g = new THREE.BufferGeometry(); const vin = (t, r) => .5 * (t + Math.sqrt(t * t + r * r));
+  for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { let a = i / nx * 2 - 1, b = j / nz * 2 - 1; const q = (t, e) => { const s = Math.abs(t); return s; }; const bx = Math.abs(a), bz = Math.abs(b); const dob = Math.max(bx, bz); let x = a * L / 2, z = b * C / 2; const af = 1 - .10 * Math.pow((b + 1) / 2, 2); x *= af; const yl = .40 - .08 * (b + 1) / 2;
+      let y = .70 - .16 * x * x - .13 * Math.pow((b + 1) / 2, 2.2) - .02 * b * b; y -= .12 * vin(Math.abs(x) - yl, .012) * 1.0; y += .010 * Math.exp(-Math.pow(x / .15, 2)) * 0; const e = Math.max(0, bx - .975) / .025, f = Math.max(0, bz - .97) / .03; const k = Math.min(1, Math.hypot(e, f)); y -= .018 * (1 - Math.sqrt(1 - Math.min(.9999, k * k))); V.push(x, y, z); }
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; I.push(a, a + nx + 1, a + 1, a + 1, a + nx + 1, a + nx + 2); } g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); g.setIndex(I); g.computeVertexNormals(); return g; }
+const objs = []; const nomes = ['vermelho', 'prata', 'azul', 'branco_perola', 'roxo_perola', 'cinza_fosco', 'verde_vinil'];
+const cor = document.getElementById('cor'); for (const k in CORES) cor.add(new Option(k.replaceAll('_', ' '), k)); cor.value = Q.get('cor') || 'azul';
+const des = ['sujeira', 'poeira', 'barro', 'risco', 'pingo', 'pano', 'queimado', 'lascado', 'ferrugem'], val = Object.fromEntries(des.map(k => [k, +(Q.get(k) || 0)]));
+const H = new THREE.Mesh(capo(), pinturaDaRua(cor.value, tex, { ...val, frente: 'x' })); H.castShadow = H.receiveShadow = true; S.add(H); objs.push(H);
+const G = new THREE.SphereGeometry(.13, 96, 64); nomes.forEach((n, i) => { const e = new THREE.Mesh(G, pinturaDaRua(n, tex, { ...val, chao: -.5, frente: 'x' })); e.position.set((i - 3) * .32, 1.0 + .0 * i, -.62); e.castShadow = true; S.add(e); objs.push(e); });
+const cx = document.getElementById('s'); for (const k of des) { const l = document.createElement('label'); l.textContent = k; const r = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: 1, step: .01, value: val[k] }); r.oninput = () => { val[k] = +r.value; objs.forEach(o => o.material.userData.pintura[k].value = val[k]); pinta(); }; l.append(r); cx.append(l); }
+cor.onchange = () => { H.material.dispose(); H.material = pinturaDaRua(cor.value, tex, { ...val, frente: 'x' }); pinta(); }; document.getElementById('n').onclick = (e) => { noite = !noite; e.target.textContent = noite ? 'Dia' : 'Noite'; amb(); pinta(); };
+document.getElementById('l').onclick = () => { cx.querySelectorAll('input').forEach(r => { r.value = 0; r.oninput(); }); };
+let suj = true; const pinta = () => suj = true; ct.addEventListener('change', pinta); function tam() { R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); pinta(); } addEventListener('resize', tam); tam(); ct.update();
+tex.pronto.then(() => { pinta(); if (Q.has('teste')) { R.render(S, cam); window.pronto = true; } else R.setAnimationLoop(() => { ct.update(); if (suj) { suj = false; R.render(S, cam); } }); });
+</script></html>

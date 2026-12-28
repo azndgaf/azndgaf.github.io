@@ -1,0 +1,534 @@
+{
+ "mascara/mascaras_a": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   1.0,
+   1.0
+  ],
+  "script": "mascaras.py"
+ },
+ "mascara/mascaras_b": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   0.5,
+   0.5
+  ],
+  "script": "mascaras.py"
+ },
+ "mascara/mascaras_c": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   0.8,
+   0.8
+  ],
+  "script": "mascaras.py"
+ },
+ "metal/disco_enferrujado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.56549,
+   0.056
+  ],
+  "script": "superficies.py"
+ },
+ "metal/disco_riscado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.56549,
+   0.056
+  ],
+  "script": "superficies.py"
+ },
+ "metal/fundido": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.12,
+   0.12
+  ],
+  "script": "superficies.py"
+ },
+ "metal/liga": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "script": "superficies.py"
+ },
+ "metal/liga_usinada": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.46,
+   0.46
+  ],
+  "repete": false,
+  "script": "superficies.py"
+ },
+ "metal/roda_aco": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "script": "superficies.py"
+ },
+ "pintura/casca": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "nota": "normal exagerada; o shader usa força 0,02 a 0,05",
+  "script": "mascaras.py"
+ },
+ "pintura/flocos": {
+  "arquivos": [
+   ""
+  ],
+  "metros": [
+   0.08,
+   0.08
+  ],
+  "script": "mascaras.py"
+ },
+ "plastico/borracha": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.1,
+   0.1
+  ],
+  "script": "superficies.py"
+ },
+ "plastico/painel_areia": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.06,
+   0.06
+  ],
+  "script": "superficies.py"
+ },
+ "plastico/painel_couro": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.1,
+   0.1
+  ],
+  "script": "superficies.py"
+ },
+ "plastico/parachoque_desbotado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.5,
+   0.5
+  ],
+  "script": "superficies.py"
+ },
+ "plastico/parachoque_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.12,
+   0.12
+  ],
+  "script": "superficies.py"
+ },
+ "plastico/preto_brilhante": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "script": "superficies.py"
+ },
+ "plastico/soft_touch": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.12,
+   0.12
+  ],
+  "script": "superficies.py"
+ },
+ "pneu/banda_comum_gasto": {
+  "altura_m": 0.002964,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "comum",
+  "metros": [
+   1.82,
+   0.15
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_comum_novo": {
+  "altura_m": 0.0078,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "comum",
+  "metros": [
+   1.82,
+   0.15
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_esportivo_gasto": {
+  "altura_m": 0.002964,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "esportivo",
+  "metros": [
+   1.98,
+   0.185
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_esportivo_novo": {
+  "altura_m": 0.0078,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "esportivo",
+  "metros": [
+   1.98,
+   0.185
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_misto_gasto": {
+  "altura_m": 0.0039900000000000005,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "misto",
+  "metros": [
+   2.33,
+   0.215
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/banda_misto_novo": {
+  "altura_m": 0.0105,
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "desenho": "misto",
+  "metros": [
+   2.33,
+   0.215
+  ],
+  "script": "pneu.py"
+ },
+ "pneu/lateral_175_70_r13_gasto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "marca": "MARIMBONDO",
+  "medida": "175/70 R13",
+  "metros": [
+   1.43571,
+   0.117
+  ],
+  "raio_talao_m": 0.17,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_175_70_r13_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "marca": "MARIMBONDO",
+  "medida": "175/70 R13",
+  "metros": [
+   1.43571,
+   0.117
+  ],
+  "raio_talao_m": 0.17,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_185_60_r15_gasto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "marca": "MARIMBONDO",
+  "medida": "185/60 R15",
+  "metros": [
+   1.56137,
+   0.107
+  ],
+  "raio_talao_m": 0.195,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_185_60_r15_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "marca": "MARIMBONDO",
+  "medida": "185/60 R15",
+  "metros": [
+   1.56137,
+   0.107
+  ],
+  "raio_talao_m": 0.195,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_205_55_r16_gasto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "marca": "TATURANA",
+  "medida": "205/55 R16",
+  "metros": [
+   1.64619,
+   0.108
+  ],
+  "raio_talao_m": 0.208,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_205_55_r16_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "marca": "TATURANA",
+  "medida": "205/55 R16",
+  "metros": [
+   1.64619,
+   0.108
+  ],
+  "raio_talao_m": 0.208,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_265_65_r17_gasto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "marca": "JAGUNÇO",
+  "medida": "265/65 R17",
+  "metros": [
+   1.90695,
+   0.165
+  ],
+  "raio_talao_m": 0.221,
+  "script": "pneu.py"
+ },
+ "pneu/lateral_265_65_r17_novo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "marca": "JAGUNÇO",
+  "medida": "265/65 R17",
+  "metros": [
+   1.90695,
+   0.165
+  ],
+  "raio_talao_m": 0.221,
+  "script": "pneu.py"
+ },
+ "tecido/carpete": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.12,
+   0.12
+  ],
+  "script": "superficies.py"
+ },
+ "tecido/couro_liso": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.24,
+   0.24
+  ],
+  "script": "tecidos.py",
+  "sheen": [
+   0.0,
+   0.5
+  ]
+ },
+ "tecido/couro_perfurado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.13,
+   0.13
+  ],
+  "script": "tecidos.py",
+  "sheen": [
+   0.0,
+   0.5
+  ]
+ },
+ "tecido/forro": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.12,
+   0.12
+  ],
+  "script": "superficies.py"
+ },
+ "tecido/malha_preta": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.06,
+   0.06235
+  ],
+  "script": "tecidos.py",
+  "sheen": [
+   0.18,
+   0.55
+  ]
+ },
+ "tecido/pontilhado": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.096,
+   0.096
+  ],
+  "script": "tecidos.py",
+  "sheen": [
+   0.2,
+   0.6
+  ]
+ },
+ "tecido/veludo": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.22,
+   0.22
+  ],
+  "script": "tecidos.py",
+  "sheen": [
+   0.9,
+   0.45
+  ]
+ },
+ "tecido/xadrez": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.12,
+   0.12
+  ],
+  "script": "tecidos.py",
+  "sheen": [
+   0.25,
+   0.6
+  ]
+ }
+}
