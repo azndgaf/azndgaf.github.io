@@ -349,5 +349,243 @@
    "normal",
    "rug"
   ]
+ },
+ "roupa_jeans": {
+  "origem": "polyhaven",
+  "id": "denim_fabric_03",
+  "pagina": "https://polyhaven.com/a/denim_fabric_03",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.27142801281852286,
+  "emenda": [
+   0.99,
+   1.11
+  ],
+  "costurado": false,
+  "metal": 0.232,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "roupa_jeans_lavado": {
+  "origem": "polyhaven",
+  "id": "denmin_fabric_02",
+  "pagina": "https://polyhaven.com/a/denmin_fabric_02",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.10000000149011612,
+  "emenda": [
+   0.95,
+   0.96
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "roupa_jeans_claro": {
+  "origem": "polyhaven",
+  "id": "denim_fabric_04",
+  "pagina": "https://polyhaven.com/a/denim_fabric_04",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.2728973422962554,
+  "emenda": [
+   1.01,
+   1.1
+  ],
+  "costurado": false,
+  "metal": 0.097,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "roupa_jeans_preto": {
+  "origem": "polyhaven",
+  "id": "denim_fabric_06",
+  "pagina": "https://polyhaven.com/a/denim_fabric_06",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.25415802731412135,
+  "emenda": [
+   0.98,
+   0.99
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "roupa_malha": {
+  "origem": "polyhaven",
+  "id": "cotton_jersey",
+  "pagina": "https://polyhaven.com/a/cotton_jersey",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.2636027473872483,
+  "emenda": [
+   1.0,
+   0.92
+  ],
+  "costurado": false,
+  "metal": 0.0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "roupa_popeline": {
+  "origem": "polyhaven",
+  "id": "stretch_poplin",
+  "pagina": "https://polyhaven.com/a/stretch_poplin",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.2910233241569048,
+  "emenda": [
+   1.48,
+   1.28
+  ],
+  "costurado": false,
+  "metal": 0.042,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "roupa_moletom": {
+  "origem": "polyhaven",
+  "id": "jogging_melange",
+  "pagina": "https://polyhaven.com/a/jogging_melange",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.27349737323493534,
+  "emenda": [
+   1.06,
+   0.96
+  ],
+  "costurado": false,
+  "metal": 0.0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "roupa_moletom_dentro": {
+  "origem": "polyhaven",
+  "id": "knitted_fleece",
+  "pagina": "https://polyhaven.com/a/knitted_fleece",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.26635669526830075,
+  "emenda": [
+   0.7,
+   0.79
+  ],
+  "costurado": false,
+  "metal": 0.352,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "roupa_couro": {
+  "origem": "ambientcg",
+  "id": "Leather037",
+  "pagina": "https://ambientcg.com/a/Leather037",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   1.0,
+   0.99
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "folha_larga": {
+  "origem": "ambientcg",
+  "id": "Leaf001",
+  "pagina": "https://ambientcg.com/a/Leaf001",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.0,
+   0.11
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alfa",
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "folha_composta": {
+  "origem": "ambientcg",
+  "id": "Leaf003",
+  "pagina": "https://ambientcg.com/a/Leaf003",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.46,
+   0.21
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alfa",
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
  }
 }
