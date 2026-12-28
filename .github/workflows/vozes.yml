@@ -12,10 +12,12 @@ jobs:
   grava:
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    outputs: { conferir: '${{ steps.falta.outputs.conferir }}' }
     steps:
       - uses: actions/checkout@v4
         with: { ref: campo, sparse-checkout: campo/vozes }
-      - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q numpy
       - name: Falar com o ElevenLabs
         env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', ORIGINAIS: /tmp/originais }
         run: python3 campo/vozes/grava.py
@@ -26,3 +28,35 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'originais-${{ github.run_id }}', path: /tmp/originais, retention-days: 90, if-no-files-found: ignore }
+      - id: falta
+        if: always()
+        run: python3 campo/vozes/junta.py falta >> "$GITHUB_OUTPUT"
+  confere:
+    needs: grava
+    if: always() && needs.grava.outputs.conferir == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { parte: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/vozes }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: principal, sparse-checkout: paulista/assets/voz/respostas }
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q numpy faster-whisper
+          python3 campo/vozes/junta.py lista /tmp/lista.json
+          python3 campo/vozes/confere.py /tmp/lista.json parte-${{ matrix.parte }}.json --parte ${{ matrix.parte }}/6
+      - uses: actions/upload-artifact@v4
+        with: { name: 'medida-${{ matrix.parte }}', path: 'parte-*.json', retention-days: 7 }
+  junta:
+    needs: confere
+    if: always() && needs.confere.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/vozes }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'medida-*', path: /tmp/m, merge-multiple: true }
+      - run: |
+          python3 campo/vozes/junta.py junta /tmp/m
+          bash campo/vozes/salva.sh "Vozes - conferência de texto e som"
