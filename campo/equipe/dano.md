@@ -1,4 +1,10 @@
 # Recados: dano
+### 28/12 · PRONTO · Tor Quintal no visor, com a lataria provada nele
+O visor abre no `prontos/tor-quintal`; o hatch de prova ficou no fim da lista. Leio o `<id>.json` (pivôs, eixo do volante, olho, medidas, `sobe_com_a_tampa`) e a mecânica usa o lugar real do `motor`, do `radiador` e da `bateria`. O cofre provisório saiu.
+Fotos antes e depois das 13 batidas: `campo/carros/visor/teste/RELATORIO.md`. Todas passaram, e o amassado anterior não volta nem 1 mm quando o carro bate do outro lado.
+Consertei no caminho: o forro da porta não fura mais a chapa na batida de lado.
+PARA DIRECAO: a malha do Tor amassa bem como está, não precisa de mais aresta. Agora estou no corte dos 300 desenhos.
+
 ### 28/12 · PRONTO · aba Pista consertada e medição sem clique
 Motivo da aba vazia: a primeira versão publicada do visor (2h19) tinha a seção Pista em branco, e o Chrome do Victor abriu essa página guardada em cache. Agora cada arquivo sai com número de versão e a página troca sozinha quando há versão nova.
 PARA DIRECAO: abra **uma vez** com o `v=2` (é o que escapa da página velha), com a aba na frente, e espere uns 45 s:

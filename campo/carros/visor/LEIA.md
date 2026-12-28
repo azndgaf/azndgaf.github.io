@@ -69,7 +69,7 @@ Medido na máquina de teste, dois núcleos e sem placa de vídeo: 7 carros batid
 
 ## Testes
 - `node teste/mecanica.mjs`: 22 casos, sem navegador.
-- `node visor/teste/batidas.mjs`, em `campo/carros`: 13 batidas com foto antes e depois e a prova de permanência. Resultado em `teste/RELATORIO.md`.
+- `node visor/teste/batidas.mjs`, em `campo/carros`: 13 batidas no Tor Quintal, com foto antes e depois e a prova de permanência. Resultado em `teste/RELATORIO.md`.
 
 ## Limites conhecidos
 - O carro do jogo não capota: `mMaxPitchRollAngle` é 1,2 e `AJUSTE.giraMax` segura o giro abaixo de 50 km/h. O teste solta os dois.

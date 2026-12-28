@@ -12,18 +12,20 @@ const TX = await import('../texturas/materiais.js').catch(() => null);      // s
 // peças que existem dos dois lados e são independentes; as outras com _e/_d são metades de uma peça só
 const DE_LADO = /^(paralama|porta_f|porta_t|farol|lanterna|retrovisor|vidro_l\d|roda_f|roda_t|banco_f|banco_t)$/;
 // o que é peça móvel; todo o resto vira o "corpo"
-const MOVEL = /^(capo|tampa|porta_[ft]_[ed]|parachoque_[ft]|retrovisor_[ed]|paralama_[ed]|farol_[ed]|lanterna_[ed]|grade|placa_[ft]|emblema_[ft]|vidro_l\d_[ed]|vidro_t|parabrisa|roda_[ft]_[ed]|calota_[ft]_[ed]|volante)$/;
+const MOVEL = /^(capo|tampa|porta_[ft]_[ed]|parachoque_[ft]|retrovisor_[ed]|paralama_[ed]|farol_[ed]|lanterna_[ed]|grade|placa_[ft]|emblema_[ft]|vidro_l\d_[ed]|vidro_t|parabrisa|roda_[ft]_[ed]|calota_[ft]_[ed]|volante|tampao)$/;
 
 // carga: lê o arquivo e devolve o modelo cru, com float32 e sem transformação de nó. Guarde e reuse: vários carros saem do mesmo modelo
+// a ficha do ateliê (<id>.json ao lado dos .glb): pivôs, eixo do volante, olho, medidas, porta-malas
+const fichas = new Map(); function ficha0(url){ const u = url.replace(/-l\d\.glb(\?.*)?$/, '.json'); if (u === url || /prova\//.test(u)) return Promise.resolve(null); if (!fichas.has(u)) fichas.set(u, fetch(u).then((r) => r.ok ? r.json() : null).catch(() => null)); return fichas.get(u); }
 const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const guardados = new Map();
-export function carrega(url){ if (!guardados.has(url)) guardados.set(url, ld.loadAsync(url).then((g) => modelo(g.scene, url))); return guardados.get(url); }
+export function carrega(url){ if (!guardados.has(url)) guardados.set(url, Promise.all([ld.loadAsync(url), ficha0(url)]).then(([g, j]) => modelo(g.scene, url, j))); return guardados.get(url); }
 export async function abre(buffer){ return modelo((await ld.parseAsync(buffer, '')).scene, 'arquivo'); }
 
 function limpa(o){ o.updateWorldMatrix(true, false); const a = o.geometry, g = new THREE.BufferGeometry(), n = a.attributes.position.count, P = new Float32Array(n * 3), N = new Float32Array(n * 3), T = new Float32Array(n * 2), v = new THREE.Vector3(), nm = new THREE.Matrix3().getNormalMatrix(o.matrixWorld), uv = a.attributes.uv;
   for (let i = 0; i < n; i++){ v.fromBufferAttribute(a.attributes.position, i).applyMatrix4(o.matrixWorld).toArray(P, i * 3); v.fromBufferAttribute(a.attributes.normal, i).applyMatrix3(nm).normalize().toArray(N, i * 3); if (uv){ T[i * 2] = uv.getX(i); T[i * 2 + 1] = uv.getY(i); } }
   g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(T, 2)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(a.index.array), 1)); return g; }
 
-function modelo(cena, url){
+function modelo(cena, url, J = null){
   const pecas = new Map(); let tri = 0; cena.updateMatrixWorld(true);      // peca -> Map(material -> [geometrias])
   cena.traverse((o) => { if (!o.isMesh) return; let no = o; while (no.parent && no.parent !== cena && !no.name.match(/^[a-z]/)) no = no.parent; let nome = (o.parent && o.parent !== cena && o.parent.type === 'Group' && o.parent.name ? o.parent.name : o.name).replace(/\.\d+$/, '');
     const m = nome.match(/^(.*)_([ed])$/); if (m && !DE_LADO.test(m[1])) nome = m[1]; let mat = o.material.name.replace(/\.\d+$/, ''); tri += o.geometry.index.count / 3;
@@ -33,14 +35,14 @@ function modelo(cena, url){
   const out = { url, triangulos: tri, pecas: new Map(), caixa: new THREE.Box3() };
   for (const [nome, mats] of pecas){ const L = []; const caixa = new THREE.Box3();
     for (const [mat, gs] of mats){ const g = gs.length > 1 ? mergeGeometries(gs) : gs[0]; g.computeBoundingBox(); g.computeBoundingSphere(); caixa.union(g.boundingBox); L.push({ mat, g }); } out.pecas.set(nome, { nome, partes: L, caixa }); if (!/retrovisor/.test(nome)) out.caixa.union(caixa); }
-  out.ficha = ficha(out);
+  out.ficha = ficha(out, J); { const cx = {}, b = new THREE.Box3(); for (const n of ['motor', 'radiador', 'bateria']){ const o = cena.getObjectByName(n); if (o){ b.setFromObject(o); const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()); cx[n] = { c: c.toArray(), m: s.multiplyScalar(.5).toArray() }; } } out.ficha.caixas = cx; }      // onde a mecânica está de verdade
   if (TX && TX.uvDaRoda) for (const k in out.ficha.rodas){ const R = out.ficha.rodas[k]; for (const q of out.pecas.get('roda_' + k).partes) if (/^(pneu|pneu_lado|banda|disco)$/.test(q.mat)) try { const f = { geometry: q.g, matrixWorld: new THREE.Matrix4() }; TX.uvDaRoda(f, q.mat, new THREE.Matrix4(), new THREE.Vector3(R.x, R.y, R.z)); q.g = f.geometry; } catch (e){ console.warn('uvDaRoda:', e.message); } }
   if (out.pecas.has('corpo') && !cena.getObjectByName('motor') && tri > 20000 && out.ficha.rodas.f_e) for (const { mat, gs } of cofre(out.ficha)){ const C = out.pecas.get('corpo'), q = C.partes.find((x) => x.mat === mat), G = mergeGeometries([...(q ? [q.g] : []), ...gs.map((g) => { const n = g.clone(); n.setIndex(new THREE.BufferAttribute(new Uint32Array(g.index.array), 1)); return n; })]); G.computeBoundingBox(); G.computeBoundingSphere(); tri += gs.reduce((s, g) => s + g.index.count / 3, 0); if (q) q.g = G; else C.partes.push({ mat, g: G }); }
   out.triangulos = tri; return out;
 }
 
 // medidas e dobradiças tiradas da malha. Um arquivo carro.json ao lado pode corrigir qualquer campo (ver LEIA.md)
-function ficha(m){
+function ficha(m, J){
   const F = { comp: 0, larg: 0, alt: m.caixa.max.y, frente: m.caixa.max.z, tras: m.caixa.min.z, rodas: {}, dobra: {} }; F.comp = F.frente - F.tras; F.larg = m.caixa.max.x - m.caixa.min.x;
   for (const k of ['f_e', 'f_d', 't_e', 't_d']){ const r = m.pecas.get('roda_' + k); if (!r) continue; const b = r.caixa, c = b.getCenter(new THREE.Vector3()); F.rodas[k] = { x: c.x, y: c.y, z: c.z, raio: (b.max.z - b.min.z) / 2, larg: b.max.x - b.min.x }; }
   for (const [n, p] of m.pecas){ let q; if ((q = n.match(/^porta_[ft]_([ed])$/))){ const s = q[1] === 'e' ? 1 : -1; let z = -9, x = 0; varre(p, (a, b, c) => { if (b > F.alt * .22 && b < F.alt * .55 && c > z) z = c; }); varre(p, (a, b, c) => { if (b > F.alt * .22 && b < F.alt * .55 && c > z - .06) x = Math.max(x, Math.abs(a)); });
@@ -54,6 +56,12 @@ function ficha(m){
     if (n[2] > 0) n = n.map((x) => -x); F.volante = { p: c, eixo: n }; }
   // olho do motorista: acima do banco dianteiro esquerdo, atrás do volante
   const vx = F.volante ? F.volante.p : [.34, .94, .48]; F.olho = [vx[0], Math.min(F.alt - .24, vx[1] + .27), vx[2] - .52];
+  if (J){ // a ficha do ateliê manda; a medida na malha fica para o que ela não disser
+    F.id = J.id; F.nome = J.nome; F.alt = J.alt ?? F.alt; F.larg = J.larg ?? F.larg; F.malas = J.malas; F.cores = J.cores; if (J.olho) F.olho = J.olho;
+    for (const k in J.rodas || {}){ const q = F.rodas[k.slice(5)], r = J.rodas[k]; if (q) Object.assign(q, { x: r.centro[0], y: r.centro[1], z: r.centro[2], raio: r.raio, larg: r.largura }); }
+    const P = J.pivos || {}; for (const n in F.dobra) if (P[n]) F.dobra[n].p = [...P[n]]; for (const n in F.dobra) if (/^porta/.test(n)) F.dobra[n].p[1] = 0;
+    if (J.abre?.tampa && F.dobra.tampa) F.dobra.tampa.max = J.abre.tampa * Math.PI / 180; if (F.volante && P.volante) F.volante = { p: P.volante, eixo: J.eixo_volante || F.volante.eixo };
+    if (P.tampao && m.pecas.has('tampao')) F.dobra.tampao = { p: [...P.tampao], eixo: [1, 0, 0], abre: 1, max: (J.abre?.tampao ?? 52) * Math.PI / 180, massa: 1.2, segue: 'tampa' }; if (J.sobe_com_a_tampa) F.placaNaTampa = J.sobe_com_a_tampa.includes('placa_t'); }
   return F;
 }
 export function varre(p, f){ for (const q of p.partes){ const a = q.g.attributes.position.array; for (let i = 0; i < a.length; i += 3) f(a[i], a[i + 1], a[i + 2]); } }
@@ -78,8 +86,10 @@ export class Carro {
     this.rodas = ['f_e', 'f_d', 't_e', 't_d'].map((k) => { const g = this.p['roda_' + k]; if (!g) return null; const cubo = new THREE.Group(); cubo.name = 'cubo_' + k; cubo.position.copy(g.position); this.corpo.add(cubo); g.position.set(0, 0, 0); g.userData.pos0.set(0, 0, 0); cubo.add(g); for (const m of [...g.userData.malhas]) if (/:pinca$/.test(m.name)){ g.remove(m); cubo.add(m); } return { k, g, cubo, base: cubo.position.clone(), raio: F.rodas[k].raio, camber: 0, toe: 0, desloca: new THREE.Vector3(), sus: 0 }; });
   }
   // t de 0 a 1; vale para porta, capô e tampa
-  abrir(nome, t){ const D = this.F.dobra[nome], g = this.p[nome]; if (!D || !g || g.userData.solta) return; this.abre[nome] = t; g.quaternion.setFromAxisAngle(_v.set(...D.eixo).normalize(), D.abre * D.max * t); }
-  angulo(nome, rad){ const D = this.F.dobra[nome], g = this.p[nome]; if (!D || !g) return; this.abre[nome] = rad / D.max; g.quaternion.setFromAxisAngle(_v.set(...D.eixo).normalize(), D.abre * rad); }
+  abrir(nome, t){ const D = this.F.dobra[nome], g = this.p[nome]; if (!D || !g || g.userData.solta) return; this.puxa(nome, D.max * t); this.abre[nome] = t; g.quaternion.setFromAxisAngle(_v.set(...D.eixo).normalize(), D.abre * D.max * t); }
+  angulo(nome, rad){ const D = this.F.dobra[nome], g = this.p[nome]; if (!D || !g) return; this.puxa(nome, rad); this.abre[nome] = rad / D.max; g.quaternion.setFromAxisAngle(_v.set(...D.eixo).normalize(), D.abre * rad); }
+  // o tampão sobe pendurado nos cordões da tampa, e para antes dela
+  puxa(nome, rad){ if (nome !== 'tampa') return; const D = this.F.dobra.tampao, g = this.p.tampao; if (D && g && !g.userData.solta) g.quaternion.setFromAxisAngle(_v.set(1, 0, 0), Math.min(D.max, rad * .92)); }
   // esterço em radianos na roda (+ = esquerda). A roda de dentro vira mais (Ackermann). O volante gira 15 vezes isso
   dirige(a){ this.esterco = a; const F = this.F, L = F.rodas.f_e.z - F.rodas.t_e.z, w = F.rodas.f_e.x; for (const r of this.rodas) if (r && r.k[0] === 'f'){ const t = Math.tan(a), s = r.k === 'f_e' ? 1 : -1; r.est = Math.abs(a) < 1e-4 ? 0 : Math.atan(t / (1 - s * w * t / L)); } this.poeRodas(); if (this.p.volante && F.volante) this.p.volante.quaternion.setFromAxisAngle(_v.set(...F.volante.eixo), a * 15); }
   roda(i, giro, sus = 0){ this.giro[i] = giro; if (this.rodas[i]) this.rodas[i].sus = sus; }

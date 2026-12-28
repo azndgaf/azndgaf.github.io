@@ -5,7 +5,7 @@
 import { fichaVertice } from './materiais.js';
 import { pontos } from './cofre.js';
 const FINO = { pintura: .045, plastico: .07, vidro: .06, lanterna: .06, lente: .06, serigrafia: .09, forro: .12, preto: .12, carpete: .16, placa: .06 };
-const DENTRO = /^(forro|painel|painel_claro|tecido2?|carpete|preto|preto_liso|disco|borracha|refletor|cromado|bulbo|farol_fundo|aro_escuro)$/;
+const DENTRO = /^(forro|painel|painel_claro|tecido2?|carpete|preto|preto_liso|disco|borracha|refletor|cromado|bulbo|farol_fundo|aro_escuro|aco|cinza|motor_bloco|motor_tampa|radiador|escape|bateria_polo|reservatorio|pintura_fosca)$/;
 const MOLE = { pintura: 1, plastico: .45, forro: .5, preto: .5, carpete: .4, placa: 0, cromado: .3, vidro: 0, serigrafia: 0, lente: 0, lanterna: 0, espelho: 0 };
 
 // divide todas as arestas acima de L, em passadas, sem deixar emenda: a regra depende só do tamanho da aresta, então dois triângulos vizinhos decidem igual
@@ -38,10 +38,10 @@ export function prepara(mod, { fator } = {}){ fator ??= mod.triangulos > 60000 ?
       const pts = []; for (const e of cont.values()) if (e.n === 1) for (const t of [0, .5]) pts.push([0, 1, 2].map((c) => o.P0[e.a * 3 + c] * (1 - t) + o.P0[e.b * 3 + c] * t)); for (let v = g.v0; v < g.v1; v++){ let m = 1; for (const p of pts){ const q = (p[0] - o.P0[v * 3]) ** 2 + (p[1] - o.P0[v * 3 + 1]) ** 2 + (p[2] - o.P0[v * 3 + 2]) ** 2; if (q < m) m = q; } o.borda[v] = Math.sqrt(m); } }
     if (!rigida && nome !== 'volante') for (let i = 0; i < n; i++) for (const c of A.canto) A.cheio[o.cel[i] + c] = 1; }
   // amostras de contato: pontos da casca de fora, um a cada uns 9 cm
-  { const visto = new Set(), L = []; for (const o of S.pecas.values()) if (!o.rigida && !/^(volante|vidro_l0)/.test(o.nome)) for (const g of o.grupos) if (/^(pintura|plastico|vidro|lente|lanterna|disco|preto)$/.test(g.mat)) for (let v = g.v0; v < g.v1; v++){ const k = [0, 1, 2].map((c) => Math.round(o.P0[v * 3 + c] / .11)).join(); if (visto.has(k)) continue; visto.add(k); L.push([o, v]); }
+  { const visto = new Set(), L = []; for (const o of S.pecas.values()) if (!o.rigida && !/^(volante|vidro_l0)/.test(o.nome)) for (const g of o.grupos) if (/^(pintura|plastico|vidro|lente|lanterna|disco|preto|aco|radiador|motor_bloco)$/.test(g.mat)) for (let v = g.v0; v < g.v1; v++){ const k = [0, 1, 2].map((c) => Math.round(o.P0[v * 3 + c] / .11)).join(); if (visto.has(k)) continue; visto.add(k); L.push([o, v]); }
     S.amostras = L; }
   // ---------- nós: massa e rigidez por zona. A célula dos ocupantes é presa; é dela que tudo se mede
-  const zF = F.rodas.f_e.z - .43, zT = F.rodas.t_e.z + .12, hw = F.larg / 2, M = pontos(F).motor; A.zF = zF; A.zT = zT; const rig = new Float32Array(nn);
+  const zF = F.rodas.f_e.z - .43, zT = F.rodas.t_e.z + .12, hw = F.larg / 2, M = F.caixas?.motor || pontos(F).motor; A.zF = zF; A.zT = zT; const rig = new Float32Array(nn);
   for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++){ const q = id(i, j, k), x = x0 + i * hx, y = y0 + j * hy, z = z0 + k * hz; A.R.set([x, y, z], q * 3); const ax = Math.abs(x) / hw, dentro = z < zF && z > zT, motor = Math.abs(x - M.c[0]) < M.m[0] + .08 && Math.abs(y - M.c[1]) < M.m[1] + .08 && Math.abs(z - M.c[2]) < M.m[2] + .08;
     const nucleo = dentro && ax < .56 && y < F.alt * .62 && z < zF - .08 && z > zT + .1; let w = 1, r = .32; if (dentro){ r = y > F.alt * .66 ? .62 : ax > .8 ? .50 : .8; w = .55; } if (motor){ r = .95; w = .16; } else if (!dentro && ax > .35 && ax < .75 && y > F.alt * .2 && y < F.alt * .42) r = .48;      // longarinas
     if (!A.cheio[q]) r = .12; if (nucleo) w = 0; A.w[q] = w; rig[q] = r; }

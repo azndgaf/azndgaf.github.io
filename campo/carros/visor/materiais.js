@@ -44,6 +44,15 @@ export const TABELA = {
   forro:        { cor: c(.34, .33, .31), r: .95, m: 0, dentro: 1 },
   carpete:      { cor: c(.022, .022, .024), r: .98, m: 0, dentro: 1 },
   couro:        { cor: c(.030, .030, .032), r: .48, m: 0, dentro: 1 },
+  aco:          { cor: c(.42, .42, .43), r: .42, m: .9 },
+  cinza:        { cor: c(.20, .20, .205), r: .5, m: 0 },
+  motor_bloco:  { cor: c(.17, .165, .16), r: .62, m: .7 },
+  motor_tampa:  { cor: c(.52, .52, .53), r: .42, m: .85 },
+  radiador:     { cor: c(.30, .30, .31), r: .5, m: .8 },
+  escape:       { cor: c(.24, .20, .17), r: .6, m: .8 },
+  bateria_polo: { cor: c(.30, .30, .31), r: .55, m: .9 },
+  reservatorio: { cor: c(.62, .58, .47), r: .38, m: 0, base: 'plastico' },
+  pintura_fosca: { cor: c(.30, .012, .010), r: .55, m: 0, tinta: 1, fosca: 1 },
   vidro:        { cor: c(.012, .020, .018), r: .02, m: 0, vidro: .30, env: 1.35 },
   lente:        { cor: c(.55, .57, .60), r: .03, m: 0, vidro: .07, env: 1.3, lente: 1 },
   lente_grossa: { cor: c(.70, .72, .75), r: .04, m: 0, vidro: .16, env: 1.3, lente: 1 },
@@ -122,7 +131,7 @@ const FRAG_TINTA = /* glsl */`
     dFundo = .30*clamp(vDan.x, 0., 1.)*nC(vRep*40.);      // borracha ralada: só fica mais clara e fosca
   #endif
   #endif`;
-const AVESSO = `if (!gl_FrontFacing){ material.clearcoat = 0.; material.diffuseColor *= .38; material.roughness = .7; material.specularColor *= .6; }\n`;
+const AVESSO = `if (!gl_FrontFacing){\n#ifdef USE_CLEARCOAT\n material.clearcoat = 0.;\n#endif\n material.diffuseColor *= .38; material.roughness = .7; material.specularColor *= .6; }\n`;
 const FRAG_TINTA_APLICA = /* glsl */`
   #ifdef DANO
     material.diffuseColor = mix(material.diffuseColor, vec3(.23, .235, .24), dFundo*.92);                // fundo cinza da fábrica
@@ -172,7 +181,7 @@ const FRAG_VIDRO = /* glsl */`
 
 // que textura veste cada material (nomes de campo/carros/texturas/indice.json). Troque aqui, ou em criaMateriais({ veste: {...} }), para outra época ou carro gasto
 export const VESTE_PADRAO = { tecido: { t: 'tecido/malha_preta' }, tecido2: { t: 'tecido/pontilhado' }, painel: { t: 'plastico/painel_areia' }, painel_claro: { t: 'plastico/painel_areia', cor: [5.6, 5.4, 5.1] }, couro: { t: 'tecido/couro_liso' }, forro: { t: 'tecido/forro' }, carpete: { t: 'tecido/carpete' }, plastico: { t: 'plastico/parachoque_novo' }, preto_liso: { t: 'plastico/preto_brilhante' }, borracha: { t: 'plastico/borracha' },
-  aro: { t: 'metal/liga' }, calota: { t: 'metal/liga', cor: [.86, .86, .88], metal: .75 }, tambor: { t: 'metal/fundido' }, pinca: { t: 'metal/fundido' }, pneu: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, pneu_lado: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, banda: { t: 'pneu/banda_comum_novo', uv: 1 }, disco: { t: 'metal/disco_riscado', uv: 1 } };
+  aro: { t: 'metal/liga' }, calota: { t: 'metal/liga', cor: [.86, .86, .88], metal: .75 }, tambor: { t: 'metal/fundido' }, pinca: { t: 'metal/fundido' }, pneu: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, pneu_lado: { t: 'pneu/lateral_185_60_r15_novo', uv: 1 }, banda: { t: 'pneu/banda_comum_novo', uv: 1 }, disco: { t: 'metal/disco_riscado', uv: 1 }, aco: { t: 'metal/roda_aco' }, motor_bloco: { t: 'metal/fundido' }, motor_tampa: { t: 'cofre/aluminio' }, radiador: { t: 'cofre/radiador' }, escape: { t: 'cofre/escape' } };
 const TRI_COMUM = `
   uniform sampler2D tC, tN, tO; uniform vec2 uM; vec3 tW; vec2 tA, tB, tD; vec3 trS(sampler2D t){ return texture2D(t, tA).rgb*tW.x + texture2D(t, tB).rgb*tW.y + texture2D(t, tD).rgb*tW.z; } vec2 trI(vec2 c){ vec3 n = texture2D(tN, c).rgb*2. - 1.; return n.xy/max(n.z, .25); }`;
 export function criaMateriais(op = {}){ const VESTE = { ...VESTE_PADRAO, ...op.veste };

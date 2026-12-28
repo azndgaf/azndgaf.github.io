@@ -10,7 +10,7 @@ const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .03, 3
 const amb = criaAmbiente(renderer, scene); Object.assign(V, { renderer, scene, cam, orb, amb });
 export const avisa = (t) => { const a = $('#aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(avisa.t); avisa.t = setTimeout(() => a.classList.remove('on'), 3200); };
 
-let base = Q.get('carro') || '../prova/hatch', nivel = '0', modo = 'orbita', velo = 0, est = 0, cor = '#ab1a18', floco = 0; const L = { farol: 0, freio: 0, re: 0, seta: 0, milha: 0 }, aberto = {}, alvo = {};
+let base = Q.get('carro') || '../prontos/tor-quintal', nivel = '0', modo = 'orbita', velo = 0, est = 0, cor = '#ab1a18', floco = 0; const L = { farol: 0, freio: 0, re: 0, seta: 0, milha: 0 }, aberto = {}, alvo = {};
 let mats = criaMateriais({ cor, floco }), carro = null, extras = []; V.mats = mats;
 const semTex = Q.has('liso'); if (!semTex) await mats.texturas('../texturas/');
 const url = (k) => /\.glb$/.test(base) ? base : `${base}-l${k}.glb`;
@@ -49,7 +49,7 @@ $('#unico').onchange = monta; $('#arame').onchange = (e) => { scene.traverse((o)
 $('#recolhe').onclick = () => document.body.classList.toggle('sem'); addEventListener('keydown', (e) => { if (e.key === 'h' && !/INPUT|SELECT/.test(e.target.tagName)) document.body.classList.toggle('sem'); });
 $$('nav button').forEach((b) => b.onclick = () => aba(b.dataset.aba)); function aba(k){ $$('nav button').forEach((b) => b.setAttribute('aria-selected', b.dataset.aba === k)); $$('section[data-aba]').forEach((s) => { s.hidden = s.dataset.aba !== k; }); if (V.aoAba) V.aoAba(k); } V.aba = aba;
 // lista de carros: ../lista.json quando o ateliê publicar; até lá, o de prova. Formato: [{ "nome": "Hatch 1.0", "base": "prova/hatch" }]
-fetch('../lista.json').then((r) => r.ok ? r.json() : []).catch(() => []).then((l) => { const s = $('#modelo'); for (const m of [{ nome: 'Hatch de prova', base: 'prova/hatch' }, ...l]) s.add(new Option(m.nome, '../' + m.base)); s.value = base; s.onchange = () => { base = s.value; monta(); }; });
+fetch('../lista.json').then((r) => r.ok ? r.json() : []).catch(() => []).then((l) => { const s = $('#modelo'); for (const m of [{ nome: 'Tor Quintal', base: 'prontos/tor-quintal' }, ...l, { nome: 'Hatch de prova', base: 'prova/hatch' }]) s.add(new Option(m.nome, '../' + m.base)); s.value = base; s.onchange = () => { base = s.value; monta(); }; });
 const solte = $('#solte'); addEventListener('dragover', (e) => { e.preventDefault(); solte.hidden = false; }); solte.addEventListener('dragleave', () => { solte.hidden = true; }); addEventListener('drop', async (e) => { e.preventDefault(); solte.hidden = true; const f = e.dataTransfer.files[0]; if (!f) return; try { const m = await abre(await f.arrayBuffer()); if (carro) for (const c of todosC()) scene.remove(c.raiz); carro = V.carro = new Carro(m, { materiais: mats }); carro.outros = []; carro.poeFachos(); scene.add(carro.raiz); envia(); avisa(f.name + ' aberto'); } catch (er){ avisa('Não consegui ler ' + f.name + ': ' + er.message); } });
 // ---------- laço
 let tp = 0, giro = 0, nq = 0, tq = 0, relogio = 0; V.quadros = [];      // V.quadros: funções (dt, t) que as outras abas penduram no laço
