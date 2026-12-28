@@ -39,6 +39,7 @@ class S:
                 a += l
     def quadro(s, x, y, z, l, h, cor, mold='#1c1a18'): s.cx(x-l/2-.03,x+l/2+.03,y-h/2-.03,y+h/2+.03,z,z+.03,mold); s.cx(x-l/2,x+l/2,y-h/2,y+h/2,z+.03,z+.035,cor)
     def pessoa(s, x, z, cor='#2c3a55', pele='#b98a66', alt=1.7, cal='#23252b'):
+        if os.environ.get('SEM_GENTE'): return   # boneco de cilindro atrás do vidro é o que mais entrega
         s.cl(x-.08,0,alt*.48,z,.07,cal); s.cl(x+.08,0,alt*.48,z,.07,cal); s.es(x,alt*.64,z,.2,.3,.13,cor); s.es(x-.23,alt*.6,z,.055,.27,.06,cor); s.es(x+.23,alt*.6,z,.055,.27,.06,cor); s.es(x,alt*.925,z,.085,.12,.1,pele); s.es(x,alt*.955,z-.02,.095,.1,.105,'#1a1310')
     def manequim(s, x, z, c1, c2): s.pessoa(x,z,c1,'#d9d5cc',1.75,c2); s.es(x,1.67,z-.02,.09,.11,.1,'#d9d5cc'); s.cl(x,0,.03,z,.2,'#444444')
     def salva(s, i, spp, expo=1.0):

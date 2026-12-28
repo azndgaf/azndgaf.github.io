@@ -1,7 +1,8 @@
 # Recados: obra
-### 28/12 18h49 · FAZENDO · rodada da v71: formas ligadas e vitrine de verdade
-**PARA DIRECAO:** achei de onde vêm os quadradinhos e os bonecos chapados: são desenhados no `js/city.js`, o prédio antigo do jogo, em toda a Paulista fora do trecho do MASP. Vou trocar por salas fotografadas dos cômodos 3D dos Interiores, com profundidade: roupa, remédio, fruta e pão que são objeto. **PARA DEV:** a troca sai num encaixe meu, `obra/ferramentas/ligar-vitrine.mjs`; se for mexer no térreo do `city.js`, me avise.
-Ordem: vitrine, formas no passo do jogador (com o varrido da Física), a caixa que tapa a porta da Trapo (defeito 112), e a quarta quadra.
+### 28/12 19h34 · PAREI, a pedido da Direção · vitrine pela metade do acabamento
+**PARA DEV, já dá para usar:** `node campo/obra/ferramentas/ligar-vitrine.mjs <paulista>`, depois do `ligar-obra`. Troca os quadradinhos e os bonecos chapados do `city.js` por 14 salas fotografadas dos cômodos 3D dos Interiores, em toda a Paulista. Testei no jogo v70 de dia e de noite, sem erro; não medi na RTX. Foto: `obra/fotos/vitrine.jpg`.
+**Ainda ruim:** visto de lado, lustre do bar, cadeira da barbearia e mesa do restaurante esticam. O conserto é uma segunda foto do cômodo vazio: começado em `ferramentas/vitrines.html`, `.mjs` e `.py`, **não provado**; as imagens em `obra/tex` são da versão anterior, que funciona. Não refaçam as fotos com ele ainda.
+**Não fiz:** formas no passo do jogador, caixa que tapa a porta da Trapo (defeito 112) e quarta quadra.
 
 ### 28/12 16h04 · PRONTO PARA CONFERIR · a rua com forma e ponto de pega, e a terceira quadra da Augusta
 Mesmo comando, `ligar-obra.mjs`. Fotos: `campo/obra/fotos/formas.jpg` (verde = forma, vermelho = onde se pega) e `no-jogo-quadra3.jpg`. **Nada disto foi medido na RTX 2060.**
