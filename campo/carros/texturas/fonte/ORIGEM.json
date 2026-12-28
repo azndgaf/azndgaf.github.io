@@ -1,1 +1,519 @@
-{}
+{
+ "veludo": {
+  "origem": "polyhaven",
+  "id": "velour_velvet",
+  "pagina": "https://polyhaven.com/a/velour_velvet",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.28422817052147237,
+  "emenda": [
+   0.94,
+   1.01
+  ],
+  "costurado": false,
+  "metal": 0.061,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "xadrez": {
+  "origem": "polyhaven",
+  "id": "wool_boucle",
+  "pagina": "https://polyhaven.com/a/wool_boucle",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.3147823709728821,
+  "emenda": [
+   0.82,
+   0.81
+  ],
+  "costurado": false,
+  "metal": 0.153,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "espinha": {
+  "origem": "polyhaven",
+  "id": "poly_wool_herringbone",
+  "pagina": "https://polyhaven.com/a/poly_wool_herringbone",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://polyhaven.com/license",
+  "lado_m": 0.2700788548673393,
+  "emenda": [
+   0.95,
+   0.91
+  ],
+  "costurado": false,
+  "metal": 0.2,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "malha_061": {
+  "origem": "ambientcg",
+  "id": "Fabric061",
+  "pagina": "https://ambientcg.com/a/Fabric061",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 0.4,
+  "emenda": [
+   0.95,
+   1.07
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "malha_062": {
+  "origem": "ambientcg",
+  "id": "Fabric062",
+  "pagina": "https://ambientcg.com/a/Fabric062",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 0.4,
+  "emenda": [
+   1.15,
+   1.13
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "malha_070": {
+  "origem": "ambientcg",
+  "id": "Fabric070",
+  "pagina": "https://ambientcg.com/a/Fabric070",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.97,
+   0.96
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "couro_037": {
+  "origem": "ambientcg",
+  "id": "Leather037",
+  "pagina": "https://ambientcg.com/a/Leather037",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   1.0,
+   0.99
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "couro_026": {
+  "origem": "ambientcg",
+  "id": "Leather026",
+  "pagina": "https://ambientcg.com/a/Leather026",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.94,
+   0.97
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "plastico_012a": {
+  "origem": "ambientcg",
+  "id": "Plastic012A",
+  "pagina": "https://ambientcg.com/a/Plastic012A",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   1.21,
+   1.18
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "plastico_012b": {
+  "origem": "ambientcg",
+  "id": "Plastic012B",
+  "pagina": "https://ambientcg.com/a/Plastic012B",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   1.19,
+   1.18
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "plastico_004": {
+  "origem": "ambientcg",
+  "id": "Plastic004",
+  "pagina": "https://ambientcg.com/a/Plastic004",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.79,
+   0.99
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "plastico_011": {
+  "origem": "ambientcg",
+  "id": "Plastic011",
+  "pagina": "https://ambientcg.com/a/Plastic011",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   1.07,
+   0.95
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "plastico_003": {
+  "origem": "ambientcg",
+  "id": "Plastic003",
+  "pagina": "https://ambientcg.com/a/Plastic003",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.78,
+   0.97
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "plastico_018b": {
+  "origem": "ambientcg",
+  "id": "Plastic018B",
+  "pagina": "https://ambientcg.com/a/Plastic018B",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   1.12,
+   1.11
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "carpete": {
+  "origem": "ambientcg",
+  "id": "Carpet012",
+  "pagina": "https://ambientcg.com/a/Carpet012",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   1.17,
+   0.94
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "forro": {
+  "origem": "ambientcg",
+  "id": "Fabric086",
+  "pagina": "https://ambientcg.com/a/Fabric086",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.99,
+   0.95
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "borracha": {
+  "origem": "ambientcg",
+  "id": "Rubber004",
+  "pagina": "https://ambientcg.com/a/Rubber004",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": 0.75,
+  "emenda": [
+   0.98,
+   1.01
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "escovado": {
+  "origem": "ambientcg",
+  "id": "Metal009",
+  "pagina": "https://ambientcg.com/a/Metal009",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   1.0,
+   0.96
+  ],
+  "costurado": false,
+  "metal": 1.0,
+  "mapas": [
+   "alt",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "aluminio": {
+  "origem": "ambientcg",
+  "id": "Metal049C",
+  "pagina": "https://ambientcg.com/a/Metal049C",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.99,
+   0.88
+  ],
+  "costurado": false,
+  "metal": 1.0,
+  "mapas": [
+   "alt",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "fundido": {
+  "origem": "ambientcg",
+  "id": "Metal059C",
+  "pagina": "https://ambientcg.com/a/Metal059C",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.92,
+   0.96
+  ],
+  "costurado": false,
+  "metal": 0.937,
+  "mapas": [
+   "alt",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "aco_ferrugem": {
+  "origem": "ambientcg",
+  "id": "Metal053B",
+  "pagina": "https://ambientcg.com/a/Metal053B",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.69,
+   0.86
+  ],
+  "costurado": false,
+  "metal": 0.914,
+  "mapas": [
+   "alt",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "ferrugem_006": {
+  "origem": "ambientcg",
+  "id": "Rust006",
+  "pagina": "https://ambientcg.com/a/Rust006",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.94,
+   0.96
+  ],
+  "costurado": false,
+  "metal": 0.012,
+  "mapas": [
+   "alt",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "ferrugem_056": {
+  "origem": "ambientcg",
+  "id": "Metal056C",
+  "pagina": "https://ambientcg.com/a/Metal056C",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.97,
+   0.91
+  ],
+  "costurado": false,
+  "metal": 0.264,
+  "mapas": [
+   "alt",
+   "cor",
+   "metal",
+   "normal",
+   "rug"
+  ]
+ },
+ "asfalto": {
+  "origem": "ambientcg",
+  "id": "Asphalt025C",
+  "pagina": "https://ambientcg.com/a/Asphalt025C",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.95,
+   1.01
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ },
+ "asfalto_031": {
+  "origem": "ambientcg",
+  "id": "Asphalt031",
+  "pagina": "https://ambientcg.com/a/Asphalt031",
+  "licenca": "CC0 1.0",
+  "licenca_url": "https://docs.ambientcg.com/license/",
+  "lado_m": null,
+  "emenda": [
+   0.97,
+   1.02
+  ],
+  "costurado": false,
+  "metal": 0,
+  "mapas": [
+   "alt",
+   "ao",
+   "cor",
+   "normal",
+   "rug"
+  ]
+ }
+}
