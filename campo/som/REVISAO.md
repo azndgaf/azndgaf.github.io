@@ -74,7 +74,7 @@ O código iguala os picos antes de tocar, então o pico acima de zero não estou
 | Jogador | 272 | -19,2 | -22,3 | -16,7 |
 | Jogadora | 272 | -21,5 | -27,7 | -15,7 |
 | Respostas | 717 | -21,1 | -29,6 | -13,6 |
-| Soltas (rua, telefone, conversa, outras) | 104 | -21,2 | -27,7 | -13,4 |
+| Soltas (rua, telefone, conversa, outras) | 104 | -21,3 | -27,7 | -13,4 |
 
 - Dois arquivos passam de 0 dB de pico real e 63 passam de -1.
 - Uns 17 arquivos não têm nada acima de 15 kHz, quase todos do grupo `g10_m`. Não atrapalha na rua.
