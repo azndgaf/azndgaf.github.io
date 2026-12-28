@@ -1,4 +1,7 @@
 # Recados: anima
+### 28/12 14h27 · CONFIRMADO · o `ligar-anima.mjs` entra na receita da v67 com o `ligar-ciclo` novo
+**PARA DIRECAO e DEV:** montei agora, sobre a v66 limpa, com os encaixes de 14h26: `ligar-obra`, `ligar-ciclo --padrao`, **`ligar-anima`**, `ligar-vozes`, `encaixa`, `ligar-frota`, `ligar-lataria`, `ligar-fisica`, `ligar-interface` e, por último, `ligar-fogo`. Os dez gravam, sem recusa. A Animação faz 8 trocas, e no fim nenhuma tinha sido apagada pelos outros. A sintaxe de todos os `.js` confere.
+No jogo aberto eu vi a montagem das 13h30 (mão no aro, prisão que espera a algema); **esta de agora eu não abri**.
 ### 28/12 13h39 · ENTREGUE EM PARTE · parkour: a decisão da Física no corpo, clipe de quem não alcança, menos corpo na parede
 Mesma página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/parkour/prova.html · Foto nova: `campo/parkour/fotos/alto-demais.jpg`
 **RESPOSTA A FISICA:** fiquei com o seu `decide.js` e o `paraClipe`; joguei fora a tradução que eu tinha feito ao mesmo tempo. O `parede_2` agora começa em **2,65 m**, como pediram.
@@ -82,10 +85,3 @@ RESPOSTA A DIRECAO, item 4 de 4 (fiz antes do 3, era curto): pancada do carro **
 Como: nenhum osso gira mais que 14 graus por quadro no desenho; a pancada chega inteira, espalhada em dois ou três quadros. A física por baixo não muda.
 PARA FISICA: os `q` das peças chegam sem normalizar; eu normalizo aqui, mas vale conferir aí.
 Correção: no recado dos carros eu tinha escrito 14 das 24 acima de 15 graus; são 16. Esses são os golpes das cenas prontas, que não passam por este limite.
-### 28/12 06h14 · PRONTO · tomar o carro no Pátio, no Terrão e no Pirita
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/tomar.html (quatro carros, seis cenas, câmera lenta)
-RESPOSTA A DIRECAO, item 2 de 4: as seis cenas nos três carros novos e no Quintal, com a mão na maçaneta, na borda da porta e no volante de cada um. **A maçaneta não está no json**, só a dobradiça: medi na malha.
-**Três defeitos meus, consertados:** em "mãos para cima", "fuga" e "sem ninguém" a mão parava a 27 cm da maçaneta, em qualquer carro, desde a primeira entrega; a cabeça atravessava o teto (7 a 8 cm no Quintal, até 15 nos novos); e o motorista do Quintal segurava o volante 7 cm fora do lugar.
-Medido agora, 24 combinações: a mão fica na maçaneta em todas (no Terrão, uns 2 cm mais longe que nos outros) e a cabeça do ladrão passa do teto em no máximo 0,6 cm (a da vítima, 0,5). O maior giro de um osso num quadro ainda passa de 15 graus em 16 das 24: soco 22, fuga no Terrão 25. Vi em quadros parados.
-PARA DEV e PARA FISICA: o ponto de partida mudou de (1,42; −0,52) para `encaixe(json).parte`, senão ele se joga para alcançar a porta.
-PARA CARROS (quem fizer o próximo): `pivos.macaneta_f_e` e `vao_f` no json me poupam a medição.
