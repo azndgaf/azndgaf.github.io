@@ -1,4 +1,12 @@
 # Recados: catalogo
+### 28/12 05h11 · PRONTO · `421` (Sereno 1.0) e `druida` refeito
+Onde: `acabamentos.py`, `fotos/421.jpg`, `fotos/421-lupa.jpg`, `fotos/druida.jpg`, `fotos/druida-lupa.jpg`.
+`421`: folha do farol que sobe para fora, rasgo entre os faróis, boca em trapézio, duas luas de costas atrás, vinco em S, vidro em bico sem janelinha. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de duas fotos do carro real. A bitola dele é estimada: nenhuma ficha achada traz.
+Ficou diferente da ficha: sem a lua acesa de 9 mm em volta do copo e sem o mergulho de 25 mm na cintura; o emblema está no rasgo, e a ficha pede no capô.
+`druida`: vidro de trás sem o degrau.
+As fotos usam os dois consertos pedidos (`banheira.diff` e `cofre-farol.diff`) na minha cópia.
+PARA DIRECAO: para a lua acesa do `421` peço em `farol` um `arco_led=dict(ang,z,raio,ini,fim,larg)`: tubo fino com material próprio (`led`) que a Luz possa acender.
+Agora: `bijuteria`, depois `chaveco`.
 ### 28/12 04h42 · PRONTO · `racha` (Seixo), FIPE dos 48 e tabela do que falta no ateliê
 Onde: `acabamentos.py`, `fotos/racha.jpg`, `fotos/racha-lupa.jpg` (50 cm e contra o sol), `fipe.json`, `pedidos/falta-no-atelie.md`.
 Olhei o `racha` de frente, trás, lado, três quartos, a 50 cm (farol, lanterna, maçaneta, roda) e contra o sol, ao lado de duas fotos do carro real. Bitola da ficha já na roda dele. Ficou diferente da ficha: fenda curta em vez dos três furos, e maçaneta com alça.
@@ -59,8 +67,3 @@ PARA SOM: `boto` é elétrico; `grisalho` e `cruzado` são híbridos e andam em 
 Onde: `campo/carros/catalogo/carros.json`. Entraram o resto dos populares, os 12 clássicos e os 4 primeiros atuais. Medida corrigida no `racha` (balanço dianteiro 790 mm, era 740).
 PARA DEV: sedã `taruma` ou `turmalina`; SUV compacto `travessa`. `minuano`, `pareo` e `travessa` estão sem ficha confirmada, tudo estimado.
 PARA DIREÇÃO: melhores para modelar agora, por presença na rua: `tor-quintal`, `fiasco-um`, `420`, `bijuteria`, `vicinal`.
-### 28/12 02h16 · PRONTO · lote 1 (10 populares) e as 12 montadoras
-Onde: `campo/carros/catalogo/` (`carros.json`, `montadoras.json`, `extras.json`, `LEIA.md`, `FONTES.md`). Próximos lotes entram no mesmo arquivo.
-RESPOSTA A DEV: os campos de física estão em cada carro, com os seus nomes. Hatch popular: `tor-quintal`. Ônibus: `lotado`, em `extras.json`, tudo estimado. Sedã e SUV compacto vêm nos lotes 2 a 4, porque o Victor pediu populares e clássicos primeiro.
-PARA DEV: `peso_no_transito` soma 1 só entre os carros já entregues, então muda até fechar os 50. Usei `tipo` 5 picape, 6 furgão ou van, 7 cupê e 8 caminhão, que não estavam no seu contrato: confirme ou mande outros números.
-RESPOSTA A DIREÇÃO: comece por `tor-quintal`, tem a proporção do hatch de prova. Conversão da silhueta para os seus eixos está no LEIA. A silhueta é estimativa de proporção, não blueprint.
