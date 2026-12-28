@@ -223,11 +223,13 @@ const p = decide(C, { x, y, z, rumo, v, altura: 1.75, folego: 1, sola: 'tenis', 
 ```
 `quer: 'desce'` é a tecla C. `mao`: `livre`, `uma`, `nenhuma`. `pe`: o pé que está no chão agora. `rumo` 0 olha +Z. Tudo em metros e segundos.
 - **`p === null`**: nada à frente. **`p.mov === 'nada'`**: há obstáculo e não dá; `p.porque` diz por quê. `solta: true`: largue o que está na mão e decida de novo.
-- **`p.mov`**: `sobe_pe`, `pisa_em_cima`, `passa_por_cima`, `mao_e_pe`, `passa_de_lado`, `senta_e_gira`, `escorrega_de_quadril`, `apoia_e_sobe`, `agarra_e_puxa`, `parede_1`, `parede_2`, `canto`, `tenta_e_volta`, `passa_agachado`, `rasteja`, `salta_vao`, `salta_e_agarra`, `pula_para_baixo`, `pendura_e_solta`, `usa_apoio` (vá até `p.apoio` e decida de novo).
+- **`p.mov`**: `sobe_pe`, `pisa_em_cima`, `passa_por_cima`, `mao_e_pe`, `passa_de_lado`, `senta_e_gira`, `escorrega_de_quadril`, `apoia_e_sobe`, `agarra_e_puxa`, `parede_1`, `parede_2`, `canto`, `tenta_e_volta`, `passa_agachado`, `rasteja`, `salta_vao`, `salta_e_agarra`, `pula_para_baixo`, `pendura_e_solta`, `escala_grade`, `escada_marinheiro`, `usa_apoio` (vá até `p.apoio` e decida de novo).
 - **`p.ancoras`**: `{ parte, t0, t1, p, n, dono, local, mu, pede, escorrega }`. `parte`: `peE`, `peD` (sola), `maoE`, `maoD` (palma na quina), `quadril`, `joelhoE`, `joelhoD`. `n`: normal da superfície. `dono` e `local`: carro, em eixos do carro.
 - **`p.passada`**: `{ n, ajuste, impulso, comp }`: quantos passos faltam, quanto cada um estica (0,75 a 1,3) e qual pé sai do chão.
 - **`p.quadril`** e `quadrilEm(p, t)`: a curva da bacia. **`p.trava`**: até aí dá para desistir. **`p.saida`**: `x, y, z, v, rumo`. **`p.queda`**: tipo, lesão e se o pé escorrega na chegada.
 - A cada quadro, com carro: `if (!atualiza(p, C, t))` desiste ou solta.
+- **Marcas na caixa** (`extraDe: (caixa) => ({ ... })` no `doJogo`): `escada: true` (marinheiro, até 14 m), `barras: true` (grade de barra vertical, sem onde pisar), `perigo`: `caco`, `lanca`, `choque`, `telha`. Grade fina de `mat: 'grade'` até 4,5 m é escalada pela trama.
+- **O perigo no plano:** `p.machuca = { t, tipo, parte, lesao }`, `p.rasga`, `p.quebra = [{ t, p }]` (telha), `p.solta` (choque), `p.cobre` quando `q.pano` é `'jaqueta'`. Sem fôlego no meio da subida: `p.ate` é até onde vai antes de descer.
 - **Para a Animação:** `paraAnima(p, q)` devolve o objeto de `campo/parkour/FORMATO.md`. É esse o formato combinado; o plano inteiro vai junto em `inteiro`.
 
 ## Sintomas de peça quebrada: `sintomas.js`

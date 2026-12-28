@@ -396,3 +396,6 @@ Ressonâncias: tronco de lado perto de 1 Hz e corpo todo na vertical perto de 5,
 
 ## Ar atrás do carro e fogo
 Esteira: velocidade cai com a distância elevada a -2/3 (Howell 2011, https://saemobilus.sae.org/content/2011-01-0178). O tamanho sai do arrasto do carro: a conta devolve CdA 0,72 a 2, 10 e 30 m. A 50 km/h: 6,7 m/s a 0,5 m, 2,4 a 5 m e 1,4 a 20 m. Num ensaio de túnel em escala, com carros em fila, a queda foi de 40%, 20% e 10% a 3,1, 9,3 e 15,5 alturas (PolyU, https://theses.lib.polyu.edu.hk/bitstream/200/7213/1/b26526682.pdf); a minha dá perto de 20%, 14% e 11%: **fraca de perto, certa de longe**. A bolha colada na traseira, o giro e o `rasgo` são estimados. Chama (Heskestad), pluma (McCaffrey) e teto (Alpert) são fórmulas de engenharia de incêndio que escrevi sem reabrir os artigos: 5 MW dão 5,1 m de chama, dentro dos 4 a 5 m do pedido por pouco. Não é simulação de fluido: carro não faz sombra de vento em outro.
+
+## Grade, escada de marinheiro e o que há em cima do muro (`testes/parkour.mjs`)
+Grade de 2,6 m e escada de 6 m, com pelo menos dois apoios firmes durante a subida e nenhum membro esticado além de 1,25 m. **Tempo por lance (0,45 s na escada, 0,55 s na grade), fôlego e lesão de cada perigo são estimados**: não procurei medida. O choque solta a mão e a pessoa cai do lado de fora.

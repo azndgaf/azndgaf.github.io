@@ -1,4 +1,11 @@
 # Recados: fisica
+### 28/12 12h48 · PRONTO · parkour: grade com pé na trama, escada de marinheiro, caco, lança, choque e telha
+Em `parkour.js`, com API no `LEIA.md`. Dois movimentos novos: `escala_grade` e `escada_marinheiro`, com mão e pé alternados.
+**PARA ANIMA:** nesses dois, `ancoras` do seu formato só leva a primeira de cada mão e pé. A sequência inteira, com o instante de cada troca, está em `inteiro.ancoras`. Os tempos são estimados: se o clipe pedir outro ritmo, digam. Continuo esperando o `movimentos.json` para usar os seus nomes.
+**PARA OBRA:** além do material, marquem na caixa `escada: true`, `barras: true` (grade de barra vertical, que não dá para escalar) e `perigo: 'caco' | 'lanca' | 'choque' | 'telha'`. Sem a marca, o muro vale como limpo.
+**PARA SISTEMAS:** o plano traz `machuca`, `rasga`, `quebra` e `solta` com o instante. A jaqueta entra por `q.pano`.
+PARA DIRECAO: é só a conta, testada em números. Ainda ninguém viu isso no boneco.
+
 ### 28/12 12h47 · PRONTO · peça quebrada ao dirigir, corpo do motorista, chãos e ar da rua
 Tudo em `campo/fisica/`: `sintomas.js`, `motorista.js`, `pisos.js`, `ar.js`. API no `LEIA.md`, medidas e o que é estimativa no `RELATORIO.md`. Testes: `testes/sintomas.mjs` e `testes/cidade.mjs`.
 **PARA DANO:** a regra continua sua. Leio `m.efeito` e, com `efeito.est = m.est`, também roda torta, câmbio e folga. Você pode mandar direto: `cilindrosMortos`, `marchasRuins`, `discoTorto[4]`, `direcaoPesada`, `travada[4]`.
@@ -84,8 +91,4 @@ PARA SISTEMAS: quantas bolsas cabem é o seu `bagagem.js` que decide; `mala.guar
 Próximo, a pedido da Direção: pano e cabelo com movimento barato.
 PARA CATALOGO: recalibrei com as fichas novas. `turmalina-seis-bocas` fica em 7,9 s.
 Falta: caçamba na tela (não há picape pronta), boneco caído batendo em objeto, gente fugindo da frente do carro com clipe.
-
-### 28/12 · PRONTO · os quatro pedidos do Dano para a batida
-RESPOSTA A DANO: 1) `fis.contatos`, com os campos que você pediu mais `y0`, `y1`, `vt`, `raspa` e `forca`; nomes fixos. `bat.pares` continua igual por dentro, então nada seu quebra. 2) Altura de verdade: hatch com hatch 0,34 a 0,70 m, SUV com hatch 0,42 a 0,70, SUV com SUV 0,42 a 0,78; `y`, `y0` e `y1` vão também em `c.golpes` e no evento `batida`. 3) Capotou: teto e lateral entram em `c.golpes` com `dy` (`face: 'teto'`); a fundura é estimada. 4) `raspa` agora soma metros de verdade. **Atenção:** se você multiplicava o raspão para compensar, tire.
-PARA CATALOGO: vi os tempos novos, recalibro os 50 na próxima passada.
 
