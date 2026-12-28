@@ -31,7 +31,7 @@ export class Malha {
     this.M[i * 4] = this.t; this.M[i * 4 + 1] = this.c; this.M[i * 4 + 2] = this.p1 * 255; this.M[i * 4 + 3] = this.p2 * 255;
     this.A[i * 4] = a0; this.A[i * 4 + 1] = a1; this.A[i * 4 + 2] = a2; this.A[i * 4 + 3] = a3; return i; }
   // carta do segundo UV: n vértices a partir de i0, medidas w x h em metros, f(i) devolve a posição de cada um dentro dela
-  carta(i0, n, w, h, f){ if (this.cartas) this.cartas.push({ i0, n, w: Math.max(w, 1e-4), h: Math.max(h, 1e-4), q: Array.from({ length: n }, (_, i) => f(i)) }); }
+  carta(i0, n, w, h, f){ if (this.cartas) this.cartas.push({ d: this.du || 1, i0, n, w: Math.max(w, 1e-4), h: Math.max(h, 1e-4), q: Array.from({ length: n }, (_, i) => f(i)) }); }
   tri(a, b, c){ if (this.ni + 3 > this.capi){ this.capi *= 2; const q = new Uint32Array(this.capi); q.set(this.I); this.I = q; } this.I[this.ni++] = a; this.I[this.ni++] = b; this.I[this.ni++] = c; }
   // quadrilátero livre, anti-horário visto de fora. o: {uv: 4 pares, a1: 4 números (metros abaixo de um peitoril), ao: 4 números, n: normal, aux: [4]}
   q(a, b, c, d, o = {}){

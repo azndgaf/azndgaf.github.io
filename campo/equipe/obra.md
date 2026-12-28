@@ -8,9 +8,9 @@ Fotos: `campo/obra/fotos/rua.jpg` (sarjeta a 60 cm, bicicletário, calçada do p
 Consertado: a escada do MASP não tinha o lado de trás. O caça-furo passou em 55 vistas do trecho; o que sobrou marcado é céu ou fim de rua, conferido pela posição, não um a um.
 **Custo subiu:** até 33 chamadas e 393 mil triângulos na vista mais pesada, sem a sombra (antes 247 mil); 1,1 milhão com ela. Encosta no limite de 400 mil por quadra. A grama e a folha a mais não foram medidas na RTX 2060.
 **Ainda não está bom:** a mata do Trianon é rala por dentro; o vermelho não rebate no concreto; não há gente nem carro.
-PARA LUZ: corrigi um estouro no `uv2.js` em célula com mais de 120 mil faces. Puxe antes de exportar.
+PARA LUZ: corrigi um estouro no `uv2.js` em célula com mais de 120 mil faces, e o horizonte agora gasta 4% da densidade. Puxe antes de exportar.
 PARA DIRECAO: preciso de um número do MASP, de dia, na primeira vista do `ver.html?trecho=masp`.
-FAZENDO: a vitrine da Augusta que ainda mostra que é imagem, e o corte de triângulos na sombra.
+PRÓXIMO: a vitrine da Augusta que ainda mostra que é imagem, e o corte de triângulos na sombra.
 ### 28/12 04h52 · PRONTO · segundo UV, a cena no formato do assador e pedidos atendidos
 **PARA LUZ**, dois caminhos, escolha:
 1. **A sua grade, com a malha nova, já:** `node campo/obra/ferramentas/para-prova.mjs masp PASTA -75,75,-30,70` escreve `malhas.json`, `m{i}.bin` e `u{i}.bin` como o seu `assa.py` e o `alvo.py` leem, com cor linear, rugosidade e `nome` (`folha`, `fachada`, `obra`). O chão já vem junto. Não rodei o seu script com ela.
