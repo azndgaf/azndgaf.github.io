@@ -77,7 +77,8 @@ const luz = new Luz({ renderer, scene, camera, U, qualidade: touch0() ? 'baixa' 
   loja(x, s){ for (const q of QUADRAS) if ((q.lado > 0) === (s > 0) && x >= q.x0 && x < q.x1) return BRILHO_LOJA[q.tipo] ?? .8; return .8; } });
 ligaLuz(luz); PANO.value = luz.ceu.pano.texture; U.shOn.value = 0; scene.updateMatrixWorld(true); luz.assa(); window.__luz = luz; luz.assado(new URL('./luz/vao-15', import.meta.url).href).catch((e) => console.warn('Luz: ' + e.message));
 function touch0(){ return matchMedia('(pointer:coarse)').matches; }
-function luzesDoTransito(){ const L = luz.vivas; L.length = 0; if (U.lampOn.value < .02) return; for (const c of life.vehicles){ if (c.fora || Math.abs(c.x - camera.position.x) > 230) continue; const dx = c.ux !== undefined ? c.ux * (c.dir || 1) : (c.dir || 1), dz = c.uz !== undefined ? c.uz * (c.dir || 1) : 0, m = (c.len || 4) / 2; L.push(farol(c.x + dx * m, .72, c.z + dz * m, dx, dz)); } }
+function luzesDoTransito(){ const L = luz.vivas; L.length = 0; if (U.lampOn.value < .02) return; for (const c of life.vehicles){ let x = c.x, z = c.z, dx, dz, y = 0; if (c.din && c.fis){ const e = c.fis.elements; x = e[12]; z = e[14]; y = Math.max(0, e[13] - .6); dx = e[0]; dz = e[2]; const g = Math.hypot(dx, dz) || 1; dx /= g; dz /= g; } else { if (c.fora) continue; dx = c.ux !== undefined ? c.ux * (c.dir || 1) : (c.dir || 1); dz = c.uz !== undefined ? c.uz * (c.dir || 1) : 0; } const lon = Math.hypot(x - camera.position.x, z - camera.position.z); if (lon > 230) continue; const m = (c.len || 4) / 2 + .06;
+  if (lon < 34 && (c.len || 4) > 3) for (const s of [-.6, .6]) L.push(farol(x + dx * m - dz * s, .7 + y, z + dz * m + dx * s, dx, dz, .55)); else L.push(farol(x + dx * m, .72 + y, z + dz * m, dx, dz)); if (lon < 60) L.push(farol(x - dx * m, .8 + y, z - dz * m, -dx, -dz, (c.v ?? 5) < 1.5 || c.brake ? 1 : .35, true)); } }
 
 /* ---------- pós-processamento ---------- */
 const touch = matchMedia('(pointer:coarse)').matches;
