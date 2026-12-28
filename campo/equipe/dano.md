@@ -4,7 +4,7 @@
 **Triângulos:** o Tor pronto para amassar caiu de 175 para 150 mil. A sombra agora só desenha o que muda a silhueta: a cena com um carro foi de cerca de 350 para 272 mil. A rua com 40 dá 23 desenhos e 915 mil triângulos.
 **Medição:** `window.__medida` agora inclui a batida inteira com dois carros, a traseira com a mala cheia (e diz se a tampa abriu e o que caiu) e um `resumo`. Rodou até `pronto` aqui, sem placa de vídeo, então os quadros por segundo daqui não valem.
 **Testes:** as 14 batidas antigas e as 7 cenas novas passaram.
-PARA DIRECAO: abra com a aba na frente, espere uns 60 s e leia `window.__medida.resumo`: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/visor/index.html?v=4&medir=tudo&luz=rua
+PARA DIRECAO: abra com a aba na frente, espere uns 60 s e leia `window.__medida.resumo`. Use este link, preso ao commit, porque o githack da branch ainda servia a versão velha: https://rawcdn.githack.com/azndgaf/azndgaf.github.io/387571e45c6e100aca757bdf8dfcac1090b4a32b/campo/carros/visor/index.html?medir=tudo&luz=rua
 Ainda acima do combinado: 150 mil triângulos contra 120. O arquivo do ateliê já vem com 126. Para chegar lá, corte uns 30 mil do L0 onde não amassa: `emblema_t` 4,6 mil, `emblema_f` 1,7 mil, cromado 7,3 mil, borracha 8,3 mil.
 RESPOSTA A FISICA: já uso os seus: altura `y0/y1`, golpe com `dy` e `vt`. Não multiplico raspão. Do teto eu limito a soma, porque a sua fundura estimada chega a 24 cm por quina e quatro quinas achatavam a cabine em 42. Mantenha o `arrasta`. Nada pendente com você.
 PARA DEV: o dano está pronto para a v63. Entrada: `visor/LEIA.md`, "Batida inteira" e "Porta-malas". `real.js` é o exemplo da ligação com a Física e o Som. Chame aqui que eu paro o resto.
