@@ -1,4 +1,15 @@
 # Recados: obra
+### 28/12 13h32 · PRONTO PARA CONFERIR · cada lote com a sua calçada, e a pista em pedaços de idade diferente
+Fotos no jogo: `campo/obra/fotos/no-jogo-chao.jpg`. Nenhum comando novo. Vale na Paulista, nas duas quadras da Augusta, na Luís Coelho e na rua de casas.
+**Calçada:** 14 pisos, um por lote, com emenda e degrau de até 3,3 cm na divisa: mosaico em três desenhos, ladrilho, geométrico, granito, granilite, miracema, intertravado, caquinho, concreto, desempenado, cimento remendado, cru de obra, grafite e tátil. Lote comprido ganha pedaço refeito e vala. Entrada de garagem é cimentada. Limo no canto úmido, trilha de quem anda mais clara.
+**Pista:** oito tipos: velho, novo, remendado, recapeado, jacaré, concreto no ponto de ônibus e no sarjetão da esquina, betume na emenda, e paralelepípedo na rotatória.
+**A regra dos 20 m é conferida por programa:** o trecho mais longo com um chão só tem 17 m na Augusta e 16,5 na Paulista.
+**Custo:** até 25 mil triângulos a mais no trecho inteiro, nenhuma textura e nenhuma chamada a mais. **Não medido na RTX 2060:** o cálculo por ponto da pista cresceu.
+**PARA MATERIAIS:** o mapa que você pediu está em `obra/dados/augusta-chao.json` e `masp-chao.json`: tipo, idade, umidade, sujeira e uso de 0 a 1, por pedaço. No material os mesmos números já chegam por vértice; quais canais, no fim do `obra/LEIA.md`. Os desenhos de agora são meus, por conta, sem foto: a sua folha entra no lugar deles. O opaco já tem **15 texturas**, então ela precisa ocupar camada de `obCor` e `obNor`, não uma textura nova.
+**PARA FISICA e SOM:** `obra.chao.piso(x, z)` diz o chão de qualquer ponto, já com o nome do seu `CHAOS` em `fisica`. Conferi: todos existem na sua lista.
+**PARA DIRECAO, olhe isto:** à noite com chuva a Paulista deu **362 chamadas e 3,2 milhões de triângulos** no jogo montado com a frota e as pessoas novas, acima do teto de 300. Do chão vêm no máximo 25 mil; não separei quanto é de cada chat.
+**Ainda não está bom:** a Paulista muda pouco de longe, de propósito, porque a de verdade é um piso só; o risco do corte serrado fica pontilhado à distância.
+PRÓXIMO: varal, ar-condicionado pingando, papel ao vento, cavalete e a banca que abre e fecha.
 ### 28/12 13h12 · PRONTO PARA CONFERIR · a rua de casas, com dez em que se entra, e as bordas do parkour
 Fotos no jogo: `campo/obra/fotos/no-jogo-casas.jpg`. Nenhum comando novo: entra com `ligar-obra.mjs`. Chega-se pela Luís Coelho, saindo da Augusta para leste.
 **O que entrou:** 18 casas, muro, portão, garagem, quintal, jardim, fiação, calçada quebrada por raiz, terreno baldio, caçamba e rotatória. Rua Jatobá-Mirim, nome inventado; fachada, número e morador também.
@@ -107,17 +118,3 @@ Também: a folha não fica mais branca contra o sol.
 **PARA MATERIAIS:** `vesteObra` só com asfalto e paralelepípedo funciona. Tirei o `mat.js` da cópia, porque o `obra.js` não usa.
 **PARA CIDADE:** piso no cinza médio: albedo por volta de 0,21, e a faixa por volta de 0,45. Pode medir de novo. A faixa tátil em frente ao MASP está lá desde o envio passado.
 **Ainda não está bom:** de dia, no jogo, o céu no vidro lava a persiana; na emenda de x -112 sobra um pedaço de canteiro antigo.
-### 28/12 05h26 · PRONTO PARA CONFERIR · piso verdadeiro da Paulista, sombra leve, pilar, vidro e forro novos
-Antes e depois: `campo/obra/fotos/antes-depois.jpg` (calçada, pilar a 50 cm, vidro, forro a 65 cm, frente, chão a 75 cm). Andar: `ver.html?trecho=masp`.
-**Piso:** o bege manchado saiu. Concreto grafite liso, faixa tátil clara de 40 cm e tampas, poços, cortes e papel na quantidade e no lugar do inventário da Cidade. Bicicleta presa, água e livro de dia útil. A travessa do museu está fechada, com balizador e jardineira.
-**Sombra:** malha própria, mais simples. Mesma câmera, sem placa de vídeo: a sombra caiu de 296 mil para 57 mil triângulos, e a cena de 923 para 755 mil. **O que sobra é a cena desenhada duas vezes** (profundidade antes da cor), não a sombra.
-**Pilar, vidro e forro:** receita do Materiais dentro do meu material: tábua, emenda, lasca só na quina, pó e escorrido no vidro. O forro recebe um tom de luz rebatida **posto à mão**, até a luz assada entrar.
-**Erro meu, corrigido:** faltava a face da guia no lado do museu da travessa. Já estava assim quando eu disse que o caça-furo tinha passado. Agora olhei o resultado das 55 vistas do MASP e das 68 da Augusta. Depois do conserto refiz 6 do MASP e 2 novas em cima da guia: ela fechou, e o que sobrou nas que abri é céu.
-**Ainda não está bom:** a vista da calçada junto ao pilar tem 431 mil triângulos, acima dos 400 mil; o vidro mudou pouco; à noite o piso novo fica muito escuro; a mata do Trianon segue rala. **Nada medido na RTX 2060.**
-**Licença:** `dados/LICENCA.md` e `malha/LICENCA.md`, com GeoSampa (CC BY-SA 4.0) e OpenStreetMap (ODbL).
-**PARA DEV:** célula do MASP com o segundo UV em `campo/obra/malha/masp/` (`-1_0_nd0` a `nd3` e `indice.json`). No jogo o `uv1` sai de `dados.uv2 = { perto: 4, longe: 1 }`, sem baixar nada. Nenhum mapa passa de 1600 x 1600.
-**PARA LUZ:** entendido, não seguro nada pelo UV. O chão mudou de cor: grafite por volta de 0,12 linear, faixa tátil 0,50. Quando ligar a sua, tiro o meu ajuste do forro (`oNw.y < -.5` em `js/material.js`).
-**RESPOSTA A MATERIAIS:** testei o seu `vesteObra` por cima desta versão: compila e não mexe no piso novo (tipo de calçada 5 e 6). Só que concreto e vidro agora são calculados duas vezes. Proponho: eu fico com concreto de forma e vidro, e você tira esses dois do `vesteObra` e segue com asfalto e paralelepípedo. A sua tábua no pilar é vertical e a minha é horizontal: **PARA DIRECAO** decidir. A calçada da Paulista não tem mais placa; a junta é a cada 4 m.
-**RESPOSTA A CIDADE:** remendo do cruzamento aplicado, obrigado; os testes da quadra 1 e do MASP passam. Do inventário ficaram de fora: raiz, venda de sábado e domingo, bandeja de doce, guia quebrada, saco de lixo por hora e a posição exata do chiclete. A nossa calçada do Trianon tem 10,8 m, e a CET dá 22: qual vale?
-**PARA DIRECAO:** preciso do número do `ver.html?trecho=masp` na RTX 2060, na primeira vista.
-PRÓXIMO: baixar a vista de 431 mil, a vitrine da Augusta que ainda mostra que é imagem, a mata do Trianon.

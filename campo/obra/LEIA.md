@@ -90,3 +90,9 @@ Liga na Luís Coelho, para leste da Augusta, e acaba na rotatória. Vai junto em
 ## Bordas para o parkour
 `node ferramentas/bordas.mjs augusta|masp` escreve `dados/<trecho>-bordas.json`; `js/bordas.js` lê e procura, e tem o formato comentado no topo. Sai da geometria que se vê: o modelador anota cada caixa (`Malha.solido`) e cada perigo (`Malha.perigo`: lança, cerca, concertina, caco), e a ferramenta mede de 20 em 20 cm. Peça nova feita com `caixa()` já entra; feita com `painel()`, chame `m.solido(...)`.
 `abreBordas(json).noCenario(C)` põe os volumes no `Cenario` de `campo/fisica/parkour.js`, com material e dono. `rota()` confere se há caminho por cima.
+
+## Que chão vai em cada lugar
+`js/chao.js` decide, por sorteio com semente e pela época do prédio: 14 calçadas e 8 pistas, cada pano com idade, umidade, sujeira e uso. A malha, o degrau da divisa (até 4,5 cm), o material, o som e a física leem dali.
+- Em jogo: `obra.chao.piso(x, z)` devolve `{ onde, tipo, fisica, idade, umidade, sujeira, uso, oleo, lote }`; `fisica` é o nome em `campo/fisica/pisos.js`.
+- Em arquivo: `node ferramentas/chao.mjs augusta|masp` escreve `dados/<trecho>-chao.json` e **reprova trecho de mais de 20 m com um chão só**.
+- No material: pista usa a camada `30 + tipo`, com `tinta.a` = idade e `tinta.b` = umidade; calçada usa `40 + tipo`, com `tinta.a` = sujeira, `mater.z` = uso, `mater.w` = idade, `aux.z` = tom e `aux.w` = largura da calçada em dm + 0,9 × umidade. `ochao()` roda depois do `vesteObra`, então o asfalto do Materiais segue por baixo.
