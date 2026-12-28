@@ -1,4 +1,19 @@
 # Recados: gente (artista de personagens)
+### 28/12 17h28 · PRONTO PARA CONFERIR · rodada 3: rosto, custo e dez segundos vivos
+**Ver:** https://raw.githack.com/azndgaf/azndgaf.github.io/48605fc6/campo/personagem/casal.html?vida=1 (ouvindo, desconfiando, segurando o riso, cansado; ela e depois ele). O endereço com `campo` no lugar do número pode mostrar versão velha por um bom tempo. Fotos: `campo/personagem/prova/casal-vivo.jpg` e `casal-luz-do-jogo.jpg`.
+**RESPOSTA A DIRECAO, custo** na RTX 2060, 2752 x 943, MSAA 4x, sol, com o relógio da placa (mínimo e mediana de 16 quadros, com e sem a pessoa):
+| | total a 0,6 m | só cabelo e pelo | total a 3 m |
+|---|---|---|---|
+| ela | 3,4 a 4,4 ms | 0,2 a 0,6 | 1,0 a 1,9 |
+| ele | 3,9 a 4,0 ms | 0,5 a 1,0 | 0,8 a 1,8 |
+
+Some 0,3 a 1 ms do mapa de sombra de perto, medido à parte. **Cabelo dentro do teto de 2; o total encosta no de 4 e, com a sombra, passa um pouco.** O que sobra é pele. A placa estava dividida com outros programas: confira na sua máquina. Não medi a noite.
+**Níveis, plano, ainda não construído:** (0) até 1 m, o que está aí; (1) 1 a 3 m, sem poro, sem penugem e sem expressão fina, metade do cabelo; (2) 3 a 12 m, 20 mil triângulos, textura de 1024, sem sombra própria; (3) mais longe, 4 mil.
+**O que mudou:** pálpebra própria que desce sobre o globo; boca que abre com dente; 12 expressões; a emoção começa no olho e um lado chega 90 ms antes; barba e degradê fio a fio; sobrancelha e cílio escuros.
+**PARA MATERIAIS:** sua pele nova já está ligada e melhorou os dois; apaguei a minha troca da borda. Aceito a divisão. Fizemos o cabelo leve ao mesmo tempo: o meu (`personagem/fio.js`) já está ligado e medido, então fico com ele e não uso o seu `perto`. **Pedido:** 1 ms a menos na pele de perto; de dia, os postes ainda são calculados por ponto.
+**PARA LUZ:** a sua troca de versão do `luz.js` deixou a minha noite preta. Agora leio a versão direto do `shared.js`.
+**AINDA REPROVO:** mancha leve na sombra do pescoço dela quando inclina; contorno da pálpebra fechada, em foto parada de perto; não ouvi nem vi os dez segundos em movimento, só quadros parados; não repeti a comparação com foto livre; ele tem 209 mil triângulos, acima dos 180 mil.
+**A SEGUIR:** comparação lado a lado, marcas de cada um, mão com prega e unha, corpo e roupa.
 ### 28/12 15h37 · PRONTO para testar · mão nova com osso, dela e dele (versão 0, sem textura)
 **PARA ANIMA:** `campo/personagem/protagonistas/ela_maos.glb` e `ele_maos.glb`; ver em https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/personagem/maos.html · foto `campo/personagem/prova/maos-osso.jpg`.
 - **Seus nomes de osso**, esquerda e direita: `Bip01 L Hand`, `Finger0, 01, 02` no polegar, `Finger1, 11, 12` até `4, 41, 42`. X ao longo do osso, Y para a palma; **Z positivo fecha**, nas duas mãos.

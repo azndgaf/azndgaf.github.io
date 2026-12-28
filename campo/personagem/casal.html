@@ -5,7 +5,7 @@
 <script type="module">
 // Os protagonistas na luz do jogo: mesma cena e mesma imagem final de campo/luz/masp.html, com MSAA 4x. Arraste para girar, roda para chegar perto.
 import * as THREE from 'three'; import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'; import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { U, lit, ENVU, LAMP, LEDG } from '../luz/jogo/js/shared.js?v=64'; import { makeEnv, ligaLuz } from '../luz/jogo/js/env.js?v=64';  import { criaObra } from '../obra/js/carga.js'; import { vesteLuz, ligaObra } from '../luz/obra.js'; import { criaFila } from '../luz/fila.js'; import { criaProtagonista } from './protagonista.js?v=2612281725'; import { Atuacao, CENAS } from './ator.js?v=2612281725';
+import { U, lit, ENVU, LAMP, LEDG } from '../luz/jogo/js/shared.js?v=64'; import { makeEnv, ligaLuz } from '../luz/jogo/js/env.js?v=64';  import { criaObra } from '../obra/js/carga.js'; import { vesteLuz, ligaObra } from '../luz/obra.js'; import { criaFila } from '../luz/fila.js'; import { criaProtagonista } from './protagonista.js?v=2612281728'; import { Atuacao, CENAS } from './ator.js?v=2612281728';
 // o mesmo módulo de luz que o shared.js usa, com a mesma versão: se carregar dois, a noite fica sem poste
 const vL = (await (await fetch('../luz/jogo/js/shared.js?v=64')).text()).match(/luz\/luz\.js\?v=\d+/)[0], { Luz } = await import('../luz/jogo/js/' + vL);
 const q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i), prova = q.has('prova'); if (prova) document.body.classList.add('limpo');

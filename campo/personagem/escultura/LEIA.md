@@ -11,3 +11,5 @@ python3 monta.py ela     # cabelo, sobrancelha, cílio, barba, olho, camiseta, G
 python3 argila.py ela saida.png frente tres perfil       # foto em barro no Cycles
 ```
 `zonas.py`: linha do cabelo, sobrancelha, lábio e barba, usados pela cor e pelo cabelo. `forma.py` e `malha.py` são da base antiga.
+
+Para refazer `_pele.webp`, monte antes com `SEMPALP=1 python3 monta.py ela`, rode `assa_pele.py` e monte de novo sem a variável: a lâmina da pálpebra repete o UV da pele e sujaria a folha.
