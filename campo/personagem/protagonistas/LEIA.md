@@ -13,3 +13,11 @@ ela.userData.sombra.passo(renderer, U.sunDir.value, centroDaCabeca);       // a 
 - Ainda **sem osso**: é cabeça e ombro parados. Sem níveis de distância.
 
 Refazer, em `escultura/`: `rosto.py` (escultura) → `assa.py` (texturas) → `monta.py` (cabelo, olho, camiseta, GLB) → `../../letreiros/ferramentas/assa_pele.py`. Menos de dois minutos por pessoa.
+
+# Mãos (versão 0, com osso, sem textura)
+`ela_maos.glb` e `ele_maos.glb`: antebraço e mão, esquerda e direita, 14 mil triângulos cada. Ver: `maos.html`.
+- Ossos: `Bip01 L Forearm > Hand > Finger0, 01, 02` (polegar) e `Finger1..4` com `11, 12`, `21, 22`... Os mesmos nomes do Biped; direita com `R`.
+- Eixos: X ao longo do osso, Y para a palma, Z dobra. **Giro positivo em Z fecha**, nas duas mãos, inclusive o polegar.
+- O repouso é a mão aberta da escultura, não o da Rocketbox. O comprimento dos ossos também muda: o nó do dedo está onde ele fica de verdade (na Rocketbox ele cai uns 2 cm para a ponta).
+- `criaMaos(nome).capsulas[osso] = { comprimento, raio, polpa }`, em metros. `polpa` é a distância do osso até a pele do lado da palma.
+- `mao.js` tem `poeMao(m, 'L', 'punho', k)` e seis poses de prova.

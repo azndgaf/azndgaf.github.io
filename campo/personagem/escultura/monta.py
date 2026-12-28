@@ -37,72 +37,82 @@ TI=[(4/2048,508/2048),(516/2048,1020/2048),(1028/2048,1532/2048),(1540/2048,1884
 espelha=lambda t:t if rn.random()<.5 else t[::-1]
 cab=Tiras();x,y,z=XC.T;h=linha(NOME,x,y,z);couro=(h>0)&fora[F].all(1)
 if ELA:
-    i=np.nonzero((np.abs(Q[:,0])<.3)&(Q[:,2]<-10)&(np.abs(Q[:,1]-3.6)<.3))[0];NO=Q[i[Q[i,2].argmin()]]+np.array([0,.1,-.9])
-    def puxa(p,n,alt,solta=0.):
-        """do couro até o elástico, colado na cabeça"""
-        o=[p-n*.05];q=p.copy();
-        for k in range(60):
+    i=np.nonzero((np.abs(Q[:,0])<.3)&(Q[:,2]<-10)&(np.abs(Q[:,1]-1.2)<.3))[0];NO=Q[i[Q[i,2].argmin()]]+np.array([0,.1,-1.0])
+    VT=lambda P:.95*sm(2.5,8.5,P[:,1])*sm(5.5,-3,P[:,2])*sm(-19.5,-13,P[:,2])+.30*sm(-2,2,P[:,1])      # volume: um dedo de ar no alto e nos lados
+    def penteia_(p,n,alt,solta,ons):
+        """da raiz, afastando da risca, por cima da cabeça até o elástico"""
+        o=[p-n*.05];q=p.copy();ld=np.sign(p[0]-RISCA) or 1.;frente_=sm(-9,-1,p[2])*sm(3.5,6.5,p[1]);s=0.;v0=None
+        for k in range(70):
             v=NO-q;D=np.linalg.norm(v)
-            if D<1.6: break
-            _,nn=pele(q);t=nor(v-nn*(v@nn)*.92);q=q+t*min(1.25,D*.5);dd,nn=pele(q);f=min(1,(k+1)/3);q=q+nn*(alt*f+solta*np.sin(k*.55)*f-dd)*(1 if D>3.5 else D/3.5*.8);o.append(q.copy())
-        o.append(NO+rn.normal(0,.28,3)*[1,1,.4]);return np.array(o)
+            if D<1.7: break
+            _,nn=pele(q);w=frente_*np.exp(-(s/6.5)**2);al=nor(v)*(1-w)+np.array([ld*1.15,-.15,-.35])*w;t=nor(al-nn*(al@nn)*.95)
+            if v0 is not None: t=nor(v0*.45+t*.55)
+            v0=t;pas=min(1.15,D*.45);q=q+t*pas;s+=pas;dd,nn=pele(q);f=sm(0,3.2,s);h_=(alt+VT(q[None])[0])*f+solta*np.sin(s*.9+ons)*f;q=q+nn*(h_-dd)*(1 if D>4 else max(D-1.2,0)/2.8*.85);o.append(q.copy())
+        o.append(NO+rn.normal(0,.30,3)*[1,1,.4]);return np.array(o)
     def liso(P,pas):
+        for _ in range(2): P=np.concatenate([P[:1],(P[:-2]+2*P[1:-1]+P[2:])/4,P[-1:]])
         s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];m=max(4,int(s[-1]/pas)+1);u=np.linspace(0,s[-1],m);return np.stack([np.interp(u,s,P[:,j]) for j in range(3)],1),s[-1]
-    for cam,(n,alt,la,ti,co) in enumerate(((900,.09,.55,(0,),.60),(760,.21,.46,(0,1),.82),(380,.32,.34,(1,1,2),1.0))):
-        w=couro*(1.6*np.exp(-h/1.1)+np.exp(-h/3)*.6+.13);R_,Nr,Xr=raizes(w,n)
+    livre=1-risca(x,y,z)
+    for cam,(n,alt,la,ti,co) in enumerate(((880,.05,.58,(0,),.58),(780,.20,.46,(0,1),.82),(460,.36,.33,(1,1,2),1.0))):
+        w=couro*livre*(1.5*np.exp(-h/1.1)+np.exp(-h/3)*.6+.13+.5*np.exp(-((x-RISCA)/1.0)**2)*(z>-8)*(y>5));R_,Nr,Xr=raizes(w,n)
         for iq,(p,nr) in enumerate(zip(R_,Nr)):
-            P,c=liso(puxa(p,nr,alt*rn.uniform(.8,1.25),.03 if cam else .0),2.0);
-            _,nn=pele(P);m=len(P);t=np.linspace(0,1,m);hb=linha(NOME,*Xr[iq]);lw=la*rn.uniform(.8,1.2)*(np.interp(hb,[0,2.2],[.26,.8])*(1-sm(0,.3,t))+sm(0,.3,t))*(1-.55*sm(.72,1,t));ral=hb<rn.uniform(.5,1.7);lw=lw*(1.7 if ral else 1);cab.poe(P,nn,lw,espelha(TI[2 if ral else rn.choice(ti)]),co*rn.uniform(.82,1.15)*(1-.25*sm(.85,1,t)),(0,.86))
-    # rabo: sai do elástico, sobe um pouco e cai em onda atrás do ombro
-    cen=np.array([[0,0,0],[.2,.5,-1.8],[.9,-.6,-3.6],[1.9,-4.2,-4.6],[2.9,-9,-4.4],[3.7,-14,-3.9],[4.3,-19,-3.9],[4.5,-24,-4.2],[4.4,-28.5,-4.6]])*1.;s0=np.linspace(0,1,len(cen))
-    for k in range(330):
-        a=rn.uniform(0,6.283);r=np.sqrt(rn.uniform(0,1));fim=rn.uniform(.72,1.) if r<.8 else rn.uniform(.6,1);t=np.linspace(0,fim,20);C=np.stack([np.interp(t,s0,cen[:,j]) for j in range(3)],1)
+            P,c=liso(penteia_(p,nr,alt*rn.uniform(.6,1.4),.05*cam,rn.uniform(0,6)),2.0);_,nn=pele(P);m=len(P);t=np.linspace(0,1,m);hb=linha(NOME,*Xr[iq]);ral=hb<rn.uniform(.5,1.9);lw=la*rn.uniform(.8,1.2)*(np.interp(hb,[0,2.2],[.40,.8])*(1-sm(0,.3,t))+sm(0,.3,t))*(1-.55*sm(.72,1,t))*(1.4 if ral else 1)
+            cab.poe(P,nn,lw,espelha(TI[2 if ral else rn.choice(ti)]),co*rn.uniform(.75,1.2)*(1-.25*sm(.85,1,t)),(0,.9),torce=rn.normal(0,.10*cam))
+    cen=np.array([[0,0,0],[.2,.1,-1.9],[.9,-1.4,-3.5],[1.9,-5,-4.3],[2.9,-9.5,-4.1],[3.7,-14,-3.7],[4.3,-18.5,-3.7],[4.5,-23,-4.0],[4.4,-27,-4.4]])*1.;s0=np.linspace(0,1,len(cen))
+    for k in range(360):
+        a=rn.uniform(0,6.283);r=np.sqrt(rn.uniform(0,1));fim=rn.uniform(.66,1.) if r<.8 else rn.uniform(.5,1);t=np.linspace(0,fim,20);C=np.stack([np.interp(t,s0,cen[:,j]) for j in range(3)],1)
         for _ in range(2): C[1:-1]=(C[:-2]+2*C[1:-1]+C[2:])/4
-        rr=r*(.75+2.3*sm(0,.45,t)-.9*sm(.65,1,t))*(1+.1*np.sin(t*9+a*2));T=nor(np.gradient(C,axis=0));e1=nor(np.cross(T,[1,0,.2]));e2=np.cross(T,e1);fz=np.round(a*1.2)/1.2+rn.normal(0,.45);on=(.12+.62*sm(.12,.6,t));w1=np.sin(t*24+fz)*on;w2=np.cos(t*24+fz*1.3)*on*.7
-        P=NO+C+e1*(np.cos(a)*rr+w1)[:,None]+e2*(np.sin(a)*rr+w2)[:,None];dd,nn=pele(P);P=P+nn*np.clip(.5-dd,0,3)[:,None]*(P[:,1]<NO[1]-3)[:,None];ou=nor(e1*np.cos(a)+e2*np.sin(a)+.25*T*0);cab.poe(P,ou,rn.uniform(.38,.62)*(1-.6*sm(.6*fim,fim,t)),espelha(TI[rn.choice([0,1,1,2])]),(.50+.55*r)*rn.uniform(.85,1.15),(.1,1),torce=rn.normal(0,.35))
-    # elástico coberto por uma mecha
+        rr=r*(.75+2.5*sm(0,.45,t)-1.3*sm(.6,1,t))*(1+.1*np.sin(t*9+a*2));T=nor(np.gradient(C,axis=0));e1=nor(np.cross(T,[1,0,.2]));e2=np.cross(T,e1);fz=np.round(a*1.2)/1.2+rn.normal(0,.45);on=(.12+.62*sm(.12,.6,t));w1=np.sin(t*24+fz)*on;w2=np.cos(t*24+fz*1.3)*on*.7
+        P=NO+C+e1*(np.cos(a)*rr+w1)[:,None]+e2*(np.sin(a)*rr+w2)[:,None];dd,nn=pele(P);P=P+nn*np.clip(.5-dd,0,3)[:,None]*(P[:,1]<NO[1]-3)[:,None];ou=nor(e1*np.cos(a)+e2*np.sin(a));cab.poe(P,ou,rn.uniform(.40,.62)*(1-.35*sm(.6*fim,fim,t)),espelha(TI[rn.choice([0,0,1,1])]),(.50+.55*r)*rn.uniform(.8,1.2),(.1,1),torce=rn.normal(0,.35))
     for k in range(16):
         a=np.linspace(0,4.2,12)+rn.uniform(0,6.28);P=NO+np.stack([np.cos(a)*1.12,np.sin(a)*1.12,-.55+rn.uniform(-.35,.35)+.1*np.sin(a)],1);cab.poe(P,nor(P-NO-[0,0,-.5]),np.full(12,.30),TI[1],.75,(.2,.8))
-    # fio de bebê e fio rebelde
-    w=couro*np.exp(-(h/.45)**2);R_,Nr,Xr=raizes(w*(XC[:,2]>-9),420)
+    # penugem na linha do cabelo: curta, fina, para todo lado
+    w=couro*np.exp(-((h-.1)/.40)**2);R_,Nr,Xr=raizes(w*(XC[:,2]>-10),760)
     for p,nr,xr in zip(R_,Nr,Xr):
-        v=NO-p;t0=nor(v-nr*(v@nr));lado_=nor(np.cross(nr,t0));c=rn.uniform(1.0,2.8);t=np.linspace(0,1,5);cv=rn.normal(0,.5);P=p+t0*(t*c)[:,None]+lado_*(cv*t**2*c*.6)[:,None]+nr*(.03+.14*np.sin(t*2.2))[:,None];_,nn=pele(P);cab.poe(P,nn,rn.uniform(.10,.20)*(1-.5*t),espelha(TI[2] if rn.random()<.5 else TI[4]),.95,(.0,1))
-    R_,Nr,_=raizes(couro*(h>1),150)
+        fr_=np.array([np.sign(p[0]-RISCA)*.8,-.25+rn.normal(0,.5),-.2]) if rn.random()<.55 else (NO-p);t0=nor(fr_-nr*(fr_@nr)+rn.normal(0,.25,3));lado_=nor(np.cross(nr,t0));c=rn.uniform(.5,1.7);t=np.linspace(0,1,5);cv=rn.normal(0,.8);P=p+t0*(t*c)[:,None]+lado_*(cv*t**2*c*.6)[:,None]+nr*(.02+.12*np.sin(t*2.2))[:,None];_,nn=pele(P);cab.poe(P,nn,rn.uniform(.05,.11)*(1-.4*t),espelha(TI[4]),.95,(.0,1))
+    # fio rebelde: por cima de tudo, contra a luz
+    R_,Nr,_=raizes(couro*(h>.5),260)
     for p,nr in zip(R_,Nr):
-        P,c=liso(puxa(p,nr,rn.uniform(.45,.95),.10),1.6);P=P[:max(4,int(len(P)*rn.uniform(.35,.8)))];_,nn=pele(P);cab.poe(P,nn,np.full(len(P),.13),TI[4],1.05,(0,1))
-    # mechas soltas na frente da orelha, uma maior que a outra
-    for sg,nn_,comp in((1,15,13.5),(-1,10,10.5)):
-        w=couro*np.exp(-((np.abs(x)-6.0)/.8)**2-((y-4.2)/1.2)**2)*(np.sign(x)==sg);R_,Nr,_=raizes(w,nn_);fz=rn.uniform(0,6)
-        for p,nr in zip(R_,Nr):
-            m=17;t=np.linspace(0,1,m);c=comp*rn.uniform(.72,1.05);P=np.zeros((m,3));P[0]=p;v=nor(np.array([sg*.75,.35,.75]));g=np.array([sg*.02,-1,-.02])
-            for k in range(1,m): v=nor(v*.62+g*.38);P[k]=P[k-1]+v*c/(m-1)
-            P+=np.stack([sg*.42*np.sin(t*8.5+fz)*t,0*t,.38*np.cos(t*8.5+fz)*t],1)+rn.normal(0,.10,3)*t[:,None]
-            for k in range(1,m):
-                dd,nn=pele(P[k]);
-                if dd<.22: P[k:]+=nn*(.22-dd)
-            _,nn=pele(P);cab.poe(P,nn,rn.uniform(.12,.24)*(1-.6*t**2)+.01,espelha(TI[rn.choice([1,2,2])]),rn.uniform(.8,1.1),(0,1),torce=rn.normal(0,.5))
+        P,c=liso(penteia_(p,nr,rn.uniform(.45,1.25),.16,rn.uniform(0,6)),1.5);a0=int(len(P)*rn.uniform(0,.3));P=P[a0:a0+max(5,int(len(P)*rn.uniform(.3,.7)))];tt=np.linspace(0,1,len(P));_,nn=pele(P);P=P+nn*(rn.uniform(0,.8)*tt**2)[:,None];cab.poe(P,nn,np.full(len(P),.085),TI[4],1.05,(0,1),torce=rn.normal(0,.6))
+    # mechas soltas: saem da risca, contornam a maçã e param no queixo; mais dois ou três fios na testa
+    def mecha(p,sg,comp,fz,abre_,la,ti,co):
+        m=19;c=comp;P=np.zeros((m,3));P[0]=p;v=nor(np.array([sg*abre_*1.5,.10,.55]))
+        for k in range(1,m): f=k/(m-1);g=nor(np.array([sg*(.85*np.sin(f*3.6+.35)-.12),-1,-.45*f]));v=nor(v*.60+g*.40);P[k]=P[k-1]+v*c/(m-1)
+        t=np.linspace(0,1,m);P+=np.stack([sg*.34*np.sin(t*7.5+fz)*t,0*t,.32*np.cos(t*7.5+fz)*t],1)
+        for k in range(1,m):
+            dd,nn=pele(P[k])
+            if dd<.25: P[k:]+=nn*(.25-dd)
+        _,nn=pele(P);cab.poe(P,nn,la*(1-.55*t**2)*(.5+.5*sm(0,.2,t)),espelha(TI[rn.choice(ti)]),co,(0,1),torce=rn.normal(0,.45))
+    for sg,nn_,comp,cx,cy in((1,20,13.0,5.0,4.2),(-1,24,14.0,4.6,4.9)):
+        w=couro*np.exp(-((x-sg*cx)/.75)**2-((y-cy)/.8)**2);R_,Nr,_=raizes(w,nn_);fz=rn.uniform(0,6)
+        for p in R_: mecha(p,sg,comp*rn.uniform(.62,1.05),fz+rn.normal(0,.3),.95+rn.normal(0,.10),rn.uniform(.13,.26),(1,1,2),rn.uniform(.75,1.1))
+    w=couro*np.exp(-((x-RISCA)/1.6)**2-((h-.5)/.6)**2)*(z>-4);R_,Nr,_=raizes(w,7)
+    for p in R_: mecha(p,np.sign(p[0]-RISCA) or 1,rn.uniform(5,10),rn.uniform(0,6),rn.uniform(.9,1.5),.06,(4,),1.)
 else:
-    gr_n=np.degrees(np.arccos(np.clip(NC[:,1],-1,1)));fz_=sm(-6.5,-3.5,z);topo=np.maximum(sm(1.6,4.8,h)*sm(70,20,gr_n),fz_*sm(-.1,.5,h)*sm(92,75,gr_n)*sm(3.8,5.8,y));REM=np.array([1.2,10.4,-13.2])
-    def penteia(p,n,xr,c,m,dei,sorte):
-        q=p-REM;q[1]=0;fr_=nor(np.array([.42,0,1.])+.55*nor(q)*[1,0,1]);t=nor(fr_-n*(fr_@n)+rn.normal(0,.22+sorte,3));P=[p-n*.04];v=nor(n*(1.25-dei)+t*dei)
-        for k in range(m-1): v=nor(v+t*.30*dei-np.array([0,.10*dei,0])+rn.normal(0,.05,3));P.append(P[-1]+v*c/(m-1))
-        P=np.array(P);dd,nn=pele(P);P+=nn*np.clip(.05+.04*np.arange(m)-dd,0,1)[:,None];return P,nn
-    for cam,(n,cmin,cmax,la,ti,co) in enumerate(((2000,1.4,2.1,.42,(0,3),.55),(2500,2.0,2.9,.32,(0,1),.80),(1100,2.4,3.4,.25,(1,2),1.05))):
-        w=couro*topo;R_,Nr,Xr=raizes(w*(1+1.6*np.exp(-h/1.2)),n);ho=linha(NOME,*Xr.T);fr=sm(-2,1,Xr[:,2])
-        for p,nr,xr,hh,ff in zip(R_,Nr,Xr,ho,fr):
-            c=rn.uniform(cmin,cmax)*(.62+.38*sm(.5,4.,hh))*(1+.12*ff);P,nn=penteia(p,nr,xr,c,5,rn.uniform(.92,1.08)-.06*ff,.05*cam);t=np.linspace(0,1,5);ral=hh<rn.uniform(.4,1.3);cab.poe(P,nn,la*rn.uniform(.8,1.2)*(1-.30*t**2)*(.8 if ral else 1),espelha(TI[2 if ral else rn.choice(ti)]),co*rn.uniform(.8,1.2)*(.55+.45*t),(0,1),torce=rn.normal(0,.35))
+    gr_n=np.degrees(np.arccos(np.clip(NC[:,1],-1,1)));fz_=sm(-9.5,-4.5,z);topo=np.maximum(sm(1.6,4.8,h)*sm(74,30,gr_n),fz_*sm(-.1,.5,h)*sm(92,75,gr_n)*sm(3.8,5.8,y));REM=np.array([1.4,10.2,-13.4])
+    def campo_(p): return np.array([np.sin(p[0]*1.35+p[2]*.9)+np.sin(p[2]*1.9-p[0]*.6+1.3),0,np.sin(p[0]*1.1-p[2]*1.5+2.1)])*.30        # mecha: vizinhos vão juntos
+    def cai(p,n,c,m,cam,alt):
+        """nasce em pé por meio centímetro e deita: do redemoinho para a frente, com a franja para o lado"""
+        q=p-REM;q[1]=0;fr_=nor(nor(q)*[.8,0,.55]+np.array([.30,0,.85])+campo_(p));t=nor(fr_-n*(fr_@n)+rn.normal(0,.10,3));P=[p-n*.04];v=nor(n*.75+t)
+        for k in range(m-1):
+            _,nn=pele(P[-1]);t=nor(t-nn*(t@nn)+np.array([0,-.10,0]));v=nor(v*.35+t*.75);P.append(P[-1]+v*c/(m-1))
+        P=np.array(P);dd,nn=pele(P);t_=np.linspace(0,1,m);al=alt*np.sin(np.clip(t_*1.9,0,1.57))*(1-.35*t_**3);P+=nn*(al-dd)[:,None]*np.clip(t_*3,0,1)[:,None];return P,nn
+    for cam,(n,cmin,cmax,la,ti,co,al) in enumerate(((1700,2.0,2.9,.44,(0,),.50,.22),(1900,2.8,4.0,.36,(0,1),.78,.62),(950,3.2,4.6,.27,(1,1,2),1.05,1.0))):
+        w=couro*topo;R_,Nr,Xr=raizes(w*(1+1.6*np.exp(-h/1.2)),n);ho=linha(NOME,*Xr.T);fr=sm(-2,1,Xr[:,2]);cp=sm(.4,5.,ho)*sm(78,40,np.degrees(np.arccos(np.clip(Nr[:,1],-1,1))))
+        for p,nr,xr,hh,ff,kk in zip(R_,Nr,Xr,ho,fr,cp):
+            c=rn.uniform(cmin,cmax)*(.50+.50*kk)*(1+.10*ff);P,nn=cai(p,nr,c,6,cam,al*rn.uniform(.7,1.3)*(.40+.60*kk));t=np.linspace(0,1,6);ral=hh<rn.uniform(.3,1.0);cab.poe(P,nn,la*rn.uniform(.8,1.2)*(1-.25*t**2)*(.8 if ral else 1),espelha(TI[2 if ral else rn.choice(ti)]),co*rn.uniform(.75,1.2)*(1+.16*np.sin(p[0]*2.3+p[2]*1.4)*np.sin(p[2]*2.9-p[0]*1.1))*(.6+.4*t),(0,1),torce=rn.normal(0,.22))
     # lateral em degradê: do pele a pele até emendar em cima
-    for cam,(n,la,co) in enumerate(((4200,.20,.70),(3600,.15,1.0))):
+    for cam,(n,la,co) in enumerate(((4200,.20,.52),(3600,.15,.80))):
         w=couro*(1-topo*.85)*sm(.9,2.8,h);R_,Nr,Xr=raizes(w,n);ho=linha(NOME,*Xr.T)
         for p,nr,xr,hh in zip(R_,Nr,Xr,ho):
             c=(.16+1.25*sm(.6,5.0,hh)**1.3)*rn.uniform(.8,1.25)*(1+.35*cam);t0=nor(np.array([0,-1.,-.35])*(1 if xr[2]>-12 else 1));t0=nor(t0-nr*(t0@nr)+rn.normal(0,.10,3));t=np.linspace(0,1,3);P=p+(nr*(.28*t-.14*t**2)[:,None]+t0*(.9*t)[:,None])*c;cab.poe(P,np.repeat(nr[None],3,0),min(la,c*.32)*(1-.4*t),espelha(TI[3]),co*rn.uniform(.8,1.2)*(.6+.4*t),(0,1),abre=.3)
 pe=Tiras()
 # sobrancelha
-w,sx,rr=sobr(NOME,x,y,z);R_,Nr,Xr=raizes(np.maximum(w,0)*(w>.15),400 if ELA else 520)
+w,sx,rr=sobr(NOME,x,y,z);R_,Nr,Xr=raizes(np.maximum(w,0)*(w>.15),620 if ELA else 560)
 for p,nr,xr in zip(R_,Nr,Xr):
     s=np.sign(xr[0]);a=abs(xr[0]);_,_,q=sobr(NOME,*xr);g=np.radians(np.interp(a,[1.1,1.6,2.4,3.4,4.6,5.5],[84,64,40,22,2,-22])-q*(16 if a>1.9 else 4)+rn.normal(0,11));t0=np.array([s*np.cos(g),np.sin(g),0]);t0=nor(t0-nr*(t0@nr));c=np.interp(a,[1.1,1.7,3.5,5.5],[.55,.80,.80,.45])*rn.uniform(.8,1.15);t=np.linspace(0,1,4);P=p-nr*.015+(t0*t[:,None]+np.array([s*.18,-.10,0])*(t**2)[:,None])*c+nr*(.075*np.sin(t*2.6))[:,None];pe.poe(P,np.repeat(nr[None],4,0),(.066 if ELA else .078)*(1-.5*t),espelha(TI[4]),rn.uniform(.7,1.1),(0,1),abre=.2)
 # cílios: raiz na beira da pálpebra, medida na malha
-uv_=Tiras();OLH=[];LAG=[]
+uv_=Tiras();OLH=[];LAG=[];BOS=[]
 for v,s in((d['eL'],1),(d['eR'],-1)):
     c=v.mean(0);R=np.linalg.norm(v-c,axis=1).mean();q=Q-c;dd=np.linalg.norm(q,axis=1);per=(dd<R+.20)&(q[:,2]>-.4)&(dd>R-.1);BO={}
     for cima in(True,False):
@@ -111,11 +121,11 @@ for v,s in((d['eL'],1),(d['eR'],-1)):
             k=per&(np.abs(q[:,0]*s-u)<.09)&((q[:,1]>-.12) if cima else (q[:,1]<.08))
             if k.sum()<2: continue
             kk=np.nonzero(k)[0];j=kk[q[kk,1].argmin() if cima else q[kk,1].argmax()];uu.append(u);ys.append(q[j,1]);zs.append(q[j,2])
-        fy=np.poly1d(np.polyfit(uu,ys,5));fz=np.poly1d(np.polyfit(uu,zs,5));BO[cima]=(min(uu),max(uu),fy,fz);n=(190 if ELA else 130) if cima else (85 if ELA else 60)
+        fy=np.poly1d(np.polyfit(uu,ys,5));fz=np.poly1d(np.polyfit(uu,zs,5));BO[cima]=(min(uu),max(uu),fy,fz);n=(175 if ELA else 130) if cima else (85 if ELA else 60)
         for k in range(n):
-            u=np.interp((k+rn.random())/n,[0,1],[max(min(uu),-1.05),min(max(uu),1.24)]);f=(u+1.1)/2.35;p=c+np.array([u*s,fy(u)+(.015 if cima else -.015),fz(u)+.07]);le=(np.interp(f,[0,.3,.75,1],[.34,.58,.76,.62]) if cima else np.interp(f,[0,.5,1],[.18,.28,.32]))*rn.uniform(.8,1.12)*(1 if ELA else .82);ab=np.interp(f,[0,1],[-.40,.75])+rn.normal(0,.07);t=np.linspace(0,1,5);up=(1 if cima else -1)
-            D=np.array([np.sin(ab)*s,0,np.cos(ab)]);P=p+(D*(t-.18*t**2)[:,None]+np.array([0,up,0])*((-.16*t+.80*t**2) if cima else (.22*t+.18*t**2))[:,None])*le;pe.poe(P,np.repeat(np.array([[0,up*.9,.4]]),5,0),(.0115 if cima else .0070)*(1-.85*t),TI[5],.45,(.4,.9),abre=.1)
-    OLH.append((c,R));tt=np.linspace(max(BO[False][0],-1.25),min(BO[False][1],1.15),30);LAG.append(np.stack([c[0]+tt*s,c[1]+BO[False][2](tt)+.012,c[2]+BO[False][3](tt)+.005],1))
+            u=np.interp((k+rn.random())/n,[0,1],[max(min(uu),-1.05),min(max(uu),1.24)]);f=(u+1.1)/2.35;p=c+np.array([u*s,fy(u)+(.015 if cima else -.015),fz(u)+.07]);le=(np.interp(f,[0,.3,.75,1],[.32,.52,.72,.62]) if cima else np.interp(f,[0,.5,1],[.18,.28,.32]))*rn.uniform(.8,1.12)*(1 if ELA else .82);ab=np.interp(f,[0,1],[-.40,.80]);ab=ab+.10*np.sin(k*2.1)+rn.normal(0,.05);t=np.linspace(0,1,5);up=(1 if cima else -1)
+            D=np.array([np.sin(ab)*s,0,np.cos(ab)]);P=p+(D*(t-.18*t**2)[:,None]+np.array([0,up,0])*((-.16*t+.80*t**2) if cima else (.22*t+.18*t**2))[:,None])*le;pe.poe(P,np.repeat(np.array([[0,up*.9,.4]]),5,0),(.0105 if cima else .0065)*(1-.85*t),TI[5],.14,(.4,.9),abre=.1)
+    OLH.append((c,R));BOS.append(BO);tt=np.linspace(max(BO[False][0],-1.25),min(BO[False][1],1.15),30);LAG.append(np.stack([c[0]+tt*s,c[1]+BO[False][2](tt)+.012,c[2]+BO[False][3](tt)+.005],1))
 if not ELA:                      # barba de três dias também no contorno
     w=barba(x,y,z)*(1-(labio(NOME,x,y,z)[2]&(np.minimum(*labio(NOME,x,y,z)[:2])>-.05)))*(NC[:,2]>-.9)*fora[F].all(1);R_,Nr,Xr=raizes(w,5200)
     for p,nr in zip(R_,Nr): t0=nor(np.array([0,-1,.1])-nr*(nr@np.array([0,-1,.1]))+rn.normal(0,.35,3));c=rn.uniform(.06,.13);P=p+np.outer([0,1],nr*.62+t0*.7)*c;pe.poe(P,np.repeat(nr[None],2,0),np.array([.012,.006]),TI[5],rn.uniform(.5,.9),(.4,.9),abre=.2)
@@ -132,7 +142,7 @@ UM=[]
 for cc,s in zip(d['car'],(1,-1)):
     p,n,l,t=globo(np.zeros(3),1,20,34);k=l*np.array([.27,.150,.13]);UM.append(dict(P=k+cc+np.array([0,.0,.02]),N=nor(l/np.array([.27,.150,.13])),T=t))
 for P in LAG:
-    m=len(P);T_=nor(np.gradient(P,axis=0));a=np.linspace(0,2*np.pi,7);e1=nor(np.cross(T_,[0,0,1.]));e2=np.cross(T_,e1);r=.028*np.sin(np.linspace(.15,3,m));n=e1[:,None]*np.cos(a)[None,:,None]+e2[:,None]*np.sin(a)[None,:,None];V=P[:,None]+n*r[:,None,None];i=(np.arange(m-1)[:,None]*7+np.arange(6)).ravel();UM.append(dict(P=V.reshape(-1,3),N=n.reshape(-1,3),T=np.concatenate([np.stack([i,i+7,i+1],1),np.stack([i+1,i+7,i+8],1)])))
+    m=len(P);T_=nor(np.gradient(P,axis=0));a=np.linspace(0,2*np.pi,7);e1=nor(np.cross(T_,[0,0,1.]));e2=np.cross(T_,e1);r=.036*np.sin(np.linspace(.15,3,m));n=e1[:,None]*np.cos(a)[None,:,None]+e2[:,None]*np.sin(a)[None,:,None];V=P[:,None]+n*r[:,None,None];i=(np.arange(m-1)[:,None]*7+np.arange(6)).ravel();UM.append(dict(P=V.reshape(-1,3),N=n.reshape(-1,3),T=np.concatenate([np.stack([i,i+7,i+1],1),np.stack([i+1,i+7,i+8],1)])))
 UM=junta(UM)
 # ---------- camiseta: pele do tronco afastada, amaciada, cortada na linha da gola
 gola=lambda P:P[:,1]-((-18.9 if ELA else -18.4)+np.clip(-P[:,2]-3,-3,20)*(.42 if ELA else .40))
@@ -171,6 +181,15 @@ MA['camisa']=leve(CA,14000)
 # quanto céu cada ponto vê, com cabelo e camiseta no caminho (a folha _pele só conhece a própria cabeça)
 import trimesh;from trimesh.ray.ray_pyembree import RayMeshIntersector
 def rala(m,f): t=m['T'];return dict(P=m['P'],T=t[rn.random(len(t))<f])
+def pisca(P,pelo=False):
+    o=np.zeros_like(P)
+    for (c,R),B,s in zip(OLH,BOS,(1,-1)):
+        q=P-c;u=q[:,0]*s;fc,fb=B[True],B[False];U=np.clip(u,-1.3,1.25);yc=fc[2](U);yb=fb[2](U);dy=np.minimum(yb+.03-yc,0)
+        if pelo: m=(np.linalg.norm(q,axis=1)<R+1.15)*(np.abs(u)<1.5)*(q[:,1]>yc-.12)*(q[:,1]<yc+.62)*(q[:,2]>.2)
+        else: m=np.clip(1-(u/1.45)**2,0,1)**.5*np.where(q[:,1]>yc-.10,np.clip(1-(q[:,1]-yc)/.72,0,1)**.8,0)*(q[:,2]>-.3)*sm(R+.8,R+.3,np.linalg.norm(q,axis=1))
+        o[:,1]+=dy*m;z0=np.sqrt(np.clip((R+.04)**2-u**2-(q[:,1]+dy*m)**2,0,None));z1=np.sqrt(np.clip((R+.04)**2-u**2-q[:,1]**2,0,None));o[:,2]+=(z0-z1)*m*.9
+    return o
+MA['cabeca']['PI']=pisca(MA['cabeca']['P']);MA['pelo']['PI']=pisca(MA['pelo']['P'],True)
 tudo=[MA['cabeca'],MA['camisa'],rala(MA['cabelo'],.55)];o_=0;PP=[];TT=[]
 for m in tudo: PP.append(m['P']);TT.append(m['T']+o_);o_+=len(m['P'])
 RI=RayMeshIntersector(trimesh.Trimesh(np.concatenate(PP),np.concatenate(TT),process=False))
@@ -189,7 +208,7 @@ for n in('cabeca','camisa'):
     print('céu',n,np.percentile(a,[5,50,95]).round(2))
 a=ceu(MA['cabelo']['P'],nor(MA['cabelo']['N']),40,8.,.06);MA['cabelo']['C']*=(.34+.80*a)[:,None]
 # ---------- GLB
-J=dict(asset=dict(version='2.0'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(name=NOME,children=[])],meshes=[],materials=[],accessors=[],bufferViews=[],buffers=[]);BN=b''
+J=dict(asset=dict(version='2.0'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(name=NOME,children=[],extras=dict(olhos=[(c/100).tolist() for c,R in OLH]))],meshes=[],materials=[],accessors=[],bufferViews=[],buffers=[]);BN=b''
 def acc(a,tipo,alvo,ct=5126):
     global BN
     a=np.ascontiguousarray(a,{5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1'}[ct]);q=a.tobytes();q+=b'\0'*(-len(q)%4);J['bufferViews'].append(dict(buffer=0,byteOffset=len(BN),byteLength=len(q),target=alvo));BN+=q;c=dict(bufferView=len(J['bufferViews'])-1,componentType=ct,count=len(a),type=tipo)
@@ -202,5 +221,6 @@ for n,m in MA.items():
     if 'UV' in m: at['TEXCOORD_0']=acc(m['UV'],'VEC2',34962)
     if 'C' in m: at['COLOR_0']=acc(np.clip(m['C'],0,2),'VEC3',34962)
     if 'OL' in m: at['_OL']=acc(m['OL'],'VEC3',34962)
+    if 'PI' in m: at['_PISCA']=acc(m['PI']/100,'VEC3',34962)
     J['materials'].append(dict(name=n));J['meshes'].append(dict(name=n,primitives=[dict(attributes=at,indices=acc(T.ravel(),'SCALAR',34963,5123 if len(m['P'])<65535 else 5125),material=len(J['meshes']))]));J['nodes'].append(dict(name=n,mesh=len(J['meshes'])-1));J['nodes'][0]['children'].append(len(J['nodes'])-1);print(n,len(T),'tri')
 J['buffers']=[dict(byteLength=len(BN))];js=json.dumps(J).encode();js+=b' '*(-len(js)%4);open(SA+NOME+'.glb','wb').write(struct.pack('<III',0x46546C67,2,28+len(js)+len(BN))+struct.pack('<II',len(js),0x4E4F534A)+js+struct.pack('<II',len(BN),0x4E4942)+BN);print(NOME,'total',sum(len(m['T']) for m in MA.values()),'tri',os.path.getsize(SA+NOME+'.glb')>>10,'KB')

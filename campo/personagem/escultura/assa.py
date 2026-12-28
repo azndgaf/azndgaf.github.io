@@ -3,7 +3,7 @@ import numpy as np,sys,os,ctypes,cv2,bpy,time
 from scipy.spatial import cKDTree
 from zonas import *
 NOME=sys.argv[1];W=int(sys.argv[2]) if len(sys.argv)>2 else 4096;ELA=NOME=='ela';A=os.path.dirname(os.path.abspath(__file__));SA=A+'/../protagonistas/';os.makedirs(SA,exist_ok=True);t0=time.time()
-FICHA=dict(ela=dict(mel=.86,san=.21,lab=.78,sard=.55,oliva=.05),ele=dict(mel=.66,san=.22,lab=.50,sard=.12,oliva=.08))[NOME]
+FICHA=dict(ela=dict(mel=.80,san=.24,lab=.86,sard=.55,oliva=.05),ele=dict(mel=.62,san=.25,lab=.50,sard=.12,oliva=.08))[NOME]
 PELO=np.array([.022,.013,.0085]) if ELA else np.array([.018,.0115,.008])
 R=ctypes.CDLL('/home/claude/tmp/raster.so');C_=ctypes.CDLL('/home/claude/tmp/ruido.so');pt=lambda a:a.ctypes.data_as(ctypes.c_void_p)
 def gr(p,s=1): p=np.ascontiguousarray(p,'f4');o=np.empty(len(p),'f4');C_.grad(ctypes.c_long(len(p)),pt(p),pt(o),s);return o
@@ -59,8 +59,8 @@ esc=W/4096;cav=np.clip((hh-borra(hh,7*esc))/.008,-1.6,1.)
 x,y,z=r.T;ax=np.abs(x);G=lambda cx,cy,cz,rx,ry,rz:np.exp(-(((ax-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2));dy=0 if ELA else -.35
 n1=gr(r*.55,1);n2=gr(r*1.7,2);n3=gr(r*5.2,3);n4=gr(r*15,4);n5=gr(r*.9+7,5)
 mel=FICHA['mel']*(1+.16*n1+.13*n2+.10*n3+.07*n4);san=FICHA['san']*(1+.55*n5+.45*gr(r*2.6,6)+.40*gr(r*8,7))
-san+=.62*(.30*G(4.7,-2.8+dy,0,2.2,1.8,3)+.34*G(0,-3.2+dy,4,1.2,1.1,2)+.40*G(1.75,-3.9+dy,2,.35,.7,1.2)+.13*G(0,-9.8,2,1.8,1.3,2)+.34*((ax>7.1)*sm(-5.4,-6.2,z)*sm(-11.5,-10.4,z)*sm(-6.4,-5.4,y)*sm(1.6,.8,y))+.16*G(0,-4.9+dy,3,1.2,.6,1.5))
-palp=G(3.35,.55,1,2.0,.75,2);oli=G(2.7,-1.15,1,1.5,.55,2);mel+=FICHA['mel']*(.26*palp+.24*oli+.14*G(0,-6.9+dy,3,3.4,1.9,3)-.05*G(0,4,1,4,2,4));san+=-.07*palp+.04*oli
+san+=.62*(.36*G(4.6,-2.9+dy,0,2.0,1.7,3)*(1+.5*n2)+.46*G(0,-3.1+dy,4,1.3,1.2,2)+.40*G(1.75,-3.9+dy,2,.35,.7,1.2)+.22*G(0,-9.8,2,1.6,1.1,2)+.50*((ax>7.1)*sm(-5.4,-6.2,z)*sm(-11.5,-10.4,z)*sm(-6.4,-5.4,y)*sm(1.6,.8,y))+.16*G(0,-4.9+dy,3,1.2,.6,1.5))
+palp=G(3.35,.55,1,2.0,.75,2);oli=G(2.7,-1.15,1,1.5,.55,2);mel+=FICHA['mel']*(.36*palp+.24*oli+.14*G(0,-6.9+dy,3,3.4,1.9,3)-.05*G(0,4,1,4,2,4));san+=-.12*palp-.05*oli-.07*G(0,4.5,1,4,2,4);mel+=.05*palp
 marg=np.exp(-((np.hypot((ax-3.32)/1.55,(y+.02)/.60)-1)/.10)**2)*(z>-.6);                                                            # beira da pálpebra
 # sarda, pinta, mancha de sol
 f1,f2,i_=cel(r*3.1,21);sa=np.exp(-(f1/.20)**2)*(i_>.52)*(sm(6.5,3.5,ax)*sm(-6.2,-3.2,y)*sm(.9,-.8,y)*(z>-3)+.25);mel+=FICHA['sard']*sa*(.35+.65*i_)*.55
@@ -74,17 +74,17 @@ cor*=1+np.minimum(cav,.5)[:,None]*np.array([.14,.17,.18])
 def fio(ang,fa,fl,s):            # traço de pelo pintado na pele, na direção ang
     ca,sa_=np.cos(ang),np.sin(ang);u_=x*ca+y*sa_;v_=-x*sa_+y*ca;return gr(np.stack([u_*fl,v_*fa,z*fl*.6],1),s)
 # sobrancelha: sombra na pele (os fios vêm em malha)
-w,_,rr=sobr(NOME,x,y,z);w=w*(.42 if ELA else .52)*(.7+.6*np.clip(n4+.3,0,1));cor=cor*(1-w[:,None])+(PELO*.6+cor*.05)*w[:,None]
+w,_,rr=sobr(NOME,x,y,z);w=w*(.50 if ELA else .52)*(.7+.6*np.clip(n4+.3,0,1));cor=cor*(1-w[:,None])+(PELO*.6+cor*.05)*w[:,None]
 # couro cabeludo: raiz escura que rareia na borda
 h=linha(NOME,x,y,z);bor=h+.55*gr(r*2.2,51)+.35*gr(r*6,52);f1,f2,i_=cel(r*13,53);pon=np.exp(-(f1/.33)**2)
-if ELA: bor=bor+.45*fio(np.radians(np.interp(ax,[0,3,5,7],[90,105,140,165]))*1.,9,1.1,55);w=sm(-.45,.85,bor)*np.clip(.45+.55*pon+.55*sm(.2,1.2,bor),0,1)*.99
+if ELA: bor=bor+.45*fio(np.radians(np.interp(ax,[0,3,5,7],[90,105,140,165]))*1.,9,1.1,55);w=(1-.62*risca(x,y,z))*sm(-.45,.85,bor)*np.clip(.45+.55*pon+.55*sm(.2,1.2,bor),0,1)*.99
 else: w=np.where(z>-2.5,sm(-.45,.9,bor),sm(-.10,2.4,bor)**.8)*(.62+.38*pon)*.985
 cor=cor*(1-w[:,None])+(PELO*np.array([.40,.47,.52])+cor*.01)*w[:,None]
 if not ELA:                      # barba de três dias: ponto a ponto e sombra fria por baixo
     bb=barba(x,y,z)*(.75+.5*np.clip(gr(r*1.1,61)+.4,0,1))*(1-lab);f1,f2,i_=cel(r*np.array([12.5,12.5,12.5]),62);p1=np.exp(-(f1/.23)**4)*(i_>.12);f1,f2,i_=cel(r*17.,63);p2=np.exp(-(f1/.23)**4)*(i_>.35)
     cor*=1-(bb*.24)[:,None]*np.array([1.,.86,.72]);w=np.clip(bb*(.62*p1+.42*p2),0,.70);cor=cor*(1-w[:,None])+(PELO*1.2+cor*.10)*w[:,None]
 cor=np.clip(cor,.002,1)
-asp=.56+.05*n2+.03*n4-.10*(G(0,-2.6+dy,3,1.6,1.8,3)+.8*G(0,4.2,2,3.2,1.6,4)+.4*G(0,-9.8,2,1.4,1,2))-.05*np.clip(cav,-1,1);asp=asp*(1-lab)+lab*(.40+.05*n3);asp-=.12*marg
+asp=.66+.05*n2+.03*n4-.20*(G(0,-2.6+dy,3,1.6,1.8,3)+.8*G(0,4.2,2,3.2,1.6,4)+.4*G(0,-9.8,2,1.4,1,2))-.05*np.clip(cav,-1,1);asp=asp*(1-lab)+lab*(.40+.05*n3);asp-=.12*marg
 tons=np.where(cor<=.0031308,cor*12.92,1.055*np.power(cor,1/2.4)-.055)
 def grava(nome,ch,q):
     im=np.zeros((W*W,3),'f4');im[ix]=ch;im=im.reshape(W,W,3);w=mk.reshape(W,W).astype('f4')

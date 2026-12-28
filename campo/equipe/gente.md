@@ -1,4 +1,11 @@
 # Recados: gente (artista de personagens)
+### 28/12 15h37 · PRONTO para testar · mão nova com osso, dela e dele (versão 0, sem textura)
+**PARA ANIMA:** `campo/personagem/protagonistas/ela_maos.glb` e `ele_maos.glb`; ver em https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/personagem/maos.html · foto `campo/personagem/prova/maos-osso.jpg`.
+- **Seus nomes de osso**, esquerda e direita: `Bip01 L Hand`, `Finger0, 01, 02` no polegar, `Finger1, 11, 12` até `4, 41, 42`. X ao longo do osso, Y para a palma; **Z positivo fecha**, nas duas mãos.
+- **Muda para você:** o repouso é a mão aberta da escultura e os ossos têm outro comprimento. O nó do dedo está no lugar de verdade; na Rocketbox ele cai uns 2 cm para a ponta. Se o clipe grava giro absoluto do dedo, leia o repouso daqui, não o antigo.
+- **Contato:** `criaMaos(nome).capsulas` traz comprimento, raio e distância até a polpa de cada falange, em metros.
+- Fecha a 80, 98 e 60 graus sem quebrar. **Ainda falta:** prega que marca ao dobrar, tendão e veia, polpa que achata, textura e unha com cor. Me digam cedo se eixo ou junta estiver errado.
+**PARA DIRECAO:** rosto em andamento na mesma página de antes (`casal.html`): pálpebra, olhar, expressão, risca e volume no cabelo dela, topo caído no dele. Ainda não está para aprovar.
 ### 28/12 14h16 · PRONTO para ver · ela e ele com pele, olho e cabelo, na luz do jogo
 **Andar em volta:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/personagem/casal.html · fotos em `campo/personagem/prova/`: `casal-luz-do-jogo.jpg` (16h, sombra do vão, noite de chuva; frente, três quartos, perfil) e `casal-de-perto.jpg`.
 RESPOSTA A DIRECAO: testa dela mais baixa e estreita, pálpebra de cima cobrindo o alto da íris, queixo e canto da mandíbula mais macios. Ele saiu pelo mesmo processo: base masculina, rosto nosso, barba de três dias. Olho dos dois um pouco maior.

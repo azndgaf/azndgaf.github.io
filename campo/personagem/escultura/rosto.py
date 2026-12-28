@@ -4,7 +4,7 @@ from scipy.spatial.distance import cdist
 from scipy.spatial import cKDTree
 A=os.path.dirname(os.path.abspath(__file__));NOME=sys.argv[1];NIV=int(sys.argv[2]) if len(sys.argv)>2 else 0;ELA=NOME=='ela'
 # medidas da base que mudam de um para o outro (cm)
-K_=dict(ela=dict(boca=-6.92,cx=2.62,su=[-5.95,-5.84,-5.74,-5.95,-6.42,-6.95],sb=[-7.9,-7.84,-7.62,-7.30,-6.95],dy=0,palp=.41),ele=dict(boca=-7.25,cx=2.98,su=[-6.50,-6.40,-6.32,-6.48,-6.85,-7.25],sb=[-8.15,-8.10,-7.95,-7.65,-7.25],dy=-.35,palp=.31))[NOME]
+K_=dict(ela=dict(boca=-6.92,cx=2.62,su=[-5.95,-5.84,-5.74,-5.95,-6.42,-6.95],sb=[-7.9,-7.84,-7.62,-7.30,-6.95],dy=0,palp=.30,bai=-.50),ele=dict(boca=-7.25,cx=2.98,su=[-6.50,-6.40,-6.32,-6.48,-6.85,-7.25],sb=[-8.15,-8.10,-7.95,-7.65,-7.25],dy=-.35,palp=.175,bai=-.50))[NOME]
 d=np.load('/home/claude/tmp/base_%s.npz'%('female' if ELA else 'male'));X=d['X'];F=d['F'];UV=d['uv']
 def sm(a,b,x): t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
 fr=np.nonzero((X[:,2]>-1.5)|((X[:,1]<-10.5)&(X[:,2]>-12))|((X[:,1]>6)&(X[:,2]>-9)))[0]
@@ -22,15 +22,15 @@ def par(p,dx=0,dy=0,dz=0,ass=(0,0,0)):
 if NOME=='ela':
     # --- linha do meio
     meio(8,-.42,-.12);meio(5,-.20,.04);meio(2.2,0,-.06);meio(.75,-.05,-.10);meio(-.7,0,.10,.03);meio(-1.9,.05,.06,.05);meio(-3.1,.36,-.24,.07);meio(-4.6,.22,-.02,.03)
-    meio(-5.75,.30,.10,.02);meio(-6.6,.18,.06,-.01);meio(-7.6,.02,.16,-.02);meio(-8.35,.06,-.02,-.02);meio(-9.7,.10,.12,-.04);meio(-11.0,.28,.02,-.05)
+    meio(-5.75,.30,.10,.02);meio(-6.6,.18,.06,-.01);meio(-7.6,.02,.16,-.02);meio(-8.35,.06,-.02,-.02);meio(-9.7,.14,.04,-.04);meio(-11.0,.40,-.02,-.05)
     # --- pares
     par(frente(1.80,-.10),-.03,-.05,0,(0,.01,0));par(frente(4.80,-.05),.08,.17,-.02,(0,.03,0))             # cantos do olho: de fora mais alto
     par(frente(3.3,.95),0,.05,.0,(0,.03,0));par(frente(3.4,-.75),0,.03,.05)
     par(frente(3.2,2.0),.0,.12,.04,(0,.06,0));par(frente(5.0,1.7),-.06,.16,-.10,(0,.05,0));par(frente(1.4,1.9),.0,-.04,.02)  # sobrancelha
-    par(frente(1.72,-3.75),.13,.12,.02,(.03,.02,0));par(frente(.9,-3.0),.03,.26,-.14)                              # asa e ponta
-    par(frente(2.60,-6.92),-.10,.37,.10,(0,.05,.02));par(frente(1.4,-5.95),.0,.27,.10,(0,.02,0));par(frente(1.5,-7.6),.0,.02,.10)
-    par(frente(5.0,-2.1),.02,.20,.20,(0,.02,.03));par(lado(-1.8,-2.6),-.34,.12,.10);par(lado(-1.8,-4.6),-.36,0,0);par(lado(-5.2,-4.4),-.26,.05,0);par(frente(4.6,-5.6),-.28,.10,-.10)       # maçã e cavado
-    par(lado(-8.0,-4.0),-.62,.32,.05,(.03,0,0));par(lado(-7.2,-6.0),-.50,.20,.05);par(frente(3.0,-9.6),-.50,.26,-.05);par(frente(1.6,-10.3),-.24,.26,.0)     # mandíbula e queixo
+    par(frente(1.72,-3.75),-.08,.14,.02,(.03,.02,0));par(frente(.9,-3.0),-.08,.26,-.12)                              # asa e ponta
+    par(frente(2.60,-6.92),-.04,.40,.06,(.03,.085,-.02));par(frente(1.4,-5.95),.0,.27,.10,(0,.02,0));par(frente(1.5,-7.6),.0,.02,.10)
+    par(frente(5.0,-2.1),.0,.16,.10,(0,.05,.03));par(lado(-1.8,-2.6),-.34,.12,.10);par(lado(-1.8,-4.6),-.36,0,0);par(lado(-5.2,-4.4),-.26,.05,0);par(frente(4.6,-5.6),-.28,.10,-.10)       # maçã e cavado
+    par(lado(-8.0,-4.0),-.62,.32,.05,(.03,0,0));par(lado(-7.2,-6.0),-.50,.20,.05);par(frente(3.0,-9.6),-.50,.26,-.05);par(frente(1.6,-10.3),-.36,.30,-.03)     # mandíbula e queixo
     par(lado(2.5,-6.0),-.52,-.05,0);par(lado(6.0,-7.5),-.62,-.30,0);par(frente(4.2,5.6),-.34,-.22,-.02);par(frente(3.2,8.4),-.30,-.42,-.10);par(lado(2.5,-1.8),-.24,0,.08)                               # crânio
 else:
     # --- linha do meio
@@ -40,7 +40,7 @@ else:
     par(frente(3.3,.70),0,.0,.02,(0,.03,0));par(frente(3.4,-.85),0,.06,.03)
     par(frente(3.2,1.9),.0,-.04,.12,(0,-.05,0));par(frente(5.0,1.6),.05,.02,.02,(0,-.04,0));par(frente(1.4,1.7),.0,-.08,.12)
     par(frente(1.85,-4.05),.02,.06,.02,(.03,-.02,0));par(frente(.95,-3.3),.0,.10,-.04)
-    par(frente(2.95,-7.25),-.16,.12,.05,(0,-.04,.02));par(frente(1.4,-6.6),.0,.10,.06,(0,.02,0));par(frente(1.6,-7.9),.0,-.02,.06)
+    par(frente(2.95,-7.25),-.10,.17,.03,(-.02,-.075,.02));par(frente(1.4,-6.6),.0,.10,.06,(0,.02,0));par(frente(1.6,-7.9),.0,-.02,.06)
     par(frente(5.1,-2.3),.10,.10,.12,(0,-.02,.02));par(lado(-1.8,-2.6),.0,.05,.08);par(frente(4.6,-5.8),-.20,.05,-.16)
     par(lado(-8.4,-4.2),.10,-.02,.10,(.03,0,0));par(lado(-7.6,-6.2),.16,-.05,0);par(frente(3.0,-10.0),.10,-.02,.12);par(frente(1.6,-10.8),.08,-.04,.12)
     par(lado(2.5,-6.0),-.34,0,0);par(lado(6.0,-7.5),-.34,-.10,0);par(lado(2.5,-1.8),-.18,0,.06);par(frente(4.2,5.6),-.10,-.10,.06)
@@ -62,10 +62,10 @@ if ELA:
     Q+=pinc(X,[4.9,-1.9,z(4.9,-1.9)],[2.0,1.25,2.2],[.05,.03,.07],e=1.06,dd=.96)      # osso da maçã
     Q+=pinc(X,[4.4,-4.6,z(4.4,-4.6)],[1.6,1.9,2.0],[-.04,0,-.05])
     Q+=pinc(X,[0,-1.0,z(0,-1.0)],[.42,.75,.9],[.01,0,.035],False)                      # giba leve do nariz
-    Q+=pinc(X,[0,-7.35,z(0,-7.35)],[1.5,.42,1.],[0,0,.09],False)+pinc(X,[.65,-6.25,z(.65,-6.25)],[.8,.32,1.],[0,0,.08])
+    Q+=pinc(X,[0,-7.35,z(0,-7.35)],[1.5,.42,1.],[0,0,.05],False)+pinc(X,[.65,-6.25,z(.65,-6.25)],[.8,.32,1.],[0,0,.08])
     Q+=pinc(X,[.34,-5.25,z(.34,-5.25)],[.18,.6,.7],[0,0,.022])+pinc(X,[0,-5.2,z(0,-5.2)],[.19,.6,.7],[0,0,-.022],False)
     Q+=pinc(X,[0,-9.6,z(0,-9.6)],[.28,.7,.8],[0,0,-.025],False)                       # sinal de furinho
-    Q+=pinc(X,[3.4,1.25,z(3.4,1.35)],[1.3,.35,.9],[0,-.05,.06],e=1.2,dd=.8)          # prega da pálpebra um pouco mais cheia de um lado
+    Q+=pinc(X,[3.4,1.25,z(3.4,1.35)],[1.45,.42,.9],[0,-.21,.09],e=1.08,dd=.94)          # prega da pálpebra um pouco mais cheia de um lado
     Q+=pinc(X,[2.95,-7.2,z(2.95,-7.2)],[.45,.5,.8],[.02,0,-.06],e=1.3,dd=.8)         # covinha do canto da boca
     Q+=pinc(X,[3.3,.60,z(3.3,.72)],[1.25,.24,.8],[0,-.15,.015],e=1.12,dd=.88)+pinc(X,[3.35,-.55,z(3.35,-.66)],[1.2,.22,.8],[0,.045,.0])
 else:
@@ -73,11 +73,11 @@ else:
     Q+=pinc(X,[2.6,1.55,z(2.6,1.6)],[1.7,.5,1.2],[0,-.05,.10],e=1.1,dd=.95)                  # osso da sobrancelha
     Q+=pinc(X,[4.6,-5.0,z(4.6,-5.0)],[1.5,1.8,1.8],[-.07,0,-.09])+pinc(X,[0,-10.3,z(0,-10.3)],[1.5,.9,1.],[0,0,.10],False)
     Q+=pinc(X,[0,-10.1,z(0,-10.1)],[.22,.8,.8],[0,0,-.04],False)
-    Q+=pinc(X,[3.4,.95,z(3.4,1.0)],[1.3,.35,.9],[0,-.08,.06],e=1.0,dd=1.25)                  # pálpebra um pouco caída
+    Q+=pinc(X,[3.4,.95,z(3.4,1.0)],[1.4,.40,.9],[0,-.16,.08],e=1.0,dd=1.15)                  # pálpebra um pouco caída
     Q+=pinc(X,[.36,-5.7,z(.36,-5.7)],[.18,.6,.7],[0,0,.03])+pinc(X,[0,-5.7,z(0,-5.7)],[.20,.6,.7],[0,0,-.03],False)
     Q+=pinc(X,[0,-12.6,frente(0,-12.6)[2]],[.9,.8,1.6],[0,0,.22],False)                       # pomo
 # pescoço mais fino, com o esterno e a base no lugar
-kn=(sm(-9.5,-13,X[:,1]+np.clip(-X[:,2]-3,0,8)*.35)*sm(-20.5,-16.5,X[:,1])*sm(9.5,6.5,np.abs(X[:,0])))[:,None];Q[:,[0]]*=1-(.125 if ELA else .03)*kn;Q[:,[2]]+=(-7.5-Q[:,[2]])*.05*kn
+kn=(sm(-9.5,-13,X[:,1]+np.clip(-X[:,2]-3,0,8)*.35)*sm(-20.5,-16.5,X[:,1])*sm(9.5,6.5,np.abs(X[:,0])))[:,None];Q[:,[0]]*=1-(.20 if ELA else .03)*kn;Q[:,[2]]+=(-7.5-Q[:,[2]])*.05*kn
 # orelha menor e mais junto da cabeça
 ko=sm(6.75,7.5,np.abs(X[:,0]))*sm(-6.6,-5.4,X[:,1])*sm(1.9 if not ELA else 1.2,.9 if not ELA else .2,X[:,1])*sm(-4.6,-5.8,X[:,2])*sm(-11.5,-10,X[:,2]);ko=ko[:,None];ex=np.abs(Q[:,[0]])-6.9
 Q[:,[0]]-=np.sign(Q[:,[0]])*np.clip(ex,0,9)*(.26 if ELA else .20)*ko;Q[:,1:]+=(np.array([-2.5,-7.6])-Q[:,1:])*.075*ko
@@ -94,6 +94,7 @@ def borda(c,R,s_,cima):
 for v,R,s_ in zip(OL,RG,(1,-1)):
     c=v.mean(0);b0=borda(c,R,s_,True);b1=borda(c,R,s_,False);dy=K_['palp']+.03*s_-b0
     q=Q-c;lx=q[:,0]/1.35;m=np.clip(1-lx**2,0,1)*np.where(q[:,1]>b0-.05,np.exp(-((q[:,1]-b0)/.42)**2),0)*(q[:,2]>-.2)*sm(R+.9,R+.3,np.linalg.norm(q,axis=1));Q[:,1]+=dy*m
+    q=Q-c;m=np.clip(1-(q[:,0]/1.35)**2,0,1)*np.where(q[:,1]<b1+.05,np.exp(-((q[:,1]-b1)/.38)**2),0)*(q[:,2]>-.2)*sm(R+.9,R+.3,np.linalg.norm(q,axis=1));Q[:,1]+=(K_['bai']-b1)*m       # a de baixo encosta na íris
     q=Q-c;dd=np.linalg.norm(q,axis=1);n_=q/dd[:,None];th=np.arccos(np.clip(n_[:,2],-1,1));Rc=R+.02+.085*np.exp(-(th/.52)**4);m=(n_[:,2]>.45)&(dd>R-.25)&(dd<Rc)&(np.abs(q[:,0])<1.25);Q[m]=c+n_[m]*Rc[m][:,None]
     print('pálpebra',s_,'cima %.2f -> %.2f'%(b0,borda(c,R,s_,True)),'baixo %.2f'%b1,'íris vai de -.58 a .58')
 # pálpebra encosta no globo nos cantos; carúncula no canto de dentro
