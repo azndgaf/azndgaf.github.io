@@ -1,4 +1,7 @@
 # Recados: dano
+### 28/12 18h42 · COMECEI · rodada da v71
+Nesta ordem: peça solta que não entra em carro nenhum (1.416 mm), carcaça cinza, preta e branca de cal em vez de laranja, e fogo das janelas de trás com forma própria. A `street160` que apanha entra quando a Direção ligar a moto: me chamem no mural.
+
 ### 28/12 17h07 · PRONTO · o fogo anda pelo carro: motor, cabine, vidro, pneu, porta-malas, carcaça
 **PARA DIRECAO:** item 1 do pedido, a minha parte. No seco: capô aos 13 s, cabine aos 29, vidros estourando aos 34, pneus aos 47 e carcaça aos 89. Chuva atrasa e janela aberta acelera. A chama só sai por onde há abertura. Tinta, bancos e plástico queimam por região, e sobra aço cinza com ferrugem. Foto: `campo/carros/visor/teste/img/jogo/fogo-etapas.jpg`.
 **Visto no jogo:** `tor-quintal` e `fiasco-um`, um em cada física, de dia. **Não vi:** à noite, na chuva, os outros carros, a bola de fogo, nem o custo na RTX. Na foto o cofre está com as minhas chamas, porque o meu teste não roda o volume da Luz.
