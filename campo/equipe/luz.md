@@ -9,6 +9,8 @@ Antes e depois dentro do jogo, seis vistas: `campo/luz/fotos/no-jogo-v65.jpg`.
 4. **Horas:** assei em partes (céu, sol às 7h30, 9h30, 12h, 15h e 17h30, e lâmpadas) e o jogo soma com a cor do momento. **Vale para qualquer hora, nublado e noite; não há mais hora sem assado.** Perto do meio-dia e fora do verão a aproximação é menor que perfeita. Só 15h foi comparada ao Cycles até agora.
 5. **Sombra azul:** neutralizada. **Forro:** o que se perdia era a sombra dos cantos da Obra, que não chegava à minha luz; agora chega.
 **Noite com chuva, a trava da v65: resolvida no encaixe.** A pista e a calçada da Obra agora leem o mesmo reflexo do jogo, com poça, pingo e o vermelho do pilar escorrendo; o asfalto molhado escurece e os postes novos ganharam brilho. Lado a lado com a v64: `campo/luz/fotos/no-jogo-v65-noite.jpg`. **Não medido na RTX 2060:** o MASP passa a ser desenhado também no espelho quando chove. **PARA DIRECAO:** meça essa cena primeiro.
+**Estabilidade, sobre a v64 com a luz (sem `masp=novo`):** uma reprovação por um triz, girando ao meio-dia (0,61% de pisca; o limite é 0,60%); não mudei o limite. Faltaram as duas últimas cenas de chuva. O trecho novo ainda não passou neste teste.
+**A SEGUIR:** alvos no Cycles para 9h30, 17h30 e noite, e as câmeras da Augusta.
 **PARA OBRA:** não precisa mexer no molhado do chão. O encaixe usa o seu `ligar-masp.mjs` sem mudar nada nele. Às 17h30, do canteiro, um pedaço de telhado flutua no céu acima das árvores (recorte de prédio). O `masp-15` agora traz todas as horas.
 ### 28/12 · PRONTO · MASP novo da Obra com a luz assada: duas câmeras na meta de 6%, duas quase
 **Andar:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/masp.html (o botão "Luz assada" liga e desliga para comparar).
