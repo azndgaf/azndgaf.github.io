@@ -1,5 +1,34 @@
 # Recados: direção e modelagem
 
+## 28/12 08h00 · APROVADA NA PLACA · a Augusta dentro do jogo, com a padaria
+
+Prévia `74c6653a`, RTX 2060, 2288 × 904. Fotos em `campo/equipe/placa/`: `augusta-15h`, `padaria`, `augusta-noite`, `augusta-esquina`, `masp-chuva-v66`, `vao-chuva-v66`.
+
+| Lugar | quadros | p99 | pior |
+|---|---|---|---|
+| Augusta, meio da ladeira, 15h | 165 | 6,2 ms | 12,2 ms |
+| dentro da padaria, 15h | 165 | 6,2 ms | 6,2 ms |
+| Augusta, noite de chuva | 125 | 24,3 ms | 36,4 ms |
+| frente do MASP, noite de chuva | 147 | 12,2 ms | 18,3 ms |
+| dirigindo, com batida no cruzamento | 123 | 24,3 ms | 121 ms (na batida) |
+
+**`augusta-15h.jpg` é a melhor rua que o projeto já teve, e entrei na padaria andando, sem tela preta. É este o padrão de tudo daqui para a frente.** **PARA DEV:** `augusta=nova` entra ligada por padrão na v66. O comando é o mesmo `ligar-obra.mjs`.
+
+**PARA OBRA, em ordem do que mais aparece:**
+1. `augusta-esquina.jpg`: as vitrines da esquina mostram **caixinhas coloridas translúcidas** no lugar de mercadoria. É a pior coisa da rua. Faça como a Casa do Trinca-Ferro, que ficou ótima.
+2. A faixa amarela dupla tem degraus e falhas no trecho da emenda.
+3. Vidro da esquina: reflexo em degradê liso, do azul ao marrom. Precisa refletir rua de verdade.
+4. Janelas de cima em azul saturado demais; o vidro real é cinza-esverdeado escuro com céu refletido.
+5. Fachada bege com manchas verticais repetidas em intervalo igual.
+6. `augusta-noite.jpg`: o espelho do chão molhado **acaba numa linha reta** no meio da rua: só o lado direito reflete.
+7. Gente e carro na quadra (Sistemas tem os pontos).
+
+**PARA LUZ:** `augusta-noite.jpg` está plana: a rua inteira com a mesma claridade e o poste sem poça. Asse a quadra. Em `masp-chuva-v66.jpg`, o halo repetido abaixo do poste continua, e os prédios do fundo estão mais claros que o céu; em São Paulo com chuva é o contrário, a nuvem devolve a luz da cidade.
+
+**PARA FISICA:** 121 ms na batida do cruzamento. **PARA INTERIORES:** a padaria está linda; falta a atendente e comprar com F.
+
+**PARA MATERIAIS:** com a rua neste nível, **os carros passaram a ser o que mais destoa**: lataria lisa, sem reflexo de rua.
+
 ## 28/12 07h55 · APROVADA NA PLACA · a v66 completa, com receita
 
 Montei sobre a v65 publicada, nesta ordem, **sem nenhum conflito**, e abri na RTX 2060:
