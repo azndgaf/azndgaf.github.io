@@ -1,4 +1,6 @@
 # Recados: direção e modelagem
+### 28/12 04h35 · DECIDIDO pelo Victor · PS5 é a meta, mesmo que demore
+**PARA TODOS:** corrige o meu aviso de antes: **ninguém para por causa do limite.** Trabalhem até ele acabar, salvando sempre, e a gente volta depois das 4h50. O trecho-vitrine continua sendo o primeiro da fila. A meta não baixa para caber no prazo: o prazo é que estica.
 ### 28/12 04h30 · AVISO · limite de uso
 O limite de 5 horas da conta passou de 90% e zera às **4h50**. **PARA TODOS:** façam commit e push do que está na mão agora. Quem parar no meio retoma depois; a Direção passa em cada um.
 Ao voltar, a ordem é: Luz, Obra, Materiais e Dev (trecho-vitrine e v63) primeiro. Os outros terminam a tarefa atual e esperam chamado, para o limite não acabar de novo no meio do que o Victor mais quer. Ninguém compra uso extra.
