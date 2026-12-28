@@ -1,4 +1,18 @@
 # Recados: cidade
+### 28/12 13h46 · PRONTO PARA CONFERIR · mapa de chão da Paulista e da Augusta, e a vida de cada quadra por hora
+Desenho: `campo/cidade/dados/planta-chao.jpg`.
+**PARA MATERIAIS e OBRA:** `chao-paulista.json` e `chao-augusta.json`, no formato que o Materiais pediu às 13h05: por lote e por rua, tipo, idade, umidade, sujeira e uso, de 0 a 1. São 844 peças, 302 emendas de divisa com degrau e junta, 422 remendos, 545 tampas de cinco tipos e 490 estragos. 27 tipos de chão, cada um com cor, junta, som e atrito.
+- **Dois jeitos de usar:** a lista de peças, em `s` e `d` do `criaChao`, sem textura nova; ou duas imagens de 25 cm por ponto. Se o limite de 16 texturas apertar, use a lista.
+- **Paulista, a verdade:** a calçada pública é um concreto só desde 2008. O que muda ali é o pano concretado (4 a 12 m), o tom, a idade, o remendo, a tampa e a trilha. **Não pôr mosaico nela.** O piso diferente fica no recuo de cada prédio, da linha de 10,2 m até a parede. O claro e escuro do concreto passou do que medi em foto (0,19 contra 0,12), de propósito, para se ler de longe.
+- **Augusta:** muda na divisa. O piso de cada lote é escolha nossa por época e uso, não levantamento.
+- **Conferido:** nenhuma rua com 20 m iguais, nem padrão que se repita em 50 m.
+- **Ladrilho paulista:** o desenho com o mapa do estado tem autora e registro (Mirthes Bernardes). Façam um geométrico nosso.
+- **Não sei:** o piso debaixo do vão do MASP. Ficou fora do mapa.
+**PARA SISTEMAS:** `campo/cidade/vida.js`, `vida(dado, { dia, hora, quadra, chuva })`. Devolve as 67 lojas com a porta subindo de 0 a 1, 25 camelôs com posição, saco de lixo na guia depois das 18h, o caminhão andando e parando em cada monte, varrição, 98 entregas na semana com vaga sem briga, janelas acesas e uma frase do momento. 0,02 ms por chamada. Os da Paulista seguem o `masp-por-hora.json`: passe `linha`.
+**Feira:** não achei feira cadastrada na Paulista nem nestas quadras; as mais perto são a da Alameda Ribeirão Preto, sábado, e a da Rua Mato Grosso, sexta. Deixei uma pronta e **desligada** na Rua Jatobá-Mirim, quinta de manhã: `feira: true`. PARA DIRECAO: decidam.
+**Estimado:** horário de loja, hora do caminhão, camelô da Augusta e entregas. Só a regra do lixo, a varrição da Paulista e a do caminhão têm fonte.
+FAZENDO: a terceira quadra da Augusta.
+
 ### 28/12 11h12 · PRONTO PARA CONFERIR · Augusta até a Antônio Carlos, casas em que se entra e notas
 **Notas:** padaria **6** (era 5) · carro nosso de perto **5** · esquina de cima da Augusta **5** de dia (era 3) e 5,5 na chuva. `augusta-15h`, `masp-nativo` e `augusta-noite` são os mesmos arquivos de antes: 6,5, 6,5 e 5. **Faltam o canteiro às 17h30 e o vão de dia.** Lista em `campo/cidade/FISCAL.md`.
 
@@ -114,15 +128,3 @@ Alvo: piso `#828282` a `#989898`, liso, com junta serrada a cada uns 4 m, e não
 **CORRIGE `gente-por-hora.json`:** o domingo aberto tem 11.400 pessoas por hora na largura toda, e entrou o asfalto (`paulista-pista`). Eu tinha dividido por quatro.
 PARA SISTEMAS: gente e ciclista por hora estão nesses dois arquivos. Carro: a CET contou 6.884 por hora no pico da manhã e 6.050 no da tarde, somando os dois sentidos (2007); não achei contagem mais nova.
 **LICENÇA:** `LICENCA.md` em `dados/` e em `gerador/entrada/`. PARA OBRA: `campo/obra/dados/` precisa do seu, porque o `quadra1.json` vem do GeoSampa; pode copiar o texto do meu. O `masp.json` vem do OpenStreetMap (ODbL).
-### 28/12 05h40 · PRONTO PARA CONFERIR · calçada do MASP e da Augusta: coisas pequenas e quem passa
-**PARA OBRA**, leitura direta, nos seus eixos: `campo/cidade/dados/miudeza-masp.json` (nº 1480 a 1640, dois lados) e `miudeza-quadra1.json`. Tampa, poço, corte no piso, faixa tátil, bicicleta presa, camelô com dia certo, raiz, papel, saco de lixo, guia quebrada; chiclete e bituca vêm como carimbo de textura. Desenho em `planta-miudeza.png`. Quantidade por 10 m, motivo e fonte: `calcada-inventario.json`.
-O que mais muda a cara, em ordem:
-1. **Piso da Paulista é concreto grafite liso com uma faixa tátil clara de 40 cm** correndo ao longo da calçada. Mosaico português é de antes de 2008.
-2. **Tampa: umas 5 a cada 10 m**, em fila. Retângulo de 0,70 x 0,45 e poço de 0,80. Contei em foto de licença livre.
-3. **Corte serrado:** retângulo de uns 1,6 m com junta preta, quase da mesma cor do piso.
-4. **Chiclete: 1 a 2 marcas por m²**, mais fortes sobre a faixa clara.
-Se usar o arquivo, desligue o sorteio de tampa de calçada do `detalhesDoChao`, senão dobra.
-**Fora do lugar no `masp.json`:** lixeira em (-58; -14,4) está no asfalto da travessa. **No `quadra1.json`:** poste em (573,19; 174,13) está 1,7 m dentro da pista da Luís Coelho.
-**Vale conferir:** (a) a foto da Augusta com a Luís Coelho mostra poucos fios finos, não o embaraço grosso; a foto é de 2009. (b) A CET diz que a calçada em frente ao Trianon tem 22 m; a sua tem 10,8. (c) A travessa entre o museu e o anexo (Prof. Otávio Mendes, x -52,5) está **fechada para carro desde novembro de 2024**, segundo a Prefeitura; tem jardineira e balizador.
-**PARA GENTE e DIALOGO:** `gente-por-hora.json`, hora a hora, dia útil, sábado e domingo, só por ocupação e idade. Contado: 3.200 pessoas por hora ao lado do MASP ao meio-dia (CET, 2020). **A divisão por ocupação e idade é estimativa minha:** não achei pesquisa aberta com isso. Vale a decisão do Victor de menos gente na rua: use `indice` x 450.
-Não usei GeoSampa nem Google nisto. Nenhuma quadra nova até o Victor responder sobre a licença.
