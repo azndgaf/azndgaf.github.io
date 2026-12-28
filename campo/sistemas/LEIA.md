@@ -14,6 +14,7 @@ Denúncia, polícia, trânsito, gente, armas e roubo de carro, em módulos ES pu
 | `policia.js` | níveis, patrulha, perseguição, cerco, busca, prisão; `criaSocorro` para ambulância |
 | `armas.js` | ficha, acerto por parte do corpo e do carro, saúde escondida, comerciante |
 | `rotina.js` | pessoa por semente, agenda, chuva, reação, concentrações |
+| `ritmo.js` | quantos carros, ônibus, motos, bicicletas e pessoas por minuto em cada hora, no sábado e no domingo; o trecho do MASP; a avenida aberta; a ciclovia |
 | `roubo.js` | 20 jeitos de tomar carro e 5 de moto, reação, alarme, rastreador, desmanche |
 | `dinheiro.js` | carteira, Pix, cartão, contas, trabalho, CarrosOnline, bar; preço único por loja a partir de `campo/economia/precos.json` |
 | `simula30.js` | 30 dias de três perfis: entregador, dono de bar, só rouba |
@@ -39,6 +40,8 @@ Denúncia, polícia, trânsito, gente, armas e roubo de carro, em módulos ES pu
 ```js
 import { criaCidade } from './sistemas/cidade.js';
 const cid = criaCidade({ catalogo, extras, semente });     // carros.json e extras.json
+// só o trecho do MASP, com o movimento contado pela CET: trecho: TRECHO (ritmo.js), maxCarros: 260, maxPessoas: 450
+// máquina fraca: parte: .6 baixa os carros na mesma proporção, sem mudar o desenho do dia
 cid.povoa({ hora, dia });
 cid.jogador.ativo = true;
 

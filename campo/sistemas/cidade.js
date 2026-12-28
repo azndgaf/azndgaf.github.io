@@ -7,12 +7,15 @@ import { criaRotina, lugaresDaAvenida, TAXAS } from './rotina.js';
 import { criaDenuncia, camerasDaAvenida, nomeDaCor, CRIMES } from './denuncia.js';
 import { criaPolicia, criaSocorro } from './policia.js';
 import { criaRoubo } from './roubo.js';
+import { criaFluxo, ruaAberta } from './ritmo.js';
 import { criaArma, criaSaude, fere, passoSaude, usa, recarrega, passoArma } from './armas.js';
 import { POIS, METRO, BUS, BANCAS } from './avenida.js';
 
-export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 200, maxCarros = 80, mapa = mapaPaulista(), raridade = 1, robo = false } = {}){
-  const r = criaSorte(semente * 97), frota = criaFrota(catalogo, extras), lugares = lugaresDaAvenida({ pois: POIS, metro: METRO, onibus: BUS, bancas: BANCAS });
-  const transito = criaTransito({ mapa, frota, semente, max: maxCarros }), rotina = criaRotina({ lugares, semente, max: maxPessoas }), denuncia = criaDenuncia({ semente, cameras: camerasDaAvenida(POIS) }), policia = criaPolicia({ mapa, transito, semente }), socorro = criaSocorro({ mapa, transito, semente }), roubo = criaRoubo({ semente });
+export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 200, maxCarros = 80, trecho = null, parte = 1, mapa = mapaPaulista(trecho || {}), raridade = 1, robo = false } = {}){
+  // trecho: { x0, x1 }, por exemplo TRECHO de ritmo.js, o do MASP: menos rua e movimento de verdade. parte: fração do movimento contado (1 = todo)
+  const cabe = (x) => !trecho || (x > trecho.x0 && x < trecho.x1), corta = (l) => l.filter((q) => cabe(q[0])), xs = XS.filter((x) => !trecho || (x > trecho.x0 + 45 && x < trecho.x1 - 45)), fluxo = trecho ? criaFluxo({ semente, parte }) : null;
+  const r = criaSorte(semente * 97), frota = criaFrota(catalogo, extras), lugares = lugaresDaAvenida({ pois: corta(POIS), metro: corta(METRO), onibus: corta(BUS), bancas: corta(BANCAS) });
+  const transito = criaTransito({ mapa, frota, semente, max: maxCarros, fluxo }), rotina = criaRotina({ lugares, semente, max: maxPessoas, ...(trecho ? { xs, x0: trecho.x0, x1: trecho.x1 } : {}) }), denuncia = criaDenuncia({ semente, cameras: camerasDaAvenida(corta(POIS)) }), policia = criaPolicia({ mapa, transito, semente }), socorro = criaSocorro({ mapa, transito, semente }), roubo = criaRoubo({ semente });
   let t = 0, hora = 12, dia = 3, chuva = 0, luz = 1, cega = null, saida = [], tMin = 0, tr = 0; const suspeitos = new Map(), feridos = new Set(), todos = [], obst = [], est = { crimes: 0, roubosNPC: 0, discussoes: 0, criancaFerida: 0, mortes: 0, carroComCrianca: 0 };
   const jogador = { id: 'eu', x: 0, z: 18, vx: 0, vz: 0, v: 0, ux: 1, uz: 0, aparencia: { pessoa: { sexo: 'm', altura: 1.78, corCima: 'preto', corBaixo: 'azul-escuro', peca: 'moletom', bone: false, mochila: false } }, noCarro: false, armado: false, atirando: false, rende: false, escondido: false, saude: criaSaude(), ativo: false };
   const amb = { get pessoas(){ return todos; }, get luz(){ return luz; }, get chuva(){ return chuva; }, get cega(){ return cega; }, autores: suspeitos };
@@ -28,6 +31,7 @@ export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 20
     t = a.t ?? t + dt; hora = a.hora ?? (hora + dt / 3600) % 24; dia = a.dia ?? dia; chuva = a.chuva ?? chuva; luz = a.luz ?? luzDaHora(hora); cega = a.cega ?? cega; const amT = { t, hora, dia, chuva, faixaOcupada: rotina.faixaOcupada };
     // na pista: bloqueio da polícia, o jogador e quem está fugindo ou caído
     obst.length = 0; for (const o of policia.obstaculos()) obst.push(o); if (jogador.ativo && (jogador.noCarro || Math.abs(jogador.z) < 14)) obst.push({ x: jogador.x, z: jogador.z, ux: jogador.ux, uz: jogador.uz, len: jogador.noCarro ? 4.2 : .5, larg: jogador.noCarro ? 1.8 : .5, v: jogador.v, gente: !jogador.noCarro }); for (const p of rotina.pessoas) if ((p.fugindo || p.desacordado || p.reacao) && Math.abs(p.z) < 14 && Math.abs(p.z) > 2) obst.push({ x: p.x, z: p.z, ux: p.ux, uz: p.uz, len: .5, larg: .5, v: 0, gente: true });
+    if (fluxo){ amT.povo = rotina.povo; let n = 0; if (ruaAberta(amT.dia, amT.hora)) for (const c of transito.veics) if (!c.servico && c.via.id.startsWith('av')) n++; amT.carros = n; }      // domingo: um só entra na avenida quando o outro saiu
     transito.obstaculos(obst); transito.passo(dt, amT); rotina.passo(dt, amT);
     todos.length = 0; for (const p of rotina.pessoas) todos.push(p); for (const p of policia.aPe()) todos.push(p);
     for (const s of suspeitos.values()) if (s.p){ const p = s.p; s.x = p.x; s.z = p.z; s.v = p.v; s.vx = p.ux * p.v; s.vz = p.uz * p.v; s.ux = p.ux; s.uz = p.uz; if (p.fora){ suspeitos.delete(s.id); } }
@@ -51,5 +55,5 @@ export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 20
     else { R.tf -= dt; R.troca -= dt; R.rende -= dt; if (R.rende < 0){ j.rende = true; } if (R.troca < 0 && !(policia.tela('eu').visto)){ R.troca = 1e9; j.noCarro = false; j.carroId = null; j.armado = false; j.aparencia = { pessoa: roupa() }; } const v = j.rende || R.tf < 0 ? 0 : j.noCarro ? 13 : 4; j.x += R.dir * v * dt; if (j.x > 930 || j.x < -335) R.dir *= -1; if (R.tf < -30 && policia.nivelDe('eu') === 0){ R.fase = 'livre'; R.tf = r.entre(20, 60); j.rende = false; j.armado = false; j.noCarro = false; if (Math.abs(j.z) < 14) j.z = 18; } if (R.tf < -30 && policia.nivelDe('eu') > 0) j.rende = true; }
     if (Math.abs(j.x - x0) < 5){ j.vx = (j.x - x0) / dt; j.vz = (j.z - z0) / dt; } j.v = Math.hypot(j.vx, j.vz); if (j.v > .5){ j.ux = Math.sign(j.vx) || 1; j.uz = 0; } }
   const roupa = () => ({ sexo: 'm', altura: 1.78, corCima: r.um(['preto', 'branco', 'vermelho', 'azul', 'verde', 'cinza']), corBaixo: r.um(['preto', 'azul-escuro', 'bege']), peca: r.um(['moletom', 'camiseta', 'jaqueta', 'camisa']), bone: r() < .4, mochila: r() < .3 });
-  return { mapa, transito, rotina, denuncia, policia, socorro, roubo, jogador, suspeitos, est, amb, passo, crime, aplica, eventos(){ const a = saida; saida = []; return a; }, get t(){ return t; }, get hora(){ return hora; }, get dia(){ return dia; }, get chuva(){ return chuva; }, get luz(){ return luz; },
+  return { mapa, fluxo, trecho, transito, rotina, denuncia, policia, socorro, roubo, jogador, suspeitos, est, amb, passo, crime, aplica, eventos(){ const a = saida; saida = []; return a; }, get t(){ return t; }, get hora(){ return hora; }, get dia(){ return dia; }, get chuva(){ return chuva; }, get luz(){ return luz; },
     povoa({ hora: h, dia: d } = {}){ hora = h ?? hora; dia = d ?? dia; transito.povoa({ hora, dia }); rotina.povoa({ hora, dia }); } }; }

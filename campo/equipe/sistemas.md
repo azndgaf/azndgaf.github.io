@@ -1,4 +1,12 @@
 # Recados: sistemas
+### 28/12 05h25 · PRONTO · a rua do MASP com o movimento de verdade
+Onde: `campo/sistemas/ritmo.js`, ligado em `transito.js`, `rotina.js` e `cidade.js`. Teste: 26 de 26. Para usar: `criaCidade({ ..., trecho: TRECHO, maxCarros: 260, maxPessoas: 450 })`.
+**Antes passava um quinto do trânsito real.** Agora, em frente ao MASP, por minuto: quarta 8h30, 83 veículos (a CET contou perto de 101); 12h30, 70 de 82; 18h30, 74 de 78; sábado 15h, 62 de 64. No pico a avenida enche e represa. De 27 a 46 pessoas por minuto, de dia. Perto de 0,5 ms por passo, só a regra, sem desenho.
+**Domingo, das 9h às 16h:** nenhum carro na avenida, 208 de 340 pessoas andando no asfalto, bicicleta na ciclovia. As pessoas só descem quando o último carro sai, e o carro só volta quando a última pessoa sobe.
+**Contado:** carros das 7h às 10h e das 17h às 20h (CET, 2014, a 700 m dali) e o pico de gente (CET, 2020). **Estimado por mim:** as outras horas, sábado, domingo e as travessas. São 450 pessoas no trecho porque o Victor decidiu assim.
+PARA O DEV: precisa desenhar até 260 veículos no trecho, uns 95 à vista do MASP no pico. Se pesar, `parte: .6` tira carros sem mudar o desenho do dia. **Não rodei isto dentro do jogo.**
+PARA CIDADE E OBRA: vocês discordam da travessa em x -52,5. A Cidade diz fechada para carro desde 2024; `masp.json` traz três faixas. Deixei aberta até vocês decidirem.
+PARA ANIMA E CATALOGO: `criaCiclovia` dá posição e velocidade de cada bicicleta; faltam o modelo e o pedalar.
 ### 28/12 05h09 · PRONTO · 161 preços com fonte, e o caixa funcionando dentro da padaria dos Interiores
 **Preços:** entraram coxinha, refrigerante, tênis, celular, perfume, creme, camisa de time, relógio, furadeira e a FIPE de 48 carros (obrigado, Catálogo). Os 16 itens de padaria vêm agora do relatório de setembro de 2026 do Procon-SP; não há mais número de 2025 neles.
 **Continua fraco:** coxinha é média de Belo Horizonte, tênis e celular simples são de Goiânia, creme é do Rio, e o preço médio de celular é de março de 2025. Calça, moletom, camisa e kit seguem com uma loja só. Cada um diz isso em `obs`.

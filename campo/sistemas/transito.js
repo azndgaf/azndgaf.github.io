@@ -4,6 +4,7 @@
 // s negativo quer dizer que ele ainda está atravessando o cruzamento anterior.
 import { criaSorte, criaFila, lim, placaDe } from './base.js';
 import { sinal, restoAmarelo } from './mapa.js';
+import { ruaAberta } from './ritmo.js';
 
 // v0: fração do limite; T: tempo de seguimento; a, b: arranque e freada confortáveis; paciencia: s até buzinar; seta: chance de dar;
 // distrai: distrações por hora; pavio: 0 calmo a 1 estourado; troca: vontade de mudar de faixa. ESTIMADOS, para calibrar jogando.
@@ -55,10 +56,11 @@ export function criaFrota(catalogo, extras = []){
 }
 
 const S0 = 2.0, AP = 13;                                   // folga parado; teto da freada de susto
-export function criaTransito({ mapa, frota, semente = 7, max = 80 }){
+// fluxo: de criaFluxo (ritmo.js). Com ele, os carros chegam na média contada pela CET; sem ele, vale a curva antiga até `max`
+export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null }){
   const r = criaSorte(semente), fila = criaFila(), veics = [], obst = [], ab = [0, 0, 0, 0], bb = [0, 0, 0, 0];
   const faixas = mapa.vias.map((v) => Array.from({ length: v.nf + 1 }, () => ({ l: [], saindo: [], reserva: 0, saiu: null })));
-  let prox = 1, t = 0, hora = 15, dia = 3, chuva = 0, nServico = 0, tFluxo = 0, sirenes = 0, alvoN = null; const est = { criados: 0, batidas: 0, sairam: 0, buzinas: 0, fechadas: 0, furouRodizio: 0, semCausa: 0, viagens: 0 };
+  let prox = 1, t = 0, hora = 15, dia = 3, chuva = 0, nServico = 0, tFluxo = 0, sirenes = 0, alvoN = null, fechada = false; const est = { criados: 0, batidas: 0, sairam: 0, buzinas: 0, fechadas: 0, furouRodizio: 0, semCausa: 0, viagens: 0 };
   const F = (v, f) => faixas[v.i][f], buzina = (c, f = .6) => { if (t < c.proxBuzina) return; c.proxBuzina = t + r.entre(4, 12); est.buzinas++; fila.poe({ tipo: 'buzina', id: c.id, x: c.x, z: c.z, f }); };
 
   function insere(c, v, f, s){ c.via = v; c.f = f; c.s = s; const l = F(v, f).l; let k = l.length; while (k > 0 && l[k - 1].s > s) k--; l.splice(k, 0, c); }
@@ -85,7 +87,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80 }){
   function escolhe(c){ c.reservou = false; c.giro = 0; c.vai = null;
     if (c.rota && !c.rota.includes(c.via)){ const q = c.dest && mapa.rota(c.via, Math.max(0, c.s), c.dest.via, c.dest.s); c.rota = q ? q.vias : null; if (!q) c.dest = null; }      // mudou de destino no meio do cruzamento: refaz daqui
     if (c.rota){ const k = c.rota.indexOf(c.via); if (k >= 0 && k < c.rota.length - 1) c.vai = c.rota[k + 1]; const o = c.vai && c.via.sai.find((q) => q.via === c.vai); if (o) c.giro = o.giro; return; }
-    const l = c.via.sai; if (!l.length) return; const o = r.peso(l.map((q) => [q, q.giro === 0 ? (c.onibus ? 50 : 5) : c.onibus && q.via.bus < 0 ? .01 : c.moto ? .7 : 1])); c.vai = o.via; c.giro = o.giro; }
+    const l = fechada ? c.via.sai.filter((q) => !q.via.id.startsWith('av')) : c.via.sai; if (!l.length) return; const o = r.peso(l.map((q) => [q, q.giro === 0 ? (c.onibus ? 50 : 5) : c.onibus && q.via.bus < 0 ? .01 : c.moto ? .7 : 1])); c.vai = o.via; c.giro = o.giro; }
   // faixa certa para a conversão (-1 = qualquer uma serve)
   const faixaDaCurva = (c) => c.giro === 0 || c.via.nf < 2 ? -1 : c.giro > 0 ? c.via.nf - 1 : 0;
   function faixaDestino(c){ const v = c.vai, u = v.bus >= 0 ? v.bus : v.nf; if (c.sirene) return v.cor; if (c.onibus && v.bus >= 0) return v.bus; if (c.giro > 0) return u - 1; if (c.giro < 0) return 0; if (c.f === c.via.cor && c.via.nf > 1) return v.nf > 1 && cabe(v, v.cor, c.len + S0 + .4) ? v.cor : 0; return Math.min(c.f, u - 1); }
@@ -145,19 +147,22 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80 }){
 
   function some(c, k){ tira(c); solta(c); if (c.prometido && c.reservou){ F(c.vai, c.vaiF).reserva -= c.prometido; } if (c.servico) nServico--; c.fim = true; if (k === undefined) k = veics.indexOf(c); if (k >= 0){ veics[k] = veics[veics.length - 1]; veics.pop(); } }
 
+  function nasce(v, p){ const c = criaVeic(p, { via: v }), f = faixaDe(c, v), l = F(v, f).l; if (l.length && l[0].s - l[0].len < 6 + c.len){ est.criados--; return false; } if (noRodizio(dia, hora, c.carro.placa[6]) && !c.moto && !c.onibus && p !== 'taxi') est.furouRodizio++; poe(c, v, f, c.len, Math.min(v.vmax * .7, l.length ? Math.max(3, l[0].v + 1) : 99)); c.proxTroca = t + 3; return true; }
   function novo(force){ const v = r.peso(mapa.entradas.map((q) => [q, q.nf * (q.id.startsWith('av') ? 3 : 1)])), p = sorteiaPerfil(); if (p === 'onibus' && v.bus < 0) return false; const c = criaVeic(p, { via: v }), f = faixaDe(c, v), l = F(v, f).l; if (l.length && l[0].s - l[0].len < 9 + c.len) { est.criados--; return false; } if (noRodizio(dia, hora, c.carro.placa[6]) && !c.moto && !c.onibus && p !== 'taxi') est.furouRodizio++; poe(c, v, f, c.len, v.vmax * .7); return true; }
 
   function passo(dt, amb = {}){
-    if (amb.t !== undefined) t = amb.t; else t += dt; if (amb.hora !== undefined) hora = amb.hora; if (amb.dia !== undefined) dia = amb.dia; if (amb.chuva !== undefined) chuva = amb.chuva; const faixaOcupada = amb.faixaOcupada, molha = 1 - chuva * .22;
+    if (amb.t !== undefined) t = amb.t; else t += dt; if (amb.hora !== undefined) hora = amb.hora; if (amb.dia !== undefined) dia = amb.dia; if (amb.chuva !== undefined) chuva = amb.chuva; const faixaOcupada = amb.faixaOcupada, molha = 1 - chuva * .22, junto = fluxo ? .82 : 1;      // na avenida cheia anda-se mais colado
     // entra e sai carro pelas pontas do mapa, conforme a hora
-    if ((tFluxo += dt) > .4){ tFluxo = 0; const alvo = alvoN ?? alvoPorHora(); if (veics.length - nServico < alvo) for (let k = 0; k < 3; k++) if (novo()) break; }
+    fechada = !!fluxo && (ruaAberta(dia, hora) || (fechada && amb.povo > 0));      // às 16h o carro só volta depois que o último sai do asfalto
+    if (fluxo){ for (const [id, q] of fluxo.chega(dt, hora, dia, mapa.entradas)) if (fechada && id.startsWith('av')) q.length = 0; else if (q.length && veics.length - nServico < max && nasce(mapa.via(id), q[0])) q.shift(); }
+    else if ((tFluxo += dt) > .4){ tFluxo = 0; const alvo = alvoN ?? alvoPorHora(); if (veics.length - nServico < alvo) for (let k = 0; k < 3; k++) if (novo()) break; }
     if (sirenes) abreCaminho(); else for (const c of veics) c.abre = 0;
     for (let vi = 0; vi < faixas.length; vi++){ const v = mapa.vias[vi], FS = faixas[vi];
       for (let f = 0; f < FS.length; f++){ const FX = FS[f], l = FX.l; if (FX.saindo.length) FX.saindo = FX.saindo.filter((c) => c.via === v && c.f !== f && !c.fim && Math.abs(c.lat - v.off[f]) < 1.88);
         for (let i = l.length - 1; i >= 0; i--){ const c = l[i];
           if (c.fora){ c.fora -= dt; if (c.fora <= 0){ c.fora = 0; } c.v = 0; continue; }
           if (c.estado === 'batido'){ c.v = Math.max(0, c.v - 7 * dt); c.freio = true; if (!c.falou && c.tEst > 0 && c.v === 0) conversa(c); if ((c.tEst -= dt) <= 0 && !c.segura){ c.estado = 'anda'; c.trava = false; c.outro = null; if (c.grave){ c.guincho = true; } } continue; }
-          let v0 = v.vmax * c.v0 * molha; const T = c.T * (1 + chuva * .35); let alvo = 1e9, dv = 0, lead = null;
+          let v0 = v.vmax * c.v0 * molha; const T = c.T * (1 + chuva * .35) * junto; let alvo = 1e9, dv = 0, lead = null;
           if (c.sirene) v0 = Math.min(v.vmax * 1.45, 19);
           const ld = l[i + 1]; if (ld){ alvo = ld.s - ld.len - c.s; dv = c.v - ld.v; lead = ld; }
           else if (FX.saiu && !FX.saiu.fim && FX.saiu.antes === v && FX.saiu.via !== v){ const o = FX.saiu, d = v.len - c.s + (o.s + o.C) - o.len; if (o.s + o.C < o.len + 3 + (c.reservou ? 60 : 0)){ alvo = d; dv = c.v - o.v; lead = o; } else if (!c.reservou) FX.saiu = null; }
@@ -186,9 +191,10 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80 }){
           if (f === v.cor && c.sirene){ const viz = estreito(v, c); if (viz < 25) acc = Math.min(acc, (5 - c.v) * .9); }
           if (c.abre && v.nf === 1) acc = Math.min(acc, -1.5);
           // distração: por um instante o motorista não reage e segue como estava
-          if (c.distraido > 0){ c.distraido -= dt; acc = Math.min(Math.max(acc, c.v > 1 ? -.3 : acc), .3); } else if (c.v > 3 && r() < c.distrai / 3600 * dt * 1.5) c.distraido = r.entre(.9, 2.6);
+          if (c.distraido > 0){ c.distraido -= dt; acc = Math.min(Math.max(acc, c.v > 1 ? -.3 : acc), .3); } else if (c.v > 3 && r() < c.distrai / 3600 * dt * (fluxo ? .1 : 1.5))      // com a rua cheia, uma batida leve de vez em quando
+            c.distraido = r.entre(.9, 2.6);
           acc = lim(acc, -(lead && alvo < c.v * .7 ? AP * molha * .6 : 6.5), c.a); c.ac += (acc - c.ac) * Math.min(1, dt * 9); if (acc < c.ac) c.ac = acc; c.freio = c.ac < -.5 || c.v < .1; const va = c.v; c.v = Math.max(0, c.v + c.ac * dt); c.s += (va + c.v) / 2 * dt;
-          for (const o of FX.saindo) if (o !== c && o.s > c.s && c.s > o.s - o.len && va - o.v > .8){ c.s = o.s - o.len - .02; bate(c, o, va - o.v, 'distração'); }
+          for (const o of FX.saindo) if (o !== c && o.s > c.s && c.s > o.s - o.len && va - o.v > .8){ c.s = o.s - o.len - .02; if (va - o.v > 2) bate(c, o, va - o.v, 'distração'); else c.v = Math.min(c.v, o.v); }      // encostar devagar não é batida: freia e segue
           if (ld && c.s > ld.s - ld.len){ const dvb = Math.max(.5, va - ld.v); c.s = ld.s - ld.len - .02; if (t - c.trocou > 2.5 && t - ld.trocou > 2.5 && dvb > .8) bate(c, ld, dvb, c.distraido > -.6 && c.distrai ? 'distração' : ld.estado === 'batido' ? 'freou tarde' : null); c.v = Math.min(c.v, ld.v); }
           if (!ld && lead && alvo < .3 && c.v > lead.v) c.v = lead.v;
           if (c.v < .3){ c.tParado += dt; const verde = !v.para.sinal || sinal(t, v.grupo) === 'verde'; if (ld && ld.v < .3 && verde && alvo < 6 && !c.sirene && !ld.servico) { if ((c.tAtras += dt) > c.paciencia){ c.tAtras = r.entre(-6, 0); buzina(c, .35 + c.pavio * .5); } } } else { c.tParado = 0; c.tAtras = Math.max(0, c.tAtras - dt); c.presoEm = null; }
@@ -228,7 +234,8 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80 }){
 
   return { veics, est, fila, mapa, passo, acha, destino, alvoPorHora, get t(){ return t; },
     // enche a rua de uma vez, no volume da hora
-    povoa({ hora: h = hora, dia: d = dia, n } = {}){ hora = h; dia = d; for (const c of [...veics]) if (!c.servico) some(c); const alvo = n ?? alvoPorHora(); let falha = 0; const pv = mapa.vias.map((v) => [v, v.len * v.nf * (v.id.startsWith('av') ? 2 : .6)]);
+    povoa({ hora: h = hora, dia: d = dia, n } = {}){ hora = h; dia = d; for (const c of [...veics]) if (!c.servico) some(c); fechada = !!fluxo && ruaAberta(dia, hora);
+      if (fluxo && n === undefined){ for (const [v, p] of fluxo.enche(mapa.vias, hora, dia)) for (let k = 0; k < 12 && veics.length - nServico < max; k++){ const c = criaVeic(p, { via: v }), f = faixaDe(c, v), s = r.entre(c.len + 1, v.len - 8); if (F(v, f).l.some((o) => Math.abs(o.s - s) < 6 + Math.max(o.len, c.len)) || !cabe(v, f, c.len + 5)){ est.criados--; continue; } poe(c, v, f, s, v.vmax * .45); break; } return veics.length; } const alvo = n ?? alvoPorHora(); let falha = 0; const pv = mapa.vias.map((v) => [v, v.len * v.nf * (v.id.startsWith('av') ? 2 : .6)]);
       while (veics.length - nServico < alvo && falha < 400){ const v = r.peso(pv), p = sorteiaPerfil(); if (p === 'onibus' && v.bus < 0){ falha++; continue; } const c = criaVeic(p, { via: v }), f = faixaDe(c, v), s = r.entre(c.len + 1, v.len - 8); if (F(v, f).l.some((o) => Math.abs(o.s - s) < 7 + Math.max(o.len, c.len)) || !cabe(v, f, c.len + 5)){ falha++; est.criados--; continue; } poe(c, v, f, s, v.vmax * .5); } return veics.length; },
     set alvo(n){ alvoN = n; },
     // veículo de serviço (viatura, ambulância, guincho): entra onde se pedir e só anda para onde mandarem
