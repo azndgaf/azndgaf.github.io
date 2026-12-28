@@ -6,7 +6,7 @@
 | Faixas e mão nos primeiros 170 m, uma perfumaria | © colaboradores do **OpenStreetMap** | ODbL 1.0 | já usado na `main` |
 | `texturas/cor.webp` e `relevo.webp` | Poly Haven (Painted Plaster Wall, Concrete Wall 008, Square Tiles 02, Granite Tile, Corrugated Iron, Concrete Pavement, Asphalt 02, Concrete Floor 02, Bark Brown 02, Leafy Grass, Cobblestone Floor 08) e ambientCG (Corrugated Steel 005) | CC0 1.0 | as mesmas de `paulista/assets`; juntadas e com a cor média retirada |
 | `texturas/letreiros.webp` | desenho nosso; nomes e grupos de pixo inventados. Letras: Anton, Archivo Black, Lora, Poppins (OFL) e DejaVu | nosso | |
-| Three.js r160 | mrdoob e colaboradores | MIT | |
+| `terceiros/`: Three.js r160 e Sky.js | mrdoob e colaboradores | MIT | cópia sem alteração |
 
 **Atenção à licença do GeoSampa.** A regra da casa é CC0 ou crédito simples, e esta exige também *mesma licença*. Enquanto o Victor não decidir, `dados/`, `gerador/entrada/` e a malha gerada ficam marcados como **CC BY-SA 4.0**. O código (`gerador/*.py`, `cidade.js`, `ver.html`) não deriva dos dados.
 Nada do Google foi consultado nesta etapa.
