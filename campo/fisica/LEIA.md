@@ -106,6 +106,7 @@ else pinta(p.pose(M.ter));                                     // 16 peças { no
 - `q` é a rotação desde a pose de descanso do avatar. No seu `viraBoneco`, use `q0` = giro só do rumo.
 - `modo`: `de_pe`, `equilibra`, `cai`, `chao`, `levanta`. Ao voltar para `de_pe` sai o evento `recuperou` ou `levantou` com posição e rumo.
 - `bate(peca, jx, jy, jz)` em N·s (tapa 5 a 10, soco 15 a 40, chute 40 a 80), `empurra(jx, jz)`, `tropeca()`, `esbarra(a, b)`, `cai(causa, { pecas })` para nascer exatamente na pose da animação, `levantaJa()`.
+- `pesDe`: função sua que devolve `[[x, z, folga], [x, z, folga]]` do pé esquerdo e do direito (tornozelo com a sola no chão; folga da sola até o chão). Com ela o desequilíbrio começa com os pés do desenho. Exemplo pronto: `exemplo/junto.js` (`peDe`, `PeFirme`), a cena que roda em `junto.html`.
 - `lesao`: cabeça, tronco, braço e perna, de 0 a 1. `grave` fica no chão até `levantaJa()`.
 - Carro chegando: reage em 0,35 a 0,67 s e emite `desviou`.
 - **Criança (`crianca: true`): toda pancada devolve `false`. Não cai, não se machuca, não vira boneco. O carro freia sozinho por ela (inclusive o do jogador) e ela sai pelo lado.** Testado de 10 a 120 km/h.

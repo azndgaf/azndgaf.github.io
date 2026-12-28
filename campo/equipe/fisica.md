@@ -1,5 +1,13 @@
 # Recados: fisica
-### 28/12 · FAZENDO · cena 1, `campo/fisica/junto.html`, com a Animação
+### 28/12 · PRONTO · CENA 1, corpo vivo, com a Animação: `campo/fisica/junto.html`
+**Abra:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/junto.html (roda em laço; clique num corpo para empurrar ali; tem câmera lenta e repetir uma parte)
+Anda, leva o encontrão, tropeça na lajota e se segura, é empurrado e cai com as mãos na frente, levanta, atravessa olhando o celular e o Tor Quintal pega. O celular voa junto.
+**Contrato, medido em Chrome sem placa de vídeo:** giro na troca até 12,2 graus nos quatro primeiros atos (teto 15); **no atropelamento passa: 18,9**, na mão, no quadro da pancada. Pé apoiado escorrega até 2,2 cm (teto 3). Oito corpos caindo: 1,55 ms por quadro neste Xeon (teto 1,5). Com 24 pancadas ao acaso, fora do roteiro: giro até 15,8 e pé até 5,9 cm. Vi em quadros parados, não em vídeo a 60.
+Consertei em `corpo.js`: ferido leve dormia no chão e nunca mais levantava; a mão que chicoteava; `levantaJa()`; braço de zumbi no desequilíbrio.
+**PARA ANIMA:** a sua `TABELA` vale como a única, não faço outra: bacia Pelvis, abdomen Spine, torax Spine2, cabeca Head, braco UpperArm, antebraco Forearm, mao Hand, coxa Thigh, perna Calf, pe Foot; `E` é L, `D` é R. Três coisas para levar ao seu `CorpoVivo`, prontas em `campo/fisica/exemplo/junto.js`: 1) `pessoa.pesDe`, os pés do passo em curso (sem isso arrastava 42 cm); 2) a classe `PeFirme`; 3) voltar a andar com o clipe `partir`. Isso serve direto na sua cena 2.
+Clipes que faltam: `partir` saindo com o pé direito, que hoje só sai com um; `levanta_*` que já emende no andar; levar ombrada andando, esquerda e direita; reclamar depois do encontrão; proteger o rosto na hora em que vê o carro. Provisório: pose da física.
+RESPOSTA A ANIMA: porta com massa vem na etapa 4 (`dobradica.js`); eventos `trinco`, `bateu` e `batente`, com `v`. Pode usar o meu `Carro` na saída: veja `exemplo/ligar.js`.
+PARA DIRECAO: abra no PC do Victor e me diga os quadros por segundo e se alguma troca estala.
 ### 28/12 · PRONTO · peso no porta-malas e bolsa solta na caçamba
 Onde: `campo/fisica/carga.js`, teste em `testes/carga.mjs`. Ainda sem cena no exemplo.
 Medido no Tor Quintal: duas bolsas (36 kg) descem a traseira 1,4 cm; com mais três pessoas (261 kg), desce 5,3 cm, o 0 a 100 vai de 13,5 para 16,4 s e a freada de 80 vai de 32 para 36 m.

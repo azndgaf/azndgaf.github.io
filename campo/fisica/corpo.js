@@ -35,7 +35,7 @@ export class Pessoa {
   // empurrão com as mãos: a mesma quantidade de movimento, espalhada em 0,2 s
   empurra(jx, jz, seg = .2, onde = 'torax'){ if (this.crianca) return false; this.emp = { jx, jz, t: seg, seg, onde }; return true; }
   // tropeço: o pé que ia à frente fica preso; o corpo segue
-  tropeca(){ if (this.crianca || this.modo !== 'de_pe') return false; const v = Math.hypot(this.vx, this.vz); if (v < .4) return false; this.desequilibra(); if (this.est) this.pes[this.est.pe] = [...this.est.de]; this.est = null; /* o pé que ia à frente é o que prendeu */ this.cop = [this.x - this.vx * .1, this.z - this.vz * .1]; this.espera = { t: .10 + .05 * this.lento, dir: 'frente' }; this.dtx += this.vx * 1.1; this.dtz += this.vz * 1.1; this.quer = [0, 0]; this.eventos.push({ tipo: 'tropecou', v }); return true; }
+  tropeca(){ if (this.crianca || this.modo !== 'de_pe') return false; const v = Math.hypot(this.vx, this.vz); if (v < .4) return false; this.desequilibra(); if (this.est) this.pes[this.est.pe] = [...this.est.de]; this.est = null; /* o pé que ia à frente é o que prendeu */ this.cop = [this.x - this.vx * .1, this.z - this.vz * .1]; this.espera = { t: .10 + .05 * this.lento, dir: 'frente' }; this.vx *= .85; this.vz *= .85; /* o pé preso leva parte do embalo */ this.dtx += this.vx * 1.1; this.dtz += this.vz * 1.1; this.quer = [0, 0]; this.eventos.push({ tipo: 'tropecou', v }); return true; }
   fere(onde, J, duro = 1){ const r = /cabeca/.test(onde) ? 'cabeca' : /braco|mao/.test(onde) ? 'braco' : /coxa|perna|pe/.test(onde) ? 'perna' : 'tronco', lim0 = { cabeca: 12, braco: 30, perna: 35, tronco: 45 }[r]; this.lesao[r] = Math.min(1, this.lesao[r] + Math.max(0, J * (duro ?? 1) - lim0) / (lim0 * 6)); }
 
   // ---------- camada A
