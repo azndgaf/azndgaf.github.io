@@ -7,9 +7,12 @@ body.ih-on #start{opacity:0;pointer-events:none}body.ih-on #carga{display:none}
 body:not(.cmd) #wx,body:not(.cmd) #credit{display:none}body.cmd #ih-raiz .hud,body.nohud #ih-raiz .hud{visibility:hidden}
 #motorSup{--u:min(100vh / 1080,100vw / 1500);left:max(calc(var(--u)*48),calc((100vw - 215vh) / 2))!important;bottom:calc(var(--u)*320)!important}
 body.ih-tela #motorSup,body.ih-tela #toast,body.ih-tela #fala{visibility:hidden}
-#toast{--u:min(100vh / 1080,100vw / 1500);font:500 calc(var(--u)*24 + 2px)/1.35 "IH Cond","Arial Narrow",sans-serif;top:calc(var(--u)*48);background:rgba(13,17,22,.84);border:0;border-radius:calc(var(--u)*5);padding:calc(var(--u)*9) calc(var(--u)*18);max-width:calc(var(--u)*640);text-wrap:balance}
-#fala{--u:min(100vh / 1080,100vw / 1500);background:none!important;border:0!important;top:62%!important;display:none;white-space:nowrap;padding:0!important;font:600 calc(var(--u)*27)/1.2 "IH Cond","Arial Narrow",sans-serif}
+#toast{--u:min(100vh / 1080,100vw / 1500);font:400 calc(var(--u)*22)/1.35 "Franklin","Segoe UI",sans-serif;top:calc(var(--u)*48);background:rgba(13,17,22,.84);border:0;border-radius:calc(var(--u)*5);padding:calc(var(--u)*9) calc(var(--u)*18);max-width:calc(var(--u)*640);text-wrap:balance}
+#fala{--u:min(100vh / 1080,100vw / 1500);background:none!important;border:0!important;top:62%!important;display:none;white-space:nowrap;padding:0!important;font:600 calc(var(--u)*23)/1.2 "Franklin","Segoe UI",sans-serif}
 #fala button,#fala small{display:flex!important;align-items:center;gap:calc(var(--u)*11);width:100%;margin:0 0 calc(var(--u)*6)!important;font:inherit!important;color:#f4f2ec!important;text-align:left;background:rgba(13,17,22,.84)!important;border:0!important;border-radius:calc(var(--u)*5)!important;padding:calc(var(--u)*7) calc(var(--u)*16) calc(var(--u)*7) calc(var(--u)*7)!important}
 #fala button:hover,#fala button:focus-visible{background:#0d1116!important;outline:calc(var(--u)*2) solid #f5b800}
-#fala b{margin:0!important;font:700 calc(var(--u)*21)/1 "IH Cond","Arial Narrow",sans-serif!important;display:inline-grid!important;place-items:center;min-width:calc(var(--u)*32)!important;height:calc(var(--u)*32);padding:0 calc(var(--u)*8)!important;border:0!important;border-radius:calc(var(--u)*4)!important;background:#f4f2ec;color:#14181d}
+#fala b{margin:0!important;font:600 calc(var(--u)*20)/1 "Franklin","Segoe UI",sans-serif!important;display:inline-grid!important;place-items:center;min-width:calc(var(--u)*32)!important;height:calc(var(--u)*32);padding:0 calc(var(--u)*8)!important;border:0!important;border-radius:calc(var(--u)*4)!important;background:rgba(8,11,15,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);color:#fff}
 @media (pointer:coarse){#ih-raiz .dica>span{pointer-events:auto}}
+/* o que restou da tela antiga (H, avisos, dica) na mesma letra */
+body{--display:"Franklin","Segoe UI",sans-serif;--body:"Franklin","Segoe UI",sans-serif}
+body.ih-on :is(#keys,#ajuda,#mode,#wx,#hud,#stats),body.ih-on :is(#keys,#ajuda,#mode,#wx,#hud,#stats) *{text-transform:none!important;letter-spacing:0!important}

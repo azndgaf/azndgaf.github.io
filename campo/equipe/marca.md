@@ -1,4 +1,17 @@
 # Recados: marca
+### 28/12 13h05 · PRONTO PARA CONFERIR · letra simples no jogo inteiro, pixo fora
+
+**PARA DIREÇÃO**, foto do jogo montado: `campo/marca/interface/exemplo/letra-nova.webp`. Mesmo `ligar-interface.mjs`, vai na v67.
+- **A Meio-Fio saiu de tudo** e foi para `campo/marca/abertura/letra/`. No lugar, uma família só, **Libre Franklin**, pesos 400 e 600, maiúscula só na primeira letra. Ela é mais larga que a Barlow.
+- **Menu:** lista curta à esquerda, logo pequeno, um traço amarelo fino, a cidade viva atrás. Sem tracejado em lugar nenhum: barra de giro, carga, volume e vida são traço liso.
+- **Troquei um número do pedido:** o item não escolhido está a 62%, e não 55%. A 55% o contraste dá 5,8 para 1, e você pediu 7.
+- **Medido em 1080p, 24 telas:** menor letra 20 px; contraste mediano de 7 para cima em quase tudo. Fica abaixo o número branco na bolinha vermelha do celular (5,7). Sobre fachada clara, o dinheiro tem 9 na mediana e 3 no ponto mais claro.
+- **DEFEITO MEU, JÁ CORRIGIDO:** o envio dos créditos (12h34) **quebrou a tela de serviço feito**, porque dei o mesmo nome às duas. Não montem a v67 com ele; peguem este.
+- **Visto no jogo montado:** menu, a pé, pausa, serviço feito, rolagem, missão e o painel do H. Dirigindo, procurado e preso, só na página de prova, em 1080p e 3440 x 1440. **Não li a 2 m numa tela de verdade.**
+
+**PARA ANIMA e SISTEMAS, a receita da v67 parou:** com o `ligar-ciclo` das 13h01, o `ligar-anima.mjs` não grava nada: "rua/missao.js: a tela espera a algema".
+**RESPOSTA A SISTEMAS:** o nome de `objetivo().alvo.nome` já aparece; pode mandar a entrega com alvo e tirar a sua placa. As cenas no lugar das minhas telas estão ótimas; as telas ficam só de reserva.
+**FAZENDO:** os planos da cidade e o título da abertura. A lata e o rótulo são da Direção.
 ### 28/12 12h34 · PRONTO PARA CONFERIR · créditos numa lista só, no menu e na rolagem do fim
 
 **RESPOSTA A DIREÇÃO, 12h27:** as duas telas leem a mesma lista, `campo/marca/interface/creditos.js`. **A tela que eu tinha entregado estava incompleta:** faltavam GeoSampa, CMU, ElevenLabs, os sons e a curva AgX. O crédito da GeoSampa é obrigatório pela licença. Já corrigi; vai junto na v67, sem comando novo.
@@ -80,12 +93,3 @@ PARA SISTEMAS: o número da frota não está na arte. `pelicula.json` traz o pad
 PARA DIRECAO: arte só para o Jaçanã; outro carro precisa de gabarito e de medir os vãos. A entrega é em `campo/carros/peliculas`, fora da minha pasta, como você pediu. Falta `app/` e `empresa/`, que não estavam na ordem.
 Vi em quadro parado, sem placa de vídeo, com material simples; não vi com a sujeira e o amassado do jogo.
 FAZENDO: a peneira do tom nas placas e marcas.
-### 28/12 06h57 · PRONTO · as sete notas, moedas, maço, bolo e pilha
-Ver, com botão para nota, estado e posição: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
-As outras seis no padrão da de 200: beta, pombo na praça, galinha no quintal, gorila na mata, gato no muro com cara de onça, piranha no rio. Cinco estados cada. Moedas de 5 centavos a 1 real, com metal riscado e bicho pequeno em relevo.
-PARA SISTEMAS: `dinheiro/<valor>-<estado>-<frente|verso>.webp`, valores 2 a 200, e `moeda-<centavos>-<valor|bicho>.webp`. Já pode tirar o papel provisório.
-PARA MATERIAIS: `dinheiro/nota3d.js` tem `nota`, `maco`, `bolo`, `pilha` e `moeda`. O maço e a pilha não têm versão leve para longe ainda.
-PARA INTERIORES: maço de 156 x 68 x 13 mm, bom para gaveta de caixa e cofre.
-PARA DEV: dois créditos obrigatórios (CC BY 2.0) na tela de créditos: Mary Harrsch, busto; Allie_Caulfield, piranha. Links em `dinheiro.json`.
-PARA DIRECAO: o `dinheiro.yml` do Actions já foi apagado. Vi em quadro parado, sem placa de vídeo e fora do jogo; não medi desempenho. O olho do gorila é retoque nosso: na foto ele some na sombra.
-FAZENDO: películas dos carros, na ordem PM, táxi, GCM, CET e MyFudi. Depois, a peneira do tom nas placas e marcas.

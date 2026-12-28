@@ -68,7 +68,7 @@ export const UI = {
   quieto: false,      // true: a troca de clima feita pelo menu não vira aviso na tela
   get pausa(){ return pausa; }, get ui(){ return ui; }, get legendaVisivel(){ return !!ui && ui.el.querySelector('.leg').classList.contains('on'); }, pronta,
   // rolagem de créditos do fim do jogo. acabou() roda uma vez, no fim ou quando o jogador pula; sem ela, volta ao menu
-  fim(acabou){ if (!ui || !J) return; pausa = true; J.solta(); J.livraMouse(); ui.fim({ grupos: CREDITOS, acabou: () => { ui.fecha(); if (acabou){ pausa = false; acabou(); } else menuFora(); } }); },
+  fim(acabou){ if (!ui || !J) return; pausa = true; J.solta(); J.livraMouse(); ui.rolagem({ grupos: CREDITOS, acabou: () => { ui.fecha(); if (acabou){ pausa = false; acabou(); } else menuFora(); } }); },
   // main.js entrega aqui o que a interface lê e o que ela pode mandar
   async liga(jogo){ J = jogo; addEventListener('keydown', tecla, true); if (!(await pronta)) return; aplica(); J.foco();
     raiz.addEventListener('click', (e) => { const s = e.target.closest?.('.dica>span'); if (s) J.acao(s.querySelector('kbd').textContent); });
@@ -111,5 +111,5 @@ function missaoTela(dt){ if (!msg) return; const { C, conta } = msg, f = C.fase,
     if (['metro', 'comprou', 'solto'].length && era && f === 'padaria' && !porQueNao()) salva(0); }
   tFase += dt; if (f === 'viagem') ui.progresso(tFase / 4);
   if (f === 'desmanche' || f === 'balcao'){ const B = C.balcao, l = msg.ops(), av = msg.aviso(), t = f === 'balcao' && B ? (B.linhas.length ? '' : 'O que vai ser?') : av && !av.startsWith('Zona') ? av : l.some((x) => x.id === 'limpa') ? 'O carro tem rastreador. Quem compra não quer ele assim.' : l.some((x) => x.id === 'vende') ? 'Cada um paga um preço.' : 'Está tudo fechado.', k = l.map((x) => x.id + x.nome + (x.ok === false)).join() + '|' + t + '|' + (B ? B.total + ',' + B.linhas.length : ''); if (k !== marcaN || ui.tela !== 'nego'){ marcaN = k; ui.negocio({ arte: f === 'desmanche' ? ARTE('elevado') : null, titulo: f === 'balcao' ? 'Panificadora Flor da Augusta' : 'Desmanche', texto: t, linhas: f === 'balcao' && B && B.linhas.length ? [...B.linhas.map((x) => [x.nome, x.preco !== undefined ? e(x.preco) : '']), ['Total', e(B.total), true]] : null, acoes: l.map((x) => ({ nome: x.nome, nota: x.nota || '' })), ao: msg.escolhe }); } return; }
-  if (ui.tela) return; const o = C.objetivo(), n = o.alvo ? (f === 'padaria' ? 'Flor da Augusta' : f === 'a_pe' ? 'Seu carro' : 'Saída da avenida') : '', p = J.pose(); ui.objetivo(f === 'tomando' ? null : { texto: o.texto, alvo: n ? { nome: n } : undefined, metros: o.alvo ? Math.hypot(o.alvo.x - p.x, o.alvo.z - p.z) : undefined });
+  if (ui.tela) return; const o = C.objetivo(), n = o.alvo ? o.alvo.nome || (f === 'padaria' ? 'Flor da Augusta' : f === 'a_pe' ? 'Seu carro' : 'Saída da avenida') : '', p = J.pose(); ui.objetivo(f === 'tomando' ? null : { texto: o.texto, alvo: n ? { nome: n } : undefined, metros: o.alvo ? Math.hypot(o.alvo.x - p.x, o.alvo.z - p.z) : undefined });
   const av = msg.aviso(); if (av !== avisoAntes){ avisoAntes = av; if (av && !J.falando()) ui.legenda({ texto: av }); } }

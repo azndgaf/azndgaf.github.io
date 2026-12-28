@@ -24,8 +24,7 @@ export const TODOS = [
   { nome: 'Imagem e letra', linhas: [
     ['Motor de imagem', 'Three.js', 'Licença MIT', 'three.js'],
     ['Curva de cinema', 'AgX', 'Troy Sobotka; aproximação de Benjamin Wrensch, licença MIT', 'Wrensch'],
-    ['Letra dos títulos', 'Meio-Fio', 'Asen Studios, licença SIL OFL'],
-    ['Letra dos textos', 'Barlow', 'Jeremy Tribby, licença SIL OFL'],
+    ['Letra do jogo', 'Libre Franklin', 'The Libre Franklin Project Authors, licença SIL OFL'],
     ['Letra da marca', 'Big Shoulders', 'Patric King, licença SIL OFL'],
     ['Lista completa', 'CREDITOS.md e LICENCAS.md', 'Na página do jogo, cada arquivo com autor, endereço e licença']] }];
 export const emUso = (texto) => { const fora = [], t = texto.toLowerCase(); return { grupos: TODOS.map((g) => ({ nome: g.nome, linhas: g.linhas.filter((l) => !l[3] || t.includes(l[3].toLowerCase()) || !fora.push(l[1])).map((l) => l.slice(0, 3)) })).filter((g) => g.linhas.length), fora }; };

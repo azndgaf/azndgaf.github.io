@@ -75,5 +75,7 @@ fs.writeFileSync(path.join(D, 'ponte.js'), fs.readFileSync(path.join(D, 'ponte.j
 // créditos: só entra na tela o que o CREDITOS.md desta versão confirma
 const { emUso } = await import(pathToFileURL(path.join(O, 'creditos.js')).href), cr = emUso(['CREDITOS.md', 'LICENCAS.md'].map((f) => fs.existsSync(path.join(P, f)) ? fs.readFileSync(path.join(P, f), 'utf8') : '').join('\n')); fs.writeFileSync(path.join(D, 'creditos.js'), '// Gerado por campo/marca/ligar-interface.mjs a partir de campo/marca/interface/creditos.js e do CREDITOS.md desta versão.\nexport const CREDITOS = ' + JSON.stringify(cr.grupos) + ';\n');
 if (cr.fora.length) console.log('Créditos fora da tela, por não estarem no CREDITOS.md desta versão: ' + cr.fora.join(', ') + '.');
+// uma letra só no jogo: as cenas e a missão do Sistemas usam a mesma família
+for (const f of ['js/rua/cenas.js', 'js/rua/missao.js']){ const c = path.join(P, f); if (!fs.existsSync(c)) continue; const t = fs.readFileSync(c, 'utf8'), n = t.replace(/(?<!Franklin,)\bBarlow,/g, 'Franklin,Barlow,'); if (n !== t) fs.writeFileSync(c, n); }
 const kb = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((a, x) => a + (x.isDirectory() ? kb(path.join(d, x.name)) : fs.statSync(path.join(d, x.name)).size), 0);
 console.log(`${ja ? 'A interface já estava ligada: atualizei' : 'Interface ligada (v' + v + ')' + (temMissao ? ', com a missão' : ', sem a missão (rode antes o ligar-ciclo)') + '. Criei'} js/interface/, ${(kb(D) / 1024).toFixed(0)} KB, com ${m.vias.length} ruas e ${m.predios.length} prédios no mapa.`);
