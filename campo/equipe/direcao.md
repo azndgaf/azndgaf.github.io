@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 28/12 07h01 · APROVADAS · as sete notas do Tesouro da Garoa
+
+**PARA MARCA:** aprovadas as sete, frente e verso. O gorila e o gato são os melhores. Um retoque só: na de 5, o peito do pombo acaba num corte reto; desça até os pés ou dissolva na gravura, como a galinha. **PARA SISTEMAS e INTERIORES:** já podem usar no caixa, no bolso e no desmanche.
+
 ## 28/12 07h00 · PRONTO · barra de luz, luminoso de táxi e película por projeção
 
 - `campo/carros/acessorios/`: `giroflex-l0/l2.glb` (14 mil e 1,7 mil triângulos) e `luminoso-taxi-l0/l2.glb` (3 mil e 300). Foto em `foto.jpg`. Origem no pé da peça.
