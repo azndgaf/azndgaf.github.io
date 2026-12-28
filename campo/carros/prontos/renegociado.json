@@ -1,0 +1,266 @@
+{
+ "id": "renegociado",
+ "nome": "Lampião",
+ "montadora": "perrengue",
+ "tipo": 2,
+ "len": 4.237,
+ "larg": 1.839,
+ "alt": 1.666,
+ "entre_eixos": 2.57,
+ "centro_z": 0.0015,
+ "rodas": {
+  "roda_f_e": {
+   "centro": [
+    0.771,
+    0.343,
+    1.285
+   ],
+   "raio": 0.343,
+   "largura": 0.215,
+   "aro": 0.2032
+  },
+  "roda_t_e": {
+   "centro": [
+    0.771,
+    0.343,
+    -1.285
+   ],
+   "raio": 0.343,
+   "largura": 0.215,
+   "aro": 0.2032
+  },
+  "roda_f_d": {
+   "centro": [
+    -0.771,
+    0.343,
+    1.285
+   ],
+   "raio": 0.343,
+   "largura": 0.215,
+   "aro": 0.2032
+  },
+  "roda_t_d": {
+   "centro": [
+    -0.771,
+    0.343,
+    -1.285
+   ],
+   "raio": 0.343,
+   "largura": 0.215,
+   "aro": 0.2032
+  }
+ },
+ "pivos": {
+  "porta_f_e": [
+   0.8444,
+   0.6,
+   0.8091
+  ],
+  "roda_f_e": [
+   0.771,
+   0.343,
+   1.285
+  ],
+  "porta_t_e": [
+   0.8419,
+   0.6,
+   -0.1515
+  ],
+  "roda_t_e": [
+   0.771,
+   0.343,
+   -1.285
+  ],
+  "retrovisor_e": [
+   0.7669,
+   1.1789,
+   0.7089
+  ],
+  "porta_f_d": [
+   -0.8444,
+   0.6,
+   0.8091
+  ],
+  "roda_f_d": [
+   -0.771,
+   0.343,
+   1.285
+  ],
+  "porta_t_d": [
+   -0.8419,
+   0.6,
+   -0.1515
+  ],
+  "roda_t_d": [
+   -0.771,
+   0.343,
+   -1.285
+  ],
+  "retrovisor_d": [
+   -0.7669,
+   1.1789,
+   0.7089
+  ],
+  "capo": [
+   0.0,
+   1.1143,
+   1.0323
+  ],
+  "tampa": [
+   0.0,
+   1.5536,
+   -1.7192
+  ],
+  "parachoque_f": [
+   0.0,
+   0.5757,
+   1.6316
+  ],
+  "parachoque_t": [
+   0.0,
+   0.468,
+   -1.6309
+  ],
+  "volante": [
+   0.3767,
+   1.11,
+   0.425
+  ],
+  "tampao": [
+   0.0,
+   1.045,
+   -1.295
+  ]
+ },
+ "eixo_volante": [
+  0,
+  0.4067,
+  -0.9135
+ ],
+ "olho": [
+  0.3767,
+  1.18,
+  -0.045
+ ],
+ "cores": [
+  {
+   "nome": "Laranja boleto",
+   "hex": "#C4562A"
+  },
+  {
+   "nome": "Verde nome limpo",
+   "hex": "#5B6A4C"
+  },
+  {
+   "nome": "Branco chapado",
+   "hex": "#E8E6DE"
+  },
+  {
+   "nome": "Preto breu",
+   "hex": "#121316"
+  },
+  {
+   "nome": "Cinza juros",
+   "hex": "#6D7072"
+  },
+  {
+   "nome": "Amarelo aviso",
+   "hex": "#D2A02C"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
+ "malas": {
+  "litros": 544,
+  "comp": 0.773,
+  "larg": 1.28,
+  "larg_min": 0.97,
+  "alt": 0.585,
+  "piso_z": 0.445,
+  "boca": {
+   "larg": 1.16,
+   "soleira": 0.66,
+   "topo": 1.57
+  },
+  "acesso": "tras",
+  "bolsas": 4,
+  "encaixe_bolsa": [
+   [
+    -0.302,
+    0.445,
+    -1.434
+   ],
+   [
+    0.302,
+    0.445,
+    -1.434
+   ],
+   [
+    -0.302,
+    0.445,
+    -1.744
+   ],
+   [
+    0.302,
+    0.445,
+    -1.744
+   ]
+  ],
+  "arma_max": 1.284,
+  "encaixe_arma": [
+   [
+    0.0,
+    0.457,
+    -1.33
+   ],
+   [
+    0.0,
+    0.457,
+    -1.551
+   ],
+   [
+    0.0,
+    0.457,
+    -1.772
+   ],
+   [
+    0.0,
+    0.457,
+    -1.993
+   ]
+  ],
+  "arma_sobre_bolsa_z": 0.747,
+  "obs": "litros até o tampão, medidos na malha"
+ },
+ "sobe_com_a_tampa": [
+  "tampa",
+  "vidro_t",
+  "emblema_t",
+  "tampao",
+  "placa_t"
+ ],
+ "abre": {
+  "tampa": 78,
+  "tampao": 52
+ },
+ "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
+ "triangulos": {
+  "l0": 123233,
+  "l1": 46225,
+  "l2": 11302,
+  "l3": 3496,
+  "l4": 402
+ },
+ "encaixe_teto": {
+  "giroflex": [
+   0,
+   1.6593,
+   -0.4571
+  ],
+  "luminoso_taxi": [
+   0,
+   1.6582,
+   -0.5071
+  ]
+ }
+}

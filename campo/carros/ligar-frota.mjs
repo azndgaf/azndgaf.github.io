@@ -1,9 +1,9 @@
 // Põe os nossos carros no trânsito e tira os cinco modelos de fora que ocupavam as vagas de hatch e sedã.
 // Uso: node campo/carros/ligar-frota.mjs PASTA/paulista      (depois do encaixa.mjs do Dano e ANTES do ligar-fisica.mjs)
-// SUV, ônibus, micro e moto continuam os de antes até termos os nossos. Se um trecho mudou, avisa e não grava nada.
+// Ônibus, micro e moto continuam os de antes até termos os nossos. Se um trecho mudou, avisa e não grava nada.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), D = path.join(AQUI, 'frota'), R = process.argv[2], le = (f) => fs.readFileSync(path.join(R, f), 'utf8');
-const nossos = JSON.parse(fs.readFileSync(path.join(D, 'frota.json'), 'utf8')), velha = JSON.parse(le('assets/carros/carros.json')), SAI = ['fiat-uno', 'honda-civic', 'hyundai-hb20', 'vw-voyage', 'renault-logan'];
+const nossos = JSON.parse(fs.readFileSync(path.join(D, 'frota.json'), 'utf8')), velha = JSON.parse(le('assets/carros/carros.json')), SAI = ['fiat-uno', 'honda-civic', 'hyundai-hb20', 'vw-voyage', 'renault-logan', 'toyota-corolla-cross', 'hyundai-creta'];
 const lista = [...nossos.map((m) => ({ ...(velha.find((v) => v.id === m.id) || {}), ...m })), ...velha.filter((v) => !SAI.includes(v.id) && !nossos.some((m) => m.id === v.id))];
 const sai = {}, falta = [], troca = (f, de, por, nome) => { const s = sai[f] ?? le(f); if (s.includes(por)) return; if (!s.includes(de)) return falta.push(`${f}: ${nome} (o trecho mudou)`); sai[f] = s.replace(de, () => por); };
 const JA = le('js/cheio.js').includes('JOGOS');      // da v66 em diante o encaixe já está na main: só entra o que é carro novo
@@ -21,9 +21,9 @@ troca('js/life.js', "const matCar = (c, m) => c.fis ? m.copy(c.fis) : m.compose(
 troca('js/cheio.js', "export async function fazCheio(scene, info, chaveDe){", "const JOGOS = {}, respira = () => new Promise((ok) => setTimeout(ok, 0));\nexport async function fazCheio(scene, info, chaveDe){", 'materiais divididos');
 troca('js/cheio.js', "const M = criaMateriais(TEX, { pintura: 'prata', epoca: '2014', pneu: info.pneuTex || '175_70_r13', banda: 'comum', roda: 'aco', placa: 'mercosul', placaN: 3, painelLarg: 1024 }), tp = texturasPintura(TEX);", "await respira(); const M = JOGOS.m || (JOGOS.m = criaMateriais(TEX, { pintura: 'prata', epoca: '2014', pneu: info.pneuTex || '175_70_r13', banda: 'comum', roda: 'aco', placa: 'mercosul', placaN: 3, painelLarg: 1024 })), tp = JOGOS.t || (JOGOS.t = texturasPintura(TEX));", 'materiais divididos 2');
 }
-const NOVOS = { cidadao: [.1, "['popular', .94]"], '48x': [.14, "['turbo', .9]"] };
+const NOVOS = { cidadao: [.1, "['popular', .94]"], '48x': [.14, "['turbo', .9]"], travessa: [.08, "['turbo', .96]"], renegociado: [.12, "['turbo', 1]"] };
 if (JA) for (const id in NOVOS){ const c = sai['js/cars.js'] ?? le('js/cars.js'), m = sai['js/motor_som.js'] ?? le('js/motor_som.js'); if (!c.includes(`'${id}': .`)) troca('js/cars.js', "'grisalho': .07", `'grisalho': .07, '${id}': ${NOVOS[id][0]}`, 'idade de ' + id); if (!m.includes(`'${id}': [`)) troca('js/motor_som.js', "'grisalho': ['popular', .92]", `'grisalho': ['popular', .92], '${id}': ${NOVOS[id][1]}`, 'motor de ' + id); }
 if (falta.length){ console.error('NADA GRAVADO:\n' + falta.join('\n')); process.exit(1); }
 for (const m of nossos) for (const p of 'abc') fs.copyFileSync(path.join(D, `${m.id}.${p}.pac`), path.join(R, 'assets/carros', `${m.id}.${p}.pac`));
 fs.writeFileSync(path.join(R, 'assets/carros/carros.json'), JSON.stringify(lista)); for (const f in sai) fs.writeFileSync(path.join(R, f), sai[f]);
-console.log(`frota ligada: ${nossos.length} carros nossos no trânsito, ${lista.length - nossos.length} modelos de fora (SUV, ônibus, moto).`);
+console.log(`frota ligada: ${nossos.length} carros nossos no trânsito, ${lista.length - nossos.length} modelos de fora (ônibus, micro e moto).`);

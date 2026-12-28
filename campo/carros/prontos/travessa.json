@@ -1,0 +1,266 @@
+{
+ "id": "travessa",
+ "nome": "Neblina",
+ "montadora": "doppelganger",
+ "tipo": 2,
+ "len": 4.218,
+ "larg": 1.789,
+ "alt": 1.575,
+ "entre_eixos": 2.651,
+ "centro_z": 0.0315,
+ "rodas": {
+  "roda_f_e": {
+   "centro": [
+    0.7635,
+    0.329,
+    1.3255
+   ],
+   "raio": 0.329,
+   "largura": 0.205,
+   "aro": 0.2159
+  },
+  "roda_t_e": {
+   "centro": [
+    0.752,
+    0.329,
+    -1.3255
+   ],
+   "raio": 0.329,
+   "largura": 0.205,
+   "aro": 0.2159
+  },
+  "roda_f_d": {
+   "centro": [
+    -0.7635,
+    0.329,
+    1.3255
+   ],
+   "raio": 0.329,
+   "largura": 0.205,
+   "aro": 0.2159
+  },
+  "roda_t_d": {
+   "centro": [
+    -0.752,
+    0.329,
+    -1.3255
+   ],
+   "raio": 0.329,
+   "largura": 0.205,
+   "aro": 0.2159
+  }
+ },
+ "pivos": {
+  "porta_f_e": [
+   0.8196,
+   0.6,
+   0.9117
+  ],
+  "roda_f_e": [
+   0.7635,
+   0.329,
+   1.3255
+  ],
+  "porta_t_e": [
+   0.8118,
+   0.6,
+   -0.161
+  ],
+  "roda_t_e": [
+   0.752,
+   0.329,
+   -1.3255
+  ],
+  "retrovisor_e": [
+   0.7377,
+   1.1255,
+   0.8094
+  ],
+  "porta_f_d": [
+   -0.8196,
+   0.6,
+   0.9117
+  ],
+  "roda_f_d": [
+   -0.7635,
+   0.329,
+   1.3255
+  ],
+  "porta_t_d": [
+   -0.8118,
+   0.6,
+   -0.161
+  ],
+  "roda_t_d": [
+   -0.752,
+   0.329,
+   -1.3255
+  ],
+  "retrovisor_d": [
+   -0.7377,
+   1.1255,
+   0.8094
+  ],
+  "capo": [
+   0.0,
+   1.0608,
+   1.1356
+  ],
+  "tampa": [
+   0.0,
+   1.4586,
+   -1.5797
+  ],
+  "parachoque_f": [
+   0.0,
+   0.5343,
+   1.6738
+  ],
+  "parachoque_t": [
+   0.0,
+   0.4606,
+   -1.6561
+  ],
+  "volante": [
+   0.3671,
+   1.06,
+   0.5255
+  ],
+  "tampao": [
+   0.0,
+   1.055,
+   -1.1945
+  ]
+ },
+ "eixo_volante": [
+  0,
+  0.4067,
+  -0.9135
+ ],
+ "olho": [
+  0.3671,
+  1.19,
+  0.0555
+ ],
+ "cores": [
+  {
+   "nome": "Cinza calçada portuguesa",
+   "hex": "#777B7E"
+  },
+  {
+   "nome": "Branco chapado",
+   "hex": "#E8E6DE"
+  },
+  {
+   "nome": "Preto breu",
+   "hex": "#121316"
+  },
+  {
+   "nome": "Azul placa de rua",
+   "hex": "#24488A"
+  },
+  {
+   "nome": "Prata areia",
+   "hex": "#B9BCBE"
+  },
+  {
+   "nome": "Vermelho semáforo",
+   "hex": "#A81820"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
+ "malas": {
+  "litros": 611,
+  "comp": 0.833,
+  "larg": 1.28,
+  "larg_min": 0.97,
+  "alt": 0.615,
+  "piso_z": 0.425,
+  "boca": {
+   "larg": 1.09,
+   "soleira": 0.64,
+   "topo": 1.475
+  },
+  "acesso": "tras",
+  "bolsas": 4,
+  "encaixe_bolsa": [
+   [
+    -0.302,
+    0.425,
+    -1.334
+   ],
+   [
+    0.302,
+    0.425,
+    -1.334
+   ],
+   [
+    -0.302,
+    0.425,
+    -1.644
+   ],
+   [
+    0.302,
+    0.425,
+    -1.644
+   ]
+  ],
+  "arma_max": 1.297,
+  "encaixe_arma": [
+   [
+    0.0,
+    0.437,
+    -1.23
+   ],
+   [
+    0.0,
+    0.437,
+    -1.471
+   ],
+   [
+    0.0,
+    0.437,
+    -1.712
+   ],
+   [
+    0.0,
+    0.437,
+    -1.953
+   ]
+  ],
+  "arma_sobre_bolsa_z": 0.727,
+  "obs": "litros até o tampão, medidos na malha"
+ },
+ "sobe_com_a_tampa": [
+  "tampa",
+  "vidro_t",
+  "emblema_t",
+  "tampao",
+  "placa_t"
+ ],
+ "abre": {
+  "tampa": 78,
+  "tampao": 52
+ },
+ "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
+ "triangulos": {
+  "l0": 123687,
+  "l1": 46567,
+  "l2": 11118,
+  "l3": 3427,
+  "l4": 483
+ },
+ "encaixe_teto": {
+  "giroflex": [
+   0,
+   1.571,
+   -0.4356
+  ],
+  "luminoso_taxi": [
+   0,
+   1.57,
+   -0.4856
+  ]
+ }
+}
