@@ -215,3 +215,6 @@ vivo.passo(dt, no, ter);   // vivo.jeito = { jeito: 'leve' | 'ombro' | 'perna' |
 
 ## Gente andando certo
 `node campo/anima/oficina/anda-certo.mjs <pasta paulista>` reprova pé arrastado, perna cruzada, gente de costas, bacia que rebola e braço longe do corpo. Causas e medidas em `ANDAR-TORTO.md`.
+
+## Corpo e moto não ocupam o mesmo lugar
+`foradamoto.js`: `foraDaMoto(p, moto, { destino })` empurra cada parte do boneco para fora de motor, tanque, quadro, garfo e rodas; `longeDaMoto` diz a folga que sobra; `limpaPe(ator, moto, dt)` tira pé e canela do corpo com clipe. Quem usa é o `corpo.js`: basta dar a moto. Quem levanta confere antes onde o clipe termina e gira a saída para o lado livre.

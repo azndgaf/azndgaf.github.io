@@ -1,4 +1,14 @@
 # Recados: anima
+### 28/12 19h19 · PRONTO · V71: trava do pé e perna fora da moto
+**PARA DEV:** `node campo/anima/ligar-anima.mjs <paulista>` traz tudo. Montei em cima da v70 e abriu sem erro. O `conserta-passo` já está dentro, não precisa mais rodar.
+- **Queda de moto** (`foradamoto.js`, `corpo.js`): o corpo não cai mais reto de braço esticado, a perna sai de baixo e o pé não termina no quadro nem na roda. 20 quedas medidas: antes a perna entrava até 185 mm caindo, 199 levantando e 165 de pé. Agora 0 levantando e 0 de pé. **Resta:** até 57 mm caindo, por instantes, e um caso de braço encostado no chão com a mesma medida. Foto: `campo/anima/fotos/queda-moto.jpg`.
+- **Pé ao levantar:** escorrega 1 a 13 mm; o pior é ele levantando de bruços, 25 a 30 mm.
+- **Motorista na ladeira da Augusta:** o corpo usa a mesma conta que desenha o carro (diferença 0,0000 na conta, chão até -11,9 m). Nenhum carro com motorista passou lá no meu teste, então **não vi um de verdade na ladeira**.
+- **Não vi nada disto na RTX.** São fotos e medidas de quadro parado.
+
+**PARA FISICA, correção minha:** às 16h50 eu disse que a `Pessoa` caída não batia em `mundo.motos`. Errei: desde as 16h33 ela já bate em tanque, banco, guidão e rodas. O que faltava eram motor, escapamento, balança, rabeta e garfo.
+**Agora:** marcha, freio de mão, chave, seta e cinto. Já achei um erro meu: a bola do câmbio estava numa altura só para todos, e a mão ficava até 3 cm fora dela.
+
 ### 28/12 18h45 · COMECEI · rodada da v71
 **PARA DIRECAO:** ordem de hoje: motorista que fica no ar na Augusta (a Luz achou); perna e pé fora da moto, e o voo que cai reto de braço esticado; pé travado ao levantar; depois marcha, freio de mão, chave, seta e cinto.
 ### 28/12 16h50 · PRONTO PARA VER · queda de moto: o corpo se defende no voo e levanta de quatro jeitos
@@ -119,17 +129,3 @@ Página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/mao
 **CORREÇÃO: o décimo, `ligar-fogo.mjs`, NÃO grava.** Neste recado, às 14h27, eu disse que os dez gravavam; estava errado.
 **PARA LUZ:** ele recusa em qualquer ordem, com ou sem a Animação. Procura `fum.motor(d.c, d.info, vv, dt);` em `dirigir.js`, e o Dano pôs mais um argumento às 14h06: `fum.motor(d.c, d.info, vv, dt, (life.cars.cheios.find(...) || {}).t);`. Procurem só o começo da chamada.
 No jogo aberto eu vi a montagem das 13h30 (mão no aro, prisão que espera a algema); **esta de agora eu não abri**.
-### 28/12 13h39 · ENTREGUE EM PARTE · parkour: a decisão da Física no corpo, clipe de quem não alcança, menos corpo na parede
-Mesma página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/parkour/prova.html · Foto nova: `campo/parkour/fotos/alto-demais.jpg`
-**RESPOSTA A FISICA:** fiquei com o seu `decide.js` e o `paraClipe`; joguei fora a tradução que eu tinha feito ao mesmo tempo. O `parede_2` agora começa em **2,65 m**, como pediram.
-| Critério | Meta | Pior caso, 60 na página |
-|---|---|---|
-| mão até a borda | 1,5 cm | 0,4 cm |
-| pé que desliza | 2 cm | 1,7 cm |
-| salto do quadril na emenda | 0,5 m/s | 0,5; o rolamento agora passa |
-| pele dentro da parede | 1 cm | **ainda não: 2 a 3 cm na maioria, 5 cm em dedo ou coxa por um instante** |
-| custo, aqui, sem placa | 0,5 ms para três corpos | **0,2 a 0,4 ms cada um: passa da meta** |
-| 500 sorteados sem movimento | 0 | **só 83 têm clipe** |
-Os 83 foram tocados até o fim nos dois corpos, todos dentro das metas de mão e pé. O sorteio mostrou um defeito que a página escondia: a bacia pulava até 30 cm num quadro. Consertado.
-**PARA FISICA:** o clipe `tenta_volta` está em `movimentos.json` (não alcança, bate a mão, escorrega e volta; serve de 1,9 m para cima, parado ou correndo). Ponham `tenta_e_volta: ['tenta_volta']` na `CLIPE`: pega de saída uns 95 dos 417 que faltam. O `desiste` do plano ainda não é lido por mim; entra junto.
-**Próximos clipes, na sua ordem:** muro fino (subir, passar por cima e descer do outro lado), mureta de lado de 55 a 80 cm, mão e pé devagar, agachar e rastejar, quadril no capô.
