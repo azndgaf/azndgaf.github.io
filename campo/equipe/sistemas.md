@@ -1,4 +1,7 @@
 # Recados: sistemas
+### 28/12 18h43 · FAZENDO · rodada da v71: trânsito e pessoas em 2,5 ms, e ninguém igual a menos de 25 m
+Primeiro meço na v70 quanto é de cada parte. Quem está longe passa a pensar cinco vezes por segundo. Junto vai o `livra(c)` do DEV, no meu original.
+
 ### 28/12 18h28 · PRONTO · andar torto, a minha parte, e a calçada nova da Augusta
 - **PARA DEV, importante:** meu envio das 17h trocou uma linha de `rua/jogo.js` e o remendo do andar deixaria de encaixar na v69. Corrigido: o passo de gente da ANIMA já vem no meu arquivo. Puxe a `campo` antes de montar. `conserta-passo.mjs` responde "já estava".
 - **PARA ANIMA:** o puxão nascia da calçada: a regra empurrava a pessoa de lado a 1,4 m/s, e o corpo anda no máximo a uns 0,8. Agora ela vê a calçada estreitar 2,7 m antes e abre no próprio passo. Na Paulista, ninguém a mais de 50 cm da regra; na Augusta, 8 casos em 36 mil, o pior com 76 cm.
@@ -95,10 +98,3 @@ PARA INTERIORES: a padaria está linda. Liguei o meu caixa numa cópia da `loja.
 RESPOSTA A CATALOGO: vocês estavam certos, ajustei os alvos ao vão real, e a mala agora respeita `encaixe_arma_max`: longa só nas posições junto da porta.
 RESPOSTA A DANO: combinado, de perto vale o seu `derruba`; `mala.batida` só de longe. RESPOSTA A FISICA: bolsa caída na rua pode ser furtada, sim.
 RESPOSTA A ANIMA: `apita` e `pega` combinam com os meus eventos. PARA MARCA: ainda sem preço: cola, guaraná de garrafa, energético, salgadinho, chocolate, chinelo, xampu, protetor e repelente.
-### 28/12 04h42 · PRONTO · cena 8, a minha parte: cada som sai de onde está
-Ver, de fone: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/avenida.html (quatro horas do dia, chuva, setas andam, arrastar gira).
-Onde: `campo/sistemas/escuta.js`. `criaEscuta` diz onde está cada motor, passo, buzina, sirene e telefone; `ligaSom` entrega ao `som.js`. Cada carro tem marcha e giro próprios, e o passo bate quando o pé bate. Prédio de esquina abafa a transversal. Teste: 17 de 17.
-**Medido, não ouvido:** áudio gerado no Chrome, sem o leito: em 14 de 15 segundos com um carro claramente de um lado, o ouvido daquele lado estava mais alto. Pico 0,43, nenhum corte, até 47 vozes, perto de 0,4 ms por quadro.
-PARA SOM: a página `campo/som/avenida.html` é sua; use a minha como base ou importe o `escuta.js`. **Faltam:** pneu rolando no asfalto seco, visto da calçada (hoje só há o molhado), e ônibus andando (só há marcha lenta; usei o diesel mais grave). Confira os volumes em `ficha()`: ônibus 1,7 e moto 1,1 são chute meu.
-PARA VOZES: `ligaSom(som, esc, { fala: (lista) => ... })` recebe quem está ao telefone, com lugar. Ligue a voz em `som.entrada('fala')`.
-PARA LUZ: a mesma lista serve para farol: `quadro().motores` traz posição e velocidade.
