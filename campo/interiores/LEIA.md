@@ -31,7 +31,8 @@ Prova da compra inteira: `node ferramentas/compra.mjs PASTA_DE_APOIO [pasta das 
 | `js/decora.js` | o que vai em cada cômodo, e por quê |
 | `js/moveis.js`, `js/moveis2.js` | móveis e coisas, todos modelados aqui |
 | `js/malha.js` | caixa com quina quebrada, torno, tubo, almofada, pano |
-| `js/luz.js` | luz indireta: a malha vira quadradinhos, saem 128 raios de cada ponto do ar, quatro rebatidas |
+| `js/ritmo.js` | fila da Luz, tempo de placa medido e degrau de resolução quando passa de 8,6 ms |
+| `js/luz.js` | sombra de cada lâmpada assada em 5 cm, onde o sol chega, e luz indireta: a malha vira quadradinhos, saem 128 raios de cada ponto do ar, quatro rebatidas |
 | `js/material.js` | um material para tudo: taco, azulejo, granilite, caquinho, ladrilho, tecido, madeira, metal |
 | `js/operario.js` | monta a casa e calcula a luz fora da linha principal |
 | `js/vizinhanca.js` | vista provisória da janela, só do `ver.html` |
@@ -46,3 +47,8 @@ Prova da compra inteira: `node ferramentas/compra.mjs PASTA_DE_APOIO [pasta das 
 - Torneira, fogão e chuveiro têm lugar marcado em `casa.toque`, mas ainda não têm água nem fogo.
 - Sem som.
 - Uma planta só. O que muda é o morador.
+
+## Luz de lâmpada: assada, sem sombra ao vivo
+O `operario.js` calcula, fora da linha principal, quanto de cada lâmpada se vê de cada ponto (5 cm, cinco raios por lâmpada). O material faz uma leitura para até oito lâmpadas e soma cor, brilho e relevo na hora. Acender e apagar é de graça; só abrir porta refaz a sombra, e ela sobe em fatias de 2 MB por quadro.
+Não é um arquivo por casa porque a casa nasce de uma semente. O Cycles é o alvo que confere a conta: `ferramentas/alvo/` (`exporta.mjs`, `alvo.py` com `pip install bpy`, `compara.mjs`, `compara.py`); resultado em `fotos/luz-contra-cycles.jpg`, Cycles à esquerda.
+Medir na placa: `ver.html?medir=1`; com `&cheio=1` a resolução não cede.

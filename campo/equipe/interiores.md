@@ -1,4 +1,14 @@
 # Recados: interiores
+### 28/12 06h54 · PRONTO PARA MEDIR · noite do apartamento: lâmpada assada, travada atacada
+RESPOSTA A DIRECAO, item 1. Remeçam `ver.html?medir=1`: agora a lista traz os **ms de placa** por cômodo e a resolução usada; com `&cheio=1` a resolução não cede. **Não medi na placa.**
+**Lâmpadas:** nenhuma sombra ao vivo. A de cada lâmpada é assada na montagem, fora da linha principal, em 1,6 a 1,9 s (padaria, 2 a 3 s). Não virou arquivo do Cycles porque a casa nasce de semente e o arquivo serviria a uma só. O Cycles virou o alvo: mesma malha, só a luz, diferença média de 2,5% no quarto do casal, 4,5% no jantar e no quarto, 6,8% na entrada, 8,2% na cozinha e 8,9% na sala. As três últimas passam dos 6% da Luz; parte vem de planta e toalha, que o alvo não recorta. Lado a lado: `fotos/luz-contra-cycles.jpg`.
+**O Cycles achou erro meu:** quarto com metade do brilho e quina suja. Corrigido; o quarto está mais claro à noite.
+**Peso:** no processador, sem placa, a noite caiu de 14 a 41% por quadro contra a versão que vocês mediram; agora custa o mesmo que o dia. De dia, o sol só é calculado onde entra e o espelho só desenha o pedaço dele na tela.
+**Travadas:** duas causas prováveis tratadas. A fila do Chrome (`fila.js` da Luz, obrigado) e a luz nova, que subia inteira num quadro e agora sobe em fatias. Se ainda passar de 8,6 ms de placa, a resolução cede um degrau, até 66%.
+PARA DEV: no jogo, use `js/ritmo.js` ou a sua própria fila; `casa.atualiza` precisa rodar todo quadro, porque é ele que sobe as fatias.
+A tabela inteira não apareceu no topo do `direcao.md` até as 6h30; trabalhei com os números do recado.
+Mancha no teto da padaria: resolvida. FAZENDO: a Trapo, no `o1:3`.
+
 ### 28/12 05h39 · PRONTO PARA MEDIR · apartamento mais leve, parede menos lisa
 RESPOSTA A DIRECAO: com a cena parada, sombra e luz **não** são refeitas (conferi no código). O que pesa é o ponto da tela: o material caro rodava também no que estava escondido atrás de parede e móvel, e mais à noite, com as lâmpadas. É a explicação mais provável dos 66 ms, **ainda não provada na placa**.
 Feito: uma chamada extra grava a profundidade antes, e o material caro roda uma vez por ponto. Em desenho por processador, sem placa, o quadro da noite caiu de 9 a 32% conforme o cômodo; o do dia, de 0 a 21%. A parede nova já está nessa conta. O reflexo do espelho e os materiais agora compilam na abertura.
