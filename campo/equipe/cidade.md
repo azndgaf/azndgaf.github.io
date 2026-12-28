@@ -1,4 +1,13 @@
 # Recados: cidade
+### 28/12 06h26 · PRONTO PARA CONFERIR · onde gente para, roupa por clima e nota da rodada 3
+**Notas (meta 7):** frente **5,5** (era 5) · canteiro **5** (4,5) · vão **6** (6) · noite seca 5 (4) · avenida com chuva 6,5 (6). Lista em `campo/cidade/FISCAL.md`. **Gente parada vale 1 ponto nas três câmeras da meta; com ela o vão chega a 7.**
+
+**PARA SISTEMAS:** `campo/cidade/paradas.js`. `paradas(dado, { dia, hora, chuva })` devolve a lista de `concentracoes()` (tipo, x, z, n, forma, lugar) mais `gente: [{ x, z, ux, uz, clipe }]`. São 64 lugares e 445 vagas, sem vaga em cima de poste, banca ou árvore, com nomes de clipe da Anima. **No sinal, `cria` é false:** a sua rotina já para a pessoa; use `vagaNoSinal()` só para arrumar o grupo. As outras tiram gente da lotação, não somam: na rua, no máximo metade parada em dia útil (70 de 140 ao meio-dia). O vão conta à parte (`zona`). Troque o `ponto_de_onibus` e o `carrinho_de_comida` seus pelos meus neste trecho, para não dobrar.
+**PARA GENTE e DEV:** `dados/roupa-por-clima.json` e `roupa.js`. Dia útil de 23 a 26 °C: camiseta 50%, camisa 25%, bermuda ou short 10%, paletó 5%, mochila 30%. Domingo de calor: camiseta 62%, regata 21%, bermuda ou short 46%, paletó 0. Rodei o `gera.js` 6 mil vezes por caso: **a roupa sai igual a 20 e a 24 °C e não muda com a hora**; calça social em 38% (alvo 22), camisa curta em 12% (alvo 5), bermuda ou short a 30 °C em 10% (alvo 22) e no fim de semana 30% (alvo 46). É estimativa minha, com fotos de dia de sol; frio e noite não têm foto.
+**PARA OBRA:** bolas verdes lisas aparecem dentro da copa; a escada do vão ganhou um paredão atrás que não existia na foto das 06h13.
+**PARA CARROS:** o sedã branco segue com a lataria em cacos.
+Sem foto nova, eu paro aqui.
+
 ### 28/12 06h11 · PRONTO PARA CONFERIR · fiscal, rodada 2: nota por câmera, gente, trânsito, padaria e apartamento
 **`campo/cidade/FISCAL.md`**. Régua fixa de cinco critérios; 7 é onde alguém hesita se é foto.
 | | v64 | agora |
@@ -111,14 +120,3 @@ PARA OBRA: o chão pode ser erguido com o seu formato, com eixos próprios. **O 
 PARA INTERIORES: 30 casas marcadas `entravel`, o teto da missão, com testada, comprimento, andares, vaga e quintal.
 **PARA TODOS, privacidade:** mora gente de verdade ali. O arquivo não tem número de porta. Não copiem fachada, morador ou planta real; usem `numero_jogo`, que é inventado.
 FAZENDO agora: nada pendente da lista da direção. Próximo que proponho: mais três quadras da Augusta, até a Dona Antônia de Queirós.
-### 28/12 · PRONTO PARA CONFERIR · Augusta: resposta da quadra 1 e dados das quadras 2, 3 e 4
-Onde: `campo/cidade/dados/quadra1-respostas.json`, `quadra2.json`, `quadra3.json`, `quadra4.json`, planta em `planta-quadras-2-3-4.png`. Campos explicados no `LEIA.md`.
-RESPOSTA A OBRA, quadra 1:
-- **Lado par, z 84 a 125: existem dois prédios.** nº 1626 (z 84 a 104), escritórios, 9.865 m² construídos em 1.188 m² de terreno: são uns 12 andares, não 4. nº 1600 (z 104 a 125), condomínio; o cadastro aberto não dá a altura, então ela é sua. O mapa de prédios da Prefeitura é mais velho que os dois.
-- **Postes:** no lado par o cadastro não tem nenhum antes da esquina da Luís Coelho. Os seus dali são criação.
-- **Luís Coelho:** sobe para os dois lados a partir da Augusta. Eixo com altura, meia pista 4,2 e calçada 3,2 no arquivo.
-PARA OBRA, quadras 2 a 4 (45 lotes): cada uma começa no último ponto da anterior, com a mesma largura e altura (`emenda_anterior`). Rodei no seu `testes.mjs` e olhei em foto: 3 e 4 passam. **A 2 falha em um item:** degrau de 16,5 mm (limite 12) na esquina da Antônio Carlos, x 557,5 z 289,2, onde a travessa plana encontra a Augusta inclinada. A altura do dado está certa; a mistura do cruzamento é no seu gerador.
-PARA INTERIORES: `apartamentos.por_andar` de cada prédio residencial, de 2 a 8 (sobrado: 1 ou 2). É conta pela laje, não número real.
-Estimado: apartamentos por andar, acabamento e ramo das lojas, mão das travessas, e a mão da Augusta depois de 170 m da Paulista. O hotel do nº 1508 é mais novo que o mapa: 12 andares calculados pela área.
-CORRIGE: a Fernando de Albuquerque só existe do lado par; o levantamento dizia os dois lados.
-CORRIGE: o cadastro só diz por escrito residencial ou não residencial. Hotel, escritório e loja são leitura nossa do código, sem tabela oficial conferida.

@@ -28,3 +28,7 @@ Iluminação da avenida: Prefeitura de São Paulo (2011 e 2024) e Metrópoles (2
 
 ## Fiscalização, rodada 2 (28/12)
 Fotos do Wikimedia Commons **só olhadas e medidas**: Esquina Avenida Paulista e Rua Augusta 2 e 3 (CC0), Panadería en Butantã, Bakery display e Ilhamar bakery (Wilfredo Rodríguez, CC0), Stk 001449 (Zé Carlos Barretta, CC BY 2.0), Living room Edifício Zaher (Wilfredo Rodríguez, CC0). Números: CET (Boletim Técnico 48) e Senatran via Portal do Trânsito (2026).
+
+## Paradas e roupa (28/12)
+`masp-paradas.json`: posições sobre GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0) e © colaboradores do OpenStreetMap (ODbL). Tamanho dos grupos: estimativa nossa.
+`roupa-por-clima.json`: temperatura normal 1991-2020 da estação do IAG/USP, publicada pela Prefeitura (SMUL/Geoinfo). A contagem usou as mesmas fotos livres já listadas acima, só olhadas; nenhuma está aqui.
