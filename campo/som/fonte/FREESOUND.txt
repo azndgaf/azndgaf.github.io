@@ -68,3 +68,6 @@
 58014 | <title>Freesound - wail.wav by guitarguy1985 |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/58/58014_533680-hq.mp3
 795866 | <title>Freesound - Car Interior, Driving on Highway, Wet Pavement, with Slow Acceleration at Beginning and Abrupt Stop at End by bmacphail |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/795/795866_12816528-hq.mp3
 520999 | <title>Freesound - 191115_SkodaRoomster_Autobahn_ST.wav by blaukreuz |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/520/520999_623488-hq.mp3
+590763 | <title>Freesound - City Night field recording by LeoGuimaray99 |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/590/590763_7308445-hq.mp3
+106839 | <title>Freesound - City ambience.wav by chimerical |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/106/106839_420640-hq.mp3
+417525 | <title>Freesound - STREET AMBIANCE by SamuelGremaud |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/417/417525_8031303-hq.mp3
