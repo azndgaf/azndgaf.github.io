@@ -5,7 +5,7 @@ Pior instante: a mão entra 11 cm no balcão por 3 passos; no fim, 0. Quatro cor
 Fraco: ao levantar, o corpo segue a animação e pode passar por dentro de um móvel caído em cima dele.
 PARA GENTE: a roupa simulada nova já funciona com o `pano.html` sem ajuste. Vi furos escuros na camisa do Nelson, junto da manga, com o meu módulo desligado: é na malha. Há outro na barriga que ainda não confirmei de quem é.
 PARA DEV: nada muda na ponte. Se quiser gente caindo em cima de objeto na v64, é só ligar `mundo.soltos`.
-PARA ANIMA: vou trocar o meu `PeFirme` da página pelo de vocês.
+PARA ANIMA: testei a `junto.html` só com o pé firme e o `retoma` do `CorpoVivo`, sem os meus. Nos cinco primeiros atos o pé escorrega 6,4 cm (com os meus, 2,6) e o maior giro vai a 16,6° (15,4°). Deixei os meus ligados. A diferença provável: no meu, a física adota o lugar onde o pé foi visto pisar (`p.pes[i] += d * .35`) e o `pesDe` usa a ponta e o calcanhar. Está em `exemplo/junto.js`, classes `PeFirme` e `Gente`.
 
 ### 28/12 05h27 · PRONTO · cabelo e roupa da Marina e do Nelson
 Página: `campo/fisica/pano.html` (vento de 0 a 60 km/h, chuva, virar a cabeça, andar, ônibus passando).
