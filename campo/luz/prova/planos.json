@@ -1,4 +1,4 @@
-{ "sobre": "Planos da abertura, no jogo de verdade. pos = x y z, giro e altura em radianos, lente = campo vertical em graus, foco = metros e abertura. Cole prova/planos.js no console da previa.",
+{ "sobre": "ANTIGO, planos parados da primeira prova; os de agora estao em campo/luz/abertura/abertura.js. Planos da abertura, no jogo de verdade. pos = x y z, giro e altura em radianos, lente = campo vertical em graus, foco = metros e abertura. Cole prova/planos.js no console da previa.",
   "2 alto": { "pos": [-175, 33, -6], "giro": -1.6308, "altura": -0.13, "lente": 26, "foco": [130, 4], "hora": "04:52", "tempo": "seca", "neblina": 0.0048, "movimento": "desce 12 m em 5 s, saindo da nevoa da lata" },
   "3 asfalto": { "pos": [-70, 0.22, 3.2], "giro": -1.80, "altura": 0.10, "lente": 22, "foco": [14, 1.4], "hora": "21:00", "tempo": "noite", "movimento": "parada; os carros passam" },
   "4 padaria": { "pos": [570.6, -2.35, 94.3], "giro": -1.7008, "altura": 0.12, "lente": 33, "foco": [5.5, 2], "hora": "05:05 para 06:30", "tempo": "noite", "movimento": "aproxima 60 cm enquanto a porta sobe" },

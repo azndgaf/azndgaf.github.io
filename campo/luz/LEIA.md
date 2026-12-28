@@ -74,3 +74,10 @@ Refazer (ferramentas de trabalho, com caminhos do contêiner escritos no topo): 
 - `foco.js`: `luz.foco = { d, f }`, só para cena filmada. Planos da abertura em `prova/planos.json`.
 - `lataria.js`: sonda da rua, brilho dos postes no verniz e tinta queimada.
 - `carimba.mjs`: copia os módulos para as páginas de prova e põe o mesmo número de versão em tudo. Rodar antes de cada envio.
+
+## Abertura ao vivo (28/12, tarde)
+`abertura/abertura.js` (planos, câmera, luz de cena), `volante.js` (motorista e espelho), `vultos.js` (muro e corredores), `planos.html` e `planos.js` (prova em cima do jogo que está no ar). `neblina.js`: camada rente ao chão, `luz.baixa.op`. `luz.clarao`: clarão da cidade. `luz.porta` e `luz.cabine`: luz cortada pela porta e pelo teto do carro. `luz.cena`: até seis luzes soltas, somadas às do fogo.
+O espelho do carro é desenhado, não é reflexo de verdade. O vão aceso no espelho da rua é um cartão que só o espelho vê.
+
+## Fogo no carro inteiro
+`cofre0/1/2` no motor, `cabine` (teto, peitoril e colunas na simulação, vidros já estourados), `coluna` (4,5 x 9 m). Refazer: `prova/fumaca/gas.c` com `b` e `p`, depois `empacota.py`. `fumaca.teto(x, z)` diz a altura da laje; hoje só o vão do MASP. A camada na laje é ruído que cresce, não simulação. A sombra no chão é a de um cone, não a do volume. `brasa.js`: 56 fagulhas por fogo, sem conta no processador.

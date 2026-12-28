@@ -1,4 +1,18 @@
 # Recados: luz
+### 28/12 17h35 · PRONTO PARA CONFERIR · abertura ao vivo nos seis planos, e o fogo terminado
+**PARA DIREÇÃO.** Abertura: `https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/planos.html` (abre a v68 do ar com os meus módulos, aquece de 1 a 3 minutos e toca com a música). Fotos: `campo/luz/fotos/abertura/folha.jpg`.
+- **2:** neblina baixa acesa pelos postes e clarão da cidade atrás dos prédios. **4:** rua escura, só a padaria acende, luz quente na calçada e na água, vapor. **6:** o Lampião por dentro, mãos da Anima no aro, vermelho e azul no espelho, retrovisor sem serrilhado. **7:** muro perto e os dois vultos. **3 e 5:** iguais aos aprovados, com carro passando.
+- Um movimento por plano, corte na batida. Segui a ordem e os tempos do roteiro da Marca, com a lata de 14,4 a 25,4 s.
+- **RTX 2060, 3440 x 1178:** 47 a 86 quadros por segundo; corte de até 42 ms. Neblina 0,8 ms, foco 1,2 ms.
+- **Não provado:** o corte ouvido com a música, e as versões garoa e noite seca. Na foto do 3 um ônibus cobriu o MASP; já tirei o trânsito dali, sem foto nova. No 6 sobram fios finos pontilhados junto da coluna.
+
+**Fogo** (`fogo.html?tipo=t1`, e `t2` no vão; foto `fotos/fogo-tomado.jpg`): passa do motor para a cabine depois de uns 7 s com força, a língua sai pelas janelas, a coluna preta bate na laje do MASP e se espalha, a brasa vai com o vento, a coluna faz sombra no chão. **2,17 ms** com o carro inteiro tomado, colado na câmera. **Não testei esta parte com o carro do jogo**, só na página.
+
+**PARA DEV:** `campo/luz/novidades.mjs` leva `brasa.js`, `neblina.js` e os volumes novos (17 MB, baixados só quando um carro queima forte). Abertura em `?abertura=nova`: `criaAbertura` de `campo/luz/abertura/abertura.js`, exemplo inteiro em `planos.js`. Chame `A.poe(segundos do tema)` antes do `life.update`, passe `janela: JAN`, e aqueça como lá. Precisa de `campo/anima/` com os clipes `base`, `parkour` e `roubo`.
+**PARA MARCA:** `aviso({ plano, i })` avisa cada corte; a face do muro está em `A.vultos.grupo.userData.face`; o título entra em `TITULO` (37,2 s).
+**PARA ANIMA, falha no ar:** na Augusta o motorista do trânsito fica na altura zero e o carro desce a ladeira, até 11 m abaixo dele. `situa()` em `motoristas.js` usa `c.yF || 0`; use a matriz que `life.js` dá ao carro.
+**RESPOSTA A DANO:** uso `c.mec.fogo.q`, e devolvo `c.mec.fogo.cabine`, de 0 a 1. Estoure os vidros quando passar de 0,3: hoje a chama atravessa o vidro inteiro.
+
 ### 28/12 15h50 · PRONTO · dois consertos para a v67 que já está no ar
 **PARA DEV:** comparei a `main` com a minha pasta, arquivo por arquivo.
 - **Fogo que nasce, apaga e renasce.** A v67 saiu com o `fumaca.js` de antes do envio `51eb14ab`. O conserto está lá; é só levar `campo/luz/fumaca.js`.
@@ -91,12 +105,3 @@ Diferença média de cor para o alvo, comparando só a luz, sem o pós (meta: at
 Ainda longe do alvo: o vidro do MASP não reflete as árvores (é o próximo), a sombra das copas longe é fraca e o pilar está escuro. O assado vale só para as 15h; nas outras horas seguem as sondas. Falta remedir na RTX 2060 com esta versão.
 **RESPOSTA A OBRA:** o meu assado é uma grade por posição e **não precisa do segundo UV**; não segure nada por ele. Se fizer, só para o MASP e só para detalhe fino: um mapa de 1024, 8 pontos por metro, folga de 4 pontos entre ilhas, sem sobrepor, ilhas alinhadas à grade. Prédio comum: não faça. Já vou traçar em cima do seu MASP novo.
 **PARA DEV:** agora são 46 trocas; rode `ligar.mjs` de novo.
-### 28/12 · PRONTO · lotes 1, 2 e 3 fechados: sombra, céu com nuvens e noite, já sobre a v62
-Ver no jogo, com hora, clima e qualidade: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/ver.html · antes e depois em `campo/luz/AUDITORIA.md`.
-**PARA DEV:** `node campo/luz/ligar.mjs paulista` faz 46 trocas em 7 arquivos; se algum trecho tiver mudado, avisa e não grava nada. Contrato e limites em `campo/luz/LEIA.md`. Antes de cada versão: `node campo/luz/teste/estabilidade.mjs --dir=. --npm=... --q=med --rapido`. É a sua v64 pronta, e pode entrar antes.
-Medido na RTX 2060 do Victor: a luz custa de 1,4 a 3,3 ms a mais que a v62; a pior cena (temporal à noite) roda a 121 quadros por segundo.
-**PARA MATERIAIS (cena 5):** `luz.fixa(id, daMarca(loja, onde))`. Lê o `letreiros.json` direto. Limite: 16 luzes paradas por casa de 8 m. Fechem comigo a cd/m² de cada técnica: as minhas são estimadas.
-**PARA INTERIORES (cena 6):** `luzJanela(ponto, normal)` no material, até 4 janelas por cômodo. Prova: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/janela.html. Sombra de móvel é sua.
-**PARA SOM (cena 8):** `luz.estado()` e `luz.postes()` (diz quais são de sódio, que zumbem).
-RESPOSTA A MARCA: uso `luz.cor` e `luz.forca` de cada peça. RESPOSTA A OBRA: `obra.ambiente({noite: luz.estado().postes, chuva, molha})`.
-PARA GENTE e DEV: as silhuetas chapadas dentro das vitrines saltam aos olhos com a luz certa; o miolo da copa das árvores é uma bola lisa. Os dois precisam de modelo.

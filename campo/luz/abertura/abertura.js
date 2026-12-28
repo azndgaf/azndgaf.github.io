@@ -12,7 +12,7 @@ const mix = (a, b, u) => a + (b - a) * u, m3 = (a, b, u) => a.map((v, i) => mix(
 export const PLANOS = [
   { nome: 'alto', de: 0, tam: 6, hora: '04:50', tempo: 'seca', perto: [-172, 0, -6], entra(A){ A.molha = 1; A.luz.clarao = 7; A.nevoa = { dens: .0034, k: 1.2 }; A.luz.baixa.op = { y: 0, alto: 7.5, dens: .017, longe: 420 }; A.luz.tomCena = { chave: 1.0, contraste: 1.08 }; },
     passo(u){ return { pos: m3([-184, 44, -7], [-164, 30, -5.5], u), giro: -1.622, altura: mix(-.165, -.125, u), lente: 27, foco: [140, 5.6] }; } },
-  { nome: 'asfalto', de: 6, tam: 6, hora: '21:00', tempo: 'noite', perto: [-70, 0, 3.2], entra(A){ A.luz.baixa.op = { y: 0, alto: 1.1, dens: .0022, longe: 160 }; A.carros([['outro', -112, 6.4, 13, 'x']]); },
+  { nome: 'asfalto', de: 6, tam: 6, hora: '21:00', tempo: 'noite', perto: [-70, 0, 3.2], entra(A){ A.luz.baixa.op = { y: 0, alto: 1.1, dens: .0022, longe: 160 }; A.carros([['outro', -112, 6.4, 13, 'x']]); A.livra(-125, -8); },
     passo(u){ return { pos: [mix(-71.1, -69.5, u), .22, 3.2], giro: -1.80, altura: .10, lente: 22, foco: [14, 1.4] }; } },
   { nome: 'padaria', de: 12, tam: 6, ate: LATA[0], hora: '05:05', tempo: 'noite', perto: [571, 0, 94.6], entra(A){ A.molha = 1; A.chuva = .04; A.poste = .16; A.lojas = .04; A.fecha = 3; A.vento = .5; A.luz.tomCena = { chave: .62, max: .62, contraste: 1.16 }; A.luz.baixa.op = { y: A.chao(572, 95), alto: .8, dens: .006, longe: 50 }; A.abre = 0; A.vapor(); A.limpa(574.5, 95.4, 5.5); },
     passo(u, s, A){ if (!A.abre && s > .75){ A.abre = 1; A.env.setClock('06:30'); } const h = 2.7 * lim((s - .75) * .4); A.luz.porta = { x: 576.02, y: -2.60, z: 95.4, nx: -1, nz: .026, meia: 2.16, aberta: h, recuo: 1.7, alto: 2.62, cor: [96, 58, 25] }; A.vao(h); return { pos: m3([569.0, -2.22, 97.6], [569.7, -2.22, 97.25], u), giro: -1.5708 + .30, altura: mix(.10, .115, u), lente: 36, foco: [7, 2] }; } },
@@ -34,6 +34,8 @@ export async function criaAbertura({ THREE, luz, env, life, U, cam, chao = () =>
     // brilho das outras lojas: às cinco da manhã só a padaria acende
 vitrines(){ if (A.obs) return; const L = new Set(); cena.traverse((o) => { for (const m of [].concat(o.material || [])){ const u = luz.r.properties.get(m).uniforms; if (u && u.obNoite && u.obAcesas) L.add(u.obNoite); } }); if (!L.size) return; A.obs = L; for (const u of L){ let v = u.value; Object.defineProperty(u, 'value', { configurable: true, enumerable: true, get: () => (viva && A.lojas !== null ? A.lojas : v), set: (x) => { v = x; } }); } },
     vao(h){ vao.visible = h > .02; vao.scale.set(4.3, Math.max(.01, h), 1); vao.position.set(575.93, -2.60 + h / 2, 95.4); },
+    // trânsito parado na frente do quadro sai para fora dele
+    livra(x0, x1){ for (const c of life.vehicles) if (!A.at.some((a) => a.c === c) && c.x > x0 && c.x < x1 && Math.abs(c.z) < 16){ guarda.has(c) || guarda.set(c, { x: c.x, z: c.z }); c.x -= 170; } },
     // carro na ladeira: o chão da frente e o de trás dão a inclinação, como o jogo faz
     local(x, z, p){ const e = 1.27, f = chao(x, z + e), r = chao(x, z - e), cai = Math.atan2(f - r, 2 * e), y = (f + r) / 2; return { p: [x - p[2], y + p[1] * Math.cos(cai) + p[0] * Math.sin(cai), z + p[0] * Math.cos(cai) - p[1] * Math.sin(cai)], cai, y }; },
     cabine(x, z){ const q = A.local(x, z, [0, 0, 0]); luz.cabine = { x, y: q.y, z, dx: 0, dz: 1, teto: [1.52, .42, -1.75], peitoril: 1.00, meia: .76, parabrisa: 1.02 }; } };
