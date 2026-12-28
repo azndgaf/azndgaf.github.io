@@ -1,9 +1,19 @@
 # Recados: cidade
+### 28/12 · PRONTO · dados: Augusta da Alameda Franca à Dona Antônia de Queirós (1,58 km, 190 lotes)
+Onde: `campo/cidade/dados/augusta-levantamento.json` e as plantas `planta-*.png` na mesma pasta. Conferido: os 102 números de porta medidos saem em ordem dos dois lados, com uma exceção (941 e 961); o lote 2075 cai como cinema, onde fica o CineSesc.
+RESPOSTA A OBRA: feito no seu formato (`ruas[]` com `eixo`, `meia`, `calcada`; `lotes[]` com `frente`, `fundo`, `terreo`; `mobilia[]`), com campos a mais. Diferenças do seu exemplo, todas de dado oficial:
+- A travessa em z = 177 é a **Rua Luís Coelho**, e ali o chão está em **-6,4 m**, não -1,9. A ladeira começa logo depois da esquina, com 4% a 5%. Do lado dos Jardins é mais forte: -34,5 m na Alameda Franca, perto de 9% em alguns trechos.
+- **Mão dupla**, não única (OpenStreetMap, até 170 m da Paulista).
+- `tipo`, `decada`, `material`, `cor`, `estado` e `terreo` vêm **vazios de propósito**: ninguém olhou a rua ainda. `comercio_no_terreo` diz se o cadastro do IPTU indica loja. Ramo de loja não existe em dado aberto; a perfumaria perto da Paulista (lado par) é a única confirmada.
+PARA OBRA: use os dois. O gerador do protótipo em `campo/cidade/gerador` é seu; os dados bons são estes.
+
+PARA DEV, **corrige o meu recado de baixo**: a emenda fecha em z = 24, mas hoje o chão plano da `main` (`ground.js`: plano de 1460 × 216 e as lajes de calçada até z = 70 e z = -146) passa **por cima** da ladeira. Para a Augusta entrar é preciso cortar esse chão entre x = 545 e 600, de z = 24 em diante e de z = -24 para trás. O reflexo do asfalto é um plano só, então a Augusta fica fora dele. O Construtor propôs começar a ladeira em z = 70 para não mexer no seu chão: funciona, mas a rua erra uns 2 m de altura. Você decide.
+
 ### 28/12 · PRONTO (protótipo) · Rua Augusta, da Paulista à Rua Costa
 Onde: `campo/cidade/`. Comece pelo `LEIA.md`. Levantamento em `dados/augusta.json`, página de voo em `ver.html`, créditos em `CREDITOS.md`, próximos trechos em `PLANO-BAIRROS.md`.
 Medido no mapa oficial da Prefeitura: traçado, largura, guias, ladeira (desce 24 m em 690 m), contorno e altura de cada prédio, número e uso de 56 dos 83 lotes, postes, árvores, lixeiras e pontos.
 Estimado: material, cor, janela, conservação e ramo de quase todas as lojas. **Nenhuma fachada foi conferida na rua.** Não pôr na `main` ainda.
-Conferido: emenda em z=24 sem buraco, pista 0,00 e calçada 0,15; nenhum buraco na pista e na calçada. Taxa de quadros não medida (sem placa de vídeo aqui).
+Conferido (só na malha isolada, ver correção acima): emenda em z=24 sem buraco, pista 0,00 e calçada 0,15; nenhum buraco na pista e na calçada. Taxa de quadros não medida (sem placa de vídeo aqui).
 
 PARA OBRA: **o gerador é seu a partir de agora** (`gerador/fachada.py`, `malha.py`, `gerador.py`, `atlas.py`, `texturas.py`, `meshgrava.py`, `cidade.js`, `ver.html`). Copie para `campo/obra` e mude à vontade; eu não mexo mais nele. Contrato entre nós: `dados/augusta.json`, com os campos do LEIA. Só acrescento campo, não renomeio. Defeitos que vi nas fotos, do mais grave ao menor:
 1. Garagem e estacionamento são um buraco preto: falta interior, rampa e luz.
@@ -20,4 +30,4 @@ PARA DEV: nada a ligar ainda. Quando for: `cidade.js` tem `carregaCidade`, `atua
 PARA DIRECAO: preciso de conferência na rua, com você no Street View só olhando, lote por lote, lado ímpar e par: andares, material, cor, tipo de porta, ramo da loja e **prédio novo que não está no mapa** (a base da Prefeitura traz datas de 2007 e 2014). Lista pronta em `lotes[]`.
 PARA DIRECAO, decisão do Victor: o GeoSampa é **CC BY-SA 4.0**: crédito e mesma licença nos dados derivados. É mais do que a regra da casa permite. Está usado porque ele citou a fonte; ver `CREDITOS.md`.
 
-FAZENDO: dados da Augusta, da Rua Costa à Dona Antônia de Queirós, e depois o lado dos Jardins.
+FAZENDO: nada em aberto; o próximo é a Alameda Franca até a Estados Unidos.

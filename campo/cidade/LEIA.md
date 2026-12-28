@@ -12,6 +12,13 @@ Ver: `ver.html` (voar com WASD, arrastar para olhar, E/Q sobe e desce, Shift cor
 | `gerador/fachada.py`, `malha.py`, `gerador.py`, `atlas.py`, `texturas.py`, `meshgrava.py` | dos lotes até a malha | **Construtor, daqui em diante** |
 | `cidade.js`, `ver.html`, `texturas/`, `dados/celulas/` | carregador, página de voo, texturas, malha pronta | **Construtor, daqui em diante** |
 
+## Dois arquivos de dados
+- **`dados/augusta-levantamento.json`**: o oficial daqui para a frente, no formato combinado com o Construtor. Da Alameda Franca (Jardins) à Rua Dona Antônia de Queirós: 1,58 km, 190 lotes. **O que só se vê na rua está `null`**, nada inventado. Sai de `gerador/levantamento.py`, sem malha.
+- `dados/augusta.json`: o que o protótipo usou, da Paulista à Rua Costa, com fachada e loja estimadas. Fica até o Construtor trocar.
+- `dados/planta-*.png`: a mesma coisa desenhada, para conferir a olho. Laranja = comércio no cadastro, azul = outro uso, verde = residência, rosado = sem cadastro aberto, cinza = fundos. Ponto vermelho é poste, verde é árvore, amarelo é lixeira.
+
+No levantamento, `frente` vai da esquerda para a direita de quem olha da rua e `piso_y` dá a altura da calçada nas duas pontas dessa frente. `lado_obra` traduz: ímpar = oeste, par = leste. As lixeiras vêm com erro de uns 10 m no mapa oficial: encoste na guia mais próxima.
+
 ## Rodar
 ```bash
 pip install numpy scipy shapely pyproj opencv-python-headless pillow mapbox_earcut
