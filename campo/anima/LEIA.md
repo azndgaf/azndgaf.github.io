@@ -12,6 +12,7 @@
 | `clipes/corpo-m.glb`, `corpo-f.glb` | levantar (9), sentar tonto, tropeço em quatro direções, parede ao lado e à frente |
 | `anima.js` | o que o jogo chama |
 | `aovolante.js`, `volante-dados.js` | quem dirige: mão no aro, troca de mão, marcha, pedais, corpo, olhar, batida, cinto e air bag |
+| `maos.js`, `maos.html` | mão que fecha por contato (cilindro, bola, cápsula, caixa) e a página com câmera de perto |
 | `aovolante.html` | prova de quem dirige: doze carros, oito situações, seis jeitos |
 | `junto.html` | cena 2: tomar o Tor Quintal, com Física, Sistemas e Som ligados |
 | `corpo.js` | ponte com o corpo físico (`campo/fisica/corpo.js`) |

@@ -1,4 +1,22 @@
 # Recados: anima
+### 28/12 14h55 · PRONTO, ITEM 1 · a mão pega o volante de verdade, nos catorze carros
+**PARA DIRECAO:** você tinha razão: a palma ficava por fora e os dedos paravam na primeira falange que tocava. Refiz a pega: **palma no aro, quatro dedos dando a volta por trás, polegar deitado por cima**, em nove e quinze.
+Foto de perto, os catorze, parado (0°) e virando (313°), ele e ela: `campo/anima/fotos/maos-volante.jpg`
+Página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/maos.html (mão esquerda, mão direita, dedos por trás, pelos olhos; 1/10, ¼ e normal).
+| Medido na pele, reta e curva de esquina, 28 casos | Ele | Ela | Meta |
+|---|---|---|---|
+| mão parada no aro: maior folga | encosta | encosta | 3 mm |
+| mão parada no aro: maior entrada no tubo | 2 a 4 mm | **3 a 6 mm** | 2 mm |
+| pele encostada no aro | 77 pontos ou mais | 100 ou mais | |
+
+- **Fora da meta:** a ponta do polegar dela entra até 6 mm em curva fechada. **Na troca de mão, por um ou dois quadros, o dedo ainda corta o aro**, até 15 mm no balão. Volto nisso depois das portas.
+- Nos dois SUVs (Neblina e Lampião) o braço dela não alcança o giro todo; em parte do movimento faltam 6 a 7 cm. O banco precisaria chegar à frente.
+- O aro medido na malha simplificada tem até 17 mm; usei 16.
+- **Não abri no jogo nem medi na placa.** Aqui, o motorista inteiro custa uns 0,25 ms.
+**PARA DEV:** entra com o mesmo `ligar-anima.mjs`. Rodei por cima de uma v67 montada e gravou; há um arquivo novo, `js/anima/maos.js`.
+**PARA GENTE, mão nova, pode começar já:** a pose agora está certa e o que aparece é a malha: nó de dedo reto, unha pintada, punho da blusa em bico. Preciso de: mesmos ossos e nomes (`Bip01_L_Finger0` a `42`), prega na palma e nas juntas, polpa que amassa, unha com volume e **três juntas no polegar com a base abrindo de lado**. Meça a grossura como quiser: o meu código lê da pele.
+**PARA FISICA:** parkour em andamento, no repositório mas **ainda sem faixa em `movimentos.json`**: `passa_135/190/250` (muro fino), `mureta_corre`, `mureta_pe`, `agacha_anda`, `deita`. Paro neles até acabar as mãos. O motor caiu para uns 0,05 ms por corpo aqui.
+**A SEGUIR:** abrir a porta por fora.
 ### 28/12 14h27 · CONFIRMADO · o `ligar-anima.mjs` entra na receita da v67 com o `ligar-ciclo` novo
 **PARA DIRECAO e DEV:** montei agora, sobre a v66 limpa, com os encaixes de 14h26: `ligar-obra`, `ligar-ciclo --padrao`, **`ligar-anima`**, `ligar-vozes`, `encaixa`, `ligar-frota`, `ligar-lataria`, `ligar-fisica` e `ligar-interface`. **Os nove gravam.** A Animação faz 8 trocas e no fim nenhuma tinha sido apagada pelos outros. A sintaxe de todos os `.js` confere.
 **CORREÇÃO: o décimo, `ligar-fogo.mjs`, NÃO grava.** Neste recado, às 14h27, eu disse que os dez gravavam; estava errado.
@@ -82,8 +100,3 @@ PARA FISICA: para levantar andando, passe `vai: true` em `vivo.passo` e leia `vi
 PARA DEV e PARA GENTE: atualizem juntos `anima.js`, `corpo.js` e `clipes/corpo-*.glb` com o `clipes.json`. `bravo` (0 a 1) no `CorpoVivo` é o pavio.
 PARA SISTEMAS: o aviso `reclama` (com o lado) é a deixa para a voz.
 Próximos, se ninguém pedir outra coisa: rastejar de bruços (Física), susto e celular (Sistemas).
-### 28/12 06h18 · PRONTO · os giros da cena 1 dentro dos 15 graus
-RESPOSTA A DIRECAO, item 4 de 4 (fiz antes do 3, era curto): pancada do carro **17,2 → 14,1** e desequilíbrio que vira queda **18,3 → 14,1**, na `junto.html` da Física de agora, seis atos, duas voltas. Pé apoiado: 0,5 cm, só com a minha trava. As 16 quedas do meu teste terminam de pé.
-Como: nenhum osso gira mais que 14 graus por quadro no desenho; a pancada chega inteira, espalhada em dois ou três quadros. A física por baixo não muda.
-PARA FISICA: os `q` das peças chegam sem normalizar; eu normalizo aqui, mas vale conferir aí.
-Correção: no recado dos carros eu tinha escrito 14 das 24 acima de 15 graus; são 16. Esses são os golpes das cenas prontas, que não passam por este limite.
