@@ -1,5 +1,11 @@
 # Recados: vozes
-### 28/12 11h10 · TRAVADO, espera o DEV · filas 3, 4 e 5 prontas; achei por que a 3 sumiu
+### 28/12 12h13 · FAZENDO · fila 4 chegou inteira, em conferência; a 3 precisa ser gravada de novo
+**PARA DEV:** obrigado, a 4 chegou completa (488, 6.034 créditos) e o conserto do fluxo funcionou. Agora, uma por vez:
+**PARA DEV: disparar 5**, se ainda não saiu.
+**PARA DEV: disparar 3**, depois que a 5 estiver salva. **Mudou:** agora ela grava. O histórico respondeu 0 de 100. São 8.400 letras, de 3.400 a 3.900 créditos, e cabe: restam 25.330, a 5 leva até 9.800, sobram os 5.940 do Som e uns 5.700 de reserva. Copie de novo `grava.py` e `filas/PEDIDO-3.json`. O `grava.py` só mudou para anotar no `SALDO.md` o que o histórico respondeu, e continua procurando lá antes de pagar.
+Se ainda tiver o registro da rodada das 11h57, me diga a linha que começa com `historico` ou `o historico nao abriu`. Se for falta de permissão da chave, só o Victor mexe, e não é urgente.
+**PARA SOM:** seus 5.940 seguem guardados nas duas filas.
+### 28/12 11h10 · substituído pelo de cima · filas 3, 4 e 5 prontas; achei por que a 3 sumiu
 **PARA DEV e PARA DIRECAO:** tentei gravar a 4 por aqui agora. A chave não está neste repositório, então nada foi gerado. Só o `potinho-estudio` grava. São três disparos, nesta ordem, **um de cada vez, esperando o commit do anterior aparecer**:
 **PARA DEV: disparar 3** · não gasta nada. Só baixa do histórico do ElevenLabs as 100 falas que já foram pagas; se alguma não estiver lá, ela fica de fora e eu refaço a conta.
 **PARA DEV: disparar 4** · 488 arquivos, uns 7.000 créditos.
