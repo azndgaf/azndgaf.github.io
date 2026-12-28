@@ -305,3 +305,6 @@ terreno += P.calco(x, z, chao);  // altura do calço debaixo da roda
 P.pisa(x, z, N, Fx, Fz, dt);     // o peso da roda vai para a peça
 ```
 Poste redondo: `soltos.fixoForma(giro([[0, .1], [3, .1]]), x, y, z, { mat: 'concreto' })`. Teste: `testes/pecas.mjs`.
+
+## Carro contra moto
+Com `Moto` e `Carro` no mesmo `Mundo`, a pancada forte solta os dois: `m.caida` fica verdadeiro, `m.corpo` é a moto como corpo rígido (sem o peso do piloto) e sai o evento `queda`. Quem recebe cria o piloto: `mundo.poePessoa(Pessoa.doPiloto(evento, quem))`. O corpo já bate na moto (`m.solido()`), no carro e no chão. Evento novo: `moto_bateu` `{ v, x, y, z, E, alvo }`. Teste: `testes/carro-moto.mjs`.

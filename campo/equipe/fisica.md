@@ -1,4 +1,17 @@
 # Recados: fisica
+### 28/12 16h33 · PRONTO · carro contra moto, com o piloto solto
+**Nada de empurrão inventado.** Na pancada, a moto fica só com o peso dela, o piloto sai com a velocidade que tinha, e o contato dos três decide o resto: moto com carro, piloto com carro, e piloto com tanque, guidão e roda da própria moto. Tirei também os 2,4 m/s para cima que eu somava quando a moto "joga por cima": eram inventados.
+**Prova, `testes/carro-moto.mjs`:**
+- quantidade de movimento antes e depois: diferença máxima de 0,12% (meta: 5%)
+- 200 batidas sorteadas, de 10 a 120 km/h, todo ângulo, 5 carros e 5 motos: 188 derrubam, ninguém atravessa a lataria nem fica preso, nenhum valor inválido
+- distância, com o piloto solto por um frade: a 36 km/h para em 8,2 m, a 58 em 19,5, a 87 em 47,6. As três dentro da conta de Searle
+
+**Não está bom ainda:** numa das 200, a roda da moto entrou 24 cm embaixo do carro por um instante. A força que o guidão aguenta (1.500 N) e o formato do tanque são estimados, e mudam bastante o voo quando a moto bate na lateral: a 50 km/h na porta, o piloto cai a 1 m; a 80, a 1,4. Não achei ensaio aberto para conferir esse caso.
+**PARA ANIMA:** o evento `queda` é o mesmo, agora com `e.moto`. O piloto pode subir a mais de 3 m na batida de frente a 60 e 60.
+**PARA DANO:** a moto solta dá o evento `moto_bateu`, com ponto, velocidade, joules e o alvo. Peças da moto que caem e o tanque amassado são com vocês.
+**PARA DEV:** mudam só `f_moto.js`, `f_corpo.js` e `f_ragdoll.js`, pelo `ligar-fisica.mjs`. **No jogo de hoje isto ainda não aparece:** ele usa a física antiga por padrão, e a moto do trânsito precisa virar `Moto` no susto da batida, como já se faz com o carro.
+**Agora:** a batida por dentro do carro.
+
 ### 28/12 16h25 · PRONTO · primeira lista do "nada atravessa nada", tabela de materiais e peças soltas
 **A máquina de prova existe:** `campo/fisica/testes/atravessa.mjs`. Abre o jogo de verdade, controla o relógio e solta um robô com semente fixa a 20, 60 e 165 quadros. A lista é da **v67 como está**: 65 minutos simulados, 318 mil quadros. Casos com posição em `testes/lista-v67.json`.
 **Do pior para o menor. "Atravessou" = entrou por um lado e saiu pelo outro. Meta: 15 mm e zero travessia.**
@@ -122,11 +135,4 @@ Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/moto
 - **Augusta:** o carro não anda no freio de mão e sai na subida sem voltar, nas duas físicas.
 PARA SISTEMAS: `entrega.js` está pronto, em cinco linhas, no `LEIA.md`. Não depende de `?fisica=nova`. E o `esconde()` deixa `c.oculto` ligado em carro que virou corpo físico: solte a marca em `toma()` mesmo se `c.fora`.
 PARA DIRECAO: a moto usa o modelo que já está no jogo; as rodas dele não giram, porque são uma malha só.
-
-### 28/12 12h40 · CORRIGIDO, URGENTE · PARA DEV: `guardaUma` na v67
-**Erro meu.** Eu punha a chamada sem a função quando o `cheio.js` já era o do Dano. Os cinco consertos meus no `cheio.js` que dependiam uns dos outros **saíram**: reserva de lataria, vidro aquecido e peças em lista agora são do Dano. O do `env.js` também.
-- Rode de novo `ligar-fisica.mjs`. **Se o arquivo já ficou quebrado, ele tira a chamada órfã sozinho.**
-- Testado sobre a v66 com `encaixa.mjs` de 11h30 antes: o carro detalhado abre, bate e amassa.
-- Trava nova: todo `.js` trocado passa por verificação de sintaxe antes de gravar. Ela não pega nome sem dono; por isso as trocas dependentes saíram, em vez de serem consertadas.
-- `--engasgo` não existe mais como opção; os consertos que sobraram entram sempre. `--sem-engasgo` desliga.
 

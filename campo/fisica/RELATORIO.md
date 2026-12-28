@@ -524,3 +524,12 @@ Em marcha baixa, a resistência da roda (rolagem, freio, pneu murcho) entrava mu
 | 40 peças juntas | 1,2 ms em média, 5,7 no pior | 1 ms | meta do PESO.md, **não atingida no pior momento** |
 
 Estimado: energia para marcar, amassar e quebrar (menos a do vidro temperado), rigidez e quique. O jogo de rodas do Accord (93,9 kg) foi dividido por cinco, supondo o estepe junto.
+
+## Carro contra moto (28/12)
+| O quê | Simulado | Referência | Fonte |
+|---|---|---|---|
+| quantidade de movimento antes e depois, sem o chão | até 0,12% | 5% | meta do PESO.md |
+| piloto solto a 36, 58 e 87 km/h, até parar | 8,2 · 19,5 · 47,6 m | 7 a 12 · 19 a 28 · 43 a 59 m | fórmula de Searle, atrito 0,62, mais a queda da altura do banco |
+| 200 batidas sorteadas | 0 travessia, 0 preso, 0 inválido | 0 | meta do PESO.md |
+
+Estimado: 1.500 N por toque para o guidão ceder, formato do tanque, atrito da roupa no banco (0,30). A moto entra até 24 cm sob o carro por um instante em 1 de 200. O braço que segura o guidão não entra na conta.
