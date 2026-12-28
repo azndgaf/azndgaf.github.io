@@ -171,13 +171,13 @@ void main(){
   vec2 uv = vUv.xy/vUv.w + micro*wr*.03 + rip*.014 + N.xz*(.03*(1.-pud)*uTex);      // o grão do asfalto quebra o reflexo, como no asfalto molhado de verdade
   float jit = .35 + .3*fract(52.9829189*fract(dot(floor(gl_FragCoord.xy), vec2(.06711056,.00583715))));
   float spread = wr*.1;
-  vec3 refl = uFogColor; float ws = 0.;      // no seco o asfalto só pega a claridade do horizonte
+  vec3 seco = ambiente(vW, normalize(vec3(-Vv.x, max(Vv.y, .05), -Vv.z)))*1.05, refl = seco; float ws = 0.;      // no seco o asfalto só pega a claridade do horizonte
   if(uEspelho > .002){ refl = vec3(0.);
   for(int i=0;i<12;i++){ if(i>=uTaps) break;
     float o = (float(i)+jit)/float(uTaps)*2.-1.; float w = exp(-o*o*2.4);
     refl += min(texture2D(tDiffuse, uv + vec2(o*spread*.1, o*spread)).rgb, vec3(6.))*w; ws += w;
   }
-  refl = mix(uFogColor, refl/ws, uEspelho); }
+  refl = mix(seco, refl/ws, uEspelho); }
   float fres = mix(.1, 1., pow(1.-cosT, 3.));
   float rs = fres*mix(.55, 1., pud)*rk*(1.-.6*occ)*mix(.1,1.,uWet);
   alb *= mix(1.25, mix(.7, .42, pud), uWet);

@@ -119,11 +119,18 @@ export function lit(m, hook){
       .replace('#include <common>', '#include <common>\nvarying vec3 vLW; varying vec3 vLN; float shSunL = 1.;\n' + LAMP + LEDG)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         reflectedLight.directDiffuse *= shSunL; reflectedLight.directSpecular *= shSunL;
+        { // o mapa de ambiente do three.js ilumina tudo com o céu inteiro, até embaixo de laje: a parte difusa sai (quem cuida é ambiente()) e o brilho só fica onde o reflexo alcança o céu
+          vec3 Vr = normalize(cameraPosition - vLW), Nr = normalize(vLN); if (dot(Vr, Nr) < 0.) Nr = -Nr; float oE = clamp(dot(ambiente(vLW, reflect(-Vr, Nr)), vec3(.333))/(dot(uAmb, vec3(.333))*.8 + .02), .06, 1.);
+          reflectedLight.indirectDiffuse = vec3(0.); reflectedLight.indirectSpecular *= oE;
+          #ifdef USE_CLEARCOAT
+            clearcoatSpecularIndirect *= oE;
+          #endif
+        }
         #ifdef USE_CLEARCOAT
           clearcoatSpecularDirect *= shSunL;
         #endif`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.44 + vitrineLight(vLW, normalize(vLN))*1.0 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW, normalize(vLN)))*uDay + ambiente(vLW, normalize(vLN))*mix(.55,.95,uDay));`)
+        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.44 + vitrineLight(vLW, normalize(vLN))*1.0 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW, normalize(vLN)))*uDay + ambiente(vLW, normalize(vLN))*mix(.7,1.,uDay));`)
       .replace('#include <fog_fragment>', `#include <fog_fragment>
         #ifdef USE_FOG
           gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(115.,205.,vLW.y)*.96);

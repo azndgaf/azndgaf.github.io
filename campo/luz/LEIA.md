@@ -17,7 +17,7 @@
 ## Ligar (dev)
 ```bash
 node campo/luz/ligar.mjs paulista --ver     # só confere se os trechos existem
-node campo/luz/ligar.mjs paulista           # copia para paulista/js/luz/ e faz 43 trocas em 7 arquivos
+node campo/luz/ligar.mjs paulista           # copia para paulista/js/luz/ e faz 46 trocas em 7 arquivos
 node campo/luz/teste/estabilidade.mjs --dir=. --npm=pasta/node_modules --q=med --rapido   # cerca de 10 min em 2 núcleos sem placa; --q=ultra leva mais
 ```
 Se a versão mudou um trecho, o script diz qual e **não grava nada**. Rode uma vez só por cópia. `shadow.js` deixa de ser usado.
@@ -62,3 +62,7 @@ ajustaJanelas(u, janelas, janelas.map((j) => luz.pelaJanela(j)));   // no jogo; 
 
 **Som, Sistemas**
 `luz.estado()` → `{solElev, dia, postes, chuva, nuvem, neblina, raio}` (0 a 1). `luz.postes()` → `[{x,y,z,tipo:'led'|'sodio'}]`, 140 hoje, para o zumbido do sódio. Viatura: `luz.vivas.push(giroflex(x,y,z,t))` a cada quadro; o vermelho está no máximo quando `sin(9t) = 1`.
+
+## Luz assada e prova contra o Cycles
+O jogo carrega sozinho `dados/vao-15.*` (0,8 MB): luz rebatida do vão do MASP às 15h, traçada fora do jogo. É uma grade por posição no mundo, então serve a qualquer malha e **não usa segundo UV**. Vale só perto do sol das 15h; longe dele apaga aos poucos e voltam as sondas.
+Refazer (ferramentas de trabalho, com caminhos do contêiner escritos no topo): `prova/exporta.mjs` (tira a cena do jogo), `prova/alvo.py` (imagem-alvo), `prova/assa.py` (a grade), `prova/revela.py` (mede a diferença). Câmeras em `prova/cameras.json`; os trios antes, depois e alvo em `prova/par-*.jpg`.

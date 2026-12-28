@@ -50,7 +50,7 @@ export class Luz {
     for (const v of [amb, hor, nebl]){ const g = v[0] * .3 + v[1] * .55 + v[2] * .15; for (let i = 0; i < 3; i++) v[i] = g + (v[i] - g) * .5; }      // o olho (e a câmera) compensa parte do azul da sombra
     const L = ASTRO.lua(data); this.e = { solDir: ASTRO.paraCena(s.az, el), solElev: el, luaDir: ASTRO.paraCena(L.az, L.elev), luaFase: L.fase, luaElev: L.elev, sideral: ASTRO.sideral(data), cob, chuva: s.rain, neblina: s.fog, turvo, vento: velho.wind, nebl, solCru: C.sol, solNuvem: vz(C.sol, 1 - s.rain * .55), ambNuvem: c3(C.amb, nub, cheio * .8).map((v) => v * 1.05), cidade: [.027, .0215, .0185].map((v) => v * (1 - sm(el, -8, 1)) * (.55 + .75 * cob)) };
     const d = this.e.solDir; if (d[1] < .02) d[1] = Math.max(d[1], el * Math.PI / 180); this.tom = tomDe({ elev: el, cob, chuva: s.rain });
-    return { ...velho, sunDir: [...d], sunCol: sol, amb, hor, fog: nebl, zen: c3(C.amb, nub, cheio).map((v, i) => v * .8 + velho.zen[i] * (1 - dia)), sunDisc: 1, exposure: 1, bloom: 0, dens: velho.dens * mix(1, .8, dia) };
+    return { ...velho, sunDir: [...d], sunCol: sol, amb, hor, fog: nebl, zen: c3(C.amb, nub, cheio).map((v, i) => v * .8 + velho.zen[i] * (1 - dia)), sunDisc: 1, exposure: 1, bloom: 0, dens: velho.dens * mix(1, .8 - .38 * (1 - Math.min(1, cob + s.rain + s.fog * 4)), dia) };
   }
   // o tempo muda aos poucos: o que o céu mostra persegue o alvo no mesmo ritmo do env.js
   suave(dt, tudo){ const a = this.e, k = tudo || !this.v ? 1 : 1 - Math.exp(-dt * .9); if (!this.v) this.v = JSON.parse(JSON.stringify(a)); const v = this.v; for (const n in a){ if (Array.isArray(a[n])) for (let i = 0; i < a[n].length; i++) v[n][i] += (a[n][i] - v[n][i]) * k; else if (n === 'sideral') v[n] = a[n]; else v[n] += (a[n] - v[n]) * k; }

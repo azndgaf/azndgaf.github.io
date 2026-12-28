@@ -50,7 +50,7 @@ export class Luz {
     for (const v of [amb, hor, nebl]){ const g = v[0] * .3 + v[1] * .55 + v[2] * .15; for (let i = 0; i < 3; i++) v[i] = g + (v[i] - g) * .5; }      // o olho (e a câmera) compensa parte do azul da sombra
     const L = ASTRO.lua(data); this.e = { solDir: ASTRO.paraCena(s.az, el), solElev: el, luaDir: ASTRO.paraCena(L.az, L.elev), luaFase: L.fase, luaElev: L.elev, sideral: ASTRO.sideral(data), cob, chuva: s.rain, neblina: s.fog, turvo, vento: velho.wind, nebl, solCru: C.sol, solNuvem: vz(C.sol, 1 - s.rain * .55), ambNuvem: c3(C.amb, nub, cheio * .8).map((v) => v * 1.05), cidade: [.027, .0215, .0185].map((v) => v * (1 - sm(el, -8, 1)) * (.55 + .75 * cob)) };
     const d = this.e.solDir; if (d[1] < .02) d[1] = Math.max(d[1], el * Math.PI / 180); this.tom = tomDe({ elev: el, cob, chuva: s.rain });
-    return { ...velho, sunDir: [...d], sunCol: sol, amb, hor, fog: nebl, zen: c3(C.amb, nub, cheio).map((v, i) => v * .8 + velho.zen[i] * (1 - dia)), sunDisc: 1, exposure: 1, bloom: 0, dens: velho.dens * mix(1, .8, dia) };
+    return { ...velho, sunDir: [...d], sunCol: sol, amb, hor, fog: nebl, zen: c3(C.amb, nub, cheio).map((v, i) => v * .8 + velho.zen[i] * (1 - dia)), sunDisc: 1, exposure: 1, bloom: 0, dens: velho.dens * mix(1, .8 - .38 * (1 - Math.min(1, cob + s.rain + s.fog * 4)), dia) };
   }
   // o tempo muda aos poucos: o que o céu mostra persegue o alvo no mesmo ritmo do env.js
   suave(dt, tudo){ const a = this.e, k = tudo || !this.v ? 1 : 1 - Math.exp(-dt * .9); if (!this.v) this.v = JSON.parse(JSON.stringify(a)); const v = this.v; for (const n in a){ if (Array.isArray(a[n])) for (let i = 0; i < a[n].length; i++) v[n][i] += (a[n][i] - v[n][i]) * k; else if (n === 'sideral') v[n] = a[n]; else v[n] += (a[n] - v[n]) * k; }
@@ -63,6 +63,7 @@ export class Luz {
     c.updateMatrixWorld(); const sd = U.sunDir.value, solVe = Math.min(1, Math.max(U.sunCol.value.r, U.sunCol.value.g) / .25) * sm(sd.y, -.005, .03); ULUZ.uNoiteOn.value = U.lampOn.value; ULUZ.uSol2.value.copy(U.sunCol.value).multiplyScalar(1.15);
     this.rel.mede('ceu', () => this.ceu.update(c, e, dt, t, tudo)); this.rel.mede('sombra', () => this.sombra.update(c, sd, solVe > .02 ? Math.min(1, solVe * 1.5) : 0, t, tudo));
     if (this.sujo && this.pronta){ this.sujo = false; this.lista = this.base.concat(...this.donos.values()); this.noite.assa(this.lista); if (this.noite.cheias) console.warn(`Luz: ${this.noite.cheias} casas de 8 m com mais de 16 luzes paradas; as mais fracas dali não entram`); }
+    if (this.assa1){ const f = Math.max(U.sunCol.value.r, U.sunCol.value.g) / this.assa1.forca; ULUZ.uAs0.value.w = this.semAssado ? 0 : sm(sd.dot(this.assa1.sol), .966, .99) * sm(f, .6, .9); }      // cheia a menos de 8 graus do sol assado, zero a 15
     this.noite.anda(U.lampOn.value > .02 ? this.vivas : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
     const y = Math.atan2(c.matrixWorld.elements[8], c.matrixWorld.elements[10]); let g = this.yaw === null ? 0 : y - this.yaw; g -= Math.round(g / 6.28318) * 6.28318; this.yaw = y; if (tudo) this.revela.zera = true;
     this.revela.ajusta({ tom: this.tv, solDir: sd, solCor: U.sunCol.value, solVe, neblina: e.neblina, dens: U.fogDensity.value, dt, t, chuva: this.q.taps ? sm(U.rain.value, .05, .4) * .8 : 0, giro: [Math.max(-.02, Math.min(.02, g * .35)), 0] });
@@ -78,6 +79,8 @@ export class Luz {
   estado(){ const U = this.U, v = this.v || this.e || {}; return { solElev: v.solElev, dia: U.day.value, postes: U.lampOn.value, chuva: U.rain.value, nuvem: v.cob, neblina: v.neblina, raio: U.flash.value }; }
   // postes acesos, para o zumbido: [{ x, y, z, tipo: 'led' | 'sodio' }]
   postes(){ return (this.lista || []).filter((l) => l.dir && l.dir[1] === -1).map((l) => ({ x: l.x, y: l.y, z: l.z, tipo: l.cor[2] < l.cor[0] * .5 ? 'sodio' : 'led' })); }
+  // luz rebatida assada fora do jogo: ficha e números de prova/assa.py. Vale para a hora em que foi assada; longe dela, apaga e volta para as sondas
+  async assado(url){ const j = await (await fetch(url + '.json')).json(), d = new Uint16Array(await (await fetch(url + '.bin')).arrayBuffer()), t = new THREE.Data3DTexture(d, j.nx, j.nz, j.ny * 3); Object.assign(t, { format: THREE.RGBAFormat, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, unpackAlignment: 1 }); t.needsUpdate = true; ULUZ.tAssa.value = t; ULUZ.uAs0.value.set(j.x0, j.y0 - .5 * j.dy, j.z0, 0); ULUZ.uAs1.value.set(j.nx * j.dx, j.ny * j.dy, j.nz * j.dz, j.ny); this.assa1 = { sol: new THREE.Vector3(...j.sol).normalize(), forca: Math.max(...j.corSol) }; }
   // milissegundos de placa por etapa (só onde o navegador deixa medir)
   tempos(liga){ this.rel.liga(liga); return this.rel.ms; }
 }

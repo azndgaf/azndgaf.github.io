@@ -39,6 +39,8 @@ const T = [
   ['ground.js', 'farol agora é da grade', /      hl \+= vec3\(\.95,\.97,1\.\)\*smoothstep\([^\n]*\n/, () => ''],
   ['ground.js', 'grão que piscava no reflexo', 'hash21(gl_FragCoord.xy + fract(uTime)*91.)', () => '.35 + .3*fract(52.9829189*fract(dot(floor(gl_FragCoord.xy), vec2(.06711056,.00583715))))'],
   ['ground.js', 'reflexo sem pontilhado', 'float w = exp(-o*o*2.4);\n    refl += texture2D(tDiffuse, uv + vec2(o*spread*.1, o*spread)).rgb*w;', () => 'float w = exp(-o*o*2.4);\n    refl += min(texture2D(tDiffuse, uv + vec2(o*spread*.1, o*spread)).rgb, vec3(6.))*w;'],
+  ['ground.js', 'brilho do piso seco só do que ele enxerga', 'vec3 refl = uFogColor; float ws = 0.;', () => 'vec3 seco = ambiente(vW, normalize(vec3(-Vv.x, max(Vv.y, .05), -Vv.z)))*1.05, refl = seco; float ws = 0.;'],
+  ['ground.js', 'brilho do piso seco (mistura)', 'refl = mix(uFogColor, refl/ws, uEspelho);', () => 'refl = mix(seco, refl/ws, uEspelho);'],
   // ---- gente.js: luz e dublê de sombra
   ['gente.js', 'luz das pessoas', '(sunLight(n)*1.05*sh + uAmb*(mix(.35, .9, n.y*.5 + .5) + .12))*uDay', () => 'sunLight(n)*sh*uDay + ambiente(w, n)*mix(.5, 1.05, uDay)'],
   ['gente.js', 'dublê de sombra', "m.frustumCulled = false; m.userData.part = 'pedestres'; m.visible = false; scene.add(m); return { m, g, at, n: 0, nr: 0 }; };", (m) => "m.userData.matSombra = new THREE.ShaderMaterial({ uniforms: { ...comum, tInd: { value: tInd } }, vertexShader: VERT.replace(/float sh = [\\s\\S]*?vF = [^;]*; gl_Position/, 'vL = vec3(0.); vF = 0.; gl_Position'), fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }', side: THREE.DoubleSide, colorWrite: false }); " + m],
@@ -62,7 +64,7 @@ const luzTrav = postesTravessa(scene, STREETS, { material: std({ color: 0x55585c
 const luz = new Luz({ renderer, scene, camera, U, qualidade: touch0() ? 'baixa' : 'alta',
   pegaLuzes(){ const l = lamps.map(([x, z]) => poste(x, z)).concat(luzTrav); for (const [x, y, z, r, g, b, t, pisca] of halos){ if (pisca || y > 12 || Math.abs(y - 10.22) < .01 || z < -110 || z > 66 || x < -345 || x > 950) continue; const m = Math.max(r, g, b), f = t * .9; l.push(lampada(x, Math.max(y - .2, .6), z, [r * f, g * f, b * f], Math.min(13, 4 + t * 2.2))); } return l; },
   loja(x, s){ for (const q of QUADRAS) if ((q.lado > 0) === (s > 0) && x >= q.x0 && x < q.x1) return BRILHO_LOJA[q.tipo] ?? .8; return .8; } });
-ligaLuz(luz); PANO.value = luz.ceu.pano.texture; U.shOn.value = 0; scene.updateMatrixWorld(true); luz.assa(); window.__luz = luz;
+ligaLuz(luz); PANO.value = luz.ceu.pano.texture; U.shOn.value = 0; scene.updateMatrixWorld(true); luz.assa(); window.__luz = luz; luz.assado(new URL('./luz/vao-15', import.meta.url).href).catch(() => {});
 function touch0(){ return matchMedia('(pointer:coarse)').matches; }
 function luzesDoTransito(){ const L = luz.vivas; L.length = 0; if (U.lampOn.value < .02) return; for (const c of life.vehicles){ if (c.fora || Math.abs(c.x - camera.position.x) > 230) continue; const dx = c.ux !== undefined ? c.ux * (c.dir || 1) : (c.dir || 1), dz = c.uz !== undefined ? c.uz * (c.dir || 1) : 0, m = (c.len || 4) / 2; L.push(farol(c.x + dx * m, .72, c.z + dz * m, dx, dz)); } }
 
@@ -77,5 +79,5 @@ const V = (fs.readFileSync(path.join(P, 'js/main.js'), 'utf8').match(/shared\.js
 for (const [f, nome, de, para] of T){ arq[f] ??= fs.readFileSync(path.join(P, 'js', f), 'utf8'); const s = arq[f], m = typeof de === 'string' ? (s.includes(de) ? de : null) : (s.match(de) || [null])[0]; if (m === null){ ruins.push(`${f}: ${nome}`); continue; } arq[f] = s.replace(m, () => para(m).replaceAll('__V__', V)); }
 if (ruins.length){ console.error('Não achei estes trechos (a versão mudou?):\n  ' + ruins.join('\n  ')); process.exit(1); }
 if (VER){ console.log(`Tudo no lugar: ${T.length} trocas em ${Object.keys(arq).length} arquivos (v${V}).`); process.exit(0); }
-fs.mkdirSync(path.join(P, 'js/luz'), { recursive: true }); for (const f of ['base', 'mapa', 'sombra', 'noite', 'rebatida', 'astro', 'ceu', 'cor', 'pedir', 'luz']) fs.copyFileSync(path.join(AQUI, f + '.js'), path.join(P, 'js/luz', f + '.js')); for (const f in arq) fs.writeFileSync(path.join(P, 'js', f), arq[f]);
+fs.mkdirSync(path.join(P, 'js/luz'), { recursive: true }); for (const f of ['base', 'mapa', 'sombra', 'noite', 'rebatida', 'astro', 'ceu', 'cor', 'pedir', 'luz']) fs.copyFileSync(path.join(AQUI, f + '.js'), path.join(P, 'js/luz', f + '.js')); for (const f of fs.readdirSync(path.join(AQUI, 'dados'))) fs.copyFileSync(path.join(AQUI, 'dados', f), path.join(P, 'js/luz', f)); for (const f in arq) fs.writeFileSync(path.join(P, 'js', f), arq[f]);
 console.log(`Luz ligada na v${V}: ${T.length} trocas em ${Object.keys(arq).join(', ')}.`);

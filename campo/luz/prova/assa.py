@@ -4,7 +4,7 @@
 import sys,json,time,numpy as np
 from embreex import rtcore_scene as rs; from embreex.mesh_construction import TriangleMesh
 O,cam,out,NR=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]);e=json.load(open(f'{O}/{cam}-est.json'));rng=np.random.default_rng(7)
-G=dict(x0=-56.,z0=8.,y0=.35,dx=1.25,dz=1.25,dy=1.0,nx=90,nz=42,ny=9)       # vão do MASP e a borda em volta
+G=dict(x0=-56.,z0=8.,y0=.3,dx=1.25,dz=1.25,dy=.95,nx=90,nz=42,ny=9)       # vão do MASP e a borda em volta
 T=[];A=[];K=[]
 for i,q in enumerate(json.load(open(f'{O}/malhas.json'))):
     V=np.fromfile(f'{O}/m{i}.bin',np.float32).reshape(-1,3,3);T.append(V);A.append(np.tile(np.clip(q['cor'],.004,.86),(len(V),1)));K.append(np.full(len(V),1 if q['nome']=='folha' else 0))
