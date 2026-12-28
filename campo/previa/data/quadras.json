@@ -1,0 +1,1530 @@
+{
+ "comentario": "Térreos reais da avenida, lote por lote (recados BR e BT). Cópia de leitura de paulista/js/quadras.js, que é o arquivo que o jogo usa. x é o do jogo (número menos 1578); lado 1 = par (MASP), -1 = ímpar (parque); frente = distância da fachada ao eixo da avenida, em metros, pelos contornos do OpenStreetMap.",
+ "quadras": [
+  {
+   "x0": -320,
+   "x1": -287,
+   "lado": 1,
+   "tipo": "lobby",
+   "frente": 25,
+   "extras": [
+    "portico"
+   ],
+   "recuo_tem": [
+    "jardim",
+    "palmeiras"
+   ],
+   "corpos": [
+    {
+     "x0": -316,
+     "x1": -291,
+     "recuo": 9,
+     "prof": 30,
+     "alt": 77,
+     "andares": 22,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_preto",
+     "base": {
+      "tipo": "lobby",
+      "alt": 7
+     },
+     "medida": "altura estimada (o mapa só traz a base)"
+    }
+   ],
+   "nota": "torre de vidro escuro atrás de pórtico de concreto de 8 m, jardim; sem loja"
+  },
+  {
+   "x0": -287,
+   "x1": -244,
+   "lado": 1,
+   "tipo": "lobby",
+   "frente": 23,
+   "recuo_tem": [
+    "praca",
+    "palmeiras"
+   ],
+   "corpos": [
+    {
+     "x0": -285,
+     "x1": -267,
+     "recuo": 7,
+     "prof": 28,
+     "alt": 70,
+     "andares": 20,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "base": {
+      "tipo": "lobby",
+      "alt": 6
+     },
+     "medida": "altura estimada"
+    },
+    {
+     "x0": -263,
+     "x1": -246,
+     "recuo": 7,
+     "prof": 28,
+     "alt": 70,
+     "andares": 20,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "base": {
+      "tipo": "lobby",
+      "alt": 6
+     },
+     "medida": "altura estimada"
+    }
+   ],
+   "nota": "duas torres de vidro bronze, praça; sem loja"
+  },
+  {
+   "x0": -233,
+   "x1": -160,
+   "lado": 1,
+   "tipo": "lobby",
+   "frente": 22,
+   "corpos": [
+    {
+     "x0": -232,
+     "x1": -161,
+     "recuo": 1,
+     "prof": 40,
+     "alt": 44,
+     "andares": 10,
+     "forma": "caixa",
+     "janela": "cortina",
+     "cor": "vidro_preto",
+     "base": {
+      "tipo": "lobby",
+      "alt": 7,
+      "recuo": 3
+     },
+     "faixa": {
+      "alt": 7,
+      "esp": 1.4,
+      "cor": "terracota"
+     },
+     "medida": "altura estimada (o mapa traz de 3 a 14 m)"
+    }
+   ],
+   "nota": "caixa de vidro preto sobre faixa terracota a 7 m; uma agência de banco de 20 m; entrada com treliça de madeira"
+  },
+  {
+   "x0": -142,
+   "x1": -102,
+   "lado": 1,
+   "tipo": "classica",
+   "frente": 26,
+   "corpos": [
+    {
+     "x0": -141,
+     "x1": -103,
+     "prof": 34,
+     "alt": 63,
+     "andares": 18,
+     "forma": "torre",
+     "janela": "quadrada",
+     "cor": "granito_rosa",
+     "base": {
+      "tipo": "classica",
+      "alt": 8
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre de granito bege-rosado, base clássica de aberturas altas; sem loja"
+  },
+  {
+   "x0": -99,
+   "x1": -78,
+   "lado": 1,
+   "tipo": "lobby",
+   "frente": 20,
+   "nota": "prédio baixo de pedra bege com agência de banco e rampa de garagem"
+  },
+  {
+   "x0": 53,
+   "x1": 97,
+   "lado": 1,
+   "tipo": "tapume",
+   "frente": 23,
+   "nota": "esquina com quiosque antigo; prédio em obra com tapume azul"
+  },
+  {
+   "x0": 97,
+   "x1": 125,
+   "lado": 1,
+   "tipo": "classica",
+   "frente": 22,
+   "corpos": [
+    {
+     "x0": 99,
+     "x1": 119,
+     "recuo": 2,
+     "prof": 32,
+     "alt": 67,
+     "andares": 19,
+     "forma": "torre",
+     "janela": "quadrada",
+     "cor": "branco",
+     "base": {
+      "tipo": "classica",
+      "alt": 9
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre branca de janelas quadradas e torre creme sobre colunata (a creme ainda não entrou); sem loja"
+  },
+  {
+   "x0": 139,
+   "x1": 188,
+   "lado": 1,
+   "tipo": "classica",
+   "frente": 26,
+   "corpos": [
+    {
+     "x0": 139,
+     "x1": 188,
+     "prof": 30,
+     "alt": 14,
+     "andares": 4,
+     "forma": "caixa",
+     "janela": "pedra",
+     "cor": "granito_marrom",
+     "base": {
+      "tipo": "classica",
+      "alt": 5
+     },
+     "topo": "jardim",
+     "medida": "estimada pelo levantamento"
+    },
+    {
+     "x0": 141,
+     "x1": 162,
+     "recuo": 7,
+     "prof": 22,
+     "de": 14,
+     "alt": 66,
+     "andares": 19,
+     "forma": "torre",
+     "janela": "fita",
+     "cor": "granito_marrom",
+     "medida": "altura do OpenStreetMap; material da torre a conferir"
+    }
+   ],
+   "nota": "embasamento de granito marrom de 4 andares com jardim no topo, pilares de pedra, agência de banco"
+  },
+  {
+   "x0": 218,
+   "x1": 249,
+   "lado": 1,
+   "tipo": "pilotis",
+   "frente": 37,
+   "recuo_tem": [
+    "praca"
+   ],
+   "corpos": [
+    {
+     "x0": 219,
+     "x1": 248,
+     "prof": 30,
+     "alt": 82,
+     "andares": 21,
+     "forma": "torre",
+     "janela": "grelha",
+     "cor": "concreto_azul",
+     "base": {
+      "tipo": "pilotis",
+      "alt": 7.5
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre de vidro azul com grelha de concreto sobre pilotis de pé-direito duplo, praça"
+  },
+  {
+   "x0": 273,
+   "x1": 307,
+   "lado": 1,
+   "tipo": "lobby",
+   "frente": 34,
+   "recuo_tem": [
+    "palmeiras",
+    "cerca_viva"
+   ],
+   "corpos": [
+    {
+     "x0": 274,
+     "x1": 306,
+     "prof": 32,
+     "alt": 93,
+     "andares": 25,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_verde",
+     "base": {
+      "tipo": "lobby",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "cortina de vidro azul-esverdeado, palmeiras-imperiais e cerca viva"
+  },
+  {
+   "x0": -298,
+   "x1": -284,
+   "lado": -1,
+   "tipo": "cego",
+   "frente": 25,
+   "nota": "prédio baixo cego bege com portão de enrolar e tapume"
+  },
+  {
+   "x0": -282,
+   "x1": -245,
+   "lado": -1,
+   "tipo": "pilotis",
+   "frente": 23,
+   "nota": "FIESP: pirâmide de metal escuro perfurado, térreo aberto e recuado"
+  },
+  {
+   "x0": -245,
+   "x1": -204,
+   "lado": -1,
+   "tipo": "lobby",
+   "frente": 25,
+   "corpos": [
+    {
+     "x0": -244,
+     "x1": -206,
+     "prof": 13,
+     "alt": 6,
+     "andares": 1,
+     "forma": "caixa",
+     "janela": "fita",
+     "cor": "creme",
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": -240,
+     "x1": -212,
+     "recuo": 15,
+     "prof": 24,
+     "alt": 49,
+     "andares": 14,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "pavilhão baixo e torre de vidro marrom; quiosque de teto vermelho na calçada"
+  },
+  {
+   "x0": -174,
+   "x1": -140,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 27,
+   "extras": [
+    "telao",
+    "letreiro_topo"
+   ],
+   "nota": "loja preta de dois níveis com telão de LED; prédio preto com letreiro no topo"
+  },
+  {
+   "x0": -140,
+   "x1": -114,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 30,
+   "nota": "loja com o andar de cima inteiro como placa; agência de banco de fachada branca; papelaria"
+  },
+  {
+   "x0": -114,
+   "x1": -87,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 26,
+   "extras": [
+    "arcada"
+   ],
+   "nota": "arcada de quatro arcos de concreto creme, 6 m de altura e 6 m de vão, lojas de comida no fundo"
+  },
+  {
+   "x0": -88,
+   "x1": -60,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 25,
+   "extras": [
+    "marquise_marrom"
+   ],
+   "corpos": [
+    {
+     "x0": -87.5,
+     "x1": -60.5,
+     "prof": 28,
+     "alt": 15,
+     "andares": 3,
+     "forma": "caixa",
+     "janela": "fita",
+     "cor": "granito_marrom",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4,
+      "cor": "granito_marrom"
+     },
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": -85,
+     "x1": -63,
+     "recuo": 6,
+     "prof": 20,
+     "de": 15,
+     "alt": 62,
+     "andares": 14,
+     "forma": "torre",
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "medida": "altura estimada"
+    }
+   ],
+   "nota": "torre de vidro bronze sobre embasamento com marquise marrom a 6 m, 4 m de balanço"
+  },
+  {
+   "x0": 133,
+   "x1": 182,
+   "lado": -1,
+   "tipo": "departamento",
+   "frente": 22,
+   "marca": 12,
+   "extras": [
+    "marquise_marca"
+   ],
+   "corpos": [
+    {
+     "x0": 133.5,
+     "x1": 181.5,
+     "prof": 30,
+     "alt": 9.4,
+     "andares": 2,
+     "forma": "caixa",
+     "janela": "vitrine",
+     "cor": "creme",
+     "medida": "pelo levantamento (dois andares, cerca de 9 m)"
+    },
+    {
+     "x0": 150,
+     "x1": 180,
+     "recuo": 9,
+     "prof": 19,
+     "de": 9.4,
+     "alt": 85,
+     "andares": 25,
+     "forma": "torre",
+     "janela": "varanda",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "loja de departamento de moda em dois andares de vitrine, marquise contínua a 4,5 m com 1,2 m de espessura, nome nas duas pontas; torre residencial recuada em cima"
+  },
+  {
+   "x0": 191,
+   "x1": 223,
+   "lado": -1,
+   "tipo": "classica",
+   "frente": 22,
+   "corpos": [
+    {
+     "x0": 192,
+     "x1": 203,
+     "prof": 30,
+     "alt": 60,
+     "andares": 17,
+     "forma": "torre",
+     "janela": "quadrada",
+     "cor": "branco",
+     "base": {
+      "tipo": "classica",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 206,
+     "x1": 223,
+     "prof": 28,
+     "alt": 30,
+     "andares": 8,
+     "forma": "torre",
+     "janela": "quadrada",
+     "cor": "creme",
+     "base": {
+      "tipo": "classica",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre estreita clara e torre clássica bege"
+  },
+  {
+   "x0": 226,
+   "x1": 250,
+   "lado": -1,
+   "tipo": "casa",
+   "frente": 28.5,
+   "corpos": [],
+   "extras": [
+    "casarao"
+   ],
+   "recuo_tem": [
+    "jardim",
+    "gradil"
+   ],
+   "nota": "casarão eclético branco de 2 andares, isolado no lote: balaustrada, colunas na entrada, janelas altas, jardim com gradil. Medidas estimadas (contorno do mapa: 22 m de frente, 9 m de altura)"
+  },
+  {
+   "x0": 349,
+   "x1": 394.5,
+   "lado": 1,
+   "tipo": "lobby",
+   "frente": 24,
+   "recuo_tem": [
+    "palmeiras"
+   ],
+   "corpos": [
+    {
+     "x0": 355,
+     "x1": 372,
+     "recuo": 2,
+     "prof": 40,
+     "alt": 59,
+     "andares": 17,
+     "janela": "pedra",
+     "cor": "creme",
+     "base": {
+      "tipo": "lobby",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 375,
+     "x1": 393,
+     "recuo": 4,
+     "prof": 26,
+     "alt": 9,
+     "andares": 2,
+     "janela": "fita",
+     "cor": "branco",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre de concreto cinza com aletas verticais; pavilhão baixo de banco no recuo, com palmeiras"
+  },
+  {
+   "x0": 407,
+   "x1": 426,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 22.5,
+   "extras": [
+    "passarelas"
+   ],
+   "corpos": [
+    {
+     "x0": 408,
+     "x1": 424,
+     "prof": 27,
+     "alt": 69,
+     "andares": 20,
+     "janela": "grelha",
+     "cor": "creme",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.6
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre estreita de concreto, ligada à vizinha por passarelas"
+  },
+  {
+   "x0": 431,
+   "x1": 457,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 22.5,
+   "corpos": [
+    {
+     "x0": 432,
+     "x1": 456,
+     "prof": 30,
+     "alt": 69,
+     "andares": 20,
+     "janela": "grelha",
+     "cor": "creme",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.6
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "a outra torre do par; loja com toldo no térreo"
+  },
+  {
+   "x0": 460,
+   "x1": 479,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 22.5,
+   "corpos": [
+    {
+     "x0": 461,
+     "x1": 478.5,
+     "prof": 42,
+     "alt": 8,
+     "andares": 2,
+     "janela": "vitrine",
+     "cor": "branco",
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 462,
+     "x1": 476,
+     "recuo": 2,
+     "prof": 26,
+     "de": 8,
+     "alt": 69,
+     "andares": 18,
+     "janela": "varanda",
+     "cor": "branco",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "residencial branco com lojas embaixo"
+  },
+  {
+   "x0": 480,
+   "x1": 561,
+   "lado": 1,
+   "tipo": "departamento",
+   "frente": 21.6,
+   "extras": [
+    "casca"
+   ],
+   "corpos": [
+    {
+     "x0": 480.5,
+     "x1": 560,
+     "recuo": 1,
+     "prof": 44,
+     "alt": 11,
+     "andares": 3,
+     "janela": "fita",
+     "cor": "creme",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "andares do OpenStreetMap (4)"
+    },
+    {
+     "x0": 482,
+     "x1": 518,
+     "recuo": 9,
+     "prof": 36,
+     "de": 11,
+     "alt": 70,
+     "andares": 17,
+     "janela": "cortina",
+     "cor": "vidro_azul",
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 525,
+     "x1": 559,
+     "recuo": 9,
+     "prof": 30,
+     "de": 11,
+     "alt": 90,
+     "andares": 26,
+     "janela": "fita",
+     "cor": "concreto_azul",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "galeria: entrada sob uma casca curva de concreto aparente de uns 10 m; torre azul-escura atrás"
+  },
+  {
+   "x0": 580,
+   "x1": 610,
+   "lado": 1,
+   "tipo": "classica",
+   "frente": 22,
+   "corpos": [
+    {
+     "x0": 581,
+     "x1": 609,
+     "prof": 26,
+     "alt": 56,
+     "andares": 16,
+     "janela": "pedra",
+     "cor": "granito_rosa",
+     "base": {
+      "tipo": "classica",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre de granito rosado com nervuras verticais"
+  },
+  {
+   "x0": 612,
+   "x1": 629,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 22,
+   "corpos": [
+    {
+     "x0": 613.5,
+     "x1": 626,
+     "prof": 40,
+     "alt": 78,
+     "andares": 26,
+     "janela": "varanda",
+     "cor": "creme",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "residencial creme com varandas, lojas pequenas no térreo"
+  },
+  {
+   "x0": 630,
+   "x1": 647.5,
+   "lado": 1,
+   "tipo": "lobby",
+   "frente": 26.5,
+   "corpos": [
+    {
+     "x0": 631,
+     "x1": 647,
+     "prof": 38,
+     "alt": 76,
+     "andares": 22,
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "base": {
+      "tipo": "lobby",
+      "alt": 6
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre recuada, portaria de vidro"
+  },
+  {
+   "x0": 648,
+   "x1": 664,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 21.8,
+   "corpos": [
+    {
+     "x0": 648,
+     "x1": 663.5,
+     "prof": 40,
+     "alt": 11.5,
+     "andares": 3,
+     "janela": "fita",
+     "cor": "vidro_azul",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "prédio baixo espelhado e fileira de lojas de dois andares"
+  },
+  {
+   "x0": 665,
+   "x1": 687,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 21.8,
+   "corpos": [
+    {
+     "x0": 666,
+     "x1": 686,
+     "prof": 34,
+     "alt": 7,
+     "andares": 2,
+     "janela": "vitrine",
+     "cor": "granito_marrom",
+     "medida": "estimada (o mapa traz 3 m)"
+    }
+   ],
+   "nota": "galeria baixa junto da entrada do metrô"
+  },
+  {
+   "x0": 703.5,
+   "x1": 791,
+   "lado": 1,
+   "tipo": "departamento",
+   "frente": 27,
+   "extras": [
+    "marquise_branca"
+   ],
+   "recuo_tem": [
+    "praca"
+   ],
+   "corpos": [
+    {
+     "x0": 704,
+     "x1": 790,
+     "prof": 32,
+     "alt": 10,
+     "andares": 2,
+     "janela": "cega",
+     "cor": "branco",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.2
+     },
+     "medida": "pelo levantamento"
+    },
+    {
+     "x0": 716,
+     "x1": 780,
+     "recuo": 5,
+     "prof": 25,
+     "de": 10,
+     "alt": 58,
+     "andares": 14,
+     "janela": "cortina",
+     "cor": "vidro_azul",
+     "medida": "degraus estimados"
+    },
+    {
+     "x0": 728,
+     "x1": 770,
+     "recuo": 7,
+     "prof": 21,
+     "de": 58,
+     "alt": 98,
+     "andares": 12,
+     "janela": "cortina",
+     "cor": "vidro_azul",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre azul espelhada em degraus sobre embasamento branco comprido, marquise branca contínua"
+  },
+  {
+   "x0": 793,
+   "x1": 815.5,
+   "lado": 1,
+   "tipo": "classica",
+   "frente": 26,
+   "corpos": [
+    {
+     "x0": 794,
+     "x1": 815,
+     "prof": 48,
+     "alt": 19.5,
+     "andares": 5,
+     "janela": "quadrada",
+     "cor": "creme",
+     "base": {
+      "tipo": "classica",
+      "alt": 7
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "prédio de pedra com colunas clássicas"
+  },
+  {
+   "x0": 833.5,
+   "x1": 847,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 22,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 834,
+     "x1": 846.6,
+     "prof": 28,
+     "alt": 57,
+     "andares": 18,
+     "janela": "quadrada",
+     "cor": "creme",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 847,
+   "x1": 863,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 21.6,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 847.2,
+     "x1": 862,
+     "prof": 36,
+     "alt": 45,
+     "andares": 13,
+     "janela": "grelha",
+     "cor": "branco",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 864,
+   "x1": 884,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 21.6,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 864.5,
+     "x1": 873,
+     "prof": 40,
+     "alt": 6,
+     "andares": 1,
+     "janela": "vitrine",
+     "cor": "creme",
+     "medida": "estimada (o mapa traz 3 m)"
+    },
+    {
+     "x0": 873.5,
+     "x1": 882.5,
+     "prof": 32,
+     "alt": 62,
+     "andares": 20,
+     "janela": "varanda",
+     "cor": "branco",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 884.5,
+   "x1": 913,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 22.5,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 885,
+     "x1": 912.6,
+     "prof": 18,
+     "alt": 52,
+     "andares": 16,
+     "janela": "varanda",
+     "cor": "creme",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 913,
+   "x1": 938,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 23,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 913.4,
+     "x1": 936,
+     "prof": 18,
+     "alt": 52,
+     "andares": 16,
+     "janela": "varanda",
+     "cor": "terracota",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 976,
+   "x1": 1040,
+   "lado": 1,
+   "tipo": "lojas",
+   "frente": 23,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 978,
+     "x1": 1038,
+     "prof": 26,
+     "alt": 45,
+     "andares": 14,
+     "janela": "grelha",
+     "cor": "creme",
+     "base": {
+      "tipo": "lojas",
+      "alt": 6
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 336,
+   "x1": 359,
+   "lado": -1,
+   "tipo": "casa",
+   "frente": 28,
+   "corpos": [],
+   "extras": [
+    "casarao"
+   ],
+   "casa_cor": "ocre",
+   "torreao": true,
+   "recuo_tem": [
+    "jardim",
+    "gradil"
+   ],
+   "nota": "casarão histórico ocre e rosa, dois andares com torreão, em jardim murado"
+  },
+  {
+   "x0": 360,
+   "x1": 379.5,
+   "lado": -1,
+   "tipo": "lobby",
+   "frente": 32,
+   "provisorio": true,
+   "recuo_tem": [
+    "praca"
+   ],
+   "corpos": [
+    {
+     "x0": 361,
+     "x1": 379,
+     "prof": 34,
+     "alt": 42,
+     "andares": 12,
+     "janela": "cortina",
+     "cor": "vidro_preto",
+     "base": {
+      "tipo": "lobby",
+      "alt": 7
+     },
+     "medida": "altura estimada"
+    }
+   ],
+   "nota": "prédio preto; a base inclinada e as bandeiras ainda não entraram"
+  },
+  {
+   "x0": 380,
+   "x1": 398,
+   "lado": -1,
+   "tipo": "lobby",
+   "frente": 27,
+   "corpos": [
+    {
+     "x0": 380.5,
+     "x1": 397.5,
+     "prof": 28,
+     "alt": 7.8,
+     "andares": 2,
+     "janela": "quadrada",
+     "cor": "creme",
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 386,
+     "x1": 397,
+     "recuo": 6,
+     "prof": 20,
+     "de": 7.8,
+     "alt": 39,
+     "andares": 10,
+     "janela": "quadrada",
+     "cor": "creme",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "prédio com gradil preto sob figueiras"
+  },
+  {
+   "x0": 399,
+   "x1": 427,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 24.6,
+   "corpos": [
+    {
+     "x0": 399.5,
+     "x1": 426,
+     "prof": 36,
+     "alt": 9.7,
+     "andares": 2,
+     "janela": "vitrine",
+     "cor": "branco",
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 406,
+     "x1": 425.5,
+     "recuo": 2,
+     "prof": 30,
+     "de": 9.7,
+     "alt": 78,
+     "andares": 22,
+     "janela": "varanda",
+     "cor": "branco",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "residencial sobre lojas de dois andares"
+  },
+  {
+   "x0": 440.5,
+   "x1": 564,
+   "lado": -1,
+   "tipo": "departamento",
+   "frente": 24,
+   "extras": [
+    "galeria_aberta"
+   ],
+   "corpos": [
+    {
+     "x0": 441,
+     "x1": 563.5,
+     "prof": 62,
+     "alt": 16,
+     "andares": 4,
+     "janela": "brise",
+     "cor": "concreto",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.6
+     },
+     "topo": "jardim",
+     "medida": "três níveis pelo levantamento; altura estimada"
+    },
+    {
+     "x0": 452,
+     "x1": 553,
+     "recuo": 36,
+     "prof": 20,
+     "de": 16,
+     "alt": 88,
+     "andares": 21,
+     "janela": "brise",
+     "cor": "concreto",
+     "medida": "andares do OpenStreetMap (25)"
+    }
+   ],
+   "nota": "conjunto comercial de quadra inteira: embasamento coberto por brises horizontais de concreto, lâmina alta atrás, galeria aberta no térreo"
+  },
+  {
+   "x0": 579,
+   "x1": 609.5,
+   "lado": -1,
+   "tipo": "lobby",
+   "frente": 26.8,
+   "extras": [
+    "diagonais"
+   ],
+   "recuo_tem": [
+    "praca"
+   ],
+   "corpos": [
+    {
+     "x0": 580,
+     "x1": 608,
+     "prof": 34,
+     "alt": 79,
+     "andares": 22,
+     "janela": "cortina",
+     "cor": "vidro_bronze",
+     "base": {
+      "tipo": "lobby",
+      "alt": 11
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre de vidro bronze com base de estrutura em diagonal"
+  },
+  {
+   "x0": 611,
+   "x1": 642,
+   "lado": -1,
+   "tipo": "classica",
+   "frente": 27,
+   "corpos": [
+    {
+     "x0": 613,
+     "x1": 639,
+     "prof": 38,
+     "alt": 80,
+     "andares": 23,
+     "janela": "pedra",
+     "cor": "creme",
+     "base": {
+      "tipo": "classica",
+      "alt": 9
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre bege alta de pilares verticais, entrada em arco"
+  },
+  {
+   "x0": 643,
+   "x1": 687.5,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 26.6,
+   "corpos": [
+    {
+     "x0": 645,
+     "x1": 687,
+     "prof": 34,
+     "alt": 8.5,
+     "andares": 2,
+     "janela": "vitrine",
+     "cor": "branco",
+     "medida": "pelo levantamento"
+    },
+    {
+     "x0": 648,
+     "x1": 687,
+     "recuo": 2,
+     "prof": 22,
+     "de": 8.5,
+     "alt": 62,
+     "andares": 17,
+     "janela": "varanda",
+     "cor": "branco",
+     "medida": "andares do OpenStreetMap (19)"
+    }
+   ],
+   "nota": "residencial em lâmina sobre lojas"
+  },
+  {
+   "x0": 703,
+   "x1": 724,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 26.6,
+   "corpos": [
+    {
+     "x0": 704,
+     "x1": 723.5,
+     "prof": 28,
+     "alt": 9.4,
+     "andares": 2,
+     "janela": "fita",
+     "cor": "branco",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.2
+     },
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 707,
+     "x1": 722,
+     "recuo": 5,
+     "prof": 22,
+     "de": 9.4,
+     "alt": 28,
+     "andares": 6,
+     "janela": "quadrada",
+     "cor": "branco",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "prédio comercial branco"
+  },
+  {
+   "x0": 724.5,
+   "x1": 741.5,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 26.6,
+   "corpos": [
+    {
+     "x0": 725,
+     "x1": 741,
+     "prof": 42,
+     "alt": 7.7,
+     "andares": 2,
+     "janela": "vitrine",
+     "cor": "branco",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "comercial branco de dois andares"
+  },
+  {
+   "x0": 742,
+   "x1": 775,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 27,
+   "extras": [
+    "marquise_curva"
+   ],
+   "corpos": [
+    {
+     "x0": 742.5,
+     "x1": 774,
+     "prof": 46,
+     "alt": 6,
+     "andares": 1,
+     "janela": "vitrine",
+     "cor": "branco",
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 743,
+     "x1": 770,
+     "recuo": 5,
+     "prof": 30,
+     "de": 6,
+     "alt": 62,
+     "andares": 16,
+     "janela": "cortina",
+     "cor": "vidro_preto",
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre escura; pavilhão baixo branco com marquise curva vermelha"
+  },
+  {
+   "x0": 776,
+   "x1": 792,
+   "lado": -1,
+   "tipo": "lobby",
+   "frente": 34,
+   "recuo_tem": [
+    "praca"
+   ],
+   "corpos": [
+    {
+     "x0": 777,
+     "x1": 791,
+     "prof": 40,
+     "alt": 50,
+     "andares": 14,
+     "janela": "cortina",
+     "cor": "metal_escuro",
+     "base": {
+      "tipo": "lobby",
+      "alt": 6
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ],
+   "nota": "torre escura recuada"
+  },
+  {
+   "x0": 794,
+   "x1": 816.5,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 28.5,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 795,
+     "x1": 816,
+     "prof": 50,
+     "alt": 6.8,
+     "andares": 1,
+     "janela": "vitrine",
+     "cor": "creme",
+     "medida": "altura do OpenStreetMap"
+    },
+    {
+     "x0": 797,
+     "x1": 814,
+     "recuo": 11,
+     "prof": 24,
+     "de": 6.8,
+     "alt": 75,
+     "andares": 21,
+     "janela": "fita",
+     "cor": "granito_marrom",
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 834,
+   "x1": 853,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 26.6,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 836,
+     "x1": 852.5,
+     "prof": 27,
+     "alt": 58,
+     "andares": 19,
+     "janela": "varanda",
+     "cor": "creme",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 853,
+   "x1": 862.5,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 30,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 853.2,
+     "x1": 862,
+     "prof": 16,
+     "alt": 7,
+     "andares": 2,
+     "janela": "vitrine",
+     "cor": "terracota",
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 863,
+   "x1": 895,
+   "lado": -1,
+   "tipo": "lobby",
+   "frente": 31,
+   "provisorio": true,
+   "recuo_tem": [
+    "jardim"
+   ],
+   "corpos": [
+    {
+     "x0": 864,
+     "x1": 894,
+     "prof": 23,
+     "alt": 55,
+     "andares": 16,
+     "janela": "fita",
+     "cor": "creme",
+     "base": {
+      "tipo": "lobby",
+      "alt": 6
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 896,
+   "x1": 941,
+   "lado": -1,
+   "tipo": "lobby",
+   "frente": 40,
+   "provisorio": true,
+   "recuo_tem": [
+    "praca",
+    "palmeiras"
+   ],
+   "corpos": [
+    {
+     "x0": 905,
+     "x1": 940,
+     "recuo": 6,
+     "prof": 27,
+     "alt": 40,
+     "andares": 11,
+     "janela": "grelha",
+     "cor": "concreto_azul",
+     "base": {
+      "tipo": "lobby",
+      "alt": 6
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "x0": 977,
+   "x1": 1006,
+   "lado": -1,
+   "tipo": "lojas",
+   "frente": 29,
+   "provisorio": true,
+   "corpos": [
+    {
+     "x0": 978,
+     "x1": 1005,
+     "prof": 22,
+     "alt": 30,
+     "andares": 9,
+     "janela": "quadrada",
+     "cor": "branco",
+     "base": {
+      "tipo": "lojas",
+      "alt": 5.4
+     },
+     "medida": "altura do OpenStreetMap"
+    }
+   ]
+  }
+ ]
+}

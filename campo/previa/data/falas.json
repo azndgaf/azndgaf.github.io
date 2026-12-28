@@ -1,0 +1,1418 @@
+{
+ "comentario": "Falas originais do projeto. Meta do recado AC: 110 falas curtas e 40 conversas completas. Hoje: 31 falas curtas e 12 conversas. Reticências são a pausa de quem ouve o outro lado; marcações entre colchetes são instruções de emoção para o modelo de voz e não são lidas. Nenhuma fala cita pessoa, clube ou marca real.",
+ "vozes_por_fala": 2,
+ "falas": [
+  {
+   "id": "tel_chegando",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Alô? Oi, tô chegando, tô aqui na Paulista já... não, o metrô tava parado... cinco minutinhos."
+  },
+  {
+   "id": "tel_mae_almoco",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Mãe, eu já almocei... já, mãe... arroz, feijão e bife... tá bom, eu levo o casaco."
+  },
+  {
+   "id": "tel_reuniao",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Não, a reunião é às três... três, não duas... então remarca, ué."
+  },
+  {
+   "id": "tel_museu",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Cê tá onde?... Em frente ao museu?... Eu também tô em frente ao museu!... De que lado?"
+  },
+  {
+   "id": "tel_boleto",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "O boleto vence hoje, cara... hoje... eu sei que é sexta."
+  },
+  {
+   "id": "tel_motoboy",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "O motoboy disse que já saiu... faz quarenta minutos que ele já saiu."
+  },
+  {
+   "id": "tel_pao",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Amor, quer que eu leve pão?... Francês ou de forma?... Os dois não, né."
+  },
+  {
+   "id": "tel_pix",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Passa o Pix que eu te mando agora... não, a chave é o celular."
+  },
+  {
+   "id": "tel_jogo",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Meu, cê viu o jogo ontem?... Que gol perdido foi aquele... não dá."
+  },
+  {
+   "id": "tel_internet",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Fala pro chefe que caiu a internet... caiu aqui também... pois é, coincidência."
+  },
+  {
+   "id": "tel_estacao",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Eu falei pra descer na Trianon, não na Consolação... agora anda, ué."
+  },
+  {
+   "id": "tel_vo",
+   "tipo": "telefone",
+   "contexto": [],
+   "texto": "Vó, aperta o botão verde... o verde, vó... isso, agora eu tô te vendo."
+  },
+  {
+   "id": "tel_chuva",
+   "tipo": "telefone",
+   "contexto": [
+    "chuva"
+   ],
+   "texto": "Não vou conseguir, tá um dilúvio... tô debaixo da marquise esperando passar."
+  },
+  {
+   "id": "tel_calor",
+   "tipo": "telefone",
+   "contexto": [
+    "calor"
+   ],
+   "texto": "Trinta graus e eu de blusa de frio, saí de casa era inverno."
+  },
+  {
+   "id": "dup_almoco",
+   "tipo": "dupla",
+   "contexto": [
+    "almoco"
+   ],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Vamo almoçar onde?"
+    },
+    {
+     "quem": "B",
+     "texto": "No quilo de sempre."
+    },
+    {
+     "quem": "A",
+     "texto": "De novo?"
+    },
+    {
+     "quem": "B",
+     "texto": "É bom e é perto."
+    }
+   ]
+  },
+  {
+   "id": "dup_fila",
+   "tipo": "dupla",
+   "contexto": [],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Essa fila é pra quê?"
+    },
+    {
+     "quem": "B",
+     "texto": "Não sei, mas se tem fila deve ser bom."
+    }
+   ]
+  },
+  {
+   "id": "dup_guarda_chuva",
+   "tipo": "dupla",
+   "contexto": [
+    "chuva"
+   ],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Cê trouxe guarda-chuva?"
+    },
+    {
+     "quem": "B",
+     "texto": "Trouxe. Tá em casa."
+    }
+   ]
+  },
+  {
+   "id": "dup_bike",
+   "tipo": "dupla",
+   "contexto": [],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Domingo fecha a avenida, vamo de bike?"
+    },
+    {
+     "quem": "B",
+     "texto": "Se não chover. Vai chover."
+    }
+   ]
+  },
+  {
+   "id": "dup_cafe",
+   "tipo": "dupla",
+   "contexto": [],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "Quanto tá o café ali?"
+    },
+    {
+     "quem": "B",
+     "texto": "Mais caro que o almoço."
+    }
+   ]
+  },
+  {
+   "id": "dup_onibus",
+   "tipo": "dupla",
+   "contexto": [
+    "ponto_onibus"
+   ],
+   "partes": [
+    {
+     "quem": "A",
+     "texto": "O ônibus passou?"
+    },
+    {
+     "quem": "B",
+     "texto": "Passaram três. Nenhum era o nosso."
+    }
+   ]
+  },
+  {
+   "id": "amb_agua",
+   "tipo": "ambulante",
+   "contexto": [],
+   "texto": "Olha a água, água gelada!"
+  },
+  {
+   "id": "amb_chuva",
+   "tipo": "ambulante",
+   "contexto": [
+    "chuva"
+   ],
+   "texto": "Guarda-chuva, capa de chuva, olha a chuva aí!"
+  },
+  {
+   "id": "amb_milho",
+   "tipo": "ambulante",
+   "contexto": [],
+   "texto": "Milho verde, pamonha, tá quentinho!"
+  },
+  {
+   "id": "amb_capinha",
+   "tipo": "ambulante",
+   "contexto": [],
+   "texto": "Capinha, película, carregador!"
+  },
+  {
+   "id": "ent_endereco",
+   "tipo": "entregador",
+   "contexto": [],
+   "texto": "Paulista mil quatrocentos e noventa e nove... é do outro lado, claro."
+  },
+  {
+   "id": "tur_museu",
+   "tipo": "turista",
+   "contexto": [],
+   "texto": "Com licença, o museu é esse prédio vermelho?"
+  },
+  {
+   "id": "esb_reclama",
+   "tipo": "esbarrao",
+   "contexto": [],
+   "texto": "Ô, olha por onde anda!"
+  },
+  {
+   "id": "esb_desculpa",
+   "tipo": "esbarrao",
+   "contexto": [],
+   "texto": "Opa, foi mal."
+  },
+  {
+   "id": "rua_trocado",
+   "tipo": "pedido",
+   "contexto": [],
+   "texto": "Moço, tem um trocado pra um café?"
+  },
+  {
+   "id": "rua_bencao",
+   "tipo": "pedido",
+   "contexto": [],
+   "texto": "Deus abençoe, bom dia."
+  },
+  {
+   "id": "roubo_vitima",
+   "tipo": "roubo",
+   "contexto": [],
+   "texto": "Ei, meu celular! Pega ladrão!"
+  },
+  {
+   "id": "resp_conversar_00",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Opa, tudo certo? Tô meio na correria, mas fala."
+  },
+  {
+   "id": "resp_conversar_01",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Bom dia! Tá procurando algum lugar?"
+  },
+  {
+   "id": "resp_conversar_02",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "O museu? É ali na frente, o prédio suspenso de vão livre. Não tem erro."
+  },
+  {
+   "id": "resp_conversar_03",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "O metrô mais perto fica a uns dois quarteirões, seguindo reto."
+  },
+  {
+   "id": "resp_conversar_04",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Rapaz, hoje o trânsito tá de matar. Vim a pé e cheguei antes do ônibus."
+  },
+  {
+   "id": "resp_conversar_05",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Tá calor, né? E dizem que à tarde cai aquela chuva."
+  },
+  {
+   "id": "resp_conversar_06",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Desculpa, tô atrasada pra reunião. Mas boa sorte aí!"
+  },
+  {
+   "id": "resp_conversar_07",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Você não é daqui, né? Dá pra ver pelo jeito de olhar pros prédios."
+  },
+  {
+   "id": "resp_conversar_08",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "O parque é do outro lado da avenida. Bom pra dar uma respirada."
+  },
+  {
+   "id": "resp_conversar_09",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Olha, eu trabalho aqui há dez anos e ainda me perco nas galerias."
+  },
+  {
+   "id": "resp_conversar_10",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Se quiser um café bom, tem um na esquina que não decepciona."
+  },
+  {
+   "id": "resp_conversar_11",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Tô esperando um amigo que nunca chega na hora. Clássico."
+  },
+  {
+   "id": "resp_conversar_12",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Hoje é dia de pagamento, a avenida fica assim, cheia."
+  },
+  {
+   "id": "resp_conversar_13",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Cuidado com o celular na mão, viu? Guarda no bolso da frente."
+  },
+  {
+   "id": "resp_conversar_14",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Adoro essa avenida no fim da tarde, quando as luzes acendem."
+  },
+  {
+   "id": "resp_conversar_15",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Não sei te informar, não. Pergunta pro pessoal da banca, eles sabem tudo."
+  },
+  {
+   "id": "resp_conversar_16",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Que horas são? Perdi a noção, saí correndo de casa."
+  },
+  {
+   "id": "resp_conversar_17",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Se for pegar ônibus, o ponto é logo ali, depois do semáforo."
+  },
+  {
+   "id": "resp_conversar_18",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Aos domingos fecham pra carro e vira uma festa. Vale a pena vir."
+  },
+  {
+   "id": "resp_conversar_19",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Tô indo almoçar. A fila do quilo já deve estar dobrando a esquina."
+  },
+  {
+   "id": "resp_conversar_20",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Bonito dia pra andar, né? Pena que eu tô indo é pro escritório."
+  },
+  {
+   "id": "resp_conversar_21",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Ô, licença, mas você deixou o cadarço desamarrado."
+  },
+  {
+   "id": "resp_conversar_22",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Trabalho naquele prédio de vidro ali. Vista linda, ar-condicionado gelado demais."
+  },
+  {
+   "id": "resp_conversar_23",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Vim resolver um documento e já tô na terceira fila do dia."
+  },
+  {
+   "id": "resp_conversar_24",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Se chover, corre pra debaixo da marquise. Aqui molha em dois minutos."
+  },
+  {
+   "id": "resp_conversar_25",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Opa! Achei que era um conhecido. Mas tudo bem, prazer."
+  },
+  {
+   "id": "resp_conversar_26",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Essa hora o melhor é ir andando mesmo. De carro você não sai do lugar."
+  },
+  {
+   "id": "resp_conversar_27",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Tem um músico tocando lá na frente que é bom demais. Passa lá."
+  },
+  {
+   "id": "resp_conversar_28",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Fala rápido que o meu horário de almoço tá acabando."
+  },
+  {
+   "id": "resp_conversar_29",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Valeu por perguntar, tô bem sim. Bom trabalho pra você!"
+  },
+  {
+   "id": "resp_conversar_30",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Eu, hein, que susto. Achei que ia pedir pra eu assinar alguma coisa."
+  },
+  {
+   "id": "resp_conversar_31",
+   "tipo": "resposta_conversar",
+   "contexto": [],
+   "texto": "Segue reto, passa duas transversais e você já vê. É pertinho."
+  },
+  {
+   "id": "resp_insultar_00",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Eu, hein! Te fiz alguma coisa?"
+  },
+  {
+   "id": "resp_insultar_01",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Que falta de educação. Vai procurar o que fazer."
+  },
+  {
+   "id": "resp_insultar_02",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tá maluco? Nem te conheço."
+  },
+  {
+   "id": "resp_insultar_03",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Olha o respeito, rapaz. Tem gente trabalhando aqui."
+  },
+  {
+   "id": "resp_insultar_04",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Acordou com o pé esquerdo, foi? Desconta em outro."
+  },
+  {
+   "id": "resp_insultar_05",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Sai pra lá. Não tô com paciência hoje."
+  },
+  {
+   "id": "resp_insultar_06",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Fala isso de novo, fala. Quero ver."
+  },
+  {
+   "id": "resp_insultar_07",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tá nervosinho? Toma uma água e senta."
+  },
+  {
+   "id": "resp_insultar_08",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Meu filho, eu tenho idade pra ser sua mãe. Respeita."
+  },
+  {
+   "id": "resp_insultar_09",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Deve estar me confundindo com alguém. Segue teu rumo."
+  },
+  {
+   "id": "resp_insultar_10",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Nossa, que pessoa agradável. Parabéns pela criação."
+  },
+  {
+   "id": "resp_insultar_11",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Ih, mais um. Essa avenida tá cada dia pior."
+  },
+  {
+   "id": "resp_insultar_12",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Vou fingir que não ouvi, pro seu bem."
+  },
+  {
+   "id": "resp_insultar_13",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Você fala assim com todo mundo ou hoje eu fui sorteado?"
+  },
+  {
+   "id": "resp_insultar_14",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Cresce e aparece. Tenho mais o que fazer."
+  },
+  {
+   "id": "resp_insultar_15",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Grita mais alto que eu não escutei direito."
+  },
+  {
+   "id": "resp_insultar_16",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Qual é o seu problema? Sério, qual é?"
+  },
+  {
+   "id": "resp_insultar_17",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tá querendo arrumar confusão, é? Aqui não."
+  },
+  {
+   "id": "resp_insultar_18",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Educação mandou lembrança. Passar bem."
+  },
+  {
+   "id": "resp_insultar_19",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Olha, eu não vou descer no seu nível. Tchau."
+  },
+  {
+   "id": "resp_insultar_20",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Repete na minha cara, vai. Com calma."
+  },
+  {
+   "id": "resp_insultar_21",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Que papelão, hein. No meio da rua."
+  },
+  {
+   "id": "resp_insultar_22",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Vai catar coquinho, vai."
+  },
+  {
+   "id": "resp_insultar_23",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Não tenho tempo pra gente mal-educada."
+  },
+  {
+   "id": "resp_insultar_24",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "É cada uma que me aparece. Deus me livre."
+  },
+  {
+   "id": "resp_insultar_25",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tá de brincadeira comigo? Hoje não."
+  },
+  {
+   "id": "resp_insultar_26",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Ô, baixa a bola. Ninguém te deve nada."
+  },
+  {
+   "id": "resp_insultar_27",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Se eu fosse você, pedia desculpa e ia embora."
+  },
+  {
+   "id": "resp_insultar_28",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Engraçadinho. Quer que eu chame o segurança?"
+  },
+  {
+   "id": "resp_insultar_29",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Fala com a minha mão. Fui."
+  },
+  {
+   "id": "resp_insultar_30",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Você deve ser muito feliz em casa, pra tratar os outros assim."
+  },
+  {
+   "id": "resp_insultar_31",
+   "tipo": "resposta_insultar",
+   "contexto": [],
+   "texto": "Tô gravando, tá? Continua que eu quero ver."
+  }
+ ],
+ "conversas": [
+  {
+   "id": "colegas_reuniao",
+   "titulo": "Dois colegas, reunião de sexta",
+   "contexto": [
+    "trabalho"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Mano, cê viu o e-mail do chefe?"
+    ],
+    [
+     1,
+     "Vi não. Que que foi?"
+    ],
+    [
+     0,
+     "Reunião sexta. Cinco da tarde."
+    ],
+    [
+     1,
+     "[incrédulo] Sexta? Cinco? Ah, não, meu."
+    ],
+    [
+     0,
+     "Pois é. E é presencial, tá?"
+    ],
+    [
+     1,
+     "[suspira] Eu vou ficar doente sexta."
+    ],
+    [
+     0,
+     "[ri] Cê ficou doente na última, lembra?"
+    ],
+    [
+     1,
+     "Então, tipo... eu tenho a saúde frágil, né."
+    ],
+    [
+     0,
+     "Frágil. Sei. Bora almoçar que eu tô morrendo de fome."
+    ],
+    [
+     1,
+     "Bora. Mas hoje é por quilo, que o mês tá longo."
+    ]
+   ]
+  },
+  {
+   "id": "amigas_audio",
+   "titulo": "Duas amigas, o áudio de quatro minutos",
+   "contexto": [
+    "namoro"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "f",
+     "idade": "adulto"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Aí ele falou que ia ligar."
+    ],
+    [
+     1,
+     "E ligou?"
+    ],
+    [
+     0,
+     "Mandou áudio. De quatro minutos."
+    ],
+    [
+     1,
+     "[espantada] Nossa. Cê ouviu?"
+    ],
+    [
+     0,
+     "No dobro da velocidade, né."
+    ],
+    [
+     1,
+     "[ri] E aí, falou o quê?"
+    ],
+    [
+     0,
+     "Então... nada. Quatro minutos de \"é que assim, sabe, tipo\"."
+    ],
+    [
+     1,
+     "Ai, amiga. Bloqueia."
+    ],
+    [
+     0,
+     "[hesitante] É... mas ele é legal, vai."
+    ],
+    [
+     1,
+     "[suspira] Tá. Então responde com um áudio de cinco."
+    ]
+   ]
+  },
+  {
+   "id": "casal_mapa",
+   "titulo": "Casal perdido com o mapa",
+   "contexto": [
+    "turista",
+    "passeio"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "adulto"
+    },
+    {
+     "sexo": "f",
+     "idade": "adulto"
+    }
+   ],
+   "falas": [
+    [
+     1,
+     "É pra lá ou pra cá?"
+    ],
+    [
+     0,
+     "O mapa fala que é pra lá."
+    ],
+    [
+     1,
+     "O mapa falou isso faz vinte minutos."
+    ],
+    [
+     0,
+     "[irritado] Então pergunta pra alguém."
+    ],
+    [
+     1,
+     "Pergunta você."
+    ],
+    [
+     0,
+     "Eu não. Eu tenho o mapa."
+    ],
+    [
+     1,
+     "[ri] O mapa que tá de cabeça pra baixo?"
+    ],
+    [
+     0,
+     "[pausa] ...Tá de cabeça pra baixo."
+    ],
+    [
+     1,
+     "Ó, o museu é aquele vermelhão ali. Dá pra ver daqui."
+    ],
+    [
+     0,
+     "Eu sabia. Eu só tava conferindo."
+    ]
+   ]
+  },
+  {
+   "id": "lanche_completo",
+   "titulo": "No carrinho de lanche",
+   "contexto": [
+    "comida",
+    "almoco"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto",
+     "sotaque": "nordestino"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Me vê um completo."
+    ],
+    [
+     1,
+     "Com tudo?"
+    ],
+    [
+     0,
+     "Com tudo. Sem ervilha."
+    ],
+    [
+     1,
+     "[ri] Então não é com tudo, né, chefe."
+    ],
+    [
+     0,
+     "Tá, com quase tudo. E sem milho também."
+    ],
+    [
+     1,
+     "Sem ervilha, sem milho... purê pode?"
+    ],
+    [
+     0,
+     "Purê pode. Capricha no purê."
+    ],
+    [
+     1,
+     "Ó, aqui o purê é à vontade, só não pode levar o pote."
+    ],
+    [
+     0,
+     "[ri] Quanto que é?"
+    ],
+    [
+     1,
+     "Doze. E o refri sai por mais cinco, geladinho."
+    ],
+    [
+     0,
+     "Fecha. Me vê os dois."
+    ]
+   ]
+  },
+  {
+   "id": "onibus_nao_vem",
+   "titulo": "O ônibus que não vem",
+   "contexto": [
+    "onibus",
+    "ponto"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "adulto"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto",
+     "sotaque": "mineiro"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Faz tempo que o senhor tá esperando?"
+    ],
+    [
+     1,
+     "Uai, uns vinte minutos já."
+    ],
+    [
+     0,
+     "Nossa. E o aplicativo fala que chega em dois."
+    ],
+    [
+     1,
+     "Ele fala em dois desde que eu cheguei, sô."
+    ],
+    [
+     0,
+     "[ri] Dois minutos de aplicativo é outra coisa, né."
+    ],
+    [
+     1,
+     "É igual \"tô chegando\" de parente."
+    ],
+    [
+     0,
+     "[suspira] Eu vou perder a consulta."
+    ],
+    [
+     1,
+     "Ó lá, ó lá, tá vindo um!"
+    ],
+    [
+     0,
+     "[pausa] ...É o outro."
+    ],
+    [
+     1,
+     "É sempre o outro."
+    ]
+   ]
+  },
+  {
+   "id": "preco_cafe",
+   "titulo": "Duas amigas e o preço do café",
+   "contexto": [
+    "preco",
+    "comida"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "f",
+     "idade": "jovem",
+     "sotaque": "interior"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Dezoito reais num café."
+    ],
+    [
+     1,
+     "Dezoito? Com o quê dentro?"
+    ],
+    [
+     0,
+     "Com espuma. E um desenhinho de folha."
+    ],
+    [
+     1,
+     "[ri] Lá em casa com dezoito cê toma café o mês inteiro."
+    ],
+    [
+     0,
+     "Mas não tem o desenhinho."
+    ],
+    [
+     1,
+     "Minha vó faz desenho com a colher, se pedir."
+    ],
+    [
+     0,
+     "[ri] Tá, mas o lugar é bonito, vai."
+    ],
+    [
+     1,
+     "É bonito. Cê pagou dezoito pra sentar num caixote."
+    ],
+    [
+     0,
+     "É estilo industrial."
+    ],
+    [
+     1,
+     "Na minha terra isso chama depósito."
+    ]
+   ]
+  },
+  {
+   "id": "futebol_segunda",
+   "titulo": "Segunda-feira depois do jogo",
+   "contexto": [
+    "futebol",
+    "trabalho"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "jovem",
+     "sotaque": "carioca"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "E aí, viu o jogo ontem?"
+    ],
+    [
+     1,
+     "Não quero falar sobre isso."
+    ],
+    [
+     0,
+     "[ri] Três a zero, cara."
+    ],
+    [
+     1,
+     "Eu falei que não quero falar."
+    ],
+    [
+     0,
+     "O goleiro de vocês saiu pra tomar um café no segundo gol."
+    ],
+    [
+     1,
+     "[suspira] O juiz tava comprado."
+    ],
+    [
+     0,
+     "Em todos os três?"
+    ],
+    [
+     1,
+     "Em todos os três. E no gramado também."
+    ],
+    [
+     0,
+     "[ri] Semana que vem melhora."
+    ],
+    [
+     1,
+     "Semana que vem eu não vou nem ligar a televisão."
+    ],
+    [
+     0,
+     "Vai sim."
+    ],
+    [
+     1,
+     "[pausa] ...Vou."
+    ]
+   ]
+  },
+  {
+   "id": "mae_domingo",
+   "titulo": "Mãe e filho, almoço de domingo",
+   "contexto": [
+    "familia"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "adulto"
+    },
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Cê vem domingo?"
+    ],
+    [
+     1,
+     "Vou, mãe."
+    ],
+    [
+     0,
+     "Vem que horas?"
+    ],
+    [
+     1,
+     "Meio-dia, uma hora."
+    ],
+    [
+     0,
+     "Meio-dia ou uma hora? Porque a lasanha não espera."
+    ],
+    [
+     1,
+     "[ri] Meio-dia, mãe."
+    ],
+    [
+     0,
+     "E vê se traz aquela menina."
+    ],
+    [
+     1,
+     "Que menina?"
+    ],
+    [
+     0,
+     "A que cê fala que é só amiga."
+    ],
+    [
+     1,
+     "[sem graça] Mãe... é só amiga."
+    ],
+    [
+     0,
+     "Então traz a amiga. Eu faço mais lasanha."
+    ],
+    [
+     1,
+     "[suspira] Tá bom. Meio-dia."
+    ]
+   ]
+  },
+  {
+   "id": "entrega_portaria",
+   "titulo": "Entregador e porteiro",
+   "contexto": [
+    "entrega",
+    "trabalho"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "adulto",
+     "sotaque": "nordestino"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Boa tarde, entrega pro oitavo andar."
+    ],
+    [
+     1,
+     "Qual o nome?"
+    ],
+    [
+     0,
+     "Aqui tá escrito... \"Ju\"."
+    ],
+    [
+     1,
+     "Ju de quê, meu filho? Aqui tem quatro Ju."
+    ],
+    [
+     0,
+     "[ri] Só Ju. E um coraçãozinho."
+    ],
+    [
+     1,
+     "Com coraçãozinho é a do oitocentos e dois. Deixa eu interfonar."
+    ],
+    [
+     0,
+     "Valeu. Posso deixar a moto aqui rapidinho?"
+    ],
+    [
+     1,
+     "Rapidinho pode. Rapidinho de dois minutos, não de entregador."
+    ],
+    [
+     0,
+     "[ri] Dois minutos, juro."
+    ],
+    [
+     1,
+     "Ó, ela tá descendo. E falou que é sem cebola."
+    ]
+   ]
+  },
+  {
+   "id": "chuva_guarda_chuva",
+   "titulo": "Começou a chover",
+   "contexto": [
+    "clima",
+    "chuva"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Começou a pingar."
+    ],
+    [
+     1,
+     "Imagina, isso aí é do ar-condicionado."
+    ],
+    [
+     0,
+     "Do ar-condicionado do céu?"
+    ],
+    [
+     1,
+     "[ri] Relaxa, não vai chover. Eu vi a previsão."
+    ],
+    [
+     0,
+     "Cê viu a previsão de onde?"
+    ],
+    [
+     1,
+     "[pausa] ...De Curitiba. Mas é perto."
+    ],
+    [
+     0,
+     "[ri] Eu trouxe guarda-chuva."
+    ],
+    [
+     1,
+     "Cabe dois?"
+    ],
+    [
+     0,
+     "Cabe um e meio."
+    ],
+    [
+     1,
+     "Eu sou o meio. Vai, abre isso."
+    ],
+    [
+     0,
+     "Agora cê acredita na chuva, né."
+    ]
+   ]
+  },
+  {
+   "id": "estudantes_trabalho",
+   "titulo": "Três estudantes e o trabalho em grupo",
+   "contexto": [
+    "estudo"
+   ],
+   "quem": [
+    {
+     "sexo": "f",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "m",
+     "idade": "jovem"
+    },
+    {
+     "sexo": "f",
+     "idade": "jovem",
+     "sotaque": "interior"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Gente, o trabalho é pra amanhã."
+    ],
+    [
+     1,
+     "Amanhã, amanhã?"
+    ],
+    [
+     0,
+     "Amanhã de amanhã. Oito da manhã."
+    ],
+    [
+     2,
+     "Eu fiz a minha parte."
+    ],
+    [
+     1,
+     "[surpreso] Cê fez?"
+    ],
+    [
+     2,
+     "Fiz a capa."
+    ],
+    [
+     0,
+     "[ri] A capa não é parte, amiga."
+    ],
+    [
+     2,
+     "Tem o nome de todo mundo e tá em negrito."
+    ],
+    [
+     1,
+     "Tá, eu faço a conclusão."
+    ],
+    [
+     0,
+     "Conclusão de quê, se não tem o meio?"
+    ],
+    [
+     1,
+     "Eu concluo que precisava de mais prazo."
+    ],
+    [
+     2,
+     "[ri] Bora pra biblioteca. Eu levo a capa."
+    ]
+   ]
+  },
+  {
+   "id": "transito_atraso",
+   "titulo": "Carona atrasada",
+   "contexto": [
+    "transito"
+   ],
+   "quem": [
+    {
+     "sexo": "m",
+     "idade": "adulto"
+    },
+    {
+     "sexo": "f",
+     "idade": "adulto",
+     "sotaque": "carioca"
+    }
+   ],
+   "falas": [
+    [
+     0,
+     "Cê tá onde?"
+    ],
+    [
+     1,
+     "Tô saindo."
+    ],
+    [
+     0,
+     "Saindo de casa ou saindo do banho?"
+    ],
+    [
+     1,
+     "[ri] Saindo. De um modo geral."
+    ],
+    [
+     0,
+     "A gente combinou sete horas."
+    ],
+    [
+     1,
+     "E são sete e pouco."
+    ],
+    [
+     0,
+     "São sete e quarenta."
+    ],
+    [
+     1,
+     "Então, pouco. Ó, o trânsito tá horrível, tá?"
+    ],
+    [
+     0,
+     "Cê ainda nem entrou no carro."
+    ],
+    [
+     1,
+     "Mas eu tô vendo pela janela. Tá horrível."
+    ],
+    [
+     0,
+     "[suspira] Eu vou pedindo a entrada."
+    ],
+    [
+     1,
+     "Pede pra mim também. Sem cebola."
+    ]
+   ]
+  }
+ ]
+}

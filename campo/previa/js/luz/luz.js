@@ -1,0 +1,88 @@
+// Ponto único de entrada da luz: junta céu, sombra, sondas, noite e revelação. O jogo só fala com este arquivo.
+import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js';
+import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js';
+import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js';
+import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js';
+import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js';
+import { Revelacao, tomDe } from './cor.js';
+import { Mapa } from './mapa.js';
+import { Assado } from './assado.js';
+const SC = new THREE.Color();
+import * as ASTRO from './astro.js';
+export { ASTRO, QUALIDADES };
+export * from './noite.js';
+export * from './pedir.js';
+
+// uniforms que todo material da cidade recebe (junto dos que ele já tem: uSunDir, uSunCol, uAmb, uLampOn, uDay)
+export const ULUZ = { ...uniformesSombra(), ...uniformesNoite(), ...uniformesSonda(), ...uniformesNuvemRua() };
+// Trecho de GLSL que substitui o LAMP do shared.js. Mantém os nomes antigos (sunLight, sunShadow, lampLight, lampGlow, vitrineLight, parkLight), então nenhum shader precisa ser reescrito.
+export const GLSL_LUZ = /* glsl */`
+precision highp sampler3D;
+uniform float uShOn;
+const vec3 LAMP_COL = vec3(0.93, 0.97, 1.0);
+uniform float uLampOn, uDay; uniform vec3 uSunDir, uSunCol, uAmb;
+${GLSL_SOMBRA}${GLSL_NOITE}${GLSL_SONDA}${GLSL_NUVEM_RUA}
+vec3 sunLight(vec3 N){ return uSunCol*max(dot(N, uSunDir), 0.); }
+float sunShadow(vec3 w, vec3 N){ if(uSunDir.y < -.02) return 1.; return sombraSol(w, N)*nuvemSombra(w); }
+float sunShadow(vec3 w){ return sunShadow(w, uSunDir*.8); }
+vec3 lampLight(vec3 P, vec3 N){ return luzes(P, N, 1.); }
+vec3 lampGlow(vec3 P){ return luzesNoAr(P); }
+vec3 parkLight(vec3 P){ return vec3(0.); }          // os postes do parque agora são luzes da grade
+vec3 vitrineLight(vec3 P, vec3 N){ float lado = P.z > 0. ? 1. : -1., az = abs(P.z); if(az < 13.5 || az > 40. || P.y > 9. || uLampOn < .02) return vec3(0.);
+  float d = max(23. - az, 0.); return vec3(1., .8, .55)*(loja(P.x, lado)*uLampOn*(1./(1. + d*d*.09))*(.35 + .65*max(dot(N, vec3(0., 0., lado)), 0.))*exp(-max(P.y - 3., 0.)*.5)); }
+`;
+
+const mix = THREE.MathUtils.lerp, sm = THREE.MathUtils.smoothstep, c3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t)), vz = (a, k) => a.map((v) => v * k);
+
+export class Luz {
+  // U: uniforms globais do jogo (shared.js). luzesFixas: lista de noite.js. loja(x, lado): brilho da vitrine naquele metro
+  constructor({ renderer, scene, camera, U, qualidade = 'alta', area, pegaLuzes = () => [], loja = null }){
+    this.r = renderer; this.scene = scene; this.cam = camera; this.U = U; this.q = QUALIDADES[APELIDO_Q[qualidade] || qualidade]; this.nome = APELIDO_Q[qualidade] || qualidade; this.rel = relogio(renderer);
+    this.mapa = new Mapa(area); this.sombra = new SombraSol({ renderer, scene, uniforms: ULUZ, qualidade: this.q }); this.noite = new Noite({ uniforms: ULUZ, mapa: this.mapa, qualidade: this.q }); this.sondas = new Sondas({ uniforms: ULUZ, mapa: this.mapa }); this.uCeu = uniformesCeu(); this.ceu = new Ceu({ renderer, scene, uniforms: this.uCeu, uniformsRua: ULUZ, U, qualidade: this.q }); this.revela = new Revelacao({ renderer, camera, uniformsLuz: ULUZ, qualidade: this.q, relogio: this.rel });
+    this.pegaLuzes = pegaLuzes; this.loja = loja; this.pronta = false; this.antes = new THREE.Vector3(1e9, 0, 0); this.yaw = null; this.vivas = [];
+  }
+  qualidade(n){ n = APELIDO_Q[n] || n; if (n === this.nome || !QUALIDADES[n]) return; this.nome = n; this.q = QUALIDADES[n]; this.sombra.qualidade(this.q); this.noite.qualidade(this.q); this.ceu.qualidade(this.q); this.revela.qualidade(this.q); }
+  // chamar quando a cidade terminou de montar (e de novo se ela mudar): mapa de alturas, luzes fixas e paredes
+  assa(){ this.sombra.varre(); this.sombra.sincroniza(false); this.mapa.captura(this.r, this.sombra.palco); this.base = this.pegaLuzes(); this.lista = this.base.concat(...(this.donos ? this.donos.values() : [])); this.sujo = false; const cheias = this.noite.assa(this.lista); if (this.loja) this.noite.lojas(this.loja); this.sondas.fase = 0; this.sondas.tarefa = null; this.sondas.solFeito.set(0, 0, 0); this.pronta = true; return { luzes: this.noite.fixas.length, casasCheias: cheias }; }
+  // Do tempo para a luz. s: { elev, az, cloud, rain, fog, wet, windXZ } como em env.js; velho: o que o env.js já calculava (vale à noite)
+  deriva(s, velho, data = new Date()){
+    const cob = s.cloud, turvo = 2.4 + 1.6 * (1 - Math.abs(cob - .4)) + s.fog * 3, el = ASTRO.refrata(s.elev), C = this.ceu.mede(Math.max(el, -14), turvo), cheio = sm(cob, .78, .99), dia = velho.day, alto = Math.max(0, Math.sin(Math.max(el, 0) * Math.PI / 180)), E = this.uCeu.uE0.value / Math.PI;
+    const sol = vz(C.sol, (1 - cheio) * (1 - s.fog * .85) * (1 - Math.min(1, s.rain * 1.6))), cinza = E * (.05 + .3 * Math.pow(alto, .9)) * sm(el, -7, 6) * (1 - .45 * s.rain - .15 * s.fog), nub = [cinza * .95, cinza, cinza * 1.07];
+    const amb = c3(vz(C.amb, 1.3 + cob * .4), nub, cheio).map((v, i) => v + velho.amb[i] * (1 - dia) * 1.25), hor = c3(c3(C.hor, C.frente, .35), vz(nub, .92), Math.max(cheio, s.fog)), nebl = hor.map((v, i) => v * .9 + velho.fog[i] * (1 - dia));
+    for (const [v, k] of [[amb, .5 - .22 * dia], [hor, .5], [nebl, .5]]){ const g = v[0] * .3 + v[1] * .55 + v[2] * .15; for (let i = 0; i < 3; i++) v[i] = g + (v[i] - g) * k; }      // o olho (e a câmera) compensa parte do azul da sombra
+    const L = ASTRO.lua(data); this.e = { solDir: ASTRO.paraCena(s.az, el), solElev: el, luaDir: ASTRO.paraCena(L.az, L.elev), luaFase: L.fase, luaElev: L.elev, sideral: ASTRO.sideral(data), cob, chuva: s.rain, neblina: s.fog, turvo, vento: velho.wind, nebl, solCru: C.sol, solNuvem: vz(C.sol, 1 - s.rain * .55), ambNuvem: c3(C.amb, nub, cheio * .8).map((v) => v * 1.05), cidade: [.027, .0215, .0185].map((v) => v * (1 - sm(el, -8, 1)) * (.55 + .75 * cob)) };
+    const d = this.e.solDir; if (d[1] < .02) d[1] = Math.max(d[1], el * Math.PI / 180); this.tom = tomDe({ elev: el, cob, chuva: s.rain });
+    return { ...velho, sunDir: [...d], sunCol: sol, amb, hor, fog: nebl, zen: c3(C.amb, nub, cheio).map((v, i) => v * .8 + velho.zen[i] * (1 - dia)), sunDisc: 1, exposure: 1, bloom: 0, dens: velho.dens * mix(1, .8 - .38 * (1 - Math.min(1, cob + s.rain + s.fog * 4)), dia) };
+  }
+  // o tempo muda aos poucos: o que o céu mostra persegue o alvo no mesmo ritmo do env.js
+  suave(dt, tudo){ const a = this.e, k = tudo || !this.v ? 1 : 1 - Math.exp(-dt * .9); if (!this.v) this.v = JSON.parse(JSON.stringify(a)); const v = this.v; for (const n in a){ if (Array.isArray(a[n])) for (let i = 0; i < a[n].length; i++) v[n][i] += (a[n][i] - v[n][i]) * k; else if (n === 'sideral') v[n] = a[n]; else v[n] += (a[n] - v[n]) * k; }
+    if (!this.tv || tudo) this.tv = JSON.parse(JSON.stringify(this.tom)); else for (const n in this.tom){ if (Array.isArray(this.tom[n])) this.tom[n].forEach((x, i) => { this.tv[n][i] += (x - this.tv[n][i]) * k; }); else this.tv[n] += (this.tom[n] - this.tv[n]) * k; } return v; }
+  // no próximo quadro, tudo assenta na hora (teste, foto, teleporte)
+  agora(){ this.pede = true; }
+  // uma vez por quadro, antes de desenhar. tudo = sem suavizar nada (teleporte, teste, troca seca de hora)
+  update(dt, t, tudo = false){
+    const U = this.U, c = this.cam; if (!this.e) return; if (this.pede){ tudo = true; this.pede = false; } this.rel.quadro(); const e = this.suave(dt, tudo); const longe = this.antes.distanceTo(c.position) > 60; this.antes.copy(c.position); if (longe) tudo = true;
+    c.updateMatrixWorld(); const sd = U.sunDir.value, solVe = Math.min(1, Math.max(U.sunCol.value.r, U.sunCol.value.g) / .25) * sm(sd.y, -.005, .03); ULUZ.uNoiteOn.value = U.lampOn.value; ULUZ.uSol2.value.copy(U.sunCol.value).multiplyScalar(1.15);
+    this.rel.mede('ceu', () => this.ceu.update(c, e, dt, t, tudo)); this.rel.mede('sombra', () => this.sombra.update(c, sd, solVe > .02 ? Math.min(1, solVe * 1.5) : 0, t, tudo));
+    if (this.sujo && this.pronta){ this.sujo = false; this.lista = this.base.concat(...this.donos.values()); this.noite.assa(this.lista); if (this.noite.cheias) console.warn(`Luz: ${this.noite.cheias} casas de 8 m com mais de 16 luzes paradas; as mais fracas dali não entram`); }
+    if (this.ass){ const nt = this.ass.j.lampadas ? 1 : 1 - Math.min(1, U.lampOn.value * 1.5); ULUZ.uAs0.value.w = this.semAssado ? 0 : nt; if (nt > .003 && !this.semAssado) this.rel.mede('assado', () => this.ass.passo(sd, SC.copy(U.sunCol.value).multiplyScalar(solVe > .02 ? 1 : 0), U.amb.value, U.lampOn.value, tudo)); }
+    this.noite.anda(U.lampOn.value > .02 ? this.vivas : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
+    const y = Math.atan2(c.matrixWorld.elements[8], c.matrixWorld.elements[10]); let g = this.yaw === null ? 0 : y - this.yaw; g -= Math.round(g / 6.28318) * 6.28318; this.yaw = y; if (tudo) this.revela.zera = true;
+    this.revela.ajusta({ tom: this.tv, solDir: sd, solCor: U.sunCol.value, solVe, neblina: e.neblina, dens: U.fogDensity.value, dt, t, chuva: this.q.taps ? sm(U.rain.value, .05, .4) * .8 : 0, giro: [Math.max(-.02, Math.min(.02, g * .35)), 0] });
+  }
+  // ---- pedidos dos colegas ----
+  // luzes paradas de alguém (letreiros de uma loja, uma obra): chave é o dono; lista vazia tira. Rebate na grade no próximo quadro, uma vez só por mais que chamem
+  fixa(chave, lista){ (this.donos ||= new Map()).set(chave, lista || []); this.sujo = true; }
+  // o que chega do lado de fora de uma janela agora: { dirSol, sol, ceu, veSol }. j: { x, y, z, nx, nz } com a normal para DENTRO
+  pelaJanela(j){ const U = this.U, m = Math.hypot(j.nx, j.nz) || 1, px = j.x - j.nx / m * 2, pz = j.z - j.nz / m * 2, S = this.sondas, q = this.mapa.idx(px, pz), sd = U.sunDir.value, sc = U.sunCol.value, a = U.amb.value; let ve = sd.y > 0 && -(sd.x * j.nx + sd.z * j.nz) / m > 0 ? 1 : 0; if (ve && q >= 0) ve = Math.max(0, Math.min(1, (j.y - S.alt[q]) / 1.5 + .5));
+    let ceu = [a.r, a.g, a.b]; if (ULUZ.uSoOn.value){ const k = Math.max(0, Math.min(S.ny - 1, Math.round(Math.log2(1 + Math.max(j.y - .4, 0) / 3) / .65))), i = Math.max(0, Math.min(S.nx - 1, Math.floor((px - this.mapa.x0) / 6))), z = Math.max(0, Math.min(S.nz - 1, Math.floor((pz - this.mapa.z0) / 6))), p = ((k * S.nz + z) * S.nx + i) * 4, f = (A) => Math.max(0, A[p] - (A[p + 1] * j.nx + A[p + 3] * j.nz) / m), c = f(S.ceu) + S.ceu[p] * .5 + .1, b = f(S.sol), n = U.lampOn.value; ceu = [a.r * c + sc.r * b * 1.15 + S.rua[p] * n, a.g * c + sc.g * b * 1.15 + S.rua[p + 1] * n, a.b * c + sc.b * b * 1.15 + S.rua[p + 2] * n]; }
+    return { dirSol: [sd.x, sd.y, sd.z], sol: [sc.r * ve, sc.g * ve, sc.b * ve], ceu, veSol: ve }; }
+  // para o Som e quem mais precisar saber que luz está fazendo
+  estado(){ const U = this.U, v = this.v || this.e || {}; return { solElev: v.solElev, dia: U.day.value, postes: U.lampOn.value, chuva: U.rain.value, nuvem: v.cob, neblina: v.neblina, raio: U.flash.value }; }
+  // postes acesos, para o zumbido: [{ x, y, z, tipo: 'led' | 'sodio' }]
+  postes(){ return (this.lista || []).filter((l) => l.dir && l.dir[1] === -1).map((l) => ({ x: l.x, y: l.y, z: l.z, tipo: l.cor[2] < l.cor[0] * .5 ? 'sodio' : 'led' })); }
+  // luz rebatida assada fora do jogo (assado.js). Vale para qualquer hora: soma céu, sol e lâmpadas com a cor do momento. Fora da área assada seguem as sondas
+  async assado(url){ const a = await Assado.abre(this.r, url); if (this.ass) this.ass.solta(); this.ass = a; a.liga(ULUZ); }
+  // milissegundos de placa por etapa (só onde o navegador deixa medir)
+  tempos(liga){ this.rel.liga(liga); return this.rel.ms; }
+}

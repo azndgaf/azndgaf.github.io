@@ -1,0 +1,1532 @@
+{
+ "comentario": "Falas e pensamentos da PROTAGONISTA MULHER (recado DW, 27/12/2026). Voz Bah, reservada só para ela. Mesmos números das falas do jogador, para o jogo trocar só a pasta; textos revistos para o feminino e com o jeito dela: direta, irônica, calorosa quando quer. Ela ainda não aparece no jogo.",
+ "voz": {
+  "nome": "Bah",
+  "id": "Elem61ktaoH7KEkgpgSF",
+  "ganho": 1.33
+ },
+ "falas": [
+  {
+   "id": "c001",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "Oi, tudo certo?"
+  },
+  {
+   "id": "c002",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "Oi, tudo bem com você?"
+  },
+  {
+   "id": "c003",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "E aí, gente boa, tudo em ordem?"
+  },
+  {
+   "id": "c004",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "Bom dia, como é que tá?"
+  },
+  {
+   "id": "c005",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "Boa tarde, tudo tranquilo?"
+  },
+  {
+   "id": "c006",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "Boa noite, tudo bem?"
+  },
+  {
+   "id": "c007",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "Oi, deixa eu te perguntar uma coisa?"
+  },
+  {
+   "id": "c008",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "Oi, cê tem um minutinho?"
+  },
+  {
+   "id": "c009",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "E aí, tá tudo indo?"
+  },
+  {
+   "id": "c010",
+   "ato": "C",
+   "situacao": "geral",
+   "texto": "Tudo calmo por aqui hoje?"
+  },
+  {
+   "id": "c011",
+   "ato": "C",
+   "situacao": "chuva",
+   "texto": "Gente, essa chuva não para mais?"
+  },
+  {
+   "id": "c012",
+   "ato": "C",
+   "situacao": "chuva",
+   "texto": "Guarda-chuva em casa, eu aqui. Clássico."
+  },
+  {
+   "id": "c013",
+   "ato": "C",
+   "situacao": "chuva",
+   "texto": "Essa garoa acaba com qualquer cabelo."
+  },
+  {
+   "id": "c014",
+   "ato": "C",
+   "situacao": "chuva",
+   "texto": "Cê acha que para hoje?"
+  },
+  {
+   "id": "c015",
+   "ato": "C",
+   "situacao": "chuva",
+   "texto": "Vai alagar tudo de novo, quer ver?"
+  },
+  {
+   "id": "c016",
+   "ato": "C",
+   "situacao": "chuva",
+   "texto": "Tempo fechou do nada, né?"
+  },
+  {
+   "id": "c017",
+   "ato": "C",
+   "situacao": "calor",
+   "texto": "Gente, que calor é esse?"
+  },
+  {
+   "id": "c018",
+   "ato": "C",
+   "situacao": "calor",
+   "texto": "Tá um forno hoje, hein?"
+  },
+  {
+   "id": "c019",
+   "ato": "C",
+   "situacao": "calor",
+   "texto": "Esse sol tá pessoal comigo."
+  },
+  {
+   "id": "c020",
+   "ato": "C",
+   "situacao": "calor",
+   "texto": "Eu trocava tudo por uma água gelada."
+  },
+  {
+   "id": "c021",
+   "ato": "C",
+   "situacao": "frio",
+   "texto": "Esfriou de repente, cê viu?"
+  },
+  {
+   "id": "c022",
+   "ato": "C",
+   "situacao": "frio",
+   "texto": "Ai, que frio, gente!"
+  },
+  {
+   "id": "c023",
+   "ato": "C",
+   "situacao": "frio",
+   "texto": "Hoje só café quente salva, né?"
+  },
+  {
+   "id": "c024",
+   "ato": "C",
+   "situacao": "frio",
+   "texto": "Quatro estações num dia só, né?"
+  },
+  {
+   "id": "c025",
+   "ato": "C",
+   "situacao": "manha",
+   "texto": "Já de pé a essa hora?"
+  },
+  {
+   "id": "c026",
+   "ato": "C",
+   "situacao": "manha",
+   "texto": "Já tomou café ou tá na coragem?"
+  },
+  {
+   "id": "c027",
+   "ato": "C",
+   "situacao": "manha",
+   "texto": "Segunda devia ser opcional, né?"
+  },
+  {
+   "id": "c028",
+   "ato": "C",
+   "situacao": "manha",
+   "texto": "O metrô tava lotado hoje também?"
+  },
+  {
+   "id": "c029",
+   "ato": "C",
+   "situacao": "almoco",
+   "texto": "Já almoçou ou tá enrolando também?"
+  },
+  {
+   "id": "c030",
+   "ato": "C",
+   "situacao": "almoco",
+   "texto": "Me indica um quilo bom por aqui?"
+  },
+  {
+   "id": "c031",
+   "ato": "C",
+   "situacao": "almoco",
+   "texto": "Onde o pessoal almoça aqui perto?"
+  },
+  {
+   "id": "c032",
+   "ato": "C",
+   "situacao": "almoco",
+   "texto": "Essa fila do almoço não anda, né?"
+  },
+  {
+   "id": "c033",
+   "ato": "C",
+   "situacao": "almoco",
+   "texto": "Hoje eu mereço até sobremesa."
+  },
+  {
+   "id": "c034",
+   "ato": "C",
+   "situacao": "tarde",
+   "texto": "Essa tarde não acaba nunca, né?"
+  },
+  {
+   "id": "c035",
+   "ato": "C",
+   "situacao": "tarde",
+   "texto": "Falta muito pro seu expediente acabar?"
+  },
+  {
+   "id": "c036",
+   "ato": "C",
+   "situacao": "tarde",
+   "texto": "Também tá brigando com o sono?"
+  },
+  {
+   "id": "c037",
+   "ato": "C",
+   "situacao": "tarde",
+   "texto": "Um cafezinho agora e eu perdoo tudo."
+  },
+  {
+   "id": "c038",
+   "ato": "C",
+   "situacao": "noite",
+   "texto": "Saindo do trabalho só agora?"
+  },
+  {
+   "id": "c039",
+   "ato": "C",
+   "situacao": "noite",
+   "texto": "A Paulista de noite é outra coisa."
+  },
+  {
+   "id": "c040",
+   "ato": "C",
+   "situacao": "noite",
+   "texto": "Tá voltando pra casa já?"
+  },
+  {
+   "id": "c041",
+   "ato": "C",
+   "situacao": "noite",
+   "texto": "Que dia, hein? Sobreviveu?"
+  },
+  {
+   "id": "c042",
+   "ato": "C",
+   "situacao": "noite",
+   "texto": "A essa hora o ônibus some, né?"
+  },
+  {
+   "id": "c043",
+   "ato": "C",
+   "situacao": "ponto",
+   "texto": "Cê tá esperando há muito tempo?"
+  },
+  {
+   "id": "c044",
+   "ato": "C",
+   "situacao": "ponto",
+   "texto": "Esse ônibus demora sempre assim?"
+  },
+  {
+   "id": "c045",
+   "ato": "C",
+   "situacao": "ponto",
+   "texto": "Sabe se o Terminal Aurora passa aqui?"
+  },
+  {
+   "id": "c046",
+   "ato": "C",
+   "situacao": "ponto",
+   "texto": "Esse painel mente que é uma beleza."
+  },
+  {
+   "id": "c047",
+   "ato": "C",
+   "situacao": "ponto",
+   "texto": "Cê pega qual linha aqui?"
+  },
+  {
+   "id": "c048",
+   "ato": "C",
+   "situacao": "ponto",
+   "texto": "Será que hoje ele vem vazio?"
+  },
+  {
+   "id": "c049",
+   "ato": "C",
+   "situacao": "ambulante",
+   "texto": "E o movimento hoje, tá bom?"
+  },
+  {
+   "id": "c050",
+   "ato": "C",
+   "situacao": "ambulante",
+   "texto": "Quanto tá saindo esse aí?"
+  },
+  {
+   "id": "c051",
+   "ato": "C",
+   "situacao": "ambulante",
+   "texto": "Faz um precinho pra mim, vai?"
+  },
+  {
+   "id": "c052",
+   "ato": "C",
+   "situacao": "ambulante",
+   "texto": "Jura que é bom? Me convence."
+  },
+  {
+   "id": "c053",
+   "ato": "C",
+   "situacao": "ambulante",
+   "texto": "Vende bastante quando chove?"
+  },
+  {
+   "id": "c054",
+   "ato": "C",
+   "situacao": "ambulante",
+   "texto": "Há quanto tempo cê trabalha nesse ponto?"
+  },
+  {
+   "id": "c055",
+   "ato": "C",
+   "situacao": "passeio",
+   "texto": "Passeando ou fugindo de alguma coisa?"
+  },
+  {
+   "id": "c056",
+   "ato": "C",
+   "situacao": "passeio",
+   "texto": "Domingo aqui é bom demais, né?"
+  },
+  {
+   "id": "c057",
+   "ato": "C",
+   "situacao": "passeio",
+   "texto": "Já foi no museu hoje?"
+  },
+  {
+   "id": "c058",
+   "ato": "C",
+   "situacao": "passeio",
+   "texto": "O parque tá cheio hoje?"
+  },
+  {
+   "id": "c059",
+   "ato": "C",
+   "situacao": "passeio",
+   "texto": "Me dá uma dica boa daqui?"
+  },
+  {
+   "id": "c060",
+   "ato": "C",
+   "situacao": "passeio",
+   "texto": "Cê vem sempre pra esses lados?"
+  },
+  {
+   "id": "c061",
+   "ato": "C",
+   "situacao": "lugar",
+   "texto": "Sabe onde fica o metrô mais perto?"
+  },
+  {
+   "id": "c062",
+   "ato": "C",
+   "situacao": "lugar",
+   "texto": "A Augusta é pra lá, né?"
+  },
+  {
+   "id": "c063",
+   "ato": "C",
+   "situacao": "lugar",
+   "texto": "Tô meio perdida, me ajuda?"
+  },
+  {
+   "id": "c064",
+   "ato": "C",
+   "situacao": "lugar",
+   "texto": "Essa rua desce pro centro?"
+  },
+  {
+   "id": "c065",
+   "ato": "C",
+   "situacao": "lugar",
+   "texto": "Sabe se tem banheiro por aqui?"
+  },
+  {
+   "id": "c066",
+   "ato": "C",
+   "situacao": "lugar",
+   "texto": "Qual a melhor saída pra Consolação?"
+  },
+  {
+   "id": "c067",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Mentira! Eu não sabia disso."
+  },
+  {
+   "id": "c068",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Olha, faz todo sentido."
+  },
+  {
+   "id": "c069",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Pois é, tá difícil pra todo mundo."
+  },
+  {
+   "id": "c070",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Ai, conta. E aí, o que aconteceu?"
+  },
+  {
+   "id": "c071",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Eu também acho, viu."
+  },
+  {
+   "id": "c072",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Ah, então cê é daqui mesmo?"
+  },
+  {
+   "id": "c073",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Adorei, vou guardar essa."
+  },
+  {
+   "id": "c074",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Gente, que história."
+  },
+  {
+   "id": "c075",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "E dá pra viver bem assim?"
+  },
+  {
+   "id": "c076",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Eu imagino. Cansa só de ouvir."
+  },
+  {
+   "id": "c077",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Nossa, nem me fala."
+  },
+  {
+   "id": "c078",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "É por isso que eu gosto daqui."
+  },
+  {
+   "id": "c079",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Tudo certo também, obrigada."
+  },
+  {
+   "id": "c080",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Vou levando, um dia de cada vez."
+  },
+  {
+   "id": "c081",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Tudo em paz por aqui também."
+  },
+  {
+   "id": "c082",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Na correria, mas tudo bem."
+  },
+  {
+   "id": "c083",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "E dizem que amanhã chove de novo."
+  },
+  {
+   "id": "c084",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Da próxima eu trago o guarda-chuva."
+  },
+  {
+   "id": "c085",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "E ainda falta muito verão pela frente."
+  },
+  {
+   "id": "c086",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Vou procurar uma sombra também."
+  },
+  {
+   "id": "c087",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Eu devia ter trazido mais uma blusa."
+  },
+  {
+   "id": "c088",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Tomara que ele apareça logo."
+  },
+  {
+   "id": "c089",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Aí quando vem, vêm três de uma vez."
+  },
+  {
+   "id": "c090",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Eu também tô sempre por aqui."
+  },
+  {
+   "id": "c091",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Essa avenida pega a gente mesmo."
+  },
+  {
+   "id": "c092",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Então bom descanso mais tarde."
+  },
+  {
+   "id": "c093",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Depois do café melhora."
+  },
+  {
+   "id": "c094",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Cedo assim a cidade é outra."
+  },
+  {
+   "id": "c095",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Então vai lá antes que encha."
+  },
+  {
+   "id": "c096",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Come bem, que a tarde é longa."
+  },
+  {
+   "id": "c097",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Café é o que move essa cidade."
+  },
+  {
+   "id": "c098",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Nada não, só queria dar um oi."
+  },
+  {
+   "id": "c100",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Boa sorte aí nas vendas."
+  },
+  {
+   "id": "c101",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Vou dar uma olhada, então."
+  },
+  {
+   "id": "c102",
+   "ato": "C",
+   "situacao": "seguir",
+   "texto": "Foi bom falar com alguém hoje."
+  },
+  {
+   "id": "i001",
+   "ato": "I",
+   "texto": "Oi? A calçada tem mais gente!"
+  },
+  {
+   "id": "i002",
+   "ato": "I",
+   "texto": "Acorda, criatura!"
+  },
+  {
+   "id": "i003",
+   "ato": "I",
+   "texto": "Licença? Hoje ainda?"
+  },
+  {
+   "id": "i004",
+   "ato": "I",
+   "texto": "Que folga, hein? Impressionante."
+  },
+  {
+   "id": "i005",
+   "ato": "I",
+   "texto": "Cê é sem noção mesmo, né?"
+  },
+  {
+   "id": "i006",
+   "ato": "I",
+   "texto": "Presta atenção, caramba!"
+  },
+  {
+   "id": "i007",
+   "ato": "I",
+   "texto": "Vai ver se eu tô na esquina!"
+  },
+  {
+   "id": "i008",
+   "ato": "I",
+   "texto": "Babaca!"
+  },
+  {
+   "id": "i009",
+   "ato": "I",
+   "texto": "Idiota!"
+  },
+  {
+   "id": "i010",
+   "ato": "I",
+   "texto": "Trouxa!"
+  },
+  {
+   "id": "i011",
+   "ato": "I",
+   "texto": "Ai, que mala sem alça!"
+  },
+  {
+   "id": "i012",
+   "ato": "I",
+   "texto": "Cara de pau!"
+  },
+  {
+   "id": "i013",
+   "ato": "I",
+   "texto": "Não me enche a paciência!"
+  },
+  {
+   "id": "i014",
+   "ato": "I",
+   "texto": "Perdeu alguma coisa aqui?"
+  },
+  {
+   "id": "i015",
+   "ato": "I",
+   "texto": "Perdeu o quê na minha cara?"
+  },
+  {
+   "id": "i016",
+   "ato": "I",
+   "texto": "Some. Agora."
+  },
+  {
+   "id": "i017",
+   "ato": "I",
+   "texto": "Fala menos que melhora."
+  },
+  {
+   "id": "i018",
+   "ato": "I",
+   "texto": "Que falta de educação, hein?"
+  },
+  {
+   "id": "i019",
+   "ato": "I",
+   "texto": "Cê acha que a calçada é sua?"
+  },
+  {
+   "id": "i020",
+   "ato": "I",
+   "texto": "Falta de serviço é triste, viu?"
+  },
+  {
+   "id": "i021",
+   "ato": "I",
+   "texto": "Alô? Tem alguém aí dentro?"
+  },
+  {
+   "id": "i022",
+   "ato": "I",
+   "texto": "Que papo furado é esse?"
+  },
+  {
+   "id": "i023",
+   "ato": "I",
+   "texto": "Ninguém te perguntou nada."
+  },
+  {
+   "id": "i024",
+   "ato": "I",
+   "texto": "Desce daí que a queda é feia."
+  },
+  {
+   "id": "i025",
+   "ato": "I",
+   "texto": "Cê é chato pra caramba, sabia?"
+  },
+  {
+   "id": "i026",
+   "ato": "I",
+   "texto": "Vê se me erra!"
+  },
+  {
+   "id": "i027",
+   "ato": "I",
+   "texto": "Abaixa esse tom comigo."
+  },
+  {
+   "id": "i028",
+   "ato": "I",
+   "texto": "Quem cê pensa que é?"
+  },
+  {
+   "id": "i029",
+   "ato": "I",
+   "texto": "Tá querendo arrumar confusão, é?"
+  },
+  {
+   "id": "i030",
+   "ato": "I",
+   "texto": "Dá licença, vai!"
+  },
+  {
+   "id": "i031",
+   "ato": "I",
+   "texto": "Repete isso se tiver coragem!"
+  },
+  {
+   "id": "i032",
+   "ato": "I",
+   "texto": "Nem respondo, dá trabalho."
+  },
+  {
+   "id": "i033",
+   "ato": "I",
+   "texto": "Vai encher o saco de outro!"
+  },
+  {
+   "id": "i034",
+   "ato": "I",
+   "texto": "Que palhaçada é essa?"
+  },
+  {
+   "id": "i035",
+   "ato": "I",
+   "texto": "Cresce e aparece, vai!"
+  },
+  {
+   "id": "i036",
+   "ato": "I",
+   "texto": "Hoje eu tô sem paciência nenhuma."
+  },
+  {
+   "id": "i037",
+   "ato": "I",
+   "texto": "Cê fala demais, hein?"
+  },
+  {
+   "id": "i038",
+   "ato": "I",
+   "texto": "Circula, vai, circula!"
+  },
+  {
+   "id": "i039",
+   "ato": "I",
+   "texto": "Tá com problema comigo?"
+  },
+  {
+   "id": "i040",
+   "ato": "I",
+   "texto": "Que papelão, hein? Que papelão."
+  },
+  {
+   "id": "a001",
+   "ato": "A",
+   "texto": "Calma, calma, não foi por mal."
+  },
+  {
+   "id": "a002",
+   "ato": "A",
+   "texto": "Ei, respira, tá tudo certo."
+  },
+  {
+   "id": "a003",
+   "ato": "A",
+   "texto": "Vamos baixar esse volume, os dois."
+  },
+  {
+   "id": "a004",
+   "ato": "A",
+   "texto": "Ei, não precisa disso."
+  },
+  {
+   "id": "a005",
+   "ato": "A",
+   "texto": "Deixa quieto, esquece isso."
+  },
+  {
+   "id": "a006",
+   "ato": "A",
+   "texto": "Tá, eu exagerei. Admito."
+  },
+  {
+   "id": "a007",
+   "ato": "A",
+   "texto": "Tá bom, bandeira branca."
+  },
+  {
+   "id": "a008",
+   "ato": "A",
+   "texto": "Ninguém quer briga aqui, beleza?"
+  },
+  {
+   "id": "a009",
+   "ato": "A",
+   "texto": "Respira, vamos conversar direito."
+  },
+  {
+   "id": "a010",
+   "ato": "A",
+   "texto": "Eu tava de cabeça quente, só isso."
+  },
+  {
+   "id": "a011",
+   "ato": "A",
+   "texto": "Não leva pro pessoal, vai."
+  },
+  {
+   "id": "a012",
+   "ato": "A",
+   "texto": "Bora começar de novo?"
+  },
+  {
+   "id": "a013",
+   "ato": "A",
+   "texto": "Sem estresse, cada um segue seu rumo."
+  },
+  {
+   "id": "a014",
+   "ato": "A",
+   "texto": "Cê tem razão, passei do ponto."
+  },
+  {
+   "id": "a015",
+   "ato": "A",
+   "texto": "Tô tranquila, de verdade."
+  },
+  {
+   "id": "a016",
+   "ato": "A",
+   "texto": "Deixa pra lá, dia difícil."
+  },
+  {
+   "id": "a017",
+   "ato": "A",
+   "texto": "Não vale a pena brigar por isso."
+  },
+  {
+   "id": "a018",
+   "ato": "A",
+   "texto": "Eu falo demais às vezes, releva."
+  },
+  {
+   "id": "a019",
+   "ato": "A",
+   "texto": "Sério, não quis te ofender."
+  },
+  {
+   "id": "a020",
+   "ato": "A",
+   "texto": "Abaixa o tom que eu abaixo também."
+  },
+  {
+   "id": "a021",
+   "ato": "A",
+   "texto": "A gente resolve isso conversando."
+  },
+  {
+   "id": "a022",
+   "ato": "A",
+   "texto": "Tá tudo em paz, pode ir."
+  },
+  {
+   "id": "a023",
+   "ato": "A",
+   "texto": "Olha, eu errei, vamos parar aqui."
+  },
+  {
+   "id": "a024",
+   "ato": "A",
+   "texto": "Sossega, ninguém vai te fazer mal."
+  },
+  {
+   "id": "a025",
+   "ato": "A",
+   "texto": "Fechou, sem confusão."
+  },
+  {
+   "id": "s001",
+   "ato": "S",
+   "texto": "Ai, desculpa, foi mal."
+  },
+  {
+   "id": "s002",
+   "ato": "S",
+   "texto": "Desculpa, eu não te vi."
+  },
+  {
+   "id": "s003",
+   "ato": "S",
+   "texto": "Perdão, a culpa foi minha."
+  },
+  {
+   "id": "s004",
+   "ato": "S",
+   "texto": "Opa, desculpa o esbarrão."
+  },
+  {
+   "id": "s005",
+   "ato": "S",
+   "texto": "Falei besteira. Me desculpa, tá?"
+  },
+  {
+   "id": "s006",
+   "ato": "S",
+   "texto": "Sinto muito, de verdade."
+  },
+  {
+   "id": "s007",
+   "ato": "S",
+   "texto": "Desculpa, eu tava no mundo da lua."
+  },
+  {
+   "id": "s008",
+   "ato": "S",
+   "texto": "Eu não devia ter falado aquilo."
+  },
+  {
+   "id": "s009",
+   "ato": "S",
+   "texto": "Desculpa, eu tava nervosa."
+  },
+  {
+   "id": "s010",
+   "ato": "S",
+   "texto": "Foi sem querer, juro."
+  },
+  {
+   "id": "s011",
+   "ato": "S",
+   "texto": "Desculpa, que desastrada que eu sou."
+  },
+  {
+   "id": "s012",
+   "ato": "S",
+   "texto": "Errei feio, desculpa."
+  },
+  {
+   "id": "s013",
+   "ato": "S",
+   "texto": "Me perdoa, não vai se repetir."
+  },
+  {
+   "id": "s014",
+   "ato": "S",
+   "texto": "Desculpa, descontei em você à toa."
+  },
+  {
+   "id": "s015",
+   "ato": "S",
+   "texto": "Erro meu, todinho meu."
+  },
+  {
+   "id": "s016",
+   "ato": "S",
+   "texto": "Desculpa qualquer coisa, tá?"
+  },
+  {
+   "id": "s017",
+   "ato": "S",
+   "texto": "Não foi a intenção, desculpa."
+  },
+  {
+   "id": "s018",
+   "ato": "S",
+   "texto": "Passei dos limites, me desculpa."
+  },
+  {
+   "id": "s019",
+   "ato": "S",
+   "texto": "Cê tem razão de se irritar, desculpa."
+  },
+  {
+   "id": "s020",
+   "ato": "S",
+   "texto": "Desculpa atrapalhar seu caminho."
+  },
+  {
+   "id": "d001",
+   "ato": "D",
+   "texto": "Valeu, hein, bom trabalho aí."
+  },
+  {
+   "id": "d002",
+   "ato": "D",
+   "texto": "Tchau, se cuida, tá?"
+  },
+  {
+   "id": "d003",
+   "ato": "D",
+   "texto": "Até mais, boa sorte."
+  },
+  {
+   "id": "d004",
+   "ato": "D",
+   "texto": "Obrigada pela conversa, viu?"
+  },
+  {
+   "id": "d005",
+   "ato": "D",
+   "texto": "Vou indo, descansa também."
+  },
+  {
+   "id": "d006",
+   "ato": "D",
+   "texto": "Tchau, tchau, bom dia pra você."
+  },
+  {
+   "id": "d007",
+   "ato": "D",
+   "texto": "Valeu pela dica, ajudou muito."
+  },
+  {
+   "id": "d008",
+   "ato": "D",
+   "texto": "A gente se vê por aí."
+  },
+  {
+   "id": "d009",
+   "ato": "D",
+   "texto": "Vai na paz, até mais."
+  },
+  {
+   "id": "d010",
+   "ato": "D",
+   "texto": "Boa tarde, e obrigada."
+  },
+  {
+   "id": "d011",
+   "ato": "D",
+   "texto": "Boa noite, vai com cuidado."
+  },
+  {
+   "id": "d012",
+   "ato": "D",
+   "texto": "Bom, deixa eu ir, senão não vou."
+  },
+  {
+   "id": "d013",
+   "ato": "D",
+   "texto": "Tamo junto, um beijo."
+  },
+  {
+   "id": "d014",
+   "ato": "D",
+   "texto": "Bom almoço pra você."
+  },
+  {
+   "id": "d015",
+   "ato": "D",
+   "texto": "Boa volta pra casa."
+  },
+  {
+   "id": "d016",
+   "ato": "D",
+   "texto": "Valeu, qualquer hora a gente se fala."
+  },
+  {
+   "id": "d017",
+   "ato": "D",
+   "texto": "Brigada, de coração."
+  },
+  {
+   "id": "d018",
+   "ato": "D",
+   "texto": "Se cuida nessa chuva, hein?"
+  },
+  {
+   "id": "d019",
+   "ato": "D",
+   "texto": "Bom fim de semana, viu?"
+  },
+  {
+   "id": "d020",
+   "ato": "D",
+   "texto": "Tenho que correr. Obrigada mesmo!"
+  },
+  {
+   "id": "d021",
+   "ato": "D",
+   "texto": "Foi bom falar com você."
+  },
+  {
+   "id": "d022",
+   "ato": "D",
+   "texto": "Então tá, boa sorte aí."
+  },
+  {
+   "id": "d023",
+   "ato": "D",
+   "texto": "Um beijo, fica bem."
+  },
+  {
+   "id": "d024",
+   "ato": "D",
+   "texto": "Beleza, não vou mais te atrapalhar."
+  },
+  {
+   "id": "d025",
+   "ato": "D",
+   "texto": "Tchau, e desculpa qualquer coisa."
+  },
+  {
+   "id": "p001",
+   "ato": "P",
+   "situacao": "chuva",
+   "texto": "Ótimo. Sapato novo, poça nova."
+  },
+  {
+   "id": "p002",
+   "ato": "P",
+   "situacao": "chuva",
+   "texto": "Escova feita hoje. Claro que ia chover."
+  },
+  {
+   "id": "p003",
+   "ato": "P",
+   "situacao": "chuva",
+   "texto": "Essa água vai entrar na meia."
+  },
+  {
+   "id": "p004",
+   "ato": "P",
+   "situacao": "chuva",
+   "texto": "Cheiro de asfalto molhado. Disso eu gosto."
+  },
+  {
+   "id": "p005",
+   "ato": "P",
+   "situacao": "fome",
+   "texto": "Tô com uma fome que não é brincadeira."
+  },
+  {
+   "id": "p006",
+   "ato": "P",
+   "situacao": "fome",
+   "texto": "Um pastel de feira me fazia chorar."
+  },
+  {
+   "id": "p007",
+   "ato": "P",
+   "situacao": "fome",
+   "texto": "Esse cheiro de milho tá me matando."
+  },
+  {
+   "id": "p008",
+   "ato": "P",
+   "situacao": "fome",
+   "texto": "Preciso comer antes de fazer besteira."
+  },
+  {
+   "id": "p009",
+   "ato": "P",
+   "situacao": "policia",
+   "texto": "Viatura. Age normal, age normal."
+  },
+  {
+   "id": "p010",
+   "ato": "P",
+   "situacao": "policia",
+   "texto": "Não fiz nada. Por que tô nervosa?"
+  },
+  {
+   "id": "p011",
+   "ato": "P",
+   "situacao": "policia",
+   "texto": "Olha pra frente e continua andando."
+  },
+  {
+   "id": "p012",
+   "ato": "P",
+   "situacao": "policia",
+   "texto": "Hoje não é dia de dar bobeira."
+  },
+  {
+   "id": "p013",
+   "ato": "P",
+   "situacao": "batida",
+   "texto": "Ai, isso vai sair caro."
+  },
+  {
+   "id": "p014",
+   "ato": "P",
+   "situacao": "batida",
+   "texto": "Pronto, estragou o para-choque."
+  },
+  {
+   "id": "p015",
+   "ato": "P",
+   "situacao": "batida",
+   "texto": "Calma, foi só lataria."
+  },
+  {
+   "id": "p016",
+   "ato": "P",
+   "situacao": "batida",
+   "texto": "Eu freei. Tenho quase certeza."
+  },
+  {
+   "id": "p017",
+   "ato": "P",
+   "situacao": "atropelo",
+   "texto": "Meu Deus, o que foi que eu fiz?"
+  },
+  {
+   "id": "p018",
+   "ato": "P",
+   "situacao": "atropelo",
+   "texto": "Levanta, por favor, levanta."
+  },
+  {
+   "id": "p019",
+   "ato": "P",
+   "situacao": "atropelo",
+   "texto": "Isso não aconteceu. Aconteceu, sim."
+  },
+  {
+   "id": "p020",
+   "ato": "P",
+   "situacao": "atropelo",
+   "texto": "Eu devia ter freado antes."
+  },
+  {
+   "id": "p021",
+   "ato": "P",
+   "situacao": "conhecido",
+   "texto": "Eu conheço essa cara de algum lugar."
+  },
+  {
+   "id": "p022",
+   "ato": "P",
+   "situacao": "conhecido",
+   "texto": "Não me vê, não me vê. Viu."
+  },
+  {
+   "id": "p023",
+   "ato": "P",
+   "situacao": "conhecido",
+   "texto": "Qual era mesmo o nome dessa pessoa?"
+  },
+  {
+   "id": "p024",
+   "ato": "P",
+   "situacao": "conhecido",
+   "texto": "Cumprimento ou atravesso a rua?"
+  },
+  {
+   "id": "p025",
+   "ato": "P",
+   "situacao": "calor",
+   "texto": "Sombra. Preciso de uma sombra."
+  },
+  {
+   "id": "p026",
+   "ato": "P",
+   "situacao": "calor",
+   "texto": "Essa camisa já grudou nas costas."
+  },
+  {
+   "id": "p027",
+   "ato": "P",
+   "situacao": "calor",
+   "texto": "Quem inventou dezembro nunca andou aqui."
+  },
+  {
+   "id": "p028",
+   "ato": "P",
+   "situacao": "frio",
+   "texto": "Devia ter trazido o casaco."
+  },
+  {
+   "id": "p029",
+   "ato": "P",
+   "situacao": "frio",
+   "texto": "Esse vento corta a orelha."
+  },
+  {
+   "id": "p030",
+   "ato": "P",
+   "situacao": "manha",
+   "texto": "Todo mundo com pressa. Eu também, acho."
+  },
+  {
+   "id": "p031",
+   "ato": "P",
+   "situacao": "manha",
+   "texto": "Sem café eu sou um perigo."
+  },
+  {
+   "id": "p032",
+   "ato": "P",
+   "situacao": "manha",
+   "texto": "Sete da manhã e já tem buzina."
+  },
+  {
+   "id": "p033",
+   "ato": "P",
+   "situacao": "noite",
+   "texto": "A cidade fica bonita quando apaga."
+  },
+  {
+   "id": "p034",
+   "ato": "P",
+   "situacao": "noite",
+   "texto": "Chave na mão, celular guardado."
+  },
+  {
+   "id": "p035",
+   "ato": "P",
+   "situacao": "noite",
+   "texto": "Passo firme e cabeça erguida."
+  },
+  {
+   "id": "p036",
+   "ato": "P",
+   "situacao": "noite",
+   "texto": "As luzes dessa avenida nunca cansam."
+  },
+  {
+   "id": "p037",
+   "ato": "P",
+   "situacao": "volante",
+   "texto": "Banco pra frente, espelho, cinto. Fui."
+  },
+  {
+   "id": "p038",
+   "ato": "P",
+   "situacao": "volante",
+   "texto": "Esse volante puxa pra esquerda ou é impressão?"
+  },
+  {
+   "id": "p039",
+   "ato": "P",
+   "situacao": "volante",
+   "texto": "Devagar que a rua não é minha."
+  },
+  {
+   "id": "p040",
+   "ato": "P",
+   "situacao": "volante",
+   "texto": "Agora sim. Janela aberta e vamos."
+  },
+  {
+   "id": "p041",
+   "ato": "P",
+   "situacao": "velocidade",
+   "texto": "Tá rápido. Tá rápido demais."
+  },
+  {
+   "id": "p042",
+   "ato": "P",
+   "situacao": "velocidade",
+   "texto": "Minha mãe não pode saber disso."
+  },
+  {
+   "id": "p043",
+   "ato": "P",
+   "situacao": "velocidade",
+   "texto": "Segura firme, segura firme."
+  },
+  {
+   "id": "p044",
+   "ato": "P",
+   "situacao": "entalado",
+   "texto": "Linda. Entalou bonito."
+  },
+  {
+   "id": "p045",
+   "ato": "P",
+   "situacao": "entalado",
+   "texto": "Vai, vai, sai daí."
+  },
+  {
+   "id": "p046",
+   "ato": "P",
+   "situacao": "transito",
+   "texto": "Esse farol abre quando quer."
+  },
+  {
+   "id": "p047",
+   "ato": "P",
+   "situacao": "transito",
+   "texto": "Verde é pra andar, meu amor."
+  },
+  {
+   "id": "p048",
+   "ato": "P",
+   "situacao": "transito",
+   "texto": "A pé eu já tinha chegado."
+  },
+  {
+   "id": "p049",
+   "ato": "P",
+   "situacao": "parado",
+   "texto": "O que é que eu vim fazer aqui mesmo?"
+  },
+  {
+   "id": "p050",
+   "ato": "P",
+   "situacao": "parado",
+   "texto": "Eu tinha uma lista. Cadê a lista?"
+  },
+  {
+   "id": "p051",
+   "ato": "P",
+   "situacao": "parado",
+   "texto": "Um minuto parado aqui é um luxo."
+  },
+  {
+   "id": "p052",
+   "ato": "P",
+   "situacao": "parado",
+   "texto": "Ninguém olha pra ninguém nessa avenida."
+  },
+  {
+   "id": "p053",
+   "ato": "P",
+   "situacao": "museu",
+   "texto": "Esse vão ainda me impressiona."
+  },
+  {
+   "id": "p054",
+   "ato": "P",
+   "situacao": "museu",
+   "texto": "Um prédio pendurado. Que ideia."
+  },
+  {
+   "id": "p055",
+   "ato": "P",
+   "situacao": "parque",
+   "texto": "Mata no meio do concreto. Milagre."
+  },
+  {
+   "id": "p056",
+   "ato": "P",
+   "situacao": "parque",
+   "texto": "Aqui dentro nem parece São Paulo."
+  },
+  {
+   "id": "p057",
+   "ato": "P",
+   "situacao": "briga",
+   "texto": "Não vale a pena. Respira."
+  },
+  {
+   "id": "p058",
+   "ato": "P",
+   "situacao": "briga",
+   "texto": "Podia ter ficado quieta. Podia."
+  },
+  {
+   "id": "p059",
+   "ato": "P",
+   "situacao": "briga",
+   "texto": "Eu e essa minha boca."
+  },
+  {
+   "id": "p060",
+   "ato": "P",
+   "situacao": "esbarrao",
+   "texto": "Imagina, o ombro nem é meu."
+  },
+  {
+   "id": "p061",
+   "ato": "P",
+   "situacao": "esbarrao",
+   "texto": "Todo mundo olhando pro celular."
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "comentario": "Cores da pintura dos carros do trânsito. As quatro primeiras vêm da frota registrada no Brasil em janeiro de 2025 (dados da Senatran citados pela imprensa); é a frota nacional de todos os veículos, não só carros de São Paulo. O restante (32,3%) não tem divisão na fonte e a partilha abaixo é ESTIMADA.",
+ "fonte": [
+  "https://www.nsctotal.com.br/?p=7481421",
+  "https://motorshow.com.br/sem-cor-pelas-ruas-68-da-frota-de-veiculos-do-pais-e-monocromatica"
+ ],
+ "cores": [
+  {
+   "nome": "branca",
+   "hex": "#f2f2f2",
+   "participacao": 0.217,
+   "origem": "fonte"
+  },
+  {
+   "nome": "preta",
+   "hex": "#101114",
+   "participacao": 0.189,
+   "origem": "fonte"
+  },
+  {
+   "nome": "prata",
+   "hex": "#b9bdc2",
+   "participacao": 0.165,
+   "origem": "fonte"
+  },
+  {
+   "nome": "cinza",
+   "hex": "#5a5e64",
+   "participacao": 0.106,
+   "origem": "fonte"
+  },
+  {
+   "nome": "vermelha",
+   "hex": "#8a1216",
+   "participacao": 0.12,
+   "origem": "estimado"
+  },
+  {
+   "nome": "azul",
+   "hex": "#1c2e52",
+   "participacao": 0.08,
+   "origem": "estimado"
+  },
+  {
+   "nome": "verde",
+   "hex": "#23402e",
+   "participacao": 0.04,
+   "origem": "estimado"
+  },
+  {
+   "nome": "bege",
+   "hex": "#b8a988",
+   "participacao": 0.04,
+   "origem": "estimado"
+  },
+  {
+   "nome": "vinho",
+   "hex": "#4a1218",
+   "participacao": 0.031,
+   "origem": "estimado"
+  },
+  {
+   "nome": "amarela",
+   "hex": "#d4a017",
+   "participacao": 0.012,
+   "origem": "estimado"
+  }
+ ]
+}

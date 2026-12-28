@@ -1,0 +1,282 @@
+{
+ "comentario": "Levantamento do testador na busca pública do Sketchfab (recado BA, 27/12/2026): licença CC BY, CC BY-SA ou CC0 segundo a busca. NADA foi baixado nem conferido ainda: falta o segredo SKETCHFAB_TOKEN. Antes de usar: conferir a licença na página, sinais de extração de jogo, emblemas e nomes de empresa.",
+ "onibus": [
+  [
+   "Caio Apache Vip IV",
+   "lael.eugenio",
+   "9d368d4f",
+   135000
+  ],
+  [
+   "Caio Apache Vip 1",
+   "elrcicero2",
+   "2f23a577",
+   220000
+  ],
+  [
+   "Caio Apache VIP III MB OF 1721",
+   "sousasantosr524",
+   "e62c2476",
+   261000
+  ],
+  [
+   "Caio Millennium Volvo B10M",
+   "Dayzaplandia",
+   "1b6eabc2",
+   80000
+  ],
+  [
+   "Marcopolo Torino VW17-230",
+   "frankfkn",
+   "dbb5b344",
+   406000
+  ],
+  [
+   "Torino 2022",
+   "frankfkn",
+   "497eb3c6",
+   428000
+  ],
+  [
+   "Torino BYD elétrico",
+   "lael.eugenio",
+   "7395e1d0",
+   357000
+  ],
+  [
+   "Marcopolo Gran Viale",
+   "frankfkn",
+   "1d32015c",
+   378000
+  ],
+  [
+   "Busscar Ecoss MB OF-1721",
+   "PaTHE",
+   "db6df9e4",
+   144000
+  ],
+  [
+   "Busscar Micruss (micro)",
+   "nokillnando",
+   "60c006be",
+   41000
+  ],
+  [
+   "Cee Urbano C7 Volvo B340M",
+   "cr3dmods",
+   "bacf3741",
+   11000
+  ],
+  [
+   "Volvo 7900A Hybrid 2014",
+   "tonielpro520",
+   "a2b47c32",
+   1000000
+  ],
+  [
+   "Caio Millennium 2",
+   "andarilho_sp",
+   "22d114db",
+   161000
+  ],
+  [
+   "Caio Foz Super II",
+   "andarilho_sp",
+   "82adae6a",
+   59000
+  ],
+  [
+   "Caio Vitoria 1620 MB",
+   "lael.eugenio",
+   "4e5aaee7",
+   254000
+  ],
+  [
+   "Neobus Mega Plus",
+   "miguterj2106",
+   "d1cbf7d3",
+   243000
+  ],
+  [
+   "Comil Svelto 2000",
+   "guilhermescosta",
+   "a3338cc1",
+   25000
+  ],
+  [
+   "Marcopolo Senior G6 (micro)",
+   "frankfkn",
+   "2440d8f9",
+   509000
+  ]
+ ],
+ "motos": [
+  [
+   "Honda NXR Bros 2003",
+   "andersonfo",
+   "2e88ff65",
+   44000
+  ],
+  [
+   "Honda Bros NXR 125 2015",
+   "luisjaime0235",
+   "434691f9",
+   322000
+  ],
+  [
+   "Honda PCX 2023",
+   "parchin666",
+   "acaa6b37",
+   150000
+  ],
+  [
+   "125cc Naked Motorcycle",
+   "drydoctoregg",
+   "c8c2a4c0",
+   189000
+  ],
+  [
+   "Yamaha XTZ 250 Lander",
+   "lf.tavares",
+   "9c0d7d32",
+   418000
+  ],
+  [
+   "Honda Super Cub",
+   "jintrim3",
+   "9ce55422",
+   334000
+  ],
+  [
+   "Honda SH 125",
+   "steveconrad82",
+   "07e1bc00",
+   92000
+  ],
+  [
+   "Pulsar 135 LS",
+   "EmanuelRestrepoVelez",
+   "36d04d99",
+   24000
+  ],
+  [
+   "Mid-poly street motorcycle",
+   "tonycheuk",
+   "6c576c90",
+   15000
+  ]
+ ],
+ "vans": [
+  [
+   "Mercedes-Benz Sprinter",
+   "savelliy07",
+   "152f6280",
+   96000
+  ],
+  [
+   "Iveco Daily Van 2014",
+   "Max-7215",
+   "30003fba",
+   90000
+  ],
+  [
+   "Renault Master Panel Van",
+   "niev",
+   "b2148d89",
+   1200000
+  ],
+  [
+   "Fiat Fiorino",
+   "marcymac",
+   "beaf9dfe",
+   1400000
+  ]
+ ],
+ "policia": [
+  [
+   "PM Trailblazer",
+   "matheusendercraft06",
+   "0a0c9ab8",
+   891000
+  ],
+  [
+   "Renault Duster",
+   "ANDREO12",
+   "a253d913",
+   349000
+  ],
+  [
+   "VTR Força Tática grafia nova",
+   "duzzinvfx",
+   "182676cb",
+   156000
+  ],
+  [
+   "Brazilian Police Car",
+   "matheusendercraft06",
+   "9a5dcf88",
+   881000
+  ]
+ ],
+ "ambulancia": [
+  [
+   "Ambulance / Ambulancia",
+   "toxicsquall",
+   "0fdc8297",
+   399000
+  ]
+ ],
+ "guincho": [
+  [
+   "Realistic Tow Truck Flatbed",
+   "sahin.auto.garage.43",
+   "64d06a6a",
+   90000
+  ]
+ ],
+ "bicicleta": [
+  [
+   "B'Twin Triban 100 Road Bike",
+   "Tomasoo",
+   "14434330",
+   283000
+  ],
+  [
+   "Bicicleta",
+   "appoyarte",
+   "9894ad05",
+   196000
+  ]
+ ],
+ "sem_modelo_ainda": [
+  "CG 160",
+  "Biz",
+  "Pop",
+  "Fazer",
+  "XRE",
+  "ambulância no padrão brasileiro",
+  "carro funerário",
+  "carro-forte",
+  "táxi"
+ ],
+ "caminhoes": [
+  [
+   "Delivery Volkswagen 9.150",
+   "lael.eugenio",
+   "4cfbd655",
+   90000
+  ],
+  [
+   "Kia Bongo 2012",
+   "teenlin3",
+   "bf0bb804",
+   1500000
+  ],
+  [
+   "Garbage Truck",
+   "CMBC",
+   "36eb6740",
+   345000
+  ]
+ ]
+}

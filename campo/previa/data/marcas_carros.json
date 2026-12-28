@@ -1,0 +1,64 @@
+{
+ "comentario": "Nomes fictícios de paródia para fabricantes e modelos, aprovados pelo Victor em 27/12/2026 (recados BM, BN e BO). FASE FUTURA: nada disto está no jogo ainda; hoje os carros rodam sem emblema. Regra: o nome é trocadilho ou tradução, nunca o nome real com uma letra mudada; o emblema é um desenho original em SVG; antes de fixar, conferir que não é marca ou modelo de carro que já existe.",
+ "fabricantes": {
+  "Hyundai": {
+   "nome": "Myownnight",
+   "modelos": {
+    "HB20": "420"
+   }
+  },
+  "Chevrolet": {
+   "nome": "Kaassouffle",
+   "modelos": {
+    "Vectra": "Spektra"
+   }
+  },
+  "Volkswagen": {
+   "nome": "Doppelgänger",
+   "modelos": {
+    "Gol": "Tor",
+    "Fox": "Fuchs"
+   }
+  },
+  "Ford": {
+   "nome": "Vau",
+   "modelos": {
+    "Fiesta": "Balada"
+   }
+  },
+  "Fiat": {
+   "nome": "Fiasco",
+   "modelos": {
+    "Uno": "Um"
+   }
+  },
+  "Honda": {
+   "nome": "Kazan",
+   "emblema": "monte Fuji vetorizado em prata",
+   "modelos": {
+    "Civic": "Cidadão"
+   }
+  },
+  "Jeep": {
+   "nome": null,
+   "modelos": {
+    "Compass": "Bússola"
+   }
+  },
+  "Toyota": {
+   "nome": "Origami",
+   "emblema": "pássaro de papel dobrado, vetorizado em prata",
+   "modelos": {
+    "Corolla": "Coroa",
+    "Hilux": "Altaluz",
+    "Corolla Cross": "Coroa Cruz"
+   }
+  }
+ },
+ "a_conferir": [
+  "Fuchs: de memória, é nome de um blindado alemão (TPz Fuchs) e de marcas de rodas e de lubrificantes; conferir antes de fixar",
+  "420: de memória, a BMW usa 420i e 420d como nome de versão; conferir antes de fixar",
+  "Coroa: fica perto de Corona e Crown, que são modelos reais da própria Toyota; conferir se o Victor quer manter"
+ ],
+ "sem_nome_ainda": "os demais fabricantes e modelos do catálogo; propor no mesmo espírito quando a fase chegar"
+}

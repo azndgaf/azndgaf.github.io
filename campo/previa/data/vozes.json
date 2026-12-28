@@ -1,0 +1,327 @@
+{
+ "comentario": "ELENCO FINAL DA RUA, decidido pelo Victor de ouvido em 27/12/2026 (recados DU e DV): só estas 21 vozes. Lax Whisper é do jogador e Bah é da protagonista: nunca usar em ninguém da rua. Todas as outras, inclusive as reservas da biblioteca, estão fora.",
+ "modelo": "eleven_v4",
+ "vozes": [
+  {
+   "nome": "MarcusAlemao - Warm, Casual",
+   "sexo": "m",
+   "idade": "adulto",
+   "sotaque": "paulistano",
+   "timbre": "suave",
+   "energia": "baixa",
+   "id": "5IjRROLPhTcQfWNFH7GD",
+   "estado": "aprovada",
+   "secoes": [
+    "dez vozes"
+   ]
+  },
+  {
+   "nome": "Fabio - Confident",
+   "sexo": "m",
+   "idade": "adulto",
+   "sotaque": "nordestino",
+   "timbre": "neutro",
+   "energia": "firme",
+   "id": "r8HSMCtN8enikEaw40jM",
+   "estado": "aprovada",
+   "secoes": [
+    "dez vozes"
+   ]
+  },
+  {
+   "nome": "Vilaca - Energetic",
+   "sexo": "m",
+   "idade": "adulto",
+   "sotaque": "mineiro",
+   "timbre": "enérgico",
+   "energia": "alta",
+   "id": "VTOydm0boYf1E4rUz1Qx",
+   "estado": "aprovada",
+   "secoes": [
+    "dez vozes"
+   ]
+  },
+  {
+   "nome": "Rafael - Carioca Accent",
+   "sexo": "m",
+   "idade": "jovem",
+   "sotaque": "carioca",
+   "timbre": "neutro",
+   "energia": "media",
+   "id": "OnbWuebEBkyajRrZM9LQ",
+   "estado": "aprovada",
+   "secoes": [
+    "dez vozes"
+   ]
+  },
+  {
+   "nome": "Larissa Diniz",
+   "sexo": "f",
+   "idade": "jovem",
+   "sotaque": "paulistano",
+   "timbre": "neutro",
+   "energia": "media",
+   "id": "4PNBmCCUBwRktp7B7R1y",
+   "estado": "aprovada",
+   "secoes": [
+    "dez vozes"
+   ]
+  },
+  {
+   "nome": "Lala B. - Upbeat",
+   "sexo": "f",
+   "idade": "adulto",
+   "sotaque": "paulistano",
+   "timbre": "enérgico",
+   "energia": "alta",
+   "id": "Jcktwk9Pl4yzm5vqSdT1",
+   "estado": "aprovada",
+   "secoes": [
+    "dez vozes"
+   ]
+  },
+  {
+   "nome": "Dani - Warm Brazilian Social Media Voice",
+   "sexo": "f",
+   "idade": "adulto",
+   "sotaque": "carioca",
+   "timbre": "suave",
+   "energia": "media",
+   "id": "PznTnBc8X6pvixs9UkQm",
+   "estado": "aprovada",
+   "secoes": [
+    "dez vozes"
+   ]
+  },
+  {
+   "nome": "Francisco Goulart - Warm, Clear",
+   "sexo": "m",
+   "idade": "idoso",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "suave",
+   "energia": null,
+   "id": "lsVACC2oLz8DkxKi13l5",
+   "estado": "aprovada",
+   "secoes": [
+    "idosos"
+   ]
+  },
+  {
+   "nome": "Edna - Warm, Motherly and Calm",
+   "sexo": "f",
+   "idade": "idoso",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "suave",
+   "energia": null,
+   "id": "FrCDCQwye0euHmliGxP9",
+   "estado": "aprovada",
+   "secoes": [
+    "idosos",
+    "reservas da biblioteca"
+   ]
+  },
+  {
+   "nome": "Davi - Deep timbre, Natural speech",
+   "sexo": "m",
+   "idade": "jovem",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "grave",
+   "energia": null,
+   "id": "hlq7K86mwNAjLpvQ9uMz",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  },
+  {
+   "nome": "Eduardo - Streamer, Brazilian",
+   "sexo": "m",
+   "idade": "jovem",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "suave",
+   "energia": null,
+   "id": "R2wd0DF39XU6eENe9jkF",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  },
+  {
+   "nome": "Jonas - Dynamic, Lively, Friendly",
+   "sexo": "m",
+   "idade": "jovem",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "energico",
+   "energia": null,
+   "id": "wTABSOIKENuRDeLiHYDF",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes",
+    "reservas da biblioteca"
+   ]
+  },
+  {
+   "nome": "Will Brian - Conversational & Expressive",
+   "sexo": "m",
+   "idade": "adulto",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "grave",
+   "energia": null,
+   "id": "6TTixGON25Rq6y6JrW7V",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  },
+  {
+   "nome": "Betinho - Formal",
+   "sexo": "m",
+   "idade": "idoso",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "neutro",
+   "energia": null,
+   "id": "YTrpcDXt3fIRTDzyUzZM",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  },
+  {
+   "nome": "Gabriel - Casual",
+   "sexo": "m",
+   "idade": "jovem",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "neutro",
+   "energia": null,
+   "id": "BECjFqjKpX1jVslC0trK",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes",
+    "reservas da biblioteca"
+   ]
+  },
+  {
+   "nome": "Tatiana - Velvet Deep & Long-Form",
+   "sexo": "f",
+   "idade": "jovem",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "grave",
+   "energia": null,
+   "id": "l5wTjEH1vxiX3OmxRV3i",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  },
+  {
+   "nome": "Roberta - Smooth and Confident",
+   "sexo": "f",
+   "idade": "jovem",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "suave",
+   "energia": null,
+   "id": "RGymW84CSmfVugnA5tvA",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes",
+    "reservas da biblioteca"
+   ]
+  },
+  {
+   "nome": "Rafaella - Deep & Natural AI Assistant",
+   "sexo": "f",
+   "idade": "adulto",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "grave",
+   "energia": null,
+   "id": "J7YJHN3HA03m6jg4lzBk",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  },
+  {
+   "nome": "Monica - Bright, Clear",
+   "sexo": "f",
+   "idade": "adulto",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "agudo",
+   "energia": null,
+   "id": "YLbVGkIB1qwI47brsSiF",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  },
+  {
+   "nome": "Lucinda - Earthy and Wise",
+   "sexo": "f",
+   "idade": "idoso",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "grave",
+   "energia": null,
+   "id": "fs3nd19KF2GO2hLTzkBm",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  },
+  {
+   "nome": "Bianca - Raspy and Animated",
+   "sexo": "f",
+   "idade": "idoso",
+   "sotaque": "brasileiro (sem região no rótulo)",
+   "timbre": "rouco",
+   "energia": null,
+   "id": "HReOQZPV9tH5iTEnSbGo",
+   "estado": "aprovada",
+   "secoes": [
+    "mais vozes"
+   ]
+  }
+ ],
+ "fora": [
+  "Victor Hugo - Warm & Casual",
+  "Jenifer",
+  "Raul - Serious",
+  "Sara - Didactic & Reliable",
+  "Carlitos - Upbeat & Friendly Explainer",
+  "Marcelo Paulista - Calm & Friendly",
+  "Caio - Professor, Clear, Warm",
+  "Clayton - Friendly Brazilian Creator",
+  "Isabel - Informative",
+  "Raquel - Expressive and Energetic",
+  "Rivs",
+  "Keren - Sweet, Vibrant and Rhythmic",
+  "Amandoca - Fun, Breathy and Vibrant",
+  "Roberta - Casual, Engaging and Clear",
+  "Fernanda - Formal, Polite and Direct",
+  "Carla - Children's Story Narrator",
+  "Ana Dias - Engaging, Smooth and Forceful",
+  "Fernanda - Formal and Neutral",
+  "Ana Alice - Friendly & Clear",
+  "Nina M.",
+  "Amanda Kelly - Sweet, Warm and Clear",
+  "Yasmin Alves - Light, Clear and Musical",
+  "Alcione - Soft, Energetic and Tender",
+  "Carla - Clear, Confident and Firm",
+  "Carla - Energetic and Confident",
+  "Evelin Perdomo - Smooth and Expressive",
+  "Carla - Inviting, Warm and Helpful",
+  "Elena Vinter - Sofisticada e Confiável",
+  "Marianne - Customer service",
+  "Geni e o Zefelin",
+  "Ana - Relaxed, Clear and Calming",
+  "Luana - Stoic, Witty and Confident",
+  "Livia - Warm, Expressive and Calm",
+  "Giselli",
+  "Bia - Direct and Assertive",
+  "Nayara Técia ",
+  "Thais - Youthful and Feminine",
+  "Raquel",
+  "Mariana M",
+  "Brian – Clear, Natural & Educational",
+  "Michele - Calm, Moderate and Warm",
+  "Brian - Natural, Engaging & Expressive"
+ ]
+}
