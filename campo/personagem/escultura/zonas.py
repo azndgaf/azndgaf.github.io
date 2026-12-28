@@ -9,7 +9,7 @@ def linha(nome,x,y,z):
 def sobr(nome,x,y,z):
     """(dentro 0..1, posição ao longo, altura relativa, direção do pelo em graus)"""
     ax=np.abs(x);sx=[1.15,1.7,2.6,3.6,4.6,5.45]
-    ey=np.interp(ax,sx,[1.70,1.82,2.00,2.12,2.02,1.62] if nome=='ela' else [1.25,1.42,1.62,1.78,1.70,1.28])+np.where(x>0,.05,-.03)
+    ey=np.interp(ax,sx,[1.34,1.44,1.62,1.76,1.68,1.28] if nome=='ela' else [1.12,1.27,1.46,1.62,1.54,1.12])+np.where(x>0,.05,-.03)
     lg=np.interp(ax,sx,[.18,.32,.34,.28,.18,.06] if nome=='ela' else [.26,.38,.38,.33,.22,.08])
     r=(y-ey)/lg;return np.exp(-r**4)*sm(1.02,1.75,ax)*sm(5.7,5.0,ax)*(z>-3),ax,r
 CX=dict(ela=2.62,ele=2.98)

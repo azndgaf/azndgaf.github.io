@@ -4,7 +4,7 @@ from scipy.spatial.distance import cdist
 from scipy.spatial import cKDTree
 A=os.path.dirname(os.path.abspath(__file__));NOME=sys.argv[1];NIV=int(sys.argv[2]) if len(sys.argv)>2 else 0;ELA=NOME=='ela'
 # medidas da base que mudam de um para o outro (cm)
-K_=dict(ela=dict(boca=-6.92,cx=2.62,su=[-5.95,-5.84,-5.74,-5.95,-6.42,-6.95],sb=[-7.9,-7.84,-7.62,-7.30,-6.95],dy=0,palp=.30,bai=-.50),ele=dict(boca=-7.25,cx=2.98,su=[-6.50,-6.40,-6.32,-6.48,-6.85,-7.25],sb=[-8.15,-8.10,-7.95,-7.65,-7.25],dy=-.35,palp=.175,bai=-.50))[NOME]
+K_=dict(ela=dict(boca=-6.92,cx=2.62,su=[-5.95,-5.84,-5.74,-5.95,-6.42,-6.95],sb=[-7.9,-7.84,-7.62,-7.30,-6.95],dy=0,palp=.345,bai=-.50),ele=dict(boca=-7.25,cx=2.98,su=[-6.50,-6.40,-6.32,-6.48,-6.85,-7.25],sb=[-8.15,-8.10,-7.95,-7.65,-7.25],dy=-.35,palp=.215,bai=-.50))[NOME]
 d=np.load('/home/claude/tmp/base_%s.npz'%('female' if ELA else 'male'));X=d['X'];F=d['F'];UV=d['uv']
 def sm(a,b,x): t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
 fr=np.nonzero((X[:,2]>-1.5)|((X[:,1]<-10.5)&(X[:,2]>-12))|((X[:,1]>6)&(X[:,2]>-9)))[0]
@@ -22,13 +22,13 @@ def par(p,dx=0,dy=0,dz=0,ass=(0,0,0)):
 if NOME=='ela':
     # --- linha do meio
     meio(8,-.42,-.12);meio(5,-.20,.04);meio(2.2,0,-.06);meio(.75,-.05,-.10);meio(-.7,0,.10,.03);meio(-1.9,.05,.06,.05);meio(-3.1,.36,-.24,.07);meio(-4.6,.22,-.02,.03)
-    meio(-5.75,.30,.10,.02);meio(-6.6,.18,.06,-.01);meio(-7.6,.02,.16,-.02);meio(-8.35,.06,-.02,-.02);meio(-9.7,.14,.04,-.04);meio(-11.0,.40,-.02,-.05)
+    meio(-5.75,.10,.06,.02);meio(-6.6,.16,.03,-.01);meio(-7.6,.14,.08,-.02);meio(-8.35,.06,-.02,-.02);meio(-9.7,.14,.04,-.04);meio(-11.0,.40,-.02,-.05)
     # --- pares
     par(frente(1.80,-.10),-.03,-.05,0,(0,.01,0));par(frente(4.80,-.05),.08,.17,-.02,(0,.03,0))             # cantos do olho: de fora mais alto
     par(frente(3.3,.95),0,.05,.0,(0,.03,0));par(frente(3.4,-.75),0,.03,.05)
-    par(frente(3.2,2.0),.0,.12,.04,(0,.06,0));par(frente(5.0,1.7),-.06,.16,-.10,(0,.05,0));par(frente(1.4,1.9),.0,-.04,.02)  # sobrancelha
+    par(frente(3.2,2.0),.0,-.14,.10,(0,.06,0));par(frente(5.0,1.7),-.06,-.04,-.04,(0,.05,0));par(frente(1.4,1.9),.0,-.16,.05)  # sobrancelha
     par(frente(1.72,-3.75),-.08,.14,.02,(.03,.02,0));par(frente(.9,-3.0),-.08,.26,-.12)                              # asa e ponta
-    par(frente(2.60,-6.92),-.04,.40,.06,(.03,.085,-.02));par(frente(1.4,-5.95),.0,.27,.10,(0,.02,0));par(frente(1.5,-7.6),.0,.02,.10)
+    par(frente(2.60,-6.92),-.06,.35,.06,(.02,.055,-.02));par(frente(1.4,-5.95),-.05,.08,.05,(0,.02,0));par(frente(1.5,-7.6),-.05,.14,.04)
     par(frente(5.0,-2.1),.0,.16,.10,(0,.05,.03));par(lado(-1.8,-2.6),-.34,.12,.10);par(lado(-1.8,-4.6),-.36,0,0);par(lado(-5.2,-4.4),-.26,.05,0);par(frente(4.6,-5.6),-.28,.10,-.10)       # maçã e cavado
     par(lado(-8.0,-4.0),-.62,.32,.05,(.03,0,0));par(lado(-7.2,-6.0),-.50,.20,.05);par(frente(3.0,-9.6),-.50,.26,-.05);par(frente(1.6,-10.3),-.36,.30,-.03)     # mandíbula e queixo
     par(lado(2.5,-6.0),-.52,-.05,0);par(lado(6.0,-7.5),-.62,-.30,0);par(frente(4.2,5.6),-.34,-.22,-.02);par(frente(3.2,8.4),-.30,-.42,-.10);par(lado(2.5,-1.8),-.24,0,.08)                               # crânio
@@ -96,6 +96,10 @@ for v,R,s_ in zip(OL,RG,(1,-1)):
     q=Q-c;lx=q[:,0]/1.35;m=np.clip(1-lx**2,0,1)*np.where(q[:,1]>b0-.05,np.exp(-((q[:,1]-b0)/.42)**2),0)*(q[:,2]>-.2)*sm(R+.9,R+.3,np.linalg.norm(q,axis=1));Q[:,1]+=dy*m
     q=Q-c;m=np.clip(1-(q[:,0]/1.35)**2,0,1)*np.where(q[:,1]<b1+.05,np.exp(-((q[:,1]-b1)/.38)**2),0)*(q[:,2]>-.2)*sm(R+.9,R+.3,np.linalg.norm(q,axis=1));Q[:,1]+=(K_['bai']-b1)*m       # a de baixo encosta na íris
     q=Q-c;dd=np.linalg.norm(q,axis=1);n_=q/dd[:,None];th=np.arccos(np.clip(n_[:,2],-1,1));Rc=R+.02+.085*np.exp(-(th/.52)**4);m=(n_[:,2]>.45)&(dd>R-.25)&(dd<Rc)&(np.abs(q[:,0])<1.25);Q[m]=c+n_[m]*Rc[m][:,None]
+    nq=np.zeros_like(Q);fn=np.cross(Q[F[:,2]]-Q[F[:,0]],Q[F[:,3]]-Q[F[:,1]])
+    for i_ in range(3):
+        for j_ in range(4): nq[:,i_]+=np.bincount(F[:,j_],fn[:,i_],len(Q))
+    q=Q-c;dd=np.linalg.norm(q,axis=1);n_=q/dd[:,None];nq/=np.linalg.norm(nq,axis=1,keepdims=True)+1e-9;m=((nq*n_).sum(1)<-.35)&(n_[:,2]>.2)&(dd<R+.22)&(np.abs(q[:,0])<1.2);Q[m]=c+n_[m]*(R-.10)          # o avesso da pálpebra fica escondido atrás do globo
     print('pálpebra',s_,'cima %.2f -> %.2f'%(b0,borda(c,R,s_,True)),'baixo %.2f'%b1,'íris vai de -.58 a .58')
 # pálpebra encosta no globo nos cantos; carúncula no canto de dentro
 CAR=[]

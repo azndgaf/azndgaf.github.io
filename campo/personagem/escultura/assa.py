@@ -3,7 +3,7 @@ import numpy as np,sys,os,ctypes,cv2,bpy,time
 from scipy.spatial import cKDTree
 from zonas import *
 NOME=sys.argv[1];W=int(sys.argv[2]) if len(sys.argv)>2 else 4096;ELA=NOME=='ela';A=os.path.dirname(os.path.abspath(__file__));SA=A+'/../protagonistas/';os.makedirs(SA,exist_ok=True);t0=time.time()
-FICHA=dict(ela=dict(mel=.80,san=.24,lab=.86,sard=.55,oliva=.05),ele=dict(mel=.62,san=.25,lab=.50,sard=.12,oliva=.08))[NOME]
+FICHA=dict(ela=dict(mel=.82,san=.17,lab=.74,sard=.55,oliva=.05),ele=dict(mel=.64,san=.18,lab=.50,sard=.12,oliva=.08))[NOME]
 PELO=np.array([.022,.013,.0085]) if ELA else np.array([.018,.0115,.008])
 R=ctypes.CDLL('/home/claude/tmp/raster.so');C_=ctypes.CDLL('/home/claude/tmp/ruido.so');pt=lambda a:a.ctypes.data_as(ctypes.c_void_p)
 def gr(p,s=1): p=np.ascontiguousarray(p,'f4');o=np.empty(len(p),'f4');C_.grad(ctypes.c_long(len(p)),pt(p),pt(o),s);return o
@@ -46,9 +46,9 @@ Pu=(e1*s2[:,1:]-e2*s1[:,1:])/de;Pv=(e2*s1[:,:1]-e1*s2[:,:1])/de;tt=np.repeat(np.
 nf=nor(np.cross(e1,e2));Gu=nor(np.cross(Pv,nf));Gu*=np.sign((Gu*Pu).sum(1,keepdims=True));Gv=nor(np.cross(nf,Pu));Gv*=np.sign((Gv*Pv).sum(1,keepdims=True))
 nl,ml=raster(TL,UL,NL);tb,_=raster(np.arange(len(TL)*3).reshape(-1,3),UL,np.repeat(np.concatenate([Gu,Gv],1),3,0));print('leve no UV %.0fs'%(time.time()-t0))
 # ---------- escultura no UV
-F2=d['F'];U2=empac(d['uv']);V=d['V'].astype(float);NV=normais(V,F2).astype('f4');at=np.concatenate([NV,d['ref'],d['H'][:,None]],1).astype('f4');del V
+F2=d['F'];U2=empac(d['uv']);V=d['V'].astype(float);NV=normais(V,F2).astype('f4');at=np.concatenate([NV,d['ref'],d['H'][:,None],V],1).astype('f4');del V
 T=np.concatenate([F2[:,[0,1,2]],F2[:,[0,2,3]]]);uc=np.concatenate([U2[:,[0,1,2]],U2[:,[0,2,3]]]);o,mk=raster(T,uc,at);del T,uc,at;mk&=ml;ix=np.nonzero(mk)[0];print('escultura no UV %.0fs, cobre %.0f%%'%(time.time()-t0,mk.mean()*100))
-nh=nor(o[ix,:3]);r=o[ix,3:6];hh=o[ix,6];n0=nor(nl[ix]);Tn=tb[ix,:3];Bn=tb[ix,3:]
+nh=nor(o[ix,:3]);r=o[ix,3:6];hh=o[ix,6];pp=o[ix,7:10];n0=nor(nl[ix]);Tn=tb[ix,:3];Bn=tb[ix,3:]
 Tn=nor(Tn-n0*(Tn*n0).sum(1,keepdims=True));Bn=nor(Bn-n0*(Bn*n0).sum(1,keepdims=True));q=nh/np.maximum((nh*n0).sum(1,keepdims=True),.25)-n0
 c_=(Tn*Bn).sum(1);a_=(q*Tn).sum(1);b_=(q*Bn).sum(1);dt=np.maximum(1-c_*c_,.05);al=(a_-c_*b_)/dt;be=(b_-c_*a_)/dt;rx=-al;ry=be           # q = -T rx + B ry
 # ---------- cavidade: o quanto o ponto está abaixo da vizinhança
@@ -60,16 +60,21 @@ x,y,z=r.T;ax=np.abs(x);G=lambda cx,cy,cz,rx,ry,rz:np.exp(-(((ax-cx)/rx)**2+((y-c
 n1=gr(r*.55,1);n2=gr(r*1.7,2);n3=gr(r*5.2,3);n4=gr(r*15,4);n5=gr(r*.9+7,5)
 mel=FICHA['mel']*(1+.16*n1+.13*n2+.10*n3+.07*n4);san=FICHA['san']*(1+.55*n5+.45*gr(r*2.6,6)+.40*gr(r*8,7))
 san+=.62*(.36*G(4.6,-2.9+dy,0,2.0,1.7,3)*(1+.5*n2)+.46*G(0,-3.1+dy,4,1.3,1.2,2)+.40*G(1.75,-3.9+dy,2,.35,.7,1.2)+.22*G(0,-9.8,2,1.6,1.1,2)+.50*((ax>7.1)*sm(-5.4,-6.2,z)*sm(-11.5,-10.4,z)*sm(-6.4,-5.4,y)*sm(1.6,.8,y))+.16*G(0,-4.9+dy,3,1.2,.6,1.5))
-palp=G(3.35,.55,1,2.0,.75,2);oli=G(2.7,-1.15,1,1.5,.55,2);mel+=FICHA['mel']*(.36*palp+.24*oli+.14*G(0,-6.9+dy,3,3.4,1.9,3)-.05*G(0,4,1,4,2,4));san+=-.12*palp-.05*oli-.07*G(0,4.5,1,4,2,4);mel+=.05*palp
+palp=G(3.35,.55,1,2.0,.75,2);oli=G(2.7,-1.15,1,1.5,.55,2);mel+=FICHA['mel']*(.12*palp+.24*oli+.14*G(0,-6.9+dy,3,3.4,1.9,3)-.05*G(0,4,1,4,2,4));san+=-.12*palp-.05*oli-.07*G(0,4.5,1,4,2,4);mel+=.05*palp
 marg=np.exp(-((np.hypot((ax-3.32)/1.55,(y+.02)/.60)-1)/.10)**2)*(z>-.6);                                                            # beira da pálpebra
+# raiz dos cílios: faixa fina e escura na beira de cima, mais leve embaixo
+for ev in(d['eL'],d['eR']):
+    ce=ev.mean(0);Re=np.linalg.norm(ev-ce,axis=1).mean();qe=pp-ce;de_=np.linalg.norm(qe,axis=1)-Re;pt_=(de_<.2)&(qe[:,2]>.1)&(np.abs(qe[:,0])<1.3)&(nh[:,2]>.35);ub=np.clip(((qe[:,0]+1.3)/2.6*52).astype(int),0,51)
+    for cima in(1,-1):          # beira = o ponto mais baixo (ou mais alto) da pele que olha para a frente, em cada coluna
+        k=np.nonzero(pt_&(qe[:,1]*cima>-.05))[0];m_=np.full(52,9.);np.minimum.at(m_,ub[k],qe[k,1]*cima);m_=np.convolve(np.pad(m_,2,'edge'),np.ones(5)/5,'valid');f_=qe[k,1]*cima-m_[ub[k]];mel[k]+=sm(.075,.02,f_)*(1.3 if cima>0 else .4)*(1 if ELA else .7)
 # sarda, pinta, mancha de sol
 f1,f2,i_=cel(r*3.1,21);sa=np.exp(-(f1/.20)**2)*(i_>.52)*(sm(6.5,3.5,ax)*sm(-6.2,-3.2,y)*sm(.9,-.8,y)*(z>-3)+.25);mel+=FICHA['sard']*sa*(.35+.65*i_)*.55
 f1,f2,i_=cel(r*7.3,22);mel+=FICHA['sard']*np.exp(-(f1/.22)**2)*(i_>.70)*sm(6,3.5,ax)*sm(-5,-2.8,y)*sm(.9,-.6,y)*(z>-3)*.40
 for px,py,pr in(((2.9,-5.35,.075),(-5.6,-4.3,.06),(-3.1,-12.9,.09),(5.9,1.0,.05)) if ELA else ((-4.9,-3.4,.08),(1.6,3.6,.055),(4.2,-12.5,.10))): mel+=1.5*np.exp(-((np.hypot(x-px,y-py)+.02*n4)/pr)**4)*(z>-6)
-s_,t_,on=labio(NOME,x,y,z);wob=.035*gr(r*3.,31)+.02*n4;lab=sm(-.06,.07,s_+wob)*sm(-.06,.07,t_+wob)*on;mel=mel*(1-lab)+lab*(FICHA['mel']*(1.12 if ELA else .95)+.10*n3+.14*np.exp(-(np.minimum(s_,t_)/.10)**2));san=san*(1-lab)+lab*(FICHA['lab']*(1+.18*n2+.14*n4))
+s_,t_,on=labio(NOME,x,y,z);wob=.035*gr(r*3.,31)+.02*n4;lab=sm(-.06,.07,s_+wob)*sm(-.06,.07,t_+wob)*on;mel=mel*(1-lab)+lab*(FICHA['mel']*(1.22 if ELA else .95)+.10*n3+.14*np.exp(-(np.minimum(s_,t_)/.10)**2));san=san*(1-lab)+lab*(FICHA['lab']*(1+.18*n2+.14*n4))
 veia=np.exp(-(gr(r*.62,41)/.045)**2)*sm(4.2,5.6,ax)*sm(6.5,4.,y)*sm(.6,1.6,y)+.8*np.exp(-(gr(r*np.array([.55,.22,.55]),42)/.04)**2)*sm(-11.5,-13,y)
 P0=np.array([.700,.545,.435]);cor=P0*np.exp(-np.maximum(mel,.02)[:,None]*np.array([1.02,1.33,1.62])-np.maximum(san,0)[:,None]*np.array([.055,.72,.60]))
-cor*=np.array([.965,1.02,1.045]);cor*=1+veia[:,None]*np.array([-.07,-.015,.02])
+cor*=np.array([.99,1.015,.96]);cor*=1+veia[:,None]*np.array([-.07,-.015,.02])
 cor*=1+np.minimum(cav,.5)[:,None]*np.array([.14,.17,.18])
 def fio(ang,fa,fl,s):            # traço de pelo pintado na pele, na direção ang
     ca,sa_=np.cos(ang),np.sin(ang);u_=x*ca+y*sa_;v_=-x*sa_+y*ca;return gr(np.stack([u_*fl,v_*fa,z*fl*.6],1),s)

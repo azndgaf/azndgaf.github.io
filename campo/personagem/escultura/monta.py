@@ -111,21 +111,23 @@ pe=Tiras()
 w,sx,rr=sobr(NOME,x,y,z);R_,Nr,Xr=raizes(np.maximum(w,0)*(w>.15),620 if ELA else 560)
 for p,nr,xr in zip(R_,Nr,Xr):
     s=np.sign(xr[0]);a=abs(xr[0]);_,_,q=sobr(NOME,*xr);g=np.radians(np.interp(a,[1.1,1.6,2.4,3.4,4.6,5.5],[84,64,40,22,2,-22])-q*(16 if a>1.9 else 4)+rn.normal(0,11));t0=np.array([s*np.cos(g),np.sin(g),0]);t0=nor(t0-nr*(t0@nr));c=np.interp(a,[1.1,1.7,3.5,5.5],[.55,.80,.80,.45])*rn.uniform(.8,1.15);t=np.linspace(0,1,4);P=p-nr*.015+(t0*t[:,None]+np.array([s*.18,-.10,0])*(t**2)[:,None])*c+nr*(.075*np.sin(t*2.6))[:,None];pe.poe(P,np.repeat(nr[None],4,0),(.066 if ELA else .078)*(1-.5*t),espelha(TI[4]),rn.uniform(.7,1.1),(0,1),abre=.2)
+import trimesh;from trimesh.ray.ray_pyembree import RayMeshIntersector
 # cílios: raiz na beira da pálpebra, medida na malha
 uv_=Tiras();OLH=[];LAG=[];BOS=[]
 for v,s in((d['eL'],1),(d['eR'],-1)):
-    c=v.mean(0);R=np.linalg.norm(v-c,axis=1).mean();q=Q-c;dd=np.linalg.norm(q,axis=1);per=(dd<R+.20)&(q[:,2]>-.4)&(dd>R-.1);BO={}
+    c=v.mean(0);R=np.linalg.norm(v-c,axis=1).mean();BO={}
+    # a borda de verdade: raios de frente; o olho aparece onde o globo está na frente da pele
+    if s==1: RQ=RayMeshIntersector(trimesh.Trimesh(Q,np.concatenate([F[:,[0,1,2]],F[:,[0,2,3]]]),process=False))
+    us=np.linspace(-1.12,1.16,58);yy=np.linspace(-.85,.75,320);uu,yv=np.meshgrid(us,yy,indexing='ij');o_=np.stack([c[0]+uu.ravel()*s,c[1]+yv.ravel(),np.full(uu.size,9.)],1);loc,ri,_=RQ.intersects_location(o_,np.tile([0,0,-1.],(len(o_),1)),multiple_hits=False);zp=np.full(uu.size,-9.);zp[ri]=loc[:,2]-c[2];ve=(np.sqrt(np.clip(R*R-uu**2-yv**2,0,None))>zp.reshape(uu.shape))&(uu**2+yv**2<R*R);abr_=ve.sum(1)>6;yb_=np.array([yv[k][ve[k]].min() if abr_[k] else np.nan for k in range(len(us))]);yc_=np.array([yv[k][ve[k]].max() if abr_[k] else np.nan for k in range(len(us))])
+    for cima,vals in((True,yc_),(False,yb_)):
+        u0,v0=us[abr_],vals[abr_];vs=np.convolve(np.pad(v0,2,'edge'),np.ones(5)/5,'valid');fy=(lambda u,u0=u0,vs=vs:np.interp(u,u0,vs));fz=(lambda u,fy=fy,R=R:np.sqrt(np.clip((R+.03)**2-np.asarray(u)**2-fy(u)**2,.02,None)));BO[cima]=(u0.min(),u0.max(),fy,fz)
+    print('abertura do olho',s,'%.2f x %.2f cm'%(np.ptp(us[abr_]),np.nanmax(yc_-yb_)))
     for cima in(True,False):
-        us=np.linspace(-1.38,1.28,38);ys=[];zs=[];uu=[]
-        for u in us:
-            k=per&(np.abs(q[:,0]*s-u)<.09)&((q[:,1]>-.12) if cima else (q[:,1]<.08))
-            if k.sum()<2: continue
-            kk=np.nonzero(k)[0];j=kk[q[kk,1].argmin() if cima else q[kk,1].argmax()];uu.append(u);ys.append(q[j,1]);zs.append(q[j,2])
-        fy=np.poly1d(np.polyfit(uu,ys,5));fz=np.poly1d(np.polyfit(uu,zs,5));BO[cima]=(min(uu),max(uu),fy,fz);n=(175 if ELA else 130) if cima else (85 if ELA else 60)
+        uu=us[abr_];fy,fz=BO[cima][2:];n=(175 if ELA else 130) if cima else (85 if ELA else 60)
         for k in range(n):
             u=np.interp((k+rn.random())/n,[0,1],[max(min(uu),-1.05),min(max(uu),1.24)]);f=(u+1.1)/2.35;p=c+np.array([u*s,fy(u)+(.015 if cima else -.015),fz(u)+.07]);le=(np.interp(f,[0,.3,.75,1],[.32,.52,.72,.62]) if cima else np.interp(f,[0,.5,1],[.18,.28,.32]))*rn.uniform(.8,1.12)*(1 if ELA else .82);ab=np.interp(f,[0,1],[-.40,.80]);ab=ab+.10*np.sin(k*2.1)+rn.normal(0,.05);t=np.linspace(0,1,5);up=(1 if cima else -1)
-            D=np.array([np.sin(ab)*s,0,np.cos(ab)]);P=p+(D*(t-.18*t**2)[:,None]+np.array([0,up,0])*((-.16*t+.80*t**2) if cima else (.22*t+.18*t**2))[:,None])*le;pe.poe(P,np.repeat(np.array([[0,up*.9,.4]]),5,0),(.0105 if cima else .0065)*(1-.85*t),TI[5],.14,(.4,.9),abre=.1)
-    OLH.append((c,R));BOS.append(BO);tt=np.linspace(max(BO[False][0],-1.25),min(BO[False][1],1.15),30);LAG.append(np.stack([c[0]+tt*s,c[1]+BO[False][2](tt)+.012,c[2]+BO[False][3](tt)+.005],1))
+            D=np.array([np.sin(ab)*s,0,np.cos(ab)]);P=p+(D*(t-.18*t**2)[:,None]+np.array([0,up,0])*((-.20*t+.62*t**2) if cima else (.22*t+.18*t**2))[:,None])*le;pe.poe(P,np.repeat(np.array([[0,up*.9,.4]]),5,0),(.0150 if cima else .0085)*(1-.85*t),TI[5],.07,(.4,.9),abre=.1)
+    OLH.append((c,R));BOS.append(BO);tt=np.linspace(BO[False][0]+.03,BO[False][1]-.03,34);LAG.append(np.stack([c[0]+tt*s,c[1]+BO[False][2](tt)+.004,c[2]+BO[False][3](tt)+.005],1))
 if not ELA:                      # barba de três dias também no contorno
     w=barba(x,y,z)*(1-(labio(NOME,x,y,z)[2]&(np.minimum(*labio(NOME,x,y,z)[:2])>-.05)))*(NC[:,2]>-.9)*fora[F].all(1);R_,Nr,Xr=raizes(w,5200)
     for p,nr in zip(R_,Nr): t0=nor(np.array([0,-1,.1])-nr*(nr@np.array([0,-1,.1]))+rn.normal(0,.35,3));c=rn.uniform(.06,.13);P=p+np.outer([0,1],nr*.62+t0*.7)*c;pe.poe(P,np.repeat(nr[None],2,0),np.array([.012,.006]),TI[5],rn.uniform(.5,.9),(.4,.9),abre=.2)
@@ -140,9 +142,9 @@ def junta(L_):
 OM=junta([dict(P=p,N=n,OL=l,T=t) for p,n,l,t in[globo(c,R) for c,R in OLH]])
 UM=[]
 for cc,s in zip(d['car'],(1,-1)):
-    p,n,l,t=globo(np.zeros(3),1,20,34);k=l*np.array([.27,.150,.13]);UM.append(dict(P=k+cc+np.array([0,.0,.02]),N=nor(l/np.array([.27,.150,.13])),T=t))
+    p,n,l,t=globo(np.zeros(3),1,20,34);k=l*np.array([.27,.165,.17]);UM.append(dict(P=k+cc+np.array([0,.0,.02]),N=nor(l/np.array([.27,.165,.17])),T=t))
 for P in LAG:
-    m=len(P);T_=nor(np.gradient(P,axis=0));a=np.linspace(0,2*np.pi,7);e1=nor(np.cross(T_,[0,0,1.]));e2=np.cross(T_,e1);r=.036*np.sin(np.linspace(.15,3,m));n=e1[:,None]*np.cos(a)[None,:,None]+e2[:,None]*np.sin(a)[None,:,None];V=P[:,None]+n*r[:,None,None];i=(np.arange(m-1)[:,None]*7+np.arange(6)).ravel();UM.append(dict(P=V.reshape(-1,3),N=n.reshape(-1,3),T=np.concatenate([np.stack([i,i+7,i+1],1),np.stack([i+1,i+7,i+8],1)])))
+    m=len(P);T_=nor(np.gradient(P,axis=0));a=np.linspace(0,2*np.pi,7);e1=nor(np.cross(T_,[0,0,1.]));e2=np.cross(T_,e1);r=.024*np.sin(np.linspace(.15,3,m));n=e1[:,None]*np.cos(a)[None,:,None]+e2[:,None]*np.sin(a)[None,:,None];V=P[:,None]+n*r[:,None,None];i=(np.arange(m-1)[:,None]*7+np.arange(6)).ravel();UM.append(dict(P=V.reshape(-1,3),N=n.reshape(-1,3),T=np.concatenate([np.stack([i,i+7,i+1],1),np.stack([i+1,i+7,i+8],1)])))
 UM=junta(UM)
 # ---------- camiseta: pele do tronco afastada, amaciada, cortada na linha da gola
 gola=lambda P:P[:,1]-((-18.9 if ELA else -18.4)+np.clip(-P[:,2]-3,-3,20)*(.42 if ELA else .40))
