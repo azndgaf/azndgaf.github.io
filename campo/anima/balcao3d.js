@@ -1,0 +1,24 @@
+// Quem atende no balcão: recebe os eventos de campo/sistemas/balcao.js e toca os clipes `atende_*`, um depois do outro, com pinça, saco e maquininha na mão.
+//   const b = new Balconista({ banco, ator, lugar, materia: casa.materiais.gente });  lugar: Object3D onde ela fica, +Z para o freguês
+//   b.evento('pega_pao');  b.quadro(dt, { mira });  b.oferta: null ou { p, q, obj } do saco estendido;  b.entregue(): alguém pegou;  b.maquina: null ou { p, q };  b.guardaMaquina()
+import * as THREE from 'three'; import { novaCena } from './anima.js'; import { objeto } from './objetos3d.js';
+const V3 = THREE.Vector3, Qt = THREE.Quaternion;
+const FILA = { olha_e_acena: ['atende_acena'], pega_pao: ['atende_pao', 'atende_pesa'], prepara: ['atende_pao', 'atende_pesa'], oferece_maquininha: ['atende_maquininha', 'atende_maquininha_espera'], entrega_sacola: ['atende_entrega'] };
+export class Balconista {
+  constructor({ banco, ator, lugar, materia = null, saco = null, aviso = () => {} }){ Object.assign(this, { banco, a: ator, lugar, aviso, fila: [], r: null, oferta: null, maquina: null, solto: false, guarda: false }); const cena = lugar.parent, O = this.O = { pinca: objeto('pinca'), saco: objeto('saco'), pao1: objeto('pao'), pao2: objeto('pao'), maquininha: objeto('maquininha') }; if (materia){ const M = new Map(); for (const k in O) O[k].traverse((m) => { if (m.isMesh){ if (!M.has(m.material)) M.set(m.material, materia(m.material.clone(), m.material.roughness)); m.material = M.get(m.material); } }); }
+    this.pronto = saco; for (const k in O) cena.add(O[k]); if (saco) cena.add(saco); for (const k of ['saco', 'pao1', 'pao2', 'maquininha']) O[k].visible = false; if (saco) saco.visible = false; this.abre = { pinca: [.7, .7], saco: [0, 0] }; this._repousa(); }
+  _mundo(p, q){ this.lugar.updateWorldMatrix(true, false); return { p: new V3(...p).applyMatrix4(this.lugar.matrixWorld), q: q.premultiply(this.lugar.getWorldQuaternion(new Qt())) }; }
+  _repousa(){ const c = this.a.C.atende_pao, p = new V3(), q = new Qt(); c.leObj('pinca', 0, p, q); const o = this._mundo(p.toArray(), q); this.O.pinca.position.copy(o.p); this.O.pinca.quaternion.copy(o.q); }
+  // saco que aparece na mão: até a balança é o de abrir; pronto, é o da loja, com a marca
+  _sacoDe(nome){ const troca = nome === 'atende_entrega' && this.pronto; if (this.pronto) this.pronto.visible = !!troca; this.O.saco.visible = !troca && nome !== 'atende_pao'; return troca ? this.pronto : this.O.saco; }
+  evento(clipe){ const f = FILA[clipe]; if (f) this.fila.push(...f); return !!f; }
+  entregue(){ this.solto = true; } guardaMaquina(){ this.guarda = true; }
+  get ocupada(){ return !!this.r || this.fila.length > 0; }
+  _comeca(n){ const O = this.O, obj = {}; if (/pao$/.test(n)) Object.assign(obj, { pinca: O.pinca, saco: this._sacoDe(n), pao1: O.pao1, pao2: O.pao2 }); else if (/pesa|entrega/.test(n)) obj.saco = this._sacoDe(n); else if (/maquin/.test(n)){ obj.maquininha = O.maquininha; O.maquininha.visible = true; } this.solto = false; this.n = n; this.obj = obj; if (/espera/.test(n)) this.guarda = false;
+    this.r = novaCena(this.banco, { ator: this.a, nome: n, raiz: this.lugar, objetos: obj, ate: n === 'atende_entrega' ? () => this.solto : null, aviso: (e) => { const A = this.abre; if (e.tipo === 'pinca_fecha') A.pinca[1] = .12; if (e.tipo === 'pinca_abre') A.pinca[1] = .8; if (e.tipo === 'saco_abre') A.saco = [.05, 1]; if (e.tipo === 'dobra') A.saco[1] = .55; if (e.tipo === 'oferece' && n === 'atende_entrega') this.oferta = { obj: obj.saco }; this.aviso(e, n); } }); }
+  quadro(dt, { mira = null, olhar = undefined } = {}){ if (this.r){ const n = this.n; this.r.passo(dt); if (n === 'atende_entrega'){ const s = this.obj.saco; if (this.solto && this.oferta) this.oferta = null; if (this.solto) this.obj.saco = null; void s; } if (/maquin/.test(n)){ const m = this.O.maquininha; m.updateMatrixWorld(true); this.maquina = /guarda/.test(n) ? null : { p: m.position.clone(), q: m.quaternion.clone() }; } if (this.oferta){ const s = this.oferta.obj; this.oferta.p = s.position.clone(); this.oferta.q = s.quaternion.clone(); }
+      if (n === 'atende_maquininha_espera' && this.guarda){ this.fila.unshift('atende_maquininha_guarda'); this.r = null; } else if (this.r.pronto){ this.r = null; if (/guarda/.test(n)) this.O.maquininha.visible = false; } if (!this.r && this.fila.length) this._comeca(this.fila.shift()); }
+    else if (this.fila.length) this._comeca(this.fila.shift());
+    if (!this.r){ const p = this.lugar.getWorldPosition(new V3()), e = new THREE.Euler().setFromQuaternion(this.lugar.getWorldQuaternion(new Qt()), 'YXZ').y; this.a.anda(dt, { x: p.x, y: p.y, z: p.z, vx: 0, vz: 0, olhar: olhar ?? e, mira: mira || undefined }); }
+    for (const k in this.abre){ const A = this.abre[k], d = A[1] - A[0]; if (Math.abs(d) > .002){ A[0] += d * Math.min(1, dt * (k === 'pinca' ? 18 : 6)); this.O[k].userData.abre(A[0]); } } }
+}

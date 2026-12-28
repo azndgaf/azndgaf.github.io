@@ -105,5 +105,23 @@ ator.reage('protege_esq', { ate: () => carroParou });             // protege_fre
 - Com o `CorpoVivo` não é preciso chamar: ele ouve o `esbarrao` e o `desviou` da Física. Se o esbarrão desequilibra, a Física assume, e a pessoa olha para trás depois de se segurar.
 - `toca('ombrada_esq')` toca o clipe de corpo inteiro, com o passo que abre para o lado, para cena combinada.
 
+## Balcão e mão do jogador
+Ver em `padaria.html`: a loja dos Interiores, a atendente e as mãos em primeira pessoa. Parte `balcao` do banco.
+```js
+const b = new Balconista({ banco, ator, lugar, materia: casa.materiais.gente, saco });  // lugar: Object3D no `loja.atendente`, +Z para o freguês
+b.evento('pega_pao');                       // os nomes são os de campo/sistemas/balcao.js; o que chegar no meio espera a vez
+b.quadro(dt, { mira });                     // no lugar de ator.anda()
+b.maquina; b.guardaMaquina();               // { p, q } da maquininha estendida; chame guarda quando aprovar
+b.oferta; b.entregue();                     // { p, q, obj } do saco estendido; ela segura até alguém pegar
+
+const eu = new PrimeiraPessoa(corpo, banco, { sexo: 'm' });
+eu.quadro(dt, { olho, yaw, chao, vx, vz }); camera.position.copy(olho).add(eu.puxa);   // puxa: o quanto o corpo se inclina para alcançar
+eu.pega({ obj, de: { p, q }, larg, alt, prof, fim });          // +Z do objeto para longe de quem pega, origem no meio do fundo
+eu.cartao({ obj, maquina: () => b.maquina, aprovou, fim });   eu.recebe({ obj, de, pegou, fim });   eu.naMao; eu.solta();
+```
+- O braço vai ao ponto exato, em qualquer altura: abaixo do alcance, a câmera desce junto. `eu.olhar` diz para onde virar os olhos.
+- `unidade(produto, n)`, em `padaria.html`, copia da prateleira só o pacote que saiu, com a marca.
+- Medidas que os clipes esperam (`LOJA`, em `oficina/balcao.mjs`): tampo a 1,27 m, a 38 cm do meio do corpo dela; cestão atrás a 1,05; balança 1,08 m à esquerda.
+
 ## Falta
 Porta-malas de sedã, furgão e caçamba (só o hatch foi feito: era o único com medida). Blocos 3 a 7, e do 8 a caminhada assada para a multidão de longe (hoje só há o nível 2, com esqueleto).

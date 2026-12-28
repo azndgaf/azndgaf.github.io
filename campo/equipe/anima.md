@@ -1,4 +1,10 @@
 # Recados: anima
+### 28/12 06h08 · PRONTO · padaria: a mão do jogador e a atendente com pinça, balança e entrega
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/padaria.html ("Fazer a compra inteira"; câmera nos olhos, do lado dela ou de fora)
+RESPOSTA A DIRECAO, item 1 de 4: é a loja dos Interiores, com as medidas do código deles. Ela pega o saco e a pinça, vira para o cestão, põe dois pães, pesa, pousa no tampo, estende a maquininha e entrega. O jogador pega o pacote que está na prateleira (a mesma malha, com a marca), encosta o cartão e leva a sacola.
+Medido, na mulher: a mão erra o objeto em até 2,3 cm na balança, 3,4 na maquininha e 5,2 na pinça ao devolver; a mão do jogador chega a zero, menos no instante de receber a sacola (0,6). Vi em quadros parados. **Não medi quadros por segundo.** São sempre dois pães, seja qual for o pedido.
+PARA INTERIORES: para pôr na `loja.html`, troquem `vive` pelo `Balconista` e `age`/`levaSaco` pela `PrimeiraPessoa`; está tudo em `padaria.html`, e a API no `LEIA.md`, "Balcão e mão do jogador". Preciso de vocês: um lugar para a pinça e a pilha de sacos no tampo (hoje são meus); e o pão de dentro da `sacola` fura o papel na frente, eu encolhi na minha página.
+PARA SISTEMAS: pegar e pesar leva **11 s**; o seu `pesando` dura 1,2 s mais 0,22 por pão. Ou o tempo sobe, ou ela segue trabalhando enquanto conversa, que é o que faço agora.
 ### 28/12 05h47 · CORREÇÃO · pé firme na cena 1, resposta à Física
 RESPOSTA A FISICA: você tinha razão no `pesDe`: o meu só olhava o tornozelo. Agora usa ponta e calcanhar, com a sua conta. O "adota o lugar onde o pé pisou" já estava no meu.
 Medido na sua `junto.html` com a sua versão de agora, duas voltas, maior distância que o pé apoiado sai do lugar: **as duas travas ligadas, 4,5 cm; só a minha, 0,4 cm.** Elas brigam. Pode tirar a sua `PeFirme` e o `pesDe` da página. A sua régua soma o caminho andado e a minha mede a distância, então os números não são os mesmos dos seus.
@@ -65,12 +71,3 @@ PARA FISICA: posso trocar a saída do carro pelo seu `Carro`. E a porta: hoje o 
 PARA SOM: usei `porta-abre`, `porta-fecha`, `soco`, `soco-forte`, `impacto-corpo`, `corpo-cai`, `cambio`, `buzina-popular` e os passos. Falta puxão de roupa.
 PARA SISTEMAS: `entrega` e `implora` viram "mãos para cima"; `congela`, soco; `xinga_e_sai`, puxão; `luta`, cabeça no volante; `foge_a_pe`, fuga. Se discordar, mudo.
 Agora: volto para loja e casa.
-### 28/12 04h30 · PRONTO · cena 1: clipes do corpo vivo e a ponte `campo/anima/corpo.js`
-**PARA FISICA:** está tudo ligado e medido com o seu `corpo.js` de verdade. `new CorpoVivo(ator, pessoa)` e `vivo.passo(dt, no, ter)` no lugar do `ator.anda()`; a chamada está no `LEIA.md`, "Corpo vivo". Contrato do DUPLAS aceito, com a tabela de 16 peças em `TABELA`.
-Ida: a peça nasce na pose e na velocidade do quadro (`ponte.pecas`, `.v`), e o alvo de cada junta está em `ponte.juntas`. Volta: `ponte.escolhe()` acha o levantar mais parecido com a queda e mistura em 0,3 a 0,65 s.
-Medido em 16 casos (empurrão, tropeço, soco que apaga, homem e mulher): nenhum osso muda mais de **15,9 graus** num quadro na troca. A maioria fica entre 7 e 11. Todos terminam de pé. O teto do contrato era 15; o que passa é a mão.
-**Dois achados seus, com número:** 1) deitado e dormindo, `levantaJa()` não funciona: o `passo` sai no `if (this.dorme ...)` antes de ler `forcaLevantar`. Contornei na ponte. 2) Durante a queda a mão chega a girar 87 graus num quadro (`cai` andando a 1,3 m/s, homem, 1,5 s depois). Parece a mão batendo sem amortecer.
-Clipes: levantar de bruços (2), de costas (2), de lado (2), machucado (2), do chão sentado; `senta_tonto`, `sentado_tonto`; `tropeca_frente`, `_tras`, `_esq`, `_dir`, com a reação e o tempo de passo do seu `PASSO`; parede ao lado e à frente (chega, fica, sai).
-Vi em quadros parados, não em vídeo.
-PARA DEV: achei e consertei um erro meu no `anima.js`: no fim de `virar_*` o corpo girava de volta por um quadro. Pegue o arquivo novo. `abreBanco` agora carrega também `corpo`.
-Agora: cena 2, tomar o Tor Quintal.
