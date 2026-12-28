@@ -1,13 +1,13 @@
 // O carro nosso inteiro, com os materiais de verdade (campo/carros/texturas), para quem o jogador dirige ou tem encostado: no máximo 2 por vez.
 // A malha vem de tools/carros/nosso0.mjs, já nos eixos do jogo. A chapa amassa com a MESMA lista de pancadas do resto do jogo (js/dano.js) e solta as mesmas peças (js/solta.js).
-import { THREE, U, lit } from './shared.js?v=63';
-import { abre, criaMateriais, pronto } from './materiais.js?v=63';
-import { criaPintura, texturasPintura } from './pintura.js?v=63';
-import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=63';
-import { agua } from './agua.js?v=63';
+import { THREE, U, lit } from './shared.js?v=64';
+import { abre, criaMateriais, pronto } from './materiais.js?v=64';
+import { criaPintura, texturasPintura } from './pintura.js?v=64';
+import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=64';
+import { agua } from './agua.js?v=64';
 import './paineis.js';
-import { casca } from './dano.js?v=63';
-import { matrizPeca } from './solta.js?v=63';
+import { casca } from './dano.js?v=64';
+import { matrizPeca } from './solta.js?v=64';
 const TEX = 'assets/carros/tex/', I4 = new THREE.Matrix4();
 async function leCheio(url){
   let b = await (await fetch(url)).arrayBuffer(); const g = new Uint8Array(b, 0, 2); if (g[0] === 0x1f && g[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -22,7 +22,9 @@ async function leCheio(url){
   return { geo, partes, rodas, K, pecas: cab.pecas, lamp, cz: cab.centroZ }; }
 // a luz da rua (postes, vitrines, sol, neblina) entra nos materiais da equipe pelo mesmo caminho de todos os outros do jogo
 // metal polido só reflete: não espalha a luz do sol e do poste como tinta
-const naRua = (m) => { if (m.userData._rua) return m; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey, chave = ck.call(m); lit(m, (s) => { ob.call(m, s); s.fragmentShader = s.fragmentShader.replace('totalEmissiveRadiance += diffuseColor.rgb * (', 'totalEmissiveRadiance += diffuseColor.rgb * (1. - .93 * metalnessFactor) * ('); }); m.customProgramCacheKey = () => 'rua' + chave; m.userData = { ...m.userData, _rua: 1 }; return m; };
+// ponto inválido não sai do material (v64): um só canal ruim, com o bloom, apagava a tela na RTX 2060. ?teste=nan pinta de rosa onde ele nasceria
+const VENAN = new URLSearchParams(location.search).get('teste') === 'nan', LIMPO = `{ uvec4 bt = floatBitsToUint(gl_FragColor) & 0x7fffffffu; if (any(greaterThanEqual(bt, uvec4(0x7f800000u)))) gl_FragColor = vec4(${VENAN ? 'vec3(4., 0., 4.)' : 'min(diffuseColor.rgb, vec3(1.)) * .25'}, 1.); }`;
+const naRua = (m) => { if (m.userData._rua) return m; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey, chave = ck.call(m); lit(m, (s) => { ob.call(m, s); s.fragmentShader = s.fragmentShader.replace('totalEmissiveRadiance += diffuseColor.rgb * (', 'totalEmissiveRadiance += diffuseColor.rgb * (1. - .93 * metalnessFactor) * ('); s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' + LIMPO); }); m.customProgramCacheKey = () => 'rua' + chave; m.userData = { ...m.userData, _rua: 1 }; return m; };
 const nomeChave = (n) => n;      // mesmas chaves de js/solta.js: capo, portaF-1, retro1...
 export async function fazCheio(scene, info, chaveDe){
   await abre(TEX); const D = await leCheio(`assets/carros/${info.id}.c.pac`), paraEles = new THREE.Matrix4().set(0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, D.cz, 0, 0, 0, 1);      // do espaço do jogo para o do ateliê, onde as texturas foram medidas

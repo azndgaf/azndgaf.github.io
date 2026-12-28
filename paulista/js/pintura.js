@@ -2,7 +2,7 @@
 // Camadas, de baixo para cima: tinta (sólida, metálica, perolizada, fosca, vinil) > flocos > verniz com casca de laranja > desgaste e sujeira.
 // Tudo por projeção triplanar em METROS no espaço do objeto: não depende de UV e não escorrega quando o carro anda.
 import * as THREE from 'three';
-import { AGUA, agua } from './agua.js?v=63';
+import { AGUA, agua } from './agua.js?v=64';
 
 export const TIPOS = {
   solida:     { metal: 0.0, rug: 0.52, espec: 0.10, floco: 0.0, flop: 0.0, verniz: 1.0, vernizRug: 0.018, casca: 0.0030 },
@@ -48,7 +48,7 @@ vec3 pinTriN(sampler2D t, vec3 p, vec3 w){ // inclinação (rg em -1..1) levada 
   vec3 o = (vec3(0., a.y, a.x)*w.x + vec3(b.x, 0., b.y)*w.y + vec3(c.x, c.y, 0.)*w.z) * uEixos; return normalize(normalMatrix * o + 1e-6) * length(o); }
 vec3 pinRelevo(vec3 n, vec3 pos, float h, float face){ // relevo por derivada da altura (m)
   vec3 sx = dFdx(pos), sy = dFdy(pos), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1) * face;
-  vec3 g = sign(d) * (dFdx(h)*r1 + dFdy(h)*r2); return normalize(abs(d)*n - g); }
+  vec3 g = sign(d) * (dFdx(h)*r1 + dFdy(h)*r2); vec3 r = abs(d)*n - g; float l = dot(r, r); return l > 1e-24 ? r*inversesqrt(l) : n; }
 `;
 const CORPO = /* glsl */`
 {

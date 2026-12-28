@@ -1,23 +1,23 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=63';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=63';
-import { makeEnv, MODES } from './env.js?v=63';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=63';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=63';
-import { makeGround } from './ground.js?v=63';
-import { makeAtmosphere } from './atmos.js?v=63';
-import { makeLife } from './life.js?v=63';
-import { fazMotoristas } from './motoristas.js?v=63';
-import { fazVozes } from './vozes.js?v=63';
-import { fazCorpo } from './corpo.js?v=63';
-import { livre as raioLivre, braco, PE } from './camera3.js?v=63';
-import * as ABRE from './abertura.js?v=63';
-import { fazDica } from './dica.js?v=63';
-import { fazDialogo } from './dialogo.js?v=63';
-import { MOTOR } from './motor.js?v=63';
-import { fazFalas, NOMES } from './falas.js?v=63';
-import { fazDirigir } from './dirigir.js?v=63';
-import { montaRua } from './som_carro.js?v=63';
+import { makeSunShadow } from './shadow.js?v=64';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=64';
+import { makeEnv, MODES } from './env.js?v=64';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=64';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=64';
+import { makeGround } from './ground.js?v=64';
+import { makeAtmosphere } from './atmos.js?v=64';
+import { makeLife } from './life.js?v=64';
+import { fazMotoristas } from './motoristas.js?v=64';
+import { fazVozes } from './vozes.js?v=64';
+import { fazCorpo } from './corpo.js?v=64';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=64';
+import * as ABRE from './abertura.js?v=64';
+import { fazDica } from './dica.js?v=64';
+import { fazDialogo } from './dialogo.js?v=64';
+import { MOTOR } from './motor.js?v=64';
+import { fazFalas, NOMES } from './falas.js?v=64';
+import { fazDirigir } from './dirigir.js?v=64';
+import { montaRua } from './som_carro.js?v=64';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -69,7 +69,12 @@ composer.addPass(new RenderPass(scene, camera));
 // limita o brilho máximo antes do bloom, para um farol colado na câmera não estourar a tela inteira
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse,vUv).rgb; float m = max(c.r,max(c.g,c.b)); if(isnan(m) || isinf(m) || !(m >= 0.) || !(m < 1e6)) c = vec3(0.); gl_FragColor = vec4(m > 5. ? c*(5./m) : c, 1.); }` }));
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+    // ponto inválido (NaN ou infinito) em QUALQUER canal: olha os bits, porque no Direct3D max() devolve o canal válido e o ponto ruim passava, o bloom espalhava e a tela apagava (v63, achado pela Direção na RTX 2060)
+    bool ruim(vec3 c){ return any(greaterThanEqual(floatBitsToUint(c) & 0x7fffffffu, uvec3(0x7f800000u))); }
+    void main(){ ivec2 p = ivec2(gl_FragCoord.xy), T = textureSize(tDiffuse, 0) - 1; vec3 c = texelFetch(tDiffuse, clamp(p, ivec2(0), T), 0).rgb;
+      if(ruim(c)){ vec3 s = vec3(0.); float n = 0.; for(int k = 0; k < 4; k++){ ivec2 d = k == 0 ? ivec2(2,0) : k == 1 ? ivec2(-2,0) : k == 2 ? ivec2(0,2) : ivec2(0,-2); vec3 v = texelFetch(tDiffuse, clamp(p + d, ivec2(0), T), 0).rgb; if(!ruim(v)){ s += v; n += 1.; } } c = n > 0. ? s/n : vec3(0.); }
+      c = clamp(c, vec3(0.), vec3(1e4)); float m = max(c.r,max(c.g,c.b)); gl_FragColor = vec4(m > 5. ? c*(5./m) : c, 1.); }` }));
 const bloomPass = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.75, 1.0); composer.addPass(bloomPass);
 const fx = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1 }, uDrops: { value: 1 }, uRes: { value: new THREE.Vector2(1, 1) }, uBlur: { value: new THREE.Vector2() }, uSharp: { value: .2 } },
@@ -729,8 +734,8 @@ function start(d){
     const v = new THREE.Vector3(); const poe = () => { quem.forEach((i, k) => { const p = life.peds[i]; v.set(p.x, groundH(p.x, p.z) + 1.86 * p.sc + .06, p.z).project(camera); const on = v.z < 1; tags[k].style.display = on ? 'block' : 'none'; tags[k].style.left = (v.x * .5 + .5) * innerWidth + 'px'; tags[k].style.top = (-v.y * .5 + .5) * innerHeight + 'px'; tags[k].style.zIndex = 50 - Math.floor(p.z - 26); }); requestAnimationFrame(poe); }; poe(); window.__npc = { quem, sorteia }; });
   if (Q.get('teste') === 'gente') life.peopleReady.then(() => { const D = clamp(+(Q.get('dist') || 80), 4, 280), L = life.peds, i = L.findIndex((p, k) => k > 40 && p.v > 0 && p.lider === undefined && p.seg === undefined), p = L[i]; P.set(290, 1.78, .5); yaw = lastYaw = -Math.PI / 2; pitch = 0; window.__gente = { i, D }; const volta = () => { p.x = P.x + D; p.z = p.z0 = -.4; p.dir = -1; };
     volta(); let ant = ''; setInterval(() => { if (p.dir !== -1 || p.x < P.x + 2.6 || p.x > P.x + D + 2) volta(); p.z0 = -.4; const m = life.people.mov[i], d = p.x - P.x, txt = `${Math.round(d / 2) * 2} m · ${m.slot ? (m.pele < 1 ? 'trocando para o avatar completo' : 'avatar completo') : d < 25 ? 'versão leve, 1.500 triângulos' : 'versão mais leve, 420 triângulos'}`; if (txt !== ant){ ant = txt; toast(txt, 3); } }, 100); });
-  if (Q.get('teste') === 'dirigir' || Q.get('teste') === 'carro') life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return;
-    const ids = ['hyundai-hb20', 'vw-voyage', 'fiat-uno'], cand = life.vehicles.filter((v) => { const m = life.cars.modelos[v.model]; return m && m.tipo < 3 && m.rodas; }), c = cand.find((v) => life.cars.modelos[v.model].id === (Q.get('modelo') || Q.get('teste') === 'carro' ? life.cars.modelos.find((m) => m.id.includes(Q.get('modelo') || 'tor-quintal'))?.id : ids[0])) || cand[0]; if (!c) return;
+  if (['dirigir', 'carro', 'nan'].includes(Q.get('teste'))) life.carsReady.then(() => dirigir.carregar()).then((ok) => { if (!ok || !life.cars) return;
+    const ids = ['hyundai-hb20', 'vw-voyage', 'fiat-uno'], cand = life.vehicles.filter((v) => { const m = life.cars.modelos[v.model]; return m && m.tipo < 3 && m.rodas; }), c = cand.find((v) => life.cars.modelos[v.model].id === (Q.get('modelo') || Q.get('teste') !== 'dirigir' ? life.cars.modelos.find((m) => m.id.includes(Q.get('modelo') || 'tor-quintal'))?.id : ids[0])) || cand[0]; if (!c) return;
     dirigir.estaciona(c, -54, -27, -Math.PI / 2); P.set(-51.6, groundH(-51.6, -27) + EYE, -26.2); yaw = lastYaw = Math.PI / 2; pitch = -.08; fly = false; vel.set(0, 0, 0);
     toast('Teste de dirigir: o carro parado à sua frente é seu. F entra · W S A D · Espaço freio de mão · V câmera · F sai (parado). Qualquer outro carro de passeio também serve.', 9); });
   if (Q.get('carro') !== null) life.carsReady.then(() => { const cq = Q.get('carro'), k = /^\d+$/.test(cq) ? +cq : (life.cars ? life.cars.modelos.findIndex((m) => m.id.includes(cq.toLowerCase())) : -1);

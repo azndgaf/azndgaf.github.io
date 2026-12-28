@@ -10,7 +10,7 @@ vec3 agGota(vec2 p, float c, float dens, float sem){
   vec2 g=p/c, id=floor(g); vec3 o=vec3(0.); float hm=0.;
   for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 k=id+vec2(i,j); vec3 r=agH3(k+sem); if(r.z>dens) continue;
     float vida=fract(uTempo*(.018+.03*r.x)+r.y*7.), R=(.16+.30*r.x*r.x)*smoothstep(0.,.55,vida)*smoothstep(1.,.985,vida);
-    vec2 d=g-k-.5-(r.xy-.5)*.62; float an=atan(d.y,d.x); d.y*=.88; float q=length(d)/max(R*(1.+.13*sin(an*2.+r.y*20.)+.07*sin(an*3.+r.x*31.)),.001);
+    vec2 d=g-k-.5-(r.xy-.5)*.62; float an=atan(d.y,d.x+(d.x==0.?1e-6:0.)); d.y*=.88; float q=length(d)/max(R*(1.+.13*sin(an*2.+r.y*20.)+.07*sin(an*3.+r.x*31.)),.001);
     if(q<1.){ float h=(1.-q*q)*R; if(h>hm){ hm=h; o=vec3(d/max(length(d),1e-4)*pow(q,1.6)*1.15, smoothstep(1.,.86,q)); } } }
   return o; }
 // filetes: x atravessa, y sobe. Devolve gradiente, máscara de gota; rastro em 'ra' (água fina que lava a poeira)

@@ -1,11 +1,11 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // De perto, cada pessoa tem o próprio esqueleto; de longe, a mesma caminhada vem assada em textura (js/gente.js), na mesma fase do passo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=63';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=64';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { glb } from './assets.js?v=63';
-import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=63';
-import { alcanca } from './motoristas.js?v=63';
-import { idadeDe } from './gerador.js?v=63';
+import { glb } from './assets.js?v=64';
+import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=64';
+import { alcanca } from './motoristas.js?v=64';
+import { idadeDe } from './gerador.js?v=64';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const DIR = 'assets/pessoas/', q = new THREE.Quaternion(), qCai = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), eixoX = new THREE.Vector3(1, 0, 0);

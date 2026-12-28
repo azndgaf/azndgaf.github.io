@@ -2,7 +2,7 @@
 // 1) o reflexo não some junto com a transparência (mistura pré-multiplicada); 2) a luz atravessa mais vidro no ângulo raso (absorção pela espessura);
 // 3) a face de dentro também reflete, um pouco deslocada (reflexo duplo), e a beira cortada aparece verde.
 import * as THREE from 'three';
-import { AGUA, agua } from './agua.js?v=63';
+import { AGUA, agua } from './agua.js?v=64';
 const L = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
 /**
  * criaVidro({ esp, absorve, fume, borda, duplo, prisma, prismaM, amarelo, textAmarelo, metrosAmarelo, cor, brilho })
