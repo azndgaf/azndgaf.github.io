@@ -287,6 +287,37 @@ r("const DEF={mod:'Marcos',","const DEF={mod:'Marcos',emo:0,emof:.8,")
 r("Marcas:[6.6,.05],","Marcas:[6.6,.05],Expressão:[7.4,0],")
 r("window.PJ={MODELOS,","window.PJ={MODELOS,EMO,EV,")
 r("if(!calmo){pisca-=dt;","if(!calmo&&!window.SEM_PISCAR){pisca-=dt;")
+
+# ================= pele medida: brilho e cor por zona, luz que se espalha
+r("float gLab,gFol,gH,","vec3 gNg;float gBr;float gLab,gFol,gH,")
+r("   float cor2=dot(uPele,vec3(.33));","""   { // zonas medidas num rosto real: claridade, vermelho e brilho mudam juntos
+     float te=exp(-(q2z(ax/.42)+q2z((p.y-OY-.42)/.24)))*fr, na=clamp(exp(-(q2z(ax/.13)+q2z((p.y-NY-.02)/.17)))*smoothstep(1.05,1.25,p.z),0.,1.), du=exp(-(q2z(ax/.055)+q2z((p.y-OY+.10)/.20)))*fr, ma=exp(-(q2z((ax-.43)/.15)+q2z((p.y-OY+.17)/.10)))*fr, bo=exp(-(q2z((ax-.42)/.17)+q2z((p.y-OY+.42)/.17)))*fr, qu=exp(-(q2z(ax/.13)+q2z((p.y-QY-.10)/.10)))*fr, pe=smoothstep(QY+.02,QY-.22,p.y), ba=smoothstep(.05,.8,vM.z)*clamp(q_barba*1.3,0.,1.);
+     c*=mix(vec3(1.),vec3(1.13,1.10,1.06),te*.8); c*=mix(vec3(1.),vec3(1.05,.88,.86),na*(.5+q_verm*.6)); c*=mix(vec3(1.),vec3(1.05,.90,.92),bo*(.35+q_verm*.7)); c*=mix(vec3(1.),vec3(1.06,1.05,1.03),ma*.7); c*=mix(vec3(1.),vec3(.86,.85,.84),pe*.85); c*=mix(vec3(1.),vec3(1.05,.86,.76),gOreC(p)*.8);
+     c*=1.+vec3(1.,-.55,-.35)*(fb(p*13.)-.47)*.17*q_man*fr; c*=1.+vec3(.8,-.6,-.4)*(fb(p*28.+7.)-.47)*.09*q_man;
+     gBr=clamp(.10+te*.72+na*.42+du*.38+ma*.42+bo*.18+qu*.20,0.,1.)*(1.-pe*.8)*(1.-ba*.88)*(.80+.45*fb(p*9.))*mix(.45,1.45,q_oleo); }
+   float cor2=dot(uPele,vec3(.33));""")
+r("  float poro(vec3 p0","  float q2z(float x){return x*x;} float gOreC(vec3 p){return smoothstep(.72,.79,abs(p.x))*smoothstep(QY+.12,QY+.26,p.y);}\n  float poro(vec3 p0")
+r("float roughnessFactor=mix(mix(.66,.38,q_oleo*(.35+.65*vZ.w)),.31,gLab)","float roughnessFactor=mix(mix(.74,.40,clamp(gBr,0.,1.)),.33,gLab)")
+r("material.clearcoat*=clamp(q_oleo*1.6*(.25+1.1*vZ.w)*vM.y*(1.-gFol*.8),0.,1.);","material.clearcoat*=clamp((gBr*1.25+gLab*.5)*vM.y*(1.-gFol*.8),0.,1.); material.specularColor*=mix(.38,1.15,clamp(gBr+gLab*.6,0.,1.));")
+r("gH=-ln*.0052;","gH=-ln*.0052+(fb(p*5.3+4.)-.47)*.0095*mix(.5,1.35,q_grao)*fr+(fb(p*11.)-.47)*.0022*fr;")
+j=j.replace("  .replace('#include <normal_fragment_maps>',`{","  .replace('#include <normal_fragment_maps>',`gNg=normal; {",1)
+r("px=uModo==3?-mv.z*uPix*.50:0.","px=uModo==3?-mv.z*uPix*.36:0."); r("s.uLarg.value=.0018","s.uLarg.value=.00125"); r("sobr=tufo(1700,3,2)","sobr=tufo(3000,3,2)")
+r("*mix(1.,.62,vI);","*mix(1.,.46,vI);"); r("a*=mix(1.,.62,vI);","a*=mix(1.,.42,vI);")
+r("soma(ALVO.x_pisca[0],.58*(1-EX.p));","soma(ALVO.x_pisca[0],mix(.55,.30,st.sexo)*(1-EX.p));")
+r("float R=.20+.20*fract(s1.y*17.);","float R=.11+.21*pow(fract(s1.y*17.),2.2);")
+r("chave.shadow.mapSize.set(1024,1024)","chave.shadow.mapSize.set(2048,2048)"); r("normal=normalize(normal-g*mix(.62,.95,q_grao));","normal=normalize(normal-g*mix(.95,1.25,q_grao));")
+r("   // relevo fino: poros","""   { // imperfeições soltas: pontinho vermelho, mancha apagada, poro escuro no nariz
+     float im=q_man*fr*(1.-lb); vec2 a=cel(p*8.3+11.);float f=smoothstep(.17,.03,a.x+(vn(p*60.)-.5)*.05)*step(.86,a.y);c=mix(c,c*vec3(1.08,.70,.66),f*im*.75);
+     vec2 b=cel(p*4.1+21.);c=mix(c,c*vec3(.90,.80,.74),smoothstep(.40,.10,b.x+(vn(p*17.)-.5)*.3)*step(.62,b.y)*im*.42); vec2 d=cel(p*31.+5.);c*=1.-smoothstep(.24,.06,d.x)*step(.45,d.y)*exp(-(q2z(ax/.13)+q2z((p.y-NY)/.14)))*.38*im;
+     c=mix(c,c*vec3(1.06,.74,.70),exp(-(q2z((ax-AX-.01)/.045)+q2z((p.y-NY+.03)/.075)))*fr*(.35+q_verm*.5)); }
+   // relevo fino: poros""")
+r("u.uEspe.value=c.m===4?","u.uSomb.value=c.m===4?.62:1;u.uEspe.value=c.m===4?")
+r("chave.shadow.radius=7;","chave.shadow.radius=11;")
+r("{ float nl=dot(geometryNormal,directLight.direction); vec3 w=","{ float nl0=dot(gNg,directLight.direction),nl1=dot(geometryNormal,directLight.direction),nl=nl0; vec3 w=")
+r("vec3 wr=clamp((nl+w)/(1.+w),0.,1.);","vec3 wr=clamp((mix(vec3(nl0),vec3(nl1),vec3(.24,.50,.70))+w)/(1.+w),0.,1.);")
+r("c*=1.+clamp(gAlt,-.5,.35)*.20;","c*=1.+clamp(gAlt,-.5,.35)*.19;")
+r("setPixelRatio(Math.min(devicePixelRatio,1.75))","setPixelRatio(Math.min(devicePixelRatio,2))")
+r("*Math.min(devicePixelRatio,1.75))","*Math.min(devicePixelRatio,2))")
 j=j.replace("'Rostos'","'Prontos'").replace('Rostos:[','Prontos:[')
 open('web/rosto.js','w').write(j)
 h=open('index-v2.html').read()

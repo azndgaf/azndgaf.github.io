@@ -35,3 +35,7 @@ O que tirou a cara de boneco: tom de filme AgX no lugar do ACES, luz principal l
 - Limites: cada controle vai só até o que existe em gente (`LIMV`) e cada região tem um teto somado (`TETO`). Vale para jogador e pedestre.
 - Expressões: `EMO`, dez estados com olhar e giro de cabeça próprios; `S.emo` e `S.emof`; transição com inércia em `passoEmo`. Nos pedestres, as mesmas formas viram alvos de forma no glb.
 - De perto: barba com 34 mil fios finos, lábio sem rachadura, carúncula, veias, linha d'água e cílio de baixo curto.
+
+## Versão 7: pele medida
+Brilho e cor da pele por zona do rosto, medidos num escaneamento real: testa brilha mais (0,80), maçã 0,50, nariz 0,42, bochecha 0,31, queixo 0,30, área da barba quase nada (0,03). A luz difusa usa relevo suavizado, diferente para cada canal de cor (o vermelho espalha mais), e o poro aparece só no brilho. Entraram imperfeições: manchinhas, vermelhidão irregular, assimetria.
+Crédito da medição: escaneamento de Lee Perry-Smith, Infinite-Realities, CC BY 3.0. Só os números foram usados; nenhuma textura dele está aqui. Colocar em CREDITOS.md.

@@ -19,3 +19,6 @@ O elenco pronto fica no ar até a primeira leva de 24 passar: rosto a 1 m, corpo
 
 ## Quem faz
 Claude no Chrome: corpo inteiro, assado da textura e cartões, entregues em `campo/personagem/`. Outro Claude: leitura no jogo, animação e distâncias.
+
+## Mudança do Victor, 27/12: menos gente, mais detalhe
+Prioridade é o detalhe por pessoa, não a quantidade. Alvo novo: até 90 vivas ao mesmo tempo no PC (45 no nível baixo), das quais 6 a 8 em detalhe máximo (até 15 m), com fios em cartões, poros e expressão. Concentrar em esquina, metrô, ponto de ônibus e boteco, para a rua parecer cheia.

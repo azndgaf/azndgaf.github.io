@@ -1,0 +1,58 @@
+9,15c9,16
+<   'fiat-uno':             { massa: 930,  torque: 93,  rpmMax: 6200, final: 4.36, cv: 65,  tracao: 'd' },
+<   'honda-civic':          { abs: 1, massa: 1230, torque: 155, rpmMax: 6600, final: 4.29, cv: 130, tracao: 'd' },
+<   'hyundai-hb20':         { abs: 1, massa: 1070, torque: 100, rpmMax: 6400, final: 4.56, cv: 80,  tracao: 'd' },
+<   'vw-voyage':            { massa: 1090, torque: 150, rpmMax: 6200, final: 4.19, cv: 104, tracao: 'd' },
+<   'renault-logan':        { abs: 1, massa: 1160, torque: 148, rpmMax: 6200, final: 4.21, cv: 106, tracao: 'd' },
+<   'toyota-corolla-cross': { abs: 1, massa: 1500, torque: 205, rpmMax: 6600, final: 4.2,  cv: 170, tracao: 'd' },
+<   'hyundai-creta':        { abs: 1, massa: 1380, torque: 160, rpmMax: 6400, final: 4.4,  cv: 125, tracao: 'd' },
+---
+>   // massa = em ordem de marcha + motorista de 75 kg; cx = área de arrasto (m²); rend = quanto da força do motor chega ao chão; lat e lon = aderência de pico do pneu; arb = rigidez da barra estabilizadora
+>   'fiat-uno':             { massa: 890,  torque: 90,  rpmMax: 6200, final: 4.36, cv: 66,  tracao: 'd', cx: .684, rend: .88, lat: .58, lon: .84, arb: 120 },
+>   'honda-civic':          { abs: 1, massa: 1300, torque: 171, rpmMax: 6600, final: 4.29, cv: 140, tracao: 'd', cx: .66, rend: .92, lat: .72, lon: 1.26, arb: 300 },
+>   'hyundai-hb20':         { abs: 1, massa: 1065, torque: 100, rpmMax: 6500, final: 4.60, cv: 80,  tracao: 'd', cx: .70, rend: .89, lat: .66, lon: 1.17, arb: 160 },
+>   'vw-voyage':            { abs: 1, massa: 1075, torque: 153, rpmMax: 6200, final: 4.19, cv: 104, tracao: 'd', cx: .67, rend: .94, lat: .65, lon: 1.17, arb: 140 },
+>   'renault-logan':        { abs: 1, massa: 1145, torque: 152, rpmMax: 6000, final: 4.21, cv: 106, tracao: 'd', cx: .765, rend: .91, lat: .62, lon: 1.12, arb: 130 },
+>   'toyota-corolla-cross': { abs: 1, massa: 1490, torque: 210, rpmMax: 6800, final: 4.2,  cv: 175, tracao: 'd', cx: .80, rend: .9, lat: .66, lon: 1.24, arb: 240 },
+>   'hyundai-creta':        { abs: 1, massa: 1375, torque: 172, rpmMax: 6200, final: 4.2,  cv: 120, tracao: 'd', cx: .82, rend: .9, lat: .64, lon: 1.21, arb: 190 },
+76c77
+<     const pesado = F.massa > 5000, freio = F.freio || 1700;
+---
+>     const pesado = F.massa > 5000, freio = F.freio || F.massa * 9.81 * raio * .5 * .74 * (F.lon || .95) * 1.18;
+80c81
+<       w.mMaxSteerAngle = frente ? AJUSTE.esterco : 0; w.mMaxBrakeTorque = freio * (frente ? 1 : .55); w.mMaxHandBrakeTorque = frente ? 0 : freio * 1.6; w.mInertia = pesado ? 9 : .9; if (!pesado){ curva(w.mLateralFriction, PNEU.lat, PNEU.mu); curva(w.mLongitudinalFriction, PNEU.lon, PNEU.mu); }
+---
+>       w.mMaxSteerAngle = frente ? AJUSTE.esterco : 0; w.mMaxBrakeTorque = freio * (frente ? 1 : pesado ? .55 : F.abs ? .44 : .36); w.mMaxHandBrakeTorque = frente ? 0 : freio * 1.6; w.mInertia = pesado ? 9 : .9; w.mAngularDamping = .01; if (!pesado){ curva(w.mLateralFriction, PNEU.lat, F.lat || PNEU.mu); curva(w.mLongitudinalFriction, PNEU.lon, F.lon || PNEU.mu); }
+82c83
+<     const c = new J.WheeledVehicleControllerSettings(); c.mEngine.mMaxTorque = F.torque; c.mEngine.mMinRPM = pesado ? 600 : 850; c.mEngine.mMaxRPM = F.rpmMax; c.mEngine.mInertia = pesado ? 2.5 : .18;
+---
+>     const c = new J.WheeledVehicleControllerSettings(); c.mEngine.mMaxTorque = F.torque * (F.rend || 1); c.mEngine.mMinRPM = pesado ? 600 : 850; c.mEngine.mMaxRPM = F.rpmMax; c.mEngine.mInertia = pesado ? 2.5 : .14; c.mEngine.mAngularDamping = .03;
+88c89
+<     vs.mAntiRollBars.clear(); for (const [a, b] of [[0, 1], [2, 3]]){ const ar = new J.VehicleAntiRollBar(); ar.mLeftWheel = a; ar.mRightWheel = b; ar.mStiffness = F.massa * 5; vs.mAntiRollBars.push_back(ar); }
+---
+>     vs.mAntiRollBars.clear(); for (const [a, b] of [[0, 1], [2, 3]]){ const ar = new J.VehicleAntiRollBar(); ar.mLeftWheel = a; ar.mRightWheel = b; ar.mStiffness = F.arb ?? F.massa * 5; vs.mAntiRollBars.push_back(ar); }
+94c95
+<     this.cda = pesado ? (F.massa > 10000 ? 5.2 : 3.8) : (info.alt > 1.55 ? .85 : .7); this.wR = new J.Vec3(0, 0, 1); this.wU = new J.Vec3(0, 1, 0);
+---
+>     this.cda = F.cx ? F.cx : pesado ? (F.massa > 10000 ? 5.2 : 3.8) : (info.alt > 1.55 ? .85 : .7); this.wR = new J.Vec3(0, 0, 1); this.wU = new J.Vec3(0, 1, 0);
+104c105
+<     if (!this.pesado){ const kt = this.piso * (1 - (1 - PNEU.mao) * this.solta); if (Math.abs(kt - this.kTras) > .02 || Math.abs(this.piso - this.kPiso) > .02 || (kt === this.piso && this.kTras !== kt)){ for (let i = 0; i < 4; i++){ const ws = this.J.castObject(this.vc.GetWheel(i).GetSettings(), this.J.WheelSettingsWV); curva(ws.mLateralFriction, PNEU.lat, PNEU.mu * (i > 1 ? kt : this.piso)); if (Math.abs(this.piso - this.kPiso) > .02) curva(ws.mLongitudinalFriction, PNEU.lon, PNEU.mu * this.piso); } this.kTras = kt; this.kPiso = this.piso; } }
+---
+>     if (!this.pesado){ const kt = this.piso * (1 - (1 - PNEU.mao) * this.solta); if (Math.abs(kt - this.kTras) > .02 || Math.abs(this.piso - this.kPiso) > .02 || (kt === this.piso && this.kTras !== kt)){ for (let i = 0; i < 4; i++){ const ws = this.J.castObject(this.vc.GetWheel(i).GetSettings(), this.J.WheelSettingsWV); curva(ws.mLateralFriction, PNEU.lat, (this.F.lat || PNEU.mu) * (i > 1 ? kt : this.piso)); if (Math.abs(this.piso - this.kPiso) > .02) curva(ws.mLongitudinalFriction, PNEU.lon, (this.F.lon || PNEU.mu) * this.piso); } this.kTras = kt; this.kPiso = this.piso; } }
+109c110
+<     this.absAtivo = false; if (this.F.abs && freio > .1 && vel > 2.5){ this.tAbs = (this.tAbs || 0) + dt; for (let i = 0; i < 2; i++){ const w = this.vc.GetWheel(i); if (Math.abs(1 - w.GetAngularVelocity() * this.rodas[i][3] / (this.v || 1)) > .18) this.absT = .2; } if ((this.absT = (this.absT || 0) - dt) > 0){ this.absAtivo = true; freio *= (this.tAbs * 12) % 1 < .5 ? .3 : .75; } }
+---
+>     this.freiaRodas(freio, vel, dt);
+121a123,130
+>   // freio roda por roda. Com ABS, cada roda recebe no máximo o que o pneu dela segura com o peso que está em cima dela NAQUELE instante: a roda fica no limite e nunca trava, e o carro continua obedecendo ao volante. Sem ABS, passa do limite e trava, como num Uno de verdade.
+>   freiaRodas(freio, vel, dt){
+>     this.absAtivo = false; if (this.pesado) return; const F = this.F; this.carga ||= [0, 0, 0, 0];
+>     for (let i = 0; i < 4; i++){ const w = this.vc.GetWheel(i), ws = this.J.castObject(w.GetSettings(), this.J.WheelSettingsWV); this.tmax ||= []; this.tmax[i] ??= ws.mMaxBrakeTorque;
+>       const N = w.HasContact() ? w.GetSuspensionLambda() / dt : 0; this.carga[i] += (N - this.carga[i]) * Math.min(1, dt / .03); let t = this.tmax[i];
+>       if (F.abs && freio > .1 && vel > 1.4){ const cap = Math.sqrt((F.lon || .95) * this.piso) * this.carga[i] * this.rodas[i][3] * (1 - w.GetAngularVelocity() * this.rodas[i][3] / vel > .2 ? .8 : .95) / freio; if (cap < t){ t = cap; this.absAtivo = true; } }
+>       ws.mMaxBrakeTorque = t; }
+>   }
+129c138
+<     this.pedal = freio ? Math.min(1, Math.max(.3, (this.pedal || 0) + dt * (this.pedal > .6 ? 1 : 2.2))) : 0;
+---
+>     this.pedal = freio ? Math.min(1, Math.max(.35, (this.pedal || 0) + dt * 3.2)) : 0;
