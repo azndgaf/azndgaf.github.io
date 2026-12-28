@@ -118,6 +118,8 @@ M.foco = c; const a = M.quadro(segundosDoQuadro); const pose = M.pose(c, a);   /
 - `corredor(carros)`: `{ esq, dir, cabe, centro }` para o trânsito. `levanta(terreno)` põe em pé.
 - Evento `queda` com `causa` e `piloto`: `M.poePessoa(Pessoa.doPiloto(evento, { sexo }))`.
 
+`comando()` abaixo de uns 20 km/h aponta o guidão para o lado pedido, sem contraesterço; acima, a física de sempre. `m.devagar` diz em qual está.
+
 ## corpo.js
 ```js
 const p = M.poePessoa(new Pessoa({ sexo: 'f', altura: 1.62, massa: 60, idoso: false, forca: 1, crianca: false, esq: esqueleto.mulher }, x, y, z, rumo));
@@ -230,6 +232,8 @@ const p = decide(C, { x, y, z, rumo, v, altura: 1.75, folego: 1, sola: 'tenis', 
 - A cada quadro, com carro: `if (!atualiza(p, C, t))` desiste ou solta.
 - **Marcas na caixa** (`extraDe: (caixa) => ({ ... })` no `doJogo`): `escada: true` (marinheiro, até 14 m), `barras: true` (grade de barra vertical, sem onde pisar), `perigo`: `caco`, `lanca`, `choque`, `telha`. Grade fina de `mat: 'grade'` até 4,5 m é escalada pela trama.
 - **O perigo no plano:** `p.machuca = { t, tipo, parte, lesao }`, `p.rasga`, `p.quebra = [{ t, p }]` (telha), `p.solta` (choque), `p.cobre` quando `q.pano` é `'jaqueta'`. Sem fôlego no meio da subida: `p.ate` é até onde vai antes de descer.
+- **Com os clipes da Animação:** `paraClipe(p, q, movimentos)` devolve o plano com o nome de `campo/parkour/movimentos.json`, ou `{ mov: 'nada', porque, era }` quando não há clipe que sirva. `q.corpo = movimentos.corpo.m` ou `.f` põe o alcance daquele corpo no lugar de `altura`.
+- **Descer (`quer: 'desce'`):** até uns 1,9 m, ou andando até 2,4, cai agachado; correndo até 3,5, rola; parado e mais alto, pendura e solta.
 - **Para a Animação:** `paraAnima(p, q)` devolve o objeto de `campo/parkour/FORMATO.md`. É esse o formato combinado; o plano inteiro vai junto em `inteiro`.
 
 ## Sintomas de peça quebrada: `sintomas.js`

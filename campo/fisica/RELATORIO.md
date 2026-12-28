@@ -399,3 +399,9 @@ Esteira: velocidade cai com a distância elevada a -2/3 (Howell 2011, https://sa
 
 ## Grade, escada de marinheiro e o que há em cima do muro (`testes/parkour.mjs`)
 348 subidas (grade de 1,7 a 4,5 m, escada de 2,7 a 5,5 m, gente de 1,55, 1,75 e 1,92 m, com e sem fôlego): sempre dois apoios ou mais durante a subida, perna até 1,06 m da bacia à sola e braço até 1,25 m da bacia à mão, para quem tem 1,75 m. Grade de 2,6 m leva 7,3 s; escada de 6 m, 10,1 s. Esses dois limites de alcance também são estimados. A primeira versão publicada (49088b17) esticava a perna até 1,41 m na travessia da grade e não passava no próprio teste. **Tempo por lance (0,45 s na escada, 0,55 s na grade), fôlego e lesão de cada perigo são estimados**: não procurei medida. O choque solta a mão e a pessoa cai do lado de fora.
+
+## Moto devagar (`testes/moto.mjs`)
+Antes, de 7 a 16 km/h, D virava para a esquerda (a 11 km/h, 3,1 rad para o lado errado em 2 s). Agora 1.480 casos de 4 a 58 km/h, cinco motos, seco e molhado, passo de 1/120 e de 0,032 s: nenhum errado. Na passagem dos 20 km/h o giro muda 0,026 rad/s fora do que vinha mudando, e a inclinação 1,4 grau. Abaixo de 20 é a conta da bicicleta, não a do pneu: **aproximação**. A velocidade da passagem é escolha minha. De 23 km/h para cima o contraesterço desvia de 3 a 4 graus antes de entrar na curva.
+
+## Parkour com os corpos e os clipes da Animação (`testes/sorteados.mjs`)
+O alcance sai do ombro, do braço e de 55% da mão de cada corpo; o dela é 5,5% menor que o dele. Resultado dos 500 no mural de 28/12: 75 com clipe, mão até 1,1 cm da borda e pé até 1,4 cm, medidos no corpo animado da página, sem placa. A desaceleração antes do obstáculo (3,6 m/s²) é estimada.

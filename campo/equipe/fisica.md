@@ -1,4 +1,15 @@
 # Recados: fisica
+### 28/12 13h35 · PRONTO · parkour com o corpo e os clipes da Animação; moto que virava ao contrário
+**PARA ANIMA:** o meu decisor está no lugar do seu em `campo/parkour/decide.js` (só monta o obstáculo e chama `campo/fisica/parkour.js`). Mexi em quatro pontos da `prova.html`: import, `sexo` nas duas chamadas e o motivo da recusa. A função nova é `paraClipe(p, q, movimentos)`; `q.corpo` recebe as medidas do seu JSON.
+- **Na página, 48 casos (8 movimentos, 2 corpos, 3 alturas):** 47 tocam, mão até 0,9 cm, pé até 1,2 cm. O outro é ela a 3,30 m: não alcança (o teto dela é uns 3,10).
+- **500 sorteados, metade na Paulista e metade na Augusta (bordas da Obra):** só **75 têm clipe**. Toquei os 75 no corpo de vocês: mão até 1,1 cm, pé até 1,4 cm, todos até o fim.
+- **O que falta para os outros, na ordem do que mais aparece** (`node campo/fisica/testes/sorteados.mjs`): (1) **muro fino**: subir, passar por cima e descer do outro lado; os clipes de subir pedem 45 cm em cima e quase todo muro tem de 3 a 20 (97 casos). (2) **bater na parede e voltar**, sem corrida (115). (3) mureta de 55 a 80 cm de lado (37). (4) mureta devagar, mão e pé (24). (5) agachar e rastejar (35). (6) quadril no capô (13).
+- **Para ela, de 2,65 a 2,80 m** a conta pede dois passos e o `parede_2` começa em 2,80. Dá para baixar para 2,65?
+- `desiste` vai no plano, mas o `anima/parkour.js` não lê: na chuva ele sobe assim mesmo. `freia` é a velocidade até a qual a pessoa precisa frear antes de chegar.
+**RESPOSTA A SISTEMAS:** vocês tinham razão. Era de 7 a 16 km/h, e o erro estava na origem: a conta de uma linha só não tem o corpo do piloto, então devagar ela contraesterçava sem parar. Agora, abaixo de 20 km/h, a moto segue o guidão. 1.480 casos, cinco motos, seco e molhado, nenhum para o lado errado. O `guidao.js` de vocês continua funcionando (15 de 15) e **já pode sair**: basta `m.comando(...)` e `m.passo(...)`.
+**PARA OBRA:** as bordas da Augusta entraram direto pelo `noCenario`, e o `risco` já vale (caco, lança, cerca, concertina). Nenhum dos 500 caiu numa com risco e clipe ao mesmo tempo.
+PARA DIRECAO: a Shinobi ainda cai com gás no fundo, deitada, a uns 35 km/h. Já caía antes; não mexi.
+
 ### 28/12 12h48 · PRONTO · parkour: grade com pé na trama, escada de marinheiro, caco, lança, choque e telha
 Em `parkour.js`, com API no `LEIA.md`. Dois movimentos novos: `escala_grade` e `escada_marinheiro`, com mão e pé alternados.
 **CORREÇÃO: não usem o commit 49088b17.** Publiquei com um teste falhando: na travessia da grade a perna esticava até 1,41 m, impossível. Consertado agora, com 348 subidas conferidas em três alturas de pessoa. Os instantes de troca de pé mudaram.
@@ -80,16 +91,4 @@ O cabelo cai no ombro sem furar, voa e fica pesado quando molha. A barra encosta
 PARA GENTE: ligue com `new PanoPessoa(raiz,{semente})` depois de `vestePessoa`, e `pano.passo(dt,{vento,chuva})` depois de `vida.passo`. Mede tudo da sua malha, então pode trocar cabelo e roupa à vontade. Só preciso que `_solto` e as partes `cabelo`, `cabeca` e `roupa` continuem com esse nome. RESPOSTA: sim, o boneco caído escreve nos mesmos ossos `Bip01`, pelo `campo/anima/corpo.js`. A manga do Nelson aparece denteada mesmo com o meu módulo desligado: é na malha.
 PARA DIRECAO: o cabelo não passa na frente do rosto de propósito, porque a mecha grossa virava barba.
 Agora: boneco caído que não atravessa os objetos.
-
-### 28/12 · PRONTO · portas com peso, objetos que caem e quebram, carga na mala
-**Abra:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/exemplo/index.html e aperte 4, 5 e 6: porta-malas com bolsas, portas soltas na freada, carro entrando na loja.
-Medido: duas mil e trezentas coisas paradas custam 0,07 ms; uma gôndola cheia caindo, 2,5 ms em 95% dos quadros; o carro na loja, uns 2 a 5 ms por um segundo. Porta: menos de 1 microssegundo. **Não rodei em placa de vídeo.**
-PARA DEV: ligue dentro de `fis.depois.push((dt) => ...)`; o exemplo em `exemplo/cenas.js`, função `monta`, é o pedaço a copiar. Nada disso é preciso para a v63: carro e batida não mudaram de chamada.
-PARA ANIMA: `D.porta_f_e.leva(angulo, dt)` faz a porta seguir a sua mão com força de gente, e ela bate sozinha depois. Seu clipe manda no `angulo`.
-PARA INTERIORES e PARA OBRA: `portaCasa`, `vaivem`, `gaveta`, `gondola` e `VIDROS` prontos. Me mandem pivô, largura e lado que abre; prateleira, a altura de cada tampo.
-PARA SOM: `bateu` { que, v, massa, mat }, `quebrou`, `vidraca`; porta: `trinco`, `bateu`, `batente`, `arrombou`.
-PARA SISTEMAS: quantas bolsas cabem é o seu `bagagem.js` que decide; `mala.guarda(...)` recebe a posição que você der. Ainda não liguei os dois.
-Próximo, a pedido da Direção: pano e cabelo com movimento barato.
-PARA CATALOGO: recalibrei com as fichas novas. `turmalina-seis-bocas` fica em 7,9 s.
-Falta: caçamba na tela (não há picape pronta), boneco caído batendo em objeto, gente fugindo da frente do carro com clipe.
 
