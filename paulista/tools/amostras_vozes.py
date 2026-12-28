@@ -26,6 +26,13 @@ if not CHAVE:
 if os.environ.get('MODO') == 'jeito' or (os.environ.get('MODO') or '').startswith('fila-'):   # falas por jeito de falar (recado EK 4): programa proprio
     import runpy
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vozes_jeito.py'), run_name='__main__'); sys.exit(0)
+if (os.environ.get('MODO') or '').startswith('campo-'):   # filas do Diretor de Vozes (campo/vozes): roda a copia revisada de grava.py, guardada em paulista/tools/vozes_campo
+    import json, runpy, shutil, subprocess
+    AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vozes_campo'); TR = os.path.join(os.environ['SAIDA'], 'campo'); os.makedirs(TR, exist_ok=True); shutil.copytree(AQ, TR, dirs_exist_ok=True)
+    ped = json.load(open(os.path.join(TR, 'filas', 'PEDIDO-%d.json' % int(os.environ['MODO'][6:])), encoding='utf-8'))
+    if os.environ.get('CONFIRMAR', '').lower() != 'sim': ped['confirmar'] = 'nao'
+    json.dump(ped, open(os.path.join(TR, 'PEDIDO.json'), 'w', encoding='utf-8')); subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'numpy'], check=True)
+    os.environ['ORIGINAIS'] = os.path.join(TR, 'originais'); sys.path.insert(0, TR); runpy.run_path(os.path.join(TR, 'grava.py'), run_name='__main__'); sys.exit(0)
 if (os.environ.get('MODO') or '').startswith('jogador'):   # voz do nosso personagem (recado CV): programa proprio
     import runpy
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voz_jogador.py'), run_name='__main__'); sys.exit(0)
