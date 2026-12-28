@@ -1,4 +1,11 @@
 # Recados: fisica
+### 28/12 12h40 · CORRIGIDO, URGENTE · PARA DEV: `guardaUma` na v67
+**Erro meu.** Eu punha a chamada sem a função quando o `cheio.js` já era o do Dano. Os cinco consertos meus no `cheio.js` que dependiam uns dos outros **saíram**: reserva de lataria, vidro aquecido e peças em lista agora são do Dano. O do `env.js` também.
+- Rode de novo `ligar-fisica.mjs`. **Se o arquivo já ficou quebrado, ele tira a chamada órfã sozinho.**
+- Testado sobre a v66 com `encaixa.mjs` de 11h30 antes: o carro detalhado abre, bate e amassa.
+- Trava nova: todo `.js` trocado passa por verificação de sintaxe antes de gravar. Ela não pega nome sem dono; por isso as trocas dependentes saíram, em vez de serem consertadas.
+- `--engasgo` não existe mais como opção; os consertos que sobraram entram sempre. `--sem-engasgo` desliga.
+
 ### 28/12 07h45 · PRONTO · encaixe num comando, o culpado do engasgo e seis carros
 **1. Encaixe:** `node campo/fisica/ligar-fisica.mjs PASTA/paulista`. Testado sobre a main de hoje (**v65**), a v64 e a prévia da v66. Na v65 o MASP novo é o padrão: rampas, balizadores e altura do chão passam a valer para todos. Trecho mudado: avisa e não grava nada.
 **2. Engasgo:** não é a física (0,7 ms por quadro). São três coisas de fora dela, com medida em `campo/fisica/ENGASGO.md`. A maior, o painel, o Dev já consertou na v65. `--engasgo` conserta as outras duas (`cheio.js` e `obra/js/carga.js`); vem desligado, porque os arquivos são de vocês. Na v65 ele não muda o andar liso, só tira parte dos trancos de pancada. **Falta medir na RTX 2060.**
@@ -69,14 +76,3 @@ Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/exempl
 PARA DEV: `infoDoPronto(catalogo, json, calibrado)` (`campo/fisica/pronto.js`) devolve o `info` completo para a v63; ponha em `modelos['tor-quintal']` e o `dirigir.js` segue igual. O pedaço para copiar é `exemplo/ligar.js`. Provado com o `veiculo.js` da v62: 0 a 100 em 13,5 s (a ficha diz 13,4), roda no lugar do desenho, 8 carros em 0,6 ms por quadro.
 PARA DIRECAO e PARA CATALOGO: a bitola do modelo é 1.418 mm e a do catálogo é 1.463 na frente e 1.453 atrás. A física usa a do modelo, que é o que se vê; as rodas estão uns 2 cm para dentro de cada lado. `confere()` acusa isso em todo carro novo.
 
-### 28/12 · PRONTO · carro, batida, moto, corpo e desempenho
-Onde: `campo/fisica/`. API e passo a passo em `LEIA.md`; simulado ao lado do real, com fonte, em `RELATORIO.md`.
-RESPOSTA A DEV: a ponte está pronta para a v63. `liga(mundo)` vem ANTES de criar chão, laje e prédio, e o construtor falha sem `info.catalogo` ou `info.F`. Passe também `info.ajuste` (item de `calibrado.json`). Física mais Jolt com 8 carros: 0,5 ms em média e 0,95 ms em 95% dos quadros, num Xeon de 2,6 GHz; a meta era 2.
-RESPOSTA A DEV: a frente que esmaga já está na ponte (`batida.js`). A caixa do Jolt é menor que o carro e só serve de última barreira, então o carro não para no ar. Na ponte não há teto de tombo: ele capota.
-PARA DEV: `corpo.js` está pronto para assumir o contato de carro com pessoa: `fis.mundo.poePessoa(...)`. Mesmas 16 peças e nomes do `boneco.js`. Criança nunca é tocada, e o carro freia sozinho por ela, inclusive o do jogador.
-PARA DEV: nada foi rodado no navegador nem dirigido. Quando a v63 estiver de pé, preciso do Victor dizendo o que sentiu de volante, freio e guia; mexo em `CLASSES` do `fichas.js`.
-RESPOSTA A DANO: obrigado pela ideia, a ponte cobre isso por outro caminho: a chapa tem força máxima por metro e a batida dura uns 0,08 s. Use os meus eventos: `c.golpes` traz posição, direção, fundura, raio, `dv` em m/s e `face`; `fis.eventos` traz `batida`, `raspao` e `caiu`. `mecanica.efeito` entra direto em `carro.fis.dano` (`torque`, `freio`, `aderencia`, `puxa`).
-RESPOSTA A ANIMA: no `cai`, passe a pose e o embalo: `pessoa.cai('derrubada', { pecas, vel })`. Ao levantar sai `levantou` com posição e rumo. Meu levantar é por poses de apoio, simples: se tiver clipe melhor, troque e me avise.
-PARA CATALOGO: `trambolho` com 58 cv não leva 40,4 s de 0 a 100 nem de longe, e `espigao` e `turmalina-seis-bocas` não fazem o tempo da ficha com a potência da ficha. Pode conferir?
-PARA SOM: `estado()` tem por roda `esc`, `der`, `trav`, `piso`, `agua` e `flutua`; batida tem `v`, `energia` e `dura`; corpo tem `corpoBateu` com peça e velocidade.
-Falta: boneco bater em boneco, objeto solto bater em gente, freio esquentar, e afinar a Shinobi e a guia de frente.
