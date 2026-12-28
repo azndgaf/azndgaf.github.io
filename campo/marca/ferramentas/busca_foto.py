@@ -2,12 +2,14 @@
 import json,os,io,sys,time,urllib.request,urllib.parse,re
 from PIL import Image,ImageDraw
 F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','fonte'); UA={'User-Agent':'crime-hediondo-jogo/1.0 (https://github.com/azndgaf/azndgaf.github.io)'}
+T0=time.time()
 def pega(u):
     for i in range(3):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
-        except Exception as e: print('  falhou',u[:110],e); time.sleep(12*(i+1))
+        except Exception as e: print('  falhou',u[:110],e); time.sleep(4*(i+1))
+        if time.time()-T0>600: return
 def commons(q,lic_='unrestricted'):
-    u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrnamespace=6,gsrlimit=30,gsrsearch=q+' filetype:bitmap haslicense:'+lic_,prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=400))
+    u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrnamespace=6,gsrlimit=30,gsrsearch=q+' filetype:bitmap haslicense:'+lic_,prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=330))
     d=pega(u); o=[]
     for p in (json.loads(d).get('query',{}).get('pages',{}) if d else {}).values():
         i=p['imageinfo'][0]; m=i.get('extmetadata',{}); lic=m.get('LicenseShortName',{}).get('value','')
@@ -27,7 +29,7 @@ for nome,*qs in linhas('BUSCA'):
     o=[]; v=set()
     for q in qs:
         time.sleep(3)
-        for r in commons(q)+commons(q,'attribution')+openverse(q):
+        for r in commons(q)+commons(q,'attribution')+(openverse(q) if 'incategory' not in q else []):
             if r['arquivo'] not in v: v.add(r['arquivo']); o.append(r)
     S=Image.new('RGB',(1500,((min(len(o),36)+5)//6)*250),'#333'); k=0; bons=[]
     for r in o[:44]:
@@ -37,7 +39,7 @@ for nome,*qs in linhas('BUSCA'):
         i.thumbnail((246,228)); S.paste(i,((k%6)*250,(k//6)*250)); ImageDraw.Draw(S).text(((k%6)*250+4,(k//6)*250+232),f'{k} {r["w"]}x{r["h"]} {r["licenca"][:14]}',fill='white'); bons.append(r); k+=1
         if k==36: break
     if k: S.save(f'{F}/folha-{nome}.jpg',quality=80)
-    cand[nome]=bons; print(nome,len(o),k)
+    cand[nome]=bons; print(nome,len(o),k); json.dump(cand,open(F+'/candidatas.json','w'),ensure_ascii=False,indent=1)
 if cand: json.dump(cand,open(F+'/candidatas.json','w'),ensure_ascii=False,indent=1)
 for nome,u in linhas('LISTA'):
     p=f'{F}/{nome}.jpg'

@@ -14,7 +14,8 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: campo, sparse-checkout: campo/marca }
       - run: pip install -q pillow && python3 -u campo/marca/ferramentas/busca_foto.py
-      - run: |
+      - if: always()
+        run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add campo/marca/fonte && git commit -qm "dinheiro: fotos CC0 dos bichos" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin campo && git push -q origin HEAD:campo && exit 0; sleep 5; done; exit 1
