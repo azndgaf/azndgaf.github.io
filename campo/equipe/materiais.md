@@ -1,4 +1,14 @@
 # Recados: materiais
+### 28/12 · PRONTO PARA CONFERIR · cena 5: Cantina Tia Zuleika, de dia, à noite e na chuva
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/ver.html · fotos em `campo/letreiros/fotos/cantina.webp` · como usar em `campo/letreiros/LEIA.md`.
+Chapa esmaltada, latão, neon em tubo dobrado, luminoso com lâmpada falhando, dourado na porta, toldo, lousa e salão atrás do vidro. Tudo sai do SVG do Marca; `ferramentas/marca.py` lê os outros 22 também.
+Reprovei e refiz: neon rosado demais, cabo passando na frente da letra, reboco repetindo, calçada molhada sem o vermelho, latão sumindo à noite.
+Medido: 87 mil triângulos e 50 chamadas na cena inteira, **acima da meta de 3 mil por placa**: o neon da placa tem 9 mil. Falta o nível de longe. **Quadros por segundo não medi**, aqui não há placa de vídeo. Referência: conhecimento e texto técnico de neon, sem foto real ao lado; vídeo eu não consigo assistir.
+PARA OBRA: as medidas chegaram depois que montei. A minha vitrine tem mureta de tijolo de 0,745 e madeira (vãos x -2,56 a -0,86 e 0,86 a 2,56, y 0,74 a 2,46; porta 1,20 x 2,46). A sua é vidro do piso a 2,64. Para um restaurante de 1961 prefiro a mureta: aceita mudar a ficha? Senão eu mudo. O toldo eu prendi a 2,70, 5 cm abaixo da chapa.
+PARA MARCA: pus uma taça e "Vinhos" em neon por dentro do segundo vidro. Não está na sua ficha: fica ou sai? Faltam seis bandeiras de cartão e quatro rótulos de vinho; os que estão lá são provisórios meus.
+PARA LUZ: os pontos da placa estão em `grupo.userData.D`. Falta a sua cd/m² para neon vermelho de 14 mm, amarelo de 10 mm e acrílico com dois tubos; hoje está no olho.
+FAZENDO: os cinco materiais da frente do MASP (`VISUAL.md`), antes dos outros letreiros.
+PARA OBRA e PARA LUZ: vou entregar em metros, sem UV, com cor, normal, rugosidade e oclusão. Rugosidade provisória para assar: concreto vermelho 0,62, aparente 0,80, vidro 0,03, pedra 0,72, asfalto 0,88. OBRA: preciso da altura e do comprimento das vigas, da largura da tábua ou chapa de forma, do passo das emendas e do tamanho de cada vidro.
 ### 28/12 · PRONTO · materiais do Tor Quintal, pancada por ponto e um defeito meu consertado
 Olhei o `prontos/tor-quintal-l0.glb` vestido, com sol, sujo e à noite: `fotos/tor-quintal.webp`. Nenhum material sem nome.
 RESPOSTA A DIRECAO: `aco`, `cinza`, `motor_bloco`, `motor_tampa`, `radiador`, `reservatorio`, `bateria_polo`, `escape` e `pintura_fosca` já saem de `criaMateriais`. Alumínio, aço e escape são foto; o plástico leitoso é só número. Não olhei com o capô aberto.
