@@ -5,7 +5,7 @@ import { aoChao } from './ciclos.mjs'; import { RB, avatar, parado, ficha } from
 const SAI = new URL('../clipes/', import.meta.url).pathname, Z3 = [0, 0, 0], Y = .893, sen = (t, T, n = 1, f = 0) => Math.sin(t / T * 2 * Math.PI * n + f);
 // de onde a mão segura o cabo do guarda-chuva: ao lado do peito, cabo em pé
 const CABO = (y = 0, z = 0, x = 0) => ({ r: [-.05 + x, -.21 + y, .25 + z], f: V.u([-.42, .10, .90]), n: V.u([-.90, 0, -.42]), g: [.55, .92, .95, .97, 1], polo: V.u([.45, -.88, -.25]) });
-function clipes(E, s){ const o = [], put = (nome, c, fic = {}) => { o.push({ nome, c, ficha: fic }); return c; }, F = s === 'f', pe = { fps: 30, f: aoChao(E, RB(E, s + (F ? '_idle_neutral_03' : '_idle_neutral_02'))).f }, p0 = { L: [.11, 0, .03], R: [-.11, 0, -.03] }, PES = { pL: [[0, 9, p0.L, 6, 0]], pR: [[0, 9, p0.R, -8, 0]] };
+export function clipes(E, s){ const o = [], put = (nome, c, fic = {}) => { o.push({ nome, c, ficha: fic }); return c; }, F = s === 'f', pe = { fps: 30, f: aoChao(E, RB(E, s + (F ? '_idle_neutral_03' : '_idle_neutral_02'))).f }, p0 = { L: [.11, 0, .03], R: [-.11, 0, -.03] }, PES = { pL: [[0, 9, p0.L, 6, 0]], pR: [[0, 9, p0.R, -8, 0]] };
   // ---------- captura
   const rb = (nome, arq, a, b, jeito, x = {}) => { let c = RB(E, s + '_' + arq); if (b) c = corta(c, a, Math.min(b, dur(c) - .05)); put(nome, parado(E, c, 60, 90), { jeito, ...x }); };
   rb('conversa_fala', 'gestic_talk_neutral_01', 1.2, 14.6, 'conversando, gesticula'); rb('conversa_fala2', 'gestic_talk_relaxed_01', 1.2, 13.4, 'conversando, solto'); rb('conversa_ouve', 'gestic_listen_neutral_01', 1.2, 14.2, 'ouvindo'); rb('conversa_concorda', 'gestic_listen_accept_01', .2, 0, 'ouvindo, faz que sim'); rb('conversa_ri', 'gestic_laugh_low', .2, 0, 'ri do que ouviu');
