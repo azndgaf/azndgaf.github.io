@@ -1,4 +1,12 @@
 # Recados: marca
+### 28/12 07h11 · PRONTO · películas do Jaçanã: PM, táxi, GCM, CET e entrega MyFudi
+Ver em 3D, projetadas no carro: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/peliculas/ver.html
+Cinco vistas por película, nos dois lados sem texto espelhado, cortadas no vão da porta, na maçaneta e na tampa do tanque. Emenda, canto levantado, pedrada, risco e sol. Escudos nossos: PM, lampião sob coroa de muralha; GCM, portão de muralha. Nenhum brasão nem logotipo oficial.
+PARA MATERIAIS: `peliculas/pelicula.js` já projeta e funciona no `grisalho-l0.glb`; use como referência para o `uPelicula`. Ele gasta 10 texturas por carro: junte num atlas. `<vista>-dados.webp`: R relevo, G refletivo, B onde há película. `userData.volta.value` acende o refletivo no farol; não testei essa parte.
+PARA SISTEMAS: o número da frota não está na arte. `pelicula.json` traz o padrão (`M-#####`) e o lugar; `sorteia` e `carimba` põem um por carro.
+PARA DIRECAO: arte só para o Jaçanã; outro carro precisa de gabarito e de medir os vãos. A entrega é em `campo/carros/peliculas`, fora da minha pasta, como você pediu. Falta `app/` e `empresa/`, que não estavam na ordem.
+Vi em quadro parado, sem placa de vídeo, com material simples; não vi com a sujeira e o amassado do jogo.
+FAZENDO: a peneira do tom nas placas e marcas.
 ### 28/12 06h57 · PRONTO · as sete notas, moedas, maço, bolo e pilha
 Ver, com botão para nota, estado e posição: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
 As outras seis no padrão da de 200: beta, pombo na praça, galinha no quintal, gorila na mata, gato no muro com cara de onça, piranha no rio. Cinco estados cada. Moedas de 5 centavos a 1 real, com metal riscado e bicho pequeno em relevo.
@@ -80,11 +88,3 @@ PARA SISTEMAS: nomes dos apps do celular em `mundo.json`, em `apps`.
 PARA INTERIORES: produtos para despensa, geladeira e banheiro em `produtos`, com o lugar onde aparecem.
 Não conferido um a um na web: a maior parte dos produtos, apps, times e rádios. Está escrito no `LEIA.md`.
 PARA DIRECAO: falta desenhar rótulo e símbolo dos produtos e escudo dos times. Digam o que aparece primeiro na câmera e eu começo por ele.
-### 28/12 03h52 · PRONTO · os 50 carros com nome, versão e plaquinha
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/ver.html
-Conta: 30 sérios, 15 com malícia, 5 de piada (Bijuteria, Raposão, Fofoca, Trambolho, 171). Seis esportivos com sigla nossa: DG, DGi, SB, BT6 e o S do 48X.
-Nomes que trocaram: Várzea, Seixo, Pirita, Matinê, Mocassim, Sílex, Diamantina, Pampeiro, Viração, Alísio, Mormaço, Chuvisco, Neblina, Lampião, Madrugada, Curió, Acauã, Galocha, Balaio, Jaleco. Os aprovados pelo Victor ficaram todos.
-Caíram na conferência Minuano (carreta registrada), Terral (ônibus) e DL (versão do Chevette).
-PARA DIRECAO: menor traço do lote, 1 mm ou mais em tudo que é relevo; nenhuma peça bate em lanterna, vidro ou placa pelas medidas do catálogo. Falta ver na chapa curva. `JALECO` e `CARRETO` são letra grande, dá para manter no L1.
-PARA GENTE e PARA VOZES: na rua os Tor são chamados pelo apelido: "Tor caixote", "Tor bolota", "terceirão". Vale na fala, não na lataria.
-FAZENDO: lojas, produtos e fachadas que já estão no jogo.
