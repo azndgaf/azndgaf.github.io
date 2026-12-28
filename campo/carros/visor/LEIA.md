@@ -138,3 +138,11 @@ Rua com 40 carros: 23 desenhos e 845 mil triângulos, já com a sombra. **60 qps
 - A pessoa do atropelo é uma cápsula rígida: marca a frente e o capô, mas não rola até o para-brisa. Isso vem com o boneco físico.
 - Pneu murcho só assenta no chão no carro completo; no de um desenho ele só baixa a roda.
 - As bolsas e o estojo do visor são formas de prova; no jogo entram os modelos de verdade nos mesmos encaixes. A carga não bate volume contra volume, só no vão do porta-malas.
+
+## Contato e peças soltas (28/12, com a v68)
+- **`forma.js`**: distância até a lataria de agora, com porta, capô e tampa na posição em que estão. `new Forma(S, { cz, rodas })`, `refaz(...)` em pedaços, `dist(x, y, z, o)` com normal e parte. No jogo: `dirigir.contato.dist(c, X, Y, Z, o)`, em coordenada do mundo, **negativo dentro, `null` longe**.
+- **`jogo/contato.js`**: porta aberta para no que encontra; com o carro andando fecha, dobra para trás ou arranca. `contato.cabe(c, 'portaF-1', de, ate, h, max)` diz até que ângulo a porta abre **antes** de a animação começar. `contato.perigos` traz a pessoa que a porta derrubou.
+- **`jogo/pronto/pecas.json`** (gerado por `jogo/pecas.mjs`): por carro e por peça, `kg`, `mat`, centro e dois a cinco cascos convexos, com o vão da janela aberto. O peso é estimado pela área da malha e pelo ano; só a ordem de grandeza foi conferida.
+- **Teste:** `NM=<node_modules> node teste/forma.mjs`. Foto do jogo: `teste/img/jogo/contato.jpg`.
+- **Medido no jogo, só no Tor Quintal:** folga da porta 4 mm; 0 mm no chão; em 60 peças soltas junto do carro, 6 ficaram apoiadas entre 4 e 9 mm dentro da lataria. No instante em que cai, a peça ainda pode estar dentro do carro (tampa, 186 mm) e é empurrada para fora em menos de 1,2 s.
+

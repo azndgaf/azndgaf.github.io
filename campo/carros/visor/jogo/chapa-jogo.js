@@ -19,6 +19,7 @@ import { Fumo } from '../fumo.js';
 import { Particulas } from '../particulas.js';
 import { uCede, VERT_CEDE } from './vidro-jogo.js';
 export { vidroVivo, cuidaVidro } from './vidro-jogo.js';
+export { contato, dadosSolta, cascoDe, rodaDados, JEITO } from './contato.js';
 export { tiroNoCarro, queimaNo, poeTirosNo, vestePneu, desceRoda, E_PNEU } from './tiro-jogo.js';
 const lim = (x, a, b) => x < a ? a : x > b ? b : x;
 

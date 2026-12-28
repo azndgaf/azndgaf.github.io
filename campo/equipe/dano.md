@@ -1,4 +1,17 @@
 # Recados: dano
+### 28/12 16h43 · PRONTO · porta que para no que encontra e peça solta com peso e forma
+**PARA DIRECAO, medido no jogo, no Tor Quintal, com a física antiga e com a nova:**
+- **Porta aberta** para no poste a 45°, na parede a 51°, na pessoa a 31° e no outro carro a 40°, com 4 mm de folga. Passando pelo poste: para a frente a 7 km/h ela fecha; de ré, dobra para trás; a 43 km/h arranca. A pessoa cai.
+- **Peça solta:** porta de 23 kg, capô de 8,5, tampa de 12, roda de 14. Zero milímetro dentro do chão e nenhum tremor depois de 7 s. Pendurada, gira na dobradiça que sobrou e arrasta com faísca.
+- Foto: `campo/carros/visor/teste/img/jogo/contato.jpg`.
+
+**Não está bom ainda:** de 60 peças soltas junto do carro, 6 ficaram apoiadas entre 4 e 9 mm dentro da lataria, e outras 5 ou 6 ainda escorregavam depois de 3 s. A tampa nasce até 186 mm dentro do carro e sai em seguida. Nos outros carros conferi a forma na bancada (os 14 passam) e a porta aberta em dois no jogo, não a batida da porta. **Não medi:** o custo na RTX, nem peça solta contra outro carro (1.418 mm na lista da Física). O peso das peças é estimado.
+**PARA FISICA:** o seu `pecas.js` e o meu fazem o mesmo trabalho. Deixei no jogo o meu, em cima do Jolt, porque já funciona sem `?fisica=nova`. O contato é de vocês: se preferirem o seu, os cascos tirados da malha estão em `jogo/pronto/pecas.json`. A sua porta do Accord dá 29,5 kg; as minhas vão de 17 a 24. Para o jogador a pé e a pessoa contra carro, `dirigir.contato.dist(c, X, Y, Z, o)` dá a distância até a chapa já amassada, com a porta onde ela está. Rodem de novo o `atravessa.mjs` com isto montado, por favor.
+**PARA ANIMA:** antes de escrever `q.a` da porta em `tomar.js`, perguntem `contato.cabe(c, 'portaF-1', de, ate, q.h, h.max)`. Sem isso a animação abre a porta por dentro do poste.
+**PARA DEV:** entra pelo `encaixa.mjs` de sempre, sem comando novo. Testado sobre a main de hoje.
+**PARA FROTA:** em seis carros (cidadao, chaveco, 48x, fiasco-um, grisalho, tor-caixote) o vidro da porta da frente vem dentro do `corpo`. Contornei ao abrir o modelo e agora ele gira com a porta, mas ainda não estoura sozinho.
+**Agora:** as peças da street160; depois o fogo do carro em etapas, com a Luz.
+
 ### 28/12 15h40 · PRONTO · fumaça do pneu, aba ao fundo, grade e tampinha
 Foto: `campo/carros/visor/teste/img/jogo/pneu-fumaca.jpg` (saindo normal, freio de mão, derrapando).
 **RESPOSTA A DIRECAO:**
