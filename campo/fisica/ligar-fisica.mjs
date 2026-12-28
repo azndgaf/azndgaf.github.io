@@ -44,6 +44,12 @@ if (window.__limpou){ const [F, S] = await Promise.all([import('./f_masp.js?v=${
 ` + m);
 troca('js/dirigir.js', 'chão do carro (troncos, em monta())', '__maspFisica', /^    for \(const t of trees\) mundo\.cilindro\(/m, (m) => `    if (window.__maspFisica && mundo.fis) window.__maspFisica.poeMasp(mundo.fis.ter);      // rampas e esquinas redondas do MASP novo\n` + m);
 
+// ---- 4) física de sempre (veiculo.js): a roda procurava chão também em cima de outro carro. Na batida ela "pisava" no capô e a suspensão erguia o carro, que ficava parado de bico no ar. Camada 3: só enxerga o que é parado
+troca('js/veiculo.js', 'camadas de colisão', 'new Jolt.ObjectLayerPairFilterTable(4)', 'new Jolt.ObjectLayerPairFilterTable(3);', () => 'new Jolt.ObjectLayerPairFilterTable(4); f.EnableCollision(0, 3);');
+troca('js/veiculo.js', 'mapa das camadas', 'new Jolt.BroadPhaseLayerInterfaceTable(4, 2)', 'new Jolt.BroadPhaseLayerInterfaceTable(3, 2);', () => 'new Jolt.BroadPhaseLayerInterfaceTable(4, 2); bp.MapObjectToBroadPhaseLayer(3, new Jolt.BroadPhaseLayer(1));');
+troca('js/veiculo.js', 'tabela das camadas', 'VsBroadPhaseLayerFilterTable(bp, 2, f, 4)', 'VsBroadPhaseLayerFilterTable(bp, 2, f, 3)', () => 'VsBroadPhaseLayerFilterTable(bp, 2, f, 4)');
+troca('js/veiculo.js', 'roda que procura o chão', 'VehicleCollisionTesterCastCylinder(3, .05)', 'VehicleCollisionTesterCastCylinder(1, .05)', () => 'VehicleCollisionTesterCastCylinder(3, .05)');
+
 // ---- opcional: o engasgo ao acelerar. Medidas em campo/fisica/ENGASGO.md
 if (arg.includes('--engasgo')){
   // cada peça do carro detalhado refazia a conta do tamanho da malha INTEIRA (73 mil vértices, 2 ms, umas 60 peças por pancada). O tamanho é um só; amassar mexe no máximo 35 cm
