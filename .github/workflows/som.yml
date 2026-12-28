@@ -3,7 +3,7 @@ name: Som, busca e teste cego (branch campo)
 on:
   push:
     branches: [campo]
-    paths: ['campo/som/fonte/LISTA-OGG', 'campo/som/juiz/RODAR']
+    paths: ['campo/som/fonte/LISTA-OGG', 'campo/som/fonte/LISTA-BSB', 'campo/som/juiz/RODAR']
 permissions:
   contents: write
 concurrency: { group: som-campo, cancel-in-progress: false }
@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: campo, sparse-checkout: campo/som/fonte, sparse-checkout-cone-mode: true }
+      - run: which ffmpeg || (sudo apt-get update -q; sudo apt-get install -y -q ffmpeg) >/dev/null
       - run: timeout 45m python3 campo/som/fonte/busca.py || true
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

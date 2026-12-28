@@ -14,3 +14,21 @@ for i in open(D+'/LISTA-OGG').read().split():
     except Exception as e:print('FALHOU',i,e)
     time.sleep(1)
 open(P,'w').writelines(J[k] for k in sorted(J,key=int))
+# BigSoundBank: o acervo inteiro é CC0 (bigsoundbank.com/licenses.html). Guarda até 60 s em FLAC, como os do sons.yml
+import subprocess,tempfile
+for i in (open(D+'/LISTA-BSB').read().split() if os.path.exists(D+'/LISTA-BSB') else []):
+    f=f'{D}/{i}.flac'
+    if os.path.exists(f):continue
+    for e in('wav','flac','mp3'):
+        ok=False
+        for d in(f'UPLOAD/{e}','UPLOAD/bwf-en','UPLOAD/bwf-fr'):
+            for n in(i.zfill(4),i):
+                try:
+                    b=pega(f'https://bigsoundbank.com/{d}/{n}.{e}',120);assert len(b)>8000
+                    with tempfile.NamedTemporaryFile(suffix='.'+e) as t:t.write(b);t.flush();subprocess.run(['ffmpeg','-v','error','-y','-i',t.name,'-t','60',f],check=True)
+                    ok=True;print('ok BSB',i,len(b));break
+                except Exception as x:pass
+            if ok:break
+        if ok:break
+    else:print('FALHOU BSB',i)
+    time.sleep(.6)
