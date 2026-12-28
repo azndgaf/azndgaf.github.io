@@ -55,6 +55,9 @@ Abrir `marcas.html`. Tudo em `marcas.json`: nome, dono, ano, faixa, cores, ideia
 **Conferência das marcas.** Busca comum na web, sem achar produto igual no mesmo ramo: Bom Pasto, Dois Compadres, Guaraci, Fulô, Lavadeira, Juízo, Panelaço, Vento Leste, Alvura, Braba, Pau-a-Pique, Engenho Novo, Panela Preta, Nevasca, Plantão, Tatame, Maruim, Rua de Baixo, Cachoeira, Madureira, Folgado. Busca de loja não é registro: antes de vender o jogo, alguém precisa olhar no INPI. **As outras marcas não tiveram busca.**
 **Pontos fracos conhecidos.** Boobies (preto e branco) e MyFudi (vermelho e branco) têm nome e cor pedidos pelo Victor, e a cor é a mesma das empresas reais do ramo. O nome e a letra são outros; se ele topar, troco só a cor.
 
+## Times
+Abrir `times.html`; dados em `times.json` (`ferramentas/times.py`). Escudo de 80 x 96 mm e camisa de casa e de fora, com gola, punho, estampa e escudo em camadas separadas (`data-peca`). Cada escudo tem uma silhueta própria. Fica proibido: estrela em cima do escudo, três listras no ombro ou na manga, cruz da caravela, faixa atravessada em camisa branca. Nenhum nome de time teve busca na web.
+
 ## Letras
 Todas OFL, via Fontsource. Licença de cada uma em `letras/licencas/`. O texto virou contorno e foi redesenhado (largura, peso, quina), então a fonte não vai para o jogo.
 

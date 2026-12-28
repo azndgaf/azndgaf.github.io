@@ -1,0 +1,320 @@
+{
+ "aviso": "Times inventados. Sem estrela, faixa ou escudo de clube real.",
+ "times": [
+  {
+   "id": "cortinas",
+   "nome": "Cortinas",
+   "apelido": "o Pano",
+   "cidade": "São Paulo",
+   "desde": 1911,
+   "estadio": "Teatro Velho",
+   "porque": "Do Victor. Escudo com a cortina de teatro aberta. Quando o time perde, a torcida pede para fechar.",
+   "escudo": "times/escudo-cortinas.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-cortinas-casa.svg",
+   "camisa_fora": "times/camisa-cortinas-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#111111",
+     "#f4f4f0",
+     "#f4f4f0"
+    ],
+    "fora": [
+     "#f4f4f0",
+     "#111111"
+    ]
+   }
+  },
+  {
+   "id": "coqueiros",
+   "nome": "Coqueiros",
+   "apelido": "o Coco",
+   "cidade": "São Paulo",
+   "desde": 1919,
+   "estadio": "Quintal dos Coqueiros",
+   "porque": "Do Victor. Escudo com um coqueiro. Dizem que cai um coco por título.",
+   "escudo": "times/escudo-coqueiros.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-coqueiros-casa.svg",
+   "camisa_fora": "times/camisa-coqueiros-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#1e6b43",
+     "#2b8354",
+     "#f3e7c4"
+    ],
+    "fora": [
+     "#f3e7c4",
+     "#1e6b43"
+    ]
+   }
+  },
+  {
+   "id": "colegial",
+   "nome": "Colegial",
+   "apelido": "os Alunos",
+   "cidade": "São Paulo",
+   "desde": 1935,
+   "estadio": "Estádio do Alto",
+   "porque": "Nasceu num pátio de colégio. Entra em campo em fila.",
+   "escudo": "times/escudo-colegial.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-colegial-casa.svg",
+   "camisa_fora": "times/camisa-colegial-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#7a1f33",
+     "#a9adb3",
+     "#f2efe8"
+    ],
+    "fora": [
+     "#a9adb3",
+     "#7a1f33"
+    ]
+   }
+  },
+  {
+   "id": "estivadores",
+   "nome": "Estivadores",
+   "apelido": "a Estiva",
+   "cidade": "Santos",
+   "desde": 1912,
+   "estadio": "Armazém Nove",
+   "porque": "Time do porto. Joga pesado e reclama do sol.",
+   "escudo": "times/escudo-estivadores.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-estivadores-casa.svg",
+   "camisa_fora": "times/camisa-estivadores-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#0f4a57",
+     "#e3cfa4",
+     "#c4a870",
+     "#e3cfa4"
+    ],
+    "fora": [
+     "#e3cfa4",
+     "#0f4a57"
+    ]
+   }
+  },
+  {
+   "id": "caravela",
+   "nome": "Caravela",
+   "apelido": "os Patrícios",
+   "cidade": "São Paulo",
+   "desde": 1920,
+   "estadio": "Rua do Porto",
+   "porque": "Colônia portuguesa. No intervalo tem bolinho, no fim tem discussão.",
+   "escudo": "times/escudo-caravela.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-caravela-casa.svg",
+   "camisa_fora": "times/camisa-caravela-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#6d1630",
+     "#1f4d8f",
+     "#f3ead6",
+     "#f3ead6"
+    ],
+    "fora": [
+     "#f3ead6",
+     "#1f4d8f"
+    ]
+   }
+  },
+  {
+   "id": "tecelao",
+   "nome": "Tecelão",
+   "apelido": "a Fábrica",
+   "cidade": "São Paulo, Mooca",
+   "desde": 1924,
+   "estadio": "Campo da Fiação",
+   "porque": "Time de fábrica de tecido. Campo pequeno e lotado; escanteio se bate encostado na torcida.",
+   "escudo": "times/escudo-tecelao.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-tecelao-casa.svg",
+   "camisa_fora": "times/camisa-tecelao-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#17130f",
+     "#b8683a",
+     "#7a4324",
+     "#b8683a"
+    ],
+    "fora": [
+     "#b8683a",
+     "#17130f"
+    ]
+   }
+  },
+  {
+   "id": "ferroviarios",
+   "nome": "Ferroviários do Brás",
+   "apelido": "o Trilho",
+   "cidade": "São Paulo",
+   "desde": 1916,
+   "estadio": "Beira da Linha",
+   "porque": "O campo fica ao lado da linha. O juiz para o jogo quando passa o trem.",
+   "escudo": "times/escudo-ferroviarios.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-ferroviarios-casa.svg",
+   "camisa_fora": "times/camisa-ferroviarios-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#3a3f45",
+     "#ef7a24",
+     "#23272b",
+     "#ef7a24"
+    ],
+    "fora": [
+     "#ef7a24",
+     "#3a3f45"
+    ]
+   }
+  },
+  {
+   "id": "bondinho",
+   "nome": "Bondinho",
+   "apelido": "o Cabo",
+   "cidade": "Rio de Janeiro",
+   "desde": 1913,
+   "estadio": "Pé do Morro",
+   "porque": "O rival que vem de ônibus e volta a pé.",
+   "escudo": "times/escudo-bondinho.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-bondinho-casa.svg",
+   "camisa_fora": "times/camisa-bondinho-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#f3c51d",
+     "#161616",
+     "#f3c51d",
+     "#161616"
+    ],
+    "fora": [
+     "#161616",
+     "#f3c51d"
+    ]
+   }
+  },
+  {
+   "id": "garimpo",
+   "nome": "Garimpo",
+   "apelido": "os Peneiras",
+   "cidade": "Belo Horizonte",
+   "desde": 1908,
+   "estadio": "Cava Funda",
+   "porque": "A torcida canta sentada e reclama em voz baixa.",
+   "escudo": "times/escudo-garimpo.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-garimpo-casa.svg",
+   "camisa_fora": "times/camisa-garimpo-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#4a2a18",
+     "#d9a531",
+     "#d9a531"
+    ],
+    "fora": [
+     "#d9a531",
+     "#4a2a18"
+    ]
+   }
+  },
+  {
+   "id": "coxilha",
+   "nome": "Coxilha",
+   "apelido": "o Barro",
+   "cidade": "Porto Alegre",
+   "desde": 1910,
+   "estadio": "Várzea do Sul",
+   "porque": "Joga na lama e gosta. No seco, estranha.",
+   "escudo": "times/escudo-coxilha.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-coxilha-casa.svg",
+   "camisa_fora": "times/camisa-coxilha-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#e2cfa8",
+     "#1f4630",
+     "#1f4630"
+    ],
+    "fora": [
+     "#1f4630",
+     "#e2cfa8"
+    ]
+   }
+  }
+ ]
+}

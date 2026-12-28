@@ -76,6 +76,26 @@
      },
      "material": "papel",
      "precos": []
+    },
+    {
+     "id": "pao-forma",
+     "nome": "Pão de forma 500 g",
+     "forma": "saco, lado",
+     "arte": "embalagens/pao-forma.svg",
+     "arte_mm": [
+      250,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 250,
+      "alt": 120
+     },
+     "material": "filme",
+     "precos": [
+      "pao_de_forma"
+     ]
     }
    ]
   },
@@ -117,6 +137,26 @@
      "precos": [
       "leite_litro"
      ]
+    },
+    {
+     "id": "leite-po",
+     "nome": "Leite em pó 400 g",
+     "forma": "sachê, frente",
+     "arte": "embalagens/leite-po.svg",
+     "arte_mm": [
+      130,
+      190
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 130,
+      "alt": 190
+     },
+     "material": "filme",
+     "precos": [
+      "leite_po_400"
+     ]
     }
    ]
   },
@@ -157,6 +197,26 @@
      "material": "papel metalizado",
      "precos": [
       "manteiga_200"
+     ]
+    },
+    {
+     "id": "margarina",
+     "nome": "Margarina 250 g",
+     "forma": "tampa redonda",
+     "arte": "embalagens/margarina.svg",
+     "arte_mm": [
+      115,
+      115
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 115,
+      "alt": 115
+     },
+     "material": "plástico",
+     "precos": [
+      "margarina_250"
      ]
     }
    ]
@@ -239,6 +299,46 @@
      "material": "filme",
      "precos": [
       "biscoito_sal"
+     ]
+    },
+    {
+     "id": "bolacha-doce",
+     "nome": "Bolacha de leite 200 g",
+     "forma": "pacote, frente",
+     "arte": "embalagens/bolacha-doce.svg",
+     "arte_mm": [
+      165,
+      62
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 165,
+      "alt": 62
+     },
+     "material": "filme",
+     "precos": [
+      "biscoito_maisena"
+     ]
+    },
+    {
+     "id": "recheado",
+     "nome": "Bolacha recheada, morango 130 g",
+     "forma": "pacote cilíndrico, frente",
+     "arte": "embalagens/recheado.svg",
+     "arte_mm": [
+      190,
+      55
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 190,
+      "alt": 55
+     },
+     "material": "filme",
+     "precos": [
+      "biscoito_recheado"
      ]
     }
    ]
@@ -437,6 +537,46 @@
      },
      "material": "filme",
      "precos": []
+    },
+    {
+     "id": "extrato",
+     "nome": "Extrato de tomate 340 g",
+     "forma": "rótulo de lata",
+     "arte": "embalagens/extrato.svg",
+     "arte_mm": [
+      236,
+      70
+     ],
+     "frente_mm": {
+      "x": -60,
+      "y": 0,
+      "larg": 96,
+      "alt": 70
+     },
+     "material": "papel",
+     "precos": [
+      "extrato_tomate"
+     ]
+    },
+    {
+     "id": "macarrao-500",
+     "nome": "Espaguete 500 g",
+     "forma": "pacote comprido, frente",
+     "arte": "embalagens/macarrao-500.svg",
+     "arte_mm": [
+      95,
+      280
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 95,
+      "alt": 280
+     },
+     "material": "filme",
+     "precos": [
+      "macarrao_500"
+     ]
     }
    ]
   },
@@ -515,6 +655,26 @@
      },
      "material": "papel",
      "precos": []
+    },
+    {
+     "id": "acucar-5",
+     "nome": "Açúcar cristal 5 kg",
+     "forma": "fardo plástico, frente",
+     "arte": "embalagens/acucar-5.svg",
+     "arte_mm": [
+      230,
+      330
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 230,
+      "alt": 330
+     },
+     "material": "filme",
+     "precos": [
+      "acucar_5kg"
+     ]
     }
    ]
   },
@@ -555,6 +715,46 @@
      "precos": [
       "sabao_po_kg"
      ]
+    },
+    {
+     "id": "sabao-barra",
+     "nome": "Sabão em barra, 5 unidades",
+     "forma": "pacote, frente",
+     "arte": "embalagens/sabao-barra.svg",
+     "arte_mm": [
+      200,
+      85
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 200,
+      "alt": 85
+     },
+     "material": "filme",
+     "precos": [
+      "sabao_barra"
+     ]
+    },
+    {
+     "id": "amaciante",
+     "nome": "Amaciante 2 L",
+     "forma": "rótulo de garrafão",
+     "arte": "embalagens/amaciante.svg",
+     "arte_mm": [
+      150,
+      130
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 150,
+      "alt": 130
+     },
+     "material": "papel",
+     "precos": [
+      "amaciante_2l"
+     ]
     }
    ]
   },
@@ -593,6 +793,47 @@
      },
      "material": "papel",
      "precos": []
+    },
+    {
+     "id": "agua-sanitaria",
+     "nome": "Água sanitária 1 L",
+     "forma": "rótulo de frasco",
+     "arte": "embalagens/agua-sanitaria.svg",
+     "arte_mm": [
+      95,
+      105
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 95,
+      "alt": 105
+     },
+     "material": "papel",
+     "precos": [
+      "agua_sanitaria"
+     ],
+     "obs": "O aviso fica: misturar com outro produto faz gás perigoso."
+    },
+    {
+     "id": "multiuso",
+     "nome": "Limpador multiuso 500 ml",
+     "forma": "rótulo de borrifador",
+     "arte": "embalagens/multiuso.svg",
+     "arte_mm": [
+      80,
+      100
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 80,
+      "alt": 100
+     },
+     "material": "papel",
+     "precos": [
+      "multiuso"
+     ]
     }
    ]
   },
@@ -631,6 +872,26 @@
      },
      "material": "papel",
      "precos": []
+    },
+    {
+     "id": "detergente",
+     "nome": "Detergente neutro 500 ml",
+     "forma": "rótulo de frasco",
+     "arte": "embalagens/detergente.svg",
+     "arte_mm": [
+      62,
+      85
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 62,
+      "alt": 85
+     },
+     "material": "papel",
+     "precos": [
+      "detergente"
+     ]
     }
    ]
   },
@@ -914,6 +1175,26 @@
      "material": "alumínio",
      "precos": [
       "cerveja_lata"
+     ]
+    },
+    {
+     "id": "cerveja-600",
+     "nome": "Cerveja pilsen 600 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/cerveja-600.svg",
+     "arte_mm": [
+      100,
+      85
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 85
+     },
+     "material": "papel",
+     "precos": [
+      "cerveja_rua"
      ]
     }
    ]
@@ -1380,7 +1661,9 @@
       "alt": 95
      },
      "material": "papel",
-     "precos": []
+     "precos": [
+      "moletom"
+     ]
     },
     {
      "id": "sacola-rdb",
@@ -1497,7 +1780,28 @@
    },
    "logo": "logos/bras-1140.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "kit-bras",
+     "nome": "Kit 4 camisetas",
+     "forma": "saco plástico, frente",
+     "arte": "embalagens/kit-bras.svg",
+     "arte_mm": [
+      240,
+      300
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 240,
+      "alt": 300
+     },
+     "material": "filme",
+     "precos": [
+      "kit_4_camisetas"
+     ]
+    }
+   ]
   },
   {
    "id": "carretel",
@@ -1516,7 +1820,28 @@
    },
    "logo": "logos/carretel.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "etiqueta-carretel",
+     "nome": "Etiqueta de papel",
+     "forma": "etiqueta pendurada",
+     "arte": "embalagens/etiqueta-carretel.svg",
+     "arte_mm": [
+      50,
+      90
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 50,
+      "alt": 90
+     },
+     "material": "papel",
+     "precos": [
+      "calca_jeans"
+     ]
+    }
+   ]
   },
   {
    "id": "trapo",
@@ -1535,7 +1860,26 @@
    },
    "logo": "logos/trapo.svg",
    "letreiro": "letreiros/trapo.svg",
-   "produtos": []
+   "produtos": [
+    {
+     "id": "etiqueta-trapo",
+     "nome": "Etiqueta de pano",
+     "forma": "etiqueta costurada",
+     "arte": "embalagens/etiqueta-trapo.svg",
+     "arte_mm": [
+      60,
+      30
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 60,
+      "alt": 30
+     },
+     "material": "algodão",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "alfazema-77",
@@ -1592,7 +1936,28 @@
    },
    "logo": "logos/casa-esteves.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "caixa-esteves",
+     "nome": "Caixa de camisa",
+     "forma": "tampa",
+     "arte": "embalagens/caixa-esteves.svg",
+     "arte_mm": [
+      260,
+      360
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 260,
+      "alt": 360
+     },
+     "material": "papel",
+     "precos": [
+      "camisa_social"
+     ]
+    }
+   ]
   },
   {
    "id": "no-cego",
@@ -1611,7 +1976,26 @@
    },
    "logo": "logos/no-cego.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "etiqueta-nocego",
+     "nome": "Etiqueta interna do paletó",
+     "forma": "etiqueta bordada",
+     "arte": "embalagens/etiqueta-nocego.svg",
+     "arte_mm": [
+      85,
+      45
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85,
+      "alt": 45
+     },
+     "material": "cetim",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "quatrocentao",
@@ -1630,7 +2014,26 @@
    },
    "logo": "logos/quatrocentao.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "saco-quatrocentao",
+     "nome": "Saco de pano da bolsa",
+     "forma": "saco, frente",
+     "arte": "embalagens/saco-quatrocentao.svg",
+     "arte_mm": [
+      380,
+      330
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 380,
+      "alt": 330
+     },
+     "material": "algodão",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "meridiano",
@@ -1649,7 +2052,27 @@
    },
    "logo": "logos/meridiano.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "mostrador-meridiano",
+     "nome": "Mostrador do relógio",
+     "forma": "mostrador",
+     "arte": "embalagens/mostrador-meridiano.svg",
+     "arte_mm": [
+      34,
+      34
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 34,
+      "alt": 34
+     },
+     "material": "latão",
+     "precos": [],
+     "obs": "Ponteiros vêm juntos só para ver; no jogo são peças separadas e andam 4 minutos atrasados."
+    }
+   ]
   },
   {
    "id": "drogaria-sossego",
@@ -1890,6 +2313,26 @@
      },
      "material": "papel",
      "precos": []
+    },
+    {
+     "id": "desodorante",
+     "nome": "Desodorante aerossol 150 ml",
+     "forma": "lata aberta",
+     "arte": "embalagens/desodorante.svg",
+     "arte_mm": [
+      165,
+      140
+     ],
+     "frente_mm": {
+      "x": -41,
+      "y": 0,
+      "larg": 54,
+      "alt": 140
+     },
+     "material": "alumínio",
+     "precos": [
+      "desodorante"
+     ]
     }
    ]
   },
@@ -2221,7 +2664,26 @@
    },
    "logo": "logos/jabuca.svg",
    "letreiro": null,
-   "produtos": [],
+   "produtos": [
+    {
+     "id": "caixa-jabuca",
+     "nome": "Caixa do Jabuca 9",
+     "forma": "tampa",
+     "arte": "embalagens/caixa-jabuca.svg",
+     "arte_mm": [
+      85,
+      165
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85,
+      "alt": 165
+     },
+     "material": "papel cartão",
+     "precos": []
+    }
+   ],
    "cuidado": "Fruta inteira no galho. Nunca fruta mordida, nunca folha solta em cima."
   },
   {
@@ -2241,7 +2703,26 @@
    },
    "logo": "logos/taquara.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "caixa-taquara",
+     "nome": "Caixa do Taquara T4",
+     "forma": "tampa",
+     "arte": "embalagens/caixa-taquara.svg",
+     "arte_mm": [
+      90,
+      165
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 90,
+      "alt": 165
+     },
+     "material": "papel cartão",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "linha-cruzada",
@@ -2260,7 +2741,26 @@
    },
    "logo": "logos/linha-cruzada.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "chip-linha",
+     "nome": "Cartela do chip",
+     "forma": "cartela",
+     "arte": "embalagens/chip-linha.svg",
+     "arte_mm": [
+      85,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85,
+      "alt": 120
+     },
+     "material": "papel cartão",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "viva-voz",
@@ -2279,7 +2779,26 @@
    },
    "logo": "logos/viva-voz.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "chip-vivavoz",
+     "nome": "Cartela do chip",
+     "forma": "cartela",
+     "arte": "embalagens/chip-vivavoz.svg",
+     "arte_mm": [
+      85,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85,
+      "alt": 120
+     },
+     "material": "papel cartão",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "banco-kafta",
@@ -2298,7 +2817,27 @@
    },
    "logo": "logos/banco-kafta.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "cartao-kafta",
+     "nome": "Cartão de débito",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/cartao-kafta.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "plástico",
+     "precos": [],
+     "obs": "Número é todo zero de propósito."
+    }
+   ]
   },
   {
    "id": "sao-tome",
@@ -2317,7 +2856,27 @@
    },
    "logo": "logos/sao-tome.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "cartao-tome",
+     "nome": "Cartão de débito",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/cartao-tome.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "plástico",
+     "precos": [],
+     "obs": "Número é todo zero de propósito."
+    }
+   ]
   },
   {
    "id": "tedesco",
@@ -2336,7 +2895,27 @@
    },
    "logo": "logos/tedesco.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "cartao-tedesco",
+     "nome": "Cartão de débito",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/cartao-tedesco.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "plástico",
+     "precos": [],
+     "obs": "Número é todo zero de propósito."
+    }
+   ]
   },
   {
    "id": "iownu",
@@ -2355,7 +2934,27 @@
    },
    "logo": "logos/iownu.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "cartao-iownu",
+     "nome": "Cartão de débito",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/cartao-iownu.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "plástico",
+     "precos": [],
+     "obs": "Número é todo zero de propósito."
+    }
+   ]
   },
   {
    "id": "banco-do-latino",
@@ -2374,7 +2973,27 @@
    },
    "logo": "logos/banco-do-latino.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "cartao-latino",
+     "nome": "Cartão de débito",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/cartao-latino.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "plástico",
+     "precos": [],
+     "obs": "Número é todo zero de propósito."
+    }
+   ]
   },
   {
    "id": "petrogama",
@@ -2393,7 +3012,30 @@
    },
    "logo": "logos/petrogama.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "testeira-petrogama",
+     "nome": "Testeira da bomba",
+     "forma": "chapa",
+     "arte": "embalagens/testeira-petrogama.svg",
+     "arte_mm": [
+      600,
+      180
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 600,
+      "alt": 180
+     },
+     "material": "chapa esmaltada",
+     "precos": [
+      "gasolina_l",
+      "etanol_l",
+      "diesel_l"
+     ]
+    }
+   ]
   },
   {
    "id": "trevo-novo",
@@ -2412,7 +3054,26 @@
    },
    "logo": "logos/trevo-novo.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "testeira-trevo",
+     "nome": "Testeira da bomba",
+     "forma": "chapa",
+     "arte": "embalagens/testeira-trevo.svg",
+     "arte_mm": [
+      600,
+      180
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 600,
+      "alt": 180
+     },
+     "material": "chapa pintada",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "casca",
@@ -2431,7 +3092,26 @@
    },
    "logo": "logos/casca.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "creme-casca",
+     "nome": "Creme de mãos 75 g",
+     "forma": "bisnaga, frente",
+     "arte": "embalagens/creme-casca.svg",
+     "arte_mm": [
+      48,
+      135
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 48,
+      "alt": 135
+     },
+     "material": "alumínio",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "moca-do-tempo",
@@ -2450,7 +3130,26 @@
    },
    "logo": "logos/moca-do-tempo.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "batom",
+     "nome": "Cartela do batom",
+     "forma": "cartela",
+     "arte": "embalagens/batom.svg",
+     "arte_mm": [
+      70,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 70,
+      "alt": 120
+     },
+     "material": "papel cartão",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "casa-propria",
@@ -2469,7 +3168,26 @@
    },
    "logo": "logos/casa-propria.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "carne",
+     "nome": "Carnê de prestação",
+     "forma": "capa",
+     "arte": "embalagens/carne.svg",
+     "arte_mm": [
+      210,
+      95
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 210,
+      "alt": 95
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "cupim",
@@ -2488,7 +3206,26 @@
    },
    "logo": "logos/cupim.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "etiqueta-cupim",
+     "nome": "Etiqueta da cadeira",
+     "forma": "plaquinha de madeira",
+     "arte": "embalagens/etiqueta-cupim.svg",
+     "arte_mm": [
+      70,
+      40
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 70,
+      "alt": 40
+     },
+     "material": "madeira",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "geada",
@@ -2507,7 +3244,27 @@
    },
    "logo": "logos/geada.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "emblema-geada",
+     "nome": "Emblema da geladeira",
+     "forma": "emblema",
+     "arte": "embalagens/emblema-geada.svg",
+     "arte_mm": [
+      120,
+      45
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 120,
+      "alt": 45
+     },
+     "material": "metal",
+     "precos": [],
+     "obs": "Peça solta, sem fundo; vai colada na porta."
+    }
+   ]
   },
   {
    "id": "ventania",
@@ -2526,7 +3283,26 @@
    },
    "logo": "logos/ventania.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "disco-ventania",
+     "nome": "Miolo do ventilador",
+     "forma": "disco",
+     "arte": "embalagens/disco-ventania.svg",
+     "arte_mm": [
+      90,
+      90
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 90,
+      "alt": 90
+     },
+     "material": "plástico",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "telinha",
@@ -2545,7 +3321,26 @@
    },
    "logo": "logos/telinha.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "caixa-telinha",
+     "nome": "Caixa da TV 85",
+     "forma": "caixa, frente",
+     "arte": "embalagens/caixa-telinha.svg",
+     "arte_mm": [
+      2050,
+      1230
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 2050,
+      "alt": 1230
+     },
+     "material": "papelão",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "segunda-feira",
@@ -2564,7 +3359,26 @@
    },
    "logo": "logos/segunda-feira.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "carteirinha",
+     "nome": "Carteirinha do aluno",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/carteirinha.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "plástico",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "ferro-velho",
@@ -2583,7 +3397,26 @@
    },
    "logo": "logos/ferro-velho.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "camiseta-ferro",
+     "nome": "Regata da academia",
+     "forma": "estampa, peito",
+     "arte": "embalagens/camiseta-ferro.svg",
+     "arte_mm": [
+      260,
+      220
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 260,
+      "alt": 220
+     },
+     "material": "algodão",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "dom-casmurro",
@@ -2602,7 +3435,27 @@
    },
    "logo": "logos/dom-casmurro.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "brasao-casmurro",
+     "nome": "Brasão do uniforme",
+     "forma": "bordado",
+     "arte": "embalagens/brasao-casmurro.svg",
+     "arte_mm": [
+      80,
+      90
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 80,
+      "alt": 90
+     },
+     "material": "bordado",
+     "precos": [],
+     "obs": "Olho de lado: quem leu o livro entende."
+    }
+   ]
   },
   {
    "id": "vai-cair",
@@ -2621,7 +3474,26 @@
    },
    "logo": "logos/vai-cair.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "apostila",
+     "nome": "Capa da apostila",
+     "forma": "capa",
+     "arte": "embalagens/apostila.svg",
+     "arte_mm": [
+      210,
+      280
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 210,
+      "alt": 280
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "verbo-to-be",
@@ -2640,7 +3512,26 @@
    },
    "logo": "logos/verbo-to-be.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "livro-ingles",
+     "nome": "Livro 1",
+     "forma": "capa",
+     "arte": "embalagens/livro-ingles.svg",
+     "arte_mm": [
+      210,
+      280
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 210,
+      "alt": 280
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "vale-almoco",
@@ -2659,7 +3550,27 @@
    },
    "logo": "logos/vale-almoco.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "cartao-almoco",
+     "nome": "Cartão de refeição",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/cartao-almoco.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "plástico",
+     "precos": [],
+     "obs": "Número é todo zero de propósito."
+    }
+   ]
   },
   {
    "id": "sofa",
@@ -2678,7 +3589,26 @@
    },
    "logo": "logos/sofa.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "app-sofa",
+     "nome": "Ícone",
+     "forma": "ícone de app",
+     "arte": "embalagens/app-sofa.svg",
+     "arte_mm": [
+      100,
+      100
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 100
+     },
+     "material": "tela",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "vitrola",
@@ -2697,7 +3627,26 @@
    },
    "logo": "logos/vitrola.svg",
    "letreiro": null,
-   "produtos": []
+   "produtos": [
+    {
+     "id": "app-vitrola",
+     "nome": "Ícone",
+     "forma": "ícone de app",
+     "arte": "embalagens/app-vitrola.svg",
+     "arte_mm": [
+      100,
+      100
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 100
+     },
+     "material": "tela",
+     "precos": []
+    }
+   ]
   },
   {
    "id": "boobies",
@@ -2716,7 +3665,26 @@
    },
    "logo": "logos/boobies.svg",
    "letreiro": null,
-   "produtos": [],
+   "produtos": [
+    {
+     "id": "app-boobies",
+     "nome": "Ícone",
+     "forma": "ícone de app",
+     "arte": "embalagens/app-boobies.svg",
+     "arte_mm": [
+      100,
+      100
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 100
+     },
+     "material": "tela",
+     "precos": []
+    }
+   ],
    "cuidado": "Nome do Victor. Só preto e branco, letra redonda, como ele pediu."
   },
   {
@@ -2736,7 +3704,44 @@
    },
    "logo": "logos/myfudi.svg",
    "letreiro": null,
-   "produtos": [],
+   "produtos": [
+    {
+     "id": "app-myfudi",
+     "nome": "Ícone",
+     "forma": "ícone de app",
+     "arte": "embalagens/app-myfudi.svg",
+     "arte_mm": [
+      100,
+      100
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 100
+     },
+     "material": "tela",
+     "precos": []
+    },
+    {
+     "id": "mochila-myfudi",
+     "nome": "Mochila do entregador",
+     "forma": "lado da mochila",
+     "arte": "embalagens/mochila-myfudi.svg",
+     "arte_mm": [
+      400,
+      400
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 400,
+      "alt": 400
+     },
+     "material": "lona",
+     "precos": []
+    }
+   ],
    "cuidado": "Nome do Victor. Vermelho pedido por ele; letra redonda minúscula diferente da rede real, sem sorriso no nome."
   },
   {
@@ -2756,7 +3761,44 @@
    },
    "logo": "logos/rio.svg",
    "letreiro": null,
-   "produtos": [],
+   "produtos": [
+    {
+     "id": "app-rio",
+     "nome": "Ícone",
+     "forma": "ícone de app",
+     "arte": "embalagens/app-rio.svg",
+     "arte_mm": [
+      100,
+      100
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 100
+     },
+     "material": "tela",
+     "precos": []
+    },
+    {
+     "id": "caixa-rio",
+     "nome": "Caixa de entrega",
+     "forma": "caixa, frente",
+     "arte": "embalagens/caixa-rio.svg",
+     "arte_mm": [
+      420,
+      300
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 420,
+      "alt": 300
+     },
+     "material": "papelão",
+     "precos": []
+    }
+   ],
    "cuidado": "Nome do Victor. Símbolo é o entregador de braços abertos no morro, nunca a estátua. Sem seta nem sorriso embaixo do nome."
   }
  ]

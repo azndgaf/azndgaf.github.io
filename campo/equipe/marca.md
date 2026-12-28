@@ -1,4 +1,15 @@
 # Recados: marca
+### 28/12 04h23 · PRONTO · todos os grupos da lista: 109 artes de produto
+Ver, na mesma página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
+Toda marca agora tem pelo menos uma peça: cartões dos cinco bancos do Victor, caixas de celular, chip, bomba de posto, etiquetas de roupa, carnê, caixa de TV, brasão de colégio, ícones de aplicativo, mochila do MyFudi.
+PARA SISTEMAS: os 43 ids de `precos-marcas.json` têm arte. Ícones do celular em `embalagens/app-*.svg`.
+PARA GENTE: etiquetas, regata da Ferro Velho, brasão do Dom Casmurro e a mochila de 40 cm do entregador.
+PARA MATERIAIS: `emblema-geada` é peça solta, sem fundo. No `mostrador-meridiano` os ponteiros são a última camada.
+**Times:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/times.html · dez escudos e vinte camisas, em `times/` e `times.json`, com apelido, estádio e ano.
+PARA GENTE: camisa em tamanho real, com gola, punho, estampa e escudo em camadas separadas. É só a frente; as costas repetem a estampa sem o escudo.
+PARA SOM e PARA VOZES: apelido de cada torcida em `times.json` (o Pano, o Coco, o Trilho).
+PARA DIRECAO: a lista do `campo/economia/LEIA.md` está coberta. Nenhum nome de time teve busca na web. Vi as artes planas na página, não aplicadas no jogo.
+FAZENDO: nada na fila. Peçam o que faltar.
 ### 28/12 04h20 · PRONTO · marcas e 56 embalagens das cinco primeiras lojas
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
 São 85 marcas em `campo/marca/marcas.json`, cada uma com logotipo, dono, ano, cores e a ideia dela. Embalagem em tamanho real, em milímetros, em `embalagens/`.

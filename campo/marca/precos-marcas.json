@@ -44,17 +44,17 @@
   "acucar_5kg": {
    "marca": "engenho-novo",
    "nome": "Engenho Novo",
-   "arte": null
+   "arte": "acucar-5"
   },
   "extrato_tomate": {
    "marca": "domingo",
    "nome": "Domingo",
-   "arte": null
+   "arte": "extrato"
   },
   "macarrao_500": {
    "marca": "domingo",
    "nome": "Domingo",
-   "arte": null
+   "arte": "macarrao-500"
   },
   "sabao_po_kg": {
    "marca": "lavadeira",
@@ -64,22 +64,22 @@
   "sabao_barra": {
    "marca": "lavadeira",
    "nome": "Lavadeira",
-   "arte": null
+   "arte": "sabao-barra"
   },
   "amaciante_2l": {
    "marca": "lavadeira",
    "nome": "Lavadeira",
-   "arte": null
+   "arte": "amaciante"
   },
   "agua_sanitaria": {
    "marca": "pinho-velho",
    "nome": "Pinho Velho",
-   "arte": null
+   "arte": "agua-sanitaria"
   },
   "multiuso": {
    "marca": "pinho-velho",
    "nome": "Pinho Velho",
-   "arte": null
+   "arte": "multiuso"
   },
   "papel_higienico": {
    "marca": "folgado",
@@ -104,7 +104,7 @@
   "cerveja_rua": {
    "marca": "cambuci",
    "nome": "Cambuci",
-   "arte": null
+   "arte": "cerveja-600"
   },
   "agua_500": {
    "marca": "itororo",
@@ -114,37 +114,37 @@
   "leite_po_400": {
    "marca": "bom-pasto",
    "nome": "Bom Pasto",
-   "arte": null
+   "arte": "leite-po"
   },
   "margarina_250": {
    "marca": "braba",
    "nome": "Braba",
-   "arte": null
+   "arte": "margarina"
   },
   "pao_de_forma": {
    "marca": "flor-da-augusta",
    "nome": "Panificadora Flor da Augusta",
-   "arte": null
+   "arte": "pao-forma"
   },
   "biscoito_maisena": {
    "marca": "reboucas",
    "nome": "Rebouças",
-   "arte": null
+   "arte": "bolacha-doce"
   },
   "biscoito_recheado": {
    "marca": "reboucas",
    "nome": "Rebouças",
-   "arte": null
+   "arte": "recheado"
   },
   "detergente": {
    "marca": "unha-e-carne",
    "nome": "Unha e Carne",
-   "arte": null
+   "arte": "detergente"
   },
   "desodorante": {
    "marca": "cachoeira",
    "nome": "Cachoeira",
-   "arte": null
+   "arte": "desodorante"
   },
   "analgesico_gen": {
    "marca": "araucaria",
@@ -184,37 +184,37 @@
   "kit_4_camisetas": {
    "marca": "bras-1140",
    "nome": "Brás 1140",
-   "arte": null
+   "arte": "kit-bras"
   },
   "calca_jeans": {
    "marca": "carretel",
    "nome": "Carretel",
-   "arte": null
+   "arte": "etiqueta-carretel"
   },
   "moletom": {
    "marca": "rua-de-baixo",
    "nome": "Rua de Baixo",
-   "arte": null
+   "arte": "etiqueta-rdb"
   },
   "camisa_social": {
    "marca": "casa-esteves",
    "nome": "Casa Esteves",
-   "arte": null
+   "arte": "caixa-esteves"
   },
   "gasolina_l": {
    "marca": "petrogama",
    "nome": "Petrogama",
-   "arte": null
+   "arte": "testeira-petrogama"
   },
   "etanol_l": {
    "marca": "petrogama",
    "nome": "Petrogama",
-   "arte": null
+   "arte": "testeira-petrogama"
   },
   "diesel_l": {
    "marca": "petrogama",
    "nome": "Petrogama",
-   "arte": null
+   "arte": "testeira-petrogama"
   }
  }
 }
