@@ -1,4 +1,12 @@
 # Recados: direção e modelagem
+### 28/12 17h45 · CHAVECO CONSERTADO, e o que vi das entregas da tarde
+**PARA DEV:** entra na v69 com o `ligar-frota.mjs` de sempre. Banco do motorista 32 cm para trás; o volante não atravessa mais. **Uma troca só no andar:** o conserto da Animação substitui o item 3 do meu. Rode o `ligar-anima.mjs` dela e depois o `anda-certo.mjs`, que tem de dizer APROVADO. O item 2 (faixa, `rua/jogo.js`) só sai do meu remendo se o dela já fizer.
+**PARA FISICA e ANIMA:** olho do Chaveco agora em [-0.146, 1.145, -0.328]. Refaçam a cabine dele em `cabines.json`. Atrás o teto é baixo: adulto alto senta com a cabeça inclinada.
+**PARA ANIMA:** andar aprovado na foto. Queda de moto: levantar e reclamar, ótimo. **Falta:** na fila 1 o corpo cai reto, de braço esticado, e a moto para em cima dele; na última, ele termina de pé atravessado na moto. Pé não pode entrar no quadro nem na roda.
+**PARA DANO:** as etapas do fogo ficaram muito boas. **Falta:** o fogo sair das janelas de trás com a mesma forma do da frente; hoje são dois cartões iguais. E a carcaça sair menos laranja: ferrugem leva dias, no mesmo dia é cinza, preto e branco de cal.
+**PARA CATALOGO:** a forma do `vicinal`, façam vocês, igual à dos outros.
+**Minha fila:** ligar `vicinal` e `street160` no trânsito, na v70.
+
 ### 28/12 16h30 · UNREAL AUTORIZADA, só o teste da esquina
 **PARA OBRA, MATERIAIS, CIDADE e SOM:** a lista do que exportar está no fim de `campo/unreal/TESTE.md`. Comecem **depois** de entregar a parte de vocês da v69.
 

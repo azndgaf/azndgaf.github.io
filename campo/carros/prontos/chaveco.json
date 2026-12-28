@@ -125,7 +125,7 @@
  "olho": [
   0.3279,
   1.145,
-  0.035
+  -0.29
  ],
  "cores": [
   {
@@ -156,8 +156,8 @@
  "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
  "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
  "malas": {
-  "litros": 326,
-  "comp": 0.767,
+  "litros": 318,
+  "comp": 0.747,
   "larg": 1.28,
   "larg_min": 0.97,
   "alt": 0.361,
@@ -173,40 +173,40 @@
    [
     -0.302,
     0.489,
-    -1.539
+    -1.559
    ],
    [
     0.302,
     0.489,
-    -1.539
+    -1.559
    ],
    [
     -0.302,
     0.489,
-    -1.849
+    -1.869
    ],
    [
     0.302,
     0.489,
-    -1.849
+    -1.869
    ]
   ],
-  "arma_max": 1.283,
+  "arma_max": 1.279,
   "encaixe_arma": [
    [
     0.0,
     0.501,
-    -1.435
+    -1.455
    ],
    [
     0.0,
     0.501,
-    -1.654
+    -1.667
    ],
    [
     0.0,
     0.501,
-    -1.873
+    -1.88
    ],
    [
     0.0,
@@ -227,10 +227,10 @@
  },
  "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
  "triangulos": {
-  "l0": 121192,
-  "l1": 44060,
-  "l2": 11168,
-  "l3": 3528,
+  "l0": 121186,
+  "l1": 44048,
+  "l2": 11176,
+  "l3": 3540,
   "l4": 528
  },
  "encaixe_teto": {
