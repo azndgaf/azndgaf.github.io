@@ -62,6 +62,16 @@ Cada montadora e cada modelo foi comparado, palavra inteira, com os 11.530 pares
 | Bocha | 0 |  |
 | Quilo | 0 |  |
 | Travessa | 0 |  |
+| Largo | 0 |  |
+| Boto | 0 |  |
+| Grisalho | 0 |  |
+| Cidadão | 0 |  |
+| Bússola | 0 |  |
+| Renegociado | 0 |  |
+| Treta | 0 |  |
+| Cruzado | 0 |  |
+| Garrote | 0 |  |
+| Agroluxo | 0 |  |
 
 Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Interlagos (Willys), Jangada (Simca), Combo (Opel), Penta (motores Volvo). **Spectra**, que o Victor pensou para o Vectra, é um Kia de verdade: precisa de outro nome.
 
@@ -102,3 +112,13 @@ Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Inte
 - **Bocha** (VW Polo (2018)): https://www.autoevolution.com/cars/volkswagen-polo-2017.html
 - **Quilo** (VW Tera (2025)): https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/ https://www.autossegredos.com.br/avaliacao/teste-vw-tera-1-0-tsi-2026-e-bom-mas-nivus-sense-e-melhor-opcao/
 - **Travessa** (VW T-Cross): https://www.autoevolution.com/cars/volkswagen-t-cross-2018.html
+- **Largo** (Fiat Argo (2017)): https://www.autoevolution.com/cars/fiat-argo-2017.html
+- **Boto** (BYD Dolphin Mini (Seagull)): https://github.com/open-ev-data/open-ev-data-dataset/tree/main/src/byd/dolphin_mini
+- **Grisalho** (Toyota Corolla (2020)): https://www.autoevolution.com/cars/toyota-corolla-eu-2019.html
+- **Cidadão** (Honda Civic (2017)): https://www.autoevolution.com/cars/honda-sedan-2016.html
+- **Bússola** (Jeep Compass (2022)): https://www.autoevolution.com/cars/jeep-compass-2019.html
+- **Renegociado** (Jeep Renegade): https://www.autoevolution.com/cars/jeep-renegade-2014.html
+- **Treta** (Hyundai Creta (2025)): sem ficha encontrada, medidas estimadas
+- **Cruzado** (Toyota Yaris Cross (Brasil)): https://www.mixvale.com.br/2025/07/04/novo-vw-tera-enfrenta-toyota-yaris-cross-disputa-acirrada-entre-suvs-compactos/ https://www.autoevolution.com/cars/toyota-yaris-cross-2020.html
+- **Garrote** (Fiat Toro (2022)): https://www.webmotors.com.br/fiat/toro/2025 https://www.mobiauto.com.br/catalogo/carros/fiat/toro/2025/endurance-1-3-turbo-270
+- **Agroluxo** (Toyota Hilux (2020)): https://www.autoevolution.com/cars/toyota-hilux-double-cab-2020.html

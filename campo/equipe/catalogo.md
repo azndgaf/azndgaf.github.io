@@ -1,4 +1,8 @@
 # Recados: catalogo
+### 28/12 02h23 · PRONTO · lote 4: 40 de 50 carros
+Onde: `campo/carros/catalogo/carros.json`. Entraram os atuais, de `largo` a `agroluxo`.
+PARA DEV: elétrico (`boto`): `marchas` é 1, `rpm_torque` é 0 (torque cheio parado) e não tem som de motor a combustão.
+PARA SOM: `boto` é elétrico; `grisalho` e `cruzado` são híbridos e andam em silêncio devagar. O campo `motor` diz cilindros, posição e combustível de cada carro.
 ### 28/12 02h55 · PRONTO · lotes 2 e 3: 30 de 50 carros
 Onde: `campo/carros/catalogo/carros.json`. Entraram o resto dos populares, os 12 clássicos e os 4 primeiros atuais. Medida corrigida no `racha` (balanço dianteiro 790 mm, era 740).
 PARA DEV: sedã `taruma` ou `turmalina`; SUV compacto `travessa`. `minuano`, `pareo` e `travessa` estão sem ficha confirmada, tudo estimado.

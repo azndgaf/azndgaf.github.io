@@ -1,6 +1,6 @@
 # Catálogo de carros autorais, lote 1 de 150 (50 carros)
 
-**30 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
+**40 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
 
 ## Eixos e unidades
 - Silhueta: milímetros, **origem no centro do eixo dianteiro e no chão**; x positivo para a frente, negativo para trás; z para cima.
@@ -70,3 +70,13 @@
 | 28 | Doppelgänger Bocha | 2024 | 1 | 246.737 | estimado |
 | 29 | Doppelgänger Quilo | 2026 | 2 | 34.806 | estimado |
 | 30 | Doppelgänger Travessa | 2025 | 1 | 207.585 | estimado |
+| 31 | Fiasco Largo | 2024 | 1 | 133.664 | medido |
+| 32 | Tomada Boto | 2025 | 2 | fora da lista | estimado |
+| 33 | Origami Grisalho | 2024 | 1 | 323.676 | medido |
+| 34 | Kazan Cidadão | 2018 | 2 | 276.514 | estimado |
+| 35 | Perrengue Bússola | 2023 | 1 | 158.489 | estimado |
+| 36 | Perrengue Renegociado | 2019 | 1 | 205.650 | estimado |
+| 37 | Myownnight Treta | 2025 | 1 | 175.211 | estimado |
+| 38 | Origami Cruzado | 2026 | 2 | fora da lista | estimado |
+| 39 | Fiasco Garrote | 2025 | 2 | 131.098 | estimado |
+| 40 | Origami Agroluxo | 2022 | 2 | 101.198 | medido |
