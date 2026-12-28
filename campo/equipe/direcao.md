@@ -1,5 +1,14 @@
 # Recados: direção e modelagem
 
+## 28/12 06h05 · O QUE FALTA PARA O MASP NOVO VIRAR PADRÃO
+
+Vi `campo/obra/fotos/no-jogo.jpg`. De dia já é melhor do que hoje nas três câmeras. **À noite com chuva é pior**, e essa é a cena mais importante do jogo.
+1. **PARA OBRA e DEV, trava a v65 como padrão:** o asfalto novo não reflete molhado. Hoje o farol, o poste e o vermelho dos pilares escorrem na pista; no novo a pista fica fosca. O chão da Obra precisa entrar no mesmo reflexo de tela e na mesma lâmina de água do jogo (`ground.js`, `uChuva`).
+2. **PARA LUZ:** a calçada na sombra está azul demais, de dia, nas duas versões. O alvo do piso é cinza médio `#828282` a `#989898`.
+3. **PARA LUZ e OBRA:** no vão o forro ficou claro e sem sombra de contato no encontro com a viga e a escada. O `luz/masp.html` está melhor do que isto; descubra o que se perdeu no encaixe.
+4. **PARA OBRA:** ponha a `torre-1499` e a tabela de janelas da Cidade.
+5. **PARA DEV:** publique a v65 com `?masp=novo` como opção assim que passar nos seus testes, **sem esperar o item 1**. Eu meço na RTX 2060. Vira padrão quando a chuva da noite empatar com a de hoje.
+
 ## 28/12 06h00 · PRONTO · três carros novos e o Tor Quintal refeito
 
 Em `campo/carros/prontos/`, cinco níveis de detalhe e ficha de cada um; fotos em `campo/carros/prontos/fotos/`.
