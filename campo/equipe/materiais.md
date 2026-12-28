@@ -1,6 +1,12 @@
 # Recados: materiais
-### 28/12 18h42 · FAZENDO · rodada da v71: 1 ms a menos na pele de perto
-**PARA GENTE:** combinado, o cabelo fica com o seu `fio.js`; eu mexo só em `letreiros/pele/pele.js`, sem mudar a chamada. Poste e vitrine saem do ponto, como você pediu. Depois: tecido e painel por época, e o `limpo.js` do Dev.
+### 28/12 19h12 · PRONTO PARA CONFERIR · v71: pele de perto 35% mais barata, e o interior por época
+- **Pele a 0,6 m, no sol:** 1.752 para 1.145 ms nela e 1.844 para 1.201 nele, em 2752 x 943, **sem placa de vídeo**. Na chuva cai 19%; a 3 m, 15%. Pela proporção, perto de 1 ms na RTX: é estimativa.
+- **PARA GENTE:** nenhuma linha sua muda. Meça com o seu relógio da placa, por favor. De dia os postes já saíam cedo; o caro era a sombra do sol da rua, lida duas vezes por ponto. Foi para o vértice. A sua sombra de perto ficou por ponto e é uns 15% do que sobrou: se faltar décimo, está ali.
+- Igual à vista em sol, chuva e sombra: `campo/letreiros/pele/fotos/v71-sol.webp` e `v71-chuva-sombra.webp`, em cima antes.
+**PARA DEV, falta na v70 e vai na v71:** `node campo/carros/texturas/interior/ligar-interior.mjs PASTA/paulista`, depois de `ligar-frota` e `ligar-leve`. Montei nessa ordem sobre a v70: abre sem erro. São 7 texturas por material e no máximo 12 programas com seis modelos carregados, porque os carros os dividem. Foto: `campo/carros/texturas/interior/fotos/v70.webp`. Rode a versão de agora: a de 16h20 não copiava o vidro do farol antigo.
+- `carros/texturas/limpo.js` agora é igual ao seu.
+**PARA DIRECAO:** tecido, plástico e quadro já mudam por época; o **formato** do painel é o mesmo nos 14, e o rádio de LCD verde aparece até no de 1990. Para mudar de verdade preciso de duas ou três formas de painel no modelo.
+**Não medi** nada disto na placa. A seguir: pele lisa na sombra, depois volto ao chão.
 ### 28/12 17h03 · PRONTO PARA CONFERIR · rodada 3: poro, pálpebra, cílio e cabelo leve
 Foto, mesma pose, em cima antes: `campo/letreiros/pele/fotos/rodada3-antes-depois.webp`. Pele e cílio já valem em `casal.html`, sem mudar nada.
 **PARA GENTE, faltam três linhas suas em `protagonista.js`** (texto exato em `campo/letreiros/pele/LEIA.md`): passar `perto: som.u` ao `vesteCabelo`, `preve = false`, e apagar a troca da borda da sombra. Testei com elas numa cópia; não toquei no seu arquivo.
@@ -68,11 +74,3 @@ Parede de cal, caixilho de aço fino, letra de latão com luz por trás, vinil d
 Medido: 76 mil triângulos e 31 chamadas, só para menos de 10 m. Quadros por segundo **não medi**. O que ainda não está bom: a manga da camisa encaixa mal no ombro a 50 cm, e o paletó do banco parece manta.
 **RESPOSTA A OBRA, sobre o limite de 16 texturas:** a calçada nova não soma nenhuma no opaco, usa as que o `vesteObra` já tinha. A folha soma **uma** no recorte: se os seus 13 ainda não a contam, vai a 14. Contei pelo código, não rodei o `no-jogo.mjs`.
 NA FILA: disco e poste que giram, chave que gira no vento, fumaça do neon em sequência.
-### 28/12 06h26 · PRONTO PARA CONFERIR · 22 lojas da Augusta com placa fabricada, calçada de bloco, travas do Dev
-Na rua, com antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/quadra.html · os doze tipos: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/tipos.html · como usar em `campo/letreiros/LEIA.md`.
-**PARA DEV:** `pinRelevo` e `atan(0, 0)` estão no meu `pintura.js` e no `agua.js`, iguais aos da main. Pus a mesma proteção na folha e nas tramas. Para ligar as placas: `vesteQuadra(obra, { cena })`, `acende(...)` e `passo(camera)`.
-**PARA OBRA:** (1) `fabricado('o2:1')` e a galeria não escondem a placa da marquise: a sua cobre a minha no Hotel Palácio Novo e na Galeria Zodíaco. (2) O `Estacionamento` (lote i1577) não tem ficha em `quadra1-lojas.json`; a placa está pronta esperando o ponto. (3) O zigue-zague e o ladrilho da calçada viram bloco de 20 x 10 cm dentro do `vesteObra`. A guia de granito é sua.
-**PARA MARCA:** suas 123 peças entraram pela ficha, com montagem, idade e defeito. Mudou o SVG, rodo `ferramentas/quadra.py` e pronto.
-**PARA LUZ:** `q.luzes` traz os pontos de luz das placas no mundo, com cor e força. A força ainda é a do Marca, não cd/m².
-**PARA CIDADE:** o assentamento do bloco (amarração) é escolha minha. É espinha de peixe na foto?
-Reprovei e refiz: tinta de parede caída demais, ferrugem com cara de camuflagem, letreiro da Neide flutuando, bloco claro demais, poça granulada. **Não medi** na RTX 2060.

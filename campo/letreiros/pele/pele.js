@@ -16,11 +16,10 @@ vec3 peEspalha(vec3 nd){ vec3 w = vec3(.20, .125, .085)*pelFundo; return pOk(cla
 vec3 peAtras(float lib){ return exp(-pEsp*vec3(.52, 1.0, 1.4))*lib; }       // sangue e cartilagem comem o azul primeiro
 vec3 peSombra(float s){ return pOk(vec3(clamp(s, 0., 1.)), vec3(.90, .99, 1.03)); }       // beira da sombra: o vermelho chega um fio antes
 float pCav = 0.;      // quanto este ponto está no fundo de um poro: o brilho quebra aí
-vec2 peQ(vec3 p){ return vec2(atan(p.x, p.z + .085)*.095, p.y); }       // o rosto desenrolado, em metros; a emenda cai na nuca, debaixo do cabelo
-vec2 peH2(vec2 p){ vec3 a = fract(vec3(p.xyx)*vec3(.1031, .1030, .0973)); a += dot(a, a.yzx + 33.33); return fract((a.xx + a.yz)*a.zy); }
-float peN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(peH2(i).x, peH2(i + vec2(1.,0.)).x, f.x), mix(peH2(i + vec2(0.,1.)).x, peH2(i + 1.).x, f.x), f.y); }
-// poros de uma camada: s é a distância entre eles em metros, fundo a profundidade. Devolve a inclinação (xy) e o quanto é buraco (z)
-vec3 pePoro(vec2 q, float s, float fundo){ vec2 g = q/s, i = floor(g), f = g - i; vec3 o = vec3(0.); for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++){ vec2 c = vec2(float(x), float(y)), h = peH2(i + c), r = c + .12 + .76*h - f; r.y *= .82; float R = .20 + .22*fract(h.x*7.3 + h.y), e = exp(-1.5*dot(r, r)/(R*R))*(.45 + .55*fract(h.y*5.1)); o.xy += e*r*3./(R*R); o.z += e; } return vec3(-o.xy*fundo/s, min(o.z, 1.)); }
+// ladrilho de poros (poroTex): RG inclinação, B buraco, A ruído macio. 32 casas de lado. Vem filtrado por mip: longe ele se apaga sozinho
+uniform sampler2D tPoro; uniform float pelPerto; varying vec2 vPq; varying vec4 vPs; varying vec3 vPa, vP0, vP1;
+vec3 pePoro(vec2 q, float s, float fundo){ vec3 t = texture2D(tPoro, q/(s*32.)).xyz; return vec3((t.xy - .50196)*16.*fundo/s, t.z); }
+float peN(vec2 p){ return texture2D(tPoro, p/32.).a; }
 `;
 // luz direta do three: difuso espalhado por cor, dois brilhos, penugem e luz que atravessa
 const DIRETA = /* glsl */`
@@ -35,11 +34,12 @@ void RE_Pele(const in IncidentLight L, const in vec3 gP, const in vec3 gN, const
 // a luz do jogo (sol com sombra, poste, vitrine, rebatida) entra pelo mesmo caminho
 const JOGO = /* glsl */`{ vec3 Nm = nOk(vLN), Nd = nOk((vec4(normal, 0.)*viewMatrix).xyz, Nm), Nv = nOk(mix(Nd, Nm, .55)), Vp = nOk(cameraPosition - vLW); if (dot(Nm, Vp) < -.2) Nm = -Nm;
     shSunL = sunShadow(vLW, Nm); float sa = dot(Nd, uSunDir), sb = dot(Nm, uSunDir); vec3 sol = uSunCol*uDay, oc = pOk(vec3(pOcl), vec3(.55, .85, 1.));
-    vec3 e = sol*.7*(1. - .42*vPalp)*(peEspalha(vec3(mix(sa, sb, .85), mix(sa, sb, .55), mix(sa, sb, .35)))*peSombra(shSunL)*mix(vec3(1.), oc, .5) + peAtras(clamp(.35 - sb*.65, 0., 1.))*sunShadow(vLW + uSunDir*.35, uSunDir)*1.0);
-    vec3 lp = lampLight(vLW, Nv), l0 = luzes(vLW, Nv, 0.); e += (lp*.44 + max(l0*.44 - lp*.44, vec3(0.))*vec3(.09, .035, .02))*mix(vec3(1.), oc, .6);
-    e += (vitrineLight(vLW, Nv) + parkLight(vLW)*.5 + ledLight(vLW, Nv))*oc; vec3 am = ambiente(vLW, Nv); e += am*mix(.7, 1., uDay)*oc;
+    float pelTras = vPs.y; vec3 lz0 = vP0, lz1 = vP1, lzA = vPa; if (pelPerto < .5){ pelTras = shSunL; lz0 = luzes(vLW, Nm, 0.); lz1 = lampLight(vLW, Nm) + (vitrineLight(vLW, Nm) + parkLight(vLW)*.5 + ledLight(vLW, Nm))/.44; lzA = ambiente(vLW, Nm); }
+    vec3 e = sol*.7*(1. - .42*vPalp)*(peEspalha(vec3(mix(sa, sb, .85), mix(sa, sb, .55), mix(sa, sb, .35)))*peSombra(shSunL)*mix(vec3(1.), oc, .5) + peAtras(clamp(.35 - sb*.65, 0., 1.))*pelTras);
+    float dy = Nv.y - Nm.y; vec3 lp = lz1*max(1. + .8*dy, 0.), l0 = lz0; e += (lp*.44 + max(l0*.44 - lp*.44, vec3(0.))*vec3(.09, .035, .02))*mix(vec3(1.), oc, .6);
+    vec3 am = lzA*max(1. + .45*dy, 0.); e += am*mix(.7, 1., uDay)*oc;
     totalEmissiveRadiance += diffuseColor.rgb*e;
-    float fz = pOk(1. - clamp(abs(dot(Nm, Vp)), 0., 1.), 3.2), cs = pOk(clamp(dot(-uSunDir, Vp)*.75 + .25, 0., 1.), 2.2); vec2 fq = peQ(vPl); float fio = mix(.35 + 1.3*peN(fq*vec2(2600., 900.)), 1., smoothstep(.0003, .0009, length(fwidth(vPl))));
+    float fz = pOk(1. - clamp(abs(dot(Nm, Vp)), 0., 1.), 3.2), cs = pOk(clamp(dot(-uSunDir, Vp)*.75 + .25, 0., 1.), 2.2); float fio = .35 + 1.3*peN(vPq*vec2(2600., 900.));
     totalEmissiveRadiance += (am*.09 + sol*.62*cs*smoothstep(-.30, .15, dot(uSunDir, Nm))*mix(shSunL, 1., .25) + l0*.05)*fz*fio*(1. - .8*pUmi)*vec3(1., .93, .84);       // penugem: acende com a luz ATRÁS
 }`;
 const guarda = (m, ob, ck, nome, faz) => { m.onBeforeCompile = (s, r) => { ob.call(m, s, r); faz(s); limpaShader(s); }; m.customProgramCacheKey = () => nome + '|' + ck; m.needsUpdate = true; return m; };
@@ -47,12 +47,29 @@ const chaveDe = (m) => { const ck = m.customProgramCacheKey; return typeof ck ==
 
 // pálpebra de cima: quem mexe ao piscar (_pisca) é a pele fina do olho. Vira um valor de 0 a 1 por vértice
 function marcaPalpebra(THREE, g){ const a = g.attributes._pisca; if (!a || g.attributes.aPalp) return !!a; const n = a.count, v = new Float32Array(n); let m = 1e-9; for (let i = 0; i < n; i++){ v[i] = Math.hypot(a.getX(i), a.getY(i), a.getZ(i)); if (v[i] > m) m = v[i]; } for (let i = 0; i < n; i++) v[i] = Math.min(1, v[i] / m * 1.6); g.setAttribute('aPalp', new THREE.BufferAttribute(v, 1)); return true; }
+// as luzes lentas do jogo, uma vez por vértice: sombra da rua (tem centímetros, a malha tem milímetros), sol por trás da orelha, céu, poste, vitrine
+const PELE_V = /* glsl */`{ vec3 nF = normalize(vLN + 1e-6); vPq = vec2(atan(position.x, position.z + .085)*.095, position.y);
+#ifdef PELE_JOGO
+  vPs = vec4(1.); vP0 = vP1 = vPa = vec3(0.); if (pelPerto > .5){ vPs = vec4(sunShadow(vLW, nF), sunShadow(vLW + uSunDir*.35, uSunDir), 0., 0.); vP0 = luzes(vLW, nF, 0.); vP1 = lampLight(vLW, nF); vPa = ambiente(vLW, nF); vP1 += (vitrineLight(vLW, nF) + parkLight(vLW)*.5 + ledLight(vLW, nF))/.44; }
+#endif
+}`;
+let _poro = null;
+/** ladrilho de poros de 512, feito uma vez na carga e dividido por todas as peles */
+export function poroTex(THREE){ if (_poro) return _poro; const S = 512, N = 32, C = S / N, D = new Uint8Array(S * S * 4), fr = (x) => x - Math.floor(x), H = new Float32Array(N * N * 4); let a = 9187; const rnd = () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; for (let i = 0; i < H.length; i++) H[i] = rnd(); const h = (x, y) => (((y % N + N) % N) * N + (x % N + N) % N) * 4;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++){ const gx = (x + .5) / C, gy = (y + .5) / C, ix = Math.floor(gx), iy = Math.floor(gy), fx = gx - ix, fy = gy - iy; let ox = 0, oy = 0, oz = 0;
+    for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++){ const k = h(ix + i, iy + j), rx = i + .12 + .76 * H[k] - fx, ry = (j + .12 + .76 * H[k + 1] - fy) * .82, R = .20 + .22 * H[k + 2], e = Math.exp(-1.5 * (rx * rx + ry * ry) / (R * R)) * (.45 + .55 * fr(H[k + 1] * 5.1)); ox -= e * rx * 3 / (R * R); oy -= e * ry * 3 / (R * R); oz += e; }
+    const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), n = (H[h(ix, iy) + 3] * (1 - u) + H[h(ix + 1, iy) + 3] * u) * (1 - v) + (H[h(ix, iy + 1) + 3] * (1 - u) + H[h(ix + 1, iy + 1) + 3] * u) * v, o = (y * S + x) * 4, b = (q) => Math.max(0, Math.min(255, Math.round((q / 16) * 255 + 128)));
+    D[o] = b(ox); D[o + 1] = b(oy); D[o + 2] = Math.min(255, oz * 255); D[o + 3] = n * 255; }
+  _poro = new THREE.DataTexture(D, S, S, THREE.RGBAFormat); _poro.wrapS = _poro.wrapT = THREE.RepeatWrapping; _poro.magFilter = THREE.LinearFilter; _poro.minFilter = THREE.LinearMipmapLinearFilter; _poro.generateMipmaps = true; _poro.anisotropy = 4; _poro.needsUpdate = true; return _poro; }
 export function vestePeleJogo(THREE, malha, { mapa = null, chuva = { value: 0 }, suor = { value: 0 }, tempo = { value: 0 }, liga = { value: 1 }, fundo = 1 } = {}){
   const palp = marcaPalpebra(THREE, malha.geometry), m = malha.material, ob = m.onBeforeCompile, ck = chaveDe(m); if (m.userData._pele) return m; m.userData._pele = true; if (mapa){ mapa.flipY = false; mapa.colorSpace = THREE.NoColorSpace; mapa.anisotropy = 4; }
-  const u = { tPele: { value: mapa }, pelTem: { value: mapa ? 1 : 0 }, pelSuor: suor, pelT: tempo, pelLiga: liga, pelFundo: { value: fundo } };
-  return guarda(m, ob, ck, palp ? 'pele3p' : 'pele3', (s) => { Object.assign(s.uniforms, u); if (!s.uniforms.uChuva) s.uniforms.uChuva = chuva;
-    const tem = /uniform float[^;]*\buChuva\b/.test(s.fragmentShader), jogo = s.fragmentShader.includes('varying vec3 vLW');
+  const u = { tPoro: { value: poroTex(THREE) }, tPele: { value: mapa }, pelTem: { value: mapa ? 1 : 0 }, pelSuor: suor, pelT: tempo, pelLiga: liga, pelFundo: { value: fundo }, pelPerto: { value: 1 } };
+  // de perto a luz lenta sai por vértice; quando o rosto fica pequeno na tela, por ponto sai mais barato. A troca é por pontos por metro, com folga para não ficar indo e voltando
+  { const ob0 = malha.onBeforeRender, c = new THREE.Vector3(), z = new THREE.Vector2(); malha.onBeforeRender = function (R, S, cam, ...r){ ob0 && ob0.call(this, R, S, cam, ...r); if (!cam.isPerspectiveCamera) return; const g = malha.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); c.copy(g.boundingSphere.center).applyMatrix4(malha.matrixWorld); const e = cam.matrixWorld.elements, d = Math.max(.05, Math.hypot(c.x - e[12], c.y - e[13], c.z - e[14])), h = R.getRenderTarget() ? R.getRenderTarget().height : R.getDrawingBufferSize(z).y, pm = h * cam.projectionMatrix.elements[5] * .5 / d, v = u.pelPerto; v.value = pm > (v.value > .5 ? 950 : 1200) ? 1 : 0; }; }
+  return guarda(m, ob, ck, palp ? 'pele4p' : 'pele4', (s) => { Object.assign(s.uniforms, u); if (!s.uniforms.uChuva) s.uniforms.uChuva = chuva;
+    const tem = /uniform float[^;]*\buChuva\b/.test(s.fragmentShader), jogo = s.fragmentShader.includes('varying vec3 vLW'), i0 = s.fragmentShader.indexOf('#include <common>') + 17, i1 = s.fragmentShader.indexOf('#include <packing>'), luz = jogo ? '#define PELE_JOGO 1\n' + s.fragmentShader.slice(i0, i1).replace(/\bvarying [^;]+;/g, '').replace(/#include <[^>]+>/g, '') : '';
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPl, vPn; varying float vPalp;' + (palp ? ' attribute float aPalp;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvPl = position; vPn = normal; vPalp = ' + (palp ? 'aPalp' : '0.') + ';');
+    { const v = s.vertexShader, k = v.indexOf('void main() {'), j = v.lastIndexOf('}'); s.vertexShader = v.slice(0, k) + luz + '\nuniform float pelPerto; varying vec2 vPq; varying vec4 vPs; varying vec3 vPa, vP0, vP1;\n' + v.slice(k, j) + PELE_V + v.slice(j); }
     let f = s.fragmentShader; f = f.replace('void main() {', (tem ? '' : 'uniform float uChuva;\n') + '#ifndef RE_Direct\n#endif\nvoid main() {'); f = f.replace('#include <common>', '#include <common>\n' + PARS);
     // oleosidade, lábio, poro, suor e chuva, antes da aspereza virar material
     f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n/*PELE_N*/').replace('/*PELE_N*/', '');
@@ -62,9 +79,8 @@ export function vestePeleJogo(THREE, malha, { mapa = null, chuva = { value: 0 },
       if (pelSuor > .01){ float pr = 1. - smoothstep(.0007, .0022, px); if (pr > 0.){ vec3 g = agGota(abs(vPn.z) > abs(vPn.x) ? vPl.xy : vPl.zy, .0030, clamp(pelSuor*pOle*1.15, 0., .85), 41.); vec2 q = g.xy*.7*pr; ag.xyz += abs(vPn.z) > abs(vPn.x) ? vec3(q, 0.) : vec3(0., q.y, q.x); ag.w = max(ag.w, g.z*pr); } }
       pUmi = clamp(mo*.62 + lav*.5 + ag.w, 0., 1.); pGota = ag.w; if (ag.w > .001){ vec3 dn = (viewMatrix*vec4(nOk(vPn), 0.)).xyz; normal = nOk(normal + (normalMatrixP*ag.xyz)*.55, normal); }
       // poro, linha fina e ondinha, em metros. O que é menor que o ponto da tela vira aspereza, para não piscar
-      { vec2 q = peQ(vPl); float a1 = 1. - smoothstep(.0005, .0013, px), a2 = 1. - smoothstep(.00020, .00055, px), a3 = 1. - smoothstep(.0012, .0030, px), qt = (.40 + .95*pOle)*(1. - labio)*(1. - .7*vPalp)*(.45 + .95*peN(q/.0062 + 13.))*mix(1., .35, pUmi)*smoothstep(.18, .5, pm.r + .2); vec3 g1 = pePoro(q, .00145, .000056), g2 = pePoro(q*mat2(.8, .6, -.6, .8) + .31, .00072, .000020); float e = .0009, n0 = peN(q/.0034), n1 = peN((q + vec2(e, 0.))/.0034), n2 = peN((q + vec2(0., e))/.0034);
-        vec2 gr = g1.xy*a1*qt + g2.xy*a2*(.5 + .5*qt) + vec2(n1 - n0, n2 - n0)/e*.000085*a3*(1. - labio); pCav = clamp(g1.z*a1*qt*.9 + g2.z*a2*.30, 0., 1.);
-        vec3 p0 = dFdx(-vViewPosition), p1 = dFdy(-vViewPosition), k0 = cross(p1, normal), k1 = cross(normal, p0); float det = dot(p0, k0); vec2 dq0 = dFdx(q), dq1 = dFdy(q); if (abs(dq0.x) + abs(dq1.x) < .02) normal = nOk(abs(det)*normal - sign(det)*(dot(gr, dq0)*k0 + dot(gr, dq1)*k1), normal);
+      { vec2 q = vPq; float a1 = 1. - smoothstep(.0005, .0013, px), a2 = 1. - smoothstep(.00020, .00055, px), a3 = 1. - smoothstep(.0012, .0030, px), qt = (.40 + .95*pOle)*(1. - labio)*(1. - .7*vPalp)*(.45 + .95*peN(q/.0062 + 13.))*mix(1., .35, pUmi)*smoothstep(.18, .5, pm.r + .2); vec3 g1 = pePoro(q, .00145, .000056), g2 = pePoro(q*mat2(.8, .6, -.6, .8) + .31, .00072, .000020); float n0 = peN(q/.0034)*.000085*a3*(1. - labio); vec2 gr = g1.xy*a1*qt + g2.xy*a2*(.5 + .5*qt); pCav = clamp(g1.z*a1*qt*.9 + g2.z*a2*.30, 0., 1.);
+        vec3 p0 = dFdx(-vViewPosition), p1 = dFdy(-vViewPosition), k0 = cross(p1, normal), k1 = cross(normal, p0); float det = dot(p0, k0); vec2 dq0 = dFdx(q), dq1 = dFdy(q); if (abs(dq0.x) + abs(dq1.x) < .02) normal = nOk(abs(det)*normal - sign(det)*((dot(gr, dq0) + dFdx(n0))*k0 + (dot(gr, dq1) + dFdy(n0))*k1), normal);
         roughnessFactor = sqrt(roughnessFactor*roughnessFactor + .018*qt*(1. - a1) + .008*(1. - a2)); float ma = peN(q/.0085 + 3.)*.6 + peN(q/.0023 + 9.)*.4 - .5; diffuseColor.rgb *= 1. + ma*vec3(.05, .13, .12)*(1. - labio); diffuseColor.rgb *= 1. - pCav*vec3(.13, .20, .22);
         // pálpebra: fina e rosada, veia fria por baixo, prega miúda na horizontal
         if (vPalp > .01){ float vz = peN(q/.0045 + 21.), pr = 1. - abs(2.*peN(q*vec2(420., 2300.) + 5.) - 1.); diffuseColor.rgb *= mix(vec3(1.), mix(vec3(.88, .74, .74), vec3(.76, .68, .75), smoothstep(.5, .85, vz))*(.88 + .16*pr), vPalp); } }
@@ -75,12 +91,12 @@ export function vestePeleJogo(THREE, malha, { mapa = null, chuva = { value: 0 },
     // o brilho do céu também é duplo, e some nas dobras
     f = f.replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
       #if defined(USE_ENVMAP) && defined(STANDARD)
-      { vec3 r2 = getIBLRadiance(geometryViewDir, geometryNormal, clamp(material.roughness*mix(.62, .22, pUmi), .06, 1.)); radiance = mix(radiance, r2, mix(.10 + .25*pOle, .75, pUmi))*mix(.35, 1., pOcl)*(1. - .55*pCav); }
+      { if (pUmi > .03){ vec3 r2 = getIBLRadiance(geometryViewDir, geometryNormal, clamp(material.roughness*mix(.62, .22, pUmi), .06, 1.)); radiance = mix(radiance, r2, mix(.10 + .25*pOle, .75, pUmi)); } radiance *= mix(.35, 1., pOcl)*(1. - .55*pCav); }      // o segundo brilho do céu só existe na pele molhada
       #endif`);
     f = f.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor = mix(vec3(.028), vec3(.024), pUmi);');
     s.fragmentShader = f.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n/*PELE_RE*/');
     // a definição tem de vir depois de qualquer outra troca de RE_Direct
-    const i = s.fragmentShader.lastIndexOf('void main() {'); s.fragmentShader = s.fragmentShader.slice(0, i).replace('/*PELE_RE*/', '') + DIRETA + s.fragmentShader.slice(i); }); }
+    const i = s.fragmentShader.lastIndexOf('void main() {'); s.fragmentShader = s.fragmentShader.slice(0, i).replace('/*PELE_RE*/', '') + DIRETA + (jogo ? 'float solRua(vec3 w, vec3 n){ if (pelPerto > .5) return vPs.x; return sunShadow(w, n); }\n#define sunShadow solRua\n' : '') + s.fragmentShader.slice(i); }); }
 
 
 // cabelo: dois brilhos pela direção do fio (branco na superfície, da cor do fio por dentro, deslocados em sentidos contrários), luz que atravessa a mecha, raiz escura, molhado em mecha.

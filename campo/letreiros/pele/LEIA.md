@@ -37,3 +37,18 @@ Sem os passos 1 e 2, pele, pálpebra e cílio já valem; o cabelo continua no pr
 | ele | 1.297 ms | 326 ms |
 
 É proporção, não tempo de placa. Pela proporção dela, os 11,6 ms da RTX dariam perto de 2. **Estimado: tem de medir com `__casal.mede()`.**
+
+## Rodada da v71 (28/12): pele de perto mais leve
+Mesma chamada, nada muda em `protagonista.js`. Fotos, em cima antes: `fotos/v71-sol.webp`, `fotos/v71-chuva-sombra.webp`.
+
+- **Sombra do sol, céu, poste e vitrine** saem do ponto e vão para o vértice (`PELE_V`). Era a maior conta: a sombra da rua era lida duas vezes por ponto. A sombra de perto da pessoa continua por ponto. Quando o rosto fica pequeno na tela, volta para o ponto (`pelPerto`, decidido sozinho pelo tamanho em pontos), porque aí é mais barato.
+- **Poro e mancha** vêm de um ladrilho de 512 feito na carga (`poroTex`), um só para todas as peles: 5 leituras no lugar de umas 50 contas de ruído. Uma textura a mais: 10 no material.
+- **Segundo brilho do céu** só na pele molhada.
+
+Custo só da pele, 2752 x 943, MSAA 4x, **sem placa de vídeo**, em ms (vale como proporção):
+| | antes | agora | |
+|---|---|---|---|
+| ela, sol, 0,6 m | 1.752 | 1.145 | -35% |
+| ele, sol, 0,6 m | 1.844 | 1.201 | -35% |
+| ela, chuva, 0,6 m | 1.517 | 1.232 | -19% |
+| ela, sol, 3 m | 350 | 299 | -15% |
