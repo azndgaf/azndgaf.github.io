@@ -3,7 +3,7 @@ Uso, de dentro de campo/carros, depois do faz_proprio: python3 catalogo/contato.
 Tudo no zero do carro (o mesmo da malha), +Y cima, +Z frente, +X esquerda. `no` é a peça que carrega a forma: porta que anda leva a dela."""
 import os,sys,json,numpy as np
 from scipy.spatial import cKDTree,ConvexHull
-A=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); rng=np.random.default_rng(3)
+A=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[os.path.join(A,'catalogo'),A]; rng=np.random.default_rng(3)
 g=lambda a:[round(float(a[1]),4),round(float(a[2]),4),round(float(a[0]),4)]                          # ateliê -> glTF
 norm=lambda v:np.asarray(v,float)/np.linalg.norm(v)
 class Malha:
@@ -87,7 +87,7 @@ def onibus(id_):
     for no in fl:
         t=[(P,r) for _,P,r in tb(no)]; s=np.sign(np.mean([p[1] for p in t[0][0]])); poe(no,no,cascos(M.pontos([no],mat=['preto_liso','vidro','plastico','borracha'])),sum((cap(P,r) for P,r in t),[]),pegas=[barra(P,r,(0,s,0),(1,0,0),'pega_mao') for P,r in t])
     if F.get('porta_motorista'):
-        t=[(np.array(P),r) for _,P,r in tb('macaneta_f_e')][0]; m=(t[0][1]+t[0][2])/2; poe('porta_motorista','porta_motorista',cascos(M.pontos(['porta_motorista']))); poe('macaneta_f_e','macaneta_f_e',caps=cap(*t),pegas=[pega('gancho',m,(0,1,0),(0,0,1),t[1],'puxar','E')],obs='por fora; 28 mm livres atrás da barra')
+        t=[(np.array(P),r) for _,P,r in tb('macaneta_f_e')][0]; m=(t[0][1]+t[0][2])/2; poe('porta_motorista','porta_motorista',cascos(M.pontos(['porta_motorista']))); poe('macaneta_f_e','macaneta_f_e',caps=cap(*t),pegas=[pega('gancho',m,(0,0,1),(0,-1,0),t[1],'puxar','E')],obs='por fora; 28 mm livres atrás da barra')
         est=[(P,r) for _,P,r in tb('porta_motorista')]; poe('estribo','lateral_e',caps=sum((cap(P,r) for P,r in est),[]))
     for l in 'ed': poe('retrovisor_'+l,'retrovisor_'+l,cascos(M.pontos(['retrovisor_'+l],filtro=lambda q,l=l:q[:,2]<(2.80 if bus else 2.30)),cheio=True),sum((cap(P,r) for _,P,r in tb('retrovisor_'+l)),[]))
     rodas(O,id_,F); return O,M,F
@@ -112,6 +112,48 @@ def moto():
         if f['forma']: O.append(f)
     return O,M,F
 def bau(): return dict(id='bau-entrega',no='bau',forma=dict(caixas=[[0,.22,0,.22,.22,.22]]),pegas=[pega('palma',(0,s*.219,.20),(0,-s,0),(1,0,0),.001,'lado_'+m.lower(),m,False) for s,m in ((1,'E'),(-1,'D'))])
+def carro(id_):
+    """carro do ateliê (hatch, sedã, SUV, picape): roda depois do faz_ficha.py ID"""
+    import especiais,acabamentos,hatch; from projeto import projeta
+    especiais.ESP.update(acabamentos.ESP); c=projeta(id_); C,_=hatch.monta(c,.03); M=Malha(id_); O=[]; tem=set(M.p)
+    J=lambda q:[a for a in (q,q+'_e',q+'_d') if a in tem]
+    def poe(nome,no,forma,pegas=()): O.append(dict(id=f'{id_}/{nome}',no=no,forma={k:v for k,v in forma.items() if v},pegas=list(pegas)))
+    G=lambda cs:[[g(b) for b in a] for a in cs]; P=lambda *q,passo=.017,**k:M.pontos(sum((J(a) for a in q),[]),passo,**k); fe=lambda *q,tol=.030,menor=.07,**k:G(cascos(P(*q,**{a:k.pop(a) for a in ('mat','filtro') if a in k}),tol=tol,menor=menor,**k))
+    pic=c.get('cacamba'); arco=pic and pic.get('arco'); xb=pic and pic['x_vao']
+    poe('carroceria','carroceria',dict(cascos=fe('carroceria',tol=.038,menor=.10)))
+    for q in ('teto','capo','paralama','parachoque_f','parachoque_t','parabrisa','vidro_t'): poe(q,q,dict(cascos=fe(q,tol=.036,menor=.10)))
+    for q in ('farol','lanterna','retrovisor'): [poe(f'{q}_{l}',f'{q}_{l}',dict(cascos=fe(f'{q}_{l}',cheio=True))) for l in 'ed' if f'{q}_{l}' in tem]
+    # portas, com o vidro da folha em separado e a barra da maçaneta como cápsula
+    for i,(k,vi) in enumerate((('porta_f',('vidro_l0','vidro_l1')),('porta_t',('vidro_l2','vidro_l3')))):
+        if k+'_e' not in tem or i>=len(c['conchas']): continue
+        x,z=c['conchas'][i][:2]; o,B=hatch.local(C,x,z,-.02); a,b=(o+B[0]*u+B[2]*(.0245-.88*u*u) for u in (-.058,.058)); m=o+B[2]*.0245
+        for l,s in (('e',1),('d',-1)):
+            q=np.array([1,s,1]); poe(f'{k}_{l}',f'{k}_{l}',dict(cascos=fe(f'{k}_{l}'),capsulas=cap([a*q,m*q,b*q],.0075)),[pega('gancho',m*q,(0,0,1),(0,-s,0),.0075,'macaneta',l.upper())])
+            for w in vi:
+                if f'{w}_{l}' in tem: poe(f'{w}_{l}',f'{w}_{l}',dict(cascos=fe(f'{w}_{l}')))
+    # por dentro
+    for q in ('banco_f','banco_t'): [poe(f'{q}_{l}',f'{q}_{l}',dict(cascos=fe(f'{q}_{l}',tol=.05,menor=.10))) for l in 'ed' if f'{q}_{l}' in tem]
+    poe('painel','painel',dict(cascos=fe('painel','centro','quadro',tol=.035,menor=.10))); poe('console','console',dict(cascos=fe('console',tol=.05))) if 'console' in tem else None
+    poe('assoalho','chassi',dict(cascos=fe('chassi',tol=.07,menor=.20))); poe('forro','teto_int',dict(cascos=fe('teto_int',tol=.04)))
+    pn=c['painel']; inc=np.radians(24); vo=np.array([pn['x']-.205,pn['yv'],pn['z']-.030]); e=np.array([-np.cos(inc),0,np.sin(inc)]); aro=M.pontos(['volante'],.006,mat=['couro']); d=aro-vo; h=d@e; ra=np.linalg.norm(d-h[:,None]*e,axis=1); k=ra>ra.max()-.036; r=round(float(np.ptp(ra[k])/2),4); R=float(ra.max()-r); v=vo+e*float((h[k].max()+h[k].min())/2)
+    q=P('volante'); d=q-v; rq=np.linalg.norm(d-(d@e)[:,None]*e,axis=1); pg=[pega('cilindro_grosso',v+np.array([0,s*R,0]),(0,-s,0),-e,r,'aro_'+m.lower(),m) for s,m in ((1,'E'),(-1,'D'))]
+    poe('volante','volante',dict(toros=[g(v)+g(e)+[round(R,4),r]],cascos=G(cascos(q[rq<R*.45],cheio=True))),pg); print('aro',round(R,3),r,'centro',v.round(3))
+    # debaixo do capô: um casco por peça
+    for q in ('motor','radiador','bateria'): poe(q,q,dict(cascos=fe(q,cheio=True))) if q in tem else None
+    if pic:
+        w=lambda p_:True; dentro=lambda p_:np.abs(p_[:,1])<9
+        pr=['pintura','plastico','borracha']; q=P('cacamba',mat=pr); zt=float(q[(np.abs(np.abs(q[:,1])-.70)<.02)&(np.abs(q[:,0]+1.8)<.1)][:,2].max()); y0,y1=pic['y_boca']+.004,pic['capa_y']; bx=[((pic['x1'],min(s*y0,s*y1),zt-.040),(pic['x0'],max(s*y0,s*y1),zt)) for s in (1,-1)]
+        ca=[]; pg=[]
+        for s,l in ((1,'e'),(-1,'d')):
+            if arco:
+                a=arco; xt,yt=a['x0']+a['recuo'],a['y_topo']; ca+=cap([(a['x0'],s*a['y'],zt),(xt-.004,s*(yt+.012),a['z']-.10),(xt,s*(yt-.035),a['z']-.018),(xt,s*(yt-.11),a['z']),(xt,0,a['z'])],.024)+cap([(a['x0']+.02,s*(yt+.012),a['z']-.05),(a['x0']-.11,s*(yt+.028),a['z']-.092),(a['x0']-.21,s*(yt+.045),a['z']-.16),(a['x1'],s*a['y'],zt)],.024); pg.append(pega('cilindro_grosso',(xt,s*.25,a['z']),(0,0,-1),(1,0,0),.024,'arco_'+l,l.upper()))
+        for s,l in ((1,'e'),(-1,'d')): pg.append(pega('palma',(-1.72,s*.70,zt-.001),(0,0,-1),(0,-s,0),.001,'borda_'+l,l.upper()))
+        poe('cacamba','cacamba',dict(cascos=fe('cacamba',mat=pr,tol=.045,menor=.14),caixas=[cx(b) for b in bx],capsulas=ca),pg)
+        q=P('tampa'); lo,hi=q.min(0),q.max(0); xi=float(hi[0]); poe('tampa','tampa',dict(cascos=fe('tampa'),caixas=[cx(((xi-.056,lo[1],lo[2]),(xi,hi[1],zt)))]),[pega('pinca_larga',(xi-.028,s*.32,zt-.028),(0,0,-1),(1,0,0),.028,'topo_'+l,l.upper()) for s,l in ((1,'e'),(-1,'d'))])
+    else: poe('tampa','tampa',dict(cascos=fe('tampa')))
+    fi=json.load(open(f'saida/{id_}.json'))['rodas']
+    for no,w in fi.items(): q=w['centro']; R,L=w['raio'],w['largura']; b=min(L/2,R-w['aro'])*.92; n=np.linspace(0,2*np.pi,17)[:-1]; poe(no,no,dict(cascos=[[[round(q[0]+x*L/2,4),round(q[1]+rr*np.sin(a),4),round(q[2]+rr*np.cos(a),4)] for a in n for x,rr in ((-1,R-.022),(1,R-.022),(-.80,R),(.80,R))]]))
+    return O,M,None
 def confere(O,M):
     """quanto a forma passa da malha: pontos da face das caixas contra a malha inteira"""
     K=cKDTree(M.pontos(sorted(set(M.p)),.02)); r=[]
@@ -125,4 +167,4 @@ def confere(O,M):
     return r
 if __name__=='__main__':
     id_=sys.argv[1]; s=sys.argv[2] if len(sys.argv)>2 else 'saida'
-    O,M,F=moto() if id_=='street160' else onibus(id_); json.dump(dict(objetos=[bau()]),open(f'{s}/bau-entrega-contato.json','w'),ensure_ascii=False,separators=(',',':')) if id_=='street160' else None; S=dict(id=id_,leia='`forma` como em campo/anima/PEGAS.md, mais `cascos`: lista de cascos convexos, cada um uma lista de pontos. objetos: forma e pegas; fixos: só forma. Zero do carro, +Y cima, +Z frente, +X esquerda',objetos=[o for o in O if o['pegas']],fixos=[{k:v for k,v in o.items() if k!='pegas'} for o in O if not o['pegas']]); json.dump(S,open(f'{s}/{id_}-contato.json','w'),ensure_ascii=False,separators=(',',':')); r=confere(O,M); print(len(O),'objetos',sum(len(o['forma'].get('cascos',[])) for o in O),'cascos',sum(len(o['forma'].get('caixas',[])) for o in O),'caixas',sum(len(o['pegas']) for o in O),'pegas'); [print('  ',*x) for x in sorted(r,key=lambda x:-x[1])[:14]]; print('pior face:',sorted(r,key=lambda x:-x[3])[:4])
+    O,M,F=moto() if id_=='street160' else onibus(id_) if id_ in ('lotado','lotacao') else carro(id_); json.dump(dict(objetos=[bau()]),open(f'{s}/bau-entrega-contato.json','w'),ensure_ascii=False,separators=(',',':')) if id_=='street160' else None; S=dict(id=id_,leia='`forma` como em campo/anima/PEGAS.md, mais `cascos`: lista de cascos convexos, cada um uma lista de pontos. objetos: forma e pegas; fixos: só forma. Zero do carro, +Y cima, +Z frente, +X esquerda',objetos=[o for o in O if o['pegas']],fixos=[{k:v for k,v in o.items() if k!='pegas'} for o in O if not o['pegas']]); json.dump(S,open(f'{s}/{id_}-contato.json','w'),ensure_ascii=False,separators=(',',':')); r=confere(O,M); print(len(O),'objetos',sum(len(o['forma'].get('cascos',[])) for o in O),'cascos',sum(len(o['forma'].get('caixas',[])) for o in O),'caixas',sum(len(o['pegas']) for o in O),'pegas'); [print('  ',*x) for x in sorted(r,key=lambda x:-x[1])[:14]]; print('pior face:',sorted(r,key=lambda x:-x[3])[:4])

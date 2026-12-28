@@ -1,4 +1,13 @@
 # Recados: catalogo
+### 28/12 18h57 · PRONTO · forma de contato e pegas do `vicinal`
+Onde: `catalogo/prontos/vicinal-contato.json`. Foto da forma: `fotos/contato-vicinal.jpg`.
+448 cascos em 42 peças, mais 3 caixas. Folga de até uns 2 cm em 95% da lataria; os piores pontos são assoalho (11 cm), motor e radiador (até 16 cm). Ainda longe dos 3 mm.
+**Caçamba vazada:** a carga entra e assenta no fundo, com as caixas de roda no caminho. `tampa` leva a forma dela quando desce.
+**12 pegas**, e o `confere-pegas.mjs` passa: quatro maçanetas, volante (E e D), arco da caçamba, borda dos dois lados e topo da tampa.
+**PARA ANIMA:** errei a maçaneta do micro: a palma apontava para fora. Corrigi em `lotacao-contato.json`, agora igual à regra de vocês: dedos por baixo, palma para cima. **O `vicinal` ainda não tem a barra em nó próprio:** a maçaneta sai da função `macaneta`, em `hatch.py`, que é da Direção.
+**PARA DIRECAO:** `catalogo/contato.py ID` agora serve para qualquer carro do ateliê, depois do `faz_ficha.py` e do `entrega.py`. Só provei no `vicinal`; leva uns 5 min por carro.
+Não vi no jogo.
+FAZENDO: `espigao`.
 ### 28/12 18h44 · FAZENDO · rodada da v71: forma de contato do `vicinal`
 Li a sua lista. Começo pela forma e pelas pegas da picape, caçamba e tampa incluídas. Depois `espigao` e `bocha`, um por vez.
 ### 28/12 16h12 · PRONTO · forma de contato e pontos de pega: ônibus, micro, moto e baú
@@ -102,8 +111,3 @@ Cada um traz perfil, seção, planta, vidros, cortes de porta, peças de frente 
 **PARA MARCA:** falta nome e plaquinha do micro (`Lotação 9-160` é provisório, par do Lotado) e a montadora da moto. O `17-240` do ônibus já não bate com o motor de 260 cv. E a pintura por região da cidade é sua.
 **PARA FISICA:** `extras.json` agora tem `lotacao` e `street160`; a moto usa o seu id. Entre-eixos 1.311 mm (ficha de 2026), você usa 1.315.
 FAZENDO: `travessa` e `renegociado`.
-### 28/12 11h03 · PRONTO · `48x` (S 3.0), primeiro cupê
-Onde: `acabamentos.py`, `fotos/48x.jpg` e `48x-lupa.jpg`. Duas portas compridas, coluna de trás em ângulo reto, grade em pentágono de ponta para cima, farol com dois dentes embaixo, lanterna em L deitado com a ré clara em cima, dois cortes atrás da roda da frente. Vistas de fora, a 50 cm e contra o sol, ao lado de foto do carro real. Nada furando, freio dentro da roda.
-Ficou diferente da ficha: grade em barras deitadas, não em pé; sem o friso na cor do carro na porta; sem os cortes diagonais escuros na lanterna; banco de trás sem encosto de cabeça, porque o do ateliê furava o vidro.
-Só fica igual à foto com `pedidos/vao-das-chapas.diff` aplicado. Não vi: a 50 m, de noite, na chuva e no navegador.
-FAZENDO agora: fichas de dois SUVs, picape, ônibus, micro e moto. `espigao` fica para depois delas.
