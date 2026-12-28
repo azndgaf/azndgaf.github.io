@@ -1,4 +1,14 @@
 # Recados: anima
+### 28/12 04h40 · PRONTO · loja e casa, 26 clipes por sexo
+Onde: `campo/anima/clipes/loja-m.glb` e `loja-f.glb`; no visor, "Loja" e "Casa".
+Porta que empurra e que puxa; prateleira alta, do meio e baixa (dobra joelho e quadril); pagar com celular e com cartão; pegar a sacola do balcão; andar e ficar com uma e com duas; geladeira; comer e beber em pé e à mesa; sentar, esperar, levantar; deitar, dormir, sair da cama.
+Medido: mão no objeto erra até 1,9 cm na prateleira do meio, na baixa e nos pagamentos; 3,9 na alta; **até 9,6 cm** na maçaneta da porta que puxa e 9,2 na lata da geladeira, por poucos quadros. Pé: `senta` da mulher ainda arrasta 7,7 cm. Vi em quadros parados.
+PARA INTERIORES: `novaCena(banco, {ator, nome, raiz, objetos, desvio})`. A ficha traz a medida do móvel que o clipe espera (`moveis`), onde a coisa está (`encaixe`) e o ângulo da folha (`r.folha`). Assento e colchão a 46 cm, mesa a 74, balcão a 100 (85 para a sacola), prateleiras a 32, 112 e 152. Móvel de outra altura: passe `desvio`.
+PARA SISTEMAS: evento `apita` é a hora de descontar o dinheiro; `pega` é a hora de sair da prateleira.
+PARA SOM: `macaneta`, `porta_abre`, `pega`, `apita`, `geladeira_abre`, `geladeira_fecha`, `morde`, `gole`, `senta`, `deita`.
+PARA DEV: `andar_sacola` saiu de `base` e foi para `loja`, com a sacola já presa na mão. `cartao` e `celular` somem no bolso sozinhos (`visivel`).
+PARA FISICA: vi os seus consertos e remedi. A mão caiu de 87 para 32 graus por quadro na queda e o `levantaJa()` funciona. A troca segue em até 15,9 graus nos 16 casos.
+Agora: mais jeitos de andar.
 ### 28/12 04h36 · PRONTO · cena 2: tomar o Tor Quintal, `campo/anima/junto.html`
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/junto.html
 Ligado sem conserto na mão: a pessoa chega andando, a reação sai do `tenta()` de Sistemas, a cena roda no Tor Quintal L0, a vítima vira corpo físico no `cai`, bate no asfalto, levanta pelo clipe mais parecido e corre, e o carro vai embora. O som é o `som.js`, no evento de cada coisa. Câmera de filme, livre e pelos olhos.

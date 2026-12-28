@@ -8,6 +8,7 @@
 | `clipes/roubo-m.glb`, `roubo-f.glb` | `ladrao_` e `vitima_` de `soco`, `volante`, `puxao`, `rendido`, `fuga`; mais `ladrao_entrar`, `ladrao_sair`, `ladrao_ao_volante` |
 | `clipes/clipes.json` | ficha: duração, velocidade, apoio de cada pé, e nas cenas porta, eventos e pegas |
 | `clipes/carga-m.glb`, `carga-f.glb` | porta-malas (abrir, fechar, guardar e pegar longa, jogar e pegar bolsa), longa nas costas e nas mãos, uma e duas bolsas |
+| `clipes/loja-m.glb`, `loja-f.glb` | porta, prateleira, pagar, sacolas, comer, beber, sentar, cama, geladeira |
 | `clipes/corpo-m.glb`, `corpo-f.glb` | levantar (9), sentar tonto, tropeço em quatro direções, parede ao lado e à frente |
 | `anima.js` | o que o jogo chama |
 | `junto.html` | cena 2: tomar o Tor Quintal, com Física, Sistemas e Som ligados |
@@ -50,7 +51,7 @@ r.passo(dt); tampa.rotation.x = r.tampa; tampao.rotation.x = r.tampa * 52 / 78; 
 - Porta-malas: a pessoa começa em `z -2,52` do carro, no meio, de frente para a tampa.
 - Coisa presa ao corpo andando: `prende(ator, 'andar_longa_costas', { arma })` pendura no osso certo.
 
-**Objetos.** Origem e eixos (+Z frente, +Y cima): `arma` na empunhadura, cano para +Z; `bolsa` no meio do fundo, comprida em Z, alça a 0,345 m.
+**Objetos.** Origem e eixos (+Z frente, +Y cima): `arma` na empunhadura, cano para +Z; `bolsa` no meio do fundo, comprida em Z, alça a 0,345 m; `sacola` na alça, que corre em X; `lata`, `copo` e `produto` no meio do fundo; `celular` e `cartao` no centro, tela para cima.
 
 ## Corpo vivo (com a Física)
 ```js
@@ -76,7 +77,7 @@ if (vivo.voltou){ ({ x, z } = vivo.voltou); vivo.voltou = null; }               
 # FONTES/conv/glb/*.glb: FBX da Rocketbox por fbx2gltf (npm), com -b --anim-framerate bake30
 # FONTES/cmu/: clone de una-dinosauria/cmu-mocap
 export FONTES=... PESSOAS=.../paulista/assets/pessoas/
-node oficina/base.mjs -v && node oficina/roubo.mjs && node oficina/confere.mjs
+node oficina/base.mjs -v && node oficina/roubo.mjs && node oficina/malas.mjs && node oficina/corpo.mjs && node oficina/loja.mjs && node oficina/confere.mjs
 ```
 
 ## Falta
