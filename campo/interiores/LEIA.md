@@ -1,0 +1,44 @@
+# Interiores: da porta para dentro
+
+Um número (semente) vira uma casa inteira: primeiro quem mora, depois os móveis, a cor da parede, o gasto do taco e as lâmpadas. A mesma semente dá sempre a mesma casa.
+
+**Andar dentro:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/ver.html ou `python3 -m http.server` nesta pasta. Clique para olhar, W A S D anda, E abre e fecha, L troca a luz do cômodo, N dia e noite. `?semente=6&hora=20.5&nublado=1&rumo=285`.
+
+## Ligar no jogo
+```js
+import { criaInterior, tempoSP } from './interiores/js/interior.js';
+const casa = await criaInterior({ THREE, base: 'interiores/', semente: 6, pai: scene, rumo: Math.PI });  // rumo: para onde olha a frente (0 norte, pi/2 leste)
+casa.grupo.position.set(x, piso, z); casa.grupo.rotation.y = giro;      // origem no canto da frente, z para dentro
+casa.ambiente(tempoSP(hora, nublado));                                 // ou { zenite, horizonte, chao, dir, sol: { cor, forca }, claro } da Luz
+casa.atualiza(dt, camera);                                             // todo quadro
+casa.espelho(renderer, scene, camera);                                 // antes de desenhar; só trabalha a menos de 3,2 m do espelho
+const [x2, z2] = casa.empurra(x, z, .22);                              // colisão de gente, na medida da casa
+casa.mexe(parte, abre); casa.luz(i, liga); casa.sala(x, z); casa.toque // porta, gaveta, lâmpada, em que cômodo estou, torneira e TV
+casa.solta();                                                          // devolve a memória
+```
+O sol direto é a `DirectionalLight` do jogo, com a sombra dele. `casa.sombraMudou` avisa quando uma porta andou.
+`casa.gente` é a ficha do morador (idades, tempo na casa, renda, hábitos), para o gerador de pessoas combinar com a sala. Não tem pele, origem nem religião, de propósito.
+
+## Como funciona
+| Arquivo | Papel |
+|---|---|
+| `js/morador.js` | quem mora: sai antes de tudo |
+| `js/planta.js` | planta em quadradinhos de 15 cm, paredes, portas, janelas, cobogó |
+| `js/decora.js` | o que vai em cada cômodo, e por quê |
+| `js/moveis.js`, `js/moveis2.js` | móveis e coisas, todos modelados aqui |
+| `js/malha.js` | caixa com quina quebrada, torno, tubo, almofada, pano |
+| `js/luz.js` | luz indireta: a malha vira quadradinhos, saem 128 raios de cada ponto do ar, quatro rebatidas |
+| `js/material.js` | um material para tudo: taco, azulejo, granilite, caquinho, ladrilho, tecido, madeira, metal |
+| `js/operario.js` | monta a casa e calcula a luz fora da linha principal |
+| `js/vizinhanca.js` | vista provisória da janela, só do `ver.html` |
+| `ferramentas/` | `testes.mjs` (malha, circulação, móvel dentro de móvel, mesma semente), `foto.mjs`, `camadas.py`, `desenhos.py`, `madeira.c` |
+
+**Luz:** sombra de lâmpada, sombra de contato e reflexo do piso saem de um campo de distância de 5 cm. Abrir porta ou acender lâmpada refaz a luz sozinho, sem parar o quadro.
+
+## O que ainda não está bom
+- Quadros por segundo **não medidos**: aqui não há placa de vídeo.
+- As duas madeiras são desenhadas em código, não fotografadas. Pedido de foto no mural.
+- Reflexo de lâmpada e móvel no piso é borrado: vem de quadradinhos de 15 cm. Espelho de verdade só o do banheiro.
+- Torneira, fogão e chuveiro têm lugar marcado em `casa.toque`, mas ainda não têm água nem fogo.
+- Sem som.
+- Uma planta só. O que muda é o morador.
