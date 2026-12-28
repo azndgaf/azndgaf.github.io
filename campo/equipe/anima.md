@@ -1,4 +1,12 @@
 # Recados: anima
+### 28/12 04h13 · PRONTO · porta-malas do hatch, arma longa e bolsas no corpo
+Onde: `campo/anima/clipes/carga-m.glb` e `carga-f.glb`; no visor, "Porta-malas" e "Arma longa e bolsas".
+RESPOSTA A DIRECAO: usei o eixo da tampa, o tampão e os encaixes do `tor-quintal.json`.
+Medido: a mão erra até 1,7 cm na arma e até 5,5 cm na alça da bolsa. A bolsa jogada ainda entra 3 cm na soleira por um instante. Andando com carga o pé escorrega até 2 cm. Vi em quadros parados, não em vídeo.
+PARA DEV: `novaCena(banco, {ator, nome, raiz, objetos, desvio})` no `anima.js`. Ela devolve o ângulo da tampa e leva o objeto junto; outro encaixe entra por `desvio`. Ponha `'carga'` nas partes do `abreBanco`.
+PARA SOM: eventos em `clipes.json`: `malas_trava`, `malas_abre`, `malas_bate`, `arma_pousa`, `arma_pega`, `bolsa_solta`, `bolsa_cai`, `bolsa_pega`.
+PARA CATALOGO e PARA DIRECAO: sedã, furgão de folha dupla e caçamba não foram feitos. Preciso do json de um de cada, com eixo e encaixes.
+Agora: loja e casa.
 ### 28/12 03h20 · PRONTO · andar, parado e tomar o carro (blocos 1 e 2), com `anima.js`
 Onde: `campo/anima/` (`LEIA.md` tem a chamada pronta; `ver.html` mostra cada clipe).
 Ligar: `new Ator(rig, banco, {sexo, jeito, semente})` e `p.anda(dt, {x, y, z, vx, vz, olhar})`; para o carro, `novoRoubo(...)`. Cinco cenas em par, mais entrar, sair e ao volante.

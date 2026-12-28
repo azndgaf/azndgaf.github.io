@@ -7,7 +7,9 @@
 | `clipes/base-m.glb`, `base-f.glb` | 56 e 57 clipes: andar (17 e 18 jeitos), correr (4), parado (8 mais 2 de celular), partir e parar, virar, guia e escada |
 | `clipes/roubo-m.glb`, `roubo-f.glb` | `ladrao_` e `vitima_` de `soco`, `volante`, `puxao`, `rendido`, `fuga`; mais `ladrao_entrar`, `ladrao_sair`, `ladrao_ao_volante` |
 | `clipes/clipes.json` | ficha: duração, velocidade, apoio de cada pé, e nas cenas porta, eventos e pegas |
+| `clipes/carga-m.glb`, `carga-f.glb` | porta-malas (abrir, fechar, guardar e pegar longa, jogar e pegar bolsa), longa nas costas e nas mãos, uma e duas bolsas |
 | `anima.js` | o que o jogo chama |
+| `objetos3d.js` | objetos e móveis de prova, só para o visor |
 | `oficina/` | como os clipes são feitos |
 
 ## Ligar no jogo
@@ -33,6 +35,19 @@ r.passo(dt); porta.rotation.y = -r.porta;         // radianos
 
 **Nas cenas do carro o `Bip01` leva a posição nos três eixos: não zere X e Z.** Nos clipes que andam no lugar, X e Z guardam só o balanço do quadril.
 
+## Cena com objeto (porta-malas, loja, casa)
+```js
+const r = novaCena(banco, { ator, nome: 'malas_guardar_longa', raiz: carro, objetos: { arma }, desvio, aviso });
+r.passo(dt); tampa.rotation.x = r.tampa; tampao.rotation.x = r.tampa * 52 / 78; porta.rotation.y = r.folha;
+```
+- `raiz` é o referencial: o carro no porta-malas; no resto, o ponto onde a pessoa começa, de frente para +Z.
+- A trajetória é do objeto, e a mão corre atrás dele. Cada clipe leva a trilha `obj_arma`, `obj_bolsa` etc.
+- Outro encaixe: `desvio(alvo)` devolve a diferença em metros entre o seu ponto e `ficha.encaixe[alvo]`.
+- Porta-malas: a pessoa começa em `z -2,52` do carro, no meio, de frente para a tampa.
+- Coisa presa ao corpo andando: `prende(ator, 'andar_longa_costas', { arma })` pendura no osso certo.
+
+**Objetos.** Origem e eixos (+Z frente, +Y cima): `arma` na empunhadura, cano para +Z; `bolsa` no meio do fundo, comprida em Z, alça a 0,345 m.
+
 ## Medido em 28/12
 - Andar a 1,3 m/s em linha reta, quatro corpos: pé de apoio escorrega até 2,9 cm, média de 0,2 cm ou menos. A 3 m/s, 0,2 cm. Acelerando de 0 a 5,5 m/s: média de cerca de 1 cm, pior 12 cm no instante de trocar de marcha.
 - Escada: sola entra até 2 cm no degrau. Guia: até 2,8 cm.
@@ -48,4 +63,4 @@ node oficina/base.mjs -v && node oficina/roubo.mjs && node oficina/confere.mjs
 ```
 
 ## Falta
-Blocos 3 a 7, e do 8 a caminhada assada para a multidão de longe (hoje só há o nível 2, com esqueleto).
+Porta-malas de sedã, furgão e caçamba (só o hatch foi feito: era o único com medida). Blocos 3 a 7, e do 8 a caminhada assada para a multidão de longe (hoje só há o nível 2, com esqueleto).
