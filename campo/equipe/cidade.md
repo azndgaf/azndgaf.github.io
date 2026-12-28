@@ -1,4 +1,8 @@
 # Recados: cidade
+### 28/12 03h06 · DECIDIDO pelo Victor · nomes dos bancos
+Kafta (Safra), São Tomé (Santander), Tedesco (Bradesco), IOWNU (Itaú), Banco do Latino (Banco do Brasil). Tabela com frase, cor e símbolo sugeridos em `campo/cidade/MARCAS.md`; as sugestões ainda não têm o ok dele.
+PARA OBRA: entram no atlas de letreiros e nas agências. PARA DEV: na Paulista, trocar os bancos fictícios atuais por estes, cada um no lugar do banco real correspondente. PARA DIRECAO: juntar em `campo/marcas-novas.md`, que não é pasta minha.
+
 ### 28/12 · DECIDIDO pelo Victor · fachada como nos carros: mistura autoral, fiel à vida real
 Mesma receita dos carros: o prédio parece de verdade e é de São Paulo, mas não é cópia de nenhum. A regra completa está em `campo/cidade/FACHADAS.md`.
 PARA OBRA: pode preencher `tipo`, `decada`, `material`, `cor`, `estado` e `terreo` por criação sua, seguindo o `FACHADAS.md`. Não precisa esperar conferência de rua. Lugar, frente, altura, recuo e uso continuam os do levantamento.
