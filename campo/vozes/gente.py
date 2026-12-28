@@ -6,7 +6,7 @@ import collections, json, os, re
 #      id: (nome, sexo, idade, faixa, sotaque, timbre que procuro, nota de direcao, falas)
 G = {
 'ana': ('Ana, vendedora de loja', 'f', 24, 'jovem', 'paulistano, zona leste', 'claro e rápido', 'Fala emendando uma frase na outra. Cansada, mas ri fácil.', '''
-passa: Hoje a loja não parou um minuto, eu nem almocei direito. | Três conduções pra vir, três pra voltar. Todo dia. | Ai, eu só queria sentar cinco minutinhos.
+passa: Hoje a loja não parou um minuto, eu nem almocei direito. | Três conduções pra vir, três pra voltar. Todo dia. | Ai, eu só queria sentar cinco minutinhos. | Meu pé tá me matando dentro desse sapato. | Se eu sair às seis eu chego em casa às oito. | Amanhã é minha folga. Vou dormir até tarde.
 cumprimenta: Oi! Tudo certinho? | Oi, oi. Nossa, que dia, né?
 pressa: Moço, eu bato o ponto em quatro minutos, juro.
 esbarrao: Ai! Tá, tudo bem, tudo bem. | Opa, desculpa, eu tava olhando o celular.
@@ -24,7 +24,7 @@ perto_demais: Tá um pouquinho perto, né?
 despede: Tchau, bom descanso aí! | Falou, até!
 curta: Sério? | Ai, credo.'''),
 'osvaldo': ('Seu Osvaldo, aposentado', 'm', 74, 'idoso', 'interior de São Paulo', 'rouco, devagar', 'R puxado do interior, sem exagero. Para no meio da frase para lembrar.', '''
-passa: Aqui tinha um casarão. Bem aqui. Derrubaram tudo. | Vim no médico e agora tô esperando a minha filha. | Lá em casa, uma hora dessas, eu já tava dormindo.
+passa: Aqui tinha um casarão. Bem aqui. Derrubaram tudo. | Vim no médico e agora tô esperando a minha filha. | Lá em casa, uma hora dessas, eu já tava dormindo. | Minha filha falou pra esperar aqui na porta. | Eu vinha muito aqui com a minha mulher. | Tá tudo mudado. Eu nem sei mais onde pega o ônibus.
 cumprimenta: Opa. Bom dia, moço. | Tarde. Tá calor, né?
 pressa: Agora não posso, filho. Tenho hora no médico.
 esbarrao: Eita. Tô inteiro, tô inteiro. | Devagar, filho. Eu já não desvio mais.
@@ -42,7 +42,7 @@ perto_demais: O senhor quer alguma coisa?
 despede: Vai com calma, viu? | Até logo. Se Deus quiser.
 curta: É assim mesmo. | Ara.'''),
 'zefa': ('Dona Zefa, cozinheira', 'f', 63, 'idoso', 'pernambucano', 'cheio, um pouco rouco', 'Fala alto porque passou a vida perto de fogão. Carinhosa e mandona.', '''
-passa: Eu acordo quatro da manhã pra botar o feijão no fogo. Todo santo dia. | Quarenta quentinhas hoje. Sobrou nem pra mim. | Tá um sol de rachar, e não tem uma sombra nessa calçada.
+passa: Eu acordo quatro da manhã pra botar o feijão no fogo. Todo santo dia. | Quarenta quentinhas hoje. Sobrou nem pra mim. | Tá um sol de rachar, e não tem uma sombra nessa calçada. | Preciso comprar arroz antes que feche. | Hoje eu não sento desde as cinco. | Meu neto vem jantar. Vou fazer o que ele gosta.
 cumprimenta: Diga, meu filho! | Oi, meu amor. Já almoçou?
 pressa: Agora não, visse? A panela tá no fogo.
 esbarrao: Oxe, menino! | Foi nada, foi nada, siga.
@@ -60,7 +60,7 @@ perto_demais: Avie, meu filho, passe logo.
 despede: Vá com Deus. E coma direito. | Tchau, meu bem.
 curta: Pronto. | Tá vendo?'''),
 'jussara': ('Jussara, técnica de enfermagem', 'f', 38, 'adulto', 'baiano, de Salvador', 'grave e macio', 'Calma de quem já viu muita coisa. Vogal aberta, sem pressa.', '''
-passa: Doze horas de plantão. Eu não sinto mais os meus pés. | Eu desço a rua devagar de propósito. É o único silêncio do meu dia. | Hoje foi pesado, viu? Mas deu tudo certo, graças a Deus.
+passa: Doze horas de plantão. Eu não sinto mais os meus pés. | Eu desço a rua devagar de propósito. É o único silêncio do meu dia. | Hoje foi pesado, viu? Mas deu tudo certo, graças a Deus. | Eu preciso de um banho e de silêncio. | Amanhã eu dobro. Não sei como, mas eu dobro. | Tomara que ainda tenha metrô.
 cumprimenta: Oi, minha linda. Oi, meu lindo. Tudo bem? | Boa noite. Pra mim é bom dia, eu tô entrando agora.
 pressa: Perdão, meu bem, meu plantão começa às sete.
 esbarrao: Ói só. Machucou? | Tá tudo certo. Respire.
@@ -78,7 +78,7 @@ perto_demais: Um passinho pra trás, por gentileza.
 despede: Se cuide, viu? | Vá na paz.
 curta: Oxente. | Aí é barril.'''),
 'edvan': ('Edvan, mestre de obras', 'm', 47, 'adulto', 'cearense', 'forte, meio anasalado', 'Humor seco. Fala alto por causa de obra. Ri do próprio cansaço.', '''
-passa: Eu trabalhei na obra desse prédio aí. Dois anos. | Ó o reboco como já tá. Fizeram correndo, macho. | Hoje a gente bateu laje desde as seis da manhã.
+passa: Eu trabalhei na obra desse prédio aí. Dois anos. | Ó o reboco como já tá. Fizeram correndo, macho. | Hoje a gente bateu laje desde as seis da manhã. | Semana que vem começa outra obra, lá na zona sul. | Meus dedos tão tudo rachado do cimento. | Segunda eu mando dinheiro pra mãe.
 cumprimenta: Opa! Beleza, meu patrão? | Diga aí, meu amigo.
 pressa: Tem um caminhão de concreto me esperando, macho. Concreto não espera.
 esbarrao: Vixe. Foi mal. | Arre, tô carregando peso aqui!
@@ -96,7 +96,7 @@ perto_demais: Opa. Tá precisando de alguma coisa?
 despede: Falou, meu patrão. Até mais ver. | Fique com Deus.
 curta: Eita, mah. | Aí pronto.'''),
 'severino': ('Severino, porteiro', 'm', 58, 'adulto', 'paraibano', 'grave, calmo', 'Fala baixo e sabe de tudo. Nunca confirma nada.', '''
-passa: Vinte e dois anos nessa portaria. Conheço todo mundo da rua. | O pessoal do oitavo mudou ontem. Foi embora de noite. | Hoje tá calmo. Ontem foi a noite inteira de sirene.
+passa: Vinte e dois anos nessa portaria. Conheço todo mundo da rua. | O pessoal do oitavo mudou ontem. Foi embora de noite. | Hoje tá calmo. Ontem foi a noite inteira de sirene. | Trocaram a fechadura e ninguém me avisou. | O elevador parou de novo. Terceira vez no mês. | Hoje eu saio às dez, se o outro chegar.
 cumprimenta: Boa noite, doutor. | Pois não. Vai em qual apartamento?
 pressa: Tô rendendo o colega, com licença.
 esbarrao: Opa. Desculpe, viu? | Nada, nada. A calçada é que é ruim.
@@ -114,7 +114,7 @@ perto_demais: Posso ajudar?
 despede: Boa noite. Cuidado no degrau. | Vá em paz.
 curta: Sei. | Num vi, não.'''),
 'lourdes': ('Lourdes, professora', 'f', 52, 'adulto', 'mineiro', 'suave, meio agudo', 'Come o fim das palavras. Corrige os outros sem perceber.', '''
-passa: Ainda tenho oitenta provas pra corrigir hoje. | Nossa Senhora, essa subida me mata todo dia. | Tem aluno meu que vem sem comer. Isso acaba com a gente.
+passa: Ainda tenho oitenta provas pra corrigir hoje. | Nossa Senhora, essa subida me mata todo dia. | Tem aluno meu que vem sem comer. Isso acaba com a gente. | Esqueci os óculos na escola, meu Deus. | A reunião de pais é amanhã. | Eu gosto daqui quando tá vazio assim.
 cumprimenta: Oi, bem. Cê tá bom? | Bom dia! Dormiu direito?
 pressa: Ô, meu bem, o sinal já bateu.
 esbarrao: Uai! Desculpa, eu tava distraída. | Num foi nada, não.
@@ -132,7 +132,7 @@ perto_demais: Dá licencinha, bem?
 despede: Vai com Deus, viu? | Tchau, meu bem. Juízo.
 curta: Uai. | Ô, dó.'''),
 'geraldo': ('Geraldo, taxista', 'm', 66, 'idoso', 'mineiro, do norte de Minas', 'grave e arrastado', 'Fala pouco e pausado. Quarenta anos de volante.', '''
-passa: Quarenta ano de praça. Conheço essa cidade toda. | Eu não corro. Quem corre chega nervoso. | Hoje tá fraco. Três corridas desde cedo.
+passa: Quarenta ano de praça. Conheço essa cidade toda. | Eu não corro. Quem corre chega nervoso. | Hoje tá fraco. Três corridas desde cedo. | Vou parar mais cedo hoje. A vista tá cansada. | O carro tá pedindo revisão. | Naquela esquina tinha um ponto bom.
 cumprimenta: Bão? | Opa. Vai pra onde?
 pressa: Tem passageiro me esperando, sô.
 esbarrao: Ô, trem. Machucou não, né? | Uai, passa por aqui que tem lugar.
@@ -150,7 +150,7 @@ perto_demais: Chega mais pra lá um tiquinho.
 despede: Vai com calma. | Inté.
 curta: Trem doido. | Ah, pois é.'''),
 'renata': ('Renata, produtora de eventos', 'f', 36, 'adulto', 'carioca', 'levemente rouco', 'Dois telefones. Resolve tudo andando. Chiado no S, leve.', '''
-passa: O caminhão do palco tá parado na marginal até agora. | Cara, eu tô desde ontem sem dormir direito. | Cara, eu não vejo o mar tem quarenta dias.
+passa: O caminhão do palco tá parado na marginal até agora. | Cara, eu tô desde ontem sem dormir direito. | Cara, eu não vejo o mar tem quarenta dias. | Falta confirmar o som, a luz e o banheiro. | Eu preciso comer alguma coisa agora. | Se ele não responder em dez minutos, eu ligo pra outro.
 cumprimenta: Oi, querido, tudo bom? | Fala! Tudo certo?
 pressa: Não posso, não posso, não posso. Me manda mensagem.
 esbarrao: Opa, foi mal, foi mal! | Caraca, desculpa!
@@ -168,7 +168,7 @@ perto_demais: Oi? Precisa de alguma coisa?
 despede: Beijo, tchau, tchau! | Valeu, gente boa!
 curta: Mentira, cara! | Não acredito.'''),
 'nilton': ('Nilton, músico da noite', 'm', 61, 'idoso', 'carioca', 'grave e fumado', 'Voz de quem canta em bar há quarenta anos. Malemolência, sem pressa nenhuma.', '''
-passa: Toquei até as três da manhã. Casa vazia, mas toquei. | Paulista de noite tem um som bonito. Precisa saber escutar. | Cheguei aqui em oitenta e nove. Era pra ficar um mês.
+passa: Toquei até as três da manhã. Casa vazia, mas toquei. | Paulista de noite tem um som bonito. Precisa saber escutar. | Cheguei aqui em oitenta e nove. Era pra ficar um mês. | Hoje eu toco às nove, na rua de trás. | Troquei as cordas ontem. Já tá desafinando. | Tem noite que a gente toca pra três pessoas.
 cumprimenta: Fala, meu querido. | Boa noite, boa noite. Que prazer.
 pressa: Agora não dá, meu irmão, a casa abre às nove.
 esbarrao: Opa, opa. Cuidado com o violão. | Tranquilo, rapaz. Acontece.
@@ -186,7 +186,7 @@ perto_demais: Chega mais, mas nem tanto.
 despede: Vai na boa, meu querido. | Tamo junto. Aparece lá.
 curta: Que beleza. | Aí é complicado.'''),
 'mauricio': ('Maurício, representante comercial', 'm', 44, 'adulto', 'gaúcho', 'firme e aberto', 'Fala reta, vogal bem marcada. Compara tudo com a cidade dele.', '''
-passa: Bah, esse vento encanado entre os prédio parece o de casa. | Seis visitas hoje, tchê. Fechei uma só. | Bah, tudo caro aqui. Tudo.
+passa: Bah, esse vento encanado entre os prédio parece o de casa. | Seis visitas hoje, tchê. Fechei uma só. | Bah, tudo caro aqui. Tudo. | Meu voo é às nove. Não sei se dá tempo. | Bah, esqueci o carregador no hotel. | Faz três dias que eu não falo direito com a família.
 cumprimenta: Opa, tudo bom contigo? | E aí, tchê, tudo tranquilo?
 pressa: Tô em cima da hora, me perdoa.
 esbarrao: Opa, perdão, não te vi. | Tranquilo, segue aí.
@@ -204,7 +204,7 @@ perto_demais: Tu te importa de dar um passinho pra trás?
 despede: Um abraço, te cuida. | Valeu, até mais.
 curta: Bah. | Mas que barbaridade.'''),
 'manu': ('Manu, estudante de cinema', 'f', 21, 'jovem', 'gaúcho', 'fino, soprado', 'Pensa enquanto fala. Fim de frase sobe.', '''
-passa: Eu queria filmar isso. Essa luz batendo no ônibus, sabe? | A gente grava até as seis e eu nem sei se tem luz. | Eu não comi nada desde de manhã.
+passa: Eu queria filmar isso. Essa luz batendo no ônibus, sabe? | A gente grava até as seis e eu nem sei se tem luz. | Eu não comi nada desde de manhã. | Preciso devolver o equipamento até as sete. | Minha mãe acha que eu tô comendo bem. | A bateria acabou bem na melhor hora.
 cumprimenta: Oi! Tu tá bem? | Oi. Desculpa, eu te conheço? Achei que conhecia.
 pressa: Ai, eu tô muito atrasada, a gente tá filmando ali!
 esbarrao: Ai, desculpa, desculpa, eu tava olhando pra cima. | Bah, foi sem querer.
@@ -222,7 +222,7 @@ perto_demais: Ô... tu pode dar um espacinho?
 despede: Tchau, brigada! | Até, te cuida!
 curta: Tri. | Capaz!'''),
 'socorro': ('Socorro, dona de restaurante', 'f', 49, 'adulto', 'paraense', 'cheio e risonho', 'Chia no S e usa "tu" conjugado de vez em quando. Vende até parada.', '''
-passa: Movimento bom hoje. Se continuar assim, eu contrato mais um. | O aluguel subiu de novo. Não sei como a gente aguenta. | Égua, que calor seco. Falta aquela chuva das duas.
+passa: Movimento bom hoje. Se continuar assim, eu contrato mais um. | O aluguel subiu de novo. Não sei como a gente aguenta. | Égua, que calor seco. Falta aquela chuva das duas. | Amanhã chega o peixe. Tomara que chegue cedo. | A moça da cozinha faltou de novo. | Hoje eu fecho às onze, se Deus quiser.
 cumprimenta: Oi, mano! Já comeste? | Boa tarde, meu bem, vamos chegando.
 pressa: Maninho, meu fornecedor tá na porta, com licença.
 esbarrao: Égua! Quase vai tudo pro chão. | Tá tudo bem, mano, tá tudo bem.
@@ -240,7 +240,7 @@ perto_demais: Oi? Tá esperando alguém?
 despede: Volta, viu? Eu guardo um prato pra ti. | Tchau, mano, vai com Deus.
 curta: Égua. | É mesmo, é?'''),
 'iago': ('Iago, programador', 'm', 27, 'jovem', 'amazonense', 'médio, tranquilo', 'Frase limpa, voz baixa. Sente falta de rio.', '''
-passa: Metade do salário vai no aluguel. Metade. | Fiquei doze horas na frente do computador hoje. | É estranho não ouvir bicho nenhum de noite.
+passa: Metade do salário vai no aluguel. Metade. | Fiquei doze horas na frente do computador hoje. | É estranho não ouvir bicho nenhum de noite. | Tô devendo uma ligação pra minha vó. | Meu ombro tá travado de tanto ficar sentado. | Aqui escurece cedo demais.
 cumprimenta: Opa, tudo bem? | E aí, mano, de boa?
 pressa: Foi mal, tenho uma reunião agora. Outra.
 esbarrao: Desculpa aí, tava no mundo da lua. | De boa, de boa.
@@ -258,7 +258,7 @@ perto_demais: Opa. Tudo certo?
 despede: Falou, mano. | Até mais, valeu.
 curta: Tenso. | Pior que é.'''),
 'ruben': ('Rubén, dono de confecção', 'm', 43, 'adulto', 'boliviano, falando português', 'suave e baixo', 'Português fluente, vogal curta, voz mansa. Fala de negócio com segurança. Nada de portunhol de piada.', '''
-passa: Dezoito funcionários, e a entrega é amanhã cedo. | Vinte anos que eu estou aqui. Meus filhos nasceram aqui. | O tecido subiu de novo. Assim fica difícil.
+passa: Dezoito funcionários, e a entrega é amanhã cedo. | Vinte anos que eu estou aqui. Meus filhos nasceram aqui. | O tecido subiu de novo. Assim fica difícil. | Uma máquina quebrou bem hoje. | Preciso pagar a turma até sexta. | Meu filho quer estudar engenharia.
 cumprimenta: Bom dia, tudo bem com o senhor? | Oi, boa tarde.
 pressa: Desculpe, a entrega é hoje ao meio-dia.
 esbarrao: Ai, perdão. | Não foi nada, pode passar.
@@ -276,7 +276,7 @@ perto_demais: Com licença, por favor.
 despede: Até logo, boa semana. | Obrigado, tchau.
 curta: Ai, não. | Está certo.'''),
 'jean': ('Jean, professor de francês', 'm', 39, 'adulto', 'haitiano, falando português', 'grave e redondo', 'Português correto, ritmo próprio, sílaba forte no fim. Elegante e bem-humorado.', '''
-passa: Dei aula desde as sete. Ainda tenho uma turma à noite. | Minha irmã chega na semana que vem. Quatro anos sem ver ela. | Esta avenida, domingo de manhã, é a minha preferida no mundo.
+passa: Dei aula desde as sete. Ainda tenho uma turma à noite. | Minha irmã chega na semana que vem. Quatro anos sem ver ela. | Esta avenida, domingo de manhã, é a minha preferida no mundo. | O frio daqui entra no osso. | Preciso corrigir as redações ainda hoje. | Um aluno meu conseguiu a bolsa. Que alegria.
 cumprimenta: Bom dia! Como vai? | Boa noite, meu amigo.
 pressa: Perdão, minha aula começa agora mesmo.
 esbarrao: Opa, me desculpe. | Está tudo bem, não se preocupe.
@@ -294,7 +294,7 @@ perto_demais: Pois não, posso ajudar?
 despede: Até a próxima. Fique bem. | Tchau, bom trabalho!
 curta: Ah, bom. | Que coisa.'''),
 'sunhee': ('Dona Sun-hee, dona de armarinho', 'f', 66, 'idoso', 'coreano, falando português', 'fino e seco', 'Quarenta anos de Bom Retiro. Frase curta e completa, humor fino. Nada de trocar letra.', '''
-passa: Quarenta anos com a mesma loja. Na mesma rua. | Minha neta entrou na faculdade. Medicina. | O médico mandou caminhar. Então eu caminho.
+passa: Quarenta anos com a mesma loja. Na mesma rua. | Minha neta entrou na faculdade. Medicina. | O médico mandou caminhar. Então eu caminho. | A rua era mais calma antes. | Vou fechar mais cedo. Vai chover. | Meu joelho dói quando esfria.
 cumprimenta: Bom dia. Tudo bem? | Oi. E a família, está boa?
 pressa: Depois, depois. A loja está sozinha.
 esbarrao: Olha pra frente, menino. | Tudo bem. Não quebrou.
@@ -312,7 +312,7 @@ perto_demais: Vai comprar?
 despede: Vai com cuidado. | Tchau. Come fruta.
 curta: Hum. | Eu avisei.'''),
 'emeka': ('Emeka, comerciante de tecidos', 'm', 35, 'adulto', 'nigeriano, falando português', 'grave e vibrante', 'Fluente, ritmo firme, ri com a voz. Vende bem e fala de família.', '''
-passa: Meu filho nasceu aqui. Vai fazer cinco anos. | Hoje vendi bem. Tecido de festa, muito tecido de festa. | Eu abro às oito e fecho às oito. De segunda a sábado.
+passa: Meu filho nasceu aqui. Vai fazer cinco anos. | Hoje vendi bem. Tecido de festa, muito tecido de festa. | Eu abro às oito e fecho às oito. De segunda a sábado. | O aluguel da loja sobe em janeiro. | Preciso buscar meu filho às cinco. | Hoje faltou troco o dia inteiro.
 cumprimenta: Meu amigo! Como está? | Bom dia, bom dia, tudo bem?
 pressa: Irmão, o cliente está na loja, depois a gente fala.
 esbarrao: Opa, desculpa, chefe. | Sem problema, sem problema.
@@ -330,7 +330,7 @@ perto_demais: Posso ajudar, meu amigo?
 despede: Vai com Deus, meu irmão. | Tchau, volta sempre!
 curta: É a vida. | Não me diga!'''),
 'yuli': ('Yuli, garçonete e dentista', 'f', 29, 'jovem', 'venezuelano, falando português', 'claro, veloz', 'Fala rápido, troca pouca coisa. Estuda para validar o diploma.', '''
-passa: Eu sou dentista. Aqui, por enquanto, eu sirvo mesa. | A prova é em março. Eu estudo no ônibus. | Dois turnos hoje. Estou morta.
+passa: Eu sou dentista. Aqui, por enquanto, eu sirvo mesa. | A prova é em março. Eu estudo no ônibus. | Dois turnos hoje. Estou morta. | Faltam só duas matérias pra revisar. | Meu irmão chegou bem. Graças a Deus. | Hoje um cliente me agradeceu em espanhol.
 cumprimenta: Oi, tudo bem? | Boa noite, seja bem-vindo!
 pressa: Ai, desculpa, meu turno começa agora!
 esbarrao: Ai, perdão, perdão! | Não, tranquilo, estou bem.
@@ -348,7 +348,7 @@ perto_demais: Oi, desculpa, pode me dar espaço?
 despede: Tchau, boa semana! | Obrigada, viu? Até!
 curta: Ai, que bom! | Imagina.'''),
 'tiao': ('Tião, catador', 'm', 55, 'adulto', 'paulistano, morador de rua', 'rouco, baixo', 'Gente comum, com trabalho e opinião. Fala com calma e educação. Nunca pede com humilhação, nunca vira piada.', '''
-passa: Baixaram o preço do papelão de novo. | De manhã cedo essa avenida é minha. Limpinha. | Hoje fez frio de madrugada. Muito frio.
+passa: Baixaram o preço do papelão de novo. | De manhã cedo essa avenida é minha. Limpinha. | Hoje fez frio de madrugada. Muito frio. | Vou subir a rua antes que o sol esquente. | Tem um prédio ali que separa tudo direitinho. | Consertei a roda com arame. Tá aguentando.
 cumprimenta: Bom dia, campeão. | Opa. Tudo em paz?
 pressa: Tenho que chegar antes do caminhão, com licença.
 esbarrao: Desculpa, a carroça puxa pra esquerda. | Tranquilo, passa aí.
@@ -365,7 +365,7 @@ perto_demais: Tá precisando de alguma coisa, amigo?
 despede: Vai com Deus. Bom serviço. | Até amanhã, se Deus quiser.
 curta: Obrigado, viu? | Tamo aí.'''),
 'solange': ('Solange, motorista de ônibus', 'f', 46, 'adulto', 'paulistano, zona sul', 'grave e forte', 'Voz que atravessa o ônibus inteiro. Seca, justa, engraçada sem querer.', '''
-passa: Seis viagens hoje. Minhas costas tão acabadas. | Tem sempre um parado na faixa. Sempre. | Meu descanso é de quinze minutos. Mal dá pro café.
+passa: Seis viagens hoje. Minhas costas tão acabadas. | Tem sempre um parado na faixa. Sempre. | Meu descanso é de quinze minutos. Mal dá pro café. | Se não chover, eu chego no horário. | Trocaram minha linha sem perguntar. | Hoje eu quero só um banho e a minha cama.
 cumprimenta: Boa tarde. Sobe. | E aí, minha gente.
 pressa: Tô rendendo o carro, dá licença.
 esbarrao: Ô, atenção! | Tá bom, tá bom, segue.
@@ -383,7 +383,7 @@ perto_demais: Atrás da faixa amarela, por favor.
 despede: Vai com Deus. Cuidado o degrau. | Valeu, até amanhã.
 curta: Ponto! | Vai descer?'''),
 'helena': ('Helena, executiva', 'f', 54, 'adulto', 'paulistano, zona oeste', 'grave, controlado', 'Nunca levanta a voz até levantar. Pausa como arma.', '''
-passa: Saí da reunião agora. Quatro horas sem parar. | Preciso resolver isso ainda hoje. | Eu ainda não almocei. São quatro da tarde.
+passa: Saí da reunião agora. Quatro horas sem parar. | Preciso resolver isso ainda hoje. | Eu ainda não almocei. São quatro da tarde. | Preciso remarcar o médico. De novo. | Meu motorista está preso no túnel. | Amanhã eu viajo cedo. Ainda não fiz a mala.
 cumprimenta: Boa tarde. | Olá. Tudo bem?
 pressa: Não, obrigada. Agora não.
 esbarrao: Desculpe. Foi minha culpa. | Tudo bem.
@@ -401,7 +401,7 @@ perto_demais: Um pouco de distância, por favor.
 despede: Boa noite. | Obrigada. Até logo.
 curta: Interessante. | Inacreditável.'''),
 'caue': ('Cauê, skatista', 'm', 19, 'jovem', 'paulistano, zona norte', 'jovem, meio rouco', 'Voz que mudou faz pouco. Ri no meio da frase.', '''
-passa: O segurança tirou a gente de lá de novo. | Meu tênis já era, mano. Olha isso. | Mano, viu o corrimão novo ali? Dá pra andar, hein.
+passa: O segurança tirou a gente de lá de novo. | Meu tênis já era, mano. Olha isso. | Mano, viu o corrimão novo ali? Dá pra andar, hein. | Tô sem crédito, mano. | Tenho prova amanhã e nem abri o caderno. | Se der tempo eu passo na pista antes.
 cumprimenta: E aí! Firmão? | Opa, salve.
 pressa: Tô indo, tô indo, tão me esperando na praça!
 esbarrao: Foi mal, foi mal, foi mal! | Ops! Segura o skate aí!
@@ -419,7 +419,7 @@ perto_demais: Qual foi? Tá me encarando por quê?
 despede: Falou, valeu! | É nóis, até.
 curta: Caraca. | Que isso, mano.'''),
 'dirceu': ('Dirceu, vigia noturno', 'm', 51, 'adulto', 'interior do Paraná', 'muito grave, sonolento', 'E bem fechado no fim da palavra ("leitê quentê"), leve. Fala como quem não quer acordar ninguém.', '''
-passa: Das onze às sete. Vejo a cidade dormir e acordar. | Café na garrafa, rádio baixinho e pronto. É isso. | De noite dá pra ouvir tudo. Até passo na outra calçada.
+passa: Das onze às sete. Vejo a cidade dormir e acordar. | Café na garrafa, rádio baixinho e pronto. É isso. | De noite dá pra ouvir tudo. Até passo na outra calçada. | O portão de trás tá com a trava ruim. | Falta uma hora pra trocar o turno. | Hoje a rua tá mais parada.
 cumprimenta: Boa noite, viu? | Opa. Tá perdido?
 pressa: Tenho que bater o ponto lá do outro lado.
 esbarrao: Opa. Desculpe. | Nada, nada. Tá escuro mesmo.
@@ -436,7 +436,7 @@ perto_demais: Por aqui não, amigo. É área fechada.
 despede: Vai pela luz, hein. | Até.
 curta: Hum-hum. | Tá certo.'''),
 'cleide': ('Cleide, vendedora ambulante', 'f', 34, 'adulto', 'maranhense', 'rouco de tanto chamar', 'Pregão ritmado, inventado por ela. Muda de tom quando conversa.', '''
-passa: Com esse calor a água acabou antes do meio-dia. | Meu filho passou na escola técnica. Graças a Deus. | O fiscal tá ali na esquina. Ai, meu Deus.
+passa: Com esse calor a água acabou antes do meio-dia. | Meu filho passou na escola técnica. Graças a Deus. | O fiscal tá ali na esquina. Ai, meu Deus. | Preciso repor a água amanhã cedo. | Tá todo mundo passando sem parar hoje. | Meu menino me ajuda no sábado.
 vende: Olha a água! Água geladinha! Três reais, a pequena! | Pano de prato, pano de prato, três por dez! | Tem capa, tem touca, tem guarda-chuva! Olha a chuva! | Carregador, fone, película! Coloco na hora! | Bala de coco feita hoje! Prova uma, meu bem! | Pode olhar, olhar não paga! | Leva dois que eu faço um precinho.
 cumprimenta: Oi, meu bem! Vai uma água? | Bom dia, freguês!
 pressa: Peraí, meu bem, tô dando troco!
@@ -455,7 +455,7 @@ perto_demais: Escolhe com calma, meu bem.
 despede: Volte sempre! | Vá com Deus, meu bem.
 curta: Hem-hem. | Obrigada, viu?'''),
 'wesley': ('Wesley, motorista de aplicativo', 'm', 33, 'adulto', 'goiano', 'médio, cantado', 'Puxa assunto por ofício. R do interior de Goiás, leve.', '''
-passa: Doze horas rodando. E ainda falta pra fechar o dia. | A gasolina come quase tudo que eu faço. | Já levei passageiro pro hospital, já levei pra festa. Hoje foi hospital.
+passa: Doze horas rodando. E ainda falta pra fechar o dia. | A gasolina come quase tudo que eu faço. | Já levei passageiro pro hospital, já levei pra festa. Hoje foi hospital. | Preciso calibrar o pneu antes de voltar. | Hoje eu paro às dez, sem falta. | O último passageiro foi lá pra Guarulhos.
 cumprimenta: Bom dia! É a Patrícia? Não? Desculpa. | Opa, bão demais?
 pressa: Tem corrida tocando aqui, uai.
 esbarrao: Opa, foi mal, chefe. | Nada, sô, tranquilo.

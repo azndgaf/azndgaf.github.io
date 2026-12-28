@@ -1292,6 +1292,686 @@
     "Sou eu que faço."
    ],
    "fila": 4
+  },
+  {
+   "id": "conv_76",
+   "onde": "rua",
+   "a": "ana",
+   "b": "cleide",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Vendeu bem hoje?",
+    "De manhã sim, depois parou.",
+    "Aqui na loja também.",
+    "Sexta melhora."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_77",
+   "onde": "rua",
+   "a": "edvan",
+   "b": "severino",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "A obra lá termina quando?",
+    "Falaram março. Eu acho que maio.",
+    "O pessoal do prédio tá reclamando do barulho.",
+    "Eu sei. Oito horas a gente para."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_78",
+   "onde": "rua",
+   "a": "lourdes",
+   "b": "helena",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Seu filho passou de ano?",
+    "Passou, mas ficou em matemática.",
+    "Precisando de aula, me fala.",
+    "Vou falar com ele, obrigada."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_79",
+   "onde": "rua",
+   "a": "jussara",
+   "b": "yuli",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Você tá estudando ainda?",
+    "Todo dia, depois do trabalho.",
+    "Quando é a prova?",
+    "Em março. Falta pouco."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_80",
+   "onde": "rua",
+   "a": "mauricio",
+   "b": "iago",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Tu é daqui mesmo?",
+    "Não, vim faz um ano.",
+    "E tá gostando?",
+    "Tô me acostumando."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_81",
+   "onde": "rua",
+   "a": "zefa",
+   "b": "osvaldo",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "O senhor melhorou da perna?",
+    "Melhorei um pouco.",
+    "Tá tomando o remédio direito?",
+    "Tomando eu tô. Direito, não sei."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_82",
+   "onde": "rua",
+   "a": "renata",
+   "b": "caue",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Você consegue ajudar na montagem sábado?",
+    "Consigo. Que horas?",
+    "Sete da manhã.",
+    "Beleza, eu vou direto."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_83",
+   "onde": "rua",
+   "a": "emeka",
+   "b": "ruben",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Chegou o algodão que você pediu.",
+    "Quantos rolos?",
+    "Doze. Posso separar?",
+    "Separa, eu passo à tarde."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_84",
+   "onde": "rua",
+   "a": "socorro",
+   "b": "wesley",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Tu ainda faz entrega de noite?",
+    "Faço, até meia-noite.",
+    "Então me passa teu número.",
+    "Passo agora, anota aí."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_85",
+   "onde": "rua",
+   "a": "dirceu",
+   "b": "tiao",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Fez frio essa noite.",
+    "Fez. O pessoal da igreja trouxe cobertor.",
+    "Se precisar de café, eu tenho.",
+    "Aceito, sim. Obrigado."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_86",
+   "onde": "rua",
+   "a": "clt",
+   "b": "jussara",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Você sabe se o posto abre amanhã?",
+    "Abre, mas só até meio-dia.",
+    "Preciso levar o documento?",
+    "Leva, e a carteirinha também."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_87",
+   "onde": "rua",
+   "a": "escritorio",
+   "b": "helena",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "A senhora viu o meu e-mail?",
+    "Vi. Está bom, só mude a última página.",
+    "Mudo hoje ainda.",
+    "Pode ser amanhã cedo."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_88",
+   "onde": "rua",
+   "a": "quebrada",
+   "b": "ana",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Tá precisando de gente na sua loja?",
+    "Acho que sim, pro fim de ano.",
+    "Posso levar o currículo?",
+    "Leva comigo, eu entrego pra ela."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_89",
+   "onde": "rua",
+   "a": "mooca",
+   "b": "geraldo",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Você ainda faz ponto na praça?",
+    "Faço, desde cedo.",
+    "Vou precisar de uma corrida na quinta.",
+    "Me liga na véspera."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_90",
+   "onde": "rua",
+   "a": "augusta",
+   "b": "manu",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Você que tava filmando ontem?",
+    "Era eu, sim.",
+    "Ficou bom?",
+    "Não vi ainda, tenho medo de ver."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_91",
+   "onde": "ponto",
+   "a": "solange",
+   "b": "clt",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Você tá esperando o de Santo Amaro?",
+    "Tô. A senhora sabe se vem?",
+    "Vem, mas desviou por causa da obra.",
+    "Então eu ando até o outro ponto."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_92",
+   "onde": "ponto",
+   "a": "lourdes",
+   "b": "quebrada",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Moço, me ajuda a ver o número daquele ali?",
+    "É o que vai pro Ipiranga.",
+    "Então não é o meu.",
+    "O próximo já aparece, tá ali atrás."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_93",
+   "onde": "ponto",
+   "a": "caue",
+   "b": "augusta",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Esse ônibus aceita levar o skate?",
+    "Aceita, se segurar na mão.",
+    "Valeu.",
+    "Só não fica na porta."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_94",
+   "onde": "ponto",
+   "a": "wesley",
+   "b": "ana",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Seu carro quebrou?",
+    "Tá na oficina até sexta.",
+    "E como faz pra trabalhar?",
+    "Hoje eu fui de ônibus mesmo."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_95",
+   "onde": "ponto",
+   "a": "dona",
+   "b": "zefa",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "A senhora também vai pro Brás?",
+    "Vou, fazer compra.",
+    "Então a gente desce junto.",
+    "Que bom, eu não gosto de ir só."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_96",
+   "onde": "ponto",
+   "a": "geraldo",
+   "b": "severino",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Tem jeito de ir sem trocar de ônibus?",
+    "Desse ponto, não.",
+    "E do outro lado?",
+    "Do outro lado tem um direto."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_97",
+   "onde": "ponto",
+   "a": "escritorio",
+   "b": "iago",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Tá funcionando a internet aí?",
+    "Tá lenta.",
+    "A minha nem abre o mapa.",
+    "Usa a minha, eu ligo aqui."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_98",
+   "onde": "sinal",
+   "a": "ana",
+   "b": "caue",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Cuidado que ali vem virando.",
+    "Eu vi.",
+    "Eles não olham.",
+    "Não olham mesmo."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_99",
+   "onde": "sinal",
+   "a": "osvaldo",
+   "b": "jussara",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Moça, me dá o braço pra atravessar?",
+    "Claro. Vamos com calma.",
+    "O tempo aqui é curto.",
+    "Eu seguro o trânsito, fica tranquilo."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_100",
+   "onde": "sinal",
+   "a": "wesley",
+   "b": "emeka",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Esse cruzamento é complicado.",
+    "Todo dia tem batida aqui.",
+    "Ontem teve?",
+    "Teve, de moto."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_101",
+   "onde": "sinal",
+   "a": "lourdes",
+   "b": "sunhee",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Está muito pesada essa bolsa?",
+    "Um pouco.",
+    "Deixa eu levar uma.",
+    "Obrigada. Só até o outro lado."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_102",
+   "onde": "camelo",
+   "a": "cleide",
+   "b": "escritorio",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Vai levar o carregador?",
+    "Vou. Ele é rápido?",
+    "É desse mais grosso aqui.",
+    "Então quero esse."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_103",
+   "onde": "camelo",
+   "a": "cleide",
+   "b": "jean",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Capa de chuva, moço?",
+    "Quanto custa?",
+    "Dez. Serve por cima da mochila.",
+    "Perfeito, vou levar."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_104",
+   "onde": "camelo",
+   "a": "cleide",
+   "b": "mauricio",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Boa tarde, meu bem. Pilha, isqueiro?",
+    "Pilha pequena, tu tem?",
+    "Tenho, cartela com quatro.",
+    "Me dá duas."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_105",
+   "onde": "camelo",
+   "a": "cleide",
+   "b": "zefa",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Essa toalha é boa, minha senhora.",
+    "Solta tinta?",
+    "Solta não. A primeira vez lava separada.",
+    "Então me dê a azul."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_106",
+   "onde": "museu",
+   "a": "geraldo",
+   "b": "ana",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Moça, onde é que entra no museu?",
+    "Ali embaixo, perto da escada.",
+    "Precisa comprar antes?",
+    "Acho que dá pra comprar na hora."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_107",
+   "onde": "museu",
+   "a": "socorro",
+   "b": "escritorio",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Mano, tem lugar pra guardar mala lá?",
+    "No museu tem um guarda-volumes.",
+    "É pago?",
+    "Não que eu saiba."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_108",
+   "onde": "museu",
+   "a": "severino",
+   "b": "clt",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "A senhora sabe se idoso paga?",
+    "Meia, eu acho.",
+    "Tá certo. Vou perguntar lá.",
+    "Leva a identidade."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_109",
+   "onde": "comida",
+   "a": "ana",
+   "b": "caue",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Tem lugar aberto a essa hora?",
+    "A lanchonete da esquina fica até tarde.",
+    "Tá cheia?",
+    "Agora não."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_110",
+   "onde": "comida",
+   "a": "helena",
+   "b": "nilton",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Você prefere sentar dentro ou fora?",
+    "Fora, se não chover.",
+    "Vai chover.",
+    "Então dentro."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_111",
+   "onde": "comida",
+   "a": "edvan",
+   "b": "iago",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Tu come baião?",
+    "Como, claro.",
+    "Tem um lugar aqui perto que faz direito.",
+    "Bora, tô sem almoço."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_112",
+   "onde": "comida",
+   "a": "renata",
+   "b": "mauricio",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Você come churrasco todo dia?",
+    "Todo dia não. Quase.",
+    "Hoje eu queria um peixe.",
+    "Pode ser, eu topo."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_113",
+   "onde": "comida",
+   "a": "lourdes",
+   "b": "geraldo",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Vamos tomar um café?",
+    "Vamos. Com pão de queijo.",
+    "Aqui não é igual ao de lá.",
+    "Não é, mas mata a vontade."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_114",
+   "onde": "comida",
+   "a": "emeka",
+   "b": "yuli",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Você já provou a comida da minha terra?",
+    "Ainda não. É muito apimentada?",
+    "Um pouco. Eu peço sem.",
+    "Pode pedir com, eu aguento."
+   ],
+   "fila": 6
+  },
+  {
+   "id": "conv_115",
+   "onde": "comida",
+   "a": "solange",
+   "b": "edvan",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Tem quanto tempo de almoço?",
+    "Quarenta minutos.",
+    "Dá pra ir no prato feito.",
+    "Dá, se não tiver fila."
+   ],
+   "fila": 6
   }
  ],
  "soltas": [

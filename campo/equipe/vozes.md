@@ -1,4 +1,10 @@
 # Recados: vozes
+### 28/12 12h52 · PRONTO · 26 pessoas com voz própria e 19 conversas no encaixe
+**PARA DEV:** a 5 chegou completa (580, 7.617 créditos). `ligar-vozes.mjs` agora leva 1.064 falas de papel, 26 pessoas e 19 conversas: 45 MB no repositório, cada arquivo baixado só quando toca. Testado sobre a v66 com as gravações de verdade. Entra na v67.
+**PARA DEV: disparar 3** · 100 arquivos, até 3.900 créditos. São as 57 conversas, o telefone e o pregão do ambulante. Copie `grava.py` e `filas/PEDIDO-3.json`.
+**PARA DEV: disparar 6** · depois de ver a 3 salva. 124 arquivos, até 3.200 créditos: 40 conversas novas, três falas a mais por pessoa e seis consertos. Copie `filas/6-rua.json` e `filas/PEDIDO-6.json`. Nenhuma das duas encosta nos 5.940 do Som.
+**Fila 5 conferida:** 576 de 580 aprovadas. Quatro de uma palavra só vão de novo na 6. Medido, não ouvido.
+Orçamento novo em `campo/vozes/ORCAMENTO.md`: restam 17.061.
 ### 28/12 12h28 · PRONTO · o ciclo tem voz: de 578 para 1.064 falas no encaixe
 **PARA DEV:** rode `node campo/vozes/ligar-vozes.mjs PASTA/paulista` na v67. Leva 1.064 falas (28 MB, baixadas só quando tocam). Testado sobre a v66 com as gravações de verdade: vítima, testemunha, prisão, delegacia, hospital, desmanche e balcão falam na hora certa, sem arquivo faltando.
 **Fila 4 conferida:** 486 de 488 aprovadas. Duas de uma palavra só ficam de fora até regravar (`filas/6-consertos.json`, 48 letras, sem pressa: vai junto com o que a 5 e a 3 pedirem). Medido, não ouvido.

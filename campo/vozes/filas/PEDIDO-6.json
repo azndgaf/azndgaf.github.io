@@ -1,0 +1,9 @@
+{
+ "rodada": 16,
+ "modo": "grava",
+ "fila": "filas/6-rua.json",
+ "confirmar": "sim",
+ "teto": 3566,
+ "reserva": 7500,
+ "juntos": 3
+}

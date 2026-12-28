@@ -85,6 +85,49 @@ rua tiao.m dirceu.m: Posso deixar a carroça aqui essa noite? / Pode. Encosta do
 comida jean.m yuli.f: Você já jantou? / Não, saí do trabalho agora. / Tem um lugar simples aqui perto. / Vamos. Estou com muita fome.
 comida osvaldo.m zefa.f: A senhora sabe onde tem comida caseira? / Sei. Na rua de baixo, tem bandeirinha na porta. / É bom lá? / Sou eu que faço.
 '''
+# terceira leva (fila 6): mais gente, para a mesma conversa demorar a voltar
+N2 = '''
+rua ana.f cleide.f: Vendeu bem hoje? / De manhã sim, depois parou. / Aqui na loja também. / Sexta melhora.
+rua edvan.m severino.m: A obra lá termina quando? / Falaram março. Eu acho que maio. / O pessoal do prédio tá reclamando do barulho. / Eu sei. Oito horas a gente para.
+rua lourdes.f helena.f: Seu filho passou de ano? / Passou, mas ficou em matemática. / Precisando de aula, me fala. / Vou falar com ele, obrigada.
+rua jussara.f yuli.f: Você tá estudando ainda? / Todo dia, depois do trabalho. / Quando é a prova? / Em março. Falta pouco.
+rua mauricio.m iago.m: Tu é daqui mesmo? / Não, vim faz um ano. / E tá gostando? / Tô me acostumando.
+rua zefa.f osvaldo.m: O senhor melhorou da perna? / Melhorei um pouco. / Tá tomando o remédio direito? / Tomando eu tô. Direito, não sei.
+rua renata.f caue.m: Você consegue ajudar na montagem sábado? / Consigo. Que horas? / Sete da manhã. / Beleza, eu vou direto.
+rua emeka.m ruben.m: Chegou o algodão que você pediu. / Quantos rolos? / Doze. Posso separar? / Separa, eu passo à tarde.
+rua socorro.f wesley.m: Tu ainda faz entrega de noite? / Faço, até meia-noite. / Então me passa teu número. / Passo agora, anota aí.
+rua dirceu.m tiao.m: Fez frio essa noite. / Fez. O pessoal da igreja trouxe cobertor. / Se precisar de café, eu tenho. / Aceito, sim. Obrigado.
+rua clt.f jussara.f: Você sabe se o posto abre amanhã? / Abre, mas só até meio-dia. / Preciso levar o documento? / Leva, e a carteirinha também.
+rua escritorio.m helena.f: A senhora viu o meu e-mail? / Vi. Está bom, só mude a última página. / Mudo hoje ainda. / Pode ser amanhã cedo.
+rua quebrada.f ana.f: Tá precisando de gente na sua loja? / Acho que sim, pro fim de ano. / Posso levar o currículo? / Leva comigo, eu entrego pra ela.
+rua mooca.m geraldo.m: Você ainda faz ponto na praça? / Faço, desde cedo. / Vou precisar de uma corrida na quinta. / Me liga na véspera.
+rua augusta.m manu.f: Você que tava filmando ontem? / Era eu, sim. / Ficou bom? / Não vi ainda, tenho medo de ver.
+ponto solange.f clt.m: Você tá esperando o de Santo Amaro? / Tô. A senhora sabe se vem? / Vem, mas desviou por causa da obra. / Então eu ando até o outro ponto.
+ponto lourdes.f quebrada.m: Moço, me ajuda a ver o número daquele ali? / É o que vai pro Ipiranga. / Então não é o meu. / O próximo já aparece, tá ali atrás.
+ponto caue.m augusta.f: Esse ônibus aceita levar o skate? / Aceita, se segurar na mão. / Valeu. / Só não fica na porta.
+ponto wesley.m ana.f: Seu carro quebrou? / Tá na oficina até sexta. / E como faz pra trabalhar? / Hoje eu fui de ônibus mesmo.
+ponto dona.f zefa.f: A senhora também vai pro Brás? / Vou, fazer compra. / Então a gente desce junto. / Que bom, eu não gosto de ir só.
+ponto geraldo.m severino.m: Tem jeito de ir sem trocar de ônibus? / Desse ponto, não. / E do outro lado? / Do outro lado tem um direto.
+ponto escritorio.f iago.m: Tá funcionando a internet aí? / Tá lenta. / A minha nem abre o mapa. / Usa a minha, eu ligo aqui.
+sinal ana.f caue.m: Cuidado que ali vem virando. / Eu vi. / Eles não olham. / Não olham mesmo.
+sinal osvaldo.m jussara.f: Moça, me dá o braço pra atravessar? / Claro. Vamos com calma. / O tempo aqui é curto. / Eu seguro o trânsito, fica tranquilo.
+sinal wesley.m emeka.m: Esse cruzamento é complicado. / Todo dia tem batida aqui. / Ontem teve? / Teve, de moto.
+sinal lourdes.f sunhee.f: Está muito pesada essa bolsa? / Um pouco. / Deixa eu levar uma. / Obrigada. Só até o outro lado.
+camelo cleide.f escritorio.f: Vai levar o carregador? / Vou. Ele é rápido? / É desse mais grosso aqui. / Então quero esse.
+camelo cleide.f jean.m: Capa de chuva, moço? / Quanto custa? / Dez. Serve por cima da mochila. / Perfeito, vou levar.
+camelo cleide.f mauricio.m: Boa tarde, meu bem. Pilha, isqueiro? / Pilha pequena, tu tem? / Tenho, cartela com quatro. / Me dá duas.
+camelo cleide.f zefa.f: Essa toalha é boa, minha senhora. / Solta tinta? / Solta não. A primeira vez lava separada. / Então me dê a azul.
+museu geraldo.m ana.f: Moça, onde é que entra no museu? / Ali embaixo, perto da escada. / Precisa comprar antes? / Acho que dá pra comprar na hora.
+museu socorro.f escritorio.m: Mano, tem lugar pra guardar mala lá? / No museu tem um guarda-volumes. / É pago? / Não que eu saiba.
+museu severino.m clt.f: A senhora sabe se idoso paga? / Meia, eu acho. / Tá certo. Vou perguntar lá. / Leva a identidade.
+comida ana.f caue.m: Tem lugar aberto a essa hora? / A lanchonete da esquina fica até tarde. / Tá cheia? / Agora não.
+comida helena.f nilton.m: Você prefere sentar dentro ou fora? / Fora, se não chover. / Vai chover. / Então dentro.
+comida edvan.m iago.m: Tu come baião? / Como, claro. / Tem um lugar aqui perto que faz direito. / Bora, tô sem almoço.
+comida renata.f mauricio.m: Você come churrasco todo dia? / Todo dia não. Quase. / Hoje eu queria um peixe. / Pode ser, eu topo.
+comida lourdes.f geraldo.m: Vamos tomar um café? / Vamos. Com pão de queijo. / Aqui não é igual ao de lá. / Não é, mas mata a vontade.
+comida emeka.m yuli.f: Você já provou a comida da minha terra? / Ainda não. É muito apimentada? / Um pouco. Eu peço sem. / Pode pedir com, eu aguento.
+comida solange.f edvan.m: Tem quanto tempo de almoço? / Quarenta minutos. / Dá pra ir no prato feito. / Dá, se não tiver fila.
+'''
 # um lado so, com pausa; entram nas situacoes telefone e vende dos jeitos que o jogo ja tem
 T = '''
 corre telefone mf: Tô com o pedido aqui na portaria... qual o bloco?... Tá, tô subindo.
@@ -115,7 +158,7 @@ TEM = {'quebrada': 'mf', 'raul': 'm', 'clt': 'mf', 'escritorio': 'mf', 'boteco':
 
 def monta():
     A = os.path.dirname(os.path.abspath(__file__)); G = json.load(open(os.path.join(A, 'falas-gente.json'), encoding='utf-8'))['jeitos']; R = []; k = 0
-    for bloco, fila in ((C, 3), (N, 4)):
+    for bloco, fila in ((C, 3), (N, 4), (N2, 6)):
         for l in bloco.strip().split('\n'):
             cab, txt = l.split(': ', 1); onde, a, b = cab.split(); fs = txt.split(' / ')
 
@@ -124,6 +167,8 @@ def monta():
             assert len(fs) in (4, 3, 5, 6) and q[0] != q[1], l
             R.append({'id': f'conv_{k:02d}', 'onde': onde, 'a': q[0][0], 'b': q[1][0], 'sexos': [q[0][1], q[1][1]], 'falas': fs, 'fila': fila}); k += 1
     T1 = [dict(zip(('jeito', 'sit', 'sexos'), l.split(': ', 1)[0].split()), t=l.split(': ', 1)[1]) for l in T.strip().split('\n')]
+    pos = {(q['jeito'], q['sit'], q['linhas'][0][1]): q['n'] for q in json.load(open(os.path.join(A, 'filas', '3-conversas.json'), encoding='utf-8')) if q['ev'] == 'solta'}
+    for t in T1: t['k'] = pos[t['jeito'], t['sit'], t['t']]      # a posicao na lista do jogo foi fixada quando a fila 3 saiu
     return R, T1
 
 
