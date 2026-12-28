@@ -169,5 +169,43 @@
   "troca": 0.05,
   "baixo": 0.7,
   "respira": 0.02
+ },
+ "48x": {
+  "_": "Cupê alemão de seis cilindros, tração traseira: firme, neutro, direção pesada e direta. Curso maior que o de fábrica para não bater no batente na guia.",
+  "hz": [
+   1.38,
+   1.52
+  ],
+  "am": 0.38,
+  "rola": 4.0,
+  "cg": 0.35,
+  "frente": 0.51,
+  "sub": 1.0,
+  "vira": 38,
+  "lento": 0.55,
+  "curso": 0.185,
+  "barraF": 0.6,
+  "troca": 0.26,
+  "baixo": 0.7,
+  "respira": 0.02
+ },
+ "cidadao": {
+  "_": "Sedã médio de 2 litros e CVT: assentado, plano, bico obediente. Aspirado, acorda no alto.",
+  "hz": [
+   1.26,
+   1.44
+  ],
+  "am": 0.37,
+  "rola": 4.8,
+  "cg": 0.355,
+  "frente": 0.61,
+  "sub": 2.1,
+  "vira": 37,
+  "lento": 0.52,
+  "curso": 0.185,
+  "barraF": 0.66,
+  "troca": 0.1,
+  "baixo": 0.5,
+  "respira": 0.03
  }
 }

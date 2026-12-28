@@ -331,9 +331,27 @@
   "cru": 10.15
  },
  "cidadao": {
-  "rend": 0.694,
-  "ar": 1.02,
-  "cru": 8.35
+  "jeito": {
+   "hz": [
+    1.26,
+    1.44
+   ],
+   "am": 0.37,
+   "rola": 4.8,
+   "cg": 0.355,
+   "frente": 0.61,
+   "sub": 2.1,
+   "vira": 37,
+   "lento": 0.52,
+   "curso": 0.185,
+   "barraF": 0.66,
+   "troca": 0.1,
+   "baixo": 0.5,
+   "respira": 0.03
+  },
+  "rend": 0.695,
+  "ar": 1.01,
+  "cru": 8.41
  },
  "bussola": {
   "rend": 0.876,
@@ -406,9 +424,27 @@
   "cru": 6.09
  },
  "48x": {
+  "jeito": {
+   "hz": [
+    1.38,
+    1.52
+   ],
+   "am": 0.38,
+   "rola": 4,
+   "cg": 0.35,
+   "frente": 0.51,
+   "sub": 1,
+   "vira": 38,
+   "lento": 0.55,
+   "curso": 0.185,
+   "barraF": 0.6,
+   "troca": 0.26,
+   "baixo": 0.7,
+   "respira": 0.02
+  },
   "rend": 1.119,
-  "ar": 1.13,
-  "cru": 7.61
+  "ar": 1.12,
+  "cru": 7.54
  },
  "turmalina-seis-bocas": {
   "rend": 1.119,
