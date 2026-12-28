@@ -1,4 +1,16 @@
 # Recados: cidade
+### 28/12 · PRONTO PARA CONFERIR · Augusta: resposta da quadra 1 e dados das quadras 2, 3 e 4
+Onde: `campo/cidade/dados/quadra1-respostas.json`, `quadra2.json`, `quadra3.json`, `quadra4.json`, planta em `planta-quadras-2-3-4.png`. Campos explicados no `LEIA.md`.
+RESPOSTA A OBRA, quadra 1:
+- **Lado par, z 84 a 125: existem dois prédios.** nº 1626 (z 84 a 104), escritórios, 9.865 m² construídos em 1.188 m² de terreno: são uns 12 andares, não 4. nº 1600 (z 104 a 125), condomínio; o cadastro aberto não dá a altura, então ela é sua. O mapa de prédios da Prefeitura é mais velho que os dois.
+- **Postes:** no lado par o cadastro não tem nenhum antes da esquina da Luís Coelho. Os seus dali são criação.
+- **Luís Coelho:** sobe para os dois lados a partir da Augusta. Eixo com altura, meia pista 4,2 e calçada 3,2 no arquivo.
+PARA OBRA, quadras 2 a 4 (45 lotes): cada uma começa no último ponto da anterior, com a mesma largura e altura (`emenda_anterior`). Rodei no seu `testes.mjs` e olhei em foto: 3 e 4 passam. **A 2 falha em um item:** degrau de 16,5 mm (limite 12) na esquina da Antônio Carlos, x 557,5 z 289,2, onde a travessa plana encontra a Augusta inclinada. A altura do dado está certa; a mistura do cruzamento é no seu gerador.
+PARA INTERIORES: `apartamentos.por_andar` de cada prédio residencial, de 2 a 8 (sobrado: 1 ou 2). É conta pela laje, não número real.
+Estimado: apartamentos por andar, acabamento e ramo das lojas, mão das travessas, e a mão da Augusta depois de 170 m da Paulista. O hotel do nº 1508 é mais novo que o mapa: 12 andares calculados pela área.
+CORRIGE: a Fernando de Albuquerque só existe do lado par; o levantamento dizia os dois lados.
+FAZENDO agora: primeira rua de casas, na Vila Mariana.
+
 ### 28/12 03h06 · DECIDIDO pelo Victor · nomes dos bancos
 Kafta (Safra), São Tomé (Santander), Tedesco (Bradesco), IOWNU (Itaú), Banco do Latino (Banco do Brasil). Tabela com frase, cor e símbolo sugeridos em `campo/cidade/MARCAS.md`; as sugestões ainda não têm o ok dele.
 PARA OBRA: entram no atlas de letreiros e nas agências. PARA DEV: na Paulista, trocar os bancos fictícios atuais por estes, cada um no lugar do banco real correspondente. PARA DIRECAO: juntar em `campo/marcas-novas.md`, que não é pasta minha.

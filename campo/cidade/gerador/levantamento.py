@@ -16,6 +16,32 @@ def carrega():
         for col,c,ar in regioes(f'entrada/lot{t}.jpg'): l.append((t,[int(v) for v in qd(col)],[px2utm(t,*q) for q in c],ar*M*M))
     return junta(p),junta(l)
 pred,lot=carrega()
+# prédios colados com altura parecida saem da imagem como um só: a divisa oficial do lote separa; e o que falta numa folha é procurado nas outras
+def separa(pred,lot):
+    bruto=[]
+    for t in QT:
+        for col,c,ar in regioes(f'entrada/alt{t}.jpg',3):
+            F=int(np.abs(np.array([VAL[min(5*i,99)] for i in range(20)])-col[0]).argmin()); e=(t,F*10+qd(col[1])[0]/10,[px2utm(t,*q) for q in c],ar*M*M); pg=Polygon(e[2]).buffer(0)
+            if not pg.is_empty and pg.area>12: bruto.append((e,pg,borda(e)))
+    R=[]; feito=None
+    for e,pg in pred: R.append([e,pg])
+    from shapely.ops import unary_union
+    cheio=unary_union([p for _,p in R])
+    for e,pg,b in sorted(bruto,key=lambda x:(x[2],-x[1].area)):      # tapa o que ficou sem prédio
+        f=pg.difference(cheio)
+        if f.area>.5*pg.area and f.area>14:
+            f=max(getattr(f,'geoms',[f]),key=lambda q:q.area); R.append([e,f]); cheio=cheio.union(f)
+    S=[]
+    for e,pg in R:
+        cortes=[(l,pg.intersection(l[1])) for l in lot]; cortes=[(l,q) for l,q in cortes if q.area>.12*pg.area and q.area>35]
+        if len(cortes)<2: S.append((e,pg)); continue
+        resto=pg
+        for l,q in cortes:
+            q=max(getattr(q,'geoms',[q]),key=lambda z:z.area); S.append(((e[0],e[1],list(q.exterior.coords),q.area),q)); resto=resto.difference(l[1].buffer(.05))
+        for q in getattr(resto,'geoms',[resto]):
+            if q.area>40: S.append(((e[0],e[1],list(q.exterior.coords),q.area),q))
+    return S
+n0=len(pred); pred=separa(pred,lot); print('prédios antes e depois de separar',n0,len(pred))
 import dados as D0
 R=[r for r in D0.R if r[0]>=0]
 sj=lambda t,px:st(*px2utm(t,px,394))[0]
@@ -48,6 +74,8 @@ for p in pts:
     if not any(p[0]==q[0] and abs(p[1]-q[1])<1.6 and abs(p[2]-q[2])<1.6 for q in u): u.append(p)
 TJ=[('Alameda Santos',(330452.8,7393611.2)),('Alameda Jaú',(330363.5,7393515)),('Alameda Itu',(330269.9,7393416.2)),('Alameda Franca',(330176.6,7393317.4))]
 trav=[dict(nome=n,s=round(float(st(*c)[0]),1),lados='os dois') for n,c in TJ]+[dict(nome=t['nome'],s=t['s'],lados={0:'os dois',1:'ímpar',-1:'par'}[t['lado']]) for t in D0.trav]
+for t in trav:
+    if 'Fernando' in t['nome']: t['lados']='par'
 trav.sort(key=lambda t:t['s']); S0_,S1_=trav[0]['s'],1042.3
 def guia(sg,s,k):
     a=[p[k] for p in prof[sg] if abs(p[0]-s)<10]; return float(np.median(a)) if a else None
@@ -97,6 +125,27 @@ for p in PR:
     ja=-31<a[1]<31 or any(Polygon([(x0,z0),(x1,z0),(x1,z1),(x0,z1)]).intersection(Polygon(ct)).area>.25*Polygon(ct).area for x0,x1,z0,z1 in((480.5,560,22.6,66.6),(581,609,22,48),(610,690,22,70),(440.5,563.5,-86,-24),(579,609,-62,-26)))
     lotes.append(dict(id=f"{'i' if p['lado']>0 else 'p'}{n}",rua='augusta-centro' if sm>0 else 'augusta-jardins',lado='impar' if p['lado']>0 else 'par',numero=n,s0=round(s0,1),s1=round(s1,1),frente=fr,frente_m=round(s1-s0,1),recuo_m=round(max(0,t0-val(p['lado'],2,sm)),1),fundo=round(prof_,1),contorno=ct,altura_m=p['h'],andares=max(1,round(p['h']/3.15)),piso_y=[round(Y(s1 if p['lado']>0 else s0)+.15,2),round(Y(s0 if p['lado']>0 else s1)+.15,2)],uso=USO.get(L['uso'],'outro') if L else None,uso_codigo=L['uso'] if L else None,comercio_no_terreo=bool(com) if L else None,nome_publico={'i1475':'Espaço Augusta de Cinema','i2075':'CineSesc'}.get(f"{'i' if p['lado']>0 else 'p'}{n}"),lado_obra='oeste' if p['lado']>0 else 'leste',tipo=None,decada=None,material=None,cor=None,estado=None,terreo=[],esquina=bool(esq),ja_no_jogo=bool(ja),conferido_na_rua=False,
       fonte=dict(medido=['contorno','altura_m','frente','recuo_m','piso_y']+(['uso_codigo']+(['numero'] if L['num'] else []) if L else []),estimado=['andares']+([] if L and L['num'] else ['numero']),falta_ver_na_rua=['tipo','decada','material','cor','estado','terreo'])))
+for sd in ('par','impar'):      # duas frentes não ocupam o mesmo metro de calçada
+    q=sorted([l for l in lotes if l['lado']==sd],key=lambda l:l['frente_m'],reverse=True)
+    for i,a in enumerate(q):
+        for b in q[i+1:]:
+            if b.get('fora') or a.get('fora'): continue
+            o=min(a['s1'],b['s1'])-max(a['s0'],b['s0'])
+            if o<=1: continue
+            if o>.8*b['frente_m'] and b['numero']==a['numero']: b['fora']=1; continue
+            n0,n1=(a['s0'],b['s0']) if a['s0']<b['s0'] else (b['s1'],a['s1'])
+            if n1-n0<3: b['fora']=1; continue
+            k=[(a['s0'],0),(a['s1'],1)]; fr=a['frente'] if a['lado']=='par' else a['frente'][::-1]; L_=a['s1']-a['s0']; pt=lambda s:[round(fr[0][j]+(fr[1][j]-fr[0][j])*(s-k[0][0])/L_,2) for j in(0,1)]
+            nf=[pt(n0),pt(n1)]; a.update(s0=round(n0,1),s1=round(n1,1),frente_m=round(n1-n0,1),frente=nf if a['lado']=='par' else nf[::-1])
+lotes=[l for l in lotes if not l.pop('fora',None)]
+from iptu import acha
+for l in lotes:
+    r=acha(l['numero'],l['lado']) if 'numero' in l['fonte']['medido'] else None
+    if r:
+        l['numero']=r['porta']; l['id']=l['id'][0]+str(r['porta'])
+        if r['uso'][0]!='?' and r['uso']!='XX': l['uso_codigo']=int(r['uso']); l['uso']=USO.get(int(r['uso']),'outro'); l['fonte']['uso']='cadastro, código exato'
+        else: l['fonte']['uso']='cadastro, código pode errar por 1'
+        l['terreno_m2']=r['terreno']; l['construida_m2']=r['construida']
 lotes.sort(key=lambda l:(l['s0'])); v={}
 for l in lotes: v[l['id']]=v.get(l['id'],0)+1; l['id']+='' if v[l['id']]==1 else 'abcdef'[v[l['id']]-2]
 mob=[]

@@ -15,6 +15,11 @@ Ver: `ver.html` (voar com WASD, arrastar para olhar, E/Q sobe e desce, Shift cor
 ## Dois arquivos de dados
 - **`dados/augusta-levantamento.json`**: o oficial daqui para a frente, no formato combinado com o Construtor. Da Alameda Franca (Jardins) à Rua Dona Antônia de Queirós: 1,58 km, 190 lotes. **O que só se vê na rua está `null`**, nada inventado. Sai de `gerador/levantamento.py`, sem malha.
 - `dados/augusta.json`: o que o protótipo usou, da Paulista à Rua Costa, com fachada e loja estimadas. Fica até o Construtor trocar.
+- **`dados/quadra2.json`, `quadra3.json`, `quadra4.json`**: Augusta da Luís Coelho à Fernando de Albuquerque, no mesmo formato de `campo/obra/dados/quadra1.json` (`obra-1`). Planta em `dados/planta-quadras-2-3-4.png` (verde = residencial, laranja = comercial, azul = escritório, roxo = hotel, cinza = estacionamento ou terreno; `10a 8ap` = 10 andares, 8 apartamentos por andar). Sai de `gerador/quadras.py`.
+  - Campos a mais por lote: `testada_m`, `terreno_m2`, `construida_m2`, `uso` e `uso_codigo` (cadastro do IPTU), `uso_jogo`, `andares`, `apartamentos` (`por_andar`, `area_media_m2`, `andares_de_moradia`), `laje_m2`, `fonte` (o que é medido e o que é estimado).
+  - **Apartamentos por andar é conta, não dado:** 80% da laje útil, uns 58 m² e 6 m de parede com janela por unidade, de 2 a 8 (sobrado: 1 ou 2). Nenhum dado aberto lido diz o número real.
+  - `tipo`, `cor`, `material`, `decada` e `terreo` são proposta nossa, não retrato do prédio.
+- `dados/quadra1-respostas.json`: o que faltava na primeira quadra.
 - `dados/planta-*.png`: a mesma coisa desenhada, para conferir a olho. Laranja = comércio no cadastro, azul = outro uso, verde = residência, rosado = sem cadastro aberto, cinza = fundos. Ponto vermelho é poste, verde é árvore, amarelo é lixeira.
 
 No levantamento, `frente` vai da esquerda para a direita de quem olha da rua e `piso_y` dá a altura da calçada nas duas pontas dessa frente. `lado_obra` traduz: ímpar = oeste, par = leste. As lixeiras vêm com erro de uns 10 m no mapa oficial: encoste na guia mais próxima.

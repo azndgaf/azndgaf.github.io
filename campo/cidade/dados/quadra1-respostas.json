@@ -1,0 +1,183 @@
+{
+ "sobre": "Respostas do Urbanista às três perguntas da Obra sobre a primeira quadra da Augusta (Paulista à Luís Coelho). Mesmos eixos de campo/obra/dados/quadra1.json.",
+ "licenca": "Dados: GeoSampa, Prefeitura de São Paulo, CC BY-SA 4.0 (este arquivo segue a mesma licença). Contornos de prédio citados: © colaboradores do OpenStreetMap, ODbL.",
+ "lado_par_z84_a_125": {
+  "tem_predio": true,
+  "porque_faltava": "a camada de prédios do GeoSampa é mais antiga que eles; o cadastro e o OpenStreetMap têm os dois",
+  "lotes": [
+   {
+    "id_obra": "o1",
+    "numero": 1626,
+    "z": [
+     84,
+     104
+    ],
+    "uso": "escritórios",
+    "uso_codigo": "31",
+    "terreno_m2": 1188,
+    "construida_m2": 9865,
+    "andares": 12,
+    "altura_m": 38,
+    "medido": [
+     "numero",
+     "uso_codigo",
+     "terreno_m2",
+     "construida_m2"
+    ],
+    "estimado": [
+     "andares",
+     "altura_m",
+     "z (±1,5 m)"
+    ],
+    "nota": "bem mais alto que os 4 andares supostos"
+   },
+   {
+    "id_obra": "o2",
+    "numero": 1600,
+    "z": [
+     104,
+     125
+    ],
+    "uso": "condomínio",
+    "terreno_m2": 1098,
+    "construida_m2": null,
+    "andares": null,
+    "altura_m": null,
+    "medido": [
+     "numero",
+     "terreno_m2"
+    ],
+    "estimado": [
+     "z (±1,5 m)"
+    ],
+    "nota": "condomínio: o cadastro aberto não dá uso nem área; altura livre para a Obra"
+   }
+  ]
+ },
+ "postes": {
+  "lado_par": "o cadastro de iluminação não tem poste no lado par entre a Paulista e a Luís Coelho; o primeiro fica na esquina da Luís Coelho",
+  "lado_impar": "os que já estão em quadra1.json",
+  "o_que_fazer": "tirar os do lado par ou assumir como criação: não têm fonte"
+ },
+ "luis_coelho": {
+  "eixo": [
+   [
+    519.39,
+    176.45,
+    -5.73
+   ],
+   [
+    531.38,
+    176.99,
+    -5.84
+   ],
+   [
+    543.37,
+    177.53,
+    -5.99
+   ],
+   [
+    553.36,
+    177.97,
+    -6.19
+   ],
+   [
+    559.35,
+    178.24,
+    -6.38
+   ],
+   [
+    567.34,
+    178.6,
+    -6.41
+   ],
+   [
+    575.34,
+    178.96,
+    -6.37
+   ],
+   [
+    581.33,
+    179.23,
+    -6.08
+   ],
+   [
+    591.32,
+    179.68,
+    -5.63
+   ],
+   [
+    603.31,
+    180.22,
+    -4.92
+   ],
+   [
+    615.3,
+    180.76,
+    -4.26
+   ],
+   [
+    627.28,
+    181.3,
+    -3.65
+   ]
+  ],
+  "meia": [
+   4.2,
+   4.2
+  ],
+  "calcada": [
+   3.2,
+   3.2
+  ],
+  "nota": "sobe para os dois lados; a Augusta passa no ponto baixo. Medido nas curvas de 1 m; os primeiros 24 m de cada lado foram suavizados para casar com o cruzamento",
+  "mao": null,
+  "mao_nota": "sem dado aberto lido"
+ },
+ "cadastro_corrigido": [
+  {
+   "numero": 1638,
+   "uso_codigo": "43",
+   "terreno_m2": 700,
+   "construida_m2": 4521,
+   "nota": "mais área do que os 2 andares do mapa: provável prédio atrás ou mais novo"
+  },
+  {
+   "numero": 1593,
+   "uso_codigo": "40",
+   "terreno_m2": null,
+   "construida_m2": null
+  },
+  {
+   "numero": 1562,
+   "uso_codigo": "31",
+   "terreno_m2": 2005,
+   "construida_m2": 19762,
+   "nota": "a área é da torre de 47,9 m dos fundos, no mesmo lote"
+  },
+  {
+   "numero": 1592,
+   "uso_codigo": "31",
+   "terreno_m2": 403,
+   "construida_m2": 2448
+  },
+  {
+   "numero": 1603,
+   "uso_codigo": "43",
+   "terreno_m2": null,
+   "construida_m2": null
+  },
+  {
+   "numero": 1585,
+   "uso_codigo": "43",
+   "terreno_m2": null,
+   "construida_m2": null
+  },
+  {
+   "numero": 1559,
+   "uso_codigo": "42",
+   "terreno_m2": null,
+   "construida_m2": null
+  }
+ ]
+}
