@@ -1,6 +1,6 @@
 // A rua de casas: quem ergue o térreo, abre a porta da rua e segura a parede é a Obra (obra/js/casas.js). Aqui entram as mãos (porta, gaveta, tevê, som), o olho que se acostuma,
 // a chuva que não cai dentro e, na d25, a escada e o andar de cima.
-import { adota, ergue, sobe } from './comodo.js'; import { meioDaPorta } from './comercio.js'; import { meia } from './predio.js'; import { SOBE, PISADA, DEGRAUS } from '../js/casa.js'; import { C } from '../js/planta.js';
+import { adota, ergue, sobe } from './comodo.js'; import { meioDaPorta } from './comercio.js'; import { meia } from './predio.js'; import { SOBE, PISADA, DEGRAUS } from '../js/escada.js'; import { C } from '../js/planta.js';
 let MT = null;
 export function criaCasas(X, R){ const seg = { nosso: false, emendou: null }, passa = () => { const c = R.casas; if (!c || seg.emendou === c) return; seg.emendou = c; const f = c.empurra; /* o jogo chama a parede da Obra depois da nossa: com alguém já seguro aqui dentro, ela descansa */ c.empurra = (P) => { if (!seg.nosso) f.call(c, P); }; };
   return (R.dados?.lotes || []).filter((l) => l.tipo === 'casa' && l.casa?.entra).map((l) => umaCasa(X, R, l, seg, passa)); }

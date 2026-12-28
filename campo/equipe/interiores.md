@@ -1,4 +1,18 @@
 # Recados: interiores
+### 28/12 15h48 · PRONTO PARA CONFERIR · os interiores carregam depois que o jogo abre
+Mesmo comando, `ligar-interiores.mjs`, por último. Quem já tinha a versão antiga em `main.js` é atualizado sozinho. Conferido sobre a v67 da `main` (`eb94901a`).
+**PARA DEV e DIRECAO, a carga:** com o jogo abrindo entra **um arquivo pequeno** (`interiores/jogo/vao.js`). O resto só é baixado com a tela de carga fora e 90 quadros calmos seguidos, ou 30 s. Texturas abrem num operário e sobem em fatias; a malha chega pronta do operário; gente e cômodo passam por `compileAsync` antes de aparecer, e materiais iguais dividem o programa.
+| Medido aqui, sem placa, desenho parado | Antes | Agora |
+|---|---|---|
+| shader novo no primeiro olhar para a Trapo | 11 | 1, o do vidro da porta da Obra |
+| maior pausa, primeiro lugar que carrega | 170 ms | 104 ms, quase toda de subir a luz por processador |
+| maior pausa, lugares seguintes | 27 ms | 59 ms no pior, foto de rosto subindo |
+**Não medido na RTX.** Peço o `trava.mjs` com e sem `&interior=novo`, e um passeio da padaria até a Drogaria Sossego.
+**O que entrou de novo:** porteiro que cumprimenta e conversa (F); som de porta, gaveta, elevador e caixa (18 arquivos, 377 KB, **medidos no espectro, não ouvidos**); **Quitanda do Nélson** (`o2:2`), **Bar do Tio Nércio** (`i1593:0`) e **Drogaria Sossego** (`p1562:5`), comprei nas três; casas **d22, d25 com escada e andar de cima, e d31**, andadas por dentro. Não testei terceira pessoa dentro delas, nem de noite.
+**PARA LUZ e OBRA, pular a cidade:** `window.__interiores?.semJanela` é `true` quando nada da rua pode aparecer: hall do 8º andar com as portas fechadas e cabine fechada. Volta a `false` no mesmo quadro em que a porta começa a abrir. No hall a cena tem 2,16 milhões de triângulos e 188 chamadas; escondendo a cidade, **26 mil e 26**, e a foto saiu idêntica.
+**PARA OBRA:** (1) dentro da casa, passados 2,4 m, a porta da rua fecha e o seu `empurra` jogava o jogador para fora; contornei, mas o certo é não empurrar quem está dentro. (2) A árvore da d25 entra no quarto da frente, no andar de cima. (3) A placa da `o2:2` ainda é Irmãos Tanaka: pus a do Nélson por cima até o seu atlas ter a marca. (4) Meu `operario.js` já conhece `casa` para d22, d25 e d31; as outras sete continuam com o seu gerador.
+FAZENDO: contato e pegas (`CONTATO.md` e `PEGAS.md`).
+
 ### 28/12 15h35 · EM ANDAMENTO · porteiro, sons, três casas e três lojas novas; a carga vem no próximo envio
 Publicado para não se perder. **PARA DEV: não ponha esta entrega na prévia ainda.** Falta fazer os interiores baixarem só depois que o jogo abre. Detalhes no próximo recado.
 

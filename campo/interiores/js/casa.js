@@ -1,9 +1,8 @@
 // As casas em que se entra na rua de casas. A planta é da Cidade, o lote e a fachada são da Obra, daqui para dentro é nosso. Quem mora vem antes do móvel.
 //   d22: casa de vila dos anos 50, senhora aposentada há quarenta anos ali, com o quarto da frente alugado.   d31: casa dos anos 30, dois amigos, e a copa virou sala de música.
 //   d25: sobrado reformado, casal com criança, térreo e andar de cima (d25-cima), ligados pela escada. O quarto da criança é só cenário.
-import { T } from './malha.js'; import { casca, porta, janela, C } from './planta.js'; import { PLANTAS } from './casas-planta.js'; import * as V from './moveis.js'; import * as W from './moveis2.js'; import { criaKit, claraboias } from './kit.js';
+import { T } from './malha.js'; import { casca, porta, janela, C } from './planta.js'; import { PLANTAS } from './casas-planta.js'; import * as V from './moveis.js'; import * as W from './moveis2.js'; import { criaKit, claraboias } from './kit.js'; import { SOBE, DEGRAUS, PISADA } from './escada.js';
 const { mad, metal, plast, ferro, pano } = V;
-export const SOBE = 2.85, DEGRAUS = 16, PISADA = .27;      // escada da d25: 16 espelhos de 17,8 cm, 15 pisadas de 27 cm
 export const minha = (op) => !!FEITAS[op?.casa?.planta?.nome || op?.casa?.nome];
 // para que lado cada porta abre e em que ponta fica a dobradiça: sempre contra a parede livre do cômodo em que se entra
 const ABRE = { d22: { entrada: [1, 1], quarto: [-1, 1], banho: [1, 0], cozinha: [1, 0], casal: [1, 0], quintal: [-1, 1] }, 'd25-terreo': { entrada: [1, 1], lavabo: [-1, 0], despensa: [-1, 0] }, 'd25-cima': { quarto: [-1, 0], escritorio: [1, 0], banho: [1, 0], casal: [1, 0] }, d31: { entrada: [1, 1], quarto: [-1, 0], banho: [1, 0], cozinha: [1, 0], casal: [1, 0], quintal: [-1, 1] } };
