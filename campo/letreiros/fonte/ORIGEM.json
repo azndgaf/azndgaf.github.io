@@ -266,27 +266,6 @@
    "rug"
   ]
  },
- "liso_c": {
-  "origem": "polyhaven",
-  "id": "concrete_wall_008",
-  "pagina": "https://polyhaven.com/a/concrete_wall_008",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 3.0,
-  "emenda": [
-   0.75,
-   0.78
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
  "sujo_c": {
   "origem": "polyhaven",
   "id": "dirty_concrete",
@@ -308,27 +287,6 @@
    "rug"
   ]
  },
- "tinta_c": {
-  "origem": "polyhaven",
-  "id": "painted_concrete_02",
-  "pagina": "https://polyhaven.com/a/painted_concrete_02",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 1.5,
-  "emenda": [
-   0.78,
-   0.87
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
  "grao_c": {
   "origem": "polyhaven",
   "id": "gravel_concrete_03",
@@ -339,111 +297,6 @@
   "emenda": [
    0.91,
    0.94
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
- "paralelo": {
-  "origem": "ambientcg",
-  "id": "PavingStones070",
-  "pagina": "https://ambientcg.com/a/PavingStones070",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://docs.ambientcg.com/license/",
-  "lado_m": 2.0,
-  "emenda": [
-   1.06,
-   1.06
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
- "paralelo_b": {
-  "origem": "polyhaven",
-  "id": "cobblestone_floor_03",
-  "pagina": "https://polyhaven.com/a/cobblestone_floor_03",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 2.0,
-  "emenda": [
-   0.72,
-   0.63
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
- "pedra_g": {
-  "origem": "polyhaven",
-  "id": "precast_stone_paving",
-  "pagina": "https://polyhaven.com/a/precast_stone_paving",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 2.0,
-  "emenda": [
-   0.78,
-   0.67
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
- "placa_c": {
-  "origem": "polyhaven",
-  "id": "concrete_pavement",
-  "pagina": "https://polyhaven.com/a/concrete_pavement",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 3.0,
-  "emenda": [
-   1.1,
-   1.09
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
- },
- "asfalto_g": {
-  "origem": "polyhaven",
-  "id": "asphalt_07",
-  "pagina": "https://polyhaven.com/a/asphalt_07",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://polyhaven.com/license",
-  "lado_m": 2.0,
-  "emenda": [
-   0.96,
-   0.96
   ],
   "costurado": false,
   "metal": 0,
