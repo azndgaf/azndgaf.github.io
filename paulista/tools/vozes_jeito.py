@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Falas por jeito (recado EK 4): grava paulista/tools/vozes_jeito.json em SAIDA/jeito/. Chamado por amostras_vozes.py com MODO=jeito.
+"""Falas por jeito (recado EK 4): grava paulista/tools/vozes_jeito.json em SAIDA/jeito/. Chamado por amostras_vozes.py com MODO=jeito. MODO=fila-<nome> grava paulista/tools/filas/<nome>.json (fila do Diretor de Vozes) em SAIDA/<nome>/.
 Imprime total de caracteres e credito antes; guarda 5% do plano; sem CONFIRMAR=sim nao gera nada. Nunca adiciona voz a conta. O que ja existe com o mesmo texto e voz nao e gerado de novo."""
 import base64, hashlib, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 AQUI = os.path.dirname(os.path.abspath(__file__)); API = 'https://api.elevenlabs.io'; CHAVE = os.environ.get('ELEVENLABS_API_KEY', ''); MODELO = 'eleven_v4'
-SAIDA = os.path.join(os.environ.get('SAIDA') or os.path.join(AQUI, '..', 'assets', 'voz'), 'jeito'); CONFIRMAR = os.environ.get('CONFIRMAR', '').lower() == 'sim'
+NOME = os.environ.get('MODO', 'jeito'); NOME = re.sub(r'[^a-z0-9_-]', '', NOME[5:]) if NOME.startswith('fila-') else 'jeito'; FILA = os.path.join(AQUI, 'vozes_jeito.json') if NOME == 'jeito' else os.path.join(AQUI, 'filas', NOME + '.json')
+assert NOME, 'fila sem nome'
+SAIDA = os.path.join(os.environ.get('SAIDA') or os.path.join(AQUI, '..', 'assets', 'voz'), NOME); CONFIRMAR = os.environ.get('CONFIRMAR', '').lower() == 'sim'
 LIMITE = int(os.environ.get('LIMITE_CARACTERES', '60000')); MAX = int(os.environ.get('MAX_FALAS', '0') or 0); FIM = time.time() + 23 * 60
 if not CHAVE: print('Falta o segredo ELEVENLABS_API_KEY.'); sys.exit(1)
 
@@ -25,9 +27,10 @@ def plano():
     s = req('/v1/user').get('subscription', {}); lim = int(s.get('character_limit', 0)); return lim, lim - int(s.get('character_count', 0)), s.get('next_character_count_reset_unix')
 
 
-os.makedirs(SAIDA, exist_ok=True); MAN = os.path.join(SAIDA, 'jeito.json'); man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
+os.makedirs(SAIDA, exist_ok=True); MAN = os.path.join(SAIDA, NOME + '.json'); man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
 marca = lambda t: hashlib.sha1((MODELO + json.dumps([t['vozes'], t['linhas']], ensure_ascii=False)).encode()).hexdigest()[:12]
-tarefas = [t for t in json.load(open(os.path.join(AQUI, 'vozes_jeito.json'), encoding='utf-8')) if not (man.get(t['arq'], {}).get('h') == marca(t) and os.path.exists(os.path.join(SAIDA, t['arq'])))]
+uma = lambda t: t if 'vozes' in t else {'arq': os.path.basename(t['arq']), 'vozes': [t['voz']], 'linhas': [[0, t['texto']]]}      # a fila do Vozes pode vir como {arq, voz, texto}
+tarefas = [t for t in map(uma, json.load(open(FILA, encoding='utf-8'))) if not (man.get(t['arq'], {}).get('h') == marca(t) and os.path.exists(os.path.join(SAIDA, t['arq'])))]
 if MAX: tarefas = [t for t in tarefas if len(t['vozes']) == 1][::max(1, len(tarefas) // MAX)][:MAX] + [t for t in tarefas if len(t['vozes']) > 1][:1]
 total = sum(len(x) for t in tarefas for _, x in t['linhas'])
 try: lim, cred, vira = plano()
