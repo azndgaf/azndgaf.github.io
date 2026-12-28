@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: campo, sparse-checkout: campo/som/fonte, sparse-checkout-cone-mode: true }
-      - run: python3 campo/som/fonte/busca.py
+      - run: timeout 45m python3 campo/som/fonte/busca.py || true
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add campo/som/fonte && git diff --cached --quiet && exit 0
@@ -39,8 +39,8 @@ jobs:
           [ -f passt-s-f128-p16-s10-ap.476-swa.pt ] || curl -sfLO https://github.com/kkoutini/PaSST/releases/download/v0.0.1-audioset/passt-s-f128-p16-s10-ap.476-swa.pt
       - run: |
           export EAT=~/juiz/eat PESO=~/juiz FIOS=4 HF_HOME=~/juiz/hf
-          python3 campo/som/juiz/juiz.py --arquivos --saida campo/som/juiz/laudo-arquivos.json | tail -40
-          [ -d campo/som/juiz/cenas ] && python3 campo/som/juiz/juiz.py --cenas campo/som/juiz/cenas --saida campo/som/juiz/laudo-cenas.json || true
+          python3 campo/som/juiz/juiz.py --arquivos --saida campo/som/juiz/laudo-arquivos-ci.json | tail -40
+          [ -d campo/som/juiz/cenas ] && python3 campo/som/juiz/juiz.py --cenas campo/som/juiz/cenas --saida campo/som/juiz/laudo-cenas-ci.json || true
           python3 campo/som/juiz/clap.py || true
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1174,5 +1174,30 @@
 "Subway, metro, underground"
 ],
 "min": 0.1
+},
+"cena:tiro": {
+"certo": [
+"Gunshot, gunfire",
+"Machine gun",
+"Fusillade",
+"Artillery fire"
+],
+"neutro": [
+"Fireworks",
+"Firecracker",
+"Explosion",
+"Boom",
+"Cap gun",
+"Vehicle",
+"Speech",
+"Bird",
+"Artillery fire",
+"Echo",
+"Outside, urban or manmade",
+"Traffic noise, roadway noise",
+"Car"
+],
+"min": 0.05,
+"por_que": "fogos e rojão são neutros: as gravações profissionais de arma, cruas, recebem Fireworks de até 0,33 e Gunshot de no máximo 0,11 dos mesmos juízes"
 }
 }
