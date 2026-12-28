@@ -9,7 +9,7 @@ export function vesteLuz(THREE, obra){
       // canto e dobra: a sombra de perto que a Obra calcula também escurece a luz rebatida
       troca('ambiente(vLW, normalize(vLN))*mix(.7,1.,uDay)', 'ambiente(vLW, normalize(vLN))*mix(.7,1.,uDay)*mix(1., oAO, .85)');
       // folha: menos amarelo e menos saturada, mais escura por dentro da copa (vOA.z = 0 no miolo)
-      troca('diffuseColor.rgb = oAlb;', 'if(int(vOM.x + .5) == 8 && oAlb.g > oAlb.r*1.02 && oAlb.g > oAlb.b*1.5){ float lf = dot(oAlb, vec3(.25, .65, .1)); oAlb = mix(vec3(lf)*vec3(.9, 1.04, .8), oAlb, .62)*vec3(.74, .88, .92)*mix(.5, 1., clamp(vOA.z, 0., 1.)); oEmi *= vec3(.55, .62, .8); } diffuseColor.rgb = oAlb;');
+      troca('diffuseColor.rgb = oAlb;', 'if(int(vOM.x + .5) == 8 && oAlb.g > oAlb.r*1.02 && oAlb.g > oAlb.b*1.5){ float lf = dot(oAlb, vec3(.25, .65, .1)); oAlb = mix(vec3(lf)*vec3(.9, 1.04, .8), oAlb, .62)*vec3(.74, .88, .92)*mix(.5, 1., clamp(vOA.z, 0., 1.)); oEmi *= vec3(.55, .62, .8); } { int tE = int(vOM.x + .5); if(tE == 1 || tE == 5) oEmi *= mix(1., .4, uDay); } diffuseColor.rgb = oAlb;      // de dia a sala acesa perde para a rua: a câmera é uma só');
       // à noite quem ilumina é a grade de luzes do jogo; a conta própria da Obra sai para não somar em dobro. Janela, vitrine e lâmpada continuam acesas por obra.ambiente({ noite })
       troca('L = L*obNoite;', 'L = vec3(0.);');
       s.fragmentShader = f; }; m.customProgramCacheKey = () => chave() + 'luz'; m.needsUpdate = true; } }

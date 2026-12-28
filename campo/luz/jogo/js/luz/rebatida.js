@@ -73,9 +73,12 @@ export class Sondas {
 }
 
 // ---------- parte de tela: um só passe em meia resolução. rgb = luz rebatida de perto, a = oclusão x contato
-export const matTela = (uniformsLuz) => passe({ ...uniformsLuz, uCam: { value: new THREE.Matrix4() }, tCor: { value: null }, tProf: { value: null }, uPI: { value: new THREE.Matrix4() }, uP: { value: new THREE.Matrix4() }, uPx: { value: new THREE.Vector2() }, uSolV: { value: new THREE.Vector3(0, 1, 0) }, uCima: { value: new THREE.Vector3(0, 1, 0) }, uSolF: { value: 0 }, uAlt: { value: 0 } }, /* glsl */`
+export const matTela = (uniformsLuz) => passe({ ...uniformsLuz, uCam: { value: new THREE.Matrix4() }, tCor: { value: null }, tProf: { value: null }, uPI: { value: new THREE.Matrix4() }, uP: { value: new THREE.Matrix4() }, uPx: { value: new THREE.Vector2() }, uSolV: { value: new THREE.Vector3(0, 1, 0) }, uCima: { value: new THREE.Vector3(0, 1, 0) }, uSolF: { value: 0 }, uAlt: { value: 0 }, uPeN: { value: 0 }, uPe: { value: Array.from({ length: 28 }, () => new THREE.Vector4()) }, uCaN: { value: 0 }, uCa: { value: Array.from({ length: 24 }, () => new THREE.Vector4()) }, uCb: { value: Array.from({ length: 24 }, () => new THREE.Vector4()) }, uCc: { value: Array.from({ length: 24 }, () => new THREE.Vector2()) } }, /* glsl */`
 ${GLSL_SOMBRA} uniform mat4 uCam; varying vec2 vUv;
-bool noSol(vec3 w){ int n = int(uSP.y + .5); for(int c = 0; c < n; c++){ vec3 p = sPos(c, w); vec2 e = abs(p.xy - .5); if(max(e.x, e.y) > .48) continue; return p.z - .0002 < sLe(c, floor(p.xy*uSR[c].z)); } return true; } uniform sampler2D tCor; uniform highp sampler2D tProf; uniform mat4 uPI, uP; uniform vec2 uPx; uniform vec3 uSolV, uCima; uniform float uSolF, uAlt;
+bool noSol(vec3 w){ int n = int(uSP.y + .5); for(int c = 0; c < n; c++){ vec3 p = sPos(c, w); vec2 e = abs(p.xy - .5); if(max(e.x, e.y) > .48) continue; return p.z - .0002 < sLe(c, floor(p.xy*uSR[c].z)); } return true; } uniform sampler2D tCor; uniform highp sampler2D tProf; uniform mat4 uPI, uP; uniform vec2 uPx; uniform vec3 uSolV, uCima; uniform float uSolF, uAlt; uniform int uPeN; uniform vec4 uPe[28]; uniform int uCaN; uniform vec4 uCa[24], uCb[24]; uniform vec2 uCc[24];
+// quanto do céu (pesado pelo cosseno) um retângulo deitado na altura h tapa para um ponto do chão: conta exata, sem amostra e sem grão
+float canto(vec2 a){ vec2 k = sqrt(1. + a*a); return (a.x/k.x*atan(a.y/k.x) + a.y/k.y*atan(a.x/k.y))/6.2831853; }
+float placa(vec2 p, vec2 m, float h){ vec2 a = (p + m)/h, b = (p - m)/h; return max(canto(a) - canto(vec2(a.x, b.y)) - canto(vec2(b.x, a.y)) + canto(b), 0.); }
 vec3 pos(vec2 uv){ vec2 tm = vec2(textureSize(tProf, 0)); uv = (floor(uv*tm + .03) + .5)/tm; float z = textureLod(tProf, uv, 0.).r; vec4 p = uPI*vec4(vec3(uv, z)*2. - 1., 1.); return p.xyz/p.w; }
 void main(){
   float z0 = textureLod(tProf, vUv + .03/vec2(textureSize(tProf, 0)), 0.).r; if(z0 >= .999999){ gl_FragColor = vec4(0., 0., 0., 1.); return; }
@@ -89,6 +92,12 @@ void main(){
   float ao = clamp(1. - 1.9*ac/max(ng, 1.), 0., 1.); ao = mix(ao, 1., smoothstep(60., 110., dist)); gi *= 1.3/max(ng, 1.);
   // sombra de contato: um raio curto (45 cm) em direção ao sol, para nada parecer flutuar
   float ct = 1.; float nl = dot(N, uSolV); if(uSolF > .02 && dist < 40. && nl > .12 && noSol((uCam*vec4(P + N*.05, 1.)).xyz)){ float comp = .45*clamp(dist/6., .35, 1.6); for(int i = 0; i < 14; i++){ float s = (float(i) + .4 + jit*.6)/14.; vec3 q = P + N*.012*(1. + dist*.15) + uSolV*comp*s; vec4 h = uP*vec4(q, 1.); vec2 uv = h.xy/h.w*.5 + .5; float dz = pos(uv).z - q.z; if(dz > .02 + dist*.003 + s*comp*.06 && dz < .35){ ct = min(ct, smoothstep(.5, 1., s)*.6); break; } } ct = mix(1., ct, uSolF*smoothstep(40., 25., dist)*smoothstep(.12, .4, nl)*.75); }
+  // gente no chão: o corpo tapa o céu em volta dos pés, com ou sem sol. xyz = pé, w = meia largura
+  if(uPeN > 0 && dist < 45.){ vec3 w = (uCam*vec4(P, 1.)).xyz, nw = mat3(uCam)*N; float s = 0.; if(nw.y > .7) for(int i = 0; i < 28; i++){ if(i >= uPeN) break; vec3 e = w - uPe[i].xyz; if(abs(e.y) > .45) continue; float q = dot(e.xz, e.xz)/(uPe[i].w*uPe[i].w); if(q > 14.) continue; s += .5*exp(-q*1.1) + .24*exp(-q*.28); } ao *= 1. - min(s, .72)*smoothstep(45., 30., dist); }
+  // carro no chão: a barriga e o corpo tapam o céu. uCa = centro e altura do chão, vão livre; uCb = meio comprimento, meia largura, cos, sen; uCc = caída da rua no eixo do carro, altura da carroceria
+  if(uCaN > 0 && dist < 60.){ vec3 w = (uCam*vec4(P, 1.)).xyz, nw = mat3(uCam)*N; float s = 0.; if(nw.y > .7) for(int i = 0; i < 24; i++){ if(i >= uCaN) break; vec3 e = w - uCa[i].xyz; if(dot(e.xz, e.xz) > 90. && uCb[i].x < 3.) continue; vec2 q = vec2(dot(e.xz, uCb[i].zw), dot(e.xz, vec2(-uCb[i].w, uCb[i].z))); vec2 fora = abs(q) - uCb[i].xy; if(max(fora.x, fora.y) > 3.5 || abs(e.y - uCc[i].x*q.x) > .28) continue;
+      float baixo = placa(q, uCb[i].xy*vec2(.95, .93), uCa[i].w), corpo = placa(q, uCb[i].xy*vec2(.8, .9), uCc[i].y); s = max(s, baixo + corpo*(1. - baixo)); }
+    if(s > .01){ bool so = uSolF < .02 || !noSol(w + vec3(0., .04, 0.)); ao *= (1. - s*(so ? .93 : .3)*smoothstep(60., 42., dist)); } }
   gl_FragColor = vec4(gi, ao*ct); }`, { defines: { TAPS: 10 } });
 
 // reflexo em espaço de tela para vidro e poça: só onde o material marcou no alfa da imagem quanto espelha (alfa = 1 - espelho)
