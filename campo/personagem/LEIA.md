@@ -24,3 +24,7 @@ Falta: corpo inteiro com esqueleto, roupa por peça, cabelo comprido sobre o omb
 - Encaixe: mapa 96 x 64 do raio real da cabeça, pescoço e peito (`fazMapa`), refeito a cada mudança de forma; o fio assenta nele e não atravessa. Serve também para boné e capacete.
 - Pele: duas texturas de 1024 px geradas na placa (poros e rede de sulcos), aplicadas por três projeções; penugem; brilho de óleo por zona; luz atravessando a orelha.
 - Idade: `IDD(st)` concentra tudo que a idade muda (forma, linhas, manchas, grisalho, rarefação, entradas, calvície, sobrancelha, barba, íris). É a mesma função para gerar pedestres de qualquer idade.
+
+## Versão 4 (27/12, 21:50): "tá meio Oblivion"
+
+O que tirou a cara de boneco: tom de filme AgX no lugar do ACES, luz principal lateral e mais dura, preenchimento fraco, albedo com mais variação e sombra sem vermelho, base da sobrancelha pintada na pele, branco do olho mais escuro, olho com movimentos rápidos e rosto inicial com osso (maçã, mandíbula, fundo do olho). Nagô em fileiras de 16 mm com risco de pele. Vale a mesma receita para a luz dos pedestres no jogo.
