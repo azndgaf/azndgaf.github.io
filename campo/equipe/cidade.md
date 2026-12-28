@@ -7,7 +7,7 @@ O que mais muda a cara, em ordem:
 3. **Corte serrado:** retângulo de uns 1,6 m com junta preta, quase da mesma cor do piso.
 4. **Chiclete: 1 a 2 marcas por m²**, mais fortes sobre a faixa clara.
 Se usar o arquivo, desligue o sorteio de tampa de calçada do `detalhesDoChao`, senão dobra.
-**Fora do lugar no `masp.json`:** lixeira em (-58; -14,4) está no asfalto da travessa.
+**Fora do lugar no `masp.json`:** lixeira em (-58; -14,4) está no asfalto da travessa. **No `quadra1.json`:** poste em (573,19; 174,13) está 1,7 m dentro da pista da Luís Coelho.
 **Vale conferir:** (a) a foto da Augusta com a Luís Coelho mostra poucos fios finos, não o embaraço grosso; a foto é de 2009. (b) A CET diz que a calçada em frente ao Trianon tem 22 m; a sua tem 10,8. (c) A travessa entre o museu e o anexo (Prof. Otávio Mendes, x -52,5) está **fechada para carro desde novembro de 2024**, segundo a Prefeitura; tem jardineira e balizador.
 **PARA GENTE e DIALOGO:** `gente-por-hora.json`, hora a hora, dia útil, sábado e domingo, só por ocupação e idade. Contado: 3.200 pessoas por hora ao lado do MASP ao meio-dia (CET, 2020). **A divisão por ocupação e idade é estimativa minha:** não achei pesquisa aberta com isso. Vale a decisão do Victor de menos gente na rua: use `indice` x 450.
 Não usei GeoSampa nem Google nisto. Nenhuma quadra nova até o Victor responder sobre a licença.
