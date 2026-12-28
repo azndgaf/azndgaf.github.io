@@ -1,3 +1,0 @@
-<StyledLayerDescriptor version='1.0.0' xmlns='http://www.opengis.net/sld' xmlns:ogc='http://www.opengis.net/ogc'>
-<NamedLayer><Name>geoportal:edificacao</Name><UserStyle><Name>edificacao</Name><IsDefault>1</IsDefault><FeatureTypeStyle><Rule><PolygonSymbolizer><Fill><CssParameter name='fill'><ogc:Function name='strConcat'><ogc:Literal>#</ogc:Literal><ogc:Function name='numberFormat'><ogc:Literal>000000</ogc:Literal><ogc:Mul><ogc:PropertyName>qt_altura_edificacao</ogc:PropertyName><ogc:Literal>1000</ogc:Literal></ogc:Mul></ogc:Function></ogc:Function></CssParameter></Fill></PolygonSymbolizer></Rule></FeatureTypeStyle></UserStyle></NamedLayer>
-</StyledLayerDescriptor>
