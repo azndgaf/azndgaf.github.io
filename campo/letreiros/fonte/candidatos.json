@@ -1,0 +1,1772 @@
+[
+{
+"q": "denim",
+"o": "polyhaven",
+"id": "denim_fabric",
+"dim": [
+100.00000149011612,
+99.99999403953552
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/denim_fabric.png?width=256&height=256"
+},
+{
+"q": "denim",
+"o": "polyhaven",
+"id": "denim_fabric_03",
+"dim": [
+271.42801281852286,
+270.9999978542328
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/denim_fabric_03.png?width=256&height=256"
+},
+{
+"q": "denim",
+"o": "polyhaven",
+"id": "denim_fabric_04",
+"dim": [
+272.8973422962554,
+269.3000137805939
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/denim_fabric_04.png?width=256&height=256"
+},
+{
+"q": "denim",
+"o": "polyhaven",
+"id": "denim_fabric_05",
+"dim": [
+270.1520343364256,
+271.49999141693115
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/denim_fabric_05.png?width=256&height=256"
+},
+{
+"q": "denim",
+"o": "polyhaven",
+"id": "denim_fabric_06",
+"dim": [
+254.15802731412134,
+254.0000081062317
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/denim_fabric_06.png?width=256&height=256"
+},
+{
+"q": "denim",
+"o": "polyhaven",
+"id": "denmin_fabric_02",
+"dim": [
+100.00000149011612,
+99.99999403953552
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/denmin_fabric_02.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric087",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric087.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric086",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric086.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric085",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric085.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric084",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric084.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Carpet016",
+"dim": [
+170,
+170
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Carpet016.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric083",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric083.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric061",
+"dim": [
+40,
+40
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric061.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric081C",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric081C.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric082A",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric082A.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric030",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric030.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric066",
+"dim": [
+40,
+40
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric066.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric036",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric036.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric062",
+"dim": [
+40,
+40
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric062.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric080",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric080.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric019",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric019.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric081A",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric081A.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric045",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric045.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric048",
+"dim": [
+40,
+40
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric048.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric079",
+"dim": [
+20,
+20
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric079.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric026",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric026.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric077",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric077.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric060",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric060.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric028",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric028.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Carpet001",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Carpet001.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric023",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric023.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric063",
+"dim": [
+40,
+40
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric063.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric081B",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric081B.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric032",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric032.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric082B",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric082B.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Carpet015",
+"dim": [
+40,
+40
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Carpet015.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric039",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric039.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric082C",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric082C.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric022",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric022.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Carpet014",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Carpet014.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric031",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric031.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric034",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric034.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric040",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric040.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric069",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric069.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric018",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric018.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric076",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric076.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric035",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric035.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric054",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric054.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric055",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric055.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric071",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric071.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric070",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric070.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric029",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric029.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric068",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric068.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric025",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric025.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric049",
+"dim": [
+40,
+40
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric049.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric004",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric004.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric001",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric001.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Carpet004",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Carpet004.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric075",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric075.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric041",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric041.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric037",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric037.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric064",
+"dim": [
+40,
+40
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric064.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric042",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric042.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Carpet003",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Carpet003.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Fabric016",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Fabric016.png"
+},
+{
+"q": "fabric",
+"o": "ambientcg",
+"id": "Chainmail004",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Chainmail004.png"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "bi_stretch",
+"dim": [
+264.5644946243421,
+264.4000053405762
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/bi_stretch.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "book_pattern",
+"dim": [
+299.9999523162842,
+300.00001192092896
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/book_pattern.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "brown_leather",
+"dim": [
+400.0000059604645,
+400.00003576278687
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/brown_leather.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "caban",
+"dim": [
+273.9921411828764,
+273.2999920845032
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/caban.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "cotton_jersey",
+"dim": [
+263.6027473872483,
+263.7999951839447
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/cotton_jersey.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "crepe_georgette",
+"dim": [
+261.1946943115489,
+265.5999958515167
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/crepe_georgette.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "crepe_satin",
+"dim": [
+263.19942218838304,
+267.8999900817871
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/crepe_satin.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "curly_teddy_checkered",
+"dim": [
+561.8443344798735,
+474.0999639034271
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/curly_teddy_checkered.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "curly_teddy_natural",
+"dim": [
+335.804452696631,
+330.90004324913025
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/curly_teddy_natural.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "dirty_carpet",
+"dim": [
+599.9999046325684,
+599.9999046325684
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/dirty_carpet.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "fabric_leather_01",
+"dim": [
+400.0000059604645,
+400.00003576278687
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/fabric_leather_01.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "fabric_leather_02",
+"dim": [
+500,
+499.9999403953552
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/fabric_leather_02.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "fabric_pattern_05",
+"dim": [
+500,
+499.9999403953552
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/fabric_pattern_05.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "fabric_pattern_07",
+"dim": [
+400.0000059604645,
+400.00003576278687
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/fabric_pattern_07.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "faux_fur_geometric",
+"dim": [
+301.9999563694,
+301.9766083948956
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/faux_fur_geometric.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "floral_jacquard",
+"dim": [
+252.9498182468769,
+383.59999656677246
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/floral_jacquard.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "gingham_check",
+"dim": [
+283.65123073689267,
+296.79998755455017
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/gingham_check.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "hessian_230",
+"dim": [
+268.7538661074732,
+267.1999931335449
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/hessian_230.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "hessian_380",
+"dim": [
+273.86577004511844,
+273.79998564720154
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/hessian_380.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "jersey_melange",
+"dim": [
+290.62397202303356,
+276.19999647140503
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/jersey_melange.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "jogging_melange",
+"dim": [
+273.4973732349353,
+273.2999920845032
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/jogging_melange.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "knitted_fleece",
+"dim": [
+266.35669526830077,
+270.3999876976013
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/knitted_fleece.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "leather_red_02",
+"dim": [
+600.0000238418579,
+600.0000238418579
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/leather_red_02.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "leather_red_03",
+"dim": [
+300.00001192092896,
+300.00001192092896
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/leather_red_03.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "leather_white",
+"dim": [
+300.00001192092896,
+300.00001192092896
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/leather_white.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "polar_fleece",
+"dim": [
+273.2870444699951,
+271.49999141693115
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/polar_fleece.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "poly_wool_herringbone",
+"dim": [
+270.0788548673393,
+275.70000290870667
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/poly_wool_herringbone.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "quatrefoil_jacquard_fabric",
+"dim": [
+280.11855714681565,
+283.80000591278076
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/quatrefoil_jacquard_fabric.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "ribbed_corduroy",
+"dim": [
+266.40417517521894,
+266.69999957084656
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/ribbed_corduroy.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "rough_linen",
+"dim": [
+270.7081392676629,
+271.29998803138733
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/rough_linen.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "scuba_suede",
+"dim": [
+285.2202902890041,
+278.89999747276306
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/scuba_suede.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "stretch_poplin",
+"dim": [
+291.0233241569048,
+280.8000147342682
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/stretch_poplin.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "terlenka",
+"dim": [
+265.70814767607123,
+266.2999927997589
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/terlenka.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "terry_cloth",
+"dim": [
+367.0535953781794,
+363.20000886917114
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/terry_cloth.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "velour_velvet",
+"dim": [
+284.22817052147235,
+273.499995470047
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/velour_velvet.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "waffle_pique_cotton",
+"dim": [
+280.787176718274,
+276.8000066280365
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/waffle_pique_cotton.png?width=256&height=256"
+},
+{
+"q": "fabric",
+"o": "polyhaven",
+"id": "wool_boucle",
+"dim": [
+314.78237097288206,
+390.10000228881836
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/wool_boucle.png?width=256&height=256"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather037",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather037.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather038",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather038.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather039",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather039.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather030",
+"dim": [
+45,
+45
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather030.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather026",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather026.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather034C",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather034C.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather027",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather027.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather033A",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather033A.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather035D",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather035D.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather032",
+"dim": [
+45,
+45
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather032.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather033C",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather033C.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather028",
+"dim": [
+45,
+45
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather028.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather034D",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather034D.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather014",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather014.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather031",
+"dim": [
+45,
+45
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather031.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather011",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather011.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather036D",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather036D.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather025",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather025.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather033B",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather033B.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather029",
+"dim": [
+45,
+45
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather029.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather008",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather008.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather012",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather012.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather024",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather024.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather023",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather023.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather022",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather022.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather035C",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather035C.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather009",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather009.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather021",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather021.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather034A",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather034A.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather034B",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather034B.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather004",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather004.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather035A",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather035A.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather001",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather001.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather035B",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather035B.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather002",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather002.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather036C",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather036C.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather013",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather013.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather005",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather005.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather018",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather018.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather036B",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather036B.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather016",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather016.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather036A",
+"dim": [
+30,
+30
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather036A.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather007",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather007.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather010",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather010.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather020",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather020.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather015",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather015.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather003",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather003.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather017",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather017.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather006",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather006.png"
+},
+{
+"q": "leather",
+"o": "ambientcg",
+"id": "Leather019",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leather019.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "ScatteredLeaves008",
+"dim": [
+230,
+230
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves008.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "Ground077",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground077.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "Leaf001",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leaf001.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "ScatteredLeaves001",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves001.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "ScatteredLeaves006",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves006.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "ScatteredLeaves007",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves007.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "Leaf003",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leaf003.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "ScatteredLeaves004",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves004.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "ScatteredLeaves003",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves003.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "ScatteredLeaves005",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves005.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "ScatteredLeaves002",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves002.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "Ground011",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground011.png"
+},
+{
+"q": "leaf",
+"o": "ambientcg",
+"id": "Leaf002",
+"dim": [
+0,
+0
+],
+"mini": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leaf002.png"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "dry_decay_leaves",
+"dim": [
+2000,
+2000
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/dry_decay_leaves.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "flower_scattered_asphalt",
+"dim": [
+1800.0000715255737,
+1800.0000715255737
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/flower_scattered_asphalt.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "forest_ground_05",
+"dim": [
+2000,
+2000
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/forest_ground_05.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "forest_leaves_02",
+"dim": [
+3000.9725093841553,
+3000.9801387786865
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/forest_leaves_02.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "forrest_ground_03",
+"dim": [
+2000,
+2000
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/forrest_ground_03.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "leaf_scattered_gravel",
+"dim": [
+1800.0000715255737,
+1800.0000715255737
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/leaf_scattered_gravel.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "leafy_grass",
+"dim": [
+2000,
+2000
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/leafy_grass.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "winter_leaves",
+"dim": [
+1999.9996423721313,
+1999.9996423721313
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/winter_leaves.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "worn_asphalt",
+"dim": [
+2000,
+2000
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/worn_asphalt.png?width=256&height=256"
+},
+{
+"q": "leaf",
+"o": "polyhaven",
+"id": "yellow_flower_mulch",
+"dim": [
+2000,
+2000
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/yellow_flower_mulch.png?width=256&height=256"
+},
+{
+"q": "foliage",
+"o": "polyhaven",
+"id": "forrest_ground_01",
+"dim": [
+2000,
+2000
+],
+"mini": "https://cdn.polyhaven.com/asset_img/thumbs/forrest_ground_01.png?width=256&height=256"
+}
+]
