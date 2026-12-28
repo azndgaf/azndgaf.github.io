@@ -104,7 +104,7 @@ function luzesDoTransito(){ const L = luz.vivas; L.length = 0; if (U.lampOn.valu
 
 /* ---------- pós-processamento ---------- */
 const touch = matchMedia('(pointer:coarse)').matches;
-const composer = new EffectComposer(renderer, Object.assign(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 }), { depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }));      // sem MSAA: no teste real ele custava 12 dos 20 ms; o serrilhado é tratado pelo SMAA no fim
+const composer = new EffectComposer(renderer, Object.assign(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: PLACA.tipo === 'dedicada' && new URLSearchParams(location.search).get('msaa') !== '0' ? 4 : 0 }), { depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }));      // sem MSAA: no teste real ele custava 12 dos 20 ms; o serrilhado é tratado pelo SMAA no fim
 composer.addPass(new RenderPass(scene, camera));
 // limita o brilho máximo antes do bloom, para um farol colado na câmera não estourar a tela inteira
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
@@ -167,7 +167,7 @@ const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .33, aa: 0, taps: 4, rain: 
 // a dedicada entra em Ultra (meta: 12 ms de GPU). O nome vem do próprio navegador; a classificação é pelo nome, então placa que eu não reconheço fica como antes (Ultra, com a qualidade automática cuidando)
 const META = PLACA.integrada ? { gpuPesado: 31, gpuFolgado: 24, gpuAlvo: 26, fpsPesado: 27, fpsFolgado: 40, teto: 'med', resMax: .8, texto: 'meta: 30 quadros estáveis em Média, resolução até 80%' }
   : { gpuPesado: 15.5, gpuFolgado: 11, gpuAlvo: 12.5, fpsPesado: 52, fpsFolgado: 58.5, teto: 'ultra', resMax: 1, texto: 'meta: GPU até 12 ms no Ultra' };
-window.__placa = PLACA; const RES_MIN = PLACA.integrada ? .6 : .78;      // piso da resolução automática: abaixo disso a imagem embaça mais do que a troca de qualidade
+if (PLACA.tipo === 'dedicada'){ QUAL.ultra.budget = 4.9e6; QUAL.ultra.refl = 1280; } window.__placa = PLACA; const RES_MIN = PLACA.integrada ? .6 : PLACA.tipo === 'dedicada' ? .66 : .78;      // piso da resolução automática: abaixo disso a imagem embaça mais do que a troca de qualidade
 let quality = touch ? 'low' : META.teto, resScale = META.resMax, manualQ = false, fixedRes = null;
 const QNAME = { low: 'Baixa', med: 'Média', ultra: 'Ultra' };
 function resize(){
@@ -697,6 +697,7 @@ function loop(now){
       if (pesou >= 2 && calmo){
         good = pesou = 0;
         if (resScale > RES_MIN){ resScale = Math.max(RES_MIN, resScale * (gpuAvg !== null ? clamp(Math.sqrt((META.gpuAlvo + .5) / gpuAvg), .8, .95) : .88)); resize(); }
+        else if (composer.renderTarget1.samples){ for (const k of ['renderTarget1', 'renderTarget2']){ composer[k].samples = 0; composer[k].dispose(); } }
         else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = META.resMax; resize(); toast(`Placa de vídeo no limite: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
       } else if (folgado && ++good >= 2){
         // sobe de uma vez o quanto a folga permite (o custo cresce com o número de pontos, então o passo é a raiz da folga), até 30% por vez
