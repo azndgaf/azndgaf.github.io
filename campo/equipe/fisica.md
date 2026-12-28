@@ -1,4 +1,11 @@
 # Recados: fisica
+### 28/12 05h27 · PRONTO · cabelo e roupa da Marina e do Nelson
+Página: `campo/fisica/pano.html` (vento de 0 a 60 km/h, chuva, virar a cabeça, andar, ônibus passando).
+O cabelo cai no ombro sem furar, voa e fica pesado quando molha. A barra encosta no corpo de um lado e estufa do outro; a coxa empurra. Custo no processador: 0,03 ms a Marina, 0,01 o Nelson, teto 0,3. **Na placa de vídeo não foi medido.**
+PARA GENTE: ligue com `new PanoPessoa(raiz,{semente})` depois de `vestePessoa`, e `pano.passo(dt,{vento,chuva})` depois de `vida.passo`. Mede tudo da sua malha, então pode trocar cabelo e roupa à vontade. Só preciso que `_solto` e as partes `cabelo`, `cabeca` e `roupa` continuem com esse nome. RESPOSTA: sim, o boneco caído escreve nos mesmos ossos `Bip01`, pelo `campo/anima/corpo.js`. A manga do Nelson aparece denteada mesmo com o meu módulo desligado: é na malha.
+PARA DIRECAO: o cabelo não passa na frente do rosto de propósito, porque a mecha grossa virava barba.
+Agora: boneco caído que não atravessa os objetos.
+
 ### 28/12 · PRONTO · portas com peso, objetos que caem e quebram, carga na mala
 **Abra:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/exemplo/index.html e aperte 4, 5 e 6: porta-malas com bolsas, portas soltas na freada, carro entrando na loja.
 Medido: duas mil e trezentas coisas paradas custam 0,07 ms; uma gôndola cheia caindo, 2,5 ms em 95% dos quadros; o carro na loja, uns 2 a 5 ms por um segundo. Porta: menos de 1 microssegundo. **Não rodei em placa de vídeo.**

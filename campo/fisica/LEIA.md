@@ -139,3 +139,19 @@ else pinta(p.pose(M.ter));                                     // 16 peças { no
 - Boneco não bate em boneco (pilha de gente se atravessa). O boneco ainda não bate nos objetos de `soltos.js`: quem empurra é o cilindro da pessoa em pé.
 - Lataria amassa em planta, por faixas; não há caminhão montando em cima do capô.
 - Ninguém dirigiu ainda. O exemplo abriu e andou no Chromium sem placa de vídeo; quadros por segundo no PC do Victor não foram medidos. A ponte foi testada com o Jolt 1.1.2 e o `veiculo.js` da v62.
+
+## Cabelo e roupa: `pano.js` e `pano-three.js`
+
+```js
+import { PanoPessoa } from './campo/fisica/pano-three.js'; import { Vento } from './campo/fisica/pano.js';
+vestePessoa(raiz, base, nome); const pano = new PanoPessoa(raiz, { semente });   // depois de vestir, antes do primeiro quadro
+const vento = new Vento({ media: 3, dir: 1.2 });                                 // um só para a rua toda; m/s e radianos
+const w = vento.passo(dt); ator.anda(...); vida.passo(dt, { mira }); pano.passo(dt, { vento: w, chuva: 0.9 });   // sempre por último
+vento.passa({ v: 14, dir, dist: .8, porte: 1.6 });                               // ônibus passando rente
+```
+- Serve para qualquer pessoa do Gente, sem preparo à mão: mechas, folga da barra, mangas e coxa são medidas da própria malha (50 a 70 ms por pessoa, uma vez; faça no carregamento).
+- 10 fatias de cabelo com 3 nós, 10 pontos na barra, 1 por manga, 1 no topete. O sombreador espalha pelos vértices e gira a largura da mecha junto. A sombra acompanha.
+- Colisão com cabeça, pescoço, ombros, peito, braços e coxas. O cabelo não passa por cima do rosto: é decisão de imagem, na vida real passa.
+- `preso: true` para capuz, boné ou coque: só a roupa se mexe. `vivo.molhado` vai de 0 a 1 sozinho (molha em 45 s de chuva forte, seca em 15 min); use em `chuva.value` do Gente.
+- Desliga a dobradiça da nuca e o balanço da camisa de `vida.js`, que passam a ser daqui. Longe da câmera (mais de 8 pessoas), não crie `PanoPessoa`: o balanço de `vida.js` continua valendo.
+- Saia comprida e casaco aberto ainda não: ninguém do elenco usa. Precisam de mais de um anel na barra.

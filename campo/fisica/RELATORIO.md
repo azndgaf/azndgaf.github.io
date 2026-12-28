@@ -241,3 +241,19 @@ Corpo
 **Aproximações novas.** Massas, atritos e torques de porta são estimados. A energia que quebra vidro foi ajustada para a queda da patente; em pancada com apoio macio a literatura mede 30 a 40 J (Bolliger, 2009), e o modelo só trata isso por um fator de maciez. Contato de objeto é por pontos: aresta contra aresta passa. Carga mais para um lado inclina o carro, mas não muda o centro de massa lateral na curva. Teto que amassa usa resistência estimada. Acima de 90 objetos mexendo o cálculo fica mais grosso para caber no tempo: o carro na loja pede uns 2 a 5 ms por quadro durante um segundo.
 **Ajuste perdido:** `turmalina-seis-bocas` faz 7,9 s e a ficha estimada diz 6,3; com aquela potência e aquele peso não dá.
 
+
+## Cabelo e roupa (`testes/pano.mjs`, malhas da Marina e do Nelson)
+
+Estes números são do simulador. **Não achei medida real de mecha cacheada nem de camisa solta no corpo para pôr ao lado**: o ponto em que o cabelo deita 45 graus (6,2 m/s), a mola do tecido e a gramatura (180 g/m² seca, 420 molhada) são estimativas.
+
+| O quê | Resultado |
+|---|---|
+| Ponta do cabelo a 10, 20, 40 e 60 km/h | 1,6; 5,1; 10,6; 13,1 cm em média |
+| Barra da camisa a 10, 20, 40 e 60 km/h, pico | 3,8; 6,5; 8,5; 9,4 cm (Marina) |
+| Virar a cabeça 75 graus em 0,35 s | fica 6,5 cm para trás, assenta em 1,9 s |
+| Fios dentro do ombro ao virar | 0,4%, contra 9,6% com o cabelo rígido |
+| Fios dentro do ombro, vento de 43 km/h pelas costas | 2,7% |
+| Molhado, mesmo vento | ponta 3,1 cm contra 9,4 seco |
+| Custo por pessoa, processador deste computador de teste | 32 µs a Marina, 8 µs o Nelson (teto pedido: 300) |
+
+Fraco: o custo na placa de vídeo não foi medido; a normal não gira com a mecha, então o brilho do cabelo fica o do repouso; a 30 e a 144 quadros até 2 mechas podem cair de lados diferentes do ombro.

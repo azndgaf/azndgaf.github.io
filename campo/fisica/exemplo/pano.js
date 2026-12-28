@@ -1,0 +1,42 @@
+// Página de prova do cabelo e da roupa: Marina e Nelson do Gente, animação do Anima, vento e chuva da Física. Só tela.
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { abreBanco, Ator } from '../../anima/anima.js'; import { vestePessoa, chuva } from '../../personagem/jogo.js'; import { Vida } from '../../personagem/vida.js'; import { preparaTom, iluminaCena, focaLuz } from '../../personagem/luz.js';
+import { PanoPessoa } from '../pano-three.js'; import { Vento } from '../pano.js';
+const $ = (s) => document.querySelector(s), V = THREE.Vector3, Q = new URLSearchParams(location.search), teste = Q.has('teste'), GENTE = new URL('../../personagem/pessoas/', import.meta.url).href;
+preparaTom(); const R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: teste }); R.toneMapping = THREE.CustomToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(R.domElement);
+const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .05, 80); iluminaCena(R, S, 'dia'); S.background = new THREE.Color(S.userData.fundo); S.fog = new THREE.Fog(S.userData.fundo, 14, 34);
+{ const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#8b8780'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 5000; i++) { const v = 110 + Math.random() * 60 | 0; x.fillStyle = `rgba(${v},${v - 3},${v - 9},.3)`; x.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 1.5); } x.strokeStyle = 'rgba(52,49,45,.7)'; x.strokeRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(60, 60); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ map: t, roughness: .92 })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; S.add(m); }
+// biruta: para ler de onde vem o vento
+const banco = await abreBanco(new URL('../../anima/clipes/', import.meta.url).href, { partes: ['base'] }), gl = new GLTFLoader();
+async function traz(nome, sexo, x, semente) {
+  const b = `${GENTE}${nome}/`, r = (await gl.loadAsync(`${b}${nome}-l0.glb`)).scene; vestePessoa(r, b, nome); S.add(r); r.updateMatrixWorld(true);
+  const w = (n) => r.getObjectByName('Bip01_' + n).getWorldPosition(new V()), perna = w('L_Thigh').distanceTo(w('L_Foot')), a = new Ator(r, banco, { sexo, jeito: 'comum', semente, escala: perna / (sexo === 'f' ? .835 : .8), chao: () => 0 });
+  return { nome, r, a, v: new Vida(r, { semente }), pano: new PanoPessoa(r, { semente }), cab: r.getObjectByName('Bip01_Head'), x0: x, x, z: 0, vx: 0, vz: 0, olhar: 0 };
+}
+const GTE = [await traz('marina', 'f', -.42, 1), await traz('nelson', 'm', .42, 2)];
+let km = 12, chove = false, anda = false, t = 0, viraT = -9, sobe = 0; const vento = new Vento({ media: km / 3.6, dir: 1.15 }), alvo = new V(0, 1.32, 0), mira = new V(); let az = .12, dist = 3.1, alt = 1.45, foco = null, arr = null;
+const cv = R.domElement; cv.onpointerdown = (e) => { arr = [e.clientX, e.clientY, az, alt]; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = (e) => { if (arr) { az = arr[2] - (e.clientX - arr[0]) * .006; alt = Math.min(3, Math.max(.3, arr[3] + (e.clientY - arr[1]) * .005)); } }; cv.onpointerup = () => arr = null; cv.addEventListener('wheel', (e) => { e.preventDefault(); dist = Math.min(8, Math.max(.8, dist * (1 + e.deltaY * .001))); }, { passive: false });
+// chuva em traços
+const NG = 900, gp = new Float32Array(NG * 6), gs = Array.from({ length: NG }, () => [Math.random() * 6 - 3, Math.random() * 4, Math.random() * 6 - 3]), gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(gp, 3)); const gotas = new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: 0xdfe8f0, transparent: true, opacity: .32 })); gotas.frustumCulled = false; gotas.visible = false; S.add(gotas);
+let custo = 0; const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), qi = new THREE.Quaternion(), YY = new V(0, 1, 0);
+export function passo(dt) {
+  t += dt; vento.media = km / 3.6; const w = vento.passo(dt); chuva.value = Math.max(...GTE.map((p) => p.pano.vivo.molhado)) * .9;
+  const u = t - viraT, s = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, giro = u < 6 ? (s(u / .3) - 2 * s((u - 1.4) / .4) + s((u - 2.7) / .4)) * 1.05 : 0; let c = 0;
+  for (const p of GTE) {
+    let vz = 0; if (anda) { const f = (t - sobe) % 9; vz = f < 4 ? 1.35 : f > 4.5 && f < 8.5 ? -1.35 : 0; if (Math.abs(vz)) p.olhar = vz > 0 ? 0 : Math.PI; } else { const d = -p.z; vz = Math.abs(d) < .05 ? 0 : Math.max(-1.3, Math.min(1.3, d * 1.5)); if (!vz) p.olhar = 0; else p.olhar = vz > 0 ? 0 : Math.PI; }
+    p.vz += (vz - p.vz) * (1 - Math.exp(-dt * 6)); if (!vz && Math.abs(p.vz) < .04) p.vz = 0; p.z += p.vz * dt;
+    p.a.anda(dt, { x: p.x, y: 0, z: p.z, vx: 0, vz: p.vz, olhar: p.olhar, mira: giro || anda ? null : cam.position }); p.v.passo(dt, { mira: giro ? null : cam.position });
+    if (giro) { p.r.updateMatrixWorld(true); p.cab.parent.getWorldQuaternion(q1); q2.setFromAxisAngle(YY, giro); qi.copy(q1).invert().multiply(q2).multiply(q1); p.cab.quaternion.premultiply(qi); }
+    const a = performance.now(); if (!window.semPano) p.pano.passo(dt, { vento: w, chuva: chove ? .9 : 0 }); c += performance.now() - a;
+  }
+  custo += (c / GTE.length - custo) * .05;
+  if (gotas.visible = chove) { for (let i = 0; i < NG; i++) { const g = gs[i]; g[1] -= 8.5 * dt; g[0] += w[0] * dt; g[2] += w[2] * dt; if (g[1] < 0) { g[0] = Math.random() * 6 - 3; g[1] = 4; g[2] = Math.random() * 6 - 3; } gp.set([g[0], g[1], g[2], g[0] - w[0] * .012, g[1] + .1, g[2] - w[2] * .012], i * 6); } gg.attributes.position.needsUpdate = true; }
+}
+export function camera() { const w = innerWidth, h = innerHeight, pr = Math.min(2, devicePixelRatio || 1); if (cam.userData.w !== w || cam.userData.h !== h) { cam.userData.w = w; cam.userData.h = h; R.setPixelRatio(pr); R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); } const d = dist * (cam.aspect < 1 ? 1.5 : 1), f = foco === null ? null : GTE[foco]; alvo.set(f ? f.x : 0, f ? 1.4 : 1.22, f ? f.z : (GTE[0].z + GTE[1].z) / 2); cam.position.set(alvo.x + Math.sin(az) * d, alt, alvo.z + Math.cos(az) * d); cam.lookAt(alvo); focaLuz(S, mira.set(alvo.x, 1, alvo.z), 1.4); }
+const b = (n, f, liga) => { const o = document.createElement('button'); o.textContent = n; if (liga) o.setAttribute('aria-pressed', 'false'); o.onclick = () => { const r = f(); if (liga) o.setAttribute('aria-pressed', String(!!r)); }; $('#acoes').append(o); return o; };
+$('#vento').oninput = (e) => { km = +e.target.value; $('#km').textContent = km + ' km/h'; };
+b('Chuva', () => chove = !chove, true); b('Virar a cabeça', () => { viraT = t; }); b('Andar', () => { sobe = t; return anda = !anda; }, true); b('Passar um ônibus', () => vento.passa({ v: 14, dir: Math.PI / 2, dist: .8, porte: 1.6 })); b('Secar agora', () => { for (const p of GTE) p.pano.vivo.molhado = 0; }); const bf = b('Ver de perto', () => { foco = foco === null ? 0 : foco === 0 ? 1 : null; dist = foco === null ? 3.1 : 1.5; bf.textContent = foco === null ? 'Ver de perto' : foco ? 'Ver os dois' : 'Ver o Nelson'; });
+let ant = 0, q = 0, qt = 0, mao = teste, painel = 0;
+function quadro(a) { if (mao) return; requestAnimationFrame(quadro); const dt = Math.min(.05, (a - ant) / 1000 || .016); ant = a; q++; qt += dt; passo(dt); camera(); R.render(S, cam); if ((painel += dt) > .4) { const w = vento.v; $('#n').innerHTML = `<dl><dt>Quadros por segundo</dt><dd>${Math.round(q / qt)}</dd><dt>Vento agora</dt><dd>${Math.round(Math.hypot(w[0], w[2]) * 3.6)} km/h</dd><dt>Molhado</dt><dd>${Math.round(GTE[0].pano.vivo.molhado * 100)}%</dd><dt>Conta por pessoa</dt><dd>${custo.toFixed(2).replace('.', ',')} ms</dd></dl>`; painel = q = qt = 0; } }
+$('#carga').remove(); requestAnimationFrame(quadro);
+window.prova = { GTE, cam, S, R, vento, roda(seg, o = {}) { if ('km' in o) km = o.km; if ('chove' in o) chove = o.chove; if (o.vira) viraT = t; if ('anda' in o) { anda = o.anda; sobe = t; } if ('az' in o) az = o.az; if ('dist' in o) dist = o.dist; if ('foco' in o) foco = o.foco; if (o.molha !== undefined) for (const p of GTE) p.pano.vivo.molhado = o.molha; for (let i = 0; i < Math.round(seg * 60); i++) { passo(1 / 60); camera(); } R.render(S, cam); return custo; } };
