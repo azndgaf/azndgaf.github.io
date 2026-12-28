@@ -1,6 +1,6 @@
 // O que as pessoas carregam: mochila, bolsa atravessada, sacola, copo, crachá, fone e guarda-chuva. Malha leve, uma chamada de desenho por tipo.
 // Tudo é medido no corpo de cada avatar: a mochila encosta nas costas dele, a alça dá a volta no tronco dele.
-import { THREE } from '../shared.js?v=66';
+import { THREE } from '../shared.js?v=69';
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, Qt = THREE.Quaternion, BR = [1, 1, 1], ESC = [.05, .05, .055], CZ = [.32, .33, .35], CL = [.86, .85, .82];
 class Molde { constructor(){ this.p = []; this.c = []; this.i = []; }
   poe(g, cor, m){ if (m) g.applyMatrix4(m); const b = this.p.length / 3, P = g.attributes.position.array, n = P.length / 3; for (const v of P) this.p.push(v); for (let k = 0; k < n; k++) this.c.push(...cor); if (g.index) for (const x of g.index.array) this.i.push(b + x); else for (let k = 0; k < n; k++) this.i.push(b + k); return this; }

@@ -1,5 +1,5 @@
 // O pouco que aparece por cima da cena: o que está na mira, a cesta, a legenda e a lista do provador. Some inteiro com a interface do jogo (Shift+H).
-import { RAIZ } from './comodo.js';
+import { RAIZ } from './comodo.js?v=69';
 const CSS = `@font-face{font-family:"BC int";src:url(${RAIZ}filme/BC-Medium.ttf);font-weight:500}@font-face{font-family:"BC int";src:url(${RAIZ}filme/BC-Bold.ttf);font-weight:700}
 #int{position:fixed;inset:0;z-index:40;pointer-events:none;font:500 17px/1.3 "BC int","Arial Narrow",sans-serif;color:#f4f2ec}body.nohud #int>:not(.compra-raiz){display:none}
 #int .mira{position:absolute;left:50%;top:calc(50% + 26px);transform:translateX(-50%);white-space:nowrap;background:#111210e0;border-radius:3px;padding:5px 12px 6px;display:flex;gap:10px;align-items:baseline}#int .mira:empty{display:none}#int .mira i{font-style:normal;font-weight:700;color:#111210;background:#f4f2ec;border-radius:2px;padding:0 6px}#int .mira b{font-variant-numeric:tabular-nums;color:#e9c46a}

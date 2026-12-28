@@ -1,5 +1,5 @@
 // Lê os carros empacotados por tools/carros/empacota.py (posição com menos de 0,1 mm de erro) e devolve os degraus como grupos do three, do jeito que js/cars.js espera.
-import { THREE } from './shared.js?v=66';
+import { THREE } from './shared.js?v=69';
 export async function abrePac(resposta){
   let b = await resposta.arrayBuffer(); const g = new Uint8Array(b, 0, 2); if (g[0] === 0x1f && g[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const v = new DataView(b), nh = v.getUint32(4, true), cab = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, nh))), base = 8 + nh, raiz = new THREE.Group();

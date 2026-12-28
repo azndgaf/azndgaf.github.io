@@ -1,6 +1,6 @@
 // A quadra da Rua Augusta, da Paulista à Luís Coelho: por onde se anda, até onde, e em que porta se entra. Dado da Obra (obra/dados/augusta-vias.json, CC BY-SA 4.0, derivado do GeoSampa).
 // Módulo puro. A calçada é uma linha com metros (s) e um lado: l positivo é para o prédio, negativo para o meio-fio.
-import { lim } from './base.js?v=66';
+import { lim } from './base.js?v=69';
 
 const naLinha = (l, z) => { for (let i = 1; i < l.length; i++){ const a = l[i - 1], b = l[i], lo = Math.min(a[1], b[1]), hi = Math.max(a[1], b[1]); if (z >= lo && z <= hi) return a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1] || 1); } return l[Math.abs(l[0][1] - z) < Math.abs(l[l.length - 1][1] - z) ? 0 : l.length - 1][0]; };
 // hora em que a porta está aberta, por ramo. ESTIMADO

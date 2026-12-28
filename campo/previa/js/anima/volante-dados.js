@@ -1,5 +1,5 @@
 // Os doze carros da frota nos eixos da cabine (+X esquerda, +Z frente). Volante, banco e espelhos vêm de campo/carros/frota/frota.json; teto, peitoril e porta foram medidos na malha.
-import { cabine } from './aovolante.js?v=66';
+import { cabine } from './aovolante.js?v=69';
 export const EXTRA = { bijuteria: { airbag: true }, 421: { airbag: true }, grisalho: { airbag: true, cambio: 'auto' }, cidadao: { airbag: true, cambio: 'auto' } }; // air bag é obrigatório no Brasil em carro novo desde 2014
 // info: a linha do carro na frota (ou no catálogo do jogo). x0: quanto somar ao eixo +X do carro para o zero cair entre os eixos
 export function cabineDe(info, { x0 = null, vidroAberto = false } = {}){ const pv = info.pivos || {}, xs = (info.rodas || [[0]]).map((r) => r[0]), z0 = x0 ?? (Math.max(...xs) + Math.min(...xs)) / 2, m = (q) => [-q[2], q[1], q[0] - z0], b = info.banco || [info.len / 2 - 2.12, Math.min(.5, info.alt * .3), -.36], volante = m(pv.volante || [b[0] + .49, b[1] + .51, b[2]]), banco = m(b), e = pv.retrovisor_e, d = pv.retrovisor_d, F = EXTRA[info.id] || {};

@@ -1,7 +1,7 @@
 // Tomar carro: como a cena corre, como a vítima reage, alarme, rastreador e o desmanche inventado.
 // Tudo é regra de jogo. Não há aqui método real de abrir, ligar ou desmontar carro.
 // CARRO COM CRIANÇA NÃO PODE SER LEVADO, em nenhum jeito: `pode()` recusa antes de qualquer sorteio.
-import { criaSorte, criaFila, lim } from './base.js?v=66';
+import { criaSorte, criaFila, lim } from './base.js?v=69';
 
 // jeito de tomar. t: s da cena; crime: o que a testemunha vê; quem: 'ocupado' ou 'vazio'; anima: chave para a ANIMA; susto: quanto assusta (mais susto, menos reação)
 export const JEITOS = [

@@ -1,7 +1,7 @@
 // Denúncia: quem viu, de onde, com que clareza, se teve coragem de ligar, quanto demorou e o que descreveu.
 // Módulo puro. A descrição só tem o que muda de um dia para o outro: roupa, altura, acessório, carro e placa.
 // Pele, traço, origem e religião NÃO entram: `APARENCIA` é a lista fechada, e qualquer outro campo é ignorado.
-import { criaSorte, criaFila, lim, dist2 } from './base.js?v=66';
+import { criaSorte, criaFila, lim, dist2 } from './base.js?v=69';
 
 // peso: quanto o item conta na semelhança. ate: distância (m) em que uma pessoa de vista boa, de dia, ainda acerta o item.
 export const APARENCIA = {

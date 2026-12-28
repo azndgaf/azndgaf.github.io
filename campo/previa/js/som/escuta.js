@@ -3,8 +3,8 @@
 //   const lig = ligaSom(som, esc);                         // som: criaSom. Depois, a cada quadro, já com cid.passo feito:
 //   lig.quadro(dt, { x, z, fx, fz, vx, vz, y, dentro }, eventosDaCidade);      // eventos de cid.eventos(), que continuam seus
 // Eixos do jogo: X ao longo da avenida, Y para cima, Z para a direita de quem olha para +X. São os mesmos do som.js.
-import { criaSorte, lim } from './base.js?v=66';
-import { XS } from './mapa.js?v=66';
+import { criaSorte, lim } from './base.js?v=69';
+import { XS } from './mapa.js?v=69';
 
 // marcha: km/h a cada 1.000 giros, da primeira à última; sobe e desce: giro de troca; parado: marcha lenta. ESTIMADO, para soar certo
 export const CAMBIO = { popular: { m: [7.5, 14, 21, 28, 35], sobe: 2700, desce: 1350, parado: 830 }, gasto: { m: [7.2, 13.5, 20, 27, 33], sobe: 2900, desce: 1400, parado: 900 }, turbo: { m: [8.5, 15, 22, 30, 39, 47], sobe: 2350, desce: 1250, parado: 780 }, seis: { m: [9, 16, 24, 33, 43], sobe: 2400, desce: 1200, parado: 720 }, diesel: { m: [6.5, 12, 19, 27, 36], sobe: 2300, desce: 1150, parado: 800 }, eletrico: { m: [13], sobe: 1e9, desce: 0, parado: 0 }, moto160: { m: [7.2, 11.5, 16, 20.5, 25], sobe: 6200, desce: 3300, parado: 1450 }, moto600: { m: [12, 17, 22, 27, 31, 35], sobe: 5200, desce: 2600, parado: 1250 }, scooter: { m: [13], sobe: 1e9, desce: 0, parado: 1700 }, pesado: { m: [5.5, 10, 16, 24, 34], sobe: 2000, desce: 1050, parado: 620 } };

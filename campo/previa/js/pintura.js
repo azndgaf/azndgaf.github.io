@@ -2,9 +2,9 @@
 // Camadas, de baixo para cima: tinta (sólida, metálica, perolizada, fosca, vinil) > flocos > verniz com casca de laranja > desgaste e sujeira.
 // Tudo por projeção triplanar em METROS no espaço do objeto: não depende de UV e não escorrega quando o carro anda.
 import * as THREE from 'three';
-import { AGUA, agua } from './agua.js?v=66';
-import { PELE_DEF, PELE_GLSL } from './pelicula.js?v=66';
-import { SEGURO } from './limpo.js?v=66';
+import { AGUA, agua } from './agua.js?v=69';
+import { PELE_DEF, PELE_GLSL } from './pelicula.js?v=69';
+import { SEGURO } from './limpo.js?v=69';
 
 export const TIPOS = {
   solida:     { metal: 0.0, rug: 0.52, espec: 0.10, floco: 0.0, flop: 0.0, verniz: 1.0, vernizRug: 0.018, casca: 0.0030 },
@@ -172,8 +172,8 @@ const CORPO = /* glsl */`
     #endif
     normal = nOk(normal - g * .35); diffuseColor.rgb *= 1. - .16*ag.w; } // a gota também é lente: a tinta embaixo escurece e desloca
   #ifdef PIN_BORDA
-  // beira da chapa: a quina de 1 mm pegava o céu e virava tracinho claro picotado na fresta; de longe a fresta é uma linha escura contínua
-  { float lb = max(.0018, fwidth(vBorda)*1.15), fr = 1. - smoothstep(lb*.35, lb, vBorda); diffuseColor.rgb *= 1. - .7*fr; pinVerniz *= 1. - .94*fr; pinF0 *= 1. - .9*fr; roughnessFactor = mix(roughnessFactor, .95, fr); }
+  // beira da chapa: a quina de 1 mm pegava o céu e virava tracinho claro. Fio escuro de uns 3,5 mm de cada lado; quando o ponto da tela é maior que isso, o fio fica mais fraco em vez de mais grosso
+  { float px = max(fwidth(vBorda), 1e-5), lb = max(.0032, px*1.5), forca = min(1., .0085/(px*1.5 + .0052)), fr = (1. - smoothstep(0., lb, vBorda))*forca; diffuseColor.rgb *= 1. - .78*fr; pinVerniz *= 1. - .95*fr; pinF0 *= 1. - .9*fr; roughnessFactor = mix(roughnessFactor, .95, fr); }
   #endif
 }
 `;

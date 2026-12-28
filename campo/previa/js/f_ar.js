@@ -1,6 +1,6 @@
 // AR DA RUA: vento com rajada + empurrão e esteira de cada carro + ar quente do fogo + teto. Para fumaça, chama, papel e folha. Sem Three; traz a mesma conta em GLSL para a Luz.
 // const ar = new Ar({ media: 2, dir: 0 }); por quadro: ar.carro(id, x, z, yaw, v, info) para cada carro perto; ar.passo(dt); ar.em(x, y, z, out) -> out = [vx, vy, vz, rasgo]
-import { lim, suave, G } from './f_nucleo.js?v=66';
+import { lim, suave, G } from './f_nucleo.js?v=69';
 const N = 48, CASA = 1.2;                                     // rastro: um ponto a cada 1,2 m, 58 m para trás
 // esteira longe: déficit cai com x^(-2/3) (Howell 2011) e a largura cresce com x^(1/3), o que conserva o empuxo do arrasto. x = metros atrás da traseira
 export function esteira(x, o, f){ const g = Math.cbrt(1 + x / (1.35 * f.len)); o.sy = .36 * f.larg * g; o.sz = .42 * f.alt * g; o.u = Math.min(.75, f.CdA / (2 * Math.PI * o.sy * o.sz)); return o; }

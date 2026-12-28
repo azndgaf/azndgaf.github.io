@@ -1,10 +1,10 @@
 // A arma na mão do jogador, dentro do jogo. A regra é de tiro.js; o braço é o clipe mira_arma da Animação; a lataria furada é dirigir.tiro, do Dano; o som é do Som.
 // Botão direito mira, esquerdo atira, R recarrega, X guarda e saca. Sem arma no porte nada disto aparece.
-import { criaTiro } from './tiro.js?v=66';
-import { boxes, groundH } from '../shared.js?v=66';
+import { criaTiro } from './tiro.js?v=69';
+import { boxes, groundH } from '../shared.js?v=69';
 import * as THREE from 'three';
-import { std } from '../shared.js?v=66';
-import { alcanca } from '../anima/anima.js?v=66';
+import { std } from '../shared.js?v=69';
+import { alcanca } from '../anima/anima.js?v=69';
 
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, lim = (x, a, b) => Math.max(a, Math.min(b, x));
 // distância até a primeira caixa do cenário, num raio qualquer
@@ -37,7 +37,7 @@ export function criaArmaDoJogo({ R, P, C, dirigir, corpo, primeira, olhar, gira,
   addEventListener('pointerdown', (e) => { if (!document.pointerLockElement && !window.__STILL__ || !pode()) return; if (e.button === 2) quer = true; else if (e.button === 0){ if (!quer) quer = 'atirou'; aperta = true; } }, true);
   addEventListener('pointerup', (e) => { if (e.button === 2) quer = false; if (e.button === 0){ aperta = false; if (quer === 'atirou') setTimeout(() => { if (quer === 'atirou') quer = false; }, 900); } }, true); addEventListener('contextmenu', (e) => { if (T.arma) e.preventDefault(); }); addEventListener('blur', () => { quer = aperta = false; });
   addEventListener('keydown', (e) => { if (e.repeat || !podeMirar()) return; if (e.code === 'KeyX' && temArma().length){ saca(); e.stopImmediatePropagation(); } else if (e.code === 'KeyR' && T.arma){ if (T.recarrega()) soa((SOM[T.arma.id] || 'pistola') + '-pente-sai', .7); e.stopImmediatePropagation(); } }, true);
-  const p1 = new V3(), q1 = new Qt(), q2 = new Qt(), q3 = new Qt(), dir = new V3();
+  const p1 = new V3(), q1 = new Qt(), q2 = new Qt(), q3 = new Qt(), dir = new V3(), mt = new THREE.Matrix4(), zero = new V3(), cima = new V3(0, 1, 0);
   // depois do corpo, antes de desenhar. cam: a câmera do jogo, já no lugar deste quadro
   function filma(camera, dt){ const B = corpo(), A = B && B.ator, on = pode(); T.mira(on && !!quer); T.passo(dt); coice = Math.max(0, coice - dt * 7); if (volta > 1e-5){ const s = volta * Math.min(1, dt * 6); gira(0, -s); volta -= s; }      // o pulso devolve quase tudo
     aberto += ((T.mirando ? 1 : 0) - aberto) * Math.min(1, dt * 12); const a = T.arma;
@@ -47,11 +47,12 @@ export function criaArmaDoJogo({ R, P, C, dirigir, corpo, primeira, olhar, gira,
       if (mesh){ mesh.visible = !!F && on && B.visivel !== false; if (mesh.visible){
           // a coluna leva a mira para cima e para baixo; o braço já vem reto do clipe
           if (aberto > .02){ const gr = (olhar()[1] + coice * .045) * aberto; q1.setFromAxisAngle(p1.set(Math.cos(olhar()[0]), 0, -Math.sin(olhar()[0])), gr / 2); for (const n of ['Spine1', 'Spine2']){ const o = A.O(n); if (!o) continue; o.parent.getWorldQuaternion(q2); o.quaternion.premultiply(q3.copy(q2).invert().multiply(q1).multiply(q2)); o.updateMatrixWorld(true); } }
-          // nos olhos, a arma sobe para a linha da mira: as duas mãos vão juntas
-          if (primeira() && aberto > .02){ const D = A.O('R_Hand'), E = A.O('L_Hand'), pd = D.getWorldPosition(new V3()), pe = E.getWorldPosition(new V3()), qd = D.getWorldQuaternion(new Qt()), qe = E.getWorldQuaternion(new Qt()), y = olhar()[0], alvo = new V3().copy(camera.position).addScaledVector(dir, .34 - coice * .03); alvo.x += Math.cos(y) * .035; alvo.z += -Math.sin(y) * .035; alvo.y -= .125 - coice * .012; alvo.lerpVectors(pd, alvo, aberto * .999); const d = alvo.clone().sub(pd);
-            alcanca(A.O('R_UpperArm'), A.O('R_Forearm'), D, alvo); alcanca(A.O('L_UpperArm'), A.O('L_Forearm'), E, pe.add(d)); for (const [o, q] of [[D, qd], [E, qe]]){ o.parent.getWorldQuaternion(q2); o.quaternion.copy(q2.invert().multiply(q)); o.updateMatrixWorld(true); } }
-          const h = A.O('R_Hand'); h.updateMatrixWorld(true); h.getWorldPosition(p1); h.getWorldQuaternion(q1); mesh.position.fromArray(F.p).multiplyScalar(A.rig.scale.y || 1).applyQuaternion(q1).add(p1); mesh.quaternion.copy(q1).multiply(q2.fromArray(F.q)); } } }
-    if (flash){ tFlash -= dt; flash.visible = tFlash > 0; if (flash.visible) flash.material.rotation = Math.random() * 6; }
+          // o cano segue a mira: a mão gira o que falta, e a esquerda fecha por cima da direita. Nos olhos, as duas sobem para a linha de visão
+          const D = A.O('R_Hand'), E = A.O('L_Hand'), qa = new Qt().fromArray(F.q); if (aberto > .02){ const y = olhar()[0], lx = Math.cos(y), lz = -Math.sin(y), pd = D.getWorldPosition(new V3()), pe = E.getWorldPosition(new V3()), qd = D.getWorldQuaternion(new Qt()), qe = E.getWorldQuaternion(new Qt()), k = aberto * .999, alvo = pd.clone(); if (primeira()){ alvo.copy(camera.position).addScaledVector(dir, .36 - coice * .03); alvo.x += lx * .02; alvo.z += lz * .02; alvo.y -= .135 - coice * .012; } alvo.lerpVectors(pd, alvo, k);
+            mt.lookAt(dir, zero, cima); const quer = q3.setFromRotationMatrix(mt), falta = quer.clone().multiply(qd.clone().multiply(qa).invert()), meio = new Qt().slerp(falta, k); qd.premultiply(meio); const e = alvo.clone(); e.x -= lx * .052; e.z -= lz * .052; e.y -= .022; e.addScaledVector(dir, .012); pe.lerp(e, k);
+            alcanca(A.O('R_UpperArm'), A.O('R_Forearm'), D, alvo); alcanca(A.O('L_UpperArm'), A.O('L_Forearm'), E, pe); for (const [o, q] of [[D, qd], [E, qe]]){ o.parent.getWorldQuaternion(q2); o.quaternion.copy(q2.invert().multiply(q)); o.updateMatrixWorld(true); } }
+          D.getWorldPosition(p1); D.getWorldQuaternion(q1); mesh.position.fromArray(F.p).multiplyScalar(A.rig.scale.y || 1).applyQuaternion(q1).add(p1); mesh.quaternion.copy(q1).multiply(qa); } } }
+    if (flash){ tFlash -= dt; flash.visible = tFlash > 0; if (flash.visible) flash.scale.setScalar(primeira() ? .10 : .2), flash.material.rotation = Math.random() * 6; }
     if (aperta && T.mirando && aberto > .7) atira(); if ((tLivre -= dt) < 0){ tLivre = .12; livre = !T.mirando || T.livre(cam.o.toArray(), cam.u.toArray()); }
     mira.style.display = T.mirando ? 'block' : 'none'; if (T.mirando){ const px = innerHeight / 2 * Math.tan(T.abertura() * Math.PI / 180) / Math.tan(camera.fov * Math.PI / 360); mira.style.opacity = livre ? 1 : .22; for (const d of traco) d.style.transform = `rotate(${d.a}deg) translateX(${lim(px, 4, 120).toFixed(1)}px)`; }
     if ((tInt -= dt) < 0){ tInt = .1; bala.style.display = a && on ? 'block' : 'none'; if (a) bala.textContent = a.recarregando > 0 ? 'Recarregando' : `${a.balas} / ${a.reserva}`; } }

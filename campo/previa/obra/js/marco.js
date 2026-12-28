@@ -1,5 +1,5 @@
 // Marcos: o que é único na cidade e não sai do gerador de prédio. Aqui, o trecho da Paulista em volta do MASP. Mesma malha, mesmos dois materiais e mesmos níveis de detalhe do resto.
-import { T, C, mix, sat, cmix, sorte } from './malha.js'; import { folhagem } from './predio.js';
+import { T, C, mix, sat, cmix, sorte } from './malha.js?v=69'; import { folhagem } from './predio.js?v=69';
 const FORMA = 16, VERM = [178, 45, 40], CONC = [186, 178, 160], CONCE = [186, 180, 168], FERRO = [58, 60, 62], ALU = [150, 153, 154];
 const P = (m, cam, cor, suj = .4, lustro = 0, metal = 0) => m.mat(T.PAREDE, cam, cor, suj, lustro, metal);
 // caixa com chanfro b em todas as arestas: a quina pega luz. Coordenadas do mundo no quadro identidade (u = x, w = z)

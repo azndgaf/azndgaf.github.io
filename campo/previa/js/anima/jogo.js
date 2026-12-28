@@ -1,18 +1,18 @@
 // A animação nova dentro do jogo (paulista/js/people.js e gente.js), com os corpos que o jogo já tem. Entra por campo/anima/ligar-anima.mjs, só com ?anima=nova.
 // Longe: os clipes assados em textura, como o jogo já fazia, só que treze em vez de três. Até 12 m: o Ator, com vida, trava de pé, gesto e reação.
 // Com ?rua=nova lê a pessoa do Sistemas (p.gente); sem ela, decide o parado de cada um pela semente.
-import { pede } from '../placa.js?v=66';
-import { THREE, U, std, groundH, boxes } from '../shared.js?v=66';
+
+import { THREE, U, std, groundH, boxes } from '../shared.js?v=69';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Ator, Clipe } from './anima.js?v=66';
-import { criaCoisas, medeCorpo, sorteia, encaixes, ALCANCE } from './coisas.js?v=66';
+import { Ator, Clipe } from './anima.js?v=69';
+import { criaCoisas, medeCorpo, sorteia, encaixes, ALCANCE } from './coisas.js?v=69';
 export const LONGE = ["andar","pressa","solto","peso","celular","fala","ouve","encosta","senta","anda_gc","para_gc","anda_cobre","corre","chao"], K = Object.fromEntries(LONGE.map((n, i) => [n, i]));
 export const abreGz = async (f) => { const gl = new GLTFLoader(); let d = await (await fetch(new URL('./' + f, import.meta.url).href)).arrayBuffer(); const g = new Uint8Array(d, 0, 2); if (g[0] === 31 && g[1] === 139) d = await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return (await gl.parseAsync(d, '')).animations; };
 export const CLIPS = { m: LONGE.map((n) => 'm_' + n), f: LONGE.map((n) => 'f_' + n), arquivo: new URL('./longe.lev', import.meta.url).href };
 const PARADO = 2, ANDA = LONGE.map((n) => /^(anda|pressa|corre)/.test(n)), V3 = THREE.Vector3, M4 = THREE.Matrix4, TAU = 6.283185, volta = (x) => x - Math.round(x / TAU) * TAU, lim = (x, a, b) => Math.max(a, Math.min(b, x)), OSSO = { maoE: 0, maoD: 1, peito: 2, cabeca: 3, bacia: 4 }, NOME = ['L_Hand', 'R_Hand', 'Spine2', 'Head', 'Pelvis'];
 
 // ?anima=nova liga e ?anima=velha desliga; sem nada no endereço vale o que o ligar-anima.mjs gravou (--padrao: ligada)
-export const LIGADA = pede('anima');
+export const LIGADA = new URLSearchParams(location.search).get('anima') === 'nova';
 let abrindo = null; export const abrePerto = () => (abrindo ||= abre0());
 async function abre0(){ const gl = new GLTFLoader(), u = (f) => new URL('./' + f, import.meta.url).href, F = await (await fetch(u('perto.json'))).json(), b = { m: {}, f: {} }; await Promise.all(Object.keys(F).map(async (k) => { const s = k.slice(-1); let d = await (await fetch(u(`perto-${k}.glbz`))).arrayBuffer(); const g = new Uint8Array(d, 0, 2); if (g[0] === 31 && g[1] === 139) d = await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const G = await gl.parseAsync(d, ''); for (const c of G.animations) b[s][c.name] = new Clipe(c, F[k][c.name]); })); return b; }
 

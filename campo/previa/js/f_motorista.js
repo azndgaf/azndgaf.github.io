@@ -1,7 +1,7 @@
 // CORPO DE QUEM DIRIGE: balanço do tronco e da cabeça pela aceleração REAL do banco, cinto, volante, marcha e pedais. Sem Three, sem alocar por passo.
 // const m = new Motorista({ dono: 'marina', jeito: 'duas' }); por quadro: m.doCarro(dt, c)  (c = Carro da Física)  ou  m.passo(dt, { vx, vy, vz, yaw })  (trânsito simples); ler m.sai
 // Sinais em graus: lado + = pende para a DIREITA do carro; frente + = vai para a frente; cima em metros (+ = sai do banco). Cabeça é relativa ao tronco.
-import { lim, suave, G } from './f_nucleo.js?v=66';
+import { lim, suave, G } from './f_nucleo.js?v=69';
 // jeito: quanto o corpo cede e onde ficam as mãos. ESTIMADO, para cada um dirigir de um jeito
 export const JEITOS_MAO = { duas: { mole: 1, maos: [-60, 60] }, umdedo: { mole: 1.25, maos: [null, 10] }, janela: { mole: 1.15, maos: [null, 45] }, curvado: { mole: .75, maos: [-35, 35] } };
 class Mola { constructor(hz, z, teto){ this.w = 2 * Math.PI * hz; this.z = z; this.teto = teto; this.x = 0; this.v = 0; }

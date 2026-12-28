@@ -3,14 +3,14 @@
 // Sem Three e sem DOM. O jogo mexe no corpo e no carro (posição em `rua.jogador`); aqui mora o que cada coisa vale.
 //   const ciclo = criaCiclo({ rua: ligaRua(...), precos, falas, conta }); a cada quadro: ciclo.passo(dt); ações: ciclo.faz(id, ...) com o que `ciclo.acoes()` listar
 // Tudo é regra de jogo. Não há método real de abrir, ligar ou desmontar carro. CARRO COM CRIANÇA NÃO PODE SER LEVADO, e a dica nem aparece.
-import { criaSorte, dist2, lim } from './base.js?v=66';
-import { nomeDaCor } from './denuncia.js?v=66';
-import { valor, DESMANCHES } from './roubo.js?v=66';
-import { criaSaude, fere } from './armas.js?v=66';
-import { criaLoja } from './loja.js?v=66';
-import { criaBalcao } from './balcao.js?v=66';
-import { criaPorte } from './porte.js?v=66';
-import { escreve } from './dinheiro.js?v=66';
+import { criaSorte, dist2, lim } from './base.js?v=69';
+import { nomeDaCor } from './denuncia.js?v=69';
+import { valor, DESMANCHES } from './roubo.js?v=69';
+import { criaSaude, fere } from './armas.js?v=69';
+import { criaLoja } from './loja.js?v=69';
+import { criaBalcao } from './balcao.js?v=69';
+import { criaPorte } from './porte.js?v=69';
+import { escreve } from './dinheiro.js?v=69';
 
 export const FASES = ['procura', 'tomando', 'dirige', 'a_pe', 'viagem', 'desmanche', 'padaria', 'balcao', 'fim', 'detido', 'hospital', 'morto'];
 export const REGRA = { alcance: 3.4, esfriaMin: 150, some: 14, recolhe: 6, idaMin: 35, voltaMin: 40, porta: 3, borda: 16, segDetido: 6, camera: [28, 48], leituras: 3, viaturaPerto: .36, notaEm: [3, 8] };

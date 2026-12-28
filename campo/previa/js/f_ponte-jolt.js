@@ -1,6 +1,6 @@
 // PONTE com o jogo de hoje (Jolt 1.1.2, js/veiculo.js). Mesma cara da classe Carro de lá: entrada, comando, estado, poe, tranco, tira, v, freiaRodas, corpo, rodas, F, repouso.
 // O Jolt continua dono do mundo (prédio, peça solta, boneco). O carro anda com carro.js e a lataria amassa com batida.js; no Jolt ele é uma caixa MENOR (sem a zona que amassa), que só serve de última barreira e de corpo para as peças e pessoas baterem.
-import { Carro as Fisico } from './f_carro.js?v=66'; import { ficha } from './f_fichas.js?v=66'; import { Terreno } from './f_terreno.js?v=66'; import { Batidas, carcaca, casca } from './f_batida.js?v=66'; import { lim } from './f_nucleo.js?v=66'; import { Mundo } from './f_mundo.js?v=66';
+import { Carro as Fisico } from './f_carro.js?v=69'; import { ficha } from './f_fichas.js?v=69'; import { Terreno } from './f_terreno.js?v=69'; import { Batidas, carcaca, casca } from './f_batida.js?v=69'; import { lim } from './f_nucleo.js?v=69'; import { Mundo } from './f_mundo.js?v=69';
 const KGFM = 9.80665;
 // ficha antiga do jogo (FICHAS do veiculo.js) -> formato do catálogo. Serve para os modelos que ainda não têm carro nosso
 export function doJogo(info, rodas, F){

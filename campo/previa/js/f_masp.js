@@ -1,9 +1,9 @@
 // O TRECHO DO MASP NOVO para a física e para o pé: rampas, esquinas redondas e o que faltava na colisão. Sem Three.js e sem DOM.
-//   import { poeMasp, alturaMasp, caixasDoMasp } from './f_masp.js?v=66';
+//   import { poeMasp, alturaMasp, caixasDoMasp } from './f_masp.js?v=69';
 //   caixas = caixasDoMasp(caixas)          antes de limpa({ ..., caixas })
 //   poeMasp(fis.ter)                       depois de monta() criar as lajes (fis = o que liga(mundo) devolve)
 //   groundH(x, z) => alturaMasp(x, z, y)   y = altura que o jogo já calcula; para gente, câmera, marca de pneu
-import { Terreno } from './f_terreno.js?v=66';
+import { Terreno } from './f_terreno.js?v=69';
 export const AREA = { x0: -112, x1: 200, z0: -60, z1: 62 };
 const GUIA = 13.8, RUAS = [[-52.5, 6.5, [-1, 1]], [45, 6, [1]], [127, 6.5, [-1, 1]]], RAIO = 4.2;
 // centro das rampas na linha da guia, como em campo/obra/js/rua.js: faixas da Paulista e bocas das travessas

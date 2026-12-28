@@ -2,9 +2,9 @@
 // Módulo puro, sem Three.js e sem DOM. Eixos do jogo. Velocidade em m/s, distância em m, tempo em s.
 // Cada veículo guarda `via`, `f` (faixa; a última é o corredor) e `s`, a posição do PARA-CHOQUE DA FRENTE.
 // s negativo quer dizer que ele ainda está atravessando o cruzamento anterior.
-import { criaSorte, criaFila, lim, placaDe } from './base.js?v=66';
-import { sinal, restoAmarelo } from './mapa.js?v=66';
-import { ruaAberta } from './ritmo.js?v=66';
+import { criaSorte, criaFila, lim, placaDe } from './base.js?v=69';
+import { sinal, restoAmarelo } from './mapa.js?v=69';
+import { ruaAberta } from './ritmo.js?v=69';
 
 // v0: fração do limite; T: tempo de seguimento; a, b: arranque e freada confortáveis; paciencia: s até buzinar; seta: chance de dar;
 // distrai: distrações por hora; pavio: 0 calmo a 1 estourado; troca: vontade de mudar de faixa. ESTIMADOS, para calibrar jogando.
