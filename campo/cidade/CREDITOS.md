@@ -44,3 +44,7 @@ Medidas do táxi: Manual de Identidade Visual da Modalidade Táxi (Portaria SMT 
 **Ladrilho paulista:** o desenho com o mapa do estado tem autora, Mirthes Bernardes (concurso de 1966), e registro (Jornal da USP, https://jornal.usp.br/?p=961723). Não copiar: aqui o tipo se chama `ladrilho_paulista` e pede desenho geométrico nosso, preto e branco.
 
 `augusta-1-2-3.json` e `augusta-1-2-3-vias.json`: frente, contorno, altura, ladeira, árvore e poste do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0). Loja, cor e acabamento são nossos.
+
+`augusta-1-a-4*.json`, `parkour-lugares.json` e `planta-parkour.png`: frente, contorno, altura, ladeira, árvore e poste do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0). Loja, cor, acabamento, peça e caminho de parkour são nossos.
+
+`paulista-pamplona*.json`: divisa, número, calçada, árvore, poste e ponto do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0); contorno e altura dos prédios, © colaboradores do OpenStreetMap (ODbL 1.0). Fachada, janela, topo e loja são nossos. `gerador/entrada/edp.jpg`, `lotp.jpg` e `viap.jpg`: folhas do GeoSampa, CC BY-SA 4.0.

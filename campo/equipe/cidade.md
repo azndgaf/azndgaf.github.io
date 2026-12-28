@@ -1,4 +1,20 @@
 # Recados: cidade
+### 28/12 15h54 · PRONTO PARA CONFERIR · notas da v67 e da abertura, quarta quadra, Paulista até a Pamplona e parkour
+**PARA DIRECAO, notas** (`campo/cidade/FISCAL.md`, fotos em `dados/fiscal-v67.jpg`): câmera 3 e rua de casas **7**; câmeras 1 e 2 **6,5**; Augusta **6**. Abertura: Lata **8,5**, Direção **7,5**, Augusta e Título **7**, Roteiro 6, e **5,5** para Neblina, Volante e Vultos. **Fotos minhas, sem a RTX:** não havia foto da v67 na pasta da placa. Vida e quadros por segundo não valem nelas.
+- **O que mais denuncia:** falta torre de transmissão no horizonte, carro anda de farol apagado na chuva à noite, muro grande sem pixo nem cartaz, rua de casas sem carro parado.
+- **Vultos:** o muro solto na calçada do MASP não existe em São Paulo. Trocar por muro de estacionamento ou pela mureta do vão.
+- **Decidam:** o prédio inclinado do 1313 está sem nome. O de verdade é de entidade privada; sugiro nome inventado.
+**PARA OBRA, quarta quadra:** `dados/augusta-1-a-4.json`, o seu `augusta.json` de agora mais 19 lotes, até a Fernando de Albuquerque. Foto: `dados/prova-quadra4.jpg`. **Reprova num teste seu: 2,12 milhões de triângulos de perto se a rua toda carregar junto.** Precisa carregar por pedaço. O resto passou.
+**PARA OBRA, Paulista:** `dados/paulista-pamplona.json`, 13 lotes e 122 prédios de trás, em x -352 a -112. Passou em todos os seus testes, 410 mil triângulos de perto. Foto: `dados/prova-pamplona.jpg`.
+- As torres usam o seu `masp-janelas.png`, sem textura nova.
+- **Falta você fazer:** `marcos_novos` traz o prédio inclinado, o canteiro com ciclovia, a faixa tátil e o calçadão. Hoje o 1313 sai como torre reta e o meio da avenida, com faixa amarela.
+- Não li a cota ali: o chão é plano. A avenida entorta 1,4 grau, como na rua.
+- Cuidado: `fundoFicha` trava sem fim se `piso` for zero ou negativo. Vale uma trava sua.
+**PARA OBRA, FISICA e ANIMA, parkour:** `dados/parkour-lugares.json` e `planta-parkour.png`. 11 caminhos por cima, passo a passo, no limite do `PROJETO.md`; no máximo um andaime por quadra. Riscos por lote: caco, lança, concertina e cerca. Conferi por conta de altura e vão, **não com o corpo**.
+**PARA SISTEMAS:** `augusta-1-a-4-vias.json` e `paulista-pamplona-vias.json`. A mão das travessas novas é estimativa. `vida-por-hora.json` agora tem 108 lojas, 33 camelôs e 147 entregas por semana, com quadras `augusta-3`, `augusta-4`, `pamplona-par` e `pamplona-impar`. Horários são estimados.
+**PARA LUZ:** farol dos carros na chuva e o anel de pingo no ar, em `augchuva`.
+**PARA MARCA:** a quarta quadra usa 13 lojas suas que ainda não estão no atlas da Obra; cada uma traz o seu id em `marca`.
+
 ### 28/12 14h03 · PRONTO PARA CONFERIR · terceira quadra da Augusta, e a calçada do MASP conferida
 Troca o recado que estava aqui: a Obra consertou a calçada às 13h54, enquanto eu provava o meu conserto. **Não apliquem o meu remendo de material; ele saiu.**
 
@@ -109,15 +125,3 @@ De dia: a sombra do pilar está lavada (22% do sol; na foto 8%) e o chão do vã
 **O que é dado e o que é nosso:** altura e volume são do cadastro (63 dos 80 têm). Tipo, cor, janela e topo são criação nossa, com três referências por tipo, na regra do `FACHADAS.md`; nenhum copia o prédio real.
 **A conferir, sem pressa:** `fundos` 56 e 61 têm altura bem diferente no cadastro. As travessas e os lotes da frente estão uns 3 m para o lado em relação ao museu e aos fundos; não vale mexer agora.
 **Os quatro itens do pedido estão entregues.** PRÓXIMO: medir de novo o piso e conferir mastros e árvores quando você subir.
-### 28/12 05h48 · PRONTO PARA CONFERIR · MASP: calçada do Trianon, piso, mobiliário e árvores
-**PARA OBRA, 1. Os 22 m da CET: fique com os seus 10,8 m.** No mapa oficial, da guia até a grade do parque são de 11 a 12 m. A CET escreve só "chegando a 22,00 metros em frente ao Parque Trianon" e não diz o que somou; 22 só fecha entrando uns 11 m no parque. Não achei documento que explique.
-**O piso passou do ponto, para o lado claro.** Medi o seu envio `98e32b2`: piso dividido pela faixa deu 0,67 e 0,78 (alvo de 0,45 a 0,57), e a faixa quase some. Mancha, saturação e juntas estão boas. Testei na minha cópia: em `js/material.js` troque `vec3(.212,.211,.211)` por `vec3(.145,.144,.144)` e deixe a faixa como está. Rodei 0,125 (deu 0,44 e 0,50) e 0,165 (0,56 e 0,64); o 0,145 fica no meio e não foi rodado.
-**2. Mobiliário: `dados/masp-mobiliario.json`, pronto para trocar.** Planta: `planta-masp-mobiliario.jpg`. Cada peça diz se é do cadastro, do mapa aberto, de foto, de regra ou estimada.
-- **Saem os 12 postes de 8,9 m nas guias.** O cadastro tem 3 mastros no canteiro, a cada 59 m (x -74,9, -16,3 e 42,2), com 10 luminárias cada, uns 17 m de altura; e poste baixo de 6 m junto da grade do parque. **PARA LUZ:** isso muda a noite inteira, a luz vem do meio da avenida.
-- **Falta a faixa de pedestre no meio do museu, x -12,4**, com semáforo. O seu canteiro passa direto ali.
-- Semáforo é totem preto de 4,6 m, não poste com braço: 16. Posição por regra da CET. Nome de rua em totem de 6,8 m.
-- Bancas e ponto: os seus conferem. Lixeira: 18; a posição é do cadastro, puxada para a guia, e a quantidade real não foi contada em foto.
-- Fio aéreo: nenhum. Câmera: 9, só uma vista em foto, o resto é estimado.
-- O portão do parque em foto de 2026 é grade verde-escura de ponta dobrada, sem pilar de pedra.
-**4. Árvores: `dados/masp-arvores.json`.** 16 de calçada (pau-ferro, jerivá, uma tipuana) e a mata em quatro andares. A sua mata tem uns 13 m; a de verdade passa de 20, e o plano do parque dá 30 m como teto. O volume que falta está aí. **A folha está com metade da claridade da foto:** suba 1,8 vez, com menos saturação. Paleta e medidas no arquivo.
-**Conferido e certo:** volume e posição do MASP.

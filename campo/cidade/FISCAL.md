@@ -19,10 +19,10 @@
 **Meta 7 nas câmeras 1, 2 e 3:** a 3 chegou. Faltam meio ponto na 1 e na 2.
 
 ## O que não parece São Paulo, em ordem
-1. **Falta a antena.** Quem olha a Paulista vê torre de TV e rádio acesa em cima dos prédios. É a marca do horizonte daqui, e o nosso não tem nenhuma. PARA OBRA: três ou quatro torres treliçadas nos fundos, com luz vermelha no topo e cor à noite.
+1. **Falta a torre de transmissão.** A Obra já põe vareta de antena nas lajes, mas quem olha a Paulista vê torre grande, de TV e rádio, em cima dos prédios. É a marca do horizonte daqui, e não aparece em nenhuma das dez fotos. PARA OBRA: três ou quatro torres treliçadas nos fundos, de 30 a 60 m (altura minha, no olho), com luz vermelha no topo.
 2. **Carro de farol apagado na chuva à noite.** Na foto da frente, táxi, jipe e perua passam no escuro. PARA SISTEMAS e LUZ.
 3. **Muro limpo.** A empena de concreto da Augusta, de uns 20 m, e a base cega do outro lado não têm um risco. Aqui haveria pixo no alto, lambe-lambe na altura do olho e cartaz rasgado. PARA MARCA e OBRA: o alfabeto do pixo já existe, da abertura.
-4. **Remendo de asfalto demais e só com a borda.** Retângulo vazado por cima de retângulo. Na quadra 2 e na rua de casas é a primeira coisa que se vê. PARA MATERIAIS: a Direção já pediu; confirmo que está em todas as ruas.
+4. **Remendo de asfalto demais e só com a borda.** Retângulo vazado por cima de retângulo. Na quadra 2 e na rua de casas é a primeira coisa que se vê. **A Obra já mexeu nisso depois da v67** (envio `94000e96`, remendo cheio e raro); não vi no jogo ainda. Conferir na v68.
 5. **Folha seca laranja na sarjeta.** Parece outono de outro país. Em dezembro é folha verde e amarela, pouca, molhada, com flor caída.
 6. **Ciclovia vermelha viva e nova.** A de verdade é desbotada, com emenda e marca de pneu nas travessias.
 7. **Rua de casas sem carro parado.** Em São Paulo haveria carro dos dois lados, meio em cima da guia. Hoje não há nenhum.
@@ -35,7 +35,7 @@ O que já é São Paulo: a empena manchada, o emaranhado de fio, a grade torta d
 ## Os oito planos da abertura (`marca/abertura/planos/prancha.jpg`)
 | Plano | Nota | O que não parece São Paulo, ou o que falta |
 |---|---|---|
-| 2 Neblina | 5,5 | cinza igual no quadro todo. A neblina daqui é baixa e fica **alaranjada pela luz da cidade**. Falta a antena acesa furando a névoa: seria a imagem do plano. A copa das árvores está preta e chapada |
+| 2 Neblina | 5,5 | cinza igual no quadro todo. A neblina daqui é baixa e fica **alaranjada pela luz da cidade**. Falta a antena acesa furando a névoa: seria a imagem do plano. A fresta clara de céu entre duas torres, no alto, acima do museu, parece risco na imagem: fechar. A copa das árvores está preta e chapada |
 | 3 Direção | **7,5** | o melhor da rua. A barreira de concreto com pixo é daqui. O concreto está limpo na base: falta marca de pneu e de para-choque |
 | 4 Roteiro | 6 | a luz que sai da padaria forma uma mancha com borda reta, parada no ar. Falta o balcão com a chapa e um pé atrás da porta. A porta de aço é o mais paulistano do filme: aproximar |
 | 1 Lata | **8,5** | passa por foto. Nada a mudar pela cidade |

@@ -23,6 +23,9 @@ Ver: `ver.html` (voar com WASD, arrastar para olhar, E/Q sobe e desce, Shift cor
   - Por lote: `testada_m`, `fundo`, `terreno_m2`, `construida_m2`, `andares`, `contorno`, `casa` (`recuo_m`, `comprimento_m`, `contornos` do que está construído), `modelo` (térrea ou sobrado, geminado ou não), `vagas`, `quintal_m`, `entravel`. `modelo`, `vagas` e `andares` são deduzidos das medidas.
   - **Aqui mora gente.** Número de porta real fica fora; `numero_jogo` é inventado e não existe na rua. A casa do jogo é criação nossa no tamanho do lote, nunca retrato da fachada ou da planta de alguém.
 - **`dados/quadra5.json`, `quadra6.json`, `quadra7.json`**: da Fernando de Albuquerque à Dona Antônia de Queirós, mesmo formato, planta em `dados/planta-quadras-5-6-7.png`. Peixoto Gomide só existe do lado ímpar; Costa, só do par. As travessas usam o traçado de verdade, porque chegam tortas. **Só dado: a construção está parada** até o trecho-vitrine passar.
+- **`dados/augusta-1-a-4.json`** e `-vias.json`: a Augusta da Obra com a quarta quadra, até a Fernando de Albuquerque (z 519). `gerador/augusta_4.py`, `gerador/vias_novas.mjs`.
+- **`dados/paulista-pamplona.json`** e `-vias.json`: a Paulista de x -352 a -112, do museu à Rua Pamplona. `gerador/paulista_pamplona.py` e, **depois dele sempre**, `gerador/pamplona_predios.py`, que põe a `ficha` dos prédios altos sem textura nova.
+- **`dados/parkour-lugares.json`** e `planta-parkour.png`: peça de subir, caminho por cima e risco (caco, lança, concertina, cerca) por quadra. `gerador/parkour.mjs`.
 - `dados/quadra1-respostas.json`: o que faltava na primeira quadra.
 - `dados/planta-*.png`: a mesma coisa desenhada, para conferir a olho. Laranja = comércio no cadastro, azul = outro uso, verde = residência, rosado = sem cadastro aberto, cinza = fundos. Ponto vermelho é poste, verde é árvore, amarelo é lixeira.
 
