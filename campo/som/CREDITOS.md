@@ -333,12 +333,35 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `luta/tapa-5.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
 | `luta/tapa-6.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
 | `passo/passo-brita-1.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-2.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-3.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-2.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-brita-3.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
 | `passo/passo-brita-4.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-5.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-6.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-7.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-5.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-brita-6.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-brita-7.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-brita-8.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-brita-9.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-10.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-11.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-12.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-brita-13.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-14.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-calcada-1.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-2.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-3.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-4.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-5.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-6.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-7.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-8.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-9.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-10.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-11.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-12.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-13.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-14.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-15.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
+| `passo/passo-calcada-16.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
 | `passo/passo-concreto-corrida-1.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
 | `passo/passo-concreto-corrida-2.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
 | `passo/passo-concreto-corrida-3.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
@@ -357,24 +380,42 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `passo/passo-concreto-salto-6.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
 | `passo/passo-concreto-salto-7.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
 | `passo/passo-concreto-salto-8.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-1.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-1.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
 | `passo/passo-concreto-sapato-2.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-3.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-3.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
 | `passo/passo-concreto-sapato-4.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-5.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-6.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-5.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-sapato-6.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
 | `passo/passo-concreto-sapato-7.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-8.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-8.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
 | `passo/passo-concreto-sapato-9.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
 | `passo/passo-concreto-sapato-10.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-tenis-1.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-tenis-2.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-tenis-3.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-tenis-4.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-tenis-5.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-tenis-6.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-tenis-7.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-tenis-8.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-11.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-sapato-12.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-13.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-sapato-14.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-15.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-sapato-16.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-17.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-18.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-tenis-1.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-2.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-3.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-4.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-5.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-6.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-7.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-8.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-9.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-10.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-11.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-12.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-13.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-14.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-15.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-16.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-17.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-tenis-18.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
 | `passo/passo-escada-1.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
 | `passo/passo-escada-2.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
 | `passo/passo-escada-3.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
