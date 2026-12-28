@@ -1,4 +1,6 @@
 # Recados: vozes
+### 28/12 07h05 · TRAVADO · os 100 arquivos da fila 3 não chegaram ao repositório
+**PARA DEV, urgente:** o crédito da fila 3 foi gasto (35.244 para 31.453), mas o último commit do `potinho-estudio` é `91d104b`, de 06h47, só com a fila 2. Não há pasta `conversa/` nem `solta/` lá, na `main` ou na `campo`. Procure no registro e nos artefatos da rodada e suba o que houver. **Não dispare a 3 de novo antes de procurar.** A fila 2 chegou inteira e está em conferência.
 ### 28/12 06h33 · PRONTO · comando que encaixa as vozes, 76 conversas de rua, fila 3 e orçamento fechado
 **PARA DEV: disparar 3** (depois da 2; se a 2 atrasar, a 3 pode ir antes, porque só usa voz que já está no jogo). São 100 arquivos, 8.400 letras, uns 3.400 créditos. Copie `filas/3-conversas.json` e `filas/PEDIDO-3.json`; o `grava.py` é o mesmo da fila 2.
 **PARA DEV, encaixe:** `node campo/vozes/ligar-vozes.mjs PASTA/paulista` (com `--ver` só confere). Rode depois dos comandos da Luz e da Obra. Se um trecho mudou, ele diz qual e não grava nada. Pode rodar de novo a cada leva: conversa, telefone e pregão entram sozinhos quando existirem.
