@@ -3,15 +3,19 @@
 import bpy,bmesh,os,math,json,time,argparse,numpy as np
 from mathutils import Vector,Quaternion,Matrix
 ap=argparse.ArgumentParser(); ap.add_argument('--parte',type=int,default=0); ap.add_argument('--de',type=int,default=1); ap.add_argument('--q',default=''); ap.add_argument('--larg',type=int,default=1920); ap.add_argument('--am',type=int,default=64); a=ap.parse_args()
-FPS=24; N=204; mm=.01
+FPS=24; N=216; mm=.01
 cl=lambda x,p=0,q=1:min(q,max(p,x)); su=lambda p,q,x:(lambda k:k*k*(3-2*k))(cl((x-p)/(q-p))); mx=lambda p,q,k:p+(q-p)*k
-T1,T2=1.90,2.62                                  # os dois tiros, em tempo de filme
-# relógio real: 1/14 da velocidade nos tiros, volta ao normal enquanto as cápsulas assentam
-def ritmo(t): return mx(.070,.62,su(3.35,5.6,t))
-_u=[0.]; _d=1/960
-for i in range(int(9.5/_d)): _u.append(_u[-1]+(ritmo(i*_d) if i*_d>=T1 else .07)*_d)
-def u_de(t): x=cl(t,0,9.4)/_d; i=int(x); return mx(_u[i],_u[i+1],x-i)-_u[int(T1/_d)]
-def t_de(u): return float(np.interp(u+_u[int(T1/_d)],_u,np.arange(len(_u))*_d))
+# MONTAGEM: A plano aberto, letras surgem | B macro, a bala chega no I em câmera lentíssima | C aberto, o segundo tiro, seco | D rente ao chão, a cápsula cai na poça | E aberto, as duas param em pé
+CB,CC,CD_,CE=1.875,3.5417,4.5417,6.0417; T1=CB; BATE=2.46; T2=3.60
+fB,fC,fD_,fE=[int(round(x*FPS))+1 for x in(CB,CC,CD_,CE)]
+def plano(f): return 'A' if f<fB else 'B' if f<fC else 'C' if f<fD_ else 'D' if f<fE else 'E'
+def uA(t,p): return -1. if p=='A' else (t-BATE)*mx(.034,.016,su(BATE,CC,t)) if p=='B' else .22+(t-CC)*.42 if p=='C' else .75+(t-CD_)*.1 if p=='D' else 1.2+(t-CE)
+def uB(t,p): return -1. if p in'AB' else (t-T2)*.34 if p=='C' else .42+(t-CD_)*.10 if p=='D' else .9+(t-CE)
+CH0=5.02                                 # a cápsula toca a poça
+def uC(t,p):
+    if p in'ABC': return 0.
+    if p=='D': d=t-CH0; return .5+d*(.095 if d<0 else .095+.030*d)
+    d=t-CE; return .632+d*.44+.09*d*d if d<1.2 else .632+1.2*.44+.09*1.44+(d-1.2)*.66
 rng=np.random.default_rng(4)
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; CO=S.collection; S.render.fps=FPS
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[1].default_value=0
@@ -67,7 +71,7 @@ def cacos(cx,zi,n,seed):
         if len(b.verts)<4: b.free(); continue
         bmesh.ops.recalc_face_normals(b,faces=b.faces); c_=sum((v.co for v in b.verts),Vector())/len(b.verts); vol=b.calc_volume(signed=False); bmesh.ops.translate(b,vec=-c_,verts=b.verts); me=D.meshes.new('caco'); b.to_mesh(me); b.free(); me.materials.append(gesso2); me.materials.append(miolo); o=D.objects.new('caco',me); CO.objects.link(o); o.rotation_mode='QUATERNION'; L.append([o,Vector((cx+c_.x,c_.y,c_.z)),vol])
     return L
-Z=[.235,.205]; DIRB=[Vector((-.965,.235,-.03)).normalized(),Vector((-.955,.265,.02)).normalized()]
+Z=[.235,.205]; DIRB=[Vector((-.80,.60,-.015)).normalized(),Vector((-.955,.265,.02)).normalized()]
 CAC=[]
 for k in(0,1):
     imp=Vector((IS[k]+LI*.2,-ESP/2,Z[k])); g=np.random.default_rng(20+k)
@@ -106,14 +110,14 @@ PF=[(0,.9),(2.55,.9),(2.62,.35),(2.9,.35),(3.0,0),(5.35,0),(5.67,.3),(5.67,1.45)
 CAPS=[]
 for k in(0,1): o=torno('capsula',PF,lat); o.rotation_mode='QUATERNION'; CAPS.append(o)
 L_,R_=.387,.0567
-UB=[u_de(3.92),u_de(4.42)]                                           # primeira batida de cada uma
+UB=[.50,.80]                                           # primeira batida de cada uma
 Hq=[(.20,.050),(.055,.022),(.010,.006)]                              # altura dos quiques (dm)
 Hq=[.20,.055,.010]; Dq=[2*math.sqrt(2*h/GR) for h in Hq]
 CT=[]                                                                # instantes de contato, para o som
 for k in(0,1): c=[UB[k]]; [c.append(c[-1]+d) for d in Dq]; CT.append(c)
 def capsula(k,u):
     s=1 if k==0 else -1; c=CT[k]; az=(.55,2.4)[k]; th1=math.radians(52)
-    if u<c[0]: d=u-c[0]; th=th1+s*0-(-d)*(-58); th=th1-58*d; alt=-GR*.5*d*d-d*22; of=Vector((.62*s*-d*4.2,-1.9*-d,0)); quique=alt
+    if u<c[0]: d=u-c[0]; th=th1-58*d; alt=-GR*.5*d*d-d*22; of=Vector((.62*s*-d*4.2,-1.9*-d,0)); quique=alt
     elif u<c[1]: q=(u-c[0])/Dq[0]; th=mx(th1,math.radians(-360+17),q); quique=4*Hq[0]*q*(1-q); of=Vector((0,0,0))
     elif u<c[2]: q=(u-c[1])/Dq[1]; th=mx(math.radians(17),math.radians(-11),q); quique=4*Hq[1]*q*(1-q); of=Vector((0,0,0))
     elif u<c[3]: q=(u-c[2])/Dq[2]; th=math.radians(mx(-11,-8,q)); quique=4*Hq[2]*q*(1-q); of=Vector((0,0,0))
@@ -131,7 +135,7 @@ ob_r=[None,None]
 def risco(k,t):
     if ob_r[k]: o=ob_r[k]; me=o.data; D.objects.remove(o); D.meshes.remove(me); ob_r[k]=None
     d=t-(T1,T2)[k]
-    if d<-1/FPS or d>.45: return 0
+    if k==0 or d<-1/FPS or d>.45: return 0
     f=1.0 if d<1.5/FPS else math.exp(-(d-1.5/FPS)*16); a0=Vector((IS[k],0,Z[k])); cab=mx(3.2,-5.2,cl((d+1/FPS)/(2/FPS))); n=60; V=[];F=[];A=[]
     r=.0030*f+.0014; m_=8
     for i in range(n+1):
@@ -142,6 +146,24 @@ def risco(k,t):
     me=D.meshes.new('r'); me.from_pydata(V,[],F); uv=me.uv_layers.new()
     for l in me.loops: uv.data[l.index].uv=(A[l.vertex_index],0)
     me.materials.append(ri); o=D.objects.new('risco',me); CO.objects.link(o); em.inputs[1].default_value=(1.8,6,17)[0]+15*f; ob_r[k]=o; return f
+# ---------- projétil 7,92 x 26 mm, camisa de cobre com as marcas das raias ----------
+cob,cbb=mat('cobre',Base_Color=(.80,.36,.17,1),Metallic=1,Roughness=.21); relevo(cob,cbb,34,.12,.002,6,(.14,.34))
+PJ=[(0,0),(.35,.15),(.9,1.1),(1.6,3.),(2.3,5.4),(2.95,8.2),(3.5,11.4),(3.86,15.),(3.96,17.),(3.96,18.3),(3.82,18.5),(3.82,19.2),(3.96,19.4),(3.96,23.6),(3.6,25.4),(3.35,25.8),(0,25.8)]
+bala=torno('bala',PJ,cob,160); bala.rotation_mode='QUATERNION'
+for v in bala.data.vertices:              # seis raias inclinadas gravadas pelo cano
+    an=math.atan2(v.co.y,v.co.x); z=v.co.z/mm
+    if 15<z<24.5: k_=max(0,math.cos(4*(an+z*.055)))**10; q=1-.055*k_; v.co.x*=q; v.co.y*=q
+MIRA0=Vector((IS[0]+.004,-ESP/2,Z[0]))
+def projetil(t): d=t-BATE; s_=d*.86 if d<0 else d*.40; return MIRA0+DIRB[0]*s_,DIRB[0].to_track_quat('-Z','Y')@Quaternion((0,0,1),t*5.2)
+agua,agb=mat('agua',Base_Color=(1,1,1,1),Roughness=0,IOR=1.33,Transmission_Weight=1); ob_g=[None]
+g_g=np.random.default_rng(31); NG_=150; gan=g_g.uniform(0,6.283,NG_); gvr=g_g.uniform(1.0,5.2,NG_); gvz=g_g.uniform(2.2,9.5,NG_)*(1-gvr/9); gr=np.exp(g_g.normal(-5.25,.45,NG_))
+def respingo(u,px,py):
+    if ob_g[0]: o=ob_g[0]; me=o.data; D.objects.remove(o); D.meshes.remove(me); ob_g[0]=None
+    if u<=0 or u>.30: return
+    P=np.stack([px+np.cos(gan)*(.045+gvr*u),py+np.sin(gan)*(.045+gvr*u),gvz*u-.5*GR*u*u],1); vv=P[:,2]>0; P,Rr=P[vv],gr[vv]
+    if not len(P): return
+    b=bmesh.new(); bmesh.ops.create_icosphere(b,subdivisions=2,radius=1); V0=np.array([x.co[:] for x in b.verts]); F0=np.array([[y.index for y in x.verts] for x in b.faces]); b.free()
+    X=(V0[None]*Rr[:,None,None]+P[:,None]).reshape(-1,3); F=(F0[None]+np.arange(len(P))[:,None,None]*len(V0)).reshape(-1,3); me=D.meshes.new('g'); me.from_pydata(X.tolist(),[],F.tolist()); me.materials.append(agua); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); o=D.objects.new('gotas',me); CO.objects.link(o); ob_g[0]=o
 # ---------- chão molhado ----------
 ch,cb=mat('chao'); T_,sp_,bp_,bc_=foto(ch,cb,'asfalto',3.4,True,.20,.5,.9,1,1.0); nt=ch.node_tree; L=nt.links       # asfalto de foto, encharcado: nas poças a água cobre a pedra e vira espelho
 g_=nt.nodes.new('ShaderNodeNewGeometry'); no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=.62; no.inputs['Detail'].default_value=5; L.new(g_.outputs['Position'],no.inputs[0]); pm=nt.nodes.new('ShaderNodeMapRange'); pm.inputs[1].default_value=.40; pm.inputs[2].default_value=.60; L.new(no.outputs[0],pm.inputs[0])      # 0 = poça, 1 = asfalto molhado
@@ -152,16 +174,17 @@ me=D.meshes.new('chao'); me.from_pydata([(-30,-12,0),(30,-12,0),(30,40,0),(-30,4
 def luz(nome,tam,tam2,cor):
     l=D.lights.new(nome,'AREA'); l.shape='RECTANGLE'; l.size=tam; l.size_y=tam2; l.color=cor; o=D.objects.new(nome,l); CO.objects.link(o); o.rotation_mode='QUATERNION'; o.visible_camera=False; return o
 def mira(o,p,al): o.location=p; o.rotation_quaternion=(Vector(al)-Vector(p)).to_track_quat('-Z','Y')
-BRI=luz('brilhoE',.22,3.0,(1,.90,.76)); BRD=luz('brilhoD',.10,3.0,(.72,.84,1)); LATAO=D.collections.new('so_latao'); [LATAO.objects.link(o) for o in CAPS]; mira(BRI,(-2.6,-2.2,1.0),(-.2,0,.2)); mira(BRD,(2.9,-1.7,1.0),(0,0,.2)); [setattr(o.light_linking,'receiver_collection',LATAO) for o in(BRI,BRD)]
-CH=luz('chave',5.0,.5,(1,.95,.88)); CT_=luz('contra',7.0,.6,(.62,.76,1)); LD=luz('lado',.5,1.6,(1,.78,.55)); FG=[luz('fogo%d'%k,.35,.35,(1,.60,.27)) for k in(0,1)]
+BRI=luz('brilhoE',.22,3.0,(1,.90,.76)); BRD=luz('brilhoD',.10,3.0,(.72,.84,1)); LATAO=D.collections.new('so_latao'); [LATAO.objects.link(o) for o in [*CAPS,bala]]; mira(BRI,(-2.6,-2.2,1.0),(-.2,0,.2)); mira(BRD,(2.9,-1.7,1.0),(0,0,.2)); [setattr(o.light_linking,'receiver_collection',LATAO) for o in(BRI,BRD)]
+CH=luz('chave',5.0,.5,(1,.95,.88)); CT_=luz('contra',7.0,.6,(.62,.76,1)); LD=luz('lado',.5,1.6,(1,.78,.55)); FG=[luz('fogo%d'%k,.35,.35,(1,.60,.27)) for k in(0,1)]; RIM=luz('recorte',1.2,.35,(1,.93,.84)); RIM.data.energy=0; KB=luz('macro',.9,.5,(1,.90,.78)); KB.data.energy=0
 mira(CH,(-.6,-2.6,2.7),(0,0,.15)); mira(CT_,(.6,2.6,1.5),(0,0,.2)); mira(LD,(-3.4,-.9,.8),(0,0,.2)); mira(FG[0],(2.6,-1.0,.55),(IS[0],0,.2)); mira(FG[1],(3.4,-1.2,.50),(IS[1],0,.2))
 cam=D.objects.new('cam',D.cameras.new('cam')); CO.objects.link(cam); S.camera=cam; cam.data.sensor_width=36; cam.data.lens=70; cam.rotation_mode='QUATERNION'; cam.data.clip_start=.01; cam.data.dof.use_dof=True
-def camera(t):
-    e=su(0,8.2,t); r=mx(1.06,1.0,e)*tot/.70*70/36; el=math.radians(mx(4.6,6.0,e)); az=math.radians(mx(-2.6,0,e)); tre=Vector((0,0,0))
-    for q,fo in((T1,.010),(T2,.012)):
-        d=t-q
-        if 0<=d<.5: tre+=Vector((math.sin(d*92),0,math.cos(d*77)))*fo*math.exp(-d*9)
-    al=Vector((0,0,.125))+tre*.5; return al+Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*r+tre*.4,al,r
+def camera(t,p):
+    e=su(0,9,t); tre=Vector((0,0,0)); d=t-T2
+    if p=='C' and 0<=d<.9: tre=Vector((math.sin(d*96),0,math.cos(d*81)))*.030*math.exp(-d*8)
+    if p in'ACE': r=(mx(1.10,1.05,su(0,CB,t)) if p=='A' else mx(.93,.915,(t-CC)/1.) if p=='C' else mx(1.045,1.0,su(CE,9,t)))*tot/.70*70/36; el=math.radians(mx(4.6,6.0,e)); az=math.radians(-3.2 if p=='A' else 4.5 if p=='C' else mx(-2.2,0,su(CE,8.6,t))); al=Vector((0,0,.125))+tre*.5; return al+Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*r+tre*.6,al,70,.9,r-.03
+    if p=='B':                              # macro: acompanha a bala e chega junto no I
+        k=su(CB,BATE+.1,t); q=(t-CB)/(CC-CB); d=t-BATE; x=IS[0]; imp=Vector((math.sin(d*120),0,math.cos(d*101)))*.006*math.exp(-d*7) if d>0 else Vector((0,0,0)); al=Vector((x+mx(.17,-.01,k),-.02,mx(.235,.225,k)))+imp; po=Vector((x+mx(.34,-.20,q),-1.18,mx(.17,.25,q)))+imp*.5; b=projetil(t)[0]; fo=mx((b-po).length,(Vector((x,-.03,.23))-po).length,su(BATE-.16,BATE+.05,t)); return po,al,mx(80,72,q),1.6,fo-.02
+    k=su(CD_,CE,t); al=Vector((IS[0]+mx(.03,.01,k),-.02,mx(.150,.175,k))); po=Vector((IS[0]-mx(.40,.30,k),-.92,mx(.050,.075,k))); return po,al,46,.55,(Vector((IS[0],-.03,.15))-po).length
 def chaves(o,g):
     o.keyframe_insert('location',frame=g); o.keyframe_insert('rotation_quaternion',frame=g)
 def curvas(o):
@@ -169,23 +192,26 @@ def curvas(o):
     try: return list(ac.fcurves)
     except AttributeError: return [fc for l in ac.layers for s in l.strips for b in s.channelbags for fc in b.fcurves]
 def por_quadro(f):
-    t=(f-1)/FPS
-    for o in [cam,*CAPS,*[c[0] for c in CAC]]: o.animation_data_clear()
-    for g in(f-1,f,f+1):
-        tg=(g-1)/FPS; u=u_de(tg); p,al,r=camera(tg); cam.location=p; cam.rotation_quaternion=(al-p).to_track_quat('-Z','Y'); chaves(cam,g)
-        for k in(0,1): p,q=capsula(k,u); CAPS[k].location=p; CAPS[k].rotation_quaternion=q; chaves(CAPS[k],g)
+    t=(f-1)/FPS; P=plano(f); objs_=[cam,bala,*CAPS,*[c[0] for c in CAC]]
+    for o in objs_: o.animation_data_clear()
+    for g in(f-1,f,f+1):                    # os vizinhos do borrão ficam dentro do mesmo plano
+        tg=(g-1)/FPS; p,al,_,_,_=camera(tg,P); cam.location=p; cam.rotation_quaternion=(al-p).to_track_quat('-Z','Y'); chaves(cam,g)
+        for k in(0,1): p,q=capsula(k,uC(tg,P)); CAPS[k].location=p; CAPS[k].rotation_quaternion=q; chaves(CAPS[k],g)
+        p,q=projetil(tg); bala.location=p-q@Vector((0,0,0)); bala.rotation_quaternion=q; chaves(bala,g)
         for o,c,v,ax,w_,ray,k,re in CAC:
-            uk=u-(0 if k==0 else u_de(T2)); p,gi=voo(c,v,ray,re,uk,k); p=limpa(p,k,uk) if uk>0 else p; o.location=p; o.rotation_quaternion=Quaternion(ax,w_*gi); chaves(o,g)
-    for o in [cam,*CAPS,*[c[0] for c in CAC]]:
+            uk=(uA,uB)[k](tg,P); p,gi=voo(c,v,ray,re,uk,k); p=limpa(p,k,uk) if uk>0 else p; o.location=p; o.rotation_quaternion=Quaternion(ax,w_*gi); chaves(o,g)
+    for o in objs_:
         for fc in curvas(o):
             for kp in fc.keyframe_points: kp.interpolation='LINEAR'
-    u=u_de(t)
-    for k in(0,1): CAPS[k].hide_render=u<CT[k][0]-.085; poeira(k,u-(0 if k==0 else u_de(T2)))
-    fg=[risco(k,t) for k in(0,1)]; ab=su(.15,1.7,t)
-    BRI.data.energy=26*ab; BRD.data.energy=14*ab; CH.data.energy=58*ab; CT_.data.energy=95*ab; LD.data.energy=125*ab; CT_.visible_glossy=False
-    for k in(0,1): d=t-(T1,T2)[k]; FG[k].data.energy=0 if d<-.5/FPS else 150*math.exp(-max(0,d)*13)
-    cam.data.dof.focus_distance=camera(t)[2]-.03; cam.data.dof.aperture_fstop=.9; S.frame_set(f)
-if a.q=='tempos': print(json.dumps({'cont':[[round(t_de(x),3) for x in c] for c in CT],'fim':[round(t_de(c[3]+.62),3) for c in CT]})); raise SystemExit
+    u=uC(t,P); bala.hide_render=P!='B'
+    for k in(0,1): CAPS[k].hide_render=P in'ABC' or (P=='D' and k==1) or u<CT[k][0]-.085; poeira(k,(uA,uB)[k](t,P))
+    respingo(u-.5 if P=='D' else -1,*[x for x in capsula(0,.5)[0]][:2]); risco(1,t if P=='C' else -9); ab=su(.15,1.7,t)
+    BRI.data.energy=26*ab; BRD.data.energy=14*ab; CH.data.energy=58*ab; CT_.data.energy=95*ab; LD.data.energy=125*ab; CT_.visible_glossy=False; RIM.data.energy=0; KB.data.energy=0
+    d=t-CB; FG[0].data.energy=(120*math.exp(-d*5) if P=='B' else 0); d=t-T2; FG[1].data.energy=150*math.exp(-max(0,d)*13) if P=='C' and d>-.5/FPS else 0
+    if P=='B': mira(RIM,(IS[0]-.9,1.5,.75),(IS[0],0,.24)); RIM.data.energy=30; mira(KB,(IS[0]+.9,-1.5,1.1),(IS[0]+.1,-.05,.22)); KB.data.energy=7; LD.data.energy=40; CH.data.energy=30
+    if P=='D': mira(RIM,(IS[0]+.8,1.6,.55),(IS[0],0,.12)); RIM.data.energy=34; mira(KB,(IS[0]-1.4,-.9,.9),(IS[0],-.05,.15)); KB.data.energy=5; LD.data.energy=45; CH.data.energy=26
+    _,_,le_,fs_,fo_c=camera(t,P); cam.data.lens=le_; cam.data.dof.focus_distance=fo_c; cam.data.dof.aperture_fstop=fs_; S.frame_set(f)
+if a.q=='tempos': tt=np.arange(0,9,.001); uu=np.array([uC(x,plano(int(x*FPS)+1)) for x in tt]); g_=lambda x:round(float(tt[np.argmax(uu>=x)]),3); print(json.dumps({'cortes':[CB,CC,CD_,CE],'bate':BATE,'t2':T2,'cont':[[g_(x) for x in c] for c in CT],'fim':[g_(c[3]+.62) for c in CT]})); raise SystemExit
 R=S.render; R.engine='CYCLES'; S.cycles.device='CPU'; R.resolution_x=a.larg; R.resolution_y=a.larg*9//16; S.cycles.samples=a.am; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=.02; S.cycles.use_denoising=True; S.cycles.denoiser='OPENIMAGEDENOISE'; S.cycles.max_bounces=6; S.cycles.sample_clamp_indirect=4; S.cycles.sample_clamp_direct=14; S.cycles.caustics_reflective=False
 R.use_motion_blur=True; R.motion_blur_shutter=.5; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGB'; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; os.makedirs('saida',exist_ok=True)
 fs=[int(x) for x in a.q.split(',')] if a.q else [f for f in range(1,N+1) if (f-1)%a.de==a.parte]
