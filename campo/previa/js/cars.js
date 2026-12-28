@@ -15,7 +15,7 @@ const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], D
 // os modelos começam a baixar assim que o código chega, antes de a cidade ser montada: são eles que faltam para dar para jogar
 const ADIANTE = fetch(BASE + 'carros.json').then((r) => r.json()).then((lista) => ({ lista, brutos: lista.map((m) => fetch(BASE + m.id + '.a.pac')) }));
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
-const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3 };   // estimado: o quanto o modelo costuma estar gasto
+const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3, 'tor-caixote': .62, 'tor-terceirao': .38, 'druida': .3, 'racha': .22, '421': .1, 'bijuteria': .08, 'chaveco': .68, 'fiasco-um': .55, 'grisalho': .07 };   // estimado: o quanto o modelo costuma estar gasto
 
 // inv = o arquivo do modelo veio com a frente virada para trás: gira meia volta em torno do eixo vertical (x e z trocam de sinal), inclusive o centro de cada roda
 function junta(node, nomes, n, inv){
@@ -243,7 +243,7 @@ export async function makeCars(scene, veh){
     setMotoristas(def){ motoristas = {}; for (const k of Object.keys(def)) motoristas[k] = def[k].map((pecas) => pecas.map(({ geo, mat }) => { const im = new THREE.InstancedMesh(geo, mat, 16); im.frustumCulled = false; im.count = 0; im.layers.set(1); im.userData.part = 'carros'; scene.add(im); return im; })); },
     get temMotoristas(){ return !!motoristas; }, cheios,
     // main.js entrega o renderizador e a câmera depois que a cidade está pronta: baixa e compila o modelo cheio sem travar
-    async ligaCheio(renderer, camera){ for (let k = 0; k < modelos.length; k++) if (modelos[k].info.nosso){ const t = await fazCheio(scene, modelos[k].info, chaveDe); await t.aquece(renderer, camera); cheios.push({ k, t, donos: [] }); } return cheios.length; },
+    async ligaCheio(renderer, camera){ const fila = new Set(modelos.map((m, k) => k).filter((k) => modelos[k].info.nosso)), dist = (k) => { let q = 1e9; for (const c of carros) if (c.model === k){ const x = c.x - camera.position.x, z = c.z - camera.position.z; q = Math.min(q, x * x + z * z); } return q; }; while (fila.size){ const k = [...fila].sort((a, b) => dist(a) - dist(b))[0]; fila.delete(k); try { const t = await fazCheio(scene, modelos[k].info, chaveDe); await t.aquece(renderer, camera); cheios.push({ k, t, donos: [] }); } catch (e) { console.warn('Modelo cheio de ' + modelos[k].info.id, e); } await new Promise((ok) => setTimeout(ok, 700)); } return cheios.length; },
     update(cam, matriz){
       if (motoristas){ for (const k in motoristas) for (const v of motoristas[k]) v.n = 0;
         for (const c of carros){ const dx = c.x - cam.position.x, dz = c.z - cam.position.z; if (dx * dx + dz * dz > 13200 || c.semMotorista) continue; const info = modelos[c.model].info, lista = motoristas[info.tipo === 4 ? 'moto' : (info.tipo === 3 ? 'onibus' : 'carro')];

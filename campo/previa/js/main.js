@@ -79,7 +79,7 @@ const VELA = comMasp && !window.__STILL__ ? (() => { const e = document.createEl
 // ---------- MASP novo (campo/obra), atrás de ?masp=novo: tira da cena o trecho antigo antes de o resto ler colisão e luzes ----------
 const maspNovo = comMasp ? await import('../obra/js/encaixe.js?v=65') : null; let obra = null, obraTrocas = -1, obraFirme = false, luzObra = null;
 if (maspNovo){ const S = await import('./shared.js?v=65'); window.__limpou = maspNovo.limpa({ THREE, scene, boxes: S.boxes, trees: S.trees, halos: S.halos, caixas: await (await fetch('obra/dados/masp-caixas.json')).json() }); for (let i = lamps.length - 1; i >= 0; i--) if (lamps[i][0] > -112 && lamps[i][0] < 200) lamps.splice(i, 1); for (const l of await (await fetch(new URL('./luz/masp-luzes.json', import.meta.url))).json()) if (l.dir && l.y > 8.5) S.halos.push(Object.assign([l.x, l.y - .12, l.z, 1, .97, .9, 2.6, 0], { semLuz: true })); }
-// física do MASP novo (campo/fisica/masp.js): só quando a Obra ligou o trecho (?masp=novo)
+// física do MASP novo (campo/fisica/masp.js): só quando o MASP novo está ligado
 if (window.__limpou){ const [F, S] = await Promise.all([import('./f_masp.js?v=65'), import('./shared.js?v=65')]); S.boxes.push(...F.caixasDoMasp([])); S.ligaAltura(F.alturaMasp); window.__maspFisica = F; }
 const atmos = makeAtmosphere(scene, vents);
 const life = makeLife(scene, GU, atmos);
