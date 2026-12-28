@@ -270,3 +270,19 @@ Fraco: o custo na placa de vídeo não foi medido; a normal não gira com a mech
 | Quatro corpos em quatro gôndolas cheias | 0,7 a 1,3 ms por passo de 1/120 s conforme a máquina, contra 0,5 sem objetos |
 
 Sem medida real para comparar. Os valores são de coerência: não atravessar, não saltar, assentar.
+
+## Pátio, Terrão e Pirita (`testes/tres.mjs`)
+
+| | 0 a 100 (ficha) | máxima (ficha) | 80 a 0 | 40 a 80 em 3ª | inclina por g | sai de frente | responde ao volante |
+|---|---|---|---|---|---|---|---|
+| tor-quintal | 13,4 (13,4) | 166 (166) | 32,2 m | 6,7 s | 6,7° | 3,5°/g | 142 ms |
+| tor-caixote | 13,0 (13,0) | 155 (155) | 33,1 m | 5,0 s | 6,8° | 4,6°/g | 167 ms |
+| tor-terceirao | 14,6 (14,6) | 160 (160) | 33,2 m | 7,2 s | 7,4° | 3,9°/g | 150 ms |
+| druida | 14,2 (14,2) | 158 (158) | 32,1 m | 6,7 s | 6,1° | 2,8°/g | 133 ms |
+
+Só 0 a 100 e máxima foram acertados contra a ficha do Catálogo. **Suspensão, direção, freio e torque em baixa são ESTIMADOS.**
+Medidas soltas que achei: Gol 1600 refrigerado a ar, 80 a 0 em 34,1 m (supercarros-carrosesportivos2013.blogspot.com, sobre a Quatro Rodas); Celta 1.0 2011, 40 a 80 em 3ª em 7,9 s e 60 a 100 em 4ª em 13,1 s (car.blog.br). O nosso Pirita faz 6,7 e 10,8: **retoma melhor do que o real**, porque as marchas dele são calculadas, não medidas.
+O Terrão macio, que aderna e é fraco em baixa, segue relato de dono do 16V 2001 (autoentusiastasclassic.com.br), não medida.
+
+## MASP novo (`testes/masp.mjs`)
+O chão do jogo e o da Obra diferiam em cerca de 90 m² (rampas e esquinas); agora são iguais fora da quina da guia. 90 carros ao acaso: nenhum enroscado. 6.000 pontos a pé: nenhum prende nem treme. Entre dois balizadores do vão sobram 2,09 m: carro popular **passa**.

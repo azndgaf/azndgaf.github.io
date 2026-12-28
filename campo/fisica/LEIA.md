@@ -172,3 +172,16 @@ mundo.soltos = soltos;   // só isto. mundo.passo() cuida do corpo; continue cha
 ## Esbarrão na calçada
 - Até 2,2 m/s (andando), encostar é só ombrada: evento `esbarrao` com `leve: true`, ninguém desequilibra nem se machuca. De 2,2 a 3,4 m/s o golpe cresce; correndo, derruba.
 - O jogo soma `pessoa.desvia` ([x, z] em m/s) à posição de quem anda: é o que faz um passar pelo outro em vez de atravessar. Zera sozinho.
+
+## MASP novo: `masp.js`
+
+```js
+import { poeMasp, alturaMasp, caixasDoMasp } from './masp.js';
+limpa({ THREE, scene, boxes, trees, halos, caixas: caixasDoMasp(caixas) });   // balizadores do vão, corpo suspenso e vigas do museu
+poeMasp(mundo.fis.ter);                                                        // 18 rampas e 10 esquinas redondas, depois de monta()
+// em groundH(x, z), só com ?masp=novo:  return alturaMasp(x, z, y)            // y = o que groundH já devolvia
+```
+`Terreno` ganhou `rebaixo()` (rampa na guia) e `canto()` (esquina redonda): servem para qualquer rua.
+
+## Jeito de cada carro: `jeitos.json`
+Mola, amortecedor, barra, volante, torque em baixa e atraso do acelerador por carro. Depois de mexer: `node testes/calibra.mjs id` e `node testes/tres.mjs`. O jogo só lê `calibrado.json`, que já leva o jeito junto (`info.ajuste`).
