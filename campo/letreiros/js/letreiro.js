@@ -1,10 +1,10 @@
 // Letreiro é objeto fabricado: chapa, tubo, acrílico, parafuso, fio. Aqui estão as peças; quem monta a fachada escolhe onde vão.
 import * as THREE from 'three';
 import { L, liso, agua, tex } from './mat.js';
-export const GAS = { vermelho: [1, .050, .022], vinho: [1, .035, .10], branco: [1, .80, .62], verde: [.10, 1, .30], azul: [.10, .30, 1], rosa: [1, .16, .42], amarelo: [1, .52, .12] };
+export const GAS = { vermelho: [1, .050, .022], vinho: [1, .035, .10], branco: [1, .80, .62], verde: [.10, 1, .30], azul: [.10, .30, 1], laranja: [1, .26, .045], rosa: [1, .16, .42], amarelo: [1, .52, .12] };
 const MAXT = 12;
 /** Vidro de neon. Um material para a placa inteira: cada tubo tem cor, força (0 apagado, 1 aceso) e doença (0 são, 1 morrendo). */
-export function vidroNeon(derrame) {
+export function vidroNeon(derrame, MAXT = 12) {
   const u = { uGas: { value: Array.from({ length: MAXT }, () => new THREE.Vector3()) }, uLiga: { value: new Array(MAXT).fill(1) }, uDoente: { value: new Array(MAXT).fill(0) }, uClaro: { value: new Array(MAXT).fill(0) }, uGanho: { value: 1 }, uTempo: agua.uTempo };
   const M = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .06, metalness: 0, ior: 1.5 }); M.name = 'neon'; M.userData = { u, semSombra: false };
   M.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aux; varying vec4 vA;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvA=aux;');
@@ -20,12 +20,12 @@ export function vidroNeon(derrame) {
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness,.5,nePreto);')
       .replace('#include <emissivemap_fragment>', `{ float c=clamp(dot(normal,normalize(vViewPosition)),0.,1.); // coluna de gás: no meio a vista atravessa mais luz e satura para o branco; na borda sobra a cor
         vec3 e=neG*(.60+1.0*c)*1.65+(vec3(1.,.55,.38)*.22+neG*.78)*pow(c,3.)*.60; totalEmissiveRadiance+=e*neL*(1.-nePreto)*uGanho; diffuseColor.rgb*=1.-.75*neL*(1.-nePreto); }`); };
-  M.customProgramCacheKey = () => 'neon1'; return M;
+  M.customProgramCacheKey = () => 'neon1' + MAXT; return M;
 }
 /** Monta a placa de neon. tubos: [{cor, d, p:[x,y,z,preto...]}]. nivel 0 perto (8 lados), 1 médio (5 lados, metade dos anéis). */
-export function neon(P, mats, tubos, cx, cy, cz, { nivel = 0, doente = {}, apagado = {}, passo = .45, fundo = .045 } = {}) {
+export function neon(P, mats, tubos, cx, cy, cz, { nivel = 0, doente = {}, apagado = {}, passo = .45, fundo = .045, k0 = 0 } = {}) {
   const V = mats.neon, u = V.userData.u, lados = nivel ? 5 : 8; P.de(V); const pontos = [], el = [];
-  tubos.forEach((t, k) => { const g = GAS[t.cor]; u.uGas.value[k].set(...g); u.uLiga.value[k] = apagado[k] ? 0 : 1; u.uDoente.value[k] = doente[k] || 0; u.uClaro.value[k] = t.cor === 'vermelho' || t.cor === 'vinho' ? 1 : 0;
+  tubos.forEach((t, k_) => { const k = k_ + k0, g = GAS[t.cor]; u.uGas.value[k].set(...g); u.uLiga.value[k] = apagado[k_] ? 0 : 1; u.uDoente.value[k] = doente[k_] || 0; u.uClaro.value[k] = t.cor === 'vermelho' || t.cor === 'vinho' || t.cor === 'laranja' ? 1 : 0;
     let q = []; for (let i = 0; i < t.p.length; i += 4) q.push([cx + t.p[i], cy + t.p[i + 1], cz + t.p[i + 2], t.p[i + 3]]); if (nivel) q = q.filter((p, i) => i % 2 === 0 || i === q.length - 1 || (q[i + 1] && q[i + 1][3] !== p[3]) || q[i - 1][3] !== p[3]);
     P.de(V); const c = P.cur, a0 = c.a.length; P.tubo(q.map(p => p.slice(0, 3)), t.d / 2, lados, false); const S = [0]; for (let i = 1; i < q.length; i++) S.push(S[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1], q[i][2] - q[i - 1][2])); const C = S.at(-1);
     for (let i = 0; i < q.length; i++) for (let j = 0; j <= lados; j++) { const w = a0 + 4 * (i * (lados + 1) + j); c.a[w] = q[i][3]; c.a[w + 1] = k; c.a[w + 2] = S[i]; c.a[w + 3] = S[i] / C; }

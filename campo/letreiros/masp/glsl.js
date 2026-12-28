@@ -26,6 +26,38 @@ export const TABUA = /* glsl */`
     float s=fb>.5?1.:-1.; float de=exp(-pow(db/.0035,2.))*min(1.,.007/px); g=vec2(0.,s*de*(viz-tom)*.9-s*exp(-pow((db-.0030)/.0022,2.))*min(1.,.0044/px)*.55*step(.35,h1(id+51.)));
     float per=1.-smoothstep(.0010,.0050,px); vec2 v=vec2(p.x*.45+r.x*7.,p.y*5.5+r.y*3.); float e=.0022, a=texture2D(tRu,v).g, b=texture2D(tRu,v+vec2(0.,e*5.5)).g; g.y+=(b-a)*.24*per*uTab.w; if(uTab.z>.5) g=g.yx; return vec2(a,per); }`;
 export const TIPOS = {
+  bloco: /* glsl */`
+  uniform sampler2D tG, tGn; uniform float uGasto;
+  // bloco de concreto de 20 x 10 cm em amarração, chanfro de 4 mm, junta de areia; q = (ao longo da rua, distância da guia)
+  void corpo(vec2 q, vec3 nl){ vec2 T=vec2(.20,.10); vec4 r0=texture2D(tRu,q*.057+.21), r1=texture2D(tRu,q*.31+.4), r2=texture2D(tRu,q*2.3);
+    // remendo: tiraram os blocos para mexer no cano e fecharam com cimento, no contorno dos blocos
+    vec2 cr=vec2(6.2,2.9), ci=floor(q/cr), ch=h2(ci+9.); vec2 c0=(ci+vec2(.12+.55*ch.x,.15+.45*ch.y))*cr, m0=floor(c0/T)*T, m1=m0+T*floor(vec2(3.,5.)+3.*h2(ci+31.)); vec2 mm=min(q-m0,m1-q); float dm=min(mm.x,mm.y), rem=step(.42,h1(ci+4.))*smoothstep(-px,px,dm);
+    float lin=floor(q.y/T.y); vec2 p=vec2(q.x+mod(lin,2.)*T.x*.5,q.y); vec2 id=vec2(floor(p.x/T.x),lin), f=vec2(p.x-id.x*T.x,p.y-lin*T.y); vec2 r=h2(id+3.), s=h2(id+71.); vec2 d=min(f,T-f); float dj=min(d.x,d.y);
+    vec2 X=dFdx(q)/.9, Y=dFdy(q)/.9; vec2 uv=q/.9+r*7.; vec3 g=tGr(tG,uv,X,Y).rgb; float lg=lum(g)/.20; float per=1.-smoothstep(.0015,.008,px);
+    // cada bloco tem o tom da fornada, um nível e uma inclinação própria; uns poucos foram trocados e são mais claros
+    float novo=step(.990,s.x), vel=smoothstep(.40,.70,r0.r); vec3 b=vec3(.125,.124,.122)*mix(.80,1.22,r.x)*mix(1.,clamp(lg,.3,2.2),.70); b*=mix(vec3(1.),vec3(1.06,1.0,.93),r.y*.7); b=mix(b,vec3(.20,.196,.188)*(.9+.2*r.x),novo*.7); b*=mix(1.,.72+.56*r2.g,per); b*=1.-.22*smoothstep(.022,.0,dj)*(.4+r1.b); 
+    float passo=exp(-pow((q.y-1.5)/.85,2.)); b*=1.+.16*passo*uGasto; b=mix(b,b*vec3(.80,.77,.72),vel*.45*uGasto); // pisada limpa o meio; a beira encarde
+    float jun=risco(dj,.0024+.0012*r1.g,px), chf=(1.-smoothstep(.0024,.0075,dj))*per; vec3 areia=mix(vec3(.105,.092,.072),vec3(.045,.043,.038),r1.r); float mus=smoothstep(.58,.80,r1.b+.35*smoothstep(1.7,2.6,q.y)+.25*smoothstep(.35,.0,q.y)-.35*passo)*uGasto; areia=mix(areia,vec3(.050,.066,.022)*(.7+.7*r2.g),mus);
+    float qb=step(.955,s.y)*smoothstep(.052,.040,length(f-T*step(.5,r))+.012*(r2.r-.5)); // canto lascado
+    cor=mix(b*(1.-.25*chf),areia,clamp(jun+qb*.8,0.,1.)); vec2 cl=vec2(f.x<T.x*.5?-1.:1.,f.y<T.y*.5?-1.:1.); vec2 inc=(r-.5)*.045*mix(1.,2.6,step(.93,s.y)); vec2 e=chf*(1.-jun)*.55*(d.x<d.y?vec2(cl.x,0.):vec2(0.,cl.y)); gd=inc*(1.-smoothstep(.01,.05,px))+e+gr(px<.012?tGr(tGn,uv*1.6,X*1.6,Y*1.6).rgb:vec3(.5,.5,1.))*.30;
+    rug=.80-.13*passo*(1.-jun)+.08*(r2.g-.5); ao=1.-.45*jun*per;
+    // cimento do remendo: liso, mais claro, com borda e trinca
+    if(rem>0.){ vec3 cm=vec3(.27,.262,.245)*(.80+.4*r0.g)*(.90+.2*r1.r); cm*=1.-.55*risco(dm,.004,px); cm*=1.-.45*risco(abs(texture2D(tRu,q*.6+.2).r-.5)*.09,.0016,px); cor=mix(cor,cm,rem); gd=mix(gd,vec2(texture2D(tRu,q*1.3+vec2(.003,0.)).g-texture2D(tRu,q*1.3).g,texture2D(tRu,q*1.3+vec2(0.,.003)).g-texture2D(tRu,q*1.3).g)*1.6,rem); rug=mix(rug,.72,rem); ao=mix(ao,1.,rem); }
+    // chiclete pisado, pingo de óleo e a mancha da água que escorre do ar-condicionado
+    vec2 gq=q/.34, gi=floor(gq), go=h2(gi+17.)*.7+.15; vec2 gv=(fract(gq)-go)*.34; gv.x*=.6+.8*h1(gi+41.); float gl=length(gv)+.010*(textureLod(tRu,q*3.1,1.).r-.5), ch1=step(.60+.30*(1.-passo),h1(gi+5.))*(1.-smoothstep(.007,.013+px,gl+.007*h1(gi)))*uGasto; cor=mix(cor,vec3(.060,.057,.054),ch1*.75); rug=mix(rug,.45,ch1); gd*=1.-.8*ch1;
+    vec2 oq=q/1.9, oi=floor(oq); float ol=length((fract(oq)-(h2(oi+23.)*.5+.25))*1.9)+.10*(r1.r-.5); float o1=step(.62,h1(oi+8.))*(1.-smoothstep(.04,.17,ol))*uGasto; cor*=1.-.42*o1; rug=mix(rug,.50,o1*.6);
+    molha=uChuva; float al=textureLod(tRu,q*.09+.3,3.).r*.75+textureLod(tRu,q*.31+.1,3.).r*.25; poca=uChuva*smoothstep(.55,.62,al+.05*jun-.03*r.x); }`,
+  mosaico: /* glsl */`
+  uniform sampler2D tG, tGn; uniform float uGasto;
+  // mosaico português: pedra partida a martelo, 4 a 6 cm, calcário e basalto, assentada em areia; onda larga
+  float onda(vec2 q){ return step(.5,fract((q.y+.17*sin(q.x*3.4)+.05*sin(q.x*6.8))/.62)); }
+  void corpo(vec2 q, vec3 nl){ float T=.052; vec4 r0=texture2D(tRu,q*.057+.21), r1=texture2D(tRu,q*.31+.4), r2=texture2D(tRu,q*2.3); vec2 g=q/T, c=floor(g), f=g-c, a1=vec2(0.), i1=c; float d1=9., d2=9.;
+    if(px<.035){ for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 o=vec2(float(x),float(y)), k=o+.5+(h2(c+o)-.5)*.52-f; float d=max(abs(k.x),abs(k.y))*.62+dot(abs(k),vec2(.24)); if(d<d1){ d2=d1; d1=d; a1=k; i1=c+o; } else if(d<d2) d2=d; } } else { i1=c; d1=0.; d2=1.; }
+    float dj=(d2-d1)*T*.8; vec2 r=h2(i1+5.), s=h2(i1+77.); vec2 ce=(i1+.5+(h2(i1)-.5)*.52)*T; float pr=onda(ce); pr=mix(pr,.5,smoothstep(.06,.22,px)); vec2 X=dFdx(q)/.7, Y=dFdy(q)/.7; vec3 gg=tGr(tG,q/.7+r*9.,X,Y).rgb; float lg=clamp(lum(gg)/.20,.4,2.), per=1.-smoothstep(.0015,.008,px);
+    vec3 cal=vec3(.42,.40,.355)*mix(.74,1.10,r.x)*mix(vec3(1.),vec3(1.05,.97,.86),r.y), bas=vec3(.052,.053,.056)*mix(.7,1.6,r.x); vec3 b=mix(cal,bas,pr)*mix(1.,lg,.30); float passo=exp(-pow((q.y-1.5)/.85,2.)); b=mix(b,b*vec3(.70,.66,.58),smoothstep(.4,.75,r0.r)*.5*uGasto*(1.-pr*.6));
+    float jun=risco(dj,.0030+.0016*r1.g,px), falta=step(.988-.02*smoothstep(.55,.75,r0.b)*uGasto,s.x); vec3 areia=mix(vec3(.12,.104,.080),vec3(.050,.046,.040),r1.r); float mus=smoothstep(.60,.82,r1.b+.3*smoothstep(1.7,2.6,q.y)-.3*passo)*uGasto; areia=mix(areia,vec3(.050,.066,.022),mus);
+    float fu=max(jun,falta); cor=mix(b,areia*(1.-.4*falta),fu); vec2 bo=a1*T; float ab=(1.-smoothstep(.003,.011,dj))*per; gd=((r-.5)*.16-normalize(a1+1e-4)*ab*.42)*(1.-fu)*(1.-smoothstep(.008,.035,px))+gr(px<.012?tGr(tGn,q/.7+r*9.,X,Y).rgb:vec3(.5,.5,1.))*.35; ao=1.-.5*fu*per; rug=mix(mix(.62,.42,passo*uGasto),.92,fu)+.08*(r2.g-.5);
+    molha=uChuva; float al=textureLod(tRu,q*.09+.3,3.).r*.75+textureLod(tRu,q*.31+.1,3.).r*.25; poca=uChuva*max(smoothstep(.55,.62,al+.05*jun),falta*.9); }`,
   concreto: TABUA + /* glsl */`
   uniform sampler2D tA, tB, tBn, tS, tSn, tBd; uniform vec3 uTinta; uniform float uPint, uGasto; uniform vec4 uCx0, uCx1;
   void corpo(vec2 q, vec3 nl){ vec2 uvT, g; float tom; vec2 vt=tabua(q,uvT,tom,g); float per=1.-smoothstep(.0012,.0060,px), topo=uCx1.y-vP.y, alt=max(uCx1.y-uCx0.y,.5), lado=1.-smoothstep(.5,.8,abs(nl.y));
@@ -107,4 +139,4 @@ export const TIPOS = {
     cor=mix(cor,vec3(.12,.105,.085)*(.6+.6*r1.g),uGasto*.40*smoothstep(uFx.y*.18,.0,min(abs(p.y-uFx.x),abs(p.y-uFx.x-uFx.y*uFx.z)))); // pó na sarjeta
     float ba=(1.-ruL(q*.031+.6,2.).r)*.52+tr*.22+(1.-alt)*.07+.20*ruL(q*.13,2.5).r; poca=uChuva*smoothstep(.56,.68,ba); molha=uChuva; }`,
 };
-export const FOTO = { concreto: { tA: ['forma_a', 'cor'], tB: ['forma_b', 'cor'], tBn: ['forma_b', 'normal'], tBd: ['forma_b', 'dados'], tS: ['sujo_c', 'cor'], tSn: ['sujo_c', 'normal'] }, paralelo: { tA: ['asfalto_h', 'cor'], tAn: ['asfalto_h', 'normal'], tG: ['grao_c', 'cor'] }, placa: { tA: ['asfalto_h', 'cor'], tAn: ['asfalto_h', 'normal'], tG: ['grao_c', 'cor'], tGn: ['grao_c', 'normal'] }, asfalto: { tA: ['asfalto_h', 'cor'], tAn: ['asfalto_h', 'normal'], tAd: ['asfalto_h', 'dados'], tT: ['trinca_c', 'cor'] } };
+export const FOTO = { bloco: { tG: ['grao_c', 'cor'], tGn: ['asfalto_h', 'normal'] }, mosaico: { tG: ['grao_c', 'cor'], tGn: ['asfalto_h', 'normal'] }, concreto: { tA: ['forma_a', 'cor'], tB: ['forma_b', 'cor'], tBn: ['forma_b', 'normal'], tBd: ['forma_b', 'dados'], tS: ['sujo_c', 'cor'], tSn: ['sujo_c', 'normal'] }, paralelo: { tA: ['asfalto_h', 'cor'], tAn: ['asfalto_h', 'normal'], tG: ['grao_c', 'cor'] }, placa: { tA: ['asfalto_h', 'cor'], tAn: ['asfalto_h', 'normal'], tG: ['grao_c', 'cor'], tGn: ['grao_c', 'normal'] }, asfalto: { tA: ['asfalto_h', 'cor'], tAn: ['asfalto_h', 'normal'], tAd: ['asfalto_h', 'dados'], tT: ['trinca_c', 'cor'] } };

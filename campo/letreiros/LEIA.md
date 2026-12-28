@@ -23,9 +23,29 @@ Ver: `ver.html` (`?luz=sol|chuva|noite|noite_chuva&cam=5m|50cm|letra|luminoso|de
 
 **Refazer:** `pip install shapely fonttools Hershey-Fonts opencv-python playwright` e `python3 ferramentas/cantina.py`.
 
+## Qualquer placa do Marca: `js/placas.js`
+Ver: `tipos.html` (os doze tipos), `quadra.html` (a primeira quadra da Augusta, com antes e depois).
+
+```js
+import { vesteQuadra, acende } from './letreiros/js/placas.js';
+const q = await vesteQuadra(obra, { cena });   // 22 lojas no lugar da ficha da Obra; esconde as placas dela
+acende(noite ? 1 : .38, noite ? 1 : .05);       // força do que acende, e da luz na parede
+q.passo(camera);                                // por quadro: perto até 16 m, longe até 70 m
+q.busca();                                      // quando a Obra carregar mais um trecho
+q.luzes                                         // [{ p, cor, f, loja }] no mundo, para a Luz
+```
+`placasDaLoja(id, { nivel, pontos })` faz uma loja só. `ferramentas/quadra.py` refaz `tex/quadra/` a partir do SVG e da ficha do Marca: mudou o desenho lá, roda de novo.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `tex/quadra/<loja>.json` | contorno, tubo, ponto de LED e parafuso de cada peça, em metros |
+| `tex/quadra_suja.webp` | o que a placa deixa na parede: sombra de encosto e escorrido |
+| `tex/quadra_luz.webp` | luz do tubo ou do LED na parede, cor em raiz |
+
+Idade, defeito e montagem vêm da ficha. Feitos: tubo morto e tubo que pisca, lâmpada mais branca, vinco na lona, coluna queimada no painel, letra caída no hotel, D de outro material no salão, neon morrendo, fita no acrílico trincado. Faltam: disco e poste girando, chave que gira no vento, fumaça em sequência, amassado do estacionamento.
+
 ## O que é provisório ou falta
 - A vitrine tem mureta de tijolo e esquadria de madeira; a ficha da Obra pede vidro do piso a 2,64 m. Falta decidir qual fica.
 - "Vinhos" e a taça em tubo, no segundo vidro, são proposta minha: não estão na ficha do Marca.
 - Força da luz escolhida no olho, não em cd/m².
-- Só existe o nível de perto. Falta o de longe, com um retângulo que acende igual.
 - O espelho do chão é da página de prova; no jogo, usar o do dev.

@@ -13,6 +13,9 @@ Entra no material único da Obra, logo depois da função `obra()`. **Não cria 
 |---|---|
 | parede, camada 10 | paralelepípedo |
 | pista | asfalto; as faixas pintadas são as da Obra |
+| calçada, desenhos 1 e 2 (ladrilho e zigue-zague) | bloco de concreto cinza-escuro de 20 x 10 cm, como pede `campo/cidade/FISCAL.md` |
+
+`vesteObra(THREE, obra, { calcada: 'mosaico' })` põe mosaico português de pedra partida no lugar; `calcada: null` não mexe na calçada. O desenho em amarração é escolha minha: a foto da Cidade eu não vi. A guia de granito gasta continua sendo a da Obra.
 
 Concreto, vidro e calçada **saíram do `vesteObra`** em 28/12: são calculados no material da Obra, que levou a sujeira e o escorrido daqui. Em `materiais.js` (uso avulso) eles continuam.
 
