@@ -1,72 +1,976 @@
 {
-"motor":{"certo":["Engine","Medium engine (mid frequency)","Idling","Accelerating, revving, vroom","Car","Engine starting","Heavy engine (low frequency)","Light engine (high frequency)"],"neutro":["Vehicle","Car passing by","Truck","Motor vehicle (road)","Engine knocking"]},
-"motor:onibus":{"certo":["Engine","Heavy engine (low frequency)","Idling","Bus","Truck"],"neutro":["Vehicle","Motor vehicle (road)","Medium engine (mid frequency)"]},
-"motor:diesel":{"certo":["Engine","Heavy engine (low frequency)","Idling","Truck","Engine knocking","Medium engine (mid frequency)"],"neutro":["Vehicle","Motor vehicle (road)","Car","Accelerating, revving, vroom","Tractor"]},
-"motor:moto160":{"certo":["Motorcycle","Engine","Accelerating, revving, vroom","Idling","Light engine (high frequency)","Medium engine (mid frequency)"],"neutro":["Vehicle","Motor vehicle (road)","Car"]},
-"motor:moto600":{"certo":["Motorcycle","Engine","Accelerating, revving, vroom","Idling","Light engine (high frequency)","Medium engine (mid frequency)"],"neutro":["Vehicle","Motor vehicle (road)","Car"]},
-"motor:scooter":{"certo":["Motorcycle","Engine","Accelerating, revving, vroom","Idling","Light engine (high frequency)","Medium engine (mid frequency)"],"neutro":["Vehicle","Motor vehicle (road)","Car"]},
-"motor:eletrico":{"certo":["Engine","Electric toothbrush","Train wheels squealing","Railroad car, train wagon","Train","Subway, metro, underground","Car"],"neutro":["Vehicle","Rail transport","Motor vehicle (road)"]},
-"arma":{"certo":["Gunshot, gunfire","Machine gun","Artillery fire","Fusillade","Cap gun"],"neutro":["Explosion","Burst, pop","Boom"]},
-"arma-mec":{"certo":["Clicking","Click","Tick","Mechanisms","Ratchet, pawl","Clatter","Clack","Gunshot, gunfire","Tools","Clang","Slam","Scissors","Coin (dropping)","Typewriter","Chop","Filing (rasp)","Keys jangling","Cutlery, silverware"],"min":0.02},
-"bala-passa":{"certo":["Whip","Gunshot, gunfire","Whoosh, swoosh, swish","Cap gun","Burst, pop","Fireworks","Firecracker"],"neutro":["Explosion","Slap, smack"]},
-"capsula":{"certo":["Coin (dropping)","Clink","Clang","Tick","Chink, clink","Ding","Keys jangling","Bouncing","Glass","Cutlery, silverware","Tinkle"],"min":0.02},
-"impacto":{"certo":["Smash, crash","Thump, thud","Bang","Breaking","Glass","Shatter","Gunshot, gunfire","Clang","Slam","Crack","Crushing","Whack, thwack"],"neutro":["Explosion","Burst, pop"],"min":0.03},
-"impacto-corpo":{"certo":["Thump, thud","Whack, thwack","Slap, smack","Smash, crash","Thunk"],"min":0.03},
-"pneu":{"certo":["Tire squeal","Skidding"],"neutro":["Vehicle","Car","Motor vehicle (road)","Race car, auto racing","Accelerating, revving, vroom","Car passing by","Squeal"]},
-"pneu-agua":{"certo":["Car passing by","Car","Traffic noise, roadway noise","Vehicle","Motor vehicle (road)","Rain","Rain on surface","Water"],"min":0.05},
-"pneu-molhado":{"certo":["Tire squeal","Skidding","Car passing by","Car"],"neutro":["Vehicle","Motor vehicle (road)"]},
-"pneu-areia":{"certo":["Car","Vehicle","Motor vehicle (road)","Crushing","Crunch","Traffic noise, roadway noise","Car passing by","Gravel"],"min":0.05},
-"pneu-pedra":{"certo":["Car","Vehicle","Motor vehicle (road)","Traffic noise, roadway noise","Car passing by","Rumble","Cart","Horse"],"min":0.05},
-"pastilha":{"certo":["Scrape","Scratch","Rub","Skidding","Creak","Sanding","Filing (rasp)"],"min":0.03},
-"freio":{"certo":["Tire squeal","Skidding","Squeak","Squeal","Creak","Air brake"],"neutro":["Vehicle","Car"],"min":0.03},
-"batida":{"certo":["Smash, crash","Breaking","Slam","Bang","Clang","Shatter","Glass","Thump, thud","Clatter"],"neutro":["Vehicle","Car","Explosion","Skidding","Tire squeal","Burst, pop","Boom"]},
-"bate-plastico":{"certo":["Thump, thud","Slam","Clatter","Smash, crash","Bang","Thunk","Bouncing"],"min":0.03},
-"vidro":{"certo":["Glass","Shatter","Smash, crash","Breaking"],"neutro":["Chink, clink","Clink"]},
-"para-brisa":{"certo":["Glass","Shatter","Smash, crash","Breaking","Crack"],"neutro":[]},
-"metal":{"certo":["Scrape","Clang","Scratch","Rub","Clatter","Creak","Filing (rasp)","Squeal","Grind"],"min":0.03},
-"peca-cai":{"certo":["Clang","Clatter","Smash, crash","Bouncing","Coin (dropping)","Slam"],"min":0.03},
-"vapor-radiador":{"certo":["Steam","Hiss","Gas","Spray","Whoosh, swoosh, swish","Steam whistle"],"neutro":["Train","Water"],"min":0.05},
-"carro":{"certo":["Car","Vehicle","Engine","Door","Slam","Click","Tick","Mechanisms","Clicking","Engine starting","Car alarm"],"min":0.03},
-"porta":{"certo":["Door","Slam","Car","Sliding door","Bang","Thump, thud"],"neutro":["Vehicle","Cupboard open or close"],"min":0.03},
-"cinto":{"certo":["Clicking","Click","Tick","Mechanisms","Zipper (clothing)","Clack","Door"],"min":0.02},
-"freio-mao":{"certo":["Ratchet, pawl","Mechanisms","Clicking","Click","Tick","Zipper (clothing)"],"min":0.02},
-"cambio":{"certo":["Clicking","Click","Tick","Mechanisms","Thump, thud","Clack","Thunk","Knock"],"min":0.02},
-"trava-central":{"certo":["Clicking","Click","Mechanisms","Door","Clack","Thump, thud","Slam"],"min":0.02},
-"seta":{"certo":["Tick","Tick-tock","Clicking","Click","Clock","Mechanisms"],"min":0.05},
-"limpador":{"certo":["Mechanisms","Squeak","Rub","Scrape","Swing","Car","Vehicle","Windshield"],"neutro":["Car","Vehicle","Rain on surface","Mechanisms"],"min":0.05},
-"vidro-eletrico":{"certo":["Power windows, electric windows","Mechanisms","Electric motor"],"neutro":["Car","Vehicle"],"min":0.03},
-"partida":{"certo":["Engine starting","Engine","Idling","Accelerating, revving, vroom","Car","Motorcycle"],"neutro":["Vehicle","Motor vehicle (road)","Medium engine (mid frequency)"]},
-"cabine":{"certo":["Car","Vehicle","Traffic noise, roadway noise","Motor vehicle (road)","Car passing by"],"neutro":["Rain on surface"]},
-"buzina":{"certo":["Vehicle horn, car horn, honking","Toot","Truck","Air horn, truck horn","Beep, bleep"],"neutro":["Vehicle","Car","Motor vehicle (road)","Honk"]},
-"buzina-moto":{"certo":["Vehicle horn, car horn, honking","Toot","Bicycle","Air horn, truck horn","Honk"],"neutro":["Vehicle","Car","Motor vehicle (road)","Motorcycle"]},
-"alarme-carro":{"certo":["Car alarm","Vehicle horn, car horn, honking","Alarm","Beep, bleep"],"neutro":["Vehicle","Car"]},
-"luta":{"certo":["Slap, smack","Whack, thwack","Thump, thud","Smash, crash","Thunk","Bang"],"min":0.03},
-"corpo-cai":{"certo":["Thump, thud","Slam","Bang","Thunk","Walk, footsteps"],"min":0.03},
-"passo":{"certo":["Walk, footsteps"],"neutro":["Clip-clop","Run"],"min":0.1},
-"passo-concreto-corrida":{"certo":["Run","Walk, footsteps"],"neutro":["Clip-clop"],"min":0.1},
-"passo-brita":{"certo":["Walk, footsteps","Crunch","Crushing"],"min":0.1},
-"passo-grama":{"certo":["Walk, footsteps","Crunch","Rustling leaves","Rustle"],"min":0.1},
-"passo-poca":{"certo":["Walk, footsteps","Splash, splatter","Water","Slosh"],"min":0.1},
-"passo-lama":{"certo":["Walk, footsteps","Squish","Slosh","Splash, splatter"],"min":0.05},
-"pulo":{"certo":["Walk, footsteps","Thump, thud","Slam","Bang"],"min":0.03},
-"chuva":{"certo":["Rain","Rain on surface","Raindrop"],"neutro":["Water","Thunderstorm","Drip"]},
-"chuva-teto":{"certo":["Rain","Rain on surface","Raindrop"],"neutro":["Water","Thunderstorm","Car","Vehicle"]},
-"chuva-parabrisa":{"certo":["Rain","Rain on surface","Raindrop"],"neutro":["Water","Thunderstorm","Car","Vehicle"]},
-"trovao":{"certo":["Thunder","Thunderstorm"],"neutro":["Explosion","Rain"]},
-"sirene":{"certo":["Siren","Police car (siren)","Ambulance (siren)","Emergency vehicle","Fire engine, fire truck (siren)","Civil defense siren"],"neutro":["Vehicle","Alarm"]},
-"veiculo":{"certo":["Vehicle","Car","Bus","Truck","Motorcycle","Train","Subway, metro, underground","Rail transport","Helicopter"],"neutro":["Motor vehicle (road)","Car passing by","Engine"]},
-"metro":{"certo":["Subway, metro, underground","Train","Rail transport","Railroad car, train wagon"],"neutro":["Vehicle","Speech"]},
-"onibus":{"certo":["Bus","Truck","Air brake"],"neutro":["Vehicle","Motor vehicle (road)","Car","Engine"]},
-"freio-a-ar":{"certo":["Air brake","Hiss","Steam","Whoosh, swoosh, swish","Spray","Gas"],"neutro":["Vehicle","Truck","Bus"],"min":0.03},
-"moto-passa":{"certo":["Motorcycle","Race car, auto racing","Accelerating, revving, vroom","Car passing by"],"neutro":["Vehicle","Motor vehicle (road)","Car","Engine"]},
-"carro-passa":{"certo":["Car passing by","Car"],"neutro":["Vehicle","Motor vehicle (road)","Traffic noise, roadway noise"]},
-"helicoptero":{"certo":["Helicopter"],"neutro":["Aircraft","Vehicle"]},
-"ambiente":{"certo":["Traffic noise, roadway noise","Vehicle","Car","Motor vehicle (road)","Bus","Truck"],"neutro":["Speech","Car passing by","Motorcycle","Vehicle horn, car horn, honking","Bird","Hubbub, speech noise, speech babble","Child speech, kid speaking","Dog"]},
-"multidao":{"certo":["Hubbub, speech noise, speech babble","Crowd","Chatter","Speech"],"neutro":[]},
-"paulista-domingo":{"certo":["Hubbub, speech noise, speech babble","Crowd","Chatter","Speech","Traffic noise, roadway noise","Vehicle"],"neutro":["Car","Children playing"]},
-"augusta-noite":{"certo":["Hubbub, speech noise, speech babble","Crowd","Chatter","Speech"],"neutro":["Vehicle","Traffic noise, roadway noise","Car"]},
-"criancas-longe":{"certo":["Children playing","Child speech, kid speaking","Children shouting","Hubbub, speech noise, speech babble"],"neutro":["Speech"]},
-"parque-folhas":{"certo":["Wind","Rustling leaves","Rustle","Wind noise (microphone)","Bird"],"neutro":["Rain","Ocean"]},
-"interface":{"certo":["Click","Clicking","Tick","Mechanisms","Clack","Thump, thud","Thunk","Whoosh, swoosh, swish","Door","Boom"],"min":0.01},
-"cena":{"certo":["Vehicle"]}
+"motor": {
+"certo": [
+"Engine",
+"Medium engine (mid frequency)",
+"Idling",
+"Accelerating, revving, vroom",
+"Car",
+"Engine starting",
+"Heavy engine (low frequency)",
+"Light engine (high frequency)"
+],
+"neutro": [
+"Vehicle",
+"Car passing by",
+"Truck",
+"Motor vehicle (road)",
+"Engine knocking"
+]
+},
+"motor:onibus": {
+"certo": [
+"Engine",
+"Heavy engine (low frequency)",
+"Idling",
+"Bus",
+"Truck"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Medium engine (mid frequency)"
+]
+},
+"motor:diesel": {
+"certo": [
+"Engine",
+"Heavy engine (low frequency)",
+"Idling",
+"Truck",
+"Engine knocking",
+"Medium engine (mid frequency)"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Car",
+"Accelerating, revving, vroom",
+"Tractor"
+]
+},
+"motor:moto160": {
+"certo": [
+"Motorcycle",
+"Engine",
+"Accelerating, revving, vroom",
+"Idling",
+"Light engine (high frequency)",
+"Medium engine (mid frequency)"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Car"
+]
+},
+"motor:moto600": {
+"certo": [
+"Motorcycle",
+"Engine",
+"Accelerating, revving, vroom",
+"Idling",
+"Light engine (high frequency)",
+"Medium engine (mid frequency)"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Car"
+]
+},
+"motor:scooter": {
+"certo": [
+"Motorcycle",
+"Engine",
+"Accelerating, revving, vroom",
+"Idling",
+"Light engine (high frequency)",
+"Medium engine (mid frequency)"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Car"
+]
+},
+"motor:eletrico": {
+"certo": [
+"Engine",
+"Electric toothbrush",
+"Train wheels squealing",
+"Railroad car, train wagon",
+"Train",
+"Subway, metro, underground",
+"Car"
+],
+"neutro": [
+"Vehicle",
+"Rail transport",
+"Motor vehicle (road)"
+]
+},
+"arma": {
+"certo": [
+"Gunshot, gunfire",
+"Machine gun",
+"Artillery fire",
+"Fusillade",
+"Cap gun"
+],
+"neutro": [
+"Explosion",
+"Burst, pop",
+"Boom"
+]
+},
+"arma-mec": {
+"certo": [
+"Clicking",
+"Click",
+"Tick",
+"Mechanisms",
+"Ratchet, pawl",
+"Clatter",
+"Clack",
+"Gunshot, gunfire",
+"Tools",
+"Clang",
+"Slam",
+"Scissors",
+"Coin (dropping)",
+"Typewriter",
+"Chop",
+"Filing (rasp)",
+"Keys jangling",
+"Cutlery, silverware"
+],
+"min": 0.02
+},
+"bala-passa": {
+"certo": [
+"Whip",
+"Gunshot, gunfire",
+"Whoosh, swoosh, swish",
+"Cap gun",
+"Burst, pop",
+"Fireworks",
+"Firecracker"
+],
+"neutro": [
+"Explosion",
+"Slap, smack"
+]
+},
+"capsula": {
+"certo": [
+"Coin (dropping)",
+"Clink",
+"Clang",
+"Tick",
+"Chink, clink",
+"Ding",
+"Keys jangling",
+"Bouncing",
+"Glass",
+"Cutlery, silverware",
+"Tinkle"
+],
+"min": 0.02
+},
+"impacto": {
+"certo": [
+"Smash, crash",
+"Thump, thud",
+"Bang",
+"Breaking",
+"Glass",
+"Shatter",
+"Gunshot, gunfire",
+"Clang",
+"Slam",
+"Crack",
+"Crushing",
+"Whack, thwack"
+],
+"neutro": [
+"Explosion",
+"Burst, pop"
+],
+"min": 0.03
+},
+"impacto-corpo": {
+"certo": [
+"Thump, thud",
+"Whack, thwack",
+"Slap, smack",
+"Smash, crash",
+"Thunk"
+],
+"min": 0.03
+},
+"pneu": {
+"certo": [
+"Tire squeal",
+"Skidding"
+],
+"neutro": [
+"Vehicle",
+"Car",
+"Motor vehicle (road)",
+"Race car, auto racing",
+"Accelerating, revving, vroom",
+"Car passing by",
+"Squeal"
+]
+},
+"pneu-agua": {
+"certo": [
+"Car passing by",
+"Car",
+"Traffic noise, roadway noise",
+"Vehicle",
+"Motor vehicle (road)",
+"Rain",
+"Rain on surface",
+"Water"
+],
+"min": 0.05
+},
+"pneu-molhado": {
+"certo": [
+"Tire squeal",
+"Skidding",
+"Car passing by",
+"Car"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)"
+]
+},
+"pneu-areia": {
+"certo": [
+"Car",
+"Vehicle",
+"Motor vehicle (road)",
+"Crushing",
+"Crunch",
+"Traffic noise, roadway noise",
+"Car passing by",
+"Gravel"
+],
+"min": 0.05
+},
+"pneu-pedra": {
+"certo": [
+"Car",
+"Vehicle",
+"Motor vehicle (road)",
+"Traffic noise, roadway noise",
+"Car passing by",
+"Rumble",
+"Cart",
+"Horse"
+],
+"min": 0.05
+},
+"pastilha": {
+"certo": [
+"Scrape",
+"Scratch",
+"Rub",
+"Skidding",
+"Creak",
+"Sanding",
+"Filing (rasp)"
+],
+"min": 0.03
+},
+"freio": {
+"certo": [
+"Tire squeal",
+"Skidding",
+"Squeak",
+"Squeal",
+"Creak",
+"Air brake"
+],
+"neutro": [
+"Vehicle",
+"Car"
+],
+"min": 0.03
+},
+"batida": {
+"certo": [
+"Smash, crash",
+"Breaking",
+"Slam",
+"Bang",
+"Clang",
+"Shatter",
+"Glass",
+"Thump, thud",
+"Clatter"
+],
+"neutro": [
+"Vehicle",
+"Car",
+"Explosion",
+"Skidding",
+"Tire squeal",
+"Burst, pop",
+"Boom"
+]
+},
+"bate-plastico": {
+"certo": [
+"Thump, thud",
+"Slam",
+"Clatter",
+"Smash, crash",
+"Bang",
+"Thunk",
+"Bouncing"
+],
+"min": 0.03
+},
+"vidro": {
+"certo": [
+"Glass",
+"Shatter",
+"Smash, crash",
+"Breaking"
+],
+"neutro": [
+"Chink, clink",
+"Clink"
+]
+},
+"para-brisa": {
+"certo": [
+"Glass",
+"Shatter",
+"Smash, crash",
+"Breaking",
+"Crack"
+],
+"neutro": []
+},
+"metal": {
+"certo": [
+"Scrape",
+"Clang",
+"Scratch",
+"Rub",
+"Clatter",
+"Creak",
+"Filing (rasp)",
+"Squeal",
+"Grind"
+],
+"min": 0.03
+},
+"peca-cai": {
+"certo": [
+"Clang",
+"Clatter",
+"Smash, crash",
+"Bouncing",
+"Coin (dropping)",
+"Slam"
+],
+"min": 0.03
+},
+"vapor-radiador": {
+"certo": [
+"Steam",
+"Hiss",
+"Gas",
+"Spray",
+"Whoosh, swoosh, swish",
+"Steam whistle"
+],
+"neutro": [
+"Train",
+"Water"
+],
+"min": 0.05
+},
+"carro": {
+"certo": [
+"Car",
+"Vehicle",
+"Engine",
+"Door",
+"Slam",
+"Click",
+"Tick",
+"Mechanisms",
+"Clicking",
+"Engine starting",
+"Car alarm"
+],
+"min": 0.03
+},
+"porta": {
+"certo": [
+"Door",
+"Slam",
+"Car",
+"Sliding door",
+"Bang",
+"Thump, thud"
+],
+"neutro": [
+"Vehicle",
+"Cupboard open or close"
+],
+"min": 0.03
+},
+"cinto": {
+"certo": [
+"Clicking",
+"Click",
+"Tick",
+"Mechanisms",
+"Zipper (clothing)",
+"Clack",
+"Door"
+],
+"min": 0.02
+},
+"freio-mao": {
+"certo": [
+"Ratchet, pawl",
+"Mechanisms",
+"Clicking",
+"Click",
+"Tick",
+"Zipper (clothing)"
+],
+"min": 0.02
+},
+"cambio": {
+"certo": [
+"Clicking",
+"Click",
+"Tick",
+"Mechanisms",
+"Thump, thud",
+"Clack",
+"Thunk",
+"Knock"
+],
+"min": 0.02
+},
+"trava-central": {
+"certo": [
+"Clicking",
+"Click",
+"Mechanisms",
+"Door",
+"Clack",
+"Thump, thud",
+"Slam"
+],
+"min": 0.02
+},
+"seta": {
+"certo": [
+"Tick",
+"Tick-tock",
+"Clicking",
+"Click",
+"Clock",
+"Mechanisms"
+],
+"min": 0.05
+},
+"limpador": {
+"certo": [
+"Mechanisms",
+"Squeak",
+"Rub",
+"Scrape",
+"Swing",
+"Car",
+"Vehicle",
+"Windshield"
+],
+"neutro": [
+"Car",
+"Vehicle",
+"Rain on surface",
+"Mechanisms"
+],
+"min": 0.05
+},
+"vidro-eletrico": {
+"certo": [
+"Power windows, electric windows",
+"Mechanisms",
+"Electric motor"
+],
+"neutro": [
+"Car",
+"Vehicle"
+],
+"min": 0.03
+},
+"partida": {
+"certo": [
+"Engine starting",
+"Engine",
+"Idling",
+"Accelerating, revving, vroom",
+"Car",
+"Motorcycle"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Medium engine (mid frequency)"
+]
+},
+"cabine": {
+"certo": [
+"Car",
+"Vehicle",
+"Traffic noise, roadway noise",
+"Motor vehicle (road)",
+"Car passing by"
+],
+"neutro": [
+"Rain on surface"
+]
+},
+"buzina": {
+"certo": [
+"Vehicle horn, car horn, honking",
+"Toot",
+"Truck",
+"Air horn, truck horn",
+"Beep, bleep"
+],
+"neutro": [
+"Vehicle",
+"Car",
+"Motor vehicle (road)",
+"Honk"
+]
+},
+"buzina-moto": {
+"certo": [
+"Vehicle horn, car horn, honking",
+"Toot",
+"Bicycle",
+"Air horn, truck horn",
+"Honk"
+],
+"neutro": [
+"Vehicle",
+"Car",
+"Motor vehicle (road)",
+"Motorcycle"
+]
+},
+"alarme-carro": {
+"certo": [
+"Car alarm",
+"Vehicle horn, car horn, honking",
+"Alarm",
+"Beep, bleep"
+],
+"neutro": [
+"Vehicle",
+"Car"
+]
+},
+"luta": {
+"certo": [
+"Slap, smack",
+"Whack, thwack",
+"Thump, thud",
+"Smash, crash",
+"Thunk",
+"Bang"
+],
+"min": 0.03
+},
+"corpo-cai": {
+"certo": [
+"Thump, thud",
+"Slam",
+"Bang",
+"Thunk",
+"Walk, footsteps"
+],
+"min": 0.03
+},
+"passo": {
+"certo": [
+"Walk, footsteps"
+],
+"neutro": [
+"Clip-clop",
+"Run"
+],
+"min": 0.1
+},
+"passo-concreto-corrida": {
+"certo": [
+"Run",
+"Walk, footsteps"
+],
+"neutro": [
+"Clip-clop"
+],
+"min": 0.1
+},
+"passo-brita": {
+"certo": [
+"Walk, footsteps",
+"Crunch",
+"Crushing"
+],
+"min": 0.1
+},
+"passo-grama": {
+"certo": [
+"Walk, footsteps",
+"Crunch",
+"Rustling leaves",
+"Rustle"
+],
+"min": 0.1
+},
+"passo-poca": {
+"certo": [
+"Walk, footsteps",
+"Splash, splatter",
+"Water",
+"Slosh"
+],
+"min": 0.1
+},
+"passo-lama": {
+"certo": [
+"Walk, footsteps",
+"Squish",
+"Slosh",
+"Splash, splatter"
+],
+"min": 0.05
+},
+"pulo": {
+"certo": [
+"Walk, footsteps",
+"Thump, thud",
+"Slam",
+"Bang"
+],
+"min": 0.03
+},
+"chuva": {
+"certo": [
+"Rain",
+"Rain on surface",
+"Raindrop"
+],
+"neutro": [
+"Water",
+"Thunderstorm",
+"Drip"
+]
+},
+"chuva-teto": {
+"certo": [
+"Rain",
+"Rain on surface",
+"Raindrop"
+],
+"neutro": [
+"Water",
+"Thunderstorm",
+"Car",
+"Vehicle"
+]
+},
+"chuva-parabrisa": {
+"certo": [
+"Rain",
+"Rain on surface",
+"Raindrop"
+],
+"neutro": [
+"Water",
+"Thunderstorm",
+"Car",
+"Vehicle"
+]
+},
+"trovao": {
+"certo": [
+"Thunder",
+"Thunderstorm"
+],
+"neutro": [
+"Explosion",
+"Rain"
+]
+},
+"sirene": {
+"certo": [
+"Siren",
+"Police car (siren)",
+"Ambulance (siren)",
+"Emergency vehicle",
+"Fire engine, fire truck (siren)",
+"Civil defense siren"
+],
+"neutro": [
+"Vehicle",
+"Alarm"
+]
+},
+"veiculo": {
+"certo": [
+"Vehicle",
+"Car",
+"Bus",
+"Truck",
+"Motorcycle",
+"Train",
+"Subway, metro, underground",
+"Rail transport",
+"Helicopter"
+],
+"neutro": [
+"Motor vehicle (road)",
+"Car passing by",
+"Engine"
+]
+},
+"metro": {
+"certo": [
+"Subway, metro, underground",
+"Train",
+"Rail transport",
+"Railroad car, train wagon"
+],
+"neutro": [
+"Vehicle",
+"Speech"
+]
+},
+"onibus": {
+"certo": [
+"Bus",
+"Truck",
+"Air brake"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Car",
+"Engine"
+]
+},
+"freio-a-ar": {
+"certo": [
+"Air brake",
+"Hiss",
+"Steam",
+"Whoosh, swoosh, swish",
+"Spray",
+"Gas"
+],
+"neutro": [
+"Vehicle",
+"Truck",
+"Bus"
+],
+"min": 0.03
+},
+"moto-passa": {
+"certo": [
+"Motorcycle",
+"Race car, auto racing",
+"Accelerating, revving, vroom",
+"Car passing by"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Car",
+"Engine"
+]
+},
+"carro-passa": {
+"certo": [
+"Car passing by",
+"Car"
+],
+"neutro": [
+"Vehicle",
+"Motor vehicle (road)",
+"Traffic noise, roadway noise"
+]
+},
+"helicoptero": {
+"certo": [
+"Helicopter"
+],
+"neutro": [
+"Aircraft",
+"Vehicle"
+]
+},
+"ambiente": {
+"certo": [
+"Traffic noise, roadway noise",
+"Vehicle",
+"Car",
+"Motor vehicle (road)",
+"Bus",
+"Truck"
+],
+"neutro": [
+"Speech",
+"Car passing by",
+"Motorcycle",
+"Vehicle horn, car horn, honking",
+"Bird",
+"Hubbub, speech noise, speech babble",
+"Child speech, kid speaking",
+"Dog"
+]
+},
+"multidao": {
+"certo": [
+"Hubbub, speech noise, speech babble",
+"Crowd",
+"Chatter",
+"Speech"
+],
+"neutro": []
+},
+"paulista-domingo": {
+"certo": [
+"Hubbub, speech noise, speech babble",
+"Crowd",
+"Chatter",
+"Speech",
+"Traffic noise, roadway noise",
+"Vehicle"
+],
+"neutro": [
+"Car",
+"Children playing"
+]
+},
+"augusta-noite": {
+"certo": [
+"Hubbub, speech noise, speech babble",
+"Crowd",
+"Chatter",
+"Speech"
+],
+"neutro": [
+"Vehicle",
+"Traffic noise, roadway noise",
+"Car"
+]
+},
+"criancas-longe": {
+"certo": [
+"Children playing",
+"Child speech, kid speaking",
+"Children shouting",
+"Hubbub, speech noise, speech babble"
+],
+"neutro": [
+"Speech"
+]
+},
+"parque-folhas": {
+"certo": [
+"Wind",
+"Rustling leaves",
+"Rustle",
+"Wind noise (microphone)",
+"Bird"
+],
+"neutro": [
+"Rain",
+"Ocean"
+]
+},
+"interface": {
+"certo": [
+"Click",
+"Clicking",
+"Tick",
+"Mechanisms",
+"Clack",
+"Thump, thud",
+"Thunk",
+"Whoosh, swoosh, swish",
+"Door",
+"Boom"
+],
+"min": 0.01
+},
+"cena": {
+"certo": [
+"Vehicle"
+]
+},
+"motor:popular-cabine": {
+"certo": [
+"Engine",
+"Medium engine (mid frequency)",
+"Idling",
+"Accelerating, revving, vroom",
+"Car",
+"Engine starting",
+"Heavy engine (low frequency)",
+"Light engine (high frequency)"
+],
+"neutro": [
+"Vehicle",
+"Car passing by",
+"Truck",
+"Motor vehicle (road)",
+"Engine knocking",
+"Rumble"
+]
+},
+"cena:motor": {
+"certo": [
+"Car",
+"Engine",
+"Medium engine (mid frequency)",
+"Idling",
+"Accelerating, revving, vroom",
+"Car",
+"Engine starting",
+"Heavy engine (low frequency)",
+"Light engine (high frequency)"
+],
+"neutro": [
+"Vehicle",
+"Car passing by",
+"Truck",
+"Motor vehicle (road)",
+"Engine knocking",
+"Traffic noise, roadway noise",
+"Bus",
+"Race car, auto racing",
+"Rumble",
+"Car alarm"
+]
+}
 }

@@ -39,10 +39,13 @@ def nota(pa,pb,grupo):
     g=G[grupo];certo=[IX[c] for c in g['certo'] if c in IX];neutro=set(IX[c] for c in g.get('neutro',[])+SEMPRE if c in IX);p=np.sqrt(pa*pb);c=p[certo].max();r=[i for i in range(527) if i not in certo and i not in neutro];w=max(r,key=lambda i:p[i]);ruim=max((IX[k] for k in RUIM if k in IX and IX[k] not in certo and IX[k] not in neutro),key=lambda i:p[i])
     n=10*c/(c+p[w]+.02);passa=bool(c>=g.get('min',.05) and c>=1.5*p[w] and p[ruim]<.5*c);o=np.argsort(-p)[:4]
     return dict(nota=round(float(n),1),passa=passa,ouviu=[(ROT[i],round(float(p[i]),2)) for i in o],certo=round(float(c),2),errado=(ROT[w],round(float(p[w]),2)))
-def monta(L):  # como o som chega ao ouvido: laço rodando 10 s; som curto repetido como no jogo, uma variação de cada vez
+def monta(L,parado=False):  # como o som chega ao ouvido: laço rodando 10 s; som curto repetido como no jogo, uma variação de cada vez
     rng=np.random.default_rng(1);n=SR*10
     if L[0].get('loop'):
-        x=le(os.path.join(SOM,L[0]['arquivo']));a,b=int(L[0]['ini']*SR),int(L[0]['fim']*SR);y=x[a:b];return np.tile(y,-(-n//len(y)))[:n]
+        x=le(os.path.join(SOM,L[0]['arquivo']));a,b=int(L[0]['ini']*SR),int(L[0]['fim']*SR);y=x[a:b]
+        if L[0]['tipo']=='motor' and not parado:  # motor nunca fica num giro cravado: o som.js acelera e solta o laço; aqui, 10% para cima e para baixo
+            t=np.arange(n)/SR;q=np.cumsum(1+.1*np.sin(2*np.pi*t/4.6)+.03*np.sin(2*np.pi*t/1.7))%(len(y)-1);k=q.astype(int);return (y[k]+(y[k+1]-y[k])*(q-k)).astype(np.float32)
+        return np.tile(y,-(-n//len(y)))[:n]
     y=np.zeros(n+SR*3,np.float32);passo={'passo':.56,'capsula':1.1,'luta':1.3}.get(L[0]['tipo'],None);t=.25;i=0;X=[le(os.path.join(SOM,a['arquivo'])) for a in L]
     while t<9.2:
         x=X[i%len(X)];k=int(t*SR);y[k:k+len(x)]+=x[:len(y)-k]*rng.uniform(.75,1);i+=1;t+=(passo or max(1.6,len(x)/SR+.5))*rng.uniform(.95,1.06)
@@ -61,7 +64,9 @@ if __name__=='__main__':
         for a in J:E.setdefault(a.get('evento') or a['id'],[]).append(a)
         for e,L in E.items():
             if q.so and not any(e.startswith(s) for s in q.so.split(',')):continue
-            pa,pb=ouve(monta(L));g=grupo_de(L[0]);r=nota(pa,pb,g);r['gabarito']=g;R[e]=r;print('PASSA ' if r['passa'] else 'REPROVA',e,r['nota'],r['ouviu'],flush=True)
+            pa,pb=ouve(monta(L));g=grupo_de(L[0]);r=nota(pa,pb,g);r['gabarito']=g;R[e]=r
+            if L[0]['tipo']=='motor' and L[0].get('loop'):r['cravado']=nota(*ouve(monta(L,True)),g)['nota']
+            print('PASSA ' if r['passa'] else 'REPROVA',e,r['nota'],r['ouviu'],r.get('cravado',''),flush=True)
             if q.grava:
                 for a in L:a['cego']=r['nota'];a['cego_passa']=r['passa']
         if q.grava:open(SOM+'/jogo.json','w').write(json.dumps(J,ensure_ascii=False,separators=(',',':'))+'\n')

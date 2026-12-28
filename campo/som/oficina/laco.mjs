@@ -1,0 +1,3 @@
+import fs from 'fs';import{MotorGrao,preparaBanco}from'/home/claude/azndgaf.github.io/campo/som/motor-grao.js';
+const id=process.argv[2],b=fs.readFileSync('/tmp/b/'+id+'.f32'),B=preparaBanco(new Float32Array(b.buffer,b.byteOffset,b.length/4),JSON.parse(fs.readFileSync('/tmp/b/'+id+'.json')));
+JSON.parse(fs.readFileSync('/tmp/b/J.json')).forEach(([n,r,c],k)=>{const M=new MotorGrao(B,48000,k*7+5),y=new Float32Array(48000*9),o=new Float32Array(128);for(let i=-48000;i+128<=y.length;i+=128){const t=i/48000;M.toca(o,128,r*(1+.008*Math.sin(t*2*Math.PI/8)+.006*Math.sin(t*2*Math.PI*3/8+k)),c);if(i>=0)y.set(o,i);}fs.writeFileSync('/tmp/b/'+n+'.f32',Buffer.from(y.buffer));});

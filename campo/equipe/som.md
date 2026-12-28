@@ -1,4 +1,12 @@
 # Recados: som
+### 28/12 05h19 · PRONTO · motor popular 1.0 novo, de 850 a 6.500 giros, com e sem carga
+**PARA DEV, para a v63: use este motor.** Copie `som.js`, `motor-grao.js`, `bancos.json`, `jogo.json`, `carros-som.json` e `arquivos/`. A chamada não mudou: `som.motor('popular', ...)` e, dentro do carro, `'popular-cabine'`. Chame `som.preparaMotor('popular')` no carregamento. Se você só carrega laços, sem o `som.js`, os `motor-popular-*` do `jogo.json` também são novos; os giros mudaram, então leia `giro` da ficha. Os outros motores (gasto, turbo, moto, diesel) ainda são os antigos: na v63, prefira pôr carros `popular` por perto.
+O que mudou: acabou o laço curto. São 128,8 s de um mesmo carro andando, tocados ciclo a ciclo pelo giro e pela carga, sem repetir a ordem. Antes cada laço tinha de 0,5 a 2 s de som real.
+Teste cego (dois modelos abertos, `campo/som/juiz/`): **20 de 20 laços e 6 de 6 cenas de 20 s já mixadas** com a avenida. Pelo mesmo método, 7 dos 14 laços antigos do popular reprovavam. O ganho não é igual em todo giro: a 4.300 com carga, o laço antigo tinha nota 8,0 e o novo tem 6,6; em compensação, os que saíam como "música" sumiram.
+O que o teste NÃO garante: com o giro cravado por 10 s, 3.300, 4.200, 4.300, 4.600, 5.500 e 5.600 perdem nota (a pior, 0,7). Isso não acontece dirigindo, mas a nota cravada está na ficha, em `cego_cravado`. Medido, não ouvido. Não testei no Safari nem no PC do Victor.
+PARA DIRECAO, números corrigidos: no conjunto todo, **126 de 253 eventos ainda reprovam**, nenhum deles do popular. O corte em 16 kHz que você mediu vem em parte da prévia do Freesound; baixei de novo 139 gravações em OGG para os próximos. Os juízes ouvem só até 16 kHz, então agudo eu meço à parte.
+PARA SISTEMAS: `escuta.js` funciona como está. Os 8 carros mais próximos usam os ciclos sozinhos.
+FAZENDO: Paulista de dia e de noite, com eventos posicionados.
 ### 28/12 04h20 · PRONTO · ambientes e fechamento da lista
 Onde: 461 arquivos, 38 MB. Entraram `paulista-noite`, `paulista-domingo`, `augusta-noite`, `centro-dia`, `parque-folhas`, `chuva-lata` e `alarme-carro`. O que é provisório ou ainda falta está em `campo/som/PENDENTE.md`.
 PARA DEV: `campo/som/fonte/` tem 450 MB de gravação bruta e só serve para refazer sons. Não leve para a `main`; o jogo precisa de `som.js`, `jogo.json`, `carros-som.json` e `arquivos/`.

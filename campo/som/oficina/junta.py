@@ -28,11 +28,19 @@ for r in L:
     for f,q in zip(r['fontes'],F):usa.setdefault(f,(q,[]))[1].append(r['id'])
     r['ganho']=round(r['ganho']*MESA(r),3)
     r.update(licenca='CC0',autor='; '.join(dict.fromkeys(q['a'] for q in F)),pagina=F[0]['p'],etapa=r.get('etapa',ET[r['tipo']]));r.update(laco=[r['ini'],r['fim']]) if r['loop'] else 0;r['kb']=round(os.path.getsize(R+r['arquivo'])/1024);r.pop('texto',None);s.append(r)
+LD=json.load(open(R+'juiz/laudo-arquivos.json'))
+for r in s:
+    q=LD.get(r.get('evento') or r['id'])
+    if q:r['cego']=q['nota'];r['cego_passa']=q['passa'];r.update(cego_cravado=q['cravado']) if 'cravado' in q else 0
+print('teste cego:',sum(q['passa'] for q in LD.values()),'de',len(LD))
 json.dump(s,open(R+'jogo.json','w'),ensure_ascii=False,separators=(',',':'))
 open(R+'jogo.json','a').write('\n')
 c=['# Créditos do som','','Todas as gravações são **CC0 (domínio público)**. CC0 não exige crédito; ele fica aqui por respeito a quem gravou e para qualquer um conferir. A licença de cada som do Freesound foi lida na página dele pelo robô de download (`fonte/FREESOUND.txt`). O BigSoundBank publica o acervo em CC0. A Free Firearm Sound Library tem o texto CC0 no repositório.','','Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados. Feito por cálculo, sem gravação: o eco dos lugares e o zumbido no ouvido, em `som.js`.','','| Arquivo do jogo | Gravação de origem | Autor | Acervo |','|---|---|---|---|']
 for r in s:
     F=[fonte(f) for f in r['fontes']];c.append(f"| `{r['arquivo'].replace('arquivos/','')}` | "+'; '.join(f"[{q['t'][:90].replace('|','/')}]({q['p']}) ({q['n']})" for q in F)+f" | {r['autor']} | "+', '.join(dict.fromkeys(q['b'] for q in F))+' |')
+for k,b in json.load(open(R+'bancos.json')).items():
+    if 'arquivo' in b:
+        F=[fonte(f) for f in b['fontes']];c.append(f"| `motor/banco-{k}.flac` | "+'; '.join(f"[{q['t'][:90]}]({q['p']}) ({q['n']})" for q in F)+' | '+'; '.join(dict.fromkeys(q['a'] for q in F))+' | '+', '.join(dict.fromkeys(q['b'] for q in F))+' |')
 open(R+'CREDITOS.md','w').write('\n'.join(c)+'\n')
 from collections import Counter
 n=Counter(r['tipo'] for r in s);kb=Counter();[kb.update({r['etapa']:r['kb']}) for r in s];print(len(s),'sons',dict(n));print('MB por etapa',{k:round(v/1024,2) for k,v in sorted(kb.items())},'total',round(sum(kb.values())/1024,1),'| fontes usadas',len(usa))

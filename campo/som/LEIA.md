@@ -30,3 +30,11 @@ Etapa 1 com a rua, 2 com o carro, 3 com arma e resto: `som.etapa(2)` baixa tudo 
 
 ## Testes
 `node teste/som.mjs` (contas) e `python3 teste/cena.py` (cenas inteiras no Chromium, com medida).
+
+## Motor por ciclos (novo)
+`som.motor('popular', ...)` toca sozinho ciclos de uma sessão gravada do mesmo carro (128,8 s, 850 a 6.500 giros, com carga e no alívio), escolhidos pelo giro e pela carga do instante. Não há laço, a ordem nunca se repete e a emenda cai sempre no mesmo ponto do ciclo.
+- Arquivos: `motor-grao.js` (roda na thread de áudio), `bancos.json` (marcas) e `arquivos/motor/banco-popular.flac`. Os três vão para o jogo junto com `som.js`.
+- Os 8 motores mais próximos usam ciclos (`criaSom(AC, { motoresVivos: 8 })`); os outros usam os laços `motor-popular-*`, refeitos com o mesmo banco, 8 s cada.
+- Se o navegador não tiver AudioWorklet (página sem https, por exemplo), o som cai sozinho para os laços. Nada muda na chamada.
+- `som.preparaMotor('popular')` baixa o banco antes, na tela de carregamento. Dentro do carro: `som.motor('popular-cabine', { meu: true })` e `cabine: true` no `poe`.
+- Para o som ficar vivo, mande `rpm` e `carga` a cada quadro. Na troca de marcha, `carga: 0` por 0,3 s.
