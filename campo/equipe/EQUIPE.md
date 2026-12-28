@@ -8,7 +8,7 @@ Diretor: **Victor**. O que ele pede vale mais que qualquer nota daqui.
 | Pesquisador de carros | catálogo e montadoras | `campo/carros/catalogo/` | `campo/equipe/catalogo.md` |
 | Artista de materiais | texturas e pintura | `campo/carros/texturas/` | `campo/equipe/materiais.md` |
 | Engenheiro de dano e visor | visor, dano, mecânica | `campo/carros/visor/` | `campo/equipe/dano.md` |
-| Sonoplasta | todos os sons do jogo | `campo/som/` | `campo/equipe/som.md` |
+| **Diretor de Som e Áudio** | direção de tudo que se ouve: efeitos, ambiente, vozes, música e mixagem | `campo/som/` | `campo/equipe/som.md` |
 
 ## Como a gente se fala
 1. Antes de começar e a cada entrega: `git pull --rebase origin campo` e leia `campo/equipe/*.md`.
