@@ -63,6 +63,9 @@ vec3 produtos(vec2 p, float sd, float px){ float row = floor(p.y/.38), fy = frac
 `;
 { const s = le(C), V = (s.match(/\?v=\w+/) || [''])[0], a = 'uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns, tLote;'; troca(C, a, a + ' /*NITIDO*/'); const m = 'void main(){', i = F[C].indexOf(m, F[C].indexOf('/*NITIDO*/')); if (i < 0) erros.push('city.js: main da fachada'); else F[C] = F[C].slice(0, i) + '#define REF_LEVE\nvec3 uRefHor(vec3 c){ return mix(uAmb*.8*uDay + vec3(.02, .017, .016), c, .35); }\n${GLSL_RUA}\n' + F.junta + '    ' + F[C].slice(i);
   troca(C, 'tWcon: { value: tex(', '...UREF, tWcon: { value: tex('); const j = F[C].search(/^import /m); F[C] = F[C].slice(0, j) + `import { GLSL_RUA, UREF } from './lataria.js${V}';\n` + F[C].slice(j); } delete F.junta;
+// trava de ponto inválido, por último nos dois
+const TRAVA = '\n  { uvec4 bL = floatBitsToUint(gl_FragColor) & 0x7fffffffu; if (any(greaterThanEqual(bL, uvec4(0x7f800000u)))) gl_FragColor = vec4(.03, .032, .035, 1.); gl_FragColor.rgb = clamp(gl_FragColor.rgb, 0., 60.); }';
+troca(G, 'gl_FragColor = vec4(mix(col, uFogColor, fogAmt(dist)), 1.);', 'gl_FragColor = vec4(mix(col, uFogColor, fogAmt(dist)), 1.);' + TRAVA); troca(C, 'gl_FragColor = vec4(mix(col,uFogColor,fg), 1. - espK*(1. - fg));', 'gl_FragColor = vec4(mix(col,uFogColor,fg), 1. - espK*(1. - fg));' + TRAVA);
 if (!fs.existsSync(path.join(J, 'lataria.js'))) erros.push('rode antes campo/carros/texturas/jogo/ligar-lataria.mjs (o vidro usa o mesmo reflexo da rua)');
 if (erros.length){ console.error('nitidez: nada foi gravado.\n' + erros.join('\n')); process.exit(1); } if (process.argv.includes('--confere')){ console.log('nitidez: tudo confere'); process.exit(0); }
 for (const n in F) fs.writeFileSync(path.join(J, n), F[n]); console.log('chão e fachada nítidos: ground.js e city.js');

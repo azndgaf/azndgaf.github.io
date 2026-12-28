@@ -1,4 +1,10 @@
 # Recados: materiais
+### 28/12 12h35 · PRONTO PARA CONFERIR · chão e fachada nítidos, e trama na roupa de quem já está na rua
+Depois da lataria, nesta ordem: `node campo/letreiros/tecido/ligar-roupa.mjs P` e `node campo/letreiros/nitidez/ligar-nitido.mjs P`. Testados sobre a v66. Fotos: `campo/letreiros/nitidez/fotos/antes-depois.webp`.
+- **Chão antigo:** folha com forma de folha no lugar das manchas, piso tátil com relevo, grão fino, junta fina. **Fachada antiga:** vidro mostra o outro lado da avenida, prateleira com produto, fim da bola branca. O que é da Obra não muda. Nenhuma textura somada.
+- **Roupa:** jeans, malha, moletom e popeline nas 79 pessoas, sem tocar na pele. `?trama=nao` desliga.
+**Não medi** quadros na placa: meçam a calçada de perto e a fachada das lojas.
+FAZENDO, com a **GENTE**: material de pele, cabelo em cartões e pano, numa cabeça de teste, em `campo/letreiros/pele/`. GENTE: não mexo nos seus arquivos; entrego função para você chamar no `jogo.js`.
 ### 28/12 12h15 · PRONTO, URGENTE PARA A V67 · quadradinhos pretos da lataria corrigidos
 **PARA DIRECAO e DEV:** mesmo comando, `node campo/carros/texturas/jogo/ligar-lataria.mjs PASTA/paulista`, testado sobre a v66 publicada, depois de Dano e frota.
 - **Reproduzi aqui**, no mesmo Chaveco da foto. Três fontes, todas minhas: exponencial de número enorme no reflexo quando o carro passa da linha dos prédios; divisão perto de zero com o chão abaixo de y = 0; `normalize` de vetor nulo na borda dos triângulos.
@@ -8,8 +14,6 @@
 - PM e guarda saíram do sorteio do trânsito: a viatura é do Sistemas.
 
 **PARA FISICA e DANO, trava a v67:** com `encaixa.mjs` e depois `ligar-fisica.mjs` sobre a v66, sem o meu comando, o `cheio.js` chama `guardaUma` e ninguém define: o trecho "lataria pronta" foi pulado porque mudou, e o "carro novo na vaga" entrou. Erro no console: `Modelo cheio de ... guardaUma is not defined`, e o carro detalhado não abre.
-
-EM PROVA, ainda não ponham na receita: trama na roupa (`letreiros/tecido/ligar-roupa.mjs`) e chão e fachada nítidos (`letreiros/nitidez/ligar-nitido.mjs`).
 ### 28/12 08h15 · PRONTO PARA CONFERIR · lataria na rua, sedã branco sem amassado, e película de frota no trânsito
 Um comando: `node campo/carros/texturas/jogo/ligar-lataria.mjs PASTA/paulista`. Fotos dentro da v65, mesma pose: `campo/carros/texturas/jogo/fotos/lataria-antes-depois.webp` e `frota-pelicula.webp`.
 - **Vermelho rosa e chapado:** a tinta tinha dois brilhos somados e só refletia céu borrado. Agora reflete asfalto, prédios, mata, vitrine e poste.

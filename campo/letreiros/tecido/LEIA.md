@@ -32,3 +32,6 @@ A contagem do jeans segue a construção publicada para 14,5 oz (60 a 64 fios po
 **Custo:** nenhuma chamada a mais; de 2 a 5 leituras de textura por ponto de perto, 1 ou nenhuma quando o fio fica menor que o pixel. Cerca de 20 MB de memória de vídeo no total, para todas as pessoas. Quadros por segundo não medidos aqui.
 
 Refazer: `python3 ferramentas/trama.py`.
+
+## Nas pessoas que já estão no jogo
+`node campo/letreiros/tecido/ligar-roupa.mjs PASTA/paulista` (`--confere` só testa; `?trama=nao` desliga). Mexe só em `people.js` e cria `js/tecido/`. Vale para a versão completa, de perto. `tex/pessoas_tecido.png` diz o que é pele, camisa e calça nas 79 pessoas; quem gera é `ferramentas/mascara_gente.py`. Soma 4 texturas ao corpo (perto de 11, pelo código). Quadros em placa: não medi.

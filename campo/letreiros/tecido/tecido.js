@@ -70,7 +70,9 @@ if(trPeso>0.){vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition),a=cross(q1,no
       .replace(/normalize\(\s*vLN\s*\)/g, (a, i, tudo) => tudo.lastIndexOf('void main()', i) >= 0 ? 'normalize(vLN+nTr)' : a)
       // penugem: fibra em pé na borda pega a luz que chega, mesmo em pano escuro
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
-if(trPelo>0.){float z=pow(1.-saturate(dot(normalize(vViewPosition),normal)),2.5)*trPelo*(1.-.8*uTrMolha);vec3 E=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.03));reflectedLight.indirectDiffuse+=E*z*mix(vec3(.28),diffuseColor.rgb,.6)*.55;}`); };
+if(trPelo>0.){float z=pow(1.-saturate(dot(normalize(vViewPosition),normal)),2.5)*trPelo*(1.-.8*uTrMolha);vec3 E=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.03));reflectedLight.indirectDiffuse+=E*z*mix(vec3(.28),diffuseColor.rgb,.6)*.55;}`);
+    // última linha: nada de ponto inválido ou gigante, que vira quadrado preto depois do brilho
+    { const f = s.fragmentShader, i = f.lastIndexOf('}'); s.fragmentShader = f.slice(0, i) + '\n{ uvec4 bL = floatBitsToUint(gl_FragColor) & 0x7fffffffu; if (any(greaterThanEqual(bL, uvec4(0x7f800000u)))) gl_FragColor = vec4(min(diffuseColor.rgb, vec3(1.))*.25, 1.); gl_FragColor = clamp(gl_FragColor, vec4(0.), vec4(60., 60., 60., 1.)); }\n' + f.slice(i); } };
   m.customProgramCacheKey = () => 'trama' + (atr ? 'A' : 'U') + (o.casa ? 'M' : '') + (chave ? chave() : ''); m.needsUpdate = true; return m;
 }
 export const materialTecido = (THREE, pano, { chuva, liga: l, escala, ...o } = {}) => liga(THREE, new THREE.MeshStandardMaterial({ roughness: .85, side: THREE.DoubleSide, ...o }), { chuva, liga: l, escala, pano: PANO.indexOf(pano) }, false);
