@@ -8,10 +8,10 @@
   "ano": 2018,
   "idade_media": 6,
   "massa": 11800,
-  "massa_cheio": 17200,
-  "cv": 240,
+  "massa_cheio": 20700,
+  "cv": 260,
   "rpm_cv": 2200,
-  "torque": 92,
+  "torque": 97,
   "rpm_torque": 1400,
   "tracao": "traseira",
   "marchas": 5,
@@ -22,22 +22,154 @@
   "zero_a_cem": null,
   "peso_no_transito": 0.02,
   "medidas_mm": {
-   "comprimento": 12600,
-   "largura": 2550,
-   "altura": 3350,
-   "entre_eixos": 6000,
-   "balanco_diant": 2700,
-   "balanco_tras": 3900,
-   "altura_solo": 300
+   "comprimento": 12650,
+   "largura": 2530,
+   "altura": 3615,
+   "entre_eixos": 6450,
+   "balanco_diant": 2780,
+   "balanco_tras": 3420,
+   "altura_solo": 300,
+   "bitola_diant": 2101,
+   "bitola_tras": 1821,
+   "altura_sem_ar": 3340,
+   "piso_baixo": 370,
+   "piso_alto": 930
   },
   "inspirado_em": [
    "ônibus urbano padron de piso baixo de São Paulo"
   ],
-  "fonte": "estimado",
-  "observacao": "Pedido do dev, fora da conta dos 50. Tudo estimado, sem ficha consultada. final_kmh é o limitador. peso_no_transito é sugestão à parte, não entra na soma 1 dos carros.",
+  "fonte": "parte medida",
+  "observacao": "Fora da conta dos 50. Comprimento, largura, altura, balanços e peso cheio: ficha de um padron urbano de São José dos Campos. Potência, torque e bitolas: folha do chassi. O entre-eixos sai da conta (comprimento menos balanços). final_kmh é o limitador. peso_no_transito não entra na soma 1.",
   "checagem_nome": {
    "iguais_encontrados": 0,
    "exemplos": []
-  }
+  },
+  "raio_roda_mm": 506,
+  "desenho": "seis.json",
+  "estimado": {
+   "campos": [
+    "massa",
+    "cx",
+    "marchas",
+    "ano",
+    "peso_no_transito"
+   ]
+  },
+  "fontes": [
+   "https://www.sjc.sp.gov.br/media/2zsfk4nm/fichatecnica_12-65-mts-padron-81-passag-3-ld.pdf",
+   "https://www.mercedes-benz-bus.com/content/dam/mb/ng/en/models/o500-u1726/O500U1726.pdf"
+  ]
+ },
+ {
+  "id": "lotacao",
+  "montadora": "uberpreis",
+  "nome": "Lotação",
+  "versao": "9-160",
+  "tipo": 3,
+  "ano": 2020,
+  "idade_media": 6,
+  "massa": 6300,
+  "massa_cheio": 9400,
+  "cv": 163,
+  "rpm_cv": 2200,
+  "torque": 62.2,
+  "rpm_torque": 1400,
+  "marchas": 6,
+  "pneu": "215/75 R17.5",
+  "cx": 0.6,
+  "final_kmh": 90,
+  "zero_a_cem": null,
+  "peso_no_transito": 0.008,
+  "medidas_mm": {
+   "comprimento": 8900,
+   "largura": 2300,
+   "altura": 3150,
+   "entre_eixos": 4800,
+   "balanco_diant": 1600,
+   "balanco_tras": 2500,
+   "altura_solo": 260,
+   "bitola_diant": 1894,
+   "bitola_tras": 1660,
+   "altura_sem_ar": 2950
+  },
+  "raio_roda_mm": 383,
+  "desenho": "seis.json",
+  "inspirado_em": [
+   "micro-ônibus urbano de motor dianteiro de São Paulo"
+  ],
+  "fonte": "parte medida",
+  "estimado": {
+   "campos": [
+    "massa",
+    "cx",
+    "final_kmh",
+    "peso_no_transito",
+    "ano",
+    "comprimento",
+    "largura",
+    "altura",
+    "balancos",
+    "bitolas"
+   ]
+  },
+  "fontes": [
+   "https://autobusesmercedesbenz.com.mx/wp-content/uploads/2026/03/LO-916-48-EURO-6.pdf",
+   "https://omecanico.com.br/mercedes-benz-lanca-chassi-lo-916r-dedicado-para-aplicacoes-rurais/"
+  ],
+  "observacao": "Nome provisório, falta o Diretor de Marca. Medido: entre-eixos, peso cheio, motor, pneu e marchas do chassi. Largura e comprimento ficam dentro do que o chassi aceita (até 9,2 m, 2,25 a 2,40 m).",
+  "tracao": "traseira",
+  "abs": true
+ },
+ {
+  "id": "street160",
+  "montadora": null,
+  "nome": "Street 160",
+  "versao": "160",
+  "tipo": 4,
+  "ano": 2025,
+  "idade_media": 5,
+  "massa": 120,
+  "cv": 14.7,
+  "rpm_cv": 8000,
+  "torque": 1.43,
+  "rpm_torque": 6750,
+  "tracao": "traseira",
+  "marchas": 5,
+  "pneu": "80/100-18 e 100/80-18",
+  "abs": false,
+  "cx": null,
+  "final_kmh": 118,
+  "zero_a_cem": null,
+  "peso_no_transito": null,
+  "medidas_mm": {
+   "comprimento": 2030,
+   "largura": 747,
+   "altura": 1094,
+   "entre_eixos": 1311,
+   "balanco_diant": 309,
+   "balanco_tras": 410,
+   "altura_solo": 190,
+   "altura_assento": 796,
+   "cambagem_garfo_graus": 27.3,
+   "trilha": 107
+  },
+  "raio_roda_mm": 309,
+  "desenho": "seis.json",
+  "inspirado_em": [
+   "street de 160 cm³ mais vendida do país"
+  ],
+  "fonte": "medido",
+  "estimado": {
+   "campos": [
+    "final_kmh",
+    "idade_media"
+   ]
+  },
+  "fontes": [
+   "https://www.motoo.com.br/cg-titan-160-chega-a-linha-2026-trocando-o-laranja-pelo-cinza/",
+   "https://motonline.com.br/guia-de-motos/honda/cg-160-titan",
+   "https://luna.ac/ficha-tecnica/honda/cg_160_fan_2016"
+  ],
+  "observacao": "massa é o peso seco. Mesmo id da Física. A montadora de moto é decisão do Marca (o Victor chama de Fuji)."
  }
 ]

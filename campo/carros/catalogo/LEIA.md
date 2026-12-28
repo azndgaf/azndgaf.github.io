@@ -1,6 +1,6 @@
 # Catálogo de carros autorais, lote 1 de 150 (50 carros)
 
-**50 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
+**50 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus, micro e moto, para a física e o trânsito), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
 
 ## Eixos e unidades
 - Silhueta: milímetros, **origem no centro do eixo dianteiro e no chão**; x positivo para a frente, negativo para trás; z para cima.
@@ -19,6 +19,11 @@
 - `peso_no_transito`: soma 1 nos carros já entregues, então **muda a cada lote até fechar os 50**. Conta: frota registrada em SP (out/2026) x sobrevivência pela idade x afinidade com a Paulista. Os dois últimos fatores são estimativa minha. A frota registrada inclui carro que já virou sucata sem baixa.
 - `raridade`: 1 em todo quarteirão, 2 comum, 3 aparece todo dia, 4 vira o pescoço, 5 evento.
 - Placa: Mercosul em carro novo ou transferido; os antigos podem manter a cinza.
+
+## Fichas de modelagem (`seis.json`)
+- Quatro modelos que não saem do molde de hatch ou sedã: `vicinal` (picape), `lotado` (ônibus), `lotacao` (micro), `street160` (moto). Os dois SUVs saem do molde de hatch e estão em `acabamentos.py`.
+- Em cada um: medidas, `perfil` (lado), `secao` (frente), `planta` (cima), vidros, cortes de porta, peças de frente e traseira com material, o que se move e em que eixo, e o que muda do real. Desenho em quatro vistas: `fotos/desenho-ID.png`, feito com os mesmos números.
+- Mesmos eixos da silhueta. y positivo é a direita do carro.
 
 ## Porta-malas (`malas`)
 - Mesmo formato do `prontos/tor-quintal.json`: metros, **x esquerda, y cima, z frente**, origem no chão e no meio dos eixos (não é o eixo da silhueta).

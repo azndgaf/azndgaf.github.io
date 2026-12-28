@@ -142,3 +142,11 @@ Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Inte
 - **Espigão** (Nissan Skyline GT-R R34): https://www.autoevolution.com/cars/nissan-skyline-gt-r-v-spec-r34-1999.html
 - **48X** (BMW 330Ci E46): https://www.autoevolution.com/cars/bmw-3-series-coupe-e46-2003.html
 - **Carbonado** (GM Opala SS cupê (1976 a 1980)): https://jkcarros.com.br/ficha-tecnica-carros-opala-comodoro-coupe-4100-ano-1979/ https://classicmoto.rs/news/chevrolet-opala-por-que-este-ja-foi-o-carro-mais-desejado-do-brasil-20250423.html https://jkcarros.com.br/?p=16834
+
+## Ônibus, micro e moto (28/12/2026)
+- **Lotado**, carroceria (comprimento, largura, altura, balanços, peso cheio): https://www.sjc.sp.gov.br/media/2zsfk4nm/fichatecnica_12-65-mts-padron-81-passag-3-ld.pdf
+- **Lotado**, chassi (bitolas, potência, torque, altura do piso, 370 mm): https://www.mercedes-benz-bus.com/content/dam/mb/ng/en/models/o500-u1726/O500U1726.pdf
+- **Lotação**, chassi: https://autobusesmercedesbenz.com.mx/wp-content/uploads/2026/03/LO-916-48-EURO-6.pdf (os 1.894 mm usados como bitola dianteira estão na folha sem legenda) e https://omecanico.com.br/mercedes-benz-lanca-chassi-lo-916r-dedicado-para-aplicacoes-rurais/
+- **Street 160**: https://www.motoo.com.br/cg-titan-160-chega-a-linha-2026-trocando-o-laranja-pelo-cinza/ (medidas, pneus, peso), https://motonline.com.br/guia-de-motos/honda/cg-160-titan (motor), https://luna.ac/ficha-tecnica/honda/cg_160_fan_2016 (ângulo do garfo e trilha, do modelo 2016)
+- Não achei: comprimento, largura e altura de um micro encarroçado para São Paulo; bitola traseira do micro. Estão como estimativa.
+- Fotos olhadas (Wikimedia Commons, nada baixado): `Caio Millennium V.jpg`, `Estrela Azul - B55150`, `3 Views Honda Flex Titan CG 150`, `Fiat Strada 2020 Volcano in Montevideo (back).jpg`. Não achei foto de micro paulistano; o desenho dele é de memória de proporção.

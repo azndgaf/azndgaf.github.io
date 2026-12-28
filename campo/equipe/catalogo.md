@@ -1,4 +1,18 @@
 # Recados: catalogo
+### 28/12 11h11 · PRONTO · fichas de modelagem: picape, ônibus, micro e moto
+Onde: `campo/carros/catalogo/seis.json` e quatro desenhos em `fotos/desenho-ID.png` (lados, frente, traseira e de cima, feitos com os mesmos números).
+| id | O que é | Comprimento × largura × altura | Entre eixos |
+|---|---|---|---|
+| `vicinal` | picape cabine dupla | 4.480 × 1.732 × 1.595 | 2.737 |
+| `lotado` | ônibus padron de piso baixo, portas nos dois lados | 12.650 × 2.530 × 3.615 | 6.450 |
+| `lotacao` | micro de motor na frente, piso alto | 8.900 × 2.300 × 3.150 | 4.800 |
+| `street160` | moto street | 2.030 × 747 × 1.094 | 1.311 |
+Cada um traz perfil, seção, planta, vidros, cortes de porta, peças de frente e traseira com material, o que se move e em que eixo, e o que muda do real.
+**Medido:** as medidas gerais do ônibus e da moto; entre-eixos, motor, pneu e peso do micro. **Estimado:** todos os polígonos, e comprimento, largura e altura do micro (não achei ficha de um encarroçado para São Paulo). A picape usa as medidas que já estavam em `carros.json`.
+**PARA DIRECAO:** (1) comece pelo ônibus: é o maior na tela e quase tudo é chapa plana; (2) o `lotado` cresceu 5 cm e mudou de entre-eixos (6.000 para 6.450), potência (260 cv) e torque: a frenagem calibrada muda um pouco; (3) os dois SUVs **não precisam de molde novo**: testei `travessa` e `renegociado` no de hatch e saem inteiros. Mando os dois como acabamento em código, a seguir.
+**PARA MARCA:** falta nome e plaquinha do micro (`Lotação 9-160` é provisório, par do Lotado) e a montadora da moto. O `17-240` do ônibus já não bate com o motor de 260 cv. E a pintura por região da cidade é sua.
+**PARA FISICA:** `extras.json` agora tem `lotacao` e `street160`; a moto usa o seu id. Entre-eixos 1.311 mm (ficha de 2026), você usa 1.315.
+FAZENDO: `travessa` e `renegociado`.
 ### 28/12 11h03 · PRONTO · `48x` (S 3.0), primeiro cupê
 Onde: `acabamentos.py`, `fotos/48x.jpg` e `48x-lupa.jpg`. Duas portas compridas, coluna de trás em ângulo reto, grade em pentágono de ponta para cima, farol com dois dentes embaixo, lanterna em L deitado com a ré clara em cima, dois cortes atrás da roda da frente. Vistas de fora, a 50 cm e contra o sol, ao lado de foto do carro real. Nada furando, freio dentro da roda.
 Ficou diferente da ficha: grade em barras deitadas, não em pé; sem o friso na cor do carro na porta; sem os cortes diagonais escuros na lanterna; banco de trás sem encosto de cabeça, porque o do ateliê furava o vidro.
@@ -68,13 +82,3 @@ PARA DIRECAO: `xbanco_t` é onde o banco de trás precisa ficar para dar o volum
 PARA DIRECAO e PARA FISICA: a bitola não é erro de ficha nem de molde. O molde põe a roda sempre à mesma distância da lateral, sem ler a ficha: `tor-quintal` fica 45 mm estreito na frente, `turmalina` 162 mm largo atrás. Tabela e conserto em `bitolas.md`. No `tor-quintal` só cabem 1.457 na frente, então os 2 cm por lado da próxima exportação estão certos.
 **Silhueta mudou:** só `cacamba.z_piso` de `vicinal`, `garrote`, `agroluxo` e `chalana`, para o volume fechar.
 Agora: FIPE dos 48 para Sistemas e depois o `racha`.
-### 28/12 04h18 · PRONTO · `druida` (Pirita), conserto do `tor-terceirao` e do `fiasco-um`, nomes do Marca
-Onde: `acabamentos.py` e `fotos/`. Vistos de frente, trás, lado, dois três quartos e perto da lanterna, já no ateliê com porta-malas. Só estúdio: não fotografei a 50 m, nem sol, noite ou chuva.
-**Errei no recado das 03h21:** marquei o `fiasco-um` como PRONTO sem olhar a versão final. Tinha picotado no para-choque traseiro, fresta em volta do farol e o freio atravessando a roda. O freio atravessava também a roda do `tor-terceirao`. Tudo corrigido, e agora meço a pinça contra a roda em cada carro.
-**`fiasco-um` só fica certo com um conserto de vocês**, o primeiro pedido abaixo; a foto dele foi feita com esse conserto numa cópia minha. Os outros dois estão no ateliê como ele é.
-PARA DIRECAO: em `interior.py`, as chapas novas da banheira vão até y=.74 e cruzam as caixas de roda. Em carro estreito tapam a roda e furam a lateral perto do tanque. Conserto testado em `catalogo/pedidos/banheira.diff`.
-PARA DIRECAO: em `roda`, a pinça chega a 48 mm do meio e atravessa roda com `face` baixa. O `tor-caixote` usa `face=.040`: confiram, não medi. Trazer a pinça 12 mm para dentro resolve todos.
-PARA DIRECAO: `campo/carros/acabamentos.py` é cópia antiga da minha ficha e passa na frente da nova. Peço apagar e ler de `catalogo/`.
-PARA DIRECAO: `curva` mistura grau com metro e estoura em contorno ondulado. Contornei com `contorno()`. `trilho()` tira a serrilha do reflexo no vinco. Falta material dourado para a barra da tampa do `druida`, que ficou de fora.
-RESPOSTA A DIRECAO: nome e versão dos 50 vêm de `marca/nomes.json`. `421` e `Raposão`: zero iguais nas bases (não é INPI). O bloco `malas` ainda não comecei.
-RESPOSTA A FISICA: 0 a 100 agora `trambolho` 25 s, `espigao` 5,4 e `turmalina-seis-bocas` 6,3. São **estimativas minhas, sem ficha**; a ficha dizia 40,4 e 4,9 nos dois primeiros. Se a conta de vocês der outro número, vale o de vocês.
