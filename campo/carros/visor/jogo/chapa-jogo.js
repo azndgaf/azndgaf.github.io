@@ -9,16 +9,19 @@ import { prepara, vira } from '../malha.js';
 import { Graos } from '../particulas.js';
 import { Dano } from '../dano.js';
 import { GLSL } from '../materiais.js';
+import { fechaFrestas, materialFresta } from './fresta.js';
+export { materialFresta };
+export { ponteirosVivos, poePainel, andaPainel } from './painel.js';
 const lim = (x, a, b) => x < a ? a : x > b ? b : x, TROCA = { capo: 'capo', chF: 'parachoque_f', chT: 'parachoque_t', tampa: 'tampa', vF: 'parabrisa', vT: 'vidro_t', farol: 'farol', lanterna: 'lanterna', paralama: 'paralama', portaF: 'porta_f', portaT: 'porta_t', retro: 'retrovisor', vL: 'vidro_l' };
 const nomeDe = (n) => { if (!n) return 'corpo'; if (TROCA[n]) return TROCA[n]; const m = /^([a-zA-Z]+?)(-?\d+)$/.exec(n); if (!m) return 'corpo_' + n; const lado = +m[2] > 0 ? 'd' : 'e'; return (TROCA[m[1]] || m[1]) + (m[1] === 'vL' ? Math.abs(+m[2]) : '') + '_' + lado; };
-const FINO = { pintura: .095, plastico: .17, vidro: .16, lente: .16, lanterna: .16, forro: .35, preto: .45, placa: .10 };
+const FINO = { pintura: .095, plastico: .17, vidro: .16, lente: .16, lanterna: .16, forro: .35, preto: .45, placa: .10, fresta: .095 };
 
 // divide aresta comprida levando junto todos os atributos (o de malha.js só leva posição, normal e UV)
 function parte(A, idx, L, plana){ if (plana) vira(A[0].v, idx); const L2 = L * L, P = A[0].v; for (let volta = 0; volta < 4; volta++){ const meio = new Map(), nova = []; let mexeu = false; const m = (a, b) => { const x = P[a * 3] - P[b * 3], y = P[a * 3 + 1] - P[b * 3 + 1], z = P[a * 3 + 2] - P[b * 3 + 2]; if (x * x + y * y + z * z <= L2) return -1; const k = a < b ? a * 1e7 + b : b * 1e7 + a; let r = meio.get(k); if (r === undefined){ r = P.length / 3; meio.set(k, r); for (const q of A) for (let c = 0; c < q.t; c++) q.v.push((q.v[a * q.t + c] + q.v[b * q.t + c]) / 2); } return r; };
     for (let i = 0; i < idx.length; i += 3){ const a = idx[i], b = idx[i + 1], c = idx[i + 2], x = m(a, b), y = m(b, c), z = m(c, a), k = (x >= 0 ? 1 : 0) + (y >= 0 ? 2 : 0) + (z >= 0 ? 4 : 0); if (!k){ nova.push(a, b, c); continue; } mexeu = true; if (k === 7) nova.push(a, x, z, x, b, y, z, y, c, x, y, z); else if (k === 1) nova.push(a, x, c, x, b, c); else if (k === 2) nova.push(b, y, a, y, c, a); else if (k === 4) nova.push(c, z, b, z, a, b); else if (k === 3) nova.push(x, b, y, a, x, y, a, y, c); else if (k === 6) nova.push(y, c, z, b, y, z, b, z, a); else nova.push(z, a, x, c, z, x, c, x, b); }
     idx = nova; if (!mexeu) break; if (plana) vira(A[0].v, idx, 3); } return idx; }
 
-export function afina(D, info){ const cz = D.cz || 0, a = D.geo.attributes, src = { p: a.position.array, n: a.normal.array, u: a.uv.array, b: a.borda.array }, grupos = new Map();      // peça -> [{ mat, cofre, idx }]
+export function afina(D, info, vaos){ D = fechaFrestas(D, vaos && vaos.nv === D.K.length ? vaos : null); const cz = D.cz || 0, a = D.geo.attributes, src = { p: a.position.array, n: a.normal.array, u: a.uv.array, b: a.borda.array }, grupos = new Map();      // peça -> [{ mat, cofre, idx }]
   for (const p of D.partes){ const por = new Map(); for (let t = 0; t < p.I.length; t += 3){ const k = D.K[p.I[t]]; if (!por.has(k)) por.set(k, []); por.get(k).push(p.I[t], p.I[t + 1], p.I[t + 2]); } for (const [k, I] of por){ if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push({ mat: p.mat, cofre: p.cofre, I }); } }
   const pecas = new Map(), partes = new Map(), VB = [], VK = []; let base = 0; const caixa = new THREE.Box3(), v3 = new THREE.Vector3();
   for (const [k, L] of grupos){ const nome = nomeDe(D.pecas[k]), cx = new THREE.Box3(), ps = []; for (const q of L){ const mapa = new Map(), A = [{ t: 3, v: [] }, { t: 3, v: [] }, { t: 2, v: [] }, { t: 1, v: [] }], idx = q.I.map((i) => { let r = mapa.get(i); if (r === undefined){ r = mapa.size; mapa.set(i, r); A[0].v.push(-src.p[i * 3 + 2], src.p[i * 3 + 1], src.p[i * 3] + cz); A[1].v.push(-src.n[i * 3 + 2], src.n[i * 3 + 1], src.n[i * 3]); A[2].v.push(src.u[i * 2], src.u[i * 2 + 1]); A[3].v.push(src.b[i]); } return r; }), I = parte(A, idx, FINO[q.mat] || .8, q.mat === 'pintura' || q.mat === 'plastico'), n = A[0].v.length / 3;

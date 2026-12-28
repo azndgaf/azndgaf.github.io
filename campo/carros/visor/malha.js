@@ -6,7 +6,7 @@ import { fichaVertice } from './materiais.js';
 import { pontos } from './cofre.js';
 const FINO = { pintura: .10, plastico: .13, vidro: .14, lanterna: .14, lente: .14, forro: .40, preto: .50, placa: .10 };      // o Tor já vem com aresta curta: só parte o que passar disto
 const DENTRO = /^(forro|painel|painel_claro|tecido2?|carpete|preto|preto_liso|disco|borracha|refletor|cromado|bulbo|farol_fundo|aro_escuro|aco|cinza|motor_bloco|motor_tampa|radiador|escape|bateria_polo|reservatorio|pintura_fosca)$/;
-const MOLE = { pintura: 1, plastico: .45, forro: .5, preto: .5, carpete: .4, placa: 0, cromado: .3, vidro: 0, serigrafia: 0, lente: 0, lanterna: 0, espelho: 0 };
+const MOLE = { pintura: 1, plastico: .45, forro: .5, preto: .5, carpete: .4, placa: 0, cromado: .3, vidro: 0, serigrafia: 0, lente: 0, lanterna: 0, espelho: 0, fresta: 0 };
 
 // chapa plana recortada vem com triângulo-agulha (um fio de 80 cm por 2 mm), que não dobra: rasga em listras. Aqui a diagonal de cada par de triângulos no mesmo plano é trocada
 // quando a outra é melhor (Delaunay). Não cria nem move vértice, então o carro parado fica idêntico
