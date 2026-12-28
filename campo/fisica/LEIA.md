@@ -11,6 +11,8 @@ Medidas e fontes: `RELATORIO.md`. O que é aproximação está no fim deste arqu
 | `pneu.js`, `terreno.js` | aderência combinada, água, aquaplanagem; pisos, guia, poça, lombada, ladeira |
 | `fichas.js`, `calibrado.json` | transforma um item do `carros.json` em ficha de física |
 | `batida.js` | carro com carro, prédio, poste, mureta, objeto solto; amassado por faixa; capotagem |
+| `carga.js` | peso levado, porta-malas, caçamba, bolsa que escorrega e cai |
+| `soltos.js` | objeto solto: garrafa, cadeira, gôndola, vidraça, cacos |
 | `moto.js` | quatro motos com inclinação, contraesterço, empinada, queda e corredor |
 | `corpo.js`, `ragdoll.js` | pessoa: equilíbrio, passo, tropeço, empurrão, queda, atropelo, levantar |
 | `mundo.js` | passo fixo, níveis de detalhe, sono, interpolação |
@@ -49,6 +51,18 @@ const c = new Carro(mundo, info, info.rodas, x, y, z, yaw);             // no di
 const e = c.estado(); for (const r of rodasGLB(info.pronto, e)) poe(r.nome, r.p, r.esterco, r.giro);   // eixos do GLB: gira r.esterco em Y e r.giro em X, nessa ordem
 ```
 O GLB (+Z frente) entra num grupo girado 90 graus em Y (`rotation.y = Math.PI / 2`). `info.pronto.pivos`, `.olho` e `.malas` já vêm nos eixos do jogo. Medida do modelo vence a do catálogo; `confere(cat, json)` lista onde os dois discordam.
+
+### Peso, porta-malas e caçamba (`carga.js`)
+```js
+import { Soltos } from './soltos.js'; import { Bagagem, cacambaDe } from './carga.js';
+const soltos = new Soltos(fis.ter);                                       // um só para o mundo inteiro
+const mala = new Bagagem(c.fis, info.pronto.malas, soltos, { muda: (l) => c.poeCarga(l) });   // sem a ponte: new Bagagem(carro, malas, soltos). Picape: cacambaDe(itemDoCatalogo, c.f)
+mala.poeFixa([{ massa: 75, x: .05, y: .72, z: .35 }]);                    // gente no banco, som, cilindro de gás
+const b = mala.guarda('bolsa', x, yDoPe, z, { giro, massa }); mala.tira(b); mala.tampa(true);
+mundo.passo(DT); mala.passo(DT); soltos.passo(DT);                        // nesta ordem, a 1/120 s
+for (const e of mala.poses()) desenha(e.tipo, e.p, e.q);                  // mala.eventos: 'cargaCaiu' { que, dono, massa, x, y, z, v }
+```
+`c.poeCarga([{ massa, x, y, z }])` serve sozinho para passageiros. Porta-malas fechado não custa nada: a bolsa só vira corpo solto com o vão aberto e quando a aceleração passa do atrito.
 
 ## Sem Jolt
 ```js
