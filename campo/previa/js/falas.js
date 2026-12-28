@@ -1,18 +1,22 @@
 // As falas da rua por jeito de falar (recado EK 4): 10 jeitos, 20 situações, 13 conversas ouvidas (data/falas_jeito.json, textos nossos; gravação em assets/voz/jeito/).
 // Regras: ninguém fala sem estar à vista e sem mexer a boca; no máximo 2 vozes a 12 m; uma fala só volta depois de 12 minutos E de todas as outras do mesmo jeito e situação;
 // a mesma voz só volta depois de 6 pessoas diferentes; tudo para quando algo acontece perto ou o jogador abre conversa.
-import { gera, idadeDe } from './gerador.js?v=64';
+import { gera, idadeDe } from './gerador.js?v=65';
 const DIR = 'assets/voz/jeito/', DOZE = 12 * 60000, lim = (v, a, b) => Math.max(a, Math.min(b, v)), um = (l) => l[Math.floor(Math.random() * l.length)];
 export const NOMES = { quebrada: 'cria da quebrada', raul: 'raul', clt: 'trabalhador exausto', escritorio: 'do escritório', boteco: 'tio do balcão', dona: 'dona do bairro', augusta: 'da noite da Augusta', doutor: 'formal de gravata', corre: 'entregador e ambulante', mooca: 'da Mooca' };
 export function fazFalas({ life, som, sit, legenda, jogador, personagem, ocupado }){
   let D = null, G = null; let filtroCena = null; const est = { prontos: 0, tocadas: 0, cenas: 0, telefones: 0, registro: [], erros: [] }, bufs = new Map(), vivas = [], ultimas = [], hist = {}, sessao = Math.floor(Math.random() * 1e6);
   try { Object.assign(hist, JSON.parse(localStorage.getItem('paulista-falas') || '{}')); } catch (e) { /* começa do zero */ }
   const guarda = (k) => { hist[k] = Date.now(); try { localStorage.setItem('paulista-falas', JSON.stringify(hist)); } catch (e) { /* vale só nesta visita */ } };
-  const pronto = Promise.all([fetch('data/falas_jeito.json').then((r) => r.json()), fetch(DIR + 'jeito.json').then((r) => r.json())]).then(([a, b]) => { D = a; G = b; est.prontos = 1; }).catch((e) => est.erros.push('' + e));
+  const pronto = Promise.all([fetch('data/falas_jeito.json').then((r) => r.json()), fetch(DIR + 'jeito.json').then((r) => r.json())]).then(([a, b]) => { D = a; G = b; for (const k in D.jeitos) if (D.jeitos[k].pessoa) NOMES[k] = D.jeitos[k].nome; est.prontos = 1; }).catch((e) => est.erros.push('' + e));
   const baixa = (AC, arq) => { if (!bufs.has(arq)) bufs.set(arq, fetch(DIR + arq).then((r) => { if (!r.ok) throw new Error(arq + ' ' + r.status); return r.arrayBuffer(); }).then((b) => AC.decodeAudioData(b)).catch((e) => { est.erros.push('' + e.message); bufs.delete(arq); return null; })); return bufs.get(arq); };
   // quem é a pessoa: nasce da semente dela na primeira vez que alguém pergunta; quem está longe renasce quando o dia vira noite
   function dele(i){ const p = life.peds[i], P = life.people; if (!P || !P.ficha) return null; const s = sit(), n = s.h >= 19.5 || s.h < 5; if (p.npc && (p.npc.noite === n || p.dlg || p.npc.falou)) return p.npc;
-    const f = P.ficha(i); return p.npc = gera(p.semente ?? (sessao * 1009 + i * 7919), { uso: f.uso, tipo: p.vendedor ? 'entrega' : f.tipo, idade: idadeDe(f.nome), sexo: f.sexo, h: s.h }); }
+    const f = P.ficha(i); return p.npc = comPessoa(gera(p.semente ?? (sessao * 1009 + i * 7919), { uso: f.uso, tipo: p.vendedor ? 'entrega' : f.tipo, idade: idadeDe(f.nome), sexo: f.sexo, h: s.h }), p); }
+  // campo/vozes: gente com nome, voz e falas próprias. Sai da semente, da idade e do sexo da voz; rosto e pele não entram
+  function comPessoa(n, p){ if (!D || p.vendedor || p.gente && p.gente.policial) return n; const h = Math.imul((n.semente >>> 0) + 77, 2654435761) >>> 0, L = Object.keys(D.jeitos).filter((k) => D.jeitos[k].pessoa === n.sexo && D.jeitos[k].idades.includes(n.idade)); if (!L.length || h % 100 >= 45) return n; n.base = n.jeito; n.jeito = L[(h >>> 8) % L.length]; return n; }
+  // na tecla E a conversa usa a voz do grupo antigo: quem ainda não falou volta ao jeito de base, para não trocar de voz no meio
+  const paraConversa = (i) => { const n = dele(i); if (n && n.base && !n.falou){ n.jeito = n.base; n.base = null; } return n; };
   const geraA = (i, h) => { const f = life.people.ficha(i), p = life.peds[i]; return gera(p.semente ?? i, { uso: f.uso, tipo: f.tipo, idade: idadeDe(f.nome), sexo: f.sexo, h }); };
   // sorteia uma fala: primeiro as nunca ouvidas; depois só vale repetir se já passaram 12 min e ela é a mais antiga de todas
   function sorteia(jeito, sx, situacao){ const L = D && D.jeitos[jeito] && D.jeitos[jeito].falas[situacao]; if (!L) return null; const ops = []; L.forEach((q, k) => { const t = q.t || q[sx]; if (!t || (q.voc && personagem() === 'jogadora')) return; const arq = `${jeito}_${sx}_${situacao}_${k}.opus`; if (G[arq]) ops.push({ arq, t, k: jeito + situacao + k }); });
@@ -70,5 +74,5 @@ export function fazFalas({ life, som, sit, legenda, jogador, personagem, ocupado
   }
   // alguém que viu a cena forte (atropelamento, batida séria) comenta, uma pessoa só
   let tViu = 0; function viu(x, z){ if (!D || performance.now() < tViu) return null; const P = life.peds, n = life.pessoasNaRua, L = []; for (let i = 0; i < n; i++){ const p = P[i], d = Math.hypot(p.x - x, p.z - z); if (d > 2.5 && d < 16 && ouvinte(p.x, p.z) < 18 && !p.crianca && !(p.caiT > 0) && !p.boneco) L.push([d, i]); } L.sort((a, b) => a[0] - b[0]); for (const [, i] of L.slice(0, 5)){ const t = diz(i, 'viu_crime'); if (t){ tViu = performance.now() + 30000; const p = P[i]; p.paraT = Math.max(p.paraT || 0, 3); p.fx = x; p.fz = z; return t; } } return null; }
-  return { toca, vozesPerto, set filtroCena(f){ filtroCena = f; }, pronto, est, dele, gera: geraA, diz, resposta, motorista, viu, cena, cala, atualiza, falando, boca, get vivas(){ return vivas; }, get dados(){ return D; }, get ganhos(){ return G; }, sorteia, marca: guarda, zera(){ for (const k in hist) delete hist[k]; }, relogio(c, t, p){ tCena = c; tTel = t; tPassa = p; } };
+  return { paraConversa, toca, vozesPerto, set filtroCena(f){ filtroCena = f; }, pronto, est, dele, gera: geraA, diz, resposta, motorista, viu, cena, cala, atualiza, falando, boca, get vivas(){ return vivas; }, get dados(){ return D; }, get ganhos(){ return G; }, sorteia, marca: guarda, zera(){ for (const k in hist) delete hist[k]; }, relogio(c, t, p){ tCena = c; tTel = t; tPassa = p; } };
 }

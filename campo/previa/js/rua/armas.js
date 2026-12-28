@@ -1,7 +1,7 @@
 // Armas: regra de jogo. Dano, cadência, recuo, espalhamento, alcance, recarga e barulho; acerto por parte do corpo e do carro.
 // Os números foram escolhidos pelo ritmo do jogo, não por ficha técnica, e não há aqui nada sobre fazer, obter ou modificar arma de verdade.
 // CRIANÇA: nunca é alvo. A mira recusa, o tiro que passaria por uma criança não existe, e `fere` devolve sem tocar nela.
-import { criaSorte, lim } from './base.js?v=64';
+import { criaSorte, lim } from './base.js?v=65';
 
 // dano: pontos no peito de perto; cadencia: golpes ou tiros por minuto; pente; recarga: s; recuo: graus que a mira sobe; abre: graus de espalhamento parado e mirando;
 // util: m até onde o dano é cheio; ate: m onde some; chumbos: projéteis por tiro; barulho: raio em m em que se ouve; empurra: impulso para o boneco (0 a 1)

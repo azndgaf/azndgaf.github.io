@@ -1,8 +1,8 @@
 // CARRO: corpo rígido de 6 graus de liberdade, 4 rodas com massa própria, mola, amortecedor, batente e barra, pneu com aderência combinada, motor, embreagem, câmbio, diferencial, freio com ABS.
 // Passo interno de 240 Hz. Referências: Milliken (Race Car Vehicle Dynamics), Gillespie (Fundamentals of Vehicle Dynamics), Pacejka (Tyre and Vehicle Dynamics).
-import { Corpo, G, GRAU, lim, suave } from './f_nucleo.js?v=64';
-import { Pneu, aderencia } from './f_pneu.js?v=64';
-import { torqueMotor } from './f_fichas.js?v=64';
+import { Corpo, G, GRAU, lim, suave } from './f_nucleo.js?v=65';
+import { Pneu, aderencia } from './f_pneu.js?v=65';
+import { torqueMotor } from './f_fichas.js?v=65';
 const VENTO = .5 * 1.17;                    // meia densidade do ar (nível do mar, 25 °C)
 export const SUB = 1 / 240;
 
@@ -11,10 +11,19 @@ export class Carro extends Corpo {
   constructor(f, x = 0, y = 0, z = 0, yaw = 0){
     super(f.massa, f.Ix, f.Iy, f.Iz); this.f = f; this.cgx = f.L / 2 - f.a; this.raioGiro = Math.hypot(f.len, f.larg) / 2; this.pneus = [0, 1, 2, 3].map(() => new Pneu(f.pneu));
     this.rodas = [0, 1, 2, 3].map((i) => { const e = i >> 1, N0 = f.Nest[e], afunda = N0 / f.kPneu; return { x: i < 2 ? f.a : -f.b, z: (i & 1 ? 1 : -1) * f.bitola[e] / 2, e, R: f.R, Rr: f.R - afunda * .4, y0: f.R - afunda, comp: f.sobe, cubo: 0, w: 0, giro: 0, N: N0, Fy: 0, Fx: 0, J: 0, der: 0, esc: 0, trav: false, chao: true, est: 0, abs: 1, freio: 0, agua: 0, flutua: 0, piso: 'asfalto', pvx: 0, pvz: 0, kx: .11, ky: .14, vl: 0, vs: 0, rola: .013, furo: 0, torto: 0, tapa: 0 }; });
-    this.gas = 0; this.freio = 0; this.volante = 0; this.mao = 0; this.pressao = 0; this.marcha = 1; this.trocaT = 0; this.wm = f.motor.wMin; this.rpm = this.wm * 30 / Math.PI; this.ligado = true; this.manual = false; this.sentido = 1; this.absAtivo = false; this.tcAtivo = false; this.espAtivo = false; this.ajuda = 1;
-    this.dano = { torque: 1, freio: [1, 1, 1, 1], aderencia: [1, 1, 1, 1], puxa: 0 }; this.ax = this.ay = this.az = 0; this.eventos = []; this.o = {}; this.ad = {}; this.resto = 0; this.deriva = 0; this.dir = 0; this.poe(x, y, z, yaw);
+    this.gas = 0; this.sopro = .001; this.freio = 0; this.volante = 0; this.mao = 0; this.pressao = 0; this.marcha = 1; this.trocaT = 0; this.wm = f.motor.wMin; this.rpm = this.wm * 30 / Math.PI; this.ligado = true; this.manual = false; this.sentido = 1; this.absAtivo = false; this.tcAtivo = false; this.espAtivo = false; this.ajuda = 1;
+    this.dano = { torque: 1, freio: [1, 1, 1, 1], aderencia: [1, 1, 1, 1], puxa: 0 }; this.ax = this.ay = this.az = 0; this.eventos = []; this.o = {}; this.ad = {}; this.resto = 0; this.deriva = 0; this.dir = 0; this.carga = 0; this.cgz = 0; this.arria = null; this.Nc = null; this.poe(x, y, z, yaw);
   }
-  poe(x, y, z, yaw){ this.yaw(yaw); this.vx = this.vy = this.vz = this.wx = this.wy = this.wz = 0; this.x = x + this.r00 * this.cgx; this.y = y + this.f.h; this.z = z + this.r20 * this.cgx; for (const r of this.rodas){ r.comp = this.f.sobe; r.cubo = 0; r.w = 0; r.J = 0; r.N = this.f.Nest[r.e]; } for (const p of this.pneus) p.ux = p.uy = 0; this.marcha = 1; this.sentido = 1; }
+  poe(x, y, z, yaw){ this.yaw(yaw); this.vx = this.vy = this.vz = this.wx = this.wy = this.wz = 0; this.x = x + this.r00 * this.cgx; this.y = y + this.f.h; this.z = z + this.r20 * this.cgx; for (const r of this.rodas){ r.comp = this.f.sobe + (this.arria ? this.arria[r.e] : 0); r.cubo = 0; r.w = 0; r.J = 0; r.N = (this.Nc || this.f.Nest)[r.e]; } if (this.arria){ const [s, t] = this.arria; this.y -= (s * this.f.b + t * this.f.a) / this.f.L; } for (const p of this.pneus) p.ux = p.uy = 0; this.marcha = 1; this.sentido = 1; }
+  // CARGA: itens [{ massa, x, y, z }] em kg e metros, na origem do modelo (chão, meio dos eixos; +X frente, +Z direita). Gente no banco, bolsa, som, cilindro de gás. Troca a lista inteira; [] esvazia.
+  // Muda massa, centro de massa e inércia; mola, freio e pneu continuam os de fábrica. É por isso que a traseira arria, a frente levanta e o carro demora mais para andar e parar.
+  poeCarga(itens = []){
+    const f0 = this.f0 ||= this.f, m0 = f0.massa, x0 = f0.L / 2 - f0.a, S = itens.reduce((s, i) => s + i.massa, 0), M = m0 + S; let mx = m0 * x0, my = m0 * f0.h, mz = 0; for (const i of itens){ mx += i.massa * i.x; my += i.massa * i.y; mz += i.massa * (i.z || 0); } const cx = mx / M, h = my / M, dx = x0 - cx, dy = f0.h - h;
+    let Ix = f0.Ix + m0 * dy * dy, Iy = f0.Iy + m0 * dx * dx, Iz = f0.Iz + m0 * (dx * dx + dy * dy); for (const i of itens){ const a = i.x - cx, b = i.y - h, c = i.z || 0; Ix += i.massa * (b * b + c * c); Iy += i.massa * (a * a + c * c); Iz += i.massa * (a * a + b * b); }
+    const ux = cx - this.cgx, uy = h - this.f.h, rx = this.r00 * ux + this.r01 * uy, ry = this.r10 * ux + this.r11 * uy, rz = this.r20 * ux + this.r21 * uy; this.x += rx; this.y += ry; this.z += rz; this.vx += this.wy * rz - this.wz * ry; this.vy += this.wz * rx - this.wx * rz; this.vz += this.wx * ry - this.wy * rx;
+    const a = f0.L / 2 - cx, b = f0.L - a; this.f = S ? { ...f0, massa: M, ms: f0.ms + S, h, a, b, Ix, Iy, Iz, freioFrente: f0.valvula ? lim(f0.freioFrente + (b - f0.b) / f0.L, .45, .86) : f0.freioFrente } : f0; this.cgx = cx; this.cgz = mz / M; this.m = M; this.im = 1 / M; this.Ix = Ix; this.Iy = Iy; this.Iz = Iz; this.carga = S; for (const r of this.rodas) r.x = r.e ? -b : a;
+    this.Nc = [M * G * b / f0.L / 2, M * G * a / f0.L / 2]; this.arria = [0, 1].map((e) => lim((this.Nc[e] - f0.Nest[e]) / f0.k[e], -.03, f0.desce)); this.dorme = false; this.quieto = 0; return this;
+  }
   // já andando, sem tranco: rodas girando na velocidade certa
   embala(v){ this.vx = this.r00 * v; this.vy = this.r10 * v; this.vz = this.r20 * v; for (const r of this.rodas) r.w = v / r.Rr; if (v >= 0){ this.sentido = 1; this.marcha = this.f.cvt ? 1 : this.melhorMarcha(v, .5); if (this.f.cvt) this.razao = lim(this.f.motor.wT * .8 / Math.max(1, v / this.f.R), this.f.marchas[1], this.f.marchas[0]); } else { this.sentido = -1; this.marcha = -1; } this.wm = Math.max(this.f.motor.wMin, Math.abs(v) / this.f.R * this.rel()); }
   get v(){ return this.vx * this.r00 + this.vy * this.r10 + this.vz * this.r20; }
@@ -35,7 +44,7 @@ export class Carro extends Corpo {
 
   // uma fração de passo. ter: Terreno
   parte(h, ter){
-    const f = this.f, m = f.motor, { r00, r10, r20, r01, r11, r21, r02, r12, r22 } = this, v = this.v, va = Math.abs(v), o = this.o, ad = this.ad, dt = this.dano; let FX = 0, FY = -f.ms * G, FZ = 0, TX = 0, TY = 0, TZ = 0;
+    const f = this.f, m = f.motor, { r00, r10, r20, r01, r11, r21, r02, r12, r22 } = this, v = this.v, va = Math.abs(v), o = this.o, ad = this.ad, dt = this.dano; let FX = 0, FY = -f.ms * G, FZ = 0, TX = 0, TY = 0, TZ = 0; if (this.cgz){ const q = f.massa * G * this.cgz; TX += r22 * q; TZ -= r02 * q; }       // carga mais para um lado
     this.cambio(h); const fp = lim((this.freio - this.pressao) / Math.max(h, f.freioAtraso) * h, -h * 14, h * 9); this.pressao = lim(this.pressao + fp, 0, 1);
     // direção: Ackermann, menos o que a suspensão cede em curva
     const g = this.dir * f.vira + dt.puxa * GRAU, cede = -f.sub * (this.rodas[0].Fy + this.rodas[1].Fy) / (f.Nest[0] * 2), eixo = g + cede, tg = Math.tan(eixo), tb = f.bitola[0] * .5 / f.L;
@@ -80,7 +89,7 @@ export class Carro extends Corpo {
 
   // motor, embreagem, câmbio, diferencial, freio, ABS, controle de tração e o giro das rodas
   tracao(h, v, va){
-    const f = this.f, m = f.motor, dt = this.dano, rd = this.rodas, dia = f.tracao === 'dianteira' ? 0 : 2, gr = this.rel() * (this.marcha < 0 ? -1 : 1), int = f.tracao === 'integral'; let gas = this.ligado ? this.gas : 0;
+    const f = this.f, m = f.motor, dt = this.dano, rd = this.rodas, dia = f.tracao === 'dianteira' ? 0 : 2, gr = this.rel() * (this.marcha < 0 ? -1 : 1), int = f.tracao === 'integral'; let gas = this.ligado ? this.gas : 0; if (f.respira){ this.sopro += (gas - this.sopro) * Math.min(1, h / (gas > this.sopro ? f.respira : f.respira * .5)); gas = this.sopro; } // carburador e coletor demoram a encher
     // controle de tração
     this.tcAtivo = false; if (f.esp && this.ajuda && !this.mao && gas > .1){ const k = Math.max(this.pneus[dia].kap, this.pneus[dia + 1].kap) * Math.sign(gr), teto = (rd[dia].kx || .11) * 1.5; this.corte = lim((this.corte ?? 1) + (k > teto ? -9 : 4) * h, .12, 1); if (this.corte < .95) this.tcAtivo = true; gas *= this.corte; } else this.corte = 1;
     const wd = int ? (rd[0].w + rd[1].w + rd[2].w + rd[3].w) / 4 : (rd[dia].w + rd[dia + 1].w) / 2, wl = wd * gr; let Tm = 0, J = 0; const trocando = this.trocaT > 0;

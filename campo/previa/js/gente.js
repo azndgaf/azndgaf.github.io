@@ -1,14 +1,14 @@
 // Gente que anda a qualquer distância (recado DZ): a caminhada de cada avatar fica assada em textura (posição e normal de cada vértice em 32 linhas por movimento) e o shader lê a linha certa por pessoa.
 // Uma versão leve (~1500 triângulos) e uma mais leve (~420) com os mesmos vértices: todo mundo sai em duas chamadas de desenho, sem esqueleto no processador.
 // O pé não escorrega por construção: as linhas da caminhada são espaçadas pela distância que o pé de apoio percorre, e a fase de cada pessoa vem dos metros andados.
-import { THREE, U, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=64';
+import { THREE, U, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=65';
 export const NF = 32, ANDA = 0, RAPIDO = 1, PARADO = 2;
 const DIR = 'assets/pessoas/';
 async function abre(url){ const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); let b = await r.arrayBuffer(); const g = new Uint8Array(b, 0, 2); if (g[0] === 0x1f && g[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const n = new DataView(b).getUint32(4, true), cab = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))), T = { Uint16Array, Int16Array, Uint8Array, Int8Array, Float32Array }; for (const k in cab.b){ const [o, q, t] = cab.b[k]; cab.b[k] = new T[t](b, 8 + n + o, q); } return cab; }
 // a cozinha: recebe os avatares leves e devolve as tabelas prontas. Função pura, sem nada de fora, porque roda num processo à parte (Worker) para não travar a imagem
 function cozinha({ levs, andar, clipes, LV, NF, PARADO }){
-  const PES = [['Bip01 L Foot', 'Bip01 L Toe0'], ['Bip01 R Foot', 'Bip01 R Toe0']], A = levs.length, H = NF * 3, dPos = new Uint16Array(LV * H * A * 4), dNor = new Uint8Array(LV * H * A * 4), dUv = new Uint16Array(LV * A * 2), tabs = [];
+  const PES = [['Bip01 L Foot', 'Bip01 L Toe0'], ['Bip01 R Foot', 'Bip01 R Toe0']], A = levs.length, NM = clipes[0].length, H = NF * NM, dPos = new Uint16Array(LV * H * A * 4), dNor = new Uint8Array(LV * H * A * 4), dUv = new Uint16Array(LV * A * 2), tabs = [];
   const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer), meio = (v) => { f32[0] = v; const x = u32[0], s = (x >>> 16) & 32768, e = ((x >>> 23) & 255) - 112; if (e <= 0) return e < -10 ? s : s | (((x & 8388607) | 8388608) >> (14 - e)); if (e >= 31) return s | 31743; return s + (e << 10) + (((x & 8388607) + 4096) >> 13); };
   function trs(m, o, p, q, s){ const x = q[0], y = q[1], z = q[2], w = q[3], xx = x * x, yy = y * y, zz = z * z, xy = x * y, xz = x * z, yz = y * z, wx = w * x, wy = w * y, wz = w * z;
     m[o] = (1 - 2 * (yy + zz)) * s[0]; m[o + 1] = 2 * (xy + wz) * s[0]; m[o + 2] = 2 * (xz - wy) * s[0]; m[o + 3] = 0; m[o + 4] = 2 * (xy - wz) * s[1]; m[o + 5] = (1 - 2 * (xx + zz)) * s[1]; m[o + 6] = 2 * (yz + wx) * s[1]; m[o + 7] = 0;
@@ -19,6 +19,7 @@ function cozinha({ levs, andar, clipes, LV, NF, PARADO }){
     l.ossos.forEach(([nome, pai, p, r, s], i) => { const j = c.ix ? c.ix[nome] : (c.ix = Object.fromEntries(c.nomes.map((n, k) => [n, k])))[nome]; let P = p, R = r;
       if (j !== undefined){ const a = (j * NF + k0) * 4, b = (j * NF + k1) * 4; let d = 0; for (let e = 0; e < 4; e++) d += q[a + e] * q[b + e]; const sg = d < 0 ? -1 : 1; let n = 0; for (let e = 0; e < 4; e++){ Q[e] = q[a + e] * (1 - u) + q[b + e] * sg * u; n += Q[e] * Q[e]; } n = 1 / Math.sqrt(n); R = [Q[0] * n, Q[1] * n, Q[2] * n, Q[3] * n]; }
       if (c.alt && c.alt[nome]){ const a = c.alt[nome]; P = [a[0][0], a[k0][1] * (1 - u) + a[k1][1] * u, a[0][2]]; }      // só a altura da bacia sobe e desce; nada de deslocamento no chão
+      if (c.pos && nome === 'Bip01'){ if (!l.tamA){ const M = (n) => { const o = l.ossos.find((x) => x[0] === n); return Math.hypot(o[2][0], o[2][1], o[2][2]); }, B = c.sexo === 'f' ? [.8265, .9233] : [.7957, .8952]; l.tamA = (M('Bip01 L Calf') + M('Bip01 L Foot')) / B[0]; l.sobeA = p[1] - B[1] * l.tamA; } const a = c.pos[k0], b = c.pos[k1], g = l.tamA; P = [(a[0] * (1 - u) + b[0] * u) * g, (a[1] * (1 - u) + b[1] * u) * g + l.sobeA, (a[2] * (1 - u) + b[2] * u) * g]; }
       trs(loc, 0, P, R, s); if (pai < 0) G.set(loc.subarray(0, 16), i * 16); else mul(G, i * 16, G, pai * 16, loc, 0); }); }
   for (let a = 0; a < A; a++){
     const l = levs[a], b = l.b, nv = l.nv, G = new Float32Array(l.ossos.length * 16), loc = new Float32Array(16), S = new Float32Array(l.juntas.length * 16), nomes = clipes[a], pes = PES.map((d) => d.map((n) => l.ossos.findIndex((o) => o[0].replace(/_/g, ' ') === n))), tb = tabs[a] = [];
@@ -29,8 +30,8 @@ function cozinha({ levs, andar, clipes, LV, NF, PARADO }){
     // três pontos de verdade da sola de cada pé (calcanhar, planta e ponta), escolhidos na malha: 0 a 2 esquerdo, 3 a 5 direito
     const ponto = (v, o) => { let x = 0, y = 0, z = 0, sw = 0; for (let e = 0; e < 4; e++){ const w = b.w[v * 4 + e]; if (!w) continue; const j = b.j[v * 4 + e]; mul(S, 0, G, l.juntas[j] * 16, b.inv, j * 16); const X = px[v], Y = py[v], Z = pz[v]; x += w * (S[0] * X + S[4] * Y + S[8] * Z + S[12]); y += w * (S[1] * X + S[5] * Y + S[9] * Z + S[13]); z += w * (S[2] * X + S[6] * Y + S[10] * Z + S[14]); sw += w; } o[0] = x / sw; o[1] = y / sw; o[2] = z / sw; return o; };
     const sola = [], tmp = [0, 0, 0]; for (const sg of [1, -1]){ let mn = 9; const c = []; for (let v = 0; v < nv; v++) if ((lado[v] - 128) * sg > 120) mn = Math.min(mn, alt[v]); for (let v = 0; v < nv; v++) if ((lado[v] - 128) * sg > 120 && alt[v] < mn + .025) c.push([ponto(v, tmp)[2], v]); c.sort((q, w) => q[0] - w[0]); const z0 = c[0][0], z1 = c[c.length - 1][0], perto = (z) => c.reduce((q, w) => Math.abs(w[0] - z) < Math.abs(q[0] - z) ? w : q)[1]; sola.push(c[0][1], perto(z0 + (z1 - z0) * .68), c[c.length - 1][1]); }
-    for (let k = 0; k < 3; k++){ const cl = nomes[k], dur = andar.clipes[cl].dur, T = new Float32Array(NF + 1); let D = 0, minY = null;
-      if (k < PARADO){      // quanto o pé de apoio anda para trás em cada pedaço do ciclo: o ponto mais baixo (calcanhar ou ponta, esquerdo ou direito) é o que está no chão
+    for (let k = 0; k < NM; k++){ const cl = nomes[k], dur = andar.clipes[cl].dur, T = new Float32Array(NF + 1); let D = 0, minY = null;
+      if (k < PARADO || andar.clipes[cl].anda){      // quanto o pé de apoio anda para trás em cada pedaço do ciclo: o ponto mais baixo (calcanhar ou ponta, esquerdo ou direito) é o que está no chão
         const M = 96, Y = [], Z = []; for (let m = 0; m < M; m++){ pose(l, cl, m / M, G, loc); for (const v of sola){ ponto(v, tmp); (Y[m] ||= []).push(tmp[1]); (Z[m] ||= []).push(tmp[2]); } }
         const mn = [0, 1, 2, 3, 4, 5].map((c) => Math.min(...Y.map((y) => y[c]))), ac = [0], qual = []; for (let m = 0; m < M; m++){ const n = (m + 1) % M; let best = 0, bh = 1e9; for (let c = 0; c < 6; c++){ const h = (Y[m][c] + Y[n][c]) / 2 - mn[c]; if (h < bh){ bh = h; best = c; } } qual.push(best); ac.push(ac[m] + Math.max(1e-5, Z[m][best] - Z[n][best])); }
         D = ac[M]; minY = mn; let ini = 0; for (let m = 0; m < M; m++) if (qual[m] < 3 && qual[(m + M - 1) % M] >= 3){ ini = m; break; }      // o ciclo começa quando o pé esquerdo pisa: trocar de caminhada não troca de perna
@@ -39,7 +40,8 @@ function cozinha({ levs, andar, clipes, LV, NF, PARADO }){
       // onde estão os pontos da sola de cada pé em cada linha, e qual ponto de cada pé está no chão (0 a 2 esquerdo, 3 a 5 direito; -1 = pé no ar ou pessoa parada). No instante em que os dois pés tocam o chão, os dois valem
       const C = new Float32Array(NF * 12), ap = new Int8Array(NF * 2).fill(-1); for (let r = 0; r < NF; r++){ pose(l, cl, T[r], G, loc); const bh = [.022, .022]; sola.forEach((v, c) => { ponto(v, tmp); C[r * 12 + c * 2] = tmp[0]; C[r * 12 + c * 2 + 1] = tmp[2]; if (minY){ const h = tmp[1] - minY[c], s = c < 3 ? 0 : 1; if (h < bh[s]){ bh[s] = h; ap[r * 2 + s] = c; } } }); }
       tb.push({ clipe: cl, dur, D, T, v: D / dur, C, ap });
-      for (let r = 0; r < NF; r++){ pose(l, cl, T[r], G, loc); l.juntas.forEach((o, j) => mul(S, j * 16, G, o * 16, b.inv, j * 16)); const lin = (a * H + k * NF + r) * LV * 4;
+      const bon = andar.ossos ? tb[tb.length - 1].bon = new Float32Array(NF * andar.ossos.length * 16) : null, iB = bon && andar.ossos.map((n) => l.ossos.findIndex((o) => o[0].replace(/_/g, ' ') === n));
+      for (let r = 0; r < NF; r++){ pose(l, cl, T[r], G, loc); if (bon) iB.forEach((o, q) => bon.set(G.subarray(o * 16, o * 16 + 16), (r * iB.length + q) * 16)); l.juntas.forEach((o, j) => mul(S, j * 16, G, o * 16, b.inv, j * 16)); const lin = (a * H + k * NF + r) * LV * 4;
         for (let v = 0; v < nv; v++){ let x = 0, y = 0, z = 0, nx = 0, ny = 0, nz = 0, sw = 0; const X = px[v], Y = py[v], Z = pz[v], n0 = b.n[v * 3], n1 = b.n[v * 3 + 1], n2 = b.n[v * 3 + 2];
           for (let e = 0; e < 4; e++){ const w = b.w[v * 4 + e]; if (!w) continue; const m = b.j[v * 4 + e] * 16; sw += w; x += w * (S[m] * X + S[m + 4] * Y + S[m + 8] * Z + S[m + 12]); y += w * (S[m + 1] * X + S[m + 5] * Y + S[m + 9] * Z + S[m + 13]); z += w * (S[m + 2] * X + S[m + 6] * Y + S[m + 10] * Z + S[m + 14]); nx += w * (S[m] * n0 + S[m + 4] * n1 + S[m + 8] * n2); ny += w * (S[m + 1] * n0 + S[m + 5] * n1 + S[m + 9] * n2); nz += w * (S[m + 2] * n0 + S[m + 6] * n1 + S[m + 10] * n2); }
           const o = lin + v * 4, i = 1 / sw, nl = 127 / (Math.hypot(nx, ny, nz) || 1); dPos[o] = meio(x * i); dPos[o + 1] = meio(y * i); dPos[o + 2] = meio(z * i); dNor[o] = nx * nl + 128; dNor[o + 1] = ny * nl + 128; dNor[o + 2] = nz * nl + 128; dNor[o + 3] = lado[v]; }
@@ -50,8 +52,8 @@ const noWorker = (d) => new Promise((ok) => { try { const url = URL.createObject
 
 export async function fazGente(scene, AVATARS, CLIPS, NMAX){
   const A = AVATARS.length;
-  const [andar, levs, ims] = await Promise.all([abre(DIR + 'andar.lev'), Promise.all(AVATARS.map((x) => abre(DIR + x.nome + '.lev'))), Promise.all(AVATARS.map((x) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('textura ' + x.nome)); im.src = DIR + x.nome + '_lev.webp'; })))]);
-  const LV = Math.max(...levs.map((l) => l.nv)), H = NF * 3, N0 = Math.max(...levs.map((l) => l.b.i0.length)), N1 = Math.max(...levs.map((l) => l.b.i1.length)), W = 256;
+  const [andar, levs, ims] = await Promise.all([abre(CLIPS.arquivo || DIR + 'andar.lev'), Promise.all(AVATARS.map((x) => abre(DIR + x.nome + '.lev'))), Promise.all(AVATARS.map((x) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('textura ' + x.nome)); im.src = DIR + x.nome + '_lev.webp'; })))]);
+  const LV = Math.max(...levs.map((l) => l.nv)), H = NF * CLIPS.m.length, N0 = Math.max(...levs.map((l) => l.b.i0.length)), N1 = Math.max(...levs.map((l) => l.b.i1.length)), W = 256;
   const dPos = new Uint16Array(LV * H * A * 4), dNor = new Uint8Array(LV * H * A * 4), dUv = new Uint16Array(LV * A * 2), h0 = Math.ceil(N0 / W), h1 = Math.ceil(N1 / W), dI0 = new Uint16Array(W * h0 * A), dI1 = new Uint16Array(W * h1 * A), tabs = [];
   for (let a = 0; a < A; a++){ dI0.set(levs[a].b.i0, a * W * h0); dI1.set(levs[a].b.i1, a * W * h1); }
   // três processos em paralelo, cada um com uma parte dos avatares

@@ -2,7 +2,7 @@
 // Cada ponto da imagem só soma as luzes da sua casa da grade (16 fixas e 12 que andam, no máximo), haja 50 ou 900 na rua.
 // Não atravessa parede: cada luz fixa guarda, em 64 direções, a distância até a primeira parede (tirada do mapa de alturas).
 // Não pisca: a luz que anda entra e sai com peso contínuo; a última da lista tem sempre peso zero.
-import { THREE } from './base.js';
+import { THREE } from './base.js?v=65';
 
 const L = 512, CASA = 8, SF = 16, SV = 12, TX = (SF + SV) / 4, NF = 960, NV = 64, DIRS = 64;       // largura da textura, casa da grade, lugares fixos e vivos por casa, luzes fixas e vivas
 export const uniformesNoite = () => ({ tLuz: { value: null }, uG: { value: new THREE.Vector4(-360, -160, 165, 30) }, uGl: { value: new THREE.Vector4() }, uNoiteOn: { value: 1 } });
@@ -68,10 +68,10 @@ export class Noite {
 // ---------- receitas de luz de São Paulo (cor em luz linear)
 export const LED = [.93, .97, 1], SODIO = [1, .52, .17], QUENTE = [1, .74, .42];
 const vezes = (c, k) => c.map((v) => v * k);
-export const poste = (x, z, { y = 10.3, cor = LED, forca = 640, alc = 36 } = {}) => ({ x, y, z, cor: vezes(cor, forca), alc, mole: 34, dir: [0, -1, 0], abre: -.05, larg: .7 });
+export const poste = (x, z, { y = 10.3, cor = LED, forca = 370, alc = 34 } = {}) => ({ x, y, z, cor: vezes(cor, forca), alc, mole: 34, dir: [0, -1, 0], abre: -.05, larg: .7 });
 export const lampada = (x, y, z, cor, alc) => ({ x, y, z, cor, alc, mole: 1.2 });
 // par de faróis vira um facho só; dir é para onde o carro aponta
-export const farol = (x, y, z, dx, dz, forca = 1, lanterna = false) => lanterna ? { x, y, z, cor: vezes([1, .03, .015], 5 * forca), alc: 8, mole: 1.5, dir: [dx, -.1, dz], abre: -.1, larg: .8 } : { x, y, z, cor: vezes([1, .96, .88], 260 * forca), alc: 46, mole: 14, dir: [dx * .995, -.075, dz * .995], abre: .84, larg: .14 };
+export const farol = (x, y, z, dx, dz, forca = 1, lanterna = false) => lanterna ? { x, y, z, cor: vezes([1, .03, .015], 2.2 * forca), alc: 7, mole: 1.5, dir: [dx, -.1, dz], abre: -.1, larg: .8 } : { x, y, z, cor: vezes([1, .96, .88], 95 * forca), alc: 42, mole: 14, dir: [dx * .995, -.075, dz * .995], abre: .84, larg: .14 };
 // giroflex: vermelho e azul em rampa suave (nunca liga e desliga seco) e com brilho médio constante, que não ofusca a imagem inteira
 export const giroflex = (x, y, z, t) => { const a = .5 + .5 * Math.sin(t * 9), k = a * a * (3 - 2 * a); return { x, y, z, cor: [230 * k, 3, 14 + 250 * (1 - k)], alc: 32, mole: 16 }; };
 

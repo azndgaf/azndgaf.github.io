@@ -1,17 +1,17 @@
 // Ponto único de entrada da luz: junta céu, sombra, sondas, noite e revelação. O jogo só fala com este arquivo.
-import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js';
-import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js';
-import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js';
-import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js';
-import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js';
-import { Revelacao, tomDe } from './cor.js';
-import { Mapa } from './mapa.js';
-import { Assado } from './assado.js';
+import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=65';
+import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=65';
+import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=65';
+import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=65';
+import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=65';
+import { Revelacao, tomDe } from './cor.js?v=65';
+import { Mapa } from './mapa.js?v=65';
+import { Assado } from './assado.js?v=65';
 const SC = new THREE.Color();
-import * as ASTRO from './astro.js';
+import * as ASTRO from './astro.js?v=65';
 export { ASTRO, QUALIDADES };
-export * from './noite.js';
-export * from './pedir.js';
+export * from './noite.js?v=65';
+export * from './pedir.js?v=65';
 
 // uniforms que todo material da cidade recebe (junto dos que ele já tem: uSunDir, uSunCol, uAmb, uLampOn, uDay)
 export const ULUZ = { ...uniformesSombra(), ...uniformesNoite(), ...uniformesSonda(), ...uniformesNuvemRua() };
@@ -48,11 +48,11 @@ export class Luz {
   deriva(s, velho, data = new Date()){
     const cob = s.cloud, turvo = 2.4 + 1.6 * (1 - Math.abs(cob - .4)) + s.fog * 3, el = ASTRO.refrata(s.elev), C = this.ceu.mede(Math.max(el, -14), turvo), cheio = sm(cob, .78, .99), dia = velho.day, alto = Math.max(0, Math.sin(Math.max(el, 0) * Math.PI / 180)), E = this.uCeu.uE0.value / Math.PI;
     const sol = vz(C.sol, (1 - cheio) * (1 - s.fog * .85) * (1 - Math.min(1, s.rain * 1.6))), cinza = E * (.05 + .3 * Math.pow(alto, .9)) * sm(el, -7, 6) * (1 - .45 * s.rain - .15 * s.fog), nub = [cinza * .95, cinza, cinza * 1.07];
-    const amb = c3(vz(C.amb, 1.3 + cob * .4), nub, cheio).map((v, i) => v + velho.amb[i] * (1 - dia) * .34), hor = c3(c3(C.hor, C.frente, .35), vz(nub, .92), Math.max(cheio, s.fog)), nebl = hor.map((v, i) => v * .9 + velho.fog[i] * (1 - dia) * (.16 + .1 * cob));
+    const amb = c3(vz(C.amb, 1.3 + cob * .4), nub, cheio).map((v, i) => v + velho.amb[i] * (1 - dia) * 1.25), hor = c3(c3(C.hor, C.frente, .35), vz(nub, .92), Math.max(cheio, s.fog)), nebl = hor.map((v, i) => v * .9 + velho.fog[i] * (1 - dia));
     for (const [v, k] of [[amb, .5 - .22 * dia], [hor, .5], [nebl, .5]]){ const g = v[0] * .3 + v[1] * .55 + v[2] * .15; for (let i = 0; i < 3; i++) v[i] = g + (v[i] - g) * k; }      // o olho (e a câmera) compensa parte do azul da sombra
-    const L = ASTRO.lua(data); this.e = { solDir: ASTRO.paraCena(s.az, el), solElev: el, luaDir: ASTRO.paraCena(L.az, L.elev), luaFase: L.fase, luaElev: L.elev, sideral: ASTRO.sideral(data), cob, chuva: s.rain, neblina: s.fog, turvo, vento: velho.wind, nebl, solCru: C.sol, solNuvem: vz(C.sol, 1 - s.rain * .55), ambNuvem: c3(C.amb, nub, cheio * .8).map((v) => v * 1.05), cidade: [.0098, .0084, .0082].map((v) => v * (1 - sm(el, -8, 1)) * (.55 + .75 * cob)) };
+    const L = ASTRO.lua(data); this.e = { solDir: ASTRO.paraCena(s.az, el), solElev: el, luaDir: ASTRO.paraCena(L.az, L.elev), luaFase: L.fase, luaElev: L.elev, sideral: ASTRO.sideral(data), cob, chuva: s.rain, neblina: s.fog, turvo, vento: velho.wind, nebl, solCru: C.sol, solNuvem: vz(C.sol, 1 - s.rain * .55), ambNuvem: c3(C.amb, nub, cheio * .8).map((v) => v * 1.05), cidade: [.027, .0215, .0185].map((v) => v * (1 - sm(el, -8, 1)) * (.55 + .75 * cob)) };
     const d = this.e.solDir; if (d[1] < .02) d[1] = Math.max(d[1], el * Math.PI / 180); this.tom = tomDe({ elev: el, cob, chuva: s.rain });
-    return { ...velho, sunDir: [...d], sunCol: sol, amb, hor, fog: nebl, zen: c3(C.amb, nub, cheio).map((v, i) => v * .8 + velho.zen[i] * (1 - dia)), sunDisc: 1, exposure: 1, bloom: 0, dens: velho.dens * mix(.62, .8 - .38 * (1 - Math.min(1, cob + s.rain + s.fog * 4)), dia) };
+    return { ...velho, sunDir: [...d], sunCol: sol, amb, hor, fog: nebl, zen: c3(C.amb, nub, cheio).map((v, i) => v * .8 + velho.zen[i] * (1 - dia)), sunDisc: 1, exposure: 1, bloom: 0, dens: velho.dens * mix(1, .8 - .38 * (1 - Math.min(1, cob + s.rain + s.fog * 4)), dia) };
   }
   // o tempo muda aos poucos: o que o céu mostra persegue o alvo no mesmo ritmo do env.js
   suave(dt, tudo){ const a = this.e, k = tudo || !this.v ? 1 : 1 - Math.exp(-dt * .9); if (!this.v) this.v = JSON.parse(JSON.stringify(a)); const v = this.v; for (const n in a){ if (Array.isArray(a[n])) for (let i = 0; i < a[n].length; i++) v[n][i] += (a[n][i] - v[n][i]) * k; else if (n === 'sideral') v[n] = a[n]; else v[n] += (a[n] - v[n]) * k; }
@@ -68,7 +68,7 @@ export class Luz {
     if (this.ass){ const nt = this.ass.j.lampadas ? 1 : 1 - Math.min(1, U.lampOn.value * 1.5); ULUZ.uAs0.value.w = this.semAssado ? 0 : nt; if (nt > .003 && !this.semAssado) this.rel.mede('assado', () => this.ass.passo(sd, SC.copy(U.sunCol.value).multiplyScalar(solVe > .02 ? 1 : 0), U.amb.value, U.lampOn.value, tudo)); }
     this.noite.anda(U.lampOn.value > .02 ? this.vivas : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
     const y = Math.atan2(c.matrixWorld.elements[8], c.matrixWorld.elements[10]); let g = this.yaw === null ? 0 : y - this.yaw; g -= Math.round(g / 6.28318) * 6.28318; this.yaw = y; if (tudo) this.revela.zera = true;
-    this.revela.ajusta({ tom: this.tv, solDir: sd, solCor: U.sunCol.value, solVe, neblina: e.neblina, dens: U.fogDensity.value, dt, t, chuva: this.q.taps ? sm(U.rain.value, .05, .4) * .8 : 0, feixes: U.lampOn.value > .05 ? { fixas: this.lista || [], vivas: this.vivas, forca: U.lampOn.value * (.0016 + .011 * U.rain.value + .02 * (e.neblina || 0)) } : null, giro: [Math.max(-.02, Math.min(.02, g * .35)), 0] });
+    this.revela.ajusta({ tom: this.tv, solDir: sd, solCor: U.sunCol.value, solVe, neblina: e.neblina, dens: U.fogDensity.value, dt, t, chuva: this.q.taps ? sm(U.rain.value, .05, .4) * .8 : 0, giro: [Math.max(-.02, Math.min(.02, g * .35)), 0] });
   }
   // ---- pedidos dos colegas ----
   // luzes paradas de alguém (letreiros de uma loja, uma obra): chave é o dono; lista vazia tira. Rebate na grade no próximo quadro, uma vez só por mais que chamem

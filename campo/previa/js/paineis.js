@@ -1,11 +1,11 @@
 // Mostrador vivo, tela, placa e lentes. Entra sozinho em criaMateriais() quando este arquivo é importado.
 import * as THREE from 'three';
-import { extras, textura } from './materiais.js?v=64';
-import { criaVidro } from './vidro.js?v=64';
+import { extras, textura } from './materiais.js?v=65';
+import { criaVidro } from './vidro.js?v=65';
 const imgs = {}, img = (u) => imgs[u] ??= new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('falta ' + u)); i.src = u; }), js = {}, dado = (u) => js[u] ??= fetch(u).then(r => r.json());
 const esp = []; export const paineisProntos = async () => { while (esp.length) await esp.shift(); };
 const L = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
-function tela(w, h, srgb = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return [c.getContext('2d'), t]; }
+function tela(w, h, srgb = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; t.generateMipmaps = true; return [c.getContext('2d', { willReadFrequently: true }), t]; }
 /**
  * Mostrador com ponteiros, luzes e números que mexem. id: painel_70 | painel_80 | painel_2000 | painel_2014 | painel_2026.
  * m.poe({ kmh, rpm, comb: 0..1, temp: 0..1, avisos: ['oleo','motor'], noite, hora, ext, odo, marcha, autonomia }) redesenha só quando algo mudou (peça no máximo umas 20 vezes por segundo).
@@ -36,7 +36,7 @@ export function criaPlaca(base, semente = 0, { cinza = false, largura = 1024 } =
 /** Material de tela acesa. nome: radio_2000 | multimidia_2014 | multimidia_2026 */
 export function criaTela(base, nome, { noite = false, metros } = {}) { const M = metros || (nome.startsWith('radio') ? [.092, .018] : [.21, .112]); const t = new THREE.TextureLoader().load(base + `tela/${nome}_${noite ? 'noite' : 'dia'}.webp`); esp.push(img(base + `tela/${nome}_${noite ? 'noite' : 'dia'}.webp`)); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / M[0], 1 / M[1]); t.offset.set(.5, .5); t.anisotropy = 8; return new THREE.MeshPhysicalMaterial({ color: L(.006, .007, .008), roughness: .09, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: noite ? .55 : nome.startsWith('radio') ? .35 : 1.1 }); }
 extras.push((M, base, o, { U, lo }) => {
-  const id = { '80_popular': 'painel_80', '80_esportivo': 'painel_80', '70': 'painel_70', '2000': 'painel_2000', '2014': 'painel_2014', '2026': 'painel_2026' }[o.epoca || '2014'] || 'painel_2014', v = new Mostrador(base, id, { largura: lo.longe ? 512 : 1600 }); esp.push(v.pronto); for (const t of [v.cor, v.luz]) { t.repeat.set(1 / .248, 1 / .0775); t.offset.set(.5, .5); }
+  const id = { '80_popular': 'painel_80', '80_esportivo': 'painel_80', '70': 'painel_70', '2000': 'painel_2000', '2014': 'painel_2014', '2026': 'painel_2026' }[o.epoca || '2014'] || 'painel_2014', v = new Mostrador(base, id, { largura: lo.longe ? 512 : o.painelLarg || 1600 }); esp.push(v.pronto); for (const t of [v.cor, v.luz]) { t.repeat.set(1 / .248, 1 / .0775); t.offset.set(.5, .5); }
   M.mostrador = v.material = new THREE.MeshPhysicalMaterial({ map: v.cor, emissive: 0xffffff, emissiveMap: v.luz, emissiveIntensity: 1, roughness: .5, clearcoat: 1, clearcoatRoughness: .03 }); M.mostrador.userData.vivo = v; v.poe({ noite: !!o.noite, ...(o.estado || {}) });
   M.tela = criaTela(base, 'radio_2000', { noite: !!o.noite }); M.tela_grande = criaTela(base, id === 'painel_2026' ? 'multimidia_2026' : 'multimidia_2014', { noite: !!o.noite }); M.placa = criaPlaca(base, o.placaN || 0, { cinza: o.placa === 'cinza' });
   const antigo = /70|80/.test(id), am = o.farolAmarelo || 0, N = (n) => { const t = textura(base, n, 'normal', lo); return t; };

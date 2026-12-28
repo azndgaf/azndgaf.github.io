@@ -1,8 +1,8 @@
 // Peças com vida própria (recado EI 1, parte 2). Cada peça do carro (js/pecas.js) perde vida com as pancadas perto dela e passa por: inteira, solta ou pendurada (dobradiça), e fora (corpo físico no Jolt).
 // c.pecas: { nome: { t, l, vida (1 a 0), est (0 inteira, 1 solta na dobradiça, 2 pendurada por um lado, 3 fora), a (ângulo), w (giro), lado } }. Nada volta: est só cresce.
-import { THREE, groundH, lit } from './shared.js?v=64';
-import { TIPOS } from './pecas.js?v=64';
-import { laminado, criaGraos } from './d_chapa.js?v=64';
+import { THREE, groundH, lit } from './shared.js?v=65';
+import { TIPOS } from './pecas.js?v=65';
+import { laminado, criaGraos } from './d_chapa.js?v=65';
 export const chaveDe = (p) => p.t + (p.l || '');
 const lim = (x, a, b) => Math.max(a, Math.min(b, x)), P0 = new THREE.Vector3(), Q0 = new THREE.Quaternion(), S1 = new THREE.Vector3(1, 1, 1), E0 = new THREE.Vector3(), M1 = new THREE.Matrix4(), M2 = new THREE.Matrix4(), M3 = new THREE.Matrix4();
 const DOBRA = { capo: 1, tampa: 1, portaF: 1, portaT: 1 }, PENDE = { chF: 1, chT: 1, retro: 1 };

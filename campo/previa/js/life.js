@@ -1,14 +1,14 @@
 // Vida na rua: semáforos que mudam, carros, ônibus e motos que respeitam o sinal, pedestres com guarda-chuva e um helicóptero.
-import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=64';
-import { makePeople } from './people.js?v=64';
-import { QUADRAS } from './quadras.js?v=64';
-import { makeCars } from './cars.js?v=64';
+import { THREE, R, pick, L, MUNDO, JAN, XS, U, std, glow, box, cyl, boxes, trees, stops, vendedores, groundH, inStreet, LAMP, ENVU } from './shared.js?v=65';
+import { makePeople } from './people.js?v=65';
+import { QUADRAS } from './quadras.js?v=65';
+import { makeCars } from './cars.js?v=65';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const SPAN = 690, HALF = 345;
 
-// rua viva (campo/sistemas): só com ?rua=nova
-const RUA_M = new URLSearchParams(location.search).get('rua') === 'nova' ? await import('./rua/jogo.js?v=64') : null;
+// rua viva (campo/sistemas)
+const RUA_M = new URLSearchParams(location.search).get('rua') !== 'velha' ? await import('./rua/jogo.js?v=65') : null;
 
 export function makeLife(scene, GU, atmos){
   const RUA = RUA_M && RUA_M.criaRuaDoJogo();
@@ -436,7 +436,7 @@ export function makeLife(scene, GU, atmos){
   // só começam a baixar quando main.js pede (depois do cenário), para não disputar a rede e o processador com a primeira imagem
   let liberarPele = null; const peleLiberada = new Promise((ok) => { liberarPele = ok; });      // main.js libera o download dos modelos com esqueleto depois do cenário
   let pedir = null; const peopleReady = new Promise((ok) => { pedir = () => { pedir = () => {};
-    makePeople(scene, peds, () => ({ ...(horaCena ? horaCena() : {}), chuva: U.rain.value, temp: tempAgora ? tempAgora() : 22 }), peleLiberada).then((p) => { people = p; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
+    makePeople(scene, peds, () => ({ ...(horaCena ? horaCena() : {}), chuva: U.rain.value, temp: tempAgora ? tempAgora() : 22 }), peleLiberada, RUA).then((p) => { people = p; return true; }).catch((e) => { console.warn('Avatares não carregaram, ficam os bonecos simples:', e); return false; }).then(ok); }; });
 
   return {
     rua: RUA,

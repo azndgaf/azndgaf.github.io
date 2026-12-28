@@ -1,10 +1,10 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=64';
-import { OSM } from './osm.js?v=64';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=64';
-import { FUNDOS_LESTE } from './osm_leste.js?v=64';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=65';
+import { OSM } from './osm.js?v=65';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=65';
+import { FUNDOS_LESTE } from './osm_leste.js?v=65';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=64';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=65';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -987,7 +987,7 @@ export function buildCity(scene, camera){
     concrete: stdFoto(0x77746e, 'tex/concreto', { roughness: .78 }, true),
     stone: stdFoto(0x4a4640, 'tex/concreto_piso', { roughness: .85 }),
     iron: stdFoto(0x0b0c0d, 'acg/porta_enrolar', { roughness: .45, metalness: .6 }),
-    red: stdFoto(0xc2141d, 'tex/concreto', { roughness: .45, emissive: 0x3a0608 }),
+    red: stdFoto(0xa5170f, 'tex/concreto', { roughness: .5, emissive: 0x140203 }),
     lampHead: glow(7.7, 8.5, 9), downLight: glow(7, 6, 4.4), warmStrip: glow(1.0, .78, .48), lobbyGlow: glow(.5, .4, .26),
     glass: new THREE.MeshStandardMaterial({ color: 0x9fb4c0, roughness: .05, metalness: .2, transparent: true, opacity: .16, depthWrite: false }),
     metro: new THREE.MeshBasicMaterial({ map: textTex('METRÔ', '#0b2a6b', '#fff'), color: new THREE.Color(2.2, 2.2, 2.2) }),

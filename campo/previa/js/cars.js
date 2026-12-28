@@ -1,14 +1,14 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { fazCheio } from './cheio.js?v=64';
-import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=64';
-import { classifica } from './pecas.js?v=64';
-import { matrizPeca, chaveDe } from './solta.js?v=64';
-import { THREE, U, lit, JAN } from './shared.js?v=64';
-import { banco } from './motoristas.js?v=64';
+import { fazCheio } from './cheio.js?v=65';
+import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=65';
+import { classifica } from './pecas.js?v=65';
+import { matrizPeca, chaveDe } from './solta.js?v=65';
+import { THREE, U, lit, JAN } from './shared.js?v=65';
+import { banco } from './motoristas.js?v=65';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { liberaFotos } from './assets.js?v=64';
-import { abrePac } from './pac.js?v=64';
+import { liberaFotos } from './assets.js?v=65';
+import { abrePac } from './pac.js?v=65';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], DEGRAU = [45, 120, 350], FAIXA = 10, SOME = [312, 344];      // troca de degrau a 45, 120 e 350 m, ao longo de 10 m em que os dois modelos aparecem juntos, pontilhados; na ponta do trecho o carro se desfaz entre x 312 e 344
@@ -266,7 +266,7 @@ export async function makeCars(scene, veh){
       for (const c of carros){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dist = Math.sqrt(dx * dx + dz * dz + cam.position.y * cam.position.y);
         // e = 0 inteiro. Na ponta do trecho construído o carro se desfaz em pontos (até a avenida ser estendida)
-        const ponta = c.fora ? 0 : Math.max(0, Math.min(1, (Math.abs(c.x - JAN.c) - SOME[0]) / (SOME[1] - SOME[0]))); if (ponta >= 1) continue;
+        const ponta = c.fora ? 0 : Math.max(0, Math.min(1, (Math.abs(c.x - JAN.c) - SOME[0]) / (SOME[1] - SOME[0]))); if (ponta >= 1 || c.oculto) continue;
         if (cheios.length && noCheio(c)){ deperto.push(c); continue; }
         matriz(c, M); col.setHex(c.col); let d = 0; while (d < 3 && dist > DEGRAU[d] + FAIXA / 2) d++;
         const w = d < 3 && (d > 0 || m.niveis[0].op) ? (dist - DEGRAU[d] + FAIXA / 2) / FAIXA : 0; if (d === 0 && !m.niveis[0].op) d = 1;
