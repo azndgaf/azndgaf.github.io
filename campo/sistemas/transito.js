@@ -106,7 +106,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
   // pode passar da linha? sinal, cruzamento vazio de quem cruza, lugar do outro lado e pedestre na faixa
   function podeEntrar(c, dist, faixaOcupada){
     const no = c.via.para; if (!c.vai) return true;
-    if (c.fora) return false;
+    if (c.fora || c.cede > t) return false;
     if (no.portal) return true;
     const comSirene = c.sirene || (no.sirene > t && no.sireneVia === c.via && c.f === c.via.cor);      // quem está na frente da sirene, no corredor, tem de sair da frente
     if (no.sirene > t && !comSirene) return false;
@@ -184,6 +184,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
               if (ok && (reta || c.sirene) && !ld && podeEntrar(c, resta, faixaOcupada)) reserva(c); else { acc = Math.min(acc, idm(c.v, v0, T, c.a, Math.max(c.b, 2.4), Math.max(resta + S0 - .8, .1), c.v)); if (!ld && v.para.espera === null && !v.para.sinal){ v.para.espera = v.id; v.para.tEspera = t; } } } }
           // fechou o sinal e ainda dá para parar: devolve a vaga e para
           if (c.reservou && c.no && c.no === v.para && v.para.sinal && !c.sirene && resta > 0 && sinal(t, v.grupo) !== 'verde' && c.v * c.v / 8.5 + .4 < resta) cancela(c);
+          c.tVez = c.reservou && resta > 0 && c.v < .3 ? (c.tVez || 0) + dt : 0; if (c.tVez > 8 && !c.sirene){ cancela(c); c.cede = t + 4; c.tVez = 0; }      // pediu a vez e não conseguiu sair do lugar: passa para outro
           if (c.reservou && ld && resta > 0) cancela(c);      // alguém entrou na frente: a vez passa a ser dele
           if (c.s < 0 && c.giroEnt) acc = Math.min(acc, ((c.moto ? 6.5 : c.onibus ? 4 : 5.2) - c.v) * 1.5);
           // reta para o corredor: moto só passa um pouco mais depressa que a fila ao lado

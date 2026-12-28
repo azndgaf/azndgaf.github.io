@@ -71,18 +71,20 @@ export function criaMapa({ nos, vias, pontos = [], nome = 'mapa' }){
 // A Paulista do jogo (medidas de shared.js) com as duas paralelas. As transversais têm a posição real do jogo;
 // PARALELAS, MÃOS E COMPRIMENTO DAS TRANSVERSAIS SÃO APROXIMADOS até o levantamento da CIDADE chegar.
 export const XS = [-52.5, 127, 261, 571, 695, 825];
+// fechada para carro desde novembro de 2024 (Prefeitura; decisão da Direção em 28/12). A pessoa passa livre; o sinal e a faixa da avenida continuam
+export const FECHADAS = [-52.5];
 export const NOMES_X = ['Travessa do Museu', 'Travessa do Parque', 'Travessa Leste', 'Augusta', 'Travessa Norte', 'Travessa Alta'];
 export const FAIXAS_AV = [3.475, 6.425, 9.375, 12.325], PONTOS_AV = [[38.5, -1], [207, 1], [-230, 1], [476.5, -1], [757, -1]];
 // { x0, x1 } corta um trecho: as bordas viram portais, por onde o trânsito entra e sai. `TRECHO` do ritmo.js é o do MASP
 export function mapaPaulista({ x0 = -345, x1 = 945 } = {}){
   const Z = 150, P = 270, nos = [], vias = [], XK = XS.filter((x) => x > x0 + 45 && x < x1 - 45);
   const xs = [x0, ...XK, x1], par = (z) => xs.map((x, i) => `${z < 0 ? 's' : 'n'}${i}`);
-  xs.forEach((x, i) => { const ponta = i === 0 || i === xs.length - 1; nos.push({ id: 'p' + i, x, z: 0, portal: ponta, sinal: !ponta }, { id: 's' + i, x, z: -Z, portal: ponta }, { id: 'n' + i, x, z: Z, portal: ponta }); if (!ponta) nos.push({ id: 'S' + i, x, z: -P, portal: true }, { id: 'N' + i, x, z: P, portal: true }); });
+  xs.forEach((x, i) => { const ponta = i === 0 || i === xs.length - 1; nos.push({ id: 'p' + i, x, z: 0, portal: ponta, sinal: !ponta }, { id: 's' + i, x, z: -Z, portal: ponta }, { id: 'n' + i, x, z: Z, portal: ponta }); if (!ponta && !FECHADAS.includes(x)) nos.push({ id: 'S' + i, x, z: -P, portal: true }, { id: 'N' + i, x, z: P, portal: true }); });
   const liga = (id, nome, de, para, o) => vias.push({ id, nome, de, para, ...o });
   for (let i = 0; i < xs.length - 1; i++){ const a = i === 0 ? 0 : 13.4, b = i === xs.length - 2 ? 0 : 13.4, av = { faixas: FAIXAS_AV, vmax: 13.9, bus: 3, grupo: 0, semEsquerda: true };
     liga('av+' + i, 'Avenida Paulista', 'p' + i, 'p' + (i + 1), { ...av, recuoIni: a, recuoFim: b }); liga('av-' + i, 'Avenida Paulista', 'p' + (i + 1), 'p' + i, { ...av, recuoIni: b, recuoFim: a });
     for (const z of [-Z, Z]){ const n = par(z), c = z < 0 ? 'sul' : 'norte', o = { faixas: [1.6], vmax: 11, aprox: true, recuoIni: a ? 7 : 0, recuoFim: b ? 7 : 0 }; liga(c + '+' + i, z < 0 ? 'Paralela dos Jardins' : 'Paralela da Bela Vista', n[i], n[i + 1], o); liga(c + '-' + i, z < 0 ? 'Paralela dos Jardins' : 'Paralela da Bela Vista', n[i + 1], n[i], { ...o, recuoIni: o.recuoFim, recuoFim: o.recuoIni }); } }
-  XK.forEach((x, j0) => { const k = XS.indexOf(x), i = j0 + 1, desce = k % 2 === 0, l = desce ? ['S', 's', 'p', 'n', 'N'] : ['N', 'n', 'p', 's', 'S'], r = { S: 0, N: 0, s: 7, n: 7, p: 16 };
+  XK.forEach((x, j0) => { if (FECHADAS.includes(x)) return; const k = XS.indexOf(x), i = j0 + 1, desce = k % 2 === 0, l = desce ? ['S', 's', 'p', 'n', 'N'] : ['N', 'n', 'p', 's', 'S'], r = { S: 0, N: 0, s: 7, n: 7, p: 16 };
     for (let j = 0; j < 4; j++) liga(`x${i}-${j}`, NOMES_X[k], l[j] + i, l[j + 1] + i, { faixas: [-1.5, 1.5], vmax: 11, grupo: 1, aprox: true, zona: NOMES_X[k] === 'Augusta' ? 'Augusta' : 'Paulista', recuoIni: r[l[j]], recuoFim: r[l[j + 1]] }); });
   const pontos = PONTOS_AV.filter(([x]) => x > x0 + 30 && x < x1 - 30).map(([x, lado]) => { const i = xs.findIndex((a, k) => x >= a && x < xs[k + 1]), ini = i === 0 ? 0 : 13.4, fim = i === xs.length - 2 ? 0 : 13.4; return { via: (lado > 0 ? 'av+' : 'av-') + i, s: lado > 0 ? x - xs[i] - ini : xs[i + 1] - x - fim, x, z: lado * 15.6 }; });
   return criaMapa({ nome: 'Paulista', nos, vias, pontos });

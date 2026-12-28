@@ -1,7 +1,7 @@
 // Rotina: cada pessoa tem casa, trabalho, horário, lugar e jeito, tudo saído de um número. Mesma semente, mesma pessoa, para sempre.
 // O PAPEL (trabalho, hábito, se comete crime) e o ROSTO saem de sorteios separados: um não consegue influenciar o outro.
 import { criaSorte, criaFila, lim, dist2, Grade } from './base.js';
-import { sinalPedestre, XS } from './mapa.js';
+import { sinalPedestre, XS, FECHADAS } from './mapa.js';
 import { lotacao, ruaAberta } from './ritmo.js';
 
 // taxas do Victor (data/comportamento.json e data/eventos_rua.json da main)
@@ -64,7 +64,7 @@ export function criaRotina({ lugares, semente = 1, max = 200, xs = XS, x0 = -340
     else if (lado(p.az) !== s){ let X = xs[0], m = 1e9; for (const x of xs){ const d = Math.abs(x - p.x) + Math.abs(x - p.ax) * .6; if (d < m){ m = d; X = x; } } p.cx = p.cx ?? (p.id % 2 ? 1 : -1) * (9.6 + p.id % 5 * .5); const d = Math.abs(p.x - X - p.cx); if (d < .8 && az < 16.6){ if (sinalPedestre(t, 'avenida') || p.fugindo){ p.cruza = X; p.meio = false; p.paraZ = -s; tz = -s * 16.2; tx = X + p.cx; } else { espera = true; } } else { tx = X + p.cx; tz = s * 16.2; if (d > 3) tz = s * p.faixa; } }
     else if (Math.abs(p.ax - p.x) > 3) tz = s * p.faixa;
     // transversal: só cruza com a avenida andando
-    if ((!naPista || livre) && !espera){ const dir = Math.sign(tx - p.x); if (dir) for (let i = 0; i < xs.length; i++){ const b = xs[i] - dir * (TRAVESSA + 1), d = (b - p.x) * dir; if (d >= 0 && d < .7 && (tx - b) * dir > .5 && !sinalPedestre(t, 'transversal') && !p.fugindo){ espera = true; break; } } }
+    if ((!naPista || livre) && !espera){ const dir = Math.sign(tx - p.x); if (dir) for (let i = 0; i < xs.length; i++){ const b = xs[i] - dir * (TRAVESSA + 1), d = (b - p.x) * dir; if (d >= 0 && d < .7 && !FECHADAS.includes(xs[i]) && (tx - b) * dir > .5 && !sinalPedestre(t, 'transversal') && !p.fugindo){ espera = true; break; } } }
     if (espera){ p.v = Math.max(0, p.v - 4 * dt); p.estado = 'sinal'; return 99; } if (p.estado === 'sinal') p.estado = 'anda';
     let dx = tx - p.x, dz = tz - p.z; const d = Math.hypot(dx, dz); if (naPista && !livre && d < .6){ p.cruza = undefined; p.z = p.paraZ * 16.3; p.cx = undefined; } if (d < .15){ p.v = 0; return Math.hypot(p.ax - p.x, p.az - p.z); }
     dx /= d; dz /= d; // desvia de quem está bem na frente, para a direita
