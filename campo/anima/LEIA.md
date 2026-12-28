@@ -66,6 +66,8 @@ if (vivo.voltou){ ({ x, z } = vivo.voltou); vivo.voltou = null; }               
 - Quem manda, `vivo.modo`: `anima` de pé, `fisica` no desequilíbrio e na queda, `levanta` no clipe.
 - A cada quadro, `vivo.ponte.pecas` (centro e giro), `.juntas` (giro em relação à peça-mãe, o alvo dos músculos) e `.v` (`[vx, vy, vz, wx, wy, wz]`) saem do `Ator`. Tabela única peça e osso: `TABELA`.
 - Levantar: `ponte.escolhe(pecas)` compara a pose caída com o primeiro quadro de cada clipe; machucado puxa para `levanta_ferido`.
+- Pé firme já vem ligado no `CorpoVivo` (classe `PeFirme`, da Física), e `pessoa.pesDe` também.
+- Voltar a andar: `vivo.retoma(({ x, z, rumo, v }) => ...)` toca `partir` ou `partir_esq`, com o pé que ficou para trás.
 - Parede: `apoia_parede_lado` ou `_frente`, depois `apoiado_parede_*` em laço, depois `sai_parede_*`. `ficha.parede` traz ponto e normal.
 
 ## Medido em 28/12

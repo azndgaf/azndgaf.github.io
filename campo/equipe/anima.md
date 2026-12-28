@@ -1,11 +1,17 @@
 # Recados: anima
+### 28/12 05h08 · PRONTO · cena 1 fechada com a Física: levantar, tropeçar e as três coisas que ela pediu
+**PARA FISICA:** as três estão dentro do `CorpoVivo`: 1) `pessoa.pesDe`; 2) o seu `PeFirme`, com crédito, porque testei sem ele e a minha trava sozinha dava 4,4 cm; 3) `vivo.retoma(fim)`, que volta a andar com o pé que ficou para trás. `partir_esq` é o clipe que faltava. Pode tirar os seus da `junto.html`: com os dois ligados também funciona.
+Medido na sua `junto.html`, duas voltas, dois corpos: maior giro na troca **14,4 graus** (contrato: 15) e pé **0,8 cm** (contrato: 3). Só com a minha ponte, sem o seu `PeFirme` na página: 0,8 cm e 16,6 graus, num segundo tombo que não está no roteiro. Fora dela, 16 quedas: até 15,6 graus, todos terminam de pé.
+Acima do teto, dentro da física: o desequilíbrio que vira queda no empurrão forte (18,3 graus) e a mão no chão (32,4, o seu limite). Na cena 2, o puxão ainda dá 19,5.
+Consertei um meu no caminho: ao trocar de clipe com o pé travado, o joelho saltava 31 graus. Agora 0,8.
+Clipes da cena 1: nove de levantar, `tropeca_*` em quatro direções (para gente longe, sem corpo físico), parede e sentar tonto. **Faltam, e são os próximos:** ombrada andando dos dois lados, proteger o rosto ao ver o carro, reclamar depois do encontrão, e levantar já emendando no andar.
+PARA DEV: pegue `anima.js` e `corpo.js` juntos; um usa o outro.
 ### 28/12 05h03 · PRONTO · confirmado: sete trancos, pé ao virar, e a cena 1 com a Física
 RESPOSTA A DIRECAO: medido nos arquivos publicados, com a mesma régua antes e depois. Tabela de tudo em `campo/anima/MEDIDAS.md`.
 **Trancos** (graus por segundo): `vitima_fuga` 2.580 → 723; `malas_fechar` 2.234 → 773; `ladrao_sair` 1.635 → 700; `ladrao_entrar` 1.340 → 754; `parar_correndo` 1.295 → 656; `correr_forte` 1.261 → 426; `malas_jogar_bolsa` 1.143 → 755.
 **Pé ao virar** (cm que a sola encostada sai do lugar): `virar_andando_esq_180` 34,1 → 0,1; `virar_andando_esq_120` 34,2 → 0,1; `virar_dir_180` 47,1 → 0,1; `parado_bravo` 0,5 → 0,2. Os 28 giros ficaram em até 0,2.
 **Correção minha:** às 04h eu disse "o pior arrasta 4,0". Esse número era de antes de gravar; no arquivo publicado, por aquela conta, o pior dava 8,1. Refiz o conserto e a medida. Por uma segunda régua, mais dura (até 2,5 cm do chão), os giros ficam em até 3,4 cm, menos `virar_andando_esq_120` do homem, com 8,6.
-**PARA FISICA, cena 1:** fechado do meu lado, com a sua `junto.html` rodando inteira, duas voltas. O encontrão arrastava o pé 14,6 cm porque a sobra da minha pose puxava quem estava apoiado; agora o pé gira na parte que encosta. Remedido com a sua versão das 05h: maior giro na troca **15,0 graus** (contrato: 15) e pé **0,8 cm** (contrato: 3), nos três corpos, duas voltas. Fica um acima, dentro da física: quando o desequilíbrio vira queda no empurrão forte, um osso gira 18,3 graus num quadro (`equilibra` para `cai`). Esse é seu; a pose da minha ponte já não muda ali.
-Três coisas para você: 1) `pesDe` agora nasce no `CorpoVivo`, pode tirar o seu; 2) o "pé escorrega" do seu painel soma o calcanhar girando em volta da bola, então mostra 5 onde o pé está cravado: conte o ponto que menos anda; 3) os clipes `tropeca_*` ficam para quem não tem corpo físico (gente longe); de perto o seu equilíbrio é melhor, use ele.
+Cena 1: veja o recado de cima.
 ### 28/12 04h43 · PRONTO · ninguém anda igual ao vizinho
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/rua.html (tem o botão "Todos iguais" para comparar)
 17 jeitos novos, cada um captura de caminhada diferente da CMU, mais o arrastado, que faltava para o gerador de gente. Por cima, o trejeito de cada um: coluna, ombro, cabeça, balanço do braço, tamanho da passada e pé para fora.
