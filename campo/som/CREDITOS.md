@@ -6,29 +6,33 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 
 | Arquivo do jogo | Gravação de origem | Autor | Acervo |
 |---|---|---|---|
-| `motor/motor-diesel-alivio-1000.mp3` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
-| `motor/motor-diesel-alivio-1900.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
-| `motor/motor-diesel-alivio-2500.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
-| `motor/motor-diesel-alivio-3100.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
-| `motor/motor-diesel-pe-1000.mp3` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
-| `motor/motor-diesel-pe-1900.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
-| `motor/motor-diesel-pe-2500.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
-| `motor/motor-diesel-pe-3100.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-alivio-850.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/motor-diesel-alivio-1700.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/motor-diesel-alivio-2500.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/motor-diesel-alivio-3100.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/motor-diesel-pe-850.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/motor-diesel-pe-1500.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/motor-diesel-pe-2100.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/motor-diesel-pe-2700.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/motor-diesel-pe-3300.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
 | `motor/motor-eletrico-alivio-1500.mp3` | [Tram Starts and Departs #2](https://bigsoundbank.com/detail-3540.html) (3540); [Tram Passing #2](https://bigsoundbank.com/detail-3541.html) (3541) | Joseph Sardin | BigSoundBank |
 | `motor/motor-eletrico-alivio-3000.mp3` | [Tram Starts and Departs #2](https://bigsoundbank.com/detail-3540.html) (3540); [Tram Passing #2](https://bigsoundbank.com/detail-3541.html) (3541) | Joseph Sardin | BigSoundBank |
 | `motor/motor-eletrico-alivio-6000.mp3` | [Tram Starts and Departs #2](https://bigsoundbank.com/detail-3540.html) (3540); [Tram Passing #2](https://bigsoundbank.com/detail-3541.html) (3541) | Joseph Sardin | BigSoundBank |
 | `motor/motor-eletrico-pe-1500.mp3` | [Tram Starts and Departs #2](https://bigsoundbank.com/detail-3540.html) (3540); [Tram Passing #2](https://bigsoundbank.com/detail-3541.html) (3541) | Joseph Sardin | BigSoundBank |
 | `motor/motor-eletrico-pe-3000.mp3` | [Tram Starts and Departs #2](https://bigsoundbank.com/detail-3540.html) (3540); [Tram Passing #2](https://bigsoundbank.com/detail-3541.html) (3541) | Joseph Sardin | BigSoundBank |
 | `motor/motor-eletrico-pe-6000.mp3` | [Tram Starts and Departs #2](https://bigsoundbank.com/detail-3540.html) (3540); [Tram Passing #2](https://bigsoundbank.com/detail-3541.html) (3541) | Joseph Sardin | BigSoundBank |
-| `motor/motor-gasto-alivio-1080.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
-| `motor/motor-gasto-alivio-1500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
-| `motor/motor-gasto-alivio-2900.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
-| `motor/motor-gasto-pe-1080.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
-| `motor/motor-gasto-pe-1500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
-| `motor/motor-gasto-pe-1900.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
-| `motor/motor-gasto-pe-2700.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
-| `motor/motor-gasto-pe-3500.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
-| `motor/motor-gasto-pe-4400.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-gasto-alivio-1080.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-alivio-1500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-alivio-2400.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-alivio-3600.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-alivio-4800.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-pe-1080.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-pe-1500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-pe-1900.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-pe-2700.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-pe-3500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-pe-4400.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/motor-gasto-pe-5500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
 | `motor/motor-moto160-alivio-1440.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
 | `motor/motor-moto160-alivio-3800.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
 | `motor/motor-moto160-alivio-4800.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
@@ -79,11 +83,17 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `motor/motor-seis-pe-3100.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
 | `motor/motor-seis-pe-3900.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
 | `motor/motor-seis-pe-4600.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
-| `motor/motor-turbo-alivio-1200.mp3` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
-| `motor/motor-turbo-pe-1200.mp3` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
-| `motor/motor-turbo-pe-2650.mp3` | [Car on a Road (Peugeot 107)](https://bigsoundbank.com/detail-1286.html) (1286) | Joseph Sardin | BigSoundBank |
-| `motor/motor-turbo-pe-4000.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
-| `motor/motor-turbo-pe-5200.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-alivio-900.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-alivio-1900.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-alivio-2700.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-alivio-3600.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-alivio-5000.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-pe-900.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-pe-2400.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-pe-3300.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-pe-4200.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-pe-5200.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/motor-turbo-pe-6000.mp3` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
 | `arma/pistola-tiro-1.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_39); [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, behind shooter, stere](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_38) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
 | `arma/pistola-tiro-2.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_39); [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, behind shooter, stere](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_38) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
 | `arma/pistola-tiro-3.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_39); [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, behind shooter, stere](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_38) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
@@ -333,19 +343,15 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `luta/tapa-5.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
 | `luta/tapa-6.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
 | `passo/passo-brita-1.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-2.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
-| `passo/passo-brita-3.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-brita-2.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-3.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
 | `passo/passo-brita-4.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-5.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
-| `passo/passo-brita-6.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
-| `passo/passo-brita-7.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
-| `passo/passo-brita-8.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
+| `passo/passo-brita-5.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-6.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-7.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-8.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
 | `passo/passo-brita-9.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
 | `passo/passo-brita-10.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-11.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-12.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
-| `passo/passo-brita-13.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
-| `passo/passo-brita-14.flac` | [Footsteps in Gravel](https://freesound.org/s/273354/) (273354) | petebuchwald | Freesound |
 | `passo/passo-calcada-1.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
 | `passo/passo-calcada-2.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
 | `passo/passo-calcada-3.flac` | [Walking on pavement.wav](https://freesound.org/s/244310/) (244310) | JohnsonBrandEditing | Freesound |
@@ -382,40 +388,38 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `passo/passo-concreto-salto-8.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
 | `passo/passo-concreto-sapato-1.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
 | `passo/passo-concreto-sapato-2.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-3.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
-| `passo/passo-concreto-sapato-4.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-3.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-4.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
 | `passo/passo-concreto-sapato-5.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
-| `passo/passo-concreto-sapato-6.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-sapato-6.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
 | `passo/passo-concreto-sapato-7.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-8.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
-| `passo/passo-concreto-sapato-9.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-8.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-9.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
 | `passo/passo-concreto-sapato-10.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
 | `passo/passo-concreto-sapato-11.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
 | `passo/passo-concreto-sapato-12.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-13.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
-| `passo/passo-concreto-sapato-14.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-15.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
-| `passo/passo-concreto-sapato-16.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-17.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
-| `passo/passo-concreto-sapato-18.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
-| `passo/passo-concreto-tenis-1.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-2.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-3.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-4.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-5.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-6.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-7.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-8.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-9.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-10.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-11.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-12.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-13.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-14.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-15.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-16.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-17.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
-| `passo/passo-concreto-tenis-18.flac` | [concrete_11a_sneakers_walk.wav](https://freesound.org/s/272259/) (272259) | sturmankin | Freesound |
+| `passo/passo-concreto-sapato-13.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-14.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-sapato-15.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-16.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-sapato-17.flac` | [footsteps concrete](https://freesound.org/s/205748/) (205748) | Yuval | Freesound |
+| `passo/passo-concreto-sapato-18.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-1.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-2.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-3.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-4.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-5.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-6.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-7.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-8.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-9.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-10.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-11.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-12.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-13.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-14.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-15.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-16.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
 | `passo/passo-escada-1.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
 | `passo/passo-escada-2.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
 | `passo/passo-escada-3.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
@@ -548,3 +552,7 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `interface/ui-transicao.flac` | [Metal barrier: Closure #1](https://bigsoundbank.com/detail-2358.html) (2358) | Joseph Sardin | BigSoundBank |
 | `interface/ui-volta.flac` | [Handbrake #4](https://bigsoundbank.com/detail-3510.html) (3510) | Joseph Sardin | BigSoundBank |
 | `motor/banco-popular.flac` | [auto3.wav](https://freesound.org/s/141267/) (141267); [auto2.wav](https://freesound.org/s/141268/) (141268); [auto1.wav](https://freesound.org/s/141269/) (141269); [auto5.wav](https://freesound.org/s/141459/) (141459); [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187) | escortmarius; Joseph Sardin | Freesound, BigSoundBank |
+| `motor/banco-turbo.flac` | [Car Engine Contact Recording-Mini Cooper S 2019.wav](https://freesound.org/s/669618/) (669618); [Elantra Engine Idle and Rev](https://freesound.org/s/865228/) (865228) | TheLittleCrow; microman502 | Freesound |
+| `motor/banco-diesel.flac` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147); [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967); [4WD Engine & Rev.wav](https://freesound.org/s/379914/) (379914) | Joseph Sardin; Alex_hears_things | BigSoundBank, Freesound |
+| `motor/banco-gasto.flac` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675); [Car Starting and Accelerating](https://freesound.org/s/433584/) (433584); [Car Engine Revving.WAV](https://freesound.org/s/558844/) (558844) | Joseph Sardin; jackthemurray; DigPro120 | BigSoundBank, Freesound |
+| `motor/banco-scooter.flac` | [Vespa Driving](https://freesound.org/s/448130/) (448130) | derjuli | Freesound |
