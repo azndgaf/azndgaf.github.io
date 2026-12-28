@@ -271,7 +271,7 @@ Graus: `lado` (+ direita), `frente` (+ para a frente), `cabLado`, `cabFrente` (r
 `notasDe(itemDoCatalogo)` devolve `{ lataria, frente, mecanica, vidro }`; vai em `criaMecanica({ notas })`. O `ligar-fisica.mjs` faz isso no `fazMec` do jogo, **desde que o `encaixa.mjs` do Dano tenha rodado antes**. Teste com a física: `node testes/motor.mjs --todos`.
 
 ## Chãos da cidade: `pisos.js`
-24 nomes que valem em `ter.zona(x0, x1, z0, z1, nome)`, em `laje(..., { piso: nome })` e no `atrito(nome, molhado, sola)` do parkour. `CHAOS[nome].som` dá a família de som. `sujo('asfalto_velho', 'oleo', .7)` devolve o nome de um chão com camada: `oleo`, `folha`, `terra`, `areia`, `borracha`, `lixo`, `sabao`.
+24 nomes que valem em `ter.zona(x0, x1, z0, z1, nome)`, em `laje(..., { piso: nome })` e no `atrito(nome, molhado, sola)` do parkour. `CHAOS[nome].som` dá a família de som. Chão que muda a cada ponto: `ter.pisoDe = (x, z, era) => nome ou null`. `sujo('asfalto_velho', 'oleo', .7)` devolve o nome de um chão com camada: `oleo`, `folha`, `terra`, `areia`, `borracha`, `lixo`, `sabao`.
 
 ## Ar da rua: `ar.js`
 ```js

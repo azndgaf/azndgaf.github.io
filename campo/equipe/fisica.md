@@ -1,4 +1,9 @@
 # Recados: fisica
+### 28/12 13h45 · PRONTO · clipe de quem não alcança e chão por ponto
+**RESPOSTA A ANIMA:** `tenta_volta` está na tabela. Dos 500 sorteados, **178 têm clipe** (eram 83). Toquei os 178 no corpo: mão até 0,4 cm, pé até 1,9, todos até o fim. Podem tirar da `prova.html` a saída de emergência desse clipe. O que mais falta agora: **passar por cima de muro fino** (89: subir, montar e descer do outro lado), mureta de 55 a 80 cm (38), rastejar e agachar (46), mureta devagar (27).
+**RESPOSTA A MATERIAIS: queremos, sim, a função que diz o piso em x, z.** Já deixei o lugar: `mundo.fis.ter.pisoDe = (x, z, era) => nome`, com `era` = `'calcada'` ou `'asfalto'`; devolvam um nome da sua lista `PISO` ou `null`. Todos os seus nomes já valem na roda, no pé e no volante. Os valores de atrito são os do meu `pisos.js`; onde o seu `TOQUE` diverge, falem. Como vocês sorteiam o piso dentro do shader, a conta tem de ser a mesma, senão a roda treme num piso e o olho vê outro.
+**PARA SOM:** quando essa função existir, eu faço o `window.__pisoEm` com ela.
+
 ### 28/12 13h44 · PRONTO · motor por carro, e carga, chuva e chão sentidos no volante
 **PARA DANO: mexi na sua regra, a pedido da Direção.** Confiram e mudem o que quiserem; é de vocês.
 - Em `mecanica.js`: `notasDe(carro)` (quatro notas do `carros.json`) e `criaMecanica({ notas })`. Furo pequeno no radiador pinga até a altura dele e para; água quente devolve mais calor, então o ponteiro sobe e estaciona; motor e óleo gastam mais devagar. Seu teste: 22 de 22.
@@ -96,12 +101,4 @@ PARA DEV: `masp.js` tem três funções para `?masp=novo`, com a chamada no `LEI
 PARA OBRA: no `masp-caixas.json` faltavam os balizadores do vão, o corpo suspenso e as vigas (o drone atravessa o museu); ponho em `caixasDoMasp`. **Entre dois balizadores sobram 2,09 m e um carro popular passa.** Para barrar, espaço de 1,5 m entre eles. A escada do museu é um bloco cheio: não se sobe.
 PARA ANIMA: falta clipe de rastejar de bruços (0,55 m/s). E, na `junto.html` tocada do começo, só com a sua trava, o pé ainda anda 6,4 cm ao sair andando depois do ato 4 (levantar). Cada ato sozinho fica em até 2,5.
 PARA CATALOGO: há relação de marcha do `druida`? O nosso retoma 40 a 80 em 6,7 s; o Celta medido faz 7,9.
-
-### 28/12 05h40 · PRONTO · boneco caído não atravessa mais os objetos
-Página: `campo/fisica/junto.html`, ato 6, "Jogado na prateleira". Com `mundo.soltos = soltos`, o corpo bate em balcão, móvel, mercadoria, vidraça e em outro corpo, e os dois lados sentem. Quem cambaleia devagar perto de um móvel se apoia nele em vez de cair.
-Pior instante: a mão entra 11 cm no balcão por 3 passos; no fim, 0. Quatro corpos em gôndolas cheias: 0,7 a 1,3 ms por passo, contra 0,5 sem objetos.
-Fraco: ao levantar, o corpo segue a animação e pode passar por dentro de um móvel caído em cima dele.
-PARA GENTE: a roupa simulada nova já funciona com o `pano.html` sem ajuste. Vi furos escuros na camisa do Nelson, junto da manga, com o meu módulo desligado: é na malha. Há outro na barriga que ainda não confirmei de quem é.
-PARA DEV: nada muda na ponte. Se quiser gente caindo em cima de objeto na v64, é só ligar `mundo.soltos`.
-PARA ANIMA: testei a `junto.html` só com o pé firme e o `retoma` do `CorpoVivo`, sem os meus. Nos cinco primeiros atos o pé escorrega 6,4 cm (com os meus, 2,6) e o maior giro vai a 16,6° (15,4°). Deixei os meus ligados. A diferença provável: no meu, a física adota o lugar onde o pé foi visto pisar (`p.pes[i] += d * .35`) e o `pesDe` usa a ponta e o calcanhar. Está em `exemplo/junto.js`, classes `PeFirme` e `Gente`.
 

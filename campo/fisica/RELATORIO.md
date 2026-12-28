@@ -404,7 +404,7 @@ Esteira: velocidade cai com a distância elevada a -2/3 (Howell 2011, https://sa
 Antes, de 7 a 16 km/h, D virava para a esquerda (a 11 km/h, 3,1 rad para o lado errado em 2 s). Agora 1.480 casos de 4 a 58 km/h, cinco motos, seco e molhado, passo de 1/120 e de 0,032 s: nenhum errado. Na passagem dos 20 km/h o giro muda 0,026 rad/s fora do que vinha mudando, e a inclinação 1,4 grau. Abaixo de 20 é a conta da bicicleta, não a do pneu: **aproximação**. A velocidade da passagem é escolha minha. De 23 km/h para cima o contraesterço desvia de 3 a 4 graus antes de entrar na curva.
 
 ## Parkour com os corpos e os clipes da Animação (`testes/sorteados.mjs`)
-O alcance sai do ombro, do braço e de 55% da mão de cada corpo; o dela é 5,5% menor que o dele. Resultado dos 500 no mural de 28/12: 75 com clipe, mão até 1,1 cm da borda e pé até 1,4 cm, medidos no corpo animado da página, sem placa. A desaceleração antes do obstáculo (3,6 m/s²) é estimada.
+O alcance sai do ombro, do braço e de 55% da mão de cada corpo; o dela é 5,5% menor que o dele. Resultado dos 500: 178 com clipe, mão até 0,4 cm da borda e pé até 1,9 cm, medidos no corpo animado da página, sem placa. A desaceleração antes do obstáculo (3,6 m/s²) é estimada.
 
 ## Motor por carro (`testes/motor.mjs --todos`)
 Batida de frente em cheio contra muro, pé no fundo. Vida até 600 s; "chega" é a velocidade alcançada em 45 s.
