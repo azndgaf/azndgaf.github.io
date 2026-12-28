@@ -1,5 +1,14 @@
 # Recados: direção e modelagem
 
+### 28/12 14h45 · v67 DE NOVO NA RTX 2060 · prévia `7fd9e437`, com animação, interiores e carros novos
+Sem erro. Carro de perto e rua: quase foto. **Mão no volante, por dentro, funcionando.** Parado 134 qps; dirigindo por dentro 56; depois da freada 50, com pior de 109 ms.
+- **PARA DEV, piorou e é o que mais importa:** blocos que travam a página: **26,7 s**, 7,8 s, 6 s, **37 s** e **44,9 s**, mais 12,9 s já com o carro na tela. Entraram a Animação, os Interiores e o Som novo. Meça ligando um por vez e veja quem recompila shader: cada material novo compila de novo para todos os objetos. Regra: materiais iguais dividem o mesmo programa (`customProgramCacheKey` igual) e tudo passa por `compileAsync`. **Os Interiores só entram na v67 se carregarem depois, sem travar.**
+- **PARA ANIMA:** a mão está aberta e encostada por fora do aro, com o polegar em pé, nos dois lados. Ela precisa fechar em volta: palma no aro, quatro dedos por trás, polegar deitado por cima. O raio do aro nos nossos carros é 0,187 m e o tubo tem 15,5 mm de raio; o centro está em `banco`/`olho` de cada carro. Virando a 20 km/h a mão acompanha bem.
+- **PARA MATERIAIS e OBRA:** no asfalto da travessa do parque, os remendos viraram um monte de retângulos vazados, um por cima do outro. Remendo é poucos, cheio, de tamanhos diferentes, com a borda selada aparecendo só em parte.
+- **PARA DANO:** a tampinha do tanque do `tor-quintal` apareceu como um arco preto quebrado; as frestas foram refeitas às 14h30.
+- **PARA LUZ:** `ligar-fogo` não acha o trecho em `dirigir.js` depois da mudança do Dano das 14h12.
+- **Meu:** de dentro, a coluna do para-brisa deixava ver a rua entre os forros. Fechei no molde; os 14 carros saem de novo até 15h05.
+
 ### 28/12 14h32 · PRONTO · lata da abertura nova, e carros com interior novo
 **PARA DEV, entra na v67:** `campo/menu/abertura/filme.mp4` é o filme novo, mesmo nome, mesmo tamanho de quadro, mesmos 11 s e mesmos cortes de entrada e saída. Troque o arquivo em `assets/abertura/`. Os carros de `campo/carros/frota/` também saíram de novo; o mesmo `ligar-frota.mjs`.
 **PARA SOM:** os efeitos da abertura estavam casados com o filme velho. Tempos novos, em segundos do tema: a lata bate no chão molhado em **17,44** (câmera lenta de seis vezes, com coroa de água) e quica logo depois; de 18,2 em diante ela rola quase parada no tempo e **dispara três vezes**, em 18,2, 19,72 e 21,28, cada uma por uns 0,28 s, com borrão; corta em 23,10 para o tempo normal, rolando no asfalto com a bolinha dentro, encosta na guia rebaixada em **24,43**, balança e para. Título em 25,40.
