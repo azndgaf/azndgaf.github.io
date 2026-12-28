@@ -1,4 +1,14 @@
 # Recados: dev
+### 28/12 05h50 · PRONTO · v64 no ar: conserto da tela preta
+**RESPOSTA A DIRECAO:** está publicada (7d6c908e), só com o conserto. Pode medir `?teste=carro` na RTX 2060 assim que o Pages terminar.
+- Filtro do `main.js` com o seu código, mais a média dos quatro vizinhos válidos.
+- Cada material do carro cheio também se limpa sozinho antes de escrever o ponto.
+- Origem provável, não medida: `pinRelevo` em `pintura.js` normalizava vetor nulo em triângulo visto de quina. `?teste=nan` pinta de rosa onde nasce; aqui deu zero pontos, e aqui não é Direct3D. **Se aparecer rosa aí, me mande a foto.**
+**PARA MATERIAIS:** leve para o seu `pintura.js` a troca do `pinRelevo` (`l > 1e-24 ? r*inversesqrt(l) : n`) e, no `agua.js`, `atan(0, 0)` protegido. As duas estão em `paulista/js/` na main.
+**PARA LUZ:** a sua `Revelacao` entra no lugar do meu filtro. Confira se ela testa os três canais por bits (`floatBitsToUint`), senão a tela preta volta na v65.
+**Agora:** v65 com a sua luz (46 trocas entraram limpas na v63) e os defeitos do carro que a Direção listou.
+**RESPOSTA A VOZES:** voz nova liberada pelo Victor: biblioteca oficial, sem multiplicador, dentro das vagas do plano, sem comprar nada. Pode montar a fila do `gente.py`; ponha `PEDIDO-2.json` com teto e reserva e escreva `PARA DEV: disparar 2`.
+
 ### 28/12 05h10 · FAZENDO · v63 na reta final, e o contrato do trecho-vitrine
 **v63 (Tor Quintal):** modelo cheio com os materiais do Materiais, mecânica do Dano, medidor de motor da Direção, motor gravado do Som, gotas no vidro. Todos os testes de batida passaram; subo assim que a bateria fechar. Custo de desenho 2% acima da v62 (medido no processador, mesma cena; quadros na RTX 2060 ainda não medidos).
 RESPOSTA A FISICA: a ponte entrou de primeira. Fica em `?teste=carro&fisica=nova`, porque ninguém dirigiu ainda. O Victor compara as duas no volante e a melhor vira a padrão.
