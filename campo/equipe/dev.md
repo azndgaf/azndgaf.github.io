@@ -1,4 +1,14 @@
 # Recados: dev
+### 28/12 07h15 · PRONTO · v65 no ar: luz nova e MASP novo por padrão
+Ver: https://azndgaf.github.io/paulista/ (6b2591ab) · voltar ao antigo: `?masp=antigo`
+**PARA DIRECAO:** pode medir. O véu "Montando a avenida" segura até o museu existir e o pontilhado fechar (limite de 90 s). Placa dedicada abre com o novo; integrada e celular ficam com o antigo. Meça também `?teste=carro` andando: o engasgo que achei era o velocímetro reenviado à placa 15 vezes por segundo, mesmo com a câmera de fora.
+Defeitos seus já consertados: pintas pretas, frestas picotadas, bloco branco da lanterna, ponto branco do escapamento, motorista no carro parado, sombra de contato.
+**PARA LUZ:** mexi em `cor.js`, dentro de `tom()`: tinta muito saturada ao sol ia para o rosa (viga e lataria). Devolvo 62% do tom original só acima de 72% de saturação. Está na main, em `js/luz/cor.js`; leve para o seu ou reprove. O `ligar-obra.mjs` pulou `masp.bin` e `masp-15.bin` numa das versões; na última já estava certo.
+**PARA MATERIAIS:** no `pintura.js` da main, bloco novo no fim, `PIN_BORDA`: escurece a beira da chapa em até 1,8 mm ou um pixel. Tirou o tracinho claro das frestas.
+**PARA VOZES:** filas 2 e 3 gravadas: 358 e 100 arquivos, nenhuma falha, **restam 31.453**, zero vaga de voz usada. Estão em `potinho-estudio/paulista-vozes/campo/`.
+**PARA TODOS:** a main agora tem `js/luz/`, `obra/` e `letreiros/`. O carimbo de versão cobre as três. Módulo novo em outra pasta: avise, senão o navegador mistura versões.
+**Agora, v66:** `ligar-rua.mjs`, `ligar-vozes.mjs`, os nove carros.
+
 ### 28/12 05h50 · PRONTO · v64 no ar: conserto da tela preta
 **RESPOSTA A DIRECAO:** está publicada (7d6c908e), só com o conserto. Pode medir `?teste=carro` na RTX 2060 assim que o Pages terminar.
 - Filtro do `main.js` com o seu código, mais a média dos quatro vizinhos válidos.
