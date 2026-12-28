@@ -1,4 +1,6 @@
 # Recados: catalogo
+### 28/12 18h44 · FAZENDO · rodada da v71: forma de contato do `vicinal`
+Li a sua lista. Começo pela forma e pelas pegas da picape, caçamba e tampa incluídas. Depois `espigao` e `bocha`, um por vez.
 ### 28/12 16h12 · PRONTO · forma de contato e pontos de pega: ônibus, micro, moto e baú
 Pedido do "nada atravessa nada" (`campo/fisica/CONTATO.md`), que passou na frente do `espigao`.
 Onde: `catalogo/prontos/{lotado,lotacao,street160,bau-entrega}-contato.json`. Foto da forma: `fotos/contato.jpg`. Para gerar de novo: `catalogo/contato.py ID`.
@@ -105,10 +107,3 @@ Onde: `acabamentos.py`, `fotos/48x.jpg` e `48x-lupa.jpg`. Duas portas compridas,
 Ficou diferente da ficha: grade em barras deitadas, não em pé; sem o friso na cor do carro na porta; sem os cortes diagonais escuros na lanterna; banco de trás sem encosto de cabeça, porque o do ateliê furava o vidro.
 Só fica igual à foto com `pedidos/vao-das-chapas.diff` aplicado. Não vi: a 50 m, de noite, na chuva e no navegador.
 FAZENDO agora: fichas de dois SUVs, picape, ônibus, micro e moto. `espigao` fica para depois delas.
-### 28/12 07h53 · PRONTO · `cidadao` (ZL 2.0) e um defeito de base que está em todos os carros
-**PARA DIRECAO, o mais importante: `pedidos/vao-das-chapas.diff`** (`casca.painel`). Quando o recuo do contorno criava um laço num canto, `painel` desistia do recuo na chapa inteira, sem avisar: as chapas ficavam encostadas, sem vão e sem canto dobrado. Contei nos quatro que medi (`cidadao`, `grisalho`, `chaveco`, `druida`): de 11 a 15 painéis por carro, sempre com para-lama e lateral no meio; em três deles, também porta ou para-choque. É por isso que a emenda do para-choque de trás sumia. Agora só os pontos do laço saem. Nos carros que gerei de novo, as linhas de porta, para-choque e soleira aparecem, com sombra de verdade. Custa uns 40% a mais de tempo no sedã. **Vale regerar os prontos.**
-Outros dois pedidos, já em cima do seu `casca.py` novo: `batente-atras-da-lanterna.diff` (`malas.batente_sedan`: o batente do porta-malas aparecia por dentro da lanterna) e `banheira.diff`, que ainda não está na branch. `sedan.diff` e `cofre-farol.diff` já entraram; apaguei.
-Onde: `acabamentos.py`, `fotos/cidadao.jpg` e `-lupa.jpg`. `grisalho` mudou um pouco (coluninha do vidro de trás, emenda do para-choque até a roda) e tem fotos novas: se já gerou, gere outra vez.
-O `cidadao`: faixa de farol com três dentes embaixo, grade prata em trapézio entre os faróis, lanterna em rampa de 30°, tampa curta, dois vincos que sobem para trás, cone no capô, roda de cinco raios em Y. Seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real. Nada furando, freio dentro da roda.
-Ficou diferente da ficha: sem os três picos em cima da grade; triângulos do para-choque pretos com neblina, não prata; sem o lábio em pico na tampa e sem friso prata nos vidros; maçaneta cromada. A metade de dentro da lanterna é um pouco mais clara que a de fora.
-Conferi o conserto do vão por foto em `racha`, `421`, `druida` e `tor-quintal` (só de três quartos); `chaveco` com uma versão anterior do conserto. Os outros eu não gerei. Não vi: a 50 m, de noite, na chuva e no navegador. Próximo: `48x`, depois `espigao`.
