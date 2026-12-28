@@ -21,6 +21,13 @@ Denúncia, polícia, trânsito, gente, armas e roubo de carro, em módulos ES pu
 | `porte.js` | armas no corpo, munição, bolsas, a roda (`roda()` e `escolhe()`) |
 | `loja.js` | horário, estoque, fila, sacola, caixa, provador, furto e abordagem |
 | `invasao.js` | casa alheia: quem está, tranca, barulho, reação, vizinho, alarme, o que levar |
+| `balcao.js` | comprar no balcão: fila, balança, troco com peças contadas, Pix, cartão, freguês conhecido |
+| `escuta.js` | diz ao `som.js` onde está cada motor, passo, buzina e sirene |
+| `tela/roda.js` | a roda de armas; `tela/roda.html` abre sozinha |
+| `tela/compra.js` | a tela do balcão; `tela/padaria.html` abre sozinha |
+| `tela/avenida.html` | ouvir a avenida, vista de cima |
+| `tela/icones.js` | 21 silhuetas nossas, para qualquer tela |
+| `falas-balcao.json` | 120 falas de atendente, segurança e morador |
 | `chamados.js` | liga loja e casa à denúncia e à polícia |
 | `verifica.js`, `painel/` | fiscal de defeitos e painel |
 | `falas-policia.json` | 117 falas para gravar (polícia, 190, trânsito, carro tomado) |

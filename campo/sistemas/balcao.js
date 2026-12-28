@@ -3,7 +3,7 @@
 import { criaSorte, lim } from './base.js';
 import { reais } from './dinheiro.js';
 
-export const PECAS = [200, 100, 50, 20, 10, 5, 2, 1, .5, .25, .1, .05], PESO = { pao_frances_kg: 50, sonho_kg: 90, pao_italiano_kg: 420 };      // gramas de uma unidade
+export const PECAS = [200, 100, 50, 20, 10, 5, 2, 1, .5, .25, .1, .05], PESO = { pao_frances_kg: 50, pao_integral_kg: 50, sonho_kg: 90, pao_italiano_kg: 420, brioche_kg: 100 };      // gramas de uma unidade
 const C = (v) => Math.round(v * 100), PC = PECAS.map(C);
 // junta o valor com as peças que existem. tem: Map de centavos para quantidade, ou null (sem limite). Devolve { centavos: n } ou null
 export function junta(valor, tem = null){ const v = C(valor), usa = {}; let voltas = 0; const vai = (i, falta) => { if (!falta) return true; if (i >= PC.length || ++voltas > 4000) return false; const p = PC[i], max = Math.min(Math.floor(falta / p), tem ? tem.get(p) || 0 : 99); for (let n = max; n >= 0; n--){ if (n) usa[p] = n; else delete usa[p]; if (vai(i + 1, falta - n * p)) return true; } return false; }; return vai(0, v) ? { ...usa } : null; }
@@ -25,7 +25,8 @@ export function criaBalcao({ loja, conta, falas, quem = 'eu', semente = 1, atend
   const fecha = (como) => { F.visitas++; const k = JSON.stringify(pedido); F.iguais = k === JSON.stringify(F.pedido) ? F.iguais + 1 : 1; F.pedido = pedido.map((q) => ({ ...q })); resultado = { ok: true, como, pago, troco: troco ? somaDe(troco) : 0, itens: pedido }; poe('sacola', { itens: pedido, arte: 'saco-pao' }); anima('entrega_sacola'); anima('pega_sacola', quem); som('papel'); diz('tchau'); vai('fim'); };
   const B = {
     jeito, carteira, freguesia: F, get fase(){ return fase; }, get frente(){ return frente; }, get total(){ return total(); }, get aPagar(){ return comMoeda(total()); }, get naMao(){ return mao; }, get entregue(){ return somaDe(mao); }, get troco(){ return troco; }, get engano(){ return engano; }, get resultado(){ return resultado; }, get linhas(){ return loja.sacola(quem).itens.map((i) => typeof i === 'string' ? { id: i, nome: loja.etiqueta(i).nome, preco: loja.etiqueta(i).preco } : { ...i, nome: loja.etiqueta(i.id).nome }); }, le: () => ev.splice(0),
-    comeca(){ if (!loja.aberta()){ diz('fechando'); resultado = { ok: false, motivo: 'fechada' }; vai('fim'); return B; } if (frente > 0) vai('fila', r.entre(5, 11)); else sauda(); return B; },
+    // noCaixa: a pessoa já pegou as coisas na loja e só vai pagar. Volta de lá com `resultado`
+    comeca({ noCaixa = false } = {}){ if (noCaixa && loja.aberta() && loja.sacola(quem).itens.length){ frente = 0; for (const i of loja.sacola(quem).itens){ const id = typeof i === 'string' ? i : i.id, j = pedido.find((x) => x.id === id); if (j) j.n += i.n || 1; else pedido.push({ id, n: i.n || 1 }); } diz('caixa_total'); som('caixa_tecla'); vai('caixa'); return B; } if (!loja.aberta()){ diz('fechando'); resultado = { ok: false, motivo: 'fechada' }; vai('fim'); return B; } if (frente > 0) vai('fila', r.entre(5, 11)); else sauda(); return B; },
     // a lista de coisas: só o que tem no balcão. Quente se saiu do forno há menos de uma hora
     cardapio: () => loja.itens.map((i) => { const e = loja.etiqueta(i), kg = /_kg$/.test(i); return { id: i, nome: e.nome, preco: e.preco, porQuilo: kg, tem: e.tem, quente: /^pao/.test(i) && loja.quente }; }),
     opcoes(){ const o = (id, nome, ok = true, nota = '') => ({ id, nome, ok, nota }), p = (m) => { const q = conta.pode(m === 'vivo' ? comMoeda(total()) : total(), m, hora); return [q === 'ok', { sem_saldo: 'Sem saldo', sem_limite: 'Sem limite', limite_noturno: 'Passa do limite da noite', nome_sujo: 'Cartão bloqueado', falta_dinheiro: 'Falta dinheiro' }[q] || (q === 'ok' ? '' : 'Não dá agora')]; };

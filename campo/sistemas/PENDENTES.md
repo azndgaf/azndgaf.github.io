@@ -16,7 +16,7 @@ Conferido em 28/12/2026 contra o `paulista/ROTEIRO.md` da main (v61, com o que o
 1. **A voz tem prazo: 4/1/2027 às 16h40 de Brasília** (19h40 UTC). O crédito do ElevenLabs acaba e não renova; o último saldo lido pelo DEV foi 45.757. As 760 falas por jeito já estão gravadas e no ar na v62. Faltam as 117 da polícia (`campo/sistemas/falas-policia.json`, que o VOZES já recebeu) e a variedade de rua. Quem grava agora é o VOZES.
 2. **A polícia já funciona, mas ainda não dá para ver.** A DIREÇÃO faz a viatura depois do primeiro sedã aprovado. Farda, colete e sirene ainda não têm dono: pedi para GENTE e SOM.
 3. **`cars.js` e `life.js` só andam em linha reta.** Viatura que faz curva e carro que entra na transversal dependem de o DEV aceitar posição livre por carro. O `c.fis` do carro do jogador já faz isso, então o caminho existe.
-4. **Dinheiro, porta-malas, loja e casa têm regra, mas ainda não têm tela.** Os módulos estão testados fora do jogo. Falta o DEV ligar, a DIREÇÃO desenhar a roda e os INTERIORES entregarem a primeira loja e o primeiro apartamento.
+4. **A roda de armas e o caixa da padaria já têm tela**, em `campo/sistemas/tela/`. Falta o DEV ligar a roda, e os INTERIORES aplicarem a emenda do caixa. Casa alheia tem regra e ainda não tem cena.
 
 ## A ordem
 

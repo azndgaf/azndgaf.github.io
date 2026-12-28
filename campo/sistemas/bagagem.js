@@ -29,6 +29,7 @@ function noChao(comp, larg, min){ let melhor = 0; const atraves = (w) => Math.fl
   for (let c = 0; c <= nC; c++){ const t = Math.floor((comp - c * BOLSA.a) / BOLSA.b + 1e-9); if (c + t <= 0) continue; const base = c * comprido(min) + t * atraves(min); if (c) melhor = Math.max(melhor, base - comprido(min) + comprido(larg)); if (t) melhor = Math.max(melhor, base - atraves(min) + atraves(larg)); } return melhor; }
 // banco: traseiro deitado; som e gas: litros comidos por caixa de som ou cilindro
 export function capacidade(v, { banco = false, som = 0, gas = 0, armas = 0 } = {}){
+  // o encaixe manda: a posição junto da porta é a única que usa a largura toda
   if (!v || v.acesso === 'nenhum') return { bolsas: 0, arma: 0, longas: 0 };
   const deita = banco && v.banco, area = Math.max(.01, (v.larg + v.larg_min) / 2 * v.alt), comp = Math.max(0, v.comp + (deita ? .78 : 0) - (som + gas) / 1000 / area), corr = v.corredor ? CORREDOR : 0;
   const passa = v.boca ? Math.min(v.boca.larg, v.acesso === 'cacamba' ? 9 : v.boca.topo - v.boca.soleira) >= BOLSA.c : true, alto = Math.floor((v.alt - (armas ? CAMADA_ARMA : 0)) / BOLSA.c + 1e-9), bolsas = passa ? noChao(comp, v.larg - corr, v.larg_min - corr) * Math.min(PILHA, v.acesso === 'cacamba' ? 1 : alto) : 0;
@@ -50,6 +51,7 @@ export function criaPortaMalas({ modelo, malas, dono = 'proprio', som = 0, gas =
     vao: v, armas, bolsas, roupas, municao, get dono(){ return dono; }, set dono(d){ dono = d; }, get coletes(){ return coletes; }, get banco(){ return banco; }, get tampa(){ return tampa; }, get aberta(){ return aberta(); }, get cap(){ return cap(); }, get vazio(){ return !armas.length && !bolsas.length && !roupas.length && !coletes && !Object.values(municao).some(Boolean); }, get tapaRetrovisor(){ return tampa > .3 && v.acesso === 'tras'; },
     cabeArma(id){ const p = PORTE[id]; if (!p || !p.comp) return { ok: false, motivo: 'nao_guarda' }; if (v.acesso === 'nenhum') return { ok: false, motivo: 'sem_porta_malas' }; const c = cap(armas.length + 1);
       if (p.classe === 'longa'){ if (p.comp > c.arma + 1e-9){ const d = capacidade(v, { banco: true, som, gas, armas: 1 }); return { ok: false, motivo: !banco && v.banco && p.comp <= d.arma ? 'deite_o_banco' : 'comprida' }; } if (armas.filter((a) => PORTE[a.id].classe === 'longa').length >= c.longas) return { ok: false, motivo: 'cheio' }; } else if (armas.length >= 16) return { ok: false, motivo: 'cheio' };
+      if (p.classe === 'longa' && !banco && v.encaixe_arma_max){ const vagas = [...v.encaixe_arma_max].sort((x, y) => y - x), l = [...armas.filter((a) => PORTE[a.id].classe === 'longa').map((a) => PORTE[a.id].comp), p.comp].sort((x, y) => y - x); if (l.some((q, i) => !(vagas[i] >= q - 1e-9))) return { ok: false, motivo: 'cheio' }; }      // entre as caixas de roda só entra arma mais curta
       return c.bolsas < bolsas.length ? { ok: false, motivo: 'bolsas_no_caminho' } : { ok: true }; },
     cabeBolsa: () => bolsas.length < cap().bolsas,
     poeArma(a){ if (!aberta()) return { ok: false, motivo: 'fechado' }; const q = M.cabeArma(a.id); if (q.ok) armas.push(a); return q; },

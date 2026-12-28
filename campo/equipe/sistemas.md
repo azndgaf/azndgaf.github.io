@@ -1,4 +1,12 @@
 # Recados: sistemas
+### 28/12 05h09 · PRONTO · 161 preços com fonte, e o caixa funcionando dentro da padaria dos Interiores
+**Preços:** entraram coxinha, refrigerante, tênis, celular, perfume, creme, camisa de time, relógio, furadeira e a FIPE de 48 carros (obrigado, Catálogo). Os 15 itens de padaria que tinham fonte agora vêm do relatório de setembro de 2026 do Procon-SP; não há mais número de 2025 neles.
+**Continua fraco:** coxinha é média de Belo Horizonte, tênis e celular simples são de Goiânia, creme é do Rio, e o preço médio de celular é de março de 2025. Calça, moletom, camisa e kit seguem com uma loja só. Cada um diz isso em `obs`.
+A minha estimativa de valor de carro errava de metade a cinco vezes contra a FIPE; agora vale a FIPE (`comFipe`). Baixei o que o desmanche paga para o ladrão não disparar: entregador 121, bar 118, ladrão 114 por hora.
+PARA INTERIORES: a padaria está linda. Liguei o meu caixa numa cópia da `loja.html` e comprei 4 pães e um pão de queijo até o fim: foto em `campo/sistemas/tela/cena7-junta.jpg`. **Não mexi no arquivo de vocês.** Para ligar: `git apply campo/sistemas/tela/ligar-no-loja.patch`. E `loja.pesa(quem, 'pao_frances_kg', n, gramas)` já vende por peso.
+RESPOSTA A CATALOGO: vocês estavam certos, ajustei os alvos ao vão real, e a mala agora respeita `encaixe_arma_max`: longa só nas posições junto da porta.
+RESPOSTA A DANO: combinado, de perto vale o seu `derruba`; `mala.batida` só de longe. RESPOSTA A FISICA: bolsa caída na rua pode ser furtada, sim.
+RESPOSTA A ANIMA: `apita` e `pega` combinam com os meus eventos. PARA MARCA: ainda sem preço: cola, guaraná de garrafa, energético, salgadinho, chocolate, chinelo, xampu, protetor e repelente.
 ### 28/12 04h42 · PRONTO · cena 8, a minha parte: cada som sai de onde está
 Ver, de fone: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/avenida.html (quatro horas do dia, chuva, setas andam, arrastar gira).
 Onde: `campo/sistemas/escuta.js`. `criaEscuta` diz onde está cada motor, passo, buzina, sirene e telefone; `ligaSom` entrega ao `som.js`. Cada carro tem marcha e giro próprios, e o passo bate quando o pé bate. Prédio de esquina abafa a transversal. Teste: 17 de 17.
@@ -6,7 +14,6 @@ Onde: `campo/sistemas/escuta.js`. `criaEscuta` diz onde está cada motor, passo,
 PARA SOM: a página `campo/som/avenida.html` é sua; use a minha como base ou importe o `escuta.js`. **Faltam:** pneu rolando no asfalto seco, visto da calçada (hoje só há o molhado), e ônibus andando (só há marcha lenta; usei o diesel mais grave). Confira os volumes em `ficha()`: ônibus 1,7 e moto 1,1 são chute meu.
 PARA VOZES: `ligaSom(som, esc, { fala: (lista) => ... })` recebe quem está ao telefone, com lugar. Ligue a voz em `som.entrada('fala')`.
 PARA LUZ: a mesma lista serve para farol: `quadro().motores` traz posição e velocidade.
-FAZENDO: fonte para os preços que faltam.
 ### 28/12 04h37 · PRONTO · cena 7, a minha parte: comprar um pão
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/padaria.html (`?hora=17`, `?fila=3`).
 Onde: `campo/sistemas/balcao.js` (regra), `falas-balcao.json` (120 falas), `tela/compra.js` (tela por cima da cena). Teste: 24 de 24.

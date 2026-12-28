@@ -2,7 +2,14 @@ import json,sys
 P='https://www.procon.sp.gov.br/wp-content/uploads/'
 F={'cb':(P+'2026/10/CB-setembro-2026-com-comparativo-anual.pdf','2026-09-30','oficial'),
 'die':('https://inflacaodosalimentos.com.br/preco-dos-alimentos/','2026-11-30','secundaria'),
-'pad':('https://saborcidade.com/noticias/pingado-padaria-sobe-15-por-cento-procon-sp-pao-frances-24-reais-2026','2026-10-16','secundaria'),
+'pad_':('https://saborcidade.com/noticias/pingado-padaria-sobe-15-por-cento-procon-sp-pao-frances-24-reais-2026','2026-10-16','secundaria'),
+'pad26':(P+'2026/10/Relatorio-Padaria-2026-NP.pdf','2026-09-23','oficial'),
+'coxa':('https://www.hojeemdia.com.br/minas/vai-viajar-nas-ferias-cafezinho-no-aeroporto-de-confins-custa-300-a-mais-que-na-rodoviaria-de-bh-1.1145350','2026-12-21','secundaria'),
+'refri':('https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-27-de-2026.aspx','2026-07-01','oficial'),
+'namo':('https://goias.gov.br/procon/wp-content/uploads/sites/19/2026/06/Relatorio-Pesquisa-de-Precos-Dia-dos-Namorados-2026-1.pdf','2026-05-28','oficial'),
+'pais':(P+'2026/07/Relatorio-Dia-dos-Pais-2026-NP.pdf','2026-07-21','oficial'),
+'idc':('https://canaltech.com.br/smartphone/preco-medio-dos-celulares-subiu-88-em-um-ano-no-brasil-aponta-idc/','2025-03-31','secundaria'),
+'maes':('https://www.correiodamanha.com.br/economia/2026/05/282481-dia-das-maes-pesquisa-aponta-variacao-de-precos-de-ate-67-em-presentes.html','2026-04-30','secundaria'),
 'pad25':(P+'2025/10/Relatorio-Produtos-Padaria-NP-2025.pdf','2025-09-26','oficial'),
 'rem':(P+'2026/06/Relatmedicamentos2026NP.pdf','2026-05-20','oficial'),
 'pf':('https://abcagora.com.br/2026/12/09/preco-prato-feito-sobe-sao-paulo-procon/','2026-10-31','secundaria'),
@@ -35,21 +42,17 @@ def a(id,nome,loja,preco,base,f,faixa=None,un='unidade',conf=None,obs=None):
     L.append(x)
 T=lambda p:[p,p]
 # padaria
-a('pao_frances_kg','Pão francês','padaria',24.69,'pão francês, média de 50 padarias da capital','pad',[23.91,26.23],'kg')
-a('pingado','Pingado',['padaria','lanchonete'],11.11,'café com leite no copo, padaria','pad')
-a('cafe_coado','Café coado',['padaria','lanchonete'],6.98,'café coado na xícara, padaria','pad')
-a('pao_de_queijo','Pão de queijo',['padaria','lanchonete'],10.32,'pão de queijo, unidade grande','pad')
-a('pao_na_chapa','Pão na chapa',['padaria','lanchonete'],7.48,'pão francês na chapa com manteiga','pad',[6.65,8.39])
-a('chapa_e_cafe','Pão na chapa com café',['padaria','lanchonete'],14.20,'combinado pão na chapa e café coado','pad')
-a('pao_italiano_kg','Pão italiano','padaria',39.17,'pão italiano, padaria','pad',[29.93,46.31],'kg')
-V='pesquisa de 2025: trocar quando a de 2026 abrir'
-a('misto_quente','Misto quente',['padaria','lanchonete'],21.71,'misto quente de padaria','pad25',[20.30,23.80],obs=V)
-a('bauru','Bauru',['padaria','lanchonete'],23.73,'bauru de padaria','pad25',[22.02,26.00],obs=V)
-a('cafe_expresso','Café expresso',['padaria','lanchonete'],8.31,'expresso pequeno de padaria','pad25',[7.89,8.56],obs=V)
-a('cappuccino','Cappuccino','padaria',9.96,'cappuccino pequeno de padaria','pad25',[9.20,10.76],obs=V)
-a('suco_laranja','Suco de laranja',['padaria','lanchonete'],15.35,'suco de laranja no copo, padaria','pad25',[14.27,16.10],obs=V)
-a('sonho_kg','Sonho','padaria',66.18,'sonho pequeno, por quilo','pad25',[57.90,80.11],'kg',obs=V)
-a('brioche','Pão de brioche','padaria',16.04,'brioche de padaria','pad25',[12.40,18.43],obs=V)
+PL=['padaria','lanchonete']; E='média das médias das cinco regiões da capital, 50 padarias'
+for i,n,l,p,b,fx,un in [('pao_frances_kg','Pão francês','padaria',24.69,'pão francês',[23.91,26.23],'kg'),('pao_integral_kg','Pão francês integral','padaria',32.82,'pão francês integral',[27.70,38.77],'kg'),('pingado','Pingado',PL,11.08,'café com leite no copo',[9.46,12.83],'unidade'),('cafe_coado','Café coado',PL,6.98,'café coado na xícara',[5.93,7.71],'unidade'),('pao_de_queijo','Pão de queijo',PL,10.32,'pão de queijo, unidade grande',[9.21,11.08],'unidade'),('pao_na_chapa','Pão na chapa',PL,7.48,'pão francês na chapa com manteiga',[6.65,8.39],'unidade'),('chapa_e_cafe','Pão na chapa com café',PL,14.20,'pão na chapa e café coado na xícara',[12.61,15.55],'unidade'),('pao_italiano_kg','Pão italiano','padaria',39.17,'pão italiano',[29.93,46.31],'kg'),('misto_quente','Misto quente',PL,22.97,'misto quente',[21.05,25.22],'unidade'),('misto_e_cafe','Misto quente com café',PL,28.85,'misto quente e café coado na xícara',[26.98,31.34],'unidade'),('bauru','Bauru',PL,25.46,'bauru',[22.97,27.24],'unidade'),('cafe_expresso','Café expresso',PL,8.78,'expresso pequeno',[7.99,9.33],'unidade'),('cappuccino','Cappuccino','padaria',10.83,'cappuccino pequeno',[10.47,11.51],'unidade'),('suco_laranja','Suco de laranja',PL,16.40,'suco de laranja no copo',[14.80,17.52],'unidade'),('sonho_kg','Sonho','padaria',73.44,'sonho pequeno, por quilo',[68.62,80.82],'kg'),('brioche_kg','Pão de brioche','padaria',51.96,'brioche, por quilo',[40.44,61.56],'kg')]: a(i,n,l,p,b+' de padaria, '+E,'pad26',fx,un)
+a('brioche','Pão de brioche','padaria',5.20,'100 g de brioche a 51,96 o quilo','pad26',[4.04,6.16],conf='calculado')
+a('coxinha','Coxinha',PL,10.99,'meio entre a média da rodoviária de Belo Horizonte, 7,00, e a do aeroporto, 14,98','coxa',[7.00,14.98],conf='calculado',obs='FORA DE SÃO PAULO: não achei pesquisa de coxinha na capital')
+a('refrigerante_lata','Refrigerante, lata',['mercadinho','lanchonete'],4.92,'Coca-Cola 350 ml, preço final em São Paulo','refri',un='lata',obs='tabela da Fazenda paulista para o ICMS, com base em pesquisa de preço; na lanchonete costuma ser mais caro'); a('refrigerante_2l','Refrigerante, 2 litros','mercadinho',12.38,'Coca-Cola PET 2 litros, preço final em São Paulo','refri',un='garrafa',obs='marca de bairro sai de 3,67 a 5,45 na mesma tabela')
+a('perfume_popular','Perfume popular, 100 ml','cosmetico',90.17,'Vodka Wild, média de seis sites, Procon-SP','pais',[78.90,109.99],'frasco'); a('perfume_importado','Perfume importado, 125 ml','cosmetico',278.95,'perfume masculino importado de 125 ml, média de seis sites, Procon-SP','pais',[179.90,377.00],'frasco')
+a('creme_corpo','Creme para o corpo, 250 g',['cosmetico','farmacia'],131.90,'creme Lily 250 g, meio entre o menor e o maior preço, Procon-RJ','maes',[118.90,144.90],'pote','calculado',obs='preço de loja virtual que atende o Rio'); a('kit_cabelo','Kit para cabelo',['cosmetico','farmacia'],86.81,'trio Lola Rapunzel, meio entre o menor e o maior preço, Procon-RJ','maes',[64.99,108.63],'kit','calculado',obs='preço de loja virtual que atende o Rio')
+a('tenis_casual','Tênis casual',['calcado','roupa'],349.00,'Adidas Grand Court 2.0, meio entre o menor e o maior preço, Procon Goiás','namo',[299.00,399.00],'par','calculado',obs='pesquisa em Goiânia, em redes nacionais'); a('tenis_corrida','Tênis de corrida','calcado',919.38,'Adidas Adizero Drive RC, preço médio, Procon Goiás','namo',[899.00,999.00],'par',obs='pesquisa em Goiânia, em redes nacionais')
+a('camisa_time','Camisa de time',['calcado','roupa'],289.99,'camisa do Corinthians 25/26, meio entre o menor e o maior preço, Procon Goiás','namo',[179.99,399.99],conf='calculado',obs='pesquisa em Goiânia, em redes nacionais')
+a('celular_entrada','Celular simples, 128 GB','eletro',1069.00,'meio das faixas de Galaxy A07 e Moto G06, Procon Goiás','namo',[632.70,1499.90],conf='calculado',obs='pesquisa em Goiânia; o menor preço é de loja virtual'); a('celular_medio','Celular','eletro',2557.00,'preço médio de celular vendido no Brasil, IDC, 1º trimestre de 2025','idc',obs='número de março de 2025: o mais novo que achei para o Brasil')
+a('relogio_inteligente','Relógio inteligente','eletro',397.76,'Redmi Watch 5 Active, média de seis sites, Procon-SP','pais',[298.99,444.43]); a('furadeira','Furadeira e parafusadeira','eletro',161.83,'WAP BPF-12K3, média de seis sites, Procon-SP','pais',[125.00,181.18]); a('barbeador','Barbeador elétrico','eletro',113.36,'Mondial BE-02, média de seis sites, Procon-SP','pais',[105.90,131.90])
 # mercadinho
 for i,n,p,un,b in [('arroz_5kg','Arroz, 5 kg',21.27,'pacote','arroz tipo 1'),('feijao_kg','Feijão carioca, 1 kg',8.38,'pacote','feijão carioquinha'),('acucar_5kg','Açúcar, 5 kg',17.67,'pacote','açúcar refinado'),('cafe_po_500','Café em pó, 500 g',23.88,'pacote','café em pó'),('farinha_trigo_kg','Farinha de trigo, 1 kg',4.20,'pacote','farinha de trigo'),('batata_kg','Batata',7.77,'kg','batata'),('cebola_kg','Cebola',7.77,'kg','cebola'),('alho_kg','Alho',31.12,'kg','alho'),('ovos_duzia','Ovos brancos, dúzia',10.20,'caixa','ovos brancos'),('margarina_250','Margarina, 250 g',3.95,'pote','margarina'),('extrato_tomate','Extrato de tomate, 340 g',4.96,'lata','extrato de tomate'),('oleo_900','Óleo de soja, 900 ml',7.71,'garrafa','óleo de soja'),('leite_po_400','Leite em pó, 400 g',17.90,'lata','leite em pó integral'),('leite_litro','Leite, 1 litro',5.76,'caixa','leite UHT'),('pao_de_forma','Pão de forma, 500 g',6.84,'pacote','pão de forma'),('macarrao_500','Macarrão, 500 g',3.31,'pacote','macarrão com ovos'),('biscoito_maisena','Biscoito maisena, 200 g',3.61,'pacote','biscoito maisena'),('biscoito_recheado','Biscoito recheado, 130 g',2.86,'pacote','biscoito recheado'),('biscoito_sal','Biscoito água e sal, 200 g',2.95,'pacote','biscoito água e sal'),('carne_primeira_kg','Carne de primeira',50.71,'kg','carne de primeira'),('carne_segunda_kg','Carne de segunda',33.86,'kg','carne de segunda sem osso'),('frango_kg','Frango inteiro',11.21,'kg','frango resfriado'),('salsicha_kg','Salsicha',13.15,'kg','salsicha avulsa'),('linguica_kg','Linguiça fresca',23.37,'kg','linguiça fresca'),('mucarela_kg','Muçarela fatiada',56.29,'kg','muçarela fatiada'),('presunto_kg','Presunto fatiado',32.51,'kg','presunto fatiado'),('sabao_po_kg','Sabão em pó, 1 kg',11.35,'caixa','sabão em pó'),('sabao_barra','Sabão em barra',3.11,'unidade','sabão em barra'),('agua_sanitaria','Água sanitária, 1 litro',3.83,'garrafa','água sanitária'),('amaciante_2l','Amaciante, 2 litros',8.66,'garrafa','amaciante'),('detergente','Detergente, 500 ml',2.39,'garrafa','detergente líquido'),('multiuso','Limpador multiuso, 500 ml',4.25,'garrafa','limpador multiuso')]:
     a(i,n,'mercadinho',p,b+', média da cesta Procon-SP e DIEESE','cb',un=un)
@@ -82,7 +85,11 @@ for i,n,p in [('multa_leve','Multa leve',88.38),('multa_media','Multa média',13
 # casa e carro
 a('aluguel_m2','Aluguel, metro quadrado','imovel',66.54,'média da capital, FipeZap','alu',[45.00,100.50],'m² ao mês',obs='máximo é a média de Pinheiros; mínimo estimado'); a('aluguel_ponto_m2','Aluguel de ponto comercial, metro quadrado','imovel',63.69,'salas comerciais na capital, FipeZap','com',un='m² ao mês')
 a('kitnet_mes','Kitnet de 25 m², aluguel','imovel',1663.50,'25 m² vezes a média da capital','alu',[1125.00,2512.50],'mês','calculado'); a('apto_paulista','Apartamento de 45 m² junto da Paulista','imovel',584865.00,'45 m² a R$ 12.997, média da Bela Vista, FipeZap','m2',[553050.00,650000.00],conf='calculado')
-a('carro:fiasco-um','Fiasco Um 2005','carro',16765.00,'FIPE Uno Mille 1.0 4p 2005','uno',[14344.00,16765.00]); a('carro:tor-quintal','Tor Quintal 2010','carro',26203.00,'FIPE Gol 1.0 G.V 4p 2010','gol',[22151.00,30134.00])
+# carros: FIPE de dez/2026, levantada pelo Catálogo em campo/carros/catalogo/fipe.json. A faixa é estimada; o jogo mexe nela pelo estado do carro
+import os; AQUI=os.path.dirname(os.path.abspath(__file__)); CAT=os.path.join(AQUI,'..','carros','catalogo'); NOMES={c['id']:c for c in json.load(open(os.path.join(CAT,'carros.json')))}
+for q in json.load(open(os.path.join(CAT,'fipe.json'))):
+    if not q.get('preco'): continue
+    c=NOMES[q['id']]; F['fipe']=('https://github.com/fipex-labs/dataset','2026-12-01','secundaria'); a('carro:'+q['id'],c['nome']+' '+str(c.get('ano') or q['ano_modelo']),'carro',float(q['preco']),'FIPE '+q['codigo_fipe']+', '+q['modelo_fipe']+' '+str(q['ano_modelo']),'fipe',conf='calculado' if q.get('aproximado') else None,obs='ano ou versão vizinha na tabela' if q.get('aproximado') else None)
 assert len({x['id'] for x in L})==len(L)
 for x in L: assert x['faixa'][0]<=x['preco']<=x['faixa'][1],x['id']
 R={'piso_paulista_mes':dict(valor=1874.36,base='piso regional de São Paulo, desde 1/6/2026',fonte='https://www.barbieriadvogados.com/salario-minimo-regional-2026/',data='2026-06-01'),

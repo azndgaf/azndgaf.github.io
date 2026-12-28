@@ -3,7 +3,7 @@ import { criaSorte, lim } from './base.js';
 import { criaConta, criaBar, trabalha, bolso, cent } from './dinheiro.js';
 import { pessoa } from './rotina.js';
 import { CONSEQUENCIA } from './policia.js';
-import { DESMANCHES, valor } from './roubo.js';
+import { DESMANCHES, valor, comFipe } from './roubo.js';
 
 // chance de ser preso por ação. O painel mediu 1 prisão a cada 4 crimes de um jogador que comete de tudo e foge mal; aqui, por tipo. ESTIMADO
 export const RISCO = { bolso: .03, loja: .06, carro: .14 };
@@ -24,4 +24,4 @@ export function mes(perfil, { precos: P, catalogo, semente = 1, dias = 30 }){
         detido = k.horas * (1 + .25 * (est.prisoes - 1)); } else if (c.vivo > 300) c.deposita(c.vivo - 200); }
     est.ganho += Math.max(0, c.total - g0); c.passaDia(); linha.push(c.total); }
   return { perfil, fim: c.total, linha, ...est, porHora: c.total / Math.max(1, est.horas) }; }
-export function compara({ precos, catalogo, vezes = 300 }){ const o = {}; for (const p of ['entregador', 'bar', 'ladrao']){ const l = Array.from({ length: vezes }, (_, i) => mes(p, { precos, catalogo, semente: i + 1 })), f = l.map((x) => x.fim).sort((a, b) => a - b), q = (k) => Math.round(f[Math.floor(k * (vezes - 1))]); o[p] = { mediana: q(.5), ruim: q(.1), bom: q(.9), noVermelho: f.filter((v) => v < 0).length / vezes, horas: Math.round(l.reduce((a, x) => a + x.horas, 0) / vezes), prisoes: +(l.reduce((a, x) => a + x.prisoes, 0) / vezes).toFixed(1) }; o[p].porHora = Math.round(o[p].mediana / o[p].horas); } return o; }
+export function compara({ precos, catalogo, vezes = 300 }){ catalogo = comFipe(catalogo, precos); const o = {}; for (const p of ['entregador', 'bar', 'ladrao']){ const l = Array.from({ length: vezes }, (_, i) => mes(p, { precos, catalogo, semente: i + 1 })), f = l.map((x) => x.fim).sort((a, b) => a - b), q = (k) => Math.round(f[Math.floor(k * (vezes - 1))]); o[p] = { mediana: q(.5), ruim: q(.1), bom: q(.9), noVermelho: f.filter((v) => v < 0).length / vezes, horas: Math.round(l.reduce((a, x) => a + x.horas, 0) / vezes), prisoes: +(l.reduce((a, x) => a + x.prisoes, 0) / vezes).toFixed(1) }; o[p].porHora = Math.round(o[p].mediana / o[p].horas); } return o; }
