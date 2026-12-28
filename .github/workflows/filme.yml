@@ -1,0 +1,41 @@
+name: Filme da abertura (branch campo)
+on:
+  push:
+    branches: [campo]
+    paths: ['campo/filme/RENDER']
+permissions:
+  contents: write
+concurrency: { group: filme, cancel-in-progress: true }
+jobs:
+  quadros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/filme }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -q bpy==5.3.1 numpy
+      - run: cd campo/filme && python3 cena.py --parte ${{ matrix.parte }} --de 20 $(cat RENDER)
+      - uses: actions/upload-artifact@v4
+        with: { name: 'q-${{ matrix.parte }}', path: campo/filme/saida, if-no-files-found: ignore, retention-days: 2 }
+  junta:
+    needs: quadros
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/filme }
+      - uses: actions/download-artifact@v4
+        with: { path: q, pattern: 'q-*', merge-multiple: true }
+      - run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null
+          ls q | wc -l
+          mkdir -p campo/filme/pronto
+          if ls q/*.png >/dev/null 2>&1; then ffmpeg -v error -y -framerate 24 -pattern_type glob -i 'q/*.png' -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -movflags +faststart campo/filme/pronto/filme.mp4; ls q > campo/filme/pronto/quadros.txt; fi
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add campo/filme/pronto && git commit -qm "filme: quadros renderizados" && git pull -q --rebase origin campo && git push -q origin HEAD:campo

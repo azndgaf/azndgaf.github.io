@@ -1,0 +1,1 @@
+import sys,os,time; t=time.time(); import bpy; os.makedirs('saida',exist_ok=True); print(bpy.app.version_string, os.cpu_count(), time.time()-t); open('saida/teste-'+sys.argv[2]+'.txt','w').write(str(os.cpu_count()))
