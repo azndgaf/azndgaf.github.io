@@ -14,6 +14,11 @@ export const EVENTOS = {
   buzina:     { som: ['buzina-hatch', 'buzina-scooter', 'buzina-moto', 'buzina-van', 'buzina-onibus'], media: 17, ref: 12, vol: .75, quando: (h, d) => (.22 + .78 * faixa(h, 7, 21, 1.5)) * (d === 0 ? .4 : 1), lugar: 'longe', vezes: [1, 3], pausa: [.25, 1.1] },
   onibus:     { som: ['onibus-passa', 'onibus-sai'], media: 38, ref: 10, vol: .8, quando: (h) => .12 + .88 * faixa(h, 5, 23, 1), lugar: 'transversal' },
   moto:       { som: ['moto-corredor', 'moto-passa'], media: 26, ref: 10, vol: .8, quando: (h) => .3 + .7 * faixa(h, 7, 23, 1), lugar: 'transversal' },
+  gari:       { som: ['gari-varre'], media: 34, ref: 3, vol: .55, quando: (h, d) => faixa(h, 4.5, 8.5) + .25 * faixa(h, 13, 16), lugar: 'calcada', vezes: [4, 9], pausa: [.2, 1.4] },
+  lixo:       { som: ['caminhao-lixo'], media: 210, ref: 9, vol: .85, quando: (h, d) => d === 0 ? 0 : faixa(h, 20, 1.5), lugar: 'transversal' },
+  cachorro:   { som: ['cachorro'], media: 75, ref: 9, vol: .6, quando: (h) => .35 + .65 * faixa(h, 19, 7), lugar: 'longe', vezes: [1, 4], pausa: [.5, 3.5] },
+  papel:      { som: ['papel-vento'], media: 26, ref: 2, vol: .5, quando: (h) => .4 + .6 * faixa(h, 18, 8), lugar: 'calcada', seco: true },
+  pinga:      { som: ['pinga-ar'], media: 30, ref: 1.6, vol: .55, quando: (h) => faixa(h, 9, 22), lugar: 'calcada', vezes: [6, 16], pausa: [.7, 2.1], seco: true },
   sirene:     { som: ['sirene-uivo'], media: 260, ref: 26, vol: .7, quando: () => 1, lugar: 'corre', laco: [14, 26] },
 };
 export function criaRua(som, { semente = 11, acaso, fora = [], volume = 1, ritmo = 1 } = {}){
@@ -27,6 +32,7 @@ export function criaRua(som, { semente = 11, acaso, fora = [], volume = 1, ritmo
     case 'ceu': return { x: O.x + l * 700, y: 620, z: O.z + entre(-260, 260), vx: -l * 62, vz: entre(-12, 12) };
     case 'arvore': return { x: O.x + l * entre(4, 26), y: entre(4, 8), z: m * entre(13, 18), vx: 0, vz: 0 };
     case 'fachada': return { x: O.x + l * entre(12, 70), y: 1.4, z: m * entre(19, 22), vx: 0, vz: 0 };
+    case 'calcada': return { x: O.x + l * entre(3, 22), y: .3, z: m * entre(15.5, 20), vx: 0, vz: 0 };
     case 'transversal': return { x: O.x + l * entre(55, 150), y: 1, z: m * entre(30, 80), vx: 0, vz: -m * entre(1, 6) };
     case 'corre': return { x: O.x + l * entre(260, 420), y: 1.5, z: m * entre(60, 220), vx: -l * entre(9, 16), vz: 0 };
     default: return { x: O.x + l * entre(45, 190), y: .8, z: m * entre(3, 40), vx: 0, vz: 0 }; } }
@@ -35,7 +41,7 @@ export function criaRua(som, { semente = 11, acaso, fora = [], volume = 1, ritmo
     if (e.laco){ const f = som.fonte(e.usa, { ...o, entra: 1.2 }); vivos.push({ f, p: { ...p }, ate: T + entre(...e.laco), vol: o.vol }); return; }
     som.toca(e.usa, o).then((c) => { if (c && c.dono) vivos.push({ c, v: c.dono, p: { ...p }, ate: T + 40 }); }); }
   function quadro(dt, ouv, { hora = 15, dia = 3, chuva = 0 } = {}){ T += dt; O = ouv; trava -= dt; const molha = chuva > .15 ? .35 : 1;
-    for (const e of E){ const q = e.quando(hora, dia) * (e.k === 'passarinho' || e.k === 'obra' ? molha : 1); if (e.resta > 0){ if ((e.esp -= dt) <= 0){ e.resta--; toca(e); e.esp = entre(...e.pausa) + (e.k === 'obra' ? 3 : 0); } continue; }
+    for (const e of E){ const q = e.quando(hora, dia) * (e.seco || e.k === 'obra' ? molha : 1); if (e.resta > 0){ if ((e.esp -= dt) <= 0){ e.resta--; toca(e); e.esp = entre(...e.pausa) + (e.k === 'obra' ? 3 : 0); } continue; }
       if (q <= .01) continue; e.prox -= dt * q; if (e.prox > 0 || trava > 0) continue; e.onde = lugar(e); e.usa = null; const n = e.vezes ? Math.round(entre(...e.vezes)) : 1; e.resta = n - 1; e.esp = (e.pausa ? entre(...e.pausa) : 0) + (e.k === 'obra' ? 3 : 0); toca(e);
       // espera: nunca menos de 35% da média, e às vezes bem mais, como na rua
       e.prox = e.media * ritmo * (.35 - .65 * Math.log(1 - r() * .96)); trava = entre(.4, 1.6); }
