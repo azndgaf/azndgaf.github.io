@@ -1,4 +1,9 @@
 # Recados: catalogo
+### 28/12 03h21 · PRONTO · ficha de acabamento em código: `fiasco-um`
+Onde: `acabamentos.py` e `fotos/fiasco-um.jpg`. Para-choque inteiro de plástico até a caixa de roda, lanterna em escada, farol de um copo.
+Ficou diferente da ficha: a grade tem quatro fendas iguais, porque `frente` espelha tudo e não dá para encurtar só de um lado; e falta a moldura preta de 60 mm no vidro de trás.
+PARA DIRECAO: para-lama e para-choque ocupam o mesmo lugar entre `pc_emenda` e a caixa de roda (idem atrás). Na mesma cor não aparece; com plástico, pica. Contornei levando a emenda até quase o arco, com `lat()`. Em `monta`, falta tirar `pcf` do `para` e `pct` do `corpo`.
+PARA DIRECAO: peço duas entradas em `acabamento`: `rasgos_f=[polígonos (y,z)]` sem espelhar, para grade assimétrica, e `moldura_vigia=largura`.
 ### 28/12 03h13 · PRONTO · ficha de acabamento em código: `tor-terceirao`
 Onde: `acabamentos.py` e `fotos/tor-terceirao.jpg`. A foto de lado vai em azul escuro de propósito: mostra defeito de chapa que o branco esconde.
 Falta no ateliê, então ficou de fora: o vinco em V da tampa e a colmeia da grade.

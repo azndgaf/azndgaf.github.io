@@ -28,6 +28,9 @@ def ang(c,ch):
 def enrola(c,ch,l):
     """pontos (y,z) em metros; com três valores (0,graus,z) o ângulo vai direto (quina, onde a vista de ponta não enxerga)"""
     A=ang(c,ch); return [(p[1],p[2]) if len(p)==3 else (A(*p),p[1]) for p in l]
+def lat(c,ch,x,z):
+    """ângulo do ponto (x,z) da lateral, para o contorno enrolado terminar exatamente ali"""
+    p=Casca(c).da_lateral([[x,z]])[0]; return float(np.degrees(np.arctan2(p[1],abs(p[0]-c['centro'][ch][0]))))
 def cinta(c,x0,x1,lados=(-.010,0,.010)):
     """linha onde a cabine encontra a carroceria, só como aresta da malha (força zero): sem ela o reflexo quebra em degraus"""
     C=Casca(c); L=[]
@@ -40,9 +43,11 @@ def tampa_vidro(c,baixo,zv,x_top=.040,abre=.095,borda=.048,canto=.035,topo_v=.04
     dos lados, o recorte para onde a chapa começa a virar. baixo: pontos (y,z) abaixo da cintura. zv: altura da base do vidro"""
     C=Casca(c); (xb,_),(xt,_),_=c['vigia']; Z=np.arange(.86,1.60,.005)
     X=lambda y:C.da_ponta(np.stack([0*Z+y,Z],-1),-1)[:,0]; Y=np.arange(0,.80,.02); G=np.stack([X(y) for y in Y])      # G[y,z]
-    zt=lambda y,xl:float(Z[np.where(G[int(round(y/.02))]<=xl)[0].max()]); ys=lambda z,d:float(Y[np.where(G[:,int(round((z-Z[0])/.005))]-G[0,int(round((z-Z[0])/.005))]<=d)[0].max()])
+    zt=lambda y,xl:float(Z[np.where(G[int(round(y/.02))]<=xl)[0].max()]); 
+    def y1(z,d): a=G[:,int(round((z-Z[0])/.005))]; a=a-a[0]; k=int(np.where(a>d)[0].min()); return float(Y[k-1]+(Y[k]-Y[k-1])*(d-a[k-1])/(a[k]-a[k-1]))
+    ys=y1
     z0=zt(0,xt+x_top); ym=round(ys(z0-.075,abre)*.86/.02)*.02; L=[(0,z0),(round(ym*.55/.02)*.02,0),(ym,0)]; L=[(y,zt(y,xt+x_top)-(.004 if y==ym else 0)) for y,_ in L]
-    zs=np.linspace(z0-.085,zv+.02,4); c['tampa_yz']=L+[(ys(z,abre),float(z)) for z in zs]+list(baixo)
+    zs=np.linspace(z0-.085,zv+.02,9); fq=np.poly1d(np.polyfit(zs,[y1(z,abre) for z in zs],2)); ys=lambda z,d:float(fq(z)); zs=np.linspace(z0-.085,zv+.02,4); c['tampa_yz']=L+[(ys(z,abre),float(z)) for z in zs]+list(baixo)
     v=[(ys(z,abre)-borda,float(z)) for z in zs]; b=v[-1][0]-canto; zc=L[2][1]-topo_v
     c['vig_yz']=[[(0,z0-topo_v),(L[1][0],L[1][1]-topo_v),(ym-canto*.6,zc)],[(v[0][0]-.012,min(v[0][1]+.018,zc-.018)),v[1],(v[3][0],zv+canto)],[(b,zv+.012),(b*.5,zv+.002),(0,zv)]]
 def rasgos_gemeos(x,z,alt=.060,larg=.009,graus=12,vao=.030):
@@ -104,4 +109,62 @@ def tor_terceirao(_,q,g):
     k=T([(.42,.650)])[0][0]; c['letras']=[('TOR','t',k,.632,.026),('16V','t',-k,.632,.022)]
     return c
 
-ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao}
+def fiasco_um(_,q,g):
+    c=refaz(q); c['moldura']=4; T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']
+    # porta e janelinha: vidro de porta reto e um vidro pequeno na coluna
+    c['dlo'].update(fim=-1.435,ponta=[(-1.500,1.030)],quebras=[(-1.080,-1.153,-.095)])
+    tampa_vidro(c,[(.640,.90),(.640,.75),(.632,.600)],.985,abre=.060,borda=.060,canto=.030,topo_v=.055)
+    c['tampa_base']=T([(.632,.600),(.600,.578),(.30,.574),(0,.574)])
+    # um vinco que desce 18 mm no encontro das portas
+    c['vincos']=[dict(linha=[(1.85,.662),(1.2,.661),(.6,.660),(.05,.659),(-.10,.655),(-.22,.645),(-.36,.641),(-.9,.640),(-1.75,.640)],ini=-1.70,fim=1.74,some=.10,forca=.17,raio=.004,alcance=.40)]; c['vincos']+=cinta(c,-1.40,.85)
+    c['friso']=[(c['colb']-.020,.715,.470),(et+.44,c['colb']-.115,.470)]; c['friso_larg']=.030
+    c['conchas']=[(c['colb']+.080,.775,.080,.026,.012),(et+.325,.790,.080,.026,.012)]; c['mac_mat']='plastico'; c['retro']=dict(caixa=True,mat='plastico'); c['apoio_t']=False
+    # farol de um copo só, pisca âmbar por fora, canto de baixo cortado em 30 mm
+    zb,za=.558,.692
+    c['farol_pts']=[F([(.430,zb),(.560,zb)])+[(46.6,zb)],[(47.0,zb+.004),(47.2,za-.004)],[(46.8,za)]+F([(.402,za)]),F([(.400,za-.002),(.400,zb+.030)])]
+    A=ang(c,'f'); c['farol']=dict(lente='lente',fundo='refletor',prof=.085,enc=.96,copos=[(A(.530,.63),.627,.056,.060,'q_baixo'),(A(.660,.63),.627,.027,.040,'q_seta')],copo_larg=1.35)
+    c['capo_frente']=[(a,.706+.0012*k) for k,(a,_) in enumerate(c['capo_frente'])]
+    k=lat(c,'f',1.474,.550)/c['pc_topo'][-1][0]; c['pc_topo']=[(a*k,.550) for a,_ in c['pc_topo']]; c['pc_emenda']=[(1.474,.550),(1.472,.53),(1.466,.49)]
+    # grade: quatro fendas; para-choque inteiro de plástico, com degrau
+    f=c['frente_']; ga=27.4; f.update(g_cima=[(0,.688),(16,.688),(ga,.688)],g_baixo=[(0,.572),(16,.572),(ga,.572)],ga=ga,barras=[.601,.630,.659],mat_barra='plastico',esp=.0085,b_inc=0,emb=(.630,.038),saia=.552,g_folga=.004)
+    f['bocas']=[[(0,.312),(20,.312),(26,.311),(26,.272),(0,.271)]]
+    c['laminas']=[('f',.352,.452,64,.018,'plastico'),('t',.352,.452,64,.018,'plastico')]; c['placa_f']=.402; c['placa_f_dx']=.022
+    # lanterna em escada: três blocos, cada um 12 mm mais estreito
+    B=ang(c,'t'); y=lambda v,z:B(v,z); e_=49.8
+    c['lant_pts']=[[(y(.606,.612),.612),(e_-1.0,.612)],[(e_,.616),(e_+.6,.916)],[(e_,.920),(y(.582,.918),.920)],[(y(.582,.90),.916),(y(.582,.82),.818)],[(y(.594,.81),.816),(y(.594,.72),.716)],[(y(.606,.71),.714),(y(.606,.62),.616)]]
+    c['lanterna']=dict(lente='lanterna',fundo='refletor',prof=.045,enc=.95,faixas=[(.55,.714,'lente_re'),(.714,1.2,'lanterna')],copos=[(45.8,.868,.030,.030,'freio'),(45.8,.766,.030,.030,'freio'),(46.2,.663,.026,.030,'seta')])
+    k=lat(c,'t',-1.478,.562)/c['pt_topo'][-1][0]; c['pt_topo']=[(a*k,.562) for a,_ in c['pt_topo']]; c['pt_emenda']=[(-1.478,.562),(-1.474,.500)]; c['saia_t']=.600
+    c['placa_t']=.690; c['emb_t']=(.880,.030)
+    c['extra'].update(tanque=(-1.375,.760,.060),escape=(.46,.205),pisca=(1.20,.625),antena=.30)
+    c['roda']=dict(tipo='aco',raios=16,aro=.1651,larg=.145,face=.042)
+    k=B(.46,.80); c['letras']=[('UM','t',k,.800,.034),('1.0','t',-k,.800,.026)]
+    return c
+
+def druida(_,q,g):
+    from shapely.geometry import Point; from shapely.ops import unary_union; from shapely.affinity import scale
+    c=refaz(q); c['raios']=dict(c['raios'],ombro=.125,quina_f=.30,teto=.15); T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']
+    c['dlo'].update(fim=-1.020,ponta=[(-1.100,1.170),(-1.145,1.060)],quebras=[(.50,.477,0),(-.895,-.918,-.012)])
+    tampa_vidro(c,[(.604,.87),(.598,.72),(.582,.612)],1.000)
+    c['tampa_base']=T([(.582,.612),(.548,.584),(.30,.572),(0,.570)])
+    # vinco alto que nasce na lanterna e some na porta da frente
+    c['vincos']=[dict(linha=[(.60,.760),(0,.790),(-.60,.822),(-1.20,.850),(-1.75,.868)],ini=-1.70,fim=.35,some=.55,forca=.26,raio=.004,alcance=.14)]; c['vincos']+=cinta(c,-1.30,.88)
+    c['friso']=[]; c['mac_mat']='plastico'; c['conchas']=[(c['colb']+.072,.822,.085,.032,.014),(et+.330,.862,.085,.032,.014)]
+    # escudo: topo reto, base em ponta; copo de 125 mm e luz de posição pequena
+    c['farol_pts']=[[(25.5,.640),(33,.592),(43,.558),(54,.584),(66,.664)],[(66,.664),(67.5,.742)],[(67.5,.742),(57,.741),(45,.735),(34,.724),(25.9,.712)]]
+    c['farol']=dict(c['farol'],prof=.130,copos=[(43.5,.655,.0625,.082,'baixo'),(31.5,.668,.027,.055,'seta'),(57,.688,.034,.060,'baixo')])
+    c['capo_frente']=[(0,.700),(8,.7015),(16,.705),(24,.712),(31.6,.722)]
+    c['pc_topo']=[(0,.612),(10,.613),(18,.622),(25.3,.636),(33,.588),(43,.554),(53,.576),(61.5,.626)]; c['pc_emenda']=[(1.572,.626),(1.566,.580),(1.552,.515)]
+    f=c['frente_']; ga=15.0; f.update(g_cima=[(0,.692),(8,.692),(ga-.6,.688)],g_baixo=[(0,.622),(8,.624),(ga,.640)],ga=ga-1.2,barras=[.636,.649,.662,.675],b_inc=.002,mat_barra='plastico',esp=.0032,emb=(.656,.036),saia=.255)
+    f['bocas']=[F([(0,.402),(.22,.401),(.300,.392),(.250,.312),(0,.307)]),[(38.5,.318),(39.4,.352),(42,.378),(45.5,.388),(49,.378),(51.6,.352),(52.5,.318)]]; c['placa_f']=.492
+    # trevo: três círculos de 80 mm fundidos
+    ce=[(54.6,.930),(55.6,.836),(55.0,.742)]; u=unary_union([scale(Point(0,0).buffer(1,24),r,.053).buffer(0).__class__([(x+a,y+z) for x,y in scale(Point(0,0).buffer(1,24),r,.053).exterior.coords]) for (a,z),r in zip(ce,(7.2,8.2,7.6))]); u=scale(scale(u,1/150,1,origin=(0,0)).buffer(.022,quad_segs=12).buffer(-.022,quad_segs=12),150,1,origin=(0,0))
+    p=u.exterior; c['lant_pts']=[[p.interpolate(k/60,normalized=True).coords[0] for k in range(60)]]
+    c['lanterna']=dict(c['lanterna'],prof=.055,enc=.92,faixas=[(.60,.789,'lanterna'),(.789,.883,'lente_re'),(.883,1.2,'lanterna')],copos=[(54.6,.930,.034,.040,'freio'),(55.6,.836,.034,.040,'seta'),(55.0,.742,.034,.040,'freio')])
+    c['pt_topo']=[(0,.564),(22,.566),(38,.576),(44.5,.612),(49,.672),(57,.680),(62,.682),(65.8,.684)]; c['pt_emenda']=[(-1.503,.684),(-1.510,.60),(-1.518,.518)]
+    c['placa_t']=.735; c['emb_t']=(.898,.028)
+    c['extra'].update(tanque=(-1.350,.795,.064),refletor_t=None,pisca=(.90,.650),antena=.12,brake3=None)
+    c['roda']=dict(tipo='calota',raios=3,aro=.1651,larg=.165)
+    k=T([(.43,.655)])[0][0]; c['letras']=[('DRUIDA','t',k,.640,.024),('1.0','t',-k,.640,.022)]
+    return c
+
+ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida}
