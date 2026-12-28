@@ -1,0 +1,61 @@
+# Cidade: Rua Augusta, da Paulista à Rua Costa
+
+**Situação: protótipo.** O levantamento (rua, relevo, lotes) é dado oficial. A fachada de cada prédio é **estimada** e nenhuma foi conferida na rua ainda (`conferido_na_rua: false`). Não entra na `main` antes de ser olhada de perto.
+
+Ver: `ver.html` (voar com WASD, arrastar para olhar, E/Q sobe e desce, Shift corre, H esconde os painéis).
+
+| Pasta | O que é | De quem |
+|---|---|---|
+| `dados/augusta.json` | levantamento: 83 lotes, relevo, seção da rua, mobiliário | Urbanista |
+| `fontes/*.sld` | estilos que fazem o mapa do GeoSampa gravar altura, número e uso na cor do pixel; servem para qualquer bairro | Urbanista |
+| `gerador/entrada/`, `lib.py`, `eixo.py`, `extrai.py`, `dados.py`, `lotes.py` | do mapa oficial até a lista de lotes | Urbanista |
+| `gerador/fachada.py`, `malha.py`, `gerador.py`, `atlas.py`, `texturas.py`, `meshgrava.py` | dos lotes até a malha | **Construtor, daqui em diante** |
+| `cidade.js`, `ver.html`, `texturas/`, `dados/celulas/` | carregador, página de voo, texturas, malha pronta | **Construtor, daqui em diante** |
+
+## Rodar
+```bash
+pip install numpy scipy shapely pyproj opencv-python-headless pillow mapbox_earcut
+cd campo/cidade/gerador
+python3 extrai.py            # imagens do GeoSampa -> prédios e lotes
+python3 gerador.py 720       # até s = 720 m (Rua Costa); 30 s
+python3 confere.py           # emenda, buracos, degraus, pesos
+```
+
+## `augusta.json`
+Metros, eixos do jogo: **x** rumo à Consolação, **y** para cima (0 = asfalto da Paulista), **z** rumo ao centro. Dentro da rua usa-se **s** (metros pelo eixo, 0 no eixo da Paulista) e **t** (metros para o lado, positivo = lado ímpar).
+
+| Campo | Conteúdo |
+|---|---|
+| `quadro` | os eixos e a conta de UTM (EPSG 31983) para o jogo |
+| `encaixe` | a emenda: em z = 24, pista em 0,00 e calçada em 0,15 |
+| `eixo[]` | `{s, x, z, y}` de 8 em 8 m: traçado e ladeira |
+| `cotas_reais[]` | altitude oficial: curvas de nível de 1 m e pontos cotados |
+| `secao[]` | posição das guias e do alinhamento dos prédios, de 12 em 12 m |
+| `pista`, `travessas[]`, `faixas_de_pedestre_s` | faixas, mão, esquinas e subida das travessas |
+| `mobiliario` | poste, árvore, lixeira, ponto, semáforo, bueiro, placa: `[s, lado]` ou `[s, t]` |
+| `ja_no_jogo[]` | prédios da esquina que a `main` já desenha: não erguer de novo |
+| `fundos[]` | segunda fileira: contorno e altura |
+| `lotes[]` | abaixo |
+
+Cada lote: `id` (`p` par ou `i` ímpar + número), `lado`, `numero`, `s0`, `s1`, `quadra`, `frente_m`, `recuo_m`, `altura_m`, `andares`, `uso`, `uso_codigo` (IPTU; a tradução em palavras é interpretação minha), `fachada`, `conservacao`, `terreo[]` (`nome`, `ramo`, `porta`, `origem_ramo`), `contorno[]` em x, z, e `origem` com a fonte de cada campo.
+
+**O que é medido:** eixo, guias, calçada, alinhamento, relevo, contorno e altura dos prédios, número e uso de 56 lotes, postes, árvores, lixeiras, pontos.
+**O que é estimado:** andares (pela altura), material, cor, janelas, conservação, pixo, ramo de quase todas as lojas, número de 27 lotes sem cadastro aberto, bueiro, boca de lobo, fiação, foco de semáforo, porte das árvores. Faixas e mão vêm do OpenStreetMap só nos primeiros 170 m.
+**Cuidado:** a base de prédios do GeoSampa traz datas de 2007 e 2014. Torre mais nova que isso não aparece; é a primeira coisa a conferir na rua.
+
+## Como o gerador funciona
+- `lotes.py` escolhe um **estilo** por altura, frente e uso: `sobrado, comercial, anos40, anos60, anos80, moderno, escritorio, hotel, estacionamento`. As regras de cada um estão em `fachada.ESTILOS`.
+- `fachada.corpo` abre janela com jamba de 16 a 26 cm, caixilho, peitoril, veneziana, grade, sacada e ar-condicionado. `fachada.terreo` faz porta de aço, vitrine, bar com mesa na calçada, portaria e garagem, com a soleira acompanhando a ladeira. `parede` faz empena e lateral.
+- Toda peça escolhe em que níveis aparece (`ls=(0,1)`). A malha cai sozinha na célula de 128 m.
+- **Um material só** (`cidade.js`): cada vértice leva o número da camada (0 a 11 textura escaneada; 20 janela e 21 vitrine com cômodo falso atrás do vidro; 22 letreiro; 23 porta de enrolar; 24 tinta de solo; 25 luz; 28 pixo). Por isso cada célula custa uma chamada de desenho, mais uma de sombra.
+- Arquivo de célula: gzip; 4 bytes com o tamanho do cabeçalho, cabeçalho JSON, vértices de 20 bytes, índices de 32 bits (`meshgrava.py`).
+
+## Pesos medidos
+| Nível | Vale até | Triângulos (rua toda) | Arquivos |
+|---|---|---|---|
+| L0 | 55 m | 570 mil | 12,4 MB |
+| L1 | 150 m | 307 mil | 6,1 MB |
+| L2 | 380 m | 71 mil | 1,5 MB |
+| L3 | além | 29 mil | 0,5 MB |
+
+Nas fotos de teste: de 167 a 303 mil triângulos e de 9 a 22 chamadas por quadro, já com sombra. **Taxa de quadros não medida:** aqui não há placa de vídeo.

@@ -1,0 +1,12 @@
+# Créditos da pasta campo/cidade
+
+| O quê | Fonte | Licença | Observação |
+|---|---|---|---|
+| Lotes, prédios, calçadas, curvas de nível, pontos cotados, postes, árvores, lixeiras, pontos de ônibus, eixos de rua | **GeoSampa**, Prefeitura de São Paulo (WMS e WFS públicos), consulta em 28/12/2026 | **[CC BY-SA 4.0](https://prefeitura.sp.gov.br/web/licenciamento/w/licen%C3%A7a-para-uso-de-dados-do-geosampa)** | crédito e **mesma licença** no que derivar dos dados |
+| Faixas e mão nos primeiros 170 m, uma perfumaria | © colaboradores do **OpenStreetMap** | ODbL 1.0 | já usado na `main` |
+| `texturas/cor.webp` e `relevo.webp` | Poly Haven (Painted Plaster Wall, Concrete Wall 008, Square Tiles 02, Granite Tile, Corrugated Iron, Concrete Pavement, Asphalt 02, Concrete Floor 02, Bark Brown 02, Leafy Grass, Cobblestone Floor 08) e ambientCG (Corrugated Steel 005) | CC0 1.0 | as mesmas de `paulista/assets`; juntadas e com a cor média retirada |
+| `texturas/letreiros.webp` | desenho nosso; nomes e grupos de pixo inventados. Letras: Anton, Archivo Black, Lora, Poppins (OFL) e DejaVu | nosso | |
+| Three.js r160 | mrdoob e colaboradores | MIT | |
+
+**Atenção à licença do GeoSampa.** A regra da casa é CC0 ou crédito simples, e esta exige também *mesma licença*. Enquanto o Victor não decidir, `dados/`, `gerador/entrada/` e a malha gerada ficam marcados como **CC BY-SA 4.0**. O código (`gerador/*.py`, `cidade.js`, `ver.html`) não deriva dos dados.
+Nada do Google foi consultado nesta etapa.
