@@ -1735,6 +1735,118 @@
 0.0
 ]
 ],
+"vidro-graos": [
+[
+"batida",
+0.98
+],
+[
+"vidro",
+0.02
+],
+[
+"metal",
+0.0
+]
+],
+"vidro-lam-cede": [
+[
+"batida",
+1.0
+],
+[
+"vidro",
+0.0
+],
+[
+"metal",
+0.0
+]
+],
+"vidro-lam-cresce": [
+[
+"pneu",
+1.0
+],
+[
+"rua",
+0.0
+],
+[
+"batida",
+0.0
+]
+],
+"vidro-lam-trinca": [
+[
+"batida",
+1.0
+],
+[
+"vidro",
+0.0
+],
+[
+"tiro",
+0.0
+]
+],
+"vidro-temp-estoura": [
+[
+"batida",
+1.0
+],
+[
+"vidro",
+0.0
+],
+[
+"pneu",
+0.0
+]
+],
+"aro-asfalto": [
+[
+"metal",
+1.0
+],
+[
+"pneu",
+0.0
+],
+[
+"batida",
+0.0
+]
+],
+"baque-junta": [
+[
+"fogos",
+0.5
+],
+[
+"luta",
+0.31
+],
+[
+"buzina",
+0.16
+]
+],
+"baque-tampa": [
+[
+"buzina",
+0.7
+],
+[
+"batida",
+0.3
+],
+[
+"metal",
+0.0
+]
+],
 "freada-inteira": [
 [
 "pneu",
@@ -1903,6 +2015,34 @@
 0.0
 ]
 ],
+"pneu-estoura": [
+[
+"batida",
+0.48
+],
+[
+"luta",
+0.47
+],
+[
+"SINT",
+0.04
+]
+],
+"pneu-esvazia": [
+[
+"RUIDO",
+1.0
+],
+[
+"ASPIRADOR",
+0.0
+],
+[
+"motor",
+0.0
+]
+],
 "pneu-molhado": [
 [
 "chuva",
@@ -1915,6 +2055,20 @@
 [
 "trovao",
 0.0
+]
+],
+"pneu-murcho": [
+[
+"passo",
+0.92
+],
+[
+"luta",
+0.04
+],
+[
+"fogos",
+0.02
 ]
 ],
 "pneu-pedra": [
@@ -1942,6 +2096,20 @@
 ],
 [
 "buzina",
+0.0
+]
+],
+"roda-raspa": [
+[
+"passo",
+0.99
+],
+[
+"ASPIRADOR",
+0.0
+],
+[
+"fogos",
 0.0
 ]
 ],
@@ -2057,6 +2225,20 @@
 0.0
 ]
 ],
+"escape-arrasta": [
+[
+"metal",
+1.0
+],
+[
+"batida",
+0.0
+],
+[
+"pneu",
+0.0
+]
+],
 "metal-arrasta": [
 [
 "pneu",
@@ -2141,6 +2323,34 @@
 0.0
 ]
 ],
+"agua-ferve": [
+[
+"chuva",
+0.76
+],
+[
+"RUIDO",
+0.17
+],
+[
+"VENTILADOR",
+0.03
+]
+],
+"biela-bate": [
+[
+"helicoptero",
+1.0
+],
+[
+"moto",
+0.0
+],
+[
+"motor",
+0.0
+]
+],
 "cabine-asfalto": [
 [
 "motor",
@@ -2197,6 +2407,20 @@
 0.0
 ]
 ],
+"cambio-arranha": [
+[
+"pneu",
+0.93
+],
+[
+"metal",
+0.06
+],
+[
+"clique",
+0.01
+]
+],
 "cinto-poe": [
 [
 "clique",
@@ -2222,6 +2446,76 @@
 ],
 [
 "buzina",
+0.0
+]
+],
+"correia-chia": [
+[
+"helicoptero",
+0.97
+],
+[
+"motor",
+0.03
+],
+[
+"moto",
+0.0
+]
+],
+"escape-estouro": [
+[
+"fogos",
+0.62
+],
+[
+"tiro",
+0.37
+],
+[
+"luta",
+0.0
+]
+],
+"escape-furado": [
+[
+"moto",
+1.0
+],
+[
+"motor",
+0.0
+],
+[
+"pneu",
+0.0
+]
+],
+"escape-furado-lenta": [
+[
+"motor",
+1.0
+],
+[
+"moto",
+0.0
+],
+[
+"VENTILADOR",
+0.0
+]
+],
+"extintor": [
+[
+"RUIDO",
+1.0
+],
+[
+"ASPIRADOR",
+0.0
+],
+[
+"motor",
 0.0
 ]
 ],
@@ -2281,6 +2575,20 @@
 0.0
 ]
 ],
+"motor-trava": [
+[
+"metal",
+1.0
+],
+[
+"batida",
+0.0
+],
+[
+"buzina",
+0.0
+]
+],
 "partida-diesel": [
 [
 "moto",
@@ -2334,6 +2642,20 @@
 ],
 [
 "buzina",
+0.0
+]
+],
+"partida-nao-pega": [
+[
+"motor",
+0.92
+],
+[
+"moto",
+0.08
+],
+[
+"ASPIRADOR",
 0.0
 ]
 ],
@@ -2446,6 +2768,20 @@
 ],
 [
 "rua",
+0.0
+]
+],
+"vento-janela": [
+[
+"RUIDO",
+0.97
+],
+[
+"trovao",
+0.03
+],
+[
+"chuva",
 0.0
 ]
 ],
@@ -2841,6 +3177,20 @@
 0.0
 ]
 ],
+"passo-caco": [
+[
+"vidro",
+1.0
+],
+[
+"passo",
+0.0
+],
+[
+"metal",
+0.0
+]
+],
 "passo-calcada": [
 [
 "passo",
@@ -2925,6 +3275,20 @@
 0.0
 ]
 ],
+"passo-folha": [
+[
+"passo",
+1.0
+],
+[
+"buzina",
+0.0
+],
+[
+"motor",
+0.0
+]
+],
 "passo-grama": [
 [
 "passo",
@@ -2932,6 +3296,20 @@
 ],
 [
 "batida",
+0.0
+],
+[
+"buzina",
+0.0
+]
+],
+"passo-ladrilho": [
+[
+"passo",
+1.0
+],
+[
+"luta",
 0.0
 ],
 [
@@ -3233,6 +3611,20 @@
 0.0
 ]
 ],
+"caminhao-lixo": [
+[
+"rua",
+0.96
+],
+[
+"metro",
+0.04
+],
+[
+"batida",
+0.0
+]
+],
 "carro-passa": [
 [
 "rua",
@@ -3429,6 +3821,34 @@
 0.0
 ]
 ],
+"porta-aco-desce": [
+[
+"metal",
+1.0
+],
+[
+"moto",
+0.0
+],
+[
+"batida",
+0.0
+]
+],
+"porta-aco-sobe": [
+[
+"metal",
+0.83
+],
+[
+"batida",
+0.17
+],
+[
+"pneu",
+0.0
+]
+],
 "portao": [
 [
 "pneu",
@@ -3457,6 +3877,146 @@
 0.0
 ]
 ],
+"bar-gente": [
+[
+"gente",
+1.0
+],
+[
+"vidro",
+0.0
+],
+[
+"metal",
+0.0
+]
+],
+"bar-radio": [
+[
+"trovao",
+0.83
+],
+[
+"vidro",
+0.12
+],
+[
+"chuva",
+0.03
+]
+],
+"cachorro": [
+[
+"SINT",
+0.99
+],
+[
+"buzina",
+0.01
+],
+[
+"sirene",
+0.0
+]
+],
+"camelo-mexe": [
+[
+"SINT",
+0.72
+],
+[
+"batida",
+0.27
+],
+[
+"sirene",
+0.01
+]
+],
+"camelo-monta": [
+[
+"pneu",
+1.0
+],
+[
+"batida",
+0.0
+],
+[
+"metal",
+0.0
+]
+],
+"fogo-grande": [
+[
+"trovao",
+0.49
+],
+[
+"batida",
+0.49
+],
+[
+"chuva",
+0.02
+]
+],
+"fogo-medio": [
+[
+"chuva",
+0.99
+],
+[
+"RUIDO",
+0.01
+],
+[
+"trovao",
+0.0
+]
+],
+"fogo-pega": [
+[
+"batida",
+0.82
+],
+[
+"trovao",
+0.16
+],
+[
+"fogos",
+0.02
+]
+],
+"fogo-pequeno": [
+[
+"chuva",
+0.62
+],
+[
+"fogos",
+0.38
+],
+[
+"RUIDO",
+0.0
+]
+],
+"gari-varre": [
+[
+"passo",
+1.0
+],
+[
+"ASPIRADOR",
+0.0
+],
+[
+"RUIDO",
+0.0
+]
+],
 "multidao": [
 [
 "gente",
@@ -3468,6 +4028,20 @@
 ],
 [
 "metro",
+0.0
+]
+],
+"papel-vento": [
+[
+"passo",
+1.0
+],
+[
+"batida",
+0.0
+],
+[
+"motor",
 0.0
 ]
 ],
@@ -3539,6 +4113,48 @@
 [
 "sirene",
 0.0
+]
+],
+"pinga-ar": [
+[
+"agua",
+0.99
+],
+[
+"clique",
+0.01
+],
+[
+"chuva",
+0.0
+]
+],
+"pombo-arrulha": [
+[
+"batida",
+0.92
+],
+[
+"trovao",
+0.07
+],
+[
+"helicoptero",
+0.0
+]
+],
+"pombo-voa": [
+[
+"JOGO",
+0.78
+],
+[
+"passo",
+0.21
+],
+[
+"fogos",
+0.01
 ]
 ],
 "ui-confirma": [

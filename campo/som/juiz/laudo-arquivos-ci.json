@@ -3550,6 +3550,230 @@
 ],
 "gabarito": "impacto"
 },
+"vidro-graos": {
+"nota": 9.5,
+"passa": true,
+"ouviu": [
+[
+"Breaking",
+0.71
+],
+[
+"Glass",
+0.6
+],
+[
+"Chink, clink",
+0.38
+],
+[
+"Sound effect",
+0.09
+]
+],
+"certo": 0.71,
+"errado": [
+"Music",
+0.02
+],
+"gabarito": "vidro-graos"
+},
+"vidro-lam-cede": {
+"nota": 7.0,
+"passa": true,
+"ouviu": [
+[
+"Crack",
+0.45
+],
+[
+"Crushing",
+0.17
+],
+[
+"Breaking",
+0.16
+],
+[
+"Glass",
+0.05
+]
+],
+"certo": 0.45,
+"errado": [
+"Crushing",
+0.17
+],
+"gabarito": "vidro-lam-cede"
+},
+"vidro-lam-cresce": {
+"nota": 2.4,
+"passa": false,
+"ouviu": [
+[
+"Single-lens reflex camera",
+0.13
+],
+[
+"Crack",
+0.05
+],
+[
+"Crunch",
+0.04
+],
+[
+"Crushing",
+0.04
+]
+],
+"certo": 0.05,
+"errado": [
+"Single-lens reflex camera",
+0.13
+],
+"gabarito": "vidro-lam-cresce"
+},
+"vidro-lam-trinca": {
+"nota": 9.0,
+"passa": true,
+"ouviu": [
+[
+"Breaking",
+0.46
+],
+[
+"Glass",
+0.39
+],
+[
+"Chink, clink",
+0.14
+],
+[
+"Sound effect",
+0.13
+]
+],
+"certo": 0.46,
+"errado": [
+"Crushing",
+0.03
+],
+"gabarito": "vidro-lam-trinca"
+},
+"vidro-temp-estoura": {
+"nota": 9.4,
+"passa": true,
+"ouviu": [
+[
+"Glass",
+0.77
+],
+[
+"Breaking",
+0.68
+],
+[
+"Shatter",
+0.25
+],
+[
+"Chink, clink",
+0.23
+]
+],
+"certo": 0.77,
+"errado": [
+"Music",
+0.03
+],
+"gabarito": "vidro-temp-estoura"
+},
+"aro-asfalto": {
+"nota": 2.2,
+"passa": false,
+"ouviu": [
+[
+"Mechanisms",
+0.18
+],
+[
+"Ratchet, pawl",
+0.11
+],
+[
+"Gears",
+0.09
+],
+[
+"Scissors",
+0.05
+]
+],
+"certo": 0.04,
+"errado": [
+"Ratchet, pawl",
+0.11
+],
+"gabarito": "aro-asfalto"
+},
+"baque-junta": {
+"nota": 0.1,
+"passa": false,
+"ouviu": [
+[
+"Heart murmur",
+0.23
+],
+[
+"Whoosh, swoosh, swish",
+0.06
+],
+[
+"Sound effect",
+0.06
+],
+[
+"Heart sounds, heartbeat",
+0.06
+]
+],
+"certo": 0.0,
+"errado": [
+"Heart murmur",
+0.23
+],
+"gabarito": "baque-junta"
+},
+"baque-tampa": {
+"nota": 0.6,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.21
+],
+[
+"Sound effect",
+0.15
+],
+[
+"Whoosh, swoosh, swish",
+0.09
+],
+[
+"Whack, thwack",
+0.03
+]
+],
+"certo": 0.01,
+"errado": [
+"Music",
+0.21
+],
+"gabarito": "baque-tampa"
+},
 "freada-inteira": {
 "nota": 9.6,
 "passa": true,
@@ -3886,6 +4110,62 @@
 ],
 "gabarito": "pneu"
 },
+"pneu-estoura": {
+"nota": 0.8,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.22
+],
+[
+"Whoosh, swoosh, swish",
+0.1
+],
+[
+"Whack, thwack",
+0.04
+],
+[
+"Slam",
+0.02
+]
+],
+"certo": 0.01,
+"errado": [
+"Whoosh, swoosh, swish",
+0.1
+],
+"gabarito": "pneu-estoura"
+},
+"pneu-esvazia": {
+"nota": 8.5,
+"passa": true,
+"ouviu": [
+[
+"Steam",
+0.33
+],
+[
+"Hiss",
+0.28
+],
+[
+"Spray",
+0.05
+],
+[
+"Jet engine",
+0.04
+]
+],
+"certo": 0.33,
+"errado": [
+"Jet engine",
+0.04
+],
+"gabarito": "pneu-esvazia"
+},
 "pneu-molhado": {
 "nota": 6.1,
 "passa": true,
@@ -3913,6 +4193,34 @@
 0.09
 ],
 "gabarito": "pneu-molhado"
+},
+"pneu-murcho": {
+"nota": 3.4,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.16
+],
+[
+"Synthesizer",
+0.1
+],
+[
+"Knock",
+0.09
+],
+[
+"Tap",
+0.09
+]
+],
+"certo": 0.09,
+"errado": [
+"Music",
+0.16
+],
+"gabarito": "pneu-murcho"
 },
 "pneu-pedra": {
 "nota": 7.8,
@@ -3969,6 +4277,34 @@
 0.01
 ],
 "gabarito": "pneu"
+},
+"roda-raspa": {
+"nota": 9.3,
+"passa": true,
+"ouviu": [
+[
+"Rub",
+0.44
+],
+[
+"Sanding",
+0.23
+],
+[
+"Wood",
+0.09
+],
+[
+"Filing (rasp)",
+0.03
+]
+],
+"certo": 0.44,
+"errado": [
+"Animal",
+0.01
+],
+"gabarito": "roda-raspa"
 },
 "bate-concreto": {
 "nota": 5.2,
@@ -4194,6 +4530,34 @@
 ],
 "gabarito": "batida"
 },
+"escape-arrasta": {
+"nota": 0.4,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.47
+],
+[
+"Drum machine",
+0.1
+],
+[
+"Sound effect",
+0.08
+],
+[
+"Musical instrument",
+0.08
+]
+],
+"certo": 0.02,
+"errado": [
+"Music",
+0.47
+],
+"gabarito": "escape-arrasta"
+},
 "metal-arrasta": {
 "nota": 0.2,
 "passa": false,
@@ -4362,6 +4726,62 @@
 ],
 "gabarito": "vidro"
 },
+"agua-ferve": {
+"nota": 8.5,
+"passa": true,
+"ouviu": [
+[
+"Boiling",
+0.26
+],
+[
+"Gurgling",
+0.11
+],
+[
+"Liquid",
+0.08
+],
+[
+"Stomach rumble",
+0.07
+]
+],
+"certo": 0.26,
+"errado": [
+"Vehicle",
+0.02
+],
+"gabarito": "agua-ferve"
+},
+"biela-bate": {
+"nota": 6.2,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.31
+],
+[
+"Engine",
+0.22
+],
+[
+"Vibration",
+0.17
+],
+[
+"Idling",
+0.13
+]
+],
+"certo": 0.31,
+"errado": [
+"Vibration",
+0.17
+],
+"gabarito": "biela-bate"
+},
 "cabine-asfalto": {
 "nota": 7.2,
 "passa": true,
@@ -4474,6 +4894,34 @@
 ],
 "gabarito": "cambio"
 },
+"cambio-arranha": {
+"nota": 8.2,
+"passa": true,
+"ouviu": [
+[
+"Mechanisms",
+0.24
+],
+[
+"Gears",
+0.11
+],
+[
+"Ratchet, pawl",
+0.09
+],
+[
+"Creak",
+0.03
+]
+],
+"certo": 0.24,
+"errado": [
+"Creak",
+0.03
+],
+"gabarito": "cambio-arranha"
+},
 "cinto-poe": {
 "nota": 3.3,
 "passa": false,
@@ -4529,6 +4977,146 @@
 0.04
 ],
 "gabarito": "cinto"
+},
+"correia-chia": {
+"nota": 2.8,
+"passa": false,
+"ouviu": [
+[
+"Frog",
+0.09
+],
+[
+"Tools",
+0.05
+],
+[
+"Whir",
+0.05
+],
+[
+"Engine",
+0.04
+]
+],
+"certo": 0.04,
+"errado": [
+"Frog",
+0.09
+],
+"gabarito": "correia-chia"
+},
+"escape-estouro": {
+"nota": 0.8,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.34
+],
+[
+"Slap, smack",
+0.22
+],
+[
+"Knock",
+0.06
+],
+[
+"Door",
+0.04
+]
+],
+"certo": 0.02,
+"errado": [
+"Slap, smack",
+0.22
+],
+"gabarito": "escape-estouro"
+},
+"escape-furado": {
+"nota": 6.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.36
+],
+[
+"Car",
+0.29
+],
+[
+"Accelerating, revving, vroom",
+0.17
+],
+[
+"Rumble",
+0.16
+]
+],
+"certo": 0.36,
+"errado": [
+"Rumble",
+0.16
+],
+"gabarito": "escape-furado"
+},
+"escape-furado-lenta": {
+"nota": 7.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.49
+],
+[
+"Car",
+0.19
+],
+[
+"Idling",
+0.17
+],
+[
+"Medium engine (mid frequency)",
+0.16
+]
+],
+"certo": 0.49,
+"errado": [
+"Clatter",
+0.12
+],
+"gabarito": "escape-furado"
+},
+"extintor": {
+"nota": 5.1,
+"passa": false,
+"ouviu": [
+[
+"Hiss",
+0.24
+],
+[
+"Snake",
+0.21
+],
+[
+"Steam",
+0.13
+],
+[
+"Spray",
+0.04
+]
+],
+"certo": 0.24,
+"errado": [
+"Snake",
+0.21
+],
+"gabarito": "extintor"
 },
 "freio-mao-puxa": {
 "nota": 0.8,
@@ -4642,6 +5230,34 @@
 ],
 "gabarito": "limpador"
 },
+"motor-trava": {
+"nota": 2.3,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.18
+],
+[
+"Music",
+0.11
+],
+[
+"Hammer",
+0.07
+],
+[
+"Knock",
+0.07
+]
+],
+"certo": 0.04,
+"errado": [
+"Music",
+0.11
+],
+"gabarito": "motor-trava"
+},
 "partida-diesel": {
 "nota": 8.9,
 "passa": true,
@@ -4753,6 +5369,34 @@
 0.11
 ],
 "gabarito": "partida"
+},
+"partida-nao-pega": {
+"nota": 3.5,
+"passa": false,
+"ouviu": [
+[
+"Tools",
+0.25
+],
+[
+"Engine",
+0.15
+],
+[
+"Drill",
+0.09
+],
+[
+"Vehicle",
+0.07
+]
+],
+"certo": 0.15,
+"errado": [
+"Tools",
+0.25
+],
+"gabarito": "partida-nao-pega"
 },
 "partida-pedal": {
 "nota": 3.5,
@@ -4977,6 +5621,34 @@
 0.23
 ],
 "gabarito": "trava-central"
+},
+"vento-janela": {
+"nota": 4.7,
+"passa": false,
+"ouviu": [
+[
+"Motorboat, speedboat",
+0.35
+],
+[
+"Vehicle",
+0.33
+],
+[
+"Boat, Water vehicle",
+0.31
+],
+[
+"Wind noise (microphone)",
+0.25
+]
+],
+"certo": 0.33,
+"errado": [
+"Motorboat, speedboat",
+0.35
+],
+"gabarito": "vento-janela"
 },
 "vidro-eletrico-desce": {
 "nota": 9.3,
@@ -5762,6 +6434,34 @@
 ],
 "gabarito": "passo-brita"
 },
+"passo-caco": {
+"nota": 2.6,
+"passa": false,
+"ouviu": [
+[
+"Speech",
+0.46
+],
+[
+"Chink, clink",
+0.26
+],
+[
+"Glass",
+0.17
+],
+[
+"Crack",
+0.13
+]
+],
+"certo": 0.17,
+"errado": [
+"Speech",
+0.46
+],
+"gabarito": "passo-caco"
+},
 "passo-calcada": {
 "nota": 6.9,
 "passa": true,
@@ -5930,6 +6630,34 @@
 ],
 "gabarito": "passo"
 },
+"passo-folha": {
+"nota": 5.2,
+"passa": false,
+"ouviu": [
+[
+"Walk, footsteps",
+0.1
+],
+[
+"Sound effect",
+0.09
+],
+[
+"Crackle",
+0.07
+],
+[
+"Crunch",
+0.07
+]
+],
+"certo": 0.1,
+"errado": [
+"Crackle",
+0.07
+],
+"gabarito": "passo-folha"
+},
 "passo-grama": {
 "nota": 7.4,
 "passa": true,
@@ -5957,6 +6685,34 @@
 0.02
 ],
 "gabarito": "passo-grama"
+},
+"passo-ladrilho": {
+"nota": 4.5,
+"passa": false,
+"ouviu": [
+[
+"Bouncing",
+0.14
+],
+[
+"Walk, footsteps",
+0.13
+],
+[
+"Basketball bounce",
+0.13
+],
+[
+"Sound effect",
+0.1
+]
+],
+"certo": 0.13,
+"errado": [
+"Bouncing",
+0.14
+],
+"gabarito": "passo-ladrilho"
 },
 "passo-lama": {
 "nota": 5.6,
@@ -6546,6 +7302,34 @@
 ],
 "gabarito": "aviao"
 },
+"caminhao-lixo": {
+"nota": 8.7,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.66
+],
+[
+"Car",
+0.29
+],
+[
+"Bus",
+0.17
+],
+[
+"Motor vehicle (road)",
+0.15
+]
+],
+"certo": 0.66,
+"errado": [
+"Traffic noise, roadway noise",
+0.08
+],
+"gabarito": "caminhao-lixo"
+},
 "carro-passa": {
 "nota": 8.1,
 "passa": true,
@@ -6938,6 +7722,62 @@
 ],
 "gabarito": "onibus"
 },
+"porta-aco-desce": {
+"nota": 7.5,
+"passa": true,
+"ouviu": [
+[
+"Mechanisms",
+0.27
+],
+[
+"Gears",
+0.22
+],
+[
+"Ratchet, pawl",
+0.14
+],
+[
+"Chink, clink",
+0.07
+]
+],
+"certo": 0.27,
+"errado": [
+"Chink, clink",
+0.07
+],
+"gabarito": "porta-aco"
+},
+"porta-aco-sobe": {
+"nota": 3.6,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.07
+],
+[
+"Bicycle",
+0.05
+],
+[
+"Music",
+0.04
+],
+[
+"Door",
+0.04
+]
+],
+"certo": 0.04,
+"errado": [
+"Bicycle",
+0.05
+],
+"gabarito": "porta-aco"
+},
 "portao": {
 "nota": 6.3,
 "passa": true,
@@ -6994,6 +7834,286 @@
 ],
 "gabarito": "augusta-noite"
 },
+"bar-gente": {
+"nota": 9.1,
+"passa": true,
+"ouviu": [
+[
+"Speech",
+0.78
+],
+[
+"Chink, clink",
+0.4
+],
+[
+"Inside, public space",
+0.18
+],
+[
+"Dishes, pots, and pans",
+0.09
+]
+],
+"certo": 0.78,
+"errado": [
+"Glass",
+0.06
+],
+"gabarito": "bar-gente"
+},
+"bar-radio": {
+"nota": 9.2,
+"passa": true,
+"ouviu": [
+[
+"Music",
+0.89
+],
+[
+"Guitar",
+0.77
+],
+[
+"Musical instrument",
+0.75
+],
+[
+"Plucked string instrument",
+0.73
+]
+],
+"certo": 0.89,
+"errado": [
+"Electric guitar",
+0.06
+],
+"gabarito": "bar-radio"
+},
+"cachorro": {
+"nota": 7.9,
+"passa": true,
+"ouviu": [
+[
+"Animal",
+0.78
+],
+[
+"Dog",
+0.76
+],
+[
+"Domestic animals, pets",
+0.69
+],
+[
+"Bark",
+0.52
+]
+],
+"certo": 0.76,
+"errado": [
+"Canidae, dogs, wolves",
+0.19
+],
+"gabarito": "cachorro"
+},
+"camelo-mexe": {
+"nota": 4.4,
+"passa": false,
+"ouviu": [
+[
+"Crackle",
+0.16
+],
+[
+"Crushing",
+0.1
+],
+[
+"Crunch",
+0.1
+],
+[
+"Rustle",
+0.08
+]
+],
+"certo": 0.1,
+"errado": [
+"Crushing",
+0.1
+],
+"gabarito": "camelo-mexe"
+},
+"camelo-monta": {
+"nota": 2.6,
+"passa": false,
+"ouviu": [
+[
+"Music",
+0.33
+],
+[
+"Thunk",
+0.17
+],
+[
+"Door",
+0.12
+],
+[
+"Musical instrument",
+0.08
+]
+],
+"certo": 0.12,
+"errado": [
+"Music",
+0.33
+],
+"gabarito": "camelo-monta"
+},
+"fogo-grande": {
+"nota": 4.1,
+"passa": false,
+"ouviu": [
+[
+"Wind noise (microphone)",
+0.16
+],
+[
+"Wind",
+0.13
+],
+[
+"Fire",
+0.12
+],
+[
+"Clip-clop",
+0.08
+]
+],
+"certo": 0.12,
+"errado": [
+"Wind noise (microphone)",
+0.16
+],
+"gabarito": "fogo-grande"
+},
+"fogo-medio": {
+"nota": 6.0,
+"passa": true,
+"ouviu": [
+[
+"Fire",
+0.26
+],
+[
+"Wind noise (microphone)",
+0.15
+],
+[
+"Wind",
+0.14
+],
+[
+"Eruption",
+0.07
+]
+],
+"certo": 0.26,
+"errado": [
+"Wind noise (microphone)",
+0.15
+],
+"gabarito": "fogo-medio"
+},
+"fogo-pega": {
+"nota": 7.8,
+"passa": true,
+"ouviu": [
+[
+"Fire",
+0.3
+],
+[
+"Eruption",
+0.08
+],
+[
+"Explosion",
+0.07
+],
+[
+"Wind noise (microphone)",
+0.07
+]
+],
+"certo": 0.3,
+"errado": [
+"Wind noise (microphone)",
+0.07
+],
+"gabarito": "fogo-pega"
+},
+"fogo-pequeno": {
+"nota": 7.7,
+"passa": true,
+"ouviu": [
+[
+"Fire",
+0.29
+],
+[
+"Crackle",
+0.15
+],
+[
+"Rustle",
+0.07
+],
+[
+"Static",
+0.07
+]
+],
+"certo": 0.29,
+"errado": [
+"Static",
+0.07
+],
+"gabarito": "fogo-pequeno"
+},
+"gari-varre": {
+"nota": 8.4,
+"passa": true,
+"ouviu": [
+[
+"Rub",
+0.21
+],
+[
+"Sanding",
+0.1
+],
+[
+"Hiss",
+0.02
+],
+[
+"Whoosh, swoosh, swish",
+0.02
+]
+],
+"certo": 0.21,
+"errado": [
+"Hiss",
+0.02
+],
+"gabarito": "gari-varre"
+},
 "multidao": {
 "nota": 9.1,
 "passa": true,
@@ -7021,6 +8141,34 @@
 0.05
 ],
 "gabarito": "multidao"
+},
+"papel-vento": {
+"nota": 2.5,
+"passa": false,
+"ouviu": [
+[
+"Crushing",
+0.16
+],
+[
+"Crackle",
+0.12
+],
+[
+"Crunch",
+0.09
+],
+[
+"Crumpling, crinkling",
+0.06
+]
+],
+"certo": 0.06,
+"errado": [
+"Crushing",
+0.16
+],
+"gabarito": "papel-vento"
 },
 "parque-folhas": {
 "nota": 2.7,
@@ -7161,6 +8309,90 @@
 0.15
 ],
 "gabarito": "ambiente"
+},
+"pinga-ar": {
+"nota": 8.9,
+"passa": true,
+"ouviu": [
+[
+"Plop",
+0.38
+],
+[
+"Drip",
+0.14
+],
+[
+"Sound effect",
+0.05
+],
+[
+"Music",
+0.03
+]
+],
+"certo": 0.38,
+"errado": [
+"Music",
+0.03
+],
+"gabarito": "pinga-ar"
+},
+"pombo-arrulha": {
+"nota": 9.3,
+"passa": true,
+"ouviu": [
+[
+"Bird",
+0.85
+],
+[
+"Pigeon, dove",
+0.81
+],
+[
+"Coo",
+0.51
+],
+[
+"Bird vocalization, bird call, bird song",
+0.37
+]
+],
+"certo": 0.85,
+"errado": [
+"Chirp, tweet",
+0.04
+],
+"gabarito": "pombo-arrulha"
+},
+"pombo-voa": {
+"nota": 1.7,
+"passa": false,
+"ouviu": [
+[
+"Sound effect",
+0.13
+],
+[
+"Slap, smack",
+0.08
+],
+[
+"Crack",
+0.03
+],
+[
+"Inside, small room",
+0.02
+]
+],
+"certo": 0.02,
+"errado": [
+"Slap, smack",
+0.08
+],
+"gabarito": "pombo-voa"
 },
 "ui-confirma": {
 "nota": 6.4,
