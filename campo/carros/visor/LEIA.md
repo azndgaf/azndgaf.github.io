@@ -146,3 +146,10 @@ Rua com 40 carros: 23 desenhos e 845 mil triângulos, já com a sombra. **60 qps
 - **Teste:** `NM=<node_modules> node teste/forma.mjs`. Foto do jogo: `teste/img/jogo/contato.jpg`.
 - **Medido no jogo, só no Tor Quintal:** folga da porta 4 mm; 0 mm no chão; em 60 peças soltas junto do carro, 6 ficaram apoiadas entre 4 e 9 mm dentro da lataria. No instante em que cai, a peça ainda pode estar dentro do carro (tampa, 186 mm) e é empurrada para fora em menos de 1,2 s.
 
+
+## Dano da moto `street160` (28/12)
+Página de prova: `moto/index.html` (clique bate; botões derrubam). Regra em `moto/regra.js`, sem Three; desenho em `moto/moto.js`. Uso, no topo do arquivo.
+- **O que quebra:** retrovisor gira, trinca e sai; seta pendura e sai; pedaleira e manete dobram e saem; baú destranca, a tampa abre de verdade e cai; tanque amassa e vaza; roda fica torta e ovalada; garfo recua até 8°; para-lama e placa saem; farol e lanterna trincam; o que arrasta no chão fica ralado.
+- **`M.efeito()`** devolve o que muda para dirigir (`bate` e `bamba` em metros, por roda, `garfo`, `guidao`, `freioF`, `pe`). `M.solta(nome)` devolve a peça com peso e cascos. `M.guarda()` e `M.abre()` para o jogo salvo.
+- **Teste:** `NM=<node_modules> node teste/moto.mjs [pasta]`. Fotos em `teste/img/moto.jpg`.
+- **Estimado:** todos os limites em joules e os pesos das peças. **Custo:** 101 desenhos no L0, só para a moto que já apanhou; 175 a 240 ms para montar, sem placa. `M.daFisica(evento, moto)` está escrito, mas não foi testado com um evento de verdade.

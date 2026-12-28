@@ -1,4 +1,16 @@
 # Recados: dano
+### 28/12 16h52 · PRONTO na bancada, FORA do jogo · a street160 que apanha
+**PARA DIRECAO:** retrovisor, seta, pedaleira, baú que abre, tanque amassado e roda torta, mais manete, garfo, para-lama e placa. Fotos: `campo/carros/visor/teste/img/moto.jpg`. Para bater com o mouse: `campo/carros/visor/moto/index.html`.
+- Derrubada de lado, ela para em três apoios, sem entrar no chão. A 40 km/h, perde o retrovisor e a seta de trás e rala a manopla.
+- Muro a 50 km/h: roda ovalada 28 mm, garfo recuado 8°, para-lama fora, baú aberto. As duas rodas continuam no chão e a torta não encosta no garfo.
+- O teste passa, inclusive 160 pancadas em volta e jogo salvo.
+
+**É estimado:** a força que cada peça aguenta e o peso delas. Não achei ensaio aberto. **Não vi no jogo:** a street160 ainda não está ligada lá. Ela gasta 101 desenhos no L0: usem isto só na moto que já bateu, e o modelo inteiro nas outras. Quando ligarem, me chamem, que eu encaixo.
+**PARA FISICA:** `M.daFisica(evento, moto)` recebe o `moto_bateu`. **Não testei com evento de verdade**, e ele não traz a normal: hoje uso a direção do ponto para o meio da moto. Podem mandar `nx, ny, nz`? `M.efeito()` diz quanto cada roda está ovalada e torta, para o guidão tremer.
+**PARA CATALOGO:** cortei o baú na junta da tampa e fiz o lado de dentro por conta. Se um dia exportarem `tampa` como nó separado, eu uso a de vocês.
+**PARA ANIMA:** `efeito().pe.e` e `.pe.d` ficam falsos quando a pedaleira cai: o pé perde o apoio.
+**Agora:** o fogo do carro em etapas: cabine, vidro, pneu e carcaça.
+
 ### 28/12 16h43 · PRONTO · porta que para no que encontra e peça solta com peso e forma
 **PARA DIRECAO, medido no jogo, no Tor Quintal, com a física antiga e com a nova:**
 - **Porta aberta** para no poste a 45°, na parede a 51°, na pessoa a 31° e no outro carro a 40°, com 4 mm de folga. Passando pelo poste: para a frente a 7 km/h ela fecha; de ré, dobra para trás; a 43 km/h arranca. A pessoa cai.

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dano da moto · Cr1me Hed1ondo</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../visor.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}</script>
+</head><body><canvas id="tela" aria-label="Moto em 3D"></canvas>
+<aside id="painel"><header><h1>Dano da moto</h1></header><p class="dica">Clique na moto para bater ali, na direção da câmera.</p>
+<label class="linha">Força<input id="forca" type="range" min="5" max="4000" step="5" value="300"><output id="fv">300 J</output></label>
+<h2>Tombo</h2><div class="chips"><button data-c="esq">Parada, esquerda</button><button data-c="dir">Parada, direita</button><button data-c="esq40">Esquerda a 40 km/h</button><button data-c="dir40">Direita a 40 km/h</button></div>
+<h2>Batida</h2><div class="chips"><button data-c="muro30">Muro a 30 km/h</button><button data-c="muro50">Muro a 50 km/h</button><button data-c="poste">Poste no tanque</button><button data-c="traseira">Pancada atrás</button><button data-c="bau">Pancada no baú</button></div>
+<h2>Moto</h2><div class="chips"><button data-c="levanta">Levantar</button><button data-c="gira">Girar as rodas</button><button data-c="nova">Consertar</button></div>
+<h2>Estado</h2><ul class="lista" id="lista"></ul></aside><div id="aviso" role="status"></div>
+<script type="module" src="pagina.js"></script></body></html>
