@@ -24,7 +24,7 @@ async function monta(){
   if (ks.length > 1) extras.shift(); else if (!u) carro.poeFachos(); const F = carro.F; amb.contato.scale.set((F.larg + .5), 1, F.comp + .5); amb.contato.position.z = (F.frente + F.tras) / 2; amb.contato.visible = ks.length === 1;
   $('#abrir').innerHTML = ''; const nomes = { porta_f_e: 'Porta diant. esq.', porta_f_d: 'Porta diant. dir.', porta_t_e: 'Porta tras. esq.', porta_t_d: 'Porta tras. dir.', capo: 'Capô', tampa: 'Tampa' };
   for (const n in nomes) if (F.dobra[n]){ const b = document.createElement('button'); b.textContent = nomes[n]; b.className = alvo[n] ? 'on' : ''; b.onclick = () => { alvo[n] = alvo[n] ? 0 : 1; b.classList.toggle('on', !!alvo[n]); }; $('#abrir').append(b); }
-  todosC().forEach((c) => { c.dirige(est); for (const n in aberto) c.abrir(n, aberto[n]); }); envia(); V.pronto = true; if (V.aoMontar) V.aoMontar(carro); }
+  todosC().forEach((c) => { c.dirige(est); for (const n in aberto) c.abrir(n, aberto[n]); }); envia(); V.pronto = true; V.dano = null; if (V.aoMontar) V.aoMontar(carro); }
 const todosC = () => carro ? [carro, ...carro.outros] : [];
 V.monta = monta;
 // ---------- câmera
@@ -62,4 +62,4 @@ V.desenha = desenha; V.motorista = (y = 0, x = -.09) => { modoCam('motorista'); 
 function laco(t){ if (!V.parado) requestAnimationFrame(laco); const dt = Math.min(.1, (t - tp) / 1000 || .016); tp = t; desenha(dt); nq++; if (t - tq > 500){ $('#m-qps').textContent = Math.round(nq * 1000 / (t - tq)); nq = 0; tq = t; if (carro){ const k = V.conta(); $('#m-tri').textContent = k.triangulos.toLocaleString('pt-BR'); $('#m-des').textContent = renderer.info.render.calls; } } }
 V.conta = () => { let t = 0, d = 0; for (const c of todosC()){ const k = c.conta(); t += k.triangulos; d += k.desenhos; } return { triangulos: Math.round(t), desenhos: d }; };
 function tamanho(){ const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; const lado = w > 640 && !document.body.classList.contains('sem') ? 272 : 0; cam.setViewOffset(w, h, -lado / 2, 0, w, h); cam.updateProjectionMatrix(); } addEventListener('resize', tamanho); V.tamanho = tamanho; new MutationObserver(tamanho).observe(document.body, { attributes: true, attributeFilter: ['class'] }); tamanho();
-marca('#lod', '0'); await luz(Q.get('luz') || 'estudio'); vista('fq'); await monta(); if (!V.parado) requestAnimationFrame(laco); V.ok = true;
+marca('#lod', '0'); V.troca = (c) => { carro = V.carro = c; }; V.base = () => base; V.luzes = pintaLuz; await luz(Q.get('luz') || 'estudio'); vista('fq'); await monta(); if (!V.parado) requestAnimationFrame(laco); await import('./pista.js'); V.ok = true;

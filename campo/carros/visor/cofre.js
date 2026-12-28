@@ -19,4 +19,7 @@ export function cofre(F){
   { const { c, m } = P.bateria; poe('plastico', cx(m[0] * 2, m[1] * 2, m[2] * 2, 2), ...c); poe('painel_claro', cx(m[0] * 1.9, .008, m[2] * 1.9, 1), c[0], c[1] + m[1], c[2]); for (const s of [-1, 1]) poe('disco', cil(.009, .022, 8), c[0] + s * m[0] * .72, c[1] + m[1] + .012, c[2] + .04); }
   { const { c, m } = P.cambio; poe('disco', cx(m[0] * 1.8, m[1] * 1.7, m[2] * 1.6, 3), ...c); } { const { c, m } = P.fluido; poe('forro', cx(m[0] * 2, m[1] * 1.8, m[2] * 2, 2), ...c); poe('preto', cil(.025, .02, 12), c[0], c[1] + m[1], c[2]); }
   poe('preto', cx(F.larg * .62, .05, .05, 3), 0, F.alt * .485, F.frente - .30);      // travessa do trinco do capô
+  // alma dos para-choques e painel de trás: o que aparece quando a capa cai
+  const tE = F.rodas.t_e.z; poe('disco', cx(F.larg * .72, .10, .05, 10), 0, F.alt * .315, F.frente - .20); for (const s of [-1, 1]) poe('preto', cx(.07, .09, .30, 4), s * F.larg * .27, F.alt * .315, F.frente - .37);
+  poe('disco', cx(F.larg * .70, .10, .04, 10), 0, F.alt * .30, F.tras + .17); poe('pintura', new THREE.PlaneGeometry(F.larg * .80, F.alt * .24, 24, 8).rotateY(Math.PI), 0, F.alt * .285, F.tras + .235); for (const s of [-1, 1]) poe('preto', cx(.08, .09, .3, 4), s * F.larg * .27, F.alt * .26, F.tras + .4);
   return [...por].map(([mat, gs]) => ({ mat, gs })); }

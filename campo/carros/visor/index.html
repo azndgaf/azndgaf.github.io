@@ -21,8 +21,20 @@
     <label class="linha chk"><input type="checkbox" id="unico"> Material único (trânsito)</label><label class="linha chk"><input type="checkbox" id="arame"> Aramado</label>
     <h2>Modelo</h2><div class="linha"><select id="modelo" aria-label="Modelo"></select></div><p class="dica">Ou arraste um .glb para a tela.</p>
   </section>
-  <section data-aba="dano" hidden></section>
-  <section data-aba="pista" hidden></section>
+  <section data-aba="dano" hidden>
+    <p class="dica">Clique no carro para bater nele ali. A pancada entra na direção da câmera.</p>
+    <h2>Obstáculo</h2><div class="chips" id="d-forma"><button data-v="carro">Outro carro</button><button data-v="poste">Poste</button><button data-v="parede">Muro</button><button data-v="corpo">Corpo mole</button><button data-v="raspa">Raspão</button></div>
+    <label class="linha">Força<input id="d-dv" type="range" min="5" max="90" step="1" value="35"><output>35 km/h</output></label>
+    <h2>Mecânica</h2><div class="estado" id="d-mec"></div>
+    <label class="linha chk"><input type="checkbox" id="d-anda"> Motor ligado e andando</label>
+    <h2>Lataria</h2><ul class="lista" id="d-lista"></ul>
+    <button class="acao cheia" id="d-novo">Carro novo</button></section>
+  <section data-aba="pista" hidden>
+    <h2>Batidas de teste</h2><div class="chips" id="p-testes"></div>
+    <label class="linha chk"><input type="checkbox" id="p-lento"> Câmera lenta</label>
+    <h2>Dirigir</h2><button class="acao cheia" id="p-dirige">Entrar na pista</button>
+    <p class="dica"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> dirige, <kbd>Espaço</kbd> freio de mão, <kbd>C</kbd> câmera, <kbd>R</kbd> carro novo.</p>
+    <h2>Saúde do motor</h2><div class="estado" id="p-mec"></div></section>
 </aside>
 <div id="medidas"><span><b id="m-tri">–</b> triângulos</span><span><b id="m-des">–</b> desenhos</span><span><b id="m-qps">–</b> qps</span><span id="m-ex"></span></div>
 <div id="aviso" role="status"></div>

@@ -67,14 +67,21 @@ const VERT_COMUM = /* glsl */`
   #ifdef DANO
     attribute vec4 aRep; attribute vec4 aDan; attribute vec3 aRis; varying vec4 vDan; varying vec3 vRis; varying float vEst;
   #endif
-  varying vec3 vRep; varying vec3 vNl;`;
+  varying vec3 vRep; varying vec3 vNl;
+  #ifdef PNEU
+    uniform vec4 uRoda; uniform float uGiro, uMurcho;
+  #endif`;
 const VERT = /* glsl */`
   #ifdef DANO
     vRep = aRep.xyz; vEst = aRep.w; vDan = aDan; vRis = aRis;
   #else
     vRep = position;
   #endif
-  vNl = normal;`;
+  vNl = normal;
+  #ifdef PNEU
+  { vec2 q = transformed.yz - uRoda.yz; float cg = cos(uGiro), sg = sin(uGiro); q = vec2(cg*q.x - sg*q.y, sg*q.x + cg*q.y); float ch = -uRoda.w*(1. - .17*uMurcho), alt = smoothstep(0., -uRoda.w, q.x)*uMurcho;      // pneu murcho: a banda assenta no chão e o flanco dobra para fora
+    float d = max(0., ch - q.x); q.x = max(q.x, ch); transformed.x += sign(transformed.x - uRoda.x)*(alt*.018 + d*.5)*smoothstep(uRoda.w*.55, uRoda.w*.75, length(q)); q.y *= 1. + d*.6; transformed.yz = uRoda.yz + vec2(cg*q.x + sg*q.y, -sg*q.x + cg*q.y); }
+  #endif`;
 const FRAG_COMUM = /* glsl */`
   #ifdef DANO
     varying vec4 vDan; varying vec3 vRis; varying float vEst; float dSemV = 0., dFundo = 0., dNu = 0.;
@@ -86,36 +93,41 @@ const FRAG_NORMAL = /* glsl */`
   if (vDan.y > .01){
     vec3 fN = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); if (dot(fN, normal) < 0.) fN = -fN;
     float am = clamp(vDan.y, 0., 1.);
-    normal = normalize(mix(normal, fN, .55*smoothstep(.05, .5, am)));
+    normal = normalize(mix(normal, fN, .55*DUREZA*smoothstep(.08, .6, am)));
     vec3 q = vRep*26.; float e = .35, n0 = nC(q); vec3 gr = vec3(nC(q + vec3(e,0,0)), nC(q + vec3(0,e,0)), nC(q + vec3(0,0,e))) - n0;
     vec3 q2 = vRep*61.; float n2 = nC(q2); gr += .45*(vec3(nC(q2 + vec3(e,0,0)), nC(q2 + vec3(0,e,0)), nC(q2 + vec3(0,0,e))) - n2);
-    normal = normalize(normal - normalMatrix*gr*1.25*smoothstep(.02, .6, am)*DUREZA);
+    normal = normalize(normal - normalMatrix*gr*.30*smoothstep(.25, .9, am)*DUREZA);
   }
   #endif`;
 // tinta em camadas: verniz, tinta, fundo (primer) e o que houver embaixo. O risco corre no sentido em que o obstáculo deslizou
 const FRAG_TINTA = /* glsl */`
   #ifdef DANO
+  #ifndef BORRACHA
   { float rasp = clamp(vDan.x, 0., 1.), am = clamp(vDan.y, 0., 1.), est = clamp(vEst, 0., 1.);
     if (rasp + am + est > .01){
-      vec3 nR = normalize(vNl), dR = vRis - nR*dot(vRis, nR); float lR = length(dR); dR = lR > .01 ? dR/lR : normalize(cross(nR, vec3(.31, .9, .27))); vec3 aR = cross(nR, dR);
-      float al = dot(vRep, dR), at = dot(vRep, aR), torto = (nC(vRep*4.) - .5)*.03;
+      vec3 nR = abs(normalize(vNl)), dR = abs(vRis); float al, at;                     // o risco corre num dos eixos do carro: direção interpolada vértice a vértice faria redemoinho
+      if (dR.z >= dR.x && dR.z >= dR.y){ al = vRep.z; at = nR.x > nR.y ? vRep.y : vRep.x; } else if (dR.x >= dR.y){ al = vRep.x; at = nR.z > nR.y ? vRep.y : vRep.z; } else { al = vRep.y; at = nR.x > nR.z ? vRep.z : vRep.x; }
+      float torto = (nC(vRep*4.) - .5)*.03;
       float r1 = nC(vec3(al*3., (at + torto)*230., 1.)), r2 = nC(vec3(al*7. + 9., (at - torto*.5)*620., 5.)), r3 = nC(vec3(al*1.4, (at + torto)*46., 8.));
       float px = length(fwidth(vRep)); float longe = smoothstep(.0022, .009, px);                       // de longe o risco fino vira média, sem chuvisco
       r1 = mix(r1, .5, longe); r2 = mix(r2, .5, longe);
       float risco = smoothstep(1.02 - rasp*.62, 1.10 - rasp*.52, max(r1, max(r2*.97, r3*1.02)) + rasp*.16);
-      float lasca = nC(vRep*38.)*.58 + nC(vRep*97.)*.42;                                                // lascas onde a chapa dobrou seco
-      float solta = smoothstep(.0, .05, est*.9 + rasp*.30 - lasca);
+      float lasca = nC(vRep*52.)*.45 + nC(vRep*140.)*.35 + nC(vec3(al*20., at*150., 3.))*.2;                                                // lascas onde a chapa dobrou seco
+      float solta = smoothstep(.0, .05, est*.9 + rasp*.20 - lasca);
       dSemV = clamp(max(risco, max(solta, smoothstep(.15, .7, rasp)*.7)), 0., 1.);
-      dFundo = max(risco*smoothstep(.12, .45, rasp), solta);
-      dNu = max(risco*smoothstep(.42, .75, rasp)*smoothstep(.35, .62, r3 + rasp*.25), smoothstep(.10, .17, est*.9 + rasp*.30 - lasca));
+      dFundo = max(risco*smoothstep(.2, .6, rasp), solta);
+      dNu = max(risco*smoothstep(.42, .75, rasp)*smoothstep(.35, .62, r3 + rasp*.25), smoothstep(.10, .17, est*.9 + rasp*.20 - lasca));
     } }
+  #else
+    dFundo = .30*clamp(vDan.x, 0., 1.)*nC(vRep*40.);      // borracha ralada: só fica mais clara e fosca
+  #endif
   #endif`;
 const AVESSO = `if (!gl_FrontFacing){ material.clearcoat = 0.; material.diffuseColor *= .38; material.roughness = .7; material.specularColor *= .6; }\n`;
 const FRAG_TINTA_APLICA = /* glsl */`
   #ifdef DANO
     material.diffuseColor = mix(material.diffuseColor, vec3(.23, .235, .24), dFundo*.92);                // fundo cinza da fábrica
     #ifdef CHAPA
-      material.diffuseColor = mix(material.diffuseColor, vec3(.035), dNu); material.specularColor = mix(material.specularColor, vec3(.50, .505, .51), dNu); material.roughness = mix(material.roughness, .36, dNu);
+      material.diffuseColor = mix(material.diffuseColor, vec3(.13, .131, .135), dNu); material.specularColor = mix(material.specularColor, vec3(.36, .365, .37), dNu); material.roughness = mix(material.roughness, .46, dNu);
     #else
       material.diffuseColor = mix(material.diffuseColor, vec3(.035, .034, .033), dNu); material.roughness = mix(material.roughness, .8, dNu);
     #endif
@@ -160,14 +172,14 @@ const FRAG_VIDRO = /* glsl */`
 
 export function criaMateriais(op = {}){
   const U = { uCor: { value: new THREE.Color(op.cor || '#ab1a18') }, uFloco: { value: op.floco ?? 0 }, uMolhado: { value: 0 } }, cache = new Map(), tex = new Map(), todos = [];
-  function faz(nome, { peca = '', dano = false, proprio = false } = {}){
+  function faz(nome, { peca = '', dano = false, proprio = false, pneu = null } = {}){
     const t = TABELA[nome] || (console.warn('material sem ficha:', nome), { cor: [.5, 0, .5], r: .5, m: 0 }), plast = t.base === 'plastico' || /parachoque|retrovisor|calota|grade/.test(peca);
     const chave = nome + (dano ? '|d' : '') + (t.tinta && plast ? '|p' : ''); if (!proprio && cache.has(chave)) return cache.get(chave);
     const fisico = !!(t.v || t.vidro || t.pelo), m = fisico ? new THREE.MeshPhysicalMaterial() : new THREE.MeshStandardMaterial();
-    m.name = nome; m.color.setRGB(...t.cor, THREE.LinearSRGBColorSpace); m.roughness = t.r; m.metalness = t.m; m.envMapIntensity = t.env ?? (t.dentro ? .55 : 1); m.userData.ficha = t; m.defines = { ...m.defines, DUREZA: plast ? '.35' : '1.' };
+    m.name = nome; m.color.setRGB(...t.cor, THREE.LinearSRGBColorSpace); m.roughness = t.r; m.metalness = t.m; m.envMapIntensity = t.env ?? (t.dentro ? .55 : 1); m.userData.ficha = t; m.defines = { ...m.defines, DUREZA: plast ? '.15' : '1.' };
     if (t.v){ m.clearcoat = t.v; m.clearcoatRoughness = t.vr ?? .08; } if (t.pelo){ m.sheen = t.pelo; m.sheenRoughness = .6; m.sheenColor.setRGB(.3, .3, .32); }
-    if (!t.vidro) m.side = THREE.DoubleSide; if (dano) m.defines.DANO = 1; if (!plast) m.defines.CHAPA = 1;
-    const Um = {}; m.userData.U = Um;
+    if (!t.vidro) m.side = THREE.DoubleSide; if (dano) m.defines.DANO = 1; if (!plast && (t.tinta || t.m > .3)) m.defines.CHAPA = 1; if (/^(pneu|banda|pneu_lado|borracha)$/.test(nome)) m.defines.BORRACHA = 1;
+    const Um = {}; m.userData.U = Um; if (pneu){ m.defines.PNEU = 1; Um.uRoda = { value: new THREE.Vector4(pneu.x, pneu.y, pneu.z, pneu.raio) }; Um.uGiro = { value: 0 }; Um.uMurcho = { value: 0 }; }
     if (t.luz){ m.emissive.copy(m.color); m.emissiveIntensity = 0; }
     if (t.luzPainel){ m.emissive.copy(m.color); m.emissiveIntensity = 0; }
     if (t.vidro){ m.transparent = true; m.depthWrite = false; m.side = t.lente ? THREE.FrontSide : THREE.DoubleSide; m.specularIntensity = 1; m.ior = 1.52; Um.uTrin = { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }; Um.uEst = { value: new THREE.Vector4() }; Um.uMinA = { value: t.vidro }; if (t.lente){ m.emissive.copy(m.color); m.emissiveIntensity = 0; } }

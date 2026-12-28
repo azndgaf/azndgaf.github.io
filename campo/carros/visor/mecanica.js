@@ -36,7 +36,7 @@ export function criaMecanica({ xF = 1.22, xR = -1.24, len = 3.9, larg = 1.67, al
     // rodas: pancada na altura da roda, perto dela
     for (let i = 0; i < 4; i++){ const w = W[i], ex = w.x - g.x, ey = w.y - g.y, ez = w.z - g.z, al = ex * g.dx + ey * g.dy + ez * g.dz, fora = Math.hypot(ex - al * g.dx, (ey - al * g.dy) * .7, ez - al * g.dz), s = Math.max(0, al - R * Math.abs(g.dx) - .1), dir = h.roda === i;
       if (!dir && (al < -.25 || fora > meia + R * .7)) continue; const lat = Math.abs(g.dz), i0 = dir ? 0 : Math.max(0, f - s * .55) * (1 - sm(meia * .8, meia + R, fora)), forca = dir ? dv * .055 * (.35 + .65 * lat) : i0 * (.6 + lat); if (forca <= .03) continue;
-      est.susp[i] = lim(est.susp[i] - Math.max(0, forca - .05) * 1.7, 0, 1); est.toe[i] = lim(est.toe[i] + (g.dx < -.5 ? w.s : -w.s * Math.sign(ex + .01)) * forca * 26 * (.6 + .4 * rnd()), -24, 24); est.cambagem[i] = lim(est.cambagem[i] - forca * lat * 30, -26, 26);
+      est.susp[i] = lim(est.susp[i] - Math.max(0, forca - .05) * 1.7, 0, 1); est.toe[i] = lim(est.toe[i] + (g.dx < -.5 ? w.s : -w.s * Math.sign(ex + .01)) * forca * (lat > .5 ? 24 : 11) * (.6 + .4 * rnd()), -24, 24); est.cambagem[i] = lim(est.cambagem[i] - forca * lat * 30, -26, 26);
       if (forca > .13 || (dir && dv > 6.5)) est.pneu[i] = Math.min(est.pneu[i], forca > .2 || rnd() < .6 ? 0.999 : 1); if (est.pneu[i] < 1 && !furo[i]) furo[i] = forca > .25 ? .9 : .06 + rnd() * .12; est.freio[i] = lim(est.freio[i] - Math.max(0, forca - .16) * 2.2, 0, 1);
       if (lat > .5 && dv > 14 && forca > .3) est.roda[i] = 0; if (est.susp[i] <= 0 && dv > 12) est.roda[i] = 0; if (est.roda[i] === 0){ est.pneu[i] = 0; est.freio[i] = 0; } }
     // tranco forte na frente apaga o motor; ele tenta pegar de novo
