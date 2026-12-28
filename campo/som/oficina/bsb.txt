@@ -167,3 +167,46 @@
 970|Central locking horn (Kia Carnival)
 1713|Little Parisian Street
 480|Atmosphere Bar #2
+673|Damaged muffler 1 (parked car)
+674|Damaged muffler 2 (parked car)
+676|Damaged muffler 1 (Moving car)
+678|Damaged muffler 3 (Moving car)
+987|Big Branching Fire #1
+1340|Gasoline fire #1
+1341|Gasoline Fire #2
+1342|Gasoline fire #3
+149|Boiling water
+492|Small Broth in a Pot
+805|Pressure cooker
+1486|Air leak
+2205|Cracking ice #1
+2206|Cracking ice #2
+2207|Cracking ice #3
+2208|Cracking ice #4
+2470|Manual roller shutter, opening out. #1
+2472|Manual roller shutter, closing in. #1
+2473|Manual roller shutter, closing in. #2
+2475|Manual roller shutter, closing out. #2
+840|Flight of a Pigeon
+841|Pigeons fighting
+476|Flight of a pigeon
+2954|Barking Dog #2
+916|Barking dog #1
+2352|Old dog barking #1
+288|Barking Dogs
+163|Straw broom
+3577|Garbage truck #1
+3578|Garbage truck #2
+1523|Garbage bag in container
+670|Newspaper ball
+785|Paper
+1251|News Paper, Manipulations
+1384|Drops of water #1
+1386|Drops of Water #3
+137|Feet in Leaves #1
+2889|Feet in leaves #2
+551|Balloon: burst
+619|Medium chain
+1139|Firecracker with wick #3
+1140|Firecracker with wick #4
+773|Metal filing cabinet

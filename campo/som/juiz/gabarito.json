@@ -1,1338 +1,1979 @@
 {
-"motor": {
-"certo": [
-"Engine",
-"Medium engine (mid frequency)",
-"Idling",
-"Accelerating, revving, vroom",
-"Car",
-"Engine starting",
-"Heavy engine (low frequency)",
-"Light engine (high frequency)"
-],
-"neutro": [
-"Vehicle",
-"Car passing by",
-"Truck",
-"Motor vehicle (road)",
-"Engine knocking"
-]
-},
-"motor:onibus": {
-"certo": [
-"Engine",
-"Heavy engine (low frequency)",
-"Idling",
-"Bus",
-"Truck",
-"Air brake"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Medium engine (mid frequency)",
-"Car",
-"Accelerating, revving, vroom"
-]
-},
-"motor:diesel": {
-"certo": [
-"Engine",
-"Heavy engine (low frequency)",
-"Idling",
-"Truck",
-"Engine knocking",
-"Medium engine (mid frequency)"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Car",
-"Accelerating, revving, vroom",
-"Tractor"
-]
-},
-"motor:moto160": {
-"certo": [
-"Motorcycle",
-"Engine",
-"Accelerating, revving, vroom",
-"Idling",
-"Light engine (high frequency)",
-"Medium engine (mid frequency)"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Car"
-]
-},
-"motor:moto600": {
-"certo": [
-"Motorcycle",
-"Engine",
-"Accelerating, revving, vroom",
-"Idling",
-"Light engine (high frequency)",
-"Medium engine (mid frequency)"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Car"
-]
-},
-"motor:scooter": {
-"certo": [
-"Motorcycle",
-"Engine",
-"Accelerating, revving, vroom",
-"Idling",
-"Light engine (high frequency)",
-"Medium engine (mid frequency)"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Car"
-]
-},
-"motor:eletrico": {
-"certo": [
-"Car",
-"Engine",
-"Vehicle",
-"Motor vehicle (road)"
-],
-"neutro": [
-"Aircraft",
-"Fixed-wing aircraft, airplane",
-"Aircraft engine",
-"Jet engine",
-"Rumble",
-"Field recording",
-"Rail transport",
-"Train"
-],
-"min": 0.1,
-"por_que": "avião é neutro: um BMW i3 real, cru, recebe Aircraft de até 0,38"
-},
-"arma": {
-"certo": [
-"Gunshot, gunfire",
-"Machine gun",
-"Artillery fire",
-"Fusillade",
-"Cap gun"
-],
-"neutro": [
-"Explosion",
-"Burst, pop",
-"Boom"
-]
-},
-"arma-mec": {
-"certo": [
-"Clicking",
-"Click",
-"Tick",
-"Mechanisms",
-"Ratchet, pawl",
-"Clatter",
-"Clack",
-"Gunshot, gunfire",
-"Tools",
-"Clang",
-"Slam",
-"Scissors",
-"Coin (dropping)",
-"Typewriter",
-"Chop",
-"Filing (rasp)",
-"Keys jangling",
-"Cutlery, silverware"
-],
-"min": 0.02,
-"neutro": [
-"Single-lens reflex camera",
-"Camera",
-"Cap gun",
-"Ping",
-"Crack"
-],
-"por_que": "câmera reflex é neutra: um Glock 19 real (fs393734) recebe 0,30 dos mesmos juízes; o AudioSet não tem rótulo de manejo de arma"
-},
-"bala-passa": {
-"certo": [
-"Whip",
-"Gunshot, gunfire",
-"Whoosh, swoosh, swish",
-"Cap gun",
-"Burst, pop",
-"Fireworks",
-"Firecracker"
-],
-"neutro": [
-"Explosion",
-"Slap, smack"
-]
-},
-"capsula": {
-"certo": [
-"Coin (dropping)",
-"Clink",
-"Clang",
-"Tick",
-"Chink, clink",
-"Ding",
-"Keys jangling",
-"Bouncing",
-"Glass",
-"Cutlery, silverware",
-"Tinkle"
-],
-"min": 0.02
-},
-"impacto": {
-"certo": [
-"Smash, crash",
-"Thump, thud",
-"Bang",
-"Breaking",
-"Glass",
-"Shatter",
-"Gunshot, gunfire",
-"Clang",
-"Slam",
-"Crack",
-"Crushing",
-"Whack, thwack"
-],
-"neutro": [
-"Explosion",
-"Burst, pop"
-],
-"min": 0.03
-},
-"impacto-corpo": {
-"certo": [
-"Thump, thud",
-"Whack, thwack",
-"Slap, smack",
-"Smash, crash",
-"Thunk"
-],
-"min": 0.03
-},
-"pneu": {
-"certo": [
-"Tire squeal",
-"Skidding"
-],
-"neutro": [
-"Vehicle",
-"Car",
-"Motor vehicle (road)",
-"Race car, auto racing",
-"Accelerating, revving, vroom",
-"Car passing by",
-"Squeal"
-]
-},
-"pneu-agua": {
-"certo": [
-"Car passing by",
-"Car",
-"Traffic noise, roadway noise",
-"Vehicle",
-"Motor vehicle (road)",
-"Rain",
-"Rain on surface",
-"Water"
-],
-"min": 0.05
-},
-"pneu-molhado": {
-"certo": [
-"Vehicle",
-"Car",
-"Traffic noise, roadway noise",
-"Rain on surface",
-"Car passing by"
-],
-"neutro": [
-"Rain",
-"Motor vehicle (road)",
-"Skidding",
-"Raindrop"
-],
-"min": 0.05
-},
-"pneu-areia": {
-"certo": [
-"Car",
-"Vehicle",
-"Motor vehicle (road)",
-"Crushing",
-"Crunch",
-"Traffic noise, roadway noise",
-"Car passing by",
-"Gravel"
-],
-"min": 0.05
-},
-"pneu-pedra": {
-"certo": [
-"Car",
-"Vehicle",
-"Motor vehicle (road)",
-"Traffic noise, roadway noise",
-"Car passing by",
-"Rumble",
-"Cart",
-"Horse"
-],
-"min": 0.05
-},
-"pastilha": {
-"certo": [
-"Scrape",
-"Scratch",
-"Rub",
-"Skidding",
-"Creak",
-"Sanding",
-"Filing (rasp)"
-],
-"min": 0.03
-},
-"freio": {
-"certo": [
-"Tire squeal",
-"Skidding",
-"Squeak",
-"Squeal",
-"Creak",
-"Air brake"
-],
-"neutro": [
-"Vehicle",
-"Car"
-],
-"min": 0.03
-},
-"batida": {
-"certo": [
-"Smash, crash",
-"Breaking",
-"Slam",
-"Bang",
-"Clang",
-"Shatter",
-"Glass",
-"Thump, thud",
-"Clatter"
-],
-"neutro": [
-"Vehicle",
-"Car",
-"Explosion",
-"Skidding",
-"Tire squeal",
-"Burst, pop",
-"Boom"
-]
-},
-"bate-plastico": {
-"certo": [
-"Thump, thud",
-"Slam",
-"Clatter",
-"Smash, crash",
-"Bang",
-"Thunk",
-"Bouncing"
-],
-"min": 0.03
-},
-"vidro": {
-"certo": [
-"Glass",
-"Shatter",
-"Smash, crash",
-"Breaking"
-],
-"neutro": [
-"Chink, clink",
-"Clink"
-]
-},
-"para-brisa": {
-"certo": [
-"Glass",
-"Shatter",
-"Smash, crash",
-"Breaking",
-"Crack"
-],
-"neutro": []
-},
-"metal": {
-"certo": [
-"Scrape",
-"Clang",
-"Scratch",
-"Rub",
-"Clatter",
-"Creak",
-"Filing (rasp)",
-"Squeal",
-"Grind"
-],
-"min": 0.03
-},
-"peca-cai": {
-"certo": [
-"Clang",
-"Clatter",
-"Smash, crash",
-"Bouncing",
-"Coin (dropping)",
-"Slam"
-],
-"min": 0.03
-},
-"vapor-radiador": {
-"certo": [
-"Steam",
-"Hiss",
-"Gas",
-"Spray",
-"Whoosh, swoosh, swish",
-"Steam whistle"
-],
-"neutro": [
-"Train",
-"Water"
-],
-"min": 0.05
-},
-"carro": {
-"certo": [
-"Car",
-"Vehicle",
-"Engine",
-"Door",
-"Slam",
-"Click",
-"Tick",
-"Mechanisms",
-"Clicking",
-"Engine starting",
-"Car alarm"
-],
-"min": 0.03
-},
-"porta": {
-"certo": [
-"Door",
-"Slam",
-"Car",
-"Sliding door",
-"Bang",
-"Thump, thud"
-],
-"neutro": [
-"Vehicle",
-"Cupboard open or close"
-],
-"min": 0.03
-},
-"cinto": {
-"certo": [
-"Clicking",
-"Click",
-"Tick",
-"Mechanisms",
-"Zipper (clothing)",
-"Clack",
-"Door"
-],
-"min": 0.02
-},
-"freio-mao": {
-"certo": [
-"Ratchet, pawl",
-"Mechanisms",
-"Clicking",
-"Click",
-"Tick",
-"Zipper (clothing)"
-],
-"min": 0.02
-},
-"cambio": {
-"certo": [
-"Clicking",
-"Click",
-"Tick",
-"Mechanisms",
-"Thump, thud",
-"Clack",
-"Thunk",
-"Knock"
-],
-"min": 0.02
-},
-"trava-central": {
-"certo": [
-"Clicking",
-"Click",
-"Mechanisms",
-"Door",
-"Clack",
-"Thump, thud",
-"Slam"
-],
-"min": 0.02
-},
-"seta": {
-"certo": [
-"Tick",
-"Tick-tock",
-"Clicking",
-"Click",
-"Clock",
-"Mechanisms"
-],
-"min": 0.05
-},
-"limpador": {
-"certo": [
-"Mechanisms",
-"Squeak",
-"Rub",
-"Scrape",
-"Swing",
-"Car",
-"Vehicle",
-"Windshield"
-],
-"neutro": [
-"Car",
-"Vehicle",
-"Rain on surface",
-"Mechanisms"
-],
-"min": 0.05
-},
-"vidro-eletrico": {
-"certo": [
-"Power windows, electric windows",
-"Mechanisms",
-"Electric motor"
-],
-"neutro": [
-"Car",
-"Vehicle"
-],
-"min": 0.03
-},
-"partida": {
-"certo": [
-"Engine starting",
-"Engine",
-"Idling",
-"Accelerating, revving, vroom",
-"Car",
-"Motorcycle"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Medium engine (mid frequency)"
-]
-},
-"cabine": {
-"certo": [
-"Car",
-"Vehicle",
-"Traffic noise, roadway noise",
-"Motor vehicle (road)",
-"Car passing by"
-],
-"neutro": [
-"Rain on surface"
-]
-},
-"buzina": {
-"certo": [
-"Vehicle horn, car horn, honking",
-"Toot",
-"Truck",
-"Air horn, truck horn",
-"Beep, bleep"
-],
-"neutro": [
-"Vehicle",
-"Car",
-"Motor vehicle (road)",
-"Honk"
-]
-},
-"buzina-moto": {
-"certo": [
-"Vehicle horn, car horn, honking",
-"Toot",
-"Bicycle",
-"Air horn, truck horn",
-"Honk"
-],
-"neutro": [
-"Vehicle",
-"Car",
-"Motor vehicle (road)",
-"Motorcycle"
-]
-},
-"alarme-carro": {
-"certo": [
-"Car alarm",
-"Vehicle horn, car horn, honking",
-"Alarm",
-"Beep, bleep"
-],
-"neutro": [
-"Vehicle",
-"Car"
-]
-},
-"luta": {
-"certo": [
-"Slap, smack",
-"Whack, thwack",
-"Thump, thud",
-"Smash, crash",
-"Thunk",
-"Bang"
-],
-"min": 0.03
-},
-"corpo-cai": {
-"certo": [
-"Thump, thud",
-"Slam",
-"Bang",
-"Thunk",
-"Walk, footsteps"
-],
-"min": 0.03
-},
-"passo": {
-"certo": [
-"Walk, footsteps"
-],
-"neutro": [
-"Clip-clop",
-"Run"
-],
-"min": 0.1
-},
-"passo-concreto-corrida": {
-"certo": [
-"Run",
-"Walk, footsteps"
-],
-"neutro": [
-"Clip-clop"
-],
-"min": 0.1
-},
-"passo-brita": {
-"certo": [
-"Walk, footsteps",
-"Crunch",
-"Crushing"
-],
-"min": 0.1
-},
-"passo-grama": {
-"certo": [
-"Walk, footsteps",
-"Crunch",
-"Rustle",
-"Rustling leaves",
-"Crumpling, crinkling"
-],
-"neutro": [
-"Chewing, mastication",
-"Biting",
-"Tearing",
-"Crackle",
-"Crushing",
-"Rowboat, canoe, kayak",
-"Boat, Water vehicle",
-"Liquid"
-],
-"min": 0.04,
-"por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
-},
-"passo-poca": {
-"certo": [
-"Walk, footsteps",
-"Splash, splatter",
-"Slosh",
-"Water",
-"Crunch",
-"Squish"
-],
-"neutro": [
-"Chewing, mastication",
-"Biting",
-"Tearing",
-"Crackle",
-"Crushing",
-"Rowboat, canoe, kayak",
-"Boat, Water vehicle",
-"Liquid"
-],
-"min": 0.04,
-"por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
-},
-"passo-lama": {
-"certo": [
-"Walk, footsteps",
-"Crunch",
-"Squish",
-"Slosh",
-"Splash, splatter"
-],
-"neutro": [
-"Chewing, mastication",
-"Biting",
-"Tearing",
-"Crackle",
-"Crushing",
-"Rowboat, canoe, kayak",
-"Boat, Water vehicle",
-"Liquid"
-],
-"min": 0.04,
-"por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
-},
-"pulo": {
-"certo": [
-"Walk, footsteps",
-"Thump, thud",
-"Slam",
-"Bang"
-],
-"min": 0.03
-},
-"chuva": {
-"certo": [
-"Rain",
-"Rain on surface",
-"Raindrop"
-],
-"neutro": [
-"Water",
-"Thunderstorm",
-"Drip"
-]
-},
-"chuva-teto": {
-"certo": [
-"Rain",
-"Rain on surface",
-"Raindrop"
-],
-"neutro": [
-"Water",
-"Thunderstorm",
-"Car",
-"Vehicle"
-]
-},
-"chuva-parabrisa": {
-"certo": [
-"Rain",
-"Rain on surface",
-"Raindrop"
-],
-"neutro": [
-"Water",
-"Thunderstorm",
-"Car",
-"Vehicle"
-]
-},
-"trovao": {
-"certo": [
-"Thunder",
-"Thunderstorm"
-],
-"neutro": [
-"Explosion",
-"Rain"
-]
-},
-"sirene": {
-"certo": [
-"Siren",
-"Police car (siren)",
-"Ambulance (siren)",
-"Emergency vehicle",
-"Fire engine, fire truck (siren)",
-"Civil defense siren"
-],
-"neutro": [
-"Vehicle",
-"Alarm"
-]
-},
-"veiculo": {
-"certo": [
-"Vehicle",
-"Car",
-"Bus",
-"Truck",
-"Motorcycle",
-"Train",
-"Subway, metro, underground",
-"Rail transport",
-"Helicopter"
-],
-"neutro": [
-"Motor vehicle (road)",
-"Car passing by",
-"Engine"
-]
-},
-"metro": {
-"certo": [
-"Subway, metro, underground",
-"Train",
-"Rail transport",
-"Railroad car, train wagon"
-],
-"neutro": [
-"Vehicle",
-"Speech"
-]
-},
-"onibus": {
-"certo": [
-"Bus",
-"Truck",
-"Air brake"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Car",
-"Engine"
-]
-},
-"freio-a-ar": {
-"certo": [
-"Air brake",
-"Hiss",
-"Steam",
-"Spray",
-"Bus",
-"Truck"
-],
-"neutro": [
-"Vehicle",
-"White noise",
-"Whoosh, swoosh, swish",
-"Motor vehicle (road)"
-]
-},
-"moto-passa": {
-"certo": [
-"Motorcycle",
-"Race car, auto racing",
-"Accelerating, revving, vroom",
-"Car passing by"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Car",
-"Engine"
-]
-},
-"carro-passa": {
-"certo": [
-"Car passing by",
-"Car"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Traffic noise, roadway noise"
-]
-},
-"helicoptero": {
-"certo": [
-"Helicopter"
-],
-"neutro": [
-"Aircraft",
-"Vehicle"
-]
-},
-"ambiente": {
-"certo": [
-"Traffic noise, roadway noise",
-"Vehicle",
-"Car",
-"Motor vehicle (road)",
-"Bus",
-"Truck"
-],
-"neutro": [
-"Speech",
-"Car passing by",
-"Motorcycle",
-"Vehicle horn, car horn, honking",
-"Bird",
-"Hubbub, speech noise, speech babble",
-"Child speech, kid speaking",
-"Dog"
-]
-},
-"multidao": {
-"certo": [
-"Hubbub, speech noise, speech babble",
-"Crowd",
-"Chatter",
-"Speech"
-],
-"neutro": []
-},
-"paulista-domingo": {
-"certo": [
-"Hubbub, speech noise, speech babble",
-"Crowd",
-"Chatter",
-"Speech",
-"Traffic noise, roadway noise",
-"Vehicle"
-],
-"neutro": [
-"Car",
-"Children playing"
-]
-},
-"augusta-noite": {
-"certo": [
-"Hubbub, speech noise, speech babble",
-"Crowd",
-"Chatter",
-"Speech"
-],
-"neutro": [
-"Vehicle",
-"Traffic noise, roadway noise",
-"Car"
-]
-},
-"criancas-longe": {
-"certo": [
-"Children playing",
-"Child speech, kid speaking",
-"Children shouting",
-"Hubbub, speech noise, speech babble"
-],
-"neutro": [
-"Speech"
-]
-},
-"parque-folhas": {
-"certo": [
-"Wind",
-"Rustling leaves",
-"Rustle",
-"Wind noise (microphone)",
-"Bird"
-],
-"neutro": [
-"Rain",
-"Ocean"
-]
-},
-"interface": {
-"certo": [
-"Click",
-"Clicking",
-"Tick",
-"Mechanisms",
-"Clack",
-"Thump, thud",
-"Thunk",
-"Whoosh, swoosh, swish",
-"Door",
-"Boom"
-],
-"min": 0.01
-},
-"cena": {
-"certo": [
-"Vehicle"
-]
-},
-"motor:popular-cabine": {
-"certo": [
-"Engine",
-"Medium engine (mid frequency)",
-"Idling",
-"Accelerating, revving, vroom",
-"Car",
-"Engine starting",
-"Heavy engine (low frequency)",
-"Light engine (high frequency)"
-],
-"neutro": [
-"Vehicle",
-"Car passing by",
-"Truck",
-"Motor vehicle (road)",
-"Engine knocking",
-"Rumble"
-]
-},
-"cena:motor": {
-"certo": [
-"Car",
-"Engine",
-"Medium engine (mid frequency)",
-"Idling",
-"Accelerating, revving, vroom",
-"Car",
-"Engine starting",
-"Heavy engine (low frequency)",
-"Light engine (high frequency)"
-],
-"neutro": [
-"Vehicle",
-"Car passing by",
-"Truck",
-"Motor vehicle (road)",
-"Engine knocking",
-"Traffic noise, roadway noise",
-"Bus",
-"Race car, auto racing",
-"Rumble",
-"Car alarm"
-]
-},
-"cena:paulista": {
-"certo": [
-"Traffic noise, roadway noise",
-"Car",
-"Bus",
-"Vehicle horn, car horn, honking"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Truck",
-"Car passing by",
-"Motorcycle",
-"Engine",
-"Siren",
-"Emergency vehicle",
-"Police car (siren)",
-"Ambulance (siren)",
-"Fire engine, fire truck (siren)",
-"Bird",
-"Bird vocalization, bird call, bird song",
-"Chirp, tweet",
-"Aircraft",
-"Fixed-wing aircraft, airplane",
-"Speech",
-"Jackhammer",
-"Accelerating, revving, vroom",
-"Rain",
-"Rain on surface",
-"Raindrop",
-"Toot",
-"Train",
-"Rail transport",
-"Railroad car, train wagon",
-"Subway, metro, underground"
-],
-"min": 0.1,
-"por_que": "A família Train é neutra porque a gravação real de São Paulo (fs255142) recebe Train de até 0,26 dos mesmos juízes"
-},
-"apito-guarda": {
-"certo": [
-"Whistle",
-"Whistling"
-],
-"neutro": [
-"Referee whistle"
-],
-"min": 0.05
-},
-"obra-rompedor": {
-"certo": [
-"Jackhammer",
-"Drill",
-"Machine gun",
-"Power tool",
-"Tools"
-],
-"neutro": [
-"Vehicle",
-"Engine"
-]
-},
-"passarinho": {
-"certo": [
-"Bird",
-"Chirp, tweet",
-"Bird vocalization, bird call, bird song"
-],
-"neutro": [
-"Wild animals",
-"Animal",
-"Pigeon, dove"
-]
-},
-"onibus-passa": {
-"certo": [
-"Bus",
-"Truck",
-"Heavy engine (low frequency)",
-"Car passing by",
-"Car"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Engine"
-],
-"min": 0.04
-},
-"moto-corredor": {
-"certo": [
-"Motorcycle",
-"Car",
-"Race car, auto racing",
-"Accelerating, revving, vroom"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Engine",
-"Car passing by"
-]
-},
-"aviao": {
-"certo": [
-"Aircraft",
-"Fixed-wing aircraft, airplane",
-"Aircraft engine",
-"Jet engine"
-],
-"neutro": [
-"Vehicle",
-"Helicopter"
-]
-},
-"portao": {
-"certo": [
-"Door",
-"Sliding door",
-"Slam"
-],
-"neutro": [
-"Vehicle",
-"Rattle",
-"Clatter",
-"Chink, clink"
-],
-"min": 0.05
-},
-"buzina-longe": {
-"certo": [
-"Vehicle horn, car horn, honking",
-"Toot",
-"Truck",
-"Air horn, truck horn",
-"Beep, bleep"
-],
-"neutro": [
-"Vehicle",
-"Car",
-"Motor vehicle (road)",
-"Honk"
-]
-},
-"pneu-asfalto": {
-"certo": [
-"Vehicle",
-"Car",
-"Traffic noise, roadway noise",
-"Car passing by"
-],
-"neutro": [
-"Motor vehicle (road)"
-],
-"min": 0.05
-},
-"cena:paulista-domingo": {
-"certo": [
-"Traffic noise, roadway noise",
-"Car",
-"Bus",
-"Vehicle horn, car horn, honking",
-"Speech",
-"Crowd",
-"Hubbub, speech noise, speech babble",
-"Chatter",
-"Children playing"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Truck",
-"Car passing by",
-"Motorcycle",
-"Engine",
-"Siren",
-"Emergency vehicle",
-"Police car (siren)",
-"Ambulance (siren)",
-"Fire engine, fire truck (siren)",
-"Bird",
-"Bird vocalization, bird call, bird song",
-"Chirp, tweet",
-"Aircraft",
-"Fixed-wing aircraft, airplane",
-"Speech",
-"Jackhammer",
-"Accelerating, revving, vroom",
-"Rain",
-"Rain on surface",
-"Raindrop",
-"Toot",
-"Train",
-"Rail transport",
-"Railroad car, train wagon",
-"Subway, metro, underground"
-],
-"min": 0.1
-},
-"cena:tiro": {
-"certo": [
-"Gunshot, gunfire",
-"Machine gun",
-"Fusillade",
-"Artillery fire"
-],
-"neutro": [
-"Fireworks",
-"Firecracker",
-"Explosion",
-"Boom",
-"Cap gun",
-"Vehicle",
-"Speech",
-"Bird",
-"Artillery fire",
-"Echo",
-"Outside, urban or manmade",
-"Traffic noise, roadway noise",
-"Car"
-],
-"min": 0.05,
-"por_que": "fogos e rojão são neutros: as gravações profissionais de arma, cruas, recebem Fireworks de até 0,33 e Gunshot de no máximo 0,11 dos mesmos juízes"
-},
-"chuva-bueiro": {
-"certo": [
-"Rain",
-"Raindrop",
-"Water",
-"Drip",
-"Rain on surface",
-"Stream",
-"Gurgling",
-"Trickle, dribble"
-],
-"neutro": [
-"Liquid"
-]
-},
-"chuva-teto-carro": {
-"certo": [
-"Rain",
-"Rain on surface",
-"Raindrop"
-],
-"neutro": [
-"Vehicle",
-"Car",
-"Thunderstorm"
-]
-},
-"cena:chuva": {
-"certo": [
-"Rain",
-"Rain on surface",
-"Raindrop",
-"Thunderstorm"
-],
-"neutro": [
-"Vehicle",
-"Motor vehicle (road)",
-"Truck",
-"Car passing by",
-"Motorcycle",
-"Engine",
-"Siren",
-"Emergency vehicle",
-"Police car (siren)",
-"Ambulance (siren)",
-"Fire engine, fire truck (siren)",
-"Bird",
-"Bird vocalization, bird call, bird song",
-"Chirp, tweet",
-"Aircraft",
-"Fixed-wing aircraft, airplane",
-"Speech",
-"Jackhammer",
-"Accelerating, revving, vroom",
-"Rain",
-"Rain on surface",
-"Raindrop",
-"Toot",
-"Train",
-"Rail transport",
-"Railroad car, train wagon",
-"Subway, metro, underground",
-"Vehicle",
-"Car",
-"Traffic noise, roadway noise",
-"Thunder"
-],
-"min": 0.1
-},
-"passo-madeira": {
-"certo": [
-"Walk, footsteps",
-"Run"
-],
-"neutro": [
-"Thunk",
-"Thump, thud",
-"Tap",
-"Wood"
-],
-"min": 0.05
-}
+ "motor": {
+  "certo": [
+   "Engine",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Accelerating, revving, vroom",
+   "Car",
+   "Engine starting",
+   "Heavy engine (low frequency)",
+   "Light engine (high frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car passing by",
+   "Truck",
+   "Motor vehicle (road)",
+   "Engine knocking"
+  ]
+ },
+ "motor:onibus": {
+  "certo": [
+   "Engine",
+   "Heavy engine (low frequency)",
+   "Idling",
+   "Bus",
+   "Truck",
+   "Air brake"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Medium engine (mid frequency)",
+   "Car",
+   "Accelerating, revving, vroom"
+  ]
+ },
+ "motor:diesel": {
+  "certo": [
+   "Engine",
+   "Heavy engine (low frequency)",
+   "Idling",
+   "Truck",
+   "Engine knocking",
+   "Medium engine (mid frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Car",
+   "Accelerating, revving, vroom",
+   "Tractor"
+  ]
+ },
+ "motor:moto160": {
+  "certo": [
+   "Motorcycle",
+   "Engine",
+   "Accelerating, revving, vroom",
+   "Idling",
+   "Light engine (high frequency)",
+   "Medium engine (mid frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Car"
+  ]
+ },
+ "motor:moto600": {
+  "certo": [
+   "Motorcycle",
+   "Engine",
+   "Accelerating, revving, vroom",
+   "Idling",
+   "Light engine (high frequency)",
+   "Medium engine (mid frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Car"
+  ]
+ },
+ "motor:scooter": {
+  "certo": [
+   "Motorcycle",
+   "Engine",
+   "Accelerating, revving, vroom",
+   "Idling",
+   "Light engine (high frequency)",
+   "Medium engine (mid frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Car"
+  ]
+ },
+ "motor:eletrico": {
+  "certo": [
+   "Car",
+   "Engine",
+   "Vehicle",
+   "Motor vehicle (road)"
+  ],
+  "neutro": [
+   "Aircraft",
+   "Fixed-wing aircraft, airplane",
+   "Aircraft engine",
+   "Jet engine",
+   "Rumble",
+   "Field recording",
+   "Rail transport",
+   "Train"
+  ],
+  "min": 0.1,
+  "por_que": "avião é neutro: um BMW i3 real, cru, recebe Aircraft de até 0,38"
+ },
+ "arma": {
+  "certo": [
+   "Gunshot, gunfire",
+   "Machine gun",
+   "Artillery fire",
+   "Fusillade",
+   "Cap gun"
+  ],
+  "neutro": [
+   "Explosion",
+   "Burst, pop",
+   "Boom"
+  ]
+ },
+ "arma-mec": {
+  "certo": [
+   "Clicking",
+   "Click",
+   "Tick",
+   "Mechanisms",
+   "Ratchet, pawl",
+   "Clatter",
+   "Clack",
+   "Gunshot, gunfire",
+   "Tools",
+   "Clang",
+   "Slam",
+   "Scissors",
+   "Coin (dropping)",
+   "Typewriter",
+   "Chop",
+   "Filing (rasp)",
+   "Keys jangling",
+   "Cutlery, silverware"
+  ],
+  "min": 0.02,
+  "neutro": [
+   "Single-lens reflex camera",
+   "Camera",
+   "Cap gun",
+   "Ping",
+   "Crack"
+  ],
+  "por_que": "câmera reflex é neutra: um Glock 19 real (fs393734) recebe 0,30 dos mesmos juízes; o AudioSet não tem rótulo de manejo de arma"
+ },
+ "bala-passa": {
+  "certo": [
+   "Whip",
+   "Gunshot, gunfire",
+   "Whoosh, swoosh, swish",
+   "Cap gun",
+   "Burst, pop",
+   "Fireworks",
+   "Firecracker"
+  ],
+  "neutro": [
+   "Explosion",
+   "Slap, smack"
+  ]
+ },
+ "capsula": {
+  "certo": [
+   "Coin (dropping)",
+   "Clink",
+   "Clang",
+   "Tick",
+   "Chink, clink",
+   "Ding",
+   "Keys jangling",
+   "Bouncing",
+   "Glass",
+   "Cutlery, silverware",
+   "Tinkle"
+  ],
+  "min": 0.02
+ },
+ "impacto": {
+  "certo": [
+   "Smash, crash",
+   "Thump, thud",
+   "Bang",
+   "Breaking",
+   "Glass",
+   "Shatter",
+   "Gunshot, gunfire",
+   "Clang",
+   "Slam",
+   "Crack",
+   "Crushing",
+   "Whack, thwack"
+  ],
+  "neutro": [
+   "Explosion",
+   "Burst, pop"
+  ],
+  "min": 0.03
+ },
+ "impacto-corpo": {
+  "certo": [
+   "Thump, thud",
+   "Whack, thwack",
+   "Slap, smack",
+   "Smash, crash",
+   "Thunk"
+  ],
+  "min": 0.03
+ },
+ "pneu": {
+  "certo": [
+   "Tire squeal",
+   "Skidding"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Motor vehicle (road)",
+   "Race car, auto racing",
+   "Accelerating, revving, vroom",
+   "Car passing by",
+   "Squeal"
+  ]
+ },
+ "pneu-agua": {
+  "certo": [
+   "Car passing by",
+   "Car",
+   "Traffic noise, roadway noise",
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Rain",
+   "Rain on surface",
+   "Water"
+  ],
+  "min": 0.05
+ },
+ "pneu-molhado": {
+  "certo": [
+   "Vehicle",
+   "Car",
+   "Traffic noise, roadway noise",
+   "Rain on surface",
+   "Car passing by"
+  ],
+  "neutro": [
+   "Rain",
+   "Motor vehicle (road)",
+   "Skidding",
+   "Raindrop"
+  ],
+  "min": 0.05
+ },
+ "pneu-areia": {
+  "certo": [
+   "Car",
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Crushing",
+   "Crunch",
+   "Traffic noise, roadway noise",
+   "Car passing by",
+   "Gravel"
+  ],
+  "min": 0.05
+ },
+ "pneu-pedra": {
+  "certo": [
+   "Car",
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Traffic noise, roadway noise",
+   "Car passing by",
+   "Rumble",
+   "Cart",
+   "Horse"
+  ],
+  "min": 0.05
+ },
+ "pastilha": {
+  "certo": [
+   "Scrape",
+   "Scratch",
+   "Rub",
+   "Skidding",
+   "Creak",
+   "Sanding",
+   "Filing (rasp)"
+  ],
+  "min": 0.03
+ },
+ "freio": {
+  "certo": [
+   "Tire squeal",
+   "Skidding",
+   "Squeak",
+   "Squeal",
+   "Creak",
+   "Air brake"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car"
+  ],
+  "min": 0.03
+ },
+ "batida": {
+  "certo": [
+   "Smash, crash",
+   "Breaking",
+   "Slam",
+   "Bang",
+   "Clang",
+   "Shatter",
+   "Glass",
+   "Thump, thud",
+   "Clatter"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Explosion",
+   "Skidding",
+   "Tire squeal",
+   "Burst, pop",
+   "Boom"
+  ]
+ },
+ "bate-plastico": {
+  "certo": [
+   "Thump, thud",
+   "Slam",
+   "Clatter",
+   "Smash, crash",
+   "Bang",
+   "Thunk",
+   "Bouncing"
+  ],
+  "min": 0.03
+ },
+ "vidro": {
+  "certo": [
+   "Glass",
+   "Shatter",
+   "Smash, crash",
+   "Breaking"
+  ],
+  "neutro": [
+   "Chink, clink",
+   "Clink"
+  ]
+ },
+ "para-brisa": {
+  "certo": [
+   "Glass",
+   "Shatter",
+   "Smash, crash",
+   "Breaking",
+   "Crack"
+  ],
+  "neutro": []
+ },
+ "metal": {
+  "certo": [
+   "Scrape",
+   "Clang",
+   "Scratch",
+   "Rub",
+   "Clatter",
+   "Creak",
+   "Filing (rasp)",
+   "Squeal",
+   "Grind"
+  ],
+  "min": 0.03
+ },
+ "peca-cai": {
+  "certo": [
+   "Clang",
+   "Clatter",
+   "Smash, crash",
+   "Bouncing",
+   "Coin (dropping)",
+   "Slam"
+  ],
+  "min": 0.03
+ },
+ "vapor-radiador": {
+  "certo": [
+   "Steam",
+   "Hiss",
+   "Gas",
+   "Spray",
+   "Whoosh, swoosh, swish",
+   "Steam whistle"
+  ],
+  "neutro": [
+   "Train",
+   "Water"
+  ],
+  "min": 0.05
+ },
+ "carro": {
+  "certo": [
+   "Car",
+   "Vehicle",
+   "Engine",
+   "Door",
+   "Slam",
+   "Click",
+   "Tick",
+   "Mechanisms",
+   "Clicking",
+   "Engine starting",
+   "Car alarm"
+  ],
+  "min": 0.03
+ },
+ "porta": {
+  "certo": [
+   "Door",
+   "Slam",
+   "Car",
+   "Sliding door",
+   "Bang",
+   "Thump, thud"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Cupboard open or close"
+  ],
+  "min": 0.03
+ },
+ "cinto": {
+  "certo": [
+   "Clicking",
+   "Click",
+   "Tick",
+   "Mechanisms",
+   "Zipper (clothing)",
+   "Clack",
+   "Door"
+  ],
+  "min": 0.02
+ },
+ "freio-mao": {
+  "certo": [
+   "Ratchet, pawl",
+   "Mechanisms",
+   "Clicking",
+   "Click",
+   "Tick",
+   "Zipper (clothing)"
+  ],
+  "min": 0.02
+ },
+ "cambio": {
+  "certo": [
+   "Clicking",
+   "Click",
+   "Tick",
+   "Mechanisms",
+   "Thump, thud",
+   "Clack",
+   "Thunk",
+   "Knock"
+  ],
+  "min": 0.02
+ },
+ "trava-central": {
+  "certo": [
+   "Clicking",
+   "Click",
+   "Mechanisms",
+   "Door",
+   "Clack",
+   "Thump, thud",
+   "Slam"
+  ],
+  "min": 0.02
+ },
+ "seta": {
+  "certo": [
+   "Tick",
+   "Tick-tock",
+   "Clicking",
+   "Click",
+   "Clock",
+   "Mechanisms"
+  ],
+  "min": 0.05
+ },
+ "limpador": {
+  "certo": [
+   "Mechanisms",
+   "Squeak",
+   "Rub",
+   "Scrape",
+   "Swing",
+   "Car",
+   "Vehicle",
+   "Windshield"
+  ],
+  "neutro": [
+   "Car",
+   "Vehicle",
+   "Rain on surface",
+   "Mechanisms"
+  ],
+  "min": 0.05
+ },
+ "vidro-eletrico": {
+  "certo": [
+   "Power windows, electric windows",
+   "Mechanisms",
+   "Electric motor"
+  ],
+  "neutro": [
+   "Car",
+   "Vehicle"
+  ],
+  "min": 0.03
+ },
+ "partida": {
+  "certo": [
+   "Engine starting",
+   "Engine",
+   "Idling",
+   "Accelerating, revving, vroom",
+   "Car",
+   "Motorcycle"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Medium engine (mid frequency)"
+  ]
+ },
+ "cabine": {
+  "certo": [
+   "Car",
+   "Vehicle",
+   "Traffic noise, roadway noise",
+   "Motor vehicle (road)",
+   "Car passing by"
+  ],
+  "neutro": [
+   "Rain on surface"
+  ]
+ },
+ "buzina": {
+  "certo": [
+   "Vehicle horn, car horn, honking",
+   "Toot",
+   "Truck",
+   "Air horn, truck horn",
+   "Beep, bleep"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Motor vehicle (road)",
+   "Honk"
+  ]
+ },
+ "buzina-moto": {
+  "certo": [
+   "Vehicle horn, car horn, honking",
+   "Toot",
+   "Bicycle",
+   "Air horn, truck horn",
+   "Honk"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Motor vehicle (road)",
+   "Motorcycle"
+  ]
+ },
+ "alarme-carro": {
+  "certo": [
+   "Car alarm",
+   "Vehicle horn, car horn, honking",
+   "Alarm",
+   "Beep, bleep"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car"
+  ]
+ },
+ "luta": {
+  "certo": [
+   "Slap, smack",
+   "Whack, thwack",
+   "Thump, thud",
+   "Smash, crash",
+   "Thunk",
+   "Bang"
+  ],
+  "min": 0.03
+ },
+ "corpo-cai": {
+  "certo": [
+   "Thump, thud",
+   "Slam",
+   "Bang",
+   "Thunk",
+   "Walk, footsteps"
+  ],
+  "min": 0.03
+ },
+ "passo": {
+  "certo": [
+   "Walk, footsteps"
+  ],
+  "neutro": [
+   "Clip-clop",
+   "Run"
+  ],
+  "min": 0.1
+ },
+ "passo-concreto-corrida": {
+  "certo": [
+   "Run",
+   "Walk, footsteps"
+  ],
+  "neutro": [
+   "Clip-clop"
+  ],
+  "min": 0.1
+ },
+ "passo-brita": {
+  "certo": [
+   "Walk, footsteps",
+   "Crunch",
+   "Crushing"
+  ],
+  "min": 0.1
+ },
+ "passo-grama": {
+  "certo": [
+   "Walk, footsteps",
+   "Crunch",
+   "Rustle",
+   "Rustling leaves",
+   "Crumpling, crinkling"
+  ],
+  "neutro": [
+   "Chewing, mastication",
+   "Biting",
+   "Tearing",
+   "Crackle",
+   "Crushing",
+   "Rowboat, canoe, kayak",
+   "Boat, Water vehicle",
+   "Liquid"
+  ],
+  "min": 0.04,
+  "por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
+ },
+ "passo-poca": {
+  "certo": [
+   "Walk, footsteps",
+   "Splash, splatter",
+   "Slosh",
+   "Water",
+   "Crunch",
+   "Squish"
+  ],
+  "neutro": [
+   "Chewing, mastication",
+   "Biting",
+   "Tearing",
+   "Crackle",
+   "Crushing",
+   "Rowboat, canoe, kayak",
+   "Boat, Water vehicle",
+   "Liquid"
+  ],
+  "min": 0.04,
+  "por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
+ },
+ "passo-lama": {
+  "certo": [
+   "Walk, footsteps",
+   "Crunch",
+   "Squish",
+   "Slosh",
+   "Splash, splatter"
+  ],
+  "neutro": [
+   "Chewing, mastication",
+   "Biting",
+   "Tearing",
+   "Crackle",
+   "Crushing",
+   "Rowboat, canoe, kayak",
+   "Boat, Water vehicle",
+   "Liquid"
+  ],
+  "min": 0.04,
+  "por_que": "grama, lama e poça reais (fs206030, fs508179, fs531571), cruas, saem como Crunch, Chewing e Biting"
+ },
+ "pulo": {
+  "certo": [
+   "Walk, footsteps",
+   "Thump, thud",
+   "Slam",
+   "Bang"
+  ],
+  "min": 0.03
+ },
+ "chuva": {
+  "certo": [
+   "Rain",
+   "Rain on surface",
+   "Raindrop"
+  ],
+  "neutro": [
+   "Water",
+   "Thunderstorm",
+   "Drip"
+  ]
+ },
+ "chuva-teto": {
+  "certo": [
+   "Rain",
+   "Rain on surface",
+   "Raindrop"
+  ],
+  "neutro": [
+   "Water",
+   "Thunderstorm",
+   "Car",
+   "Vehicle"
+  ]
+ },
+ "chuva-parabrisa": {
+  "certo": [
+   "Rain",
+   "Rain on surface",
+   "Raindrop"
+  ],
+  "neutro": [
+   "Water",
+   "Thunderstorm",
+   "Car",
+   "Vehicle"
+  ]
+ },
+ "trovao": {
+  "certo": [
+   "Thunder",
+   "Thunderstorm"
+  ],
+  "neutro": [
+   "Explosion",
+   "Rain"
+  ]
+ },
+ "sirene": {
+  "certo": [
+   "Siren",
+   "Police car (siren)",
+   "Ambulance (siren)",
+   "Emergency vehicle",
+   "Fire engine, fire truck (siren)",
+   "Civil defense siren"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Alarm"
+  ]
+ },
+ "veiculo": {
+  "certo": [
+   "Vehicle",
+   "Car",
+   "Bus",
+   "Truck",
+   "Motorcycle",
+   "Train",
+   "Subway, metro, underground",
+   "Rail transport",
+   "Helicopter"
+  ],
+  "neutro": [
+   "Motor vehicle (road)",
+   "Car passing by",
+   "Engine"
+  ]
+ },
+ "metro": {
+  "certo": [
+   "Subway, metro, underground",
+   "Train",
+   "Rail transport",
+   "Railroad car, train wagon"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Speech"
+  ]
+ },
+ "onibus": {
+  "certo": [
+   "Bus",
+   "Truck",
+   "Air brake"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Car",
+   "Engine"
+  ]
+ },
+ "freio-a-ar": {
+  "certo": [
+   "Air brake",
+   "Hiss",
+   "Steam",
+   "Spray",
+   "Bus",
+   "Truck"
+  ],
+  "neutro": [
+   "Vehicle",
+   "White noise",
+   "Whoosh, swoosh, swish",
+   "Motor vehicle (road)"
+  ]
+ },
+ "moto-passa": {
+  "certo": [
+   "Motorcycle",
+   "Race car, auto racing",
+   "Accelerating, revving, vroom",
+   "Car passing by"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Car",
+   "Engine"
+  ]
+ },
+ "carro-passa": {
+  "certo": [
+   "Car passing by",
+   "Car"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Traffic noise, roadway noise"
+  ]
+ },
+ "helicoptero": {
+  "certo": [
+   "Helicopter"
+  ],
+  "neutro": [
+   "Aircraft",
+   "Vehicle"
+  ]
+ },
+ "ambiente": {
+  "certo": [
+   "Traffic noise, roadway noise",
+   "Vehicle",
+   "Car",
+   "Motor vehicle (road)",
+   "Bus",
+   "Truck"
+  ],
+  "neutro": [
+   "Speech",
+   "Car passing by",
+   "Motorcycle",
+   "Vehicle horn, car horn, honking",
+   "Bird",
+   "Hubbub, speech noise, speech babble",
+   "Child speech, kid speaking",
+   "Dog"
+  ]
+ },
+ "multidao": {
+  "certo": [
+   "Hubbub, speech noise, speech babble",
+   "Crowd",
+   "Chatter",
+   "Speech"
+  ],
+  "neutro": []
+ },
+ "paulista-domingo": {
+  "certo": [
+   "Hubbub, speech noise, speech babble",
+   "Crowd",
+   "Chatter",
+   "Speech",
+   "Traffic noise, roadway noise",
+   "Vehicle"
+  ],
+  "neutro": [
+   "Car",
+   "Children playing"
+  ]
+ },
+ "augusta-noite": {
+  "certo": [
+   "Hubbub, speech noise, speech babble",
+   "Crowd",
+   "Chatter",
+   "Speech"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Traffic noise, roadway noise",
+   "Car"
+  ]
+ },
+ "criancas-longe": {
+  "certo": [
+   "Children playing",
+   "Child speech, kid speaking",
+   "Children shouting",
+   "Hubbub, speech noise, speech babble"
+  ],
+  "neutro": [
+   "Speech"
+  ]
+ },
+ "parque-folhas": {
+  "certo": [
+   "Wind",
+   "Rustling leaves",
+   "Rustle",
+   "Wind noise (microphone)",
+   "Bird"
+  ],
+  "neutro": [
+   "Rain",
+   "Ocean"
+  ]
+ },
+ "interface": {
+  "certo": [
+   "Click",
+   "Clicking",
+   "Tick",
+   "Mechanisms",
+   "Clack",
+   "Thump, thud",
+   "Thunk",
+   "Whoosh, swoosh, swish",
+   "Door",
+   "Boom"
+  ],
+  "min": 0.01
+ },
+ "cena": {
+  "certo": [
+   "Vehicle"
+  ]
+ },
+ "motor:popular-cabine": {
+  "certo": [
+   "Engine",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Accelerating, revving, vroom",
+   "Car",
+   "Engine starting",
+   "Heavy engine (low frequency)",
+   "Light engine (high frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car passing by",
+   "Truck",
+   "Motor vehicle (road)",
+   "Engine knocking",
+   "Rumble"
+  ]
+ },
+ "cena:motor": {
+  "certo": [
+   "Car",
+   "Engine",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Accelerating, revving, vroom",
+   "Car",
+   "Engine starting",
+   "Heavy engine (low frequency)",
+   "Light engine (high frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car passing by",
+   "Truck",
+   "Motor vehicle (road)",
+   "Engine knocking",
+   "Traffic noise, roadway noise",
+   "Bus",
+   "Race car, auto racing",
+   "Rumble",
+   "Car alarm"
+  ]
+ },
+ "cena:paulista": {
+  "certo": [
+   "Traffic noise, roadway noise",
+   "Car",
+   "Bus",
+   "Vehicle horn, car horn, honking"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Truck",
+   "Car passing by",
+   "Motorcycle",
+   "Engine",
+   "Siren",
+   "Emergency vehicle",
+   "Police car (siren)",
+   "Ambulance (siren)",
+   "Fire engine, fire truck (siren)",
+   "Bird",
+   "Bird vocalization, bird call, bird song",
+   "Chirp, tweet",
+   "Aircraft",
+   "Fixed-wing aircraft, airplane",
+   "Speech",
+   "Jackhammer",
+   "Accelerating, revving, vroom",
+   "Rain",
+   "Rain on surface",
+   "Raindrop",
+   "Toot",
+   "Train",
+   "Rail transport",
+   "Railroad car, train wagon",
+   "Subway, metro, underground"
+  ],
+  "min": 0.1,
+  "por_que": "A família Train é neutra porque a gravação real de São Paulo (fs255142) recebe Train de até 0,26 dos mesmos juízes"
+ },
+ "apito-guarda": {
+  "certo": [
+   "Whistle",
+   "Whistling"
+  ],
+  "neutro": [
+   "Referee whistle"
+  ],
+  "min": 0.05
+ },
+ "obra-rompedor": {
+  "certo": [
+   "Jackhammer",
+   "Drill",
+   "Machine gun",
+   "Power tool",
+   "Tools"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Engine"
+  ]
+ },
+ "passarinho": {
+  "certo": [
+   "Bird",
+   "Chirp, tweet",
+   "Bird vocalization, bird call, bird song"
+  ],
+  "neutro": [
+   "Wild animals",
+   "Animal",
+   "Pigeon, dove"
+  ]
+ },
+ "onibus-passa": {
+  "certo": [
+   "Bus",
+   "Truck",
+   "Heavy engine (low frequency)",
+   "Car passing by",
+   "Car"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Engine"
+  ],
+  "min": 0.04
+ },
+ "moto-corredor": {
+  "certo": [
+   "Motorcycle",
+   "Car",
+   "Race car, auto racing",
+   "Accelerating, revving, vroom"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Engine",
+   "Car passing by"
+  ]
+ },
+ "aviao": {
+  "certo": [
+   "Aircraft",
+   "Fixed-wing aircraft, airplane",
+   "Aircraft engine",
+   "Jet engine"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Helicopter"
+  ]
+ },
+ "portao": {
+  "certo": [
+   "Door",
+   "Sliding door",
+   "Slam"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Rattle",
+   "Clatter",
+   "Chink, clink"
+  ],
+  "min": 0.05
+ },
+ "buzina-longe": {
+  "certo": [
+   "Vehicle horn, car horn, honking",
+   "Toot",
+   "Truck",
+   "Air horn, truck horn",
+   "Beep, bleep"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Motor vehicle (road)",
+   "Honk"
+  ]
+ },
+ "pneu-asfalto": {
+  "certo": [
+   "Vehicle",
+   "Car",
+   "Traffic noise, roadway noise",
+   "Car passing by"
+  ],
+  "neutro": [
+   "Motor vehicle (road)"
+  ],
+  "min": 0.05
+ },
+ "cena:paulista-domingo": {
+  "certo": [
+   "Traffic noise, roadway noise",
+   "Car",
+   "Bus",
+   "Vehicle horn, car horn, honking",
+   "Speech",
+   "Crowd",
+   "Hubbub, speech noise, speech babble",
+   "Chatter",
+   "Children playing"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Truck",
+   "Car passing by",
+   "Motorcycle",
+   "Engine",
+   "Siren",
+   "Emergency vehicle",
+   "Police car (siren)",
+   "Ambulance (siren)",
+   "Fire engine, fire truck (siren)",
+   "Bird",
+   "Bird vocalization, bird call, bird song",
+   "Chirp, tweet",
+   "Aircraft",
+   "Fixed-wing aircraft, airplane",
+   "Speech",
+   "Jackhammer",
+   "Accelerating, revving, vroom",
+   "Rain",
+   "Rain on surface",
+   "Raindrop",
+   "Toot",
+   "Train",
+   "Rail transport",
+   "Railroad car, train wagon",
+   "Subway, metro, underground"
+  ],
+  "min": 0.1
+ },
+ "cena:tiro": {
+  "certo": [
+   "Gunshot, gunfire",
+   "Machine gun",
+   "Fusillade",
+   "Artillery fire"
+  ],
+  "neutro": [
+   "Fireworks",
+   "Firecracker",
+   "Explosion",
+   "Boom",
+   "Cap gun",
+   "Vehicle",
+   "Speech",
+   "Bird",
+   "Artillery fire",
+   "Echo",
+   "Outside, urban or manmade",
+   "Traffic noise, roadway noise",
+   "Car"
+  ],
+  "min": 0.05,
+  "por_que": "fogos e rojão são neutros: as gravações profissionais de arma, cruas, recebem Fireworks de até 0,33 e Gunshot de no máximo 0,11 dos mesmos juízes"
+ },
+ "chuva-bueiro": {
+  "certo": [
+   "Rain",
+   "Raindrop",
+   "Water",
+   "Drip",
+   "Rain on surface",
+   "Stream",
+   "Gurgling",
+   "Trickle, dribble"
+  ],
+  "neutro": [
+   "Liquid"
+  ]
+ },
+ "chuva-teto-carro": {
+  "certo": [
+   "Rain",
+   "Rain on surface",
+   "Raindrop"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Thunderstorm"
+  ]
+ },
+ "cena:chuva": {
+  "certo": [
+   "Rain",
+   "Rain on surface",
+   "Raindrop",
+   "Thunderstorm"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Motor vehicle (road)",
+   "Truck",
+   "Car passing by",
+   "Motorcycle",
+   "Engine",
+   "Siren",
+   "Emergency vehicle",
+   "Police car (siren)",
+   "Ambulance (siren)",
+   "Fire engine, fire truck (siren)",
+   "Bird",
+   "Bird vocalization, bird call, bird song",
+   "Chirp, tweet",
+   "Aircraft",
+   "Fixed-wing aircraft, airplane",
+   "Speech",
+   "Jackhammer",
+   "Accelerating, revving, vroom",
+   "Rain",
+   "Rain on surface",
+   "Raindrop",
+   "Toot",
+   "Train",
+   "Rail transport",
+   "Railroad car, train wagon",
+   "Subway, metro, underground",
+   "Vehicle",
+   "Car",
+   "Traffic noise, roadway noise",
+   "Thunder"
+  ],
+  "min": 0.1
+ },
+ "passo-madeira": {
+  "certo": [
+   "Walk, footsteps",
+   "Run"
+  ],
+  "neutro": [
+   "Thunk",
+   "Thump, thud",
+   "Tap",
+   "Wood"
+  ],
+  "min": 0.05
+ },
+ "biela-bate": {
+  "certo": [
+   "Engine knocking",
+   "Engine",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Vehicle",
+   "Car",
+   "Mechanisms"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Engine",
+   "Motor vehicle (road)",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Light engine (high frequency)",
+   "Heavy engine (low frequency)",
+   "Truck",
+   "Accelerating, revving, vroom",
+   "Engine starting",
+   "Clickety-clack",
+   "Ratchet, pawl",
+   "Tick",
+   "Rattle"
+  ]
+ },
+ "correia-chia": {
+  "certo": [
+   "Squeak",
+   "Squeal",
+   "Creak",
+   "Engine",
+   "Vehicle"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Engine",
+   "Motor vehicle (road)",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Light engine (high frequency)",
+   "Heavy engine (low frequency)",
+   "Truck",
+   "Accelerating, revving, vroom",
+   "Engine starting",
+   "Skidding",
+   "Mechanisms",
+   "Whistle"
+  ]
+ },
+ "agua-ferve": {
+  "certo": [
+   "Boiling",
+   "Liquid",
+   "Gurgling",
+   "Sizzle",
+   "Water"
+  ],
+  "neutro": [
+   "Hiss",
+   "Steam",
+   "Stomach rumble"
+  ]
+ },
+ "escape-furado": {
+  "certo": [
+   "Vehicle",
+   "Car",
+   "Engine",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Accelerating, revving, vroom",
+   "Heavy engine (low frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Engine",
+   "Motor vehicle (road)",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Light engine (high frequency)",
+   "Heavy engine (low frequency)",
+   "Truck",
+   "Accelerating, revving, vroom",
+   "Engine starting",
+   "Motorcycle",
+   "Race car, auto racing",
+   "Engine knocking"
+  ]
+ },
+ "escape-estouro": {
+  "certo": [
+   "Explosion",
+   "Burst, pop",
+   "Bang",
+   "Engine",
+   "Gunshot, gunfire",
+   "Firecracker",
+   "Boom"
+  ],
+  "neutro": [
+   "Fireworks",
+   "Thump, thud",
+   "Slam",
+   "Eruption"
+  ]
+ },
+ "cambio-arranha": {
+  "certo": [
+   "Gears",
+   "Ratchet, pawl",
+   "Mechanisms",
+   "Scrape",
+   "Vehicle"
+  ],
+  "neutro": [
+   "Rattle",
+   "Clicking",
+   "Pulleys"
+  ]
+ },
+ "motor-trava": {
+  "certo": [
+   "Engine",
+   "Vehicle",
+   "Clang",
+   "Thump, thud",
+   "Slam",
+   "Smash, crash",
+   "Engine starting",
+   "Bang"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Engine",
+   "Motor vehicle (road)",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Light engine (high frequency)",
+   "Heavy engine (low frequency)",
+   "Truck",
+   "Accelerating, revving, vroom",
+   "Engine starting",
+   "Door"
+  ]
+ },
+ "partida-nao-pega": {
+  "certo": [
+   "Engine starting",
+   "Engine",
+   "Vehicle",
+   "Car"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Engine",
+   "Motor vehicle (road)",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Light engine (high frequency)",
+   "Heavy engine (low frequency)",
+   "Truck",
+   "Accelerating, revving, vroom",
+   "Engine starting",
+   "Mechanisms",
+   "Engine knocking"
+  ]
+ },
+ "roda-raspa": {
+  "certo": [
+   "Rub",
+   "Scrape",
+   "Sanding",
+   "Scratch",
+   "Filing (rasp)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Wood"
+  ]
+ },
+ "escape-arrasta": {
+  "certo": [
+   "Scrape",
+   "Scratch",
+   "Filing (rasp)",
+   "Sanding",
+   "Rub"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Mechanisms",
+   "Rattle"
+  ]
+ },
+ "vidro-lam-trinca": {
+  "certo": [
+   "Crack",
+   "Breaking",
+   "Glass",
+   "Shatter",
+   "Smash, crash",
+   "Chink, clink"
+  ],
+  "neutro": [
+   "Slap, smack",
+   "Bang",
+   "Splinter"
+  ]
+ },
+ "vidro-lam-cresce": {
+  "certo": [
+   "Crack",
+   "Breaking",
+   "Splinter",
+   "Glass",
+   "Crackle",
+   "Crunch"
+  ],
+  "neutro": [
+   "Clicking"
+  ]
+ },
+ "vidro-lam-cede": {
+  "certo": [
+   "Breaking",
+   "Crack",
+   "Glass",
+   "Shatter",
+   "Smash, crash",
+   "Chink, clink"
+  ],
+  "neutro": [
+   "Bang",
+   "Thump, thud",
+   "Slam",
+   "Crunch"
+  ]
+ },
+ "vidro-temp-estoura": {
+  "certo": [
+   "Glass",
+   "Shatter",
+   "Breaking",
+   "Smash, crash",
+   "Chink, clink"
+  ],
+  "neutro": [
+   "Crack",
+   "Bang"
+  ]
+ },
+ "vidro-graos": {
+  "certo": [
+   "Glass",
+   "Shatter",
+   "Breaking",
+   "Smash, crash",
+   "Chink, clink"
+  ],
+  "neutro": [
+   "Crack",
+   "Coin (dropping)",
+   "Clatter"
+  ]
+ },
+ "vento-janela": {
+  "certo": [
+   "Wind",
+   "Wind noise (microphone)",
+   "Vehicle",
+   "Car"
+  ],
+  "neutro": [
+   "Aircraft",
+   "Boat, Water vehicle",
+   "Rail transport",
+   "Rustling leaves"
+  ]
+ },
+ "fogo-pequeno": {
+  "certo": [
+   "Fire",
+   "Crackle"
+  ],
+  "neutro": [
+   "Crackle",
+   "Rustle",
+   "Eruption",
+   "Sizzle"
+  ]
+ },
+ "fogo-medio": {
+  "certo": [
+   "Fire",
+   "Crackle"
+  ],
+  "neutro": [
+   "Eruption",
+   "Rustle",
+   "Rumble"
+  ]
+ },
+ "fogo-grande": {
+  "certo": [
+   "Fire",
+   "Crackle",
+   "Eruption"
+  ],
+  "neutro": [
+   "Rumble",
+   "Explosion"
+  ]
+ },
+ "fogo-pega": {
+  "certo": [
+   "Fire",
+   "Whoosh, swoosh, swish",
+   "Explosion",
+   "Eruption",
+   "Burst, pop"
+  ],
+  "neutro": [
+   "Boom",
+   "Rumble",
+   "Crackle"
+  ]
+ },
+ "extintor": {
+  "certo": [
+   "Spray",
+   "Hiss",
+   "Steam"
+  ],
+  "neutro": [
+   "Water"
+  ]
+ },
+ "pneu-estoura": {
+  "certo": [
+   "Explosion",
+   "Burst, pop",
+   "Bang",
+   "Gunshot, gunfire",
+   "Boom"
+  ],
+  "neutro": [
+   "Hiss",
+   "Slam",
+   "Thump, thud",
+   "Fireworks",
+   "Firecracker"
+  ]
+ },
+ "pneu-esvazia": {
+  "certo": [
+   "Hiss",
+   "Steam",
+   "Spray"
+  ],
+  "neutro": [
+   "Snake",
+   "White noise"
+  ]
+ },
+ "pneu-murcho": {
+  "certo": [
+   "Thump, thud",
+   "Flap",
+   "Thunk",
+   "Vehicle",
+   "Knock"
+  ],
+  "neutro": [
+   "Run",
+   "Walk, footsteps",
+   "Engine"
+  ]
+ },
+ "aro-asfalto": {
+  "certo": [
+   "Scrape",
+   "Scratch",
+   "Filing (rasp)",
+   "Sanding"
+  ],
+  "neutro": [
+   "Mechanisms",
+   "Rattle"
+  ]
+ },
+ "baque-junta": {
+  "certo": [
+   "Thump, thud",
+   "Thunk",
+   "Vehicle",
+   "Car"
+  ],
+  "neutro": [
+   "Knock",
+   "Slam",
+   "Bang"
+  ]
+ },
+ "baque-tampa": {
+  "certo": [
+   "Thump, thud",
+   "Thunk",
+   "Clang",
+   "Vehicle",
+   "Slam"
+  ],
+  "neutro": [
+   "Knock",
+   "Bang",
+   "Door"
+  ]
+ },
+ "porta-aco": {
+  "certo": [
+   "Door",
+   "Sliding door",
+   "Mechanisms",
+   "Rattle",
+   "Gears",
+   "Ratchet, pawl",
+   "Clatter"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Slam",
+   "Creak",
+   "Squeak",
+   "Typing",
+   "Computer keyboard",
+   "Train"
+  ]
+ },
+ "pombo-arrulha": {
+  "certo": [
+   "Pigeon, dove",
+   "Coo",
+   "Bird"
+  ],
+  "neutro": [
+   "Bird vocalization, bird call, bird song",
+   "Owl",
+   "Domestic animals, pets",
+   "Animal",
+   "Fowl"
+  ]
+ },
+ "pombo-voa": {
+  "certo": [
+   "Bird flight, flapping wings",
+   "Flap",
+   "Bird",
+   "Pigeon, dove"
+  ],
+  "neutro": [
+   "Animal",
+   "Clapping"
+  ]
+ },
+ "bar-gente": {
+  "certo": [
+   "Hubbub, speech noise, speech babble",
+   "Chatter",
+   "Crowd",
+   "Speech",
+   "Inside, public space"
+  ],
+  "neutro": [
+   "Inside, large room or hall",
+   "Chink, clink",
+   "Dishes, pots, and pans",
+   "Conversation"
+  ]
+ },
+ "bar-radio": {
+  "certo": [
+   "Music",
+   "Guitar",
+   "Acoustic guitar",
+   "Radio"
+  ],
+  "neutro": [
+   "Musical instrument",
+   "Plucked string instrument",
+   "Strum",
+   "Classical music"
+  ]
+ },
+ "cachorro": {
+  "certo": [
+   "Dog",
+   "Bark"
+  ],
+  "neutro": [
+   "Animal",
+   "Domestic animals, pets",
+   "Bow-wow",
+   "Yip",
+   "Howl",
+   "Growling"
+  ]
+ },
+ "gari-varre": {
+  "certo": [
+   "Rub",
+   "Sanding",
+   "Scratch",
+   "Scrape",
+   "Rustle"
+  ],
+  "neutro": [
+   "Wood"
+  ]
+ },
+ "caminhao-lixo": {
+  "certo": [
+   "Truck",
+   "Vehicle",
+   "Bus",
+   "Heavy engine (low frequency)"
+  ],
+  "neutro": [
+   "Vehicle",
+   "Car",
+   "Engine",
+   "Motor vehicle (road)",
+   "Medium engine (mid frequency)",
+   "Idling",
+   "Light engine (high frequency)",
+   "Heavy engine (low frequency)",
+   "Truck",
+   "Accelerating, revving, vroom",
+   "Engine starting",
+   "Air brake"
+  ]
+ },
+ "papel-vento": {
+  "certo": [
+   "Rustle",
+   "Crumpling, crinkling",
+   "Tearing",
+   "Rustling leaves",
+   "Wind"
+  ],
+  "neutro": [
+   "Crunch",
+   "Crackle"
+  ]
+ },
+ "pinga-ar": {
+  "certo": [
+   "Drip",
+   "Water",
+   "Plop"
+  ],
+  "neutro": [
+   "Liquid",
+   "Squish",
+   "Clicking"
+  ]
+ },
+ "camelo-mexe": {
+  "certo": [
+   "Rustle",
+   "Crumpling, crinkling",
+   "Tearing",
+   "Chink, clink",
+   "Jingle, tinkle",
+   "Crunch"
+  ],
+  "neutro": [
+   "Chime",
+   "Keys jangling",
+   "Crackle"
+  ]
+ },
+ "camelo-monta": {
+  "certo": [
+   "Clang",
+   "Clatter",
+   "Thump, thud",
+   "Door",
+   "Slam",
+   "Drawer open or close",
+   "Rattle"
+  ],
+  "neutro": [
+   "Mechanisms",
+   "Wood",
+   "Sliding door",
+   "Bang"
+  ]
+ },
+ "passo-ladrilho": {
+  "certo": [
+   "Walk, footsteps"
+  ],
+  "neutro": [
+   "Tap",
+   "Run",
+   "Knock",
+   "Shuffle"
+  ]
+ },
+ "passo-caco": {
+  "certo": [
+   "Walk, footsteps",
+   "Crunch",
+   "Glass",
+   "Crack"
+  ],
+  "neutro": [
+   "Crushing",
+   "Breaking",
+   "Chink, clink"
+  ]
+ },
+ "passo-folha": {
+  "certo": [
+   "Walk, footsteps",
+   "Rustle",
+   "Rustling leaves",
+   "Crunch",
+   "Crumpling, crinkling"
+  ],
+  "neutro": [
+   "Crushing",
+   "Tearing"
+  ]
+ }
 }
