@@ -52,9 +52,9 @@
 | 8 | Kaassouffle Druida | 2008 | 2 | 540.119 | estimado |
 | 9 | Vau Balada | 2005 | 2 | 536.890 | medido |
 | 10 | Vau Cadê | 1999 | 2 | 429.317 | medido |
-| 11 | Doppelgänger Fuchs | 2009 | 1 | 485.612 | estimado |
+| 11 | Doppelgänger Raposão | 2009 | 1 | 485.612 | estimado |
 | 12 | Kaassouffle Bijuteria | 2014 | 1 | 508.054 | estimado |
-| 13 | Myownnight 420 | 2014 | 1 | 423.966 | medido |
+| 13 | Myownnight 421 | 2014 | 1 | 423.966 | medido |
 | 14 | Méquetrèfe Chinelo | 2010 | 2 | 209.092 | medido |
 | 15 | Doppelgänger Fofoca | 1974 | 3 | 680.061 | estimado |
 | 16 | Doppelgänger Trambolho | 1995 | 2 | 383.549 | medido |

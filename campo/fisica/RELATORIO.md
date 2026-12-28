@@ -40,9 +40,9 @@ A 120 km/h o simulador para de 3% a 9% antes do real. Falta o freio perder forç
 | druida | popular | 14,2 | 13,9 | 14,3 | 158 | 158 | 32,0 | 0,78 | 6,5 | 0,93 | estimado |
 | balada | popular | 18,2 | 18,4 | 18,3 | 150 | 150 | 32,1 | 0,78 | 6,8 | 0,92 | medido |
 | cade | antigo | 15,4 | 17,2 | 15,4 | 154 | 154 | 33,1 | 0,75 | 7,2 | 1,01 | medido |
-| fuchs | popular | 15,0 | 17,3 | 15,0 | 157 | 157 | 32,2 | 0,77 | 6,5 | 1,03 | estimado |
+| raposao | popular | 15,0 | 17,3 | 15,0 | 157 | 157 | 32,2 | 0,77 | 6,5 | 1,03 | estimado |
 | bijuteria | popular | 13,3 | 14,9 | 13,3 | 167 | 167 | 28,1 | 0,82 | 6,8 | 1,01 | estimado |
-| 420 | popular | 14,9 | 14,0 | 14,9 | 160 | 160 | 28,4 | 0,80 | 6,6 | 0,86 | medido |
+| 421 | popular | 14,9 | 14,0 | 14,9 | 160 | 160 | 28,4 | 0,80 | 6,6 | 0,86 | medido |
 | chinelo | popular | 11,5 | 12,9 | 11,5 | 174 | 174 | 32,2 | 0,77 | 6,6 | 1,02 | medido |
 | fofoca | motorAtras | 23,0 | 23,7 | 23,0 | 126 | 126 | 29,1 | 0,83 | 7,7 | 0,91 | estimado |
 | trambolho | furgao | 40,4 | 25,9 | 40,4 | 112 | 112 | 32,5 | 0,78 | 7,6 | 0,70 | medido |

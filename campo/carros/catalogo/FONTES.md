@@ -42,9 +42,9 @@ Cada montadora e cada modelo foi comparado, palavra inteira, com os 11.530 pares
 | Druida | 0 |  |
 | Balada | 0 |  |
 | Cadê | 0 |  |
-| Fuchs | 0 | Limpo nas bases, mas Fuchs é marca real de lubrificante e de roda, e nome de blindado alemão. Aprovado pelo Victor; alternativa: Raposão. |
+| Raposão | a conferir | Entrou em 28/12/2026 no lugar de Fuchs (marca real de lubrificante e de roda), por decisão do Victor. |
 | Bijuteria | 0 |  |
-| 420 | 98 | Número já usado em modelos reais (BMW 420i, quadriciclo Honda TRX 420). Mantive porque o Victor escolheu; 421 resolve. |
+| 421 | a conferir | Entrou em 28/12/2026 no lugar de 420 (BMW 420i, quadriciclo Honda TRX 420), por decisão do Victor. |
 | Chinelo | 0 |  |
 | Fofoca | 0 |  |
 | Trambolho | 0 |  |
@@ -102,9 +102,9 @@ Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Inte
 - **Druida** (GM Celta (2007)): https://www.autoevolution.com/cars/chevrolet-celta-5-doors-2000.html
 - **Balada** (Ford Fiesta (2003)): https://www.autoevolution.com/cars/ford-fiesta-5-doors-2002.html
 - **Cadê** (Ford Ka (1997)): https://www.autoevolution.com/cars/ford-ka-1997.html
-- **Fuchs** (VW Fox (2004)): https://www.autoevolution.com/cars/volkswagen-fox-2005.html
+- **Raposão** (VW Fox (2004)): https://www.autoevolution.com/cars/volkswagen-fox-2005.html
 - **Bijuteria** (Chevrolet Onix (2012)): https://www.autoevolution.com/cars/chevrolet-onix-2012.html
-- **420** (Hyundai HB20 (2012)): https://guiacarros.com.br/ficha-carro/hyundai-hb20-comfort-style-10-2014 https://heycar.com.br/ficha-tecnica/ficha-tecnica-completa-do-hyundai-hb20-comfort-1-0-2014
+- **421** (Hyundai HB20 (2012)): https://guiacarros.com.br/ficha-carro/hyundai-hb20-comfort-style-10-2014 https://heycar.com.br/ficha-tecnica/ficha-tecnica-completa-do-hyundai-hb20-comfort-1-0-2014
 - **Chinelo** (Renault Sandero (2007)): https://www.autoevolution.com/cars/dacia-sandero-2008.html
 - **Fofoca** (VW Fusca 1500): https://www.autoevolution.com/cars/volkswagen-beetle-1945.html
 - **Trambolho** (VW Kombi (T2 brasileira)): https://www.fichacompleta.com.br/en/carros/volkswagen/kombi-standard-1-6-1995 https://www.mobiauto.com.br/catalogo/carros/volkswagen/kombi/1995/standard-1-6

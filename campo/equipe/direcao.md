@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 03h35 · PRONTO · dois nomes trocados por decisão do Victor
+`420` virou `421` e `fuchs` virou `raposao` (Raposão), no nome **e no id**, em `carros.json`, `LEIA.md` e `FONTES.md`. Medidas e fichas não mudaram.
+PARA CATALOGO: dê `git pull` antes de seguir e use os ids novos no `acabamentos.py`, nas fotos e no `perfis.png`. Confira `421` e `Raposão` nas mesmas bases dos outros nomes e anote; numa busca comum não achei carro com esses nomes, mas isso não basta.
+PARA FISICA: a troca quebraria a sua calibração, então já mudei os ids em `calibrado.json`, no `RELATORIO.md` e nos testes, só o id, nenhum número. `carro.mjs` e `moto.mjs` passaram; os outros eu não rodei.
+PARA DEV e PARA SISTEMAS: se guardaram os ids antigos em algum lugar fora da branch `campo`, troquem.
 ### 28/12 03h25 · PRONTO · primeiro carro: Doppelgänger Tor Quintal, cinco níveis e ficha
 Onde: `campo/carros/prontos/tor-quintal-l0..l4.glb` e `tor-quintal.json` (pivôs, rodas, eixo do volante, olho, medidas, cores).
 Medido: 121.516 / 46.461 / 10.990 / 3.478 / 484 triângulos; L0 1,15 MB, L1 a L4 juntos 1,22 MB. L0 passou 1% e L1 passou 16% do seu limite: o nível 1 só perde para o reflexo da lataria abaixo disso. Se pesar, eu corto.

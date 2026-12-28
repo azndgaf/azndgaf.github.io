@@ -1720,9 +1720,9 @@
   "peso_no_transito": 0.01076
  },
  {
-  "id": "fuchs",
+  "id": "raposao",
   "montadora": "doppelganger",
-  "nome": "Fuchs",
+  "nome": "Raposão",
   "versao": "1.0 Planejado",
   "inspirado_em": [
    "VW Fox (2004)",
@@ -1890,7 +1890,7 @@
   "abs": false,
   "cx": 0.35,
   "fonte": "estimado",
-  "observacao": "Nome aprovado pelo Victor. Fuchs também é marca real de lubrificante e de roda: ver FONTES.md.",
+  "observacao": "Nome trocado pelo Victor em 28/12/2026; antes era Fuchs, que é marca real de lubrificante e de roda.",
   "peso_no_transito": 0.04569
  },
  {
@@ -2069,9 +2069,9 @@
   "peso_no_transito": 0.05724
  },
  {
-  "id": "420",
+  "id": "421",
   "montadora": "myownnight",
-  "nome": "420",
+  "nome": "421",
   "versao": "1.0 Confortinho",
   "inspirado_em": [
    "Hyundai HB20 (2012)",
@@ -2217,14 +2217,7 @@
     "cx"
    ]
   },
-  "checagem_nome": {
-   "iguais_encontrados": 98,
-   "exemplos": [
-    "autoevolution: LOTUS | LOTUS Sport 420 Final Edition 2021-Present",
-    "fipe: Audi | S7 4.0 TFSI 420/450cv Quattro S-tronic",
-    "fipe: HONDA | TRX 420 FOURTRAX   TM 4x2 QUADRICICLO"
-   ]
-  },
+  "checagem_nome": {"iguais_encontrados": null, "exemplos": [], "nota": "421 ainda não conferido nas bases que o catálogo usa"},
   "fontes": [
    "https://guiacarros.com.br/ficha-carro/hyundai-hb20-comfort-style-10-2014",
    "https://heycar.com.br/ficha-tecnica/ficha-tecnica-completa-do-hyundai-hb20-comfort-1-0-2014",
@@ -2241,7 +2234,7 @@
   "abs": true,
   "cx": 0.33,
   "fonte": "medido",
-  "observacao": "Nome sugerido pelo Victor. 420 coincide com número de modelo real: ver FONTES.md.",
+  "observacao": "Nome trocado pelo Victor em 28/12/2026; antes era 420, número usado em modelos reais.",
   "peso_no_transito": 0.04776
  },
  {
