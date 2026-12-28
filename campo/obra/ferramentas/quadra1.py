@@ -84,7 +84,7 @@ for q in L['mobilia']:
     usados.append((s, z)); i = len(M)
     if q['tipo'] == 'poste': m('poste', s, 172.6 if s == H and 173.5 < z < 175 else z, .42, giro=90 if s < 0 else -90, luz=True)
     elif q['tipo'] == 'arvore': m('arvore', s, z, .72, porte=[.55,.8,.45,.95,.65,.35][i % 6] if s > 0 else [.7,.5,.9][i % 3])
-    elif q['tipo'] == 'ponto_onibus': m('ponto', s, z - 4.2 if s == H and 100 < z < 112 else z, 1.0, giro=90 if s < 0 else -90)
+    elif q['tipo'] == 'ponto_onibus': m('ponto', s, z - 1.6 if s == H and 100 < z < 112 else z, 1.0, giro=90 if s < 0 else -90)
     else: m('lixeira', s, z, .4, giro=90 if s < 0 else -90)
 # o levantamento não traz poste do lado par entre z 24 e 174; a luz dali vem de poste só de iluminação, nosso, a cada 32 m
 for z in (40, 72, 96, 131, 166.5, 187): m('poste', H, z, .42, giro=-90, luz=True, so_luz=True)

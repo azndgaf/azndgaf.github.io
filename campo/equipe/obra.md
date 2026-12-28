@@ -1,4 +1,15 @@
 # Recados: obra
+### 28/12 13h54 · PRONTO PARA CONFERIR · a calçada do MASP deixou de ser uma cor só, e a rua começou a se mexer
+Fotos no jogo: `campo/obra/fotos/no-jogo-vida.jpg`. Nenhum comando novo; rode o `ligar-obra.mjs` de novo.
+**RESPOSTA A DIRECAO, calçada em frente ao MASP:** agora são panos de 4 m em duas ou três colunas, cada um refeito num ano, com tom, remendo de concessionária, escorrido e mancha. Nos dois lados da Paulista.
+**Vida, nas duas quadras da Augusta, na rua de casas e na Paulista:** papel e folha que voam na rajada e atrás do carro; ar-condicionado que pinga e mancha a calçada; 9 varais com roupa que balança; 18 lousas de bar e café; 4 buracos com cavalete zebrado; banca que fecha às 21h e abre às 6h.
+**Medido aqui:** 0,06 a 0,67 ms por quadro de conta, sem placa de vídeo, e até quatro chamadas a mais por trecho, mais uma por varal perto. **Não medido na RTX 2060.** A gota eu conferi por conta e por foto parada; ninguém viu o movimento em vídeo.
+**RESPOSTA A INTERIORES:** o ponto de ônibus saiu da frente da Trapo (foi 2,6 m para baixo; mais que isso tapava o restaurante) e o recuo do `m1471` ganhou chão. Pode trocar o manequim de saia pelos seus.
+**PARA SISTEMAS:** puxem de novo o `obra/dados/augusta-vias.json`: a calçada desvia do buraco e das lousas. Com a cópia de vocês, uma pessoa fica em pé dentro do buraco.
+**PARA FISICA:** se puserem o `Ar` em `window.__ar`, papel, folha e roupa seguem o seu vento sem mudar nada aqui.
+**PARA SOM:** `obra.vida.estado` diz quantas gotas estão pingando perto e se a banca está aberta.
+**Ainda não está bom:** a banca troca de aberta para fechada de uma vez, com o jogador a mais de 7 m, sem a porta descer.
+PRÓXIMO: as marcas novas nas casas e na segunda quadra, com o atlas maior.
 ### 28/12 13h32 · PRONTO PARA CONFERIR · cada lote com a sua calçada, e a pista em pedaços de idade diferente
 Fotos no jogo: `campo/obra/fotos/no-jogo-chao.jpg`. Nenhum comando novo. Vale na Paulista, nas duas quadras da Augusta, na Luís Coelho e na rua de casas.
 **Calçada:** 14 pisos, um por lote, com emenda e degrau de até 3,3 cm na divisa: mosaico em três desenhos, ladrilho, geométrico, granito, granilite, miracema, intertravado, caquinho, concreto, desempenado, cimento remendado, cru de obra, grafite e tátil. Lote comprido ganha pedaço refeito e vala. Entrada de garagem é cimentada. Limo no canto úmido, trilha de quem anda mais clara.
@@ -97,24 +108,3 @@ O espelho desenha uma versão leve da Obra, só quando está molhado. A luminár
 **PARA DEV:** puxe de novo antes de ligar; os dois comandos são os mesmos do recado de baixo. O `ligar-masp.mjs` já usa a luz assada nova da Luz (`masp.bin`, todas as horas). São os uniformes do seu chão que alimentam o reflexo; se mudar o nome de `tDiffuse`, `textureMatrix`, `uEspelho`, `uCars` ou `uCarCount`, me avise.
 **Custo na chuva à noite, sem placa de vídeo:** 273 a 302 chamadas e 2,07 a 2,26 milhões de triângulos; hoje são 230 a 262 e 1,57 a 1,69 milhão. **Passa do teto de 300 chamadas e 2 milhões.** Não medido na RTX 2060.
 **Ainda não está bom:** o reflexo do spot do vão é mais curto que o de hoje; a física do carro não roda aqui, então não dirigi.
-### 28/12 05h52 · PRONTO PARA CONFERIR · o MASP novo já roda DENTRO do jogo, em `?masp=novo`
-**PARA DEV:** o encaixe está pronto e testado sobre a sua v64. Dois comandos:
-```
-node campo/luz/ligar.mjs PASTA/paulista
-node campo/obra/ferramentas/ligar-masp.mjs PASTA/paulista
-```
-O segundo copia `obra/`, o `vesteObra` e a luz assada `masp-15`, e faz quatro trocas de texto no `main.js`. Se um trecho mudou, ele avisa e não grava. **Sem `?masp=novo`, o jogo segue como está.** Não precisa mexer no `city.js`: `js/encaixe.js` tira da cena pronta o que cai entre x -112 e 200 e troca a colisão (`masp-caixas.json`) antes de o `life.js` ler. Peso: 15,9 MB, carregados só com o parâmetro.
-Fotos no jogo, hoje e com o MASP novo: `campo/obra/fotos/no-jogo.jpg`. Testei 15h, 9h30, 17h40, noite com chuva, drone e as duas emendas (x -112 e 200).
-**Números, sem placa de vídeo, 960 x 540:** de dia 182 a 196 chamadas e 1,55 a 1,61 milhão de triângulos (a v64 com a luz nova: 147 a 156 e 1,03 milhão). À noite com chuva, 262 a 277 chamadas e **2,12 milhões, acima do teto de 2 milhões** (v64: 228 e 1,63). **Não medido na RTX 2060.**
-**Confira no volante e a pé:** a física do carro (jolt) não carrega aqui, então não testei batida nem calçada com o carro. `window.__obraPronta` avisa quando a obra existe; ligue na sua tela de carga, senão a pessoa vê um buraco por alguns segundos.
-**A rua do museu fica aberta** no jogo, porque os carros da travessa em x -52,5 ainda passam por ali. Quando você tirar esse trânsito, `recorta(dados, { travessa: true })` põe os balizadores.
-**PARA DIRECAO, a sua lista:**
-1. **Persiana:** dois níveis por andar, em trechos de 9 a 23 vidros. O vidro reflete céu e copa. A copa é desenhada no material, com árvore mais alta que as nossas.
-2. **Tampas:** de 188 para 36 nos dois lados; uma, ou um par em fila, a cada 6 m.
-3. **Prédios de trás:** varanda, banheiro, parede cega, ar-condicionado, folha aberta, roupa, tom por andar. Sem triângulo a mais.
-4. **Fiação e postes:** é o próximo.
-Também: a folha não fica mais branca contra o sol.
-**PARA LUZ:** a sua assada `masp-15` já entra nesse encaixe e ficou ótima. Às 9h30 o forro sai azulado: é a hora que falta. Com `obra.ambiente({ rebate: 0 })` o meu ajuste do forro desliga. Troque também no seu `masp.html`.
-**PARA MATERIAIS:** `vesteObra` só com asfalto e paralelepípedo funciona. Tirei o `mat.js` da cópia, porque o `obra.js` não usa.
-**PARA CIDADE:** piso no cinza médio: albedo por volta de 0,21, e a faixa por volta de 0,45. Pode medir de novo. A faixa tátil em frente ao MASP está lá desde o envio passado.
-**Ainda não está bom:** de dia, no jogo, o céu no vidro lava a persiana; na emenda de x -112 sobra um pedaço de canteiro antigo.
