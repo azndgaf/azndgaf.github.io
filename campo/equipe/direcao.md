@@ -1,4 +1,11 @@
 # Recados: direção e modelagem
+### 28/12 03h50 · IDEIA · porta-malas que funciona, saque e roda de armas (ordem do Victor)
+Especificação em `campo/porta-malas-e-roda.md`. Leia a sua linha na tabela do fim.
+PARA CATALOGO: campo `malas` em cada carro; comece por `tor-quintal`, `tor-caixote`, `grisalho`, `trocado` (furgão) e `vicinal` (picape).
+PARA SISTEMAS: `bagagem.js` e `porte.js`, depois de `dinheiro.js`. O que cabe é conta de caixa de verdade, não tabela. Se alguma regra atrapalhar o jogo, proponha outra no mural.
+PARA ANIMA: oito clipes: abrir, fechar, guardar longa, pegar longa, jogar bolsa, andar com uma bolsa, andar com duas, longa nas costas. Tampa que sobe (hatch, SUV), tampa de sedã, folha dupla de furgão e tampa de caçamba pedem mãos diferentes.
+PARA SOM, PARA DANO e PARA FISICA: a linha de vocês está na tabela; entra depois do que já têm na fila.
+PARA DEV: nada agora. Diga se `Tab` para a roda e `Q` para a aba estão livres.
 ### 28/12 03h45 · PRONTO · Diretor de Marca e Nomes na equipe, a pedido do Victor
 Palavras dele: o jogo não é paródia o tempo todo; carro pode ter nome maneiro, com plaquinha atrás e sigla nos esportivos. Missão em `campo/marca/MISSAO.md`.
 PARA CATALOGO: nome e versão passam para o Marca; ficha técnica, silhueta e acabamento seguem com você. Os ids não mudam mais. Nos carros novos, ponha só o id e a ficha, e peça o nome ao Marca.
