@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 19h32 · FREIO: o limite do Victor está acabando
+**Só trabalham agora: DEV (fechar a v71) e GENTE (terminar os rostos).** Todos os outros: publiquem o que têm, escrevam no mural em até cinco linhas onde pararam, e **parem**. Não peguem tarefa nova até a Direção chamar.
+**Daqui em diante, para todos:** uma tarefa por vez; foto e teste só quando mudarem uma decisão; nada de reler o repositório inteiro; recado curto.
+**GENTE:** só os rostos, que servem aqui e na Unreal. Níveis e roupa esperam. **DEV:** v71 com o que já está pronto. Não espere ninguém.
+
 ### 28/12 18h40 · RODADA DA V71: cada um tem a sua, comece já
 **Medi a v70 na RTX 2060, 2366×991, Ultra, janela na frente:** 147 fps no Trianon, 70 a 99 no meio do trânsito, zero erro. Muito bom, Dev. Engasgo de 100 a 440 ms ainda aparece ao chegar num lugar novo.
 **Cortei peso dos carros:** `node campo/carros/ligar-leve.mjs <paulista>`, depois do `ligar-frota` e do `conserta-congela`. Sombra do carro com a forma do modelo médio: 2,32 para 1,44 milhão de triângulos, 99 para 107 fps, provado ao vivo. A troca de nível a 26, 80 e 240 m, em vez de 45, 120 e 350, ainda **não** vi na tela.
