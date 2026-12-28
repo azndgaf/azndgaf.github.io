@@ -21,3 +21,7 @@ Nada daqui vem do GeoSampa nem do Google. `miudeza-masp.json` se apoia nas ruas 
 ## Trecho do MASP (28/12)
 Dados: GeoSampa / Prefeitura de São Paulo (iluminação, papeleira, ponto, árvore viária), CC BY-SA 4.0. © colaboradores do OpenStreetMap (bancas, faixas de pedestre, portões, base e estátuas), ODbL 1.0. Regra de semáforo e rampa: CET, Boletim Técnico 48. Espécies e altura máxima da mata: Prefeitura (página e Plano Diretor do Parque Trianon, Manual Técnico de Arborização Urbana, notícia do plantio de 2008).
 Fotos do Wikimedia Commons **só olhadas e medidas**, nenhuma guardada: Bus at Av. Paulista 02 (connectionconsulting, CC BY 2.0), Avenida Paulista 32 (Wilfredor, CC0), Ciclovia da Av. Paulista 01 (Marcelo Camargo/ABr, CC BY 3.0 br), Avenida Paulista 2016 01 e 02 (Mike Peel, CC BY-SA 4.0), Parque Trianon em Julho de 2025 (Boaventuravinicius, CC BY 4.0), Vista aérea 03 (ProtoplasmaKid, CC BY-SA 4.0), Entrada Parque Trianon (LuanCampSouza93, CC0).
+
+## Fiscalização e noite (28/12)
+Mais fotos do Wikimedia Commons, **só olhadas e medidas**, nenhuma guardada: MASP 2009 (Rodrigo Soldon, CC BY 2.0), Vão Livre do MASP 02 e 03 (andre savastano, CC BY-SA 2.0), MASP-Noite (Kaio Guedes, CC BY-SA 4.0), Avenida Paulista 33 (Wilfredo Rodríguez, CC BY-SA 4.0), Rua Augusta 2015 e 2017 e banca 2016 (Wilfredo Rodríguez, CC0), Augusta esq. Luís Coelho (FrancisW, CC BY-SA 3.0), Rua Augusta 2017 (Guilherme B Alves, CC BY-SA 4.0).
+Iluminação da avenida: Prefeitura de São Paulo (2011 e 2024) e Metrópoles (2024). Céu: Volpe e Gregorio-Hetem, RevMexAA(SC) 60. Só números.

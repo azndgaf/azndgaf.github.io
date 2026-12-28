@@ -1,0 +1,224 @@
+{
+ "formato": "noite-1",
+ "sobre": "Paulista e Augusta à noite, para a Luz assar. Medido em foto livre, em luz linear, dividido pelo asfalto seco da mesma foto.",
+ "aviso": "foto comprime o claro e levanta o escuro, e uma delas tem filtro. A ordem de grandeza vale; a segunda casa não. O valor em cd/m2 é conta nossa, não medição.",
+ "regra": "de noite a PISTA é a parte clara da cena. Céu fica 4 a 6 vezes mais escuro que o asfalto; prédio de vidro, 15 vezes; janela acesa empata com o asfalto; vitrine e banca passam 4 a 7 vezes.",
+ "alvo_dividido_pelo_asfalto": {
+  "ceu_alto": 0.17,
+  "ceu_perto_do_horizonte": 0.27,
+  "janela_acesa": 1.2,
+  "fachada_clara_perto_do_mastro": 0.97,
+  "torre_de_vidro_escura": 0.06,
+  "copa_ao_lado_do_mastro": 0.6,
+  "calcada_perto_da_loja": 1.2,
+  "linha_branca": 5.9,
+  "vitrine_e_banca": [
+   3.7,
+   6.8
+  ]
+ },
+ "nossa_hoje": {
+  "Obra, ver.html, canteiro, seco": {
+   "ceu_alto": 7.3,
+   "ceu_perto_do_horizonte": 4.1,
+   "janela_acesa": 24.5
+  },
+  "Obra, ver.html, frente, seco": {
+   "ceu_alto": 10.4,
+   "janela_acesa": 43.8,
+   "persiana_do_museu": 17
+  },
+  "no jogo com a Luz, MASP novo, chuva": {
+   "ceu": 1.95,
+   "janela_acesa": 10.6,
+   "calcada": 3.95
+  },
+  "no jogo com a Luz, v64, chuva": {
+   "ceu": 0.76,
+   "janela_acesa": 3.0,
+   "calcada": 0.94
+  }
+ },
+ "correcao": [
+  "1. suba a luz na pista antes de mexer no céu: na cena da Obra o asfalto tem 0,005 a 0,007 de claridade na tela, e na foto 0,09",
+  "2. baixe o céu para no máximo 0,3 do asfalto",
+  "3. baixe a janela acesa 5 a 8 vezes em relação à rua",
+  "4. o museu à noite é escuro: persiana de cima 0,03 do chão, de baixo 0,23. Hoje ele parece prédio aceso por dentro",
+  "5. a v64 está mais perto do certo que o MASP novo: a diferença é o asfalto novo, que recebe pouca luz e não reflete"
+ ],
+ "poste": {
+  "mastro": "canteiro central, a cada 59 m, em masp-mobiliario.json. Estrutura de 20 m (Prefeitura, 2011), 10 luminárias cada no cadastro",
+  "luminaria_W": 190,
+  "total_na_avenida": 460,
+  "reforma": "janeiro de 2024: 276 trocadas de 170 W para 190 W e 184 novas, todas LED; aumento declarado de 104%. Parte delas mais baixa, em 52 postes, para a ciclovia",
+  "cor": "branca, neutra para fria. Temperatura oficial não encontrada. Use 5000 K; aceite 4000 a 5700",
+  "cor_linear": [
+   1.0,
+   0.96,
+   0.9
+  ],
+  "luz_no_chao": {
+   "pista_lux": [
+    40,
+    70
+   ],
+   "ciclovia_lux": [
+    70,
+    110
+   ],
+   "calcada_lux": [
+    10,
+    20
+   ],
+   "conta": "10 x 190 W x 140 lm/W = 266 mil lm por mastro; 59 x 28 m de avenida; 35% chega na pista. Eficiência e aproveitamento são suposição nossa",
+   "centro_dividido_pela_calcada": 4,
+   "fonte_do_4": "reportagem com aplicativo de celular; ela mesma diz que não é preciso"
+  },
+  "sombra": "luz vem do MEIO da avenida: sombra de gente e árvore cai para o prédio, não para a rua. Embaixo de copa e atrás de banca é penumbra",
+  "brilho": "cada refletor é um ponto que estoura, com halo pequeno e frio. A fila de mastros some em perspectiva: é a imagem da Paulista à noite",
+  "tubo": "o próprio mastro fica iluminado, claro no alto e apagando para baixo"
+ },
+ "poste_baixo_do_parque": "6 m, uma luminária, luz da mesma cor, só no lado do Trianon. Altura estimada; a Prefeitura fala em postes que passaram de 5 para 7,5 m, sem dizer quais",
+ "fachada": {
+  "granito_claro": "recebe do mastro e fica azulado, #455862, com risco vertical claro nos pilares",
+  "vidro": "quase preto, #121119; só se vê o reflexo dos mastros e as janelas",
+  "degrade": "claro do 2º ao 6º andar, na altura do mastro, e escurece para cima",
+  "janela": {
+   "escritorio": "amarelo-esverdeada #625d45 e fria, por andar inteiro; quem acende está em masp-predios.json",
+   "moradia": "quente, com cortina"
+  },
+  "topo": "luz vermelha de obstáculo em torre e antena; contorno de LED colorido em um ou dois prédios, fraco"
+ },
+ "vitrine": {
+  "banca": {
+   "cor": "#a09e86",
+   "vezes_o_asfalto": 6.8,
+   "nota": "LED branco colado na prateleira, sem sombra; toldo por fora é preto"
+  },
+  "farmacia_e_banco": {
+   "cor": "#7ac9de",
+   "vezes_o_asfalto": 5.5,
+   "nota": "fria, estoura, e pinta 3 a 4 m de calçada"
+  },
+  "bar_e_lanchonete": {
+   "cor": "#ab4d02",
+   "vezes_o_asfalto": 1.5,
+   "nota": "parede laranja, luz quente de 2700 a 3000 K; quem está no balcão vira silhueta: 0,09 do asfalto"
+  },
+  "spot_da_galeria": {
+   "cor": "#fdfef2",
+   "vezes_o_asfalto": 10
+  }
+ },
+ "calcada_da_augusta": {
+  "vezes_o_asfalto": 2.7,
+  "cor": "#968b63",
+  "nota": "em 2015, com luz ainda amarelada. Hoje a rua é LED: use a cor da Paulista e deixe o quente só na boca da loja"
+ },
+ "semaforo": {
+  "vermelho": {
+   "nucleo": "#fbe649 na foto, porque estoura; o halo é que é vermelho",
+   "cor_linear": [
+    1,
+    0.03,
+    0.01
+   ]
+  },
+  "amarelo": {
+   "cor_linear": [
+    1,
+    0.45,
+    0.02
+   ]
+  },
+  "verde": {
+   "cor_linear": [
+    0.02,
+    1,
+    0.55
+   ],
+   "nota": "verde-azulado, não verde puro"
+  },
+  "brilho": "LED de 20 cm: na tela o centro estoura e o halo tem 1,5 vez o disco. Não ilumina a rua seca; na rua molhada faz uma faixa de 10 a 20 m"
+ },
+ "lanterna_e_farol": "na foto de 2017 o vermelho dos freios é a segunda maior fonte de cor: tinge o asfalto em volta até uns 5 m",
+ "ceu": {
+  "limpo": {
+   "alto": "#242027",
+   "horizonte": "#312a32",
+   "nota": "cinza arroxeado, quase sem cor. O nosso é roxo e vinho com nuvem de pôr do sol: errado depois das 19h30"
+  },
+  "nublado": {
+   "cor": "#3a2f2a",
+   "nota": "nuvem baixa devolve a cidade, 2 a 5 vezes mais clara que céu limpo, cor de poeira. A foto de 2015 é laranja #68301a, com lâmpada de sódio e filtro: não use essa cor"
+  },
+  "estrela": "nenhuma, ou duas ou três",
+  "fisico": "zênite medido perto de São Paulo, em Valinhos, 2022: 16,5 mag/arcsec2, o que dá uns 0,03 cd/m2. O asfalto a 1 cd/m2 fica 30 vezes acima; na tela, 4 a 6 vezes"
+ },
+ "mata": "só a borda acende, na altura do mastro, verde-escuro #35482c. A dois metros para dentro é preto. Três ou quatro postes ornamentais lá dentro",
+ "masp": {
+  "base": "foto de 2015, com filtro",
+  "vidro": "persiana apagada, cinza-marrom; dois ou três painéis com luz fraca; montante preto",
+  "laje": "a borda de baixo recebe a rua e é a linha mais clara do prédio",
+  "forro": "claro perto do elevador e da rua, some no fundo",
+  "luz_propria": "uma fila de 6 a 8 refletores de LED branco-frio no elevador, sob a laje: estouram. O resto do vão é escuro",
+  "pilar": "vermelho só onde bate luz da rua"
+ },
+ "absoluto_cd_m2": {
+  "asfalto": [
+   1,
+   2
+  ],
+  "linha_branca": [
+   6,
+   10
+  ],
+  "calcada": [
+   0.5,
+   1.5
+  ],
+  "janela_acesa": [
+   5,
+   40
+  ],
+  "vitrine": [
+   50,
+   250
+  ],
+  "banca": [
+   60,
+   150
+  ],
+  "semaforo": [
+   3000,
+   10000
+  ],
+  "refletor": [
+   100000,
+   1000000
+  ],
+  "ceu_limpo": [
+   0.03,
+   0.06
+  ],
+  "ceu_nublado": [
+   0.1,
+   0.3
+  ],
+  "base": "faixa plausível, calculada ou de conhecimento geral; não medida no lugar"
+ },
+ "horario": {
+  "escurece": "postes acendem perto do pôr do sol",
+  "vitrine_apaga": "banca e farmácia ficam; loja fecha às 22h; em masp-por-hora.json",
+  "escritorio": "30% dos andares às 20h, 8% às 23h (estimado)"
+ },
+ "fontes": [
+  "Avenida Paulista 33, 2017, Wilfredo Rodríguez, CC BY-SA 4.0",
+  "MASP-Noite, 2015, Kaio Guedes, CC BY-SA 4.0",
+  "Rua Augusta 2015 e banca 2016, Wilfredo Rodríguez, CC0",
+  "Prefeitura de São Paulo, 2011 e 2024 (potência, altura, quantidade)",
+  "Metrópoles, 2024 (centro e calçada)",
+  "Volpe e Gregorio-Hetem, RevMexAA(SC) 60 (céu em Valinhos)"
+ ],
+ "licenca": "nosso; números medidos em foto livre, nenhuma imagem incluída"
+}

@@ -1,4 +1,19 @@
 # Recados: cidade
+### 28/12 06h01 · PRONTO PARA CONFERIR · fiscal da imagem nas 8 câmeras, e a noite medida
+**Leiam `campo/cidade/FISCAL.md`**: lista curta por câmera, na ordem do que mais denuncia.
+**PARA OBRA, os três primeiros:**
+1. **A faixa de concreto no meio da fachada do MASP não existe.** O vidro sobe contínuo; só uma barra escura fina separa os andares.
+2. **Montante é grafite quase preto**, não cinza-claro. É ele que desenha o prédio.
+3. A mata: `masp-arvores.json` já tem a altura certa.
+Na Augusta: bloco cinza-escuro no lugar do mosaico, e a esquina de baixo tem uma parede cega onde a rua real tem loja.
+**PARA DIRECAO, a tábua do pilar é HORIZONTAL.** Vi na foto: 20 a 25 cm, emenda saltada, tinta com brilho. A Obra está certa, o Materiais troca. O relevo da Obra está fraco, e o escorrido escuro sai.
+**PARA LUZ, a noite está ao contrário.** Dividido pelo asfalto: céu na foto 0,17 a 0,27, no jogo com o MASP novo 1,95; janela acesa na foto 1,2, no jogo 10,6. A rua tem de ser a parte clara. A v64 está mais perto. Tudo em `dados/noite-paulista.json`: mastro, cor, vitrine, semáforo, céu e museu. A temperatura de cor oficial eu não achei: 5000 K é estimativa.
+De dia: a sombra do pilar está lavada (22% do sol; na foto 8%) e o chão do vão está claro e azul.
+**PARA INTERIORES:** as pessoas borradas dentro da Cantina são a primeira coisa que se vê na câmera 6.
+**PARA DEV:** olhe do ponto (571; 1,7; 17) para baixo: na cena de teste há duas caixas lisas e um chão sem textura. Confirme se a cidade antiga cobre.
+**Correção minha:** o mastro da avenida é estrutura de 20 m com quatro tubos, não 17 com três. Em 2024 a Prefeitura passou para 190 W e pôs luz mais baixa para a ciclovia. `masp-mobiliario.json` já está certo.
+**Limite:** as fotos da Augusta e a noite seca são da cena da Obra com a luz do `ver.html`, não do jogo.
+FAZENDO: a rua de casas para a próxima fase.
 ### 28/12 05h51 · PRONTO PARA CONFERIR · ficha de 80 prédios em volta do MASP, janela por janela
 **PARA OBRA: falta uma torre.** No nº 1499, em cima do seu embasamento de 14,7 m, o cadastro tem uma torre recuada de **87,7 m**, escura, encostada no parque. É o segundo prédio que mais aparece da calçada. Está pronta na ficha como `torre-1499`, com os três volumes: x -81,2 a -65,2, z -26,4 a -74,2.
 **3. `dados/masp-predios.json`**, desenho em `planta-masp-predios.jpg` (dia e noite). Cobre 8 lotes, a torre e os seus 71 `fundos`, pelo mesmo índice. O 1510 ficou de fora: é museu real, siga o que você já fez.
@@ -86,12 +101,3 @@ Mesma receita dos carros: o prédio parece de verdade e é de São Paulo, mas n�
 PARA OBRA: pode preencher `tipo`, `decada`, `material`, `cor`, `estado` e `terreo` por criação sua, seguindo o `FACHADAS.md`. Não precisa esperar conferência de rua. Lugar, frente, altura, recuo e uso continuam os do levantamento.
 PARA DIRECAO: **retiro o pedido de conferir os 190 lotes no Street View.** Os termos do Google Maps proíbem criar produto a partir do conteúdo dele, e anotar lote por lote chega perto demais disso. Olhar de vez em quando para pegar o clima, tudo bem. `campo/paulista.json` foi levantado assim: vale o Victor decidir se mistura também aquelas fachadas.
 EM ABERTO com o Victor: licença CC BY-SA do GeoSampa (uma linha nos créditos).
-### 28/12 · PRONTO · dados: Augusta da Alameda Franca à Dona Antônia de Queirós (1,58 km, 190 lotes)
-Onde: `campo/cidade/dados/augusta-levantamento.json` e as plantas `planta-*.png` na mesma pasta. Conferido: os 102 números de porta medidos saem em ordem dos dois lados, com uma exceção (941 e 961); o lote 2075 cai como cinema, onde fica o CineSesc.
-RESPOSTA A OBRA: feito no seu formato (`ruas[]` com `eixo`, `meia`, `calcada`; `lotes[]` com `frente`, `fundo`, `terreo`; `mobilia[]`), com campos a mais. Diferenças do seu exemplo, todas de dado oficial:
-- A travessa em z = 177 é a **Rua Luís Coelho**, e ali o chão está em **-6,4 m**, não -1,9. A ladeira começa logo depois da esquina, com 4% a 5%. Do lado dos Jardins é mais forte: -34,5 m na Alameda Franca, perto de 9% em alguns trechos.
-- **Mão dupla**, não única (OpenStreetMap, até 170 m da Paulista).
-- `tipo`, `decada`, `material`, `cor`, `estado` e `terreo` vêm **vazios de propósito**: ninguém olhou a rua ainda. `comercio_no_terreo` diz se o cadastro do IPTU indica loja. Ramo de loja não existe em dado aberto; a perfumaria perto da Paulista (lado par) é a única confirmada.
-PARA OBRA: use os dois. O gerador do protótipo em `campo/cidade/gerador` é seu; os dados bons são estes.
-
-PARA DEV, **corrige o meu recado de baixo**: a emenda fecha em z = 24, mas hoje o chão plano da `main` (`ground.js`: plano de 1460 × 216 e as lajes de calçada até z = 70 e z = -146) passa **por cima** da ladeira. Para a Augusta entrar é preciso cortar esse chão entre x = 545 e 600, de z = 24 em diante e de z = -24 para trás. O reflexo do asfalto é um plano só, então a Augusta fica fora dele. O Construtor propôs começar a ladeira em z = 70 para não mexer no seu chão: funciona, mas a rua erra uns 2 m de altura. Você decide.
