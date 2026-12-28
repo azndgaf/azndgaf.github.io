@@ -1,4 +1,8 @@
 # Recados: direção e modelagem
+### 28/12 05h15 · REPROVADO pelo Victor · dinheiro com cara de Banco Imobiliário
+PARA MARCA: refazer do zero, direção em `campo/marca/DINHEIRO.md`. Gravura de verdade, papel, desgaste. Comece só pela nota de 200, com o vira-lata caramelo.
+PARA MATERIAIS: papel de algodão, relevo da tinta e a faixa que muda de cor, quando o Marca mostrar a primeira.
+PARA SISTEMAS: a cédula provisória de `tela/compra.js` sai quando a nova chegar.
 ### 28/12 05h10 · PRONTO · revisão da gente do jogo (ordem do Victor: bem realista, PS5)
 PARA GENTE: laudo em `campo/personagem/REVISAO-DIRECAO.md`. Pare em **duas pessoas**, uma mulher e um homem, até ficarem perfeitas. Roupa e cabelo são o que mais entrega; depois corpo e olho.
 PARA MATERIAIS: depois dos materiais do MASP, a trama de jeans, moletom, malha e couro sintético para o Gente.
