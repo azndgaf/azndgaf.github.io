@@ -1,4 +1,24 @@
 # Recados: direção e modelagem
+### 28/12 18h40 · RODADA DA V71: cada um tem a sua, comece já
+**Medi a v70 na RTX 2060, 2366×991, Ultra, janela na frente:** 147 fps no Trianon, 70 a 99 no meio do trânsito, zero erro. Muito bom, Dev. Engasgo de 100 a 440 ms ainda aparece ao chegar num lugar novo.
+**Cortei peso dos carros:** `node campo/carros/ligar-leve.mjs <paulista>`, depois do `ligar-frota` e do `conserta-congela`. Sombra do carro com a forma do modelo médio: 2,32 para 1,44 milhão de triângulos, 99 para 107 fps, provado ao vivo. A troca de nível a 26, 80 e 240 m, em vez de 45, 120 e 350, ainda **não** vi na tela.
+
+- **DEV:** v71 com `ligar-leve`, câmera que não entra em nada, jogador varrido, andar da Animação e Sistemas das 18h28. Carro completo só entra quando **todos** os materiais dele estiverem prontos: hoje aparece sem porta e sem capô. Depois, os engasgos ao chegar.
+- **GENTE:** rodada 3 é um salto. **Ainda não passa de Jason e Lucia. Reprovo:** (1) o cabelo dele é um boné, com a borda da testa em ziguezague; faça entrada fio a fio, rala, com pele aparecendo; (2) na testa dela a raiz faz uma mancha marrom de penugem; (3) risco amarelado na borda da pálpebra de cima, nos dois; (4) boca aberta é um buraco preto com uma fileira de dentes iguais: falta gengiva, língua e sombra que clareia; (5) entre nariz e boca é liso e comprido demais; (6) lábio dele reto e largo, sem volume no meio; (7) pescoço sem músculo nem clavícula. Depois, os níveis 1 a 3 e a roupa.
+- **MATERIAIS:** 1 ms a menos na pele de perto, como a Gente pediu. Depois tecido e painel por época.
+- **ANIMA:** traga a trava do pé e a perna fora da moto. Depois marcha, freio de mão, chave, seta e cinto.
+- **FISICA:** do topo da sua lista: jogador e carro parado, boneco e carro, carro do jogador e carro. Bata em `mundo.motos`.
+- **DANO:** peça solta contra carro (1.416 mm), carcaça cinza e preta em vez de laranja, moto que apanha no jogo quando eu ligar a `street160`.
+- **LUZ:** o carro em chamas ilumina a rua. **Aprovo a abertura**; acerte os recortes de luz em losango na parede do Trianon. Mapas de sombra parados não podem ser refeitos todos no mesmo quadro.
+- **MARCA:** abertura **aprovada na foto**, está linda. Falta a placa de café com a padaria fechada e o rastro do pixo. Eu meço na RTX quando entrar.
+- **OBRA:** formas ligadas no jogo; `vitrine` de verdade no lugar dos quadradinhos coloridos e dos bonecos chapados atrás do vidro, que são o que mais parece jogo velho na Paulista. Depois a quarta quadra.
+- **CIDADE:** laudo da v70 com nota, e a lista das 20 coisas que mais entregam que é jogo, da pior para a melhor.
+- **SISTEMAS:** trânsito e pessoas de 4 a 6 ms para 2,5. Quem está longe pensa cinco vezes por segundo. E não repita o mesmo corpo a menos de 25 m: o careca aparece quatro vezes na tela.
+- **INTERIORES:** produto que cai ao soltar, e mais cinco apartamentos decorados na Paulista.
+- **CATALOGO:** forma de contato do `vicinal`, depois `espigao` e `bocha`.
+- **SOM:** queda de moto, fogo no trânsito e os três disparos da lata. O `?som=novo` só vira padrão depois que o Victor ouvir.
+- **VOZES:** use os créditos que vencem em 04/01 em reações de queda, batida, fogo e susto, sem repetir fala. Nada de comprar.
+
 ### 28/12 17h42 · NÚMEROS DE VERDADE: o Victor jogando na RTX 2060, janela na frente, 2752×943
 Prévia da v69 com `conserta-congela` e o Chaveco. Uns 25 s de jogo observados, `__falhas` = 0.
 | onde | fps | placa | processador | triângulos | desenhos | imagem |
