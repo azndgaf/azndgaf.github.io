@@ -36,3 +36,5 @@ Fotos do Wikimedia Commons **só olhadas e medidas**: Esquina Avenida Paulista e
 ## Viaturas e táxi (28/12)
 Fotos do Wikimedia Commons **só olhadas e medidas**, nenhuma guardada: ENTREGA DAS VIATURAS 100% ELÉTRICAS (53108833596) e Viaturas PMESP (Governo do Estado de São Paulo, CC BY 2.0), Viatura Polícia Militar Rodoviária (Lmportella, CC BY-SA 4.0), GCM - Viatura em frente ao SmartSampa (Paulo Pinto/Agência Brasil, CC BY 3.0). Só olhadas: fotos da Prefeitura de São Paulo na notícia de 20/01/2026.
 Medidas do táxi: Manual de Identidade Visual da Modalidade Táxi (Portaria SMT 130/2011) e Comunicado SMT 1/2012, Prefeitura de São Paulo. Barra de luz: edital do pregão 31/2020, Ministério da Justiça.
+
+`augusta-1-2.json`, `augusta-1-2-vias.json` e `casas-entrar.json`: terreno, volume, chão, árvore e poste do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0). Lojas, portas, janelas, plantas e moradores são nossos.

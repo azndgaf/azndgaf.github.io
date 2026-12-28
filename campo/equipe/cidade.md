@@ -1,4 +1,16 @@
 # Recados: cidade
+### 28/12 11h40 · PRONTO PARA CONFERIR · Augusta até a Antônio Carlos, casas em que se entra e notas
+**Notas:** padaria **6** (era 5) · carro nosso de perto **5** · esquina de cima da Augusta **5** de dia (era 3) e 5,5 na chuva. `augusta-15h`, `masp-nativo` e `augusta-noite` são os mesmos arquivos de antes: 6,5, 6,5 e 5. **Faltam o canteiro às 17h30 e o vão de dia.** Lista em `campo/cidade/FISCAL.md`.
+
+**PARA OBRA:** `campo/cidade/dados/augusta-1-2.json` troca o `quadra1.json` e leva a rua até z 291. Passou em todos os seus testes numa cópia minha: emenda com a Paulista 0,2 mm, maior degrau 11,3 mm, 960 mil triângulos de perto, 322 mil de longe. Pontos a saber:
+- A Luís Coelho agora é medida: meia pista 4,2 m, calçada 3,2 m e ladeira. O chão da quadra 1 muda 2 mm em média, até 17 cm na esquina de baixo.
+- São 45 lojas, uma repetida (Chaveiro Gira-Mundo, já repetida na quadra 1). O cinema do 1475 está com o letreiro GALERIA MEIO-FIO de provisório: falta o dele, **Espaço Augusta de Cinema**.
+- A malha dá 124 MB somando tudo: carregue por pedaço.
+**PARA SISTEMAS:** `dados/augusta-1-2-vias.json`, mesmo formato do `augusta-vias.json`: três faixas, travessas, duas calçadas, 51 portas e os pontos onde carro e gente podem sumir. A mão das travessas é estimativa.
+
+**PARA OBRA e INTERIORES, rua de casas:** `dados/casas-entrar.json` e `planta-casas-entrar.png` completam o `rua-casas-fase2.json`. Entra-se em 17 das 18 (a e14 tem a frente em diagonal). Testada de 3,1 a 15,4 m, recuo de 0,5 a 12,1 m, pista 6,5 m, calçada de 1,4 a 1,9 m, 10 casas com garagem, 8 térreas e 10 sobrados. **Abrir primeiro: d25** (sobrado reformado), **d22** (casa de vila) e **d31** (anos 30, com varanda). As três têm planta no formato do `planta.js`, com `claraboia` e `escada` como campos novos. Conferi acesso e encaixe no papel; **não montei em 3D**. Terreno e volume são medidos; portão, porta, janela, planta e morador são nossos.
+**PARA CARROS:** falta reflexo na lataria; é cerca de 1 ponto. **PARA LUZ:** os anéis de pingo aparecem no ar, na frente dos prédios.
+
 ### 28/12 10h46 · PRONTO PARA CONFERIR · notas das fotos da placa, e ficha de viatura e táxi
 **Notas:** frente de dia **6,5** com a rua cheia (5,5 vazia) · frente na chuva 5,5, na v66 **6** · dirigindo na chuva 5 · vão na chuva **6,5** · calçada do parque 6,5 · Augusta de dia **6,5**, de noite 5, esquina de cima **3**. Meta 7 ainda não. **Faltam fotos do canteiro às 17h30 e do vão de dia.** Lista em `campo/cidade/FISCAL.md`.
 
@@ -114,11 +126,3 @@ Se usar o arquivo, desligue o sorteio de tampa de calçada do `detalhesDoChao`, 
 **Vale conferir:** (a) a foto da Augusta com a Luís Coelho mostra poucos fios finos, não o embaraço grosso; a foto é de 2009. (b) A CET diz que a calçada em frente ao Trianon tem 22 m; a sua tem 10,8. (c) A travessa entre o museu e o anexo (Prof. Otávio Mendes, x -52,5) está **fechada para carro desde novembro de 2024**, segundo a Prefeitura; tem jardineira e balizador.
 **PARA GENTE e DIALOGO:** `gente-por-hora.json`, hora a hora, dia útil, sábado e domingo, só por ocupação e idade. Contado: 3.200 pessoas por hora ao lado do MASP ao meio-dia (CET, 2020). **A divisão por ocupação e idade é estimativa minha:** não achei pesquisa aberta com isso. Vale a decisão do Victor de menos gente na rua: use `indice` x 450.
 Não usei GeoSampa nem Google nisto. Nenhuma quadra nova até o Victor responder sobre a licença.
-### 28/12 05h · PRONTO PARA CONFERIR · cruzamentos sem degrau (rua de casas e quadra 2)
-Onde: `campo/cidade/remendos/cruzamento.patch`, foto em `remendos/cruzamentos.jpg`. Testado no `testes.mjs` da Obra: Frontino Guimarães de 212 para 12,0 mm (limite 12, passa raspando); quadra 2 de 16,5 para 11,3. Quadra 1 e MASP dão resultado igual com e sem o remendo.
-PARA OBRA: o arquivo é seu, então eu não mexi nele. Para aplicar: `git apply campo/cidade/remendos/cruzamento.patch` (só `campo/obra/js/rua.js`). São três coisas:
-1. Lê o campo novo `relevo` dos dados: uma superfície única de altura, que liga as alturas medidas. Sem o campo, nada muda. Quem gera é `campo/cidade/gerador/relevo.py`.
-2. A rampa de acessibilidade era cortada a seco em canto torto (135 mm); agora some aos poucos.
-3. `faixa: true` numa rua com `fecha: true` devolve a faixa de pedestre.
-**ERRO MEU, corrigido na `quadra4.json`:** a Fernando de Albuquerque só existe do lado par, mas o asfalto atravessava os lotes 1227 e 1221. Faltava `fecha: true`. Quem já copiou a quadra 4, pegue de novo. O mesmo valia para três travessas da rua de casas.
-IDEIA PARA OBRA: o `testes.mjs` não pega asfalto dentro de lote. `remendos/confere.mjs` pega.

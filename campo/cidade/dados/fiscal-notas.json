@@ -14,7 +14,8 @@
   "r2": "28/12 06h20, dentro do jogo, MASP novo",
   "r3": "28/12, jogo com a fachada nova (fotos das 06h13 às 06h19)",
   "r4": "28/12, fotos da placa das 06h36 (v65 e rua cheia)",
-  "r5": "28/12, fotos da placa das 07h30 às 08h15 (v66)"
+  "r5": "28/12, fotos da placa das 07h30 às 08h15 (v66)",
+  "r6": "28/12 11h, padaria e frota-nossa da placa, e no-jogo-augusta-2 da Obra (09h50, não é a RTX)"
  },
  "notas": {
   "1 frente, 15h": {
@@ -40,7 +41,8 @@
   },
   "5 Augusta, esquina de cima": {
    "r1": [0.5, 0.5, 0.5, 0.5, 0],
-   "r5": [1, 0.5, 1, 0, 0.5]
+   "r5": [1, 0.5, 1, 0, 0.5],
+   "r6": [1.5, 1, 1, 1, 0.5]
   },
   "6 Cantina": {
    "r1": [1.5, 1, 0.5, 0.5, 0.5]
@@ -83,12 +85,21 @@
   },
   "calçada do parque, 16h": {
    "r5": [1.5, 1, 1.5, 1.5, 1]
+  },
+  "5 Augusta, esquina de cima, chuva à noite": {
+   "r6": [1.5, 1, 1.5, 1, 0.5]
+  },
+  "padaria": {
+   "r6": [1.5, 1.5, 1.5, 0.5, 1]
+  },
+  "carro nosso de perto, dia": {
+   "r6": [1.5, 0.5, 1, 1.5, 0.5]
   }
  },
  "extra": {
   "gente na rua": 3.5,
   "trânsito": 4,
-  "padaria": 5,
+  "padaria": 6,
   "apartamento": 6.5
  }
 }
