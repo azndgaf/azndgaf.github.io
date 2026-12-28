@@ -1,0 +1,3 @@
+// A tela de carga só sai quando os trechos novos em volta do jogador estão erguidos. Se algo falhar ou demorar, o jogo abre assim mesmo e o trecho entra depois.
+export async function espera(promessas, ponto, limite = 60000){ const t0 = performance.now(), fim = () => performance.now() - t0 > limite, para = new Promise((ok) => setTimeout(ok, limite)); const O = (await Promise.all(promessas.filter(Boolean).map((p) => Promise.race([Promise.resolve(p).catch((e) => { console.warn('trecho novo:', e); }), para])))).filter(Boolean);
+  while (!fim() && O.some((o) => !o.pronta(ponto()))){ for (const o of O) if (!o.pronta(ponto())) o.atualiza(ponto(), .05); await new Promise((r) => setTimeout(r, 8)); } window.__trechosMs = Math.round(performance.now() - t0); }

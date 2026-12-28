@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head><script>
 // prévia para medir na placa de vídeo: só o código está aqui; o que é pesado (assets/) vem da versão publicada
-(() => { const LOC = ["assets/carros/fisica.json"], R = 'https://azndgaf.github.io/paulista/', aqui = new URL('./', location.href).href, t = (u) => { try { const a = new URL(u, document.baseURI).href; return a.startsWith(aqui + 'assets/') && !LOC.includes(a.slice(aqui.length).split('?')[0]) ? R + a.slice(aqui.length) : u; } catch (e) { return u; } };
+(() => { LOC = ["assets/carros/fisica.json"], R = 'https://azndgaf.github.io/paulista/', aqui = new URL('./', location.href).href, t = (u) => { try { const a = new URL(u, document.baseURI).href; return a.startsWith(aqui + 'assets/') && !LOC.includes(a.slice(aqui.length).split('?')[0]) ? R + a.slice(aqui.length) : u; } catch (e) { return u; } };
   const f = window.fetch; window.fetch = (u, o) => f(typeof u === 'string' || u instanceof URL ? t(String(u)) : u, o);
   for (const [C, k] of [[HTMLImageElement, 'src'], [HTMLMediaElement, 'src']]) { const d = Object.getOwnPropertyDescriptor(C.prototype, k); Object.defineProperty(C.prototype, k, { ...d, set(v) { const n = t(v); if (n !== v && !this.crossOrigin) this.crossOrigin = 'anonymous'; d.set.call(this, n); } }); }
   const o = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u, ...r) { return o.call(this, m, t(u), ...r); };

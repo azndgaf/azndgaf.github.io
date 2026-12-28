@@ -1,0 +1,41 @@
+// A primeira quadra da Rua Augusta dentro do jogo, atrás de ?augusta=nova. Quem chama é o main.js, pelas linhas que o ferramentas/ligar-augusta.mjs escreve.
+//   const rua = await prepara({ THREE, scene, S, base });      depois da limpeza do MASP e antes de o resto ler colisão e luzes
+//   const obra = await rua.monta({ lit, renderer, camera, U });      sem pressa, com a tela de carga aberta
+//   a cada quadro: rua.passo(camera, dt, altura)
+// S é o shared.js: a altura do chão da ladeira entra por S.RELEVO.h, que o groundH pergunta antes de responder.
+import { limpa } from './encaixe.js'; import { criaChao } from './rua.js'; import { criaEspelho } from './espelho.js'; import { criaPadaria } from './padaria.js';
+export const Z0 = 24, FAIXA = { x0: 545, x1: 600 }, ATRAS = { x0: 490, x1: 650, z: 60 }, FIM = 188.6;
+// os dois prédios da esquina são os do jogo. Os fundos deles entravam nos vizinhos que a obra ergue: saem estas colunas [x0, x1, z0, z1]
+const COLUNAS = [[524.5, 562.5, 59.06, 72], [577, 609.6, 43.25, 52]];
+const FRENTE = { p1712: [[581.02, 22.02], [581.02, 43.25]], i1693: [[559.98, 59.04], [559.98, 23]] };       // onde está a parede deles no jogo: o embasamento da ladeira nasce dela
+export function dadosDoJogo(D){ return { ...D, lotes: D.lotes.map((l) => FRENTE[l.id] ? { ...l, frente: FRENTE[l.id] } : l) }; }
+const dentroDe = (P, x, z) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > z !== P[j][1] > z && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) d = !d; return d; };
+// planta de tudo o que a obra ergue, como polígonos no chão
+export function plantas(D){ const L = D.lotes.filter((l) => !l.ja_no_jogo).map((l) => { const [a, b] = l.frente, c = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / c * l.fundo, nz = -(b[0] - a[0]) / c * l.fundo; return [a, b, [b[0] + nx, b[1] + nz], [a[0] + nx, a[1] + nz]]; }); return [...L, ...D.fundos.map((f) => f.contorno)]; }
+export function regra(D){ const P = plantas(D), rua = (x, z) => z > Z0 + .3 && z < 200 && x > 561.6 && x < 580.6 || z > 170 && z < 186 && x > 536 && x < 606, planta = (x, z) => P.some((q) => dentroDe(q, x, z)), sai = (x, y, z) => z > Z0 && z < 205 && x > 485 && x < 650 && (rua(x, z) || planta(x, z)), meio = (q) => (q[0] + q[1]) / 2;
+  // prédio inteiro: sai se um quinto da planta dele cai em cima da obra
+  const pisa = (x, z) => { if (x[1] < 485 || x[0] > 650 || z[1] < Z0 + 1 || z[0] > 205) return false; let n = 0; for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++){ const a = x[0] + (x[1] - x[0]) * (i + .5) / 12, b = z[0] + (z[1] - z[0]) * (j + .5) / 12; if (sai(a, 0, b)) n++; } return n > 28; };
+  const meuVizinho = (x, z) => z[0] < 40 && z[1] < 70 && (x[1] <= 561 && x[1] > 540 || x[0] >= 580 && x[0] < 600);       // os corpos das duas esquinas ficam, só perdem a coluna
+  const caixa = (x, y, z) => meuVizinho(x, z) ? false : pisa(x, z) || sai(meio(x), 0, meio(z));
+  // depois da Luís Coelho a obra ainda não existe: os prédios do jogo descem para o nível da rua de baixo, senão a base deles aparece no ar por cima do tapume
+  const desce = (x, z) => x > 440 && x < 720 && z > 186 && z < 460 ? -9 : 0;
+  return { fino: true, desce, ignora: (b) => b.max.x < 440 || b.min.x > 720 || b.max.z < Z0, copa: (x, z) => z > Z0 && z < 205 && (x > FAIXA.x0 && x < FAIXA.x1 || planta(x, z)), sai, caixa, colunas: COLUNAS, box: (b) => caixa([b[0], b[1]], [0, 1], [b[2], b[3]]), halo: sai,
+    chaoSai: (x, y, z) => x > FAIXA.x0 && x < FAIXA.x1 && z > Z0 || x > ATRAS.x0 && x < ATRAS.x1 && z > ATRAS.z, cortes: [[0, ATRAS.x0], [0, FAIXA.x0], [0, FAIXA.x1], [0, ATRAS.x1], [2, Z0], [2, ATRAS.z]] }; }
+// colisão da obra no formato do jogo, [x0, x1, z0, z1, topo, piso]. A quadra é torta 1 a 2 graus: parede comprida vira fatias, para a caixa reta não invadir a calçada
+export function emCaixas(col, chao){ const S = []; for (const c of col){ if (c.y1 - c.y0 < .25) continue; const g = chao(c.x, c.z); if (c.y0 > g + 2.2) continue; const poe = (x, z, hx, hz) => { const s = Math.abs(Math.sin(c.ang || 0)), q = Math.abs(Math.cos(c.ang || 0)), a = hx * q + hz * s, b = hx * s + hz * q; S.push([x - a, x + a, z - b, z + b, c.y1, Math.min(c.y0, g) - .3].map((v) => +v.toFixed(2))); };
+    if (c.r){ S.push([c.x - c.r, c.x + c.r, c.z - c.r, c.z + c.r, c.y1, Math.min(c.y0, g) - .3].map((v) => +v.toFixed(2))); continue; }
+    const s = Math.sin(c.ang || 0), q = Math.cos(c.ang || 0), torto = Math.min(Math.abs(s), Math.abs(q)) > .004, L = 2.5, nx = torto ? Math.max(1, Math.ceil(c.hx * 2 / L)) : 1, nz = torto ? Math.max(1, Math.ceil(c.hz * 2 / L)) : 1, hx = c.hx / nx, hz = c.hz / nz;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++){ if (nx > 2 && nz > 2 && i && j && i < nx - 1 && j < nz - 1) continue; const u = -c.hx + hx * (2 * i + 1), w = -c.hz + hz * (2 * j + 1); poe(c.x + u * q - w * s, c.z + u * s + w * q, hx, hz); } } return S; }
+export async function prepara({ THREE, scene, S, base = 'obra/' }){ const [D0, caixas] = await Promise.all(['quadra1', 'augusta-caixas'].map((n) => fetch(base + 'dados/' + n + '.json').then((r) => r.json()))), D = dadosDoJogo(D0), ch = criaChao(D);
+  const conta = limpa({ THREE, scene, boxes: S.boxes, trees: S.trees, halos: S.halos, caixas, regra: regra(D) }); const pisos = [];
+  // onde vale o chão da ladeira: da emenda até o tapume. Fora dela, o jogo responde como sempre
+  S.RELEVO.h = (x, z) => { if (z <= Z0 || z > 192 || x < 536 || x > 606) return; for (const p of pisos){ const y = p(x, z); if (y !== undefined) return y; } if (x < 561.6 && z < 59 || x > 581 && z < 43.2) return .15; return ch.altura(x, z); };
+  const espelho = criaEspelho({ THREE, scene, S, z0: Z0, z1: 177, y1: -6.41, x: 571, vizinhos: [[540, 561, 20, 60], [580, 610, 20, 44]] }); let ren = null, pad = null; let obra = null, trocas = -1, firme = false, U = null; const R = { dados: D, chao: ch, conta, pisos, get obra(){ return obra; }, get firme(){ return firme; }, get padaria(){ return pad; }, camera: null,
+    fim: (x) => x > 537 && x < 605 ? FIM : 60.4,
+    async monta({ lit, renderer, camera, U: u, irma }){ U = u; const { criaObra } = await import('./carga.js'), o = await criaObra({ THREE, scene, base, dados: D, lit, tam: 1024, camada: 2, raio: 700, texturas: irma?.texturas, espelho }); ren = renderer; o.mat.u.obEspP.value.copy(espelho.plano); o.mat.u.obEm.value.set(Z0, Z0 + 24); o.mat.recorte.userData.sombra = 1; const c = o.mat.sombraRecorte.clone(); c.uniforms = o.mat.sombraRecorte.uniforms; c.colorWrite = false; o.sombraFolha = c;
+      try { (await import('../../js/luz/obra.js')).vesteLuz(THREE, o); /* o acerto desliga a luz de poste da obra, porque no MASP a grade do jogo faz isso; aqui ainda não há grade: volta a nossa */ for (const m of [o.mat.opaco, o.mat.recorte]){ const f = m.onBeforeCompile, k = m.customProgramCacheKey; m.onBeforeCompile = function (sh, r){ f.call(this, sh, r); sh.fragmentShader = sh.fragmentShader.replace('L = vec3(0.);', 'L = L*obNoite;'); }; m.customProgramCacheKey = function (){ return k.call(this) + '|aug'; }; } } catch (e){ console.warn('Augusta sem o acerto da Luz:', e); } try { await o.aquece(renderer, camera); } catch (e){ console.warn('Augusta aquece:', e); } obra = o; R.camera = camera; pad = criaPadaria({ THREE, scene, S, rua: R, obra, renderer }); pisos.push(pad.piso); return o; },
+    // chame depois da colisão do jogo: dentro da loja quem empurra são os móveis dela
+    empurra(P){ pad?.empurra(P); },
+    // devolve true quando a sombra precisa ser refeita
+    passo(camera, dt, altura, hora = 13){ if (!obra) return false; obra.tela(camera, altura); obra.atualiza(camera.position, dt); obra.ambiente({ noite: U.lampOn.value, molha: U.wet.value, chuva: U.rain.value, acesas: .4 }); pad.passo(dt, camera, hora); espelho.desenha(ren, camera, U.wet.value, [obra.mat]); let mudou = false; if (obra.medidas.trocas !== trocas){ trocas = obra.medidas.trocas; mudou = true; obra.grupo.traverse((o) => { if (o.material === obra.mat.recorte) o.userData.matSombra = obra.sombraFolha; }); } if (!firme && obra.pronta(camera.position)){ firme = mudou = true; scene.updateMatrixWorld(true); } return mudou; } };
+  return R; }

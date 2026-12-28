@@ -43,7 +43,7 @@ export function fazDirigir(life, scene, U){
         batidas++; maiorBatida = Math.max(maiorBatida, dv); sons.push({ tipo: 'batida', x: d.c.x, z: d.c.z, f: dv }); if (dv > 1.5) life.batida = { x: d.c.x, z: d.c.z }; if (d !== meu){ if (d.estado === 'largado') d.t = 0; else { if (d.estado !== 'batido'){ d.estado = 'batido'; d.t = 0; d.buzina = .25 + Math.random() * .5; } d.c.pisca = true; } } } } }
   function carregar(){
     if (carga) return carga;
-    carga = Promise.all([NOVA ? Promise.all([import('./f_ponte-jolt.js?v=65' + window.__VERSAO__), fetch('assets/carros/fisica.json').then((r) => r.json())]).then(([p, f]) => { ponte = p; fichasN = f; }).catch((e) => console.warn('Física nova não carregou, fica a de sempre:', e)) : null, import('jolt-physics').then((m) => m.default()), fetch('data/esqueleto.json').then((r) => r.ok ? r.json() : null).catch(() => null)]).then(([, J, esq]) => { Jolt = J; ESQ = esq; monta(); return true; }).catch((e) => { erro = String(e && e.message || e); console.warn('Física do carro não carregou:', erro); carga = null; return false; });
+    carga = (window.__augusta ? import('../obra/js/augusta-fisica.js').then((m) => { window.__augustaFisica = m; }).catch((e) => console.warn('chão da Augusta:', e)) : Promise.resolve()).then(() => Promise.all([NOVA ? Promise.all([import('./f_ponte-jolt.js?v=65' + window.__VERSAO__), fetch('assets/carros/fisica.json').then((r) => r.json())]).then(([p, f]) => { ponte = p; fichasN = f; }).catch((e) => console.warn('Física nova não carregou, fica a de sempre:', e)) : null, import('jolt-physics').then((m) => m.default()), fetch('data/esqueleto.json').then((r) => r.ok ? r.json() : null).catch(() => null)]).then(([, J, esq]) => { Jolt = J; ESQ = esq; monta(); return true; })).catch((e) => { erro = String(e && e.message || e); console.warn('Física do carro não carregou:', erro); carga = null; return false; });
     return carga;
   }
   function monta(){
@@ -52,16 +52,16 @@ export function fazDirigir(life, scene, U){
     mundo.filtro = new Jolt.GroupFilterTable(PECAS.length); mundo.filtro.AddRef(); mundo._corpo = MundoB.prototype._corpo; { const ix = (n) => PECAS.findIndex((q) => q[0] === n); PECAS.forEach(([n, pai], i) => { if (pai) mundo.filtro.DisableCollision(i, ix(pai)); });
       for (const [a, b] of [['abdomen', 'coxaE'], ['abdomen', 'coxaD'], ['torax', 'cabeca'], ['coxaE', 'coxaD'], ['bacia', 'torax'], ['abdomen', 'bracoE'], ['abdomen', 'bracoD']]) mundo.filtro.DisableCollision(ix(a), ix(b)); }
     life.aoAtropelar = viraBoneco;
-    mundo.estatico(-E, F, -2, 0, -260, 260);                                                   // a pista
+    const rua = window.__augusta, FA = window.__augustaFisica; if (rua && FA) FA.pista(mundo, -E, F, -260, 260); else mundo.estatico(-E, F, -2, 0, -260, 260);                                                   // a pista
     for (const s of [1, -1]){                                                                  // calçadas, abertas onde há rua transversal
       const cortes = STREETS.filter(([, , sd]) => sd === 0 || sd === s).map(([x, hw]) => [x - hw, x + hw]).sort((a, b) => a[0] - b[0]); let x0 = -E;
-      for (const [a, b] of [...cortes, [F, F]]){ if (a > x0) mundo.laje(x0, a, s > 0 ? L.CURB : -260, s > 0 ? 260 : -L.CURB, L.SWH, [s > 0 ? 'z-' : 'z+', ...(x0 > -E ? ['x-'] : []), ...(a < F ? ['x+'] : [])]); x0 = Math.max(x0, b); }
+      for (const [a, b] of [...cortes, [F, F]]){ if (a > x0) (rua && FA ? (...q) => FA.laje(mundo, ...q) : (...q) => mundo.laje(...q))(x0, a, s > 0 ? L.CURB : -260, s > 0 ? 260 : -L.CURB, L.SWH, [s > 0 ? 'z-' : 'z+', ...(x0 > -E ? ['x-'] : []), ...(a < F ? ['x+'] : [])]); x0 = Math.max(x0, b); }
     }
     { let x0 = -E; for (const [a, b] of [...XS.map((x) => [x - 13.5, x + 13.5]).sort((a, b) => a[0] - b[0]), [F, F]]){ if (a > x0) mundo.laje(x0, a, -L.MED, L.MED, L.MEDH, ['z-', 'z+', ...(x0 > -E ? ['x-'] : []), ...(a < F ? ['x+'] : [])]); x0 = Math.max(x0, b); } }      // canteiro central
-    for (const b of boxes){ if ((b[5] || 0) > 2.2 || b[4] < .3 || b[1] - b[0] < .05 || b[3] - b[2] < .05) continue; mundo.estatico(b[0], b[1], b[5] || 0, Math.min(b[4], 12), b[2], b[3]); }      // prédios, bancas, postes, bancos
+    for (const b of boxes){ if ((b[5] || 0) > 2.2 || b[4] - Math.min(0, b[5] || 0) < .3 || b[1] - b[0] < .05 || b[3] - b[2] < .05) continue; mundo.estatico(b[0], b[1], b[5] || 0, Math.min(b[4], 12), b[2], b[3]); }      // prédios, bancas, postes, bancos
     if (window.__maspFisica && mundo.fis) window.__maspFisica.poeMasp(mundo.fis.ter);      // rampas e esquinas redondas do MASP novo
     for (const t of trees) mundo.cilindro(t[0], t[1], .24, 4);                                 // troncos
-    for (const [a, b, c, d] of [[-346, -341, -200, 200], [941, 946, -200, 200], [-346, 946, -118, -113], [-346, 946, 64, 69]]) mundo.estatico(a, b, 0, 8, c, d);      // fim do trecho construído
+    for (const [a, b, c, d] of [[-346, -341, -200, 200], [941, 946, -200, 200], [-346, 946, -118, -113], ...(rua && FA ? [[-346, 545, 64, 69], [600, 946, 64, 69]] : [[-346, 946, 64, 69]])]) mundo.estatico(a, b, 0, 8, c, d); if (rua && FA) FA.chao(mundo, { altura: groundH });      // fim do trecho construído
   }
 
   /* ---------- BONECO FÍSICO NA AVENIDA (recado DA b): quem é atingido por um carro vira o boneco de 15 peças do laboratório, com tônus (motores fracos nas juntas), dentro do mesmo mundo do carro.
@@ -219,12 +219,12 @@ export function fazDirigir(life, scene, U){
       if (m.estado === 'largado'){ if (m.c.v < .15 && m.t > 2.5 && Math.hypot(m.c.x - c.x, m.c.z - c.z) > 7){ npc.splice(i, 1); solta(m); } }
       else if (m.estado === 'susto' && m.t > 1.4){ if (devolve(m)) npc.splice(i, 1); else { m.estado = 'batido'; m.t = 0; m.c.pisca = true; } }
       else if (m.estado === 'batido' && m.c.v < .3 && m.t > 9 && !(Math.hypot(m.c.x - c.x, m.c.z - c.z) < 7) && devolve(m)) npc.splice(i, 1);
-      if (!Number.isFinite(m.e.y) || m.e.y < -4){ m.fis.poe(clamp(m.c.x || 0, -330, 930), .3, clamp(m.c.z || 0, -100, 55), 0); } }
+      if (!Number.isFinite(m.e.y) || m.e.y < (window.__augusta ? -12 : -4)){ m.fis.poe(clamp(m.c.x || 0, -330, 930), .3, clamp(m.c.z || 0, -100, 55), 0); } }
     // capotado e parado por 2,5 s: volta para as rodas no mesmo lugar (não há como sair do carro de cabeça para baixo ainda)
-    if (est.cima < .25 && c.v < 1.2){ if ((tombadoT += dt) > 2.5){ meu.fis.poe(c.x, .3, c.z, c.yawF); meu.vx = meu.vz = 0; tombadoT = 0; } } else tombadoT = 0;
-    { const ok = Number.isFinite(est.x + est.y + est.z + est.q[0] + est.q[1] + est.q[2] + est.q[3] + est.v) && est.y > -4 && est.y < 30 && Math.abs(est.v) < 110;
+    if (est.cima < .25 && c.v < 1.2){ if ((tombadoT += dt) > 2.5){ meu.fis.poe(c.x, .3 + Math.min(0, groundH(c.x, c.z)), c.z, c.yawF); meu.vx = meu.vz = 0; tombadoT = 0; } } else tombadoT = 0;
+    { const ok = Number.isFinite(est.x + est.y + est.z + est.q[0] + est.q[1] + est.q[2] + est.q[3] + est.v) && est.y > (window.__augusta ? -12 : -4) && est.y < 30 && Math.abs(est.v) < 110;
       if (ok){ bom[0] = est.x; bom[1] = est.z; bom[2] = c.yawF; }
-      else { recolocado++; meu.fis.poe(clamp(bom[0], -330, 930), .3, clamp(bom[1], -100, 55), bom[2] || 0); meu.vx = meu.vz = 0; le(); } }      // recolocar o carro não conserta nada
+      else { recolocado++; meu.fis.poe(clamp(bom[0], -330, 930), .3 + Math.min(0, groundH(bom[0], bom[1])), clamp(bom[1], -100, window.__augusta ? 185 : 55), bom[2] || 0); meu.vx = meu.vz = 0; le(); } }      // recolocar o carro não conserta nada
     for (const k of cones){ const t = k.b.GetPosition(), r = k.b.GetRotation(); k.me.position.set(t.GetX(), t.GetY(), t.GetZ()); k.me.quaternion.set(r.GetX(), r.GetY(), r.GetZ(), r.GetW()); }
     { const fo = (r) => r.chao ? Math.min(1, Math.max((r.esc - .15) / .6, (r.der - 9) / 26, r.trav ? .8 : 0)) : 0;
       marcas.passo(dt, est.rodas.map((r, i) => { const R0 = meu.fis.rodas[i], x = c.x + c.ux * R0[0] - c.uz * R0[2], z = c.z + c.uz * R0[0] + c.ux * R0[2]; return { x, z, forca: Math.max(0, fo(r), meu.fis.absAtivo && c.v > 2 ? .35 : 0), abs: meu.fis.absAtivo && !r.trav && r.der < 12, peso: (meu.fis.carga ? meu.fis.carga[i] : 0) * 4 / (9.81 * meu.fis.F.massa) || 1, dx: r.vx, dz: r.vz }; }), Math.min(1, U.wet.value), .17, innerHeight); }
@@ -293,6 +293,6 @@ export function fazDirigir(life, scene, U){
     sai(){ if (!dirigindo || !est) return null; if (meu.c.v > 2 && !falha) return null; dirigindo = false; meu.c.semMotorista = true; const c = meu.c, lado = meu.info.larg / 2 + .75, bx = banco(meu.info)[0]; const em = (a, b) => [c.x + c.ux * a - c.uz * b, c.z + c.uz * a + c.ux * b], hl = meu.info.len / 2 + .75; return { rumo: c.yawF, lugares: [em(bx, -lado), em(bx, lado), em(-hl, 0), em(hl, 0), em(-hl, -lado), em(-hl, lado)] }; },      // porta do motorista, do passageiro, atrás, na frente
     trocaCamera(qual){ camModo = qual === undefined ? [1, 2, 0][camModo] : qual; if (meu) meu.c.semMotorista = dirigindo && camModo === 1; camYaw = 0; camPitch = camModo === 1 ? -.04 : camModo === 2 ? -.12 : -.16; return camModo; }, get camModo(){ return camModo; }, get fisicaNova(){ return !!ponte; }, get somB(){ return somB; }, get somM(){ return somM; }, get saude(){ return meu && meu.c.mec ? meu.c.mec.saude : 1; }, get mec(){ return meu && meu.c.mec; },
     // estaciona um carro num ponto (endereço de teste): fica parado, pronto para o jogador entrar
-    estaciona(c, x, z, yaw){ if (!mundo || !c) return null; c.x = x; c.z = z; c.v = 0; pega(c); if (!dirigindo) c.semMotorista = true; meu.fis.poe(x, .05, z, yaw); meu.vx = meu.vz = 0; le(); return c; },
+    estaciona(c, x, z, yaw){ if (!mundo || !c) return null; c.x = x; c.z = z; c.v = 0; pega(c); if (!dirigindo) c.semMotorista = true; meu.fis.poe(x, .05 + Math.min(0, groundH(x, z)), z, yaw); meu.vx = meu.vz = 0; le(); return c; },
   };
 }

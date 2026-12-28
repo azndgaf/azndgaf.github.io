@@ -1,0 +1,3090 @@
+{
+ "sobre": "Preços em reais, São Paulo. `base` cita produto real só como medida e NUNCA aparece no jogo. `marca` fica nula até o Marca preencher.",
+ "confianca": {
+  "oficial": "documento de quem mediu",
+  "secundaria": "página que republica o número oficial ou de mercado",
+  "tabelado": "preço fixo por lei ou tarifa, igual em toda parte",
+  "duas_lojas": "média de duas lojas; falta a terceira",
+  "uma_loja": "só uma loja; provisório",
+  "calculado": "conta feita sobre um preço com fonte"
+ },
+ "faixa_estimada": "true quando a fonte só dá a média: a faixa é -12% a +15%, estimativa",
+ "itens": [
+  {
+   "id": "pao_frances_kg",
+   "nome": "Pão francês",
+   "marca": null,
+   "loja_tipo": [
+    "padaria"
+   ],
+   "unidade": "kg",
+   "preco": 24.69,
+   "faixa": [
+    23.91,
+    26.23
+   ],
+   "base": "pão francês de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "pao_integral_kg",
+   "nome": "Pão francês integral",
+   "marca": null,
+   "loja_tipo": [
+    "padaria"
+   ],
+   "unidade": "kg",
+   "preco": 32.82,
+   "faixa": [
+    27.7,
+    38.77
+   ],
+   "base": "pão francês integral de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "pingado",
+   "nome": "Pingado",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 11.08,
+   "faixa": [
+    9.46,
+    12.83
+   ],
+   "base": "café com leite no copo de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "cafe_coado",
+   "nome": "Café coado",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 6.98,
+   "faixa": [
+    5.93,
+    7.71
+   ],
+   "base": "café coado na xícara de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "pao_de_queijo",
+   "nome": "Pão de queijo",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 10.32,
+   "faixa": [
+    9.21,
+    11.08
+   ],
+   "base": "pão de queijo, unidade grande de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "pao_na_chapa",
+   "nome": "Pão na chapa",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 7.48,
+   "faixa": [
+    6.65,
+    8.39
+   ],
+   "base": "pão francês na chapa com manteiga de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "chapa_e_cafe",
+   "nome": "Pão na chapa com café",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 14.2,
+   "faixa": [
+    12.61,
+    15.55
+   ],
+   "base": "pão na chapa e café coado na xícara de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "pao_italiano_kg",
+   "nome": "Pão italiano",
+   "marca": null,
+   "loja_tipo": [
+    "padaria"
+   ],
+   "unidade": "kg",
+   "preco": 39.17,
+   "faixa": [
+    29.93,
+    46.31
+   ],
+   "base": "pão italiano de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "misto_quente",
+   "nome": "Misto quente",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 22.97,
+   "faixa": [
+    21.05,
+    25.22
+   ],
+   "base": "misto quente de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "misto_e_cafe",
+   "nome": "Misto quente com café",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 28.85,
+   "faixa": [
+    26.98,
+    31.34
+   ],
+   "base": "misto quente e café coado na xícara de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "bauru",
+   "nome": "Bauru",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 25.46,
+   "faixa": [
+    22.97,
+    27.24
+   ],
+   "base": "bauru de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "cafe_expresso",
+   "nome": "Café expresso",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 8.78,
+   "faixa": [
+    7.99,
+    9.33
+   ],
+   "base": "expresso pequeno de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "cappuccino",
+   "nome": "Cappuccino",
+   "marca": null,
+   "loja_tipo": [
+    "padaria"
+   ],
+   "unidade": "unidade",
+   "preco": 10.83,
+   "faixa": [
+    10.47,
+    11.51
+   ],
+   "base": "cappuccino pequeno de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "suco_laranja",
+   "nome": "Suco de laranja",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 16.4,
+   "faixa": [
+    14.8,
+    17.52
+   ],
+   "base": "suco de laranja no copo de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "sonho_kg",
+   "nome": "Sonho",
+   "marca": null,
+   "loja_tipo": [
+    "padaria"
+   ],
+   "unidade": "kg",
+   "preco": 73.44,
+   "faixa": [
+    68.62,
+    80.82
+   ],
+   "base": "sonho pequeno, por quilo de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "brioche_kg",
+   "nome": "Pão de brioche",
+   "marca": null,
+   "loja_tipo": [
+    "padaria"
+   ],
+   "unidade": "kg",
+   "preco": 51.96,
+   "faixa": [
+    40.44,
+    61.56
+   ],
+   "base": "brioche, por quilo de padaria, média das médias das cinco regiões da capital, 50 padarias",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "oficial"
+  },
+  {
+   "id": "brioche",
+   "nome": "Pão de brioche",
+   "marca": null,
+   "loja_tipo": [
+    "padaria"
+   ],
+   "unidade": "unidade",
+   "preco": 5.2,
+   "faixa": [
+    4.04,
+    6.16
+   ],
+   "base": "100 g de brioche a 51,96 o quilo",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Relatorio-Padaria-2026-NP.pdf",
+   "data": "2026-09-23",
+   "confianca": "calculado"
+  },
+  {
+   "id": "coxinha",
+   "nome": "Coxinha",
+   "marca": null,
+   "loja_tipo": [
+    "padaria",
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 10.99,
+   "faixa": [
+    7.0,
+    14.98
+   ],
+   "base": "meio entre a média da rodoviária de Belo Horizonte, 7,00, e a do aeroporto, 14,98",
+   "fonte": "https://www.hojeemdia.com.br/minas/vai-viajar-nas-ferias-cafezinho-no-aeroporto-de-confins-custa-300-a-mais-que-na-rodoviaria-de-bh-1.1145350",
+   "data": "2026-12-21",
+   "confianca": "calculado",
+   "obs": "FORA DE SÃO PAULO: não achei pesquisa de coxinha na capital"
+  },
+  {
+   "id": "refrigerante_lata",
+   "nome": "Refrigerante, lata",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho",
+    "lanchonete"
+   ],
+   "unidade": "lata",
+   "preco": 4.92,
+   "faixa": [
+    4.33,
+    5.66
+   ],
+   "base": "Coca-Cola 350 ml, preço final em São Paulo",
+   "fonte": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-27-de-2026.aspx",
+   "data": "2026-07-01",
+   "confianca": "oficial",
+   "faixa_estimada": true,
+   "obs": "tabela da Fazenda paulista para o ICMS, com base em pesquisa de preço; na lanchonete costuma ser mais caro"
+  },
+  {
+   "id": "refrigerante_2l",
+   "nome": "Refrigerante, 2 litros",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "garrafa",
+   "preco": 12.38,
+   "faixa": [
+    10.89,
+    14.24
+   ],
+   "base": "Coca-Cola PET 2 litros, preço final em São Paulo",
+   "fonte": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-27-de-2026.aspx",
+   "data": "2026-07-01",
+   "confianca": "oficial",
+   "faixa_estimada": true,
+   "obs": "marca de bairro sai de 3,67 a 5,45 na mesma tabela"
+  },
+  {
+   "id": "perfume_popular",
+   "nome": "Perfume popular, 100 ml",
+   "marca": null,
+   "loja_tipo": [
+    "cosmetico"
+   ],
+   "unidade": "frasco",
+   "preco": 90.17,
+   "faixa": [
+    78.9,
+    109.99
+   ],
+   "base": "Vodka Wild, média de seis sites, Procon-SP",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/Relatorio-Dia-dos-Pais-2026-NP.pdf",
+   "data": "2026-07-21",
+   "confianca": "oficial"
+  },
+  {
+   "id": "perfume_importado",
+   "nome": "Perfume importado, 125 ml",
+   "marca": null,
+   "loja_tipo": [
+    "cosmetico"
+   ],
+   "unidade": "frasco",
+   "preco": 278.95,
+   "faixa": [
+    179.9,
+    377.0
+   ],
+   "base": "perfume masculino importado de 125 ml, média de seis sites, Procon-SP",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/Relatorio-Dia-dos-Pais-2026-NP.pdf",
+   "data": "2026-07-21",
+   "confianca": "oficial"
+  },
+  {
+   "id": "creme_corpo",
+   "nome": "Creme para o corpo, 250 g",
+   "marca": null,
+   "loja_tipo": [
+    "cosmetico",
+    "farmacia"
+   ],
+   "unidade": "pote",
+   "preco": 131.9,
+   "faixa": [
+    118.9,
+    144.9
+   ],
+   "base": "creme Lily 250 g, meio entre o menor e o maior preço, Procon-RJ",
+   "fonte": "https://www.correiodamanha.com.br/economia/2026/05/282481-dia-das-maes-pesquisa-aponta-variacao-de-precos-de-ate-67-em-presentes.html",
+   "data": "2026-04-30",
+   "confianca": "calculado",
+   "obs": "preço de loja virtual que atende o Rio"
+  },
+  {
+   "id": "kit_cabelo",
+   "nome": "Kit para cabelo",
+   "marca": null,
+   "loja_tipo": [
+    "cosmetico",
+    "farmacia"
+   ],
+   "unidade": "kit",
+   "preco": 86.81,
+   "faixa": [
+    64.99,
+    108.63
+   ],
+   "base": "trio Lola Rapunzel, meio entre o menor e o maior preço, Procon-RJ",
+   "fonte": "https://www.correiodamanha.com.br/economia/2026/05/282481-dia-das-maes-pesquisa-aponta-variacao-de-precos-de-ate-67-em-presentes.html",
+   "data": "2026-04-30",
+   "confianca": "calculado",
+   "obs": "preço de loja virtual que atende o Rio"
+  },
+  {
+   "id": "tenis_casual",
+   "nome": "Tênis casual",
+   "marca": null,
+   "loja_tipo": [
+    "calcado",
+    "roupa"
+   ],
+   "unidade": "par",
+   "preco": 349.0,
+   "faixa": [
+    299.0,
+    399.0
+   ],
+   "base": "Adidas Grand Court 2.0, meio entre o menor e o maior preço, Procon Goiás",
+   "fonte": "https://goias.gov.br/procon/wp-content/uploads/sites/19/2026/06/Relatorio-Pesquisa-de-Precos-Dia-dos-Namorados-2026-1.pdf",
+   "data": "2026-05-28",
+   "confianca": "calculado",
+   "obs": "pesquisa em Goiânia, em redes nacionais"
+  },
+  {
+   "id": "tenis_corrida",
+   "nome": "Tênis de corrida",
+   "marca": null,
+   "loja_tipo": [
+    "calcado"
+   ],
+   "unidade": "par",
+   "preco": 919.38,
+   "faixa": [
+    899.0,
+    999.0
+   ],
+   "base": "Adidas Adizero Drive RC, preço médio, Procon Goiás",
+   "fonte": "https://goias.gov.br/procon/wp-content/uploads/sites/19/2026/06/Relatorio-Pesquisa-de-Precos-Dia-dos-Namorados-2026-1.pdf",
+   "data": "2026-05-28",
+   "confianca": "oficial",
+   "obs": "pesquisa em Goiânia, em redes nacionais"
+  },
+  {
+   "id": "camisa_time",
+   "nome": "Camisa de time",
+   "marca": null,
+   "loja_tipo": [
+    "calcado",
+    "roupa"
+   ],
+   "unidade": "unidade",
+   "preco": 289.99,
+   "faixa": [
+    179.99,
+    399.99
+   ],
+   "base": "camisa do Corinthians 25/26, meio entre o menor e o maior preço, Procon Goiás",
+   "fonte": "https://goias.gov.br/procon/wp-content/uploads/sites/19/2026/06/Relatorio-Pesquisa-de-Precos-Dia-dos-Namorados-2026-1.pdf",
+   "data": "2026-05-28",
+   "confianca": "calculado",
+   "obs": "pesquisa em Goiânia, em redes nacionais"
+  },
+  {
+   "id": "celular_entrada",
+   "nome": "Celular simples, 128 GB",
+   "marca": null,
+   "loja_tipo": [
+    "eletro"
+   ],
+   "unidade": "unidade",
+   "preco": 1069.0,
+   "faixa": [
+    632.7,
+    1499.9
+   ],
+   "base": "meio das faixas de Galaxy A07 e Moto G06, Procon Goiás",
+   "fonte": "https://goias.gov.br/procon/wp-content/uploads/sites/19/2026/06/Relatorio-Pesquisa-de-Precos-Dia-dos-Namorados-2026-1.pdf",
+   "data": "2026-05-28",
+   "confianca": "calculado",
+   "obs": "pesquisa em Goiânia; o menor preço é de loja virtual"
+  },
+  {
+   "id": "celular_medio",
+   "nome": "Celular",
+   "marca": null,
+   "loja_tipo": [
+    "eletro"
+   ],
+   "unidade": "unidade",
+   "preco": 2557.0,
+   "faixa": [
+    2250.16,
+    2940.55
+   ],
+   "base": "preço médio de celular vendido no Brasil, IDC, 1º trimestre de 2025",
+   "fonte": "https://canaltech.com.br/smartphone/preco-medio-dos-celulares-subiu-88-em-um-ano-no-brasil-aponta-idc/",
+   "data": "2025-03-31",
+   "confianca": "secundaria",
+   "faixa_estimada": true,
+   "obs": "número de março de 2025: o mais novo que achei para o Brasil"
+  },
+  {
+   "id": "relogio_inteligente",
+   "nome": "Relógio inteligente",
+   "marca": null,
+   "loja_tipo": [
+    "eletro"
+   ],
+   "unidade": "unidade",
+   "preco": 397.76,
+   "faixa": [
+    298.99,
+    444.43
+   ],
+   "base": "Redmi Watch 5 Active, média de seis sites, Procon-SP",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/Relatorio-Dia-dos-Pais-2026-NP.pdf",
+   "data": "2026-07-21",
+   "confianca": "oficial"
+  },
+  {
+   "id": "furadeira",
+   "nome": "Furadeira e parafusadeira",
+   "marca": null,
+   "loja_tipo": [
+    "eletro"
+   ],
+   "unidade": "unidade",
+   "preco": 161.83,
+   "faixa": [
+    125.0,
+    181.18
+   ],
+   "base": "WAP BPF-12K3, média de seis sites, Procon-SP",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/Relatorio-Dia-dos-Pais-2026-NP.pdf",
+   "data": "2026-07-21",
+   "confianca": "oficial"
+  },
+  {
+   "id": "barbeador",
+   "nome": "Barbeador elétrico",
+   "marca": null,
+   "loja_tipo": [
+    "eletro"
+   ],
+   "unidade": "unidade",
+   "preco": 113.36,
+   "faixa": [
+    105.9,
+    131.9
+   ],
+   "base": "Mondial BE-02, média de seis sites, Procon-SP",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/Relatorio-Dia-dos-Pais-2026-NP.pdf",
+   "data": "2026-07-21",
+   "confianca": "oficial"
+  },
+  {
+   "id": "arroz_5kg",
+   "nome": "Arroz, 5 kg",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 21.27,
+   "faixa": [
+    18.72,
+    24.46
+   ],
+   "base": "arroz tipo 1, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "feijao_kg",
+   "nome": "Feijão carioca, 1 kg",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 8.38,
+   "faixa": [
+    7.37,
+    9.64
+   ],
+   "base": "feijão carioquinha, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "acucar_5kg",
+   "nome": "Açúcar, 5 kg",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 17.67,
+   "faixa": [
+    15.55,
+    20.32
+   ],
+   "base": "açúcar refinado, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "cafe_po_500",
+   "nome": "Café em pó, 500 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 23.88,
+   "faixa": [
+    21.01,
+    27.46
+   ],
+   "base": "café em pó, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "farinha_trigo_kg",
+   "nome": "Farinha de trigo, 1 kg",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 4.2,
+   "faixa": [
+    3.7,
+    4.83
+   ],
+   "base": "farinha de trigo, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "batata_kg",
+   "nome": "Batata",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 7.77,
+   "faixa": [
+    6.84,
+    8.94
+   ],
+   "base": "batata, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "cebola_kg",
+   "nome": "Cebola",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 7.77,
+   "faixa": [
+    6.84,
+    8.94
+   ],
+   "base": "cebola, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "alho_kg",
+   "nome": "Alho",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 31.12,
+   "faixa": [
+    27.39,
+    35.79
+   ],
+   "base": "alho, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "ovos_duzia",
+   "nome": "Ovos brancos, dúzia",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "caixa",
+   "preco": 10.2,
+   "faixa": [
+    8.98,
+    11.73
+   ],
+   "base": "ovos brancos, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "margarina_250",
+   "nome": "Margarina, 250 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pote",
+   "preco": 3.95,
+   "faixa": [
+    3.48,
+    4.54
+   ],
+   "base": "margarina, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "extrato_tomate",
+   "nome": "Extrato de tomate, 340 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "lata",
+   "preco": 4.96,
+   "faixa": [
+    4.36,
+    5.7
+   ],
+   "base": "extrato de tomate, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "oleo_900",
+   "nome": "Óleo de soja, 900 ml",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "garrafa",
+   "preco": 7.71,
+   "faixa": [
+    6.78,
+    8.87
+   ],
+   "base": "óleo de soja, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "leite_po_400",
+   "nome": "Leite em pó, 400 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "lata",
+   "preco": 17.9,
+   "faixa": [
+    15.75,
+    20.58
+   ],
+   "base": "leite em pó integral, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "leite_litro",
+   "nome": "Leite, 1 litro",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "caixa",
+   "preco": 5.76,
+   "faixa": [
+    5.07,
+    6.62
+   ],
+   "base": "leite UHT, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "pao_de_forma",
+   "nome": "Pão de forma, 500 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 6.84,
+   "faixa": [
+    6.02,
+    7.87
+   ],
+   "base": "pão de forma, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "macarrao_500",
+   "nome": "Macarrão, 500 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 3.31,
+   "faixa": [
+    2.91,
+    3.81
+   ],
+   "base": "macarrão com ovos, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "biscoito_maisena",
+   "nome": "Biscoito maisena, 200 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 3.61,
+   "faixa": [
+    3.18,
+    4.15
+   ],
+   "base": "biscoito maisena, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "biscoito_recheado",
+   "nome": "Biscoito recheado, 130 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 2.86,
+   "faixa": [
+    2.52,
+    3.29
+   ],
+   "base": "biscoito recheado, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "biscoito_sal",
+   "nome": "Biscoito água e sal, 200 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pacote",
+   "preco": 2.95,
+   "faixa": [
+    2.6,
+    3.39
+   ],
+   "base": "biscoito água e sal, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carne_primeira_kg",
+   "nome": "Carne de primeira",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 50.71,
+   "faixa": [
+    44.62,
+    58.32
+   ],
+   "base": "carne de primeira, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carne_segunda_kg",
+   "nome": "Carne de segunda",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 33.86,
+   "faixa": [
+    29.8,
+    38.94
+   ],
+   "base": "carne de segunda sem osso, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "frango_kg",
+   "nome": "Frango inteiro",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 11.21,
+   "faixa": [
+    9.86,
+    12.89
+   ],
+   "base": "frango resfriado, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "salsicha_kg",
+   "nome": "Salsicha",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 13.15,
+   "faixa": [
+    11.57,
+    15.12
+   ],
+   "base": "salsicha avulsa, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "linguica_kg",
+   "nome": "Linguiça fresca",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 23.37,
+   "faixa": [
+    20.57,
+    26.88
+   ],
+   "base": "linguiça fresca, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "mucarela_kg",
+   "nome": "Muçarela fatiada",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 56.29,
+   "faixa": [
+    49.54,
+    64.73
+   ],
+   "base": "muçarela fatiada, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "presunto_kg",
+   "nome": "Presunto fatiado",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 32.51,
+   "faixa": [
+    28.61,
+    37.39
+   ],
+   "base": "presunto fatiado, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "sabao_po_kg",
+   "nome": "Sabão em pó, 1 kg",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "caixa",
+   "preco": 11.35,
+   "faixa": [
+    9.99,
+    13.05
+   ],
+   "base": "sabão em pó, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "sabao_barra",
+   "nome": "Sabão em barra",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "unidade",
+   "preco": 3.11,
+   "faixa": [
+    2.74,
+    3.58
+   ],
+   "base": "sabão em barra, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "agua_sanitaria",
+   "nome": "Água sanitária, 1 litro",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "garrafa",
+   "preco": 3.83,
+   "faixa": [
+    3.37,
+    4.4
+   ],
+   "base": "água sanitária, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "amaciante_2l",
+   "nome": "Amaciante, 2 litros",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "garrafa",
+   "preco": 8.66,
+   "faixa": [
+    7.62,
+    9.96
+   ],
+   "base": "amaciante, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "detergente",
+   "nome": "Detergente, 500 ml",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "garrafa",
+   "preco": 2.39,
+   "faixa": [
+    2.1,
+    2.75
+   ],
+   "base": "detergente líquido, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "multiuso",
+   "nome": "Limpador multiuso, 500 ml",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "garrafa",
+   "preco": 4.25,
+   "faixa": [
+    3.74,
+    4.89
+   ],
+   "base": "limpador multiuso, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "papel_higienico",
+   "nome": "Papel higiênico, 4 rolos",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho",
+    "farmacia"
+   ],
+   "unidade": "pacote",
+   "preco": 7.17,
+   "faixa": [
+    6.31,
+    8.25
+   ],
+   "base": "papel higiênico, 4 rolos, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "creme_dental",
+   "nome": "Creme dental, 90 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho",
+    "farmacia"
+   ],
+   "unidade": "tubo",
+   "preco": 5.4,
+   "faixa": [
+    4.75,
+    6.21
+   ],
+   "base": "creme dental, 90 g, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "sabonete",
+   "nome": "Sabonete, 90 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho",
+    "farmacia"
+   ],
+   "unidade": "unidade",
+   "preco": 2.06,
+   "faixa": [
+    1.81,
+    2.37
+   ],
+   "base": "sabonete, 90 g, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "desodorante",
+   "nome": "Desodorante spray, 90 ml",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho",
+    "farmacia"
+   ],
+   "unidade": "frasco",
+   "preco": 11.33,
+   "faixa": [
+    9.97,
+    13.03
+   ],
+   "base": "desodorante spray, 90 ml, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "absorvente",
+   "nome": "Absorvente, 10 unidades",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho",
+    "farmacia"
+   ],
+   "unidade": "pacote",
+   "preco": 5.86,
+   "faixa": [
+    5.16,
+    6.74
+   ],
+   "base": "absorvente, 10 unidades, média da cesta Procon-SP e DIEESE",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/CB-setembro-2026-com-comparativo-anual.pdf",
+   "data": "2026-09-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "tomate_kg",
+   "nome": "Tomate",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "kg",
+   "preco": 19.27,
+   "faixa": [
+    16.96,
+    22.16
+   ],
+   "base": "tomate, cesta DIEESE em São Paulo",
+   "fonte": "https://inflacaodosalimentos.com.br/preco-dos-alimentos/",
+   "data": "2026-11-30",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "banana_duzia",
+   "nome": "Banana, dúzia",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "dúzia",
+   "preco": 12.17,
+   "faixa": [
+    10.71,
+    14.0
+   ],
+   "base": "banana, cesta DIEESE em São Paulo",
+   "fonte": "https://inflacaodosalimentos.com.br/preco-dos-alimentos/",
+   "data": "2026-11-30",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "manteiga_200",
+   "nome": "Manteiga, 200 g",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "pote",
+   "preco": 13.92,
+   "faixa": [
+    12.25,
+    16.01
+   ],
+   "base": "manteiga a R$ 69,60 o quilo, cesta DIEESE em São Paulo",
+   "fonte": "https://inflacaodosalimentos.com.br/preco-dos-alimentos/",
+   "data": "2026-11-30",
+   "confianca": "calculado",
+   "faixa_estimada": true,
+   "obs": "0,2 kg vezes o preço do quilo"
+  },
+  {
+   "id": "cerveja_lata",
+   "nome": "Cerveja, lata 350 ml",
+   "marca": null,
+   "loja_tipo": [
+    "mercadinho"
+   ],
+   "unidade": "lata",
+   "preco": 6.43,
+   "faixa": [
+    4.99,
+    8.74
+   ],
+   "base": "mediana de R$ 18,36 por litro em 194 supermercados",
+   "fonte": "https://indice.custoporprato.com.br/categorias/cerveja/SP",
+   "data": "2026-09-26",
+   "confianca": "calculado",
+   "obs": "0,35 litro vezes o preço do litro; faixa é a metade central dos produtos"
+  },
+  {
+   "id": "analgesico_gen",
+   "nome": "Analgésico genérico, caixa",
+   "marca": null,
+   "loja_tipo": [
+    "farmacia"
+   ],
+   "unidade": "caixa",
+   "preco": 5.8,
+   "faixa": [
+    2.35,
+    9.14
+   ],
+   "base": "dipirona genérica, 10 farmácias da capital",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/06/Relatmedicamentos2026NP.pdf",
+   "data": "2026-05-20",
+   "confianca": "oficial"
+  },
+  {
+   "id": "analgesico_ref",
+   "nome": "Analgésico de marca, caixa",
+   "marca": null,
+   "loja_tipo": [
+    "farmacia"
+   ],
+   "unidade": "caixa",
+   "preco": 16.82,
+   "faixa": [
+    12.03,
+    17.64
+   ],
+   "base": "Novalgina, 10 farmácias da capital",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/06/Relatmedicamentos2026NP.pdf",
+   "data": "2026-05-20",
+   "confianca": "oficial"
+  },
+  {
+   "id": "antitermico_gen",
+   "nome": "Antitérmico genérico, caixa",
+   "marca": null,
+   "loja_tipo": [
+    "farmacia"
+   ],
+   "unidade": "caixa",
+   "preco": 8.23,
+   "faixa": [
+    2.12,
+    13.12
+   ],
+   "base": "paracetamol genérico, 10 farmácias da capital",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/06/Relatmedicamentos2026NP.pdf",
+   "data": "2026-05-20",
+   "confianca": "oficial"
+  },
+  {
+   "id": "antitermico_ref",
+   "nome": "Antitérmico de marca, caixa",
+   "marca": null,
+   "loja_tipo": [
+    "farmacia"
+   ],
+   "unidade": "caixa",
+   "preco": 43.52,
+   "faixa": [
+    32.18,
+    49.01
+   ],
+   "base": "Tylenol, 10 farmácias da capital",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/06/Relatmedicamentos2026NP.pdf",
+   "data": "2026-05-20",
+   "confianca": "oficial"
+  },
+  {
+   "id": "antigases_gen",
+   "nome": "Antigases genérico, caixa",
+   "marca": null,
+   "loja_tipo": [
+    "farmacia"
+   ],
+   "unidade": "caixa",
+   "preco": 6.83,
+   "faixa": [
+    1.79,
+    16.32
+   ],
+   "base": "simeticona genérica, 10 farmácias da capital",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/06/Relatmedicamentos2026NP.pdf",
+   "data": "2026-05-20",
+   "confianca": "oficial"
+  },
+  {
+   "id": "antigases_ref",
+   "nome": "Antigases de marca, caixa",
+   "marca": null,
+   "loja_tipo": [
+    "farmacia"
+   ],
+   "unidade": "caixa",
+   "preco": 32.83,
+   "faixa": [
+    22.91,
+    35.51
+   ],
+   "base": "Luftal, 10 farmácias da capital",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/06/Relatmedicamentos2026NP.pdf",
+   "data": "2026-05-20",
+   "confianca": "oficial"
+  },
+  {
+   "id": "prato_feito",
+   "nome": "Prato feito",
+   "marca": null,
+   "loja_tipo": [
+    "lanchonete",
+    "restaurante"
+   ],
+   "unidade": "prato",
+   "preco": 40.55,
+   "faixa": [
+    34.9,
+    43.28
+   ],
+   "base": "prato feito, média de 194 casas da capital",
+   "fonte": "https://abcagora.com.br/2026/12/09/preco-prato-feito-sobe-sao-paulo-procon/",
+   "data": "2026-10-31",
+   "confianca": "secundaria",
+   "obs": "máximo é a média do Centro; mínimo estimado"
+  },
+  {
+   "id": "por_quilo",
+   "nome": "Comida por quilo",
+   "marca": null,
+   "loja_tipo": [
+    "restaurante"
+   ],
+   "unidade": "kg",
+   "preco": 89.34,
+   "faixa": [
+    78.62,
+    102.74
+   ],
+   "base": "self-service por quilo, 143 casas",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/Pesquisa-Restaurantes-div-julho26.pdf",
+   "data": "2026-06-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "buffet_livre",
+   "nome": "Bufê à vontade",
+   "marca": null,
+   "loja_tipo": [
+    "restaurante"
+   ],
+   "unidade": "pessoa",
+   "preco": 59.87,
+   "faixa": [
+    52.69,
+    68.85
+   ],
+   "base": "self-service a preço fixo, 67 casas",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/Pesquisa-Restaurantes-div-julho26.pdf",
+   "data": "2026-06-30",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "executivo_frango",
+   "nome": "Executivo de frango",
+   "marca": null,
+   "loja_tipo": [
+    "lanchonete",
+    "restaurante"
+   ],
+   "unidade": "prato",
+   "preco": 42.98,
+   "faixa": [
+    37.82,
+    49.43
+   ],
+   "base": "prato executivo de frango, 130 casas",
+   "fonte": "https://www.procon.sp.gov.br/wp-content/uploads/2026/03/Relatorio_restaurantes_mar_2026.pdf",
+   "data": "2026-02-28",
+   "confianca": "oficial",
+   "faixa_estimada": true
+  },
+  {
+   "id": "lanche_carne",
+   "nome": "Hambúrguer duplo",
+   "marca": null,
+   "loja_tipo": [
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 33.9,
+   "faixa": [
+    22.9,
+    35.9
+   ],
+   "base": "Big Mac",
+   "fonte": "https://midiapaulistana.com.br/cardapio-mcdonalds-com-precos/",
+   "data": "2026-12-10",
+   "confianca": "secundaria"
+  },
+  {
+   "id": "combo_lanche",
+   "nome": "Combo de hambúrguer, batata e bebida",
+   "marca": null,
+   "loja_tipo": [
+    "lanchonete"
+   ],
+   "unidade": "unidade",
+   "preco": 38.9,
+   "faixa": [
+    35.0,
+    44.0
+   ],
+   "base": "McOferta Big Mac",
+   "fonte": "https://midiapaulistana.com.br/cardapio-mcdonalds-com-precos/",
+   "data": "2026-12-10",
+   "confianca": "secundaria"
+  },
+  {
+   "id": "agua_500",
+   "nome": "Água, 500 ml",
+   "marca": null,
+   "loja_tipo": [
+    "ambulante",
+    "lanchonete",
+    "mercadinho"
+   ],
+   "unidade": "garrafa",
+   "preco": 5.0,
+   "faixa": [
+    3.5,
+    9.5
+   ],
+   "base": "preço sugerido a ambulante no Carnaval de São Paulo",
+   "fonte": "https://tvtnews.com.br/carnaval-2026-sao-paulo-divulga-precos-de-bebidas/",
+   "data": "2026-01-28",
+   "confianca": "secundaria",
+   "obs": "máximo é o preço cobrado no autódromo em nov/2026"
+  },
+  {
+   "id": "cerveja_rua",
+   "nome": "Cerveja de ambulante",
+   "marca": null,
+   "loja_tipo": [
+    "ambulante"
+   ],
+   "unidade": "lata",
+   "preco": 7.0,
+   "faixa": [
+    7.0,
+    10.0
+   ],
+   "base": "preço sugerido a ambulante no Carnaval de São Paulo",
+   "fonte": "https://tvtnews.com.br/carnaval-2026-sao-paulo-divulga-precos-de-bebidas/",
+   "data": "2026-01-28",
+   "confianca": "secundaria"
+  },
+  {
+   "id": "camiseta",
+   "nome": "Camiseta de algodão",
+   "marca": null,
+   "loja_tipo": [
+    "roupa"
+   ],
+   "unidade": "unidade",
+   "preco": 64.95,
+   "faixa": [
+    29.9,
+    99.99
+   ],
+   "base": "média de Riachuelo 69,99 e Renner 59,90",
+   "fonte": "https://www.riachuelo.com.br/campanha/r/lp/masculino/novidades/basicos",
+   "data": "2026-12-28",
+   "confianca": "duas_lojas",
+   "obs": "falta uma loja para fechar a média pedida. Renner: https://www.lojasrenner.com.br/b?Ntt=camiseta+masculina"
+  },
+  {
+   "id": "kit_4_camisetas",
+   "nome": "Kit com 4 camisetas",
+   "marca": null,
+   "loja_tipo": [
+    "roupa"
+   ],
+   "unidade": "kit",
+   "preco": 119.99,
+   "faixa": [
+    119.99,
+    169.87
+   ],
+   "base": "kit masculino Riachuelo",
+   "fonte": "https://www.riachuelo.com.br/masculino",
+   "data": "2026-12-28",
+   "confianca": "uma_loja",
+   "obs": "uma loja só: faltam duas para fechar a média pedida"
+  },
+  {
+   "id": "calca_jeans",
+   "nome": "Calça jeans reta",
+   "marca": null,
+   "loja_tipo": [
+    "roupa"
+   ],
+   "unidade": "unidade",
+   "preco": 159.99,
+   "faixa": [
+    99.0,
+    199.99
+   ],
+   "base": "calça Pool Riachuelo",
+   "fonte": "https://www.riachuelo.com.br/masculino",
+   "data": "2026-12-28",
+   "confianca": "uma_loja",
+   "obs": "uma loja só: faltam duas para fechar a média pedida"
+  },
+  {
+   "id": "moletom",
+   "nome": "Moletom canguru",
+   "marca": null,
+   "loja_tipo": [
+    "roupa"
+   ],
+   "unidade": "unidade",
+   "preco": 169.9,
+   "faixa": [
+    149.9,
+    199.9
+   ],
+   "base": "moletom Renner",
+   "fonte": "https://www.lojasrenner.com.br/ashua/c/jeans/-/https:/www.lojasrenner.com.br/p204",
+   "data": "2026-12-28",
+   "confianca": "uma_loja",
+   "obs": "uma loja só: faltam duas para fechar a média pedida"
+  },
+  {
+   "id": "camisa_social",
+   "nome": "Camisa social",
+   "marca": null,
+   "loja_tipo": [
+    "roupa"
+   ],
+   "unidade": "unidade",
+   "preco": 139.99,
+   "faixa": [
+    65.99,
+    159.99
+   ],
+   "base": "camisa social Riachuelo, preço cheio",
+   "fonte": "https://www.riachuelo.com.br/outlet/masculino",
+   "data": "2026-12-28",
+   "confianca": "uma_loja",
+   "obs": "uma loja só: faltam duas para fechar a média pedida"
+  },
+  {
+   "id": "gasolina_l",
+   "nome": "Gasolina comum",
+   "marca": null,
+   "loja_tipo": [
+    "posto"
+   ],
+   "unidade": "litro",
+   "preco": 6.38,
+   "faixa": [
+    5.49,
+    8.97
+   ],
+   "base": "média de 210 postos da capital, ANP",
+   "fonte": "https://precodabomba.com.br/sp/sao-paulo/",
+   "data": "2026-12-19",
+   "confianca": "secundaria"
+  },
+  {
+   "id": "etanol_l",
+   "nome": "Etanol",
+   "marca": null,
+   "loja_tipo": [
+    "posto"
+   ],
+   "unidade": "litro",
+   "preco": 4.29,
+   "faixa": [
+    3.74,
+    5.99
+   ],
+   "base": "média da capital, ANP",
+   "fonte": "https://precodabomba.com.br/sp/sao-paulo/",
+   "data": "2026-12-19",
+   "confianca": "secundaria"
+  },
+  {
+   "id": "diesel_l",
+   "nome": "Diesel S10",
+   "marca": null,
+   "loja_tipo": [
+    "posto"
+   ],
+   "unidade": "litro",
+   "preco": 7.13,
+   "faixa": [
+    6.29,
+    9.19
+   ],
+   "base": "média da capital, ANP",
+   "fonte": "https://precodabomba.com.br/sp/sao-paulo/",
+   "data": "2026-12-19",
+   "confianca": "secundaria"
+  },
+  {
+   "id": "onibus",
+   "nome": "Passagem de ônibus",
+   "marca": null,
+   "loja_tipo": [
+    "transporte"
+   ],
+   "unidade": "viagem",
+   "preco": 5.3,
+   "faixa": [
+    5.3,
+    5.3
+   ],
+   "base": "tarifa municipal",
+   "fonte": "https://otimizapro.com/tarifas-sp-2026",
+   "data": "2026-10-19",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "metro",
+   "nome": "Passagem de metrô",
+   "marca": null,
+   "loja_tipo": [
+    "transporte"
+   ],
+   "unidade": "viagem",
+   "preco": 5.4,
+   "faixa": [
+    5.4,
+    5.4
+   ],
+   "base": "tarifa do metrô e trem",
+   "fonte": "https://otimizapro.com/tarifas-sp-2026",
+   "data": "2026-10-19",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "integracao",
+   "nome": "Ônibus com metrô",
+   "marca": null,
+   "loja_tipo": [
+    "transporte"
+   ],
+   "unidade": "viagem",
+   "preco": 9.38,
+   "faixa": [
+    9.38,
+    9.38
+   ],
+   "base": "integração",
+   "fonte": "https://mobilidadesampa.com.br/2026/01/valores-tarifas-sao-paulo/",
+   "data": "2026-01-06",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "taxi_bandeirada",
+   "nome": "Táxi, bandeirada",
+   "marca": null,
+   "loja_tipo": [
+    "transporte"
+   ],
+   "unidade": "corrida",
+   "preco": 6.55,
+   "faixa": [
+    6.55,
+    6.55
+   ],
+   "base": "tarifa do táxi comum",
+   "fonte": "https://prefeitura.sp.gov.br/w/corrida-de-t%C3%A1xi-na-cidade-de-s%C3%A3o-paulo-ter%C3%A1-novos-valores-a-partir-do-dia-11-de-agosto",
+   "data": "2025-08-11",
+   "confianca": "tabelado",
+   "obs": "ainda em vigor, conferida em nov/2026"
+  },
+  {
+   "id": "taxi_km",
+   "nome": "Táxi, quilômetro",
+   "marca": null,
+   "loja_tipo": [
+    "transporte"
+   ],
+   "unidade": "km",
+   "preco": 4.8,
+   "faixa": [
+    4.8,
+    4.8
+   ],
+   "base": "tarifa do táxi comum",
+   "fonte": "https://prefeitura.sp.gov.br/w/corrida-de-t%C3%A1xi-na-cidade-de-s%C3%A3o-paulo-ter%C3%A1-novos-valores-a-partir-do-dia-11-de-agosto",
+   "data": "2025-08-11",
+   "confianca": "tabelado",
+   "obs": "bandeira 2 soma 30% à noite, domingo e feriado"
+  },
+  {
+   "id": "taxi_hora",
+   "nome": "Táxi, hora parada",
+   "marca": null,
+   "loja_tipo": [
+    "transporte"
+   ],
+   "unidade": "hora",
+   "preco": 55.5,
+   "faixa": [
+    55.5,
+    55.5
+   ],
+   "base": "tarifa do táxi comum",
+   "fonte": "https://prefeitura.sp.gov.br/w/corrida-de-t%C3%A1xi-na-cidade-de-s%C3%A3o-paulo-ter%C3%A1-novos-valores-a-partir-do-dia-11-de-agosto",
+   "data": "2025-08-11",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "zona_azul",
+   "nome": "Zona Azul",
+   "marca": null,
+   "loja_tipo": [
+    "rua"
+   ],
+   "unidade": "hora",
+   "preco": 6.95,
+   "faixa": [
+    6.95,
+    6.95
+   ],
+   "base": "cartão de 1 hora",
+   "fonte": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/valor-da-zona-azul-e-reajustado-em-sao-paulo-confira-novo-valor/",
+   "data": "2026-01-20",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "guincho_remocao",
+   "nome": "Remoção ao pátio",
+   "marca": null,
+   "loja_tipo": [
+    "patio"
+   ],
+   "unidade": "unidade",
+   "preco": 422.62,
+   "faixa": [
+    422.62,
+    422.62
+   ],
+   "base": "Detran-SP, infração administrativa",
+   "fonte": "https://quantocustaservicos.com.br/servico-guincho-sao-paulo-preco/",
+   "data": "2026-07-31",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "patio_liberacao",
+   "nome": "Liberação do pátio",
+   "marca": null,
+   "loja_tipo": [
+    "patio"
+   ],
+   "unidade": "unidade",
+   "preco": 20.82,
+   "faixa": [
+    20.82,
+    20.82
+   ],
+   "base": "Detran-SP",
+   "fonte": "https://quantocustaservicos.com.br/servico-guincho-sao-paulo-preco/",
+   "data": "2026-07-31",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "patio_dia",
+   "nome": "Diária do pátio",
+   "marca": null,
+   "loja_tipo": [
+    "patio"
+   ],
+   "unidade": "dia",
+   "preco": 40.72,
+   "faixa": [
+    40.72,
+    40.72
+   ],
+   "base": "Detran-SP",
+   "fonte": "https://quantocustaservicos.com.br/servico-guincho-sao-paulo-preco/",
+   "data": "2026-07-31",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "multa_leve",
+   "nome": "Multa leve",
+   "marca": null,
+   "loja_tipo": [
+    "multa"
+   ],
+   "unidade": "unidade",
+   "preco": 88.38,
+   "faixa": [
+    88.38,
+    88.38
+   ],
+   "base": "Código de Trânsito, art. 258",
+   "fonte": "https://doutormultas.com.br/tabela-multas-atualizada/",
+   "data": "2026-12-28",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "multa_media",
+   "nome": "Multa média",
+   "marca": null,
+   "loja_tipo": [
+    "multa"
+   ],
+   "unidade": "unidade",
+   "preco": 130.16,
+   "faixa": [
+    130.16,
+    130.16
+   ],
+   "base": "Código de Trânsito, art. 258",
+   "fonte": "https://doutormultas.com.br/tabela-multas-atualizada/",
+   "data": "2026-12-28",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "multa_grave",
+   "nome": "Multa grave",
+   "marca": null,
+   "loja_tipo": [
+    "multa"
+   ],
+   "unidade": "unidade",
+   "preco": 195.23,
+   "faixa": [
+    195.23,
+    195.23
+   ],
+   "base": "Código de Trânsito, art. 258",
+   "fonte": "https://doutormultas.com.br/tabela-multas-atualizada/",
+   "data": "2026-12-28",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "multa_gravissima",
+   "nome": "Multa gravíssima",
+   "marca": null,
+   "loja_tipo": [
+    "multa"
+   ],
+   "unidade": "unidade",
+   "preco": 293.47,
+   "faixa": [
+    293.47,
+    293.47
+   ],
+   "base": "Código de Trânsito, art. 258",
+   "fonte": "https://doutormultas.com.br/tabela-multas-atualizada/",
+   "data": "2026-12-28",
+   "confianca": "tabelado"
+  },
+  {
+   "id": "aluguel_m2",
+   "nome": "Aluguel, metro quadrado",
+   "marca": null,
+   "loja_tipo": [
+    "imovel"
+   ],
+   "unidade": "m² ao mês",
+   "preco": 66.54,
+   "faixa": [
+    45.0,
+    100.5
+   ],
+   "base": "média da capital, FipeZap",
+   "fonte": "https://forbes.com.br/forbes-money/forbes-real-estate/2026/12/preco-aluguel-sao-paulo-fipezap-novembro/",
+   "data": "2026-11-30",
+   "confianca": "secundaria",
+   "obs": "máximo é a média de Pinheiros; mínimo estimado"
+  },
+  {
+   "id": "aluguel_ponto_m2",
+   "nome": "Aluguel de ponto comercial, metro quadrado",
+   "marca": null,
+   "loja_tipo": [
+    "imovel"
+   ],
+   "unidade": "m² ao mês",
+   "preco": 63.69,
+   "faixa": [
+    56.05,
+    73.24
+   ],
+   "base": "salas comerciais na capital, FipeZap",
+   "fonte": "https://gazetamercantil.com/alugueis-comerciais-novembro-2026-fipezap",
+   "data": "2026-11-30",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "kitnet_mes",
+   "nome": "Kitnet de 25 m², aluguel",
+   "marca": null,
+   "loja_tipo": [
+    "imovel"
+   ],
+   "unidade": "mês",
+   "preco": 1663.5,
+   "faixa": [
+    1125.0,
+    2512.5
+   ],
+   "base": "25 m² vezes a média da capital",
+   "fonte": "https://forbes.com.br/forbes-money/forbes-real-estate/2026/12/preco-aluguel-sao-paulo-fipezap-novembro/",
+   "data": "2026-11-30",
+   "confianca": "calculado"
+  },
+  {
+   "id": "apto_paulista",
+   "nome": "Apartamento de 45 m² junto da Paulista",
+   "marca": null,
+   "loja_tipo": [
+    "imovel"
+   ],
+   "unidade": "unidade",
+   "preco": 584865.0,
+   "faixa": [
+    553050.0,
+    650000.0
+   ],
+   "base": "45 m² a R$ 12.997, média da Bela Vista, FipeZap",
+   "fonte": "https://www.zimoveis.com.br/blog/mercado/valor-metro-quadrado-por-bairro-sp/",
+   "data": "2026-11-30",
+   "confianca": "calculado"
+  },
+  {
+   "id": "carro:tor-caixote",
+   "nome": "Tor Pátio 1991",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 11459.0,
+   "faixa": [
+    10083.92,
+    13177.85
+   ],
+   "base": "FIPE 005032-6, Gol CLi / CL/ Copa/ Stones 1.6 1991",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:tor-bolota",
+   "nome": "Tor Várzea 1997",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 10119.0,
+   "faixa": [
+    8904.72,
+    11636.85
+   ],
+   "base": "FIPE 005001-6, Gol 1000 Mi 2p  / 1000i 1997",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:tor-terceirao",
+   "nome": "Tor Terrão 2001",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 10722.0,
+   "faixa": [
+    9435.36,
+    12330.3
+   ],
+   "base": "FIPE 005126-8, Gol 1000 Mi 16V/ Ouro 4p 2001",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:tor-quintal",
+   "nome": "Tor Quintal 2010",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 26203.0,
+   "faixa": [
+    23058.64,
+    30133.45
+   ],
+   "base": "FIPE 005275-2, Gol (novo) 1.0 Mi Total Flex 8V 4p 2010",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:fiasco-um",
+   "nome": "Um 2005",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 16765.0,
+   "faixa": [
+    14753.2,
+    19279.75
+   ],
+   "base": "FIPE 001162-2, Uno Mille 1.0 Fire/ F.Flex/ ECONOMY 4p 2005",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:pareo",
+   "nome": "Páreo 2005",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 19701.0,
+   "faixa": [
+    17336.88,
+    22656.15
+   ],
+   "base": "FIPE 001207-6, Palio ELX 1.0 Fire/30 Anos F. Flex 8V 4p 2005",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:racha",
+   "nome": "Seixo 1996",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 7776.0,
+   "faixa": [
+    6842.88,
+    8942.4
+   ],
+   "base": "FIPE 004173-4, Corsa Wind 1.0 MPF/MilleniumI/ EFI 4p 1996",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:druida",
+   "nome": "Pirita 2008",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 20500.0,
+   "faixa": [
+    18040.0,
+    23575.0
+   ],
+   "base": "FIPE 004319-2, Celta Life/ LS 1.0 MPFI 8V FlexPower 5p 2008",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:balada",
+   "nome": "Balada 2005",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 15291.0,
+   "faixa": [
+    13456.08,
+    17584.65
+   ],
+   "base": "FIPE 003259-0, Fiesta Personnalité 1.0 8V 66cv 5p 2005",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:cade",
+   "nome": "Matinê 1999",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 8442.0,
+   "faixa": [
+    7428.96,
+    9708.3
+   ],
+   "base": "FIPE 003019-8, Ka CLX 1.3i 3p 1999",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:raposao",
+   "nome": "Raposão 2009",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 24849.0,
+   "faixa": [
+    21867.12,
+    28576.35
+   ],
+   "base": "FIPE 005205-1, Fox City 1.0 Mi/ 1.0Mi Total Flex 8V 5p 2009",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:bijuteria",
+   "nome": "Bijuteria 2014",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 40399.0,
+   "faixa": [
+    35551.12,
+    46458.85
+   ],
+   "base": "FIPE 004423-7, ONIX HATCH LS 1.0 8V FlexPower 5p Mec. 2014",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:421",
+   "nome": "421 2014",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 42255.0,
+   "faixa": [
+    37184.4,
+    48593.25
+   ],
+   "base": "FIPE 015088-6, HB20 Comf./C.Plus/C.Style 1.0 Flex 12V 2014",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:chinelo",
+   "nome": "Mocassim 2010",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 25196.0,
+   "faixa": [
+    22172.48,
+    28975.4
+   ],
+   "base": "FIPE 025144-5, SANDERO Expression Hi-Flex 1.6 8V 5p 2010",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:fofoca",
+   "nome": "Fofoca 1974",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 27158.0,
+   "faixa": [
+    23899.04,
+    31231.7
+   ],
+   "base": "FIPE 005027-0, Fusca 1985",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "calculado",
+   "faixa_estimada": true,
+   "obs": "ano ou versão vizinha na tabela"
+  },
+  {
+   "id": "carro:trambolho",
+   "nome": "Trambolho 1995",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 27661.0,
+   "faixa": [
+    24341.68,
+    31810.15
+   ],
+   "base": "FIPE 005024-5, Kombi Standard/ Luxo/ Série Prata 1995",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:chaveco",
+   "nome": "Chaveco 1990",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 17054.0,
+   "faixa": [
+    15007.52,
+    19612.1
+   ],
+   "base": "FIPE 004030-4, Chevette L / SL / SL/e / DL / SE 1.6 1990",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:taruma",
+   "nome": "Tarumã 1989",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 14890.0,
+   "faixa": [
+    13103.2,
+    17123.5
+   ],
+   "base": "FIPE 004200-5, Monza SL/e SR 2.0 1989",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:recruta",
+   "nome": "Sílex 1993",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 9369.0,
+   "faixa": [
+    8244.72,
+    10774.35
+   ],
+   "base": "FIPE 004041-0, Kadett GL/SL/Lite/Turim 1.8 1993",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:turmalina",
+   "nome": "Diamantina 1988",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 55677.0,
+   "faixa": [
+    48995.76,
+    64028.55
+   ],
+   "base": "FIPE 004055-0, Opala Diplomata/Diplom. SLE/SE 4.1/2.5 1988",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:minuano",
+   "nome": "Pampeiro 1979",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 7395.0,
+   "faixa": [
+    6507.6,
+    8504.25
+   ],
+   "base": "FIPE 005101-2, Passat  L/LS/LSe/GL/GLS/TS/Fla/Vill/Plus 1985",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "calculado",
+   "faixa_estimada": true,
+   "obs": "ano ou versão vizinha na tabela"
+  },
+  {
+   "id": "carro:bate-volta",
+   "nome": "Viração 1991",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 18979.0,
+   "faixa": [
+    16701.52,
+    21825.85
+   ],
+   "base": "FIPE 005067-9, VOYAGE CL 1.8 1991",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:vice-rei",
+   "nome": "Vice-Rei 1990",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 20248.0,
+   "faixa": [
+    17818.24,
+    23285.2
+   ],
+   "base": "FIPE 003025-2, Del Rey Ghia 1.8 / 1.6 2p e 4p 1990",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:santinho",
+   "nome": "Alísio 1987",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 7905.0,
+   "faixa": [
+    6956.4,
+    9090.75
+   ],
+   "base": "FIPE 005064-4, Santana GLSi / GLS 1.8/ 2.0 1987",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:171",
+   "nome": "171 1979",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 4893.0,
+   "faixa": [
+    4305.84,
+    5626.95
+   ],
+   "base": "FIPE 001124-0, 147 C/ CL 1985",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "calculado",
+   "faixa_estimada": true,
+   "obs": "ano ou versão vizinha na tabela"
+  },
+  {
+   "id": "carro:vicinal",
+   "nome": "Vicinal 2025",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 111041.0,
+   "faixa": [
+    97716.08,
+    127697.15
+   ],
+   "base": "FIPE 001528-8, Strada Volcano 1.3 Flex 8V CD 2025",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:bocha",
+   "nome": "Mormaço 2024",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 85661.0,
+   "faixa": [
+    75381.68,
+    98510.15
+   ],
+   "base": "FIPE 005535-2, Polo Comfortline TSI 1.0 Flex 12V Aut. 2024",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:quilo",
+   "nome": "Chuvisco 2026",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 113726.0,
+   "faixa": [
+    100078.88,
+    130784.9
+   ],
+   "base": "FIPE 005555-7, Tera Comfort 1.0 170 TSI Flex 12V 5p Aut 2026",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:travessa",
+   "nome": "Neblina 2025",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 113468.0,
+   "faixa": [
+    99851.84,
+    130488.2
+   ],
+   "base": "FIPE 005510-7, T-Cross 200 TSI 1.0  Flex 12V 5p Aut. 2025",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:largo",
+   "nome": "Largo 2024",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 79434.0,
+   "faixa": [
+    69901.92,
+    91349.1
+   ],
+   "base": "FIPE 001561-0, ARGO DRIVE 1.3 8V Flex Aut. 2024",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:boto",
+   "nome": "Boto 2025",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 98562.0,
+   "faixa": [
+    86734.56,
+    113346.3
+   ],
+   "base": "FIPE 095022-0, Dolphin Mini GL 2025",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:grisalho",
+   "nome": "Jaçanã 2024",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 148856.0,
+   "faixa": [
+    130993.28,
+    171184.4
+   ],
+   "base": "FIPE 002182-2, Corolla Altis 1.8 16V Aut. (Híbrido) 2024",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:cidadao",
+   "nome": "Cidadão 2018",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 104602.0,
+   "faixa": [
+    92049.76,
+    120292.3
+   ],
+   "base": "FIPE 014090-2, Civic Sedan EXL 2.0 Flex 16V Aut.4p 2018",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:bussola",
+   "nome": "Bússola 2023",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 118911.0,
+   "faixa": [
+    104641.68,
+    136747.65
+   ],
+   "base": "FIPE 017071-2, COMPASS LONG. T270 1.3 TB 4x2 Flex Aut. 2023",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:renegociado",
+   "nome": "Lampião 2019",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 71056.0,
+   "faixa": [
+    62529.28,
+    81714.4
+   ],
+   "base": "FIPE 017035-6, Renegade Longitude 1.8 4x2 Flex 16V Aut. 2019",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:treta",
+   "nome": "Madrugada 2025",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 115196.0,
+   "faixa": [
+    101372.48,
+    132475.4
+   ],
+   "base": "FIPE 015200-5, Creta Comfort 1.0 TB 12V Flex Aut. 2025",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:cruzado",
+   "nome": "Curió 2026",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 152398.0,
+   "faixa": [
+    134110.24,
+    175257.7
+   ],
+   "base": "FIPE 002225-0, YARIS Cross XRE 1.5 16V 5p Aut. (Híbrido) 2026",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:garrote",
+   "nome": "Garrote 2025",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 123940.0,
+   "faixa": [
+    109067.2,
+    142531.0
+   ],
+   "base": "FIPE 001538-5, Toro Freedom 1.3 T270 4x2 Flex Aut. 2025",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:agroluxo",
+   "nome": "Acauã 2022",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 202172.0,
+   "faixa": [
+    177911.36,
+    232497.8
+   ],
+   "base": "FIPE 002143-1, Hilux CD SRV 4x4 2.8 TDI Diesel Aut. 2022",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:merreca",
+   "nome": "Galocha 2023",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 46346.0,
+   "faixa": [
+    40784.48,
+    53297.9
+   ],
+   "base": "FIPE 025266-2, KWID Zen 1.0 Flex 12V 5p Mec. 2023",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:garoa",
+   "nome": "Garoa 2025",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 114652.0,
+   "faixa": [
+    100893.76,
+    131849.8
+   ],
+   "base": "FIPE 005525-5, Nivus Comfortline 1.0 200 TSI Flex Aut. 2025",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:trocado",
+   "nome": "Balaio 2025",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 94503.0,
+   "faixa": [
+    83162.64,
+    108678.45
+   ],
+   "base": "FIPE 001531-8, Fiorino Endurance EVO 1.4 Flex 8V 2p 2025",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:maratona",
+   "nome": "Maratona 2019",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 161020.0,
+   "faixa": [
+    141697.6,
+    185173.0
+   ],
+   "base": "FIPE 021165-6, Sprinter 313 Furgão Longo 2.2 129cv Dies 2019",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:chalana",
+   "nome": "Chalana 2020",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 54720.0,
+   "faixa": [
+    48153.6,
+    62928.0
+   ],
+   "base": "FIPE 005459-3, Saveiro Robust 1.6 Total Flex 8V 2020",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:carreto",
+   "nome": "Carreto 2021",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 294619.0,
+   "faixa": [
+    259264.72,
+    338811.85
+   ],
+   "base": "FIPE 515165-1, 9-170 Delivery 2p (diesel)(E5) 2021",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "secundaria",
+   "faixa_estimada": true
+  },
+  {
+   "id": "carro:recreio",
+   "nome": "Jaleco 2019",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 181812.0,
+   "faixa": [
+    159994.56,
+    209083.8
+   ],
+   "base": "FIPE 025201-8, Master 2.3 dCi Extra F.Vitre 16V Diesel 2019",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "calculado",
+   "faixa_estimada": true,
+   "obs": "ano ou versão vizinha na tabela"
+  },
+  {
+   "id": "carro:48x",
+   "nome": "48X 2003",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 66274.0,
+   "faixa": [
+    58321.12,
+    76215.1
+   ],
+   "base": "FIPE 009088-3, 330iA MotorSport 4p 2003",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "calculado",
+   "faixa_estimada": true,
+   "obs": "ano ou versão vizinha na tabela"
+  },
+  {
+   "id": "carro:turmalina-seis-bocas",
+   "nome": "Carbonado 1979",
+   "marca": null,
+   "loja_tipo": [
+    "carro"
+   ],
+   "unidade": "unidade",
+   "preco": 10591.0,
+   "faixa": [
+    9320.08,
+    12179.65
+   ],
+   "base": "FIPE 004104-1, Opala L/SL/SS/ 2.5/4.1 1985",
+   "fonte": "https://github.com/fipex-labs/dataset",
+   "data": "2026-12-01",
+   "confianca": "calculado",
+   "faixa_estimada": true,
+   "obs": "ano ou versão vizinha na tabela"
+  }
+ ],
+ "renda": {
+  "piso_paulista_mes": {
+   "valor": 1874.36,
+   "base": "piso regional de São Paulo, desde 1/6/2026",
+   "fonte": "https://www.barbieriadvogados.com/salario-minimo-regional-2026/",
+   "data": "2026-06-01"
+  },
+  "entregador_hora": {
+   "valor": 19.5,
+   "faixa": [
+    17,
+    22
+   ],
+   "bruto": 31.33,
+   "base": "líquido por hora, Cebrap para a Amobitec, 2023 e 2024; a PNAD do IBGE dá menos, R$ 11,40",
+   "fonte": "https://amobitec.org/cresce-35-o-numero-de-motoristas-e-18-os-entregadores-que-trabalham-com-apps-no-brasil-revela-cebrap/",
+   "data": "2024-04-30"
+  },
+  "motorista_hora": {
+   "valor": 23,
+   "faixa": [
+    19,
+    27
+   ],
+   "bruto": 47,
+   "base": "líquido por hora, Cebrap para a Amobitec, 2023 e 2024",
+   "fonte": "https://amobitec.org/cresce-35-o-numero-de-motoristas-e-18-os-entregadores-que-trabalham-com-apps-no-brasil-revela-cebrap/",
+   "data": "2024-04-30"
+  }
+ }
+}
