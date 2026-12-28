@@ -94,12 +94,14 @@ def grao(k,n,seed):
     g=np.random.default_rng(seed); V=g.normal(0,1,(n,3)); V/=np.linalg.norm(V,axis=1)[:,None]; V=V*(g.random(n)**1.6*13)[:,None]+np.array(DIRB[k])*(g.random(n)**2*22)[:,None]*np.where(g.random(n)<.72,1,-.55)[:,None]; return V,np.exp(g.normal(-6.7,.55,n)),g.uniform(.008,.030,n)
 PO=[grao(0,2600,5),grao(1,2600,6)]
 po_,pb=mat('po',Base_Color=(.86,.83,.78,1),Roughness=1); ob_po=[None,None]; ico=np.array([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1.]]); icf=np.array([[0,2,4],[2,1,4],[1,3,4],[3,0,4],[2,0,5],[1,2,5],[3,1,5],[0,3,5]])
+_b=bmesh.new(); bmesh.ops.create_icosphere(_b,subdivisions=1,radius=1); GV=np.array([x.co[:] for x in _b.verts]); GF=np.array([[y.index for y in x.verts] for x in _b.faces]); _b.free()
+_q=np.random.default_rng(8); GVAR=[GV*_q.uniform(.55,1.25,(len(GV),1))*_q.uniform(.6,1.2,3) for _ in range(24)]; GQ=np.linalg.qr(_q.normal(0,1,(2600,3,3)))[0]; GI=_q.integers(0,24,2600)      # grão de pedra quebrada, nenhum igual ao vizinho
 def poeira(k,u):
     if ob_po[k]: o=ob_po[k]; me=o.data; D.objects.remove(o); D.meshes.remove(me); ob_po[k]=None
     if u<=0 or u>1.2: return
     V,R,tau=PO[k]; P=np.array([IS[k],0,Z[k]])+V*(tau*(1-np.exp(-u/tau)))[:,None]; P[:,2]-=2.2*np.maximum(0,u-.02)*(R/.0012); vivo=P[:,2]>.002; P,R2=P[vivo],R[vivo]*(1-su(.25,1.1,u)*.75)
     if not len(P): return
-    X=(ico[None]*R2[:,None,None]+P[:,None]).reshape(-1,3); F=(icf[None]+np.arange(len(P))[:,None,None]*6).reshape(-1,3); me=D.meshes.new('po'); me.from_pydata(X.tolist(),[],F.tolist()); me.materials.append(po_); o=D.objects.new('po',me); CO.objects.link(o); ob_po[k]=o
+    ii=np.nonzero(vivo)[0]; gv=np.array(GVAR)[GI[ii]]; X=(np.einsum('nij,nkj->nki',GQ[ii],gv)*R2[:,None,None]*1.15+P[:,None]).reshape(-1,3); F=(GF[None]+np.arange(len(P))[:,None,None]*len(GV)).reshape(-1,3); me=D.meshes.new('po'); me.from_pydata(X.tolist(),[],F.tolist()); me.materials.append(po_); o=D.objects.new('po',me); CO.objects.link(o); ob_po[k]=o
 # ---------- cápsula 7,62x39 deflagrada, medidas reais em mm ----------
 def torno(nome,pf,m,seg=128):
     V=[(r*mm*math.cos(2*math.pi*i/seg),r*mm*math.sin(2*math.pi*i/seg),z*mm) for r,z in pf for i in range(seg)]; F=[(j*seg+i,j*seg+(i+1)%seg,(j+1)*seg+(i+1)%seg,(j+1)*seg+i) for j in range(len(pf)-1) for i in range(seg)]; me=D.meshes.new(nome); me.from_pydata(V,[],F); me.materials.append(m); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); o=D.objects.new(nome,me); CO.objects.link(o); s=o.modifiers.new('e','EDGE_SPLIT'); s.split_angle=math.radians(38); return o
