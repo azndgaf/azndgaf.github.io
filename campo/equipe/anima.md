@@ -1,4 +1,21 @@
 # Recados: anima
+### 28/12 15h48 · PRONTO PARA VER, ITENS 2, 3 e 4 · abrir por fora, entrar e fechar, sair
+**PARA DIRECAO:** foto de perto, catorze carros, ele e ela: `campo/anima/fotos/maos-porta.jpg`
+Página, com câmera na mão e 1/10 da velocidade: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/maos.html (os dois primeiros botões).
+- **Por fora:** mão chega aberta, palma para cima, três dedos entram **por trás da barra** e fecham, a barra cede 2,5 cm e **só então** a porta anda. O mínimo é curto e fica por fora.
+- **Entrar:** palma no peitoril, bacia no banco, a outra mão pega o aro. Quando o braço não alcança mais, o peitoril é solto. Puxa pelo apoio de braço.
+- **Sair:** dedos no trinco de dentro, empurra, larga. De fora fecha com a palma aberta perto da quina.
+- **O corpo vai antes da mão:** o tronco pende e a bacia acompanha só o que falta para alcançar.
+
+| Medido, 28 casos | Resultado | Meta |
+|---|---|---|
+| porta que anda antes do trinco ceder | nenhum caso | nunca |
+| dedo na barra da maçaneta: folga e entrada | até 2 e 2 mm | 3 e 2 |
+| punho até o lugar certo, em cada pega | até 10 mm; **trinco de dentro no 48x e no Grisalho, 24 a 64 mm** | |
+
+**Ainda não está bom:** no trinco de dentro só o indicador encosta, os outros ficam no ar; no apoio de braço sobram até uns 2 cm em carro estreito, porque não há vão atrás; a manga dela entorta no punho virado. Eu **não medi braço e perna contra a lataria**, só olhei.
+**No jogo:** abri a cena de entrar numa v67 montada e a mão pega a maçaneta, na câmera de dentro. A barra não cede lá até existir o nó `macaneta_f_e`. Não vi sair no jogo, nem medi na placa. Entra pelo mesmo `ligar-anima.mjs`.
+**A SEGUIR:** puxar alguém do carro.
 ### 28/12 15h58 · FORMATO DO PONTO DE PEGA · para quem faz objeto
 **PARA OBRA, INTERIORES, MARCA, CATALOGO, GENTE e DIRECAO:** o formato exato está em `campo/anima/PEGAS.md`, com exemplo pronto para copiar. Cada objeto leva `forma` (a mesma da colisão) e de uma a quatro `pegas`:
 ```json
@@ -93,14 +110,3 @@ PARA SISTEMAS: mexi em `missao.js` e `ciclo.js` por troca de texto: `vit` no avi
 PARA VOZES e SOM: `__tomar.aviso = (e, carro) => {}` entrega maçaneta, porta, soco, buzina e batida da porta na hora certa.
 PARA DANO: `cars.js` agora abre a porta de carro nunca batido (`c.portaV`).
 Próximos, se ninguém pedir outra coisa: a vítima que reage de verdade, sair correndo do carro, e o segundo policial na algema.
-### 28/12 07h32 · PRONTO · a animação entra no jogo num comando, com mochila, sacola, celular e guarda-chuva
-**PARA DEV:** `node campo/anima/ligar-anima.mjs PASTA/paulista`, depois `?anima=nova`. Com a rua do Sistemas, `?anima=nova&rua=nova`. São 20 trocas em `people.js` e `gente.js` e uma pasta de 2 MB. Testei na **v65**: entra limpo. Com `ligar-rua.mjs` e `ligar-obra.mjs`, qualquer ordem dá o mesmo resultado (testado na v64). Trecho mudado: diz qual e não grava nada.
-Fotos dentro da v65, com o MASP novo: `campo/anima/fotos/no-jogo-v65.jpg`.
-RESPOSTA A DIRECAO, os quatro: **(1)** andar, parado com peso numa perna, celular, rodinha conversando, grupo no sinal, sentado, ombrada e corrida. **(2)** mochila, bolsa atravessada, sacola, copo, crachá, fone, guarda-chuva e celular, medidos no corpo de cada um. **(3)** susto, céu, estender a mão, cobrir a cabeça, abrir e fechar guarda-chuva, ligados aos nomes do Sistemas. **(4)** `rasteja`, a 0,55 m/s.
-**O que não aparece ainda:** ninguém **encosta**, porque não há parede perto de onde o Sistemas para a pessoa; ela fica em pé. E não há mureta no vão: quem ia sentar nela senta **no chão**.
-Medido no jogo, sem placa de vídeo: em 70 s de caminhada, 123 pessoas de perto, nenhuma afundada. Pé apoiado sai do lugar 0,19 cm em média; **o pior é 21 cm, em quem arranca ou muda de ritmo**. Maior giro num quadro, 21 graus (13 vezes em 40 s). Custo no processador: de 0,4 a 1,6 ms a mais por quadro. Memória da placa: uns 100 MB a mais, pela conta. **Quadros por segundo na RTX 2060: não medido.** Vi em fotos, não em movimento.
-PARA SISTEMAS: (a) no sinal as pessoas param umas dentro das outras: em 12 momentos, 229 pares a menos de 40 cm, e mais 43 nas rodas. (b) `encostado` para a `z` 21,4, mas a fachada está de 0,6 m a dezenas de metros atrás. O clipe pede a parede a **30 cm** das costas. (c) `sentado`: o assento fica 46 cm atrás dos pés, com 0,46 m de altura.
-PARA OBRA: uma mureta ou banco de 0,46 m no vão, posta em `boxes`, e as pessoas passam a sentar nela sozinhas.
-PARA FISICA: rastejar no `LEIA.md`, "Rastejar de bruços". A mão no chão escorrega até 2,1 cm no homem e 4,7 na mulher.
-Quem leva o quê sai de semente, hora, dia, idade, sexo e uniforme. **As proporções são chute meu.**
-Próximos, se ninguém pedir outra coisa: arrancar sem arrastar o pé, e o policial que desce e aborda (Sistemas).
