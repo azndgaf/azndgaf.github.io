@@ -1,16 +1,17 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // De perto, cada pessoa tem o próprio esqueleto; de longe, a mesma caminhada vem assada em textura (js/gente.js), na mesma fase do passo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=60';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=62';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { glb } from './assets.js?v=60';
-import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=60';
-import { alcanca } from './motoristas.js?v=60';
+import { glb } from './assets.js?v=62';
+import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=62';
+import { alcanca } from './motoristas.js?v=62';
+import { idadeDe } from './gerador.js?v=62';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const DIR = 'assets/pessoas/', q = new THREE.Quaternion(), qCai = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), eixoX = new THREE.Vector3(1, 0, 0);
 const PERTO = 12, SAIDA = 14.5, TROCA = 25, LONGE = 300;   // até 12 m: avatar completo com esqueleto; daí a 25 m: versão leve com a caminhada assada (js/gente.js); até 300 m: a mais leve. Ninguém é foto parada
 const MAXPELE = 16;               // no máximo 16 avatares completos por quadro, os mais próximos que estão na frente da câmera; os outros usam a versão leve
-const CAMADA_PELE = 1;            // camada 1: a câmera do reflexo do chão não enxerga (lá entra a versão mais leve no lugar)
+const ABRE = .27, CAMADA_PELE = 1;            // camada 1: a câmera do reflexo do chão não enxerga (lá entra a versão mais leve no lugar)
 const CARREGADOS = 16;            // quantos avatares diferentes ficam na memória por vez (cada um ocupa cerca de 13 MB de textura)
 // peso de cada tipo no sorteio dos avatares da sessão (estimado; a mistura por dia e hora virá de um JSON)
 // Roupa que faça sentido (recado CH): o peso de cada avatar no sorteio vem do uso da roupa (campo uso de pessoas.json), da hora, do dia da semana e do tempo.
@@ -43,7 +44,9 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   const todos = (await (await fetch(DIR + 'pessoas.json')).json()).avatares, rnd = window.__STILL__ ? ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(12345) : Math.random;
   const ctx = { h: 13, dia: 3, chuva: 0, temp: 22, ...(contexto ? contexto() : {}) }, peso = (x) => pesoRoupa(x, ctx);       // hora, dia da semana, chuva e temperatura do momento em que as pessoas são sorteadas
   const sorteia = (lista, n) => { const fora = [], resto = lista.filter((x) => peso(x) > 0); while (fora.length < n && resto.length){ const tot = resto.reduce((a, x) => a + peso(x), 0); let r = rnd() * tot, k = 0; while (k < resto.length - 1 && (r -= peso(resto[k])) > 0) k++; fora.push(resto.splice(k, 1)[0]); } return fora; };
-  const escolhidos = [...sorteia(todos.filter((x) => x.sexo === 'f'), CARREGADOS / 2), ...sorteia(todos.filter((x) => x.sexo === 'm'), CARREGADOS / 2)];
+  const lote0 = +(new URLSearchParams(location.search).get('lote') ?? -1), escolhidos = [...sorteia(todos.filter((x) => x.sexo === 'f'), CARREGADOS / 2), ...sorteia(todos.filter((x) => x.sexo === 'm'), CARREGADOS / 2)];
+  // sempre há pelo menos uma pessoa mais velha de cada sexo (pela idade, nada mais): sem isso o tio do balcão e a dona do bairro quase não existiam
+  if (lote0 < 0) for (const [sx, de] of [['f', 0], ['m', CARREGADOS / 2]]){ if (escolhidos.slice(de, de + CARREGADOS / 2).some((x) => idadeDe(x.nome) !== 'adulto')) continue; const v = sorteia(todos.filter((x) => x.sexo === sx && idadeDe(x.nome) !== 'adulto' && x.uso !== 'tradicional'), 1)[0]; if (v) escolhidos[de + CARREGADOS / 2 - 1] = v; }
   const AVATARS = []; for (let i = 0; i < escolhidos.length / 2; i++){ AVATARS.push(escolhidos[i], escolhidos[i + escolhidos.length / 2]); }      // alterna mulher e homem
   // só para a ferramenta que gera os retratos (tools/retratos.mjs): ?lote=N carrega o N-ésimo grupo de 16 da lista inteira e monta os retratos na hora, do jeito antigo
   const par = new URLSearchParams(location.search), lote = par.has('lote') ? +par.get('lote') : -1; if (lote >= 0){ AVATARS.length = 0; AVATARS.push(...todos.slice(lote * CARREGADOS, (lote + 1) * CARREGADOS)); }
@@ -95,7 +98,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
         scene.add(rig); rig.updateMatrixWorld(true); return { rig, meshes, avatar: a }; };
       fabricaRig[a] = monta;
       const g = monta(), idle = clipBy[CLIPS[sex][PARADO]]; g.idle = true; g.clip = idle; g.mixer = new THREE.AnimationMixer(g.rig); g.mixer.clipAction(idle).play(); groups.push(g);       // modelo de cada avatar: compila os materiais e serve aos motoristas
-      soltos[a] = []; soltos[a].nova = () => { const s = monta(); s.mixer = new THREE.AnimationMixer(s.rig); s.acoes = CLIPS[sex].map((cn) => { const c = s.mixer.clipAction(clipBy[cn]); c.play(); c.setEffectiveWeight(0); return c; }); s.pernas = ['L', 'R'].map((L) => ['Thigh', 'Calf', 'Foot'].map((n) => s.rig.getObjectByName(`Bip01_${L}_${n}`))); s.rig.matrixWorldAutoUpdate = false; s.rig.visible = false; return s; };
+      soltos[a] = []; soltos[a].nova = () => { const s = monta(); s.mixer = new THREE.AnimationMixer(s.rig); s.acoes = CLIPS[sex].map((cn) => { const c = s.mixer.clipAction(clipBy[cn]); c.play(); c.setEffectiveWeight(0); return c; }); s.pernas = ['L', 'R'].map((L) => ['Thigh', 'Calf', 'Foot'].map((n) => s.rig.getObjectByName(`Bip01_${L}_${n}`))); s.queixo = s.rig.getObjectByName('Bip01_MJaw'); s.queixo0 = s.queixo && s.queixo.quaternion.clone(); s.braco = ['UpperArm', 'Forearm', 'Hand'].map((n) => s.rig.getObjectByName('Bip01_R_' + n)); s.cab = s.rig.getObjectByName('Bip01_Head'); s.rig.matrixWorldAutoUpdate = false; s.rig.visible = false; return s; };
       for (let k = 0; k < 2; k++) soltos[a].push(soltos[a].nova());
     }
     // texturas: decodificadas fora do laço do jogo e enviadas à placa uma por quadro; materiais: compilados sem bloquear (a placa avisa quando termina)
@@ -142,13 +145,20 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   // no avatar completo, a mesma trava com coxa e canela dobrando até o pé
   function travaRig(s, m, p){ const co = Math.cos(m.gira), sn = Math.sin(m.gira); ['L', 'R'].forEach((L, k) => { const o = s.pernas[k], g = m.gi[k]; if (Math.abs(m.pe[k * 2]) + Math.abs(m.pe[k * 2 + 1]) + Math.abs(g) < .003) return; o[2].getWorldPosition(pT); o[2].getWorldQuaternion(qF); const wx = pT.x - p.x, wz = pT.z - p.z, qx = co * wx - sn * wz, qz = sn * wx + co * wz, x = m.pe[k * 2] + g * qz, z = m.pe[k * 2 + 1] - g * qx;
     pT.x += co * x + sn * z; pT.z += -sn * x + co * z; alcanca(o[0], o[1], o[2], pT, pA.set(sn, .15, co)); o[1].getWorldQuaternion(qP); qF.premultiply(qG.setFromAxisAngle(up, g)); o[2].quaternion.copy(qP.invert().multiply(qF)); o[2].updateMatrixWorld(true); }); }
+  // boca que abre com o volume da voz e telefone na orelha direita (js/falas.js manda em p.boca e p.telefone)
+  const qB = new THREE.Quaternion(), eixoB = new THREE.Vector3(0, 0, 1), pO = new THREE.Vector3(), pM = new THREE.Vector3(), MC = new THREE.Matrix4(), eC = new THREE.Euler(), celular = new THREE.InstancedMesh(new THREE.BoxGeometry(.009, .148, .07), std({ color: 0x0b0c0e, roughness: .22, metalness: .3 }), 4); celular.count = 0; celular.frustumCulled = false; celular.layers.set(CAMADA_PELE); scene.add(celular); let nCel = 0;
+  function expressa(s, m, p, dt){
+    m.boca = (m.boca || 0) + ((p.boca || 0) - (m.boca || 0)) * Math.min(1, dt * 22); if (s.queixo && (m.boca > .004 || s.abriu)){ s.queixo.quaternion.copy(s.queixo0).multiply(qB.setFromAxisAngle(eixoB, ABRE * m.boca)); s.queixo.updateMatrixWorld(true); s.abriu = m.boca > .004; }
+    m.tel = Math.max(0, Math.min(1, (m.tel || 0) + (p.telefone ? dt : -dt) / .55)); if (m.tel <= 0 || !s.cab || p.cai > 0) return; const w = m.tel * m.tel * (3 - 2 * m.tel), sn = Math.sin(m.gira), co = Math.cos(m.gira);
+    s.cab.getWorldPosition(pO); const orelha = pO.clone().add(pM.set(-co * .085 + sn * .02, .075, sn * .085 + co * .02)); s.braco[2].getWorldPosition(pM); const mao = pM.clone().lerp(orelha.clone().add(pO.set(-co * .055 + sn * .045, -.075, sn * .055 + co * .045)), w);
+    alcanca(s.braco[0], s.braco[1], s.braco[2], mao, new THREE.Vector3(-co * .55 + sn * .35, -1, sn * .55 + co * .35)); if (w > .35 && nCel < 4){ MC.makeRotationFromEuler(eC.set(-.35, m.gira, .06, 'YXZ')).setPosition(orelha.x - co * .012, orelha.y - .035, orelha.z + sn * .012); celular.setMatrixAt(nCel++, MC); } }
   const poeEst = (m) => { est.a = m.k; est.fa = m.k === PARADO ? m.t : m.f; est.b = m.k0; est.fb = m.k0 === PARADO ? m.t : m.f; est.w = m.w; return est; };
   function solta(m){ if (!m.slot) return; const s = m.slot; s.rig.visible = false; soltos[s.avatar].push(s); m.slot = null; m.pele = 0; }
   return {
     get groups(){ return groups; }, stats, avatares: AVATARS, contexto: ctx, total: todos.length, leve, mov, avatarDe,
     // pronta: a gente já pode aparecer (cedo). temPele: os avatares completos chegaram. assado: as duas coisas (é o "pronto" que os testes esperam)
     get retratos(){ return !!leve; }, get temPele(){ return temPele; }, get assado(){ return !!leve && temPele; }, pele: chegaPele, assar: async () => {}, celulasVazias: () => 0, usar(renderer, camera){ usar({ renderer, camera }); },
-    sexo(i){ return AVATARS[avatarDe[i]].sexo; }, avatar(i){ return AVATARS[avatarDe[i]].nome; },
+    sexo(i){ return AVATARS[avatarDe[i]].sexo; }, ficha(i){ return AVATARS[avatarDe[i]]; }, comPele(i){ return !!mov[i].slot && mov[i].pele > .5; }, slotDe(i){ return mov[i].slot; }, avatar(i){ return AVATARS[avatarDe[i]].nome; },
     rigBoneco(i){ const a = avatarDe[i]; if (!temPele || !fabricaRig[a]) return null; const r = fabricaRig[a](), ossos = {}; r.rig.traverse((o) => { if (o.isBone) ossos[o.name] = o; }); return { rig: r.rig, meshes: r.meshes, ossos, face: rosto(peds[i]) }; },
     soltaRig(r){ scene.remove(r.rig); for (const m of r.meshes) if (m.skeleton) m.skeleton.dispose(); },
     vRapida(i){ return Math.max(leve.tabs[avatarDe[i]][RAPIDO].v, leve.tabs[avatarDe[i]][ANDA].v) * peds[i].sc; }, altura(i){ return 1.78 * peds[i].sc; },
@@ -162,7 +172,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
       cand.length = 0; quer.fill(0);
       if (temPele && cam && cy < 30){ for (let i = 0; i < n; i++){ const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, lim = mov[i].slot ? SAIDA : PERTO; if (d2 > lim * lim || p.boneco) continue; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) continue; cand.push([d2 * (mov[i].slot ? .72 : 1), i]); }
         cand.sort((a, b) => a[0] - b[0]); for (let k = 0; k < Math.min(MAXPELE, cand.length); k++) quer[cand[k][1]] = 1; }
-      leve.comeca(); const [L0, L1] = leve.niveis; let np = 0, naTela = 0;
+      nCel = 0; leve.comeca(); const [L0, L1] = leve.niveis; let np = 0, naTela = 0;
       for (let i = 0; i < n; i++){
         const p = peds[i], m = anda(p, i, dt, i % 2); if (p.boneco){ solta(m); continue; }
         const dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz), y = groundH(p.x, p.z), a = avatarDe[i]; if (d > LONGE && !m.slot) continue;
@@ -173,7 +183,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
           pesos[e.a] += 1 - w1; pesos[e.b] += w1; for (let k = 0; k < 3; k++){ s.acoes[k].setEffectiveWeight(pesos[k]); if (pesos[k] > 0) s.acoes[k].time = leve.instante(a, k, k === PARADO ? m.t : m.f); } s.mixer.update(0);
           if (p.cai > 0){ q.setFromAxisAngle(up, p.caiYaw || 0); q3.quaternion.copy(q.multiply(qCai.setFromAxisAngle(eixoX, p.cai * 1.5708))); q3.position.set(p.x, y + .14 * p.cai, p.z); }      // caído: deitado no rumo da pancada (queda simples)
           else { q3.quaternion.setFromAxisAngle(up, m.gira); q3.position.set(p.x, y, p.z); }
-          q3.scale.setScalar(p.sc); q3.visible = true; q3.updateMatrix(); q3.updateMatrixWorld(true); if (!(p.cai > 0)) travaRig(s, m, p); for (const o of s.meshes) if (o.instanceColor.array[0] !== m.pele){ o.instanceColor.array.fill(m.pele); o.instanceColor.needsUpdate = true; } }
+          q3.scale.setScalar(p.sc); q3.visible = true; q3.updateMatrix(); q3.updateMatrixWorld(true); if (!(p.cai > 0)) travaRig(s, m, p); expressa(s, m, p, dt); for (const o of s.meshes) if (o.instanceColor.array[0] !== m.pele){ o.instanceColor.array.fill(m.pele); o.instanceColor.needsUpdate = true; } }
         if (cam){ esf.center.set(p.x, y + 1, p.z); esf.radius = 3; const fora = !fr.intersectsSphere(esf); esf.radius = 1.6; if (fora) continue; }      // fora da câmera: a vida continua, o desenho não
         if (m.pele < 1){ const cai = p.cai || 0, cy2 = p.caiYaw || 0, some = d > LONGE - 12 ? Math.min(.98, (d - LONGE + 12) / 12) : m.pele; naTela++;
           const w = (d - TROCA + 2.5) / 5;      // entre os dois níveis leves, 5 m com os dois pontilhados
@@ -181,7 +191,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
           else { leve.poe(L0, p.x, y, p.z, m.gira, e, a, p.sc, w, cai, cy2, m.pe, m.gi); leve.poe(L1, p.x, y, p.z, m.gira, e, a, p.sc, -w, cai, cy2, m.pe, m.gi); } }
       }
       for (let i = n; i < peds.length; i++) if (mov[i].slot) solta(mov[i]);
-      leve.fecha();
+      leve.fecha(); celular.count = nCel; celular.instanceMatrix.needsUpdate = true;
       // quem está perto entra de novo no fim da lista, na versão mais leve, só para o reflexo do chão
       for (let i = 0; i < n; i++){ const p = peds[i], m = mov[i]; if (p.boneco) continue; const d = Math.hypot(p.x - cx, p.z - cz); if (d < TROCA + 2.5){ if (cam){ esf.center.set(p.x, 1, p.z); esf.radius = 3; const fora = !fr.intersectsSphere(esf); esf.radius = 1.6; if (fora) continue; } } if (d < TROCA + 2.5) leve.poe(L1, p.x, groundH(p.x, p.z), p.z, m.gira, poeEst(m), avatarDe[i], p.sc, 0, p.cai || 0, p.caiYaw || 0, m.pe, m.gi); }
       leve.termina(); stats.perto = np; stats.longe = naTela; stats.grupos = np; stats.ossos = np; stats.naTela = naTela;

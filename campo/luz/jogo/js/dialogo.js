@@ -1,9 +1,11 @@
 // O nosso personagem fala (recados CV, DU e DW): conversa em até três etapas com quem passa (tecla E) e pensamentos que só o jogador ouve.
 // Falas do jogador: data/falas_<personagem>.json, gravadas em assets/voz/<personagem>/. Respostas: data/respostas.json, gravadas em assets/voz/respostas/ (cada pessoa usa sempre a mesma voz).
 // A fala do jogador não tem posição no espaço (centro, um pouco mais de grave); a resposta vem 250 a 400 ms depois, presa a quem fala. Nada aqui usa nome real.
+import { VELHOS, MADUROS } from './gerador.js?v=62';
 const VOZ = 'assets/voz/', VINTE = 20 * 60000;
 // quem é mais velho entre os avatares (julgado pelas fichas): só eles usam as vozes de idoso, e só elas
-const VELHOS = new Set(['Business_Female_02', 'Male_Adult_03', 'Male_Adult_05', 'Gardener_Male_01']), MADUROS = new Set(['Business_Male_04', 'Business_Male_07', 'Male_Adult_14', 'Male_Adult_13', 'Male_Adult_07', 'Business_Female_03']);
+// jeito de falar (js/falas.js): que situação do jeito responde a cada chave de resposta
+const DO_JEITO = { cq: 'cumprimenta', cn: 'cumprimenta', cf: 'pressa', ch: 'chuva', ia: 'insulto1', ib: 'insulto2', ic: 'insulto3', dq: 'despede' };
 // assunto de cada fala de conversar do jogador: chave da resposta e quando cabe. s = situação (ver sit() no main.js)
 const manha = (s) => s.h >= 5 && s.h < 12, tarde = (s) => s.h >= 12 && s.h < 18, noite = (s) => s.h >= 18 || s.h < 5, tardeNoite = (s) => s.h >= 14 || s.h < 5, chove = (s) => s.chuva > .3, seco = (s) => s.chuva <= .3;
 const ASSUNTO = { c001: ['cq'], c002: ['cq'], c003: ['cq'], c004: ['cq', manha], c005: ['cq', tarde], c006: ['cq', noite], c009: ['cq'], c010: ['cq'],
@@ -23,7 +25,7 @@ const NUMERO = { C: 1, I: 2, A: 3, S: 4, D: 5 };      // cada atitude tem sempre
 const ROTULO = { C: ['Conversar', 'Continuar a conversa'], I: ['Insultar', 'Insultar de novo'], A: ['Acalmar'], S: ['Pedir desculpa'], D: ['Despedir-se'] };
 const lim = (v, a, b) => Math.max(a, Math.min(b, v)), um = (l) => l[Math.floor(Math.random() * l.length)], espera = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 
-export function fazDialogo({ life, som, sit, legenda, menu, base = '', personagem = 'jogador' }){
+export function fazDialogo({ life, som, sit, legenda, menu, base = '', personagem = 'jogador', jeito = null }){
   const est = { personagem, prontos: 0, falhas: [], faladas: 0, respostas: 0, pensamentos: 0, ultima: null, registro: [] };
   let nivel = 1, F = null, R = null, D = null, grupos = null; const arquivos = new Map();
   let ouvidas = {}; try { ouvidas = JSON.parse(localStorage.getItem('paulista-dialogo') || '{}') || {}; } catch (e) { ouvidas = {}; }
@@ -31,7 +33,7 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
   // sorteio sem repetição: primeiro o que nunca tocou; depois o mais antigo, se já passou de 20 minutos (forca = aceita repetir quando não há outra saída)
   const sorteia = (ids, forca) => { const n = ids.filter((i) => !ouvidas[i]); if (n.length) return um(n); const v = ids.filter((i) => forca || Date.now() - ouvidas[i] > VINTE).sort((a, b) => ouvidas[a] - ouvidas[b]); return v[0] || null; };
   const carrega = () => Promise.all([fetch(`${base}data/falas_${personagem}.json`).then((r) => r.json()), fetch(base + 'data/respostas.json').then((r) => r.json())]).then(([a, b]) => { F = {}; for (const f of a.falas) F[f.id] = f; nivel = a.voz.ganho || 1; R = b; grupos = { m: [], f: [] }; for (const g of R.grupos) for (const v of g.vozes) grupos[v.sexo].push({ id: g.id, g, idoso: v.idade === 'idoso' }); est.prontos = 1; }).catch((e) => est.falhas.push('textos: ' + e));
-  const pronto = carrega();
+  const pronto = carrega(); let TAB = {}; fetch(base + 'data/vozes_ganho.json').then((r) => r.json()).then((j) => { TAB = j; }).catch(() => {});      // um ganho por gravação (campo/som, diretor de som): todas chegam ao mesmo volume
 
   // ---------- som
   const baixa = (arq) => { const s = som(); if (!s.AC) return Promise.resolve(null); if (!arquivos.has(arq)) arquivos.set(arq, fetch(base + VOZ + arq).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => s.AC.decodeAudioData(b)).catch((e) => { est.falhas.push(arq + ' ' + e.message); arquivos.delete(arq); return null; })); return arquivos.get(arq); };
@@ -43,9 +45,9 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
     const s = som(), buf = s.ligado ? await Promise.race([baixa(arq), espera(2.5).then(() => null)]) : null; if (!buf) return { dur: segundos(texto), comVoz: false };
     const AC = s.AC, src = AC.createBufferSource(); src.buffer = buf;
     if (modo === 'eu' || modo === 'pensa'){ const g = AC.createGain(), f = AC.createBiquadFilter(); f.type = 'lowshelf'; f.frequency.value = 190; f.gain.value = 3; src.connect(f);
-      if (modo === 'eu'){ g.gain.value = .95 * nivel; f.connect(g).connect(s.geral); }
-      else { const a = AC.createBiquadFilter(), m = AC.createGain(); a.type = 'lowpass'; a.frequency.value = 4200; f.connect(a); g.gain.value = .72 * nivel; a.connect(g).connect(s.geral); m.gain.value = .15 * nivel; a.connect(m).connect(salinha(AC)).connect(s.geral); } }
-    else { const pan = AC.createPanner(); pan.panningModel = 'equalpower'; pan.distanceModel = 'inverse'; pan.refDistance = 2.4; pan.rolloffFactor = 1.4; pan.maxDistance = 60; const pos = () => { if (pan.positionX){ pan.positionX.value = modo.x; pan.positionY.value = 1.6; pan.positionZ.value = modo.z; } else pan.setPosition(modo.x, 1.6, modo.z); }; pos(); const g = AC.createGain(); g.gain.value = 1.15 * ganho; src.connect(g).connect(pan).connect(s.rua); const t = setInterval(pos, 60); src.onended = () => clearInterval(t); }
+      if (modo === 'eu'){ g.gain.value = .95 * (TAB[arq] || nivel); f.connect(g).connect(s.lim || s.geral); }
+      else { const a = AC.createBiquadFilter(), m = AC.createGain(); a.type = 'lowpass'; a.frequency.value = 4200; f.connect(a); g.gain.value = .72 * (TAB[arq] || nivel); a.connect(g).connect(s.lim || s.geral); m.gain.value = .15 * (TAB[arq] || nivel); a.connect(m).connect(salinha(AC)).connect(s.geral); } }
+    else { const pan = AC.createPanner(); pan.panningModel = 'equalpower'; pan.distanceModel = 'inverse'; pan.refDistance = 2.4; pan.rolloffFactor = 1.4; pan.maxDistance = 60; const pos = () => { if (pan.positionX){ pan.positionX.value = modo.x; pan.positionY.value = 1.6; pan.positionZ.value = modo.z; } else pan.setPosition(modo.x, 1.6, modo.z); }; pos(); const g = AC.createGain(); g.gain.value = 1.15 * (TAB[arq] || ganho); src.connect(g).connect(pan).connect(s.voz || s.rua); if (s.boca) s.boca(g, modo, buf.duration); const t = setInterval(pos, 60); src.onended = () => clearInterval(t); }
     src.start(); return { dur: buf.duration, comVoz: true };
   }
 
@@ -53,8 +55,8 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
   function pessoa(i){
     const p = life.peds[i]; if (p.dlg) return p.dlg; const sx = life.people && life.people.assado !== undefined ? life.people.sexo(i) : 'm', av = life.people && life.people.avatar ? life.people.avatar(i) : '', f = p.ficha || {}, s = sit(i);
     let L = grupos[sx].filter((g) => VELHOS.has(av) ? g.idoso : MADUROS.has(av) ? (g.idoso && g.id !== 'g05') || !g.idoso : !g.idoso); if (p.vendedor){ const v = L.filter((g) => g.g.falas.va); L = v.length ? v : grupos[sx].filter((g) => g.g.falas.va); }
-    const g = L[(i * 7 + 3) % L.length], humor = lim(Math.round(((f.sociavel ?? .5) - .42) * 3.4 - ((f.pressa ?? 0) > .75 ? .8 : 0) - (s.chuva > .5 ? .4 : 0) + (p.vendedor ? 1 : 0)), -1, 2);
-    return p.dlg = { sx, g, usadas: new Set(), humor, insultos: 0, amiga: false, brava: false, idoso: g.idoso, calmo: f.sociavel ?? .5, medo: f.medroso ?? .5 };
+    const nj = jeito && !p.vendedor ? jeito.dele(i) : null, gj = nj && jeito.dados && jeito.dados.jeitos[nj.jeito].grupo[sx], g = (gj && grupos[sx].find((x) => x.id === gj)) || L[(i * 7 + 3) % L.length], humor = lim(Math.round(((f.sociavel ?? .5) - .42) * 3.4 - ((f.pressa ?? 0) > .75 ? .8 : 0) - (s.chuva > .5 ? .4 : 0) + (p.vendedor ? 1 : 0)), -1, 2);
+    return p.dlg = { sx, g, jeito: nj && nj.jeito, usadas: new Set(), humor, insultos: 0, amiga: false, brava: false, idoso: g.idoso, calmo: f.sociavel ?? .5, medo: f.medroso ?? .5 };
   }
   const textoDe = (q, k) => (q.sx === 'f' && q.g.g.fem[k]) || q.g.g.falas[k], arqDe = (q, k) => `respostas/${q.g.id}_${q.sx}_${k}.opus`, rotuloDe = (p, q) => p.vendedor ? 'Ambulante' : (q.sx === 'f' ? 'Mulher' : 'Homem');
   const chave = (q, nomes, forca) => { const l = nomes.filter((k) => q.g.g.falas[k] && !q.usadas.has(k)); if (!l.length) return null; const s = sorteia(l.map((k) => q.g.id + q.sx + '_' + k), forca !== false); return s && s.split('_')[1]; };
@@ -63,7 +65,9 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
   const resp = (q, ...listas) => { for (const l of listas){ const k = chave(q, l); if (k) return k; } const id = (k) => q.g.id + q.sx + '_' + k; return listas.flat().filter((k) => q.g.g.falas[k]).sort((a, b) => (ouvidas[id(a)] || 0) - (ouvidas[id(b)] || 0))[0] || null; };
 
   // escolhe a fala do jogador e a resposta para um ato, sem tocar nada (assim dá para baixar antes)
-  function prepara(ato){
+  // a pessoa responde do jeito dela quando há fala do jeito que ainda não se ouviu; se não há, vale a resposta de sempre, na mesma voz
+  function prepara(ato){ const x = prepara0(ato); if (x && x.k && jeito && !(x.k.startsWith('ic') && x.foge)){ const s = DO_JEITO[x.k.replace(/\d+$/, '')], n = D.passos.length; if (s && !(s === 'cumprimenta' && n)) x.j = jeito.resposta(D.i, s); } return x; }
+  function prepara0(ato){
     const p = life.peds[D.i], q = D.q, s = sit(D.i), n = D.passos.length, minhas = (pre, ok) => sorteia(Object.keys(F).filter((id) => id[0] === pre && !D.minhas.has(id) && (!ok || ok(id))), true);
     s.vendedor = !!p.vendedor; s.brigou = q.insultos > 0; s.dica = !!D.dica;
     if (ato === 'C'){
@@ -83,16 +87,16 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
     return { ato, eu: minhas('d', (id) => { const c = TCHAU[id]; return id in TCHAU && (!c || c(s)); }), k: q.humor >= 0 ? resp(q, ['dq1', 'dq2']) : resp(q, ['df']), humor: 0, fim: true };
   }
   const ops = () => { const c = D.passos.join(''); if (D.passos.length >= 3) return []; const l = OPCOES[c] || []; return life.peds[D.i].crianca ? l.filter((a) => a === 'C' && !c) : l; };
-  function abreOpcoes(seg){ const l = ops(); if (!l.length) return acaba(); D.plano = {}; for (const a of l){ const x = D.plano[a] = prepara(a); if (som().ligado){ if (x.eu) baixa(`${personagem}/${x.eu}.opus`); if (x.k) baixa(arqDe(D.q, x.k)); } } D.fase = 'escolha'; D.t = seg; D.ops = l; menu(l.map((a) => [NUMERO[a], ROTULO[a][Math.min(D.passos.filter((b) => b === a).length, ROTULO[a].length - 1)]]), escolhe); }
+  function abreOpcoes(seg){ const l = ops(); if (!l.length) return acaba(); D.plano = {}; for (const a of l){ const x = D.plano[a] = prepara(a); if (som().ligado){ if (x.eu) baixa(`${personagem}/${x.eu}.opus`); if (x.j) baixa(x.j.arq); else if (x.k) baixa(arqDe(D.q, x.k)); } } D.fase = 'escolha'; D.t = seg; D.ops = l; menu(l.map((a) => [NUMERO[a], ROTULO[a][Math.min(D.passos.filter((b) => b === a).length, ROTULO[a].length - 1)]]), escolhe); }
   function abre(i){ if (!F || D) return false; const p = life.peds[i]; const q = pessoa(i); life.abordar(i, 'conversar'); D = { i, p, q, passos: [], minhas: new Set(), assunto: '', fase: '', t: 0, vez: Math.random() }; abreOpcoes(8); return true; }
   function acaba(foge){ if (!D) return; const d = D; D = null; menu(null); d.p.dlgT = 0; life.solta(d.i, d.q.insultos > 0 && d.q.humor < 0, foge); }
   async function escolhe(n){
     if (!D || D.fase !== 'escolha' || !D.ops.some((a) => NUMERO[a] === n)) return null; const d = D, ato = d.ops.find((a) => NUMERO[a] === n), x = d.plano[ato], p = d.p, q = d.q; d.fase = 'falando'; d.ato = ato; menu(null); life.segura(d.i, 12);
-    const reg = { i: d.i, ato, eu: F[x.eu] ? F[x.eu].texto : '', ela: x.k ? textoDe(q, x.k) : '', voz: x.k ? arqDe(q, x.k) : '', humorAntes: q.humor }; est.registro.push(reg); if (est.registro.length > 60) est.registro.shift(); est.ultima = reg;
+    const reg = { i: d.i, ato, eu: F[x.eu] ? F[x.eu].texto : '', ela: x.j ? x.j.texto : x.k ? textoDe(q, x.k) : '', voz: x.j ? x.j.arq : x.k ? arqDe(q, x.k) : '', jeito: x.j ? q.jeito : '', humorAntes: q.humor }; est.registro.push(reg); if (est.registro.length > 60) est.registro.shift(); est.ultima = reg;
     if (x.eu){ d.minhas.add(x.eu); guarda(x.eu); const a = await fala(`${personagem}/${x.eu}.opus`, F[x.eu].texto, 'eu'); reg.euComVoz = a.comVoz; est.faladas++; legenda('Você', F[x.eu].texto, a.dur); await espera(a.dur); }
     if (D !== d) return reg;
     if (ato === 'I') q.insultos++; q.humor = lim(q.humor + x.humor, -2, 2); if (x.assunto){ d.assunto = x.k === 'cn' ? 'cn' : x.assunto; if (['cl', 'cd', 'cr', 'vp'].includes(x.assunto)) d.dica = true; } if (x.aceitou) q.brava = false; else if (q.insultos >= 2) q.brava = true; if (ato === 'D' && q.humor > 0) q.amiga = true; reg.humor = q.humor; d.passos.push(ato);
-    if (x.k){ await espera(.25 + Math.random() * .15); if (D !== d) return reg; q.usadas.add(x.k); guarda(q.g.id + q.sx + '_' + x.k); const b = await fala(arqDe(q, x.k), reg.ela, p, (q.g.g.ganho || {})[q.sx] || 1); reg.elaComVoz = b.comVoz; est.respostas++; legenda(rotuloDe(p, q), reg.ela, b.dur); await espera(b.dur + .1); }
+    if (x.k){ await espera(.25 + Math.random() * .15); if (D !== d) return reg; if (x.j) x.j.usa(); else { q.usadas.add(x.k); guarda(q.g.id + q.sx + '_' + x.k); } const b = await fala(reg.voz, reg.ela, p, x.j ? x.j.ganho : (q.g.g.ganho || {})[q.sx] || 1); reg.elaComVoz = b.comVoz; est.respostas++; legenda(rotuloDe(p, q), reg.ela, b.dur); await espera(b.dur + .1); }
     if (D !== d) return reg; if (x.fim || d.passos.length >= 3) acaba(x.foge); else abreOpcoes(4); return reg;
   }
 

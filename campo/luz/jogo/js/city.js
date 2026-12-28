@@ -1,10 +1,10 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=60';
-import { OSM } from './osm.js?v=60';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=60';
-import { FUNDOS_LESTE } from './osm_leste.js?v=60';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=62';
+import { OSM } from './osm.js?v=62';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=62';
+import { FUNDOS_LESTE } from './osm_leste.js?v=62';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=60';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=62';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -1081,18 +1081,21 @@ export function buildCity(scene, camera){
         vec3 o = instanceMatrix[3].xyz; float vS = fract(o.x*.37+o.z*.71);
         float sw = sin(uTime*1.1 + o.x*.21 + o.z*.17) + .5*sin(uTime*2.7 + p.x*.8 + o.x);
         p.xz += (vec2(.9,.5)*sw*.0009 + uWind*(.00022+.00012*sw))*p.y*p.y; p += normal*sin(uTime*3.1 + p.x*2. + p.z*2.3 + o.x)*.04;
-        vec4 w = modelMatrix*instanceMatrix*vec4(p,1.); vec3 N = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
+        vec4 w = modelMatrix*instanceMatrix*vec4(p,1.);
+        #ifndef SO_FUNDO
+        vec3 N = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
         float sn_ = dot(N,uSunDir);
         float shF = uDay > .01 ? sunShadow(w.xyz + uSunDir*.9, N) : 1.; vec3 light = ambiente(w.xyz, normalize(N + vec3(0.,.6,0.)))*1.25 + uSunCol*shF*(max(sn_,0.)*.62 + max(-sn_,0.)*.3) + lampLight(w.xyz, N)*.22 + lampGlow(w.xyz)*.05 + parkLight(w.xyz)*.35 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
         vL = light*(.75+.6*vS)*mix(2.2,.62,uDay); vF = fogAmt(length(cameraPosition - w.xyz));
+        #endif
         gl_Position = projectionMatrix*viewMatrix*w; }`;
     const leafMat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: leafU, vertexShader: leafVert, depthFunc: THREE.EqualDepth, depthWrite: false,
       fragmentShader: `uniform sampler2D uLeaf; uniform vec3 uFogColor; uniform float uDay; varying vec2 vUv; varying vec3 vL; varying float vF;
         void main(){ vec4 t = texture2D(uLeaf, vUv); if(t.a < .4) discard;
           vec3 c = mix(t.rgb, vec3(dot(t.rgb,vec3(.3,.5,.2)))*vec3(.8,1.,.6), .45*uDay)*vL;
           gl_FragColor = vec4(mix(c, uFogColor, vF), 1.); }` });
-    const leafDepth = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: leafU, vertexShader: leafVert, colorWrite: false,
-      fragmentShader: `uniform sampler2D uLeaf; varying vec2 vUv; varying vec3 vL; varying float vF; void main(){ if(texture2D(uLeaf, vUv).a < .4) discard; gl_FragColor = vec4(0.); }` });
+    const leafDepth = new THREE.ShaderMaterial({ side: THREE.DoubleSide, defines: { SO_FUNDO: 1 }, uniforms: leafU, vertexShader: leafVert, colorWrite: false,
+      fragmentShader: `uniform sampler2D uLeaf; varying vec2 vUv; void main(){ if(texture2D(uLeaf, vUv).a < .4) discard; gl_FragColor = vec4(0.); }` });
     const N = T.length, mk = (g, mat, ro, part) => { const m = new THREE.InstancedMesh(g, mat, N); m.frustumCulled = false; m.renderOrder = ro; m.userData.part = part; scene.add(m); return m; };
     const nearC = mk(leafG, leafMat, -3, 'folhas'), nearD = mk(leafG, leafDepth, -4, 'folhas'), farC = mk(leafFar, leafMat, -3, 'folhas'), farD = mk(leafFar, leafDepth, -4, 'folhas');
     nearD.instanceMatrix = nearC.instanceMatrix; farD.instanceMatrix = farC.instanceMatrix;
@@ -1112,7 +1115,7 @@ export function buildCity(scene, camera){
             c = vC*mix(vec3(.2), t*3.4*mix(.75, 1.1, smoothstep(0., 2.5, vP.y)), uTex);     // pé do tronco mais escuro, como na rua
           #endif
           gl_FragColor = vec4(mix(c, uFogColor, vF), 1.); }` });
-    const core = mk(coreG, woodMat(.03, .062, .024), -2, 'troncos'), trunk = mk(trunkG, woodMat(.26, .24, .21, tex('tex/casca/cor.jpg', true)), -2, 'troncos');
+    const core = mk(coreG, woodMat(.03, .062, .024), -5, 'troncos'), trunk = mk(trunkG, woodMat(.26, .24, .21, tex('tex/casca/cor.jpg', true)), -2, 'troncos');
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), TM = [];
     T.forEach(([x, z, s], i) => {
       const sy = s * (.9 + R() * .3);
