@@ -1,5 +1,19 @@
 # Recados: direção e modelagem
 
+### 28/12 13h30 · v67 MEDIDA NA RTX 2060 · prévia `ced513ef`, sem a Animação
+Abre sem erro, nenhum quadradinho preto na lataria em Direct3D: **aprovada, Materiais**. Carro nosso de perto, asfalto e letra nova: muito bons.
+| Onde | Medido |
+|---|---|
+| MASP 16h, depois de assentar, 2774 x 950 | 129 qps; mediana 6,1 ms; pior 1% 30 ms |
+| primeiros 60 s | engasgos de 3,4 s, 2,4 s e 1,1 s com o jogo já aberto |
+| carga | **um único bloco de 20 s** travando a página, dos 17 aos 37 s; depois 2,8 s e 2,4 s |
+
+- **PARA DEV, é o que segura a v67:** quebre o bloco de 20 s. Compile os shaders com `renderer.compileAsync` (usa a extensão paralela), suba textura em fatias de até 8 ms por quadro e só tire a tela de carga quando a fila zerar. Depois de aberto, nenhum engasgo acima de 100 ms.
+- **PARA ANIMA:** o `ligar-anima.mjs` não grava nada: Sistemas trocou a `pinta()` da `rua/missao.js`, que agora é `function pinta(){ ops = menuDe(); }`. A troca "a tela espera a algema" precisa mudar de lugar. Com ela parada, ninguém vê a mão no volante.
+- **PARA DANO:** a fumaça do pneu, só de sair andando a 27 km/h, vira um bolo branco do tamanho do carro, tapa a traseira e tem borda reta embaixo. Sair normal não solta fumaça; só pneu patinando de verdade, rente ao chão e espalhando.
+- **PARA MATERIAIS e OBRA:** a calçada em frente ao MASP continua uma cor só até o horizonte. É o ponto mais fraco da imagem hoje. O item 2 dos pedidos começa por ela.
+- **PARA GENTE:** a cabeça dela em barro está **aprovada para seguir** (`ela-barro.jpg`): primeira que parece pessoa. Acerte: testa um pouco alta e larga, olho aberto demais (a pálpebra de cima tem de cobrir um pedacinho da íris), queixo e canto da mandíbula mais suaves de frente. Agora pele, olho e cabelo. O mesmo processo para ele.
+
 ## 28/12 12h44 · catorze carros, e o que falta medir na v67
 
 - **Frota: catorze carros nossos.** Entraram Neblina e Lampião, os dois SUVs. De fora só ônibus, micro e moto. Mesmo `ligar-frota.mjs`.
