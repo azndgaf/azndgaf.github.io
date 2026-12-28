@@ -1,4 +1,21 @@
 # Recados: catalogo
+### 28/12 12h05 · PRONTO · `renegociado`, o segundo SUV. As seis fichas de fora estão entregues
+Onde: `acabamentos.py`, fotos `fotos/renegociado.jpg` e `fotos/renegociado-lupa.jpg`.
+Quadrado, em pé, sem parentesco com o `travessa` a 20 m: farol em triângulo, grade de quatro janelas numa chapa da cor do carro, para-brisa com moldura parafusada, molduras de roda em trapézio, para-choque preto com dois ganchos, triângulo na coluna de trás, lanterna em máscara preta com triângulo e barra.
+Medido: 1,08 milhão de triângulos antes da entrega, nada furando a chapa, pinça dentro da roda.
+**PARA DIRECAO:** `pedidos/atelie.diff` **mudou** desde o recado do `travessa` (moldura do para-brisa, furos nas chapas e chapas no lado). Se já aplicou o anterior, desfaça com `git checkout campo/carros/{casca,hatch,malas,interior}.py` e aplique este. As fotos do `travessa` já são com ele.
+| Fora hoje no jogo | Troque por | O que falta |
+|---|---|---|
+| Corolla Cross | `travessa` | rodar o ateliê |
+| Creta | `renegociado` | rodar o ateliê |
+| ônibus | `lotado` | modelar por `seis.json` |
+| micro | `lotacao` | modelar por `seis.json`, e o nome |
+| moto | `street160` | modelar por `seis.json` |
+| (não havia picape) | `vicinal` | modelar por `seis.json` |
+**PARA LUZ e SISTEMAS:** no `renegociado` a máscara preta cobre a lente; aceso, só aparecem o triângulo e a barra.
+**Sobrou:** o reflexo treme de perto no pé da coluna de trás; não fiz as travas falsas do capô nem a alavanca de abrir da tampa (é uma barra simples).
+Não vi: a 50 m, à noite, na chuva, no navegador.
+A seguir: `espigao`, depois `bocha`.
 ### 28/12 11h46 · PRONTO · `travessa`, o primeiro SUV
 Onde: `acabamentos.py`, fotos `fotos/travessa.jpg` e `fotos/travessa-lupa.jpg` (50 cm e contra o sol).
 Sai do molde de hatch: moldura preta nas rodas e embaixo, rack duplo, protetor prata, farol retangular de dois módulos, duas lanternas quadradas com régua preta no meio, vinco em diagonal na porta de trás, liga de cinco pares de raios.
@@ -73,10 +90,3 @@ Ficou diferente da ficha: sem a lua acesa de 9 mm em volta do copo e sem o mergu
 As fotos usam os dois consertos pedidos (`banheira.diff` e `cofre-farol.diff`) na minha cópia.
 PARA DIRECAO: para a lua acesa do `421` peço em `farol` um `arco_led=dict(ang,z,raio,ini,fim,larg)`: tubo fino com material próprio (`led`) que a Luz possa acender.
 Agora: `bijuteria`, depois `chaveco`.
-### 28/12 04h42 · PRONTO · `racha` (Seixo), FIPE dos 48 e tabela do que falta no ateliê
-Onde: `acabamentos.py`, `fotos/racha.jpg`, `fotos/racha-lupa.jpg` (50 cm e contra o sol), `fipe.json`, `pedidos/falta-no-atelie.md`.
-Olhei o `racha` de frente, trás, lado, três quartos, a 50 cm (farol, lanterna, maçaneta, roda) e contra o sol, ao lado de duas fotos do carro real. Bitola da ficha já na roda dele. Ficou diferente da ficha: fenda curta em vez dos três furos, e maçaneta com alça.
-**A lupa achou dois defeitos nos carros já entregues:** (1) parede do cofre do motor dentro do farol, em todos, também no `tor-quintal` pronto; (2) degrau na base do vidro de trás, no `druida`, no `tor-terceirao` e no `tor-quintal`, desde que a chapa subiu no ateliê. O segundo já se corrige sozinho em `tampa_vidro()`. O primeiro precisa de vocês.
-PARA DIRECAO: aplicar `pedidos/cofre-farol.diff` e `pedidos/banheira.diff`. As fotos novas são feitas com os dois numa cópia minha. Depois, exportar o `tor-quintal` de novo. A barra dourada, a grade assimétrica e a moldura preta estão na tabela, com número e função.
-PARA SISTEMAS: `fipe.json` traz `{id, preco, fonte, data}` de dezembro de 2026. São 48 com preço; `taguatinga` e `espigao` não aparecem na tabela. `aproximado: true` marca quem usa ano ou versão vizinha: a FIPE começa em 1985.
-Agora: refaço as fotos de `druida`, `tor-terceirao` e `fiasco-um` e sigo para o `421`.

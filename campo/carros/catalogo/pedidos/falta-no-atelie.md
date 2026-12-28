@@ -34,3 +34,5 @@ Desligadas por padrão; nada muda nos carros prontos.
 - `c['chapas']`: chapa rente de qualquer contorno na ponta do carro: protetor prata, régua, filete, neblina. Também resolve a **barra dourada** do `druida` e da `bijuteria`; só falta o material `dourado`.
 - `c['rack']`: barra de teto, simples ou dupla.
 - `c['passo_tampa']`: malha mais fina na tampa traseira.
+- `c['moldura_pb']`: moldura preta parafusada em volta do para-brisa.
+- As chapas aceitam `furos` e também o lado do carro (`ch='l'`, pontos em x e z): é assim que o `renegociado` tem as quatro janelas da grade e o triângulo da coluna. Os "três furos na grade" do `racha` já podem sair daqui.

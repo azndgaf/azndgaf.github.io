@@ -436,4 +436,42 @@ def travessa(_,q,g):
     k=T([(.40,.690)])[0][0]; c['letras']=[('NEBLINA','t',k,.680,.024),('DK TURBO','t',-k,.680,.018)]
     return c
 
-ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco,'grisalho':grisalho,'cidadao':cidadao,'48x':_48x,'travessa':travessa}
+def renegociado(_,q,g):
+    from shapely.geometry import Polygon
+    c=refaz(q); T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']; ed=c['ed']; k_=.0139
+    # caixa: cantos curtos, lados em pé, capô plano com os cantos rebaixados 20 mm
+    c['raios']=dict(c['raios'],quina_f=.170,quina_t=.120,ombro=.070,teto=.085,coluna_c=.060,coluna_a=.080); c['queda']=(.170,.060); c['teto_lado']=.590
+    c['curvas']['cabine']=[(x,y+.028*min(1,max(0,(-.9-x)/.8))) for x,y in c['curvas']['cabine']]
+    c['curvas']['capo']=[p for p in c['curvas']['capo'] if p[0]<1.50]+[(1.70,1.082),(1.88,1.062),(2.00,1.034),(2.08,.985),(2.14,.910),(2.20,.800)]
+    c['vincos_capo']=[dict(linha=[(.95,.560),(1.5,.520),(2.05,.470)],ini=.95,fim=2.10,some=.14,forca=.42,raio=.010,lado=1,alcance=.110)]
+    c['dlo'].update(fim=-1.080,ponta=[(-1.150,1.450),(-1.190,1.230)],quebras=[(.47,.445,0)])
+    tampa_vidro(c,[(.592,1.080),(.592,.860),(.594,.780),(.580,.660)],1.160)
+    c['tampa_base']=T([(.580,.660),(.540,.626),(.28,.612),(0,.610)])
+    c['calhas']=[]; c['passo_tampa']=.013; c['passo_lat']=.015; c['vincos']=[dict(linha=[(1.9,.975),(.8,.980),(-.6,.980),(-1.9,.980)],ini=-1.86,fim=1.70,some=.35,forca=.26,raio=.005,alcance=.10)]; c['vincos']+=trilho(c['vincos'][0])+cinta(c,-1.80,.90)
+    c['friso']=[]; c['conchas']=[(c['colb']+.080,.895,.088,.034,.015),(et+.360,.900,.088,.034,.015)]; c['mac_mat']='plastico'
+    c['abas']=dict(larg=.050,soleira=.400,sai=.010,forma='trapezio'); c['rack']=dict(x0=-1.48,x1=.30,y0=.585,y1=.590,alt=.045,mat='plastico'); c['moldura_pb']=.040
+    # farol: triângulo arredondado, ponta para baixo, um copo só
+    P=F([(.462,.966),(.752,.966),(.607,.752)]); c['farol_pts']=contorno(Polygon([(a*k_,z) for a,z in P]).buffer(-.036).buffer(.036))
+    m=F([(.607,.895)])[0][0]; c['farol']=dict(lente='lente',fundo='farol_fundo',prof=.115,enc=.94,copos=[(m,.898,.058,.060,'baixo')])
+    c['capo_frente']=[(0,.9695),(10,.9695),(20,.9695),(30,.9695),(m,.9700)]; c['capo_lado']=[p for p in c['capo_lado'] if p[0]<1.75]+[(1.85,.660),(1.985,.602)]
+    s=lat(c,'f',1.735,.750); c['pc_topo']=denso_f([(0,.742),(20,.742),(P[2][0]-7,.742),(P[2][0],.7415),(P[2][0]+7,.742),(s,.750)]); c['pc_emenda']=[(1.735,.750),(1.700,.680),(1.655,.580),(1.625,.500)]
+    # chapa parafusada na cor do carro com quatro janelas
+    f=c['frente_']; ga=F([(.398,.86)])[0][0]; f.update(g_folga=.003,g_cima=[(0,.930),(ga*.6,.930),(ga,.930)],g_baixo=[(0,.800),(ga*.6,.800),(ga,.800)],ga=ga-.5,barras=[],b_inc=0,emb=(.865,.036),filetes=2,saia=.560)
+    b=lambda y0,y1,z0,z1,d=0:F([(y0+d,z0),(y1-d,z0),(y1,z1),(y0,z1)]); ha=F([(.415,.86)])[0][0]
+    f['bocas']=[F([(0,.430),(.26,.430),(.350,.424),(.320,.318),(0,.312)]),F([(.585,.385),(.685,.385),(.685,.485),(.585,.485)])]; c['placa_f']=.655; c['placa_f_dx']=.012
+    c['chapas']=[dict(ch='f',pts=[(0,.788),(ha,.788),(ha,.942),(0,.942)],sai=.004,aba=.022,mat='pintura',peca='grade',canto=.010,canto_furo=.010,centro=True,furos=[b(.052,.212,.815,.915,.012),b(.236,.390,.815,.915,.012)])]
+    c['chapas']+=[dict(ch='f',pts=b(.405,.475,.465,.535),sai=.022,mat='aro',canto=.012,furos=[b(.422,.458,.482,.518)],canto_furo=.008)]
+    # lanterna quadrada: máscara preta com o triângulo e a barra vazados
+    e=lat(c,'t',-1.965,.96); a0=T([(.622,.96)])[0][0]; w=e-a0; c['lant_pts']=[[(a0,.852),(e,.852)],[(e,.852),(e,1.076)],[(e,1.076),(a0,1.076)],[(a0,1.076),(a0,.852)]]
+    A=lambda u:a0+w*u; c['lanterna']=dict(lente='lanterna',fundo='refletor',prof=.050,enc=.95,copos=[(A(.5),1.000,.034,.034,'freio')])
+    c['chapas']+=[dict(ch='t',pts=[(A(.008),.8535),(A(.992),.8535),(A(.992),1.0745),(A(.008),1.0745)],sai=.003,mat='preto_liso',peca='lanterna',canto=.003,canto_furo=.006,furos=[[(A(.14),1.048),(A(.86),1.048),(A(.5),.918)],[(A(.16),.878),(A(.84),.878),(A(.84),.898),(A(.16),.898)]])]
+    n=lambda y,z=.9:T([(y,z)])[0][0]; c['chapas']+=[dict(ch='t',pts=[(0,.888),(n(.080),.888),(n(.080),.922),(0,.922)],sai=.016,mat='plastico',peca='tampa',canto=.008,centro=True)]
+    c['chapas']+=[dict(ch='l',pts=[(-1.300,1.440),(-1.500,1.440),(-1.400,1.262)],sai=.0015,mat='preto_liso',canto=.020)]
+    s=lat(c,'t',-1.735,.750); c['pt_topo']=denso(c,[(0,.602),(18,.604),(30,.622),(36,.664),(40,.722),(46,.744),(s,.750)]); c['pt_emenda']=[(-1.735,.750),(-1.700,.680),(-1.655,.580)]; c['saia_t']=.560
+    c['placa_t']=.785; c['placa_t_dx']=.010; c['emb_t']=(1.020,.036)
+    c['extra'].update(tanque=(-1.600,.880,.075),pisca=None,antena=-1.45,escape=(.47,.235),refletor_t=(T([(.68,.47)])[0][0],.470,4.,.012),brake3=None)
+    c['roda']=dict(tipo='liga',raios=5,aro=.2032,larg=.215,face=.090,janelas=((.42,1.58,.30,.84),),paraf=5)
+    k=T([(.43,.690)])[0][0]; c['letras']=[('LAMPIAO','t',k,.690,.030),('PICADA 1.8','t',-k,.690,.020)]
+    return c
+
+ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria,'chaveco':chaveco,'grisalho':grisalho,'cidadao':cidadao,'48x':_48x,'travessa':travessa,'renegociado':renegociado}
