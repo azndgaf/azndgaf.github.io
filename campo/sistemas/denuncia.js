@@ -99,7 +99,7 @@ export function criaDenuncia({ semente = 3, cameras = [], raio = 90 } = {}){
   function decide(w, amb){ const p = w.p, cor = p.coragem ?? .5, medo = p.medo ?? .5, cur = p.curioso ?? .5; if (p.crianca) return ['foge', 1]; const vitima = p.id === w.crime.vitima, arma = w.crime.arma || w.crimeTipo === 'tiro';
     // policial que ELA mesma esteja vendo, e perto
     let pol = null; for (const q of amb.pessoas || []) if (q.policial && dist2(q.x, q.z, p.x, p.z) < 45 * 45 && ang(p, q.x, q.z) < 1.7 && !cega(amb, p.x, p.z, q.x, q.z)){ pol = q; break; }
-    const outros = lim(1.15 - .06 * w.grupo, .45, 1.1);                                       // muita gente olhando: cada um acha que o outro liga
+    const outros = lim(1.15 - .06 * w.grupo, .45, 1.1) * (w.crime.nLigando > 2 ? .12 : 1);                                       // muita gente olhando: cada um acha que o outro liga; e quem vê três já ao telefone guarda o seu
     const op = [['ignora', w.so_ouviu ? 1.3 : lim(.9 - w.grav, .03, .8) * (vitima ? .1 : 1)], ['liga', (w.grav * 1.5 + (vitima ? 1.4 : 0)) * (.3 + cor) * outros * (w.so_ouviu ? .35 : 1) * (p.celular === false ? 0 : 1)], ['filma', w.so_ouviu || vitima ? 0 : cur * .75 * (arma && w.d < 15 ? .15 : 1) * (w.clar > .2 ? 1 : .3) * (p.celular === false ? 0 : 1)], ['grita', w.grav * (.25 + (1 - medo) * .4) * (w.d < 20 ? 1 : .2) + (vitima ? .3 : 0)], ['foge', (arma ? 1.3 : .35) * medo * (w.d < 30 ? 1.2 : .5)], ['corre_policial', pol ? w.grav * 2.2 * (.4 + cor) : 0]];
     const a = r.peso(op); w.pol = pol; return [a]; }
   function liga(w, atraso = 0){ w.fase = 'pega_celular'; w.tf = r.entre(2, 4) + atraso; w.crime.nLigando++; est.ligaram++; }

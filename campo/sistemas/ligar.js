@@ -5,10 +5,14 @@ import { sinal } from './mapa.js';
 import { luzDaHora } from './base.js';
 export { TRECHO };
 
+// parede simples, para quando o jogo ainda não tem a dele: cada quarteirão é cheio, só se enxerga ao longo da rua, da avenida e do vão do MASP
+export function quadras(mapa, vao = [-37, 37]){ const xs = [...new Set(mapa.vias.filter((v) => v.id.startsWith('x')).map((v) => v.de.x))], cheio = (x, z) => { const a = Math.abs(z); if (a < 25 || a > 142) return false; if (z > 0 && x > vao[0] && x < vao[1] && z < 70) return false; for (const q of xs) if (Math.abs(x - q) < 9) return false; return true; };
+  return (ax, az, bx, bz) => { if (Math.abs(az) < 25 && Math.abs(bz) < 25) return false; const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 3); for (let i = 1; i < n; i++) if (cheio(ax + (bx - ax) * i / n, az + (bz - az) * i / n)) return true; return false; }; }
+
 const TIPO = ['hatch', 'seda', 'suv', 'onibus', 'moto', 'picape', 'furgao', 'cupe', 'caminhao'];
 export function ligaRua({ catalogo, extras = [], semente = 1, hora = 18.3, dia = 3, trecho = TRECHO, maxCarros = 260, maxPessoas = 450, parte = 1, minutosPorHora = 2 }){
   const cid = criaCidade({ catalogo, extras, semente, trecho, maxCarros, maxPessoas, parte }), ciclo = criaCiclovia({ semente, x0: trecho.x0, x1: trecho.x1, parte }), LC = [], LP = [], LB = [], S = { t: 0, hora, dia, carros: LC, pessoas: LP, bicis: LB, eventos: [], sinal: { avenida: 'verde', transversal: 'vermelho' }, policia: { nivel: 0 }, jogador: cid.jogador, ms: 0 };
-  const alt = new Map([...catalogo, ...extras].filter((c) => c.medidas_mm).map((c) => [c.id, c.medidas_mm.altura / 1000])); let t = 0; cid.povoa({ hora, dia });
+  const alt = new Map([...catalogo, ...extras].filter((c) => c.medidas_mm).map((c) => [c.id, c.medidas_mm.altura / 1000])); const parede = quadras(cid.mapa); let t = 0; cid.povoa({ hora, dia });
   // as listas e os objetos são sempre os mesmos: nada é criado por quadro. Quem quiser guardar, copie
   const vaga = (l, i) => l[i] || (l[i] = {});
   function monta(){ let n = 0;
@@ -22,5 +26,7 @@ export function ligaRua({ catalogo, extras = [], semente = 1, hora = 18.3, dia =
   return Object.assign(S, { cidade: cid,
     // dt: segundos desde o quadro anterior. amb: { hora, dia, chuva } do jogo; sem hora, o relógio daqui anda sozinho
     passo(dt, amb = {}){ const a = performance.now(); dt = Math.min(dt, .25); if (amb.hora !== undefined) S.hora = amb.hora; else if ((S.hora += dt / 60 / minutosPorHora) >= 24){ S.hora -= 24; S.dia = (S.dia + 1) % 7; } if (amb.dia !== undefined) S.dia = amb.dia; const chuva = amb.chuva || 0, n = Math.max(1, Math.ceil(dt / .05)), h = dt / n;
-      for (let i = 0; i < n; i++){ t += h; cid.passo(h, { t, hora: S.hora, dia: S.dia, chuva, luz: luzDaHora(S.hora), cega: amb.cega, caminho: amb.caminho }); ciclo.passo(h, { h: S.hora, dia: S.dia, t, chuva }); } S.t = t; monta(); S.eventos = cid.eventos(); S.ms = performance.now() - a; return S; },
+      for (let i = 0; i < n; i++){ t += h; cid.passo(h, { t, hora: S.hora, dia: S.dia, chuva, luz: luzDaHora(S.hora), cega: amb.cega || parede, caminho: amb.caminho }); ciclo.passo(h, { h: S.hora, dia: S.dia, t, chuva }); } S.t = t; monta(); S.eventos = cid.eventos(); S.ms = performance.now() - a; return S; },
+    // depois de um corte de tempo (prisão, hospital, viagem): a rua daquela hora
+    pula(h, d){ S.hora = h; S.dia = d; cid.povoa({ hora: h, dia: d }); ciclo.bicis.length = 0; cid.eventos(); monta(); S.eventos = []; },
     ritmo: () => ritmo(S.dia, S.hora) }); }

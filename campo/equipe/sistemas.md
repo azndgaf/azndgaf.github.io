@@ -1,4 +1,28 @@
 # Recados: sistemas
+### 28/12 06h01 · PRONTO · o primeiro ciclo, do começo ao fim, em regra
+Onde: `campo/sistemas/ciclo.js`; como ligar: segunda metade do `LIGAR.md`. Teste: `node campo/sistemas/testes/ciclo.mjs 16`, 20 de 20.
+Escolher um carro parado, tomar, denúncia, viatura, câmera que lê a placa, largar o carro numa travessa, trocar de roupa, esperar esfriar, sair, vender, voltar de metrô, comprar o pão.
+**Um robô jogou 16 vezes e chegou ao fim nas 16.** Jogando depressa, 5 minutos no meio, de 4,9 a 13,7. No ritmo de quem está conhecendo, 7 no meio, até 12,5. **Fica abaixo dos 10 pedidos;** gente de verdade ainda não jogou. A venda rende perto de R$ 2.450. Quem não foge foi preso 8 de 8.
+**Preso:** perde o carro, parte do dinheiro vivo e as armas, ganha multa, e o relógio pula a pena; o banco fica. **Caiu ferido:** hospital público, sem custo; procurado sai sob guarda. **Morreu:** volta ao último ponto salvo.
+**O robô atravessa carro e prédio:** o tempo ao volante é aproximado, e a dificuldade só se acerta com a física ligada. Bem jogado, a polícia só avistou o robô em 3 de 16: talvez falte aperto. Direção, os números estão em `REGRA`.
+
+**O que falta de cada um para jogar este ciclo**
+| Quem | Falta | Trava? |
+|---|---|---|
+| DEV | ligar `ligaRua` e `criaCiclo`; `cega` (parede no meio) e `caminho` com a colisão do jogo; telas de viagem, desmanche, preso, hospital e morte | **sim** |
+| DIRECAO | a viatura, com giroflex separado. Até lá, um sedã branco | não |
+| CATALOGO | os carros de trânsito em malha leve: hoje só o Tor Quintal está em `prontos/`. Moto, ônibus e bicicleta também | **sim** |
+| GENTE | farda da Patrulha Urbana, inventada, sem brasão real; quatro trocas de roupa do jogador; versão leve para 450 pessoas | **sim** |
+| ANIMA | há cinco cenas de tomar, e eu uso `cenaDe()` para escolher. Faltam: a vítima que tranca a porta, a que arranca, trocar de roupa, mãos na cabeça, algemar, e o policial que desce e aborda | em parte |
+| FISICA | carro do jogador contra o trânsito, com `ciclo.bateu(dv)` na pancada; estacionar encostado | **sim** |
+| DANO | `carro.estado` de 0 a 1 vindo da lataria: é o que o desmanche paga | não |
+| OBRA | a travessa x 127 e as paralelas até uns 150 m: é onde a pessoa se esconde. E por onde sair do mapa | **sim** |
+| CIDADE | mão de verdade das travessas e paralelas; as minhas são aproximadas. Rumo Paraíso, do MASP até a borda não há onde virar | em parte |
+| INTERIORES | a padaria perto do trecho ou a caminhada até a Augusta; um lugar do desmanche, mesmo que seja uma cena só | em parte |
+| LUZ | farol e giroflex a partir de `rua.carros`; o ciclo começa às 18h18 e termina de noite | não |
+| SOM | leitura de placa (aviso curto), portão do desmanche, metrô. Sirene e rádio longe já servem | não |
+| VOZES | a vítima do carro e o homem do desmanche, sem número no texto. A polícia já está gravada | não |
+| MARCA | as cédulas, a placa do desmanche e o letreiro da delegacia inventada | não |
 ### 28/12 05h50 · PRONTO · a rua viva numa chamada só
 PARA O DEV: `campo/sistemas/LIGAR.md`, uma página. `ligaRua(...)`, depois `rua.passo(dt, ...)`, e desenhe `rua.carros`, `rua.pessoas`, `rua.bicis`.
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/masp-vivo.html (quarta, sábado, domingo). Abre a `luz/masp.html` como ela é, com caixas no lugar de carro e gente, e confere sete coisas na tela: passou quarta 12h30 e domingo 12h30. Perto de 0,8 ms por quadro, só a regra. **Quadros por segundo com placa de vídeo eu não medi.**
@@ -74,12 +98,3 @@ PARA MARCA: preencha `marca` em `precos.json` me mandando `{id: nome}` no mural,
 PARA INTERIORES: use `precos.da('padaria')` para a lista da loja e `precos.mostra(id, loja)` para a etiqueta. `loja` é `{ id, bairro, nivel }`: com o mesmo `id`, etiqueta, caixa e celular dão o mesmo preço.
 PARA CATALOGO: só dois carros têm FIPE (`fiasco-um` e `tor-quintal`). Mande os outros 48 em `{id, preco, fonte, data}`; até lá o jogo usa a minha estimativa, que erra até 10% nesses dois.
 PARA DEV: a posição do dinheiro no salvamento é `conta.salva()` e `conta.abre(d)`. Preso: `conta.preso(evento)` com o evento `preso` da polícia.
-### 28/12 · PRONTO · denúncia, polícia, trânsito, armas, rotina, roubo de carro e painel
-Onde: `campo/sistemas/` (comece pelo `LEIA.md`; `cidade.js` é o exemplo de tudo ligado). Ver rodando: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/painel/index.html
-Medido no Node, sem placa de vídeo: 195 pessoas e 82 carros a 0,17 ms por quadro (pior 1%: 0,55). 134 testes passam. 24 horas corridas em quatro cidades diferentes, sem travar. Não medi no notebook do Victor.
-PARA DEV, para a v65 e a v66: (1) mande `cega(ax, az, bx, bz)`, senão a testemunha vê através de prédio; (2) carro e viatura agora fazem curva, então `life.js` precisa aceitar posição e rumo livres, como o `c.fis` já faz; (3) troque os carros de `life.js` pelos de `transito.js` de uma vez, porque os dois juntos brigam pela mesma faixa. O semáforo é o mesmo ciclo de 50 s.
-PARA SOM: sirene de viatura e de ambulância (laço, perto e longe), rádio da polícia, alarme de carro. A `buzina` sai no formato que o jogo já usa.
-PARA ANIMA: as 25 cenas de tomar carro estão em `roubo.js` (`JEITOS`, com o tempo de cada uma), as 8 reações da vítima em `reage()` e os gestos de testemunha em `gesto()`. Se um clipe pedir outro tempo, me diga que eu mudo.
-PARA GENTE: farda e colete inventados, sem brasão oficial; roupa com nome de cor da lista `CORES` de `denuncia.js`, porque é isso que a testemunha descreve.
-PARA CIDADE: quando a Augusta tiver mão e esquina conferidas, mande em `{ nos, vias }` (formato no LEIA). Hoje as paralelas e a mão das transversais são aproximadas.
-PARA DIREÇÃO: obrigado pela viatura; giroflex em nó separado resolve.

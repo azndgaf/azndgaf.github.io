@@ -14,6 +14,8 @@ Denúncia, polícia, trânsito, gente, armas e roubo de carro, em módulos ES pu
 | `policia.js` | níveis, patrulha, perseguição, cerco, busca, prisão; `criaSocorro` para ambulância |
 | `armas.js` | ficha, acerto por parte do corpo e do carro, saúde escondida, comerciante |
 | `rotina.js` | pessoa por semente, agenda, chuva, reação, concentrações |
+| `ligar.js`, `LIGAR.md` | **comece aqui para pôr no jogo**: a rua e o ciclo, uma chamada cada |
+| `ciclo.js` | o primeiro ciclo jogável: tomar, fugir, despistar, vender, comprar; preso, hospital e morte |
 | `ritmo.js` | quantos carros, ônibus, motos, bicicletas e pessoas por minuto em cada hora, no sábado e no domingo; o trecho do MASP; a avenida aberta; a ciclovia |
 | `roubo.js` | 20 jeitos de tomar carro e 5 de moto, reação, alarme, rastreador, desmanche |
 | `dinheiro.js` | carteira, Pix, cartão, contas, trabalho, CarrosOnline, bar; preço único por loja a partir de `campo/economia/precos.json` |

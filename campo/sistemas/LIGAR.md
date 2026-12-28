@@ -22,7 +22,7 @@ for (const e of rua.eventos) toca(e);
 | `dt` | segundos desde o quadro anterior. Pode variar: por dentro anda em passos de até 0,05 s |
 | `hora`, `dia` | 0 a 24 e 0 (domingo) a 6. Sem `hora`, o relógio daqui anda: 1 hora de jogo em 2 minutos |
 | `chuva` | 0 a 1 |
-| `cega(x0, z0, x1, z1)` | verdadeiro se há parede no meio. Sem ela, testemunha e polícia enxergam através dos prédios |
+| `cega(x0, z0, x1, z1)` | verdadeiro se há parede no meio. Sem ela, vale uma conta simples: quarteirão cheio, vista livre na rua e no vão do MASP |
 | `caminho(x0, z0, x1, z1)` | próximo ponto `[x, z]` para o policial a pé desviar de obstáculo. Opcional |
 
 ## O que cada passo devolve
@@ -49,3 +49,32 @@ A regra custa perto de 0,6 ms por quadro com 230 veículos e 450 pessoas; o rest
 
 ## Regras que não se desligam
 Carro com criança vem com `podeTomar: false` e `transito.toma` recusa. A travessa em x -52,5 é fechada para carro. Domingo, das 9h às 16h, a avenida é das pessoas.
+
+# Ligar o primeiro ciclo
+
+```js
+import { criaCiclo } from './campo/sistemas/ciclo.js';
+const ciclo = criaCiclo({ rua, precos, falas, conta, padaria: { x, z } });      // lugares em metros; troque os provisórios pelos seus
+
+// a cada quadro: ponha a posição do jogador em rua.jogador e chame SÓ o ciclo; ele anda a rua
+ciclo.passo(dt, { chuva, cega, caminho, escondido, coberto });
+tela(ciclo.objetivo());                       // { texto, alvo, area, esfria }
+dica(ciclo.acoes()[0]);                       // o que cabe apertar agora. Vazio: nada na tela
+for (const a of ciclo.avisos()) mostra(a);    // { tipo, texto, ... }
+// tecla: ciclo.faz(acao.id, acao.onde)       batida do carro: ciclo.bateu(dv)
+```
+
+| Fase | O que acontece | O jogo mostra |
+|---|---|---|
+| `procura` | carro parado ao alcance vira ação `toma`. Com criança a bordo, nada aparece | rua viva |
+| `tomando` | cena de 2 a 9 s. O aviso traz `jeito`, `reacao`, `dura` e `clipe` (uma das cinco cenas da Animação) | clipe, jogador travado |
+| `dirige` | denúncia, viatura, câmera que lê placa | o carro do jogador |
+| `a_pe` | largar o carro, trocar de roupa, esperar. Viatura perto do carro o recolhe | corpo do jogador |
+| `viagem` | sair pela borda, com a rua calma e 150 s depois do roubo | corte de 4 s |
+| `desmanche` | ofertas de quem está aberto; rastreador precisa sair antes | tela de escolha |
+| `padaria`, `balcao` | volta de metrô, 40 min depois. `ciclo.balcao` é o de `criaCompra` | padaria dos Interiores |
+| `detido` | multa, parte do dinheiro vivo e armas tomadas se vão; a conta do banco fica. O relógio pula a pena | tela de 6 s |
+| `hospital` | público, sem custo. Procurado sai de lá sob guarda, com multa | tela de 6 s |
+| `morto` | volta ao último ponto salvo: começo, venda, soltura ou compra | tela de 6 s |
+
+Depois de `viagem`, `detido`, `hospital` e `morto`, ponha o corpo onde `rua.jogador` mandar. Os números para calibrar ficam em `REGRA`, no topo de `ciclo.js`.
