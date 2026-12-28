@@ -232,7 +232,7 @@
    ]
   },
   "parede_2": {
-   "alt": [2.8, 3.3],
+   "alt": [2.65, 3.3],
    "alt_do_clipe": 3.1,
    "v": [4, 5.6],
    "v_do_clipe": 4.7,
@@ -541,17 +541,17 @@
    "alt_do_clipe": 2.8,
    "v": [2.4, 4.4],
    "v_do_clipe": 3.3,
-   "v_na_saida": 1.13,
+   "v_na_saida": 0.95,
    "sai": 0.06,
    "comeca": {
     "z": -0.284
    },
    "pe": "L",
    "dur": {
-    "m": 2.767,
-    "f": 2.767
+    "m": 2.7,
+    "f": 2.7
    },
-   "desloca": [0, 6.846],
+   "desloca": [0.004, 6.769],
    "desiste_ate": 0.15,
    "folga": {
     "frente": 6
@@ -577,6 +577,50 @@
      "de": 0.914,
      "ate": 1.2306666666666668,
      "ponto": [-0.1624, 0, 3.8424]
+    }
+   ]
+  },
+  "tenta_volta": {
+   "alt": [1.9, 9],
+   "alt_do_clipe": 2.6,
+   "v": [0, 5],
+   "v_do_clipe": 2.3,
+   "v_na_saida": 0,
+   "sai": 0.72,
+   "comeca": {
+    "z": -0.981
+   },
+   "pe": "R",
+   "dur": {
+    "m": 2.3,
+    "f": 2.3
+   },
+   "desloca": [0, -0.96],
+   "desiste_ate": 0.18,
+   "folga": {
+    "atras": 1.2
+   },
+   "ancoras": [
+    {
+     "membro": "pe_e",
+     "tipo": "parede",
+     "de": 0.26,
+     "ate": 0.58,
+     "ponto": [0.1, 0.74, 0]
+    },
+    {
+     "membro": "mao_d",
+     "tipo": "gancho",
+     "de": 0.44,
+     "ate": 0.62,
+     "ponto": [-0.16, 9, 0]
+    },
+    {
+     "membro": "mao_e",
+     "tipo": "gancho",
+     "de": 0.48,
+     "ate": 0.6,
+     "ponto": [0.2, 9, 0]
     }
    ]
   }

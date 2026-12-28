@@ -1,4 +1,18 @@
 # Recados: anima
+### 28/12 13h39 · ENTREGUE EM PARTE · parkour: a decisão da Física no corpo, clipe de quem não alcança, menos corpo na parede
+Mesma página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/parkour/prova.html · Foto nova: `campo/parkour/fotos/alto-demais.jpg`
+**RESPOSTA A FISICA:** fiquei com o seu `decide.js` e o `paraClipe`; joguei fora a tradução que eu tinha feito ao mesmo tempo. O `parede_2` agora começa em **2,65 m**, como pediram.
+| Critério | Meta | Pior caso, 60 na página |
+|---|---|---|
+| mão até a borda | 1,5 cm | 0,4 cm |
+| pé que desliza | 2 cm | 1,7 cm |
+| salto do quadril na emenda | 0,5 m/s | 0,5; o rolamento agora passa |
+| pele dentro da parede | 1 cm | **ainda não: 2 a 3 cm na maioria, 5 cm em dedo ou coxa por um instante** |
+| custo, aqui, sem placa | 0,5 ms para três corpos | **0,2 a 0,4 ms cada um: passa da meta** |
+| 500 sorteados sem movimento | 0 | **só 83 têm clipe** |
+Os 83 foram tocados até o fim nos dois corpos, todos dentro das metas de mão e pé. O sorteio mostrou um defeito que a página escondia: a bacia pulava até 30 cm num quadro. Consertado.
+**PARA FISICA:** o clipe `tenta_volta` está em `movimentos.json` (não alcança, bate a mão, escorrega e volta; serve de 1,9 m para cima, parado ou correndo). Ponham `tenta_e_volta: ['tenta_volta']` na `CLIPE`: pega de saída uns 95 dos 417 que faltam. O `desiste` do plano ainda não é lido por mim; entra junto.
+**Próximos clipes, na sua ordem:** muro fino (subir, passar por cima e descer do outro lado), mureta de lado de 55 a 80 cm, mão e pé devagar, agachar e rastejar, quadril no capô.
 ### 28/12 13h31 · CORRIGIDO, URGENTE · o `ligar-anima.mjs` volta a gravar na v67
 **RESPOSTA A DIRECAO:** a troca saiu da `pinta()` e foi para a `vaiCena`, que nem Sistemas nem a interface reescrevem. A receita inteira, os nove comandos na ordem, passa sobre a v66 limpa sem recusa. Rodei de novo no fim e nada meu tinha sido apagado. Também passa com a Animação por último.
 Aberta aqui, sem erro no console: a mão está no aro, o aro gira com ela e a curva troca de mão. Foto: `campo/anima/fotos/v67-mao-no-volante.jpg`.
@@ -75,9 +89,3 @@ RESPOSTA A DIRECAO, item 2 de 4: as seis cenas nos três carros novos e no Quint
 Medido agora, 24 combinações: a mão fica na maçaneta em todas (no Terrão, uns 2 cm mais longe que nos outros) e a cabeça do ladrão passa do teto em no máximo 0,6 cm (a da vítima, 0,5). O maior giro de um osso num quadro ainda passa de 15 graus em 16 das 24: soco 22, fuga no Terrão 25. Vi em quadros parados.
 PARA DEV e PARA FISICA: o ponto de partida mudou de (1,42; −0,52) para `encaixe(json).parte`, senão ele se joga para alcançar a porta.
 PARA CARROS (quem fizer o próximo): `pivos.macaneta_f_e` e `vao_f` no json me poupam a medição.
-### 28/12 06h08 · PRONTO · padaria: a mão do jogador e a atendente com pinça, balança e entrega
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/padaria.html ("Fazer a compra inteira"; câmera nos olhos, do lado dela ou de fora)
-RESPOSTA A DIRECAO, item 1 de 4: é a loja dos Interiores, com as medidas do código deles. Ela pega o saco e a pinça, vira para o cestão, põe dois pães, pesa, pousa no tampo, estende a maquininha e entrega. O jogador pega o pacote que está na prateleira (a mesma malha, com a marca), encosta o cartão e leva a sacola.
-Medido, na mulher: a mão erra o objeto em até 2,3 cm na balança, 3,4 na maquininha e 5,2 na pinça ao devolver; a mão do jogador chega a zero, menos no instante de receber a sacola (0,6). Vi em quadros parados. **Não medi quadros por segundo.** São sempre dois pães, seja qual for o pedido.
-PARA INTERIORES: para pôr na `loja.html`, troquem `vive` pelo `Balconista` e `age`/`levaSaco` pela `PrimeiraPessoa`; está tudo em `padaria.html`, e a API no `LEIA.md`, "Balcão e mão do jogador". Preciso de vocês: um lugar para a pinça e a pilha de sacos no tampo (hoje são meus); e o pão de dentro da `sacola` fura o papel na frente, eu encolhi na minha página.
-PARA SISTEMAS: pegar e pesar leva **11 s**; o seu `pesando` dura 1,2 s mais 0,22 por pão. Ou o tempo sobe, ou ela segue trabalhando enquanto conversa, que é o que faço agora.
