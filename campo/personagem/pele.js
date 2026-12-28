@@ -1,7 +1,9 @@
 // Pele e olho. Cor por melanina e sangue (absorção da luz), luz que espalha por canal, dois brilhos, orelha contra a luz.
 import * as THREE from 'three';
 import {clamp,mix,sm,IDD,raioOlho} from './nucleo.js';
-const lerT=(url,srgb=false,rep=false)=>{const t=new THREE.TextureLoader().load(url);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=8;t.flipY=true;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
+/** tudo que ainda está carregando: quem assa textura espera por isto */
+export const PENDE=[];
+const lerT=(url,srgb=false,rep=false)=>{let ok;PENDE.push(new Promise(r=>ok=r));const t=new THREE.TextureLoader().load(url,()=>ok(),undefined,()=>ok());t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=8;t.flipY=true;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
 export function mapasPele(base){ const m={}; for(const k of['poro','ruga','mancha','zona1','zona2','zona3','zona4'])m[k]=lerT(base+'pele/'+k+'.webp'); return m; }
 /** cor da pele a partir da melanina (0 a 1) e do sangue; a mesma conta está no sombreador */
 export const TOM=t=>mix(.02,2.15,Math.pow(clamp(t,0,1),1.12));

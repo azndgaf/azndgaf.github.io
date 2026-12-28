@@ -173,8 +173,27 @@ class Peca:
     def __init__(s,g,c): s.c=c;s.S=g['S'].tolil().tocsr();s.x=g['x'];s.T=g['T'];s.nome=g['nome'];s.N0=len(s.x);s.extra=np.zeros(s.N0);s.org=np.arange(s.N0)
     def soma(s,x,ids,T,marca):  # pontos novos seguem o vértice ids
         s.S=sp.vstack([s.S,s.S[ids]]).tocsr();s.x=np.concatenate([s.x,x]);s.T=np.concatenate([s.T,T]);s.extra=np.r_[s.extra,np.full(len(x),marca)];s.org=np.r_[s.org,s.org[ids]]
+def alisa_borda(p,L,vezes=60):
+    """tira o serrilhado do corte (Taubin: some a quina, fica o tamanho) e leva o tecido em volta junto"""
+    D=np.zeros_like(p.x);fx=np.zeros(len(p.x),bool)
+    for l in L:
+        if len(l)<12: continue
+        P=p.x[l].copy()
+        go=P[:,1].min()>p.c.y0+.80*(p.c.y1-p.c.y0) and abs(P[:,0].mean())<.03  # gola pede curva limpa
+        for i in range(320 if go else vezes):
+            for k in(.5,-.504 if go else -.515): P=P+k*((np.roll(P,1,0)+np.roll(P,-1,0))/2-P)
+        # passo igual entre pontos: nada de ponto amontoado
+        d=P-p.x[l];D[l]=d;fx[l]=True
+    e=np.concatenate([p.T[:,[0,1]],p.T[:,[1,2]],p.T[:,[2,0]]]);n=len(p.x);A=sp.coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(n,n)).tocsr();g=np.maximum(np.asarray(A.sum(1)).ravel(),1)[:,None]
+    E=D.copy()
+    for i in range(14): E=np.where(fx[:,None],D,(A@E)/g*.93)
+    p.x=p.x+E
+    for i in range(6): # bico solto no meio do pano: só ele cede
+        d=(A@p.x)/g-p.x;m=np.linalg.norm(d,axis=1);w=np.where(fx,0,np.clip((m-.0022)/.002,0,1))[:,None];p.x=p.x+d*w*.6
+    print('  borda alisada até %.1f mm'%(1000*np.linalg.norm(D,axis=1).max()))
 def acaba(g,c,tipo):
-    p=Peca(g,c);n=normais(p.x,p.T);L=laços(bordas(p.T)); neck=c.J['Neck']; ng=None
+    p=Peca(g,c);L=laços(bordas(p.T)); neck=c.J['Neck']; ng=None
+    alisa_borda(p,L); n=normais(p.x,p.T)
     for l in L:
         P=p.x[l]; m=P.mean(0); alto=(P[:,1].min()>c.y0+.80*(c.y1-c.y0)) and abs(m[0])<.03
         if alto: ng=l
