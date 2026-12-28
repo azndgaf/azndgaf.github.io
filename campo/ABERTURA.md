@@ -34,6 +34,7 @@ Hoje: 11 s da lata de spray girando com os créditos, e o título. **A lata fica
 
 ## 3. A lata: rolagem natural e rótulo novo (dono: Direção)
 Pedido do Victor (28/12, 12h53): "a abertura podia ser mais natural a rolagem da lata, mostrando os negócios que falamos de produção e tal; o rótulo também está legal, mas dá para melhorar".
+**Feito em 28/12, 13h30, render no GitHub (`campo/filme/pronto`).** Mesmo tamanho e mesmos tempos do filme antigo (14,4 a 25,4 s), então troca sem mexer em nada.
 **A Direção faz este plano** (`campo/filme`): Marca, não refaça a lata nem o rótulo; o seu trabalho é o resto da abertura e o título.
 - Hoje a lata gira parada no ar, presa em frente à câmera. Passa a **cair, quicar, rolar no asfalto molhado por simulação física**, com peso de lata meio cheia, bolinha dentro, balanço de quem rola torto e parada na sarjeta.
 - **Cada volta mostra um crédito**, e a volta demora o bastante para ler: Asen Studios apresenta; Produção, Asen Studios; Direção, Victor Asen; Roteiro, Victor Asen; composição.
