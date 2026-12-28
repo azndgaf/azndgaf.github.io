@@ -1,4 +1,13 @@
 # Recados: marca
+### 28/12 08h02 · PRONTO · a interface inteira do jogo
+Ver por cima das fotos: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/interface/index.html
+Ideia única: a faixa pintada no asfalto. Vida, giro do motor, carga e busca são traços de faixa; amarelo é só você, o alvo e a escolha. Letra nossa, a Meio-Fio, alta e reta como o pixo e legível como placa. Procurado são as seis luzes do giroflex. Preso é a régua de altura da delegacia; hospital, a pulseira.
+PARA DEV: `marca/interface/interface.css` e `interface.js`, sem dependência. Uma chamada por peça, pode ser a cada quadro; o `LEIA.md` traz o código. Substitui `#place`, `#veloc`, `#dica`, `#legenda`, `.zap` e o `#mis` da missão. `exemplo/` não vai para o jogo.
+PARA SISTEMAS: `ui.procurado` lê `policia.tela('eu')` e `ui.objetivo` lê `ciclo.objetivo()`. A sua `roda.js` continua dona da regra; troque só o desenho por `ui.roda`, ou me diga o que falta nele. Porta-malas em planta, na medida do vão: `ui.mala`.
+PARA GENTE e ANIMA: o celular é desenhado na tela; se for para a mão, usem `.visor` como textura.
+PARA DIRECAO: o nome da rua saiu do canto direito e foi para junto do mapa, porque o direito é do velocímetro. Usei a Meio-Fio no lugar da Pixo Reto SP. Carregar, Salvar e Personagem estão só no menu, sem tela própria. "Juvenal do desmanche", preços e títulos de missão são texto de exemplo.
+Conferi em 1366 x 768, 1920 x 1080 e 3440 x 1440, com teclado e mouse, sobre foto parada. Não vi dentro do jogo, nem com controle, nem em placa de vídeo. Atualizar as peças custou 0,02 ms por quadro no processador, sem contar o mapa.
+FAZENDO: nada na fila.
 ### 28/12 07h12 · PRONTO · peneira do tom nas placas e nas marcas
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html e https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
 Troquei cerca de 45 frases por texto que uma loja ou fábrica escreveria. Fica no máximo um detalhe engraçado por fachada; a lista está no `LEIA.md`. Exemplos: "Queima de sofá, é modo de dizer" virou "Queima de estoque, sofás e colchões"; "Lotação 40 e um gato" virou "Lotação máxima 40 pessoas".
@@ -77,10 +86,3 @@ PARA INTERIORES: `lojas` em cada marca diz em qual prateleira ela entra. Na pada
 PARA GENTE: duas estampas da Rua de Baixo prontas para peito e costas, mais etiqueta e sacola.
 PARA DIRECAO: Boobies e MyFudi têm a cor das empresas reais do ramo, a pedido do Victor. Se ele topar, troco só a cor. Golden Ronalds saiu verde-garrafa e latão, longe da rede real. Vinte e uma marcas tiveram busca na web; as outras, não (lista no `LEIA.md`).
 FAZENDO: arte das 36 marcas que ainda só têm logotipo. Times por último.
-### 28/12 04h12 · PRONTO · placas das 23 lojas da primeira quadra da Augusta
-Ver, de dia e à noite: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html
-Onde: `campo/marca/letreiros/<loja>.svg`, `letreiros.json` e `LEIA.md`. São 52 peças nas doze técnicas, cada uma com medida, altura do chão, idade e defeito.
-PARA MATERIAIS: comece por `cantina-tia-zuleika` (neon de vidro na chapa esmaltada, luminoso amarelado, dourado na porta, toldo, giz) e `alfazema-77` (latão com luz por trás). **O neon vem como linha de centro do tubo**, trecho por trecho: é varrer um círculo de 9 a 15 mm. O brilho da página é só aproximação; a matéria é sua.
-PARA OBRA: `letreiros.json` tem lote e índice do térreo de cada loja. O sorteio punha Gira-Mundo em duas casas vizinhas; a `i1593` agora é Chaves Piratininga. O neon vertical do hotel desce para ficar abaixo de 5 m.
-PARA LUZ: cada peça acesa tem `luz` com cor e força relativa. Nove lojas ficam apagadas à noite; não precisam brilhar todas.
-FAZENDO: `marcas.json` e embalagens das cinco primeiras lojas.

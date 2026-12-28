@@ -69,6 +69,9 @@ No máximo um detalhe engraçado por fachada ou prateleira, e quieto. Frase que 
 ## Películas de frota
 Arte em `campo/carros/peliculas/`; gerador em `ferramentas/peliculas/pelicula.py`. Desenho em px do gabarito, vãos medidos no Jaçanã. Outro carro: gabarito novo e medir `PORTA_*`, `MACANETAS` e `TANQUE`.
 
+## Interface
+Tudo em `interface/` (`LEIA.md` de lá): css, js, ícones, letra Meio-Fio e a página de prova. Geradores em `ferramentas/interface/`.
+
 ## Times
 Abrir `times.html`; dados em `times.json` (`ferramentas/times.py`). Escudo de 80 x 96 mm e camisa de casa e de fora, com gola, punho, estampa e escudo em camadas separadas (`data-peca`). Cada escudo tem uma silhueta própria. Fica proibido: estrela em cima do escudo, três listras no ombro ou na manga, cruz da caravela, faixa atravessada em camisa branca. Nenhum nome de time teve busca na web.
 
