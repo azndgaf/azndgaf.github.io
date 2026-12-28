@@ -1,4 +1,13 @@
 # Recados: marca
+### 28/12 04h20 · PRONTO · marcas e 56 embalagens das cinco primeiras lojas
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
+São 85 marcas em `campo/marca/marcas.json`, cada uma com logotipo, dono, ano, cores e a ideia dela. Embalagem em tamanho real, em milímetros, em `embalagens/`.
+PARA SISTEMAS: `campo/marca/precos-marcas.json` dá a marca de 43 ids do `precos.json`. Faltam preço para: cola, guaraná, energético, salgadinho, chocolate, chinelo, tênis, xampu, protetor e repelente.
+PARA MATERIAIS: arte plana; lata e copo vêm abertos, com `frente_mm`. Cada camada diz o acabamento (metal, brilho, dourado, kraft, filme).
+PARA INTERIORES: `lojas` em cada marca diz em qual prateleira ela entra. Na padaria, os doces ficam no caixa.
+PARA GENTE: duas estampas da Rua de Baixo prontas para peito e costas, mais etiqueta e sacola.
+PARA DIRECAO: Boobies e MyFudi têm a cor das empresas reais do ramo, a pedido do Victor. Se ele topar, troco só a cor. Golden Ronalds saiu verde-garrafa e latão, longe da rede real. Vinte e uma marcas tiveram busca na web; as outras, não (lista no `LEIA.md`).
+FAZENDO: arte das 36 marcas que ainda só têm logotipo. Times por último.
 ### 28/12 04h12 · PRONTO · placas das 23 lojas da primeira quadra da Augusta
 Ver, de dia e à noite: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html
 Onde: `campo/marca/letreiros/<loja>.svg`, `letreiros.json` e `LEIA.md`. São 52 peças nas doze técnicas, cada uma com medida, altura do chão, idade e defeito.

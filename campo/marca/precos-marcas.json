@@ -1,0 +1,220 @@
+{
+ "sobre": "marca de cada item de campo/economia/precos.json; arte nula = ainda sem embalagem",
+ "itens": {
+  "leite_litro": {
+   "marca": "bom-pasto",
+   "nome": "Bom Pasto",
+   "arte": "leite"
+  },
+  "manteiga_200": {
+   "marca": "braba",
+   "nome": "Braba",
+   "arte": "manteiga"
+  },
+  "cafe_po_500": {
+   "marca": "madrugadeiro",
+   "nome": "Madrugadeiro",
+   "arte": "cafe-500"
+  },
+  "biscoito_sal": {
+   "marca": "reboucas",
+   "nome": "Rebouças",
+   "arte": "bolacha"
+  },
+  "farinha_trigo_kg": {
+   "marca": "quebra-torto",
+   "nome": "Quebra-Torto",
+   "arte": "farinha"
+  },
+  "arroz_5kg": {
+   "marca": "dois-compadres",
+   "nome": "Dois Compadres",
+   "arte": "arroz"
+  },
+  "feijao_kg": {
+   "marca": "panela-preta",
+   "nome": "Panela Preta",
+   "arte": "feijao"
+  },
+  "oleo_900": {
+   "marca": "girandola",
+   "nome": "Girândola",
+   "arte": "oleo"
+  },
+  "acucar_5kg": {
+   "marca": "engenho-novo",
+   "nome": "Engenho Novo",
+   "arte": null
+  },
+  "extrato_tomate": {
+   "marca": "domingo",
+   "nome": "Domingo",
+   "arte": null
+  },
+  "macarrao_500": {
+   "marca": "domingo",
+   "nome": "Domingo",
+   "arte": null
+  },
+  "sabao_po_kg": {
+   "marca": "lavadeira",
+   "nome": "Lavadeira",
+   "arte": "sabao-po"
+  },
+  "sabao_barra": {
+   "marca": "lavadeira",
+   "nome": "Lavadeira",
+   "arte": null
+  },
+  "amaciante_2l": {
+   "marca": "lavadeira",
+   "nome": "Lavadeira",
+   "arte": null
+  },
+  "agua_sanitaria": {
+   "marca": "pinho-velho",
+   "nome": "Pinho Velho",
+   "arte": null
+  },
+  "multiuso": {
+   "marca": "pinho-velho",
+   "nome": "Pinho Velho",
+   "arte": null
+  },
+  "papel_higienico": {
+   "marca": "folgado",
+   "nome": "Folgado",
+   "arte": "papel-hig"
+  },
+  "creme_dental": {
+   "marca": "alvura",
+   "nome": "Alvura",
+   "arte": "dental"
+  },
+  "sabonete": {
+   "marca": "fulo",
+   "nome": "Fulô",
+   "arte": "sabonete"
+  },
+  "cerveja_lata": {
+   "marca": "cambuci",
+   "nome": "Cambuci",
+   "arte": "cerveja"
+  },
+  "cerveja_rua": {
+   "marca": "cambuci",
+   "nome": "Cambuci",
+   "arte": null
+  },
+  "agua_500": {
+   "marca": "itororo",
+   "nome": "Itororó",
+   "arte": "agua"
+  },
+  "leite_po_400": {
+   "marca": "bom-pasto",
+   "nome": "Bom Pasto",
+   "arte": null
+  },
+  "margarina_250": {
+   "marca": "braba",
+   "nome": "Braba",
+   "arte": null
+  },
+  "pao_de_forma": {
+   "marca": "flor-da-augusta",
+   "nome": "Panificadora Flor da Augusta",
+   "arte": null
+  },
+  "biscoito_maisena": {
+   "marca": "reboucas",
+   "nome": "Rebouças",
+   "arte": null
+  },
+  "biscoito_recheado": {
+   "marca": "reboucas",
+   "nome": "Rebouças",
+   "arte": null
+  },
+  "detergente": {
+   "marca": "unha-e-carne",
+   "nome": "Unha e Carne",
+   "arte": null
+  },
+  "desodorante": {
+   "marca": "cachoeira",
+   "nome": "Cachoeira",
+   "arte": null
+  },
+  "analgesico_gen": {
+   "marca": "araucaria",
+   "nome": "Laboratório Araucária",
+   "arte": "caixa-remedio"
+  },
+  "antitermico_gen": {
+   "marca": "araucaria",
+   "nome": "Laboratório Araucária",
+   "arte": "caixa-remedio"
+  },
+  "antigases_gen": {
+   "marca": "araucaria",
+   "nome": "Laboratório Araucária",
+   "arte": "caixa-remedio"
+  },
+  "pao_frances_kg": {
+   "marca": "flor-da-augusta",
+   "nome": "Panificadora Flor da Augusta",
+   "arte": "saco-pao"
+  },
+  "lanche_carne": {
+   "marca": "lanches-recreio",
+   "nome": "Lanches Recreio",
+   "arte": "papel-lanche"
+  },
+  "combo_lanche": {
+   "marca": "lanches-recreio",
+   "nome": "Lanches Recreio",
+   "arte": "copo-recreio"
+  },
+  "camiseta": {
+   "marca": "rua-de-baixo",
+   "nome": "Rua de Baixo",
+   "arte": "camiseta-linha"
+  },
+  "kit_4_camisetas": {
+   "marca": "bras-1140",
+   "nome": "Brás 1140",
+   "arte": null
+  },
+  "calca_jeans": {
+   "marca": "carretel",
+   "nome": "Carretel",
+   "arte": null
+  },
+  "moletom": {
+   "marca": "rua-de-baixo",
+   "nome": "Rua de Baixo",
+   "arte": null
+  },
+  "camisa_social": {
+   "marca": "casa-esteves",
+   "nome": "Casa Esteves",
+   "arte": null
+  },
+  "gasolina_l": {
+   "marca": "petrogama",
+   "nome": "Petrogama",
+   "arte": null
+  },
+  "etanol_l": {
+   "marca": "petrogama",
+   "nome": "Petrogama",
+   "arte": null
+  },
+  "diesel_l": {
+   "marca": "petrogama",
+   "nome": "Petrogama",
+   "arte": null
+  }
+ }
+}

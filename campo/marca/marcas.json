@@ -1,0 +1,2763 @@
+{
+ "unidade": "mm",
+ "aviso": "Nomes e desenhos nossos. Busca comum só em parte da lista (ver LEIA.md); não é parecer de advogado.",
+ "preco": "`precos` de cada produto lista os ids em campo/economia/precos.json; lista vazia = o preço ainda não foi pesquisado",
+ "marcas": [
+  {
+   "id": "flor-da-augusta",
+   "nome": "Panificadora Flor da Augusta",
+   "grupo": "padaria",
+   "faixa": "rua",
+   "lojas": [
+    "padaria"
+   ],
+   "desde": 1962,
+   "dono": "família Meireles",
+   "ideia": "O pão sai às cinco da tarde e a rua inteira sabe.",
+   "cores": {
+    "fundo": "#f3e2bd",
+    "tinta": "#8c2f1b"
+   },
+   "logo": "logos/flor-da-augusta.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "saco-pao",
+     "nome": "Saco de pão",
+     "forma": "saco kraft",
+     "arte": "embalagens/saco-pao.svg",
+     "arte_mm": [
+      180,
+      330
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 180,
+      "alt": 330
+     },
+     "material": "kraft",
+     "precos": [
+      "pao_frances_kg"
+     ]
+    },
+    {
+     "id": "caixa-bolo",
+     "nome": "Caixa de bolo",
+     "forma": "caixa, tampa",
+     "arte": "embalagens/caixa-bolo.svg",
+     "arte_mm": [
+      260,
+      260
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 260,
+      "alt": 260
+     },
+     "material": "papel",
+     "precos": []
+    },
+    {
+     "id": "copo-cafe",
+     "nome": "Copo de café 180 ml",
+     "forma": "copo de papel aberto",
+     "arte": "embalagens/copo-cafe.svg",
+     "arte_mm": [
+      222,
+      82
+     ],
+     "frente_mm": {
+      "x": -55,
+      "y": 0,
+      "larg": 75,
+      "alt": 82
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "bom-pasto",
+   "nome": "Bom Pasto",
+   "grupo": "mercado",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho"
+   ],
+   "desde": 1957,
+   "dono": "Cooperativa do Vale do Sapucaí",
+   "ideia": "A vaca do rótulo tem nome: Mimosa. Já é a quarta.",
+   "cores": {
+    "fundo": "#eaf3f1",
+    "tinta": "#1f5f86"
+   },
+   "logo": "logos/bom-pasto.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "leite",
+     "nome": "Leite integral 1 L",
+     "forma": "caixinha longa vida, frente",
+     "arte": "embalagens/leite.svg",
+     "arte_mm": [
+      90,
+      200
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 90,
+      "alt": 200
+     },
+     "material": "papel",
+     "precos": [
+      "leite_litro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "braba",
+   "nome": "Braba",
+   "grupo": "mercado",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho"
+   ],
+   "desde": 1971,
+   "dono": "Laticínio Braba",
+   "ideia": "Manteiga com sal e sem pedir licença.",
+   "cores": {
+    "fundo": "#f4c430",
+    "tinta": "#7a1a12"
+   },
+   "logo": "logos/braba.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "manteiga",
+     "nome": "Manteiga com sal 200 g",
+     "forma": "tablete, embrulho",
+     "arte": "embalagens/manteiga.svg",
+     "arte_mm": [
+      130,
+      75
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 130,
+      "alt": 75
+     },
+     "material": "papel metalizado",
+     "precos": [
+      "manteiga_200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "madrugadeiro",
+   "nome": "Madrugadeiro",
+   "grupo": "café",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho"
+   ],
+   "desde": 1948,
+   "dono": "Torrefação Irmãos Bastos",
+   "ideia": "Forte, porque quem compra acorda antes do galo.",
+   "cores": {
+    "fundo": "#7d1a16",
+    "tinta": "#f6e3b4"
+   },
+   "logo": "logos/madrugadeiro.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "cafe-500",
+     "nome": "Café torrado e moído 500 g",
+     "forma": "almofada, frente",
+     "arte": "embalagens/cafe-500.svg",
+     "arte_mm": [
+      115,
+      175
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 115,
+      "alt": 175
+     },
+     "material": "filme",
+     "precos": [
+      "cafe_po_500"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reboucas",
+   "nome": "Rebouças",
+   "grupo": "comida e lanche",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho"
+   ],
+   "desde": 1934,
+   "dono": "Biscoitos Rebouças S.A.",
+   "ideia": "Bolacha de sala de espera. Ninguém compra, todo mundo já comeu.",
+   "cores": {
+    "fundo": "#f0e6cf",
+    "tinta": "#1c4a3a"
+   },
+   "logo": "logos/reboucas.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "bolacha",
+     "nome": "Bolacha água e sal 200 g",
+     "forma": "pacote, frente",
+     "arte": "embalagens/bolacha.svg",
+     "arte_mm": [
+      165,
+      62
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 165,
+      "alt": 62
+     },
+     "material": "filme",
+     "precos": [
+      "biscoito_sal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quebra-torto",
+   "nome": "Quebra-Torto",
+   "grupo": "mercado",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho"
+   ],
+   "desde": 1980,
+   "dono": "Moinho Quebra-Torto",
+   "ideia": "Quebra-torto é o café da manhã reforçado de quem vai para a roça.",
+   "cores": {
+    "fundo": "#f7efe0",
+    "tinta": "#b5461f"
+   },
+   "logo": "logos/quebra-torto.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "farinha",
+     "nome": "Farinha de trigo 1 kg",
+     "forma": "pacote de papel, frente",
+     "arte": "embalagens/farinha.svg",
+     "arte_mm": [
+      105,
+      160
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 105,
+      "alt": 160
+     },
+     "material": "papel",
+     "precos": [
+      "farinha_trigo_kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dois-compadres",
+   "nome": "Dois Compadres",
+   "grupo": "mercado",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1968,
+   "dono": "Compadre Alcides e Compadre Neto",
+   "ideia": "Um planta, o outro vende. Não se falam desde 1991.",
+   "cores": {
+    "fundo": "#ffffff",
+    "tinta": "#1d4f91"
+   },
+   "logo": "logos/dois-compadres.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "arroz",
+     "nome": "Arroz tipo 1, 5 kg",
+     "forma": "fardo plástico, frente",
+     "arte": "embalagens/arroz.svg",
+     "arte_mm": [
+      290,
+      420
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 290,
+      "alt": 420
+     },
+     "material": "filme",
+     "precos": [
+      "arroz_5kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panela-preta",
+   "nome": "Panela Preta",
+   "grupo": "mercado",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1975,
+   "dono": "Cerealista Panela Preta",
+   "ideia": "O feijão que a avó escolhia grão por grão.",
+   "cores": {
+    "fundo": "#22201f",
+    "tinta": "#f3d06a"
+   },
+   "logo": "logos/panela-preta.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "feijao",
+     "nome": "Feijão carioca 1 kg",
+     "forma": "pacote, frente",
+     "arte": "embalagens/feijao.svg",
+     "arte_mm": [
+      150,
+      220
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 150,
+      "alt": 220
+     },
+     "material": "filme",
+     "precos": [
+      "feijao_kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panelaco",
+   "nome": "Panelaço",
+   "grupo": "mercado",
+   "faixa": "genérica",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1994,
+   "dono": "Massas Panelaço",
+   "ideia": "Três minutos, uma panela e nenhum prato.",
+   "cores": {
+    "fundo": "#c01e1e",
+    "tinta": "#ffe27a"
+   },
+   "logo": "logos/panelaco.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "macarrao",
+     "nome": "Macarrão instantâneo de galinha 80 g",
+     "forma": "pacote, frente",
+     "arte": "embalagens/macarrao.svg",
+     "arte_mm": [
+      130,
+      110
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 130,
+      "alt": 110
+     },
+     "material": "filme",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "domingo",
+   "nome": "Domingo",
+   "grupo": "mercado",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1965,
+   "dono": "Conservas Domingo",
+   "ideia": "Molho que fica no fogo desde a missa.",
+   "cores": {
+    "fundo": "#b3231c",
+    "tinta": "#fff2d6"
+   },
+   "logo": "logos/domingo.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "molho",
+     "nome": "Molho de tomate 340 g",
+     "forma": "sachê em pé, frente",
+     "arte": "embalagens/molho.svg",
+     "arte_mm": [
+      120,
+      170
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 120,
+      "alt": 170
+     },
+     "material": "filme",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "girandola",
+   "nome": "Girândola",
+   "grupo": "mercado",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1983,
+   "dono": "Óleos Girândola",
+   "ideia": "Óleo de girassol. A flor gira, a frigideira também.",
+   "cores": {
+    "fundo": "#f5d547",
+    "tinta": "#2f5d2b"
+   },
+   "logo": "logos/girandola.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "oleo",
+     "nome": "Óleo de girassol 900 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/oleo.svg",
+     "arte_mm": [
+      240,
+      95
+     ],
+     "frente_mm": {
+      "x": -60,
+      "y": 0,
+      "larg": 84,
+      "alt": 95
+     },
+     "material": "papel",
+     "precos": [
+      "oleo_900"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "engenho-novo",
+   "nome": "Engenho Novo",
+   "grupo": "mercado",
+   "faixa": "genérica",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1959,
+   "dono": "Usina Engenho Novo",
+   "ideia": "Açúcar. Só isso.",
+   "cores": {
+    "fundo": "#f4f6f8",
+    "tinta": "#d2332b"
+   },
+   "logo": "logos/engenho-novo.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "acucar",
+     "nome": "Açúcar refinado 1 kg",
+     "forma": "pacote de papel, frente",
+     "arte": "embalagens/acucar.svg",
+     "arte_mm": [
+      105,
+      150
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 105,
+      "alt": 150
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "lavadeira",
+   "nome": "Lavadeira",
+   "grupo": "limpeza",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1953,
+   "dono": "Indústrias Químicas Piraju",
+   "ideia": "O sabão que a propaganda nunca conseguiu deixar moderno.",
+   "cores": {
+    "fundo": "#1a4fa0",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/lavadeira.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "sabao-po",
+     "nome": "Sabão em pó 800 g",
+     "forma": "caixa, frente",
+     "arte": "embalagens/sabao-po.svg",
+     "arte_mm": [
+      160,
+      230
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 160,
+      "alt": 230
+     },
+     "material": "papel",
+     "precos": [
+      "sabao_po_kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pinho-velho",
+   "nome": "Pinho Velho",
+   "grupo": "limpeza",
+   "faixa": "genérica",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1961,
+   "dono": "Indústrias Químicas Piraju",
+   "ideia": "O cheiro do corredor do prédio.",
+   "cores": {
+    "fundo": "#134a2c",
+    "tinta": "#f0e4b8"
+   },
+   "logo": "logos/pinho-velho.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "desinfetante",
+     "nome": "Desinfetante de pinho 500 ml",
+     "forma": "rótulo de frasco",
+     "arte": "embalagens/desinfetante.svg",
+     "arte_mm": [
+      80,
+      110
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 80,
+      "alt": 110
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "unha-e-carne",
+   "nome": "Unha e Carne",
+   "grupo": "limpeza",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1988,
+   "dono": "Fibras Unha e Carne",
+   "ideia": "Esponja de dois lados que não se largam.",
+   "cores": {
+    "fundo": "#f3e04a",
+    "tinta": "#1d6b3c"
+   },
+   "logo": "logos/unha-e-carne.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "esponja",
+     "nome": "Esponja dupla face",
+     "forma": "luva de papel",
+     "arte": "embalagens/esponja.svg",
+     "arte_mm": [
+      115,
+      78
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 115,
+      "alt": 78
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "folgado",
+   "nome": "Folgado",
+   "grupo": "mercado",
+   "faixa": "genérica",
+   "lojas": [
+    "mercadinho",
+    "farmácia"
+   ],
+   "desde": 1999,
+   "dono": "Papéis Folgado",
+   "ideia": "Rolo grande para gente sem pressa.",
+   "cores": {
+    "fundo": "#dfeaf4",
+    "tinta": "#3b6ea5"
+   },
+   "logo": "logos/folgado.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "papel-hig",
+     "nome": "Papel higiênico, 12 rolos",
+     "forma": "fardo plástico, frente",
+     "arte": "embalagens/papel-hig.svg",
+     "arte_mm": [
+      330,
+      220
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 330,
+      "alt": 220
+     },
+     "material": "filme",
+     "precos": [
+      "papel_higienico"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itororo",
+   "nome": "Itororó",
+   "grupo": "refrigerante",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho",
+    "lanchonete"
+   ],
+   "desde": 1922,
+   "dono": "Fonte do Itororó",
+   "ideia": "A água da cantiga. Não achou, volta.",
+   "cores": {
+    "fundo": "#e9f3f6",
+    "tinta": "#15607a"
+   },
+   "logo": "logos/itororo.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "agua",
+     "nome": "Água mineral 510 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/agua.svg",
+     "arte_mm": [
+      210,
+      62
+     ],
+     "frente_mm": {
+      "x": -52,
+      "y": 0,
+      "larg": 76,
+      "alt": 62
+     },
+     "material": "filme",
+     "precos": [
+      "agua_500"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cola-bandeirante",
+   "nome": "Cola Bandeirante",
+   "grupo": "refrigerante",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho",
+    "lanchonete"
+   ],
+   "desde": 1958,
+   "dono": "Refrescos Bandeirante",
+   "ideia": "A cola que chegou depois e ficou mais barata.",
+   "cores": {
+    "fundo": "#3a1a5e",
+    "tinta": "#ffb43a"
+   },
+   "logo": "logos/cola-bandeirante.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "cola",
+     "nome": "Refrigerante de cola",
+     "forma": "lata 350 ml",
+     "arte": "embalagens/cola.svg",
+     "arte_mm": [
+      211,
+      115
+     ],
+     "frente_mm": {
+      "x": -52.75,
+      "y": 0,
+      "larg": 66,
+      "alt": 115
+     },
+     "material": "alumínio",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "guaraci",
+   "nome": "Guaraci",
+   "grupo": "refrigerante",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho",
+    "lanchonete"
+   ],
+   "desde": 1939,
+   "dono": "Refrescos Bandeirante",
+   "ideia": "Guaraná com o sol no nome.",
+   "cores": {
+    "fundo": "#c25408",
+    "tinta": "#fff6dc"
+   },
+   "logo": "logos/guaraci.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "guarana",
+     "nome": "Refrigerante de guaraná",
+     "forma": "lata 350 ml",
+     "arte": "embalagens/guarana.svg",
+     "arte_mm": [
+      211,
+      115
+     ],
+     "frente_mm": {
+      "x": -52.75,
+      "y": 0,
+      "larg": 66,
+      "alt": 115
+     },
+     "material": "alumínio",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "ideal",
+   "nome": "Ideal",
+   "grupo": "refrigerante",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho",
+    "lanchonete"
+   ],
+   "desde": 1931,
+   "dono": "Bebidas Ideal de Jundiaí",
+   "ideia": "Tutti-frutti em garrafa de vidro. O gosto não existe na natureza.",
+   "cores": {
+    "fundo": "#c91f5c",
+    "tinta": "#fff3c9"
+   },
+   "logo": "logos/ideal.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "ideal",
+     "nome": "Refrigerante de tutti-frutti 600 ml",
+     "forma": "rótulo de garrafa de vidro",
+     "arte": "embalagens/ideal.svg",
+     "arte_mm": [
+      95,
+      70
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 95,
+      "alt": 70
+     },
+     "material": "papel",
+     "precos": [],
+     "obs": "Rótulo oval, colado torto 2 graus em metade das garrafas."
+    }
+   ]
+  },
+  {
+   "id": "plantao",
+   "nome": "Plantão",
+   "grupo": "refrigerante",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho",
+    "lanchonete",
+    "farmácia"
+   ],
+   "desde": 2004,
+   "dono": "Plantão Bebidas",
+   "ideia": "Energético de quem dobrou o turno.",
+   "cores": {
+    "fundo": "#0d0f12",
+    "tinta": "#c8f031"
+   },
+   "logo": "logos/plantao.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "plantao",
+     "nome": "Bebida energética",
+     "forma": "lata 350 ml",
+     "arte": "embalagens/plantao.svg",
+     "arte_mm": [
+      211,
+      115
+     ],
+     "frente_mm": {
+      "x": -52.75,
+      "y": 0,
+      "larg": 66,
+      "alt": 115
+     },
+     "material": "alumínio",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "cambuci",
+   "nome": "Cambuci",
+   "grupo": "cerveja",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho",
+    "lanchonete"
+   ],
+   "desde": 1912,
+   "dono": "Cervejaria do Cambuci",
+   "ideia": "Pilsen de boteco, patrocina luminoso desde que existe luz.",
+   "cores": {
+    "fundo": "#f0d9a0",
+    "tinta": "#7a1a14"
+   },
+   "logo": "logos/cambuci.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "cerveja",
+     "nome": "Cerveja pilsen",
+     "forma": "lata 350 ml",
+     "arte": "embalagens/cerveja.svg",
+     "arte_mm": [
+      211,
+      115
+     ],
+     "frente_mm": {
+      "x": -52.75,
+      "y": 0,
+      "larg": 66,
+      "alt": 115
+     },
+     "material": "alumínio",
+     "precos": [
+      "cerveja_lata"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "madureira-preta",
+   "nome": "Madureira",
+   "grupo": "cerveja",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1908,
+   "dono": "Cervejaria do Cambuci",
+   "ideia": "Escura e doce. O avô tomava com ovo.",
+   "cores": {
+    "fundo": "#1c1210",
+    "tinta": "#d9a441"
+   },
+   "logo": "logos/madureira-preta.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "cerveja-escura",
+     "nome": "Cerveja escura 600 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/cerveja-escura.svg",
+     "arte_mm": [
+      95,
+      95
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 95,
+      "alt": 95
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "enxurrada",
+   "nome": "Enxurrada",
+   "grupo": "cerveja",
+   "faixa": "shopping",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 2016,
+   "dono": "três ex-publicitários",
+   "ideia": "Artesanal com nome de tragédia municipal.",
+   "cores": {
+    "fundo": "#0f3f4c",
+    "tinta": "#ff7a45"
+   },
+   "logo": "logos/enxurrada.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "enxurrada",
+     "nome": "IPA artesanal",
+     "forma": "lata 350 ml",
+     "arte": "embalagens/enxurrada.svg",
+     "arte_mm": [
+      211,
+      115
+     ],
+     "frente_mm": {
+      "x": -52.75,
+      "y": 0,
+      "larg": 66,
+      "alt": 115
+     },
+     "material": "alumínio",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "pau-a-pique",
+   "nome": "Pau-a-Pique",
+   "grupo": "cerveja",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1944,
+   "dono": "Alambique Pau-a-Pique",
+   "ideia": "Cachaça de rótulo torto e cabeça reta.",
+   "cores": {
+    "fundo": "#d9c29a",
+    "tinta": "#5a2a14"
+   },
+   "logo": "logos/pau-a-pique.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "cachaca",
+     "nome": "Cachaça 700 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/cachaca.svg",
+     "arte_mm": [
+      95,
+      115
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 95,
+      "alt": 115
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "vento-leste",
+   "nome": "Vento Leste",
+   "grupo": "salgadinho",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho"
+   ],
+   "desde": 1955,
+   "dono": "Polvilhos Vento Leste",
+   "ideia": "Metade é ar, e o ar é a melhor parte.",
+   "cores": {
+    "fundo": "#f3f0e4",
+    "tinta": "#0d5c63"
+   },
+   "logo": "logos/vento-leste.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "polvilho",
+     "nome": "Biscoito de polvilho 100 g",
+     "forma": "saco, frente",
+     "arte": "embalagens/polvilho.svg",
+     "arte_mm": [
+      190,
+      250
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 190,
+      "alt": 250
+     },
+     "material": "filme",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "barulho",
+   "nome": "Barulho",
+   "grupo": "salgadinho",
+   "faixa": "mercado",
+   "lojas": [
+    "mercadinho",
+    "lanchonete"
+   ],
+   "desde": 1997,
+   "dono": "Barulho Alimentos",
+   "ideia": "Salgadinho que não se come escondido.",
+   "cores": {
+    "fundo": "#e8442a",
+    "tinta": "#fff04d"
+   },
+   "logo": "logos/barulho.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "salgadinho",
+     "nome": "Salgadinho de milho, queijo, 90 g",
+     "forma": "saco, frente",
+     "arte": "embalagens/salgadinho.svg",
+     "arte_mm": [
+      170,
+      230
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 170,
+      "alt": 230
+     },
+     "material": "filme metalizado",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "tesouro",
+   "nome": "Tesouro",
+   "grupo": "chocolate",
+   "faixa": "mercado",
+   "lojas": [
+    "padaria",
+    "mercadinho",
+    "farmácia"
+   ],
+   "desde": 1949,
+   "dono": "Chocolates Tesouro",
+   "ideia": "A barra que a mãe esconde e todo mundo acha.",
+   "cores": {
+    "fundo": "#4a1f14",
+    "tinta": "#e3b04b"
+   },
+   "logo": "logos/tesouro.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "chocolate",
+     "nome": "Chocolate ao leite 90 g",
+     "forma": "barra, frente",
+     "arte": "embalagens/chocolate.svg",
+     "arte_mm": [
+      160,
+      76
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 160,
+      "alt": 76
+     },
+     "material": "papel e alumínio",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "troco",
+   "nome": "Troco",
+   "grupo": "chocolate",
+   "faixa": "genérica",
+   "lojas": [
+    "padaria",
+    "mercadinho",
+    "farmácia",
+    "lanchonete"
+   ],
+   "desde": 1986,
+   "dono": "Balas Troco",
+   "ideia": "A bala que o caixa dá quando falta moeda.",
+   "cores": {
+    "fundo": "#ffffff",
+    "tinta": "#1e8a4c"
+   },
+   "logo": "logos/troco.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "bala",
+     "nome": "Bala de hortelã",
+     "forma": "papel de bala aberto",
+     "arte": "embalagens/bala.svg",
+     "arte_mm": [
+      70,
+      45
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 70,
+      "alt": 45
+     },
+     "material": "filme",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "teimoso",
+   "nome": "Teimoso",
+   "grupo": "chocolate",
+   "faixa": "genérica",
+   "lojas": [
+    "padaria",
+    "mercadinho"
+   ],
+   "desde": 1990,
+   "dono": "Balas Troco",
+   "ideia": "O chiclete perde o gosto e fica.",
+   "cores": {
+    "fundo": "#ff5f9e",
+    "tinta": "#2b1a5a"
+   },
+   "logo": "logos/teimoso.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "chiclete",
+     "nome": "Goma de mascar",
+     "forma": "caixinha, frente",
+     "arte": "embalagens/chiclete.svg",
+     "arte_mm": [
+      58,
+      30
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 58,
+      "alt": 30
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "nevasca",
+   "nome": "Nevasca",
+   "grupo": "comida e lanche",
+   "faixa": "rua",
+   "lojas": [
+    "padaria",
+    "mercadinho",
+    "lanchonete"
+   ],
+   "desde": 1967,
+   "dono": "Sorveteria Nevasca",
+   "ideia": "Sorvete de fábrica de bairro, com palito premiado.",
+   "cores": {
+    "fundo": "#dff3f6",
+    "tinta": "#d4477a"
+   },
+   "logo": "logos/nevasca.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "picole",
+     "nome": "Picolé de limão",
+     "forma": "embalagem, frente",
+     "arte": "embalagens/picole.svg",
+     "arte_mm": [
+      75,
+      165
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 75,
+      "alt": 165
+     },
+     "material": "filme",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "irmaos-tanaka",
+   "nome": "Mercado Irmãos Tanaka",
+   "grupo": "mercado",
+   "faixa": "rua",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1969,
+   "dono": "Hideo e Mário Tanaka",
+   "ideia": "Vende fiado para quem devolve o engradado.",
+   "cores": {
+    "fundo": "#1c7a44",
+    "tinta": "#fff6d8"
+   },
+   "logo": "logos/irmaos-tanaka.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "sacola-tanaka",
+     "nome": "Sacola do mercado",
+     "forma": "sacola plástica, frente",
+     "arte": "embalagens/sacola-tanaka.svg",
+     "arte_mm": [
+      300,
+      420
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 300,
+      "alt": 420
+     },
+     "material": "filme",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "rua-de-baixo",
+   "nome": "Rua de Baixo",
+   "grupo": "roupa e tênis",
+   "faixa": "rua",
+   "lojas": [
+    "roupa de rua"
+   ],
+   "desde": 2011,
+   "dono": "coletivo da Vila Jacuí",
+   "ideia": "Camiseta com o nome do ônibus que passa na porta de casa.",
+   "cores": {
+    "fundo": "#111111",
+    "tinta": "#f2f2ee"
+   },
+   "logo": "logos/rua-de-baixo.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "camiseta-linha",
+     "nome": "Estampa Ponto Final",
+     "forma": "estampa de camiseta, peito",
+     "arte": "embalagens/camiseta-linha.svg",
+     "arte_mm": [
+      280,
+      320
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 280,
+      "alt": 320
+     },
+     "material": "algodão",
+     "precos": [
+      "camiseta"
+     ]
+    },
+    {
+     "id": "camiseta-chuva",
+     "nome": "Estampa Chove Aqui Também",
+     "forma": "estampa de camiseta, costas",
+     "arte": "embalagens/camiseta-chuva.svg",
+     "arte_mm": [
+      280,
+      320
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 280,
+      "alt": 320
+     },
+     "material": "algodão",
+     "precos": []
+    },
+    {
+     "id": "etiqueta-rdb",
+     "nome": "Etiqueta de papel",
+     "forma": "etiqueta pendurada",
+     "arte": "embalagens/etiqueta-rdb.svg",
+     "arte_mm": [
+      55,
+      95
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 55,
+      "alt": 95
+     },
+     "material": "papel",
+     "precos": []
+    },
+    {
+     "id": "sacola-rdb",
+     "nome": "Sacola da loja",
+     "forma": "sacola de papel, frente",
+     "arte": "embalagens/sacola-rdb.svg",
+     "arte_mm": [
+      260,
+      330
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 260,
+      "alt": 330
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "varzea-preta",
+   "nome": "Várzea Preta",
+   "grupo": "roupa e tênis",
+   "faixa": "rua",
+   "lojas": [
+    "roupa de rua"
+   ],
+   "desde": 1954,
+   "dono": "Calçados Moreti",
+   "ideia": "Chuteira de couro preto. Colorida, só a meia.",
+   "cores": {
+    "fundo": "#161616",
+    "tinta": "#e9e2cf"
+   },
+   "logo": "logos/varzea-preta.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "caixa-tenis",
+     "nome": "Caixa de tênis",
+     "forma": "tampa",
+     "arte": "embalagens/caixa-tenis.svg",
+     "arte_mm": [
+      330,
+      200
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 330,
+      "alt": 200
+     },
+     "material": "papelão",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "tatame",
+   "nome": "Tatame",
+   "grupo": "roupa e tênis",
+   "faixa": "genérica",
+   "lojas": [
+    "roupa de rua",
+    "mercadinho"
+   ],
+   "desde": 1973,
+   "dono": "Borrachas Tatame",
+   "ideia": "Chinelo que já foi a dois velórios e a um casamento.",
+   "cores": {
+    "fundo": "#e6dcc3",
+    "tinta": "#1f5a3c"
+   },
+   "logo": "logos/tatame.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "cartela-chinelo",
+     "nome": "Cartela do chinelo",
+     "forma": "cartela pendurada",
+     "arte": "embalagens/cartela-chinelo.svg",
+     "arte_mm": [
+      95,
+      60
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 95,
+      "alt": 60
+     },
+     "material": "papelão",
+     "precos": []
+    }
+   ],
+   "cuidado": "Tira com padrão de palha trançada, nunca o de grãos de arroz."
+  },
+  {
+   "id": "bras-1140",
+   "nome": "Brás 1140",
+   "grupo": "roupa e tênis",
+   "faixa": "genérica",
+   "lojas": [
+    "roupa de rua"
+   ],
+   "desde": 1985,
+   "dono": "a dona Mercedes e as cunhadas",
+   "ideia": "Compra de madrugada, vende de tarde.",
+   "cores": {
+    "fundo": "#f5d21f",
+    "tinta": "#111111"
+   },
+   "logo": "logos/bras-1140.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "carretel",
+   "nome": "Carretel",
+   "grupo": "roupa e tênis",
+   "faixa": "shopping",
+   "lojas": [
+    "shopping"
+   ],
+   "desde": 1993,
+   "dono": "Grupo Carretel",
+   "ideia": "A mesma blusa em todos os shoppings do país.",
+   "cores": {
+    "fundo": "#e4412f",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/carretel.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "trapo",
+   "nome": "Trapo",
+   "grupo": "roupa e tênis",
+   "faixa": "shopping",
+   "lojas": [
+    "roupa de rua"
+   ],
+   "desde": 2017,
+   "dono": "dois sócios que não usam Trapo",
+   "ideia": "Camiseta básica pelo preço de um terno. Tem fila.",
+   "cores": {
+    "fundo": "#d9d3c4",
+    "tinta": "#1c1c1c"
+   },
+   "logo": "logos/trapo.svg",
+   "letreiro": "letreiros/trapo.svg",
+   "produtos": []
+  },
+  {
+   "id": "alfazema-77",
+   "nome": "Alfazema 77",
+   "grupo": "roupa e tênis",
+   "faixa": "shopping",
+   "lojas": [
+    "roupa de rua"
+   ],
+   "desde": 2015,
+   "dono": "Beatriz Campolim",
+   "ideia": "Linho para quem viaja de ônibus e chega sem amassar.",
+   "cores": {
+    "fundo": "#e9e4ee",
+    "tinta": "#7a6a42"
+   },
+   "logo": "logos/alfazema-77.svg",
+   "letreiro": "letreiros/alfazema-77.svg",
+   "produtos": [
+    {
+     "id": "sacola-alfazema",
+     "nome": "Sacola da loja",
+     "forma": "sacola de papel, frente",
+     "arte": "embalagens/sacola-alfazema.svg",
+     "arte_mm": [
+      240,
+      320
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 240,
+      "alt": 320
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "casa-esteves",
+   "nome": "Casa Esteves",
+   "grupo": "roupa e tênis",
+   "faixa": "rua",
+   "lojas": [
+    "shopping"
+   ],
+   "desde": 1951,
+   "dono": "os netos do Esteves",
+   "ideia": "Uniforme, enxoval e roupa de batizado.",
+   "cores": {
+    "fundo": "#efe8d8",
+    "tinta": "#4a2a7a"
+   },
+   "logo": "logos/casa-esteves.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "no-cego",
+   "nome": "Nó Cego",
+   "grupo": "roupa e tênis",
+   "faixa": "luxo",
+   "lojas": [
+    "luxo"
+   ],
+   "desde": 1978,
+   "dono": "Alfaiataria Nó Cego",
+   "ideia": "Gravata de advogado que nunca perdeu, segundo ele.",
+   "cores": {
+    "fundo": "#1b2438",
+    "tinta": "#d8c08a"
+   },
+   "logo": "logos/no-cego.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "quatrocentao",
+   "nome": "Quatrocentão",
+   "grupo": "roupa e tênis",
+   "faixa": "luxo",
+   "lojas": [
+    "luxo"
+   ],
+   "desde": 1926,
+   "dono": "a família prefere não comentar",
+   "ideia": "Bolsa cara com brasão que ninguém confere.",
+   "cores": {
+    "fundo": "#2a1a14",
+    "tinta": "#caa45a"
+   },
+   "logo": "logos/quatrocentao.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "meridiano",
+   "nome": "Meridiano",
+   "grupo": "roupa e tênis",
+   "faixa": "luxo",
+   "lojas": [
+    "luxo"
+   ],
+   "desde": 1938,
+   "dono": "Relojoaria Meridiano",
+   "ideia": "Relógio que atrasa com elegância.",
+   "cores": {
+    "fundo": "#0f1e1a",
+    "tinta": "#d9c58f"
+   },
+   "logo": "logos/meridiano.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "drogaria-sossego",
+   "nome": "Drogaria Sossego",
+   "grupo": "farmácia",
+   "faixa": "rua",
+   "lojas": [
+    "farmácia"
+   ],
+   "desde": 1976,
+   "dono": "seu Amadeu e a filha farmacêutica",
+   "ideia": "Aberta quando a dor aperta.",
+   "cores": {
+    "fundo": "#0f8a6a",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/drogaria-sossego.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "sacola-sossego",
+     "nome": "Sacola da farmácia",
+     "forma": "saquinho de papel",
+     "arte": "embalagens/sacola-sossego.svg",
+     "arte_mm": [
+      150,
+      220
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 150,
+      "alt": 220
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "araucaria",
+   "nome": "Laboratório Araucária",
+   "grupo": "farmácia",
+   "faixa": "genérica",
+   "lojas": [
+    "farmácia"
+   ],
+   "desde": 1963,
+   "dono": "Laboratório Araucária",
+   "ideia": "Caixa branca, nome comprido, bula do tamanho de um lençol.",
+   "cores": {
+    "fundo": "#ffffff",
+    "tinta": "#2a6b58"
+   },
+   "logo": "logos/araucaria.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "caixa-remedio",
+     "nome": "Comprimidos, caixa genérica",
+     "forma": "caixa, frente",
+     "arte": "embalagens/caixa-remedio.svg",
+     "arte_mm": [
+      120,
+      55
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 120,
+      "alt": 55
+     },
+     "material": "papel",
+     "precos": [
+      "analgesico_gen",
+      "antitermico_gen",
+      "antigases_gen"
+     ],
+     "obs": "Sem nome de substância, dose ou promessa: o jogo não ensina a usar remédio."
+    }
+   ],
+   "cuidado": "Sem tarja amarela com G, que é marca oficial de genérico, e sem dose nem promessa."
+  },
+  {
+   "id": "remendo",
+   "nome": "Remendo",
+   "grupo": "farmácia",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia",
+    "mercadinho"
+   ],
+   "desde": 1981,
+   "dono": "Curativos Remendo",
+   "ideia": "Curativo para joelho e para segunda-feira.",
+   "cores": {
+    "fundo": "#f3c9a4",
+    "tinta": "#a8321f"
+   },
+   "logo": "logos/remendo.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "curativo",
+     "nome": "Curativos, 10 unidades",
+     "forma": "caixinha, frente",
+     "arte": "embalagens/curativo.svg",
+     "arte_mm": [
+      100,
+      70
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 70
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "alvura",
+   "nome": "Alvura",
+   "grupo": "farmácia",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia",
+    "mercadinho"
+   ],
+   "desde": 1950,
+   "dono": "Indústrias Químicas Piraju",
+   "ideia": "Creme dental de hortelã brava.",
+   "cores": {
+    "fundo": "#ffffff",
+    "tinta": "#0e8f9a"
+   },
+   "logo": "logos/alvura.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "dental",
+     "nome": "Creme dental 90 g",
+     "forma": "caixa comprida, frente",
+     "arte": "embalagens/dental.svg",
+     "arte_mm": [
+      190,
+      42
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 190,
+      "alt": 42
+     },
+     "material": "papel",
+     "precos": [
+      "creme_dental"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fulo",
+   "nome": "Fulô",
+   "grupo": "cosmético",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia",
+    "mercadinho"
+   ],
+   "desde": 1947,
+   "dono": "Perfumaria Fulô",
+   "ideia": "O sabonete da visita.",
+   "cores": {
+    "fundo": "#f6e3e4",
+    "tinta": "#8f2f55"
+   },
+   "logo": "logos/fulo.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "sabonete",
+     "nome": "Sabonete 85 g",
+     "forma": "caixinha, frente",
+     "arte": "embalagens/sabonete.svg",
+     "arte_mm": [
+      95,
+      60
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 95,
+      "alt": 60
+     },
+     "material": "papel",
+     "precos": [
+      "sabonete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cachoeira",
+   "nome": "Cachoeira",
+   "grupo": "cosmético",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia",
+    "mercadinho"
+   ],
+   "desde": 1979,
+   "dono": "Perfumaria Fulô",
+   "ideia": "Xampu de todos os cabelos, e todos mesmo.",
+   "cores": {
+    "fundo": "#0b6e78",
+    "tinta": "#eafcf6"
+   },
+   "logo": "logos/cachoeira.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "xampu",
+     "nome": "Xampu 350 ml",
+     "forma": "rótulo de frasco",
+     "arte": "embalagens/xampu.svg",
+     "arte_mm": [
+      62,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 62,
+      "alt": 120
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "meio-dia",
+   "nome": "Meio-Dia",
+   "grupo": "farmácia",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia"
+   ],
+   "desde": 1992,
+   "dono": "Laboratório Araucária",
+   "ideia": "Protetor para quem espera ônibus sem cobertura.",
+   "cores": {
+    "fundo": "#ffc928",
+    "tinta": "#b02c0c"
+   },
+   "logo": "logos/meio-dia.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "protetor",
+     "nome": "Protetor solar 120 ml",
+     "forma": "rótulo de bisnaga",
+     "arte": "embalagens/protetor.svg",
+     "arte_mm": [
+      70,
+      130
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 70,
+      "alt": 130
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "maruim",
+   "nome": "Maruim",
+   "grupo": "farmácia",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia"
+   ],
+   "desde": 1987,
+   "dono": "Laboratório Araucária",
+   "ideia": "Repelente com o retrato do inimigo na frente.",
+   "cores": {
+    "fundo": "#1f4d2b",
+    "tinta": "#f5e663"
+   },
+   "logo": "logos/maruim.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "repelente",
+     "nome": "Repelente 100 ml",
+     "forma": "rótulo de frasco",
+     "arte": "embalagens/repelente.svg",
+     "arte_mm": [
+      62,
+      100
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 62,
+      "alt": 100
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "juizo",
+   "nome": "Juízo",
+   "grupo": "farmácia",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia"
+   ],
+   "desde": 1998,
+   "dono": "Látex Juízo",
+   "ideia": "O conselho da mãe, em pacote com três.",
+   "cores": {
+    "fundo": "#22264f",
+    "tinta": "#ffd23f"
+   },
+   "logo": "logos/juizo.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "juizo",
+     "nome": "Preservativos, 3 unidades",
+     "forma": "caixinha, frente",
+     "arte": "embalagens/juizo.svg",
+     "arte_mm": [
+      62,
+      72
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 62,
+      "alt": 72
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "lanches-recreio",
+   "nome": "Lanches Recreio",
+   "grupo": "comida e lanche",
+   "faixa": "rua",
+   "lojas": [
+    "lanchonete"
+   ],
+   "desde": 1977,
+   "dono": "Ademir e a chapa",
+   "ideia": "A mesma chapa desde 1977. O gosto é dela.",
+   "cores": {
+    "fundo": "#f2c21a",
+    "tinta": "#c01f1f"
+   },
+   "logo": "logos/lanches-recreio.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "papel-lanche",
+     "nome": "Papel de lanche",
+     "forma": "folha antigordura",
+     "arte": "embalagens/papel-lanche.svg",
+     "arte_mm": [
+      300,
+      300
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 300,
+      "alt": 300
+     },
+     "material": "papel",
+     "precos": [
+      "lanche_carne"
+     ]
+    },
+    {
+     "id": "copo-recreio",
+     "nome": "Copo 500 ml",
+     "forma": "copo de papel aberto",
+     "arte": "embalagens/copo-recreio.svg",
+     "arte_mm": [
+      280,
+      130
+     ],
+     "frente_mm": {
+      "x": -70,
+      "y": 0,
+      "larg": 110,
+      "alt": 130
+     },
+     "material": "papel",
+     "precos": [
+      "combo_lanche"
+     ]
+    },
+    {
+     "id": "caixa-batata",
+     "nome": "Caixinha de batata",
+     "forma": "caixinha, frente",
+     "arte": "embalagens/caixa-batata.svg",
+     "arte_mm": [
+      100,
+      125
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 100,
+      "alt": 125
+     },
+     "material": "papel",
+     "precos": [],
+     "obs": "Listra deitada e creme de propósito: caixa vermelha lisa com amarelo é cara de rede conhecida."
+    }
+   ]
+  },
+  {
+   "id": "golden-ronalds",
+   "nome": "Golden Ronalds",
+   "grupo": "comida e lanche",
+   "faixa": "shopping",
+   "lojas": [
+    "lanchonete"
+   ],
+   "desde": 1987,
+   "dono": "Ronaldo Dourado e filho, Ronaldo",
+   "ideia": "Dois Ronaldos, pai e filho, com mania de clube de campo.",
+   "cores": {
+    "fundo": "#143c2c",
+    "tinta": "#d8b566"
+   },
+   "logo": "logos/golden-ronalds.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "caixa-golden",
+     "nome": "Caixa de lanche",
+     "forma": "caixa, tampa",
+     "arte": "embalagens/caixa-golden.svg",
+     "arte_mm": [
+      110,
+      110
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 110,
+      "alt": 110
+     },
+     "material": "papel",
+     "precos": [],
+     "obs": "Verde-garrafa e latão, clube de campo. Sem M, sem arco, sem palhaço, sem vermelho com amarelo."
+    }
+   ],
+   "cuidado": "Nome criado pelo Victor, perto de uma rede real de lanchonetes. Por isso nada no desenho lembra ela: verde-garrafa e latão, letra de clube, dois R em espelho. Proibido: M, arco, palhaço, vermelho com amarelo, balcão em cores vivas."
+  },
+  {
+   "id": "duas-maos",
+   "nome": "Duas Mãos",
+   "grupo": "comida e lanche",
+   "faixa": "mercado",
+   "lojas": [
+    "lanchonete",
+    "mercadinho"
+   ],
+   "desde": 1972,
+   "dono": "Molhos Duas Mãos",
+   "ideia": "O sachê que nunca abre com uma.",
+   "cores": {
+    "fundo": "#fff4dd",
+    "tinta": "#c22a1e"
+   },
+   "logo": "logos/duas-maos.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "sache",
+     "nome": "Sachê de ketchup",
+     "forma": "sachê",
+     "arte": "embalagens/sache.svg",
+     "arte_mm": [
+      85,
+      45
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85,
+      "alt": 45
+     },
+     "material": "filme",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "boxxo",
+   "nome": "Boxxo",
+   "grupo": "mercado",
+   "faixa": "rua",
+   "lojas": [
+    "conveniência"
+   ],
+   "desde": 2020,
+   "dono": "Grupo Boxxo",
+   "ideia": "Uma em cada esquina, e outra na esquina de frente.",
+   "cores": {
+    "fundo": "#3a1f6b",
+    "tinta": "#ffb14a"
+   },
+   "logo": "logos/boxxo.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "copo-boxxo",
+     "nome": "Copo de café 300 ml",
+     "forma": "copo de papel aberto",
+     "arte": "embalagens/copo-boxxo.svg",
+     "arte_mm": [
+      250,
+      95
+     ],
+     "frente_mm": {
+      "x": -62,
+      "y": 0,
+      "larg": 90,
+      "alt": 95
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ],
+   "cuidado": "Nome criado pelo Victor, perto de uma rede real de conveniência. Roxo e laranja-claro, minúscula, caixa aberta. Proibido: vermelho com amarelo, letra pesada em faixa vermelha."
+  },
+  {
+   "id": "jabuca",
+   "nome": "Jabuca",
+   "grupo": "celular",
+   "faixa": "luxo",
+   "lojas": [
+    "celular"
+   ],
+   "desde": 2007,
+   "dono": "Jabuca do Brasil",
+   "ideia": "A fruta que nasce no tronco e o carregador que não serve em nada.",
+   "cores": {
+    "fundo": "#f5f5f3",
+    "tinta": "#2a1833"
+   },
+   "logo": "logos/jabuca.svg",
+   "letreiro": null,
+   "produtos": [],
+   "cuidado": "Fruta inteira no galho. Nunca fruta mordida, nunca folha solta em cima."
+  },
+  {
+   "id": "taquara",
+   "nome": "Taquara",
+   "grupo": "celular",
+   "faixa": "genérica",
+   "lojas": [
+    "celular"
+   ],
+   "desde": 2012,
+   "dono": "Taquara Eletrônica",
+   "ideia": "Trinca a tela e continua. A bateria dura até a volta.",
+   "cores": {
+    "fundo": "#1f7a53",
+    "tinta": "#eaffef"
+   },
+   "logo": "logos/taquara.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "linha-cruzada",
+   "nome": "Linha Cruzada",
+   "grupo": "operadora",
+   "faixa": "mercado",
+   "lojas": [
+    "celular"
+   ],
+   "desde": 1998,
+   "dono": "Consórcio Linha Cruzada",
+   "ideia": "Fala com você sem você ligar.",
+   "cores": {
+    "fundo": "#0f1c24",
+    "tinta": "#ff7b5a"
+   },
+   "logo": "logos/linha-cruzada.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "viva-voz",
+   "nome": "Viva-Voz",
+   "grupo": "operadora",
+   "faixa": "mercado",
+   "lojas": [
+    "celular"
+   ],
+   "desde": 2003,
+   "dono": "Viva-Voz Telecom",
+   "ideia": "Plano ilimitado, com limite.",
+   "cores": {
+    "fundo": "#5a1fd1",
+    "tinta": "#fff25a"
+   },
+   "logo": "logos/viva-voz.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "banco-kafta",
+   "nome": "Banco Kafta",
+   "grupo": "banco",
+   "faixa": "shopping",
+   "lojas": [
+    "banco"
+   ],
+   "desde": 1953,
+   "dono": "do Victor",
+   "ideia": "Seu dinheiro no espeto.",
+   "cores": {
+    "fundo": "#5a1626",
+    "tinta": "#f3e4c4"
+   },
+   "logo": "logos/banco-kafta.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "sao-tome",
+   "nome": "São Tomé",
+   "grupo": "banco",
+   "faixa": "shopping",
+   "lojas": [
+    "banco"
+   ],
+   "desde": 1968,
+   "dono": "do Victor",
+   "ideia": "Só acredito vendo o extrato.",
+   "cores": {
+    "fundo": "#5b2a86",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/sao-tome.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "tedesco",
+   "nome": "Tedesco",
+   "grupo": "banco",
+   "faixa": "shopping",
+   "lojas": [
+    "banco"
+   ],
+   "desde": 1943,
+   "dono": "do Victor",
+   "ideia": "Juros com pontualidade.",
+   "cores": {
+    "fundo": "#123c2a",
+    "tinta": "#e0ae2c"
+   },
+   "logo": "logos/tedesco.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "iownu",
+   "nome": "IOWNU",
+   "grupo": "banco",
+   "faixa": "shopping",
+   "lojas": [
+    "banco"
+   ],
+   "desde": 1944,
+   "dono": "do Victor",
+   "ideia": "Relaxa, você já é nosso.",
+   "cores": {
+    "fundo": "#101210",
+    "tinta": "#b8f02c"
+   },
+   "logo": "logos/iownu.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "banco-do-latino",
+   "nome": "Banco do Latino",
+   "grupo": "banco",
+   "faixa": "rua",
+   "lojas": [
+    "banco"
+   ],
+   "desde": 1935,
+   "dono": "do Victor",
+   "ideia": "Parcelamos até a saudade.",
+   "cores": {
+    "fundo": "#b8502e",
+    "tinta": "#7fe0d4"
+   },
+   "logo": "logos/banco-do-latino.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "petrogama",
+   "nome": "Petrogama",
+   "grupo": "posto",
+   "faixa": "rua",
+   "lojas": [
+    "posto"
+   ],
+   "desde": 1956,
+   "dono": "Companhia Petrogama",
+   "ideia": "Séria como repartição, cara como combustível.",
+   "cores": {
+    "fundo": "#0b3a6f",
+    "tinta": "#f4f4ec"
+   },
+   "logo": "logos/petrogama.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "trevo-novo",
+   "nome": "Posto Trevo Novo",
+   "grupo": "posto",
+   "faixa": "genérica",
+   "lojas": [
+    "posto"
+   ],
+   "desde": 2001,
+   "dono": "muda todo ano",
+   "ideia": "Bandeira branca, faixa amarela, preço com três casas.",
+   "cores": {
+    "fundo": "#ffffff",
+    "tinta": "#1f8a3b"
+   },
+   "logo": "logos/trevo-novo.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "casca",
+   "nome": "Casca",
+   "grupo": "cosmético",
+   "faixa": "luxo",
+   "lojas": [
+    "shopping"
+   ],
+   "desde": 2013,
+   "dono": "Lia Tamandaré",
+   "ideia": "Creme de casca de árvore com nome de árvore em latim.",
+   "cores": {
+    "fundo": "#e8e0d3",
+    "tinta": "#4b4a36"
+   },
+   "logo": "logos/casca.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "moca-do-tempo",
+   "nome": "Moça do Tempo",
+   "grupo": "cosmético",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia"
+   ],
+   "desde": 1984,
+   "dono": "Cosméticos Aurélia",
+   "ideia": "Batom que aguenta chuva de março.",
+   "cores": {
+    "fundo": "#f2b9c2",
+    "tinta": "#7a1537"
+   },
+   "logo": "logos/moca-do-tempo.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "casa-propria",
+   "nome": "Casa Própria",
+   "grupo": "móveis",
+   "faixa": "rua",
+   "lojas": [
+    "móveis"
+   ],
+   "desde": 1966,
+   "dono": "Grupo Casa Própria",
+   "ideia": "Vende o sofá em 24 vezes e o sonho em 360.",
+   "cores": {
+    "fundo": "#ffdf2e",
+    "tinta": "#b3151f"
+   },
+   "logo": "logos/casa-propria.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "cupim",
+   "nome": "Cupim",
+   "grupo": "móveis",
+   "faixa": "luxo",
+   "lojas": [
+    "móveis"
+   ],
+   "desde": 2009,
+   "dono": "ateliê Cupim",
+   "ideia": "Cadeira de madeira de demolição, em que ninguém pode sentar.",
+   "cores": {
+    "fundo": "#efeae1",
+    "tinta": "#8a4b22"
+   },
+   "logo": "logos/cupim.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "geada",
+   "nome": "Geada",
+   "grupo": "eletrodoméstico",
+   "faixa": "mercado",
+   "lojas": [
+    "móveis"
+   ],
+   "desde": 1954,
+   "dono": "Refrigeração Geada",
+   "ideia": "A geladeira que faz mais barulho que o vizinho.",
+   "cores": {
+    "fundo": "#d9e8ef",
+    "tinta": "#1a4a78"
+   },
+   "logo": "logos/geada.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "ventania",
+   "nome": "Ventania",
+   "grupo": "eletrodoméstico",
+   "faixa": "mercado",
+   "lojas": [
+    "móveis"
+   ],
+   "desde": 1969,
+   "dono": "Motores Ventania",
+   "ideia": "Três velocidades: pouco, pouco e avião.",
+   "cores": {
+    "fundo": "#0c7f8c",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/ventania.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "telinha",
+   "nome": "Telinha",
+   "grupo": "eletrodoméstico",
+   "faixa": "mercado",
+   "lojas": [
+    "móveis"
+   ],
+   "desde": 1977,
+   "dono": "Telinha da Amazônia",
+   "ideia": "Hoje tem 85 polegadas e o nome ficou.",
+   "cores": {
+    "fundo": "#17171b",
+    "tinta": "#f5f5f0"
+   },
+   "logo": "logos/telinha.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "segunda-feira",
+   "nome": "Academia Segunda-Feira",
+   "grupo": "academia",
+   "faixa": "shopping",
+   "lojas": [
+    "academia"
+   ],
+   "desde": 2010,
+   "dono": "Rede Segunda-Feira",
+   "ideia": "Lota em janeiro.",
+   "cores": {
+    "fundo": "#101418",
+    "tinta": "#9dff5a"
+   },
+   "logo": "logos/segunda-feira.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "ferro-velho",
+   "nome": "Ferro Velho",
+   "grupo": "academia",
+   "faixa": "rua",
+   "lojas": [
+    "academia"
+   ],
+   "desde": 1982,
+   "dono": "Marcão",
+   "ideia": "Anilha enferrujada, som alto e ninguém filmando.",
+   "cores": {
+    "fundo": "#b5532a",
+    "tinta": "#1a1412"
+   },
+   "logo": "logos/ferro-velho.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "dom-casmurro",
+   "nome": "Colégio Dom Casmurro",
+   "grupo": "escola",
+   "faixa": "shopping",
+   "lojas": [
+    "escola"
+   ],
+   "desde": 1949,
+   "dono": "Irmãos Escobar",
+   "ideia": "Boa escola, muita reunião de pais.",
+   "cores": {
+    "fundo": "#20304f",
+    "tinta": "#e8d9b5"
+   },
+   "logo": "logos/dom-casmurro.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "vai-cair",
+   "nome": "Vai Cair",
+   "grupo": "escola",
+   "faixa": "rua",
+   "lojas": [
+    "escola"
+   ],
+   "desde": 1996,
+   "dono": "professor Gilmar",
+   "ideia": "Cursinho que promete adivinhar a prova.",
+   "cores": {
+    "fundo": "#fff04a",
+    "tinta": "#d3202a"
+   },
+   "logo": "logos/vai-cair.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "verbo-to-be",
+   "nome": "Verbo To Be",
+   "grupo": "escola",
+   "faixa": "rua",
+   "lojas": [
+    "escola"
+   ],
+   "desde": 1989,
+   "dono": "Rede Verbo",
+   "ideia": "Inglês em dezoito meses, há trinta anos.",
+   "cores": {
+    "fundo": "#1a56b8",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/verbo-to-be.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "vale-almoco",
+   "nome": "Vale Almoço",
+   "grupo": "banco",
+   "faixa": "mercado",
+   "lojas": [
+    "cartão"
+   ],
+   "desde": 1991,
+   "dono": "Vale Almoço Benefícios",
+   "ideia": "Aceito em todo lugar, menos neste.",
+   "cores": {
+    "fundo": "#ff6a2b",
+    "tinta": "#3a1206"
+   },
+   "logo": "logos/vale-almoco.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "sofa",
+   "nome": "Sofá",
+   "grupo": "streaming",
+   "faixa": "shopping",
+   "lojas": [
+    "streaming"
+   ],
+   "desde": 2015,
+   "dono": "Sofá Filmes",
+   "ideia": "Três horas escolhendo, vinte minutos de filme.",
+   "cores": {
+    "fundo": "#2b1140",
+    "tinta": "#ff8fb0"
+   },
+   "logo": "logos/sofa.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "vitrola",
+   "nome": "Vitrola",
+   "grupo": "streaming",
+   "faixa": "shopping",
+   "lojas": [
+    "streaming"
+   ],
+   "desde": 2012,
+   "dono": "Vitrola Música",
+   "ideia": "Toca o disco inteiro ou não toca.",
+   "cores": {
+    "fundo": "#e2543b",
+    "tinta": "#1b1110"
+   },
+   "logo": "logos/vitrola.svg",
+   "letreiro": null,
+   "produtos": []
+  },
+  {
+   "id": "boobies",
+   "nome": "Boobies",
+   "grupo": "corrida",
+   "faixa": "mercado",
+   "lojas": [
+    "app"
+   ],
+   "desde": 2014,
+   "dono": "do Victor",
+   "ideia": "O carro chega em três minutos há dez minutos.",
+   "cores": {
+    "fundo": "#000000",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/boobies.svg",
+   "letreiro": null,
+   "produtos": [],
+   "cuidado": "Nome do Victor. Só preto e branco, letra redonda, como ele pediu."
+  },
+  {
+   "id": "myfudi",
+   "nome": "MyFudi",
+   "grupo": "app de entrega",
+   "faixa": "mercado",
+   "lojas": [
+    "app"
+   ],
+   "desde": 2013,
+   "dono": "do Victor",
+   "ideia": "Comida quente, entregador molhado.",
+   "cores": {
+    "fundo": "#c8202b",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/myfudi.svg",
+   "letreiro": null,
+   "produtos": [],
+   "cuidado": "Nome do Victor. Vermelho pedido por ele; letra redonda minúscula diferente da rede real, sem sorriso no nome."
+  },
+  {
+   "id": "rio",
+   "nome": "Rio",
+   "grupo": "app de entrega",
+   "faixa": "shopping",
+   "lojas": [
+    "app"
+   ],
+   "desde": 2012,
+   "dono": "do Victor",
+   "ideia": "Chega amanhã. A caixa é dez vezes maior que a coisa.",
+   "cores": {
+    "fundo": "#123a3f",
+    "tinta": "#f7c873"
+   },
+   "logo": "logos/rio.svg",
+   "letreiro": null,
+   "produtos": [],
+   "cuidado": "Nome do Victor. Símbolo é o entregador de braços abertos no morro, nunca a estátua. Sem seta nem sorriso embaixo do nome."
+  }
+ ]
+}

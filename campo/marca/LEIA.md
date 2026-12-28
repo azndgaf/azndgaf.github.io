@@ -44,6 +44,17 @@ Abrir `mundo.html`. Dados em `mundo.json`. Prontos para colar, com a mesma ordem
 
 **O que não foi conferido:** loja de bairro com nome comum sempre terá xará de verdade; cuidei só para não bater com rede que eu conheça. Dos produtos, busquei Itororó e Cambuci; dos apps, Magrela, Baldeação e Jabuca; das rádios, Laje, Arquibancada e Bordão. O resto da lista ainda não teve busca. "Golden Ronalds" e "Boxxo" são criação do Victor e continuam parecidos com marcas grandes de propósito: por isso cor, símbolo e letra ficam longe delas.
 
+## Marcas e embalagens
+Abrir `marcas.html`. Tudo em `marcas.json`: nome, dono, ano, faixa, cores, ideia, logotipo e produtos. `logos/<marca>.svg`; `embalagens/<produto>.svg` em milímetros, tamanho real, arte plana.
+- **Lata e copo** vêm abertos. `frente_mm` diz qual pedaço olha para o freguês (x e y do meio, a partir do centro da arte).
+- `data-acabamento` em cada camada: metal, brilho, dourado, kraft, filme. A matéria é do Materiais.
+- Código de barras e tabela são desenho, não informação. Remédio não tem nome de substância, dose nem promessa.
+- Preço não mora aqui: `precos-marcas.json` liga cada id de `campo/economia/precos.json` à marca.
+- Para mudar: `ferramentas/marcas.py` e `embalagens.py`, depois `python3 ferramentas/gera_marcas.py`. Ele acusa arte fora do papel, camada vazia e contraste abaixo de 3.
+
+**Conferência das marcas.** Busca comum na web, sem achar produto igual no mesmo ramo: Bom Pasto, Dois Compadres, Guaraci, Fulô, Lavadeira, Juízo, Panelaço, Vento Leste, Alvura, Braba, Pau-a-Pique, Engenho Novo, Panela Preta, Nevasca, Plantão, Tatame, Maruim, Rua de Baixo, Cachoeira, Madureira, Folgado. Busca de loja não é registro: antes de vender o jogo, alguém precisa olhar no INPI. **As outras marcas não tiveram busca.**
+**Pontos fracos conhecidos.** Boobies (preto e branco) e MyFudi (vermelho e branco) têm nome e cor pedidos pelo Victor, e a cor é a mesma das empresas reais do ramo. O nome e a letra são outros; se ele topar, troco só a cor.
+
 ## Letras
 Todas OFL, via Fontsource. Licença de cada uma em `letras/licencas/`. O texto virou contorno e foi redesenhado (largura, peso, quina), então a fonte não vai para o jogo.
 
@@ -54,4 +65,6 @@ Todas OFL, via Fontsource. Licença de cada uma em `letras/licencas/`. O texto v
 | Terral | Ônibus sobre chassi VW registrado na Senatran |
 | Minuano, Regência | Carretas registradas |
 | DL | Versão do Chevette |
+| Três Marias (café) | Perto demais de uma marca grande de café; virou Madrugadeiro |
+| Tubaína (refrigerante) | Marca registrada; virou Ideal |
 | XD, KL, GRi | Toyota/Scion e Nissan; Jeep; Peugeot 405 |
