@@ -1,0 +1,659 @@
+[
+ {
+  "id": "doppelganger",
+  "nome": "Doppelgänger",
+  "pais_ficticio": "República Gemelar de Zwilling",
+  "historia": [
+   "Dois irmãos gêmeos brigaram pela patente do mesmo carro e o juiz deu ganho de causa aos dois.",
+   "Abriu fábrica no ABC em 1959 e desde então todo mundo jura que já viu aquele carro em outro lugar."
+  ],
+  "linguagem_de_desenho": [
+   "Tudo vem em par: dois copos por farol, dois filetes por grade, duas luzes por lanterna",
+   "Vinco duplo na lateral, dois riscos paralelos com 22 mm entre eles",
+   "Coluna C com dois rasgos gêmeos inclinados 12°, 60 x 9 mm",
+   "Superfície sóbria, quase plana, com raio de quina curto e constante"
+  ],
+  "emblema": {
+   "descricao": "Dois paralelogramos idênticos, deslocados 0,54 um do outro, como a mesma figura vista duas vezes. São os mesmos polígonos que já estão em campo/carros/hatch.py; muda só a moldura, de anel para octógono, para ficar longe de emblema redondo alemão.",
+   "cor": "#C9CDD2",
+   "moldura": "placa de octógono achatado, largura 2,0 e altura 1,5, borda de 0,08",
+   "poligonos": [
+    [
+     [-0.66, -0.42],
+     [-0.34, -0.42],
+     [0.12, 0.5],
+     [-0.2, 0.5]
+    ],
+    [
+     [-0.12, -0.42],
+     [0.2, -0.42],
+     [0.66, 0.5],
+     [0.34, 0.5]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "alemã popular de volume",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "fiasco",
+  "nome": "Fiasco",
+  "pais_ficticio": "Grão-Ducado de Betimônia",
+  "historia": [
+   "Fundada por um contador que apresentou o balanço de cabeça para baixo e foi aplaudido.",
+   "Vende mais picape que pão de queijo e nunca mais acertou uma previsão."
+  ],
+  "linguagem_de_desenho": [
+   "O degrau de 18 mm: a linha do capô, a coluna C ou a caçamba sempre desce um patamar",
+   "Grade com quatro rasgos que encurtam da esquerda para a direita (180, 140, 100 e 60 mm)",
+   "Lanterna vertical em forma de escada, três blocos",
+   "Plástico preto honesto, sem fingir que é pintura"
+  ],
+  "emblema": {
+   "descricao": "Uma linha de gráfico quebrada que despenca até uma quina, como cotação em dia ruim. Um polígono só, sem letras.",
+   "cor": "#D7DADF",
+   "moldura": "retângulo de cantos chanfrados, 1,9 x 1,3",
+   "poligonos": [
+    [
+     [-0.8, 0.42],
+     [-0.62, 0.52],
+     [-0.22, 0.02],
+     [0.02, 0.22],
+     [0.62, -0.38],
+     [0.62, -0.1],
+     [0.8, -0.1],
+     [0.8, -0.62],
+     [0.28, -0.62],
+     [0.28, -0.44],
+     [0.44, -0.44],
+     [0.02, -0.06],
+     [-0.24, -0.28]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "italiana popular, picapes e furgões",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "kaassouffle",
+  "nome": "Kaassouffle",
+  "pais_ficticio": "Países Altos",
+  "historia": [
+   "Começou como lanchonete de estação em Queijópolis; o primeiro motor foi montado na fritadeira.",
+   "Trouxe ao Brasil o carro com cheiro de fábrica, e o cheiro nunca saiu."
+  ],
+  "linguagem_de_desenho": [
+   "Meia-lua: entrada de ar, puxador da tampa e recorte da lanterna são semicírculos",
+   "Três furos redondos em algum lugar da frente (24, 18 e 12 mm)",
+   "Chapa estufada, raio grande nos ombros, como massa que cresceu",
+   "Barra dourada fosca de 14 mm só na traseira, nunca atravessando a grade"
+  ],
+  "emblema": {
+   "descricao": "Meia-lua dourada deitada na base reta, com três furos (hexágonos vazados): raio 0,17 em (-0,34; -0,08), raio 0,13 em (0,16; 0,14) e raio 0,09 em (0,46; -0,16).",
+   "cor": "#D9A441",
+   "moldura": "sem moldura: a própria meia-lua é a placa, borda de 0,07",
+   "poligonos": [
+    [
+     [0.92, -0.42],
+     [0.906, -0.26],
+     [0.865, -0.105],
+     [0.797, 0.04],
+     [0.705, 0.171],
+     [0.591, 0.285],
+     [0.46, 0.377],
+     [0.315, 0.445],
+     [0.16, 0.486],
+     [0.0, 0.5],
+     [-0.16, 0.486],
+     [-0.315, 0.445],
+     [-0.46, 0.377],
+     [-0.591, 0.285],
+     [-0.705, 0.171],
+     [-0.797, 0.04],
+     [-0.865, -0.105],
+     [-0.906, -0.26],
+     [-0.92, -0.42]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)",
+   "furos": [
+    [
+     [-0.17, -0.08],
+     [-0.255, 0.067],
+     [-0.425, 0.067],
+     [-0.51, -0.08],
+     [-0.425, -0.227],
+     [-0.255, -0.227]
+    ],
+    [
+     [0.29, 0.14],
+     [0.225, 0.253],
+     [0.095, 0.253],
+     [0.03, 0.14],
+     [0.095, 0.027],
+     [0.225, 0.027]
+    ],
+    [
+     [0.55, -0.16],
+     [0.505, -0.082],
+     [0.415, -0.082],
+     [0.37, -0.16],
+     [0.415, -0.238],
+     [0.505, -0.238]
+    ]
+   ]
+  },
+  "papel_no_jogo": "americana popular e sedãs grandes",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "vau",
+  "nome": "Vau",
+  "pais_ficticio": "Estados Quase Unidos",
+  "historia": [
+   "O fundador atravessou um rio raso com o carro na cabeça e chamou aquilo de teste de durabilidade.",
+   "Fechou a fábrica, foi embora e deixou meio milhão de carros procurando peça."
+  ],
+  "linguagem_de_desenho": [
+   "Linha d'água: saia em segunda cor até 260 mm do chão em todos os modelos",
+   "Grade de três ondas rasas, 9 mm de altura de crista",
+   "Três ressaltos ovais em diagonal na tampa traseira (pedras do rio)",
+   "Vidro traseiro sempre com um canto cortado"
+  ],
+  "emblema": {
+   "descricao": "Três pedras achatadas subindo em diagonal sobre uma linha de água em zigue-zague.",
+   "cor": "#B9C4CC",
+   "moldura": "placa em trapézio, base 1,9, topo 1,5, altura 1,4, cantos retos",
+   "poligonos": [
+    [
+     [-0.86, -0.5],
+     [-0.5, -0.36],
+     [-0.16, -0.5],
+     [0.18, -0.36],
+     [0.52, -0.5],
+     [0.86, -0.36],
+     [0.86, -0.54],
+     [0.52, -0.68],
+     [0.18, -0.54],
+     [-0.16, -0.68],
+     [-0.5, -0.54],
+     [-0.86, -0.68]
+    ],
+    [
+     [-0.62, -0.2],
+     [-0.46, -0.3],
+     [-0.22, -0.3],
+     [-0.08, -0.2],
+     [-0.22, -0.08],
+     [-0.48, -0.08]
+    ],
+    [
+     [-0.14, 0.12],
+     [0, 0.02],
+     [0.22, 0.02],
+     [0.34, 0.12],
+     [0.22, 0.24],
+     [-0.02, 0.24]
+    ],
+    [
+     [0.32, 0.44],
+     [0.44, 0.36],
+     [0.62, 0.36],
+     [0.72, 0.44],
+     [0.62, 0.54],
+     [0.44, 0.54]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "americana popular que foi embora",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "kazan",
+  "nome": "Kazan",
+  "pais_ficticio": "Vulcânia do Sol Poente",
+  "historia": [
+   "O nome quer dizer vulcão; o manual quer dizer troque o óleo a cada 10 mil.",
+   "Nunca entrou em erupção: a vizinhança inteira já ofereceu dinheiro no carro do tiozinho."
+  ],
+  "linguagem_de_desenho": [
+   "Grade em cratera: trapézio de boca larga com borda superior serrilhada em três picos",
+   "Vincos que sobem para trás com 6° e nunca descem",
+   "Lanterna em encosta: sobe da tampa para o para-lama em rampa de 30°",
+   "Prata em pelo menos uma peça que os outros pintam de preto"
+  ],
+  "emblema": {
+   "descricao": "Monte prateado de encostas largas com cume serrilhado de neve e uma linha de horizonte embaixo, vetor chapado (pedido do Victor).",
+   "cor": "#C4C9CF",
+   "moldura": "sem moldura",
+   "poligonos": [
+    [
+     [-0.95, -0.55],
+     [-0.3, 0.38],
+     [-0.16, 0.3],
+     [-0.04, 0.42],
+     [0.1, 0.3],
+     [0.24, 0.4],
+     [0.95, -0.55],
+     [0.62, -0.55],
+     [0.18, 0.06],
+     [0.06, -0.06],
+     [-0.06, 0.08],
+     [-0.18, -0.04],
+     [-0.62, -0.55]
+    ],
+    [
+     [-0.95, -0.66],
+     [0.95, -0.66],
+     [0.95, -0.76],
+     [-0.95, -0.76]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "japonesa dos sedãs",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "origami",
+  "nome": "Origami",
+  "pais_ficticio": "Arquipélago de Dobradura",
+  "historia": [
+   "O primeiro protótipo era de papel, passou no teste de colisão e a diretoria decidiu não mexer.",
+   "Garantia de dez anos, desde que ninguém desdobre."
+  ],
+  "linguagem_de_desenho": [
+   "Dobra seca: superfície plana e quina viva, raio máximo de 6 mm nos vincos",
+   "Faróis e lanternas em triângulos encostados, nunca curvos",
+   "Uma dobra diagonal cruza a porta traseira a 38°",
+   "Junções de painel seguem a dobra, não a cortam"
+  ],
+  "emblema": {
+   "descricao": "Barquinho de papel em cinco facetas separadas por frestas de 0,06.",
+   "cor": "#E3E6E8",
+   "moldura": "sem moldura",
+   "poligonos": [
+    [
+     [-0.92, -0.02],
+     [-0.3, -0.02],
+     [-0.52, -0.56]
+    ],
+    [
+     [-0.24, -0.02],
+     [0.24, -0.02],
+     [0.46, -0.56],
+     [-0.46, -0.56]
+    ],
+    [
+     [0.3, -0.02],
+     [0.92, -0.02],
+     [0.52, -0.56]
+    ],
+    [
+     [-0.3, 0.06],
+     [-0.03, 0.62],
+     [-0.03, 0.06]
+    ],
+    [
+     [0.03, 0.62],
+     [0.3, 0.06],
+     [0.03, 0.06]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "japonesa que não quebra",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "myownnight",
+  "nome": "Myownnight",
+  "pais_ficticio": "República da Meia-Noite do Sul",
+  "historia": [
+   "Fundada às 23h59 por um vigia que queria um carro para voltar para casa.",
+   "Cinco anos de garantia e uma luz de cortesia que nunca apaga."
+  ],
+  "linguagem_de_desenho": [
+   "Luz diurna em lua minguante, arco de 200° com 9 mm de espessura",
+   "Linha de cintura que mergulha 25 mm na porta da frente e volta a subir",
+   "Painel sempre com iluminação azul noite",
+   "Superfície fluida com um único vinco em S"
+  ],
+  "emblema": {
+   "descricao": "Lua minguante facetada em 11 pontos pousada sobre uma linha de telhado. Sem estrela.",
+   "cor": "#CFD3DA",
+   "moldura": "sem moldura",
+   "poligonos": [
+    [
+     [0.1, 0.72],
+     [-0.3, 0.6],
+     [-0.58, 0.28],
+     [-0.62, -0.1],
+     [-0.42, -0.44],
+     [-0.06, -0.6],
+     [0.32, -0.52],
+     [0.06, -0.42],
+     [-0.16, -0.16],
+     [-0.2, 0.16],
+     [-0.1, 0.48]
+    ],
+    [
+     [-0.7, -0.86],
+     [0.7, -0.86],
+     [0.7, -0.74],
+     [-0.7, -0.74]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "coreana de garagem de prédio",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "perrengue",
+  "nome": "Perrengue",
+  "pais_ficticio": "Território do Atoleiro",
+  "historia": [
+   "Nasceu para atravessar pântano e hoje atravessa estacionamento de shopping.",
+   "Todo dono tem uma história de barro; quase nenhuma tem barro."
+  ],
+  "linguagem_de_desenho": [
+   "Triângulo de sinalização como tema: vigia lateral, ponteira do retrovisor, furo da roda",
+   "Caixa de roda em trapézio de quatro lados, aba plástica de 45 mm",
+   "Grade de quatro janelas trapezoidais largas deitadas, separadas por travessas de 30 mm",
+   "Parafuso à mostra de verdade: cabeça sextavada de 13 mm"
+  ],
+  "emblema": {
+   "descricao": "Triângulo de sinalização torto, aberto embaixo, afundando numa poça (barra inclinada 9°).",
+   "cor": "#D5D2C6",
+   "moldura": "sem moldura",
+   "poligonos": [
+    [
+     [-0.78, -0.4],
+     [0.1, 0.74],
+     [0.7, -0.56],
+     [0.4, -0.52],
+     [0.06, 0.28],
+     [-0.4, -0.28]
+    ],
+    [
+     [-0.78, -0.56],
+     [0.4, -0.74],
+     [0.42, -0.62],
+     [-0.78, -0.44]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "utilitários esportivos",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "mequetrefe",
+  "nome": "Méquetrèfe",
+  "pais_ficticio": "Reino de Croissônia",
+  "historia": [
+   "O marquês fundador ganhou a fábrica no baralho e perdeu o acento no cartório.",
+   "Carro barato com sobrenome comprido, muito popular entre quem divide a corrida."
+  ],
+  "linguagem_de_desenho": [
+   "Aba de chapéu: pestana de 20 mm sobre faróis e lanternas",
+   "Um detalhe fora do eixo em toda frente: tomada de ar, emblema ou faixa deslocada para a esquerda",
+   "Friso de porta que quebra no meio com 4° de diferença",
+   "Bojo generoso na porta, chapa parecendo estofada"
+  ],
+  "emblema": {
+   "descricao": "Cartola torta: trapézio inclinado 13° sobre uma aba comprida.",
+   "cor": "#E0C36A",
+   "moldura": "sem moldura",
+   "poligonos": [
+    [
+     [-0.44, -0.18],
+     [0.4, 0.02],
+     [0.3, 0.7],
+     [-0.36, 0.56]
+    ],
+    [
+     [-0.94, -0.44],
+     [0.92, -0.02],
+     [0.88, 0.14],
+     [-0.98, -0.28]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "francesa de custo baixo",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "tomada",
+  "nome": "Tomada",
+  "pais_ficticio": "Zona Franca de Voltália",
+  "historia": [
+   "Fazia benjamim e extensão; um dia ligou quatro rodas numa e saiu andando.",
+   "O manual tem 900 páginas e o carro atualiza sozinho às três da manhã."
+  ],
+  "linguagem_de_desenho": [
+   "Hexágono alongado em tudo: frente fechada, lanterna, tampa da recarga",
+   "Três pontos alinhados, o do meio 6 mm mais alto",
+   "Frente sem grade, faixa preta brilhante de farol a farol",
+   "Cor alegre e maçaneta rente à chapa"
+  ],
+  "emblema": {
+   "descricao": "Tomada brasileira de três pinos: hexágono deitado com três furos, o do meio um pouco acima.",
+   "cor": "#EDEFF1",
+   "moldura": "hexágono deitado, largura 1,9 e altura 1,1, borda de 0,07",
+   "poligonos": [
+    [
+     [-0.33, -0.05],
+     [-0.35, 0.025],
+     [-0.405, 0.08],
+     [-0.48, 0.1],
+     [-0.555, 0.08],
+     [-0.61, 0.025],
+     [-0.63, -0.05],
+     [-0.61, -0.125],
+     [-0.555, -0.18],
+     [-0.48, -0.2],
+     [-0.405, -0.18],
+     [-0.35, -0.125]
+    ],
+    [
+     [0.15, 0.1],
+     [0.13, 0.175],
+     [0.075, 0.23],
+     [0.0, 0.25],
+     [-0.075, 0.23],
+     [-0.13, 0.175],
+     [-0.15, 0.1],
+     [-0.13, 0.025],
+     [-0.075, -0.03],
+     [-0.0, -0.05],
+     [0.075, -0.03],
+     [0.13, 0.025]
+    ],
+    [
+     [0.63, -0.05],
+     [0.61, 0.025],
+     [0.555, 0.08],
+     [0.48, 0.1],
+     [0.405, 0.08],
+     [0.35, 0.025],
+     [0.33, -0.05],
+     [0.35, -0.125],
+     [0.405, -0.18],
+     [0.48, -0.2],
+     [0.555, -0.18],
+     [0.61, -0.125]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "chinesa elétrica",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "uberpreis",
+  "nome": "Überpreis",
+  "pais_ficticio": "Principado de Autobahn",
+  "historia": [
+   "O nome é honesto: quer dizer preço exagerado, e está no contrato.",
+   "A revisão custa um carro popular, mas vem com cafezinho."
+  ],
+  "linguagem_de_desenho": [
+   "Grade única em etiqueta de preço: pentágono em pé com furo no alto",
+   "Dois cortes diagonais a 60° atrás da roda dianteira, 90 x 8 mm",
+   "Quebra na base da coluna C em ângulo reto de 90°, com filete",
+   "Vidro lateral com moldura cromada só embaixo"
+  ],
+  "emblema": {
+   "descricao": "Etiqueta de preço em pé: pentágono de ponta para cima, um furo redondo perto da ponta e dois cortes diagonais no corpo.",
+   "cor": "#D0B37A",
+   "moldura": "sem moldura",
+   "poligonos": [
+    [
+     [-0.42, -0.8],
+     [0.42, -0.8],
+     [0.42, 0.34],
+     [0, 0.8],
+     [-0.42, 0.34]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)",
+   "furos": [
+    [
+     [0.11, 0.38],
+     [0.089, 0.445],
+     [0.034, 0.485],
+     [-0.034, 0.485],
+     [-0.089, 0.445],
+     [-0.11, 0.38],
+     [-0.089, 0.315],
+     [-0.034, 0.275],
+     [0.034, 0.275],
+     [0.089, 0.315]
+    ],
+    [
+     [-0.26, -0.5],
+     [-0.12, -0.5],
+     [0.1, -0.06],
+     [-0.04, -0.06]
+    ],
+    [
+     [0.04, -0.5],
+     [0.18, -0.5],
+     [0.4, -0.06],
+     [0.26, -0.06]
+    ]
+   ]
+  },
+  "papel_no_jogo": "alemã cara e furgões",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ },
+ {
+  "id": "misso",
+  "nome": "Missô",
+  "pais_ficticio": "Província de Shoyu",
+  "historia": [
+   "Uma casa de sopa que preparava carro de corrida no fundo, de madrugada.",
+   "A sopa fechou; o barulho continua."
+  ],
+  "linguagem_de_desenho": [
+   "Tigela: lanternas e molduras em trapézio de fundo arredondado",
+   "Três fendas verticais de vapor no capô ou no para-lama",
+   "Para-lama dianteiro mais alto que o capô, com 35 mm de ressalto",
+   "Rodas de seis raios paralelos, nunca em estrela"
+  ],
+  "emblema": {
+   "descricao": "Tigela em trapézio com pezinho e três riscos de vapor inclinados 10°.",
+   "cor": "#C23B2E",
+   "moldura": "sem moldura",
+   "poligonos": [
+    [
+     [-0.8, 0.02],
+     [0.8, 0.02],
+     [0.46, -0.6],
+     [-0.46, -0.6]
+    ],
+    [
+     [-0.3, -0.76],
+     [0.3, -0.76],
+     [0.3, -0.66],
+     [-0.3, -0.66]
+    ],
+    [
+     [-0.42, 0.18],
+     [-0.28, 0.18],
+     [-0.2, 0.62],
+     [-0.34, 0.62]
+    ],
+    [
+     [-0.08, 0.18],
+     [0.06, 0.18],
+     [0.14, 0.76],
+     [0, 0.76]
+    ],
+    [
+     [0.26, 0.18],
+     [0.4, 0.18],
+     [0.48, 0.62],
+     [0.34, 0.62]
+    ]
+   ],
+   "escala": "unidades de -1 a 1; multiplique pelo raio do emblema (30 a 45 mm na frente, 28 a 36 mm atrás)"
+  },
+  "papel_no_jogo": "japonesa de esportivo",
+  "checagem_nome": {
+   "iguais_encontrados": 0,
+   "bases": "FIPE jan/2001 a 2026, autoevolution 2024, car-logos-dataset, global-car-models",
+   "conferido_em": "2026-12-28"
+  }
+ }
+]

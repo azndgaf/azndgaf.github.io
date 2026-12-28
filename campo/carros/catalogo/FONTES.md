@@ -1,0 +1,64 @@
+# Fontes e checagens
+
+Consulta em 28/12/2026. Nenhuma foto foi baixada para o repositório.
+
+## Frota e vendas
+- Frota por modelo no estado de São Paulo, Senatran, referência out/2026 (via Guia Carros): https://guiacarros.com.br/frota/estado/sao-paulo
+- Emplacamentos de nov/2026, Fenabrave (via Terra Brasil Notícias): https://terrabrasilnoticias.com/2026/12/fiat-strada-lidera-carros-mais-vendidos-de-novembro/
+- Detran-SP, 1,8 milhão de Gols circulando (2022): https://www.abcdoabc.com.br/abc/noticia/detran-sp-registra-frota-1-8-milhao-modelos-volkswagen-gol-estado-sp-157537
+- Detran-SP, modelos com mais registros (2016): https://motorshow.com.br/confira-os-10-carros-mais-populares-de-sao-paulo/
+- Li as notícias que repercutem os dados; não abri a planilha original da Senatran nem o boletim da Fenabrave.
+
+## Bases de dados
+- autoevolution, cópia de 23/10/2024: https://github.com/ilyasozkurt/automobile-models-and-specs
+- Elétricos: https://github.com/open-ev-data/open-ev-data-dataset
+- Tabela FIPE completa, CC0 (só para checar nomes): https://github.com/fipex-labs/dataset
+- Lista de marcas do mundo (só nomes): https://github.com/filippofilip95/car-logos-dataset e https://github.com/serhatkildaci/global-car-models
+
+## Checagem de nomes
+Cada montadora e cada modelo foi comparado, palavra inteira, com os 11.530 pares marca e modelo da FIPE, os 7.207 modelos da autoevolution e duas listas de marcas. Também fiz uma busca na web com 10 dos 12 nomes de montadora (Fiasco e Tomada ficaram de fora) e nenhum apareceu como marca de carro. **Os modelos não tiveram busca na web um a um, só a comparação com as bases. Isso não é pesquisa no INPI**: antes de vender o jogo, alguém precisa fazer essa consulta.
+
+| Nome | Iguais nas bases | Observação |
+|---|---|---|
+| Doppelgänger (montadora) | 0 |  |
+| Fiasco (montadora) | 0 |  |
+| Kaassouffle (montadora) | 0 |  |
+| Vau (montadora) | 0 |  |
+| Kazan (montadora) | 0 | Existe a fabricante russa de helicópteros Kazan; não é carro. Escolha do Victor. |
+| Origami (montadora) | 0 |  |
+| Myownnight (montadora) | 0 |  |
+| Perrengue (montadora) | 0 |  |
+| Méquetrèfe (montadora) | 0 |  |
+| Tomada (montadora) | 0 |  |
+| Überpreis (montadora) | 0 |  |
+| Missô (montadora) | 0 |  |
+| Tor Caixote | 0 |  |
+| Tor Bolota | 0 |  |
+| Tor Terceirão | 0 |  |
+| Tor Quintal | 0 |  |
+| Um | 0 | Aprovado pelo Victor. |
+| Páreo | 0 |  |
+| Racha | 0 |  |
+| Druida | 0 |  |
+| Balada | 0 |  |
+| Cadê | 0 |  |
+
+Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Interlagos (Willys), Jangada (Simca), Combo (Opel), Penta (motores Volvo). **Spectra**, que o Victor pensou para o Vectra, é um Kia de verdade: precisa de outro nome.
+
+## Dados que rejeitei
+- Passat de 1973 na autoevolution (4.440 mm e entre-eixos de 2.550 mm): é medida da geração seguinte.
+- Peso do Celta (1.350 kg) e largura e altura do Gol 2014 trocadas, na mesma base.
+- Nivus com vão livre de 414 mm (é o volume do porta-malas) e largura de 1.557 mm (erro de digitação).
+- Fichas do magodoscarros.com divergem das outras em quase todo carro; usei só para o peso do Opala.
+
+## Por carro
+- **Tor Caixote** (VW Gol G1): https://guiacarros.com.br/ficha-carro/volkswagen-gol-cl-16-1991 https://www.fichacompleta.com.br/en/carros/volkswagen/gol-cl-1-6-1991
+- **Tor Bolota** (VW Gol G2 (bolinha)): https://www.icarros.com.br/volkswagen/gol/1997/ficha-tecnica/1731
+- **Tor Terceirão** (VW Gol G3): https://www.mobiauto.com.br/catalogo/carros/volkswagen/gol/2001/power-1-0-mi-16v https://www.icarros.com.br/volkswagen/gol/2001/ficha-tecnica/1742
+- **Tor Quintal** (VW Gol G5): https://www.autoevolution.com/cars/volkswagen-gol-2008.html
+- **Um** (Fiat Uno Mille): https://www.autoevolution.com/cars/fiat-uno-5-doors-1989.html
+- **Páreo** (Fiat Palio (reestilização de 2004)): sem ficha encontrada, medidas estimadas
+- **Racha** (GM Corsa B (1994)): https://www.autoevolution.com/cars/opel-corsa-5-doors-1993.html
+- **Druida** (GM Celta (2007)): https://www.autoevolution.com/cars/chevrolet-celta-5-doors-2000.html
+- **Balada** (Ford Fiesta (2003)): https://www.autoevolution.com/cars/ford-fiesta-5-doors-2002.html
+- **Cadê** (Ford Ka (1997)): https://www.autoevolution.com/cars/ford-ka-1997.html

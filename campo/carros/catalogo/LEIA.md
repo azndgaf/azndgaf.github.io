@@ -1,0 +1,52 @@
+# Catálogo de carros autorais, lote 1 de 150 (50 carros)
+
+**10 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
+
+## Eixos e unidades
+- Silhueta: milímetros, **origem no centro do eixo dianteiro e no chão**; x positivo para a frente, negativo para trás; z para cima.
+- Limites de farol, grade e lanterna: y a partir do meio do carro (um lado só), z a partir do chão.
+- Para o ateliê (`campo/carros/hatch.py`, metros, origem no meio dos eixos): `x_m = x/1000 + entre_eixos/2000`, `z_m = z/1000`. Então `ed = entre_eixos/2000`, `et = -ed`.
+- `raio_roda_mm` é o raio livre do pneu, calculado pela medida (`rz` no ateliê, desconte uns 3% de peso em cima).
+
+## Como ler um carro
+- **O que pode copiar do real:** só proporção e medida geral. **O que não pode:** as peças listadas em `o_que_muda`. Em caso de dúvida vale a coluna `no_jogo`.
+- `inspirado_em` cita marcas reais só para pesquisa. Nada disso vai para o jogo, para nome de arquivo nem para textura.
+- `silhueta.corte_portas`: arestas de frente e de trás de cada porta na altura da maçaneta; perto da caixa de roda o corte real faz a curva do para-lama.
+- `estado_tipico`: chance em % de cada variação; o que falta para 100 é o carro comum, limpo.
+- Física para o dev: `tipo` (0 hatch, 1 sedã, 2 SUV, 3 ônibus; os códigos novos 5 picape, 6 furgão ou van, 7 cupê e 8 caminhão são proposta minha), `massa` (kg), `cv`, `rpm_cv`, `torque` (kgfm), `rpm_torque`, `tracao`, `marchas`, `pneu`, `abs`, `cx`.
+- `peso_no_transito`: soma 1 nos carros já entregues, então **muda a cada lote até fechar os 50**. Conta: frota registrada em SP (out/2026) x sobrevivência pela idade x afinidade com a Paulista. Os dois últimos fatores são estimativa minha. A frota registrada inclui carro que já virou sucata sem baixa.
+- `raridade`: 1 em todo quarteirão, 2 comum, 3 aparece todo dia, 4 vira o pescoço, 5 evento.
+- Placa: Mercosul em carro novo ou transferido; os antigos podem manter a cinza.
+
+## Medido ou estimado
+`fonte: medido` quer dizer que peso, potência, 0 a 100 e final vieram de ficha publicada. `estimado.campos` lista, carro a carro, tudo que é estimativa minha. **Todas as silhuetas e os limites de farol, grade e lanterna são estimativa de proporção**, conferida em desenho de perfil, não medição de blueprint.
+
+## Montadoras
+| Montadora | Lugar que ocupa | Marca de família |
+|---|---|---|
+| Doppelgänger | alemã popular de volume | Tudo vem em par: dois copos por farol, dois filetes por grade, duas luzes por lanterna |
+| Fiasco | italiana popular, picapes e furgões | O degrau de 18 mm: a linha do capô, a coluna C ou a caçamba sempre desce um patamar |
+| Kaassouffle | americana popular e sedãs grandes | Meia-lua: entrada de ar, puxador da tampa e recorte da lanterna são semicírculos |
+| Vau | americana popular que foi embora | Linha d'água: saia em segunda cor até 260 mm do chão em todos os modelos |
+| Kazan | japonesa dos sedãs | Grade em cratera: trapézio de boca larga com borda superior serrilhada em três picos |
+| Origami | japonesa que não quebra | Dobra seca: superfície plana e quina viva, raio máximo de 6 mm nos vincos |
+| Myownnight | coreana de garagem de prédio | Luz diurna em lua minguante, arco de 200° com 9 mm de espessura |
+| Perrengue | utilitários esportivos | Triângulo de sinalização como tema: vigia lateral, ponteira do retrovisor, furo da roda |
+| Méquetrèfe | francesa de custo baixo | Aba de chapéu: pestana de 20 mm sobre faróis e lanternas |
+| Tomada | chinesa elétrica | Hexágono alongado em tudo: frente fechada, lanterna, tampa da recarga |
+| Überpreis | alemã cara e furgões | Grade única em etiqueta de preço: pentágono em pé com furo no alto |
+| Missô | japonesa de esportivo | Tigela: lanternas e molduras em trapézio de fundo arredondado |
+
+## Carros
+| # | Carro | Ano | Raridade | Frota SP | Fonte |
+|---|---|---|---|---|---|
+| 1 | Doppelgänger Tor Caixote | 1991 | 3 | 689.000 | medido |
+| 2 | Doppelgänger Tor Bolota | 1997 | 3 | 459.000 | estimado |
+| 3 | Doppelgänger Tor Terceirão | 2001 | 2 | 418.000 | medido |
+| 4 | Doppelgänger Tor Quintal | 2010 | 1 | 522.000 | medido |
+| 5 | Fiasco Um | 2005 | 1 | 1.045.682 | estimado |
+| 6 | Fiasco Páreo | 2005 | 1 | 956.146 | estimado |
+| 7 | Kaassouffle Racha | 1996 | 2 | 655.641 | medido |
+| 8 | Kaassouffle Druida | 2008 | 2 | 540.119 | estimado |
+| 9 | Vau Balada | 2005 | 2 | 536.890 | medido |
+| 10 | Vau Cadê | 1999 | 2 | 429.317 | medido |
