@@ -32,9 +32,11 @@ def casca_lado(M,peca,P,ys,mat,passo,esp=.0035,avesso=True):
     for s in (1,-1):
         M.peca=peca; relevo(M,scale(g,-1,1,origin=(0,0)) if s>0 else g,(lambda a,b:ys(-a,b)) if s>0 else (lambda a,b:ys(a,b)),(0,0,0),BL if s>0 else BD,mat,passo=.008,lado=2*esp,bisel=.0018,borda=.005)
         if avesso: relevo(M,g if s>0 else scale(g,-1,1,origin=(0,0)),(lambda a,b:-ys(a,b)+2*esp) if s>0 else (lambda a,b:-ys(-a,b)+2*esp),(0,0,0),np.array([[1.,0,0],[0,0,1.],[0,-1.,0]]) if s>0 else np.array([[-1.,0,0],[0,0,1.],[0,1.,0]]),'plastico',passo=.02,lado=.0005,bisel=.0003,borda=.012)
+TUBOS=[]
 def tubo(M,P,r,mat='preto_liso',n=16,passo=.012,raio=.04,tampas=True,cima=None,sec=None):
     """cano pelos pontos P com dobra de raio `raio`"""
     P=np.array(P,float); o=[P[0]]
+    if not Q.n: TUBOS.append((M.peca,P.tolist(),r))          # vira cápsula de contato em contato.py
     for i in range(1,len(P)-1):
         a,b,c=P[i-1],P[i],P[i+1]; u=norm(a-b); w=norm(c-b); d=min(raio,np.linalg.norm(a-b)*.48,np.linalg.norm(c-b)*.48); s=np.linspace(0,1,9)[:,None]; o+=list((1-s)**2*(b+u*d)+2*s*(1-s)*b+s*s*(b+w*d))
     o=np.array(o+[P[-1]]); k=np.r_[True,np.linalg.norm(np.diff(o,axis=0),axis=1)>1e-5]; o=o[k]
@@ -217,7 +219,8 @@ def constroi(q=1.):
         tubo(M,[(D-.930,s*.090,.560),(D-1.090,s*.125,.440),(D-1.140,s*.130,.430)],.009,'preto_liso',raio=.04); a=np.array([D-1.145,s*.130,.430]); revolve(M,[[(.009,0),(.014,.004),(.014,.115),(.010,.120),(.001,.120)]],a,(0,s,0),'borracha',n=18)
     M.peca='pedais'; tubo(M,[(D-.790,-.125,.300),(D-.690,-.158,.285),(D-.590,-.168,.300)],.0068,'aco',raio=.03); esculpe(M,lambda q_:caixa(q_-np.array([D-.585,-.172,.304]),(0,0,0),(.020,.018,.005),.003),(D-.62,-.20,.29),(D-.55,-.14,.32),p*.7,'aco'); tubo(M,[(D-.700,.128,.300),(D-.620,.160,.300),(D-.575,.166,.306)],.0060,'aco',raio=.03); tubo(M,[(D-.575,.150,.306),(D-.575,.205,.306)],.0095,'borracha',n=14)
     M.peca='cavalete'; tubo(M,[(D-.800,.080,.262),(D-.815,.110,.262),(D-1.020,.150,.232)],.0085,'preto_liso',raio=.03); tubo(M,[(D-1.020,.140,.232),(D-1.045,.175,.228)],.0065,'preto_liso')
-    fic=dict(entre_eixos=L,raio=R,cabeca=no_eixo(.81,0,-.042).round(4).tolist(),eixo_guidao=[round(float(v),4) for v in EIXO],frente=['roda_f','garfo','bainha','paralama_f','mesa','guidao','manete','retrovisor_e','retrovisor_d','painel','carenagem_farol','farol','pisca_f'],tras=['roda_t','balanca','corrente','capa_corrente'],balanca=[D-.812,0,.330],assento=[D-.900,0,.800],maos=[[float(H[3][0])+.022,.315,1.040],[float(H[3][0])+.022,-.315,1.040]],pes=[[D-.775,.250,.323],[D-.775,-.250,.323]],garupa=[D-1.230,0,.868],pes_garupa=[[D-1.145,.190,.444],[D-1.145,-.190,.444]],bau=[D-1.400,0,.932],cavalete=[D-.800,.080,.262])
+    if not Q.n: tubos=list(TUBOS)
+    fic=dict(tubos=tubos if not Q.n else [],entre_eixos=L,raio=R,cabeca=no_eixo(.81,0,-.042).round(4).tolist(),eixo_guidao=[round(float(v),4) for v in EIXO],frente=['roda_f','garfo','bainha','paralama_f','mesa','guidao','manete','retrovisor_e','retrovisor_d','painel','carenagem_farol','farol','pisca_f'],tras=['roda_t','balanca','corrente','capa_corrente'],balanca=[D-.812,0,.330],assento=[D-.900,0,.800],maos=[[float(H[3][0])+.022,.315,1.040],[float(H[3][0])+.022,-.315,1.040]],pes=[[D-.775,.250,.323],[D-.775,-.250,.323]],garupa=[D-1.230,0,.868],pes_garupa=[[D-1.145,.190,.444],[D-1.145,-.190,.444]],bau=[D-1.400,0,.932],cavalete=[D-.800,.080,.262])
     return M,fic
 def bau():
     """baú de entrega, 440 mm, para prender na alça: arquivo separado. Origem no meio da base"""

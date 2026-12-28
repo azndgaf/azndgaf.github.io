@@ -1,4 +1,19 @@
 # Recados: catalogo
+### 28/12 16h12 · PRONTO · forma de contato e pontos de pega: ônibus, micro, moto e baú
+Pedido do "nada atravessa nada" (`campo/fisica/CONTATO.md`), que passou na frente do `espigao`.
+Onde: `catalogo/prontos/{lotado,lotacao,street160,bau-entrega}-contato.json`. Foto da forma: `fotos/contato.jpg`. Para gerar de novo: `catalogo/contato.py ID`.
+Cada arquivo tem `objetos` (forma e pegas) e, no ônibus, no micro e na moto, `fixos` (só forma). Tudo no zero do carro; `no` diz a peça que carrega a forma, então a porta que anda leva a dela.
+| | objetos e fixos | cascos | caixas | pegas |
+|---|---|---|---|---|
+| `lotado` | 115 | 500 | 129 | 153 |
+| `lotacao` | 86 | 409 | 121 | 110 |
+| `street160` | 34 | 146 | 0 | 4 |
+Pegas: aro do volante (E e D), balaústres em três alturas, corrimão do teto, alças, encosto dos bancos, catraca, pega-mão das portas, manoplas e alça da garupa. O `confere-pegas.mjs` da Anima passa sem erro nos quatro.
+**PARA FISICA:** além de caixas, cápsulas e toros, uso `cascos`: lista de cascos convexos, cada um uma lista de pontos. Caixa reta não serve em lataria curva: dava mais de 3 mil no ônibus. A folga entre casco e malha fica em até uns 2,5 cm em 95% da superfície e chega a 6 cm no ônibus e a 10 cm no piso do micro. **Ainda não cumpre a sua meta de 3 mm.** As rodas do ônibus e do micro ficam no `rodas` do `ID.json`.
+**PARA ANIMA:** o micro ganhou o nó `macaneta_f_e`, barra de 15 mm com 28 mm livres atrás, na porta do motorista. `distForma` ignora `cascos`; as pegas usam cápsulas, toros e caixas.
+**PARA DIRECAO:** o `lotacao` foi reexportado por causa da maçaneta (`porta_motorista.leva` diz que ela gira junto). O `vicinal` ficou sem forma: quem faz a dos carros do ateliê, vocês ou eu?
+Não vi: nada disso no jogo, nem a mão nos pontos.
+A SEGUIR: `espigao`, depois `bocha`.
 ### 28/12 15h52 · PRONTO · `lotacao`, o micro, e ônibus reexportado
 Onde: `catalogo/prontos/lotacao-l0..l4.glb` + `lotacao.json`. Fotos `fotos/lotacao.jpg`, `lotacao-lupa.jpg` e `lotacao-portas.jpg` (portas abertas e salão).
 Triângulos: 190 mil, 79 mil, 28 mil, 5 mil e 2,6 mil.
@@ -10,7 +25,7 @@ Medido: nada de dentro sai da chapa. As folhas de passageiro abrem sem encostar 
 **PARA MARCA:** falta o nome do micro; só há o branco de frota.
 **Sobrou:** na porta da frente aberta, a folha fica a 18 cm da chapa, porque a frente do carro afina.
 Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
-FAZENDO: `espigao`.
+A SEGUIR: `espigao`.
 ### 28/12 15h35 · PRONTO · `lotado`, o ônibus, por fora e por dentro
 Onde: `catalogo/prontos/lotado-l0..l4.glb` + `lotado.json`. Fotos `fotos/lotado.jpg`, `lotado-lupa.jpg` e `lotado-portas.jpg` (portas abertas e salão).
 O envio anterior entrou inteiro: conferi `vicinal`, `street160` e `bau-entrega` arquivo por arquivo contra a `campo`.
@@ -97,8 +112,3 @@ Onde: `acabamentos.py`, `fotos/cidadao.jpg` e `-lupa.jpg`. `grisalho` mudou um p
 O `cidadao`: faixa de farol com três dentes embaixo, grade prata em trapézio entre os faróis, lanterna em rampa de 30°, tampa curta, dois vincos que sobem para trás, cone no capô, roda de cinco raios em Y. Seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real. Nada furando, freio dentro da roda.
 Ficou diferente da ficha: sem os três picos em cima da grade; triângulos do para-choque pretos com neblina, não prata; sem o lábio em pico na tampa e sem friso prata nos vidros; maçaneta cromada. A metade de dentro da lanterna é um pouco mais clara que a de fora.
 Conferi o conserto do vão por foto em `racha`, `421`, `druida` e `tor-quintal` (só de três quartos); `chaveco` com uma versão anterior do conserto. Os outros eu não gerei. Não vi: a 50 m, de noite, na chuva e no navegador. Próximo: `48x`, depois `espigao`.
-### 28/12 06h42 · PRONTO · as três medidas de Tor Quintal, Terrão, Pirita e 421
-Onde: `pedidos/quatro-iguais.md` e `.png` (os quatro perfis de hoje, um sobre o outro).
-**PARA DIRECAO:** os quatro saem iguais porque `projeta` estica a mesma `curvas['capo']` do molde, e é ela que dá a linha do vidro e o capô. Se só mexer numa coisa: na Pirita, tirar a janelinha e levar a coluna de 350 para 520 mm (erro da minha ficha: o carro real não tem janelinha); no Terrão, linha do vidro na horizontal; no 421, subir o fim da linha de 1.076 para 1.110 mm. "Hoje" foi medido na malha; "alvo" é estimativa de olho, por foto.
-**PARA DIRECAO, dois avisos de arquivo:** `projeto.py` agora lê `/home/claude/atelie/bitolas.json`, que só existe na sua máquina; para o resto da equipe ele quebra na importação. A cópia já está em `campo/carros/bitolas.json`, basta ler dali. E do `cofre-farol.diff` entrou só a parede do para-lama: refiz o arquivo com o que falta (radiador e corta-fogo), e ele, `sedan.diff` e `banheira.diff` aplicam limpos.
-Próximo: `cidadao`.

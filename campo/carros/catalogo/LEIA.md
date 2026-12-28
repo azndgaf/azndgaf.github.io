@@ -27,6 +27,7 @@
 
 ## Modelos que não saem do molde comum
 - `picape.py`: cabine do molde de hatch, caçamba e tampa próprias. Liga sozinho ao importar `acabamentos.py` e só age em quem tem `c['cacamba']`.
+- `contato.py`: forma de contato e pontos de pega desses modelos. `python3 catalogo/contato.py ID`, depois do `faz_proprio.py`, grava `ID-contato.json`.
 - `moto.py` (moto) e `onibus.py` (ônibus e micro): malha própria. `python3 catalogo/faz_proprio.py ID` gera, `python3 catalogo/entrega_propria.py ID` exporta. `leve.py` refaz o mesmo desenho com menos triângulos para os níveis de longe (precisa de `pip install fast-simplification`).
 - `prontos/`: GLB em cinco níveis e ficha, no mesmo contrato de `campo/carros/prontos`.
 

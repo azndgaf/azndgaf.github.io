@@ -347,7 +347,7 @@
  "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
  "triangulos": {
   "l0": 190479,
-  "l1": 78701,
+  "l1": 78725,
   "l2": 27616,
   "l3": 4976,
   "l4": 2561
@@ -358,6 +358,9 @@
    1,
    0
   ],
-  "graus": -65
+  "graus": -65,
+  "leva": [
+   "macaneta_f_e"
+  ]
  }
 }

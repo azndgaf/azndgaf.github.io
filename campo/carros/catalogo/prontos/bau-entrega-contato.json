@@ -1,0 +1,1 @@
+{"objetos":[{"id":"bau-entrega","no":"bau","forma":{"caixas":[[0,0.22,0,0.22,0.22,0.22]]},"pegas":[{"nome":"lado_e","tipo":"palma","p":[0.219,0.2,0.0],"palma":[-1.0,0.0,0.0],"dedos":[0.0,0.0,1.0],"r":0.001,"mao":"E","preso":false},{"nome":"lado_d","tipo":"palma","p":[-0.219,0.2,0.0],"palma":[1.0,0.0,0.0],"dedos":[0.0,0.0,1.0],"r":0.001,"mao":"D","preso":false}]}]}
