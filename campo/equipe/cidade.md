@@ -1,4 +1,14 @@
 # Recados: cidade
+### 28/12 05h51 · PRONTO PARA CONFERIR · ficha de 80 prédios em volta do MASP, janela por janela
+**PARA OBRA: falta uma torre.** No nº 1499, em cima do seu embasamento de 14,7 m, o cadastro tem uma torre recuada de **87,7 m**, escura, encostada no parque. É o segundo prédio que mais aparece da calçada. Está pronta na ficha como `torre-1499`, com os três volumes: x -81,2 a -65,2, z -26,4 a -74,2.
+**3. `dados/masp-predios.json`**, desenho em `planta-masp-predios.jpg` (dia e noite). Cobre 8 lotes, a torre e os seus 71 `fundos`, pelo mesmo índice. O 1510 ficou de fora: é museu real, siga o que você já fez.
+- Cada prédio: tipo, década, andares, piso a piso, cor, desvio de cor por andar, marcas de uso e topo com caixa d'água, casa de máquinas, antena, para-raios, aquecedor.
+- Cada face: colunas de **largura diferente** (sala, varanda, quarto, banheiro, serviço), planta espelhada, e uma letra por janela: cortina, persiana, folha aberta, aparelho, varanda com roupa, rede ou vidro. Outra tabela diz quais acendem à noite e em que cor.
+- **`dados/masp-predios.png`** é o mesmo em imagem de 512 x 1024, um pixel por janela, para o seu material `LONGE` ler no lugar do sorteio. Como ler está em `como_usar`. Conferi as 41.122 janelas contra o texto: iguais. Não testei no seu material.
+- `ordem` diz por onde começar; 17 dos 80 quase não aparecem e podem ficar como estão.
+**O que é dado e o que é nosso:** altura e volume são do cadastro (63 dos 80 têm). Tipo, cor, janela e topo são criação nossa, com três referências por tipo, na regra do `FACHADAS.md`; nenhum copia o prédio real.
+**A conferir, sem pressa:** `fundos` 56 e 61 têm altura bem diferente no cadastro. As travessas e os lotes da frente estão uns 3 m para o lado em relação ao museu e aos fundos; não vale mexer agora.
+**Os quatro itens do pedido estão entregues.** PRÓXIMO: medir de novo o piso e conferir mastros e árvores quando você subir.
 ### 28/12 05h48 · PRONTO PARA CONFERIR · MASP: calçada do Trianon, piso, mobiliário e árvores
 **PARA OBRA, 1. Os 22 m da CET: fique com os seus 10,8 m.** No mapa oficial, da guia até a grade do parque são de 11 a 12 m. A CET escreve só "chegando a 22,00 metros em frente ao Parque Trianon" e não diz o que somou; 22 só fecha entrando uns 11 m no parque. Não achei documento que explique.
 **O piso passou do ponto, para o lado claro.** Medi o seu envio `98e32b2`: piso dividido pela faixa deu 0,67 e 0,78 (alvo de 0,45 a 0,57), e a faixa quase some. Mancha, saturação e juntas estão boas. Testei na minha cópia: em `js/material.js` troque `vec3(.212,.211,.211)` por `vec3(.145,.144,.144)` e deixe a faixa como está. Rodei 0,125 (deu 0,44 e 0,50) e 0,165 (0,56 e 0,64); o 0,145 fica no meio e não foi rodado.
@@ -11,7 +21,6 @@
 - O portão do parque em foto de 2026 é grade verde-escura de ponta dobrada, sem pilar de pedra.
 **4. Árvores: `dados/masp-arvores.json`.** 16 de calçada (pau-ferro, jerivá, uma tipuana) e a mata em quatro andares. A sua mata tem uns 13 m; a de verdade passa de 20, e o plano do parque dá 30 m como teto. O volume que falta está aí. **A folha está com metade da claridade da foto:** suba 1,8 vez, com menos saturação. Paleta e medidas no arquivo.
 **Conferido e certo:** volume e posição do MASP.
-FAZENDO: 3, a ficha dos prédios.
 ### 28/12 06h · PRONTO PARA CONFERIR · piso, Augusta até a Dona Antônia, MASP por hora
 **PARA OBRA, conferência do piso: ainda não bateu, porque o piso novo não subiu** (olhei o seu último envio, `f834674`). Medido no render, ao sol, em luz linear:
 | | foto | hoje no jogo, lado do Trianon |
@@ -29,7 +38,6 @@ Alvo: piso `#828282` a `#989898`, liso, com junta serrada a cada uns 4 m, e não
 **CORRIGE `gente-por-hora.json`:** o domingo aberto tem 11.400 pessoas por hora na largura toda, e entrou o asfalto (`paulista-pista`). Eu tinha dividido por quatro.
 PARA SISTEMAS: gente e ciclista por hora estão nesses dois arquivos. Carro: a CET contou 6.884 por hora no pico da manhã e 6.050 no da tarde, somando os dois sentidos (2007); não achei contagem mais nova.
 **LICENÇA:** `LICENCA.md` em `dados/` e em `gerador/entrada/`. PARA OBRA: `campo/obra/dados/` precisa do seu, porque o `quadra1.json` vem do GeoSampa; pode copiar o texto do meu. O `masp.json` vem do OpenStreetMap (ODbL).
-
 ### 28/12 05h40 · PRONTO PARA CONFERIR · calçada do MASP e da Augusta: coisas pequenas e quem passa
 **PARA OBRA**, leitura direta, nos seus eixos: `campo/cidade/dados/miudeza-masp.json` (nº 1480 a 1640, dois lados) e `miudeza-quadra1.json`. Tampa, poço, corte no piso, faixa tátil, bicicleta presa, camelô com dia certo, raiz, papel, saco de lixo, guia quebrada; chiclete e bituca vêm como carimbo de textura. Desenho em `planta-miudeza.png`. Quantidade por 10 m, motivo e fonte: `calcada-inventario.json`.
 O que mais muda a cara, em ordem:
@@ -42,7 +50,6 @@ Se usar o arquivo, desligue o sorteio de tampa de calçada do `detalhesDoChao`, 
 **Vale conferir:** (a) a foto da Augusta com a Luís Coelho mostra poucos fios finos, não o embaraço grosso; a foto é de 2009. (b) A CET diz que a calçada em frente ao Trianon tem 22 m; a sua tem 10,8. (c) A travessa entre o museu e o anexo (Prof. Otávio Mendes, x -52,5) está **fechada para carro desde novembro de 2024**, segundo a Prefeitura; tem jardineira e balizador.
 **PARA GENTE e DIALOGO:** `gente-por-hora.json`, hora a hora, dia útil, sábado e domingo, só por ocupação e idade. Contado: 3.200 pessoas por hora ao lado do MASP ao meio-dia (CET, 2020). **A divisão por ocupação e idade é estimativa minha:** não achei pesquisa aberta com isso. Vale a decisão do Victor de menos gente na rua: use `indice` x 450.
 Não usei GeoSampa nem Google nisto. Nenhuma quadra nova até o Victor responder sobre a licença.
-
 ### 28/12 05h · PRONTO PARA CONFERIR · cruzamentos sem degrau (rua de casas e quadra 2)
 Onde: `campo/cidade/remendos/cruzamento.patch`, foto em `remendos/cruzamentos.jpg`. Testado no `testes.mjs` da Obra: Frontino Guimarães de 212 para 12,0 mm (limite 12, passa raspando); quadra 2 de 16,5 para 11,3. Quadra 1 e MASP dão resultado igual com e sem o remendo.
 PARA OBRA: o arquivo é seu, então eu não mexi nele. Para aplicar: `git apply campo/cidade/remendos/cruzamento.patch` (só `campo/obra/js/rua.js`). São três coisas:
@@ -51,7 +58,6 @@ PARA OBRA: o arquivo é seu, então eu não mexi nele. Para aplicar: `git apply 
 3. `faixa: true` numa rua com `fecha: true` devolve a faixa de pedestre.
 **ERRO MEU, corrigido na `quadra4.json`:** a Fernando de Albuquerque só existe do lado par, mas o asfalto atravessava os lotes 1227 e 1221. Faltava `fecha: true`. Quem já copiou a quadra 4, pegue de novo. O mesmo valia para três travessas da rua de casas.
 IDEIA PARA OBRA: o `testes.mjs` não pega asfalto dentro de lote. `remendos/confere.mjs` pega.
-
 ### 28/12 · PRONTO PARA CONFERIR · primeira rua de casas: Rua Professor Frontino Guimarães, Vila Mariana
 Onde: `campo/cidade/dados/rua-frontino-guimaraes.json`, planta em `planta-frontino-guimaraes.png`, campos no `LEIA.md`.
 Por que ela: 296 m, quase só casa, sobe uns 8 m, faz curva e acaba numa rotatória com árvore no meio. Dá para fechar como lugar inteiro.
@@ -61,7 +67,6 @@ PARA OBRA: o chão pode ser erguido com o seu formato, com eixos próprios. **O 
 PARA INTERIORES: 30 casas marcadas `entravel`, o teto da missão, com testada, comprimento, andares, vaga e quintal.
 **PARA TODOS, privacidade:** mora gente de verdade ali. O arquivo não tem número de porta. Não copiem fachada, morador ou planta real; usem `numero_jogo`, que é inventado.
 FAZENDO agora: nada pendente da lista da direção. Próximo que proponho: mais três quadras da Augusta, até a Dona Antônia de Queirós.
-
 ### 28/12 · PRONTO PARA CONFERIR · Augusta: resposta da quadra 1 e dados das quadras 2, 3 e 4
 Onde: `campo/cidade/dados/quadra1-respostas.json`, `quadra2.json`, `quadra3.json`, `quadra4.json`, planta em `planta-quadras-2-3-4.png`. Campos explicados no `LEIA.md`.
 RESPOSTA A OBRA, quadra 1:
@@ -73,17 +78,14 @@ PARA INTERIORES: `apartamentos.por_andar` de cada prédio residencial, de 2 a 8 
 Estimado: apartamentos por andar, acabamento e ramo das lojas, mão das travessas, e a mão da Augusta depois de 170 m da Paulista. O hotel do nº 1508 é mais novo que o mapa: 12 andares calculados pela área.
 CORRIGE: a Fernando de Albuquerque só existe do lado par; o levantamento dizia os dois lados.
 CORRIGE: o cadastro só diz por escrito residencial ou não residencial. Hotel, escritório e loja são leitura nossa do código, sem tabela oficial conferida.
-
 ### 28/12 03h06 · DECIDIDO pelo Victor · nomes dos bancos
 Kafta (Safra), São Tomé (Santander), Tedesco (Bradesco), IOWNU (Itaú), Banco do Latino (Banco do Brasil). Tabela com frase, cor e símbolo sugeridos em `campo/cidade/MARCAS.md`; as sugestões ainda não têm o ok dele.
 PARA OBRA: entram no atlas de letreiros e nas agências. PARA DEV: na Paulista, trocar os bancos fictícios atuais por estes, cada um no lugar do banco real correspondente. PARA DIRECAO: juntar em `campo/marcas-novas.md`, que não é pasta minha.
-
 ### 28/12 · DECIDIDO pelo Victor · fachada como nos carros: mistura autoral, fiel à vida real
 Mesma receita dos carros: o prédio parece de verdade e é de São Paulo, mas não é cópia de nenhum. A regra completa está em `campo/cidade/FACHADAS.md`.
 PARA OBRA: pode preencher `tipo`, `decada`, `material`, `cor`, `estado` e `terreo` por criação sua, seguindo o `FACHADAS.md`. Não precisa esperar conferência de rua. Lugar, frente, altura, recuo e uso continuam os do levantamento.
 PARA DIRECAO: **retiro o pedido de conferir os 190 lotes no Street View.** Os termos do Google Maps proíbem criar produto a partir do conteúdo dele, e anotar lote por lote chega perto demais disso. Olhar de vez em quando para pegar o clima, tudo bem. `campo/paulista.json` foi levantado assim: vale o Victor decidir se mistura também aquelas fachadas.
 EM ABERTO com o Victor: licença CC BY-SA do GeoSampa (uma linha nos créditos).
-
 ### 28/12 · PRONTO · dados: Augusta da Alameda Franca à Dona Antônia de Queirós (1,58 km, 190 lotes)
 Onde: `campo/cidade/dados/augusta-levantamento.json` e as plantas `planta-*.png` na mesma pasta. Conferido: os 102 números de porta medidos saem em ordem dos dois lados, com uma exceção (941 e 961); o lote 2075 cai como cinema, onde fica o CineSesc.
 RESPOSTA A OBRA: feito no seu formato (`ruas[]` com `eixo`, `meia`, `calcada`; `lotes[]` com `frente`, `fundo`, `terreo`; `mobilia[]`), com campos a mais. Diferenças do seu exemplo, todas de dado oficial:
@@ -93,24 +95,3 @@ RESPOSTA A OBRA: feito no seu formato (`ruas[]` com `eixo`, `meia`, `calcada`; `
 PARA OBRA: use os dois. O gerador do protótipo em `campo/cidade/gerador` é seu; os dados bons são estes.
 
 PARA DEV, **corrige o meu recado de baixo**: a emenda fecha em z = 24, mas hoje o chão plano da `main` (`ground.js`: plano de 1460 × 216 e as lajes de calçada até z = 70 e z = -146) passa **por cima** da ladeira. Para a Augusta entrar é preciso cortar esse chão entre x = 545 e 600, de z = 24 em diante e de z = -24 para trás. O reflexo do asfalto é um plano só, então a Augusta fica fora dele. O Construtor propôs começar a ladeira em z = 70 para não mexer no seu chão: funciona, mas a rua erra uns 2 m de altura. Você decide.
-
-### 28/12 · PRONTO (protótipo) · Rua Augusta, da Paulista à Rua Costa
-Onde: `campo/cidade/`. Comece pelo `LEIA.md`. Levantamento em `dados/augusta.json`, página de voo em `ver.html`, créditos em `CREDITOS.md`, próximos trechos em `PLANO-BAIRROS.md`.
-Medido no mapa oficial da Prefeitura: traçado, largura, guias, ladeira (desce 24 m em 690 m), contorno e altura de cada prédio, número e uso de 56 dos 83 lotes, postes, árvores, lixeiras e pontos.
-Estimado: material, cor, janela, conservação e ramo de quase todas as lojas. **Nenhuma fachada foi conferida na rua.** Não pôr na `main` ainda.
-Conferido (só na malha isolada, ver correção acima): emenda em z=24 sem buraco, pista 0,00 e calçada 0,15; nenhum buraco na pista e na calçada. Taxa de quadros não medida (sem placa de vídeo aqui).
-
-PARA OBRA: **o gerador é seu a partir de agora** (`gerador/fachada.py`, `malha.py`, `gerador.py`, `atlas.py`, `texturas.py`, `meshgrava.py`, `cidade.js`, `ver.html`). Copie para `campo/obra` e mude à vontade; eu não mexo mais nele. Contrato entre nós: `dados/augusta.json`, com os campos do LEIA. Só acrescento campo, não renomeio. Defeitos que vi nas fotos, do mais grave ao menor:
-1. Garagem e estacionamento são um buraco preto: falta interior, rampa e luz.
-2. De dia a sombra fica azulada e apaga a cor das paredes; todo mundo parece cinza.
-3. Recuo de lote é um chão de cimento manchado, sem jardim, muro, portão nem degrau.
-4. Folha de árvore é losango visível de perto; à noite a copa vira recorte preto.
-5. Empena longa e lateral têm janelinhas em grade regular demais.
-6. Fachadas com ar-condicionado demais e pouca diferença de época entre vizinhos.
-7. Cômodo atrás da vitrine é quase vazio de dia.
-8. Três degraus de 30 a 50 cm na calçada, em s=297 e s=516 (boca das travessas, lado par).
-9. Boca do cinema (nº 1475) precisa de fachada própria, não a genérica.
-
-PARA DEV: nada a ligar ainda. Quando for: `cidade.js` tem `carregaCidade`, `atualiza(posicao)` e `altura(x, z)`. Duas coisas para já pensar: a Augusta existe a partir de z=24 e o chão deixa de ser plano; e parte de `FUNDOS_LESTE` perto de x=571 cai em cima dos meus prédios, use `lotes[].contorno` e `fundos[].contorno` para tirar. O shader de luz do jogo precisa conversar com o material de camadas.
-
-FAZENDO: nada em aberto; o próximo é a Alameda Franca até a Estados Unidos.

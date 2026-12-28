@@ -89,5 +89,6 @@ Nas fotos de teste: de 167 a 303 mil triângulos e de 9 a 22 chamadas por quadro
 ## Trecho do MASP (28/12)
 - `dados/masp-mobiliario.json`: poste, mastro, semáforo, placa, totem, banca, ponto, lixeira, câmera, portão e o que sai da lista da Obra. Cada peça diz a `base`: cadastro, mapa aberto, foto, regra ou estimado. Sai de `gerador/masp_mobiliario.py`.
 - `dados/masp-arvores.json`: 208 árvores e arbustos com espécie, altura, copa, tronco e inclinação, e a cor da folha medida em foto livre. Sai de `gerador/masp_arvores.py`.
+- `dados/masp-predios.json` e `masp-predios.png`: ficha de 80 prédios, janela por janela. Sai de `gerador/masp_predios.py`; `gerador/masp_fachadas.py` desenha os que mais aparecem em `dados/planta-masp-predios.jpg`.
 - `dados/planta-masp-mobiliario.jpg`: os dois desenhados. Sai de `gerador/masp_planta.py`.
-- `gerador/trecho.py`: passa do mapa oficial para os eixos do `masp.json`. Na avenida o mapa gira 0,24 grau e fica 3 m para o lado do OpenStreetMap; o acerto foi feito pelas duas guias e por seis fachadas.
+- `gerador/trecho.py`: passa do mapa oficial para os eixos do `masp.json`. Museu e prédios de trás batem com o mapa oficial; as travessas e os lotes da frente do `masp.json` estão 3 m para o lado (x menor), e o acerto `DX` acompanha eles.

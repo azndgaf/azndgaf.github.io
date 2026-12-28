@@ -19,7 +19,7 @@ def _guias():
         if a and b and 180<a[0]<270 and 380<b[0]<420: G.append((px,a[0],b[0]))
     return np.array(G,float)
 GU=_guias(); _w=np.median(GU[:,2]-GU[:,1]); GU=GU[abs(GU[:,2]-GU[:,1]-_w)<7]
-_c=np.array([jp(p,(a+b)/2) for p,a,b in GU]); _k,_b=np.polyfit(_c[:,0],_c[:,1],1); TH=math.atan(_k); _R=np.array([[math.cos(TH),math.sin(TH)],[-math.sin(TH),math.cos(TH)]]); _o=np.array([0,_b]); DX=-3.  # média de seis fachadas e travessas: o masp.json, vindo do OpenStreetMap, está 3 m para o lado
+_c=np.array([jp(p,(a+b)/2) for p,a,b in GU]); _k,_b=np.polyfit(_c[:,0],_c[:,1],1); TH=math.atan(_k); _R=np.array([[math.cos(TH),math.sin(TH)],[-math.sin(TH),math.cos(TH)]]); _o=np.array([0,_b]); DX=-3.  # as travessas e os lotes da frente do masp.json estão 3 m para o lado; museu e fundos estão no lugar (use x-3 para eles)
 def obra(E,N): return (jg(E,N)-_o)@_R.T+[DX,0]          # UTM -> eixos do masp.json
 def op(px,py,k=1): return obra(*utm(px,py,k))
 def po(x,z,k=1):

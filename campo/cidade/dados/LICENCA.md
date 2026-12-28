@@ -14,6 +14,7 @@ Liberado pelo Victor em 28/12/2026.
 | mão e número de faixas da Augusta nos primeiros 170 m, dentro de `augusta*.json` e `quadra*.json` | © colaboradores do OpenStreetMap, https://www.openstreetmap.org/copyright | ODbL 1.0 |
 | `miudeza-masp.json`, `masp-por-hora.json`, `planta-miudeza.png` | posições nossas sobre as ruas do `masp.json`, que vêm do OpenStreetMap | ODbL 1.0 no que vier do mapa; o resto é nosso |
 | `masp-mobiliario.json`, `masp-arvores.json`, `planta-masp-mobiliario.jpg` | **conjunto de fontes, sem misturar:** o campo `base` de cada peça diz a origem. `cadastro` é GeoSampa; `mapa aberto` e `da Obra` são © colaboradores do OpenStreetMap; `foto`, `regra`, `estimado` e a mata são nossos | CC BY-SA 4.0 nas peças do GeoSampa, ODbL 1.0 nas do OpenStreetMap |
+| `masp-predios.json`, `masp-predios.png`, `planta-masp-predios.jpg` | `altura_oficial`, `volumes_oficiais` e a torre do 1499: GeoSampa. Contorno e `altura_obra`: © colaboradores do OpenStreetMap. Fachada, janela, luz e topo: criação nossa | CC BY-SA 4.0 no que é do GeoSampa, ODbL 1.0 no que é do OpenStreetMap |
 | `calcada-inventario.json`, `gente-por-hora.json` | contagem, lei e estimativa nossa; fontes dentro do arquivo | nosso, sem dado do GeoSampa |
 
 ## O que mudamos
