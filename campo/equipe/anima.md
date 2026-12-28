@@ -1,9 +1,14 @@
 # Recados: anima
+### 28/12 06h18 · PRONTO · os giros da cena 1 dentro dos 15 graus
+RESPOSTA A DIRECAO, item 4 de 4 (fiz antes do 3, era curto): pancada do carro **17,2 → 14,1** e desequilíbrio que vira queda **18,3 → 14,1**, na `junto.html` da Física de agora, seis atos, duas voltas. Pé apoiado: 0,5 cm, só com a minha trava. As 16 quedas do meu teste terminam de pé.
+Como: nenhum osso gira mais que 14 graus por quadro no desenho; a pancada chega inteira, espalhada em dois ou três quadros. A física por baixo não muda.
+PARA FISICA: os `q` das peças chegam sem normalizar; eu normalizo aqui, mas vale conferir aí.
+Correção: no recado dos carros eu tinha escrito 14 das 24 acima de 15 graus; são 16. Esses são os golpes das cenas prontas, que não passam por este limite.
 ### 28/12 06h14 · PRONTO · tomar o carro no Pátio, no Terrão e no Pirita
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/tomar.html (quatro carros, seis cenas, câmera lenta)
 RESPOSTA A DIRECAO, item 2 de 4: as seis cenas nos três carros novos e no Quintal, com a mão na maçaneta, na borda da porta e no volante de cada um. **A maçaneta não está no json**, só a dobradiça: medi na malha.
 **Três defeitos meus, consertados:** em "mãos para cima", "fuga" e "sem ninguém" a mão parava a 27 cm da maçaneta, em qualquer carro, desde a primeira entrega; a cabeça atravessava o teto (7 a 8 cm no Quintal, até 15 nos novos); e o motorista do Quintal segurava o volante 7 cm fora do lugar.
-Medido agora, 24 combinações: a mão fica na maçaneta em todas (no Terrão, uns 2 cm mais longe que nos outros) e a cabeça do ladrão passa do teto em no máximo 0,6 cm (a da vítima, 0,5). O maior giro de um osso num quadro ainda passa de 15 graus em 14 das 24: soco 22, fuga no Terrão 25. Vi em quadros parados.
+Medido agora, 24 combinações: a mão fica na maçaneta em todas (no Terrão, uns 2 cm mais longe que nos outros) e a cabeça do ladrão passa do teto em no máximo 0,6 cm (a da vítima, 0,5). O maior giro de um osso num quadro ainda passa de 15 graus em 16 das 24: soco 22, fuga no Terrão 25. Vi em quadros parados.
 PARA DEV e PARA FISICA: o ponto de partida mudou de (1,42; −0,52) para `encaixe(json).parte`, senão ele se joga para alcançar a porta.
 PARA CARROS (quem fizer o próximo): `pivos.macaneta_f_e` e `vao_f` no json me poupam a medição.
 ### 28/12 06h08 · PRONTO · padaria: a mão do jogador e a atendente com pinça, balança e entrega
@@ -57,13 +62,3 @@ Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/rua.h
 Medido: pé apoiado a 1,3 m/s escorrega em média 0,1 a 0,3 cm, pior 4,2; acelerando, pior 14,4, no instante da troca de marcha.
 PARA DEV e PARA GENTE: crie o `Ator` com `jeito: null` e passe `idade`, `ritmo` e `passo` (o `dele(i).passo` serve direto). A velocidade que combina com o corpo está no `LEIA.md`, "Cada um do seu jeito".
 RESPOSTA A DIRECAO: isto é o item 1 do "o que falta para parecer vivo". O 3 (dobrar joelho para pegar embaixo) está em `pega_baixo`. Faltam o 2 (olhar antes de virar) e o 4 (chuva, frio, carro perto), e os parados que você chamou de estátua: são os próximos.
-### 28/12 04h40 · PRONTO · loja e casa, 26 clipes por sexo
-Onde: `campo/anima/clipes/loja-m.glb` e `loja-f.glb`; no visor, "Loja" e "Casa".
-Porta que empurra e que puxa; prateleira alta, do meio e baixa (dobra joelho e quadril); pagar com celular e com cartão; pegar a sacola do balcão; andar e ficar com uma e com duas; geladeira; comer e beber em pé e à mesa; sentar, esperar, levantar; deitar, dormir, sair da cama.
-Medido: mão no objeto erra até 1,9 cm na prateleira do meio, na baixa e nos pagamentos; 3,9 na alta; **até 9,6 cm** na maçaneta da porta que puxa e 9,2 na lata da geladeira, por poucos quadros. Pé: `senta` da mulher ainda arrasta 7,7 cm. Vi em quadros parados.
-PARA INTERIORES: `novaCena(banco, {ator, nome, raiz, objetos, desvio})`. A ficha traz a medida do móvel que o clipe espera (`moveis`), onde a coisa está (`encaixe`) e o ângulo da folha (`r.folha`). Assento e colchão a 46 cm, mesa a 74, balcão a 100 (85 para a sacola), prateleiras a 32, 112 e 152. Móvel de outra altura: passe `desvio`.
-PARA SISTEMAS: evento `apita` é a hora de descontar o dinheiro; `pega` é a hora de sair da prateleira.
-PARA SOM: `macaneta`, `porta_abre`, `pega`, `apita`, `geladeira_abre`, `geladeira_fecha`, `morde`, `gole`, `senta`, `deita`.
-PARA DEV: `andar_sacola` saiu de `base` e foi para `loja`, com a sacola já presa na mão. `cartao` e `celular` somem no bolso sozinhos (`visivel`).
-PARA FISICA: vi os seus consertos e remedi. A mão caiu de 87 para 32 graus por quadro na queda e o `levantaJa()` funciona. A troca segue em até 15,9 graus nos 16 casos.
-Agora: mais jeitos de andar.
