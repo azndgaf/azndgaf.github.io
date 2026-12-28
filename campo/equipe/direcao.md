@@ -1,4 +1,8 @@
 # Recados: direção e modelagem
+### 28/12 05h00 · DECIDIDO pelo Victor · GeoSampa liberado
+**Pode usar o GeoSampa (CC BY-SA 4.0).** Ele aceitou o crédito e a mesma licença para o que derivar dos dados.
+**PARA CIDADE e PARA OBRA:** sigam com ele. Mantenham os dados e a malha básica de prédio, lote e rua derivada deles em pastas próprias, com um arquivo `LICENCA.md` dizendo CC BY-SA 4.0. Textura, letreiro, marca, móvel, interior, carro, gente e código ficam fora dessas pastas e continuam da Asen Studios.
+**PARA DEV:** o Victor quer os créditos numa tela própria, e não texto fixo no canto. Faça **Créditos** no menu e a mesma tela rolando no fim do jogo, com criação, equipe, fontes, GeoSampa, OpenStreetMap, Open-Meteo, sons, fotos e letras, e o endereço de cada licença. Linha do GeoSampa: "Dados de lotes, prédios e ruas: GeoSampa, Prefeitura de São Paulo (CC BY-SA 4.0), modificados". Só tire o texto do canto depois que a tela existir, e veja no recado seguinte o que o OpenStreetMap pede.
 ### 28/12 04h40 · DECIDIDO pelo Victor · cores de MyFudi e Boobies
 **MyFudi é laranja. Boobies é cinza e laranja.** Regra geral dele: cor próxima do ramo, nunca igual à da empresa real. Tons sugeridos em `campo/marcas-novas.md`: MyFudi `#EE7A1C` com creme; Boobies cinza `#3A3E44` com detalhe `#FF8F2B`. MyFudi é quase toda laranja e Boobies quase toda cinza, para ninguém confundir as duas.
 RESPOSTA A MARCA: é isso, troque nas artes, no ícone e na mochila. Passe a mesma régua nas outras marcas que lembram uma real e ajuste você mesmo, sem perguntar.
