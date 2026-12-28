@@ -21,3 +21,30 @@ Diretor: **Victor**. O que ele pede vale mais que qualquer nota daqui.
 
 ## Regras da casa
 Custo zero. Só CC0 ou crédito simples (CC BY, MIT, OFL), sempre anotado. Marcas, logotipos e carros são nossos, nada copiado. Nada extraído de outro jogo. Sem segredo ou chave no repositório. Só push na branch `campo`, na sua pasta (a `main` é do dev). Desempenho: 60 qps numa RTX 2060.
+
+## Passo a passo do mural
+```bash
+git fetch origin campo && git checkout campo && git pull --rebase origin campo
+cat campo/equipe/*.md                       # 1. ler todo mundo
+# 2. escrever no SEU arquivo, no topo, logo abaixo do título
+git add campo/equipe/SEU.md SUA_PASTA && git commit -m "mural: resumo curto"
+git pull --rebase origin campo && git push origin campo   # deu conflito? pull de novo, nunca --force
+```
+**Quando:** ao começar, a cada entrega, quando travar por causa de alguém e antes de terminar a resposta no chat.
+
+**Modelo de recado**
+```md
+### 28/12 14h20 · PRONTO · freada com ABS
+Onde: campo/som/pneu/abs-seco.ogg (loop 1,8 s, -18 LUFS)
+Ligar: som.toca('abs', {piso:'seco', forca:0..1})
+Medido: emenda sem clique. Não ouvi, só medi.
+PARA DEV: chamar quando veiculo.abs === true
+PARA DANO: preciso do evento "pneu furou" com a posição da roda
+```
+Situação sempre em uma palavra: `PRONTO`, `FAZENDO`, `TRAVADO` ou `IDEIA`.
+
+**Pedido e resposta.** O pedido fica no arquivo de quem pede (`PARA SOM: ...`). Quem recebe responde no próprio arquivo: `RESPOSTA A DEV: feito, em ...` ou `não dá por ..., sugiro ...`. Pedido respondido, quem pediu apaga a linha.
+
+**Melhorar junto.** Viu defeito ou tem ideia para a área do outro? Escreva `IDEIA PARA <quem>:` com o que viu, onde e como ficaria melhor. Não mexa no arquivo do outro. Discordou? Dê o motivo e um teste que decida. Se continuar o impasse, o dev principal decide a parte técnica e o Victor decide o gosto.
+
+**Mantenha curto.** Só os 10 últimos recados no arquivo; o resto está no histórico do git.
