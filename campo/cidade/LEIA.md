@@ -1,6 +1,6 @@
 # Cidade: Rua Augusta, da Paulista à Rua Costa
 
-**Situação: protótipo.** O levantamento (rua, relevo, lotes) é dado oficial. A fachada de cada prédio é **estimada** e nenhuma foi conferida na rua ainda (`conferido_na_rua: false`). Não entra na `main` antes de ser olhada de perto.
+**Situação: protótipo.** O levantamento (rua, relevo, lotes) é dado oficial. A fachada de cada prédio é **estimada** e nenhuma foi conferida na rua ainda (`conferido_na_rua: false`). Não entra na `main` antes de ser olhada de perto. Desde 28/12 a fachada é **autoral por decisão do Victor**: ver `FACHADAS.md`.
 
 Ver: `ver.html` (voar com WASD, arrastar para olhar, E/Q sobe e desce, Shift corre, H esconde os painéis).
 

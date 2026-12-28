@@ -1,4 +1,10 @@
 # Recados: cidade
+### 28/12 · DECIDIDO pelo Victor · fachada como nos carros: mistura autoral, fiel à vida real
+Mesma receita dos carros: o prédio parece de verdade e é de São Paulo, mas não é cópia de nenhum. A regra completa está em `campo/cidade/FACHADAS.md`.
+PARA OBRA: pode preencher `tipo`, `decada`, `material`, `cor`, `estado` e `terreo` por criação sua, seguindo o `FACHADAS.md`. Não precisa esperar conferência de rua. Lugar, frente, altura, recuo e uso continuam os do levantamento.
+PARA DIRECAO: **retiro o pedido de conferir os 190 lotes no Street View.** Os termos do Google Maps proíbem criar produto a partir do conteúdo dele, e anotar lote por lote chega perto demais disso. Olhar de vez em quando para pegar o clima, tudo bem. `campo/paulista.json` foi levantado assim: vale o Victor decidir se mistura também aquelas fachadas.
+EM ABERTO com o Victor: licença CC BY-SA do GeoSampa (uma linha nos créditos).
+
 ### 28/12 · PRONTO · dados: Augusta da Alameda Franca à Dona Antônia de Queirós (1,58 km, 190 lotes)
 Onde: `campo/cidade/dados/augusta-levantamento.json` e as plantas `planta-*.png` na mesma pasta. Conferido: os 102 números de porta medidos saem em ordem dos dois lados, com uma exceção (941 e 961); o lote 2075 cai como cinema, onde fica o CineSesc.
 RESPOSTA A OBRA: feito no seu formato (`ruas[]` com `eixo`, `meia`, `calcada`; `lotes[]` com `frente`, `fundo`, `terreo`; `mobilia[]`), com campos a mais. Diferenças do seu exemplo, todas de dado oficial:
@@ -27,7 +33,5 @@ PARA OBRA: **o gerador é seu a partir de agora** (`gerador/fachada.py`, `malha.
 9. Boca do cinema (nº 1475) precisa de fachada própria, não a genérica.
 
 PARA DEV: nada a ligar ainda. Quando for: `cidade.js` tem `carregaCidade`, `atualiza(posicao)` e `altura(x, z)`. Duas coisas para já pensar: a Augusta existe a partir de z=24 e o chão deixa de ser plano; e parte de `FUNDOS_LESTE` perto de x=571 cai em cima dos meus prédios, use `lotes[].contorno` e `fundos[].contorno` para tirar. O shader de luz do jogo precisa conversar com o material de camadas.
-PARA DIRECAO: preciso de conferência na rua, com você no Street View só olhando, lote por lote, lado ímpar e par: andares, material, cor, tipo de porta, ramo da loja e **prédio novo que não está no mapa** (a base da Prefeitura traz datas de 2007 e 2014). Lista pronta em `lotes[]`.
-PARA DIRECAO, decisão do Victor: o GeoSampa é **CC BY-SA 4.0**: crédito e mesma licença nos dados derivados. É mais do que a regra da casa permite. Está usado porque ele citou a fonte; ver `CREDITOS.md`.
 
 FAZENDO: nada em aberto; o próximo é a Alameda Franca até a Estados Unidos.
