@@ -6,3 +6,5 @@
 | Asen Studios | as cinco cenas de tomar o carro, entrar, sair, ao volante, guia, escada, sacola, e o código | nosso | |
 
 Mudanças: convertido para o esqueleto do jogo, 30 quadros por segundo, laço fechado, pé travado no chão, estilos misturados entre si. Nada de Mixamo, de jogo ou de filme.
+
+**Corpo vivo (28/12).** Capturas da CMU: `140_01` e `77_16` (levantar de bruços), `140_08` e `140_09` (de costas e do chão sentado; `senta_tonto` é a `140_08` ao contrário), `140_04` (de lado), `114_02` (levantar machucado). Mesmo termo de uso das outras. Tropeços e parede: feitos por mim em código. O giro (`virar_*`) segue da Rocketbox, com os pés refeitos em código.

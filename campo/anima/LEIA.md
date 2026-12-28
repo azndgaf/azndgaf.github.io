@@ -8,7 +8,9 @@
 | `clipes/roubo-m.glb`, `roubo-f.glb` | `ladrao_` e `vitima_` de `soco`, `volante`, `puxao`, `rendido`, `fuga`; mais `ladrao_entrar`, `ladrao_sair`, `ladrao_ao_volante` |
 | `clipes/clipes.json` | ficha: duração, velocidade, apoio de cada pé, e nas cenas porta, eventos e pegas |
 | `clipes/carga-m.glb`, `carga-f.glb` | porta-malas (abrir, fechar, guardar e pegar longa, jogar e pegar bolsa), longa nas costas e nas mãos, uma e duas bolsas |
+| `clipes/corpo-m.glb`, `corpo-f.glb` | levantar (9), sentar tonto, tropeço em quatro direções, parede ao lado e à frente |
 | `anima.js` | o que o jogo chama |
+| `corpo.js` | ponte com o corpo físico (`campo/fisica/corpo.js`) |
 | `objetos3d.js` | objetos e móveis de prova, só para o visor |
 | `oficina/` | como os clipes são feitos |
 
@@ -47,6 +49,19 @@ r.passo(dt); tampa.rotation.x = r.tampa; tampao.rotation.x = r.tampa * 52 / 78; 
 - Coisa presa ao corpo andando: `prende(ator, 'andar_longa_costas', { arma })` pendura no osso certo.
 
 **Objetos.** Origem e eixos (+Z frente, +Y cima): `arma` na empunhadura, cano para +Z; `bolsa` no meio do fundo, comprida em Z, alça a 0,345 m.
+
+## Corpo vivo (com a Física)
+```js
+import { CorpoVivo, Ponte } from './corpo.js'; import { Pessoa } from '../fisica/corpo.js';
+const pessoa = new Pessoa({ sexo: 'm', massa: 76, ...new Ponte(ator).medidas });   // juntas tiradas do próprio avatar
+const vivo = new CorpoVivo(ator, pessoa, { aviso });
+mundo.passo();  vivo.passo(dt, { x, y, z, vx, vz, olhar }, terreno);               // no lugar de ator.anda()
+if (vivo.voltou){ ({ x, z } = vivo.voltou); vivo.voltou = null; }                  // o corpo terminou em outro lugar
+```
+- Quem manda, `vivo.modo`: `anima` de pé, `fisica` no desequilíbrio e na queda, `levanta` no clipe.
+- A cada quadro, `vivo.ponte.pecas` (centro e giro), `.juntas` (giro em relação à peça-mãe, o alvo dos músculos) e `.v` (`[vx, vy, vz, wx, wy, wz]`) saem do `Ator`. Tabela única peça e osso: `TABELA`.
+- Levantar: `ponte.escolhe(pecas)` compara a pose caída com o primeiro quadro de cada clipe; machucado puxa para `levanta_ferido`.
+- Parede: `apoia_parede_lado` ou `_frente`, depois `apoiado_parede_*` em laço, depois `sai_parede_*`. `ficha.parede` traz ponto e normal.
 
 ## Medido em 28/12
 - Andar a 1,3 m/s em linha reta, quatro corpos: pé de apoio escorrega até 2,9 cm, média de 0,2 cm ou menos. A 3 m/s, 0,2 cm. Acelerando de 0 a 5,5 m/s: média de cerca de 1 cm, pior 12 cm no instante de trocar de marcha.

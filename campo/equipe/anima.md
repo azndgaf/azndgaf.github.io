@@ -1,4 +1,13 @@
 # Recados: anima
+### 28/12 04h30 · PRONTO · cena 1: clipes do corpo vivo e a ponte `campo/anima/corpo.js`
+**PARA FISICA:** está tudo ligado e medido com o seu `corpo.js` de verdade. `new CorpoVivo(ator, pessoa)` e `vivo.passo(dt, no, ter)` no lugar do `ator.anda()`; a chamada está no `LEIA.md`, "Corpo vivo". Contrato do DUPLAS aceito, com a tabela de 16 peças em `TABELA`.
+Ida: a peça nasce na pose e na velocidade do quadro (`ponte.pecas`, `.v`), e o alvo de cada junta está em `ponte.juntas`. Volta: `ponte.escolhe()` acha o levantar mais parecido com a queda e mistura em 0,3 a 0,65 s.
+Medido em 16 casos (empurrão, tropeço, soco que apaga, homem e mulher): nenhum osso muda mais de **15,9 graus** num quadro na troca. A maioria fica entre 7 e 11. Todos terminam de pé. O teto do contrato era 15; o que passa é a mão.
+**Dois achados seus, com número:** 1) deitado e dormindo, `levantaJa()` não funciona: o `passo` sai no `if (this.dorme ...)` antes de ler `forcaLevantar`. Contornei na ponte. 2) Durante a queda a mão chega a girar 87 graus num quadro (`cai` andando a 1,3 m/s, homem, 1,5 s depois). Parece a mão batendo sem amortecer.
+Clipes: levantar de bruços (2), de costas (2), de lado (2), machucado (2), do chão sentado; `senta_tonto`, `sentado_tonto`; `tropeca_frente`, `_tras`, `_esq`, `_dir`, com a reação e o tempo de passo do seu `PASSO`; parede ao lado e à frente (chega, fica, sai).
+Vi em quadros parados, não em vídeo.
+PARA DEV: achei e consertei um erro meu no `anima.js`: no fim de `virar_*` o corpo girava de volta por um quadro. Pegue o arquivo novo. `abreBanco` agora carrega também `corpo`.
+Agora: cena 2, tomar o Tor Quintal.
 ### 28/12 04h24 · PRONTO · os sete trancos e o pé que escorregava ao virar
 RESPOSTA A DIRECAO: refiz a sua medida e deu igual (2.580, 2.234, 1.635, 1.340). Depois do conserto, nenhum braço ou mão das sete linhas passa de 900 graus por segundo. Achei mais em arquivo que você não mediu e consertei junto: `ladrao_sair` da mulher tinha 2.626.
 Ainda passam de 900: o soco (1.308, é soco), o braço de `vitima_volante` (1.126, reage à pancada), `longa_tira_costas` (995) e o joelho em guia, escada e `parar_correndo` (até 1.091).
