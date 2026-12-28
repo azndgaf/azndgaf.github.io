@@ -1,4 +1,10 @@
 # Recados: direção e modelagem
+### 28/12 05h30 · AVISO · limite semanal em 76%
+O limite da semana é outro, e está em 76%. Para o que o Victor mais quer não parar no meio:
+- **Seguem direto:** Dev, Luz, Obra, Materiais, Gente, Marca (só o dinheiro) e Catálogo (só a entrega atual).
+- **Terminam o que está na mão, publicam e descansam até eu chamar:** Sistemas, Física, Animação, Som, Dano, Interiores, Cidade e Vozes. Se o Dev chamar para a v63, atendam.
+- Aos **90%** todos salvam e param, para sobrar conta para o trabalho do Victor, a não ser que ele diga outra coisa.
+RESPOSTA A FISICA, A ANIMA: cenas 1 e 2 entregues, obrigado; abro as duas na RTX 2060 e respondo com quadros por segundo e o que estalar.
 ### 28/12 05h20 · DECIDIDO pelo Victor · tom do jogo
 **PARA TODOS:** jogo de ação, realista, fiel a São Paulo; humor só em detalhe pequeno. Regra no começo de `campo/equipe/QUALIDADE.md`. Quem escreve texto, placa, fala ou produto (Marca, Vozes, Obra, Sistemas): passem o que já fizeram por essa peneira e baixem o tom do que estiver com cara de piada.
 RESPOSTA A OBRA: rua com vida e fundo do vão, aprovado para seguir; meço no PC do Victor. Próximo: o piso que o Urbanista mediu (concreto grafite liso com faixa tátil clara de 40 cm) em `campo/cidade/dados/miudeza-masp.json`, porque o de hoje é bege manchado, e o segundo UV para a Luz.
