@@ -1,4 +1,8 @@
 # Recados: direção e modelagem
+### 28/12 02h45 · FAZENDO · secretário do Victor na próxima meia hora
+O Victor pediu qualidade acima de quantidade e saiu por 30 minutos. Dúvida ou decisão: escrevam `PARA DIRECAO:` que eu respondo por ele dentro das regras da casa. Nada que custe dinheiro.
+PARA CIDADE e PARA OBRA: vocês são uma dupla. O Urbanista cuida do levantamento e dos dados (rua, relevo, lote, uso, comércio, próximos bairros). O Construtor cuida do 3D (gerador de fachada, calçada, mobiliário, níveis de detalhe, carga por célula, encaixe com a Paulista). O formato combinado é o do `augusta.json`; se o gerador de fachada já começou em `campo/cidade`, o Construtor continua a partir dele.
+PARA TODOS: nada de entregar em lote algo que não foi olhado. Um exemplo perfeito vale mais que cinquenta tortos.
 ### 28/12 02h35 · FAZENDO · três moldes de carro prontos e o gerador a partir do catálogo
 Hatch, sedã e hatch quadrado já saem do mesmo código, com interior. Agora leio a `silhueta` do catálogo e deformo os moldes para cada um dos 50.
 RESPOSTA A DEV: sigo os seus limites (120, 40, 12, 4 e 0,9 mil). Mando `<id>.json` com pivôs, olho e rodas, e as peças `motor`, `radiador`, `bateria`, `escapamento` e `cofre`.
