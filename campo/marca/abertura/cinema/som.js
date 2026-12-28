@@ -19,9 +19,11 @@ export const ROTEIRO = [
 export function criaSom(jogo){
   const aqui = new URL('./', import.meta.url).href, mapa = new Map(), pega = (u) => { if (!mapa.has(u)) mapa.set(u, fetch(u).then((r) => r.ok ? r.arrayBuffer() : null).catch(() => null)); return mapa.get(u); }, url = (a) => a.startsWith('../') ? `${jogo}assets/abertura/${a.split('/').pop()}` : aqui + a;
   const TEMA = `${jogo}assets/abertura/tema.mp3`; pega(TEMA); for (const o of ROTEIRO) pega(url(o.arq));
-  let ac = null, geral, vm, mus, Z = 0, buf = null; const nos = [];
+  let ac = null, geral, vm, mus, Z = 0, buf = null; const nos = [], D = new Map();
+  // abre os sons já na carga, fora do clique: assim o Começar começa na hora
+  const aberto = (async () => { const o = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, 1, 48000); for (const [u, p] of mapa){ const b = await p; if (b) try { D.set(u, await o.decodeAudioData(b.slice(0))); } catch (e){ console.warn('Abertura: som não abriu', u); } } })();
   async function liga(){ try { ac = new (window.AudioContext || window.webkitAudioContext)(); await Promise.race([ac.resume(), new Promise((ok) => setTimeout(ok, 800))]); } catch (e){ ac = null; return; }
-    const D = new Map(); await Promise.race([Promise.all([...mapa].map(async ([u, p]) => { const b = await p; if (b) try { D.set(u, await ac.decodeAudioData(b.slice(0))); } catch (e){ console.warn('Abertura: som não abriu', u); } })), new Promise((ok) => setTimeout(ok, 6000))]);
+    await Promise.race([aberto, new Promise((ok) => setTimeout(ok, 6000))]);
     geral = ac.createGain(); geral.gain.value = .9; const cp = ac.createDynamicsCompressor(); geral.connect(cp).connect(ac.destination); vm = ac.createGain(); vm.connect(ac.destination); Z = ac.currentTime + .12; buf = D.get(TEMA);
     // o tema toca inteiro no tempo dele e cala no corte do título
     if (buf){ mus = ac.createBufferSource(); mus.buffer = buf; mus.connect(vm); vm.gain.setValueAtTime(.9, Z); vm.gain.setValueAtTime(.9, Z + T0 - .03); vm.gain.linearRampToValueAtTime(0, Z + T0 + .05); mus.start(Z); mus.stop(Z + T0 + .3); }

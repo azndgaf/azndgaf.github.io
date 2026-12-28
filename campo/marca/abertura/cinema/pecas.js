@@ -16,7 +16,7 @@ export function criaPecas({ THREE: T, S, renderer, jogo, aqui }){
   async function barreira(){
     const F = [[0, 0], [.61, 0], [.61, .075], [.43, .33], [.38, .81], [.23, .81], [.18, .33], [0, .075]], g = new T.ExtrudeGeometry(new T.Shape(F.map((p) => new T.Vector2(p[0] - .305, p[1]))), { depth: 3, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 2, steps: 1 }); g.translate(0, 0, -1.5);
     const uv = g.attributes.uv, p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < uv.count; i++) Math.abs(n.getZ(i)) > .7 ? uv.setXY(i, p.getX(i), p.getY(i)) : uv.setXY(i, p.getZ(i), p.getY(i) + p.getX(i) * .3);
-    const b = new T.Mesh(g, S.std({ ...(await rep('concreto', .7, .7)), color: '#e6eaf2', roughness: .86 })); b.castShadow = b.receiveShadow = true; return b; }
+    const b = new T.Mesh(g, S.std({ ...(await rep('concreto', .7, .7)), color: '#b4b8bf', roughness: .86 })); b.castShadow = b.receiveShadow = true; return b; }
 
   // ---------- porta de aço: sobe de verdade, a chapa some atrás da verga (nada de esticar)
   async function porta(W, H){

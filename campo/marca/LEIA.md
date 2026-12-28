@@ -65,7 +65,7 @@ Abrir `marcas.html`. Tudo em `marcas.json`: nome, dono, ano, faixa, cores, ideia
 Saco de pão, copo de café e caixa de bolo da Flor da Augusta; sacola, etiqueta costurada e etiqueta pendurada da Trapo. `import{cria}from'campo/marca/perto/perto.js'`; `const o=await cria(THREE,'copo','campo/marca/perto',{cheio:.8})`. Pousado no chão, frente para +z, em metro. `cheio:0` dá o copo vazio; `pao:false` tira os pães do saco; `o.userData.solta()` devolve a memória. Mapas: cor, `-n` normal, `-orm` oclusão, aspereza e metal. Para longe, use a arte plana de `embalagens/`. Gerador `ferramentas/perto.py`; para girar com o mouse, `perto/ver.html`.
 
 ## Abertura (`abertura/`)
-`ROTEIRO.md`, `planos/` (fotos), `pixo/` (letra nossa, com o tempo de cada traço), `letra/` (Meio-Fio, só para cá).
+Ao vivo dentro do jogo, em `?abertura=nova`. Tudo em `abertura/ROTEIRO.md`; o comando é `ligar-abertura.mjs`, por último.
 
 ## Dinheiro
 Abrir `dinheiro.html`; dados em `dinheiro.json`; direção em `DINHEIRO.md`. Emissor inventado, **Tesouro da Garoa**, 156 x 66 mm.

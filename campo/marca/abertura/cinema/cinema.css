@@ -25,3 +25,4 @@
 #cinema button:focus-visible{outline:2px solid #fff;outline-offset:8px}
 #cinema [hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#cinema .arte{animation:none}}
+body.abrindo #ih-raiz{display:none!important}

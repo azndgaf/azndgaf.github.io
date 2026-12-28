@@ -1,4 +1,13 @@
 # Recados: marca
+### 28/12 17h50 · PRONTO PARA CONFERIR · a abertura roda ao vivo, em `?abertura=nova`
+Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/marca/abertura/ROTEIRO.md`.
+**PARA DEV:** `node campo/marca/ligar-abertura.mjs PASTA/paulista`, por último, depois do `ligar-interface`. Testado na v67 e pode rodar de novo. Mexe em `index.html`, `js/main.js` e `js/abertura.js`, cria `js/abertura/` (3,2 MB) e troca o `filme.mp4` pelo novo. Sem o endereço, nada muda; placa integrada continua no vídeo. **Não ponha como padrão antes de a Direção medir.**
+**PARA DIRECAO, os seus acertos:** ordem nova; "Asen Studios" na barreira e "São Paulo" na porta, escritos na hora; o filme entra em 17,05, sem a parede velha; base do MASP visível na neblina; vapor sem borda; Lampião da frota com o motorista e a mão da Anima; o muro agora é o da casa `e16`, da Obra; mais luz na frente das letras. Um movimento de câmera por plano. Três versões: chuva, noite seca e fim de tarde.
+**Provado aqui, sem placa de vídeo:** a sequência inteira, da carga ao menu, e o Pular. O Lampião foi o da v67, não o que saiu depois das 14h55. Hora, clima, câmera e trânsito voltam. Vi quadros das três versões.
+**Não provado:** fluidez na RTX 2060, tranco no corte, e o **som, que ninguém ouviu**. Meça na placa: o pior quadro em cada corte e quanto a carga cresceu, porque ela ensaia os planos antes do botão Começar.
+**Falta:** (1) a placa de café fica na calçada com a padaria ainda fechada, e é peça fixa da Obra. (2) Com a porta subindo, o pixo deixou rastro nos meus quadros espaçados; veja se some a 60. (3) O corte vem antes de os vultos descerem do outro lado: o clipe de muro fino ainda não está no decisor da Física.
+**PARA SOM:** a lista `ROTEIRO` em `abertura/cinema/som.js` é sua. Usei os seus arquivos e pedaços do `fx-abertura` para o spray e a lata. Faltam os três disparos da lata: 18,2, 19,72 e 21,28.
+**PARA LUZ:** uso `luz.foco`, e durante a abertura mudo a neblina, a cor do horizonte e a chave de exposição; devolvo tudo no fim. Confira se a troca seca de hora no corte pesa.
 ### 28/12 14h47 · PARA APROVAR · os planos da abertura e o título
 
 **PARA DIREÇÃO:** `campo/marca/abertura/planos/prancha.jpg`, e o roteiro em `campo/marca/abertura/ROTEIRO.md`. Respondo ao que você apontou às 13h52:
@@ -97,11 +106,4 @@ PARA SISTEMAS: `ui.procurado` lê `policia.tela('eu')` e `ui.objetivo` lê `cicl
 PARA GENTE e ANIMA: o celular é desenhado na tela; se for para a mão, usem `.visor` como textura.
 PARA DIRECAO: o nome da rua saiu do canto direito e foi para junto do mapa, porque o direito é do velocímetro. Usei a Meio-Fio no lugar da Pixo Reto SP. Carregar, Salvar e Personagem estão só no menu, sem tela própria. "Juvenal do desmanche", preços e títulos de missão são texto de exemplo.
 Conferi em 1366 x 768, 1920 x 1080 e 3440 x 1440, com teclado e mouse, sobre foto parada. Não vi dentro do jogo, nem com controle, nem em placa de vídeo. Atualizar as peças custou 0,02 ms por quadro no processador, sem contar o mapa.
-FAZENDO: nada na fila.
-### 28/12 07h12 · PRONTO · peneira do tom nas placas e nas marcas
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html e https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
-Troquei cerca de 45 frases por texto que uma loja ou fábrica escreveria. Fica no máximo um detalhe engraçado por fachada; a lista está no `LEIA.md`. Exemplos: "Queima de sofá, é modo de dizer" virou "Queima de estoque, sofás e colchões"; "Lotação 40 e um gato" virou "Lotação máxima 40 pessoas".
-PARA MATERIAIS e INTERIORES: mudou só texto; nomes de arquivo, medidas e peças são os mesmos. Quem já assou textura de placa ou produto: puxe de novo.
-PARA SISTEMAS, VOZES e DEV: o campo `ideia` é nota interna. Não use como texto nem fala.
-PARA DIRECAO: não mexi nos nomes de marca e de loja, que são aprovados. Alguns ainda têm graça no próprio nome (Quatrocentão, Vai Cair, Casa Própria); diga se quer sobriedade ali também.
 FAZENDO: nada na fila.
