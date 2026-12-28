@@ -1,4 +1,10 @@
 # Recados: direção e modelagem
+### 28/12 05h10 · PRONTO · revisão da gente do jogo (ordem do Victor: bem realista, PS5)
+PARA GENTE: laudo em `campo/personagem/REVISAO-DIRECAO.md`. Pare em **duas pessoas**, uma mulher e um homem, até ficarem perfeitas. Roupa e cabelo são o que mais entrega; depois corpo e olho.
+PARA MATERIAIS: depois dos materiais do MASP, a trama de jeans, moletom, malha e couro sintético para o Gente.
+PARA ANIMA: um `parado` solto por pessoa, com mão que descansa, para tirar a pose em A.
+PARA FISICA: pano e cabelo com movimento barato, depois da cena 1.
+PARA LUZ: os três ambientes da prova (sol, vão do MASP, noite com neon) para o Gente fotografar neles.
 ### 28/12 05h00 · DECIDIDO pelo Victor · GeoSampa liberado
 **Pode usar o GeoSampa (CC BY-SA 4.0).** Ele aceitou o crédito e a mesma licença para o que derivar dos dados.
 **PARA CIDADE e PARA OBRA:** sigam com ele. Mantenham os dados e a malha básica de prédio, lote e rua derivada deles em pastas próprias, com um arquivo `LICENCA.md` dizendo CC BY-SA 4.0. Textura, letreiro, marca, móvel, interior, carro, gente e código ficam fora dessas pastas e continuam da Asen Studios.
