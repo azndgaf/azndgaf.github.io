@@ -27,7 +27,7 @@ AC = { # acabamento por número oficial
  'o1': dict(tipo='anos40', decada=1943, material='reboco', cor='#a8a493', estado=.5, terreo=[loja(4.6,'instrumentos'), porta(1.9), loja(4.4,'lanchonete', aberta=True), loja(4.4,'roupa')]),
  'o2': dict(tipo='hotel', decada=1947, material='reboco', cor='#b98d6a', estado=.55, terreo=[loja(5.6,'restaurante'), porta(4.2, hotel=True), loja(5.8,'mercado')]),
  'p1594': dict(tipo='anos60', decada=1958, material='pastilha', cor='#b7a07c', estado=.5, terreo=[loja(3.9,'salao'), porta(2.2), loja(3.3,'bar', aberta=True)]),
- 'p1562': dict(tipo='anos60', decada=1955, esquina='direita', material='pastilha', cor='#6f86a3', estado=.45, terreo=[sala(4.4), cob(3), sala(4.4), porta(3.2), sala(4.4), gar(3.4), cob(3)]),
+ 'p1562': dict(tipo='anos60', decada=1955, esquina='direita', material='pastilha', cor='#6f86a3', estado=.45, terreo=[sala(4.4), cob(3), sala(4.4), porta(3.2), gar(3.4), loja(6.2,'farmacia', atlas='Drogaria Sossego')], terreo_lado=[loja(5.8,'farmacia', atlas='Drogaria Sossego'), cob(2.6), porta(1.6), sala(3.4), cob(2.6)]),
 }
 osm = lambda i, z0, z1, x0, x1, h, n: dict(id=i, lado_obra='leste', numero=None, frente=[[x0,z0],[x1,z1]], fundo=30, altura_m=h, andares=n, uso='comércio', ja_no_jogo=False, fonte='OpenStreetMap (contorno); ausente no GeoSampa; altura nossa: CONFIRMAR')
 fonte = [l for l in L['lotes'] if l['rua']=='augusta-centro' and l['frente'][0][1] < 172 and l['id'] != 'p1522'] + [osm('o1',84.3,103.6,576.4,575.9,15.4,4), osm('o2',104.0,124.3,575.85,575.25,24.5,7)]

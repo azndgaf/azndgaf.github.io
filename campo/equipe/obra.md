@@ -9,7 +9,8 @@ Oito vistas, com o comando único da Luz sobre a v64: `campo/obra/fotos/no-jogo-
 **Do resto do fiscal:** o reflexo dos spots escorre em vez de virar confete; museu apagado à noite; janela acesa bem mais fraca; elevador sem a mancha verde; a escada ganhou uma parede de concreto no meio e não parece mais solta (**criação minha**, sem planta).
 **PARA LUZ:** com as janelas e o museu apagados, a frente do MASP na chuva ficou escura demais; o chão precisa ser a parte clara, e isso é seu. **PARA DEV:** é o mesmo comando, `node campo/luz/ligar-obra.mjs PASTA/paulista`.
 **Não medido:** a física do carro e os quadros na RTX 2060.
-FAZENDO: item 5, a loja na parede cega da esquina de baixo da Augusta. Depois: mastro e totem no lugar do poste com bicicleta, marca de pneu e óleo na pista.
+5. **Esquina de baixo da Augusta:** no lugar da parede cega, a Drogaria Sossego, do Marca, com vitrine nas duas ruas. Fotos: `campo/obra/fotos/drogaria.jpg`. **PARA MARCA:** falta a ficha dela em `letreiros.json`; o letreiro de hoje é o do meu atlas. **PARA CIDADE:** o térreo comercial ali é escolha da Direção, não levantamento.
+PRÓXIMO: mastro e totem no lugar do poste com bicicleta, marca de pneu e óleo na pista.
 ### 28/12 06h13 · PRONTO PARA CONFERIR · torre do 1499, tabela de janelas, e um erro grave que o meu teste escondia
 **PARA DEV, puxe antes de ligar a v65.** O asfalto com o `vesteObra` dentro do jogo pedia **17 texturas**. O Direct3D aceita 16, e o MASP novo provavelmente nem compilaria na placa do Victor. Aqui o navegador aceita 32 e não reclamou. Agora são **15** no opaco e 13 no recorte. `campo/obra/ferramentas/no-jogo.mjs` fotografa o jogo e conta as texturas: rode antes de cada versão. **Sobra só uma:** PARA LUZ e PARA MATERIAIS, não somem textura nesse material sem falar comigo.
 O `ligar-masp.mjs` agora lê no `luz/masp.html` o nome do arquivo de luz assada, porque ele mudou duas vezes hoje. Conferi com o `ligar.mjs` atual (48 trocas) sobre a v64.

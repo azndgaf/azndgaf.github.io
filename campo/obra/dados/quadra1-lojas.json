@@ -2678,19 +2678,19 @@
    "ramo": "portaria",
    "semente": 780601539,
    "origem": [
-    576.273,
-    -5.438,
-    153.745
+    576.244,
+    -5.473,
+    155.016
    ],
    "giro": -1.594,
    "aberta": false,
    "fechada": false,
    "frente": 3.2,
    "parede": {
-    "x0": -2.112,
-    "x1": 2.112,
+    "x0": -2.271,
+    "x1": 2.271,
     "y0": 2.5,
-    "y1": 4.771,
+    "y1": 4.806,
     "z": 0
    },
    "vao": {
@@ -2704,16 +2704,212 @@
     "direita": -0.104
    },
    "planta": {
-    "x0": -2.032,
-    "x1": 2.032,
+    "x0": -2.191,
+    "x1": 2.191,
     "z0": -0.36,
     "z1": -21.8,
-    "altura": 4.651
+    "altura": 4.686
    },
    "vitrines": [],
    "porta": null,
    "sala_falsa": null,
    "letreiros": []
+  },
+  {
+   "id": "p1562:5",
+   "lote": "p1562",
+   "terreo": 5,
+   "tipo": "loja",
+   "ramo": "farmacia",
+   "semente": 553127910,
+   "origem": [
+    575.993,
+    -5.736,
+    165.798
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6.2,
+   "parede": {
+    "x0": -3.771,
+    "x1": 4.443,
+    "y0": 3.15,
+    "y1": 5.068,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.1,
+    "x1": 3.1,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.105,
+    "direita": -0.215
+   },
+   "planta": {
+    "x0": -3.691,
+    "x1": 4.363,
+    "z0": -0.36,
+    "z1": -21.8,
+    "altura": 4.948
+   },
+   "vitrines": [
+    {
+     "x0": -2,
+     "x1": 3.1,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -3.1,
+     "x1": -2,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -3.1,
+    "x1": -2,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     168,
+     171,
+     172
+    ],
+    "metal": 0.7
+   },
+   "sala_falsa": {
+    "indice": 7,
+    "x0": -3.1,
+    "x1": 3.1,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 4.109,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1562e:0",
+   "lote": "p1562e",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "farmacia",
+   "semente": 165523813,
+   "origem": [
+    579.806,
+    -6.081,
+    170.331
+   ],
+   "giro": -0.023,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.8,
+   "parede": {
+    "x0": -3.917,
+    "x1": 3.408,
+    "y0": 3.15,
+    "y1": 5.413,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.9,
+    "x1": 2.9,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.094,
+    "direita": -0.104
+   },
+   "planta": {
+    "x0": -3.837,
+    "x1": 3.328,
+    "z0": -0.36,
+    "z1": -33.699,
+    "altura": 5.293
+   },
+   "vitrines": [
+    {
+     "x0": -2.9,
+     "x1": 1.8,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 1.8,
+     "x1": 2.9,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 1.8,
+    "x1": 2.9,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     168,
+     171,
+     172
+    ],
+    "metal": 0.7
+   },
+   "sala_falsa": {
+    "indice": 7,
+    "x0": -2.9,
+    "x1": 2.9,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 4.282,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
   },
   {
    "id": "p1562e:2",
@@ -2723,17 +2919,17 @@
    "ramo": "portaria",
    "semente": 293191845,
    "origem": [
-    586.937,
+    588.137,
     -6.173,
-    170.497
+    170.525
    ],
    "giro": -0.023,
    "aberta": false,
    "fechada": false,
    "frente": 1.6,
    "parede": {
-    "x0": -1.508,
-    "x1": 1.508,
+    "x0": -1.308,
+    "x1": 1.308,
     "y0": 2.5,
     "y1": 5.505,
     "z": 0
@@ -2749,8 +2945,8 @@
     "direita": -0.015
    },
    "planta": {
-    "x0": -1.428,
-    "x1": 1.428,
+    "x0": -1.228,
+    "x1": 1.228,
     "z0": -0.36,
     "z1": -33.699,
     "altura": 5.385
