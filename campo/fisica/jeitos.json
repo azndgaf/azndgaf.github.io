@@ -1,0 +1,59 @@
+{
+ "tor-caixote": {
+  "_": "Motor 1.6 comprido na frente do eixo, pneu 155 e direção seca: pesado de bico, volante lento, empurra desde embaixo e sai de frente. Firme e pulador atrás.",
+  "hz": [
+   1.24,
+   1.5
+  ],
+  "am": 0.3,
+  "rola": 7.0,
+  "cg": 0.375,
+  "frente": 0.625,
+  "sub": 3.5,
+  "vira": 35,
+  "lento": 0.92,
+  "curso": 0.15,
+  "barraF": 0.66,
+  "troca": 0.52,
+  "baixo": 0.24,
+  "respira": 0.13
+ },
+ "tor-terceirao": {
+  "_": "1.0 16V: macio, aderna bastante, morno até 4 mil giros e só anda no alto. Direção mais leve.",
+  "hz": [
+   1.1,
+   1.24
+  ],
+  "am": 0.34,
+  "rola": 8.4,
+  "cg": 0.375,
+  "frente": 0.61,
+  "sub": 2.9,
+  "vira": 36,
+  "lento": 0.66,
+  "curso": 0.18,
+  "barraF": 0.76,
+  "troca": 0.42,
+  "baixo": 0.92,
+  "respira": 0.05
+ },
+ "druida": {
+  "_": "Motor atravessado e bico leve: entra rápido na curva, volante vivo, curso curto, pneu 165 e suspensão alta.",
+  "hz": [
+   1.32,
+   1.54
+  ],
+  "am": 0.36,
+  "rola": 6.2,
+  "cg": 0.385,
+  "frente": 0.59,
+  "sub": 1.9,
+  "vira": 38,
+  "lento": 0.54,
+  "curso": 0.155,
+  "barraF": 0.62,
+  "troca": 0.36,
+  "baixo": 0.82,
+  "respira": 0.04
+ }
+}

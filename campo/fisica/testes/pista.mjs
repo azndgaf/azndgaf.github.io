@@ -22,3 +22,8 @@ export function lateral(f, ter = new Terreno(), kmh = 65){
     if (s > .4 && d0 === null){ rola = Math.abs(inc) / s; d0 = 1; sub = (c.dir * f.vira * 57.3 - f.L * c.wy * -1 / c.v * 57.3) / s; } if (c.r11 < .5){ capota = true; break; } giro = c.deriva * 57.3; if (s < max * .8 && t > 5) break; }
   return { g: max, rolaPorG: rola, subPorG: sub, derivaFim: giro, capota };
 }
+
+// retomada numa marcha só, pé no fundo, de a até b km/h
+export function retomada(f, marcha, a, b, ter = new Terreno()){ const c = new Carro(f); c.embala(a / 3.6); c.manual = true; c.marcha = marcha; c.pedais(1, 0, 0); let t = 0; while (c.v * 3.6 < b && t < 60){ c.passo(DT, ter); t += DT; } return t < 60 ? t : null; }
+// quanto demora para a carroceria virar depois de um golpe de volante: atraso até 63% do giro final, e quanto balança
+export function golpe(f, kmh = 60, ang = .10, ter = new Terreno()){ const c = new Carro(f); c.ajuda = 0; c.embala(kmh / 3.6); let gs = [], rola = 0; for (let t = 0; t < 2.5; t += DT){ const alvo = ang / f.vira; c.pedais(.25, 0, Math.min(alvo, t / f.lento)); c.passo(DT, ter); gs.push(Math.abs(c.wy)); rola = Math.max(rola, Math.abs(Math.asin(c.r12)) * 57.3); } const fim = gs.at(-1); return { atraso: gs.findIndex((g) => g > fim * .63) * DT, rola, giro: fim * 57.3 }; }

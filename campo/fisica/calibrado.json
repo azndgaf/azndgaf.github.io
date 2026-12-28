@@ -11,9 +11,27 @@
   "cru": 14
  },
  "tor-caixote": {
-  "rend": 0.961,
-  "ar": 1.15,
-  "cru": 13.63
+  "jeito": {
+   "hz": [
+    1.24,
+    1.5
+   ],
+   "am": 0.3,
+   "rola": 7,
+   "cg": 0.375,
+   "frente": 0.625,
+   "sub": 3.5,
+   "vira": 35,
+   "lento": 0.92,
+   "curso": 0.15,
+   "barraF": 0.66,
+   "troca": 0.52,
+   "baixo": 0.24,
+   "respira": 0.13
+  },
+  "rend": 0.996,
+  "ar": 1.2,
+  "cru": 14.02
  },
  "tor-bolota": {
   "rend": 1.074,
@@ -21,9 +39,27 @@
   "cru": 21.51
  },
  "tor-terceirao": {
-  "rend": 1.002,
-  "ar": 1.15,
-  "cru": 16.31
+  "jeito": {
+   "hz": [
+    1.1,
+    1.24
+   ],
+   "am": 0.34,
+   "rola": 8.4,
+   "cg": 0.375,
+   "frente": 0.61,
+   "sub": 2.9,
+   "vira": 36,
+   "lento": 0.66,
+   "curso": 0.18,
+   "barraF": 0.76,
+   "troca": 0.42,
+   "baixo": 0.92,
+   "respira": 0.05
+  },
+  "rend": 1.007,
+  "ar": 1.16,
+  "cru": 16.38
  },
  "tor-quintal": {
   "rend": 1.012,
@@ -46,9 +82,27 @@
   "cru": 20.32
  },
  "druida": {
-  "rend": 0.931,
-  "ar": 1.26,
-  "cru": 13.87
+  "jeito": {
+   "hz": [
+    1.32,
+    1.54
+   ],
+   "am": 0.36,
+   "rola": 6.2,
+   "cg": 0.385,
+   "frente": 0.59,
+   "sub": 1.9,
+   "vira": 38,
+   "lento": 0.54,
+   "curso": 0.155,
+   "barraF": 0.62,
+   "troca": 0.36,
+   "baixo": 0.82,
+   "respira": 0.04
+  },
+  "rend": 0.89,
+  "ar": 1.18,
+  "cru": 13.83
  },
  "balada": {
   "rend": 0.917,
