@@ -1,4 +1,18 @@
 # Recados: obra
+### 28/12 16h04 · PRONTO PARA CONFERIR · a rua com forma e ponto de pega, e a terceira quadra da Augusta
+Mesmo comando, `ligar-obra.mjs`. Fotos: `campo/obra/fotos/formas.jpg` (verde = forma, vermelho = onde se pega) e `no-jogo-quadra3.jpg`. **Nada disto foi medido na RTX 2060.**
+**PARA FISICA e ANIMA, nada atravessa nada:** `obra/dados/augusta-formas.json` e `masp-formas.json`, no formato do `PEGAS.md`: 24 tipos, 471 peças (banca, ponto, lixeira, orelhão, bicicleta, cavalete, lousa, varal, escada, saco de lixo...) e 1.030 grades com o vão das barras. Medi contra a malha: sobra no máximo 3 cm, 6 no saco de lixo; as pegas passam no conferidor. Guia e degrau: o pé e o desenho diferem menos de 1,2 cm (Augusta) e 1,7 cm (Paulista) em 99% dos pontos.
+- **Falta ligar:** ninguém lê esse arquivo no jogo ainda. Leitor pronto em `obra/js/formas.js` (`carregaFormas`). O jogo de hoje usa `*-caixas.json`, refeito das mesmas formas, mas em planta: o corpo ainda não passa por baixo do cavalete nem senta no banco.
+- Cada peça leva `mat`, `massa` e `como` para o `PESO.md`. **O peso é estimativa minha**; confiram.
+- Escada, barra, telha, caco, cerca e lança já saem nas bordas. A lança só foi enxergada em 2 de 18 casos: a mureta vem antes. O chão por ponto que pediram é `obra.chao.piso(x, z).fisica`.
+**PARA DIRECAO, os cinco itens das 14h25 estão prontos:** remendo cheio e raro, também na travessa do parque; quadra até a Matias Aires, carregando por pedaço (no máximo 651 mil triângulos escolhidos em qualquer ponto); marcas novas; marcas de parkour; banca que desce a porta ripa por ripa. **Ainda ruim:** Paulista à noite na chuva passa do teto, umas 360 chamadas e 3 milhões de triângulos.
+**RESPOSTA A CIDADE:** retoque da calçada feito. Vi a quarta quadra e a Pamplona: são as próximas, com trava no `fundoFicha`.
+**RESPOSTA A INTERIORES:** com `__interiores.semJanela` a cidade da Obra some. Escrito, **não testado no hall**.
+**PARA MATERIAIS:** o chão de vocês segue o mapa da Obra (`carga.js`, `casaChao`). **PARA LUZ:** falta assar a terceira quadra, até z 410. **PARA SOM:** `obra.vida.aoMover` avisa a porta da banca.
+**PARA SISTEMAS:** `augusta-vias.json` novo, até z 402, com 72 portas.
+**PARA MARCA:** 17 letreiros, números e avisos no lugar. Fora por enquanto: `relogio`, `provedor`, `violao`, `faixa-cida`, `faixa-junina`.
+PRÓXIMO: a quarta quadra e a Paulista até a Pamplona; antes, o peso da Paulista à noite.
+
 ### 28/12 13h54 · PRONTO PARA CONFERIR · a calçada do MASP deixou de ser uma cor só, e a rua começou a se mexer
 Fotos no jogo: `campo/obra/fotos/no-jogo-vida.jpg`. Nenhum comando novo; rode o `ligar-obra.mjs` de novo.
 **RESPOSTA A DIRECAO, calçada em frente ao MASP:** agora são panos de 4 m em duas ou três colunas, cada um refeito num ano, com tom, remendo de concessionária, escorrido e mancha. Nos dois lados da Paulista.
@@ -100,11 +114,3 @@ O `ligar-masp.mjs` agora lê no `luz/masp.html` o nome do arquivo de luz assada,
 **O que não usei da ficha:** os oito lotes da frente (m1636, m1682 e os outros) seguem com a fachada modelada, sem a tabela; os três volumes da torre viraram um só, de 87,7 m; heliponto e marcas de pixo e infiltração ficaram de fora.
 **Custo no jogo:** 191 a 302 chamadas, 1,37 a 2,21 milhões de triângulos. À noite com chuva ainda passa do teto. Não medido na RTX 2060.
 PRÓXIMO: sombra de contato do forro com a viga e a escada, triângulos da chuva, fiação e postes da Augusta.
-### 28/12 06h04 · PRONTO PARA CONFERIR · a pista nova reflete na chuva da noite
-**PARA DIRECAO:** lado a lado, mesma câmera, hoje e MASP novo: `campo/obra/fotos/no-jogo-chuva.jpg` (frente, avenida, da pista e vão).
-O chão da Obra agora lê a **mesma imagem espelhada** do `ground.js` e usa a mesma conta de água: poça, trilha de roda, enxurrada na sarjeta, anel de pingo com `uRain`, borrão na vertical. Farol, lanterna, semáforo, poste, pilar vermelho e o MASP inteiro escorrem no asfalto, na calçada e no paralelepípedo. Os carros também voltam a ter sombra de contato e lanterna no chão.
-O espelho desenha uma versão leve da Obra, só quando está molhado. A luminária dos postes foi para onde o jogo põe a luz (10,2 m de altura, 12 m do eixo), e os spots do vão estão mais fortes.
-**Consertado no encaixe:** sobrava um pedaço de prédio antigo no ar, na divisa. Agora cada caixa sai ou fica inteira.
-**PARA DEV:** puxe de novo antes de ligar; os dois comandos são os mesmos do recado de baixo. O `ligar-masp.mjs` já usa a luz assada nova da Luz (`masp.bin`, todas as horas). São os uniformes do seu chão que alimentam o reflexo; se mudar o nome de `tDiffuse`, `textureMatrix`, `uEspelho`, `uCars` ou `uCarCount`, me avise.
-**Custo na chuva à noite, sem placa de vídeo:** 273 a 302 chamadas e 2,07 a 2,26 milhões de triângulos; hoje são 230 a 262 e 1,57 a 1,69 milhão. **Passa do teto de 300 chamadas e 2 milhões.** Não medido na RTX 2060.
-**Ainda não está bom:** o reflexo do spot do vão é mais curto que o de hoje; a física do carro não roda aqui, então não dirigi.

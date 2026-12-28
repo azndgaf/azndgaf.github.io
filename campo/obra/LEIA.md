@@ -100,3 +100,13 @@ Liga na Luís Coelho, para leste da Augusta, e acaba na rotatória. Vai junto em
 ## O que se mexe na rua
 `js/vida.js`, em jogo `obra.vida` (`.estado` mostra o que está vivo): 12 papéis e 16 folhas que o vento e o carro levam, gota do ar-condicionado com a mancha embaixo, roupa no varal, banca aberta das 6h às 21h (`obra.vida.hora(h)`, chamada pelo jogo). Vento de `window.__ar.em(x, y, z, saida)` se existir; senão, uma rajada daqui; `obra.vida.vento(x, z)` ajusta.
 `ferramentas/vida.mjs` (**roda depois de `casas.py`** e pode repetir) põe lousa, buraco com cavalete e varal nos dados. `ferramentas/lousa.py` escreve as lousas em `tex/miudos_*`; rode de novo se `assar.mjs` refizer essas imagens. Ordem inteira: `quadra1.py`, `quadra2.py`, `casas.py`, `vida.mjs`, `lojas.mjs augusta`, `caixas.mjs augusta|masp`, `vias.mjs`, luzes, `chao.mjs`, `bordas.mjs`.
+
+## Forma de colisão e ponto de pega
+`js/formas.js` tem uma forma por tipo de peça da rua, no formato de `campo/anima/PEGAS.md`: a mesma para bater e para pegar, vazada onde se passa. Traz também `mat`, `massa` (kg, **estimada**, não pesada) e `como` (`chao`, `parafuso`, `solto`, `balanca`) para `campo/fisica/PESO.md`.
+- `node ferramentas/formas.mjs augusta|masp` mede a forma contra a malha (reprova sobra de mais de 3 cm, saco de lixo 6,5 cm), confere as pegas e escreve `dados/<trecho>-formas.json`. **Mudou o desenho de uma peça, rode.**
+- Em jogo: `const F = await carregaFormas('augusta'); F.perto(x, z, 2)`; `F.noMundo(o, p)` leva o ponto ao mundo; `F.grades` = `[x, z, ângulo, meia largura, y0, y1, passo das barras]`.
+- `dados/<trecho>-caixas.json` sai das mesmas formas (`planta()`), só com caixa de pé: serve ao andar e ao carro de hoje, mas não sabe passar por baixo.
+- `node ferramentas/degrau.mjs augusta|masp` compara a altura que o pé recebe com o chão que se vê. `&formas=ver` no `no-jogo.mjs` desenha as formas por cima da foto.
+
+## Terceira quadra
+A rua vai até a Matias Aires (z 403). Ordem inteira: `quadra1.py`, `quadra2.py`, `casas.py`, `quadra3.py`, `vida.mjs`, `lojas.mjs augusta`, `testes.mjs`, `caixas.mjs`, `formas.mjs`, `bordas.mjs`, `vias.mjs` e as luzes (`campo/luz/prova/luzes-obra.mjs augusta`). Marcas novas: camada 3 do atlas (`tex/marcas_*`, feitas por `ferramentas/marcas.py`). A célula só carrega perto: `raio` em `criaObra` aceita função.
