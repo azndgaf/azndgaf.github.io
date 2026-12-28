@@ -1,0 +1,414 @@
+# Créditos do som
+
+Todas as gravações são **CC0 (domínio público)**. CC0 não exige crédito; ele fica aqui por respeito a quem gravou e para qualquer um conferir. A licença de cada som do Freesound foi lida na página dele pelo robô de download (`fonte/FREESOUND.txt`). O BigSoundBank publica o acervo em CC0. A Free Firearm Sound Library tem o texto CC0 no repositório.
+
+Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados. Feito por cálculo, sem gravação: o eco dos lugares e o zumbido no ouvido, em `som.js`.
+
+| Arquivo do jogo | Gravação de origem | Autor | Acervo |
+|---|---|---|---|
+| `motor/motor-diesel-alivio-1000.mp3` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-alivio-1900.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-alivio-2500.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-alivio-3100.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-pe-1000.mp3` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-pe-1900.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-pe-2500.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-diesel-pe-3100.mp3` | [Truck engine, big accelerations (Iveco Daily 3.0)](https://bigsoundbank.com/detail-1147.html) (1147) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-alivio-1080.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-alivio-1500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-alivio-2900.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-gasto-pe-1080.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-pe-1500.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-pe-1900.mp3` | [Damaged muffler (accelerations, parked car)](https://bigsoundbank.com/detail-0675.html) (675) | Joseph Sardin | BigSoundBank |
+| `motor/motor-gasto-pe-2700.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-gasto-pe-3500.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-gasto-pe-4400.mp3` | [auto3.wav](https://freesound.org/s/141267/) (141267) | escortmarius | Freesound |
+| `motor/motor-moto160-alivio-1440.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `motor/motor-moto160-alivio-3800.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `motor/motor-moto160-alivio-4800.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `motor/motor-moto160-alivio-5700.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `motor/motor-moto160-pe-1440.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `motor/motor-moto160-pe-3800.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `motor/motor-moto160-pe-4800.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `motor/motor-moto160-pe-5900.mp3` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `motor/motor-moto600-alivio-1200.mp3` | [Suzuki1250BanditStart.wav](https://freesound.org/s/211667/) (211667) | Sclolex | Freesound |
+| `motor/motor-moto600-alivio-5300.mp3` | [STE-007_Motorcycle_01.wav](https://freesound.org/s/74384/) (74384) | crop_circles | Freesound |
+| `motor/motor-moto600-alivio-6500.mp3` | [STE-007_Motorcycle_01.wav](https://freesound.org/s/74384/) (74384) | crop_circles | Freesound |
+| `motor/motor-moto600-pe-1200.mp3` | [Suzuki1250BanditStart.wav](https://freesound.org/s/211667/) (211667) | Sclolex | Freesound |
+| `motor/motor-moto600-pe-2280.mp3` | [ignition, engine start, idle, stop, motorcycle, bike, CB400 vtec 3](https://freesound.org/s/362940/) (362940) | AlexanderChe | Freesound |
+| `motor/motor-moto600-pe-5300.mp3` | [STE-007_Motorcycle_01.wav](https://freesound.org/s/74384/) (74384) | crop_circles | Freesound |
+| `motor/motor-moto600-pe-6200.mp3` | [STE-007_Motorcycle_01.wav](https://freesound.org/s/74384/) (74384) | crop_circles | Freesound |
+| `motor/motor-moto600-pe-7000.mp3` | [STE-007_Motorcycle_01.wav](https://freesound.org/s/74384/) (74384) | crop_circles | Freesound |
+| `motor/motor-onibus-pe-640.mp3` | [Bus Exhaust](https://freesound.org/s/540399/) (540399) | bikesnbassboi | Freesound |
+| `motor/motor-popular-alivio-820.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-alivio-2400.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-alivio-3200.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-alivio-4200.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-cabine-alivio-820.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-cabine-pe-3500.mp3` | [auto5.wav](https://freesound.org/s/141459/) (141459) | escortmarius | Freesound |
+| `motor/motor-popular-cabine-pe-4200.mp3` | [auto5.wav](https://freesound.org/s/141459/) (141459) | escortmarius | Freesound |
+| `motor/motor-popular-cabine-pe-5000.mp3` | [auto5.wav](https://freesound.org/s/141459/) (141459) | escortmarius | Freesound |
+| `motor/motor-popular-cabine-pe-6000.mp3` | [auto5.wav](https://freesound.org/s/141459/) (141459) | escortmarius | Freesound |
+| `motor/motor-popular-pe-820.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-1700.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187); [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-2500.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187); [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-3300.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187); [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-popular-pe-4300.mp3` | [Car: Arrival, Stop, Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0187.html) (187); [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-scooter-alivio-3000.mp3` | [Vespa Driving](https://freesound.org/s/448130/) (448130) | derjuli | Freesound |
+| `motor/motor-scooter-alivio-4000.mp3` | [Vespa Driving](https://freesound.org/s/448130/) (448130) | derjuli | Freesound |
+| `motor/motor-scooter-pe-3000.mp3` | [Vespa Driving](https://freesound.org/s/448130/) (448130) | derjuli | Freesound |
+| `motor/motor-scooter-pe-3700.mp3` | [Vespa Driving](https://freesound.org/s/448130/) (448130) | derjuli | Freesound |
+| `motor/motor-scooter-pe-4600.mp3` | [Vespa Driving](https://freesound.org/s/448130/) (448130) | derjuli | Freesound |
+| `motor/motor-seis-alivio-940.mp3` | [car_idle_loop.wav](https://freesound.org/s/369053/) (369053) | AndrewAlexander | Freesound |
+| `motor/motor-seis-alivio-2400.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-alivio-3900.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-pe-940.mp3` | [car_idle_loop.wav](https://freesound.org/s/369053/) (369053) | AndrewAlexander | Freesound |
+| `motor/motor-seis-pe-2400.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-pe-3100.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-pe-3900.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-seis-pe-4600.mp3` | [Acceleration Aston Martin](https://bigsoundbank.com/detail-0600.html) (600) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-alivio-1200.mp3` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-pe-1200.mp3` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-pe-2650.mp3` | [Car on a Road (Peugeot 107)](https://bigsoundbank.com/detail-1286.html) (1286) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-pe-4000.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `motor/motor-turbo-pe-5200.mp3` | [Motor car #1](https://bigsoundbank.com/detail-0290.html) (290); [Car Engine #2](https://bigsoundbank.com/detail-0291.html) (291) | Joseph Sardin | BigSoundBank |
+| `arma/pistola-tiro-1.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_39); [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, behind shooter, stere](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_38) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-tiro-2.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_39); [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, behind shooter, stere](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_38) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-tiro-3.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_39); [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, behind shooter, stere](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_38) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-tiro-4.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_41); [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, behind shooter, stere](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_40) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-tiro-5.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_41); [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, behind shooter, stere](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_40) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-longe-1.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, far distance, front o](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_31) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-longe-2.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, far distance, front o](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_31) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-longe-3.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, far distance, front o](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_33) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-ferrolho.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, Full cycle](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_21) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-pente-entra.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, Insert mag](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_2) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-pente-sai.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, Detach mag](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_3) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/pistola-seco.flac` | [Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, Dry fire from full trigger pos](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (X_18) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-tiro-1.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, near d](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_25); [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, behind](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_24) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-tiro-2.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, near d](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_25); [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, behind](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_24) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-tiro-3.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, near d](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_27); [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, behind](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_26) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-tiro-4.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, near d](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_27); [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, behind](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_26) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-longe-1.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, far di](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_21) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-longe-2.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, far di](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_21) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-longe-3.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, far di](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_23) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-abre.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, open cylinder l](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_11) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-cartucho.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, load cylinder](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_18) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-fecha.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, close cylinder ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_12) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-gira.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, spin loaded cyl](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_19) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/revolver-seco.flac` | [Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, hammer click 3 ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (V_8) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-tiro-1.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_25); [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_26) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-tiro-2.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_25); [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_26) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-tiro-3.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_25); [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_26) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-tiro-4.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_31); [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_32) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-tiro-5.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_31); [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_32) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-longe-1.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_13) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-longe-2.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_13) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-longe-3.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gun](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_13) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-ferrolho.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, loc](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_2) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-pente-entra.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, ins](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_8) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-pente-sai.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, det](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_9) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/submetralhadora-seco.flac` | [Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, dry](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (G_3) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-tiro-1.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, near dis](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_31); [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, behind s](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_27) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-tiro-2.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, near dis](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_31); [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, behind s](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_27) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-tiro-3.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, near dis](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_31); [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, behind s](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_27) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-tiro-4.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, near dis](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_32); [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, behind s](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_29) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-tiro-5.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, near dis](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_32); [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, behind s](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_29) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-longe-1.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, far dist](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_25) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-longe-2.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, far dist](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_25) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-longe-3.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, far dist](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_26) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-ferrolho.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, drop bolt loaded](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_13) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-pente-entra.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, insert empty mag](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_2) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-pente-sai.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, detach empty mag](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_3) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil-seco.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, dry fire](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_16) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-tiro-1.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_25); [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_39) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-tiro-2.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_25); [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_39) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-tiro-3.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_25); [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_39) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-tiro-4.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_25); [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_39) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-tiro-5.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_25); [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_39) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-longe-1.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_17) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-longe-2.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_17) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-longe-3.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunsho](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_24) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-ferrolho.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, full c](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_2) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-pente-entra.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, insert](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_10) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-pente-sai.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, detach](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_11) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/fuzil762-seco.flac` | [AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, dry fi](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (C_7) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-tiro-1.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, l](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_19); [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, behind shooter, stereo](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_18) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-tiro-2.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, l](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_19); [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, behind shooter, stereo](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_18) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-tiro-3.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, l](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_21); [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, behind shooter, stereo](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_20) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-tiro-4.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, l](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_21); [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, behind shooter, stereo](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_20) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-longe-1.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, far distance, front of shooter, fo](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_15) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-longe-2.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, far distance, front of shooter, fo](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_15) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-longe-3.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, far distance, front of shooter, fo](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_17) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-bombeia.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, full cycle loaded mag](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_6) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-cartucho.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, load mag](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_3) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/calibre12-seco.flac` | [Benelli, Nova, shotgun, pump action, 12 gauge, dry fire](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (O_8) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/bala-passa-1.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, far dist](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_25) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/bala-passa-2.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, far dist](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_25) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `arma/bala-passa-3.flac` | [AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, far dist](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (D_26) | Ben Jaszczak, Brian Nelson, Kevin Heras e Matthew Nanney | Free Firearm Sound Library |
+| `capsula/capsula-asfalto-1.flac` | [Cartridge case 9 mm on concrete #1](https://bigsoundbank.com/detail-1355.html) (1355) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-asfalto-2.flac` | [Cartridge case 9 mm on concrete #2](https://bigsoundbank.com/detail-1356.html) (1356) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-asfalto-3.flac` | [Cartridge case 9 mm on concrete #3](https://bigsoundbank.com/detail-1357.html) (1357) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-asfalto-4.flac` | [Cartridge case 9 mm on concrete #4](https://bigsoundbank.com/detail-1358.html) (1358) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-concreto-1.flac` | [Cartridge case 9 mm on concrete #1](https://bigsoundbank.com/detail-1355.html) (1355) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-concreto-2.flac` | [Cartridge case 9 mm on concrete #2](https://bigsoundbank.com/detail-1356.html) (1356) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-concreto-3.flac` | [Cartridge case 9 mm on concrete #3](https://bigsoundbank.com/detail-1357.html) (1357) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-concreto-4.flac` | [Cartridge case 9 mm on concrete #4](https://bigsoundbank.com/detail-1358.html) (1358) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-concreto-5.flac` | [Cartridge case 9 mm on concrete #5](https://bigsoundbank.com/detail-1359.html) (1359) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-concreto-6.flac` | [Cartridge case 9 mm on concrete #6](https://bigsoundbank.com/detail-1360.html) (1360) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-metal-1.flac` | [Cartridge case 5.56mm on concrete #1](https://bigsoundbank.com/detail-1361.html) (1361); [Tin can #1](https://bigsoundbank.com/detail-0246.html) (246) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-metal-2.flac` | [Cartridge case 5.56mm on concrete #2](https://bigsoundbank.com/detail-1362.html) (1362); [Tin can #2](https://bigsoundbank.com/detail-0247.html) (247) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-metal-3.flac` | [Cartridge case 5.56mm on concrete #3](https://bigsoundbank.com/detail-1363.html) (1363); [Tin can #1](https://bigsoundbank.com/detail-0246.html) (246) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-poca-1.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690); [Cartridge case 5.56mm on concrete #1](https://bigsoundbank.com/detail-1361.html) (1361) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-poca-2.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690); [Cartridge case 5.56mm on concrete #2](https://bigsoundbank.com/detail-1362.html) (1362) | Joseph Sardin | BigSoundBank |
+| `capsula/capsula-poca-3.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690); [Cartridge case 5.56mm on concrete #3](https://bigsoundbank.com/detail-1363.html) (1363) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-corpo-1.flac` | [Punch #5](https://bigsoundbank.com/detail-2460.html) (2460); [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-corpo-2.flac` | [Punch #8](https://bigsoundbank.com/detail-2463.html) (2463); [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-corpo-3.flac` | [Punch #4](https://bigsoundbank.com/detail-2459.html) (2459); [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-lataria-1.flac` | [Clank Car Crash Collision](https://freesound.org/s/151624/) (151624) | qubodup | Freesound |
+| `impacto/impacto-lataria-2.flac` | [Tin can #1](https://bigsoundbank.com/detail-0246.html) (246) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-lataria-3.flac` | [Tin can #2](https://bigsoundbank.com/detail-0247.html) (247) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-lataria-4.flac` | [Metal trash can](https://bigsoundbank.com/detail-1266.html) (1266) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-parede-1.flac` | [breaking_concrete](https://freesound.org/s/755522/) (755522); [Gravel Impacts and Falls.wav](https://freesound.org/s/179341/) (179341) | zatar; lolamadeus | Freesound |
+| `impacto/impacto-parede-2.flac` | [breaking_concrete](https://freesound.org/s/755522/) (755522); [Gravel Impacts and Falls.wav](https://freesound.org/s/179341/) (179341) | zatar; lolamadeus | Freesound |
+| `impacto/impacto-parede-3.flac` | [breaking_concrete](https://freesound.org/s/755522/) (755522); [Gravel Impacts and Falls.wav](https://freesound.org/s/179341/) (179341) | zatar; lolamadeus | Freesound |
+| `impacto/impacto-parede-4.flac` | [breaking_concrete](https://freesound.org/s/755522/) (755522); [Gravel Impacts and Falls.wav](https://freesound.org/s/179341/) (179341) | zatar; lolamadeus | Freesound |
+| `impacto/impacto-vidro-1.flac` | [Broken glass](https://bigsoundbank.com/detail-0771.html) (771) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-vidro-2.flac` | [Broken Glass of Champagne](https://bigsoundbank.com/detail-1591.html) (1591) | Joseph Sardin | BigSoundBank |
+| `impacto/impacto-vidro-3.flac` | [A Mirror Explodes](https://bigsoundbank.com/detail-0387.html) (387) | Joseph Sardin | BigSoundBank |
+| `pneu/freada-inteira-1.flac` | [Screeching Tires #1](https://bigsoundbank.com/detail-2368.html) (2368) | Joseph Sardin | BigSoundBank |
+| `pneu/freada-inteira-2.flac` | [Screeching Tires #2](https://bigsoundbank.com/detail-2369.html) (2369) | Joseph Sardin | BigSoundBank |
+| `pneu/freada-inteira-3.flac` | [Screeching Tires #4](https://bigsoundbank.com/detail-2371.html) (2371) | Joseph Sardin | BigSoundBank |
+| `pneu/freada-inteira-4.flac` | [AE0090 Volvo 740 GLE handbrake turn 01.flac](https://freesound.org/s/76804/) (76804) | audible-edge | Freesound |
+| `pneu/freada-inteira-5.flac` | [AE0092 Volvo 740 GLE handbrake turn 03.flac](https://freesound.org/s/76806/) (76806) | audible-edge | Freesound |
+| `pneu/freada-inteira-6.flac` | [Nissan Maxima handbrake turn (04-25-2009).wav](https://freesound.org/s/71741/) (71741) | audible-edge | Freesound |
+| `pneu/freio-fim.flac` | [Car Brakes sqeak screech squeal stop.wav](https://freesound.org/s/456764/) (456764) | WavJunction.com | Freesound |
+| `pneu/freio-guincho.flac` | [Car Brakes sqeak screech squeal stop.wav](https://freesound.org/s/456764/) (456764) | WavJunction.com | Freesound |
+| `pneu/pastilha.mp3` | [Door squeaks and rubs #1](https://bigsoundbank.com/detail-1159.html) (1159) | Joseph Sardin | BigSoundBank |
+| `pneu/pneu-abs-molhado.mp3` | [AE0090 Volvo 740 GLE handbrake turn 01.flac](https://freesound.org/s/76804/) (76804); [AE0092 Volvo 740 GLE handbrake turn 03.flac](https://freesound.org/s/76806/) (76806) | audible-edge | Freesound |
+| `pneu/pneu-abs-seco.mp3` | [AE0090 Volvo 740 GLE handbrake turn 01.flac](https://freesound.org/s/76804/) (76804); [AE0092 Volvo 740 GLE handbrake turn 03.flac](https://freesound.org/s/76806/) (76806); [AE0091 Volvo 740 GLE handbrake turn 02.flac](https://freesound.org/s/76805/) (76805) | audible-edge | Freesound |
+| `pneu/pneu-agua.mp3` | [Car passing 50km/h #3](https://bigsoundbank.com/detail-2987.html) (2987); [Car Passing 50km/h #12](https://bigsoundbank.com/detail-2996.html) (2996) | Joseph Sardin | BigSoundBank |
+| `pneu/pneu-areia.mp3` | [tire_rolling_1.wav](https://freesound.org/s/390798/) (390798) | mhad | Freesound |
+| `pneu/pneu-arrasto.mp3` | [Car peels off](https://freesound.org/s/271337/) (271337); [AE0091 Volvo 740 GLE handbrake turn 02.flac](https://freesound.org/s/76805/) (76805) | therisingorder; audible-edge | Freesound |
+| `pneu/pneu-canto.mp3` | [Screeching Tires #1](https://bigsoundbank.com/detail-2368.html) (2368); [Screeching Tires #2](https://bigsoundbank.com/detail-2369.html) (2369); [Screeching Tires #3](https://bigsoundbank.com/detail-2370.html) (2370) | Joseph Sardin | BigSoundBank |
+| `pneu/pneu-chiado.mp3` | [Tire squeal](https://bigsoundbank.com/detail-0500.html) (500) | Joseph Sardin | BigSoundBank |
+| `pneu/pneu-molhado.mp3` | [AE0090 Volvo 740 GLE handbrake turn 01.flac](https://freesound.org/s/76804/) (76804); [AE0092 Volvo 740 GLE handbrake turn 03.flac](https://freesound.org/s/76806/) (76806) | audible-edge | Freesound |
+| `pneu/pneu-pedra.mp3` | [tire_rolling_1.wav](https://freesound.org/s/390798/) (390798) | mhad | Freesound |
+| `pneu/pneu-travada.mp3` | [AE0090 Volvo 740 GLE handbrake turn 01.flac](https://freesound.org/s/76804/) (76804); [AE0092 Volvo 740 GLE handbrake turn 03.flac](https://freesound.org/s/76806/) (76806); [AE0091 Volvo 740 GLE handbrake turn 02.flac](https://freesound.org/s/76805/) (76805) | audible-edge | Freesound |
+| `carro/cabine-asfalto.mp3` | [Car, Interior, 80 km/h (Peugeot 106)](https://bigsoundbank.com/detail-0505.html) (505) | Joseph Sardin | BigSoundBank |
+| `carro/cabine-asfalto-2.mp3` | [Car Driving Interior](https://freesound.org/s/237374/) (237374) | squareal | Freesound |
+| `carro/cambio-1.flac` | [Handbrake, released #1 (Citroën C3)](https://bigsoundbank.com/detail-3104.html) (3104) | Joseph Sardin | BigSoundBank |
+| `carro/cambio-2.flac` | [Handbrake #4](https://bigsoundbank.com/detail-3510.html) (3510) | Joseph Sardin | BigSoundBank |
+| `carro/cinto-poe.flac` | [Seat belt, in](https://bigsoundbank.com/detail-1506.html) (1506) | Joseph Sardin | BigSoundBank |
+| `carro/cinto-tira.flac` | [Seat belt, out](https://bigsoundbank.com/detail-1507.html) (1507) | Joseph Sardin | BigSoundBank |
+| `carro/freio-mao-puxa-1.flac` | [Hand brake](https://bigsoundbank.com/detail-0091.html) (91) | Joseph Sardin | BigSoundBank |
+| `carro/freio-mao-puxa-2.flac` | [Hand brake](https://bigsoundbank.com/detail-0091.html) (91) | Joseph Sardin | BigSoundBank |
+| `carro/freio-mao-puxa-3.flac` | [Hand brake](https://bigsoundbank.com/detail-0091.html) (91) | Joseph Sardin | BigSoundBank |
+| `carro/freio-mao-solta.flac` | [Handbrake, released #1 (Citroën C3)](https://bigsoundbank.com/detail-3104.html) (3104) | Joseph Sardin | BigSoundBank |
+| `carro/limpador-chuva.mp3` | [Windshield wipers, slow #3](https://bigsoundbank.com/detail-3112.html) (3112) | Joseph Sardin | BigSoundBank |
+| `carro/limpador-seco.mp3` | [Windshield wipers, slow #1](https://bigsoundbank.com/detail-1509.html) (1509) | Joseph Sardin | BigSoundBank |
+| `carro/partida-diesel.flac` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
+| `carro/partida-dificil.mp3` | [Car: Difficult Start (Peugeot 106)](https://bigsoundbank.com/detail-0872.html) (872) | Joseph Sardin | BigSoundBank |
+| `carro/partida-gasto.flac` | [Car, Starting and Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0189.html) (189) | Joseph Sardin | BigSoundBank |
+| `carro/partida-moto.flac` | [Suzuki1250BanditStart.wav](https://freesound.org/s/211667/) (211667) | Sclolex | Freesound |
+| `carro/partida-pedal.flac` | [Motorcycle Kickstart and Rev](https://freesound.org/s/202809/) (202809) | bone666138 | Freesound |
+| `carro/partida-popular.flac` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
+| `carro/porta-abre-1.flac` | [Car Door #4 (Peugeot 107)](https://bigsoundbank.com/detail-1526.html) (1526) | Joseph Sardin | BigSoundBank |
+| `carro/porta-abre-2.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-1.flac` | [Car Door #4 (Peugeot 107)](https://bigsoundbank.com/detail-1526.html) (1526) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-2.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-3.flac` | [Car door #1 (Peugeot 107)](https://bigsoundbank.com/detail-0971.html) (971) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-4.flac` | [Car door #1 (Peugeot 107)](https://bigsoundbank.com/detail-0971.html) (971) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-5.flac` | [Car door #1 (Peugeot 107)](https://bigsoundbank.com/detail-0971.html) (971) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-dentro-1.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-dentro-2.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-dentro-3.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
+| `carro/porta-fecha-dentro-4.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
+| `carro/seta-moderna.mp3` | [Car turn signals #5 (Citroën C3)](https://bigsoundbank.com/detail-3110.html) (3110) | Joseph Sardin | BigSoundBank |
+| `carro/seta-popular.mp3` | [Car turn signals #1 (Peugeot 107)](https://bigsoundbank.com/detail-1021.html) (1021) | Joseph Sardin | BigSoundBank |
+| `carro/trava-central-1.flac` | [Central locking (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0190.html) (190) | Joseph Sardin | BigSoundBank |
+| `carro/trava-central-2.flac` | [Central locking (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0190.html) (190) | Joseph Sardin | BigSoundBank |
+| `carro/trava-central-3.flac` | [Central locking (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0190.html) (190) | Joseph Sardin | BigSoundBank |
+| `carro/vidro-eletrico-desce.flac` | [Electric car window, opening #1](https://bigsoundbank.com/detail-1502.html) (1502) | Joseph Sardin | BigSoundBank |
+| `carro/vidro-eletrico-fora.flac` | [Electric car window, opening #2](https://bigsoundbank.com/detail-1504.html) (1504) | Joseph Sardin | BigSoundBank |
+| `carro/vidro-eletrico-sobe.mp3` | [Electric car window, closing #1](https://bigsoundbank.com/detail-1503.html) (1503) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-antiga.flac` | [Old car horn #3](https://bigsoundbank.com/detail-0256.html) (256) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-antiga-segura.mp3` | [Old car horn #3](https://bigsoundbank.com/detail-0256.html) (256) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-caminhao.flac` | [Truck Horn](https://bigsoundbank.com/detail-2721.html) (2721) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-caminhao-segura.mp3` | [Truck Horn](https://bigsoundbank.com/detail-2721.html) (2721) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-hatch.flac` | [Recent car horn #5 (Peugeot 106)](https://bigsoundbank.com/detail-0850.html) (850) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-hatch-segura.mp3` | [Recent car horn #5 (Peugeot 106)](https://bigsoundbank.com/detail-0850.html) (850) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-moto.flac` | [Horn #12](https://bigsoundbank.com/detail-3505.html) (3505) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-moto-segura.mp3` | [Horn #12](https://bigsoundbank.com/detail-3505.html) (3505) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-onibus.flac` | [Bus horn](https://bigsoundbank.com/detail-3594.html) (3594) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-onibus-segura.mp3` | [Bus horn](https://bigsoundbank.com/detail-3594.html) (3594) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-popular.flac` | [Recent Car Horn #7 (Peugeot 107)](https://bigsoundbank.com/detail-0969.html) (969) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-popular-segura.mp3` | [Recent Car Horn #7 (Peugeot 107)](https://bigsoundbank.com/detail-0969.html) (969) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-scooter.flac` | [Honk Honk High Pitched Car Horn](https://freesound.org/s/721413/) (721413) | FartMuffin | Freesound |
+| `buzina/buzina-scooter-segura.mp3` | [Honk Honk High Pitched Car Horn](https://freesound.org/s/721413/) (721413) | FartMuffin | Freesound |
+| `buzina/buzina-sedan.flac` | [Recent Car Horn #2](https://bigsoundbank.com/detail-0258.html) (258) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-sedan-segura.mp3` | [Recent Car Horn #2](https://bigsoundbank.com/detail-0258.html) (258) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-van.flac` | [Recent car horn #6 (Kia Carnival)](https://bigsoundbank.com/detail-0968.html) (968) | Joseph Sardin | BigSoundBank |
+| `buzina/buzina-van-segura.mp3` | [Recent car horn #6 (Kia Carnival)](https://bigsoundbank.com/detail-0968.html) (968) | Joseph Sardin | BigSoundBank |
+| `luta/chute-1.flac` | [Punch #3](https://bigsoundbank.com/detail-0806.html) (806) | Joseph Sardin | BigSoundBank |
+| `luta/chute-2.flac` | [Punch #3](https://bigsoundbank.com/detail-0806.html) (806) | Joseph Sardin | BigSoundBank |
+| `luta/chute-3.flac` | [Punch #3](https://bigsoundbank.com/detail-0806.html) (806) | Joseph Sardin | BigSoundBank |
+| `luta/chute-4.flac` | [Punch #3](https://bigsoundbank.com/detail-0806.html) (806) | Joseph Sardin | BigSoundBank |
+| `luta/chute-5.flac` | [Punch #3](https://bigsoundbank.com/detail-0806.html) (806) | Joseph Sardin | BigSoundBank |
+| `luta/corpo-cai-1.flac` | [Body Fall #1](https://bigsoundbank.com/detail-2452.html) (2452) | Joseph Sardin | BigSoundBank |
+| `luta/corpo-cai-2.flac` | [Body Fall #2](https://bigsoundbank.com/detail-2453.html) (2453) | Joseph Sardin | BigSoundBank |
+| `luta/corpo-cai-3.flac` | [Body fall #5](https://bigsoundbank.com/detail-2456.html) (2456) | Joseph Sardin | BigSoundBank |
+| `luta/soco-1.flac` | [Punch #4](https://bigsoundbank.com/detail-2459.html) (2459) | Joseph Sardin | BigSoundBank |
+| `luta/soco-2.flac` | [Punch #5](https://bigsoundbank.com/detail-2460.html) (2460) | Joseph Sardin | BigSoundBank |
+| `luta/soco-3.flac` | [Punch #6](https://bigsoundbank.com/detail-2461.html) (2461) | Joseph Sardin | BigSoundBank |
+| `luta/soco-4.flac` | [Punch #7](https://bigsoundbank.com/detail-2462.html) (2462) | Joseph Sardin | BigSoundBank |
+| `luta/soco-5.flac` | [Punch #8](https://bigsoundbank.com/detail-2463.html) (2463) | Joseph Sardin | BigSoundBank |
+| `luta/soco-6.flac` | [Punch #9](https://bigsoundbank.com/detail-2464.html) (2464) | Joseph Sardin | BigSoundBank |
+| `luta/soco-7.flac` | [Punch #10](https://bigsoundbank.com/detail-2465.html) (2465) | Joseph Sardin | BigSoundBank |
+| `luta/soco-8.flac` | [Punch #11](https://bigsoundbank.com/detail-2466.html) (2466) | Joseph Sardin | BigSoundBank |
+| `luta/soco-9.flac` | [Punch #12](https://bigsoundbank.com/detail-2467.html) (2467) | Joseph Sardin | BigSoundBank |
+| `luta/soco-10.flac` | [Punch #13](https://bigsoundbank.com/detail-2468.html) (2468) | Joseph Sardin | BigSoundBank |
+| `luta/soco-forte-1.flac` | [Punch #2](https://bigsoundbank.com/detail-0444.html) (444) | Joseph Sardin | BigSoundBank |
+| `luta/soco-forte-2.flac` | [Punch #2](https://bigsoundbank.com/detail-0444.html) (444) | Joseph Sardin | BigSoundBank |
+| `luta/soco-forte-3.flac` | [Punch #2](https://bigsoundbank.com/detail-0444.html) (444) | Joseph Sardin | BigSoundBank |
+| `luta/soco-forte-4.flac` | [Punch #2](https://bigsoundbank.com/detail-0444.html) (444) | Joseph Sardin | BigSoundBank |
+| `luta/soco-forte-5.flac` | [Punch #2](https://bigsoundbank.com/detail-0444.html) (444) | Joseph Sardin | BigSoundBank |
+| `luta/soco-forte-6.flac` | [Punch #2](https://bigsoundbank.com/detail-0444.html) (444) | Joseph Sardin | BigSoundBank |
+| `luta/tapa-1.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
+| `luta/tapa-2.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
+| `luta/tapa-3.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
+| `luta/tapa-4.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
+| `luta/tapa-5.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
+| `luta/tapa-6.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-1.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-2.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-3.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-4.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-5.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-6.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-brita-7.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-1.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-2.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-3.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-4.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-5.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-6.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-7.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-8.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-9.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-corrida-10.flac` | [Fast Steps on Concrete (running)](https://bigsoundbank.com/detail-1319.html) (1319) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-salto-1.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-salto-2.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-salto-3.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-salto-4.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-salto-5.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-salto-6.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-salto-7.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-salto-8.flac` | [Heels #1](https://bigsoundbank.com/detail-0166.html) (166) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-1.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-2.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-3.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-4.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-5.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-6.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-7.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-8.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-9.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-sapato-10.flac` | [Fast Steps on Concrete](https://bigsoundbank.com/detail-1318.html) (1318) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-1.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-2.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-3.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-4.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-5.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-6.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-7.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-concreto-tenis-8.flac` | [Footsteps, Shoe on Concrete](https://bigsoundbank.com/detail-0514.html) (514) | Joseph Sardin | BigSoundBank |
+| `passo/passo-escada-1.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
+| `passo/passo-escada-2.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
+| `passo/passo-escada-3.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
+| `passo/passo-escada-4.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
+| `passo/passo-escada-5.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
+| `passo/passo-escada-6.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
+| `passo/passo-escada-7.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
+| `passo/passo-escada-8.flac` | [Step, Shoe on Stone Staircase](https://bigsoundbank.com/detail-0606.html) (606) | Joseph Sardin | BigSoundBank |
+| `passo/passo-grama-1.flac` | [Steps in the Grass, Slow](https://bigsoundbank.com/detail-1253.html) (1253) | Joseph Sardin | BigSoundBank |
+| `passo/passo-grama-2.flac` | [Steps in the Grass, Slow](https://bigsoundbank.com/detail-1253.html) (1253) | Joseph Sardin | BigSoundBank |
+| `passo/passo-grama-3.flac` | [Steps in the Grass, Slow](https://bigsoundbank.com/detail-1253.html) (1253) | Joseph Sardin | BigSoundBank |
+| `passo/passo-grama-4.flac` | [Steps in the Grass, Slow](https://bigsoundbank.com/detail-1253.html) (1253) | Joseph Sardin | BigSoundBank |
+| `passo/passo-grama-5.flac` | [Steps in the Grass, Slow](https://bigsoundbank.com/detail-1253.html) (1253) | Joseph Sardin | BigSoundBank |
+| `passo/passo-grama-6.flac` | [Steps in the Grass, Slow](https://bigsoundbank.com/detail-1253.html) (1253) | Joseph Sardin | BigSoundBank |
+| `passo/passo-grama-7.flac` | [Steps in the Grass, Slow](https://bigsoundbank.com/detail-1253.html) (1253) | Joseph Sardin | BigSoundBank |
+| `passo/passo-lama-1.flac` | [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `passo/passo-lama-2.flac` | [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `passo/passo-lama-3.flac` | [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `passo/passo-lama-4.flac` | [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `passo/passo-lama-5.flac` | [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `passo/passo-lama-6.flac` | [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `passo/passo-lama-7.flac` | [Steps in the Mud](https://bigsoundbank.com/detail-0495.html) (495) | Joseph Sardin | BigSoundBank |
+| `passo/passo-madeira-1.flac` | [Steps on a Wooden Floor #1](https://bigsoundbank.com/detail-1515.html) (1515) | Joseph Sardin | BigSoundBank |
+| `passo/passo-madeira-2.flac` | [Steps on a Wooden Floor #1](https://bigsoundbank.com/detail-1515.html) (1515) | Joseph Sardin | BigSoundBank |
+| `passo/passo-madeira-3.flac` | [Steps on a Wooden Floor #1](https://bigsoundbank.com/detail-1515.html) (1515) | Joseph Sardin | BigSoundBank |
+| `passo/passo-madeira-4.flac` | [Steps on a Wooden Floor #1](https://bigsoundbank.com/detail-1515.html) (1515) | Joseph Sardin | BigSoundBank |
+| `passo/passo-madeira-5.flac` | [Steps on a Wooden Floor #1](https://bigsoundbank.com/detail-1515.html) (1515) | Joseph Sardin | BigSoundBank |
+| `passo/passo-madeira-6.flac` | [Steps on a Wooden Floor #1](https://bigsoundbank.com/detail-1515.html) (1515) | Joseph Sardin | BigSoundBank |
+| `passo/passo-madeira-7.flac` | [Steps on a Wooden Floor #1](https://bigsoundbank.com/detail-1515.html) (1515) | Joseph Sardin | BigSoundBank |
+| `passo/passo-madeira-8.flac` | [Steps on a Wooden Floor #1](https://bigsoundbank.com/detail-1515.html) (1515) | Joseph Sardin | BigSoundBank |
+| `passo/passo-piso-chinelo-1.flac` | [Steps (slipper on tiling)](https://bigsoundbank.com/detail-0179.html) (179) | Joseph Sardin | BigSoundBank |
+| `passo/passo-piso-chinelo-2.flac` | [Steps (slipper on tiling)](https://bigsoundbank.com/detail-0179.html) (179) | Joseph Sardin | BigSoundBank |
+| `passo/passo-piso-chinelo-3.flac` | [Steps (slipper on tiling)](https://bigsoundbank.com/detail-0179.html) (179) | Joseph Sardin | BigSoundBank |
+| `passo/passo-piso-chinelo-4.flac` | [Steps (slipper on tiling)](https://bigsoundbank.com/detail-0179.html) (179) | Joseph Sardin | BigSoundBank |
+| `passo/passo-piso-chinelo-5.flac` | [Steps (slipper on tiling)](https://bigsoundbank.com/detail-0179.html) (179) | Joseph Sardin | BigSoundBank |
+| `passo/passo-piso-chinelo-6.flac` | [Steps (slipper on tiling)](https://bigsoundbank.com/detail-0179.html) (179) | Joseph Sardin | BigSoundBank |
+| `passo/passo-piso-chinelo-7.flac` | [Steps (slipper on tiling)](https://bigsoundbank.com/detail-0179.html) (179) | Joseph Sardin | BigSoundBank |
+| `passo/passo-piso-chinelo-8.flac` | [Steps (slipper on tiling)](https://bigsoundbank.com/detail-0179.html) (179) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-1.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-2.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-3.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-4.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-5.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-6.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-7.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-8.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/passo-poca-9.flac` | [Shoes in the Water](https://bigsoundbank.com/detail-0690.html) (690) | Joseph Sardin | BigSoundBank |
+| `passo/pulo-concreto.flac` | [Jumping on Concrete #2](https://bigsoundbank.com/detail-1836.html) (1836) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-asfalto.mp3` | [Summer Rain on Terrace](https://bigsoundbank.com/detail-1019.html) (1019) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-forte-teto.mp3` | [Big rain on car roof](https://bigsoundbank.com/detail-1294.html) (1294) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-gotas.mp3` | [Rain on concrete](https://bigsoundbank.com/detail-1289.html) (1289) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-guarda-chuva.mp3` | [Rain Under an Umbrella](https://bigsoundbank.com/detail-2679.html) (2679) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-parabrisa.mp3` | [Rain on car windshield](https://bigsoundbank.com/detail-1295.html) (1295) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-poca.mp3` | [Rain on Puddle](https://bigsoundbank.com/detail-1290.html) (1290) | Joseph Sardin | BigSoundBank |
+| `chuva/chuva-teto-carro.mp3` | [Rain on car roof](https://bigsoundbank.com/detail-1293.html) (1293) | Joseph Sardin | BigSoundBank |
+| `trovao/trovao-1.mp3` | [Thunder #2](https://bigsoundbank.com/detail-3113.html) (3113) | Joseph Sardin | BigSoundBank |
+| `trovao/trovao-2.mp3` | [Thunder #1](https://bigsoundbank.com/detail-2718.html) (2718) | Joseph Sardin | BigSoundBank |
+| `trovao/trovao-3.mp3` | [Thunder #3](https://bigsoundbank.com/detail-3114.html) (3114) | Joseph Sardin | BigSoundBank |
+| `trovao/trovao-4.mp3` | [Thunder #4](https://bigsoundbank.com/detail-3115.html) (3115) | Joseph Sardin | BigSoundBank |
+| `trovao/trovao-5.mp3` | [Thunder #6](https://bigsoundbank.com/detail-3179.html) (3179) | Joseph Sardin | BigSoundBank |
+| `trovao/trovao-6.mp3` | [Thunder #7](https://bigsoundbank.com/detail-3180.html) (3180) | Joseph Sardin | BigSoundBank |
+| `sirene/sirene-curta.mp3` | [Whelen Yelp.wav](https://freesound.org/s/157866/) (157866) | Jefflix | Freesound |
+| `sirene/sirene-uivo.mp3` | [Police siren](https://freesound.org/s/469411/) (469411) | sofialomba | Freesound |
+| `veiculo/carro-passa-1.mp3` | [Car passing 50km/h #3](https://bigsoundbank.com/detail-2987.html) (2987) | Joseph Sardin | BigSoundBank |
+| `veiculo/carro-passa-2.mp3` | [Car Passing 50km/h #12](https://bigsoundbank.com/detail-2996.html) (2996) | Joseph Sardin | BigSoundBank |
+| `veiculo/freio-a-ar.flac` | [Pneumatic brake released](https://bigsoundbank.com/detail-1490.html) (1490) | Joseph Sardin | BigSoundBank |
+| `veiculo/helicoptero-passa.mp3` | [Two helicopters flying](https://bigsoundbank.com/detail-0861.html) (861) | Joseph Sardin | BigSoundBank |
+| `veiculo/helicoptero-perto.mp3` | [Helicopter #2](https://bigsoundbank.com/detail-0264.html) (264) | Joseph Sardin | BigSoundBank |
+| `veiculo/metro-chega.mp3` | [Metro: Stopping and starting #2](https://bigsoundbank.com/detail-3041.html) (3041) | Joseph Sardin | BigSoundBank |
+| `veiculo/metro-dentro.mp3` | [Recent metro, interior](https://bigsoundbank.com/detail-3042.html) (3042) | Joseph Sardin | BigSoundBank |
+| `veiculo/metro-passa.mp3` | [Subway underpass #2](https://bigsoundbank.com/detail-3596.html) (3596) | Joseph Sardin | BigSoundBank |
+| `veiculo/metro-sai.mp3` | [Metro: Stopping and Leaving](https://bigsoundbank.com/detail-3043.html) (3043) | Joseph Sardin | BigSoundBank |
+| `veiculo/moto-passa-1.mp3` | [Motorcycle Passing By](https://freesound.org/s/536173/) (536173) | sebnx | Freesound |
+| `veiculo/moto-passa-2.mp3` | [Scooter Passage](https://bigsoundbank.com/detail-0533.html) (533) | Joseph Sardin | BigSoundBank |
+| `veiculo/moto-passa-3.mp3` | [2 motorcycle passing 90km/h](https://bigsoundbank.com/detail-0906.html) (906) | Joseph Sardin | BigSoundBank |
+| `veiculo/onibus-chega.mp3` | [bus coach ext pull up brake air release idle.wav](https://freesound.org/s/454420/) (454420) | kyles | Freesound |
+| `veiculo/onibus-sai.mp3` | [bus air brakes and drive away](https://freesound.org/s/607820/) (607820) | PostProdDog | Freesound |
+| `ambiente/criancas-longe.mp3` | [Parisian park, children's games](https://bigsoundbank.com/detail-1082.html) (1082) | Joseph Sardin | BigSoundBank |
+| `ambiente/mooca-dia.mp3` | [Aubervilliers Street](https://bigsoundbank.com/detail-2722.html) (2722) | Joseph Sardin | BigSoundBank |
+| `ambiente/multidao.mp3` | [Pedestrian Place](https://bigsoundbank.com/detail-0526.html) (526); [Outdoor Market #1](https://bigsoundbank.com/detail-2728.html) (2728) | Joseph Sardin | BigSoundBank |
+| `ambiente/paulista-dia.mp3` | [Street Ambience in São Paulo, Brazil](https://freesound.org/s/255142/) (255142) | missionariojose | Freesound |
+| `ambiente/paulista-noite.mp3` | [Paris by Night](https://bigsoundbank.com/detail-0680.html) (680) | Joseph Sardin | BigSoundBank |
+| `ambiente/paulista-obra.mp3` | [Ambience from 5th floor balcony in Sao Paulo Brazil traffic construction machine pile driv](https://freesound.org/s/561463/) (561463) | anapb | Freesound |
+| `ambiente/periferia-dia.mp3` | [street ambience brazil.WAV](https://freesound.org/s/234228/) (234228) | brenofurtado | Freesound |
+| `interface/ui-confirma.flac` | [Seat belt, in](https://bigsoundbank.com/detail-1506.html) (1506); [Car turn signals #5 (Citroën C3)](https://bigsoundbank.com/detail-3110.html) (3110) | Joseph Sardin | BigSoundBank |
+| `interface/ui-erro.flac` | [Central locking (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0190.html) (190) | Joseph Sardin | BigSoundBank |
+| `interface/ui-liga.flac` | [Central locking (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0190.html) (190) | Joseph Sardin | BigSoundBank |
+| `interface/ui-passa.flac` | [Car turn signals #5 (Citroën C3)](https://bigsoundbank.com/detail-3110.html) (3110) | Joseph Sardin | BigSoundBank |
+| `interface/ui-transicao.flac` | [Metal barrier: Closure #1](https://bigsoundbank.com/detail-2358.html) (2358) | Joseph Sardin | BigSoundBank |
+| `interface/ui-volta.flac` | [Handbrake #4](https://bigsoundbank.com/detail-3510.html) (3510) | Joseph Sardin | BigSoundBank |

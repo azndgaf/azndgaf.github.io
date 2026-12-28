@@ -1,0 +1,17 @@
+// node campo/som/teste/som.mjs   (contas puras do motor de som; a parte de áudio é testada em teste/navegador.html)
+import { pelaDistancia, corteDoAr, doppler, direcao, pesosDoGiro, ecoDoLugar, LUGARES, C_SOM } from '../som.js';
+let bom = 0, ruim = 0; const ok = (n, c, x = '') => { c ? bom++ : ruim++; console.log((c ? 'ok    ' : 'FALHA ') + n + (x === '' ? '' : '  ' + x)); };
+ok('dobra a distância, cai 6 dB', Math.abs(20 * Math.log10(pelaDistancia(20, 5, 1000) / pelaDistancia(10, 5, 1000)) + 6.02) < .1);
+ok('some no alcance', pelaDistancia(400, 5, 400) === 0 && pelaDistancia(3, 5, 400) === 1);
+{ let a = 1e9, m = true; for (let d = 0; d < 800; d += 5){ const c = corteDoAr(d); m &&= c <= a; a = c; } ok('agudo só diminui com a distância', m, `10 m ${corteDoAr(10).toFixed(0)} Hz, 100 m ${corteDoAr(100).toFixed(0)} Hz, 400 m ${corteDoAr(400).toFixed(0)} Hz`); }
+const o = { x: 0, y: 1.6, z: 0, fx: 0, fz: -1 };
+ok('Doppler chegando a 60 km/h', Math.abs(doppler(o, { x: 0, y: 1.6, z: -50, vz: 16.7 }) - C_SOM / (C_SOM - 16.7)) < 1e-6, doppler(o, { x: 0, y: 1.6, z: -50, vz: 16.7 }).toFixed(4));
+ok('Doppler indo embora', doppler(o, { x: 0, y: 1.6, z: 50, vz: 16.7 }) < 1); ok('parado não muda o tom', doppler(o, { x: 9, y: 0, z: 4 }) === 1);
+ok('andando junto não muda o tom', Math.abs(doppler({ ...o, vx: 20 }, { x: 30, y: 1.6, z: 0, vx: 20 }) - 1) < 1e-9);
+ok('olhando para -Z, +X é direita', direcao(o, 10, 1.6, 0).lado > .85 && direcao(o, -10, 1.6, 0).lado < -.85); ok('atrás é atrás', direcao(o, 0, 1.6, 10).atras > .99 && direcao(o, 0, 1.6, -10).atras === 0);
+{ const g = [900, 1500, 2500, 4000, 6000]; let pior = 0, n = 0, ant = null; for (let r = 700; r <= 7000; r += 10){ const w = pesosDoGiro(g, r), e = w.reduce((s, x) => s + x * x, 0); pior = Math.max(pior, Math.abs(10 * Math.log10(e))); n = Math.max(n, w.filter((x) => x > .001).length); if (ant) for (let i = 0; i < 5; i++) if (Math.abs(w[i] - ant[i]) > .12) pior = 99; ant = w; } ok('motor: potência constante de 700 a 7.000 rpm, no máximo 2 gravações', pior < .01 && n <= 2, `degrau ${pior.toFixed(4)} dB`); }
+for (const t in LUGARES){ const [e, d] = ecoDoLugar(48000, { tipo: t }), L = LUGARES[t], y = .32 * L.largura; let en = 0, i0 = -1, fim = true, nan = false; for (let i = 0; i < e.length; i++){ en += (e[i] ** 2 + d[i] ** 2) / 2; if (!(Math.abs(e[i]) < 9)) nan = true; } const p = e.reduce((m, x) => Math.max(m, Math.abs(x)), 0); for (let i = 0; i < e.length; i++) if (Math.abs(e[i]) > p * .15){ i0 = i; break; }
+  const esperado = Math.min(2 * y, L.aberto ? 1e9 : 2 * L.altura) / C_SOM * 1000, veio = i0 / 48; let t60 = 0, ac = 0; const tot = e.reduce((s, x) => s + x * x, 0); for (let i = e.length - 1; i >= 0; i--){ ac += e[i] * e[i]; if (ac > tot * 1e-3){ t60 = i / 48000; break; } }
+  ok(`eco ${t}`, !nan && Math.abs(10 * Math.log10(en) - L.nivel) < .1 && Math.abs(veio - esperado) < Math.max(4, esperado * .12), `primeira parede ${veio.toFixed(0)} ms (conta: ${esperado.toFixed(0)}), cai 30 dB em ${t60.toFixed(2)} s, energia ${(10 * Math.log10(en)).toFixed(1)} dB`); }
+{ const a = ecoDoLugar(48000, { tipo: 'rua' }), b = ecoDoLugar(48000, { tipo: 'rua' }); ok('eco repetível', a[0].every((x, i) => x === b[0][i])); const t = performance.now(); ecoDoLugar(48000, { tipo: 'avenida' }); ok('custo do eco da avenida', true, (performance.now() - t).toFixed(0) + ' ms, uma vez por rua'); }
+console.log(`${bom} de ${bom + ruim}`); process.exit(ruim ? 1 : 0);

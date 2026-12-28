@@ -1,0 +1,19 @@
+<script type=module>
+import { criaSom } from '/som/som.js';
+window.cena=async(seg,nome)=>{const AC=new OfflineAudioContext(2,48000*seg,48000);const lista=await(await fetch('/som/jogo.json')).json();const parede=nome==='parede'?()=>window.__p||0:null;const som=await criaSom(AC,{base:'/som/',lista,vozes:60,parede,memoriaMB:900});
+ const ev=[],dt=1/60;const em=(t,f)=>ev.push([t,f]);let cada=()=>{};som.ouvinte({x:0,y:1.6,z:0,fx:0,fz:-1});const pre=(...k)=>Promise.all(k.map(e=>som.carrega(e)));const mot=(t)=>Promise.all(lista.filter(a=>a.motor===t).map(a=>som.carrega(a.id)));
+ if(nome.startsWith('tiro-')){const [,w,l]=nome.split('-');som.lugar({tipo:l});await pre(w+'-tiro',w+'-longe','capsula-concreto','paulista-dia');em(0,()=>som.ambiente({'paulista-dia':1},.1));em(1.5,()=>som.tiro(w,{x:0,y:1.4,z:-.5,meu:true}));}
+ if(nome==='longe'){som.lugar('avenida');await pre('fuzil762-longe','fuzil762-tiro');em(.5,()=>som.tiro('fuzil762',{x:0,y:1.5,z:-300,capsula:false}));}
+ if(nome==='ambiente'){som.lugar('avenida');await pre('paulista-dia');em(0,()=>som.ambiente({'paulista-dia':1},.1));}
+ if(nome.startsWith('motor-')){const t=nome.slice(6);await mot(t);const m=som.motor(t,{meu:true,semente:3});cada=(t)=>m.poe({x:0,y:1,z:-2.2,rpm:900+Math.min(1,t/(seg-1))*4900,carga:t<seg-1?1:0,vol:1.4});}
+ if(nome==='passa'){await mot('popular');const m=som.motor('popular',{semente:7});cada=(t)=>m.poe({x:-60+20*t,y:1,z:-6,vx:20,vz:0,rpm:2900,carga:.6,vol:2});}
+ if(nome==='parede'){await pre('pneu-travada');const f=som.fonte('pneu-travada',{x:6,y:1,z:-6});cada=(t)=>{window.__p=t>2?1:0;};}
+ if(nome==='cabine'){await mot('popular');const m=som.motor('popular',{semente:7});cada=(t)=>{som.ouvinte({dentro:t>2,isola:.3});m.poe({x:4,y:1,z:-3,rpm:2500,carga:.6});};}
+ if(nome==='fala'){await pre('paulista-dia');em(0,()=>som.ambiente({'paulista-dia':1},.1));em(2,()=>som.falando(1.5));}
+ if(nome==='carga60'){som.lugar('avenida');const T=['popular','gasto','diesel','moto160','turbo'];for(const t of T)await mot(t);await pre('passo-concreto-sapato','fuzil-tiro','fuzil-longe','paulista-dia','chuva-asfalto','capsula-concreto','sirene-uivo');em(0,()=>som.ambiente({'paulista-dia':1,'chuva-asfalto':.6},.1));const M=[];for(let i=0;i<30;i++)M.push([som.motor(T[i%5],{semente:i+1}),(i*37%90)-45,(i*53%80)-40,900+i*97]);som.fonte('sirene-uivo',{x:40,y:1.5,z:-60});let n=0;cada=(t)=>{for(const[m,x,z,r]of M)m.poe({x:x+t*5,y:1,z,vx:5,vz:0,rpm:r+400*Math.sin(t*2),carga:.5+.5*Math.sin(t)});if(++n%6===0)som.toca('passo-concreto-sapato',{x:(n*7%20)-10,y:0,z:(n*3%16)-8});if(n%6===3&&t>1&&t<3)som.tiro('fuzil',{x:10,y:1.4,z:-20});};}
+ let ms=0,mx=0,q=0,pv=0;ev.sort((a,b)=>a[0]-b[0]);const passo=async(t)=>{while(ev.length&&ev[0][0]<=t+1e-6)ev.shift()[1]();const a=performance.now();cada(t);som.quadro(dt);const d=performance.now()-a;ms+=d;mx=Math.max(mx,d);q++;pv+=som.est.vozes;for(let i=0;i<6;i++)await Promise.resolve();};
+ for(let i=1;i*dt<seg-.02;i++){const t=Math.round(i*dt*48000/128)*128/48000;AC.suspend(t).then(async()=>{await passo(t);AC.resume();});}
+ await passo(0);const a=performance.now(),b=await AC.startRendering(),tot=performance.now()-a;const o=[];for(let c=0;c<2;c++){const u=new Uint8Array(b.getChannelData(c).buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));o.push(btoa(s));}
+ return {o,ms:ms/q,mx,rende:tot/1000/seg,vozes:pv/q,est:{...som.est}};};
+window.ok=1;
+</script>
