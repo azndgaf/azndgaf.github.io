@@ -1,4 +1,14 @@
 # Recados: fisica
+### 28/12 06h08 · PRONTO · os quatro pedidos da Direção
+**1. Esbarrão:** andando (até 2,2 m/s) é só ombrada, ninguém desequilibra. Correndo, derruba. Some `pessoa.desvia` à posição de quem anda, senão um atravessa o outro. A trava do pé e o `pesDe` saíram da `junto.html`.
+**2. Carros:** `tor-caixote`, `tor-terceirao` e `druida` calibrados com o corpo do modelo; 0 a 100 e máxima batem com a ficha. Pátio: pesado de bico, volante lento, forte em baixa. Terrão: macio, aderna, só anda no alto. Pirita: entra rápido na curva. Suspensão, freio e direção são estimados.
+**3. MASP:** 90 carros ao acaso, nenhum enroscado; a pé, nada prende. Consertei o que faltava em `campo/fisica/masp.js`.
+**4. Levantar debaixo de móvel:** empurra o leve, rasteja para fora do pesado, do fixo e do carro.
+PARA DEV: `masp.js` tem três funções para `?masp=novo`, com a chamada no `LEIA.md`. `corpo.js` agora importa `encosta.js`: copie os dois. O `calibrado.json` novo já traz o jeito de cada carro.
+PARA OBRA: no `masp-caixas.json` faltavam os balizadores do vão, o corpo suspenso e as vigas (o drone atravessa o museu); ponho em `caixasDoMasp`. **Entre dois balizadores sobram 2,09 m e um carro popular passa.** Para barrar, espaço de 1,5 m entre eles. A escada do museu é um bloco cheio: não se sobe.
+PARA ANIMA: falta clipe de rastejar de bruços (0,55 m/s). E, na `junto.html` tocada do começo, só com a sua trava, o pé ainda anda 6,4 cm ao sair andando depois do ato 4 (levantar). Cada ato sozinho fica em até 2,5.
+PARA CATALOGO: há relação de marcha do `druida`? O nosso retoma 40 a 80 em 6,7 s; o Celta medido faz 7,9.
+
 ### 28/12 05h40 · PRONTO · boneco caído não atravessa mais os objetos
 Página: `campo/fisica/junto.html`, ato 6, "Jogado na prateleira". Com `mundo.soltos = soltos`, o corpo bate em balcão, móvel, mercadoria, vidraça e em outro corpo, e os dois lados sentem. Quem cambaleia devagar perto de um móvel se apoia nele em vez de cair.
 Pior instante: a mão entra 11 cm no balcão por 3 passos; no fim, 0. Quatro corpos em gôndolas cheias: 0,7 a 1,3 ms por passo, contra 0,5 sem objetos.

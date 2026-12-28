@@ -286,3 +286,17 @@ O Terrão macio, que aderna e é fraco em baixa, segue relato de dono do 16V 200
 
 ## MASP novo (`testes/masp.mjs`)
 O chão do jogo e o da Obra diferiam em cerca de 90 m² (rampas e esquinas); agora são iguais fora da quina da guia. 90 carros ao acaso: nenhum enroscado. 6.000 pontos a pé: nenhum prende nem treme. Entre dois balizadores do vão sobram 2,09 m: carro popular **passa**.
+
+## Levantar debaixo de móvel (`testes/encosta.mjs`)
+
+| Em cima da pessoa | O que faz | De pé em |
+|---|---|---|
+| nada | levanta | 2,0 s |
+| cadeira | empurra | 2,8 s |
+| mesa de 11 kg | empurra | 2,7 s (idosa 3,4) |
+| gôndola de 38 kg tombada | empurra | 3,6 s |
+| tampo fixo a 75 cm | rasteja 0,7 m | 3,5 s |
+| tampo fixo, fechado de três lados | rasteja 1,3 m pela saída | 4,8 s |
+| SUV parado | rasteja para fora | 10,3 s |
+
+Força do empurrão (260 N) e velocidade de rastejar (0,55 m/s) são ESTIMADAS. O rastejar é força no corpo todo com braço e perna do boneco mexendo; **falta clipe da Animação**.

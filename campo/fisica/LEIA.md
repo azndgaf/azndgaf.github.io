@@ -165,7 +165,8 @@ mundo.soltos = soltos;   // só isto. mundo.passo() cuida do corpo; continue cha
 - Quem cambaleia em pé também enxerga o móvel: devagar apoia a mão e para (`pessoa.apoia`), depressa cai contra ele (`caiu`, causa "bateu num móvel").
 - Vidraça usa a mesma conta de `soltos.js`: comum e temperado estouram com o corpo, laminado segura.
 - Pessoa em pé que anda pela animação não é tratada aqui: use `soltos.ator(formaPessoa(...))` e tire o ator quando ela virar boneco.
-- Ao levantar, o corpo segue a animação e ainda pode passar por dentro de um móvel que esteja em cima dele.
+- Antes de levantar, confere se há lugar (`temLugar`). Objeto de até 62 kg, empurra por até 2,6 s; fixo, pesado ou carro, sai de baixo rastejando pelo lado livre mais perto. Eventos `preso` (`em`: 'fixo', 'carro' ou o tipo) e `livre`. Sem saída, fica no chão e tenta de novo.
+- `corpo.js` agora importa `encosta.js`: quem copia um precisa copiar o outro.
 - Encostado e calmo, o conjunto dorme: corpo e objetos param de custar em cerca de 10 s. Quando a pessoa levanta, o que estava apoiado nela acorda e cai.
 - Garrafa e lata rolando param mais cedo do que antes (resistência ao rolar .035, ESTIMADO para calçada).
 

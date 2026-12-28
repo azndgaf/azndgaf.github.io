@@ -60,3 +60,34 @@ export function barra(p, S, dt){
   if (!alvo) return; const vn = -(p.vx * nx + p.vz * nz); if (vn <= .02) return;
   if (vn > 1.3) return p.cai('bateu num móvel'); p.vx += nx * vn; p.vz += nz * vn; p.apoia = 1; if (!alvo.fixo) S.empurra(alvo, -nx * vn * p.massa * .3, 0, -nz * vn * p.massa * .3, X, p.y + 1, Z);
 }
+// ---------- LEVANTAR DEBAIXO DE MÓVEL. Antes de ficar em pé o corpo confere se há lugar. O que é leve, empurra; o que é pesado, preso no chão ou carro, sai de baixo rastejando.
+const oL = {}, ALTOS = [.38, .72, 1.05, 1.38, 1.62], LEVE = 1.6, PESADO = 62;
+function candidatos(S, x, z, r, L){ L.length = 0; if (!S) return L; const usa = (s) => { if (s.fora || (!s.fixo && s.m < LEVE) || s.vidro && s.fora || (s.x - x) ** 2 + (s.z - z) ** 2 > (s.f.r + r) ** 2 || L.includes(s)) return; L.push(s); }; for (const f of S.fgrandes) usa(f); for (const s of S.grandes) usa(s); for (let i = Math.floor(x - r - .6); i <= Math.floor(x + r + .6); i++) for (let j = Math.floor(z - r - .6); j <= Math.floor(z + r + .6); j++){ const a = S.gfixo.get(k1(i, j)), b = S.grade.get(k1(i, j)); if (a) for (const f of a) usa(f); if (b) for (const s of b) usa(s); } return L; }
+// alguém em pé em (x, z) encosta em quê? Devolve o objeto que mais atrapalha, ou 'carro', ou null
+function atrapalha(p, x, z, L, carros, foraDaConta){
+  const k = p.altura / 1.75, y0 = p.chaoY || 0; let pior = 0, quem = null; for (const s of L){ if (s.fora || s === foraDaConta) continue; const e = s.sol ||= new SolObjeto(p.mundo.soltos, s); e.ox = e.oy = e.oz = 0; for (const h of ALTOS){ const d = .21 - e.dist(x, y0 + h * k, z, oL); if (d > pior){ pior = d; quem = s; } } }
+  for (const c of carros){ const dx = x - c.x, dz = z - c.z, l = Math.hypot(c.r00, c.r20) || 1, u = Math.abs((dx * c.r00 + dz * c.r20) / l + (c.cgx || 0) - (c.f.ed - c.f.et) / 2), w = Math.abs((-dx * c.r20 + dz * c.r00) / l); if (u < c.f.len / 2 + .2 && w < c.f.larg / 2 + .2) return 'carro'; } return quem;
+}
+// objeto apoiado em cima de tronco ou perna: também prende
+function emCima(p, L){ const R = p.rag; for (const s of L){ if (s.fora || s.fixo || s.m < 5) continue; const e = s.sol ||= new SolObjeto(p.mundo.soltos, s); e.ox = e.oy = e.oz = 0; for (const i of [0, 1, 2, 10, 11, 13, 14]){ const b = R.B[i]; if (e.dist(b.x, b.y + R.M.pecas[i].r + .09, b.z, oL) < .03) return s; } } return null; }
+// dá para rastejar em linha reta até lá? Olha rente ao chão
+function passa(p, b, sx, sz, d, L){ const y = (p.chaoY || 0) + .24; for (let u = .3; u < d; u += .15) for (const s of L){ if (s.fora || !s.fixo && s.m < 25) continue; const e = s.sol ||= new SolObjeto(p.mundo.soltos, s); e.ox = e.oy = e.oz = 0; if (e.dist(b.x + sx * u, y, b.z + sz * u, oL) < .13 && e.dist(b.x, y, b.z, oL) > .05) return false; } return true; }
+/** true quando há lugar para ficar em pé. Chame a cada passo enquanto a pessoa quer levantar */
+export function temLugar(p, dt){
+  const M = p.mundo, R = p.rag, b = R.B[0]; if (!M || (!M.soltos && !M.carros.length)) return true; const E = p.sai ||= { t: 0, olha: 0, dir: null, preso: null, x: b.x, z: b.z, pe: [], L: [], fuga: null }; E.t += dt; p.chaoY = p.chaoY || 0;
+  if ((E.olha -= dt) <= 0){ E.olha = .1; candidatos(M.soltos, b.x, b.z, 1.1, E.L); const ca = M.carros.filter((c) => (c.x - b.x) ** 2 + (c.z - b.z) ** 2 < 36), q = atrapalha(p, b.x, b.z, E.L, ca) || emCima(p, E.L), embaixo = q && q !== 'carro' && b.y > p.chaoY + .32 && q.y < b.y; /* deitado em cima dele: não empurra, desce */ if (!q){ if (E.avisou) p.eventos.push({ tipo: 'livre', x: b.x, z: b.z, demorou: E.t }); p.sai = null; return true; }
+    if (!E.avisou){ E.avisou = true; p.eventos.push({ tipo: 'preso', em: q === 'carro' ? 'carro' : q.fixo ? 'fixo' : q.tipo || 'objeto', x: b.x, z: b.z }); }
+    E.quem = q; if (q !== E.preso){ E.preso = q; E.tq = 0; } E.tq += .1; const leve = q !== 'carro' && !q.fixo && q.m < PESADO && E.tq < 2.6 && !embaixo; E.empurra = leve ? q : null;
+    if (leve) E.fuga = null; else if (!E.fuga || E.tf > 1.6 && Math.hypot(b.x - E.fx, b.z - E.fz) < .12 || E.tf > 6){ // escolhe por onde sair: o lugar livre mais perto, com preferência para o lado da cabeça, e nunca de novo o rumo que travou
+      if (E.fuga) (E.ruins ||= []).push(E.fuga.a); let m = 1e9; E.fuga = null; const longe = candidatos(M.soltos, b.x, b.z, 3.6, E.pe), t = R.B[2], ux = t.x - b.x, uz = t.z - b.z, ul = Math.hypot(ux, uz) || 1; for (let i = 0; i < 24; i++){ const a = i / 24 * 6.283, sx = Math.sin(a), sz = Math.cos(a); if (E.ruins && E.ruins.some((r) => Math.cos(r - a) > .85)) continue; for (let d = .3; d < 3.5; d += .2){ if (atrapalha(p, b.x + sx * d, b.z + sz * d, longe, ca)) continue; if (M.soltos && !passa(p, b, sx, sz, d, longe)) break; const c = d + .5 * (1 - (sx * ux + sz * uz) / ul) * .5; if (c < m){ m = c; E.fuga = { a, x: sx, z: sz, d: d + .1 }; } break; } } if (!E.fuga && E.ruins) E.ruins = null; E.tf = 0; E.fx = b.x; E.fz = b.z; } }
+  if (E.fuga) E.tf += dt; const F = p.forca * (1 - .5 * Math.max(p.lesao.braco, p.lesao.tronco * .6));
+  if (E.empurra && !E.empurra.fora){ // braços e pernas: até 260 N para cima e para longe do corpo, no ponto do objeto mais perto do peito
+    const s = E.empurra, t = R.B[1]; let dx = s.x - b.x, dz = s.z - b.z; const l = Math.hypot(dx, dz); if (E.lado === undefined || l > .25){ E.lado = l > .08 ? Math.atan2(dx, dz) : p.rumo + 1.57; } dx = Math.sin(E.lado); dz = Math.cos(E.lado); const q = lim(1 - (s.vx * dx + s.vz * dz) / .9, 0, 1), N1 = 260 * F * q, sob = s.y > t.y ? .75 : .25, px = s.x + lim(t.x - s.x, -.25, .25), pz = s.z + lim(t.z - s.z, -.25, .25); M.soltos.empurra(s, dx * N1 * .8 * dt, N1 * sob * dt, dz * N1 * .8 * dt, px, Math.min(s.y, t.y + .15), pz); }
+  return false;
+}
+const lim = (x, a, b) => x < a ? a : x > b ? b : x;
+// rastejar: cotovelo e joelho empurram o corpo rente ao chão, até .55 m/s. A força entra no corpo todo (ESTIMADO); o desenho dos braços e pernas é do músculo do boneco
+export function rasteja(p, dt, alvo){
+  const E = p.sai, R = p.rag; if (!E) return; const F = p.forca * (1 - .6 * Math.max(p.lesao.perna, p.lesao.tronco * .7)); R.tonus = .55 * F; R.rapidez = 2.4; R.quieto = Math.min(R.quieto, .3); const w = Math.sin(E.t * 4.2), P = p.M.pecas; for (const [i, s] of [[4, 1], [7, -1]]){ R.alvo[i] = alvo(P[i], 78 + 34 * w * s, -12); R.alvo[i + 1] = alvo(P[i + 1], 62 - 38 * w * s); R.forca[i] = R.forca[i + 1] = 1; } for (const [i, s] of [[10, -1], [13, 1]]){ R.alvo[i] = alvo(P[i], 34 + 30 * w * s, 16); R.alvo[i + 1] = alvo(P[i + 1], -48 - 30 * w * s); R.forca[i] = R.forca[i + 1] = .5; }
+  if (!E.fuga) return; const v = .55 * F * (.7 + .3 * Math.abs(w)), a = 13 * dt; for (const b of R.B){ b.vx += lim(E.fuga.x * v - b.vx, -a, a); b.vz += lim(E.fuga.z * v - b.vz, -a, a); }
+}
