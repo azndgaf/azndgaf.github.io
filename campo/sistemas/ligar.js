@@ -10,8 +10,8 @@ export function quadras(mapa, vao = [-37, 37]){ const xs = [...new Set(mapa.vias
   return (ax, az, bx, bz) => { if (Math.abs(az) < 25 && Math.abs(bz) < 25) return false; const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 3); for (let i = 1; i < n; i++) if (cheio(ax + (bx - ax) * i / n, az + (bz - az) * i / n)) return true; return false; }; }
 
 const TIPO = ['hatch', 'seda', 'suv', 'onibus', 'moto', 'picape', 'furgao', 'cupe', 'caminhao'];
-export function ligaRua({ catalogo, extras = [], semente = 1, hora = 18.3, dia = 3, trecho = TRECHO, maxCarros = 260, maxPessoas = 450, parte = 1, minutosPorHora = 2, parados = .5, cheia = 1, patrulhas = 4, frota = null }){
-  const cid = criaCidade({ catalogo, extras, semente, trecho, maxCarros, maxPessoas, parte, parados, cheia, patrulhas, frota }), ciclo = criaCiclovia({ semente, x0: trecho.x0, x1: trecho.x1, parte }), LC = [], LP = [], LB = [], S = { t: 0, hora, dia, carros: LC, pessoas: LP, bicis: LB, eventos: [], sinal: { avenida: 'verde', transversal: 'vermelho' }, policia: { nivel: 0 }, jogador: cid.jogador, ms: 0 };
+export function ligaRua({ catalogo, extras = [], semente = 1, hora = 18.3, dia = 3, trecho = TRECHO, maxCarros = 260, maxPessoas = 450, parte = 1, minutosPorHora = 2, parados = .5, cheia = 1, patrulhas = 4, frota = null, augusta = null }){
+  const cid = criaCidade({ catalogo, extras, semente, trecho, maxCarros, maxPessoas, parte, parados, cheia, patrulhas, frota, augusta }), ciclo = criaCiclovia({ semente, x0: trecho.x0, x1: trecho.x1, parte }), LC = [], LP = [], LB = [], S = { t: 0, hora, dia, carros: LC, pessoas: LP, bicis: LB, eventos: [], sinal: { avenida: 'verde', transversal: 'vermelho' }, policia: { nivel: 0 }, jogador: cid.jogador, ms: 0 };
   const alt = new Map([...catalogo, ...extras].filter((c) => c.medidas_mm).map((c) => [c.id, c.medidas_mm.altura / 1000])); const parede = quadras(cid.mapa); let t = 0; cid.povoa({ hora, dia });
   // as listas e os objetos são sempre os mesmos: nada é criado por quadro. Quem quiser guardar, copie
   const vaga = (l, i) => l[i] || (l[i] = {});

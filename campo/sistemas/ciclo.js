@@ -101,5 +101,7 @@ export function criaCiclo({ rua, precos, falas, conta, porte = criaPorte(), seme
   const roupa = () => { const a = j.aparencia.pessoa, l = [['preto', 'moletom'], ['branco', 'camiseta'], ['azul', 'camisa'], ['cinza', 'jaqueta']].filter(([c, p]) => c !== a.corCima && p !== a.peca), [corCima, peca] = r.um(l); return { corCima, peca, bone: !a.bone }; };
   // o jogo avisa a pancada: dv em m/s. O carro perde valor, e batida forte machuca
   function bateu(dv){ if (!carro || fase !== 'dirige') return; carro.estado = Math.max(0, carro.estado - lim((dv - 1.5) / 22, 0, .6)); if (dv > 9 && !carro.moto || dv > 5 && carro.moto) fere(j.saude, { parte: 'cabeca', dano: (dv - 4) * 3, sangra: dv > 14 ? .3 : .05, tonteia: .4 }); }
-  const api = { passo, faz, acoes, objetivo, mira, ofertas, bateu, salva, diario, get fase(){ return fase; }, get carro(){ return carro; }, get balcao(){ return B; }, get loja(){ return loja; }, get detido(){ return detido; }, get resumo(){ return resumo; }, get t(){ return t; }, get pronto(){ return pronto(); }, avisos: () => av.splice(0), conta, porte, padaria, jogador: j };
+  // o jogo mostrou a cena até o fim, ou a pessoa pulou
+  const adianta = () => { if (['viagem', 'detido', 'hospital', 'morto'].includes(fase)) tf = 0; };
+  const api = { passo, faz, adianta, get falta(){ return tf; }, acoes, objetivo, mira, ofertas, bateu, salva, diario, get fase(){ return fase; }, get carro(){ return carro; }, get balcao(){ return B; }, get loja(){ return loja; }, get detido(){ return detido; }, get resumo(){ return resumo; }, get t(){ return t; }, get pronto(){ return pronto(); }, avisos: () => av.splice(0), conta, porte, padaria, jogador: j };
   j.ativo = true; salva(); return api; }

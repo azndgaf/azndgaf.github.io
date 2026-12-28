@@ -2,6 +2,7 @@
 // No jogo: um passo por quadro, com a posição do jogador entrando por `jogador` e as filas de acontecimentos saindo por `eventos()`.
 import { criaSorte, lim, dist2, luzDaHora } from './base.js';
 import { mapaPaulista, XS } from './mapa.js';
+import { criaLadeira, viasDaLadeira } from './ladeira.js';
 import { criaFrota, criaTransito } from './transito.js';
 import { criaRotina, lugaresDaAvenida, TAXAS } from './rotina.js';
 import { criaDenuncia, camerasDaAvenida, nomeDaCor, CRIMES } from './denuncia.js';
@@ -11,11 +12,11 @@ import { criaFluxo, ruaAberta } from './ritmo.js';
 import { criaArma, criaSaude, fere, passoSaude, usa, recarrega, passoArma } from './armas.js';
 import { POIS, METRO, BUS, BANCAS } from './avenida.js';
 
-export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 200, maxCarros = 80, trecho = null, parte = 1, mapa = mapaPaulista(trecho || {}), raridade = 1, robo = false, parados = 0, cheia = 1, patrulhas = 3, frota = null } = {}){
+export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 200, maxCarros = 80, trecho = null, parte = 1, augusta = null, mapa = mapaPaulista({ ...(trecho || {}), ladeira: augusta && viasDaLadeira(augusta) }), raridade = 1, robo = false, parados = 0, cheia = 1, patrulhas = 3, frota = null } = {}){
   // trecho: { x0, x1 }, por exemplo TRECHO de ritmo.js, o do MASP: menos rua e movimento de verdade. parte: fração do movimento contado (1 = todo)
   const cabe = (x) => !trecho || (x > trecho.x0 && x < trecho.x1), corta = (l) => l.filter((q) => cabe(q[0])), xs = XS.filter((x) => !trecho || (x > trecho.x0 + 45 && x < trecho.x1 - 45)), fluxo = trecho ? criaFluxo({ semente, parte }) : null;
   frota = frota || criaFrota(catalogo, extras); const r = criaSorte(semente * 97), lugares = lugaresDaAvenida({ pois: corta(POIS), metro: corta(METRO), onibus: corta(BUS), bancas: corta(BANCAS) });
-  const transito = criaTransito({ mapa, frota, semente, max: maxCarros, fluxo }), rotina = criaRotina({ lugares, semente, max: maxPessoas, parados, cheia, ...(trecho ? { xs, x0: trecho.x0, x1: trecho.x1 } : {}) }), denuncia = criaDenuncia({ semente, cameras: camerasDaAvenida(corta(POIS)) }), policia = criaPolicia({ mapa, transito, semente, patrulhas }), socorro = criaSocorro({ mapa, transito, semente }), roubo = criaRoubo({ semente });
+  const transito = criaTransito({ mapa, frota, semente, max: maxCarros, fluxo }), rotina = criaRotina({ lugares, semente, max: maxPessoas, parados, cheia, ladeira: augusta && criaLadeira(augusta), ...(trecho ? { xs, x0: trecho.x0, x1: trecho.x1 } : {}) }), denuncia = criaDenuncia({ semente, cameras: camerasDaAvenida(corta(POIS)) }), policia = criaPolicia({ mapa, transito, semente, patrulhas }), socorro = criaSocorro({ mapa, transito, semente }), roubo = criaRoubo({ semente });
   let t = 0, hora = 12, dia = 3, chuva = 0, luz = 1, cega = null, saida = [], tMin = 0, tSir = 0, tr = 0; const suspeitos = new Map(), feridos = new Set(), todos = [], obst = [], est = { crimes: 0, roubosNPC: 0, discussoes: 0, criancaFerida: 0, mortes: 0, carroComCrianca: 0 };
   const jogador = { id: 'eu', x: 0, z: 18, vx: 0, vz: 0, v: 0, ux: 1, uz: 0, aparencia: { pessoa: { sexo: 'm', altura: 1.78, corCima: 'preto', corBaixo: 'azul-escuro', peca: 'moletom', bone: false, mochila: false } }, noCarro: false, armado: false, atirando: false, rende: false, escondido: false, saude: criaSaude(), ativo: false };
   const amb = { get pessoas(){ return todos; }, get luz(){ return luz; }, get chuva(){ return chuva; }, get cega(){ return cega; }, autores: suspeitos };
@@ -27,10 +28,12 @@ export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 20
   function aplica(res, autor = jogador){ if (!res.ok) return; if (res.barulho > 40) rotina.espalhaPanico('tiro', autor.x, autor.z, 60); for (const a of res.acertos || []){ if (a.tipo !== 'pessoa') continue; const p = a.id === 'eu' ? jogador : a.alvo; if (p.crianca){ est.criancaFerida++; continue; } p.saude = p.saude || criaSaude({ idoso: p.idoso }); const f = fere(p.saude, a); if (f.nada) continue; feridos.add(p); if (f.morreu){ est.mortes++; crime('morte', { autor, x: p.x, z: p.z }); } if (p.saude.desmaiado) cai(p); } }
   function cai(p){ p.desacordado = true; p.reacao = null; if (p === jogador || p.chamouSocorro) return; p.chamouSocorro = true; socorro.chama({ x: p.x, z: p.z, ferido: p.id }); }
 
+  // a pé, no asfalto: na avenida é a largura toda; nas transversais, até 60 cm para fora da faixa. Antes só valia a avenida, e na Augusta o carro passava por dentro do jogador
+  const naPista = (p) => { if (Math.abs(p.z) < 14) return true; if (Math.abs(p.z) < 22 && !XS.some((x) => Math.abs(x - p.x) < 7.5)) return false; const m = mapa.viaPerto(p.x, p.z), v = m.via; return m.lat > Math.min(...v.off.slice(0, v.nf)) - 2.4 && m.lat < Math.max(...v.off.slice(0, v.nf)) + 1.9 && m.d < 12; };
   function passo(dt, a = {}){
     t = a.t ?? t + dt; hora = a.hora ?? (hora + dt / 3600) % 24; dia = a.dia ?? dia; chuva = a.chuva ?? chuva; luz = a.luz ?? luzDaHora(hora); cega = a.cega ?? cega; const amT = { t, hora, dia, chuva, faixaOcupada: rotina.faixaOcupada };
     // na pista: bloqueio da polícia, o jogador e quem está fugindo ou caído
-    obst.length = 0; for (const o of policia.obstaculos()) obst.push(o); if (jogador.ativo && (jogador.noCarro || Math.abs(jogador.z) < 14)) obst.push({ x: jogador.x, z: jogador.z, ux: jogador.ux, uz: jogador.uz, len: jogador.noCarro ? 4.2 : .5, larg: jogador.noCarro ? 1.8 : .5, v: jogador.v, gente: !jogador.noCarro }); for (const p of rotina.pessoas) if ((p.fugindo || p.desacordado || p.reacao) && Math.abs(p.z) < 14 && Math.abs(p.z) > 2) obst.push({ x: p.x, z: p.z, ux: p.ux, uz: p.uz, len: .5, larg: .5, v: 0, gente: true });
+    obst.length = 0; for (const o of policia.obstaculos()) obst.push(o); if (jogador.ativo && (jogador.noCarro || naPista(jogador))) obst.push({ x: jogador.x, z: jogador.z, ux: jogador.ux, uz: jogador.uz, len: jogador.noCarro ? 4.2 : .5, larg: jogador.noCarro ? 1.8 : .5, v: jogador.v, gente: !jogador.noCarro }); for (const p of rotina.pessoas) if ((p.fugindo || p.desacordado || p.reacao) && !p.lad && Math.abs(p.z) < 14 && Math.abs(p.z) > 2) obst.push({ x: p.x, z: p.z, ux: p.ux, uz: p.uz, len: .5, larg: .5, v: 0, gente: true });
     amT.jog = jogador.ativo && !jogador.noCarro ? jogador : null; if (a.obst) for (const o of a.obst) obst.push(o);      // carros que saíram do trânsito: o do jogador e os batidos
     if (fluxo){ amT.povo = rotina.povo; let n = 0; if (ruaAberta(amT.dia, amT.hora)) for (const c of transito.veics) if (!c.servico && c.via.id.startsWith('av')) n++; amT.carros = n; }      // domingo: um só entra na avenida quando o outro saiu
     transito.obstaculos(obst); transito.passo(dt, amT); rotina.passo(dt, amT);
