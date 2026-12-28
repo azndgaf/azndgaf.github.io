@@ -6,14 +6,23 @@
 import { THREE, passe } from './base.js';
 import { GLSL_SOMBRA } from './sombra.js';
 
+const vazio3 = () => { const t = new THREE.Data3DTexture(new Uint16Array(4), 1, 1, 1); t.type = THREE.HalfFloatType; t.format = THREE.RGBAFormat; t.needsUpdate = true; return t; };
 const PX = 6, NY = 8, RAIOS = 48, yDe = (k) => 3 * (2 ** (k * .65) - 1) + .4;
-export const uniformesSonda = () => ({ tSonda: { value: null }, uSo: { value: new THREE.Vector4(-360, -160, 220, 40) }, uSol2: { value: new THREE.Color(0, 0, 0) }, uRua: { value: new THREE.Color(1, .9, .75) }, uSoOn: { value: 0 } });
+export const uniformesSonda = () => ({ tSonda: { value: null }, uSo: { value: new THREE.Vector4(-360, -160, 220, 40) }, uSol2: { value: new THREE.Color(0, 0, 0) }, uRua: { value: new THREE.Color(1, .9, .75) }, uSoOn: { value: 0 },
+  tAssa: { value: vazio3() }, uAs0: { value: new THREE.Vector4(0, 0, 0, 0) }, uAs1: { value: new THREE.Vector4(1, 1, 1, 1) } });      // luz rebatida assada: canto e força · tamanho em metros e pontos na altura
 export const GLSL_SONDA = /* glsl */`
-uniform highp sampler3D tSonda; uniform vec4 uSo; uniform vec3 uSol2, uRua; uniform float uSoOn;
+uniform highp sampler3D tSonda, tAssa; uniform vec4 uAs0, uAs1; uniform vec4 uSo; uniform vec3 uSol2, uRua; uniform float uSoOn;
 vec4 sonda(vec3 P, float bloco){ vec2 q = clamp((P.xz - uSo.xy)/(uSo.zw*${PX}.), vec2(0.), vec2(1.)); float k = clamp(log2(1. + max(P.y - .4, 0.)/3.)/.65, 0., ${NY - 1}.); return textureLod(tSonda, vec3(q, (bloco*${NY}. + k + .5)/${NY * 3}.), 0.); }
 // luz que chega de todos os lados: céu visto daqui + sol rebatido na rua + luz da rua rebatida
+vec3 ambienteLeve(vec3 P, vec3 N);
+// onde há luz assada (prova/assa.py), ela manda: céu e rebatidas com a cor de cada superfície, traçados fora do jogo. Na borda da área passa suave para as sondas
 vec3 ambiente(vec3 P, vec3 N){
-  if(uSoOn < .5) return uAmb*mix(.35, 1., N.y*.5 + .5);
+  if(uAs0.w < .004 || uSoOn > 1.5) return ambienteLeve(P, N);
+  vec3 q = (P + N*.45 - uAs0.xyz)/uAs1.xyz; vec3 b = min(q, 1. - q)*uAs1.xyz; float w = uAs0.w*smoothstep(0., 3.5, min(b.x, b.z))*smoothstep(-.8, .2, b.y); if(w <= .001) return ambienteLeve(P, N);
+  float k = clamp(q.y*uAs1.w - .5, 0., uAs1.w - 1.) + .5; vec4 n = vec4(1., N); vec3 e = vec3(dot(textureLod(tAssa, vec3(q.xz, k/uAs1.w/3.), 0.), n), dot(textureLod(tAssa, vec3(q.xz, (k + uAs1.w)/uAs1.w/3.), 0.), n), dot(textureLod(tAssa, vec3(q.xz, (k + 2.*uAs1.w)/uAs1.w/3.), 0.), n));
+  e = max(e, vec3(0.)); return w > .999 ? e : mix(ambienteLeve(P, N), e, w); }
+vec3 ambienteLeve(vec3 P, vec3 N){
+  if(uSoOn < .5) return uAmb*mix(.35, 1., N.y*.5 + .5); if(uSoOn > 1.5) return uAmb;          // 2: modo de medir cor (prova/exporta.mjs)
   vec3 Q = P + N*1.6; vec4 a = sonda(Q, 0.), b = sonda(Q, 1.);
   float ceu = max(a.x + dot(a.yzw, N), .02)*.86 + a.x*.7 + .1, reb = max(b.x + dot(b.yzw, N), 0.) + b.x*.6;          // a segunda parcela faz as vezes dos rebatimentos seguintes
   return uAmb*ceu + uSol2*reb + uRua*sonda(Q, 2.).rgb*(.75 - .25*N.y)*uLampOn; }

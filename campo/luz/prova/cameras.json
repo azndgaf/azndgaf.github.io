@@ -1,0 +1,7 @@
+{ "aviso": "Câmeras fixas da prova do VISUAL.md. pose: x, y, z, giro, inclinação (radianos), como em __frame. As da Augusta ficam no sistema da obra e serão fechadas com a Obra.",
+  "masp": {
+    "vao":       { "pose": [-30, 1.75, 30, -1.75, 0.06], "o_que": "dentro do vão, laje, pilar e rua ao fundo" },
+    "vao-rua":   { "pose": [6, 1.7, 44, 0.25, 0.08], "o_que": "do fundo do vão olhando a avenida" },
+    "frente":    { "pose": [-16, 1.75, -19.5, -2.72, 0.06], "o_que": "calçada do Trianon, o prédio inteiro" },
+    "canteiro":  { "pose": [-60, 1.8, 0, -1.5708, 0.06], "o_que": "canteiro central, avenida em fuga" } },
+  "augusta": {}, "horas": { "sol": "15:00", "tarde": "17:50", "noite": "21:30", "chuva": "21:30" } }

@@ -8,7 +8,15 @@ const T = [
   ['shared.js', 'import', "import { QUADRAS } from './quadras.js", (m) => "import { GLSL_LUZ, ULUZ } from './luz/luz.js';\n" + m],
   ['shared.js', 'LAMP', /export const LAMP = \/\* glsl \*\/`[\s\S]*?\n`;\n/, () => 'export const LAMP = GLSL_LUZ;\n'],
   ['shared.js', 'ENVU', /export const ENVU = \(\) => \(\{ [^}]*\}\);/, () => 'export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uShOn: U.shOn, ...ULUZ });'],
-  ['shared.js', 'lit', '(sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW)) + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay)', () => 'sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW, normalize(vLN)))*uDay + ambiente(vLW, normalize(vLN))*mix(.55,.95,uDay))'],
+  ['shared.js', 'lit', '(sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW)) + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay)', () => 'sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW, normalize(vLN)))*uDay + ambiente(vLW, normalize(vLN))*mix(.7,1.,uDay))'],
+  ['shared.js', 'reflexo e céu só onde se vê o céu', 'reflectedLight.directDiffuse *= shSunL; reflectedLight.directSpecular *= shSunL;', (m) => m + `
+        { // o mapa de ambiente do three.js ilumina tudo com o céu inteiro, até embaixo de laje: a parte difusa sai (quem cuida é ambiente()) e o brilho só fica onde o reflexo alcança o céu
+          vec3 Vr = normalize(cameraPosition - vLW), Nr = normalize(vLN); if (dot(Vr, Nr) < 0.) Nr = -Nr; float oE = clamp(dot(ambiente(vLW, reflect(-Vr, Nr)), vec3(.333))/(dot(uAmb, vec3(.333))*.8 + .02), .06, 1.);
+          reflectedLight.indirectDiffuse = vec3(0.); reflectedLight.indirectSpecular *= oE;
+          #ifdef USE_CLEARCOAT
+            clearcoatSpecularIndirect *= oE;
+          #endif
+        }`],
   // ---- city.js: fachadas, folhas e troncos
   ['city.js', 'reflexo do vidro (uniforms)', /    tEnvN: \{ value: hdr\([^\n]*\n/, () => '    tPano: PANO,\n'],
   ['city.js', 'reflexo do vidro (sampler)', 'uniform sampler2D tEnvN, tEnvO, tEnvS, tWcon', () => 'uniform sampler2D tPano, tWcon'],
