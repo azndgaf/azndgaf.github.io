@@ -1,0 +1,200 @@
+{
+ "id": "street160",
+ "nome": "Street 160",
+ "tipo": 4,
+ "len": 2.047,
+ "larg": 0.747,
+ "alt": 1.094,
+ "entre_eixos": 1.311,
+ "centro_z": -0.0582,
+ "rodas": {
+  "roda_f": {
+   "centro": [
+    0,
+    0.309,
+    0.6555
+   ],
+   "raio": 0.309,
+   "largura": 0.08,
+   "aro": 0.2286
+  },
+  "roda_t": {
+   "centro": [
+    0,
+    0.309,
+    -0.6555
+   ],
+   "raio": 0.309,
+   "largura": 0.1,
+   "aro": 0.2286
+  }
+ },
+ "guidao": {
+  "pivo": [
+   0.0,
+   0.7907,
+   0.3596
+  ],
+  "eixo": [
+   0.0,
+   0.8886,
+   -0.4586
+  ],
+  "graus": 42,
+  "giram": [
+   "roda_f",
+   "garfo",
+   "bainha",
+   "paralama_f",
+   "mesa",
+   "guidao",
+   "manete",
+   "retrovisor_e",
+   "retrovisor_d",
+   "painel",
+   "carenagem_farol",
+   "farol",
+   "pisca_f"
+  ],
+  "recolhem": [
+   "roda_f",
+   "bainha",
+   "paralama_f"
+  ],
+  "curso": 0.12,
+  "obs": "todas as peças da lista giram juntas; `recolhem` sobe ao longo do eixo quando o garfo trabalha"
+ },
+ "balanca": {
+  "pivo": [
+   0.0,
+   0.33,
+   -0.1565
+  ],
+  "eixo": [
+   1,
+   0,
+   0
+  ],
+  "giram": [
+   "roda_t",
+   "balanca",
+   "corrente",
+   "capa_corrente"
+  ],
+  "curso": 0.106
+ },
+ "cavalete": {
+  "pivo": [
+   0.08,
+   0.262,
+   -0.1445
+  ],
+  "eixo": [
+   1,
+   0,
+   0
+  ],
+  "graus": 75,
+  "obs": "desenhado recolhido"
+ },
+ "piloto": {
+  "assento": [
+   0.0,
+   0.8,
+   -0.2445
+  ],
+  "maos": [
+   [
+    0.315,
+    1.04,
+    0.1725
+   ],
+   [
+    -0.315,
+    1.04,
+    0.1725
+   ]
+  ],
+  "pes": [
+   [
+    0.25,
+    0.323,
+    -0.1195
+   ],
+   [
+    -0.25,
+    0.323,
+    -0.1195
+   ]
+  ]
+ },
+ "garupa": {
+  "assento": [
+   0.0,
+   0.868,
+   -0.5745
+  ],
+  "pes": [
+   [
+    0.19,
+    0.444,
+    -0.4895
+   ],
+   [
+    -0.19,
+    0.444,
+    -0.4895
+   ]
+  ]
+ },
+ "bau": {
+  "arquivo": "bau-entrega",
+  "base": [
+   0.0,
+   0.932,
+   -0.7445
+  ]
+ },
+ "pivos": {
+  "roda_f": [
+   0,
+   0.309,
+   0.6555
+  ],
+  "roda_t": [
+   0,
+   0.309,
+   -0.6555
+  ]
+ },
+ "cores": [
+  {
+   "nome": "Vermelho feira",
+   "hex": "#8E1B1B"
+  },
+  {
+   "nome": "Preto breu",
+   "hex": "#121316"
+  },
+  {
+   "nome": "Cinza silo",
+   "hex": "#6E7376"
+  },
+  {
+   "nome": "Azul placa de rua",
+   "hex": "#24488A"
+  },
+  {
+   "nome": "Branco chapado",
+   "hex": "#E8E6DE"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "triangulos": {
+  "l0": 92493,
+  "l1": 34422,
+  "l2": 19059,
+  "l3": 6324,
+  "l4": 2652
+ }
+}

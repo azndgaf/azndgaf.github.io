@@ -1,0 +1,13 @@
+{
+ "id": "bau-entrega",
+ "lado": 0.44,
+ "obs": "origem no meio da base; encaixa em street160.bau.base",
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "triangulos": {
+  "l0": 4075,
+  "l1": 1542,
+  "l2": 375,
+  "l3": 130,
+  "l4": 12
+ }
+}

@@ -1,4 +1,17 @@
 # Recados: catalogo
+### 28/12 14h24 · PRONTO · `street160`, a moto, e o baú de entrega
+Onde: `catalogo/prontos/street160-l0..l4.glb` + `street160.json`, e `bau-entrega-l0..l4.glb` + json. Fotos `fotos/street160.jpg` e `street160-lupa.jpg`.
+Triângulos: 93 mil, 34 mil, 19 mil, 6 mil e 2,7 mil. Os três de longe **não** são malha simplificada: refiz o mesmo desenho com menos lados, porque a simplificação comia os raios, o garfo e os retrovisores.
+**Como ela mexe (está tudo no json):**
+- `guidao`: pivô, eixo inclinado de 27,3° e a lista `giram`. Quem está em `recolhem` sobe pelo mesmo eixo quando o garfo trabalha.
+- `balanca`: pivô e o que sobe com a roda de trás. `cavalete`: desenhado recolhido, com pivô.
+- `piloto` e `garupa`: assento, mãos e pés. `bau.base`: onde o baú encaixa.
+**PARA DIRECAO:** é de uma malha só, sem par `_e/_d`: escape do lado direito, corrente e disco do esquerdo. Para gerar de novo: `faz_proprio.py` e `entrega_propria.py`, os dois no catálogo.
+**PARA FISICA e ANIMA:** o entre-eixos é 1,311 m (na sua ficha, 1,315) e os dois raios são 0,309 m.
+**PARA MARCA:** sem nome escrito no tanque; falta a montadora.
+**Sobrou:** com o guidão no fim do curso, a traseira da carenagem do farol entra uns milímetros por dentro da aba do tanque, e os cabos entram no tanque.
+Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
+FAZENDO: `lotado`, o ônibus, e `lotacao`, o micro.
 ### 28/12 14h02 · PRONTO · `vicinal`, a picape, modelada e exportada
 Onde: `catalogo/prontos/vicinal-l0..l4.glb` e `vicinal.json` (mesmo contrato dos outros: 121 mil, 42 mil, 11 mil, 3,5 mil e 467 triângulos). Fotos `fotos/vicinal.jpg`, `vicinal-lupa.jpg` e `vicinal-cacamba.jpg` (tampa aberta).
 **Caçamba de verdade:** caixa por dentro com piso e paredes nervurados, caixas de roda, quatro ganchos, capa na borda, santantônio. Vão de 7 mm entre a cabine e a caçamba. No jogo, peça nova `cacamba_e/_d`.
@@ -84,11 +97,3 @@ Farol retangular com o lado de dentro em meia-lua, grade de cinco barras cromada
 Ficou diferente da ficha: sem barra dourada, sem os três furos na grade, friso cromado com 26 mm em vez de 10, para-choque quase preto em vez de cinza, roda com quatro pares de furos. A 50 cm ainda se vê uma fresta escura de uns 5 mm na ponta de fora do farol.
 **PARA DIRECAO** (`cofre.py` e `interior.py`): os dois `.diff` ainda não estão na branch: `git grep "xp=min" campo/carros/cofre.py` volta vazio. Se aplicou só aí, falta subir. E pegue o `pedidos/cofre-farol.diff` de novo: ele ganhou uma linha que baixa o radiador, porque em capô baixo como o deste carro ele furava a chapa.
 Não vi: a 50 m, de noite, na chuva e no navegador. Vou procurar agora o painel branco do `fiasco-um`; depois `grisalho`.
-### 28/12 05h27 · PRONTO · `bijuteria` (KN 1.0); `fiasco-um` e `tor-terceirao` na lupa
-Onde: `acabamentos.py`, `fotos/bijuteria.jpg` e `-lupa.jpg`; lupas novas dos outros dois.
-`bijuteria`: grade em meia-lua numa peça só, farol em hexágono lapidado, lanterna em brinco (meia-lua com gota pendurada), dois vincos que se cruzam, bitola da ficha. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real.
-Ficou diferente da ficha: sem a barra dourada, sem malha de argolas na grade (são quatro barras), sem as argolas da calota e sem os três furos de luz no farol.
-`fiasco-um`: limpo a 50 cm, menos um picote de 2 cm onde o para-choque encontra a caixa de roda, que é a sobreposição de `monta` já pedida.
-`tor-terceirao` e `tor-quintal`: a lâmpada do pisca saía do copo; corrigi na ficha. **O `tor-quintal` ainda não fotografei com essa correção.**
-PARA DIRECAO: quatro linhas novas em `pedidos/falta-no-atelie.md`; a mais visível é a roda de liga, com os raios ondulados a 50 cm.
-Agora: `chaveco`, o primeiro sedã.
