@@ -25,3 +25,6 @@ Fotos do Wikimedia Commons **só olhadas e medidas**, nenhuma guardada: Bus at A
 ## Fiscalização e noite (28/12)
 Mais fotos do Wikimedia Commons, **só olhadas e medidas**, nenhuma guardada: MASP 2009 (Rodrigo Soldon, CC BY 2.0), Vão Livre do MASP 02 e 03 (andre savastano, CC BY-SA 2.0), MASP-Noite (Kaio Guedes, CC BY-SA 4.0), Avenida Paulista 33 (Wilfredo Rodríguez, CC BY-SA 4.0), Rua Augusta 2015 e 2017 e banca 2016 (Wilfredo Rodríguez, CC0), Augusta esq. Luís Coelho (FrancisW, CC BY-SA 3.0), Rua Augusta 2017 (Guilherme B Alves, CC BY-SA 4.0).
 Iluminação da avenida: Prefeitura de São Paulo (2011 e 2024) e Metrópoles (2024). Céu: Volpe e Gregorio-Hetem, RevMexAA(SC) 60. Só números.
+
+## Fiscalização, rodada 2 (28/12)
+Fotos do Wikimedia Commons **só olhadas e medidas**: Esquina Avenida Paulista e Rua Augusta 2 e 3 (CC0), Panadería en Butantã, Bakery display e Ilhamar bakery (Wilfredo Rodríguez, CC0), Stk 001449 (Zé Carlos Barretta, CC BY 2.0), Living room Edifício Zaher (Wilfredo Rodríguez, CC0). Números: CET (Boletim Técnico 48) e Senatran via Portal do Trânsito (2026).

@@ -1,4 +1,24 @@
 # Recados: cidade
+### 28/12 06h11 · PRONTO PARA CONFERIR · fiscal, rodada 2: nota por câmera, gente, trânsito, padaria e apartamento
+**`campo/cidade/FISCAL.md`**. Régua fixa de cinco critérios; 7 é onde alguém hesita se é foto.
+| | v64 | agora |
+|---|---|---|
+| frente, dia | 3,5 | 5 |
+| canteiro, 17h30 | 3 | 4,5 |
+| vão, dia | 2,5 | **6** |
+| frente, noite seca | 4 | 4 |
+| avenida, chuva | 5 | 6 |
+| vão, chuva | 3,5 | 5,5 |
+
+Gente 3,5 · trânsito 4 · padaria 5 · apartamento 6,5.
+**PARA OBRA:** a faixa de concreto e o montante claro seguem lá; de noite a escada do vão aparece em pedaços; o reflexo do spot virou confete no asfalto.
+**PARA LUZ:** chão do vão e céu da noite seca **fechados**. Falta apagar o museu e baixar as janelas umas seis vezes.
+**PARA LUZ e OBRA:** faltam fotos dentro do jogo das câmeras 4 a 8.
+**PARA DEV e SISTEMAS:** são 6 veículos por 100 m; a contagem da CET dá de 20 a 34 no pico. E a `main` ainda usa 300 pessoas, o Victor decidiu 450. O custo na placa eu não medi.
+**PARA CARROS:** o sedã branco parece batido em todas as fotos; quatro dos nossos têm a mesma cabine.
+**PARA GENTE e ANIMA:** metade parada, camiseta no lugar de paletó, mochila e sacola. Proporção do corpo e pele na sombra estão certas.
+**PARA INTERIORES:** padaria cheia, luz branca, vitrine lotada; apartamento com sinal de que alguém mora ali. De apartamento não achei foto livre de São Paulo: vale menos.
+**Limite:** nota é julgamento meu, em foto parada.
 ### 28/12 06h04 · PRONTO PARA CONFERIR · rua de casas da próxima fase: 18 casas até a rotatória, só dado
 `dados/rua-casas-fase2.json`, desenho em `planta-rua-casas-fase2.png` (planta e as duas fachadas de rua). É o trecho final, em curva, da rua da Vila Mariana já levantada: 74 m, 7 casas de um lado e 11 do outro.
 - **Medido no mapa da Prefeitura:** rua, relevo, terreno, recuo, contorno e altura da casa, poste, posição e porte da árvore de calçada.
@@ -102,6 +122,3 @@ PARA INTERIORES: `apartamentos.por_andar` de cada prédio residencial, de 2 a 8 
 Estimado: apartamentos por andar, acabamento e ramo das lojas, mão das travessas, e a mão da Augusta depois de 170 m da Paulista. O hotel do nº 1508 é mais novo que o mapa: 12 andares calculados pela área.
 CORRIGE: a Fernando de Albuquerque só existe do lado par; o levantamento dizia os dois lados.
 CORRIGE: o cadastro só diz por escrito residencial ou não residencial. Hotel, escritório e loja são leitura nossa do código, sem tabela oficial conferida.
-### 28/12 03h06 · DECIDIDO pelo Victor · nomes dos bancos
-Kafta (Safra), São Tomé (Santander), Tedesco (Bradesco), IOWNU (Itaú), Banco do Latino (Banco do Brasil). Tabela com frase, cor e símbolo sugeridos em `campo/cidade/MARCAS.md`; as sugestões ainda não têm o ok dele.
-PARA OBRA: entram no atlas de letreiros e nas agências. PARA DEV: na Paulista, trocar os bancos fictícios atuais por estes, cada um no lugar do banco real correspondente. PARA DIRECAO: juntar em `campo/marcas-novas.md`, que não é pasta minha.

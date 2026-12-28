@@ -92,6 +92,6 @@ Nas fotos de teste: de 167 a 303 mil triângulos e de 9 a 22 chamadas por quadro
 - `dados/masp-predios.json` e `masp-predios.png`: ficha de 80 prédios, janela por janela. Sai de `gerador/masp_predios.py`; `gerador/masp_fachadas.py` desenha os que mais aparecem em `dados/planta-masp-predios.jpg`.
 - `dados/planta-masp-mobiliario.jpg`: os dois desenhados. Sai de `gerador/masp_planta.py`.
 - `gerador/trecho.py`: passa do mapa oficial para os eixos do `masp.json`. Museu e prédios de trás batem com o mapa oficial; as travessas e os lotes da frente do `masp.json` estão 3 m para o lado (x menor), e o acerto `DX` acompanha eles.
-- `FISCAL.md`: o que denuncia que é jogo em cada uma das 8 câmeras, contra foto real.
+- `FISCAL.md`: o que denuncia que é jogo, contra foto real, com nota por câmera; `FISCAL-rodada1.md` é a anterior. Notas por critério e por rodada em `dados/fiscal-notas.json`.
 - `dados/noite-paulista.json`: claridade e cor da noite, tudo dividido pelo asfalto, com o alvo e o que temos hoje.
 - `dados/rua-casas-fase2.json`: 18 casas da próxima fase, com muro, portão, recuo, jardim e árvore; desenho em `planta-rua-casas-fase2.png`. Usa a rua, a rotatória e o relevo do `rua-frontino-guimaraes.json`. Sai de `gerador/rua_casas_fase2.py`.

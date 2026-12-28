@@ -1,67 +1,110 @@
-# Fiscal da imagem: MASP e Augusta contra foto real
-28/12/2026, 06h10. Compare sempre a mesma câmera de `campo/luz/prova/cameras.json`. As referências são fotos de licença livre, só olhadas e medidas; endereços no fim.
+# Fiscal da imagem, rodada 2
+28/12/2026, 06h20. A rodada 1 está em `FISCAL-rodada1.md`.
 
-**O que eu olhei:** `campo/obra/fotos/no-jogo.jpg` (05h51), `campo/luz/prova/masp-*-15h.jpg` (05h41) e, para a Augusta e a noite, fotos que eu tirei da cena da Obra no commit `a3daae1`, com a luz do `ver.html`, sem a Luz por cima. As câmeras da Augusta ainda não existem na prova da Luz.
-**Como medi:** luz linear, dividida por um branco ou pelo asfalto da mesma imagem. A curva da câmera entra na conta: confie na ordem de grandeza, não na segunda casa.
+**Como dou a nota:** cinco critérios de 0 a 2 (forma e objeto certos; material e cor; luz e sombra; vida; limpeza, que é não ter defeito à vista). A soma é a nota. **7 é o ponto em que alguém hesita se é foto; 9 é foto.** É julgamento meu contra referência real, sempre com a mesma régua. Notas por critério em `dados/fiscal-notas.json`.
 
-## Os cinco que mais denunciam, no conjunto
-1. **Faixa de concreto no meio da fachada do MASP: não existe.** O vidro real sobe contínuo e só uma barra escura fina separa os dois andares; a laje fica atrás do vidro. (Obra)
-2. **Montante claro.** O real é grafite quase preto: 0,01 do branco. O nosso é cinza-claro e some. É ele que desenha a fachada. (Obra)
-3. **Noite ao contrário.** Na foto a rua é clara e o céu e as janelas são escuros. No nosso é o oposto: ver `dados/noite-paulista.json`. (Luz)
-4. **Mata baixa e rala.** Vê-se o horizonte entre os troncos. A real é parede verde fechada, mais alta que a laje do museu. Dado pronto em `masp-arvores.json`. (Obra)
-5. **Rua sem gente, carro e coisa.** Nas fotos reais não há um quadro sem pessoa. (Gente, Sistemas)
+**O que olhei:** `campo/luz/fotos/no-jogo-v65.jpg`, `campo/obra/fotos/no-jogo-chuva.jpg`, `campo/interiores/fotos/` e a lista de carros e o sorteio da `main` v64. Não vi nada em movimento.
 
-## MASP
-### 1. Frente
-1. Tirar a faixa de concreto entre os andares; pôr barra de 8 a 10 cm, grafite, e a laje atrás do vidro.
-2. Montante e barra em grafite `#17181a`, com 7 a 9 cm de frente e uns 15 de fundo, para fazer sombra no vidro.
-3. Persiana: a cor clara está certa. O recorte não: na foto ela desce **inteira por painel**, e o vizinho está ou não aberto. Em degraus a meia altura parece remendo.
-4. O vidro reflete **um prédio e nuvem de verdade**, com quina que atravessa vários painéis. O nosso reflete fumaça sem forma.
-5. Grade de ventilação preta em 3 ou 4 painéis na base do andar de baixo.
+| Câmera | v64 | rodada 1, cena de teste | agora, no jogo |
+|---|---|---|---|
+| 1 frente, 15h | 3,5 | sem foto | 5 |
+| 2 canteiro, 17h30 | 3 | sem foto | 4,5 |
+| 3 vão, 15h e 9h30 | 2,5 | sem foto | 6 |
+| 4 vão para a rua | sem foto | 3,5 | sem foto |
+| 5 Augusta, esquina de cima | sem foto | 2 | sem foto |
+| 6 Cantina | sem foto | 4 | sem foto |
+| 7 Augusta, calçada | sem foto | 4,5 | sem foto |
+| 8 Augusta, esquina de baixo | sem foto | 4,5 | sem foto |
+| 1 frente, noite seca | 4 | sem foto | 4 |
+| 1 frente, noite com chuva | 4,5 | sem foto | 5 |
+| avenida, noite com chuva | 5 | sem foto | 6 |
+| 3 vão, noite com chuva | 3,5 | sem foto | 5,5 |
+
+**Câmeras 4 a 8: ninguém fotografou dentro do jogo.** Ficam com a nota da cena de teste. **PARA LUZ e OBRA:** incluam as cinco na próxima leva.
+
+## O que melhorou, medido
+- Chão do vão: 0,07 do branco. A foto dá 0,06; antes era 0,28. **Fechado.**
+- Céu da noite seca: 0,25 do asfalto. O alvo é 0,17 a 0,27. **Fechado.**
+- Pele na sombra: vermelho sobre azul de 2,0 a 3,1; nas fotos, de 1,9 a 4,2. Antes puxava para o cinza. **Fechado.**
+- A pista molhada voltou a refletir.
+
+## Rua: o que mais denuncia agora
+### 1. Frente de dia
+1. A faixa de concreto entre os andares e o montante claro continuam: é a correção que mais vale.
+2. Persiana lavada pelo céu: a fachada inteira vira um cinza só.
+3. Um carro, uma moto e meia dúzia de pessoas numa cena de 100 m.
+4. Bicicleta presa em poste de 9 m que não existe; faltam mastro e totem.
 ### 2. Canteiro
-1. Falta o mastro de luz, o totem de semáforo e o de nome de rua. São as maiores verticais da foto real.
-2. **Vermelho: tábua HORIZONTAL**, de 20 a 25 cm, emenda saltada que pega luz, tinta com brilho. A Obra está certa, e a tábua vertical do Materiais não. Mas o nosso relevo é fraco demais e tem escorrido escuro vertical que a foto não mostra: tire o escorrido, triplique o relevo, rugosidade por volta de 0,35.
-3. (Luz) Sol e sombra no pilar: na foto a sombra tem 8% da claridade do sol; na cena da Obra, de 7 a 11%, certo; com a Luz, 22%, lavado. A sombra perdeu força no assado.
-4. Asfalto liso demais e com remendos de contorno preto, iguais. O real tem trilha escura de óleo no meio da faixa e pneu claro dos lados.
-5. Prédio de fundo com janela em grade: a ficha dos 80 resolve.
-### 3. Vão
-1. Chão claro e azulado. O real é paralelepípedo marrom-escuro: 6% do branco, contra 18% na Luz e 28% no jogo. Tom quente, vermelho > verde > azul.
-2. Forro frio. O real é **ocre**, da luz que volta do chão: `#ad9077`, contra `#776d69` nosso. A tábua do forro está ótima.
-3. Fora da sombra, na esplanada: musgo e grama na junta, mancha escura úmida, giz colorido.
-4. Vidro do elevador com mancha verde grande: parece defeito. Real é vidro limpo com adesivo e reflexo.
-5. Vazio: falta gente sentada na mureta e no chão, vigia, fila.
-### 4. Vão para a rua
-1. A linha de árvores tem a mesma altura, a mesma forma e o céu por baixo.
-2. Verde-limão e claro no fundo, por estar queimado pela exposição; na foto a mata é escura, com três ou quatro copas ao sol.
-3. Falta tudo entre a mureta e a mata: carro, ônibus, ponto, gente. O fundo da foto é movimento.
-4. Balizadores iguais, um a cada passo, sem nenhum torto.
+1. Pedaço de telhado solto no céu, sobre as árvores. A Obra disse que consertou às 06h04: falta foto.
+2. Pilar rosado ao sol baixo, com risco escuro vertical. O real é vermelho fechado, com tábua horizontal que brilha.
+3. A pista ocupa meio quadro e não tem marca de pneu, óleo nem faixa gasta.
+4. Mata com horizonte claro entre os troncos.
+### 3. Vão, a melhor de todas
+1. Vazio. É só isso que separa de 7.
+2. Mancha verde no vidro do elevador.
+3. Forro ainda um pouco frio: `#86766b`; na foto, `#ad9077`.
+4. A escada termina no ar quando vista de longe.
+### Noite seca
+1. Janela acesa: 7 vezes o asfalto. Alvo: 1,2.
+2. O museu aceso por dentro: persiana 3,5 vezes o asfalto. Real: apagado, menos de 0,3.
+3. Pista escura: 0,02 na tela. Na foto, 0,09.
+### Noite com chuva
+1. **Pontos brancos soltos no asfalto** em frente ao museu, como confete: é o reflexo do spot. Na v64 ele escorria.
+2. Prédios acesos demais, e os de trás em degrau contra o céu, como escada de blocos no fim da avenida.
+3. Pedaços da escada soltos no ar, vistos da pista.
+4. A chuva cai em risco branco fino e igual. De noite só aparece perto de lâmpada e farol.
 
-## Augusta
-### 5. Esquina de cima (571; 17)
-1. **Duas caixas lisas e um tapete sem textura no chão.** É a borda da cena de teste. No jogo, a cidade antiga cobre? Alguém precisa olhar daqui. (Dev)
-2. Meio da rua vazio. A foto da mesma esquina tem mais de dez pessoas, ônibus, carros e placa em todo canto.
-3. Poste só com fio: faltam adesivo, transformador, semáforo de dois focos, placa dobrada.
-4. Parede cinza sem térreo do lado direito.
-### 6. Cantina
-1. De dia a fachada na sombra está escura demais, parece noite. Falta a luz do céu e do chão.
-2. **Pessoas borradas dentro**, com rastro. É a primeira coisa que o olho acha. (Interiores)
-3. Loja real grita: cardápio em cavalete, preço, adesivo no vidro, toldo com marca, fio, câmera, alarme. A nossa tem um letreiro.
-4. Laterais da vitrine em branco chapado.
-5. **Calçada:** mosaico em zigue-zague preto e branco. As fotos deste trecho mostram bloco cinza-escuro de 20 x 10 cm, com guia de granito gasta. Já estava em `calcada-inventario.json`.
-### 7. Calçada
-1. O mosaico acima, em primeiro plano.
-2. Rua vazia, e as portas de aço todas do mesmo tamanho.
-3. Asfalto com um remendo por carro de distância, todos retangulares.
-4. O lado de lá tem árvore demais, igual e alinhada.
-### 8. Esquina de baixo
-1. Parede azul cega de 6 m de altura na esquina. Térreo de esquina em São Paulo é bar, farmácia ou banco, com porta nas duas ruas.
-2. Cortina branca toda igual e rasgada nas janelas do sobrado.
-3. Tapume verde e fim de rua à mostra.
-4. Falta: semáforo de pedestre, placa azul de rua na altura do olho, orelhão ou caixa com cartaz, gente esperando.
-**Certo aqui:** asfalto. Dividido pela faixa branca dá 0,28 na foto e 0,28 no nosso.
+## Gente na rua: 3,5
+1. **Pouca.** O jogo sorteia no máximo 300 em 600 m, dos dois lados: 25 por 100 m de calçada. Pela nossa estimativa, o meio-dia real dá uns 74. A CET contou 3.600 por hora numa única faixa de pedestre da avenida. O Victor decidiu 450: a `main` ainda usa 300.
+2. **Todos andando, sozinhos e com a mesma pressa.** Nas fotos, metade está parada: em grupo de 3 a 6 esperando o sinal, no celular, encostada na grade, sentada na mureta.
+3. **Roupa errada para o clima.** Terno e casaco preto dominam. Na foto de quinta-feira, abril de 2025: camiseta clara, regata, jeans, bermuda, camisa social azul sem paletó. Meta: 1 paletó em cada 15 pessoas (estimativa minha).
+4. **Mão vazia.** Falta mochila, bolsa atravessada, sacola, copo, crachá e fone. É o que faz a silhueta ser de gente.
+5. Cabelo claro demais no conjunto e em capacete liso.
+6. Proporção: na foto de perto, corpo de 6,5 a 7 cabeças. **Está certa.** O que falta é barriga, idade e altura diferentes: pessoas de 1,50 a 1,90, e hoje parecem da mesma forma.
+7. Salpico preto em volta do corpo e do cabelo, contra o fundo claro.
 
-## O que já convence
-Forro do vão, volume e posição do museu, concreto da laje, asfalto da Augusta, tampas da calçada e a cor da persiana.
+## Trânsito: 4
+1. **Rua vazia.** São 40 veículos em 690 m, 6 a cada 100 m somando os dois sentidos. A CET contou de 6.000 a 6.900 por hora na avenida, no pico: a 20 ou 30 km/h dá de 20 a 34 a cada 100 m. Meta: 15 no meio da tarde, 25 no pico, em pelotão parado no sinal.
+2. **Mistura.** Hoje: metade hatch, um terço sedã, um sexto SUV. Falta picape, van de entrega, táxi branco, furgão e caminhão pequeno. Sugestão: 34% hatch, 22% sedã, 26% SUV, 7% picape, 6% táxi, 5% van. É estimativa minha pelas fotos: de umas nove carrocerias que dá para reconhecer nas duas de 2025, quatro são SUV.
+3. **O sedã branco parece batido em todas as fotos**: porta com mancha escura e lataria ondulada, de dia e de noite. É defeito do modelo de média distância ou do brilho.
+4. **Cor.** O sorteio usa a média do Brasil. No estado de São Paulo o preto lidera, com 20% (conta moto junto). E toda moto é preta: ponha metade em vermelho, azul e branco (estimativa), e aí o carro vermelho pode cair de 12% para 6%.
+5. **Limpos demais.** Real: poeira cinza até a altura da maçaneta, para-choque de trás mais sujo, roda marrom de freio, marca de limpador no vidro. Um em cada cinco com risco ou calota faltando.
+6. **Vermelho dos freios.** De noite, na foto, a fila de lanternas é a cor da avenida. Aqui há três ou quatro.
+7. **Altura:** HB20 com 1,57 m, uns 10 cm a mais que o real; Logan com 1,59, uns 6 a mais. Os outros estão dentro. (A medida real é de conhecimento geral; não abri ficha de fábrica.)
+8. **Nossos carros:** Tor Quintal, Terrão, Pirita e 421 têm quase a mesma cabine e o mesmo teto. A 20 m são um carro só com faróis diferentes. Mude a coluna traseira, a linha do vidro e a altura do capô.
 
-## Fotos olhadas (Wikimedia Commons; nenhuma está no repositório)
-MASP 2009 (Rodrigo Soldon, CC BY 2.0) · Vão Livre 02 e 03, 2014 (andre savastano, CC BY-SA 2.0; a 03 tem filtro quente, pesei menos) · MASP-Noite 2015 (Kaio Guedes, CC BY-SA 4.0) · Avenida Paulista 33, 2017 (Wilfredo Rodríguez, CC BY-SA 4.0) · Rua Augusta 2015 e 2017 e banca 2016 (Wilfredo Rodríguez, CC0) · Augusta esq. Luís Coelho 2009 (FrancisW, CC BY-SA 3.0) · Rua Augusta 2017 (Guilherme B Alves, CC BY-SA 4.0) · e as já citadas no CREDITOS.md.
+## Padaria: 5
+Referência: duas padarias de São Paulo por fora, uma por dentro e uma vitrine de doce. O resto é conhecimento geral.
+1. **Vazia.** Padaria paulistana é barulho: fila no pão, gente no balcão, conversa no caixa. Ponha pelo menos 5 pessoas às 7h e às 17h.
+2. **Luz de sala de jantar.** A real é branca, forte e sem sombra: teto baixo com muitos spots embutidos ou calha de LED. Tire os pendentes amarelos; 4000 K.
+3. **Vitrine pela metade.** São quatro bandejas ralas. A real tem três prateleiras lotadas, encostado um no outro: pudim, sonho, bomba, quindim, brigadeiro, mil-folhas, e etiqueta espetada com preço à mão.
+4. **Falta o salgado quente:** estufa com coxinha, esfiha, enroladinho e pão de queijo.
+5. **Parece lanchonete americana:** banqueta cromada vermelha, piso xadrez. Aqui é balcão de granito ou inox com vidro alto, banqueta fixa simples, azulejo branco até o teto. O granilite do salão está certo.
+6. **Pão francês:** precisa ser o rei da loja, em cesto de arame, claro, pequeno, com a pestana aberta. O que aparece é pão grande e escuro.
+7. **Atendente** de dólmã e gorro de confeiteiro. O comum é camiseta ou polo com o nome da casa, avental e touca de rede ou boné.
+8. **Fachada sem papel.** Na foto há oito cartazes no vidro: horário, proibido fumar, proibido animal, aviso da Prefeitura. Falta também freezer de sorvete e bicicleta com caixote.
+9. Mancha no teto à noite; Interiores já sabe.
+**Certo:** letreiro, geladeira vermelha, azulejo branco, quadro de preço, balança.
+
+## Apartamento: 6,5, o mais perto de foto que temos
+**Limite:** não achei foto livre de apartamento paulistano por dentro. Comparei com uma sala do Rio, de 2024, e com conhecimento geral. Peso menor que o resto.
+1. **Ninguém mora ali.** Falta fio, carregador, controle remoto, roteador piscando, sapato na porta, roupa na cadeira, conta na mesa, remédio. Na foto real há bolsa jogada, manta amassada e celular no chão.
+2. **Parou em 1968.** Tudo é da mesma época. Casa de verdade mistura: sofá herdado, TV fina, ventilador, ar-condicionado, tomada nova ao lado da velha.
+3. **Abajur à noite estoura** e apaga a parede inteira. O real faz um arco com borda macia, e a parede continua com cor.
+4. **Vista da janela:** prédio liso com janela em grade. Use dois da ficha dos 80.
+5. **Planta de plástico:** verde vivo, folha grossa e igual. Falta folha seca, terra e poeira.
+6. **Tecido sem uso:** sofá e almofada sem costura, vinco nem afundado. O tapete parece impresso no chão.
+7. **Livro com texto falso** em risquinhos: a menos de 50 cm denuncia.
+8. Não vi: tomada e interruptor na sala, chuveiro elétrico, ralo. Se existem, não entraram na foto.
+**Certo:** taco em espinha, janela de madeira com persiana, basculante da cozinha, filtro de barro, pinguim, azulejo e louça rosa. A cozinha é o melhor cômodo.
+
+## Se fosse para fazer só cinco coisas
+1. Fachada do MASP: tirar a faixa, escurecer o montante. (Obra)
+2. Trânsito de 40 para 100 veículos no trecho, com táxi, picape e van, se a placa aguentar. (Dev, Sistemas)
+3. Gente para 450, metade parada, com mochila e camiseta. (Gente, Anima)
+4. Noite: apagar o museu e baixar as janelas seis vezes. (Luz)
+5. Padaria com gente, luz branca e vitrine cheia. (Interiores)
+
+## Referências desta rodada (só olhadas e medidas; nenhuma no repositório)
+Fotos do Wikimedia Commons: Esquina Paulista e Augusta 2 e 3, 3/4/2025 (CC0) · padaria no Butantã 2014, vitrine de doces 2015 e padaria de esquina 2016 (Wilfredo Rodríguez, CC0) · balcão de padaria 2012 (Zé Carlos Barretta, CC BY 2.0) · sala de apartamento no Rio 2024 (Wilfredo Rodríguez, CC0) · e as da rodada 1.
+Números: CET, Boletim Técnico 48 (veículos e pedestres) · Senatran, via Portal do Trânsito, mar/2026 (cor da frota) · `gente-por-hora.json` (estimativa nossa).
