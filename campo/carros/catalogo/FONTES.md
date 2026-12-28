@@ -52,6 +52,16 @@ Cada montadora e cada modelo foi comparado, palavra inteira, com os 11.530 pares
 | Chaveco | 0 |  |
 | Tarumã | 0 |  |
 | Recruta | 0 |  |
+| Turmalina | 0 |  |
+| Minuano | 0 |  |
+| Bate-Volta | 0 |  |
+| Vice-Rei | 0 |  |
+| Santinho | 0 |  |
+| 171 | 1 | Só coincide com número de potência em versão de outro carro. |
+| Vicinal | 0 |  |
+| Bocha | 0 |  |
+| Quilo | 0 |  |
+| Travessa | 0 |  |
 
 Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Interlagos (Willys), Jangada (Simca), Combo (Opel), Penta (motores Volvo). **Spectra**, que o Victor pensou para o Vectra, é um Kia de verdade: precisa de outro nome.
 
@@ -82,3 +92,13 @@ Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Inte
 - **Chaveco** (GM Chevette (1987)): https://guiacarros.com.br/ficha-carro/chevrolet-chevette-sle-16-1990
 - **Tarumã** (GM Monza (1985)): https://autowiki.com.br/carro/chevrolet/monza-sl-e-2-0-1989 https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=19512 https://www.fichacompleta.com.br/carros/chevrolet/monza-sl-e-1-8-1990
 - **Recruta** (GM Kadett (1989)): https://www.autoevolution.com/cars/opel-kadett-3-doors-1984.html
+- **Turmalina** (GM Opala Diplomata (1988)): https://pt.wikipedia.org/wiki/Chevrolet_Caravan https://magodoscarros.com/ficha-tecnica/opala-lslss-2541/1989
+- **Minuano** (VW Passat TS (1979)): sem ficha encontrada, medidas estimadas
+- **Bate-Volta** (VW Voyage quadrado (1991)): https://www.revistaauto.com.br/ficha-tecnica-volkswagen-voyage-gl-1-8-1991/ https://www.fichacompleta.com.br/en/carros/volkswagen/gol-gl-1-8-1991
+- **Vice-Rei** (Ford Del Rey Ghia): https://guiacarros.com.br/ficha-carro/ford-del-rey-ghia-18-2-portas-1990 https://autowiki.com.br/carro/ford/del-rey-ghia-1-8-1990
+- **Santinho** (VW Santana GLS (1987)): https://www.fichacompleta.com.br/carros/volkswagen/santana-gls-1-8-1987-alcool
+- **171** (Fiat 147 (1979)): https://www.autoevolution.com/cars/fiat-127-1977.html
+- **Vicinal** (Fiat Strada (2020)): https://carroscomcamanzi.com.br/wp-content/uploads/2020/06/5Ficha_tecnicaFiat_Strada_Volcano_Cab_Dupla.pdf https://www.icarros.com.br/catalogo/marcas/fiat/strada/1.3-cabine-dupla-volcano-2023-2023
+- **Bocha** (VW Polo (2018)): https://www.autoevolution.com/cars/volkswagen-polo-2017.html
+- **Quilo** (VW Tera (2025)): https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/ https://www.autossegredos.com.br/avaliacao/teste-vw-tera-1-0-tsi-2026-e-bom-mas-nivus-sense-e-melhor-opcao/
+- **Travessa** (VW T-Cross): https://www.autoevolution.com/cars/volkswagen-t-cross-2018.html

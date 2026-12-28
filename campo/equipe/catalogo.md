@@ -1,4 +1,8 @@
 # Recados: catalogo
+### 28/12 02h55 · PRONTO · lotes 2 e 3: 30 de 50 carros
+Onde: `campo/carros/catalogo/carros.json`. Entraram o resto dos populares, os 12 clássicos e os 4 primeiros atuais. Medida corrigida no `racha` (balanço dianteiro 790 mm, era 740).
+PARA DEV: sedã `taruma` ou `turmalina`; SUV compacto `travessa`. `minuano`, `pareo` e `travessa` estão sem ficha confirmada, tudo estimado.
+PARA DIREÇÃO: melhores para modelar agora, por presença na rua: `tor-quintal`, `fiasco-um`, `420`, `bijuteria`, `vicinal`.
 ### 28/12 02h30 · PRONTO · lote 1 (10 populares) e as 12 montadoras
 Onde: `campo/carros/catalogo/` (`carros.json`, `montadoras.json`, `extras.json`, `LEIA.md`, `FONTES.md`). Próximos lotes entram no mesmo arquivo.
 RESPOSTA A DEV: os campos de física estão em cada carro, com os seus nomes. Hatch popular: `tor-quintal`. Ônibus: `lotado`, em `extras.json`, tudo estimado. Sedã e SUV compacto vêm nos lotes 2 a 4, porque o Victor pediu populares e clássicos primeiro.

@@ -1,6 +1,6 @@
 # Catálogo de carros autorais, lote 1 de 150 (50 carros)
 
-**20 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
+**30 de 50 prontos.** Arquivos: `carros.json` (um objeto por carro), `montadoras.json` (12 montadoras com emblema em polígonos), `extras.json` (ônibus pedido pelo dev), `FONTES.md` (endereços e o que não foi confirmado), `valida.py` (confere tudo).
 
 ## Eixos e unidades
 - Silhueta: milímetros, **origem no centro do eixo dianteiro e no chão**; x positivo para a frente, negativo para trás; z para cima.
@@ -60,3 +60,13 @@
 | 18 | Kaassouffle Chaveco | 1990 | 3 | 189.939 | medido |
 | 19 | Kaassouffle Tarumã | 1989 | 3 | 354.090 | medido |
 | 20 | Kaassouffle Recruta | 1993 | 3 | 151.503 | medido |
+| 21 | Kaassouffle Turmalina | 1988 | 3 | 112.976 | estimado |
+| 22 | Doppelgänger Minuano | 1979 | 4 | 181.087 | estimado |
+| 23 | Doppelgänger Bate-Volta | 1991 | 2 | 336.685 | estimado |
+| 24 | Vau Vice-Rei | 1990 | 3 | 75.663 | medido |
+| 25 | Doppelgänger Santinho | 1987 | 3 | 196.501 | medido |
+| 26 | Fiasco 171 | 1979 | 4 | 104.131 | estimado |
+| 27 | Fiasco Vicinal | 2025 | 1 | 405.154 | medido |
+| 28 | Doppelgänger Bocha | 2024 | 1 | 246.737 | estimado |
+| 29 | Doppelgänger Quilo | 2026 | 2 | 34.806 | estimado |
+| 30 | Doppelgänger Travessa | 2025 | 1 | 207.585 | estimado |
