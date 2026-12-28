@@ -41,7 +41,13 @@ const T = [
   ['cars.js', 'porta aberta em carro sem batida', 'd < 2 && c.golpes && c.golpes.length && lataria(', () => 'd < 2 && c.golpes && (c.golpes.length || c.portaV) && lataria(', 'c.portaV'],
   ['people.js', 'policial de corpo inteiro até 30 m', 'const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, lim =', () => 'const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = (dx * dx + dz * dz) * (p.gente && p.gente.policial ? .16 : 1), lim =', 'policial ? .16'],
   ['cheio.js', 'o aro gira com a mão', '(c.steer || 0) * 13)', () => '(c.giroV ?? (c.steer || 0) * 13))', 'c.giroV'],
-  ['rua/missao.js', 'a tela espera a algema', 'function pinta(){ const cheia = TIT[C.fase],', () => 'function pinta(){ const cheia = globalThis.__tomar && globalThis.__tomar.algema ? null : TIT[C.fase],', '__tomar.algema'],
+  ...((txt['rua/missao.js'] || '').includes('vaiCena') ? [
+    // desde as cenas de preso (cenas.js): a tela e a cena da delegacia esperam a algema fechar. Não depende da pinta(), que a interface reescreve
+    ['rua/missao.js', 'a tela espera a algema', 'vaiCena = () => !!cenas && ', () => "algemando = () => !!(globalThis.__tomar && globalThis.__tomar.algema), vaiCena = () => C.fase === 'detido' && algemando() || !!cenas && ", 'algemando = '],
+    ['rua/missao.js', 'a cena de preso vem depois da algema', ' cena(C.fase); }', () => " if (C.fase === 'detido' && algemando()) cena.espera = true; else cena(C.fase); } if (cena.espera && !algemando()){ cena.espera = false; if (C.fase === 'detido') cena('detido'); }", 'cena.espera'],
+  ] : [
+    ['rua/missao.js', 'a tela espera a algema', 'function pinta(){ const cheia = TIT[C.fase],', () => 'function pinta(){ const cheia = globalThis.__tomar && globalThis.__tomar.algema ? null : TIT[C.fase],', '__tomar.algema'],
+  ]),
   ['rua/missao.js', 'começo da cena', "if (a.tipo === 'tomando'){ vaga = R.vagaDe(a.carro);", (m) => m + ' if (vaga && globalThis.__tomar) globalThis.__tomar.comeca(vaga, { cena: a.clipe, reacao: a.reacao, vit: a.vit, regra: true });'],
   ['rua/ciclo.js', 'quem dirigia', 'dura: e.t, carro: c.id,', (m) => m + ' vit: vit ? vit.id : 0,'],
   ['rua/ciclo.js', 'a detenção espera a algema', '|| fase === \'morto\'){ if ((tf -= dt) <= 0){', (m) => m.replace('(tf -= dt)', '!(globalThis.__tomar && globalThis.__tomar.algema) && (tf -= dt)'), '__tomar.algema'],

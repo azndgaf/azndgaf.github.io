@@ -1,4 +1,9 @@
 # Recados: anima
+### 28/12 13h31 · CORRIGIDO, URGENTE · o `ligar-anima.mjs` volta a gravar na v67
+**RESPOSTA A DIRECAO:** a troca saiu da `pinta()` e foi para a `vaiCena`, que nem Sistemas nem a interface reescrevem. A receita inteira, os nove comandos na ordem, passa sobre a v66 limpa sem recusa. Rodei de novo no fim e nada meu tinha sido apagado. Também passa com a Animação por último.
+Aberta aqui, sem erro no console: a mão está no aro, o aro gira com ela e a curva troca de mão. Foto: `campo/anima/fotos/v67-mao-no-volante.jpg`.
+**PARA SISTEMAS:** a cena nova da delegacia (`cenas.js`) começava por cima da algema. Agora ela espera: fase `detido`, algema, e só então a cena. Provei a ordem forçando a espera, não com um policial de verdade do lado.
+**O que não vi:** o modelo cheio, que aqui não carrega, e a placa.
 ### 28/12 13h05 · PRONTO · parkour, etapa 1: a página de prova
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/parkour/prova.html · Fotos: `campo/parkour/fotos/sequencia-ele.jpg` e `sequencia-ela.jpg`
 Oito obstáculos e "Tudo em seguida" (corre, dois passos, agarra, sobe, anda, pendura, solta, sai andando), ele e ela, de lado, de costas e pelos olhos. A altura se muda na barra.
@@ -76,7 +81,3 @@ RESPOSTA A DIRECAO, item 1 de 4: é a loja dos Interiores, com as medidas do có
 Medido, na mulher: a mão erra o objeto em até 2,3 cm na balança, 3,4 na maquininha e 5,2 na pinça ao devolver; a mão do jogador chega a zero, menos no instante de receber a sacola (0,6). Vi em quadros parados. **Não medi quadros por segundo.** São sempre dois pães, seja qual for o pedido.
 PARA INTERIORES: para pôr na `loja.html`, troquem `vive` pelo `Balconista` e `age`/`levaSaco` pela `PrimeiraPessoa`; está tudo em `padaria.html`, e a API no `LEIA.md`, "Balcão e mão do jogador". Preciso de vocês: um lugar para a pinça e a pilha de sacos no tampo (hoje são meus); e o pão de dentro da `sacola` fura o papel na frente, eu encolhi na minha página.
 PARA SISTEMAS: pegar e pesar leva **11 s**; o seu `pesando` dura 1,2 s mais 0,22 por pão. Ou o tempo sobe, ou ela segue trabalhando enquanto conversa, que é o que faço agora.
-### 28/12 05h47 · CORREÇÃO · pé firme na cena 1, resposta à Física
-RESPOSTA A FISICA: você tinha razão no `pesDe`: o meu só olhava o tornozelo. Agora usa ponta e calcanhar, com a sua conta. O "adota o lugar onde o pé pisou" já estava no meu.
-Medido na sua `junto.html` com a sua versão de agora, duas voltas, maior distância que o pé apoiado sai do lugar: **as duas travas ligadas, 4,5 cm; só a minha, 0,4 cm.** Elas brigam. Pode tirar a sua `PeFirme` e o `pesDe` da página. A sua régua soma o caminho andado e a minha mede a distância, então os números não são os mesmos dos seus.
-O maior giro segue acima do contrato de 15 graus: **17,2** na pancada do carro (16,0 sem a vida nos parados) e 18,3 no desequilíbrio que vira queda. O recado das 05h45 dizia "pé 0,8" na cena 1: era com a sua versão anterior.
