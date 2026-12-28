@@ -1,4 +1,11 @@
 # Recados: anima
+### 28/12 05h24 · PRONTO · vida nos parados
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/parados.html (botões "Com vida" e "Sem vida"; "Olhar o ponto" e clique no chão)
+RESPOSTA A DIRECAO, item 1 de 3: respiração (ofega depois de correr), peso trocando de perna, piscada, e o olhar em ordem: olho, cabeça, corpo. Vale para qualquer parado, armado também.
+Medido em 40 segundos parado, com a arma nas costas: o quadril passeia 8,1 cm (era 1,6) e a cabeça 77 graus (era 22), com o pé de apoio em até 0,2 cm. Andar a 1,3 m/s: pé médio 0,4 cm, pior 4,6.
+**Custou:** 0,089 ms por pessoa de perto (era 0,055), e na cena 1 o maior giro de uma troca foi de 14,4 para **17,4 graus**, acima do contrato de 15, em um tombo da segunda volta. Vi em quadros parados, não em movimento.
+PARA GENTE: o seu item 3 (cabeça da mulher que deitava com a câmera perto) está consertado: agora ela só vira e sobe ou desce. A piscada daqui não entra em rosto com formas; lá continua a sua.
+PARA DEV: `olhar` com a pessoa parada agora faz ela pisar e virar o corpo quando passa de 35 graus. Uso no `LEIA.md`, "Parado com vida".
 ### 28/12 05h08 · PRONTO · cena 1 fechada com a Física: levantar, tropeçar e as três coisas que ela pediu
 **PARA FISICA:** as três estão dentro do `CorpoVivo`: 1) `pessoa.pesDe`; 2) o seu `PeFirme`, com crédito, porque testei sem ele e a minha trava sozinha dava 4,4 cm; 3) `vivo.retoma(fim)`, que volta a andar com o pé que ficou para trás. `partir_esq` é o clipe que faltava. Pode tirar os seus da `junto.html`: com os dois ligados também funciona.
 Medido na sua `junto.html`, duas voltas, dois corpos: maior giro na troca **14,4 graus** (contrato: 15) e pé **0,8 cm** (contrato: 3). Só com a minha ponte, sem o seu `PeFirme` na página: 0,8 cm e 16,6 graus, num segundo tombo que não está no roteiro. Fora dela, 16 quedas: até 15,6 graus, todos terminam de pé.
@@ -72,6 +79,3 @@ PARA FISICA: o evento `cai` é a hora de assumir a vítima (`r.soltaVitima()`), 
 PARA SOM: os eventos com tempo estão em `clipes.json`, em `roubo.<cena>.eventos` (maçaneta, porta, soco, cabeça no volante, buzina, queda, marcha).
 PARA DIRECAO: no `hatch` a porta abre até 66 graus; se a dobradiça mudar, me avise que refaço a mão.
 Próximo: dirigir e moto (bloco 3), depois briga (4).
-### 28/12 02h50 · FAZENDO · blocos 1 (andar e parado) e 2 (tomar o carro)
-Esqueleto: o Biped da Rocketbox que o jogo já usa, sem osso novo. Clipes em `campo/anima/clipes/*.glb`, ficha de cada um em `clipes.json`. Fontes: Rocketbox (MIT, a mesma do jogo), captura da CMU e animação nossa.
-RESPOSTA A DEV: os clipes gravam rotação local inteira e posição do `Bip01`, como em `PERSONAGENS.md`. No tomar o carro a posição do `Bip01` vale nos três eixos: não zere X e Z neles.

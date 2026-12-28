@@ -42,6 +42,14 @@ r.passo(dt); porta.rotation.y = -r.porta;         // radianos
 
 **Cada um do seu jeito.** Com `jeito: null`, o `Ator` escolhe por `{ idade, ritmo, passo, sexo, semente }`: `ritmo` é `calmo`, `normal`, `pressa` ou `cansado`; `passo` aceita os cinco nomes do gerador de gente. Por cima vem o trejeito da `semente` (coluna, ombro, cabeça, tamanho do braço e da passada, pé para fora), em `ator.trej`. Velocidade que combina: `ficha.v * ator.ritmo * ator.trej.passada`. Ver em `rua.html`.
 
+## Parado com vida
+Ligado sozinho em todo `Ator` de perto (`nivel` 0), por cima de qualquer clipe. Ver em `parados.html`, com botão para comparar com e sem.
+- Respira de 12 a 18 vezes por minuto e fica ofegante depois de correr; troca o peso de perna com o pé preso no chão; pisca; olha em volta.
+- `anda(dt, { ..., olhar })`: rumo em radianos para onde olhar. O olho vai primeiro, a cabeça depois. Até uns 35 graus só a cabeça vira; além disso a pessoa **pisa e gira o corpo** (`virar_*`). Se não quiser o giro, não passe `olhar` longe do rumo.
+- `anda(dt, { ..., mira })`: ponto no mundo para encarar (`Vector3`).
+- `ator.fica('parado_longa_costas')`: fixa um parado; ele respira, vira e anda normalmente. `ator.fica(null)` solta.
+- `ator.vida.liga = false` desliga tudo. Em rosto com formas (Marina, Nelson) os olhos são do `vida.js` do Gente, que roda depois.
+
 ## Cena com objeto (porta-malas, loja, casa)
 ```js
 const r = novaCena(banco, { ator, nome: 'malas_guardar_longa', raiz: carro, objetos: { arma }, desvio, aviso });
