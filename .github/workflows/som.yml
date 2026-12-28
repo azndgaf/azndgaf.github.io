@@ -6,10 +6,10 @@ on:
     paths: ['campo/som/fonte/LISTA-OGG', 'campo/som/fonte/LISTA-BSB', 'campo/som/juiz/RODAR']
 permissions:
   contents: write
-concurrency: { group: som-campo, cancel-in-progress: false }
 jobs:
   busca:
     runs-on: ubuntu-latest
+    concurrency: { group: som-busca, cancel-in-progress: false }
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +23,7 @@ jobs:
   juiz:
     needs: busca
     runs-on: ubuntu-latest
+    concurrency: { group: som-juiz, cancel-in-progress: false }
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
