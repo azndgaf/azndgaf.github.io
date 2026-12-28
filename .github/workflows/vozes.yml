@@ -22,6 +22,11 @@ jobs:
       - name: Falar com o ElevenLabs
         env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', ORIGINAIS: /tmp/originais }
         run: python3 campo/vozes/grava.py
+      - name: Medir as prévias públicas (sem chave)
+        run: |
+          grep -q '"previas"' /tmp/PEDIDO.json || exit 0
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu; pip install -q resemblyzer faster-whisper setuptools
+          python3 campo/vozes/previas.py
       - name: Salvar no repositório
         if: always()
         run: bash campo/vozes/salva.sh "Vozes - rodada do ElevenLabs"
