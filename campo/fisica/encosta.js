@@ -21,19 +21,19 @@ class SolObjeto {
   // quanto o objeto cede no ponto: lata sai da frente, gôndola segura
   iw(nx, ny, nz, x, y, z){ const s = this.s; return s.fixo || s.dorme ? 0 : s.invMassa(nx, ny, nz, x - s.x, y - s.y, z - s.z); }
   cx(){ return this.s.x; } cy(){ return this.s.y; } cz(){ return this.s.z; }
-  troca(jx, jy, jz, x, y, z, h){ const s = this.s; this.jx += jx / h; this.jy += jy / h; this.jz += jz / h; this.px = x; this.py = y; this.pz = z; if (s.fixo || s.dorme) return; this.ox += jx * s.im; this.oy += jy * s.im; this.oz += jz * s.im; s.impulso(jx / h, jy / h, jz / h, x - s.x, y - s.y, z - s.z); s.quieto = 0; }
+  troca(jx, jy, jz, x, y, z, h){ const s = this.s; this.jx += jx / h; this.jy += jy / h; this.jz += jz / h; this.px = x; this.py = y; this.pz = z; if (s.fixo || s.dorme) return; this.ox += jx * s.im; this.oy += jy * s.im; this.oz += jz * s.im; s.impulso(jx / h, jy / h, jz / h, x - s.x, y - s.y, z - s.z); if ((Math.abs(jx) + Math.abs(jy) + Math.abs(jz)) * s.im / h > (this.calmo ? .3 : .06)) s.quieto = 0; }
   fecha(){
     const { s, S } = this, J = Math.hypot(this.jx, this.jy, this.jz); if (s.fora || J < 1e-6) return;
     // vidraça: mesma conta de Soltos.vidroPerto, com a energia do corpo mole (dureza de gente .08)
     if (s.vidro){ const E = .5 * this.massa * this.vq * this.vq * .08; if (J > this.massa * this.vq * .06 && E > s.vidro.quebra) S.estoura(s, this.px, this.py, this.pz, -this.jx / J * this.vq, -this.jz / J * this.vq, E); return; } if (s.fixo) return;
-    if (s.dorme){ if (J > s.m * G * this.dt * .35) S.desperta(s); return; }    // encostado de leve, o atrito do pé do objeto segura
+    if (s.dorme){ if (!this.calmo && J > s.m * G * this.dt * .35) S.desperta(s); return; }    // encostado de leve, o atrito do pé do objeto segura
     if (s.t.quebra && .5 * J * J * s.im * .08 > s.t.quebra * s.forte * (1 - s.trinca)) S.quebra(s, this.vq); }
 }
 const o1 = {};
 /** objetos que podem encostar em R neste passo entram em L. dormindo: só o que está se mexendo pode acordar o corpo */
 export function perto(S, R, dt, L, dormindo = false){
   const B = R.B, c = B[0]; let r = .2, v = 0; for (const b of B){ r = Math.max(r, Math.hypot(b.x - c.x, b.y - c.y, b.z - c.z)); v = Math.max(v, Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vz)); } r += .16 + v * dt; const n0 = L.length;
-  const usa = (s) => { if (s.fora || (dormindo && (s.fixo || s.dorme))) return; const d2 = (s.x - c.x) ** 2 + (s.y - c.y) ** 2 + (s.z - c.z) ** 2, q = r + s.f.r; if (d2 > q * q) return; const e = s.sol ||= new SolObjeto(S, s); if (e.dt0 === S.t && L.includes(e)) return; e.dt0 = S.t; e.comeca(dt, Math.hypot(B[2].vx - (s.fixo ? 0 : s.vx), B[2].vy, B[2].vz - (s.fixo ? 0 : s.vz))); e.massa = R.M.massa; e.px = s.x; e.py = s.y; e.pz = s.z; e.mu = Math.sqrt(.5 * s.mat.mu); 
+  const usa = (s) => { if (s.fora || (dormindo && (s.fixo || s.dorme))) return; const d2 = (s.x - c.x) ** 2 + (s.y - c.y) ** 2 + (s.z - c.z) ** 2, q = r + s.f.r; if (d2 > q * q) return; const e = s.sol ||= new SolObjeto(S, s); if (e.dt0 === S.t && L.includes(e)) return; e.dt0 = S.t; e.comeca(dt, Math.hypot(B[2].vx - (s.fixo ? 0 : s.vx), B[2].vy, B[2].vz - (s.fixo ? 0 : s.vz))); e.massa = R.M.massa; e.calmo = R.quieto > .25; e.px = s.x; e.py = s.y; e.pz = s.z; e.mu = Math.sqrt(.5 * s.mat.mu); 
     // de verdade perto de alguma peça?
     let m = 0, acorda = false; for (let i = 0; i < B.length; i++){ const b = B[i], al = R.M.pecas[i].L * .5, d = e.dist(b.x, b.y, b.z, o1); if (d > al + .14 + v * dt) continue; m |= 1 << i; if (s.dorme && d < al + .03 && -(b.vx * o1.nx + b.vy * o1.ny + b.vz * o1.nz) > .6) acorda = true; } e.perto = m; if (m){ L.push(e); if (acorda && !dormindo) S.desperta(s); } };
   for (const f of S.fgrandes) usa(f); for (const s of S.grandes) usa(s); const x0 = Math.floor(c.x - r - .6), x1 = Math.floor(c.x + r + .6), z0 = Math.floor(c.z - r - .6), z1 = Math.floor(c.z + r + .6); for (let i = x0; i <= x1; i++) for (let j = z0; j <= z1; j++){ const a = S.gfixo.get(k1(i, j)), b = S.grade.get(k1(i, j)); if (a) for (const f of a) usa(f); if (b) for (const s of b) usa(s); } return L.length - n0;

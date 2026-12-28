@@ -229,8 +229,9 @@ export class Pano {
         const e = c * 6, x0 = C0[e] + (C[e] - C0[e]) * a, y0 = C0[e + 1] + (C[e + 1] - C0[e + 1]) * a, z0 = C0[e + 2] + (C[e + 2] - C0[e + 2]) * a, ex = C0[e + 3] + (C[e + 3] - C0[e + 3]) * a - x0, ey = C0[e + 4] + (C[e + 4] - C0[e + 4]) * a - y0, ez = C0[e + 5] + (C[e + 5] - C0[e + 5]) * a - z0;
         let u = ((x - x0) * ex + (y - y0) * ey + (z - z0) * ez) / (ex * ex + ey * ey + ez * ez + 1e-12); if (u < 0) continue; if (u > 1) u = 1; const gx = x - x0 - ex * u, gy = y - y0 - ey * u, gz = z - z0 - ez * u, R = rep[i * nc + c] * esc, d2 = gx * gx + gy * gy + gz * gz; if (d2 >= R * R) continue;
         const el = 1 / (ex * ex + ey * ey + ez * ez + 1e-12), pe = (nx * ex + ey + nz * ez) * el; let mx = nx - ex * pe, my = 1 - ey * pe, mz = nz - ez * pe; const ml = Math.hypot(mx, my, mz); if (ml < .1) continue; mx /= ml; my /= ml; mz /= ml; // o pano está por cima: sai para fora e para cima, nunca por baixo da perna
-        const gm = gx * mx + gy * my + gz * mz, g = -gm + Math.sqrt(R * R - d2 + gm * gm); x += mx * g; y += my * g; z += mz * g;
+        const gm = gx * mx + gy * my + gz * mz; if (gm > -.2 * R && d2 > 1e-9) { const g = R / Math.sqrt(d2) - 1; x += gx * g; y += gy * g; z += gz * g; } else { const g = -gm + Math.sqrt(R * R - d2 + gm * gm); x += mx * g; y += my * g; z += mz * g; }
       }
+      { const q = (x - rx) * nx + (z - rz) * nz + den; if (q < 0) { x -= nx * q; z -= nz * q; } } // a coxa nunca empurra o pano para dentro da barriga
       p[j] = x; p[j + 1] = y; p[j + 2] = z; if (Math.abs(rad) >= Math.min(den, fora) - 1e-9) { const c = (v[j] * nx + v[j + 2] * nz) * .8; v[j] -= nx * c; v[j + 2] -= nz * c; }
     }
     for (let m = 0; m < 2; m++) this._solta((iManga + m) * 3, a, b, h, PANO.mola * 1.3, PANO.amort + 10 * w, cP * .5, wx, wy, wz, .018 * (1 - .6 * w));

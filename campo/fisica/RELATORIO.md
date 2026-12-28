@@ -249,12 +249,12 @@ Estes números são do simulador. **Não achei medida real de mecha cacheada nem
 | O quê | Resultado |
 |---|---|
 | Ponta do cabelo a 10, 20, 40 e 60 km/h | 1,6; 5,1; 10,6; 13,1 cm em média |
-| Barra da camisa a 10, 20, 40 e 60 km/h, pico | 3,8; 6,5; 8,5; 9,4 cm (Marina) |
+| Barra da camisa a 10, 20, 40 e 60 km/h, pico | 3,2; 4,0; 5,2; 5,6 cm (Marina), 4,0; 7,7; 10,1; 10,8 (Nelson) |
 | Virar a cabeça 75 graus em 0,35 s | fica 6,5 cm para trás, assenta em 1,9 s |
 | Fios dentro do ombro ao virar | 0,4%, contra 9,6% com o cabelo rígido |
 | Fios dentro do ombro, vento de 43 km/h pelas costas | 2,7% |
 | Molhado, mesmo vento | ponta 3,1 cm contra 9,4 seco |
-| Custo por pessoa, processador deste computador de teste | 32 µs a Marina, 8 µs o Nelson (teto pedido: 300) |
+| Custo por pessoa, processador deste computador de teste | 20 a 40 µs a Marina, 7 a 14 o Nelson (teto pedido: 300) |
 
 Fraco: o custo na placa de vídeo não foi medido; a normal não gira com a mecha, então o brilho do cabelo fica o do repouso; a 30 e a 144 quadros até 2 mechas podem cair de lados diferentes do ombro.
 
@@ -267,6 +267,6 @@ Fraco: o custo na placa de vídeo não foi medido; a normal não gira com a mech
 | Jogada numa gôndola cheia de 38 kg | móvel tomba, 28 de 28 produtos no chão, 0,3 cm no fim |
 | Gôndola tomba sobre quem está no chão | fica apoiada no corpo e quieta |
 | Um corpo cai em cima do outro | troncos não se misturam, 1,8 cm de deriva em 2 s |
-| Quatro corpos em quatro gôndolas cheias | 2,3 ms por passo em média, pior 7,9, nesta máquina sem placa |
+| Quatro corpos em quatro gôndolas cheias | 0,7 a 1,3 ms por passo de 1/120 s conforme a máquina, contra 0,5 sem objetos |
 
 Sem medida real para comparar. Os valores são de coerência: não atravessar, não saltar, assentar.

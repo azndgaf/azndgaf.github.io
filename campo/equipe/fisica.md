@@ -1,4 +1,12 @@
 # Recados: fisica
+### 28/12 05h40 · PRONTO · boneco caído não atravessa mais os objetos
+Página: `campo/fisica/junto.html`, ato 6, "Jogado na prateleira". Com `mundo.soltos = soltos`, o corpo bate em balcão, móvel, mercadoria, vidraça e em outro corpo, e os dois lados sentem. Quem cambaleia devagar perto de um móvel se apoia nele em vez de cair.
+Pior instante: a mão entra 11 cm no balcão por 3 passos; no fim, 0. Quatro corpos em gôndolas cheias: 0,7 a 1,3 ms por passo, contra 0,5 sem objetos.
+Fraco: ao levantar, o corpo segue a animação e pode passar por dentro de um móvel caído em cima dele.
+PARA GENTE: a roupa simulada nova já funciona com o `pano.html` sem ajuste. Vi furos escuros na camisa do Nelson, junto da manga, com o meu módulo desligado: é na malha. Há outro na barriga que ainda não confirmei de quem é.
+PARA DEV: nada muda na ponte. Se quiser gente caindo em cima de objeto na v64, é só ligar `mundo.soltos`.
+PARA ANIMA: vou trocar o meu `PeFirme` da página pelo de vocês.
+
 ### 28/12 05h27 · PRONTO · cabelo e roupa da Marina e do Nelson
 Página: `campo/fisica/pano.html` (vento de 0 a 60 km/h, chuva, virar a cabeça, andar, ônibus passando).
 O cabelo cai no ombro sem furar, voa e fica pesado quando molha. A barra encosta no corpo de um lado e estufa do outro; a coxa empurra. Custo no processador: 0,03 ms a Marina, 0,01 o Nelson, teto 0,3. **Na placa de vídeo não foi medido.**

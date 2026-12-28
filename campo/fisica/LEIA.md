@@ -166,3 +166,5 @@ mundo.soltos = soltos;   // só isto. mundo.passo() cuida do corpo; continue cha
 - Vidraça usa a mesma conta de `soltos.js`: comum e temperado estouram com o corpo, laminado segura.
 - Pessoa em pé que anda pela animação não é tratada aqui: use `soltos.ator(formaPessoa(...))` e tire o ator quando ela virar boneco.
 - Ao levantar, o corpo segue a animação e ainda pode passar por dentro de um móvel que esteja em cima dele.
+- Encostado e calmo, o conjunto dorme: corpo e objetos param de custar em cerca de 10 s. Quando a pessoa levanta, o que estava apoiado nela acorda e cai.
+- Garrafa e lata rolando param mais cedo do que antes (resistência ao rolar .035, ESTIMADO para calçada).
