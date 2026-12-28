@@ -1830,18 +1830,18 @@
     {
      "texto": "1.6 KN",
      "lado": "direita",
-     "altura_mm": 12,
+     "altura_mm": 14,
      "material": "cromo",
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 72.9,
+     "largura_mm": 84.8,
      "centro_mm": {
-      "y": 654,
+      "y": 648,
       "z": 834
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.95,
+     "traco_min_mm": 1.04,
      "camadas": {
       "letra": "cromo"
      },
@@ -1850,10 +1850,10 @@
       "caixa_mm": [
        10,
        39.7,
-       72.88,
-       13.6
+       84.83,
+       15.7
       ],
-      "linha_de_base_y": 52.5
+      "linha_de_base_y": 54.55
      }
     }
    ],
@@ -2164,9 +2164,9 @@
      "letra": "itálica com serifa, carro de chofer",
      "estilo": "vau-90",
      "onde": "tampa",
-     "largura_mm": 90.5,
+     "largura_mm": 93.2,
      "centro_mm": {
-      "y": 745,
+      "y": 743,
       "z": 903
      },
      "relevo_mm": 3.0,
@@ -2179,7 +2179,7 @@
       "caixa_mm": [
        10,
        39.12,
-       90.49,
+       93.24,
        21.03
       ],
       "linha_de_base_y": 59.19
@@ -2188,18 +2188,18 @@
     {
      "texto": "2.5",
      "lado": "direita",
-     "altura_mm": 10,
+     "altura_mm": 13,
      "material": "cromo",
      "letra": "larguíssima, traço fino por igual",
      "estilo": "kaa-80",
      "onde": "tampa",
-     "largura_mm": 28.6,
+     "largura_mm": 37.0,
      "centro_mm": {
-      "y": 776,
-      "z": 878
+      "y": 772,
+      "z": 877
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.83,
+     "traco_min_mm": 1.0,
      "camadas": {
       "letra": "cromo"
      },
@@ -2208,10 +2208,10 @@
       "caixa_mm": [
        10,
        74.15,
-       28.61,
-       11.45
+       36.96,
+       14.65
       ],
-      "linha_de_base_y": 84.88
+      "linha_de_base_y": 87.98
      }
     }
    ],
@@ -2437,9 +2437,9 @@
      "letra": "itálica com serifa, carro de chofer",
      "estilo": "vau-90",
      "onde": "tampa",
-     "largura_mm": 148.1,
+     "largura_mm": 153.5,
      "centro_mm": {
-      "y": -666,
+      "y": -663,
       "z": 867
      },
      "relevo_mm": 3.0,
@@ -2452,7 +2452,7 @@
       "caixa_mm": [
        10,
        10,
-       148.06,
+       153.5,
        28.01
       ],
       "linha_de_base_y": 36.86
@@ -2466,13 +2466,13 @@
      "letra": "itálica com serifa, carro de chofer",
      "estilo": "vau-90",
      "onde": "tampa",
-     "largura_mm": 71.2,
+     "largura_mm": 73.6,
      "centro_mm": {
-      "y": 704,
+      "y": 703,
       "z": 864
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.23,
+     "traco_min_mm": 1.73,
      "camadas": {
       "letra": "cromo"
      },
@@ -2481,8 +2481,8 @@
       "caixa_mm": [
        10,
        52.01,
-       71.24,
-       19.92
+       73.57,
+       19.91
       ],
       "linha_de_base_y": 70.96
      }
@@ -2495,7 +2495,7 @@
      "letra": "itálica com serifa, carro de chofer",
      "estilo": "vau-90",
      "onde": "tampa",
-     "largura_mm": 23.9,
+     "largura_mm": 24.7,
      "centro_mm": {
       "y": 728,
       "z": 837
@@ -2509,8 +2509,8 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       85.93,
-       23.92,
+       85.92,
+       24.7,
        13.72
       ],
       "linha_de_base_y": 98.78
@@ -4009,18 +4009,18 @@
     {
      "texto": "ESTÂNCIA",
      "lado": "esquerda",
-     "altura_mm": 15,
+     "altura_mm": 17,
      "material": "cromo",
      "letra": "reta e estreita, para versão e motor",
      "estilo": "fia-ap",
      "onde": "tampa",
-     "largura_mm": 112.8,
+     "largura_mm": 127.6,
      "centro_mm": {
-      "y": -644,
+      "y": -636,
       "z": 837
      },
      "relevo_mm": 3.0,
-     "traco_min_mm": 0.94,
+     "traco_min_mm": 1.01,
      "camadas": {
       "letra": "cromo"
      },
@@ -4029,10 +4029,10 @@
       "caixa_mm": [
        10,
        83.66,
-       112.78,
-       19.52
+       127.56,
+       21.92
       ],
-      "linha_de_base_y": 102.71
+      "linha_de_base_y": 105.15
      }
     },
     {
@@ -4057,11 +4057,11 @@
       "grupo": "p3",
       "caixa_mm": [
        10,
-       117.17,
+       119.57,
        80.3,
        15.93
       ],
-      "linha_de_base_y": 132.64
+      "linha_de_base_y": 135.04
      }
     }
    ],

@@ -166,7 +166,7 @@ carro('garrote','Garrote','Estância Turbo','sério',
  'Boi novo, forte e teimoso. É exatamente o tamanho da picape: entre a pequena e a grande.',
  'Garrote,Novilho,Marruá,Zebu,Boiada,Mangueiro,Curral,Aboio,Berrante,Ferrão,Laço,Peão,Invernada,Estância,Rancho,Tropa,Cangalha,Chifre,Mourão,Cerca',
  {'Garrote':'bravo sem ser ameaça','Marruá':'melhor ainda, mas é jipe militar de verdade','Mourão':'firme como nome de poste, e é isso que é'},
- [P('GARROTE','fia-20',58,'centro',1040,RE),P('ESTÂNCIA','fia-ap',15,'esquerda',835),P('TURBO','fia-ap',15,'direita',835,cores={'letra':'vermelho esmalte'})])
+ [P('GARROTE','fia-20',58,'centro',1040,RE),P('ESTÂNCIA','fia-ap',17,'esquerda',835),P('TURBO','fia-ap',15,'direita',835,cores={'letra':'vermelho esmalte'})])
 carro('trocado','Balaio','1.4 Flex','sério',
  'Cesto grande de palha onde cabe tudo. O furgão da padaria, do chaveiro e da ração.',
  'Balaio,Trocado,Alforje,Embornal,Cesto,Jacá,Cangalha,Bruaca,Sacola,Caçuá,Tabuleiro,Engradado,Caixote,Barril,Baú,Bagageiro,Matula,Fardo,Saca,Samburá',
@@ -187,7 +187,7 @@ carro('chaveco','Chaveco','KN 1.6','malícia',
  'É conversa mole de paquera, e era nele que se ia buscar a moça em 1990. Um dono diz sem rir.',
  'Chaveco,Imbuia,Jacarandá,Cabreúva,Xaveco,Galanteio,Serenata,Paquera,Baile,Domingueira,Cantada,Lábia,Fivela,Topete,Brilhantina,Vitrola,Discoteca,Matinê,Footing,Coreto',
  {'Chaveco':'parece nome de fábrica até alguém reparar','Imbuia':'madeira de lei, a escolha séria','Topete':'ótimo, só que é do penteado'},
- [P('CHAVECO','kaa-80',14,'esquerda',835,y=-690),P('1.6 KN','kaa-80',12,'direita',834,y=690)])
+ [P('CHAVECO','kaa-80',14,'esquerda',835,y=-690),P('1.6 KN','kaa-80',14,'direita',834,y=690)])
 carro('taruma','Tarumã','KN 2.0','sério',
  'Árvore de madeira dura e nome de autódromo no Sul. Sedã de 1989 com til no porta-malas.',
  'Tarumã,Jacarandá,Imbuia,Aroeira,Jatobá,Peroba,Canela,Cedro,Cabreúva,Ipê,Sucupira,Angico,Braúna,Cerejeira,Marfim,Pau-Brasil,Cumaru,Itaúba,Guatambu,Mogno',
@@ -203,7 +203,7 @@ carro('turmalina','Diamantina','Senado 2.5','sério',
  'Cidade mineira nascida do garimpo de diamante. Senado é a versão preta, com motorista esperando do lado de fora.',
  'Diamantina,Turmalina,Cristalina,Esmeralda,Ametista,Safira,Vila Rica,Garimpo,Lavra,Bateia,Serro,Jaspe,Rubi,Água-Marinha,Alexandrita,Topázio,Pepita,Filão,Quilate,Lapidação',
  {'Diamantina':'pedra e lugar no mesmo nome, com pompa de 1988','Vila Rica':'nobre, mas já foi cidade, condomínio e pizzaria','Quilate':'bom para versão, fraco para carro'},
- [P('DIAMANTINA','kaa-80',14,'esquerda',900,y=-790),P('Senado','vau-90',17,'direita',902,y=790),P('2.5','kaa-80',10,'direita',878,y=790)],
+ [P('DIAMANTINA','kaa-80',14,'esquerda',900,y=-790),P('Senado','vau-90',17,'direita',902,y=790),P('2.5','kaa-80',13,'direita',877,y=790)],
  nota='Turmalina saiu pelo mesmo motivo do Carbonado.')
 # ---- Vau ----
 carro('balada','Balada','VL 1.0','malícia',
