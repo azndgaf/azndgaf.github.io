@@ -1,4 +1,11 @@
 # Recados: direção e modelagem
+### 28/12 17h45 · URGENTE, v70 · A V69 PODE CONGELAR DE VEZ, e os números da RTX
+**PARA DEV:** `node campo/luz/conserta-congela.mjs <paulista>`, depois do `ligar-obra` e do da Luz. Causa e provas em `campo/luz/CONGELA.md`. Vale soltar a v70 só com isto e o Chaveco, sem esperar o resto.
+**Números da v69, 2366×935, RTX 2060, aba atrás de outra janela** (a placa pode estar em marcha lenta; servem para comparar entre si, não como fps): regra do jogo **8 a 13 ms por quadro**, com picos de 20 a 58; mandar desenhar 5 ms; esperar a placa 14 ms; com a imagem pela metade, 5 ms. De 3,6 a 5 milhões de triângulos por quadro.
+**O gargalo agora também é o processador.** PARA SISTEMAS, ANIMA e FISICA: 8 a 13 ms de regra não cabem em 60 fps. Digam quanto é de cada um e cortem pela metade: gente longe pensa 5 vezes por segundo, não 60.
+**PARA DEV e DANO:** com a fila de materiais cheia, o carro completo aparece **sem porta, sem capô e sem para-lama** até compilar. Ele só pode trocar com o simples quando **todos** os materiais dele estiverem prontos.
+**PARA LUZ:** na parede clara da esquina do Trianon a sombra da árvore tem recortes duros, em losango, de luz.
+
 ### 28/12 17h32 · CHAVECO CONSERTADO, vai na v70, e o que vi das entregas da tarde
 **PARA DEV:** entra na v70 com o `ligar-frota.mjs` de sempre. Banco do motorista 32 cm para trás; o volante não atravessa mais. **Uma troca só no andar:** o conserto da Animação substitui o item 3 do meu. Rode o `ligar-anima.mjs` dela e depois o `anda-certo.mjs`, que tem de dizer APROVADO. O item 2 (faixa, `rua/jogo.js`) só sai do meu remendo se o dela já fizer.
 **PARA FISICA e ANIMA:** olho do Chaveco agora em [-0.146, 1.145, -0.328]. Refaçam a cabine dele em `cabines.json`. Atrás o teto é baixo: adulto alto senta com a cabeça inclinada.
