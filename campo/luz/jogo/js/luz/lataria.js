@@ -1,11 +1,11 @@
 // Reflexo de verdade na lataria: uma sonda acompanha a câmera e fotografa a rua e o céu em volta (sem carro, gente nem chuva), uma face por quadro.
 // A direção do reflexo é corrigida pela distância: o carro a 15 m da sonda espelha o prédio que está na frente DELE. Vale para tinta, cromo e vidro de carro.
-import { THREE } from './base.js';
-import { TX } from './noite.js';
+import { THREE } from './base.js?v=2612281639';
+import { TX } from './noite.js?v=2612281639';
 const FORA = new Set(['carros', 'pedestres', 'chuva', 'halos']);
 export class Lataria {
   constructor({ renderer, scene, U, lado = 256 }){
-    this.r = renderer; this.s = scene; this.U = U; this.cubo = new THREE.WebGLCubeRenderTarget(lado, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); this.cam = new THREE.CubeCamera(.4, 1200, this.cubo); for (const c of this.cam.children) c.layers.mask = 0b1101; this.pm = new THREE.PMREMGenerator(renderer); this.rt = null; this.face = -1; this.centro = new THREE.Vector3(1e9, 0, 0); this.novo = new THREE.Vector3(); this.t = -1e9; this.vistos = new Set(); this.u = { uLtC: { value: new THREE.Vector3() }, uLtK: { value: 0 }, uLtR: { value: 26 } }; this.chave = ''; this.marca = 0; }
+    this.r = renderer; this.s = scene; this.U = U; this.cubo = new THREE.WebGLCubeRenderTarget(lado, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); this.cam = new THREE.CubeCamera(.4, 1200, this.cubo); for (const c of this.cam.children) c.layers.mask = 0b1101; this.pm = new THREE.PMREMGenerator(renderer); this.rt = null; this.face = -1; this.centro = new THREE.Vector3(1e9, 0, 0); this.novo = new THREE.Vector3(); this.t = -1e9; this.vistos = new Set(); this.u = { uLtC: { value: new THREE.Vector3() }, uLtK: { value: 0 }, uLtR: { value: 26 }, uQmN: { value: 0 }, uQmP: { value: [0, 1].map(() => new THREE.Vector4()) }, uQmD: { value: [0, 1].map(() => new THREE.Vector4()) } }; this.chave = ''; this.marca = 0; }
   veste(m){ if (this.vistos.has(m) || !m.isMeshStandardMaterial || m.userData.semRua) return; this.vistos.add(m); const velho = m.onBeforeCompile, ch = m.customProgramCacheKey.bind(m), u = this.u; if (this.rt) m.envMap = this.rt.texture; m.envMapIntensity = m.transparent ? 1.9 : 1.1;      // o vidro tem duas faces que espelham
    
     m.onBeforeCompile = (s, r) => { velho.call(m, s, r); Object.assign(s.uniforms, u); let f = s.fragmentShader; const ck = THREE.ShaderChunk.envmap_physical_pars_fragment.replace('reflectVec = inverseTransformDirection( reflectVec, viewMatrix );', `reflectVec = inverseTransformDirection( reflectVec, viewMatrix ); if(uLtK > .5){ vec3 pw = cameraPosition + (vec4(-vViewPosition, 0.)*viewMatrix).xyz - uLtC; float bq = dot(pw, reflectVec), cq = dot(pw, pw) - uLtR*uLtR; reflectVec = cq < 0. ? normalize(pw + reflectVec*(-bq + sqrt(bq*bq - cq))) : reflectVec; }`);
@@ -29,7 +29,22 @@ export class Lataria {
         #else
         reflectedLight.directSpecular += brilhoLuzes(vLW, inverseTransformDirection(geometryNormal, viewMatrix), normalize(cameraPosition - vLW), max(material.roughness*material.roughness, .05));
         #endif`);
+      // tinta em cima do fogo: amarela, escurece, empola em bolhas e descasca até a chapa (a partir de cima do motor)
+      if (!m.transparent && f.includes('varying vec3 vLW')) f = f.replace('void main() {', `uniform int uQmN; uniform vec4 uQmP[2], uQmD[2]; float qmK = 0., qmH = 0.; float hq(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)))*43758.5453); } float nq(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(hq(i), hq(i + vec2(1., 0.)), f.x), mix(hq(i + vec2(0., 1.)), hq(i + vec2(1.)), f.x), f.y); }
+      float bolha(vec2 p){ vec2 i = floor(p), f = fract(p); float d = 1.; for(int y = -1; y <= 1; y++) for(int x = -1; x <= 1; x++){ vec2 g = vec2(float(x), float(y)); vec2 o = vec2(hq(i + g), hq(i + g + 17.)); d = min(d, length(g + o - f)/(.35 + .5*hq(i + g + 5.))); } return smoothstep(1., .25, d); }
+      void main() {
+        for(int i = 0; i < 2; i++){ if(i >= uQmN) break; vec3 e = vLW - uQmP[i].xyz; vec2 a = vec2(dot(e.xz, uQmD[i].xy), dot(e.xz, vec2(-uQmD[i].y, uQmD[i].x))); vec2 r = a/uQmD[i].zw; if(max(abs(r.x), abs(r.y)) > 1.5 || abs(e.y) > .75) continue; float n = nq(a*5.) *.6 + nq(a*17.)*.28 + nq(a*49.)*.12; float k = uQmP[i].w*1.75 - length(r)*.95 + (n - .5)*.75 - 1.6*smoothstep(.20, .33, -e.y); if(k > qmK){ qmK = clamp(k, 0., 1.); qmH = bolha(a*34.)*smoothstep(.18, .42, k)*(1. - smoothstep(.62, .85, k)) - smoothstep(.70, .74, k)*.5; } }`)
+        .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+        if(qmK > .001){ float cz = smoothstep(.66, .80, qmK); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(.62, .44, .24), smoothstep(0., .22, qmK)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.012, .010, .009), smoothstep(.12, .45, qmK)*.96); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.10, .075, .062)*(.6 + .8*nq(vLW.xz*60.)), cz*.8); roughnessFactor = mix(roughnessFactor, .92, smoothstep(.05, .4, qmK)); metalnessFactor *= 1. - smoothstep(.05, .3, qmK); }`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        if(qmK > .1){ vec3 sX = dFdx(-vViewPosition), sY = dFdy(-vViewPosition); vec2 dH = vec2(dFdx(qmH), dFdy(qmH))*.0035; vec3 R1 = cross(sY, normal), R2 = cross(normal, sX); float dt = dot(sX, R1)*faceDirection; vec3 g = sign(dt)*(dH.x*R1 + dH.y*R2); vec3 nn = abs(dt)*normal - g; if(dot(nn, nn) > 1e-14) normal = normalize(mix(normal, normalize(nn), smoothstep(6., 2., length(vViewPosition)))); }`)
+        .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+        #ifdef USE_CLEARCOAT
+        material.clearcoat *= 1. - smoothstep(.04, .3, qmK);
+        #endif`);
       s.fragmentShader = f; }; m.customProgramCacheKey = () => ch() + 'rua'; m.needsUpdate = true; }
+  // carros com a tinta queimada: os que ardem agora e os que o Dano guardou em luz.fumaca.guardados ({ x, y, z, dx, dz, capo, k })
+  queima(F){ const Q = F.queimados.concat(F.guardados || []), u = this.u; const n = u.uQmN.value = Math.min(2, Q.length); for (let i = 0; i < n; i++){ const q = Q[i], K = q.capo, a = K.x + K.comp * .42; u.uQmP.value[i].set(q.x + q.dx * a, q.y + K.y, q.z + q.dz * a, q.k); u.uQmD.value[i].set(q.dx, q.dz, K.comp * .62, K.larg * .56); } }
   varre(){ this.some = []; this.espelhos = []; this.s.traverse((o) => { const p = o.userData.part; if (o.isReflector || o.type === 'Reflector' || (o.isMesh && o.getRenderTarget)) this.espelhos.push(o); if (FORA.has(p) || o.isPoints || o.userData.vivo){ this.some.push(o); if (p === 'carros') o.traverse((q) => { for (const m of [].concat(q.material || [])) this.veste(m); }); } }); }
   // chamar por quadro, depois da sombra. tudo = as seis faces de uma vez (foto, teleporte)
   passo(cam, t, tudo, ceuU){

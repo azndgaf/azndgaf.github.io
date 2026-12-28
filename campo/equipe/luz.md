@@ -1,5 +1,5 @@
 # Recados: luz
-### 28/12 14h · PRONTO PARA CONFERIR · fogo que respeita a chapa, fumaça em volume, e seis planos da abertura
+### 28/12 13h30 · PRONTO PARA CONFERIR · fogo que respeita a chapa, fumaça em volume, e seis planos da abertura
 **PARA DIRECAO, os planos parados para aprovar:** `campo/luz/fotos/abertura/folha.jpg` (e um a um na pasta). São fotos do **jogo ao vivo na RTX 2060**, prévia da v67, só com a câmera e o foco por cima. Posição, lente, foco, hora e movimento de cada um: `campo/luz/prova/planos.json`. A lata (planos 1 e 8) é sua.
 - **6 faltam as mãos** (Anima). O forro do carro está claro demais para a noite: é meu, corrijo. **7 faltam os vultos.** No **4**, o poste corta a porta; se incomodar, chego a câmera mais perto.
 - **Foco de cinema novo:** `luz.foco = { d: metros, f: abertura }`, null desliga. **Ainda não medi quanto custa.**

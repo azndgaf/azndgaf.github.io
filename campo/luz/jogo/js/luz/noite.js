@@ -2,10 +2,10 @@
 // Cada ponto da imagem só soma as luzes da sua casa da grade (16 fixas e 12 que andam, no máximo), haja 50 ou 900 na rua.
 // Não atravessa parede: cada luz fixa guarda, em 64 direções, a distância até a primeira parede (tirada do mapa de alturas).
 // Não pisca: a luz que anda entra e sai com peso contínuo; a última da lista tem sempre peso zero.
-import { THREE } from './base.js';
+import { THREE } from './base.js?v=2612281639';
 
 export const L = 512, CASA = 8, SF = 16, SV = 12, TX = (SF + SV) / 4, NF = 960, NV = 64, DIRS = 64;       // largura da textura, casa da grade, lugares fixos e vivos por casa, luzes fixas e vivas
-export const uniformesNoite = () => ({ tLuz: { value: null }, uG: { value: new THREE.Vector4(-360, -160, 165, 30) }, uGl: { value: new THREE.Vector4() }, uNoiteOn: { value: 1 } });
+export const uniformesNoite = () => ({ tLuz: { value: null }, uG: { value: new THREE.Vector4(-360, -160, 165, 30) }, uGl: { value: new THREE.Vector4() }, uNoiteOn: { value: 1 }, uFoN: { value: 0 }, uFoP: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, uFoC: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } });
 
 export const GLSL_NOITE = /* glsl */`
 uniform highp sampler2D tLuz; uniform vec4 uG, uGl; uniform float uNoiteOn;      // uG: canto x, canto z, casas em x, casas em z · uGl: onde começam luzes, paredes e lojas (linha)
@@ -20,7 +20,12 @@ vec3 umaLuz(int id, vec3 P, vec3 N, float usaN){
     float dh = length(d.xz), an = (atan(-d.z, -d.x)*.15915494 + 1.)*${DIRS}. - .5; int i0 = int(floor(an)) & ${DIRS - 1}, i1 = (i0 + 1) & ${DIRS - 1}; float f = fract(an);
     float p0 = lz(id*16 + (i0 >> 2), uGl.y)[i0 & 3], p1 = lz(id*16 + (i1 >> 2), uGl.y)[i1 & 3]; ate *= mix(smoothstep(p0 + .9, p0 - .1, dh), smoothstep(p1 + .9, p1 - .1, dh), f); }
   return b.rgb*ate; }
-vec3 luzes(vec3 P, vec3 N, float usaN){
+// fogo (fumaca.js): até seis chamas, de dia e de noite, sem passar pela grade. uFoP: lugar e alcance; uFoC: cor e tamanho
+uniform int uFoN; uniform vec4 uFoP[6], uFoC[6];
+vec3 luzFogo(vec3 P, vec3 N, float usaN){ vec3 s = vec3(0.); for(int i = 0; i < 6; i++){ if(i >= uFoN) break; vec3 d = uFoP[i].xyz - P; float d2 = dot(d, d), j = d2/(uFoP[i].w*uFoP[i].w); if(j >= 1.) continue; float n = max(dot(N, d)*inversesqrt(d2 + 1e-4)*.85 + .15, 0.); s += uFoC[i].rgb*(1. - j)*(1. - j)/(d2 + uFoC[i].w)*mix(1., n, usaN); } return s; }
+vec3 luzesGrade(vec3 P, vec3 N, float usaN);
+vec3 luzes(vec3 P, vec3 N, float usaN){ vec3 s = luzesGrade(P, N, usaN); if(uFoN > 0) s += luzFogo(P, N, usaN); return s; }
+vec3 luzesGrade(vec3 P, vec3 N, float usaN){
   vec2 q = (P.xz - uG.xy)/${CASA}.; if(uNoiteOn < .004 || P.y > 45. || q.x < 0. || q.y < 0. || q.x >= uG.z || q.y >= uG.w) return vec3(0.);
   int base = (int(q.y)*int(uG.z) + int(q.x))*${TX}; vec3 s = vec3(0.);
   for(int k = 0; k < ${SF / 4}; k++){ vec4 v = lz(base + k, 0.); for(int e = 0; e < 4; e++){ if(v[e] < 0.) break; s += umaLuz(int(v[e]), P, N, usaN); } if(v.w < 0.) break; }
