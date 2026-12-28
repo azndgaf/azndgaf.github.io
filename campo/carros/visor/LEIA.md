@@ -30,7 +30,11 @@ const o = kit.liga({ mundo, fis, semente: 7 });      // fis = o Carro que o jogo
 - Exemplo inteiro em 25 linhas: `teste/ligar.html` (`?fisica=nova` usa a ponte).
 
 ## No jogo, da v64 em diante: um comando
-`node campo/carros/visor/jogo/encaixa.mjs paulista/js` troca os trechos certos de `cheio.js`, `cars.js`, `solta.js` e `dirigir.js` e copia `d_chapa.js`. Rode sobre os arquivos originais da versão. Se um trecho mudou, ele para, diz qual e não grava nada.
+`node campo/carros/visor/jogo/encaixa.mjs paulista/js` troca os trechos certos de `cheio.js`, `cars.js`, `solta.js`, `dirigir.js` e `env.js` e copia `d_chapa.js`, `d_abre.js` e `frestas/`. Serve nos arquivos originais e também por cima do encaixe da v65/v66 (só atualiza), antes ou depois do `ligar-frota.mjs`. Pode rodar de novo. Se um trecho mudou, ele para, diz qual e não grava nada.
+- **Carregar sem travar:** descompactar, dividir a malha e montar a armação rodam num Worker (`d_abre.js`). O resto entra em fatias: um vetor, um material ou uma textura por quadro (`vez()`). Se o Worker não abrir, faz como antes e avisa no console.
+- **Frestas:** o vão entre as chapas é uma fita com a largura certa em qualquer distância. **Carro novo ou `.c.pac` refeito:** `node jogo/frestas.mjs ../frota/*.c.pac` antes do encaixe. Sem o arquivo, a conta (1 a 2 s) é feita no Worker.
+- **Painel:** ponteiros e velocidade giram no shader; o desenho só é refeito quando muda aviso, noite ou combustível.
+- **Batida sem engasgo:** uma lataria pronta por modelo, já na placa, só dos modelos perto de quem dirige.
 - **Lataria:** dobra, tinta lascada e risco. O jogo segue dono da pintura, da luz da rua e da física.
 - **Para-brisa:** `c.pecas.vF.trin` guarda até 4 teias. `est` só vira 3 quando a coluna entra mais de 14 cm nele; aí ele sai inteiro.
 - **Vidro lateral e traseiro:** estoura em grão, que fica no chão (5000 no máximo, os mais velhos somem primeiro), e deixa dente na moldura.
@@ -38,7 +42,7 @@ const o = kit.liga({ mundo, fis, semente: 7 });      // fis = o Carro que o jogo
 - **Carro guardado:** `guarda(c)` devolve um texto de cerca de 1 KB; `devolve(c, texto, cars.corte(c.model))` refaz tudo. Os dois saem de `d_chapa.js`. Texto estragado devolve `false` e não mexe no carro.
 
 Só o carro no modelo cheio (o do jogador e o encostado nele) tem teia, dente e peça com a mesma dobra. O trânsito usa a lataria antiga, mas o grão vale para todos.
-Fonte: `jogo/chapa-jogo.js`. Teste dentro do jogo: `jogo/teste-no-jogo.js`. Refazer o pacote: `esbuild jogo/chapa-jogo.js --bundle --format=esm --external:three --outfile=jogo/pronto/d_chapa.js`.
+Fonte: `jogo/chapa-jogo.js`. Teste dentro do jogo: `jogo/teste-no-jogo.js`. Refazer os pacotes: `esbuild jogo/chapa-jogo.js --bundle --format=esm --external:three --charset=utf8 --outfile=jogo/pronto/d_chapa.js` e `esbuild jogo/abre-worker.js --bundle --format=esm --alias:three=./jogo/tres-minimo.js --charset=utf8 --outfile=jogo/pronto/d_abre.js`.
 
 ## Ligar peça por peça
 ```js

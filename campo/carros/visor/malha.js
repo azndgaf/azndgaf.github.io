@@ -27,12 +27,13 @@ function divide(P, N, T, I, L, plana){
     idx = nova; if (!mexeu) break; if (plana) vira(p, idx, 3); }
   return { p, n, t, idx }; }
 
+export const fazCelula = ({ nx, ny, nz, hx, hy, hz, x0, y0, z0 }) => (x, y, z, w, o) => { let a = (x - x0) / hx, b = (y - y0) / hy, c = (z - z0) / hz; const i = Math.max(0, Math.min(nx - 2, Math.floor(a))), j = Math.max(0, Math.min(ny - 2, Math.floor(b))), k = Math.max(0, Math.min(nz - 2, Math.floor(c))); w[o] = a - i; w[o + 1] = b - j; w[o + 2] = c - k; return (k * ny + j) * nx + i; };
 export function prepara(mod, { fator } = {}){ fator ??= mod.triangulos > 60000 ? 1 : mod.triangulos > 20000 ? 1.8 : 2.8;      // modelo de longe divide menos
   if (mod.preparado) return mod.preparado; const F = mod.ficha, S = { F, pecas: new Map() };
   // ---------- armação
   const h = .24, cx = mod.caixa, x0 = Math.min(cx.min.x, -F.larg / 2) - .02, y0 = cx.min.y - .02, z0 = cx.min.z - .03, X = Math.max(cx.max.x, F.larg / 2) + .02 - x0, Y = cx.max.y + .02 - y0, Z = cx.max.z + .03 - z0, nx = Math.max(4, Math.round(X / h)) + 1, ny = Math.max(4, Math.round(Y / h)) + 1, nz = Math.max(6, Math.round(Z / h)) + 1, hx = X / (nx - 1), hy = Y / (ny - 1), hz = Z / (nz - 1), nn = nx * ny * nz, id = (i, j, k) => (k * ny + j) * nx + i;
   const A = S.armacao = { nx, ny, nz, hx, hy, hz, x0, y0, z0, nn, R: new Float32Array(nn * 3), w: new Float32Array(nn), cheio: new Uint8Array(nn) };
-  const celula = (x, y, z, w, o) => { let a = (x - x0) / hx, b = (y - y0) / hy, c = (z - z0) / hz; const i = Math.max(0, Math.min(nx - 2, Math.floor(a))), j = Math.max(0, Math.min(ny - 2, Math.floor(b))), k = Math.max(0, Math.min(nz - 2, Math.floor(c))); w[o] = a - i; w[o + 1] = b - j; w[o + 2] = c - k; return id(i, j, k); }; A.celula = celula; A.canto = [0, 1, nx, nx + 1, nx * ny, nx * ny + 1, nx * ny + nx, nx * ny + nx + 1];
+  const celula = fazCelula(A); A.celula = celula; A.canto = [0, 1, nx, nx + 1, nx * ny, nx * ny + 1, nx * ny + nx, nx * ny + nx + 1];
   // ---------- peças
   for (const [nome, d] of mod.pecas){
     const rigida = /^(roda|calota)_/.test(nome), Pp = [], Np = [], Tp = [], Ip = [], grupos = [], Cp = [], Mp = [], mole = [], den = []; let base = 0;

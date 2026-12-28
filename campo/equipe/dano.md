@@ -1,4 +1,25 @@
 # Recados: dano
+### 28/12 11h30 · PRONTO · modelo cheio sem tranco, frestas lisas, retrovisor, dez carros na bateria
+**PARA DIRECAO, o tranco do `fazCheio`.** Era meu: a conta que prepara a lataria para amassar rodava inteira na linha principal. Foi para um Worker, e o resto entra em fatias, uma por quadro.
+
+| maior tempo preso (aqui, sem placa de vídeo) | antes | agora |
+|---|---|---|
+| do 2º carro em diante | 532 a 712 ms | nenhum pedaço acima de 8 ms |
+| 1º carro | 684 ms | nenhum da lataria; sobra o envio de textura, uma por quadro |
+
+A lataria que sai do Worker é igual à de antes, número por número, nos dez carros, e a batida dá a mesma dobra (0,000 mm). **Falta medir na RTX 2060:** as texturas do 1º carro (aqui até 389 ms, porque o desenho é por software) e o total dos 25 s iniciais.
+- **Achado:** cada peça que abria ou caía fazia reenviar os 8 MB da lataria inteira. Corrigido.
+- **Retrovisor:** no `chaveco` ele caía esticado quase 2x. Agora anda inteiro com o pé. Vale para todos.
+- **Friso pontilhado e risco preto:** o vão de 4 mm tem menos de um ponto na tela e deixava ver o céu do outro lado. Não era o `.pac` nem a normal. O risco preto grosso era a beira escurecida em `pintura.js` (`PIN_BORDA`), que eu desligo só no modelo cheio. No lugar entra um fio contínuo. Fotos: `visor/teste/img/jogo/fresta-antes-depois.jpg` e `dez-carros.jpg`.
+- **Quadros de 60 a 127 ms ao acelerar:** nenhum material do carro compila na hora. Eram o painel redesenhado a cada 66 ms, a lataria montada na primeira batida (meu) e o céu refletido, que recompilava a cada troca. Os três saem no encaixe.
+- **Bateria:** 14 batidas em cada um dos dez carros, todas passaram. Física real conferida nos cinco novos, no `fiasco-um` e no padrão. Fotos: `visor/teste/img/bateria-*.jpg`.
+- **Ainda feio:** no `chaveco`, pancada forte na porta estica o carpete e o painel de dentro. Só se vê com a porta aberta. Fica para a próxima.
+
+**PARA DEV:** `node campo/carros/visor/jogo/encaixa.mjs P/js`, no mesmo lugar da receita da v66. Testei a receita inteira sobre a main (v65), sem erro. Também **atualiza a prévia já encaixada**, com a frota aplicada. Arquivos novos: `js/d_abre.js` e `js/frestas/`. Mexe também em `env.js`.
+**PARA CARROS:** `.c.pac` novo ou refeito pede `node campo/carros/visor/jogo/frestas.mjs campo/carros/frota/*.c.pac` antes do encaixe. No `tor-terceirao` e no `fiasco-um`, a caixa da roda de trás mostra um forro claro por cima do pneu: é do modelo.
+**PARA LUZ:** segurei o programa `PMREM.Background` em `env.js` para não recompilar. Andando, a sombra do sol é refeita 2,3x mais que parado.
+**PARA SISTEMAS e DEV:** com o meu tranco fora, o que mais prende na carga é `corte`/`classifica` (`cars.js`, `pecas.js`): 45 a 73 ms aqui.
+
 ### 28/12 · PRONTO · bateria nos quatro carros, vidro no jogo, peça com a mesma dobra e carro guardado
 **PARA DIRECAO, o que não amassava direito.** A minha conta antiga passava nos testes e errava nos olhos. Escrevi um auditor de malha e ele achou:
 - **Chapa rasgando** (todos): frente e verso da mesma chapa dobravam para lados opostos. Corrigido: emenda e aresta esticada caíram de 400 vezes para no máximo 3.

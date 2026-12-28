@@ -5,46 +5,45 @@
 //   vestePint(material)                                        // pintura do Materiais + vinco, lasca, fundo e metal
 // Eixos do jogo: +X frente, +Z direita, x = 0 no meio do comprimento. Do ateliê: +Z frente, +X esquerda.
 import * as THREE from 'three';
-import { prepara, vira } from '../malha.js';
+import { prepara } from '../malha.js';
 import { Graos } from '../particulas.js';
 import { Dano } from '../dano.js';
 import { GLSL } from '../materiais.js';
-import { fechaFrestas, materialFresta } from './fresta.js';
+import { materialFresta } from './fresta.js';
 export { materialFresta };
 export { ponteirosVivos, poePainel, andaPainel } from './painel.js';
-const lim = (x, a, b) => x < a ? a : x > b ? b : x, TROCA = { capo: 'capo', chF: 'parachoque_f', chT: 'parachoque_t', tampa: 'tampa', vF: 'parabrisa', vT: 'vidro_t', farol: 'farol', lanterna: 'lanterna', paralama: 'paralama', portaF: 'porta_f', portaT: 'porta_t', retro: 'retrovisor', vL: 'vidro_l' };
-const nomeDe = (n) => { if (!n) return 'corpo'; if (TROCA[n]) return TROCA[n]; const m = /^([a-zA-Z]+?)(-?\d+)$/.exec(n); if (!m) return 'corpo_' + n; const lado = +m[2] > 0 ? 'd' : 'e'; return (TROCA[m[1]] || m[1]) + (m[1] === 'vL' ? Math.abs(+m[2]) : '') + '_' + lado; };
-const FINO = { pintura: .095, plastico: .17, vidro: .16, lente: .16, lanterna: .16, forro: .35, preto: .45, placa: .10, fresta: .095 };
+import { afina, termina, desempacota, nomeDe, paraJogo3 } from './abre.js';
+export { afina };
+const lim = (x, a, b) => x < a ? a : x > b ? b : x;
 
-// divide aresta comprida levando junto todos os atributos (o de malha.js só leva posição, normal e UV)
-function parte(A, idx, L, plana){ if (plana) vira(A[0].v, idx); const L2 = L * L, P = A[0].v; for (let volta = 0; volta < 4; volta++){ const meio = new Map(), nova = []; let mexeu = false; const m = (a, b) => { const x = P[a * 3] - P[b * 3], y = P[a * 3 + 1] - P[b * 3 + 1], z = P[a * 3 + 2] - P[b * 3 + 2]; if (x * x + y * y + z * z <= L2) return -1; const k = a < b ? a * 1e7 + b : b * 1e7 + a; let r = meio.get(k); if (r === undefined){ r = P.length / 3; meio.set(k, r); for (const q of A) for (let c = 0; c < q.t; c++) q.v.push((q.v[a * q.t + c] + q.v[b * q.t + c]) / 2); } return r; };
-    for (let i = 0; i < idx.length; i += 3){ const a = idx[i], b = idx[i + 1], c = idx[i + 2], x = m(a, b), y = m(b, c), z = m(c, a), k = (x >= 0 ? 1 : 0) + (y >= 0 ? 2 : 0) + (z >= 0 ? 4 : 0); if (!k){ nova.push(a, b, c); continue; } mexeu = true; if (k === 7) nova.push(a, x, z, x, b, y, z, y, c, x, y, z); else if (k === 1) nova.push(a, x, c, x, b, c); else if (k === 2) nova.push(b, y, a, y, c, a); else if (k === 4) nova.push(c, z, b, z, a, b); else if (k === 3) nova.push(x, b, y, a, x, y, a, y, c); else if (k === 6) nova.push(y, c, z, b, y, z, b, z, a); else nova.push(z, a, x, c, z, x, c, x, b); }
-    idx = nova; if (!mexeu) break; if (plana) vira(A[0].v, idx, 3); } return idx; }
-
-export function afina(D, info, vaos){ D = fechaFrestas(D, vaos && vaos.nv === D.K.length ? vaos : null); const cz = D.cz || 0, a = D.geo.attributes, src = { p: a.position.array, n: a.normal.array, u: a.uv.array, b: a.borda.array }, grupos = new Map();      // peça -> [{ mat, cofre, idx }]
-  for (const p of D.partes){ const por = new Map(); for (let t = 0; t < p.I.length; t += 3){ const k = D.K[p.I[t]]; if (!por.has(k)) por.set(k, []); por.get(k).push(p.I[t], p.I[t + 1], p.I[t + 2]); } for (const [k, I] of por){ if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push({ mat: p.mat, cofre: p.cofre, I }); } }
-  const pecas = new Map(), partes = new Map(), VB = [], VK = []; let base = 0; const caixa = new THREE.Box3(), v3 = new THREE.Vector3();
-  for (const [k, L] of grupos){ const nome = nomeDe(D.pecas[k]), cx = new THREE.Box3(), ps = []; for (const q of L){ const mapa = new Map(), A = [{ t: 3, v: [] }, { t: 3, v: [] }, { t: 2, v: [] }, { t: 1, v: [] }], idx = q.I.map((i) => { let r = mapa.get(i); if (r === undefined){ r = mapa.size; mapa.set(i, r); A[0].v.push(-src.p[i * 3 + 2], src.p[i * 3 + 1], src.p[i * 3] + cz); A[1].v.push(-src.n[i * 3 + 2], src.n[i * 3 + 1], src.n[i * 3]); A[2].v.push(src.u[i * 2], src.u[i * 2 + 1]); A[3].v.push(src.b[i]); } return r; }), I = parte(A, idx, FINO[q.mat] || .8, q.mat === 'pintura' || q.mat === 'plastico'), n = A[0].v.length / 3;
-      for (let i = 1; i < 2; i++) for (let v = 0; v < n; v++){ const o = v * 3, w = A[1].v, l = Math.hypot(w[o], w[o + 1], w[o + 2]); if (l < .05){ w[o] = 0; w[o + 1] = 1; w[o + 2] = 0; continue; } w[o] /= l; w[o + 1] /= l; w[o + 2] /= l; }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(A[0].v), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(A[1].v), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(A[2].v), 2)); g.setIndex(I); for (let v = 0; v < n; v++) cx.expandByPoint(v3.fromArray(A[0].v, v * 3)); ps.push({ mat: q.mat, g });
-      const chave = q.mat + (q.cofre ? '|c' : ''), d = partes.get(chave) || { mat: q.mat, cofre: q.cofre, I: [], n: 0, ini: 0 }; for (const i of I) d.I.push(i + base); d.n += n; partes.set(chave, d); for (const x of A[3].v) VB.push(x); for (let v = 0; v < n; v++) VK.push(k); base += n; }
-    pecas.set(nome, { partes: ps, caixa: cx }); caixa.union(cx); }
-  const r = info.rodas, R = (i) => ({ x: -r[i][2], y: r[i][1], z: r[i][0] + cz, raio: r[i][3], larg: .18 }), F = { comp: info.len, larg: info.larg, alt: info.alt, frente: info.len / 2 + cz, tras: -info.len / 2 + cz, rodas: { f_e: R(0), f_d: R(1), t_e: R(2), t_d: R(3) }, dobra: { capo: info.pivos ? { p: [0, info.pivos.capo[1], info.pivos.capo[0] + cz] } : null }, caixas: { motor: { c: [.1, .55, info.len / 2 + cz - .62], m: [.26, .24, .22] } } };
-  const mod = { pecas, ficha: F, caixa, triangulos: 0 }, S = prepara(mod, { fator: 1e3 }); const P = new Float32Array(base * 3), N = new Float32Array(base * 3), U = new Float32Array(base * 2); let o = 0; for (const q of S.pecas.values()){ q.ini = o; paraJogo3(q.P0, P, o, q.n, cz); paraJogo3(q.N0, N, o, q.n, 0); U.set(q.uv, o * 2); o += q.n; }
-  const geo = new THREE.BufferGeometry(), at = (A, t) => new THREE.BufferAttribute(A, t); geo.setAttribute('position', at(P, 3)); geo.setAttribute('normal', at(N, 3)); geo.setAttribute('uv', at(U, 2)); geo.setAttribute('borda', at(new Float32Array(VB), 1)); geo.setAttribute('dTinta', at(new Float32Array(base), 1)); geo.setAttribute('aCls', at(new Float32Array(base).fill(2), 1)); geo.setAttribute('color', at(new Float32Array(3), 3)); geo.setAttribute('aRoda', at(new Float32Array(base * 4), 4));
-  const rep = new Float32Array(base * 4), dan = new Float32Array(base * 4); for (let i = 0; i < base; i++){ rep[i * 4] = P[i * 3]; rep[i * 4 + 1] = P[i * 3 + 1]; rep[i * 4 + 2] = P[i * 3 + 2]; } geo.setAttribute('aRep', at(rep, 4)); geo.setAttribute('aDan', at(dan, 4)); geo.setAttribute('aRis', at(new Float32Array(base * 3), 3));
-  return { ...D, geo, K: new Uint8Array(VK), partes: [...partes.values()].map((p) => ({ ...p, I: new Uint32Array(p.I) })), mod, triangulos: [...partes.values()].reduce((s, p) => s + p.I.length / 3, 0) }; }
-// ateliê [x, y, z] -> jogo [z - cz, y, -x]
-function paraJogo3(A, B, o, n, cz){ for (let i = 0; i < n; i++){ const s = i * 3, d = (o + i) * 3; B[d] = A[s + 2] - cz; B[d + 1] = A[s + 1]; B[d + 2] = -A[s]; } }
+// ---------- abrir um modelo sem prender o jogo
+let W = null, nW = 0, tW = 0; const espera = new Map();
+function trabalhador(){ if (W === null) try { W = new Worker(new URL('./d_abre.js' + new URL(import.meta.url).search, import.meta.url), { type: 'module' }); W.onmessage = ({ data: d }) => { const e = espera.get(d.n); espera.delete(d.n); if (e) d.erro ? e[1](new Error(d.erro)) : e[0](d.pac); }; W.onerror = (e) => { W = false; for (const x of espera.values()) x[1](new Error('Worker: ' + (e.message || 'não abriu'))); espera.clear(); }; } catch (e){ W = false; } return W; }
+/** O que afina(await leCheio(url), info, vaos) devolvia, feito fora da linha principal. O arquivo é baixado aqui, porque a prévia desvia o fetch da página. */
+export async function abreCarro(info, url, urlVaos, leCheio){ const [b, vaos] = await Promise.all([fetch(url).then((r) => { if (!r.ok) throw new Error(r.status + ' ' + url); return r.arrayBuffer(); }), fetch(urlVaos).then((r) => r.ok ? r.json() : null).catch(() => null)]);
+  if (trabalhador()) try { clearTimeout(tW); const n = ++nW, { rodas, pivos, len, larg, alt } = info, pac = await new Promise((ok, no) => { espera.set(n, [ok, no]); W.postMessage({ n, b, info: { rodas, pivos, len, larg, alt }, vaos }, [b]); setTimeout(() => { if (espera.delete(n)) no(new Error('Worker: demorou')); }, 60000); }); tW = setTimeout(() => { if (W && !espera.size){ W.terminate(); W = null; } }, 20000); return desempacota(pac); } catch (e){ console.warn('Modelo cheio sem Worker:', info.id, e.message); }
+  return termina(afina(await leCheio(url), info, vaos)); }
+let t0 = 0;
+/** await vez(): se a fatia já gastou ms, espera o próximo quadro. É o que mantém cada pedaço do carregamento pequeno. */
+export const vez = (ms = 3) => performance.now() - t0 < ms ? null : new Promise((ok) => { let f = 0; const v = () => { if (f) return; f = 1; t0 = performance.now(); ok(); }; requestAnimationFrame(() => setTimeout(v, 0)); setTimeout(v, 80); });
 
 // o mesmo Dano do visor, sem as partes que no jogo são de outro dono (mecânica, peça que solta, vidro e luz)
 class Chapa extends Dano { _prende(g){ this._base2(g); } _vidro(){} _luz(){} _carga(){} _depois(){} murcha(){}
   // cada pancada vê o carro com as peças que ele tinha naquela hora; assim refazer a lista dá a mesma dobra
   _anda(g, f){ const n = g.num ?? (g.num = this.num || 0); for (const [k, em] of this.saidas || []) this.pecas[k].est = n >= em ? 'fora' : 'presa'; super._anda(g, f); } }
-export function lataria(D, info){ const cz = D.cz || 0, S = prepara(D.mod), g = new THREE.BufferGeometry(), A = {}; for (const [k, t] of [['position', 3], ['normal', 3], ['aRep', 4], ['aDan', 4], ['aRis', 3], ['dTinta', 1]]){ A[k] = new THREE.BufferAttribute(new Float32Array(D.geo.attributes[k].array), t).setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, A[k]); } for (const k of ['uv', 'borda']) g.setAttribute(k, D.geo.attributes[k]); g.setIndex(D.geo.index);
+/** clone() do THREE passa o userData por JSON (com as texturas dentro): 8 a 28 ms por carro. Aqui ele só é repassado. */
+export const clona = (m) => { const u = m.userData; m.userData = {}; const c = m.clone(); m.userData = u; c.userData = { ...u }; return c; };
+/** Textura para a placa sem decodificar a imagem na linha principal: o arquivo vira ImageBitmap por fora, entra só no envio, e a imagem original volta. */
+export async function enviaTextura(renderer, t){ const i = t.image; let b = null; if (typeof HTMLImageElement !== 'undefined' && i instanceof HTMLImageElement && !t.premultiplyAlpha) try { b = await createImageBitmap(await (await fetch(i.currentSrc || i.src)).blob(), { imageOrientation: t.flipY ? 'flipY' : 'from-image', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); if (b.width !== i.width || b.height !== i.height) b = null; } catch (e){ b = null; }
+  await vez(1); if (!b){ renderer.initTexture(t); return; } const f = t.flipY, s = t.source; s.data = b; t.flipY = false; try { renderer.initTexture(t); } finally { s.data = i; t.flipY = f; b.close(); } }
+
+/** A lataria própria de um carro. lataria() faz de uma vez; latariaAosPoucos() faz a mesma coisa em fatias. */
+export function lataria(D, info){ const it = fazLataria(D, info); let r; do r = it.next(); while (!r.done); return r.value; }
+export async function latariaAosPoucos(D, info){ const it = fazLataria(D, info); for (;;){ await vez(); const r = it.next(); if (r.done) return r.value; } }
+function* fazLataria(D, info){ const cz = D.cz || 0, S = prepara(D.mod), g = new THREE.BufferGeometry(), A = {}; for (const [k, t] of [['position', 3], ['normal', 3], ['aRep', 4], ['aDan', 4], ['aRis', 3], ['dTinta', 1]]){ A[k] = new THREE.BufferAttribute(new Float32Array(D.geo.attributes[k].array), t).setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, A[k]); yield; } for (const k of ['uv', 'borda']) g.setAttribute(k, D.geo.attributes[k]); g.setIndex(D.geo.index);
   const k = {}, p = {}, sobe = (nome, n, t) => A[nome].addUpdateRange(n[0] * t, n[1] * t);
   for (const [nome, o] of S.pecas){ const f = [o.ini, o.n], K = k[nome] = { o, leve: true, mats: [], P: new Float32Array(o.P0), N: new Float32Array(o.N0), rep: new Float32Array(o.n * 4), dan: new Float32Array(o.n * 4), ris: new Float32Array(o.n * 3), ext: new Float32Array(o.n * 3), G: new Float32Array(o.ng * 3) }; for (let i = 0; i < o.n; i++) K.dan[i * 4 + 3] = o.borda[i]; p[nome] = { userData: {} };
-    const passa = { position: () => paraJogo3(K.P, A.position.array, o.ini, o.n, cz), normal: () => paraJogo3(K.N, A.normal.array, o.ini, o.n, 0), aRep: () => { const R = A.aRep.array; for (let i = 0; i < o.n; i++) R[(o.ini + i) * 4 + 3] = K.rep[i * 4 + 3]; }, aDan: () => A.aDan.array.set(K.dan, o.ini * 4), aRis: () => paraJogo3(K.ris, A.aRis.array, o.ini, o.n, 0) }; passa.aDan(); const at = {}; for (const e in passa) at[e] = { set needsUpdate(x){ passa[e](); sobe(e, f, A[e].itemSize); A[e].needsUpdate = true; } }; K.geo = { attributes: at, dispose(){} }; }
+    const passa = { position: () => paraJogo3(K.P, A.position.array, o.ini, o.n, cz), normal: () => paraJogo3(K.N, A.normal.array, o.ini, o.n, 0), aRep: () => { const R = A.aRep.array; for (let i = 0; i < o.n; i++) R[(o.ini + i) * 4 + 3] = K.rep[i * 4 + 3]; }, aDan: () => A.aDan.array.set(K.dan, o.ini * 4), aRis: () => paraJogo3(K.ris, A.aRis.array, o.ini, o.n, 0) }; passa.aDan(); const at = {}; for (const e in passa) at[e] = { set needsUpdate(x){ passa[e](); sobe(e, f, A[e].itemSize); A[e].needsUpdate = true; } }; K.geo = { attributes: at, dispose(){} }; yield; }
   const carro = { mod: D.mod, F: D.mod.ficha, p, junta: { k, vidros: {} }, rodas: [], lamp: [], quebradas: {} }, ch = new Chapa(carro, { semente: 1 + (info.iDano || 0), pelicula: false });
   const de = (g) => ({ p: [-g.z, g.y, g.x + cz], d: [-g.dz, g.dy, g.dx] });
   ch.saidas = [];
