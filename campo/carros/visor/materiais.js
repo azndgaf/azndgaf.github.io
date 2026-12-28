@@ -94,7 +94,7 @@ const VERT = /* glsl */`
   #endif`;
 const FRAG_COMUM = /* glsl */`
   #ifdef DANO
-    varying vec4 vDan; varying vec3 vRis; varying float vEst; float dSemV = 0., dFundo = 0., dNu = 0., dVinco = 0.;
+    varying vec4 vDan; varying vec3 vRis; varying float vEst; uniform vec4 uFuro[12]; uniform int uNF; float dFuro = 0., dSemV = 0., dFundo = 0., dNu = 0., dVinco = 0.;
   #endif
   uniform mat3 normalMatrix; varying vec3 vRep; varying vec3 vNl;` + RUIDO + COMUM;
 const AVESSO = `if (!gl_FrontFacing){\n#ifdef USE_CLEARCOAT\n material.clearcoat = 0.;\n#endif\n material.diffuseColor *= .38; material.roughness = .7; material.specularColor *= .6; }\n`;
@@ -108,7 +108,7 @@ export const VESTE_PADRAO = { tecido: { t: 'tecido/malha_preta' }, tecido2: { t:
 const TRI_COMUM = `
   uniform sampler2D tC, tN, tO; uniform vec2 uM; vec3 tW; vec2 tA, tB, tD; vec3 trS(sampler2D t){ return texture2D(t, tA).rgb*tW.x + texture2D(t, tB).rgb*tW.y + texture2D(t, tD).rgb*tW.z; } vec2 trI(vec2 c){ vec3 n = texture2D(tN, c).rgb*2. - 1.; return n.xy/max(n.z, .25); }`;
 export function criaMateriais(op = {}){ const VESTE = { ...VESTE_PADRAO, ...op.veste };
-  const U = { uCor: { value: new THREE.Color(op.cor || '#ab1a18') }, uFloco: { value: op.floco ?? 0 }, uMolhado: { value: 0 } }, cache = new Map(), tex = new Map(), todos = [];
+  const U = { uCor: { value: new THREE.Color(op.cor || '#ab1a18') }, uFloco: { value: op.floco ?? 0 }, uMolhado: { value: 0 }, uFuro: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uNF: { value: 0 }, uBala: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uNB: { value: 0 } }, cache = new Map(), tex = new Map(), todos = [];
   function faz(nome, { peca = '', dano = false, proprio = false, pneu = null } = {}){
     const t = TABELA[nome] || (console.warn('material sem ficha:', nome), { cor: [.5, 0, .5], r: .5, m: 0 }), plast = t.base === 'plastico' || /parachoque|retrovisor|calota|grade/.test(peca);
     const chave = nome + (dano ? '|d' : '') + (t.tinta && plast ? '|p' : ''); if (!proprio && cache.has(chave)) return cache.get(chave);
@@ -143,7 +143,7 @@ export function criaMateriais(op = {}){ const VESTE = { ...VESTE_PADRAO, ...op.v
       if (!t.vidro) f = f.replace('#include <lights_physical_fragment>', '\n#include <lights_physical_fragment>\n' + (t.tinta ? AVESSO : '') + FRAG_TINTA_APLICA);
       else f = f.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n float luzV = dot(reflectedLight.indirectDiffuse + reflectedLight.directDiffuse, vec3(.33))*6.;' + FRAG_VIDRO);
       s.fragmentShader = f; };
-    m.customProgramCacheKey = () => ['carro5', t.tinta ? 't' : t.vidro ? 'v' : 'c', JSON.stringify(m.defines)].join('|');
+    m.customProgramCacheKey = () => ['carro6', t.tinta ? 't' : t.vidro ? 'v' : 'c', JSON.stringify(m.defines)].join('|');
     poeTex(nome, m); if (!proprio) cache.set(chave, m); todos.push(m); return m;
   }
   // texturas do ateliê (campo/carros/texturas, do artista de materiais): lê indice.json e veste pelo nome. Sem a pasta, fica a cor lisa.

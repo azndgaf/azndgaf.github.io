@@ -1,4 +1,16 @@
 # Recados: dano
+### 28/12 13h00 · PRONTO · doze carros na bateria, tiro, pneu no aro, vapor, fumaça e fogo · FAZENDO: item 3d
+**PARA DIRECAO:**
+- **Bateria:** 14 batidas nos doze modelos novos, todas passam. Dois ajustes: o radiador do `cidadao` furava a 15 km/h, e o `48x`, largo e baixo, não capotava na cena de teste. O `renegociado` e o `travessa` chegaram depois e ainda não passaram pela bateria.
+- **Forro claro no pneu:** é a peça `teto_int`, material `forro`, painel lateral de `interior.py` linha 77. Nos modelos refeitos ele já não passa da beira da caixa de roda; no jogo não aparece mais.
+- **Carpete do `chaveco`:** o modelo novo resolveu. O pior esticado na porta caiu de 47,6 para 17,8 cm, e já não é o carpete.
+- **Tiro, pneu e fumaça:** fotos em `visor/teste/img/jogo/v67-*.jpg` e `visor/teste/img/perto/tiro-porta-e-laminado.jpg`. No visor, aba Dano: "Atirar", "Furar um pneu" e "Pôr fogo no motor".
+- **Não medi na RTX 2060.** A fumaça é um desenho só, com até 380 cartões.
+**PARA DEV:** mesmo `encaixa.mjs`, mesmo lugar. Agora troca também `solta.js` e `mecanica.js` e cria `js/fumo/`. Receita da v67 testada sobre a main, sem o `ligar-vozes`.
+**PARA SISTEMAS:** `dirigir.tiro(c, origem, direcao, forca)` está pronto; ninguém chama ainda. Em `cidade.js`, `aplica` ignora acerto em carro. Detalhes no `visor/LEIA.md`.
+**PARA LUZ:** as texturas de fumaça e fogo já existem, com luz de três lados gravada (`visor/fumo/`). Use, troque ou assuma: o desenho está em `visor/fumo.js`. Eu fico com o que pega fogo e quando.
+**PARA SOM:** o aro raspando já entra em `somB.raspa`. O tiro avisa por `pecas.ruidos` (`lata` e `vidro`).
+
 ### 28/12 · URGENTE PARA A V67 · `guardaUma` consertado
 **PARA DIRECAO, FISICA e MATERIAIS:** meu `encaixa.mjs` mudou o trecho que o `ligar-fisica.mjs` procurava, e sobrava uma chamada sem dono: o modelo cheio não abria. Agora o encaixe avisa a Física que essa parte já está feita e tira a chamada órfã de quem já foi montado. **Mesmos comandos, mesma ordem.** Se a pasta já está montada, basta rodar o `encaixa.mjs` de novo.
 Testado sobre a v66 da main (encaixe, frota, lataria, física, encaixe de novo) e aberto no jogo: 12 de 12 modelos cheios, sem erro no console. Não rodei `ligar-ciclo`, `ligar-anima`, `ligar-vozes` nem `ligar-interface` neste teste.

@@ -22,18 +22,20 @@ export function fichaCompleta(mat, peca, bib){
 
 const VC = `
   attribute vec4 aMat; attribute vec4 aFic; attribute float aPeca; uniform mat4 uPecas[${MAX_P}]; uniform float uEstP[${MAX_P}]; uniform vec3 uLuz[${N_LUZ}]; uniform vec4 uRodaC[4]; uniform vec2 uRodaG[4]; uniform vec4 uTrin[4];
-  flat varying vec4 vMat; flat varying vec4 vFic; flat varying float vEstP; flat varying vec3 vLuz; varying vec2 vUvP; varying vec3 vCor;`;
+  flat varying vec4 vMat; flat varying vec4 vFic; flat varying float vEstP; flat varying vec3 vLuz; varying vec2 vUvP; varying vec3 vCor; varying vec4 vPn;`;
 const VPECA = `
   int iP = int(aPeca + .5);`;
 const VPOS = `
-  { int mr = int(aFic.w + .5), ro = mr/8 - 1; if (ro >= 0 && uRodaG[ro].y > .001){ vec4 R = uRodaC[ro]; vec2 q = transformed.yz - R.yz; float cg = cos(uRodaG[ro].x), sg = sin(uRodaG[ro].x), mu = uRodaG[ro].y; q = vec2(cg*q.x - sg*q.y, sg*q.x + cg*q.y); float ch = -R.w*(1. - .17*mu), alt = smoothstep(0., -R.w, q.x)*mu, d = max(0., ch - q.x); q.x = max(q.x, ch); transformed.x += sign(transformed.x - R.x)*(alt*.018 + d*.5)*smoothstep(R.w*.55, R.w*.75, length(q)); q.y *= 1. + d*.6; transformed.yz = R.yz + vec2(cg*q.x + sg*q.y, -sg*q.x + cg*q.y); } }
+  vPn = vec4(0.);
+  { int mr = int(aFic.w + .5), ro = mr/8 - 1; if (ro >= 0 && uRodaG[ro].y > .001){ vec4 R = uRodaC[ro]; vec2 q = transformed.yz - R.yz; float cg = cos(uRodaG[ro].x), sg = sin(uRodaG[ro].x), mu = min(uRodaG[ro].y, 1.), pe = max(uRodaG[ro].y - 1., 0.); vPn = vec4(q/R.w, transformed.x - R.x, pe); q = vec2(cg*q.x - sg*q.y, sg*q.x + cg*q.y); float ch = -R.w*(1. - .17*mu - .10*pe), alt = smoothstep(0., -R.w, q.x)*mu, d = max(0., ch - q.x); q.x = max(q.x, ch); transformed.x += sign(transformed.x - R.x)*(alt*.018 + d*.5)*smoothstep(R.w*.55, R.w*.75, length(q)); q.y *= 1. + d*.6; transformed.yz = R.yz + vec2(cg*q.x + sg*q.y, -sg*q.x + cg*q.y); } }
   if (uEstP[iP] > .5 && aMat.w > 1.5 && aMat.w < 2.5 && aFic.w > .5 && aFic.w < 1.5){ float a = 0.; for (int i = 0; i < 4; i++) if (uTrin[i].w > 0.){ float r = length(aRep.xyz - uTrin[i].xyz)/(uTrin[i].w*.55); a = max(a, .055*uTrin[i].w*exp(-r*r)); } transformed += vec3(0., -.75, -.66)*a*smoothstep(0., .14, aDan.w); }      // o laminado cede para dentro onde bateu e não solta
   transformed = (uPecas[iP]*vec4(transformed, 1.)).xyz; vEstP = uEstP[iP]; vMat = aMat; vFic = aFic; vUvP = uv; vCor = color; int cL = int(aFic.z + .5); vLuz = uLuz[cL]*(vEstP > 1.5 && cL < 14 ? 0. : 1.);`;
 const FC = `
-  flat varying vec4 vMat; flat varying vec4 vFic; flat varying float vEstP; flat varying vec3 vLuz; varying vec2 vUvP; varying vec3 vCor; uniform vec3 uCor; uniform float uFloco;
+  flat varying vec4 vMat; flat varying vec4 vFic; flat varying float vEstP; flat varying vec3 vLuz; varying vec2 vUvP; varying vec3 vCor; varying vec4 vPn; uniform vec3 uCor; uniform float uFloco;
   uniform sampler2DArray tPA, tPB, tVA, tVB; float fEnv = 1.; vec4 xA = vec4(1.), xB = vec4(.5, .5, 1., 1.); vec3 xN = vec3(0.); bool fPin = false, fBor = false, fChapa = false; float fDur = 1.;`;
 // uma leitura por superfície, no eixo que ela mais encara, com sorteio na divisa (em vez de três leituras em tudo)
 const FTEX = `
+  if (vPn.w > .01 && length(vPn.xy) > .735){ float an = atan(vPn.y, vPn.x)*2.86, h = hC(vec3(floor(an), floor(vPn.z*22. + .5), 4.)); if (h*.9 + .1*nC(vec3(an*3., vPn.z*60., 1.)) < vPn.w*1.05) discard; }      // borracha que já se soltou em tiras
   { int cam = int(vFic.x + (vFic.x < 0. ? -.5 : .5)), mk = int(vFic.w + .5); fBor = (mk & 2) != 0; fChapa = (mk & 1) != 0; fDur = (mk & 4) != 0 ? .15 : 1.; float cl = floor(vMat.w + .5); fPin = cl == 1. || cl == 8.; fEnv = vMat.z;
     if (cam >= 100){ vec3 c = vec3(vUvP, float(cam - 100)); xA = texture(tVA, c); xB = texture(tVB, c); vec3 e1 = dFdx(-vViewPosition), e2 = dFdy(-vViewPosition); vec2 u1 = dFdx(vUvP), u2 = dFdy(vUvP); float dt = u1.x*u2.y - u2.x*u1.y; if (abs(dt) > 1e-12){ vec3 T = normalize((e1*u2.y - e2*u1.y)*sign(dt)), B = normalize((e2*u1.x - e1*u2.x)*sign(dt)); vec2 n = xB.xy*2. - 1.; xN = T*n.x + B*n.y; } }
     else if (cam >= 0){ vec3 a = abs(normalize(vNl)), gx = dFdx(vRep)*vFic.y, gy = dFdy(vRep)*vFic.y, p = vRep*vFic.y; float s = (fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5)*.16; vec2 n; vec3 o;
@@ -44,13 +46,13 @@ const FTEX = `
 const G = GLSL, troca = (s, L) => { for (const [a, b] of L){ if (!s.includes(a)) throw new Error('completo.js: trecho do shader não achado: ' + a.slice(0, 60)); s = s.replaceAll(a, b); } return s; };
 // os mesmos trechos de materiais.js, com o que era define virando decisão por vértice
 const T_NORMAL = troca(G.NORMAL, [['DUREZA', 'fDur']]);
-const T_TINTA = troca(G.TINTA, [['  #ifndef BORRACHA\n', '  if (!fBor)\n'], ['  #else\n    dFundo =', '  else dFundo ='], ['fosca\n  #endif\n', 'fosca\n']]);
+const T_TINTA = troca(G.TINTA, [['DUREZA', 'fDur'], ['  #ifndef BORRACHA\n', '  if (!fBor)\n'], ['  #else\n    dFundo =', '  else dFundo ='], ['fosca\n  #endif\n', 'fosca\n']]);
 const T_APLICA = troca(G.APLICA, [['#ifdef CHAPA', 'if (fChapa){'], ['#else', '} else {'], ['.8, dNu);\n    #endif', '.8, dNu); }']]);
 const T_VIDRO = troca(G.VIDRO, [['uEst.x', 'vEstP'], ['uMinA', 'vMat.z']]), T_VIDRO_N = troca(G.VIDRO_N, [['uEst.x', 'vEstP'], ['uEst.y', 'vFic.w']]), T_VIDRO_COMUM = troca(G.VIDRO_COMUM, [['uniform vec4 uEst; uniform float uMinA;', '']]);
 
 export function materiaisCompletos({ U0, bib }){
   const vazia = (() => { const t = new THREE.DataArrayTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, 1); t.needsUpdate = true; return t; })();
-  const U = { uCor: U0.uCor, uFloco: U0.uFloco, uPecas: { value: Array.from({ length: MAX_P }, () => new THREE.Matrix4()) }, uEstP: { value: new Float32Array(MAX_P) }, uLuz: { value: Array.from({ length: N_LUZ }, () => new THREE.Color(0, 0, 0)) }, uRodaC: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uRodaG: { value: [0, 1, 2, 3].map(() => new THREE.Vector2()) }, uTrin: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, tPA: { value: bib?.pA || vazia }, tPB: { value: bib?.pB || vazia }, tVA: { value: bib?.vA || vazia }, tVB: { value: bib?.vB || vazia } };
+  const U = { uCor: U0.uCor, uFloco: U0.uFloco, uPecas: { value: Array.from({ length: MAX_P }, () => new THREE.Matrix4()) }, uEstP: { value: new Float32Array(MAX_P) }, uLuz: { value: Array.from({ length: N_LUZ }, () => new THREE.Color(0, 0, 0)) }, uRodaC: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uRodaG: { value: [0, 1, 2, 3].map(() => new THREE.Vector2()) }, uTrin: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uFuro: U0.uFuro, uNF: U0.uNF, uBala: U0.uBala, uNB: U0.uNB, tPA: { value: bib?.pA || vazia }, tPB: { value: bib?.pB || vazia }, tVA: { value: bib?.vA || vazia }, tVB: { value: bib?.vB || vazia } };
   const vert = (s) => s.replace('#include <common>', '#include <common>' + G.VERT_COMUM + VC).replace('#include <beginnormal_vertex>', VPECA + '\n#include <beginnormal_vertex>\n objectNormal = mat3(uPecas[iP])*objectNormal;').replace('#include <begin_vertex>', '#include <begin_vertex>' + G.VERT + VPOS);
   const opaco = new THREE.MeshPhysicalMaterial({ clearcoat: 1, clearcoatRoughness: .025, side: THREE.DoubleSide, roughness: 1, metalness: 1, vertexColors: true }), vidro = new THREE.MeshPhysicalMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: 1, metalness: 1, ior: 1.52, vertexColors: true });
   opaco.name = 'carro_completo'; vidro.name = 'carro_vidros'; for (const m of [opaco, vidro]) m.defines = { ...m.defines, DANO: 1 };

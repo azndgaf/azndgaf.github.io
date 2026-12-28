@@ -21,8 +21,8 @@ export function criaMecanica({ xF = 1.22, xR = -1.24, len = 3.9, larg = 1.67, al
   if (semRadiador) delete P.radiador;      // motor a ar: nada na ponta para furar
   const W = [[xF, -1], [xF, 1], [xR, -1], [xR, 1]].map(([x, s]) => ({ x, y: R, z: s * (hw - .125), s }));
   const ESC = { radiador: .16, motor: .55, oleo: .30, cambio: .5, bateria: .75, direcao: .30, tanque: .5 }, FOLGA = { radiador: .015, motor: .02, oleo: .03, cambio: .04, bateria: .02, direcao: .04, tanque: .05 };
-  const est = { motor: 1, radiador: 1, oleo: 1, bateria: 1, tanque: 1, cambio: 1, temp: 88, agua: 1, nivelOleo: 1, combustivel: 1, freio: [1, 1, 1, 1], pneu: [1, 1, 1, 1], susp: [1, 1, 1, 1], roda: [1, 1, 1, 1], toe: [0, 0, 0, 0], cambagem: [0, 0, 0, 0], direcao: 0, folga: 0, farol: [1, 1], morto: false };
-  const efeito = { torque: 1, falha: 0, puxa: 0, freio: [1, 1, 1, 1], aderencia: [1, 1, 1, 1], arrasto: [0, 0, 0, 0], altura: [0, 0, 0, 0], esterco: 1, tremor: 0, marchas: 6, farol: { e: true, d: true }, eletrica: 1, fumaca: { tipo: 'nenhuma', q: 0 }, vaza: { agua: 0, oleo: 0, gasolina: 0 }, apagado: false, estouro: false, fogo: false };
+  const est = { motor: 1, radiador: 1, oleo: 1, bateria: 1, tanque: 1, cambio: 1, temp: 88, agua: 1, nivelOleo: 1, combustivel: 1, freio: [1, 1, 1, 1], pneu: [1, 1, 1, 1], susp: [1, 1, 1, 1], roda: [1, 1, 1, 1], banda: [1, 1, 1, 1], toe: [0, 0, 0, 0], cambagem: [0, 0, 0, 0], direcao: 0, folga: 0, farol: [1, 1], morto: false };
+  const efeito = { torque: 1, falha: 0, puxa: 0, freio: [1, 1, 1, 1], aderencia: [1, 1, 1, 1], arrasto: [0, 0, 0, 0], altura: [0, 0, 0, 0], aro: [0, 0, 0, 0], esterco: 1, tremor: 0, marchas: 6, farol: { e: true, d: true }, eletrica: 1, fumaca: { tipo: 'nenhuma', q: 0 }, vaza: { agua: 0, oleo: 0, gasolina: 0 }, apagado: false, estouro: false, fogo: false };
   let parado = 0, quente = 0, t = 0, rs = semente * 9301 + 49297, tFalha = 0, fogoT = 0; const rnd = () => (rs = (rs * 9301 + 49297) % 233280) / 233280;
 
   // quanto o esmagamento entrou numa caixa: a chapa anda "fundo"; o que está no meio do caminho vira um calço de 45% da espessura
@@ -65,6 +65,8 @@ export function criaMecanica({ xF = 1.22, xR = -1.24, len = 3.9, larg = 1.67, al
     if (est.motor <= 0 && !est.morto){ est.motor = 0; est.morto = true; efeito.apagado = true; }
     // pneu furado murcha; rodando murcho, esquenta e esfarela
     for (let i = 0; i < 4; i++) if (furo[i]) est.pneu[i] = Math.max(0, est.pneu[i] - dt * furo[i]);
+    // rodando murcho a borracha esfarela: em uns 250 m a banda se solta em tiras e sobra o aro no asfalto
+    for (let i = 0; i < 4; i++) if (est.roda[i] && est.pneu[i] < .15 && est.banda[i] > 0 && v > 1.2) est.banda[i] = Math.max(0, est.banda[i] - dt * v / 330 * (1 + v / 28));
     // fogo: só com gasolina vazando e motor em brasa, e mesmo assim demora
     if (!efeito.fogo && est.motor < .12 && (vazG > .002 || est.temp > 135)){ fogoT += dt; if (fogoT > 14 + 30 * ((semente * .618) % 1)) efeito.fogo = true; } if (efeito.fogo) est.motor = Math.max(0, est.motor - dt * .02);
     calcula(dt, q); efeito.vaza.agua = buraco > .02 && est.agua > .02 ? .2 + .8 * buraco : 0; efeito.vaza.oleo = est.nivelOleo > .02 ? vazO * 50 : 0; efeito.vaza.gasolina = est.combustivel > 0 ? vazG * 70 : 0; }
@@ -74,8 +76,8 @@ export function criaMecanica({ xF = 1.22, xR = -1.24, len = 3.9, larg = 1.67, al
     // falha: o motor engasga em soluços curtos, não numa perda lisa de força
     let corte = 1; if (dt && e.falha > .03 && !e.apagado){ tFalha -= dt; if (tFalha <= 0){ falhando = !falhando && rnd() < e.falha * .9; tFalha = falhando ? .05 + rnd() * .22 * (.4 + e.falha) : .12 + rnd() * 1.3 * (1.15 - e.falha); if (!falhando && s < .2 && rnd() < .35) e.estouro = true; } if (falhando) corte = .12; } else falhando = false;
     e.torque = e.apagado || est.morto ? 0 : lim((.28 + .72 * sm(0, .72, m)) * (1 - .35 * quenteK) * (.75 + .25 * est.cambio), 0, 1) * corte; e.marchas = est.cambio > .6 ? 6 : est.cambio > .3 ? 3 : est.cambio > .05 ? 2 : 0; if (!e.marchas) e.torque = 0;
-    let puxa = est.direcao; for (let i = 0; i < 4; i++){ const murcho = 1 - est.pneu[i], fora = est.roda[i] === 0; if (i < 2) puxa += est.toe[i] * .28 + murcho * (i ? 1 : -1) * 2.6 + (1 - est.susp[i]) * (i ? 1 : -1) * 1.2; e.freio[i] = fora ? 0 : est.freio[i]; e.aderencia[i] = fora ? .22 : (1 - .48 * murcho) * (1 - .25 * (1 - est.susp[i])) * (1 - .012 * Math.min(20, Math.abs(est.toe[i])));
-      e.arrasto[i] = fora ? .5 : murcho * .10 + Math.min(.3, Math.abs(est.toe[i]) * .008) + (est.susp[i] < .25 ? .25 : 0); e.altura[i] = -((1 - est.susp[i]) * .055 + murcho * R * .2 + (fora ? R * .45 : 0)); }
+    let puxa = est.direcao; for (let i = 0; i < 4; i++){ const murcho = 1 - est.pneu[i], fora = est.roda[i] === 0, aro = e.aro[i] = fora || est.pneu[i] >= .15 ? 0 : sm(.62, .30, est.banda[i]); if (i < 2) puxa += est.toe[i] * .28 + murcho * (i ? 1 : -1) * 2.6 + (1 - est.susp[i]) * (i ? 1 : -1) * 1.2; e.freio[i] = fora ? 0 : est.freio[i]; e.aderencia[i] = fora ? .22 : (1 - .48 * murcho) * (1 - .25 * (1 - est.susp[i])) * (1 - .012 * Math.min(20, Math.abs(est.toe[i]))) * (1 - .38 * aro);
+      e.arrasto[i] = fora ? .5 : murcho * .10 + aro * .10 + Math.min(.3, Math.abs(est.toe[i]) * .008) + (est.susp[i] < .25 ? .25 : 0); e.altura[i] = -((1 - est.susp[i]) * .055 + murcho * R * .2 + aro * R * .09 + (fora ? R * .45 : 0)); }
     e.puxa = lim(puxa, -18, 18); e.esterco = 1 - .6 * est.folga; e.tremor = Math.min(1, e.falha * .5 + Math.max(...est.toe.map(Math.abs)) * .02 + (1 - Math.min(...est.pneu)) * .5);
     e.eletrica = est.bateria > .03 ? 1 : roda0(e) ? .45 : 0; e.farol.e = est.farol[0] > .3 && e.eletrica > .1; e.farol.d = est.farol[1] > .3 && e.eletrica > .1;
     // fumaça: vapor é água; cinza é óleo queimando; preta é o fim
@@ -85,13 +87,16 @@ export function criaMecanica({ xF = 1.22, xR = -1.24, len = 3.9, larg = 1.67, al
   // tenta dar partida. Motor morto não volta; bateria arriada não gira
   function liga(){ if (est.morto || est.combustivel <= 0 || (efeito.apagado && est.bateria < .03)) return false; efeito.apagado = false; return true; }
   // só para oficina, quando o jogo tiver uma
-  function conserta(){ for (const k of ['motor', 'radiador', 'oleo', 'bateria', 'tanque', 'cambio', 'agua', 'nivelOleo', 'combustivel']) est[k] = 1; est.temp = 88; est.direcao = est.folga = 0; est.morto = false; for (const k of ['freio', 'pneu', 'susp', 'roda']) est[k].fill(1); est.toe.fill(0); est.cambagem.fill(0); est.farol.fill(1); furo.fill(0); efeito.apagado = efeito.fogo = false; quente = fogoT = 0; calcula(0, {}); }
+  function conserta(){ for (const k of ['motor', 'radiador', 'oleo', 'bateria', 'tanque', 'cambio', 'agua', 'nivelOleo', 'combustivel']) est[k] = 1; est.temp = 88; est.direcao = est.folga = 0; est.morto = false; for (const k of ['freio', 'pneu', 'susp', 'roda', 'banda']) est[k].fill(1); est.toe.fill(0); est.cambagem.fill(0); est.farol.fill(1); furo.fill(0); efeito.apagado = efeito.fogo = false; quente = fogoT = 0; calcula(0, {}); }
   // quem já sabe quanto a malha entrou em cada ponto (dano.js) usa isto para furar pneu, soltar roda etc.
   function perdeRoda(i){ est.roda[i] = 0; est.pneu[i] = 0; est.susp[i] = 0; est.freio[i] = 0; calcula(0, {}); }
   function fura(i, vel = .1){ if (est.pneu[i] >= 1) est.pneu[i] = .999; furo[i] = Math.max(furo[i], vel); }
+  // tiro: o que a bala encontra por dentro. p e d nos eixos do jogo, dentro do carro; e = força, de 0 a 1. Radiador e tanque furam; no motor ela bate e fica
+  function tiro(p, d, e = 1){ const pegou = []; for (const k in P){ const b = P[k]; let a = 0, z = 6, ok = true; for (const [q, u, c, m] of [[p[0], d[0], b.x, b.a], [p[1], d[1], b.y, b.b], [p[2], d[2], b.z, b.c]]){ if (Math.abs(u) < 1e-9){ if (Math.abs(q - c) > m) ok = false; continue; } let s = (c - m - q) / u, f = (c + m - q) / u; if (s > f) [s, f] = [f, s]; a = Math.max(a, s); z = Math.min(z, f); } if (ok && a <= z) pegou.push([a, k]); }
+    pegou.sort((a, b) => a[0] - b[0]); const L = []; for (const [, k] of pegou){ if (e < .15) break; L.push(k); const f = { radiador: .30, motor: .07, oleo: .16, bateria: .5, cambio: .05, tanque: .22 }[k]; if (k === 'direcao') est.folga = lim(est.folga + .15 * e, 0, 1); else est[k] = lim(est[k] - f * e, 0, 1); e *= k === 'motor' || k === 'cambio' ? 0 : .6; } calcula(0, {}); return L; }
   // guardar e devolver o estado (jogo salvo, carro que saiu de perto)
   const salva = () => JSON.stringify({ est, furo, apagado: efeito.apagado, fogo: efeito.fogo }), abre = (s) => { const o = JSON.parse(s); for (const k in o.est) if (Array.isArray(o.est[k])) o.est[k].forEach((x, i) => { est[k][i] = x; }); else est[k] = o.est[k]; o.furo.forEach((x, i) => { furo[i] = x; }); efeito.apagado = o.apagado; efeito.fogo = o.fogo; calcula(0, {}); };
-  calcula(0, {}); return { bate, passo, liga, conserta, perdeRoda, fura, salva, abre, est, efeito, caixas: P, rodas: W, get saude(){ return saude(); } };
+  calcula(0, {}); return { bate, tiro, passo, liga, conserta, perdeRoda, fura, salva, abre, est, efeito, caixas: P, rodas: W, get saude(){ return saude(); } };
 }
 export const saude = (m) => m.saude;
 // aplica o efeito no Carro do jogo (paulista/js/veiculo.js). Chamar antes de comando(); devolve o volante já corrigido

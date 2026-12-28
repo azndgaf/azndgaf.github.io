@@ -35,6 +35,9 @@ const o = kit.liga({ mundo, fis, semente: 7 });      // fis = o Carro que o jogo
 - **Frestas:** o vão entre as chapas é uma fita com a largura certa em qualquer distância. **Carro novo ou `.c.pac` refeito:** `node jogo/frestas.mjs ../frota/*.c.pac` antes do encaixe. Sem o arquivo, a conta (1 a 2 s) é feita no Worker.
 - **Painel:** ponteiros e velocidade giram no shader; o desenho só é refeito quando muda aviso, noite ou combustível.
 - **Batida sem engasgo:** uma lataria pronta por modelo, já na placa, só dos modelos perto de quem dirige.
+- **Tiro:** `dirigir.tiro(c, [x, y, z], [dx, dy, dz], forca)` no mundo, `forca` de 0 a 1 (pistola .6, fuzil 1). Devolve `null` ou `{ d, parte, em, ponto, normal, passou, dentro, vidro }`. Faz o furo na chapa (12 por carro), a teia no laminado (8), estoura o temperado, fura pneu, radiador e tanque, quebra farol. **Já mexe na mecânica: não chame também o `noCarro` de `armas.js`.** Entra em `guarda()`/`devolve()`.
+- **Pneu:** `mec.fura(i)` murcha; rodando murcho, a borracha sai em tiras em uns 250 m (`est.banda`) e sobra o aro (`efeito.aro`, de 0 a 1), com faísca e sulco no asfalto.
+- **Vapor, fumaça e fogo:** `fumoDaRua(scene, { chao, U })` em `d_chapa.js`, texturas em `js/fumo/`. Vêm de uma simulação de fluido nossa: `fumo/assa.c` e `fumo/assa.py`.
 - **Lataria:** dobra, tinta lascada e risco. O jogo segue dono da pintura, da luz da rua e da física.
 - **Para-brisa:** `c.pecas.vF.trin` guarda até 4 teias. `est` só vira 3 quando a coluna entra mais de 14 cm nele; aí ele sai inteiro.
 - **Vidro lateral e traseiro:** estoura em grão, que fica no chão (5000 no máximo, os mais velhos somem primeiro), e deixa dente na moldura.

@@ -1,0 +1,40 @@
+// tiro-jogo.js: a bala na lataria do jogo. A regra (arma, dano, quem atirou) é de campo/sistemas/armas.js; aqui só o que o carro sofre e o que se vê.
+//   const r = tiroNoCarro({ cars, pecas, c, info, chao }, [x, y, z], [dx, dy, dz], forca);      origem e direção no mundo; forca de 0 a 1 (pistola .6, fuzil 1)
+//   r = null (não pegou, ou o modelo cheio ainda não chegou) ou { d, parte, ponto, normal, passou, dentro: [peças do motor], vidro }
+// Os furos ficam em c.tiros (posição de fábrica): amassam com a chapa, vão com a porta que cai e entram em guarda()/devolve().
+import * as THREE from 'three';
+import { atravessa, caminho, MAX_FURO, MAX_BALA } from '../tiro.js';
+import { nomeDe } from './abre.js';
+const M = new THREE.Matrix4(), O = new THREE.Vector3(), D3 = new THREE.Vector3(), Q = new THREE.Vector3(); let seq = 0;
+function matriz(t, c, chao){ const S = t && t.vagas.find((s) => s.dono === c); if (S) return M.copy(S.raiz.matrix); if (c.fis) return M.copy(c.fis); const ux = c.ux ?? c.dir ?? 1, uz = c.uz ?? 0; return M.set(ux, 0, -uz, c.x, 0, 1, 0, c.y ?? (chao ? chao(c.x, c.z) : 0), uz, 0, ux, c.z, 0, 0, 0, 1); }
+export function tiroNoCarro({ cars, pecas, c, info, chao }, o, u, forca = 1){ const ch = cars.cheios.find((x) => x.k === c.model), t = ch && ch.t; if (!t || !t.D.mod.preparado) return null; const D = t.D, cz = D.cz || 0, W = matriz(t, c, chao), inv = W.clone().invert(); O.set(...o).applyMatrix4(inv); D3.set(...u).transformDirection(inv); if (Math.hypot(O.x, O.z) - info.len > 90) return null;
+  // chega perto antes de testar triângulo: o raio vale 8 m
+  const s0 = Math.max(0, -(O.x * D3.x + O.y * D3.y + O.z * D3.z) - 4); O.addScaledVector(D3, s0); if (!c.pecas){ const K = cars.corte(c.model); c.pecas = {}; if (K) for (const p of K.pecas) if (p.vale) c.pecas[p.t + (p.l || '')] = { t: p.t, l: p.l, vida: 1, est: 0, a: 0, w: 0, lado: 0, p }; }
+  const chave = new Map(D.pecas.filter(Boolean).map((n) => [nomeDe(n), n])), some = new Set(); for (const k in c.pecas) if (c.pecas[k].est) some.add(nomeDe(k)); const lata = t.lataDe && t.lataDe(c), posDe = (n, q) => lata && lata.chapa.k[n] ? lata.chapa.k[n].P : q.P0, L = atravessa(D.mod.preparado, posDe, (n) => !some.has(n), [-O.z, O.y, O.x + cz], [-D3.z, D3.y, D3.x]);
+  // rodas não estão na lataria: disco na face de fora
+  info.rodas.forEach((r, i) => { const l = Math.sign(r[2]), z = r[2] + l * .08; if (Math.abs(D3.z) < .05 || Math.sign(D3.z) === l) return; const k = (z - O.z) / D3.z, h = Math.hypot(O.x + D3.x * k - r[0], O.y + D3.y * k - r[1]); if (k > 0 && k < 8 && h < r[3]) L.push({ t: k, nome: 'roda' + i, roda: i, mat: h > r[3] * .62 ? 'pneu' : 'aro', rep: [0, 0, 0], p: [-(O.z + D3.z * k), O.y + D3.y * k, O.x + D3.x * k + cz], n: [-l, 0, 0] }); }); L.sort((a, b) => a.t - b.t);
+  const C = caminho(L, forca); if (!C.length) return null; const T = c.tiros || (c.tiros = { f: [], b: [], id: ++seq }), vel = [(c.vx ?? (c.ux || 0) * (c.v || 0)), (c.vz ?? (c.uz || 0) * (c.v || 0))], mundo = (p) => Q.set(p[2] - cz, p[1], -p[0]).applyMatrix4(W); let vidro = false; c._M = c.fis || W.clone();
+  for (const h of C){ const g = [h.rep[2] - cz, h.rep[1], -h.rep[0], .0045], k = chave.get(h.nome), q = k && c.pecas[k]; if (h.tipo === 'furo'){ T.f.push(g); if (T.f.length > MAX_FURO) T.f.shift(); }
+    if (h.tipo === 'bala'){ T.b.push(g); if (T.b.length > MAX_BALA) T.b.shift(); c.pecasV = (c.pecasV || 0) + 1; vidro = true; }
+    if (h.tipo === 'estoura' && q && q.est < 3){ q.est = 3; q.vida = 0; q.info = info; c.pecasV = (c.pecasV || 0) + 1; vidro = true; const n = pecas.graos.estoura(cars, c, k, vel); if (!n) pecas.estilhaca(c, q, ...vel); pecas.ruidos.push({ tipo: 'vidro', x: c.x, z: c.z, f: Math.min(2, .4 + n / 400) }); }
+    if (h.tipo === 'farol' && q && q.est < 3){ q.est = 3; q.vida = 0; q.info = info; c.pecasV = (c.pecasV || 0) + 1; pecas.estilhaca(c, q, ...vel, q.t === 'lanterna'); if (q.t === 'farol' && c.mec) c.mec.est.farol[q.l > 0 ? 1 : 0] = 0; }
+    if (h.tipo === 'pneu' && c.mec && h.roda !== undefined) c.mec.fura(h.roda, .45);
+    if (/furo|metal|pneu/.test(h.tipo)){ mundo(h.p); D3.set(h.n[2], h.n[1], -h.n[0]).transformDirection(W); const R = () => Math.random() - .5; if (h.tipo !== 'pneu') for (let i = 0; i < (h.tipo === 'metal' ? 9 : 4); i++) pecas.faisca(Q.x, Q.y, Q.z, vel[0] + D3.x * 3 + R() * 3, D3.y * 3 + .8 + R() * 2.4, vel[1] + D3.z * 3 + R() * 3); } }
+  T.v = (T.v || 0) + 1; const a = C[0], u0 = [a.p[2], a.p[1], -a.p[0]]; pecas.ruidos.push({ tipo: 'lata', x: c.x, z: c.z, f: .35 }); const dl = new THREE.Vector3(...u).transformDirection(inv), dentro = c.mec && a.tipo !== 'pneu' && c.mec.tiro ? c.mec.tiro([u0[0] - cz, u0[1], u0[2]], [dl.x, dl.y, dl.z], forca * .8) : []; const p = mundo(a.p).toArray(), n = new THREE.Vector3(a.n[2], a.n[1], -a.n[0]).transformDirection(W).toArray();
+  return { d: s0 + a.t, parte: a.roda !== undefined ? 'roda' + a.roda : chave.get(a.nome) || 'corpo', em: a.tipo, ponto: p, normal: n, passou: C.map((h) => h.tipo + ':' + h.nome), dentro, vidro }; }
+export function poeTirosNo(m, c){ const u = m.userData.uTiro; if (!u) return; const T = c && c.tiros; u.uNF.value = T ? T.f.length : 0; u.uNB.value = T ? T.b.length : 0; if (T){ T.f.forEach((q, i) => u.uFuro.value[i].set(...q)); T.b.forEach((q, i) => u.uBala.value[i].set(...q)); } }
+export const uTiro = () => ({ uFuro: { value: Array.from({ length: MAX_FURO }, () => new THREE.Vector4()) }, uNF: { value: 0 }, uBala: { value: Array.from({ length: MAX_BALA }, () => new THREE.Vector4()) }, uNB: { value: 0 } });
+
+// ---------- pneu murcho e banda que se solta. Atributo por roda (aMur): x = murcho, y = quanto da borracha já foi; uPn: raio da roda e altura do flanco
+export const E_PNEU = /^(pneu|pneu_lado|banda)$/;
+export function vestePneu(m, R, flanco){ if (m.userData._pneu) return m; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey, u = { uPn: { value: new THREE.Vector2(R, flanco) } }, poe = (s, a, b) => { if (!s.includes(a)) throw new Error('vestePneu: não achei ' + a); return s.replace(a, b); };
+  m.onBeforeCompile = (s, r) => { ob.call(m, s, r); Object.assign(s.uniforms, u); s.vertexShader = poe(poe(s.vertexShader, '#include <common>', '#include <common>\nattribute vec2 aMur; uniform vec2 uPn; varying vec4 vPn;'), '#include <project_vertex>', `
+    vec4 mvPosition = vec4(transformed, 1.); vPn = vec4(transformed.xy/uPn.x, transformed.z, 0.);
+    #ifdef USE_INSTANCING
+      mvPosition = instanceMatrix*mvPosition; vPn.w = aMur.y; if (aMur.x > .001){ vec3 cR = instanceMatrix[3].xyz, q = mvPosition.xyz - cR; float ch = -(uPn.x - uPn.y*(.62*aMur.x + .38*aMur.y)), rad = length(transformed.xy), bo = smoothstep(uPn.x - uPn.y, uPn.x - uPn.y*.45, rad), low = smoothstep(0., -uPn.x, q.y)*aMur.x, d = max(0., ch - q.y); vec3 ei = (instanceMatrix*vec4(0., 0., sign(transformed.z), 0.)).xyz; q.y = max(q.y, ch); q += ei*(low*uPn.y*.22 + d*.50)*bo; q.x *= 1. + d*.7; mvPosition.xyz = cR + q; }      // assenta no chão, o flanco dobra para fora
+    #endif
+    mvPosition = modelViewMatrix*mvPosition; gl_Position = projectionMatrix*mvPosition;`);
+    s.fragmentShader = poe(poe(s.fragmentShader, '#include <common>', '#include <common>\nvarying vec4 vPn; uniform vec2 uPn; float hPn(vec2 p){ vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }'), 'void main() {', 'void main() {\n  if (vPn.w > .01 && length(vPn.xy)*uPn.x > uPn.x - uPn.y*.80){ float an = atan(vPn.y, vPn.x)*2.07, b = an + sin(vPn.z*70.)*.18; if (hPn(vec2(floor(b), floor(vPn.z*16. + .5) + 9.))*.86 + hPn(floor(vec2(b*9., vPn.z*150.)))*.10 < vPn.w*1.04) discard; }'); };
+  m.customProgramCacheKey = () => 'pneu1' + ck.call(m); m.userData = { ...m.userData, _pneu: 1, uPn: u.uPn }; return m; }
+// quanto cada roda desce (m), a partir da mecânica
+export const desceRoda = (mec, i, flanco) => { if (!mec || !mec.est.roda[i]) return 0; const mu = 1 - mec.est.pneu[i], lo = mu > .85 ? 1 - (mec.est.banda ? mec.est.banda[i] : 1) : 0; return flanco * (.62 * mu + .38 * lo); };

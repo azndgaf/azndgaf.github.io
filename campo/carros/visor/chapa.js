@@ -45,7 +45,11 @@ export const TINTA = /* glsl */`
         quer *= .30 + 1.1*nC(vRep*24.); float p1 = smoothstep(.0, .05, quer*.95 - h1), p2 = smoothstep(.0, .05, quer*.55 - h2), mt = smoothstep(.0, .06, quer*.85 - h2 - .02)*max(p1, step(.55, quer)), L = smoothstep(.0009, .006, px); D = max(D, max(max(p1, p2)*.56, mt*.92)*(1. - L) + L*clamp(quer*1.1 - .25, 0., .9)); }
       dSemV = smoothstep(.05, .16, D); dFundo = smoothstep(.36, .43, D); dNu = smoothstep(.66, .74, D);
       normal = relevoN(normal, -(dSemV*.10 + dFundo*.55 + dNu*.35)*.00042*(1. - smoothstep(.0008, .003, px)));
-    } }
+    }
+    // furo de tiro: buraco, borda virada para dentro com o metal à mostra, tinta lascada em volta e uma mossa rasa. uFuro[i] = ponto de fábrica e raio
+    if (uNF > 0){ float pxF = length(fwidth(vRep))*.7 + 1e-6; for (int i = 0; i < 12; i++){ if (i >= uNF) break; vec3 e = vRep - uFuro[i].xyz; float R = uFuro[i].w, r = length(e); if (r > R*9.) continue; float nq = nC(vRep*620. + float(i)*7.), an = r*(.82 + .36*nq), la = r*(.70 + .60*nC(vRep*300. + float(i)*3.));
+        float bur = smoothstep(R + pxF, R - pxF, r)*min(1., R*2.2/pxF), nu = smoothstep(R*2.1 + pxF, R*1.6 - pxF, an), fu = smoothstep(R*4.4 + pxF, R*3.3 - pxF, la); dFuro = max(dFuro, bur); dNu = max(dNu, nu); dFundo = max(dFundo, fu); dSemV = max(dSemV, fu);
+        vec3 dr = e/max(r, 1e-5); float f = 1.1*smoothstep(R*2.5, R*1.1, r) + .20*smoothstep(R*9., R*4., r)*smoothstep(R*.5, R*4., r); normal = nrm(normal - normalMatrix*dr*f*DUREZA*(1. - smoothstep(R*1.5, R*5., pxF))); } } }
   #else
     dFundo = .30*clamp(vDan.x, 0., 1.)*nC(vRep*40.);      // borracha ralada: só fica mais clara e fosca
   #endif
@@ -60,15 +64,16 @@ export const APLICA = /* glsl */`
       material.diffuseColor = mix(material.diffuseColor, vec3(.035, .034, .033), dNu); material.roughness = mix(material.roughness, .8, dNu);
     #endif
     material.roughness = max(material.roughness, mix(material.roughness, .62, dSemV*(1. - dNu)));
+    material.diffuseColor *= 1. - .97*dFuro; material.specularColor *= 1. - dFuro; material.roughness = mix(material.roughness, 1., dFuro);
     float fuli = clamp(vDan.z, 0., 1.)*(.6 + .4*nC(vRep*9.)); material.diffuseColor *= 1. - .93*fuli; material.specularColor *= 1. - .8*fuli; material.roughness = mix(material.roughness, .95, fuli);
     #ifdef USE_CLEARCOAT
-      material.clearcoat *= (1. - dSemV)*(1. - fuli); material.clearcoatRoughness = mix(material.clearcoatRoughness, .22, smoothstep(.05, .5, vDan.x + vDan.y*.4));
+      material.clearcoat *= (1. - dSemV)*(1. - fuli)*(1. - dFuro); material.clearcoatRoughness = mix(material.clearcoatRoughness, .22, smoothstep(.05, .5, vDan.x + vDan.y*.4));
     #endif
   #endif`;
 
 // uTrin[i] = xyz do ponto da pancada, w = raio da teia (m). uEst: x = 0 inteiro, 1 trincado, 2 estilhaçado; y = 1 laminado (para-brisa) ou 0 temperado
 export const VIDRO_COMUM = /* glsl */`
-  uniform vec4 uTrin[4]; uniform vec4 uEst; uniform float uMinA; float gTr = 0., gPo = 0.;
+  uniform vec4 uTrin[4]; uniform vec4 uBala[8]; uniform int uNB; uniform vec4 uEst; uniform float uMinA; float gTr = 0., gPo = 0.;
   // teia do laminado: raios quase retos, com cotovelo a cada anel, e cordas entre eles. Devolve x = trinca, y = vidro moído, zw = inclinação do caco
   vec4 teia(vec3 p, vec3 u, vec3 v, vec4 g){ vec3 e = p - g.xyz; vec2 q = vec2(dot(e, u), dot(e, v)); float r = length(q), R = g.w; if (R <= 0. || r > R*1.3) return vec4(0.);
     float px = length(vec2(dFdx(r), dFdy(r)))*.8 + 1e-5, NR = 26., s0 = hC(vec3(g.xy*13., g.z*5.))*40., an = (atan(q.y, q.x + 1e-7)/6.2831853 + .5)*NR, rr = pow(r/R, .62)*9., ri = floor(rr), rf = rr - ri, tr = 0., setor = 0., base = floor(an);
@@ -82,7 +87,9 @@ export const VIDRO_N = /* glsl */`
   #ifdef DANO
   if (uEst.x > .5){
     vec3 nV = nrm(vNl), uV = nrm(abs(nV.y) < .8 ? cross(vec3(0,1,0), nV) : cross(vec3(1,0,0), nV)), wV = cross(nV, uV); vec2 inc = vec2(0.);
-    if (uEst.y > .5){ float mx = 0.; for (int i = 0; i < 4; i++){ vec4 q = teia(vRep, uV, wV, uTrin[i]); gTr = max(gTr, q.x); gPo = max(gPo, q.y); float f = uTrin[i].w - length(vRep - uTrin[i].xyz); if (uTrin[i].w > 0. && f > mx){ mx = f; inc = q.zw; } } }
+    if (uEst.y > .5){ float mx = 0.; for (int i = 0; i < 4; i++){ vec4 q = teia(vRep, uV, wV, uTrin[i]); gTr = max(gTr, q.x); gPo = max(gPo, q.y); float f = uTrin[i].w - length(vRep - uTrin[i].xyz); if (uTrin[i].w > 0. && f > mx){ mx = f; inc = q.zw; } }
+      // bala no laminado: furo redondo, vidro moído em volta e teia curta
+      for (int i = 0; i < 8; i++){ if (i >= uNB) break; float r = length(vRep - uBala[i].xyz), R = uBala[i].w; if (r > .20) continue; if (r < R*(.85 + .3*nC(vRep*700.))) discard; vec4 q = teia(vRep, uV, wV, vec4(uBala[i].xyz, .125)); gTr = max(gTr, q.x); gPo = max(gPo, max(q.y*.8, smoothstep(R*4.6, R*2., r*(.75 + .5*nC(vRep*330.))))); inc += q.zw*.8; } }
     vec2 pV = vec2(dot(vRep, uV), dot(vRep, wV)), id, id2; float px2 = fwidth(pV.x) + fwidth(pV.y);
     if (uEst.y < .5){ // temperado: a folha inteira vira cubinho de uns 9 mm
       float d1 = celula(pV*vec2(105., 92.) + (nC(vec3(pV*22., 1.)) - .5)*1.6, id), lg = smoothstep(.0012, .008, px2); vec2 h = hC3(vec3(id, 1.)).xy; gTr = max(gTr, mix(smoothstep(.16 + px2*60., .03, d1), .34, lg)); gPo = max(gPo, mix(step(.80, h.x)*.45*h.y, .10, lg)); inc = (h - .5)*.34*(1. - lg);
