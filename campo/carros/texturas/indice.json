@@ -82,11 +82,16 @@
    "normal",
    "orm"
   ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal009",
+   "ambientcg:Rust006"
+  ],
   "metros": [
    0.56549,
    0.056
   ],
-  "script": "superficies.py"
+  "script": "fotos.py"
  },
  "metal/disco_riscado": {
   "arquivos": [
@@ -94,11 +99,32 @@
    "normal",
    "orm"
   ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal009",
+   "ambientcg:Rust006"
+  ],
   "metros": [
    0.56549,
    0.056
   ],
-  "script": "superficies.py"
+  "script": "fotos.py"
+ },
+ "metal/ferrugem": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Rust006"
+  ],
+  "metros": [
+   0.35,
+   0.35
+  ],
+  "script": "fotos.py"
  },
  "metal/fundido": {
   "arquivos": [
@@ -106,11 +132,16 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.12,
-   0.12
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal059C",
+   "ambientcg:Rust006"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.18,
+   0.18
+  ],
+  "script": "fotos.py"
  },
  "metal/liga": {
   "arquivos": [
@@ -118,11 +149,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.25,
-   0.25
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal049C"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.4,
+   0.4
+  ],
+  "script": "fotos.py"
  },
  "metal/liga_usinada": {
   "arquivos": [
@@ -130,12 +165,16 @@
    "normal",
    "orm"
   ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal009"
+  ],
   "metros": [
    0.46,
    0.46
   ],
   "repete": false,
-  "script": "superficies.py"
+  "script": "fotos.py"
  },
  "metal/roda_aco": {
   "arquivos": [
@@ -143,11 +182,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.25,
-   0.25
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal053B"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.45,
+   0.45
+  ],
+  "script": "fotos.py"
  },
  "painel/painel_2000": {
   "arquivos": [
@@ -312,11 +355,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.1,
-   0.1
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Rubber004"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.3,
+   0.3
+  ],
+  "script": "fotos.py"
  },
  "plastico/painel_areia": {
   "arquivos": [
@@ -324,11 +371,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.06,
-   0.06
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic004"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.075,
+   0.075
+  ],
+  "script": "fotos.py"
  },
  "plastico/painel_couro": {
   "arquivos": [
@@ -336,11 +387,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.1,
-   0.1
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic004"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.16,
+   0.16
+  ],
+  "script": "fotos.py"
  },
  "plastico/parachoque_desbotado": {
   "arquivos": [
@@ -348,11 +403,16 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.5,
-   0.5
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic018B",
+   "ambientcg:Plastic012A"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.75,
+   0.75
+  ],
+  "script": "fotos.py"
  },
  "plastico/parachoque_novo": {
   "arquivos": [
@@ -360,11 +420,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.12,
-   0.12
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic012A"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.25,
+   0.25
+  ],
+  "script": "fotos.py"
  },
  "plastico/preto_brilhante": {
   "arquivos": [
@@ -372,11 +436,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.25,
-   0.25
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic003"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.4,
+   0.4
+  ],
+  "script": "fotos.py"
  },
  "plastico/soft_touch": {
   "arquivos": [
@@ -384,11 +452,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.12,
-   0.12
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Plastic011"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.3,
+   0.3
+  ],
+  "script": "fotos.py"
  },
  "pneu/banda_comum_gasto": {
   "altura_m": 0.002964,
@@ -398,6 +470,10 @@
    "orm"
   ],
   "desenho": "comum",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "metros": [
    1.82,
    0.15
@@ -412,6 +488,10 @@
    "orm"
   ],
   "desenho": "comum",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "metros": [
    1.82,
    0.15
@@ -426,6 +506,10 @@
    "orm"
   ],
   "desenho": "esportivo",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "metros": [
    1.98,
    0.185
@@ -440,6 +524,10 @@
    "orm"
   ],
   "desenho": "esportivo",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "metros": [
    1.98,
    0.185
@@ -454,6 +542,10 @@
    "orm"
   ],
   "desenho": "misto",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "metros": [
    2.33,
    0.215
@@ -468,6 +560,10 @@
    "orm"
   ],
   "desenho": "misto",
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "metros": [
    2.33,
    0.215
@@ -479,6 +575,10 @@
    "cor",
    "normal",
    "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
   ],
   "marca": "MARIMBONDO",
   "medida": "175/70 R13",
@@ -495,6 +595,10 @@
    "normal",
    "orm"
   ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "marca": "MARIMBONDO",
   "medida": "175/70 R13",
   "metros": [
@@ -509,6 +613,10 @@
    "cor",
    "normal",
    "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
   ],
   "marca": "MARIMBONDO",
   "medida": "185/60 R15",
@@ -525,6 +633,10 @@
    "normal",
    "orm"
   ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "marca": "MARIMBONDO",
   "medida": "185/60 R15",
   "metros": [
@@ -539,6 +651,10 @@
    "cor",
    "normal",
    "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
   ],
   "marca": "TATURANA",
   "medida": "205/55 R16",
@@ -555,6 +671,10 @@
    "normal",
    "orm"
   ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "marca": "TATURANA",
   "medida": "205/55 R16",
   "metros": [
@@ -569,6 +689,10 @@
    "cor",
    "normal",
    "orm"
+  ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
   ],
   "marca": "JAGUNÇO",
   "medida": "265/65 R17",
@@ -585,6 +709,10 @@
    "normal",
    "orm"
   ],
+  "foto": [
+   "ambientcg:Rubber004",
+   "ambientcg:Asphalt031"
+  ],
   "marca": "JAGUNÇO",
   "medida": "265/65 R17",
   "metros": [
@@ -594,17 +722,38 @@
   "raio_talao_m": 0.221,
   "script": "pneu.py"
  },
+ "rua/asfalto": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Asphalt025C",
+   "ambientcg:Asphalt031"
+  ],
+  "metros": [
+   2.0,
+   2.0
+  ],
+  "script": "fotos.py"
+ },
  "tecido/carpete": {
   "arquivos": [
    "cor",
    "normal",
    "orm"
   ],
-  "metros": [
-   0.12,
-   0.12
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Carpet012"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.22,
+   0.22
+  ],
+  "script": "fotos.py"
  },
  "tecido/couro_liso": {
   "arquivos": [
@@ -612,11 +761,16 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.24,
-   0.24
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Leather037",
+   "ambientcg:Leather026"
   ],
-  "script": "tecidos.py",
+  "metros": [
+   0.2,
+   0.2
+  ],
+  "script": "fotos.py",
   "sheen": [
    0.0,
    0.5
@@ -628,11 +782,15 @@
    "normal",
    "orm"
   ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Leather037"
+  ],
   "metros": [
    0.13,
    0.13
   ],
-  "script": "tecidos.py",
+  "script": "fotos.py",
   "sheen": [
    0.0,
    0.5
@@ -644,11 +802,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.12,
-   0.12
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Fabric086"
   ],
-  "script": "superficies.py"
+  "metros": [
+   0.16,
+   0.16
+  ],
+  "script": "fotos.py"
  },
  "tecido/malha_preta": {
   "arquivos": [
@@ -656,13 +818,17 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.06,
-   0.06235
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Fabric070"
   ],
-  "script": "tecidos.py",
+  "metros": [
+   0.085,
+   0.085
+  ],
+  "script": "fotos.py",
   "sheen": [
-   0.18,
+   0.22,
    0.55
   ]
  },
@@ -672,13 +838,17 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.096,
-   0.096
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Fabric061"
   ],
-  "script": "tecidos.py",
-  "sheen": [
+  "metros": [
    0.2,
+   0.2
+  ],
+  "script": "fotos.py",
+  "sheen": [
+   0.25,
    0.6
   ]
  },
@@ -688,11 +858,15 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.22,
-   0.22
+  "escala": "medida",
+  "foto": [
+   "polyhaven:velour_velvet"
   ],
-  "script": "tecidos.py",
+  "metros": [
+   0.28423,
+   0.28423
+  ],
+  "script": "fotos.py",
   "sheen": [
    0.9,
    0.45
@@ -704,13 +878,17 @@
    "normal",
    "orm"
   ],
-  "metros": [
-   0.12,
-   0.12
+  "escala": "medida",
+  "foto": [
+   "polyhaven:wool_boucle"
   ],
-  "script": "tecidos.py",
+  "metros": [
+   0.31478,
+   0.31478
+  ],
+  "script": "fotos.py",
   "sheen": [
-   0.25,
+   0.3,
    0.6
   ]
  },

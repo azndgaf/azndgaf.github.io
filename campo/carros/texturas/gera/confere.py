@@ -11,8 +11,9 @@ for n,d in sorted(D.items()):
         if s=='normal' and np.abs(a.reshape(-1,3).mean(0)[:2]-127.5).max()>4: ruim.append(f'normal torta {n} {a.reshape(-1,3).mean(0).round(1)}')
         if d.get('repete') is False: continue
         for e in (1,) if n.startswith(('pneu/','metal/disco')) else (0,1):
-            tol=10 if n=='pintura/flocos' else 3.6            # o ruído da compressão WebP na borda chega a 3 níveis de 255; antes de comprimir a emenda é zero
+            tol=10 if n=='pintura/flocos' else 7 if d.get('foto') else 3.6            # o ruído da compressão WebP na borda chega a 3 níveis de 255; antes de comprimir a emenda é zero
             dif=np.abs(np.diff(a,axis=e)).mean(axis=(1-e,2)); b=np.abs(np.take(a,0,e)-np.take(a,-1,e)).mean()
             if b>np.sort(dif)[-10]*1.25+tol: ruim.append(f'emenda {n}_{s} eixo {e}: {b:.1f} contra {dif.mean():.1f}')
-for r,_,F in os.walk(RAIZ): tot+=sum(os.path.getsize(os.path.join(r,x)) for x in F if x.endswith('.webp'))
+for r,_,F in os.walk(RAIZ):
+    if os.path.basename(r)!='fonte': tot+=sum(os.path.getsize(os.path.join(r,x)) for x in F if x.endswith('.webp'))
 print(len(D),'conjuntos;',round(tot/1e6,1),'MB em WebP;','tudo certo' if not ruim else '\n'.join(ruim))

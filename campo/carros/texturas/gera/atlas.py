@@ -4,6 +4,7 @@ from comum import *
 from comum import _grava
 from PIL import Image
 from superficies import fibras,cz
+from fotos import foto, amostra, tinge, forca, curva_rug, ferro_foto
 N_=2048
 def le(n,s): a=np.asarray(Image.open(f'{RAIZ}/{n}_{s}.webp').convert('RGB'),np.float32)/255; return lin(a).astype(np.float32) if s=='cor' else a
 IDXD=json.load(open(IDX))
@@ -25,18 +26,19 @@ class Atlas:
         print('atlas',s.n,len(s.j)); return s.j
 def pbr(m,cor,H,rug,metal=0.,forca=1.,ao=1.): o=np.empty(H.shape+(3,),np.float32); o[...,0]=oclusao(H.astype(np.float32),m,forca=ao); o[...,1]=np.clip(rug,0,1); o[...,2]=np.clip(metal,0,1); return [np.clip(cor*(.5+.5*o[...,:1]),0,1).astype(np.float32),(normal(H.astype(np.float32),m,forca)*.5+.5).astype(np.float32),o]
 n=960
-def aluminio(): m=(.15,.15); a=ruido(n,n,.0014,m,1,2.8); g=suave(.4,2.2,ruido(n,n,.05,m,2,2.)+.4*ruido(n,n,.006,m,3,1.7)); c=mistura(cz([.40,.40,.395],.08*a),np.array([.030,.024,.018]),g*.80); return m,pbr(m,c,np.tanh(a)*.00007,.50+.05*a+.18*g,1-.8*g)
+def jf(f,cor,N,rug,metal=0.): h=f['ao'].shape[0]; o=np.empty((h,h,3),np.float32); o[...,0]=f['ao']; o[...,1]=np.clip(rug,0,1); o[...,2]=np.clip(metal,0,1); return [np.clip(cor*(.55+.45*o[...,:1]),0,1).astype(np.float32),(N*.5+.5).astype(np.float32),o]
+RU=lambda t,s,q=2.: ruido(1024,1024,t,(.3,.3),s,q)
+def aluminio(): f=foto('fundido'); g=suave(.5,2.2,RU(.05,2)); return (.22,.22),jf(f,mistura(tinge(f['cor'],[.36,.355,.35],.8),np.array([.040,.032,.024]),g*.75),forca(f['N'],2.),curva_rug(f['rug'],.48,.07)+.2*g,.95-.75*g)
 def radiador():
     m=(.06,.06); y,x=(np.mgrid[0:n,0:n]+.5)/n; tb=8; p=(y*tb)%1; tubo=suave(.80,.84,p)*suave(1.,.97,p); on=np.abs(((x*30+.0)%1)*2-1); z=p/.80; al=np.abs(np.where(np.floor(y*tb)%2==0,on,1-on)-z); fio=suave(.16,.07,al)*(1-tubo); po=suave(-.4,2.,ruido(n,n,.02,m,5,1.8)); am=suave(1.3,1.7,ruido(n,n,.012,m,6,2.2)); f=np.maximum(fio,tubo); c=mistura(np.full((n,n,3),.006),mistura(cz([.42,.42,.42],0*x),np.array([.15,.125,.095]),po*.75),np.clip(f+am*.6,0,1)); return m,pbr(m,c,f*.0011+tubo*.0004,.45+.35*po,f*(1-po*.7),.6)
-def chapa(): m=(.30,.30); c=ruido(n,n,.006,m,7,4.,passa=.0015); po=suave(-.8,2.2,ruido(n,n,.10,m,8,1.9)); ol=suave(1.0,1.9,ruido(n,n,.07,m,9,2.)); return m,pbr(m,mistura(mistura(cz([.62,.62,.62],0*c),np.array([.36,.33,.28]),po*.55),np.array([.035,.028,.02]),ol*.75),c*.0000045,.42+.35*po-.10*ol)
-def escape():
-    m=(.20,.20); a=ruido(n,n,.03,m,10,1.9); b=ruido(n,n,.003,m,11,1.6); q=ruido(n,n,.09,m,12,2.4,aniso=(.3,2.5)); f=np.clip(.55+.28*a+.12*b,0,1); aco=mistura(cz([.30,.27,.24],.10*b),np.array([.17,.13,.19]),suave(-.3,1.4,q)); return m,pbr(m,mistura(aco,mistura(np.array([.050,.022,.013]),np.array([.20,.085,.035]),suave(-1,1.4,b+.4*a)),f*.85),(b*.00004+a*.00003)*f,.45+.45*f,1-.95*f)
+def chapa(): f=foto('aluminio'); po=suave(-.8,2.2,RU(.10,8,1.9)); ol=suave(1.0,1.9,RU(.07,9)); return (.40,.40),jf(f,mistura(mistura(tinge(f['cor'],[.62,.62,.62],1.2),np.array([.36,.33,.28]),po*.5),np.array([.035,.028,.02]),ol*.7),f['N'],.42+.33*po-.08*ol)
+def escape(): f,c=ferro_foto('ferrugem_056',.085,1.1); s=(f['cor'].max(-1)-f['cor'].min(-1))/np.maximum(f['cor'].max(-1),1e-3); r=suave(.3,.6,s); return (.35,.35),jf(f,c,forca(f['N'],1.6),.45+.42*r,1-.95*r)
 def manta(): m=(.12,.12); H,C=[cv2.resize(q,(n,n),interpolation=cv2.INTER_AREA) for q in fibras(30000,40,140,13,3,.6)]; x=(np.arange(n)+.5)/n; X,Y=np.meshgrid(x,x); k=6; d=np.minimum(np.abs((X*k)%1-.5),np.abs((Y*k)%1-.5)); q=1-np.exp(-(d/.07)**2); return m,pbr(m,cz([.030,.030,.031],(C-.95)*.35)*(.6+.4*q)[...,None],H*.0002+q*.0022,.95+0*q,0.,.7)
 def corda(): # chicote corrugado: anéis atravessados
     m=(.06,.06); y,x=(np.mgrid[0:n,0:n]+.5)/n; p=np.cos(2*np.pi*y*16); po=suave(-.2,2.,ruido(n,n,.02,m,15,1.8)); return m,pbr(m,mistura(cz([.016,.016,.017],0*x),np.array([.11,.095,.075]),po*.45*(1-.5*suave(-.4,.4,p))),np.tanh(p*2)*.0007,.45+.35*po)
-def mangueira(): m=(.10,.10); a=ruido(n,n,.0006,m,16,1.8); y,x=(np.mgrid[0:n,0:n]+.5)/n; t=np.maximum(np.cos(2*np.pi*(x*20+y*20)),np.cos(2*np.pi*(x*20-y*20))); po=suave(-.3,2.2,ruido(n,n,.03,m,17,1.9)); return m,pbr(m,mistura(cz([.017,.017,.017],.05*a),np.array([.12,.105,.085]),po*.40),t*.00004+a*.000006,.58+.25*po)
+def mangueira(): f=foto('borracha'); po=suave(-.3,2.2,RU(.05,17,1.9)); return (.25,.25),jf(f,mistura(tinge(f['cor'],[.0175,.0172,.0172],.9),np.array([.12,.105,.085]),po*.38),f['N'],curva_rug(f['rug'],.60,.05)+.22*po)
 def correia(): m=(.05,.05); y,x=(np.mgrid[0:n,0:n]+.5)/n; p=np.abs(((y*14)%1)*2-1); a=ruido(n,n,.0006,m,18,1.6); r=suave(.05,0,np.abs(((x*9+.02*np.sin(y*40))%1)-.5))*.5; return m,pbr(m,cz([.022,.021,.020],.12*a),suave(.15,.75,p)*.0011-r*.0004,.72+.05*a)
-def plastico(): m=(.12,.12); a=np.tanh(ruido(n,n,.0010,m,19,3.2,passa=.0002)*1.4); po=suave(-.3,2.2,ruido(n,n,.04,m,20,1.9)); return m,pbr(m,mistura(cz([.022,.022,.023],.08*a),np.array([.14,.12,.095]),po*.42),a*.00004,.58+.28*po)
+def plastico(): f=foto('plastico_012b'); po=suave(-.3,2.2,RU(.05,20,1.9)); return (.40,.40),jf(f,mistura(tinge(f['cor'],[.023,.023,.024],1.1),np.array([.14,.12,.095]),po*.40),forca(f['N'],2.2),curva_rug(f['rug'],.58,.05)+.26*po)
 def main():
     J={}; A=Atlas('interior'); L=[(['tecido','tecido_malha'],'tecido/malha_preta'),('tecido_veludo','tecido/veludo'),('tecido_xadrez','tecido/xadrez'),(['tecido2','tecido_pontilhado'],'tecido/pontilhado'),('couro','tecido/couro_liso'),('couro_perfurado','tecido/couro_perfurado'),('painel','plastico/painel_couro'),('painel_areia','plastico/painel_areia'),('soft_touch','plastico/soft_touch'),('preto_liso','plastico/preto_brilhante'),('carpete','tecido/carpete'),('forro','tecido/forro'),('painel_claro','plastico/painel_areia')]
     for i,(a,t) in enumerate(L): A.poe(a,(i%4)*512,(i//4)*512,512,512,t,tinta=np.array([5.6,5.4,5.1]) if a=='painel_claro' else 1.)

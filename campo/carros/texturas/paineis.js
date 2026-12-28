@@ -1,6 +1,7 @@
 // Mostrador vivo, tela, placa e lentes. Entra sozinho em criaMateriais() quando este arquivo é importado.
 import * as THREE from 'three';
-import { extras, porUV } from './materiais.js';
+import { extras, textura } from './materiais.js';
+import { criaVidro } from './vidro.js';
 const imgs = {}, img = (u) => imgs[u] ??= new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('falta ' + u)); i.src = u; }), js = {}, dado = (u) => js[u] ??= fetch(u).then(r => r.json());
 const esp = []; export const paineisProntos = async () => { while (esp.length) await esp.shift(); };
 const L = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
@@ -38,10 +39,12 @@ extras.push((M, base, o, { U, lo }) => {
   const id = { '80_popular': 'painel_80', '80_esportivo': 'painel_80', '70': 'painel_70', '2000': 'painel_2000', '2014': 'painel_2014', '2026': 'painel_2026' }[o.epoca || '2014'] || 'painel_2014', v = new Mostrador(base, id, { largura: lo.longe ? 512 : 1600 }); esp.push(v.pronto); for (const t of [v.cor, v.luz]) { t.repeat.set(1 / .248, 1 / .0775); t.offset.set(.5, .5); }
   M.mostrador = v.material = new THREE.MeshPhysicalMaterial({ map: v.cor, emissive: 0xffffff, emissiveMap: v.luz, emissiveIntensity: 1, roughness: .5, clearcoat: 1, clearcoatRoughness: .03 }); M.mostrador.userData.vivo = v; v.poe({ noite: !!o.noite, ...(o.estado || {}) });
   M.tela = criaTela(base, 'radio_2000', { noite: !!o.noite }); M.tela_grande = criaTela(base, id === 'painel_2026' ? 'multimidia_2026' : 'multimidia_2014', { noite: !!o.noite }); M.placa = criaPlaca(base, o.placaN || 0, { cinza: o.placa === 'cinza' });
-  const antigo = /70|80/.test(id), rep = (m, x) => { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) if (m[k]) { m[k].repeat.set(1 / x, 1 / x); } return m; }, am = o.farolAmarelo || 0;
-  const vid = { transparent: true, side: THREE.DoubleSide, metalness: 0, ior: 1.58, clearcoat: 1, clearcoatRoughness: .03 + .5 * am, depthWrite: false };
-  M.lente = rep(porUV(base, 'lente/farol', lo, { ...vid, opacity: .13 + .50 * am, color: L(1, 1, 1), roughness: .12 + .88 * am }), .25); if (!am) { M.lente.map = null; M.lente.color = L(.9, .93, .96); } if (antigo) { M.lente.normalMap = porUV(base, 'lente/ranhura', lo).normalMap; M.lente.normalMap.repeat.set(1 / .12, 1 / .12); M.lente.normalScale.set(.9, .9); M.lente.opacity = Math.max(M.lente.opacity, .34); }
-  M.lanterna = rep(porUV(base, 'lente/gomo', lo, { ...vid, opacity: .93, color: L(.42, .004, .006), emissive: L(.5, .004, .004), emissiveIntensity: o.noite ? .8 : .10, normalScale: new THREE.Vector2(.55, .55), roughness: 2.2 }), .08); M.lente_re = rep(porUV(base, 'lente/gomo', lo, { ...vid, opacity: .72, color: L(.80, .81, .82), normalScale: new THREE.Vector2(.55, .55), roughness: 2.2 }), .08); M.refletivo = rep(porUV(base, 'lente/prisma', lo, { ...vid, opacity: 1, transparent: false, depthWrite: true, color: L(.55, .010, .010) }), .048);
+  const antigo = /70|80/.test(id), am = o.farolAmarelo || 0, N = (n) => { const t = textura(base, n, 'normal', lo); return t; };
+  // farol: policarbonato de 3 mm (ou vidro ranhurado antes de 1990); lanterna: acrílico tingido na massa, com gomos por trás
+  M.lente = criaVidro({ esp: antigo ? .005 : .003, absorve: antigo ? [40, 22, 26] : [9, 7, 12], borda: antigo ? .7 : .25, duplo: .7, prisma: antigo ? N('lente/ranhura') : null, prismaM: .12, forcaPrisma: 1.1, amarelo: am, textAmarelo: textura(base, 'lente/farol', 'cor', lo), metrosAmarelo: .25 });
+  M.lanterna = criaVidro({ esp: .003, absorve: [20, 20, 20], borda: 0, duplo: .8, prisma: N('lente/gomo'), prismaM: .08, forcaPrisma: 1.2, cor: L(.62, .010, .012), tinta: 1 });
+  M.lente_re = criaVidro({ esp: .003, absorve: [12, 10, 16], borda: 0, duplo: .8, prisma: N('lente/gomo'), prismaM: .08, forcaPrisma: 1.2, cor: L(.80, .81, .82), tinta: .72 });
+  M.refletivo = criaVidro({ esp: .004, absorve: [20, 20, 20], borda: 0, duplo: 1, prisma: N('lente/prisma'), prismaM: .048, forcaPrisma: 1, cor: L(.70, .012, .012), tinta: 1 });
 });
 /** Esconde os tracinhos e ponteiros modelados quando o mostrador vivo desenha os dele. */
 export function limpaQuadro(raiz, aneis = true) { const r = aneis ? /^(ponteiro|marca)$/ : /^(ponteiro|marca|cromado)$/; raiz.traverse((x) => { if (x.isMesh && r.test(x.material.name)) { let p = x; while (p && p.name !== 'quadro') p = p.parent; if (p) x.visible = false; } }); }
