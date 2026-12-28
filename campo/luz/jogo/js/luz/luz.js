@@ -1,5 +1,6 @@
 // Ponto único de entrada da luz: junta céu, sombra, sondas, noite e revelação. O jogo só fala com este arquivo.
 import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js';
+import { Fumaca } from './fumaca.js';
 import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js';
 import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js';
 import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js';
@@ -40,6 +41,7 @@ export class Luz {
   constructor({ renderer, scene, camera, U, qualidade = 'alta', area, pegaLuzes = () => [], loja = null }){
     this.r = renderer; this.scene = scene; this.cam = camera; this.U = U; this.q = QUALIDADES[APELIDO_Q[qualidade] || qualidade]; this.nome = APELIDO_Q[qualidade] || qualidade; this.rel = relogio(renderer);
     this.mapa = new Mapa(area); this.sombra = new SombraSol({ renderer, scene, uniforms: ULUZ, qualidade: this.q }); this.noite = new Noite({ uniforms: ULUZ, mapa: this.mapa, qualidade: this.q }); this.sondas = new Sondas({ uniforms: ULUZ, mapa: this.mapa }); this.uCeu = uniformesCeu(); this.ceu = new Ceu({ renderer, scene, uniforms: this.uCeu, uniformsRua: ULUZ, U, qualidade: this.q }); this.revela = new Revelacao({ renderer, camera, uniformsLuz: ULUZ, qualidade: this.q, relogio: this.rel });
+    this.fumaca = new Fumaca({ renderer, camera, U, uniforms: ULUZ, glsl: GLSL_LUZ, base: new URL('./fumaca-', import.meta.url).href }); this.revela.fumaca = this.fumaca;
     this.pegaLuzes = pegaLuzes; this.loja = loja; this.pronta = false; this.antes = new THREE.Vector3(1e9, 0, 0); this.yaw = null; this.vivas = [];
   }
   qualidade(n){ n = APELIDO_Q[n] || n; if (n === this.nome || !QUALIDADES[n]) return; this.nome = n; this.q = QUALIDADES[n]; this.sombra.qualidade(this.q); this.noite.qualidade(this.q); this.ceu.qualidade(this.q); this.revela.qualidade(this.q); }
@@ -67,7 +69,8 @@ export class Luz {
     this.rel.mede('ceu', () => this.ceu.update(c, e, dt, t, tudo)); this.rel.mede('sombra', () => this.sombra.update(c, sd, solVe > .02 ? Math.min(1, solVe * 1.5) : 0, t, tudo));
     if (this.sujo && this.pronta){ this.sujo = false; this.lista = this.base.concat(...this.donos.values()); this.noite.assa(this.lista); if (this.noite.cheias) console.warn(`Luz: ${this.noite.cheias} casas de 8 m com mais de 16 luzes paradas; as mais fracas dali não entram`); }
     const trocou = this.escolheTrecho(tudo); if (this.ass){ const nt = this.ass.j.lampadas ? 1 : 1 - Math.min(1, U.lampOn.value * 1.5); ULUZ.uAs0.value.w = this.semAssado ? 0 : nt; if (nt > .003 && !this.semAssado) this.rel.mede('assado', () => this.ass.passo(sd, SC.copy(U.sunCol.value).multiplyScalar(solVe > .02 ? 1 : 0), U.amb.value, U.lampOn.value, trocou)); }
-    this.noite.anda(U.lampOn.value > .02 ? this.vivas : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
+    if (this.fumaca.viva){ this.fumaca.passo(dt, t); const n = this.scene.fog; this.revela.nev = n ? { r: n.color.r, g: n.color.g, b: n.color.b, d: Math.min(n.density, .004) } : null; }
+    this.noite.anda(U.lampOn.value > .02 ? (this.fumaca.viva ? this.fumaca.luzes.concat(this.vivas) : this.vivas) : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
     const y = Math.atan2(c.matrixWorld.elements[8], c.matrixWorld.elements[10]); let g = this.yaw === null ? 0 : y - this.yaw; g -= Math.round(g / 6.28318) * 6.28318; this.yaw = y; if (tudo) this.revela.zera = true;
     this.revela.ajusta({ tom: this.tv, solDir: sd, solCor: U.sunCol.value, solVe, neblina: e.neblina, dens: U.fogDensity.value, dt, t, chuva: this.q.taps ? sm(U.rain.value, .05, .4) * .8 : 0, feixes: U.lampOn.value > .05 ? { fixas: this.lista || [], vivas: this.vivas, forca: U.lampOn.value * (.0014 + .0085 * U.rain.value + .02 * (e.neblina || 0)) } : null, giro: [Math.max(-.02, Math.min(.02, g * .35)), 0] });
     // carros: { x, y (chão), z, dx, dz (para onde aponta), c (comprimento), l (largura), h (altura), vao (vão livre), cai (caída do chão por metro no eixo) }; os 24 mais perto

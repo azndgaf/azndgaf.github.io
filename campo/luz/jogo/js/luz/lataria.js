@@ -21,7 +21,7 @@ export class Lataria {
         } }`);
       // à noite cada poste, farol e vitrine da grade vira uma mancha de brilho no verniz: é ela que corre pela chapa e dá volume ao carro
       if (f.includes('vec3 luzes(vec3 P') && f.includes('varying vec3 vLW')) f = f.replace('void main() {', `vec3 brilhoLuzes(vec3 P, vec3 N, vec3 V, float a){ vec2 q = (P.xz - uG.xy)/8.; vec3 s = vec3(0.); if(uNoiteOn < .004 || q.x < 0. || q.y < 0. || q.x >= uG.z || q.y >= uG.w) return s; 
-        for(int k = 0; k < 2; k++){ vec4 v = lz((int(q.y)*int(uG.z) + int(q.x))*TX_LUZ + k, 0.); for(int e = 0; e < 4; e++){ if(v[e] < 0.) return s*uNoiteOn; int id = int(v[e]); vec3 l = normalize(lz(id*3, uGl.x).xyz - P), h = normalize(l + V); float nh = max(dot(N, h), 0.), nl = max(dot(N, l), 0.); if(nl < .01 || nh < .8) continue; float a2 = a*a, d = nh*nh*(a2 - 1.) + 1.; float D = a2/(d*d); if(D < .02) continue;
+        for(int k = 0; k < 2; k++){ vec4 v = lz((int(q.y)*int(uG.z) + int(q.x))*TX_LUZ + k, 0.); for(int e = 0; e < 4; e++){ if(v[e] < 0.) return s*uNoiteOn; int id = int(v[e]); vec3 l = normalize(lz(id*3, uGl.x).xyz - P + 1e-5), h = normalize(l + V + 1e-5); float nh = max(dot(N, h), 0.), nl = max(dot(N, l), 0.); if(nl < .01 || nh < .8) continue; float a2 = a*a, d = nh*nh*(a2 - 1.) + 1.; float D = a2/(d*d); if(D < .02) continue;
           float nv = max(dot(N, V), .05), g = .5/max(mix(2.*nl*nv, nl + nv, a), .01), F = .04 + .96*pow(1. - max(dot(V, h), 0.), 5.); s += min(umaLuz(id, P, N, 1.)*.44*D*g*F, vec3(24.)); } } return s*uNoiteOn; }
       void main() {`.replace('TX_LUZ', TX)).replace('#include <aomap_fragment>', `#include <aomap_fragment>
         #ifdef USE_CLEARCOAT
