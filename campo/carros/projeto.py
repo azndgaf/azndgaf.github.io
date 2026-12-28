@@ -14,7 +14,9 @@ def warp(a,b,passo=.02):
         if x-A[-1]>passo and y-B[-1]>passo*.6: A.append(x);B.append(y)
     f=PchipInterpolator(A,B); s0=(B[1]-B[0])/(A[1]-A[0]); s1=(B[-1]-B[-2])/(A[-1]-A[-2]); a0,a1,b0,b1=A[0],A[-1],B[0],B[-1]
     return lambda t:np.where(t<a0,b0+(t-a0)*s0,np.where(t>a1,b1+(t-a1)*s1,f(np.clip(t,a0,a1))))
+import os
 from especiais import ESP
+BIT=json.load(open('/home/claude/atelie/bitolas.json')); SVG='/home/claude/campo-repo/campo/marca/placas'
 def projeta(id_,molde=None,**mais):
     q=CAT[id_]; t=copy.deepcopy(CARROS[molde or MOLDE.get(id_,'hatch')]); m=q['medidas_mm']; s=q['silhueta']; wb=m['entre_eixos']/1000; X=lambda k:s[k]['x']/1000+wb/2; Z=lambda k:s[k]['z']/1000
     W=m['largura']/1000; H=m['altura']/1000; Ct=Casca(t); kt=Ct.k; (xb,zb),(xt,zt),cv=t['parabrisa']; (vb,vz),(vt,vzt),vcv=t['vigia']; teto_t=max(z for _,z in t['curvas']['teto']); xp=[x for x,z in t['curvas']['teto'] if z==teto_t][0]
@@ -109,4 +111,8 @@ def projeta(id_,molde=None,**mais):
     if q['montadora']=='doppelganger': c['moldura']=8
     esp_=ESP.get(id_); 
     if esp_: c=esp_(c,q,dict(X=X,Z=Z,wb=wb,W=W,ang=lambda ch,y,z:float(np.degrees(np.arctan2(y,abs(Casca(c).da_ponta([[y,z]],1 if ch=='f' else -1)[0][0]-c['centro'][ch][0]))))))
-    c['cor']=q['cores'][0]['hex']; c['nome']=q['nome']; c['id']=id_; return de(c,**{a:v for a,v in mais.items() if not a.startswith('usa_')})
+    b_=BIT.get(id_); 
+    if b_: c['bit_f'],c['bit_t']=b_[0]/2000,b_[1]/2000        # bitola da ficha, no limite do que cabe na caixa de roda
+    if 'placas_svg' not in c and os.path.exists(f'{SVG}/{id_}.svg'): c['placas_svg']=id_
+    if id_=='racha': c['placas_dy']=-.055
+    c['cor']=q['cores'][0]['hex']; c['nome']=q['nome']; c['id']=c['id_']=id_; return de(c,**{a:v for a,v in mais.items() if not a.startswith('usa_')})

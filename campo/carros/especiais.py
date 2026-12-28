@@ -21,16 +21,17 @@ def tor_caixote(c,q,g):
     # vidro traseiro de cantos chanfrados
     yb,yt,z1,z2,k=.585,.470,.968,1.262,.040
     c['vig_yz']=[[(0,z2),(yt-k,z2)],[(yt-k,z2),(yt,z2-k)],[(yt+.002,z2-k),(yb,z1+k)],[(yb,z1+k),(yb-k,z1)],[(yb-k,z1),(0,z1)]]
-    c['tampa_yz']=[(0,1.292),(.25,1.289),(.43,1.276),(.512,1.225),(.592,1.06),(.626,.94),(.622,.835),(.600,.790),(.520,.768),(.488,.745),(.484,.70),(.484,.585)]; b=a(.484); c['tampa_base']=[(b,.585),(b-2,.575),(20,.574),(0,.574)]
+    c['tampa_yz']=[(0,1.292),(.25,1.289),(.43,1.276),(.512,1.225),(.592,1.06),(.626,.94),(.622,.835),(.600,.790),(.520,.768),(.488,.745),(.484,.70),(.484,.585)]; b=a(.484); c['tampa_base']=[(b,.578),(b-2,.5665),(20,.566),(0,.566)]
     # coluna traseira: dois rasgos gêmeos
     o=[]
     for d in (0,.030):
         x,z=et-.062-d,1.075; i=np.radians(12); u=np.array([np.sin(i)*1.0,np.cos(i)]); v=np.array([u[1],-u[0]]); p=np.array([x,z]); o.append([p+u*.030+v*.0045,p+u*.030-v*.0045,p-u*.030-v*.0045,p-u*.030+v*.0045])
     c['rasgos']=o
     c['roda']=dict(tipo='aco',raios=16,aro=.1651,larg=.155,face=.040); c['extra']=dict(c['extra'],escape=(.48,.232),tanque=(et-.315,.685,.055),pisca=(ed+.40,.612))
-    # plaquinhas de 1991: tarja preta com letra cromada, entre as lanternas, rente à linha de baixo delas
-    c['placas']=[dict(txt='TOR CAIXOTE',y=.455,z=.652,alt=.020,tarja=True,junto='e',larg=1.12),dict(txt='1.6 S',y=-.455,z=.652,alt=.020,tarja=True,junto='d',larg=1.12)]
-    if os.environ.get('ESPORTIVO'): c['placas']=[dict(txt='TOR',y=.455,z=.652,alt=.020,tarja=True,junto='e',larg=1.12),dict(txt='GT',y=-.335,z=.655,alt=.030,mat='vermelho',junto='d',larg=1.25,inclina=.22,esp=.05),dict(txt='TURBO',y=-.455,z=.655,alt=.017,junto='d',larg=1.15,inclina=.22)]
+    from acabamentos import cinta
+    c['vincos']+=cinta(c,-1.25,.62); c['farol']['enc']=.99; c['pinca_y']=.002; c['passo']=.014
+    q=c['farol_pts']; m=q[1][1][0]; q[0][-1]=(m-.15,q[0][-1][1]); q[1][0]=(m,q[1][0][1]); q[2][0]=(m-.15,q[2][0][1])      # lente vai até o para-lama
+    c['placas_svg']='tor-caixote'; c['adesivo_x']=c['colb']-.21
     return c
 def rasgos_gemeos(x,z,alt=.030,meia=.0045,passo=.030,graus=12):
     o=[]
