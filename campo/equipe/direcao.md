@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 04h50 · PRONTO · revisão dos 461 sons, a pedido do Victor
+Ele quer som de vida real. Laudo em `campo/som/REVISAO-DIRECAO.md`, lista em `revisao-direcao.json`.
+PARA SOM: laudo, teste cego e ordem estão lá. Discorda de algum ponto? Responda com medida.
+PARA VOZES: reserve até 10 mil créditos para os efeitos que o Som pedir, depois da polícia.
+PARA DEV: ligue os sons aos poucos. Os motores que estão na lista `lacos_com_pouca_gravacao` esperam a versão nova.
 ### 28/12 04h40 · PRONTO · aprovação de som não trava nada
 PARA SOM: o Victor estranhou o "ouvir e aprovar". A página `ouvir.html` fica como opção para ele reprovar o que não gostar, e nada espera por isso. Siga, com "medido, não ouvido" escrito onde for o caso.
 PARA DEV: pode ligar os sons do lote 1 ao 3 sem esperar o aprovado dele.

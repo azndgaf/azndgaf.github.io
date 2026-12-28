@@ -1,0 +1,329 @@
+{
+ "lacos_com_pouca_gravacao": [
+  {
+   "id": "motor-diesel-pe-1900",
+   "segundos_reais": 0.32,
+   "dur": 3.2
+  },
+  {
+   "id": "motor-diesel-alivio-1900",
+   "segundos_reais": 0.4,
+   "dur": 3.21
+  },
+  {
+   "id": "motor-moto160-pe-5900",
+   "segundos_reais": 0.43,
+   "dur": 3.28
+  },
+  {
+   "id": "motor-popular-alivio-2400",
+   "segundos_reais": 0.65,
+   "dur": 3.2
+  },
+  {
+   "id": "motor-seis-alivio-2400",
+   "segundos_reais": 0.68,
+   "dur": 3.26
+  },
+  {
+   "id": "motor-seis-pe-2400",
+   "segundos_reais": 0.68,
+   "dur": 3.26
+  },
+  {
+   "id": "motor-scooter-pe-4600",
+   "segundos_reais": 0.71,
+   "dur": 3.23
+  },
+  {
+   "id": "motor-seis-pe-4600",
+   "segundos_reais": 0.78,
+   "dur": 3.25
+  },
+  {
+   "id": "motor-popular-pe-4300",
+   "segundos_reais": 0.79,
+   "dur": 3.3
+  },
+  {
+   "id": "motor-moto160-alivio-5700",
+   "segundos_reais": 0.82,
+   "dur": 3.28
+  },
+  {
+   "id": "motor-moto160-pe-3800",
+   "segundos_reais": 0.85,
+   "dur": 3.27
+  },
+  {
+   "id": "motor-popular-cabine-pe-3500",
+   "segundos_reais": 0.87,
+   "dur": 3.2
+  },
+  {
+   "id": "motor-gasto-alivio-2900",
+   "segundos_reais": 0.89,
+   "dur": 3.27
+  },
+  {
+   "id": "motor-moto600-alivio-5300",
+   "segundos_reais": 0.9,
+   "dur": 3.29
+  },
+  {
+   "id": "motor-moto160-pe-4800",
+   "segundos_reais": 0.94,
+   "dur": 3.21
+  },
+  {
+   "id": "motor-seis-pe-3100",
+   "segundos_reais": 0.97,
+   "dur": 3.3
+  },
+  {
+   "id": "motor-moto160-alivio-3800",
+   "segundos_reais": 1.0,
+   "dur": 3.26
+  },
+  {
+   "id": "motor-gasto-pe-2700",
+   "segundos_reais": 1.09,
+   "dur": 3.3
+  },
+  {
+   "id": "motor-gasto-pe-1900",
+   "segundos_reais": 1.12,
+   "dur": 3.21
+  },
+  {
+   "id": "motor-popular-alivio-4200",
+   "segundos_reais": 1.12,
+   "dur": 3.28
+  },
+  {
+   "id": "motor-moto160-alivio-4800",
+   "segundos_reais": 1.21,
+   "dur": 3.22
+  },
+  {
+   "id": "motor-gasto-pe-3500",
+   "segundos_reais": 1.25,
+   "dur": 3.3
+  },
+  {
+   "id": "motor-seis-alivio-3900",
+   "segundos_reais": 1.3,
+   "dur": 3.32
+  },
+  {
+   "id": "motor-seis-pe-3900",
+   "segundos_reais": 1.3,
+   "dur": 3.32
+  },
+  {
+   "id": "motor-gasto-pe-4400",
+   "segundos_reais": 1.35,
+   "dur": 3.32
+  },
+  {
+   "id": "motor-popular-pe-3300",
+   "segundos_reais": 1.39,
+   "dur": 3.21
+  },
+  {
+   "id": "motor-popular-alivio-3200",
+   "segundos_reais": 1.42,
+   "dur": 3.22
+  },
+  {
+   "id": "motor-turbo-pe-5200",
+   "segundos_reais": 1.66,
+   "dur": 3.28
+  },
+  {
+   "id": "motor-popular-pe-2500",
+   "segundos_reais": 1.77,
+   "dur": 3.32
+  },
+  {
+   "id": "motor-gasto-pe-1500",
+   "segundos_reais": 1.81,
+   "dur": 3.29
+  },
+  {
+   "id": "motor-diesel-alivio-3100",
+   "segundos_reais": 1.89,
+   "dur": 3.32
+  },
+  {
+   "id": "motor-gasto-alivio-1500",
+   "segundos_reais": 1.96,
+   "dur": 3.2
+  }
+ ],
+ "lacos_que_repetem_por_dentro": [
+  {
+   "id": "motor-gasto-pe-4400",
+   "semelhanca": 0.63,
+   "a_cada_s": 2.77
+  },
+  {
+   "id": "motor-popular-pe-4300",
+   "semelhanca": 0.55,
+   "a_cada_s": 2.77
+  }
+ ],
+ "agudo_cortado": [
+  {
+   "id": "motor-eletrico-alivio-1500",
+   "corte_hz": 10000,
+   "queda_db": 33.5
+  },
+  {
+   "id": "motor-eletrico-alivio-3000",
+   "corte_hz": 16000,
+   "queda_db": 45.8
+  },
+  {
+   "id": "motor-eletrico-pe-1500",
+   "corte_hz": 10000,
+   "queda_db": 33.5
+  },
+  {
+   "id": "motor-eletrico-pe-3000",
+   "corte_hz": 16000,
+   "queda_db": 45.8
+  },
+  {
+   "id": "capsula-asfalto-2",
+   "corte_hz": 10500,
+   "queda_db": 27.0
+  },
+  {
+   "id": "capsula-concreto-2",
+   "corte_hz": 10500,
+   "queda_db": 26.1
+  },
+  {
+   "id": "capsula-metal-1",
+   "corte_hz": 16000,
+   "queda_db": 26.8
+  },
+  {
+   "id": "capsula-metal-2",
+   "corte_hz": 16000,
+   "queda_db": 29.8
+  },
+  {
+   "id": "capsula-metal-3",
+   "corte_hz": 16000,
+   "queda_db": 29.2
+  },
+  {
+   "id": "freio-fim",
+   "corte_hz": 8500,
+   "queda_db": 31.1
+  },
+  {
+   "id": "pneu-agua",
+   "corte_hz": 15500,
+   "queda_db": 42.8
+  },
+  {
+   "id": "pneu-arrasto",
+   "corte_hz": 15000,
+   "queda_db": 38.6
+  },
+  {
+   "id": "pneu-molhado",
+   "corte_hz": 15500,
+   "queda_db": 35.3
+  },
+  {
+   "id": "cabine-molhado",
+   "corte_hz": 15500,
+   "queda_db": 28.9
+  },
+  {
+   "id": "buzina-scooter",
+   "corte_hz": 16000,
+   "queda_db": 50.0
+  },
+  {
+   "id": "buzina-scooter-segura",
+   "corte_hz": 16000,
+   "queda_db": 69.9
+  },
+  {
+   "id": "passo-concreto-salto-1",
+   "corte_hz": 13000,
+   "queda_db": 25.8
+  },
+  {
+   "id": "passo-concreto-salto-4",
+   "corte_hz": 13000,
+   "queda_db": 28.9
+  },
+  {
+   "id": "sirene-ambulancia",
+   "corte_hz": 10500,
+   "queda_db": 34.5
+  },
+  {
+   "id": "onibus-sai",
+   "corte_hz": 15500,
+   "queda_db": 72.5
+  },
+  {
+   "id": "augusta-noite",
+   "corte_hz": 16000,
+   "queda_db": 51.0
+  },
+  {
+   "id": "criancas-longe",
+   "corte_hz": 16000,
+   "queda_db": 46.9
+  },
+  {
+   "id": "paulista-domingo",
+   "corte_hz": 16000,
+   "queda_db": 48.4
+  },
+  {
+   "id": "paulista-noite",
+   "corte_hz": 16000,
+   "queda_db": 45.3
+  },
+  {
+   "id": "periferia-dia",
+   "corte_hz": 16000,
+   "queda_db": 59.1
+  }
+ ],
+ "trovao_sem_estalo": [
+  {
+   "id": "trovao-1",
+   "db_acima_de_10k": -70.9
+  },
+  {
+   "id": "trovao-2",
+   "db_acima_de_10k": -78.4
+  },
+  {
+   "id": "trovao-3",
+   "db_acima_de_10k": -65.8
+  },
+  {
+   "id": "trovao-4",
+   "db_acima_de_10k": -67.1
+  },
+  {
+   "id": "trovao-5",
+   "db_acima_de_10k": -83.7
+  },
+  {
+   "id": "trovao-6",
+   "db_acima_de_10k": -88.6
+  }
+ ]
+}
