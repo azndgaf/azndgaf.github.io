@@ -16,3 +16,5 @@ Mudanças: convertido para o esqueleto do jogo, 30 quadros por segundo, laço fe
 **Gente da rua (`rua-m.glb`, `rua-f.glb`, 28/12).** Da Microsoft Rocketbox (MIT): `gestic_talk_neutral_01` e `gestic_talk_relaxed_01` (conversa_fala), `gestic_listen_neutral_01` (conversa_ouve), `gestic_listen_accept_01` (conversa_concorda), `gestic_laugh_low` (conversa_ri), `umbrella_idle_01` (parado_guarda_chuva). Encostado, susto, olhar o céu, estender a mão, cobrir a cabeça, abrir e fechar o guarda-chuva, braços de copo, alça e guarda-chuva, e rastejar: feitos em código em `oficina/rua.mjs`.
 
 **Policial e abordagem (`policia-m.glb`, `policia-f.glb`, 28/12).** Feitos em código por este projeto (`oficina/policia.mjs`), sobre a respiração de `idle_neutral` da Microsoft Rocketbox (MIT). Nada de jogo ou filme.
+
+**Quem dirige (`aovolante.js`, 28/12).** Feito em código por este projeto, sobre a respiração sentada de `sit_chair_idle_neutral_01` da Microsoft Rocketbox (MIT). Cinto, air bag e aro simples também são nossos. Nada de jogo ou filme.

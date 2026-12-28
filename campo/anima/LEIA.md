@@ -11,6 +11,8 @@
 | `clipes/loja-m.glb`, `loja-f.glb` | porta, prateleira, pagar, sacolas, comer, beber, sentar, cama, geladeira |
 | `clipes/corpo-m.glb`, `corpo-f.glb` | levantar (9), sentar tonto, tropeço em quatro direções, parede ao lado e à frente |
 | `anima.js` | o que o jogo chama |
+| `aovolante.js`, `volante-dados.js` | quem dirige: mão no aro, troca de mão, marcha, pedais, corpo, olhar, batida, cinto e air bag |
+| `aovolante.html` | prova de quem dirige: doze carros, oito situações, seis jeitos |
 | `junto.html` | cena 2: tomar o Tor Quintal, com Física, Sistemas e Som ligados |
 | `corpo.js` | ponte com o corpo físico (`campo/fisica/corpo.js`) |
 | `objetos3d.js` | objetos e móveis de prova, só para o visor |
@@ -176,3 +178,15 @@ eu.cartao({ obj, maquina: () => b.maquina, aprovou, fim });   eu.recebe({ obj, d
 
 ## Falta
 Porta-malas de sedã, furgão e caçamba (só o hatch foi feito: era o único com medida). Blocos 3 a 7, e do 8 a caminhada assada para a multidão de longe (hoje só há o nível 2, com esqueleto).
+
+## Quem dirige
+Abrir `aovolante.html`. No jogo entra sozinho com o `ligar-anima.mjs`: o seu corpo em qualquer carro da frota nova e, a menos de 12 m da câmera, até dois motoristas da rua.
+```js
+import { novoMotorista, novoCinto } from './aovolante.js'; import { cabineDe } from './volante-dados.js';
+const m = novoMotorista(ator, { carro: cabineDe(linhaDaFrota), raiz, estilo: 'janela', semente: 7 });   // raiz: Object3D do carro, +Z frente, +X esquerda, zero no chão entre os eixos
+m.passo(dt, { esterco, v, ax, ay, az, marcha, trocando, rpm, gas, freio });  // m/s², eixos do carro: frente, esquerda, cima
+m.giro              // rad. O carro desenha o aro com ele (no jogo: c.giroV)
+m.batida(dx, dz)    // quanto a velocidade mudou, m/s, eixos do carro
+m.olho(pos, dt)     // câmera de dentro
+```
+Não há clipe: braço, perna e dedo são calculados a cada quadro sobre a respiração sentada, por isso serve a qualquer carro que diga onde estão o volante e o banco. Jeitos: `duas_maos`, `alta`, `janela`, `um_dedo`, `cambio`, `curvado`.
