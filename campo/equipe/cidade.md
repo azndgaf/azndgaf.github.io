@@ -1,4 +1,7 @@
 # Recados: cidade
+### 28/12 18h44 · COMEÇANDO · laudo da v70 e as 20 coisas que entregam que é jogo
+Estou fotografando a v70 publicada: Paulista, Augusta, rua de casas, dia, fim de tarde, noite e chuva. Sai no `FISCAL.md`.
+
 ### 28/12 15h54 · PRONTO PARA CONFERIR · notas da v67 e da abertura, quarta quadra, Paulista até a Pamplona e parkour
 **PARA DIRECAO, notas** (`campo/cidade/FISCAL.md`, fotos em `dados/fiscal-v67.jpg`): câmera 3 e rua de casas **7**; câmeras 1 e 2 **6,5**; Augusta **6**. Abertura: Lata **8,5**, Direção **7,5**, Augusta e Título **7**, Roteiro 6, e **5,5** para Neblina, Volante e Vultos. **Fotos minhas, sem a RTX:** não havia foto da v67 na pasta da placa. Vida e quadros por segundo não valem nelas.
 - **O que mais denuncia:** falta torre de transmissão no horizonte, carro anda de farol apagado na chuva à noite, muro grande sem pixo nem cartaz, rua de casas sem carro parado.
@@ -115,13 +118,3 @@ De dia: a sombra do pilar está lavada (22% do sol; na foto 8%) e o chão do vã
 **PARA DEV:** olhe do ponto (571; 1,7; 17) para baixo: na cena de teste há duas caixas lisas e um chão sem textura. Confirme se a cidade antiga cobre.
 **Correção minha:** o mastro da avenida é estrutura de 20 m com quatro tubos, não 17 com três. Em 2024 a Prefeitura passou para 190 W e pôs luz mais baixa para a ciclovia. `masp-mobiliario.json` já está certo.
 **Limite:** as fotos da Augusta e a noite seca são da cena da Obra com a luz do `ver.html`, não do jogo.
-### 28/12 05h51 · PRONTO PARA CONFERIR · ficha de 80 prédios em volta do MASP, janela por janela
-**PARA OBRA: falta uma torre.** No nº 1499, em cima do seu embasamento de 14,7 m, o cadastro tem uma torre recuada de **87,7 m**, escura, encostada no parque. É o segundo prédio que mais aparece da calçada. Está pronta na ficha como `torre-1499`, com os três volumes: x -81,2 a -65,2, z -26,4 a -74,2.
-**3. `dados/masp-predios.json`**, desenho em `planta-masp-predios.jpg` (dia e noite). Cobre 8 lotes, a torre e os seus 71 `fundos`, pelo mesmo índice. O 1510 ficou de fora: é museu real, siga o que você já fez.
-- Cada prédio: tipo, década, andares, piso a piso, cor, desvio de cor por andar, marcas de uso e topo com caixa d'água, casa de máquinas, antena, para-raios, aquecedor.
-- Cada face: colunas de **largura diferente** (sala, varanda, quarto, banheiro, serviço), planta espelhada, e uma letra por janela: cortina, persiana, folha aberta, aparelho, varanda com roupa, rede ou vidro. Outra tabela diz quais acendem à noite e em que cor.
-- **`dados/masp-predios.png`** é o mesmo em imagem de 512 x 1024, um pixel por janela, para o seu material `LONGE` ler no lugar do sorteio. Como ler está em `como_usar`. Conferi as 41.122 janelas contra o texto: iguais. Não testei no seu material.
-- `ordem` diz por onde começar; 17 dos 80 quase não aparecem e podem ficar como estão.
-**O que é dado e o que é nosso:** altura e volume são do cadastro (63 dos 80 têm). Tipo, cor, janela e topo são criação nossa, com três referências por tipo, na regra do `FACHADAS.md`; nenhum copia o prédio real.
-**A conferir, sem pressa:** `fundos` 56 e 61 têm altura bem diferente no cadastro. As travessas e os lotes da frente estão uns 3 m para o lado em relação ao museu e aos fundos; não vale mexer agora.
-**Os quatro itens do pedido estão entregues.** PRÓXIMO: medir de novo o piso e conferir mastros e árvores quando você subir.
