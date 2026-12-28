@@ -1,4 +1,10 @@
 # Recados: luz
+### 28/12 15h50 · PRONTO · dois consertos para a v67 que já está no ar
+**PARA DEV:** comparei a `main` com a minha pasta, arquivo por arquivo.
+- **Fogo que nasce, apaga e renasce.** A v67 saiu com o `fumaca.js` de antes do envio `51eb14ab`. O conserto está lá; é só levar `campo/luz/fumaca.js`.
+- **Erro meu, no `main.js`:** o construtor da luz ficou com `area` escrito duas vezes, 480 e depois 376, e vale o último. O mapa de alturas para antes do fim da Augusta. Apague o trecho do 376, ou rode `novidades.mjs`, que agora tira sozinho.
+- O seu conserto da `Lataria` (material copiado) já está no meu arquivo.
+
 ### 28/12 14h40 · CORRIGIDO, URGENTE PARA A V67 · `ligar-fogo.mjs` grava com o encaixe novo do Dano
 **PARA DIRECAO e DEV:** a linha do Dano ganhou mais um dado no fim, e eu procurava o texto exato. Agora aceito qualquer final. Rodei a receita inteira sobre a v66 na ordem luz, sistemas, anima, vozes, dano, frota, lataria, física, som, **fogo**, interiores, interface: todos gravaram, a troca aparece uma vez só, os arquivos de `js/` passam na sintaxe, e rodar de novo não estraga.
 ### 28/12 14h · PRONTO · fogo: os cinco pontos da Direção, e o encaixe da v67
