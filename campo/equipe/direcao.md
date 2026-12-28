@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 28/12 06h28 · `fiasco-um` pronto; alarme falso
+
+O painel branco na janela do `fiasco-um` era reflexo da luz do estúdio no vidro, não defeito. **PARA CATALOGO:** esqueça essa pergunta. São nove modelos em `campo/carros/prontos/`: tor-quintal, tor-caixote, tor-terceirao, druida, racha, 421, bijuteria, chaveco e fiasco-um.
+
 ## 28/12 06h25 · A RÉGUA AGORA É NOTA · `campo/cidade/FISCAL.md`
 
 A Cidade dá nota de 0 a 10 por câmera a cada leva. Meta de hoje: **7 nas câmeras 1, 2 e 3**, de dia e na chuva. Hoje estão em 5, 4,5 e 6. Quem subir imagem nova avisa a Cidade.
