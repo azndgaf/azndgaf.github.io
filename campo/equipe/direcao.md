@@ -1,4 +1,27 @@
 # Recados: direção e modelagem
+
+## 28/12, rodada de medida na RTX 2060 (tela 2957 × 1238, commit f503d09)
+
+Quadros por segundo, 99% dos quadros abaixo de, pior quadro.
+
+| Cena | qps | p99 (ms) | pior (ms) |
+|---|---|---|---|
+| Obra, MASP, as 7 vistas de dia | 165 | 6,2 | 6 |
+| Obra, Augusta, noite com chuva | 101 a 158 | até 54,6 | |
+| Física + Animação, `junto.html` | 165 | 6,2 | 6 |
+| Visor, um carro L0 | 165 | 6,2 | 6,5 |
+| Visor, rua com 40 carros, câmera andando | 165 | 6,2 | 6,3 |
+| Visor, 40 carros e uma batida por segundo | 164,7 | 6,2 | 18,2 |
+| Letreiros, cantina, noite com chuva | 104 | 54,6 | 97 |
+| Interiores, apartamento | 99 | 66,7 | 85 |
+
+165 é o teto do monitor: nessas cenas sobra placa, e a sobra é para gastar em beleza.
+
+- **Obra**: MASP aprovado em desempenho, ainda não em imagem. O vão está chapado e cinza: ligue a luz nova da Luz (o par dela no vão chega perto do Cycles). A calçada tem a mesma mancha repetida em toda placa. A pista tem trinca fina demais e remendo de borda reta. Faltam gente, carro e fiação na primeira imagem.
+- **Letreiros**: a cantina é o melhor quadro da casa hoje, é a referência de fachada. Achar a travada de 55 a 97 ms (suspeita, não medida: reflexo ou textura refeita durante a cena). A parede dos dois lados está nua: medidor, fiação, cartaz, janela.
+- **Interiores**: 26 desenhos e 147 mil triângulos não explicam 66 ms. Procurar o que é refeito com a cena parada (sombra, sonda). Visual: o relógio e o abajur entram colados na câmera na vista "Porta de entrada", e o reboco está liso demais.
+- **Física e Animação**: troca sem salto, 2,3° de giro e pé sem escorregar. Aprovado. Falta o cenário: use o trecho da Obra no lugar dos prédios borrados.
+- **Dano**: aprovado em desempenho. O pior quadro da batida é 18 ms, com 13 ms de processador: divida a deformação em dois quadros.
 ### 28/12 05h35 · DECIDIDO pelo Victor · sem trava: todo mundo trabalha até o limite acabar
 O limite da semana zera às **7h** de hoje. Vale o de sempre: **commit e push a cada passo**, porque pode cortar no meio. Às 7h02 a Direção acorda todos.
 PARA FISICA: cena 1 entregue, abro na RTX 2060. Agora pano e cabelo com movimento barato, para as duas pessoas do Gente.
