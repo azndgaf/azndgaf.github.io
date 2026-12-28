@@ -11,7 +11,7 @@ const V3 = THREE.Vector3, Qt = THREE.Quaternion, suave = (t) => { t = t < 0 ? 0 
 
 // ---------- clipes ----------
 const bufO = [0, 0, 0, 1];
-class Clipe { // leitura direta das trilhas: dá para misturar por osso, sem criar objeto por quadro
+export class Clipe { // leitura direta das trilhas: dá para misturar por osso, sem criar objeto por quadro
   constructor(c, ficha){ this.nome = c.name; this.dur = c.duration; this.ficha = ficha || {}; this.t = {}; this.obj = {}; this.pos = null; for (const k of c.tracks){ const i = k.name.lastIndexOf('.'), o = k.name.slice(0, i); if (o.startsWith('obj_')) (this.obj[o.slice(4)] ||= {})[k.name.endsWith('.quaternion') ? 'q' : 'p'] = k; else if (k.name.endsWith('.quaternion')) this.t[o] = k; else if (o === 'Bip01') this.pos = k; } }
   static acha(T, t){ let a = 0, b = T.length - 1; if (b < 1 || t <= T[0]) return 0; if (t >= T[b]) return b; while (b - a > 1){ const m = (a + b) >> 1; if (T[m] <= t) a = m; else b = m; } return a; }
   // objeto da cena (arma, bolsa, sacola...) no referencial da cena
@@ -107,7 +107,7 @@ export class Ator {
     if (M.par > .9 && v < .15 && this.nivel === 0 && V.liga && this.temTela){ if (Math.abs(g) > .61){ V.vira += dt; if (V.vira > .26 + this.sorte(58) * .2){ V.vira = 0; this._gira(g); return this._acao(dt, no); } } else V.vira = 0; g = 0; } else V.vira = 0; const mx = (v > .2 ? 5.5 : 3.2) * dt, d = lim(g * Math.min(1, dt * 9), -mx, mx); this.rumo = volta(this.rumo + d); this.lean += (lim(d / Math.max(dt, .001) * this.v * -.012, -.17, .17) - this.lean) * Math.min(1, dt * 6);
     pos.set(no.x, no.y || 0, no.z); this.rig.rotation.set(0, this.rumo, 0); this.rig.rotateZ(this.lean); if (this.nivel < 2) this._trejeito(M); this._fecha(dt, M.par > .5 ? 0 : 1, no); }
   // fixa um parado (arma nas mãos, bolsa, esperando...). Ele respira, vira e anda como os outros; null volta ao sorteio
-  fica(nome){ const c = nome && this.C[nome]; if (nome && !c) return false; if (this.fixo !== (nome || null)){ this.fixo = nome || null; this.quebra(.35); if (this.v < .1) this.mudou = true; if (nome){ this.parado = nome; this.tp = this.sorte(61) * c.dur; } } return true; }
+fica(nome, mistura = .35){ const c = nome && this.C[nome]; if (nome && !c) return false; if (this.fixo !== (nome || null)){ this.fixo = nome || null; this.quebra(mistura); if (this.v < .1) this.mudou = true; if (nome){ this.parado = nome; this.tp = this.sorte(61) * c.dur; } else if (!PARADOS.includes(this.parado)){ this.parado = PARADOS[0]; this.tp = 0; this.troca = 6 + this.sorte(63) * 8; } /* quem levanta não anda com a bacia de sentado */ } return true; }
   // escolhe o giro com passo mais perto do ângulo pedido; a sobra entra aos poucos, com o pé no ar
   _gira(g){ const G = Math.abs(g) * 57.2958, L = g > 0 ? 'esq' : 'dir', a = [60, 90, 120, 180].filter((x) => this.C[`virar_${L}_${x}`]).sort((x, y) => Math.abs(x - G) - Math.abs(y - G))[0]; if (!a){ this.rumo = volta(this.rumo + g); this.quebra(.3); return; } this.toca(`virar_${L}_${a}`, { vel: 1.25 + this.sorte(59) * .2, entra: .3, sai: .32 }); this.acao.auto = true; if (this.fixo && !/^parado_(solto|neutro|peso|olha|espera)$/.test(this.fixo)){ this.camada(this.fixo, { entra: .2 }); this.camFixa = true; } this.acao.sobra = g - Math.sign(g) * Math.abs(this.C[`virar_${L}_${a}`].ficha.vira) * Math.PI / 180; }
   // que parte de cada pé está no chão nesta fração do clipe: 0 nada, 1 calcanhar, 2 bola do pé (vem medido na ficha)
