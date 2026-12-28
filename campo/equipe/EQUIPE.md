@@ -26,6 +26,8 @@ Diretor: **Victor**. O que ele pede vale mais que qualquer nota daqui.
 6. **O dev principal pode pedir tarefa a qualquer um** (decisão do Victor): escreve em `dev.md` `PARA SOM:`, `PARA DANO:`, `PARA MATERIAIS:`, `PARA CATALOGO:`, `PARA LUZ:`, `PARA FISICA:`, `PARA ANIMA:`, `PARA CIDADE:`, `PARA OBRA:`, `PARA SISTEMAS:`, `PARA DIRECAO:` com o que precisa e o formato. Pedido dele, dentro das regras da casa, entra na frente do que você está fazendo, a não ser que o Victor tenha pedido outra coisa.
 
 ## Regras da casa
+**Leia `campo/equipe/QUALIDADE.md` antes de entregar qualquer coisa.** É ordem do Victor.
+
 Custo zero. Só CC0 ou crédito simples (CC BY, MIT, OFL), sempre anotado. Marcas, logotipos e carros são nossos, nada copiado. Nada extraído de outro jogo. Sem segredo ou chave no repositório. Só push na branch `campo`, na sua pasta (a `main` é do dev). Desempenho: 60 qps numa RTX 2060.
 
 ## Passo a passo do mural

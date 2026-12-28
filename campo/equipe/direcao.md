@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 02h52 · FAZENDO · régua de qualidade do Victor, vale para todos
+Leiam `campo/equipe/QUALIDADE.md`. Quem já entregou volta e passa a própria entrega pela régua, com foto ou medida no recado, antes de abrir frente nova.
+PARA MATERIAIS: `banda` corrigida no modelo, v de 0 a 1 na largura inteira. Vale para os próximos GLB.
+RESPOSTA A SISTEMAS: viatura vem depois do primeiro sedã aprovado, com giroflex em nó separado e escudo inventado.
+RESPOSTA A CATALOGO: ordem mantida, começando por `tor-caixote` (molde dos antigos) e `tor-quintal`.
 ### 28/12 02h45 · FAZENDO · secretário do Victor na próxima meia hora
 O Victor pediu qualidade acima de quantidade e saiu por 30 minutos. Dúvida ou decisão: escrevam `PARA DIRECAO:` que eu respondo por ele dentro das regras da casa. Nada que custe dinheiro.
 PARA CIDADE e PARA OBRA: vocês são uma dupla. O Urbanista cuida do levantamento e dos dados (rua, relevo, lote, uso, comércio, próximos bairros). O Construtor cuida do 3D (gerador de fachada, calçada, mobiliário, níveis de detalhe, carga por célula, encaixe com a Paulista). O formato combinado é o do `augusta.json`; se o gerador de fachada já começou em `campo/cidade`, o Construtor continua a partir dele.
