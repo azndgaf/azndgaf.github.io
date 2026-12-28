@@ -56,6 +56,9 @@ for f in FX:
         if p['tecnica'] == 'toldo': alvo['toldo'] = [p['x'], min(p['y']+p['alt']/2, alvo['vao']+.07) if F else p['y']+p['alt']/2, p['larg'], p['alt'], p['fundo']]
     if f['id'] == 'cantina-tia-zuleika': alvo['frente_loja'] = dict(porta=[1.2, 2.46], vidro=[.86, 2.56, .745, 2.46])      # medida fabricada pelo Materiais
     alvo['bandeira'] = any(p['tecnica'] == 'bandeirola' for p in pc)
+# decisão da Direção (28/12): o ponto o1:2 é da Panificadora Flor da Augusta, com o interior dos Interiores. A ficha de letreiro fabricado ainda não existe; vale o do nosso atlas, com luminária por cima
+_p = por['o1']['terreo'][2]; _p.clear(); _p.update(tipo='loja', larg=4.4, ramo='padaria', aberta=True, loja='padaria-flor-da-augusta', nome='Panificadora Flor da Augusta', atlas='Panificadora Flor da Augusta', vao=2.7, placa=[0.0, 3.2, 3.4, .85, .8], bandeira=False, sem_lixo=True,
+  pecas=[dict(id='fachada', tecnica='lona com luz por trás', onde='fachada', x=0.0, y=3.2, larg=3.4, alt=.85, fundo=.12, na_fachada=True, luz=.8)])
 D['lotes'].sort(key=lambda l: (l['lado'], l['frente'][0][1]))
 D['fundos'] = [dict(altura_m=f['altura_m'], contorno=f['contorno']) for f in L['fundos'] if 495 < sum(p[0] for p in f['contorno'])/len(f['contorno']) < 645 and 66 < sum(p[1] for p in f['contorno'])/len(f['contorno']) < 172]
 # ---------- mobília: posição do levantamento, assentada na distância certa da guia
@@ -86,7 +89,7 @@ m('semaforo', G, 169.6, .5, giro=90, espelho=True); m('semaforo_ped', H, 169.9, 
 m('placa_rua', G, 170.8, 1.5, giro=0, nomes=['RUA AUGUSTA']); m('placa_rua', H, 170.8, 1.5, giro=0, nomes=['RUA LUÍS COELHO'])
 m('placa', G, 88, .4, giro=0, qual='proibido_estacionar'); m('placa', H, 121, .4, giro=0, qual='velocidade_40'); m('placa', G, 152.5, .4, giro=0, qual='proibido_estacionar'); m('hidrante', H, 78, .5, giro=0)
 # limite do mapa, até o dev abrir a quadra seguinte: tapume de obra
-M += [dict(tipo='tapume', x=566.5, z=190, giro=180, larg=24), dict(tipo='tapume', x=546, z=177.5, giro=90, larg=17), dict(tipo='tapume', x=592, z=178.6, giro=-90, larg=17)]
+M += [dict(tipo='tapume', x=569, z=190, giro=180, larg=48), dict(tipo='tapume', x=546, z=177.5, giro=90, larg=17), dict(tipo='tapume', x=592, z=178.6, giro=-90, larg=17)]
 # inventário da calçada, do Urbanista: tampa, poço, corte, papel, bicicleta e venda de rua de dia útil. Chiclete vai no material, na mesma densidade
 def miudeza(n, x, z):
     Q = json.load(open(A+f'/../../cidade/dados/miudeza-{n}.json')); L = []
@@ -94,7 +97,7 @@ def miudeza(n, x, z):
         t = c['tipo']
         if t in ('tampa_ret', 'tampa_redonda', 'corte'): L.append([dict(tampa_ret='ret', tampa_redonda='red', corte='corte')[t], c['x'], c['z'], c['giro'], *c['tam']])
         elif t == 'papel': i, h = dict(guardanapo=(6, .14), copo=(11, .13), folheto=(7, .2)).get(c['que'], (8, .24)); L.append(['papel', c['x'], c['z'], 0, i, h])
-        elif t == 'bicicleta' and 'M' in globals(): M.append(dict(tipo='bicicleta', x=c['x'], z=c['z'], giro=c['giro']))
+        elif t == 'bicicleta' and 'M' in globals() and not (570 < c['x'] < 577 and 93 < c['z'] < 98): M.append(dict(tipo='bicicleta', x=c['x'], z=c['z'], giro=c['giro']))
         elif t == 'camelo' and 'util' in c['dias'] and c['vende'][:4] in ('guar', 'mesa', 'pano'): M.append(dict(tipo='camelo', x=c['x'], z=c['z'], giro=c['giro'], vende=dict(guar='agua', mesa='mesa', pano='livro')[c['vende'][:4]]))
     return dict(x=x, z=z, fonte=f'campo/cidade/dados/miudeza-{n}.json', coisas=L)
 D['miudeza'] = miudeza('quadra1', [555, 582], [20, 150])

@@ -2,7 +2,7 @@
 //   node campo/luz/ligar.mjs PASTA/paulista        (a luz primeiro)
 //   node campo/obra/ferramentas/ligar-masp.mjs PASTA/paulista [--ver]
 // Copia obra/ (código, dados do MASP, texturas), o vesteObra do Materiais e a luz assada do MASP novo; em main.js faz três trocas por texto. Se um trecho não existir, avisa e não grava nada.
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { execFileSync } from 'node:child_process';
 const C = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), P = path.resolve(process.argv[2] || 'paulista'), VER = process.argv.includes('--ver'), F = P + '/js/main.js'; let s = fs.readFileSync(F, 'utf8'); const falta = [], ASSADO = (fs.readFileSync(C + '/luz/masp.html', 'utf8').match(/dados\/(masp[\w-]*)'/) || [])[1] || 'masp-15';      // o nome que a página da Luz usa hoje
 if (s.includes('MASP novo (campo/obra)')){ console.log('já ligado: só atualizo os arquivos'); } else {
   const troca = (nome, re, fn) => { if (!re.test(s)) falta.push(nome); else s = s.replace(re, fn); }, v = (s.match(/shared\.js\?v=(\d+)/) || [])[1] || '';
@@ -25,3 +25,4 @@ cp('letreiros/masp/obra.js', 'letreiros/masp/obra.js'); for (const m of fs.readF
 cp('letreiros/folha/folha.js', 'letreiros/folha/folha.js'); for (const f of ['cor', 'alfa', 'det']) cp(`letreiros/folha/folhas_${f}.webp`, `letreiros/folha/folhas_${f}.webp`);
 for (const e of ['bin', 'json']) cp(`luz/dados/${ASSADO}.${e}`, `js/luz/${ASSADO}.${e}`);
 const tam = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((t, f) => t + (f.isDirectory() ? tam(d + '/' + f.name) : fs.statSync(d + '/' + f.name).size), 0); console.log(`MASP novo ligado em ?masp=novo. obra/ ${(tam(P + '/obra') / 1e6).toFixed(1)} MB, letreiros/ ${(tam(P + '/letreiros') / 1e6).toFixed(1)} MB`);
+try { console.log(execFileSync('node', [C + '/obra/ferramentas/ligar-augusta.mjs', P], { stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim()); } catch (e){ console.error('MASP ligado, Augusta não: ' + (e.stderr || e)); }

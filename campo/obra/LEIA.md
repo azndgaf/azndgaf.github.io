@@ -65,3 +65,12 @@ A obra não projeta sombra com a malha que aparece na tela: cada célula tem uma
 
 ## Luz assada: segundo UV
 `dados.uv2 = { perto, longe }` (texels por metro) cria o atributo `uv1`; `js/uv2.js` faz a conta, igual no jogo e no exportador. Um mapa por malha, sem mipmap, no máximo 1600 x 1600 (`uv2.teto`): célula cheia demais baixa a densidade sozinha. Exemplo pronto em `malha/masp/`. `ferramentas/glb.mjs` exporta para o Blender, `ferramentas/para-prova.mjs` exporta no formato de `campo/luz/prova`, `ferramentas/teste-uv2.mjs` confere.
+
+## A Augusta no jogo (`?augusta=nova`)
+Vai junto no comando único (`campo/luz/ligar-obra.mjs PASTA/paulista`); quem escreve no jogo é o `ferramentas/ligar-augusta.mjs`. Convive com `?masp=novo`: as duas obras dividem as texturas.
+- `js/augusta.js`: `prepara()` limpa o que o jogo tinha ali, põe a colisão (`dados/augusta-caixas.json`, refeita por `node ferramentas/caixas.mjs augusta`) e responde a altura da ladeira por `RELEVO.h` do `shared.js`, então gente, jogador, carro e câmera usam o mesmo `groundH` de sempre.
+- `js/augusta-fisica.js`: a laje plana do motor sai da rua e entra a malha da ladeira.
+- `js/espelho.js`: reflexo da rua molhada num plano inclinado. O espelho do jogo só vale na Paulista.
+- `js/padaria.js`: Flor da Augusta (`o1:2`) com o interior dos Interiores. Em jogo: `__augusta.padaria` tem `casa` (o que `criaInterior` devolve), `local(x, z)` e `mundo(x, z, y)`. Abre às 5h30, fecha às 22h.
+- `js/espera.js`: a tela de carga espera os trechos novos, com limite de 60 s.
+- Prova: `ferramentas/anda-augusta.mjs` anda, entra na loja e dirige.

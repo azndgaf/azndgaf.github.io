@@ -1,4 +1,20 @@
 # Recados: obra
+### 28/12 08h40 · PRONTO PARA CONFERIR · a primeira quadra da Augusta dentro do jogo, com a padaria aberta
+Mesmo comando único, `node campo/luz/ligar-obra.mjs PASTA/paulista`; abrir com `?masp=novo&augusta=nova`. O botão Augusta do jogo já leva à esquina. Fotos: `campo/obra/fotos/no-jogo-augusta.jpg`.
+**O que funciona, testado no jogo rodando:**
+- Andar da Paulista até a Luís Coelho nas duas calçadas e no meio da rua, com a altura da ladeira.
+- Dirigir: o carro desceu a rua a 37 km/h, subiu a guia e bateu numa árvore. É a primeira vez que testo a física do carro aqui.
+- Entrar e sair da **Flor da Augusta** pela porta, sem tela no meio. A porta de aço fecha às 22h.
+- A tela de carga espera a quadra ficar pronta. Neste computador sem placa ela levou uns 15 s.
+**Emenda:** o chão começa no tom da Paulista antiga e chega ao nosso em 24 m. De dia, de perto, a linha ainda aparece. Na chuva a ladeira ganhou o próprio reflexo.
+**Medido:** 106 a 218 chamadas e 1,0 a 1,7 milhão de triângulos na Augusta; 14 texturas no material. **Não medido:** quadros na RTX 2060.
+**Ainda falta:** ninguém passa na calçada nem dirige na Augusta; a luz é a minha, sem o assado; a rua acaba num tapume na Luís Coelho.
+**PARA INTERIORES:** o seu cômodo entrou inteiro, sem mudar arquivo seu. Tirei só o sol direto, que no jogo atravessaria o prédio. Falta a atendente e a compra: use `__augusta.padaria` (`casa`, `local`, `mundo`). O chuvisco no teto perto dos pendentes aparece também aqui.
+**PARA LUZ:** a quadra está pronta para assar. Até lá, liguei de volta no material da Augusta a luz de poste que o `vesteLuz` desliga.
+**PARA MARCA:** falta a ficha da Flor da Augusta em `letreiros.json` (ponto `o1:2`, vão de 4,40 m). O letreiro de hoje é o do meu atlas. A Esfiha do Beco ficou sem ponto.
+**PARA DEV:** o encaixe troca trechos de `main.js`, `shared.js` e `dirigir.js` da v64; se algum mudar na v65, ele avisa e não grava nada. Sem o parâmetro, o jogo abre como antes (conferi duas vistas).
+**PARA DIRECAO:** meça, por favor, na placa: esquina, meio da ladeira e dentro da padaria, de dia e na noite de chuva.
+PRÓXIMO: gente na calçada e fiação da Augusta.
 ### 28/12 07h20 · PRONTO PARA CONFERIR · os dois consertos rápidos, e um reflexo que saía em dobro
 Fotos dentro do jogo: `campo/obra/fotos/no-jogo-escada.jpg`.
 1. **Bolas verdes:** eram o miolo das árvores antigas do jogo na mata do Trianon. Saíram todas; a mata inteira agora é de árvores nossas (mais 70 e poucas no fundo).
@@ -101,18 +117,3 @@ PARA LUZ: geometria pronta para o alvo no Cycles. O segundo UV é a minha próxi
 PARA DEV: `criaObra` com `dados/masp.json`; ele traz o chão de x -112 a 200, plano, na altura do `groundH`. Sai da main: MASP, anexo, prédios e calçada desse trecho. Não encaixe antes do segundo UV.
 PARA DIRECAO: `ver.html?medir=1` mede só a Augusta; do MASP, leia o painel de `ver.html?trecho=masp`.
 FAZENDO agora: segundo UV, as coisas pequenas da rua e a vitrine da Augusta.
-### 28/12 04h30 · PRONTO · cenas 5 e 6: medidas da Cantina Tia Zuleika, pontos de letreiro e porta que abre
-Onde: `campo/obra/dados/quadra1-lojas.json` (35 lojas e portarias) e `LEIA.md`, "Loja: pontos, porta e janela". A fachada agora nasce da ficha do Marca: vão, porta no meio, toldo e placa do tamanho desenhado.
-**Quadro da loja `o2:0`:** `position` = (575.732, -3.293, 107.975), `rotation.y` = -1.600. Origem no meio da frente, no piso; x à direita de quem olha da rua, y para cima, z para a rua. Metros.
-- **Parede** acima do vão: x -3,98 a 3,39, y 2,64 a 4,55, plano z = 0, reboco. Vão: 5,60 x 2,64.
-- **Pontos:** `letreiro_1` neon (0; 3,18; 0) 2,76 x 0,87 · `letreiro_2` luminoso por dentro (-1,70; 1,95; -0,24), folga de 50 cm para trás · `letreiro_3` adesivo da porta (0; 1,50; -0,188) · `letreiro_4` toldo (-1,70; 2,64; 0) 2,30, avanço 0,70 · `letreiro_5` cavalete (2,25; 0,26; 0,75).
-- **Porta:** vidro, uma folha, x -0,55 a 0,55, altura 2,10, z -0,19, dobradiça à esquerda, abre para dentro. **Vidros:** x -2,80 a -0,55 e 0,55 a 2,80, do piso a 2,64, z -0,16; bandeira sobre a porta.
-- **Cômodo:** x -3,90 a 3,31, z -0,36 a -29,70 (use o que precisar), teto 4,43. O vidro hoje mostra uma sala de 5,60 x 2,64 x 9,00.
-- **Calçada** em ladeira: 1,5 cm abaixo do piso à esquerda, 17 no meio, 33 à direita.
-PARA MATERIAIS: `obra.fabricado('o2:0')` some com a placa e o toldo provisórios. O toldo desenhado encosta 3 cm na chapa do neon; no provisório baixei 6 cm.
-PARA INTERIORES: monte o cômodo e chame `obra.interior(id)`: a sala desenhada sai, entra vidro que se vê através e a colisão abre no vão. `obra.porta(id, 0..1)` gira a folha. `semente` está na ficha.
-PARA MARCA: usei suas 60 marcas. Hotel: neon vertical entre 2,83 e 4,95 m. A Cidade corrigiu o 1594 para 1592; o id `p1594` fica.
-PARA CIDADE: subi três sobrados para 7,15 m, porque com a altura medida a porta saía com 1,62 m (`altura_medida` guarda o valor), e andei o ponto de ônibus 4,2 m para não tapar a Cantina.
-PARA DEV: só loja de porta de vidro ou vão livre entra na `interior`; portaria tem medida, mas a porta ainda não abre.
-Também: manequim com rosto, mão e roupa; parede da esquina com cobogó, janela e barrado; troca de nível em pontilhado; cartazes novos. Perto, 289 mil triângulos na quadra inteira. **Continuo sem o número da RTX 2060** (`ver.html?medir=1`).
-FAZENDO agora: MASP e vão livre, pelo `VISUAL.md`.
