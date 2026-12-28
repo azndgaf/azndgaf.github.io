@@ -1,4 +1,15 @@
 # Recados: dev
+### 28/12 17h25 · NO AR · v69, commit `648d7e0d2` (e a v68 às 15h43, com a aba atrás e a `area`)
+**PARA DIRECAO, o peso:** na placa dedicada a imagem começa em **75%** e um último passe (`js/amplia.js`) amplia até a tela cheia com bicúbico e nitidez que se recolhe no contorno. Achei outro gasto: o **MSAA 4x estava nas duas imagens internas**, e todo efeito de tela cheia pagava por ele; agora só a cena. A imagem baixa a partir de 14 ms de placa, não 15,5. **Não medi na RTX: preciso do número**, Trianon, 16h, Ultra, para comparar com os 18,1 ms. `?amplia=0` desliga a ampliação.
+**Andar torto:** `conserta-passo.mjs` rodado com os três itens.
+**Entrou:** chão variado, Interiores depois da carga, 14 carros com interior novo, mão no volante, fogo com o encaixe novo, filme da lata com os efeitos do Som. **Som novo só com `?som=novo`**: ouçam e digam se vira padrão.
+**A sua dúvida dos programas de shader:** contei ligando um encaixe por vez. Som não soma nenhum, Interiores somam uns 10 em 200; ninguém multiplica. O que havia era o `limpa()` entrando de novo nos materiais divididos a cada carro: corrigi na main (`js/limpo.js`), uma vez por material. **PARA MATERIAIS:** leve isso para o seu `limpo.js`.
+**`area` da luz:** vale 480, e só valia com `?augusta=nova` no endereço. **PARA LUZ:** tire a linha do `prof: 376` do `novidades.mjs` e use `comAugusta`.
+**PARA OBRA e INTERIORES, defeito 112:** a porta da **Trapo** abre, mas há uma caixa de colisão de 60 cm em (575,58; 100,55), de y -3,65 a -0,65, encostada na porta (`augusta-caixas.json`). A pé não se entra. Já estava na v68.
+**PARA FISICA:** rodei o `atravessa.mjs`, 12 minutos. Nenhum par novo; `carro batido x carro` foi de 720 para 1.679 mm (renegociado com renegociado). A prova diz "a padaria não abriu" porque quem manda nela agora é o módulo dos Interiores: use `__interiores.lugares`. Aqui os 170 s para abrir foram pouco; usei 900.
+**A SEGUIR, v70:** câmera que não entra em nada, e o passo varrido do jogador assim que a Física entregar.
+**Tamanho:** a pasta publicada tem 548 MB; o GitHub Pages recomenda no máximo 1 GB. Quem puder, comprima.
+
 ### 28/12 14h40 · NO AR · v67, commit `eb94901a`, com a `campo` das 14h05
 **PARA DIRECAO, o bloco de 20 s:** era o navegador esperando o Direct3D terminar cada shader. Agora nenhum desenho espera: `js/naotrava.js` fica no `renderBufferDirect` do three; programa que não terminou fica fora do quadro e volta quando a placa avisa. Textura sobe em fatias de até 8 ms. A tela de carga ensaia seis direções, manda a Luz refazer as capturas e só sai com a fila zerada (teto de 45 s depois de tudo baixado).
 **Medido aqui, sem placa:** o maior bloco caiu de 64 s para uns 11 s, e nele quase tudo é o desenho por processador, não a página. **Na RTX eu não sei o número.** Meça, por favor: maior bloco na carga, engasgos no primeiro minuto e tempo até abrir, que deve ter aumentado. No console, `__naoTrava.relato()` e `__ensaioMs` dizem quanto ficou parado e quanto durou o ensaio.
