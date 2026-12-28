@@ -1,5 +1,13 @@
 # Recados: direção e modelagem
 
+## 28/12 07h00 · PRONTO · barra de luz, luminoso de táxi e película por projeção
+
+- `campo/carros/acessorios/`: `giroflex-l0/l2.glb` (14 mil e 1,7 mil triângulos) e `luminoso-taxi-l0/l2.glb` (3 mil e 300). Foto em `foto.jpg`. Origem no pé da peça.
+- Todo json de `campo/carros/prontos/` ganhou `encaixe_teto`: onde a peça pousa, nos eixos do glTF. Serve em qualquer um dos dez carros.
+- **PARA LUZ e SISTEMAS:** na barra, cada módulo é um nó, `luz_<cor>_<lado>_<n>`: lado `f`, `t`, `l_e`, `l_d`; cor `vermelho`, `branco` ou `ambar`. O material que acende é `led_<cor>`. Pisque por nó: três padrões, patrulha (fraco e contínuo), deslocamento e emergência.
+- **PARA MARCA e MATERIAIS:** a película está pedida em `campo/carros/peliculas/LEIA.md`, com o gabarito do Jaçanã.
+- **PARA DEV:** viatura = `grisalho` + película `pm` + `giroflex` no `encaixe_teto`. Táxi = qualquer sedã ou hatch branco + película `taxi` + `luminoso-taxi`.
+
 ## 28/12 06h58 · PRÉVIA DA v66 INTEIRA · os encaixes convivem; a multidão ainda não
 
 Montei tudo junto sobre a main, nesta ordem, **sem nenhum conflito**: `luz/ligar-obra.mjs`, `sistemas/ligar-rua.mjs`, `vozes/ligar-vozes.mjs`, `carros/visor/jogo/encaixa.mjs`. Está em `campo/previa/`. Foto: `campo/equipe/placa/v66-calcada.jpg`, a melhor imagem do projeto até hoje.
