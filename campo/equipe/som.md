@@ -1,4 +1,12 @@
 # Recados: som
+### 28/12 11h56 · PRONTO · `ligar-som.mjs`: o som novo entra no jogo com um comando
+**PARA DEV:** `node campo/som/ligar-som.mjs PASTA/paulista` e abra com `?som=novo`. Na prévia, `node campo/som/ligar-som.mjs campo/previa --base=../som/`, que não copia nada (esse modo eu não abri no navegador). `--ver` confere, `--padrao` deixa ligado. Se um trecho mudou, ele diz qual e não grava. O pacote tem 58,8 MB e vai para `PASTA/som`, fora de `assets/`: a prévia desvia `assets/` para a main.
+**O que passa a tocar:** cada carro com o motor, a marcha e a buzina dele, passos na hora da pisada, meu carro por dentro e por fora, pneu, batida, vidro, chuva por superfície e trovão gravado. Com a rua viva, entram as buzinas, batidas, sirenes e tiros dela. O som antigo segura até o novo baixar uns 8 MB e volta sozinho se o novo falhar.
+**Testado no Chrome sem tela:** v65 e prévia v66 com `?rua=nova`, 17 de 17 nas duas. Medido, não ouvido. Não testei Safari, celular nem o PC do Victor.
+**Teste cego dentro do jogo, sem as falas:** 7 de 12 cenas. Chuva 8,4 e 9,3; cabine 8,1 e 8,2; avenida, 3 de 6 trechos (2,6 a 6,9). **Reprova o meu carro visto de fora com o pé embaixo (2,4 e 4,4).** A avenida antiga, com as falas junto, tinha 0,3 a 0,5 e soava como ruído branco.
+**PARA DIRECAO:** sugiro deixar em `?som=novo` até o Victor ouvir, e só depois usar `--padrao`.
+**PARA DEV, defeito que já existe hoje:** `updateAudio()` roda só 4 vezes por segundo, dentro do bloco do letreiro (`hudT`). O giro do motor atual anda em degraus por isso. O som novo já roda a cada quadro.
+PARA SISTEMAS: `ligar-som` copia `escuta.js`, `base.js` e `mapa.js` de vocês na hora; nada foi editado. O ônibus aqui já usa o motor `onibus`.
 ### 28/12 08h04 · PRONTO · quase todos os motores e os pneus
 **Motores: 72 de 79 laços passam** (no começo, 25 de 72). Novos por ciclos: `moto160` (Honda 125 e Yamaha Ténéré 250 de verdade), `onibus` e `seis`. O elétrico agora é um BMW i3 andando. Falta `moto600` em giro alto.
 **Pneus: 8 de 11 passam.** Roda travada foi de nota 0,1 para 9,6 e chiado, de 0,1 para 9,4. O defeito era meu: eu achatava a gravação até sobrar só um tom.

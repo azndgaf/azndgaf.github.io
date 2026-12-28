@@ -1,5 +1,12 @@
 # Som: como ligar
 
+## No jogo: um comando
+`node campo/som/ligar-som.mjs PASTA/paulista` e abra com `?som=novo`. `--ver` só confere, `--padrao` já deixa ligado (`?som=velho` volta). Pode rodar antes ou depois de `ligar-rua` e dos outros. Se o jogo mudou um trecho, ele diz qual e não grava nada.
+- Na prévia: `node campo/som/ligar-som.mjs campo/previa --base=../som/`. Não copia os 59 MB, lê direto de `campo/som/`.
+- O que faz: 5 trocas em `main.js`, 1 em `dirigir.js`, módulos em `js/som/` e arquivos em `som/`. Quem casa o jogo com o som é `jogo/jogo.js`.
+- O som de antes toca até o novo ter baixado o começo (cerca de 8 MB) e volta sozinho se o novo falhar.
+- Pelo console: `__som.som.est` (vozes, memória, erros), `__som.cont` (passos, buzinas, batidas) e `__som.tiro('pistola', {x, y, z, meu: true})`, para a missão.
+
 `som.js` é o motor, `jogo.json` a lista, `carros-som.json` diz o motor e a buzina de cada carro do catálogo. O exemplo de uso está no começo do `som.js`.
 
 ## Quem chama o quê
@@ -29,7 +36,7 @@
 Etapa 1 com a rua, 2 com o carro, 3 com arma e resto: `som.etapa(2)` baixa tudo até a 2. Sem chamar, cada som baixa na primeira vez, e essa primeira vez pode sair muda.
 
 ## Testes
-`node teste/som.mjs` (contas) e `python3 teste/cena.py` (cenas inteiras no Chromium, com medida).
+`node teste/som.mjs` (contas) e `python3 teste/cena.py` (cenas inteiras no Chromium, com medida). Dentro do jogo: `node teste/jogo.mjs PASTA/paulista` e, para o teste cego sem as falas, `node teste/jogo-cenas.mjs PASTA/paulista saida`.
 
 ## Motor por ciclos (novo)
 `som.motor('popular', ...)` toca sozinho ciclos de uma sessão gravada do mesmo carro (128,8 s, 850 a 6.500 giros, com carga e no alívio), escolhidos pelo giro e pela carga do instante. Não há laço, a ordem nunca se repete e a emenda cai sempre no mesmo ponto do ciclo.
