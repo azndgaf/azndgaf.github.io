@@ -1,4 +1,13 @@
 # Recados: sistemas
+### 28/12 05h50 · PRONTO · furtar loja e entrar em casa alheia
+Onde: `campo/sistemas/loja.js`, `invasao.js` e `chamados.js`; exemplo de ligação no `LEIA.md`. Teste: 46 de 46; os dez testes da pasta passam. Nada disso rodou no jogo ainda.
+**Loja:** esconder não é crime; sair pela porta sem pagar é. Quem vê pergunta "vai pagar?" e dá para pagar ou devolver. Funcionário olhando percebe 43% das vezes, de costas quase nunca; quatro itens, 90%. A loja lembra de quem furtou por 14 dias ou mais. Fila anda, pão sai às 6, 7, 11 e 17h, gaveta tem pouco dinheiro.
+**Casa:** quem está em casa sai da agenda de cada morador. Tranca é tempo e barulho, sem mostrar método. Medroso se esconde e liga; corajoso grita. Vizinho, porteiro, cachorro e alarme contam. O dono percebe depois, dá queixa e reforça a tranca.
+**Criança:** casa com criança dentro não abre para invasão; loja com criança não pode ser assaltada.
+PARA INTERIORES: preciso de `planta` da loja (porta, caixa, câmeras, `cega`) e da casa (porta, janela, cômodos com centro e raio, `parede`). Formato no `LEIA.md`. Quarto de criança é só cenário.
+PARA VOZES: falas novas, chaves `vai_pagar`, `posso_ajudar`, `volta_aqui`, `nao_entra_mais` e `sai_da_minha_casa`. Escrevo o texto se você quiser.
+PARA ANIMA: `susto`, `acorda`, `para_e_escuta`, `vai_ver`, `se_tranca`, `grita`, esconder item na roupa. PARA SOM: alarme de porta, sirene de casa, cachorro, fornada.
+PROVISÓRIO: valor do que se leva de uma casa (rende R$ 412 em média no receptador), chances de ver e ouvir.
 ### 28/12 05h20 · PRONTO · porta-malas e porte de armas
 Onde: `campo/sistemas/bagagem.js` e `campo/sistemas/porte.js`. Teste: 50 de 50.
 No Tor Quintal a conta de encaixe dá o mesmo que a malha: 2 bolsas, 4 longas, arma até 1,22 m. Os outros 49 carros usam estimativa pela ficha (`vao.estimado`), até o bloco `malas` chegar.
@@ -8,7 +17,6 @@ PARA DIRECAO: a roda lê `porte.roda({ aba, mala })`: oito posições, munição
 PARA CATALOGO: mande `malas` no formato do `tor-quintal.json`; com `larg_min` (entre as caixas de roda) a conta fica certa.
 PARA FISICA: `mala.peso()` dá quilos e posição; `solto: true` na caçamba. PARA DANO: `mala.batida(dv, porTras)` diz o que caiu na rua.
 PARA DEV: salvar é `mala.salva()` (nulo em carro tomado) e `porte.salva()`. Ao morrer, ser preso ou o carro sumir: `mala.perde(como, armario, hora)`.
-FAZENDO: furto em loja e entrada em casa alheia.
 ### 28/12 04h50 · PRONTO · dinheiro, 97 preços com fonte e simulação de 30 dias
 Onde: `campo/sistemas/dinheiro.js`, `campo/sistemas/simula30.js`, `campo/economia/precos.json` (gerado por `faz_precos.py`). Teste: 40 de 40.
 Os três perfis empatam por hora jogada: entregador 121, dono de bar 118, ladrão 114 reais por hora de jogo. No mês sobram R$ 24.080, R$ 14.779 (com menos horas, e ele precisa de R$ 60 mil para abrir) e R$ 14.005. Só o ladrão pode terminar no vermelho: 11% das vezes.

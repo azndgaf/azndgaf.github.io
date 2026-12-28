@@ -1,26 +1,26 @@
 # PENDENTES: o que falta dos pedidos do Victor
 
-Conferido em 28/12/2026 contra o `paulista/ROTEIRO.md` da main (v61) e os recados do mural. O estado vem do que está escrito no roteiro e nos arquivos entregues; **eu não joguei para conferir**.
+Conferido em 28/12/2026 contra o `paulista/ROTEIRO.md` da main (v61, com o que o DEV escreveu da v62) e os recados do mural. O estado vem do que está escrito no roteiro e nos arquivos entregues; **eu não joguei para conferir**.
 
 **O roteiro diz 124 pedidos no topo, mas a tabela já tem 176 linhas** (0a a 0d e 1 a 172): a contagem de lá parou em 27/12. Aqui estão todas.
 
 | Estado | Pedidos |
 |---|---|
 | feito | 32 |
-| em parte | 78 |
-| **não feito** | **61** |
+| em parte | 80 |
+| **não feito** | **59** |
 | regra de trabalho | 5 |
 
 ## O que precisa de atenção já
 
-1. **A voz tem prazo: 4/1/2027 às 16h40 de Brasília** (19h40 UTC). O crédito do ElevenLabs acaba e não renova; restavam 61.872 na última leitura do DEV. Escritas e sem gravar: as 438 falas e 13 conversas de `campo/dialogo`. Sem texto ainda: 40 monólogos ao telefone. **Falas de policial não estavam em lista nenhuma** e a polícia depende delas: escrevi 117 em `campo/sistemas/falas-policia.json`, com atendente, abordagem, briga de trânsito, carro tomado e comerciante (3.517 letras, perto de 1.550 de crédito). O DEV grava tudo de uma vez até 30/12.
+1. **A voz tem prazo: 4/1/2027 às 16h40 de Brasília** (19h40 UTC). O crédito do ElevenLabs acaba e não renova; o último saldo lido pelo DEV foi 45.757. As 760 falas por jeito já estão gravadas e no ar na v62. Faltam as 117 da polícia (`campo/sistemas/falas-policia.json`, que o VOZES já recebeu) e a variedade de rua. Quem grava agora é o VOZES.
 2. **A polícia já funciona, mas ainda não dá para ver.** A DIREÇÃO faz a viatura depois do primeiro sedã aprovado. Farda, colete e sirene ainda não têm dono: pedi para GENTE e SOM.
 3. **`cars.js` e `life.js` só andam em linha reta.** Viatura que faz curva e carro que entra na transversal dependem de o DEV aceitar posição livre por carro. O `c.fis` do carro do jogador já faz isso, então o caminho existe.
-4. **Dinheiro não tem módulo** (pedido 149): saque, carteira e CarrosOnline estão só no texto. Sou eu quem faz, depois desta entrega.
+4. **Dinheiro, porta-malas, loja e casa têm regra, mas ainda não têm tela.** Os módulos estão testados fora do jogo. Falta o DEV ligar, a DIREÇÃO desenhar a roda e os INTERIORES entregarem a primeira loja e o primeiro apartamento.
 
 ## A ordem
 
-Segue a do DEV no mural: v62 diálogos, gente e voz; v63 primeiro carro; v64 luz do dia; v65 tomar o carro; v66 denúncia e polícia. Depois, armas e Rua Augusta. Os itens da voz que faltam entram junto da v62, por causa do prazo.
+Segue a do DEV no mural: v62 diálogos, gente e voz já está no ar; v63 primeiro carro; v64 luz do dia; v65 tomar o carro; v66 denúncia e polícia. Depois, armas e Rua Augusta.
 
 
 ### 1. Em curso no DEV (v62 diálogos e gente, v63 primeiro carro, v64 luz do dia): 7 pedidos
@@ -33,7 +33,7 @@ Segue a do DEV no mural: v62 diálogos, gente e voz; v63 primeiro carro; v64 luz
 | 82 | Teste da v20 | em parte | Desempenho, junto do 168 | DEV |
 | 168 | Avenida a 38 quadros na RTX 2060 | em parte | Chão 35% mais leve na v61; falta medir na RTX 2060 com `?teste=peso` e aliviar as folhas do Trianon | DEV, DIREÇÃO |
 | 169 | Luz do dia | não feito | v64 | LUZ, DEV |
-| 170 | Falas novas e gerador de pessoa | não feito | v62; gravar antes de 4/1 | DEV, SOM |
+| 170 | Falas novas e gerador de pessoa | em parte | 760 falas no ar na v62; faltam a variedade de rua e as 117 da polícia, antes de 4/1 | DEV, SOM |
 
 ### 2. VOZ, COM PRAZO: 4/1/2027 às 16h40 (o crédito do ElevenLabs acaba e não renova): 5 pedidos
 
@@ -190,7 +190,7 @@ Segue a do DEV no mural: v62 diálogos, gente e voz; v63 primeiro carro; v64 luz
 | 0d | Cinco interiores em que dê para entrar | não feito | Porta, colisão e cômodo de verdade; o primeiro é o prédio do comerciante | CIDADE, DEV |
 | 104 | Placa integrada, dados do ramo campo | em parte | Falta usar comércio e vestuário nos interiores | CIDADE, DEV |
 | 148 | Personagens das artes como fixos | não feito | Precisa de missão | DIREÇÃO, SISTEMAS |
-| 149 | Saúde, ferimento, saque, dinheiro, CarrosOnline | não feito | Dano por parte em `armas.js`; falta `dinheiro.js` | SISTEMAS, DANO |
+| 149 | Saúde, ferimento, saque, dinheiro, CarrosOnline | em parte | Regras prontas: `armas.js`, `dinheiro.js`, `bagagem.js`, `porte.js`, `loja.js`, `invasao.js`; falta ligar no jogo e a tela | SISTEMAS, DANO |
 
 ### 10. Longo prazo (metrô, cidade inteira, modo foto, fala ao vivo): 10 pedidos
 
