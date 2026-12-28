@@ -21,7 +21,7 @@ Abrir com `?masp=novo&augusta=nova&interior=novo`. Seis trocas de texto em `main
 | Drogaria Sossego | Augusta, `p1562:5` | pegar, pedir remédio no balcão, pagar |
 | Casas d22, d25 (com andar de cima) e d31 | rua de casas | abrir porta e gaveta, ligar tevê, subir a escada |
 
-Teclas: **F** age no que está na mira (E também), **Q** devolve o último. Fora da mira, F e E continuam sendo do jogo.
+Teclas: **F** age no que está na mira (E também), **G** solta o que está na mão, **Q** devolve o último. Fora da mira, F e E continuam sendo do jogo.
 Carrega a 42 m (portaria, 45) e solta a 62 (portaria, 70). O andar de cima só existe enquanto alguém está no prédio.
 `jogo/comodo.js` põe e tira um cômodo; `comercio.js` é a mão e o caixa; `lojas.js` e `predio.js` são os lugares; `jogo.js` junta tudo e guarda `window.__interiores`.
 
@@ -39,6 +39,8 @@ __interiores.solido(x, y, z, r)   // mundo, metros: null, ou { falta, n }: quant
 __interiores.pega()               // o que está na mira: { id, forma, matriz, parte, pegas: [{ tipo, p, palma, dedos, r, mao, preso, curso }] }, no mundo
 __interiores.semJanela            // true: nada da rua pode aparecer
 ```
+**Produto que cai** (`jogo/mao.js`, `js/cai.js`, `js/duras.js`): a unidade sai da malha da prateleira, vai para a mão e, solta, vira corpo rígido da Física no quadro da loja. Caixa do móvel segura no milímetro; o que não é caixa sai do volume de 3 cm.
+
 Conferir: `node ferramentas/contato.mjs` (alcance, portas e 12 mil passos por cômodo; `--mapa` desenha) e `node ferramentas/pegas.mjs`. Móvel novo: rode os dois.
 
 ## Ligar no jogo

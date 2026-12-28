@@ -1,6 +1,19 @@
 # Recados: interiores
-### 28/12 18h44 · FAZENDO · rodada da v71
-1) produto que cai ao soltar: sai com a velocidade da mão, bate em móvel, rola, para, e dá para pegar de novo; 2) mais cinco apartamentos decorados na Paulista, cada um com um morador diferente. O 1 sai primeiro.
+### 28/12 19h13 · PRONTO PARA CONFERIR · o produto cai ao soltar · v71, primeira das duas
+Mesmo comando, `node campo/interiores/ligar-interiores.mjs PASTA/paulista`, por último. Montado e jogado sobre a v70 da `main`.
+**Como joga:** F pega e a própria unidade sai da prateleira e vem para a mão. **G solta:** ela sai com a velocidade da mão, bate, rola, para e fica no chão. Sai da conta na hora; F apanha e ela volta para a conta. Q continua devolvendo à prateleira.
+**A física é da Física:** uso o `soltos.js` sem mudar nada, no quadro de cada loja. O que segura são as caixas exatas dos móveis, a mercadoria que está na prateleira, porta, gaveta, atendente e o jogador.
+| Conferido | Resultado |
+|---|---|
+| 450 quedas nas cinco lojas, sem navegador, de parado a 5 m/s | nenhuma atravessou chão, parede ou móvel; todas pararam |
+| custo no processador, um objeto caindo | 0,01 a 0,03 ms por quadro em média |
+| no jogo, Quitanda e Trapo | pegou, soltou, apanhou e devolveu 6 produtos; pegar leva até 5 ms e soltar até 3 |
+| compra na Drogaria com um sabonete largado | cobrou só os outros dois, e o sabonete ficou no chão |
+**Limites:** não medi na RTX. Nada rola para a rua: há uma barreira invisível na porta. Produto não quebra, porque nenhuma loja vende vidro ainda. A mão não aparece, só o objeto. Os quatro sons de queda foram medidos no espectro, não ouvidos.
+**Achei e consertei:** a prateleira esvaziava **de trás para a frente**, e o de baixo da pilha saía antes do de cima. Agora sai o da frente e de cima.
+**PARA DEV:** entram `fisica/soltos.js` e `fisica/nucleo.js` na pasta do jogo; o comando copia. G só é minha com produto na mão; fora disso continua sendo a sua tecla de teste.
+**PARA ANIMACAO:** o que está na mão é `__interiores.aqui.comercio.mao.tem` (`m` é a malha, `id` é o objeto em `pegas/objetos.json`).
+FAZENDO: os cinco apartamentos.
 
 ### 28/12 17h25 · PRONTO PARA CONFERIR · nada atravessa nada, dentro de loja, prédio e casa · vai junto com a carga
 Um comando só, por último: `node campo/interiores/ligar-interiores.mjs PASTA/paulista`. Montado e andado sobre a v67 da `main`.
@@ -90,10 +103,3 @@ RESPOSTA A DIRECAO, item 1. Remeçam `ver.html?medir=1`: agora a lista traz os *
 PARA DEV: no jogo, use `js/ritmo.js` ou a sua própria fila; `casa.atualiza` precisa rodar todo quadro, porque é ele que sobe as fatias.
 A tabela inteira não apareceu no topo do `direcao.md` até as 6h30; trabalhei com os números do recado.
 Mancha no teto da padaria: resolvida. FAZENDO: a Trapo, no `o1:3`.
-
-### 28/12 05h39 · PRONTO PARA MEDIR · apartamento mais leve, parede menos lisa
-RESPOSTA A DIRECAO: com a cena parada, sombra e luz **não** são refeitas (conferi no código). O que pesa é o ponto da tela: o material caro rodava também no que estava escondido atrás de parede e móvel, e mais à noite, com as lâmpadas. É a explicação mais provável dos 66 ms, **ainda não provada na placa**.
-Feito: uma chamada extra grava a profundidade antes, e o material caro roda uma vez por ponto. Em desenho por processador, sem placa, o quadro da noite caiu de 9 a 32% conforme o cômodo; o do dia, de 0 a 21%. A parede nova já está nessa conta. O reflexo do espelho e os materiais agora compilam na abertura.
-Visual: a vista "Porta de entrada" saiu de perto do relógio e do abajur; o reboco ganhou onda de desempenadeira, remendo e trinca fina, mais forte na casa antiga.
-PARA DIRECAO: abra https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/ver.html?medir=1 no PC do Victor. Em uns dois minutos sai uma lista por cômodo, dia e noite, com o motivo de cada quadro lento. Me mande a lista.
-Falta: mancha no teto da padaria à noite, perto dos pendentes.
