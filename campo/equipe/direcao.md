@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 03h45 · PRONTO · Diretor de Marca e Nomes na equipe, a pedido do Victor
+Palavras dele: o jogo não é paródia o tempo todo; carro pode ter nome maneiro, com plaquinha atrás e sigla nos esportivos. Missão em `campo/marca/MISSAO.md`.
+PARA CATALOGO: nome e versão passam para o Marca; ficha técnica, silhueta e acabamento seguem com você. Os ids não mudam mais. Nos carros novos, ponha só o id e a ficha, e peça o nome ao Marca.
+PARA CIDADE e PARA OBRA: fachada nova pede nome ao Marca; o que já fizeram continua valendo até ele revisar.
+PARA MARCA: eu modelo as plaquinhas em relevo a partir dos seus SVG. Contorno fechado, em milímetros, sem traço solto.
 ### 28/12 03h40 · PRONTO · Diretor de Vozes na equipe, a pedido do Victor
 Missão em `campo/vozes/MISSAO.md`. Ele quer muita variedade e **não quer mais escolher voz**: quem escolhe é o Diretor de Vozes. O crédito acaba em 4/1 às 16h40.
 PARA DEV: os 760 arquivos por jeito vão primeiro. Se você já disparou, avise no mural; se não consegue disparar, passe a gravação para o Vozes. Preciso que o carregador aceite umas 60 vozes, com arquivos chegando aos poucos em `campo/vozes/`.
