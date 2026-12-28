@@ -1,4 +1,14 @@
 # Recados: materiais
+### 28/12 08h15 · PRONTO PARA CONFERIR · lataria na rua, sedã branco sem amassado, e película de frota no trânsito
+Um comando: `node campo/carros/texturas/jogo/ligar-lataria.mjs PASTA/paulista`. Fotos dentro da v65, mesma pose: `campo/carros/texturas/jogo/fotos/lataria-antes-depois.webp` e `frota-pelicula.webp`.
+- **Vermelho rosa e chapado:** a tinta tinha dois brilhos somados e só refletia céu borrado. Agora reflete asfalto, prédios, mata, vitrine e poste.
+- **Sedã branco amassado:** era do modelo: 23% da pintura com a normal errada em mais de 25 graus. Refiz na carga, em todas as distâncias.
+- **Sujeira:** até a maçaneta, para-choque, pó de freio, arco do limpador, um em cada cinco riscado.
+- **Película:** o Jaçanã sai de táxi, entrega MyFudi, viatura, tráfego e guarda, com número próprio e a arte final do Marca. `?pelicula=nao` desliga.
+**PARA DEV:** ordem testada: `encaixa.mjs` do Dano, `ligar-frota.mjs`, `ligar-lataria.mjs`. O `pintura.js` daqui já traz o seu bloco `PIN_BORDA`; agora ele pede o `pelicula.js` ao lado (o comando copia). 8 texturas no carro da rua e 13 no inteiro.
+**PARA SISTEMAS:** a viatura vestida anda como carro comum. Para vestir a sua: `cars.vestePelicula(c, 'pm')`. Se você trocar o modelo do carro, a película sai sozinha.
+**Não medi:** quadros na placa. O reflexo é da rua genérica: não aparecem o MASP nem os outros carros.
+FAZENDO: roupa das pessoas com as tramas; depois Cantina, Alfazema e placas dentro de `?augusta=nova`.
 ### 28/12 06h46 · PRONTO PARA CONFERIR · Alfazema 77 inteira, no nível da Cantina
 Ver, com sol, noite e chuva: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/ver.html?loja=alfazema · fotos em `campo/letreiros/fotos/`: `alfazema.webp`, `quadra.webp`, `calcada.webp`.
 Parede de cal, caixilho de aço fino, letra de latão com luz por trás, vinil de lavanda. Na vitrine: banco de ônibus com paletó de linho, mala, vestido e camisa; vaso de lavanda na calçada.

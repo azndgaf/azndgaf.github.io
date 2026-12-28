@@ -3,6 +3,7 @@
 // Tudo por projeção triplanar em METROS no espaço do objeto: não depende de UV e não escorrega quando o carro anda.
 import * as THREE from 'three';
 import { AGUA, agua } from './agua.js';
+import { PELE_DEF, PELE_GLSL } from './pelicula.js';
 
 export const TIPOS = {
   solida:     { metal: 0.0, rug: 0.52, espec: 0.10, floco: 0.0, flop: 0.0, verniz: 1.0, vernizRug: 0.018, casca: 0.0030 },
@@ -29,6 +30,13 @@ attribute float dTinta; varying float vGolpe;
 #endif
 `;
 const PARS_F = AGUA + /* glsl */`
+#ifdef PIN_PELE
+${PELE_DEF}uniform highp sampler2DArray tPele; uniform vec4 uPelE[8]; uniform float uPelicula, uPeleTom;
+#ifdef PIN_PELE_D
+uniform highp sampler2DArray tPeleD; uniform float uVolta;
+#endif
+${PELE_GLSL}
+#endif
 varying vec3 vPin; varying vec3 vNin; uniform mat3 uEixos; uniform mat3 normalMatrix;
 #ifdef PIN_BORDA
 varying float vBorda;
@@ -60,6 +68,7 @@ const CORPO = /* glsl */`
   #else
     pinVerniz = 0.; pinVernizRug = .3;
   #endif
+  float peleAlto = 0.;
   // --- tinta: a cor "vira" com o ângulo (flop)
   diffuseColor.rgb *= mix(1., mix(.42, 1.12, pow(ndv, 1.25)), uFlop);
   if (uPerola > 0.) { float f = pow(1. - ndv, 1.6); diffuseColor.rgb = mix(diffuseColor.rgb, uCor2, uPerola * smoothstep(.02, .75, f)); }
@@ -78,6 +87,14 @@ const CORPO = /* glsl */`
       normal = normalize(normal + c);
     #endif
   }
+  #ifdef PIN_PELE
+  // --- película de frota: por baixo do risco e da sujeira, com brilho próprio e sem floco
+  float pele = 0.; if (uPelicula > .5) { int pc = int(uPelicula + .5) - 1; vec4 pl = peleDe(tPele, pc, uPelE[pc], vPin, pinNo); pele = pl.a; diffuseColor.rgb = mix(diffuseColor.rgb, pl.rgb*uPeleTom, pele); metalnessFactor *= 1.-pele; pinVerniz *= 1.-.55*pele; float asp = .42;
+    #ifdef PIN_PELE_D
+      vec3 pd = peleDe(tPeleD, pc, uPelE[pc], vPin, pinNo).rgb; asp = mix(.42, .30, pd.g); peleAlto = pd.r*pele*.00025; totalEmissiveRadiance += pl.rgb*pd.g*pele*uVolta;
+    #endif
+    roughnessFactor = mix(roughnessFactor, asp, pele); pinVernizRug = mix(pinVernizRug, .16, pele); }
+  #endif
   // --- desgaste e sujeira
   float molha = 0., lav = 0., fil = 0.; vec4 ag = vec4(0.);
   #ifdef PIN_SUJEIRA
@@ -87,7 +104,7 @@ const CORPO = /* glsl */`
   if (vGolpe > .01) { vec3 mg = pinTri(tMc, vPin / .21 + .5, w); float f = mg.g*.6 + mg.r*.4, t = 1.02 - vGolpe*.95, nu = smoothstep(t, t+.04, f), orla = smoothstep(t-.10, t, f)*(1.-nu); // lasca: tinta, primer, aço
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42,.41,.39), orla*.8); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.40,.395,.385), nu); pinVerniz *= 1.-max(nu, orla*.9); metalnessFactor = mix(metalnessFactor*(1.-orla), .85, nu); roughnessFactor = mix(roughnessFactor, .42, max(nu, orla)); }
   #endif
-  float cima = smoothstep(.15, .95, pinNo.y), alt = vPin.y - uChao, baixo = 1. - smoothstep(.12, .85, alt); float hh = 0.;
+  float cima = smoothstep(.15, .95, pinNo.y), alt = vPin.y - uChao, baixo = 1. - smoothstep(.12, .85, alt); float hh = peleAlto;
   #ifdef PIN_DESGASTE
   if (uFerrugem + uQueimado + uLascado > 0.) {
     vec3 mc = pinTri(tMc, vPin / .8, w); vec3 mf = pinTri(tMc, vPin / .19 + .37, w);
@@ -153,6 +170,10 @@ const CORPO = /* glsl */`
       clearcoatNormal = normalize(clearcoatNormal + g);
     #endif
     normal = normalize(normal - g * .35); diffuseColor.rgb *= 1. - .16*ag.w; } // a gota também é lente: a tinta embaixo escurece e desloca
+  #ifdef PIN_BORDA
+  // beira da chapa: a quina de 1 mm pegava o céu e virava tracinho claro picotado na fresta; de longe a fresta é uma linha escura contínua
+  { float lb = max(.0018, fwidth(vBorda)*1.15), fr = 1. - smoothstep(lb*.35, lb, vBorda); diffuseColor.rgb *= 1. - .7*fr; pinVerniz *= 1. - .94*fr; pinF0 *= 1. - .9*fr; roughnessFactor = mix(roughnessFactor, .95, fr); }
+  #endif
 }
 `;
 
@@ -170,9 +191,12 @@ export function texturasPintura(base = './', { longe = false, anisotropia = 8 } 
  * 0 a 1: sujeira, poeira, barro, risco, pingo, pano, ferrugem, queimado, lascado. Mude depois em mat.userData.pintura.<nome>.value
  * eixo: para onde fica o "cima": 'y' (GLB) ou 'z' (malha crua do hatch.py). frente: 'z' (GLB da casa, padrão) ou 'x' (eixos do jogo do dev). chao: altura do chão no objeto. rodas: [x1,y1,x2,y2] e raioRoda para o barro.
  * borda: true se a geometria tem o atributo 'borda' = distância em metros até a beira da peça (vesteCarro calcula com medeBorda): sujeira junta na fresta e a ferrugem nasce na quina.
+ * pelicula: { tex, dados?, ext?, camada?, tom? } de pelicula.js (montaPeliculas): arte de frota. Troque de carro em mat.userData.pintura.pelicula.value = camada (0 = sem).
  * leve: true tira o código de sujeira e desgaste (carro de longe).
  */
+export const PADRAO = {};      // o que toda pintura nova recebe (o jogo põe aqui a película de frota)
 export function criaPintura(o = {}, tex) {
+  o = { ...PADRAO, ...o };
   const T = { ...TIPOS[o.tipo || 'solida'], ...o }; const m = new THREE.MeshPhysicalMaterial({
     color: o.cor ?? 0x9d0f12, metalness: T.metal, roughness: T.rug, specularIntensity: T.espec ?? 1, clearcoat: T.verniz, clearcoatRoughness: T.vernizRug, envMapIntensity: o.envMapIntensity ?? 1, side: o.side ?? THREE.FrontSide });
   const C = (c) => ({ value: new THREE.Color(c) }), F = (v) => ({ value: v });
@@ -183,10 +207,11 @@ export function criaPintura(o = {}, tex) {
     uRodas: { value: new THREE.Vector4(...r) }, uRaioRoda: F(o.raioRoda ?? .33), uChao: F(o.chao ?? 0),
     uFloco: F(T.floco), uFlop: F(T.flop), uPerola: F(T.perola || 0), uCasca: F(T.casca), uEscFloco: F(o.escalaFloco ?? 1),
     uSujeira: F(o.sujeira ?? 0), uPoeira: F(o.poeira ?? 0), uBarro: F(o.barro ?? 0), uRisco: F(o.risco ?? 0), uPingo: F(o.pingo ?? 0), uPano: F(o.pano ?? 0), uFerrugem: F(o.ferrugem ?? 0), uQueimado: F(o.queimado ?? 0), uLascado: F(o.lascado ?? 0), ...agua };
+  if (o.pelicula) { const q = o.pelicula, v = (x) => x && x.isTexture ? F(x) : x; u.tPele = v(q.tPele || q.tex); u.uPelE = q.uPelE || { value: Array.from({ length: 8 }, () => new THREE.Vector4(...(q.ext || [-2.396, 2.346, 1.431, 1.05]))) }; u.uPelicula = F(q.camada ?? 0); u.uPeleTom = F(q.tom ?? .9); if (q.dados) { u.tPeleD = v(q.dados); u.uVolta = F(0); } }
   liga(m, u, o); const pub = {}; for (const k in u) if (/^u[A-Z]/.test(k)) pub[k[1].toLowerCase() + k.slice(2)] = u[k]; m.userData.pintura = pub; m.userData._pin = [u, o]; return m;
 }
 function liga(m, u, o) {
-  m.defines = { ...m.defines }; if (!o.leve) { m.defines.PIN_SUJEIRA = ''; m.defines.PIN_DESGASTE = ''; } if (o.borda) m.defines.PIN_BORDA = ''; else delete m.defines.PIN_BORDA; if (o.golpes) m.defines.PIN_GOLPE = ''; else delete m.defines.PIN_GOLPE;
+  m.defines = { ...m.defines }; if (!o.leve) { m.defines.PIN_SUJEIRA = ''; m.defines.PIN_DESGASTE = ''; } if (o.pelicula) m.defines.PIN_PELE = ''; if (o.pelicula && o.pelicula.dados) m.defines.PIN_PELE_D = ''; if (o.borda) m.defines.PIN_BORDA = ''; else delete m.defines.PIN_BORDA; if (o.golpes) m.defines.PIN_GOLPE = ''; else delete m.defines.PIN_GOLPE;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <begin_vertex>', '#include <begin_vertex>\nvPin = uEixos * (uPeca * vec4(position, 1.)).xyz; vNin = uEixos * normalize(mat3(uPeca) * normal);\n#ifdef PIN_BORDA\nvBorda = borda;\n#endif\n#ifdef PIN_GOLPE\nvGolpe = dTinta;\n#endif');
@@ -194,7 +219,7 @@ function liga(m, u, o) {
       .replace('#include <clearcoat_normal_fragment_maps>', '#include <clearcoat_normal_fragment_maps>\n' + CORPO)
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat = clamp(pinVerniz, 0., 1.); material.clearcoatRoughness = clamp(pinVernizRug, .0525, 1.); material.clearcoatF0 = vec3(pinF0);\n#endif');
   };
-  m.customProgramCacheKey = () => 'pintura2' + (o.leve ? 'L' : '') + (o.borda ? 'B' : '') + (o.golpes ? 'G' : '');
+  m.customProgramCacheKey = () => 'pintura2' + (o.leve ? 'L' : '') + (o.borda ? 'B' : '') + (o.golpes ? 'G' : '') + (o.pelicula ? o.pelicula.dados ? 'PD' : 'P' : '');
 }
 /**
  * vestePintura(raiz, material, nome='pintura'): troca em todas as peças da raiz o material com esse nome. Guarda, por peça, a posição de REPOUSO dentro do carro
