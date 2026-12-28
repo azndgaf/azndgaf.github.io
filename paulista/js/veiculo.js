@@ -30,9 +30,9 @@ export const PNEU = { lat: [[0, 0], [2, .27], [4, .54], [6, .82], [8, 1], [25, .
 function curva(c, pts, k){ c.Clear(); for (const [x, y] of pts){ const v = y * k; c.AddPoint(x, v * v / .8); } }
 export class MundoV {
   constructor(Jolt){
-    this.J = Jolt; const s = new Jolt.JoltSettings(), f = new Jolt.ObjectLayerPairFilterTable(3); f.EnableCollision(0, 1); f.EnableCollision(1, 1); f.EnableCollision(0, 2); f.EnableCollision(2, 2);      // 0 parado, 1 carros e gente, 2 peças arrancadas (batem no chão, na parede e entre si, mas não travam roda nenhuma)
-    const bp = new Jolt.BroadPhaseLayerInterfaceTable(3, 2); bp.MapObjectToBroadPhaseLayer(0, new Jolt.BroadPhaseLayer(0)); bp.MapObjectToBroadPhaseLayer(1, new Jolt.BroadPhaseLayer(1)); bp.MapObjectToBroadPhaseLayer(2, new Jolt.BroadPhaseLayer(1));
-    s.mObjectLayerPairFilter = f; s.mBroadPhaseLayerInterface = bp; s.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(bp, 2, f, 3);
+    this.J = Jolt; const s = new Jolt.JoltSettings(), f = new Jolt.ObjectLayerPairFilterTable(4); f.EnableCollision(0, 3); f.EnableCollision(0, 1); f.EnableCollision(1, 1); f.EnableCollision(0, 2); f.EnableCollision(2, 2);      // 0 parado, 1 carros e gente, 2 peças arrancadas (batem no chão, na parede e entre si, mas não travam roda nenhuma)
+    const bp = new Jolt.BroadPhaseLayerInterfaceTable(4, 2); bp.MapObjectToBroadPhaseLayer(3, new Jolt.BroadPhaseLayer(1)); bp.MapObjectToBroadPhaseLayer(0, new Jolt.BroadPhaseLayer(0)); bp.MapObjectToBroadPhaseLayer(1, new Jolt.BroadPhaseLayer(1)); bp.MapObjectToBroadPhaseLayer(2, new Jolt.BroadPhaseLayer(1));
+    s.mObjectLayerPairFilter = f; s.mBroadPhaseLayerInterface = bp; s.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(bp, 2, f, 4);
     this.jolt = new Jolt.JoltInterface(s); Jolt.destroy(s); this.ps = this.jolt.GetPhysicsSystem(); this.bi = this.ps.GetBodyInterface(); this.nEst = 0; this.contatos = []; this.ouvidos = new Map(); this.escuta();
   }
   corpo(shape, x, y, z, yaw, tipo, camada, atrito = .8, q = null){
@@ -101,7 +101,7 @@ export class Carro {
     c.mDifferentials.clear(); const d = new J.VehicleDifferentialSettings(); if (F.tracao === 'd'){ d.mLeftWheel = 0; d.mRightWheel = 1; } else { d.mLeftWheel = 2; d.mRightWheel = 3; } d.mDifferentialRatio = F.final; c.mDifferentials.push_back(d);
     vs.mAntiRollBars.clear(); for (const [a, b] of [[0, 1], [2, 3]]){ const ar = new J.VehicleAntiRollBar(); ar.mLeftWheel = a; ar.mRightWheel = b; ar.mStiffness = F.arb ?? F.massa * 5; vs.mAntiRollBars.push_back(ar); }
     vs.mController = c;
-    this.vc = new J.VehicleConstraint(this.corpo, vs); this.testador = new J.VehicleCollisionTesterCastCylinder(1, .05); this.vc.SetVehicleCollisionTester(this.testador);
+    this.vc = new J.VehicleConstraint(this.corpo, vs); this.testador = new J.VehicleCollisionTesterCastCylinder(3, .05); this.vc.SetVehicleCollisionTester(this.testador);
     mundo.ps.AddConstraint(this.vc); this.ouvinte = new J.VehicleConstraintStepListener(this.vc); mundo.ps.AddStepListener(this.ouvinte);
     this.ctl = J.castObject(this.vc.GetController(), J.WheeledVehicleController); this.pesado = pesado; this.solta = 0; this.piso = 1; this.kTras = 1; this.kPiso = 1; this.deriva = 0; this.dir = 0; this.sentido = 1; this.tmp = new J.Vec3(0, 0, 0);
     // arrasto do ar (0,5 x densidade x área de arrasto x v²) e resistência de rolagem (1,3% do peso): ESTIMADO por tipo de carroceria

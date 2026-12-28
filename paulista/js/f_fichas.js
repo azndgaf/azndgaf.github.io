@@ -1,7 +1,7 @@
 // Do catálogo (campo/carros/catalogo/carros.json) para a ficha de física. Quem chama lê o JSON e passa o objeto: aqui não há fetch nem disco.
 // O catálogo traz massa, potência, torque, pneu, tração, ABS e medidas. O resto (mola, amortecedor, relação de marcha, centro de massa) é ESTIMADO por classe e marcado em ficha.estimado.
-import { G, GRAU, lim } from './f_nucleo.js?v=65';
-import { novoPneu } from './f_pneu.js?v=65';
+import { G, GRAU, lim } from './f_nucleo.js?v=66';
+import { novoPneu } from './f_pneu.js?v=66';
 const CV = 735.5, KGFM = 9.80665, RPM = Math.PI / 30;
 // jeito de cada classe. hz: frequência da mola [frente, trás]; am: amortecimento; rola: graus de inclinação por g; cg: altura do centro de massa / altura do carro; frente: fração do peso na frente;
 // sub: quanto a roda da frente cede em curva (graus por g); vira: giro máximo da roda (graus); lento: segundos de batente a batente no teclado
@@ -28,16 +28,16 @@ export function classeDe(c){
 // "175/70 R13" -> largura, flanco e raio em metros
 export function medidaPneu(s){ const m = /(\d+)\/([\d.]+)\s*R?\s*([\d.]+)/i.exec(s || '') || [0, 175, 70, 13], larg = m[1] / 1000, flanco = larg * m[2] / 100; return { larg, flanco, aro: +m[3], raio: m[3] * .0254 / 2 + flanco }; }
 
-// ajuste: calibração por carro (calibrado.json): { rend, mu, lat }
+// ajuste: calibração por carro (calibrado.json): { rend, mu, lat, jeito }. jeito: qualquer campo de CLASSES, mais barraF (parte da barra na frente), troca (s), baixo (torque que falta em baixa, 0 a 1) e respira (atraso do acelerador, s)
 export function ficha(c, ajuste = {}){
-  const cl = classeDe(c), K = { ...CLASSES[cl], ...(c.jeito || {}) }, d = c.medidas_mm, pn = c.roda ? { larg: c.roda.larg, raio: c.roda.raio, flanco: c.roda.raio - c.roda.aro, aro: c.roda.aro * 2 / .0254 } : medidaPneu(c.pneu), eletrico = ehEletrico(c), cvt = !eletrico && c.marchas === 1, pesado = cl === 'onibus';
+  const cl = classeDe(c), K = { ...CLASSES[cl], ...(c.jeito || {}), ...(ajuste.jeito || {}) }, d = c.medidas_mm, pn = c.roda ? { larg: c.roda.larg, raio: c.roda.raio, flanco: c.roda.raio - c.roda.aro, aro: c.roda.aro * 2 / .0254 } : medidaPneu(c.pneu), eletrico = ehEletrico(c), cvt = !eletrico && c.marchas === 1, pesado = cl === 'onibus';
   const L = d.entre_eixos / 1000, larg = d.largura / 1000, alt = d.altura / 1000, bf = (d.bitola_diant || d.largura * .855) / 1000, bt = (d.bitola_tras || d.largura * .855) / 1000;
   const massa = (c.massa_uso || c.massa) + (c.massa_uso ? 0 : 90);                      // ordem de marcha + motorista e aparelho do teste
   const mu4 = pesado ? [420, 780] : [massa * .030, massa * .029], h = alt * K.cg, a = L * (1 - K.frente), b = L * K.frente;             // a: do centro de massa ao eixo da frente
   const Nf = massa * G * K.frente / 2, Nt = massa * G * (1 - K.frente) / 2, Mf = Nf / G - mu4[0], Mt = Nt / G - mu4[1], kf = Mf * (2 * Math.PI * K.hz[0]) ** 2, kt = Mt * (2 * Math.PI * K.hz[1]) ** 2, ms = 2 * (Mf + Mt);
   // barra estabilizadora: o que falta de rigidez para a inclinação por g da classe
   const rcF = cl === 'motorAtras' ? .06 : .05, rcT = cl === 'motorAtras' ? .22 : c.tracao === 'traseira' || cl === 'picape' ? .20 : .12, rc = rcF * K.frente + rcT * (1 - K.frente), braco = h - rc, quer = ms * G * braco / (K.rola * .92 * GRAU) + ms * G * braco, tem = .5 * kf * bf * bf + .5 * kt * bt * bt, falta = Math.max(0, quer - tem);
-  const divF = cl === 'motorAtras' ? .8 : .72;
+  const divF = K.barraF || (cl === 'motorAtras' ? .8 : .72);
   const ano = c.ano || 2015, muAno = pesado ? .80 : cl === 'esportivo' ? 1.08 : ano < 1985 ? .90 : ano < 2003 ? .92 : c.abs ? 1.0 : .95, mu = ajuste.mu || muAno;
   const Tmax = c.torque * KGFM, wT = Math.max(c.rpm_torque, 1000) * RPM, wP = c.rpm_cv * RPM, Pmax = c.cv * CV, vmax = (c.final_kmh || 150) / 3.6, n = cvt ? 6 : c.marchas || 5, R = pn.raio * .975, auto = !!c.automatico || cvt || (c.marchas === 6 && ano > 2015 && cl !== 'esportivo');
   // relações: última marcha chega à velocidade máxima perto do giro de potência; primeira para o carro arrancar cheio e cobrir até uns 45 km/h
@@ -49,16 +49,16 @@ export function ficha(c, ajuste = {}){
     sobe: K.curso * .5, desce: K.curso * .5, Nest: [Nf, Nt], Nmola: [Mf * G, Mt * G], pneuMed: pn, R: pn.raio, larguraPneu: pn.larg, kPneu: pesado ? 900e3 : 150e3 + pn.larg * 320e3, Iroda: pesado ? 11 : .45 + 25 * pn.raio ** 2 * .22 * (pn.aro / 13),
     pneu: novoPneu({ mu, lat: ajuste.lat || (ano < 1985 ? .90 : .92), N0: massa * G / 4, sulco: ano < 2000 ? 4.5 : 5.5, kPa: pesado ? 750 : cl === 'suv' || eletrico ? 230 : 205, deriva: ano < 1985 ? 1.2 : 1, Lx: pn.raio * .55, Ly: pn.raio * 1.35 }),
     vira: K.vira * GRAU, sub: K.sub * GRAU, lento: K.lento, tracao: c.tracao, abs: !!c.abs, esp: c.esp ?? (!!c.abs && ano >= 2018), cvt, tetoV: eletrico ? vmax : 0, blocante: c.blocante || 0,
-    freioTotal: massa * G * 1.28, freioFrente: bc, freioAtraso: pesado ? .3 : .08, mao: Nt * 2 * 1.05,
-    motor: { eletrico, Tmax, wT, wP, TP: Pmax / wP, wMax: eletrico ? (c.rpm_max ? c.rpm_max * RPM : vmax * 1.015 / R * (c.reducao || 10.5)) : wP * 1.08, wMin: eletrico ? 0 : (pesado ? 600 : 850) * RPM, I: eletrico ? .03 : pesado ? 2.4 : .07 + Tmax * .00055, freio: eletrico ? .22 : .11 },
-    marchas, re: eletrico ? marchas[0] : marchas[0] * .97, auto, troca: eletrico ? 0 : cl === 'esportivo' ? .22 : auto ? .16 : ano < 1990 ? .55 : .42, rend: ajuste.rend || .90, CdA: (c.cx || .36) * area * (ajuste.ar || 1),
+    freioTotal: (massa + (cl === 'picape' || cl === 'furgao' ? 350 : 0)) * G * 1.28, valvula: cl === 'picape' || cl === 'furgao' || cl === 'onibus', freioFrente: bc, freioAtraso: pesado ? .3 : .08, mao: Nt * 2 * 1.05,
+    motor: { eletrico, Tmax, wT, wP, TP: Pmax / wP, wMax: eletrico ? (c.rpm_max ? c.rpm_max * RPM : vmax * 1.015 / R * (c.reducao || 10.5)) : wP * 1.08, wMin: eletrico ? 0 : (pesado ? 600 : 850) * RPM, I: eletrico ? .03 : pesado ? 2.4 : .07 + Tmax * .00055, freio: eletrico ? .22 : .11, baixo: K.baixo ?? .42 },
+    marchas, re: eletrico ? marchas[0] : marchas[0] * .97, auto, troca: eletrico ? 0 : cl === 'esportivo' ? .22 : auto ? .16 : K.troca || (ano < 1990 ? .55 : .42), respira: K.respira || 0, rend: ajuste.rend || .90, CdA: (c.cx || .36) * area * (ajuste.ar || 1),
   };
   f.estimado = ['massa do teste (+90 kg)', 'distribuição de peso', 'altura do centro de massa', 'mola, amortecedor e barra', 'relações de marcha', 'inércias', ...((c.estimado && c.estimado.campos) || [])]; return f;
 }
 // torque do motor (N·m) no giro w, pedal de 0 a 1. Passa pelos dois pontos publicados (torque máximo e potência máxima)
 export function torqueMotor(m, w, gas){
   if (m.eletrico){ const cheio = Math.min(m.Tmax, m.TP * m.wP / Math.max(w, 1)); return w > m.wMax ? 0 : gas > .02 ? cheio * gas : -m.freio * Math.min(cheio, w * 1.2); }
-  let t; if (w < m.wT){ const x = (m.wT - w) / m.wT; t = m.Tmax * (1 - .42 * x * x); } else { const x = (w - m.wT) / (m.wP - m.wT), q = (m.Tmax - m.TP) / m.Tmax; t = m.Tmax * (1 - q * Math.abs(x) ** 1.8); if (w > m.wP) t *= 1 - .8 * (w - m.wP) / m.wP; }
+  let t; if (w < m.wT){ const x = (m.wT - w) / m.wT; t = m.Tmax * (1 - (m.baixo ?? .42) * x * x); } else { const x = (w - m.wT) / (m.wP - m.wT), q = (m.Tmax - m.TP) / m.Tmax; t = m.Tmax * (1 - q * Math.abs(x) ** 1.8); if (w > m.wP) t *= 1 - .8 * (w - m.wP) / m.wP; }
   const atrito = m.Tmax * m.freio * (.55 + .75 * w / m.wP); if (w > m.wMax) return -atrito; return gas * (t + atrito) - atrito;
 }
 // Dois veículos que o catálogo ainda não tem. Números de ficha de memória (ESTIMADO); os de desempenho têm fonte no RELATORIO

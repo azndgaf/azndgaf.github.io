@@ -271,3 +271,15 @@ Fio, ponto, relevo e aspereza: desenhados em código (`ferramentas/trama.py`). D
 
 ### Folha de árvore (`folha/`)
 Lâmina e nervura da foto `Leaf001` (ambientCG, CC0 1.0), frente e verso; contorno, ramo e disposição desenhados em código (`ferramentas/folha.py`).
+
+## Entrou na v66
+
+| O quê | De quem | Licença |
+|---|---|---|
+| Animações do corpo (`js/anima/`): andar, correr, virar, conversar | Microsoft Rocketbox, (c) 2020 Microsoft | MIT; texto em `js/anima/LICENCA-Rocketbox-MIT.md` |
+| Jeitos de andar, levantar do chão e estados (`js/anima/`) | CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), criada com verba da NSF EIA-0196217 | uso livre, inclusive em produto vendido; as capturas em si não podem ser revendidas. Lista arquivo por arquivo em `js/anima/CREDITOS.md` |
+| Interior da padaria e das lojas (`interiores/`) | equipe do jogo; texturas de Poly Haven e ambientCG | nosso; texturas CC0. Lista em `interiores/CREDITOS.md` |
+| Os dez carros próprios (`assets/carros/*.pac`) | equipe do jogo | nosso; texturas de base CC0 |
+| Prédios, calçadas e ladeira do primeiro quarteirão da Augusta (`obra/dados/quadra1.json`) | GeoSampa, Prefeitura de São Paulo | CC BY-SA: compartilha-igual, marcado; uso liberado pelo Victor |
+| Falas da rua, da padaria e da missão (`assets/voz/campo/`) | textos nossos, vozes sintéticas da ElevenLabs, plano pago | condições do plano da ElevenLabs |
+

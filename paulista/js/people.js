@@ -1,13 +1,16 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // De perto, cada pessoa tem o próprio esqueleto; de longe, a mesma caminhada vem assada em textura (js/gente.js), na mesma fase do passo.
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=65';
+import { pede } from './placa.js?v=66';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=66';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { glb } from './assets.js?v=65';
-import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=65';
-import { alcanca } from './motoristas.js?v=65';
-import { idadeDe } from './gerador.js?v=65';
+import { glb } from './assets.js?v=66';
+import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=66';
+import { alcanca } from './motoristas.js?v=66';
+import { idadeDe } from './gerador.js?v=66';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
+// animação nova (campo/anima): só com ?anima=nova
+const ANIMA_M = pede('anima') ? await import('./anima/jogo.js?v=66').catch((e) => { console.warn('Animação nova não abriu, segue a de antes:', e); return null; }) : null; let ANIMA = null;
 const DIR = 'assets/pessoas/', q = new THREE.Quaternion(), qCai = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), eixoX = new THREE.Vector3(1, 0, 0);
 const PERTO = 12, SAIDA = 14.5, TROCA = 25, LONGE = 300;   // até 12 m: avatar completo com esqueleto; daí a 25 m: versão leve com a caminhada assada (js/gente.js); até 300 m: a mais leve. Ninguém é foto parada
 const MAXPELE = 16;               // no máximo 16 avatares completos por quadro, os mais próximos que estão na frente da câmera; os outros usam a versão leve
@@ -34,9 +37,10 @@ export function pesoRoupa(x, c){
   else if (x.clima === 'agasalho') w *= c.temp < 16 ? 1.7 : c.temp > 26 ? .3 : (c.chuva > .3 ? 1.3 : 1);
   return w;
 }
-const CLIPS = { m: ['m_walk_neutral_01', 'm_walk_cool_01', 'm_idle_neutral_01'], f: ['f_walk_neutral_01', 'f_walk_fast_01', 'f_idle_neutral_01'] };
+const CLIPS0 = { m: ['m_walk_neutral_01', 'm_walk_cool_01', 'm_idle_neutral_01'], f: ['f_walk_neutral_01', 'f_walk_fast_01', 'f_idle_neutral_01'] };
+const CLIPS = ANIMA_M ? ANIMA_M.CLIPS : CLIPS0;
 
-export async function makePeople(scene, peds, contexto, liberaPele){
+export async function makePeople(scene, peds, contexto, liberaPele, rua = null){
   // avisa a barra de carga da página a cada arquivo que chega
   let feitos = 0, totalArq = 1; const conta = (x) => { feitos++; if (window.__carga) window.__carga('pessoas', feitos, totalArq); return x; };
   const man = new THREE.LoadingManager(); const gl = new GLTFLoader(man), tl = new THREE.TextureLoader(man);
@@ -71,7 +75,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   const chegaPele = (async () => {
     if (liberaPele) await liberaPele;       // só começa a baixar os modelos depois do cenário, para não disputar a rede com a primeira imagem
     const T = (name, srgb) => new Promise((res) => tl.load(DIR + name, (t) => { t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData.foto = true; conta(); res(t); }, undefined, () => { conta(); res(null); }));
-    const clipNames = [...new Set([...CLIPS.m, ...CLIPS.f])];
+    const clipNames = [...new Set([...CLIPS0.m, ...CLIPS0.f])]; if (ANIMA) await ANIMA.prontos.catch((e) => console.warn("clipes de perto:", e));
     totalArq = AVATARS.length + clipNames.length + AVATARS.reduce((n, x) => n + 2 + (x.cabelo_a_parte ? 1 : 0), 0);
     const [models, clips] = await Promise.all([
       Promise.all(AVATARS.map((x) => glb(gl, DIR + x.nome + '.glb').then(conta))),
@@ -97,8 +101,8 @@ export async function makePeople(scene, peds, contexto, liberaPele){
           o.material = mats[key]; o.frustumCulled = false; o.userData.part = 'pedestres'; o.layers.set(CAMADA_PELE); o.isInstancedMesh = true; o.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(16), 16); o.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array([1, 1, 1]), 3); o.count = 1; new THREE.Matrix4().toArray(o.instanceMatrix.array, 0); meshes.push(o); });
         scene.add(rig); rig.updateMatrixWorld(true); return { rig, meshes, avatar: a }; };
       fabricaRig[a] = monta;
-      const g = monta(), idle = clipBy[CLIPS[sex][PARADO]]; g.idle = true; g.clip = idle; g.mixer = new THREE.AnimationMixer(g.rig); g.mixer.clipAction(idle).play(); groups.push(g);       // modelo de cada avatar: compila os materiais e serve aos motoristas
-      soltos[a] = []; soltos[a].nova = () => { const s = monta(); s.mixer = new THREE.AnimationMixer(s.rig); s.acoes = CLIPS[sex].map((cn) => { const c = s.mixer.clipAction(clipBy[cn]); c.play(); c.setEffectiveWeight(0); return c; }); s.pernas = ['L', 'R'].map((L) => ['Thigh', 'Calf', 'Foot'].map((n) => s.rig.getObjectByName(`Bip01_${L}_${n}`))); s.queixo = s.rig.getObjectByName('Bip01_MJaw'); s.queixo0 = s.queixo && s.queixo.quaternion.clone(); s.braco = ['UpperArm', 'Forearm', 'Hand'].map((n) => s.rig.getObjectByName('Bip01_R_' + n)); s.cab = s.rig.getObjectByName('Bip01_Head'); s.rig.matrixWorldAutoUpdate = false; s.rig.visible = false; return s; };
+      const g = monta(), idle = clipBy[CLIPS0[sex][PARADO]]; g.idle = true; g.clip = idle; g.mixer = new THREE.AnimationMixer(g.rig); g.mixer.clipAction(idle).play(); groups.push(g);       // modelo de cada avatar: compila os materiais e serve aos motoristas
+      soltos[a] = []; soltos[a].nova = () => { const s = monta(); s.mixer = new THREE.AnimationMixer(s.rig); s.acoes = CLIPS0[sex].map((cn) => { const c = s.mixer.clipAction(clipBy[cn]); c.play(); c.setEffectiveWeight(0); return c; }); s.pernas = ['L', 'R'].map((L) => ['Thigh', 'Calf', 'Foot'].map((n) => s.rig.getObjectByName(`Bip01_${L}_${n}`))); s.queixo = s.rig.getObjectByName('Bip01_MJaw'); s.queixo0 = s.queixo && s.queixo.quaternion.clone(); s.braco = ['UpperArm', 'Forearm', 'Hand'].map((n) => s.rig.getObjectByName('Bip01_R_' + n)); s.cab = s.rig.getObjectByName('Bip01_Head'); s.rig.matrixWorldAutoUpdate = false; s.rig.visible = false; return s; };
       for (let k = 0; k < 2; k++) soltos[a].push(soltos[a].nova());
     }
     // texturas: decodificadas fora do laço do jogo e enviadas à placa uma por quadro; materiais: compilados sem bloquear (a placa avisa quando termina)
@@ -121,7 +125,9 @@ export async function makePeople(scene, peds, contexto, liberaPele){
   const mov = peds.map((p, i) => ({ f: (i * .6180339) % 1, t: (i * .381966) % 1, k: p.v > 0 ? ANDA : PARADO, k0: PARADO, w: 0, x: p.x, z: p.z, pele: 0, slot: null, gira: rosto(p), vx: 0, vz: 0, tr: [{ c: -1, x: 0, z: 0, g: 0 }, { c: -1, x: 0, z: 0, g: 0 }], pe: [0, 0, 0, 0], gi: [0, 0] })), c0 = [0, 0], c1 = [0, 0];
   const rap = leve.tabs.map((t) => t[RAPIDO].v >= t[ANDA].v ? RAPIDO : ANDA);
   const est = { a: 0, fa: 0, b: 0, fb: 0, w: 0 };
+  if (ANIMA_M) ANIMA = ANIMA_M.ligaAnima({ scene, leve, peds, mov, avatarDe, AVATARS, rosto, ctx });
   function anda(p, i, dt, cl){
+    if (ANIMA) return ANIMA.anda(p, i, dt);
     const m = mov[i], a = avatarDe[i], T = leve.tabs[a], dx = p.x - m.x, dz = p.z - m.z; let d = Math.hypot(dx, dz); m.x = p.x; m.z = p.z; if (d > 1.2) d = 0;      // deu a volta ou foi teleportado: não conta como passo
     const v = dt > 0 ? d / dt : 0, passeia = p.v > 0 && !(p.cai > 0) && (m.k !== PARADO ? v > .06 : v > .16), k = passeia ? (p.pressaT > 0 ? rap[a] : cl) : PARADO;
     if (k !== m.k){ m.k0 = m.k; m.w = m.w > .5 ? 1 - m.w * .5 : 1; m.k = k; } if (m.w > 0) m.w = Math.max(0, m.w - dt / .3);
@@ -152,12 +158,13 @@ export async function makePeople(scene, peds, contexto, liberaPele){
     m.tel = Math.max(0, Math.min(1, (m.tel || 0) + (p.telefone ? dt : -dt) / .55)); if (m.tel <= 0 || !s.cab || p.cai > 0) return; const w = m.tel * m.tel * (3 - 2 * m.tel), sn = Math.sin(m.gira), co = Math.cos(m.gira);
     s.cab.getWorldPosition(pO); const orelha = pO.clone().add(pM.set(-co * .085 + sn * .02, .075, sn * .085 + co * .02)); s.braco[2].getWorldPosition(pM); const mao = pM.clone().lerp(orelha.clone().add(pO.set(-co * .055 + sn * .045, -.075, sn * .055 + co * .045)), w);
     alcanca(s.braco[0], s.braco[1], s.braco[2], mao, new THREE.Vector3(-co * .55 + sn * .35, -1, sn * .55 + co * .35)); if (w > .35 && nCel < 4){ MC.makeRotationFromEuler(eC.set(-.35, m.gira, .06, 'YXZ')).setPosition(orelha.x - co * .012, orelha.y - .035, orelha.z + sn * .012); celular.setMatrixAt(nCel++, MC); } }
-  const poeEst = (m) => { est.a = m.k; est.fa = m.k === PARADO ? m.t : m.f; est.b = m.k0; est.fb = m.k0 === PARADO ? m.t : m.f; est.w = m.w; return est; };
+  const poeEst = (m) => { if (ANIMA) return ANIMA.est(m, est); est.a = m.k; est.fa = m.k === PARADO ? m.t : m.f; est.b = m.k0; est.fb = m.k0 === PARADO ? m.t : m.f; est.w = m.w; return est; };
   function solta(m){ if (!m.slot) return; const s = m.slot; s.rig.visible = false; soltos[s.avatar].push(s); m.slot = null; m.pele = 0; }
   return {
+    get anima(){ return ANIMA; },
     get groups(){ return groups; }, stats, avatares: AVATARS, contexto: ctx, total: todos.length, leve, mov, avatarDe,
     // pronta: a gente já pode aparecer (cedo). temPele: os avatares completos chegaram. assado: as duas coisas (é o "pronto" que os testes esperam)
-    get retratos(){ return !!leve; }, get temPele(){ return temPele; }, get assado(){ return !!leve && temPele; }, pele: chegaPele, assar: async () => {}, celulasVazias: () => 0, usar(renderer, camera){ usar({ renderer, camera }); },
+    get retratos(){ return !!leve; }, get temPele(){ return temPele; }, get assado(){ return !!leve && temPele; }, pele: chegaPele, assar: async () => {}, celulasVazias: () => 0, usar(renderer, camera){ if (rua) rua.placa(renderer, camera, scene, THREE.WebGLRenderTarget); usar({ renderer, camera }); },
     sexo(i){ return AVATARS[avatarDe[i]].sexo; }, ficha(i){ return AVATARS[avatarDe[i]]; }, comPele(i){ return !!mov[i].slot && mov[i].pele > .5; }, slotDe(i){ return mov[i].slot; }, avatar(i){ return AVATARS[avatarDe[i]].nome; },
     rigBoneco(i){ const a = avatarDe[i]; if (!temPele || !fabricaRig[a]) return null; const r = fabricaRig[a](), ossos = {}; r.rig.traverse((o) => { if (o.isBone) ossos[o.name] = o; }); return { rig: r.rig, meshes: r.meshes, ossos, face: rosto(peds[i]) }; },
     soltaRig(r){ scene.remove(r.rig); for (const m of r.meshes) if (m.skeleton) m.skeleton.dispose(); },
@@ -179,11 +186,11 @@ export async function makePeople(scene, peds, contexto, liberaPele){
         if (quer[i] && !m.slot && soltos[a]) m.slot = soltos[a].pop() || soltos[a].nova();
         if (m.slot){ m.pele = Math.max(0, Math.min(1, m.pele + (quer[i] ? dt : -dt) / .3)); if (m.pele <= 0 && !quer[i]) solta(m); }
         const e = poeEst(m);
-        if (m.slot && m.pele > 0){ const s = m.slot, w1 = e.w, pesos = [0, 0, 0], q3 = s.rig; np++;
-          pesos[e.a] += 1 - w1; pesos[e.b] += w1; for (let k = 0; k < 3; k++){ s.acoes[k].setEffectiveWeight(pesos[k]); if (pesos[k] > 0) s.acoes[k].time = leve.instante(a, k, k === PARADO ? m.t : m.f); } s.mixer.update(0);
+        if (m.slot && m.pele > 0){ const s = m.slot, w1 = e.w, pesos = [0, 0, 0], q3 = s.rig; np++; const novo = ANIMA && ANIMA.perto(s, m, p, i, dt, y, a, cam);
+          if (!novo){ if (ANIMA) e.a = e.b = PARADO; pesos[e.a] += 1 - w1; pesos[e.b] += w1; for (let k = 0; k < 3; k++){ s.acoes[k].setEffectiveWeight(pesos[k]); if (pesos[k] > 0) s.acoes[k].time = leve.instante(a, k, k === PARADO ? m.t : m.f); } s.mixer.update(0); }
           if (p.cai > 0){ q.setFromAxisAngle(up, p.caiYaw || 0); q3.quaternion.copy(q.multiply(qCai.setFromAxisAngle(eixoX, p.cai * 1.5708))); q3.position.set(p.x, y + .14 * p.cai, p.z); }      // caído: deitado no rumo da pancada (queda simples)
-          else { q3.quaternion.setFromAxisAngle(up, m.gira); q3.position.set(p.x, y, p.z); }
-          q3.scale.setScalar(p.sc); q3.visible = true; q3.updateMatrix(); q3.updateMatrixWorld(true); if (!(p.cai > 0)) travaRig(s, m, p); expressa(s, m, p, dt); for (const o of s.meshes) if (o.instanceColor.array[0] !== m.pele){ o.instanceColor.array.fill(m.pele); o.instanceColor.needsUpdate = true; } }
+          else if (!novo){ q3.quaternion.setFromAxisAngle(up, m.gira); q3.position.set(p.x, y, p.z); }
+          q3.scale.setScalar(p.sc); q3.visible = true; q3.updateMatrix(); q3.updateMatrixWorld(true); if (!novo && !(p.cai > 0)) travaRig(s, m, p); expressa(s, m, p, dt); for (const o of s.meshes) if (o.instanceColor.array[0] !== m.pele){ o.instanceColor.array.fill(m.pele); o.instanceColor.needsUpdate = true; } }
         if (cam){ esf.center.set(p.x, y + 1, p.z); esf.radius = 3; const fora = !fr.intersectsSphere(esf); esf.radius = 1.6; if (fora) continue; }      // fora da câmera: a vida continua, o desenho não
         if (m.pele < 1){ const cai = p.cai || 0, cy2 = p.caiYaw || 0, some = d > LONGE - 12 ? Math.min(.98, (d - LONGE + 12) / 12) : m.pele; naTela++;
           const w = (d - TROCA + 2.5) / 5;      // entre os dois níveis leves, 5 m com os dois pontilhados
@@ -191,6 +198,7 @@ export async function makePeople(scene, peds, contexto, liberaPele){
           else { leve.poe(L0, p.x, y, p.z, m.gira, e, a, p.sc, w, cai, cy2, m.pe, m.gi); leve.poe(L1, p.x, y, p.z, m.gira, e, a, p.sc, -w, cai, cy2, m.pe, m.gi); } }
       }
       for (let i = n; i < peds.length; i++) if (mov[i].slot) solta(mov[i]);
+      if (ANIMA) ANIMA.depois(n, dt, cam);
       leve.fecha(); celular.count = nCel; celular.instanceMatrix.needsUpdate = true;
       // quem está perto entra de novo no fim da lista, na versão mais leve, só para o reflexo do chão
       for (let i = 0; i < n; i++){ const p = peds[i], m = mov[i]; if (p.boneco) continue; const d = Math.hypot(p.x - cx, p.z - cz); if (d < TROCA + 2.5){ if (cam){ esf.center.set(p.x, 1, p.z); esf.radius = 3; const fora = !fr.intersectsSphere(esf); esf.radius = 1.6; if (fora) continue; } } if (d < TROCA + 2.5) leve.poe(L1, p.x, groundH(p.x, p.z), p.z, m.gira, poeEst(m), avatarDe[i], p.sc, 0, p.cai || 0, p.caiYaw || 0, m.pe, m.gi); }

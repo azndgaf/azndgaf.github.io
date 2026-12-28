@@ -1,10 +1,10 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=65';
-import { OSM } from './osm.js?v=65';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=65';
-import { FUNDOS_LESTE } from './osm_leste.js?v=65';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=66';
+import { OSM } from './osm.js?v=66';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=66';
+import { FUNDOS_LESTE } from './osm_leste.js?v=66';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=65';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=66';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.

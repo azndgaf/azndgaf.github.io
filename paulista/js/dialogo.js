@@ -1,7 +1,7 @@
 // O nosso personagem fala (recados CV, DU e DW): conversa em até três etapas com quem passa (tecla E) e pensamentos que só o jogador ouve.
 // Falas do jogador: data/falas_<personagem>.json, gravadas em assets/voz/<personagem>/. Respostas: data/respostas.json, gravadas em assets/voz/respostas/ (cada pessoa usa sempre a mesma voz).
 // A fala do jogador não tem posição no espaço (centro, um pouco mais de grave); a resposta vem 250 a 400 ms depois, presa a quem fala. Nada aqui usa nome real.
-import { VELHOS, MADUROS } from './gerador.js?v=65';
+import { VELHOS, MADUROS } from './gerador.js?v=66';
 const VOZ = 'assets/voz/', VINTE = 20 * 60000;
 // quem é mais velho entre os avatares (julgado pelas fichas): só eles usam as vozes de idoso, e só elas
 // jeito de falar (js/falas.js): que situação do jeito responde a cada chave de resposta
@@ -55,7 +55,7 @@ export function fazDialogo({ life, som, sit, legenda, menu, base = '', personage
   function pessoa(i){
     const p = life.peds[i]; if (p.dlg) return p.dlg; const sx = life.people && life.people.assado !== undefined ? life.people.sexo(i) : 'm', av = life.people && life.people.avatar ? life.people.avatar(i) : '', f = p.ficha || {}, s = sit(i);
     let L = grupos[sx].filter((g) => VELHOS.has(av) ? g.idoso : MADUROS.has(av) ? (g.idoso && g.id !== 'g05') || !g.idoso : !g.idoso); if (p.vendedor){ const v = L.filter((g) => g.g.falas.va); L = v.length ? v : grupos[sx].filter((g) => g.g.falas.va); }
-    const nj = jeito && !p.vendedor ? jeito.dele(i) : null, gj = nj && jeito.dados && jeito.dados.jeitos[nj.jeito].grupo[sx], g = (gj && grupos[sx].find((x) => x.id === gj)) || L[(i * 7 + 3) % L.length], humor = lim(Math.round(((f.sociavel ?? .5) - .42) * 3.4 - ((f.pressa ?? 0) > .75 ? .8 : 0) - (s.chuva > .5 ? .4 : 0) + (p.vendedor ? 1 : 0)), -1, 2);
+    const nj = jeito && !p.vendedor ? (jeito.paraConversa || jeito.dele)(i) : null, gj = nj && jeito.dados && jeito.dados.jeitos[nj.jeito].grupo[sx], g = (gj && grupos[sx].find((x) => x.id === gj)) || L[(i * 7 + 3) % L.length], humor = lim(Math.round(((f.sociavel ?? .5) - .42) * 3.4 - ((f.pressa ?? 0) > .75 ? .8 : 0) - (s.chuva > .5 ? .4 : 0) + (p.vendedor ? 1 : 0)), -1, 2);
     return p.dlg = { sx, g, jeito: nj && nj.jeito, usadas: new Set(), humor, insultos: 0, amiga: false, brava: false, idoso: g.idoso, calmo: f.sociavel ?? .5, medo: f.medroso ?? .5 };
   }
   const textoDe = (q, k) => (q.sx === 'f' && q.g.g.fem[k]) || q.g.g.falas[k], arqDe = (q, k) => `respostas/${q.g.id}_${q.sx}_${k}.opus`, rotuloDe = (p, q) => p.vendedor ? 'Ambulante' : (q.sx === 'f' ? 'Mulher' : 'Homem');

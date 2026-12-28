@@ -1,7 +1,7 @@
 // Peças compartilhadas: medidas da avenida, ruído, luz dos postes, neblina e ajudantes de geometria.
 import * as THREE from 'three';
-import { GLSL_LUZ, ULUZ } from './luz/luz.js?v=65';
-import { QUADRAS } from './quadras.js?v=65';
+import { GLSL_LUZ, ULUZ } from './luz/luz.js?v=66';
+import { QUADRAS } from './quadras.js?v=66';
 export { THREE };
 
 export function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -44,7 +44,12 @@ export const MASP = { x0: -35, x1: 35, z0: 17, z1: 47, f1: 22.5, f2: 40.5 };
 export const inStreet = (x, side) => STREETS.some(([sx, hw, sd]) => Math.abs(x - sx) < hw && (sd === 0 || sd === side));
 export const crossDist = (x) => Math.min(...XS.map((X) => Math.abs(x - X)));
 // altura do piso: pista, calçada ou canteiro
-export function groundH(x, z){
+export const RELEVO = { h: null };      // trecho com ladeira: responde a altura ou undefined
+// altura(x, z, y): quem conhece um trecho melhor corrige a altura y daqui (campo/fisica/masp.js)
+let ALTURA = null; export const ligaAltura = (f) => { ALTURA = f; };
+export function groundH(x, z){ const y = groundH0(x, z); return ALTURA ? ALTURA(x, z, y) : y; }
+function groundH0(x, z){
+  if (RELEVO.h){ const y = RELEVO.h(x, z); if (y !== undefined) return y; }
   const az = Math.abs(z);
   if (az <= L.MED && crossDist(x) >= 13.5) return L.MEDH;
   if (az > L.CURB && !inStreet(x, Math.sign(z))) return L.SWH;

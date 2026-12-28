@@ -1,5 +1,5 @@
 // MUNDO: passo fixo de 1/120 s, três níveis de detalhe por veículo, troca de nível sem salto, sono, interpolação para o desenho. Junta carro, moto, batida e gente.
-import { G, lim } from './f_nucleo.js?v=65'; import { Terreno } from './f_terreno.js?v=65'; import { torqueMotor } from './f_fichas.js?v=65'; import { Batidas, carcaca } from './f_batida.js?v=65';
+import { G, lim } from './f_nucleo.js?v=66'; import { Terreno } from './f_terreno.js?v=66'; import { torqueMotor } from './f_fichas.js?v=66'; import { Batidas, carcaca } from './f_batida.js?v=66';
 export const DT = 1 / 120;
 // Nível 0: 240 Hz completo (jogador, quem está batendo, até 35 m). Nível 1: o mesmo modelo a 120 Hz (até 90 m). Nível 2: modelo de uma linha, a 40 Hz.
 export const NIVEL = { perto: 35, meio: 90, folga: 8 };
@@ -10,9 +10,9 @@ const tmp = {}, gr = [{}, {}, {}, {}];
 // põe a carroceria e as rodas de acordo com rumo, chão e inclinação
 function veste(c, yaw, ter, rx, rz, dt){
   const f = c.f, cy = Math.cos(yaw), sy = Math.sin(yaw); let ya = 0, yb = 0, ye = 0, yd = 0; for (let i = 0; i < 4; i++){ const r = c.rodas[i], X = r.x + 0, wx = c.x + cy * X + sy * r.z, wz = c.z - sy * X + cy * r.z; const q = ter.em(wx, wz, gr[i]); if (i < 2) ya += q.y / 2; else yb += q.y / 2; if (i & 1) yd += q.y / 2; else ye += q.y / 2; r.piso = q.nome; r.agua = q.agua; }
-  const pz = Math.atan2(ya - yb, f.L) + rz, px = -Math.atan2(yd - ye, (f.bitola[0] + f.bitola[1]) / 2) + rx, y = (ya * f.b + yb * f.a) / f.L + f.h, k = c.longeY === undefined ? 1 : Math.min(1, dt * 9); c.longeY = (c.longeY ?? y) + (y - (c.longeY ?? y)) * k; c.lpz = (c.lpz ?? pz) + (pz - (c.lpz ?? pz)) * k; c.lpx = (c.lpx ?? px) + (px - (c.lpx ?? px)) * k; c.y = c.longeY;
+  const pz = Math.atan2(ya - yb, f.L) + rz + (c.arria ? (c.arria[1] - c.arria[0]) / f.L : 0), px = -Math.atan2(yd - ye, (f.bitola[0] + f.bitola[1]) / 2) + rx, s0 = c.arria ? c.arria[0] : 0, s1 = c.arria ? c.arria[1] : 0, y = (ya * f.b + yb * f.a) / f.L + f.h - (s0 * f.b + s1 * f.a) / f.L, k = c.longeY === undefined ? 1 : Math.min(1, dt * 9); c.longeY = (c.longeY ?? y) + (y - (c.longeY ?? y)) * k; c.lpz = (c.lpz ?? pz) + (pz - (c.lpz ?? pz)) * k; c.lpx = (c.lpx ?? px) + (px - (c.lpx ?? px)) * k; c.y = c.longeY;
   const a = Math.sin(yaw / 2), b = Math.cos(yaw / 2), e = Math.sin(c.lpz / 2), g = Math.cos(c.lpz / 2), h = Math.sin(c.lpx / 2), i = Math.cos(c.lpx / 2); const zx = a * e, zy = a * g, zz = b * e, zw = b * g; c.qx = zw * h + zx * i; c.qy = zy * i + zz * h; c.qz = zz * i - zy * h; c.qw = zw * i - zx * h; c.matriz();       // yaw * arfagem * rolagem
-  for (const r of c.rodas){ const alvo = lim(f.sobe - rz * r.x + rx * r.z, 0, f.sobe + f.desce); r.comp = alvo; }
+  for (const r of c.rodas){ const alvo = lim(f.sobe + (r.e ? s1 : s0) - rz * r.x + rx * r.z, 0, f.sobe + f.desce); r.comp = alvo; }
 }
 // Carro de longe: linha com massa, motor, freio, aderência e inclinação. Escreve nos MESMOS campos do carro completo.
 export function passoLonge(c, dt, ter){
@@ -22,13 +22,13 @@ export function passoLonge(c, dt, ter){
   const est = Math.tan(c.dir * f.vira), giro = lim(-nv * est / (f.L * (1 + nv * nv * f.sub / (G * f.L))), -mu * G * .92 / Math.max(va, .5), mu * G * .92 / Math.max(va, .5)); c.wy += (giro - c.wy) * Math.min(1, dt * 9); const al = -c.wy * nv;                 // aceleração para a direita
   const ny = yaw + c.wy * dt, bt = -c.wy * f.b / Math.max(4, va) * Math.sign(nv || 1) * -1 - lim(al / (mu * G), -1, 1) * c.rodas[2].ky * .42, m = ny - bt * 0; c.beta = (c.beta ?? 0) + (bt - (c.beta ?? 0)) * Math.min(1, dt * 8);
   const cy = Math.cos(m), sy = Math.sin(m), vl = nv * Math.tan(c.beta) * (va > 2 ? 1 : 0); c.vx = cy * nv + sy * vl; c.vz = -sy * nv + cy * vl; c.vy = 0; c.x += c.vx * dt; c.z += c.vz * dt; c.v0 = nv; c.yaw0 = ny; c.ax = ax; c.az = al; assento(c, ax, al, tmp); const k = Math.min(1, dt * 8); c.irx = (c.irx ?? tmp.rx) + (tmp.rx - (c.irx ?? tmp.rx)) * k; c.irz = (c.irz ?? tmp.rz) + (tmp.rz - (c.irz ?? tmp.rz)) * k; c.wx = c.wz = 0; veste(c, ny, ter, c.irx, c.irz, dt);
-  const eix = Math.atan(est); c.rodas[0].est = c.rodas[1].est = eix; for (const r of c.rodas){ r.w = nv / r.Rr; r.giro += r.w * dt; r.chao = true; r.trav = false; r.esc = 0; r.der = 0; r.N = f.Nest[r.e]; } c.deriva = va > 2 ? c.beta : 0; c.noChao = 4;
+  const eix = Math.atan(est); c.rodas[0].est = c.rodas[1].est = eix; for (const r of c.rodas){ r.w = nv / r.Rr; r.giro += r.w * dt; r.chao = true; r.trav = false; r.esc = 0; r.der = 0; r.N = (c.Nc || f.Nest)[r.e]; } c.deriva = va > 2 ? c.beta : 0; c.noChao = 4;
 }
 export function paraLonge(c){ c.v0 = c.v; c.yaw0 = c.rumo; c.beta = c.deriva; c.longeY = undefined; c.lpx = c.lpz = undefined; const f = c.f; c.irz = Math.asin(lim(c.r10, -1, 1)); c.irx = -Math.asin(lim(c.r12, -1, 1)); c.longeY = c.y; c.lpz = c.irz; c.lpx = c.irx; c.fase = 0; }
 // de volta ao completo: molas já comprimidas, pneus já torcidos na curva, rodas na velocidade certa
 export function paraPerto(c, ter){
-  const f = c.f, al = c.az || 0, ax = c.ax || 0; for (let i = 0; i < 4; i++){ const r = c.rodas[i], p = c.pneus[i], fr = r.e ? f.a / f.L : f.b / f.L, N = Math.max(200, f.Nest[r.e] + (r.e ? 1 : -1) * ax * f.massa * f.h / f.L / 2 - (i & 1 ? 1 : -1) * al * f.massa * f.h / f.bitola[r.e] * .5); r.N = N;
-    const lx = r.x, ly = r.y0 + r.comp - f.sobe - f.h, lz = r.z, rx = c.r00 * lx + c.r01 * ly + c.r02 * lz, rz = c.r20 * lx + c.r21 * ly + c.r22 * lz; r.cubo = c.vy; r.w = c.v / r.Rr; const mu = c.muSentido(), quer = al * f.massa * fr / 2 * N / f.Nest[r.e], d = f.pneu.Ly * r.ky; p.uy = lim(quer / Math.max(1, mu * N * 2.2), -.9, .9) * d; p.ux = lim(ax * f.massa / 4 / Math.max(1, mu * N * 2.6), -.5, .5) * f.pneu.Lx * r.kx; r.Fy = quer; r.J = 0; }
+  const f = c.f, al = c.az || 0, ax = c.ax || 0; for (let i = 0; i < 4; i++){ const r = c.rodas[i], p = c.pneus[i], fr = r.e ? f.a / f.L : f.b / f.L, NE = (c.Nc || f.Nest)[r.e], N = Math.max(200, NE + (r.e ? 1 : -1) * ax * f.massa * f.h / f.L / 2 - (i & 1 ? 1 : -1) * al * f.massa * f.h / f.bitola[r.e] * .5); r.N = N;
+    const lx = r.x, ly = r.y0 + r.comp - f.sobe - f.h, lz = r.z, rx = c.r00 * lx + c.r01 * ly + c.r02 * lz, rz = c.r20 * lx + c.r21 * ly + c.r22 * lz; r.cubo = c.vy; r.w = c.v / r.Rr; const mu = c.muSentido(), quer = al * f.massa * fr / 2 * N / NE, d = f.pneu.Ly * r.ky; p.uy = lim(quer / Math.max(1, mu * N * 2.2), -.9, .9) * d; p.ux = lim(ax * f.massa / 4 / Math.max(1, mu * N * 2.6), -.5, .5) * f.pneu.Lx * r.kx; r.Fy = quer; r.J = 0; }
   c.v0 = c.yaw0 = c.beta = c.longeY = c.lpx = c.lpz = c.irx = c.irz = undefined;
 }
 // carro que vem do trânsito do jogo (posição, rumo, velocidade, aceleração e giro): nasce já assentado, sem pulo
@@ -63,7 +63,7 @@ export class Mundo {
   // motos e pessoas (a ponte do Jolt também usa esta parte)
   passoGente(dt){
     for (const c of this.carros) if (c.sobre) for (const b of c.sobre) if (b.pisado){ b.p.fere(b.r > .12 ? 'torax' : 'pernaE', 160); }
-    for (const m of this.motos) m.passoMundo(dt, this); for (let i = 0; i < this.gente.length; i++) this.gente[i].passoMundo(dt, this, i);
+    for (const m of this.motos) m.passoMundo(dt, this); for (const p of this.gente){ p.desvia[0] *= .9; p.desvia[1] *= .9; } for (let i = 0; i < this.gente.length; i++) this.gente[i].passoMundo(dt, this, i);
   }
   // pose para desenhar, entre o passo anterior e o atual (origem do modelo no chão, meio dos eixos)
   pose(c, a, o = {}){ const p = c.prev, q = [c.x, c.y, c.z, c.qx, c.qy, c.qz, c.qw], s = p[3] * q[3] + p[4] * q[4] + p[5] * q[5] + p[6] * q[6] < 0 ? -1 : 1, r = o.v ||= new Array(7); for (let i = 0; i < 7; i++) r[i] = p[i] + (q[i] * (i > 2 ? s : 1) - p[i]) * a; const l = Math.hypot(r[3], r[4], r[5], r[6]), x = r[3] / l, y = r[4] / l, z = r[5] / l, w = r[6] / l; o.q = [x, y, z, w]; const gx = c.cgx || 0, h = c.f.h; o.x = r[0] - (1 - 2 * (y * y + z * z)) * gx - 2 * (x * y - w * z) * h; o.y = r[1] - 2 * (x * y + w * z) * gx - (1 - 2 * (x * x + z * z)) * h; o.z = r[2] - 2 * (x * z - w * y) * gx - 2 * (y * z + w * x) * h; return o; }

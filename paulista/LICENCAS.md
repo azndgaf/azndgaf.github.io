@@ -162,3 +162,13 @@ FBX2glTF (conversão dos avatares), ffmpeg (áudio), Pillow (imagens), Playwrigh
 **Abertura, efeitos gravados (v61), todos CC0:** Free Firearm Sound Library, BigSoundBank e Freesound; a lista de cada arquivo está em `campo/som/fonte/FREESOUND.txt`, na branch `campo`. O jogo usa cópias em opus. Texturas do título: Concrete Floor 02 e Asphalt 02 (Poly Haven, CC0).
 
 **Falas por jeito (v62):** textos escritos para o projeto (branch `campo`, `campo/dialogo`), gravados no ElevenLabs (modelo `eleven_v4`), na assinatura do Victor, com as mesmas vozes aprovadas. Nenhuma pessoa, clube ou marca real é citada. Arquivos em `assets/voz/jeito/`.
+
+## Acréscimos da v66
+
+| O quê | Licença | O que ela pede |
+|---|---|---|
+| `js/anima/` (Rocketbox) | MIT | manter o aviso e o texto da licença, que estão na pasta |
+| `js/anima/` (CMU mocap) | uso livre com condição | não revender as capturas em si; citar a origem |
+| `interiores/` e texturas dos carros | CC0 | nada; crédito dado por cortesia |
+| `obra/dados/quadra1.json` (GeoSampa) | CC BY-SA | crédito, e o dado derivado sai na mesma licença |
+

@@ -26,7 +26,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #carga i b{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
 #carga.pronto{opacity:0}
 #velha{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#15181dee;border:1px solid #ffb34766;color:#ffd9a0;border-radius:8px;padding:8px 14px;font-size:13px;display:none}
-#vela{position:fixed;inset:0;z-index:2;background:#14171b;display:grid;place-items:center;transition:opacity .8s;pointer-events:none}#vela.sai{opacity:0}#vela span{font:600 17px/1.4 system-ui,sans-serif;color:#d9dcd8;letter-spacing:.02em;animation:velap 1.6s ease-in-out infinite alternate}@keyframes velap{from{opacity:.45}to{opacity:1}}@media (prefers-reduced-motion:reduce){#vela span{animation:none}}
+#vela{position:fixed;inset:0;z-index:2;background:#14171b center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(22px,5vw,64px) clamp(22px,5vw,64px) clamp(70px,12vh,120px);box-sizing:border-box;transition:opacity .8s;pointer-events:none}#vela.sai{opacity:0}#vela span{font:600 clamp(18px,2vw,26px)/1.2 var(--display),system-ui,sans-serif;color:#f1eee6}#vela i{display:block;width:min(320px,60vw);height:3px;margin-top:12px;background:rgba(255,255,255,.22);overflow:hidden}#vela b{display:block;height:100%;background:#f2c230;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s linear}
 </style>
 </head>
 <body>
@@ -166,7 +166,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 #card .marca{width:max-content}#card .sub{display:flex;justify-content:space-between;font:700 clamp(20px,3.6vh,32px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;color:#aab3bd;margin:.55em 0 clamp(22px,6vh,58px)}
 #go{position:relative;display:flex;align-items:center;gap:16px;background:none;border:0;padding:8px 0;font:600 clamp(26px,4.6vh,38px)/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#f4f2ec;cursor:pointer;transition:transform .22s cubic-bezier(.22,.8,.24,1)}
 #go i{width:40px;height:16px;display:grid;place-items:center}#go i::before{content:"";width:9px;height:42px;margin:-13px 0;background:url(assets/menu/municao.webp) center/100% 100% no-repeat;transform:rotate(90deg)}
-#go:hover,#go:focus-visible{transform:translateX(12px)}
+#go:hover,#go:focus-visible{transform:translateX(12px)}#missao{display:block;width:max-content;margin:4px 0 0 56px;padding:8px 0;font:600 clamp(18px,2.7vh,23px)/1.1 var(--display);letter-spacing:.02em;color:#f4f2ec;text-decoration:none;opacity:.82;transition:transform .22s cubic-bezier(.22,.8,.24,1),opacity .2s}#missao[hidden]{display:none}#missao small{font-size:.72em;opacity:.7;margin-left:6px}#missao:hover,#missao:focus-visible{transform:translateX(8px);opacity:1}#missao:focus-visible{outline:2px solid #f5b800;outline-offset:4px}
 #quem{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:14px 0 0 56px;font:600 19px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#8d97a1}#quem button{background:none;color:#8d97a1;border:0;border-bottom:2px solid transparent;padding:6px 2px;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}#quem button:hover{color:#f4f2ec}#quem button[aria-pressed=true]{color:#f4f2ec;border-bottom-color:#f5b800}
 #card .cred{margin:clamp(20px,5vh,44px) 0 0;font-size:13px;line-height:1.5;color:#8d97a1;text-wrap:balance}#card .cred a{color:inherit}
 #go:focus-visible{outline:none}#quem button:focus-visible{outline:2px solid #f5b800;outline-offset:4px}
@@ -180,6 +180,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
     <div class="marca"><h1 class="logo" aria-label="Cr1me Hed1ondo"><span>CR</span><i></i><span>ME</span><span>HED</span><i></i><span>ONDO</span></h1>
     <div class="sub" aria-label="São Paulo"><span>S</span><span>ã</span><span>o</span><span class="v"></span><span>P</span><span>a</span><span>u</span><span>l</span><span>o</span></div></div>
     <button type="button" id="go"><i aria-hidden="true"></i>Entrar na rua</button>
+    <a id="missao" hidden>Jogar a primeira missão <small>em teste</small></a>
     <div id="quem" role="group" aria-label="Seu personagem"><span>Jogar como</span><button type="button" data-quem="jogador" aria-pressed="true">Ele</button><button type="button" data-quem="jogadora" aria-pressed="false">Ela</button></div>
     <div class="cred">Criação, roteiro e direção: Victor Asen · Produção: Asen Studios · <a href="CREDITOS.md" target="_blank" rel="noopener">créditos e licenças</a></div>
     <div id="err">Seu navegador não conseguiu iniciar o WebGL 2. Tente no Chrome ou Edge atualizado, com aceleração de hardware ligada.</div>
@@ -194,7 +195,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=65"></script>
+<script type="module" src="js/main.js?v=66"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -210,7 +211,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 65;
+window.__VERSAO__ = 66;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

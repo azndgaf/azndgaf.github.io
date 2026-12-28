@@ -1,0 +1,4 @@
+// a placa aguenta o conjunto novo (rua viva, animação nova)? Celular, placa integrada e desenho por processador ficam com o de antes. O endereço sempre manda (?rua=, ?anima=)
+export const FORTE = (() => { try { if (matchMedia('(pointer:coarse)').matches) return false; const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER) || ''), l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext();
+  if (/SwiftShader|llvmpipe|Software|Basic Render/i.test(n)) return false; return /NVIDIA|GeForce|RTX|GTX|Quadro|Radeon (RX|Pro)|Radeon\s+\w*\s*\d{4}|Arc(\(TM\))? [AB]\d{3}/i.test(n) || !/Intel|Iris|UHD|HD Graphics|Arc|Radeon\(TM\) Graphics|Vega|Adreno|Mali|PowerVR|Apple/i.test(n); } catch (e){ return false; } })();
+const q = new URLSearchParams(location.search); export const pede = (n) => { const v = q.get(n); return v ? v === 'nova' : FORTE; };

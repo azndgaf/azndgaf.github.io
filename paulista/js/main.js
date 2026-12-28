@@ -1,29 +1,30 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { Luz, postesTravessa, poste, lampada, farol, giroflex } from './luz/luz.js?v=65';
-import { PANO } from './city.js?v=65';
-import { halos, lamps, STREETS, glow, inStreet } from './shared.js?v=65';
-import { QUADRAS } from './quadras.js?v=65';
-import { ligaLuz } from './env.js?v=65';
-import { criaFila } from './luz/fila.js?v=65';
-import { makeSunShadow } from './shadow.js?v=65';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=65';
-import { makeEnv, MODES } from './env.js?v=65';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=65';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=65';
-import { makeGround } from './ground.js?v=65';
-import { makeAtmosphere } from './atmos.js?v=65';
-import { makeLife } from './life.js?v=65';
-import { fazMotoristas } from './motoristas.js?v=65';
-import { fazVozes } from './vozes.js?v=65';
-import { fazCorpo } from './corpo.js?v=65';
-import { livre as raioLivre, braco, PE } from './camera3.js?v=65';
-import * as ABRE from './abertura.js?v=65';
-import { fazDica } from './dica.js?v=65';
-import { fazDialogo } from './dialogo.js?v=65';
-import { MOTOR } from './motor.js?v=65';
-import { fazFalas, NOMES } from './falas.js?v=65';
-import { fazDirigir } from './dirigir.js?v=65';
-import { montaRua } from './som_carro.js?v=65';
+import { Luz, postesTravessa, poste, lampada, farol, giroflex } from './luz/luz.js?v=66';
+import { PANO } from './city.js?v=66';
+import { halos, lamps, STREETS, glow, inStreet } from './shared.js?v=66';
+import { QUADRAS } from './quadras.js?v=66';
+import { ligaLuz } from './env.js?v=66';
+import { criaFila } from './luz/fila.js?v=66';
+import { makeSunShadow } from './shadow.js?v=66';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=66';
+import { makeEnv, MODES } from './env.js?v=66';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=66';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=66';
+import { makeGround } from './ground.js?v=66';
+import { makeAtmosphere } from './atmos.js?v=66';
+import { makeLife } from './life.js?v=66';
+import { fazMotoristas } from './motoristas.js?v=66';
+import { fazVozes } from './vozes.js?v=66';
+import { fazCorpo } from './anima/jogador.js?v=66';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=66';
+import * as ABRE from './abertura.js?v=66';
+import { fazDica } from './dica.js?v=66';
+import { fazDialogo } from './dialogo.js?v=66';
+import { MOTOR } from './motor.js?v=66';
+import { fazFalas, NOMES } from './falas.js?v=66';
+import { fazCampo } from './vozes_campo.js?v=66';
+import { fazDirigir } from './dirigir.js?v=66';
+import { montaRua } from './som_carro.js?v=66';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -72,10 +73,15 @@ const PLACA = (() => { let nome = ''; try { const gl = renderer.getContext(), e 
   return { nome, curto, tipo, integrada: tipo === 'integrada' }; })();
 const comMasp = Q.get('masp') === 'novo' || (Q.get('masp') !== 'antigo' && !matchMedia('(pointer:coarse)').matches && (PLACA.tipo === 'dedicada' || PLACA.tipo === 'desconhecida'));
 // o museu novo leva alguns segundos para ser montado: até lá um véu cobre o buraco. Se falhar, a página volta com o antigo
-const VELA = comMasp && !window.__STILL__ ? (() => { const e = document.createElement('div'); e.id = 'vela'; e.innerHTML = '<span>Montando a avenida</span>'; document.body.prepend(e); return e; })() : null;
+const VELA = comMasp && !window.__STILL__ ? (() => { const e = document.createElement('div'); e.id = 'vela'; const artes = ['metro', 'elevado', 'farol', 'boteco', 'feirante', 'rio']; e.style.backgroundImage = `linear-gradient(0deg, rgba(10,12,15,.82), rgba(10,12,15,.12) 55%), url(assets/abertura/arte-${artes[Math.floor(Math.random() * artes.length)]}.webp)`; e.innerHTML = '<span>Montando a avenida</span><i><b></b></i>'; e.dataset.p = 0; e.vai = (p) => { p = Math.max(+e.dataset.p, Math.min(1, p)); e.dataset.p = p; e.querySelector('b').style.transform = `scaleX(${p})`; }; document.body.prepend(e); return e; })() : null;
+// ---------- Augusta nova (campo/obra), atrás de ?augusta=nova: a primeira quadra, da Paulista à Luís Coelho ----------
+const comAugusta = Q.get('augusta') === 'nova' || (Q.get('augusta') !== 'antiga' && comMasp);      // v66: padrão junto com o MASP novo; ?augusta=antiga volta
+const augusta = comAugusta ? await (await import('../obra/js/augusta.js?v=66')).prepara({ THREE, scene, S: await import('./shared.js?v=66') }) : null; window.__augusta = augusta;
 // ---------- MASP novo (campo/obra), atrás de ?masp=novo: tira da cena o trecho antigo antes de o resto ler colisão e luzes ----------
-const maspNovo = comMasp ? await import('../obra/js/encaixe.js?v=65') : null; let obra = null, obraTrocas = -1, obraFirme = false, luzObra = null;
-if (maspNovo){ const S = await import('./shared.js?v=65'); window.__limpou = maspNovo.limpa({ THREE, scene, boxes: S.boxes, trees: S.trees, halos: S.halos, caixas: await (await fetch('obra/dados/masp-caixas.json')).json() }); for (let i = lamps.length - 1; i >= 0; i--) if (lamps[i][0] > -112 && lamps[i][0] < 200) lamps.splice(i, 1); for (const l of await (await fetch(new URL('./luz/masp-luzes.json', import.meta.url))).json()) if (l.dir && l.y > 8.5) S.halos.push(Object.assign([l.x, l.y - .12, l.z, 1, .97, .9, 2.6, 0], { semLuz: true })); }
+const maspNovo = comMasp ? await import('../obra/js/encaixe.js?v=66') : null; let obra = null, obraTrocas = -1, obraFirme = false, luzObra = null;
+if (maspNovo){ const S = await import('./shared.js?v=66'); window.__limpou = maspNovo.limpa({ THREE, scene, boxes: S.boxes, trees: S.trees, halos: S.halos, caixas: await (await fetch('obra/dados/masp-caixas.json')).json() }); for (let i = lamps.length - 1; i >= 0; i--) if (lamps[i][0] > -112 && lamps[i][0] < 200) lamps.splice(i, 1); for (const l of await (await fetch(new URL('./luz/masp-luzes.json', import.meta.url))).json()) if (l.dir && l.y > 8.5) S.halos.push(Object.assign([l.x, l.y - .12, l.z, 1, .97, .9, 2.6, 0], { semLuz: true })); }
+// física do MASP novo (campo/fisica/masp.js): só quando o MASP novo está ligado
+if (window.__limpou){ const [F, S] = await Promise.all([import('./f_masp.js?v=66'), import('./shared.js?v=66')]); S.boxes.push(...F.caixasDoMasp([])); S.ligaAltura(F.alturaMasp); window.__maspFisica = F; }
 const atmos = makeAtmosphere(scene, vents);
 const life = makeLife(scene, GU, atmos);
 
@@ -83,22 +89,24 @@ const life = makeLife(scene, GU, atmos);
 const filaGL = criaFila(renderer);
 const BRILHO_LOJA = { lojas: 1, departamento: 1, lobby: .45, classica: .2, pilotis: .25, cego: .04, tapume: .03, casa: .12 };
 const luzTrav = postesTravessa(scene, STREETS, { material: std({ color: 0x55585c, roughness: .6, metalness: .5 }), vidro: glow(9, 4.4, 1.3) });
-const luz = new Luz({ renderer, scene, camera, U, qualidade: touch0() ? 'baixa' : 'alta',
+const luz = new Luz({ area: Q.get('augusta') === 'nova' ? { prof: 376 } : undefined, renderer, scene, camera, U, qualidade: touch0() ? 'baixa' : 'alta',
   pegaLuzes(){ const l = lamps.map(([x, z]) => poste(x, z)).concat(luzTrav); for (const h of halos){ const [x, y, z, r, g, b, t, pisca] = h; if (h.semLuz || pisca || y > 12 || Math.abs(y - 10.22) < .01 || z < -110 || z > 66 || x < -345 || x > 950) continue; const m = Math.max(r, g, b), f = t * .9; l.push(lampada(x, Math.max(y - .2, .6), z, [r * f, g * f, b * f], Math.min(13, 4 + t * 2.2))); } return l; },
   loja(x, s){ for (const q of QUADRAS) if ((q.lado > 0) === (s > 0) && x >= q.x0 && x < q.x1) return BRILHO_LOJA[q.tipo] ?? .8; return .8; } });
 ligaLuz(luz); PANO.value = luz.ceu.pano.texture; U.shOn.value = 0; scene.updateMatrixWorld(true); luz.assa(); window.__luz = luz; luz.assado(new URL(maspNovo ? './luz/masp-15' : './luz/vao-15', import.meta.url).href).catch((e) => console.warn('Luz: ' + e.message));
-if (maspNovo) window.__obraPronta = (async () => { const [{ criaObra }, { lit }, dados] = await Promise.all([import('../obra/js/carga.js?v=65'), import('./shared.js?v=65'), fetch('obra/dados/masp.json').then((r) => r.json())]);
+if (maspNovo) window.__obraPronta = (async () => { const [{ criaObra }, { lit }, dados] = await Promise.all([import('../obra/js/carga.js?v=66'), import('./shared.js?v=66'), fetch('obra/dados/masp.json').then((r) => r.json())]);
   const o = await criaObra({ THREE, scene, base: 'obra/', dados: maspNovo.recorta(dados), lit, tam: 1024, camada: 2, espelho: { tex: GU.tDiffuse, matriz: GU.textureMatrix, inversa: ground.matrixWorld.clone().invert(), forca: GU.uEspelho, carros: GU.uCars, nCarros: GU.uCarCount, camera } }); o.mat.recorte.userData.sombra = 1; const corte = o.mat.sombraRecorte.clone(); corte.uniforms = o.mat.sombraRecorte.uniforms; corte.colorWrite = false; o.sombraFolha = corte;
-  try { const { vesteObra } = await import('../letreiros/masp/obra.js?v=65'); await vesteObra(THREE, o); } catch (e){ console.warn('vesteObra', e); } try { const { vesteFolha } = await import('../letreiros/folha/folha.js?v=65'); await vesteFolha(THREE, o); } catch (e){ console.warn('vesteFolha', e); } (await import('./luz/obra.js?v=65')).vesteLuz(THREE, o, { ground, GU }); luzObra = await (await fetch(new URL('./luz/masp-luzes.json', import.meta.url))).json(); try { await o.aquece(renderer, camera); } catch {} obra = window.__obra = o; return o; })();
+  try { const { vesteObra } = await import('../letreiros/masp/obra.js?v=66'); await vesteObra(THREE, o); } catch (e){ console.warn('vesteObra', e); } try { const { vesteFolha } = await import('../letreiros/folha/folha.js?v=66'); await vesteFolha(THREE, o); } catch (e){ console.warn('vesteFolha', e); } (await import('./luz/obra.js?v=66')).vesteLuz(THREE, o, { ground, GU }); luzObra = await (await fetch(new URL('./luz/masp-luzes.json', import.meta.url))).json(); try { await o.aquece(renderer, camera); } catch {} obra = window.__obra = o; return o; })();
+if (augusta) window.__augustaPronta = (async () => { const irma = await Promise.resolve(window.__obraPronta).catch(() => null), { lit } = await import('./shared.js?v=66'); return augusta.monta({ lit, renderer, camera, U, irma, luz }); })();
 if (maspNovo){ const t0 = performance.now(), tira = () => { if (VELA){ VELA.classList.add('sai'); setTimeout(() => VELA.remove(), 900); } window.__maspMs = Math.round(performance.now() - t0); };
-  window.__obraPronta.then((o) => { let firme = 0; const id = setInterval(() => { try { o.atualiza(camera.position, .1); if (o.pronta(camera.position)) firme++; if (firme > 24 || performance.now() - t0 > 90000){ clearInterval(id); requestAnimationFrame(() => requestAnimationFrame(tira)); } } catch (e){ clearInterval(id); console.error('MASP', e); tira(); } }, 60); })
+  const anda = VELA && setInterval(() => VELA.isConnected ? VELA.vai(+VELA.dataset.p + (.9 - VELA.dataset.p) * .012) : clearInterval(anda), 120);      // barra: anda sozinha até 90% e fecha quando o museu existe
+  window.__obraPronta.then((o) => { let firme = 0; if (VELA) VELA.vai(.55); const id = setInterval(() => { try { o.atualiza(camera.position, .1); if (o.pronta(camera.position)){ firme++; if (VELA) VELA.vai(.9 + firme / 240); } if (firme > 24 || performance.now() - t0 > 90000){ clearInterval(id); requestAnimationFrame(() => requestAnimationFrame(tira)); } } catch (e){ clearInterval(id); console.error('MASP', e); tira(); } }, 60); })
     .catch((e) => { console.error('O MASP novo não montou; volto com o antigo:', e); const u = new URL(location.href); u.searchParams.set('masp', 'antigo'); location.replace(u); }); }
 function touch0(){ return matchMedia('(pointer:coarse)').matches; }
 function luzesDoTransito(){ const L = luz.vivas; L.length = 0; if (U.lampOn.value < .02) return; for (const c of life.vehicles){ if (c.fora || Math.abs(c.x - camera.position.x) > 230) continue; const dx = c.ux !== undefined ? c.ux * (c.dir || 1) : (c.dir || 1), dz = c.uz !== undefined ? c.uz * (c.dir || 1) : 0, m = (c.len || 4) / 2; L.push(farol(c.x + dx * m, .72, c.z + dz * m, dx, dz)); } }
 
 /* ---------- pós-processamento ---------- */
 const touch = matchMedia('(pointer:coarse)').matches;
-const composer = new EffectComposer(renderer, Object.assign(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 }), { depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }));      // sem MSAA: no teste real ele custava 12 dos 20 ms; o serrilhado é tratado pelo SMAA no fim
+const composer = new EffectComposer(renderer, Object.assign(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: PLACA.tipo === 'dedicada' && new URLSearchParams(location.search).get('msaa') !== '0' ? 4 : 0 }), { depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }));      // sem MSAA: no teste real ele custava 12 dos 20 ms; o serrilhado é tratado pelo SMAA no fim
 composer.addPass(new RenderPass(scene, camera));
 // limita o brilho máximo antes do bloom, para um farol colado na câmera não estourar a tela inteira
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
@@ -161,7 +169,7 @@ const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .33, aa: 0, taps: 4, rain: 
 // a dedicada entra em Ultra (meta: 12 ms de GPU). O nome vem do próprio navegador; a classificação é pelo nome, então placa que eu não reconheço fica como antes (Ultra, com a qualidade automática cuidando)
 const META = PLACA.integrada ? { gpuPesado: 31, gpuFolgado: 24, gpuAlvo: 26, fpsPesado: 27, fpsFolgado: 40, teto: 'med', resMax: .8, texto: 'meta: 30 quadros estáveis em Média, resolução até 80%' }
   : { gpuPesado: 15.5, gpuFolgado: 11, gpuAlvo: 12.5, fpsPesado: 52, fpsFolgado: 58.5, teto: 'ultra', resMax: 1, texto: 'meta: GPU até 12 ms no Ultra' };
-window.__placa = PLACA; const RES_MIN = PLACA.integrada ? .6 : .78;      // piso da resolução automática: abaixo disso a imagem embaça mais do que a troca de qualidade
+if (PLACA.tipo === 'dedicada'){ QUAL.ultra.budget = 4.9e6; QUAL.ultra.refl = 1280; } window.__placa = PLACA; const RES_MIN = PLACA.integrada ? .6 : PLACA.tipo === 'dedicada' ? .66 : .78;      // piso da resolução automática: abaixo disso a imagem embaça mais do que a troca de qualidade
 let quality = touch ? 'low' : META.teto, resScale = META.resMax, manualQ = false, fixedRes = null;
 const QNAME = { low: 'Baixa', med: 'Média', ultra: 'Ultra' };
 function resize(){
@@ -195,7 +203,7 @@ const EYE = 1.6;
 // pontos de teleporte (teclas 1 a 5 ou os botões do topo)
 const SPOTS = {
   masp: [-16, EYE + L.SWH, -19.5, -2.72, .12, 0], vao: [-30, EYE + L.SWH, 30, -1.75, .1, 0], fiesp: [-246, EYE + L.SWH, 19, .35, .5, 0],
-  trianon: [8, EYE + L.SWH, -19, .35, .1, 0], aerea: [160, 150, -70, 1.2, -.6, 1], augusta: [552, EYE + L.SWH, -18.5, -2.2, .1, 0],
+  trianon: [8, EYE + L.SWH, -19, .35, .1, 0], aerea: [160, 150, -70, 1.2, -.6, 1], augusta: augusta ? [577.4, EYE + L.SWH, 21.5, 2.98, -.02, 0] : [552, EYE + L.SWH, -18.5, -2.2, .1, 0],
 };
 const P = new THREE.Vector3(...SPOTS.masp.slice(0, 3)); let yaw = SPOTS.masp[3], pitch = SPOTS.masp[4], roll = 0, fly = false, entered = false;
 const keys = {}, vel = new THREE.Vector3(); let yawRate = 0, lastYaw = yaw;
@@ -265,14 +273,16 @@ function saiDoCarro(){
   const r = dirigir.sai(); if (!r){ toast('Pare o carro para sair (abaixo de 7 km/h).', 2.5); return false; }
   // desce no primeiro lugar em que ninguém é empurrado de volta por parede, poste ou banca
   let ok = null; for (const l of r.lugares){ P.x = l[0]; P.z = l[1]; collide(P, false); if (Math.hypot(P.x - l[0], P.z - l[1]) < .3){ ok = l; break; } } if (!ok){ P.x = r.lugares[0][0]; P.z = r.lugares[0][1]; }
-  P.y = groundH(P.x, P.z) + EYE; yaw = lastYaw = r.rumo - Math.PI / 2; pitch = 0; vel.set(0, 0, 0); roll = 0; $('veloc').style.display = 'none'; MOTOR.esconde(); return true;
+  P.y = groundH(P.x, P.z) + EYE; yaw = lastYaw = r.rumo - Math.PI / 2; pitch = 0; vel.set(0, 0, 0); roll = 0; $('veloc').style.display = 'none'; MOTOR.esconde(); if (window.__tomar) window.__tomar.saiu(dirigir.meu); return true;
 }
-function teclaF(){
+function teclaF(){ if (window.__tomar && window.__tomar.tecla()) return; if (MISSAO) return MISSAO.f();
   if (dirigir.dirigindo){ saiDoCarro(); return; }
   if (fly){ toast('O drone agora é a tecla Z. F entra em carro, a pé.', 3); return; }
   const c = dirigir.maisPerto(P.x, P.z); if (!c){ toast('Nenhum carro ao alcance: chegue a menos de 3,5 m de um carro de passeio e aperte F. (O drone agora é a tecla Z.)', 4); return; }
   if (dirigir.pronto) entraNoCarro(c); else { toast('Carregando a física do carro…', 3); dirigir.carregar().then((ok) => { if (!ok){ toast('A física do carro não carregou: ' + dirigir.erro, 6); return; } const c2 = dirigir.maisPerto(P.x, P.z); if (c2) entraNoCarro(c2); else toast('Física pronta. Chegue perto de um carro e aperte F.', 3); }); }
 }
+// tomar o carro com a animação nova (campo/anima/jogo/tomar.js): F ao lado do carro; ?teste=tomar
+if (new URLSearchParams(location.search).get('anima') === 'nova') import('./anima/tomar.js?v=66').then((M) => { window.__tomar = M.criaTomar({ life, scene, P, camera, dirigir, entra: (c) => entraNoCarro(c), corpo: () => corpo, cam: () => camPe, rumo: () => yaw, poeRumo: (y, p, k = 1) => { yaw = lastYaw = y; if (p !== undefined) pitch += (p - pitch) * Math.min(1, k); }, olho: EYE, toast, teste: Q.get('teste') === 'tomar' }); }).catch((e) => console.warn('Tomar o carro não abriu:', e));
 let sdAntes = 1, painelT = 0;
 // uma vez por quadro, antes de desenhar: anda a física e, dirigindo, põe a câmera no carro
 function passoDirigir(dt){
@@ -297,9 +307,11 @@ let andaDesde = 0, avisouH = false;
 function avisaH(){ if (avisouH || !entered || !window.__jogavel) return; if (document.body.classList.contains('cmd')){ avisouH = true; return; } if (!andaDesde) andaDesde = performance.now(); if (performance.now() - andaDesde < 4000) return; avisouH = true;
   DICA.mostra({ de: 'Número desconhecido', html: touch ? 'Tá perdido? Toca no <kbd>?</kbd> que eu te mostro os comandos.' : 'Tá perdido? Aperta <kbd>H</kbd> que eu te mostro os comandos.', seg: 10 }); }
 if (Q.get('cmd') === '1') trocaComandos(true); $('ajuda').addEventListener('click', () => trocaComandos()); if (!Q.get('teste')) setInterval(avisaH, 250);
+{ const m = $('missao'); if (m){ if (life.rua && Q.get('missao') !== '1'){ m.hidden = false; const u = new URL(location.href); for (const k of ['teste', 'hora', 'modo', 'ir', 'num']) u.searchParams.delete(k); u.searchParams.set('missao', '1'); u.searchParams.set('entrar', '1'); m.href = u; } else m.remove(); } }
 window.__abre = ABRE; ABRE.terminou.then(() => { last = performance.now() / 1000; const g = $('go'); if (!entered && g) g.focus({ preventScroll: true }); });
+let MISSAO = null; { const q = new URLSearchParams(location.search); if (q.get('missao') === '1' && life.rua) import('./rua/missao.js?v=66').then((M) => M.criaMissao({ life, P, dirigir, entra: (c) => entraNoCarro(c), sai: () => saiDoCarro(), relogio: (h) => env.setClock(String(h | 0).padStart(2, '0') + ':' + String((h % 1) * 60 | 0).padStart(2, '0')), toast })).then((m) => { MISSAO = window.__missao = m; }).catch((e) => { console.error('Missão:', e); toast('A missão não abriu: ' + e.message, 8); }); }
 window.__dirigir = { get d(){ return dirigir; }, entra(c){ return entraNoCarro(c || dirigir.maisPerto(P.x, P.z)); }, sai: saiDoCarro, f: teclaF, tecla(k, on){ keys[k] = !!on; }, get P(){ return [P.x, P.y, P.z, yaw, pitch]; } };
-function movePlayer(dt){
+function movePlayer(dt){ if (window.__tomar && window.__tomar.ativo){ vel.set(0, 0, 0); return; }
   const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x;
   // setas giram a câmera (para testar sem mouse)
   const lk = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0), lp = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0);
@@ -310,14 +322,14 @@ function movePlayer(dt){
     const acc = run ? 70 : 26, up = (keys.KeyE || keys.Space ? 1 : 0) - (keys.KeyQ ? 1 : 0);
     vel.x += (-sy * f + cy * s) * acc * dt; vel.z += (-cy * f - sy * s) * acc * dt; vel.y += (up + Math.sin(pitch) * f * .6) * acc * .7 * dt;
     const drag = Math.exp(-dt * 1.5); vel.multiplyScalar(drag);
-    P.addScaledVector(vel, dt); P.y = clamp(P.y, Q.get('carro') !== null ? .25 : 1.3, 260); P.x = clamp(P.x, -325, 930); P.z = clamp(P.z, -140, 96);
+    P.addScaledVector(vel, dt); P.y = clamp(P.y, (Q.get('carro') !== null ? .25 : 1.3) + (augusta ? Math.min(0, groundH(P.x, P.z)) : 0), 260); P.x = clamp(P.x, -325, 930); P.z = clamp(P.z, -140, augusta ? 240 : 96);
     collide(P, true);
   } else {
     const sp = run ? 7.5 : 3.2, k = 1 - Math.exp(-dt * 10);
     vel.x += ((-sy * f + cy * s) * sp - vel.x) * k; vel.z += ((-cy * f - sy * s) * sp - vel.z) * k; vel.y = 0;
-    P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false);
+    P.x += vel.x * dt; P.z += vel.z * dt; collide(P, false); if (augusta && !fly) augusta.empurra(P);
     { const q = life.esbarra(P, Math.hypot(vel.x, vel.z) < .5); if (q >= 0){ collide(P, false); if (esbT <= 0 && Math.hypot(vel.x, vel.z) > 2.4 && !life.peds[q].parado){ esbT = 3; if (!(soundOn && falas.diz(q, Math.hypot(vel.x, vel.z) > 5 ? 'esbarrao_forte' : 'esbarrao', { sempre: true })) && !(vozes && soundOn && vozes.esbarrao(q))) dialogo.acontece('esbarrao', .8, 120); } } }      // não atravessa ninguém; quem leva o esbarrão reclama (voz gravada, com legenda)
-    P.x = clamp(P.x, -300, 928); P.z = clamp(P.z, -109.5, 60.4);
+    P.x = clamp(P.x, -300, 928); P.z = clamp(P.z, -109.5, augusta ? augusta.fim(P.x) : 60.4);
     P.y += (groundH(P.x, P.z) + EYE - P.y) * Math.min(1, dt * (P.y > 4 ? 2.5 : 9));      // pouso suave ao sair do drone, degrau do meio-fio
   }
 }
@@ -340,7 +352,7 @@ function situacao(){ const c = env.horaCena(), e = env.state || {}; return { h: 
 // todas as vozes passam por um limitador: a tabela de ganhos iguala o volume e o pico não estoura
 let semRua = false, limV = null, limG = null; const limita = (AC, para) => { const c = AC.createDynamicsCompressor(); c.threshold.value = -4; c.knee.value = 3; c.ratio.value = 16; c.attack.value = .002; c.release.value = .12; c.connect(para); return c; };
 const saidas = () => { if (AC && master && !limV){ limV = limita(AC, master); limG = limita(AC, geral); } return { voz: limV, lim: limG }; };
-const falas = fazFalas({ life, sit: () => situacao(), legenda: (...a) => legenda(...a), personagem: () => PERSONAGEM, ocupado: () => dialogo.aberto !== null && dialogo.aberto !== undefined, som: () => ({ AC, ...saidas(), ligado: !!AC && soundOn && AC.state === 'running' }), jogador: () => ({ x: P.x, z: P.z, fx: -Math.sin(yaw), fz: -Math.cos(yaw), ape: !fly && !dirigir.dirigindo }) }); window.__falas = falas; let falasB = [], falasA = 0;
+const falas = fazFalas({ life, sit: () => situacao(), legenda: (...a) => legenda(...a), personagem: () => PERSONAGEM, ocupado: () => dialogo.aberto !== null && dialogo.aberto !== undefined, som: () => ({ AC, ...saidas(), ligado: !!AC && soundOn && AC.state === 'running' }), jogador: () => ({ x: P.x, z: P.z, fx: -Math.sin(yaw), fz: -Math.cos(yaw), ape: !fly && !dirigir.dirigindo }) }); window.__falas = falas; const vozCampo = fazCampo({ life, falas, sit: () => situacao(), ligado: () => !!AC && soundOn && AC.state === 'running', ocupado: () => dialogo.aberto !== null && dialogo.aberto !== undefined, jogador: () => ({ x: P.x, z: P.z, fx: -Math.sin(yaw), fz: -Math.cos(yaw), ape: !fly && !dirigir.dirigindo }) }); window.__vozCampo = vozCampo; let falasB = [], falasA = 0;
 const dialogo = fazDialogo({ life, jeito: falas, som: () => ({ AC, geral, rua: master, ...saidas(), boca: (no, p, d) => falas.boca(AC, no, p, d), ligado: !!AC && soundOn && AC.state === 'running' }), sit: situacao, legenda, menu: menuDialogo, personagem: PERSONAGEM }); window.__dialogo = dialogo;
 function fechaFala(){ dialogo.acaba(); menuFala = -1; $('fala').style.display = 'none'; }
 function abreFala(){
@@ -358,7 +370,7 @@ function conversa(dt){
   if (d.dirigindo && d.estado){ const kmh = d.estado.v * 3.6, forca = keys.KeyW || keys.KeyS; volanteT += dt; if (volanteT > 2 && volanteT - dt <= 2) dialogo.acontece('volante', .1, 600); if (kmh > 95) dialogo.acontece('velocidade', .2, 240); presoT = forca && kmh < 1.5 ? presoT + dt : 0; if (presoT > 3.5){ presoT = 0; dialogo.acontece('entalado', .1, 90); } farolT = !forca && kmh < 1 && volanteT > 12 ? farolT + dt : 0; if (farolT > 14){ farolT = 0; dialogo.acontece('transito', .1, 180); }
     if (d.batidas > batidasAntes && d.maiorBatida > 3) dialogo.acontece('batida', 1.6, 70); } else { volanteT = presoT = farolT = 0; }
   batidasAntes = d.batidas || 0; const at = life.atropelados || 0; if (at > atrAntes && d.ativo) dialogo.acontece('atropelo', 1.9, 90); atrAntes = at;
-  falas.atualiza(dt, entered && !semRua); dialogo.atualiza(dt, st); if (dialogo.aberto === null || dialogo.aberto === undefined) menuFala = -1;
+  falas.atualiza(dt, entered && !semRua); vozCampo.atualiza(dt, entered && !semRua); dialogo.atualiza(dt, st); if (dialogo.aberto === null || dialogo.aberto === undefined) menuFala = -1;
   if (legT > 0 && (legT -= dt) <= 0){ $('legenda').style.display = 'none'; legTxt = ''; }
 }
 window.__camPos = () => camera.position.clone(); window.__cam = camera;
@@ -374,6 +386,7 @@ function place(){
   else if (P.x > -288 && P.x < -238 && P.z < 24){ n = 'FIESP'; s = 'Av. Paulista, 1313 · centro cultural e teatro'; }
   else if (METRO.some(([mx, ms]) => Math.abs(P.x - mx) < 8 && ms * P.z > 13)){ n = P.x > 400 ? 'Metrô Consolação' : 'Metrô Trianon-MASP'; s = 'Linha 2-Verde · entrada da estação'; }
   else if (P.x > 335){ const RUAS = [[401, 1, 'Rua Frei Caneca'], [433.5, -1, 'Rua Padre João Manuel'], [571, 0, 'Rua Augusta'], [695, 0, 'Rua Haddock Lobo'], [825, 0, 'Rua Bela Cintra'], [958, 0, 'Rua da Consolação']], r = RUAS.find(([x, sd]) => Math.abs(P.x - x) < 26 && (sd === 0 || sd * P.z > 0)); if (r){ n = 'Avenida Paulista'; s = 'Esquina com a ' + r[2]; } }
+  if (augusta && P.z > 27 && P.x > 545 && P.x < 600){ n = 'Rua Augusta'; s = 'Da Paulista à Luís Coelho'; }
   const el = $('place'); if (el.firstChild.nodeValue !== n) el.firstChild.nodeValue = n; el.querySelector('small').textContent = s;
   modeTxt = dirigir.dirigindo ? 'Dirigindo' : (fly ? 'Drone' : 'A pé');
 }
@@ -450,7 +463,7 @@ function startAudio(){
 }
 function updateAudio(){
   if (AC && master && !vozes){ vozes = fazVozes(AC, saidas().voz, life, env, legenda, (...a) => falas.boca(...a)); window.__vozes = vozes; }
-  if (vozes && soundOn) vozes.update(camera); { const antes = falasB; falasB = dirigir.batidos.filter((m) => m.estado === 'batido').map((m) => m.c); for (const c of falasB) if (!antes.includes(c)) setTimeout(() => { if (Math.hypot(c.x - P.x, c.z - P.z) < 14) falas.motorista(c); }, 900 + Math.random() * 700); if (life.atropelados > falasA){ falasA = life.atropelados; const c = dirigir.meu; if (c) setTimeout(() => falas.viu(c.x, c.z), 1300); } }
+  if (vozes && soundOn) vozes.update(camera); { const antes = falasB; falasB = dirigir.batidos.filter((m) => m.estado === 'batido').map((m) => m.c); for (const c of falasB) if (!antes.includes(c)) setTimeout(() => { if (Math.hypot(c.x - P.x, c.z - P.z) < 14) vozCampo.motorista(c) || falas.motorista(c); }, 900 + Math.random() * 700); if (life.atropelados > falasA){ falasA = life.atropelados; const c = dirigir.meu; if (c) setTimeout(() => vozCampo.viu(c.x, c.z) || falas.viu(c.x, c.z), 1300); } }
   if (!AC) return;
   rua.poe(dirigir.noBanco, AC.currentTime); dirigir.audio(AC, master, soundOn, geral, camera.position);
   let near = 0; for (const c of life.vehicles){ const d = Math.hypot(c.x - P.x, c.z - P.z, P.y - 1); near = Math.max(near, (1 - Math.min(d / 38, 1)) * Math.min(c.v / 11, 1)); }
@@ -485,14 +498,14 @@ const ledC = new THREE.Color();
 function update(dt, t){
   U.time.value = t; env.update(dt, t, STILL); lightning(t);
   if (Math.abs(U.rain.value - rainShown) > .02) applyRain();
-  if (entered && !dirigir.dirigindo) movePlayer(dt);
+  if (entered && !dirigir.dirigindo && !(MISSAO && MISSAO.fechada)) movePlayer(dt);
   conversa(dt);
   // o drone inclina ao virar e ao acelerar de lado
   yawRate += ((yaw - lastYaw) / Math.max(dt, 1e-3) - yawRate) * Math.min(1, dt * 6); lastYaw = yaw;
   const side = vel.x * Math.cos(yaw) - vel.z * Math.sin(yaw);
   roll += ((fly ? clamp(-side * .012 + yawRate * .07, -.4, .4) : 0) - roll) * Math.min(1, dt * 5);
   camera.position.copy(P); camera.rotation.set(pitch, yaw, roll, 'YXZ'); abreCampo = 0;
-  passoDirigir(dt); passoCorpo(dt);
+  passoDirigir(dt); passoCorpo(dt); if (window.__tomar) window.__tomar.passo(dt);
   if (!fly && entered && !dirigir.dirigindo && !camPe){ const v = Math.hypot(vel.x, vel.z); camera.position.y += Math.sin(t * (v > 5 ? 12 : 8.5)) * Math.min(v, 5) * .007; }
   U.cam.value.copy(camera.position);
   // cor média do painel da FIESP, para tingir o entorno
@@ -502,7 +515,7 @@ function update(dt, t){
   const sp = fly ? vel.length() : 0; 
   // borrão de movimento: desligado, a não ser que o jogador peça. Em 15%, o rastro tem 15% do que a câmera girou neste quadro
   { let dy = yaw - borrao.y; dy -= Math.round(dy / 6.28318) * 6.28318; const vf = camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect), k = borrao.f * .5; if (k && !dirigir.dirigindo) fx.uniforms.uBlur.value.set(clamp(dy / hf * k, -.012, .012), clamp((pitch - borrao.p) / vf * k, -.012, .012)); else fx.uniforms.uBlur.value.set(0, 0); borrao.y = yaw; borrao.p = pitch; }
-  const a0 = performance.now(); JAN.segue(camera.position.x); atualizaBlocos(camera.position.x); life.update(dt, t, camera); const a1 = performance.now(); desenhaPensa(); atmos.update(camera); luzesDoTransito(); if (obra){ obra.tela(camera, renderer.domElement.height); obra.atualiza(camera.position, dt); obra.ambiente({ noite: U.lampOn.value, molha: U.wet.value, chuva: U.rain.value, acesas: .4, rebate: 0 }); if (obra.medidas.trocas !== obraTrocas){ obraTrocas = obra.medidas.trocas; obra.grupo.traverse((o) => { if (o.material === obra.mat.recorte) o.userData.matSombra = obra.sombraFolha; if (o.isMesh && (o.material === obra.mat.recorte || o.material === obra.mat.opaco)) o.layers.enable(0); }); for (const c of luz.sombra.casc) if (!c.vivo) c.pronto = false; } if (!obraFirme && obra.pronta(camera.position)){ obraFirme = true; luz.fixa('obra', luzObra); scene.updateMatrixWorld(true); luz.assa(); window.__obraFirme = true; } } luz.update(dt, t); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
+  const a0 = performance.now(); JAN.segue(camera.position.x); atualizaBlocos(camera.position.x); life.update(dt, t, camera); if (MISSAO) MISSAO.passo(dt); const a1 = performance.now(); desenhaPensa(); atmos.update(camera); luzesDoTransito(); if (obra){ obra.tela(camera, renderer.domElement.height); obra.atualiza(camera.position, dt); obra.ambiente({ noite: U.lampOn.value, molha: U.wet.value, chuva: U.rain.value, acesas: .4, rebate: 0 }); if (obra.medidas.trocas !== obraTrocas){ obraTrocas = obra.medidas.trocas; obra.grupo.traverse((o) => { if (o.material === obra.mat.recorte) o.userData.matSombra = obra.sombraFolha; if (o.isMesh && (o.material === obra.mat.recorte || o.material === obra.mat.opaco)) o.layers.enable(0); }); for (const c of luz.sombra.casc) if (!c.vivo) c.pronto = false; } if (!obraFirme && obra.pronta(camera.position)){ obraFirme = true; luz.fixa('obra', luzObra); scene.updateMatrixWorld(true); luz.assa(); window.__obraFirme = true; } } if (augusta && augusta.passo(camera, dt, renderer.domElement.height, env.horaCena?.().h)) for (const c of luz.sombra.casc) if (!c.vivo) c.pronto = false; luz.update(dt, t); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
   tp.vida += (a1 - a0 - tp.vida) * .1; tp.sombra += (a2 - a1 - tp.sombra) * .1;
 }
 // tempo de processador por parte, em ms (média móvel): lógica (trânsito e pessoas, sombras) e envio do desenho (reflexo, cena, pós)
@@ -689,6 +702,7 @@ function loop(now){
       if (pesou >= 2 && calmo){
         good = pesou = 0;
         if (resScale > RES_MIN){ resScale = Math.max(RES_MIN, resScale * (gpuAvg !== null ? clamp(Math.sqrt((META.gpuAlvo + .5) / gpuAvg), .8, .95) : .88)); resize(); }
+        else if (composer.renderTarget1.samples){ for (const k of ['renderTarget1', 'renderTarget2']){ composer[k].samples = 0; composer[k].dispose(); } }
         else if (!manualQ && quality !== 'low'){ const from = quality; quality = quality === 'ultra' ? 'med' : 'low'; resScale = META.resMax; resize(); toast(`Placa de vídeo no limite: qualidade automática passou de ${QNAME[from]} para ${QNAME[quality]}. Clique num preset (ou tecla T) para travar.`, 7); }
       } else if (folgado && ++good >= 2){
         // sobe de uma vez o quanto a folga permite (o custo cresce com o número de pontos, então o passo é a raiz da folga), até 30% por vez
@@ -712,6 +726,7 @@ function start(d){
   const APELIDO = { aovivo: 'vivo', 'ao-vivo': 'vivo', live: 'vivo', dia: 'sol', ensolarado: 'sol', chuva: 'noite' };
   let mq = (Q.get('modo') || '').toLowerCase().replace(/[\s_]/g, ''); mq = APELIDO[mq] || mq;
   let m0 = mq || (d && d.m); try { m0 = m0 || localStorage.getItem('paulista-modo'); } catch (_) {}
+  if (Q.get('hora') && !mq){ const h = parseFloat(Q.get('hora')); m0 = h >= 6 && h < 18.5 ? 'sol' : 'seca'; }      // só a hora no endereço: tempo aberto naquela hora, e não a noite de chuva
   if (Q.get('hora')){ const h = Q.get('hora').trim(); env.setClock(/^\d{1,2}$/.test(h) ? h.padStart(2, '0') + ':00' : h); }
   env.setMode(STILL ? (window.__MODE__ || 'noite') : (m0 || 'noite')); env.update(0, 0, true);
   // parâmetros de teste do endereço
@@ -804,7 +819,7 @@ function start(d){
   const retratos = life.peopleReady.then(async () => { try { if (life.people){ await life.people.pele; await life.people.assar(renderer); } } catch (e) { erroPessoas = String(e && e.message || e); console.warn('Retratos dos pedestres de longe não ficaram prontos:', e); } });
   // motoristas e pilotos: montados quando os carros e as pessoas já chegaram
   const sentados = Promise.all([retratos, life.carsReady]).then(() => { try { if (life.cars && life.people) life.cars.setMotoristas(fazMotoristas(life.people)); } catch (e) { console.warn('Motoristas não ficaram prontos:', e); } });
-  resolvePronto(Promise.all([assetsReady, retratos, life.carsReady, sentados, life.carsReady.then(() => life.cars && life.cars.perto)]));
+  resolvePronto(Promise.all([window.__obraPronta || window.__augustaPronta ? import('../obra/js/espera.js?v=66').then((m) => m.espera([window.__obraPronta, window.__augustaPronta], () => camera.position)) : null, assetsReady, retratos, life.carsReady, sentados, life.carsReady.then(() => life.cars && life.cars.perto)]));
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
     window.__dbg = { U, cam: camera, scene, ground, composer, renderer, THREE, env, life, sombra, tp };

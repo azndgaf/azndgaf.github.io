@@ -1,21 +1,21 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { fazCheio } from './cheio.js?v=65';
-import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=65';
-import { classifica } from './pecas.js?v=65';
-import { matrizPeca, chaveDe } from './solta.js?v=65';
-import { THREE, U, lit, JAN } from './shared.js?v=65';
-import { banco } from './motoristas.js?v=65';
+import { fazCheio } from './cheio.js?v=66';
+import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=66';
+import { classifica } from './pecas.js?v=66';
+import { matrizPeca, chaveDe } from './solta.js?v=66';
+import { THREE, U, lit, JAN } from './shared.js?v=66';
+import { banco } from './motoristas.js?v=66';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { liberaFotos } from './assets.js?v=65';
-import { abrePac } from './pac.js?v=65';
+import { liberaFotos } from './assets.js?v=66';
+import { abrePac } from './pac.js?v=66';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], DEGRAU = [45, 120, 350], FAIXA = 10, SOME = [312, 344];      // troca de degrau a 45, 120 e 350 m, ao longo de 10 m em que os dois modelos aparecem juntos, pontilhados; na ponta do trecho o carro se desfaz entre x 312 e 344
 // os modelos começam a baixar assim que o código chega, antes de a cidade ser montada: são eles que faltam para dar para jogar
 const ADIANTE = fetch(BASE + 'carros.json').then((r) => r.json()).then((lista) => ({ lista, brutos: lista.map((m) => fetch(BASE + m.id + '.a.pac')) }));
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
-const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3 };   // estimado: o quanto o modelo costuma estar gasto
+const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3, 'tor-caixote': .62, 'tor-terceirao': .38, 'druida': .3, 'racha': .22, '421': .1, 'bijuteria': .08, 'chaveco': .68, 'fiasco-um': .55, 'grisalho': .07 };   // estimado: o quanto o modelo costuma estar gasto
 
 // inv = o arquivo do modelo veio com a frente virada para trás: gira meia volta em torno do eixo vertical (x e z trocam de sinal), inclusive o centro de cada roda
 function junta(node, nomes, n, inv){
@@ -219,7 +219,7 @@ export async function makeCars(scene, veh){
     // vidro da porta vai com a porta
     }
   // malha independente de uma peça, já amassada, com a origem no meio dela: é o que voa quando ela é arrancada
-  function pecaSolta(c, chave){ const m = modelos[c.model], d = c.cascas && c.cascas[0] ? 0 : 1; lataria(m, d, c); const L = c.cascas && c.cascas[d]; if (!L) return null; const K = corte(c.model, d), i = K.pecas.findIndex((p) => chaveDe(p) === chave); if (i < 0) return null; const gs = []; let a0 = [1e9, 1e9, 1e9], b0 = [-1e9, -1e9, -1e9];
+  function pecaSolta(c, chave){ for (const X of cheios) if (X.k === c.model){ const r = X.t.peca(c, chave); if (r) return r; } const m = modelos[c.model], d = c.cascas && c.cascas[0] ? 0 : 1; lataria(m, d, c); const L = c.cascas && c.cascas[d]; if (!L) return null; const K = corte(c.model, d), i = K.pecas.findIndex((p) => chaveDe(p) === chave); if (i < 0) return null; const gs = []; let a0 = [1e9, 1e9, 1e9], b0 = [-1e9, -1e9, -1e9];
     const t = K.ids[0], g = L.op.geometry, I = (m.niveis[d].op).geometry.index.array, novo = new Map(), idx = [], de = []; for (let q = 0; q < t.length; q++) if (t[q] === i + 1) for (let e = 0; e < 3; e++){ const v = I[q * 3 + e]; let n = novo.get(v); if (n === undefined){ n = de.length; novo.set(v, n); de.push(v); } idx.push(n); } if (!idx.length) return null;
     const cop = (nome, k) => { const s = g.attributes[nome].array, o = new Float32Array(de.length * k); de.forEach((v, n) => { for (let e = 0; e < k; e++) o[n * k + e] = s[v * k + e]; }); return o; }, P = cop('position', 3); for (let n = 0; n < P.length; n++){ const e = n % 3; a0[e] = Math.min(a0[e], P[n]); b0[e] = Math.max(b0[e], P[n]); } const ce = a0.map((v, e) => (v + b0[e]) / 2), meia = a0.map((v, e) => (b0[e] - v) / 2); for (let n = 0; n < P.length; n++) P[n] -= ce[n % 3];
     const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.BufferAttribute(P, 3)); h.setAttribute('normal', new THREE.BufferAttribute(cop('normal', 3), 3)); h.setAttribute('color', new THREE.BufferAttribute(cop('color', 3), 3)); h.setAttribute('aCls', new THREE.BufferAttribute(cop('aCls', 1), 1)); h.setAttribute('aRoda', new THREE.BufferAttribute(new Float32Array(de.length * 4), 4)); h.setIndex(idx); for (const a of ['aInst', 'aMov', 'aRod4', 'aSus4', 'aDano']) h.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(4), 4)); h.attributes.aInst.array.set([0, c.metal || 0, c.dirt || 0, c.age || 0]);
@@ -243,7 +243,7 @@ export async function makeCars(scene, veh){
     setMotoristas(def){ motoristas = {}; for (const k of Object.keys(def)) motoristas[k] = def[k].map((pecas) => pecas.map(({ geo, mat }) => { const im = new THREE.InstancedMesh(geo, mat, 16); im.frustumCulled = false; im.count = 0; im.layers.set(1); im.userData.part = 'carros'; scene.add(im); return im; })); },
     get temMotoristas(){ return !!motoristas; }, cheios,
     // main.js entrega o renderizador e a câmera depois que a cidade está pronta: baixa e compila o modelo cheio sem travar
-    async ligaCheio(renderer, camera){ for (let k = 0; k < modelos.length; k++) if (modelos[k].info.nosso){ const t = await fazCheio(scene, modelos[k].info, chaveDe); await t.aquece(renderer, camera); cheios.push({ k, t, donos: [] }); } return cheios.length; },
+    async ligaCheio(renderer, camera){ const fila = new Set(modelos.map((m, k) => k).filter((k) => modelos[k].info.nosso)), dist = (k) => { let q = 1e9; for (const c of carros) if (c.model === k){ const x = c.x - camera.position.x, z = c.z - camera.position.z; q = Math.min(q, x * x + z * z); } return q; }; while (fila.size){ const k = [...fila].sort((a, b) => dist(a) - dist(b))[0]; fila.delete(k); try { const t = await fazCheio(scene, modelos[k].info, chaveDe); await t.aquece(renderer, camera); cheios.push({ k, t, donos: [] }); } catch (e) { console.warn('Modelo cheio de ' + modelos[k].info.id, e); } await new Promise((ok) => setTimeout(ok, 700)); } return cheios.length; },
     update(cam, matriz){
       if (motoristas){ for (const k in motoristas) for (const v of motoristas[k]) v.n = 0;
         for (const c of carros){ const dx = c.x - cam.position.x, dz = c.z - cam.position.z; if (dx * dx + dz * dz > 13200 || c.semMotorista) continue; const info = modelos[c.model].info, lista = motoristas[info.tipo === 4 ? 'moto' : (info.tipo === 3 ? 'onibus' : 'carro')];
@@ -266,7 +266,7 @@ export async function makeCars(scene, veh){
       for (const c of carros){
         const m = modelos[c.model], dx = c.x - cam.position.x, dz = c.z - cam.position.z, dist = Math.sqrt(dx * dx + dz * dz + cam.position.y * cam.position.y);
         // e = 0 inteiro. Na ponta do trecho construído o carro se desfaz em pontos (até a avenida ser estendida)
-        const ponta = c.fora ? 0 : Math.max(0, Math.min(1, (Math.abs(c.x - JAN.c) - SOME[0]) / (SOME[1] - SOME[0]))); if (ponta >= 1) continue;
+        const ponta = c.fora ? 0 : Math.max(0, Math.min(1, (Math.abs(c.x - JAN.c) - SOME[0]) / (SOME[1] - SOME[0]))); if (ponta >= 1 || c.oculto) continue;
         if (cheios.length && noCheio(c)){ deperto.push(c); continue; }
         matriz(c, M); col.setHex(c.col); let d = 0; while (d < 3 && dist > DEGRAU[d] + FAIXA / 2) d++;
         const w = d < 3 && (d > 0 || m.niveis[0].op) ? (dist - DEGRAU[d] + FAIXA / 2) / FAIXA : 0; if (d === 0 && !m.niveis[0].op) d = 1;

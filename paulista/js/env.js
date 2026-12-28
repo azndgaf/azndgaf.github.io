@@ -1,6 +1,6 @@
 // Ambiente: hora do dia e tempo. "Noite de chuva" (fixo), "Ao vivo" (hora real de São Paulo + Open-Meteo) e modos de teste.
-import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=65';
-import { hdr, hdrs, pedeCeus, EQUI } from './assets.js?v=65';
+import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=66';
+import { hdr, hdrs, pedeCeus, EQUI } from './assets.js?v=66';
 
 export const LAT = -23.5614, LON = -46.6559;
 const RAD = Math.PI / 180, sm = THREE.MathUtils.smoothstep, mix = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
@@ -121,7 +121,7 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
     const out = onText; onText = (o) => out({ ...o, mudou: !!mudou }); try { text2(); } finally { onText = out; }
   }
   function text2(){
-    if (mode !== 'vivo'){ onText({ mode, titulo: MODES[mode].nome, linha: mode === 'noite' ? 'Cenário fixo, sempre igual' : 'Cenário de teste, não é o tempo real', fonte: clockOff && mode !== 'noite' ? `Sol na posição das ${hhmm(agora())} (hora simulada)` : '' }); return; }
+    if (mode !== 'vivo'){ onText({ mode, titulo: clockOff && mode !== 'noite' ? 'Teste: ' + ({ sol: 'tempo aberto', seca: 'tempo aberto', tarde: 'tempo aberto', nublado: 'nublado', garoa: 'garoa', temporal: 'temporal', neblina: 'neblina' })[mode] + ', ' + hhmm(agora()) : MODES[mode].nome, linha: mode === 'noite' ? 'Cenário fixo, sempre igual' : 'Cenário de teste, não é o tempo real', fonte: clockOff && mode !== 'noite' ? `Sol na posição das ${hhmm(agora())} (hora simulada)` : '' }); return; }
     const now = agora();
     if (!live){ onText({ mode, titulo: `Ao vivo · São Paulo ${hhmm(now)}${simul()}`, linha: liveErr || 'Buscando o tempo na Avenida Paulista…', fonte: liveErr ? 'Só a hora é real: o céu usa um tempo nublado padrão' : '' }); return; }
     const c = live.current, tempo = WMO[c.weather_code] || 'Tempo indefinido';

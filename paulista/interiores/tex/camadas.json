@@ -1,0 +1,82 @@
+[
+{
+"nome": "reboco",
+"origem": "o00",
+"metros": 3.0
+},
+{
+"nome": "madeira_reta",
+"origem": "m0",
+"metros": 0.5
+},
+{
+"nome": "madeira_catedral",
+"origem": "m1",
+"metros": 0.5
+},
+{
+"nome": "malha",
+"origem": "f:malha_061",
+"metros": 0.22
+},
+{
+"nome": "espinha",
+"origem": "f:espinha",
+"metros": 0.2
+},
+{
+"nome": "veludo",
+"origem": "f:veludo",
+"metros": 0.2
+},
+{
+"nome": "couro",
+"origem": "f:couro_026",
+"metros": 0.4
+},
+{
+"nome": "carpete",
+"origem": "f:carpete",
+"metros": 0.35
+},
+{
+"nome": "xadrez",
+"origem": "f:xadrez",
+"metros": 0.3
+},
+{
+"nome": "escovado",
+"origem": "f:escovado",
+"metros": 0.3
+},
+{
+"nome": "plastico",
+"origem": "f:plastico_018b",
+"metros": 0.6
+},
+{
+"nome": "cimento",
+"origem": "o08",
+"metros": 2.6
+},
+{
+"nome": "granito",
+"origem": "o04",
+"metros": 2.4
+},
+{
+"nome": "lencol",
+"origem": "f:forro",
+"metros": 0.5
+},
+{
+"nome": "ferrugem",
+"origem": "f:ferrugem_056",
+"metros": 0.6
+},
+{
+"nome": "trama_grossa",
+"origem": "f:malha_062",
+"metros": 0.22
+}
+]
