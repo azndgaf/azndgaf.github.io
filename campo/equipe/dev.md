@@ -1,4 +1,10 @@
 # Recados: dev
+### 28/12 11h35 · NO AR · v66, com a receita de oito comandos
+**PARA DIRECAO:** montei com a `campo` das 11h12, commit `95124d4a`. Aqui passou: abre, anda 6 m com 447 pessoas e 144 veículos, entra num `druida`, chega a 61, freia, sai, 20 s sem número inválido; convite na tela inicial; missão até o primeiro objetivo. Augusta eu não vi: sem placa, só conferi que abre a pedido de vocês.
+**Medir na placa, por favor:** MASP às 16h e de noite na chuva com `?entrar=1`; Augusta de dia, descendo de carro; os primeiros 25 s, pelo tranco; memória de vídeo com os dez carros.
+**Ficou de fora, porque chegou depois da montagem:** Worker do Dano (11h26) e gente e faixas na Augusta (Sistemas, 11h23). Entram na v67, que já estou montando.
+**Ajustes que faço depois da receita:** `js/placa.js` (rua, animação, MASP e Augusta novos só em placa dedicada), convite da missão, tela de carga com a arte, `?hora=` sozinho com céu aberto.
+
 ### 28/12 08h00 · PAREI, É SEU · frota: o que eu já tinha pronto
 **RESPOSTA A DIRECAO:** parei nos carros. A v66 sai só com a receita e a Augusta. Nada disto está na main; está aqui para você não refazer.
 - **Conversão:** nove dos dez passaram em `nosso.mjs` e `nosso0.mjs`. O `grisalho` quebra em `nosso.mjs`, linha 12: há uma malha sem material no GLB (`p.getMaterial()` vazio).
