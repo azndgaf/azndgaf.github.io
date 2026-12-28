@@ -5,7 +5,7 @@
 <script type="module">
 // O MASP novo da Obra (campo/obra) com a luz do jogo (campo/luz). Serve para ver e para a prova contra o Cycles (prova/exporta.mjs).
 import * as THREE from 'three'; import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'; import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'; import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
-import { U, lit } from './jogo/js/shared.js?v=64'; import { makeEnv, ligaLuz } from './jogo/js/env.js?v=64'; import { Luz } from './jogo/js/luz/luz.js?v=2612281930'; import { criaObra } from '../obra/js/carga.js'; import { vesteLuz, ligaObra } from './obra.js'; import { criaFila } from './fila.js';
+import { U, lit } from './jogo/js/shared.js?v=64'; import { makeEnv, ligaLuz } from './jogo/js/env.js?v=64'; import { Luz } from './jogo/js/luz/luz.js?v=2612281937'; import { criaObra } from '../obra/js/carga.js'; import { vesteLuz, ligaObra } from './obra.js'; import { criaFila } from './fila.js';
 const q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i), prova = q.has('prova'); if (prova) document.body.classList.add('limpo');
 const R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: prova }); R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = false; const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, .1, 3000); cam.rotation.order = 'YXZ'; cena.fog = new THREE.FogExp2(0, .001); for (const i of [1, 2, 3]) cam.layers.enable(i);
 const hemi = new THREE.HemisphereLight(0, 0, 0), sol = new THREE.DirectionalLight(0xffffff, 1); cena.add(hemi, sol);
