@@ -20,7 +20,7 @@ export function criaMecanica({ xF = 1.22, xR = -1.24, len = 3.9, larg = 1.67, al
   if (caixas) for (const k in caixas) if (P[k]){ const { c, m } = caixas[k]; P[k] = cx(c[2], c[1], -c[0], m[2], m[1], m[0]); }
   if (semRadiador) delete P.radiador;      // motor a ar: nada na ponta para furar
   const W = [[xF, -1], [xF, 1], [xR, -1], [xR, 1]].map(([x, s]) => ({ x, y: R, z: s * (hw - .125), s }));
-  const ESC = { radiador: .16, motor: .55, oleo: .30, cambio: .5, bateria: .75, direcao: .30, tanque: .5 }, FOLGA = { radiador: 0, motor: .02, oleo: .03, cambio: .04, bateria: .02, direcao: .04, tanque: .05 };
+  const ESC = { radiador: .16, motor: .55, oleo: .30, cambio: .5, bateria: .75, direcao: .30, tanque: .5 }, FOLGA = { radiador: .015, motor: .02, oleo: .03, cambio: .04, bateria: .02, direcao: .04, tanque: .05 };
   const est = { motor: 1, radiador: 1, oleo: 1, bateria: 1, tanque: 1, cambio: 1, temp: 88, agua: 1, nivelOleo: 1, combustivel: 1, freio: [1, 1, 1, 1], pneu: [1, 1, 1, 1], susp: [1, 1, 1, 1], roda: [1, 1, 1, 1], toe: [0, 0, 0, 0], cambagem: [0, 0, 0, 0], direcao: 0, folga: 0, farol: [1, 1], morto: false };
   const efeito = { torque: 1, falha: 0, puxa: 0, freio: [1, 1, 1, 1], aderencia: [1, 1, 1, 1], arrasto: [0, 0, 0, 0], altura: [0, 0, 0, 0], esterco: 1, tremor: 0, marchas: 6, farol: { e: true, d: true }, eletrica: 1, fumaca: { tipo: 'nenhuma', q: 0 }, vaza: { agua: 0, oleo: 0, gasolina: 0 }, apagado: false, estouro: false, fogo: false };
   let parado = 0, quente = 0, t = 0, rs = semente * 9301 + 49297, tFalha = 0, fogoT = 0; const rnd = () => (rs = (rs * 9301 + 49297) % 233280) / 233280;

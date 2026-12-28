@@ -62,7 +62,7 @@ Esperado: roda entorta e o carro puxa.
 - Caiu: retrovisor_d. Pendurado ou aberto: nada
 - Tampa do porta-malas: presa, emperrada 0%
 - Vidros: inteiros. Luzes quebradas: farol_d
-- Saúde 1, motor 1, radiador 1, puxa 1.72°, pneus 1 / 0.81 / 1 / 1, suspensão 1 / 0.79 / 1 / 1
+- Saúde 1, motor 1, radiador 1, puxa 1.71°, pneus 1 / 0.81 / 1 / 1, suspensão 1 / 0.79 / 1 / 1
 
 ## 07 · Traseira a 45: passou
 Esperado: lanternas quebram, para-choque solta, tampa emperra, motor intacto.
@@ -71,7 +71,7 @@ Esperado: lanternas quebram, para-choque solta, tampa emperra, motor intacto.
 - Pancadas: carro 22 km/h 18 cm
 - Caiu: nada. Pendurado ou aberto: parachoque_t, placa_t
 - Tampa do porta-malas: presa, emperrada 100%
-- Vidros: vidro_l2_d estilhaçado, vidro_t estilhaçado. Luzes quebradas: lanterna_e, lanterna_d
+- Vidros: vidro_t estilhaçado. Luzes quebradas: lanterna_e, lanterna_d
 - Saúde 1, motor 1, radiador 1, puxa 0°, pneus 1 / 1 / 1 / 1, suspensão 1 / 1 / 1 / 1
 
 ## 08 · Poste de lado a 32: passou
@@ -88,11 +88,11 @@ Esperado: poste entra na lateral, motor intacto.
 Esperado: teto amassa, vidros estouram, termina parado.
 
 
-- Pancadas: chao 16 km/h 20 cm; chao 15 km/h 13 cm; chao 20 km/h 17 cm; chao 15 km/h 12 cm; chao 34 km/h 34 cm; chao 10 km/h 8 cm; chao 25 km/h 7 cm
+- Pancadas: chao 16 km/h 20 cm; chao 15 km/h 13 cm; chao 20 km/h 17 cm; chao 15 km/h 12 cm; chao 32 km/h 33 cm; chao 13 km/h 0 cm; chao 9 km/h 3 cm
 - Caiu: retrovisor_d. Pendurado ou aberto: farol_d, grade, parachoque_f, parachoque_t, paralama_d, placa_f
 - Tampa do porta-malas: presa, emperrada 100%
 - Vidros: parabrisa trincado, vidro_l0_d estilhaçado, vidro_l0_e estilhaçado, vidro_l1_d estilhaçado, vidro_l1_e estilhaçado, vidro_l2_d estilhaçado, vidro_l2_e estilhaçado, vidro_t estilhaçado. Luzes quebradas: lanterna_d, farol_d
-- Saúde 0.25, motor 0.89, radiador 0.25, puxa 3.42°, pneus 1 / 0 / 1 / 0.35, suspensão 1 / 0.25 / 1 / 0.56
+- Saúde 0.3, motor 0.91, radiador 0.3, puxa 3.2°, pneus 1 / 0 / 1 / 0.35, suspensão 1 / 0.29 / 1 / 0.56
 
 ## 10 · Atropelo a 45: passou
 Esperado: marca rasa, carro segue andando.
@@ -112,7 +112,7 @@ Esperado: roda sofre, lataria não.
 - Caiu: nada. Pendurado ou aberto: nada
 - Tampa do porta-malas: presa, emperrada 0%
 - Vidros: inteiros. Luzes quebradas: nenhuma
-- Saúde 1, motor 1, radiador 1, puxa 1.03°, pneus 1 / 0.78 / 0.79 / 0.67, suspensão 0.79 / 0.74 / 0.79 / 0.77
+- Saúde 1, motor 1, radiador 1, puxa -1.21°, pneus 0.59 / 1 / 0.79 / 0.69, suspensão 0.84 / 0.87 / 0.78 / 0.76
 
 ## 12 · Raspada na mureta: passou
 Esperado: tinta riscada no lado inteiro, quase sem amassado.
@@ -132,7 +132,7 @@ Esperado: o trinco estoura, a tampa abre e pelo menos um volume cai na rua.
 - Caiu: emblema_t, placa_t. Pendurado ou aberto: lanterna_d, lanterna_e, parachoque_t, tampa
 - Tampa do porta-malas: aberta, emperrada 0%; caiu na rua: bolsa1, bolsa2, estojo
 - Vidros: vidro_l2_d estilhaçado, vidro_l2_e estilhaçado, vidro_t estilhaçado. Luzes quebradas: lanterna_e, lanterna_d
-- Saúde 1, motor 1, radiador 1, puxa 0°, pneus 1 / 1 / 0.75 / 0.81, suspensão 1 / 1 / 0.84 / 0.57
+- Saúde 1, motor 1, radiador 1, puxa 0°, pneus 1 / 1 / 0.75 / 0.81, suspensão 1 / 1 / 0.09 / 0.81
 
 ## 13 · Três seguidas: passou
 Esperado: três batidas somam: frente e lado estragados ao mesmo tempo.
@@ -145,4 +145,4 @@ Esperado: três batidas somam: frente e lado estragados ao mesmo tempo.
 - Saúde 0.22, motor 0.72, radiador 0, puxa 0.17°, pneus 1 / 1 / 1 / 1, suspensão 0.84 / 0.95 / 1 / 1
 
 ## Permanência: passou
-Depois de uma segunda batida, do outro lado, o máximo que um ponto da frente voltou foi 0.0 mm. Salvar e refazer o carro deu diferença máxima de 2.0 mm e a mesma lista de peças.
+Depois de uma segunda batida, do outro lado, o máximo que um ponto da frente voltou foi 0.0 mm. Salvar e refazer o carro deu diferença máxima de 1.6 mm e a mesma lista de peças.
