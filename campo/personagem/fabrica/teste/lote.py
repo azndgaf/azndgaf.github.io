@@ -8,7 +8,7 @@ R=lambda *l:[dict(zip(('p','cor'),x)) if len(x)==2 else dict(p=x[0],cor=x[1],**x
 a_='as'
 L=[
 P(1,'marina',sexo=1,idade=35,altura=1.63,cabelo=dict(corte='ondulado',cor=2,comp=.35,onda=.5,risca=.3),roupa=R(('jeans','#33475f'),('camiseta','#d9d4c8',dict(estampa='viaduto',corEstampa='#31405a')),('tenis','#e6e2d8'))),
-P(6,'nelson',grupo='idoso',sexo=0,idade=63,altura=1.69,af=.3,eu=.5,**{a_:.2},peso=.75,pele=dict(tom=.48,sol=.5),cabelo=dict(corte='social',cor=1,comp=.3,calvicie=.8),barba=dict(tipo='bigode',comp=.3),roupa=R(('jeans','#2c3a50'),('camisa_curta','#8d9a86'),('sapato','#3a2a1e'))),
+P(6,'nelson',grupo='idoso',sexo=0,idade=63,altura=1.69,af=.3,eu=.5,**{a_:.2},peso=.32,pele=dict(tom=.48,sol=.5),cabelo=dict(corte='social',cor=1,comp=.3,calvicie=.8),barba=dict(tipo='bigode',comp=.3),roupa=R(('jeans','#2c3a50'),('camisa_curta','#8d9a86'),('sapato','#3a2a1e'))),
 P(2,'davi',sexo=0,idade=28,altura=1.78,af=.9,eu=.06,**{a_:.04},pele=dict(tom=.88),musc=.35,cabelo=dict(corte='crespo_curto',cor=0,comp=.6),barba=dict(tipo='cavanhaque',comp=.12),roupa=R(('jeans','#1f2a3a'),('polo','#7a2622'),('tenis','#1d1f22'))),
 P(3,'lourdes',grupo='idoso',sexo=1,idade=71,altura=1.55,af=.1,eu=.8,peso=.25,pele=dict(tom=.24,verm=.7),cabelo=dict(corte='chanel',cor=2,comp=.0,lados=.0),roupa=R(('calca_social','#3a3d45'),('camisa','#d9c7cf'),('sapatilha','#2a2320'))),
 P(4,'sergio',grupo='social',sexo=0,idade=46,altura=1.70,af=.05,eu=.12,**{a_:.83},peso=.15,pele=dict(tom=.34),cabelo=dict(corte='social',cor=0,comp=.5),roupa=R(('calca_social','#24262c'),('camisa','#c9d4e0'),('sapato','#2a1a12'))),
