@@ -35,11 +35,14 @@
 ## Pesos
 Etapa 1 com a rua, 2 com o carro, 3 com arma e resto: `som.etapa(2)` baixa tudo até a 2. Sem chamar, cada som baixa na primeira vez, e essa primeira vez pode sair muda.
 
+## Custo: baixa sozinho
+`__som.custo` diz a média em ms, o degrau e o porquê. Acima de 2 ms por quadro por 2 s, ou com o áudio atrasando mais de 4%, desce um degrau (60, 44, 32 e 22 vozes; 8, 6, 4 e 2 motores ao vivo; 26, 18, 12 e 8 carros). Com folga por 20 s, sobe um.
+
 ## Carro quebrando e cidade viva: `jogo/quebra.js` e `jogo/vida.js`
 Sobem sozinhos com o `ligar-som.mjs`. Nomes e quem escreve cada um em `NOMES.md`. Quem já tem o comando antigo rodado: rode de novo, ele acrescenta o mapa de chão sem refazer o resto. Se o som novo der erro por 20 quadros ou por 1,5 s, volta o antigo.
 
 ## Testes
-`node teste/quebra.mjs` (motor, vidro, fogo, pneu, chão e cidade, com a mecânica de verdade do Dano). `node teste/som.mjs` (contas) e `python3 teste/cena.py` (cenas inteiras no Chromium, com medida). Dentro do jogo: `node teste/jogo.mjs PASTA/paulista` e, para o teste cego sem as falas, `node teste/jogo-cenas.mjs PASTA/paulista saida`.
+`node teste/contato.mjs` (porta e mão no instante certo) e `node teste/jogo-porta.mjs PASTA/paulista` (no jogo, com a Animação ligada: cena de entrar, cabeça no volante, loja e custo). `node teste/quebra.mjs` (motor, vidro, fogo, pneu, chão e cidade, com a mecânica de verdade do Dano). `node teste/som.mjs` (contas) e `python3 teste/cena.py` (cenas inteiras no Chromium, com medida). Dentro do jogo: `node teste/jogo.mjs PASTA/paulista` e, para o teste cego sem as falas, `node teste/jogo-cenas.mjs PASTA/paulista saida`.
 
 ## Motor por ciclos (novo)
 `som.motor('popular', ...)` toca sozinho ciclos de uma sessão gravada do mesmo carro (128,8 s, 850 a 6.500 giros, com carga e no alívio), escolhidos pelo giro e pela carga do instante. Não há laço, a ordem nunca se repete e a emenda cai sempre no mesmo ponto do ciclo.

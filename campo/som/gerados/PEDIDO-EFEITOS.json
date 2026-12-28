@@ -1,7 +1,7 @@
 {
  "modelo": "eleven_text_to_sound_v2",
- "teto_creditos": 10000,
- "piso_do_saldo": 6200,
+ "teto_creditos": 6900,
+ "piso_do_saldo": 300,
  "pior_caso_creditos": 6880,
  "segundos": 172.0,
  "formato": "mp3_44100_192",

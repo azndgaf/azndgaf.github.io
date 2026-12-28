@@ -57,3 +57,24 @@ Leio `cidade.rotina.lugares` (`tipo`, `x`, `z`, `abre`, `fecha`), a ladeira e `v
 | pombo no chão e em revoada | `pombo-arrulha`, `pombo-voa` |
 | bar, boteco e lanchonete | `bar-gente`, `bar-radio` |
 | resto | `gari-varre`, `caminhao-lixo`, `cachorro`, `papel-vento`, `pinga-ar` |
+
+## 7. Mão, porta e corpo no carro (Animação, Física, Dano)
+Quem lê é `jogo/contato.js`. **A porta eu não espero avisar:** leio o ângulo dela em `c.pecas['portaF-1'].a`. Abriu, toca borracha e rangido; fechou, toca a batida, mais forte quanto mais rápida. De dentro do carro toca a versão de dentro. Época: carro até 2005 é `antiga`, depois `moderna` (campo `porta` em `carros-som.json`).
+O resto vem de `window.__tomar.eventos`. Para um contato novo, empurre `{ tipo }` ali **no quadro em que a pele encosta**:
+| `tipo` | Som | Já chega hoje |
+|---|---|---|
+| `macaneta` | `porta-macaneta-antiga` ou `-moderna` | sim |
+| `cabeca_volante`, `testa_volante` | `testa-volante` | sim |
+| `buzina` com `extra` em segundos | a buzina daquele carro, presa pelo tempo | sim |
+| `puxa` | `roupa-agarra` | sim |
+| `soco`, `cai`, `empurra`, `marcha` | `soco`, `impacto-corpo`, `mao-pega`, `cambio` | sim |
+| `troca_mao`, `mao_aro` | `mao-pega` | leio `motoristas.eu().trocas` |
+| `mao_escorrega`, `aperta_aro` | `mao-aro`, `mao-aperta` | deduzo do giro e do freio |
+| `tapa_painel`, `soco_painel` | `mao-painel` | não |
+| `cinto_puxa`, `cinto_fivela`, `cinto_solta`, `cinto_recolhe` | mesmo nome com hífen | não |
+| `freio_mao_puxa`, `freio_mao_solta`, `mao_porta` | idem, e `mao-pega` | não |
+
+Batida no meu carro (`dirigir.sons`, `f` em m/s): até 8 km/h nada; até 15, mão firme; acima, a mão escorrega; com `c.semCinto = true`, testa no aro.
+
+## 8. Loja, chuva e gente
+`window.__interiores.aqui`: dentro de loja a rua abafa, e volta conforme `frac` da peça `rua*` de `A.casa.partes`. Guarda-chuva: `people.mov[i].gcQ`. Sapato pela roupa: `avatares[i].uso`. Banca: `obra.vida.aoMover`.

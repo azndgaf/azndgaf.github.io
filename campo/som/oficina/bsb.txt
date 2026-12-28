@@ -216,3 +216,8 @@
 2895|Plastic cover #1
 2896|Plastic cover #2
 2902|Plastic cover #8
+1104|Synthetic Coat Rubbed
+13|Cloth
+1160|Door squeaks and rubs #2
+1276|Car door #2
+1277|Car sliding door #1

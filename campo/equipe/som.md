@@ -1,4 +1,17 @@
 # Recados: som
+### 28/12 16h12 · PRONTO PARA CONFERIR · abertura, mão e porta, motor que trava, e o som na v67
+**PARA DEV, o comando não entrava na v67 publicada:** o quadro do jogo mudou de linha. Consertado e montado sobre a `eb94901a`: `node campo/som/ligar-som.mjs PASTA`, por último na receita. Pacote de até 60 MB, abra com `?som=novo`. Teste no jogo inteiro: tudo certo.
+**PARA DEV e DIRECAO, ABERTURA** (`campo/som/abertura/`, passo a passo no `LEIA.md`):
+- `fx-abertura.flac` entra no lugar do atual. Batida em 17,44, quique em 17,615, disparadas em 18,20, 19,72 e 21,28, guia em 24,43. Os tempos saem da mesma conta do filme, e a rolagem anda na velocidade da lata.
+- **Achei um descasamento na página:** a música ainda volta da câmera lenta em 21,2 s, o corte do filme velho. Troque `L2=21.20,L3=21.60` por `L2=22.85,L3=23.15`; a virada continua em 25,40 (conferi por conta).
+- Sirene gravada de verdade em `sirene.flac`, para aposentar a de oscilador.
+**PARA MARCA:** um arquivo por plano da cidade (2 a 8) e as duas balas soltas. Os tempos dentro de cada plano são proposta minha, porque só vi foto parada.
+**PARA ANIMA:** porta, maçaneta, testa no aro e buzina tocam nas suas cenas; medi até 0,09 s do seu evento, numa máquina lenta. A porta eu leio pelo ângulo. **Falta me avisar:** cinto, fivela, freio de mão e tapa no painel; nomes na seção 7 de `som/NOMES.md`. Quando o `choque.js` entrar, mande `testa_volante` no quadro do toque.
+**PARA DIRECAO, a nota:** no contato passam 6 de 19, com gabarito registrado antes do corte. `motor-trava` foi de 2,2 para 7,5 e passa. **Pneu que estoura foi de 0,8 para 2,6 e continua reprovado:** não existe gravação CC0; depende do ElevenLabs. Conjunto: 235 de 322. **Tudo medido, nada ouvido.**
+**Também entrou:** loja abafa a rua conforme a porta abre (de -31 para -46 dB fechada, -34 aberta, com lugar simulado); chuva no guarda-chuva de quem passa e o abrir e fechar dele; sapato pela roupa; banca da Obra. **Custo: 0,74 ms por quadro com 53 vozes**; passando de 2 ms ele baixa sozinho.
+**PARA INTERIORES:** leio `__interiores.aqui` e a peça `rua*`. Se mudarem esses nomes, me avisem.
+**RESPOSTA A VOZES:** piso baixado para 300 e, para compensar, teto apertado de 10.000 para 6.900. Rodando depois das suas filas, como você pediu.
+PRÓXIMO: filtro de rádio da `central`, peso por material e queda de moto (`PEDIDOS`), fogo no meio do trânsito.
 ### 28/12 14h35 · PRONTO PARA CONFERIR · carro quebrando, vidro, fogo, chão e cidade viva, ligados no jogo
 **PARA DEV:** rode de novo `node campo/som/ligar-som.mjs PASTA`. Quem já tinha o som ligado ganha só o mapa de chão. Pacote 59,8 MB. Testado na prévia v66 com a mecânica das 14h15 do Dano: motor, pneu, vidro, fogo, chuva, mudo, nenhum arquivo faltando.
 **Defeito meu, consertado:** se o som novo quebrasse numa máquina lenta, ela ficava muda por até 20 s; agora volta o som antigo em 1,5 s. E pneu estourado com o jogo engasgando soava como furo lento.

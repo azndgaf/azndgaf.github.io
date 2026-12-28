@@ -19,4 +19,4 @@ P=[('turbo-alivio',1.5,5,'Turbocharger blow-off valve release on a small turbo p
 ('para-brisa-trinca',1.5,4,'Laminated car windshield being hit and cracking without falling apart, dull thump with sharp spreading cracks, no falling shards'),
 ('escape-estouro',1,4,'Old car exhaust backfire, two quick hollow pops from a rusty muffler, heard three metres behind the car')]
 L=[dict(id=p[0],segundos=p[1],versoes=p[2],texto=base+p[3],laco=len(p)>4) for p in P];s=sum(a['segundos']*a['versoes'] for a in L)
-json.dump(dict(modelo='eleven_text_to_sound_v2',teto_creditos=10000,piso_do_saldo=6200,pior_caso_creditos=round(s*40),segundos=round(s,1),formato='mp3_44100_192',itens=L),open('campo/som/gerados/PEDIDO-EFEITOS.json','w'),ensure_ascii=False,indent=1);print(len(L),'efeitos',sum(a['versoes'] for a in L),'arquivos',s,'s, pior caso',s*40)
+json.dump(dict(modelo='eleven_text_to_sound_v2',teto_creditos=6900,piso_do_saldo=300,pior_caso_creditos=round(s*40),segundos=round(s,1),formato='mp3_44100_192',itens=L),open('campo/som/gerados/PEDIDO-EFEITOS.json','w'),ensure_ascii=False,indent=1);print(len(L),'efeitos',sum(a['versoes'] for a in L),'arquivos',s,'s, pior caso',s*40)

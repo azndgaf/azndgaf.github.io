@@ -347,6 +347,8 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `carro/porta-bate-antiga-3.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
 | `carro/porta-bate-antiga-4.flac` | [Car Door (Open and Close).mp3](https://freesound.org/s/416963/) (416963) | Yin_Yang_Jake007 | Freesound |
 | `carro/porta-bate-antiga-5.flac` | [R09-01-Metal Door Slam.wav](https://freesound.org/s/483191/) (483191) | craigsmith | Freesound |
+| `carro/porta-bate-antiga-6.flac` | [Car door #2](https://bigsoundbank.com/detail-1276.html) (1276) | Joseph Sardin | BigSoundBank |
+| `carro/porta-bate-antiga-7.flac` | [Car door #2](https://bigsoundbank.com/detail-1276.html) (1276) | Joseph Sardin | BigSoundBank |
 | `carro/porta-bate-dentro-1.flac` | [Car Door](https://freesound.org/s/819669/) (819669) | Ultra-Edward | Freesound |
 | `carro/porta-bate-dentro-2.flac` | [Car Doors Opening and Unlocking](https://freesound.org/s/840870/) (840870) | justamudkip | Freesound |
 | `carro/porta-bate-dentro-3.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
@@ -380,7 +382,8 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `carro/porta-range-1.flac` | [Truck Door Open and Close](https://freesound.org/s/361823/) (361823) | Jofae | Freesound |
 | `carro/porta-range-2.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
 | `carro/porta-range-3.flac` | [Door squeaks and rubs #1](https://bigsoundbank.com/detail-1159.html) (1159) | Joseph Sardin | BigSoundBank |
-| `carro/porta-range-4.flac` | [Creaking Door](https://freesound.org/s/322353/) (322353) | Edo333 | Freesound |
+| `carro/porta-range-4.flac` | [Door squeaks and rubs #2](https://bigsoundbank.com/detail-1160.html) (1160) | Joseph Sardin | BigSoundBank |
+| `carro/porta-range-5.flac` | [Creaking Door](https://freesound.org/s/322353/) (322353) | Edo333 | Freesound |
 | `carro/seta-moderna.mp3` | [Car turn signals #5 (Citroën C3)](https://bigsoundbank.com/detail-3110.html) (3110) | Joseph Sardin | BigSoundBank |
 | `carro/seta-popular.mp3` | [Car turn signals #1 (Peugeot 107)](https://bigsoundbank.com/detail-1021.html) (1021) | Joseph Sardin | BigSoundBank |
 | `carro/testa-volante-1.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331); [Plastic Hit 1.wav](https://freesound.org/s/151470/) (151470); [Thud.wav](https://freesound.org/s/275160/) (275160) | marvman; bellick; Bird_man | Freesound |
@@ -423,6 +426,11 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `luta/corpo-cai-1.flac` | [Body Fall #1](https://bigsoundbank.com/detail-2452.html) (2452) | Joseph Sardin | BigSoundBank |
 | `luta/corpo-cai-2.flac` | [Body Fall #2](https://bigsoundbank.com/detail-2453.html) (2453) | Joseph Sardin | BigSoundBank |
 | `luta/corpo-cai-3.flac` | [Body fall #5](https://bigsoundbank.com/detail-2456.html) (2456) | Joseph Sardin | BigSoundBank |
+| `luta/roupa-agarra-1.flac` | [Synthetic Coat Rubbed](https://bigsoundbank.com/detail-1104.html) (1104) | Joseph Sardin | BigSoundBank |
+| `luta/roupa-agarra-2.flac` | [Synthetic Coat Rubbed](https://bigsoundbank.com/detail-1104.html) (1104) | Joseph Sardin | BigSoundBank |
+| `luta/roupa-agarra-3.flac` | [Synthetic Coat Rubbed](https://bigsoundbank.com/detail-1104.html) (1104) | Joseph Sardin | BigSoundBank |
+| `luta/roupa-agarra-4.flac` | [Cloth](https://bigsoundbank.com/detail-0013.html) (13) | Joseph Sardin | BigSoundBank |
+| `luta/roupa-agarra-5.flac` | [Cloth](https://bigsoundbank.com/detail-0013.html) (13) | Joseph Sardin | BigSoundBank |
 | `luta/soco-1.flac` | [Punch #4](https://bigsoundbank.com/detail-2459.html) (2459) | Joseph Sardin | BigSoundBank |
 | `luta/soco-2.flac` | [Punch #5](https://bigsoundbank.com/detail-2460.html) (2460) | Joseph Sardin | BigSoundBank |
 | `luta/soco-3.flac` | [Punch #6](https://bigsoundbank.com/detail-2461.html) (2461) | Joseph Sardin | BigSoundBank |
