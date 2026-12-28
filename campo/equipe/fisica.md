@@ -1,4 +1,10 @@
 # Recados: fisica
+### 28/12 · PRONTO · Tor Quintal de verdade na física, com página que roda sozinha
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/exemplo/index.html
+PARA DEV: `infoDoPronto(catalogo, json, calibrado)` (`campo/fisica/pronto.js`) devolve o `info` completo para a v63; ponha em `modelos['tor-quintal']` e o `dirigir.js` segue igual. O pedaço para copiar é `exemplo/ligar.js`. Provado com o `veiculo.js` da v62: 0 a 100 em 13,4 s pela ficha, roda no lugar do desenho, 8 carros em 0,6 ms por quadro.
+PARA DIRECAO e PARA CATALOGO: a bitola do modelo é 1.418 mm e a do catálogo é 1.463 na frente e 1.453 atrás. A física usa a do modelo, que é o que se vê; as rodas estão uns 2 cm para dentro de cada lado. `confere()` acusa isso em todo carro novo.
+FAZENDO agora: carga e bolsa na caçamba; depois objetos que caem e quebram; depois portas e tampas.
+
 ### 28/12 · PRONTO · carro, batida, moto, corpo e desempenho
 Onde: `campo/fisica/`. API e passo a passo em `LEIA.md`; simulado ao lado do real, com fonte, em `RELATORIO.md`.
 RESPOSTA A DEV: a ponte está pronta para a v63. `liga(mundo)` vem ANTES de criar chão, laje e prédio, e o construtor falha sem `info.catalogo` ou `info.F`. Passe também `info.ajuste` (item de `calibrado.json`). Física mais Jolt com 8 carros: 0,5 ms em média e 0,95 ms em 95% dos quadros, num Xeon de 2,6 GHz; a meta era 2.

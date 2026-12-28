@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Física: Tor Quintal rodando</title>
+<style>
+:root{color-scheme:dark;--a:#f2c230;--p:rgba(14,15,17,.82)}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#17191c;color:#ecebe6;font:15px/1.4 system-ui,sans-serif}canvas{display:block}
+#cenas{position:fixed;left:16px;top:16px;display:flex;flex-direction:column;gap:4px;max-height:calc(100% - 32px);overflow:auto}#cenas button{font:inherit;text-align:left;color:inherit;background:var(--p);border:0;border-left:3px solid transparent;padding:7px 14px 7px 11px;cursor:pointer}#cenas button:hover{background:#26292e}#cenas button:focus-visible{outline:2px solid var(--a)}#cenas button[aria-pressed=true]{border-color:var(--a)}
+#fala{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);max-width:min(660px,92vw);background:var(--p);padding:11px 18px}#fala b{display:block;font-size:17px}#fala span{color:#c9c7bf}
+#n{position:fixed;right:16px;top:16px;background:var(--p);padding:10px 14px;font-variant-numeric:tabular-nums;min-width:218px;white-space:pre-line}#n strong{font-size:30px;font-weight:650}
+#carga{position:fixed;inset:0;display:grid;place-items:center;background:#17191c;font-size:18px;padding:24px;text-align:center}
+@media(max-width:720px){#n{top:auto;bottom:130px;right:8px;min-width:0;font-size:12px}#n strong{font-size:20px}#cenas{left:8px;top:8px}#cenas button{padding:5px 9px;font-size:13px}#fala{bottom:10px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}</script>
+</head><body><nav id="cenas" aria-label="Cenas"></nav><div id="n"></div><div id="fala" aria-live="polite"></div><div id="carga">Carregando carro e física</div>
+<script type="module">
+import('./palco.js').catch((e) => { document.getElementById('carga').textContent = 'Não carregou: ' + e.message; console.error(e); });
+</script></body></html>

@@ -6,6 +6,7 @@ Medidas e fontes: `RELATORIO.md`. O que é aproximação está no fim deste arqu
 
 | Arquivo | O que faz |
 |---|---|
+| `pronto.js`, `exemplo/` | carro pronto da Direção na física; página que roda sozinha |
 | `carro.js` | carro completo: 4 rodas com massa, mola, batente, barra, pneu, motor, câmbio, diferencial, freio, ABS, controle de tração e estabilidade |
 | `pneu.js`, `terreno.js` | aderência combinada, água, aquaplanagem; pisos, guia, poça, lombada, ladeira |
 | `fichas.js`, `calibrado.json` | transforma um item do `carros.json` em ficha de física |
@@ -38,6 +39,16 @@ c.jogador = true;                                              // física a 240 
 - **Tire** do seu código o teto de giro, o limite de subida e o `mMaxPitchRollAngle`: aqui o carro capota de verdade e a guia não lança.
 - **Trânsito:** os carros `cinematico` não entram na `batida.js`. Continue convertendo antes do toque, como já faz em `converte`.
 - **Pessoa e moto dentro do Jolt:** `fis.mundo.poePessoa(p)` e `fis.mundo.poeMoto(m)`; o passo já é chamado por `mundo.passo`.
+
+### Carro pronto da Direção (`campo/carros/prontos/<id>.json`)
+**Ver rodando:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/exemplo/index.html (roda sozinho; W A S D assume, 1 a 9 troca a cena). O que copiar está em `exemplo/ligar.js`.
+```js
+import { infoDoPronto, rodasGLB, confere } from '<pasta>/pronto.js';
+const info = infoDoPronto(itemDoCatalogo, jsonDoPronto, calibrado);     // já traz len, larg, alt, tipo, rodas, catalogo, ajuste e pronto
+const c = new Carro(mundo, info, info.rodas, x, y, z, yaw);             // no dirigir.js de hoje: modelos[id] = info e nada mais muda
+const e = c.estado(); for (const r of rodasGLB(info.pronto, e)) poe(r.nome, r.p, r.esterco, r.giro);   // eixos do GLB: gira r.esterco em Y e r.giro em X, nessa ordem
+```
+O GLB (+Z frente) entra num grupo girado 90 graus em Y (`rotation.y = Math.PI / 2`). `info.pronto.pivos`, `.olho` e `.malas` já vêm nos eixos do jogo. Medida do modelo vence a do catálogo; `confere(cat, json)` lista onde os dois discordam.
 
 ## Sem Jolt
 ```js
@@ -91,4 +102,4 @@ else pinta(p.pose(M.ter));                                     // 16 peças { no
 ## O que ainda não faz
 - Boneco não bate em boneco (pilha de gente se atravessa). Objeto solto só bate em carro.
 - Lataria amassa em planta, por faixas; não há caminhão montando em cima do capô.
-- Nada disto foi rodado no navegador nem sentido no volante. Os testes são em Node, e a ponte foi testada com o Jolt 1.1.2 e o `veiculo.js` da v60.
+- Ninguém dirigiu ainda. O exemplo abriu e andou no Chromium sem placa de vídeo; quadros por segundo no PC do Victor não foram medidos. A ponte foi testada com o Jolt 1.1.2 e o `veiculo.js` da v62.

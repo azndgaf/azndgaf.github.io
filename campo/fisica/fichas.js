@@ -30,7 +30,7 @@ export function medidaPneu(s){ const m = /(\d+)\/([\d.]+)\s*R?\s*([\d.]+)/i.exec
 
 // ajuste: calibração por carro (calibrado.json): { rend, mu, lat }
 export function ficha(c, ajuste = {}){
-  const cl = classeDe(c), K = { ...CLASSES[cl], ...(c.jeito || {}) }, d = c.medidas_mm, pn = medidaPneu(c.pneu), eletrico = ehEletrico(c), cvt = !eletrico && c.marchas === 1, pesado = cl === 'onibus';
+  const cl = classeDe(c), K = { ...CLASSES[cl], ...(c.jeito || {}) }, d = c.medidas_mm, pn = c.roda ? { larg: c.roda.larg, raio: c.roda.raio, flanco: c.roda.raio - c.roda.aro, aro: c.roda.aro * 2 / .0254 } : medidaPneu(c.pneu), eletrico = ehEletrico(c), cvt = !eletrico && c.marchas === 1, pesado = cl === 'onibus';
   const L = d.entre_eixos / 1000, larg = d.largura / 1000, alt = d.altura / 1000, bf = (d.bitola_diant || d.largura * .855) / 1000, bt = (d.bitola_tras || d.largura * .855) / 1000;
   const massa = (c.massa_uso || c.massa) + (c.massa_uso ? 0 : 90);                      // ordem de marcha + motorista e aparelho do teste
   const mu4 = pesado ? [420, 780] : [massa * .030, massa * .029], h = alt * K.cg, a = L * (1 - K.frente), b = L * K.frente;             // a: do centro de massa ao eixo da frente
