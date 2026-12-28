@@ -13,63 +13,63 @@
  },
  "niveis": {
   "1": {
-   "tri": 23346,
+   "tri": 23816,
    "partes": [
     [
      "cabeca",
-     9182
+     9638
     ],
     [
      "corpo",
-     1999
+     2000
     ],
     [
      "roupa",
-     4003
+     4016
     ],
     [
      "cabelo",
      8162
     ]
    ],
-   "kb": 1476
+   "kb": 1493
   },
   "2": {
-   "tri": 5480,
+   "tri": 5542,
    "partes": [
     [
      "cabeca",
-     1959
+     1960
     ],
     [
      "corpo",
-     600
+     599
     ],
     [
      "roupa",
-     1089
+     1151
     ],
     [
      "cabelo",
      1832
     ]
    ],
-   "kb": 336
+   "kb": 337
   },
   "3": {
-   "tri": 1481,
+   "tri": 1476,
    "partes": [
     [
      "cabeca",
-     319
+     321
     ],
     [
      "corpo",
-     120
+     119
     ],
     [
      "roupa",
-     278
+     272
     ],
     [
      "cabelo",
@@ -151,6 +151,7 @@
    }
   ],
   "passo": "reto",
-  "grupo": "idoso"
+  "grupo": "idoso",
+  "sob": "ivone"
  }
 }

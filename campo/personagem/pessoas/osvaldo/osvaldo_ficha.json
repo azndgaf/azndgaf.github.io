@@ -13,51 +13,51 @@
  },
  "niveis": {
   "1": {
-   "tri": 22918,
+   "tri": 23450,
    "partes": [
     [
      "cabeca",
-     9146
+     9637
     ],
     [
      "corpo",
-     2000
+     1999
     ],
     [
      "roupa",
-     4316
+     4358
     ],
     [
      "cabelo",
      7456
     ]
    ],
-   "kb": 1438
+   "kb": 1461
   },
   "2": {
-   "tri": 5165,
+   "tri": 5231,
    "partes": [
     [
      "cabeca",
-     1960
+     1959
     ],
     [
      "corpo",
-     599
+     600
     ],
     [
      "roupa",
-     1246
+     1312
     ],
     [
      "cabelo",
      1360
     ]
    ],
-   "kb": 308
+   "kb": 313
   },
   "3": {
-   "tri": 1268,
+   "tri": 1271,
    "partes": [
     [
      "cabeca",
@@ -69,14 +69,14 @@
     ],
     [
      "roupa",
-     248
+     251
     ],
     [
      "cabelo",
      580
     ]
    ],
-   "kb": 110
+   "kb": 113
   }
  },
  "ficha": {
@@ -157,6 +157,7 @@
    }
   ],
   "passo": "reto",
-  "grupo": "idoso"
+  "grupo": "idoso",
+  "sob": "osvaldo"
  }
 }

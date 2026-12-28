@@ -13,70 +13,70 @@
  },
  "niveis": {
   "1": {
-   "tri": 27646,
+   "tri": 28122,
    "partes": [
     [
      "cabeca",
-     9206
+     9639
     ],
     [
      "corpo",
-     2000
+     1999
     ],
     [
      "roupa",
-     4350
+     4394
     ],
     [
      "cabelo",
      12090
     ]
    ],
-   "kb": 1813
+   "kb": 1834
   },
   "2": {
-   "tri": 6500,
+   "tri": 6558,
    "partes": [
     [
      "cabeca",
-     1959
+     1960
     ],
     [
      "corpo",
-     600
+     599
     ],
     [
      "roupa",
-     1269
+     1327
     ],
     [
      "cabelo",
      2672
     ]
    ],
-   "kb": 416
+   "kb": 419
   },
   "3": {
-   "tri": 1495,
+   "tri": 1483,
    "partes": [
     [
      "cabeca",
-     322
+     321
     ],
     [
      "corpo",
-     120
+     119
     ],
     [
      "roupa",
-     261
+     251
     ],
     [
      "cabelo",
      792
     ]
    ],
-   "kb": 130
+   "kb": 129
   }
  },
  "ficha": {
@@ -155,6 +155,7 @@
    }
   ],
   "passo": "reto",
-  "grupo": "casual"
+  "grupo": "casual",
+  "sob": "davi"
  }
 }
