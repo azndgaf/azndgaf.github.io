@@ -209,9 +209,9 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `pneu/baque-junta-1.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532) | bsumusictech | Freesound |
 | `pneu/baque-junta-2.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532) | bsumusictech | Freesound |
 | `pneu/baque-junta-3.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532) | bsumusictech | Freesound |
-| `pneu/baque-tampa-1.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532); [Metal barrier: Closure #1](https://bigsoundbank.com/detail-2358.html) (2358) | bsumusictech; Joseph Sardin | Freesound, BigSoundBank |
-| `pneu/baque-tampa-2.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532); [Metal barrier: Closure #1](https://bigsoundbank.com/detail-2358.html) (2358) | bsumusictech; Joseph Sardin | Freesound, BigSoundBank |
-| `pneu/baque-tampa-3.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532); [Falling sheet steel bar #1](https://bigsoundbank.com/detail-1771.html) (1771) | bsumusictech; Joseph Sardin | Freesound, BigSoundBank |
+| `pneu/baque-tampa-1.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532); [Clank Car Crash Collision](https://freesound.org/s/151624/) (151624) | bsumusictech; qubodup | Freesound |
+| `pneu/baque-tampa-2.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532); [Clank Car Crash Collision](https://freesound.org/s/151624/) (151624) | bsumusictech; qubodup | Freesound |
+| `pneu/baque-tampa-3.flac` | [Car hitting pot hole.wav](https://freesound.org/s/62532/) (62532); [Clank Car Crash Collision](https://freesound.org/s/151624/) (151624) | bsumusictech; qubodup | Freesound |
 | `pneu/freada-inteira-1.flac` | [Screeching Tires #1](https://bigsoundbank.com/detail-2368.html) (2368) | Joseph Sardin | BigSoundBank |
 | `pneu/freada-inteira-2.flac` | [Screeching Tires #2](https://bigsoundbank.com/detail-2369.html) (2369) | Joseph Sardin | BigSoundBank |
 | `pneu/freada-inteira-3.flac` | [Screeching Tires #4](https://bigsoundbank.com/detail-2371.html) (2371) | Joseph Sardin | BigSoundBank |
@@ -229,9 +229,9 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `pneu/pneu-asfalto.mp3` | [car passing by.wav](https://freesound.org/s/441881/) (441881); [Car passing by.wav](https://freesound.org/s/343424/) (343424); [Single Car Passing By - City and Nature Ambience](https://freesound.org/s/877215/) (877215) | brunobegot; dankri2; tonu.muzic | Freesound |
 | `pneu/pneu-canto.mp3` | [Screeching Tires #1](https://bigsoundbank.com/detail-2368.html) (2368); [Screeching Tires #2](https://bigsoundbank.com/detail-2369.html) (2369); [Screeching Tires #3](https://bigsoundbank.com/detail-2370.html) (2370) | Joseph Sardin | BigSoundBank |
 | `pneu/pneu-chiado.mp3` | [Screeching Tires #4](https://bigsoundbank.com/detail-2371.html) (2371); [Nissan Maxima handbrake turn (04-25-2009).wav](https://freesound.org/s/71741/) (71741); [Chrysler LHS tire squeal 03 (04-25-2009).wav](https://freesound.org/s/71738/) (71738) | Joseph Sardin; audible-edge | BigSoundBank, Freesound |
-| `pneu/pneu-estoura-1.flac` | [Explosion 3 (Burning Car rec by Ñado)](https://freesound.org/s/843249/) (843249); [Air leak](https://bigsoundbank.com/detail-1486.html) (1486) | qubodup; Joseph Sardin | Freesound, BigSoundBank |
-| `pneu/pneu-estoura-2.flac` | [Firecracker with wick #3](https://bigsoundbank.com/detail-1139.html) (1139); [Explosion 3 (Burning Car rec by Ñado)](https://freesound.org/s/843249/) (843249); [Air leak](https://bigsoundbank.com/detail-1486.html) (1486) | Joseph Sardin; qubodup | BigSoundBank, Freesound |
-| `pneu/pneu-estoura-3.flac` | [Balloon: burst](https://bigsoundbank.com/detail-0551.html) (551); [Explosion 3 (Burning Car rec by Ñado)](https://freesound.org/s/843249/) (843249); [Air leak](https://bigsoundbank.com/detail-1486.html) (1486) | Joseph Sardin; qubodup | BigSoundBank, Freesound |
+| `pneu/pneu-estoura-1.flac` | [Balloon: burst](https://bigsoundbank.com/detail-0551.html) (551); [Firecracker with wick #3](https://bigsoundbank.com/detail-1139.html) (1139); [DEFLATING TYRE](https://freesound.org/s/457443/) (457443) | Joseph Sardin; SamuelGremaud | BigSoundBank, Freesound |
+| `pneu/pneu-estoura-2.flac` | [Balloon: burst](https://bigsoundbank.com/detail-0551.html) (551); [Firecracker with wick #4](https://bigsoundbank.com/detail-1140.html) (1140); [DEFLATING TYRE](https://freesound.org/s/457443/) (457443) | Joseph Sardin; SamuelGremaud | BigSoundBank, Freesound |
+| `pneu/pneu-estoura-3.flac` | [balloon_pop_01.flac](https://freesound.org/s/76801/) (76801); [Firecracker with wick #3](https://bigsoundbank.com/detail-1139.html) (1139); [DEFLATING TYRE](https://freesound.org/s/457443/) (457443) | carlSablowEdwards; Joseph Sardin; SamuelGremaud | Freesound, BigSoundBank |
 | `pneu/pneu-esvazia.mp3` | [Air leak](https://bigsoundbank.com/detail-1486.html) (1486) | Joseph Sardin | BigSoundBank |
 | `pneu/pneu-molhado.mp3` | [Cars passing in a rainy street.WAV](https://freesound.org/s/399822/) (399822); [cars passing close by wet road.WAV](https://freesound.org/s/174820/) (174820); [Cars and trucks passing by on a wet road](https://freesound.org/s/648786/) (648786) | BonnyOrbit; goose278; klau78 | Freesound |
 | `pneu/pneu-murcho.mp3` | [walking_and_struggling_footsteps_tennis_shoes_tile_floor.wav](https://freesound.org/s/138066/) (138066) | daboy291 | Freesound |
@@ -287,12 +287,22 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `carro/cambio-arranha-1.flac` | [Scraping metal 004.wav](https://freesound.org/s/656203/) (656203) | shpira | Freesound |
 | `carro/cambio-arranha-2.flac` | [Scraping metal 004.wav](https://freesound.org/s/656203/) (656203) | shpira | Freesound |
 | `carro/cambio-arranha-3.flac` | [Scraping metal 004.wav](https://freesound.org/s/656203/) (656203) | shpira | Freesound |
+| `carro/cinto-fivela-1.flac` | [car seatbelt clicking.wav](https://freesound.org/s/50900/) (50900) | RutgerMuller | Freesound |
+| `carro/cinto-fivela-2.flac` | [Seat belt click in](https://freesound.org/s/429948/) (429948) | jonnythedonkey | Freesound |
+| `carro/cinto-fivela-3.flac` | [Buckling Unbuckling Car Truck Vehicle Seat Belt Sound Effect](https://freesound.org/s/383348/) (383348) | deleted_user_7146007 | Freesound |
+| `carro/cinto-fivela-4.flac` | [Buckling Unbuckling Car Truck Vehicle Seat Belt Sound Effect](https://freesound.org/s/383348/) (383348) | deleted_user_7146007 | Freesound |
 | `carro/cinto-poe.flac` | [Seat belt, in](https://bigsoundbank.com/detail-1506.html) (1506) | Joseph Sardin | BigSoundBank |
+| `carro/cinto-puxa-1.flac` | [Seat belt pulling and clicking](https://freesound.org/s/170743/) (170743) | evsecrets | Freesound |
+| `carro/cinto-puxa-2.flac` | [Seat belt pulling and clicking](https://freesound.org/s/170743/) (170743) | evsecrets | Freesound |
+| `carro/cinto-recolhe-1.flac` | [Seat belt pulling and clicking](https://freesound.org/s/170743/) (170743) | evsecrets | Freesound |
+| `carro/cinto-recolhe-2.flac` | [Seat belt pulling and clicking](https://freesound.org/s/170743/) (170743) | evsecrets | Freesound |
+| `carro/cinto-solta-1.flac` | [Buckling Unbuckling Car Truck Vehicle Seat Belt Sound Effect](https://freesound.org/s/383348/) (383348) | deleted_user_7146007 | Freesound |
+| `carro/cinto-solta-2.flac` | [Buckling Unbuckling Car Truck Vehicle Seat Belt Sound Effect](https://freesound.org/s/383348/) (383348) | deleted_user_7146007 | Freesound |
 | `carro/cinto-tira.flac` | [Seat belt, out](https://bigsoundbank.com/detail-1507.html) (1507) | Joseph Sardin | BigSoundBank |
 | `carro/correia-chia.mp3` | [worn_engine_idle.flac](https://freesound.org/s/203962/) (203962); [Tires Squeaking.aif](https://freesound.org/s/104026/) (104026) | Kevaaq; RutgerMuller | Freesound |
-| `carro/escape-estouro-1.flac` | [Firecracker with wick #3](https://bigsoundbank.com/detail-1139.html) (1139) | Joseph Sardin | BigSoundBank |
-| `carro/escape-estouro-2.flac` | [Firecracker with wick #4](https://bigsoundbank.com/detail-1140.html) (1140) | Joseph Sardin | BigSoundBank |
-| `carro/escape-estouro-3.flac` | [Explosion 3 (Burning Car rec by Ñado)](https://freesound.org/s/843249/) (843249) | qubodup | Freesound |
+| `carro/escape-estouro-1.flac` | [Balloon: burst](https://bigsoundbank.com/detail-0551.html) (551); [Firecracker with wick #4](https://bigsoundbank.com/detail-1140.html) (1140) | Joseph Sardin | BigSoundBank |
+| `carro/escape-estouro-2.flac` | [Balloon: burst](https://bigsoundbank.com/detail-0551.html) (551); [Firecracker with wick #4](https://bigsoundbank.com/detail-1140.html) (1140) | Joseph Sardin | BigSoundBank |
+| `carro/escape-estouro-3.flac` | [Balloon: burst](https://bigsoundbank.com/detail-0551.html) (551); [Firecracker with wick #4](https://bigsoundbank.com/detail-1140.html) (1140) | Joseph Sardin | BigSoundBank |
 | `carro/escape-furado.mp3` | [Damaged muffler 2 (moving car)](https://bigsoundbank.com/detail-0677.html) (677) | Joseph Sardin | BigSoundBank |
 | `carro/escape-furado-lenta.mp3` | [Damaged muffler 2 (parked car)](https://bigsoundbank.com/detail-0674.html) (674) | Joseph Sardin | BigSoundBank |
 | `carro/extintor.mp3` | [DEFLATING TYRE](https://freesound.org/s/457443/) (457443) | SamuelGremaud | Freesound |
@@ -302,7 +312,26 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `carro/freio-mao-solta.flac` | [Handbrake, released #1 (Citroën C3)](https://bigsoundbank.com/detail-3104.html) (3104) | Joseph Sardin | BigSoundBank |
 | `carro/limpador-chuva.mp3` | [Windshield wipers, slow #3](https://bigsoundbank.com/detail-3112.html) (3112) | Joseph Sardin | BigSoundBank |
 | `carro/limpador-seco.mp3` | [Windshield wipers, slow #1](https://bigsoundbank.com/detail-1509.html) (1509) | Joseph Sardin | BigSoundBank |
-| `carro/motor-trava.flac` | [Car Not Starting](https://freesound.org/s/216531/) (216531); [Clank Car Crash Collision](https://freesound.org/s/151624/) (151624) | Moondogg; qubodup | Freesound |
+| `carro/mao-aperta-1.flac` | [Leather Creak / Stretching](https://freesound.org/s/536187/) (536187) | IENBA | Freesound |
+| `carro/mao-aperta-2.flac` | [Leather Creak / Stretching](https://freesound.org/s/536187/) (536187) | IENBA | Freesound |
+| `carro/mao-aperta-3.flac` | [Leather Creak / Stretching](https://freesound.org/s/536187/) (536187) | IENBA | Freesound |
+| `carro/mao-aperta-4.flac` | [Leather Creak / Stretching](https://freesound.org/s/536187/) (536187) | IENBA | Freesound |
+| `carro/mao-aro-1.flac` | [Rubbing Hands Together.wav](https://freesound.org/s/382658/) (382658) | bbrocer | Freesound |
+| `carro/mao-aro-2.flac` | [Straw broom](https://bigsoundbank.com/detail-0163.html) (163) | Joseph Sardin | BigSoundBank |
+| `carro/mao-aro-3.flac` | [Straw broom](https://bigsoundbank.com/detail-0163.html) (163) | Joseph Sardin | BigSoundBank |
+| `carro/mao-aro-4.flac` | [Leather Creak / Stretching](https://freesound.org/s/536187/) (536187) | IENBA | Freesound |
+| `carro/mao-painel-1.flac` | [Plastic Hit 1.wav](https://freesound.org/s/151470/) (151470); [Hand Clap / High Five / Realistic Slap Sound Effect](https://freesound.org/s/771247/) (771247) | bellick; olehenriksen | Freesound |
+| `carro/mao-painel-2.flac` | [Plastic Hit 1.wav](https://freesound.org/s/151470/) (151470); [Hand Clap / High Five / Realistic Slap Sound Effect](https://freesound.org/s/771247/) (771247) | bellick; olehenriksen | Freesound |
+| `carro/mao-painel-3.flac` | [Plastic Hit 1.wav](https://freesound.org/s/151470/) (151470); [Hand Clap / High Five / Realistic Slap Sound Effect](https://freesound.org/s/771247/) (771247) | bellick; olehenriksen | Freesound |
+| `carro/mao-painel-4.flac` | [Plastic Hit 1.wav](https://freesound.org/s/151470/) (151470); [Hand Clap / High Five / Realistic Slap Sound Effect](https://freesound.org/s/771247/) (771247) | bellick; olehenriksen | Freesound |
+| `carro/mao-pega-1.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331) | marvman | Freesound |
+| `carro/mao-pega-2.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331) | marvman | Freesound |
+| `carro/mao-pega-3.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331) | marvman | Freesound |
+| `carro/mao-pega-4.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331) | marvman | Freesound |
+| `carro/mao-pega-5.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331) | marvman | Freesound |
+| `carro/motor-trava-1.flac` | [Diesel engine starting revving and stopping](https://freesound.org/s/500193/) (500193); [engine-knock.aif](https://freesound.org/s/535073/) (535073); [Clank Car Crash Collision](https://freesound.org/s/151624/) (151624) | chlund; jlstaples; qubodup | Freesound |
+| `carro/motor-trava-2.flac` | [Car Engine Start.wav](https://freesound.org/s/405322/) (405322); [engine-knock.aif](https://freesound.org/s/535073/) (535073); [Clank Car Crash Collision](https://freesound.org/s/151624/) (151624) | tbsounddesigns; jlstaples; qubodup | Freesound |
+| `carro/motor-trava-3.flac` | [Diesel engine starting revving and stopping](https://freesound.org/s/500193/) (500193); [engine-knock.aif](https://freesound.org/s/535073/) (535073); [Metal trash can](https://bigsoundbank.com/detail-1266.html) (1266) | chlund; jlstaples; Joseph Sardin | Freesound, BigSoundBank |
 | `carro/partida-diesel.flac` | [Big diesel engine (Kia Carnival 2.9)](https://bigsoundbank.com/detail-0967.html) (967) | Joseph Sardin | BigSoundBank |
 | `carro/partida-dificil.mp3` | [Car: Difficult Start (Peugeot 106)](https://bigsoundbank.com/detail-0872.html) (872) | Joseph Sardin | BigSoundBank |
 | `carro/partida-gasto.flac` | [Car, Starting and Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0189.html) (189) | Joseph Sardin | BigSoundBank |
@@ -313,6 +342,24 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `carro/partida-popular.flac` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
 | `carro/porta-abre-1.flac` | [Car Door #4 (Peugeot 107)](https://bigsoundbank.com/detail-1526.html) (1526) | Joseph Sardin | BigSoundBank |
 | `carro/porta-abre-2.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
+| `carro/porta-bate-antiga-1.flac` | [Truck Door Open and Close](https://freesound.org/s/361823/) (361823) | Jofae | Freesound |
+| `carro/porta-bate-antiga-2.flac` | [Car Door Open and Close 02.wav](https://freesound.org/s/387982/) (387982) | DCPoke | Freesound |
+| `carro/porta-bate-antiga-3.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
+| `carro/porta-bate-antiga-4.flac` | [Car Door (Open and Close).mp3](https://freesound.org/s/416963/) (416963) | Yin_Yang_Jake007 | Freesound |
+| `carro/porta-bate-antiga-5.flac` | [R09-01-Metal Door Slam.wav](https://freesound.org/s/483191/) (483191) | craigsmith | Freesound |
+| `carro/porta-bate-dentro-1.flac` | [Car Door](https://freesound.org/s/819669/) (819669) | Ultra-Edward | Freesound |
+| `carro/porta-bate-dentro-2.flac` | [Car Doors Opening and Unlocking](https://freesound.org/s/840870/) (840870) | justamudkip | Freesound |
+| `carro/porta-bate-dentro-3.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
+| `carro/porta-bate-dentro-4.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
+| `carro/porta-bate-moderna-1.flac` | [Closing Car Door](https://freesound.org/s/213563/) (213563) | Woodylein | Freesound |
+| `carro/porta-bate-moderna-2.flac` | [Car Doors Opening and Unlocking](https://freesound.org/s/840870/) (840870) | justamudkip | Freesound |
+| `carro/porta-bate-moderna-3.flac` | [Car Doors Opening and Unlocking](https://freesound.org/s/840870/) (840870) | justamudkip | Freesound |
+| `carro/porta-bate-moderna-4.flac` | [Car Door](https://freesound.org/s/819669/) (819669) | Ultra-Edward | Freesound |
+| `carro/porta-bate-moderna-5.flac` | [Vehicle_Car_Peugeot_Bipper_Door_Open_Close_Mono.wav](https://freesound.org/s/558146/) (558146) | Nox_Sound | Freesound |
+| `carro/porta-bate-moderna-6.flac` | [Car door #1 (Peugeot 107)](https://bigsoundbank.com/detail-0971.html) (971) | Joseph Sardin | BigSoundBank |
+| `carro/porta-borracha-1.flac` | [Car door open](https://freesound.org/s/805167/) (805167) | mrspivey | Freesound |
+| `carro/porta-borracha-2.flac` | [Leather Creak / Stretching](https://freesound.org/s/536187/) (536187) | IENBA | Freesound |
+| `carro/porta-borracha-3.flac` | [RUBBING LEATHER.wav](https://freesound.org/s/630005/) (630005) | trexlasso | Freesound |
 | `carro/porta-fecha-1.flac` | [Car Door #4 (Peugeot 107)](https://bigsoundbank.com/detail-1526.html) (1526) | Joseph Sardin | BigSoundBank |
 | `carro/porta-fecha-2.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
 | `carro/porta-fecha-3.flac` | [Car door #1 (Peugeot 107)](https://bigsoundbank.com/detail-0971.html) (971) | Joseph Sardin | BigSoundBank |
@@ -322,8 +369,23 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `carro/porta-fecha-dentro-2.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
 | `carro/porta-fecha-dentro-3.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
 | `carro/porta-fecha-dentro-4.flac` | [Car door (inside)](https://bigsoundbank.com/detail-0655.html) (655) | Joseph Sardin | BigSoundBank |
+| `carro/porta-macaneta-antiga-1.flac` | [Truck Door Open and Close](https://freesound.org/s/361823/) (361823) | Jofae | Freesound |
+| `carro/porta-macaneta-antiga-2.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
+| `carro/porta-macaneta-antiga-3.flac` | [Car Door #4 (Peugeot 107)](https://bigsoundbank.com/detail-1526.html) (1526) | Joseph Sardin | BigSoundBank |
+| `carro/porta-macaneta-antiga-4.flac` | [Car Door (Open and Close).mp3](https://freesound.org/s/416963/) (416963) | Yin_Yang_Jake007 | Freesound |
+| `carro/porta-macaneta-moderna-1.flac` | [Vehicle_Car_Peugeot_Bipper_Door_Open_Close_Mono.wav](https://freesound.org/s/558146/) (558146) | Nox_Sound | Freesound |
+| `carro/porta-macaneta-moderna-2.flac` | [Vehicle_Car_Peugeot_Bipper_Door_Open_Close_Mono.wav](https://freesound.org/s/558146/) (558146) | Nox_Sound | Freesound |
+| `carro/porta-macaneta-moderna-3.flac` | [Vehicle_Car_Peugeot_Bipper_Door_Open_Close_Mono.wav](https://freesound.org/s/558146/) (558146) | Nox_Sound | Freesound |
+| `carro/porta-macaneta-moderna-4.flac` | [Van door.wav](https://freesound.org/s/329624/) (329624) | LOVEBURD | Freesound |
+| `carro/porta-range-1.flac` | [Truck Door Open and Close](https://freesound.org/s/361823/) (361823) | Jofae | Freesound |
+| `carro/porta-range-2.flac` | [Car door #3 (Peugeot 107)](https://bigsoundbank.com/detail-1524.html) (1524) | Joseph Sardin | BigSoundBank |
+| `carro/porta-range-3.flac` | [Door squeaks and rubs #1](https://bigsoundbank.com/detail-1159.html) (1159) | Joseph Sardin | BigSoundBank |
+| `carro/porta-range-4.flac` | [Creaking Door](https://freesound.org/s/322353/) (322353) | Edo333 | Freesound |
 | `carro/seta-moderna.mp3` | [Car turn signals #5 (Citroën C3)](https://bigsoundbank.com/detail-3110.html) (3110) | Joseph Sardin | BigSoundBank |
 | `carro/seta-popular.mp3` | [Car turn signals #1 (Peugeot 107)](https://bigsoundbank.com/detail-1021.html) (1021) | Joseph Sardin | BigSoundBank |
+| `carro/testa-volante-1.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331); [Plastic Hit 1.wav](https://freesound.org/s/151470/) (151470); [Thud.wav](https://freesound.org/s/275160/) (275160) | marvman; bellick; Bird_man | Freesound |
+| `carro/testa-volante-2.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331); [Plastic Hit 1.wav](https://freesound.org/s/151470/) (151470); [Thud.wav](https://freesound.org/s/275160/) (275160) | marvman; bellick; Bird_man | Freesound |
+| `carro/testa-volante-3.flac` | [hand rhythm 1.wav](https://freesound.org/s/34331/) (34331); [Plastic Hit 1.wav](https://freesound.org/s/151470/) (151470); [Thud.wav](https://freesound.org/s/275160/) (275160) | marvman; bellick; Bird_man | Freesound |
 | `carro/trava-central-1.flac` | [Central locking (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0190.html) (190) | Joseph Sardin | BigSoundBank |
 | `carro/trava-central-2.flac` | [Central locking (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0190.html) (190) | Joseph Sardin | BigSoundBank |
 | `carro/trava-central-3.flac` | [Central locking (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0190.html) (190) | Joseph Sardin | BigSoundBank |
@@ -383,6 +445,13 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 | `luta/tapa-4.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
 | `luta/tapa-5.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
 | `luta/tapa-6.flac` | [Slaps](https://bigsoundbank.com/detail-0597.html) (597) | Joseph Sardin | BigSoundBank |
+| `passo/guarda-chuva-abre-1.flac` | [Umbrella Opening](https://freesound.org/s/369322/) (369322) | Sheyvan | Freesound |
+| `passo/guarda-chuva-abre-2.flac` | [Umbrella Opening](https://freesound.org/s/369322/) (369322) | Sheyvan | Freesound |
+| `passo/guarda-chuva-abre-3.flac` | [umbrella open and close](https://freesound.org/s/871028/) (871028) | funkysandwich | Freesound |
+| `passo/guarda-chuva-abre-4.flac` | [Umbrella Opening.mp3](https://freesound.org/s/148918/) (148918) | bewareofkites20 | Freesound |
+| `passo/guarda-chuva-fecha-1.flac` | [umbrella open and close](https://freesound.org/s/871028/) (871028) | funkysandwich | Freesound |
+| `passo/guarda-chuva-fecha-2.flac` | [umbrella open and close](https://freesound.org/s/871028/) (871028) | funkysandwich | Freesound |
+| `passo/guarda-chuva-fecha-3.flac` | [Umbrella Opening](https://freesound.org/s/369322/) (369322) | Sheyvan | Freesound |
 | `passo/passo-brita-1.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
 | `passo/passo-brita-2.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
 | `passo/passo-brita-3.flac` | [Footsteps on gravels #1](https://bigsoundbank.com/detail-0510.html) (510) | Joseph Sardin | BigSoundBank |
