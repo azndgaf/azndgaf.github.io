@@ -17,7 +17,18 @@ def real(f):
     return CAI+.500+(k*.13 if k<.95 else .1235+(lambda z:.13*z+.87*(z*z/(2*.55) if z<.55 else z-.275))(k-.95))
 # ---------- latinha: pose da física, 240 amostras por segundo ----------
 P=json.load(open('lata240.json')); Q=np.array(P['q'])
+UC=.6101; KT=[17.00,17.45,18.20,18.62,19.32,19.74,21.10,21.40]; KV=[.52,.90,1.09,1.90,2.09,2.90,3.08,3.30]   # face do rótulo virada para a câmera: 1 produção, 2 direção, 3 créditos, 4 (no chão) apresenta
+def suave(x,X,Y):                        # interpolação monótona, sem tranco
+    n=len(X); D=[(Y[i+1]-Y[i])/(X[i+1]-X[i]) for i in range(n-1)]; M=[D[0]]+[2*D[i-1]*D[i]/(D[i-1]+D[i]) for i in range(1,n-1)]+[D[-1]]; x=cl(x,X[0],X[-1]); i=max(j for j in range(n-1) if X[j]<=x); h=X[i+1]-X[i]; k=(x-X[i])/h; return Y[i]*(1+2*k)*(1-k)**2+M[i]*h*k*(1-k)**2+Y[i+1]*k*k*(3-2*k)+M[i+1]*h*k*k*(k-1)
+def quadro_b(k):                         # direção de quem olha, direita da tela e altura da câmera na queda
+    an=math.radians(mx(-20,16,k)); r_=mx(.56,.385,su(.05,.95,k)); d=Vector((math.sin(an)*r_,-math.cos(an)*r_,mx(-.04,.11,k))); o=d.normalized(); return d,o,Vector((0,0,1)).cross(o).normalized()
+def giro_b(k):
+    d,o,dr=quadro_b(k); cm=o.cross(dr); q=Quaternion(o,math.radians(mx(-17,6,su(0,.85,k))+3*math.sin(k*7)))@Quaternion(cm,math.radians(mx(20,-9,su(0,1,k)))); R_=q@dr; O_=q@o; U_=O_.cross(R_); th=2*math.pi*(UC+suave(CB+k*(CD-CB),KT,KV)/4); L=Matrix(((math.sin(th),-math.cos(th),0),(0,0,1),(-math.cos(th),-math.sin(th),0))); return (Matrix((O_,R_,U_)).transposed()@L).to_quaternion(),R_
 def pose(u):
+    p,q=fisica(u); k=(u-.015)/.485
+    if -.004<k<.9999: q=giro_b(cl(k))[0]
+    return p,q
+def fisica(u):
     i=cl(u*240,0,len(Q)-1.001); k=int(i); g=i-k; A,B=Q[k],Q[min(k+1,len(Q)-1)]; p=A[:3]*(1-g)+B[:3]*g; qa=Quaternion((A[6],A[3],-A[5],A[4])); qb=Quaternion((B[6],B[3],-B[5],B[4])); return Vector((p[0],-p[2],p[1])),qa.slerp(qb,g)
 pf,qf=pose(9); eixo=qf@Vector((0,0,1)); nf=Vector((-eixo.y,eixo.x,0)).normalized(); nf=nf if nf.y<0 else -nf; IMP=[b[0] for b in P['bat'] if b[0]>.1 and b[1]>1.2]; pim,_=pose(IMP[0]); print('batidas',IMP,'fim',pf[:],'impacto',pim[:])
 def mat(nome,**k):
@@ -49,11 +60,11 @@ I1,I2=ico(1),ico(2)
 def junta(C,E,geo,M=None):              # C centros, E escala (n,3), M rotação opcional (n,3,3)
     v,f=geo; X=v[None]*E[:,None,:]; X=np.einsum('nij,nkj->nki',M,X) if M is not None else X; X=X+C[:,None,:]; return X.reshape(-1,3),(f[None]+np.arange(len(C))[:,None,None]*len(v)).reshape(-1,3)
 # gotas paradas na lata: contas de água, muitas pequenas e poucas grandes
-n=1900; th=rng.uniform(0,2*np.pi,n); z=rng.uniform(-.090,.054,n); r=np.clip(np.exp(rng.normal(-7.55,.55,n)),.0002,.0023); ok=[]
+n=1900; th=rng.uniform(0,2*np.pi,n); z=rng.uniform(-.090,.054,n); r=np.clip(np.exp(rng.normal(-7.35,.62,n)),.0002,.0034); ok=[]
 for i in np.argsort(-r):
     p=np.array([.0325*th[i],z[i]]); 
     if all(np.hypot(((p[0]-q0+.1021)%.2042)-.1021,p[1]-q1)>(r[i]+q2)*1.12 for q0,q1,q2 in ok): ok.append((p[0],p[1],r[i]))
-ok=np.array(ok); t_=ok[:,0]/.0325; nn=np.stack([np.sin(t_),-np.cos(t_),0*t_],1); tg=np.stack([np.cos(t_),np.sin(t_),0*t_],1); Mz=np.stack([tg,np.tile([0,0,1.],(len(ok),1)),nn],2); G=malha('gotas',*junta(nn*.0325+np.stack([0*t_,0*t_,ok[:,1]],1),np.stack([ok[:,2],ok[:,2]*rng.uniform(1,1.35,len(ok)),ok[:,2]*.62],1),I2,Mz),agua); G.parent=lata
+ok=np.array(ok); dc=np.abs((ok[:,0]/.0325/2/np.pi-(UC+.75)+.5)%1-.5)<.10; ok=ok[~(dc&(ok[:,2]>.00075)|(dc&(np.arange(len(ok))%3>0)))]; t_=ok[:,0]/.0325; nn=np.stack([np.sin(t_),-np.cos(t_),0*t_],1); tg=np.stack([np.cos(t_),np.sin(t_),0*t_],1); Mz=np.stack([tg,np.tile([0,0,1.],(len(ok),1)),nn],2); G=malha('gotas',*junta(nn*.0325+np.stack([0*t_,0*t_,ok[:,1]],1),np.stack([ok[:,2],ok[:,2]*rng.uniform(1,1.35,len(ok)),ok[:,2]*.62],1),I2,Mz),agua); G.parent=lata
 # chuva: colunas caindo a 8 m/s com um pouco de vento; no aberto cobre a cena, no fechado cerca a lata
 VC=Vector((-.9,.15,-8.0))
 def coluna(nome,cx,cy,lx,ly,z0,z1,dens,r0,r1,geo):
@@ -83,7 +94,7 @@ X0_=PCc[4]; lo,hi=X0_.min(0),X0_.max(0); alvo=np.array([(lo[0]+hi[0])/2,0,lo[2]+
 def mochila(i):
     X=costas(i); c_,b_,l_=X[idc].mean(0),X[idb].mean(0),X[idl].mean(0); up=Vector(c_-b_).normalized(); lx=Vector(l_-c_); lx=(lx-up*lx.dot(up)).normalized(); ny=up.cross(lx); Mx=Matrix((lx,ny,up)).transposed(); fora=ny if True else -ny; return Matrix.Translation(Vector((c_+b_)/2)-ny*.085)@Mx.to_4x4()
 # ---------- letras e clarão ----------
-le,lb=mat('letras',Base_Color=(0,0,0,1),Roughness=1); nt=le.node_tree; i=nt.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(os.path.abspath('letras.png')); em=nt.nodes.new('ShaderNodeEmission'); tr=nt.nodes.new('ShaderNodeBsdfTransparent'); mi=nt.nodes.new('ShaderNodeMixShader'); nt.links.new(i.outputs['Alpha'],mi.inputs[0]); nt.links.new(tr.outputs[0],mi.inputs[1]); nt.links.new(em.outputs[0],mi.inputs[2]); nt.links.new(mi.outputs[0],nt.nodes['Material Output'].inputs[0])
+le,lb=mat('letras',Base_Color=(0,0,0,1),Roughness=1); nt=le.node_tree; i=nt.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(os.path.abspath('letras.png')); em=nt.nodes.new('ShaderNodeEmission'); tr=nt.nodes.new('ShaderNodeBsdfTransparent'); mi=nt.nodes.new('ShaderNodeMixShader'); pa=nt.nodes.new('ShaderNodeMath'); pa.operation='POWER'; pa.inputs[1].default_value=2.6; nt.links.new(i.outputs['Alpha'],pa.inputs[0]); nt.links.new(pa.outputs[0],mi.inputs[0]); nt.links.new(tr.outputs[0],mi.inputs[1]); nt.links.new(em.outputs[0],mi.inputs[2]); nt.links.new(mi.outputs[0],nt.nodes['Material Output'].inputs[0])
 LT=malha('letras',[(-3.4,0,.6),(3.4,0,.6),(3.4,0,3.0),(-3.4,0,3.0)],[(0,1,2,3)],le,False); u=LT.data.uv_layers.new()
 for k,p in enumerate(((0,0),(1,0),(1,1),(0,1))): u.data[k].uv=p
 ga,gb=mat('clarao'); nt=ga.node_tree; tc=nt.nodes.new('ShaderNodeTexCoord'); mp=nt.nodes.new('ShaderNodeMapping'); gr=nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type='SPHERICAL'; pw=nt.nodes.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.0; eg=nt.nodes.new('ShaderNodeEmission'); ml=nt.nodes.new('ShaderNodeMath'); ml.operation='MULTIPLY'; nt.links.new(tc.outputs['Object'],mp.inputs[0]); nt.links.new(mp.outputs[0],gr.inputs[0]); nt.links.new(gr.outputs[1],pw.inputs[0]); nt.links.new(pw.outputs[0],ml.inputs[0]); nt.links.new(ml.outputs[0],eg.inputs[1]); nt.links.new(eg.outputs[0],nt.nodes['Material Output'].inputs[0]); mp.inputs['Scale'].default_value=(.125,1,.17)
@@ -119,6 +130,8 @@ PIN=[]
 for k,e in enumerate(EV):                # pingos que batem na própria lata
     p,q0=pose(e); a_=q0@Vector((0,0,1)); up=Vector((0,0,1)); nr=(up-a_*up.dot(a_)); nr=nr.normalized() if nr.length>.1 else up; ph=g_.uniform(-.75,.75); nr=(Quaternion(a_,ph)@nr); po=p+a_*g_.uniform(-.075,.05)+nr*.0330; leque(e,po,26,(.12,.62),(.25,1.15),.00018,.0007,nr,500+k); PIN.append((e,po))
 RES=[None]
+def com_luz(*k):
+    o=malha(*k); SEMCHAO.objects.link(o); return o
 def respingos(ur):
     if RES[0]: bpy.data.objects.remove(RES[0]); RES[0]=None
     dt=.5/FPS*max(1e-4,(real(S.frame_current+.5)-real(S.frame_current-.5))*FPS); C,E,D=[],[],[]
@@ -132,7 +145,7 @@ def respingos(ur):
         s=e-ur
         if 0<s<.05: C.append(np.array([po-VC*s])); E.append(np.array([.0019])); D.append(np.array([VC[:]]))
     if not C: return
-    C,E,D=np.concatenate(C),np.concatenate(E),np.concatenate(D); sp=np.linalg.norm(D,axis=1); w=D/np.maximum(sp,1e-6)[:,None]; a1=np.cross(w,[.3,.5,.81]); a1/=np.linalg.norm(a1,axis=1)[:,None]; a2=np.cross(w,a1); es=np.stack([E,E,np.maximum(E*1.05,E+sp*dt*.5)],1); RES[0]=malha('respingo',*junta(C,es,I2 if len(C)<2500 else I1,np.stack([a1,a2,w],2)),agua)
+    C,E,D=np.concatenate(C),np.concatenate(E),np.concatenate(D); sp=np.linalg.norm(D,axis=1); w=D/np.maximum(sp,1e-6)[:,None]; a1=np.cross(w,[.3,.5,.81]); a1/=np.linalg.norm(a1,axis=1)[:,None]; a2=np.cross(w,a1); es=np.stack([E,E,np.maximum(E*1.05,E+sp*dt*.5)],1); RES[0]=com_luz('respingo',*junta(C,es,I2 if len(C)<2500 else I1,np.stack([a1,a2,w],2)),agua)
 # coroa de água na primeira batida
 COR=[None]
 def coroa(ur):
@@ -142,12 +155,20 @@ def coroa(ur):
     p,_=pose(IMP[0]); k=s/.115; nA,nB=220,14; r0=.036+.62*s**.72*.55; alt=max(0,1.55*s-4.9*s*s*1.9)*(1-k*k*.55); g=np.random.default_rng(9); fa=g.uniform(0,6.28,6); A=np.linspace(0,2*np.pi,nA,endpoint=False); on_=sum(np.sin(A*m+fa[j])*w for j,(m,w) in enumerate(((5,.22),(9,.20),(14,.18),(21,.16),(33,.12),(3,.12)))); hh=alt*(1+on_*.85*min(1,s/.02)); V=[]
     for j in range(nB):
         z=j/(nB-1); rr_=r0*(1+.34*z**1.6)+.0; V+= [(p.x+math.cos(a_)*rr_*1.18,p.y+math.sin(a_)*rr_*.92,max(0,hh[i_])*z) for i_,a_ in enumerate(A)]
-    F=[(j*nA+i_,j*nA+(i_+1)%nA,(j+1)*nA+(i_+1)%nA,(j+1)*nA+i_) for j in range(nB-1) for i_ in range(nA)]; o=malha('coroa',V,F,agua); so=o.modifiers.new('g','SOLIDIFY'); so.thickness=.0011*(1-.6*k); su_=o.modifiers.new('s','SUBSURF'); su_.levels=su_.render_levels=1; COR[0]=o
+    F=[(j*nA+i_,j*nA+(i_+1)%nA,(j+1)*nA+(i_+1)%nA,(j+1)*nA+i_) for j in range(nB-1) for i_ in range(nA)]; o=com_luz('coroa',V,F,agua); so=o.modifiers.new('g','SOLIDIFY'); so.thickness=.0011*(1-.6*k); su_=o.modifiers.new('s','SUBSURF'); su_.levels=su_.render_levels=1; COR[0]=o
 # ---------- luz ----------
 def area(nome,s,sy=None):
     L=bpy.data.lights.new(nome,'AREA'); L.shape='RECTANGLE'; L.size=s; L.size_y=sy or s; o=bpy.data.objects.new(nome,L); CO.objects.link(o); o.visible_camera=False; return o
 mira=lambda o,p:setattr(o,'rotation_euler',(Vector(p)-o.location).to_track_quat('-Z','Y').to_euler())
 VM,AZ,KY,PO=area('verm',1.6,.5),area('azul',1.6,.5),area('chave',1.4),area('poste',.5); VM.data.color=(1,.012,.008); AZ.data.color=(.015,.09,1); KY.data.color=(.80,.90,1); PO.data.color=(1,.90,.78)
+SEMCHAO=bpy.data.collections.new('sem_chao')
+for o in list(bpy.data.objects):
+    if o.type=='MESH' and o.name!='chao': SEMCHAO.objects.link(o)
+SOCHAO=bpy.data.collections.new('so_chao'); SOCHAO.objects.link(CH)
+for o in(VM,AZ,KY,PO): o.light_linking.receiver_collection=SEMCHAO
+FV,FA,FB=area('fv',.10,.16),area('fa',.10,.16),area('fb',.05,.05); FV.data.color=VM.data.color; FA.data.color=AZ.data.color; FB.data.color=(1,.86,.66)
+for o in(FV,FA,FB): o.light_linking.receiver_collection=SOCHAO
+RV,RA=area('rv',.5,1.8),area('ra',.5,1.8); RV.data.color=VM.data.color; RA.data.color=AZ.data.color
 S.world=bpy.data.worlds.new('w'); S.world.use_nodes=True; S.world.node_tree.nodes['Background'].inputs[0].default_value=(0,0,0,1)
 cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); CO.objects.link(cam); S.camera=cam; cam.data.sensor_width=36; cam.rotation_mode='QUATERNION'
 # trajetória suavizada da lata, para a câmera do chão não tremer junto
@@ -158,8 +179,10 @@ def camera(f):
     if f<fB:
         Wd=8.6; h=math.tan(math.radians(17)); return Vector((.16+.02*math.sin(t*1.7),-Wd*9/16/2/h,1.40+.012*math.sin(t*2.3))),Vector((.16+.012*math.sin(t*1.3),0,1.40)),36/(2*h*16/9),5.6,7.2
     if f<fD:
-        k=(f-fB)/(fD-fB); p=pose(ur)[0]; an=math.radians(mx(-24,20,k)); r=mx(.60,.44,su(0,1,k)); d=Vector((math.sin(an)*r,-math.cos(an)*r,mx(-.05,.13,k))); return p+d+Vector((.004*math.sin(f*.11),0,.003*math.sin(f*.17))),p+Vector((mx(.035,-.012,k),0,mx(.030,.0,k))),62,1.6,d.length
-    k=(t-CD)/(25.4-CD); a_=seg_(f); m=su(.0,.62,k); al=a_.lerp(pf,su(.35,.62,k)); r=mx(.70,.40,su(0,.95,k)); el=mx(.10,.62,su(.12,.7,k)); lado=Vector((-nf.y,nf.x,0)); d=(nf*math.cos(el)+Vector((0,0,1))*math.sin(el)+lado*mx(.45,0,su(0,.62,k))).normalized()*r; return al+d,al+Vector((0,0,mx(.045,.0,m))),mx(44,52,m),mx(2.8,4.0,m),r
+        k=(ur-.015)/.485; p=pose(ur)[0]; d,_,_=quadro_b(cl(k)); R_=giro_b(cl(k))[1]; return p+d+Vector((.003*math.sin(f*.11),0,.002*math.sin(f*.17))),p+R_*mx(-.002,-.016,su(0,.7,k)),62,3.2,d.length-.029
+    k=(t-CD)/(25.4-CD); a_=seg_(f); m=su(.0,.62,k); al=a_.lerp(pf,su(.35,.62,k)); r=mx(.70,.40,su(0,.95,k)); el=mx(.10,.80,su(.12,.7,k)); lado=Vector((-nf.y,nf.x,0)); d=(nf*math.cos(el)+Vector((0,0,1))*math.sin(el)+lado*mx(.45,0,su(0,.62,k))).normalized()*r; return al+d,al+Vector((0,0,mx(.045,.0,m))),mx(44,52,m),mx(2.8,4.0,m),r
+def X_(t):
+    u=t-16.2; return 2.62 if u<.6333 else 2.62-.572-(u-.6333)*5.84
 def por_quadro(f):
     t=tq(f); ur=real(f)-CAI; A,B,C=f<fB,fB<=f<fD,f>=fD
     # estado animado com chaves nos vizinhos, para o borrão de movimento sair certo
@@ -183,13 +206,16 @@ def por_quadro(f):
     LT.hide_render=C; CLR.hide_render=C; ch1.hide_render=not A; ch2.hide_render=not B; ch3.hide_render=not C; CH.hide_render=A
     # giroflex: vermelho e azul alternando; na câmera lenta, a luz também desacelera
     fr=1.6; F_=t*2*math.pi*fr if A else CB*2*math.pi*fr+(t-CB)*2*math.pi*(.62 if B else .55); vm=max(0,math.sin(F_))**1.3; az=max(0,-math.sin(F_))**1.3
+    for o in(RV,RA,FV,FA,FB): o.data.energy=0
+    for o in(VM,AZ,KY,PO,RV,RA,FV,FA,FB): o.visible_camera=False
+    KY.visible_glossy=not B
     if A:
-        xc=mx(11,-11,cl((t-15.4)/2.6)); per=1/(1+(xc/6.5)**2); on_=su(14.4,16.0,t); cx=lambda k:Vector((xc+k,-3.0,1.5)); VM.location=cx(.5); AZ.location=cx(-.5); mira(VM,(xc*.35,-.6,1.1)); mira(AZ,(xc*.35,-.6,1.1)); e=on_*(.25+per)*1500; VM.data.energy=vm*e; AZ.data.energy=az*e*1.5; KY.data.energy=0; PO.data.energy=0
-        pu=cl((vm+az*.9)*min(1,per*1.25)*on_); a0=az/(vm+az+1e-4); col=[mx(.96,mx(1,.10,a0),pu),mx(.96,mx(.06,.24,a0),pu),mx(.95,mx(.05,1,a0),pu)]; em.inputs[0].default_value=(*col,1); em.inputs[1].default_value=7.0; eg.inputs[0].default_value=(mx(1,.012,a0),mx(.014,.07,a0),mx(.010,1,a0),1); ml.inputs[1].default_value=.16*(vm+az)*per*on_; mp.inputs['Location'].default_value=(-xc*.42*.125,0,-1.2*.17)
+        xc=mx(11,-11,cl((t-15.4)/2.6)); per=1/(1+(xc/6.5)**2); on_=su(14.4,16.0,t); cx=lambda k:Vector((xc+k,-3.0,1.5)); VM.location=cx(.5); AZ.location=cx(-.5); mira(VM,(xc*.35,-.6,1.1)); mira(AZ,(xc*.35,-.6,1.1)); e=on_*(.25+per)*1500; VM.data.energy=vm*e*.11; AZ.data.energy=az*e*.17; xr=mx(X_(real(f))+2.3,X_(real(f))-2.3,cl((t-15.9)/1.3)); RV.location=(xr,1.7,1.7); RA.location=(2*X_(real(f))-xr,1.9,1.5); mira(RV,(X_(real(f)),-.75,1.0)); mira(RA,(X_(real(f)),-.75,1.0)); RV.data.energy=on_*(.35+per)*vm*1500; RA.data.energy=on_*(.35+per)*az*2100; KY.data.energy=0; PO.data.energy=0
+        pu=cl((vm+az*.9)*min(1,per*1.25)*on_); a0=az/(vm+az+1e-4); col=[mx(.96,mx(1,.10,a0),pu),mx(.96,mx(.06,.24,a0),pu),mx(.95,mx(.05,1,a0),pu)]; em.inputs[0].default_value=(*col,1); em.inputs[1].default_value=5.5; eg.inputs[0].default_value=(mx(1,.012,a0),mx(.014,.07,a0),mx(.010,1,a0),1); ml.inputs[1].default_value=.16*(vm+az)*per*on_; mp.inputs['Location'].default_value=(-xc*.42*.125,0,-1.2*.17)
     elif B:
-        p=pose(ur)[0]; VM.location=p+Vector((-.95,.35,.30)); AZ.location=p+Vector((.95,.40,.10)); VM.data.size=AZ.data.size=.55; VM.data.size_y=AZ.data.size_y=.9; mira(VM,p); mira(AZ,p); VM.data.energy=3+vm*34; AZ.data.energy=5+az*62; KY.location=p+Vector((-.35,-.75,.95)); KY.data.size=KY.data.size_y=.5; mira(KY,p); KY.data.energy=5.5; PO.location=p+Vector((.15,.9,1.1)); mira(PO,p); PO.data.energy=9; a0=az/(vm+az+1e-4); em.inputs[0].default_value=(mx(1,.35,a0),mx(.45,.5,a0),mx(.42,1,a0),1); em.inputs[1].default_value=.9; eg.inputs[0].default_value=(mx(1,.012,a0),mx(.014,.07,a0),mx(.010,1,a0),1); ml.inputs[1].default_value=.05*(vm+az); mp.inputs['Location'].default_value=(-1.6*.125,0,-.8*.17)
+        p=pose(ur)[0]; VM.location=p+Vector((-.95,.35,.30)); AZ.location=p+Vector((.95,.40,.10)); VM.data.size=AZ.data.size=.55; VM.data.size_y=AZ.data.size_y=.9; mira(VM,p); mira(AZ,p); VM.data.energy=3+vm*34; AZ.data.energy=5+az*62; KY.location=p+Vector((-.35,-.75,.95)); KY.data.size=KY.data.size_y=.5; mira(KY,p); KY.data.energy=9; PO.location=p+Vector((.15,.9,1.1)); mira(PO,p); PO.data.energy=14; FV.location=(p.x-.7,2.4,.55); FA.location=(p.x+.6,2.7,.5); FB.location=(p.x+.05,4.2,2.6); [mira(o,(p.x,-1.2,0)) for o in(FV,FA,FB)]; FV.data.energy=(.6+vm*5)*.05; FA.data.energy=(.9+az*8)*.05; FB.data.energy=.25; a0=az/(vm+az+1e-4); em.inputs[0].default_value=(mx(1,.35,a0),mx(.45,.5,a0),mx(.42,1,a0),1); em.inputs[1].default_value=.28; eg.inputs[0].default_value=(mx(1,.012,a0),mx(.014,.07,a0),mx(.010,1,a0),1); ml.inputs[1].default_value=.05*(vm+az); mp.inputs['Location'].default_value=(-1.6*.125,0,-.8*.17)
     else:
-        k=(t-CD)/(25.4-CD); q=mx(1,.30,su(.25,.75,k)); VM.location=pf+Vector((-1.15,.75,.42)); AZ.location=pf+Vector((1.15,.70,.36)); VM.data.size=AZ.data.size=.7; VM.data.size_y=AZ.data.size_y=.5; mira(VM,pf); mira(AZ,pf); VM.data.energy=(2+vm*34)*q; AZ.data.energy=(3+az*60)*q; KY.location=pf+nf*.55+Vector((-.25,0,1.0)); KY.data.size=KY.data.size_y=.6; mira(KY,pf); KY.data.energy=mx(2.2,7.5,su(.35,.8,k)); PO.location=pf+Vector((.2,1.1,1.3)); mira(PO,pf); PO.data.energy=9
+        k=(t-CD)/(25.4-CD); q=mx(1,.52,su(.25,.75,k)); VM.location=pf+Vector((-1.15,.75,.42)); AZ.location=pf+Vector((1.15,.70,.36)); VM.data.size=AZ.data.size=.7; VM.data.size_y=AZ.data.size_y=.5; mira(VM,pf); mira(AZ,pf); VM.data.energy=(2+vm*34)*q; AZ.data.energy=(3+az*60)*q; KY.location=pf+nf*.55+Vector((-.25,0,1.0)); KY.data.size=KY.data.size_y=.6; mira(KY,pf); KY.data.energy=mx(3,12,su(.35,.8,k)); PO.location=pf+Vector((.2,1.1,1.3)); mira(PO,pf); PO.data.energy=20; FV.location=(pf.x-.75,2.3,.62); FA.location=(pf.x+.62,2.6,.55); FB.location=(pf.x+.10,4.2,2.4); alto=su(.3,.75,k); FV.location=FV.location.lerp(Vector((pf.x-1.0,pf.y+1.75,1.55)),alto); FA.location=FA.location.lerp(Vector((pf.x+.95,pf.y+1.85,1.50)),alto); FB.location=FB.location.lerp(Vector((pf.x-.1,pf.y+2.1,2.3)),alto); [mira(o,(pf.x,pf.y,0)) for o in(FV,FA,FB)]; FV.data.size=FA.data.size=mx(.10,.55,alto); FV.data.size_y=FA.data.size_y=mx(.16,.30,alto); FB.data.size=mx(.05,.9,alto); FB.data.size_y=mx(.05,.10,alto); FV.data.energy=(.8+vm*7)*mx(1,.9,k); FA.data.energy=(1.1+az*11)*mx(1,.9,k); FB.data.energy=mx(3,2.2,alto)
     if B or C:
         h=ondas(max(.26,ur)); px=np.ones((NG*NG,4),np.float32); px[:,:3]=(h.ravel()*.5+.5)[:,None]; IMG.pixels.foreach_set(px.ravel()); IMG.update()
     S.frame_set(f); respingos(ur); coroa(ur)
