@@ -15,5 +15,5 @@ for n,d in sorted(D.items()):
             dif=np.abs(np.diff(a,axis=e)).mean(axis=(1-e,2)); b=np.abs(np.take(a,0,e)-np.take(a,-1,e)).mean()
             if b>np.sort(dif)[-10]*1.25+tol: ruim.append(f'emenda {n}_{s} eixo {e}: {b:.1f} contra {dif.mean():.1f}')
 for r,_,F in os.walk(RAIZ):
-    if os.path.basename(r)!='fonte': tot+=sum(os.path.getsize(os.path.join(r,x)) for x in F if x.endswith('.webp'))
+    if os.path.basename(r) not in ('fonte','fotos'): tot+=sum(os.path.getsize(os.path.join(r,x)) for x in F if x.endswith('.webp'))
 print(len(D),'conjuntos;',round(tot/1e6,1),'MB em WebP;','tudo certo' if not ruim else '\n'.join(ruim))

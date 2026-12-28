@@ -1,4 +1,64 @@
 {
+ "cofre/aluminio": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal059C"
+  ],
+  "metros": [
+   0.22,
+   0.22
+  ],
+  "script": "atlas.py"
+ },
+ "cofre/chapa": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal049C"
+  ],
+  "metros": [
+   0.4,
+   0.4
+  ],
+  "script": "atlas.py"
+ },
+ "cofre/escape": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "escala": "estimada",
+  "foto": [
+   "ambientcg:Metal056C"
+  ],
+  "metros": [
+   0.35,
+   0.35
+  ],
+  "script": "atlas.py"
+ },
+ "cofre/radiador": {
+  "arquivos": [
+   "cor",
+   "normal",
+   "orm"
+  ],
+  "metros": [
+   0.06,
+   0.06
+  ],
+  "script": "atlas.py"
+ },
  "lente/farol": {
   "arquivos": [
    "cor",

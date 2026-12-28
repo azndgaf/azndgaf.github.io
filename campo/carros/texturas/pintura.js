@@ -24,11 +24,17 @@ varying vec3 vPin; varying vec3 vNin; uniform mat3 uEixos; uniform mat4 uPeca;
 #ifdef PIN_BORDA
 attribute float borda; varying float vBorda;
 #endif
+#ifdef PIN_GOLPE
+attribute float dTinta; varying float vGolpe;
+#endif
 `;
 const PARS_F = AGUA + /* glsl */`
 varying vec3 vPin; varying vec3 vNin; uniform mat3 uEixos; uniform mat3 normalMatrix;
 #ifdef PIN_BORDA
 varying float vBorda;
+#endif
+#ifdef PIN_GOLPE
+varying float vGolpe;
 #endif
 uniform sampler2D tFlocos, tCasca, tMa, tMb, tMc, tFe;
 uniform vec3 uCor2, uCorSuj, uCorPo, uCorBarro, uCorFundo; uniform vec4 uRodas; uniform float uRaioRoda, uChao;
@@ -76,6 +82,10 @@ const CORPO = /* glsl */`
   float molha = 0., lav = 0., fil = 0.; vec4 ag = vec4(0.);
   #ifdef PIN_SUJEIRA
   if (uChuva > .001) { ag = agua(vPin, pinNo, pinPx, lav, fil); molha = uChuva; }
+  #endif
+  #ifdef PIN_GOLPE
+  if (vGolpe > .01) { vec3 mg = pinTri(tMc, vPin / .21 + .5, w); float f = mg.g*.6 + mg.r*.4, t = 1.02 - vGolpe*.95, nu = smoothstep(t, t+.04, f), orla = smoothstep(t-.10, t, f)*(1.-nu); // lasca: tinta, primer, aço
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42,.41,.39), orla*.8); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.40,.395,.385), nu); pinVerniz *= 1.-max(nu, orla*.9); metalnessFactor = mix(metalnessFactor*(1.-orla), .85, nu); roughnessFactor = mix(roughnessFactor, .42, max(nu, orla)); }
   #endif
   float cima = smoothstep(.15, .95, pinNo.y), alt = vPin.y - uChao, baixo = 1. - smoothstep(.12, .85, alt); float hh = 0.;
   #ifdef PIN_DESGASTE
@@ -176,15 +186,15 @@ export function criaPintura(o = {}, tex) {
   liga(m, u, o); const pub = {}; for (const k in u) if (/^u[A-Z]/.test(k)) pub[k[1].toLowerCase() + k.slice(2)] = u[k]; m.userData.pintura = pub; m.userData._pin = [u, o]; return m;
 }
 function liga(m, u, o) {
-  m.defines = { ...m.defines }; if (!o.leve) { m.defines.PIN_SUJEIRA = ''; m.defines.PIN_DESGASTE = ''; } if (o.borda) m.defines.PIN_BORDA = '';
+  m.defines = { ...m.defines }; if (!o.leve) { m.defines.PIN_SUJEIRA = ''; m.defines.PIN_DESGASTE = ''; } if (o.borda) m.defines.PIN_BORDA = ''; else delete m.defines.PIN_BORDA; if (o.golpes) m.defines.PIN_GOLPE = ''; else delete m.defines.PIN_GOLPE;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <begin_vertex>', '#include <begin_vertex>\nvPin = uEixos * (uPeca * vec4(position, 1.)).xyz; vNin = uEixos * normalize(mat3(uPeca) * normal);\n#ifdef PIN_BORDA\nvBorda = borda;\n#endif');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <begin_vertex>', '#include <begin_vertex>\nvPin = uEixos * (uPeca * vec4(position, 1.)).xyz; vNin = uEixos * normalize(mat3(uPeca) * normal);\n#ifdef PIN_BORDA\nvBorda = borda;\n#endif\n#ifdef PIN_GOLPE\nvGolpe = dTinta;\n#endif');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + PARS_F)
       .replace('#include <clearcoat_normal_fragment_maps>', '#include <clearcoat_normal_fragment_maps>\n' + CORPO)
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat = clamp(pinVerniz, 0., 1.); material.clearcoatRoughness = clamp(pinVernizRug, .0525, 1.); material.clearcoatF0 = vec3(pinF0);\n#endif');
   };
-  m.customProgramCacheKey = () => 'pintura2' + (o.leve ? 'L' : '') + (o.borda ? 'B' : '');
+  m.customProgramCacheKey = () => 'pintura2' + (o.leve ? 'L' : '') + (o.borda ? 'B' : '') + (o.golpes ? 'G' : '');
 }
 /**
  * vestePintura(raiz, material, nome='pintura'): troca em todas as peças da raiz o material com esse nome. Guarda, por peça, a posição de REPOUSO dentro do carro
@@ -194,7 +204,7 @@ function liga(m, u, o) {
 export function vestePintura(raiz, material, nome = 'pintura') {
   raiz.updateMatrixWorld(true); const inv = raiz.matrixWorld.clone().invert(), [u, o] = material.userData._pin, n = [];
   raiz.traverse((x) => { if (!x.isMesh || x.material.name !== nome) return; const ud = material.userData; material.userData = {}; const m = material.clone(); material.userData = ud; m.name = nome; m.userData.pintura = ud.pintura;
-    liga(m, { ...u, uPeca: { value: inv.clone().multiply(x.matrixWorld) } }, o); x.material = m; n.push(x); }); return n;
+    liga(m, { ...u, uPeca: { value: inv.clone().multiply(x.matrixWorld) } }, { ...o, borda: !!x.geometry.attributes.borda, golpes: !!x.geometry.attributes.dTinta }); x.material = m; n.push(x); }); return n;
 }
 /** Pintura pelo nome da lista CORES. */
 export const pinturaDaRua = (nome, tex, extra = {}) => criaPintura({ tipo: CORES[nome][0], cor: CORES[nome][1], cor2: CORES[nome][2], ...extra }, tex);

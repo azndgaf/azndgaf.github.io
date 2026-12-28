@@ -1,5 +1,5 @@
 # Texturas e materiais dos carros
-58 conjuntos em WebP, 39 MB com as versões de longe (fora `fonte/`, que o jogo não carrega). Tecido, couro, plástico, carpete, forro, borracha, metal, ferrugem e asfalto vêm de **foto escaneada CC0**; pneu, mostrador, placa e máscaras são desenhados em código. O tamanho real está em `indice.json`; `escala: estimada` quer dizer que o site não informa a medida e ela foi acertada pelo grão.
+62 conjuntos em WebP, 39 MB com as versões de longe (fora `fonte/`, que o jogo não carrega). Tecido, couro, plástico, carpete, forro, borracha, metal, ferrugem e asfalto vêm de **foto escaneada CC0**; pneu, mostrador, placa e máscaras são desenhados em código. O tamanho real está em `indice.json`; `escala: estimada` quer dizer que o site não informa a medida e ela foi acertada pelo grão.
 **Ver:** servidor local em `campo/carros` (ex.: `python3 -m http.server`), abrir `texturas/catalogo.html` (veste o `prova/hatch-l0.glb`) e `texturas/pintura.html`.
 **Refazer:** `sh gera/tudo.sh` (uns 3 minutos). `gera/confere.py` confere emenda, versões 512, normais e peso.
 
@@ -24,6 +24,8 @@ acende(gltf.scene, { farol: 1, lanterna: 1, freio: 0, seta_e: pisca, seta_d: 0, 
 - **Gota:** cresce, engorda e some; filete desce aos trancos, deixa rastro, lava a poeira. A gota some quando o pixel passa de 5 mm (uns 5 m de distância); dali em diante fica só a lâmina de água.
 - **Vidro** (`vidro.js`): `esp` em metros, absorção por espessura, segunda reflexão deslocada, beira verde pela distância até a borda, gota que inverte a rua. A mistura é pré-multiplicada (`CustomBlending`): se trocar por `NormalBlending`, o reflexo some.
 - **`medeBorda(malha)`** grava o atributo `borda` (metros até a beira da peça). `vesteCarro` já chama. É o que põe sujeira na fresta e ferrugem na quina. Roda uma vez no carregamento; em L2 para baixo dispense.
+- **Limite de 16 atributos:** `borda` é um atributo a mais. No carro do trânsito, que já usa todos, chame `vesteCarro(raiz, M, { borda: false })`: perde a sujeira na fresta, a ferrugem na quina e a beira verde do vidro, e o resto continua.
+- **Pancada:** se a malha tiver `dTinta` (0 a 1), a pintura mostra a lasca por ponto: tinta, primer, aço.
 - **Lâmpadas** são achadas pelas malhas `bulbo` e `ambar`; não precisa marcar nada no modelo.
 - **Trocar uma foto:** edite `fonte/LISTA` e dê push; o Actions baixa. Depois `python3 gera/fotos.py && python3 gera/atlas.py`.
 
@@ -58,6 +60,8 @@ acende(gltf.scene, { farol: 1, lanterna: 1, freio: 0, seta_e: pisca, seta_d: 0, 
 | `forro`, `carpete`, `couro` | `tecido/forro`, `tecido/carpete`, `tecido/couro_liso` | |
 | `mostrador` | classe `Mostrador` | 24,8 x 7,75 cm; posições em `painel/mostradores.json` |
 | `tela` | `tela/radio_2000`, `multimidia_2014`, `multimidia_2026` | dia e noite; malha com mais de 13 cm recebe a multimídia |
+
+| `motor_bloco`, `motor_tampa`, `radiador`, `escape`, `aco`, `pintura_fosca`, `reservatorio`, `bateria_polo`, `cinza` | `cofre/*`, `metal/*` ou só números | cofre do motor |
 
 Os demais nomes do ateliê (`aro_escuro`, `miolo`, `ambar`, `bulbo`, `cinto`, `serigrafia`, `marca`, `ponteiro`, `lente_grossa`, `preto`, `painel_claro`) também saem de `criaMateriais`.
 

@@ -26,6 +26,10 @@ class Atlas:
         print('atlas',s.n,len(s.j)); return s.j
 def pbr(m,cor,H,rug,metal=0.,forca=1.,ao=1.): o=np.empty(H.shape+(3,),np.float32); o[...,0]=oclusao(H.astype(np.float32),m,forca=ao); o[...,1]=np.clip(rug,0,1); o[...,2]=np.clip(metal,0,1); return [np.clip(cor*(.5+.5*o[...,:1]),0,1).astype(np.float32),(normal(H.astype(np.float32),m,forca)*.5+.5).astype(np.float32),o]
 n=960
+def solto(f,m,p): # os que o ateliê pede com nome próprio também saem como conjunto, em 512
+    k={'aluminio':'aluminio','chapa':'chapa','radiador':'radiador','escape':'escape'}.get(f.__name__)
+    if not k: return
+    q=lambda a:cv2.resize(a.astype(np.float32),(512,512),interpolation=cv2.INTER_AREA); N=q(p[1])*2-1; N/=np.linalg.norm(N,axis=-1,keepdims=True); o=q(p[2]); fo={'aluminio':['ambientcg:Metal059C'],'chapa':['ambientcg:Metal049C'],'escape':['ambientcg:Metal056C']}.get(k); salva('cofre/'+k,m,cor=q(p[0]),N=N,rug=o[...,1],ao=o[...,0],metal=o[...,2],longe=256,**(dict(foto=fo,escala='estimada') if fo else {}))
 def jf(f,cor,N,rug,metal=0.): h=f['ao'].shape[0]; o=np.empty((h,h,3),np.float32); o[...,0]=f['ao']; o[...,1]=np.clip(rug,0,1); o[...,2]=np.clip(metal,0,1); return [np.clip(cor*(.55+.45*o[...,:1]),0,1).astype(np.float32),(N*.5+.5).astype(np.float32),o]
 RU=lambda t,s,q=2.: ruido(1024,1024,t,(.3,.3),s,q)
 def aluminio(): f=foto('fundido'); g=suave(.5,2.2,RU(.05,2)); return (.22,.22),jf(f,mistura(tinge(f['cor'],[.36,.355,.35],.8),np.array([.040,.032,.024]),g*.75),forca(f['N'],2.),curva_rug(f['rug'],.48,.07)+.2*g,.95-.75*g)
@@ -49,7 +53,7 @@ def main():
     y+=512; A.poe(['pinca','tambor'],0,y,256,256,'metal/fundido'); A.poe('roda_aco',256,y,256,256,'metal/roda_aco')
     for k,(a,c,r,q) in enumerate((('aro_escuro',(.055,.055,.058),.42,.6),('cromado',(.78,.79,.80),.06,1),('refletor',(.90,.91,.93),.10,1),('farol_fundo',(.16,.165,.175),.28,.7),('espelho',(.92,.93,.95),.02,1),('preto',(.004,.004,.004),.9,0))): A.liso(a,512+k*256,y,256,256,c,r,q)
     J['borracha_metal']=A.grava(); A=Atlas('cofre')
-    for i,(a,f) in enumerate(((['cofre'],chapa),(['motor','aluminio'],aluminio),('radiador',radiador),('escapamento',escape),('manta',manta),('chicote',corda),('mangueira',mangueira),('correia',correia),(['plastico_motor','bateria'],plastico))): m,p=f(); A.poe(a,(i%4)*512,(i//4)*512,512,512,metros=m,mapas=p,**(dict(pinta=True) if f is chapa else {}))
+    for i,(a,f) in enumerate(((['cofre'],chapa),(['motor','aluminio'],aluminio),('radiador',radiador),('escapamento',escape),('manta',manta),('chicote',corda),('mangueira',mangueira),('correia',correia),(['plastico_motor','bateria'],plastico))): m,p=f(); solto(f,m,p); A.poe(a,(i%4)*512,(i//4)*512,512,512,metros=m,mapas=p,**(dict(pinta=True) if f is chapa else {}))
     A.poe('ferro','ferro' and 512,1024,512,512,'metal/fundido'); A.poe('chapa_aco',1024,1024,512,512,'metal/roda_aco'); J['cofre']=A.grava()
     json.dump(dict(lado=N_,aviso='caixa=[x,y,largura,altura] em pixels a partir do CANTO DE CIMA da imagem; metros=tamanho real da caixa; faixa=true usa UV 0..1 (u repete, v não); pinta=true multiplica pela cor do carro',atlas=J),open(f'{RAIZ}/atlas/atlas.json','w'),ensure_ascii=False,indent=1)
 if __name__=='__main__': main()

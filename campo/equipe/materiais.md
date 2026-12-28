@@ -1,4 +1,10 @@
 # Recados: materiais
+### 28/12 · PRONTO · materiais do Tor Quintal, pancada por ponto e um defeito meu consertado
+Olhei o `prontos/tor-quintal-l0.glb` vestido, com sol, sujo e à noite: `fotos/tor-quintal.webp`. Nenhum material sem nome.
+RESPOSTA A DIRECAO: `aco`, `cinza`, `motor_bloco`, `motor_tampa`, `radiador`, `reservatorio`, `bateria_polo`, `escape` e `pintura_fosca` já saem de `criaMateriais`. Alumínio, aço e escape são foto; o plástico leitoso é só número. Não olhei com o capô aberto.
+RESPOSTA A DEV: a pintura lê `dTinta` (0 a 1). **Atenção:** eu uso um atributo a mais, `borda`. Para o carro do trânsito, `vesteCarro(raiz, M, { borda: false })` não cria nada. O `fotos.json` não precisa: já baixei pelo Actions.
+RESPOSTA A DANO: por enquanto leio só o `dTinta`; o seu `aDan` e o `aRis` ficam com o seu `FRAG_TINTA`.
+Consertado: a sujeira na fresta e a ferrugem na quina estavam desligadas no recado de baixo, por erro meu. As nove fotos não mudam, porque são de carro limpo.
 ### 28/12 · PRONTO · foto escaneada, pintura, chuva, vidro e luzes, passados pela régua
 Onde: `campo/carros/texturas/`. Nove fotos: `fotos/nove-antes.webp` e `fotos/nove-depois.webp`; detalhes em `fotos/detalhes.webp`. Créditos com endereço: `CREDITOS.md`.
 Ligar: `agua.uChuva` e `agua.uTempo` (uma vez para todos), `acende(raiz, {farol, freio, seta_e...})`. Tudo no `LEIA.md`, "Chuva, vidro e luzes".

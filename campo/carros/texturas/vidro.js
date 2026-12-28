@@ -19,7 +19,7 @@ export function criaVidro(o = {}) {
 }
 function ligaVidro(m, u) {
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vVi, vViN; uniform mat4 uPeca; attribute float borda; varying float vViB;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvVi=(uPeca*vec4(position,1.)).xyz; vViN=normalize(mat3(uPeca)*normal); vViB=borda;');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vVi, vViN; uniform mat4 uPeca; \n#ifdef VI_BORDA\nattribute float borda;\n#endif\nvarying float vViB;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvVi=(uPeca*vec4(position,1.)).xyz; vViN=normalize(mat3(uPeca)*normal); vViB=1.;\n#ifdef VI_BORDA\nvViB=borda;\n#endif');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + AGUA + /* glsl */`
       varying vec3 vVi, vViN; varying float vViB; uniform mat3 normalMatrix; uniform float uEsp, uFume, uBordaV, uDuplo, uTintaQ, uPrisma, uPrismaM, uAm, uAmM, uSujo; uniform vec3 uAbs, uTinta, uLuz; uniform vec4 uLamp[6]; uniform sampler2D tPrisma, tAm, tMa;
       vec3 viPeso(vec3 n){ n=pow(abs(n),vec3(6.)); return n/(n.x+n.y+n.z); }
@@ -72,6 +72,7 @@ function ligaVidro(m, u) {
         #endif
         // beira cortada: a luz corre por dentro do vidro e sai verde
         float bd=uBordaV*(1.-smoothstep(uEsp*.12,uEsp*.45,vViB)); float bs=uBordaV*(1.-smoothstep(uEsp*.4,uEsp*1.6,vViB))*.18; 
+        { float gr=length(vec2(dFdx(vViB),dFdy(vViB)))/max(px,1e-6); float k=smoothstep(.12,.40,gr); bd*=k; bs*=k; } // triângulo inteiro na beira não vira vidro verde
         if(bd+bs>0.){ vec3 vd=vec3(.045,.135,.105); corpo+=vd*(difusa*.9+viAmb(-V,.6)*.5)*max(bd,bs*.5); al=mix(al,.93,bd); spec*=1.-.4*bd; }
         // gota: lente que mostra a rua de cabeça para baixo
         if(ag.w>.01){ vec3 rf=refract(-V,Nf,1./1.33); rf=normalize(rf+(-Nf)*.55*(1.-c1)); vec3 g=viAmb(vec3(rf.x,-rf.y,rf.z),.10)*.64; corpo=mix(corpo,g*(.55+.45*c1),ag.w*.78); al=mix(al,.86,ag.w*.85); }
@@ -82,7 +83,7 @@ function ligaVidro(m, u) {
   }; m.customProgramCacheKey = () => 'vidro2' + Object.keys(m.defines).join('');
 }
 /** Uma cópia por peça, com a posição de repouso dela no carro; os controles seguem juntos. */
-export function vidroDaPeca(m, matriz, extra = {}) { const ud = m.userData; m.userData = {}; const c = m.clone(); m.userData = ud; c.name = m.name; c.defines = { ...m.defines }; const u = { ...ud._vidro, uPeca: { value: matriz }, ...extra }; c.userData = { _vidro: u }; ligaVidro(c, u); return c; }
+export function vidroDaPeca(m, matriz, extra = {}, temBorda = false) { const ud = m.userData; m.userData = {}; const c = m.clone(); m.userData = ud; c.name = m.name; c.defines = { ...m.defines }; if (temBorda) c.defines.VI_BORDA = ''; const u = { ...ud._vidro, uPeca: { value: matriz }, ...extra }; c.userData = { _vidro: u }; ligaVidro(c, u); return c; }
 /** Refletor de farol aceso: facetas que brilham mais no fundo da concha, com queda até a boca. fase = 0 apagado, 1 aceso. Usa o UV do revolve (v = da boca ao fundo). */
 export function criaRefletor(o = {}) {
   const m = new THREE.MeshPhysicalMaterial({ color: L(.90, .91, .93), metalness: 1, roughness: .10, side: THREE.DoubleSide }), u = { uPeca: { value: new THREE.Matrix4() }, uFoco: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, -9, 0, 0)) }, uCorL: { value: o.cor || L(1, .86, .66) } }; m.userData._ref = u; ligaRef(m, u); return m;
