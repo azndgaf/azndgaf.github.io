@@ -68,7 +68,6 @@ void icasa(vec3 N, float dist){ int tp = int(vIM.x + .5), l = int(vIM.y + .5); f
   iEmi *= inEmi; iAlb = clamp(iAlb, .004, .88); iRug = clamp(iRug, .045, 1.); }`;
 const NORMAL = /* glsl */`{ vec3 q0 = dFdx(vIP), q1 = dFdy(vIP); vec2 s0 = dFdx(vIU), s1 = dFdy(vIU); vec3 a = cross(q1, iN), b = cross(iN, q0), tt = a*s0.x + b*s1.x, bb = a*s0.y + b*s1.y; float dm = max(dot(tt,tt), dot(bb,bb)); iNp = dm < 1e-20 ? iN : normalize(iN + (tt*iTN.x + bb*iTN.y)*(1./sqrt(dm))); } normal = normalize(mat3(viewMatrix)*inDe*iNp);`;
 const LUZ = /* glsl */`
-#if defined( RE_IndirectDiffuse )
 { vec3 pI = vIP + iN*.078, V = normalize(inverse(mat3(viewMatrix)*inDe)*geometryViewDir), sa,sx,sy,sz; float ao = inPronto > .5 ? ioclui(vIP, iN) : 1.; ish(pI, sa,sx,sy,sz); vec3 E = max(sa*.15, sa + (sx*iNp.x + sy*iNp.y + sz*iNp.z)*.6667)*PI; if(iTrans > 0.){ vec3 a2,x2,y2,z2; ish(vIP - iN*.12, a2,x2,y2,z2); E += max(a2*.1, a2 - (x2*iNp.x + y2*iNp.y + z2*iNp.z)*.6667)*PI*iTrans; }
   IncidentLight li; li.visible = true; float ru = ih(gl_FragCoord.xy*.0173); uint quem = texelFetch(inMasc, ivec2(clamp((vIP.xz + iN.xz*.06 - inOrig.xz)/.15, vec2(0.), vec2(textureSize(inMasc, 0)) - 1.)), 0).r;
   if(quem != 0u && inPronto > .5){ mat3 paraV = mat3(viewMatrix)*inDe; float tras[8]; if(iTrans > 0.){ ives(vIP - iN*.06); for(int k=0;k<8;k++) tras[k] = iv8[k]; } ives(vIP + iN*.06); for(int i=0;i<${MAXL};i++){ if(i >= inNl) break; if((quem >> uint(i) & 1u) == 0u || inNivel[i] < .01) continue; vec3 d = inLp[i].xyz - vIP; float r2 = dot(d,d), w2 = inLp[i].w*inLp[i].w; if(r2 > w2) continue; d *= inversesqrt(r2); float co = dot(iN, d), at = 1. - r2*r2/(w2*w2); vec3 e = inLc[i]*(inNivel[i]*at*at/(r2 + .02)); if(co < 0.){ if(iTrans > 0.) E += e*(-co*iTrans*.8*tras[inCanal[i]]); continue; } float s = iv8[inCanal[i]]; if(s < .004) continue; li.direction = normalize(paraV*d); li.color = e*s; RE_Direct(li, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); } }
@@ -77,8 +76,7 @@ const LUZ = /* glsl */`
     if(int(vIM.x + .5) == 20 && inEsp > .5 && abs(float(int(vIM.y + .5)) - inEsp) < .5) tr = texture2D(inReflexo, vec2(1. - gl_FragCoord.x/inTela.x, gl_FragCoord.y/inTela.y)).rgb;
 #endif
     Lr = mix(Lr, tr, nit); }
-  E *= ao; RE_IndirectDiffuse(E, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); float so = clamp(pow(clamp(dot(iNp, V), 0., 1.) + ao, exp2(-16.*iRug - 1.)) - 1. + ao, 0., 1.); RE_IndirectSpecular(Lr*(iMet > .5 ? mix(1., so, .5) : so), E, vec3(0.), geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }
-#endif`;
+  E *= ao; RE_IndirectDiffuse(E, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); float so = clamp(pow(clamp(dot(iNp, V), 0., 1.) + ao, exp2(-16.*iRug - 1.)) - 1. + ao, 0., 1.); RE_IndirectSpecular(Lr*(iMet > .5 ? mix(1., so, .5) : so), E, vec3(0.), geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }`;
 export function criaMateriais(THREE, tex){ const vazio3 = (n) => { const t = new THREE.Data3DTexture(n === 1 ? new Uint8Array([255]) : new Uint16Array(4), 1, 1, 1); t.format = n === 1 ? THREE.RedFormat : THREE.RGBAFormat; t.type = n === 1 ? THREE.UnsignedByteType : THREE.HalfFloatType; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
   // o sol só é calculado onde ele chega; no resto da casa a pergunta (umas vinte leituras do mapa de sombra) nem é feita
   const PEDA = THREE.ShaderChunk.lights_fragment_begin, CORTE = PEDA.indexOf('#if ( NUM_DIR_LIGHTS > 0 )'), SOLSO = PEDA.slice(0, CORTE) + PEDA.slice(CORTE).replace('RE_Direct( directLight', 'if( directLight.visible ) RE_Direct( directLight').replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); if( ! solAqui || dot( geometryNormal, directLight.direction ) <= 0. ) { directLight.visible = false; directLight.color = vec3( 0. ); }').replace('#if ( NUM_DIR_LIGHTS > 0 )', 'bool solAqui = texture( inSol, ( vIP + iN * .05 - inOrig ) / inTam ).r > .003;\n#if ( NUM_DIR_LIGHTS > 0 )');
@@ -92,6 +90,14 @@ mat4 iMM = inPara*modelMatrix; vIP = (iMM*vec4(position, 1.)).xyz; vIN = mat3(iM
   // gente dentro de casa: qualquer MeshStandardMaterial (com osso ou não) passa a receber a lâmpada, a sombra e a luz rebatida do cômodo
   const gente = (m, asp = .62) => { const antes = m.onBeforeCompile; m.customProgramCacheKey = () => 'interior-gente-' + (m.name || '') + asp; m.onBeforeCompile = (s, r) => { antes?.call(m, s, r); Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
 uniform mat4 inPara; varying vec3 vIP, vIN; varying vec2 vIU; flat varying vec4 vIK, vIM, vIQ;`).replace('#include <project_vertex>', `#include <project_vertex>
-mat4 iMM = inPara*modelMatrix; vIP = (iMM*vec4(transformed, 1.)).xyz; vIN = mat3(iMM)*objectNormal; vIU = vec2(0.); vIK = vIM = vIQ = vec4(0.);`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + cabeca(tex.D).replace('void(fz);', '')).replace('#include <map_fragment>', `#include <map_fragment>
-vec3 iN = normalize(vIN)*(gl_FrontFacing ? 1. : -1.), iNp = iN; iTrans = 0.; iMet = 0.; iBrilho = .5; iRug = ${F(asp)};`).replace('#include <lights_fragment_maps>', '').replace('#include <lights_fragment_end>', LUZ); }; m.needsUpdate = true; return m; };
+mat4 iMM = inPara*modelMatrix; vIP = (iMM*vec4(transformed, 1.)).xyz; vIN = mat3(iMM)*objectNormal; vIU = vec2(0.); vIK = vIM = vIQ = vec4(0.);`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + cabeca(tex.D).replace('void(fz);', '')).replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+vec3 iN = normalize(vIN)*(gl_FrontFacing ? 1. : -1.), iNp = iN; iTrans = 0.; iMet = 0.; iBrilho = .5; iRug = ${F(asp)};`).replace('#include <lights_fragment_end>', `bool aqui = identro(vIP);
+#if defined( RE_IndirectDiffuse )
+if(aqui){ irradiance = vec3(0.); iblIrradiance = vec3(0.); }
+#endif
+#if defined( RE_IndirectSpecular )
+if(aqui) radiance = vec3(0.);
+#endif
+#include <lights_fragment_end>
+if(aqui)` + LUZ); }; m.needsUpdate = true; return m; };
   return { u, gente, opaco: faz({}, 'opaco'), marca: faz({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }, 'marca'), vidro: faz({ transparent: true, depthWrite: false }, 'vidro') }; }

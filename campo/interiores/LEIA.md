@@ -23,6 +23,13 @@ O sol direto é a `DirectionalLight` do jogo, com a sombra dele. `casa.sombraMud
 Panificadora Flor da Augusta dentro da quadra da Obra (vão `o1:2`, emprestado). E pega da prateleira, abre o balcão e paga; Q devolve; N noite. `criaInterior({ tipo: 'padaria', op: { precos, loja } })` devolve `casa.produtos` (o que dá para pegar ou pedir) e `casa.casa.loja` (`porta`, `caixa`, `atendente`, `cameras`, em metros da casa). `casa.tira(produto, n)` esconde as `n` primeiras unidades.
 Prova da compra inteira: `node ferramentas/compra.mjs PASTA_DE_APOIO [pasta das fotos]`.
 
+## Trapo: `trapo.html`
+Loja de roupa no `o1:3`: pega na arara, prova no espelho (1 a 9), paga no caixa do Sistemas e sai vestido. V mostra de fora.
+- `js/trapo.js`: a loja. `CATALOGO` liga preço (`id` do `precos.json`), marca, malha e estampa.
+- `js/provador.js`: `criaCorpo({ THREE, GLTFLoader, base, luz })`, depois `veste({ peca, slot, cor, arte })` e `tira(slot)`. Serve em qualquer lugar: só `luz` é do cômodo.
+- `provador/caio/`: corpo e seis peças do guarda-roupa da Gente, já cortadas para ele, uns 200 KB por peça. Outra pessoa: `node ferramentas/provador.mjs APOIO nome` (um minuto). A malha da arara: `python3 ferramentas/pecas.py nome`.
+- Prova: `node ferramentas/compra-roupa.mjs APOIO [pasta das fotos]`.
+
 ## Como funciona
 | Arquivo | Papel |
 |---|---|

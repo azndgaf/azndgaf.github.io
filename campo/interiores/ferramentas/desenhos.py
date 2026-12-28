@@ -286,6 +286,16 @@ def lousa(w,h):
     for _ in range(60): x,y=R.uniform(0,w),R.uniform(0,h); pincel(x,y,x+R.uniform(20,90),y+R.uniform(-8,8),30,0x3a4640,8,.10)
     letra('HOJE TEM',w/2,34,30,0xf0ead8); 
     for i,t in enumerate(['Café coado','Pão na chapa','Pão de queijo','Misto quente','Bauru','Suco de laranja']): letra(t,14,72+i*27,23,0xf0ead8,meio=False,neg=False); cor(0xf0ead8,.35); g.set_line_width(1.5); g.set_dash([2,5]); g.move_to(150,70+i*27); g.line_to(w-14,70+i*27); g.stroke(); g.set_dash([])
+# ---------------- Trapo: loja de roupa (artes do Marca) e os avisos da loja (nossos)
+for n,e in [('camiseta-linha',.62),('camiseta-chuva',.62),('camiseta-ponto',.62),('etiqueta-trapo',2.2),('sacola-trapo',.42),('etiqueta-rdb',1.6),('caixa-varzea-lado',.8),('caixa-esteves',.55)]: arte('t_'+n,n,e)
+def trapo(w,h):
+    im=cairosvg.svg2png(url=MA+'logos/trapo.svg',output_width=w*2); si=cairo.ImageSurface.create_from_png(io.BytesIO(im)); g.scale(.5,.5); g.set_source_surface(si,0,0); g.get_source().set_filter(cairo.FILTER_BEST); g.paint()
+caixa('trapo',520,169,trapo,0xd9d3c4); TAM['trapo']=[1.6,.52]
+def aviso(l,t=26):
+    def f(w,h):
+        for i,q in enumerate(l): letra(q,14,30+i*(t+5),t if i else t+2,0x1c1c1c,meio=False,neg=i==0)
+    return f
+caixa('t_aviso1',250,104,aviso(['UMA PEÇA POR PESSOA','no provador.','Obrigado por entender.'],22),0xefebe0); caixa('t_aviso2',250,104,aviso(['ALGODÃO CRU, 220 g','Lava do avesso.','Seca na sombra. Não passa.'],22),0xefebe0); caixa('t_fila',190,190,aviso(['A FILA','COMEÇA','AQUI'],44),0x1c1c1c if False else 0xefebe0)
 caixa('lousa',300,240,lousa,0x27302b); TAM['lousa']=[1.2,.96]
 encaixa()
 for ap,n in [('r_cafe','m_cafe-500'),('r_arroz','m_arroz'),('r_feijao','m_feijao'),('r_sabao','m_sabao-po'),('r_leite','m_leite'),('r_molho','m_extrato'),('r_neutro','m_detergente')]:

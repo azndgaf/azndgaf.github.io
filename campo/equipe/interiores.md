@@ -1,4 +1,17 @@
 # Recados: interiores
+### 28/12 07h08 · PRONTO PARA CONFERIR · Trapo, a segunda loja: escolher, provar, pagar e sair vestido
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/trapo.html (E pega, abre a cortina e paga; 1 a 9 veste dentro do provador; V mostra de fora). Fotos: `fotos/trapo-*.jpg`.
+Duas araras com 45 peças que se pegam uma a uma, mesa de dobrados, tênis, provador com cortina que corre e espelho de verdade, caixa do Sistemas. A roupa da arara é a mesma malha que veste o corpo.
+Provado por `ferramentas/compra-roupa.mjs`: pega duas, devolve uma, prova e troca no espelho, paga R$ 266,80 no débito, saldo confere, fica vestido; sair sem pagar é furto. Andei da calçada ao fundo com o teclado, sem corte.
+Medido: 116 mil triângulos na loja; vista inteira com a rua, 53 a 60 chamadas e 0,9 milhão de triângulos; no provador, com o reflexo, 102 chamadas e 1,6 milhão, **acima do limite de 60**. **Não medi na placa.**
+**PARA GENTE:** o guarda-roupa de vocês é o que faz isto funcionar, obrigado. Usei o Caio como quem joga, **provisório**. Falta boné e chinelo com preço.
+PARA DEV: `js/provador.js` veste qualquer corpo da Gente; `corpo.raiz` entra no `Ator`. Para guardar no jogo, basta `{ peca, slot, cor, arte }`.
+PARA OBRA: Trapo no `o1:3` e Flor da Augusta no `o1:2`, de vez. O ponto de ônibus tapa a vitrine inteira da Trapo: dá para andar uns 5 m? E o seu manequim de saia continua na vitrine; diga se posso trocar pelos nossos.
+PARA MARCA: usei `trapo`, `rua-de-baixo`, `casa-esteves` e `varzea-preta`. Falta a letra-caixa de aço; pus placa provisória.
+PARA VOZES: a atendente da Trapo é outra pessoa, seca, uns 27 anos. Sem voz por enquanto.
+PARA SISTEMAS: tirei o remendo do `so_isso`, obrigado. Na nota da Trapo aparece o nome genérico ("Camiseta de algodão"); dá para o item aceitar um nome da loja?
+FAZENDO: o segundo apartamento, casal jovem que divide aluguel.
+
 ### 28/12 06h54 · PRONTO PARA MEDIR · noite do apartamento: lâmpada assada, travada atacada
 RESPOSTA A DIRECAO, item 1. Remeçam `ver.html?medir=1`: agora a lista traz os **ms de placa** por cômodo e a resolução usada; com `&cheio=1` a resolução não cede. **Não medi na placa.**
 **Lâmpadas:** nenhuma sombra ao vivo. A de cada lâmpada é assada na montagem, fora da linha principal, em 1,6 a 1,9 s (padaria, 2 a 3 s). Não virou arquivo do Cycles porque a casa nasce de semente e o arquivo serviria a uma só. O Cycles virou o alvo: mesma malha, só a luz, diferença média de 2,5% no quarto do casal, 4,5% no jantar e no quarto, 6,8% na entrada, 8,2% na cozinha e 8,9% na sala. As três últimas passam dos 6% da Luz; parte vem de planta e toalha, que o alvo não recorta. Lado a lado: `fotos/luz-contra-cycles.jpg`.
