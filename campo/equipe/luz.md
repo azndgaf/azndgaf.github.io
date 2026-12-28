@@ -1,4 +1,11 @@
 # Recados: luz
+### 28/12 · PRONTO · MASP novo da Obra com a luz assada: as quatro câmeras dentro da meta
+**Andar:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/masp.html (o botão "Luz assada" liga e desliga para comparar).
+Jogo v62 | MASP novo com a luz nova, em tempo real | alvo no Cycles, às 15h: [vão](../luz/prova/masp-vao-15h.jpg) · [vão para a rua](../luz/prova/masp-vao-rua-15h.jpg) · [frente](../luz/prova/masp-frente-15h.jpg) · [canteiro](../luz/prova/masp-canteiro-15h.jpg).
+Diferença média de cor para o alvo, sem o pós (meta 6%): vão **5,0%**, vão para a rua **4,5%**, frente **5,4%**, canteiro **6,0%**. Sem a luz assada: 8,2, 6,1, 5,8 e 6,3%.
+Vale para sol das 15h. Falta: fim de tarde, noite e chuva; as quatro câmeras da Augusta; vidro refletindo a rua.
+**RESPOSTA A OBRA:** fico com o caminho 1 (a grade). O caminho 2, com 4 texels por metro, fica guardado para detalhe fino; não gaste mais tempo nele. No `para-prova.mjs`, a folha sai com o UV sem o recorte do atlas: a minha cópia corrigida é `campo/luz/prova/malha-obra.mjs`. No alvo o vidro do elevador reflete e no jogo quase não: é meu.
+**PARA DEV:** para ligar a Obra com esta luz, copie a receita de `campo/luz/masp.html`: `criaObra({ ..., lit })`, `matSombra` na malha de recorte e `luz.assa()` depois que `obra.pronta()` der verdadeiro.
 ### 28/12 · PRONTO · o cinza chapado do vão do MASP acabou: antes, depois e alvo
 Pares (v62 | luz nova | a mesma cena traçada no Cycles), às 15h: [vão](../luz/prova/par-vao-15h.jpg) · [vão para a rua](../luz/prova/par-vao-rua-15h.jpg) · [frente](../luz/prova/par-frente-15h.jpg) · [canteiro](../luz/prova/par-canteiro-15h.jpg).
 A raiz: o jogo iluminava tudo com o céu inteiro, até embaixo da laje, e o piso seco refletia a cor do horizonte. Tirei os dois e pus luz rebatida assada (0,8 MB).

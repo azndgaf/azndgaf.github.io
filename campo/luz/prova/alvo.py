@@ -20,7 +20,7 @@ def malha(q,V,U=None):
     me.update();o=bpy.data.objects.new(q['nome'],me);me.materials.append(mat(q));S.collection.objects.link(o)
 for i,q in enumerate(json.load(open(f'{O}/malhas.json'))):
     V=np.fromfile(f'{O}/m{i}.bin',np.float32).reshape(-1,3);malha(q,V,np.fromfile(f'{O}/u{i}.bin',np.float32).reshape(-1,2) if q['uv'] else None)
-a=1500;malha({'nome':'asfalto','cor':[.1,.1,.1],'uv':False},np.array([[-a,-.002,-a],[-a,-.002,a],[a,-.002,a],[-a,-.002,-a],[a,-.002,a],[a,-.002,-a]],np.float32))
+a=1500;h=-.35 if any(q['nome']=='obra' for q in json.load(open(f'{O}/malhas.json'))) else -.002;malha({'nome':'asfalto','cor':[.1,.1,.1],'uv':False},np.array([[-a,h,-a],[-a,h,a],[a,h,a],[-a,h,-a],[a,h,a],[a,h,-a]],np.float32))
 # céu: o panorama do próprio jogo, sem o disco do sol; o sol entra como luz de meio grau
 p=np.fromfile(f'{O}/{cam}-pano.f32',np.float32).reshape(128,256,4).copy();p[...,:3]=np.minimum(p[...,:3],6);p[...,3]=1;p=np.roll(p,128,1);w=bpy.data.worlds.new('ceu');S.world=w;w.use_nodes=True;N=w.node_tree.nodes;X=N.new('ShaderNodeTexEnvironment');X.image=img('ceu',p);w.node_tree.links.new(X.outputs[0],N['Background'].inputs[0])
 sd=e['sol'];b=(sd[0],-sd[2],sd[1])
