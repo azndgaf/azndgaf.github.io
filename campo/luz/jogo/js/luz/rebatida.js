@@ -3,8 +3,8 @@
 //    contra o mapa de alturas da cidade (não usa a parte de traçado de raio da placa: o navegador não dá acesso a ela).
 // 2) Tela (médias para cima): oclusão, rebatida curta, sombra de contato e reflexo calculados só com o que está na imagem do próprio quadro. Nada vem do quadro anterior, então não existe fantasma;
 //    em troca, o que está fora da tela não rebate nem reflete.
-import { THREE, passe } from './base.js?v=2612281742';
-import { GLSL_SOMBRA } from './sombra.js?v=2612281742';
+import { THREE, passe } from './base.js?v=2612281930';
+import { GLSL_SOMBRA } from './sombra.js?v=2612281930';
 
 const vazio3 = () => { const t = new THREE.Data3DTexture(new Uint16Array(4), 1, 1, 1); t.type = THREE.HalfFloatType; t.format = THREE.RGBAFormat; t.needsUpdate = true; return t; };
 const PX = 6, NY = 8, RAIOS = 48, yDe = (k) => 3 * (2 ** (k * .65) - 1) + .4;
@@ -16,7 +16,9 @@ vec4 sonda(vec3 P, float bloco){ vec2 q = clamp((P.xz - uSo.xy)/(uSo.zw*${PX}.),
 // luz que chega de todos os lados: céu visto daqui + sol rebatido na rua + luz da rua rebatida
 vec3 ambienteLeve(vec3 P, vec3 N);
 // onde há luz assada (prova/assa.py), ela manda: céu e rebatidas com a cor de cada superfície, traçados fora do jogo. Na borda da área passa suave para as sondas
-vec3 ambiente(vec3 P, vec3 N){
+vec3 ambienteRua(vec3 P, vec3 N);
+vec3 ambiente(vec3 P, vec3 N){ vec3 a = ambienteRua(P, N); return uCabP.w > .5 && naCabine(P) > .5 ? a*(.10 + .22*max(N.y, 0.)) : a; }
+vec3 ambienteRua(vec3 P, vec3 N){
   if(uAs0.w < .004 || uSoOn > 1.5) return ambienteLeve(P, N);
   vec3 q = (P + N*vec3(.95, .12, .95) - uAs0.xyz)/uAs1.xyz; vec3 b = min(q, 1. - q)*uAs1.xyz; float w = uAs0.w*smoothstep(0., 3.5, min(b.x, b.z))*smoothstep(-.8, .2, b.y); if(w <= .001) return ambienteLeve(P, N);
   float k = clamp(q.y*uAs1.w - .5, 0., uAs1.w - 1.) + .5; vec4 n = vec4(1., N); vec3 e = vec3(dot(textureLod(tAssa, vec3(q.xz, k/uAs1.w/3.), 0.), n), dot(textureLod(tAssa, vec3(q.xz, (k + uAs1.w)/uAs1.w/3.), 0.), n), dot(textureLod(tAssa, vec3(q.xz, (k + 2.*uAs1.w)/uAs1.w/3.), 0.), n));

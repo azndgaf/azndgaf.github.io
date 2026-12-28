@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Abertura ao vivo</title><body style="background:#0b0b0c;color:#ddd;font:20px/1.4 sans-serif">
+<script>
+// Abre o jogo que está no ar com os módulos de luz desta pasta por cima, e toca a abertura ao vivo com a música. Nada aqui muda o jogo.
+(async () => {
+  const AQUI = new URL('./', location.href).href, SITE = 'https://azndgaf.github.io/paulista/', q = new URLSearchParams(location.search);
+  for (const [k, v] of Object.entries({ entrar: '1', hud: '0', mouse: 'livre', augusta: 'nova', anima: 'nova', masp: 'novo' })) if (!q.has(k)) q.set(k, v);
+  history.replaceState(null, '', location.pathname + '?' + q);
+  let h = await (await fetch(SITE + 'index.html', { cache: 'no-cache' })).text(); const v = (h.match(/js\/main\.js\?v=(\d+)/) || [])[1];
+  const imp = {}; for (const m of ['base', 'mapa', 'sombra', 'noite', 'rebatida', 'astro', 'ceu', 'cor', 'pedir', 'assado', 'fila', 'obra', 'lataria', 'fumaca', 'foco', 'neblina', 'luz']) imp[`${SITE}js/luz/${m}.js?v=${v}`] = `${AQUI}${m}.js`;
+  h = h.replace(/<script type="importmap">\s*([\s\S]*?)<\/script>/, (_, j) => { const o = JSON.parse(j); Object.assign(o.imports, imp); return `<script type="importmap">${JSON.stringify(o)}<\/script>`; });
+  h = h.replace(/<head[^>]*>/, (m) => `${m}<base href="${SITE}"><script>globalThis.LUZ_DADOS = '${SITE}js/luz/luz.js'; globalThis.PLANOS = { aqui: '${AQUI}', site: '${SITE}', v: '${v}' };<\/script>`);
+  h = h.replace('</body>', `<script type="module" src="${AQUI}planos.js"><\/script></body>`); if (!h.includes('planos.js')) h += `<script type="module" src="${AQUI}planos.js"><\/script>`;
+  document.open(); document.write(h); document.close();
+})().catch((e) => { document.body.textContent = 'Não abriu: ' + e.message; });
+</script></body></html>

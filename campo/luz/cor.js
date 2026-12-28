@@ -100,6 +100,7 @@ export class Revelacao {
     let limpo; this.rel.mede('revelacao', () => {
       this.mJunta.uniforms.tCor.value = le.texture; this.mJunta.uniforms.uOcl.value = this.op.oclusao; pinta(r, this.mJunta, this.hdr); limpo = this.junta2(r, prof); });
     if (this.fumaca && prof && this.fumaca.viva) limpo = this.fumaca.pinta(r, limpo, prof, this.rel, this.nev);
+    if (this.baixa && prof && this.baixa.op) this.rel.mede('neblina', () => { limpo = this.baixa.pinta(r, limpo, prof); });
     if (this.focoOp && prof) this.rel.mede('foco', () => { limpo = (this.foco ||= new Foco()).pinta(r, limpo, prof, this.cam, this.focoOp); });
     this.rel.mede('imagem', () => { let f = limpo; const D = this.mDesce.uniforms; this.mips.forEach((m, i) => { D.tT.value = f.texture; D.uPx.value.set(1 / f.width, 1 / f.height); D.uPrim.value = i ? 0 : 1; pinta(r, this.mDesce, m); f = m; });
       const E = this.mExp.uniforms, T = this.tom, me = this.mips[Math.min(3, this.mips.length - 1)]; E.tT.value = me.texture; E.tA.value = this.exp[0].texture; E.uE.value.set(T.chave, T.min, T.max, 1 - Math.exp(-Math.min(this.dt, .1) * .9)); E.uZ.value = this.zera ? 1 : 0; this.zera = false; pinta(r, this.mExp, this.exp[1]); this.exp.reverse();
