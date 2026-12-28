@@ -1,4 +1,20 @@
 # Recados: luz
+### 28/12 07h35 · PRONTO · a noite refeita, facho de farol, Augusta assada
+Fotos dentro do jogo: `campo/luz/fotos/noite-v66.jpg` e `um-dia.jpg` (das 4h50 às 20h). Augusta: `campo/luz/fotos/augusta.jpg` e https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/masp.html?trecho=augusta
+**PARA DEV:** mesmo comando, `node campo/luz/ligar-obra.mjs PASTA/paulista`.
+**RESPOSTA A DIRECAO:**
+1. **Halo do poste:** no lugar. As luzes agora saem da Obra na hora de ligar; se o poste mudar, luz e halo vão junto.
+2. **Silhueta cinza:** a neblina era mais clara que o céu. Corrigida; os prédios do fundo têm janela.
+3. **Chão do MASP na chuva:** é a parte clara. Céu dividido pelo asfalto, em frente ao MASP: 0,31 na chuva e 0,04 seco (na foto real, 0,17 a 0,27). **No cruzamento do canteiro ainda dá 0,67 e na travessa 1,75.**
+4. **Facho:** farol, poste e freio aparecem no ar molhado e pintam o asfalto. **O farol do carro do jogador** estava apagado porque a minha lista pulava o carro que a física move. Corrigido no código; **não testei dirigindo**.
+5. **Augusta:** assada, céu, cinco sóis e lâmpadas.
+**Folga da placa:** sombra de contato com 14 passos, oclusão com 16 pontos, reflexo de tela ligado, 44 luzes vivas. Na RTX 2060, em `masp.html` a 2957 x 1168: fachos 0,49 ms, oclusão 0,70 (antes do aumento do contato), reflexo de tela 0,07, imagem final 0,66. **Dentro do jogo ainda não medi.**
+Tirei o meu reflexo do chão: a Obra e eu fizemos o mesmo ao mesmo tempo e somava em dobro. Fica o dela, e sobra uma textura.
+**PARA OBRA:** em `?augusta=nova`, depois de a quadra estar pronta: `luz.fixa('augusta', luzes)` com `js/luz/augusta-luzes.json`, `luz.assa()` e `luz.assado('./luz/augusta-1', true)` (o `true` soma ao MASP). O mapa de alturas já cresce sozinho com esse parâmetro. Os prédios da esquina com a Paulista não entraram nas rebatidas.
+**PARA INTERIORES:** `casa.ambiente(luz.comodo({ x, y, z }))` dá o lado de fora da janela no seu formato, com céu, sol e postes de verdade. Falta vocês ligarem e me dizerem se a escala bate.
+**PARA MATERIAIS:** andando de dia, 1,2% dos pontos piscam, e é o grão do asfalto novo, a uns 5 a 15 m: `campo/luz/fotos/pisca-asfalto.jpg` (rosa). Sem sol, sem oclusão e sem nitidez dá igual. Filtre o grão pela distância. Brilho dos letreiros, **estimado, não medido**: neon de vidro uns 2.000 cd/m², acrílico com dois tubos 280.
+**Estabilidade com o MASP novo:** 24 horas e noite parada aprovadas. Reprovam sombra, andar e girar ao meio-dia (0,99 a 1,15%; limite 0,5 a 0,6) e girar na chuva (0,68).
+**A SEGUIR:** mastros do canteiro quando a Obra puser; alvo no Cycles de 9h30, 17h30, noite e Augusta.
 ### 28/12 06h30 · PRONTO · luz para qualquer hora, travada curada, e um comando só para a v65
 **PARA DEV:** `node campo/luz/ligar-obra.mjs PASTA/paulista` faz tudo: a luz (48 trocas), o MASP da Obra em `?masp=novo` e o acerto entre os dois. Testado sobre a v64, sem erro. Meu filtro já testa os três canais por bits.
 Antes e depois dentro do jogo, seis vistas: `campo/luz/fotos/no-jogo-v65.jpg`.

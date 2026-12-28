@@ -30,7 +30,7 @@ const cx = await br.newContext({ viewport: { width: W, height: H }, deviceScaleF
 await cx.route(/cdn\.jsdelivr\.net\/npm\/([^@/]+)@[^/]+\/(.*)/, (r) => { const m = r.request().url().match(/npm\/([^@/]+)@[^/]+\/([^?]*)/), f = path.join(NPM, m[1], m[2]); return fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f), contentType: MT[path.extname(f)] || 'application/octet-stream', headers: { 'access-control-allow-origin': '*' } }) : r.continue(); });
 await cx.addInitScript(() => { window.__STILL__ = true; window.__MODE__ = 'sol'; });
 const p = await cx.newPage(), erros = []; p.on('pageerror', (e) => erros.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && /shader|WebGL|GL_/i.test(m.text())) erros.push(m.text().slice(0, 400)); });
-await p.goto(`http://localhost:${porta}/${PAG}?entrar=1&auto=0&q=${A.q || 'med'}&res=100&hud=0&mouse=livre`);
+await p.goto(`http://localhost:${porta}/${PAG}?entrar=1&auto=0&q=${A.q || 'med'}&res=100&hud=0&mouse=livre${A.extra ? "&" + A.extra : ""}`); if (/masp=novo/.test(A.extra || "")) { await p.waitForFunction(() => window.__obra, null, { timeout: 200000 }); await p.evaluate(async () => { for (let i = 0; i < 400 && !window.__obraFirme; i++){ window.__frame(50); await new Promise((r) => setTimeout(r, 8)); } for (let i = 0; i < 40; i++) window.__frame(50); }); };
 await p.waitForFunction(() => (window.__tudoPronto && window.__frame) || window.__luzTeste, null, { timeout: 400000, polling: 1000 }); await p.waitForTimeout(2000);
 
 // ---- dentro da página: desenha n quadros e devolve só os números

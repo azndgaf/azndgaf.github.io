@@ -1,7 +1,7 @@
 # Assa a luz rebatida com cor: para cada ponto de uma grade fina, toda a luz que chega sem ser o sol direto (céu + rebatidas), em harmônicos de grau 1 por canal.
 # Traçado de raio com Embree, contra a mesma malha e as mesmas cores do alvo. NÃO usa segundo UV: a grade é por posição no mundo, então vale para qualquer malha nova.
 # Sai em partes que o jogo soma com a cor do momento: céu, sol em várias alturas do dia e (com o arquivo de luzes) lâmpadas.
-# uso: python3 assa.py pasta camera saida.bin raios [obra] [luzes.json]
+# uso: python3 assa.py pasta camera saida.bin raios [obra] [luzes.json] ['{"x0":..., "piso":...}']
 import sys,json,time,numpy as np
 from embreex import rtcore_scene as rs; from embreex.mesh_construction import TriangleMesh
 OBRA=len(sys.argv)>5            # quinto argumento: malha da Obra, que já traz o chão com cor
@@ -10,7 +10,8 @@ G=dict(x0=-56.,z0=8.,y0=.3,dx=1.25,dz=1.25,dy=.95,nx=90,nz=42,ny=9)       # vão
 T=[];A=[];K=[]
 for i,q in enumerate(json.load(open(f'{O}/malhas.json'))):
     V=np.fromfile(f'{O}/m{i}.bin',np.float32).reshape(-1,3,3);T.append(V);A.append(np.tile(np.clip(q['cor'],.004,.86),(len(V),1)));K.append(np.full(len(V),1 if q['nome']=='folha' else 0))
-a=1500;h=-.35 if OBRA else -.002;T.append(np.array([[[-a,h,-a],[-a,h,a],[a,h,a]],[[-a,h,-a],[a,h,a],[a,h,-a]]],np.float32));A.append(np.full((2,3),.1));K.append(np.zeros(2))
+if len(sys.argv)>7: G.update(json.loads(sys.argv[7]))          # outro trecho: canto, passo e tamanho da grade; 'piso' = altura do terreno em volta
+a=1500;h=G.pop('piso',-.35 if OBRA else -.002);T.append(np.array([[[-a,h,-a],[-a,h,a],[a,h,a]],[[-a,h,-a],[a,h,a],[a,h,-a]]],np.float32));A.append(np.full((2,3),.1));K.append(np.zeros(2))
 T=np.concatenate(T);A=np.concatenate(A).astype(np.float32);K=np.concatenate(K);N=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-12;N=N.astype(np.float32);sc=rs.EmbreeScene();TriangleMesh(sc,T)
 # cor do chão por lugar: praça de pedra, calçada, asfalto
 def chao(P,al):

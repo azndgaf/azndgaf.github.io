@@ -88,7 +88,7 @@ void main(){
     if(nd > .05){ gi += min(textureLod(tCor, uv, 0.).rgb, vec3(3.))*nd*(1. - smoothstep(.8, 3.5, d)); } ng += 1.; }
   float ao = clamp(1. - 1.9*ac/max(ng, 1.), 0., 1.); ao = mix(ao, 1., smoothstep(60., 110., dist)); gi *= 1.3/max(ng, 1.);
   // sombra de contato: um raio curto (45 cm) em direção ao sol, para nada parecer flutuar
-  float ct = 1.; float nl = dot(N, uSolV); if(uSolF > .02 && dist < 40. && nl > .12 && noSol((uCam*vec4(P + N*.05, 1.)).xyz)){ float comp = .45*clamp(dist/6., .35, 1.6); for(int i = 0; i < 8; i++){ float s = (float(i) + .4 + jit*.6)/8.; vec3 q = P + N*.012*(1. + dist*.15) + uSolV*comp*s; vec4 h = uP*vec4(q, 1.); vec2 uv = h.xy/h.w*.5 + .5; float dz = pos(uv).z - q.z; if(dz > .02 + dist*.003 + s*comp*.06 && dz < .35){ ct = min(ct, smoothstep(.5, 1., s)*.6); break; } } ct = mix(1., ct, uSolF*smoothstep(40., 25., dist)*smoothstep(.12, .4, nl)*.75); }
+  float ct = 1.; float nl = dot(N, uSolV); if(uSolF > .02 && dist < 40. && nl > .12 && noSol((uCam*vec4(P + N*.05, 1.)).xyz)){ float comp = .45*clamp(dist/6., .35, 1.6); for(int i = 0; i < 14; i++){ float s = (float(i) + .4 + jit*.6)/14.; vec3 q = P + N*.012*(1. + dist*.15) + uSolV*comp*s; vec4 h = uP*vec4(q, 1.); vec2 uv = h.xy/h.w*.5 + .5; float dz = pos(uv).z - q.z; if(dz > .02 + dist*.003 + s*comp*.06 && dz < .35){ ct = min(ct, smoothstep(.5, 1., s)*.6); break; } } ct = mix(1., ct, uSolF*smoothstep(40., 25., dist)*smoothstep(.12, .4, nl)*.75); }
   gl_FragColor = vec4(gi, ao*ct); }`, { defines: { TAPS: 10 } });
 
 // reflexo em espaço de tela para vidro e poça: só onde o material marcou no alfa da imagem quanto espelha (alfa = 1 - espelho)
