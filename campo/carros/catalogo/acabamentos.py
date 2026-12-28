@@ -85,7 +85,7 @@ def tor_quintal(_,q,g):
     c['conchas']=[(-.088,.832,.085,.030,.013),(-.905,.866,.085,.030,.013)]
     # frente: folha larga de base ondulada, dois copos e pisca em cunha
     c['farol_pts']=[[(22.7,.590),(30,.578),(41.5,.588),(53.5,.612),(62.7,.660),(69.5,.722)],[(69.5,.722),(66,.742),(56.5,.748),(43.6,.740),(32.2,.721),(24.2,.706)]]
-    c['farol']=dict(c['farol'],prof=.130,copos=[(36.5,.655,.056,.080,'baixo'),(50.5,.672,.044,.074,'baixo'),(28.2,.648,.028,.055,'seta')])
+    c['farol']=dict(c['farol'],prof=.130,copos=[(36.5,.655,.056,.080,'baixo'),(50.5,.672,.044,.074,'baixo'),(28.6,.650,.030,.070,'seta')])
     c['capo_frente']=[(0,.702),(8,.7035),(16,.707),(24,.714),(31.4,.724)]
     c['pc_topo']=[(0,.590),(10,.589),(19,.586),(22.7,.584),(30,.574),(41.5,.584),(53.5,.608),(61.9,.650)]; c['pc_emenda']=[(1.590,.648),(1.582,.600),(1.566,.540)]
     f=c['frente_']; ga=21.6; f.update(g_cima=[(0,.700),(11,.703),(ga,.710)],g_baixo=[(0,.592),(11,.591),(ga,.586)],ga=ga,barras=[.632,.660],b_inc=-.001,esp=.0050,emb=(.646,.040),saia=.262)
@@ -109,7 +109,7 @@ def tor_terceirao(_,q,g):
     c['friso']=[]; c['conchas']=[(c['colb']+.070,.812,.085,.030,.013),(et+.330,.838,.085,.030,.013)]
     # trapézio com a ponta de fora 35 mm mais alta, dois copos cromados e pisca por dentro
     c['farol_pts']=[[(22.9,.590),(35,.584),(50,.594),(62,.622)],[(62,.622),(70.5,.744)],[(70.5,.744),(58,.744),(44,.735),(32,.720),(24.2,.706)]]
-    c['farol']=dict(c['farol'],fundo='farol_fundo',prof=.120,copos=[(38,.660,.055,.076,'baixo'),(52.5,.676,.045,.070,'baixo'),(28.2,.650,.026,.055,'seta')])
+    c['farol']=dict(c['farol'],fundo='farol_fundo',prof=.120,copos=[(38,.660,.055,.076,'baixo'),(52.5,.676,.045,.070,'baixo'),(28.6,.652,.030,.070,'seta')])
     c['capo_frente']=[(0,.702),(8,.7035),(16,.707),(24,.714),(31.4,.724)]
     c['pc_topo']=[(0,.590),(10,.589),(19,.587),(22.9,.586),(35,.580),(50,.590),(61.9,.618)]; c['pc_emenda']=[(1.610,.622),(1.604,.580),(1.590,.525)]
     f=c['frente_']; ga=21.8; f.update(g_cima=[(0,.700),(11,.703),(ga,.710)],g_baixo=[(0,.592),(11,.591),(ga,.588)],ga=ga,barras=[.634,.656],b_inc=-.001,esp=.0038,emb=(.645,.031),saia=.240)
@@ -118,7 +118,7 @@ def tor_terceirao(_,q,g):
     # prisma em pé com dois círculos de 85 mm
     c['lant_pts']=[T([(.556,.900),(.572,.82),(.576,.712)]),[(47.4,.698),(56,.693),(65,.704),(68,.790),(66.5,.870),(60,.930),(53,.942),(47.8,.928)]]
     c['lanterna']=dict(c['lanterna'],prof=.055,enc=.92,faixas=None,copos=[(55.5,.764,.0425,.042,'freio'),(55.5,.868,.0425,.042,'freio')])
-    c['pt_topo']=[(0,.558),(22,.560),(38,.570),(44.5,.606),(49,.678),(57,.686),(62,.688),(65.8,.690)]; c['pt_emenda']=[(-1.515,.690),(-1.522,.60),(-1.530,.518)]
+    c['pt_topo']=denso(c,[(0,.558),(22,.560),(38,.570),(44.5,.606),(49,.678),(57,.686),(62,.688),(65.8,.690)]); c['pt_emenda']=[(-1.515,.690),(-1.522,.60),(-1.530,.518)]
     c['placa_t']=.735; c['emb_t']=(.885,.031); c['rasgos']=rasgos_gemeos(-1.300,1.120)
     c['extra'].update(tanque=(-1.375,.790,.066),refletor_t=None,pisca=(.86,.640),antena=-.95,brake3=None)
     c['roda']=dict(tipo='liga',raios=5,aro=.178,larg=.180,face=.079,janelas=((-.15,.15,.32,.92),(.33,1.67,.32,.93)),paraf=4)
@@ -227,7 +227,7 @@ def _421(_,q,g):
     c['capo_frente']=[(0,.702),(8,.7035),(16,.707),(24,.7125),(31.4,.7235)]
     c['pc_topo']=[(0,.650),(10,.651),(18,.6545),(25.3,.6565),(34,.629),(45,.624),(55,.6535),(62.5,.703)]; c['pc_emenda']=[(1.560,.703),(1.553,.630),(1.540,.530)]
     # rasgo de 40 mm entre os faróis; boca grande embaixo, em trapézio, três filetes
-    f=c['frente_']; ga=22.5; f.update(g_folga=.004,g_cima=[(0,.692),(12,.693),(ga-.5,.6925)],g_baixo=[(0,.654),(12,.656),(ga,.662)],ga=ga-1.0,barras=[.673],b_inc=.002,mat_barra='cromado',esp=.0030,emb=(.673,.030),saia=.262,filetes=3)
+    f=c['frente_']; ga=22.5; f.update(g_folga=.004,g_cima=[(0,.6985),(12,.7018),(ga-.5,.7075)],g_baixo=[(0,.6545),(12,.6570),(ga,.664)],ga=ga-1.0,barras=[.6765],b_inc=.004,mat_barra='cromado',esp=.0030,emb=(.6765,.030),saia=.262,filetes=3)
     f['bocas']=[F([(0,.500),(.25,.499),(.340,.490),(.300,.330),(0,.322)]),[(44.5,.330),(44.0,.430),(47.5,.462),(51.5,.430),(52.0,.330)]]; c['placa_f']=.555; c['placa_f_dx']=.006
     # duas luas de costas, coladas
     from shapely.geometry import Point; from shapely.ops import unary_union
@@ -252,10 +252,10 @@ def bijuteria(_,q,g):
     c['farol_pts']=[[(27.0,.640),(34.0,.600)],[(34.0,.600),(53.0,.606)],[(53.0,.606),(66.5,.700)],[(66.5,.700),(66.0,.768)],[(66.0,.768),(44.0,.752)],[(44.0,.752),(27.6,.7125)],[(27.6,.7125),(27.0,.640)]]
     c['farol']=dict(c['farol'],prof=.125,copos=[(45.0,.676,.0600,.080,'baixo'),(58.0,.700,.034,.062,'baixo'),(34.0,.660,.030,.066,'seta')])
     c['capo_frente']=[(0,.702),(8,.7035),(16,.707),(24,.7125),(31.4,.7235)]
-    c['pc_topo']=denso_f([(0,.548),(10,.550),(18,.563),(24,.612),(27.0,.632),(34,.5955),(43,.598),(53,.6015),(60,.6475),(63.5,.6715)]); c['pc_emenda']=[(1.552,.6715),(1.546,.600),(1.532,.520)]
+    c['pc_topo']=denso_f([(0,.574),(10,.576),(18,.590),(23.5,.624),(27.0,.632),(34,.5955),(43,.598),(53,.6015),(60,.6475),(63.5,.6715)]); c['pc_emenda']=[(1.552,.6715),(1.546,.600),(1.532,.520)]
     # grade em meia-lua deitada, peça única
-    f=c['frente_']; ga=25.4; f.update(g_folga=.004,g_cima=[(0,.691),(10,.692),(18,.6915),(ga-.6,.688)],g_baixo=[(0,.562),(9,.565),(17,.582),(22.5,.622),(ga,.668)],ga=ga-1.4,barras=[.6005,.622,.6435,.665],b_inc=.003,mat_barra='plastico',esp=.0030,emb=(.632,.029),saia=.262,filetes=3)
-    f['bocas']=[F([(0,.420),(.24,.419),(.330,.408),(.290,.330),(0,.324)]),[(41.5,.345),(42.5,.385),(45.5,.410),(49,.414),(52,.398),(53.5,.362),(53.0,.345)]]; c['placa_f']=.490; c['placa_f_dx']=.008
+    f=c['frente_']; ga=25.4; f.update(g_folga=.004,g_cima=[(0,.6985),(10,.7008),(18,.7043),(ga-.6,.7085)],g_baixo=[(0,.588),(9,.590),(17,.602),(22.0,.632),(ga,.676)],ga=21.8,barras=[.636,.652,.668,.684],b_inc=.004,mat_barra='plastico',esp=.0030,emb=(.648,.029),saia=.262,filetes=3)
+    f['bocas']=[F([(0,.420),(.24,.419),(.330,.408),(.290,.330),(0,.324)]),[(41.5,.345),(42.5,.385),(45.5,.410),(49,.414),(52,.398),(53.5,.362),(53.0,.345)]]; c['placa_f']=.500; c['placa_f_dx']=.008
     # brinco: meia-lua deitada e a gota pendurada para fora
     from shapely.geometry import Point,box; from shapely.ops import unary_union; from shapely.affinity import scale
     k=.0139; lua=scale(Point(55.6*k,.905).buffer(1,64),.150,.098).intersection(box(0,.905,2,1.1)); gota=unary_union([scale(Point(60.0*k,.812).buffer(1,64),.062,.070),box(60.0*k-.040,.812,60.0*k+.040,.93)]); alto=box(55.6*k-.150,.872,55.6*k+.150,.906)
@@ -268,4 +268,37 @@ def bijuteria(_,q,g):
     k=T([(.45,.70)])[0][0]; c['letras']=[('BIJUTERIA','t',k,.690,.026),('KN 1.0','t',-k,.690,.021)]
     return c
 
-ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421}
+def chaveco(_,q,g):
+    c=refaz(q); T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']; ed=c['ed']; c['bit']=.650
+    # vinco no ombro e friso fino a meia altura
+    n,t=c['nariz_x'],c['tras_x']; c['vincos']=[dict(linha=[(n-.05,.668),(ed,.690),(0,.700),(et,.706),(t+.05,.708)],ini=t+.03,fim=n-.05,some=.08,forca=.20,raio=.008,alcance=.40)]; c['vincos']+=trilho(c['vincos'][0],.012)
+    c['friso']=[(c['colb']-.030,c['parabrisa'][0][0]-.230,.430),(et+.345,c['colb']-.115,.430)]; c['friso_larg']=.0125
+    c['conchas']=[(c['colb']+.080,.760,.065,.024,.011)]; c['mac_mat']='cromado'; c['retro']=dict(caixa=True,mat='plastico'); c['apoio_t']=False
+    # recorte da tampa: desce quase reto; pontos juntos, porque com poucos a curva estoura e corta a tampa em duas
+    c['tampa']=[(float(x),float(z)) for x,z in zip(np.linspace(37.9,37.1,9),np.linspace(.826,.590,9))]; c['tampa_base']=[(37.1,.572),(36.2,.561),(33.5,.556),(17,.555),(0,.555)]; c['pt_topo']=[(k,.543) for k,_ in c['pt_topo']]; c['pt_emenda']=[(et-.42,.543),(et-.418,.51)]
+    # farol: retângulo com o lado de dentro em meia-lua, pisca âmbar na quina
+    zb,za=.556,.690; a=lambda y:F([(y,.62)])[0][0]; m=np.radians(np.linspace(90,270,13)); meia=[(a(.442+.067*np.cos(w)),.623+.067*np.sin(w)) for w in m]
+    c['farol_pts']=[[(a(.443),zb),(a(.705),zb)],[(a(.710),zb+.004),(a(.712),za-.004)],[(a(.705),za),(a(.443),za)]]+[[meia[k],meia[k+1]] for k in range(0,12,2)]+[[meia[12],(meia[12][0]+.05,meia[12][1])]]
+    c['farol']=dict(lente='lente',fundo='refletor',prof=.080,enc=.96,copos=[(a(.485),.623,.058,.055,'baixo'),(a(.655),.623,.034,.045,'seta')])
+    c['capo_frente']=[(k,.6935) for k,_ in c['capo_frente']]
+    # grade: cinco barras finas, da ponta de um farol à do outro
+    f=c['frente_']; ga=a(.352); f.update(g_folga=.004,g_cima=[(0,.690),(ga*.6,.690),(ga,.690)],g_baixo=[(0,.558),(ga*.6,.558),(ga,.558)],ga=ga-.4,barras=[.580,.602,.624,.646,.668],b_inc=0,mat_barra='cromado',esp=.0030,emb=(.624,.032),saia=.225)
+    # para-choque de plástico cinza com friso cromado
+    c['laminas']=[('f',.392,.522,66,.050,'cinza'),('t',.400,.530,66,.048,'cinza'),('f',.452,.462,66.4,.0530,'cromado'),('t',.460,.470,66.4,.0510,'cromado')]
+    c['pc_topo']=[(k,.5555) for k,_ in c['pc_topo']]; c['pc_emenda']=[(ed+.42,.5555),(ed+.42,.53),(ed+.418,.50)]; c['placa_f']=.352; c['placa_f_dx']=.030
+    # lanterna: meia-lua deitada, reta embaixo, dois gomos
+    b=lambda y:T([(y,.68)])[0][0]; w=np.linspace(0,np.pi,25); arco=[(b(.577+.150*np.cos(v)),.616+.143*np.sin(v)**.8) for v in w]
+    c['lant_pts']=[[(b(.430),.612),(b(.724),.612)]]+[[arco[k],arco[k+1]] for k in range(0,24,2)]+[[arco[24],(arco[24][0]-.03,.613)]]
+    c['lanterna']=dict(lente='lanterna',fundo='refletor',prof=.045,enc=.95,faixas=[(.55,.668,'lente_re'),(.668,.85,'lanterna')],copos=[(b(.530),.706,.030,.030,'freio'),(b(.625),.706,.030,.030,'freio'),(b(.480),.640,.020,.040,'seta')])
+    c['placa_t']=.690; c['emb_t']=(.815,.024)
+    # coluna C: respiro em meia-lua de 110 mm, em cinco lâminas
+    o=[]
+    for d,h in ((-.044,.030),(-.022,.047),(0,.053),(.022,.047),(.044,.030)):
+        x,z=et-.075+d,1.030; o.append([np.array(p) for p in ((x-.0045,z),(x+.0045,z),(x+.0045,z+h),(x-.0045,z+h))])
+    c['rasgos']=o
+    c['extra'].update(escape=(.46,.215),pisca=(ed+.42,.600),antena=.35)
+    c['roda']=dict(tipo='aco',raios=8,aro=.1651,larg=.165,face=.0775)
+    k=b(.40); c['letras']=[('CHAVECO','t',k,.800,.020),('KN 1.6','t',-k,.800,.020)]
+    return c
+
+ESP={'tor-quintal':tor_quintal,'tor-terceirao':tor_terceirao,'fiasco-um':fiasco_um,'druida':druida,'racha':racha,'421':_421,'bijuteria':bijuteria}

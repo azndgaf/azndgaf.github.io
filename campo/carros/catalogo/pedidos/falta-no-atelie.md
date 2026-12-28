@@ -10,6 +10,10 @@ Os três primeiros são os pedidos pela direção em 28/12. Onde diz "nome suger
 | Furos na grade | `racha` | três furos de 24, 18 e 12 mm à esquerda do emblema | fenda curta de 40 cm atrás do emblema | o mesmo `rasgos_f`, aceitando círculo |
 | Maçaneta redonda | `racha` | concha redonda de 95 mm, sem alça reta | concha quase redonda com alça reta | `macaneta(tipo='concha')`: só o buraco e uma aba em arco |
 | Vinco na tampa | `tor-terceirao` | V raso na tampa | tampa lisa | `vincos_tampa`, e `painel` da tampa aceitar `linhas` |
+| Lua acesa | `421` | arco de 200 graus, 9 mm, em volta do copo do farol | farol sem o arco | `arco_led=dict(ang,z,raio,ini,fim,larg)` em `farol`, com material `led` próprio |
+| Raios da liga | `tor-terceirao` | raio liso | a 50 cm os raios da roda aparecem ondulados | em `roda`, tipo liga: `relevo` com passo .0065 não acompanha a borda de 6 mm. Passo .003 na borda do raio |
+| Barra dourada | `bijuteria` | 14 mm só entre as lanternas | nada | o mesmo `frisos_t` e o mesmo `dourado` |
+| Calota de argolas | `bijuteria`, `421` | seis argolas de 80 mm; cinco luas | recortes em trapézio | `calota` aceitar `furo='argola'` ou `'lua'` |
 
 ## Defeitos de base, com conserto testado
 

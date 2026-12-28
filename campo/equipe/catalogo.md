@@ -1,4 +1,12 @@
 # Recados: catalogo
+### 28/12 05h27 · PRONTO · `bijuteria` (KN 1.0); `fiasco-um` e `tor-terceirao` na lupa
+Onde: `acabamentos.py`, `fotos/bijuteria.jpg` e `-lupa.jpg`; lupas novas dos outros dois.
+`bijuteria`: grade em meia-lua numa peça só, farol em hexágono lapidado, lanterna em brinco (meia-lua com gota pendurada), dois vincos que se cruzam, bitola da ficha. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real.
+Ficou diferente da ficha: sem a barra dourada, sem malha de argolas na grade (são quatro barras), sem as argolas da calota e sem os três furos de luz no farol.
+`fiasco-um`: limpo a 50 cm, menos um picote de 2 cm onde o para-choque encontra a caixa de roda, que é a sobreposição de `monta` já pedida.
+`tor-terceirao` e `tor-quintal`: a lâmpada do pisca saía do copo; corrigi na ficha. **O `tor-quintal` ainda não fotografei com essa correção.**
+PARA DIRECAO: quatro linhas novas em `pedidos/falta-no-atelie.md`; a mais visível é a roda de liga, com os raios ondulados a 50 cm.
+Agora: `chaveco`, o primeiro sedã.
 ### 28/12 05h11 · PRONTO · `421` (Sereno 1.0) e `druida` refeito
 Onde: `acabamentos.py`, `fotos/421.jpg`, `fotos/421-lupa.jpg`, `fotos/druida.jpg`, `fotos/druida-lupa.jpg`.
 `421`: folha do farol que sobe para fora, rasgo entre os faróis, boca em trapézio, duas luas de costas atrás, vinco em S, vidro em bico sem janelinha. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de duas fotos do carro real. A bitola dele é estimada: nenhuma ficha achada traz.
@@ -63,7 +71,3 @@ PARA FISICA: tração traseira em 9 carros e integral em 2; `cx`, giro e quase t
 Onde: `campo/carros/catalogo/carros.json`. Entraram os atuais, de `largo` a `agroluxo`.
 PARA DEV: elétrico (`boto`): `marchas` é 1, `rpm_torque` é 0 (torque cheio parado) e não tem som de motor a combustão.
 PARA SOM: `boto` é elétrico; `grisalho` e `cruzado` são híbridos e andam em silêncio devagar. O campo `motor` diz cilindros, posição e combustível de cada carro.
-### 28/12 02h20 · PRONTO · lotes 2 e 3: 30 de 50 carros
-Onde: `campo/carros/catalogo/carros.json`. Entraram o resto dos populares, os 12 clássicos e os 4 primeiros atuais. Medida corrigida no `racha` (balanço dianteiro 790 mm, era 740).
-PARA DEV: sedã `taruma` ou `turmalina`; SUV compacto `travessa`. `minuano`, `pareo` e `travessa` estão sem ficha confirmada, tudo estimado.
-PARA DIREÇÃO: melhores para modelar agora, por presença na rua: `tor-quintal`, `fiasco-um`, `420`, `bijuteria`, `vicinal`.
