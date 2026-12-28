@@ -10,3 +10,5 @@ Mudanças: convertido para o esqueleto do jogo, 30 quadros por segundo, laço fe
 **Corpo vivo (28/12).** Capturas da CMU: `140_01` e `77_16` (levantar de bruços), `140_08` e `140_09` (de costas e do chão sentado; `senta_tonto` é a `140_08` ao contrário), `140_04` (de lado), `114_02` (levantar machucado). Mesmo termo de uso das outras. Tropeços e parede: feitos por mim em código. O giro (`virar_*`) segue da Rocketbox, com os pés refeitos em código.
 
 **Jeitos de andar (28/12).** Capturas da CMU, uma por jeito: `07_01` firme, `08_01` largo, `12_01` calmo, `37_01` solto, `16_31` compacto, `43_01` elástico, `38_01` duro, `132_42` ombros, `132_29` saltitante, `142_13` relaxado, `142_08` contente, `142_15` triste e parte do arrastado, `142_19` tímido, `104_28` severo, `104_35` pesado, `137_42` forte, `91_23` malandro. Mesmo termo de uso.
+
+**Reações (`ombrada_*`, `protege_*`) e `parado_solto`:** feitos em código nesta pasta (`oficina/reacao.mjs`, `oficina/solto.mjs`). A ombrada parte da caminhada `walk_neutral_01`, e os outros do parado `idle_neutral`, ambos da Microsoft Rocketbox (MIT).

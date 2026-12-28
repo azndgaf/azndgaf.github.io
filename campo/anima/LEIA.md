@@ -94,5 +94,16 @@ export FONTES=... PESSOAS=.../paulista/assets/pessoas/
 node oficina/base.mjs -v && node oficina/roubo.mjs && node oficina/malas.mjs && node oficina/corpo.mjs && node oficina/loja.mjs && node oficina/confere.mjs
 ```
 
+## Reações na rua
+Estão na parte `corpo` do banco. Ver em `reacoes.html`.
+```js
+ator.reage('ombrada_esq');                                        // ou ombrada_dir: o lado do corpo que levou
+ator.reage('protege_esq', { ate: () => carroParou });             // protege_frente, _esq, _dir: segura os braços até ate() ser verdadeiro
+```
+- Toca no tronco, nos braços e na cabeça, **por cima** do que as pernas fazem: a pessoa segue andando. Parada, quem protege o rosto usa o corpo inteiro: encolhe e recua um pé (o lugar novo vem em `fimAcao`, como nos giros).
+- Sacola, celular e arma na mão voltam sozinhos depois. `ator.reagindo` diz o nome da reação, ou `null`.
+- Com o `CorpoVivo` não é preciso chamar: ele ouve o `esbarrao` e o `desviou` da Física. Se o esbarrão desequilibra, a Física assume, e a pessoa olha para trás depois de se segurar.
+- `toca('ombrada_esq')` toca o clipe de corpo inteiro, com o passo que abre para o lado, para cena combinada.
+
 ## Falta
 Porta-malas de sedã, furgão e caçamba (só o hatch foi feito: era o único com medida). Blocos 3 a 7, e do 8 a caminhada assada para a multidão de longe (hoje só há o nível 2, com esqueleto).

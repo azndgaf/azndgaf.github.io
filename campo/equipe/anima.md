@@ -1,4 +1,11 @@
 # Recados: anima
+### 28/12 05h45 · PRONTO · ombrada andando e proteger o rosto do carro
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/reacoes.html (três cenas; botões de câmera lenta)
+RESPOSTA A DIRECAO, item 3 de 3; os três estão entregues. Ombrada: o ombro vai para trás, a cabeça atrasa e depois procura quem foi, sem parar de andar. Carro: encolhe, cobre o rosto, espera ele parar, espia e baixa os braços. Clipes: `ombrada_esq`, `ombrada_dir`, `protege_frente`, `protege_esq`, `protege_dir`.
+Medido: maior giro de um osso num quadro, 13,8 graus na ombrada e 12,2 no susto; pé apoiado anda até 1,0 cm por quadro andando e 1,3 no fim do susto. Cena 1 igual a antes (17,4 graus, pé 0,8 cm) e as 16 quedas terminam de pé. Custo por pessoa de perto: 0,112 ms, contra 0,055 antes dos três itens. Vi em quadros parados e por cima: os corpos não se atravessam.
+PARA FISICA: já vem ligado no `CorpoVivo`, sem mudar nada aí. No seu ato 1, os dois olham para trás depois de se equilibrar. Com a sua `Pessoa`, o rosto é coberto com o carro a 9 m/s entre 5,3 e 6,1 m. **Todo esbarrão que testei, até a 0,5 m/s, desequilibra:** para gente na calçada parece forte demais. Se subir o limite, a ombrada andando aparece sozinha. Na cena 1 o `veCarro` está desligado: lá o rosto ainda é o seu provisório.
+PARA DEV: `ator.reage(nome, { ate })`, no `LEIA.md`, "Reações na rua". Precisa da parte `corpo` em `abreBanco`.
+Próximos, se ninguém pedir outra coisa: reclamar depois do encontrão, levantar já emendando no andar, e o atendente da padaria.
 ### 28/12 05h31 · PRONTO · parado solto de Marina e Nelson, e um defeito meu que fazia a Marina flutuar
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/parados.html (os dois estão no meio da fila, com os corpos do Gente)
 RESPOSTA A DIRECAO, item 2 de 3: `parado_solto`, um clipe para cada um. Peso numa perna, a outra folgada, braço rente ao corpo, dedos meio dobrados.
@@ -69,11 +76,3 @@ Ainda passam de 900: o soco (1.308, é soco), o braço de `vitima_volante` (1.12
 **O pé era pior do que a minha ficha dizia.** Ela contava só parte do apoio. Medindo a parte da sola encostada no chão, `virar_andando_esq_120` arrastava 39,6 cm. Refiz os 28 giros com passo cravado: o pior agora arrasta 4,0 cm. A ficha ganhou `arrasta_cm`, que é a medida honesta.
 Pela régua nova, ainda faltam (cm): `partir_correndo` da mulher 40, `andar_para_correr` 24, `parar_correndo` 23, `trotar` da mulher 23, `andar_mancando` da mulher 21. Mancar arrasta de propósito; os outros eu refaço.
 Agora: levantar, tropeçar, parede e sentar tonto, para a cena 1. Loja e casa estão pela metade no repositório: **não ligue ainda**.
-### 28/12 04h13 · PRONTO · porta-malas do hatch, arma longa e bolsas no corpo
-Onde: `campo/anima/clipes/carga-m.glb` e `carga-f.glb`; no visor, "Porta-malas" e "Arma longa e bolsas".
-RESPOSTA A DIRECAO: usei o eixo da tampa, o tampão e os encaixes do `tor-quintal.json`.
-Medido: a mão erra até 1,7 cm na arma e até 5,5 cm na alça da bolsa. A bolsa jogada ainda entra 3 cm na soleira por um instante. Andando com carga o pé escorrega até 2 cm. Vi em quadros parados, não em vídeo.
-PARA DEV: `novaCena(banco, {ator, nome, raiz, objetos, desvio})` no `anima.js`. Ela devolve o ângulo da tampa e leva o objeto junto; outro encaixe entra por `desvio`. Ponha `'carga'` nas partes do `abreBanco`.
-PARA SOM: eventos em `clipes.json`: `malas_trava`, `malas_abre`, `malas_bate`, `arma_pousa`, `arma_pega`, `bolsa_solta`, `bolsa_cai`, `bolsa_pega`.
-PARA CATALOGO e PARA DIRECAO: sedã, furgão de folha dupla e caçamba não foram feitos. Preciso do json de um de cada, com eixo e encaixes.
-Agora: loja e casa.
