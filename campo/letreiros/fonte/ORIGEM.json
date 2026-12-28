@@ -457,27 +457,5 @@
    "normal",
    "rug"
   ]
- },
- "folha_composta": {
-  "origem": "ambientcg",
-  "id": "Leaf003",
-  "pagina": "https://ambientcg.com/a/Leaf003",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://docs.ambientcg.com/license/",
-  "lado_m": null,
-  "emenda": [
-   0.46,
-   0.21
-  ],
-  "costurado": false,
-  "metal": 0,
-  "mapas": [
-   "alfa",
-   "alt",
-   "ao",
-   "cor",
-   "normal",
-   "rug"
-  ]
  }
 }

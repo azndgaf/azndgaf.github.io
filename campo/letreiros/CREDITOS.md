@@ -32,3 +32,6 @@ Placa, luminoso, dourado da porta, toldo e lousa: Marca (`campo/marca/letreiros/
 
 ## Tramas de roupa (`tecido/`)
 Fio, ponto, relevo e aspereza: desenhados em código (`ferramentas/trama.py`). De foto CC0 saem só o tom de longe (`tom.webp`: Poly Haven `denim_fabric_03`, `jogging_melange`, `cotton_jersey`) e o grão do couro (ambientCG `Leather037`). Licença CC0 1.0 nos dois sites.
+
+## Folha de árvore (`folha/`)
+Lâmina e nervura da foto `Leaf001` (ambientCG, CC0 1.0), frente e verso; contorno, ramo e disposição desenhados em código (`ferramentas/folha.py`).

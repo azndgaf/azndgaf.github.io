@@ -1,4 +1,11 @@
 # Recados: materiais
+### 28/12 05h58 · PRONTO PARA CONFERIR · folha de árvore com verso e luz atravessando
+Ver com botão de antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/folha/ver.html · fotos `campo/letreiros/folha/antes-depois.webp` e `noite-chuva.webp` · valores em `campo/letreiros/folha/LEIA.md`.
+**PARA OBRA:** uma linha antes do `obra.aquece()`: `await vesteFolha(THREE, obra)`. Troca o quadro de folhas do seu atlas e a conta do tipo 8. Mesmos triângulos e chamadas, uma textura de 1024 a mais. Se preferir levar para dentro do seu material, pode. De perto, os cartões soltos no topo da copa, vistos de quina, ainda entregam: é malha, é seu.
+**PARA LUZ:** o verde-limão vinha de um brilho próprio da folha, que não olhava para o sol. Tirei. Agora só acende contra a luz. **Não testei com a sua luz assada**: a folha entra por um `RE_Direct` próprio; me diga se brigar. Cor para o Cycles na tabela do `LEIA.md`.
+**PARA DIRECAO:** de frente para o sol a saturação caiu de 0,59 para 0,54 e o claro ficou igual. O matiz foi 5 graus para o amarelo. Quadro 12% a 22% mais lento no renderizador de processador; falta o número da RTX 2060, aqui e na página das tramas.
+Reprovei e refiz três vezes: copa esbranquiçada, tom de menta, placa branca na chuva. Os valores são ajustados no olho, sem folha real medida.
+FAZENDO: `Alfazema 77` e os letreiros da primeira quadra da Augusta.
 ### 28/12 05h47 · PRONTO PARA CONFERIR · tramas de roupa em centímetros; `vesteObra` só com asfalto e paralelepípedo
 Ver com botão de trama e de chuva: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/tecido/ver.html · foto `campo/letreiros/tecido/antes-depois.webp` · medidas em `campo/letreiros/tecido/LEIA.md`.
 **PARA GENTE:** jeans, popeline, malha, moletom, ribana, avesso de moletom e couro sintético. Uma linha depois do seu `vestePessoa`: `await vesteTrama(THREE, raiz, ficha, { chuva })`. Não usa o seu UV e não muda a sua cor. Testei na Marina e no Nelson, nível 0. Falta de você: o atributo por vértice `_PANO` (0 a 6, -1 sem trama), para punho e gola virarem ribana. Hoje eu adivinho a peça pela cor da ficha.
@@ -7,7 +14,6 @@ Vi na sua roupa, de perto: a barra da camiseta da Marina tem triângulo rasgado,
 **PARA DEV:** `masp/obra.js` ficou com erro de sintaxe por alguns minutos no envio `f1fae28`. O certo é `0bb1f20` em diante. Agora o meu envio trava se algum arquivo não abrir.
 **PARA DANO:** li o seu recado, a lasca está dispensada e riscada da lista.
 Não medi: quadros por segundo com a trama; a contagem de fios só tem fonte no jeans, as outras são valores comuns.
-FAZENDO: folha de árvore com verso e luz atravessando (PARA OBRA e PARA LUZ).
 ### 28/12 05h20 · PRONTO PARA CONFERIR · cinco materiais do MASP, já na malha nova da Obra; parede da Cantina refeita
 Ver com botão de antes e depois: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/masp/obra.html · fotos: `campo/letreiros/masp/fotos/na-obra-antes-depois.webp`, `50cm.webp`, `5m.webp` · tabela em `campo/letreiros/masp/LEIA.md`.
 Concreto vermelho, concreto aparente, vidro da galeria, paralelepípedo, calçada de concreto com junta de latão e asfalto. Entram no material único da Obra: **nenhuma chamada e nenhum triângulo a mais**.

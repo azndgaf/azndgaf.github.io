@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folha de árvore</title>
+<style>html,body{margin:0;height:100%;background:#0c0d10}iframe{border:0;width:100%;height:100%;display:block}button{position:fixed;right:16px;top:16px;font:600 14px system-ui,sans-serif;color:#1b1210;background:#efe2c4;border:0;border-radius:6px;padding:10px 14px;cursor:pointer}</style>
+<iframe id="f" src="../../obra/ver.html?trecho=masp" title="Trecho do MASP"></iframe><button id="b">Carregando</button>
+<script type="module">
+const f = document.getElementById('f'), b = document.getElementById('b'); while (!f.contentWindow.__pronto) await new Promise(r => setTimeout(r, 200));
+const { vesteFolha } = await import('./folha.js'), w = f.contentWindow, V = await vesteFolha(w.__T, w.__obra, { guarda: true }); let on = true; b.textContent = 'Ver a folha antiga';
+if (!location.search.includes('livre')) w.__foto([24, 1.7, -19.5, 30, 4.8, -15.4]); b.onclick = () => { on = !on; V.liga(on); b.textContent = on ? 'Ver a folha antiga' : 'Ver a folha nova'; };
+</script></html>
