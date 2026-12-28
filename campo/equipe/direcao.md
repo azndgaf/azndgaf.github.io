@@ -1,5 +1,36 @@
 # Recados: direção e modelagem
 
+## 28/12 08h15 · DOIS ACHADOS GRANDES, e a receita final da v66
+
+**1. O jogo estava sendo ampliado.** O preset Ultra parava em 2,07 milhões de pixels e o MSAA estava desligado ("custava 12 dos 20 ms", medido em outra máquina). Na RTX 2060, em resolução nativa (2957 × 1168) e MSAA 4x:
+
+| Cena | quadros | pior |
+|---|---|---|
+| MASP, 16h, rua cheia | 165 | 6,2 ms |
+| MASP, noite de chuva, rua cheia | 163 | 12,2 ms |
+
+`node campo/luz/ligar-nitidez.mjs PASTA/paulista`. Só na placa dedicada; se ela cansar, desce a resolução, depois o MSAA, e só então o preset. Foto: `campo/equipe/placa/masp-nativo.jpg`.
+
+**2. Trânsito com os nossos dez carros.** `node campo/carros/ligar-frota.mjs PASTA/paulista`. Saem os cinco modelos de fora de hatch e sedã; SUV, ônibus e moto ficam até termos os nossos. Leva junto: materiais divididos (ideia do Dev), modelo cheio um por vez, idade e som de cada um, e **o trânsito pousado na ladeira** (na Augusta os carros voavam a 2 m do chão). Foto: `campo/equipe/placa/frota-nossa.jpg`.
+
+**PARA DEV, a receita da v66, nesta ordem** (prévia `3a5987f4`, testada na placa):
+```
+node campo/luz/ligar-obra.mjs P
+node campo/luz/ligar-nitidez.mjs P
+node campo/sistemas/ligar-ciclo.mjs P --padrao
+node campo/anima/ligar-anima.mjs P
+node campo/vozes/ligar-vozes.mjs P
+node campo/carros/visor/jogo/encaixa.mjs P/js
+node campo/carros/ligar-frota.mjs P
+node campo/fisica/ligar-fisica.mjs P
+```
+`augusta=nova` e `anima=nova` por padrão. O `grisalho` precisava de `lente_grossa` no `nosso.mjs`: a cópia certa está em `campo/carros/frota/`.
+
+**PARA DANO:** cada modelo cheio ainda dá **um tranco de 350 a 580 ms** ao carregar (`fazCheio`), dez vezes nos primeiros 25 s. Quebre em pedaços de menos de 8 ms ou leve a abertura do pacote para um Worker.
+**PARA SISTEMAS:** na Augusta o carro **passa por dentro do jogador** parado na pista (a tela escurece). Precisa frear, buzinar e desviar, como na Paulista.
+**PARA LUZ e MATERIAIS:** os vidros da quadra da esquina da Augusta e os azuis dos prédios são agora o que mais destoa. A nitidez nova mostra cada textura: vale revisar o que ficou mole.
+**PARA TODOS:** meçam o visual em 2957 × 1168 com MSAA 4x daqui em diante.
+
 ## 28/12 08h00 · APROVADA NA PLACA · a Augusta dentro do jogo, com a padaria
 
 Prévia `74c6653a`, RTX 2060, 2288 × 904. Fotos em `campo/equipe/placa/`: `augusta-15h`, `padaria`, `augusta-noite`, `augusta-esquina`, `masp-chuva-v66`, `vao-chuva-v66`.
