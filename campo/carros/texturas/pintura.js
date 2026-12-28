@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { AGUA, agua } from './agua.js';
 import { PELE_DEF, PELE_GLSL } from './pelicula.js';
+import { SEGURO } from './limpo.js';
 
 export const TIPOS = {
   solida:     { metal: 0.0, rug: 0.52, espec: 0.10, floco: 0.0, flop: 0.0, verniz: 1.0, vernizRug: 0.018, casca: 0.0030 },
@@ -29,7 +30,7 @@ attribute float borda; varying float vBorda;
 attribute float dTinta; varying float vGolpe;
 #endif
 `;
-const PARS_F = AGUA + /* glsl */`
+const PARS_F = SEGURO + AGUA + /* glsl */`
 #ifdef PIN_PELE
 ${PELE_DEF}uniform highp sampler2DArray tPele; uniform vec4 uPelE[8]; uniform float uPelicula, uPeleTom;
 #ifdef PIN_PELE_D
@@ -49,18 +50,18 @@ uniform vec3 uCor2, uCorSuj, uCorPo, uCorBarro, uCorFundo; uniform vec4 uRodas; 
 uniform float uFloco, uFlop, uPerola, uCasca, uEscFloco;
 uniform float uSujeira, uPoeira, uBarro, uRisco, uPingo, uPano, uFerrugem, uQueimado, uLascado;
 float pinVerniz, pinVernizRug, pinF0;
-vec3 pinPesos(vec3 n, float k){ n = pow(abs(n), vec3(k)); return n / (n.x + n.y + n.z); }
+vec3 pinPesos(vec3 n, float k){ n = pOk(abs(n), vec3(k)); return n / max(n.x + n.y + n.z, 1e-6); }
 vec3 pinTri(sampler2D t, vec3 p, vec3 w){ return texture2D(t, p.zy + vec2(.37,.0)).rgb * w.x + texture2D(t, p.xz + vec2(.71,.53)).rgb * w.y + texture2D(t, p.xy).rgb * w.z; }
 vec3 pinTriN(sampler2D t, vec3 p, vec3 w){ // inclinação (rg em -1..1) levada para o espaço da vista
   vec2 a = texture2D(t, p.zy + vec2(.37,.0)).rg*2.-1., b = texture2D(t, p.xz + vec2(.71,.53)).rg*2.-1., c = texture2D(t, p.xy).rg*2.-1.;
-  vec3 o = (vec3(0., a.y, a.x)*w.x + vec3(b.x, 0., b.y)*w.y + vec3(c.x, c.y, 0.)*w.z) * uEixos; return normalize(normalMatrix * o + 1e-6) * length(o); }
+  vec3 o = (vec3(0., a.y, a.x)*w.x + vec3(b.x, 0., b.y)*w.y + vec3(c.x, c.y, 0.)*w.z) * uEixos; return nOk(normalMatrix * o + 1e-6) * length(o); }
 vec3 pinRelevo(vec3 n, vec3 pos, float h, float face){ // relevo por derivada da altura (m)
   vec3 sx = dFdx(pos), sy = dFdy(pos), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1) * face;
   vec3 g = sign(d) * (dFdx(h)*r1 + dFdy(h)*r2); vec3 r = abs(d)*n - g; float l = dot(r, r); return l > 1e-24 ? r*inversesqrt(l) : n; } // triângulo de quina: vetor nulo não pode ir ao normalize
 `;
 const CORPO = /* glsl */`
 {
-  vec3 pinV = normalize(vViewPosition), pinNo = normalize(vNin); vec3 w = pinPesos(pinNo, 5.);
+  vec3 pinV = nOk(vViewPosition), pinNo = nOk(vNin); vec3 w = pinPesos(pinNo, 5.);
   float pinPx = length(fwidth(vPin)); pinF0 = .043; float ndv = clamp(dot(normal, pinV), 0., 1.);
   
   #ifdef USE_CLEARCOAT
@@ -70,26 +71,26 @@ const CORPO = /* glsl */`
   #endif
   float peleAlto = 0.;
   // --- tinta: a cor "vira" com o ângulo (flop)
-  diffuseColor.rgb *= mix(1., mix(.42, 1.12, pow(ndv, 1.25)), uFlop);
-  if (uPerola > 0.) { float f = pow(1. - ndv, 1.6); diffuseColor.rgb = mix(diffuseColor.rgb, uCor2, uPerola * smoothstep(.02, .75, f)); }
+  diffuseColor.rgb *= mix(1., mix(.42, 1.12, pOk(ndv, 1.25)), uFlop);
+  if (uPerola > 0.) { float f = pOk(1. - ndv, 1.6); diffuseColor.rgb = mix(diffuseColor.rgb, uCor2, uPerola * smoothstep(.02, .75, f)); }
   // --- flocos: só existem quando o pixel é menor que eles; de longe viram rugosidade, por isso não cintilam
   if (uFloco > 0.) {
     float k = 1. - smoothstep(.45, 2.2, pinPx / (.00033 * uEscFloco));
-    if (k > .001) { vec3 q = vPin / (.08 * uEscFloco); vec3 b = pinTri(tFlocos, q, w); normal = normalize(normal + pinTriN(tFlocos, q, w) * uFloco * 1.5 * k);
+    if (k > .001) { vec3 q = vPin / (.08 * uEscFloco); vec3 b = pinTri(tFlocos, q, w); normal = nOk(normal + pinTriN(tFlocos, q, w) * uFloco * 1.5 * k);
       diffuseColor.rgb *= mix(1., .62 + .76*b.b, k * uFloco); }
-    roughnessFactor = mix(sqrt(roughnessFactor*roughnessFactor + .06*uFloco), roughnessFactor*.80, k);
+    roughnessFactor = mix(rOk(roughnessFactor*roughnessFactor + .06*uFloco), roughnessFactor*.80, k);
   }
   // --- casca de laranja só no verniz (ou na própria película, no vinil)
   { vec3 c = (pinTriN(tCasca, vPin / .25, w) + .55*pinTriN(tCasca, vPin / .93 + .31, w)) * uCasca * mix(.95, .65, smoothstep(.3, .9, abs(pinNo.y)));
     #ifdef USE_CLEARCOAT
-      clearcoatNormal = normalize(clearcoatNormal + c);
+      clearcoatNormal = nOk(clearcoatNormal + c);
     #else
-      normal = normalize(normal + c);
+      normal = nOk(normal + c);
     #endif
   }
   #ifdef PIN_PELE
   // --- película de frota: por baixo do risco e da sujeira, com brilho próprio e sem floco
-  float pele = 0.; if (uPelicula > .5) { int pc = int(uPelicula + .5) - 1; vec4 pl = peleDe(tPele, pc, uPelE[pc], vPin, pinNo); pele = pl.a; diffuseColor.rgb = mix(diffuseColor.rgb, pl.rgb*uPeleTom, pele); metalnessFactor *= 1.-pele; pinVerniz *= 1.-.55*pele; float asp = .42;
+  float pele = 0.; if (uPelicula > .5) { int pc = clamp(int(uPelicula + .5) - 1, 0, 7); vec4 pl = peleDe(tPele, pc, uPelE[pc], vPin, pinNo); pele = pl.a; diffuseColor.rgb = mix(diffuseColor.rgb, pl.rgb*uPeleTom, pele); metalnessFactor *= 1.-pele; pinVerniz *= 1.-.55*pele; float asp = .42;
     #ifdef PIN_PELE_D
       vec3 pd = peleDe(tPeleD, pc, uPelE[pc], vPin, pinNo).rgb; asp = mix(.42, .30, pd.g); peleAlto = pd.r*pele*.00025; totalEmissiveRadiance += pl.rgb*pd.g*pele*uVolta;
     #endif
@@ -156,7 +157,7 @@ const CORPO = /* glsl */`
     pinVerniz = mix(pinVerniz, 1., molha * .88); float longe = smoothstep(.0016, .0050, pinPx); pinVernizRug = mix(pinVernizRug, .045 + .045*longe, molha * mix(.80, 1., max(ag.w, lav)));
     #ifdef USE_CLEARCOAT
       // de longe a gota não se resolve, mas a lâmina de água continua ondulando o reflexo em faixas que descem
-      { vec3 q = vPin * vec3(1., .34, 1.); q.y += uTempo * .012; vec3 o = pinTriN(tCasca, q / 1.9, w) + .6*pinTriN(tCasca, q / .62 + .4, w); clearcoatNormal = normalize(clearcoatNormal + o * .011 * longe * molha); }
+      { vec3 q = vPin * vec3(1., .34, 1.); q.y += uTempo * .012; vec3 o = pinTriN(tCasca, q / 1.9, w) + .6*pinTriN(tCasca, q / .62 + .4, w); clearcoatNormal = nOk(clearcoatNormal + o * .011 * longe * molha); }
     #endif
   }
   #endif
@@ -165,11 +166,11 @@ const CORPO = /* glsl */`
       clearcoatNormal = pinRelevo(clearcoatNormal, pp, hh*kh, faceDirection);
     #endif
   }
-  if (ag.w > .001) { vec3 g = normalMatrix * (ag.xyz * uEixos) ; g = normalize(g + 1e-6) * length(ag.xyz);
+  if (ag.w > .001) { vec3 g = normalMatrix * (ag.xyz * uEixos) ; g = nOk(g + 1e-6) * length(ag.xyz);
     #ifdef USE_CLEARCOAT
-      clearcoatNormal = normalize(clearcoatNormal + g);
+      clearcoatNormal = nOk(clearcoatNormal + g);
     #endif
-    normal = normalize(normal - g * .35); diffuseColor.rgb *= 1. - .16*ag.w; } // a gota também é lente: a tinta embaixo escurece e desloca
+    normal = nOk(normal - g * .35); diffuseColor.rgb *= 1. - .16*ag.w; } // a gota também é lente: a tinta embaixo escurece e desloca
   #ifdef PIN_BORDA
   // beira da chapa: a quina de 1 mm pegava o céu e virava tracinho claro picotado na fresta; de longe a fresta é uma linha escura contínua
   { float lb = max(.0018, fwidth(vBorda)*1.15), fr = 1. - smoothstep(lb*.35, lb, vBorda); diffuseColor.rgb *= 1. - .7*fr; pinVerniz *= 1. - .94*fr; pinF0 *= 1. - .9*fr; roughnessFactor = mix(roughnessFactor, .95, fr); }
@@ -214,7 +215,7 @@ function liga(m, u, o) {
   m.defines = { ...m.defines }; if (!o.leve) { m.defines.PIN_SUJEIRA = ''; m.defines.PIN_DESGASTE = ''; } if (o.pelicula) m.defines.PIN_PELE = ''; if (o.pelicula && o.pelicula.dados) m.defines.PIN_PELE_D = ''; if (o.borda) m.defines.PIN_BORDA = ''; else delete m.defines.PIN_BORDA; if (o.golpes) m.defines.PIN_GOLPE = ''; else delete m.defines.PIN_GOLPE;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <begin_vertex>', '#include <begin_vertex>\nvPin = uEixos * (uPeca * vec4(position, 1.)).xyz; vNin = uEixos * normalize(mat3(uPeca) * normal);\n#ifdef PIN_BORDA\nvBorda = borda;\n#endif\n#ifdef PIN_GOLPE\nvGolpe = dTinta;\n#endif');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + SEGURO + PARS_V).replace('#include <begin_vertex>', '#include <begin_vertex>\nvPin = uEixos * (uPeca * vec4(position, 1.)).xyz; vNin = uEixos * nOk(mat3(uPeca) * normal);\n#ifdef PIN_BORDA\nvBorda = borda;\n#endif\n#ifdef PIN_GOLPE\nvGolpe = dTinta;\n#endif');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + PARS_F)
       .replace('#include <clearcoat_normal_fragment_maps>', '#include <clearcoat_normal_fragment_maps>\n' + CORPO)
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat = clamp(pinVerniz, 0., 1.); material.clearcoatRoughness = clamp(pinVernizRug, .0525, 1.); material.clearcoatF0 = vec3(pinF0);\n#endif');

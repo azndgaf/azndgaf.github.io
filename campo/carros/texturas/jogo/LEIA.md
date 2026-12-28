@@ -9,9 +9,11 @@
 
 **Película** (`../pelicula.js`, arte em `campo/carros/peliculas/`, do Marca)
 - Uma textura em camadas: uma camada por carro, com o número dele. Fica por baixo do risco e da sujeira e acompanha a chapa amassada.
-- Sai sozinha nos Jaçanãs do trânsito: táxi, entrega, viatura, tráfego e guarda, no máximo 6. `?pelicula=nao` desliga.
+- Sai sozinha nos Jaçanãs do trânsito: táxi, entrega e tráfego, no máximo 6; polícia não, que é do Sistemas. `?pelicula=nao` desliga.
 - À mão: `await cars.ligaPeliculas([{ id: 'taxi', numero: 7 }])`, depois `cars.vestePelicula(c, 1)`. `c.pel = 0` tira.
 - No ateliê: `criaPintura({ ..., pelicula: { ...await montaPeliculas([...], { lado: 2048, dados: true }), camada: 1 } }, tex)`. Aí entram relevo e refletivo (`uVolta`).
+
+**Trava de ponto inválido** (`../limpo.js`): `nOk`, `pOk` e `rOk` no lugar de `normalize`, `pow` e `sqrt`; `limpa(material)` é a última linha, posta depois da teia do Dano, e também corta valor acima de 60. Prova: `?teste=nan` pinta de rosa o que o filtro pegar.
 
 **Conta**: 8 texturas no carro da rua e 13 no carro inteiro (limite 16). Película: cerca de 12 MB de vídeo por carro vestido em 1536, 5 MB no celular (1024). **Quadros por segundo: não medi**, aqui não há placa de vídeo.
 
