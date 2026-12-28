@@ -1,0 +1,1040 @@
+{
+ "unidade": "mm",
+ "atlas": {
+  "numeros": {
+   "cor": "casas/numeros.webp",
+   "dados": "casas/numeros-dados.webp",
+   "px": 2048,
+   "px_por_mm": 1.716
+  },
+  "avisos": {
+   "cor": "casas/avisos.webp",
+   "dados": "casas/avisos-dados.webp",
+   "px": 2048,
+   "px_por_mm": 1.52
+  },
+  "placas": {
+   "cor": "casas/placas.webp",
+   "dados": "casas/placas-dados.webp",
+   "px": 2048,
+   "px_por_mm": 1.431
+  },
+  "faixas": {
+   "cor": "casas/faixas.webp",
+   "dados": "casas/faixas-dados.webp",
+   "px": 2048,
+   "px_por_mm": 0.672
+  }
+ },
+ "dados": "cor: RGBA, alfa é o recorte. -dados: R relevo (0,5 = plano), G aspereza, B metal",
+ "uv": "u0, v0, u1, v1, com v para cima (flipY do three)",
+ "casa": "ids de campo/cidade/dados/rua-casas-fase2.json; \"rua\" = peça da rua; lista = serve em qualquer uma delas",
+ "aviso": "Nomes e empresas inventados. O telefone não existe: número fixo no Brasil não começa com 1. O nome da rua é proposta.",
+ "pecas": [
+  {
+   "id": "n-d22",
+   "casa": "d22",
+   "atlas": "numeros",
+   "uv": [
+    0.00195,
+    0.04395,
+    0.19482,
+    0.15283
+   ],
+   "mm": [
+    230,
+    130
+   ],
+   "espessura_mm": 5,
+   "onde": "muro, ao lado do portão",
+   "altura_do_centro_m": 1.75,
+   "materia": "esmalte",
+   "idade": 0.65,
+   "luz": null,
+   "nota": "Ferro esmaltado abaulado 5 mm."
+  },
+  {
+   "id": "n-d23",
+   "casa": "d23",
+   "atlas": "numeros",
+   "uv": [
+    0.4043,
+    0.38574,
+    0.77295,
+    0.51123
+   ],
+   "mm": [
+    440,
+    150
+   ],
+   "espessura_mm": 8,
+   "onde": "parede, ao lado da porta",
+   "altura_do_centro_m": 1.8,
+   "materia": "azulejo",
+   "idade": 0.45,
+   "luz": null,
+   "nota": "Quatro azulejos de 110 mm, borda pintada à mão."
+  },
+  {
+   "id": "n-d24",
+   "casa": "d24",
+   "atlas": "numeros",
+   "uv": [
+    0.00195,
+    0.2627,
+    0.42188,
+    0.38184
+   ],
+   "mm": [
+    501,
+    142
+   ],
+   "espessura_mm": 12,
+   "onde": "parede do jardim",
+   "altura_do_centro_m": 1.5,
+   "materia": "inox",
+   "idade": 0.1,
+   "luz": null,
+   "nota": "Inox escovado de 12 mm, em pinos, solto 8 mm."
+  },
+  {
+   "id": "n-d25",
+   "casa": "d25",
+   "atlas": "numeros",
+   "uv": [
+    0.00195,
+    0.41162,
+    0.07715,
+    0.99805
+   ],
+   "mm": [
+    90,
+    700
+   ],
+   "espessura_mm": 6,
+   "onde": "ripado do portão, em pé",
+   "altura_do_centro_m": 1.55,
+   "materia": "ferro",
+   "idade": 0.08,
+   "luz": null,
+   "nota": "Ferro preto de 6 mm, um número embaixo do outro."
+  },
+  {
+   "id": "n-d26",
+   "casa": "d26",
+   "atlas": "numeros",
+   "uv": [
+    0.19922,
+    0.04395,
+    0.39209,
+    0.15283
+   ],
+   "mm": [
+    230,
+    130
+   ],
+   "espessura_mm": 5,
+   "onde": "muro, no canto da infiltração",
+   "altura_do_centro_m": 1.7,
+   "materia": "esmalte",
+   "idade": 0.75,
+   "luz": null,
+   "nota": "A de sempre, azul. Lascada no furo."
+  },
+  {
+   "id": "n-d27",
+   "casa": "d27",
+   "atlas": "numeros",
+   "uv": [
+    0.76953,
+    0.07275,
+    0.97559,
+    0.14795
+   ],
+   "mm": [
+    246,
+    90
+   ],
+   "espessura_mm": 0.2,
+   "onde": "chapa da grade",
+   "altura_do_centro_m": 1.6,
+   "materia": "adesivo",
+   "idade": 0.4,
+   "luz": null,
+   "nota": "Quatro adesivos de loja de ferragem, colados sem régua."
+  },
+  {
+   "id": "n-d28",
+   "casa": "d28",
+   "atlas": "numeros",
+   "uv": [
+    0.73242,
+    0.15186,
+    0.98389,
+    0.26904
+   ],
+   "mm": [
+    300,
+    140
+   ],
+   "espessura_mm": 14,
+   "onde": "grade, amarrada com arame",
+   "altura_do_centro_m": 1.6,
+   "materia": "madeira",
+   "idade": 0.55,
+   "luz": null,
+   "nota": "Pinus de 14 mm, tinta de tecido."
+  },
+  {
+   "id": "n-d29",
+   "casa": "d29",
+   "atlas": "numeros",
+   "uv": [
+    0.00195,
+    0.15674,
+    0.33301,
+    0.25879
+   ],
+   "mm": [
+    395,
+    122
+   ],
+   "espessura_mm": 8,
+   "onde": "muro",
+   "altura_do_centro_m": 1.7,
+   "materia": "latao",
+   "idade": 0.55,
+   "luz": null,
+   "nota": "Latão fundido, um parafuso por número."
+  },
+  {
+   "id": "n-d30",
+   "casa": "d30",
+   "atlas": "numeros",
+   "uv": [
+    0.47266,
+    0.51514,
+    0.82471,
+    0.66602
+   ],
+   "mm": [
+    420,
+    180
+   ],
+   "espessura_mm": 20,
+   "onde": "coluna do portão",
+   "altura_do_centro_m": 1.75,
+   "materia": "pedra",
+   "idade": 0.15,
+   "luz": null,
+   "nota": "Granito cinza de 20 mm, letra cavada 2 mm e dourada."
+  },
+  {
+   "id": "n-d31",
+   "casa": "d31",
+   "atlas": "numeros",
+   "uv": [
+    0.08203,
+    0.64355,
+    0.46729,
+    0.82471
+   ],
+   "mm": [
+    460,
+    216
+   ],
+   "espessura_mm": 9,
+   "onde": "mureta, sob o sol do portão",
+   "altura_do_centro_m": 1.35,
+   "materia": "ferro",
+   "idade": 0.5,
+   "luz": null,
+   "nota": "Ferro batido de 9 mm, solda à vista, demão nova por cima da velha."
+  },
+  {
+   "id": "n-d32",
+   "casa": "d32",
+   "atlas": "placas",
+   "uv": [
+    0.00195,
+    0.04395,
+    0.60303,
+    0.29541
+   ],
+   "mm": [
+    860,
+    360
+   ],
+   "espessura_mm": 0,
+   "onde": "muro branco, pintado com molde",
+   "altura_do_centro_m": 1.3,
+   "materia": "spray",
+   "idade": 0.25,
+   "luz": null,
+   "nota": "Spray com molde vazado: borda fofa e um escorrido no 9."
+  },
+  {
+   "id": "n-e13",
+   "casa": "e13",
+   "atlas": "numeros",
+   "uv": [
+    0.47266,
+    0.66992,
+    0.81641,
+    0.82471
+   ],
+   "mm": [
+    410,
+    185
+   ],
+   "espessura_mm": 5,
+   "onde": "muro",
+   "altura_do_centro_m": 1.6,
+   "materia": "ferro",
+   "idade": 0.95,
+   "luz": null,
+   "nota": "O 3 caiu: ficou a parede mais clara no formato dele e os dois furos."
+  },
+  {
+   "id": "n-e14",
+   "casa": "e14",
+   "atlas": "numeros",
+   "uv": [
+    0.83008,
+    0.83057,
+    0.99756,
+    0.99805
+   ],
+   "mm": [
+    200,
+    200
+   ],
+   "espessura_mm": 8,
+   "onde": "mureta, ao lado do portão",
+   "altura_do_centro_m": 1.2,
+   "materia": "azulejo",
+   "idade": 0.4,
+   "luz": null,
+   "nota": "Azulejo único de 200 mm, trazido de viagem."
+  },
+  {
+   "id": "n-e15",
+   "casa": "e15",
+   "atlas": "numeros",
+   "uv": [
+    0.42578,
+    0.15186,
+    0.72754,
+    0.26904
+   ],
+   "mm": [
+    360,
+    140
+   ],
+   "espessura_mm": 40,
+   "onde": "muro, embutido",
+   "altura_do_centro_m": 1.7,
+   "materia": "plastico",
+   "idade": 0.05,
+   "luz": {
+    "cor": "#fff1d4",
+    "forca": 0.6
+   },
+   "nota": "Caixa preta com o número em acrílico leitoso, acende sozinha às 18h."
+  },
+  {
+   "id": "n-e16",
+   "casa": "e16",
+   "atlas": "numeros",
+   "uv": [
+    0.08203,
+    0.82861,
+    0.6543,
+    0.99805
+   ],
+   "mm": [
+    683,
+    202
+   ],
+   "espessura_mm": 15,
+   "onde": "muro de concreto, rente ao topo",
+   "altura_do_centro_m": 1.75,
+   "materia": "ferro",
+   "idade": 0.25,
+   "luz": null,
+   "nota": "Chapa branca de 15 mm, grande e baixa, como nas casas de 1959."
+  },
+  {
+   "id": "n-e17",
+   "casa": "e17",
+   "atlas": "numeros",
+   "uv": [
+    0.42578,
+    0.27295,
+    0.86475,
+    0.38184
+   ],
+   "mm": [
+    524,
+    130
+   ],
+   "espessura_mm": 20,
+   "onde": "grade, com fita de aço",
+   "altura_do_centro_m": 1.8,
+   "materia": "madeira",
+   "idade": 0.3,
+   "luz": null,
+   "nota": "Miniatura de prancha, resina por cima."
+  },
+  {
+   "id": "n-e18",
+   "casa": "e18",
+   "atlas": "numeros",
+   "uv": [
+    0.08203,
+    0.49707,
+    0.40039,
+    0.63965
+   ],
+   "mm": [
+    380,
+    170
+   ],
+   "espessura_mm": 3,
+   "onde": "muro amarelo",
+   "altura_do_centro_m": 1.7,
+   "materia": "chapa",
+   "idade": 0.35,
+   "luz": null,
+   "nota": "Os números sobem e descem na pauta."
+  },
+  {
+   "id": "n-e19",
+   "casa": "e19",
+   "atlas": "numeros",
+   "uv": [
+    0.39648,
+    0.07275,
+    0.76514,
+    0.14795
+   ],
+   "mm": [
+    440,
+    90
+   ],
+   "espessura_mm": 4,
+   "onde": "corredor, em cima das três caixas",
+   "altura_do_centro_m": 1.75,
+   "materia": "esmalte",
+   "idade": 0.5,
+   "luz": null,
+   "nota": "A do C é de outra loja: branco mais azulado."
+  },
+  {
+   "id": "correio-aluminio",
+   "casa": [
+    "d26",
+    "d27",
+    "e14"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.44141,
+    0.11328,
+    0.63428,
+    0.25439
+   ],
+   "mm": [
+    260,
+    190
+   ],
+   "espessura_mm": 90,
+   "onde": "grade ou muro, frente da caixa",
+   "altura_do_centro_m": 1.25,
+   "materia": "aluminio",
+   "idade": 0.4,
+   "luz": null,
+   "nota": "Caixa de loja: 260 x 190 x 90 mm. A portinha abre embaixo da linha."
+  },
+  {
+   "id": "correio-antiga",
+   "casa": [
+    "d23",
+    "d31"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.22656,
+    0.52637,
+    0.40479,
+    0.74902
+   ],
+   "mm": [
+    240,
+    300
+   ],
+   "espessura_mm": 120,
+   "onde": "mureta, frente da caixa",
+   "altura_do_centro_m": 1.1,
+   "materia": "esmalte",
+   "idade": 0.7,
+   "luz": null,
+   "nota": "Ferro esmaltado dos anos 40, 240 x 300 x 120 mm. Envelope, não a marca dos Correios."
+  },
+  {
+   "id": "correio-fenda",
+   "casa": [
+    "d22",
+    "d29",
+    "e16"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.75391,
+    0.04248,
+    0.97656,
+    0.10205
+   ],
+   "mm": [
+    300,
+    80
+   ],
+   "espessura_mm": 4,
+   "onde": "embutida no muro ou na porta",
+   "altura_do_centro_m": 1.0,
+   "materia": "latao",
+   "idade": 0.6,
+   "luz": null,
+   "nota": "Só a frente: a carta cai do lado de dentro. A tampa abre para dentro."
+  },
+  {
+   "id": "correio-casinha",
+   "casa": [
+    "d28",
+    "e18"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.00195,
+    0.47412,
+    0.20996,
+    0.68213
+   ],
+   "mm": [
+    280,
+    280
+   ],
+   "espessura_mm": 140,
+   "onde": "grade, frente da casinha",
+   "altura_do_centro_m": 1.3,
+   "materia": "madeira",
+   "idade": 0.5,
+   "luz": null,
+   "nota": "Feita na garagem: 280 x 280 x 140 mm. Passarinho já tentou morar."
+  },
+  {
+   "id": "correio-tres",
+   "casa": "e19",
+   "atlas": "avisos",
+   "uv": [
+    0.375,
+    0.2583,
+    0.74609,
+    0.42188
+   ],
+   "mm": [
+    500,
+    220
+   ],
+   "espessura_mm": 100,
+   "onde": "corredor, três frentes de caixa",
+   "altura_do_centro_m": 1.35,
+   "materia": "aluminio",
+   "idade": 0.5,
+   "luz": null,
+   "nota": "Três caixas de 160 x 220 x 100 mm. A do C está sem nome e cheia de folheto."
+  },
+  {
+   "id": "cao-1",
+   "casa": "d22",
+   "atlas": "avisos",
+   "uv": [
+    0.00195,
+    0.14941,
+    0.22461,
+    0.29785
+   ],
+   "mm": [
+    300,
+    200
+   ],
+   "espessura_mm": 2,
+   "onde": "chapa do portão",
+   "altura_do_centro_m": 1.45,
+   "materia": "esmalte",
+   "idade": 0.6,
+   "luz": null,
+   "nota": "O recado à caneta é de quem cansou de explicar."
+  },
+  {
+   "id": "cao-2",
+   "casa": "e15",
+   "atlas": "avisos",
+   "uv": [
+    0.00195,
+    0.01172,
+    0.19482,
+    0.14551
+   ],
+   "mm": [
+    260,
+    180
+   ],
+   "espessura_mm": 2,
+   "onde": "portão de chapa",
+   "altura_do_centro_m": 1.5,
+   "materia": "plastico",
+   "idade": 0.15,
+   "luz": null,
+   "nota": null
+  },
+  {
+   "id": "garagem-1",
+   "casa": [
+    "d26",
+    "e14",
+    "e17"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.61719,
+    0.59326,
+    0.91406,
+    0.78613
+   ],
+   "mm": [
+    400,
+    260
+   ],
+   "espessura_mm": 1.5,
+   "onde": "portão da garagem",
+   "altura_do_centro_m": 1.7,
+   "materia": "chapa",
+   "idade": 0.5,
+   "luz": null,
+   "nota": "Sem o sinal de trânsito oficial: só o texto."
+  },
+  {
+   "id": "garagem-2",
+   "casa": "e18",
+   "atlas": "avisos",
+   "uv": [
+    0.22656,
+    0.75293,
+    0.61279,
+    0.99805
+   ],
+   "mm": [
+    520,
+    330
+   ],
+   "espessura_mm": 0,
+   "onde": "pintado direto na chapa do portão",
+   "altura_do_centro_m": 1.4,
+   "materia": "tinta",
+   "idade": 0.55,
+   "luz": null,
+   "nota": "Sem fundo: é só tinta, com o relevo da chapa por baixo."
+  },
+  {
+   "id": "camera",
+   "casa": [
+    "d25",
+    "d30"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.22852,
+    0.11328,
+    0.43652,
+    0.25439
+   ],
+   "mm": [
+    280,
+    190
+   ],
+   "espessura_mm": 0.2,
+   "onde": "embaixo da câmera",
+   "altura_do_centro_m": 1.9,
+   "materia": "adesivo",
+   "idade": 0.3,
+   "luz": null,
+   "nota": null
+  },
+  {
+   "id": "vigilancia",
+   "casa": [
+    "e15",
+    "d30"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.75,
+    0.2583,
+    0.97266,
+    0.42188
+   ],
+   "mm": [
+    300,
+    220
+   ],
+   "espessura_mm": 2,
+   "onde": "muro, ao lado do portão",
+   "altura_do_centro_m": 2.0,
+   "materia": "plastico",
+   "idade": 0.2,
+   "luz": null,
+   "nota": "Empresa inventada. O telefone não existe: fixo não começa com 1."
+  },
+  {
+   "id": "cerca",
+   "casa": "d22",
+   "atlas": "avisos",
+   "uv": [
+    0.75391,
+    0.10596,
+    0.90234,
+    0.25439
+   ],
+   "mm": [
+    200,
+    200
+   ],
+   "espessura_mm": 2,
+   "onde": "fio de cima do muro",
+   "altura_do_centro_m": 2.15,
+   "materia": "plastico",
+   "idade": 0.5,
+   "luz": null,
+   "nota": null
+  },
+  {
+   "id": "palma",
+   "casa": "d29",
+   "atlas": "avisos",
+   "uv": [
+    0.19922,
+    0.0127,
+    0.34033,
+    0.10938
+   ],
+   "mm": [
+    190,
+    130
+   ],
+   "espessura_mm": 0.2,
+   "onde": "em cima da campainha",
+   "altura_do_centro_m": 1.45,
+   "materia": "papel",
+   "idade": 0.55,
+   "luz": null,
+   "nota": "Papel com durex largo; a caneta escorreu na chuva."
+  },
+  {
+   "id": "propaganda",
+   "casa": [
+    "d24",
+    "d31"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.3457,
+    0.02783,
+    0.53857,
+    0.10938
+   ],
+   "mm": [
+    260,
+    110
+   ],
+   "espessura_mm": 0.2,
+   "onde": "tampa da caixa de correio",
+   "altura_do_centro_m": 1.3,
+   "materia": "adesivo",
+   "idade": 0.35,
+   "luz": null,
+   "nota": null
+  },
+  {
+   "id": "costureira",
+   "casa": "d28",
+   "atlas": "avisos",
+   "uv": [
+    0.61719,
+    0.79004,
+    0.88428,
+    0.99805
+   ],
+   "mm": [
+    360,
+    280
+   ],
+   "espessura_mm": 8,
+   "onde": "grade",
+   "altura_do_centro_m": 1.6,
+   "materia": "madeira",
+   "idade": 0.5,
+   "luz": null,
+   "nota": "Compensado de 8 mm, pincel e caneta."
+  },
+  {
+   "id": "violao",
+   "casa": "e18",
+   "atlas": "avisos",
+   "uv": [
+    0.00195,
+    0.68604,
+    0.22266,
+    0.99805
+   ],
+   "mm": [
+    297,
+    420
+   ],
+   "espessura_mm": 0.2,
+   "onde": "janela, por dentro do vidro",
+   "altura_do_centro_m": 1.6,
+   "materia": "papel",
+   "idade": 0.3,
+   "luz": null,
+   "nota": null
+  },
+  {
+   "id": "gato",
+   "casa": [
+    "e13",
+    "d27"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.21484,
+    0.30176,
+    0.37061,
+    0.52246
+   ],
+   "mm": [
+    210,
+    297
+   ],
+   "espessura_mm": 0.2,
+   "onde": "poste e muro da casa fechada",
+   "altura_do_centro_m": 1.6,
+   "materia": "papel",
+   "idade": 0.5,
+   "luz": null,
+   "nota": "Franja de picote embaixo, com três tiras já arrancadas. O gato é o do muro da d31."
+  },
+  {
+   "id": "provedor",
+   "casa": "d27",
+   "atlas": "avisos",
+   "uv": [
+    0.54297,
+    0.02002,
+    0.66895,
+    0.08691
+   ],
+   "mm": [
+    170,
+    90
+   ],
+   "espessura_mm": 0.2,
+   "onde": "vidro da janela de cima",
+   "altura_do_centro_m": 4.0,
+   "materia": "adesivo",
+   "idade": 0.45,
+   "luz": null,
+   "nota": null
+  },
+  {
+   "id": "relogio",
+   "casa": [
+    "d22",
+    "d28",
+    "e13"
+   ],
+   "atlas": "avisos",
+   "uv": [
+    0.63867,
+    0.09082,
+    0.75,
+    0.25439
+   ],
+   "mm": [
+    150,
+    220
+   ],
+   "espessura_mm": 60,
+   "onde": "embutido no muro",
+   "altura_do_centro_m": 1.5,
+   "materia": "plastico",
+   "idade": 0.5,
+   "luz": null,
+   "nota": "Tampa do medidor. Sem marca de concessionária."
+  },
+  {
+   "id": "rua",
+   "casa": "rua",
+   "atlas": "avisos",
+   "uv": [
+    0.41016,
+    0.42578,
+    0.85547,
+    0.58936
+   ],
+   "mm": [
+    600,
+    220
+   ],
+   "espessura_mm": 1.5,
+   "onde": "poste da esquina e parede da primeira casa",
+   "altura_do_centro_m": 2.8,
+   "materia": "chapa",
+   "idade": 0.35,
+   "luz": null,
+   "nota": "Nome proposto por mim para a rua do jogo. Sem brasão da cidade."
+  },
+  {
+   "id": "aluga",
+   "casa": "e19",
+   "atlas": "placas",
+   "uv": [
+    0.00195,
+    0.29932,
+    0.49121,
+    0.99805
+   ],
+   "mm": [
+    700,
+    1000
+   ],
+   "espessura_mm": 1,
+   "onde": "portão, amarrada com arame",
+   "altura_do_centro_m": 1.6,
+   "materia": "chapa",
+   "idade": 0.3,
+   "luz": null,
+   "nota": "Chapa galvanizada impressa."
+  },
+  {
+   "id": "vende",
+   "casa": "e13",
+   "atlas": "placas",
+   "uv": [
+    0.49609,
+    0.29932,
+    0.98535,
+    0.99805
+   ],
+   "mm": [
+    700,
+    1000
+   ],
+   "espessura_mm": 1,
+   "onde": "muro, sobre o portão com cadeado",
+   "altura_do_centro_m": 1.7,
+   "materia": "chapa",
+   "idade": 0.95,
+   "luz": null,
+   "nota": "O telefone tem sete números: a placa está ali desde antes de mudarem."
+  },
+  {
+   "id": "quarto",
+   "casa": "d22",
+   "atlas": "placas",
+   "uv": [
+    0.60742,
+    0.05762,
+    0.94287,
+    0.29541
+   ],
+   "mm": [
+    480,
+    340
+   ],
+   "espessura_mm": 4,
+   "onde": "portão, por dentro do postigo",
+   "altura_do_centro_m": 1.5,
+   "materia": "papelao",
+   "idade": 0.45,
+   "luz": null,
+   "nota": "Papelão de caixa e pincel atômico. É o quarto da frente da ficha."
+  },
+  {
+   "id": "faixa-theo",
+   "casa": "d25",
+   "atlas": "faixas",
+   "uv": [
+    0.00195,
+    0.76172,
+    0.98682,
+    0.99805
+   ],
+   "mm": [
+    3000,
+    720
+   ],
+   "espessura_mm": 1,
+   "onde": "de um lado ao outro do portão ripado",
+   "altura_do_centro_m": 2.7,
+   "materia": "pano",
+   "idade": 0.1,
+   "luz": null,
+   "nota": "Pano pintado, quatro cordas. Fica até a chuva levar."
+  },
+  {
+   "id": "faixa-cida",
+   "casa": "d23",
+   "atlas": "faixas",
+   "uv": [
+    0.00195,
+    0.52148,
+    0.98682,
+    0.75781
+   ],
+   "mm": [
+    3000,
+    720
+   ],
+   "espessura_mm": 1,
+   "onde": "entre o poste e a árvore",
+   "altura_do_centro_m": 3.4,
+   "materia": "pano",
+   "idade": 0.25,
+   "luz": null,
+   "nota": "As letras apertam no fim: faltou espaço para o nome."
+  },
+  {
+   "id": "faixa-junina",
+   "casa": "rua",
+   "atlas": "faixas",
+   "uv": [
+    0.00195,
+    0.28125,
+    0.98682,
+    0.51758
+   ],
+   "mm": [
+    3000,
+    720
+   ],
+   "espessura_mm": 1,
+   "onde": "atravessada na rua, de poste a poste",
+   "altura_do_centro_m": 4.6,
+   "materia": "pano",
+   "idade": 0.2,
+   "luz": null,
+   "nota": "Sem data: serve todo ano, e serve mesmo."
+  }
+ ]
+}

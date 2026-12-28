@@ -28,6 +28,18 @@ PROD=[('Itororó','água mineral','garrafa, bar, mercado, geladeira','o córrego
 APP=[('Boobies','corrida','do Victor'),('MyFudi','entrega de comida','do Victor'),('Rio','loja e entrega','do Victor'),('Recado','mensagem e áudio','o que a gente manda, a palavra de antes'),('Baldeação','metrô, trem e ônibus','o verbo de todo dia'),('Por Onde','mapa e trânsito','a pergunta, sem interrogação'),('Magrela','bicicleta compartilhada','é como se chama a bicicleta'),('Zás','transferência na hora','mais rápido que dizer o CPF'),('Passa Adiante','coisa usada','sofá, geladeira, guitarra'),('Vitrola','música','também abre as rádios'),('Mural','fotos e vizinhos','a rede em que se posta foto da rua alagada'),('Pisca','vídeo curto','dura isso'),('Meia-Entrada','cinema, jogo e show','carteirinha não inclusa'),('Achei Vaga','estacionamento','otimista')]
 TIME=[('Cortinas','São Paulo','preto e branco','do Victor. Escudo com a cortina de teatro aberta'),('Coqueiros','São Paulo','verde','do Victor. Escudo com um coqueiro'),('Colegial','São Paulo','grená e cinza','nasceu num pátio de colégio, tem o estádio no alto do morro'),('Estivadores','Santos','azul-petróleo e areia','time do porto; branco inteiro, não'),('Caravela','São Paulo','vinho e azul','colônia portuguesa, bolinho no intervalo'),('Tecelão','Mooca','cobre e preto','time de fábrica de tecido, campo pequeno e lotado'),('Ferroviários do Brás','São Paulo','laranja e chumbo','campo ao lado da linha do trem'),('Bondinho','Rio de Janeiro','amarelo e preto','o rival que vem de ônibus'),('Garimpo','Belo Horizonte','ouro e marrom','torcida que canta sentada'),('Coxilha','Porto Alegre','bege e verde-escuro','joga na lama e gosta')]
 RAD=[('Pista Local','notícia e trânsito','a marginal tem a expressa e a local; ela sempre está na local'),('Arquibancada','futebol o dia inteiro','narração, mesa-redonda e reclamação'),('Laje','funk e baile','vinheta com eco de telhado'),('Bordão','samba e pagode','a corda grossa do violão, e a frase repetida'),('Porteira','sertanejo','abre às cinco da manhã'),('Bueiro','rock e punk','cabo ruim, som bom'),('Concreto','rap','a cidade como base'),('Cobogó','MPB e bossa','o tijolo vazado que deixa passar o vento'),('Estrobo','eletrônica','só faz sentido depois da meia-noite'),('Vigília','louvor e música religiosa, tratada com respeito','coral, órgão e palavra'),('Goteira','lo-fi e jazz de madrugada','para dirigir na chuva'),('Névoa','cloud rap e autorais','lugar para as faixas do Victor, se ele quiser')]
+# terceira leva (letreiros3.py): entram no fim, para não mexer no índice de ninguém
+NOVAS='''cinema|CINE CURIANGO|#1a1d22|#ff6a40|limelight|4
+otica|ÓTICA MEIO GRAU|#d9cbb8|#1d2a44|righteous|0
+farmacia|Farmácia Dona Cotinha|#f1ead8|#7a1f2b|abril|2
+cafe|compasso|#3a3f45|#e8e1d1|righteous|0
+salao|Salão Dona Iracy|#f6d7da|#a3215a|lobster|2
+tatuagem|CASA NANQUIM|#111112|#f3f0ea|bebas|4
+restaurante|Grão de Sal|#2d5c4b|#f4e6bf|alfa|0
+chaveiro|VOLTA E MEIA|#d63a22|#fff3d6|alfa|0
+lavanderia|Lavanderia Varal|#e2e4df|#2f7fa8|righteous|0
+sapataria|Sapataria Cadarço|#3a2418|#f0ddb0|abril|2
+sorveteria|Sorvetes Itaúna|#f7f1df|#d6452f|shrikhand|1'''.split('\n')
 def main():
     s=open(CIT).read(); i=s.index('const BRANDS = ['); bl=s[i:s.index('];',i)]
     br=[tuple(a or b for a,b in re.findall(r"'([^']*)'|\"([^\"]*)\"",x)) for x in re.findall(r"\[((?:'[^']*'|\"[^\"]*\")(?:,\s*'[^']*'){3})\]",bl)]
@@ -35,7 +47,7 @@ def main():
     for k,(n,bg,fg,ic) in enumerate(br):
         p=PAU[k]; c=p[2] if len(p)>2 else (bg,fg,ic); ramo=RAMOS[k//4] if k<32 else RAMOS[(k-32)%8]
         pau.append(dict(indice=k,ramo=ramo,antes=n,nome=p[0] or n,muda=bool(p[0]),porque=p[1],fundo=c[0],tinta=c[1],simbolo=c[2]))
-    o=open(M+'/../obra/js/letreiros.js').read(); L=o[o.index('`')+1:o.index('`;')].split('\n'); aug=[];txt=[]
+    o=open(M+'/../obra/js/letreiros.js').read(); L=o[o.index('`')+1:o.index('`;')].split('\n'); L+=[n for n in NOVAS if n not in L]; aug=[];txt=[]
     for k,l in enumerate(L):
         r=l.split('|'); r[1]=VOLTA.get(r[1],r[1]); novo=AUG.get(r[1])   # a Obra já aplicou os nomes: desfaz para guardar o antes e o depois
         aug.append(dict(indice=k,ramo=r[0],antes=r[1],nome=novo[0] if novo else r[1],muda=bool(novo),porque=novo[1] if novo else 'fica',fundo=r[2],tinta=r[3],fonte=r[4],desenho=int(r[5])))

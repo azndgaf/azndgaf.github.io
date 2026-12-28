@@ -55,6 +55,12 @@ Abrir `marcas.html`. Tudo em `marcas.json`: nome, dono, ano, faixa, cores, ideia
 **Conferência das marcas.** Busca comum na web, sem achar produto igual no mesmo ramo: Bom Pasto, Dois Compadres, Guaraci, Fulô, Lavadeira, Juízo, Panelaço, Vento Leste, Alvura, Braba, Pau-a-Pique, Engenho Novo, Panela Preta, Nevasca, Plantão, Tatame, Maruim, Rua de Baixo, Cachoeira, Madureira, Folgado. Busca de loja não é registro: antes de vender o jogo, alguém precisa olhar no INPI. **As outras marcas não tiveram busca**, nem as bandeiras de cartão (farol, trilha, cata-vento, vintém) e os vinhos.
 **Régua de cor (Victor, 28/12): próxima do ramo, nunca a mesma da empresa real.** Trocadas por isso: MyFudi (laranja e creme), Boobies (cinza-chumbo, laranja só na palavra), São Tomé, IOWNU, Vale Almoço, Viva-Voz, Jabuca, Casa Própria, Geada, Unha e Carne, Plantão, Madrugadeiro, Braba, Engenho Novo, Dois Compadres, Folgado, Meio-Dia, Maruim, Carretel, Quatrocentão, Meridiano, Petrogama, Trevo Novo, Barulho, Lanches Recreio, Panelaço, Girândola, Domingo e Duas Mãos. A comparação foi pelo que eu conheço de cada empresa, sem abrir manual de marca. Em salgadinho, saiu também o triângulo.
 
+## Cinema e rua de casas
+- **Cine Curiango** (`i1475`): ficha em `letreiros/letreiros.json`, arte dos cinco cartazes em `cinema/cartaz-N.webp` (700 x 1.000 mm; `-dados`: R relevo da dobra, G brilho). Gerador `ferramentas/cartazes.py`. Longe dos nomes que o endereço já teve na vida real.
+- **Rua de casas:** `casas/casas.json` e quatro atlas de 2.048 px. 44 peças, cada uma com `uv`, medida em mm, matéria, altura e a casa em que vai (ids de `rua-casas-fase2.json`). `-dados`: R relevo, G aspereza, B metal. Gerador `ferramentas/casas.py`.
+- **Telefone:** sempre 1155-0142. Fixo no Brasil não começa com 1, então não toca na casa de ninguém. A placa velha tem sete números de propósito.
+- A terceira leva de lojas está em `ferramentas/letreiros3.py`. Loja sem lote respeita 1,5 m² e cabe em qualquer frente.
+
 ## Dinheiro
 Abrir `dinheiro.html`; dados em `dinheiro.json`; direção em `DINHEIRO.md`. Emissor inventado, **Tesouro da Garoa**, 156 x 66 mm.
 - Notas: `dinheiro/<valor>-<estado>-<frente|verso>.webp`, 1.024 x 433. Bichos: 2 beta, 5 pombo, 10 galinha caipira, 20 gorila, 50 gato, 100 piranha, 200 caramelo. Estados: nova, circulada, surrada, durex, molhada.

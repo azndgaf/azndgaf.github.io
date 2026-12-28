@@ -9228,6 +9228,4329 @@
      }
     }
    ]
+  },
+  {
+   "id": "cine-curiango",
+   "nome": "Cine Curiango",
+   "ramo": "cinema",
+   "lote": "i1475",
+   "terreo": 1,
+   "desde": 1964,
+   "ideia": "Curiango é passarinho que só acorda de noite. A última sessão também.",
+   "nome_no_atlas_de_hoje": "GALERIA MEIO-FIO",
+   "frente_mm": 7000,
+   "anuncio_m2": 3.83,
+   "limite_m2": 4.0,
+   "irregular": null,
+   "obs": "Substitui o letreiro provisório. O vão pode ir a 11,2 m, como propõe a Cidade: aí os quadros de cartaz abrem para ±4,6 m e ±3,7 m.",
+   "pecas": [
+    {
+     "id": "nome",
+     "tecnica": "neon de vidro",
+     "tipo": 5,
+     "onde": "na testa da marquise",
+     "centro_mm": {
+      "x": 0,
+      "z": 3560
+     },
+     "largura_mm": 4169,
+     "altura_mm": 573,
+     "fundo_mm": 90,
+     "anuncio_na_fachada": true,
+     "luz": {
+      "cor": "#ff6a40",
+      "forca": 1.0
+     },
+     "idade": 0.6,
+     "defeito": "o N apaga e volta quando o ônibus passa",
+     "fabricar": "Letra-canal: caixa de chapa de 60 mm pintada de creme, aberta na frente, com o tubo de neon de 13 mm correndo no meio dela. A ave é latão recortado de 6 mm.",
+     "montagem": {
+      "suportes": [
+       [
+        -1176,
+        140
+       ],
+       [
+        -1370,
+        85
+       ],
+       [
+        -1364,
+        -144
+       ],
+       [
+        -1166,
+        -174
+       ],
+       [
+        -691,
+        143
+       ],
+       [
+        -715,
+        -119
+       ],
+       [
+        -924,
+        -167
+       ],
+       [
+        -975,
+        92
+       ],
+       [
+        -472,
+        -137
+       ],
+       [
+        -470,
+        96
+       ],
+       [
+        -271,
+        136
+       ],
+       [
+        -262,
+        -63
+       ],
+       [
+        -224,
+        -210
+       ],
+       [
+        -27,
+        92
+       ],
+       [
+        -18,
+        -137
+       ],
+       [
+        290,
+        17
+       ],
+       [
+        153,
+        -204
+       ],
+       [
+        360,
+        -129
+       ],
+       [
+        186,
+        -162
+       ],
+       [
+        308,
+        158
+       ],
+       [
+        349,
+        -50
+       ],
+       [
+        482,
+        -207
+       ],
+       [
+        925,
+        -204
+       ],
+       [
+        769,
+        -20
+       ],
+       [
+        615,
+        166
+       ],
+       [
+        621,
+        -203
+       ],
+       [
+        649,
+        44
+       ],
+       [
+        891,
+        -82
+       ],
+       [
+        924,
+        143
+       ],
+       [
+        1371,
+        140
+       ],
+       [
+        1175,
+        76
+       ],
+       [
+        1189,
+        -161
+       ],
+       [
+        1395,
+        -144
+       ],
+       [
+        1420,
+        -55
+       ],
+       [
+        1420,
+        -203
+       ],
+       [
+        1768,
+        166
+       ],
+       [
+        1941,
+        9
+       ],
+       [
+        1829,
+        -199
+       ],
+       [
+        1660,
+        -72
+       ]
+      ],
+      "saida_do_cabo": [
+       2024,
+       256
+      ],
+      "alimentacao": "transformador de alta tensão",
+      "pinos": [
+       [
+        -536,
+        163
+       ],
+       [
+        -331,
+        -101
+       ],
+       [
+        -1025,
+        163
+       ],
+       [
+        -909,
+        -206
+       ],
+       [
+        -1432,
+        111
+       ],
+       [
+        -1330,
+        -207
+       ],
+       [
+        1120,
+        110
+       ],
+       [
+        1416,
+        -124
+       ],
+       [
+        1618,
+        115
+       ],
+       [
+        1714,
+        -208
+       ],
+       [
+        -80,
+        163
+       ],
+       [
+        36,
+        -206
+       ],
+       [
+        621,
+        166
+       ],
+       [
+        920,
+        -207
+       ],
+       [
+        298,
+        129
+       ],
+       [
+        480,
+        -206
+       ],
+       [
+        -2007,
+        176
+       ],
+       [
+        -1979,
+        88
+       ],
+       [
+        -1888,
+        191
+       ],
+       [
+        -1855,
+        88
+       ],
+       [
+        -1670,
+        191
+       ],
+       [
+        -1638,
+        88
+       ],
+       [
+        -1804,
+        191
+       ],
+       [
+        -1721,
+        89
+       ],
+       [
+        -1945,
+        41
+       ],
+       [
+        -1755,
+        -105
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "nome-caixa",
+       "material": "chapa",
+       "cor": "#1a1d22"
+      },
+      {
+       "id": "nome-friso",
+       "material": "pintura",
+       "cor": "#c9a14a"
+      },
+      {
+       "id": "nome-letra",
+       "material": "caixa",
+       "cor": "#e9dfc6"
+      },
+      {
+       "id": "nome-cine",
+       "material": "caixa",
+       "cor": "#c9a14a"
+      },
+      {
+       "id": "nome-tubo",
+       "material": "tubo",
+       "cor": "#ff5a34",
+       "tubo_mm": 13,
+       "comprimento_mm": 6915,
+       "trechos": 14
+      },
+      {
+       "id": "nome-ave",
+       "material": "caixa",
+       "cor": "#c9a14a"
+      }
+     ],
+     "svg": {
+      "grupo": "nome",
+      "origem": [
+       2104.4,
+       306.5
+      ]
+     }
+    },
+    {
+     "id": "programa",
+     "tecnica": "luminoso de acrílico",
+     "tipo": 1,
+     "onde": "embaixo do nome, painel de letra trocada à mão",
+     "centro_mm": {
+      "x": 0,
+      "z": 2990
+     },
+     "largura_mm": 3420,
+     "altura_mm": 420,
+     "fundo_mm": 150,
+     "anuncio_na_fachada": true,
+     "luz": {
+      "cor": "#fff3cf",
+      "forca": 0.9
+     },
+     "idade": 0.55,
+     "defeito": "faltou o til: a caixa de letras só tem dois",
+     "fabricar": "Letra solta de acrílico preto de 3 mm, encaixada em trilho. Cada uma levemente torta: até 1 grau e 2 mm fora da linha.",
+     "montagem": {
+      "tubos_de_luz": [
+       [
+        [
+         -1573,
+         -140
+        ],
+        [
+         1573,
+         -140
+        ]
+       ],
+       [
+        [
+         -1573,
+         0
+        ],
+        [
+         1573,
+         0
+        ]
+       ],
+       [
+        [
+         -1573,
+         140
+        ],
+        [
+         1573,
+         140
+        ]
+       ]
+      ],
+      "emenda_do_acrilico_x": [
+       0
+      ],
+      "parafusos": [
+       [
+        -1650,
+        -160
+       ],
+       [
+        -1650,
+        160
+       ],
+       [
+        -825,
+        -160
+       ],
+       [
+        -825,
+        160
+       ],
+       [
+        0,
+        -160
+       ],
+       [
+        0,
+        160
+       ],
+       [
+        825,
+        -160
+       ],
+       [
+        825,
+        160
+       ],
+       [
+        1650,
+        -160
+       ],
+       [
+        1650,
+        160
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "programa-caixa",
+       "material": "chapa",
+       "cor": "#8f9396"
+      },
+      {
+       "id": "programa-acrilico",
+       "material": "acrilico",
+       "cor": "#f6f0dc"
+      },
+      {
+       "id": "programa-trilho",
+       "material": "acrilico_opaco",
+       "cor": "#cfc7ad"
+      },
+      {
+       "id": "programa-letra",
+       "material": "acrilico_opaco",
+       "cor": "#17181b"
+      }
+     ],
+     "svg": {
+      "grupo": "programa",
+      "origem": [
+       1730.0,
+       863.0
+      ]
+     }
+    },
+    {
+     "id": "moldura-1",
+     "tecnica": "letra-caixa",
+     "tipo": 3,
+     "onde": "parede da entrada, quadro de cartaz 1",
+     "centro_mm": {
+      "x": -2950,
+      "z": 1560
+     },
+     "largura_mm": 820,
+     "altura_mm": 1130,
+     "fundo_mm": 60,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#fff1d6",
+      "forca": 0.35
+     },
+     "idade": 0.5,
+     "defeito": null,
+     "fabricar": "Caixa de latão com vidro e chave. A arte de 700 x 1.000 mm é cinema/cartaz-1.webp; a lâmpada é um tubo de 60 cm em cima, por dentro.",
+     "montagem": {
+      "parafusos": [
+       [
+        -350,
+        -515
+       ],
+       [
+        -350,
+        515
+       ],
+       [
+        350,
+        -515
+       ],
+       [
+        350,
+        515
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "moldura-1-moldura",
+       "material": "chapa",
+       "cor": "#b08a44"
+      },
+      {
+       "id": "moldura-1-fundo",
+       "material": "papel",
+       "cor": "#efe9da"
+      },
+      {
+       "id": "moldura-1-titulo",
+       "material": "papel",
+       "cor": "#2a2c30"
+      }
+     ],
+     "svg": {
+      "grupo": "moldura-1",
+      "origem": [
+       430.0,
+       1698.0
+      ]
+     }
+    },
+    {
+     "id": "moldura-2",
+     "tecnica": "letra-caixa",
+     "tipo": 3,
+     "onde": "parede da entrada, quadro de cartaz 2",
+     "centro_mm": {
+      "x": -2030,
+      "z": 1560
+     },
+     "largura_mm": 820,
+     "altura_mm": 1130,
+     "fundo_mm": 60,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#fff1d6",
+      "forca": 0.35
+     },
+     "idade": 0.5,
+     "defeito": "uma tacha caiu e o canto de baixo dobrou",
+     "fabricar": "Caixa de latão com vidro e chave. A arte de 700 x 1.000 mm é cinema/cartaz-2.webp; a lâmpada é um tubo de 60 cm em cima, por dentro.",
+     "montagem": {
+      "parafusos": [
+       [
+        -350,
+        -515
+       ],
+       [
+        -350,
+        515
+       ],
+       [
+        350,
+        -515
+       ],
+       [
+        350,
+        515
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "moldura-2-moldura",
+       "material": "chapa",
+       "cor": "#b08a44"
+      },
+      {
+       "id": "moldura-2-fundo",
+       "material": "papel",
+       "cor": "#efe9da"
+      },
+      {
+       "id": "moldura-2-titulo",
+       "material": "papel",
+       "cor": "#2a2c30"
+      }
+     ],
+     "svg": {
+      "grupo": "moldura-2",
+      "origem": [
+       430.0,
+       2888.0
+      ]
+     }
+    },
+    {
+     "id": "moldura-3",
+     "tecnica": "letra-caixa",
+     "tipo": 3,
+     "onde": "parede da entrada, quadro de cartaz 3",
+     "centro_mm": {
+      "x": 2030,
+      "z": 1560
+     },
+     "largura_mm": 820,
+     "altura_mm": 1130,
+     "fundo_mm": 60,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#fff1d6",
+      "forca": 0.35
+     },
+     "idade": 0.5,
+     "defeito": null,
+     "fabricar": "Caixa de latão com vidro e chave. A arte de 700 x 1.000 mm é cinema/cartaz-3.webp; a lâmpada é um tubo de 60 cm em cima, por dentro.",
+     "montagem": {
+      "parafusos": [
+       [
+        -350,
+        -515
+       ],
+       [
+        -350,
+        515
+       ],
+       [
+        350,
+        -515
+       ],
+       [
+        350,
+        515
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "moldura-3-moldura",
+       "material": "chapa",
+       "cor": "#b08a44"
+      },
+      {
+       "id": "moldura-3-fundo",
+       "material": "papel",
+       "cor": "#efe9da"
+      },
+      {
+       "id": "moldura-3-titulo",
+       "material": "papel",
+       "cor": "#2a2c30"
+      }
+     ],
+     "svg": {
+      "grupo": "moldura-3",
+      "origem": [
+       430.0,
+       4078.0
+      ]
+     }
+    },
+    {
+     "id": "moldura-4",
+     "tecnica": "letra-caixa",
+     "tipo": 3,
+     "onde": "parede da entrada, quadro de cartaz 4",
+     "centro_mm": {
+      "x": 2950,
+      "z": 1560
+     },
+     "largura_mm": 820,
+     "altura_mm": 1130,
+     "fundo_mm": 60,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#fff1d6",
+      "forca": 0.35
+     },
+     "idade": 0.5,
+     "defeito": "vidro riscado de chave",
+     "fabricar": "Caixa de latão com vidro e chave. A arte de 700 x 1.000 mm é cinema/cartaz-4.webp; a lâmpada é um tubo de 60 cm em cima, por dentro.",
+     "montagem": {
+      "parafusos": [
+       [
+        -350,
+        -515
+       ],
+       [
+        -350,
+        515
+       ],
+       [
+        350,
+        -515
+       ],
+       [
+        350,
+        515
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "moldura-4-moldura",
+       "material": "chapa",
+       "cor": "#b08a44"
+      },
+      {
+       "id": "moldura-4-fundo",
+       "material": "papel",
+       "cor": "#efe9da"
+      },
+      {
+       "id": "moldura-4-titulo",
+       "material": "papel",
+       "cor": "#2a2c30"
+      }
+     ],
+     "svg": {
+      "grupo": "moldura-4",
+      "origem": [
+       430.0,
+       5268.0
+      ]
+     }
+    },
+    {
+     "id": "bilheteria",
+     "tecnica": "letra-caixa",
+     "tipo": 3,
+     "onde": "por dentro da entrada, sobre o guichê",
+     "centro_mm": {
+      "x": 700,
+      "z": 2330
+     },
+     "largura_mm": 1150,
+     "altura_mm": 116,
+     "fundo_mm": 18,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.6,
+     "defeito": null,
+     "fabricar": "Latão de 18 mm sobre mármore, com o polido só onde a mão alcança.",
+     "montagem": {
+      "pinos": [
+       [
+        262,
+        50
+       ],
+       [
+        293,
+        -51
+       ],
+       [
+        -231,
+        50
+       ],
+       [
+        -200,
+        -51
+       ],
+       [
+        -571,
+        50
+       ],
+       [
+        -540,
+        -51
+       ],
+       [
+        -431,
+        51
+       ],
+       [
+        -400,
+        -51
+       ],
+       [
+        -341,
+        50
+       ],
+       [
+        -310,
+        -51
+       ],
+       [
+        401,
+        51
+       ],
+       [
+        433,
+        -51
+       ],
+       [
+        -95,
+        50
+       ],
+       [
+        -63,
+        -51
+       ],
+       [
+        143,
+        50
+       ],
+       [
+        174,
+        -51
+       ],
+       [
+        38,
+        50
+       ],
+       [
+        70,
+        -51
+       ],
+       [
+        519,
+        41
+       ],
+       [
+        569,
+        -51
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "bilheteria-letra",
+       "material": "caixa",
+       "cor": "#c9a14a"
+      }
+     ],
+     "svg": {
+      "grupo": "bilheteria",
+      "origem": [
+       595.0,
+       5952.5
+      ]
+     }
+    },
+    {
+     "id": "guiche",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "vidro do guichê, por dentro da entrada",
+     "centro_mm": {
+      "x": 700,
+      "z": 1420
+     },
+     "largura_mm": 330,
+     "altura_mm": 353,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.4,
+     "defeito": null,
+     "fabricar": "O aviso é escrito à caneta num papel colado por dentro com durex.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "guiche-arco",
+       "material": "vinil",
+       "cor": "#efe6cf"
+      },
+      {
+       "id": "guiche-furos",
+       "material": "vinil",
+       "cor": "#efe6cf"
+      },
+      {
+       "id": "guiche-nota",
+       "material": "papel",
+       "cor": "#f2efe6"
+      },
+      {
+       "id": "guiche-aviso",
+       "material": "papel",
+       "cor": "#17171a"
+      }
+     ],
+     "svg": {
+      "grupo": "guiche",
+      "origem": [
+       185.0,
+       6207.5
+      ]
+     }
+    },
+    {
+     "id": "tabela",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "por dentro da entrada, ao lado do guichê",
+     "centro_mm": {
+      "x": 1340,
+      "z": 1500
+     },
+     "largura_mm": 548,
+     "altura_mm": 728,
+     "fundo_mm": 25,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.55,
+     "defeito": "o segundo E de MEIA é um 3 virado",
+     "fabricar": "Feltro com canaleta. A coluna da direita fica vazia: o preço vem de precos.json.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "tabela-quadro",
+       "material": "chapa",
+       "cor": "#17382b"
+      },
+      {
+       "id": "tabela-moldura",
+       "material": "madeira",
+       "cor": "#b08a44"
+      },
+      {
+       "id": "tabela-texto",
+       "material": "pintura",
+       "cor": "#e8dfc4"
+      }
+     ],
+     "svg": {
+      "grupo": "tabela",
+      "origem": [
+       294.0,
+       6846.5
+      ]
+     }
+    },
+    {
+     "id": "sessao",
+     "tecnica": "painel de LED",
+     "tipo": 7,
+     "onde": "por dentro da entrada, no alto",
+     "centro_mm": {
+      "x": 0,
+      "z": 2660
+     },
+     "largura_mm": 900,
+     "altura_mm": 150,
+     "fundo_mm": 50,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#ffb02a",
+      "forca": 0.3
+     },
+     "idade": 0.3,
+     "defeito": "o relógio dele anda quatro minutos atrasado",
+     "fabricar": "Módulo âmbar P10 em caixa preta, preso embaixo da marquise.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "sessao-caixa",
+       "material": "chapa",
+       "cor": "#0c0c0d"
+      },
+      {
+       "id": "sessao-texto",
+       "material": "led_ponto",
+       "cor": "#ffb02a"
+      }
+     ],
+     "svg": {
+      "grupo": "sessao",
+      "origem": [
+       470.0,
+       7345.5
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": -600,
+      "z": 1400
+     },
+     "largura_mm": 378,
+     "altura_mm": 323,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-ave",
+       "material": "vinil",
+       "cor": "#e9dfc6"
+      },
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#e9dfc6"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       209.0,
+       7655.9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "flor-da-augusta",
+   "nome": "Panificadora Flor da Augusta",
+   "ramo": "padaria",
+   "lote": "o1",
+   "terreo": 2,
+   "desde": 1962,
+   "ideia": "O pão sai às cinco da tarde e a rua inteira sabe.",
+   "nome_no_atlas_de_hoje": "Panificadora Flor da Augusta",
+   "frente_mm": 4400,
+   "anuncio_m2": 2.11,
+   "limite_m2": 4.0,
+   "irregular": null,
+   "obs": null,
+   "pecas": [
+    {
+     "id": "luminoso",
+     "tecnica": "luminoso de acrílico",
+     "tipo": 1,
+     "onde": "fachada",
+     "centro_mm": {
+      "x": 0,
+      "z": 3130
+     },
+     "largura_mm": 3300,
+     "altura_mm": 640,
+     "fundo_mm": 150,
+     "anuncio_na_fachada": true,
+     "luz": {
+      "cor": "#ffe3a0",
+      "forca": 0.85
+     },
+     "idade": 0.6,
+     "defeito": "o acrílico escureceu em cima dos tubos: duas faixas mais claras no meio",
+     "fabricar": "Caixa de chapa dobrada com três tubos. A barra marrom é vinil por cima.",
+     "montagem": {
+      "tubos_de_luz": [
+       [
+        [
+         -1518,
+         -240
+        ],
+        [
+         1518,
+         -240
+        ]
+       ],
+       [
+        [
+         -1518,
+         -80
+        ],
+        [
+         1518,
+         -80
+        ]
+       ],
+       [
+        [
+         -1518,
+         80
+        ],
+        [
+         1518,
+         80
+        ]
+       ],
+       [
+        [
+         -1518,
+         240
+        ],
+        [
+         1518,
+         240
+        ]
+       ]
+      ],
+      "emenda_do_acrilico_x": [
+       0
+      ],
+      "parafusos": [
+       [
+        -1590,
+        -270
+       ],
+       [
+        -1590,
+        270
+       ],
+       [
+        -795,
+        -270
+       ],
+       [
+        -795,
+        270
+       ],
+       [
+        0,
+        -270
+       ],
+       [
+        0,
+        270
+       ],
+       [
+        795,
+        -270
+       ],
+       [
+        795,
+        270
+       ],
+       [
+        1590,
+        -270
+       ],
+       [
+        1590,
+        270
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "luminoso-caixa",
+       "material": "chapa",
+       "cor": "#8f9396"
+      },
+      {
+       "id": "luminoso-acrilico",
+       "material": "acrilico",
+       "cor": "#f3dfae"
+      },
+      {
+       "id": "luminoso-barra",
+       "material": "acrilico_opaco",
+       "cor": "#8c2f1b"
+      },
+      {
+       "id": "luminoso-nome",
+       "material": "acrilico_opaco",
+       "cor": "#8c2f1b"
+      },
+      {
+       "id": "luminoso-sombra",
+       "material": "acrilico_opaco",
+       "cor": "#d9a441"
+      },
+      {
+       "id": "luminoso-sub",
+       "material": "acrilico_opaco",
+       "cor": "#f3dfae"
+      },
+      {
+       "id": "luminoso-flor",
+       "material": "acrilico_opaco",
+       "cor": "#c65a2a"
+      },
+      {
+       "id": "luminoso-miolo",
+       "material": "acrilico_opaco",
+       "cor": "#f3dfae"
+      }
+     ],
+     "svg": {
+      "grupo": "luminoso",
+      "origem": [
+       1670.0,
+       340.0
+      ]
+     }
+    },
+    {
+     "id": "fornada",
+     "tecnica": "neon de vidro",
+     "tipo": 5,
+     "onde": "por dentro do vidro, no alto",
+     "centro_mm": {
+      "x": 1300,
+      "z": 2150
+     },
+     "largura_mm": 870,
+     "altura_mm": 361,
+     "fundo_mm": 45,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#ffb347",
+      "forca": 0.55
+     },
+     "idade": 0.45,
+     "defeito": null,
+     "fabricar": "Só acende quando sai fornada, às 6h e às 17h. Tubo de 10 mm em fundo de chapa preta.",
+     "montagem": {
+      "suportes": [
+       [
+        -344,
+        -99
+       ],
+       [
+        -332,
+        -38
+       ],
+       [
+        -294,
+        -68
+       ],
+       [
+        -239,
+        -37
+       ],
+       [
+        -179,
+        -52
+       ],
+       [
+        -121,
+        -66
+       ],
+       [
+        -38,
+        -36
+       ],
+       [
+        -13,
+        -124
+       ],
+       [
+        13,
+        -50
+       ],
+       [
+        112,
+        -59
+       ],
+       [
+        239,
+        -72
+       ],
+       [
+        224,
+        27
+       ],
+       [
+        315,
+        27
+       ],
+       [
+        262,
+        -32
+       ],
+       [
+        325,
+        -59
+       ]
+      ],
+      "saida_do_cabo": [
+       375,
+       126
+      ],
+      "alimentacao": "transformador de alta tensão",
+      "parafusos": [
+       [
+        -375,
+        -155
+       ],
+       [
+        -375,
+        106
+       ],
+       [
+        375,
+        -155
+       ],
+       [
+        375,
+        106
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "fornada-base",
+       "material": "chapa",
+       "cor": "#1c1613"
+      },
+      {
+       "id": "fornada-texto",
+       "material": "tubo",
+       "cor": "#ffb347",
+       "tubo_mm": 10,
+       "comprimento_mm": 2397,
+       "trechos": 16
+      }
+     ],
+     "svg": {
+      "grupo": "fornada",
+      "origem": [
+       455.0,
+       876.0
+      ]
+     }
+    },
+    {
+     "id": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "cavalete na calçada",
+     "centro_mm": {
+      "x": 1550,
+      "z": 560
+     },
+     "largura_mm": 540,
+     "altura_mm": 860,
+     "fundo_mm": 40,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": "giz borrado na altura da mão",
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "giz-moldura",
+       "material": "madeira",
+       "cor": "#5b3a22"
+      },
+      {
+       "id": "giz-quadro",
+       "material": "chapa",
+       "cor": "#23282a"
+      },
+      {
+       "id": "giz-texto",
+       "material": "giz",
+       "cor": "#efe9dc"
+      }
+     ],
+     "svg": {
+      "grupo": "giz",
+      "origem": [
+       290.0,
+       1570.9
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1450
+     },
+     "largura_mm": 213,
+     "altura_mm": 89,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.4,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#f3dfae"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       126.6,
+       2112.2
+      ]
+     }
+    },
+    {
+     "id": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro, bandeiras de cartão",
+     "centro_mm": {
+      "x": 0,
+      "z": 1010
+     },
+     "largura_mm": 278,
+     "altura_mm": 122,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": "uma descolada, com a cola escura no lugar",
+     "fabricar": "Seis adesivos soltos, cada um de um ano: não alinhe com régua.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "cartoes-b0",
+       "material": "vinil",
+       "cor": "#24476b"
+      },
+      {
+       "id": "cartoes-b1",
+       "material": "vinil",
+       "cor": "#7a3b22"
+      },
+      {
+       "id": "cartoes-b2",
+       "material": "vinil",
+       "cor": "#e9dfc6"
+      },
+      {
+       "id": "cartoes-b3",
+       "material": "vinil",
+       "cor": "#b98a2e"
+      },
+      {
+       "id": "cartoes-b4",
+       "material": "vinil",
+       "cor": "#e6cb45"
+      },
+      {
+       "id": "cartoes-b5",
+       "material": "vinil",
+       "cor": "#1d3a8a"
+      },
+      {
+       "id": "cartoes-claro",
+       "material": "vinil",
+       "cor": "#fbf4e2"
+      },
+      {
+       "id": "cartoes-escuro",
+       "material": "vinil",
+       "cor": "#3a1206"
+      }
+     ],
+     "svg": {
+      "grupo": "cartoes",
+      "origem": [
+       159.0,
+       2270.7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "drogaria-sossego",
+   "nome": "Drogaria Sossego",
+   "ramo": "farmácia",
+   "lote": "p1562",
+   "terreo": 5,
+   "desde": 1976,
+   "ideia": "Aberta quando a dor aperta.",
+   "nome_no_atlas_de_hoje": "Drogaria Sossego",
+   "frente_mm": 6200,
+   "anuncio_m2": 2.36,
+   "limite_m2": 4.0,
+   "irregular": null,
+   "obs": null,
+   "pecas": [
+    {
+     "id": "fachada",
+     "tecnica": "letra-caixa com luz",
+     "tipo": 4,
+     "onde": "fachada",
+     "centro_mm": {
+      "x": 0,
+      "z": 3150
+     },
+     "largura_mm": 3700,
+     "altura_mm": 620,
+     "fundo_mm": 70,
+     "anuncio_na_fachada": true,
+     "luz": {
+      "cor": "#d8fff0",
+      "forca": 0.9
+     },
+     "idade": 0.35,
+     "defeito": "o segundo S mais azulado: trocaram o LED",
+     "fabricar": "Letra-caixa de acrílico leitoso de 50 mm com LED por dentro, sobre chapa composta verde. A lua no lugar da cruz é nossa.",
+     "montagem": {
+      "pinos": [
+       [
+        720,
+        20
+       ],
+       [
+        865,
+        -212
+       ],
+       [
+        38,
+        27
+       ],
+       [
+        181,
+        -141
+       ],
+       [
+        262,
+        27
+       ],
+       [
+        406,
+        -141
+       ],
+       [
+        492,
+        21
+       ],
+       [
+        632,
+        -140
+       ],
+       [
+        -204,
+        21
+       ],
+       [
+        -57,
+        -133
+       ],
+       [
+        979,
+        21
+       ],
+       [
+        1125,
+        -133
+       ],
+       [
+        -470,
+        96
+       ],
+       [
+        -300,
+        -133
+       ],
+       [
+        -1492,
+        112
+       ],
+       [
+        -1278,
+        -122
+       ]
+      ],
+      "parafusos": [
+       [
+        -1790,
+        -260
+       ],
+       [
+        -1790,
+        260
+       ],
+       [
+        -895,
+        -260
+       ],
+       [
+        -895,
+        260
+       ],
+       [
+        0,
+        -260
+       ],
+       [
+        0,
+        260
+       ],
+       [
+        895,
+        -260
+       ],
+       [
+        895,
+        260
+       ],
+       [
+        1790,
+        -260
+       ],
+       [
+        1790,
+        260
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "fachada-fundo",
+       "material": "chapa",
+       "cor": "#0d7a5e"
+      },
+      {
+       "id": "fachada-nome",
+       "material": "caixa_acesa",
+       "cor": "#ffffff"
+      },
+      {
+       "id": "fachada-sub",
+       "material": "pintura",
+       "cor": "#cfeee3"
+      },
+      {
+       "id": "fachada-lua",
+       "material": "caixa_acesa",
+       "cor": "#f2d56a"
+      }
+     ],
+     "svg": {
+      "grupo": "fachada",
+      "origem": [
+       1870.0,
+       330.0
+      ]
+     }
+    },
+    {
+     "id": "plantao",
+     "tecnica": "painel de LED",
+     "tipo": 7,
+     "onde": "por dentro do vidro",
+     "centro_mm": {
+      "x": -1900,
+      "z": 2150
+     },
+     "largura_mm": 760,
+     "altura_mm": 190,
+     "fundo_mm": 50,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#35e08a",
+      "forca": 0.35
+     },
+     "idade": 0.2,
+     "defeito": null,
+     "fabricar": "Módulo verde P10 em caixa preta de 50 mm, preso no teto por dois cabos.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "plantao-caixa",
+       "material": "chapa",
+       "cor": "#0c0c0d"
+      },
+      {
+       "id": "plantao-texto",
+       "material": "led_ponto",
+       "cor": "#35e08a"
+      }
+     ],
+     "svg": {
+      "grupo": "plantao",
+      "origem": [
+       400.0,
+       795.0
+      ]
+     }
+    },
+    {
+     "id": "vidro",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "vitrine",
+     "centro_mm": {
+      "x": 1900,
+      "z": 1500
+     },
+     "largura_mm": 1000,
+     "altura_mm": 385,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": null,
+     "fabricar": "Vinil leitoso de recorte, 0,1 mm, por dentro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "vidro-letra",
+       "material": "vinil",
+       "cor": "#e9f6f1"
+      }
+     ],
+     "svg": {
+      "grupo": "vidro",
+      "origem": [
+       520.0,
+       1146.1
+      ]
+     }
+    },
+    {
+     "id": "balanca",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "colado na parede, em cima da balança",
+     "centro_mm": {
+      "x": 2500,
+      "z": 1650
+     },
+     "largura_mm": 300,
+     "altura_mm": 210,
+     "fundo_mm": 1,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.5,
+     "defeito": null,
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "balanca-papel",
+       "material": "papel",
+       "cor": "#f2efe6"
+      },
+      {
+       "id": "balanca-letra",
+       "material": "papel",
+       "cor": "#17171a"
+      }
+     ],
+     "svg": {
+      "grupo": "balanca",
+      "origem": [
+       170.0,
+       1500.2
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1450
+     },
+     "largura_mm": 232,
+     "altura_mm": 277,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.3,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-lua",
+       "material": "vinil",
+       "cor": "#e9f6f1"
+      },
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#e9f6f1"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       136.0,
+       1905.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "otica-meio-grau",
+   "nome": "Ótica Meio Grau",
+   "ramo": "ótica",
+   "lote": "i1509",
+   "terreo": 4,
+   "desde": 1991,
+   "ideia": "Quase todo mundo precisa de meio grau.",
+   "nome_no_atlas_de_hoje": "ÓTICA VISTA GROSSA",
+   "frente_mm": 6000,
+   "anuncio_m2": 1.26,
+   "limite_m2": 4.0,
+   "irregular": null,
+   "obs": "Tira a repetição da Vista Grossa, que fica só na esquina da Paulista.",
+   "pecas": [
+    {
+     "id": "nome",
+     "tecnica": "letra-caixa",
+     "tipo": 3,
+     "onde": "parede",
+     "centro_mm": {
+      "x": 0,
+      "z": 3150
+     },
+     "largura_mm": 2660,
+     "altura_mm": 474,
+     "fundo_mm": 45,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.25,
+     "defeito": null,
+     "fabricar": "Acrílico azul-escuro de 45 mm, em pinos, sobre a pastilha.",
+     "montagem": {
+      "pinos": [
+       [
+        -1473,
+        51
+       ],
+       [
+        -888,
+        -48
+       ],
+       [
+        470,
+        34
+       ],
+       [
+        588,
+        -170
+       ],
+       [
+        1018,
+        55
+       ],
+       [
+        1165,
+        -107
+       ],
+       [
+        67,
+        58
+       ],
+       [
+        100,
+        -110
+       ],
+       [
+        172,
+        37
+       ],
+       [
+        283,
+        -88
+       ],
+       [
+        821,
+        35
+       ],
+       [
+        967,
+        -106
+       ],
+       [
+        -111,
+        37
+       ],
+       [
+        2,
+        -85
+       ],
+       [
+        -443,
+        53
+       ],
+       [
+        -182,
+        -105
+       ],
+       [
+        675,
+        57
+       ],
+       [
+        707,
+        -109
+       ],
+       [
+        84,
+        109
+       ],
+       [
+        -297,
+        239
+       ],
+       [
+        -254,
+        191
+       ],
+       [
+        -207,
+        248
+       ],
+       [
+        -178,
+        182
+       ],
+       [
+        58,
+        241
+       ],
+       [
+        94,
+        183
+       ],
+       [
+        -51,
+        239
+       ],
+       [
+        -8,
+        189
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "nome-oculos",
+       "material": "caixa",
+       "cor": "#1d2a44"
+      },
+      {
+       "id": "nome-nome",
+       "material": "caixa",
+       "cor": "#1d2a44"
+      },
+      {
+       "id": "nome-sub",
+       "material": "caixa",
+       "cor": "#b4532f"
+      }
+     ],
+     "svg": {
+      "grupo": "nome",
+      "origem": [
+       1506.3,
+       289.9
+      ]
+     }
+    },
+    {
+     "id": "teste",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "vitrine, do tamanho da parede do consultório",
+     "centro_mm": {
+      "x": -1833,
+      "z": 1450
+     },
+     "largura_mm": 753,
+     "altura_mm": 841,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.2,
+     "defeito": null,
+     "fabricar": "Vinil branco pelo lado de dentro. A última linha só se lê com o nariz no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "teste-letra",
+       "material": "vinil",
+       "cor": "#f3f1ea"
+      }
+     ],
+     "svg": {
+      "grupo": "teste",
+      "origem": [
+       396.5,
+       1119.2
+      ]
+     }
+    },
+    {
+     "id": "luz",
+     "tecnica": "neon de LED",
+     "tipo": 6,
+     "onde": "por dentro do vidro",
+     "centro_mm": {
+      "x": 1833,
+      "z": 1950
+     },
+     "largura_mm": 343,
+     "altura_mm": 129,
+     "fundo_mm": 20,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#fff0d0",
+      "forca": 0.4
+     },
+     "idade": 0.1,
+     "defeito": null,
+     "fabricar": "Fita de LED em silicone de 9 mm, um traço contínuo por lente, sobre acrílico cristal.",
+     "montagem": {
+      "suportes": [
+       [
+        -141,
+        18
+       ],
+       [
+        -282,
+        3
+       ],
+       [
+        49,
+        18
+       ],
+       [
+        -92,
+        3
+       ]
+      ],
+      "saida_do_cabo": [
+       -4,
+       34
+      ],
+      "alimentacao": "fonte de 12 V"
+     },
+     "camadas": [
+      {
+       "id": "luz-par",
+       "material": "led",
+       "cor": "#fff0d0",
+       "tubo_mm": 9,
+       "comprimento_mm": 874,
+       "trechos": 3
+      }
+     ],
+     "svg": {
+      "grupo": "luz",
+      "origem": [
+       306.5,
+       1519.1
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1450
+     },
+     "largura_mm": 240,
+     "altura_mm": 98,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.2,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#f3f1ea"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       139.8,
+       1704.1
+      ]
+     }
+    },
+    {
+     "id": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro, bandeiras de cartão",
+     "centro_mm": {
+      "x": 0,
+      "z": 1010
+     },
+     "largura_mm": 278,
+     "altura_mm": 122,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": "uma descolada, com a cola escura no lugar",
+     "fabricar": "Seis adesivos soltos, cada um de um ano: não alinhe com régua.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "cartoes-b0",
+       "material": "vinil",
+       "cor": "#24476b"
+      },
+      {
+       "id": "cartoes-b1",
+       "material": "vinil",
+       "cor": "#7a3b22"
+      },
+      {
+       "id": "cartoes-b2",
+       "material": "vinil",
+       "cor": "#e9dfc6"
+      },
+      {
+       "id": "cartoes-b3",
+       "material": "vinil",
+       "cor": "#b98a2e"
+      },
+      {
+       "id": "cartoes-b4",
+       "material": "vinil",
+       "cor": "#e6cb45"
+      },
+      {
+       "id": "cartoes-b5",
+       "material": "vinil",
+       "cor": "#1d3a8a"
+      },
+      {
+       "id": "cartoes-claro",
+       "material": "vinil",
+       "cor": "#fbf4e2"
+      },
+      {
+       "id": "cartoes-escuro",
+       "material": "vinil",
+       "cor": "#3a1206"
+      }
+     ],
+     "svg": {
+      "grupo": "cartoes",
+      "origem": [
+       159.0,
+       1862.8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "farmacia-dona-cotinha",
+   "nome": "Farmácia Dona Cotinha",
+   "ramo": "farmácia",
+   "lote": null,
+   "terreo": null,
+   "desde": 1938,
+   "ideia": "O armário de imbuia ainda tem a gaveta dos carimbos.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 4800,
+   "anuncio_m2": 1.4,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Para a terceira quadra.",
+   "pecas": [
+    {
+     "id": "chapa",
+     "tecnica": "pintura à mão",
+     "tipo": 8,
+     "onde": "chapa esmaltada sobre a porta",
+     "centro_mm": {
+      "x": 0,
+      "z": 3080
+     },
+     "largura_mm": 2700,
+     "altura_mm": 520,
+     "fundo_mm": 8,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.65,
+     "defeito": "esmalte lascado nos furos e um escorrido de ferrugem à esquerda",
+     "fabricar": "Ferro esmaltado de 2 mm com aba dobrada. O PH é de quando a loja abriu.",
+     "montagem": {
+      "parafusos": [
+       [
+        -1290,
+        -210
+       ],
+       [
+        -1290,
+        210
+       ],
+       [
+        -430,
+        -210
+       ],
+       [
+        -430,
+        210
+       ],
+       [
+        430,
+        -210
+       ],
+       [
+        430,
+        210
+       ],
+       [
+        1290,
+        -210
+       ],
+       [
+        1290,
+        210
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "chapa-chapa",
+       "material": "chapa",
+       "cor": "#f1ead8"
+      },
+      {
+       "id": "chapa-borda",
+       "material": "pintura",
+       "cor": "#7a1f2b"
+      },
+      {
+       "id": "chapa-nome",
+       "material": "pintura",
+       "cor": "#7a1f2b"
+      },
+      {
+       "id": "chapa-sub",
+       "material": "pintura",
+       "cor": "#2f5a4a"
+      },
+      {
+       "id": "chapa-pilao",
+       "material": "pintura",
+       "cor": "#2f5a4a"
+      }
+     ],
+     "svg": {
+      "grupo": "chapa",
+      "origem": [
+       1370.0,
+       280.0
+      ]
+     }
+    },
+    {
+     "id": "vidro",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "dourado por trás do vidro",
+     "centro_mm": {
+      "x": -1433,
+      "z": 1700
+     },
+     "largura_mm": 916,
+     "altura_mm": 227,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.6,
+     "defeito": "falta um pedaço do A",
+     "fabricar": "Folha de ouro por trás do vidro, com verniz.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "vidro-letra",
+       "material": "vinil",
+       "cor": "#cfa85a"
+      }
+     ],
+     "svg": {
+      "grupo": "vidro",
+      "origem": [
+       477.8,
+       714.5
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1450
+     },
+     "largura_mm": 172,
+     "altura_mm": 99,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.4,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#f1ead8"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       106.1,
+       949.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cafe-compasso",
+   "nome": "Café Compasso",
+   "ramo": "café",
+   "lote": null,
+   "terreo": null,
+   "desde": 2016,
+   "ideia": "Meia xícara para quem tem pressa, inteira para quem mente.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 4400,
+   "anuncio_m2": 0.74,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Para a terceira quadra.",
+   "pecas": [
+    {
+     "id": "disco",
+     "tecnica": "bandeirola",
+     "tipo": 10,
+     "onde": "bandeirola redonda na parede",
+     "centro_mm": {
+      "x": -1700,
+      "z": 2950
+     },
+     "largura_mm": 660,
+     "altura_mm": 660,
+     "fundo_mm": 40,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.2,
+     "defeito": null,
+     "fabricar": "Chapa de 4 mm, dos dois lados, presa por um braço de 8 cm.",
+     "montagem": {
+      "bracos_y": [
+       290,
+       26
+      ]
+     },
+     "camadas": [
+      {
+       "id": "disco-disco",
+       "material": "chapa",
+       "cor": "#e8e1d1"
+      },
+      {
+       "id": "disco-aro",
+       "material": "pintura",
+       "cor": "#1c1e21"
+      },
+      {
+       "id": "disco-arco",
+       "material": "pintura",
+       "cor": "#b2502d"
+      },
+      {
+       "id": "disco-ponta",
+       "material": "pintura",
+       "cor": "#1c1e21"
+      }
+     ],
+     "svg": {
+      "grupo": "disco",
+      "origem": [
+       350.0,
+       350.0
+      ]
+     }
+    },
+    {
+     "id": "nome",
+     "tecnica": "letra-caixa com luz",
+     "tipo": 4,
+     "onde": "parede",
+     "centro_mm": {
+      "x": 150,
+      "z": 3050
+     },
+     "largura_mm": 1450,
+     "altura_mm": 211,
+     "fundo_mm": 40,
+     "anuncio_na_fachada": true,
+     "luz": {
+      "cor": "#ffd9a0",
+      "forca": 0.5,
+      "tipo": "halo"
+     },
+     "idade": 0.1,
+     "defeito": null,
+     "fabricar": "Latão claro de 40 mm, solto 25 mm da parede, luz por trás.",
+     "montagem": {
+      "pinos": [
+       [
+        -77,
+        17
+       ],
+       [
+        2,
+        -94
+       ],
+       [
+        110,
+        17
+       ],
+       [
+        224,
+        -97
+       ],
+       [
+        -532,
+        18
+       ],
+       [
+        -434,
+        -81
+       ],
+       [
+        602,
+        18
+       ],
+       [
+        700,
+        -81
+       ],
+       [
+        -700,
+        19
+       ],
+       [
+        -611,
+        -88
+       ],
+       [
+        290,
+        23
+       ],
+       [
+        374,
+        -88
+       ],
+       [
+        443,
+        23
+       ],
+       [
+        527,
+        -87
+       ],
+       [
+        -352,
+        33
+       ],
+       [
+        -164,
+        -96
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "nome-letra",
+       "material": "caixa",
+       "cor": "#e8e1d1"
+      }
+     ],
+     "svg": {
+      "grupo": "nome",
+      "origem": [
+       745.0,
+       783.4
+      ]
+     }
+    },
+    {
+     "id": "cardapio",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "colado na parede, por dentro",
+     "centro_mm": {
+      "x": 1200,
+      "z": 1700
+     },
+     "largura_mm": 420,
+     "altura_mm": 600,
+     "fundo_mm": 1,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.25,
+     "defeito": null,
+     "fabricar": "Papel kraft preso com pregador. O preço entra à direita, de precos.json.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "cardapio-papel",
+       "material": "papel",
+       "cor": "#d8c7a0"
+      },
+      {
+       "id": "cardapio-letra",
+       "material": "papel",
+       "cor": "#1c1e21"
+      }
+     ],
+     "svg": {
+      "grupo": "cardapio",
+      "origem": [
+       230.0,
+       1311.2
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1400
+     },
+     "largura_mm": 251,
+     "altura_mm": 88,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.15,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#e8e1d1"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       145.4,
+       1722.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "salao-dona-iracy",
+   "nome": "Salão Dona Iracy",
+   "ramo": "salão",
+   "lote": null,
+   "terreo": null,
+   "desde": 1971,
+   "ideia": "Ela não pergunta o que vai ser. Ela olha e diz.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 4600,
+   "anuncio_m2": 1.38,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Para a terceira quadra.",
+   "pecas": [
+    {
+     "id": "luminoso",
+     "tecnica": "luminoso de acrílico",
+     "tipo": 1,
+     "onde": "fachada",
+     "centro_mm": {
+      "x": 0,
+      "z": 3080
+     },
+     "largura_mm": 2300,
+     "altura_mm": 600,
+     "fundo_mm": 140,
+     "anuncio_na_fachada": true,
+     "luz": {
+      "cor": "#ffd0dc",
+      "forca": 0.75
+     },
+     "idade": 0.65,
+     "defeito": "um tubo rosa e outro branco: cada um de uma troca",
+     "fabricar": "Caixa de 140 mm com acrílico rosa de 3 mm e três tubos; vinil por cima.",
+     "montagem": {
+      "tubos_de_luz": [
+       [
+        [
+         -1058,
+         -245
+        ],
+        [
+         1058,
+         -245
+        ]
+       ],
+       [
+        [
+         -1058,
+         -95
+        ],
+        [
+         1058,
+         -95
+        ]
+       ],
+       [
+        [
+         -1058,
+         55
+        ],
+        [
+         1058,
+         55
+        ]
+       ],
+       [
+        [
+         -1058,
+         205
+        ],
+        [
+         1058,
+         205
+        ]
+       ]
+      ],
+      "parafusos": [
+       [
+        -1090,
+        -270
+       ],
+       [
+        -1090,
+        230
+       ],
+       [
+        -363,
+        -270
+       ],
+       [
+        -363,
+        230
+       ],
+       [
+        363,
+        -270
+       ],
+       [
+        363,
+        230
+       ],
+       [
+        1090,
+        -270
+       ],
+       [
+        1090,
+        230
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "luminoso-caixa",
+       "material": "chapa",
+       "cor": "#8f9396"
+      },
+      {
+       "id": "luminoso-acrilico",
+       "material": "acrilico",
+       "cor": "#f6d7da"
+      },
+      {
+       "id": "luminoso-nome",
+       "material": "acrilico_opaco",
+       "cor": "#a3215a"
+      },
+      {
+       "id": "luminoso-sub",
+       "material": "acrilico_opaco",
+       "cor": "#3d3a4a"
+      },
+      {
+       "id": "luminoso-estrela",
+       "material": "acrilico_opaco",
+       "cor": "#a3215a"
+      }
+     ],
+     "svg": {
+      "grupo": "luminoso",
+      "origem": [
+       1170.0,
+       300.0
+      ]
+     }
+    },
+    {
+     "id": "servicos",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "vitrine",
+     "centro_mm": {
+      "x": -1367,
+      "z": 1650
+     },
+     "largura_mm": 727,
+     "altura_mm": 584,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.55,
+     "defeito": "PERMANENTE com três letras de outra cor, mais novas",
+     "fabricar": "Vinil de recorte por fora: a borda junta poeira.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "servicos-letra",
+       "material": "vinil",
+       "cor": "#ffc9da"
+      }
+     ],
+     "svg": {
+      "grupo": "servicos",
+      "origem": [
+       383.3,
+       960.8
+      ]
+     }
+    },
+    {
+     "id": "volto",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "colado na porta de vidro",
+     "centro_mm": {
+      "x": 300,
+      "z": 1500
+     },
+     "largura_mm": 240,
+     "altura_mm": 170,
+     "fundo_mm": 1,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.4,
+     "defeito": null,
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "volto-papel",
+       "material": "papel",
+       "cor": "#f2efe6"
+      },
+      {
+       "id": "volto-letra",
+       "material": "papel",
+       "cor": "#a3215a"
+      }
+     ],
+     "svg": {
+      "grupo": "volto",
+      "origem": [
+       140.0,
+       1409.3
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": -150,
+      "z": 1250
+     },
+     "largura_mm": 320,
+     "altura_mm": 96,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.4,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#f6d7da"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       180.0,
+       1612.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "casa-nanquim",
+   "nome": "Casa Nanquim",
+   "ramo": "tatuagem",
+   "lote": null,
+   "terreo": null,
+   "desde": 2012,
+   "ideia": "Desenham à mão. Agulha só depois do segundo café.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 4200,
+   "anuncio_m2": 0,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Para a terceira quadra.",
+   "pecas": [
+    {
+     "id": "nome",
+     "tecnica": "neon de LED",
+     "tipo": 6,
+     "onde": "parede, fundo preto",
+     "centro_mm": {
+      "x": 0,
+      "z": 3050
+     },
+     "largura_mm": 2310,
+     "altura_mm": 530,
+     "fundo_mm": 30,
+     "anuncio_na_fachada": false,
+     "luz": {
+      "cor": "#f3f0ea",
+      "forca": 0.6
+     },
+     "idade": 0.15,
+     "defeito": null,
+     "fabricar": "Fita de LED em canaleta de silicone de 10 mm, um traço só por letra.",
+     "montagem": {
+      "suportes": [
+       [
+        -453,
+        -137
+       ],
+       [
+        -453,
+        -11
+       ],
+       [
+        -333,
+        -129
+       ],
+       [
+        -169,
+        -129
+       ],
+       [
+        -248,
+        11
+       ],
+       [
+        -186,
+        -69
+       ],
+       [
+        -102,
+        -131
+       ],
+       [
+        -102,
+        -7
+       ],
+       [
+        18,
+        -133
+       ],
+       [
+        180,
+        -135
+       ],
+       [
+        180,
+        -5
+       ],
+       [
+        198,
+        -222
+       ],
+       [
+        265,
+        -7
+       ],
+       [
+        388,
+        -11
+       ],
+       [
+        454,
+        -5
+       ],
+       [
+        454,
+        -133
+       ],
+       [
+        524,
+        -129
+       ],
+       [
+        524,
+        -8
+       ],
+       [
+        639,
+        -133
+       ],
+       [
+        752,
+        -133
+       ],
+       [
+        651,
+        -12
+       ]
+      ],
+      "saida_do_cabo": [
+       1095,
+       235
+      ],
+      "alimentacao": "fonte de 12 V"
+     },
+     "camadas": [
+      {
+       "id": "nome-fundo",
+       "material": "chapa",
+       "cor": "#111112"
+      },
+      {
+       "id": "nome-nome",
+       "material": "led",
+       "cor": "#f3f0ea",
+       "tubo_mm": 10,
+       "comprimento_mm": 3187,
+       "trechos": 13
+      },
+      {
+       "id": "nome-sub",
+       "material": "pintura",
+       "cor": "#f3f0ea"
+      },
+      {
+       "id": "nome-pena",
+       "material": "pintura",
+       "cor": "#f3f0ea"
+      }
+     ],
+     "svg": {
+      "grupo": "nome",
+      "origem": [
+       1175.0,
+       285.0
+      ]
+     }
+    },
+    {
+     "id": "mancha",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "vitrine inteira, do alto para baixo",
+     "centro_mm": {
+      "x": -1233,
+      "z": 1740
+     },
+     "largura_mm": 1187,
+     "altura_mm": 1545,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.2,
+     "defeito": null,
+     "fabricar": "Vinil fosco por dentro, como tinta que escorreu do alto: é a cortina da maca.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "mancha-mancha",
+       "material": "vinil_fosco",
+       "cor": "#0e0e10"
+      }
+     ],
+     "svg": {
+      "grupo": "mancha",
+      "origem": [
+       617.2,
+       1295.0
+      ]
+     }
+    },
+    {
+     "id": "regra",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "colado na parede, por dentro",
+     "centro_mm": {
+      "x": 1350,
+      "z": 1650
+     },
+     "largura_mm": 300,
+     "altura_mm": 420,
+     "fundo_mm": 1,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.3,
+     "defeito": null,
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "regra-papel",
+       "material": "papel",
+       "cor": "#efece2"
+      },
+      {
+       "id": "regra-letra",
+       "material": "papel",
+       "cor": "#111112"
+      }
+     ],
+     "svg": {
+      "grupo": "regra",
+      "origem": [
+       170.0,
+       2425.1
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1400
+     },
+     "largura_mm": 298,
+     "altura_mm": 92,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.15,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#f3f0ea"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       169.1,
+       2750.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "grao-de-sal",
+   "nome": "Grão de Sal",
+   "ramo": "restaurante",
+   "lote": null,
+   "terreo": null,
+   "desde": 1998,
+   "ideia": "Por quilo. A balança fica do lado da sobremesa.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 6000,
+   "anuncio_m2": 1.51,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Para a terceira quadra.",
+   "pecas": [
+    {
+     "id": "mural",
+     "tecnica": "pintura à mão",
+     "tipo": 8,
+     "onde": "pintado na parede",
+     "centro_mm": {
+      "x": 0,
+      "z": 3080
+     },
+     "largura_mm": 2650,
+     "altura_mm": 540,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.4,
+     "defeito": "retoque de um verde mais novo embaixo do R",
+     "fabricar": "Esmalte sintético no reboco, pincel chato.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "mural-fundo",
+       "material": "pintura",
+       "cor": "#2d5c4b"
+      },
+      {
+       "id": "mural-nome",
+       "material": "pintura",
+       "cor": "#f4e6bf"
+      },
+      {
+       "id": "mural-sub",
+       "material": "pintura",
+       "cor": "#e2a13a"
+      },
+      {
+       "id": "mural-grao",
+       "material": "pintura",
+       "cor": "#e2a13a"
+      }
+     ],
+     "svg": {
+      "grupo": "mural",
+      "origem": [
+       1345.0,
+       290.0
+      ]
+     }
+    },
+    {
+     "id": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "cavalete na calçada",
+     "centro_mm": {
+      "x": 2300,
+      "z": 560
+     },
+     "largura_mm": 560,
+     "altura_mm": 880,
+     "fundo_mm": 40,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": null,
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "giz-moldura",
+       "material": "madeira",
+       "cor": "#5b3a22"
+      },
+      {
+       "id": "giz-quadro",
+       "material": "chapa",
+       "cor": "#23282a"
+      },
+      {
+       "id": "giz-texto",
+       "material": "giz",
+       "cor": "#efe9dc"
+      }
+     ],
+     "svg": {
+      "grupo": "giz",
+      "origem": [
+       300.0,
+       1060.0
+      ]
+     }
+    },
+    {
+     "id": "balanca",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "colado na parede, em cima da balança",
+     "centro_mm": {
+      "x": 1900,
+      "z": 1750
+     },
+     "largura_mm": 340,
+     "altura_mm": 240,
+     "fundo_mm": 1,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.5,
+     "defeito": null,
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "balanca-papel",
+       "material": "papel",
+       "cor": "#f2efe6"
+      },
+      {
+       "id": "balanca-letra",
+       "material": "papel",
+       "cor": "#17171a"
+      }
+     ],
+     "svg": {
+      "grupo": "balanca",
+      "origem": [
+       190.0,
+       1680.0
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1450
+     },
+     "largura_mm": 264,
+     "altura_mm": 99,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#f4e6bf"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       151.9,
+       1921.7
+      ]
+     }
+    },
+    {
+     "id": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro, bandeiras de cartão",
+     "centro_mm": {
+      "x": 0,
+      "z": 1010
+     },
+     "largura_mm": 278,
+     "altura_mm": 122,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": "uma descolada, com a cola escura no lugar",
+     "fabricar": "Seis adesivos soltos, cada um de um ano: não alinhe com régua.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "cartoes-b0",
+       "material": "vinil",
+       "cor": "#24476b"
+      },
+      {
+       "id": "cartoes-b1",
+       "material": "vinil",
+       "cor": "#7a3b22"
+      },
+      {
+       "id": "cartoes-b2",
+       "material": "vinil",
+       "cor": "#e9dfc6"
+      },
+      {
+       "id": "cartoes-b3",
+       "material": "vinil",
+       "cor": "#b98a2e"
+      },
+      {
+       "id": "cartoes-b4",
+       "material": "vinil",
+       "cor": "#e6cb45"
+      },
+      {
+       "id": "cartoes-b5",
+       "material": "vinil",
+       "cor": "#1d3a8a"
+      },
+      {
+       "id": "cartoes-claro",
+       "material": "vinil",
+       "cor": "#fbf4e2"
+      },
+      {
+       "id": "cartoes-escuro",
+       "material": "vinil",
+       "cor": "#3a1206"
+      }
+     ],
+     "svg": {
+      "grupo": "cartoes",
+      "origem": [
+       159.0,
+       2080.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "chaveiro-volta-e-meia",
+   "nome": "Chaveiro Volta e Meia",
+   "ramo": "chaveiro",
+   "lote": null,
+   "terreo": null,
+   "desde": 1979,
+   "ideia": "Volta e meia alguém volta.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 2200,
+   "anuncio_m2": 1.18,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Vão de 1,9 a 2,4 m.",
+   "pecas": [
+    {
+     "id": "chapa",
+     "tecnica": "pintura à mão",
+     "tipo": 8,
+     "onde": "chapa sobre o balcão",
+     "centro_mm": {
+      "x": 0,
+      "z": 2750
+     },
+     "largura_mm": 1750,
+     "altura_mm": 430,
+     "fundo_mm": 25,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.6,
+     "defeito": "tinta queimada do sol na metade de cima",
+     "fabricar": "Chapa galvanizada de 25 mm com aba, esmalte sintético a pincel.",
+     "montagem": {
+      "parafusos": [
+       [
+        -815,
+        -165
+       ],
+       [
+        -815,
+        165
+       ],
+       [
+        0,
+        -165
+       ],
+       [
+        0,
+        165
+       ],
+       [
+        815,
+        -165
+       ],
+       [
+        815,
+        165
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "chapa-chapa",
+       "material": "chapa",
+       "cor": "#d63a22"
+      },
+      {
+       "id": "chapa-nome",
+       "material": "pintura",
+       "cor": "#fff3d6"
+      },
+      {
+       "id": "chapa-sub",
+       "material": "pintura",
+       "cor": "#ffd34a"
+      },
+      {
+       "id": "chapa-chave",
+       "material": "pintura",
+       "cor": "#ffd34a"
+      }
+     ],
+     "svg": {
+      "grupo": "chapa",
+      "origem": [
+       895.0,
+       235.0
+      ]
+     }
+    },
+    {
+     "id": "servicos",
+     "tecnica": "pintura à mão",
+     "tipo": 8,
+     "onde": "na lateral do balcão",
+     "centro_mm": {
+      "x": 0,
+      "z": 650
+     },
+     "largura_mm": 900,
+     "altura_mm": 420,
+     "fundo_mm": 3,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.55,
+     "defeito": "raspado na altura do joelho",
+     "fabricar": "Chapa de 3 mm, letra com molde vazado: as pontes do molde aparecem de perto.",
+     "montagem": {
+      "parafusos": [
+       [
+        -390,
+        -160
+       ],
+       [
+        -390,
+        160
+       ],
+       [
+        390,
+        -160
+       ],
+       [
+        390,
+        160
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "servicos-chapa",
+       "material": "chapa",
+       "cor": "#fff3d6"
+      },
+      {
+       "id": "servicos-letra",
+       "material": "pintura",
+       "cor": "#d63a22"
+      }
+     ],
+     "svg": {
+      "grupo": "servicos",
+      "origem": [
+       470.0,
+       720.0
+      ]
+     }
+    },
+    {
+     "id": "telefone",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "colado na parede",
+     "centro_mm": {
+      "x": 780,
+      "z": 1650
+     },
+     "largura_mm": 260,
+     "altura_mm": 180,
+     "fundo_mm": 1,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.5,
+     "defeito": null,
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "telefone-papel",
+       "material": "papel",
+       "cor": "#f2efe6"
+      },
+      {
+       "id": "telefone-letra",
+       "material": "papel",
+       "cor": "#17171a"
+      }
+     ],
+     "svg": {
+      "grupo": "telefone",
+      "origem": [
+       150.0,
+       1080.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "lavanderia-varal",
+   "nome": "Lavanderia Varal",
+   "ramo": "lavanderia",
+   "lote": null,
+   "terreo": null,
+   "desde": 2003,
+   "ideia": "Devolve o botão que caiu, num saquinho.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 4600,
+   "anuncio_m2": 0.8,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Para a terceira quadra.",
+   "pecas": [
+    {
+     "id": "nome",
+     "tecnica": "letra-caixa",
+     "tipo": 3,
+     "onde": "parede",
+     "centro_mm": {
+      "x": 0,
+      "z": 3080
+     },
+     "largura_mm": 2354,
+     "altura_mm": 340,
+     "fundo_mm": 35,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.2,
+     "defeito": "um pregador girou no pino",
+     "fabricar": "Acrílico de 35 mm. As letras ficam cada uma no seu prumo, como roupa pendurada.",
+     "montagem": {
+      "pinos": [
+       [
+        -1153,
+        153
+       ],
+       [
+        1150,
+        145
+       ],
+       [
+        -46,
+        -10
+       ],
+       [
+        -18,
+        -140
+       ],
+       [
+        -283,
+        -19
+       ],
+       [
+        -166,
+        -131
+       ],
+       [
+        188,
+        -19
+       ],
+       [
+        305,
+        -130
+       ],
+       [
+        -537,
+        9
+       ],
+       [
+        -449,
+        -102
+       ],
+       [
+        445,
+        78
+       ],
+       [
+        495,
+        -127
+       ],
+       [
+        -8,
+        124
+       ],
+       [
+        8,
+        46
+       ],
+       [
+        -243,
+        129
+       ],
+       [
+        -227,
+        51
+       ],
+       [
+        227,
+        129
+       ],
+       [
+        243,
+        51
+       ],
+       [
+        -478,
+        134
+       ],
+       [
+        -462,
+        56
+       ],
+       [
+        462,
+        134
+       ],
+       [
+        478,
+        56
+       ],
+       [
+        767,
+        26
+       ],
+       [
+        923,
+        -166
+       ],
+       [
+        -1070,
+        -52
+       ],
+       [
+        -968,
+        -60
+       ],
+       [
+        -888,
+        -60
+       ],
+       [
+        -852,
+        -58
+       ],
+       [
+        -791,
+        -60
+       ],
+       [
+        -1125,
+        -58
+       ],
+       [
+        -1022,
+        -58
+       ],
+       [
+        -709,
+        -58
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "nome-fio",
+       "material": "caixa",
+       "cor": "#33506b"
+      },
+      {
+       "id": "nome-letra",
+       "material": "caixa",
+       "cor": "#2f7fa8"
+      },
+      {
+       "id": "nome-pregador",
+       "material": "caixa",
+       "cor": "#c98f4a"
+      },
+      {
+       "id": "nome-camisa",
+       "material": "caixa",
+       "cor": "#2f7fa8"
+      },
+      {
+       "id": "nome-sub",
+       "material": "caixa",
+       "cor": "#33506b"
+      }
+     ],
+     "svg": {
+      "grupo": "nome",
+      "origem": [
+       1220.0,
+       174.5
+      ]
+     }
+    },
+    {
+     "id": "vidro",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "vitrine",
+     "centro_mm": {
+      "x": -1367,
+      "z": 1600
+     },
+     "largura_mm": 634,
+     "altura_mm": 476,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.25,
+     "defeito": null,
+     "fabricar": "Vinil azul de recorte, por dentro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "vidro-letra",
+       "material": "vinil",
+       "cor": "#2f7fa8"
+      }
+     ],
+     "svg": {
+      "grupo": "vidro",
+      "origem": [
+       336.9,
+       653.8
+      ]
+     }
+    },
+    {
+     "id": "aviso",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "colado na parede, por dentro",
+     "centro_mm": {
+      "x": 1300,
+      "z": 1600
+     },
+     "largura_mm": 300,
+     "altura_mm": 220,
+     "fundo_mm": 1,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.35,
+     "defeito": null,
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "aviso-papel",
+       "material": "papel",
+       "cor": "#f2efe6"
+      },
+      {
+       "id": "aviso-letra",
+       "material": "papel",
+       "cor": "#17171a"
+      }
+     ],
+     "svg": {
+      "grupo": "aviso",
+      "origem": [
+       170.0,
+       1065.9
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1450
+     },
+     "largura_mm": 251,
+     "altura_mm": 103,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.25,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#2f7fa8"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       145.4,
+       1301.4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sapataria-cadarco",
+   "nome": "Sapataria Cadarço",
+   "ramo": "sapataria",
+   "lote": null,
+   "terreo": null,
+   "desde": 1956,
+   "ideia": "Conserta o que o senhor jurou que ia jogar fora.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 3600,
+   "anuncio_m2": 1.1,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Vão estreito, de 3 a 4 m.",
+   "pecas": [
+    {
+     "id": "chapa",
+     "tecnica": "pintura à mão",
+     "tipo": 8,
+     "onde": "tábua pintada sobre a porta",
+     "centro_mm": {
+      "x": 0,
+      "z": 2980
+     },
+     "largura_mm": 2300,
+     "altura_mm": 480,
+     "fundo_mm": 30,
+     "anuncio_na_fachada": true,
+     "luz": null,
+     "idade": 0.7,
+     "defeito": "verniz descascado embaixo, onde bate a chuva",
+     "fabricar": "Tábua de cedro de 30 mm, letra a pincel com filete de purpurina.",
+     "montagem": {
+      "parafusos": [
+       [
+        -1090,
+        -190
+       ],
+       [
+        -1090,
+        190
+       ],
+       [
+        -363,
+        -190
+       ],
+       [
+        -363,
+        190
+       ],
+       [
+        363,
+        -190
+       ],
+       [
+        363,
+        190
+       ],
+       [
+        1090,
+        -190
+       ],
+       [
+        1090,
+        190
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "chapa-tabua",
+       "material": "madeira",
+       "cor": "#3a2418"
+      },
+      {
+       "id": "chapa-filete",
+       "material": "pintura",
+       "cor": "#d9b46a"
+      },
+      {
+       "id": "chapa-nome",
+       "material": "pintura",
+       "cor": "#f0ddb0"
+      },
+      {
+       "id": "chapa-sub",
+       "material": "pintura",
+       "cor": "#d9b46a"
+      },
+      {
+       "id": "chapa-sapato",
+       "material": "pintura",
+       "cor": "#f0ddb0"
+      }
+     ],
+     "svg": {
+      "grupo": "chapa",
+      "origem": [
+       1170.0,
+       260.0
+      ]
+     }
+    },
+    {
+     "id": "servicos",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "vitrine",
+     "centro_mm": {
+      "x": -1033,
+      "z": 1650
+     },
+     "largura_mm": 347,
+     "altura_mm": 383,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.6,
+     "defeito": null,
+     "fabricar": "Vinil creme por dentro, encardido na base.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "servicos-letra",
+       "material": "vinil",
+       "cor": "#f0ddb0"
+      }
+     ],
+     "svg": {
+      "grupo": "servicos",
+      "origem": [
+       193.3,
+       773.8
+      ]
+     }
+    },
+    {
+     "id": "prazo",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "tipo": 12,
+     "onde": "colado na parede, por dentro",
+     "centro_mm": {
+      "x": 900,
+      "z": 1650
+     },
+     "largura_mm": 320,
+     "altura_mm": 230,
+     "fundo_mm": 1,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.6,
+     "defeito": null,
+     "fabricar": null,
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "prazo-papel",
+       "material": "papel",
+       "cor": "#e9dcc0"
+      },
+      {
+       "id": "prazo-letra",
+       "material": "papel",
+       "cor": "#17171a"
+      }
+     ],
+     "svg": {
+      "grupo": "prazo",
+      "origem": [
+       180.0,
+       1117.7
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1450
+     },
+     "largura_mm": 360,
+     "altura_mm": 99,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.5,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#f0ddb0"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       200.2,
+       1354.4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorvetes-itauna",
+   "nome": "Sorvetes Itaúna",
+   "ramo": "sorveteria",
+   "lote": null,
+   "terreo": null,
+   "desde": 1969,
+   "ideia": "Doze sabores. O décimo terceiro é segredo e é de milho.",
+   "nome_no_atlas_de_hoje": null,
+   "frente_mm": 5200,
+   "anuncio_m2": 1.45,
+   "limite_m2": 1.5,
+   "irregular": null,
+   "obs": "Sugestão: i1475, térreo 0 ou 2, ao lado do cinema.",
+   "pecas": [
+    {
+     "id": "luminoso",
+     "tecnica": "lona com luz por trás",
+     "tipo": 2,
+     "onde": "fachada",
+     "centro_mm": {
+      "x": 0,
+      "z": 3080
+     },
+     "largura_mm": 2500,
+     "altura_mm": 580,
+     "fundo_mm": 130,
+     "anuncio_na_fachada": true,
+     "luz": {
+      "cor": "#fff6dc",
+      "forca": 0.8
+     },
+     "idade": 0.45,
+     "defeito": "a lona cedeu e fez barriga embaixo",
+     "fabricar": "Lona translúcida em cano quadrado de 30 mm, ilhós a cada 250 mm, quatro tubos por trás.",
+     "montagem": {
+      "ilhos": [
+       [
+        -1220,
+        -260
+       ],
+       [
+        -1220,
+        260
+       ],
+       [
+        -976,
+        -260
+       ],
+       [
+        -976,
+        260
+       ],
+       [
+        -732,
+        -260
+       ],
+       [
+        -732,
+        260
+       ],
+       [
+        -488,
+        -260
+       ],
+       [
+        -488,
+        260
+       ],
+       [
+        -244,
+        -260
+       ],
+       [
+        -244,
+        260
+       ],
+       [
+        0,
+        -260
+       ],
+       [
+        0,
+        260
+       ],
+       [
+        244,
+        -260
+       ],
+       [
+        244,
+        260
+       ],
+       [
+        488,
+        -260
+       ],
+       [
+        488,
+        260
+       ],
+       [
+        732,
+        -260
+       ],
+       [
+        732,
+        260
+       ],
+       [
+        976,
+        -260
+       ],
+       [
+        976,
+        260
+       ],
+       [
+        1220,
+        -260
+       ],
+       [
+        1220,
+        260
+       ],
+       [
+        -1220,
+        0
+       ],
+       [
+        1220,
+        0
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "luminoso-lona",
+       "material": "lona_luz",
+       "cor": "#f7f1df"
+      },
+      {
+       "id": "luminoso-onda",
+       "material": "lona",
+       "cor": "#37a6a0"
+      },
+      {
+       "id": "luminoso-nome",
+       "material": "lona",
+       "cor": "#d6452f"
+      },
+      {
+       "id": "luminoso-sub",
+       "material": "lona",
+       "cor": "#f7f1df"
+      },
+      {
+       "id": "luminoso-casquinha",
+       "material": "lona",
+       "cor": "#e6b04a"
+      },
+      {
+       "id": "luminoso-bola",
+       "material": "lona",
+       "cor": "#d6452f"
+      }
+     ],
+     "svg": {
+      "grupo": "luminoso",
+      "origem": [
+       1270.0,
+       310.0
+      ]
+     }
+    },
+    {
+     "id": "sabores",
+     "tecnica": "pintura à mão",
+     "tipo": 8,
+     "onde": "azulejo ao lado do balcão",
+     "centro_mm": {
+      "x": 1700,
+      "z": 1650
+     },
+     "largura_mm": 620,
+     "altura_mm": 860,
+     "fundo_mm": 20,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.5,
+     "defeito": "tampinha de papel no lugar do sabor que acabou",
+     "fabricar": "Azulejo de 100 mm pintado e queimado: o rejunte corta a letra.",
+     "montagem": {
+      "parafusos": [
+       [
+        -250,
+        -380
+       ],
+       [
+        -250,
+        380
+       ],
+       [
+        250,
+        -380
+       ],
+       [
+        250,
+        380
+       ]
+      ]
+     },
+     "camadas": [
+      {
+       "id": "sabores-quadro",
+       "material": "chapa",
+       "cor": "#37a6a0"
+      },
+      {
+       "id": "sabores-letra",
+       "material": "pintura",
+       "cor": "#f7f1df"
+      }
+     ],
+     "svg": {
+      "grupo": "sabores",
+      "origem": [
+       330.0,
+       1090.0
+      ]
+     }
+    },
+    {
+     "id": "porta",
+     "tecnica": "adesivo no vidro",
+     "tipo": 9,
+     "onde": "porta de vidro",
+     "centro_mm": {
+      "x": 0,
+      "z": 1450
+     },
+     "largura_mm": 360,
+     "altura_mm": 89,
+     "fundo_mm": 0,
+     "anuncio_na_fachada": false,
+     "luz": null,
+     "idade": 0.3,
+     "defeito": null,
+     "fabricar": "Vinil de recorte pelo lado de dentro, 0,1 mm: dá sombra fina no vidro.",
+     "montagem": {},
+     "camadas": [
+      {
+       "id": "porta-letra",
+       "material": "vinil",
+       "cor": "#37a6a0"
+      }
+     ],
+     "svg": {
+      "grupo": "porta",
+      "origem": [
+       200.0,
+       1633.0
+      ]
+     }
+    }
+   ]
   }
  ]
 }

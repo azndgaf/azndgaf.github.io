@@ -58,3 +58,14 @@ banco|Banco do Latino|#b8502e|#7fe0d4|shrikhand|0
 aviso|PUXE|#f4f4f0|#1a1a1a|anton|0
 aviso|ACEITAMOS CARTÃO|#f4f4f0|#1f4a9a|anton|0
 aviso|SEG A SÁB 9H ÀS 20H|#1a1a1a|#f4f4f0|anton|0
+cinema|CINE CURIANGO|#1a1d22|#ff6a40|limelight|4
+otica|ÓTICA MEIO GRAU|#d9cbb8|#1d2a44|righteous|0
+farmacia|Farmácia Dona Cotinha|#f1ead8|#7a1f2b|abril|2
+cafe|compasso|#3a3f45|#e8e1d1|righteous|0
+salao|Salão Dona Iracy|#f6d7da|#a3215a|lobster|2
+tatuagem|CASA NANQUIM|#111112|#f3f0ea|bebas|4
+restaurante|Grão de Sal|#2d5c4b|#f4e6bf|alfa|0
+chaveiro|VOLTA E MEIA|#d63a22|#fff3d6|alfa|0
+lavanderia|Lavanderia Varal|#e2e4df|#2f7fa8|righteous|0
+sapataria|Sapataria Cadarço|#3a2418|#f0ddb0|abril|2
+sorveteria|Sorvetes Itaúna|#f7f1df|#d6452f|shrikhand|1

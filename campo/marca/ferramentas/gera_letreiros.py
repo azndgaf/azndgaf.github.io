@@ -1,9 +1,9 @@
 """letreiros.py -> letreiros/<loja>.svg, letreiros.json e letreiros.html"""
 import json,os,html,sys
-from oficina import *; from letreiros2 import LO,TEC
+from oficina import *; from letreiros3 import LO,TEC
 from shapely.ops import linemerge
 M=os.path.normpath(os.path.join(L.AQUI,'..')); O=M+'/letreiros'
-lot={l['id']:l for l in json.load(open(M+'/../obra/dados/quadra1.json'))['lotes']}
+lot={l['id']:l for l in json.load(open(M+'/../obra/dados/augusta.json'))['lotes']}
 e=html.escape
 def bb(p):
     B=[c['g'].bounds for c in p['cam']]; r=max([c.get('d',0) for c in p['cam']])/2; return min(b[0] for b in B)-r,min(b[1] for b in B)-r,max(b[2] for b in B)+r,max(b[3] for b in B)+r
@@ -64,8 +64,8 @@ def luzes(p,on):
         else: o.append(t)
     return ''.join(o)
 def escuro(h,k): return '#'+''.join(f'{int(int(h[i:i+2],16)*k):02x}' for i in(1,3,5))
-FECHA={'papelaria-borrao','33-rotacoes','galeria-zodiaco','casa-do-trinca-ferro','chaves-piratininga','livraria-colofao','salao-ideal','quitanda-do-nelson','trapo'}   # à noite, loja fechada
-LIVRE={'esfiha-do-beco','inferninho-de-bolso','bar-do-tio-nercio','bar-quixada','estacionamento-1577','quitanda-do-nelson','chaves-piratininga','chaveiro-gira-mundo'}   # vão aberto ou porta única: sem montante no meio
+FECHA={'papelaria-borrao','33-rotacoes','galeria-zodiaco','casa-do-trinca-ferro','chaves-piratininga','livraria-colofao','salao-ideal','quitanda-do-nelson','trapo','otica-meio-grau','farmacia-dona-cotinha','salao-dona-iracy','casa-nanquim','grao-de-sal','chaveiro-volta-e-meia','lavanderia-varal','sapataria-cadarco'}   # à noite, loja fechada
+LIVRE={'esfiha-do-beco','chaveiro-volta-e-meia','sorvetes-itauna','flor-da-augusta','inferninho-de-bolso','bar-do-tio-nercio','bar-quixada','estacionamento-1577','quitanda-do-nelson','chaves-piratininga','chaveiro-gira-mundo'}   # vão aberto ou porta única: sem montante no meio
 FRENTE=('chapinha','calçada','mureta','barra','colado na parede','parede da entrada','de aço','cilindro')
 def fachada(l,on):
     W=l['larg']+500; topo=max(p['z']+bb(p)[3] for p in l['pecas'])+330; pe=min(p['z']+bb(p)[1] for p in l['pecas'])-60; base=max(0,min(pe,topo-W*.62)); H=topo-base; X=-W/2; v=l['larg']-500; dentro=('vidro','vitrine','porta','papelão','calçada','por dentro','entrada','balcão')
@@ -98,7 +98,7 @@ if __name__=='__main__':
     js=[];er=[];cards=[]
     for l in LO:
         y=20;G=[];W=0;pj=[]
-        t=lot[l['lote']]['frente']; test=math.dist(*t); lim=1.5 if test<10 else 4.0; area=0
+        lim=1.5 if not l['lote'] or math.dist(*lot[l['lote']]['frente'])<10 else 4.0; area=0
         for p in l['pecas']:
             a=bb(p);w,h=a[2]-a[0],a[3]-a[1]; ox,oy=20-a[0],y+a[3]
             G.append(f'<g id="{p["id"]}" data-tecnica="{e(TEC[p["tec"]])}" data-origem="{ox:.1f} {oy:.1f}">\n'+'\n'.join(traco(c,ox,oy)%f'{p["id"]}-{c["nome"]}' for c in p['cam'])+'\n</g>'); y+=h+60;W=max(W,w)

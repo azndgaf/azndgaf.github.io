@@ -1,0 +1,45 @@
+{
+ "unidade": "mm",
+ "tamanho_mm": [
+  700,
+  1000
+ ],
+ "dados": "R relevo (0,5 = plano; dobra do papel), G brilho",
+ "aviso": "Filmes, elenco e frases inventados.",
+ "filmes": [
+  {
+   "id": "cartaz-1",
+   "titulo": "A Linha Que Não Chega",
+   "genero": "drama",
+   "arte": "cinema/cartaz-1.webp"
+  },
+  {
+   "id": "cartaz-2",
+   "titulo": "A Dona do 504",
+   "genero": "suspense",
+   "arte": "cinema/cartaz-2.webp"
+  },
+  {
+   "id": "cartaz-3",
+   "titulo": "Garoa Fina",
+   "genero": "policial",
+   "arte": "cinema/cartaz-3.webp"
+  },
+  {
+   "id": "cartaz-4",
+   "titulo": "Domingo de Feira",
+   "genero": "comédia",
+   "arte": "cinema/cartaz-4.webp"
+  },
+  {
+   "id": "cartaz-5",
+   "titulo": "Noite de Quermesse",
+   "genero": "terror",
+   "arte": "cinema/cartaz-5.webp"
+  }
+ ],
+ "sala": {
+  "titulo_na_marquise": "maiúscula, sem til",
+  "troca": "sextas, à tarde"
+ }
+}

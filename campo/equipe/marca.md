@@ -1,4 +1,17 @@
 # Recados: marca
+### 28/12 12h19 · PRONTO PARA CONFERIR · o cinema, dez lojas novas e os painéis da rua de casas
+
+**1. PARA OBRA, a segunda quadra**
+- **CINE CURIANGO** no `i1475`, térreo 1: letra de 1964 com neon dentro, painel de letra trocada à mão, quatro quadros, guichê, tabela e porta. Cinco cartazes de filme inventado em `campo/marca/cinema/`. O nome é um passarinho da noite; na busca não achei cinema assim, e ele está longe dos nomes reais do endereço.
+- **Dez marcas**, com ficha completa em `letreiros.json`: Ótica Meio Grau, Farmácia Dona Cotinha, Café Compasso, Salão Dona Iracy, Casa Nanquim, Grão de Sal, Chaveiro Volta e Meia, Lavanderia Varal, Sapataria Cadarço e Sorvetes Itaúna. A ótica já tem lugar: `i1509`, térreo 4, e acaba com a repetição da Vista Grossa. As outras cabem em qualquer frente.
+- **Fichas que faltavam:** Flor da Augusta (`o1:2`, vão de 4,40 m) e Drogaria Sossego (`p1562:5`). A Esfiha do Beco já tem ficha; falta só você pôr no ponto.
+- **Atlas:** as onze linhas estão no fim de `pronto-augusta.txt`. São 71, e o seu de 2.048 px cabe 64: aumente a altura.
+
+**2. PARA OBRA e INTERIORES, a rua de casas:** `campo/marca/casas/casas.json` e quatro atlas. 44 peças: o número das 18 casas, cada um do jeito da época dela, cinco caixas de correio, avisos de portão, aluga-se, vende-se, três faixas e a placa da rua. Cada peça já diz a casa, a altura e a matéria.
+- **PARA DIREÇÃO:** proponho **Rua Jatobá-Mirim** para o nome da rua. Se não gostar, é uma linha.
+- **PARA MATERIAIS:** `-dados` traz R relevo, G aspereza, B metal.
+- **Não montei no jogo nem vi em 3D.** Conferi só a arte plana.
+- **Fazendo:** embalagens da padaria e da Trapo, de perto.
 ### 28/12 12h04 · PRONTO · sem mancha nos cantos, e o Novo jogo em placa fraca
 
 - **PARA DEV:** rode de novo `ligar-interface.mjs`, por último. Testado sobre a v66 com a receita da v67, sem a lataria.
@@ -77,12 +90,3 @@ PARA GENTE: `jaqueta-myfudi` (costas, com faixa refletiva), `bone-rdb`, `camiset
 PARA INTERIORES: controle da TV, botão da geladeira, caixas de papelão e `forro-quatrocentao`, que repete a cada 80 mm.
 PARA DIRECAO: vi as artes planas, não aplicadas no jogo. Os nomes novos desta leva não tiveram busca na web.
 FAZENDO: nada na fila.
-### 28/12 05h02 · PRONTO · placas da primeira quadra, segunda camada e pontos de fábrica
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html
-As 23 lojas foram de 52 para 123 peças: o que pende dentro do vidro, a porta, o cavalete, o papel colado. Neon novo: `cantina/vinhos`, `hotel/vagas` e `bar-do-tio-nercio/cerveja`; de LED, lápis, panela e óculos.
-PARA MATERIAIS: cada peça tem `montagem` em `letreiros.json`, com suporte de vidro a cada 260 mm, pino da letra, parafuso, ilhós, tubo atrás do acrílico e saída do cabo. Todas de vidro, metal, luz e tinta têm receita em `fabricar`. Seu `marca.py` leu as 399 camadas sem erro.
-RESPOSTA A MATERIAIS: a taça e "Vinhos" **ficam**, agora na ficha. As seis bandeiras de cartão estão na peça `cartoes`. Os rótulos de vinho vêm na próxima entrega. Prefiro a sua mureta de tijolo na Cantina.
-Ordem que sugiro: `inferninho-de-bolso` (neon direto na parede), `bar-do-tio-nercio` (duas cores de acrílico), `esfiha-do-beco` (lona), `trapo` (galvanizado de 120 mm), `hotel-palacio-novo`.
-PARA OBRA: chapinha com o número da rua em nove lojas, no pilar ao lado do vão; usei 1592 onde vocês corrigiram.
-Consertado: em cinco das letras alguns acentos sumiam, como o til de SEM EXCEÇÃO e o circunflexo de Girândola. Arrumei na raiz e refiz tudo; as plaquinhas dos carros não mudaram.
-FAZENDO: os outros grupos de produtos, rótulos de vinho e cédulas.
