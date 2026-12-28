@@ -259,6 +259,24 @@
      "precos": [
       "cafe_po_500"
      ]
+    },
+    {
+     "id": "filtro-cafe",
+     "nome": "Filtro de papel 103, 30 unidades",
+     "forma": "caixinha, frente",
+     "arte": "embalagens/filtro-cafe.svg",
+     "arte_mm": [
+      170,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 170,
+      "alt": 120
+     },
+     "material": "papel",
+     "precos": []
     }
    ]
   },
@@ -975,6 +993,24 @@
      "precos": [
       "agua_500"
      ]
+    },
+    {
+     "id": "agua-gas",
+     "nome": "Água com gás 510 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/agua-gas.svg",
+     "arte_mm": [
+      210,
+      62
+     ],
+     "frente_mm": {
+      "x": -52,
+      "y": 0,
+      "larg": 76,
+      "alt": 62
+     },
+     "material": "filme",
+     "precos": []
     }
    ]
   },
@@ -1002,6 +1038,42 @@
      "nome": "Refrigerante de cola",
      "forma": "lata 350 ml",
      "arte": "embalagens/cola.svg",
+     "arte_mm": [
+      211,
+      115
+     ],
+     "frente_mm": {
+      "x": -52.75,
+      "y": 0,
+      "larg": 66,
+      "alt": 115
+     },
+     "material": "alumínio",
+     "precos": []
+    },
+    {
+     "id": "cola-2l",
+     "nome": "Refrigerante de cola 2 L",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/cola-2l.svg",
+     "arte_mm": [
+      330,
+      95
+     ],
+     "frente_mm": {
+      "x": -82,
+      "y": 0,
+      "larg": 124,
+      "alt": 95
+     },
+     "material": "filme",
+     "precos": []
+    },
+    {
+     "id": "cola-zero",
+     "nome": "Cola sem açúcar",
+     "forma": "lata 350 ml",
+     "arte": "embalagens/cola-zero.svg",
      "arte_mm": [
       211,
       115
@@ -1053,6 +1125,24 @@
       "alt": 115
      },
      "material": "alumínio",
+     "precos": []
+    },
+    {
+     "id": "guarana-2l",
+     "nome": "Refrigerante de guaraná 2 L",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/guarana-2l.svg",
+     "arte_mm": [
+      330,
+      95
+     ],
+     "frente_mm": {
+      "x": -82,
+      "y": 0,
+      "larg": 130,
+      "alt": 95
+     },
+     "material": "filme",
      "precos": []
     }
    ]
@@ -1196,6 +1286,42 @@
      "precos": [
       "cerveja_rua"
      ]
+    },
+    {
+     "id": "cerveja-ln",
+     "nome": "Cerveja long neck 355 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/cerveja-ln.svg",
+     "arte_mm": [
+      85,
+      70
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85,
+      "alt": 70
+     },
+     "material": "papel",
+     "precos": []
+    },
+    {
+     "id": "caixa-cambuci",
+     "nome": "Caixa com 12 latas",
+     "forma": "papelão, frente",
+     "arte": "embalagens/caixa-cambuci.svg",
+     "arte_mm": [
+      400,
+      125
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 400,
+      "alt": 125
+     },
+     "material": "papelão",
+     "precos": []
     }
    ]
   },
@@ -1233,6 +1359,24 @@
       "alt": 95
      },
      "material": "papel",
+     "precos": []
+    },
+    {
+     "id": "lata-madureira",
+     "nome": "Cerveja escura 350 ml",
+     "forma": "lata 350 ml",
+     "arte": "embalagens/lata-madureira.svg",
+     "arte_mm": [
+      211,
+      115
+     ],
+     "frente_mm": {
+      "x": -52.75,
+      "y": 0,
+      "larg": 66,
+      "alt": 115
+     },
+     "material": "alumínio",
      "precos": []
     }
    ]
@@ -1349,6 +1493,24 @@
      },
      "material": "filme",
      "precos": []
+    },
+    {
+     "id": "polvilho-doce",
+     "nome": "Biscoito de polvilho doce 100 g",
+     "forma": "saco, frente",
+     "arte": "embalagens/polvilho-doce.svg",
+     "arte_mm": [
+      190,
+      250
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 190,
+      "alt": 250
+     },
+     "material": "filme",
+     "precos": []
     }
    ]
   },
@@ -1376,6 +1538,24 @@
      "nome": "Salgadinho de milho, queijo, 90 g",
      "forma": "saco, frente",
      "arte": "embalagens/salgadinho.svg",
+     "arte_mm": [
+      170,
+      230
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 170,
+      "alt": 230
+     },
+     "material": "filme metalizado",
+     "precos": []
+    },
+    {
+     "id": "salgadinho-cebola",
+     "nome": "Salgadinho de milho, cebola, 90 g",
+     "forma": "saco, frente",
+     "arte": "embalagens/salgadinho-cebola.svg",
      "arte_mm": [
       170,
       230
@@ -1416,6 +1596,42 @@
      "nome": "Chocolate ao leite 90 g",
      "forma": "barra, frente",
      "arte": "embalagens/chocolate.svg",
+     "arte_mm": [
+      160,
+      76
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 160,
+      "alt": 76
+     },
+     "material": "papel e alumínio",
+     "precos": []
+    },
+    {
+     "id": "chocolate-branco",
+     "nome": "Chocolate branco 90 g",
+     "forma": "barra, frente",
+     "arte": "embalagens/chocolate-branco.svg",
+     "arte_mm": [
+      160,
+      76
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 160,
+      "alt": 76
+     },
+     "material": "papel e alumínio",
+     "precos": []
+    },
+    {
+     "id": "chocolate-amargo",
+     "nome": "Chocolate amargo 90 g",
+     "forma": "barra, frente",
+     "arte": "embalagens/chocolate-amargo.svg",
      "arte_mm": [
       160,
       76
@@ -1548,6 +1764,24 @@
      },
      "material": "filme",
      "precos": []
+    },
+    {
+     "id": "sorvete-pote",
+     "nome": "Sorvete de creme 1,5 L",
+     "forma": "tampa de pote",
+     "arte": "embalagens/sorvete-pote.svg",
+     "arte_mm": [
+      210,
+      140
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 210,
+      "alt": 140
+     },
+     "material": "plástico",
+     "precos": []
     }
    ]
   },
@@ -1586,6 +1820,26 @@
      },
      "material": "filme",
      "precos": []
+    },
+    {
+     "id": "ovos",
+     "nome": "Ovos, uma dúzia",
+     "forma": "cinta de papel",
+     "arte": "embalagens/ovos.svg",
+     "arte_mm": [
+      250,
+      70
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 250,
+      "alt": 70
+     },
+     "material": "papel",
+     "precos": [
+      "ovos_duzia"
+     ]
     }
    ]
   },
@@ -1682,6 +1936,42 @@
      },
      "material": "papel",
      "precos": []
+    },
+    {
+     "id": "bone-rdb",
+     "nome": "Boné, frente",
+     "forma": "bordado, frente",
+     "arte": "embalagens/bone-rdb.svg",
+     "arte_mm": [
+      110,
+      60
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 110,
+      "alt": 60
+     },
+     "material": "sarja",
+     "precos": []
+    },
+    {
+     "id": "camiseta-ponto",
+     "nome": "Estampa Dá Sinal",
+     "forma": "estampa de camiseta, peito",
+     "arte": "embalagens/camiseta-ponto.svg",
+     "arte_mm": [
+      280,
+      320
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 280,
+      "alt": 320
+     },
+     "material": "algodão",
+     "precos": []
     }
    ]
   },
@@ -1719,6 +2009,24 @@
       "alt": 200
      },
      "material": "papelão",
+     "precos": []
+    },
+    {
+     "id": "caixa-varzea-lado",
+     "nome": "Etiqueta do lado da caixa",
+     "forma": "etiqueta",
+     "arte": "embalagens/caixa-varzea-lado.svg",
+     "arte_mm": [
+      110,
+      60
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 110,
+      "alt": 60
+     },
+     "material": "papel",
      "precos": []
     }
    ]
@@ -1840,6 +2148,24 @@
      "precos": [
       "calca_jeans"
      ]
+    },
+    {
+     "id": "sacola-carretel",
+     "nome": "Sacola da loja",
+     "forma": "sacola de papel, frente",
+     "arte": "embalagens/sacola-carretel.svg",
+     "arte_mm": [
+      320,
+      260
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 320,
+      "alt": 260
+     },
+     "material": "papel",
+     "precos": []
     }
    ]
   },
@@ -1877,6 +2203,24 @@
       "alt": 30
      },
      "material": "algodão",
+     "precos": []
+    },
+    {
+     "id": "sacola-trapo",
+     "nome": "Sacola da loja",
+     "forma": "sacola de papel, frente",
+     "arte": "embalagens/sacola-trapo.svg",
+     "arte_mm": [
+      300,
+      380
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 300,
+      "alt": 380
+     },
+     "material": "papel",
      "precos": []
     }
    ]
@@ -1956,6 +2300,24 @@
      "precos": [
       "camisa_social"
      ]
+    },
+    {
+     "id": "uniforme-esteves",
+     "nome": "Bordado de uniforme",
+     "forma": "bordado",
+     "arte": "embalagens/uniforme-esteves.svg",
+     "arte_mm": [
+      70,
+      40
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 70,
+      "alt": 40
+     },
+     "material": "algodão",
+     "precos": []
     }
    ]
   },
@@ -1993,6 +2355,24 @@
       "alt": 45
      },
      "material": "cetim",
+     "precos": []
+    },
+    {
+     "id": "sacola-nocego",
+     "nome": "Sacola da loja",
+     "forma": "sacola de papel, frente",
+     "arte": "embalagens/sacola-nocego.svg",
+     "arte_mm": [
+      220,
+      300
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 220,
+      "alt": 300
+     },
+     "material": "papel",
      "precos": []
     }
    ]
@@ -2032,6 +2412,25 @@
      },
      "material": "algodão",
      "precos": []
+    },
+    {
+     "id": "forro-quatrocentao",
+     "nome": "Estampa do forro, repete a cada 80 mm",
+     "forma": "tecido, repetição",
+     "arte": "embalagens/forro-quatrocentao.svg",
+     "arte_mm": [
+      80,
+      80
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 80,
+      "alt": 80
+     },
+     "material": "tecido",
+     "precos": [],
+     "obs": "Escudo e losango nossos, em xadrez largo. Sem letra entrelaçada nem flor de quatro pontas."
     }
    ]
   },
@@ -2274,6 +2673,24 @@
      "precos": [
       "sabonete"
      ]
+    },
+    {
+     "id": "talco",
+     "nome": "Talco 200 g",
+     "forma": "lata, rótulo",
+     "arte": "embalagens/talco.svg",
+     "arte_mm": [
+      210,
+      120
+     ],
+     "frente_mm": {
+      "x": -52,
+      "y": 0,
+      "larg": 92,
+      "alt": 120
+     },
+     "material": "lata",
+     "precos": []
     }
    ]
   },
@@ -2333,6 +2750,24 @@
      "precos": [
       "desodorante"
      ]
+    },
+    {
+     "id": "condicionador",
+     "nome": "Condicionador 350 ml",
+     "forma": "rótulo de frasco",
+     "arte": "embalagens/condicionador.svg",
+     "arte_mm": [
+      62,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 62,
+      "alt": 120
+     },
+     "material": "papel",
+     "precos": []
     }
    ]
   },
@@ -2682,6 +3117,24 @@
      },
      "material": "papel cartão",
      "precos": []
+    },
+    {
+     "id": "cabo-jabuca",
+     "nome": "Cabo que só serve nele",
+     "forma": "caixinha, frente",
+     "arte": "embalagens/cabo-jabuca.svg",
+     "arte_mm": [
+      80,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 80,
+      "alt": 120
+     },
+     "material": "papel cartão",
+     "precos": []
     }
    ],
    "cuidado": "Fruta inteira no galho. Nunca fruta mordida, nunca folha solta em cima."
@@ -2721,6 +3174,25 @@
      },
      "material": "papel cartão",
      "precos": []
+    },
+    {
+     "id": "costas-taquara",
+     "nome": "Traseira do celular T4",
+     "forma": "celular, costas",
+     "arte": "embalagens/costas-taquara.svg",
+     "arte_mm": [
+      76,
+      162
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 76,
+      "alt": 162
+     },
+     "material": "plástico",
+     "precos": [],
+     "obs": "A trinca é a última camada: some no aparelho novo."
     }
    ]
   },
@@ -2759,6 +3231,24 @@
      },
      "material": "papel cartão",
      "precos": []
+    },
+    {
+     "id": "recarga-linha",
+     "nome": "Cartão de recarga",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/recarga-linha.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "papel cartão",
+     "precos": []
     }
    ]
   },
@@ -2794,6 +3284,24 @@
       "y": 0,
       "larg": 85,
       "alt": 120
+     },
+     "material": "papel cartão",
+     "precos": []
+    },
+    {
+     "id": "recarga-vivavoz",
+     "nome": "Cartão de recarga",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/recarga-vivavoz.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
      },
      "material": "papel cartão",
      "precos": []
@@ -3034,6 +3542,24 @@
       "etanol_l",
       "diesel_l"
      ]
+    },
+    {
+     "id": "oleo-petrogama",
+     "nome": "Óleo de motor 1 L",
+     "forma": "rótulo de frasco",
+     "arte": "embalagens/oleo-petrogama.svg",
+     "arte_mm": [
+      90,
+      130
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 90,
+      "alt": 130
+     },
+     "material": "papel",
+     "precos": []
     }
    ]
   },
@@ -3071,6 +3597,24 @@
       "alt": 180
      },
      "material": "chapa pintada",
+     "precos": []
+    },
+    {
+     "id": "faixa-trevo",
+     "nome": "Faixa do posto",
+     "forma": "lona",
+     "arte": "embalagens/faixa-trevo.svg",
+     "arte_mm": [
+      3000,
+      600
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 3000,
+      "alt": 600
+     },
+     "material": "lona",
      "precos": []
     }
    ]
@@ -3110,6 +3654,24 @@
      },
      "material": "alumínio",
      "precos": []
+    },
+    {
+     "id": "perfume-casca",
+     "nome": "Perfume 50 ml",
+     "forma": "caixa, frente",
+     "arte": "embalagens/perfume-casca.svg",
+     "arte_mm": [
+      70,
+      110
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 70,
+      "alt": 110
+     },
+     "material": "papel",
+     "precos": []
     }
    ]
   },
@@ -3148,6 +3710,24 @@
      },
      "material": "papel cartão",
      "precos": []
+    },
+    {
+     "id": "esmalte",
+     "nome": "Esmalte, vidrinho",
+     "forma": "rótulo",
+     "arte": "embalagens/esmalte.svg",
+     "arte_mm": [
+      34,
+      16
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 34,
+      "alt": 16
+     },
+     "material": "papel",
+     "precos": []
     }
    ]
   },
@@ -3183,6 +3763,24 @@
       "y": 0,
       "larg": 210,
       "alt": 95
+     },
+     "material": "papel",
+     "precos": []
+    },
+    {
+     "id": "faixa-propria",
+     "nome": "Faixa de vitrine",
+     "forma": "faixa de papel",
+     "arte": "embalagens/faixa-propria.svg",
+     "arte_mm": [
+      1500,
+      320
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 1500,
+      "alt": 320
      },
      "material": "papel",
      "precos": []
@@ -3224,6 +3822,25 @@
      },
      "material": "madeira",
      "precos": []
+    },
+    {
+     "id": "carimbo-cupim",
+     "nome": "Marca a fogo",
+     "forma": "ferro na madeira",
+     "arte": "embalagens/carimbo-cupim.svg",
+     "arte_mm": [
+      60,
+      60
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 60,
+      "alt": 60
+     },
+     "material": "madeira",
+     "precos": [],
+     "obs": "Sem fundo: é a marca do ferro. O número muda por cadeira."
     }
    ]
   },
@@ -3263,6 +3880,24 @@
      "material": "metal",
      "precos": [],
      "obs": "Peça solta, sem fundo; vai colada na porta."
+    },
+    {
+     "id": "painel-geada",
+     "nome": "Botão do termostato",
+     "forma": "disco",
+     "arte": "embalagens/painel-geada.svg",
+     "arte_mm": [
+      70,
+      70
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 70,
+      "alt": 70
+     },
+     "material": "plástico",
+     "precos": []
     }
    ]
   },
@@ -3300,6 +3935,24 @@
       "alt": 90
      },
      "material": "plástico",
+     "precos": []
+    },
+    {
+     "id": "caixa-ventania",
+     "nome": "Caixa do ventilador",
+     "forma": "caixa, frente",
+     "arte": "embalagens/caixa-ventania.svg",
+     "arte_mm": [
+      420,
+      480
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 420,
+      "alt": 480
+     },
+     "material": "papelão",
      "precos": []
     }
    ]
@@ -3339,6 +3992,25 @@
      },
      "material": "papelão",
      "precos": []
+    },
+    {
+     "id": "controle-telinha",
+     "nome": "Controle remoto",
+     "forma": "controle, frente",
+     "arte": "embalagens/controle-telinha.svg",
+     "arte_mm": [
+      45,
+      170
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 45,
+      "alt": 170
+     },
+     "material": "plástico",
+     "precos": [],
+     "obs": "Uma volta de fita transparente segura a tampa da pilha."
     }
    ]
   },
@@ -3374,6 +4046,24 @@
       "y": 0,
       "larg": 85.6,
       "alt": 54
+     },
+     "material": "plástico",
+     "precos": []
+    },
+    {
+     "id": "garrafa-segunda",
+     "nome": "Garrafinha",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/garrafa-segunda.svg",
+     "arte_mm": [
+      220,
+      90
+     ],
+     "frente_mm": {
+      "x": -55,
+      "y": 0,
+      "larg": 100,
+      "alt": 90
      },
      "material": "plástico",
      "precos": []
@@ -3415,6 +4105,24 @@
      },
      "material": "algodão",
      "precos": []
+    },
+    {
+     "id": "parede-ferro",
+     "nome": "Placa da parede",
+     "forma": "chapa",
+     "arte": "embalagens/parede-ferro.svg",
+     "arte_mm": [
+      600,
+      300
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 600,
+      "alt": 300
+     },
+     "material": "chapa pintada",
+     "precos": []
     }
    ]
   },
@@ -3454,6 +4162,24 @@
      "material": "bordado",
      "precos": [],
      "obs": "Olho de lado: quem leu o livro entende."
+    },
+    {
+     "id": "caderno",
+     "nome": "Caderno do colégio",
+     "forma": "capa",
+     "arte": "embalagens/caderno.svg",
+     "arte_mm": [
+      200,
+      275
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 200,
+      "alt": 275
+     },
+     "material": "papel cartão",
+     "precos": []
     }
    ]
   },
@@ -3529,6 +4255,341 @@
       "alt": 280
      },
      "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "colina-torta",
+   "nome": "Colina Torta",
+   "grupo": "vinho",
+   "faixa": "mercado",
+   "lojas": [
+    "restaurante",
+    "mercadinho"
+   ],
+   "desde": 1956,
+   "dono": "Cooperativa Colina Torta",
+   "ideia": "O tinto do almoço que vira jantar.",
+   "cores": {
+    "fundo": "#5a1a2c",
+    "tinta": "#efe4cc"
+   },
+   "logo": "logos/colina-torta.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "vinho-colina",
+     "nome": "Tinto de mesa 750 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/vinho-colina.svg",
+     "arte_mm": [
+      95,
+      115
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 95,
+      "alt": 115
+     },
+     "material": "papel",
+     "precos": []
+    },
+    {
+     "id": "vinho-garrafao",
+     "nome": "Garrafão 4,6 L",
+     "forma": "rótulo de garrafão",
+     "arte": "embalagens/vinho-garrafao.svg",
+     "arte_mm": [
+      170,
+      110
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 170,
+      "alt": 110
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "barranco",
+   "nome": "Barranco",
+   "grupo": "vinho",
+   "faixa": "shopping",
+   "lojas": [
+    "restaurante"
+   ],
+   "desde": 2009,
+   "dono": "Vinícola Barranco",
+   "ideia": "Uva plantada onde trator não sobe.",
+   "cores": {
+    "fundo": "#1d1a1c",
+    "tinta": "#efe4cc"
+   },
+   "logo": "logos/barranco.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "vinho-barranco",
+     "nome": "Tinto seco 750 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/vinho-barranco.svg",
+     "arte_mm": [
+      80,
+      130
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 80,
+      "alt": 130
+     },
+     "material": "papel",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "quinta-feira",
+   "nome": "Quinta-Feira",
+   "grupo": "vinho",
+   "faixa": "mercado",
+   "lojas": [
+    "restaurante",
+    "mercadinho"
+   ],
+   "desde": 1998,
+   "dono": "Quinta da Serra",
+   "ideia": "Branco para quem não espera a sexta.",
+   "cores": {
+    "fundo": "#f4f0e2",
+    "tinta": "#3d4a22"
+   },
+   "logo": "logos/quinta-feira.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "vinho-quinta",
+     "nome": "Branco 750 ml",
+     "forma": "rótulo de garrafa",
+     "arte": "embalagens/vinho-quinta.svg",
+     "arte_mm": [
+      90,
+      90
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 90,
+      "alt": 90
+     },
+     "material": "papel",
+     "precos": [],
+     "obs": "Oval não: disco inteiro, colado baixo na garrafa verde-clara."
+    }
+   ]
+  },
+  {
+   "id": "jogo-de-quarta",
+   "nome": "Jogo de Quarta",
+   "grupo": "salgadinho",
+   "faixa": "genérica",
+   "lojas": [
+    "mercadinho"
+   ],
+   "desde": 1989,
+   "dono": "Amendoim Moreira",
+   "ideia": "Acaba antes do segundo tempo.",
+   "cores": {
+    "fundo": "#17513a",
+    "tinta": "#ffd23f"
+   },
+   "logo": "logos/jogo-de-quarta.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "amendoim",
+     "nome": "Amendoim torrado com sal 150 g",
+     "forma": "saco, frente",
+     "arte": "embalagens/amendoim.svg",
+     "arte_mm": [
+      120,
+      190
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 120,
+      "alt": 190
+     },
+     "material": "filme",
+     "precos": []
+    }
+   ]
+  },
+  {
+   "id": "serafim",
+   "nome": "Laboratório Serafim",
+   "grupo": "farmácia",
+   "faixa": "shopping",
+   "lojas": [
+    "farmácia"
+   ],
+   "desde": 1928,
+   "dono": "Família Serafim",
+   "ideia": "A caixa que a avó pede pelo nome.",
+   "cores": {
+    "fundo": "#ffffff",
+    "tinta": "#22304a"
+   },
+   "logo": "logos/serafim.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "serafim-dor",
+     "nome": "Comprimidos, 20 unidades",
+     "forma": "caixa, frente",
+     "arte": "embalagens/serafim-dor.svg",
+     "arte_mm": [
+      120,
+      55
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 120,
+      "alt": 55
+     },
+     "material": "papel",
+     "precos": [
+      "analgesico_ref"
+     ],
+     "obs": "Caixa de marca, a cara. Sem substância, dose nem promessa."
+    },
+    {
+     "id": "serafim-febre",
+     "nome": "Gotas, 1 frasco",
+     "forma": "caixa, frente",
+     "arte": "embalagens/serafim-febre.svg",
+     "arte_mm": [
+      120,
+      55
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 120,
+      "alt": 55
+     },
+     "material": "papel",
+     "precos": [
+      "antitermico_ref"
+     ],
+     "obs": "Caixa de marca, a cara. Sem substância, dose nem promessa."
+    },
+    {
+     "id": "serafim-gases",
+     "nome": "Cápsulas, 10 unidades",
+     "forma": "caixa, frente",
+     "arte": "embalagens/serafim-gases.svg",
+     "arte_mm": [
+      120,
+      55
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 120,
+      "alt": 55
+     },
+     "material": "papel",
+     "precos": [
+      "antigases_ref"
+     ],
+     "obs": "Caixa de marca, a cara. Sem substância, dose nem promessa."
+    }
+   ]
+  },
+  {
+   "id": "lua-cheia",
+   "nome": "Lua Cheia",
+   "grupo": "farmácia",
+   "faixa": "mercado",
+   "lojas": [
+    "farmácia",
+    "mercadinho"
+   ],
+   "desde": 1994,
+   "dono": "Higiene Lua Cheia",
+   "ideia": "Fala do assunto sem fita azul.",
+   "cores": {
+    "fundo": "#6a4a9a",
+    "tinta": "#ffffff"
+   },
+   "logo": "logos/lua-cheia.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "absorvente",
+     "nome": "Absorvente com abas, 8 unidades",
+     "forma": "pacote, frente",
+     "arte": "embalagens/absorvente.svg",
+     "arte_mm": [
+      160,
+      120
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 160,
+      "alt": 120
+     },
+     "material": "filme",
+     "precos": [
+      "absorvente"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cantina",
+   "nome": "Cantina Tia Zuleika",
+   "grupo": "comida e lanche",
+   "faixa": "rua",
+   "lojas": [
+    "restaurante"
+   ],
+   "desde": 1961,
+   "dono": "a sobrinha",
+   "ideia": "A sobrinha manda na cozinha e a foto da tia manda na sobrinha.",
+   "cores": {
+    "fundo": "#4c1119",
+    "tinta": "#ead9b0"
+   },
+   "logo": "logos/cantina.svg",
+   "letreiro": null,
+   "produtos": [
+    {
+     "id": "caixa-pizza",
+     "nome": "Caixa de pizza",
+     "forma": "tampa",
+     "arte": "embalagens/caixa-pizza.svg",
+     "arte_mm": [
+      400,
+      400
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 400,
+      "alt": 400
+     },
+     "material": "papelão",
      "precos": []
     }
    ]
@@ -3645,6 +4706,24 @@
      },
      "material": "tela",
      "precos": []
+    },
+    {
+     "id": "cartao-sofa",
+     "nome": "Cartão-presente",
+     "forma": "cartão 85,6 x 54",
+     "arte": "embalagens/cartao-sofa.svg",
+     "arte_mm": [
+      85.6,
+      54
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 85.6,
+      "alt": 54
+     },
+     "material": "papel cartão",
+     "precos": []
     }
    ]
   },
@@ -3740,6 +4819,24 @@
      "material": "acrílico",
      "precos": [],
      "obs": "Só a palavra acende. Vai no canto de baixo do para-brisa, presa por ventosa."
+    },
+    {
+     "id": "adesivo-boobies",
+     "nome": "Adesivo do vidro traseiro",
+     "forma": "adesivo",
+     "arte": "embalagens/adesivo-boobies.svg",
+     "arte_mm": [
+      180,
+      70
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 180,
+      "alt": 70
+     },
+     "material": "vinil",
+     "precos": []
     }
    ],
    "cuidado": "Nome do Victor. Cinza-chumbo manda, laranja só na palavra e no detalhe (28/12). Nunca preto e branco, sem rosa e sem atobá. A palavra é o símbolo."
@@ -3796,6 +4893,43 @@
       "alt": 400
      },
      "material": "lona",
+     "precos": []
+    },
+    {
+     "id": "jaqueta-myfudi",
+     "nome": "Costas da jaqueta",
+     "forma": "estampa, costas",
+     "arte": "embalagens/jaqueta-myfudi.svg",
+     "arte_mm": [
+      340,
+      420
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 340,
+      "alt": 420
+     },
+     "material": "nylon",
+     "precos": [],
+     "obs": "Faixa refletiva cinza dá a volta no corpo na mesma altura."
+    },
+    {
+     "id": "sacola-myfudi",
+     "nome": "Sacola lacrada",
+     "forma": "sacola de papel, frente",
+     "arte": "embalagens/sacola-myfudi.svg",
+     "arte_mm": [
+      260,
+      320
+     ],
+     "frente_mm": {
+      "x": 0,
+      "y": 0,
+      "larg": 260,
+      "alt": 320
+     },
+     "material": "kraft",
      "precos": []
     }
    ],

@@ -1,4 +1,13 @@
 # Recados: marca
+### 28/12 05h07 · PRONTO · mais 54 produtos e o dinheiro do jogo
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html e https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
+São 93 marcas e 165 artes. Entraram vinho, garrafa de 2 litros, long neck, caixa de lata, sabores novos, remédio de marca, absorvente, sacolas, boné, recarga de celular, eletrodoméstico, posto, academia, jaqueta e sacola do MyFudi.
+RESPOSTA A MATERIAIS: rótulos de vinho prontos: `vinho-colina`, `vinho-barranco`, `vinho-quinta` e `vinho-garrafao`, mais a `caixa-pizza` da Cantina.
+RESPOSTA A SISTEMAS: cédulas em `dinheiro/nota-<valor>-<frente|verso>.svg`, 2 a 200, com bicho nosso e "sem valor" nas duas faces. `precos-marcas.json` foi de 43 para 48 ids, todos com arte.
+PARA GENTE: `jaqueta-myfudi` (costas, com faixa refletiva), `bone-rdb`, `camiseta-ponto`, `uniforme-esteves`.
+PARA INTERIORES: controle da TV, botão da geladeira, caixas de papelão e `forro-quatrocentao`, que repete a cada 80 mm.
+PARA DIRECAO: vi as artes planas, não aplicadas no jogo. Os nomes novos desta leva não tiveram busca na web.
+FAZENDO: nada na fila.
 ### 28/12 05h02 · PRONTO · placas da primeira quadra, segunda camada e pontos de fábrica
 Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/letreiros.html
 As 23 lojas foram de 52 para 123 peças: o que pende dentro do vidro, a porta, o cavalete, o papel colado. Neon novo: `cantina/vinhos`, `hotel/vagas` e `bar-do-tio-nercio/cerveja`; de LED, lápis, panela e óculos.

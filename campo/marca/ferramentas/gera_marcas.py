@@ -1,6 +1,6 @@
 """marcas.py + embalagens.py -> marcas.json, logos/<id>.svg, embalagens/<id>.svg e marcas.html"""
 import json,os,html,sys
-from oficina import *; from marcas import MARCAS,NOTAS,PRECO; from embalagens2 import ART
+from oficina import *; from marcas import MARCAS,NOTAS,PRECO; from embalagens3 import ART
 M=os.path.normpath(os.path.join(L.AQUI,'..')); e=html.escape
 for d in('logos','embalagens'): os.makedirs(f'{M}/{d}',exist_ok=True)
 def lum(h): v=[int(h[i:i+2],16)/255 for i in(1,3,5)]; v=[x/12.92 if x<.03928 else ((x+.055)/1.055)**2.4 for x in v]; return .2126*v[0]+.7152*v[1]+.0722*v[2]
@@ -33,7 +33,7 @@ for x in MARCAS:
     js.append(dict(id=x['id'],nome=x['nome'],grupo=x['grupo'],faixa=x['faixa'],lojas=x['lojas'],desde=x['ano'],dono=x['dono'],ideia=x['ideia'],cores=dict(fundo=x['fundo'],tinta=x['tinta']),logo=f"logos/{x['id']}.svg",letreiro=f"letreiros/{x['id']}.svg" if os.path.exists(f"{M}/letreiros/{x['id']}.svg") else None,
       produtos=[dict(id=q['id'],nome=q['nome'],forma=q['forma'],arte=f"embalagens/{q['id']}.svg",arte_mm=[q['w'],q['h']],frente_mm=dict(zip(('x','y','larg','alt'),q['frente'])),material=q['mat'],precos=inv.get(q['id'],[]),**({'obs':q['obs']} if q['obs'] else {})) for q in ART if q['marca']==x['id']],**({'cuidado':NOTAS[x['id']]} if x['id'] in NOTAS else {})))
 json.dump(dict(unidade='mm',aviso='Nomes e desenhos nossos. Busca comum só em parte da lista (ver LEIA.md); não é parecer de advogado.',preco='`precos` de cada produto lista os ids em campo/economia/precos.json; lista vazia = o preço ainda não foi pesquisado',marcas=js),open(M+'/marcas.json','w'),ensure_ascii=False,indent=1)
-LJ=[('Padaria','padaria'),('Mercadinho','mercadinho'),('Roupa de rua','roupa de rua'),('Farmácia','farmácia'),('Lanchonete','lanchonete'),('Conveniência','conveniência'),('Banco e cartão','banco'),('Celular','celular'),('Roupa de shopping e luxo','shopping'),('','luxo'),('Casa e eletrodoméstico','móveis'),('Posto','posto'),('Academia e escola','academia'),('','escola'),('Aplicativos','app')]
+LJ=[('Padaria','padaria'),('Mercadinho','mercadinho'),('Roupa de rua','roupa de rua'),('Farmácia','farmácia'),('Lanchonete','lanchonete'),('Conveniência','conveniência'),('Cantina','restaurante'),('Banco e cartão','banco'),('Celular','celular'),('Roupa de shopping e luxo','shopping'),('','luxo'),('Casa e eletrodoméstico','móveis'),('Posto','posto'),('Academia e escola','academia'),('','escola'),('Aplicativos','app')]
 EQ={'cartão':'banco','streaming':'app'}; nm={x['id']:x for x in MARCAS}; vis=set(); S=''
 for t,k in LJ:
     q=[(s,a) for s,a in arts.values() if k in [EQ.get(z,z) for z in nm[a['marca']]['lojas']] and a['id'] not in vis]; vis|={a['id'] for _,a in q}

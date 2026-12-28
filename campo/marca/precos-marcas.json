@@ -215,6 +215,31 @@
    "marca": "petrogama",
    "nome": "Petrogama",
    "arte": "testeira-petrogama"
+  },
+  "absorvente": {
+   "marca": "lua-cheia",
+   "nome": "Lua Cheia",
+   "arte": "absorvente"
+  },
+  "analgesico_ref": {
+   "marca": "serafim",
+   "nome": "Laboratório Serafim",
+   "arte": "serafim-dor"
+  },
+  "antitermico_ref": {
+   "marca": "serafim",
+   "nome": "Laboratório Serafim",
+   "arte": "serafim-febre"
+  },
+  "antigases_ref": {
+   "marca": "serafim",
+   "nome": "Laboratório Serafim",
+   "arte": "serafim-gases"
+  },
+  "ovos_duzia": {
+   "marca": "irmaos-tanaka",
+   "nome": "Mercado Irmãos Tanaka",
+   "arte": "ovos"
   }
  }
 }
