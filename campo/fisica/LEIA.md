@@ -168,3 +168,7 @@ mundo.soltos = soltos;   // só isto. mundo.passo() cuida do corpo; continue cha
 - Ao levantar, o corpo segue a animação e ainda pode passar por dentro de um móvel que esteja em cima dele.
 - Encostado e calmo, o conjunto dorme: corpo e objetos param de custar em cerca de 10 s. Quando a pessoa levanta, o que estava apoiado nela acorda e cai.
 - Garrafa e lata rolando param mais cedo do que antes (resistência ao rolar .035, ESTIMADO para calçada).
+
+## Esbarrão na calçada
+- Até 2,2 m/s (andando), encostar é só ombrada: evento `esbarrao` com `leve: true`, ninguém desequilibra nem se machuca. De 2,2 a 3,4 m/s o golpe cresce; correndo, derruba.
+- O jogo soma `pessoa.desvia` ([x, z] em m/s) à posição de quem anda: é o que faz um passar pelo outro em vez de atravessar. Zera sozinho.

@@ -63,7 +63,7 @@ export class Mundo {
   // motos e pessoas (a ponte do Jolt também usa esta parte)
   passoGente(dt){
     for (const c of this.carros) if (c.sobre) for (const b of c.sobre) if (b.pisado){ b.p.fere(b.r > .12 ? 'torax' : 'pernaE', 160); }
-    for (const m of this.motos) m.passoMundo(dt, this); for (let i = 0; i < this.gente.length; i++) this.gente[i].passoMundo(dt, this, i);
+    for (const m of this.motos) m.passoMundo(dt, this); for (const p of this.gente){ p.desvia[0] *= .9; p.desvia[1] *= .9; } for (let i = 0; i < this.gente.length; i++) this.gente[i].passoMundo(dt, this, i);
   }
   // pose para desenhar, entre o passo anterior e o atual (origem do modelo no chão, meio dos eixos)
   pose(c, a, o = {}){ const p = c.prev, q = [c.x, c.y, c.z, c.qx, c.qy, c.qz, c.qw], s = p[3] * q[3] + p[4] * q[4] + p[5] * q[5] + p[6] * q[6] < 0 ? -1 : 1, r = o.v ||= new Array(7); for (let i = 0; i < 7; i++) r[i] = p[i] + (q[i] * (i > 2 ? s : 1) - p[i]) * a; const l = Math.hypot(r[3], r[4], r[5], r[6]), x = r[3] / l, y = r[4] / l, z = r[5] / l, w = r[6] / l; o.q = [x, y, z, w]; const gx = c.cgx || 0, h = c.f.h; o.x = r[0] - (1 - 2 * (y * y + z * z)) * gx - 2 * (x * y - w * z) * h; o.y = r[1] - 2 * (x * y + w * z) * gx - (1 - 2 * (x * x + z * z)) * h; o.z = r[2] - 2 * (x * z - w * y) * gx - 2 * (y * z + w * x) * h; return o; }
