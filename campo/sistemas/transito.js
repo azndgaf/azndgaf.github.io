@@ -74,7 +74,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
 
   function criaVeic(perfil, o = {}){
     const p = base(perfil), k = r.entre(.92, 1.08), m = o.carro || frota.sorteia(r, { zona: o.via ? o.via.zona : 'Paulista', h: hora, dia, perfil });
-    const c = { id: prox++, perfil, carro: m, len: m.len, larg: m.larg, moto: m.tipo === 4, onibus: m.tipo === 3, servico: !!o.servico, sirene: false, v0: p.v0 * k, T: p.T * k, a: p.a, b: p.b, paciencia: p.paciencia * k, seta: p.seta, distrai: p.distrai, pavio: lim(p.pavio + r.entre(-.2, .2), 0, 1), querTroca: p.troca, amarelo: p.amarelo,
+    const c = { id: prox++, perfil, carro: m, len: m.len, larg: m.larg, alt: m.alt || [1.48, 1.45, 1.66, 3.1, 1.15][m.tipo] || 1.5, moto: m.tipo === 4, onibus: m.tipo === 3, servico: !!o.servico, sirene: false, v0: p.v0 * k, T: p.T * k, a: p.a, b: p.b, paciencia: p.paciencia * k, seta: p.seta, distrai: p.distrai, pavio: lim(p.pavio + r.entre(-.2, .2), 0, 1), querTroca: p.troca, amarelo: p.amarelo,
       via: null, f: 0, s: 0, v: 0, ac: 0, lat: 0, x: 0, z: 0, ux: 1, uz: 0, antes: null, antesLat: 0, C: 0, no: null, grupo: 0, vai: null, vaiF: 0, giro: 0, pisca: 0, freio: false, reservou: false, rota: null, dest: null, chegou: false, fora: 0, foraVia: null,
       estado: 'anda', trava: false, tEst: 0, tParado: 0, tAtras: 0, distraido: 0, abre: 0, proxBuzina: 0, proxTroca: r() * 2, pontoFeito: -1, tPonto: 0, trocou: 0, causa: null, gente: perfil === 'onibus' ? r.int(5, 40) : m.crianca ? 2 : r() < .3 ? 2 : 1 };
     est.criados++; return c;
@@ -112,7 +112,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
     const comSirene = c.sirene || (no.sirene > t && no.sireneVia === c.via && c.f === c.via.cor);      // quem está na frente da sirene, no corredor, tem de sair da frente
     if (no.sirene > t && !comSirene) return false;
     const g = grupoNo(no, c);
-    if (no.sinal && !comSirene){ const s = sinal(t, c.via.grupo); if (s === 'vermelho') return false; if (s === 'amarelo' && c.v * c.v / (2 * (c.amarelo > .6 ? 2.6 : 3.4)) < dist) return false; if (s === 'amarelo' && dist > c.v * (restoAmarelo(t, c.via.grupo) + .4) && c.v * c.v / 9 < dist) return false; }
+    if (no.sinal && !comSirene){ const s = sinal(t, c.via.grupo); if (s === 'vermelho' && !(c.foge > t && no.total === 0)) return false; if (s === 'amarelo' && c.v * c.v / (2 * (c.amarelo > .6 ? 2.6 : 3.4)) < dist) return false; if (s === 'amarelo' && dist > c.v * (restoAmarelo(t, c.via.grupo) + .4) && c.v * c.v / 9 < dist) return false; }
     if (no.total > (no.dentro.get(g) || 0)) return false;                                     // tem alguém cruzando
     if (!no.sinal && !c.sirene && no.espera && no.espera !== c.via.id && t - no.tEspera > 3 && (no.dentro.get(g) || no.total) > 0) return false;      // esquina sem sinal: um de cada lado
     if (faixaOcupada && (c.giro !== 0 || c.via.travessa) && faixaOcupada(no, c.vai, t)) return false;
@@ -164,7 +164,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
           if (c.fora){ c.fora -= dt; if (c.fora <= 0){ c.fora = 0; } c.v = 0; continue; }
           if (c.estado === 'batido'){ c.v = Math.max(0, c.v - 7 * dt); c.freio = true; if (!c.falou && c.tEst > 0 && c.v === 0) conversa(c); if ((c.tEst -= dt) <= 0 && !c.segura){ c.estado = 'anda'; c.trava = false; c.outro = null; if (c.grave){ c.guincho = true; } } continue; }
           let v0 = v.vmax * c.v0 * molha; const T = c.T * (1 + chuva * .35) * junto; let alvo = 1e9, dv = 0, lead = null;
-          if (c.sirene) v0 = Math.min(v.vmax * 1.45, 19);
+          if (c.sirene) v0 = Math.min(v.vmax * 1.45, 19); else if (c.furado) v0 = Math.min(v0, 4.5); else if (c.foge > t) v0 = Math.min(v.vmax * 1.35, 17);      // pneu no chão: anda devagar. Fugindo de tiro: pisa fundo, sem passar por cima de ninguém
           const ld = l[i + 1]; if (ld){ alvo = ld.s - ld.len - c.s; dv = c.v - ld.v; lead = ld; }
           else if (FX.saiu && !FX.saiu.fim && FX.saiu.antes === v && FX.saiu.via !== v){ const o = FX.saiu, d = v.len - c.s + (o.s + o.C) - o.len; if (o.s + o.C < o.len + 3 + (c.reservou ? 60 : 0)){ alvo = d; dv = c.v - o.v; lead = o; } else if (!c.reservou) FX.saiu = null; }
           let acc = idm(c.v, v0, T, c.a, c.b, alvo, dv);
@@ -253,6 +253,8 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
     patrulha(id){ const c = acha(id); if (c){ c.rota = null; c.dest = null; c.chegou = false; c.trava = false; if (!c.reservou) escolhe(c); } },
     // para onde está, assim que der, e devolve a vez do cruzamento
     para(id){ const c = acha(id); if (!c || c.chegou) return; const f = Math.max(c.v * c.v / 6 + 1.5, 26 - c.s); if (c.s < 0 || c.s + f > c.via.len - .5) return; if (c.dest && c.rota && c.rota.length === 1 && c.dest.s <= c.s + f + 3) return; cancela(c); c.rota = [c.via]; c.vai = null; c.giro = 0; c.dest = { via: c.via, s: c.s + f }; },
+    // tiro por perto. 'foge' acelera e fura o sinal se o cruzamento estiver vazio; 'abaixa' freia e fica; 'para' encosta de vez, porque quem dirige não está em condição
+    assusta(id, como = 'foge', dura = 12){ const c = acha(id); if (!c || c.servico || c.estado !== 'anda' || c.fora) return null; if (como === 'para'){ c.estado = 'batido'; c.trava = true; c.tEst = 150; c.grave = true; c.falou = true; c.outro = null; c.foge = 0; } else if (como === 'abaixa'){ c.susto = Math.max(c.susto || 0, Math.min(dura, 8)); c.foge = 0; } else { c.foge = t + dura; c.susto = 0; } return como; },
     libera(id){ const c = acha(id); if (c && c.estado === 'batido') c.tEst = 0; },
     // carro que volta para a rua onde está (o jogador largou, ou a batida acabou)
     volta({ carro, x, z, ux, uz, perfil = 'comum' }){ const q = mapa.viaPerto(x, z, [ux, uz]); if (!q || q.d > 14 || q.s < carro.len + 1 || q.s > q.via.len - 2) return null; const f = q.via.off.slice(0, q.via.nf).reduce((m, o, i, l) => Math.abs(o - q.lat) < Math.abs(l[m] - q.lat) ? i : m, 0); if (F(q.via, f).l.some((o) => o.s > q.s - carro.len - 2 && o.s - o.len < q.s + 2)) return null; const c = criaVeic(perfil, { via: q.via, carro }); poe(c, q.via, f, q.s + carro.len / 2, 0); c.lat = q.lat; posiciona(c); return c; },
