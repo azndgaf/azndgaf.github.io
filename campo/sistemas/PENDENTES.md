@@ -1,29 +1,29 @@
 # PENDENTES: o que falta dos pedidos do Victor
 
-Conferido em 28/12/2026 contra o `paulista/ROTEIRO.md` da main (v60) e os recados do mural. O estado vem do que está escrito no roteiro e nos arquivos entregues; **eu não joguei para conferir**.
+Conferido em 28/12/2026 contra o `paulista/ROTEIRO.md` da main (v61) e os recados do mural. O estado vem do que está escrito no roteiro e nos arquivos entregues; **eu não joguei para conferir**.
 
-**O roteiro diz 124 pedidos no topo, mas a tabela já tem 175 linhas** (0a a 0d e 1 a 171): a contagem de lá parou em 27/12. Aqui estão todas.
+**O roteiro diz 124 pedidos no topo, mas a tabela já tem 176 linhas** (0a a 0d e 1 a 172): a contagem de lá parou em 27/12. Aqui estão todas.
 
 | Estado | Pedidos |
 |---|---|
-| feito | 30 |
-| em parte | 77 |
-| **não feito** | **64** |
-| regra de trabalho | 4 |
+| feito | 32 |
+| em parte | 78 |
+| **não feito** | **61** |
+| regra de trabalho | 5 |
 
 ## O que precisa de atenção já
 
-1. **A voz tem prazo: 4/1/2027 às 16h40 de Brasília** (19h40 UTC). O crédito do ElevenLabs acaba e não renova; restavam 63.442 na última leitura. Escritas e sem gravar: as 438 falas e 13 conversas de `campo/dialogo`. Sem texto ainda: 40 monólogos ao telefone, atendentes de 190, 192 e 193, comerciante. **Falas de policial não estavam em lista nenhuma** e a polícia depende delas: escrevi em `campo/sistemas/falas-policia.json`, com atendente, abordagem e briga de trânsito. Gravar vem antes de qualquer sistema novo.
-2. **Viatura, farda e sirene não têm dono.** A lógica da polícia já roda; sem modelo não dá para ver. Pedi para a DIREÇÃO (viatura sobre um sedã do catálogo, escudo nosso) e para o SOM (sirene).
+1. **A voz tem prazo: 4/1/2027 às 16h40 de Brasília** (19h40 UTC). O crédito do ElevenLabs acaba e não renova; restavam 61.872 na última leitura do DEV. Escritas e sem gravar: as 438 falas e 13 conversas de `campo/dialogo`. Sem texto ainda: 40 monólogos ao telefone, atendentes de 190, 192 e 193, comerciante. **Falas de policial não estavam em lista nenhuma** e a polícia depende delas: escrevi 117 em `campo/sistemas/falas-policia.json`, com atendente, abordagem, briga de trânsito, carro tomado e comerciante (3.517 letras, perto de 1.550 de crédito). O DEV grava tudo de uma vez até 30/12.
+2. **A polícia já funciona, mas ainda não dá para ver.** A DIREÇÃO faz a viatura depois do primeiro sedã aprovado. Farda, colete e sirene ainda não têm dono: pedi para GENTE e SOM.
 3. **`cars.js` e `life.js` só andam em linha reta.** Viatura que faz curva e carro que entra na transversal dependem de o DEV aceitar posição livre por carro. O `c.fis` do carro do jogador já faz isso, então o caminho existe.
 4. **Dinheiro não tem módulo** (pedido 149): saque, carteira e CarrosOnline estão só no texto. Sou eu quem faz, depois desta entrega.
 
 ## A ordem
 
-Segue a ordem do EK e do EI. A única mudança que proponho é a voz em segundo, por causa do prazo.
+Segue a do DEV no mural: v62 diálogos, gente e voz; v63 primeiro carro; v64 luz do dia; v65 tomar o carro; v66 denúncia e polícia. Depois, armas e Rua Augusta. Os itens da voz que faltam entram junto da v62, por causa do prazo.
 
 
-### 1. Em curso no DEV (v61 a v63) (imagem nítida, 60 quadros, luz do dia, gente nova): 8 pedidos
+### 1. Em curso no DEV (v62 diálogos e gente, v63 primeiro carro, v64 luz do dia): 7 pedidos
 
 | Pedido | Assunto | Estado | O que falta | Quem |
 |---|---|---|---|---|
@@ -31,10 +31,9 @@ Segue a ordem do EK e do EI. A única mudança que proponho é a voz em segundo,
 | 31 | Volumétricos | não feito | Névoa e feixe de luz | LUZ |
 | 63 | Revisão de luz | em parte | Sombra do sol feita; falta luz única (d. 5) | LUZ |
 | 82 | Teste da v20 | em parte | Desempenho, junto do 168 | DEV |
-| 167 | Menos borrão | não feito | Dev está fazendo na v61 | DEV |
-| 168 | Avenida a 38 quadros na RTX 2060 | não feito | Junto da v61 | DEV |
-| 169 | Luz do dia | não feito | v62 | LUZ, DEV |
-| 170 | Falas novas e gerador de pessoa | não feito | v63; gravar antes de 4/1 | DEV, SOM |
+| 168 | Avenida a 38 quadros na RTX 2060 | em parte | Chão 35% mais leve na v61; falta medir na RTX 2060 com `?teste=peso` e aliviar as folhas do Trianon | DEV, DIREÇÃO |
+| 169 | Luz do dia | não feito | v64 | LUZ, DEV |
+| 170 | Falas novas e gerador de pessoa | não feito | v62; gravar antes de 4/1 | DEV, SOM |
 
 ### 2. VOZ, COM PRAZO: 4/1/2027 às 16h40 (o crédito do ElevenLabs acaba e não renova): 5 pedidos
 
@@ -163,7 +162,7 @@ Segue a ordem do EK e do EI. A única mudança que proponho é a voz em segundo,
 | 147 | Até 90 pessoas, concentradas | não feito | Pontos e hora em `rotina.js` | SISTEMAS, DEV |
 | 162 | Só textura escaneada | em parte | Falta a lista dos remendos | MATERIAIS |
 
-### 8. Interface e acabamento (menu, salvar, minimapa, placas, marcas): 17 pedidos
+### 8. Interface e acabamento (menu, salvar, minimapa, placas, marcas): 16 pedidos
 
 | Pedido | Assunto | Estado | O que falta | Quem |
 |---|---|---|---|---|
@@ -178,12 +177,11 @@ Segue a ordem do EK e do EI. A única mudança que proponho é a voz em segundo,
 | 108 | Nome, capa, menu, salvar | não feito | Igual ao 165 | DIREÇÃO, DEV |
 | 134 | Teste da v45 e ordem | em parte | Minimapa, menu, rodas, concentrações | DEV |
 | 141 | Ordem DY | em parte | Som gravado em parte; o resto está nos itens próprios | DEV |
-| 142 | Gente a qualquer distância | em parte | Caminhada feita; título novo no 171 | DIREÇÃO |
+| 142 | Gente a qualquer distância | em parte | Caminhada feita; título novo entrou na v61 | DEV |
 | 143 | Carregamento, título, marcas do Victor | em parte | Abertura feita na v59; faltam as marcas na rua | CIDADE, DEV |
 | 146 | Menu, carregamento e jogo em sequência | em parte | Abertura sim, menu não | DEV |
 | 150 | Abertura nova | em parte | Abertura feita; menu não | DEV |
 | 165 | Menu completo, seis lugares de salvar | não feito | Os módulos de sistemas têm `salva()` e `abre()` | DEV, DIREÇÃO |
-| 171 | Título novo | não feito | Espera o render | DIREÇÃO |
 
 ### 9. Dinheiro, interiores, comerciante, missões: 4 pedidos
 
@@ -221,18 +219,18 @@ Contínuos ou superados por decisão posterior.
 | 106 | Licenças | Feito; cada entrega nova precisa entrar | DEV, TODOS |
 | 128 | Tela preta na árvore, roda do Voyage | Primeira feita; segunda feita na v46 | DEV |
 
-## Já feitos (30)
+## Já feitos (32)
 
-0a Cena da Paulista; 0b Teleportes, fps, colisão do drone; 0c Plantas do OpenStreetMap; 1 Projeto em `paulista/`; 3 Modo Ao vivo; 4 Marcas fictícias; 5 Negócios na posição real; 10 Art bible e orçamento; 13 PROMPT-MESTRE; 14 Teste sem mouse; 41 Chave do ElevenLabs; 62 Nove vozes aprovadas; 66 Página de vozes; 71 Versão e novidades; 77 Escolha de vozes; 84 Pessoas que sumiam; 85 Tela preta da v22; 99 Levantamento pelo ramo `campo`; 116 Marco jogável; 120 Carro de ré e elenco; 124 Voz MarcusAlemao (trocada pela 125); 125 Voz Lax Whisper e pensamentos; 126 Travada da v43; 133 Rodas, câmera, guia; 138 Vozes decididas; 139 Voz da protagonista; 153 Comandos escondidos; 154 Aviso da abertura; 156 Ré com ABS; 163 Abertura final.
+0a Cena da Paulista; 0b Teleportes, fps, colisão do drone; 0c Plantas do OpenStreetMap; 1 Projeto em `paulista/`; 3 Modo Ao vivo; 4 Marcas fictícias; 5 Negócios na posição real; 10 Art bible e orçamento; 13 PROMPT-MESTRE; 14 Teste sem mouse; 41 Chave do ElevenLabs; 62 Nove vozes aprovadas; 66 Página de vozes; 71 Versão e novidades; 77 Escolha de vozes; 84 Pessoas que sumiam; 85 Tela preta da v22; 99 Levantamento pelo ramo `campo`; 116 Marco jogável; 120 Carro de ré e elenco; 124 Voz MarcusAlemao (trocada pela 125); 125 Voz Lax Whisper e pensamentos; 126 Travada da v43; 133 Rodas, câmera, guia; 138 Vozes decididas; 139 Voz da protagonista; 153 Comandos escondidos; 154 Aviso da abertura; 156 Ré com ABS; 163 Abertura final; 167 Menos borrão; 171 Título novo.
 
-Regras de trabalho em vigor (4): 9 roteiro com todos os pedidos, 20 critério de aceite, 25 usar o que já existe livre, 117 nada cancelado.
+Regras de trabalho em vigor (5): 9 roteiro com todos os pedidos, 20 critério de aceite, 25 usar o que já existe livre, 117 nada cancelado, 172 equipe no ramo `campo` e mural.
 
 ## Carga por pessoa
 
 | Quem | Puxa | Participa |
 |---|---|---|
 | DEV | 32 | 67 |
-| DIREÇÃO | 25 | 38 |
+| DIREÇÃO | 23 | 37 |
 | SISTEMAS | 19 | 28 |
 | CIDADE | 18 | 22 |
 | ANIMA | 9 | 21 |
