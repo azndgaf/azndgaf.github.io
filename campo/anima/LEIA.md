@@ -10,6 +10,7 @@
 | `clipes/carga-m.glb`, `carga-f.glb` | porta-malas (abrir, fechar, guardar e pegar longa, jogar e pegar bolsa), longa nas costas e nas mãos, uma e duas bolsas |
 | `clipes/corpo-m.glb`, `corpo-f.glb` | levantar (9), sentar tonto, tropeço em quatro direções, parede ao lado e à frente |
 | `anima.js` | o que o jogo chama |
+| `junto.html` | cena 2: tomar o Tor Quintal, com Física, Sistemas e Som ligados |
 | `corpo.js` | ponte com o corpo físico (`campo/fisica/corpo.js`) |
 | `objetos3d.js` | objetos e móveis de prova, só para o visor |
 | `oficina/` | como os clipes são feitos |
@@ -32,7 +33,8 @@ r.passo(dt); porta.rotation.y = -r.porta;         // radianos
 - `cena` vazia sorteia. Sem `vitima`, toca `entrar`. **Com `crianca: true` em `ocupantes`, devolve `null`: não começa.** `podeTomar(carro)` serve para esconder a dica da tecla F.
 - `aviso({ tipo })`: `macaneta`, `porta_abre`, `soco`, `cabeca_volante`, `buzina`, `puxa`, `empurra`, `cai`, `ordem`, `grito`, `porta_bate`, `marcha`, `tomado`, `no_volante`, `vitima_livre`.
 - `desvio(alvo)` devolve um `Vector3` com quanto a peça do seu carro difere do hatch de prova (`macaneta`, `porta_borda`, `porta_puxador`, `volante`): a mão vai atrás.
-- Boneco físico assume a vítima: `r.soltaVitima()`. Bom momento: evento `cai`.
+- Boneco físico assume a vítima no evento `cai`: a cada quadro da cena `vivo.segue(dt)`; no `cai`, `r.soltaVitima(); vivo.derruba()`. Exemplo inteiro em `junto.html`.
+- Fim de cena para quem saiu andando: `ator.assume(y)` devolve `{ x, z, rumo }` e o jogo segue com `anda()`.
 - Câmera: `r.camera3(pos, alvo)` por fora; `ladrao.olho(pos, quat, dt)` nos olhos (esconda só a cabeça).
 
 **Nas cenas do carro o `Bip01` leva a posição nos três eixos: não zere X e Z.** Nos clipes que andam no lugar, X e Z guardam só o balanço do quadril.

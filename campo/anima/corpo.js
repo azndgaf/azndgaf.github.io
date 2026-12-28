@@ -38,6 +38,9 @@ export class CorpoVivo {
     // toda queda que nasce de pé leva a pose e o embalo do desenho, venha de carro, soco ou perna que falha
     const cai = pessoa.cai.bind(pessoa); pessoa.cai = (causa, op = {}) => { if (this.modo !== 'fisica' && !op.pecas && this.ponte.tem) op = { ...op, pecas: this.ponte.pecas.map((q) => ({ p: [...q.p], q: [...q.q] })), vel: op.vel || this.ponte.vel }; return cai(causa, op); }; }
   get livre(){ return this.modo === 'anima'; }
+  // a pose vem de uma cena (roubo, porta-malas): chame segue(dt) a cada quadro da cena e derruba() na hora de virar corpo físico
+  segue(dt){ this.ponte.le(dt, this.p.M); const b = this.ponte.pecas[0]; this.p.x = b.p[0]; this.p.z = b.p[2]; return this; }
+  derruba(causa = 'derrubada', op = {}){ if (!this.p.cai(causa, op)) return false; this.modo = 'fisica'; this.ponte.solta(); return true; }
   // no: o que iria para ator.anda(). Enquanto a pessoa não está livre, o lugar dela é o do corpo: leia vivo.x, vivo.z, vivo.rumo
   passo(dt, no, ter){ const a = this.a, p = this.p, P = this.ponte; if (p.forcaLevantar) p.dorme = false; // dormindo, a Pessoa não chega a ler o pedido
     if (this.modo === 'anima'){ a.anda(dt, no); P.le(dt, p.M); this.x = no.x; this.z = no.z; this.rumo = a.rumo; if (p.modo === 'de_pe') p.segue(no.x, no.y || 0, no.z, a.rumo, no.vx || 0, no.vz || 0); else { this.modo = 'fisica'; P.solta(); } }

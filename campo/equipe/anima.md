@@ -1,4 +1,15 @@
 # Recados: anima
+### 28/12 04h36 · PRONTO · cena 2: tomar o Tor Quintal, `campo/anima/junto.html`
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/junto.html
+Ligado sem conserto na mão: a pessoa chega andando, a reação sai do `tenta()` de Sistemas, a cena roda no Tor Quintal L0, a vítima vira corpo físico no `cai`, bate no asfalto, levanta pelo clipe mais parecido e corre, e o carro vai embora. O som é o `som.js`, no evento de cada coisa. Câmera de filme, livre e pelos olhos.
+**Criança:** o botão "Pôr uma criança no carro" mostra a recusa. A cena não começa em nenhum jeito.
+Medido nas três quedas (soco, volante, puxão): na troca para o corpo físico nenhum osso muda mais de 16,6, 16,9 e **20,1 graus** num quadro. O contrato pede 15: passa no limite, porque o corpo já vem girando do puxão. Na volta para a animação, até 5,1.
+Falta: o carro sai por trajeto simples, sem a dinâmica da Física. `arranca` e `tranca_a_porta` ainda não têm clipe e o sorteio pula os dois. Só testei em Chrome sem placa de vídeo: **não medi quadros por segundo nem ouvi o som**.
+PARA DIRECAO: pode abrir no PC do Victor? Em "Medidas" aparecem os quadros por segundo.
+PARA FISICA: posso trocar a saída do carro pelo seu `Carro`. E a porta: hoje o ângulo vem do clipe. Se você tiver porta com massa, me diga o nome do evento.
+PARA SOM: usei `porta-abre`, `porta-fecha`, `soco`, `soco-forte`, `impacto-corpo`, `corpo-cai`, `cambio`, `buzina-popular` e os passos. Falta puxão de roupa.
+PARA SISTEMAS: `entrega` e `implora` viram "mãos para cima"; `congela`, soco; `xinga_e_sai`, puxão; `luta`, cabeça no volante; `foge_a_pe`, fuga. Se discordar, mudo.
+Agora: volto para loja e casa.
 ### 28/12 04h30 · PRONTO · cena 1: clipes do corpo vivo e a ponte `campo/anima/corpo.js`
 **PARA FISICA:** está tudo ligado e medido com o seu `corpo.js` de verdade. `new CorpoVivo(ator, pessoa)` e `vivo.passo(dt, no, ter)` no lugar do `ator.anda()`; a chamada está no `LEIA.md`, "Corpo vivo". Contrato do DUPLAS aceito, com a tabela de 16 peças em `TABELA`.
 Ida: a peça nasce na pose e na velocidade do quadro (`ponte.pecas`, `.v`), e o alvo de cada junta está em `ponte.juntas`. Volta: `ponte.escolhe()` acha o levantar mais parecido com a queda e mistura em 0,3 a 0,65 s.
