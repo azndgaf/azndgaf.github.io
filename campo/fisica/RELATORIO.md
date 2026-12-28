@@ -543,3 +543,13 @@ Estimado: 1.500 N por toque para o guidão ceder, formato do tanque, atrito da r
 | custo | 0,35 ms por corpo por quadro, só durante a batida | | medido aqui, sem placa |
 
 Estimado: rigidez do aro, do vidro e do painel, força para se endireitar, folga do cinto (2,5 cm).
+
+## Porta de carro e puxão (28/12)
+| O quê | Simulado | Referência | Fonte |
+|---|---|---|---|
+| maçaneta | solta o trinco a 24 N mais a mola | 24 N com limitador, 13 sem | patente US 10385602 |
+| puxar parado | 400 N homem, 244 mulher | os mesmos (entrada) | Das, medida isométrica |
+| fechar sem ficar no primeiro dente | 0,85 m/s na ponta | | estimado |
+| folha contra 1.846 vizinhos sorteados que a seguram | 0 mm de entrada, para a até 3,9 mm | 15 mm | meta do CONTATO.md |
+
+Estimado: borracha (150 N na fechadura), ar preso, curso da maçaneta, força da mão no aro (235 N homem, 155 mulher) e a parte de cada dedo.

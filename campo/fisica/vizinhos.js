@@ -1,0 +1,17 @@
+// PORTA QUE RESPEITA O QUE ESTÁ AO LADO: até onde a folha abre antes de encostar em poste, parede, outro carro ou pessoa, e o que segurou.
+//   const V = { canos: [{ x, z, r, y0, y1, quem }], rets: [{ x, z, ux, uz, hx, hz, y0, y1, quem }] };      no mundo
+//   const l = livre(porta, dono, V);        porta: Dobradica de eixo em pé; dono: { x, y, z, ux, uz } (origem do modelo no chão, frente (ux, uz)) ou null para porta de cômodo
+//   porta.limite = l.ate; porta.passo(dt, g, vento)      a porta para ali com batida de verdade (evento 'encostou', com velocidade e joules) e quem chega empurra a folha de volta
+const lim = (x, a, b) => Math.max(a, Math.min(b, x));
+// distância com sinal de um ponto a um retângulo parado no zero
+const sd = (x, z, hx, hz) => { const a = Math.abs(x) - hx, b = Math.abs(z) - hz; return a > 0 || b > 0 ? Math.hypot(Math.max(a, 0), Math.max(b, 0)) : Math.max(a, b); };
+// a folha vista de cima: segmento da dobradiça à ponta, com meia espessura e
+function folha(p){ const c = p.forma.c, m = p.forma.m, dx = c[0] - p.pivo[0], dz = c[2] - p.pivo[2], l = Math.hypot(dx, dz) || 1; const comp = l + Math.max(m[0], m[2]), e = Math.min(m[0], m[2]); return { a0: Math.atan2(dz, dx), comp, e, y0: c[1] - m[1], y1: c[1] + m[1], s: Math.sign(p.eixo[1]) }; }
+// quanto a folha no ângulo a entra na forma (positivo = dentro)
+function entra(p, F, a, o){ const an = F.a0 - F.s * a, cx = Math.cos(an), cz = Math.sin(an), hx = p.pivo[0], hz = p.pivo[2]; if (o.r !== undefined){ const dx = o.x - hx, dz = o.z - hz, t = lim(dx * cx + dz * cz, 0, F.comp); return o.r + F.e - Math.hypot(dx - cx * t, dz - cz * t); }
+  let m = -1e9; for (let i = 1; i <= 12; i++){ const t = F.comp * i / 12, dx = hx + cx * t - o.x, dz = hz + cz * t - o.z; m = Math.max(m, F.e - sd(dx * o.ux + dz * o.uz, -dx * o.uz + dz * o.ux, o.hx, o.hz)); } for (const [u, w] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]){ const qx = o.x + o.ux * u * o.hx - o.uz * w * o.hz - hx, qz = o.z + o.uz * u * o.hx + o.ux * w * o.hz - hz, t = lim(qx * cx + qz * cz, 0, F.comp); m = Math.max(m, F.e - Math.hypot(qx - cx * t, qz - cz * t)); } return m; }
+export function livre(p, dono, { canos = [], rets = [] } = {}, folga = .003){ const F = folha(p), ux = dono ? dono.ux : 1, uz = dono ? dono.uz : 0, x0 = dono ? dono.x : 0, z0 = dono ? dono.z : 0, y0 = dono ? dono.y || 0 : 0, L = []; const de = (x, z) => { const dx = x - x0, dz = z - z0; return [dx * ux + dz * uz, -dx * uz + dz * ux]; };
+  for (const o of canos){ if (o.y1 - y0 < F.y0 || o.y0 - y0 > F.y1) continue; const [x, z] = de(o.x, o.z); if (Math.hypot(x - p.pivo[0], z - p.pivo[2]) < F.comp + o.r + .1) L.push({ x, z, r: o.r, quem: o.quem }); }
+  for (const o of rets){ if (o.y1 - y0 < F.y0 || o.y0 - y0 > F.y1) continue; const [x, z] = de(o.x, o.z); if (Math.hypot(x - p.pivo[0], z - p.pivo[2]) < F.comp + Math.hypot(o.hx, o.hz) + .1) L.push({ x, z, ux: o.ux * ux + o.uz * uz, uz: -o.ux * uz + o.uz * ux, hx: o.hx, hz: o.hz, quem: o.quem }); }
+  let ate = p.max, quem = null; for (const o of L){ if (entra(p, F, 0, o) > -folga){ continue; } /* já encosta com a porta fechada: não é a folha que decide */ let a = 0, b = null; const N = Math.ceil(ate / .035); for (let i = 1; i <= N; i++){ const t = ate * i / N; if (entra(p, F, t, o) > -folga){ b = t; break; } a = t; } if (b === null) continue; for (let i = 0; i < 18; i++){ const t = (a + b) / 2; if (entra(p, F, t, o) > -folga) b = t; else a = t; } if (a < ate){ ate = a; quem = o.quem ?? null; } }
+  return { ate, quem, passa: Math.sin(Math.min(ate, Math.PI / 2)) * F.comp }; }

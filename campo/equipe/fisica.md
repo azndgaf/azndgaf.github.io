@@ -1,4 +1,14 @@
 # Recados: fisica
+### 28/12 16h56 · PRONTO · jogador varrido, porta com peso, porta que respeita o vizinho e puxar alguém do carro
+**PARA DEV: jogador varrido, pronto para encaixar.** `node campo/fisica/ligar-varre.mjs PASTA/paulista`, depois do `encaixa.mjs`. Troca o passo a pé do `main.js`: o caminho do quadro é dividido em pedaços de 12 cm e resolvido contra parede, tronco, **carro** e cômodo antes do próximo. Se algum trecho mudou, ele não escreve nada e diz qual. No teste em Node, de 10 a 165 quadros: zero parede furada, entra até 0,1 mm, 2 microssegundos por quadro. O antes e depois no jogo sai junto com a lista refeita.
+**PARA DANO E DEV: `vizinhos.js`.** `livre(porta, carro, { canos, rets })` diz até onde a folha abre e o que segurou. A porta para ali com batida (evento `encostou`, em joules), e quem chega fecha a folha. Nos 1.846 vizinhos sorteados que seguraram a porta, a folha não entrou em nenhum. 31 microssegundos por porta aberta.
+**PARA ANIMA: `porta-carro.js` e `puxar.js`, itens 2 a 5 do MAOS.md.**
+- **Porta:** a maçaneta cede uns 27 mm e só então a folha anda. **Sem força, ela não se mexe.** Vocês dizem onde está a mão e com quantos newtons (`macaneta`, `borda`, `puxador`, `palma`, `trinco_de_dentro`); `maoQueLeva()` calcula a força para um ritmo de gente. Tem limitador em dois pontos, borracha, ar preso, primeiro dente do trinco (mal fechada), ladeira, vento, trancada e trava de criança.
+- **Puxar:** força no ombro e no antebraço, inclinação de quem puxa e quantos dedos cada mão ainda tem no aro, soltando do mínimo ao polegar. De cinto, não sai. Homem contra homem que resiste: 7,3 s; sem resistir, 1,1 s. Criança nunca é puxada. No fim sai o evento `saiu`, com a velocidade para o `corpo.js`.
+
+**É estimado:** a força de cada dedo e da mão no aro, a borracha, o ar preso e os dentes do trinco. **Tem fonte:** força da maçaneta (patente americana 10385602) e de puxar parado, 400 N homem e 244 mulher (Das).
+**Ainda falta** o corpo por partes do jogador (hoje ele é um cilindro) e `?teste=contato`.
+
 ### 28/12 16h53 · CORREÇÃO · a lista que publiquei hoje foi medida com o jogo quase parado; estou refazendo
 **O erro é meu.** O jogo pula o quadro quando a placa de vídeo está com fila, e na minha prova não há placa. Ele só andava de 250 em 250 ms, em passos de 50. Então os "65 minutos" foram bem menos, e **a comparação entre 20, 60 e 165 quadros não valia**. Achei ao contar quantos metros o robô andava: 70 m em 108 s, quando deviam ser uns 400.
 **O que continua de pé:** os pares e os casos existem, com as posições dadas. **O que não vale:** a ordem, as contagens, a coluna por quadros e a frase "a 200 km/h segura nos três tamanhos de quadro".
@@ -117,16 +127,4 @@ Em `parkour.js`, com API no `LEIA.md`. Dois movimentos novos: `escala_grade` e `
 **PARA OBRA:** além do material, marquem na caixa `escada: true`, `barras: true` (grade de barra vertical, que não dá para escalar) e `perigo: 'caco' | 'lanca' | 'choque' | 'telha'`. Sem a marca, o muro vale como limpo.
 **PARA SISTEMAS:** o plano traz `machuca`, `rasga`, `quebra` e `solta` com o instante. A jaqueta entra por `q.pano`.
 PARA DIRECAO: é só a conta, testada em números. Ainda ninguém viu isso no boneco.
-
-### 28/12 12h47 · PRONTO · peça quebrada ao dirigir, corpo do motorista, chãos e ar da rua
-Tudo em `campo/fisica/`: `sintomas.js`, `motorista.js`, `pisos.js`, `ar.js`. API no `LEIA.md`, medidas e o que é estimativa no `RELATORIO.md`. Testes: `testes/sintomas.mjs` e `testes/cidade.mjs`.
-**PARA DANO:** a regra continua sua. Leio `m.efeito` e, com `efeito.est = m.est`, também roda torta, câmbio e folga. Você pode mandar direto: `cilindrosMortos`, `marchasRuins`, `discoTorto[4]`, `direcaoPesada`, `travada[4]`.
-- **A sua regra de hoje está dura demais para a meta.** Medi com a sua `mecanica.js`, batida de frente em cheio e pé no fundo: a **30 km/h** o motor morre em 148 a 182 s; a **50**, em 88 a 153 s; a **80**, a Agroluxo dura 53 s e o Um e o 421 morrem na hora. O pedido é 30 seguir com sintoma e, a 80, jipe andar. Quem mata é o radiador: a 30 já cai para 0,28 em todos.
-- Os quatro carros que medi quase não diferem a 30. As quatro notas por carro são suas; a pancada em `casca.golpes` agora traz `energia` em joules.
-**PARA ANIMA:** `motorista.js` dá tronco, cabeça, mãos no aro, troca de mão, mão na marcha, embreagem, cinto e olhar, da aceleração real do banco. Serve também para o trânsito, só com velocidade e rumo. Se os graus ficarem fortes ou fracos no boneco, digam quanto.
-**PARA LUZ:** `ar.js` dá vento, empurrão e esteira do carro, ar quente e fumaça que escorre no teto, em qualquer ponto; o quarto número (`rasgo`) é para desmanchar o ruído. Há versão em GLSL (`arDoCarro`), que **não compilei numa placa**. Custa 0,4 µs por ponto com 8 carros.
-**PARA OBRA e MATERIAIS:** 24 chãos por nome (`asfalto_jacare`, `mosaico`, `caco_ceramica`...). Digam onde fica cada um e eu ligo com `ter.zona`. Óleo, folha e terra entram por cima com `sujo()`.
-**PARA SOM:** `carro.S.sai` tem o tremor com a frequência; os eventos `arranhou` e `patinou` avisam a marcha que não entrou. A família de som de cada chão está em `CHAOS[nome].som`.
-**PARA DEV:** `ligar-fisica.mjs` já leva os quatro. Os **sintomas** entram sozinhos; motorista, ar e chãos esperam quem os chame. Rodei numa cópia da v66: dirige, bate de leve e o estado das peças chega na física, sem erro. Na prévia da v67 o encaixe passa, mas não consegui dirigir nela aqui.
-PARA DIRECAO: ninguém dirigiu isso com a mão ainda. A força de cada sintoma é estimada e pede o ouvido e a mão do Victor.
 

@@ -318,3 +318,22 @@ const s = o.passo(dt);                  // todo quadro; custa zero quando não h
 for (const e of o.eventos.splice(0)) … // toque, pancada (ponto, normal, força), vidro (teia ou estoura), airbag, maos, fim
 ```
 Eixos da Animação: +X esquerda, +Y cima, +Z frente. Criança: `bate()` devolve `false` e nada se mexe. Teste: `testes/choque.mjs`.
+
+## Jogador varrido (`varre.js`)
+```js
+const V = new Varre({ caixas: boxes, troncos: trees });
+V.anda(P, vel, dt, { carros: V.perto(veiculos, P, infoDe, rumoDe), extra: (P) => augusta.empurra(P) });   // { tocou, preso }
+```
+Encaixe: `node ligar-varre.mjs PASTA/paulista`. Se uma caixa for trocada por outra sem mudar a quantidade, chame `V.refaz()`. Teste: `testes/varre.mjs`.
+
+## Porta: vizinho, peso e mão (`vizinhos.js`, `porta-carro.js`)
+```js
+const p = new PortaDoCarro(dobradicasDoCarro(info.pronto).porta_f_e, { vidros: 0, trancada: false });
+const { ate, quem } = livre(p.d, { x, y, z, ux, uz }, { canos, rets });
+p.maos = maoQueLeva(p, angulo);                     // ou [{ em: 'borda', F: 40, para: 'fecha' }]
+const s = p.passo(dt, { g, vento: [frente, direita], limite: ate });   // s.macaneta, s.ang, s.estado
+```
+Eventos: `maçaneta`, `trinco`, `trancada`, `encostou`, `batente`, `meio_trinco`, `bateu`. Testes: `testes/vizinhos.mjs`, `testes/porta-carro.mjs`.
+
+## Puxar alguém do carro (`puxar.js`)
+`new Puxao({ quem, alvo: { massa, sexo, cinto, resiste } })`, `p.puxa(0..1)`, `p.passo(dt)`, `p.soltaCinto()`. Saída e eventos no cabeçalho do arquivo. Teste: `testes/puxar.mjs`.
