@@ -160,7 +160,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80 }){
           if (c.susto > 0){ c.susto -= dt; acc = Math.min(acc, -4); }
           const resta = v.len - c.s;
           // fim da rota do serviço
-          if (c.dest && c.dest.via === v){ const g = c.dest.s - c.s; if (g > -8){ acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g + S0, .1), c.v)); if (g < 3 && c.v < .6 && !c.chegou){ c.chegou = true; fila.poe({ tipo: 'chegou', id: c.id, x: c.x, z: c.z }); } } if (c.chegou) acc = -4; }
+          if (c.dest && c.dest.via === v){ const g = c.dest.s - c.s; if (g > -8){ acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g + S0, .1), c.v)); if (g < 3 && c.v < .6 && !c.chegou){ c.chegou = true; c.trava = true; fila.poe({ tipo: 'chegou', id: c.id, x: c.x, z: c.z }); } } if (c.chegou) acc = -4; }
           // ponto de ônibus
           if (c.onibus && f === v.bus){ for (let k = 0; k < v.pontos.length; k++){ if (c.pontoFeito === k + vi * 10) continue; const g = v.pontos[k].s - c.s; if (g < -2 || g > 60) continue; acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, g + S0, c.v)); if (g < 3 && c.v < .4){ if (c.tPonto <= 0){ c.tPonto = r.entre(10, 22); fila.poe({ tipo: 'onibus_no_ponto', id: c.id, x: v.pontos[k].x, z: v.pontos[k].z, dura: c.tPonto }); } else if ((c.tPonto -= dt) <= 0){ c.pontoFeito = k + vi * 10; c.tPonto = 0; } } break; } }
           // cruzamento: decide quando a distância de freada chega na linha
@@ -212,7 +212,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80 }){
       const marca = (q, de, ate) => { for (let f = 0; f < Math.min(2, q.nf); f++) for (const o of F(q, f).l) if (!o.sirene && o.s > de && o.s - o.len < ate) o.abre = q.nf === 1 ? .95 : f === 0 ? -.55 : .55; if (q.nf > 1) for (const o of F(q, q.cor).l) if (!o.sirene && o.s > de && o.s - o.len < ate) trocaFaixa(o, r() < .5 ? 0 : 1, 'curva'); };
       marca(v, e.s - e.len - 3, e.s + 65); if (v.nf === 1 && v.oposta) marca(v.oposta, v.len - e.s - 65, v.len - e.s + e.len + 10); if (e.vai && v.len - e.s < 40) marca(e.vai, -30, 35 - (v.len - e.s) + 15); if (e.s < e.len + 5 && e.antes) marca(e.antes, e.antes.len - 10, e.antes.len + 5); } }
   const alvoPorHora = () => { const T = dia === 0 ? CARROS_HORA.domingo : dia === 6 ? CARROS_HORA.sabado : CARROS_HORA.util, h = Math.floor(hora) % 24, f = hora - Math.floor(hora); return Math.round(max * (T[h] + (T[(h + 1) % 24] - T[h]) * f)); };
-  function destino(id, via, s){ const c = acha(id); if (!c) return null; const q = mapa.rota(c.via, Math.max(0, c.s), via, lim(s, 6, via.len - 2)); if (!q) return null; c.rota = q.vias; c.dest = { via, s: lim(s, 6, via.len - 2) }; c.chegou = false; if (!c.reservou) escolhe(c); return q; }
+  function destino(id, via, s){ const c = acha(id); if (!c) return null; const q = mapa.rota(c.via, Math.max(0, c.s), via, lim(s, 6, via.len - 2)); if (!q) return null; c.rota = q.vias; c.dest = { via, s: lim(s, 6, via.len - 2) }; c.chegou = false; if (c.estado === 'anda') c.trava = false; if (!c.reservou) escolhe(c); return q; }
   const acha = (id) => { for (const c of veics) if (c.id === id) return c; return null; };
 
   return { veics, est, fila, mapa, passo, acha, destino, alvoPorHora, get t(){ return t; },
@@ -224,7 +224,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80 }){
     cria({ perfil = 'viatura', via, s = 10, f, carro }){ const c = criaVeic(perfil, { via, servico: true, carro }); f = f ?? 0; let k = 0; while (F(via, f).l.some((o) => o.s > s - c.len - 1 && o.s - o.len < s + 1) && k++ < 40) s += 6; if (s > via.len) s = via.len - 1; poe(c, via, f, s, 0); return c; },
     remove(id){ const c = acha(id); if (c){ if (c.sirene) sirenes--; some(c); } },
     sirene(id, on){ const c = acha(id); if (c && c.sirene !== !!on){ c.sirene = !!on; sirenes += on ? 1 : -1; } },
-    patrulha(id){ const c = acha(id); if (c){ c.rota = null; c.dest = null; c.chegou = false; if (!c.reservou) escolhe(c); } },
+    patrulha(id){ const c = acha(id); if (c){ c.rota = null; c.dest = null; c.chegou = false; c.trava = false; if (!c.reservou) escolhe(c); } },
     libera(id){ const c = acha(id); if (c && c.estado === 'batido') c.tEst = 0; },
     // tira um carro do trânsito e devolve a ficha dele: é o que o jogo chama quando o jogador assume o volante
     toma(id){ const c = acha(id); if (!c || c.carro.crianca) return null; some(c); return c; },
