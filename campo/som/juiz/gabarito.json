@@ -2056,5 +2056,113 @@
    "Zipper (clothing)",
    "Mechanisms"
   ]
+ },
+ "moto-tomba": {
+  "certo": [
+   "Thump, thud",
+   "Bang",
+   "Clang",
+   "Clatter",
+   "Slam",
+   "Smash, crash",
+   "Thunk",
+   "Bicycle",
+   "Motorcycle"
+  ]
+ },
+ "moto-cai": {
+  "certo": [
+   "Smash, crash",
+   "Clang",
+   "Clatter",
+   "Breaking",
+   "Bang",
+   "Bicycle",
+   "Motorcycle"
+  ]
+ },
+ "moto-raspa": {
+  "certo": [
+   "Scrape",
+   "Rub",
+   "Scratch",
+   "Filing (rasp)",
+   "Sanding",
+   "Skidding"
+  ]
+ },
+ "moto-assenta": {
+  "certo": [
+   "Clatter",
+   "Clang",
+   "Chink, clink",
+   "Tick",
+   "Ratchet, pawl",
+   "Thunk",
+   "Bicycle"
+  ]
+ },
+ "roda-livre": {
+  "certo": [
+   "Bicycle",
+   "Tick",
+   "Ratchet, pawl",
+   "Mechanisms",
+   "Clicking",
+   "Sewing machine"
+  ]
+ },
+ "capacete-bate": {
+  "certo": [
+   "Knock",
+   "Thunk",
+   "Thump, thud",
+   "Bouncing",
+   "Clatter",
+   "Bang"
+  ]
+ },
+ "corpo-escorrega": {
+  "certo": [
+   "Rub",
+   "Scrape",
+   "Rustle",
+   "Scratch",
+   "Crumpling, crinkling"
+  ]
+ },
+ "fogo-gas": {
+  "certo": [
+   "Hiss",
+   "Steam",
+   "Spray",
+   "Air brake"
+  ]
+ },
+ "fogo-labareda": {
+  "certo": [
+   "Fire",
+   "Whoosh, swoosh, swish",
+   "Eruption",
+   "Explosion",
+   "Burst, pop"
+  ]
+ },
+ "fogo-bola": {
+  "certo": [
+   "Explosion",
+   "Eruption",
+   "Boom",
+   "Fire",
+   "Burst, pop"
+  ]
+ },
+ "fogo-estala": {
+  "certo": [
+   "Fire",
+   "Crackle",
+   "Burst, pop",
+   "Tick"
+  ]
  }
 }
