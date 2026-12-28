@@ -1,6 +1,6 @@
 // Brasas: fagulhas que sobem com o fogo, o vento leva, e apagam. Umas poucas são pesadas: caem, quicam e morrem no chão.
 // Sem conta no processador: cada uma sabe o caminho inteiro pelo número e pela hora.
-import { THREE } from './base.js?v=2612282040';
+import { THREE } from './base.js?v=2612282233';
 const N = 56, MAX = 4;      // por fogo; fogos ao mesmo tempo
 export class Brasa {
   constructor(){ const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, -1, 1, 0, 1, 1, 0], 3)); g.setIndex([0, 1, 2, 1, 3, 2]); const n = new Float32Array(N * MAX * 2); for (let i = 0; i < N * MAX; i++){ n[i * 2] = Math.floor(i / N); n[i * 2 + 1] = i % N; } g.setAttribute('aN', new THREE.InstancedBufferAttribute(n, 2)); this.g = g;

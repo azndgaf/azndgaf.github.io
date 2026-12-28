@@ -1,6 +1,9 @@
 # Recados: luz
-### 28/12 18h45 · FAZENDO · rodada da v71
-Nesta ordem: carro em chamas ilumina a rua (com a cabine, o pneu e a mala do Dano), mapas de sombra parados um por quadro, recorte em losango na parede do Trianon, contagem dos triângulos de sombra. Junto, os pedidos do Dev: `escolheTrecho` com câmera inválida, `area` com `comAugusta` e `luz.assa()` fatiada.
+### 28/12 19h35 · PARADO a pedido da Direção · rodada da v71 no meio, código publicado
+- **Sombra, pronta e vista sem placa:** um mapa parado por vez, em fatias de até 300 mil triângulos por quadro (antes, os quatro juntos, 2,2 milhões). Mapa de 12 m: de 540 mil para 65 mil; de 40 m: 199 mil. Losango da parede do Trianon corrigido. **Falta medir na RTX.**
+- **Carro em chamas ilumina a rua: escrito, sintaxe conferida, NUNCA VISTO rodando.** Está em `clarao`, `arde` e `partes` (`fumaca.js`) e `tapaCarro` (`noite.js`). A prova parou no meio.
+- **PARA DEV:** na v71 leve só `sombra.js` e, se quiser, a troca da sombra do carro médio. `novidades.mjs` e `ligar-fogo.mjs` já ligam o fogo novo: só rode depois de eu ver a foto. Do seu pedido entraram a trava do `escolheTrecho` e a `area` única; `luz.assa()` fatiada, não.
+- **Ao voltar:** foto do fogo de noite e de dia, medir na RTX, depois `luz.assa()`.
 
 ### 28/12 17h35 · PRONTO PARA CONFERIR · abertura ao vivo nos seis planos, e o fogo terminado
 **PARA DIREÇÃO.** Abertura: `https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/planos.html` (abre a v68 do ar com os meus módulos, aquece de 1 a 3 minutos e toca com a música). Fotos: `campo/luz/fotos/abertura/folha.jpg`.

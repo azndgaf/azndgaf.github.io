@@ -1,20 +1,20 @@
 // Ponto único de entrada da luz: junta céu, sombra, sondas, noite e revelação. O jogo só fala com este arquivo.
-import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=2612282040';
-import { Fumaca } from './fumaca.js?v=2612282040';
-import { Neblina } from './neblina.js?v=2612282040';
-import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=2612282040';
-import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=2612282040';
-import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=2612282040';
-import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=2612282040';
-import { Revelacao, tomDe } from './cor.js?v=2612282040';
-import { Mapa } from './mapa.js?v=2612282040';
-import { Assado } from './assado.js?v=2612282040';
-import { Lataria } from './lataria.js?v=2612282040';
+import { THREE, QUALIDADES, APELIDO_Q, relogio } from './base.js?v=2612282233';
+import { Fumaca } from './fumaca.js?v=2612282233';
+import { Neblina } from './neblina.js?v=2612282233';
+import { uniformesSombra, GLSL_SOMBRA, SombraSol } from './sombra.js?v=2612282233';
+import { uniformesNoite, GLSL_NOITE, Noite } from './noite.js?v=2612282233';
+import { uniformesSonda, GLSL_SONDA, Sondas } from './rebatida.js?v=2612282233';
+import { uniformesCeu, uniformesNuvemRua, GLSL_NUVEM_RUA, Ceu } from './ceu.js?v=2612282233';
+import { Revelacao, tomDe } from './cor.js?v=2612282233';
+import { Mapa } from './mapa.js?v=2612282233';
+import { Assado } from './assado.js?v=2612282233';
+import { Lataria } from './lataria.js?v=2612282233';
 const SC = new THREE.Color();
-import * as ASTRO from './astro.js?v=2612282040';
+import * as ASTRO from './astro.js?v=2612282233';
 export { ASTRO, QUALIDADES };
-export * from './noite.js?v=2612282040';
-export * from './pedir.js?v=2612282040';
+export * from './noite.js?v=2612282233';
+export * from './pedir.js?v=2612282233';
 
 // uniforms que todo material da cidade recebe (junto dos que ele já tem: uSunDir, uSunCol, uAmb, uLampOn, uDay)
 export const ULUZ = { uFsN: { value: 0 }, uFsA: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFsB: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uFsR: { value: [0, 1, 2].map(() => new THREE.Vector2()) }, ...uniformesSombra(), ...uniformesNoite(), ...uniformesSonda(), ...uniformesNuvemRua() };
@@ -73,10 +73,11 @@ export class Luz {
     this.rel.mede('ceu', () => this.ceu.update(c, e, dt, t, tudo)); this.rel.mede('sombra', () => this.sombra.update(c, sd, solVe > .02 ? Math.min(1, solVe * 1.5) : 0, t, tudo));
     if (this.sujo && this.pronta){ this.sujo = false; this.lista = this.base.concat(...this.donos.values()); this.noite.assa(this.lista); if (this.noite.cheias) console.warn(`Luz: ${this.noite.cheias} casas de 8 m com mais de 16 luzes paradas; as mais fracas dali não entram`); }
     const trocou = this.escolheTrecho(tudo); if (this.ass){ const nt = this.ass.j.lampadas ? 1 : 1 - Math.min(1, U.lampOn.value * 1.5); ULUZ.uAs0.value.w = this.semAssado ? 0 : nt; if (nt > .003 && !this.semAssado) this.rel.mede('assado', () => this.ass.passo(sd, SC.copy(U.sunCol.value).multiplyScalar(solVe > .02 ? 1 : 0), U.amb.value, U.lampOn.value, trocou)); }
+    if (this.ardem && this.ardem.length) for (const a of this.ardem) this.fumaca.arde(a.c, a.info);      // carros em chamas: { c, info }, do main.js. Volume da cabine e coluna
     { const S = this.fumaca.viva ? this.fumaca.sombras : [], n = ULUZ.uFsN.value = sd.y > .02 ? Math.min(3, S.length) : 0; for (let i = 0; i < n; i++){ const s = S[i]; ULUZ.uFsA.value[i].set(s.x, s.y, s.z, s.k); ULUZ.uFsB.value[i].set(s.tx, s.ty, s.tz, t * 1.7 % 6283); ULUZ.uFsR.value[i].set(s.r0, s.r1); } }
     if (this.fumaca.viva){ this.fumaca.passo(dt, t); const n = this.scene.fog; this.revela.nev = n ? { r: n.color.r, g: n.color.g, b: n.color.b, d: Math.min(n.density, .004) } : null; }
     else if (!this.fumaca.quente && this.pronta && (this.espFum = (this.espFum || 0) + dt) > 12) this.fumaca.aquece().catch(() => {});
-    { const Q = this.fumaca.viva ? this.fumaca.luzes.concat(this.cena) : this.cena, D = (l) => (l.x - c.position.x) ** 2 + (l.z - c.position.z) ** 2; if (Q.length > 6) Q.sort((a, b) => D(a) - D(b)); const n = ULUZ.uFoN.value = Math.min(6, Q.length); for (let i = 0; i < n; i++){ const l = Q[i]; ULUZ.uFoP.value[i].set(l.x, l.y, l.z, l.alc); ULUZ.uFoC.value[i].set(...l.cor, l.mole ?? 1); } }
+    { const F = this.fumaca, Q = [...(this.ardem && this.ardem.length ? F.clarao(this.ardem, dt, t, U.lampOn.value) : []), ...(F.viva ? F.luzes : []), ...this.cena], D = (l) => (l.cor[0] + 2) * l.alc / (60 + (l.x - c.position.x) ** 2 + (l.z - c.position.z) ** 2); if (Q.length > 6) Q.sort((a, b) => D(b) - D(a)); const n = ULUZ.uFoN.value = Math.min(6, Q.length); for (let i = 0; i < n; i++){ const l = Q[i]; ULUZ.uFoP.value[i].set(l.x, l.y, l.z, l.alc); ULUZ.uFoC.value[i].set(...l.cor, l.mole ?? 1); const k = l.carro; if (k){ ULUZ.uFoA.value[i].set(k.x, k.z, k.topo, 1); ULUZ.uFoD.value[i].set(k.dx, k.dz, k.c, k.l); } else ULUZ.uFoA.value[i].w = 0; } }
     this.noite.anda(U.lampOn.value > .02 ? this.vivas : [], c); if (this.pronta) this.sondas.passo(sd, U.day.value * (solVe > .02 ? 1 : 0), this.lista, tudo ? Infinity : this.sondas.fase < 2 || !ULUZ.uSoOn.value ? 5 : 1);
     const y = Math.atan2(c.matrixWorld.elements[8], c.matrixWorld.elements[10]); let g = this.yaw === null ? 0 : y - this.yaw; g -= Math.round(g / 6.28318) * 6.28318; this.yaw = y; if (tudo) this.revela.zera = true;
     this.revela.ajusta({ tom: this.tomCena ? { ...this.tv, chave: this.tv.chave * (this.tomCena.chave || 1), max: this.tv.max * (this.tomCena.max || 1), contraste: this.tv.contraste * (this.tomCena.contraste || 1), sat: this.tv.sat * (this.tomCena.sat || 1) } : this.tv, solDir: sd, solCor: U.sunCol.value, solVe, neblina: e.neblina, dens: U.fogDensity.value, dt, t, chuva: this.q.taps ? sm(U.rain.value, .05, .4) * .8 : 0, feixes: U.lampOn.value > .05 ? { fixas: this.lista || [], vivas: this.vivas, forca: U.lampOn.value * (.0014 + .0085 * U.rain.value + .02 * (e.neblina || 0)) } : null, giro: [Math.max(-.02, Math.min(.02, g * .35)), 0] });
@@ -112,7 +113,7 @@ export class Luz {
   // luz rebatida assada fora do jogo (assado.js). Vale para qualquer hora: soma céu, sol e lâmpadas com a cor do momento. Fora da área assada seguem as sondas
   // junto = true soma um trecho novo (outra quadra) sem tirar os outros: vale o que estiver mais perto da câmera
   async assado(url, junto = false){ const a = await Assado.abre(this.r, url), L = this.trechos ||= []; if (!junto) for (const v of L.splice(0)) v.solta(); L.push(a); this.ass = null; }
-  escolheTrecho(tudo){ const L = this.trechos; if (!L || !L.length) return false; const P = this.cam.position; let m = null, d = 1e9; for (const a of L){ const j = a.j, x = Math.max(j.x0 - P.x, 0, P.x - j.x0 - j.nx * j.dx), z = Math.max(j.z0 - P.z, 0, P.z - j.z0 - j.nz * j.dz), q = Math.hypot(x, z) - (a === this.ass ? 25 : 0); if (q < d){ d = q; m = a; } } if (m === this.ass) return tudo; this.ass = m; m.liga(ULUZ); return true; }
+  escolheTrecho(tudo){ const L = this.trechos; if (!L || !L.length) return false; const P = this.cam.position; let m = null, d = 1e9; for (const a of L){ const j = a.j, x = Math.max(j.x0 - P.x, 0, P.x - j.x0 - j.nx * j.dx), z = Math.max(j.z0 - P.z, 0, P.z - j.z0 - j.nz * j.dz), q = Math.hypot(x, z) - (a === this.ass ? 25 : 0); if (q < d){ d = q; m = a; } } if (!m) return false; if (m === this.ass) return tudo; this.ass = m; m.liga(ULUZ); return true; }
   // milissegundos de placa por etapa (só onde o navegador deixa medir)
   tempos(liga){ this.rel.liga(liga); return this.rel.ms; }
 }

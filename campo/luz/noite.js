@@ -5,7 +5,7 @@
 import { THREE } from './base.js';
 
 export const L = 512, CASA = 8, SF = 16, SV = 12, TX = (SF + SV) / 4, NF = 960, NV = 64, DIRS = 64;       // largura da textura, casa da grade, lugares fixos e vivos por casa, luzes fixas e vivas
-export const uniformesNoite = () => ({ tLuz: { value: null }, uG: { value: new THREE.Vector4(-360, -160, 165, 30) }, uGl: { value: new THREE.Vector4() }, uNoiteOn: { value: 1 }, uCabP: { value: new THREE.Vector4() }, uCabD: { value: new THREE.Vector4(1, 0, .5, -1.7) }, uCabH: { value: new THREE.Vector4(1.4, .95, .74, 1.05) }, uPoA: { value: new THREE.Vector4() }, uPoN: { value: new THREE.Vector4(1, 0, 1, 2.3) }, uPoC: { value: new THREE.Vector4() }, uFoN: { value: 0 }, uFoP: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, uFoC: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } });
+export const uniformesNoite = () => ({ tLuz: { value: null }, uG: { value: new THREE.Vector4(-360, -160, 165, 30) }, uGl: { value: new THREE.Vector4() }, uNoiteOn: { value: 1 }, uCabP: { value: new THREE.Vector4() }, uCabD: { value: new THREE.Vector4(1, 0, .5, -1.7) }, uCabH: { value: new THREE.Vector4(1.4, .95, .74, 1.05) }, uPoA: { value: new THREE.Vector4() }, uPoN: { value: new THREE.Vector4(1, 0, 1, 2.3) }, uPoC: { value: new THREE.Vector4() }, uFoN: { value: 0 }, uFoP: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, uFoC: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, uFoA: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, uFoD: { value: Array.from({ length: 6 }, () => new THREE.Vector4(1, 0, 1, 1)) } });
 
 export const GLSL_NOITE = /* glsl */`
 uniform highp sampler2D tLuz; uniform vec4 uG, uGl; uniform float uNoiteOn;      // uG: canto x, canto z, casas em x, casas em z · uGl: onde começam luzes, paredes e lojas (linha)
@@ -27,8 +27,9 @@ vec3 umaLuz(int id, vec3 P, vec3 N, float usaN){
     float p0 = lz(id*16 + (i0 >> 2), uGl.y)[i0 & 3], p1 = lz(id*16 + (i1 >> 2), uGl.y)[i1 & 3]; ate *= mix(smoothstep(p0 + .9, p0 - .1, dh), smoothstep(p1 + .9, p1 - .1, dh), f); }
   if(uCabP.w > .5) ate *= pelaJanela(P, a.xyz); return b.rgb*ate; }
 // fogo (fumaca.js): até seis chamas, de dia e de noite, sem passar pela grade. uFoP: lugar e alcance; uFoC: cor e tamanho
-uniform int uFoN; uniform vec4 uFoP[6], uFoC[6];
-vec3 luzFogo(vec3 P, vec3 N, float usaN){ vec3 s = vec3(0.); for(int i = 0; i < 6; i++){ if(i >= uFoN) break; vec3 d = uFoP[i].xyz - P; float d2 = dot(d, d), j = d2/(uFoP[i].w*uFoP[i].w); if(j >= 1.) continue; float n = max(dot(N, d)*inversesqrt(d2 + 1e-4)*.85 + .15, 0.); s += uFoC[i].rgb*(1. - j)*(1. - j)/(d2 + uFoC[i].w)*mix(1., n, usaN)*(uCabP.w > .5 ? pelaJanela(P, uFoP[i].xyz) : 1.); } return s; }
+uniform int uFoN; uniform vec4 uFoP[6], uFoC[6], uFoA[6], uFoD[6];      // uFoA: centro x z e altura da chapa que tapa essa luz, ligado; uFoD: para onde o carro aponta, meio comprimento, meia largura
+float tapaCarro(int i, vec3 P){ vec4 a = uFoA[i], D = uFoD[i]; float dy = uFoP[i].y - P.y; if(a.w < .5 || P.y > a.z || dy < .05) return 1.; vec2 c = P.xz + (uFoP[i].xz - P.xz)*(a.z - P.y)/dy - a.xy, q = abs(vec2(dot(c, D.xy), dot(c, vec2(-D.y, D.x)))); vec2 g = (D.zw - q)/(.18 + .22*(a.z - P.y)); return 1. - .88*smoothstep(-1., 1., min(g.x, g.y)); }
+vec3 luzFogo(vec3 P, vec3 N, float usaN){ vec3 s = vec3(0.); for(int i = 0; i < 6; i++){ if(i >= uFoN) break; vec3 d = uFoP[i].xyz - P; float d2 = dot(d, d), j = d2/(uFoP[i].w*uFoP[i].w); if(j >= 1.) continue; float n = max(dot(N, d)*inversesqrt(d2 + 1e-4)*.85 + .15, 0.); s += uFoC[i].rgb*(1. - j)*(1. - j)/(d2 + uFoC[i].w)*mix(1., n, usaN)*(uCabP.w > .5 ? pelaJanela(P, uFoP[i].xyz) : 1.)*tapaCarro(i, P); } return s; }
 // luz de dentro que sai por uma porta: três lâmpadas no teto da loja, cortadas pela folha que sobe. uPoA: meio da soleira e altura aberta; uPoN: para fora, meia largura, recuo das lâmpadas; uPoC: cor, altura das lâmpadas
 uniform vec4 uPoA, uPoN, uPoC;
 vec3 luzPorta(vec3 P, vec3 N, float usaN){ vec3 e = P - uPoA.xyz; float a = dot(e.xz, uPoN.xy), b = dot(e.xz, vec2(-uPoN.y, uPoN.x)); if(a < .015 || a > 16.) return vec3(0.); float s = 0.;
