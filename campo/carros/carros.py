@@ -60,4 +60,15 @@ quadrado=de(CFG,portas=3,ed=1.18,et=-1.18,rz=.287,ra=.330,bit=.690,boca=.006,cen
  farol=dict(lente='lente',fundo='refletor',copos=[(27.5,.656,.055,.052,'baixo'),(36.6,.656,.030,.040,'seta')],prof=.075,enc=.96),
  lanterna=dict(lente='lanterna',fundo='refletor',prof=.045,enc=.95,faixas=[(.60,.672,'lente_re'),(.672,.80,'lanterna')],copos=[(33,.735,.034,.030,'freio'),(42,.735,.030,.030,'freio'),(38,.645,.018,.026,'seta')]),
  placa_t=.700,placa_f=.452,emb_t=(.850,.028),xbanco=-.16,xbanco_t=-.90,extra=dict(tanque=(-1.40,.70,.07),escape=(.50,.245),pisca=(1.44,.640),antena=.05),letras=[('1.6','t',-31,.842,.020),('CAIXOTE','t',30,.842,.016)],painel=dict(x=.50,z=.905,y=.64,yv=.335))
-CARROS=dict(hatch=hatch,sedan=sedan,quadrado=quadrado)
+quadsedan=de(quadrado,tipo='sedan',portas=3,centro=dict(f=(1.15,0,.5),t=(-1.30,0,.6)),tras_x=-2.12,vigia=((-1.40,.945),(-.96,1.335),.07),piso=.915,
+ curvas=dict(quadrado['curvas'],tras=[(.14,-1.98),(.24,-2.055),(.36,-2.085),(.50,-2.098),(.66,-2.105),(.80,-2.110),(.90,-2.105),(1.0,-2.08)],
+  capo=[(2.0,.742),(1.9,.762),(1.6,.806),(1.3,.845),(1.0,.880),(.7,.898),(0,.905),(-.8,.914),(-1.3,.925),(-1.7,.922),(-2.0,.912),(-2.2,.895)],
+  planta=[(1.95,.782),(1.5,.796),(1.18,.800),(.5,.802),(-.5,.802),(-1.18,.800),(-2.1,.780)],teto=[(.5,1.342),(.2,1.366),(-.2,1.376),(-.6,1.374),(-.9,1.356),(-1.1,1.330)]),
+ vincos=[dict(linha=[(1.9,.690),(-2.05,.706)],ini=-2.06,fim=1.86,some=.08,forca=.20,raio=.006,alcance=.5)],
+ dlo=dict(fim=-1.06,folga=.018,ponta=[(-1.13,1.02)],quebras=[],raio=.018,moldura=.040),
+ mala_lado=[(-1.42,.600),(-1.60,.640),(-1.85,.650),(-2.02,.645)],tampa=[(39.6,.860),(39.6,.80),(39.4,.72),(39.0,.62)],tampa_base=[(39.0,.60),(37,.584),(20,.582),(0,.582)],
+ lant_pts=[[(26.5,.640),(43.8,.640)],[(44.4,.644),(44.6,.806)],[(44.2,.810),(26.8,.810)],[(26.4,.806),(26.3,.644)]],
+ lanterna=dict(quadrado['lanterna'],copos=[(31,.750,.034,.030,'freio'),(39,.750,.030,.030,'freio'),(36,.660,.018,.026,'seta')],faixas=[(.60,.690,'lente_re'),(.690,.85,'lanterna')]),
+ pt_topo=[(0,.574),(20,.574),(40,.575),(50,.576),(60,.577)],pt_emenda=[(-1.60,.577),(-1.60,.55)],placa_t=.700,emb_t=(.845,.026),vg_base=.585,vg_topo=.49,xbanco_t=-.84,
+ extra=dict(tanque=(-1.55,.70,.07),escape=(.50,.245),pisca=(1.44,.640),antena=.05))
+CARROS=dict(quadsedan=quadsedan,hatch=hatch,sedan=sedan,quadrado=quadrado)

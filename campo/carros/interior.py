@@ -4,7 +4,7 @@ from casca import *
 from pecas import *
 def rot(p,o,a):                      # gira em torno do eixo y (inclina para trás)
     q=p-np.array(o); c,s=np.cos(a),np.sin(a); return np.stack([q[...,0]*c-q[...,2]*s,q[...,1],q[...,0]*s+q[...,2]*c],-1)
-def banco(M,x,y,z,passo,peca,tras=False,larg=.255):
+def banco(M,x,y,z,passo,peca,tras=False,larg=.255,apoio=True):
     """x: quadril, z: assoalho. Assento + encosto com abas + encosto de cabeça + costuras em calha"""
     M.peca=peca; ja=y if not tras else 0
     def f(p):
@@ -12,12 +12,12 @@ def banco(M,x,y,z,passo,peca,tras=False,larg=.255):
         as_=caixa(s,(0,0,0),(.255,larg,.070),.055); aba=.030*degrau((np.abs(v)-larg*.55)/(larg*.35)); as_=as_-aba*degrau((w+.02)/.05)+.006*np.exp(-((np.abs(v)-larg*.60)/.007)**2)*(w>0)+.005*np.exp(-((u-.02)/.007)**2)*(np.abs(v)<larg*.6)*(w>0)
         e=rot(p,(x-.075,y,z+.27),-.36); u2,v2,w2=e[:,0],e[:,1],e[:,2]; lg=larg-.035*degrau((w2-.30)/.30)
         q=np.stack([u2,v2*larg/lg,w2],-1); en=caixa(q,(0,0,.30),(.062,larg-.01,.325),.055)*.96; aba2=.034*degrau((np.abs(v2)-lg*.52)/(lg*.36))*degrau((w2-.02)/.1)*degrau((.60-w2)/.12); en=en-aba2*(u2>-.01)+.006*np.exp(-((np.abs(v2)-lg*.58)/.007)**2)*(u2>0)+.005*np.exp(-((w2-.42)/.007)**2)*(np.abs(v2)<lg*.58)*(u2>0)+.004*np.exp(-((w2-.22)/.007)**2)*(np.abs(v2)<lg*.58)*(u2>0)
-        c=caixa(e,(.012,0,.735 if not tras else .665),(.042,.125,.075),.040); return np.minimum(suave_min(as_,en,.02),c)
+        c=caixa(e,(.012,0,.735 if not tras else .665),(.042,.125,.075),.040); return np.minimum(suave_min(as_,en,.02),c) if apoio else suave_min(as_,en,.02)
     lo=(x-.45,y-larg-.07,z+.10); hi=(x+.50,y+larg+.07,z+1.10)
     def mt(c):
         e=rot(c,(x-.075,y,z+.27),-.36); s=rot(c,(x+.18,y,z+.235),.21); m=((np.abs(e[:,1])<larg*.56)&(e[:,0]>0)&(e[:,2]>.04)&(e[:,2]<.60))|((np.abs(s[:,1])<larg*.58)&(s[:,2]>.02)&(s[:,0]>-.2)); return np.where(m,'tecido2','tecido')
     esculpe(M,f,lo,hi,passo,'tecido',uv=lambda v:v[:,[1,2]]*4,mats=mt)
-    for sg in (-1,1): e=np.array([[.0,sg*.055,.60-(.07 if tras else 0)],[.006,sg*.055,.70-(.07 if tras else 0)]]); a=-.36; c,s=np.cos(-a),np.sin(-a); P=np.stack([e[:,0]*c-e[:,2]*s,e[:,1],e[:,0]*s+e[:,2]*c],-1)+np.array([x-.075,y,z+.27]); varre(M,np.array([P[0],P.mean(0),P[1]]),oval(.0055,.0055,10),'cromado',cima=(0,1,0),tampas=False)
+    for sg in ((-1,1) if apoio else ()): e=np.array([[.0,sg*.055,.60-(.07 if tras else 0)],[.006,sg*.055,.70-(.07 if tras else 0)]]); a=-.36; c,s=np.cos(-a),np.sin(-a); P=np.stack([e[:,0]*c-e[:,2]*s,e[:,1],e[:,0]*s+e[:,2]*c],-1)+np.array([x-.075,y,z+.27]); varre(M,np.array([P[0],P.mean(0),P[1]]),oval(.0055,.0055,10),'cromado',cima=(0,1,0),tampas=False)
 def volante(M,o,inc,passo,R=.187):
     M.peca='volante'; e=np.array([-np.cos(inc),0,np.sin(inc)]); B=base(e); o=np.array(o,float); a=np.linspace(0,2*np.pi,73)[:-1]; b=np.linspace(0,2*np.pi,15)[:-1]; r=.0155+.0022*np.exp(-((np.abs(np.abs(a-np.pi/2)-1.15))/.22)**2)
     V=np.stack([((R+r[:,None]*np.cos(b))*np.cos(a)[:,None]),((R+r[:,None]*np.cos(b))*np.sin(a)[:,None]),r[:,None]*np.sin(b)],-1); N=np.stack([np.cos(b)*np.cos(a)[:,None],np.cos(b)*np.sin(a)[:,None],np.broadcast_to(np.sin(b),(72,14))],-1); F=[]
@@ -63,9 +63,9 @@ def painel_(M,C,c,passo,g):
     # retrovisor interno e para-sóis
     M.peca='teto_int'
 def monta(M,C,c,r):
-    p=c.get('passo_int',.0135); g=dict(x=.60,z=.965,y=.665,yv=.345,prof=.34); g.update(c.get('painel',{})); z0=.215; K=dict(M=M,passo=.045)
+    p=c.get('passo_int',.0135); g=dict(x=.60,z=.965,y=.665,yv=.345,prof=.34); g.update(c.get('painel',{})); z0=c.get('piso_int',.215); K=dict(M=M,passo=.045)
     xb=c.get('xbanco',-.13)
-    banco(M,xb,.345,z0,p,'banco_f'); banco(M,c.get('xbanco_t',-.94),.33,z0+.045,p,'banco_t',True,.32)
+    banco(M,xb,.345,z0,p,'banco_f'); banco(M,c.get('xbanco_t',-.94),.33,z0+.045,p,'banco_t',True,.32,c.get('apoio_t',True))
     # forro das portas, laterais e teto (casca deslocada para dentro)
     por=r['pd'].union(r['ptr'].buffer(.004)); fx=lambda a,b:Polygon(C.volta('l',C.da_lateral(densa([(c['tras_x']+.27,a),(c['parabrisa'][0][0]+.115,a),(c['parabrisa'][0][0]+.115,b),(c['tras_x']+.27,b)],.02,True)))).buffer(0)
     for nome,q in (('porta_f',r['pd']),('porta_t',r['ptr'])):
@@ -82,7 +82,7 @@ def monta(M,C,c,r):
 cen_=.8*np.pi/2
 def centro(M,C,c):
     """peças que não se espelham"""
-    p=c.get('passo_int',.0135); g=dict(x=.60,z=.965,y=.665,yv=.345,prof=.34); g.update(c.get('painel',{})); z0=.215; xb=c.get('xbanco',-.13)
+    p=c.get('passo_int',.0135); g=dict(x=.60,z=.965,y=.665,yv=.345,prof=.34); g.update(c.get('painel',{})); z0=c.get('piso_int',.215); xb=c.get('xbanco',-.13)
     painel_(M,C,c,p*.85,g); volante(M,(g['x']-.205,g['yv'],g['z']-.030),np.radians(24),p*.55)
     M.peca='console'; cx=g['x']-.30
     esculpe(M,lambda q:np.maximum(suave_min(caixa(q,(cx,0,z0+.095),(.34,.085,.075),.035),caixa(q,(cx+.26,0,z0+.20),(.12,.095,.17),.04),.05),-np.minimum(caixa(q,(cx-.02,0,z0+.19),(.075,.052,.03),.02),np.maximum(np.hypot(q[:,0]-cx+.17,q[:,1])-.036,-(q[:,2]-z0-.10)))),(cx-.36,-.11,z0),(cx+.40,.11,z0+.40),p*.8,'painel')

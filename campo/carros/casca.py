@@ -42,7 +42,7 @@ class Casca:
         a=rmax(fl,ff,r['quina_f']); a=rmax(a,ft,r['quina_t']); return rmax(a,fc,r['ombro'])
     def cima(s,p):
         x,y,z=p[...,0],np.abs(p[...,1]),p[...,2]; c=s.c; k=s.k; r=c['raios']; h=z-.95
-        fs=(y-(k['cabine'](x)-c['queda'][0]*h-c['queda'][1]*h*h))*.94
+        h0=k['capo'](x)-c['coroa']*.5-.962; ex=np.maximum(h0-h,0); hm=np.maximum(h,h0); fs=(y-(k['cabine'](x)-c['queda'][0]*hm-c['queda'][1]*hm*hm-1.2*ex))*np.where(ex>0,.64,.94)
         def plano(a,b,cv,s_):
             (x0,z0),(x1,z1)=a,b; dx,dz=x1-x0,z1-z0; L=np.hypot(dx,dz); nx,nz=dz/L*s_,-dx/L*s_
             t=((x-x0)*dx+(z-z0)*dz)/L**2; bo=c.get('bojo',.018)*4*np.clip(t,0,1)*(1-np.clip(t,0,1))
@@ -51,7 +51,7 @@ class Casca:
         (xb,zb),(xt,zt),cv=c['vigia']; L=np.hypot(xt-xb,zt-zb); t=((x-xb)*(xt-xb)+(z-zb)*(zt-zb))/L**2; bo=c.get('bojo',.018)*4*np.clip(t,0,1)*(1-np.clip(t,0,1))
         fv=(-(zt-zb)*(x-xt-cv*y*y)+(xt-xb)*(z-zt))/L-bo
         ft=z-(k['teto'](x)-c['abaula']*y*y)
-        a=rmax(fs,ft,r['teto']); a=rmax(a,fp,r['coluna_a']); a=rmax(a,fv,r['coluna_c']); return np.maximum(a,c.get('piso',.945)-z)
+        a=rmax(fs,ft,r['teto']); a=rmax(a,fp,r['coluna_a']); a=rmax(a,fv,r['coluna_c']); return np.maximum(a,(k['capo'](x)-c['coroa']*y**2-min(.05,c['raios']['ombro']*.9+.012)-z)*.96)
     def f(s,p): return rmin(s.baixo(p),s.cima(p),s.c['raios']['cinta'])
     def n(s,p,h=4e-4,f=None):
         f=f or s.f; g=np.stack([f(p+np.eye(3)[i]*h)-f(p-np.eye(3)[i]*h) for i in range(3)],-1); return g/np.maximum(np.linalg.norm(g,axis=-1,keepdims=True),1e-9)
@@ -92,7 +92,14 @@ def densa(pts,passo=.012,fecha=True,suave=0):
     if not fecha: o.append(p[-1])
     return np.array(o)
 def curva(pts,n=40):
-    p=np.asarray(pts,float); t=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T)**.6)]; f=CubicSpline(t,p); return f(np.linspace(0,t[-1],n))
+    p=np.asarray(pts,float)
+    if len(p)>2:
+        for ax in (0,1):
+            for ini in (True,False):
+                q=p if ini else p[::-1]
+                if abs(q[0,ax])<1e-9 and np.all(q[1:,ax]>1e-6):
+                    e=np.ones(2); e[ax]=-1; w=np.vstack([(q[1:]*e)[::-1],q]); d=np.hypot(*np.diff(w,axis=0).T)**.6; t=np.r_[0,np.cumsum(d)]; m=t[len(q)-1]; r=CubicSpline(t,w)(np.linspace(m,t[-1],n)); r[0]=q[0]; return r if ini else r[::-1]
+    t=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T)**.6)]; f=CubicSpline(t,p); return f(np.linspace(0,t[-1],n))
 def limpa(a,mn):
     o=[a[0]]
     for q in a[1:]:
@@ -106,7 +113,7 @@ class Malha:
     def junta(s): return np.vstack(s.v),np.vstack(s.n),np.vstack(s.uv),np.vstack(s.f),s.m
     def espelha(s):
         v,n,uv,f,m=s.junta(); m=list(m); p=list(s.p); s.poe(v*[1,-1,1],n*[1,-1,1],f[:,::-1]-0,m[0],uv); s.m[len(f):]=list(m); s.p=[a+'_e' for a in p]+[a+'_d' for a in p]
-def painel(C,ch,pol,M,mat,vao=.0018,passo=.03,dobra=.0016,aba=.016,fundo=0.,meio=False,linhas=(),mat_aba=None,f=None,espessura=False):
+def painel(C,ch,pol,M,mat,vao=.0018,passo=.03,dobra=.0016,aba=.016,fundo=0.,meio=False,linhas=(),mat_aba=None,f=None,espessura=False,aneis=(.009,.021)):
     """recorta 'pol' (na carta ch) da superfície, com vão, canto dobrado e aba para dentro. meio=True: encosta em y=0 e será espelhado"""
     def abre(g,t):
         g=g.buffer(-t,join_style=2).buffer(t,join_style=2); return g
@@ -154,6 +161,19 @@ def painel(C,ch,pol,M,mat,vao=.0018,passo=.03,dobra=.0016,aba=.016,fundo=0.,meio
         for i,yy in enumerate(ys): xs=np.arange(x0-(i%2)*passo/2,x1,passo); gr.append(np.stack([xs,0*xs+yy],-1))
         gr=np.vstack(gr); import shapely; ins=shapely.contains_xy(region.buffer(-passo*.42),gr[:,0],gr[:,1]); gr=gr[ins]
         ex=[]; es=[]; kk=len(bor)
+        if aneis and passo>.013 and region.area>.004:
+            ra_=[]
+            for dd in aneis:
+                gi=region.buffer(-dd); 
+                for a in (gi.geoms if hasattr(gi,'geoms') else [gi]):
+                    if a.is_empty: continue
+                    for l_ in [a.exterior,*a.interiors]:
+                        n=max(3,int(l_.length/max(.012,dd*1.1))); ra_.append(np.array([l_.interpolate(i/n,normalized=True).coords[0] for i in range(n)]))
+            if ra_:
+                ra_=np.vstack(ra_); 
+                if meio: ra_=ra_[np.abs(C.vai(ch,ra_)[:,1])>.004]
+                from scipy.spatial import cKDTree
+                if len(gr) and len(ra_): d,_=cKDTree(ra_).query(gr); gr=np.vstack([gr[d>.011],ra_])
         if len(linhas):                                 # linhas de vinco viram arestas da malha (com nós nos cruzamentos)
             U=unary_union([LineString(l).simplify(1e-4) for l in linhas]).intersection(region.buffer(-.004)); acc=[]; sg_=[]
             for a in (U.geoms if hasattr(U,'geoms') else [U]):

@@ -13,13 +13,13 @@ def grade(nl,n,fecha=True):
     i=np.arange(n if fecha else n-1); j=(i+1)%n; F=[]
     for l in range(nl-1): F+=[np.stack([i+l*n,j+l*n,j+(l+1)*n],-1),np.stack([i+l*n,j+(l+1)*n,i+(l+1)*n],-1)]
     return np.vstack(F)
-def revolve(M,perfis,o,eixo,mat,n=48,uvs=(1,1),a0=0,a1=2*np.pi,cima=(0,0,1)):
+def revolve(M,perfis,o,eixo,mat,n=48,uvs=(1,1),a0=0,a1=2*np.pi,cima=(0,0,1),vh=None):
     """perfis: lista de trechos lisos [(r,h),...]; quina viva entre trechos. normal para a esquerda do sentido do perfil"""
     B=base(eixo,cima); fecha=abs(a1-a0-2*np.pi)<1e-6
     for p in perfis:
         p=np.array(p,float); t=np.gradient(p,axis=0) if len(p)>2 else np.repeat(p[1:]-p[:1],2,0); nn=norm(np.stack([t[:,1],-t[:,0]],-1)); d=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]
         a=np.linspace(a0,a1,n+1); V=[];N=[];U=[]
-        for (r,h),(nr,nh),dd in zip(p,nn,d): V.append(np.stack([r*np.cos(a),r*np.sin(a),0*a+h],-1)); N.append(np.stack([nr*np.cos(a),nr*np.sin(a),0*a+nh],-1)); U.append(np.stack([a/(2*np.pi)*uvs[0],0*a+dd/max(d[-1],1e-9)*uvs[1]],-1))
+        for (r,h),(nr,nh),dd in zip(p,nn,d): V.append(np.stack([r*np.cos(a),r*np.sin(a),0*a+h],-1)); N.append(np.stack([nr*np.cos(a),nr*np.sin(a),0*a+nh],-1)); U.append(np.stack([a/(2*np.pi)*uvs[0],0*a+(dd/max(d[-1],1e-9)*uvs[1] if vh is None else (h-vh[0])/(vh[1]-vh[0]))],-1))
         poe_ori(M,np.vstack(V)@B+np.array(o,float),np.vstack(N)@B,grade(len(p),n+1,False),mat,np.vstack(U))
 def varre(M,pts,sec,mat,cima=(0,0,1),fecha_sec=True,tampas=True,escala=None):
     """varre a seção 2D (u,v) pela curva 3D. u = lado, v = 'cima'"""
@@ -70,3 +70,11 @@ def caixa(p,c,h,r):  # sdf caixa arredondada
 def capsula(p,a,b,r): a=np.array(a,float);b=np.array(b,float); ab=b-a; t=np.clip(((p-a)@ab)/(ab@ab),0,1); return np.linalg.norm(p-a-t[...,None]*ab,axis=-1)-r
 def suave_min(a,b,k): h=np.clip(.5+.5*(b-a)/k,0,1); return b*(1-h)+a*h-k*h*(1-h)
 def normais(v,f): n=np.zeros_like(v); g=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]); [np.add.at(n,f[:,i],g) for i in range(3)]; return norm(n)
+
+def copo_quadrado(M,o,eixo,R,prof,mat='refletor',exp=5.,larg=1.,n=48):
+    """refletor de boca quadrada com cantos arredondados"""
+    B=base(eixo); o=np.array(o,float); L=[]; N=[]; ss=np.linspace(1,.16,11)
+    for s_ in ss: q=oval(R*larg*s_,R*s_,n,2+(exp-2)*s_); z=np.full((n,1),-prof*(1-s_**2)); L.append(np.hstack([q,z]))
+    V=np.vstack(L); F=grade(len(ss),n); nn=normais(V@B+o,F); nn*=np.sign((nn@B[2])[:,None]+1e-9); poe_ori(M,V@B+o,nn,F,mat)
+    from shapely.geometry import Polygon as Pg
+    relevo(M,Pg(oval((R+.006)*larg,R+.006,n,exp)).difference(Pg(oval(R*larg*.985,R*.985,n,exp))),lambda a,b:0*a+.0012,o,B,'cromado',passo=.05,lado=.004,bisel=.0008,borda=.006)
