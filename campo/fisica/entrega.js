@@ -3,7 +3,7 @@
 //   E.poe(x, z, yaw);  E.passo(dt, { w, s, a, d, espaco }, veiculos, molhado);  desenha(E.estado());  for (const e of E.eventos.splice(0)) ...
 // veiculos: [{ id, x, z, yaw, v (ou vx, vz), len, larg, alt }] de qualquer tamanho; só os que estão a menos de 45 m entram na conta. yaw e eixos do jogo (+X frente, +Z direita)
 import { Moto, fichaMoto } from './moto.js'; import { Pessoa } from './corpo.js'; import { Carro } from './carro.js'; import { ficha } from './fichas.js'; import { Terreno } from './terreno.js'; import { Batidas } from './batida.js'; import { Mundo } from './mundo.js'; import { doJogo } from './ponte-jolt.js'; import { lim, suave } from './nucleo.js';
-const DT = 1 / 120;
+const DT = 1 / 120, APOIOS = { mao: [.30, 1.09, .33], pe: [-.05, .40, .17] };
 
 // chão e obstáculos do jogo, iguais aos de js/dirigir.js. S = shared.js; aug = { x0, x1, z0, z1 } da ladeira (campo/obra: FAIXA e Z0), quando existe
 export function terrenoDoJogo(S, aug = null){
@@ -55,7 +55,9 @@ export class Entrega {
   monta(){ const m = this.moto; if (this.modo !== 'a_pe') return false; this.tiraPiloto(); if (!m.caida){ this.modo = 'montado'; this.eventos.push({ tipo: 'montou' }); return true; } this.ladoCaido = m.corpo.r12 > 0 ? -1 : 1; m.levanta(this.ter); this.modo = 'ergue'; this.ergueT = 0; return true; }
   // tudo o que o desenho precisa. origem: ponto do chão no meio do modelo, com eixoTras = x da roda de trás no modelo (moto-bros: -0,64)
   estado(eixoTras = -.64){ const m = this.moto, e = m.estado(); let fi = e.inclina; if (this.modo === 'ergue') fi = this.ladoCaido * 1.35 * (1 - suave(.1, 1, this.ergueT / 1.5)); else if (this.modo === 'a_pe' && !m.caida) fi = -.19;
-    const q = e.q || giro(e.yaw, e.arfagem, fi), o = ponto(q, -(eixoTras + m.f.b), 0, 0, [e.x, e.y, e.z]); return { ...e, inclina: fi, q, origem: o, modo: this.modo, corredor: this.noCorredor ? this.corredor : null, piloto: this.pilotoPose(q, e) }; }
+    const q = e.q || giro(e.yaw, e.arfagem, fi), o = ponto(q, -(eixoTras + m.f.b), 0, 0, [e.x, e.y, e.z]); return { ...e, inclina: fi, q, origem: o, modo: this.modo, corredor: this.noCorredor ? this.corredor : null, piloto: this.pilotoPose(q, e), apoios: this.modo === 'montado' ? this.apoios(q, o) : null }; }
+  // onde mão e pé encostam, no mundo. medidas do modelo moto-bros: x à frente do meio do modelo, y do chão, z para o lado
+  apoios(q, o){ const A = APOIOS, p = (n, s) => ponto(q, A[n][0], A[n][1], A[n][2] * s, o); return { maoE: p('mao', -1), maoD: p('mao', 1), peE: this.moto.pe ? null : p('pe', -1), peD: p('pe', 1) }; }
   // 16 peças { nome, p, q }, os mesmos nomes de corpo.js: sentado, voando, no chão ou levantando. null quando o jogo é que anda com a pessoa
   pilotoPose(q, e){ if (this.p && this.modo !== 'montado') return this.modo === 'caindo' ? this.p.pose(this.ter) : null; if (this.modo !== 'montado') return null; const M = (this.corpoM ||= new Pessoa(this.quem).M), hp = this.moto.f.assento + .10, b = ponto(q, -.22, hp, 0, [e.x, e.y, e.z]), S = Pessoa.sentado(M, { x: b[0], y: b[1], z: b[2], yaw: e.yaw, inclina: e.inclina * .92 }, undefined, lim(Math.abs(e.v) * .5, 0, 9)); return M.pecas.map((p, i) => ({ nome: p.nome, p: S.pos[i], q: S.D[i] })); }
 }

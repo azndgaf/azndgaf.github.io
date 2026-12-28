@@ -191,9 +191,26 @@ Mola, amortecedor, barra, volante, torque em baixa e atraso do acelerador por ca
 ```
 node campo/fisica/ligar-fisica.mjs PASTA/paulista            grava
 node campo/fisica/ligar-fisica.mjs PASTA/paulista --ver      só confere
-node campo/fisica/ligar-fisica.mjs PASTA/paulista --engasgo  grava e conserta o engasgo (ver ENGASGO.md)
+node campo/fisica/ligar-fisica.mjs PASTA/paulista --sem-engasgo  sem os consertos de desempenho (ver ENGASGO.md)
 ```
 - Copia os módulos como `js/f_*.js`, gera `assets/carros/fisica.json` e, só quando `?masp=novo` está ligado, põe rampas, esquinas e balizadores do MASP. Carro que o jogo já tem usa a medida do modelo que está no jogo.
 - Trecho mudado, ou `f_*.js` consertado dentro do jogo: diz qual e não grava nada. Rodar de novo não muda nada.
-- Antes ou depois de `luz/ligar-obra.mjs`, tanto faz. Com `--engasgo`, rode por último: `ligar-masp.mjs` copia a pasta `obra/` de novo.
+- Antes ou depois de `luz/ligar-obra.mjs`, tanto faz. Rode por último, depois do `encaixa.mjs` do Dano: `ligar-masp.mjs` copia a pasta `obra/` de novo.
 - Precisa da paulista inteira, com `assets/`.
+
+## entrega.js: moto de entrega
+Não depende do Jolt nem de `?fisica=nova`. Ver em `moto.html`.
+```js
+const T = terrenoDoJogo(shared, aug);                       // chão, guias, prédios e postes do jogo. aug = { x0, x1, z0, z1 } da ladeira, se houver
+const E = new Entrega({ ...T, modelo: 'trilha160', bau: { massa: 9 }, piloto: { sexo: 'm', massa: 74 } });
+E.poe(x, z, yaw);
+E.passo(dt, { w, s, a, d, espaco }, veiculos, molhado);     // veiculos: [{ id, x, z, yaw, v, len, larg, alt }]
+const e = E.estado();                                       // origem, q, inclina, v, marcha, corredor, piloto (16 peças), apoios
+```
+- **Corredor:** entre carros e sem A nem D, o piloto se mantém no meio. `e.corredor` = folga de cada lado em metros, ou `null`.
+- **Queda:** evento `queda` (`causa`, `v`), depois `piloto_*` e `de_pe`. `e.piloto` vem em 16 peças para `Ponte.veste`; antes, faça `ponte.M = new Pessoa(E.quem).M`.
+- **A pé:** `desce()`, `segue(x, z, rumo)`, `podeMontar(x, z)`, `monta()`. Se a moto está caída, ela é erguida em 1,5 s.
+- **`carrega({ massa, x, y })`** ao pegar o pedido, `carrega(null)` ao entregar.
+- **`bateu_no_carro`** traz `id` e o empurrão (`jx`, `jz`, em N·s) para o trânsito aplicar.
+- `e.apoios`: `maoE`, `maoD`, `peE`, `peD` no mundo. `peE` é `null` com o pé no chão.
+- Criança não pilota: o construtor recusa.

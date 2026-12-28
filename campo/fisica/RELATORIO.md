@@ -317,3 +317,11 @@ Força do empurrão (260 N) e velocidade de rastejar (0,55 m/s) são ESTIMADAS. 
 - **Retomada:** o Chaveco faz 40 a 100 em 4ª em 12,2 s; o Chevette publicado, cerca de 17,8 (neonseguros.com.br). O nosso retoma melhor que o real. Não achei teste de pista aproveitável de HB20, Onix, Corsa e Mille.
 - **Guia de 15 cm a 20 km/h:** o curso curto fazia o Um pular 12 cm e o 421 e a Pirita, 9. Corrigido: os dez passam com menos de 8,5.
 - **Jaçanã:** o câmbio do híbrido é imitado por marchas com troca quase sem pausa. Não há motor elétrico separado.
+
+## Moto de entrega (`testes/entrega.mjs`)
+Trilha 160 com ficha **de memória, sem fonte de pista**. 0 a 60 km/h em 5,3 s vazia e 5,6 s com baú de 14 kg. Curva a 60 km/h: 35 graus. Corredor de 1,46 m entre 18 carros a 27 km/h, entrando até 20 cm fora do meio: nenhum toque. Fechada a 47 km/h: a moto para, o piloto passa dela. Custo com 40 carros em volta: 0,18 ms por quadro aqui.
+Falta: subir guia a 20 km/h ainda empina de 19 a 25 graus, acima do que parece natural.
+
+## Ladeira da Augusta, dentro do jogo
+Três pontos (z 70, 110 e 150), subindo, descendo e atravessado. Freio de mão por 8 s: a física nova não anda; a de sempre anda até 0,6 cm, e 4 cm atravessada. Saída na subida: nenhuma volta para trás; em 4 s, 18 a 21 m na nova e 15 a 16 na de sempre.
+

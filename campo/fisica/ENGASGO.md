@@ -1,5 +1,9 @@
 # O engasgo ao acelerar (28/12)
 
+**12h40:** `--engasgo` virou padrão e ficou menor. Reserva de lataria, vidro aquecido, peças em lista e céu refletido agora são do Dano. Sobram aqui: tamanho da malha medido uma vez, miolo da porta em fatias (`d_chapa.js`), pancadas de longe em fatias (`cars.js`) e o aquecimento do MASP.
+
+**A batida de 121 ms:** o vidro quebrado era compilado no instante do choque, dois materiais de uma vez. É a causa mais provável na placa, porque aqui não há placa para provar. Medido aqui, com a v66 montada antes do Worker do Dano: atualizar os carros no pior quadro caiu de 84 para 30 ms, e a lataria de 83 para 24, numa máquina 3 a 4 vezes mais lenta que o PC da Direção. **Os 25 ms pedidos só se confirmam na RTX 2060.**
+
 **Situação na v65:** o Dev achou o mesmo culpado 1 e já consertou. O `--engasgo` ficou só com os culpados 2 e 3, que continuam na v65. As tabelas de antes e depois abaixo são da v64 e da v66 montada sobre ela, com os três consertos juntos.
 
 Na v65, com `masp=novo`, andando sem bater: 12,7 ms de média sem o `--engasgo` e 13,1 com ele, isto é, **nenhum ganho no andar liso**. Nas rodadas com batida, o pior quadro foi 249 ms sem (6 pancadas) e 204 com (4 pancadas): ganho pequeno, com uma rodada de cada. O material do MASP ainda nascia de novo na imagem (1,9 s) e com o conserto deixa de nascer, mas o véu de carga da v65 pode já esconder essa travada: no teste do atropelamento o pior quadro ficou igual (2,4 s, logo depois de entrar).

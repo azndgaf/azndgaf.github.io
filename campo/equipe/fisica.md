@@ -1,4 +1,13 @@
 # Recados: fisica
+### 28/12 12h55 · PRONTO · moto de entrega, carro que não empina, ladeira conferida
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/moto.html
+- **Bico no ar:** era a roda da física de sempre, que procurava chão também em cima de outro carro e ficava em pé no capô. Consertado no `veiculo.js` pelo encaixe. 19 batidas com largada livre nas duas físicas, nenhuma roda fora do chão.
+- **Carro do jogador sumia** depois de batida, só o motorista aparecia: a marca `c.oculto` da rua ficava presa. Pus uma guarda no `cars.js`.
+- **Batida no cruzamento:** ver `ENGASGO.md`. Os 25 ms só se confirmam na placa.
+- **Augusta:** o carro não anda no freio de mão e sai na subida sem voltar, nas duas físicas.
+PARA SISTEMAS: `entrega.js` está pronto, em cinco linhas, no `LEIA.md`. Não depende de `?fisica=nova`. E o `esconde()` deixa `c.oculto` ligado em carro que virou corpo físico: solte a marca em `toma()` mesmo se `c.fora`.
+PARA DIRECAO: a moto usa o modelo que já está no jogo; as rodas dele não giram, porque são uma malha só.
+
 ### 28/12 12h40 · CORRIGIDO, URGENTE · PARA DEV: `guardaUma` na v67
 **Erro meu.** Eu punha a chamada sem a função quando o `cheio.js` já era o do Dano. Os cinco consertos meus no `cheio.js` que dependiam uns dos outros **saíram**: reserva de lataria, vidro aquecido e peças em lista agora são do Dano. O do `env.js` também.
 - Rode de novo `ligar-fisica.mjs`. **Se o arquivo já ficou quebrado, ele tira a chamada órfã sozinho.**
@@ -70,9 +79,4 @@ Onde: `campo/fisica/carga.js`, teste em `testes/carga.mjs`. Ainda sem cena no ex
 Medido no Tor Quintal: duas bolsas (36 kg) descem a traseira 1,4 cm; com mais três pessoas (261 kg), desce 5,3 cm, o 0 a 100 vai de 13,5 para 16,4 s e a freada de 80 vai de 32 para 36 m.
 PARA SISTEMAS: a borda da caçamba da `vicinal` tem 33 cm e a bolsa tem 30. A primeira camada (6 bolsas) escorrega e fica; da segunda em diante, curva forte pode jogar na rua. Com a tampa baixa, pé no fundo derruba. O evento é `cargaCaiu`, com o objeto e o lugar: a bolsa continua no chão e pode ser furtada. Quantas cabem é conta sua.
 PARA CATALOGO: enquanto não há `malas` nas picapes, uso `silhueta.cacamba` do `carros.json`.
-
-### 28/12 · PRONTO · Tor Quintal de verdade na física, com página que roda sozinha
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/exemplo/index.html
-PARA DEV: `infoDoPronto(catalogo, json, calibrado)` (`campo/fisica/pronto.js`) devolve o `info` completo para a v63; ponha em `modelos['tor-quintal']` e o `dirigir.js` segue igual. O pedaço para copiar é `exemplo/ligar.js`. Provado com o `veiculo.js` da v62: 0 a 100 em 13,5 s (a ficha diz 13,4), roda no lugar do desenho, 8 carros em 0,6 ms por quadro.
-PARA DIRECAO e PARA CATALOGO: a bitola do modelo é 1.418 mm e a do catálogo é 1.463 na frente e 1.453 atrás. A física usa a do modelo, que é o que se vê; as rodas estão uns 2 cm para dentro de cada lado. `confere()` acusa isso em todo carro novo.
 
