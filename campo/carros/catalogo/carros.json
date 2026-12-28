@@ -563,14 +563,14 @@
    {"nome": "Azul tanque de roupa", "hex": "#23457E"}
   ],
   "silhueta": {
-   "ponta_capo": {"x": 705, "z": 705},
+   "ponta_capo": {"x": 715, "z": 720},
    "base_parabrisa": {"x": -240, "z": 985},
-   "topo_parabrisa": {"x": -1010, "z": 1395},
-   "teto_mais_alto": {"x": -1700, "z": 1446},
-   "topo_vidro_tras": {"x": -2800, "z": 1350},
-   "base_vidro_tras": {"x": -3010, "z": 975},
+   "topo_parabrisa": {"x": -940, "z": 1395},
+   "teto_mais_alto": {"x": -1430, "z": 1446},
+   "topo_vidro_tras": {"x": -2520, "z": 1350},
+   "base_vidro_tras": {"x": -2850, "z": 1005},
    "cintura_frente": {"x": -300, "z": 950},
-   "cintura_tras": {"x": -2700, "z": 1035},
+   "cintura_tras": {"x": -2360, "z": 1050},
    "topo_parachoque_diant": {"x": 800, "z": 560},
    "topo_parachoque_tras": {"x": -3020, "z": 560},
    "coluna_b": {"x": -1425, "largura": 100},
@@ -593,8 +593,8 @@
   },
   "traseira": {
    "lanterna": {
-    "forma": "bloco em pé de 240 x 360 mm cortado por faixa de ré branca de 83 mm na metade",
-    "limites_mm": {"y_dentro": 560, "y_fora": 800, "z_baixo": 720, "z_alto": 1080}
+    "forma": "bloco em pé de 240 x 310 mm cortado por faixa de ré branca de 83 mm na metade",
+    "limites_mm": {"y_dentro": 560, "y_fora": 800, "z_baixo": 690, "z_alto": 1000}
    },
    "tampa": "tampa com calha rasa horizontal a 830 mm",
    "placa": "na tampa, centro a 665 mm"

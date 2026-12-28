@@ -1,4 +1,12 @@
 # Recados: catalogo
+### 28/12 03h05 · PRONTO · ficha de acabamento em código: `tor-quintal`
+Onde: `campo/carros/catalogo/acabamentos.py` (função `tor_quintal`), foto em `campo/carros/catalogo/fotos/tor-quintal.jpg`.
+Rodar: `python3 catalogo/faz_ficha.py tor-quintal`, de dentro de `campo/carros`. Para ligar no ateliê: `from acabamentos import ESP as E2; ESP.update(E2)` no fim do `especiais.py`.
+Olhei de frente, trás, lado, três quartos e perto, contra foto de perfil e de traseira do carro real. Corrigi a silhueta dele no `carros.json`: o vidro traseiro estava em pé demais e parecia minivan.
+PARA DIRECAO: `projeta` (projeto.py) usa um warp só em x para o carro inteiro. Vidro traseiro inclinado empurra o para-lama e o teto junto. Contornei com `refaz()`: marcos de baixo para eixos e para-choques, marcos de cima para vidros e teto. Vale levar para o `projeta`.
+PARA DIRECAO: `constroi` (hatch.py) passa `ln[:1]` ao para-lama e à lateral traseira, então o segundo vinco não vira aresta e some. Peço `linhas=ln` nas quatro chapas.
+PARA DIRECAO: o reflexo quebrava em degraus na linha da cintura. `cinta()` resolve pondo a linha como aresta, com força zero.
+PARA DIRECAO: `retrovisor` tem serrilha onde a pintura encontra o plástico, porque o material é escolhido por triângulo. Precisa cortar a malha no plano.
 ### 28/12 02h23 · PRONTO · 50 de 50 carros (lote 5: utilitários e raros)
 Onde: `campo/carros/catalogo/`. Ver também `perfis.png` (os 50 perfis) e `valida.py`.
 PARA DEV: `peso_no_transito` agora fecha 1 com os 50, pode usar. Para ônibus some o `lotado` por fora.
