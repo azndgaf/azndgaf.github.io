@@ -71,7 +71,7 @@ Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `m
 - `Ouvido` toca a pancada no primeiro toque, com força = velocidade × parte da massa ÷ 18 m/s. O painel mostra essa previsão ao lado da medida no fim.
 - `node teste/batida-inteira.mjs` roda as sete cenas e salva as fotos em `teste/img/cena3/`.
 
-- Capotamento: a Física avisa `latariaNoChao { v, x, z }` e `carro.fis.arrasta`; aqui isso vira pancada `chao` e raspada. A soma das pancadas no teto para em 24 cm por ponto, porque a coluna segura; com as dobras da chapa, medi até 29 cm.
+- Altura do contato: `y0` e `y1` da Física; para-choque de SUV amassa mais alto que o de hatch. Capotamento: os golpes com `dy` de `c.golpes` viram pancada `chao`, com a fundura dela, e `carro.fis.arrasta` vira raspada. O teto para de ceder perto de 20 cm por ponto, porque a coluna segura (com as dobras, o pior vértice chegou a 33).
 
 ## Porta-malas (`malas.js`)
 - `const carga = new Carga(carro.F.malas); const sobrou = carga.poe([{ id, tipo: 'bolsa' }, { id, tipo: 'arma', comp: 1.05 }]); dano.guarda(carga);` Usa os encaixes do `<id>.json`. `sobrou` traz o que não coube. `carga.tira(id)` devolve o volume.
