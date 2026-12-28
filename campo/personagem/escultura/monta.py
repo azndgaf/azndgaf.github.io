@@ -148,6 +148,15 @@ for cc,s in zip(d['car'],(1,-1)):
     p,n,l,t=globo(np.zeros(3),1,20,34);k=l*np.array([.27,.165,.17]);UM.append(dict(P=k+cc+np.array([0,.0,.02]),N=nor(l/np.array([.27,.165,.17])),T=t))
 for P in LAG:
     m=len(P);T_=nor(np.gradient(P,axis=0));a=np.linspace(0,2*np.pi,7);e1=nor(np.cross(T_,[0,0,1.]));e2=np.cross(T_,e1);r=.024*np.sin(np.linspace(.15,3,m));n=e1[:,None]*np.cos(a)[None,:,None]+e2[:,None]*np.sin(a)[None,:,None];V=P[:,None]+n*r[:,None,None];i=(np.arange(m-1)[:,None]*7+np.arange(6)).ravel();UM.append(dict(P=V.reshape(-1,3),N=n.reshape(-1,3),T=np.concatenate([np.stack([i,i+7,i+1],1),np.stack([i+1,i+7,i+8],1)])))
+for q in UM: q['C']=np.ones((len(q['P']),3))
+# dentes de cima: arco atrás do lábio, cada um com largura e giro próprios
+yd=(-6.86 if ELA else -7.27);larg_=[.43,.34,.39,.35,.34,.48];x0_=.0
+for s in(1,-1):
+    x_=.012
+    for k,lg_ in enumerate(larg_):
+        lg_=lg_*(1 if ELA else 1.07);xm=x_+lg_/2;x_+=lg_+.012;zc=(2.24 if ELA else 1.96)-.40*(xm/1.45)**2.0-.05*(xm/2.0)**4;an_=np.arctan2(.8*xm/1.45**2,1)*s+rn.normal(0,.03);al_=[.50,.44,.50,.42,.40,.38][k]
+        p,n,l,t_=globo(np.zeros(3),1,18,30);sup=np.sign(l)*np.abs(l)**np.array([.42,.40,.55]);v=sup*np.array([lg_/2,al_,.13]);v[:,1]+=.07*(sup[:,1]<-.5)*(k==1)+rn.normal(0,.008);v[:,2]+=.03*(sup[:,1]<0);nn=nor(np.sign(l)*np.abs(l)**np.array([1.3,1.3,1.0]));c_,s_=np.cos(an_),np.sin(an_);M=np.array([[c_,0,s_],[0,1,0],[-s_,0,c_]]);cor_=np.array([1.75,2.75,2.55])*(1-.10*(k==2))*(1-.10*k/5);C_=np.tile(cor_,(len(v),1))*np.interp(v[:,1],[-.4,.3],[1.0,.78])[:,None]
+        UM.append(dict(P=v@M.T+np.array([s*xm,yd+al_-.10,zc]),N=nn@M.T,T=t_,C=C_))
 UM=junta(UM)
 # ---------- camiseta: pele do tronco afastada, amaciada, cortada na linha da gola
 gola=lambda P:P[:,1]-((-18.9 if ELA else -18.4)+np.clip(-P[:,2]-3,-3,20)*(.42 if ELA else .40))
@@ -195,6 +204,50 @@ def pisca(P,pelo=False):
         o[:,1]+=dy*m;z0=np.sqrt(np.clip((R+.04)**2-u**2-(q[:,1]+dy*m)**2,0,None));z1=np.sqrt(np.clip((R+.04)**2-u**2-q[:,1]**2,0,None));o[:,2]+=(z0-z1)*m*.9
     return o
 MA['cabeca']['PI']=pisca(MA['cabeca']['P']);MA['pelo']['PI']=pisca(MA['pelo']['P'],True)
+# ---------- expressões: quanto cada ponto anda, em cm. O repouso não muda; tudo é soma
+EXPR=['dentro','fora_E','fora_D','franze','aperta_E','aperta_D','sorri_E','sorri_D','fecha','abre','narina','engole']
+KX=cKDTree(np.c_[Q,N*.5])          # posição e normal: os dois lábios se encostam, mas olham para lados opostos
+# lábio de cima ou de baixo? pelo caminho na pele: as duas bordas se encostam, mas por fora ficam longe
+from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import dijkstra
+E_=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,3]],F[:,[3,0]]]);fc_=(np.abs(X[:,0])<6)&(X[:,1]>-13)&(X[:,1]<-3)&(X[:,2]>-8);k_=fc_[E_].all(1);G_=coo_matrix((np.linalg.norm(X[E_[k_,0]]-X[E_[k_,1]],axis=1)+1e-4,(E_[k_,0],E_[k_,1])),shape=(len(X),len(X))).tocsr();G_=G_.maximum(G_.T)
+LS,LI=(-6.25,-7.35) if ELA else (-6.75,-7.65)
+def semente(yl): c_=np.linspace(-1.9,1.9,25);al=np.stack([c_,yl+(.45 if yl==LI else -.35)*(np.abs(c_)/2.2)**2,np.full(25,3.4)],1);f_=np.nonzero(fc_&(X[:,2]>.8))[0];return np.unique(f_[cKDTree(X[f_]*[1,1,.15]).query(al*[1,1,.15])[1]])
+dS=dijkstra(G_,indices=semente(LS),min_only=True);dI=dijkstra(G_,indices=semente(LI),min_only=True);DB=np.where(np.isfinite(dS)&np.isfinite(dI),sm(-.55,.55,np.where(np.isfinite(dS),dS,0)-np.where(np.isfinite(dI),dI,0)),0)
+def expr(P,Np):
+    e_,i_=KX.query(np.c_[P,Np*.5]);r=X[i_]+(P-Q[i_]);x,y,z=r.T;ax=np.abs(x);sg=np.sign(x);fr=sm(-6.5,-2.5,z);O=[];dyb=0 if ELA else -.33
+    g=lambda cx,cy,rx,ry:np.exp(-(((ax-cx)/rx)**2+((y-cy)/ry)**2))*fr
+    v=lambda a_,b_,c_:np.stack([np.asarray(a_)*np.ones(len(x)),np.asarray(b_)*np.ones(len(x)),np.asarray(c_)*np.ones(len(x))],1)
+    sob=lambda cx,rx:np.exp(-((ax-cx)/rx)**2)*np.where(y>1.4,np.exp(-((y-1.4)/3.0)**2),np.exp(-((y-1.4)/.62)**2))*fr          # testa sobe junto, pálpebra pouco
+    meio_=lambda s_:sm(-.9,.9,x*s_)
+    O.append(v(0,.42,.03)*sob(1.2,1.5)[:,None])
+    for s_ in(1,-1): O.append(v(0,.46,.03)*(sob(4.2,1.7)*meio_(s_))[:,None])
+    O.append((np.stack([-sg*.22,-.20*np.ones(len(x)),.10*np.ones(len(x))],1))*g(1.35,1.55,1.3,.85)[:,None]+v(0,.05,-.03)*g(0,1.7,.35,.9)[:,None])
+    for s_ in(1,-1): O.append((v(0,.17,.02)*g(3.35,-.62,1.5,.45)[:,None]+v(0,.20,.10)*g(4.0,-1.9,1.7,1.0)[:,None]+v(0,-.07,0)*g(4.3,1.2,1.5,.6)[:,None])*meio_(s_)[:,None])
+    cx_=2.62 if ELA else 2.98;by=-6.85 if ELA else -7.2
+    for s_ in(1,-1): O.append((np.stack([sg*.42,.36*np.ones(len(x)),-.16*np.ones(len(x))],1)*g(cx_,by,1.05,.95)[:,None]+np.stack([sg*.12,.30*np.ones(len(x)),.20*np.ones(len(x))],1)*g(4.1,-3.0+dyb,1.7,1.5)[:,None]+v(0,.05,.02)*g(3.4,-.7,1.6,.5)[:,None])*meio_(s_)[:,None])
+    O.append(np.stack([0*x,-.10*np.sign(y-by)*np.exp(-((y-by)/.9)**2),-.11*np.ones(len(x))],1)*g(0,by,2.7,1.0)[:,None])
+    # queixo: gira para baixo em volta do côndilo; o lábio de baixo vai junto, o de cima fica
+    dentro_=(ax<cx_-.1)&(z>-3)&(y>by-1.6)&(y<by+1.6);livre_=sm(by+1.6,by-1.4,y)*sm(-9.5,-5,z);ww=DB[i_];lat=sm(cx_-.55,cx_+.35,ax);baixo=np.where(np.abs(y-by)<1.6,ww*(1-lat)+sm(by+1.2,by-1.2,y)*lat,livre_);baixo=np.where(z<-1.5,np.where(ax<2.6,np.where(np.abs(y-by)<2.5,ww,livre_),livre_),baixo);baixo*=sm(-15.5,-11.5,y+np.clip(-z-2,0,9)*.35);an=np.radians(7.);yy,zz_=y+1.6,z+7.6;O.append(np.stack([0*x,(yy*np.cos(an)-zz_*np.sin(an))-yy,(yy*np.sin(an)+zz_*np.cos(an))-zz_],1)*baixo[:,None])
+    O.append(np.stack([sg*.10,.05*np.ones(len(x)),0*x],1)*g(1.6,-3.75+dyb,.65,.8)[:,None])
+    O.append(v(0,.55,.05)*(np.exp(-(x/1.3)**2-((y+13.2)/1.6)**2)*sm(-9,-5,z))[:,None])
+    return np.stack(O).astype('f4')
+XP={};KD0=cKDTree(Q)
+for n in('cabeca','pelo'):
+    P0=MA[n]['P'];NV0=nor(MA[n]['N']);D_=expr(P0,N[KD0.query(P0)[1]] if n=='pelo' else NV0)
+    if n=='cabeca':          # a normal também muda: refeita na malha soldada, só a diferença entra
+        ch_=np.round(P0*1e4).astype(np.int64);_,gi=np.unique(ch_,axis=0,return_inverse=True);gi=gi.ravel();ng_=gi.max()+1;T_=gi[MA[n]['T']]
+        def nm(Pp):
+            pg=np.zeros((ng_,3));pg[gi]=Pp;f_=np.cross(pg[T_[:,1]]-pg[T_[:,0]],pg[T_[:,2]]-pg[T_[:,0]]);o_=np.zeros((ng_,3))
+            for a_ in range(3):
+                for b_ in range(3): o_[:,a_]+=np.bincount(T_[:,b_],f_[:,a_],ng_)
+            return nor(o_)[gi]
+        n0_=nm(P0);sn=np.sign((n0_*NV0).sum(1).mean());DN=np.stack([(nm(P0+d_)-n0_)*sn for d_ in D_])
+    else: DN=np.zeros_like(D_)
+    XP[n]=(D_,DN)
+with open(SA+NOME+'_expr.bin','wb') as f_:
+    f_.write(np.array([len(EXPR),len(MA['cabeca']['P']),len(MA['pelo']['P'])],'<i4').tobytes())
+    for n in('cabeca','pelo'): f_.write(np.round(np.clip(XP[n][0]/100/2e-6,-32767,32767)).astype('<i2').tobytes());f_.write(np.round(np.clip(XP[n][1],-1,1)*127).astype('i1').tobytes())
+print('expressões',len(EXPR),'maior passo %.2f cm'%np.abs(XP['cabeca'][0]).max(),os.path.getsize(SA+NOME+'_expr.bin')>>10,'KB')
 tudo=[MA['cabeca'],MA['camisa'],rala(MA['cabelo'],.55)];o_=0;PP=[];TT=[]
 for m in tudo: PP.append(m['P']);TT.append(m['T']+o_);o_+=len(m['P'])
 RI=RayMeshIntersector(trimesh.Trimesh(np.concatenate(PP),np.concatenate(TT),process=False))
@@ -213,7 +266,7 @@ for n in('cabeca','camisa'):
     print('céu',n,np.percentile(a,[5,50,95]).round(2))
 a=ceu(MA['cabelo']['P'],nor(MA['cabelo']['N']),40,8.,.06);MA['cabelo']['C']*=(.34+.80*a)[:,None]
 # ---------- GLB
-J=dict(asset=dict(version='2.0'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(name=NOME,children=[],extras=dict(olhos=[(c/100).tolist() for c,R in OLH]))],meshes=[],materials=[],accessors=[],bufferViews=[],buffers=[]);BN=b''
+J=dict(asset=dict(version='2.0'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(name=NOME,children=[],extras=dict(olhos=[(c/100).tolist() for c,R in OLH],raio=float(OLH[0][1]/100)))],meshes=[],materials=[],accessors=[],bufferViews=[],buffers=[]);BN=b''
 def acc(a,tipo,alvo,ct=5126):
     global BN
     a=np.ascontiguousarray(a,{5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1'}[ct]);q=a.tobytes();q+=b'\0'*(-len(q)%4);J['bufferViews'].append(dict(buffer=0,byteOffset=len(BN),byteLength=len(q),target=alvo));BN+=q;c=dict(bufferView=len(J['bufferViews'])-1,componentType=ct,count=len(a),type=tipo)

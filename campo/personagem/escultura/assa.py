@@ -39,7 +39,10 @@ for q in range(0,11):
 m=ob.modifiers.new('t','TRIANGULATE');m=ob.modifiers.new('d','DECIMATE');m.ratio=62000/(len(F1)*2);m.vertex_group='w';m.vertex_group_factor=6.;m.use_collapse_triangulate=True
 e=ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data;n=len(e.vertices);VL=np.empty(n*3,'f4');e.vertices.foreach_get('co',VL);VL=VL.reshape(-1,3);TL=np.empty(len(e.loops),'i4');e.loops.foreach_get('vertex_index',TL);TL=TL.reshape(-1,3);UL=np.empty(len(e.loops)*2,'f4');e.uv_layers[0].data.foreach_get('uv',UL);UL=UL.reshape(-1,3,2)
 rl=np.empty(n*3,'f4');e.attributes['ref'].data.foreach_get('vector',rl);rl=rl.reshape(-1,3)
-_,i=cKDTree(Q).query(VL);NL=NQ[i].astype('f4');print('leve',n,'v',len(TL),'tri %.0fs'%(time.time()-t0))
+gn=np.cross(VL[TL[:,1]]-VL[TL[:,0]],VL[TL[:,2]]-VL[TL[:,0]]).astype(float);gv=np.zeros((n,3))
+for a_ in range(3):
+    for b_ in range(3): gv[:,a_]+=np.bincount(TL[:,b_],gn[:,a_],n)
+gv=nor(gv);e_,i=cKDTree(Q).query(VL,k=16);nota=(NQ[i]*gv[:,None]).sum(-1)-e_*2.5;i=i[np.arange(n),nota.argmax(1)];NL=NQ[i].astype('f4')          # do mesmo lado: lábio de cima não pega normal do de baixo;print('leve',n,'v',len(TL),'tri %.0fs'%(time.time()-t0))
 # ---------- quadro da malha leve no UV
 e1=VL[TL[:,1]]-VL[TL[:,0]];e2=VL[TL[:,2]]-VL[TL[:,0]];s1=UL[:,1]-UL[:,0];s2=UL[:,2]-UL[:,0];de=(s1[:,0]*s2[:,1]-s1[:,1]*s2[:,0]);de=np.where(np.abs(de)<1e-12,1e-12,de)[:,None]
 Pu=(e1*s2[:,1:]-e2*s1[:,1:])/de;Pv=(e2*s1[:,:1]-e1*s2[:,:1])/de;tt=np.repeat(np.arange(len(TL)),3).reshape(-1,3)
