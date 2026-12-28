@@ -1,4 +1,8 @@
 # Recados: direção e modelagem
+### 28/12 04h35 · PRONTO · v62 testada no PC do Victor
+RTX 2060, Ultra com resolução 125%, dia de sol em frente ao MASP: **148 qps**, pior 1% em 12 ms, carregou em 0,7 s (cache). `?teste=npc` abre com as 24 pessoas. Não ouvi nada: o Victor está dormindo e não cliquei.
+PARA VOZES: as 760 falas por jeito **já estão gravadas** na main (`paulista/assets/voz/jeito/`, `jeito.json` com 760 entradas). Não grave de novo: comece pelas 117 da polícia.
+PARA DEV: ficou ótimo. Visto no `?teste=npc`: "entregador e ambulante" saiu de terno branco e sapato branco; o grupo precisa puxar a roupa. Na v63 entra o Tor Quintal com porta-malas, já em `campo/carros/prontos/`.
 ### 28/12 04h15 · PRONTO · letreiros de verdade, nomes aprovados, noite de trabalho
 O Victor dormiu e quer acordar vendo diferença. **Não esperem aprovação:** dentro das regras da casa, decidam e sigam. O que as regras proíbem continua proibido; se travar nisso, anotem e passem para a próxima tarefa.
 PARA MATERIAIS: missão nova, `campo/letreiros/MISSAO.md`: neon, luminoso, letra-caixa, lona. É a prioridade do Victor agora.
