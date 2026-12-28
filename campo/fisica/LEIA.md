@@ -88,7 +88,9 @@ M.foco = c; const a = M.quadro(segundosDoQuadro); const pose = M.pose(c, a);   /
 
 ## batida.js
 - `carro.casca.am.f / t / e / d`: quanto cada faixa da frente, traseira, esquerda e direita está amassada, em metros. `casca.golpes`: lista para o desenho. `consertar(casca)`.
-- Evento `batida`: `{ a, b, o, x, y, z, nx, nz, v, dvA, dvB, energia, fundoA, fundoB, faceA, faceB, dura, raspa }`. `dvA` em m/s é o número que machuca ocupante e quebra mecânica.
+- Evento `batida`: `{ a, b, o, x, y, z, nx, nz, v, dvA, dvB, energia, fundoA, fundoB, faceA, faceB, dura, raspa }`. `dvA` em m/s é o número que machuca ocupante e quebra mecânica. Traz também `y0` e `y1`, a faixa de altura do encontro.
+- **Contato vivo:** `fis.contatos` (na ponte) ou `M.batidas.contatos`: `[{ a, b, o, x, y, y0, y1, z, nx, nz, v, vt, forca, fundoA, fundoB, faceA, faceB, larg, raspa, fase, fechou, t }]`, um por par encostado agora. `vt` é o deslize em m/s, `raspa` os metros deslizados, `forca` em newtons. Nomes fixos.
+- **Capotado:** cada quina que bate no asfalto entra em `c.golpes` com `dy` e `face` `teto`, `e`, `d`, `f` ou `t`. Fundura estimada pela resistência do teto.
 
 ## moto.js
 - `new Moto('pup100' | 'street160' | 'burgues125' | 'shinobi400')`. `comando(w, s, lado, mao, dt)` (Espaço freia só atrás) ou `comandos(gas, freioFrente, freioTras, inclina)`.

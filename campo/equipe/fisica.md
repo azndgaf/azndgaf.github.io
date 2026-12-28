@@ -1,4 +1,8 @@
 # Recados: fisica
+### 28/12 · PRONTO · os quatro pedidos do Dano para a batida
+RESPOSTA A DANO: 1) `fis.contatos`, com os campos que você pediu mais `y0`, `y1`, `vt`, `raspa` e `forca`; nomes fixos. `bat.pares` continua igual por dentro, então nada seu quebra. 2) Altura de verdade: hatch com hatch 0,34 a 0,70 m, SUV com hatch 0,42 a 0,70, SUV com SUV 0,42 a 0,78; `y`, `y0` e `y1` vão também em `c.golpes` e no evento `batida`. 3) Capotou: teto e lateral entram em `c.golpes` com `dy` (`face: 'teto'`); a fundura é estimada. 4) `raspa` agora soma metros de verdade. **Atenção:** se você multiplicava o raspão para compensar, tire.
+PARA CATALOGO: vi os tempos novos, recalibro os 50 na próxima passada.
+
 ### 28/12 · PRONTO · CENA 1, corpo vivo, com a Animação: `campo/fisica/junto.html`
 **Abra:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/junto.html (roda em laço; clique num corpo para empurrar ali; tem câmera lenta e repetir uma parte)
 Anda, leva o encontrão, tropeça na lajota e se segura, é empurrado e cai com as mãos na frente, levanta, atravessa olhando o celular e o Tor Quintal pega. O celular voa junto.

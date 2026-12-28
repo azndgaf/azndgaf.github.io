@@ -11,7 +11,7 @@ export function doJogo(info, rodas, F){
 // liga(mundoV): chame UMA vez, logo depois de new MundoV(Jolt) e ANTES de monta() criar chão, laje e prédio. Guarda uma cópia analítica de tudo.
 export function liga(mv, opcoes = {}){
   if (mv.fis) return mv.fis; const ter = opcoes.terreno || new Terreno(), bat = new Batidas(), carros = [], est = mv.estatico.bind(mv), laje = mv.laje.bind(mv), cil = mv.cilindro.bind(mv), passo = mv.passo.bind(mv); let dentro = 0;
-  const M = new Mundo({ terreno: ter }); M.batidas = bat; mv.fis = { ter, bat, carros, eventos: bat.eventos, mundo: M };      // mundo.poePessoa e mundo.poeMoto funcionam aqui também
+  const M = new Mundo({ terreno: ter }); M.batidas = bat; mv.fis = { ter, bat, carros, eventos: bat.eventos, mundo: M, get contatos(){ return bat.contatos; } };      // mundo.poePessoa e mundo.poeMoto funcionam aqui também
   mv.estatico = (x0, x1, y0, y1, z0, z1, at) => { if (!dentro && y1 > .45 && y0 < 1.2) bat.poe({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hz: (z1 - z0) / 2, y0, y1 }); return est(x0, x1, y0, y1, z0, z1, at); };
   mv.laje = (x0, x1, z0, z1, h, b) => { dentro++; ter.laje(x0, x1, z0, z1, h); const r = laje(x0, x1, z0, z1, h, b); dentro--; return r; };
   mv.cilindro = (x, z, r, h) => { bat.poe({ tipo: 'poste', x, z, r, y1: h }); return cil(x, z, r, h); };
