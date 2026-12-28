@@ -28,6 +28,8 @@ export function criaPorte({ armario = null } = {}){
     escolhe(p){ if (!POSICOES.includes(p)) return { ok: false, motivo: 'nao_existe' }; if (p !== 'maos' && !L[p]) return { ok: false, motivo: 'vazia' }; if (!serve(p)) return { ok: false, motivo: noCarro ? 'no_carro' : 'mao_ocupada' }; if (p !== mao) antes = mao; mao = p; return { ok: true, segundos: p.startsWith('longa') ? .75 : p === 'maos' ? .25 : .4 }; },
     ultima: () => P.escolhe(serve(antes) ? antes : 'maos'), guarda: () => P.escolhe('maos'),
     pegaBolsa(b){ if (bolsas.length >= 2) return { ok: false, motivo: 'cheio' }; bolsas.push(b); if (!serve(mao)) mao = 'maos'; return { ok: true, n: bolsas.length }; }, soltaBolsa(){ const b = bolsas.pop(); return b || null; },
+    // aba Itens: guardar e usar. Celular, chave e guarda-chuva não acabam
+    poeItem(id, n = 1){ itens[id] = Math.min(20, (itens[id] || 0) + n); return itens[id]; }, usaItem(id){ if (!(itens[id] > 0)) return false; if (!NAO_ACABA.has(id)) itens[id]--; return true; },
     // o que o corpo aguenta: Física e Animação leem daqui
     corpo(){ let kg = bolsas.reduce((s, b) => s + (b.kg ?? 9), 0); for (const p in L) kg += (PORTE[L[p].id].kg || 0) * (L[p].n || 1); return { corre: bolsas.length < 2, velocidade: lim(1 - Math.max(0, kg - 6) * .008 - (bolsas.length > 1 ? .2 : 0), .55, 1), pula: bolsas.length < 2, umaMao: bolsas.length > 1, costas: P.longas.filter((a) => a !== L[mao]).map((a) => a.id), bolsas: bolsas.length, kg }; },
     // o que os outros enxergam. casaco comprido não esconde longa. `crime` é a chave para denuncia.js
@@ -51,4 +53,5 @@ export function criaPorte({ armario = null } = {}){
   // preso ou morto: a comprada volta para o armário, a tomada e as bolsas somem. Preso perde também a munição
   function perdeTudo(preso){ const o = { voltou: [], perdeu: [], bolsas: bolsas.length, valor: bolsas.reduce((s, b) => s + (b.valor || 0), 0) }; for (const p in L){ const a = solta(L[p]); delete L[p]; if (a.dono === 'comprada' && armario){ armario.poe(a); o.voltou.push(a.id); } else o.perdeu.push(a.id); } bolsas = []; colete = 0; mao = antes = 'maos'; if (preso) for (const t in mun) mun[t] = 0; return o; }
   return P; }
+const NAO_ACABA = new Set(['celular', 'chave', 'guarda_chuva', 'camiseta']);
 const NOMES = { granada: 'Granada', fumaca: 'Fumaça', lanterna: 'Lanterna' };

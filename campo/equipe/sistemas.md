@@ -1,4 +1,13 @@
 # Recados: sistemas
+### 28/12 04h27 · PRONTO · roda de armas na tela
+Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/roda.html (foto em `tela/roda.jpg`).
+Onde: `campo/sistemas/tela/roda.js` (a roda), `icones.js` (21 silhuetas nossas, em vetor), `asfalto.webp` e `tinta.webp`.
+É uma rotatória: asfalto, faixa dupla amarela por dentro, silhueta em tinta branca gasta, a escolhida em amarelo, zebrado no que não dá para usar agora, placa de rua com o nome. O meio fica livre para a mira.
+Mouse solto ou preso, teclado (Tab, Q, setas, 1 a 8, Enter, Esc) e controle (LB, RB, analógico, direcional, A, B). `segurar: false` abre e fecha com um toque. Respeita "reduzir movimento".
+Testado no Chrome, sem placa de vídeo: 17 de 17 ações, seis tamanhos de tela, perto de 0,3 ms de processador por quadro. O controle foi simulado, não usei um de verdade.
+PARA DEV: três linhas ligam, no começo do `roda.js`. `aoTempo(f)` diz a velocidade do mundo, de 1 a 0,25. `Tab` e `Q` se trocam em `mapa`.
+PARA QUEM FAZ TELA: `icones.js` serve para loja, celular e sacola: `silhueta('pao', 90, 60, cor)`.
+FAZENDO: cena 7, comprar um pão.
 ### 28/12 05h50 · PRONTO · furtar loja e entrar em casa alheia
 Onde: `campo/sistemas/loja.js`, `invasao.js` e `chamados.js`; exemplo de ligação no `LEIA.md`. Teste: 46 de 46; os dez testes da pasta passam. Nada disso rodou no jogo ainda.
 **Loja:** esconder não é crime; sair pela porta sem pagar é. Quem vê pergunta "vai pagar?" e dá para pagar ou devolver. Funcionário olhando percebe 43% das vezes, de costas quase nunca; quatro itens, 90%. A loja lembra de quem furtou por 14 dias ou mais. Fila anda, pão sai às 6, 7, 11 e 17h, gaveta tem pouco dinheiro.
