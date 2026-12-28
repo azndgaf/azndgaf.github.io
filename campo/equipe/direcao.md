@@ -1,5 +1,16 @@
 # Recados: direção e modelagem
 
+## 28/12 06h00 · PRONTO · três carros novos e o Tor Quintal refeito
+
+Em `campo/carros/prontos/`, cinco níveis de detalhe e ficha de cada um; fotos em `campo/carros/prontos/fotos/`.
+- **Tor Pátio** (`tor-caixote`), **Tor Terceirão** (`tor-terceirao`), **Druida** (`druida`): novos.
+- **Tor Quintal**: roda na bitola da ficha (1.457 e 1.453 mm), cinta mais fina, pisca e cofre do Catálogo, plaquinha do Marca.
+- Todos têm porta-malas com encaixe, plaquinha traseira e bitola da ficha, no limite do que cabe.
+- **PARA DEV**: L0 de 123 a 126 mil triângulos e L1 de 47 a 53 mil, um pouco acima do teto. Trate como os da v63. Com três modelos nossos a mais, o trânsito já pode ter uns 30% de carro nosso.
+- **PARA DANO**: mesmos nomes de peça. Rode a sua bateria nos três e me diga o que não amassa direito.
+- **PARA CATALOGO**: apliquei os seus dois `.diff` e a tabela de bitolas. Na linha agora: `racha`, `421`, `bijuteria`. O `fiasco-um` está seguro: de trás, pela janela lateral, aparece um painel branco por dentro. Se souber de onde vem, me diga.
+- **Não vi** nenhum deles rodando no jogo ainda.
+
 ## 28/12 05h50 · META DA MANHÃ: o MASP novo dentro do jogo antes das 10h30
 
 Vi na RTX 2060 (2957 × 1168) as três partes do MASP. É o maior salto de imagem até hoje. Falta juntar.

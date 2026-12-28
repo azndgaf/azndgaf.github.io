@@ -1,0 +1,233 @@
+{
+ "id": "tor-caixote",
+ "nome": "Tor Pátio",
+ "montadora": "doppelganger",
+ "tipo": 0,
+ "len": 3.81,
+ "larg": 1.603,
+ "alt": 1.35,
+ "entre_eixos": 2.358,
+ "centro_z": 0.124,
+ "rodas": {
+  "roda_f_e": {
+   "centro": [
+    0.6885,
+    0.289,
+    1.179
+   ],
+   "raio": 0.289,
+   "largura": 0.155,
+   "aro": 0.1651
+  },
+  "roda_t_e": {
+   "centro": [
+    0.6885,
+    0.289,
+    -1.179
+   ],
+   "raio": 0.289,
+   "largura": 0.155,
+   "aro": 0.1651
+  },
+  "roda_f_d": {
+   "centro": [
+    -0.6885,
+    0.289,
+    1.179
+   ],
+   "raio": 0.289,
+   "largura": 0.155,
+   "aro": 0.1651
+  },
+  "roda_t_d": {
+   "centro": [
+    -0.6885,
+    0.289,
+    -1.179
+   ],
+   "raio": 0.289,
+   "largura": 0.155,
+   "aro": 0.1651
+  }
+ },
+ "pivos": {
+  "porta_f_e": [
+   0.7263,
+   0.6,
+   0.5913
+  ],
+  "roda_f_e": [
+   0.6885,
+   0.289,
+   1.179
+  ],
+  "roda_t_e": [
+   0.6885,
+   0.289,
+   -1.179
+  ],
+  "retrovisor_e": [
+   0.7284,
+   0.9342,
+   0.38
+  ],
+  "porta_f_d": [
+   -0.7263,
+   0.6,
+   0.5913
+  ],
+  "roda_f_d": [
+   -0.6885,
+   0.289,
+   1.179
+  ],
+  "roda_t_d": [
+   -0.6885,
+   0.289,
+   -1.179
+  ],
+  "retrovisor_d": [
+   -0.7284,
+   0.9342,
+   0.38
+  ],
+  "capo": [
+   0.0,
+   0.8563,
+   0.733
+  ],
+  "tampa": [
+   0.0,
+   1.277,
+   -1.0646
+  ],
+  "parachoque_f": [
+   0.0,
+   0.4502,
+   1.4738
+  ],
+  "parachoque_t": [
+   0.0,
+   0.376,
+   -1.4646
+  ],
+  "volante": [
+   0.3344,
+   0.855,
+   0.219
+  ],
+  "tampao": [
+   0.0,
+   0.95,
+   -1.351
+  ]
+ },
+ "eixo_volante": [
+  0,
+  0.4067,
+  -0.9135
+ ],
+ "olho": [
+  0.3344,
+  1.135,
+  -0.181
+ ],
+ "cores": [
+  {
+   "nome": "Vermelho grená",
+   "hex": "#7E1B22"
+  },
+  {
+   "nome": "Branco leite",
+   "hex": "#ECE8DB"
+  },
+  {
+   "nome": "Prata seca",
+   "hex": "#A9ADAE"
+  },
+  {
+   "nome": "Azul caderno",
+   "hex": "#24406F"
+  },
+  {
+   "nome": "Bege massa corrida",
+   "hex": "#CDBE9E"
+  },
+  {
+   "nome": "Verde garrafa",
+   "hex": "#1F3A2E"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
+ "malas": {
+  "litros": 222,
+  "comp": 0.326,
+  "larg": 1.28,
+  "larg_min": 0.97,
+  "alt": 0.565,
+  "piso_z": 0.37,
+  "boca": {
+   "larg": 0.997,
+   "soleira": 0.578,
+   "topo": 1.292
+  },
+  "acesso": "tras",
+  "bolsas": 2,
+  "encaixe_bolsa": [
+   [
+    -0.302,
+    0.37,
+    -1.494
+   ],
+   [
+    0.302,
+    0.37,
+    -1.494
+   ]
+  ],
+  "arma_max": 1.215,
+  "encaixe_arma": [
+   [
+    0.0,
+    0.382,
+    -1.386
+   ],
+   [
+    0.0,
+    0.382,
+    -1.458
+   ],
+   [
+    0.0,
+    0.382,
+    -1.53
+   ],
+   [
+    0.0,
+    0.382,
+    -1.602
+   ]
+  ],
+  "arma_sobre_bolsa_z": 0.672,
+  "obs": "litros até o tampão, medidos na malha"
+ },
+ "sobe_com_a_tampa": [
+  "tampa",
+  "vidro_t",
+  "emblema_t",
+  "tampao"
+ ],
+ "abre": {
+  "tampa": 78,
+  "tampao": 52
+ },
+ "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
+ "triangulos": {
+  "l0": 123458,
+  "l1": 46542,
+  "l2": 10984,
+  "l3": 3343,
+  "l4": 390
+ }
+}
