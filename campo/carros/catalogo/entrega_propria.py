@@ -6,8 +6,8 @@ cx=lambda a:[round(float(a[1]),4),round(float(a[2]),4),round(float(a[0]),4)]    
 def niveis(id_,D,alvo,some,saida='saida'):
     os.makedirs(saida,exist_ok=True); p=D['p'].astype(str); pr=np.array([a.rsplit('_',1)[0] if a.endswith(('_e','_d')) else a for a in p]); tot={}
     for i in range(5):
-        D=np.load(f'/tmp/{id_}-longe{i}.npz') if i>1 and os.path.exists(f'/tmp/{id_}-longe{i}.npz') else D; p=D['p'].astype(str); pr=np.array([a.rsplit('_',1)[0] if a.endswith(('_e','_d')) else a for a in p])
-        ok=~(np.isin(pr,some[i])|np.isin(p,some[i])); d={k:D[k] for k in D.files}; d['f']=D['f'][ok]; d['m']=D['m'][ok]; d['p']=p[ok]; a=f'/tmp/{id_}-c{i}.glb'; n=glb.salva(a,d); alvo_=alvo[i] if i<2 or not os.path.exists(f'/tmp/{id_}-longe{i}.npz') else n+9; r=subprocess.run(['node','nivel.mjs',a,f'{saida}/{id_}-l{i}.glb',str(alvo_),'0' if alvo_>n else str(i)],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith('NIVEL')]; print(i,n,l or r.stderr[-400:]); tot[f'l{i}']=int(l[0].split()[1]) if l else 0
+        D=np.load(f'/tmp/{id_}-longe{i}.npz') if os.path.exists(f'/tmp/{id_}-longe{i}.npz') else D; p=D['p'].astype(str); pr=np.array([a.rsplit('_',1)[0] if a.endswith(('_e','_d')) else a for a in p])
+        ok=~(np.isin(pr,some[i])|np.isin(p,some[i])); d={k:D[k] for k in D.files}; d['f']=D['f'][ok]; d['m']=D['m'][ok]; d['p']=p[ok]; a=f'/tmp/{id_}-c{i}.glb'; n=glb.salva(a,d); alvo_=alvo[i] if not i or not os.path.exists(f'/tmp/{id_}-longe{i}.npz') else n+9; r=subprocess.run(['node','nivel.mjs',a,f'{saida}/{id_}-l{i}.glb',str(alvo_),'0' if alvo_>n else str(i)],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith('NIVEL')]; print(i,n,l or r.stderr[-400:]); tot[f'l{i}']=int(l[0].split()[1]) if l else 0
     return tot
 EIX='+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos'
 def moto_():

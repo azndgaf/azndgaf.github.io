@@ -1,10 +1,10 @@
 """Versões de longe feitas com a mesma modelagem: as ferramentas de pecas.py gastam menos triângulos, em vez de simplificar a malha pronta (que comia raio, tubo e retrovisor).
-Q.n = 0 normal; 2, 3, 4 = níveis de longe. O modelo faz `from pecas import *` e depois `from leve import *`."""
+Q.n = 0 normal; 1 = meio nível (ônibus); 2, 3, 4 = níveis de longe. O modelo faz `from pecas import *` e depois `from leve import *`."""
 import numpy as np, pecas, triangle as tr, shapely
 from shapely.geometry import LineString, Polygon
 from pecas import norm, poe_ori, normais, grade
 class Q: n=0
-TOL={2:.0045,3:.011,4:.024}; SEC={2:6,3:4,4:3}; VOL={2:20,3:14,4:10}; FINO={2:.0040,3:.0075,4:.0105}; AREA={2:3300,3:1000,4:260}; MINT={2:28,3:12,4:8}
+TOL={1:.0022,2:.0045,3:.011,4:.024}; SEC={1:9,2:6,3:4,4:3}; VOL={1:30,2:20,3:14,4:10}; FINO={1:.0022,2:.0040,3:.0075,4:.0105}; AREA={1:7000,2:3300,3:1000,4:260}; MINT={1:60,2:28,3:12,4:8}
 _v,_r,_l,_e=pecas.varre,pecas.revolve,pecas.relevo,pecas.esculpe
 def _rdp(p,t):
     p=np.asarray(p,float); 
@@ -40,13 +40,13 @@ def relevo(M,pol,h,o,B,mat,passo=.012,lado=.01,bisel=.0015,mat_lado=None,uv=1.,b
     if not Q.n: return _l(M,pol,h,o,B,mat,passo,lado,bisel,mat_lado,uv,borda)
     o=np.asarray(o,float)
     for g in (pol.geoms if hasattr(pol,'geoms') else [pol]):
-        if g.area<{2:2e-4,3:1.2e-3,4:6e-3}[Q.n]: continue
-        g=Polygon(g.exterior,[i for i in g.interiors if Polygon(i).area>{2:6e-4,3:4e-3,4:2e-2}[Q.n]]).simplify(TOL[Q.n]*.8); g=shapely.geometry.polygon.orient(g.buffer(0),1.) if g.is_valid else g
+        if g.area<{1:5e-5,2:2e-4,3:1.2e-3,4:6e-3}[Q.n]: continue
+        g=Polygon(g.exterior,[i for i in g.interiors if Polygon(i).area>{1:1e-4,2:6e-4,3:4e-3,4:2e-2}[Q.n]]).simplify(TOL[Q.n]*.8); g=shapely.geometry.polygon.orient(g.buffer(0),1.) if g.is_valid else g
         if g.geom_type!='Polygon' or len(g.exterior.coords)<4: continue
         H=lambda q:np.broadcast_to(np.asarray(h(q[:,0],q[:,1]),float),(len(q),)); an=[]; seg=[]; k=0
         for r in [g.exterior,*g.interiors]: q=np.array(r.coords)[:-1]; an.append(q); seg.append(np.stack([np.arange(len(q)),(np.arange(len(q))+1)%len(q)],-1)+k); k+=len(q)
         x0,y0,x1,y1=g.bounds; al=np.vstack(an); curvo=np.ptp(H(np.vstack([al,np.array(g.representative_point().coords)])))>TOL[Q.n]
-        if curvo: st=max(x1-x0,y1-y0)/{2:7,3:4,4:2}[Q.n]; xx,yy=np.meshgrid(np.arange(x0+st/2,x1,st),np.arange(y0+st/2,y1,st)); G=np.c_[xx.ravel(),yy.ravel()]; G=G[shapely.contains_xy(g.buffer(-st*.3),G[:,0],G[:,1])]; al=np.vstack([al,G])
+        if curvo: st=max(x1-x0,y1-y0)/{1:10,2:7,3:4,4:2}[Q.n]; xx,yy=np.meshgrid(np.arange(x0+st/2,x1,st),np.arange(y0+st/2,y1,st)); G=np.c_[xx.ravel(),yy.ravel()]; G=G[shapely.contains_xy(g.buffer(-st*.3),G[:,0],G[:,1])]; al=np.vstack([al,G])
         D=dict(vertices=al,segments=np.vstack(seg)); ho=[list(Polygon(a).representative_point().coords[0]) for a in an[1:]]
         if ho: D['holes']=np.array(ho)
         T=tr.triangulate(D,'pQ'); q=T['vertices']; V=np.c_[q,H(q)]@B+o; F=T['triangles']; N=normais(V,F); N*=np.sign((N@B[2])[:,None]+1e-9); poe_ori(M,V,N,F,mat,q*uv)

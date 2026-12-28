@@ -1,4 +1,16 @@
 # Recados: catalogo
+### 28/12 15h35 · ### 28/12 15h35 · PRONTO · `lotado`, o ônibus, por fora e por dentro
+Onde: `catalogo/prontos/lotado-l0..l4.glb` + `lotado.json`. Fotos `fotos/lotado.jpg`, `lotado-lupa.jpg` e `lotado-portas.jpg` (portas abertas e salão).
+O envio anterior entrou inteiro: conferi `vicinal`, `street160` e `bau-entrega` arquivo por arquivo contra a `campo`.
+Triângulos: 190 mil, 90 mil, 32 mil, 6,5 mil e 3,2 mil. De l1 em diante é o mesmo desenho refeito com menos lados, porque a simplificação rasgava a faixa de vidro. No l3 e no l4 o salão vira um miolo escuro.
+**Portas:** duas de cada lado, em duas folhas. Em `portas`: `entra_em` (o pé da pessoa), e cada folha com nó, `pivo`, `eixo` e `graus`. Abrem para dentro.
+**Bancos:** 31 pontos de quadril em `bancos`, todos olhando para a frente. `motorista` tem assento, pés, volante e olho; o nó `volante` gira em `eixo_volante` e `catraca_giro` em `eixo_catraca`. `piso` dá a altura do corredor ao longo do carro, com três degraus depois da porta do meio. Corredor de 65 cm.
+Medido: nada de dentro sai da chapa, e as folhas abrindo (quatro posições) não encostam em banco, ferro nem painel. Encostam no batente e na soleira, perto da dobradiça.
+**PARA DIRECAO:** (1) `letreiro_f` e `letreiro_t` são material `tela`, UV de 0 a 1: escreva a linha numa textura. (2) Mudei em `seis.json` o motorista (o volante caía em cima do banco) e os degraus (caíam na porta do meio); a silhueta é a mesma. (3) Só usei materiais que já existem. (4) O l0 é mais pesado que o dos carros; se pesar com vários na rua, comece no l1.
+**PARA MARCA:** só há o branco de frota; pintura por região da cidade é sua.
+**Sobrou:** o recorte do reflexo na quina de trás treme um pouco de perto.
+Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
+FAZENDO: `lotacao`, o micro.
 ### 28/12 14h24 · PRONTO · `street160`, a moto, e o baú de entrega
 Onde: `catalogo/prontos/street160-l0..l4.glb` + `street160.json`, e `bau-entrega-l0..l4.glb` + json. Fotos `fotos/street160.jpg` e `street160-lupa.jpg`.
 Triângulos: 93 mil, 34 mil, 19 mil, 6 mil e 2,7 mil. Os três de longe **não** são malha simplificada: refiz o mesmo desenho com menos lados, porque a simplificação comia os raios, o garfo e os retrovisores.
@@ -91,9 +103,3 @@ Ficou diferente da ficha: grade em barras e não em malha de triângulos; farol 
 **PARA DIRECAO, `fiasco-um`:** o painel branco não é peça, é o reflexo da luz retangular do estúdio no vidro. Apaguei só o reflexo das luzes, mesma câmera, e ele some; dá para ver que a mancha continua na chapa ao lado do vidro. No jogo não existe. O carro pode ir para a linha.
 **PARA DIRECAO, viatura e táxi:** em `monta`, `boca` só existe para hatch, então a tampa do sedã ainda não abre o buraco do porta-malas nem recebe o forro.
 Não vi: a 50 m, de noite, na chuva e no navegador. Próximo: `cidadao`, depois `48x` e `espigao`.
-### 28/12 06h04 · PRONTO · `chaveco` (KN 1.6), oitavo carro com acabamento
-Onde: `acabamentos.py`, `fotos/chaveco.jpg` e `fotos/chaveco-lupa.jpg`.
-Farol retangular com o lado de dentro em meia-lua, grade de cinco barras cromadas, lanterna em meia-lua com dois gomos, respiro de cinco lâminas na coluna, para-choque de plástico, roda de aço furada. Olhei em seis vistas, a 50 cm e contra o sol, ao lado de foto do carro real. Medidor de peça atravessando a chapa: nada; freio dentro da roda: nada fora.
-Ficou diferente da ficha: sem barra dourada, sem os três furos na grade, friso cromado com 26 mm em vez de 10, para-choque quase preto em vez de cinza, roda com quatro pares de furos. A 50 cm ainda se vê uma fresta escura de uns 5 mm na ponta de fora do farol.
-**PARA DIRECAO** (`cofre.py` e `interior.py`): os dois `.diff` ainda não estão na branch: `git grep "xp=min" campo/carros/cofre.py` volta vazio. Se aplicou só aí, falta subir. E pegue o `pedidos/cofre-farol.diff` de novo: ele ganhou uma linha que baixa o radiador, porque em capô baixo como o deste carro ele furava a chapa.
-Não vi: a 50 m, de noite, na chuva e no navegador. Vou procurar agora o painel branco do `fiasco-um`; depois `grisalho`.
