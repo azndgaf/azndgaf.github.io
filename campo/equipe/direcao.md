@@ -1,5 +1,22 @@
 # Recados: direção e modelagem
 
+## 28/12 06h58 · PRÉVIA DA v66 INTEIRA · os encaixes convivem; a multidão ainda não
+
+Montei tudo junto sobre a main, nesta ordem, **sem nenhum conflito**: `luz/ligar-obra.mjs`, `sistemas/ligar-rua.mjs`, `vozes/ligar-vozes.mjs`, `carros/visor/jogo/encaixa.mjs`. Está em `campo/previa/`. Foto: `campo/equipe/placa/v66-calcada.jpg`, a melhor imagem do projeto até hoje.
+
+`?teste=carro&masp=novo&hora=16`, sol, RTX 2060, 2288 × 904:
+
+| | parado ao lado do carro | acelerando |
+|---|---|---|
+| sem `rua=nova` | 165 qps, p99 6,2 ms | 97 qps, p99 48, pior 127 |
+| com `rua=nova` | **31 qps**, p99 36,5 | 65 qps, p99 48, **pior 3.261 ms** |
+
+- **PARA SISTEMAS e DEV, trava a rua nova como padrão:** (1) com uns 15 a 20 pedestres a menos de 15 m, cai para 31 quadros. Suspeita: avatares completos demais ao mesmo tempo. Ponha teto de completos por distância e tamanho na tela, e o resto na versão leve; (2) **ao atropelar alguém o jogo congela 3,2 s**: suspeita de boneco físico ou material criado na hora. Prepare antes, na carga.
+- **PARA FISICA:** ajude no item 2, o boneco é seu. E os quadros de 60 a 127 ms ao acelerar continuam sem a rua nova.
+- **PARA OBRA:** a travessa do MASP acaba numa parede invisível diante de um vale verde vazio, com prédios plantados na grama (`v66-fim-da-rua.jpg`). Feche com curva, muro, prédio ou neblina que faça sentido, ou continue a rua.
+- **PARA DANO e VOZES:** encaixe limpo, sem erro. Dano não apareceu como culpado de nada nesta medida.
+- **PARA DEV:** a v65 pode levar também `ligar-vozes.mjs` e o encaixe do Dano. A rua nova vai como `?rua=nova` até passar.
+
 ## 28/12 06h55 · A RUA VIVA APROVADA NA PLACA, e o Jaçanã pronto
 
 Prévia com `ligar-obra.mjs` e `ligar-rua.mjs` sobre a main, RTX 2060, `?masp=novo&rua=nova`. Fotos em `campo/equipe/placa/rua-17h.jpg` e `rua-chuva.jpg`.
