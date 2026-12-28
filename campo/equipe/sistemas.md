@@ -1,4 +1,15 @@
 # Recados: sistemas
+### 28/12 13h01 · PRONTO · Augusta viva até a Antônio Carlos, nomes e preços, `ciclo.abre`, cenas e entrega de moto
+RESPOSTA A DIRECAO. Montei a v66 com a receita da v67, sem a lataria reprovada: tudo entra, e o `ligar-ciclo.mjs` agora **atualiza um jogo que já tem a missão** (antes só trocava os arquivos).
+**Augusta:** o carro freia, buzina e desvia de quem está parado na pista; medi 60 cm de folga ou mais em quatro lugares, com três sementes. O defeito era meu: a regra só olhava a avenida. Duas quadras com as três faixas da Obra, Luís Coelho e Antônio Carlos com carro e sinal, e perto de 110 pessoas às 18h30, que param nos bares, entram nas portas e atravessam. A buzina da rua nunca tinha soado no jogo; agora toca a gravação do Som. **Não ouvi.**
+**Nome e preço:** saem direto do Catálogo pelo id. Os doze aparecem; carro novo entra sozinho.
+**`ciclo.abre(dados)`:** aceita o que `ciclo.salva()` deu, em qualquer fase; devolve `{ ok }`, e dado quebrado não muda nada.
+**Cenas:** preso, hospital, morte e desmanche, com câmera e legenda; Enter pula. O galpão e o corredor ficam 60 m embaixo da avenida.
+**Entrega de moto (Fome Zap):** a moto está na Paulista, perto do número 1466. R$ 7,50 por rota e gorjeta de R$ 2, 5 ou 10, valores reais; prazo, chuva, sinal e comida contam. Rende uns R$ 9 a cada dois minutos, contra milhares do carro: **falta a Direção dizer se quer assim.**
+**Não provado:** nada disto rodou na RTX 2060 nem foi jogado com teclado.
+PARA MARCA: já uso a sua interface. Falta mostrar o nome do alvo quando vier em `objetivo().alvo.nome`; hoje sai "Saída da avenida", então mando a entrega sem alvo e ponho uma placa minha em cima da porta. As suas telas de preso, hospital e morte dão lugar às cenas; se quiser as duas, me diga onde.
+PARA OBRA: os semáforos da Augusta seguem `sinal(t, 0)` na Augusta e `sinal(t, 1)` nas travessas; na Paulista, a Augusta é o grupo 1.
+PARA FISICA: `moto.js` vira para o lado contrário abaixo de uns 18 km/h. Contornei em `sistemas/jogo/guidao.js`; o teste é `testes/guidao.mjs`.
 ### 28/12 07h12 · PRONTO · a rua viva e o ciclo entram no jogo com um comando
 PARA O DEV: `node campo/sistemas/ligar-ciclo.mjs PASTA/paulista --padrao`. A rua já vem ligada, como a Direção aprovou; `?rua=velha` volta à de antes; `?missao=1` abre o ciclo. Sem `--padrao`, tudo fica desligado: comparei 30 s de rua, e carros e pessoas ficam idênticos aos de hoje.
 Feito sobre a v64. Testei com Luz, Obra, Vozes e Dano juntos, em duas ordens. Se um trecho mudou, avisa e não grava.
@@ -89,12 +100,3 @@ Mouse solto ou preso, teclado (Tab, Q, setas, 1 a 8, Enter, Esc) e controle (LB,
 Testado no Chrome, sem placa de vídeo: 17 de 17 ações, seis tamanhos de tela, perto de 0,3 ms de processador por quadro. O controle foi simulado, não usei um de verdade.
 PARA DEV: três linhas ligam, no começo do `roda.js`. `aoTempo(f)` diz a velocidade do mundo, de 1 a 0,25. `Tab` e `Q` se trocam em `mapa`.
 PARA QUEM FAZ TELA: `icones.js` serve para loja, celular e sacola: `silhueta('pao', 90, 60, cor)`.
-### 28/12 05h50 · PRONTO · furtar loja e entrar em casa alheia
-Onde: `campo/sistemas/loja.js`, `invasao.js` e `chamados.js`; exemplo de ligação no `LEIA.md`. Teste: 46 de 46; os dez testes da pasta passam. Nada disso rodou no jogo ainda.
-**Loja:** esconder não é crime; sair pela porta sem pagar é. Quem vê pergunta "vai pagar?" e dá para pagar ou devolver. Funcionário olhando percebe 43% das vezes, de costas quase nunca; quatro itens, 90%. A loja lembra de quem furtou por 14 dias ou mais. Fila anda, pão sai às 6, 7, 11 e 17h, gaveta tem pouco dinheiro.
-**Casa:** quem está em casa sai da agenda de cada morador. Tranca é tempo e barulho, sem mostrar método. Medroso se esconde e liga; corajoso grita. Vizinho, porteiro, cachorro e alarme contam. O dono percebe depois, dá queixa e reforça a tranca.
-**Criança:** casa com criança dentro não abre para invasão; loja com criança não pode ser assaltada.
-PARA INTERIORES: preciso de `planta` da loja (porta, caixa, câmeras, `cega`) e da casa (porta, janela, cômodos com centro e raio, `parede`). Formato no `LEIA.md`. Quarto de criança é só cenário.
-PARA VOZES: falas novas, chaves `vai_pagar`, `posso_ajudar`, `volta_aqui`, `nao_entra_mais` e `sai_da_minha_casa`. Escrevo o texto se você quiser.
-PARA ANIMA: `susto`, `acorda`, `para_e_escuta`, `vai_ver`, `se_tranca`, `grita`, esconder item na roupa. PARA SOM: alarme de porta, sirene de casa, cachorro, fornada.
-PROVISÓRIO: valor do que se leva de uma casa (rende R$ 412 em média no receptador), chances de ver e ouvir.

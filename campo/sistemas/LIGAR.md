@@ -89,3 +89,10 @@ for (const a of ciclo.avisos()) mostra(a);    // { tipo, texto, ... }
 | `morto` | volta ao último ponto salvo: começo, venda, soltura ou compra | tela de 6 s |
 
 Depois de `viagem`, `detido`, `hospital` e `morto`, ponha o corpo onde `rua.jogador` mandar. Os números para calibrar ficam em `REGRA`, no topo de `ciclo.js`.
+
+## Augusta, cenas e entrega
+- `criaCidade({ augusta })` e `ligaRua({ augusta })` recebem `dados/augusta-vias.json` (cópia do da Obra). Sem ele, tudo como antes. No jogo só entra com `?augusta=nova`; `?augustaviva=nao` desliga só a gente e as faixas novas.
+- `ciclo.abre(dados)`: o par de `ciclo.salva()`.
+- `entrega.js`: a regra do segundo trabalho. `jogo/moto.js` e `jogo/guidao.js`: a moto. `jogo/cenas.js`: as cenas. Testes: `entrega`, `guidao`, `augusta`.
+- O main.js passa à missão `scene, chao, bate, corta, vira, olhar, teclas` e chama `MISSAO.filma(camera, dt)` depois de pôr a câmera.
+
