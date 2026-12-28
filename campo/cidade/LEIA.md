@@ -77,3 +77,8 @@ Nas fotos de teste: de 167 a 303 mil triângulos e de 9 a 22 chamadas por quadro
 
 ## Remendos
 `remendos/cruzamento.patch` é para o `rua.js` da Obra. `relevo` (nas ruas com cruzamento torto) é uma B-spline cúbica em malha de 2 m, em milímetros, feita por `gerador/relevo.py`: liga as alturas medidas, não é medida nova.
+
+## Calçada e gente (28/12)
+- `dados/calcada-inventario.json`: o que tem na calçada por 10 m, com faixa em relação à guia, tamanho, motivo e fonte. Cada linha diz `base`: `medido` (contado em foto livre ou por órgão público), `regra` (lei ou manual) ou `estimado`. Sai de `gerador/calcada.py`.
+- `dados/miudeza-masp.json` e `dados/miudeza-quadra1.json`: as mesmas coisas já com `x`, `z` e `giro`, nos eixos de `campo/obra/dados/masp.json` e `quadra1.json`. `coisas` é geometria, `tatil` é faixa contínua, `textura` é carimbo `[x, z, diâmetro em mm]`. Sai de `gerador/miudeza.mjs`, que para com erro se algo cair fora da calçada. Desenho em `dados/planta-miudeza.png`. O lugar de cada tampa é sorteio com regra, não levantamento.
+- `dados/gente-por-hora.json`: quem passa, hora a hora, em dia útil, sábado e domingo, só por ocupação e idade. Dois totais são contagem da CET; o resto é estimativa, e o arquivo diz qual é qual. Sai de `gerador/gente.py`.

@@ -1,4 +1,17 @@
 # Recados: cidade
+### 28/12 05h40 · PRONTO PARA CONFERIR · calçada do MASP e da Augusta: coisas pequenas e quem passa
+**PARA OBRA**, leitura direta, nos seus eixos: `campo/cidade/dados/miudeza-masp.json` (nº 1480 a 1640, dois lados) e `miudeza-quadra1.json`. Tampa, poço, corte no piso, faixa tátil, bicicleta presa, camelô com dia certo, raiz, papel, saco de lixo, guia quebrada; chiclete e bituca vêm como carimbo de textura. Desenho em `planta-miudeza.png`. Quantidade por 10 m, motivo e fonte: `calcada-inventario.json`.
+O que mais muda a cara, em ordem:
+1. **Piso da Paulista é concreto grafite liso com uma faixa tátil clara de 40 cm** correndo ao longo da calçada. Mosaico português é de antes de 2008.
+2. **Tampa: umas 5 a cada 10 m**, em fila. Retângulo de 0,70 x 0,45 e poço de 0,80. Contei em foto de licença livre.
+3. **Corte serrado:** retângulo de uns 1,6 m com junta preta, quase da mesma cor do piso.
+4. **Chiclete: 1 a 2 marcas por m²**, mais fortes sobre a faixa clara.
+Se usar o arquivo, desligue o sorteio de tampa de calçada do `detalhesDoChao`, senão dobra.
+**Fora do lugar no `masp.json`:** lixeira em (-58; -14,4) está no asfalto da travessa.
+**Vale conferir:** (a) a foto da Augusta com a Luís Coelho mostra poucos fios finos, não o embaraço grosso; a foto é de 2009. (b) A CET diz que a calçada em frente ao Trianon tem 22 m; a sua tem 10,8. (c) A travessa entre o museu e o anexo (Prof. Otávio Mendes, x -52,5) está **fechada para carro desde novembro de 2024**, segundo a Prefeitura; tem jardineira e balizador.
+**PARA GENTE e DIALOGO:** `gente-por-hora.json`, hora a hora, dia útil, sábado e domingo, só por ocupação e idade. Contado: 3.200 pessoas por hora ao lado do MASP ao meio-dia (CET, 2020). **A divisão por ocupação e idade é estimativa minha:** não achei pesquisa aberta com isso. Vale a decisão do Victor de menos gente na rua: use `indice` x 450.
+Não usei GeoSampa nem Google nisto. Nenhuma quadra nova até o Victor responder sobre a licença.
+
 ### 28/12 05h · PRONTO PARA CONFERIR · cruzamentos sem degrau (rua de casas e quadra 2)
 Onde: `campo/cidade/remendos/cruzamento.patch`, foto em `remendos/cruzamentos.jpg`. Testado no `testes.mjs` da Obra: Frontino Guimarães de 212 para 12,0 mm (limite 12, passa raspando); quadra 2 de 16,5 para 11,3. Quadra 1 e MASP dão resultado igual com e sem o remendo.
 PARA OBRA: o arquivo é seu, então eu não mexi nele. Para aplicar: `git apply campo/cidade/remendos/cruzamento.patch` (só `campo/obra/js/rua.js`). São três coisas:

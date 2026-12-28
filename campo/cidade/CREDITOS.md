@@ -10,3 +10,8 @@
 
 **Atenção à licença do GeoSampa.** A regra da casa é CC0 ou crédito simples, e esta exige também *mesma licença*. Enquanto o Victor não decidir, `dados/`, `gerador/entrada/` e a malha gerada ficam marcados como **CC BY-SA 4.0**. O código (`gerador/*.py`, `cidade.js`, `ver.html`) não deriva dos dados.
 Nada do Google foi consultado nesta etapa.
+
+## Calçada e gente (28/12)
+Fotos do Wikimedia Commons **só olhadas e medidas**; nenhuma imagem está no repositório nem no jogo. Autor, licença e endereço de cada uma estão em `dados/calcada-inventario.json`, campo `fontes`: Paulo Humberto, FrancisW (CC BY-SA 3.0), Vitor Leite (CC BY-SA 3.0), Jcornelius, ProtoplasmaKid, Liquidlovesz (CC BY-SA 4.0), Wilfredo Rodríguez (CC0).
+Lei, manual e contagem: decretos municipais 59.671/2020 e 22.709/1986, Manual Técnico de Arborização Urbana, CET (Boletim Técnico 48), Prefeitura (projeto Jardim MASP, 2026), LabMob/UFRJ e ITDP (2019). Usamos números e regras, não texto.
+Nada daqui vem do GeoSampa nem do Google. `miudeza-masp.json` se apoia nas ruas do `masp.json` (OpenStreetMap, ODbL); `miudeza-quadra1.json`, nas do `quadra1.json` (GeoSampa, CC BY-SA 4.0).
