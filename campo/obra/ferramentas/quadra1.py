@@ -12,7 +12,7 @@ D = dict(formato='obra-1', sobre='Rua Augusta, da Paulista à Rua Luís Coelho. 
   licenca='Lote, altura, ladeira, largura, árvore e poste: GeoSampa, Prefeitura de São Paulo, CC BY-SA 4.0 (este arquivo segue a mesma licença). Dois contornos (o1, o2): © colaboradores do OpenStreetMap, ODbL.',
   emenda=dict(z=24, y=0, x=[545,600]), ruas=[dict(id='augusta', nome='Rua Augusta', tipo='secundaria', piso='asfalto', faixas=3, mao='dupla', sentido=1, eixo=eixo, meia=meia, calcada=calc),
   dict(id='luis-coelho', nome='Rua Luís Coelho', tipo='local', piso='asfalto', faixas=2, mao='unica', sentido=1, eixo=[[536,177.3,yL],[567.34,178.0,yL],[604,178.9,yL]], meia=[[4.4,4.4]]*3, calcada=[[2.6,2.6]]*3, nota='largura e ladeira da travessa: estimadas')], lotes=[], fundos=[], mobilia=[])
-loja = lambda w, ramo, **k: dict(tipo='loja', larg=w, ramo=ramo, **k); porta = lambda w=1.8, **k: dict(tipo='portaria', larg=w, **k); sala = lambda w: dict(tipo='sala', larg=w); gar = lambda w=3: dict(tipo='garagem', larg=w)
+loja = lambda w, ramo, **k: dict(tipo='loja', larg=w, ramo=ramo, **k); porta = lambda w=1.8, **k: dict(tipo='portaria', larg=w, **k); sala = lambda w: dict(tipo='sala', larg=w); gar = lambda w=3: dict(tipo='garagem', larg=w); cob = lambda w=2.6: dict(tipo='cobogo', larg=w)
 AC = { # acabamento por número oficial
  'i1655': dict(tipo='comercial', decada=1984, material='granilite', cor='#b9ad97', estado=.35, terreo=[sala(7), gar(3.4), porta(4.2), sala(7), sala(5)]),
  'i1619': dict(tipo='vidro', decada=2014, andares=6, material='vidro', cor='#6f8791', estado=.05, terreo=[loja(7.2,'roupa'), porta(4.6), loja(8,'restaurante')]),
@@ -27,15 +27,34 @@ AC = { # acabamento por número oficial
  'o1': dict(tipo='anos40', decada=1943, material='reboco', cor='#a8a493', estado=.5, terreo=[loja(4.6,'instrumentos'), porta(1.9), loja(4.4,'lanchonete', aberta=True), loja(4.4,'roupa')]),
  'o2': dict(tipo='hotel', decada=1947, material='reboco', cor='#b98d6a', estado=.55, terreo=[loja(5.6,'restaurante'), porta(4.2, hotel=True), loja(5.8,'mercado')]),
  'p1594': dict(tipo='anos60', decada=1958, material='pastilha', cor='#b7a07c', estado=.5, terreo=[loja(3.9,'salao'), porta(2.2), loja(3.3,'bar', aberta=True)]),
- 'p1562': dict(tipo='anos60', decada=1955, esquina='direita', material='pastilha', cor='#6f86a3', estado=.45, terreo=[sala(5.2), sala(5.2), porta(3.2), sala(5.2), gar(3.4), sala(5.2)]),
+ 'p1562': dict(tipo='anos60', decada=1955, esquina='direita', material='pastilha', cor='#6f86a3', estado=.45, terreo=[sala(4.4), cob(3), sala(4.4), porta(3.2), sala(4.4), gar(3.4), cob(3)]),
 }
 osm = lambda i, z0, z1, x0, x1, h, n: dict(id=i, lado_obra='leste', numero=None, frente=[[x0,z0],[x1,z1]], fundo=30, altura_m=h, andares=n, uso='comércio', ja_no_jogo=False, fonte='OpenStreetMap (contorno); ausente no GeoSampa; altura nossa: CONFIRMAR')
 fonte = [l for l in L['lotes'] if l['rua']=='augusta-centro' and l['frente'][0][1] < 172 and l['id'] != 'p1522'] + [osm('o1',84.3,103.6,576.4,575.9,15.4,4), osm('o2',104.0,124.3,575.85,575.25,24.5,7)]
 for l in fonte:
+    if l['id'] == 'p1592': l['id'] = 'p1594'      # a Cidade corrigiu o número; o id fica, porque letreiro e ficha de loja já apontam para ele
     a = AC.get(l['id'], {}); f = l['frente']; h = max(l['altura_m'], 3.7) if l['andares'] == 1 and a.get('tipo') != 'estacionamento' else l['altura_m']
     o = dict(id=l['id'], numero=l['numero'], rua='augusta', lado=l['lado_obra'], frente=f, fundo=min(l['fundo'], 40), altura_m=h, andares=l['andares'], uso=l['uso'], comercio_no_terreo=l.get('comercio_no_terreo'), fonte=l['fonte'] if isinstance(l['fonte'], str) else 'GeoSampa; acabamento nosso')
     if l['ja_no_jogo']: o.update(tipo='base', ja_no_jogo=True, decada=1980, material='concreto', cor='#b0aca0', estado=.4, terreo=[])
-    o.update(a); D['lotes'].append(o)
+    o.update(a)
+    if o.get('tipo') == 'sobrado' and o['andares'] == 2 and o['altura_m'] < 7.15: o['altura_medida'] = o['altura_m']; o['altura_m'] = 7.15      # térreo comercial da época tem uns 3,8 m de pé-direito; com menos, a placa não cabe acima da porta
+    D['lotes'].append(o)
+# letreiro, vão, porta e toldo vêm da ficha do Diretor de Marca (campo/marca/letreiros/letreiros.json): x a partir do meio da loja, z a partir do piso, em metros
+FX = json.load(open(A+'/../../marca/letreiros/letreiros.json'))['lojas']; por = {l['id']: l for l in D['lotes']}
+for f in FX:
+    l = por.get(f['lote']); t = f['terreo']
+    if not l: continue
+    alvo = l['terreo'][t] if isinstance(t, int) else next((q for q in l['terreo'] if q.get('hotel') or q['tipo'] == t), None)
+    pc = [dict(id=p['id'], tecnica=p['tecnica'], onde=p['onde'], x=p['centro_mm']['x']/1000, y=p['centro_mm']['z']/1000, larg=p['largura_mm']/1000, alt=p['altura_mm']/1000, fundo=p['fundo_mm']/1000, na_fachada=p['anuncio_na_fachada'], luz=(p['luz'] or {}).get('forca', 0)) for p in f['pecas']]
+    if alvo is None: l['pecas'] = pc; l['loja'] = f['id']; continue
+    alvo.update(loja=f['id'], nome=f['nome'], atlas=f['nome_no_atlas_de_hoje'], pecas=pc)
+    if alvo['tipo'] != 'loja': continue
+    F = [p for p in pc if p['na_fachada'] and not p['tecnica'].startswith(('bandeirola', 'toldo'))]
+    alvo['vao'] = round(max(2.38, min(2.85, min([p['y']-p['alt']/2 for p in F] or [2.95]) - .1)), 3)
+    if F: p = F[0]; alvo['placa'] = [p['x'], p['y'], p['larg'], p['alt'], p['luz']]
+    for p in pc:
+        if p['tecnica'] == 'toldo': alvo['toldo'] = [p['x'], min(p['y']+p['alt']/2, alvo['vao']+.07) if F else p['y']+p['alt']/2, p['larg'], p['alt'], p['fundo']]
+    alvo['bandeira'] = any(p['tecnica'] == 'bandeirola' for p in pc)
 D['lotes'].sort(key=lambda l: (l['lado'], l['frente'][0][1]))
 D['fundos'] = [dict(altura_m=f['altura_m'], contorno=f['contorno']) for f in L['fundos'] if 495 < sum(p[0] for p in f['contorno'])/len(f['contorno']) < 645 and 66 < sum(p[1] for p in f['contorno'])/len(f['contorno']) < 172]
 # ---------- mobília: posição do levantamento, assentada na distância certa da guia
@@ -57,7 +76,7 @@ for q in L['mobilia']:
     usados.append((s, z)); i = len(M)
     if q['tipo'] == 'poste': m('poste', s, z, .42, giro=90 if s < 0 else -90, luz=True)
     elif q['tipo'] == 'arvore': m('arvore', s, z, .72, porte=[.55,.8,.45,.95,.65,.35][i % 6] if s > 0 else [.7,.5,.9][i % 3])
-    elif q['tipo'] == 'ponto_onibus': m('ponto', s, z, 1.0, giro=90 if s < 0 else -90)
+    elif q['tipo'] == 'ponto_onibus': m('ponto', s, z - 4.2 if s == H and 100 < z < 112 else z, 1.0, giro=90 if s < 0 else -90)
     else: m('lixeira', s, z, .4, giro=90 if s < 0 else -90)
 # o levantamento não traz poste do lado par entre z 24 e 174; a luz dali vem de poste só de iluminação, nosso, a cada 32 m
 for z in (40, 72, 96, 131, 166.5, 187): m('poste', H, z, .42, giro=-90, luz=True, so_luz=True)

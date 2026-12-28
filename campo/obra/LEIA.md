@@ -40,3 +40,10 @@ Níveis de detalhe do prédio: até 42 m, 120 m, 330 m e além. Lote novo: siga 
 - O tijolo usa foto de placa de concreto recortada em fiada. Fotos pedidas ao dev em `ferramentas/fotos.json`.
 - Altura dos dois prédios entre z = 84 e 124 (lado par) é nossa: o contorno vem do OpenStreetMap e não aparece no GeoSampa.
 - Largura e ladeira da Luís Coelho: estimadas.
+
+## Loja: pontos, porta e janela
+`obra.lojas()` e `obra.loja(id)` devolvem a ficha das lojas já carregadas; `dados/quadra1-lojas.json` é a mesma coisa em arquivo (refazer: `node ferramentas/lojas.mjs quadra1`, que também avisa se alguma placa não cabe). Id: `lote:térreo`, como `o2:0`; lado de esquina leva um `e` (`i1559e:1`).
+Quadro da loja: `grupo.position = origem`, `grupo.rotation.y = giro`; origem no meio da frente, no piso; x à direita de quem olha da rua, y para cima, z para fora.
+- `letreiros[]`: `ponto` (`letreiro_1..n`), `peca` (id no `letreiros.json` do Marca), centro `x y z`, `larg`, `alt`, `fundo_max`, `apoio` (parede, vidro, teto, chao, outro). `provisorio: true` pede conferência.
+- `parede`, `vao`, `vitrines[]`, `porta`, `planta` (espaço livre para o cômodo), `sala_falsa` (o que o vidro mostra), `calcada` (altura da rua em relação ao piso), `semente`.
+- `obra.fabricado(id, true)`: some com a placa de textura e o toldo. `obra.interior(id, true)`: tira a sala falsa, põe vidro transparente e abre a colisão. `obra.porta(id, 0..1)`: só com o interior ligado.

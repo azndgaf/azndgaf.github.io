@@ -18,6 +18,8 @@ export class Malha {
   cresce(){ this.cap *= 2; for (const [k, n, Ty] of [['P', 3, Float32Array], ['N', 4, Int8Array], ['UV', 2, Float32Array], ['K', 4, Uint8Array], ['M', 4, Uint8Array], ['A', 4, Float32Array]]){ const a = new Ty(this.cap * n); a.set(this[k]); this[k] = a; } }
   // quadro local: u para a direita de quem olha a fachada, y para cima, w para fora (rumo à rua)
   quadro(x, y, z, tx, tz){ this.ox = x; this.oy = y; this.oz = z; this.tx = tx; this.tz = tz; this.nx = -tz; this.nz = tx; return this; }
+  // peça que pode ser escondida sem refazer a malha (letreiro de textura, toldo, porta, sala falsa)
+  peca(pc, f){ const a = this.n; f(); if (pc && this.n > a) (this.pcs ||= []).push([a, this.n, pc]); }
   salva(){ return [this.ox, this.oy, this.oz, this.tx, this.tz]; } volta(q){ return this.quadro(...q); }
   mundo(u, y, w){ return [this.ox + u * this.tx + w * this.nx, this.oy + y, this.oz + u * this.tz + w * this.nz]; }
   mat(tipo, cam, cor, suj = .3, p1 = 0, p2 = 0){ this.t = tipo; this.c = cam; this.k = cor; this.s = suj; this.p1 = p1; this.p2 = p2; return this; }     // na parede p1 = lustro (0 fosco a 1 polido), p2 = metal
@@ -57,5 +59,8 @@ export class Malha {
       if (i) ac += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
       for (let j = 0; j <= n; j++){ const t = j / n * 6.283185, c = Math.cos(t), s = Math.sin(t), nn = [e[0] * c + f[0] * s, e[1] * c + f[1] * s, e[2] * c + f[2] * s], p = pts[i]; this.v(p[0] + nn[0] * R(i), p[1] + nn[1] * R(i), p[2] + nn[2] * R(i), nn[0], nn[1], nn[2], j / n * 6.2832 * R(i), ac, p[1] + this.oy - this.chao, this.fio ? 77 : 9, this.fio ? R(i) : 1, this.sem); } }
     for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < n; j++){ const a = i0 + i * (n + 1) + j, b = a + n + 1; this.tri(a, a + 1, b + 1); this.tri(a, b + 1, b); } }
+  // superfície lisa por uma grade de pontos locais [linha][coluna]; normal calculada pelos vizinhos; fecha = a última coluna repete a primeira
+  grade(G, fecha = true, uvm = [1, 1]){ const L = G.length, Cn = G[0].length, i0 = this.n, s = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; for (let i = 0; i < L; i++) for (let j = 0; j < Cn; j++){ const c0 = fecha ? (j === 0 ? Cn - 2 : j - 1) : Math.max(0, j - 1), c1 = fecha ? (j === Cn - 1 ? 1 : j + 1) : Math.min(Cn - 1, j + 1); let a = s(G[i][c1], G[i][c0]), b = s(G[Math.min(L - 1, i + 1)][j], G[Math.max(0, i - 1)][j]); if (Math.hypot(...a) < 1e-6){ const k = i ? i - 1 : 1; a = s(G[k][c1], G[k][c0]); } let n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; const l = Math.hypot(...n) || 1, p = G[i][j]; this.v(p[0], p[1], p[2], n[0] / l, n[1] / l, n[2] / l, j / (Cn - 1) * uvm[0], i / (L - 1) * uvm[1], p[1] + this.oy - this.chao, 9, 1, this.sem); }
+    for (let i = 0; i < L - 1; i++) for (let j = 0; j < Cn - 1; j++){ const a = i0 + i * Cn + j, b = a + Cn; this.tri(a, a + 1, b + 1); this.tri(a, b + 1, b); } }
   corta(){ return { n: this.n, P: this.P.slice(0, this.n * 3), N: this.N.slice(0, this.n * 4), UV: this.UV.slice(0, this.n * 2), K: this.K.slice(0, this.n * 4), M: this.M.slice(0, this.n * 4), A: this.A.slice(0, this.n * 4), I: this.I.slice(0, this.ni) }; }
 }

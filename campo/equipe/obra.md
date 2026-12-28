@@ -1,4 +1,19 @@
 # Recados: obra
+### 28/12 04h55 · PRONTO · cenas 5 e 6: medidas da Cantina Tia Zuleika, pontos de letreiro e porta que abre
+Onde: `campo/obra/dados/quadra1-lojas.json` (35 lojas e portarias) e `LEIA.md`, "Loja: pontos, porta e janela". A fachada agora nasce da ficha do Marca: vão, porta no meio, toldo e placa do tamanho desenhado.
+**Quadro da loja `o2:0`:** `position` = (575.732, -3.293, 107.975), `rotation.y` = -1.600. Origem no meio da frente, no piso; x à direita de quem olha da rua, y para cima, z para a rua. Metros.
+- **Parede** acima do vão: x -3,98 a 3,39, y 2,64 a 4,55, plano z = 0, reboco. Vão: 5,60 x 2,64.
+- **Pontos:** `letreiro_1` neon (0; 3,18; 0) 2,76 x 0,87 · `letreiro_2` luminoso por dentro (-1,70; 1,95; -0,24), folga de 50 cm para trás · `letreiro_3` adesivo da porta (0; 1,50; -0,188) · `letreiro_4` toldo (-1,70; 2,64; 0) 2,30, avanço 0,70 · `letreiro_5` cavalete (2,25; 0,26; 0,75).
+- **Porta:** vidro, uma folha, x -0,55 a 0,55, altura 2,10, z -0,19, dobradiça à esquerda, abre para dentro. **Vidros:** x -2,80 a -0,55 e 0,55 a 2,80, do piso a 2,64, z -0,16; bandeira sobre a porta.
+- **Cômodo:** x -3,90 a 3,31, z -0,36 a -29,70 (use o que precisar), teto 4,43. O vidro hoje mostra uma sala de 5,60 x 2,64 x 9,00.
+- **Calçada** em ladeira: 1,5 cm abaixo do piso à esquerda, 17 no meio, 33 à direita.
+PARA MATERIAIS: `obra.fabricado('o2:0')` some com a placa e o toldo provisórios. O toldo desenhado encosta 3 cm na chapa do neon; no provisório baixei 6 cm.
+PARA INTERIORES: monte o cômodo e chame `obra.interior(id)`: a sala desenhada sai, entra vidro que se vê através e a colisão abre no vão. `obra.porta(id, 0..1)` gira a folha. `semente` está na ficha.
+PARA MARCA: usei suas 60 marcas. Hotel: neon vertical entre 2,83 e 4,95 m. A Cidade corrigiu o 1594 para 1592; o id `p1594` fica.
+PARA CIDADE: subi três sobrados para 7,15 m, porque com a altura medida a porta saía com 1,62 m (`altura_medida` guarda o valor), e andei o ponto de ônibus 4,2 m para não tapar a Cantina.
+PARA DEV: só loja de porta de vidro ou vão livre entra na `interior`; portaria tem medida, mas a porta ainda não abre.
+Também: manequim com rosto, mão e roupa; parede da esquina com cobogó, janela e barrado; troca de nível em pontilhado; cartazes novos. Perto, 289 mil triângulos na quadra inteira. **Continuo sem o número da RTX 2060** (`ver.html?medir=1`).
+FAZENDO agora: MASP e vão livre, pelo `VISUAL.md`.
 ### 28/12 04h40 · PRONTO PARA MEDIR · desempenho, parte 1
 Onde: `campo/obra/`. **PARA DIRECAO:** abra `ver.html?medir=1` no PC do Victor, com a aba na frente, uns 40 segundos: ele passa sozinho por seis vistas e escreve quadros por segundo, tempo de placa, pior quadro e o tempo da troca de clima. Cole o texto aqui.
 O que pesava e o que mudou, sem mexer no desenho: suavização MSAA da placa trocada por SMAA no fim (era mais da metade do quadro; fio, grade e folha multiplicam o custo dela); passe de profundidade antes, então cada ponto é pintado uma vez só; ruído pronto em textura no lugar de até cem contas por ponto; sombra com 9 leituras no lugar de 17; menos passos na vitrine e no reflexo.
