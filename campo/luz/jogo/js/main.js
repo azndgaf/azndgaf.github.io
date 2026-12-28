@@ -1,10 +1,10 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { Luz, postesTravessa, poste, lampada, farol, giroflex } from './luz/luz.js?v=2612281649';
+import { Luz, postesTravessa, poste, lampada, farol, giroflex } from './luz/luz.js?v=2612281650';
 import { PANO } from './city.js?v=64';
 import { halos, lamps, STREETS, glow, inStreet } from './shared.js?v=64';
 import { QUADRAS } from './quadras.js?v=64';
 import { ligaLuz } from './env.js?v=64';
-import { criaFila } from './luz/fila.js?v=2612281649';
+import { criaFila } from './luz/fila.js?v=2612281650';
 import { makeSunShadow } from './shadow.js?v=64';
 import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=64';
 import { makeEnv, MODES } from './env.js?v=64';

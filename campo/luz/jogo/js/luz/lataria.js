@@ -1,7 +1,7 @@
 // Reflexo de verdade na lataria: uma sonda acompanha a câmera e fotografa a rua e o céu em volta (sem carro, gente nem chuva), uma face por quadro.
 // A direção do reflexo é corrigida pela distância: o carro a 15 m da sonda espelha o prédio que está na frente DELE. Vale para tinta, cromo e vidro de carro.
-import { THREE } from './base.js?v=2612281649';
-import { TX } from './noite.js?v=2612281649';
+import { THREE } from './base.js?v=2612281650';
+import { TX } from './noite.js?v=2612281650';
 const FORA = new Set(['carros', 'pedestres', 'chuva', 'halos']);
 export class Lataria {
   constructor({ renderer, scene, U, lado = 256 }){
@@ -33,7 +33,7 @@ export class Lataria {
       if (!m.transparent && f.includes('varying vec3 vLW')) f = f.replace('void main() {', `uniform int uQmN; uniform vec4 uQmP[2], uQmD[2]; float qmK = 0., qmH = 0.; float hq(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)))*43758.5453); } float nq(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(hq(i), hq(i + vec2(1., 0.)), f.x), mix(hq(i + vec2(0., 1.)), hq(i + vec2(1.)), f.x), f.y); }
       float bolha(vec2 p){ vec2 i = floor(p), f = fract(p); float d = 1.; for(int y = -1; y <= 1; y++) for(int x = -1; x <= 1; x++){ vec2 g = vec2(float(x), float(y)); vec2 o = vec2(hq(i + g), hq(i + g + 17.)); d = min(d, length(g + o - f)/(.35 + .5*hq(i + g + 5.))); } return smoothstep(1., .25, d); }
       void main() {
-        for(int i = 0; i < 2; i++){ if(i >= uQmN) break; vec3 e = vLW - uQmP[i].xyz; vec2 a = vec2(dot(e.xz, uQmD[i].xy), dot(e.xz, vec2(-uQmD[i].y, uQmD[i].x))); vec2 r = a/uQmD[i].zw; if(max(abs(r.x), abs(r.y)) > 1.5 || abs(e.y) > .75) continue; float n = nq(a*5.) *.6 + nq(a*17.)*.28 + nq(a*49.)*.12; float k = uQmP[i].w*1.75 - length(r)*.95 + (n - .5)*.75 - 1.6*smoothstep(.20, .33, -e.y); if(k > qmK){ qmK = clamp(k, 0., 1.); qmH = bolha(a*34.)*smoothstep(.18, .42, k)*(1. - smoothstep(.62, .85, k)) - smoothstep(.70, .74, k)*.5; } }`)
+        for(int i = 0; i < 2; i++){ if(i >= uQmN) break; vec3 e = vLW - uQmP[i].xyz; vec2 a = vec2(dot(e.xz, uQmD[i].xy), dot(e.xz, vec2(-uQmD[i].y, uQmD[i].x))); vec2 r = a/uQmD[i].zw; if(max(abs(r.x), abs(r.y)) > 1.5 || abs(e.y) > .75) continue; float n = nq(a*5.) *.6 + nq(a*17.)*.28 + nq(a*49.)*.12; float k = uQmP[i].w*1.75 - length(r)*.95 + (n - .5)*.75 - 1.6*smoothstep(.20, .33, -e.y) - 1.4*smoothstep(.93, 1.02, abs(r.y))*step(.06, -e.y); if(k > qmK){ qmK = clamp(k, 0., 1.); qmH = bolha(a*34.)*smoothstep(.18, .42, k)*(1. - smoothstep(.62, .85, k)) - smoothstep(.70, .74, k)*.5; } }`)
         .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
         if(qmK > .001){ float cz = smoothstep(.66, .80, qmK); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(.62, .44, .24), smoothstep(0., .22, qmK)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.012, .010, .009), smoothstep(.12, .45, qmK)*.96); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.10, .075, .062)*(.6 + .8*nq(vLW.xz*60.)), cz*.8); roughnessFactor = mix(roughnessFactor, .92, smoothstep(.05, .4, qmK)); metalnessFactor *= 1. - smoothstep(.05, .3, qmK); }`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
