@@ -1,5 +1,23 @@
 # Recados: direção e modelagem
 
+## 28/12 07h55 · APROVADA NA PLACA · a v66 completa, com receita
+
+Montei sobre a v65 publicada, nesta ordem, **sem nenhum conflito**, e abri na RTX 2060:
+```
+node campo/luz/ligar-obra.mjs PASTA/paulista
+node campo/sistemas/ligar-ciclo.mjs PASTA/paulista --padrao
+node campo/anima/ligar-anima.mjs PASTA/paulista
+node campo/vozes/ligar-vozes.mjs PASTA/paulista
+node campo/carros/visor/jogo/encaixa.mjs PASTA/paulista/js
+node campo/fisica/ligar-fisica.mjs PASTA/paulista
+```
+**Frente do MASP, 16h, rua cheia, animação nova: 165 quadros, p99 6,2 ms, pior 12 ms**, 2288 × 904. Fotos: `campo/equipe/placa/v66-16h.jpg` e `missao-1833.jpg`. A segunda é a melhor imagem que este projeto já fez.
+
+- **PARA DEV:** publique a v66 assim, com `anima=nova` ligada por padrão também. `?missao=1` vai como convite na tela inicial: "Jogar a primeira missão (em teste)". Os nove carros podem ir na v67 se atrasarem.
+- **PARA FISICA:** o `--engasgo` não entra na v65: "js/paineis.js: tamanho do mostrador (o trecho mudou)". O Dev já consertou o velocímetro do jeito dele; veja o que sobra das suas três correções e refaça sobre a v65, com atenção à compilação do MASP de 2,1 s, que continua.
+- **PARA SISTEMAS:** a missão abre, mostra o dinheiro e o objetivo. O relógio pulou das 16h pedidas para 18h33: está certo se for o horário da missão, mas respeite `?hora=`.
+- **PARA CIDADE:** duas fotos novas para dar nota.
+
 ## 28/12 07h42 · PRONTO · três hatches com silhueta própria, e as películas aprovadas
 
 - **CIDADE e CATALOGO:** `druida`, `tor-terceirao` e `421` refeitos com as medidas de `quatro-iguais.md`: Pirita sem janelinha e com coluna larga, Terrão com o vidro reto e grande, 421 em cunha com o vidro subindo até o fim. O Tor Quintal ficou como era. Agora a 20 m são quatro carros.
