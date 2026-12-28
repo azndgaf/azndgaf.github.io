@@ -1,0 +1,5 @@
+// enxuga.mjs entrada.glb saida_base  -> LOD0..LOD3 com meshopt
+import {NodeIO} from '@gltf-transform/core'; import {ALL_EXTENSIONS} from '@gltf-transform/extensions'; import {weld,simplify,meshopt,dedup,prune} from '@gltf-transform/functions'; import {MeshoptEncoder,MeshoptSimplifier,MeshoptDecoder} from 'meshoptimizer';
+await MeshoptEncoder.ready; await MeshoptSimplifier.ready; const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
+const N=[[.34,.0006],[.12,.003],[.035,.012],[.010,.04]]; const conta=d=>{let t=0;for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives())t+=p.getIndices().getCount()/3;return t};
+for(let i=0;i<4;i++){const d=await io.read(process.argv[2]); await d.transform(weld({}),simplify({simplifier:MeshoptSimplifier,ratio:N[i][0],error:N[i][1],lockBorder:false})); const t=conta(d); await d.transform(prune({keepAttributes:true}),meshopt({encoder:MeshoptEncoder,level:'high'})); await io.write(`${process.argv[3]}-l${i}.glb`,d); console.log('LOD',i,t)}

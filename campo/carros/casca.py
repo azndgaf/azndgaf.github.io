@@ -51,7 +51,7 @@ class Casca:
         (xb,zb),(xt,zt),cv=c['vigia']; L=np.hypot(xt-xb,zt-zb); t=((x-xb)*(xt-xb)+(z-zb)*(zt-zb))/L**2; bo=c.get('bojo',.018)*4*np.clip(t,0,1)*(1-np.clip(t,0,1))
         fv=(-(zt-zb)*(x-xt-cv*y*y)+(xt-xb)*(z-zt))/L-bo
         ft=z-(k['teto'](x)-c['abaula']*y*y)
-        a=rmax(fs,ft,r['teto']); a=rmax(a,fp,r['coluna_a']); a=rmax(a,fv,r['coluna_c']); return np.maximum(a,c.get('piso',.93)-z)
+        a=rmax(fs,ft,r['teto']); a=rmax(a,fp,r['coluna_a']); a=rmax(a,fv,r['coluna_c']); return np.maximum(a,c.get('piso',.945)-z)
     def f(s,p): return rmin(s.baixo(p),s.cima(p),s.c['raios']['cinta'])
     def n(s,p,h=4e-4,f=None):
         f=f or s.f; g=np.stack([f(p+np.eye(3)[i]*h)-f(p-np.eye(3)[i]*h) for i in range(3)],-1); return g/np.maximum(np.linalg.norm(g,axis=-1,keepdims=True),1e-9)

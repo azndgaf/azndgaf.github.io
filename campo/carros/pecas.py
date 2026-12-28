@@ -37,7 +37,7 @@ def relevo(M,pol,h,o,B,mat,passo=.012,lado=.01,bisel=.0015,mat_lado=None,uv=1.,b
     o=np.array(o,float)
     for g in (pol.geoms if hasattr(pol,'geoms') else [pol]):
         if g.area<1e-7: continue
-        g=shapely.geometry.polygon.orient(g,1.); an=[limpa(densa(np.array(r.coords)[:-1],borda),borda*.25) for r in [g.exterior,*g.interiors]]; an=[a for a in an if len(a)>2]; seg=[];k=0;al=[];info=[]
+        g=shapely.geometry.polygon.orient(g,1.); an=[limpa(densa(np.array(r.coords)[:-1],borda),min(borda*.25,r.length/60)) for r in [g.exterior,*g.interiors]]; an=[a for a in an if len(a)>2]; seg=[];k=0;al=[];info=[]
         for q in an:
             t=norm(np.roll(q,-1,0)-np.roll(q,1,0)); de=np.stack([-t[:,1],t[:,0]],-1); al.append(q+de*bisel); n=len(q); seg.append(np.stack([np.arange(n),(np.arange(n)+1)%n],-1)+k); info.append((q,de)); k+=n
         R=Polygon(al[0],al[1:]).buffer(0); x0,y0,x1,y1=R.bounds; gr=[]

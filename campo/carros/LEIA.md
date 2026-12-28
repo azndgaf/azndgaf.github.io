@@ -1,0 +1,6 @@
+# Ateliê de carros (tudo modelado do zero)
+- `casca.py`: carroceria como função f(x,y,z); cada painel é recortado com vão, dobra e aba. `pecas.py`: revolução, varredura, relevo, escultura. `interior.py`, `hatch.py` (projeto + montagem), `glb.py` (exporta), `enxuga.mjs` (4 LODs + meshopt), `foto.py` (estúdio).
+- Eixos do GLB: metros, +Y cima, +Z frente, +X esquerda do carro. Origem no chão, no meio dos eixos.
+- **Um nó por peça** (nome = peça; `_e` esquerda, `_d` direita): capo, teto, paralama, carroceria, porta_f, porta_t, tampa, parachoque_f, parachoque_t, farol, lanterna, grade, retrovisor, vidro_l0..3, parabrisa, vidro_t, churrasqueira, roda_f, roda_t, banco_f, banco_t, chassi, teto_int; sem lado: painel, quadro, centro, volante, console, placa_f, placa_t, emblema_t.
+- **Materiais** (nome): pintura, vidro, lente, lanterna, lente_re, lente_grossa, cromado, refletor, farol_fundo, bulbo, ambar, aro, aro_escuro, calota, miolo, disco, tambor, pinca, pneu, banda, pneu_lado, borracha, plastico, preto, preto_liso, serigrafia, espelho, placa, painel, painel_claro, tecido, tecido2, forro, carpete, couro, mostrador, ponteiro, marca, tela.
+- `prova/hatch-l0..l3.glb`: carro de prova (306k, 112k, 36k e 13k triângulos). O desenho ainda vai mudar; os nomes não.
