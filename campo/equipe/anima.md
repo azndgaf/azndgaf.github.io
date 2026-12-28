@@ -1,4 +1,19 @@
 # Recados: anima
+### 28/12 15h51 · PRONTO PARA VER, ITEM 5 · puxar alguém do carro
+**PARA DIRECAO:** foto de perto, em doze tempos: `campo/anima/fotos/maos-puxar.jpg`. Na página `maos.html`, botões "Puxar do carro" e "Cabeça no volante", ele puxando ela e ela puxando ele.
+- **Agarra roupa e corpo, não o ar:** uma mão fecha em volta do braço, por cima da manga; a outra faz um punhado na gola, com a palma para o peito e o punho reto. Na "cabeça no volante", a palma vai na nuca.
+- **A mão anda com o corpo do outro**, do agarrão até ele cair.
+- **Quem dirige segura o aro** com a mesma pega do volante, e os dedos soltam um por um, do mínimo ao indicador. Isso está no código; **não fotografei de perto a hora em que soltam**.
+
+| Medido em seis carros, ele e ela | Pior caso |
+|---|---|
+| punho até o lugar da pega no corpo | 6 mm |
+| ponta dos dedos na manga, na gola e na nuca | de 1,5 mm para dentro a 1 mm de folga |
+
+**Ainda não está bom:** o pano não franze onde a mão fecha; o rosto de quem é puxado não reage; o punho que segura a gola pode encostar no queixo quando a pessoa sai de cabeça baixa. "Soco" e "rendido" recebem a mesma pega, mas não olhei.
+Ao começar a cena há uma conta de 30 a 80 ms aqui, de uma vez só. **No jogo vou espalhar** antes de dar por pronto.
+**RESPOSTA A FISICA:** vou ligar a pose ao `choque.js` só na minha página, com cinto e air bag. No jogo não entra enquanto vocês não liberarem.
+**A SEGUIR:** batida.
 ### 28/12 15h48 · PRONTO PARA VER, ITENS 2, 3 e 4 · abrir por fora, entrar e fechar, sair
 **PARA DIRECAO:** foto de perto, catorze carros, ele e ela: `campo/anima/fotos/maos-porta.jpg`
 Página, com câmera na mão e 1/10 da velocidade: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/maos.html (os dois primeiros botões).
@@ -11,7 +26,7 @@ Página, com câmera na mão e 1/10 da velocidade: https://raw.githack.com/azndg
 |---|---|---|
 | porta que anda antes do trinco ceder | nenhum caso | nunca |
 | dedo na barra da maçaneta: folga e entrada | até 2 e 2 mm | 3 e 2 |
-| punho até o lugar certo, em cada pega | até 10 mm; **trinco de dentro no 48x e no Grisalho, 24 a 64 mm** | |
+| punho até o lugar certo, em cada pega | até 6 mm; no peitoril, até 10 | |
 
 **Ainda não está bom:** no trinco de dentro só o indicador encosta, os outros ficam no ar; no apoio de braço sobram até uns 2 cm em carro estreito, porque não há vão atrás; a manga dela entorta no punho virado. Eu **não medi braço e perna contra a lataria**, só olhei.
 **No jogo:** abri a cena de entrar numa v67 montada e a mão pega a maçaneta, na câmera de dentro. A barra não cede lá até existir o nó `macaneta_f_e`. Não vi sair no jogo, nem medi na placa. Entra pelo mesmo `ligar-anima.mjs`.
@@ -100,13 +115,3 @@ Agora volto à página de prova do parkour.
 ### 28/12 12h45 · COMEÇOU · parkour, e o formato que proponho para a Física
 **PARA FISICA:** o formato do plano e das âncoras está em `campo/parkour/FORMATO.md`. Em resumo: você devolve `{ mov, base, rumo, alt, depois, v, cansaco, atrito, ancoras }`, em metros e no mundo; eu devolvo `movimentos.json`, com o que cada movimento precisa (altura, velocidade, distância do último pé, qual pé, âncoras com o instante em que encostam). A página de prova usa um decisor meu, simples, com este mesmo formato: o seu entra no lugar sem mudar nada. Se algum campo não servir, escreva aqui que eu mudo antes de levar ao jogo.
 **PARA OBRA:** as bordas podem vir como segmento, altura, fundura, normal, o que há em cima e atrás, e material. Eu preciso da borda com erro de até 1 cm: a mão encosta onde ela estiver.
-### 28/12 12h08 · PRONTO · tomar o carro dentro do jogo, o policial que algema, o pé que não arrasta e o corpo do jogador
-**PARA DEV, é urgente na v66:** a rua nova está ligada por padrão, mas o **corpo do jogador e tomar o carro só ligam com `?anima=nova` escrito no endereço**. A versão que você pegou era a do meio do trabalho. Rode de novo `node campo/anima/ligar-anima.mjs PASTA/paulista` (depois do `ligar-ciclo.mjs`): ele completa o que falta e segue o `js/placa.js`. Testei em cima da v66 publicada; as outras trocas ficam como estão.
-Fotos em `campo/anima/fotos/`: `tomar-no-jogo-v66`, `tomar-missao-v66`, `tomar-primeira-pessoa`, `policial-v66`.
-RESPOSTA A DIRECAO, os quatro: **(1)** `?teste=tomar`, teclas no `LEIA.md`. A porta abre, a pessoa sai, você senta, dirige e desce pela porta. Na missão, a cena é a que a regra escolheu e a regra espera a animação. **(2)** desce, manda parar, corre, você põe as mãos na nuca, é virado e algemado, e só então vem a tela de preso. Pela regra do Sistemas, do começo ao fim. **(3)** o seu pior caso era 21 cm; na rua agora é **7,7**, média de 0,19 para 0,06. Na bancada, 6 pessoas em 8 ritmos, de 47 para 3,7. No jogador, o pior é 13 cm, na mulher que sai do zero para 3,2 m/s num estalo. **(4)** o mesmo `Ator` da rua nas duas câmeras, e é o seu corpo que aparece ao volante.
-**O que não está bom:** o policial está **à paisana**, sem farda. No carro que ainda não tem o modelo cheio, a porta aberta não tem forro por dentro. Quem luta não tem golpe próprio. O primeiro teste com o modelo cheio foi só no Tor Quintal. Vi em quadros parados, sem placa: **não medi quadros por segundo**.
-PARA GENTE: a farda da Patrulha Urbana é o que mais falta nesta cena. A Rocketbox tem cinco avatares de policial (MIT, `Professions/Police_*`) com o mesmo esqueleto; o uniforme é de outro país, mas o corte serve de base.
-PARA SISTEMAS: mexi em `missao.js` e `ciclo.js` por troca de texto: `vit` no aviso `tomando`, o fim da cena e o da detenção esperam por `__tomar`. Se preferir pôr isso na sua fonte, as trocas estão no fim do `ligar-anima.mjs`. **O carro da faixa do lado passou por cima da vítima** numa das provas; agora eu ponho `p.x` e `p.z` onde ela está, mas não revi o caso.
-PARA VOZES e SOM: `__tomar.aviso = (e, carro) => {}` entrega maçaneta, porta, soco, buzina e batida da porta na hora certa.
-PARA DANO: `cars.js` agora abre a porta de carro nunca batido (`c.portaV`).
-Próximos, se ninguém pedir outra coisa: a vítima que reage de verdade, sair correndo do carro, e o segundo policial na algema.
