@@ -1,0 +1,27 @@
+// Película de frota (viatura, táxi, entrega) projetada na pintura, em espaço do carro e antes da pancada. A arte é do Marca: campo/carros/peliculas.
+// Junta as cinco vistas e o número do carro numa textura só, em camadas: uma camada por carro de frota.
+import * as THREE from 'three';
+// ---------- película: junta as cinco vistas do Marca, com o número do carro, numa textura em camadas
+const VISTAS = ['lado-direito', 'lado-esquerdo', 'cima', 'frente', 'tras'];
+const LUGAR = { 'lado-direito': [0, 0, 1, .302], 'lado-esquerdo': [0, .302, 1, .302], cima: [0, .604, .667, .296], frente: [.667, .604, .333, .198], tras: [.667, .802, .333, .198] };
+const gl = (q) => `vec4(${LUGAR[q][0].toFixed(4)}, ${(1 - LUGAR[q][1] - LUGAR[q][3]).toFixed(4)}, ${LUGAR[q][2].toFixed(4)}, ${LUGAR[q][3].toFixed(4)})`;
+export const PELE_DEF = `#define PELE_CIMA ${gl('cima')}\n#define PELE_DIR ${gl('lado-direito')}\n#define PELE_ESQ ${gl('lado-esquerdo')}\n#define PELE_FR ${gl('frente')}\n#define PELE_TR ${gl('tras')}\n`;
+// a vista sai da normal em repouso; as derivadas são da posição, então a troca de vista não risca. p, n: espaço do carro (x frente, y cima, z direita)
+export const PELE_GLSL = /* glsl */`
+vec4 peleDe(highp sampler2DArray t, int c, vec4 E, vec3 p, vec3 n){ vec3 a = abs(n), k = vec3(1./(E.y - E.x), 1./E.z, -.5/E.w), q = vec3((p.x - E.x)*k.x, p.y*k.y, .5 + p.z*k.z), dx = dFdx(p)*k, dy = dFdy(p)*k; vec2 u, gx, gy; vec4 R;
+  if (n.y > .62){ u = q.xz; gx = dx.xz; gy = dy.xz; R = PELE_CIMA; } else if (a.z > a.x*.95){ u = q.xy; gx = dx.xy; gy = dy.xy; R = PELE_DIR; if (n.z < 0.){ u.x = 1. - u.x; gx.x = -gx.x; gy.x = -gy.x; R = PELE_ESQ; } } else { u = q.zy; gx = dx.zy; gy = dy.zy; R = PELE_FR; if (n.x < 0.){ u.x = 1. - u.x; gx.x = -gx.x; gy.x = -gy.x; R = PELE_TR; } }
+  if (any(lessThan(u, vec2(.002))) || any(greaterThan(u, vec2(.998)))) return vec4(0.); return textureGrad(t, vec3(R.xy + u*R.zw, float(c)), gx*R.zw, gy*R.zw); }`;
+const imagem = (u) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('película: ' + u)); i.src = u; });
+export function numeroDe(padrao, semente){ let s = (semente * 48271 + 11) % 2147483647; return padrao.replace(/#/g, () => { s = s * 48271 % 2147483647; return s % 10; }); }
+/** frota: [{ id: 'taxi', numero: 7 }, ...] (até 8). numero: semente ou texto pronto. raiz: pasta das películas. lado: tamanho da folha (1536 na rua, 2048 no carro inteiro).
+ *  gabarito: medidas do carro para o qual a arte foi feita. Devolve { tex, dados, camadas: [{ id, camada, cor, numero }] }. dados (relevo, refletivo) só com { dados: true } */
+export async function montaPeliculas(frota, { raiz = 'assets/carros/peliculas', lado = 1536, dados = false, ext = [-2.396, 2.346, 1.431, 1.05] } = {}){
+  const n = frota.length, A = new Uint8Array(lado * lado * 4 * n), D = dados ? new Uint8Array(lado * lado * 4 * n) : null, saida = [], cv = () => { const c = document.createElement('canvas'); c.width = c.height = lado; return c.getContext('2d', { willReadFrequently: true }); };
+  for (let k = 0; k < n; k++){ const f = frota[k], b = `${raiz}/${f.id}/`, J = await (await fetch(b + 'pelicula.json')).json(), N = J.numero, num = typeof f.numero === 'string' ? f.numero : f.numero === undefined ? N.exemplo : numeroDe(N.padrao, f.numero), at = N ? await imagem(b + (N.atlas || 'numeros.webp')) : null, arte = cv(), dd = dados ? cv() : null;
+    for (const v of VISTAS){ const [x, y, w, h] = LUGAR[v].map((q) => q * lado), im = await imagem(`${b}${v}.webp`); arte.drawImage(im, x, y, w, h); if (dd) dd.drawImage(await imagem(`${b}${v}-dados.webp`), x, y, w, h);
+      if (at) for (const o of N.onde[v] || []){ const [cw, ch] = N.casa_px, a = o.altura_px, q = a / N.altura_da_letra_px; let p = -([...num].reduce((t, l) => t + N.avanco[l] + N.espaco, 0) - N.espaco) * a / 2; arte.save(); arte.beginPath(); arte.rect(x, y, w, h); arte.clip(); arte.translate(x, y); arte.scale(w / im.width, h / im.height); arte.translate(o.x * im.width, o.base * im.height); arte.rotate(o.gira); for (const l of num){ const lw = N.avanco[l] * a; arte.drawImage(at, N.casas.indexOf(l) * cw, 0, cw, ch, p + lw / 2 - cw / 2 * q, -N.linha_de_base_px * q, cw * q, ch * q); p += lw + N.espaco * a; } arte.restore(); } }
+    const cheia = cv(); cheia.fillStyle = J.cor_base; cheia.fillRect(0, 0, lado, lado); cheia.drawImage(arte.canvas, 0, 0); const a = arte.getImageData(0, 0, lado, lado).data, c = cheia.getImageData(0, 0, lado, lado).data, d = dd && dd.getImageData(0, 0, lado, lado).data;          // a cor sai já assentada na pintura: a borda do recorte não ganha franja escura
+    for (let j = 0; j < lado; j++) for (let i = 0; i < lado; i++){ const o = (j * lado + i) * 4, q = k * lado * lado * 4 + ((lado - 1 - j) * lado + i) * 4; A[q] = c[o]; A[q + 1] = c[o + 1]; A[q + 2] = c[o + 2]; A[q + 3] = a[o + 3]; if (D){ D[q] = d[o]; D[q + 1] = d[o + 1]; D[q + 2] = d[o + 2]; D[q + 3] = 255; } }
+    saida.push({ id: f.id, camada: k + 1, cor: J.cor_base, numero: num, nome: J.nome }); }
+  const faz = (B, cor) => { const t = new THREE.DataArrayTexture(B, lado, lado, n); t.format = THREE.RGBAFormat; if (cor) t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; return t; };
+  return { tex: faz(A, true), dados: D && faz(D, false), camadas: saida, ext }; }

@@ -1,6 +1,6 @@
 // Malha de ruas: nós (cruzamentos e pontas) e vias (um sentido cada). Dá posição, rota, semáforo e a via mais próxima.
 // Eixos do jogo: x ao longo da avenida, z atravessa. Quem anda para +x tem a direita em +z.
-import { lim } from './base.js?v=66';
+import { lim } from './base.js?v=67';
 
 // mesmo ciclo do jogo (life.js): 50 s, avenida verde 30, amarelo 3, vermelho 17. A transversal anda dentro do vermelho da avenida.
 export const CICLO = 50;
@@ -20,7 +20,7 @@ export function criaMapa({ nos, vias, pontos = [], nome = 'mapa' }){
     const p = v.pts && v.pts.length > 1 ? v.pts : [[a.x, a.z], [b.x, b.z]], ac = [0]; for (let i = 1; i < p.length; i++) ac.push(ac[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
     const total = ac[ac.length - 1], ini = v.recuoIni ?? 0, len = total - ini - (v.recuoFim ?? 0); if (len < 8) throw new Error(`via ${v.id}: sobra só ${len.toFixed(1)} m entre os cruzamentos`);
     const off = v.faixas, nf = off.length, cor = nf > 1 ? (off[0] + off[1]) / 2 : off[0] - 1.9;
-    V.push({ i: V.length, id: v.id, nome: v.nome, de: a, para: b, pts: p, ac, ini, len, off: [...off, cor], nf, cor: nf, vmax: v.vmax ?? 11, bus: v.bus ?? -1, grupo: v.grupo ?? 0, semEsquerda: !!v.semEsquerda, zona: v.zona || 'Paulista', pontos: [], oposta: null, sai: [], aprox: !!v.aprox });
+    V.push({ i: V.length, id: v.id, nome: v.nome, de: a, para: b, pts: p, ac, ini, len, off: [...off, cor], nf, cor: nf, vmax: v.vmax ?? 11, bus: v.bus ?? -1, grupo: v.grupo ?? 0, semEsquerda: !!v.semEsquerda, zona: v.zona || 'Paulista', pontos: [], oposta: null, sai: [], aprox: !!v.aprox, travessa: !!v.travessa });
   }
   for (const v of V){ v.de.sai.push(v); v.para.entra.push(v); v.oposta = V.find((o) => o.de === v.para && o.para === v.de) || null; }
   const dirNo = (v, fim) => { const k = fim ? v.pts.length - 1 : 1, dx = v.pts[k][0] - v.pts[k - 1][0], dz = v.pts[k][1] - v.pts[k - 1][1], n = Math.hypot(dx, dz); return [dx / n, dz / n]; };
@@ -76,15 +76,26 @@ export const FECHADAS = [-52.5];
 export const NOMES_X = ['Travessa do Museu', 'Travessa do Parque', 'Travessa Leste', 'Augusta', 'Travessa Norte', 'Travessa Alta'];
 export const FAIXAS_AV = [3.475, 6.425, 9.375, 12.325], PONTOS_AV = [[38.5, -1], [207, 1], [-230, 1], [476.5, -1], [757, -1]];
 // { x0, x1 } corta um trecho: as bordas viram portais, por onde o trânsito entra e sai. `TRECHO` do ritmo.js é o do MASP
-export function mapaPaulista({ x0 = -345, x1 = 945 } = {}){
+// ladeira: viasDaLadeira() da Augusta. Com ela a quadra de baixo tem as três faixas de verdade (duas descem, uma sobe) e o lado dos Jardins passa a ter mão dupla
+export function mapaPaulista({ x0 = -345, x1 = 945, ladeira = null } = {}){
   const Z = 150, P = 270, nos = [], vias = [], XK = XS.filter((x) => x > x0 + 45 && x < x1 - 45);
   const xs = [x0, ...XK, x1], par = (z) => xs.map((x, i) => `${z < 0 ? 's' : 'n'}${i}`);
-  xs.forEach((x, i) => { const ponta = i === 0 || i === xs.length - 1; nos.push({ id: 'p' + i, x, z: 0, portal: ponta, sinal: !ponta }, { id: 's' + i, x, z: -Z, portal: ponta }, { id: 'n' + i, x, z: Z, portal: ponta }); if (!ponta && !FECHADAS.includes(x)) nos.push({ id: 'S' + i, x, z: -P, portal: true }, { id: 'N' + i, x, z: P, portal: true }); });
+  xs.forEach((x, i) => { const ponta = i === 0 || i === xs.length - 1; nos.push({ id: 'p' + i, x, z: 0, portal: ponta, sinal: !ponta }, { id: 's' + i, x, z: -Z, portal: ponta, sinal: !!ladeira && x === 571 }, { id: 'n' + i, x, z: ladeira && x === 571 ? ladeira.quadras[0].z1 : Z, portal: ponta, sinal: !!ladeira && x === 571 }); if (!ponta && !FECHADAS.includes(x)) nos.push({ id: 'S' + i, x, z: -P, portal: true }, { id: 'N' + i, x, z: P, portal: true }); });
   const liga = (id, nome, de, para, o) => vias.push({ id, nome, de, para, ...o });
   for (let i = 0; i < xs.length - 1; i++){ const a = i === 0 ? 0 : 13.4, b = i === xs.length - 2 ? 0 : 13.4, av = { faixas: FAIXAS_AV, vmax: 13.9, bus: 3, grupo: 0, semEsquerda: true };
     liga('av+' + i, 'Avenida Paulista', 'p' + i, 'p' + (i + 1), { ...av, recuoIni: a, recuoFim: b }); liga('av-' + i, 'Avenida Paulista', 'p' + (i + 1), 'p' + i, { ...av, recuoIni: b, recuoFim: a });
-    for (const z of [-Z, Z]){ const n = par(z), c = z < 0 ? 'sul' : 'norte', o = { faixas: [1.6], vmax: 11, aprox: true, recuoIni: a ? 7 : 0, recuoFim: b ? 7 : 0 }; liga(c + '+' + i, z < 0 ? 'Paralela dos Jardins' : 'Paralela da Bela Vista', n[i], n[i + 1], o); liga(c + '-' + i, z < 0 ? 'Paralela dos Jardins' : 'Paralela da Bela Vista', n[i + 1], n[i], { ...o, recuoIni: o.recuoFim, recuoFim: o.recuoIni }); } }
-  XK.forEach((x, j0) => { if (FECHADAS.includes(x)) return; const k = XS.indexOf(x), i = j0 + 1, desce = k % 2 === 0, l = desce ? ['S', 's', 'p', 'n', 'N'] : ['N', 'n', 'p', 's', 'S'], r = { S: 0, N: 0, s: 7, n: 7, p: 16 };
+    // a primeira travessa da Augusta é a Luís Coelho: a paralela passa pelo eixo dela
+    const curva = (a, b) => { const t = ladeira && ladeira.travessas[0]; if (!t || xs[a] !== 571 && xs[b] !== 571) return undefined; const oe = xs[b] === 571, P = t.pontos.filter((p) => oe ? p[0] < t.x - 2 : p[0] > t.x + 2), l = oe ? [[xs[a], Z], [P[0][0] - 40, P[0][1] - 4], ...P, [t.x, t.z]] : [[t.x, t.z], ...P, [P[P.length - 1][0] + 40, P[P.length - 1][1] - 4], [xs[b], Z]]; return l; };
+    for (const z of [-Z, Z]){ const n = par(z), c = z < 0 ? 'sul' : 'norte', o = { faixas: [1.6], vmax: 11, aprox: true, recuoIni: a ? 7 : 0, recuoFim: b ? 7 : 0 }; if (ladeira && z < 0) o.grupo = 1; const cv = z > 0 && curva(i, i + 1); if (cv){ o.travessa = true; o.vmax = 9; o.grupo = 1; o.semEsquerda = true; if (xs[i] === 571) o.recuoIni = 12; else o.recuoFim = 12; } const nm = z < 0 ? 'Paralela dos Jardins' : cv ? 'Rua Luís Coelho' : 'Paralela da Bela Vista'; liga(c + '+' + i, nm, n[i], n[i + 1], { ...o, pts: cv }); liga(c + '-' + i, nm, n[i + 1], n[i], { ...o, pts: cv && [...cv].reverse(), recuoIni: o.recuoFim, recuoFim: o.recuoIni }); } }
+  XK.forEach((x, j0) => { if (FECHADAS.includes(x)) return; const k = XS.indexOf(x), i = j0 + 1;
+    if (ladeira && x === 571){ const Q = ladeira.quadras, o = { vmax: 9, grupo: 1, aprox: false, zona: 'Augusta' }, m = { faixas: [1.7], ...o, vmax: 11, aprox: true, semEsquerda: true }, n = 'Rua Augusta', no = ['p' + i, 'n' + i, ...Q.slice(1).map((_, q) => `g${i}.${q + 2}`)], U = Q[Q.length - 1], fim = `g${i}.fim`, ultimo = no[Q.length];
+      nos.push({ id: fim, x: U.no[0], z: U.z1 + 90, portal: true }); for (let q = 1; q < Q.length; q++) nos.push({ id: no[q + 1], x: Q[q].no[0], z: Q[q].z1, sinal: true });
+      liga(`x${i}+0`, n, 'S' + i, 's' + i, { ...m, grupo: 0, recuoIni: 0, recuoFim: 7 }); liga(`x${i}+1`, n, 's' + i, 'p' + i, { ...m, recuoIni: 7, recuoFim: 23 }); liga(`x${i}-2`, n, 'p' + i, 's' + i, { ...m, grupo: 0, recuoIni: 23, recuoFim: 7 }); liga(`x${i}-3`, n, 's' + i, 'S' + i, { ...m, recuoIni: 7, recuoFim: 0 });
+      Q.forEach((q, a) => { liga(`x${i}+${a + 2}`, n, no[a], no[a + 1], { faixas: [-q.off, q.off], ...o, grupo: 0, semEsquerda: true, pts: q.desce, recuoIni: a ? 9.5 : 23, recuoFim: 9.5 }); liga(`x${i}-g${a}`, n, no[a + 1], no[a], { faixas: [0], ...o, grupo: a ? 0 : 1, semEsquerda: true, pts: q.sobe, recuoIni: 9.5, recuoFim: a ? 9.5 : 23 }); });
+      const d = U.desce[U.desce.length - 1], s = U.sobe[0]; liga(`x${i}+9`, n, ultimo, fim, { faixas: [-U.off, U.off], ...o, pts: [d, [d[0] - 2, d[1] + 90]], recuoIni: 9.5, recuoFim: 0 }); liga(`x${i}-g9`, n, fim, ultimo, { faixas: [0], ...o, grupo: 0, semEsquerda: true, pts: [[s[0] - 2, s[1] + 90], s], recuoIni: 0, recuoFim: 9.5 });
+      ladeira.travessas.slice(1).forEach((t, a) => { const c = no[a + 2], P = t.pontos, A = `t${i}.${a}o`, B = `t${i}.${a}l`, e = { faixas: [1.7], vmax: 8, grupo: 1, semEsquerda: true, zona: 'Augusta', travessa: true }, oe = P.filter((p) => p[0] < t.x - 2), le = P.filter((p) => p[0] > t.x + 2); nos.push({ id: A, x: P[0][0] - 70, z: P[0][1], portal: true }, { id: B, x: P[P.length - 1][0] + 70, z: P[P.length - 1][1], portal: true }); const O = [[P[0][0] - 70, P[0][1]], ...oe, [t.x, t.z]], E = [[t.x, t.z], ...le, [P[P.length - 1][0] + 70, P[P.length - 1][1]]];
+        liga(`x${i}t${a}a`, t.nome, A, c, { ...e, pts: O, recuoFim: 12 }); liga(`x${i}t${a}b`, t.nome, c, B, { ...e, pts: E, recuoIni: 12 }); liga(`x${i}t${a}c`, t.nome, B, c, { ...e, pts: [...E].reverse(), recuoFim: 12 }); liga(`x${i}t${a}d`, t.nome, c, A, { ...e, pts: [...O].reverse(), recuoIni: 12 }); }); return; }
+    const desce = k % 2 === 0, l = desce ? ['S', 's', 'p', 'n', 'N'] : ['N', 'n', 'p', 's', 'S'], r = { S: 0, N: 0, s: 7, n: 7, p: 16 };
     for (let j = 0; j < 4; j++) liga(`x${i}-${j}`, NOMES_X[k], l[j] + i, l[j + 1] + i, { faixas: [-1.5, 1.5], vmax: 11, grupo: 1, aprox: true, zona: NOMES_X[k] === 'Augusta' ? 'Augusta' : 'Paulista', recuoIni: r[l[j]], recuoFim: r[l[j + 1]] }); });
   const pontos = PONTOS_AV.filter(([x]) => x > x0 + 30 && x < x1 - 30).map(([x, lado]) => { const i = xs.findIndex((a, k) => x >= a && x < xs[k + 1]), ini = i === 0 ? 0 : 13.4, fim = i === xs.length - 2 ? 0 : 13.4; return { via: (lado > 0 ? 'av+' : 'av-') + i, s: lado > 0 ? x - xs[i] - ini : xs[i + 1] - x - fim, x, z: lado * 15.6 }; });
   return criaMapa({ nome: 'Paulista', nos, vias, pontos });

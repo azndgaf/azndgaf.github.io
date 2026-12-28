@@ -1,6 +1,6 @@
 // PONTE com o jogo de hoje (Jolt 1.1.2, js/veiculo.js). Mesma cara da classe Carro de lá: entrada, comando, estado, poe, tranco, tira, v, freiaRodas, corpo, rodas, F, repouso.
 // O Jolt continua dono do mundo (prédio, peça solta, boneco). O carro anda com carro.js e a lataria amassa com batida.js; no Jolt ele é uma caixa MENOR (sem a zona que amassa), que só serve de última barreira e de corpo para as peças e pessoas baterem.
-import { Carro as Fisico } from './f_carro.js?v=66'; import { ficha } from './f_fichas.js?v=66'; import { Terreno } from './f_terreno.js?v=66'; import { Batidas, carcaca, casca } from './f_batida.js?v=66'; import { lim } from './f_nucleo.js?v=66'; import { Mundo } from './f_mundo.js?v=66';
+import { Carro as Fisico } from './f_carro.js?v=67'; import { ficha } from './f_fichas.js?v=67'; import { Terreno } from './f_terreno.js?v=67'; import { Batidas, carcaca, casca } from './f_batida.js?v=67'; import { lim } from './f_nucleo.js?v=67'; import { Mundo } from './f_mundo.js?v=67';
 const KGFM = 9.80665;
 // ficha antiga do jogo (FICHAS do veiculo.js) -> formato do catálogo. Serve para os modelos que ainda não têm carro nosso
 export function doJogo(info, rodas, F){
@@ -22,7 +22,7 @@ export function liga(mv, opcoes = {}){
 }
 export class Carro {
   constructor(mundo, info, rodas, x, y, z, yaw, extra){
-    const J = this.J = mundo.J, W = this.w = liga(mundo); this.m = mundo; this.info = info; const cat = (extra && extra.catalogo) || info.catalogo || doJogo(info, rodas, { ...(extra && extra.F || info.F), ...extra }); this.f = ficha(cat, (extra && extra.ajuste) || info.ajuste || {}); this.F = { massa: this.f.massa, cv: cat.cv, ...(info.F || {}), ...extra };
+    const J = this.J = mundo.J, W = this.w = liga(mundo); this.m = mundo; this.info = info; const cat = (extra && extra.catalogo) || info.catalogo || doJogo(info, rodas, { ...(extra && extra.F || info.F), ...extra }); this.cat = cat; this.f = ficha(cat, (extra && extra.ajuste) || info.ajuste || {}); this.F = { massa: this.f.massa, cv: cat.cv, ...(info.F || {}), ...extra };
     this.rodas = [...rodas].sort((a, b) => b[0] - a[0] || a[2] - b[2]); this.xm = cat.xm ?? (this.rodas[0][0] + this.rodas[2][0]) / 2; this.fis = new Fisico(this.f); this.fis.casca = casca(this.f); this.repouso = .2; this.carga = [0, 0, 0, 0]; this.pesado = this.f.massa > 5000;
     const f = this.f, forma = this.forma();
     this.poeFis(x, y, z, yaw); const b = this.fis, cs = new J.BodyCreationSettings(forma, new J.RVec3(b.x, b.y, b.z), new J.Quat(b.qx, b.qy, b.qz, b.qw), J.EMotionType_Dynamic, 1); cs.mOverrideMassProperties = J.EOverrideMassProperties_CalculateInertia; cs.mMassPropertiesOverride.mMass = f.massa; cs.mFriction = .3; cs.mRestitution = 0; cs.mLinearDamping = cs.mAngularDamping = 0; cs.mAllowSleeping = false; cs.mGravityFactor = 0; if (J.EMotionQuality_LinearCast !== undefined) cs.mMotionQuality = J.EMotionQuality_LinearCast;

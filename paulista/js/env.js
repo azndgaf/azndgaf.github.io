@@ -1,6 +1,6 @@
 // Ambiente: hora do dia e tempo. "Noite de chuva" (fixo), "Ao vivo" (hora real de São Paulo + Open-Meteo) e modos de teste.
-import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=66';
-import { hdr, hdrs, pedeCeus, EQUI } from './assets.js?v=66';
+import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=67';
+import { hdr, hdrs, pedeCeus, EQUI } from './assets.js?v=67';
 
 export const LAT = -23.5614, LON = -46.6559;
 const RAD = Math.PI / 180, sm = THREE.MathUtils.smoothstep, mix = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
@@ -99,7 +99,7 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
         if(false){ vec2 q = equi(dn); vec3 dia = min(mix(textureLod(tS, q, 2.).rgb, textureLod(tO, q, 2.).rgb, uCloud), vec3(24.))*.85*(uHor+uZen)/(dot(uHor+uZen, vec3(.333))+1e-3);
           c = mix(c*.8 + min(textureLod(tN, q, 2.).rgb, vec3(6.))*.06, mix(c, dia, smoothstep(-.05,.1,h)), 1.-uNight); }
         gl_FragColor = vec4(c,1.); }` })));
-  const pm = new THREE.PMREMGenerator(renderer); let envRT = null;
+  const pm = new THREE.PMREMGenerator(renderer); let envRT = null, fundoPronto = false; es.children[0].onAfterRender = () => { if (fundoPronto) return; const p = renderer.info.programs.find((q) => q.name === 'PMREM.Background'); if (p){ p.usedTimes++; fundoPronto = true; } };
   function bake(t, force){
     const key = VEC.slice(2, 4).map((k) => cur[k].map((v) => v.toFixed(2)).join()).join('|') + cur.day.toFixed(2) + cur.cloud.toFixed(1) + U.tex.value + hdrs.n;
     if (LUZ){ eu.tPano.value = LUZ.ceu.pano.texture; if (force) pmKey = ""; } if ((key === pmKey && !(LUZ && t - pmAt > 20)) || (!force && t - pmAt < 1.5)) return; pmKey = key; pmAt = t;

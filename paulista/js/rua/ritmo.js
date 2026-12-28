@@ -14,8 +14,8 @@
 //          Bicicleta: 2.112 num dia de setembro de 2015, depois da ciclovia (Ciclocidade).
 // ESTIMADO todas as outras horas, o sábado, o domingo antes das 9h e depois das 16h, as transversais e a divisão entre táxi, app e entrega.
 //          As curvas foram desenhadas para que a média das 7h às 10h e das 17h às 20h dê exatamente o que foi contado.
-import { criaSorte, lim } from './base.js?v=66';
-import { sinal, XS } from './mapa.js?v=66';
+import { criaSorte, lim } from './base.js?v=67';
+import { sinal, XS } from './mapa.js?v=67';
 
 export const TRECHO = { x0: -285, x1: 330 };          // 615 m: do metrô Trianon-MASP até depois da travessa do parque
 // veículos por minuto na avenida, somando os dois sentidos
@@ -45,7 +45,7 @@ export const sentidoParaiso = (h) => h < 11 ? PARAISO.manha : h > 15 ? PARAISO.t
 const divide = (r, classe, h) => { if (classe === 'onibus') return 'onibus'; if (classe === 'carga') return 'entregador'; if (classe === 'moto') return r() < (h >= 11 && h < 14.5 || h >= 18 && h < 22.5 ? .68 : .5) ? 'motoboy' : 'motociclista'; const q = r(), noite = h >= 21 || h < 5; if (q < .07) return 'taxi'; if (q < .07 + (noite ? .34 : .2)) return 'app'; if (q < .31 && h >= 8 && h < 18) return 'entregador'; const w = r(); return w < .55 ? 'comum' : w < .75 ? 'apressado' : w < .91 ? 'tiozinho' : 'novato'; };
 // chegadas ao acaso, na média certa. parte: fração do real (1 = rua cheia de verdade); entradas: as vias que nascem na borda do mapa
 export function criaFluxo({ semente = 3, parte = 1, feriado = false } = {}){ const r = criaSorte(semente * 29 + 1), fila = new Map(); let perdidos = 0;
-  const taxa = (v, classe, h, dia) => { const R = ritmo(dia, h, feriado); if (v.id.startsWith('av')){ if (R.aberta || ((dia === 0 || feriado) && h >= 8.93 && h < 9)) return 0; const p = sentidoParaiso(h); return R[classe] * (v.id.startsWith('av-') ? p : 1 - p); } if (!v.id.startsWith('x') || classe === 'onibus') return 0; const k = VEICULOS[tipoDeDia(dia, feriado)], u = noMeio(k.auto, h) / 84; return TRANSVERSAL * u * { auto: .82, moto: .16, carga: .02 }[classe]; };
+  const taxa = (v, classe, h, dia) => { const R = ritmo(dia, h, feriado); if (v.id.startsWith('av')){ if (R.aberta || ((dia === 0 || feriado) && h >= 8.93 && h < 9)) return 0; const p = sentidoParaiso(h); return R[classe] * (v.id.startsWith('av-') ? p : 1 - p); } if (!v.id.startsWith('x') || classe === 'onibus') return 0; const k = VEICULOS[tipoDeDia(dia, feriado)], u = noMeio(k.auto, h) / 84; return (/^x\d+t/.test(v.id) ? .45 : /^x\d+([+]|-g)/.test(v.id) ? .55 : 1) * TRANSVERSAL * u * { auto: .82, moto: .16, carga: .02 }[classe]; };
   return { parte: (x) => { if (x !== undefined) parte = x; return parte; }, taxa, get perdidos(){ return perdidos; }, espera: (v) => fila.get(v.id) || [],
     // junta quem chegou em dt segundos. Quem não coube espera na porta, até 10 por entrada
     chega(dt, h, dia, entradas){ for (const v of entradas) for (const c of ['auto', 'moto', 'onibus', 'carga']){ const l = taxa(v, c, h, dia) * parte * dt / 60; if (l > 0 && r() < 1 - Math.exp(-l)){ const q = fila.get(v.id) || []; if (q.length < 10) q.push(divide(r, c, h)); else perdidos++; fila.set(v.id, q); } } return fila; },

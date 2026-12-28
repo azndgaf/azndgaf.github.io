@@ -1,6 +1,6 @@
 // O que as pessoas carregam: mochila, bolsa atravessada, sacola, copo, crachá, fone e guarda-chuva. Malha leve, uma chamada de desenho por tipo.
 // Tudo é medido no corpo de cada avatar: a mochila encosta nas costas dele, a alça dá a volta no tronco dele.
-import { THREE } from '../shared.js?v=66';
+import { THREE } from '../shared.js?v=67';
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, Qt = THREE.Quaternion, BR = [1, 1, 1], ESC = [.05, .05, .055], CZ = [.32, .33, .35], CL = [.86, .85, .82];
 class Molde { constructor(){ this.p = []; this.c = []; this.i = []; }
   poe(g, cor, m){ if (m) g.applyMatrix4(m); const b = this.p.length / 3, P = g.attributes.position.array, n = P.length / 3; for (const v of P) this.p.push(v); for (let k = 0; k < n; k++) this.c.push(...cor); if (g.index) for (const x of g.index.array) this.i.push(b + x); else for (let k = 0; k < n; k++) this.i.push(b + k); return this; }
@@ -28,7 +28,9 @@ const cabo = () => new Molde().poe(new THREE.CylinderGeometry(.006, .006, .80, 6
 
 const celular = () => new Molde().cx(.072, .148, .009, 0, 0, 0, ESC).cx(.064, .134, .0015, 0, .001, .0052, [.30, .36, .44]).fim();
 
-const TIPOS = { celular: [celular, 24, 40], mochila: [mochila, 70, 190], alcas: [alcas, 34, 120], bolsa: [bolsa, 60, 150], alcaBolsa: [alcaBolsa, 34, 90], sacola: [sacola, 60, 90], copo: [copo, 24, 40], cracha: [cracha, 26, 70], cordao: [cordao, 26, 70], fone: [fone, 26, 50], pano: [pano, 260, 420], cabo: [cabo, 60, 200] };
+// pistola na mão direita do policial: cano para +Z, origem no meio da palma
+const PT = [.045, .047, .052], pistola = () => new Molde().cx(.026, .032, .180, 0, .040, .055, PT).cx(.024, .018, .110, 0, .016, .050, [.03, .031, .034]).cx(.026, .105, .046, 0, -.030, -.006, [.03, .031, .034], 1, .20).cx(.006, .010, .012, 0, .060, .138, PT).cx(.018, .008, .010, 0, .060, -.028, PT).fim();
+const TIPOS = { pistola: [pistola, 8, 45], celular: [celular, 24, 40], mochila: [mochila, 70, 190], alcas: [alcas, 34, 120], bolsa: [bolsa, 60, 150], alcaBolsa: [alcaBolsa, 34, 90], sacola: [sacola, 60, 90], copo: [copo, 24, 40], cracha: [cracha, 26, 70], cordao: [cordao, 26, 70], fone: [fone, 26, 50], pano: [pano, 260, 420], cabo: [cabo, 60, 200] };
 const PALETA = { mochila: [0x15171b, 0x20242c, 0x2b3a55, 0x4a4f57, 0x5b2a2a, 0x39483a, 0x7a6a52], bolsa: [0x2a1d16, 0x6b4a32, 0x15161a, 0x8a7358, 0x5c1f26, 0xb9a78c], sacola: [0xe9e6df, 0xd9d2c0, 0xc99a5b, 0x9fb7a6, 0xd7a3a0, 0x4b5a78], copo: [0xf1efe8, 0xe8dfcd, 0x355b45], cracha: [0x1d4f91, 0x9b1c26, 0x17191d, 0x2f7d5b, 0xc07a16], fone: [0x131417, 0xe6e4df, 0x3b4252, 0x6d2430], guarda: [0x101115, 0x101115, 0x14161b, 0x1c2a44, 0x5a1620, 0x24443a, 0x8e8f94, 0x7a2f4d] };
 export const ALCANCE = Object.fromEntries(Object.entries(TIPOS).map(([k, v]) => [k, v[1]]));
 export function criaCoisas(scene, std){ const L = {}, cor = new THREE.Color(); for (const k in TIPOS){ const m = new THREE.InstancedMesh(TIPOS[k][0](), std({ vertexColors: true, roughness: k === 'pano' ? .6 : .82, ...(/pano|fone|al[cç]a|cordao/i.test(k) ? { side: THREE.DoubleSide } : {}) }), TIPOS[k][2]); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(TIPOS[k][2] * 3), 3).setUsage(THREE.DynamicDrawUsage); m.count = 0; m.visible = false; m.frustumCulled = false; m.userData.part = 'pedestres'; m.name = 'coisa_' + k; scene.add(m); L[k] = m; }

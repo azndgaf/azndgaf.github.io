@@ -1,7 +1,7 @@
 // Do catálogo (campo/carros/catalogo/carros.json) para a ficha de física. Quem chama lê o JSON e passa o objeto: aqui não há fetch nem disco.
 // O catálogo traz massa, potência, torque, pneu, tração, ABS e medidas. O resto (mola, amortecedor, relação de marcha, centro de massa) é ESTIMADO por classe e marcado em ficha.estimado.
-import { G, GRAU, lim } from './f_nucleo.js?v=66';
-import { novoPneu } from './f_pneu.js?v=66';
+import { G, GRAU, lim } from './f_nucleo.js?v=67';
+import { novoPneu } from './f_pneu.js?v=67';
 const CV = 735.5, KGFM = 9.80665, RPM = Math.PI / 30;
 // jeito de cada classe. hz: frequência da mola [frente, trás]; am: amortecimento; rola: graus de inclinação por g; cg: altura do centro de massa / altura do carro; frente: fração do peso na frente;
 // sub: quanto a roda da frente cede em curva (graus por g); vira: giro máximo da roda (graus); lento: segundos de batente a batente no teclado
@@ -29,6 +29,8 @@ export function classeDe(c){
 export function medidaPneu(s){ const m = /(\d+)\/([\d.]+)\s*R?\s*([\d.]+)/i.exec(s || '') || [0, 175, 70, 13], larg = m[1] / 1000, flanco = larg * m[2] / 100; return { larg, flanco, aro: +m[3], raio: m[3] * .0254 / 2 + flanco }; }
 
 // ajuste: calibração por carro (calibrado.json): { rend, mu, lat, jeito }. jeito: qualquer campo de CLASSES, mais barraF (parte da barra na frente), troca (s), baixo (torque que falta em baixa, 0 a 1) e respira (atraso do acelerador, s)
+// quantos cilindros: pelo texto do motor no catálogo (V8, 3 cil, L4); sem isso, 4
+export function cilindrosDe(c){ const t = String(c.motor || ''), q = t.match(/\bV\s?(6|8|10|12)\b/i) || t.match(/(\d+)\s*(?:cil|em linha)/i) || t.match(/\b[LI](3|4|5|6)\b/); return q ? +q[1] : /tr[eê]s cil/i.test(t) ? 3 : 4; }
 export function ficha(c, ajuste = {}){
   const cl = classeDe(c), K = { ...CLASSES[cl], ...(c.jeito || {}), ...(ajuste.jeito || {}) }, d = c.medidas_mm, pn = c.roda ? { larg: c.roda.larg, raio: c.roda.raio, flanco: c.roda.raio - c.roda.aro, aro: c.roda.aro * 2 / .0254 } : medidaPneu(c.pneu), eletrico = ehEletrico(c), cvt = !eletrico && c.marchas === 1, pesado = cl === 'onibus';
   const L = d.entre_eixos / 1000, larg = d.largura / 1000, alt = d.altura / 1000, bf = (d.bitola_diant || d.largura * .855) / 1000, bt = (d.bitola_tras || d.largura * .855) / 1000;
@@ -51,7 +53,7 @@ export function ficha(c, ajuste = {}){
     vira: K.vira * GRAU, sub: K.sub * GRAU, lento: K.lento, tracao: c.tracao, abs: !!c.abs, esp: c.esp ?? (!!c.abs && ano >= 2018), cvt, tetoV: eletrico ? vmax : 0, blocante: c.blocante || 0,
     freioTotal: (massa + (cl === 'picape' || cl === 'furgao' ? 350 : 0)) * G * 1.28, valvula: cl === 'picape' || cl === 'furgao' || cl === 'onibus', freioFrente: bc, freioAtraso: pesado ? .3 : .08, mao: Nt * 2 * 1.05,
     motor: { eletrico, Tmax, wT, wP, TP: Pmax / wP, wMax: eletrico ? (c.rpm_max ? c.rpm_max * RPM : vmax * 1.015 / R * (c.reducao || 10.5)) : wP * 1.08, wMin: eletrico ? 0 : (pesado ? 600 : 850) * RPM, I: eletrico ? .03 : pesado ? 2.4 : .07 + Tmax * .00055, freio: eletrico ? .22 : .11, baixo: K.baixo ?? .42 },
-    marchas, re: eletrico ? marchas[0] : marchas[0] * .97, auto, troca: eletrico ? 0 : cl === 'esportivo' ? .22 : auto ? .16 : K.troca || (ano < 1990 ? .55 : .42), respira: K.respira || 0, rend: ajuste.rend || .90, CdA: (c.cx || .36) * area * (ajuste.ar || 1),
+    marchas, re: eletrico ? marchas[0] : marchas[0] * .97, auto, troca: eletrico ? 0 : cl === 'esportivo' ? .22 : auto ? .16 : K.troca || (ano < 1990 ? .55 : .42), respira: K.respira || 0, rend: ajuste.rend || .90, cilindros: eletrico ? 0 : c.cilindros || cilindrosDe(c), direcaoAssistida: c.direcao_assistida ?? (ano >= 2004 || pesado || cl === 'picape' && ano > 1995), CdA: (c.cx || .36) * area * (ajuste.ar || 1),
   };
   f.estimado = ['massa do teste (+90 kg)', 'distribuição de peso', 'altura do centro de massa', 'mola, amortecedor e barra', 'relações de marcha', 'inércias', ...((c.estimado && c.estimado.campos) || [])]; return f;
 }

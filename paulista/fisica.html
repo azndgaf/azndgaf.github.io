@@ -49,8 +49,8 @@ const antiga = new URLSearchParams(location.search).get('cena') === 'antiga', ui
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => { document.getElementById('ver').textContent = '· v' + v.versao; }).catch(() => {});
 document.getElementById(antiga ? 'txtAntiga' : 'txtBoneco').style.display = 'block';
 const erro = (e) => { document.getElementById('estado').textContent = 'A física não carregou: ' + e.message; };
-if (antiga) import('./js/fisica.js?v=66').then((m) => m.abre(document.getElementById('tela'), ui)).catch(erro);
-else import('./js/boneco_tela.js?v=66').then((m) => m.abreBoneco(document.getElementById('tela'), ui)).catch(erro);
+if (antiga) import('./js/fisica.js?v=67').then((m) => m.abre(document.getElementById('tela'), ui)).catch(erro);
+else import('./js/boneco_tela.js?v=67').then((m) => m.abreBoneco(document.getElementById('tela'), ui)).catch(erro);
 </script>
 </body>
 </html>

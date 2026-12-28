@@ -170,5 +170,5 @@ FBX2glTF (conversão dos avatares), ffmpeg (áudio), Pillow (imagens), Playwrigh
 | `js/anima/` (Rocketbox) | MIT | manter o aviso e o texto da licença, que estão na pasta |
 | `js/anima/` (CMU mocap) | uso livre com condição | não revender as capturas em si; citar a origem |
 | `interiores/` e texturas dos carros | CC0 | nada; crédito dado por cortesia |
-| `obra/dados/quadra1.json` (GeoSampa) | CC BY-SA | crédito, e o dado derivado sai na mesma licença |
+| `obra/dados/augusta*.json`, `casas-vias.json` e `js/rua/augusta-vias.json` (GeoSampa) | CC BY-SA | crédito, e o dado derivado sai na mesma licença |
 

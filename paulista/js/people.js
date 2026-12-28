@@ -1,16 +1,16 @@
 // Pedestres: avatares com esqueleto do Microsoft Rocketbox (MIT, ver CREDITOS.md) com animação de caminhada e de espera.
 // De perto, cada pessoa tem o próprio esqueleto; de longe, a mesma caminhada vem assada em textura (js/gente.js), na mesma fase do passo.
-import { pede } from './placa.js?v=66';
-import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=66';
+import { pede } from './placa.js?v=67';
+import { THREE, U, std, groundH, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=67';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { glb } from './assets.js?v=66';
-import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=66';
-import { alcanca } from './motoristas.js?v=66';
-import { idadeDe } from './gerador.js?v=66';
+import { glb } from './assets.js?v=67';
+import { fazGente, ANDA, RAPIDO, PARADO } from './gente.js?v=67';
+import { alcanca } from './motoristas.js?v=67';
+import { idadeDe } from './gerador.js?v=67';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 // animação nova (campo/anima): só com ?anima=nova
-const ANIMA_M = pede('anima') ? await import('./anima/jogo.js?v=66').catch((e) => { console.warn('Animação nova não abriu, segue a de antes:', e); return null; }) : null; let ANIMA = null;
+const ANIMA_M = pede('anima') ? await import('./anima/jogo.js?v=67').catch((e) => { console.warn('Animação nova não abriu, segue a de antes:', e); return null; }) : null; let ANIMA = null;
 const DIR = 'assets/pessoas/', q = new THREE.Quaternion(), qCai = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), eixoX = new THREE.Vector3(1, 0, 0);
 const PERTO = 12, SAIDA = 14.5, TROCA = 25, LONGE = 300;   // até 12 m: avatar completo com esqueleto; daí a 25 m: versão leve com a caminhada assada (js/gente.js); até 300 m: a mais leve. Ninguém é foto parada
 const MAXPELE = 16;               // no máximo 16 avatares completos por quadro, os mais próximos que estão na frente da câmera; os outros usam a versão leve
@@ -177,7 +177,7 @@ export async function makePeople(scene, peds, contexto, liberaPele, rua = null){
       if (cam){ pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pv); }
       // 1) quem tem direito ao avatar completo: até 12 m (sai aos 14,5 m) e no campo de visão; ficam os 16 mais próximos
       cand.length = 0; quer.fill(0);
-      if (temPele && cam && cy < 30){ for (let i = 0; i < n; i++){ const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz, lim = mov[i].slot ? SAIDA : PERTO; if (d2 > lim * lim || p.boneco) continue; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) continue; cand.push([d2 * (mov[i].slot ? .72 : 1), i]); }
+      if (temPele && cam && cy < 30){ for (let i = 0; i < n; i++){ const p = peds[i], dx = p.x - cx, dz = p.z - cz, d2 = (dx * dx + dz * dz) * (p.gente && p.gente.policial ? .16 : 1), lim = mov[i].slot ? SAIDA : PERTO; if (d2 > lim * lim || p.boneco) continue; esf.center.set(p.x, groundH(p.x, p.z) + 1, p.z); if (!fr.intersectsSphere(esf)) continue; cand.push([d2 * (mov[i].slot ? .72 : 1), i]); }
         cand.sort((a, b) => a[0] - b[0]); for (let k = 0; k < Math.min(MAXPELE, cand.length); k++) quer[cand[k][1]] = 1; }
       nCel = 0; leve.comeca(); const [L0, L1] = leve.niveis; let np = 0, naTela = 0;
       for (let i = 0; i < n; i++){

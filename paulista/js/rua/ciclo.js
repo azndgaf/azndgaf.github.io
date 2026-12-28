@@ -3,14 +3,14 @@
 // Sem Three e sem DOM. O jogo mexe no corpo e no carro (posição em `rua.jogador`); aqui mora o que cada coisa vale.
 //   const ciclo = criaCiclo({ rua: ligaRua(...), precos, falas, conta }); a cada quadro: ciclo.passo(dt); ações: ciclo.faz(id, ...) com o que `ciclo.acoes()` listar
 // Tudo é regra de jogo. Não há método real de abrir, ligar ou desmontar carro. CARRO COM CRIANÇA NÃO PODE SER LEVADO, e a dica nem aparece.
-import { criaSorte, dist2, lim } from './base.js?v=66';
-import { nomeDaCor } from './denuncia.js?v=66';
-import { valor, DESMANCHES } from './roubo.js?v=66';
-import { criaSaude, fere } from './armas.js?v=66';
-import { criaLoja } from './loja.js?v=66';
-import { criaBalcao } from './balcao.js?v=66';
-import { criaPorte } from './porte.js?v=66';
-import { escreve } from './dinheiro.js?v=66';
+import { criaSorte, dist2, lim } from './base.js?v=67';
+import { nomeDaCor } from './denuncia.js?v=67';
+import { valor, DESMANCHES } from './roubo.js?v=67';
+import { criaSaude, fere } from './armas.js?v=67';
+import { criaLoja } from './loja.js?v=67';
+import { criaBalcao } from './balcao.js?v=67';
+import { criaPorte } from './porte.js?v=67';
+import { escreve } from './dinheiro.js?v=67';
 
 export const FASES = ['procura', 'tomando', 'dirige', 'a_pe', 'viagem', 'desmanche', 'padaria', 'balcao', 'fim', 'detido', 'hospital', 'morto'];
 export const REGRA = { alcance: 3.4, esfriaMin: 150, some: 14, recolhe: 6, idaMin: 35, voltaMin: 40, porta: 3, borda: 16, segDetido: 6, camera: [28, 48], leituras: 3, viaturaPerto: .36, notaEm: [3, 8] };
@@ -28,6 +28,10 @@ export function criaCiclo({ rua, precos, falas, conta, porte = criaPorte(), seme
   function pula(horas){ let h = rua.hora + horas, d = rua.dia; while (h >= 24){ h -= 24; d = (d + 1) % 7; for (const e of conta.passaDia()) avisa(e.tipo, e.tipo === 'conta_atrasada' ? 'Conta atrasada: ' + escreve(e.valor) + '.' : 'O nome ficou sujo.'); } rua.pula(h, d); loja.passo(horas * 60, h, d); }
   function poe(p){ Object.assign(j, { x: p.x, z: p.z, vx: 0, vz: 0, v: 0, noCarro: false, rende: false, armado: false, atirando: false, escondido: false, ativo: true, carroId: null, preso: null }); j.aparencia = { pessoa: j.aparencia.pessoa }; }
   function salva(){ salvo = { conta: conta.salva(), porte: porte.salva ? porte.salva() : null, hora: rua.hora, dia: rua.dia, vendas, ganho, prisoes, pessoa: { ...j.aparencia.pessoa }, x: j.x, z: j.z }; return salvo; }
+  // volta a um ponto salvo, venha ele da morte ou de um jogo gravado
+  function retoma(d){ conta.abre(d.conta); if (d.porte && porte.abre) porte.abre(d.porte); carro = null; cena = null; B = null; detido = null; resumo = null; ronda = null; tf = 0; tCrime = -1e9; vendas = d.vendas || 0; ganho = d.ganho || 0; prisoes = d.prisoes || 0; const h = Number.isFinite(d.hora) ? d.hora : rua.hora, q = Number.isFinite(d.dia) ? d.dia : rua.dia; rua.pula(h, q); poe({ x: d.x ?? j.x, z: d.z ?? j.z }); if (d.pessoa) j.aparencia = { pessoa: { ...d.pessoa } }; vai(vendas ? 'padaria' : 'procura'); }
+  // Carregar da interface: ciclo.abre(dados), com o que ciclo.salva() devolveu. Vale em qualquer fase, sem passar por tela. Devolve { ok } e, se os dados não servirem, não muda nada
+  function abre(d){ if (!d || typeof d !== 'object' || !d.conta || typeof d.conta !== 'object' || !Number.isFinite(d.conta.vivo) || !Number.isFinite(d.conta.conta)) return { ok: false, motivo: 'dados' }; const c = JSON.parse(JSON.stringify(d)); cid.denuncia.esquece('eu'); cid.policia.solto('eu'); cid.suspeitos.delete('eu'); Object.assign(j.saude, criaSaude()); j.desacordado = false; retoma(c); av.length = 0; salva(); avisa('carregou', ''); return { ok: true }; }
   // quem está dentro do carro sai da ficha dele: o mesmo carro tem sempre as mesmas pessoas
   function dentro(c){ const s = criaSorte(c.id * 131 + 7), l = []; for (let i = 0; i < Math.max(1, Math.min(c.gente || 1, c.moto ? 2 : 4)); i++) l.push({ id: `m${c.id}.${i}`, coragem: s(), medo: s(), idoso: s() < .12 }); if (c.carro.crianca) l.push({ id: `m${c.id}.k`, crianca: true }); return l; }
   // o carro ao alcance que pode ser tomado agora, com o que a tela mostra. `null` quando não há, e também quando há criança
@@ -67,13 +71,13 @@ export function criaCiclo({ rua, precos, falas, conta, porte = criaPorte(), seme
   // caiu e o socorro chegou. Procurado sai do hospital para a delegacia; quem não é procurado volta para casa
   function cai(){ const n = nivel(), g = lim((100 - j.saude.sangue) / 100, .2, 1), h = conta.hospital({ gravidade: g }); if (n >= 2){ const passa = prisoes; perdeCarro('apreendido', 'O carro foi apreendido e volta para o dono.'); prisoes = passa + 1; const horas = 8 * n, k = conta.preso({ multa: 900 * (n - 1), perdeDinheiro: .25 }); porte.preso(); detido = { como: 'hospital_sob_guarda', horas: horas + h.horas, multa: k.multa, levou: k.levou }; } else { perdeCarro('largado', 'Acharam o carro e devolveram ao dono.'); detido = { como: 'hospital', horas: h.horas, multa: 0, levou: 0 }; } vai('hospital'); tf = REGRA.segDetido; avisa('hospital', n >= 2 ? `Hospital público, sob guarda. ${detido.horas} horas.` : `Hospital público, sem custo. ${detido.horas} horas.`, detido); }
   function morre(){ vai('morto'); tf = REGRA.segDetido; avisa('morreu', 'Você morreu. A história volta ao último ponto salvo.', { perde: salvo ? escreve(conta.vivo) : '' }); }
-  function solta(){ const f = fase, d = detido; detido = null; cid.policia.solto('eu'); cid.suspeitos.delete('eu'); Object.assign(j.saude, criaSaude()); j.desacordado = false; tCrime = -1e9;
-    if (f === 'morto'){ conta.abre(salvo.conta); if (salvo.porte && porte.abre) porte.abre(salvo.porte); carro = null; cena = null; ({ vendas, ganho, prisoes } = salvo); rua.pula(salvo.hora, salvo.dia); poe({ x: salvo.x, z: salvo.z }); j.aparencia = { pessoa: { ...salvo.pessoa } }; vai(vendas ? 'padaria' : 'procura'); avisa('voltou', ''); return; }
+  function solta(){ const f = fase, d = detido; detido = null; cid.denuncia.esquece('eu'); cid.policia.solto('eu'); cid.suspeitos.delete('eu'); Object.assign(j.saude, criaSaude()); j.desacordado = false; tCrime = -1e9;
+    if (f === 'morto'){ retoma(salvo); avisa('voltou', ''); return; }
     pula(d.horas); poe(d.como === 'hospital' ? hospital : delegacia); vai(vendas ? 'padaria' : 'procura'); avisa('solto', d.como === 'hospital' ? 'Alta.' : 'Você está solto. O dinheiro da conta continua lá; as armas, não.'); salva(); }
 
   // ---------- o passo
   function passo(dt, amb = {}){ dt = Math.min(dt, .25); t += dt;
-    if (fase === 'viagem' || fase === 'detido' || fase === 'hospital' || fase === 'morto'){ if ((tf -= dt) <= 0){ if (fase === 'viagem'){ pula(REGRA.idaMin / 60); vai('desmanche'); avisa('chegou', abertos().length ? '' : 'Está tudo fechado. O primeiro abre às ' + (rua.hora < 8 ? '8h' : '19h') + '.'); } else solta(); } return api; }
+    if (fase === 'viagem' || fase === 'detido' || fase === 'hospital' || fase === 'morto'){ if (!(globalThis.__tomar && globalThis.__tomar.algema) && (tf -= dt) <= 0){ if (fase === 'viagem'){ pula(REGRA.idaMin / 60); vai('desmanche'); avisa('chegou', abertos().length ? '' : 'Está tudo fechado. O primeiro abre às ' + (rua.hora < 8 ? '8h' : '19h') + '.'); } else solta(); } return api; }
     if (fase === 'desmanche' || fase === 'fim') return api;
     // tela de compra: a rua continua lá fora, na mesma marcha
     if (fase === 'balcao'){ B.passo(dt); if (B.resultado){ const R = B.resultado; if (B.engano && (B.tEng = (B.tEng || 0) + dt) < 8) return api; B = null; j.z = padaria.z; if (R.ok){ vai('fim'); resumo = { ganho, vendas, prisoes, gastou: R.pago, vivo: conta.vivo, conta: conta.conta, itens: R.itens, tempo: t, hora: rua.hora }; avisa('comprou', `Pagou ${escreve(R.pago)}. No bolso, ${escreve(conta.vivo)}.`, resumo); salva(); } else vai('padaria'); } return api; }
@@ -101,5 +105,7 @@ export function criaCiclo({ rua, precos, falas, conta, porte = criaPorte(), seme
   const roupa = () => { const a = j.aparencia.pessoa, l = [['preto', 'moletom'], ['branco', 'camiseta'], ['azul', 'camisa'], ['cinza', 'jaqueta']].filter(([c, p]) => c !== a.corCima && p !== a.peca), [corCima, peca] = r.um(l); return { corCima, peca, bone: !a.bone }; };
   // o jogo avisa a pancada: dv em m/s. O carro perde valor, e batida forte machuca
   function bateu(dv){ if (!carro || fase !== 'dirige') return; carro.estado = Math.max(0, carro.estado - lim((dv - 1.5) / 22, 0, .6)); if (dv > 9 && !carro.moto || dv > 5 && carro.moto) fere(j.saude, { parte: 'cabeca', dano: (dv - 4) * 3, sangra: dv > 14 ? .3 : .05, tonteia: .4 }); }
-  const api = { passo, faz, acoes, objetivo, mira, ofertas, bateu, salva, diario, get fase(){ return fase; }, get carro(){ return carro; }, get balcao(){ return B; }, get loja(){ return loja; }, get detido(){ return detido; }, get resumo(){ return resumo; }, get t(){ return t; }, get pronto(){ return pronto(); }, avisos: () => av.splice(0), conta, porte, padaria, jogador: j };
+  // o jogo mostrou a cena até o fim, ou a pessoa pulou
+  const adianta = () => { if (['viagem', 'detido', 'hospital', 'morto'].includes(fase)) tf = 0; };
+  const api = { passo, faz, adianta, get falta(){ return tf; }, acoes, objetivo, mira, ofertas, bateu, salva, abre, diario, get fase(){ return fase; }, get carro(){ return carro; }, get balcao(){ return B; }, get loja(){ return loja; }, get detido(){ return detido; }, get resumo(){ return resumo; }, get t(){ return t; }, get pronto(){ return pronto(); }, avisos: () => av.splice(0), conta, porte, padaria, jogador: j };
   j.ativo = true; salva(); return api; }

@@ -1,5 +1,5 @@
 // Encaixe do trecho do MASP na avenida que já existe, sem mexer no city.js: tira da cena pronta o que cai dentro do trecho e deixa o resto igual.
-//   import { limpa, recorta, AREA } from '../obra/js/encaixe.js?v=66';
+//   import { limpa, recorta, AREA } from '../obra/js/encaixe.js?v=67';
 //   depois de buildCity e makeGround, ANTES de makeAtmosphere e makeLife:   limpa({ THREE, scene, boxes, trees, halos, lamps, caixas });
 //   depois, sem pressa:   criaObra({ THREE, scene, base, dados: recorta(dados), lit })
 export const AREA = { x0: -112, x1: 200, z0: -60, z1: 62 };

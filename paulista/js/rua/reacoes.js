@@ -1,7 +1,7 @@
 // Como a pessoa da rua reage à chuva, ao barulho e a uma briga por perto. Sem Three e sem DOM; quem chama é rotina.js.
 // Pesa só o temperamento dela (medo, coragem, curiosidade, pressa) e a idade; nunca a aparência. Criança não reage sozinha: vai para onde o adulto for,
 // e adulto com criança sempre se afasta. As taxas são ESTIMADAS, para o Victor calibrar olhando.
-import { dist2, lim } from './base.js?v=66';
+import { dist2, lim } from './base.js?v=67';
 
 // raio em m. susto: quanto o corpo pula; interesse: quanto dá vontade de olhar; costume: some depois de ouvir várias vezes
 export const SONS = {

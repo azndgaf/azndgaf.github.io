@@ -2,9 +2,9 @@
 // Módulo puro, sem Three.js e sem DOM. Eixos do jogo. Velocidade em m/s, distância em m, tempo em s.
 // Cada veículo guarda `via`, `f` (faixa; a última é o corredor) e `s`, a posição do PARA-CHOQUE DA FRENTE.
 // s negativo quer dizer que ele ainda está atravessando o cruzamento anterior.
-import { criaSorte, criaFila, lim, placaDe } from './base.js?v=66';
-import { sinal, restoAmarelo } from './mapa.js?v=66';
-import { ruaAberta } from './ritmo.js?v=66';
+import { criaSorte, criaFila, lim, placaDe } from './base.js?v=67';
+import { sinal, restoAmarelo } from './mapa.js?v=67';
+import { ruaAberta } from './ritmo.js?v=67';
 
 // v0: fração do limite; T: tempo de seguimento; a, b: arranque e freada confortáveis; paciencia: s até buzinar; seta: chance de dar;
 // distrai: distrações por hora; pavio: 0 calmo a 1 estourado; troca: vontade de mudar de faixa. ESTIMADOS, para calibrar jogando.
@@ -103,6 +103,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
   }
   const conexao = (a, la, b, lb) => { mapa.ponto(a, a.len, la, ab); mapa.ponto(b, 0, lb, bb); const d = Math.hypot(ab[0] - bb[0], ab[1] - bb[1]), cos = ab[2] * bb[2] + ab[3] * bb[3]; return Math.max(1, d * (cos > .5 ? 1 : 1.12)); };
 
+  const grupoNo = (no, c) => no.sinal ? 'g' + c.via.grupo : c.via.id;
   // pode passar da linha? sinal, cruzamento vazio de quem cruza, lugar do outro lado e pedestre na faixa
   function podeEntrar(c, dist, faixaOcupada){
     const no = c.via.para; if (!c.vai) return true;
@@ -110,18 +111,18 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
     if (no.portal) return true;
     const comSirene = c.sirene || (no.sirene > t && no.sireneVia === c.via && c.f === c.via.cor);      // quem está na frente da sirene, no corredor, tem de sair da frente
     if (no.sirene > t && !comSirene) return false;
-    const g = no.sinal ? 'g' + c.via.grupo : c.via.id;
+    const g = grupoNo(no, c);
     if (no.sinal && !comSirene){ const s = sinal(t, c.via.grupo); if (s === 'vermelho') return false; if (s === 'amarelo' && c.v * c.v / (2 * (c.amarelo > .6 ? 2.6 : 3.4)) < dist) return false; if (s === 'amarelo' && dist > c.v * (restoAmarelo(t, c.via.grupo) + .4) && c.v * c.v / 9 < dist) return false; }
     if (no.total > (no.dentro.get(g) || 0)) return false;                                     // tem alguém cruzando
-    if (!no.sinal && !c.sirene && no.espera && no.espera !== c.via.id && t - no.tEspera > 3 && (no.dentro.get(g) || 0) > 0) return false;      // esquina sem sinal: um de cada lado
-    if (faixaOcupada && c.giro !== 0 && faixaOcupada(no, c.vai, t)) return false;
+    if (!no.sinal && !c.sirene && no.espera && no.espera !== c.via.id && t - no.tEspera > 3 && (no.dentro.get(g) || no.total) > 0) return false;      // esquina sem sinal: um de cada lado
+    if (faixaOcupada && (c.giro !== 0 || c.via.travessa) && faixaOcupada(no, c.vai, t)) return false;
     c.vaiF = faixaDestino(c); if (c.tParado > 5 && c.via.nf > 1 && c.vai.nf > 1 && !c.sirene && !cabe(c.vai, c.vaiF, c.len + S0 + .4)) for (const f of [c.vaiF + 1, c.vaiF - 1]) if (f >= 0 && f < c.vai.nf && cabe(c.vai, f, c.len + S0 + .4)){ c.vaiF = f; break; }      // a faixa da frente está fechada: entra pela do lado
     if (c.giro === 0 && c.vaiF !== c.f && !c.sirene && c.via.nf > 1 && !(c.f === c.via.cor && c.vaiF === c.vai.cor)){ const q = F(c.vai, c.vaiF), u = q.l[0]; if (dist > 12 || q.reserva > 0 || (u && u.s - u.len < 1)) return false; }      // duas faixas virando uma: um de cada vez
     if (c.sirene && !cabe(c.vai, c.vaiF, c.len + 1)) for (let f = 0; f < c.vai.nf; f++) if (cabe(c.vai, f, c.len + 1)){ c.vaiF = f; break; }
     if (!cabe(c.vai, c.vaiF, c.len + (c.sirene ? 1 : S0 + .4))) return false;
     return true;
   }
-  function reserva(c){ const no = c.via.para, g = no.sinal ? 'g' + c.via.grupo : c.via.id; c.reservou = true; c.entrou = false; if (no.portal) return; if (c.no) solta(c); c.no = no; c.grupo = g; no.dentro.set(g, (no.dentro.get(g) || 0) + 1); no.total++; if (no.espera === c.via.id) no.espera = null; F(c.vai, c.vaiF).reserva += c.len + S0 + .4; c.prometido = c.len + S0 + .4; }
+  function reserva(c){ const no = c.via.para, g = grupoNo(no, c); c.reservou = true; c.entrou = false; if (no.portal) return; if (c.no) solta(c); c.no = no; c.grupo = g; no.dentro.set(g, (no.dentro.get(g) || 0) + 1); no.total++; if (no.espera === c.via.id) no.espera = null; F(c.vai, c.vaiF).reserva += c.len + S0 + .4; c.prometido = c.len + S0 + .4; }
 
   const idm = (v, v0, T, a, b, gap, dv) => { const q = v / v0, qq = q * q, ss = S0 + Math.max(0, v * T + v * dv / (2 * Math.sqrt(a * b))), g = Math.max(gap, .1); return a * (1 - qq * qq - (gap < 1e8 ? (ss / g) * (ss / g) : 0)); };
 
@@ -131,7 +132,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
     { const o = F(v, f).saiu; if (o && !o.fim && o.antes === v && o.via !== v && v.len + o.s + o.C - o.len < c.s + 3) return false; }
     for (const o of F(v, f).l){ const df = o.s - o.len - c.s, dt = c.s - c.len - o.s; if (df > -(o.len + c.len) && df < 3 + c.v * .35 + (motivo === 'curva' ? 0 : 3)){ livre = false; break; } if (dt > -(o.len + c.len) && dt < (o.v < 1 ? .8 : 3) + o.v * (motivo === 'curva' ? .5 : .8)){ livre = false; break; } }
     if (!livre && motivo === 'curva' && c.v < 2 && !c.moto){ const q = F(v, f); if (!q.pede || q.pede.ate < t || q.pede.c.fim) q.pede = { c, ate: t + 3.5 }; }      // parado querendo entrar: pede a vez, e o próximo da outra fila cede
-    if (!livre || (v.len - c.s < c.v * 2.4 + 3 && !c.moto && !v.para.portal && motivo !== 'curva')) return false; for (const o of obst) if (o.via === v && Math.abs(o.lat - v.off[f]) < o.meia + 1.1 && o.s > c.s - c.len - 4 && o.s - o.len / 2 < c.s + 10) return false;
+    if (!livre || (v.len - c.s < c.v * 2.4 + 3 && !c.moto && !v.para.portal && motivo !== 'curva')) return false; for (const o of obst) if (o.via === v && Math.abs(o.lat - v.off[f]) < o.meia + 1.1 && o.s > c.s - c.len - 4 && o.s - o.len / 2 < c.s + 10 + c.v * c.v / 4) return false;
     // quem muda atravessando o corredor precisa olhar a moto. Distraído não olha: é a fechada
     if (!c.moto && v.nf > 1 && (v.off[c.f] - v.off[v.cor]) * (v.off[f] - v.off[v.cor]) < 0) for (const o of F(v, v.cor).l){ const d = c.s - c.len - o.s; if (d < 3 + o.v * 1.1 && d > -(c.len + 3 + Math.max(0, c.v - o.v) * 2.5)){ moto = o; break; } }
     if (moto){ if (!(c.distraido > 0)) return false; est.fechadas++; fila.poe({ tipo: 'fechada', id: c.id, vitima: moto.id, x: c.x, z: c.z }); buzina(moto, .7); const d = c.s - c.len - moto.s; if (d < .3 && d > -c.len && moto.v > 4){ bate(moto, c, Math.max(2, Math.abs(moto.v - c.v) + 1.5), 'mudou de faixa sem olhar', c); return false; } moto.susto = 1.2; }
@@ -169,7 +170,7 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
           let acc = idm(c.v, v0, T, c.a, c.b, alvo, dv);
           for (const o of FX.saindo) if (o !== c && o.s > c.s){ const g = o.s - o.len - c.s; if (g > -c.len && g < 40) acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g, .5), c.v - o.v)); }
           const cont = c.contorna > t; if (cont) v0 = Math.min(v0, 2);
-          for (const o of obst) if (o.via === v && !(cont && o.gente) && o.s > c.s - c.len && Math.abs(o.lat - c.lat) < o.meia + c.larg / 2 + (c.moto ? .08 : .25) && !(c.servico && o.policia)){ const g = o.s - o.len / 2 - c.s; if (g < 70){ acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g - (o.gente ? 1.5 : 0), .1), c.v - (o.v || 0))); if (g < 6){ c.presoEm = o; if (o.gente && c.tParado > 18 && !c.chegou){ c.contorna = t + 10; c.lado = c.lat >= o.lat ? 1 : -1; } } } }
+          for (const o of obst) if (o.via === v && o.s > c.s - c.len && (Math.abs(o.lat - c.lat) < o.meia + c.larg / 2 + (c.moto ? .08 : .25) || !cont && Math.abs(o.lat - v.off[f]) < o.meia + c.larg / 2 + .05) && !(c.servico && o.policia)){ const g = o.s - o.len / 2 - c.s; if (g < 70){ acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g - (o.gente ? cont ? -S0 + .7 : 1.5 : 0), .1), c.v - (o.v || 0))); if (g < 6){ c.presoEm = o; if (o.gente && !c.chegou && !(c.distraido > 0)){ if (c.tParado > 1.6 && g < 5.5) buzina(c, .4 + c.pavio * .5); if (c.tParado > 6 + c.paciencia * .4) desvia(c, o); else if (cont) c.contorna = Math.max(c.contorna, t + 4); } } } }
           if (FX.pede && FX.pede.ate > t && FX.pede.c !== c && !c.servico){ const o = FX.pede.c, g = o.s - o.len - c.s; if (o.via === v && o.f !== f && g > -o.len * .5 && g < 14 && c.v < 7) acc = Math.min(acc, idm(c.v, v0, T, c.a, c.b, Math.max(g, .1), c.v)); }
           if (c.susto > 0){ c.susto -= dt; acc = Math.min(acc, -4); }
           const resta = v.len - c.s;
@@ -207,9 +208,15 @@ export function criaTransito({ mapa, frota, semente = 7, max = 80, fluxo = null 
       if (c.guincho){ if ((c.tGuincho = (c.tGuincho || 0) + dt) > (c.s - c.len < 0 ? 3 : 20)){ fila.poe({ tipo: 'guincho', id: c.id, x: c.x, z: c.z }); some(c, k); continue; } c.v = 0; c.trava = true; c.estado = 'batido'; c.tEst = 1; c.falou = true; }
       if (c.no && c.entrou && c.s - c.len >= 0) solta(c); if (c.s > c.len + 1) c.giroEnt = 0;
       if (t > c.proxTroca && c.estado === 'anda' && c.s > c.len && !c.reservou) pensaFaixa(c);
-      const alvoL = c.via.off[c.f] + c.abre + (c.contorna > t ? c.lado * 1.3 : 0), d = alvoL - c.lat; if (Math.abs(d) > .02){ const vl = lim(d * 1.4, -1.1, 1.1) * Math.min(1, .25 + c.v / 4); c.lat += vl * dt; c.rumoLat = Math.atan2(vl, Math.max(c.v, 2.5)); } else { c.rumoLat = 0; if (c.pisca && c.giro === 0) c.pisca = 0; }
+      const alvoL = c.via.off[c.f] + c.abre + (c.contorna > t ? c.latDesvio : 0), d = alvoL - c.lat; if (Math.abs(d) > .02){ const vl = lim(d * 1.4, -1.1, 1.1) * Math.min(1, .25 + c.v / 4); c.lat += vl * dt; c.rumoLat = Math.atan2(vl, Math.max(c.v, 2.5)); } else { c.rumoLat = 0; if (c.pisca && c.giro === 0) c.pisca = 0; }
       posiciona(c); }
   }
+  // pessoa parada na frente: depois de buzinar, sai para o lado que tiver asfalto, a 45 cm dela, devagar, e só anda para a frente quando já está fora do corpo dela.
+  // Sem lugar dos dois lados, ou com carro vindo ali, continua parado
+  function desvia(c, o){ const v = c.via, w = o.meia + c.larg / 2 + .45, base = v.off[c.f], um = v.nf === 1, op = v.oposta, a = Math.min(...v.off.slice(0, v.nf)) - (um ? op && v.zona === 'Augusta' ? 3.2 : 1.2 : .5), b = Math.max(...v.off.slice(0, v.nf)) + (um ? .9 : .5); let m = null;
+    for (const s of [Math.sign(c.lat - o.lat) || 1, -(Math.sign(c.lat - o.lat) || 1)]){ const l = o.lat + s * w; if (l < a || l > b) continue; let livre = true; for (let f = 0; f < v.nf; f++) if (f !== c.f && Math.abs(v.off[f] - l) < 2.1) for (const q of F(v, f).l) if (q.s > c.s - c.len - 6 - q.v * 1.5 && q.s - q.len < c.s + 14) livre = false;
+      if (livre && um && op && l - c.larg / 2 < a + 2.4 - (v.zona === 'Augusta' ? 0 : 9)) for (let f = 0; f < op.nf; f++) for (const q of F(op, f).l){ const d = op.len - q.s - c.s; if (d > -8 && d < 30 + q.v * 3) livre = false; } if (livre){ m = l; break; } }
+    if (m === null) return; c.latDesvio = m - base; c.contorna = t + 10; c.lado = Math.sign(c.latDesvio) || 1; }
   function vizinha(v, f, c){ let m = v.vmax; for (const o of F(v, f).l) if (o.s > c.s - 3 && o.s - o.len < c.s + 14) m = Math.min(m, o.v); return m; }
   function estreito(v, c){ let m = 99; for (let f = 0; f < Math.min(2, v.nf); f++) for (const o of F(v, f).l) if (o.s > c.s - 1 && o.s - o.len < c.s + 25 && Math.abs(o.lat - v.off[v.cor]) - o.larg / 2 < c.larg / 2 + .1) m = Math.min(m, o.s - o.len - c.s); return m; }
   function pensaFaixa(c){
