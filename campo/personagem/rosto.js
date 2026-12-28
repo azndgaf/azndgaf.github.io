@@ -264,7 +264,7 @@ void main(){ vec3 n=normalize(nor); float x=rr.x,y=rr.y,z=rr.z; gF=(uModo==0||uM
  float top=smoothstep(uOY+.10,uOY+.56,y+.10*smoothstep(.9,.3,z)*0.),L=mix(uLL,uLT,top)*(.66+.46*rnd.w); if(uModo<2||uModo>3) L*=mix(1.,smoothstep(uOY-.75,uOY+.42,y),uFade); if(gF>.5) L=min(L,mix(.24,.40,uFranja)+.06*rnd.y);
  float fin=1.; if(uModo!=2&&uModo!=3){ float ax=abs(x),rec=uEntr*(.06+.34*exp(-q2((ax-.36)/.14))+.10*uEntr)*smoothstep(.68,.44,ax)*smoothstep(.90,1.06,z),cor=exp(-(q2(x/.40)+q2((z-.12)/.42)+q2((y-uTopoR)/.40)));
   float fx=x/.165,fk=floor(fx+.5),fu=(fx-fk); if(uModo==6&&abs(fu)>.33){gl_Position=vec4(2.,2.,2.,1.);return;} if((uModo==4&&y<uOY-.10&&z<.85)||aF<rec+(rnd.z-.5)*.12*min(1.,uEntr*2.)||rnd.x<uCalv*cor*1.25||fract(rnd.y*7.31+rnd.z)<uRalo*smoothstep(uOY+.2,uOY+.6,y)){gl_Position=vec4(2.,2.,2.,1.);return;}
-  float pel=smoothstep(rec-.03,rec+.12,aF); L*=mix(uModo==4||uModo==5?.88:mix(.30,1.,step(.6,rnd.w)),1.,pel); if(uModo==5) L*=1.; fin=mix(uModo==5?.35:.55,1.,pel)*(1.-.30*uRalo); }
+  float pel=smoothstep(rec-.03,rec+.12,aF); L*=mix(uModo==4||uModo==5?.88:mix(.30,1.,step(.6,rnd.w)),1.,pel); if(uModo==5) L*=1.; fin=mix(uModo==5?.35:.40,1.,pel)*(1.-.30*uRalo); }
  float t=position.y; vec3 p=ponto(t,n,dir,b,L),p2=ponto(min(t+.05,1.06),n,dir,b,L),tg=normalize(p2-p+1e-6);
  vec4 mv=modelViewMatrix*vec4(p,1.); vec3 vt=normalize(mat3(modelViewMatrix)*tg),lado=normalize(cross(vt,vec3(0,0,1))+vec3(1e-5,0,0)); mv.xyz+=lado*position.x*uLarg*fin*(1.-.75*t*t)*(.7+.6*rnd.y);
  vT=t;vS=position.x;vTg=normalize(mat3(modelMatrix)*tg);vNr=normalize(mat3(modelMatrix)*n);vV=normalize(cameraPosition-(modelMatrix*vec4(p,1.)).xyz);vRd=vec4(rnd.x,gR.x,rnd.z,rnd.w); gl_Position=projectionMatrix*mv; }`;
