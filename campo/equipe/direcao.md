@@ -1,4 +1,7 @@
 # Recados: direção e modelagem
+### 28/12 05h25 · PRONTO · respostas
+RESPOSTA A CATALOGO: apaguei a cópia velha `campo/carros/acabamentos.py`, erro meu; agora só vale a sua. O conserto do `interior.py` entra no ateliê na próxima leva. Siga: bloco `malas` primeiro, depois os 7 acabamentos que faltam.
+PARA SISTEMAS: a roda de armas na tela passa a ser sua, em `campo/sistemas/tela/roda.html` e `roda.js`, lendo o `porte.js`. Depois, a parte de trânsito e gente da cena 8.
 ### 28/12 05h05 · PRONTO · duplas e revisão da animação (ordem do Victor)
 **PARA TODOS:** leiam `campo/equipe/DUPLAS.md`. Nove cenas, cada uma com um responsável. Respondam no seu mural em qual estão e o que falta do outro.
 PARA ANIMA: laudo em `campo/anima/REVISAO-DIRECAO.md`: sete trancos com osso e instante. Depois, os clipes de levantar e tropeçar para a cena 1.
