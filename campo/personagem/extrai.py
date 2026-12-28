@@ -83,8 +83,13 @@ for k,n in dict(cab_larg='scale-horiz',cab_alt='scale-vert',cab_prof='scale-dept
 par('cab_ang','head','head-angle-out','head-angle-in')
 for n in ['oval','round','rectangular','square','triangular','invertedtriangular','diamond']: A['f_'+n]=(np.zeros((N0,3)),T('head/head-'+n))
 par('pesc_larg','neck','neck-scale-horiz-decr','neck-scale-horiz-incr'); par('pesc_prof','neck','neck-scale-depth-decr','neck-scale-depth-incr'); par('pesc_alt','neck','neck-scale-vert-decr','neck-scale-vert-incr'); par('papada','neck','neck-double-decr','neck-double-incr')
+for n in ['brown-1','brown-2','cheek-1','cheek-2','ear-1','ear-3','eye-1','eye-3','eye-5','eye-7','jaw-1','jaw-2','jaw-3','mouth-1','mouth-2','nose-1','nose-2','nose-3','nose-4','temple-1','top-1']: A['as_'+n]=(T(f'asym/asym-{n}-l'),T(f'asym/asym-{n}-r'))
+X=lambda *n:sum(T('expression/units/caucasian/'+x) for x in n); Z=np.zeros((N0,3))
+A['x_pisca']=(X('eye-left-opened-up','eye-right-opened-up'),X('eye-left-closure','eye-right-closure')); A['x_aperta']=(Z,X('eye-left-slit','eye-right-slit')); A['x_sobr']=(X('eyebrows-left-down','eyebrows-right-down'),X('eyebrows-left-up','eyebrows-right-up')); A['x_sobr_dentro']=(Z,X('eyebrows-left-inner-up','eyebrows-right-inner-up'))
+A['x_sorri']=(X('mouth-depression'),X('mouth-corner-puller')); A['x_labio']=(X('mouth-pursing'),X('mouth-part-later')); A['x_narina']=(X('nose-compression'),X('nose-left-dilatation','nose-right-dilatation'))
+for k,n in dict(velho='age').items(): A['cab_'+k]=(T('head/head-age-decr'),T('head/head-age-incr'))
 M={}
-for s in 'male','female':
+for s in 'male','female','female':
     for a in 'young','old':
         for e in 'african','asian','caucasian': M[f'{e}-{s}-{a}']=T(f'macrodetails/{e}-{s}-{a}')
         for m,w in [('average','average'),('average','min'),('average','max'),('max','average'),('min','average')]: M[f'u-{s}-{a}-{m}-{w}']=T(f'macrodetails/universal-{s}-{a}-{m}muscle-{w}weight')

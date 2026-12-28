@@ -9,3 +9,11 @@ Abrir `index.html` por um servidor (usa three r160 do jsdelivr). Arrastar uma pa
 
 ## Falta para virar o personagem do jogo
 Corpo inteiro com esqueleto (a mesma malha tem o corpo todo), dentes e boca que abre para falar, roupa por peça com tecido, cabelo mais leve para andar na rua (assar em cartões), cabelo longo respeitando os ombros, sombra do cabelo na testa.
+
+## Versão 2 (27/12, 21:16)
+
+Pele: linhas de idade desenhadas onde a pele dobra (testa, glabela, pés de galinha, sob os olhos, bigode chinês, canto da boca, lábios, pescoço), sardas com tamanho e área, pintas, manchas de sol, espinhas, vitiligo, 5 cicatrizes, poros, corado por zona. Idade puxa tudo isso sozinha.
+Cabelo: 15 cortes em fios (até 44 mil), mechas por fio guia; cacho e trança usam fita de 30 segmentos, o resto 7. Comprimento de cima e dos lados, volume, onda, mechas, frizz, franja, risca, entradas, grisalho, pontas coloridas, qualquer cor.
+Barba: 7 desenhos, densidade, comprimento, grisalha. Maquiagem, óculos, brinco, corrente, 5 peças de roupa, assimetria, expressão, piscar.
+`PJ.S` é o personagem inteiro em JSON. No jogo: usar a versão completa só na tela de criação e no close; na rua, assar textura e trocar os fios por cartões.
+Falta: corpo inteiro com esqueleto, roupa por peça, cabelo comprido sobre o ombro.
