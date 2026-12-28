@@ -308,3 +308,13 @@ Poste redondo: `soltos.fixoForma(giro([[0, .1], [3, .1]]), x, y, z, { mat: 'conc
 
 ## Carro contra moto
 Com `Moto` e `Carro` no mesmo `Mundo`, a pancada forte solta os dois: `m.caida` fica verdadeiro, `m.corpo` é a moto como corpo rígido (sem o peso do piloto) e sai o evento `queda`. Quem recebe cria o piloto: `mundo.poePessoa(Pessoa.doPiloto(evento, quem))`. O corpo já bate na moto (`m.solido()`), no carro e no chão. Evento novo: `moto_bateu` `{ v, x, y, z, E, alvo }`. Teste: `testes/carro-moto.mjs`.
+
+## A batida por dentro do carro (`choque.js`, com `cabines.json`)
+```js
+const o = new Ocupante({ cabine: cabines['421'], cinto: true, airbag: false, dirige: true });
+o.bate(daFisica(dvx, dvy, dvz));        // mudança de velocidade do carro na pancada (m/s, eixos da Física)
+const s = o.passo(dt);                  // todo quadro; custa zero quando não há batida
+// s.bacia, s.tronco, s.pescoco, s.cabeca, s.pos, s.maos ('aro', 'escorrega', 'solta'), s.tonto, s.apagou, s.volta, s.largado
+for (const e of o.eventos.splice(0)) … // toque, pancada (ponto, normal, força), vidro (teia ou estoura), airbag, maos, fim
+```
+Eixos da Animação: +X esquerda, +Y cima, +Z frente. Criança: `bate()` devolve `false` e nada se mexe. Teste: `testes/choque.mjs`.

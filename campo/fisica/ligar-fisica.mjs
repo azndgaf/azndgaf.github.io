@@ -13,7 +13,7 @@ if (le('assets/carros/carros.json') === null) falta.push('assets/carros/carros.j
 const V = (le('js/dirigir.js').match(/shared\.js\?v=(\d+)/) || [])[1]; if (!V) falta.push('js/dirigir.js: número da versão nos imports (shared.js?v=NN)');
 
 // ---- 1) módulos: a raiz é o que o jogo chama ou vai chamar; o resto vem pelos imports
-const modulos = new Set(), junta = (n) => { if (modulos.has(n)) return; modulos.add(n); for (const m of fs.readFileSync(path.join(AQUI, n + '.js'), 'utf8').matchAll(/from '\.\/([\w-]+)\.js'/g)) junta(m[1]); }; ['ponte-jolt', 'corpo', 'moto', 'entrega', 'parkour', 'pronto', 'masp', 'sintomas', 'motorista', 'ar', 'pisos', 'volante'].forEach(junta);
+const modulos = new Set(), junta = (n) => { if (modulos.has(n)) return; modulos.add(n); for (const m of fs.readFileSync(path.join(AQUI, n + '.js'), 'utf8').matchAll(/from '\.\/([\w-]+)\.js'/g)) junta(m[1]); }; ['ponte-jolt', 'corpo', 'moto', 'entrega', 'parkour', 'pronto', 'masp', 'sintomas', 'motorista', 'ar', 'pisos', 'volante', 'choque', 'pecas', 'materiais'].forEach(junta);
 const doJogo = (s) => s.replace(/(['"])\.\/f_([\w-]+)\.js(?:\?v=\d+)?\1/g, "'./$2.js'"), paraJogo = (s) => s.replace(/from '\.\/([\w-]+)\.js'/g, (_, m) => `from './f_${m}.js?v=${V}'`);
 const git = (...a) => { try { return execFileSync('git', ['-C', AQUI, ...a], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 for (const m of modulos){ const f = `js/f_${m}.js`, novo = paraJogo(fs.readFileSync(path.join(AQUI, m + '.js'), 'utf8')), velho = le(f); if (velho === novo) continue;
@@ -31,6 +31,8 @@ for (const n of fs.readdirSync(path.join(AQUI, '../carros/prontos')).filter((n) 
   const a = ficha(i.catalogo, i.ajuste), b = ficha(o, aj), num = (f) => JSON.stringify([f.massa, f.h, f.k, f.c, f.arb, f.marchas, f.motor, f.CdA, f.bitola, f.R, f.vira, f.lento, f.classe, f.tracao, f.respira]); if (num(a) !== num(b)) falta.push(`${j.id}: a ficha resumida não dá o mesmo carro (campo novo em fichas.js? ponha em USA)`); fis[j.id] = { catalogo: o, ajuste: aj }; }
 for (const id in JSON.parse(le('assets/carros/fisica.json') || '{}')) if (!fis[id]) falta.push(`assets/carros/fisica.json: o jogo tem ${id} e eu não tenho`);
 { const t = JSON.stringify(fis); if (le('assets/carros/fisica.json') !== t) sai.set('assets/carros/fisica.json', t); }
+// as medidas de dentro de cada carro (choque.js) e a tabela única de matéria (materiais.js, pecas.js)
+for (const [de, para] of [['cabines', 'assets/carros/cabines.json'], ['materiais', 'assets/carros/materiais.json']]){ const t = JSON.stringify(L(`fisica/${de}.json`)); if (le(para) !== t) sai.set(para, t); }
 
 // ---- 3) trechos por texto
 const troca = (f, nome, marca, re, fn) => { const s = le(f); if (s === null){ falta.push(`${f}: não existe`); return; } if (s.includes(marca)) return; const n = typeof re === 'string' ? s.split(re).length - 1 : (s.match(new RegExp(re.source, re.flags.replace('g', '') + 'g')) || []).length; if (n !== 1){ falta.push(`${f}: ${nome} (${n ? n + ' trechos iguais' : 'o trecho mudou'})`); return; } sai.set(f, s.replace(re, fn)); };

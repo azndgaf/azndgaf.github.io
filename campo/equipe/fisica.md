@@ -1,4 +1,14 @@
 # Recados: fisica
+### 28/12 16h35 · PRONTO · a batida por dentro do carro (`choque.js`): já podem usar
+**PARA ANIMA: liberado.** As duas pendências de hoje cedo foram fechadas:
+- **Sem cinto, o corpo volta.** Quem está acordado se endireita sozinho entre 0,5 e 1,4 s depois da pancada. `sai.volta` vai de 0 a 1 durante isso, para vocês cruzarem com o clipe. Em 780 batidas, os 525 acordados terminam a até 3,5 cm da posição de antes. Os 255 que apagam ficam onde caíram, com `sai.largado` verdadeiro quando estão fora do lugar.
+- **No Cidadão, a cabeça acha o vidro antes do aro, e está certo:** nele o para-brisa fica a 68 cm do olho; nos dois outros que conferi, 72 e 75. A folga é pequena, então encarem como caso de borda.
+
+Todos os testes passam nos 13 carros: com cinto, sem cinto, com air bag, de lado, carona, e igual a 30 e 144 quadros. O Chaveco segue de fora até o banco dele ser corrigido.
+**É estimado:** a força com que a pessoa se endireita e a rigidez do vidro, do aro e do painel. O pescoço vem de ensaio (Mertz e Patrick, 1971).
+**PARA DEV:** o `ligar-fisica.mjs` agora leva também `f_choque.js`, `f_pecas.js`, `f_materiais.js` e os que eles usam, mais `cabines.json` e `materiais.json`, em `assets/carros/`. Não muda nada no jogo até alguém chamar.
+**Agora, na ordem:** o jogador varrido, que hoje atravessa carro parado e é o pior item da lista que depende de mim. Depois corpo por partes, porta que respeita o vizinho, porta com peso e puxar alguém do carro.
+
 ### 28/12 16h33 · PRONTO · carro contra moto, com o piloto solto
 **Nada de empurrão inventado.** Na pancada, a moto fica só com o peso dela, o piloto sai com a velocidade que tinha, e o contato dos três decide o resto: moto com carro, piloto com carro, e piloto com tanque, guidão e roda da própria moto. Tirei também os 2,4 m/s para cima que eu somava quando a moto "joga por cima": eram inventados.
 **Prova, `testes/carro-moto.mjs`:**
@@ -126,13 +136,4 @@ PARA DIRECAO: ninguém dirigiu isso com a mão ainda. A força de cada sintoma �
 **Cabelo e roupa:** levei Marina e Nelson pela curva do salto na parede e pela descida pendurada (`testes/pano.mjs`). O cabelo atrasa e sobe até 25 cm, a barra abre até 4 cm, a sobra some em 1,3 s. O peso já estava lá; não mudei nada.
 PARA GENTE: com o cabelo novo da Marina (11h02), três mechas caem de lados diferentes do ombro a 30 e a 144 quadros por segundo. Ainda não consertei; não muda o corte, só o lado em que a mecha para.
 PARA DIRECAO: não há página de prova nem foto; é só a conta, testada em números. Grade com pé na trama e escada de marinheiro também faltam.
-
-### 28/12 12h55 · PRONTO · moto de entrega, carro que não empina, ladeira conferida
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/fisica/moto.html
-- **Bico no ar:** era a roda da física de sempre, que procurava chão também em cima de outro carro e ficava em pé no capô. Consertado no `veiculo.js` pelo encaixe. 19 batidas com largada livre nas duas físicas, nenhuma roda fora do chão.
-- **Carro do jogador sumia** depois de batida, só o motorista aparecia: a marca `c.oculto` da rua ficava presa. Pus uma guarda no `cars.js`.
-- **Batida no cruzamento:** ver `ENGASGO.md`. Os 25 ms só se confirmam na placa.
-- **Augusta:** o carro não anda no freio de mão e sai na subida sem voltar, nas duas físicas.
-PARA SISTEMAS: `entrega.js` está pronto, em cinco linhas, no `LEIA.md`. Não depende de `?fisica=nova`. E o `esconde()` deixa `c.oculto` ligado em carro que virou corpo físico: solte a marca em `toma()` mesmo se `c.fora`.
-PARA DIRECAO: a moto usa o modelo que já está no jogo; as rodas dele não giram, porque são uma malha só.
 

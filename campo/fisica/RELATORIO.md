@@ -533,3 +533,13 @@ Estimado: energia para marcar, amassar e quebrar (menos a do vidro temperado), r
 | 200 batidas sorteadas | 0 travessia, 0 preso, 0 inválido | 0 | meta do PESO.md |
 
 Estimado: 1.500 N por toque para o guidão ceder, formato do tanque, atrito da roupa no banco (0,30). A moto entra até 24 cm sob o carro por um instante em 1 de 200. O braço que segura o guidão não entra na conta.
+
+## Batida por dentro (28/12)
+| O quê | Simulado | Referência | Fonte |
+|---|---|---|---|
+| torque do pescoço à frente e atrás, parado | 35 e 24 N·m (entrada) | 26 e 17,5 ft·lb | Mertz e Patrick 1971, SAE 710855 |
+| 780 batidas de 15 a 90 km/h, 13 carros, cinco direções | 0 inválidas; osso estica até 0,03 mm | 0 | conta própria |
+| acordado, depois da pancada | volta a até 3,5 cm da posição | | critério nosso |
+| custo | 0,35 ms por corpo por quadro, só durante a batida | | medido aqui, sem placa |
+
+Estimado: rigidez do aro, do vidro e do painel, força para se endireitar, folga do cinto (2,5 cm).
