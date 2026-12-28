@@ -49,13 +49,14 @@ estacionamento|ESTACIONE AQUI 24H|#123f8a|#ffffff|anton|1
 boteco|Lanches Zé Penumbra|#f4efe0|#a8201c|lobster|1
 bar|Clube Asfalto|#2a1238|#7af0d8|monoton|4
 roupa|Costura Reta|#b9c4b0|#26302a|abril|0
-cafe|PINGADO CENTRAL|#7a2f1a|#ffe8c0|bebas|2
+banco|Banco Kafta|#5a1626|#f3e4c4|abril|2
 mercado|Quitanda Sol na Laje|#2f8a3a|#ffe36a|lobster|1
 livraria|PÁGINA SOLTA|#f0e9da|#c0392b|bebas|0
-lanchonete|SUCO BRABO|#ff8a1f|#fff8e0|anton|0
-restaurante|KILO CERTO|#e8e2d0|#a8321c|alfa|1
+banco|SÃO TOMÉ|#5b2a86|#ffffff|righteous|0
+banco|TEDESCO|#123c2a|#e0ae2c|anton|1
 discos|33 ROTAÇÕES|#c8c0ae|#b02a20|bungee|2
-tatuagem|Pele de Papel|#22383a|#f0d8b0|abril|0
+banco|IOWNU|#101210|#b8f02c|bungee|0
+banco|Banco do Latino|#b8502e|#7fe0d4|shrikhand|0
 aviso|PUXE|#f4f4f0|#1a1a1a|anton|0
 aviso|ACEITAMOS CARTÃO|#f4f4f0|#1f4a9a|anton|0
 aviso|SEG A SÁB 9H ÀS 20H|#1a1a1a|#f4f4f0|anton|0`;

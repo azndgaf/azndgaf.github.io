@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Modela e assa as salas falsas (paralaxe). Uso: python3 salas.py [indices] [spp]. Saída: ../tex/sala_XX.webp, 512x512, vista de uma câmera a uma largura do vão."""
+"""Modela e assa as salas falsas (paralaxe). Uso: python3 salas.py [indices] [spp] [prof: refaz só a profundidade]. Saída: ../tex/sala_XX.webp, 512x512, vista de uma câmera a uma largura do vão."""
 import sys, os, math, random, subprocess, numpy as np, cv2
 A = os.path.dirname(os.path.abspath(__file__)); T = A+'/../tex'; TMP = '/tmp/salas'; os.makedirs(TMP, exist_ok=True)
 hexa = lambda h: [((int(h[i:i+2],16)/255+.055)/1.055)**2.4 if int(h[i:i+2],16) > 10 else int(h[i:i+2],16)/255/12.92 for i in (1,3,5)]
@@ -47,7 +47,7 @@ class S:
         subprocess.run([TMP+'/salas',f'{TMP}/{i}.txt',f'{TMP}/{i}.raw',str(spp),TMP],check=True)
         a = np.fromfile(f'{TMP}/{i}.raw',np.float32).reshape(512,512,4); z = a[...,3]; a = a[...,:3]; m = np.median(a.mean(2)); a = a*expo*.30/max(m,.02); a = a/(1+a*.35)*1.05
         o = (np.where(a<=.0031308,a*12.92,1.055*np.power(np.maximum(a,1e-9),1/2.4)-.055).clip(0,1)*255).astype(np.uint8)[...,::-1]
-        o = cv2.bilateralFilter(o, 5, 14, 2); cv2.imwrite(f'{T}/prof_{i:02d}.png', (z.clip(0,1)*255+.5).astype(np.uint8)); cv2.imwrite(f'{T}/sala_{i:02d}.webp', o, [cv2.IMWRITE_WEBP_QUALITY,84])
+        o = cv2.bilateralFilter(o, 5, 14, 2); so_prof = len(sys.argv) > 3; cv2.imwrite(f'{T}/prof_{i:02d}.png', (z.clip(0,1)*255+.5).astype(np.uint8)); so_prof or cv2.imwrite(f'{T}/sala_{i:02d}.webp', o, [cv2.IMWRITE_WEBP_QUALITY,84])
 GAR = ['#4a2a12','#1f4a22','#7a4a14','#c9b98a','#8a1f1a','#d8d4c4','#20252c','#b8791e']; LIV = ['#7a1f1c','#1f3a5a','#d8cba8','#2c5a3c','#c98a2c','#3a2a44','#e4ddcc','#8a4a2a','#20242a','#5a7a8a']
 PRO = ['#d23a2a','#e8c22c','#2a6ab8','#2c9a4c','#f0ece0','#e87a1c','#7a3a9a','#f4f0e8','#b81c2c','#3cb0b8']; ROU = ['#1c1d22','#5a6a7a','#b8a888','#7a2c2c','#e0dccf','#3a4a34','#c98a5a','#2c3a5a','#8a8a8a','#d8b8a0']
 def boteco():

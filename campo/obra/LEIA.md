@@ -1,0 +1,42 @@
+# Obra: a cidade em 3D
+
+Recebe os dados do Urbanista e ergue a rua: prédio, calçada, ladeira, mobília, fiação, luz e colisão. Primeira quadra: Rua Augusta, da Paulista à Rua Luís Coelho.
+
+**Ver voando:** abrir `ver.html` num servidor local (`python3 -m http.server` em `campo/obra`) ou por https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/obra/ver.html. N noite, C chuva, WASD voa.
+
+## Ligar no jogo
+```js
+import { criaObra } from './obra/js/carga.js';
+import { lit } from './shared.js';
+const dados = await (await fetch('obra/dados/quadra1.json')).json();
+const obra = await criaObra({ THREE, scene, base: 'obra/', dados, lit });   // lit é opcional; com ele a obra pega sol, sombra e LED do jogo
+// a cada quadro
+obra.atualiza(camera.position, dt);
+obra.ambiente({ noite: 1 - U.day.value, molha: U.wet.value, chuva: U.rain.value, acesas: .4 });
+// física e gente
+obra.dentroDaObra(x, z)  // aqui vale o chão da obra, não o groundH
+obra.altura(x, z)        // pista, sarjeta, guia, calçada, rampa e raiz, em metros; 2,6 µs
+obra.colisores(x, z, 40) // caixas {x,z,hx,hz,ang,y0,y1} e cilindros {x,z,r,y0,y1}; ang = giro do eixo x para o z
+```
+**Tirar da main antes:** chão e lajes do `ground.js` entre x = 545 e 600, de z = 24 em diante; e em `osm_leste.js` os retângulos que começam em `[508.9, [511, [516.3, [531.7, [577.6, [584.1, [586.9, [594.3, [596.6, [603.4`. Os prédios 1693 e 1712 da main ficam: a obra faz só o embasamento deles, que a ladeira descobre.
+**Três coisas do jogo que não valem aqui:** o reflexo plano do asfalto (a rua é inclinada, o molhado é do próprio material), a grade de postes a cada 32 m do `LAMP` e o `vitrineLight`. A obra traz a própria luz num mapa que anda com a câmera.
+
+## Como funciona
+| Arquivo | Papel |
+|---|---|
+| `js/predio.js` | `predio(malha, recorte, lote, nivel, altura)`: sobrado, anos40, anos60, galeria, comercial (anos 80), hotel, atual, vidro, estacionamento; e `fundo` |
+| `js/rua.js` | uma função de altura só, usada por malha, prédio, mobília e física. Guia com canto arredondado sai do próprio cálculo |
+| `js/mobilia.js` | poste, fiação, árvore, orelhão, ponto, banca, lixeira, semáforo, placa, hidrante, tapume, bueiro, boca de lobo |
+| `js/material.js` | um material opaco e um de recorte para a cidade inteira; camadas em `sampler2DArray` |
+| `js/carga.js`, `js/operario.js` | células de 128 m construídas num Worker; um índice só por célula, então cada célula custa de 2 a 4 chamadas |
+| `ferramentas/` | assar texturas, letreiros e salas; `quadra1.py` (dados + acabamento); `testes.mjs`; `foto.mjs` (com `FURO=1` procura furo) |
+
+Níveis de detalhe do prédio: até 42 m, 120 m, 330 m e além. Lote novo: siga `dados/quadra1.json`. A mesma quadra sai igual em qualquer máquina (sorteio pelo `id` do lote).
+
+## O que ainda não está bom
+- Taxa de quadros **não medida**: aqui não há placa de vídeo.
+- A troca de nível é seca (com folga de 10%), sem pontilhado.
+- Manequim e gente dentro das salas são simples; de lado e colado no vidro, a sala mostra que é imagem.
+- O tijolo usa foto de placa de concreto recortada em fiada. Fotos pedidas ao dev em `ferramentas/fotos.json`.
+- Altura dos dois prédios entre z = 84 e 124 (lado par) é nossa: o contorno vem do OpenStreetMap e não aparece no GeoSampa.
+- Largura e ladeira da Luís Coelho: estimadas.

@@ -38,7 +38,7 @@ int main(int c,char**g){FILE*f=fopen(g[1],"r");int spp=atoi(g[3]);for(int i=0;i<
  #pragma omp parallel for schedule(dynamic,8)
  for(int y=0;y<S;y++)for(int x=0;x<S;x++){unsigned s=(y*S+x)*2654435761u+12345u;s|=1;V a=v(0,0,0);float zz=0;for(int k=0;k<spp;k++){
   V pe=v(((x+rf(&s))/S-.5f)*W,(1-(y+rf(&s))/S)*H,0),o=v(0,H*.5f,W),d=norm(sub(pe,o));o=add(pe,mul(d,1e-3f));V th=v(1,1,1),L=v(0,0,0);
-  int esp=1;for(int b=0;b<6;b++){Hit h=trace(o,d);if(b==0)zz+=fminf(h.p<0?D:-(o.z+d.z*h.t),D);if(h.p<0){L=add(L,had(th,v(AMB[0],AMB[1],AMB[2])));break;}P*p=&pr[h.p];V al=p->cor;if(p->tex>=0){int u=(int)floorf(h.u/p->esc*1024)&1023,w=(int)floorf(h.w/p->esc*1024)&1023;unsigned char*q=tx[p->tex]+3*(w*1024+u);al=had(al,v(L2[q[0]]*4,L2[q[1]]*4,L2[q[2]]*4));}
+  int esp=1;for(int b=0;b<6;b++){Hit h=trace(o,d);if(b==0){Hit g=h;V oo=o;for(int e=0;e<12&&g.p>=0&&(pr[g.p].em>1||(pr[g.p].t==2&&pr[g.p].h.x<.012f));e++){oo=add(oo,mul(d,g.t+2e-3f));g=trace(oo,d);}zz+=fminf(g.p<0?D:-(oo.z+d.z*g.t),D);}if(h.p<0){L=add(L,had(th,v(AMB[0],AMB[1],AMB[2])));break;}P*p=&pr[h.p];V al=p->cor;if(p->tex>=0){int u=(int)floorf(h.u/p->esc*1024)&1023,w=(int)floorf(h.w/p->esc*1024)&1023;unsigned char*q=tx[p->tex]+3*(w*1024+u);al=had(al,v(L2[q[0]]*4,L2[q[1]]*4,L2[q[2]]*4));}
    if(p->em>0){if(p->em<=1||esp)L=add(L,had(th,mul(al,b==0?fminf(p->em,3.f):fminf(p->em,8.f))));if(p->em>1)break;}
    V n=h.n;o=add(add(o,mul(d,h.t)),mul(n,1e-3f));float co=-dot(n,d),fr=p->brilho*(.06f+.94f*powf(1-fmaxf(co,0),5));if(rf(&s)<fr){d=add(d,mul(n,2*co));V j=v(rf(&s)-.5f,rf(&s)-.5f,rf(&s)-.5f);d=norm(add(d,mul(j,.06f)));if(dot(d,n)<=0)break;esp=1;}
    else{th=had(th,al);esp=0;

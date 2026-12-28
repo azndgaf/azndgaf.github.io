@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Junta o levantamento do Urbanista (campo/cidade/dados/augusta-levantamento.json) com o acabamento criado aqui e escreve dados/quadra1.json:
+Rua Augusta, lado do centro, da Paulista (z = 24) à Rua Luís Coelho (z = 177). Lugar, frente, altura, recuo, uso, ladeira, largura, poste, árvore e lixeira: levantamento.
+Época, material, cor, estado, térreo e letreiro: criação nossa, pela regra do FACHADAS.md (mistura de referências da época, sem copiar prédio nenhum)."""
+import json, os, math
+A = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(A+'/../../cidade/dados/augusta-levantamento.json')); R = L['ruas'][0]
+E = [(e, m, c) for e, m, c in zip(R['eixo'], R['meia'], R['calcada']) if 28 < e[1] < 205]
+# na boca, a rua sai com a largura que a main já tem (7,5 m de cada lado) e chega à medida oficial em z = 37
+eixo = [[571,24,0],[571,26.5,0]]+[e for e,_,_ in E]; meia = [[7.5,7.5],[7.4,7.3]]+[m for _,m,_ in E]; calc = [[2.5,2.5],[2.5,2.6]]+[c for _,_,c in E]; meia[2] = [7.0,6.4]
+yL = -6.41
+D = dict(formato='obra-1', sobre='Rua Augusta, da Paulista à Rua Luís Coelho. Eixos do jogo: x rumo à Consolação, z rumo ao centro, y para cima, metros.',
+  licenca='Lote, altura, ladeira, largura, árvore e poste: GeoSampa, Prefeitura de São Paulo, CC BY-SA 4.0 (este arquivo segue a mesma licença). Dois contornos (o1, o2): © colaboradores do OpenStreetMap, ODbL.',
+  emenda=dict(z=24, y=0, x=[545,600]), ruas=[dict(id='augusta', nome='Rua Augusta', tipo='secundaria', piso='asfalto', faixas=3, mao='dupla', sentido=1, eixo=eixo, meia=meia, calcada=calc),
+  dict(id='luis-coelho', nome='Rua Luís Coelho', tipo='local', piso='asfalto', faixas=2, mao='unica', sentido=1, eixo=[[536,177.3,yL],[567.34,178.0,yL],[604,178.9,yL]], meia=[[4.4,4.4]]*3, calcada=[[2.6,2.6]]*3, nota='largura e ladeira da travessa: estimadas')], lotes=[], fundos=[], mobilia=[])
+loja = lambda w, ramo, **k: dict(tipo='loja', larg=w, ramo=ramo, **k); porta = lambda w=1.8, **k: dict(tipo='portaria', larg=w, **k); sala = lambda w: dict(tipo='sala', larg=w); gar = lambda w=3: dict(tipo='garagem', larg=w)
+AC = { # acabamento por número oficial
+ 'i1655': dict(tipo='comercial', decada=1984, material='granilite', cor='#b9ad97', estado=.35, terreo=[sala(7), gar(3.4), porta(4.2), sala(7), sala(5)]),
+ 'i1619': dict(tipo='vidro', decada=2014, andares=6, material='vidro', cor='#6f8791', estado=.05, terreo=[loja(7.2,'roupa'), porta(4.6), loja(8,'restaurante')]),
+ 'i1603': dict(tipo='sobrado', decada=1931, material='reboco', cor='#9c4a3c', estado=.65, terreo=[loja(4.7,'tatuagem'), porta(1.2), loja(1.9,'chaveiro', fechada=True)]),
+ 'i1593': dict(tipo='sobrado', decada=1948, material='reboco', cor='#cdbb94', estado=.6, terreo=[loja(4.6,'boteco', aberta=True), porta(1.0), loja(1.9,'chaveiro')]),
+ 'i1585': dict(tipo='anos60', decada=1961, andares=4, material='pastilha', cor='#7fa6a0', estado=.5, terreo=[loja(5.1,'livraria'), porta(1.8)]),
+ 'i1577': dict(tipo='estacionamento', decada=1970, material='reboco', cor='#d2cdbf', estado=.55, terreo=[]),
+ 'i1563': dict(tipo='sobrado', decada=1927, material='reboco', cor='#d9c9a3', estado=.45, terreo=[loja(5.4,'barbearia'), porta(1.3)]),
+ 'i1559': dict(tipo='sobrado', decada=1938, material='reboco', cor='#3f5f57', estado=.35, esquina='esquerda', terreo=[loja(6.4,'boteco', aberta=True)]),
+ 'p1680': dict(tipo='galeria', decada=1968, andares=2, material='concreto', cor='#c9c2ae', estado=.4, terreo=[loja(7,'papelaria'), dict(tipo='galeria', larg=5.6), loja(7,'discos')]),
+ 'p1638': dict(tipo='sobrado', decada=1950, andares=2, material='reboco', cor='#e4dccb', estado=.4, terreo=[loja(5.4,'cafe'), porta(1.2), loja(3.2,'brecho')]),
+ 'o1': dict(tipo='anos40', decada=1943, material='reboco', cor='#a8a493', estado=.5, terreo=[loja(4.6,'instrumentos'), porta(1.9), loja(4.4,'lanchonete', aberta=True), loja(4.4,'roupa')]),
+ 'o2': dict(tipo='hotel', decada=1947, material='reboco', cor='#b98d6a', estado=.55, terreo=[loja(5.6,'restaurante'), porta(4.2, hotel=True), loja(5.8,'mercado')]),
+ 'p1594': dict(tipo='anos60', decada=1958, material='pastilha', cor='#b7a07c', estado=.5, terreo=[loja(3.9,'salao'), porta(2.2), loja(3.3,'bar', aberta=True)]),
+ 'p1562': dict(tipo='anos60', decada=1955, esquina='direita', material='pastilha', cor='#6f86a3', estado=.45, terreo=[sala(5.2), sala(5.2), porta(3.2), sala(5.2), gar(3.4), sala(5.2)]),
+}
+osm = lambda i, z0, z1, x0, x1, h, n: dict(id=i, lado_obra='leste', numero=None, frente=[[x0,z0],[x1,z1]], fundo=30, altura_m=h, andares=n, uso='comércio', ja_no_jogo=False, fonte='OpenStreetMap (contorno); ausente no GeoSampa; altura nossa: CONFIRMAR')
+fonte = [l for l in L['lotes'] if l['rua']=='augusta-centro' and l['frente'][0][1] < 172 and l['id'] != 'p1522'] + [osm('o1',84.3,103.6,576.4,575.9,15.4,4), osm('o2',104.0,124.3,575.85,575.25,24.5,7)]
+for l in fonte:
+    a = AC.get(l['id'], {}); f = l['frente']; h = max(l['altura_m'], 3.7) if l['andares'] == 1 and a.get('tipo') != 'estacionamento' else l['altura_m']
+    o = dict(id=l['id'], numero=l['numero'], rua='augusta', lado=l['lado_obra'], frente=f, fundo=min(l['fundo'], 40), altura_m=h, andares=l['andares'], uso=l['uso'], comercio_no_terreo=l.get('comercio_no_terreo'), fonte=l['fonte'] if isinstance(l['fonte'], str) else 'GeoSampa; acabamento nosso')
+    if l['ja_no_jogo']: o.update(tipo='base', ja_no_jogo=True, decada=1980, material='concreto', cor='#b0aca0', estado=.4, terreo=[])
+    o.update(a); D['lotes'].append(o)
+D['lotes'].sort(key=lambda l: (l['lado'], l['frente'][0][1]))
+D['fundos'] = [dict(altura_m=f['altura_m'], contorno=f['contorno']) for f in L['fundos'] if 495 < sum(p[0] for p in f['contorno'])/len(f['contorno']) < 645 and 66 < sum(p[1] for p in f['contorno'])/len(f['contorno']) < 172]
+# ---------- mobília: posição do levantamento, assentada na distância certa da guia
+def em(z):
+    for i in range(len(eixo)-1):
+        a, b = eixo[i], eixo[i+1]
+        if a[1] <= z <= b[1]: t = (z-a[1])/(b[1]-a[1]); return a[0]+(b[0]-a[0])*t, [meia[i][k]+(meia[i+1][k]-meia[i][k])*t for k in (0,1)]
+M = D['mobilia']
+def m(t, lado, z, d, **k):
+    x, w = em(z); M.append(dict(tipo=t, x=round(x-w[0]-d if lado < 0 else x+w[1]+d, 2), z=round(z, 2), **k))
+G, H = -1, 1; dist = dict(poste=.42, arvore=.72, lixeira=.4, ponto_onibus=1.0); usados = []
+ruim = lambda s, z, r: any(a == s and abs(b-z) < r for a, b in usados)
+for q in L['mobilia']:
+    if not 27 < q['z'] < (189 if q['tipo'] == 'poste' else 171) or q['tipo'] not in dist: continue
+    s = G if q['lado'] == 'impar' else H; z = q['z']
+    if q['tipo'] == 'lixeira' and ruim(s, z, 9): continue
+    if q['tipo'] == 'arvore' and s == G and 146.5 < z < 151.5: continue
+    if q['tipo'] == 'arvore' and ruim(s, z, 1.6): z += 1.4
+    usados.append((s, z)); i = len(M)
+    if q['tipo'] == 'poste': m('poste', s, z, .42, giro=90 if s < 0 else -90, luz=True)
+    elif q['tipo'] == 'arvore': m('arvore', s, z, .72, porte=[.55,.8,.45,.95,.65,.35][i % 6] if s > 0 else [.7,.5,.9][i % 3])
+    elif q['tipo'] == 'ponto_onibus': m('ponto', s, z, 1.0, giro=90 if s < 0 else -90)
+    else: m('lixeira', s, z, .4, giro=90 if s < 0 else -90)
+# o levantamento não traz poste do lado par entre z 24 e 174; a luz dali vem de poste só de iluminação, nosso, a cada 32 m
+for z in (40, 72, 96, 131, 166.5, 187): m('poste', H, z, .42, giro=-90, luz=True, so_luz=True)
+m('banca', H, 58, 3.4, giro=-90); m('orelhao', H, 112.5, .6, giro=90); m('orelhao', G, 137.4, .6, giro=-90)
+m('semaforo', G, 169.6, .5, giro=90, espelho=True); m('semaforo_ped', H, 169.9, .4, giro=-90); m('caixa_eletrica', G, 172.2, .8, giro=90)
+m('placa_rua', G, 170.8, 1.5, giro=0, nomes=['RUA AUGUSTA']); m('placa_rua', H, 170.8, 1.5, giro=0, nomes=['RUA LUÍS COELHO'])
+m('placa', G, 88, .4, giro=0, qual='proibido_estacionar'); m('placa', H, 121, .4, giro=0, qual='velocidade_40'); m('placa', G, 152.5, .4, giro=0, qual='proibido_estacionar'); m('hidrante', H, 78, .5, giro=0)
+# limite do mapa, até o dev abrir a quadra seguinte: tapume de obra
+M += [dict(tipo='tapume', x=566.5, z=190, giro=180, larg=24), dict(tipo='tapume', x=546, z=177.5, giro=90, larg=17), dict(tipo='tapume', x=592, z=178.6, giro=-90, larg=17)]
+json.dump(D, open(A+'/../dados/quadra1.json','w'), ensure_ascii=False, separators=(',',':')); print(len(D['lotes']),'lotes',len(D['fundos']),'fundos',len(M),'peças', os.path.getsize(A+'/../dados/quadra1.json')//1024,'KB'); print([(l['id'],l['lado'],l['frente'],l['altura_m'],l['andares']) for l in D['lotes']])

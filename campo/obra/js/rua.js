@@ -10,13 +10,13 @@ export function criaChao(D){
   // projeção num eixo: distância com sinal (lat > 0 = lado de x maior para quem desce a Augusta), comprimento percorrido, altura e meia pista
   function proj(r, x, z){ const P = r.p, n = P.length; let bi = 0, bt = 0, bd = 1e18;
     for (let i = 0; i < n - 1; i++){ const a = P[i], c = P[i + 1], dx = c.x - a.x, dz = c.z - a.z, ex = x - a.x, ez = z - a.z; if (i && i < n - 2){ const l = Math.sqrt(bd) + c.s - a.s; if (ex * ex + ez * ez > l * l) continue; } let t = (ex * dx + ez * dz) / (dx * dx + dz * dz); if (t < 0){ if (i) t = 0; } else if (t > 1 && i < n - 2) t = 1; const qx = ex - dx * t, qz = ez - dz * t, d = qx * qx + qz * qz; if (d < bd){ bd = d; bi = i; bt = t; } }
-    const a = P[bi], c = P[bi + 1], l = c.s - a.s, k = bt < 0 ? 0 : bt > 1 ? 1 : bt, cr = ((x - a.x) * (c.z - a.z) - (z - a.z) * (c.x - a.x)), D = Math.sqrt(bd), m = cr > 0 ? mix(a.md, c.md, k) : mix(a.me, c.me, k); return { lat: cr < 0 ? -D : D, s: a.s + l * bt, y: a.y + (c.y - a.y) * (bt < 0 && bi === 0 ? 0 : bt), m, d: D - m }; }
+    const a = P[bi], c = P[bi + 1], l = c.s - a.s, k = bt < 0 ? 0 : bt > 1 ? 1 : bt, cr = ((x - a.x) * (c.z - a.z) - (z - a.z) * (c.x - a.x)), D = Math.sqrt(bd), me = mix(a.me, c.me, k), w = me + mix(a.md, c.md, k), e = (cr < 0 ? -D : D) + me; return { lat: cr < 0 ? -D : D, me, w, s: a.s + l * bt, y: a.y + (c.y - a.y) * (bt < 0 && bi === 0 ? 0 : bt), m: w / 2, d: Math.max(-e, e - w) }; }
   const RAIO = 4.2;
   // tudo o que se sabe de um ponto: d < 0 na pista, 0 na guia, > 0 na calçada
-  function ponto(x, z){ let d = 1e9, sw = 0, sy = 0, dono = null, q = 0, dn = 0;
-    ruas.forEach((r, i) => { const p = proj(r, x, z), w = Math.pow(Math.pow(Math.max(p.d, 0), 2) + .4, -1.5) * (1 - Math.max(Math.min(p.d, 0), -3) * .5); sw += w; sy += w * p.y; if (p.d < 0) dn++; if (!dono || p.d < dono.d){ dono = p; q = i; }
+  function ponto(x, z){ let d = 1e9, sw = 0, sy = 0, dono = null, q = 0, dn = 0, d2 = 1e9;
+    ruas.forEach((r, i) => { const p = proj(r, x, z), w = Math.pow(Math.pow(Math.max(p.d, 0), 2) + .4, -2.2) * (1 - Math.max(Math.min(p.d, 0), -3) * .5); sw += w; sy += w * p.y; if (p.d < 0) dn++; if (!dono || p.d < dono.d){ if (dono) d2 = Math.min(d2, dono.d); dono = p; q = i; } else d2 = Math.min(d2, p.d);
       d = i ? Math.max(RAIO, Math.min(d, p.d)) - Math.hypot(Math.max(RAIO - d, 0), Math.max(RAIO - p.d, 0)) : p.d; });      // união com canto arredondado: é a curva da guia na esquina
-    return { d, base: sy / sw, p: dono, i: q, cruz: dn > 1 }; }
+    return { d, base: sy / sw, p: dono, i: q, cruz: dn > 1 || d2 < 2.7 }; }
   const f = (z) => em ? ss(em.z, em.z + 9, z) : 1;
   const hPista = (x, z, q = ponto(x, z)) => q.base + f(z) * (Math.min(-q.d, 5.5) * .019 - .022 * ss(-.6, -.15, q.d));
   const rampa = (x, z, d) => { let r = 0; for (const a of rampas){ const l = Math.abs((x - a.x) * a.tx + (z - a.z) * a.tz); if (l > a.l / 2 + 1.3) continue; if (Math.hypot(x - a.x, z - a.z) > a.l / 2 + 4) continue; r = Math.max(r, (1 - ss(a.l / 2, a.l / 2 + 1.25, l)) * (1 - ss(.15, a.f, d))); } return r; };
@@ -31,7 +31,7 @@ export function criaChao(D){
   function em_(r, s){ for (let i = 0; i < r.p.length - 1; i++) if (s <= r.p[i + 1].s || i === r.p.length - 2){ const a = r.p[i], b = r.p[i + 1], t = (s - a.s) / (b.s - a.s); return { x: mix(a.x, b.x, t), z: mix(a.z, b.z, t), tx: (b.x - a.x) / (b.s - a.s), tz: (b.z - a.z) / (b.s - a.s), me: mix(a.me, b.me, t), md: mix(a.md, b.md, t) }; } }
   for (const r of ruas) for (const s of r.fx){ const e = em_(r, s); for (const [k, m] of [[1, e.md], [-1, e.me]]) rampas.push({ x: e.x + e.tz * k * m, z: e.z - e.tx * k * m, tx: e.tx, tz: e.tz, l: 1.8, f: 1.5 }); }
   const dentro = (x, z, folga) => { for (const l of D.lotes){ const [a, b] = l.frente, L = Math.hypot(b[0] - a[0], b[1] - a[1]), tx = (b[0] - a[0]) / L, tz = (b[1] - a[1]) / L, u = (x - a[0]) * tx + (z - a[1]) * tz, w = (x - a[0]) * -tz + (z - a[1]) * tx; if (u > folga && u < L - folga && w < -folga && w > -l.fundo + folga) return l; } return null; };
-  return { D, ruas, ponto, proj, altura, hPista, hCalc, rampas, dentro, em: em_, arvores, LARG: 9 };
+  return { D, ruas, ponto, proj, altura, hPista, hCalc, rampas, dentro, em: em_, arvores, LARG: 17 };
 }
 // recorta um polígono [{x,z,...escala}] deixando lo <= campo <= hi
 function corta(P, c, lo, hi){ for (const [v, s] of [[lo, 1], [hi, -1]]){ if (!isFinite(v)) continue; const Q = []; for (let i = 0; i < P.length; i++){ const a = P[i], b = P[(i + 1) % P.length], da = (a[c] - v) * s, db = (b[c] - v) * s; if (da >= 0) Q.push(a); if (da * db < 0){ const t = da / (da - db), q = {}; for (const k in a) q[k] = a[k] + (b[k] - a[k]) * t; Q.push(q); } } P = Q; if (P.length < 3) return []; } return P; }
@@ -49,9 +49,9 @@ export function chao(m, ch, x0, z0, x1, z1, nd){
     if (dm > .3 && ch.dentro(a.x, a.z, .35) && ch.dentro(c.x, c.z, .35) && ch.dentro(b.x, b.z, .35) && ch.dentro(d.x, d.z, .35)) continue;
     const mx = (a.x + c.x) / 2, mz = (a.z + c.z) / 2, qm = ch.ponto(mx, mz), ru = ch.ruas[qm.i];
     for (const tri of [[a, b, c], [a, c, d]]){
-      let P = tri.map((p) => { const kk = qm.i + '|' + p.x + '|' + p.z; let r = GP.get(kk); if (!r){ r = ch.proj(ru, p.x, p.z); GP.set(kk, r); } return { x: p.x, z: p.z, d: p.d, s: r.s, l: r.lat, m: r.m }; }); P = corta(P, 'z', zmin, Infinity); if (!P.length) continue;
+      let P = tri.map((p) => { const kk = qm.i + '|' + p.x + '|' + p.z; let r = GP.get(kk); if (!r){ r = ch.proj(ru, p.x, p.z); GP.set(kk, r); } return { x: p.x, z: p.z, d: p.d, s: r.s, l: r.lat, e: r.lat + r.me, m: r.m }; }); P = corta(P, 'z', zmin, Infinity); if (!P.length) continue;
       const dn = Math.min(...P.map((p) => p.d)), dx = Math.max(...P.map((p) => p.d));
-      if (dn < 0){ const fx = ru.fx.length ? ru.fx.reduce((k, s) => Math.abs(s - P[0].s) < Math.abs(k - P[0].s) ? s : k) : 1e4; m.mat(T.PISTA, C.ASFALTO, [128, 128, 130], .5, qm.p.m / 20, (ru.faixas || 2) / 10); emite(corta(P, 'd', -1e9, 0), ch.hPista, (p) => [p.s, p.l, qm.cruz && !(Math.abs(P[0].s - fx) < 2.6) ? 900 : Math.max(-900, Math.min(900, p.s - fx)), p.d]); }
+      if (dn < 0){ const fx = ru.fx.length ? ru.fx.reduce((k, s) => Math.abs(s - P[0].s) < Math.abs(k - P[0].s) ? s : k) : 1e4; m.mat(T.PISTA, C.ASFALTO, [ru.mao === 'dupla' ? 255 : 0, Math.ceil((ru.faixas || 2) / 2) * 20, 130], .5, qm.p.w / 40, (ru.faixas || 2) / 10); emite(corta(P, 'd', -1e9, 0), ch.hPista, (p) => [p.s, p.e, qm.cruz ? 900 : Math.max(-900, Math.min(900, p.s - fx)), p.d]); }
       if (dx > 0 && dn < 0){ // face da guia
         const Q = []; for (let k = 0; k < P.length; k++){ const e = P[k], g = P[(k + 1) % P.length]; if (e.d < 0 !== g.d < 0){ const t = e.d / (e.d - g.d); Q.push([mix(e.x, g.x, t), mix(e.z, g.z, t), mix(e.s, g.s, t)]); } } if (Q.length === 2){ let [A, B] = Q; const gx = ch.ponto(mx + .1, mz).d - ch.ponto(mx - .1, mz).d, gz = ch.ponto(mx, mz + .1).d - ch.ponto(mx, mz - .1).d, lg = Math.hypot(gx, gz) || 1, n = [-gx / lg, 0, -gz / lg]; if ((B[0] - A[0]) * n[2] - (B[1] - A[1]) * n[0] < 0) [A, B] = [B, A]; m.mat(T.PAREDE, C.GRANITO, [166, 162, 154], .55, .1); const y = (p, h) => h(p[0], p[1]); m.sem = .5; const ya = y(A, ch.hPista) - .03, yb = y(B, ch.hPista) - .03, ta = y(A, ch.hCalc), tb = y(B, ch.hCalc); m.q([A[0], ya, A[1]], [B[0], yb, B[1]], [B[0], tb, B[1]], [A[0], ta, A[1]], { n, uv: [[A[2], 0], [B[2], 0], [B[2], .15], [A[2], .15]], aux: [.4, 9, 1, .5] }); } }
       if (dx > 0){ m.mat(T.PAREDE, C.GRANITO, [176, 172, 164], .5, .1); emite(corta(P, 'd', 0, .14), ch.hCalc, () => [.4, 9, 1, .5]);
