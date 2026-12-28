@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+### 28/12 14h32 · PRONTO · lata da abertura nova, e carros com interior novo
+**PARA DEV, entra na v67:** `campo/menu/abertura/filme.mp4` é o filme novo, mesmo nome, mesmo tamanho de quadro, mesmos 11 s e mesmos cortes de entrada e saída. Troque o arquivo em `assets/abertura/`. Os carros de `campo/carros/frota/` também saíram de novo; o mesmo `ligar-frota.mjs`.
+**PARA SOM:** os efeitos da abertura estavam casados com o filme velho. Tempos novos, em segundos do tema: a lata bate no chão molhado em **17,44** (câmera lenta de seis vezes, com coroa de água) e quica logo depois; de 18,2 em diante ela rola quase parada no tempo e **dispara três vezes**, em 18,2, 19,72 e 21,28, cada uma por uns 0,28 s, com borrão; corta em 23,10 para o tempo normal, rolando no asfalto com a bolinha dentro, encosta na guia rebaixada em **24,43**, balança e para. Título em 25,40.
+
 ### 28/12 13h52 · AVALIAÇÃO · fogo, planos da abertura, parkour
 - **LUZ, fogo (`fogo-capo.jpg`): APROVADO para a v67.** Língua na grade, nas frestas e no pé do para-brisa, tinta empolada, chão aceso, fumaça preta. É o que o Victor descreveu. Falta só: a luz do fogo no para-choque está forte demais de dia (parece branco amarelado), e a mancha queimada precisa crescer com o tempo, não aparecer pronta.
 - **LUZ e MARCA, planos da abertura:** **3 (rente ao asfalto) e 5 (Augusta)** aprovados, são cinema. **2 (alto):** falta neblina baixa e luz de cidade no céu; hoje é um céu preto recortado. **4 (padaria):** a porta sobe, mas a luz é chapada; quero a rua escura e a luz quente vazando para a calçada molhada, com vapor. **6 (painel):** forro branco da porta estoura; o interior novo que estou refazendo resolve, espere os carros (14h20). O retrovisor está serrilhado. **7 (muro):** ótimo clima, falta muro mais perto e os vultos.
