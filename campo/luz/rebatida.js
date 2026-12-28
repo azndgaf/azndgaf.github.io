@@ -76,9 +76,9 @@ export class Sondas {
 export const matTela = (uniformsLuz) => passe({ ...uniformsLuz, uCam: { value: new THREE.Matrix4() }, tCor: { value: null }, tProf: { value: null }, uPI: { value: new THREE.Matrix4() }, uP: { value: new THREE.Matrix4() }, uPx: { value: new THREE.Vector2() }, uSolV: { value: new THREE.Vector3(0, 1, 0) }, uCima: { value: new THREE.Vector3(0, 1, 0) }, uSolF: { value: 0 }, uAlt: { value: 0 } }, /* glsl */`
 ${GLSL_SOMBRA} uniform mat4 uCam; varying vec2 vUv;
 bool noSol(vec3 w){ int n = int(uSP.y + .5); for(int c = 0; c < n; c++){ vec3 p = sPos(c, w); vec2 e = abs(p.xy - .5); if(max(e.x, e.y) > .48) continue; return p.z - .0002 < sLe(c, floor(p.xy*uSR[c].z)); } return true; } uniform sampler2D tCor; uniform highp sampler2D tProf; uniform mat4 uPI, uP; uniform vec2 uPx; uniform vec3 uSolV, uCima; uniform float uSolF, uAlt;
-vec3 pos(vec2 uv){ vec2 tm = vec2(textureSize(tProf, 0)); uv = (floor(uv*tm) + .5)/tm; float z = textureLod(tProf, uv, 0.).r; vec4 p = uPI*vec4(vec3(uv, z)*2. - 1., 1.); return p.xyz/p.w; }
+vec3 pos(vec2 uv){ vec2 tm = vec2(textureSize(tProf, 0)); uv = (floor(uv*tm + .03) + .5)/tm; float z = textureLod(tProf, uv, 0.).r; vec4 p = uPI*vec4(vec3(uv, z)*2. - 1., 1.); return p.xyz/p.w; }
 void main(){
-  float z0 = textureLod(tProf, vUv, 0.).r; if(z0 >= .999999){ gl_FragColor = vec4(0., 0., 0., 1.); return; }
+  float z0 = textureLod(tProf, vUv + .03/vec2(textureSize(tProf, 0)), 0.).r; if(z0 >= .999999){ gl_FragColor = vec4(0., 0., 0., 1.); return; }
   vec3 P = pos(vUv); vec3 l = pos(vUv - vec2(uPx.x, 0.)), r = pos(vUv + vec2(uPx.x, 0.)), b = pos(vUv - vec2(0., uPx.y)), t = pos(vUv + vec2(0., uPx.y));
   vec3 dx = abs(l.z - P.z) < abs(r.z - P.z) ? P - l : r - P, dy = abs(b.z - P.z) < abs(t.z - P.z) ? P - b : t - P; vec3 N = normalize(cross(dx, dy));
   float dist = -P.z; vec2 c = mod(floor(gl_FragCoord.xy), 4.); float jit = (c.x*4. + mod(c.y*7. + c.x*5., 16.))/16.; jit = fract(jit + (c.y*4. + c.x)/16.);      // desenho fixo de 4x4 na tela, desfeito pelo borrão 4x4: sem grão e sem depender do tempo

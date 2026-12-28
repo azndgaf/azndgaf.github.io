@@ -64,5 +64,5 @@ ajustaJanelas(u, janelas, janelas.map((j) => luz.pelaJanela(j)));   // no jogo; 
 `luz.estado()` → `{solElev, dia, postes, chuva, nuvem, neblina, raio}` (0 a 1). `luz.postes()` → `[{x,y,z,tipo:'led'|'sodio'}]`, 140 hoje, para o zumbido do sódio. Viatura: `luz.vivas.push(giroflex(x,y,z,t))` a cada quadro; o vermelho está no máximo quando `sin(9t) = 1`.
 
 ## Luz assada e prova contra o Cycles
-O jogo carrega sozinho `dados/vao-15.*` (0,8 MB): luz rebatida do vão do MASP às 15h, traçada fora do jogo. É uma grade por posição no mundo, então serve a qualquer malha e **não usa segundo UV**. Vale só perto do sol das 15h; longe dele apaga aos poucos e voltam as sondas.
+O jogo carrega sozinho `dados/vao.*` (0,8 MB): luz rebatida do vão do MASP às 15h, traçada fora do jogo. É uma grade por posição no mundo, então serve a qualquer malha e **não usa segundo UV**. Vale só perto do sol das 15h; longe dele apaga aos poucos e voltam as sondas.
 Refazer (ferramentas de trabalho, com caminhos do contêiner escritos no topo): `prova/exporta.mjs` (tira a cena do jogo), `prova/alvo.py` (imagem-alvo), `prova/assa.py` (a grade), `prova/revela.py` (mede a diferença). Câmeras em `prova/cameras.json`; os trios antes, depois e alvo em `prova/par-*.jpg`.

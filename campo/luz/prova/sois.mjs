@@ -1,0 +1,2 @@
+// alturas do sol em que a luz é assada. uso: node sois.mjs saida.json
+import * as A from '../astro.js'; import fs from 'fs'; const S = ['07:30', '09:30', '12:00', '15:00', '17:30'].map((h) => { const [a, b] = h.split(':').map(Number), s = A.sol(new Date(Date.UTC(2026, 11, 28, a + 3, b))); const el = A.refrata(s.elev ?? s.el); console.log(h, s, A.paraCena(s.az, el).map((v) => +v.toFixed(2)).join()); return A.paraCena(s.az, el); }); fs.writeFileSync(process.argv[2], JSON.stringify(S));
