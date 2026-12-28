@@ -1,6 +1,6 @@
 // MOTO: uma linha (roda da frente e de trás), inclinação livre, guidão como única forma de equilibrar acima de uns 15 km/h. O contraesterço não é animação: sai da conta.
 // Referências: Cossalter (Motorcycle Dynamics), Sharp (1971), Pacejka (cap. de moto: força de cambagem). Inclinação positiva = direita.
-import { Corpo, G, GRAU, lim, suave, mistura } from './f_nucleo.js?v=69'; import { Pneu, novoPneu, aderencia } from './f_pneu.js?v=69'; import { torqueMotor } from './f_fichas.js?v=69';
+import { Corpo, G, GRAU, lim, suave, mistura } from './f_nucleo.js?v=70'; import { Pneu, novoPneu, aderencia } from './f_pneu.js?v=70'; import { torqueMotor } from './f_fichas.js?v=70';
 const RPM = Math.PI / 30, CV = 735.5, KG = 9.80665;
 // ESTIMADO de memória, menos onde o RELATORIO diz o contrário. raspa: inclinação em que a pedaleira encosta (graus)
 export const MOTOS = {

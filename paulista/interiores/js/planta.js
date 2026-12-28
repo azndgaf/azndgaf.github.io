@@ -1,5 +1,5 @@
 // Planta em quadradinhos de 15 cm: parede ocupa um quadradinho, porta e janela também. A luz usa a mesma grade, por isso não vaza de um cômodo para o outro.
-import { T, Malha } from './malha.js?v=69'; import { mad, metal, plast, ferro } from './moveis.js?v=69';
+import { T, Malha } from './malha.js?v=70'; import { mad, metal, plast, ferro } from './moveis.js?v=70';
 export const C = .15;
 // dois quartos dos anos 60, 72 m². Frente em z = 0 (rua). Tudo em quadradinhos; portas e janelas dizem em que parede estão
 export const DOIS_QUARTOS_60 = { nome: 'dois-quartos-60', nx: 67, ny: 19, nz: 48,

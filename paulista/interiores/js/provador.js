@@ -1,7 +1,7 @@
 // Corpo que troca de roupa de verdade: cada peça é uma malha do guarda-roupa da Gente, já cortada para este corpo, presa aos mesmos ossos.
 //   const corpo = await criaCorpo({ THREE, GLTFLoader, base: 'provador/caio/', artes: '../marca/', luz: casa.materiais.gente });
 //   await corpo.veste({ peca: 'camiseta', slot: 'cima', cor: '#1b1b1d', arte: 'camiseta-linha' });  corpo.tira('cima');  corpo.raiz é o que vai na cena e no Ator
-import { materialParte, novoBalanco } from '../../personagem/jogo.js?v=69';
+import { materialParte, novoBalanco } from '../../personagem/jogo.js?v=70';
 export async function criaCorpo({ THREE, GLTFLoader, base, artes = '../marca/', luz = (m) => m, manequim = false, camada = 0 }){
   const gl = new GLTFLoader(), g = (await gl.loadAsync(base + 'corpo.glb')).scene, bal = novoBalanco(), vestido = {}, arq = new Map(), art = new Map(); let ossos = null, liga = null; g.userData.balanco = bal; const cobre = { value: new THREE.Vector4(-1, -1, 9, 9) }, manga = { value: 0 };
   // pele que a roupa tapa não é desenhada: assim nada fura o pano quando o corpo dobra. x: barra da peça de cima; y: gola; z: barra da calça; w: cós

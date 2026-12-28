@@ -4,7 +4,7 @@
 //   m.giro = ângulo do volante em rad (+ esquerda): o carro desenha o aro com ele, e a mão está sempre em cima
 //   m.batida(dx, dz) = quanto a velocidade mudou, em m/s, nos eixos do carro (x esquerda, z frente). m.olho(pos, quat, dt) = câmera de dentro
 // Eixos do carro: +X esquerda, +Y cima, +Z frente, zero no chão entre os eixos. Não usa quadro-chave: serve a qualquer carro que diga onde está o volante e o banco.
-import * as THREE from 'three'; import { medeMao, fecha, veste, toro, bola, MOLE, ABERTA } from './maos.js?v=69';
+import * as THREE from 'three'; import { medeMao, fecha, veste, toro, bola, MOLE, ABERTA } from './maos.js?v=70';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, M4 = THREE.Matrix4, G = Math.PI / 180, lim = (x, a, b) => Math.max(a, Math.min(b, x)), suave = (t) => { t = lim(t, 0, 1); return t * t * (3 - 2 * t); }, volta = (a) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI, v3 = (a) => new V3(...a);
 const X = new V3(1, 0, 0), Y = new V3(0, 1, 0), Z = new V3(0, 0, 1), LADO = { L: 1, R: -1 }, PALMA = .078;
 // jeito de cada um. L e R: ângulo no aro em graus (0 no alto, + para a esquerda), ou onde a mão descansa. enc: inclinação do tronco além do natural

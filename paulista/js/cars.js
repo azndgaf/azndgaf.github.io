@@ -1,22 +1,22 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { fazCheio } from './cheio.js?v=69';
-import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=69';
-import { limpaShader, refleteRua, arrumaNormais, baseParabrisa, UPEL, PELE_DEF, VERT_PARS, VERT, FRAG_PARS, FRAG_COR, FRAG_LUZ, ligaPeliculas, vestePelicula, vesteFrota } from './lataria.js?v=69';
-import { classifica } from './pecas.js?v=69';
-import { matrizPeca, chaveDe } from './solta.js?v=69';
-import { THREE, U, lit, JAN } from './shared.js?v=69';
-import { banco } from './motoristas.js?v=69';
+import { fazCheio } from './cheio.js?v=70';
+import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=70';
+import { limpaShader, refleteRua, arrumaNormais, baseParabrisa, UPEL, PELE_DEF, VERT_PARS, VERT, FRAG_PARS, FRAG_COR, FRAG_LUZ, ligaPeliculas, vestePelicula, vesteFrota } from './lataria.js?v=70';
+import { classifica } from './pecas.js?v=70';
+import { matrizPeca, chaveDe } from './solta.js?v=70';
+import { THREE, U, lit, JAN } from './shared.js?v=70';
+import { banco } from './motoristas.js?v=70';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { liberaFotos } from './assets.js?v=69';
-import { abrePac } from './pac.js?v=69';
+import { liberaFotos } from './assets.js?v=70';
+import { abrePac } from './pac.js?v=70';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], DEGRAU = [45, 120, 350], FAIXA = 10, SOME = [312, 344];      // troca de degrau a 45, 120 e 350 m, ao longo de 10 m em que os dois modelos aparecem juntos, pontilhados; na ponta do trecho o carro se desfaz entre x 312 e 344
 // os modelos começam a baixar assim que o código chega, antes de a cidade ser montada: são eles que faltam para dar para jogar
 const ADIANTE = fetch(BASE + 'carros.json').then((r) => r.json()).then((lista) => ({ lista, brutos: lista.map((m) => fetch(BASE + m.id + '.a.pac')) }));
 const CLS = { pintura: 0, luz: 1, resto: 2, vidro: 3 };
-const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3, 'tor-caixote': .62, 'tor-terceirao': .38, 'druida': .3, 'racha': .22, '421': .1, 'bijuteria': .08, 'chaveco': .68, 'fiasco-um': .55, 'grisalho': .07, 'cidadao': .1, '48x': .14 };   // estimado: o quanto o modelo costuma estar gasto
+const IDADE = { 'fiat-uno': .55, 'vw-voyage': .7, 'honda-civic': .5, 'hyundai-hb20': .1, 'renault-logan': .28, 'toyota-corolla-cross': .06, 'hyundai-creta': .08, 'tor-quintal': .3, 'tor-caixote': .62, 'tor-terceirao': .38, 'druida': .3, 'racha': .22, '421': .1, 'bijuteria': .08, 'chaveco': .68, 'fiasco-um': .55, 'grisalho': .07, 'renegociado': 0.12, 'travessa': 0.08, 'cidadao': .1, '48x': .14 };   // estimado: o quanto o modelo costuma estar gasto
 
 // inv = o arquivo do modelo veio com a frente virada para trás: gira meia volta em torno do eixo vertical (x e z trocam de sinal), inclusive o centro de cada roda
 function junta(node, nomes, n, inv){
@@ -243,7 +243,7 @@ export async function makeCars(scene, veh){
           matriz(c, M); MB.makeTranslation(b[0], b[1], b[2]); M.multiply(MB); for (const im of v) im.setMatrixAt(v.n, M); v.n++; }
         for (const k in motoristas) for (const v of motoristas[k]) for (const im of v){ im.count = v.n; if (v.n) im.instanceMatrix.needsUpdate = true; } }
       for (const m of modelos){ for (const v of m.niveis) v.n = 0; m.nt = 0; }
-      quadroD++; obraD = 0; for (const c of cofres) c.cofre.visible = false; for (const c of vivas) for (const L of c.cascas) if (L){ for (const im of [L.op, L.vi]) if (im) im.visible = false; for (const s of L.soltas || []) s.im.visible = false; } for (const c of carros) if (c.danoV && c.danoV !== c.danoT){ c.danoT = c.danoV; resumo(c.golpes, dadosD, c.iDano * 64); texD.needsUpdate = true; }
+      quadroD++; obraD = 0; for (const c of cofres) c.cofre.visible = false; for (const c of vivas) for (const L of c.cascas) if (L){ for (const im of [L.op, L.vi]) if (im) im.visible = false; for (const s of L.soltas || []) s.im.visible = false; } for (const c of carros) if (c.danoV && c.danoV !== c.danoT){ c.danoT = c.danoV; resumo(c.golpes || [], dadosD, c.iDano * 64); texD.needsUpdate = true; }
       for (const c of carros){ const m = modelos[c.model]; if (!m.letreiro) continue; matriz(c, M); m.letreiro.setMatrixAt(m.nt, M); m.letreiro.geometry.attributes.aLin.array[m.nt] = (c.linha ?? (c.linha = Math.floor(Math.abs(Math.sin(c.x0 ?? (c.x0 = c.x)) * 9973) % 4))); m.nt++; }
       for (const m of modelos) if (m.letreiro){ m.letreiro.count = m.nt; m.letreiro.instanceMatrix.needsUpdate = true; m.letreiro.geometry.attributes.aLin.needsUpdate = true; }
       const grava = (im, k, c, e, proprio) => { if (!im) return; im.setMatrixAt(k, M); im.setColorAt(k, col); const a = im.geometry.attributes.aInst; a.array[k * 4] = (c.brake || (c.v < .5 && !c.re) ? 1 : 0) + (c.re ? 2 : 0); a.array[k * 4 + 1] = c.metal + (c.pel && c.pelM === c.model ? c.pel : 0) * 2; a.array[k * 4 + 2] = c.dirt; a.array[k * 4 + 3] = c.age; const mv = im.geometry.attributes.aMov; mv.array[k * 4] = c.fora ? 0 : (c.rod || 0) % 2000; mv.array[k * 4 + 1] = c.steer || 0; mv.array[k * 4 + 2] = c.pitch || 0; mv.array[k * 4 + 3] = e;

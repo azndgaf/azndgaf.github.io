@@ -1,7 +1,7 @@
 // Sombra do sol em cascatas que não tremem, com borda macia conforme a distância de quem faz a sombra.
 // O que está parado (prédio, poste, árvore) é desenhado uma vez e guardado; o que anda (carro, gente) vai num mapa à parte, refeito a cada quadro.
 // Por que não treme: cada mapa é preso à grade dos próprios pontos no espaço do sol, então redesenhar dá exatamente os mesmos pontos; e o centro não depende de para onde a câmera olha.
-import { THREE, alvo } from './base.js?v=69';
+import { THREE, alvo } from './base.js?v=70';
 
 const FUNDO = 900, ATRAS = 620, RAIOS = [12, 40, 130, 480], RVIVO = 42;       // metros
 const QUEM_ANDA = new Set(['carros', 'pedestres']), FORA = new Set(['ceu', 'halos', 'chuva', 'folhas', 'semsombra']);
@@ -72,7 +72,7 @@ export class SombraSol {
     // quem saiu da cena sai da sombra
     for (let i = this.pares.length - 1; i >= 0; i--){ const { o, p } = this.pares[i]; let a = o; while (a.parent) a = a.parent; if (a !== this.scene){ p.removeFromParent(); this.pares.splice(i, 1); this.vistos.delete(o); } }
   }
-  sincroniza(anda){ for (const e of this.pares) if (e.anda === anda){ let v = e.o.visible && e.o.layers.mask !== 0, a = e.o.parent; while (v && a){ v = a.visible; a = a.parent; } e.p.visible = v && (!e.o.isInstancedMesh || e.o.count > 0); if (e.o.isInstancedMesh){ e.p.count = e.o.count; e.p.instanceMatrix = e.o.instanceMatrix; } if (e.p.geometry !== e.o.geometry) e.p.geometry = e.o.geometry; } }
+  sincroniza(anda){ for (const e of this.pares) if (e.anda === anda){ let v = e.o.visible && e.o.layers.mask !== 0, a = e.o; while (a.parent){ a = a.parent; v = v && a.visible; } e.p.visible = v && a === this.scene /* saiu da cena, sai da sombra já */ && (!e.o.isInstancedMesh || e.o.count > 0); if (e.o.isInstancedMesh){ e.p.count = e.o.count; e.p.instanceMatrix = e.o.instanceMatrix; } if (e.p.geometry !== e.o.geometry) e.p.geometry = e.o.geometry; } }
   // olhar do sol. O "para cima" é o eixo da avenida: nunca vira de repente, nem com o sol a pino (em dezembro ele passa no zênite de São Paulo)
   base(sol){ const [x, y, z] = this.b; z.copy(sol).normalize(); y.set(1, 0, 0); if (Math.abs(z.x) > .995) y.set(0, 1, 0); x.crossVectors(y, z).normalize(); y.crossVectors(z, x); return this.b; }
   desenha(c, cam, sol){

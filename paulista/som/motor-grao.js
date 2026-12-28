@@ -1,6 +1,6 @@
 // Motor por ciclos: toca pedaços de uma sessão gravada do mesmo carro, escolhidos pelo giro e pela carga de agora, sempre no ponto certo do ciclo.
 // Nunca repete a ordem. Roda na thread de áudio (AudioWorklet): quadro lento do jogo não engasga o motor. Sem AudioWorklet, o som.js usa os laços.
-// Também roda no node, para o teste cego: import { MotorGrao, preparaBanco } from './motor-grao.js?v=69'
+// Também roda no node, para o teste cego: import { MotorGrao, preparaBanco } from './motor-grao.js?v=70'
 export function preparaBanco(x, m){ const u = Math.max(1, Math.round(.04 * m.sr / m.passo)), T = m.trechos.map((t) => { const c = Uint8Array.from(t.c, (q) => +q), f = Float64Array.from(t.f), hz = new Float32Array(f.length); for (let i = 0; i < f.length; i++){ const a = Math.max(0, i - 2), b = Math.min(f.length - 1, i + 2); hz[i] = (f[b] - f[a]) / ((b - a) * m.passo / m.sr); } return { a: t.a, n: Math.min(t.n, (f.length - 1) * m.passo), f, c, hz }; });
   // índice: todo ponto de partida possível, por giro, com e sem carga
   const pontos = [[], []]; T.forEach((t, k) => { for (let i = 1; i < t.f.length - 9 * u; i++) pontos[t.c[i + 3 * u]].push({ k, i, l: Math.log(t.hz[i + 2 * u] * 30), s: (Math.log(t.hz[Math.min(t.f.length - 1, i + 8 * u)]) - Math.log(t.hz[i])) / (8 * u * m.passo / m.sr) }); });

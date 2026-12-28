@@ -1,7 +1,7 @@
 // Tela do balcão: quadro de preços, visor do caixa, notas na mão, troco no pires, celular com o Zás e legenda da atendente.
 // Lê `criaBalcao` (balcao.js) e devolve pede, poeNota, tiraNota e faz. Nenhuma regra mora aqui. Sem Three: fica por cima da cena dos Interiores.
 //   const tela = criaCompra({ raiz, balcao, loja, som, aoFim }); a cada quadro: tela.quadro(dt)
-import { escreve } from '../dinheiro.js?v=69';
+import { escreve } from '../dinheiro.js?v=70';
 const CED = { 200: ['#5b564c', '#d3cdbd'], 100: ['#33606a', '#c2d2d0'], 50: ['#7c4a2c', '#dccab4'], 20: ['#75631f', '#dcd4b2'], 10: ['#7a343a', '#dcc5c0'], 5: ['#574566', '#d0c8d4'], 2: ['#33557a', '#c6d0d8'] }, MOE = { 1: ['#c9a24a', '#d5d8da'], .5: ['#cfd3d6', '#b9bec2'], .25: ['#cfa648', '#e0bd6a'], .1: ['#cba045', '#dcb865'], .05: ['#b4713f', '#cd8c58'] };
 // PROVISÓRIO: papel moeda sóbrio, sem figura nenhuma, só para a compra funcionar. As cédulas de verdade são da Marca (campo/marca/DINHEIRO.md):
 // quando chegarem, passe `cedula: (valor) => '<img ...>'` ao criaCompra e este desenho some

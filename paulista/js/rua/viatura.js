@@ -1,7 +1,7 @@
 // A viatura nossa dentro do jogo: grisalho da Direção, película pm da Marca projetada na pintura e a barra de luz, com três padrões:
 // patrulha (vermelho fraco e contínuo), deslocamento (lados alternados, devagar) e emergência (um lampejo de cada lado, com o branco da frente junto do esquerdo).
 // O lampejo não passa de 3 por segundo: mais rápido que isso é risco para quem tem epilepsia fotossensível.
-import { THREE, U, lit, groundH } from '../shared.js?v=69';
+import { THREE, U, lit, groundH } from '../shared.js?v=70';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 

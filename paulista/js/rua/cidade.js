@@ -1,16 +1,16 @@
 // Tudo ligado: ruas, trânsito, gente, denúncia, polícia, socorro, roubo e armas. Serve de exemplo de como integrar e é o que o painel de testes roda.
 // No jogo: um passo por quadro, com a posição do jogador entrando por `jogador` e as filas de acontecimentos saindo por `eventos()`.
-import { criaSorte, lim, dist2, luzDaHora } from './base.js?v=69';
-import { mapaPaulista, XS } from './mapa.js?v=69';
-import { criaLadeira, viasDaLadeira } from './ladeira.js?v=69';
-import { criaFrota, criaTransito } from './transito.js?v=69';
-import { criaRotina, lugaresDaAvenida, TAXAS } from './rotina.js?v=69';
-import { criaDenuncia, camerasDaAvenida, nomeDaCor, CRIMES } from './denuncia.js?v=69';
-import { criaPolicia, criaSocorro } from './policia.js?v=69';
-import { criaRoubo } from './roubo.js?v=69';
-import { criaFluxo, ruaAberta } from './ritmo.js?v=69';
-import { criaArma, criaSaude, fere, passoSaude, usa, recarrega, passoArma, raioCarro, parteDoCarro, CARRO_PARTES, dentroDoCarro } from './armas.js?v=69';
-import { POIS, METRO, BUS, BANCAS } from './avenida.js?v=69';
+import { criaSorte, lim, dist2, luzDaHora } from './base.js?v=70';
+import { mapaPaulista, XS } from './mapa.js?v=70';
+import { criaLadeira, viasDaLadeira } from './ladeira.js?v=70';
+import { criaFrota, criaTransito } from './transito.js?v=70';
+import { criaRotina, lugaresDaAvenida, TAXAS } from './rotina.js?v=70';
+import { criaDenuncia, camerasDaAvenida, nomeDaCor, CRIMES } from './denuncia.js?v=70';
+import { criaPolicia, criaSocorro } from './policia.js?v=70';
+import { criaRoubo } from './roubo.js?v=70';
+import { criaFluxo, ruaAberta } from './ritmo.js?v=70';
+import { criaArma, criaSaude, fere, passoSaude, usa, recarrega, passoArma, raioCarro, parteDoCarro, CARRO_PARTES, dentroDoCarro } from './armas.js?v=70';
+import { POIS, METRO, BUS, BANCAS } from './avenida.js?v=70';
 
 export function criaCidade({ catalogo, extras = [], semente = 1, maxPessoas = 200, maxCarros = 80, trecho = null, parte = 1, augusta = null, mapa = mapaPaulista({ ...(trecho || {}), ladeira: augusta && viasDaLadeira(augusta) }), raridade = 1, robo = false, parados = 0, cheia = 1, patrulhas = 3, frota = null } = {}){
   // trecho: { x0, x1 }, por exemplo TRECHO de ritmo.js, o do MASP: menos rua e movimento de verdade. parte: fração do movimento contado (1 = todo)

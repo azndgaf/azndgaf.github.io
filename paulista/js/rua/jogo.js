@@ -1,8 +1,8 @@
 // A rua viva dentro do jogo do Victor (paulista/js/life.js), com os carros e os corpos que o jogo já tem. Entra por campo/sistemas/ligar-rua.mjs, só com ?rua=nova.
 // Aqui não há regra de trânsito nem de gente: isso é ligaRua. Este arquivo só casa cada veículo e cada pessoa da regra com uma vaga do elenco do jogo.
-import { ligaRua } from './ligar.js?v=69';
-import { dist2, lim } from './base.js?v=69';
-import { criaVivaDoJogo } from './viva_jogo.js?v=69';
+import { ligaRua } from './ligar.js?v=70';
+import { dist2, lim } from './base.js?v=70';
+import { criaVivaDoJogo } from './viva_jogo.js?v=70';
 
 // a cidade viva (viva.js): city.js não monta o ambulante fixo e a fachada lê as portas daqui
 globalThis.__ruaViva = true;
@@ -23,7 +23,7 @@ export function criaRuaDoJogo({ q = new URLSearchParams(location.search) } = {})
     veiculos(){ const l = []; for (const t in ELENCO) for (let i = 0; i < ELENCO[t]; i++) l.push({ x: LONGE, z: 0, dir: 1, v0: 0, v: 0, type: +t, len: 4, col: 0x101114, lane: 99, rod: 0 }); return veh = l; },
     // o ambulante continua sendo o do jogo; o resto do elenco passa a ser da regra
     elenco(l){ peds = l; l.forEach((p, i) => { p.lider = p.seg = undefined; if (p.vendedor) return; p.v = 1.2; p.x = LONGE; p.semente0 = i; livresP.push(i); }); livresP.reverse(); },
-    async prepara(o){ L = o; const J = async (u) => (await fetch(new URL(u, import.meta.url))).json(); S.vtr = null; if (q.get('viatura') !== 'nao') import('./viatura.js?v=69').then((M) => M.criaViaturas({ scene: o.scene })).then((v) => { S.vtr = v; }).catch((e) => console.warn('Viatura nossa não abriu; fica o sedã branco:', e)); [X.catalogo, X.extras, X.augusta] = await Promise.all([J('./carros.json'), J('./extras.json'), window.__augusta && q.get('augustaviva') !== 'nao' ? J('./augusta-vias.json') : null]); X.fimA = X.augusta ? Math.max(...X.augusta.faixas.flatMap((f) => f.pontos.map((p) => p[1]))) + 12 : 0; for (const v of veh){ v.x = LONGE; let l = livres.get(v.model); if (!l) livres.set(v.model, l = []); l.push(v); } nasce(); },
+    async prepara(o){ L = o; const J = async (u) => (await fetch(new URL(u, import.meta.url))).json(); S.vtr = null; if (q.get('viatura') !== 'nao') import('./viatura.js?v=70').then((M) => M.criaViaturas({ scene: o.scene })).then((v) => { S.vtr = v; }).catch((e) => console.warn('Viatura nossa não abriu; fica o sedã branco:', e)); [X.catalogo, X.extras, X.augusta] = await Promise.all([J('./carros.json'), J('./extras.json'), window.__augusta && q.get('augustaviva') !== 'nao' ? J('./augusta-vias.json') : null]); X.fimA = X.augusta ? Math.max(...X.augusta.faixas.flatMap((f) => f.pontos.map((p) => p[1]))) + 12 : 0; for (const v of veh){ v.x = LONGE; let l = livres.get(v.model); if (!l) livres.set(v.model, l = []); l.push(v); } nasce(); },
     // ligada ao passo do jogo. A regra anda a 30 por segundo; entre um passo dela e outro, cada um segue na velocidade em que ia
     cam: null, passo(dt, t, cam, { hora, chuva = 0, jogador, cega, caminho, coberto, escondido } = {}){ if (!rua || !dt) return; S.cam = cam; const a = performance.now(), hc = hora ? hora() : { h: 15, dia: 3 }; if (!S.missao && hAnt !== null && (Math.abs(hc.h - hAnt.h) > .4 && Math.abs(hc.h - hAnt.h) < 23.6 || hc.dia !== hAnt.dia && Math.abs(hc.h - hAnt.h) < 23)) { solta(); rua.cidade.fluxo.parte(volume(hc.h, hc.dia)); rua.pula(hc.h, hc.dia); } hAnt = { h: hc.h, dia: hc.dia };
       const j = rua.jogador; if (jogador && !S.missao){ const vx = (jogador.x - j.x) / dt, vz = (jogador.z - j.z) / dt; j.ativo = jogador.on; j.x = jogador.x; j.z = jogador.z; j.v = Math.min(12, Math.hypot(vx, vz)); }
@@ -44,7 +44,7 @@ export function criaRuaDoJogo({ q = new URLSearchParams(location.search) } = {})
     soltaFigurantes(l){ for (const p of l){ if (!p.ator) continue; p.x = p.ator.x; p.z = p.z0 = p.ator.z; p.ator = null; p.px = p.pz = undefined; } l.length = 0; },
     missao: null, get rua(){ return rua; }, get medidas(){ return { ms, pior, quadros: nq, veiculos: sim.size, pessoas: pes.size, semVaga: S.semVaga }; }, semVaga: 0, ficha: new Map(), camX: 0, camZ: 0, longeDaVista: (c) => Math.hypot(c.sx - S.camX, c.sz - S.camZ) > 170, pedDe: (id) => pes.has(id) ? pes.get(id) : -1, vagaDe: (id) => sim.get(id) || null, fichaDe: (c) => c.ficha || c.simAntes || null };
   function solta(){ for (const c of sim.values()) livra(c); sim.clear(); for (const i of pes.values()) livraP(i); pes.clear(); }
-  const livra = (c) => { c.x = LONGE; c.v = 0; c.sim = 0; c.golpes = null; c.ficha = null; livres.get(c.model).push(c); }, livraP = (i) => { const p = peds[i]; p.x = LONGE; p.sid = 0; p.olha = undefined; p.telefone = 0; p.paraT = 0; p.caiT = 0; p.cai = 0; p.boneco = false; livresP.push(i); };
+  const livra = (c) => { c.x = LONGE; c.v = 0; c.sim = 0; if (c.golpes && c.golpes.length){ c.golpes = []; c.danoV = (c.danoV || 0) + 1; } c.ficha = null; livres.get(c.model).push(c); }, livraP = (i) => { const p = peds[i]; p.x = LONGE; p.sid = 0; p.olha = undefined; p.telefone = 0; p.paraT = 0; p.caiT = 0; p.cai = 0; p.boneco = false; livresP.push(i); };
   // a ficha do Catálogo pelo id do modelo; FICHA só traduz os modelos de fora que ainda sobram. Carro nosso novo entra sozinho
   const fichaDoModelo = (id) => S.ficha.get(id) || S.ficha.get(FICHA[id]);
   // sorteio com os modelos do elenco, na proporção das vagas: a rua nunca pede um carro que o jogo não sabe desenhar

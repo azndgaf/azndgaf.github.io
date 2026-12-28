@@ -2,7 +2,7 @@
 // Até ~15 m é volume; longe e nas coisas miúdas (escapamento, vapor), cartão com luz de seis direções tirado da MESMA simulação.
 // A luz é a do jogo: sol com a sombra dos prédios, céu, postes e faróis da grade, e o próprio fogo.
 //   const f = luz.fumaca.solta('motor', { x, y, z });   f.x = ...; f.forca = .7; f.vx/vz = velocidade de quem carrega; f.fim();
-import { THREE, passe, pinta, alvo } from './base.js?v=69';
+import { THREE, passe, pinta, alvo } from './base.js?v=70';
 const TEMPOS = 11, FOGOP = 6;
 // sig: quanto tapa por metro na densidade cheia; alb: cor que devolve; vol: simulação; esc: tamanho; jato: arranque na horizontal (m/s); cartao: nunca vira volume
 export const TIPOS = {

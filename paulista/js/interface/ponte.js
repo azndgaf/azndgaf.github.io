@@ -1,5 +1,5 @@
 // Encaixe da interface no jogo (paulista/). Entra por campo/marca/ligar-interface.mjs; o main.js só chama UI.*. Aqui não há regra: o estado vem de main.js e da regra do Sistemas.
-import { criaInterface, reais, h } from './interface.js?v=69'; import { CREDITOS } from './creditos.js?v=69';
+import { criaInterface, reais, h } from './interface.js?v=70'; import { CREDITOS } from './creditos.js?v=70';
 const Q = new URLSearchParams(location.search), STILL = !!window.__STILL__, $ = (i) => document.getElementById(i), ARTE = (n) => new URL(`../../assets/abertura/arte-${n}.webp`, import.meta.url).href;
 const lim = (v, a, b) => Math.max(a, Math.min(b, v)), le = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, grava = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'], MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], hm = (v) => { const m = Math.floor(v * 60 + .01) % 1440; return `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`; }, quando = (t) => { const d = new Date(t); return `${d.getDate()} ${MES[d.getMonth()]}, ${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')}`; };

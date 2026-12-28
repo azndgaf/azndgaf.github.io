@@ -1,6 +1,6 @@
 // Luz rebatida assada fora do jogo (prova/assa.py), em partes: céu, sol em algumas alturas do dia e lâmpadas.
 // O jogo soma as partes com a cor real do momento, então vale para qualquer hora e para dia nublado, sem salto entre uma hora e outra.
-import { THREE, passe, pinta } from './base.js?v=69';
+import { THREE, passe, pinta } from './base.js?v=70';
 const F = `varying vec2 vUv; precision highp sampler3D; uniform sampler3D tP[4]; uniform vec3 uC[4]; uniform float uZ, uNy; uniform vec2 uT;
 void main(){ ivec3 q = ivec3(ivec2(vUv*uT), int(uZ)); int b = int(uZ/uNy); vec4 s = vec4(0.); s += texelFetch(tP[0], q, 0)*uC[0][b]; s += texelFetch(tP[1], q, 0)*uC[1][b]; s += texelFetch(tP[2], q, 0)*uC[2][b]; s += texelFetch(tP[3], q, 0)*uC[3][b]; gl_FragColor = s; }`;
 export class Assado {

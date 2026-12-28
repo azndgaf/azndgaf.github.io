@@ -1,6 +1,6 @@
 // O que se mexe na rua sem ser gente: papel e folha que o vento leva, gota do ar-condicionado com a mancha embaixo, roupa no varal, banca que abre e fecha a porta de aço.
 // Quatro malhas no máximo por trecho, e só perto da câmera. Vento: window.__ar (campo/fisica/ar.js) se o jogo tiver; senão, uma rajada simples daqui.
-import { sorte } from './malha.js?v=69';
+import { sorte } from './malha.js?v=70';
 export const PC_BANCA = 13000, ABRE = [6, 21];
 const aberta = (h) => h >= ABRE[0] && h < ABRE[1];
 export function criaVida({ THREE, grupo, camada, D, ch, esconde, carros }){

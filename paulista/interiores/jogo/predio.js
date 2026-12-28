@@ -1,5 +1,5 @@
 // Um prédio em que se entra: porta da rua, portaria, elevador, hall do andar e apartamento, sem corte. A cabine da portaria e a do andar são iguais; a troca de andar acontece com a porta fechada, e a viagem dura o que falta para o apartamento ficar pronto.
-import { ergue, sobe, pessoa, compila } from './comodo.js?v=69'; import { meioDaPorta } from './comercio.js?v=69'; import { C, DOIS_QUARTOS_60 } from '../js/planta.js?v=69'; import { plantaAndar } from '../js/portaria.js?v=69';
+import { ergue, sobe, pessoa, compila } from './comodo.js?v=70'; import { meioDaPorta } from './comercio.js?v=70'; import { C, DOIS_QUARTOS_60 } from '../js/planta.js?v=70'; import { plantaAndar } from '../js/portaria.js?v=70';
 const ANDAR = 8, VIAGEM = 5.5, DIA = ['sala', 'jantar', 'corredor', 'cozinha'];
 // média em volta de quem olha: um ponto só cai dentro de móvel e dá escuro
 export const meia = (c, x, z) => { let s = 0; for (const [a, b] of [[0, 0], [.4, 0], [-.4, 0], [0, .4], [0, -.4]]) s += c.claridade(x + a, 1.7, z + b); return s / 5; };

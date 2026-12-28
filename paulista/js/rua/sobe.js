@@ -1,6 +1,6 @@
 // Parkour no jogo, a regra de comando. A Física decide o movimento (campo/fisica/parkour.js), a Animação dobra o corpo (campo/anima/parkour.js); aqui: quando o aviso aparece, o que Espaço e C fazem, andar em cima, a borda e a queda.
 // Espaço resolve o que está à frente. C desce. Correr contra a parede sem apertar nada nunca escala. Sem DOM e sem Three.
-import { lim } from './base.js?v=69';
+import { lim } from './base.js?v=70';
 
 // nome da Física -> clipe que existe hoje, com a faixa de altura e a velocidade em que ele serve (campo/parkour/movimentos.json)
 export const CLIPES = { apoia_e_sobe: ['sobe_120', .9, 1.58], agarra_e_puxa: ['muro_200', 1.55, 2.12], parede_1: ['parede_1', 2.05, 2.82], parede_2: ['parede_2', 2.8, 3.32], passa_de_lado: ['grade_mao', .8, 1.13], pendura_e_solta: ['desce_pendurado', 1.9, 3.45], pula_para_baixo: ['cai_agacha', 1.2, 2.4] };

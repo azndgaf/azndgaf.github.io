@@ -1,6 +1,6 @@
 // Quarto, cozinha, banheiro e área de serviço. Mesma convenção: costas em z = 0, frente para +z.
-import { T } from './malha.js?v=69';
-import { mad, pano, metal, plast, louca, ferro, garrafa, copo } from './moveis.js?v=69';
+import { T } from './malha.js?v=70';
+import { mad, pano, metal, plast, louca, ferro, garrafa, copo } from './moveis.js?v=70';
 const TAU = Math.PI * 2;
 export function cama(m, s, { w = 1.38, l = 1.9, madeira = 'imbuia', est = 'anos60', colcha = 0xc9b48a, cam = 13, lencol = 0xf0ece2, feita = .8, peseira } = {}){ // cabeceira em z = 0
   mad(m, madeira, { gasto: .25 }); if (est === 'box'){ pano(m, 0x4a4744, 15); m.almofada(0, .05, l / 2 + .03, w, .28, l, { cheia: .05, n: 6, ruga: .002 }); ferro(m); for (const x of [-1, 1]) for (const z of [.15, l - .1]) m.cilindro(x * (w / 2 - .1), 0, z, .025, .06, { n: 10 }); pano(m, 0x6d6459, 5); m.almofada(0, .3, .02, w + .06, .80, .09, { cheia: .3, n: 8 }); }

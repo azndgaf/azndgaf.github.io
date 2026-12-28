@@ -1,8 +1,8 @@
 // Materiais do carro pelo NOME usado no ateliê. Superfície sem direção própria (plástico, tecido, metal fundido) entra por projeção triplanar em metros,
 // então funciona mesmo onde o modelo está sem UV; pneu, disco, placa, mostrador e lentes usam UV.
 import * as THREE from 'three';
-import { criaPintura, texturasPintura, vestePintura, CORES, pinturaDaRua } from './pintura.js?v=69';
-import { criaVidro, vidroDaPeca, criaRefletor, refletorDaPeca, criaHalo } from './vidro.js?v=69';
+import { criaPintura, texturasPintura, vestePintura, CORES, pinturaDaRua } from './pintura.js?v=70';
+import { criaVidro, vidroDaPeca, criaRefletor, refletorDaPeca, criaHalo } from './vidro.js?v=70';
 
 export const EPOCAS = { // conjunto de interior por época: tecido = lateral do banco, tecido2 = miolo
   '80_popular': { tecido: 'tecido/veludo', tecido2: 'tecido/veludo', painel: 'plastico/painel_couro', mostrador: 'painel_80' },

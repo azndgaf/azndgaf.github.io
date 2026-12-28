@@ -3,7 +3,7 @@
 //   peit: altura do peitoril por dentro
 //   mac: meio da barra da maçaneta, face de fora. meia: meio comprimento. fundo: da face da barra até o fundo da concha
 //   trinco: alavanca de dentro. apoio: ponta de trás do apoio de braço, por onde se puxa (vai .39 para a frente). borda: quina de trás da porta a 0,93 m
-import * as THREE from 'three'; import { medeMao, fecha, novoPegaAro, maoQ, caixa, capsula, agarra, pende, faltaDe, ABERTA } from './maos.js?v=69';
+import * as THREE from 'three'; import { medeMao, fecha, novoPegaAro, maoQ, caixa, capsula, agarra, pende, faltaDe, ABERTA } from './maos.js?v=70';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, Y = new V3(0, 1, 0), G = Math.PI / 180, lim = (x, a, b) => Math.max(a, Math.min(b, x)), u = (x, y, z) => new V3(x, y, z).normalize();
 export const PORTA = {
   '421': { mac: [0.8338, 0.8637, -0.0638], meia: 0.088, incl: -0.016, fundo: 0.0305, trinco: [0.73, 0.82, 0.3215], apoio: [0.7256, .705, -0.0485], borda: [0.8112, 0.93, -0.2058], peit: 1.031 },

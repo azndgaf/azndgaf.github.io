@@ -1,6 +1,6 @@
 // Ritmo do quadro nas páginas de interior: não deixa o navegador enfileirar quadros (fila.js, da Luz), mede o tempo de placa de verdade e, só quando passa da meta, baixa um degrau de resolução.
 //   const ritmo = criaRitmo(renderer); no laço: if (!ritmo.cabe()) return; ... ritmo.comeca(); desenha(); ritmo.termina();
-import { criaFila } from '../../luz/fila.js?v=69';
+import { criaFila } from '../../luz/fila.js?v=70';
 export function criaRitmo(R, { meta = 8.6, degraus = [1, .88, .76, .66] } = {}){
   const gl = R.getContext(), ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'), fila = criaFila(R), cheio = R.getPixelRatio(); let at = null, espera = [], ms = 0, n = 0, d = 0, soma = 0, conta = 0, ultima = 0, solto = true;
   const poe = (k) => { d = k; R.setPixelRatio(cheio * degraus[k]); soma = conta = 0; ultima = performance.now(); };

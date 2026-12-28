@@ -1,7 +1,7 @@
 // Som de freada e de dentro do carro (recado DS, campo/som.md, 9 e 10). Tudo sintetizado na hora, sem arquivo.
 // monta(AC, rua, dentro): "rua" é o barramento que fica abafado quando a câmera está no banco; "dentro" vai direto para a saída. Serve também para um OfflineAudioContext (teste).
 // atualiza(d, t): d = { v (m/s), freio 0 a 1, escorrega (longitudinal, 0 a 1), deriva (graus do pneu que mais escorrega), travada, abs, molhado 0 a 1, chuva 0 a 1, banco (câmera no banco), isola 0 a 1, assobia, ligado }
-import { carregaPneu } from './som_pneu.js?v=69';
+import { carregaPneu } from './som_pneu.js?v=70';
 const lim = (x, a, b) => Math.max(a, Math.min(b, x));
 export function montaSomCarro(AC, rua, dentro){
   const ruido = (seg, marrom) => { const b = AC.createBuffer(1, Math.floor(AC.sampleRate * seg), AC.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++){ const w = Math.random() * 2 - 1; if (marrom){ l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; } return b; };

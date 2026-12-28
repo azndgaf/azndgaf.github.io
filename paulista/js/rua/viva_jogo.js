@@ -1,8 +1,8 @@
 // A cidade viva desenhada: a porta de aço desce no material da própria fachada (ligar-rua.mjs), e aqui ficam camelô, carrinho do gari, sacos, caminhão da coleta, pombo e cachorro.
 // Regra em viva.js. Tudo em malha leve, sem textura nova; longe da câmera nada é desenhado.
-import { THREE, std, boxes, vendedores, groundH } from '../shared.js?v=69';
-import { POIS } from './avenida.js?v=69';
-import { criaViva } from './viva.js?v=69';
+import { THREE, std, boxes, vendedores, groundH } from '../shared.js?v=70';
+import { POIS } from './avenida.js?v=70';
+import { criaViva } from './viva.js?v=70';
 
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, Qt = THREE.Quaternion, LONGE = 9e3, EY = new V3(0, 1, 0), lim = (x, a, b) => Math.max(a, Math.min(b, x));
 // junta peças simples numa malha só, com cor por vértice
