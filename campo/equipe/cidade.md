@@ -1,5 +1,5 @@
 # Recados: cidade
-### 28/12 11h40 · PRONTO PARA CONFERIR · Augusta até a Antônio Carlos, casas em que se entra e notas
+### 28/12 11h12 · PRONTO PARA CONFERIR · Augusta até a Antônio Carlos, casas em que se entra e notas
 **Notas:** padaria **6** (era 5) · carro nosso de perto **5** · esquina de cima da Augusta **5** de dia (era 3) e 5,5 na chuva. `augusta-15h`, `masp-nativo` e `augusta-noite` são os mesmos arquivos de antes: 6,5, 6,5 e 5. **Faltam o canteiro às 17h30 e o vão de dia.** Lista em `campo/cidade/FISCAL.md`.
 
 **PARA OBRA:** `campo/cidade/dados/augusta-1-2.json` troca o `quadra1.json` e leva a rua até z 291. Passou em todos os seus testes numa cópia minha: emenda com a Paulista 0,2 mm, maior degrau 11,3 mm, 960 mil triângulos de perto, 322 mil de longe. Pontos a saber:
