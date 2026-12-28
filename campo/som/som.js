@@ -193,8 +193,8 @@ export async function criaSom(AC, op = {}){
     toca('bala-passa', { x, y, z, vol: 1 / (1 + d * .35), atraso: u * L / vel + d / C_SOM, semAtraso: true, semParede: true }); return true; }
 
   function ouvinte(q){ Object.assign(O, q); }
-  let dentroAt = null, isolaAt = -1, vez = 0; function quadro(dt = .016){ const t = AC.currentTime;
-    if (O.dentro !== dentroAt || Math.abs(O.isola - isolaAt) > .02){ dentroAt = O.dentro; isolaAt = O.isola; const hz = O.dentro ? 1900 * Math.pow(.38, O.isola) : 21000, v = O.dentro ? dB(-5 - 9 * O.isola) : 1; for (const k in BUS) if (BUS[k].f){ BUS[k].f.frequency.setTargetAtTime(hz, t, .06); BUS[k].e.gain.setTargetAtTime(v, t, .06); } }
+  let dentroAt = null, isolaAt = -1, abertoAt = 0, vez = 0; function quadro(dt = .016){ const t = AC.currentTime;
+    if (O.dentro !== dentroAt || Math.abs(O.isola - isolaAt) > .02 || Math.abs((O.aberto || 0) - abertoAt) > .02){ dentroAt = O.dentro; isolaAt = O.isola; abertoAt = O.aberto || 0; const ab = Math.sqrt(abertoAt), fecha = 1900 * Math.pow(.38, O.isola), hz = O.dentro ? fecha * Math.pow(12000 / fecha, ab) : 21000, v = O.dentro ? dB((-5 - 9 * O.isola) * (1 - .75 * ab)) : 1; for (const k in BUS) if (BUS[k].f){ BUS[k].f.frequency.setTargetAtTime(hz, t, .06); BUS[k].e.gain.setTargetAtTime(v, t, .06); } }
     // parede: poucas consultas por quadro, em rodízio
     for (let i = nfim.length; i--;) if (t >= nfim[i].t){ const q = nfim.splice(i, 1)[0].s; if (q.onended) q.onended(); }
     // quem está mais perto toca por ciclos; quem já toca só perde a vez para alguém bem mais perto

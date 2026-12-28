@@ -6,6 +6,8 @@ import { criaRua, criaChuva } from './rua-eventos.js';
 import { criaCambio, paredeDaAvenida, leito } from './escuta.js';
 import { XS } from './mapa.js';
 import { mistura } from '../som_pneu.js';
+import { criaQuebra, sintomas, passoDe } from './quebra.js';
+import { criaVida } from './vida.js';
 
 const lim = (x, a, b) => x < a ? a : x > b ? b : x, LONGE = 8e3, BASE = 'som/';
 // carros da biblioteca antiga: o mesmo som do carro nosso que os substitui
@@ -21,15 +23,15 @@ const PRIMEIRO = ['passo-calcada', 'passo-concreto-tenis', 'passo-concreto-corri
 const vao = (x, z, y = 0) => Math.abs(x) < 35 && z > 17 && z < 47 && y < 8;
 
 export function criaSomDoJogo({ AC, destino, voz, life, dirigir, camera, P, U, situacao, PARK = [-45, 118], vendedores = [], leve = false }){
-  let som = null, rua = null, chuva = null, fichas = {}, pronto = false, falhas = 0, morto = false, tAnt = 0, tPronto = 0, tLugar = 0, tLeito = 0, tPontos = 0, tFala = 0, lugarQuer = '', evAnt = null, atropAnt = 0, choveu = false;
-  const S = { calando: false, erro: '', cont: { quadros: 0, passos: 0, buzinas: 0, batidas: 0, ms: 0 }, get pronto(){ return pronto && !morto; }, get som(){ return som; }, get motores(){ return M.size; }, get meu(){ return eu; }, get rua(){ return rua; }, saida: AC.createGain() }; S.saida.connect(destino);
+  let som = null, rua = null, chuva = null, quebra = null, vida = null, fichas = {}, pronto = false, falhas = 0, morto = false, tAnt = 0, tPronto = 0, tLugar = 0, tLeito = 0, tPontos = 0, tFala = 0, lugarQuer = '', evAnt = null, atropAnt = 0, choveu = false;
+  const S = { calando: false, erro: '', cont: { quadros: 0, passos: 0, buzinas: 0, batidas: 0, ms: 0 }, get pronto(){ return pronto && !morto; }, get som(){ return som; }, get motores(){ return M.size; }, get meu(){ return eu; }, get rua(){ return rua; }, get quebra(){ return quebra; }, get vida(){ return vida; }, saida: AC.createGain() }; S.saida.connect(destino);
   const M = new Map(), gente = new Map(), L = new Map(), O = { x: 0, y: 1.6, z: 0, fx: 0, fz: -1, vx: 0, vy: 0, vz: 0, dentro: false, isola: .3 };
   const alcance = leve ? 90 : 150, maxMot = leve ? 12 : 26, aberto = (x, z) => z > 0 ? vao(x, z) : x > PARK[0] && x < PARK[1];
   const parede = (ax, ay, az, bx, by, bz) => aberto(ax, az) && Math.abs(bz) < 23 || aberto(bx, bz) && Math.abs(az) < 23 || aberto(ax, az) && aberto(bx, bz) ? 0 : paredeDaAvenida(ax, ay, az, bx, by, bz);
 
   // ---------- carga: o som novo assume quando o leito da hora, o motor popular e os passos já chegaram; o resto desce depois, um grupo por vez
   (async () => { try {
-    const [s, f] = await Promise.all([criaSom(AC, { base: BASE, destino: S.saida, parede, ...(leve ? { vozes: 36, motoresVivos: 4, hrtf: 4, memoriaMB: 120 } : {}) }), fetch(BASE + 'carros-som.json').then((r) => r.json())]); som = s; fichas = f; rua = criaRua(som, { semente: 1 + Math.floor(Math.random() * 9e4) }); chuva = criaChuva(som, []); som.fachadas([{ eixo: 'z', em: -23 }, { eixo: 'z', em: 23 }]);
+    const [s, f] = await Promise.all([criaSom(AC, { base: BASE, destino: S.saida, parede, ...(leve ? { vozes: 36, motoresVivos: 4, hrtf: 4, memoriaMB: 120 } : {}) }), fetch(BASE + 'carros-som.json').then((r) => r.json())]); som = s; fichas = f; rua = criaRua(som, { semente: 1 + Math.floor(Math.random() * 9e4) }); chuva = criaChuva(som, []); quebra = criaQuebra(som, { dirigir, life, rpmDe: (c) => c === dirigir.meu ? dirigir.estado && dirigir.estado.rpm : (M.get(c) || {}).rpm }); vida = criaVida(som, { vendedores, lugares: () => { const R = ruaViva(), l = R && R.cidade; if (!l) return []; const lad = l.rotina && l.rotina.ladeira && l.rotina.ladeira.portas || []; return [...(l.rotina && l.rotina.lugares || []), ...lad]; } }); som.fachadas([{ eixo: 'z', em: -23 }, { eixo: 'z', em: 23 }]);
     const q = situacao(); await Promise.all([...Object.keys(leito(q.h, q.dia, U.rain.value / .85, P.x, P.z)), ...PRIMEIRO, ...som.lista.filter((a) => a.motor === 'popular').map((a) => a.id)].map((k) => som.carrega(k)).concat(som.preparaMotor('popular')));
     if (!som.lista.length) throw new Error('lista vazia'); pronto = true;
     const passa = async (l) => { for (let i = 0; i < l.length; i += 3) await Promise.all(l.slice(i, i + 3).map((k) => som.carrega(k))); };
@@ -58,7 +60,7 @@ export function criaSomDoJogo({ AC, destino, voz, life, dirigir, camera, P, U, s
     for (const [c, m] of M) if (!vivos.has(c)){ m.m && m.m.para(.4); if (m.s) m.s.para(.5); if (m.w) m.w.para(.3); M.delete(c); }
     let nw = 0; for (const c of lista){ const quem = c.ficha || c.simAntes || c.model; let m = M.get(c); if (m && m.quem !== quem){ m.m && m.m.para(.2); if (m.w) m.w.para(.2); if (m.s) m.s.para(.2); m = null; } if (!m){ const F = fichaDe(c, c.__i); M.set(c, m = { quem, F, cx: criaCambio(F.cambio), v: c.v, ac: 0, parou: c.v < .3, m: null, w: null, s: null }); }
       const v = Math.abs(c.v || 0), [ux, uz] = rumo(c), F = m.F, a = (v - m.v) / Math.max(dt, .004); m.ac += (lim(a, -6, 4) - m.ac) * Math.min(1, dt * 5); m.v = v; const g = m.cx.passo(dt, v, Math.max(0, m.ac)), fr = c.len * (F.frente ?? .3), x = c.x + ux * fr, z = c.z + uz * fr, vx = ux * c.v, vz = uz * c.v;
-      if (!(F.motor === 'eletrico' && v < .3)){ if (!m.m) m.m = som.motor(F.motor, { semente: c.__i + 1, afina: F.afina, abafa: F.abafa, pesoPneu: PNEU }); m.m.poe({ x, y: F.y, z, vx, vz, rpm: g.rpm, carga: g.carga, vol: F.vol }); } else if (m.m){ m.m.para(.3); m.m = null; }
+      if (!(F.motor === 'eletrico' && v < .3)){ if (!m.m) m.m = som.motor(F.motor, { semente: c.__i + 1, afina: F.afina, abafa: F.abafa, pesoPneu: PNEU }); m.rpm = g.rpm; m.m.poe({ x, y: F.y, z, vx, vz, rpm: g.rpm, carga: g.carga, vol: F.vol, falha: c.mec ? sintomas(c.mec).cilindro : 0 }); } else if (m.m){ m.m.para(.3); m.m = null; }
       if (molha > .15 && v > 1 && nw < (leve ? 5 : 10)){ nw++; if (!m.w) m.w = som.fonte('pneu-molhado', { x, y: .2, z, vol: 0 }); m.w.poe({ x: c.x, z: c.z, vx, vz, vol: lim(v / 15, 0, 1) * .7 * Math.min(1, molha * 1.6), tom: .82 + lim(v / 40, 0, .35) }); } else if (m.w){ m.w.para(.3); m.w = null; }
       if (c.sirene){ if (!m.s) m.s = som.fonte('sirene-uivo', { x, y: 1.6, z }); m.s.poe({ x, z, vx, vz }); } else if (m.s){ m.s.para(.5); m.s = null; }
       if (v > 2) m.parou = false; else if (v < .3 && !m.parou){ m.parou = true; if (c.type === 3 && c.__d < 4900) toca('freio-a-ar', { x: c.x, y: .5, z: c.z }); } } }
@@ -66,10 +68,12 @@ export function criaSomDoJogo({ AC, destino, voz, life, dirigir, camera, P, U, s
   // ---------- gente: o passo soa no instante em que o pé bate
   function passos(dt, molha){ const N = Math.min(life.peds.length, life.pessoasNaRua || life.peds.length), R2 = leve ? 200 : 576; for (let i = 0; i < N; i++){ const p = life.peds[i], dx = p.x - O.x, dz = p.z - O.z, d = dx * dx + dz * dz; let g = gente.get(p); if (d > R2){ if (g) gente.delete(p); continue; } if (!g){ gente.set(p, g = { x: p.x, z: p.z, anda: i * .37 % .7, pe: 1, piso: PISO[i * 5 % 7], peso: .45 + (i * 13 % 10) * .035 }); continue; }
       const ax = p.x - g.x, az = p.z - g.z, a = Math.hypot(ax, az); g.x = p.x; g.z = p.z; if (a > 1 || a < 1e-4 || p.caiT > 0) continue; const v = a / Math.max(dt, .004), q = lim(.42 + v * .23, .5, 1.25); g.anda += a; if (g.anda < q) continue; g.anda %= q; g.pe *= -1; S.cont.passos++;
-      toca('passo-' + piso(p.x, p.z, v > 2.6, molha, g.piso), { x: p.x - az / a * .1 * g.pe, y: .03, z: p.z + ax / a * .1 * g.pe, vol: g.peso * (p.crianca ? .6 : 1), tom: p.crianca ? 1.15 : 1 }); } }
-  const piso = (x, z, corre, molha, base) => z < -24.6 && x > PARK[0] && x < PARK[1] ? 'grama' : molha > .25 && !vao(x, z) && Math.random() < .2 ? 'poca' : corre ? 'concreto-corrida' : base;
+      toca('passo-' + piso(p.x, p.z, v > 2.6, molha, g.piso), { x: p.x - az / a * .1 * g.pe, y: .03, z: p.z + ax / a * .1 * g.pe, vol: g.peso * (p.crianca ? .6 : 1), tom: p.crianca ? 1.15 : 1 }); if (d < 36) porCima(p.x, p.z, { x: p.x, y: .03, z: p.z, vol: g.peso }); } }
+  const pisoEm = () => typeof window !== 'undefined' && window.__pisoEm;
+  const piso = (x, z, corre, molha, base) => pisoEm() && !corre && !(molha > .25 && Math.random() < .2) ? passoDe(nomeDo(x, z))[0] : z < -24.6 && x > PARK[0] && x < PARK[1] ? 'grama' : molha > .25 && !vao(x, z) && Math.random() < .2 ? 'poca' : corre ? 'concreto-corrida' : base;
+  const nomeDo = (x, z) => { const q = pisoEm()(x, z); return q && q.piso ? q.piso + (q.sobre ? q.sobre + '7' : '') : q || ''; }, porCima = (x, z, p) => { if (!pisoEm()) return; const c = passoDe(nomeDo(x, z))[1]; if (c) toca('passo-' + c, { ...p, vol: (p.vol || 1) * .7 }); };
   const pe = { x: 0, z: 0, anda: 0, l: 1 }; function meusPassos(dt, molha, aPe){ const ax = P.x - pe.x, az = P.z - pe.z, a = Math.hypot(ax, az); pe.x = P.x; pe.z = P.z; if (!aPe || a > 1.5 || a < 1e-4) return; const v = a / Math.max(dt, .004), q = lim(.42 + v * .23, .5, 1.35); pe.anda += a; if (pe.anda < q) return; pe.anda %= q; pe.l *= -1; S.cont.meus = (S.cont.meus || 0) + 1;
-    toca('passo-' + piso(P.x, P.z, v > 3, molha, vao(P.x, P.z) ? 'concreto-tenis' : 'calcada'), { x: P.x - az / a * .1 * pe.l, y: P.y - 1.55, z: P.z + ax / a * .1 * pe.l, vol: v > 3 ? .85 : .6, meu: true }); }
+    toca('passo-' + piso(P.x, P.z, v > 3, molha, vao(P.x, P.z) ? 'concreto-tenis' : 'calcada'), { x: P.x - az / a * .1 * pe.l, y: P.y - 1.55, z: P.z + ax / a * .1 * pe.l, vol: v > 3 ? .85 : .6, meu: true }); porCima(P.x, P.z, { x: P.x, y: P.y - 1.55, z: P.z, vol: .8, meu: true }); }
 
   // ---------- meu carro
   let eu = null, dentroAnt = false, apagou = false, ultCarro = null; function meuCarro(dt, molha, chove){ const c = dirigir.meu, e = dirigir.estado, no = dirigir.dirigindo && c && e, mec = c && c.mec && c.mec.efeito, banco = !!dirigir.noBanco;
@@ -79,16 +83,16 @@ export function criaSomDoJogo({ AC, destino, voz, life, dirigir, camera, P, U, s
     const F = vivo ? fichaDe(c, 0) : null, tipo = F && (banco && F.motor === 'popular' ? 'popular-cabine' : F.motor), chave = F ? tipo + banco + idDe(c) : ''; if (eu && eu.chave !== chave){ eu.m.para(.12); eu = null; }
     if (F && !eu) eu = { chave, tipo, m: som.motor(tipo, { meu: true, semente: 4, afina: F.afina, abafa: banco && tipo !== 'popular-cabine' ? 2600 : F.abafa, pneu: !banco }) };
     if (!c || !e){ for (const k of LACOS) laco(k, k, 0); return; } const ux = c.ux ?? 1, uz = c.uz ?? 0, v = Math.abs(c.v || 0), px = { x: c.x + ux * 1.1, y: .6, z: c.z + uz * 1.1, vx: ux * c.v, vz: uz * c.v };
-    if (eu){ const falha = mec ? mec.falha || 0 : 0; eu.rpm = e.rpm; eu.m.poe({ ...px, rpm: e.rpm, carga: Math.min(1, Math.abs(e.pedal || 0)) * (falha && Math.random() < falha * .5 ? .1 : 1), vol: F.vol * (falha && Math.random() < falha * .3 ? .4 : 1), cabine: banco }); }
+    if (eu){ const falha = sintomas(c.mec).cilindro; eu.rpm = e.rpm; eu.m.poe({ ...px, rpm: e.rpm, carga: Math.min(1, Math.abs(e.pedal || 0)), falha, vol: F.vol, cabine: banco }); }
     // pneu: seis pesos vindos da física de cada roda (som_pneu.js, recado da Física)
     const R = e.rodas, f = dirigir.fisSom || {}, abs = !!f.absAtivo, d = mistura(R.map((r, i) => ({ esc: r.esc, der: r.der, chao: r.chao, desliza: r.esc * v + Math.abs(Math.sin(r.der / 57.3) * c.v), carga: f.carga && f.F ? f.carga[i] * 4 / (9.81 * f.F.massa) || 1 : 1 })), { v, molhado: molha, abs }), q = { x: c.x, y: .15, z: c.z, vx: px.vx, vz: px.vz, tom: d.tom, meu: true }, g = d.g;
     laco('pneu-chiado', 'pneu-chiado', g.chiado * .7, q); laco('pneu-canto', 'pneu-canto', g.canto, q); laco('pneu-travada', 'pneu-travada', abs ? 0 : g.travada, q); laco('pneu-arrasto', 'pneu-arrasto', g.arrasto, q); laco('pneu-abs', molha > .4 ? 'pneu-abs-molhado' : 'pneu-abs-seco', abs ? Math.max(g.travada, .4) : 0, { ...q, tom: 1 }); laco('pneu-agua', 'pneu-molhado', g.agua * .8, { ...q, tom: .9 + v / 90 });
     const cv = banco ? lim(v / 25, 0, 1) : 0, cb = { dois: true, bus: 'cabine', meu: true, tom: .85 + .3 * lim(v / 30, 0, 1) }; laco('cabine', molha > .35 ? 'cabine-molhado' : 'cabine-asfalto', Math.pow(cv, 1.2) * .8, cb); laco('teto', 'chuva-teto-carro', banco && !vao(c.x, c.z) ? Math.pow(lim(chove, 0, 1), .8) * .6 : 0, { dois: true, bus: 'cabine', meu: true });
-    laco('vapor', 'vapor-radiador', mec && mec.fumaca && mec.fumaca.tipo === 'vapor' ? mec.fumaca.q * .7 : 0, { ...px, meu: true }); laco('raspa', 'metal-arrasta', lim(dirigir.pecas && dirigir.pecas.raspando || 0, 0, 1) * .5, { ...q, tom: .85 + lim(v / 60, 0, .3) }); }
-  const LACOS = ['pneu-chiado', 'pneu-canto', 'pneu-travada', 'pneu-arrasto', 'pneu-abs', 'pneu-agua', 'cabine', 'teto', 'vapor', 'raspa'];
+    laco('raspa', 'metal-arrasta', lim(dirigir.pecas && dirigir.pecas.raspando || 0, 0, 1) * .5, { ...q, tom: .85 + lim(v / 60, 0, .3) }); }
+  const LACOS = ['pneu-chiado', 'pneu-canto', 'pneu-travada', 'pneu-arrasto', 'pneu-abs', 'pneu-agua', 'cabine', 'teto', 'raspa'];
 
   // ---------- batida, lata, vidro e buzina de quem foi atingido: a mesma fila que o jogo já enchia
-  let tLata = 0; const seguras = []; function fila(dt){ const q = dirigir.sons; if (q) for (const s of q.splice(0, 8)){ const p = { x: s.x, y: .6, z: s.z }; S.cont.batidas++;
+  let tLata = 0; const seguras = []; function fila(dt){ const q = dirigir.sons; if (q) for (const s of q.splice(0, 8)){ const p = { x: s.x, y: .6, z: s.z }; S.cont.batidas++; if (quebra.fila(s)) continue;
       if (s.tipo === 'buzina'){ const f = som.fonte(Math.random() < .5 ? 'buzina-popular-segura' : 'buzina-hatch-segura', { ...p, vol: .8 }); seguras.push({ f, t: s.f || .7 }); }
       else if (s.tipo === 'vidro') toca('vidro', { ...p, vol: .6 + .4 * lim(s.f || .5, 0, 1) }); else if (s.tipo === 'batida'){ const f = lim(s.f / 9, .08, 1); if (f < .22) toca('impacto-lataria', { ...p, forca: f * 2 }); else toca(f < .5 ? 'batida-3' : f < .78 ? 'batida-4' : 'batida-5', { ...p, vol: .45 + .55 * f, validade: .6 }); }
       else if (tLata <= 0){ tLata = .07; toca('impacto-lataria', { ...p, forca: lim(s.f || .4, 0, 1), vol: .55 }); } }
@@ -97,7 +101,7 @@ export function criaSomDoJogo({ AC, destino, voz, life, dirigir, camera, P, U, s
   // buzina, batida e tiro que a rua viva do Sistemas avisa
   function avisos(){ const R = ruaViva(); if (!R || !R.eventos || R.eventos === evAnt) return; evAnt = R.eventos; for (const e of evAnt){ if (Math.hypot(e.x - O.x, e.z - O.z) > 350) continue; const p = { x: e.x, y: .7, z: e.z };
       if (e.tipo === 'buzina'){ const c = life.rua.vagaDe && life.rua.vagaDe(e.id), m = c && M.get(c), F = m ? m.F : c ? fichaDe(c, 0) : null; S.cont.buzinas++; toca('buzina-' + (F ? F.buzina : 'popular'), { ...p, vol: .5 + .5 * (e.f ?? .6), tom: F && F.tom || 1 }); }
-      else if (e.tipo === 'batida'){ const f = lim((e.dv || 0) / 14, 0, 1); f < .2 ? toca('impacto-lataria', { ...p, forca: f * 2.5 }) : toca(f < .5 ? 'batida-3' : f < .78 ? 'batida-4' : 'batida-5', { ...p, vol: .5 + .5 * f }); } else if (e.tipo === 'policial_atira') som.tiro('pistola', { ...p, y: 1.4 }); } }
+      else if (e.tipo === 'batida'){ const f = lim((e.dv || 0) / 14, 0, 1); f < .2 ? toca('impacto-lataria', { ...p, forca: f * 2.5 }) : toca(f < .5 ? 'batida-3' : f < .78 ? 'batida-4' : 'batida-5', { ...p, vol: .5 + .5 * f }); } else if (e.tipo === 'policial_atira'){ som.tiro('pistola', { ...p, y: 1.4 }); vida.susto(e.x, e.z, 90); } else vida.aviso(e); } }
 
   // ---------- chuva em cada superfície. Poça e bueiro: posições estimadas ao longo da guia; carro parado e guarda-sol de ambulante vêm do jogo
   const guia = []; for (let x = -300; x < 960; x += 9){ const s = x % 2 ? 1 : -1; guia.push({ tipo: Math.round(x / 9) % 4 === 0 ? 'bueiro' : 'poca', x: x + (x * 7.7 % 4), y: .05, z: s * 13.7 }); } const parado = new WeakMap();
@@ -105,15 +109,15 @@ export function criaSomDoJogo({ AC, destino, voz, life, dirigir, camera, P, U, s
 
   S.quadro = ({ fly = false } = {}) => { if (!pronto || morto) return false; const t0 = performance.now(); try {
     if (AC.state !== 'running'){ tAnt = 0; return true; } const dt = tAnt ? lim((t0 - tAnt) / 1000, .001, .1) : .016; tAnt = t0; if (!tPronto){ tPronto = t0; atropAnt = life.atropelados || 0; } S.calando = t0 - tPronto < 1500; S.cont.quadros++;
-    const e = camera.matrixWorld.elements, n = Math.hypot(e[8], e[10]) || 1, cp = camera.position, vx = (cp.x - O.x) / dt, vy = (cp.y - O.y) / dt, vz = (cp.z - O.z) / dt, k = Math.min(1, dt * 10), salto = Math.hypot(vx, vz) > 90; O.vx = salto ? 0 : O.vx + (vx - O.vx) * k; O.vy = salto ? 0 : O.vy + (vy - O.vy) * k; O.vz = salto ? 0 : O.vz + (vz - O.vz) * k; O.x = cp.x; O.y = cp.y; O.z = cp.z; O.fx = -e[8] / n; O.fz = -e[10] / n; O.dentro = !!dirigir.noBanco; O.isola = O.dentro && dirigir.meu && dirigir.meu.type === 2 ? .8 : .3; som.ouvinte(O);
+    const e = camera.matrixWorld.elements, n = Math.hypot(e[8], e[10]) || 1, cp = camera.position, vx = (cp.x - O.x) / dt, vy = (cp.y - O.y) / dt, vz = (cp.z - O.z) / dt, k = Math.min(1, dt * 10), salto = Math.hypot(vx, vz) > 90; O.vx = salto ? 0 : O.vx + (vx - O.vx) * k; O.vy = salto ? 0 : O.vy + (vy - O.vy) * k; O.vz = salto ? 0 : O.vz + (vz - O.vz) * k; O.x = cp.x; O.y = cp.y; O.z = cp.z; O.fx = -e[8] / n; O.fz = -e[10] / n; O.dentro = !!dirigir.noBanco; O.isola = O.dentro && dirigir.meu && dirigir.meu.type === 2 ? .8 : .3; O.aberto = O.dentro && quebra.aberto || 0; som.ouvinte(O);
     const q = situacao(), chove = lim(U.rain.value / .85, 0, 1), molha = lim(Math.max(chove, U.wet.value), 0, 1); if (chove > .05 && !choveu){ choveu = true; CHUVA.forEach((c) => som.carrega(c)); }
     if ((tLugar -= dt) <= 0){ tLugar = .5; const l = ondeEsta(O.x, O.z, O.y); if (l === lugarQuer) som.lugar(LUGAR.get(l)); lugarQuer = l; som.fachadas(l === 'avenida' ? [{ eixo: 'z', em: -23 }, { eixo: 'z', em: 23 }] : null); }
     if ((tLeito -= dt) <= 0){ tLeito = 1; const l = leito(q.h, q.dia, chove, O.x, O.z), alto = 1 / (1 + Math.max(0, O.y - 20) / 60), coberto = vao(O.x, O.z, O.y) ? .5 : 1; delete l['parque-folhas']; for (const c in l) l[c] *= alto * coberto; som.ambiente(l); }
-    transito(dt, molha); passos(dt, molha); meusPassos(dt, molha, !fly && !dirigir.dirigindo); meuCarro(dt, lim(U.wet.value, 0, 1), chove); fila(dt); avisos();
+    transito(dt, molha); passos(dt, molha); meusPassos(dt, molha, !fly && !dirigir.dirigindo); meuCarro(dt, lim(U.wet.value, 0, 1), chove); quebra.aberto = quebra.quadro(dt, O, { banco: O.dentro }).aberto; fila(dt); avisos(); vida.quadro(dt, O, { hora: q.h, dia: q.dia, chuva: chove, v: Math.hypot(O.vx, O.vz) });
     rua.quadro(dt, { x: O.x, z: O.z }, { hora: q.h, dia: q.dia, chuva: chove }); if ((tPontos -= dt) <= 0){ tPontos = 1; pontos(); } chuva.quadro({ x: O.x, z: O.z }, O.dentro || O.y > 12 ? 0 : chove);
     if (ouve && (tFala -= dt) <= 0){ tFala = .15; ouve.getFloatTimeDomainData(onda); let r = 0; for (let i = 0; i < 512; i++) r += onda[i] * onda[i]; if (Math.sqrt(r / 512) > .02) som.falando(.35); }
     som.quadro(dt); falhas = 0; const m = performance.now() - t0; S.cont.ms += (m - S.cont.ms) * .05; return true; } catch (e){ if (++falhas > 20) morre(e); else if (falhas === 1) console.warn('Som novo, um quadro falhou:', e); return pronto; } };
   // raio: atraso é o tempo entre o clarão e agora; o som anda a 343 m/s, então ele diz a que distância caiu
   S.trovao = (atraso = 2) => { if (!pronto || morto) return false; const d = lim(atraso, .5, 4) * 343, a = Math.random() * 6.283; som.toca(d < 520 ? 'trovao-perto' : 'trovao', { x: O.x + Math.cos(a) * d, y: 260, z: O.z + Math.sin(a) * d, semAtraso: true, semParede: true, validade: 4 }); return true; };
-  S.tiro = (arma, p) => pronto && !morto ? (som.tiro(arma, p), true) : false;      // para as armas da missão
+  S.tiro = (arma, p) => pronto && !morto ? (som.tiro(arma, p), vida.susto(p && p.x !== undefined ? p.x : O.x, p && p.z !== undefined ? p.z : O.z, 90), true) : false;      // para as armas da missão
   return S; }
