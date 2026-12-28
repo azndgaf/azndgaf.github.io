@@ -150,5 +150,24 @@
   "troca": 0.42,
   "baixo": 0.22,
   "respira": 0.05
+ },
+ "grisalho": {
+  "_": "Corolla híbrido: macio e assentado, direção elétrica leve, ESP. O motor elétrico responde na hora embaixo e o câmbio não troca marcha.",
+  "hz": [
+   1.22,
+   1.4
+  ],
+  "am": 0.36,
+  "rola": 5.6,
+  "cg": 0.36,
+  "frente": 0.6,
+  "sub": 2.4,
+  "vira": 37,
+  "lento": 0.6,
+  "curso": 0.19,
+  "barraF": 0.68,
+  "troca": 0.05,
+  "baixo": 0.7,
+  "respira": 0.02
  }
 }

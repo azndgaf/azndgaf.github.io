@@ -1,0 +1,64 @@
+// Encaixa a física de hoje no jogo com um comando. Confere tudo antes; se um trecho mudou, diz qual e não grava NADA.
+//   node campo/fisica/ligar-fisica.mjs PASTA/paulista              grava
+//   node campo/fisica/ligar-fisica.mjs PASTA/paulista --ver        só confere
+//   ... --engasgo      também conserta o engasgo ao acelerar (mexe em paineis.js, cheio.js, main.js e obra/js/carga.js, que não são da Física: só com o sim do Dev)
+//   ... --por-cima     copia mesmo se alguém tiver mexido num f_*.js no jogo
+// O que faz: 1) js/f_*.js com os módulos de hoje (corpo.js com encosta.js, masp.js); 2) assets/carros/fisica.json com a calibração e o jeito de cada carro;
+// 3) com ?masp=novo, e só com ele: rampas, esquinas e balizadores do MASP. Pode rodar antes ou depois de ligar.mjs (Luz) e ligar-masp.mjs (Obra), e quantas vezes quiser.
+import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { infoDoPronto } from './pronto.js'; import { ficha } from './fichas.js';
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), arg = process.argv.slice(2), P = path.resolve(arg.find((a) => !a.startsWith('--')) || 'paulista'), VER = arg.includes('--ver'), falta = [], sai = new Map(), avisos = [];
+const le = (f) => { if (sai.has(f)) return sai.get(f); try { return fs.readFileSync(path.join(P, f), 'utf8'); } catch { return null; } };
+if (le('js/dirigir.js') === null){ console.error(`${P} não parece a pasta paulista do jogo (não achei js/dirigir.js).`); process.exit(1); }
+if (le('assets/carros/carros.json') === null) falta.push('assets/carros/carros.json: não existe (a pasta é uma prévia sem os assets? rode sobre a paulista inteira)');
+const V = (le('js/dirigir.js').match(/shared\.js\?v=(\d+)/) || [])[1]; if (!V) falta.push('js/dirigir.js: número da versão nos imports (shared.js?v=NN)');
+
+// ---- 1) módulos: a raiz é o que o jogo chama ou vai chamar; o resto vem pelos imports
+const modulos = new Set(), junta = (n) => { if (modulos.has(n)) return; modulos.add(n); for (const m of fs.readFileSync(path.join(AQUI, n + '.js'), 'utf8').matchAll(/from '\.\/([\w-]+)\.js'/g)) junta(m[1]); }; ['ponte-jolt', 'corpo', 'moto', 'pronto', 'masp'].forEach(junta);
+const doJogo = (s) => s.replace(/(['"])\.\/f_([\w-]+)\.js(?:\?v=\d+)?\1/g, "'./$2.js'"), paraJogo = (s) => s.replace(/from '\.\/([\w-]+)\.js'/g, (_, m) => `from './f_${m}.js?v=${V}'`);
+const git = (...a) => { try { return execFileSync('git', ['-C', AQUI, ...a], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
+for (const m of modulos){ const f = `js/f_${m}.js`, novo = paraJogo(fs.readFileSync(path.join(AQUI, m + '.js'), 'utf8')), velho = le(f); if (velho === novo) continue;
+  if (velho !== null && !arg.includes('--por-cima')){ // o que está no jogo tem de ser uma versão que a Física publicou; senão alguém consertou algo lá e eu apagaria
+    const limpo = doJogo(velho), hist = git('log', '--format=%h', '--', m + '.js'); if (hist === null || !hist.trim()) falta.push(`${f}: não consegui comparar com o histórico do git (rode de dentro do repositório, ou use --por-cima)`); else if (!hist.trim().split('\n').some((h) => git('show', `${h}:./${m}.js`) === limpo)) falta.push(`${f}: foi mexido no jogo; traga a mudança para campo/fisica/${m}.js ou use --por-cima`); }
+  sai.set(f, novo); }
+
+// ---- 2) fisica.json: carro que o jogo já tem usa a medida do modelo que está NO JOGO (é o que se vê encostar); os outros prontos vão junto, para quando o modelo chegar
+const L = (f) => JSON.parse(fs.readFileSync(path.join(AQUI, '..', f), 'utf8')), cat = L('carros/catalogo/carros.json'), cal = L('fisica/calibrado.json'), noJogo = JSON.parse(le('assets/carros/carros.json') || '[]'), fis = {};
+const USA = ['id', 'nome', 'ano', 'tipo', 'classe', 'motor', 'motorizacao', 'massa', 'massa_uso', 'cv', 'rpm_cv', 'torque', 'rpm_torque', 'rpm_max', 'reducao', 'tracao', 'marchas', 'automatico', 'abs', 'esp', 'cx', 'blocante', 'zero_a_cem', 'final_kmh', 'pneu', 'medidas_mm', 'roda', 'xm'];
+for (const n of fs.readdirSync(path.join(AQUI, '../carros/prontos')).filter((n) => n.endsWith('.json')).sort()){ const j = L('carros/prontos/' + n), c = cat.find((x) => x.id === j.id); if (!c){ avisos.push(`${j.id}: pronto sem ficha no catálogo, ficou de fora`); continue; } if (!cal[j.id]){ avisos.push(`${j.id}: sem calibração, ficou de fora (node testes/calibra.mjs ${j.id})`); continue; }
+  const g = noJogo.find((x) => x.id === j.id); if (g){ const r = g.rodas, k = ['roda_f_e', 'roda_f_d', 'roda_t_e', 'roda_t_d']; if (!r || r.length !== 4 || !(r[0][2] < 0 && r[1][2] > 0 && r[0][0] > r[2][0])) { falta.push(`assets/carros/carros.json: a ordem das rodas de ${j.id} mudou`); continue; }
+    const dif = Math.abs(j.rodas.roda_f_e.centro[0] - -r[0][2]); if (dif > .005) avisos.push(`${j.id}: o modelo no jogo tem a roda ${Math.round(dif * 1000)} mm para dentro do modelo novo; usei a do jogo`); Object.assign(j, { len: g.len, larg: g.larg, alt: g.alt, centro_z: g.centroZ ?? j.centro_z }); k.forEach((q, i) => { j.rodas[q] = { ...j.rodas[q], centro: [-r[i][2], r[i][1], r[i][0]], raio: r[i][3] }; }); }
+  const i = infoDoPronto(c, j, cal), o = Object.fromEntries(USA.filter((q) => i.catalogo[q] !== undefined).map((q) => [q, i.catalogo[q]])); if (c.motorizacao === undefined) delete o.motorizacao; const { cru, ...aj } = i.ajuste;
+  const a = ficha(i.catalogo, i.ajuste), b = ficha(o, aj), num = (f) => JSON.stringify([f.massa, f.h, f.k, f.c, f.arb, f.marchas, f.motor, f.CdA, f.bitola, f.R, f.vira, f.lento, f.classe, f.tracao, f.respira]); if (num(a) !== num(b)) falta.push(`${j.id}: a ficha resumida não dá o mesmo carro (campo novo em fichas.js? ponha em USA)`); fis[j.id] = { catalogo: o, ajuste: aj }; }
+for (const id in JSON.parse(le('assets/carros/fisica.json') || '{}')) if (!fis[id]) falta.push(`assets/carros/fisica.json: o jogo tem ${id} e eu não tenho`);
+{ const t = JSON.stringify(fis); if (le('assets/carros/fisica.json') !== t) sai.set('assets/carros/fisica.json', t); }
+
+// ---- 3) trechos por texto
+const troca = (f, nome, marca, re, fn) => { const s = le(f); if (s === null){ falta.push(`${f}: não existe`); return; } if (s.includes(marca)) return; const n = typeof re === 'string' ? s.split(re).length - 1 : (s.match(new RegExp(re.source, re.flags.replace('g', '') + 'g')) || []).length; if (n !== 1){ falta.push(`${f}: ${nome} (${n ? n + ' trechos iguais' : 'o trecho mudou'})`); return; } sai.set(f, s.replace(re, fn)); };
+troca('js/shared.js', 'altura do piso (groundH)', 'ligaAltura', 'export function groundH(x, z){\n', () => `// altura(x, z, y): quem conhece um trecho melhor corrige a altura y daqui (campo/fisica/masp.js)
+let ALTURA = null; export const ligaAltura = (f) => { ALTURA = f; };
+export function groundH(x, z){ const y = groundH0(x, z); return ALTURA ? ALTURA(x, z, y) : y; }
+function groundH0(x, z){
+`);
+troca('js/main.js', 'começo da cena (makeAtmosphere)', '__maspFisica', /^const atmos = makeAtmosphere\(/m, (m) => `// física do MASP novo (campo/fisica/masp.js): só quando a Obra ligou o trecho (?masp=novo)
+if (window.__limpou){ const [F, S] = await Promise.all([import('./f_masp.js?v=${V}'), import('./shared.js?v=${V}')]); S.boxes.push(...F.caixasDoMasp([])); S.ligaAltura(F.alturaMasp); window.__maspFisica = F; }
+` + m);
+troca('js/dirigir.js', 'chão do carro (troncos, em monta())', '__maspFisica', /^    for \(const t of trees\) mundo\.cilindro\(/m, (m) => `    if (window.__maspFisica && mundo.fis) window.__maspFisica.poeMasp(mundo.fis.ter);      // rampas e esquinas redondas do MASP novo\n` + m);
+
+// ---- opcional: o engasgo ao acelerar. Medidas em campo/fisica/ENGASGO.md
+if (arg.includes('--engasgo')){
+  troca('js/main.js', 'painel do carro', 'dirigir.noBanco && (painelT', 'if (life.cars && life.cars.cheios.length && (painelT -= dt) <= 0){', () => 'if (life.cars && life.cars.cheios.length && dirigir.noBanco && (painelT -= dt) <= 0){');      // de fora ninguém lê o ponteiro
+  troca('js/paineis.js', 'tamanho do mostrador', 'lo.longe ? 512 : 1024', 'lo.longe ? 512 : 1600', () => 'lo.longe ? 512 : 1024');
+  troca('js/paineis.js', 'envio do mostrador', 'this.apagada', 'this.cor.needsUpdate = this.luz.needsUpdate = true;', () => 'this.cor.needsUpdate = true; if (aceso || e.avisos.length || !this.apagada) this.luz.needsUpdate = true; this.apagada = !aceso && !e.avisos.length;');      // de dia, sem aviso, a imagem de luz é toda preta: não reenvia
+  // cada peça do carro detalhado refazia a conta do tamanho da malha INTEIRA (73 mil vértices, 2 ms, umas 60 peças por pancada). O tamanho é um só; amassar mexe no máximo 35 cm
+  troca('js/cheio.js', 'peças do carro detalhado', 'g.boundingSphere = D.geo.boundingSphere', 'g.setIndex(new THREE.BufferAttribute(I, 1)); return g; };', () => 'g.setIndex(new THREE.BufferAttribute(I, 1)); if (!D.geo.boundingSphere) D.geo.computeBoundingSphere(); g.boundingSphere = D.geo.boundingSphere; return g; };');
+  // MASP novo: o aquecimento compilava para a tela, e o jogo desenha numa imagem interna; o material nascia de novo no primeiro quadro em que o museu aparecia (2,1 s). Rode por último: ligar-masp.mjs copia a pasta obra/ de novo
+  if (le('obra/js/carga.js') !== null) troca('obra/js/carga.js', 'aquecimento do MASP', 'renderer.setRenderTarget(rt); pr = renderer.compileAsync(scene, camera)', 'try { await renderer.compileAsync(scene, camera); } finally {', () => 'const rt = new THREE.WebGLRenderTarget(4, 4), antes = renderer.getRenderTarget(); let pr; try { renderer.setRenderTarget(rt); pr = renderer.compileAsync(scene, camera); } finally { renderer.setRenderTarget(antes); } try { await pr; } finally { rt.dispose();');
+}
+
+for (const a of avisos) console.log('aviso: ' + a);
+if (falta.length){ console.error('NÃO GRAVEI NADA. Não bate:\n  ' + falta.join('\n  ')); process.exit(1); }
+if (VER){ console.log(sai.size ? `confere, ${sai.size} arquivos mudariam: ${[...sai.keys()].join(', ')}` : 'confere, já está tudo ligado'); process.exit(0); }
+// tudo ou nada: escreve ao lado e só troca quando todos couberam no disco
+const feitos = []; try { for (const [f, s] of sai){ const d = path.join(P, f) + '.novo'; feitos.push(d); fs.writeFileSync(d, s); } } catch (e){ for (const d of feitos) fs.rmSync(d, { force: true }); console.error('NÃO GRAVEI NADA: ' + e.message); process.exit(1); }
+for (const d of feitos) fs.renameSync(d, d.slice(0, -5));
+console.log(sai.size ? `física ligada (v${V}): ${[...sai.keys()].join(', ')}\ncarros com ficha nova: ${Object.keys(fis).join(', ')}. Teste: ?teste=carro&fisica=nova` : 'já estava tudo ligado, nada mudou');

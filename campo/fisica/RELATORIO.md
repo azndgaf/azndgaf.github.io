@@ -271,7 +271,7 @@ Fraco: o custo na placa de vídeo não foi medido; a normal não gira com a mech
 
 Sem medida real para comparar. Os valores são de coerência: não atravessar, não saltar, assentar.
 
-## Pátio, Terrão e Pirita (`testes/tres.mjs`)
+## Pátio, Terrão e Pirita (`testes/jeitos.mjs`)
 
 | | 0 a 100 (ficha) | máxima (ficha) | 80 a 0 | 40 a 80 em 3ª | inclina por g | sai de frente | responde ao volante |
 |---|---|---|---|---|---|---|---|
@@ -300,3 +300,20 @@ O chão do jogo e o da Obra diferiam em cerca de 90 m² (rampas e esquinas); ago
 | SUV parado | rasteja para fora | 10,3 s |
 
 Força do empurrão (260 N) e velocidade de rastejar (0,55 m/s) são ESTIMADAS. O rastejar é força no corpo todo com braço e perna do boneco mexendo; **falta clipe da Animação**.
+
+## Racha, 421, Bijuteria, Chaveco, Um e Jaçanã (`testes/jeitos.mjs`)
+0 a 100 e máxima batem com a ficha do catálogo. Suspensão, direção, freio e curva de torque são ESTIMADOS pelo tipo do carro.
+
+| Carro | 0 a 100 / máxima | 80 a 0 | 40 a 80 em 3ª |
+|---|---|---|---|
+| 421 | 14,9 s / 160 | 28,5 m | 7,3 s |
+| Bijuteria | 13,3 / 167 | 28,7 | 6,6 |
+| Chaveco | 14,2 / 151 | 32,1 | 5,8 |
+| Um | 15,4 / 151 | 32,1 | 6,8 |
+| Racha | 18,0 / 150 | 33,1 | 7,9 |
+| Jaçanã | 10,9 / 180 | 28,0 | 4,7 |
+
+- **Chaveco, 2ª marcha, pé no fundo em curva a 32 km/h:** seco sai 5 graus; molhado, 59; molhado com pé leve, 3. Com a ajuda do teclado, 44. O Tor Quintal, de tração dianteira, fica em 4. Toque curto no acelerador a 40 ou 60 km/h desliza até 11 graus e volta em cerca de 1 s.
+- **Retomada:** o Chaveco faz 40 a 100 em 4ª em 12,2 s; o Chevette publicado, cerca de 17,8 (neonseguros.com.br). O nosso retoma melhor que o real. Não achei teste de pista aproveitável de HB20, Onix, Corsa e Mille.
+- **Guia de 15 cm a 20 km/h:** o curso curto fazia o Um pular 12 cm e o 421 e a Pirita, 9. Corrigido: os dez passam com menos de 8,5.
+- **Jaçanã:** o câmbio do híbrido é imitado por marchas com troca quase sem pausa. Não há motor elétrico separado.

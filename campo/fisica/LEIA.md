@@ -185,4 +185,15 @@ poeMasp(mundo.fis.ter);                                                        /
 `Terreno` ganhou `rebaixo()` (rampa na guia) e `canto()` (esquina redonda): servem para qualquer rua.
 
 ## Jeito de cada carro: `jeitos.json`
-Mola, amortecedor, barra, volante, torque em baixa e atraso do acelerador por carro. Depois de mexer: `node testes/calibra.mjs id` e `node testes/tres.mjs`. O jogo só lê `calibrado.json`, que já leva o jeito junto (`info.ajuste`).
+Mola, amortecedor, barra, volante, torque em baixa e atraso do acelerador por carro. Depois de mexer: `node testes/calibra.mjs id` e `node testes/jeitos.mjs`. O jogo só lê `calibrado.json`, que já leva o jeito junto (`info.ajuste`).
+
+## Encaixar no jogo: `ligar-fisica.mjs`
+```
+node campo/fisica/ligar-fisica.mjs PASTA/paulista            grava
+node campo/fisica/ligar-fisica.mjs PASTA/paulista --ver      só confere
+node campo/fisica/ligar-fisica.mjs PASTA/paulista --engasgo  grava e conserta o engasgo (ver ENGASGO.md)
+```
+- Copia os módulos como `js/f_*.js`, gera `assets/carros/fisica.json` e, só quando `?masp=novo` está ligado, põe rampas, esquinas e balizadores do MASP. Carro que o jogo já tem usa a medida do modelo que está no jogo.
+- Trecho mudado, ou `f_*.js` consertado dentro do jogo: diz qual e não grava nada. Rodar de novo não muda nada.
+- Antes ou depois de `luz/ligar-obra.mjs`, tanto faz. Com `--engasgo`, rode por último: `ligar-masp.mjs` copia a pasta `obra/` de novo.
+- Precisa da paulista inteira, com `assets/`.
