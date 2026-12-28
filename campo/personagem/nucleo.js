@@ -31,6 +31,8 @@ export const limite=k=>(LIMV.find(q=>q[0].test(k))||[0,.5])[1];
 const REG=k=>/^(cab_|f_|testa)/.test(k)?'c':/^(olho|sobr)/.test(k)?'o':/^(nariz|ponte|meio|base|narina)/.test(k)?'n':/^(labio|boca|arco|filtro|covinha|marca)/.test(k)?'b':/^c_/.test(k)?'k':'q',TETO={c:.8,o:.95,n:1,b:.95,q:1.15,k:3};
 const ASM=[['as_brown-1',.7],['as_cheek-1',-.6],['as_ear-1',.7],['as_eye-1',.55],['as_jaw-1',.8],['as_jaw-3',-.5],['as_mouth-1',.7],['as_mouth-2',-.5],['as_nose-1',.8],['as_nose-3',-.4],['as_temple-1',.6],['as_top-1',.5]];
 export function raioOlho(c){ return 1+.060*sm(.86,.985,c); }           // c = cosseno do ângulo com a frente do olho; a córnea sobressai
+/** correção medida contra o ANSUR II (fabrica/medidas.py): r engrossa em volta do osso, a alonga; u aumenta por igual */
+export const MEDIDA={f:{Spine2:1.0778,Spine:1.2285,Pelvis:1.0672,Thigh:1.0196,Calf:1.0695,UpperArm:1.1367,Forearm:1.2623,punho:1.5173,Neck:1.55,clavicula:1.162,mao:1.1089,pe:1.1549,Spine1:1.1532},m:{Spine2:1.0459,Spine:1.3564,Pelvis:1.1287,Thigh:1.1107,Calf:1.0401,UpperArm:1.0703,Forearm:1.1543,punho:1.3655,Neck:0.9129,clavicula:1.0629,mao:0.9414,pe:1.0123,Spine1:1.2012}};
 export class Pessoa{
   constructor(D){ this.D=D; this.M=new Float32Array(D.nT*3); this.P=new Float32Array(D.nB*3); this.N=new Float32Array(D.nB*3); this.olho=[{c:[0,0,0],r:0},{c:[0,0,0],r:0}]; }
   soma(e,w){ soma(this.M,e,w); }
@@ -50,18 +52,18 @@ export class Pessoa{
     if(expr)for(const k in expr)this.soma(D.expr[k],expr[k]);
     this.altura(S,fe,ve); return this; }
   /** acerta a altura em metros: formas de alto e baixo do MakeHuman e, no que sobrar, escala */
-  altura(S,fe,ve){ const D=this.D,M=this.M; let topo=0,ty=-1e9,pe=0,py=1e9; for(let i=0;i<D.nB;i++){const y=M[i*3+1];if(y>ty){ty=y;topo=i;}if(y<py){py=y;pe=i;}} const alvo=(S.altura||mix(1.74,1.61,fe))*10*.985,h=ty-py; let tot=0; const sg=alvo<h?'min':'max',L=[];
+  altura(S,fe,ve){ const D=this.D,M=this.M; let topo=0,ty=-1e9,pe=0,py=1e9; for(let i=0;i<D.nB;i++){const y=M[i*3+1];if(y>ty){ty=y;topo=i;}if(y<py){py=y;pe=i;}} const alvo=(S.altura||mix(1.74,1.61,fe))*10,h=ty-py; let tot=0; const sg=alvo<h?'min':'max',L=[];
     for(const [sx,ws] of [['male',1-fe],['female',fe]])for(const [a,wa] of [['young',1-ve],['old',ve]]){const e=D.macro[`h-${sx}-${a}-${sg}`],w=ws*wa;if(!e||w<1e-4)continue;let a1=0,a2=0;const f=(v)=>{let lo=0,hi=e.i.length-1;while(lo<hi){const m=(lo+hi)>>1;if(e.i[m]<v)lo=m+1;else hi=m;}return e.i[lo]===v?e.d[lo*3+1]*e.s:0;};a1=f(topo);a2=f(pe);tot+=w*(a1-a2);L.push([e,w]);}
     const x=tot?clamp((alvo-h)/tot,0,.8):0; for(const [e,w] of L)this.soma(e,w*x); let a=-1e9,b=1e9;for(let i=0;i<D.nB;i++){const y=M[i*3+1];if(y>a)a=y;if(y<b)b=y;} this.escala=alvo/(a-b); }
   J(k){ const q=this.D.jv[k]*3,M=this.M; return[M[q],M[q+1],M[q+2]]; }
   /** põe na pose de repouso do jogo e calcula o esqueleto com a rotação local intacta */
   poe(S){ const D=this.D,M=this.M,rep=D.repouso[S.sexo<.5?'homem':'mulher'],R0={},T0={},pai={}; const mundo=n=>{if(n==='Bip01')return[-.5,-.5,-.5,.5];if(R0[n])return R0[n];const b=rep.find(x=>x[0]===n);return R0[n]=Q.nor(Q.mul(mundo(b[1]),Q.nor(b[3])));}; for(const b of rep){mundo(b[0]);T0[b[0]]=b[4];pai[b[0]]=b[1];}
     const pm=Object.fromEntries(rep.map(b=>[b[0],b[2]])),dir=(a,b)=>V.sub(pm['Bip01 '+b],pm['Bip01 '+a]);
-    const J=k=>this.J(k),e=.1*this.escala,pos={},rot={},J0={}; const m=(a,b)=>V.mul(V.add(a,b),.5),id=[0,0,0,1];
+    const J=k=>this.J(k),e=.1*this.escala,pos={},rot={},J0={};const med=k=>{const a=MEDIDA.m[k]??1,b=MEDIDA.f[k]??1;return mix(a,b,S.sexo);}; const m=(a,b)=>V.mul(V.add(a,b),.5),id=[0,0,0,1];
     const hip=m(J('upperleg01.L____head'),J('upperleg01.R____head')),pes=J('neck01____head'),esp=[hip,J('spine04____head'),J('spine03____head'),J('spine02____head'),J('spine01____head'),pes]; const em=y=>{for(let i=0;i<esp.length-1;i++)if(y<=esp[i+1][1]||i===esp.length-2){const t=clamp((y-esp[i][1])/(esp[i+1][1]-esp[i][1]||1),0,1);return V.mix(esp[i],esp[i+1],t);}};
     const yr=n=>mix(hip[1],pes[1],(pm['Bip01 '+n][1]-pm['Bip01 Pelvis'][1])/(pm['Bip01 Neck'][1]-pm['Bip01 Pelvis'][1]));
     const fixo=(b,j)=>{J0[b]=j;pos[b]=j;rot[b]=id;}; fixo('Pelvis',hip);for(const b of['Spine','Spine1','Spine2'])fixo(b,em(yr(b)));fixo('Neck',pes);fixo('Head',J('head____head'));
-    for(const s of['L','R']){ const g=(b,j,p,r)=>{b=s+' '+b;J0[b]=j;rot[b]=r;pos[b]=p?V.add(pos[p],Q.rot(rot[p],V.sub(j,J0[p]))):j;};
+    for(const s of['L','R']){ const g=(b,j,p,r)=>{b=s+' '+b;J0[b]=j;rot[b]=r;pos[b]=p?V.add(pos[p],Q.rot(rot[p],V.mul(V.sub(j,J0[p]),/Finger/.test(b)?med('mao'):/Toe/.test(b)?med('pe'):/UpperArm/.test(b)?med('clavicula'):1))):j;};
       const jc=J(`clavicle.${s}____head`),ju=J(`upperarm01.${s}____head`),jf=J(`lowerarm01.${s}____head`),jt=J(`lowerarm02.${s}____head`),jh=J(`wrist.${s}____head`),F=(k,q)=>q<3?J(`finger${k+1}-${q+1}.${s}____head`):J(`finger${k+1}-3.${s}____tail`),N=(k,q)=>`Finger${k}${q||''}`;
       g('Clavicle',jc,null,id); g('UpperArm',ju,s+' Clavicle',Q.de(V.sub(jf,ju),dir(s+' UpperArm',s+' Forearm'))); const rf=Q.de(V.sub(jh,jf),dir(s+' Forearm',s+' Hand')); g('Forearm',jf,s+' UpperArm',rf);
       const b0=Q.base(V.sub(F(2,0),jh),V.sub(F(1,0),F(4,0))),b1=Q.base(dir(s+' Hand',s+' Finger2'),dir(s+' Finger4',s+' Finger1')),rh=Q.mul(b1,Q.inv(b0)); g('Hand',jh,s+' Forearm',rh); g('Torce',jf,s+' UpperArm',Q.mul(torce(Q.mul(rh,Q.inv(rf)),dir(s+' Forearm',s+' Hand'),.5),rf));
@@ -69,7 +71,9 @@ export class Pessoa{
       const jq=J(`upperleg01.${s}____head`),jk=J(`lowerleg01.${s}____head`),ja=J(`foot.${s}____head`),jo=J(`toe3-1.${s}____head`); g('Thigh',jq,null,Q.de(V.sub(jk,jq),dir(s+' Thigh',s+' Calf')));g('Calf',jk,s+' Thigh',Q.de(V.sub(ja,jk),dir(s+' Calf',s+' Foot')));
       const pf=V.sub(jo,ja),gi=dir(s+' Foot',s+' Toe0'),a0=Math.atan2(pf[0],pf[2]),a1=Math.atan2(gi[0],gi[2]),h=(a1-a0)/2; g('Foot',ja,s+' Calf',[0,Math.sin(h),0,Math.cos(h)]);g('Toe0',jo,s+' Foot',[0,Math.sin(h),0,Math.cos(h)]); }
     // malha
-    const no=D.ossos.length,mt=new Float32Array(no*12); D.ossos.forEach((b,i)=>{const q=rot[b],p=pos[b],j=J0[b],c=[Q.rot(q,[1,0,0]),Q.rot(q,[0,1,0]),Q.rot(q,[0,0,1])],t=V.sub(p,Q.rot(q,j)); for(let r=0;r<3;r++){mt[i*12+r*4]=c[0][r];mt[i*12+r*4+1]=c[1][r];mt[i*12+r*4+2]=c[2][r];mt[i*12+r*4+3]=t[r];}});
+    const no=D.ossos.length,mt=new Float32Array(no*12); D.ossos.forEach((b,i)=>{const q=rot[b],p=pos[b],j=J0[b],c0=[Q.rot(q,[1,0,0]),Q.rot(q,[0,1,0]),Q.rot(q,[0,0,1])]; const l=b.replace(/^[LR] /,''),sd=b.slice(0,2); let ax=[0,1,0],r=1,a=1;const eix=(f)=>V.nor(V.sub(J0[sd+f],j));
+      if(/^(Pelvis|Spine\d?)$/.test(l)){r=med(l);}else if(l==='Neck')r=med('Neck');else if(l==='Clavicle'){ax=eix('UpperArm');a=med('clavicula');}else if(l==='UpperArm'){ax=eix('Forearm');r=med(l);}else if(l==='Forearm'||l==='Torce'){ax=eix('Hand');r=l==='Torce'?mix(med('Forearm'),med('punho'),.5):med('Forearm');}else if(l==='Thigh'){ax=eix('Calf');r=med(l);}else if(l==='Calf'){ax=eix('Foot');r=med(l);}else if(l==='Hand'||/Finger/.test(l))r=a=med('mao');else if(l==='Foot'||l==='Toe0')r=a=med('pe');
+      const est=v=>{const d=V.dot(v,ax);return V.add(V.mul(v,r),V.mul(ax,d*(a-r)));},c=[est([1,0,0]),est([0,1,0]),est([0,0,1])].map(v=>Q.rot(q,v)),t=V.sub(p,Q.rot(q,est(j))); for(let r=0;r<3;r++){mt[i*12+r*4]=c[0][r];mt[i*12+r*4+1]=c[1][r];mt[i*12+r*4+2]=c[2][r];mt[i*12+r*4+3]=t[r];}});
     const P=this.P,wi=D.wi,ww=D.ww; let y0=1e9; for(let i=0;i<D.nB;i++){const x=M[i*3],y=M[i*3+1],z=M[i*3+2];let X=0,Y=0,Z=0;for(let k=0;k<4;k++){const w=ww[i*4+k];if(!w)continue;const o=wi[i*4+k]*12,f=w/255;X+=f*(mt[o]*x+mt[o+1]*y+mt[o+2]*z+mt[o+3]);Y+=f*(mt[o+4]*x+mt[o+5]*y+mt[o+6]*z+mt[o+7]);Z+=f*(mt[o+8]*x+mt[o+9]*y+mt[o+10]*z+mt[o+11]);}P[i*3]=X;P[i*3+1]=Y;P[i*3+2]=Z;if(Y<y0)y0=Y;}
     const z0=hip[2],so=this.sola||0; for(let i=0;i<D.nB*3;i+=3){P[i]*=e;P[i+1]=(P[i+1]-y0)*e+so;P[i+2]=(P[i+2]-z0)*e;} const fim=p=>[p[0]*e,(p[1]-y0)*e+so,(p[2]-z0)*e];
     for(const [k,n] of [[0,'olhoE'],[1,'olhoD']]){const c=J(n),r=J(n+'_r');this.olho[k]={c:fim(c),r:V.len(V.sub(r,c))*e};}
