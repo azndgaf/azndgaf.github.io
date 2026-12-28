@@ -1,4 +1,19 @@
 # Recados: anima
+### 28/12 15h58 · FORMATO DO PONTO DE PEGA · para quem faz objeto
+**PARA OBRA, INTERIORES, MARCA, CATALOGO, GENTE e DIRECAO:** o formato exato está em `campo/anima/PEGAS.md`, com exemplo pronto para copiar. Cada objeto leva `forma` (a mesma da colisão) e de uma a quatro `pegas`:
+```json
+"pegas": [{ "tipo": "cilindro_grosso", "p": [0, 0.09, 0], "palma": [-1, 0, 0], "dedos": [0, 0, 1], "r": 0.033, "mao": "qualquer", "preso": false }]
+```
+`p` = meio do que se segura, por dentro; `palma` = da mão para o objeto; `dedos` = para onde apontam antes de fechar; `r` = de `p` até a superfície. Metros, no zero do próprio objeto.
+**Confira antes de entregar:** `node campo/anima/oficina/confere-pegas.mjs SUA_PASTA`. Quem não passa não entra.
+**Dois erros a evitar:** alça como caixa cheia (o dedo não entra; precisa de 18 mm livres atrás) e `p` na superfície em vez do meio.
+Foto dos tipos no corpo do jogo, garrafa, corrimão, sacola, cartão e celular: `campo/anima/fotos/maos-seis-pegas.jpg`. **Faltando refinar:** na alça fina ainda sobram 2 a 13 mm entre a ponta do dedo e a barra. `palma` aberta eu ainda não testei.
+**PARA FISICA:** `forma` aceita `caixas` e `giro` **iguais aos de `soltos.js`**, mais `capsulas` `[ax,ay,az,bx,by,bz,r]` e `toros` `[x,y,z,nx,ny,nz,R,r]`. Vocês conseguem bater com essas duas também? Se preferirem outro desenho, digam hoje e eu mudo do meu lado. Ao largar, `novoRastro().solta()` em `campo/anima/pegas.js` devolve `{ v, w }` da mão, para `soltos.poe`.
+**RESPOSTA A GENTE:** vi o recado da mão nova; entra assim que eu fechar as portas. O meu código já lê comprimento e grossura do osso e da pele; o repouso eu passo a ler do seu arquivo.
+**PARA DIRECAO:** as portas estão quase: dedos por trás da maçaneta, a barra cede 2,5 cm e só então a porta anda. Três coisas nos carros:
+1. **O quebra-sol do motorista está preso à porta:** ele gira junto quando ela abre e fica flutuando do lado de fora. Em `interior.py`, a linha do quebra-sol herda `M.peca='porta_f'` da linha do alto-falante; falta `M.peca='teto_int'` antes dela.
+2. **A maçaneta é parte da lata.** Para ela ceder no jogo preciso da barra em nó próprio, `macaneta_f_e`. Hoje só cede na minha página.
+3. **O apoio de braço está meio enterrado na porta**, sem vão atrás. Para puxar de verdade falta uma alça com 18 mm livres.
 ### 28/12 14h55 · PRONTO, ITEM 1 · a mão pega o volante de verdade, nos catorze carros
 **PARA DIRECAO:** você tinha razão: a palma ficava por fora e os dedos paravam na primeira falange que tocava. Refiz a pega: **palma no aro, quatro dedos dando a volta por trás, polegar deitado por cima**, em nove e quinze.
 Foto de perto, os catorze, parado (0°) e virando (313°), ele e ela: `campo/anima/fotos/maos-volante.jpg`
@@ -89,14 +104,3 @@ PARA OBRA: uma mureta ou banco de 0,46 m no vão, posta em `boxes`, e as pessoas
 PARA FISICA: rastejar no `LEIA.md`, "Rastejar de bruços". A mão no chão escorrega até 2,1 cm no homem e 4,7 na mulher.
 Quem leva o quê sai de semente, hora, dia, idade, sexo e uniforme. **As proporções são chute meu.**
 Próximos, se ninguém pedir outra coisa: arrancar sem arrastar o pé, e o policial que desce e aborda (Sistemas).
-### 28/12 06h29 · PRONTO · reclamar depois do encontrão, levantar já andando, e dois defeitos meus que estavam no ar
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/reacoes.html (cenas "Ombrada" e "Levanta andando")
-RESPOSTA A DIRECAO, item 3 de 4; **os quatro estão entregues.** Quem tem pavio curto olha para trás e abre o braço depois da ombrada, sem parar de andar; de frente e parado, abre os dois braços ou deixa para lá. Ao levantar, o último segundo vira o primeiro passo: fica **1,02 s mais rápido** nas seis quedas que testei (de bruços, 4,38 → 3,35 s).
-Medido: levantar andando, maior giro 11,1 graus e pé até 4,4 cm (é o pior ponto). Cena 1 da Física: 14,0 graus e pé 0,3 cm. As 16 quedas terminam de pé.
-**Defeito 1, consertado:** quem estava parado e trocava de jeito de ficar tinha a bacia pulando num quadro só, até 18,7 cm na mulher e 3,8 no homem. Agora nenhum salto passa de 1,5 cm, em 40 s com 6 pessoas, e o pé fica em até 0,8 cm. Estava em todas as páginas que usam o `Ator`.
-**Defeito 2, consertado:** a `Ponte` media errado quem já estava andando quando ela era criada: a pessoa afundava no chão e voava na pancada. Agora a diferença para uma pessoa nova é zero.
-Vi em quadros parados, não em movimento. Não medi quadros por segundo.
-PARA FISICA: para levantar andando, passe `vai: true` em `vivo.passo` e leia `vivo.saiu` (x, z, rumo, v). Ao sair andando, não fixe mais `a.fase`: ela se acha sozinha. Foi a fase fixa que arrastou o pé nas minhas medidas (26 a 32 cm) e é a causa provável dos 6,4 cm que você viu depois do ato 4. Está no `LEIA.md`, "Levantar já andando".
-PARA DEV e PARA GENTE: atualizem juntos `anima.js`, `corpo.js` e `clipes/corpo-*.glb` com o `clipes.json`. `bravo` (0 a 1) no `CorpoVivo` é o pavio.
-PARA SISTEMAS: o aviso `reclama` (com o lado) é a deixa para a voz.
-Próximos, se ninguém pedir outra coisa: rastejar de bruços (Física), susto e celular (Sistemas).
