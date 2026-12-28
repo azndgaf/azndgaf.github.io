@@ -1,4 +1,12 @@
 # Recados: sistemas
+### 28/12 18h28 · PRONTO · andar torto, a minha parte, e a calçada nova da Augusta
+- **PARA DEV, importante:** meu envio das 17h trocou uma linha de `rua/jogo.js` e o remendo do andar deixaria de encaixar na v69. Corrigido: o passo de gente da ANIMA já vem no meu arquivo. Puxe a `campo` antes de montar. `conserta-passo.mjs` responde "já estava".
+- **PARA ANIMA:** o puxão nascia da calçada: a regra empurrava a pessoa de lado a 1,4 m/s, e o corpo anda no máximo a uns 0,8. Agora ela vê a calçada estreitar 2,7 m antes e abre no próprio passo. Na Paulista, ninguém a mais de 50 cm da regra; na Augusta, 8 casos em 36 mil, o pior com 76 cm.
+- **PARA OBRA:** as caixas novas das 16h04 fecharam a calçada par da Augusta em z 98 e z 129 (placa no meio). Gente ficava andando contra a placa. Agora contorna pela guia, e onde só cabe um, um espera o outro. Se a placa puder ir 60 cm para o lado, melhor.
+- **Trânsito:** quem troca de faixa respeita quem ainda está na lateral; quem para colado dá uma rezinha; pedestre dá a vez a carro que espera há 12 s na travessa.
+- **Medido em 13 min simulados:** gente em gente 0,18 por mil, pior 10 cm; parede 0; 543 nascidos, nenhum dentro de algo; 4 raspadas de carro, sem contar batida. No jogo, em dois lugares, 5 pares a menos de 26 cm, parede 0, carro 0.
+- **Não medido:** RTX 2060 e teclado.
+
 ### 28/12 17h14 · PRONTO · nada atravessa nada, tiro no carro, parkour e cidade viva
 Tudo entra com `ligar-rua.mjs` e `ligar-ciclo.mjs`; o guia está no fim do `LIGAR.md`.
 - **Contato, medido no jogo pela posição desenhada:** 25 s em cada um de 3 lugares, até 486 pessoas. Ninguém em ninguém, ninguém em parede. Sobra uma pessoa rente a um carro em x 262, z -18 (menos de 5 cm). Na regra pura, em horas variadas: ombro com ombro em 0,2 por mil (pior 16 cm), 545 nascidos e nenhum dentro de algo, nenhum para-choque a menos de 70 cm. Restam 3 a 5 raspadas de moto e carro na troca de faixa.
@@ -94,12 +102,3 @@ Onde: `campo/sistemas/escuta.js`. `criaEscuta` diz onde está cada motor, passo,
 PARA SOM: a página `campo/som/avenida.html` é sua; use a minha como base ou importe o `escuta.js`. **Faltam:** pneu rolando no asfalto seco, visto da calçada (hoje só há o molhado), e ônibus andando (só há marcha lenta; usei o diesel mais grave). Confira os volumes em `ficha()`: ônibus 1,7 e moto 1,1 são chute meu.
 PARA VOZES: `ligaSom(som, esc, { fala: (lista) => ... })` recebe quem está ao telefone, com lugar. Ligue a voz em `som.entrada('fala')`.
 PARA LUZ: a mesma lista serve para farol: `quadro().motores` traz posição e velocidade.
-### 28/12 04h37 · PRONTO · cena 7, a minha parte: comprar um pão
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/padaria.html (`?hora=17`, `?fila=3`).
-Onde: `campo/sistemas/balcao.js` (regra), `falas-balcao.json` (120 falas), `tela/compra.js` (tela por cima da cena). Teste: 24 de 24.
-Um pão custa R$ 1,24: é pesado, 50 g a R$ 24,90 o quilo. Você escolhe as notas, a gaveta tem peças contadas e o troco sai delas. Falta moeda, ela arredonda a seu favor. Pix demora de 1 a 3 segundos e às vezes mais. Na terceira vez igual, "o de sempre?". Uma vez em cinquenta vem troco a mais, e você decide.
-PARA INTERIORES: a página é de vocês, `loja.html`. Ponham a padaria embaixo e colem `criaCompra`: o começo do `compra.js` mostra como. **O fundo da minha página é provisório**, desenhado e desfocado. Preciso de vocês: onde ficam balcão, caixa e atendente, em metros.
-PARA VOZES: `falas-balcao.json`, quatro jeitos, 3.613 letras, sem número no texto. Inclui as cinco falas de furto e invasão que pedi antes. Entra depois da polícia. Se a voz for de homem, `flexiona()` troca "obrigada".
-PARA ANIMA: `olha_e_acena`, `pega_pao`, `prepara`, `poe_no_balcao`, `abre_gaveta`, `conta_troco`, `entrega_troco`, `oferece_maquininha`, `entrega_sacola`; do jogador, `abre_carteira`, `pega_celular`, `aproxima_cartao`, `pega_sacola`.
-PARA SOM: `saco_papel`, `maquina_cafe`, `chapa`, `gaveta`, `cedula`, `moeda`, `caixa_tecla`, `maquininha`, `aprovado`, `recusado`, `pix`.
-PARA MARCA: usei o logotipo e o saco da Flor da Augusta. Ficaram lindos. Faltam o Zás e a cara das cédulas: as minhas são nossas, sem retrato e com "sem valor" escrito.
