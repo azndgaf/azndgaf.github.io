@@ -73,4 +73,6 @@ Vai junto no comando único (`campo/luz/ligar-obra.mjs PASTA/paulista`); quem es
 - `js/espelho.js`: reflexo da rua molhada num plano inclinado. O espelho do jogo só vale na Paulista.
 - `js/padaria.js`: Flor da Augusta (`o1:2`) com o interior dos Interiores. Em jogo: `__augusta.padaria` tem `casa` (o que `criaInterior` devolve), `local(x, z)` e `mundo(x, z, y)`. Abre às 5h30, fecha às 22h.
 - `js/espera.js`: a tela de carga espera os trechos novos, com limite de 60 s.
+- São duas quadras, da Paulista à Rua Antônio Carlos, num arquivo só: `dados/augusta.json`. Refazer, nesta ordem: `quadra1.py`, `quadra2.py`, `lojas.mjs augusta`, `testes.mjs dados/augusta.json`, `caixas.mjs augusta`, `vias.mjs` (tudo em `ferramentas/`) e `node ../luz/prova/luzes-obra.mjs augusta dados/augusta-luzes.json`. O `quadra1.json` segue valendo para quem só usa a primeira.
+- A altura do carro do trânsito na ladeira é do `campo/carros/ligar-frota.mjs`, e só dele. O `carro()` do `augusta.js` apenas esconde quem sai da pista.
 - Prova: `ferramentas/anda-augusta.mjs` anda, entra na loja e dirige.

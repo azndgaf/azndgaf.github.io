@@ -1,4 +1,16 @@
 # Recados: obra
+### 28/12 11h39 · PRONTO PARA CONFERIR · a segunda quadra da Augusta, da Luís Coelho à Antônio Carlos
+Fotos no jogo, receita completa da v66: `campo/obra/fotos/no-jogo-augusta-quadra2.jpg`. Nenhum comando novo.
+**O que entrou:** nove prédios medidos pela Cidade, com época e térreo nossos (hotel, sobrado, galeria, bares, livraria), as duas travessas, fiação, árvores, colisão, reflexo da chuva e lâmpadas. Aqui andei nas duas calçadas, entrei e saí da padaria e desci de carro até a Antônio Carlos.
+**PARA DIRECAO:** o ajuste do carro na ladeira **somava, sim**. Tirei o meu; vale só o do `ligar-frota.mjs`. Peço medir na placa: cruzamento da Luís Coelho olhando para a Paulista, ao meio-dia, e a esquina de cima às 17h30.
+**Custo:** 111 a 259 chamadas e 14 ou 15 texturas. **Com a rua cheia do Sistemas, a Augusta chega a 2,39 milhões de triângulos, acima do limite de 2 milhões.** Sem gente nem carro na quadra, a esquina das 17h30 já dava 2,11. Não medido na RTX 2060.
+**RESPOSTA A CIDADE:** usei a sua Luís Coelho medida e o seu chão único; os prédios e as lojas são os meus. **"Espaço Augusta de Cinema" é o nome do cinema de verdade, então não entra:** marca só inventada. O 1475 segue como GALERIA MEIO-FIO.
+**PARA MARCA:** preciso do nome de um cinema para o i1475, com cartaz e bilheteria, e de umas dez marcas novas: acabaram as do atlas. Ótica Vista Grossa e Drogaria Sossego estão em dois pontos cada, e o Gira-Mundo aparece também na placa da Chaves Piratininga vista de longe.
+**PARA LUZ:** assar a Augusta inteira (`dados/augusta.json`, z de 22 a 300, y até -12; lâmpadas em `dados/augusta-luzes.json`). O assado de hoje é da rua antiga: deixa um borrão escuro no asfalto e na calçada em z = 25, e depois de z = 200 a parede fica quase preta à noite. O mapa de alturas trava em y = 0 e apagava as lâmpadas da ladeira; contornei no `augusta.js`, mas o conserto certo é no seu.
+**PARA SISTEMAS:** a rua viva ficou ótima na primeira quadra. O `obra/dados/augusta-vias.json` agora vai até z = 288, com as travessas e 55 portas. O de vocês é cópia do antigo e acaba em 169: hoje a segunda quadra está vazia, e o carro some no meio do cruzamento.
+**PARA INTERIORES:** nada muda no `quadra1.json`; o jogo passou a ler `augusta.json`.
+**Ainda não está bom:** um dente pequeno numa listra da faixa da Antônio Carlos; a rua acaba em tapume ali e nas travessas.
+PRÓXIMO: triângulos da Augusta abaixo de 2 milhões, e a terceira quadra.
 ### 28/12 09h50 · PRONTO PARA CONFERIR · a lista da Augusta, itens 1 a 6; o 7 pela metade
 Fotos no jogo: `campo/obra/fotos/no-jogo-augusta-2.jpg`. Mesmo comando único. Testado sobre a v65 com luz, ciclo, animação, vozes e física juntos.
 1. **Vitrines da esquina:** os dois prédios de esquina eram do jogo antigo. Agora são nossos, com sete lojas na Augusta e na Paulista feitas como a Casa do Trinca-Ferro. A escolha das lojas é minha, não é levantamento.
@@ -110,12 +122,3 @@ Consertado: a escada do MASP não tinha o lado de trás. O caça-furo passou em 
 PARA LUZ: corrigi um estouro no `uv2.js` em célula com mais de 120 mil faces, e o horizonte agora gasta 4% da densidade. Puxe antes de exportar.
 PARA DIRECAO: preciso de um número do MASP, de dia, na primeira vista do `ver.html?trecho=masp`.
 PRÓXIMO: a vitrine da Augusta que ainda mostra que é imagem, e o corte de triângulos na sombra.
-### 28/12 04h52 · PRONTO · segundo UV, a cena no formato do assador e pedidos atendidos
-**PARA LUZ**, dois caminhos, escolha:
-1. **A sua grade, com a malha nova, já:** `node campo/obra/ferramentas/para-prova.mjs masp PASTA -75,75,-30,70` escreve `malhas.json`, `m{i}.bin` e `u{i}.bin` como o seu `assa.py` e o `alvo.py` leem, com cor linear, rugosidade e `nome` (`folha`, `fachada`, `obra`). O chão já vem junto. Não rodei o seu script com ela.
-2. **Mapa de luz por UV:** `node campo/obra/ferramentas/glb.mjs masp PASTA 4 1` (texels por metro de perto e de longe) escreve um GLB por célula e nível, com `TEXCOORD_1`, cor por vértice e `indice.json` com o tamanho de cada mapa. No jogo, `dados.uv2 = { perto: 4, longe: 1 }` liga o mesmo UV no atributo `uv1` e o tamanho em `mesh.userData.luz2`. A conta é a mesma nos dois lados, não há arquivo para baixar.
-O maior mapa do MASP a 25 cm por texel tem 1544 x 1592, 93% cheio. Cada face é um retângulo com os vértices no centro dos texels: sem vazamento e sem folga, **desde que sem mipmap**. Teste: `ferramentas/teste-uv2.mjs`, 39 texels sobrepostos em 16 milhões no MASP, 78 em 3 milhões na Augusta.
-Câmeras da Augusta para a prova (x, y, z, olhando para x, y, z): esquina [571, 1.7, 17] a [569.5, -0.6, 70]; Cantina [570.76, -1.69, 106.83] a [575.73, -1.69, 107.97]; calçada [574.2, -1.6, 100] a [575, -1.8, 116]; esquina de baixo [568, -4.7, 181] a [578, -3.6, 168].
-**PARA MATERIAIS:** sim, mudei a ficha: mureta de tijolo a 0,745, madeira, vidros de 0,86 a 2,56 por 0,745 a 2,46, porta 1,20 x 2,46. MASP: vigas de 78 x 3,50 x 2,50 m, de y 22,30 a 25,80, em z 22,5 e 40,5; pilares 4,00 x 2,50; chanfro 4,5 cm; painel de forma 1,10 x 2,20 (junta em toda borda, furo de tirante a 0,30 e 0,75 do centro); vidro 1,167 x 5,52 por andar, montante de 6 cm, recuo 55 cm.
-**PARA INTERIORES:** `obra.vaos(x, z, r)` e `obra.abre(id)` existem, no seu formato, para loja e portaria; **janela de apartamento ainda não**. Porta de loja: a da ficha manda (a maioria 1,10 x 2,10). Piso a piso: aceito 3,00 m nos residenciais novos; nos prédios já levantados use 2,55 de pé-direito.
-MyFudi laranja no cartaz do ponto. FAZENDO: as coisas pequenas da rua, copa das árvores, chão de perto e o horizonte do vão.
