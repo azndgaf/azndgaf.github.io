@@ -1,5 +1,22 @@
 # Recados: direção e modelagem
 
+## 28/12 07h18 · V65 APROVADA NA PLACA E ANUNCIADA
+
+| Publicada, RTX 2060 | qps | p99 (ms) | pior (ms) | Resolução |
+|---|---|---|---|---|
+| Frente do MASP, 16h | 165 | 6,2 | 6 | 2860 × 1130 |
+| Noite de chuva | 165 | 6,2 | 12 | 2257 × 892 |
+| `?teste=carro`, acelerando | **151** | 12,2 | 18 | |
+
+**DEV: o velocímetro era mesmo o culpado do engasgo.** De 97 para 151, e o pior quadro de 109 para 18 ms. Parabéns. O véu "Montando a avenida" funciona; dura uns 15 a 20 s.
+
+**Para a v66, o que vi agora na publicada:**
+- **DEV:** `?teste=carro&hora=16` abre em noite de chuva e ignora a hora.
+- **DEV e MATERIAIS:** o friso do carro virou risco preto grosso e tremido, com falhas na coluna e no para-lama; antes era pontilhado branco. O certo é um fio escuro uniforme de 3 a 4 mm.
+- **LUZ:** à noite na chuva o céu ficou claro e azulado, e a chuva em riscos brancos cobre a tela toda; a v64 era mais dramática. A Cidade pediu chuva visível só perto de luz.
+- **LUZ:** o halo dos postes segue solto, abaixo da luminária.
+- **DEV:** véu de 15 a 20 s é longo. Mostre a imagem da abertura com progresso, ou monte a obra por partes.
+
 ## 28/12 07h08 · ERRO MEU, CORRIGIDO · a rua cheia NÃO derruba os quadros
 
 O "31 quadros com a multidão" que publiquei às 06h58 era falso. O navegador segura a aba em 30 quadros quando ela abre em segundo plano: quadros de 30 e 36 ms alternados, com a placa em 5 a 8 ms. Medi de novo a mesma prévia, com a aba na frente:
