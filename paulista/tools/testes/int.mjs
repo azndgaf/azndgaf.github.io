@@ -1,0 +1,1 @@
+import fs from 'node:fs'; const s = fs.readFileSync('foto.mjs', 'utf8'); fs.writeFileSync('int_x.mjs', s.replace("await page.waitForTimeout(6000);", "await page.waitForFunction(() => window.__dbg.life.cars.temMotoristas, null, { timeout: 90000 }); await page.waitForTimeout(7000);"));

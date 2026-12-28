@@ -1,0 +1,23 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = '/home/claude/paulista', port = 8773;
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(port);
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1300, height: 740 } });
+page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/);
+  if (m) return route.fulfill({ path: path.join(dir, 'node_modules/three', m[1]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:' + port)) return route.continue(); return route.abort(); });
+await page.addInitScript(() => { window.__STILL__ = true; });
+await page.goto(`http://localhost:${port}/index.html`);
+await page.waitForFunction(() => window.__ready === true, null, { timeout: 150000 });
+await page.evaluate(() => { document.querySelector('#tools [data-q="ultra"]').click(); document.getElementById('start').style.display = 'none'; });
+const pose = JSON.parse(process.argv[2] || '[92,1.75,-15,0,0.05]');
+const time = async () => { let best = 1e9; for (let i = 0; i < 3; i++){ const t = await page.evaluate((pose) => { const t0 = performance.now(); window.__frame(12.3, pose); const gl = window.__dbg.renderer.getContext(); const b = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return performance.now() - t0; }, pose); best = Math.min(best, t); } return Math.round(best); };
+const hide = (parts, on) => page.evaluate(([parts, on]) => window.__dbg.scene.traverse((o) => { if (parts.includes(o.userData.part)){ if (!on){ if (o.userData.m === undefined) o.userData.m = o.layers.mask; o.layers.mask = 0; } else if (o.userData.m !== undefined){ o.layers.mask = o.userData.m; delete o.userData.m; } } }), [parts, on]);
+const out = ['tudo ' + await time()];
+for (const p of ['folhas', 'troncos', 'fachadas', 'chuva', 'halos', 'ceu', 'carros', 'pedestres']){ await hide([p], false); out.push('sem ' + p + ' ' + await time()); await hide([p], true); }
+await page.evaluate(() => { window.__dbg.ground.onBeforeRender = () => {}; }); out.push('sem reflexo ' + await time());
+await page.evaluate(() => { window.__dbg.composer.passes.forEach((p, i) => { if (i > 0 && i < 4) p.enabled = false; }); }); out.push('+ sem pos ' + await time());
+console.log(out.join(' | '));
+await browser.close(); srv.close();

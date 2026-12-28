@@ -2,14 +2,16 @@
 // O carro do jogador é um veículo do motor Jolt (js/veiculo.js): motor, câmbio, diferencial, suspensão e pneu por roda.
 // O mundo físico é montado com o que a avenida já tem: pista, calçadas, canteiro, caixas de colisão (prédios, bancas, postes) e troncos.
 // Os outros carros do trânsito entram como corpos levados pelo trânsito: o jogador bate neles, mas eles ainda não reagem (isso é a próxima versão).
-import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=59';
-import { banco } from './motoristas.js?v=59';
-import { MundoV, Carro } from './veiculo.js?v=59';
-import { fazMarcas } from './marcas.js?v=59';
-import { anota } from './dano.js?v=59';
-import { livre as raio } from './camera3.js?v=59';
-import { montaSomCarro } from './som_carro.js?v=59';
-import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=59';
+import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=60';
+import { banco } from './motoristas.js?v=60';
+import { MundoV, Carro } from './veiculo.js?v=60';
+import { fazMarcas } from './marcas.js?v=60';
+import { anota } from './dano.js?v=60';
+import { fazSolta } from './solta.js?v=60';
+import { livre as raio } from './camera3.js?v=60';
+import { montaSomCarro } from './som_carro.js?v=60';
+import { montaSomBatida } from './som_batida.js?v=60';
+import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=60';
 // osso do avatar que segue cada peça do boneco físico (o mesmo mapa do laboratório, js/boneco_tela.js)
 const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spine2', cabeca: 'Bip01_Head', bracoE: 'Bip01_L_UpperArm', antebracoE: 'Bip01_L_Forearm', maoE: 'Bip01_L_Hand', bracoD: 'Bip01_R_UpperArm', antebracoD: 'Bip01_R_Forearm', maoD: 'Bip01_R_Hand',
   coxaE: 'Bip01_L_Thigh', pernaE: 'Bip01_L_Calf', peE: 'Bip01_L_Foot', coxaD: 'Bip01_R_Thigh', pernaD: 'Bip01_R_Calf', peD: 'Bip01_R_Foot' };
@@ -17,13 +19,13 @@ const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spin
 const RAIO = 3.6, PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), volta = (a) => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
 
 export function fazDirigir(life, scene, U){
-  const cones = [], coneMat = std({ color: 0xe8541a, roughness: .7 }), marcas = fazMarcas(scene); let somC = null, extra = null, patio = null;      // extra: ficha trocada pelo endereço de teste (tração traseira no drift)
+  const cones = [], coneMat = std({ color: 0xe8541a, roughness: .7 }), marcas = fazMarcas(scene); let somC = null, somB = null, extra = null, patio = null;      // extra: ficha trocada pelo endereço de teste (tração traseira no drift)
   const bom = [0, 0, 0], camBoa = new THREE.Vector3(); let recolocado = 0;
   let falha = '', presoT = 0, trancoT = 0, desentalou = 0;
   let Jolt = null, mundo = null, carga = null, erro = '', meu = null, dirigindo = false, est = null, tombadoT = 0, passoMs = 0;
   let mergulho = 0, tranco = 0, camModo = 0, camYaw = 0, camPitch = -.16, olhaT = 9, rumoCam = 0, som = null, batidas = 0, maiorBatida = 0;
   const bonecos = [], qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), vb = new THREE.Vector3(); let ESQ = null, grupoB = 0, bonecosFeitos = 0, autoT = 0, bonecoMs = 0, piorY = 9, piorJunta = 0;
-  const npc = [], sons = [], perigos = [];       // carros do trânsito que viraram corpo de verdade depois de uma batida (no máximo 8); sons a tocar; carros de que as pessoas têm de fugir
+  const pecas = fazSolta(scene), npc = [], sons = [], perigos = [];       // carros do trânsito que viraram corpo de verdade depois de uma batida (no máximo 8); sons a tocar; carros de que as pessoas têm de fugir
   const cin = new Map(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v = new THREE.Vector3(), um = new THREE.Vector3(1, 1, 1), eu = new THREE.Euler(0, 0, 0, 'YXZ');
   const infoDe = (c) => life.cars && life.cars.modelos[c.model];
   const rumoDe = (c) => c.fora ? (c.yawF || 0) : (c.dir > 0 ? 0 : PI) + (c.rumo || 0);
@@ -154,7 +156,8 @@ export function fazDirigir(life, scene, U){
   function crava(d, x, y, z, dx, dy, dz, forca, larg){
     const info = d.info, emPe = Math.abs(dy) > .75; if (emPe && y < info.alt * .5) return;      // o fundo do carro raspando na guia não amassa a lataria
     const fundo = clamp((forca - 1) * .032, .012, .35), l = Math.hypot(dx, dy, dz) || 1; if (!emPe){ dy *= .3; y = clamp(y, .38, info.alt * .62); }
-    anota(d.c, { x: clamp(x, -info.len / 2, info.len / 2), y, z: clamp(z, -info.larg / 2, info.larg / 2), dx: dx / l, dy: dy / l, dz: dz / l, fundo, raio: clamp(larg * .5 + .26 + fundo * 1.1, .3, 1.05), s: Math.random() * 6.283, tinta: clamp(.25 + forca / 9, 0, 1) });
+    const g = { x: clamp(x, -info.len / 2, info.len / 2), y, z: clamp(z, -info.larg / 2, info.larg / 2), dx: dx / l, dy: dy / l, dz: dz / l, fundo, raio: clamp(larg * .5 + .26 + fundo * 1.1, .3, 1.05), s: Math.random() * 6.283, tinta: clamp(.25 + forca / 9, 0, 1) }; anota(d.c, g);
+    const lv = d.fis.corpo.GetLinearVelocity(); if (life.cars && info.tipo < 3) pecas.bate(mundo, life.cars, d.c, info, g, forca, [lv.GetX(), lv.GetZ()]);
   }
   // raspão: encostado e deslizando, a tinta sai sem amassar; fica mais fundo quanto mais rápido e por mais tempo
   function raspa(dt){ for (const k of mundo.contatos){ if (k.vt < 1.5 || Math.abs(k.ny) > .7 || Math.random() > dt * 14) continue; local(k.d, k); const info = k.d.info; anota(k.d.c, { x: clamp(pD.x, -info.len / 2, info.len / 2) + (Math.random() - .5) * k.larg * .8, y: clamp(pD.y + (Math.random() - .5) * .25, .3, info.alt * .66), z: clamp(pD.z, -info.larg / 2, info.larg / 2), dx: nD.x, dy: 0, dz: nD.z, fundo: 0, raio: .16 + Math.random() * .14, s: Math.random() * 6, tinta: clamp(.3 + k.vt * .035 + Math.random() * .2, 0, .95) }); } }
@@ -202,6 +205,7 @@ export function fazDirigir(life, scene, U){
     for (const k of cones){ const t = k.b.GetPosition(), r = k.b.GetRotation(); k.me.position.set(t.GetX(), t.GetY(), t.GetZ()); k.me.quaternion.set(r.GetX(), r.GetY(), r.GetZ(), r.GetW()); }
     { const fo = (r) => r.chao ? Math.min(1, Math.max((r.esc - .15) / .6, (r.der - 9) / 26, r.trav ? .8 : 0)) : 0;
       marcas.passo(dt, est.rodas.map((r, i) => { const R0 = meu.fis.rodas[i], x = c.x + c.ux * R0[0] - c.uz * R0[2], z = c.z + c.uz * R0[0] + c.ux * R0[2]; return { x, z, forca: Math.max(0, fo(r), meu.fis.absAtivo && c.v > 2 ? .35 : 0), abs: meu.fis.absAtivo && !r.trav && r.der < 12, peso: (meu.fis.carga ? meu.fis.carga[i] : 0) * 4 / (9.81 * meu.fis.F.massa) || 1, dx: r.vx, dz: r.vz }; }), Math.min(1, U.wet.value), .17, innerHeight); }
+    if (life.cars) pecas.passo(dt, mundo, life.cars, [meu, ...npc], (x, z) => life.vehicles.filter((o) => Math.abs(o.x - x) < 5 && Math.abs(o.z - z) < 4)); for (const r of pecas.ruidos.splice(0)) if (sons.length < 14) sons.push(r);
     mundo.contatos.length = 0;
     passoMs += (performance.now() - t0 - passoMs) * .05;
   }
@@ -229,20 +233,19 @@ export function fazDirigir(life, scene, U){
   }
 
   // som do motor: duas ondas no giro de explosão de um motor de 4 cilindros (rpm / 30), mais graves e fechadas em baixa carga. Sintetizado, sem arquivo.
-  function audio(AC, master, ligado, dentroG){
+  function audio(AC, master, ligado, dentroG, onde){
     if (!AC) return; if (!somC && meu && dentroG) somC = montaSomCarro(AC, master, dentroG);
     if (somC && est){ const R4 = est.rodas, c = meu.c, on = ligado && (dirigindo || c.v > .3); if (c.assobia === undefined) c.assobia = Math.random() < .12;
       somC.atualiza({ dt: .016, v: Math.hypot(c.v, 0), freio: meu.fis.freio || (meu.fis.solta > .9 ? .5 : 0), escorrega: Math.max(...R4.map((r) => r.esc)), deriva: Math.max(...R4.map((r) => r.der)), travada: R4.some((r) => r.trav), abs: meu.fis.absAtivo, molhado: Math.min(1, U.wet.value), chuva: Math.min(1, U.rain.value), rodas: R4.map((r, i) => ({ esc: r.esc, der: r.der, chao: r.chao, desliza: r.esc * Math.abs(c.v) + Math.abs(Math.sin(r.der / 57.3) * c.v), carga: ((meu.fis.carga ? meu.fis.carga[i] : 0) * 4 / (9.81 * meu.fis.F.massa)) || 1 })), larg: meu.info.tipo === 2 ? .215 : c.model !== undefined && meu.info.id === 'fiat-uno' ? .165 : .185, banco: dirigindo && camModo === 1, isola: meu.info.tipo === 2 ? 1 : .3, assobia: c.assobia, ligado: on }, AC.currentTime); } const toca = dirigindo && ligado && est;
     if ((!som || !som.g) && toca){ const g = AC.createGain(); g.gain.value = 0; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; f.Q.value = .8; const o1 = AC.createOscillator(), o2 = AC.createOscillator(), g2 = AC.createGain(); o1.type = 'sawtooth'; o2.type = 'square'; g2.gain.value = .35;
       o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(master); o1.start(); o2.start(); som = Object.assign(som || {}, { g, f, o1, o2 }); }
-    // batida (estalo de chapa: ruído filtrado mais um baque grave) e buzina de quem foi atingido; o volume cai com a distância até a câmera
-    if (ligado && sons.length && est){ if (!som || !som.ruido){ const buf = AC.createBuffer(1, AC.sampleRate * .7, AC.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.2); (som = som || {}).ruido = buf; }
-      for (const sv of sons.splice(0, 6)){ const dist = Math.hypot(sv.x - meu.c.x, sv.z - meu.c.z), vol = 1 / (1 + dist / 7), t = AC.currentTime, g = AC.createGain(); g.connect(master);
-        if (sv.tipo === 'batida'){ const k = clamp(sv.f / 9, .15, 1), src = AC.createBufferSource(), f = AC.createBiquadFilter(), o = AC.createOscillator(), go = AC.createGain(); src.buffer = som.ruido; f.type = 'lowpass'; f.frequency.value = 700 + k * 2600; src.connect(f); f.connect(g); g.gain.value = .5 * k * vol;
-          o.type = 'sine'; o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(38, t + .25); go.gain.setValueAtTime(.6 * k * vol, t); go.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(go); go.connect(master); src.start(t); o.start(t); o.stop(t + .32); }
-        else { const dur = sv.f, f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; f.connect(g); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16 * vol, t + .02); g.gain.setValueAtTime(.16 * vol, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .06);
+    // batida, lata e vidro (js/som_batida.js) e buzina de quem foi atingido; o volume cai com a distância até a câmera
+    if (!somB && meu) somB = montaSomBatida(AC, master); const cx0 = onde ? onde.x : meu ? meu.c.x : 0, cz0 = onde ? onde.z : meu ? meu.c.z : 0;
+    if (ligado && somB && sons.length){ for (const sv of sons.splice(0, 6)){ const dist = Math.hypot(sv.x - cx0, sv.z - cz0), vol = 1 / (1 + Math.max(0, dist - 3) / 8), t = AC.currentTime;
+        if (sv.tipo !== 'buzina'){ somB.toca(sv.tipo, sv.tipo === 'batida' ? clamp(sv.f / 9, .12, 1) : sv.f, vol, t); continue; } const g = AC.createGain(); g.connect(master);
+        { const dur = sv.f, f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; f.connect(g); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16 * vol, t + .02); g.gain.setValueAtTime(.16 * vol, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .06);
           for (const hz of [415, 523]){ const o = AC.createOscillator(); o.type = 'square'; o.frequency.value = hz; o.connect(f); o.start(t); o.stop(t + dur + .08); } } } }
-    else if (!ligado) sons.length = 0;
+    else if (!ligado) sons.length = 0; if (somB) somB.raspa(ligado ? pecas.raspando : 0, est ? Math.abs(est.v) : 0, AC.currentTime);
     if (!som || !som.g) return; const t = AC.currentTime;
     if (!toca){ som.g.gain.setTargetAtTime(0, t, .15); return; }
     const hz = est.rpm / 30, carga = est.pedal || 0, dentro = camModo === 1 ? .8 : 1;
@@ -250,7 +253,7 @@ export function fazDirigir(life, scene, U){
   }
 
   return {
-    carregar, maisPerto, get pronto(){ return !!mundo; }, get erro(){ return erro; }, get falha(){ return falha; }, get desentalou(){ return desentalou; }, get recolocado(){ return recolocado; }, get camCurta(){ return camCurta; }, get dirigindo(){ return dirigindo; }, get ativo(){ return !!meu; }, get meu(){ return meu && meu.c; }, get estado(){ return est; }, get camModo(){ return camModo; }, get passoMs(){ return passoMs; }, get corposParados(){ return mundo ? mundo.nEst : 0; }, get batidos(){ return npc.map((m) => ({ c: m.c, estado: m.estado, t: m.t })); }, get batidas(){ return batidas; }, get marcas(){ return marcas; }, get piso(){ return meu && meu.fis.piso; }, get deriva(){ return meu ? meu.fis.deriva * 57.3 : 0; }, get noBanco(){ return dirigindo && camModo === 1; },
+    carregar, maisPerto, get pronto(){ return !!mundo; }, get erro(){ return erro; }, get falha(){ return falha; }, get desentalou(){ return desentalou; }, get recolocado(){ return recolocado; }, get camCurta(){ return camCurta; }, get dirigindo(){ return dirigindo; }, get ativo(){ return !!meu; }, get meu(){ return meu && meu.c; }, get estado(){ return est; }, get camModo(){ return camModo; }, get pecas(){ return pecas; }, get passoMs(){ return passoMs; }, get corposParados(){ return mundo ? mundo.nEst : 0; }, get batidos(){ return npc.map((m) => ({ c: m.c, estado: m.estado, t: m.t })); }, get batidas(){ return batidas; }, get marcas(){ return marcas; }, get piso(){ return meu && meu.fis.piso; }, get deriva(){ return meu ? meu.fis.deriva * 57.3 : 0; }, get noBanco(){ return dirigindo && camModo === 1; },
     // pátio do endereço ?teste=drift: laje física longe da avenida; extra troca a ficha do carro (tração, torque)
     patio(x, z, meia, meiaZ, ficha){ extra = ficha || null; if (!patio){ patio = mundo.estatico(x - meia, x + meia, -2, 0, z - meiaZ, z + meiaZ); } },
     // cone solto (3 kg): caixa na física, cone no desenho
@@ -263,7 +266,7 @@ export function fazDirigir(life, scene, U){
     entra(c){ if (!mundo || !c) return null; pega(c); dirigindo = true; camYaw = 0; camPitch = camModo ? -.04 : -.16; olhaT = 9; c.semMotorista = camModo === 1; return c; },
     // sai pelo lado do motorista (esquerdo). Devolve [x, z, rumo do carro] para o jogador aparecer ao lado da porta, ou null se o carro ainda anda.
     sai(){ if (!dirigindo || !est) return null; if (meu.c.v > 2 && !falha) return null; dirigindo = false; meu.c.semMotorista = false; const c = meu.c, lado = meu.info.larg / 2 + .75, bx = banco(meu.info)[0]; const em = (a, b) => [c.x + c.ux * a - c.uz * b, c.z + c.uz * a + c.ux * b], hl = meu.info.len / 2 + .75; return { rumo: c.yawF, lugares: [em(bx, -lado), em(bx, lado), em(-hl, 0), em(hl, 0), em(-hl, -lado), em(-hl, lado)] }; },      // porta do motorista, do passageiro, atrás, na frente
-    trocaCamera(qual){ camModo = qual === undefined ? [1, 2, 0][camModo] : qual; if (meu) meu.c.semMotorista = dirigindo && camModo === 1; camYaw = 0; camPitch = camModo === 1 ? -.04 : camModo === 2 ? -.12 : -.16; return camModo; }, get camModo(){ return camModo; },
+    trocaCamera(qual){ camModo = qual === undefined ? [1, 2, 0][camModo] : qual; if (meu) meu.c.semMotorista = dirigindo && camModo === 1; camYaw = 0; camPitch = camModo === 1 ? -.04 : camModo === 2 ? -.12 : -.16; return camModo; }, get camModo(){ return camModo; }, get somB(){ return somB; },
     // estaciona um carro num ponto (endereço de teste): fica parado, pronto para o jogador entrar
     estaciona(c, x, z, yaw){ if (!mundo || !c) return null; c.x = x; c.z = z; c.v = 0; pega(c); meu.fis.poe(x, .05, z, yaw); meu.vx = meu.vz = 0; le(); return c; },
   };

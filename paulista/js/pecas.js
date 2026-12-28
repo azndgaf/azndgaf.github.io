@@ -47,6 +47,8 @@ export function classifica(gs, info){      // gs: [geometria opaca, geometria do
   if (corte.length) for (let t = 0; t < ids[0].length; t++){ if (ids[0][t]) continue; const a = I[t * 3], b = I[t * 3 + 1], c = I[t * 3 + 2], cl = C[a]; if (cl === 1 || R[a * 4 + 2] > 0) continue; const m = (o, e) => (o[a * 3 + e] + o[b * 3 + e] + o[c * 3 + e]) / 3, x = m(P, 0), y = m(P, 1), z = m(P, 2), nx = m(N, 0), ny = m(N, 1), nz = m(N, 2); if (cl === 2 && Math.abs(z) < W * .75 && x < xF + .1 && x > xR - .1) continue;
     for (const [i, f] of corte) if (f(x, y, z, nx, ny, nz)){ ids[0][t] = i + 1; soma(i, [x, y, z], [x, y, z], 1); break; } }
   // peças que sobraram pequenas demais não viram peça
-  pecas.forEach((p) => { p.vale = p.tris >= 6; p.centro = p.a.map((v, e) => (v + p.b[e]) / 2); delete p.c0; }); for (const s of ids) if (s) for (let t = 0; t < s.length; t++) if (s[t] && !pecas[s[t] - 1].vale) s[t] = 0;
+  // recorte em triângulos grandes (lateral lisa de Voyage e Civic) sairia serrilhado: a peça existe, amassa, mas fica presa
+  const maior = new Float32Array(pecas.length); if (corte.length) for (let t = 0; t < ids[0].length; t++){ const i = ids[0][t] - 1; if (i < 0 || !/porta|paralama/.test(pecas[i].t)) continue; const a = I[t * 3], b = I[t * 3 + 1], c = I[t * 3 + 2]; for (const [p, q] of [[a, b], [b, c], [c, a]]) maior[i] = Math.max(maior[i], Math.abs(P[p * 3] - P[q * 3])); }
+  const cortadas = new Set(corte.map((c) => c[0])); pecas.forEach((p, i) => { p.preso = cortadas.has(i) && /porta|paralama/.test(p.t) && maior[i] > .45; p.vale = p.tris >= 6; p.centro = p.a.map((v, e) => (v + p.b[e]) / 2); delete p.c0; }); for (const s of ids) if (s) for (let t = 0; t < s.length; t++) if (s[t] && !pecas[s[t] - 1].vale) s[t] = 0;
   return { pecas, ids, medidas: { xF, xR, xN, xT, W, H } };
 }

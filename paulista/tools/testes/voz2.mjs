@@ -9,7 +9,7 @@ const page = await browser.newPage({ viewport: { width: 900, height: 560 } });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/);
   if (m) return route.fulfill({ path: path.join('/home/claude/paulista/node_modules/three', m[1]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:' + porta)) return route.continue(); return route.abort(); });
-await page.goto(`http://localhost:${porta}/index.html?x=-103&z=-19.5&yaw=0&modo=sol&hora=15&q=low&res=40&mouse=livre`);
+await page.goto(`http://localhost:${porta}/index.html?abertura=0&x=-103&z=-19.5&yaw=0&modo=sol&hora=15&q=low&res=40&mouse=livre`);
 await page.waitForFunction(() => window.__dbg, null, { timeout: 100000 }); await page.click('#go', { force: true });
 await page.waitForFunction(() => window.__vozes && window.__vozes.estado.pronto && window.__dbg.life.people && window.__dbg.life.people.assado, null, { timeout: 100000 });
 await page.evaluate(() => window.__fala.passos(2400)); await page.waitForTimeout(4000);        // 40 s de jogo ao lado de um ambulante, com duplas passando

@@ -1,0 +1,15 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = '/home/claude/paulista', porta = 9300 + Math.floor(Math.random() * 90);
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(porta);
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 640, height: 400 } });
+page.on('pageerror', (e) => console.log('[pageerror]', e.message, (e.stack || '').split('\n').slice(0, 4).join(' | ')));
+page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED|ReadPixels|GPU stall/.test(m.text())) console.log('[error]', m.text().slice(0, 300)); });
+await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/);
+  if (m) return route.fulfill({ path: path.join(dir, 'node_modules/three', m[1]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:' + porta)) return route.continue(); return route.abort(); });
+await page.goto(`http://localhost:${porta}/index.html?entrar=1&q=low&modo=sol&hora=15&x=-150&z=19.4&yaw=90&mouse=livre&res=50`);
+await page.waitForTimeout(25000);
+console.log(await page.evaluate(() => ({ dbg: !!window.__dbg, people: !!(window.__dbg && window.__dbg.life.people), assado: !!(window.__dbg && window.__dbg.life.people && window.__dbg.life.people.assado) })));
+await browser.close(); srv.close();

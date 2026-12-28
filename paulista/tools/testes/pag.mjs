@@ -1,0 +1,13 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = '/home/claude/paulista', pagina = process.argv[2] || 'carros.html';
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.md': 'text/plain' };
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(8777);
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+page.on('pageerror', (e) => console.log('[pageerror]', e.message)); page.on('console', (m) => { if (m.type() === 'error') console.log('[erro]', m.text().slice(0, 200)); });
+await page.goto('http://localhost:8777/' + pagina); await page.waitForTimeout(1500);
+console.log('cartões:', await page.evaluate(() => document.querySelectorAll('.card').length), '· linhas fora:', await page.evaluate(() => document.querySelectorAll('#fora tr').length), '· fotos quebradas:', await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).length));
+await page.screenshot({ path: path.join(dir, 'out', 'pagina.png'), fullPage: true });
+await page.setViewportSize({ width: 390, height: 800 }); await page.waitForTimeout(400); console.log('largura do conteúdo no celular:', await page.evaluate(() => document.documentElement.scrollWidth));
+await browser.close(); srv.close();

@@ -1,0 +1,16 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = '/home/claude/paulista';
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : f.endsWith('.json') ? 'application/json' : 'text/javascript' }); r.end(d); } }); }).listen(8774);
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 800, height: 500 } });
+page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+await page.route('**/*', (route) => { const u = route.request().url(); let m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/);
+  if (m) return route.fulfill({ path: path.join(dir, 'node_modules/three', m[1]), contentType: 'text/javascript' });
+  m = u.match(/cdn\.jsdelivr\.net\/npm\/@dimforge\/rapier3d-compat@0\.14\.0\/(.*)$/); if (m) return route.fulfill({ path: path.join(dir, 'node_modules/@dimforge/rapier3d-compat', m[1]), contentType: 'text/javascript' });
+  if (u.startsWith('http://localhost:8774')) return route.continue(); return route.abort(); });
+await page.goto('http://localhost:8774/fisica.html'); await page.waitForFunction(() => window.__fisica, null, { timeout: 120000 });
+console.log(JSON.stringify(await page.evaluate(async (freio) => { const { Mundo } = await import('./js/fisica.js'); const m = new Mundo(); m.dirigindo = true; for (const p of m.pessoas) p.vel = 0; const out = [];
+  for (let i = 0; i < 90; i++) m.passo(); m.comando.acel = 1; for (let i = 0; i < 300; i++) m.passo(); m.comando.acel = 0; m.comando.freio = freio;
+  for (let i = 0; i < 240; i++){ m.passo(); if (i % 12 === 0){ const t = m.chassi.translation(), v = m.chassi.linvel(), q = m.chassi.rotation(); out.push([+(i / 60).toFixed(1), +(Math.hypot(v.x, v.z) * 3.6).toFixed(1), +t.z.toFixed(1), +t.y.toFixed(2), +(2 * (q.y * q.z - q.w * q.x)).toFixed(2)]); } } return out; }, +(process.argv[2] || 1))));
+await browser.close(); srv.close();

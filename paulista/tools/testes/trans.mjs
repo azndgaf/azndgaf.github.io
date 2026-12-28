@@ -1,0 +1,22 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = '/home/claude/paulista', types = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.hdr': 'application/octet-stream', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(8768);
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !t.includes('ERR_FAILED')) console.log('[error]', t.slice(0, 400)); });
+await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/);
+  if (m) return route.fulfill({ path: path.join(dir, 'node_modules/three', m[1]), contentType: 'text/javascript' });
+  if (u.startsWith('https://api.open-meteo.com/')) return route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ current: { time: '2026-12-27T02:45', interval: 900, temperature_2m: 28.1, relative_humidity_2m: 50, apparent_temperature: 29, is_day: 0, precipitation: 0, weather_code: 0, cloud_cover: 0, wind_speed_10m: 4, wind_direction_10m: 90, wind_gusts_10m: 9 }, hourly: { time: ['2026-12-27T01:00', '2026-12-27T02:00', '2026-12-27T03:00'], precipitation: [0, 0, 0] } }) });
+  if (u.startsWith('http://localhost:8768')) return route.continue(); return route.abort(); });
+await page.addInitScript(() => { const RealDate = Date; const off = new RealDate('2026-12-27T05:50:00Z').getTime() - RealDate.now();
+  window.Date = class extends RealDate { constructor(...a){ if (a.length) super(...a); else super(RealDate.now() + off); } static now(){ return RealDate.now() + off; } }; });
+await page.goto('http://localhost:8768/index.html' + (process.argv[2] || ''));
+await page.waitForTimeout(5000);
+await page.click('#go'); await page.waitForTimeout(2500); await page.keyboard.press('Escape');
+await page.screenshot({ path: 'out/tr_00.png' });
+await page.evaluate(() => document.querySelector('#modes [data-m="vivo"]').click());
+for (let i = 1; i <= 12; i++){ await page.waitForTimeout(900); await page.screenshot({ path: `out/tr_${String(i).padStart(2, '0')}.png` }); }
+console.log(await page.evaluate(() => document.getElementById('wx').innerText.replace(/\n/g, ' / ') + ' | ' + document.getElementById('stats').textContent));
+await browser.close(); srv.close();

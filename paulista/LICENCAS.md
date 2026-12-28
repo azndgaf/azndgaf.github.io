@@ -145,3 +145,5 @@ FBX2glTF (conversão dos avatares), ffmpeg (áudio), Pillow (imagens), Playwrigh
 2. **Compartilha-igual** (CC BY-SA, GPL, ODbL e parecidas) só entra se não houver alternativa, e fica marcado neste arquivo, na seção de destaque.
 3. Nada de licença **não comercial** e nada **sem licença clara**.
 4. Todo item novo entra aqui e em `CREDITOS.md` no mesmo envio em que entra no repositório.
+
+**Sons de batida (v60), todos CC0 (domínio público), do Freesound.org**, em `assets/sons/batida/`: 237375 (squareal), 592388 (magnuswaker), 151624 (qubodup), 73198 (snardin42), 321482 (dslrguide) e 669718 (vestibule-door). Página de cada um: `https://freesound.org/s/<número>/`. CC0 não exige crédito; fica aqui por agradecimento.

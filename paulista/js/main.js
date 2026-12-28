@@ -1,21 +1,21 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=59';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=59';
-import { makeEnv, MODES } from './env.js?v=59';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=59';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=59';
-import { makeGround } from './ground.js?v=59';
-import { makeAtmosphere } from './atmos.js?v=59';
-import { makeLife } from './life.js?v=59';
-import { fazMotoristas } from './motoristas.js?v=59';
-import { fazVozes } from './vozes.js?v=59';
-import { fazCorpo } from './corpo.js?v=59';
-import { livre as raioLivre, braco, PE } from './camera3.js?v=59';
-import * as ABRE from './abertura.js?v=59';
-import { fazDica } from './dica.js?v=59';
-import { fazDialogo } from './dialogo.js?v=59';
-import { fazDirigir } from './dirigir.js?v=59';
-import { montaRua } from './som_carro.js?v=59';
+import { makeSunShadow } from './shadow.js?v=60';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=60';
+import { makeEnv, MODES } from './env.js?v=60';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=60';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=60';
+import { makeGround } from './ground.js?v=60';
+import { makeAtmosphere } from './atmos.js?v=60';
+import { makeLife } from './life.js?v=60';
+import { fazMotoristas } from './motoristas.js?v=60';
+import { fazVozes } from './vozes.js?v=60';
+import { fazCorpo } from './corpo.js?v=60';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=60';
+import * as ABRE from './abertura.js?v=60';
+import { fazDica } from './dica.js?v=60';
+import { fazDialogo } from './dialogo.js?v=60';
+import { fazDirigir } from './dirigir.js?v=60';
+import { montaRua } from './som_carro.js?v=60';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -205,14 +205,15 @@ const corpos = {}; function carregaCorpo(){ const q = dialogo.est.personagem ===
 function trocaCamera(){ if (dirigir.dirigindo){ const m = dirigir.trocaCamera(); gravaCam('paulista-cam-carro', m); toast(m === 1 ? 'Câmera: no banco' : m === 2 ? 'Câmera: perto do carro' : 'Câmera: longe do carro', 1.6); return; }
   if (fly) return; camPe = (camPe + 1) % 3; gravaCam('paulista-cam-pe', camPe); bracoPe.zera(); toast('Câmera: ' + NOMECAM[camPe].toLowerCase(), 1.6); }
 // a pé: anda o corpo e, em terceira pessoa, põe a câmera no fim do braço
-function passoCorpo(dt){
-  const pe = entered && !fly && !dirigir.dirigindo; if (camPe && pe) carregaCorpo();
-  if (corpo){ const conversa = !!(dialogo.aberto !== undefined && dialogo.aberto !== null && dialogo.aberto >= 0); if (pe) corpo.passo(dt, P.x, groundH(P.x, P.z), P.z, vel.x, vel.z, conversa, yaw); }
+const pAnt = { x: 0, z: 0 }; function passoCorpo(dt){
+  const pe = entered && !fly && !dirigir.dirigindo; if (pe && window.__jogavel) carregaCorpo();
+  if (corpo){ const conversa = !!(dialogo.aberto !== undefined && dialogo.aberto !== null && dialogo.aberto >= 0); let rx = (P.x - pAnt.x) / dt, rz = (P.z - pAnt.z) / dt; if (!(Math.hypot(rx, rz) < 9)){ rx = vel.x; rz = vel.z; } pAnt.x = P.x; pAnt.z = P.z;      // as pernas seguem o que o corpo andou de verdade: esbarrando em gente, a tecla pede mais do que ele anda
+    if (pe) corpo.passo(dt, P.x, groundH(P.x, P.z), P.z, rx, rz, conversa, yaw, !camPe); }
   let perto1 = false;
   if (pe && camPe && corpo){ const c = camPe === 1 ? PE.perto : PE.longe, sy = Math.sin(yaw), cy = Math.cos(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), y0 = P.y - .04, dx = sy * cp * c.atras + cy * c.lado, dz = cy * cp * c.atras - sy * c.lado; let dy = -sp * c.atras + c.sobe;
     dy = Math.max(dy, groundH(P.x + dx, P.z + dz) + .25 - y0); const comp = Math.hypot(dx, dy, dz), f = bracoPe.passo(dt, Math.min(1, raioLivre(P.x, y0, P.z, dx, dy, dz, life.vehicles)), comp);
     camera.position.set(P.x + dx * f, y0 + dy * f, P.z + dz * f); perto1 = comp * f < .55; }      // encostado na parede a câmera entra na cabeça: aí o corpo some
-  if (corpo) corpo.mostra(pe && camPe > 0 && !perto1);
+  if (corpo) corpo.mostra(pe && !perto1, !camPe);
   const alvoF = FOV0 + abreCampo; if (Math.abs(camera.fov - alvoF) > .02){ camera.fov += (alvoF - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
 }
 window.__cam3 = { troca: trocaCamera, get pe(){ return camPe; }, get corpo(){ return corpo; }, get braco(){ return bracoPe.f; }, get erro(){ return corpoErro; } };
@@ -405,7 +406,7 @@ function updateAudio(){
   if (AC && master && !vozes){ vozes = fazVozes(AC, master, life, env, legenda); window.__vozes = vozes; }
   if (vozes && soundOn) vozes.update(camera);
   if (!AC) return;
-  rua.poe(dirigir.noBanco, AC.currentTime); dirigir.audio(AC, master, soundOn, geral);
+  rua.poe(dirigir.noBanco, AC.currentTime); dirigir.audio(AC, master, soundOn, geral, camera.position);
   let near = 0; for (const c of life.vehicles){ const d = Math.hypot(c.x - P.x, c.z - P.z, P.y - 1); near = Math.max(near, (1 - Math.min(d / 38, 1)) * Math.min(c.v / 11, 1)); }
   const t = AC.currentTime, sp = vel.length();
   snd.tires.gain.setTargetAtTime(near * near * .22, t, .15);
@@ -468,7 +469,7 @@ let debugOn = false, gpuQ = null, gpuAvg = null, cpuUpd = 0, cpuDraw = 0, direto
 const PARTES = ['reflexo', 'bloom', 'efeitos', 'aa', 'pos', 'chuva', 'halos', 'ceu', 'folhas', 'troncos', 'fachadas', 'carros', 'pedestres'];
 // passada do reflexo do chão: os avatares completos não entram (ficam na camada 1); no lugar vai a versão mais leve de cada um
 const mirrorBase = ground.onBeforeRender;
-const mirrorRender = function (r, sc, cam){ const pp = life.people, cc = life.cars, t0 = performance.now(); if (pp) pp.reflexo(true); if (cc) cc.reflexo(true); try { mirrorBase.call(this, r, sc, cam); } finally { if (pp) pp.reflexo(false); if (cc) cc.reflexo(false); tReflQ = performance.now() - t0; } };
+const mirrorRender = function (r, sc, cam){ const pp = life.people, cc = life.cars, t0 = performance.now(); if (pp) pp.reflexo(true); if (cc) cc.reflexo(true); if (corpo) corpo.reflexo(true); try { mirrorBase.call(this, r, sc, cam); } finally { if (pp) pp.reflexo(false); if (cc) cc.reflexo(false); if (corpo) corpo.reflexo(false); tReflQ = performance.now() - t0; } };
 ground.onBeforeRender = mirrorRender;
 function parte(nome, ligada){
   const i = desligadas.indexOf(nome); if (ligada && i >= 0) desligadas.splice(i, 1); else if (!ligada && i < 0) desligadas.push(nome);

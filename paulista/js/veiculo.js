@@ -28,9 +28,9 @@ export const PNEU = { lat: [[0, 0], [2, .27], [4, .54], [6, .82], [8, 1], [25, .
 function curva(c, pts, k){ c.Clear(); for (const [x, y] of pts){ const v = y * k; c.AddPoint(x, v * v / .8); } }
 export class MundoV {
   constructor(Jolt){
-    this.J = Jolt; const s = new Jolt.JoltSettings(), f = new Jolt.ObjectLayerPairFilterTable(2); f.EnableCollision(0, 1); f.EnableCollision(1, 1);
-    const bp = new Jolt.BroadPhaseLayerInterfaceTable(2, 2); bp.MapObjectToBroadPhaseLayer(0, new Jolt.BroadPhaseLayer(0)); bp.MapObjectToBroadPhaseLayer(1, new Jolt.BroadPhaseLayer(1));
-    s.mObjectLayerPairFilter = f; s.mBroadPhaseLayerInterface = bp; s.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(bp, 2, f, 2);
+    this.J = Jolt; const s = new Jolt.JoltSettings(), f = new Jolt.ObjectLayerPairFilterTable(3); f.EnableCollision(0, 1); f.EnableCollision(1, 1); f.EnableCollision(0, 2); f.EnableCollision(2, 2);      // 0 parado, 1 carros e gente, 2 peças arrancadas (batem no chão, na parede e entre si, mas não travam roda nenhuma)
+    const bp = new Jolt.BroadPhaseLayerInterfaceTable(3, 2); bp.MapObjectToBroadPhaseLayer(0, new Jolt.BroadPhaseLayer(0)); bp.MapObjectToBroadPhaseLayer(1, new Jolt.BroadPhaseLayer(1)); bp.MapObjectToBroadPhaseLayer(2, new Jolt.BroadPhaseLayer(1));
+    s.mObjectLayerPairFilter = f; s.mBroadPhaseLayerInterface = bp; s.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(bp, 2, f, 3);
     this.jolt = new Jolt.JoltInterface(s); Jolt.destroy(s); this.ps = this.jolt.GetPhysicsSystem(); this.bi = this.ps.GetBodyInterface(); this.nEst = 0; this.contatos = []; this.ouvidos = new Map(); this.escuta();
   }
   corpo(shape, x, y, z, yaw, tipo, camada, atrito = .8, q = null){

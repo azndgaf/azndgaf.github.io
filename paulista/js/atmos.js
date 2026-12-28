@@ -1,5 +1,5 @@
 // Atmosfera: céu nublado com o brilho da cidade, halos, cones de luz, chuva em camadas, respingos e vapor.
-import { THREE, R, NOISE, LAMP, U, ENVU, halos, lamps, MASP } from './shared.js?v=59';
+import { THREE, R, NOISE, LAMP, U, ENVU, halos, lamps, MASP } from './shared.js?v=60';
 
 const haloMat = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,

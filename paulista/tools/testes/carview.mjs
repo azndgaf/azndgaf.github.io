@@ -1,0 +1,10 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+const dir = '/home/claude/paulista', [ids, out, extra = ''] = process.argv.slice(2), n = ids.split(',').length;
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e){ r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(8767);
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 360 * n } }); p.on('pageerror', (e) => console.log('[erro]', e.message));
+await p.route('**/*', (route) => { const u = route.request().url(), m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/); if (m) return route.fulfill({ path: path.join(dir, 'node_modules/three', m[1]), contentType: 'text/javascript' }); return u.startsWith('http://localhost:8767') ? route.continue() : route.abort(); });
+await p.goto('http://localhost:8767/carview.html?ids=' + ids + extra); await p.waitForFunction(() => window.__ok === true, null, { timeout: 120000 });
+await p.screenshot({ path: out, type: 'jpeg', quality: 82 }); await b.close(); srv.close();
