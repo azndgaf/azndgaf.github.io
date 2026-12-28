@@ -70,6 +70,13 @@ def rasgos_gemeos(x,z,alt=.060,larg=.009,graus=12,vao=.030):
     i=np.radians(graus); u=np.array([np.sin(i),np.cos(i)])*alt/2; v=np.array([np.cos(i),-np.sin(i)])*larg/2
     return [[p+u+v,p+u-v,p-u-v,p-u+v] for p in (np.array([x,z]),np.array([x-vao,z]))]
 
+def malas_sedan(c,pts,yt,zb,zp=.655):
+    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
+    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
+    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
+    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
+    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(4,zb),(0,zb)]
+
 # ---------- carros ----------
 def tor_quintal(_,q,g):
     c=refaz(q); c['moldura']=8; F=lambda l:enrola(c,'f',l); T=lambda l:enrola(c,'t',l); et=c['et']
@@ -303,47 +310,6 @@ def chaveco(_,q,g):
     k=b(.40); c['letras']=[('CHAVECO','t',k,.800,.020),('KN 1.6','t',-k,.800,.020)]
     return c
 
-def malas_sedan(c,pts,yt,zb,zp=.655):
-    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
-    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
-    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
-    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
-    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(0,zb)]
-
-def malas_sedan(c,pts,yt,zb,zp=.655):
-    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
-    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
-    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
-    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
-    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(0,zb)]
-
-def malas_sedan(c,pts,yt,zb,zp=.655):
-    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
-    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
-    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
-    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
-    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(0,zb)]
-
-def malas_sedan(c,pts,yt,zb,zp=.655):
-    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
-    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
-    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
-    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
-    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(0,zb)]
-
-def malas_sedan(c,pts,yt,zb,zp=.655):
-    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
-    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
-    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
-    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
-    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(4,zb),(0,zb)]
-
-def malas_sedan(c,pts,yt,zb,zp=.655):
-    """recorte da tampa do sedã sem dente na quina: a linha de cima termina onde a de trás começa.
-    pts: (x,y) no alto, do canto do vidro até antes da quina; yt: (y em cima, y embaixo) atrás; zb: altura da base"""
-    C=Casca(c); y0,y1=yt; zq=float(C.k['capo'](c['tras_x']+.10)); z=np.linspace(zq-.055,zb+.030,14); A=ang(c,'t'); y=lambda v:y0+(y1-y0)*(z[0]-v)/(z[0]-z[-1])
-    c['tampa']=[(A(float(y(v)),float(v)),float(v)) for v in z]; xe=float(C.da_ponta([[y0,z[0]]],-1)[0][0]); c['mala_lado']=list(pts)+[(xe+.011,y0-.003)]
-    k=c['tampa'][-1][0]; c['tampa_base']=[(k,zb+.004),(k-.2,zb+.001),(k-.6,zb),(k*.45,zb),(4,zb),(0,zb)]
 def grisalho(_,q,g):
     c=refaz(q); T=lambda l:enrola(c,'t',l); F=lambda l:enrola(c,'f',l); et=c['et']; ed=c['ed']; c['bit']=.769
     # tampa do porta-malas nasce abaixo da base do vidro e sobe até a aba

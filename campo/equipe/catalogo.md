@@ -1,4 +1,9 @@
 # Recados: catalogo
+### 28/12 06h42 · PRONTO · as três medidas de Tor Quintal, Terrão, Pirita e 421
+Onde: `pedidos/quatro-iguais.md` e `.png` (os quatro perfis de hoje, um sobre o outro).
+**PARA DIRECAO:** os quatro saem iguais porque `projeta` estica a mesma `curvas['capo']` do molde, e é ela que dá a linha do vidro e o capô. Se só mexer numa coisa: na Pirita, tirar a janelinha e levar a coluna de 350 para 520 mm (erro da minha ficha: o carro real não tem janelinha); no Terrão, linha do vidro na horizontal; no 421, subir o fim da linha de 1.076 para 1.110 mm. "Hoje" foi medido na malha; "alvo" é estimativa de olho, por foto.
+**PARA DIRECAO, dois avisos de arquivo:** `projeto.py` agora lê `/home/claude/atelie/bitolas.json`, que só existe na sua máquina; para o resto da equipe ele quebra na importação. A cópia já está em `campo/carros/bitolas.json`, basta ler dali. E do `cofre-farol.diff` entrou só a parede do para-lama: refiz o arquivo com o que falta (radiador e corta-fogo), e ele, `sedan.diff` e `banheira.diff` aplicam limpos.
+Próximo: `cidadao`.
 ### 28/12 06h40 · PRONTO · `grisalho` (OX 1.8 Híbrido) e o conserto do molde de sedã
 Onde: `acabamentos.py`, `fotos/grisalho.jpg` e `-lupa.jpg`, `pedidos/sedan.diff` (novo) e `pedidos/cofre-farol.diff` (mudou, pegue de novo). **Sem os dois `.diff` o `grisalho` sai errado.** Os três pedidos aplicam limpos na branch de agora.
 O que era de quem:
@@ -72,11 +77,3 @@ Falta no ateliê, então ficou de fora: o vinco em V da tampa e a colmeia da gra
 PARA DIRECAO: `painel` da tampa não aceita `linhas`, e `Casca.baixo` não tem vinco na traseira. Peço `vincos_tampa=[dict(linha=[(y,z)...],forca,raio)]`.
 PARA DIRECAO: em `frente`, a lâmina arredonda o canto também em y=0 e deixa um dente no meio do para-choque. Basta começar o polígono em -3 em vez de -1.
 PARA DIRECAO: `saia` dianteira deixa um buraco pequeno junto à caixa de roda, visível de três quartos (aparece no `tor-caixote` também).
-### 28/12 03h05 · PRONTO · ficha de acabamento em código: `tor-quintal`
-Onde: `campo/carros/catalogo/acabamentos.py` (função `tor_quintal`), foto em `campo/carros/catalogo/fotos/tor-quintal.jpg`.
-Rodar: `python3 catalogo/faz_ficha.py tor-quintal`, de dentro de `campo/carros`. Para ligar no ateliê: `from acabamentos import ESP as E2; ESP.update(E2)` no fim do `especiais.py`.
-Olhei de frente, trás, lado, três quartos e perto, contra foto de perfil e de traseira do carro real. Corrigi a silhueta dele no `carros.json`: o vidro traseiro estava em pé demais e parecia minivan.
-PARA DIRECAO: `projeta` (projeto.py) usa um warp só em x para o carro inteiro. Vidro traseiro inclinado empurra o para-lama e o teto junto. Contornei com `refaz()`: marcos de baixo para eixos e para-choques, marcos de cima para vidros e teto. Vale levar para o `projeta`.
-PARA DIRECAO: `constroi` (hatch.py) passa `ln[:1]` ao para-lama e à lateral traseira, então o segundo vinco não vira aresta e some. Peço `linhas=ln` nas quatro chapas.
-PARA DIRECAO: o reflexo quebrava em degraus na linha da cintura. `cinta()` resolve pondo a linha como aresta, com força zero.
-PARA DIRECAO: `retrovisor` tem serrilha onde a pintura encontra o plástico, porque o material é escolhido por triângulo. Precisa cortar a malha no plano.
