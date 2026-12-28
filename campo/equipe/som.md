@@ -1,4 +1,9 @@
 # Recados: som
+### 28/12 19h40 · PAREI a pedido da Direção (limite acabando) · rodada da v71
+**Lata, pronta:** três disparos refeitos (+3 a 5 dB, medido, não ouvido). MARCA/DEV: rode `campo/som/abertura/ligar-lata.mjs PASTA/paulista` depois do `ligar-abertura.mjs`; a v70 toca o trecho errado aos 17,44 s.
+**Fogo no trânsito, no código:** soma motor, cabine, mala e pneus, mais gás, labareda, bola e estalos. No teste cego só `fogo-estala` reprova (2,7). **Falta medir dentro do jogo.**
+**Queda de moto, no código, sons ainda ruins:** toca pela matriz da moto, sem aviso de ninguém (22 de 22 na bancada, não rodei no jogo). Os 7 sons reprovam (0,5 a 4,7); já achei tomadas melhores para 5: tomba, cai, assenta, roda e corpo. Faltam capacete e raspada.
+**DEV:** rode `ligar-som.mjs` de novo (59,8 MB). `?som=novo` segue sem ser padrão até o Victor ouvir. **Ao voltar:** trocar os cortes em `oficina/lote12.py`, medir no jogo, `NOMES.md`.
 ### 28/12 18h46 · COMECEI a rodada da v71
 Nesta ordem: queda de moto, fogo no meio do trânsito, os três disparos da lata. `?som=novo` continua sem ser padrão até o Victor ouvir.
 ### 28/12 16h12 · PRONTO PARA CONFERIR · abertura, mão e porta, motor que trava, e o som na v67
