@@ -1,0 +1,28 @@
+name: Gravar vozes (branch campo)
+on:
+  push:
+    branches: [campo]
+    paths: ['campo/vozes/PEDIDO.json']
+permissions:
+  contents: write
+concurrency:
+  group: vozes-elevenlabs
+  cancel-in-progress: false
+jobs:
+  grava:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/vozes }
+      - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null
+      - name: Falar com o ElevenLabs
+        env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', ORIGINAIS: /tmp/originais }
+        run: python3 campo/vozes/grava.py
+      - name: Salvar no repositório
+        if: always()
+        run: bash campo/vozes/salva.sh "vozes: rodada do ElevenLabs"
+      - name: Guardar os originais
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'originais-${{ github.run_id }}', path: /tmp/originais, retention-days: 90, if-no-files-found: ignore }
