@@ -1,8 +1,8 @@
 // Lataria na rua: o que a chapa reflete (asfalto, calçada, prédios, vitrines, postes), a sujeira de São Paulo, o risco e a película de frota.
 // Usado por cars.js (todas as distâncias) e cheio.js (carro inteiro). Só conta, sem textura nova; a película usa UMA (camadas).
-import { THREE } from './shared.js?v=67';
-import { montaPeliculas, PELE_DEF, PELE_GLSL } from './pelicula.js?v=67';
-import { SEGURO, limpaShader, limpa } from './limpo.js?v=67';
+import { THREE } from './shared.js?v=68';
+import { montaPeliculas, PELE_DEF, PELE_GLSL } from './pelicula.js?v=68';
+import { SEGURO, limpaShader, limpa } from './limpo.js?v=68';
 export { limpaShader, limpa };
 export { montaPeliculas, PELE_DEF };
 

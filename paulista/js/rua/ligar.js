@@ -1,8 +1,8 @@
 // A rua viva numa chamada só. Leia LIGAR.md. Sem Three e sem DOM: devolve listas prontas para desenhar.
-import { criaCidade } from './cidade.js?v=67';
-import { criaCiclovia, ritmo, TRECHO } from './ritmo.js?v=67';
-import { sinal } from './mapa.js?v=67';
-import { luzDaHora } from './base.js?v=67';
+import { criaCidade } from './cidade.js?v=68';
+import { criaCiclovia, ritmo, TRECHO } from './ritmo.js?v=68';
+import { sinal } from './mapa.js?v=68';
+import { luzDaHora } from './base.js?v=68';
 export { TRECHO };
 
 // parede simples, para quando o jogo ainda não tem a dele: cada quarteirão é cheio, só se enxerga ao longo da rua, da avenida e do vão do MASP

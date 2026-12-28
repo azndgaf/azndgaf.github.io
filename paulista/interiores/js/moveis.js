@@ -1,5 +1,5 @@
 // Os móveis e as coisas da casa. Convenção: costas em z = 0, frente para +z, centro em x = 0, chão em y = 0. Medidas de loja de móvel de São Paulo.
-import { T } from './malha.js?v=67';
+import { T } from './malha.js?v=68';
 export const MAD = { jacaranda: [2, 0x5a3626], imbuia: [2, 0x7a5539], peroba: [1, 0xb0805a], cerejeira: [2, 0xb98e66], mogno: [1, 0x713a2a], pinus: [2, 0xdcb684], freijo: [1, 0xb28a60], cinza: [1, 0x8d857a] };
 export const mad = (m, n, o) => { const q = MAD[n]; return q ? m.mat(T.MADEIRA, q[0], q[1], { p1: .55, ...o }) : m.mat(T.PINTURA, 10, n, { p1: .6, ...o }); };   // n: nome da madeira ou cor de laca
 export const pano = (m, cor, cam = 3, o) => m.mat(T.TECIDO, cam, cor, o);

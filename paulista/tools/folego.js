@@ -1,0 +1,12 @@
+// Fôlego da carga: com a aba atrás de outra o navegador entrega um quadro e um relógio por segundo, e a carga leva minutos. Enquanto a tela de carga está na frente,
+// um relógio em outra linha (que o navegador não atrasa) cobra os quadros e os prazos vencidos. Ao abrir o jogo ele se desliga e tudo volta a ser do navegador.
+(() => { if (!window.Worker || window.__STILL__) return; let w; try { w = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 50)'], { type: 'text/javascript' }))); } catch (e){ return; }
+  const raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window), st = window.setTimeout.bind(window), ct = window.clearTimeout.bind(window), si = window.setInterval.bind(window), ci = window.clearInterval.bind(window), Q = new Map(), T = new Map(); let n = 1e9, real = performance.now(), on = true;
+  const quadro = (id, t) => { const e = Q.get(id); if (!e) return; Q.delete(id); caf(e.r); e.f(t); }, prazo = (id) => { const e = T.get(id); if (!e) return; if (e.cada){ e.due = performance.now() + e.ms; } else { T.delete(id); ct(e.r); } e.f(...e.a); };
+  window.requestAnimationFrame = (f) => { if (!on) return raf(f); const id = ++n, e = { f, r: 0 }; Q.set(id, e); e.r = raf((t) => { real = performance.now(); quadro(id, t); }); return id; };
+  window.cancelAnimationFrame = (id) => { const e = Q.get(id); if (e){ caf(e.r); Q.delete(id); } else caf(id); };
+  window.setTimeout = (f, ms = 0, ...a) => { if (!on || typeof f !== 'function' || ms > 5000) return st(f, ms, ...a); const id = ++n, e = { f, a, ms, due: performance.now() + ms }; T.set(id, e); e.r = st(() => prazo(id), ms); return id; };
+  window.setInterval = (f, ms = 0, ...a) => { if (!on || typeof f !== 'function' || ms > 5000) return si(f, ms, ...a); const id = ++n, e = { f, a, ms: Math.max(4, ms), cada: true, due: performance.now() + ms }; T.set(id, e); e.r = si(() => prazo(id), ms); return id; };
+  window.clearTimeout = window.clearInterval = (id) => { const e = T.get(id); if (e){ (e.cada ? ci : ct)(e.r); T.delete(id); } else { ct(id); ci(id); } };
+  w.onmessage = () => { const t = performance.now(); if (t - real > 180) for (const id of [...Q.keys()]) quadro(id, t); for (const [id, e] of [...T]) if (t > e.due + 60) prazo(id); };
+  window.__folego = { get ligado(){ return on; }, desliga(){ if (!on) return; on = false; w.terminate(); } }; })();

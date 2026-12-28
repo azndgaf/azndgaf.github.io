@@ -1,0 +1,9 @@
+// só para teste: imita a placa que compila em paralelo. O programa "fica pronto" 150 a 900 ms depois de pedido
+(() => { const G = WebGL2RenderingContext.prototype, ge = G.getExtension, lk = G.linkProgram, gp = G.getProgramParameter, gl = G.getProgramInfoLog, q = new WeakMap(); window.__cedo = 0; window.__cedoOnde = {};
+  G.getExtension = function (n){ return n === 'KHR_parallel_shader_compile' ? { COMPLETION_STATUS_KHR: 0x91B1 } : ge.call(this, n); };
+  G.linkProgram = function (p){ lk.call(this, p); q.set(p, performance.now() + 150 + Math.random() * 750); };
+  const cedo = (p) => { const t = q.get(p); if (t && performance.now() < t){ window.__cedo++; const e = new Error().stack.split('\n').filter((l) => !/three\.module|naotrava|<anonymous>/.test(l)).slice(1, 4).map((l) => l.trim().replace(/http:\/\/localhost:\d+\//, '')).join(' < '); window.__cedoOnde[e] = (window.__cedoOnde[e] || 0) + 1; q.delete(p); } };      // quem usou antes de ficar pronto: na placa de verdade seria um bloqueio
+  G.getProgramParameter = function (p, k){ if (k === 0x91B1) return performance.now() >= (q.get(p) || 0); cedo(p); return gp.call(this, p, k); }; G.getProgramInfoLog = function (p){ cedo(p); return gl.call(this, p); }; })();
+// imita a aba atrás de outra: um quadro por segundo e nenhum relógio abaixo de um segundo
+{ const raf = window.requestAnimationFrame.bind(window), st = window.setTimeout.bind(window), si = window.setInterval.bind(window); let ult = 0; const fila = []; si(() => { const l = fila.splice(0); for (const e of l) if (!e.fora) e.f(performance.now()); }, 1000); let n = 0; window.requestAnimationFrame = (f) => { const e = { f, id: ++n }; fila.push(e); return e.id; }; window.cancelAnimationFrame = (id) => { const e = fila.find((q) => q.id === id); if (e) e.fora = true; };
+  window.setTimeout = (f, ms, ...a) => st(f, Math.max(1000, ms || 0), ...a); window.setInterval = (f, ms, ...a) => si(f, Math.max(1000, ms || 0), ...a); }

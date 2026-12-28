@@ -1,10 +1,10 @@
 // O primeiro ciclo dentro do jogo, com telas simples. Só com ?rua=nova&missao=1. A regra é de ciclo.js; aqui é tecla, texto e quem senta onde.
-import { criaCiclo, REGRA } from './ciclo.js?v=67';
-import { criaPrecos, criaConta, escreve } from './dinheiro.js?v=67';
-import { comFipe } from './roubo.js?v=67';
-import { criaEntrega, tempo } from './entrega.js?v=67';
-import { criaCenas } from './cenas.js?v=67';
-import { U } from '../shared.js?v=67';
+import { criaCiclo, REGRA } from './ciclo.js?v=68';
+import { criaPrecos, criaConta, escreve } from './dinheiro.js?v=68';
+import { comFipe } from './roubo.js?v=68';
+import { criaEntrega, tempo } from './entrega.js?v=68';
+import { criaCenas } from './cenas.js?v=68';
+import { U } from '../shared.js?v=68';
 
 const CSS = `#mis{position:fixed;left:22px;bottom:clamp(120px,19vh,170px);z-index:40;max-width:min(400px,60vw);font:500 17px/1.35 Franklin,Barlow,"Segoe UI",sans-serif;color:#f1eee6;text-shadow:0 1px 3px #000c;pointer-events:none}#mis .n{font-size:14px;opacity:.85}#mis .a{margin-top:5px;font-size:15px}#mis kbd,#misT kbd{font:600 13px/1 inherit;background:#f1eee6;color:#16171a;border-radius:3px;padding:3px 6px;margin-right:7px;text-shadow:none}#misT{position:fixed;inset:0;z-index:60;background:#090a0cf2;color:#f1eee6;display:none;align-items:center;justify-content:center;font:400 18px/1.5 Franklin,Barlow,"Segoe UI",sans-serif}#misT.on{display:flex}#misT.vidro{background:linear-gradient(90deg,#090a0cee 0,#090a0cb8 45%,transparent 75%);justify-content:flex-start;padding-left:7vw}#misT>div{width:min(520px,86vw)}#misT h2{font-size:30px;line-height:1.15;font-weight:600;margin:0 0 10px}#misT button{display:flex;justify-content:flex-start;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid #ffffff24;padding:11px 4px;cursor:pointer}#misT button:hover,#misT button:focus-visible{background:#ffffff14;outline:0}#misT button span{margin-left:auto;opacity:.8}`;
 export async function criaMissao({ life, P, dirigir, entra, sai, relogio, toast, scene, chao, bate, corta, vira, olhar, teclas }){
@@ -18,7 +18,7 @@ export async function criaMissao({ life, P, dirigir, entra, sai, relogio, toast,
   const horaTxt = (h) => `${Math.floor(h)}h${String(Math.floor(h % 1 * 60)).padStart(2, '0')}`, algemando = () => !!(globalThis.__tomar && globalThis.__tomar.algema), vaiCena = () => C.fase === 'detido' && algemando() || !!cenas && ['viagem', 'detido', 'hospital', 'morto'].includes(C.fase);
   function cena(f){ if (!cenas) return; if (f === 'viagem'){ cenas.comeca('desmanche', { carro: vaga, x: j.x, z: j.z }); return; } const d = C.detido || {}, h = R.rua.hora; cenas.comeca(f, { x: P.x, z: P.z, agora: horaTxt(h), rua: Math.abs(P.z) < 25 ? 'Avenida Paulista' : 'Travessa da Paulista', horas: d.horas || 1, sai: h + (d.horas || 0), multa: d.multa ? escreve(d.multa) : '', levou: d.levou ? escreve(d.levou) : '', guarda: d.como === 'hospital_sob_guarda' }); }
   // o segundo trabalho: moto e aplicativo
-  let moto = null; const E = criaEntrega({ rua: R.rua, conta, semente: (Date.now() / 6e4 | 0) + 3 }), VAGA = [-128, 13.75]; import('./moto.js?v=67').then((M) => { const m = M.criaMoto({ life, R, chao, bate, U }); if (m.nasce(VAGA[0], VAGA[1], 0)) moto = m; }).catch((e) => console.warn('A moto não abriu:', e));
+  let moto = null; const E = criaEntrega({ rua: R.rua, conta, semente: (Date.now() / 6e4 | 0) + 3 }), VAGA = [-128, 13.75]; import('./moto.js?v=68').then((M) => { const m = M.criaMoto({ life, R, chao, bate, U }); if (m.nasce(VAGA[0], VAGA[1], 0)) moto = m; }).catch((e) => console.warn('A moto não abriu:', e));
   const trabalha = () => E.fase !== 'fora' || !!moto?.on, livre = () => ['procura', 'padaria'].includes(C.fase) && !dirigir.dirigindo;
   const pino = document.createElement('div'); pino.style.cssText = 'position:fixed;left:0;top:0;z-index:39;pointer-events:none;display:none;font:600 15px/1.2 Franklin,Barlow,"Segoe UI",sans-serif;color:#16171a;background:#f1eee6;border-radius:4px;padding:4px 8px;white-space:nowrap'; document.body.append(pino); const pv = P.clone();
   function marcaPino(cam){ cam.updateMatrixWorld(); const a = trabalha() ? E.objetivo().alvo : null; if (!a || cenas?.ativa){ pino.style.display = 'none'; return; } pv.set(a.x, 3.1, a.z).project(cam); if (pv.z > 1){ pino.style.display = 'none'; return; } const x = Math.max(-.92, Math.min(.92, pv.x)), y = Math.max(-.8, Math.min(.8, pv.y)); const re = E.objetivo().resta; pino.textContent = `${a.num}, ${Math.round(Math.hypot(a.x - P.x, a.z - P.z))} m${re === null ? '' : re >= 0 ? ', prazo ' + tempo(re) : ', atraso ' + tempo(-re)}`; pino.style.background = re !== null && re < 0 ? '#e9a59a' : '#f1eee6'; pino.style.display = 'block'; pino.style.transform = `translate(${((x * .5 + .5) * innerWidth).toFixed(0)}px, ${((-y * .5 + .5) * innerHeight).toFixed(0)}px) translate(-50%, -100%)`; }

@@ -1,6 +1,6 @@
 // Mobiliário de rua, árvore e fiação. Cada peça tem níveis de detalhe e assenta na altura exata do chão (ch.altura).
-import { PC_BANCA } from './vida.js?v=67'; import { PECAS_RUA, uvM, cartaz } from './miudos.js?v=67'; import { T, C, cmix, mix, sat, sorte } from './malha.js?v=67';
-import { folhagem } from './predio.js?v=67';
+import { PC_BANCA } from './vida.js?v=68'; import { PECAS_RUA, uvM, cartaz } from './miudos.js?v=68'; import { T, C, cmix, mix, sat, sorte } from './malha.js?v=68';
+import { folhagem } from './predio.js?v=68';
 const P = (m, cam, cor, suj = .4, lustro = 0, metal = 0) => m.mat(T.PAREDE, cam, cor, suj, lustro, metal), CONC = [168, 164, 154], FERRO = [66, 70, 68], ACO = [176, 178, 178];
 const uvP = (x, y, w, h) => ({ uv: [[x / 2048, 1 - (y + h) / 2048], [(x + w) / 2048, 1 - (y + h) / 2048], [(x + w) / 2048, 1 - y / 2048], [x / 2048, 1 - y / 2048]], aux: [2, 0, 1, 0] });   // recorte na camada 2 do atlas: placas em (1024, 0), folhas em (0, 0)
 export const placa = (x, y, w, h) => uvP(1024 + x, y, w, h);

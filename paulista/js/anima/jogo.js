@@ -2,10 +2,10 @@
 // Longe: os clipes assados em textura, como o jogo já fazia, só que treze em vez de três. Até 12 m: o Ator, com vida, trava de pé, gesto e reação.
 // Com ?rua=nova lê a pessoa do Sistemas (p.gente); sem ela, decide o parado de cada um pela semente.
 
-import { THREE, U, std, groundH, boxes } from '../shared.js?v=67';
+import { THREE, U, std, groundH, boxes } from '../shared.js?v=68';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Ator, Clipe } from './anima.js?v=67';
-import { criaCoisas, medeCorpo, sorteia, encaixes, ALCANCE } from './coisas.js?v=67';
+import { Ator, Clipe } from './anima.js?v=68';
+import { criaCoisas, medeCorpo, sorteia, encaixes, ALCANCE } from './coisas.js?v=68';
 export const LONGE = ["andar","pressa","solto","peso","celular","fala","ouve","encosta","senta","anda_gc","para_gc","anda_cobre","corre","chao"], K = Object.fromEntries(LONGE.map((n, i) => [n, i]));
 export const abreGz = async (f) => { const gl = new GLTFLoader(); let d = await (await fetch(new URL('./' + f, import.meta.url).href)).arrayBuffer(); const g = new Uint8Array(d, 0, 2); if (g[0] === 31 && g[1] === 139) d = await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return (await gl.parseAsync(d, '')).animations; };
 export const CLIPS = { m: LONGE.map((n) => 'm_' + n), f: LONGE.map((n) => 'f_' + n), arquivo: new URL('./longe.lev', import.meta.url).href };

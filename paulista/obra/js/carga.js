@@ -2,14 +2,14 @@
 //   const obra = await criaObra({ THREE, scene, base: 'obra/', dados, lit: lit_do_jogo_ou_nada });
 //   a cada quadro: obra.atualiza(camera.position, dt); obra.ambiente({ noite, molha, chuva });
 //   física: obra.altura(x, z) e obra.colisores(x, z, raio)
-import { criaPortas } from './porta.js?v=67'; import { criaVida } from './vida.js?v=67'; import { criaMateriais, carregaTexturas } from './material.js?v=67'; import { criaChao } from './rua.js?v=67'; import { planeja, CEL } from './operario.js?v=67';
+import { criaPortas } from './porta.js?v=68'; import { criaVida } from './vida.js?v=68'; import { criaMateriais, carregaTexturas } from './material.js?v=68'; import { criaChao } from './rua.js?v=68'; import { planeja, CEL } from './operario.js?v=68';
 export { CEL };
 const LIMA = [16, 105, 330]; // torre: o detalhe de perto só vale colado nela
 const LIM = { lote: [42, 120, 330], fundo: [-1, 160, 400], peca: [26, 80, 230], marco: [55, 150, 420], fio: [30, 90, 260], chao: [70, 200, 1e9] };       // até onde vai cada nível, em metros da borda do objeto
 export async function criaObra({ THREE, scene, base = './', dados, lit, raio = 900, tam = 1024, noOperario = true, camada, espelho, texturas }){
   const D = dados, { cel } = planeja(D), ch = criaChao(D), tex = texturas || await carregaTexturas(THREE, base, tam, D.janelas) /* duas obras no mesmo jogo dividem as texturas */, mat = criaMateriais(THREE, tex, { lit, plano: !!D.plano }), grupo = new THREE.Group(); grupo.name = 'obra'; scene.add(grupo);
   let W = null, direto = null; const esp = new Map(), prontas = [];
-  if (noOperario && typeof Worker !== 'undefined'){ W = new Worker(new URL('./operario.js?v=67', import.meta.url), { type: 'module' }); W.onmessage = (e) => { const d = e.data; if (d.mapa) esp.get(d.id)?.(d.mapa); else if (!d.pronto) prontas.push(d); }; W.postMessage({ abre: D }); } else { direto = await import('./operario.js?v=67'); direto.abre(D); }
+  if (noOperario && typeof Worker !== 'undefined'){ W = new Worker(new URL('./operario.js?v=68', import.meta.url), { type: 'module' }); W.onmessage = (e) => { const d = e.data; if (d.mapa) esp.get(d.id)?.(d.mapa); else if (!d.pronto) prontas.push(d); }; W.postMessage({ abre: D }); } else { direto = await import('./operario.js?v=68'); direto.abre(D); }
   const st = new Map(); for (const [k, c] of cel){ const x = c.obj.map((o) => o.x), z = c.obj.map((o) => o.z); st.set(k, { k, c, x0: Math.min(...x) - 14, x1: Math.max(...x) + 14, z0: Math.min(...z) - 14, z1: Math.max(...z) + 14, faixas: [null, null], pedida: [0, 0], nd: null }); }
   const dist = (s, p) => Math.hypot(Math.max(s.x0 - p.x, 0, p.x - s.x1), Math.max(s.z0 - p.z, 0, p.z - s.z1));
   const fichas = new Map(); let voando = 0, luzSuja = true; const medidas = { celulas: 0, ms: [], trocas: 0 };

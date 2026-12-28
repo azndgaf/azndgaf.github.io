@@ -6,8 +6,8 @@ export function criaGuarda(renderer){
   const gl = renderer.getContext(), ext = gl.getExtension('KHR_parallel_shader_compile'), props = renderer.properties, base = renderer.renderBufferDirect;
   const liga = gl.linkProgram.bind(gl), log = gl.getProgramInfoLog.bind(gl), par = gl.getProgramParameter.bind(gl), pend = new Map(), visto = new WeakSet();
   let modo = 0, dentro = false, gasto = 0, quadro = 0, seguidos = 0;      // modo 0: desligado (captura única, teste); 1: só a cena; 2: tudo (tela de carga na frente)
-  const G = { cenas: new Set(), pulos: 0, total: 0, bloqueio: 0, pior: 0, texturas: 0, teto: 8, tem: !!ext, get modo(){ return modo; }, get fila(){ return pend.size; } };
-  gl.linkProgram = (p) => { liga(p); pend.set(p, { t: performance.now(), q: -1 }); };
+  const G = { cenas: new Set(), pulos: 0, novos: 0, total: 0, bloqueio: 0, pior: 0, texturas: 0, teto: 8, tem: !!ext, get modo(){ return modo; }, get fila(){ return pend.size; } };
+  gl.linkProgram = (p) => { G.novos++; liga(p); pend.set(p, { t: performance.now(), q: -1 }); };
   // o three só pergunta algo ao programa na primeira vez que o usa: é essa pergunta que para a página
   const porta = (p) => { const e = pend.get(p); if (!e) return;
     if (dentro){ if (ext){ if (e.q !== quadro){ e.q = quadro; e.ok = par(p, FIM); } if (!e.ok) throw AINDA; } else if (performance.now() - e.t < 200 || gasto > G.teto) throw AINDA; }
@@ -19,27 +19,28 @@ export function criaGuarda(renderer){
   renderer.renderBufferDirect = function (camera, scene, geo, mat, obj, grupo){
     if (!modo || (modo === 1 && !G.cenas.has(scene))) return base.call(this, camera, scene, geo, mat, obj, grupo);
     const P = props.get(mat), novo = !P.currentProgram || (P.__version !== mat.version && !visto.has(mat));      // vidro de dois lados troca de versão a cada quadro no three: não é novidade
-    if (novo && gasto > G.teto){ G.pulos++; return; }      // criar o programa também custa: o resto fica para o próximo quadro
+    if (novo && gasto > G.teto){ G.pulos++; G.novos++; return; }      // criar o programa também custa: o resto fica para o próximo quadro
     if (!novo && !visto.has(mat)){ if (!sobe(mat)){ G.pulos++; return; } visto.add(mat); }
     const t0 = novo ? performance.now() : 0; dentro = true;
     try { base.call(this, camera, scene, geo, mat, obj, grupo); } catch (e){ if (e !== AINDA) throw e; G.pulos++; } finally { dentro = false; if (novo) gasto += performance.now() - t0; } };
   // em volta de um quadro do jogo. m: 1 ou 2
-  G.abre = (m) => { modo = m; gasto = 0; quadro++; G.pulos = 0; };
+  G.abre = (m) => { modo = m; gasto = 0; quadro++; G.pulos = G.novos = 0; G.teto = m === 2 ? 40 : 8; };      // com a tela de carga na frente cabe mais por quadro
   G.fecha = () => { modo = 0; G.total += G.pulos; seguidos = G.pulos ? 0 : seguidos + 1; return G.pulos; };
   Object.defineProperty(G, 'limpos', { get: () => seguidos });
   G.relato = () => ({ paralelo: !!ext, pulados: G.total, naFila: pend.size, texturasEmFatias: G.texturas, msParado: Math.round(G.bloqueio), piorPrograma: Math.round(G.pior) });
   return G;
 }
 
-// Ensaio: com a tela de carga na frente, desenha a cidade olhando para seis lados até nada mais ficar de fora; aí a Luz refaz as capturas e a tela pode sair
+// Ensaio: com a tela de carga na frente, primeiro pede à placa tudo o que se vê em seis direções (só pede, não espera); depois espera zerar o que está à vista.
+// Aí a Luz refaz as capturas e a tela sai. O que está atrás do jogador já foi pedido e entra sozinho, sem parar a página
 export function criaEnsaio(guarda, { luz, limite = 45000 }){
-  let fase = 0, lado = 0, t0 = 0, ini = performance.now(); const E = { ok: false, ms: 0,
-    // quanto virar a câmera neste quadro (só coberta)
-    giro: () => fase === 1 ? lado * Math.PI / 3 : 0,
+  let fase = 0, lado = 0, volta = 0, pediu = 0, limpo = 0, t0 = 0; const E = { ok: false, ms: 0,
+    giro: () => fase === 1 ? lado * Math.PI / 3 : 0,      // quanto virar a câmera neste quadro (só coberta)
     // depois de cada quadro. pronto: tudo o que a carga pede já chegou
     passo(pronto, pulos){ if (E.ok) return; const agora = performance.now(); if (!fase){ if (!pronto) return; fase = 1; t0 = agora; }
       if (agora - t0 > limite){ E.ok = true; E.ms = agora - t0; console.warn('Carga: abri com', guarda.fila, 'programas na fila'); return; }
-      if (pulos) return; if (fase === 1){ if (++lado >= 6){ fase = 2; lado = 0; luz.agora(); } } else if (++lado >= 3){ E.ok = true; E.ms = agora - t0; } },
-    get andamento(){ return E.ok ? 1 : fase === 2 ? .95 : fase === 1 ? lado / 6 * .9 : 0; }, get fase(){ return fase; }, ini };
+      if (fase === 1){ pediu += guarda.novos; if (++lado >= 6){ lado = 0; if (!pediu || ++volta >= 4) fase = 2; pediu = 0; } return; }
+      if (pulos){ limpo = 0; return; } if (fase === 2){ fase = 3; luz.agora(); } else if (++limpo >= 2){ E.ok = true; E.ms = agora - t0; } },
+    get andamento(){ return E.ok ? 1 : fase === 3 ? .95 : fase === 2 ? .5 : fase ? .1 : 0; }, get fase(){ return fase; } };
   return E;
 }

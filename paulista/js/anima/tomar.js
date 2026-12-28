@@ -3,13 +3,13 @@
 //   Com a missão do Sistemas (?missao=1), a cena é a que a regra escolheu (jeito e reação), e a regra só fecha quando a animação acaba.
 //   ?teste=tomar: um carro parado na travessa, sem trânsito. 1 a 5 escolhem a cena, 6 é carro vazio, V troca a câmera.
 import * as THREE from 'three';
-import { groundH } from '../shared.js?v=67';
-import { livre } from '../camera3.js?v=67';
-import { chaveDe } from '../solta.js?v=67';
-import { Ator, Clipe, novoRoubo, CENAS } from './anima.js?v=67';
-import { encaixe, MACANETA } from './carros.js?v=67';
-import { abreGz } from './jogo.js?v=67';
-import { criaMotoristas } from './motoristas.js?v=67';
+import { groundH } from '../shared.js?v=68';
+import { livre } from '../camera3.js?v=68';
+import { chaveDe } from '../solta.js?v=68';
+import { Ator, Clipe, novoRoubo, CENAS } from './anima.js?v=68';
+import { encaixe, MACANETA } from './carros.js?v=68';
+import { abreGz } from './jogo.js?v=68';
+import { criaMotoristas } from './motoristas.js?v=68';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, PI = Math.PI, volta = (a) => a - Math.round(a / (2 * PI)) * 2 * PI, lim = (x, a, b) => Math.max(a, Math.min(b, x)), suave = (t) => { t = lim(t, 0, 1); return t * t * (3 - 2 * t); };
 const PARTIDA = -72 * PI / 180, EIXO = new V3(0, 1, 0);
 

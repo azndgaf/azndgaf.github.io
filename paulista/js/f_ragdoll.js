@@ -1,7 +1,7 @@
 // BONECO ARTICULADO com músculos. 16 peças, as mesmas do js/boneco.js do jogo, com os mesmos nomes, massas (Dempster/Winter) e juntas do avatar.
 // Método: XPBD em corpos rígidos (Müller e outros, 2020): posições corrigidas em microinstantes, sem estourar. Junta com limite anatômico diferente para cada lado e motor com torque máximo.
 // Eixos da pessoa no descanso: +X esquerda dela, +Y cima, +Z frente (iguais ao data/esqueleto.json).
-import { G, GRAU, lim } from './f_nucleo.js?v=67';
+import { G, GRAU, lim } from './f_nucleo.js?v=68';
 export const FRACAO = { bacia: .142, abdomen: .139, torax: .216, cabeca: .081, braco: .028, antebraco: .016, mao: .006, coxa: .100, perna: .0465, pe: .0145 };
 export const PECAS = [['bacia', null, 'bacia'], ['abdomen', 'bacia', 'abdomen'], ['torax', 'abdomen', 'torax'], ['cabeca', 'torax', 'cabeca'], ['bracoE', 'torax', 'braco'], ['antebracoE', 'bracoE', 'antebraco'], ['maoE', 'antebracoE', 'mao'], ['bracoD', 'torax', 'braco'], ['antebracoD', 'bracoD', 'antebraco'], ['maoD', 'antebracoD', 'mao'], ['coxaE', 'bacia', 'coxa'], ['pernaE', 'coxaE', 'perna'], ['peE', 'pernaE', 'pe'], ['coxaD', 'bacia', 'coxa'], ['pernaD', 'coxaD', 'perna'], ['peD', 'pernaD', 'pe']];
 export const IX = Object.fromEntries(PECAS.map((p, i) => [p[0], i]));

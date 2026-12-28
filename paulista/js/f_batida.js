@@ -1,6 +1,6 @@
 // BATIDA entre veículos, prédio, poste, mureta e objeto solto. A lataria é uma mola que NÃO volta: cada faixa da carroceria aguenta uma força que cresce com o amassado (modelo CRASH3: F por metro = A + B x amassado).
 // O impulso de cada instante nunca passa do que a chapa aguenta, então a batida dura os 0,1 s de verdade, gasta a energia certa, não quica e não atravessa.
-import { G, lim } from './f_nucleo.js?v=67';
+import { G, lim } from './f_nucleo.js?v=68';
 const FACES = { f: 6, t: 6, e: 8, d: 8 };        // faixas: frente, traseira, esquerda, direita
 // Rigidez da frente tirada do ajuste de 10.876 ensaios contra parede rígida: amassado (mm) = 5,202 x v^1,272 x m^0,182 (engrXiv 7697). Resolve A e B para a energia bater em 30 e em 56 km/h.
 const amassa = (v, m) => 5.202e-3 * v ** 1.272 * m ** .182;

@@ -1,6 +1,6 @@
 // Trapo: loja de roupa cara e quase vazia. Araras com as peças de verdade (as mesmas que vestem o corpo), mesa de dobrados, tênis, caixa e provador com espelho.
 // Marca, estampa e nome vêm do Marca; preço, do Sistemas. A malha pendurada sai do guarda-roupa da Gente (tex/pecas.json, feito por ferramentas/pecas.py).
-import { T, Malha } from './malha.js?v=67'; import { fila } from './sorte.js?v=67'; import { ret, casca, C } from './planta.js?v=67'; import * as V from './moveis.js?v=67'; import { criaPrecos } from '../../sistemas/dinheiro.js?v=67';
+import { T, Malha } from './malha.js?v=68'; import { fila } from './sorte.js?v=68'; import { ret, casca, C } from './planta.js?v=68'; import * as V from './moveis.js?v=68'; import { criaPrecos } from '../../sistemas/dinheiro.js?v=68';
 const { mad, pano, metal, plast, ferro } = V, liso = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export const CORES = { cru: 0xe2dac8, preto: 0x1b1b1d, cinza: 0x8b8d8e, verde: 0x4d5a45, azul: 0x2a3950, branco: 0xf1efe9, barro: 0x9a5a3e };
 // catálogo: id é o do precos.json; peca é a malha; arte é a estampa do Marca

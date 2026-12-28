@@ -1,7 +1,7 @@
 // Gerador de prédio: recebe um lote (formato em dados/augusta-exemplo.json) e escreve o prédio na malha, em quatro níveis de detalhe.
 // nd 0 = até 45 m (tudo modelado) · 1 = até 120 m (vão com profundidade, sem miudeza) · 2 = até 350 m (vão chapado) · 3 = silhueta com janela desenhada no material
-import { materia, T, C, hex, cmix, mix, sat, sorte } from './malha.js?v=67';
-import { LETREIROS, porRamo } from './letreiros.js?v=67';
+import { materia, T, C, hex, cmix, mix, sat, sorte } from './malha.js?v=68';
+import { LETREIROS, porRamo } from './letreiros.js?v=68';
 
 export const SALA = { banco: 10, boteco: 0, bar: 0, cafe: 1, padaria: 1, roupa: 2, mercado: 3, papelaria: 3, chaveiro: 18, barbearia: 4, salao: 4, livraria: 5, restaurante: 6, lanchonete: 1, farmacia: 7, otica: 7, discos: 8, instrumentos: 8, tatuagem: 9, portaria: 10, galeria: 11, brecho: 19 };
 const BRANCO = [236, 234, 226], PRETO = [28, 29, 31], ALU = [168, 171, 172], ALUESC = [58, 56, 54], FERRO = [52, 54, 52], CONC = [172, 168, 158], GRAN = [92, 92, 92], AO = [.42, .42, .75, .75];

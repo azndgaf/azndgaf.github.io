@@ -4,9 +4,9 @@
 // PREÇO REAL (iFood, desde 1/6/2025): R$ 7,50 por rota de moto de até 4 km e R$ 1,50 por km a mais (InfoMoney). Gorjeta escolhida entre R$ 2, 5 e 10, inteira para quem entrega (Saipos).
 // MULTA REAL (CTB, art. 208, 186 e 193): sinal vermelho e contramão, R$ 293,47; calçada e ciclovia, três vezes isso.
 // ESTIMADO: chance de gorjeta, tempo da cozinha, prazo, quanto a comida estraga e os bônus de chuva, de pico e de sequência. Eles existem no aplicativo de verdade, mas o valor muda por dia e bairro; aqui foi acertado para um turno bom render uns R$ 60 em dez minutos.
-import { criaSorte, dist2, lim } from './base.js?v=67';
-import { sinal, XS } from './mapa.js?v=67';
-import { escreve } from './dinheiro.js?v=67';
+import { criaSorte, dist2, lim } from './base.js?v=68';
+import { sinal, XS } from './mapa.js?v=68';
+import { escreve } from './dinheiro.js?v=68';
 
 export const REGRA_E = { minimo: 7.5, kmDe: 4, km: 1.5, chuva: 1, pico: 1, serie: .3, serieMax: 1.2, gorjeta: [[2, .4], [5, .42], [10, .18]], chance: .28, oferta: 18, cozinha: [6, 24], porta: [4, 14], perto: 2.6, para: 22, vMedia: 9.5, sinalS: 9, folga: 28, multa: 293.47, radar: .4, vePolicia: 60, trecho: [220, 620], borda: 60 };
 // pico: almoço e jantar
