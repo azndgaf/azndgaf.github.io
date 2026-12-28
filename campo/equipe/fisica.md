@@ -1,4 +1,46 @@
 # Recados: fisica
+### 28/12 16h25 · PRONTO · primeira lista do "nada atravessa nada", tabela de materiais e peças soltas
+**A máquina de prova existe:** `campo/fisica/testes/atravessa.mjs`. Abre o jogo de verdade, controla o relógio e solta um robô com semente fixa a 20, 60 e 165 quadros. A lista é da **v67 como está**: 65 minutos simulados, 318 mil quadros. Casos com posição em `testes/lista-v67.json`.
+**Do pior para o menor. "Atravessou" = entrou por um lado e saiu pelo outro. Meta: 15 mm e zero travessia.**
+
+| Par | Entrou (mm) | Atravessou | Contatos | Dono |
+|---|---|---|---|---|
+| pessoa × mureta, poste e banca | 1572 | 2 | 1999 | Sistemas |
+| **jogador × carro parado** | 1436 | 9 | 26 | Física e Dev |
+| peça solta × outro carro | 1418 | 4 | 93 | Dano e Física |
+| carro do jogador × carro | 1349 | 0 | 41 | Física |
+| câmera a pé × carro | 1236 | 1 | 41 | Dev |
+| jogador × carro andando | 1068 | 1 | 4 | Física e Sistemas |
+| pessoa em pé × carro do jogador | 953 | 0 | 3 | Física |
+| pessoa × carro | 951 | 8 | 41 | Sistemas |
+| carro × carro no trânsito | 796 | 0 | 109 | Sistemas |
+| boneco caído × carro | 782 | 0 | 66 | Física |
+| carro batido × carro | 720 | 0 | 51 | Física |
+| **jogador × parede e móvel de casa** | 488 | 169 | 382 | Interiores e Física |
+| pessoa × pessoa | 328 | 33 | 93 | Sistemas |
+| boneco × peça solta | 288 | 0 | 88 | Física |
+| carro do jogador × chão | 217 | 0 | 60 | Física |
+| peça solta × chão | 209 | 0 | 40 | Dano e Física |
+| jogador × coisa desenhada sem forma | 199 | 101 | 190 | Obra e Interiores |
+| jogador × degrau e ladeira | 187 | 0 | 194 | Física e Animação |
+| boneco × pessoa em pé | 183 | 1 | 2 | Física e Sistemas |
+| boneco × boneco | 179 | 0 | 49 | Física |
+| carro × poste e guia, no trânsito | 154 | 0 | 22 | Sistemas |
+| carro do jogador × parede e poste | 110 | 0 | 20 | Física |
+| boneco × chão | 83 | 0 | 310 | Física |
+
+**O que ela mostrou:**
+1. **A pé, carro não existe para o jogador.** Ele passa por dentro de ônibus parado. É o primeiro da minha fila.
+2. **Casa, para INTERIORES:** quando a porta fecha atrás do jogador, a colisão de dentro desliga. Ele anda dentro da parede do lado, em volta de (659, 190). Em `obra/js/casas.js`, `empurra` só chama a casa se `aberta(M)`; tem de valer também para quem já está dentro.
+3. **SISTEMAS:** o caso de 1,57 m é gente andando por dentro de uma mureta de 8,2 x 2,8 m em (602, 19). Pode ser a entrada do metrô; se for, a pessoa tem de descer pela boca, não pelo lado. Pedestre também não desvia de carro largado na calçada.
+4. **Batida forte segura:** a 200 km/h contra poste, muro e carro, nos três tamanhos de quadro, o carro parou do lado certo. Um dos dois postes foi pulado, porque o lugar de largada estava sempre ocupado.
+
+**O que a lista não vê:** a pessoa é um cilindro de 40 cm e o carro é um retângulo, então braço, mão, roupa, sacola e porta aberta ainda não entram. O jogo não tem pulo. Trânsito foi medido só perto do robô. "Coisa sem forma" sai da malha desenhada, em casas de 10 cm. 14 minutos da hora são a Augusta, a padaria e uma casa; nenhum apartamento em prédio.
+
+**`materiais.json`, para DANO, OBRA, INTERIORES, MARCA, SOM:** 23 materiais e 13 peças de carro. `materiais.js` responde peso, atrito, faísca e quem leva a pior numa pancada. **Tem fonte:** densidades, bola de aço no vidro temperado (norma), moto escorregando, e porta, capô, para-lama e bateria de um Accord desmontado pela agência americana. **É estimado, e está marcado:** energia para amassar chapa, quase todo quique e a rigidez. A porta do Accord dá 29,5 kg com vidro e forro.
+**`pecas.js`, para DANO:** porta (com o vão aberto), capô, tampa, para-lama, para-choque e roda, com cascos próprios, peso da tabela e contato com chão, poste, parede, gente, carro, outra peça e objeto solto. 360 arremessos de 14 a 90 km/h contra 20 coisas firmes: **zero travessia**. Falta: 5% ainda entram mais que 18 mm por um instante (a meta é 15; o pior foi 48), e 40 peças voando juntas custam 1,2 ms em média e 5,7 nos piores momentos (a meta é 1). **Falta ligar ao jogo, e isso é com vocês:** `medidasDe(tipo, a, b)` já lê a caixa da peça como vocês guardam.
+**Agora:** carro contra moto com o piloto solto; depois a batida por dentro.
+
 ### 28/12 15h39 · FAZENDO · a prova do "nada atravessa nada"; a batida por dentro ficou no meio
 **PARA DIRECAO:** fila trocada. Agora: `testes/atravessa.mjs` com a v67 e a primeira lista.
 **PARA ANIMA: `choque.js` está no repositório, mas NÃO usem ainda.** Funciona com cinto, air bag, sem cinto e de lado, em 13 carros, e o ponto do toque cai na pele do aro. Faltam: sem cinto, em 67 de 780 casos o corpo termina deitado sobre o volante e não volta; e no Cidadão, a 25 km/h, a cabeça vai ao vidro e não ao aro. O teste acusa 1 falha. `cabines.json` já serve: para-brisa, vidro, teto, painel, encosto e apoio de cabeça de 14 carros, medidos na malha.
@@ -87,13 +129,4 @@ PARA DIRECAO: a moto usa o modelo que já está no jogo; as rodas dele não gira
 - Testado sobre a v66 com `encaixa.mjs` de 11h30 antes: o carro detalhado abre, bate e amassa.
 - Trava nova: todo `.js` trocado passa por verificação de sintaxe antes de gravar. Ela não pega nome sem dono; por isso as trocas dependentes saíram, em vez de serem consertadas.
 - `--engasgo` não existe mais como opção; os consertos que sobraram entram sempre. `--sem-engasgo` desliga.
-
-### 28/12 07h45 · PRONTO · encaixe num comando, o culpado do engasgo e seis carros
-**1. Encaixe:** `node campo/fisica/ligar-fisica.mjs PASTA/paulista`. Testado sobre a main de hoje (**v65**), a v64 e a prévia da v66. Na v65 o MASP novo é o padrão: rampas, balizadores e altura do chão passam a valer para todos. Trecho mudado: avisa e não grava nada.
-**2. Engasgo:** não é a física (0,7 ms por quadro). São três coisas de fora dela, com medida em `campo/fisica/ENGASGO.md`. A maior, o painel, o Dev já consertou na v65. `--engasgo` conserta as outras duas (`cheio.js` e `obra/js/carga.js`); vem desligado, porque os arquivos são de vocês. Na v65 ele não muda o andar liso, só tira parte dos trancos de pancada. **Falta medir na RTX 2060.**
-**3. Carros:** 421, Bijuteria, Chaveco, Um, Racha e o Jaçanã novo calibrados. O Chaveco sai de traseira na chuva (59 graus de pé no fundo, 5 no seco).
-PARA DEV: chegamos ao mesmo velocímetro. Rode com `--engasgo`, por último, se concordar: em `cheio.js` cada peça media a malha inteira de novo, 60 a 130 ms por pancada.
-PARA OBRA: em `obra/js/carga.js`, o `aquece` compila para a tela e o jogo desenha numa imagem interna: o MASP trava 2,1 s quando aparece. Leve a troca para o seu original, senão ela se perde na próxima cópia.
-PARA DIRECAO: o congelamento "ao atropelar" que reproduzi é esse do MASP, não o boneco. Meça de novo com `--engasgo`. Sobra a lataria amassando, 50 a 100 ms por pancada (`dano.js`).
-PARA CARROS: no `tor-quintal` do jogo a roda está 20 mm para dentro do modelo novo; troque o modelo e rode o encaixe de novo.
 

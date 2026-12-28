@@ -1,0 +1,8 @@
+// Quem conserta cada par (seção 5 do CONTATO.md)
+export const DONO = {
+  'jogador × parede, poste e mobília': 'Física e Dev', 'jogador × tronco de árvore': 'Física e Dev', 'jogador × carro parado': 'Física e Dev', 'jogador × carro andando': 'Física e Sistemas', 'jogador × pessoa': 'Física e Dev', 'jogador × boneco caído': 'Física', 'jogador × peça de carro solta': 'Física', 'jogador × cone': 'Física', 'jogador × chão (degrau e ladeira)': 'Física e Animação',
+  'jogador × móvel ou parede de dentro': 'Física e Interiores', 'jogador × coisa desenhada sem forma': 'Obra e Interiores (a forma), Física (a colisão)',
+  'pessoa × pessoa': 'Sistemas', 'pessoa andando × parede, poste e mobília': 'Sistemas', 'pessoa parada × parede, poste e mobília': 'Sistemas', 'pessoa sentada ou encostada × mobília': 'Animação', 'pessoa × carro': 'Sistemas', 'pessoa em pé × carro do jogador': 'Física', 'pessoa × mundo (aparece de repente perto)': 'Sistemas',
+  'carro × carro (trânsito)': 'Sistemas', 'carro batido × carro': 'Física', 'carro do jogador × carro': 'Física', 'carro × parede, poste e mobília': 'Sistemas', 'carro do jogador × parede, poste e mobília': 'Física', 'carro × tronco de árvore': 'Sistemas', 'carro do jogador × tronco de árvore': 'Física', 'carro do jogador × chão': 'Física',
+  'boneco × chão': 'Física', 'boneco × parede, poste e mobília': 'Física', 'boneco × carro': 'Física', 'boneco × boneco': 'Física', 'boneco × pessoa em pé': 'Física e Sistemas', 'boneco × peça de carro solta': 'Física', 'peça de carro solta × chão': 'Dano e Física', 'peça de carro solta × carro': 'Dano e Física',
+  'câmera × parede e mobília': 'Dev', 'câmera × chão': 'Dev', 'câmera × carro': 'Dev', 'câmera × pessoa': 'Dev' };

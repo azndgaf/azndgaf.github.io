@@ -512,3 +512,15 @@ O momento sai da força de lado do pneu vezes o braço (trilha) que encolhe até
 
 ## Erro antigo no diferencial, corrigido em 28/12
 Em marcha baixa, a resistência da roda (rolagem, freio, pneu murcho) entrava multiplicada por até uns seis, porque a conta das duas rodas juntas com o motor somava em vez de repartir. No carro inteiro a calibração escondia; com dois pneus murchos ele não passava dos 15 a 35 km/h. Consertado em `carro.js` e **os 52 carros foram recalibrados**: o rendimento mudou até 5,7% (421: 0,847 para 0,799) e 0 a 100 e máxima continuam batendo com a ficha. A freada do 48x foi de 25,2 para 24,7 m a 80 km/h; o teste pedia mais de 25, limite de popular, e agora aceita 23,5 para esportivo.
+
+## Peças soltas e materiais (28/12)
+| O quê | Simulado | Referência | Fonte |
+|---|---|---|---|
+| porta da frente, sedã médio | 29,5 kg | 29,5 kg (58,99 o par) | EDAG/NHTSA 2013, Accord 2011 |
+| capô | 17,9 kg | 17,89 kg | a mesma |
+| moto carenada escorregando de 80 km/h | 68 m | 56 a 86 m | SAE 970963 |
+| temperado, bola de 227 g de 2 m e de 3,05 m | aguenta | tem de aguentar | ECE R43 e ANSI Z26.1, pela NHTSA |
+| 360 arremessos de peça contra 20 coisas firmes | 0 travessia; 95% até 18 mm, pior 48 | 0 e 15 mm | meta do CONTATO.md, **15 mm não atingida** |
+| 40 peças juntas | 1,2 ms em média, 5,7 no pior | 1 ms | meta do PESO.md, **não atingida no pior momento** |
+
+Estimado: energia para marcar, amassar e quebrar (menos a do vidro temperado), rigidez e quique. O jogo de rodas do Accord (93,9 kg) foi dividido por cinco, supondo o estepe junto.

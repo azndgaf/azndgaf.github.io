@@ -281,3 +281,27 @@ ar.em(x, y, z, out);                                                    // [vx, 
 const f = ar.fogo(x, y, z, kW, diametro); f.kW = 3000; ar.apaga(f);
 ```
 `rasgo` (m/s) é o quanto a fumaça se desmancha ali: use para mexer o ruído. Para o shader: `ar.paraShader(camX, camZ, float32de32)` e `GLSL` (`arDoCarro`), só com a esteira em linha reta. Também: `alturaChama`, `pluma`, `jatoTeto`, `empuxo`, `esfria`.
+
+## Nada atravessa nada: a máquina de prova
+`node testes/atravessa.mjs PASTA/paulista [minutos] [saida.json]` abre o jogo, toma conta do relógio e grava quanto cada par entrou. Precisa do Playwright (`PLAYWRIGHT=` diz onde) e das bibliotecas do jogo em disco (`LIBS=pasta:pasta`). Uma hora simulada leva uns 21 minutos. `EXIGE=1` faz sair com erro se houver par fora da meta. `atravessa-olho.js` mede, `atravessa-robo.js` anda, `atravessa-donos.mjs` diz de quem é.
+
+## Materiais (`materiais.json` e `materiais.js`)
+```js
+const M = criaMateriais(tabela);
+M.peso('aco_chapa', { area: 1.2, esp: .7 });            // kg; esp em mm
+M.par('asfalto', 'aco_chapa', { molhado: .5 });         // { mu, e, faisca, som }
+M.pancada('aco_chapa', 'concreto', 40, { area: 6 });    // 40 J: { a: { estado, grau, modo, J }, b: {...}, mu, e, faisca, som }
+M.peca('porta_frente', { carro: 1050, semVidro: true }); // kg
+```
+Estados: `nada`, `marca`, `deforma`, `quebra`. Fonte de cada número em `fontes`; `est` é estimado.
+
+## Peças soltas do carro (`pecas.js`, em cima do `soltos.js`)
+```js
+const P = new Pecas(soltos, M);
+const p = P.arranca('porta_frente', { x, y, z, q, v, w }, medidasDe('porta_frente', a, b, { vidro: true, amasso, carro: massa }));
+soltos.passo(dt); P.passo(dt);   // P.eventos: bateu, vidro, raspa, pisada, parou, sumiu
+// desenho: posição p.s.x, y, z e giro p.s.qx..qw, no centro de massa; p.cg diz onde ele fica na malha
+terreno += P.calco(x, z, chao);  // altura do calço debaixo da roda
+P.pisa(x, z, N, Fx, Fz, dt);     // o peso da roda vai para a peça
+```
+Poste redondo: `soltos.fixoForma(giro([[0, .1], [3, .1]]), x, y, z, { mat: 'concreto' })`. Teste: `testes/pecas.mjs`.
