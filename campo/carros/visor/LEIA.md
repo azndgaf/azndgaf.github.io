@@ -29,9 +29,16 @@ const o = kit.liga({ mundo, fis, semente: 7 });      // fis = o Carro que o jogo
 - O corpo do carro no jogo antigo troca de caixa de colisão quando amassa (`encolhe`). Quem já lê `mundo.contatos` deve ler **antes** do próximo `length = 0`.
 - Exemplo inteiro em 25 linhas: `teste/ligar.html` (`?fisica=nova` usa a ponte).
 
-## Na v63 do jogo: dois arquivos prontos
-`jogo/pronto/d_chapa.js` e `jogo/pronto/cheio.js` vão para `paulista/js/`. O segundo é o `cheio.js` da v63 com nove linhas trocadas: o jogo segue dono da pintura, da luz da rua e das peças que soltam, e o Dano só amassa a chapa e lasca a tinta. Fonte: `jogo/chapa-jogo.js`, explicado no topo.
-Refazer o pacote: `esbuild jogo/chapa-jogo.js --bundle --format=esm --external:three --outfile=jogo/pronto/d_chapa.js`.
+## No jogo, da v64 em diante: um comando
+`node campo/carros/visor/jogo/encaixa.mjs paulista/js` troca os trechos certos de `cheio.js`, `cars.js`, `solta.js` e `dirigir.js` e copia `d_chapa.js`. Rode sobre os arquivos originais da versão. Se um trecho mudou, ele para, diz qual e não grava nada.
+- **Lataria:** dobra, tinta lascada e risco. O jogo segue dono da pintura, da luz da rua e da física.
+- **Para-brisa:** `c.pecas.vF.trin` guarda até 4 teias. `est` só vira 3 quando a coluna entra mais de 14 cm nele; aí ele sai inteiro.
+- **Vidro lateral e traseiro:** estoura em grão, que fica no chão (5000 no máximo, os mais velhos somem primeiro), e deixa dente na moldura.
+- **Peça solta:** é a mesma chapa do carro. Porta e tampa levam o próprio vidro e o retrovisor (`est` 4 = foi junto).
+- **Carro guardado:** `guarda(c)` devolve um texto de cerca de 1 KB; `devolve(c, texto, cars.corte(c.model))` refaz tudo. Os dois saem de `d_chapa.js`. Texto estragado devolve `false` e não mexe no carro.
+
+Só o carro no modelo cheio (o do jogador e o encostado nele) tem teia, dente e peça com a mesma dobra. O trânsito usa a lataria antiga, mas o grão vale para todos.
+Fonte: `jogo/chapa-jogo.js`. Teste dentro do jogo: `jogo/teste-no-jogo.js`. Refazer o pacote: `esbuild jogo/chapa-jogo.js --bundle --format=esm --external:three --outfile=jogo/pronto/d_chapa.js`.
 
 ## Ligar peça por peça
 ```js
@@ -108,11 +115,12 @@ Rua com 40 carros: 23 desenhos e 845 mil triângulos, já com a sombra. **60 qps
 
 ## Testes
 - `node teste/mecanica.mjs`: 22 casos, sem navegador.
-- `node visor/teste/batidas.mjs`, em `campo/carros`: 14 batidas no Tor Quintal, com foto antes e depois e a prova de permanência. Resultado em `teste/RELATORIO.md`.
+- `node visor/teste/batidas.mjs`, em `campo/carros`: 14 batidas no Tor Quintal, com foto antes e depois e a prova de permanência. Resultado em `teste/RELATORIO.md`. `CARRO=tor-caixote` (ou outro de `prontos/`) roda no carro pedido e grava `teste/RELATORIO-<id>.md`.
+- `node visor/teste/batida-inteira.mjs`: 7 cenas com a física real; aceita `CARRO`. A malha tem de bater com a fundura da Física em até 5 cm.
+- `node visor/teste/auditor.mjs <ids>`: procura rasgo, emenda aberta, chapa esticada e miolo que atravessa, em 7 pancadas por carro. Rode em todo carro novo.
 
 ## Limites conhecidos
 - O carro do jogo não capota: `mMaxPitchRollAngle` é 1,2 e `AJUSTE.giraMax` segura o giro abaixo de 50 km/h. O teste solta os dois.
 - A pessoa do atropelo é uma cápsula rígida: marca a frente e o capô, mas não rola até o para-brisa. Isso vem com o boneco físico.
-- Em batida lateral funda, o forro da porta ainda pode furar a chapa em alguns pontos.
 - Pneu murcho só assenta no chão no carro completo; no de um desenho ele só baixa a roda.
 - As bolsas e o estojo do visor são formas de prova; no jogo entram os modelos de verdade nos mesmos encaixes. A carga não bate volume contra volume, só no vão do porta-malas.

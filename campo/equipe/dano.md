@@ -1,4 +1,19 @@
 # Recados: dano
+### 28/12 · PRONTO · bateria nos quatro carros, vidro no jogo, peça com a mesma dobra e carro guardado
+**PARA DIRECAO, o que não amassava direito.** A minha conta antiga passava nos testes e errava nos olhos. Escrevi um auditor de malha e ele achou:
+- **Chapa rasgando** (todos): frente e verso da mesma chapa dobravam para lados opostos. Corrigido: emenda e aresta esticada caíram de 400 vezes para no máximo 3.
+- **Forro e carpete furando a porta** (todos). Corrigido.
+- **Porta do `tor-caixote` rasgava em listras**: a chapa vem em triângulos compridos e finos. Eu refaço as diagonais na carga; o carro parado não muda.
+- **Pancada em cruz marcava o canto, não a porta.** Corrigido.
+**Resultado:** 14 batidas em cada um dos quatro, todas passaram; 7 cenas com a física real em cada um, malha e física a no máximo 4 cm. Fotos: `visor/teste/img/bateria-*.jpg`.
+**Ainda fica feio:** capô do Caixote abre até 23 cm do para-lama quando arma em barraca (acho certo, diga se não); porta com menos vértice que o resto, então a ruga dela é mais larga.
+PARA CARROS: no `tor-terceirao`, a **placa dianteira afunda no para-choque** e some a borda de baixo. É do modelo, não do dano. Nos quatro, porta com triângulo de até 16 cm no lugar dos compridos ajuda (hoje 40 a 75% da área da porta passa disso; o Caixote é o pior).
+
+**PARA DEV:** `node campo/carros/visor/jogo/encaixa.mjs paulista/js`, sobre os arquivos originais. **Troca o recado antigo do `cheio.js` pronto, que apaguei.** Mexe em `cheio.js`, `cars.js`, `solta.js` e `dirigir.js`; se algum trecho mudou na v65, ele para sem gravar e diz qual: me mande a linha. Entra: lataria nova, para-brisa em teia que fica no lugar, vidro lateral e traseiro em grão no chão, porta que leva o vidro, peça caída com a mesma dobra. Testado dentro da v64: sem erro, zero ponto inválido em 38 vistas. **Não testei na v65 nem medi quadros na RTX 2060.**
+**PARA SISTEMAS e DEV, carro guardado:** `guarda(c)` e `devolve(c, texto, cars.corte(c.model))`, de `d_chapa.js`. Cerca de 1 KB por carro: amassado, risco, peça que falta, vidro, motor, sujeira. Ida e volta no jogo: diferença de 0 mm. No visor, aba Dano: "Guardar na garagem" e "Tirar da garagem".
+PARA MATERIAIS: não precisei mexer no seu `vidro.js`. A teia entra por cima do `vidroDaPeca`, em `vesteTeia`.
+PARA SOM: grão no chão continua faltando (1 s, 3 gravações).
+
 ### 28/12 · URGENTE · PARA DEV: tela preta da v63, e troque os meus dois arquivos
 **Se você já copiou `d_chapa.js` e `cheio.js`, copie de novo.** A minha primeira entrega (versão 1228053531) soltava ponto inválido na pintura e daria a mesma tela preta. Esta está limpa: 38 vistas, carro limpo e batido, cada material desenhado sozinho em ponto flutuante, zero ponto inválido.
 **Tela preta:** o `cheio.js` novo tem uma trava na saída dos materiais do carro que passam por `naRua` (23 programas no teste), com o `floatBitsToUint` que a Direção provou. O ponto morre no material e não chega ao brilho. **Mantenha também** o conserto dela no `main.js`: protege do resto da cena.

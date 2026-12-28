@@ -21,7 +21,7 @@ const MOVEL = /^(capo|tampa|porta_[ft]_[ed]|parachoque_[ft]|retrovisor_[ed]|para
 const fichas = new Map(); function ficha0(url){ const u = url.replace(/-l\d\.glb(\?.*)?$/, '.json'); if (u === url || /prova\//.test(u)) return Promise.resolve(null); if (!fichas.has(u)) fichas.set(u, fetch(u).then((r) => r.ok ? r.json() : null).catch(() => null)); return fichas.get(u); }
 const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const guardados = new Map();
 // L0 enxuto (enxuga.mjs): mesmas peças e mesma cara com menos triângulo. Quem não está na lista abre o arquivo do ateliê. ?inteiro compara
-export const LEVES = new Set(['tor-quintal-l0.glb']); const leve = (url) => { const n = url.split('?')[0].split('/').pop(); return /prontos\//.test(url) && LEVES.has(n) && !/[?&]inteiro/.test(globalThis.location?.search || '') ? new URL('./leve/' + n, import.meta.url).href : url; };
+export const LEVES = new Set(['tor-quintal-l0.glb', 'tor-caixote-l0.glb', 'tor-terceirao-l0.glb', 'druida-l0.glb']); const leve = (url) => { const n = url.split('?')[0].split('/').pop(); return /prontos\//.test(url) && LEVES.has(n) && !/[?&]inteiro/.test(globalThis.location?.search || '') ? new URL('./leve/' + n, import.meta.url).href : url; };
 export function carrega(url){ if (!guardados.has(url)) guardados.set(url, Promise.all([ld.loadAsync(leve(url)), ficha0(url)]).then(([g, j]) => modelo(g.scene, url, j))); return guardados.get(url); }
 export async function abre(buffer){ return modelo((await ld.parseAsync(buffer, '')).scene, 'arquivo'); }
 
