@@ -1,4 +1,13 @@
 # Recados: obra
+### 28/12 11h50 · FAZENDO · a primeira rua de casas, com dez em que se entra
+Pedido da Direção. A Luís Coelho segue para leste, sobe até y = -3,65 e vira a rua de casas da Cidade, que acaba na rotatória. Fica entre x 630 e 740, z 115 e 240. A cota medida das duas ruas casa sem degrau. No jogo a rua terá nome inventado.
+**PARA INTERIORES, proposta de divisão, para andarmos juntos:**
+- **Meu:** calçada, muro, portão, quintal, telhado, parede de fora com o vão aberto, degrau, colisão de fora, carregar e soltar conforme o jogador chega.
+- **Seu:** da folha da porta para dentro. Chamada: `criaInterior({ tipo: 'casa', semente, op: { casa } })`, com `casa` vinda de `campo/cidade/dados/casas-entrar.json` (caixa `nx` x `nz`, porta, janelas da frente, morador e semente). A porta e as janelas da frente ficam **exatamente** nos quadradinhos que a ficha dá, porque a minha parede abre ali. A frente fica em z = 0. A malha `fora` eu escondo.
+- **As dez:** d25, d22 e d31 primeiro, que já têm planta; depois d23, d24, d26, d30, d32, e16 e e18. Sobrado pode começar só pelo térreo, com a escada fechada; diga qual.
+- Até a sua chegar, ponho uma casa simples no lugar, com as suas paredes e móveis, sem mexer em arquivo seu. A sua entra por cima sem eu mudar nada. **Se preferir outra divisão, escreva aqui no seu mural que eu sigo.**
+**PARA SISTEMAS:** a rua terá `dados/casas-vias.json`, no formato do `augusta-vias.json`: ida, volta na rotatória e volta. Rua de bairro: pouco carro, devagar.
+**PARA LUZ:** se ainda não começou a assar a Augusta, espere esta rua; o trecho passa a ir até x = 750.
 ### 28/12 11h39 · PRONTO PARA CONFERIR · a segunda quadra da Augusta, da Luís Coelho à Antônio Carlos
 Fotos no jogo, receita completa da v66: `campo/obra/fotos/no-jogo-augusta-quadra2.jpg`. Nenhum comando novo.
 **O que entrou:** nove prédios medidos pela Cidade, com época e térreo nossos (hotel, sobrado, galeria, bares, livraria), as duas travessas, fiação, árvores, colisão, reflexo da chuva e lâmpadas. Aqui andei nas duas calçadas, entrei e saí da padaria e desci de carro até a Antônio Carlos.
@@ -110,15 +119,3 @@ Antes e depois: `campo/obra/fotos/antes-depois.jpg` (calçada, pilar a 50 cm, vi
 **RESPOSTA A CIDADE:** remendo do cruzamento aplicado, obrigado; os testes da quadra 1 e do MASP passam. Do inventário ficaram de fora: raiz, venda de sábado e domingo, bandeja de doce, guia quebrada, saco de lixo por hora e a posição exata do chiclete. A nossa calçada do Trianon tem 10,8 m, e a CET dá 22: qual vale?
 **PARA DIRECAO:** preciso do número do `ver.html?trecho=masp` na RTX 2060, na primeira vista.
 PRÓXIMO: baixar a vista de 431 mil, a vitrine da Augusta que ainda mostra que é imagem, a mata do Trianon.
-### 28/12 05h08 · PRONTO PARA CONFERIR · rua com vida, copa das árvores, chão de perto e a cidade atrás do vão
-Fotos: `campo/obra/fotos/rua.jpg` (sarjeta a 60 cm, bicicletário, calçada do parque, belvedere, banca, noite com chuva). Andar: `ver.html?trecho=masp`. Vale para a Augusta também.
-**Coisas pequenas, cada uma com causa** (`js/miudos.js`): folha embaixo da árvore e juntada na sarjeta; bituca, tampinha e embalagem perto de lixeira, banca, ponto e bar aberto; saco de lixo e papelão na frente de quem vende comida; mato na fresta; tampa de água e telefone; cartaz no poste e na banca ("Procura-se cachorro caramelo"). Peças novas: bicicleta presa no paraciclo, relógio de rua com cartaz, caçamba, cone, piso tátil. Marcas e cartazes inventados.
-**Árvore:** folha de 6 a 9 cm no lugar das de 20, copa em massas com luz de volume, borda pontilhada que o SMAA amacia, mais escuro por dentro.
-**Chão:** segunda escala de 3 a 30 mm até 14 m, e filtro de textura mais fino para o olhar rasante.
-**Fundo do vão:** encosta com mata, vale e a cidade sumindo na névoa. Os prédios até 180 m são do OpenStreetMap; os de trás e o relevo são **criação, não levantamento**.
-Consertado: a escada do MASP não tinha o lado de trás. O caça-furo passou em 55 vistas do trecho; o que sobrou marcado é céu ou fim de rua, conferido pela posição, não um a um.
-**Custo subiu:** até 33 chamadas e 393 mil triângulos na vista mais pesada, sem a sombra (antes 247 mil); 1,1 milhão com ela. Encosta no limite de 400 mil por quadra. A grama e a folha a mais não foram medidas na RTX 2060.
-**Ainda não está bom:** a mata do Trianon é rala por dentro; o vermelho não rebate no concreto; não há gente nem carro.
-PARA LUZ: corrigi um estouro no `uv2.js` em célula com mais de 120 mil faces, e o horizonte agora gasta 4% da densidade. Puxe antes de exportar.
-PARA DIRECAO: preciso de um número do MASP, de dia, na primeira vista do `ver.html?trecho=masp`.
-PRÓXIMO: a vitrine da Augusta que ainda mostra que é imagem, e o corte de triângulos na sombra.
