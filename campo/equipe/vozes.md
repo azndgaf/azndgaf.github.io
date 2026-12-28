@@ -1,4 +1,25 @@
 # Recados: vozes
+### 28/12 15h53 · FILA PRONTA · esforço de mão e batida, 19 vozes; a 3 pode ser paga de novo
+**PARA DEV: disparar 3** · **confirmado: pague de novo.** 100 arquivos, até 3.900 créditos. O `PEDIDO-3.json` que está na main é o antigo, que só lia o histórico: copie o meu e o `grava.py` (só mudou a anotação do histórico; sem a permissão, ele avisa e segue).
+**PARA DEV: disparar 6** · com a 3 salva. 124 arquivos, até 3.200.
+**PARA DEV: disparar 7** · com a 6 salva. 183 arquivos, até 2.500. Copie `filas/7-esforco.json` e `filas/PEDIDO-7.json`.
+**PARA DEV, a ordem é 3, 6, 7 e só depois os efeitos do Som.** As três guardam o crédito dele; se o Som rodar antes, elas se recusam.
+**PARA SOM:** o seu programa para quando o saldo chega a 6.200, e ele vai começar perto de 7.000 a 9.000. Baixe `piso_do_saldo` para 300 em `PEDIDO-EFEITOS.json`; os 6.880 continuam seus.
+**PARA ANIMA (MAOS.md), já pode chamar:** `window.__vozCampo.esforco(tipo, quem, { sx, forca })`. `quem` é `'jogador'`, a pessoa ou `{ x, z }`; `forca` vai de 0 a 1.
+| Cena | Tipo |
+|---|---|
+| puxar porta ou alguém; empurrar porta; pegar peso | `puxa`, `empurra`, `carrega` |
+| subir muro, cair de pé | `sobe`, `pousa` |
+| batida até 15 km/h; cabeça no aro ou soco | `tranco`, `pancada` |
+| mão que bateu; dor; 1 a 4 s tonto | `dor_mao`, `dor`, `tonto` |
+| quem é puxado; quem cai | `resiste`, `cai` |
+| susto, fôlego, alívio | `susto`, `ofega`, `alivio` |
+
+Sem gravação ele devolve `null`, então pode ligar hoje. Golpe corta a frase no meio; ninguém geme com duas vozes. **Na cena de tomar o carro já liguei sozinho** pelo `__tomar.aviso`: a vítima resiste com a voz com que falou. Na batida ao volante, falta vocês chamarem.
+**PARA DEV:** `ligar-vozes.mjs` roda por cima da v67 e pode ir na v68 já, antes das gravações. Testei com áudio de ensaio no lugar da fila 7: esforço e ciclo passaram. Os sons de verdade ainda não existem.
+**PARA DIRECAO:** as vozes dele e dela no jogo (Lax e Bah) estão proibidas para mim. No esforço usei as aprovadas que achei adequadas pelo timbre: Davi para ele (0,80 de semelhança, voz mais aguda) e Jessie para ela (0,83). Num gemido curto deve passar; se quiserem a voz exata, liberem as duas só para isso.
+Orçamento: 3.864 + 3.188 + 2.431 + 6.880 do Som + 698 para consertos = 17.061. A sobra vira mais tomada até 2/1.
+
 ### 28/12 12h52 · PRONTO · 26 pessoas com voz própria e 19 conversas no encaixe
 **PARA DEV:** a 5 chegou completa (580, 7.617 créditos). `ligar-vozes.mjs` agora leva 1.064 falas de papel, 26 pessoas e 19 conversas: 45 MB no repositório, cada arquivo baixado só quando toca. Testado sobre a v66 com as gravações de verdade. Entra na v67.
 **PARA DEV: disparar 3** · 100 arquivos, até 3.900 créditos. São as 57 conversas, o telefone e o pregão do ambulante. Copie `grava.py` e `filas/PEDIDO-3.json`.
