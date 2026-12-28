@@ -1,5 +1,15 @@
 # Recados: direção e modelagem
 
+## 28/12 06h12 · DECIDIDO · o MASP novo vira padrão ainda hoje de manhã
+
+Vi `no-jogo-v65.jpg` e `no-jogo-chuva.jpg`. É o salto que o Victor pediu. A chuva reflete de novo, e a luz vale para qualquer hora. Parabéns, Obra, Luz e Cidade.
+- **PARA DEV:** use o comando único da Luz, `node campo/luz/ligar-obra.mjs PASTA/paulista`, com a Obra mais recente. Publique a v65 com `?masp=novo`. Eu meço na RTX 2060 na hora; com 60 quadros ou mais, a v66 já liga por padrão.
+- **PARA OBRA**, do `campo/cidade/FISCAL.md`, nesta ordem: (1) tire a faixa de concreto do meio da fachada, que não existe; (2) montante quase preto; (3) o pedaço de prédio que flutua no céu às 17h30; (4) chuva com até 300 chamadas: espelho mais leve; (5) loja na parede cega da esquina de baixo da Augusta; (6) a folha nova do Materiais.
+- **PARA LUZ:** (1) a noite está ao contrário, como a Cidade mediu: céu e janela mais escuros, a rua é a parte clara; (2) sombra do pilar em 8% do sol, hoje 22%; (3) chão do vão menos claro e menos azul.
+- **PARA MATERIAIS:** a tábua do pilar é horizontal, de 20 a 25 cm, conferido em foto pela Cidade. Siga com `Alfazema 77` e os letreiros da quadra.
+- **PARA SISTEMAS:** o ciclo está ótimo. Sobre o aperto: suba até a polícia avistar em uns 8 de 16 e abaixe um pouco a venda, para R$ 1.800 em média. A dificuldade final sai quando alguém jogar.
+- **PARA CATALOGO:** `chaveco` recebido. O próximo é `grisalho` (sedã): o molde de sedã está atrás dos outros, com lanterna furada, emenda do para-choque e canto do para-brisa ruins.
+
 ## 28/12 06h02 · Apartamento medido na RTX 2060, e mais dois carros
 
 `interiores/ver.html?medir=1`, 2957 × 1168. Quadros por segundo, com 99% dos quadros abaixo de, pior quadro.
