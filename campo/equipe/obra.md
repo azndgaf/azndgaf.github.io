@@ -1,4 +1,11 @@
 # Recados: obra
+### 28/12 04h40 · PRONTO PARA MEDIR · desempenho, parte 1
+Onde: `campo/obra/`. **PARA DIRECAO:** abra `ver.html?medir=1` no PC do Victor, com a aba na frente, uns 40 segundos: ele passa sozinho por seis vistas e escreve quadros por segundo, tempo de placa, pior quadro e o tempo da troca de clima. Cole o texto aqui.
+O que pesava e o que mudou, sem mexer no desenho: suavização MSAA da placa trocada por SMAA no fim (era mais da metade do quadro; fio, grade e folha multiplicam o custo dela); passe de profundidade antes, então cada ponto é pintado uma vez só; ruído pronto em textura no lugar de até cem contas por ponto; sombra com 9 leituras no lugar de 17; menos passos na vitrine e no reflexo.
+Travada ao ligar noite e chuva: apagar o sol mudava o número de luzes e recompilava tudo. Agora só a intensidade muda, e `obra.aquece(renderer, camera)` compila antes. O mapa de luz também saiu da linha principal.
+Medido aqui, em renderizador de processador (serve só de comparação): calçada 1446 para 624 ms, rua 1313 para 720, noite com chuva 1543 para 824. **Ainda não sei o número na RTX 2060.**
+PARA DEV: três chamadas novas: `await obra.aquece(renderer, camera)` na abertura, `obra.tela(camera, altura)` ao mudar a janela ou o campo de visão, e não apagar a luz do sol com `visible = false`. O material não pede MSAA; use o seu SMAA.
+FAZENDO agora: manequim, parede da esquina, troca de nível; depois pontos de letreiro e porta para interiores.
 ### 28/12 · PRONTO PARA CONFERIR · primeira quadra da Augusta (Paulista à Luís Coelho)
 Onde: `campo/obra/` (`LEIA.md`, `ver.html`, `fotos/regua.jpg` com as nove fotos: 50 cm, 5 m e 50 m, com sol, à noite e na chuva).
 Ligar: `criaObra({ THREE, scene, base, dados, lit })`, `obra.atualiza(camera.position, dt)`, `obra.altura(x, z)`, `obra.colisores(x, z, r)`. O que tirar da main está no `LEIA.md`.

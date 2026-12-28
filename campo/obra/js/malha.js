@@ -14,7 +14,7 @@ export function sorte(texto){
 export class Malha {
   constructor(ox = 0, oz = 0){ this.cx = ox; this.cz = oz; this.n = 0; this.ni = 0; this.cap = 4096; this.capi = 8192;
     this.P = new Float32Array(this.cap * 3); this.N = new Int8Array(this.cap * 4); this.UV = new Float32Array(this.cap * 2); this.K = new Uint8Array(this.cap * 4); this.M = new Uint8Array(this.cap * 4); this.A = new Float32Array(this.cap * 4); this.I = new Uint32Array(this.capi);
-    this.quadro(0, 0, 0, 1, 0); this.sem = .5; this.chao = 0; this.mat(0, 0, [200, 200, 200]); }
+    this.quadro(0, 0, 0, 1, 0); this.sem = .5; this.chao = 0; this.fio = false; this.mat(0, 0, [200, 200, 200]); }
   cresce(){ this.cap *= 2; for (const [k, n, Ty] of [['P', 3, Float32Array], ['N', 4, Int8Array], ['UV', 2, Float32Array], ['K', 4, Uint8Array], ['M', 4, Uint8Array], ['A', 4, Float32Array]]){ const a = new Ty(this.cap * n); a.set(this[k]); this[k] = a; } }
   // quadro local: u para a direita de quem olha a fachada, y para cima, w para fora (rumo à rua)
   quadro(x, y, z, tx, tz){ this.ox = x; this.oy = y; this.oz = z; this.tx = tx; this.tz = tz; this.nx = -tz; this.nz = tx; return this; }
@@ -55,7 +55,7 @@ export class Malha {
     for (let i = 0; i < pts.length; i++){ const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; let d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; const l = Math.hypot(...d) || 1; d = d.map((x) => x / l);
       if (!ru) ru = Math.abs(d[1]) > .9 ? [1, 0, 0] : [0, 1, 0]; const k = ru[0] * d[0] + ru[1] * d[1] + ru[2] * d[2]; let e = [ru[0] - k * d[0], ru[1] - k * d[1], ru[2] - k * d[2]]; const le = Math.hypot(...e) || 1; e = e.map((x) => x / le); ru = e; const f = [d[1] * e[2] - d[2] * e[1], d[2] * e[0] - d[0] * e[2], d[0] * e[1] - d[1] * e[0]];
       if (i) ac += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
-      for (let j = 0; j <= n; j++){ const t = j / n * 6.283185, c = Math.cos(t), s = Math.sin(t), nn = [e[0] * c + f[0] * s, e[1] * c + f[1] * s, e[2] * c + f[2] * s], p = pts[i]; this.v(p[0] + nn[0] * R(i), p[1] + nn[1] * R(i), p[2] + nn[2] * R(i), nn[0], nn[1], nn[2], j / n * 6.2832 * R(i), ac, p[1] + this.oy - this.chao, 9, 1, this.sem); } }
+      for (let j = 0; j <= n; j++){ const t = j / n * 6.283185, c = Math.cos(t), s = Math.sin(t), nn = [e[0] * c + f[0] * s, e[1] * c + f[1] * s, e[2] * c + f[2] * s], p = pts[i]; this.v(p[0] + nn[0] * R(i), p[1] + nn[1] * R(i), p[2] + nn[2] * R(i), nn[0], nn[1], nn[2], j / n * 6.2832 * R(i), ac, p[1] + this.oy - this.chao, this.fio ? 77 : 9, this.fio ? R(i) : 1, this.sem); } }
     for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < n; j++){ const a = i0 + i * (n + 1) + j, b = a + n + 1; this.tri(a, a + 1, b + 1); this.tri(a, b + 1, b); } }
   corta(){ return { n: this.n, P: this.P.slice(0, this.n * 3), N: this.N.slice(0, this.n * 4), UV: this.UV.slice(0, this.n * 2), K: this.K.slice(0, this.n * 4), M: this.M.slice(0, this.n * 4), A: this.A.slice(0, this.n * 4), I: this.I.slice(0, this.ni) }; }
 }
