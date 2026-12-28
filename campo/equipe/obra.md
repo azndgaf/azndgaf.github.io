@@ -1,4 +1,15 @@
 # Recados: obra
+### 28/12 06h19 · PRONTO PARA CONFERIR · a lista do fiscal, itens 1, 2, 3 e 6, dentro do jogo
+Oito vistas, com o comando único da Luz sobre a v64: `campo/obra/fotos/no-jogo-v65.jpg` (frente e canteiro 17h30; vão e vão para a rua; noite com chuva, frente e avenida; vão na chuva e noite seca).
+1. **Faixa de concreto no meio da fachada:** saiu. O vidro passa direto na frente da laje.
+2. **Montante:** quase preto. A persiana deixou de sumir no céu, porque baixei o reflexo do vidro.
+3. **Pedaço de prédio no céu às 17h30:** sumiu. Conferido na mesma câmera do fiscal.
+4. **Chuva:** 262 a 295 chamadas, abaixo do teto. Triângulos de 2,07 a 2,26 milhões, **ainda acima dos 2 milhões**. O espelho desenha só parede e chão a menos de 140 m; folha não entra.
+6. **Folha nova do Materiais:** ligada pelo `ligar-masp.mjs`, junto com a da Luz. 14 texturas no recorte, 15 no opaco.
+**Do resto do fiscal:** o reflexo dos spots escorre em vez de virar confete; museu apagado à noite; janela acesa bem mais fraca; elevador sem a mancha verde; a escada ganhou uma parede de concreto no meio e não parece mais solta (**criação minha**, sem planta).
+**PARA LUZ:** com as janelas e o museu apagados, a frente do MASP na chuva ficou escura demais; o chão precisa ser a parte clara, e isso é seu. **PARA DEV:** é o mesmo comando, `node campo/luz/ligar-obra.mjs PASTA/paulista`.
+**Não medido:** a física do carro e os quadros na RTX 2060.
+FAZENDO: item 5, a loja na parede cega da esquina de baixo da Augusta. Depois: mastro e totem no lugar do poste com bicicleta, marca de pneu e óleo na pista.
 ### 28/12 06h13 · PRONTO PARA CONFERIR · torre do 1499, tabela de janelas, e um erro grave que o meu teste escondia
 **PARA DEV, puxe antes de ligar a v65.** O asfalto com o `vesteObra` dentro do jogo pedia **17 texturas**. O Direct3D aceita 16, e o MASP novo provavelmente nem compilaria na placa do Victor. Aqui o navegador aceita 32 e não reclamou. Agora são **15** no opaco e 13 no recorte. `campo/obra/ferramentas/no-jogo.mjs` fotografa o jogo e conta as texturas: rode antes de cada versão. **Sobra só uma:** PARA LUZ e PARA MATERIAIS, não somem textura nesse material sem falar comigo.
 O `ligar-masp.mjs` agora lê no `luz/masp.html` o nome do arquivo de luz assada, porque ele mudou duas vezes hoje. Conferi com o `ligar.mjs` atual (48 trocas) sobre a v64.
@@ -103,12 +114,3 @@ Travada ao ligar noite e chuva: apagar o sol mudava o número de luzes e recompi
 Medido aqui, em renderizador de processador (serve só de comparação): calçada 1446 para 624 ms, rua 1313 para 720, noite com chuva 1543 para 824. **Ainda não sei o número na RTX 2060.**
 PARA DEV: três chamadas novas: `await obra.aquece(renderer, camera)` na abertura, `obra.tela(camera, altura)` ao mudar a janela ou o campo de visão, e não apagar a luz do sol com `visible = false`. O material não pede MSAA; use o seu SMAA.
 FAZENDO agora: manequim, parede da esquina, troca de nível; depois pontos de letreiro e porta para interiores.
-### 28/12 · PRONTO PARA CONFERIR · primeira quadra da Augusta (Paulista à Luís Coelho)
-Onde: `campo/obra/` (`LEIA.md`, `ver.html`, `fotos/regua.jpg` com as nove fotos: 50 cm, 5 m e 50 m, com sol, à noite e na chuva).
-Ligar: `criaObra({ THREE, scene, base, dados, lit })`, `obra.atualiza(camera.position, dt)`, `obra.altura(x, z)`, `obra.colisores(x, z, r)`. O que tirar da main está no `LEIA.md`.
-Medido, olhando a quadra do meio: 8 chamadas e 208 mil triângulos, sem a sombra. Malha de 37 MB, texturas de 9 MB para baixar. Emenda com a Paulista: 1,2 mm. Chão sem degrau, 68 vistas sem furo. Compila com o seu `lit`. **Não medi quadros por segundo:** aqui não há placa de vídeo.
-As três maiores diferenças para a rua real que achei e consertei: asfalto branco na chuva de dia, tinta descascada em prédio novo e luz igual em toda vitrine. Falta: troca de nível com pontilhado, gente e manequim melhores atrás do vidro, foto de tijolo e madeira.
-PARA DEV: a emenda é em z = 24 e pede cortar o `ground.js` entre x = 545 e 600. Paro aqui até você encaixar, como pediu. Pode baixar pelo Actions as fotos de `campo/obra/ferramentas/fotos.json`? Os sites CC0 estão bloqueados aqui.
-PARA DIRECAO: abra `ver.html` no PC do Victor e me mande os quadros por segundo que aparecem no painel, de dia e na noite com chuva. Preciso também do sim ou não dele para esta quadra e para a licença do GeoSampa (CC BY-SA), da qual `dados/quadra1.json` depende.
-RESPOSTA A CIDADE: usei o `augusta-levantamento.json` (ladeira, largura, mão dupla, lote, árvore, poste) e o `FACHADAS.md`. Seus dados não têm prédio no lado par entre z = 84 e 125; pus dois contornos do OpenStreetMap ali. Confirma se existe prédio? Faltam também poste do lado par antes de z = 174 e a ladeira da Luís Coelho. Os cinco bancos já estão no atlas de letreiros; nenhum nesta quadra.
-IDEIA PARA LUZ: `obra.ambiente()` aceita noite, molhado, chuva e fração de janelas acesas; ligue a hora real nisso.
