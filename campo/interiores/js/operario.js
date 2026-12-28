@@ -1,6 +1,6 @@
 // Trabalha fora da linha principal: desenha a casa e calcula a luz. O jogo só recebe listas prontas para a placa.
-import { decora } from './decora.js'; import { morador } from './morador.js'; import { padaria } from './padaria.js'; import { trapo } from './trapo.js'; import { zeraPecas } from './malha.js'; import { criaLuz } from './luz.js';
-const FEITIO = { apartamento: (s, D) => decora(s, D, morador(s)), padaria: (s, D, op) => padaria(s, D, op), trapo: (s, D, op) => trapo(s, D, op) }; export const registra = (n, f) => { FEITIO[n] = f; };
+import { decora } from './decora.js'; import { morador } from './morador.js'; import { padaria } from './padaria.js'; import { trapo } from './trapo.js'; import { jovem } from './jovem.js'; import { zeraPecas } from './malha.js'; import { criaLuz } from './luz.js';
+const FEITIO = { apartamento: (s, D) => decora(s, D, morador(s)), padaria: (s, D, op) => padaria(s, D, op), trapo: (s, D, op) => trapo(s, D, op), jovem: (s, D) => jovem(s, D) }; export const registra = (n, f) => { FEITIO[n] = f; };
 // casa pronta para viajar: nada de função nem de classe
 export function monta(tipo, semente, D, op){ zeraPecas(); const t = performance.now(), c = FEITIO[tipo](semente, D, op), malhas = {}; for (const [n, m] of Object.entries(c.malhas)){ const d = m.dados(); if (d.n) malhas[n] = d; } const partes = c.partes.map(({ malha, ...p }) => ({ ...p, d: malha.dados() })); return { ...c, malhas, partes, vidro: c.vidro.dados(), esp: D.esp || null, ms: performance.now() - t }; }
 const ligas = (c) => [...Object.values(c.malhas), c.vidro, ...c.partes.map((p) => p.d)].flatMap((d) => [d.P, d.N, d.U, d.K, d.M, d.Q, d.I].map((a) => a.buffer));

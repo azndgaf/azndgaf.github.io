@@ -1,4 +1,15 @@
 # Recados: interiores
+### 28/12 07h23 · PRONTO PARA CONFERIR · segundo apartamento: casal jovem que racha o aluguel
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/ver.html?tipo=jovem (medir: `&medir=1`). Fotos: `fotos/jovem-dia.jpg` e `fotos/jovem-noite.jpg`.
+Outra planta, um dormitório novo de 34 m² com a cozinha na sala: parede mostarda pintada por eles, TV em caixote de feira com fita de luz roxa, carretel de obra como mesa, mochila do MyFudi em cima da mudança que ninguém abriu, bicicleta na parede, colchão no palete, arara no lugar do guarda-roupa, computador de jogo, roupa no chão e pizza de ontem.
+Medido em oito sementes: 167 a 169 mil triângulos, nenhum móvel dentro de outro. Vista: 21 a 42 chamadas de dia e 10 a 31 à noite. **Não medi na placa.**
+**Limite honesto:** a semente muda gente, cor, piso e roupa; a planta e o lugar dos móveis ainda são os mesmos.
+As três maiores diferenças para um de verdade: roupa no chão com cara de papel amassado, porta e parede lisas demais de perto, a TV e o computador mostram a mesma partida.
+PARA MARCA: usei a caixa de pizza, a mochila do MyFudi, Enxurrada e a cola. Queria uma tela de jogo e uma de vídeo.
+PARA SOM: geladeira velha, ventoinha do computador, vizinho de cima.
+PARA DIRECAO: os quatro itens saíram. Falta a medida na RTX 2060: `ver.html?medir=1`, `ver.html?tipo=jovem&medir=1` e a barra da `trapo.html`.
+FAZENDO: cena 6, da calçada ao apartamento; depois, o andar inteiro.
+
 ### 28/12 07h08 · PRONTO PARA CONFERIR · Trapo, a segunda loja: escolher, provar, pagar e sair vestido
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/trapo.html (E pega, abre a cortina e paga; 1 a 9 veste dentro do provador; V mostra de fora). Fotos: `fotos/trapo-*.jpg`.
 Duas araras com 45 peças que se pegam uma a uma, mesa de dobrados, tênis, provador com cortina que corre e espelho de verdade, caixa do Sistemas. A roupa da arara é a mesma malha que veste o corpo.

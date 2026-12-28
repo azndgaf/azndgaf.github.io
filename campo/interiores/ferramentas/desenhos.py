@@ -287,7 +287,17 @@ def lousa(w,h):
     letra('HOJE TEM',w/2,34,30,0xf0ead8); 
     for i,t in enumerate(['Café coado','Pão na chapa','Pão de queijo','Misto quente','Bauru','Suco de laranja']): letra(t,14,72+i*27,23,0xf0ead8,meio=False,neg=False); cor(0xf0ead8,.35); g.set_line_width(1.5); g.set_dash([2,5]); g.move_to(150,70+i*27); g.line_to(w-14,70+i*27); g.stroke(); g.set_dash([])
 # ---------------- Trapo: loja de roupa (artes do Marca) e os avisos da loja (nossos)
-for n,e in [('camiseta-linha',.62),('camiseta-chuva',.62),('camiseta-ponto',.62),('etiqueta-trapo',2.2),('sacola-trapo',.42),('etiqueta-rdb',1.6),('caixa-varzea-lado',.8),('caixa-esteves',.55)]: arte('t_'+n,n,e)
+for n,e in [('camiseta-linha',.62),('camiseta-chuva',.62),('camiseta-ponto',.62),('etiqueta-trapo',2.2),('sacola-trapo',.32),('etiqueta-rdb',1.6),('caixa-varzea-lado',.8),('caixa-esteves',.55)]: arte('t_'+n,n,e)
+# ---------------- apartamento do casal jovem: entrega, caixas e cartazes de show (os cartazes são nossos)
+for n,e in [('caixa-pizza',.36),('mochila-myfudi',.27)]: arte('j_'+n,n,e)
+for n,e in [('cola',.7),('enxurrada',.7)]: arte('l_'+n,n,e,True)
+def show1(w,h):
+    for k in range(9): disco(w/2,h*.40,w*(.46-k*.05),[0xe8542f,0xf2c14e][k%2])
+    letra('GAROA',w/2,h*.80,38,0xf4ead2); letra('ao vivo no porão, sexta 23h',w/2,h*.88,12,0xf4ead2,neg=False); letra('RUA DO LAVAPÉS, SÃO PAULO',w/2,h*.95,10,0xf2c14e)
+def show2(w,h):
+    for k in range(26): g.set_line_width(5); cor([0x2b2f77,0xe84393,0x18b7a0][k%3]); g.move_to(0,h*(.02+k*.028)); [g.line_to(x,h*(.02+k*.028)+13*math.sin(x*.045+k*.7)) for x in range(0,w+6,6)]; g.stroke()
+    ret(0,h*.76,w,h*.24,0x14131c); letra('NOITE TORTA',w/2,h*.86,25,0xf7f3ff); letra('som, luz e gente até de manhã',w/2,h*.94,11,0x18b7a0,neg=False)
+caixa('j_show1',160,224,show1,0x23303f); caixa('j_show2',160,224,show2,0xf0ead8)
 def trapo(w,h):
     im=cairosvg.svg2png(url=MA+'logos/trapo.svg',output_width=w*2); si=cairo.ImageSurface.create_from_png(io.BytesIO(im)); g.scale(.5,.5); g.set_source_surface(si,0,0); g.get_source().set_filter(cairo.FILTER_BEST); g.paint()
 caixa('trapo',520,169,trapo,0xd9d3c4); TAM['trapo']=[1.6,.52]

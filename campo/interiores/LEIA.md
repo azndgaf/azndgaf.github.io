@@ -30,6 +30,9 @@ Loja de roupa no `o1:3`: pega na arara, prova no espelho (1 a 9), paga no caixa 
 - `provador/caio/`: corpo e seis peças do guarda-roupa da Gente, já cortadas para ele, uns 200 KB por peça. Outra pessoa: `node ferramentas/provador.mjs APOIO nome` (um minuto). A malha da arara: `python3 ferramentas/pecas.py nome`.
 - Prova: `node ferramentas/compra-roupa.mjs APOIO [pasta das fotos]`.
 
+## Apartamento jovem: `ver.html?tipo=jovem`
+Um dormitório novo, 34 m², em `js/jovem.js`: outra planta, outros móveis, mesma luz. `criaInterior({ tipo: 'jovem', semente })`. A semente muda idade, hábitos, cor da parede, piso e roupas; a planta e o lugar dos móveis ainda são fixos.
+
 ## Como funciona
 | Arquivo | Papel |
 |---|---|
