@@ -1,0 +1,37 @@
+<style>
+#bars,#wx,#stats,#credit,#keys,#ajuda,.zap{display:none!important}
+#pl{position:fixed;right:14px;top:14px;z-index:40;width:292px;max-height:calc(100vh - 28px);overflow:auto;background:rgba(9,11,15,.84);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:14px 16px 12px;font:400 14px/1.35 Barlow,system-ui,sans-serif;color:#e8ecf1}
+#pl.fechado>*:not(header){display:none}#pl header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#pl #plh{font:700 38px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}#pl #plh small{display:block;font:400 13px/1.3 Barlow,sans-serif;color:#a9b2be;margin-top:3px}
+#pl fieldset{border:0;padding:0;margin:13px 0 0}#pl legend{padding:0 0 5px;color:#a9b2be;font-size:13px}#pl .f{display:flex;flex-wrap:wrap;gap:5px}
+#pl button{background:rgba(255,255,255,.08);border:0;border-radius:7px;padding:7px 10px;color:inherit;font:500 13.5px/1 Barlow,sans-serif;cursor:pointer}#pl button:hover{background:rgba(255,255,255,.17)}#pl button[aria-pressed=true]{background:#f0b429;color:#16120a}#pl button:focus-visible,#pl input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#pl input[type=range]{width:100%;accent-color:#f0b429;margin:10px 0 0;display:block}#pl label{display:flex;gap:8px;align-items:center;padding:3px 0}
+#pl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}#pl td{padding:2px 0}#pl td+td{text-align:right}#pl tr:last-child td{border-top:1px solid rgba(255,255,255,.18);font-weight:600;padding-top:4px}#pl p{margin:6px 0 0;color:#a9b2be;font-size:12.5px}
+</style>
+<aside id="pl" aria-label="Controles da luz">
+  <header><div id="plh" aria-live="off">--:--<small id="pls"></small></div><button type="button" id="plx" aria-expanded="true">Esconder</button></header>
+  <input type="range" id="plr" min="0" max="1439" step="5" aria-label="Hora do dia">
+  <fieldset><legend>Hora</legend><div class="f" id="plHoras"></div></fieldset>
+  <fieldset><legend>Clima</legend><div class="f" id="plClima"></div></fieldset>
+  <fieldset><legend>Lugar</legend><div class="f" id="plLugar"></div></fieldset>
+  <fieldset><legend>Qualidade</legend><div class="f" id="plQ"></div></fieldset>
+  <fieldset><label><input type="checkbox" id="plT"> Passar o tempo (1 dia em 2 min)</label><label><input type="checkbox" id="plB"> Borrão de movimento</label><label><input type="checkbox" id="plM"> Medir a placa de vídeo</label></fieldset>
+  <div id="plMs" hidden><table></table><p></p></div>
+  <p>Clique na rua e use W A S D e o mouse. Z liga o drone.</p>
+</aside>
+<script>
+(() => { const $ = (i) => document.getElementById(i), nome = { oclusao: 'Oclusão e contato', raios: 'Raios de sol', reflexo: 'Reflexo de tela', revelacao: 'Revelação', ceu: 'Céu e nuvens', sombra: 'Sombra do sol' }; let L, E, hora = 17 * 60 + 40, clima = 'sol', q = 'alta', anda = 0;
+  const botoes = (id, l, f, on) => l.forEach(([t, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.v = v; b.onclick = () => { f(v); marca(); }; $(id).append(b); }), marca = () => { for (const [id, v] of [['plClima', clima], ['plQ', q], ['plHoras', String(hora)]]) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); };
+  const hh = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0');
+  const mostra = () => { const S = $('pls'); $('plh').firstChild.nodeValue = hh(hora); $('plr').value = hora; if (L && L.e){ const e = L.e; S.textContent = `Sol a ${e.solElev.toFixed(0)}° · lua ${e.luaElev > 0 ? 'a ' + e.luaElev.toFixed(0) + '°, ' : 'abaixo do horizonte, '}${Math.round(e.luaFase * 100)}% cheia`; } };
+  const poe = (seco) => { if (!E) return; if (E.mode !== clima) E.setMode(clima); E.setClock(hh(hora)); if (seco){ E.update(0, performance.now() / 1000, true); L.agora(); } mostra(); };
+  botoes('plHoras', [['Madrugada', 240], ['Amanhecer', 330], ['Manhã', 570], ['Meio-dia', 720], ['Dourada', 1090], ['Hora azul', 1145], ['Noite', 1290]].map(([a, b]) => [a, String(b)]), (v) => { hora = +v; poe(true); });
+  botoes('plClima', [['Sol', 'sol'], ['Nublado', 'nublado'], ['Garoa', 'garoa'], ['Temporal', 'temporal'], ['Neblina', 'neblina']], (v) => { clima = v; poe(true); });
+  botoes('plLugar', [['MASP', 'masp'], ['Vão livre', 'vao'], ['FIESP', 'fiesp'], ['Trianon', 'trianon'], ['Do alto', 'aerea'], ['Augusta', 'augusta']], (v) => document.querySelector(`#nav [data-go="${v}"]`).click());
+  botoes('plQ', [['Baixa', 'baixa'], ['Média', 'media'], ['Alta', 'alta'], ['Ultra', 'ultra']], (v) => { q = v; window.__luzQ = v; document.querySelector(`#tools [data-q="${{ baixa: 'low', media: 'med', alta: 'ultra', ultra: 'ultra' }[v]}"]`).click(); });
+  $('plr').oninput = (e) => { hora = +e.target.value; poe(true); marca(); }; $('plT').onchange = (e) => { anda = e.target.checked ? 12 : 0; }; $('plB').onchange = (e) => { L.revela.op.borrao = e.target.checked ? 1 : 0; }; $('plM').onchange = (e) => { L.tempos(e.target.checked); $('plMs').hidden = !e.target.checked; };
+  $('plx').onclick = () => { const f = $('pl').classList.toggle('fechado'); $('plx').textContent = f ? 'Luz' : 'Esconder'; $('plx').setAttribute('aria-expanded', String(!f)); };
+  $('pl').addEventListener('mousedown', (e) => e.stopPropagation()); $('pl').addEventListener('keydown', (e) => e.stopPropagation());
+  let ant = performance.now(); setInterval(() => { const n = performance.now(), d = (n - ant) / 1000; ant = n; if (!L){ if (window.__luz && window.__dbg){ L = window.__luz; E = window.__dbg.env; poe(true); marca(); } return; } if (anda){ hora = (hora + anda * d) % 1440; E.setClock(hh(hora)); mostra(); }
+    if (!$('plMs').hidden){ const T = $('plMs').querySelector('table'), ms = L.tempos(true); let s = 0; T.textContent = ''; const li = (a, b) => { const r = T.insertRow(); r.insertCell().textContent = a; r.insertCell().textContent = b.toFixed(2).replace('.', ',') + ' ms'; }; for (const k in ms){ s += ms[k]; li(nome[k] || k, ms[k]); } li('Soma da luz', s); $('plMs').querySelector('p').textContent = L.rel.tem ? 'Tempo de placa por quadro. Não inclui a conta de luz dentro dos materiais.' : 'Este navegador não deixa medir a placa.'; } }, 250); })();
+</script>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>
+// as fotos, os carros e as pessoas vêm da versão publicada; só o código da luz vem desta pasta. ?base= troca o endereço (teste sem internet)
+window.__AQUI = new URL('.', location.href).href; { const q = new URLSearchParams(location.search), b = document.createElement('base'); b.href = q.get('base') || 'https://azndgaf.github.io/paulista/'; document.head.append(b); const I = window.Image; window.Image = function(w, a){ const i = new I(w, a); i.crossOrigin = 'anonymous'; return i; }; window.Image.prototype = I.prototype; if (q.get('entrar') === null){ q.set('entrar', '1'); if (!q.get('modo')) q.set('modo', 'sol'); if (!q.get('hora')) q.set('hora', '17:40'); q.set('auto', '0'); q.set('q', 'ultra'); q.set('res', '100'); history.replaceState(null, '', location.pathname + '?' + q); } }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz · Cr1me Hed1ondo</title>
+<style>
+/* Um mundo só: noite. Tema único por escolha. Layout: canvas em tela cheia, HUD nos cantos. */
+:root{
+  --ink:#eef1f6; --dim:#a3acbb; --panel:rgba(7,9,14,.66); --line:rgba(255,255,255,.16);
+  --red:#e3242f; --night:#05060a;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ver{font-size:11px;letter-spacing:.04em;color:var(--dim);opacity:.85;pointer-events:none}
+#start>#ver{position:absolute;left:14px;top:10px;pointer-events:none}
+#carga{position:fixed;left:16px;top:176px;z-index:55;width:min(300px,60vw);pointer-events:none;font-size:12px;color:var(--dim);text-align:left;transition:opacity .6s}
+#carga i{display:block;height:4px;border-radius:2px;background:#ffffff22;overflow:hidden;margin-bottom:6px}
+#carga i b{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+#carga.pronto{opacity:0}
+#velha{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#15181dee;border:1px solid #ffb34766;color:#ffd9a0;border-radius:8px;padding:8px 14px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Cena 3D da Avenida Paulista"></canvas>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+#hud .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#place{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.04em;text-transform:uppercase;line-height:1;text-shadow:0 2px 12px #000}
+#place small{display:block;font-family:var(--body);font-weight:400;font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:6px}
+#bars{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.bar{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px;backdrop-filter:blur(8px)}
+.bar button{background:none;border:0;border-radius:6px;padding:7px 11px;font-size:13px;color:var(--dim)}
+.bar button:hover{color:var(--ink)}
+.bar button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:var(--ink)}
+#wx{margin-top:10px;font-size:13px;line-height:1.45;max-width:48ch;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;backdrop-filter:blur(8px);width:fit-content}
+#wx b{display:block;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+#wx span{display:block;color:var(--ink)}
+#wx small{display:block;color:var(--dim);font-size:11.5px}
+.bar select{background:rgba(255,255,255,.06);color:var(--dim);border:0;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;pointer-events:auto}
+.bar select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bar select option{background:#0b0d12;color:var(--ink)}
+#stats{margin-top:8px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}
+#credit a{color:inherit;pointer-events:auto}
+#credit{margin-top:4px;font-size:11px;color:var(--dim);opacity:.8;text-shadow:0 1px 8px #000}
+#keys{display:flex;flex-wrap:wrap;gap:14px 30px;width:fit-content;max-width:calc(100vw - 32px);background:rgba(7,9,14,.8);border:1px solid var(--line);border-radius:14px;padding:14px 18px 15px;font-size:13.5px;color:#c9d1d5;backdrop-filter:blur(8px)}
+#keys h3{margin:0 0 8px;font:700 15px/1 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+#keys dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center}#keys dl div{display:contents}#keys dt{white-space:nowrap}#keys dd{margin:0}
+#keys kbd{display:inline-block;font:600 12.5px/1 var(--body);color:#0f1518;background:#e9edef;border-radius:5px;padding:3px 6px 4px;box-shadow:0 2px 0 #97a3a8;margin:0 2px 2px 0}
+/* comandos e botões começam escondidos; H (ou o ? no celular) mostra */
+body.in:not(.cmd) #keys,body.in:not(.cmd) #bars,body.in:not(.cmd) #stats,body.in:not(.cmd) #credit .longo,body.cmd #credit .curto{display:none}
+#ajuda{position:fixed;right:14px;top:14px;z-index:7;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(7,9,14,.72);color:var(--ink);font:700 22px/1 var(--display);display:none}
+@media (pointer:coarse){body.in #ajuda{display:block}body.cmd #bars{margin-top:52px}}
+@media (pointer:coarse) and (max-height:480px){body.cmd #wx,body.cmd #stats,body.cmd #credit .longo{display:none}body.cmd #credit .curto{display:inline}#hud{padding:12px}body.cmd #bars{margin-top:0;margin-right:56px}body.cmd #hud .row{flex-wrap:nowrap}#place{font-size:20px;white-space:nowrap}.bar button{padding:7px 8px;font-size:12.5px}}
+@media (max-height:760px){#keys{padding:10px 14px 11px;gap:8px 22px;font-size:12.5px}#keys dl{gap:3px}#keys h3{margin-bottom:5px}}
+.zap{position:fixed;right:clamp(14px,2vw,28px);bottom:206px;z-index:60;width:min(340px,calc(100vw - 28px));font:400 15px/1.35 var(--body);color:#e9edef;background:#1b2327;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.42);padding:11px 13px 12px;display:grid;grid-template-columns:42px 1fr;gap:3px 11px;transform:translateX(120%);opacity:0;transition:transform .42s cubic-bezier(.2,1.15,.35,1),opacity .25s;pointer-events:none}
+.zap.on{transform:none;opacity:1}.zap.bz{animation:zapbz .62s linear}@keyframes zapbz{0%,42%,58%,100%{translate:0 0;rotate:0deg}4%,12%,20%,28%,36%,62%,70%,78%,86%,94%{translate:-3px 0;rotate:-.5deg}8%,16%,24%,32%,40%,66%,74%,82%,90%,98%{translate:3px 0;rotate:.5deg}}
+.zap .fo{grid-row:1/3;width:42px;height:42px;border-radius:50%;background:#465861 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23465861'/%3E%3Ccircle cx='21' cy='16.5' r='7.6' fill='%238fa2ab'/%3E%3Cpath d='M5.5 42c0-10.5 6.6-15.4 15.5-15.4S36.5 31.5 36.5 42z' fill='%238fa2ab'/%3E%3C/svg%3E") center/cover}.zap b{font-weight:600}.zap .cb{display:flex;justify-content:space-between;gap:10px}.zap time{color:#8a989f;font-size:12.5px}.zap p{margin:0;color:#c9d1d5}.zap kbd{font:600 14px/1 var(--body);color:#0f1518;background:#e9edef;border-radius:5px;padding:3px 8px;box-shadow:0 2px 0 #97a3a8;margin:0 2px}
+@media(prefers-reduced-motion:reduce){.zap{transition:opacity .25s;transform:none}.zap.bz{animation:none}}
+#mode{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px #000}
+body:not(.in) #bars,body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit,body:not(.in) #wx{visibility:hidden}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:min(560px,70vw);background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.4;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
+/* conversa com quem passa: dica e escolha */
+#veloc{position:fixed;right:22px;bottom:92px;display:none;z-index:4;background:rgba(7,9,14,.72);border:1px solid var(--line);border-radius:12px;padding:8px 14px 10px;color:var(--ink);font-family:var(--display);min-width:150px;text-align:right}
+#veloc span{font-size:40px;font-weight:700;line-height:1}#veloc small{font-size:13px;margin-left:5px;opacity:.75}#veloc em{position:absolute;left:12px;top:9px;font-style:normal;font-weight:700;font-size:17px;border:1px solid rgba(255,255,255,.45);border-radius:5px;padding:0 6px}
+#veloc i{display:block;height:4px;margin-top:6px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden}#veloc i b{display:block;height:100%;width:0;background:#ffcf33}
+body.nohud #veloc,body.nohud #dicaCarro{display:none!important}
+#dicaCarro{position:fixed;left:50%;top:60%;transform:translateX(-50%);display:none;background:rgba(7,9,14,.8);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 14px var(--body);z-index:4;cursor:pointer}
+#dicaCarro b{display:inline-block;min-width:20px;padding:0 5px;margin-right:6px;border:1px solid rgba(255,255,255,.45);border-radius:5px;font-family:var(--display);font-weight:700}
+#dica{position:fixed;left:50%;top:60%;transform:translateX(-50%);display:none;background:rgba(7,9,14,.8);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 14px var(--body);z-index:4;cursor:pointer}
+#fala{position:fixed;left:50%;top:60%;transform:translateX(-50%);display:none;background:rgba(7,9,14,.9);border:1px solid var(--line);border-radius:12px;padding:10px 12px;z-index:5;text-align:center;white-space:nowrap}
+#fala button{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:0 4px;font:500 15px var(--body);cursor:pointer}
+#fala button:hover,#fala button:focus-visible,#dica:hover{background:rgba(255,255,255,.16)}
+#fala small{display:block;margin-top:8px;color:var(--dim);font-size:12px}
+#dica b,#fala b{display:inline-block;min-width:20px;padding:0 5px;margin-right:6px;border:1px solid rgba(255,255,255,.45);border-radius:5px;font-family:var(--display);font-weight:700}
+/* legenda de filme: uma ou duas linhas centralizadas embaixo, com o tipo de quem fala antes do texto */
+#legenda{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);display:none;max-width:min(760px,84vw);padding:6px 14px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font:500 19px/1.35 var(--body);text-align:center;text-shadow:0 1px 3px #000;pointer-events:none;z-index:3}
+#legenda b{font-weight:500;color:#f1d27a;margin-right:2px}#legenda.pensa{font-style:italic;background:rgba(0,0,0,.4);color:#dfe6f2}
+body.nohud #dica{display:none!important}
+#dbg,#bench{position:fixed;margin:0;background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre;display:none;z-index:4;pointer-events:none}
+#dbg{left:16px;bottom:64px}
+#bench{left:50%;top:50%;transform:translate(-50%,-50%);max-width:94vw;overflow:auto;font-size:13px}
+body.nohud .zap,body.nohud #ajuda,body.nohud #hud,body.nohud #dbg,body.nohud #bench,body.nohud #toast,body.nohud #carga{display:none!important}
+#stick{position:fixed;width:96px;height:96px;border:1px solid var(--line);border-radius:50%;display:none;pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(255,255,255,.28)}
+</style>
+<div id="hud">
+  <div class="row">
+    <div><div id="place">Avenida Paulista<small>Trecho do MASP</small></div>
+      <div id="wx" aria-live="polite"><b id="wx-t">Noite de chuva</b><span id="wx-l"></span><small id="wx-f"></small></div>
+      <div id="stats"></div></div>
+    <div id="bars">
+      <div id="tools" class="bar" role="group" aria-label="Qualidade e som">
+        <button type="button" data-q="low" aria-pressed="false">Baixa</button>
+        <button type="button" data-q="med" aria-pressed="false">Média</button>
+        <button type="button" data-q="ultra" aria-pressed="false">Ultra</button>
+        <button type="button" id="auto" aria-pressed="true" title="Qualidade automática ou travada">Auto</button>
+        <button type="button" id="snd" aria-pressed="true">Som</button>
+      </div>
+      <div id="modes" class="bar" role="group" aria-label="Hora e tempo">
+        <button type="button" data-m="noite" aria-pressed="true">Noite de chuva</button>
+        <button type="button" data-m="vivo" aria-pressed="false">Ao vivo</button>
+        <select id="teste" aria-label="Testar outro clima">
+          <option value="">Testar clima…</option>
+          <option value="sol">Dia de sol</option>
+          <option value="nublado">Dia nublado</option>
+          <option value="garoa">Garoa de dia</option>
+          <option value="temporal">Temporal de dia</option>
+          <option value="tarde">Entardecer</option>
+          <option value="seca">Noite seca</option>
+          <option value="neblina">Neblina</option>
+        </select>
+      </div>
+      <div id="nav" class="bar" role="group" aria-label="Ir para">
+        <button type="button" data-go="masp">1 MASP</button>
+        <button type="button" data-go="vao">2 Vão</button>
+        <button type="button" data-go="fiesp">3 FIESP</button>
+        <button type="button" data-go="trianon">4 Trianon</button>
+        <button type="button" data-go="aerea">5 Aérea</button>
+        <button type="button" data-go="augusta">6 Augusta</button>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="align-items:flex-end">
+    <div><div id="keys" role="group" aria-label="Comandos"><section><h3>A pé</h3><dl><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>andar</dd></div><div><dt><kbd>Shift</kbd></dt><dd>correr</dd></div><div><dt><kbd>Mouse</kbd> ou <kbd>setas</kbd></dt><dd>olhar</dd></div><div><dt><kbd>E</kbd></dt><dd>falar com alguém</dd></div><div><dt><kbd>1</kbd> a <kbd>5</kbd></dt><dd>escolher a resposta</dd></div><div><dt><kbd>F</kbd></dt><dd>entrar no carro</dd></div><div><dt><kbd>V</kbd></dt><dd>trocar a câmera</dd></div><div><dt><kbd>1</kbd> a <kbd>6</kbd></dt><dd>ir para um lugar</dd></div></dl></section><section><h3>No carro</h3><dl><div><dt><kbd>W</kbd></dt><dd>acelerar</dd></div><div><dt><kbd>S</kbd></dt><dd>frear e dar ré</dd></div><div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>virar</dd></div><div><dt><kbd>Espaço</kbd></dt><dd>freio de mão</dd></div><div><dt><kbd>V</kbd></dt><dd>trocar a câmera</dd></div><div><dt><kbd>F</kbd></dt><dd>sair do carro</dd></div></dl></section><section><h3>Tela e tempo</h3><dl><div><dt><kbd>H</kbd></dt><dd>mostrar ou esconder isto</dd></div><div><dt><kbd>Shift</kbd> + <kbd>H</kbd></dt><dd>esconder tudo</dd></div><div><dt><kbd>K</kbd></dt><dd>legendas</dd></div><div><dt><kbd>N</kbd></dt><dd>noite de chuva</dd></div><div><dt><kbd>L</kbd></dt><dd>tempo ao vivo</dd></div><div><dt><kbd>C</kbd></dt><dd>testar outro clima</dd></div><div><dt><kbd>O</kbd><kbd>P</kbd></dt><dd>mudar a hora</dd></div><div><dt><kbd>Esc</kbd> ou <kbd>M</kbd></dt><dd>soltar o mouse</dd></div></dl></section><section><h3>Testes</h3><dl><div><dt><kbd>Z</kbd></dt><dd>drone</dd></div><div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>drone desce e sobe</dd></div><div><dt><kbd>I</kbd></dt><dd>o que as pessoas pensam</dd></div><div><dt><kbd>R</kbd></dt><dd>gente em versão leve</dd></div><div><dt><kbd>G</kbd></dt><dd>depuração</dd></div><div><dt><kbd>B</kbd></dt><dd>medir quadros</dd></div><div><dt><kbd>Shift</kbd> + <kbd>B</kbd></dt><dd>diagnóstico</dd></div><div><dt><kbd>T</kbd></dt><dd>travar a qualidade</dd></div></dl></section></div>
+    <div id="credit"><span class="longo">Prédios e pontos: © colaboradores do OpenStreetMap (ODbL) · Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Carros: modelos CC BY 4.0 de subishi, rifdanzz, Nieve5677, lael.eugenio, tiunov.se, Milan_reVel1 (Sketchfab), sem emblemas · Ônibus e moto: QCY, Red Fox / nokillnando, andersonfo (CC BY 4.0) · Marcas dos letreiros são fictícias · Conteúdo original © 2026 azndgaf, todos os direitos reservados; material de terceiros conforme <a href="LICENCAS.md" target="_blank" rel="noopener">LICENCAS.md</a> e <a href="CREDITOS.md" target="_blank" rel="noopener">CREDITOS.md</a> · </span><span class="curto">© colaboradores do OpenStreetMap · <a href="CREDITOS.md" target="_blank" rel="noopener">créditos</a> · </span><span class="ver"></span></div></div>
+  </div>
+</div>
+<div id="stick"><i></i></div>
+<button type="button" id="ajuda" aria-label="Mostrar ou esconder os comandos">?</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<button type="button" id="dica"><b>E</b>falar</button>
+<button type="button" id="dicaCarro"><b>F</b>entrar no carro</button>
+<div id="veloc" aria-live="off"><span id="velKm">0</span><small>km/h</small><em id="velMarcha">1</em><u id="velDer" style="display:block;text-decoration:none;font-size:15px;opacity:.85"></u><i><b id="velRpm"></b></i></div>
+<div id="fala" role="group" aria-label="Falar com a pessoa"></div>
+<div id="legenda" role="status" aria-live="polite"></div>
+<pre id="dbg" aria-label="Painel de depuração"></pre>
+<pre id="bench" aria-label="Resultado do benchmark"></pre>
+
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(assets/fontes/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(assets/fontes/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(assets/fontes/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(assets/fontes/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(assets/fontes/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:700;font-display:swap;src:url(assets/fontes/big-shoulders-display-latin-700-normal.woff2) format("woff2")}
+/* abertura por cima de tudo; ao terminar, some e a cidade aparece */
+#abertura{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:#000;opacity:1;transition:opacity 1.2s ease}#abertura.some{opacity:0;pointer-events:none}
+body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{visibility:hidden}
+/* tela de entrada: o título do jogo e a cidade ao vivo atrás */
+#start{--g:clamp(20px,5vw,72px);position:fixed;inset:0;display:grid;align-items:safe end;overflow:auto;padding:var(--g);background:linear-gradient(90deg,rgba(6,9,13,.82),rgba(6,9,13,.35) 46%,transparent 72%),linear-gradient(0deg,rgba(6,9,13,.6),transparent 45%)}
+#card{max-width:560px;width:100%}
+#card .logo{display:grid;grid-template-columns:auto auto auto;width:max-content;margin:0;font:900 clamp(56px,14vh,132px)/.84 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4f2ec}
+#card .logo span:nth-child(3n+1){justify-self:end}#card .logo i{height:.74em;display:grid;place-items:center;padding:0 .05em;align-self:center}#card .logo i::before{content:"";height:.8em;aspect-ratio:116/620;background:url(assets/menu/municao.webp) center/100% 100% no-repeat}
+#card .marca{width:max-content}#card .sub{display:flex;justify-content:space-between;font:700 clamp(20px,3.6vh,32px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;color:#aab3bd;margin:.55em 0 clamp(22px,6vh,58px)}
+#go{position:relative;display:flex;align-items:center;gap:16px;background:none;border:0;padding:8px 0;font:600 clamp(26px,4.6vh,38px)/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#f4f2ec;cursor:pointer;transition:transform .22s cubic-bezier(.22,.8,.24,1)}
+#go i{width:40px;height:16px;display:grid;place-items:center}#go i::before{content:"";width:9px;height:42px;margin:-13px 0;background:url(assets/menu/municao.webp) center/100% 100% no-repeat;transform:rotate(90deg)}
+#go:hover,#go:focus-visible{transform:translateX(12px)}
+#quem{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:14px 0 0 56px;font:600 19px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#8d97a1}#quem button{background:none;color:#8d97a1;border:0;border-bottom:2px solid transparent;padding:6px 2px;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}#quem button:hover{color:#f4f2ec}#quem button[aria-pressed=true]{color:#f4f2ec;border-bottom-color:#f5b800}
+#card .cred{margin:clamp(20px,5vh,44px) 0 0;font-size:13px;line-height:1.5;color:#8d97a1;text-wrap:balance}#card .cred a{color:inherit}
+#go:focus-visible{outline:none}#quem button:focus-visible{outline:2px solid #f5b800;outline-offset:4px}
+/* tela baixa (celular deitado): cabe tudo, com o botão Entrar sempre à vista */
+@media (max-height:480px){#start{padding:16px 24px}#card .logo{font-size:19vh}#card .sub{margin:.4em 0 3vh;font-size:16px}#quem{margin-top:6px}#card .cred{margin-top:3vh;font-size:12px}}
+#err{display:none;margin-top:16px;color:#ffb3b3;font-size:14px}
+</style>
+<div id="start">
+  <div id="ver" class="ver"></div>
+  <div id="card">
+    <div class="marca"><h1 class="logo" aria-label="Cr1me Hed1ondo"><span>CR</span><i></i><span>ME</span><span>HED</span><i></i><span>ONDO</span></h1>
+    <div class="sub" aria-label="São Paulo"><span>S</span><span>ã</span><span>o</span><span class="v"></span><span>P</span><span>a</span><span>u</span><span>l</span><span>o</span></div></div>
+    <button type="button" id="go"><i aria-hidden="true"></i>Entrar na rua</button>
+    <div id="quem" role="group" aria-label="Seu personagem"><span>Jogar como</span><button type="button" data-quem="jogador" aria-pressed="true">Ele</button><button type="button" data-quem="jogadora" aria-pressed="false">Ela</button></div>
+    <div class="cred">Criação, roteiro e direção: Victor Asen · Produção: Asen Studios · <a href="CREDITOS.md" target="_blank" rel="noopener">créditos e licenças</a></div>
+    <div id="err">Seu navegador não conseguiu iniciar o WebGL 2. Tente no Chrome ou Edge atualizado, com aceleração de hardware ligada.</div>
+  </div>
+</div>
+<script>
+// abertura: entra em toda visita normal; endereços de teste e ?entrar=1 passam direto
+(() => { const q = new URLSearchParams(location.search); if (['entrar', 'teste', 'bench', 'diag', 'carro', 'still', 'atlas'].some((k) => q.get(k) !== null) || q.get('abertura') === '0') return;
+  const f = document.createElement('iframe'); f.id = 'abertura'; f.title = 'Abertura de Cr1me Hed1ondo'; f.allow = 'autoplay; fullscreen'; f.src = 'assets/abertura/index.html'; document.body.classList.add('abrindo'); document.body.append(f); })();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
+</script>
+<script type="module">import(window.__AQUI + 'jogo/js/main.js?v=60');</script>
+<div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
+<div id="velha"></div>
+<script>
+// barra de carga: cenário (texturas e céus), carros e pessoas. Os módulos chamam window.__carga(fase, feito, total).
+(() => { const peso = { cenario: .5, carros: .15, pessoas: .35 }, nome = { cenario: 'Carregando o cenário', carros: 'Carregando os carros', pessoas: 'Carregando as pessoas' }, f = { cenario: 0, carros: 0, pessoas: 0 };
+  const T0 = performance.now(), tempo = {}; let joga = 0; window.__cargaTempos = tempo;
+  // jogável: a barra avisa e fica discreta; o resto continua chegando por baixo
+  window.__podeJogar = () => { joga = tempo.jogavel = Math.round((performance.now() - T0) / 100) / 10; const t = document.getElementById('cargaTxt'); if (!t.textContent.startsWith('Tudo')) t.textContent = 'Pode jogar · chegando os detalhes'; };
+  window.__carga = (fase, feito, total) => { f[fase] = Math.max(f[fase], total ? Math.min(1, feito / total) : 1); if (f[fase] >= 1 && tempo[fase] === undefined) tempo[fase] = Math.round((performance.now() - T0) / 100) / 10; const t = f.cenario * peso.cenario + f.carros * peso.carros + f.pessoas * peso.pessoas, el = document.getElementById('carga');
+    document.getElementById('cargaBar').style.width = Math.round(t * 100) + '%'; window.__cargaTotal = t; const falta = ['cenario', 'carros', 'pessoas'].find((k) => f[k] < 1);
+    const seg = (v) => String(v).replace('.', ',') + ' s';
+    document.getElementById('cargaTxt').textContent = falta ? (joga ? 'Pode jogar · chegando os detalhes' : nome[falta]) + ' · ' + Math.round(t * 100) + '%' : 'Tudo carregado · jogável em ' + seg(joga) + ' · cenário ' + seg(tempo.cenario) + ' · carros ' + seg(tempo.carros) + ' · pessoas ' + seg(tempo.pessoas); if (!falta) setTimeout(() => el.classList.add('pronto'), 8000); }; })();
+</script>
+
+<style>
+#bars,#wx,#stats,#credit,#keys,#ajuda,.zap{display:none!important}
+#pl{position:fixed;right:14px;top:14px;z-index:40;width:292px;max-height:calc(100vh - 28px);overflow:auto;background:rgba(9,11,15,.84);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:14px 16px 12px;font:400 14px/1.35 Barlow,system-ui,sans-serif;color:#e8ecf1}
+#pl.fechado>*:not(header){display:none}#pl header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#pl #plh{font:700 38px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}#pl #plh small{display:block;font:400 13px/1.3 Barlow,sans-serif;color:#a9b2be;margin-top:3px}
+#pl fieldset{border:0;padding:0;margin:13px 0 0}#pl legend{padding:0 0 5px;color:#a9b2be;font-size:13px}#pl .f{display:flex;flex-wrap:wrap;gap:5px}
+#pl button{background:rgba(255,255,255,.08);border:0;border-radius:7px;padding:7px 10px;color:inherit;font:500 13.5px/1 Barlow,sans-serif;cursor:pointer}#pl button:hover{background:rgba(255,255,255,.17)}#pl button[aria-pressed=true]{background:#f0b429;color:#16120a}#pl button:focus-visible,#pl input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#pl input[type=range]{width:100%;accent-color:#f0b429;margin:10px 0 0;display:block}#pl label{display:flex;gap:8px;align-items:center;padding:3px 0}
+#pl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}#pl td{padding:2px 0}#pl td+td{text-align:right}#pl tr:last-child td{border-top:1px solid rgba(255,255,255,.18);font-weight:600;padding-top:4px}#pl p{margin:6px 0 0;color:#a9b2be;font-size:12.5px}
+</style>
+<aside id="pl" aria-label="Controles da luz">
+  <header><div id="plh" aria-live="off">--:--<small id="pls"></small></div><button type="button" id="plx" aria-expanded="true">Esconder</button></header>
+  <input type="range" id="plr" min="0" max="1439" step="5" aria-label="Hora do dia">
+  <fieldset><legend>Hora</legend><div class="f" id="plHoras"></div></fieldset>
+  <fieldset><legend>Clima</legend><div class="f" id="plClima"></div></fieldset>
+  <fieldset><legend>Lugar</legend><div class="f" id="plLugar"></div></fieldset>
+  <fieldset><legend>Qualidade</legend><div class="f" id="plQ"></div></fieldset>
+  <fieldset><label><input type="checkbox" id="plT"> Passar o tempo (1 dia em 2 min)</label><label><input type="checkbox" id="plB"> Borrão de movimento</label><label><input type="checkbox" id="plM"> Medir a placa de vídeo</label></fieldset>
+  <div id="plMs" hidden><table></table><p></p></div>
+  <p>Clique na rua e use W A S D e o mouse. Z liga o drone.</p>
+</aside>
+<script>
+(() => { const $ = (i) => document.getElementById(i), nome = { oclusao: 'Oclusão e contato', raios: 'Raios de sol', reflexo: 'Reflexo de tela', revelacao: 'Revelação', ceu: 'Céu e nuvens', sombra: 'Sombra do sol' }; let L, E, hora = 17 * 60 + 40, clima = 'sol', q = 'alta', anda = 0;
+  const botoes = (id, l, f, on) => l.forEach(([t, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.v = v; b.onclick = () => { f(v); marca(); }; $(id).append(b); }), marca = () => { for (const [id, v] of [['plClima', clima], ['plQ', q], ['plHoras', String(hora)]]) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); };
+  const hh = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0');
+  const mostra = () => { const S = $('pls'); $('plh').firstChild.nodeValue = hh(hora); $('plr').value = hora; if (L && L.e){ const e = L.e; S.textContent = `Sol a ${e.solElev.toFixed(0)}° · lua ${e.luaElev > 0 ? 'a ' + e.luaElev.toFixed(0) + '°, ' : 'abaixo do horizonte, '}${Math.round(e.luaFase * 100)}% cheia`; } };
+  const poe = (seco) => { if (!E) return; if (E.mode !== clima) E.setMode(clima); E.setClock(hh(hora)); if (seco){ E.update(0, performance.now() / 1000, true); L.agora(); } mostra(); };
+  botoes('plHoras', [['Madrugada', 240], ['Amanhecer', 330], ['Manhã', 570], ['Meio-dia', 720], ['Dourada', 1090], ['Hora azul', 1145], ['Noite', 1290]].map(([a, b]) => [a, String(b)]), (v) => { hora = +v; poe(true); });
+  botoes('plClima', [['Sol', 'sol'], ['Nublado', 'nublado'], ['Garoa', 'garoa'], ['Temporal', 'temporal'], ['Neblina', 'neblina']], (v) => { clima = v; poe(true); });
+  botoes('plLugar', [['MASP', 'masp'], ['Vão livre', 'vao'], ['FIESP', 'fiesp'], ['Trianon', 'trianon'], ['Do alto', 'aerea'], ['Augusta', 'augusta']], (v) => document.querySelector(`#nav [data-go="${v}"]`).click());
+  botoes('plQ', [['Baixa', 'baixa'], ['Média', 'media'], ['Alta', 'alta'], ['Ultra', 'ultra']], (v) => { q = v; window.__luzQ = v; document.querySelector(`#tools [data-q="${{ baixa: 'low', media: 'med', alta: 'ultra', ultra: 'ultra' }[v]}"]`).click(); });
+  $('plr').oninput = (e) => { hora = +e.target.value; poe(true); marca(); }; $('plT').onchange = (e) => { anda = e.target.checked ? 12 : 0; }; $('plB').onchange = (e) => { L.revela.op.borrao = e.target.checked ? 1 : 0; }; $('plM').onchange = (e) => { L.tempos(e.target.checked); $('plMs').hidden = !e.target.checked; };
+  $('plx').onclick = () => { const f = $('pl').classList.toggle('fechado'); $('plx').textContent = f ? 'Luz' : 'Esconder'; $('plx').setAttribute('aria-expanded', String(!f)); };
+  $('pl').addEventListener('mousedown', (e) => e.stopPropagation()); $('pl').addEventListener('keydown', (e) => e.stopPropagation());
+  let ant = performance.now(); setInterval(() => { const n = performance.now(), d = (n - ant) / 1000; ant = n; if (!L){ if (window.__luz && window.__dbg){ L = window.__luz; E = window.__dbg.env; poe(true); marca(); } return; } if (anda){ hora = (hora + anda * d) % 1440; E.setClock(hh(hora)); mostra(); }
+    if (!$('plMs').hidden){ const T = $('plMs').querySelector('table'), ms = L.tempos(true); let s = 0; T.textContent = ''; const li = (a, b) => { const r = T.insertRow(); r.insertCell().textContent = a; r.insertCell().textContent = b.toFixed(2).replace('.', ',') + ' ms'; }; for (const k in ms){ s += ms[k]; li(nome[k] || k, ms[k]); } li('Soma da luz', s); $('plMs').querySelector('p').textContent = L.rel.tem ? 'Tempo de placa por quadro. Não inclui a conta de luz dentro dos materiais.' : 'Este navegador não deixa medir a placa.'; } }, 250); })();
+</script>
+
+</body>
+</html>
