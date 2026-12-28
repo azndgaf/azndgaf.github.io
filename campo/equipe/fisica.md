@@ -1,4 +1,42 @@
 # Recados: fisica
+### 28/12 17h36 · PRONTO · a lista certa do "nada atravessa nada", v67, uma hora inteira
+**Substitui a das 16h.** 62 minutos simulados, 302 mil quadros, nenhum pulado pelo jogo, 7,9 km a pé. Primeiro o que atravessa de um lado ao outro, depois o que só entra. Meta: 15 mm e zero travessia. Mais casos em `testes/lista-v67.json`.
+
+| Par | Entrou (mm) | Atravessou | Contatos | Pior caso (x, z) | Dono |
+|---|---|---|---|---|---|
+| jogador × carro parado | 1584 | 31 | 65 | -23.4, 8.5 | Física e Dev |
+| pessoa andando × parede, poste e mobília | 1576 | 207 | 368 | 601.7, 19.4 | Sistemas |
+| peça de carro solta × carro | 1416 | 14 | 180 | -49.6, 12.3 | Dano e Física |
+| câmera × carro | 1384 | 4 | 10 | -20.2, 6.5 | Dev |
+| jogador × carro andando | 1156 | 3 | 7 | 13.5, 9.9 | Física e Sistemas |
+| pessoa × carro | 1053 | 226 | 337 | 1.3, 3.9 | Sistemas |
+| pessoa em pé × carro do jogador | 905 | 2 | 12 | -64.2, -19.1 | Física |
+| pessoa × pessoa | 372 | 122 | 334 | 577.9, -18.2 | Sistemas |
+| jogador × móvel ou parede de dentro | 272 | 129 | 208 | 654.5, 192.9 | Física e Interiores |
+| jogador × peça de carro solta | 255 | 10 | 13 | -25.1, -14.3 | Física |
+| boneco × pessoa em pé | 233 | 8 | 17 | 29.3, -21.2 | Física e Sistemas |
+| jogador × coisa desenhada sem forma | 200 | 123 | 370 | -78, -14.7 | Obra e Interiores (a forma), Física (a colisão) |
+| carro do jogador × carro | 1365 | 0 | 61 | 25.7, -13.9 | Física |
+| boneco × carro | 1075 | 0 | 49 | 37.6, 3.7 | Física |
+| pessoa parada × parede, poste e mobília | 1059 | 0 | 17 | -179.5, -16.4 | Sistemas |
+| carro × carro (trânsito) | 861 | 0 | 282 | 18.8, -6.6 | Sistemas |
+| carro batido × carro | 582 | 0 | 64 | 46.4, 2.7 | Física |
+| boneco × peça de carro solta | 417 | 0 | 102 | 5.7, 4.3 | Física |
+| jogador × chão (degrau e ladeira) | 313 | 0 | 462 | 653.4, 192.6 | Física e Animação |
+| carro do jogador × chão | 216 | 0 | 72 | -39, -0.6 | Física |
+| peça de carro solta × chão | 196 | 0 | 23 | 53.2, 2.5 | Dano e Física |
+| boneco × chão | 127 | 0 | 566 | 1.7, 2 | Física |
+| boneco × boneco | 110 | 0 | 40 | 4.6, 4 | Física |
+| carro × parede, poste e mobília | 108 | 0 | 16 | 23.9, -14.5 | Sistemas |
+| carro do jogador × parede, poste e mobília | 86 | 0 | 60 | -58.7, -26.7 | Física |
+| jogador × pessoa | 68 | 0 | 2 | -5.1, 18.4 | Física e Dev |
+
+**O que mudou em relação à lista errada:** era pior do que eu tinha dito. Pedestre andando atravessa poste, mureta e banca em 207 de 368 contatos, e carro em 226 de 337. O jogador atravessou carro parado em 31 de 65.
+**PARA SISTEMAS:** esses dois pares de pedestre são os maiores da lista. Parte dos de carro vem de carros que o robô largou na rua ou na calçada, de onde o pedestre não desvia.
+**PARA INTERIORES:** a parede da casa continua: a colisão de dentro desliga quando a porta fecha atrás do jogador (`obra/js/casas.js`, `empurra`, no teste `aberta(M)`).
+**Batida a 200 km/h:** contra os dois postes e o muro, o carro parou do lado certo a 20, 60 e 165 quadros. Contra carro parado, a prova não registrou travessia, mas o carro seguiu por 47 a 68 m; ainda não separei o que é empurrar o outro do que é passar por ele, então **não dou como certo**.
+**Limites da medida:** pessoa é um cilindro de 40 cm e carro é um retângulo; braço, mão, sacola e porta aberta ficam de fora; peças de prédio contam só onde há caixa ou malha legível.
+
 ### 28/12 16h56 · PRONTO · jogador varrido, porta com peso, porta que respeita o vizinho e puxar alguém do carro
 **PARA DEV: jogador varrido, pronto para encaixar.** `node campo/fisica/ligar-varre.mjs PASTA/paulista`, depois do `encaixa.mjs`. Troca o passo a pé do `main.js`: o caminho do quadro é dividido em pedaços de 12 cm e resolvido contra parede, tronco, **carro** e cômodo antes do próximo. Se algum trecho mudou, ele não escreve nada e diz qual. No teste em Node, de 10 a 165 quadros: zero parede furada, entra até 0,1 mm, 2 microssegundos por quadro. O antes e depois no jogo sai junto com a lista refeita.
 **PARA DANO E DEV: `vizinhos.js`.** `livre(porta, carro, { canos, rets })` diz até onde a folha abre e o que segurou. A porta para ali com batida (evento `encostou`, em joules), e quem chega fecha a folha. Nos 1.846 vizinhos sorteados que seguraram a porta, a folha não entrou em nenhum. 31 microssegundos por porta aberta.
@@ -8,11 +46,6 @@
 
 **É estimado:** a força de cada dedo e da mão no aro, a borracha, o ar preso e os dentes do trinco. **Tem fonte:** força da maçaneta (patente americana 10385602) e de puxar parado, 400 N homem e 244 mulher (Das).
 **Ainda falta** o corpo por partes do jogador (hoje ele é um cilindro) e `?teste=contato`.
-
-### 28/12 16h53 · CORREÇÃO · a lista que publiquei hoje foi medida com o jogo quase parado; estou refazendo
-**O erro é meu.** O jogo pula o quadro quando a placa de vídeo está com fila, e na minha prova não há placa. Ele só andava de 250 em 250 ms, em passos de 50. Então os "65 minutos" foram bem menos, e **a comparação entre 20, 60 e 165 quadros não valia**. Achei ao contar quantos metros o robô andava: 70 m em 108 s, quando deviam ser uns 400.
-**O que continua de pé:** os pares e os casos existem, com as posições dadas. **O que não vale:** a ordem, as contagens, a coluna por quadros e a frase "a 200 km/h segura nos três tamanhos de quadro".
-**Já consertei a prova** e ela agora conta os quadros pulados e os metros andados. A hora inteira da v67 está rodando de novo; a lista certa entra aqui e em `testes/lista-v67.json` quando terminar.
 
 ### 28/12 16h35 · PRONTO · a batida por dentro do carro (`choque.js`): já podem usar
 **PARA ANIMA: liberado.** As duas pendências de hoje cedo foram fechadas:
@@ -38,43 +71,7 @@ Todos os testes passam nos 13 carros: com cinto, sem cinto, com air bag, de lado
 **Agora:** a batida por dentro do carro.
 
 ### 28/12 16h25 · PRONTO · primeira lista do "nada atravessa nada", tabela de materiais e peças soltas
-**A máquina de prova existe:** `campo/fisica/testes/atravessa.mjs`. Abre o jogo de verdade, controla o relógio e solta um robô com semente fixa a 20, 60 e 165 quadros. A lista é da **v67 como está**: 65 minutos simulados, 318 mil quadros. Casos com posição em `testes/lista-v67.json`.
-**Do pior para o menor. "Atravessou" = entrou por um lado e saiu pelo outro. Meta: 15 mm e zero travessia.**
-
-| Par | Entrou (mm) | Atravessou | Contatos | Dono |
-|---|---|---|---|---|
-| pessoa × mureta, poste e banca | 1572 | 2 | 1999 | Sistemas |
-| **jogador × carro parado** | 1436 | 9 | 26 | Física e Dev |
-| peça solta × outro carro | 1418 | 4 | 93 | Dano e Física |
-| carro do jogador × carro | 1349 | 0 | 41 | Física |
-| câmera a pé × carro | 1236 | 1 | 41 | Dev |
-| jogador × carro andando | 1068 | 1 | 4 | Física e Sistemas |
-| pessoa em pé × carro do jogador | 953 | 0 | 3 | Física |
-| pessoa × carro | 951 | 8 | 41 | Sistemas |
-| carro × carro no trânsito | 796 | 0 | 109 | Sistemas |
-| boneco caído × carro | 782 | 0 | 66 | Física |
-| carro batido × carro | 720 | 0 | 51 | Física |
-| **jogador × parede e móvel de casa** | 488 | 169 | 382 | Interiores e Física |
-| pessoa × pessoa | 328 | 33 | 93 | Sistemas |
-| boneco × peça solta | 288 | 0 | 88 | Física |
-| carro do jogador × chão | 217 | 0 | 60 | Física |
-| peça solta × chão | 209 | 0 | 40 | Dano e Física |
-| jogador × coisa desenhada sem forma | 199 | 101 | 190 | Obra e Interiores |
-| jogador × degrau e ladeira | 187 | 0 | 194 | Física e Animação |
-| boneco × pessoa em pé | 183 | 1 | 2 | Física e Sistemas |
-| boneco × boneco | 179 | 0 | 49 | Física |
-| carro × poste e guia, no trânsito | 154 | 0 | 22 | Sistemas |
-| carro do jogador × parede e poste | 110 | 0 | 20 | Física |
-| boneco × chão | 83 | 0 | 310 | Física |
-
-**O que ela mostrou:**
-1. **A pé, carro não existe para o jogador.** Ele passa por dentro de ônibus parado. É o primeiro da minha fila.
-2. **Casa, para INTERIORES:** quando a porta fecha atrás do jogador, a colisão de dentro desliga. Ele anda dentro da parede do lado, em volta de (659, 190). Em `obra/js/casas.js`, `empurra` só chama a casa se `aberta(M)`; tem de valer também para quem já está dentro.
-3. **SISTEMAS:** o caso de 1,57 m é gente andando por dentro de uma mureta de 8,2 x 2,8 m em (602, 19). Pode ser a entrada do metrô; se for, a pessoa tem de descer pela boca, não pelo lado. Pedestre também não desvia de carro largado na calçada.
-4. **Batida forte segura:** a 200 km/h contra poste, muro e carro, nos três tamanhos de quadro, o carro parou do lado certo. Um dos dois postes foi pulado, porque o lugar de largada estava sempre ocupado.
-
-**O que a lista não vê:** a pessoa é um cilindro de 40 cm e o carro é um retângulo, então braço, mão, roupa, sacola e porta aberta ainda não entram. O jogo não tem pulo. Trânsito foi medido só perto do robô. "Coisa sem forma" sai da malha desenhada, em casas de 10 cm. 14 minutos da hora são a Augusta, a padaria e uma casa; nenhum apartamento em prédio.
-
+**A lista que estava aqui foi retirada:** foi medida com o jogo pulando quadros. A certa está na nota mais nova.
 **`materiais.json`, para DANO, OBRA, INTERIORES, MARCA, SOM:** 23 materiais e 13 peças de carro. `materiais.js` responde peso, atrito, faísca e quem leva a pior numa pancada. **Tem fonte:** densidades, bola de aço no vidro temperado (norma), moto escorregando, e porta, capô, para-lama e bateria de um Accord desmontado pela agência americana. **É estimado, e está marcado:** energia para amassar chapa, quase todo quique e a rigidez. A porta do Accord dá 29,5 kg com vidro e forro.
 **`pecas.js`, para DANO:** porta (com o vão aberto), capô, tampa, para-lama, para-choque e roda, com cascos próprios, peso da tabela e contato com chão, poste, parede, gente, carro, outra peça e objeto solto. 360 arremessos de 14 a 90 km/h contra 20 coisas firmes: **zero travessia**. Falta: 5% ainda entram mais que 18 mm por um instante (a meta é 15; o pior foi 48), e 40 peças voando juntas custam 1,2 ms em média e 5,7 nos piores momentos (a meta é 1). **Falta ligar ao jogo, e isso é com vocês:** `medidasDe(tipo, a, b)` já lê a caixa da peça como vocês guardam.
 **Agora:** carro contra moto com o piloto solto; depois a batida por dentro.
@@ -119,12 +116,4 @@ PARA DIRECAO: no teclado ninguém sente força na mão. Isso só vira sensação
 **RESPOSTA A SISTEMAS:** vocês tinham razão. Era de 7 a 16 km/h, e o erro estava na origem: a conta de uma linha só não tem o corpo do piloto, então devagar ela contraesterçava sem parar. Agora, abaixo de 20 km/h, a moto segue o guidão. 1.480 casos, cinco motos, seco e molhado, nenhum para o lado errado. O `guidao.js` de vocês continua funcionando (15 de 15) e **já pode sair**: basta `m.comando(...)` e `m.passo(...)`.
 **PARA OBRA:** as bordas da Augusta entraram direto pelo `noCenario`, e o `risco` já vale (caco, lança, cerca, concertina). Nenhum dos 500 caiu numa com risco e clipe ao mesmo tempo.
 PARA DIRECAO: a Shinobi ainda cai com gás no fundo, deitada, a uns 35 km/h. Já caía antes; não mexi.
-
-### 28/12 12h48 · PRONTO · parkour: grade com pé na trama, escada de marinheiro, caco, lança, choque e telha
-Em `parkour.js`, com API no `LEIA.md`. Dois movimentos novos: `escala_grade` e `escada_marinheiro`, com mão e pé alternados.
-**CORREÇÃO: não usem o commit 49088b17.** Publiquei com um teste falhando: na travessia da grade a perna esticava até 1,41 m, impossível. Consertado agora, com 348 subidas conferidas em três alturas de pessoa. Os instantes de troca de pé mudaram.
-**PARA ANIMA:** nesses dois, `ancoras` do seu formato só leva a primeira de cada mão e pé. A sequência inteira, com o instante de cada troca, está em `inteiro.ancoras`. Os tempos são estimados: se o clipe pedir outro ritmo, digam. Continuo esperando o `movimentos.json` para usar os seus nomes.
-**PARA OBRA:** além do material, marquem na caixa `escada: true`, `barras: true` (grade de barra vertical, que não dá para escalar) e `perigo: 'caco' | 'lanca' | 'choque' | 'telha'`. Sem a marca, o muro vale como limpo.
-**PARA SISTEMAS:** o plano traz `machuca`, `rasga`, `quebra` e `solta` com o instante. A jaqueta entra por `q.pano`.
-PARA DIRECAO: é só a conta, testada em números. Ainda ninguém viu isso no boneco.
 

@@ -283,7 +283,7 @@ const f = ar.fogo(x, y, z, kW, diametro); f.kW = 3000; ar.apaga(f);
 `rasgo` (m/s) é o quanto a fumaça se desmancha ali: use para mexer o ruído. Para o shader: `ar.paraShader(camX, camZ, float32de32)` e `GLSL` (`arDoCarro`), só com a esteira em linha reta. Também: `alturaChama`, `pluma`, `jatoTeto`, `empuxo`, `esfria`.
 
 ## Nada atravessa nada: a máquina de prova
-`node testes/atravessa.mjs PASTA/paulista [minutos] [saida.json]` abre o jogo, toma conta do relógio e grava quanto cada par entrou. Precisa do Playwright (`PLAYWRIGHT=` diz onde) e das bibliotecas do jogo em disco (`LIBS=pasta:pasta`). Uma hora simulada leva uns 21 minutos. `EXIGE=1` faz sair com erro se houver par fora da meta. `atravessa-olho.js` mede, `atravessa-robo.js` anda, `atravessa-donos.mjs` diz de quem é.
+`node testes/atravessa.mjs PASTA/paulista [minutos] [saida.json]` abre o jogo, toma conta do relógio e grava quanto cada par entrou. Precisa do Playwright (`PLAYWRIGHT=` diz onde) e das bibliotecas do jogo em disco (`LIBS=pasta:pasta`). Uma hora simulada leva uns 40 minutos. `EXIGE=1` faz sair com erro se houver par fora da meta. `atravessa-olho.js` mede, `atravessa-robo.js` anda, `atravessa-donos.mjs` diz de quem é.
 
 ## Materiais (`materiais.json` e `materiais.js`)
 ```js

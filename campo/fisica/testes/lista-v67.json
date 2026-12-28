@@ -1,9 +1,19 @@
 {
-"quando": "2026-12-28T19:20:00.484Z",
+"quando": "2026-12-28T20:32:03.539Z",
 "versao": "v67",
-"simulado_s": 3892,
-"quadros": 317877,
+"simulado_s": 3705,
+"quadros": 302455,
 "malhas_que_nao_deu_para_ler": 0,
+"metros_a_pe": {
+"Paulista a pé": 4382.087956810027,
+"Augusta a pé": 2710.7758861593456,
+"padaria": 378.01824652860364,
+"casa": 452.95018740416253,
+"dirigindo": 143.73066266814226,
+"atropelo e queda": 0,
+"batida a 200": 0
+},
+"quadros_que_o_jogo_pulou": 0,
 "erros": {},
 "notas": [
 {
@@ -11,18 +21,18 @@
 "hz": 60,
 "r": {
 "malha": {
-"tris": 670202,
-"sem": 18659,
+"tris": 670230,
+"sem": 18669,
 "ms": 0
 },
 "coisas": [
 [
 "obra:obra",
 {
-"n": 18539,
+"n": 18549,
 "ex": [
--5.4,
--17.1
+3.4,
+-22.9
 ]
 }
 ],
@@ -44,7 +54,7 @@
 "hz": 60,
 "r": {
 "malha": {
-"tris": 358247,
+"tris": 379835,
 "sem": 446,
 "ms": 0
 },
@@ -170,18 +180,18 @@
 ],
 "formas": 12,
 "malha": {
-"tris": 401038,
-"sem": 3731,
+"tris": 401070,
+"sem": 3730,
 "ms": 0
 },
 "coisas": [
 [
 "obra:obra",
 {
-"n": 2430,
+"n": 2429,
 "ex": [
-650.8,
-181.3
+651.9,
+185.3
 ]
 }
 ],
@@ -240,7 +250,7 @@
 {
 "n": 45,
 "ex": [
-657.8,
+657.6,
 189.6
 ]
 }
@@ -262,24 +272,24 @@
 "cena": "atropelo e queda",
 "hz": 20,
 "r": {
-"atropelos": 12,
-"bonecos": 18
+"atropelos": 19,
+"bonecos": 29
 }
 },
 {
 "cena": "atropelo e queda",
 "hz": 60,
 "r": {
-"atropelos": 13,
-"bonecos": 26
+"atropelos": 19,
+"bonecos": 36
 }
 },
 {
 "cena": "atropelo e queda",
 "hz": 165,
 "r": {
-"atropelos": 12,
-"bonecos": 28
+"atropelos": 13,
+"bonecos": 39
 }
 },
 {
@@ -288,88 +298,24 @@
 "r": [
 {
 "alvo": "poste -0.1,0.1,14.4,14.6,9.9",
-"kmh": 60,
-"hz": 20,
-"pulou": "lugar ocupado"
-},
-{
-"alvo": "poste 31.9,32.1,14.4,14.6,9.9",
 "kmh": 60,
 "hz": 20,
 "pico": 59,
 "andou": 7.2,
-"lado": 0
+"lado": 0.1
 },
 {
-"alvo": "muro 80.2,96.8,21.6,61.0,34.0",
-"kmh": 60,
-"hz": 20,
-"pico": 59,
-"andou": 3.3,
-"lado": 0.2
-},
-{
-"alvo": "carro atravessado",
+"alvo": "poste 31.9,32.1,14.4,14.6,9.9",
 "kmh": 60,
 "hz": 20,
 "pico": 59,
 "andou": 6.2,
-"lado": 0
-},
-{
-"alvo": "poste -0.1,0.1,14.4,14.6,9.9",
-"kmh": 200,
-"hz": 20,
-"pulou": "lugar ocupado"
-},
-{
-"alvo": "poste 31.9,32.1,14.4,14.6,9.9",
-"kmh": 200,
-"hz": 20,
-"pico": 199,
-"andou": 6.7,
-"lado": 5.5
-},
-{
-"alvo": "muro 80.2,96.8,21.6,61.0,34.0",
-"kmh": 200,
-"hz": 20,
-"pico": 199,
-"andou": 2,
-"lado": 0.8
-},
-{
-"alvo": "carro atravessado",
-"kmh": 200,
-"hz": 20,
-"pico": 199,
-"andou": 15.4,
-"lado": 0.2
-}
-]
-},
-{
-"cena": "batida a 200",
-"hz": 60,
-"r": [
-{
-"alvo": "poste -0.1,0.1,14.4,14.6,9.9",
-"kmh": 60,
-"hz": 60,
-"pulou": "lugar ocupado"
-},
-{
-"alvo": "poste 31.9,32.1,14.4,14.6,9.9",
-"kmh": 60,
-"hz": 60,
-"pico": 59,
-"andou": 6.4,
-"lado": 0
+"lado": 0.7
 },
 {
 "alvo": "muro 80.2,96.8,21.6,61.0,34.0",
 "kmh": 60,
-"hz": 60,
+"hz": 20,
 "pico": 59,
 "andou": 3.5,
 "lado": 0
@@ -377,40 +323,112 @@
 {
 "alvo": "carro atravessado",
 "kmh": 60,
-"hz": 60,
+"hz": 20,
 "pico": 59,
-"andou": 5.2,
-"lado": 0.1
+"andou": 15.8,
+"lado": 0.2
+},
+{
+"alvo": "poste -0.1,0.1,14.4,14.6,9.9",
+"kmh": 200,
+"hz": 20,
+"pico": 199,
+"andou": 6.9,
+"lado": 0
+},
+{
+"alvo": "poste 31.9,32.1,14.4,14.6,9.9",
+"kmh": 200,
+"hz": 20,
+"pico": 199,
+"andou": 4.2,
+"lado": 0.5
+},
+{
+"alvo": "muro 80.2,96.8,21.6,61.0,34.0",
+"kmh": 200,
+"hz": 20,
+"pico": 199,
+"andou": 0.1,
+"lado": 0
+},
+{
+"alvo": "carro atravessado",
+"kmh": 200,
+"hz": 20,
+"pico": 199,
+"andou": 67.6,
+"lado": 0
+}
+]
+},
+{
+"cena": "batida a 200",
+"hz": 60,
+"r": [
+{
+"alvo": "poste -0.1,0.1,14.4,14.6,9.9",
+"kmh": 60,
+"hz": 60,
+"pico": 60,
+"andou": 8.3,
+"lado": 0.2
+},
+{
+"alvo": "poste 31.9,32.1,14.4,14.6,9.9",
+"kmh": 60,
+"hz": 60,
+"pico": 60,
+"andou": 14.1,
+"lado": 2.8
+},
+{
+"alvo": "muro 80.2,96.8,21.6,61.0,34.0",
+"kmh": 60,
+"hz": 60,
+"pico": 60,
+"andou": 2.9,
+"lado": 0
+},
+{
+"alvo": "carro atravessado",
+"kmh": 60,
+"hz": 60,
+"pico": 60,
+"andou": 14.7,
+"lado": 0.7
 },
 {
 "alvo": "poste -0.1,0.1,14.4,14.6,9.9",
 "kmh": 200,
 "hz": 60,
-"pulou": "lugar ocupado"
+"pico": 200,
+"andou": 7.1,
+"lado": 0
 },
 {
 "alvo": "poste 31.9,32.1,14.4,14.6,9.9",
 "kmh": 200,
 "hz": 60,
-"pico": 199,
-"andou": 8.5,
+"pico": 200,
+"andou": 6.9,
 "lado": 0
 },
 {
 "alvo": "muro 80.2,96.8,21.6,61.0,34.0",
 "kmh": 200,
 "hz": 60,
-"pico": 199,
-"andou": 2.2,
-"lado": 0.7
+"pico": 200,
+"andou": 0,
+"lado": 0.4
 },
 {
 "alvo": "carro atravessado",
 "kmh": 200,
 "hz": 60,
-"pico": 199,
-"andou": 15.1,
-"lado": 0.2
+"pico": 200,
+"andou": 67.5,
+"lado": 0.6
 }
 ]
 },
@@ -422,1095 +440,1356 @@
 "alvo": "poste -0.1,0.1,14.4,14.6,9.9",
 "kmh": 60,
 "hz": 165,
-"pulou": "lugar ocupado"
+"pico": 60,
+"andou": 8.3,
+"lado": 0.1
 },
 {
 "alvo": "poste 31.9,32.1,14.4,14.6,9.9",
 "kmh": 60,
 "hz": 165,
-"pico": 59,
-"andou": 5.4,
-"lado": 0
+"pico": 60,
+"andou": 8.5,
+"lado": 0.3
 },
 {
 "alvo": "muro 80.2,96.8,21.6,61.0,34.0",
 "kmh": 60,
 "hz": 165,
-"pico": 59,
-"andou": 3.4,
-"lado": 0
+"pico": 60,
+"andou": 0.9,
+"lado": 11.5
 },
 {
 "alvo": "carro atravessado",
 "kmh": 60,
 "hz": 165,
-"pico": 59,
-"andou": 5.4,
-"lado": 0.1
+"pico": 60,
+"andou": 15,
+"lado": 1.2
 },
 {
 "alvo": "poste -0.1,0.1,14.4,14.6,9.9",
 "kmh": 200,
 "hz": 165,
-"pulou": "lugar ocupado"
+"pico": 200,
+"andou": 6.9,
+"lado": 0
 },
 {
 "alvo": "poste 31.9,32.1,14.4,14.6,9.9",
 "kmh": 200,
 "hz": 165,
-"pico": 199,
-"andou": 8.6,
-"lado": 0
+"pico": 200,
+"andou": 3.1,
+"lado": 1.8
 },
 {
 "alvo": "muro 80.2,96.8,21.6,61.0,34.0",
 "kmh": 200,
 "hz": 165,
-"pico": 199,
-"andou": 2.2,
-"lado": 0.9
+"pico": 200,
+"andou": 0.1,
+"lado": 0.3
 },
 {
 "alvo": "carro atravessado",
 "kmh": 200,
 "hz": 165,
-"pico": 199,
-"andou": 14.7,
-"lado": 0
+"pico": 200,
+"andou": 47.1,
+"lado": 1.3
 }
 ]
 }
 ],
 "lista": [
 {
-"par": "pessoa parada × parede, poste e mobília",
-"dono": "Sistemas",
-"pior_mm": 1572,
-"atravessou": 2,
-"contatos": 992,
-"segundos": 269,
-"por_quadros": {
-"20": {
-"contatos": 436,
-"atravessou": 0,
-"pior_mm": 1572
-},
-"60": {
-"contatos": 265,
-"atravessou": 0,
-"pior_mm": 643
-},
-"165": {
-"contatos": 291,
-"atravessou": 2,
-"pior_mm": 486
-}
-},
-"casos": [
-{
-"mm": 360,
-"x": -73.1,
-"y": 0.1,
-"z": 15.3,
-"s": 3.12,
-"cruzou": true,
-"que": "poste, coluna ou totem 0.5x0.5x3.2",
-"cena": "dirigindo",
-"hz": 165,
-"v": 0
-},
-{
-"mm": 346,
-"x": -73,
-"y": 0.1,
-"z": 15.5,
-"s": 2.6,
-"cruzou": true,
-"que": "poste, coluna ou totem 0.5x0.5x3.2",
-"cena": "Paulista a pé",
-"hz": 165,
-"v": 0.1
-},
-{
-"mm": 1572,
-"x": 602.1,
-"y": 0.1,
-"z": 19.4,
-"s": 0.2,
-"cruzou": false,
-"que": "mureta, mesa ou banco 8.2x2.8x1.5",
-"cena": "Augusta a pé",
-"hz": 20,
-"v": 0.3
-},
-{
-"mm": 1528,
-"x": 602,
-"y": 0.1,
-"z": 19.5,
-"s": 0.2,
-"cruzou": false,
-"que": "mureta, mesa ou banco 8.2x2.8x1.5",
-"cena": "Augusta a pé",
-"hz": 20,
-"v": 0.3
-},
-{
-"mm": 1512,
-"x": 602.2,
-"y": 0.1,
-"z": 19.3,
-"s": 0.2,
-"cruzou": false,
-"que": "mureta, mesa ou banco 8.2x2.8x1.5",
-"cena": "Augusta a pé",
-"hz": 20,
-"v": 0.3
-}
-]
-},
-{
 "par": "jogador × carro parado",
 "dono": "Física e Dev",
-"pior_mm": 1436,
-"atravessou": 9,
-"contatos": 26,
-"segundos": 70.3,
+"pior_mm": 1584,
+"atravessou": 31,
+"contatos": 65,
+"segundos": 108,
 "por_quadros": {
 "20": {
-"contatos": 14,
-"atravessou": 5,
-"pior_mm": 1436
+"contatos": 11,
+"atravessou": 6,
+"pior_mm": 1059
 },
 "60": {
-"contatos": 7,
-"atravessou": 2,
-"pior_mm": 1019
+"contatos": 26,
+"atravessou": 9,
+"pior_mm": 1059
 },
 "165": {
-"contatos": 5,
-"atravessou": 2,
-"pior_mm": 1027
+"contatos": 28,
+"atravessou": 16,
+"pior_mm": 1584
 }
 },
 "casos": [
 {
-"mm": 1436,
-"x": -35.1,
+"mm": 1540,
+"x": -23.4,
 "y": 0,
-"z": 12.2,
-"s": 1.45,
+"z": 8.5,
+"s": 0.42,
 "cruzou": true,
 "que": "onibus-ecoss",
 "cena": "Paulista a pé",
-"hz": 20,
-"v": 7.2
-},
-{
-"mm": 1019,
-"x": -45.1,
-"y": 0,
-"z": 12.4,
-"s": 1.33,
-"cruzou": true,
-"que": "48x",
-"cena": "Paulista a pé",
-"hz": 60,
+"hz": 165,
 "v": 7.5
 },
 {
-"mm": 955,
-"x": -76,
+"mm": 1059,
+"x": 31,
 "y": 0,
 "z": 12.4,
-"s": 4.5,
+"s": 0.92,
 "cruzou": true,
-"que": "druida",
+"que": "renegociado",
 "cena": "Paulista a pé",
-"hz": 20,
-"v": 0.2
+"hz": 60,
+"v": 3.5
 },
 {
-"mm": 953,
-"x": -29.4,
+"mm": 1040,
+"x": -4.7,
 "y": 0,
-"z": 12.3,
-"s": 5.55,
+"z": 5.2,
+"s": 3.24,
 "cruzou": true,
-"que": "tor-terceirao",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 0.4
-},
-{
-"mm": 934,
-"x": -40.4,
-"y": 0,
-"z": 13.4,
-"s": 2.04,
-"cruzou": true,
-"que": "48x",
+"que": "grisalho",
 "cena": "Paulista a pé",
 "hz": 165,
-"v": 7.1
-}
-]
+"v": 3.4
 },
 {
-"par": "peça de carro solta × carro",
-"dono": "Dano e Física",
-"pior_mm": 1418,
-"atravessou": 4,
-"contatos": 93,
-"segundos": 99,
-"por_quadros": {
-"20": {
-"contatos": 46,
-"atravessou": 1,
-"pior_mm": 1418
-},
-"60": {
-"contatos": 43,
-"atravessou": 3,
-"pior_mm": 1266
-},
-"165": {
-"contatos": 4,
-"atravessou": 0,
-"pior_mm": 495
-}
-},
-"casos": [
-{
-"mm": 715,
-"x": -60.3,
-"y": 0.4,
-"z": -12.1,
-"s": 2.83,
-"cruzou": true,
-"que": "chT",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 9
-},
-{
-"mm": 711,
-"x": -26.1,
-"y": 0.7,
-"z": 12.7,
-"s": 1.45,
-"cruzou": true,
-"que": "chT",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 5.5
-},
-{
-"mm": 697,
-"x": -56.6,
-"y": 0.6,
-"z": -12.2,
-"s": 3.1,
-"cruzou": true,
-"que": "capo",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 8.2
-},
-{
-"mm": 660,
-"x": -42.5,
-"y": 0.7,
-"z": -12.2,
-"s": 2.83,
-"cruzou": true,
-"que": "chT",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 8.3
-},
-{
-"mm": 1418,
-"x": -32.7,
-"y": 0.5,
-"z": 11.1,
-"s": 5.25,
-"cruzou": false,
-"que": "tampa",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 1
-}
-]
-},
-{
-"par": "câmera × carro",
-"dono": "Dev",
-"pior_mm": 1236,
-"atravessou": 1,
-"contatos": 41,
-"segundos": 25.3,
-"por_quadros": {
-"20": {
-"contatos": 16,
-"atravessou": 1,
-"pior_mm": 1236
-},
-"60": {
-"contatos": 13,
-"atravessou": 0,
-"pior_mm": 868
-},
-"165": {
-"contatos": 12,
-"atravessou": 0,
-"pior_mm": 827
-}
-},
-"casos": [
-{
-"mm": 1236,
-"x": -35.1,
-"y": 1.6,
-"z": 12.2,
-"s": 1.4,
-"cruzou": true,
-"que": "a pé",
-"cena": "Paulista a pé",
-"hz": 20
-},
-{
-"mm": 868,
-"x": -34.5,
-"y": 1.6,
-"z": 9.9,
-"s": 1.6,
-"cruzou": false,
-"que": "a pé",
-"cena": "Paulista a pé",
-"hz": 60
-},
-{
-"mm": 859,
-"x": -16,
-"y": 1.6,
-"z": -12.4,
-"s": 3.5,
-"cruzou": false,
-"que": "a pé",
-"cena": "Paulista a pé",
-"hz": 20
-},
-{
-"mm": 859,
-"x": -84,
-"y": 1.6,
-"z": 12.4,
-"s": 4.2,
-"cruzou": false,
-"que": "a pé",
-"cena": "Paulista a pé",
-"hz": 20
-},
-{
-"mm": 832,
-"x": -16,
-"y": 1.6,
+"mm": 1035,
+"x": -24,
+"y": 0,
 "z": -12.4,
 "s": 3.2,
-"cruzou": false,
-"que": "a pé",
-"cena": "Paulista a pé",
-"hz": 20
-}
-]
-},
-{
-"par": "jogador × carro andando",
-"dono": "Física e Sistemas",
-"pior_mm": 1068,
-"atravessou": 1,
-"contatos": 4,
-"segundos": 4.7,
-"por_quadros": {
-"20": {
-"contatos": 2,
-"atravessou": 0,
-"pior_mm": 682
-},
-"60": {
-"contatos": 2,
-"atravessou": 1,
-"pior_mm": 1068
-}
-},
-"casos": [
-{
-"mm": 79,
-"x": -37.1,
-"y": 0,
-"z": -13.2,
-"s": 0.8,
 "cruzou": true,
-"que": "fiasco-um",
+"que": "48x",
 "cena": "Paulista a pé",
 "hz": 60,
-"v": 7
+"v": 1.5
 },
 {
-"mm": 1068,
-"x": -34.5,
+"mm": 1035,
+"x": -40,
 "y": 0,
-"z": 9.9,
-"s": 1.75,
-"cruzou": false,
-"que": "onibus-ecoss",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 7.5
-},
-{
-"mm": 682,
-"x": -27.3,
-"y": 0,
-"z": 12.7,
-"s": 1.4,
-"cruzou": false,
-"que": "bijuteria",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 2.6
-},
-{
-"mm": 649,
-"x": -28,
-"y": 0,
-"z": 12.5,
-"s": 0.7,
-"cruzou": false,
-"que": "tor-terceirao",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 3.1
-}
-]
-},
-{
-"par": "pessoa × carro",
-"dono": "Sistemas",
-"pior_mm": 951,
-"atravessou": 8,
-"contatos": 41,
-"segundos": 286.4,
-"por_quadros": {
-"20": {
-"contatos": 5,
-"atravessou": 1,
-"pior_mm": 759
-},
-"60": {
-"contatos": 11,
-"atravessou": 3,
-"pior_mm": 947
-},
-"165": {
-"contatos": 25,
-"atravessou": 4,
-"pior_mm": 951
-}
-},
-"casos": [
-{
-"mm": 950,
-"x": -68.8,
-"y": 0,
-"z": -18,
-"s": 10.95,
+"z": -12.4,
+"s": 1.14,
 "cruzou": true,
-"que": "tor-terceirao",
-"cena": "dirigindo",
+"que": "48x",
+"cena": "Paulista a pé",
 "hz": 165,
-"v": 0.1
-},
-{
-"mm": 947,
-"x": -71.6,
-"y": 0,
-"z": 15,
-"s": 7.65,
-"cruzou": true,
-"que": "tor-terceirao",
-"cena": "dirigindo",
-"hz": 60,
-"v": 0
-},
-{
-"mm": 945,
-"x": -68.9,
-"y": 0,
-"z": -18,
-"s": 12.51,
-"cruzou": true,
-"que": "tor-terceirao",
-"cena": "batida a 200",
-"hz": 165,
-"v": 0
-},
-{
-"mm": 626,
-"x": -44,
-"y": 0,
-"z": 17.5,
-"s": 29.33,
-"cruzou": true,
-"que": "tor-terceirao",
-"cena": "dirigindo",
-"hz": 60,
 "v": 0.8
-},
-{
-"mm": 350,
-"x": -79.4,
-"y": 0,
-"z": 15.3,
-"s": 3.65,
-"cruzou": true,
-"que": "chaveco",
-"cena": "dirigindo",
-"hz": 165,
-"v": 0
-}
-]
-},
-{
-"par": "jogador × móvel ou parede de dentro",
-"dono": "Física e Interiores",
-"pior_mm": 488,
-"atravessou": 169,
-"contatos": 382,
-"segundos": 254.6,
-"por_quadros": {
-"20": {
-"contatos": 138,
-"atravessou": 77,
-"pior_mm": 218
-},
-"60": {
-"contatos": 196,
-"atravessou": 79,
-"pior_mm": 222
-},
-"165": {
-"contatos": 48,
-"atravessou": 13,
-"pior_mm": 488
-}
-},
-"casos": [
-{
-"mm": 218,
-"x": 659.1,
-"y": -3.1,
-"z": 190.3,
-"s": 0.65,
-"cruzou": true,
-"que": "parede de dentro 0.15x0.15",
-"cena": "casa",
-"hz": 20,
-"v": 2.2
-},
-{
-"mm": 218,
-"x": 659.1,
-"y": -3.1,
-"z": 190.4,
-"s": 0.7,
-"cruzou": true,
-"que": "parede de dentro 0.15x0.15",
-"cena": "casa",
-"hz": 20,
-"v": 2.1
-},
-{
-"mm": 217,
-"x": 659.1,
-"y": -3.1,
-"z": 190.5,
-"s": 0.7,
-"cruzou": true,
-"que": "parede de dentro 0.15x0.15",
-"cena": "casa",
-"hz": 20,
-"v": 2.2
-},
-{
-"mm": 217,
-"x": 659.1,
-"y": -3.1,
-"z": 190.5,
-"s": 1,
-"cruzou": true,
-"que": "parede de dentro 0.15x0.15",
-"cena": "casa",
-"hz": 20,
-"v": 2.1
-},
-{
-"mm": 217,
-"x": 659.1,
-"y": -3.1,
-"z": 190.4,
-"s": 0.87,
-"cruzou": true,
-"que": "parede de dentro 0.15x0.15",
-"cena": "casa",
-"hz": 60,
-"v": 5.3
-}
-]
-},
-{
-"par": "pessoa × pessoa",
-"dono": "Sistemas",
-"pior_mm": 328,
-"atravessou": 33,
-"contatos": 93,
-"segundos": 240.1,
-"por_quadros": {
-"20": {
-"contatos": 32,
-"atravessou": 12,
-"pior_mm": 328
-},
-"60": {
-"contatos": 30,
-"atravessou": 10,
-"pior_mm": 269
-},
-"165": {
-"contatos": 31,
-"atravessou": 11,
-"pior_mm": 229
-}
-},
-"casos": [
-{
-"mm": 328,
-"x": -78.9,
-"y": 0,
-"z": 15.1,
-"s": 1.7,
-"cruzou": true,
-"que": "andando com parada",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 0.5
-},
-{
-"mm": 286,
-"x": 77,
-"y": 0,
-"z": 18.8,
-"s": 1.05,
-"cruzou": true,
-"que": "andando com andando",
-"cena": "dirigindo",
-"hz": 20,
-"v": 0.4
-},
-{
-"mm": 285,
-"x": -54.4,
-"y": 0,
-"z": 17.7,
-"s": 1,
-"cruzou": true,
-"que": "andando com andando",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 0.7
-},
-{
-"mm": 269,
-"x": -61,
-"y": 0,
-"z": -19.4,
-"s": 0.57,
-"cruzou": true,
-"que": "andando com andando",
-"cena": "batida a 200",
-"hz": 60,
-"v": 0.5
-},
-{
-"mm": 249,
-"x": -37.5,
-"y": 0,
-"z": 17.5,
-"s": 1.05,
-"cruzou": true,
-"que": "andando com andando",
-"cena": "atropelo e queda",
-"hz": 20,
-"v": 0.4
-}
-]
-},
-{
-"par": "jogador × coisa desenhada sem forma",
-"dono": "Obra e Interiores (a forma), Física (a colisão)",
-"pior_mm": 199,
-"atravessou": 101,
-"contatos": 190,
-"segundos": 134.5,
-"por_quadros": {
-"20": {
-"contatos": 68,
-"atravessou": 38,
-"pior_mm": 194
-},
-"60": {
-"contatos": 67,
-"atravessou": 40,
-"pior_mm": 199
-},
-"165": {
-"contatos": 55,
-"atravessou": 23,
-"pior_mm": 189
-}
-},
-"casos": [
-{
-"mm": 199,
-"x": 659.2,
-"y": -3.1,
-"z": 190.7,
-"s": 1.13,
-"cruzou": true,
-"que": "interior:fundo",
-"cena": "casa",
-"hz": 60,
-"v": 8
-},
-{
-"mm": 194,
-"x": 576.3,
-"y": -2.6,
-"z": 93.7,
-"s": 5.45,
-"cruzou": true,
-"que": "obra:obra",
-"cena": "padaria",
-"hz": 20,
-"v": 0.4
-},
-{
-"mm": 193,
-"x": 660.1,
-"y": -3.1,
-"z": 195.8,
-"s": 2.75,
-"cruzou": true,
-"que": "interior:fundo",
-"cena": "casa",
-"hz": 20,
-"v": 2.6
-},
-{
-"mm": 192,
-"x": 659.1,
-"y": -3.1,
-"z": 190.6,
-"s": 1.43,
-"cruzou": true,
-"que": "interior:fundo",
-"cena": "casa",
-"hz": 60,
-"v": 1.7
-},
-{
-"mm": 191,
-"x": 659.2,
-"y": -3.1,
-"z": 190.7,
-"s": 0.83,
-"cruzou": true,
-"que": "interior:fundo",
-"cena": "casa",
-"hz": 60,
-"v": 5.6
-}
-]
-},
-{
-"par": "boneco × pessoa em pé",
-"dono": "Física e Sistemas",
-"pior_mm": 183,
-"atravessou": 1,
-"contatos": 2,
-"segundos": 1.2,
-"por_quadros": {
-"20": {
-"contatos": 2,
-"atravessou": 1,
-"pior_mm": 183
-}
-},
-"casos": [
-{
-"mm": 176,
-"x": 119.1,
-"y": 1.3,
-"z": -21.1,
-"s": 0.25,
-"cruzou": true,
-"que": "bracoD",
-"cena": "dirigindo",
-"hz": 20,
-"v": 6.1
-},
-{
-"mm": 183,
-"x": 118.8,
-"y": 1.1,
-"z": -21,
-"s": 0.9,
-"cruzou": false,
-"que": "antebracoD",
-"cena": "dirigindo",
-"hz": 20
 }
 ]
 },
 {
 "par": "pessoa andando × parede, poste e mobília",
 "dono": "Sistemas",
-"pior_mm": 1572,
-"atravessou": 0,
-"contatos": 1007,
-"segundos": 122.5,
+"pior_mm": 1576,
+"atravessou": 207,
+"contatos": 368,
+"segundos": 316.6,
 "por_quadros": {
 "20": {
-"contatos": 454,
-"atravessou": 0,
-"pior_mm": 1572
+"contatos": 121,
+"atravessou": 70,
+"pior_mm": 1576
 },
 "60": {
-"contatos": 268,
-"atravessou": 0,
-"pior_mm": 643
+"contatos": 118,
+"atravessou": 66,
+"pior_mm": 1126
 },
 "165": {
-"contatos": 285,
-"atravessou": 0,
-"pior_mm": 486
+"contatos": 129,
+"atravessou": 71,
+"pior_mm": 592
 }
 },
 "casos": [
 {
-"mm": 1572,
-"x": 602.1,
+"mm": 1576,
+"x": 601.7,
 "y": 0.1,
 "z": 19.4,
-"s": 0.15,
-"cruzou": false,
+"s": 4.9,
+"cruzou": true,
 "que": "mureta, mesa ou banco 8.2x2.8x1.5",
 "cena": "Augusta a pé",
 "hz": 20,
-"v": 0.6
+"v": 1.1
 },
 {
-"mm": 1542,
-"x": 602.2,
+"mm": 763,
+"x": -79.3,
 "y": 0.1,
-"z": 19.4,
-"s": 0.15,
-"cruzou": false,
-"que": "mureta, mesa ou banco 8.2x2.8x1.5",
-"cena": "Augusta a pé",
-"hz": 20,
-"v": 0.4
+"z": 16,
+"s": 4.48,
+"cruzou": true,
+"que": "banca, ponto ou bloco 3.8x2.5x3.2",
+"cena": "Paulista a pé",
+"hz": 60,
+"v": 1.2
 },
 {
-"mm": 1528,
-"x": 602,
+"mm": 740,
+"x": -79.3,
 "y": 0.1,
-"z": 19.5,
-"s": 0.15,
-"cruzou": false,
-"que": "mureta, mesa ou banco 8.2x2.8x1.5",
-"cena": "Augusta a pé",
+"z": 16,
+"s": 4.6,
+"cruzou": true,
+"que": "banca, ponto ou bloco 3.8x2.5x3.2",
+"cena": "Paulista a pé",
 "hz": 20,
-"v": 0.6
+"v": 1.2
 },
 {
-"mm": 1482,
-"x": 602.3,
+"mm": 685,
+"x": -79.4,
 "y": 0.1,
-"z": 19.3,
-"s": 0.15,
-"cruzou": false,
-"que": "mureta, mesa ou banco 8.2x2.8x1.5",
-"cena": "Augusta a pé",
-"hz": 20,
-"v": 0.4
+"z": 16,
+"s": 3.83,
+"cruzou": true,
+"que": "banca, ponto ou bloco 3.8x2.5x3.2",
+"cena": "Paulista a pé",
+"hz": 60,
+"v": 1.2
 },
 {
-"mm": 1468,
-"x": 601.9,
+"mm": 661,
+"x": -79.4,
 "y": 0.1,
-"z": 19.5,
-"s": 0.15,
-"cruzou": false,
-"que": "mureta, mesa ou banco 8.2x2.8x1.5",
-"cena": "Augusta a pé",
+"z": 15.9,
+"s": 3.9,
+"cruzou": true,
+"que": "banca, ponto ou bloco 3.8x2.5x3.2",
+"cena": "Paulista a pé",
 "hz": 20,
-"v": 0.6
+"v": 1.3
 }
 ]
 },
 {
-"par": "carro do jogador × carro",
-"dono": "Física",
-"pior_mm": 1349,
-"atravessou": 0,
-"contatos": 41,
-"segundos": 124,
+"par": "peça de carro solta × carro",
+"dono": "Dano e Física",
+"pior_mm": 1416,
+"atravessou": 14,
+"contatos": 180,
+"segundos": 65,
 "por_quadros": {
 "20": {
-"contatos": 14,
-"atravessou": 0,
-"pior_mm": 1349
+"contatos": 110,
+"atravessou": 3,
+"pior_mm": 1416
 },
 "60": {
-"contatos": 20,
-"atravessou": 0,
-"pior_mm": 129
+"contatos": 62,
+"atravessou": 10,
+"pior_mm": 789
 },
 "165": {
-"contatos": 7,
-"atravessou": 0,
-"pior_mm": 132
+"contatos": 8,
+"atravessou": 1,
+"pior_mm": 788
 }
 },
 "casos": [
 {
-"mm": 1349,
-"x": -20.3,
-"y": 0,
-"z": 4.3,
-"s": 3.85,
-"cruzou": false,
-"que": "renegociado com onibus-ecoss",
-"cena": "atropelo e queda",
-"hz": 20,
-"v": 11.3
+"mm": 789,
+"x": -49.6,
+"y": 0.6,
+"z": 12.3,
+"s": 0.9,
+"cruzou": true,
+"que": "chT",
+"cena": "Paulista a pé",
+"hz": 60,
+"v": 7.6
 },
 {
-"mm": 142,
-"x": 29.6,
-"y": 0,
-"z": 14.8,
-"s": 7.35,
-"cruzou": false,
-"que": "tor-terceirao com tor-terceirao",
+"mm": 788,
+"x": -58.9,
+"y": 0.6,
+"z": -37.3,
+"s": 1.79,
+"cruzou": true,
+"que": "paralama-1",
 "cena": "dirigindo",
-"hz": 20,
-"v": 4
-},
-{
-"mm": 132,
-"x": -22.1,
-"y": 0,
-"z": 7.9,
-"s": 5.73,
-"cruzou": false,
-"que": "renegociado com onibus-ecoss",
-"cena": "atropelo e queda",
 "hz": 165,
-"v": 8.3
+"v": 0.4
 },
 {
-"mm": 129,
-"x": -35.6,
-"y": 0,
-"z": 2,
-"s": 6.53,
-"cruzou": false,
-"que": "tor-terceirao com onibus-ecoss",
+"mm": 785,
+"x": 9.7,
+"y": 0.4,
+"z": 7.2,
+"s": 0.15,
+"cruzou": true,
+"que": "paralama-1",
+"cena": "batida a 200",
+"hz": 20,
+"v": 0
+},
+{
+"mm": 780,
+"x": 10.3,
+"y": 0.5,
+"z": -14.6,
+"s": 0.32,
+"cruzou": true,
+"que": "paralama-1",
 "cena": "dirigindo",
 "hz": 60,
-"v": 6.5
+"v": 5.9
 },
 {
-"mm": 125,
-"x": -29.7,
-"y": 0,
-"z": 11.6,
-"s": 1.1,
-"cruzou": false,
-"que": "tor-terceirao com fiasco-um",
+"mm": 770,
+"x": -22.8,
+"y": 0.8,
+"z": -12.4,
+"s": 0.7,
+"cruzou": true,
+"que": "chF",
 "cena": "Paulista a pé",
 "hz": 20,
-"v": 11
+"v": 7.7
+}
+]
+},
+{
+"par": "câmera × carro",
+"dono": "Dev",
+"pior_mm": 1384,
+"atravessou": 4,
+"contatos": 10,
+"segundos": 9.4,
+"por_quadros": {
+"20": {
+"contatos": 5,
+"atravessou": 1,
+"pior_mm": 956
+},
+"60": {
+"contatos": 2,
+"atravessou": 2,
+"pior_mm": 859
+},
+"165": {
+"contatos": 3,
+"atravessou": 1,
+"pior_mm": 1384
+}
+},
+"casos": [
+{
+"mm": 1340,
+"x": -23.4,
+"y": 1.6,
+"z": 8.5,
+"s": 0.38,
+"cruzou": true,
+"que": "a pé",
+"cena": "Paulista a pé",
+"hz": 165
+},
+{
+"mm": 859,
+"x": 31,
+"y": 1.6,
+"z": 12.4,
+"s": 0.83,
+"cruzou": true,
+"que": "a pé",
+"cena": "Paulista a pé",
+"hz": 60
+},
+{
+"mm": 829,
+"x": 48.6,
+"y": 1.6,
+"z": 12.7,
+"s": 0.18,
+"cruzou": true,
+"que": "a pé",
+"cena": "Paulista a pé",
+"hz": 60
+},
+{
+"mm": 712,
+"x": -15,
+"y": 1.6,
+"z": -12.5,
+"s": 0.2,
+"cruzou": true,
+"que": "a pé",
+"cena": "Paulista a pé",
+"hz": 20
+},
+{
+"mm": 1384,
+"x": -20.2,
+"y": 1.6,
+"z": 6.5,
+"s": 1.94,
+"cruzou": false,
+"que": "a pé",
+"cena": "Paulista a pé",
+"hz": 165
+}
+]
+},
+{
+"par": "jogador × carro andando",
+"dono": "Física e Sistemas",
+"pior_mm": 1156,
+"atravessou": 3,
+"contatos": 7,
+"segundos": 1.7,
+"por_quadros": {
+"20": {
+"contatos": 6,
+"atravessou": 2,
+"pior_mm": 1156
+},
+"60": {
+"contatos": 1,
+"atravessou": 1,
+"pior_mm": 476
+}
+},
+"casos": [
+{
+"mm": 761,
+"x": -8.1,
+"y": 0,
+"z": -9.3,
+"s": 0.2,
+"cruzou": true,
+"que": "fiasco-um",
+"cena": "Paulista a pé",
+"hz": 20,
+"v": 10.6
+},
+{
+"mm": 517,
+"x": -64.6,
+"y": 0,
+"z": 4.9,
+"s": 0.25,
+"cruzou": true,
+"que": "moto-bros",
+"cena": "Paulista a pé",
+"hz": 20,
+"v": 7.5
+},
+{
+"mm": 476,
+"x": -30.4,
+"y": 0,
+"z": 5,
+"s": 0.1,
+"cruzou": true,
+"que": "moto-bros",
+"cena": "Paulista a pé",
+"hz": 60,
+"v": 7.5
+},
+{
+"mm": 1156,
+"x": 13.5,
+"y": 0,
+"z": 9.9,
+"s": 0.5,
+"cruzou": false,
+"que": "onibus-ecoss",
+"cena": "Paulista a pé",
+"hz": 20,
+"v": 3.2
+},
+{
+"mm": 743,
+"x": -66.8,
+"y": 0,
+"z": 6.4,
+"s": 0.3,
+"cruzou": false,
+"que": "fiasco-um",
+"cena": "Paulista a pé",
+"hz": 20,
+"v": 7.5
+}
+]
+},
+{
+"par": "pessoa × carro",
+"dono": "Sistemas",
+"pior_mm": 1053,
+"atravessou": 226,
+"contatos": 337,
+"segundos": 566.2,
+"por_quadros": {
+"20": {
+"contatos": 81,
+"atravessou": 60,
+"pior_mm": 1028
+},
+"60": {
+"contatos": 88,
+"atravessou": 52,
+"pior_mm": 1053
+},
+"165": {
+"contatos": 168,
+"atravessou": 114,
+"pior_mm": 1035
+}
+},
+"casos": [
+{
+"mm": 1053,
+"x": 1.3,
+"y": 0,
+"z": 3.9,
+"s": 2.65,
+"cruzou": true,
+"que": "renegociado",
+"cena": "atropelo e queda",
+"hz": 60,
+"v": 0
+},
+{
+"mm": 1035,
+"x": -7,
+"y": 0,
+"z": -17.6,
+"s": 2.3,
+"cruzou": true,
+"que": "48x",
+"cena": "dirigindo",
+"hz": 165,
+"v": 0
+},
+{
+"mm": 1035,
+"x": -6.8,
+"y": 0,
+"z": -17.9,
+"s": 2.02,
+"cruzou": true,
+"que": "48x",
+"cena": "atropelo e queda",
+"hz": 60,
+"v": 0
+},
+{
+"mm": 1035,
+"x": -7,
+"y": 0,
+"z": -17.6,
+"s": 2.16,
+"cruzou": true,
+"que": "48x",
+"cena": "atropelo e queda",
+"hz": 165,
+"v": 0
+},
+{
+"mm": 1035,
+"x": -6.7,
+"y": 0,
+"z": -18,
+"s": 1.83,
+"cruzou": true,
+"que": "48x",
+"cena": "atropelo e queda",
+"hz": 165,
+"v": 0
 }
 ]
 },
 {
 "par": "pessoa em pé × carro do jogador",
 "dono": "Física",
-"pior_mm": 953,
-"atravessou": 0,
-"contatos": 3,
-"segundos": 7.5,
+"pior_mm": 905,
+"atravessou": 2,
+"contatos": 12,
+"segundos": 5,
 "por_quadros": {
-"60": {
-"contatos": 2,
-"atravessou": 0,
-"pior_mm": 953
+"20": {
+"contatos": 9,
+"atravessou": 2,
+"pior_mm": 905
 },
-"165": {
-"contatos": 1,
+"60": {
+"contatos": 3,
 "atravessou": 0,
-"pior_mm": 122
+"pior_mm": 258
 }
 },
 "casos": [
 {
-"mm": 953,
-"x": -44,
+"mm": 905,
+"x": -64.2,
 "y": 0,
-"z": 17.4,
-"s": 3.75,
-"cruzou": false,
-"que": "tor-terceirao",
+"z": -19.1,
+"s": 0.9,
+"cruzou": true,
+"que": "renegociado",
 "cena": "dirigindo",
-"hz": 60,
-"v": 3.3
+"hz": 20,
+"v": 5.1
 },
 {
-"mm": 320,
-"x": -79.4,
+"mm": 257,
+"x": 57,
 "y": 0,
-"z": 15.3,
-"s": 2.72,
+"z": 21.3,
+"s": 0.75,
+"cruzou": true,
+"que": "fiasco-um",
+"cena": "dirigindo",
+"hz": 20,
+"v": 0
+},
+{
+"mm": 833,
+"x": -82.3,
+"y": 0,
+"z": -21.1,
+"s": 0.8,
 "cruzou": false,
-"que": "chaveco",
+"que": "renegociado",
+"cena": "dirigindo",
+"hz": 20,
+"v": 1.4
+},
+{
+"mm": 258,
+"x": -37,
+"y": 0,
+"z": -20.4,
+"s": 0.63,
+"cruzou": false,
+"que": "bijuteria",
+"cena": "dirigindo",
+"hz": 60,
+"v": 1.4
+},
+{
+"mm": 230,
+"x": -37.3,
+"y": 0,
+"z": -19.6,
+"s": 0.37,
+"cruzou": false,
+"que": "bijuteria",
+"cena": "dirigindo",
+"hz": 60,
+"v": 1.9
+}
+]
+},
+{
+"par": "pessoa × pessoa",
+"dono": "Sistemas",
+"pior_mm": 372,
+"atravessou": 122,
+"contatos": 334,
+"segundos": 586.1,
+"por_quadros": {
+"20": {
+"contatos": 92,
+"atravessou": 35,
+"pior_mm": 349
+},
+"60": {
+"contatos": 137,
+"atravessou": 36,
+"pior_mm": 320
+},
+"165": {
+"contatos": 105,
+"atravessou": 51,
+"pior_mm": 372
+}
+},
+"casos": [
+{
+"mm": 372,
+"x": 577.9,
+"y": 0,
+"z": -18.2,
+"s": 0.23,
+"cruzou": true,
+"que": "andando com andando",
+"cena": "Augusta a pé",
+"hz": 165,
+"v": 1.3
+},
+{
+"mm": 349,
+"x": 580.4,
+"y": 0,
+"z": 17.5,
+"s": 0.3,
+"cruzou": true,
+"que": "andando com andando",
+"cena": "Augusta a pé",
+"hz": 20,
+"v": 1.6
+},
+{
+"mm": 341,
+"x": 578.2,
+"y": 0,
+"z": -18.2,
+"s": 0.28,
+"cruzou": true,
+"que": "andando com andando",
+"cena": "Augusta a pé",
+"hz": 165,
+"v": 1.4
+},
+{
+"mm": 318,
+"x": -0.8,
+"y": 0,
+"z": -20.9,
+"s": 0.05,
+"cruzou": true,
+"que": "parada com andando",
 "cena": "dirigindo",
 "hz": 60,
 "v": 0
 },
 {
-"mm": 122,
-"x": -66.8,
+"mm": 318,
+"x": -29.9,
 "y": 0,
-"z": -20.6,
-"s": 1.08,
+"z": 18.7,
+"s": 0.2,
+"cruzou": true,
+"que": "andando com andando",
+"cena": "atropelo e queda",
+"hz": 60,
+"v": 1.9
+}
+]
+},
+{
+"par": "jogador × móvel ou parede de dentro",
+"dono": "Física e Interiores",
+"pior_mm": 272,
+"atravessou": 129,
+"contatos": 208,
+"segundos": 74.3,
+"por_quadros": {
+"20": {
+"contatos": 179,
+"atravessou": 113,
+"pior_mm": 271
+},
+"60": {
+"contatos": 28,
+"atravessou": 16,
+"pior_mm": 272
+},
+"165": {
+"contatos": 1,
+"atravessou": 0,
+"pior_mm": 32
+}
+},
+"casos": [
+{
+"mm": 272,
+"x": 654.5,
+"y": -3.1,
+"z": 192.9,
+"s": 0.9,
+"cruzou": true,
+"que": "parede de dentro 0.15x0.15",
+"cena": "casa",
+"hz": 60,
+"v": 0.8
+},
+{
+"mm": 271,
+"x": 654.4,
+"y": -3.1,
+"z": 192.5,
+"s": 0.25,
+"cruzou": true,
+"que": "parede de dentro 0.15x0.15",
+"cena": "casa",
+"hz": 20,
+"v": 1.9
+},
+{
+"mm": 271,
+"x": 654.4,
+"y": -3.1,
+"z": 192.6,
+"s": 0.33,
+"cruzou": true,
+"que": "parede de dentro 0.15x0.15",
+"cena": "casa",
+"hz": 60,
+"v": 1.6
+},
+{
+"mm": 270,
+"x": 654.4,
+"y": -3.1,
+"z": 192.5,
+"s": 0.37,
+"cruzou": true,
+"que": "parede de dentro 0.15x0.15",
+"cena": "casa",
+"hz": 60,
+"v": 1.5
+},
+{
+"mm": 269,
+"x": 654.4,
+"y": -3.1,
+"z": 192.8,
+"s": 0.6,
+"cruzou": true,
+"que": "parede de dentro 0.15x0.15",
+"cena": "casa",
+"hz": 60,
+"v": 1
+}
+]
+},
+{
+"par": "jogador × peça de carro solta",
+"dono": "Física",
+"pior_mm": 255,
+"atravessou": 10,
+"contatos": 13,
+"segundos": 1.3,
+"por_quadros": {
+"20": {
+"contatos": 1,
+"atravessou": 0,
+"pior_mm": 38
+},
+"60": {
+"contatos": 5,
+"atravessou": 3,
+"pior_mm": 255
+},
+"165": {
+"contatos": 7,
+"atravessou": 7,
+"pior_mm": 212
+}
+},
+"casos": [
+{
+"mm": 255,
+"x": -25.1,
+"y": 0.1,
+"z": -14.3,
+"s": 0.2,
+"cruzou": true,
+"que": "capo",
+"cena": "Paulista a pé",
+"hz": 60,
+"v": 3.1
+},
+{
+"mm": 242,
+"x": -25.1,
+"y": 0.1,
+"z": -14.3,
+"s": 0.08,
+"cruzou": true,
+"que": "capo",
+"cena": "Paulista a pé",
+"hz": 60,
+"v": 7.3
+},
+{
+"mm": 212,
+"x": -39.8,
+"y": 0,
+"z": -13.2,
+"s": 0.07,
+"cruzou": true,
+"que": "chF",
+"cena": "Paulista a pé",
+"hz": 165,
+"v": 7.8
+},
+{
+"mm": 191,
+"x": -10.8,
+"y": 0,
+"z": -12.4,
+"s": 0.18,
+"cruzou": true,
+"que": "chF",
+"cena": "Paulista a pé",
+"hz": 165,
+"v": 3.2
+},
+{
+"mm": 180,
+"x": -46.7,
+"y": 0,
+"z": 14.4,
+"s": 0.12,
+"cruzou": true,
+"que": "chT",
+"cena": "Paulista a pé",
+"hz": 165,
+"v": 4.5
+}
+]
+},
+{
+"par": "boneco × pessoa em pé",
+"dono": "Física e Sistemas",
+"pior_mm": 233,
+"atravessou": 8,
+"contatos": 17,
+"segundos": 56.5,
+"por_quadros": {
+"20": {
+"contatos": 5,
+"atravessou": 3,
+"pior_mm": 204
+},
+"60": {
+"contatos": 8,
+"atravessou": 3,
+"pior_mm": 222
+},
+"165": {
+"contatos": 4,
+"atravessou": 2,
+"pior_mm": 233
+}
+},
+"casos": [
+{
+"mm": 222,
+"x": 29.3,
+"y": 0.2,
+"z": -21.2,
+"s": 3.95,
+"cruzou": true,
+"que": "bracoE",
+"cena": "dirigindo",
+"hz": 60,
+"v": 15
+},
+{
+"mm": 220,
+"x": 10.9,
+"y": 0.1,
+"z": 5.3,
+"s": 19.34,
+"cruzou": true,
+"que": "pernaD",
+"cena": "atropelo e queda",
+"hz": 165,
+"v": 0
+},
+{
+"mm": 204,
+"x": 54.1,
+"y": 0.2,
+"z": 21.6,
+"s": 1.4,
+"cruzou": true,
+"que": "maoD",
+"cena": "dirigindo",
+"hz": 20,
+"v": 0.3
+},
+{
+"mm": 202,
+"x": 54.2,
+"y": 0.5,
+"z": 20.7,
+"s": 4.8,
+"cruzou": true,
+"que": "bracoD",
+"cena": "dirigindo",
+"hz": 20,
+"v": 4.3
+},
+{
+"mm": 201,
+"x": 20.8,
+"y": 0.2,
+"z": -21,
+"s": 0.53,
+"cruzou": true,
+"que": "antebracoE",
+"cena": "dirigindo",
+"hz": 60,
+"v": 17.9
+}
+]
+},
+{
+"par": "jogador × coisa desenhada sem forma",
+"dono": "Obra e Interiores (a forma), Física (a colisão)",
+"pior_mm": 200,
+"atravessou": 123,
+"contatos": 370,
+"segundos": 147.8,
+"por_quadros": {
+"20": {
+"contatos": 115,
+"atravessou": 50,
+"pior_mm": 198
+},
+"60": {
+"contatos": 148,
+"atravessou": 41,
+"pior_mm": 200
+},
+"165": {
+"contatos": 107,
+"atravessou": 32,
+"pior_mm": 199
+}
+},
+"casos": [
+{
+"mm": 199,
+"x": -78,
+"y": 0.1,
+"z": -14.7,
+"s": 1.67,
+"cruzou": true,
+"que": "obra:obra",
+"cena": "Paulista a pé",
+"hz": 60,
+"v": 2.5
+},
+{
+"mm": 198,
+"x": 659.2,
+"y": -3.1,
+"z": 190.7,
+"s": 0.6,
+"cruzou": true,
+"que": "interior:fundo",
+"cena": "casa",
+"hz": 20,
+"v": 1.8
+},
+{
+"mm": 197,
+"x": 653.3,
+"y": -3.3,
+"z": 191.5,
+"s": 0.35,
+"cruzou": true,
+"que": "obra:obra",
+"cena": "casa",
+"hz": 20,
+"v": 5.5
+},
+{
+"mm": 197,
+"x": 654.5,
+"y": -3.4,
+"z": 189,
+"s": 0.1,
+"cruzou": true,
+"que": "interior:sala",
+"cena": "casa",
+"hz": 60,
+"v": 6
+},
+{
+"mm": 197,
+"x": 653.3,
+"y": -3.3,
+"z": 192.1,
+"s": 2.67,
+"cruzou": true,
+"que": "obra:obra",
+"cena": "casa",
+"hz": 60,
+"v": 0.5
+}
+]
+},
+{
+"par": "carro do jogador × carro",
+"dono": "Física",
+"pior_mm": 1365,
+"atravessou": 0,
+"contatos": 61,
+"segundos": 71.2,
+"por_quadros": {
+"20": {
+"contatos": 32,
+"atravessou": 0,
+"pior_mm": 1365
+},
+"60": {
+"contatos": 24,
+"atravessou": 0,
+"pior_mm": 162
+},
+"165": {
+"contatos": 5,
+"atravessou": 0,
+"pior_mm": 104
+}
+},
+"casos": [
+{
+"mm": 1365,
+"x": 25.7,
+"y": 0,
+"z": -13.9,
+"s": 4.65,
 "cruzou": false,
-"que": "renegociado",
+"que": "chaveco com tor-terceirao",
+"cena": "dirigindo",
+"hz": 20,
+"v": 11.5
+},
+{
+"mm": 325,
+"x": 32.6,
+"y": 0,
+"z": 12.2,
+"s": 0.25,
+"cruzou": false,
+"que": "renegociado com renegociado",
+"cena": "batida a 200",
+"hz": 20,
+"v": 25.4
+},
+{
+"mm": 172,
+"x": -19,
+"y": 0,
+"z": 3.4,
+"s": 0.3,
+"cruzou": false,
+"que": "chaveco com renegociado",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 7
+},
+{
+"mm": 162,
+"x": -23.7,
+"y": 0,
+"z": -12.7,
+"s": 0.53,
+"cruzou": false,
+"que": "bijuteria com 48x",
+"cena": "dirigindo",
+"hz": 60,
+"v": 10.8
+},
+{
+"mm": 143,
+"x": 18.6,
+"y": 0,
+"z": 3.2,
+"s": 0.3,
+"cruzou": false,
+"que": "chaveco com renegociado",
+"cena": "atropelo e queda",
+"hz": 60,
+"v": 12
+}
+]
+},
+{
+"par": "boneco × carro",
+"dono": "Física",
+"pior_mm": 1075,
+"atravessou": 0,
+"contatos": 49,
+"segundos": 13.4,
+"por_quadros": {
+"20": {
+"contatos": 22,
+"atravessou": 0,
+"pior_mm": 1075
+},
+"60": {
+"contatos": 22,
+"atravessou": 0,
+"pior_mm": 828
+},
+"165": {
+"contatos": 5,
+"atravessou": 0,
+"pior_mm": 674
+}
+},
+"casos": [
+{
+"mm": 1075,
+"x": 37.6,
+"y": 0.4,
+"z": 3.7,
+"s": 0.6,
+"cruzou": false,
+"que": "peE em onibus-ecoss",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 4.9
+},
+{
+"mm": 828,
+"x": 21.7,
+"y": 1.3,
+"z": 3.5,
+"s": 1.18,
+"cruzou": false,
+"que": "maoD em renegociado",
+"cena": "atropelo e queda",
+"hz": 60,
+"v": 6
+},
+{
+"mm": 727,
+"x": -9.8,
+"y": 1.2,
+"z": 3.2,
+"s": 1,
+"cruzou": false,
+"que": "maoD em 421",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 11.3
+},
+{
+"mm": 726,
+"x": -10.2,
+"y": 1.2,
+"z": 3.2,
+"s": 0.65,
+"cruzou": false,
+"que": "antebracoD em 421",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 11.2
+},
+{
+"mm": 674,
+"x": -60.8,
+"y": 1.3,
+"z": -20.2,
+"s": 0.87,
+"cruzou": false,
+"que": "maoD em bijuteria",
 "cena": "dirigindo",
 "hz": 165,
+"v": 5.3
+}
+]
+},
+{
+"par": "pessoa parada × parede, poste e mobília",
+"dono": "Sistemas",
+"pior_mm": 1059,
+"atravessou": 0,
+"contatos": 17,
+"segundos": 27.1,
+"por_quadros": {
+"20": {
+"contatos": 7,
+"atravessou": 0,
+"pior_mm": 1059
+},
+"60": {
+"contatos": 7,
+"atravessou": 0,
+"pior_mm": 676
+},
+"165": {
+"contatos": 3,
+"atravessou": 0,
+"pior_mm": 167
+}
+},
+"casos": [
+{
+"mm": 1059,
+"x": -179.5,
+"y": 0.1,
+"z": -16.4,
+"s": 0.05,
+"cruzou": false,
+"que": "banca, ponto ou bloco 4.6x2.4x2.8",
+"cena": "dirigindo",
+"hz": 20,
+"v": 0
+},
+{
+"mm": 676,
+"x": -79.2,
+"y": 0.1,
+"z": 15.9,
+"s": 0.05,
+"cruzou": false,
+"que": "banca, ponto ou bloco 3.8x2.5x3.2",
+"cena": "dirigindo",
+"hz": 60,
+"v": 0.2
+},
+{
+"mm": 399,
+"x": -79.7,
+"y": 0.1,
+"z": 15.7,
+"s": 0.4,
+"cruzou": false,
+"que": "banca, ponto ou bloco 3.8x2.5x3.2",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 0.2
+},
+{
+"mm": 319,
+"x": -63.9,
+"y": 0.1,
+"z": 15.3,
+"s": 0.05,
+"cruzou": false,
+"que": "poste, coluna ou totem 0.5x0.5x3.2",
+"cena": "dirigindo",
+"hz": 60,
+"v": 0
+},
+{
+"mm": 280,
+"x": -205,
+"y": 0.1,
+"z": 22.9,
+"s": 2.2,
+"cruzou": false,
+"que": "ambulante em prédio 71.5x40.5x48.0",
+"cena": "dirigindo",
+"hz": 60,
 "v": 0
 }
 ]
@@ -1518,70 +1797,46 @@
 {
 "par": "carro × carro (trânsito)",
 "dono": "Sistemas",
-"pior_mm": 796,
+"pior_mm": 861,
 "atravessou": 0,
-"contatos": 109,
-"segundos": 2548.4,
+"contatos": 282,
+"segundos": 1351.6,
 "por_quadros": {
 "20": {
-"contatos": 39,
+"contatos": 87,
 "atravessou": 0,
 "pior_mm": 720
 },
 "60": {
-"contatos": 29,
+"contatos": 76,
 "atravessou": 0,
-"pior_mm": 720
+"pior_mm": 861
 },
 "165": {
-"contatos": 41,
+"contatos": 119,
 "atravessou": 0,
-"pior_mm": 796
+"pior_mm": 720
 }
 },
 "casos": [
 {
-"mm": 796,
-"x": -27.6,
+"mm": 861,
+"x": 18.8,
 "y": 0,
-"z": 5,
-"s": 5.47,
+"z": -6.6,
+"s": 2.2,
 "cruzou": false,
-"que": "onibus-ecoss com onibus-ecoss",
+"que": "chaveco com micro-micruss",
 "cena": "dirigindo",
-"hz": 165,
-"v": 3.4
-},
-{
-"mm": 777,
-"x": -27.6,
-"y": 0,
-"z": 5,
-"s": 4.69,
-"cruzou": false,
-"que": "onibus-ecoss com onibus-ecoss",
-"cena": "Paulista a pé",
-"hz": 165,
-"v": 5
-},
-{
-"mm": 753,
-"x": -17.4,
-"y": 0,
-"z": 7.1,
-"s": 5.73,
-"cruzou": false,
-"que": "onibus-ecoss com onibus-ecoss",
-"cena": "Paulista a pé",
-"hz": 165,
-"v": 6.6
+"hz": 60,
+"v": 2.7
 },
 {
 "mm": 720,
-"x": -20.1,
+"x": -16.8,
 "y": 0,
-"z": 5.7,
-"s": 29.97,
+"z": 8.6,
+"s": 8.7,
 "cruzou": false,
 "que": "onibus-ecoss com moto-bros",
 "cena": "Paulista a pé",
@@ -1590,949 +1845,858 @@
 },
 {
 "mm": 720,
-"x": -20.1,
+"x": -16.8,
 "y": 0,
 "z": 7.2,
-"s": 29.45,
+"s": 7.25,
 "cruzou": false,
 "que": "onibus-ecoss com moto-bros",
 "cena": "Paulista a pé",
 "hz": 165,
-"v": 0.1
-}
-]
+"v": 0
 },
 {
-"par": "boneco × carro",
-"dono": "Física",
-"pior_mm": 782,
-"atravessou": 0,
-"contatos": 66,
-"segundos": 50.3,
-"por_quadros": {
-"20": {
-"contatos": 18,
-"atravessou": 0,
-"pior_mm": 676
-},
-"60": {
-"contatos": 40,
-"atravessou": 0,
-"pior_mm": 782
-},
-"165": {
-"contatos": 8,
-"atravessou": 0,
-"pior_mm": 712
-}
-},
-"casos": [
-{
-"mm": 782,
-"x": 21.1,
-"y": 0.4,
-"z": 3.3,
-"s": 0.85,
+"mm": 720,
+"x": -16.8,
+"y": 0,
+"z": 8.2,
+"s": 2.27,
 "cruzou": false,
-"que": "coxaD em onibus-ecoss",
-"cena": "atropelo e queda",
-"hz": 60,
-"v": 9.1
-},
-{
-"mm": 780,
-"x": 21.1,
-"y": 0.4,
-"z": 3.1,
-"s": 0.85,
-"cruzou": false,
-"que": "coxaE em onibus-ecoss",
-"cena": "atropelo e queda",
-"hz": 60,
-"v": 9.1
-},
-{
-"mm": 712,
-"x": 4.8,
-"y": 1.3,
-"z": 18,
-"s": 4.68,
-"cruzou": false,
-"que": "maoE em tor-terceirao",
-"cena": "dirigindo",
+"que": "onibus-ecoss com moto-bros",
+"cena": "Paulista a pé",
 "hz": 165,
-"v": 6.6
+"v": 0
 },
 {
-"mm": 708,
-"x": 21.1,
-"y": 1.6,
-"z": 3.2,
-"s": 0.57,
+"mm": 720,
+"x": -16.8,
+"y": 0,
+"z": 7.2,
+"s": 7.25,
 "cruzou": false,
-"que": "cabeca em onibus-ecoss",
-"cena": "atropelo e queda",
-"hz": 60
-},
-{
-"mm": 678,
-"x": 21,
-"y": 1.3,
-"z": 3.5,
-"s": 0.57,
-"cruzou": false,
-"que": "bracoD em onibus-ecoss",
-"cena": "atropelo e queda",
-"hz": 60
+"que": "onibus-ecoss com moto-bros",
+"cena": "Paulista a pé",
+"hz": 165,
+"v": 0
 }
 ]
 },
 {
 "par": "carro batido × carro",
 "dono": "Física",
-"pior_mm": 720,
+"pior_mm": 582,
 "atravessou": 0,
-"contatos": 51,
-"segundos": 175.2,
-"por_quadros": {
-"20": {
-"contatos": 21,
-"atravessou": 0,
-"pior_mm": 720
-},
-"60": {
-"contatos": 22,
-"atravessou": 0,
-"pior_mm": 659
-},
-"165": {
-"contatos": 8,
-"atravessou": 0,
-"pior_mm": 720
-}
-},
-"casos": [
-{
-"mm": 720,
-"x": -20.1,
-"y": 0,
-"z": 5.1,
-"s": 13.6,
-"cruzou": false,
-"que": "onibus-ecoss com moto-bros",
-"cena": "atropelo e queda",
-"hz": 20,
-"v": 0
-},
-{
-"mm": 720,
-"x": -21.9,
-"y": 0,
-"z": 5.1,
-"s": 13.6,
-"cruzou": false,
-"que": "onibus-ecoss com moto-bros",
-"cena": "atropelo e queda",
-"hz": 20,
-"v": 0
-},
-{
-"mm": 720,
-"x": -17.2,
-"y": 0,
-"z": 7.6,
-"s": 25.46,
-"cruzou": false,
-"que": "onibus-ecoss com moto-bros",
-"cena": "batida a 200",
-"hz": 165,
-"v": 0
-},
-{
-"mm": 659,
-"x": -76.9,
-"y": 0,
-"z": -12.6,
-"s": 0.87,
-"cruzou": false,
-"que": "travessa com chaveco",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 4.7
-},
-{
-"mm": 553,
-"x": -17.1,
-"y": 0,
-"z": 7.4,
-"s": 5.95,
-"cruzou": false,
-"que": "onibus-ecoss com moto-bros",
-"cena": "batida a 200",
-"hz": 60,
-"v": 0
-}
-]
-},
-{
-"par": "boneco × peça de carro solta",
-"dono": "Física",
-"pior_mm": 288,
-"atravessou": 0,
-"contatos": 88,
-"segundos": 3717.8,
-"por_quadros": {
-"20": {
-"contatos": 25,
-"atravessou": 0,
-"pior_mm": 240
-},
-"60": {
-"contatos": 35,
-"atravessou": 0,
-"pior_mm": 288
-},
-"165": {
-"contatos": 28,
-"atravessou": 0,
-"pior_mm": 284
-}
-},
-"casos": [
-{
-"mm": 288,
-"x": 35.1,
-"y": 0.2,
-"z": 2.3,
-"s": 115.88,
-"cruzou": false,
-"que": "bacia com tampa",
-"cena": "atropelo e queda",
-"hz": 60,
-"v": 4.3
-},
-{
-"mm": 284,
-"x": 14.1,
-"y": 0.2,
-"z": 2.5,
-"s": 1.82,
-"cruzou": false,
-"que": "torax com chT",
-"cena": "atropelo e queda",
-"hz": 165,
-"v": 4.5
-},
-{
-"mm": 262,
-"x": 32.3,
-"y": 0.3,
-"z": 2.6,
-"s": 116.73,
-"cruzou": false,
-"que": "coxaE com tampa",
-"cena": "atropelo e queda",
-"hz": 60,
-"v": 10.4
-},
-{
-"mm": 261,
-"x": 34.8,
-"y": 0.2,
-"z": 2.3,
-"s": 116.18,
-"cruzou": false,
-"que": "coxaD com tampa",
-"cena": "atropelo e queda",
-"hz": 60,
-"v": 5
-},
-{
-"mm": 252,
-"x": 14.3,
-"y": 0.2,
-"z": 2.5,
-"s": 1.3,
-"cruzou": false,
-"que": "cabeca com chT",
-"cena": "atropelo e queda",
-"hz": 165,
-"v": 4.5
-}
-]
-},
-{
-"par": "carro do jogador × chão",
-"dono": "Física",
-"pior_mm": 217,
-"atravessou": 0,
-"contatos": 60,
-"segundos": 88.9,
-"por_quadros": {
-"20": {
-"contatos": 16,
-"atravessou": 0,
-"pior_mm": 195
-},
-"60": {
-"contatos": 23,
-"atravessou": 0,
-"pior_mm": 171
-},
-"165": {
-"contatos": 21,
-"atravessou": 0,
-"pior_mm": 217
-}
-},
-"casos": [
-{
-"mm": 217,
-"x": -25.3,
-"y": -0.2,
-"z": 6,
-"s": 3.56,
-"cruzou": false,
-"que": "quina de baixo da lataria",
-"cena": "batida a 200",
-"hz": 165,
-"v": 0
-},
-{
-"mm": 217,
-"x": -25.5,
-"y": -0.2,
-"z": 7.2,
-"s": 4.7,
-"cruzou": false,
-"que": "quina de baixo da lataria",
-"cena": "batida a 200",
-"hz": 165,
-"v": 0
-},
-{
-"mm": 216,
-"x": -25.6,
-"y": -0.2,
-"z": 7.8,
-"s": 3.65,
-"cruzou": false,
-"que": "quina de baixo da lataria",
-"cena": "batida a 200",
-"hz": 165,
-"v": 0
-},
-{
-"mm": 214,
-"x": -25.4,
-"y": -0.2,
-"z": 6.5,
-"s": 5.99,
-"cruzou": false,
-"que": "quina de baixo da lataria",
-"cena": "batida a 200",
-"hz": 165,
-"v": 0.1
-},
-{
-"mm": 209,
-"x": -25,
-"y": -0.2,
-"z": 9.8,
-"s": 1.82,
-"cruzou": false,
-"que": "quina de baixo da lataria",
-"cena": "batida a 200",
-"hz": 165,
-"v": 0.1
-}
-]
-},
-{
-"par": "peça de carro solta × chão",
-"dono": "Dano e Física",
-"pior_mm": 209,
-"atravessou": 0,
-"contatos": 40,
-"segundos": 142496.3,
-"por_quadros": {
-"20": {
-"contatos": 15,
-"atravessou": 0,
-"pior_mm": 62
-},
-"60": {
-"contatos": 13,
-"atravessou": 0,
-"pior_mm": 59
-},
-"165": {
-"contatos": 12,
-"atravessou": 0,
-"pior_mm": 209
-}
-},
-"casos": [
-{
-"mm": 209,
-"x": 36.7,
-"y": 0.3,
-"z": 2.7,
-"s": 27713.13,
-"cruzou": false,
-"que": "tampa",
-"cena": "batida a 200",
-"hz": 165,
-"v": 6.1
-},
-{
-"mm": 196,
-"x": -21.2,
-"y": 0.2,
-"z": 2.8,
-"s": 31873.66,
-"cruzou": false,
-"que": "chT",
-"cena": "batida a 200",
-"hz": 165,
-"v": 5.6
-},
-{
-"mm": 168,
-"x": 141.5,
-"y": 0.2,
-"z": -13,
-"s": 24642.54,
-"cruzou": false,
-"que": "capo",
-"cena": "batida a 200",
-"hz": 165,
-"v": 1.7
-},
-{
-"mm": 141,
-"x": 150.7,
-"y": 0.4,
-"z": -13.2,
-"s": 32430.54,
-"cruzou": false,
-"que": "chF",
-"cena": "batida a 200",
-"hz": 165,
-"v": 8.2
-},
-{
-"mm": 117,
-"x": 33.6,
-"y": 0.1,
-"z": 13.4,
-"s": 781.5,
-"cruzou": false,
-"que": "paralama1",
-"cena": "batida a 200",
-"hz": 165,
-"v": 3
-}
-]
-},
-{
-"par": "jogador × chão (degrau e ladeira)",
-"dono": "Física e Animação",
-"pior_mm": 187,
-"atravessou": 0,
-"contatos": 194,
-"segundos": 192.3,
-"por_quadros": {
-"20": {
-"contatos": 84,
-"atravessou": 0,
-"pior_mm": 187
-},
-"60": {
-"contatos": 46,
-"atravessou": 0,
-"pior_mm": 167
-},
-"165": {
 "contatos": 64,
+"segundos": 31.7,
+"por_quadros": {
+"20": {
+"contatos": 40,
+"atravessou": 0,
+"pior_mm": 582
+},
+"60": {
+"contatos": 24,
 "atravessou": 0,
 "pior_mm": 177
 }
 },
 "casos": [
 {
-"mm": 187,
-"x": 659.5,
-"y": -3.4,
-"z": 190.3,
-"s": 0.65,
+"mm": 582,
+"x": 46.4,
+"y": 0,
+"z": 2.7,
+"s": 0.8,
 "cruzou": false,
-"que": "pé no ar",
-"cena": "casa",
+"que": "fiasco-um com 421",
+"cena": "atropelo e queda",
 "hz": 20,
-"v": 7.1
+"v": 11.1
 },
 {
-"mm": 187,
-"x": 659,
-"y": -3.1,
-"z": 188.6,
-"s": 0.7,
+"mm": 185,
+"x": 30,
+"y": 0,
+"z": 8.2,
+"s": 0.2,
 "cruzou": false,
-"que": "pé dentro do chão",
-"cena": "casa",
+"que": "chaveco com bijuteria",
+"cena": "batida a 200",
 "hz": 20,
-"v": 9.4
+"v": 2.9
 },
 {
 "mm": 177,
-"x": 654.7,
-"y": -3.4,
-"z": 188.9,
-"s": 0.76,
+"x": -29.6,
+"y": 0,
+"z": 11.8,
+"s": 0.6,
 "cruzou": false,
-"que": "pé no ar",
-"cena": "casa",
-"hz": 165,
-"v": 7.4
+"que": "tor-quintal com 421",
+"cena": "Paulista a pé",
+"hz": 60,
+"v": 2.3
 },
 {
-"mm": 176,
-"x": 655,
-"y": -3.4,
-"z": 188.8,
-"s": 1.02,
+"mm": 144,
+"x": 9.1,
+"y": 0,
+"z": 8.9,
+"s": 0.5,
 "cruzou": false,
-"que": "pé no ar",
-"cena": "casa",
-"hz": 165,
-"v": 7.7
+"que": "bijuteria com grisalho",
+"cena": "batida a 200",
+"hz": 20,
+"v": 4.8
 },
 {
-"mm": 171,
-"x": 660,
-"y": -3.4,
-"z": 188,
-"s": 0.76,
+"mm": 141,
+"x": -4.8,
+"y": 0,
+"z": 4.9,
+"s": 0.3,
 "cruzou": false,
-"que": "pé no ar",
-"cena": "casa",
-"hz": 165,
-"v": 6
+"que": "bijuteria com grisalho",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 5.7
 }
 ]
 },
 {
-"par": "boneco × boneco",
+"par": "boneco × peça de carro solta",
 "dono": "Física",
-"pior_mm": 179,
+"pior_mm": 417,
 "atravessou": 0,
-"contatos": 49,
-"segundos": 54.3,
+"contatos": 102,
+"segundos": 6964.7,
 "por_quadros": {
-"60": {
-"contatos": 47,
+"20": {
+"contatos": 54,
 "atravessou": 0,
-"pior_mm": 179
+"pior_mm": 417
+},
+"60": {
+"contatos": 8,
+"atravessou": 0,
+"pior_mm": 230
 },
 "165": {
-"contatos": 2,
+"contatos": 40,
 "atravessou": 0,
-"pior_mm": 5
+"pior_mm": 329
 }
 },
 "casos": [
 {
-"mm": 179,
-"x": -106.4,
-"y": 1.6,
-"z": 19.5,
-"s": 0.85,
+"mm": 417,
+"x": 5.7,
+"y": 0.5,
+"z": 4.3,
+"s": 0.25,
 "cruzou": false,
-"que": "torax com torax",
-"cena": "Paulista a pé",
+"que": "pernaE com tampa",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 9
+},
+{
+"mm": 408,
+"x": 5.7,
+"y": 0.5,
+"z": 4.1,
+"s": 0.2,
+"cruzou": false,
+"que": "pernaD com tampa",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 9
+},
+{
+"mm": 329,
+"x": 15.7,
+"y": 0.2,
+"z": 4.6,
+"s": 228.45,
+"cruzou": false,
+"que": "abdomen com chT",
+"cena": "batida a 200",
+"hz": 165,
+"v": 0.5
+},
+{
+"mm": 326,
+"x": 15.2,
+"y": 0.3,
+"z": 4.2,
+"s": 73.14,
+"cruzou": false,
+"que": "cabeca com chT",
+"cena": "atropelo e queda",
+"hz": 165,
+"v": 32
+},
+{
+"mm": 325,
+"x": 5.8,
+"y": 0.5,
+"z": 4,
+"s": 0.2,
+"cruzou": false,
+"que": "pernaE com tampa",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 9.9
+}
+]
+},
+{
+"par": "jogador × chão (degrau e ladeira)",
+"dono": "Física e Animação",
+"pior_mm": 313,
+"atravessou": 0,
+"contatos": 462,
+"segundos": 184,
+"por_quadros": {
+"20": {
+"contatos": 154,
+"atravessou": 0,
+"pior_mm": 187
+},
+"60": {
+"contatos": 140,
+"atravessou": 0,
+"pior_mm": 253
+},
+"165": {
+"contatos": 168,
+"atravessou": 0,
+"pior_mm": 313
+}
+},
+"casos": [
+{
+"mm": 313,
+"x": 653.4,
+"y": -3.4,
+"z": 192.6,
+"s": 0.25,
+"cruzou": false,
+"que": "pé no ar",
+"cena": "casa",
+"hz": 165,
+"v": 4.6
+},
+{
+"mm": 253,
+"x": 653.5,
+"y": -3.4,
+"z": 192.9,
+"s": 0.27,
+"cruzou": false,
+"que": "pé no ar",
+"cena": "casa",
 "hz": 60,
-"v": 13.8
+"v": 7.4
+},
+{
+"mm": 234,
+"x": 657.3,
+"y": -3.4,
+"z": 188.4,
+"s": 0.3,
+"cruzou": false,
+"que": "pé no ar",
+"cena": "casa",
+"hz": 165,
+"v": 7.1
+},
+{
+"mm": 210,
+"x": 657.6,
+"y": -3.4,
+"z": 188.3,
+"s": 0.34,
+"cruzou": false,
+"que": "pé no ar",
+"cena": "casa",
+"hz": 165,
+"v": 3.2
+},
+{
+"mm": 206,
+"x": 563.3,
+"y": -3.5,
+"z": 105.5,
+"s": 3.76,
+"cruzou": false,
+"que": "pé no ar",
+"cena": "Augusta a pé",
+"hz": 165,
+"v": 7.5
+}
+]
+},
+{
+"par": "carro do jogador × chão",
+"dono": "Física",
+"pior_mm": 216,
+"atravessou": 0,
+"contatos": 72,
+"segundos": 21.8,
+"por_quadros": {
+"20": {
+"contatos": 33,
+"atravessou": 0,
+"pior_mm": 195
+},
+"60": {
+"contatos": 23,
+"atravessou": 0,
+"pior_mm": 216
+},
+"165": {
+"contatos": 16,
+"atravessou": 0,
+"pior_mm": 91
+}
+},
+"casos": [
+{
+"mm": 216,
+"x": -39,
+"y": 0,
+"z": -0.6,
+"s": 0.02,
+"cruzou": false,
+"que": "quina de baixo da lataria",
+"cena": "batida a 200",
+"hz": 60,
+"v": 45.2
+},
+{
+"mm": 195,
+"x": -38.9,
+"y": 0,
+"z": 0.7,
+"s": 0.05,
+"cruzou": false,
+"que": "quina de baixo da lataria",
+"cena": "batida a 200",
+"hz": 20,
+"v": 45.3
+},
+{
+"mm": 191,
+"x": -39,
+"y": 0,
+"z": -0.7,
+"s": 0.05,
+"cruzou": false,
+"que": "quina de baixo da lataria",
+"cena": "batida a 200",
+"hz": 20,
+"v": 45.3
+},
+{
+"mm": 158,
+"x": -39,
+"y": 0,
+"z": 0.7,
+"s": 0.02,
+"cruzou": false,
+"que": "quina de baixo da lataria",
+"cena": "batida a 200",
+"hz": 60,
+"v": 45.2
+},
+{
+"mm": 103,
+"x": 0.8,
+"y": 0,
+"z": 14.2,
+"s": 0.25,
+"cruzou": false,
+"que": "quina de baixo da lataria",
+"cena": "batida a 200",
+"hz": 20,
+"v": 15.7
+}
+]
+},
+{
+"par": "peça de carro solta × chão",
+"dono": "Dano e Física",
+"pior_mm": 196,
+"atravessou": 0,
+"contatos": 23,
+"segundos": 124670.4,
+"por_quadros": {
+"20": {
+"contatos": 7,
+"atravessou": 0,
+"pior_mm": 51
+},
+"60": {
+"contatos": 4,
+"atravessou": 0,
+"pior_mm": 138
+},
+"165": {
+"contatos": 12,
+"atravessou": 0,
+"pior_mm": 196
+}
+},
+"casos": [
+{
+"mm": 196,
+"x": 53.2,
+"y": 0.2,
+"z": 2.5,
+"s": 4518.49,
+"cruzou": false,
+"que": "paralama-1",
+"cena": "batida a 200",
+"hz": 165,
+"v": 10.5
 },
 {
 "mm": 172,
-"x": -106.4,
-"y": 1.1,
-"z": 19.5,
-"s": 0.28,
+"x": 32.8,
+"y": 0.3,
+"z": 13,
+"s": 2641.99,
 "cruzou": false,
-"que": "bacia com bacia",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 13.8
-},
-{
-"mm": 166,
-"x": -106.4,
-"y": 1.3,
-"z": 19.5,
-"s": 0.57,
-"cruzou": false,
-"que": "abdomen com abdomen",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 13.8
-},
-{
-"mm": 142,
-"x": -106.5,
-"y": 1.9,
-"z": 19.5,
-"s": 1.13,
-"cruzou": false,
-"que": "cabeca com cabeca",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 13.8
-},
-{
-"mm": 90,
-"x": 26.3,
-"y": 1,
-"z": 3.6,
-"s": 0.58,
-"cruzou": false,
-"que": "bacia com maoE",
+"que": "portaT-1",
 "cena": "batida a 200",
-"hz": 60
-}
-]
-},
-{
-"par": "carro × parede, poste e mobília",
-"dono": "Sistemas",
-"pior_mm": 154,
-"atravessou": 0,
-"contatos": 22,
-"segundos": 456.4,
-"por_quadros": {
-"20": {
-"contatos": 9,
-"atravessou": 0,
-"pior_mm": 80
-},
-"60": {
-"contatos": 7,
-"atravessou": 0,
-"pior_mm": 154
-},
-"165": {
-"contatos": 6,
-"atravessou": 0,
-"pior_mm": 59
-}
-},
-"casos": [
-{
-"mm": 154,
-"x": -78,
-"y": 0,
-"z": -14.3,
-"s": 0.3,
-"cruzou": false,
-"que": "poste, coluna ou totem 0.5x0.5x3.3",
-"cena": "Paulista a pé",
-"hz": 60,
-"v": 5.4
-},
-{
-"mm": 80,
-"x": 12.3,
-"y": 0,
-"z": 13.7,
-"s": 0.35,
-"cruzou": false,
-"que": "poste, coluna ou totem 0.1x0.1x2.9",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 10.2
-},
-{
-"mm": 73,
-"x": 12.2,
-"y": 0,
-"z": 14.3,
-"s": 39.35,
-"cruzou": false,
-"que": "mureta, mesa ou banco 1.6x0.8x0.9",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 0.9
-},
-{
-"mm": 60,
-"x": 12.3,
-"y": 0,
-"z": 13.7,
-"s": 0.35,
-"cruzou": false,
-"que": "mureta, mesa ou banco 1.6x0.8x0.9",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 10.2
-},
-{
-"mm": 59,
-"x": 12.4,
-"y": 0,
-"z": 14.3,
-"s": 2.8,
-"cruzou": false,
-"que": "mureta, mesa ou banco 1.6x0.8x0.9",
-"cena": "Paulista a pé",
-"hz": 20,
-"v": 0
-}
-]
-},
-{
-"par": "pessoa × mundo (aparece de repente perto)",
-"dono": "Sistemas",
-"pior_mm": 115,
-"atravessou": 0,
-"contatos": 1189,
-"segundos": 7.2,
-"por_quadros": {
-"165": {
-"contatos": 1189,
-"atravessou": 0,
-"pior_mm": 115
-}
-},
-"casos": [
-{
-"mm": 115,
-"x": -89.6,
-"y": 0,
-"z": 18.8,
-"s": 0.01,
-"cruzou": false,
-"que": "salto em um quadro",
-"cena": "Paulista a pé",
-"hz": 165
-},
-{
-"mm": 115,
-"x": -89.8,
-"y": 0,
-"z": 18.1,
-"s": 0.01,
-"cruzou": false,
-"que": "salto em um quadro",
-"cena": "Paulista a pé",
-"hz": 165
-},
-{
-"mm": 112,
-"x": -51.6,
-"y": 0,
-"z": 17.5,
-"s": 0.01,
-"cruzou": false,
-"que": "salto em um quadro",
-"cena": "Paulista a pé",
-"hz": 165
-},
-{
-"mm": 87,
-"x": -51.2,
-"y": 0,
-"z": 17.8,
-"s": 0.01,
-"cruzou": false,
-"que": "salto em um quadro",
-"cena": "Paulista a pé",
-"hz": 165
-},
-{
-"mm": 85,
-"x": -51.3,
-"y": 0,
-"z": 17.7,
-"s": 0.01,
-"cruzou": false,
-"que": "salto em um quadro",
-"cena": "Paulista a pé",
-"hz": 165
-}
-]
-},
-{
-"par": "carro do jogador × parede, poste e mobília",
-"dono": "Física",
-"pior_mm": 110,
-"atravessou": 0,
-"contatos": 20,
-"segundos": 23.2,
-"por_quadros": {
-"20": {
-"contatos": 8,
-"atravessou": 0,
-"pior_mm": 52
-},
-"60": {
-"contatos": 8,
-"atravessou": 0,
-"pior_mm": 110
-},
-"165": {
-"contatos": 4,
-"atravessou": 0,
-"pior_mm": 67
-}
-},
-"casos": [
-{
-"mm": 110,
-"x": 111.1,
-"y": 0,
-"z": -22.5,
-"s": 0.28,
-"cruzou": false,
-"que": "muro ou grade 114.6x0.4x2.6",
-"cena": "dirigindo",
-"hz": 60,
-"v": 12.7
-},
-{
-"mm": 67,
-"x": -66.6,
-"y": 0,
-"z": -22.8,
-"s": 0.52,
-"cruzou": false,
-"que": "prédio 28.0x40.0x14.8",
-"cena": "dirigindo",
 "hz": 165,
-"v": 8.8
+"v": 6.9
 },
 {
-"mm": 63,
-"x": 68,
-"y": 0,
-"z": 23.7,
-"s": 1.3,
+"mm": 164,
+"x": -15.1,
+"y": 0.5,
+"z": -13,
+"s": 25677.73,
 "cruzou": false,
-"que": "prédio 18.0x58.0x66.2",
-"cena": "atropelo e queda",
-"hz": 165,
-"v": 7.4
-},
-{
-"mm": 52,
-"x": -70.7,
-"y": 0,
-"z": 15.3,
-"s": 0.35,
-"cruzou": false,
-"que": "mureta, mesa ou banco 1.6x0.8x0.9",
-"cena": "dirigindo",
-"hz": 20,
-"v": 0.4
-},
-{
-"mm": 35,
-"x": 31.9,
-"y": 0,
-"z": 12.4,
-"s": 0.28,
-"cruzou": false,
-"que": "poste, coluna ou totem 0.2x0.2x9.9",
+"que": "chF",
 "cena": "batida a 200",
-"hz": 60,
-"v": 1.4
+"hz": 165,
+"v": 8.6
+},
+{
+"mm": 159,
+"x": 33.3,
+"y": 0.3,
+"z": 13.2,
+"s": 19062.63,
+"cruzou": false,
+"que": "tampa",
+"cena": "batida a 200",
+"hz": 165,
+"v": 2.2
+},
+{
+"mm": 141,
+"x": -65.8,
+"y": 0.3,
+"z": 13.1,
+"s": 30841.67,
+"cruzou": false,
+"que": "chT",
+"cena": "batida a 200",
+"hz": 165,
+"v": 6.5
 }
 ]
 },
 {
 "par": "boneco × chão",
 "dono": "Física",
-"pior_mm": 83,
+"pior_mm": 127,
 "atravessou": 0,
-"contatos": 310,
-"segundos": 23422.3,
+"contatos": 566,
+"segundos": 9767.6,
 "por_quadros": {
 "20": {
-"contatos": 61,
+"contatos": 166,
 "atravessou": 0,
-"pior_mm": 38
+"pior_mm": 86
 },
 "60": {
-"contatos": 161,
+"contatos": 257,
 "atravessou": 0,
-"pior_mm": 83
+"pior_mm": 100
 },
 "165": {
-"contatos": 88,
+"contatos": 143,
 "atravessou": 0,
-"pior_mm": 28
+"pior_mm": 127
 }
 },
 "casos": [
 {
-"mm": 83,
-"x": 25.4,
+"mm": 127,
+"x": 1.7,
 "y": 0.1,
 "z": 2,
-"s": 0.87,
+"s": 68.1,
 "cruzou": false,
-"que": "coxaD",
+"que": "pernaE",
 "cena": "atropelo e queda",
-"hz": 60,
+"hz": 165,
 "v": 3.3
 },
 {
-"mm": 50,
-"x": 26.5,
-"y": 0,
-"z": 3,
-"s": 0.27,
+"mm": 100,
+"x": -6.9,
+"y": 0.1,
+"z": 2,
+"s": 147.05,
 "cruzou": false,
-"que": "cabeca",
+"que": "pernaE",
 "cena": "atropelo e queda",
 "hz": 60,
-"v": 13.5
+"v": 5.6
 },
 {
-"mm": 48,
-"x": 24.3,
+"mm": 86,
+"x": -7.3,
 "y": 0.1,
-"z": 1.9,
-"s": 0.3,
+"z": 2,
+"s": 68.45,
 "cruzou": false,
-"que": "coxaD",
+"que": "pernaD",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 2.4
+},
+{
+"mm": 73,
+"x": -6.7,
+"y": 0.1,
+"z": 2,
+"s": 0.15,
+"cruzou": false,
+"que": "pernaD",
 "cena": "atropelo e queda",
 "hz": 60,
-"v": 8.2
+"v": 5.3
+},
+{
+"mm": 61,
+"x": 7.6,
+"y": 0.1,
+"z": -21.2,
+"s": 4.02,
+"cruzou": false,
+"que": "cabeca",
+"cena": "dirigindo",
+"hz": 60,
+"v": 15.5
+}
+]
+},
+{
+"par": "boneco × boneco",
+"dono": "Física",
+"pior_mm": 110,
+"atravessou": 0,
+"contatos": 40,
+"segundos": 5.1,
+"por_quadros": {
+"20": {
+"contatos": 15,
+"atravessou": 0,
+"pior_mm": 110
+},
+"60": {
+"contatos": 8,
+"atravessou": 0,
+"pior_mm": 34
+},
+"165": {
+"contatos": 17,
+"atravessou": 0,
+"pior_mm": 34
+}
+},
+"casos": [
+{
+"mm": 110,
+"x": 4.6,
+"y": 1.5,
+"z": 4,
+"s": 0.55,
+"cruzou": false,
+"que": "bracoD com torax",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 12.4
+},
+{
+"mm": 67,
+"x": 4.5,
+"y": 1.2,
+"z": 4.3,
+"s": 0.05,
+"cruzou": false,
+"que": "abdomen com bracoE",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 12.4
+},
+{
+"mm": 43,
+"x": 4.5,
+"y": 1.2,
+"z": 4.3,
+"s": 0.05,
+"cruzou": false,
+"que": "abdomen com antebracoE",
+"cena": "atropelo e queda",
+"hz": 20,
+"v": 12.4
 },
 {
 "mm": 42,
-"x": 21.1,
-"y": 0,
-"z": 3.1,
-"s": 0.55,
+"x": 4.5,
+"y": 1.5,
+"z": 4.2,
+"s": 0.15,
 "cruzou": false,
-"que": "peE",
+"que": "torax com bracoE",
 "cena": "atropelo e queda",
-"hz": 60,
-"v": 9.1
+"hz": 20,
+"v": 12.4
 },
 {
-"mm": 41,
-"x": 34.7,
-"y": 0,
-"z": 2.6,
-"s": 0.28,
+"mm": 34,
+"x": 15,
+"y": 0.1,
+"z": 4,
+"s": 0.22,
 "cruzou": false,
-"que": "antebracoE",
+"que": "peE com cabeca",
 "cena": "atropelo e queda",
 "hz": 60,
-"v": 8.2
+"v": 1.5
+}
+]
+},
+{
+"par": "carro × parede, poste e mobília",
+"dono": "Sistemas",
+"pior_mm": 108,
+"atravessou": 0,
+"contatos": 16,
+"segundos": 149.6,
+"por_quadros": {
+"20": {
+"contatos": 8,
+"atravessou": 0,
+"pior_mm": 108
+},
+"60": {
+"contatos": 6,
+"atravessou": 0,
+"pior_mm": 83
+},
+"165": {
+"contatos": 2,
+"atravessou": 0,
+"pior_mm": 37
+}
+},
+"casos": [
+{
+"mm": 108,
+"x": 23.9,
+"y": 0,
+"z": -14.5,
+"s": 0.2,
+"cruzou": false,
+"que": "mureta, mesa ou banco 1.6x0.8x0.9",
+"cena": "dirigindo",
+"hz": 20,
+"v": 0
+},
+{
+"mm": 87,
+"x": 33.3,
+"y": 0,
+"z": 13.7,
+"s": 0.15,
+"cruzou": false,
+"que": "poste, coluna ou totem 0.2x0.2x9.9",
+"cena": "batida a 200",
+"hz": 20,
+"v": 1.6
+},
+{
+"mm": 83,
+"x": 71.8,
+"y": 0,
+"z": 14.4,
+"s": 0.4,
+"cruzou": false,
+"que": "poste, coluna ou totem 0.5x0.5x3.4",
+"cena": "batida a 200",
+"hz": 60,
+"v": 0.6
+},
+{
+"mm": 75,
+"x": -60,
+"y": 0,
+"z": -15,
+"s": 6.65,
+"cruzou": false,
+"que": "poste, coluna ou totem 0.5x0.5x3.3",
+"cena": "dirigindo",
+"hz": 20,
+"v": 0.4
+},
+{
+"mm": 73,
+"x": 33.1,
+"y": 0,
+"z": 13.4,
+"s": 0.1,
+"cruzou": false,
+"que": "poste, coluna ou totem 0.2x0.2x9.9",
+"cena": "batida a 200",
+"hz": 20,
+"v": 0.7
+}
+]
+},
+{
+"par": "carro do jogador × parede, poste e mobília",
+"dono": "Física",
+"pior_mm": 86,
+"atravessou": 0,
+"contatos": 60,
+"segundos": 48.1,
+"por_quadros": {
+"20": {
+"contatos": 32,
+"atravessou": 0,
+"pior_mm": 64
+},
+"60": {
+"contatos": 19,
+"atravessou": 0,
+"pior_mm": 68
+},
+"165": {
+"contatos": 9,
+"atravessou": 0,
+"pior_mm": 86
+}
+},
+"casos": [
+{
+"mm": 86,
+"x": -58.7,
+"y": 0,
+"z": -26.7,
+"s": 0.75,
+"cruzou": false,
+"que": "prédio 28.0x40.0x14.8",
+"cena": "dirigindo",
+"hz": 165,
+"v": 4.2
+},
+{
+"mm": 68,
+"x": -0.1,
+"y": 0,
+"z": 12.4,
+"s": 0.03,
+"cruzou": false,
+"que": "poste, coluna ou totem 0.2x0.2x9.9",
+"cena": "batida a 200",
+"hz": 60,
+"v": 15.2
+},
+{
+"mm": 64,
+"x": -84.3,
+"y": 0,
+"z": -23.9,
+"s": 1.95,
+"cruzou": false,
+"que": "prédio 28.0x40.0x14.8",
+"cena": "dirigindo",
+"hz": 20,
+"v": 0.1
+},
+{
+"mm": 62,
+"x": 32,
+"y": 0,
+"z": 12.4,
+"s": 0.01,
+"cruzou": false,
+"que": "poste, coluna ou totem 0.2x0.2x9.9",
+"cena": "batida a 200",
+"hz": 165,
+"v": 54.5
+},
+{
+"mm": 59,
+"x": -82.2,
+"y": 0,
+"z": -23.9,
+"s": 0.65,
+"cruzou": false,
+"que": "prédio 28.0x40.0x14.8",
+"cena": "dirigindo",
+"hz": 20,
+"v": 4.6
+}
+]
+},
+{
+"par": "jogador × pessoa",
+"dono": "Física e Dev",
+"pior_mm": 68,
+"atravessou": 0,
+"contatos": 2,
+"segundos": 0.1,
+"por_quadros": {
+"20": {
+"contatos": 2,
+"atravessou": 0,
+"pior_mm": 68
+}
+},
+"casos": [
+{
+"mm": 68,
+"x": -5.1,
+"y": 0.1,
+"z": 18.4,
+"s": 0.05,
+"cruzou": false,
+"que": "andando",
+"cena": "Paulista a pé",
+"hz": 20,
+"v": 8.1
+},
+{
+"mm": 37,
+"x": -60,
+"y": 0.1,
+"z": -20.5,
+"s": 0.05,
+"cruzou": false,
+"que": "andando",
+"cena": "Paulista a pé",
+"hz": 20,
+"v": 4.9
 }
 ]
 }
