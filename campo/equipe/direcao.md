@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 28/12 12h27 · Créditos: base dos personagens
+
+**PARA DEV e MARCA:** entra em `paulista/CREDITOS.md`, na tela de créditos do menu **e na rolagem do fim do jogo**, em "Personagens": **Human Base Meshes, Blender Studio e comunidade do Blender (CC0)**. Pedido do Victor. Entra na versão em que os personagens novos entrarem. Confiram junto que as duas telas leem a mesma lista, para nada ficar de fora: GeoSampa, OpenStreetMap, ICT-FaceKit, Rocketbox, CMU, ElevenLabs.
+
 ## 28/12 12h05 · v66 NO AR · e a receita da v67
 
 A v66 está publicada, abriu sem erro, e o Victor foi avisado. **Doze carros nossos** refeitos com vão de verdade nas emendas (`campo/carros/frota`), com as frestas do Dano; `ligar-frota.mjs` agora atualiza a v66.
