@@ -34,12 +34,12 @@ def fecha(nome,o,teto=-1.5):
     o=limita(o,teto);assert np.isfinite(o).all() and np.abs(o).max()<.999;p=OUT+nome+'.flac';subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ac','2','-ar','48000','-i','-','-c:a','flac','-sample_fmt','s16','-compression_level','12',p],input=o.astype(np.float32).tobytes(),check=True);print(f'{nome:12s} {len(o)/SR:5.2f}s pico {db(np.abs(o).max()):.1f} rms {db(rms(o)):.1f}')
 
 # ---------- a lata, em tempo do tema, dentro de um quadro de 26,6 s
-def lata():
+def lata(cama=True):  # cama=False: só a lata, sem chuva nem rua, para a abertura ao vivo
     N=int(26.6*SR);o=cru(N);t=np.arange(N)/SR;CB,CD,G=17.05,23.10,24.43
     tx=np.interp(t,T['t'],np.clip(T['taxa'],0,1.8),0,0)
     # chuva e rua: em câmera lenta o mundo fica debaixo d'água; volta inteiro no corte de 23,10
-    r=nr(larga('chuva/chuva-asfalto.mp3',3,26.6),-33)+nr(larga('ambiente/paulista-noite.mp3',9,26.6),-37);g=np.interp(t,[16.85,17.0,CB,CB+.35,CD-.02,CD,25.0,25.38],[0,1,1,0,0,1,1,0])[:,None];o+=r*g
-    s=lp(np.stack([vel(r[:,c],.45)[:N] for c in(0,1)],1),620)*lin(7);o+=s*np.interp(t,[CB,CB+.35,CD-.12,CD],[0,1,1,0])[:,None]
+    r=nr(larga('chuva/chuva-asfalto.mp3',3,26.6),-33)+nr(larga('ambiente/paulista-noite.mp3',9,26.6),-37);g=np.interp(t,[16.85,17.0,CB,CB+.35,CD-.02,CD,25.0,25.38],[0,1,1,0,0,1,1,0])[:,None]*cama;o+=r*g
+    s=lp(np.stack([vel(r[:,c],.45)[:N] for c in(0,1)],1),620)*lin(7);o+=s*np.interp(t,[CB,CB+.35,CD-.12,CD],[0,1,1,0])[:,None]*cama
     # queda: o ar que a lata corta, crescendo até o chão
     a=lp(vel(larga('chuva/chuva-poca.mp3',1,2)[:,0],.5),500)[:int(.42*SR)];a=np_(a*np.linspace(0,1,len(a))**2.2,-17);poe(o,17.44-.42,a,-.1)
     # 17,44: a batida. Três tamanhos da mesma coisa: a lata de verdade, ela mais grave (câmera lenta) e o peso no chão
@@ -54,15 +54,18 @@ def lata():
     # rolagem: gravação de lata rolando, lida na velocidade em que ela rola na tela
     R=hp(fon('fs461692')[int(12.9*SR):int(16.4*SR)],110);lento=(t<CD);v=np.where(lento,np.clip(tx,.0,1.8)**.55,1.);v=np.clip(v,.16,1.25);v=lp(v,30)
     R=lp(R,9500,2);R=limita(R/rms(R),13.);q=anda(R,v);amp=np.where(lento,np.clip(tx/1.2,.0,1)**.8,0);amp=lp(amp,25);chao=.045*np.clip((t-17.75)/.3,0,1)*lento
-    env=amp*lin(-17)+chao*lin(-13)*1.0
+    env=amp*lin(-12.5)+chao*lin(-13)*1.0
     fim=np.interp(t,[CD-.004,CD,24.38,G,G+.04],[0,1,.66,.40,0]);env=env+fim*lin(-18);env=lp(env,60);m=q*env
     m2=np.where(lento,lp(m,3800),m);o+=np.stack([m2*np.sqrt(.5+.5*np.sin(.0+.25*np.sin(t*.9))),m2*np.sqrt(.5-.5*np.sin(.0+.25*np.sin(t*.9)))],1)
     # a bolinha dentro: chacoalho gravado, na mesma velocidade
     H=hp(fon('fs390334'),500);k0=int(np.argmax(lp(H**2,3)));H=H[max(0,k0-int(1.2*SR)):k0+int(1.2*SR)];h=anda(H,np.clip(v,.2,1.15))/rms(H)*(amp*lin(-22)+fim*lin(-25));o+=np.stack([h*.7,h*.75],1)
     # as três disparadas: cada uma tem um sopro que nasce e morre com ela
-    for d in(18.20,19.72,21.28):
-        n=int(.52*SR);w=lp(hp(vel(arq('veiculo/carro-passa-2.mp3'),1.0)[int(1*SR):int(4*SR)],140),2600)[:n];w=w*np.sin(np.linspace(0,np.pi,n))**1.6;poe(o,d-.12,np_(w,-18),{18.2:-.5,19.72:.4,21.28:-.3}[d])
-        y=np_(borda(lp(vel(arq('passo/passo-concreto-salto-5.flac'),.3),110),.004,.4),-13);poe(o,d+.27,y)   # freada do tempo
+    # cada disparo: o ar puxa antes, a lata arranca num toque, corre, e a freada do tempo pesa. Sobe de tom do primeiro ao terceiro
+    for d,m,pn in((18.20,.86,-.55),(19.72,1.0,.5),(21.28,1.18,-.35)):
+        u=hp(vel(arq('veiculo/carro-passa-2.mp3'),m)[int(1*SR):int(4*SR)],160);n=int(.17*SR);w=lp(u,3200)[:n]*np.linspace(0,1,n)**2.6;poe(o,d-.17,np_(w,-15),-pn*.6)
+        n=int(.40*SR);w=lp(u[int(.6*SR):],4200)[:n]*np.sin(np.linspace(.35,1,n)*np.pi)**1.2;k=np.linspace(pn,-pn,n);w=np_(w,-9.5);poe(o,d-.02,np.stack([w*np.sqrt((1-k)/2),w*np.sqrt((1+k)/2)],1)*1.3)
+        c=fon('fs548247');i=int(ataque(c,.6,.9)*SR);poe(o,d,np_(borda(vel(c[i:i+int(.2*SR)],.72*m),.0006,.14),-10.5),pn*.5)
+        y=np_(borda(lp(vel(arq('passo/passo-concreto-salto-5.flac'),.3*m),130),.004,.35),-8.5);poe(o,d+.27,y)
     # 24,43: encosta na guia, balança duas vezes, a bolinha assenta
     c=fon('fs548246');i=int(ataque(c,.5,.7)*SR);c=c[i:i+int(.28*SR)];poe(o,G,np_(borda(c,.0005,.2),-2.5),.25);poe(o,G,np_(borda(lp(arq('passo/passo-concreto-salto-3.flac'),300),.001,.1),-7),.25)
     c=fon('fs548243')[int(2.09*SR):int(2.2*SR)]
@@ -74,6 +77,8 @@ v=np.frombuffer(subprocess.run(['git','-C',RAIZ,'show','24377018:campo/menu/aber
 V=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','/tmp/ab/velho.flac','-f','f32le','-ac','2','-ar','48000','-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)[:len(L)]
 t=np.arange(len(V))/SR;fecha('fx-abertura',V*np.sqrt(np.interp(t,[16.80,16.98],[1,0]))[:,None]+L)
 f=(V*np.sqrt(np.interp(t,[16.80,16.98],[1,0]))[:,None]+L)[int(14.4*SR):int(25.4*SR)];f[:480]*=np.linspace(0,1,480)[:,None];fecha('lata',f)
+# para a abertura ao vivo (campo/marca/abertura/cinema/som.js): 17,0 a 25,4 s, sem chuva nem rua
+f=lata(cama=False)[int(17.0*SR):int(25.4*SR)];f[:240]*=np.linspace(0,1,240)[:,None];fecha('lata-viva',f);subprocess.run(['ffmpeg','-v','error','-y','-i',OUT+'lata-viva.flac','-c:a','libmp3lame','-b:a','192k',OUT+'lata-viva.mp3'],check=True);os.remove(OUT+'lata-viva.flac')
 
 # ---------- sirene de verdade: a viatura passa em 17,35 s, a 15 m/s e 7,2 m; em câmera lenta ela afunda com o resto
 ATUAL[0]='sirene';t0,t1=12.0,23.8;n=int((t1-t0)*SR);t=t0+np.arange(n)/SR;x_=-(t-17.35)*15+1.2;d=np.hypot(x_,7.2);dop=343/(343-15*x_/d);len_=np.clip((t-17.05)/.45,0,1);v=dop*(1-.58*len_)

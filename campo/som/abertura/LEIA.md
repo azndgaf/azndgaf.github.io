@@ -22,3 +22,11 @@ A rolagem não é um laço: a gravação é lida na velocidade em que a lata gir
 ## Planos da cidade (`campo/marca/abertura/ROTEIRO.md`)
 Um arquivo por plano, com 0,6 s de cauda para cruzar com o seguinte; se a ordem mudar, nada se refaz. `p2-neblina`, `p3-asfalto` (spray em 0,55, 1,12, 1,55, 2,20 e 2,62 s; o carro passa por cima em 3,7), `p4-padaria` (a porta sobe em 0,35), `lata`, `p5-augusta` (troca de marcha em 1,95), `p6-volante` (mão no aro em 0,5 e 2,35), `p7-vultos` (salto em 2,62, mão no muro em 2,84), `p8-chuva`, mais `p8-bala-1` e `p8-bala-2` soltos: toque cada um no quadro em que a bala encosta.
 **Os tempos dentro dos planos são proposta minha**, porque só existe foto parada. Quando houver vídeo, eu acerto.
+
+## 28/12, noite: os três disparos da lata (rodada da V71)
+
+O que estava errado na abertura ao vivo (medido na v70 publicada): o roteiro pedia a lata em `de: 21.42` de um arquivo que mudou depois, então aos 17,44 s tocava outro pedaço. Agora a lata tem arquivo próprio, `lata-viva.mp3` (17,0 a 25,4 s da abertura, sem chuva nem rua por baixo), e não depende mais de posição dentro do arquivo grande.
+
+Depois do `ligar-abertura.mjs` da Marca, rode: `node campo/som/abertura/ligar-lata.mjs PASTA/paulista` (`--ver` só confere). Troca as duas entradas da lata no `som.js` da abertura e copia o arquivo. Se o texto de lá mudou, não escreve nada. Rodar duas vezes não estraga.
+
+Cada disparo tem quatro partes: o ar que puxa, a batida da saída, a corrida e o baque da freada do tempo. Medido, sem ouvir: os três foram de -18,8, -17,0 e -19,3 dB para -15,6, -13,3 e -14,6 dB; a batida final na guia segue a mais forte (-12,3).
