@@ -1,0 +1,422 @@
+{
+ "5IjRROLPhTcQfWNFH7GD": {
+  "nome": "MarcusAlemao - Warm, Casual",
+  "altura": 110,
+  "brilho": 408,
+  "consigo": 0.988,
+  "parecidas": [
+   [
+    "Francisco Goulart - Warm, Clear",
+    0.792
+   ],
+   [
+    "Jonas - Dynamic, Lively, Friendly",
+    0.742
+   ],
+   [
+    "Rafael - Carioca Accent",
+    0.701
+   ]
+  ]
+ },
+ "4PNBmCCUBwRktp7B7R1y": {
+  "nome": "Larissa Diniz",
+  "altura": 240,
+  "brilho": 632,
+  "consigo": 0.983,
+  "parecidas": [
+   [
+    "Dani - Warm Brazilian Social Media Voice",
+    0.851
+   ],
+   [
+    "Roberta - Smooth and Confident",
+    0.787
+   ],
+   [
+    "Lala B. - Upbeat",
+    0.772
+   ]
+  ]
+ },
+ "r8HSMCtN8enikEaw40jM": {
+  "nome": "Fabio - Confident",
+  "altura": 140,
+  "brilho": 324,
+  "consigo": 0.988,
+  "parecidas": [
+   [
+    "Vilaca - Energetic",
+    0.782
+   ],
+   [
+    "Edna - Warm, Motherly and Calm",
+    0.779
+   ],
+   [
+    "Francisco Goulart - Warm, Clear",
+    0.763
+   ]
+  ]
+ },
+ "YLbVGkIB1qwI47brsSiF": {
+  "nome": "Monica - Bright, Clear",
+  "altura": 246,
+  "brilho": 777,
+  "consigo": 0.982,
+  "parecidas": [
+   [
+    "Larissa Diniz",
+    0.728
+   ],
+   [
+    "Dani - Warm Brazilian Social Media Voice",
+    0.714
+   ],
+   [
+    "Roberta - Smooth and Confident",
+    0.711
+   ]
+  ]
+ },
+ "VTOydm0boYf1E4rUz1Qx": {
+  "nome": "Vilaca - Energetic",
+  "altura": 162,
+  "brilho": 571,
+  "consigo": 0.983,
+  "parecidas": [
+   [
+    "Davi - Deep timbre, Natural speech",
+    0.808
+   ],
+   [
+    "Fabio - Confident",
+    0.782
+   ],
+   [
+    "Bianca - Raspy and Animated",
+    0.766
+   ]
+  ]
+ },
+ "Jcktwk9Pl4yzm5vqSdT1": {
+  "nome": "Lala B. - Upbeat",
+  "altura": 234,
+  "brilho": 950,
+  "consigo": 0.984,
+  "parecidas": [
+   [
+    "Tatiana - Velvet Deep & Long-Form",
+    0.924
+   ],
+   [
+    "Roberta - Smooth and Confident",
+    0.867
+   ],
+   [
+    "Rafaella - Deep & Natural AI Assistant",
+    0.785
+   ]
+  ]
+ },
+ "OnbWuebEBkyajRrZM9LQ": {
+  "nome": "Rafael - Carioca Accent",
+  "altura": 144,
+  "brilho": 486,
+  "consigo": 0.987,
+  "parecidas": [
+   [
+    "Will Brian - Conversational & Expressive",
+    0.858
+   ],
+   [
+    "Francisco Goulart - Warm, Clear",
+    0.807
+   ],
+   [
+    "Betinho - Formal",
+    0.779
+   ]
+  ]
+ },
+ "PznTnBc8X6pvixs9UkQm": {
+  "nome": "Dani - Warm Brazilian Social Media Voice",
+  "altura": 213,
+  "brilho": 851,
+  "consigo": 0.981,
+  "parecidas": [
+   [
+    "Larissa Diniz",
+    0.851
+   ],
+   [
+    "Roberta - Smooth and Confident",
+    0.845
+   ],
+   [
+    "Tatiana - Velvet Deep & Long-Form",
+    0.802
+   ]
+  ]
+ },
+ "lsVACC2oLz8DkxKi13l5": {
+  "nome": "Francisco Goulart - Warm, Clear",
+  "altura": 140,
+  "brilho": 774,
+  "consigo": 0.979,
+  "parecidas": [
+   [
+    "Rafael - Carioca Accent",
+    0.807
+   ],
+   [
+    "MarcusAlemao - Warm, Casual",
+    0.792
+   ],
+   [
+    "Vilaca - Energetic",
+    0.765
+   ]
+  ]
+ },
+ "FrCDCQwye0euHmliGxP9": {
+  "nome": "Edna - Warm, Motherly and Calm",
+  "altura": 200,
+  "brilho": 441,
+  "consigo": 0.986,
+  "parecidas": [
+   [
+    "Fabio - Confident",
+    0.779
+   ],
+   [
+    "Bianca - Raspy and Animated",
+    0.749
+   ],
+   [
+    "Eduardo - Streamer, Brazilian",
+    0.728
+   ]
+  ]
+ },
+ "YTrpcDXt3fIRTDzyUzZM": {
+  "nome": "Betinho - Formal",
+  "altura": 120,
+  "brilho": 575,
+  "consigo": 0.979,
+  "parecidas": [
+   [
+    "Will Brian - Conversational & Expressive",
+    0.853
+   ],
+   [
+    "Rafael - Carioca Accent",
+    0.779
+   ],
+   [
+    "Francisco Goulart - Warm, Clear",
+    0.728
+   ]
+  ]
+ },
+ "fs3nd19KF2GO2hLTzkBm": {
+  "nome": "Lucinda - Earthy and Wise",
+  "altura": 242,
+  "brilho": 683,
+  "consigo": 0.984,
+  "parecidas": [
+   [
+    "Bianca - Raspy and Animated",
+    0.828
+   ],
+   [
+    "Roberta - Smooth and Confident",
+    0.762
+   ],
+   [
+    "Tatiana - Velvet Deep & Long-Form",
+    0.719
+   ]
+  ]
+ },
+ "hlq7K86mwNAjLpvQ9uMz": {
+  "nome": "Davi - Deep timbre, Natural speech",
+  "altura": 128,
+  "brilho": 512,
+  "consigo": 0.974,
+  "parecidas": [
+   [
+    "Vilaca - Energetic",
+    0.808
+   ],
+   [
+    "Jonas - Dynamic, Lively, Friendly",
+    0.758
+   ],
+   [
+    "Rafael - Carioca Accent",
+    0.74
+   ]
+  ]
+ },
+ "l5wTjEH1vxiX3OmxRV3i": {
+  "nome": "Tatiana - Velvet Deep & Long-Form",
+  "altura": 218,
+  "brilho": 735,
+  "consigo": 0.976,
+  "parecidas": [
+   [
+    "Lala B. - Upbeat",
+    0.924
+   ],
+   [
+    "Roberta - Smooth and Confident",
+    0.907
+   ],
+   [
+    "Rafaella - Deep & Natural AI Assistant",
+    0.826
+   ]
+  ]
+ },
+ "R2wd0DF39XU6eENe9jkF": {
+  "nome": "Eduardo - Streamer, Brazilian",
+  "altura": 168,
+  "brilho": 566,
+  "consigo": 0.983,
+  "parecidas": [
+   [
+    "Tatiana - Velvet Deep & Long-Form",
+    0.762
+   ],
+   [
+    "Rafael - Carioca Accent",
+    0.754
+   ],
+   [
+    "Gabriel - Casual",
+    0.736
+   ]
+  ]
+ },
+ "RGymW84CSmfVugnA5tvA": {
+  "nome": "Roberta - Smooth and Confident",
+  "altura": 234,
+  "brilho": 693,
+  "consigo": 0.984,
+  "parecidas": [
+   [
+    "Tatiana - Velvet Deep & Long-Form",
+    0.907
+   ],
+   [
+    "Lala B. - Upbeat",
+    0.867
+   ],
+   [
+    "Dani - Warm Brazilian Social Media Voice",
+    0.845
+   ]
+  ]
+ },
+ "wTABSOIKENuRDeLiHYDF": {
+  "nome": "Jonas - Dynamic, Lively, Friendly",
+  "altura": 148,
+  "brilho": 581,
+  "consigo": 0.981,
+  "parecidas": [
+   [
+    "Francisco Goulart - Warm, Clear",
+    0.76
+   ],
+   [
+    "Davi - Deep timbre, Natural speech",
+    0.758
+   ],
+   [
+    "Will Brian - Conversational & Expressive",
+    0.755
+   ]
+  ]
+ },
+ "BECjFqjKpX1jVslC0trK": {
+  "nome": "Gabriel - Casual",
+  "altura": 178,
+  "brilho": 436,
+  "consigo": 0.983,
+  "parecidas": [
+   [
+    "Eduardo - Streamer, Brazilian",
+    0.736
+   ],
+   [
+    "Jonas - Dynamic, Lively, Friendly",
+    0.736
+   ],
+   [
+    "Tatiana - Velvet Deep & Long-Form",
+    0.696
+   ]
+  ]
+ },
+ "J7YJHN3HA03m6jg4lzBk": {
+  "nome": "Rafaella - Deep & Natural AI Assistant",
+  "altura": 184,
+  "brilho": 610,
+  "consigo": 0.984,
+  "parecidas": [
+   [
+    "Tatiana - Velvet Deep & Long-Form",
+    0.826
+   ],
+   [
+    "Lala B. - Upbeat",
+    0.785
+   ],
+   [
+    "Roberta - Smooth and Confident",
+    0.783
+   ]
+  ]
+ },
+ "6TTixGON25Rq6y6JrW7V": {
+  "nome": "Will Brian - Conversational & Expressive",
+  "altura": 124,
+  "brilho": 454,
+  "consigo": 0.987,
+  "parecidas": [
+   [
+    "Rafael - Carioca Accent",
+    0.858
+   ],
+   [
+    "Betinho - Formal",
+    0.853
+   ],
+   [
+    "Jonas - Dynamic, Lively, Friendly",
+    0.755
+   ]
+  ]
+ },
+ "HReOQZPV9tH5iTEnSbGo": {
+  "nome": "Bianca - Raspy and Animated",
+  "altura": 181,
+  "brilho": 682,
+  "consigo": 0.986,
+  "parecidas": [
+   [
+    "Lucinda - Earthy and Wise",
+    0.828
+   ],
+   [
+    "Tatiana - Velvet Deep & Long-Form",
+    0.784
+   ],
+   [
+    "Vilaca - Energetic",
+    0.766
+   ]
+  ]
+ }
+}

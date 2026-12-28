@@ -16,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: campo, sparse-checkout: campo/vozes }
+      - run: git fetch -q --depth 1 origin "$GITHUB_SHA" && git show "$GITHUB_SHA:campo/vozes/PEDIDO.json" > /tmp/PEDIDO.json
       - run: |
           sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q numpy
       - name: Falar com o ElevenLabs
@@ -40,8 +41,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: campo, sparse-checkout: campo/vozes }
+      - run: git fetch -q --depth 1 origin "$GITHUB_SHA" && git show "$GITHUB_SHA:campo/vozes/PEDIDO.json" > /tmp/PEDIDO.json
       - uses: actions/checkout@v4
-        with: { ref: main, path: principal, sparse-checkout: paulista/assets/voz/respostas }
+        with: { ref: main, path: principal, sparse-checkout: paulista/assets/voz }
       - run: |
           sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q numpy faster-whisper
           python3 campo/vozes/junta.py lista /tmp/lista.json
@@ -55,6 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: campo, sparse-checkout: campo/vozes }
+      - run: git fetch -q --depth 1 origin "$GITHUB_SHA" && git show "$GITHUB_SHA:campo/vozes/PEDIDO.json" > /tmp/PEDIDO.json
       - uses: actions/download-artifact@v4
         with: { pattern: 'medida-*', path: /tmp/m, merge-multiple: true }
       - run: |
