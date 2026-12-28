@@ -31,7 +31,7 @@ E={
  'kaa-10':dict(f='varela-round-400-normal',sx=1.10,peso=.028,esp=.06,desc='redonda como a meia-lua da marca'),
  'kaa-sg':dict(f='bevan-400-normal',sx=1.05,esp=.02,desc='serifa grossa de placa de motor'),
  # Vau
- 'vau-90':dict(f='playfair-display-700-italic',sx=1.06,peso=.010,esp=.03,desc='itálica com serifa, carro de chofer'),
+ 'vau-90':dict(f='playfair-display-700-italic',sx=1.08,peso=.028,esp=.03,desc='itálica com serifa, carro de chofer'),
  'vau-00':dict(f='sansita-700-italic',sx=1.10,esp=.02,desc='itálica ondulada, só a primeira letra maiúscula'),
  # Kazan
  'kaz-10':dict(f='oxanium-700-normal',sx=1.22,esp=.10,desc='larga, oitavada, traço reto'),
@@ -128,6 +128,8 @@ def placa(d,mx,my,canto='chanfro',raio=3,moldura=0,cor_moldura='moldura'):
     if moldura: r[cor_moldura]=q.difference(q.buffer(-moldura,join_style='mitre'))
     r.update(d); return r
 def traco_min(g):
+    return min(_traco(p) for p in getattr(g,"geoms",[g]))
+def _traco(g):
     """menor traço da letra: maior abertura que não come mais de 1,2% da área nem solta pedaço"""
     lo,hi=0,20; n=len(getattr(g,'geoms',[g]))
     for _ in range(16):

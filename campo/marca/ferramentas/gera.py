@@ -90,7 +90,7 @@ def zoom(car,f,pp):
         o.append(f'<figure><svg viewBox="{a[0]-mx:.1f} {-a[3]-mx:.1f} {q["w"]+2*mx:.1f} {q["h"]+2*mx:.1f}" style="--w:{q["w"]+2*mx:.0f};background:{fundo}">{desenha(q,"d",0,0,car,f)}</svg><figcaption>{html.escape(q["p"]["onde"])}, {q["p"]["lado"]} · {q["p"]["alt"]} mm · {q["p"]["mat"]}</figcaption></figure>')
     return ''.join(o)
 saida=[];cart=[];cand=[]
-ordem=list(C); 
+ordem=[c['id'] for c in cat if c['id'] in C]
 for id in ordem:
     f=C[id]; f['cor']=dados.COR.get(id,0); car=next(c for c in cat if c['id']==id); pp=monta(car,f); svg_placas(id,f,pp)
     if TEM:
