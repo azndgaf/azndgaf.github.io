@@ -1,6 +1,6 @@
 // Ambiente: hora do dia e tempo. "Noite de chuva" (fixo), "Ao vivo" (hora real de São Paulo + Open-Meteo) e modos de teste.
-import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=64';
-import { hdr, hdrs, pedeCeus, EQUI } from './assets.js?v=64';
+import { THREE, U, FOG, nightGlows, nightEmis } from './shared.js?v=65';
+import { hdr, hdrs, pedeCeus, EQUI } from './assets.js?v=65';
 
 export const LAT = -23.5614, LON = -46.6559;
 const RAD = Math.PI / 180, sm = THREE.MathUtils.smoothstep, mix = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
@@ -38,7 +38,9 @@ export const MODES = {
 /* ---------- do estado para luz, céu, neblina ---------- */
 const c3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
 const NIGHT = [FOG.r, FOG.g, FOG.b];
-function derive(s){
+let LUZ = null, dataCena = null; export const ligaLuz = (l) => { LUZ = l; };
+function derive(s){ const o = derive0(s); return LUZ ? LUZ.deriva(s, o, dataCena || new Date()) : o; }
+function derive0(s){
   const day = sm(s.elev, -6, 5), low = 1 - sm(s.elev, 2, 24), clear = 1 - s.cloud, dim = 1 - .4 * s.rain - .25 * s.fog;
   const sunK = sm(s.elev, -1, 9) * Math.pow(clear, 1.2) * (1 - s.fog * .85) * (1 - s.rain);
   const dusk = low * day * (.25 + .75 * clear);
@@ -85,21 +87,22 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
   const simul = () => clockOff ? ' (hora simulada)' : '';
   // ambiente dos reflexos (lataria, vidro): o céu atual, pré-filtrado
   // com os céus HDRI do Poly Haven: de dia o reflexo é o céu fotografado (nublado ou de sol); à noite entra um resto das luzes do panorama noturno
-  const eu = { uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uNight: { value: 1 }, uCloud: { value: 1 }, uHdr: { value: 0 },
+  const eu = { uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uNight: { value: 1 }, uCloud: { value: 1 }, uHdr: { value: 0 }, tPano: { value: null },
     tN: { value: hdr('hdri/noite_urbana/hdri.hdr') }, tO: { value: hdr('hdri/dia_nublado/hdri.hdr') }, tS: { value: hdr('hdri/dia_sol/hdri.hdr') } };
   const es = new THREE.Scene();
   es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: eu,
     vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader: EQUI + `varying vec3 vD; uniform vec3 uZen, uHor; uniform float uNight, uCloud, uHdr; uniform sampler2D tN, tO, tS;
+    fragmentShader: EQUI + `varying vec3 vD; uniform vec3 uZen, uHor; uniform float uNight, uCloud, uHdr; uniform sampler2D tN, tO, tS, tPano;
       void main(){ vec3 dn = normalize(vD); float h = dn.y; vec3 c = mix(uHor*mix(1.,1.5,uNight), mix(uZen, vec3(.03,.028,.035), uNight), smoothstep(0.,.6,h));
         c += vec3(.15,.145,.15)*uNight*smoothstep(.02,-.25,h)*smoothstep(-.6,-.2,h); c = mix(c, uHor*.35, (1.-uNight)*smoothstep(0.,-.3,h));
-        if(uHdr > .5){ vec2 q = equi(dn); vec3 dia = min(mix(textureLod(tS, q, 2.).rgb, textureLod(tO, q, 2.).rgb, uCloud), vec3(24.))*.85*(uHor+uZen)/(dot(uHor+uZen, vec3(.333))+1e-3);
+        { vec2 q = equi(vec3(dn.x, max(dn.y, .01), dn.z)); vec3 ceu = min(textureLod(tPano, q, 1.).rgb, vec3(20.)); c = mix(uHor*.3*(1.-uNight) + c*uNight, ceu, smoothstep(-.03,.06,h)); c += min(textureLod(tN, equi(dn), 2.).rgb, vec3(6.))*.06*uNight; }
+        if(false){ vec2 q = equi(dn); vec3 dia = min(mix(textureLod(tS, q, 2.).rgb, textureLod(tO, q, 2.).rgb, uCloud), vec3(24.))*.85*(uHor+uZen)/(dot(uHor+uZen, vec3(.333))+1e-3);
           c = mix(c*.8 + min(textureLod(tN, q, 2.).rgb, vec3(6.))*.06, mix(c, dia, smoothstep(-.05,.1,h)), 1.-uNight); }
         gl_FragColor = vec4(c,1.); }` })));
   const pm = new THREE.PMREMGenerator(renderer); let envRT = null;
   function bake(t, force){
     const key = VEC.slice(2, 4).map((k) => cur[k].map((v) => v.toFixed(2)).join()).join('|') + cur.day.toFixed(2) + cur.cloud.toFixed(1) + U.tex.value + hdrs.n;
-    if (key === pmKey || (!force && t - pmAt < 1.5)) return; pmKey = key; pmAt = t;
+    if (LUZ){ eu.tPano.value = LUZ.ceu.pano.texture; if (force) pmKey = ""; } if ((key === pmKey && !(LUZ && t - pmAt > 20)) || (!force && t - pmAt < 1.5)) return; pmKey = key; pmAt = t;
     eu.uZen.value.setRGB(...cur.zen); eu.uHor.value.setRGB(...cur.hor); eu.uNight.value = 1 - cur.day; eu.uCloud.value = cur.cloud; eu.uHdr.value = U.tex.value;
     const rt = pm.fromScene(es, 0.03); scene.environment = rt.texture; if (envRT) envRT.dispose(); envRT = rt;
   }
@@ -109,7 +112,7 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
     U.sunDir.value.set(...cur.sunDir).normalize(); U.sunCol.value.setRGB(...cur.sunCol); U.wind.value.set(...tgt.wind);
     scene.fog.color.copy(U.fogColor.value); scene.fog.density = cur.dens;
     renderer.toneMappingExposure = cur.exposure; bloom.strength = cur.bloom;
-    hemi.intensity = .5; hemi.color.setRGB(.27, .255, .29).lerp(TC.setRGB(...cur.amb), cur.day); hemi.groundColor.setRGB(.05, .05, .07).lerp(TC.setRGB(.16, .15, .14), cur.day);
+    hemi.intensity = .16; hemi.color.setRGB(.27, .255, .29).lerp(TC.setRGB(...cur.amb), cur.day); hemi.groundColor.setRGB(.05, .05, .07).lerp(TC.setRGB(.16, .15, .14), cur.day);
     sun.position.set(...cur.sunDir).multiplyScalar(400); sun.color.setRGB(...cur.sunCol); sun.intensity = cur.day > .01 ? 1.1 : 0;
     for (const [m, base, dayK] of nightGlows) m.color.copy(base).multiplyScalar(mix(dayK, 1, cur.lampOn));
     for (const [m, base, dayK] of nightEmis) m.emissiveIntensity = base * mix(dayK, 1, cur.lampOn);
@@ -126,8 +129,8 @@ export function makeEnv({ renderer, scene, hemi, sun, bloom, onText }){
       linha: `${Math.round(c.temperature_2m)} °C · ${tempo} · vento ${Math.round(c.wind_speed_10m)} km/h · umidade ${Math.round(c.relative_humidity_2m)}%`,
       fonte: `Fonte: Open-Meteo.com (modelo de previsão, não é estação no local) · dado das ${c.time.slice(11, 16)} · lido às ${hhmm(liveAt)}${liveErr ? ' · ' + liveErr : ''}` });
   }
-  function liveTarget(){ const now = agora(); tgt = derive(live ? weatherToState(live, now) : S({ ...sunPos(now), cloud: .7 })); }
-  function fixedTarget(){ tgt = derive(clockOff && mode !== 'noite' ? { ...MODES[mode].s, ...sunPos(agora()) } : MODES[mode].s); }
+  function liveTarget(){ const now = agora(); dataCena = now; tgt = derive(live ? weatherToState(live, now) : S({ ...sunPos(now), cloud: .7 })); }
+  function fixedTarget(){ dataCena = agora(); tgt = derive(clockOff && mode !== 'noite' ? { ...MODES[mode].s, ...sunPos(agora()) } : MODES[mode].s); }
   async function fetchLive(){
     lastFetch = Date.now();
     try {

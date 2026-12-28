@@ -1,5 +1,5 @@
 // O chão que a roda e o pé sentem: altura, tipo de piso, água, guia com quina. Sem malha: lajes, zonas e poças em grade.
-import { ruido, lim } from './f_nucleo.js?v=64';
+import { ruido, lim } from './f_nucleo.js?v=65';
 // PISOS. pico e desliza = coeficientes de atrito de referência com pneu de classe 1,0; kx e ky = escorregamento e deriva (tangente) no pico;
 // rola = resistência de rolagem; rugo = altura da irregularidade (m) e onda (m); vel = quanto a aderência cai por m/s. Fontes e o que é estimativa: RELATORIO.md
 export const PISOS = {

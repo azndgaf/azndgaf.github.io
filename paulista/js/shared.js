@@ -1,6 +1,7 @@
 // Peças compartilhadas: medidas da avenida, ruído, luz dos postes, neblina e ajudantes de geometria.
 import * as THREE from 'three';
-import { QUADRAS } from './quadras.js?v=64';
+import { GLSL_LUZ, ULUZ } from './luz/luz.js?v=65';
+import { QUADRAS } from './quadras.js?v=65';
 export { THREE };
 
 export function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -57,46 +58,7 @@ float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
 float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<4;i++){ s+=a*vnoise(p); p=p*2.03+17.; a*=.5; } return s; }
 `;
 // Postes a cada 32 m dos dois lados, calculados no shader: luz "infinita" e barata.
-export const LAMP = /* glsl */`
-const vec3 LAMP_COL = vec3(0.86, 0.94, 1.0);       // LED branco frio, como os postes novos da avenida
-uniform float uLampOn, uDay; uniform vec3 uSunDir, uSunCol, uAmb;
-uniform sampler2D uParkMap;
-// postes baixos dos caminhos do Parque Trianon: a soma das 14 luzes fica num mapa pronto, lido uma vez
-vec3 parkLight(vec3 P){ vec2 uv = vec2((P.x-(${PARK[0] - 2}.))/${PARK[1] - PARK[0] + 4}., (P.z+112.)/87.); if(uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec3(0.);
-  return vec3(1.,.8,.55)*(texture2D(uParkMap, uv).r*uLampOn*exp(-max(P.y-4.,0.)*.1)); }
-vec3 sunLight(vec3 N){ return uSunCol*max(dot(N,uSunDir),0.); }
-// luz das vitrines: quente, vem da fachada para a rua; forte junto às lojas e fraca no meio da calçada. O brilho de cada metro de fachada vem de uma textura
-// feita dos lotes (loja acesa, portaria meia-luz, muro apagado). Só existe com os postes acesos.
-uniform sampler2D uLoja;
-vec3 vitrineLight(vec3 P, vec3 N){
-  float lado = P.z > 0. ? 1. : -1., az = abs(P.z);
-  if(az < 13.5 || az > 40. || P.y > 9. || uLampOn < .02) return vec3(0.);
-  float b = texture2D(uLoja, vec2((P.x + 350.)/${MUNDO.n}., lado > 0. ? .75 : .25)).r, d = max(23. - az, 0.);
-  return vec3(1.,.8,.55)*(b*uLampOn*(1./(1. + d*d*.09))*(.35 + .65*max(dot(N, vec3(0.,0.,lado)), 0.))*exp(-max(P.y - 3., 0.)*.5));
-}
-// sombra do sol: 1 = no sol, 0 = na sombra. Duas cascatas guardadas em textura de profundidade (ver shadow.js).
-uniform sampler2D uShN, uShF; uniform mat4 uShMN, uShMF; uniform float uShOn;
-float shTap(sampler2D t, vec3 p, float b){ return step(p.z - b, texture2D(t, p.xy).r); }
-float sunShadow(vec3 w){
-  if(uShOn < .04) return 1.;
-  vec3 p = (uShMN*vec4(w,1.)).xyz*.5 + .5;
-  if(p.x > .01 && p.x < .99 && p.y > .01 && p.y < .99 && p.z < 1.){ const float e = 1./2048.;
-    float s = shTap(uShN, p + vec3(-e,-e,0.), .00022) + shTap(uShN, p + vec3(e,-e,0.), .00022) + shTap(uShN, p + vec3(-e,e,0.), .00022) + shTap(uShN, p + vec3(e,e,0.), .00022) + shTap(uShN, p, .00022);
-    return mix(1., s*.2, uShOn); }
-  p = (uShMF*vec4(w,1.)).xyz*.5 + .5;
-  if(p.x > .005 && p.x < .995 && p.y > .005 && p.y < .995 && p.z < 1.){ const float e = .7/2048.;
-    return mix(1., (shTap(uShF, p + vec3(-e,-e,0.), .0009) + shTap(uShF, p + vec3(e,e,0.), .0009))*.5, uShOn); }
-  return 1.; }
-vec3 lampSide(vec3 P, vec3 N, float side, float useN){
-  float lx = floor(P.x/32. + .5)*32.;
-  vec3 d = vec3(lx, 10.3, side*12.0) - P; float d2 = dot(d,d); vec3 l = d*inversesqrt(d2);
-  float ndl = mix(1.0, max(dot(N,l), 0.0), useN);
-  float spot = smoothstep(-0.05, 0.65, l.y);
-  return LAMP_COL * (ndl*spot*370.0/(d2+34.0)) * uLampOn;
-}
-vec3 lampLight(vec3 P, vec3 N){ return lampSide(P,N,1.,1.) + lampSide(P,N,-1.,1.); }
-vec3 lampGlow(vec3 P){ return lampSide(P,vec3(0.,1.,0.),1.,0.) + lampSide(P,vec3(0.,1.,0.),-1.,0.); }
-`;
+export const LAMP = GLSL_LUZ;
 // O painel de LED da FIESP colore o entorno.
 export const LEDG = /* glsl */`
 uniform vec3 uLed;
@@ -131,7 +93,7 @@ export const U = {
   parkMap: { value: Object.assign(new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1), { needsUpdate: true }) },
 };
 // uniforms de ambiente que todo shader com luz de poste ou de sol precisa receber
-export const ENVU = () => ({ uLoja: U.loja, uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uParkMap: U.parkMap, uShN: U.shN, uShF: U.shF, uShMN: U.shMN, uShMF: U.shMF, uShOn: U.shOn });
+export const ENVU = () => ({ uLampOn: U.lampOn, uDay: U.day, uSunDir: U.sunDir, uSunCol: U.sunCol, uAmb: U.amb, uShOn: U.shOn, ...ULUZ });
 // grava o mapa de luz do parque a partir da posição dos postes dos caminhos (1 m por ponto)
 export function bakeParkMap(lampsXZ){
   const x0 = PARK[0] - 2, w = PARK[1] - PARK[0] + 4, h = 87, d = new Uint16Array(w * h);
@@ -157,11 +119,18 @@ export function lit(m, hook){
       .replace('#include <common>', '#include <common>\nvarying vec3 vLW; varying vec3 vLN; float shSunL = 1.;\n' + LAMP + LEDG)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         reflectedLight.directDiffuse *= shSunL; reflectedLight.directSpecular *= shSunL;
+        { // o mapa de ambiente do three.js ilumina tudo com o céu inteiro, até embaixo de laje: a parte difusa sai (quem cuida é ambiente()) e o brilho só fica onde o reflexo alcança o céu
+          vec3 Vr = normalize(cameraPosition - vLW), Nr = normalize(vLN); if (dot(Vr, Nr) < 0.) Nr = -Nr; float oE = clamp(dot(ambiente(vLW, reflect(-Vr, Nr)), vec3(.333))/(dot(uAmb, vec3(.333))*.8 + .02), .06, 1.);
+          reflectedLight.indirectDiffuse = vec3(0.); reflectedLight.indirectSpecular *= oE;
+          #ifdef USE_CLEARCOAT
+            clearcoatSpecularIndirect *= oE;
+          #endif
+        }
         #ifdef USE_CLEARCOAT
           clearcoatSpecularDirect *= shSunL;
         #endif`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.44 + vitrineLight(vLW, normalize(vLN))*1.0 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + (sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW)) + uAmb*mix(.35,.9,normalize(vLN).y*.5+.5))*uDay);`)
+        totalEmissiveRadiance += diffuseColor.rgb * (lampLight(vLW, normalize(vLN))*0.44 + vitrineLight(vLW, normalize(vLN))*1.0 + parkLight(vLW)*.5 + ledLight(vLW, normalize(vLN)) + sunLight(normalize(vLN))*.7*(shSunL = sunShadow(vLW, normalize(vLN)))*uDay + ambiente(vLW, normalize(vLN))*mix(.7,1.,uDay));`)
       .replace('#include <fog_fragment>', `#include <fog_fragment>
         #ifdef USE_FOG
           gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(115.,205.,vLW.y)*.96);

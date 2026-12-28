@@ -2,7 +2,7 @@
 // Camadas, de baixo para cima: tinta (sólida, metálica, perolizada, fosca, vinil) > flocos > verniz com casca de laranja > desgaste e sujeira.
 // Tudo por projeção triplanar em METROS no espaço do objeto: não depende de UV e não escorrega quando o carro anda.
 import * as THREE from 'three';
-import { AGUA, agua } from './agua.js?v=64';
+import { AGUA, agua } from './agua.js?v=65';
 
 export const TIPOS = {
   solida:     { metal: 0.0, rug: 0.52, espec: 0.10, floco: 0.0, flop: 0.0, verniz: 1.0, vernizRug: 0.018, casca: 0.0030 },
@@ -153,6 +153,10 @@ const CORPO = /* glsl */`
       clearcoatNormal = normalize(clearcoatNormal + g);
     #endif
     normal = normalize(normal - g * .35); diffuseColor.rgb *= 1. - .16*ag.w; } // a gota também é lente: a tinta embaixo escurece e desloca
+  #ifdef PIN_BORDA
+  // beira da chapa: a quina de 1 mm pegava o céu e virava tracinho claro picotado na fresta; de longe a fresta é uma linha escura contínua
+  { float lb = max(.0018, fwidth(vBorda)*1.15), fr = 1. - smoothstep(lb*.35, lb, vBorda); diffuseColor.rgb *= 1. - .7*fr; pinVerniz *= 1. - .94*fr; pinF0 *= 1. - .9*fr; roughnessFactor = mix(roughnessFactor, .95, fr); }
+  #endif
 }
 `;
 

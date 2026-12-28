@@ -93,6 +93,10 @@ Todos em **CC BY 4.0**: pede crédito ao autor e dizer o que foi mudado. Não é
 |---|---|---|---|
 | Tor Quintal (`tor-quintal`, v63) e `assets/carros/tex/` | criação própria; fotos de material da ambientCG e Poly Haven | própria e CC0 | nada a cumprir; lista em `CREDITOS.md` |
 | Motor gravado (`assets/sons/motor/`, v63) | BigSoundBank e Freesound | CC0 | nada a cumprir; lista em `CREDITOS.md` |
+| MASP novo (`obra/`, v65): código, geometria, letreiros e texturas | nossos; fotos de material da Poly Haven | próprio e CC0 | nada a cumprir |
+| `obra/dados/masp.json` e a malha básica tirada dele | © colaboradores do OpenStreetMap, modificado | **ODbL 1.0** | crédito visível (está na tela) e a mesma licença para o banco de dados derivado; texto em `obra/dados/LICENCA.md` |
+| Luz (`js/luz/`, v65) | nossa; curva AgX (Troy Sobotka, Benjamin Wrensch) | própria e MIT | manter o crédito |
+| `letreiros/` (v65) | nosso; fotos de material CC0 | próprio e CC0 | nada a cumprir |
 
 Os endereços de origem estão em `CREDITOS.md` e em `assets/carros/carros.json`. As fotos de `assets/carros/fotos/` foram tiradas por nós dentro do jogo.
 

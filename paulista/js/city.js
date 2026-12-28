@@ -1,10 +1,10 @@
 // A cidade: fachadas com salas simuladas atrás do vidro, marcos da Paulista, árvores, mobiliário urbano e horizonte.
-import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=64';
-import { OSM } from './osm.js?v=64';
-import { QUADRAS, TIPO_COD } from './quadras.js?v=64';
-import { FUNDOS_LESTE } from './osm_leste.js?v=64';
+import { THREE, R, pick, cv, tx, L, STREETS, PARK, MASP, POIS, BANCAS, METRO, BUS, inStreet, NOISE, LAMP, LEDG, FOGU, U, ENVU, bakeParkMap, nightGlows, nightEmis, std, glow, G, boxes, trees, stops, lamps, add, box, cyl, halo, vendedores, XS, comSemente, MUNDO, halos } from './shared.js?v=65';
+import { OSM } from './osm.js?v=65';
+import { QUADRAS, TIPO_COD } from './quadras.js?v=65';
+import { FUNDOS_LESTE } from './osm_leste.js?v=65';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { tex, pbr, hdr, EQUI } from './assets.js?v=64';
+import { tex, pbr, hdr, EQUI } from './assets.js?v=65';
 
 /* ---------- letreiros inventados e pichações (atlas desenhado por código) ---------- */
 // Marcas fictícias, originais, por categoria (4 por linha): banco, bar/restaurante, farmácia, roupa, loja geral, café/doce, lanchonete, serviços.
@@ -100,9 +100,10 @@ function loteTex(){
     d[o] = TIPO_COD[q.tipo]; d[o + 1] = q.marca || 0; d[o + 2] = (x - q.x0 < 7 || q.x1 - x < 7) ? 255 : 0; d[o + 3] = 255; } }
   const t = new THREE.DataTexture(d, MUNDO.n, 2, THREE.RGBAFormat, THREE.UnsignedByteType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
 }
+export const PANO = { value: null };      // panorama do céu (js/luz/ceu.js)
 const facadeMat = new THREE.ShaderMaterial({
   uniforms: { uTime: U.time, uFlash: U.flash, uFogColor: U.fogColor, uFogDensity: U.fogDensity, uLed: U.led, uSigns: { value: null }, uSimple: { value: 0 }, ...ENVU(), uTex: U.tex, uCloudF: U.cloud,
-    tEnvN: { value: hdr('hdri/noite_urbana/hdri.hdr') }, tEnvO: { value: hdr('hdri/dia_nublado/hdri.hdr') }, tEnvS: { value: hdr('hdri/dia_sol/hdri.hdr') },
+    tPano: PANO,
     tWcon: { value: tex('tex/concreto/cor.jpg', true) }, tWreb: { value: tex('tex/reboco/cor.jpg', true) }, tWpas: { value: tex('tex/pastilha/cor.jpg', true) }, tWgra: { value: tex('tex/granito/cor.jpg', true) },
     tDoor: { value: tex('tex/porta_aco/cor.jpg', true) }, tGlass: { value: tex('acg/fachada_a/cor.jpg', true) }, tFarE: { value: tex('acg/fachada_b/emissao.jpg', true) },
     uPoi: { value: POIS.map(([x, sd, cat, hw]) => new THREE.Vector4(x, sd, cat, hw)) }, uPoiB: { value: POIS.map((p) => p[4] ?? -1) }, tLote: { value: loteTex() } },
@@ -112,12 +113,9 @@ const facadeMat = new THREE.ShaderMaterial({
     uniform float uTime, uFlash, uSimple; uniform sampler2D uSigns, tLote; uniform vec4 uPoi[NPOI]; uniform float uPoiB[NPOI];
     ${NOISE} ${LAMP} ${LEDG} ${FOGU}
     ${EQUI}
-    uniform sampler2D tEnvN, tEnvO, tEnvS, tWcon, tWreb, tWpas, tWgra, tDoor, tGlass, tFarE; uniform float uTex, uCloudF;
+    uniform sampler2D tPano, tWcon, tWreb, tWpas, tWgra, tDoor, tGlass, tFarE; uniform float uTex, uCloudF;
     // o que o vidro reflete: de dia o céu fotografado (HDRI), à noite o brilho da cidade com um resto das luzes do panorama noturno
-    vec3 skyRef(vec3 r){ vec3 c = mix(uFogColor*1.25, uFogColor*.8, smoothstep(0.,.7,r.y)); c += (vec3(.07,.074,.082)*uLampOn + uAmb*.12*uDay)*smoothstep(.05,-.5,r.y);
-      if(uTex > .5){ vec2 q = equi(r); c += min(textureLod(tEnvN, q, 4.).rgb, vec3(4.))*.05*(1.-uDay);
-        if(uDay > .01){ vec3 d = min(mix(textureLod(tEnvS, q, 3.).rgb, textureLod(tEnvO, q, 3.).rgb, uCloudF), vec3(8.))*.8*uAmb/(dot(uAmb,vec3(.333))+1e-3)*.75; c = mix(c, d, uDay*smoothstep(-.02,.12,r.y)); } }
-      return c; }
+    vec3 skyRef(vec3 r){ vec3 c = min(textureLod(tPano, equi(vec3(r.x, max(r.y, .01), r.z)), 1.5).rgb, vec3(6.)); vec3 rua = uAmb*.22 + uSunCol*max(uSunDir.y, 0.)*.05 + vec3(.07,.074,.082)*uLampOn; return mix(rua, c, smoothstep(-.04, .05, r.y)); }
     vec3 pal(float t){ return .55+.45*cos(6.2831*(t+vec3(0.,.33,.67))); }
     float n2(vec2 p){ return vnoise(p)*.65 + vnoise(p*2.3+7.)*.35; }
     vec3 signTex(float idx, vec2 sv){ float cx = mod(idx,4.), cy = floor(idx/4.); return texture2D(uSigns, vec2((cx+sv.x)/4., 1.-(cy+1.-sv.y)/16.)).rgb; }
@@ -131,10 +129,10 @@ const facadeMat = new THREE.ShaderMaterial({
       vec3 N = normalize(vN); vec3 Vv = cameraPosition - vW; float dist = length(Vv); vec3 V = Vv/dist;
       float h1 = hash21(vec2(seed*91.7,3.1)), h2 = hash21(vec2(seed*37.3,9.2)), h3 = hash21(vec2(seed*11.3,5.5));
       // luz: brilho do céu nublado, postes, LED da FIESP e o rebatido quente da rua
-      vec3 light = uAmb*mix(.5,1.35,N.y*.5+.5) + sunLight(N)*sunShadow(vW + N*.12) + lampLight(vW,N)*.32 + ledLight(vW,N)
+      vec3 light = ambiente(vW, N)*1.1 + sunLight(N)*sunShadow(vW, N) + lampLight(vW,N)*.32 + ledLight(vW,N)
         + vec3(.082,.086,.094)*uLampOn*exp(-max(vW.y,0.)/9.)*(1.-abs(N.y)) + uFlash*vec3(.5,.56,.72)*(.8+.5*N.y);
-      light *= mix(1., 3., uDay);   // as cores das paredes foram acertadas para a noite; de dia a fachada precisa do ganho para não ficar preta
-      vec3 col;
+      light *= mix(1., 1.9, uDay);   // as cores das paredes foram acertadas para a noite; de dia a fachada precisa do ganho para não ficar preta
+      vec3 col; float espK = 0.;
       if(style == 8){
         col = (h1 < .5 ? vec3(.9,.95,1.) : (h1 < .8 ? vec3(1.,.8,.5) : vec3(.5,.7,1.)))*1.4*mix(.2,1.,uLampOn);
       } else if(style == 9){
@@ -150,7 +148,7 @@ const facadeMat = new THREE.ShaderMaterial({
         vec3 alb = mix(vec3(.05,.05,.052), vec3(.09,.085,.08), h1)*(.7+.5*g);
         col = alb*light*mix(1.,.5,pd) + skyRef(reflect(-V,N))*pd*(.04+.96*pow(1.-max(V.y,0.),5.));
       } else if(N.y < -.5){
-        col = vec3(.04,.034,.027)*(.4+.6*exp(-max(vW.y,0.)/6.))*(1.+7.*uDay);
+        col = vec3(.3,.29,.27)*light*.5;
       } else {
         vec3 T = normalize(cross(vec3(0.,1.,0.),N));
         bool gf = style==4;
@@ -348,7 +346,7 @@ const facadeMat = new THREE.ShaderMaterial({
             }
           }
           room *= mix(1., gf ? .85 : .2, uDay);          // de dia o interior dos andares some atrás do reflexo do céu; o das lojas, que é iluminado, continua aparecendo
-          vec3 glass = room*(1.-fr) + skyRef(Rg)*fr*1.3 + uSunCol*pow(max(dot(Rg,uSunDir),0.),220.)*1.5;
+          vec3 glass = room*(1.-fr) + skyRef(Rg)*fr*1.3 + uSunCol*pow(max(dot(Rg,uSunDir),0.),420.)*3.*sunShadow(vW, N);
           // pele de vidro: cada painel pega o tom do painel correspondente numa foto de fachada envidraçada
           if(uTex > .5 && style == 1){ vec3 gt = textureGrad(tGlass, c/vec2(16.,10.), wx/(cs*vec2(16.,10.)), wy/(cs*vec2(16.,10.))).rgb*12.; glass = glass*mix(vec3(1.), gt, .65) + gt*light*.012; }
           glass *= gtint;
@@ -370,7 +368,7 @@ const facadeMat = new THREE.ShaderMaterial({
           if(gf && !shut && !garage) frame = max(frame, 1.-smoothstep(.03,.06,min(abs(f.x-.36),abs(f.x-.68))*cs.x));
           glass = mix(glass, (garage ? vec3(.5,.4,.05)*step(.5,fract((f.x+f.y)*6.)) + vec3(.03) : vec3(.05,.052,.056))*light, frame*(1.-kd));
           glass *= 1.-.3*smoothstep(.8,1.,w.y)*(1.-kd);
-          col = mix(wall, glass, win);
+          col = mix(wall, glass, win); espK = win*(1.-kd)*.9;
         }
         if(gf && !garage && !lobby && f.y > .76 && showSign > .5){
           vec2 sv = vec2((f.x-.06)/.88, (f.y-.79)/.17);
@@ -382,7 +380,7 @@ const facadeMat = new THREE.ShaderMaterial({
         }
       }
       float fg = max(fogAmt(dist), smoothstep(115.,205.,vW.y)*.96);
-      gl_FragColor = vec4(mix(col,uFogColor,fg),1.);
+      gl_FragColor = vec4(mix(col,uFogColor,fg), 1. - espK*(1. - fg));
     }`,
 });
 // pré-passe de profundidade: cada pixel de fachada é sombreado uma vez só, por mais prédios que haja atrás
@@ -989,7 +987,7 @@ export function buildCity(scene, camera){
     concrete: stdFoto(0x77746e, 'tex/concreto', { roughness: .78 }, true),
     stone: stdFoto(0x4a4640, 'tex/concreto_piso', { roughness: .85 }),
     iron: stdFoto(0x0b0c0d, 'acg/porta_enrolar', { roughness: .45, metalness: .6 }),
-    red: stdFoto(0xc2141d, 'tex/concreto', { roughness: .45, emissive: 0x3a0608 }),
+    red: stdFoto(0xa5170f, 'tex/concreto', { roughness: .5, emissive: 0x140203 }),
     lampHead: glow(7.7, 8.5, 9), downLight: glow(7, 6, 4.4), warmStrip: glow(1.0, .78, .48), lobbyGlow: glow(.5, .4, .26),
     glass: new THREE.MeshStandardMaterial({ color: 0x9fb4c0, roughness: .05, metalness: .2, transparent: true, opacity: .16, depthWrite: false }),
     metro: new THREE.MeshBasicMaterial({ map: textTex('METRÔ', '#0b2a6b', '#fff'), color: new THREE.Color(2.2, 2.2, 2.2) }),
@@ -1087,7 +1085,7 @@ export function buildCity(scene, camera){
         #ifndef SO_FUNDO
         vec3 N = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
         float sn_ = dot(N,uSunDir);
-        vec3 light = uAmb*(.55+.75*max(N.y,0.)) + uSunCol*(max(sn_,0.)*.55 + max(-sn_,0.)*.16) + lampLight(w.xyz, N)*.22 + lampGlow(w.xyz)*.05 + parkLight(w.xyz)*.35 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
+        float shF = uDay > .01 ? sunShadow(w.xyz + uSunDir*.9, N) : 1.; vec3 light = ambiente(w.xyz, normalize(N + vec3(0.,.6,0.)))*1.25 + uSunCol*shF*(max(sn_,0.)*.62 + max(-sn_,0.)*.3) + lampLight(w.xyz, N)*.22 + lampGlow(w.xyz)*.05 + parkLight(w.xyz)*.35 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
         vL = light*(.75+.6*vS)*mix(2.2,.62,uDay); vF = fogAmt(length(cameraPosition - w.xyz));
         #endif
         gl_Position = projectionMatrix*viewMatrix*w; }`;
@@ -1106,7 +1104,7 @@ export function buildCity(scene, camera){
       defines: bark ? { CASCA: 1 } : {},
       vertexShader: LAMP + LEDG + FOGU + `uniform float uFlash; uniform vec3 uTint; varying vec3 vC; varying float vF; varying vec3 vP; varying vec3 vNl;
         void main(){ vec4 w = modelMatrix*instanceMatrix*vec4(position,1.); vec3 N = normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
-          vec3 light = uAmb*(.5+.6*max(N.y,0.)) + sunLight(N)*.8*sunShadow(w.xyz + N*.3) + lampLight(w.xyz, N)*.32 + parkLight(w.xyz)*.5 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
+          vec3 light = ambiente(w.xyz, N) + sunLight(N)*.8*sunShadow(w.xyz, N) + lampLight(w.xyz, N)*.32 + parkLight(w.xyz)*.5 + ledLight(w.xyz,N) + uFlash*vec3(.5,.56,.72);
           vC = uTint*light; vP = position; vNl = normal; vF = fogAmt(length(cameraPosition - w.xyz)); gl_Position = projectionMatrix*viewMatrix*w; }`,
       fragmentShader: `uniform vec3 uFogColor; uniform sampler2D uBark; uniform float uTex; varying vec3 vC; varying float vF; varying vec3 vP; varying vec3 vNl;
         void main(){ vec3 c = vC;
@@ -1117,7 +1115,7 @@ export function buildCity(scene, camera){
             c = vC*mix(vec3(.2), t*3.4*mix(.75, 1.1, smoothstep(0., 2.5, vP.y)), uTex);     // pé do tronco mais escuro, como na rua
           #endif
           gl_FragColor = vec4(mix(c, uFogColor, vF), 1.); }` });
-    const core = mk(coreG, woodMat(.012, .03, .014), -5, 'troncos'), trunk = mk(trunkG, woodMat(.26, .24, .21, tex('tex/casca/cor.jpg', true)), -2, 'troncos');
+    const core = mk(coreG, woodMat(.019, .04, .016), -5, 'troncos'), trunk = mk(trunkG, woodMat(.26, .24, .21, tex('tex/casca/cor.jpg', true)), -2, 'troncos');
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), TM = [];
     T.forEach(([x, z, s], i) => {
       const sy = s * (.9 + R() * .3);
@@ -1137,6 +1135,7 @@ export function buildCity(scene, camera){
       core.count = trunk.count = m; core.instanceMatrix.needsUpdate = trunk.instanceMatrix.needsUpdate = true;
       nearC.count = nearD.count = a; farC.count = farD.count = b; nearC.instanceMatrix.needsUpdate = farC.instanceMatrix.needsUpdate = true;
     };
+    scene.userData.folhasSombra = { geo: leafG, M: TM, mapa: leafU.uLeaf.value };
     updateTrees({ x: 0, y: 99, z: 0 }, 45);
     const bars = []; for (const [a, b] of [[PX0, -3.2], [3.2, PX1]]) for (let x = a; x <= b; x += .33) bars.push(x);
     const bar = new THREE.InstancedMesh(cyl(.022, .022, 2.1, 5), MAT.iron, bars.length);

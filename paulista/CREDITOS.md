@@ -208,3 +208,66 @@ Todas CC0; o crédito fica por respeito a quem gravou. Cortadas e niveladas pelo
 | `carro/partida-dificil.mp3` | [Car: Difficult Start (Peugeot 106)](https://bigsoundbank.com/detail-0872.html) (872) | Joseph Sardin | BigSoundBank |
 | `carro/partida-gasto.flac` | [Car, Starting and Departure (Citroën Saxo 1.1)](https://bigsoundbank.com/detail-0189.html) (189) | Joseph Sardin | BigSoundBank |
 | `carro/partida-popular.flac` | [Small gasoline engine (Peugeot 107 1.0)](https://bigsoundbank.com/detail-0966.html) (966) | Joseph Sardin | BigSoundBank |
+
+## MASP novo (v65), pasta `obra/`
+| O quê | De quem | Licença |
+|---|---|---|
+| `dados/quadra1.json` (lote, altura, ladeira, largura, árvore, poste) | GeoSampa, Prefeitura de São Paulo, pelo levantamento em `campo/cidade` | **CC BY-SA 4.0**, liberado pelo Victor em 28/12. Texto em `dados/LICENCA.md` |
+| Dois contornos em `quadra1.json`; `dados/augusta-exemplo.json` | © colaboradores do OpenStreetMap | ODbL 1.0 |
+| `tex/c*.webp`, `tex/n*.webp` | Poly Haven: Painted Plaster Wall (Amal Kumar), Concrete Wall 008 (Charlotte Baglioni, Dario Barresi), Granite Tile, Concrete Pavement e Leafy Grass (Charlotte Baglioni), Metal Plate, Asphalt 02, Concrete Floor 02, Cobblestone Floor 08 e Bark Brown 02 (Rob Tuytel), Corrugated Iron (Dimitrios Savva, Jenelle van Heerden); ambientCG: Facade 005, Tiles 074, Corrugated Steel 005 (Lennart Demes) | CC0 1.0. Cor média igualada e recomprimida |
+| `tex/c14` a `c17`, `n14` a `n17` | Poly Haven: [concrete_wall_007](https://polyhaven.com/a/concrete_wall_007), [concrete_wall_006](https://polyhaven.com/a/concrete_wall_006), [dirty_concrete](https://polyhaven.com/a/dirty_concrete), [gravel_concrete_03](https://polyhaven.com/a/gravel_concrete_03), pela seleção de `campo/letreiros` | CC0 1.0 |
+| `tex/n18.webp` (ruído) e a receita de concreto de forma e vidro em `js/material.js` | Diretor de Materiais, `campo/letreiros/masp/materiais.js` | nosso |
+| `tex/sala_*`, `tex/prof_*`, `letreiros`, `pixo`, `placas`, `folhas_*`, todo o código e a geometria | nosso | |
+| Letras dos letreiros (só o desenho, a fonte não está aqui) | Lobster, Alfa Slab One, Shrikhand, Monoton, Bungee, Bebas Neue, Abril Fatface, Righteous, Anton, Limelight | SIL OFL 1.1 |
+| three.js r160 (carregado do jsDelivr) | autores do three.js | MIT |
+
+Marcas e grupos de pixo são inventados. Nada do Google foi consultado.
+
+Licença dos dados e da malha derivada: `dados/LICENCA.md` e `malha/LICENCA.md`.
+
+- `dados/masp.json`: contornos e alturas © colaboradores do OpenStreetMap, ODbL (openstreetmap.org/copyright).
+
+## Luz (v65), pasta `js/luz/`
+- Código, nuvens, céu, ruído, lua e ícones: feitos aqui, por código. Nenhuma foto, textura ou modelo novo entrou.
+- **Curva de cinema AgX:** desenho de Troy Sobotka; aproximação polinomial de Benjamin Wrensch (MIT); matrizes como no three.js (MIT).
+- **Coeficientes do ar** (Rayleigh, Mie, ozônio): valores publicados por Sébastien Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (2020). Usei os números, não o código.
+- **Sol e lua:** fórmulas de baixa precisão do Astronomical Almanac. **Estrelas:** posições de catálogo (dado de domínio público), 40 mais brilhantes.
+- three.js r160 (MIT). O jogo mostrado em `ver.html` usa os materiais e modelos dele, creditados em `paulista/CREDITOS.md`.
+
+## Asfalto, trinca, grão e folhas (v65), pasta `letreiros/`
+### Fotos escaneadas, todas CC0 1.0
+| Arquivo | Origem | Endereço |
+|---|---|---|
+| `fonte/reboco_*` | ambientcg | https://ambientcg.com/a/PaintedPlaster017 |
+| `fonte/reboco_velho_*` | ambientcg | https://ambientcg.com/a/PaintedPlaster015 |
+| `fonte/madeira_*` | ambientcg | https://ambientcg.com/a/Wood027 |
+| `fonte/madeira_pintada_*` | polyhaven | https://polyhaven.com/a/wood_peeling_paint_weathered |
+| `fonte/tijolo_*` | polyhaven | https://polyhaven.com/a/red_brick |
+| `fonte/xadrez_piso_*` | ambientcg | https://ambientcg.com/a/Tiles012 |
+| `fonte/calcada_*` | ambientcg | https://ambientcg.com/a/PavingStones112 |
+| `fonte/cimento_*` | ambientcg | https://ambientcg.com/a/Concrete036 |
+| `fonte/granilite_*` | ambientcg | https://ambientcg.com/a/Terrazzo005 |
+| `fonte/azulejo_*` | ambientcg | https://ambientcg.com/a/Tiles133A |
+| `fonte/papel_*` | ambientcg | https://ambientcg.com/a/Paper003 |
+| `fonte/forma_a_*` | polyhaven | https://polyhaven.com/a/concrete_wall_007 |
+| `fonte/forma_b_*` | polyhaven | https://polyhaven.com/a/concrete_wall_006 |
+| `fonte/sujo_c_*` | polyhaven | https://polyhaven.com/a/dirty_concrete |
+| `fonte/grao_c_*` | polyhaven | https://polyhaven.com/a/gravel_concrete_03 |
+| `fonte/asfalto_h_*` | ambientcg | https://ambientcg.com/a/Asphalt031 |
+| `fonte/trinca_c_*` | polyhaven | https://polyhaven.com/a/cracked_concrete_02 |
+
+A escala em metros de cada foto está em `js/mat.js` e foi estimada pelo desenho (tamanho do tijolo, da laje), não medida.
+
+### Letras, todas OFL (licença ao lado, em `letras/`)
+Lobster, Abril Fatface, Pacifico, Caveat Brush, Bebas Neue; Red Hat Display vem de `campo/marca/letras/`.
+
+O tubo "Vinhos" usa a letra de traço único **Hershey Script Simplex**, criada pelo Dr. A. V. Hershey no U.S. National Bureau of Standards; formato de James Hurt, Cognition, Inc.
+
+### Desenho
+Placa, luminoso, dourado da porta, toldo e lousa: Marca (`campo/marca/letreiros/cantina-tia-zuleika.svg`). Cardápio, cartões, rótulos e quadros: nossos, em `ferramentas/cantina.py`. Nenhuma marca real, nenhuma foto da internet no arquivo.
+
+### Tramas de roupa (`tecido/`)
+Fio, ponto, relevo e aspereza: desenhados em código (`ferramentas/trama.py`). De foto CC0 saem só o tom de longe (`tom.webp`: Poly Haven `denim_fabric_03`, `jogging_melange`, `cotton_jersey`) e o grão do couro (ambientCG `Leather037`). Licença CC0 1.0 nos dois sites.
+
+### Folha de árvore (`folha/`)
+Lâmina e nervura da foto `Leaf001` (ambientCG, CC0 1.0), frente e verso; contorno, ramo e disposição desenhados em código (`ferramentas/folha.py`).

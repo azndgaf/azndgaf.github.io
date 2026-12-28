@@ -1,13 +1,13 @@
 // O carro nosso inteiro, com os materiais de verdade (campo/carros/texturas), para quem o jogador dirige ou tem encostado: no máximo 2 por vez.
 // A malha vem de tools/carros/nosso0.mjs, já nos eixos do jogo. A chapa amassa com a MESMA lista de pancadas do resto do jogo (js/dano.js) e solta as mesmas peças (js/solta.js).
-import { THREE, U, lit } from './shared.js?v=64';
-import { abre, criaMateriais, pronto } from './materiais.js?v=64';
-import { criaPintura, texturasPintura } from './pintura.js?v=64';
-import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=64';
-import { agua } from './agua.js?v=64';
+import { THREE, U, lit } from './shared.js?v=65';
+import { abre, criaMateriais, pronto } from './materiais.js?v=65';
+import { criaPintura, texturasPintura } from './pintura.js?v=65';
+import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=65';
+import { agua } from './agua.js?v=65';
 import './paineis.js';
-import { casca } from './dano.js?v=64';
-import { matrizPeca } from './solta.js?v=64';
+import { casca } from './dano.js?v=65';
+import { matrizPeca } from './solta.js?v=65';
 const TEX = 'assets/carros/tex/', I4 = new THREE.Matrix4();
 async function leCheio(url){
   let b = await (await fetch(url)).arrayBuffer(); const g = new Uint8Array(b, 0, 2); if (g[0] === 0x1f && g[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -28,13 +28,13 @@ const naRua = (m) => { if (m.userData._rua) return m; const ob = m.onBeforeCompi
 const nomeChave = (n) => n;      // mesmas chaves de js/solta.js: capo, portaF-1, retro1...
 export async function fazCheio(scene, info, chaveDe){
   await abre(TEX); const D = await leCheio(`assets/carros/${info.id}.c.pac`), paraEles = new THREE.Matrix4().set(0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, D.cz, 0, 0, 0, 1);      // do espaço do jogo para o do ateliê, onde as texturas foram medidas
-  const M = criaMateriais(TEX, { pintura: 'prata', epoca: '2014', pneu: info.pneuTex || '175_70_r13', banda: 'comum', roda: 'aco', placa: 'mercosul', placaN: 3 }), tp = texturasPintura(TEX); await Promise.all([pronto(), tp.pronto]);
+  const M = criaMateriais(TEX, { pintura: 'prata', epoca: '2014', pneu: info.pneuTex || '175_70_r13', banda: 'comum', roda: 'aco', placa: 'mercosul', placaN: 3, painelLarg: 1024 }), tp = texturasPintura(TEX); await Promise.all([pronto(), tp.pronto]);
   for (const k in M) if (M[k].userData && M[k].userData._tri) M[k].userData._tri.uPeca.value = paraEles;
   const lampDe = (f) => D.lamp.filter(f), vec6 = () => Array.from({ length: 6 }, () => new THREE.Vector4(0, -9, 0, 0)), comuns = {}; const comum = (n) => comuns[n] || (comuns[n] = naRua(M[n]));
   const eF = (d) => d.startsWith('farol'), eL = (d) => d.startsWith('lanterna'), dir = (d) => /_d$/.test(d) ? 1 : 0;
   function vaga(){      // um carro na tela: raiz, materiais que mudam de carro para carro e a lataria própria quando ele bate
     const raiz = new THREE.Group(); raiz.matrixAutoUpdate = false; raiz.visible = false; raiz.userData.part = 'carros'; scene.add(raiz);
-    const pint = naRua(criaPintura({ tipo: 'metalica', cor: 0xb9bcbe, frente: 'x', borda: true, golpes: true, rodas: [info.rodas[0][0], info.rodas[0][1], info.rodas[2][0], info.rodas[2][1]], raioRoda: info.rodas[0][3] + .03 }, tp)), P = pint.userData.pintura; if (M.lente_re.userData._vidro && !M.lente_re.userData._baixou){ M.lente_re.userData._vidro.uTinta.value.multiplyScalar(.34); M.lente_re.userData._baixou = 1; }
+    const pint = naRua(criaPintura({ tipo: 'metalica', cor: 0xb9bcbe, frente: 'x', borda: true, golpes: true, rodas: [info.rodas[0][0], info.rodas[0][1], info.rodas[2][0], info.rodas[2][1]], raioRoda: info.rodas[0][3] + .03 }, tp)), P = pint.userData.pintura; if (M.lente_re.userData._vidro && !M.lente_re.userData._baixou){ M.lente_re.userData._vidro.uTinta.value.multiplyScalar(.12); M.lente_re.color.multiplyScalar(.45); M.lente_re.userData._baixou = 1; }
     const LF = lampDe((l) => l.nome === 'bulbo' && eF(l.dono)).slice(0, 6), LT = lampDe((l) => l.nome === 'bulbo' && eL(l.dono)).slice(0, 6), LR = lampDe((l) => l.nome === 'ambar' && eL(l.dono)).slice(0, 6), foco = vec6(), lF = vec6(), lT = vec6(), lR = vec6(), zF = { value: new THREE.Color(0, 0, 0) }, zT = { value: new THREE.Color(0, 0, 0) }, zR = { value: new THREE.Color(0, 0, 0) };
     LF.forEach((l, i) => { foco[i].set(...l.p, 0); lF[i].set(...l.p, 1); }); LT.forEach((l, i) => lT[i].set(...l.p, 1)); LR.forEach((l, i) => lR[i].set(...l.p, 1));
     const vid = (n, L, z) => naRua(M[n].userData._vidro ? vidroDaPeca(M[n], paraEles, L ? { uLamp: { value: L }, uLuz: z } : {}, true) : M[n].clone()), bul = (n) => { const m = naRua(M[n].clone()); m.emissive.set(0, 0, 0); return m; };
@@ -53,7 +53,7 @@ export async function fazCheio(scene, info, chaveDe){
     const A = new THREE.Matrix4(), B = new THREE.Matrix4(), q = new THREE.Quaternion(), ez = new THREE.Vector3(0, 0, 1), ey = new THREE.Vector3(0, 1, 0), v1 = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3(), eV = new THREE.Vector3(...info.eixoVolante).normalize(), q2 = new THREE.Quaternion(), cor = new THREE.Color();
     S.poe = (c, Mc, luz) => {
       if (S.dono !== c){ S.dono = c; S.feitos = 0; S.pv = -1; if (S.k){ S.k = null; S.geo.dispose(); } S.geo = D.geo; cor.setHex(c.col); pint.color.copy(cor).multiplyScalar(.8); pint.metalness = c.metal ? .66 : 0; pint.roughness = c.metal ? .40 : .52; pint.specularIntensity = c.metal ? 1 : .1; P.floco.value = c.metal ? .55 : 0; P.flop.value = c.metal ? .62 : 0; if (meus.pintura_fosca) meus.pintura_fosca.color.copy(cor).multiplyScalar(1.5);
-        P.sujeira.value = c.dirt * .55; P.poeira.value = c.dirt * .4; P.barro.value = Math.max(0, c.dirt - .5) * .5; P.risco.value = c.age * .3; P.pingo.value = c.dirt * .3; P.queimado.value = Math.max(0, c.age - .55) * .9; P.ferrugem.value = Math.max(0, c.age - .6) * .8; P.lascado.value = c.age * .35; }
+        P.sujeira.value = c.dirt * .32; P.poeira.value = c.dirt * .3; P.barro.value = Math.max(0, c.dirt - .5) * .5; P.risco.value = c.age * .18; P.pingo.value = c.dirt * .1; P.queimado.value = Math.max(0, c.age - .55) * .9; P.ferrugem.value = Math.max(0, c.age - .8) * .8; P.lascado.value = Math.max(0, c.age - .75) * .35; }
       const G = c.golpes || []; if (S.feitos < G.length){ if (!S.k){ S.k = casca(THREE, D.geo, info); const g = S.k.g; for (const a of ['aInst', 'aMov', 'aRod4', 'aSus4', 'aDano', 'color', 'aRoda']) g.deleteAttribute(a); g.setAttribute('uv', D.geo.attributes.uv); g.setAttribute('borda', D.geo.attributes.borda); g.setAttribute('dTinta', new THREE.BufferAttribute(new Float32Array(D.K.length), 1).setUsage(THREE.DynamicDrawUsage)); S.geo = g; S.pv = -1; }
         for (; S.feitos < G.length; S.feitos++) S.k.aplica(G, G[S.feitos]); const t = S.geo.attributes.dTinta, C = S.k.C; for (const p of D.partes) if (p.mat === 'pintura') for (let i = p.ini; i < p.ini + p.n; i++) t.array[i] = Math.pow(C[i] / .45, 1.5) * .52; t.needsUpdate = true; }
       if (S.pv !== (c.pecasV || 0)) monta(c); raiz.visible = true;

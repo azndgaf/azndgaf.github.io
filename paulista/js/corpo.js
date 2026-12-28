@@ -1,8 +1,8 @@
 // O corpo do jogador (recado EG 1): o mesmo boneco completo da rua, com esqueleto próprio. Parado, caminhada, trote e corrida se misturam pela velocidade, com os pés no mesmo compasso,
 // e o ciclo avança pelos metros andados (o pé não desliza). O corpo vira para onde anda. Os números de cada animação ficam em data/corpo.json.
-import { THREE, std } from './shared.js?v=64';
+import { THREE, std } from './shared.js?v=65';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { glb } from './assets.js?v=64';
+import { glb } from './assets.js?v=65';
 const DIR = 'assets/pessoas/', volta = (a) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
 export async function fazCorpo(scene, quem){
   const ficha = (await (await fetch('data/corpo.json')).json())[quem], lista = (await (await fetch(DIR + 'pessoas.json')).json()).avatares, info = lista.find((a) => a.nome === ficha.avatar), gl = new GLTFLoader(), tl = new THREE.TextureLoader();

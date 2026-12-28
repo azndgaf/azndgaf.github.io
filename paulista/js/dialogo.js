@@ -1,7 +1,7 @@
 // O nosso personagem fala (recados CV, DU e DW): conversa em até três etapas com quem passa (tecla E) e pensamentos que só o jogador ouve.
 // Falas do jogador: data/falas_<personagem>.json, gravadas em assets/voz/<personagem>/. Respostas: data/respostas.json, gravadas em assets/voz/respostas/ (cada pessoa usa sempre a mesma voz).
 // A fala do jogador não tem posição no espaço (centro, um pouco mais de grave); a resposta vem 250 a 400 ms depois, presa a quem fala. Nada aqui usa nome real.
-import { VELHOS, MADUROS } from './gerador.js?v=64';
+import { VELHOS, MADUROS } from './gerador.js?v=65';
 const VOZ = 'assets/voz/', VINTE = 20 * 60000;
 // quem é mais velho entre os avatares (julgado pelas fichas): só eles usam as vozes de idoso, e só elas
 // jeito de falar (js/falas.js): que situação do jeito responde a cada chave de resposta

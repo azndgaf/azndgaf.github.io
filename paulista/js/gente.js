@@ -1,7 +1,7 @@
 // Gente que anda a qualquer distância (recado DZ): a caminhada de cada avatar fica assada em textura (posição e normal de cada vértice em 32 linhas por movimento) e o shader lê a linha certa por pessoa.
 // Uma versão leve (~1500 triângulos) e uma mais leve (~420) com os mesmos vértices: todo mundo sai em duas chamadas de desenho, sem esqueleto no processador.
 // O pé não escorrega por construção: as linhas da caminhada são espaçadas pela distância que o pé de apoio percorre, e a fase de cada pessoa vem dos metros andados.
-import { THREE, U, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=64';
+import { THREE, U, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=65';
 export const NF = 32, ANDA = 0, RAPIDO = 1, PARADO = 2;
 const DIR = 'assets/pessoas/';
 async function abre(url){ const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); let b = await r.arrayBuffer(); const g = new Uint8Array(b, 0, 2); if (g[0] === 0x1f && g[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -74,13 +74,13 @@ export async function fazGente(scene, AVATARS, CLIPS, NMAX){
       float cy = cos(ang), sy = sin(ang); p.xz = vec2(cy*p.x + sy*p.z, -sy*p.x + cy*p.z); n.xz = vec2(cy*n.x + sy*n.z, -sy*n.x + cy*n.z);
       vec3 w = iOnde.xyz + p; n = normalize(n); vUv = vec3(texelFetch(tUv, ivec3(v, 0, a), 0).xy, float(a)); vE = iMais.w;
       float sh = uDay > .01 ? sunShadow(iOnde.xyz + vec3(0., 1.1, 0.)) : 1.;
-      vL = lampLight(w, n)*.44 + vitrineLight(w, n) + parkLight(w)*.5 + ledLight(w, n) + (sunLight(n)*1.05*sh + uAmb*(mix(.35, .9, n.y*.5 + .5) + .12))*uDay + vec3(.05, .047, .055)*(1. - uDay);
+      vL = lampLight(w, n)*.44 + vitrineLight(w, n) + parkLight(w)*.5 + ledLight(w, n) + sunLight(n)*sh*uDay + ambiente(w, n)*mix(.5, 1.05, uDay) + vec3(.05, .047, .055)*(1. - uDay);
       vF = fogAmt(length(cameraPosition - w)); gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`;
   const FRAG = `precision highp sampler2DArray; uniform sampler2DArray tCor; uniform vec3 uFogColor; varying vec3 vUv; varying vec3 vL; varying float vF, vE;
     void main(){ float q = fract(52.9829189*fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); if(vE > 0. ? q < vE : (vE < 0. && q >= -vE)) discard;
       vec4 t = texture(tCor, vUv); if(vUv.x > .6667 && t.a < .4) discard; gl_FragColor = vec4(mix(t.rgb*vL, uFogColor, vF), 1.); }`;
   const cria = (tInd, nVert) => { const g = new THREE.InstancedBufferGeometry(), at = {}; g.setAttribute('position', new THREE.BufferAttribute(new Uint8Array(nVert * 3), 3)); for (const k of ['iOnde', 'iPose', 'iMais', 'iQueda', 'iPe']) g.setAttribute(k, at[k] = new THREE.InstancedBufferAttribute(new Float32Array(NMAX * 4), 4).setUsage(THREE.DynamicDrawUsage)); g.instanceCount = 0;
-    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...comum, tInd: { value: tInd } }, vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide })); m.frustumCulled = false; m.userData.part = 'pedestres'; m.visible = false; scene.add(m); return { m, g, at, n: 0, nr: 0 }; };
+    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...comum, tInd: { value: tInd } }, vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide })); m.userData.matSombra = new THREE.ShaderMaterial({ uniforms: { ...comum, tInd: { value: tInd } }, vertexShader: VERT.replace(/float sh = [\s\S]*?vF = [^;]*; gl_Position/, 'vL = vec3(0.); vF = 0.; gl_Position'), fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }', side: THREE.DoubleSide, colorWrite: false }); m.frustumCulled = false; m.userData.part = 'pedestres'; m.visible = false; scene.add(m); return { m, g, at, n: 0, nr: 0 }; };
   const niveis = [cria(tI0, N0), cria(tI1, N1)];
   const poe = (L, x, y, z, ang, e, a, sc, fade, cai, caiYaw, pe, gi) => { const k = L.n++; if (k >= NMAX) return; const o = k * 4, { iOnde, iPose, iMais, iQueda, iPe } = L.at; iOnde.array[o] = x; iOnde.array[o + 1] = y; iOnde.array[o + 2] = z; iOnde.array[o + 3] = ang; iPose.array[o] = e.a; iPose.array[o + 1] = e.fa; iPose.array[o + 2] = e.b; iPose.array[o + 3] = e.fb; iMais.array[o] = e.w; iMais.array[o + 1] = a; iMais.array[o + 2] = sc; iMais.array[o + 3] = fade; iQueda.array[o] = cai; iQueda.array[o + 1] = caiYaw; iPe.array[o] = pe[0]; iPe.array[o + 1] = pe[1]; iPe.array[o + 2] = pe[2]; iPe.array[o + 3] = pe[3]; iQueda.array[o + 2] = gi[0]; iQueda.array[o + 3] = gi[1]; };
   return { tabs, niveis, poe, tela, LV, tri: [N0 / 3, N1 / 3], levs,

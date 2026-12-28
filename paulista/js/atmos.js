@@ -1,5 +1,5 @@
 // Atmosfera: céu nublado com o brilho da cidade, halos, cones de luz, chuva em camadas, respingos e vapor.
-import { THREE, R, NOISE, LAMP, U, ENVU, halos, lamps, MASP } from './shared.js?v=64';
+import { THREE, R, NOISE, LAMP, U, ENVU, halos, lamps, MASP } from './shared.js?v=65';
 
 const haloMat = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -48,7 +48,7 @@ export function makeAtmosphere(scene, vents){
         if(h < 0.) col = uFogColor;
         gl_FragColor = vec4(col,1.); }`,
   }));
-  sky.frustumCulled = false; sky.renderOrder = 10; sky.userData.part = 'ceu'; scene.add(sky);       // por último: só pinta onde não há prédio
+  sky.frustumCulled = false; sky.renderOrder = 10; sky.userData.part = 'ceu';       // por último: só pinta onde não há prédio
 
   haloPoints(scene, halos);
   // halos que se movem (faróis, semáforos, helicóptero)

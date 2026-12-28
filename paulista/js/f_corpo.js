@@ -4,7 +4,7 @@
 //  C) levantando: da pose em que caiu, por apoios (mãos e joelhos, um joelho, de pé).
 // Referências: Hof (centro de massa extrapolado), Hsiao-Wecksler/Thiaux (limites de inclinação), Yin e outros (SIMBICON), Zordan e Hodgins (reação com captura de movimento).
 // REGRA DA CASA: criança (crianca: true) nunca vira alvo nem sofre dano. Todas as funções de pancada devolvem sem fazer nada e o carro não a toca: ela é tirada do caminho.
-import { G, GRAU, lim, suave } from './f_nucleo.js?v=64'; import { Ragdoll, molde, ESQ, IX, PECAS, alvoJunta, sep, qm, qc, qe, qv, qs, qn } from './f_ragdoll.js?v=64';
+import { G, GRAU, lim, suave } from './f_nucleo.js?v=65'; import { Ragdoll, molde, ESQ, IX, PECAS, alvoJunta, sep, qm, qc, qe, qv, qs, qn } from './f_ragdoll.js?v=65';
 // reação e passo de adulto jovem, medidos em soltura de inclinação (ISB 2005, resumo 0430): [reação s, tempo de passo s, passo máximo m]
 export const PASSO = { frente: [.153, .238, 1.03], lado: [.21, .184, .69], tras: [.206, .193, .72] };
 const T0 = [0, 0, 0, 1], NP = PECAS.length;

@@ -1,23 +1,29 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=64';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=64';
-import { makeEnv, MODES } from './env.js?v=64';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=64';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=64';
-import { makeGround } from './ground.js?v=64';
-import { makeAtmosphere } from './atmos.js?v=64';
-import { makeLife } from './life.js?v=64';
-import { fazMotoristas } from './motoristas.js?v=64';
-import { fazVozes } from './vozes.js?v=64';
-import { fazCorpo } from './corpo.js?v=64';
-import { livre as raioLivre, braco, PE } from './camera3.js?v=64';
-import * as ABRE from './abertura.js?v=64';
-import { fazDica } from './dica.js?v=64';
-import { fazDialogo } from './dialogo.js?v=64';
-import { MOTOR } from './motor.js?v=64';
-import { fazFalas, NOMES } from './falas.js?v=64';
-import { fazDirigir } from './dirigir.js?v=64';
-import { montaRua } from './som_carro.js?v=64';
+import { Luz, postesTravessa, poste, lampada, farol, giroflex } from './luz/luz.js?v=65';
+import { PANO } from './city.js?v=65';
+import { halos, lamps, STREETS, glow, inStreet } from './shared.js?v=65';
+import { QUADRAS } from './quadras.js?v=65';
+import { ligaLuz } from './env.js?v=65';
+import { criaFila } from './luz/fila.js?v=65';
+import { makeSunShadow } from './shadow.js?v=65';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=65';
+import { makeEnv, MODES } from './env.js?v=65';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=65';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=65';
+import { makeGround } from './ground.js?v=65';
+import { makeAtmosphere } from './atmos.js?v=65';
+import { makeLife } from './life.js?v=65';
+import { fazMotoristas } from './motoristas.js?v=65';
+import { fazVozes } from './vozes.js?v=65';
+import { fazCorpo } from './corpo.js?v=65';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=65';
+import * as ABRE from './abertura.js?v=65';
+import { fazDica } from './dica.js?v=65';
+import { fazDialogo } from './dialogo.js?v=65';
+import { MOTOR } from './motor.js?v=65';
+import { fazFalas, NOMES } from './falas.js?v=65';
+import { fazDirigir } from './dirigir.js?v=65';
+import { montaRua } from './som_carro.js?v=65';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -55,16 +61,44 @@ scene.add(hemi);
 const bolt = new THREE.DirectionalLight(new THREE.Color(0.7, 0.78, 1.0), 0);
 bolt.position.set(-120, 300, 80); scene.add(bolt);
 const sun = new THREE.DirectionalLight(0xffffff, 0); scene.add(sun);
-const sombra = makeSunShadow(renderer, scene);       // só para brilho especular de dia (lataria, vidro)
+const sombra = { update(){}, desenhos: 0 };       // só para brilho especular de dia (lataria, vidro)
 
 buildCity(scene, camera);
 const { ground, GU } = makeGround(scene);
+const PLACA = (() => { let nome = ''; try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); nome = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (err) { /* sem nome */ }
+  const forcada = new URLSearchParams(location.search).get('placa');       // só para teste: ?placa=integrada ou ?placa=dedicada
+  const tipo = forcada || (/SwiftShader|llvmpipe|Software|Basic Render/i.test(nome) ? 'software' : /NVIDIA|GeForce|RTX|GTX|Quadro|Radeon (RX|Pro)|Radeon\s+\w*\s*\d{4}|Arc(\(TM\))? [AB]\d{3}/i.test(nome) ? 'dedicada' : /Intel|Iris|UHD|HD Graphics|Arc|Radeon\(TM\) Graphics|Vega|Adreno|Mali|PowerVR|Apple/i.test(nome) ? 'integrada' : 'desconhecida');
+  const partes = nome.replace(/^ANGLE \((.*)\)$/, '$1').split(/,\s+/), curto = (partes[1] || partes[0] || '').replace(/\s*\(0x[0-9A-Fa-f]+\)/g, '').replace(/\s+(Direct3D|D3D|OpenGL|vs_\d).*$/i, '').trim().slice(0, 90) || 'não informada pelo navegador';
+  return { nome, curto, tipo, integrada: tipo === 'integrada' }; })();
+const comMasp = Q.get('masp') === 'novo' || (Q.get('masp') !== 'antigo' && !matchMedia('(pointer:coarse)').matches && (PLACA.tipo === 'dedicada' || PLACA.tipo === 'desconhecida'));
+// o museu novo leva alguns segundos para ser montado: até lá um véu cobre o buraco. Se falhar, a página volta com o antigo
+const VELA = comMasp && !window.__STILL__ ? (() => { const e = document.createElement('div'); e.id = 'vela'; e.innerHTML = '<span>Montando a avenida</span>'; document.body.prepend(e); return e; })() : null;
+// ---------- MASP novo (campo/obra), atrás de ?masp=novo: tira da cena o trecho antigo antes de o resto ler colisão e luzes ----------
+const maspNovo = comMasp ? await import('../obra/js/encaixe.js?v=65') : null; let obra = null, obraTrocas = -1, obraFirme = false, luzObra = null;
+if (maspNovo){ const S = await import('./shared.js?v=65'); window.__limpou = maspNovo.limpa({ THREE, scene, boxes: S.boxes, trees: S.trees, halos: S.halos, caixas: await (await fetch('obra/dados/masp-caixas.json')).json() }); for (let i = lamps.length - 1; i >= 0; i--) if (lamps[i][0] > -112 && lamps[i][0] < 200) lamps.splice(i, 1); for (const l of await (await fetch(new URL('./luz/masp-luzes.json', import.meta.url))).json()) if (l.dir && l.y > 8.5) S.halos.push(Object.assign([l.x, l.y - .12, l.z, 1, .97, .9, 2.6, 0], { semLuz: true })); }
 const atmos = makeAtmosphere(scene, vents);
 const life = makeLife(scene, GU, atmos);
 
+/* ---------- luz (js/luz/, do diretor de iluminação) ---------- */
+const filaGL = criaFila(renderer);
+const BRILHO_LOJA = { lojas: 1, departamento: 1, lobby: .45, classica: .2, pilotis: .25, cego: .04, tapume: .03, casa: .12 };
+const luzTrav = postesTravessa(scene, STREETS, { material: std({ color: 0x55585c, roughness: .6, metalness: .5 }), vidro: glow(9, 4.4, 1.3) });
+const luz = new Luz({ renderer, scene, camera, U, qualidade: touch0() ? 'baixa' : 'alta',
+  pegaLuzes(){ const l = lamps.map(([x, z]) => poste(x, z)).concat(luzTrav); for (const h of halos){ const [x, y, z, r, g, b, t, pisca] = h; if (h.semLuz || pisca || y > 12 || Math.abs(y - 10.22) < .01 || z < -110 || z > 66 || x < -345 || x > 950) continue; const m = Math.max(r, g, b), f = t * .9; l.push(lampada(x, Math.max(y - .2, .6), z, [r * f, g * f, b * f], Math.min(13, 4 + t * 2.2))); } return l; },
+  loja(x, s){ for (const q of QUADRAS) if ((q.lado > 0) === (s > 0) && x >= q.x0 && x < q.x1) return BRILHO_LOJA[q.tipo] ?? .8; return .8; } });
+ligaLuz(luz); PANO.value = luz.ceu.pano.texture; U.shOn.value = 0; scene.updateMatrixWorld(true); luz.assa(); window.__luz = luz; luz.assado(new URL(maspNovo ? './luz/masp-15' : './luz/vao-15', import.meta.url).href).catch((e) => console.warn('Luz: ' + e.message));
+if (maspNovo) window.__obraPronta = (async () => { const [{ criaObra }, { lit }, dados] = await Promise.all([import('../obra/js/carga.js?v=65'), import('./shared.js?v=65'), fetch('obra/dados/masp.json').then((r) => r.json())]);
+  const o = await criaObra({ THREE, scene, base: 'obra/', dados: maspNovo.recorta(dados), lit, tam: 1024, camada: 2, espelho: { tex: GU.tDiffuse, matriz: GU.textureMatrix, inversa: ground.matrixWorld.clone().invert(), forca: GU.uEspelho, carros: GU.uCars, nCarros: GU.uCarCount, camera } }); o.mat.recorte.userData.sombra = 1; const corte = o.mat.sombraRecorte.clone(); corte.uniforms = o.mat.sombraRecorte.uniforms; corte.colorWrite = false; o.sombraFolha = corte;
+  try { const { vesteObra } = await import('../letreiros/masp/obra.js?v=65'); await vesteObra(THREE, o); } catch (e){ console.warn('vesteObra', e); } try { const { vesteFolha } = await import('../letreiros/folha/folha.js?v=65'); await vesteFolha(THREE, o); } catch (e){ console.warn('vesteFolha', e); } (await import('./luz/obra.js?v=65')).vesteLuz(THREE, o, { ground, GU }); luzObra = await (await fetch(new URL('./luz/masp-luzes.json', import.meta.url))).json(); try { await o.aquece(renderer, camera); } catch {} obra = window.__obra = o; return o; })();
+if (maspNovo){ const t0 = performance.now(), tira = () => { if (VELA){ VELA.classList.add('sai'); setTimeout(() => VELA.remove(), 900); } window.__maspMs = Math.round(performance.now() - t0); };
+  window.__obraPronta.then((o) => { let firme = 0; const id = setInterval(() => { try { o.atualiza(camera.position, .1); if (o.pronta(camera.position)) firme++; if (firme > 24 || performance.now() - t0 > 90000){ clearInterval(id); requestAnimationFrame(() => requestAnimationFrame(tira)); } } catch (e){ clearInterval(id); console.error('MASP', e); tira(); } }, 60); })
+    .catch((e) => { console.error('O MASP novo não montou; volto com o antigo:', e); const u = new URL(location.href); u.searchParams.set('masp', 'antigo'); location.replace(u); }); }
+function touch0(){ return matchMedia('(pointer:coarse)').matches; }
+function luzesDoTransito(){ const L = luz.vivas; L.length = 0; if (U.lampOn.value < .02) return; for (const c of life.vehicles){ if (c.fora || Math.abs(c.x - camera.position.x) > 230) continue; const dx = c.ux !== undefined ? c.ux * (c.dir || 1) : (c.dir || 1), dz = c.uz !== undefined ? c.uz * (c.dir || 1) : 0, m = (c.len || 4) / 2; L.push(farol(c.x + dx * m, .72, c.z + dz * m, dx, dz)); } }
+
 /* ---------- pós-processamento ---------- */
 const touch = matchMedia('(pointer:coarse)').matches;
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 }));      // sem MSAA: no teste real ele custava 12 dos 20 ms; o serrilhado é tratado pelo SMAA no fim
+const composer = new EffectComposer(renderer, Object.assign(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 }), { depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }));      // sem MSAA: no teste real ele custava 12 dos 20 ms; o serrilhado é tratado pelo SMAA no fim
 composer.addPass(new RenderPass(scene, camera));
 // limita o brilho máximo antes do bloom, para um farol colado na câmera não estourar a tela inteira
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
@@ -106,6 +140,7 @@ const fx = new ShaderPass({
 });
 composer.addPass(fx);
 composer.addPass(new OutputPass());
+for (const p of composer.passes.slice(1)) p.enabled = false; composer.insertPass(luz.revela, 1);      // limitador, bloom, efeitos e saída antigos dão lugar à revelação
 const smaa = new SMAAPass(4, 4); composer.addPass(smaa);                       // anti-serrilhado sobre a imagem final
 
 /* ---------- hora e tempo: Noite de chuva, Ao vivo e modos de teste ---------- */
@@ -124,11 +159,6 @@ $('teste').addEventListener('change', (e) => { env.setMode(e.target.value || 'no
 const QUAL = { low: { budget: 0.95e6, refl: 512, rs: .33, aa: 0, taps: 4, rain: .3, drops: 0, cars: 16, trees: 26 }, med: { budget: 1.45e6, refl: 768, rs: .4, aa: 1, taps: 6, rain: .6, drops: 1, cars: 34, trees: 36 }, ultra: { budget: 2.07e6, refl: 896, rs: .38, aa: 1, taps: 9, rain: 1, drops: 1, cars: 34, trees: 46 } };
 // placa de vídeo detectada (recado CQ): toda medição passa a vir com a máquina junto, e a placa integrada entra em Média com a resolução limitada (meta: 30 quadros estáveis);
 // a dedicada entra em Ultra (meta: 12 ms de GPU). O nome vem do próprio navegador; a classificação é pelo nome, então placa que eu não reconheço fica como antes (Ultra, com a qualidade automática cuidando)
-const PLACA = (() => { let nome = ''; try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); nome = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (err) { /* sem nome */ }
-  const forcada = new URLSearchParams(location.search).get('placa');       // só para teste: ?placa=integrada ou ?placa=dedicada
-  const tipo = forcada || (/SwiftShader|llvmpipe|Software|Basic Render/i.test(nome) ? 'software' : /NVIDIA|GeForce|RTX|GTX|Quadro|Radeon (RX|Pro)|Radeon\s+\w*\s*\d{4}|Arc(\(TM\))? [AB]\d{3}/i.test(nome) ? 'dedicada' : /Intel|Iris|UHD|HD Graphics|Arc|Radeon\(TM\) Graphics|Vega|Adreno|Mali|PowerVR|Apple/i.test(nome) ? 'integrada' : 'desconhecida');
-  const partes = nome.replace(/^ANGLE \((.*)\)$/, '$1').split(/,\s+/), curto = (partes[1] || partes[0] || '').replace(/\s*\(0x[0-9A-Fa-f]+\)/g, '').replace(/\s+(Direct3D|D3D|OpenGL|vs_\d).*$/i, '').trim().slice(0, 90) || 'não informada pelo navegador';
-  return { nome, curto, tipo, integrada: tipo === 'integrada' }; })();
 const META = PLACA.integrada ? { gpuPesado: 31, gpuFolgado: 24, gpuAlvo: 26, fpsPesado: 27, fpsFolgado: 40, teto: 'med', resMax: .8, texto: 'meta: 30 quadros estáveis em Média, resolução até 80%' }
   : { gpuPesado: 15.5, gpuFolgado: 11, gpuAlvo: 12.5, fpsPesado: 52, fpsFolgado: 58.5, teto: 'ultra', resMax: 1, texto: 'meta: GPU até 12 ms no Ultra' };
 window.__placa = PLACA; const RES_MIN = PLACA.integrada ? .6 : .78;      // piso da resolução automática: abaixo disso a imagem embaça mais do que a troca de qualidade
@@ -139,6 +169,7 @@ function resize(){
   const pr = Math.min(devicePixelRatio || 1, Math.sqrt(q.budget / (w * h))) * resScale;
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false); composer.setPixelRatio(pr); composer.setSize(w, h);
   bloomPass.setSize(Math.round(w * pr / 2), Math.round(h * pr / 2));       // brilho em meia resolução
+  luz.qualidade(window.__luzQ || quality);
   smaa.enabled = !!q.aa && !desligadas.includes('aa');
   camera.aspect = w / h; camera.updateProjectionMatrix();
   // reflexo em meia resolução da tela: o borrão do asfalto esconde a diferença e o custo cai pela metade
@@ -255,7 +286,7 @@ function passoDirigir(dt){
   const e = dirigir.estado, txt = `${Math.round(Math.abs(e.v) * 3.6)}|${e.marcha}|${Math.round(e.rpm / 100)}`;
   // medidor do motor e o painel de verdade dentro do carro (ponteiros, luzes de aviso), umas 15 vezes por segundo
   const sd = dirigir.saude; if (Math.abs(sd - sdAntes) > .004 || (sd === 0 && sdAntes)){ sdAntes = sd; MOTOR.saude(sd); }
-  if (life.cars && life.cars.cheios.length && (painelT -= dt) <= 0){ painelT = .066; const m = dirigir.mec, q = m && m.est, av = []; if (q){ if (q.motor < .8) av.push('motor'); if (q.nivelOleo < .5) av.push('oleo'); if (q.bateria < .6) av.push('bateria'); if (q.temp > 105) av.push('temperatura'); } for (const X of life.cars.cheios) if (X.donos.includes(c)) X.t.painel({ kmh: Math.abs(e.v) * 3.6, rpm: m && m.efeito.apagado ? 0 : e.rpm, comb: q ? q.combustivel * .7 : .7, temp: q ? clamp((q.temp - 40) / 90, 0, 1) : .5, avisos: av, noite: U.day.value < .35 }); }
+  if (life.cars && life.cars.cheios.length && (painelT -= dt) <= 0){ painelT = dirigir.camModo === 1 ? .07 : 1.5; const m = dirigir.mec, q = m && m.est, av = []; if (q){ if (q.motor < .8) av.push('motor'); if (q.nivelOleo < .5) av.push('oleo'); if (q.bateria < .6) av.push('bateria'); if (q.temp > 105) av.push('temperatura'); } for (const X of life.cars.cheios) if (X.donos.includes(c)) X.t.painel({ kmh: Math.abs(e.v) * 3.6, rpm: m && m.efeito.apagado ? 0 : e.rpm, comb: q ? q.combustivel * .7 : .7, temp: q ? clamp((q.temp - 40) / 90, 0, 1) : .5, avisos: av, noite: U.day.value < .35 }); }
   if (medeDeriva) $('velMarcha').title = '', $('velDer').textContent = Math.abs(Math.round(dirigir.deriva)) + '°';
   if (txt !== velTxt){ velTxt = txt; $('velKm').textContent = Math.round(Math.abs(e.v) * 3.6); $('velMarcha').textContent = e.marcha < 0 ? 'R' : (e.marcha === 0 ? 'N' : e.marcha); $('velRpm').style.width = Math.min(100, e.rpm / 65) + '%'; }
 }
@@ -446,7 +477,7 @@ function lightning(t){
   if (t > nextBolt){ nextBolt = t + 14 + Math.random() * 22; if (env.state && env.state.storm){ boltT = t; setTimeout(thunder, 900 + Math.random() * 1800); } }
   const d = t - boltT; let f = 0;
   if (d >= 0 && d < 1.2) f = Math.max(Math.exp(-d * 14), d > .13 ? Math.exp(-(d - .13) * 9) * .8 : 0, d > .34 ? Math.exp(-(d - .34) * 6) * .45 : 0);
-  U.flash.value = f; bolt.intensity = f * 2.2; hemi.intensity = .5 + f * 5;
+  U.flash.value = f; bolt.intensity = f * 2.2; hemi.intensity = .16 + f * 5;
 }
 
 /* ---------- laço principal ---------- */
@@ -471,7 +502,7 @@ function update(dt, t){
   const sp = fly ? vel.length() : 0; 
   // borrão de movimento: desligado, a não ser que o jogador peça. Em 15%, o rastro tem 15% do que a câmera girou neste quadro
   { let dy = yaw - borrao.y; dy -= Math.round(dy / 6.28318) * 6.28318; const vf = camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect), k = borrao.f * .5; if (k && !dirigir.dirigindo) fx.uniforms.uBlur.value.set(clamp(dy / hf * k, -.012, .012), clamp((pitch - borrao.p) / vf * k, -.012, .012)); else fx.uniforms.uBlur.value.set(0, 0); borrao.y = yaw; borrao.p = pitch; }
-  const a0 = performance.now(); JAN.segue(camera.position.x); atualizaBlocos(camera.position.x); life.update(dt, t, camera); const a1 = performance.now(); desenhaPensa(); atmos.update(camera); sombra.update(camera); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
+  const a0 = performance.now(); JAN.segue(camera.position.x); atualizaBlocos(camera.position.x); life.update(dt, t, camera); const a1 = performance.now(); desenhaPensa(); atmos.update(camera); luzesDoTransito(); if (obra){ obra.tela(camera, renderer.domElement.height); obra.atualiza(camera.position, dt); obra.ambiente({ noite: U.lampOn.value, molha: U.wet.value, chuva: U.rain.value, acesas: .4, rebate: 0 }); if (obra.medidas.trocas !== obraTrocas){ obraTrocas = obra.medidas.trocas; obra.grupo.traverse((o) => { if (o.material === obra.mat.recorte) o.userData.matSombra = obra.sombraFolha; if (o.isMesh && (o.material === obra.mat.recorte || o.material === obra.mat.opaco)) o.layers.enable(0); }); for (const c of luz.sombra.casc) if (!c.vivo) c.pronto = false; } if (!obraFirme && obra.pronta(camera.position)){ obraFirme = true; luz.fixa('obra', luzObra); scene.updateMatrixWorld(true); luz.assa(); window.__obraFirme = true; } } luz.update(dt, t); const a2 = performance.now(); updateTrees(camera.position, QUAL[quality].trees);
   tp.vida += (a1 - a0 - tp.vida) * .1; tp.sombra += (a2 - a1 - tp.sombra) * .1;
 }
 // tempo de processador por parte, em ms (média móvel): lógica (trânsito e pessoas, sombras) e envio do desenho (reflexo, cena, pós)
@@ -632,6 +663,7 @@ function seguraAbertura(now){
 }
 function loop(now){
   if (seguraAbertura(now)){ setTimeout(() => requestAnimationFrame(loop), 90); return; }
+  if (!filaGL.cabe()){ requestAnimationFrame(loop); return; }      // a placa ainda tem dois quadros na fila: esperar evita a travada de 36 a 48 ms (js/luz/fila.js)
   const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
   renderer.info.reset();
   tReflQ = tCenaQ = 0;
@@ -670,7 +702,7 @@ function loop(now){
     $('stats').textContent = `${modeTxt} · ${Math.round(fpsShown)} fps · resolução ${Math.round(resScale * 100)}% · ${QNAME[quality]} ${manualQ ? 'travado' : 'auto'}${seen ? '' : ' · aba sem foco'}${limiteExt ? ' · LIMITE EXTERNO de 30 quadros (o navegador está segurando; o fps não vale, veja GPU e CPU)' : ''}${loadTxt}`;
     if (debugOn) debugText(); updateAudio();
   }
-  requestAnimationFrame(loop);
+  filaGL.mandou(); requestAnimationFrame(loop);
 }
 
 function start(d){

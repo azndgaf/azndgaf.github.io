@@ -26,6 +26,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #carga i b{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
 #carga.pronto{opacity:0}
 #velha{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#15181dee;border:1px solid #ffb34766;color:#ffd9a0;border-radius:8px;padding:8px 14px;font-size:13px;display:none}
+#vela{position:fixed;inset:0;z-index:2;background:#14171b;display:grid;place-items:center;transition:opacity .8s;pointer-events:none}#vela.sai{opacity:0}#vela span{font:600 17px/1.4 system-ui,sans-serif;color:#d9dcd8;letter-spacing:.02em;animation:velap 1.6s ease-in-out infinite alternate}@keyframes velap{from{opacity:.45}to{opacity:1}}@media (prefers-reduced-motion:reduce){#vela span{animation:none}}
 </style>
 </head>
 <body>
@@ -193,7 +194,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=64"></script>
+<script type="module" src="js/main.js?v=65"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -209,7 +210,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 64;
+window.__VERSAO__ = 65;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

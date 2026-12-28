@@ -1,8 +1,8 @@
 // O chão molhado: reflexo plano da cena, distorcido pela rugosidade, com calçadas e canteiro elevados.
-import { THREE, L, MUNDO, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=64';
+import { THREE, L, MUNDO, STREETS, XS, PARK, MASP, NOISE, LAMP, LEDG, FOGU, FOG, U, ENVU } from './shared.js?v=65';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { pbr, tex } from './assets.js?v=64';
+import { pbr, tex } from './assets.js?v=65';
 
 export const NCARS = 40;
 const NST = STREETS.length;
@@ -38,8 +38,8 @@ void main(){
   vec2 gx = dFdx(vW.xz), gy = dFdy(vW.xz);            // derivadas tiradas aqui, fora dos desvios, para as texturas não criarem costura
   vec3 N = vec3(0.,1.,0.);
   float vao = smoothstep(40.,33.,abs(x))*smoothstep(${(MASP.z0 - 2).toFixed(1)},${(MASP.z0 + 2).toFixed(1)},z)*smoothstep(${(MASP.z1 + 2).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
-  float shG = sunShadow(vW);
-  vec3 light = (uAmb*mix(.42,1.,uDay) + sunLight(N)*shG)*(1.-.62*vao*uDay*(1.-uShOn)) + lampLight(vW,N)*.5 + ledLight(vW,N) + vitrineLight(vW, N)*.8;
+  float shG = sunShadow(vW, vec3(0.,1.,0.));
+  vec3 light = (ambiente(vW, N) + sunLight(N)*shG) + lampLight(vW,N)*.5 + ledLight(vW,N) + vitrineLight(vW, N)*.8;
   light += uLampOn*vec3(1.,.84,.62)*smoothstep(42.,31.,abs(x))*smoothstep(${(MASP.z0 - 3).toFixed(1)},${(MASP.z0 + 3).toFixed(1)},z)*smoothstep(${(MASP.z1 + 4).toFixed(1)},${(MASP.z1 - 2).toFixed(1)},z);
   // faróis, lanternas e a sombra de contato debaixo de cada veículo (só na pista e perto dela)
   float occ = 0., shCar = 0.;
@@ -48,7 +48,6 @@ void main(){
     for(int i=0;i<NCARS;i++){ if(i>=uCarCount) break;
       vec4 c = uCars[i]; vec2 d = vW.xz - c.xy; float lat = d.y; if(abs(lat) > 9.) continue;
       float fw = d.x*c.z, len = c.w; if(fw > 75. || fw < -len-7.) continue;
-      hl += vec3(.95,.97,1.)*smoothstep(.3,3.5,fw)*exp(-fw*.055)*exp(-lat*lat/(1.2+fw*fw*.014));
       float bk = fw + len + 1.2; hl += vec3(1.,.05,.02)*exp(-(bk*bk*.22+lat*lat*.4))*.22;
       float lc = fw + len*.5; occ = max(occ, smoothstep(1.15,.55,max(abs(lc)/(len*.5+.25), abs(lat)/1.05)));
       vec2 dq = d + sunOff; float lq = dq.x*c.z + len*.5;                    // sombra do carro projetada pelo sol
@@ -170,15 +169,15 @@ void main(){
   vec2 rip = flow*.6; if(dist < 70. && uRain > .03) rip += ripples(vW.xz, uTime)*pud*smoothstep(70.,15.,dist)*smoothstep(0.,.4,uRain);
   float wr = mix(rough*tk*mix(1.9,1.,uWet), .03, pud);
   vec2 uv = vUv.xy/vUv.w + micro*wr*.03 + rip*.014 + N.xz*(.03*(1.-pud)*uTex);      // o grão do asfalto quebra o reflexo, como no asfalto molhado de verdade
-  float jit = hash21(gl_FragCoord.xy + fract(uTime)*91.);
+  float jit = .35 + .3*fract(52.9829189*fract(dot(floor(gl_FragCoord.xy), vec2(.06711056,.00583715))));
   float spread = wr*.1;
-  vec3 refl = uFogColor; float ws = 0.;      // no seco o asfalto só pega a claridade do horizonte
+  vec3 seco = ambiente(vW, normalize(vec3(-Vv.x, max(Vv.y, .05), -Vv.z)))*1.05, refl = seco; float ws = 0.;      // no seco o asfalto só pega a claridade do horizonte
   if(uEspelho > .002){ refl = vec3(0.);
   for(int i=0;i<12;i++){ if(i>=uTaps) break;
     float o = (float(i)+jit)/float(uTaps)*2.-1.; float w = exp(-o*o*2.4);
-    refl += texture2D(tDiffuse, uv + vec2(o*spread*.1, o*spread)).rgb*w; ws += w;
+    refl += min(texture2D(tDiffuse, uv + vec2(o*spread*.1, o*spread)).rgb, vec3(6.))*w; ws += w;
   }
-  refl = mix(uFogColor, refl/ws, uEspelho); }
+  refl = mix(seco, refl/ws, uEspelho); }
   float fres = mix(.1, 1., pow(1.-cosT, 3.));
   float rs = fres*mix(.55, 1., pud)*rk*(1.-.6*occ)*mix(.1,1.,uWet);
   alb *= mix(1.25, mix(.7, .42, pud), uWet);

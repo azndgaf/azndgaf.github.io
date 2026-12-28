@@ -1,0 +1,72 @@
+[
+ {
+  "nome": "reboco",
+  "origem": "tex/reboco",
+  "metros": 3.0
+ },
+ {
+  "nome": "concreto",
+  "origem": "tex/concreto",
+  "metros": 3.0
+ },
+ {
+  "nome": "pastilha",
+  "origem": "acg/vidro_fachada",
+  "metros": 0.8
+ },
+ {
+  "nome": "marmore_xadrez",
+  "origem": "acg/pastilha",
+  "metros": 2.4
+ },
+ {
+  "nome": "granito",
+  "origem": "tex/granito",
+  "metros": 2.4
+ },
+ {
+  "nome": "porta_enrolar",
+  "origem": "acg/porta_enrolar",
+  "metros": 2.0
+ },
+ {
+  "nome": "metal",
+  "origem": "tex/metal",
+  "metros": 0.9
+ },
+ {
+  "nome": "asfalto",
+  "origem": "tex/asfalto",
+  "metros": 2.6
+ },
+ {
+  "nome": "cimento",
+  "origem": "tex/concreto_piso",
+  "metros": 2.6
+ },
+ {
+  "nome": "placa",
+  "origem": "tex/calcada",
+  "metros": 2.4
+ },
+ {
+  "nome": "paralelepipedo",
+  "origem": "tex/paralelepipedo",
+  "metros": 1.5
+ },
+ {
+  "nome": "casca",
+  "origem": "tex/casca",
+  "metros": 1.2
+ },
+ {
+  "nome": "zinco",
+  "origem": "tex/porta_aco",
+  "metros": 2.0
+ },
+ {
+  "nome": "folhagem",
+  "origem": "tex/folhagem",
+  "metros": 2.0
+ }
+]
