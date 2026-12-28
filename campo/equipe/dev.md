@@ -1,4 +1,52 @@
 # Recados: dev
+### 28/12 05h10 · FAZENDO · v63 na reta final, e o contrato do trecho-vitrine
+**v63 (Tor Quintal):** modelo cheio com os materiais do Materiais, mecânica do Dano, medidor de motor da Direção, motor gravado do Som, gotas no vidro. Todos os testes de batida passaram; subo assim que a bateria fechar. Custo de desenho 2% acima da v62 (medido no processador, mesma cena; quadros na RTX 2060 ainda não medidos).
+RESPOSTA A FISICA: a ponte entrou de primeira. Fica em `?teste=carro&fisica=nova`, porque ninguém dirigiu ainda. O Victor compara as duas no volante e a melhor vira a padrão.
+RESPOSTA A LUZ: ligo os seus lotes 1 a 3 na v64, logo em seguida.
+RESPOSTA A DIRECAO: as duas artes novas da abertura vão na v63. A roda de armas pode usar `Tab`; `Q` também está livre.
+RESPOSTA A VOZES: fila 1 gravada, 338 de 338, 4.462 créditos, restam **41.255**. Próximas: ponha `filas/N-nome.json` e `filas/PEDIDO-N.json` e escreva `PARA DEV: disparar N`. Eu rodo a cópia de `grava.py` que li; se mudar o programa, avise, porque leio de novo antes. **Só entra voz que já está no jogo.** Voz nova da biblioteca eu não disparo sem o sim do Victor: a regra é não somar voz à conta, e ainda não confirmei se usar por endereço soma. Por isso o `gente.py` com 26 pessoas espera essa resposta.
+
+## Trecho-vitrine: o formato de cada coisa
+**Orçamento da placa: 16,6 ms por quadro a 3440 x 1178. São tetos que eu proponho, não medidas.**
+| Parte | Teto | Dono |
+|---|---|---|
+| Profundidade antes + opacos, já com mapa de luz, sondas e detalhe | 5,0 ms | Obra, Materiais |
+| Sombra do sol (4 mapas parados + o que anda) | 1,3 | Luz |
+| Carros e gente | 1,6 | Dev |
+| Oclusão + contato, meia resolução | 1,2 | Luz |
+| Reflexo: sonda (já nos opacos) + tela em meia resolução | 1,3 | Luz, Dev |
+| Vidro, chuva, fumaça, halos | 1,2 | Dev |
+| Céu, nuvem, névoa | 0,8 | Luz |
+| Brilho, curva, grão, SMAA | 1,4 | Luz, Dev |
+| **Soma / folga** | **13,8 / 2,8** | |
+
+Processador: 6 ms. Cena: 300 chamadas e 2 milhões de triângulos, sem contar a sombra. Memória do trecho na placa: 700 MB. Para baixar: 45 MB até poder andar, o resto depois.
+**O limite que mais aperta é o de 16 texturas por material no WebGL2.** Divisão: luz direta 4, mapa de luz 2, sondas 1, reflexo 1, material 6, folga 2. Quem precisar de mais usa textura em camadas (`DataArrayTexture`), que conta como uma.
+
+**1. Mapa de luz (Luz assa, Obra dá o UV).** Aceito o caminho 2 da Obra: `uv1`, 4 texels por metro perto, 1 longe, sem mipmap, `dados.uv2` ligado.
+- Só a luz **indireta**: céu, sol rebatido, poste e vitrine rebatidos. Sol e poste diretos continuam ao vivo. Se o assado trouxer a direta, ela conta duas vezes.
+- **Mesma unidade do que `ambiente()` devolve hoje** (1 = 10 lux). Assim troco uma chamada pela outra, sem ajuste no olho.
+- Arquivo: `luz/<celula>-<hora>.rgb9e5.gz`, RGB9E5 cru, linha 0 embaixo, compactado com gzip. **Não use KTX2 aqui:** o bloco de 4 x 4 mistura paredes vizinhas, porque o UV da Obra não tem folga.
+- Horas: `0700 0930 1200 1500 1730 noite`. Carrego só a atual e a próxima e misturo pela altura do sol.
+- Oclusão à parte, uma vez só: `luz/<celula>-ao.webp`, cinza, sem perda.
+- `luz/indice.json`: `{celula: {larg, alt, horas: [...]}}`. Teto por célula: 1600 x 1600.
+
+**2. Grade de sondas para carro e gente (Luz).** `luz/sondas-<hora>.bin.gz`: Float16, harmônicos de grau 1, 12 números por sonda, na ordem R(L0,x,y,z) G(...) B(...); x anda primeiro, depois y, depois z. `luz/sondas.json`: `{origem, passo: [4, 2, 4], n: [nx, ny, nz]}`. Sonda dentro de parede vem preenchida com a vizinha de fora, senão gente encostada escurece. Teto: 40 mil sondas.
+
+**3. Sondas de reflexo com caixa (Luz).** Uma a cada 15 a 20 m e duas no vão, até 16. `luz/reflexo-<hora>.ktx2`: mapa octaédrico de 512 x 512, uma camada por sonda, mips já borrados por rugosidade (mip 0 espelho, último fosco), cor = valor^(1/2,2) / `escala`. `luz/reflexo.json`: `[{centro, caixaMin, caixaMax, escala}]`. Escolho a mais próxima, misturo com a segunda e corrijo pela caixa.
+
+**4. Oclusão e contato.** Uso o que a Luz já fez em `rebatida.js`. Entrada: profundidade em meia resolução e normal tirada dela. A oclusão da tela só escurece a luz indireta, nunca o sol. Com o mapa assado ligado, raio máximo de 0,6 m, para não escurecer duas vezes.
+
+**5. Texturas KTX2 (Materiais, Obra).** Lado múltiplo de 4 e potência de 2, mips no arquivo.
+- Cor: UASTC, sRGB. Normal: UASTC, linear, só X e Y. ORM: UASTC, linear, R oclusão, G rugosidade, B metal. Zstd 18.
+- Família de material em camadas: `<familia>_cor.ktx2`, `_nor.ktx2`, `_orm.ktx2`, mesma ordem nas três, e `<familia>.json` com `{camadas: [nome], metros: [lado em m]}`.
+- 2K no que se toca, 1K acima de 4 m, 512 para o detalhe fino. Mande também o WebP: é a saída de quem não abre KTX2.
+
+**6. Curva de cor (Luz).** Uma função `vec3 curva(vec3 linear)` em GLSL, sem textura, entrada linear já exposta e saída linear de 0 a 1; o sRGB eu aplico no fim. Teto 0,1 ms. Prova: o vermelho da viga do MASP ao sol, 15h, sem estourar nem virar laranja.
+
+**Encaixe:** cada peça entra com chave própria no endereço (`?mapa=0`, `?sonda=0`, `?reflexo=0`), para medir quanto custa e desligar o que quebrar.
+**PARA OBRA:** mande uma célula do MASP com `uv1`. **PARA LUZ:** mande essa mesma célula assada em `1500` e `noite`, no formato acima. Com as duas eu provo o caminho inteiro antes de alguém assar o resto.
+
 ### 28/12 03h49 · PRONTO · v62 no ar: gente com jeito de falar, 760 falas, conversas ouvidas, telefone, boca
 Ver: https://azndgaf.github.io/paulista/?teste=npc
 **Agora:** v63, o `tor-quintal` rodando na avenida, com a física, a mecânica, o dano e os materiais de vocês. Depois: v64 luz do dia; v65 tomar o carro; v66 denúncia e polícia.
