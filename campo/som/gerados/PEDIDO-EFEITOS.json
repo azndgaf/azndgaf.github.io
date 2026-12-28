@@ -2,8 +2,8 @@
  "modelo": "eleven_text_to_sound_v2",
  "teto_creditos": 10000,
  "piso_do_saldo": 6200,
- "pior_caso_creditos": 5940,
- "segundos": 148.5,
+ "pior_caso_creditos": 7860,
+ "segundos": 196.5,
  "formato": "mp3_44100_192",
  "itens": [
   {
@@ -95,6 +95,41 @@
    "segundos": 0.8,
    "versoes": 5,
    "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Supersonic rifle bullet cracking past the listener, very short sharp snap with a tiny air tail, no gunshot",
+   "laco": false
+  },
+  {
+   "id": "correia-chia",
+   "segundos": 5,
+   "versoes": 3,
+   "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Slipping worn serpentine belt squealing on a small car engine at idle, high rubbery chirping squeal that follows the pulley rotation, bonnet open",
+   "laco": true
+  },
+  {
+   "id": "pneu-estoura",
+   "segundos": 2,
+   "versoes": 4,
+   "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Car tyre bursting from heat, single violent deep bang followed by a short rush of air and falling rubber, outdoors, five metres away",
+   "laco": false
+  },
+  {
+   "id": "pneu-murcho",
+   "segundos": 5,
+   "versoes": 3,
+   "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Car driving slowly on a completely flat tyre, rubber flapping and slapping on asphalt with every wheel turn, heard from outside",
+   "laco": true
+  },
+  {
+   "id": "para-brisa-trinca",
+   "segundos": 1.5,
+   "versoes": 4,
+   "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Laminated car windshield being hit and cracking without falling apart, dull thump with sharp spreading cracks, no falling shards",
+   "laco": false
+  },
+  {
+   "id": "escape-estouro",
+   "segundos": 1,
+   "versoes": 4,
+   "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Old car exhaust backfire, two quick hollow pops from a rusty muffler, heard three metres behind the car",
    "laco": false
   }
  ]

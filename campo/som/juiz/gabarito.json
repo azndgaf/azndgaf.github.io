@@ -1676,8 +1676,10 @@
    "Steam"
   ],
   "neutro": [
-   "Water"
-  ]
+   "Water",
+   "Snake"
+  ],
+  "por_que": "gás escapando de verdade (BSB 805, fs457443) também sai como Snake"
  },
  "pneu-estoura": {
   "certo": [
@@ -1892,8 +1894,11 @@
   ],
   "neutro": [
    "Crunch",
-   "Crackle"
-  ]
+   "Crackle",
+   "Crushing",
+   "Crunch"
+  ],
+  "por_que": "papel e jornal reais, crus (BSB 785, 670, 1251), saem como Crunch e Crushing"
  },
  "pinga-ar": {
   "certo": [
@@ -1919,8 +1924,10 @@
   "neutro": [
    "Chime",
    "Keys jangling",
-   "Crackle"
-  ]
+   "Crackle",
+   "Crushing"
+  ],
+  "por_que": "papel e jornal reais, crus (BSB 785, 670, 1251), saem como Crunch e Crushing"
  },
  "camelo-monta": {
   "certo": [
