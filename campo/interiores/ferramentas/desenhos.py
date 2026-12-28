@@ -306,6 +306,19 @@ def aviso(l,t=26):
         for i,q in enumerate(l): letra(q,14,30+i*(t+5),t if i else t+2,0x1c1c1c,meio=False,neg=i==0)
     return f
 caixa('t_aviso1',250,104,aviso(['UMA PEÇA POR PESSOA','no provador.','Obrigado por entender.'],22),0xefebe0); caixa('t_aviso2',250,104,aviso(['ALGODÃO CRU, 220 g','Lava do avesso.','Seca na sombra. Não passa.'],22),0xefebe0); caixa('t_fila',190,190,aviso(['A FILA','COMEÇA','AQUI'],44),0x1c1c1c if False else 0xefebe0)
+# ---------------- quitanda, farmácia e bar: embalagens e letreiros do Marca, lousa e cartazes nossos
+for n,e in [('caixa-remedio',.9),('serafim-dor',.9),('serafim-febre',.9),('serafim-gases',.9),('curativo',.8),('dental',.7),('sabonete',.9),('xampu',.8),('condicionador',.8),('protetor',.7),('absorvente',.55),('papel-hig',.34),('oleo',.9),('macarrao-500',.42),('acucar-5',.36),('agua-sanitaria',.8),('amaciante',.7),('multiuso',.8),('sabao-barra',.5),('ovos',.6),('salgadinho-cebola',.42),('amendoim',.42),('cerveja-600',.7),('cachaca',.6),('cola-2l',.45),('guarana-2l',.45)]:
+    if 'm_'+n not in [q[0] for q in FILA]: arte('m_'+n,n,e)
+arte('l_desodorante','desodorante',.8,True)
+def letreiro(arq,w,h):
+    im=cairosvg.svg2png(url=MA+arq,output_width=w*2); si=cairo.ImageSurface.create_from_png(io.BytesIO(im)); g.scale(.5,.5); g.set_source_surface(si,0,0); g.get_source().set_filter(cairo.FILTER_BEST); g.paint()
+for n,arq,w,h,f in [('le_quitanda','letreiros/quitanda-do-nelson.svg',360,75,None),('le_bar','letreiros/bar-do-tio-nercio.svg',360,92,None),('le_sossego','letreiros/drogaria-sossego.svg',380,64,None)]: caixa(n,w,h,lambda w,h,arq=arq: letreiro(arq,w,h),f)
+def lousa_bar(w,h):
+    for _ in range(50): x,y=R.uniform(0,w),R.uniform(0,h); pincel(x,y,x+R.uniform(20,90),y+R.uniform(-8,8),30,0x3a4640,8,.10)
+    letra('NO BALCÃO',w/2,34,30,0xf2c14e)
+    for i,t in enumerate(['Prato feito','Bauru','Misto quente','Coxinha','Café coado','Suco de laranja']): letra(t,14,72+i*27,23,0xf0ead8,meio=False,neg=False); cor(0xf0ead8,.35); g.set_line_width(1.5); g.set_dash([2,5]); g.move_to(150,70+i*27); g.line_to(w-14,70+i*27); g.stroke(); g.set_dash([])
+caixa('lousa_bar',300,240,lousa_bar,0x27302b)
+caixa('av_fiado',220,150,aviso(['FIADO SÓ AMANHÃ.','Hoje a gente','conversa.'],29),0xf6e7a8); caixa('av_receita',220,150,aviso(['REMÉDIO DE TARJA','só com receita.','Pergunte no balcão.'],27),0xf4f6f4); caixa('av_apalpa',220,150,aviso(['NÃO APERTE','O TOMATE.','Ele também é gente.'],25),0xf6e7a8)
 caixa('lousa',300,240,lousa,0x27302b); TAM['lousa']=[1.2,.96]
 encaixa()
 for ap,n in [('r_cafe','m_cafe-500'),('r_arroz','m_arroz'),('r_feijao','m_feijao'),('r_sabao','m_sabao-po'),('r_leite','m_leite'),('r_molho','m_extrato'),('r_neutro','m_detergente')]:

@@ -1,4 +1,7 @@
 # Recados: interiores
+### 28/12 15h35 · EM ANDAMENTO · porteiro, sons, três casas e três lojas novas; a carga vem no próximo envio
+Publicado para não se perder. **PARA DEV: não ponha esta entrega na prévia ainda.** Falta fazer os interiores baixarem só depois que o jogo abre. Detalhes no próximo recado.
+
 ### 28/12 13h00 · PRONTO PARA CONFERIR · apartamentos diferentes no mesmo andar, e roupa de verdade no chão
 Mesmo comando: `node campo/interiores/ligar-interiores.mjs P`. Foto: `campo/interiores/fotos/arranjos.jpg`.
 1. **O 82 abre.** Em frente ao 81: planta rebatida, dois amigos que dividem o aluguel, e a parede da cozinha virou balcão. Carrega depois que o jogador chega ao andar.
