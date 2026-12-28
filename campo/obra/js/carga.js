@@ -4,7 +4,7 @@
 //   física: obra.altura(x, z) e obra.colisores(x, z, raio)
 import { criaPortas } from './porta.js'; import { criaMateriais, carregaTexturas } from './material.js'; import { criaChao } from './rua.js'; import { planeja, CEL } from './operario.js';
 export { CEL };
-const LIM = { lote: [42, 120, 330], fundo: [-1, 160, 400], peca: [26, 80, 230], fio: [30, 90, 260], chao: [70, 200, 1e9] };       // até onde vai cada nível, em metros da borda do objeto
+const LIM = { lote: [42, 120, 330], fundo: [-1, 160, 400], peca: [26, 80, 230], marco: [55, 150, 420], fio: [30, 90, 260], chao: [70, 200, 1e9] };       // até onde vai cada nível, em metros da borda do objeto
 export async function criaObra({ THREE, scene, base = './', dados, lit, raio = 900, tam = 1024, noOperario = true, camada }){
   const D = dados, { cel } = planeja(D), ch = criaChao(D), tex = await carregaTexturas(THREE, base, tam), mat = criaMateriais(THREE, tex, { lit }), grupo = new THREE.Group(); grupo.name = 'obra'; scene.add(grupo);
   let W = null, direto = null; const esp = new Map(), prontas = [];

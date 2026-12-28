@@ -156,7 +156,17 @@ def deposito():
     s = S(4,2.8,6); s.casca('#8a8478','#b8b4a8',tp=8,ep=2.6)
     for _ in range(46): x=R.uniform(-1.8,1.8); z=R.uniform(-1.6,-5.8); h=R.uniform(.25,.5); y=R.choice([0,0,.45,.9]); s._(0,(x,y+h/2,z),(R.uniform(.2,.35),h/2,R.uniform(.2,.3)),R.choice(['#b08a58','#a07a48','#c49a68','#8a8a84']),a=R.uniform(-.3,.3))
     s.painel(.3,-3,1.2,.12,'#e8f0ff',12); return s
-LISTA = [boteco,cafe,roupa,mercado,barbearia,livraria,restaurante,farmacia,discos,tatuagem,lobby,corredor,lambda:apto(0),lambda:apto(1),lambda:apto(2),lambda:escritorio(0),lambda:escritorio(1),hotelq,deposito,lambda:roupa('#2c2a2c','#5a2c3a',['#8a2c5a','#e8c22c','#2c6a5a','#c96a2c','#3a2c5a','#e4dccb'])]
+def galeria_museu():   # acervo em cavaletes de vidro num salão sem parede no meio; as telas são manchas de cor inventadas, nenhum quadro real
+    s = S(11.6,5.4,14,(.2,.22,.25)); s.casca('#4a4a48','#d8d6d0',teto='#c4c2bc',tp=8,ep=3.2,br=.8); TIN=['#8a5a34','#3a4a5a','#a8452c','#c8a45a','#4a5a3a','#6a3a4a','#d8c8a4','#2c3a44','#b87a4a']
+    for j,z in enumerate((-2.2,-4.8,-7.4,-10,-12.4)):
+        for i in range(5):
+            x = -4.4+2.2*i+(j%2)*.7; w = R.uniform(.45,.85); h = R.uniform(.5,1.05); y = 1.55
+            s.cx(x-.25,x+.25,0,.3,z-.2,z+.2,'#a8a49a'); s.cx(x-w/2-.12,x-w/2-.10,.3,2.3,z-.01,z+.01,'#b8ccca',br=1); s.cx(x+w/2+.10,x+w/2+.12,.3,2.3,z-.01,z+.01,'#b8ccca',br=1); s.cx(x-w/2-.05,x+w/2+.05,y-h/2-.05,y+h/2+.05,z-.03,z+.02,R.choice(['#7a5a2a','#2c2018','#b8924a'])); s.cx(x-w/2,x+w/2,y-h/2,y+h/2,z+.02,z+.035,R.choice(TIN))
+            for _ in range(4): a = R.uniform(-w/2,w/4); b = R.uniform(-h/2,h/4); s.cx(x+a,x+a+w*.25,y+b,y+b+h*.25,z+.035,z+.04,R.choice(TIN))
+    s.pessoa(-1.2,-3.5,'#2c3a4a'); s.pessoa(2.9,-6.2,'#8a3a34','#d8a888'); s.pessoa(3.4,-6.4,'#d8d4c8','#6a432c'); s.pessoa(-3.4,-8.6,'#3a4a3a')
+    for x in (-4.6,-2.3,0,2.3,4.6): s.cx(x-.05,x+.05,5.25,5.35,-.5,-13.5,'#e8e8e4'); [s.painel(x,z,.16,.5,'#ffe9c8',34) for z in (-1.4,-4,-6.6,-9.2,-11.8)]
+    return s
+LISTA = [boteco,cafe,roupa,mercado,barbearia,livraria,restaurante,farmacia,discos,tatuagem,lobby,corredor,lambda:apto(0),lambda:apto(1),lambda:apto(2),lambda:escritorio(0),lambda:escritorio(1),hotelq,deposito,lambda:roupa('#2c2a2c','#5a2c3a',['#8a2c5a','#e8c22c','#2c6a5a','#c96a2c','#3a2c5a','#e4dccb']),galeria_museu]
 if __name__ == '__main__':
     subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp',A+'/salas.c','-o',TMP+'/salas','-lm'],check=True)
     for i in range(14): cv2.cvtColor(cv2.imread(f'{T}/c{i:02d}.webp'),cv2.COLOR_BGR2RGB).tofile(f'{TMP}/t{i:02d}.rgb')

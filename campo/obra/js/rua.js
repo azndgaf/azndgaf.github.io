@@ -9,7 +9,7 @@ export function criaChao(D){
   const em = D.emenda, rampas = [], arvores = (D.mobilia || []).filter((m) => m.tipo === 'arvore');
   // projeção num eixo: distância com sinal (lat > 0 = lado de x maior para quem desce a Augusta), comprimento percorrido, altura e meia pista
   function proj(r, x, z){ const P = r.p, n = P.length; let bi = 0, bt = 0, bd = 1e18;
-    for (let i = 0; i < n - 1; i++){ const a = P[i], c = P[i + 1], dx = c.x - a.x, dz = c.z - a.z, ex = x - a.x, ez = z - a.z; if (i && i < n - 2){ const l = Math.sqrt(bd) + c.s - a.s; if (ex * ex + ez * ez > l * l) continue; } let t = (ex * dx + ez * dz) / (dx * dx + dz * dz); if (t < 0){ if (i) t = 0; } else if (t > 1 && i < n - 2) t = 1; const qx = ex - dx * t, qz = ez - dz * t, d = qx * qx + qz * qz; if (d < bd){ bd = d; bi = i; bt = t; } }
+    for (let i = 0; i < n - 1; i++){ const a = P[i], c = P[i + 1], dx = c.x - a.x, dz = c.z - a.z, ex = x - a.x, ez = z - a.z; if (i && i < n - 2){ const l = Math.sqrt(bd) + c.s - a.s; if (ex * ex + ez * ez > l * l) continue; } let t = (ex * dx + ez * dz) / (dx * dx + dz * dz); if (t < 0){ if (i || r.fecha) t = 0; } else if (t > 1 && i < n - 2) t = 1; const qx = ex - dx * t, qz = ez - dz * t, d = qx * qx + qz * qz; if (d < bd){ bd = d; bi = i; bt = t; } }
     const a = P[bi], c = P[bi + 1], l = c.s - a.s, k = bt < 0 ? 0 : bt > 1 ? 1 : bt, cr = ((x - a.x) * (c.z - a.z) - (z - a.z) * (c.x - a.x)), D = Math.sqrt(bd), me = mix(a.me, c.me, k), w = me + mix(a.md, c.md, k), e = (cr < 0 ? -D : D) + me; return { lat: cr < 0 ? -D : D, me, w, s: a.s + l * bt, y: a.y + (c.y - a.y) * (bt < 0 && bi === 0 ? 0 : bt), m: w / 2, d: Math.max(-e, e - w) }; }
   const RAIO = 4.2;
   // tudo o que se sabe de um ponto: d < 0 na pista, 0 na guia, > 0 na calçada
@@ -17,7 +17,7 @@ export function criaChao(D){
     ruas.forEach((r, i) => { const p = proj(r, x, z), w = Math.pow(Math.pow(Math.max(p.d, 0), 2) + .4, -2.2) * (1 - Math.max(Math.min(p.d, 0), -3) * .5); sw += w; sy += w * p.y; if (p.d < 0) dn++; if (!dono || p.d < dono.d){ if (dono) d2 = Math.min(d2, dono.d); dono = p; q = i; } else d2 = Math.min(d2, p.d);
       d = i ? Math.max(RAIO, Math.min(d, p.d)) - Math.hypot(Math.max(RAIO - d, 0), Math.max(RAIO - p.d, 0)) : p.d; });      // união com canto arredondado: é a curva da guia na esquina
     return { d, base: sy / sw, p: dono, i: q, cruz: dn > 1 || d2 < 2.7 }; }
-  const f = (z) => em ? ss(em.z, em.z + 9, z) : 1;
+  const f = (z) => D.plano ? 0 : em ? ss(em.z, em.z + 9, z) : 1;
   const hPista = (x, z, q = ponto(x, z)) => q.base + f(z) * (Math.min(-q.d, 5.5) * .019 - .022 * ss(-.6, -.15, q.d));
   const rampa = (x, z, d) => { let r = 0; for (const a of rampas){ const l = Math.abs((x - a.x) * a.tx + (z - a.z) * a.tz); if (l > a.l / 2 + 1.3) continue; if (Math.hypot(x - a.x, z - a.z) > a.l / 2 + 4) continue; r = Math.max(r, (1 - ss(a.l / 2, a.l / 2 + 1.25, l)) * (1 - ss(.15, a.f, d))); } return r; };
   const hCalc = (x, z, q = ponto(x, z)) => { const d = Math.max(q.d, 0), r = rampa(x, z, d); let h = q.base + mix(.15, .012, r) + f(z) * d * .02 * (1 - r); for (const a of arvores){ const e = Math.hypot(x - a.x, z - a.z); if (e < 2.1 && e > .3){ const g = Math.atan2(z - a.z, x - a.x), am = .075 * (a.porte ?? .7); h += am * ss(2.05, .85, e) * ss(.3, .85, e) * (.45 + .55 * Math.cos(g * 3 + a.x * 7)) * ss(.05, .5, d); } } return h; };
@@ -27,7 +27,7 @@ export function criaChao(D){
   for (const l of D.lotes){ const c = [(l.frente[0][0] + l.frente[1][0]) / 2, (l.frente[0][1] + l.frente[1][1]) / 2], ri = Math.max(0, ruas.findIndex((r) => r.id === l.rua)), a = proj(ruas[ri], ...l.frente[0]), b = proj(ruas[ri], ...l.frente[1]); ruas[ri].lotes.push({ l, s0: Math.min(a.s, b.s), s1: Math.max(a.s, b.s), lado: Math.sign(a.lat) }); void c;
     if (l.tipo === 'estacionamento'){ const L = Math.hypot(l.frente[1][0] - l.frente[0][0], l.frente[1][1] - l.frente[0][1]), t = (L * .42 + 2.1) / L, tx = (l.frente[1][0] - l.frente[0][0]) / L, tz = (l.frente[1][1] - l.frente[0][1]) / L; let x = mix(l.frente[0][0], l.frente[1][0], t), z = mix(l.frente[0][1], l.frente[1][1], t); const p = proj(ruas[ri], x, z); x += -tz * p.d; z += tx * p.d; rampas.push({ x, z, tx, tz, l: 4.2, f: 1.5 }); } }
   // faixas de pedestre: na chegada de cada cruzamento, dos dois lados dele; com rampa nas pontas
-  ruas.forEach((r, i) => ruas.forEach((o, j) => { if (i === j) return; for (let s = 0; s <= r.comp; s += .5){ const q = em_(r, s), p = proj(o, q.x, q.z); const d = p.d; const ant = s ? proj(o, ...Object.values(em_(r, s - .5)).slice(0, 2)).d : d; for (const lim of [4.6]) if ((ant - lim) * (d - lim) < 0) r.fx.push(s); } }));
+  ruas.forEach((r, i) => ruas.forEach((o, j) => { if (i === j || o.fecha) return; for (let s = 0; s <= r.comp; s += .5){ const q = em_(r, s), p = proj(o, q.x, q.z); const d = p.d; const ant = s ? proj(o, ...Object.values(em_(r, s - .5)).slice(0, 2)).d : d; for (const lim of [4.6]) if ((ant - lim) * (d - lim) < 0) r.fx.push(s); } }));
   function em_(r, s){ for (let i = 0; i < r.p.length - 1; i++) if (s <= r.p[i + 1].s || i === r.p.length - 2){ const a = r.p[i], b = r.p[i + 1], t = (s - a.s) / (b.s - a.s); return { x: mix(a.x, b.x, t), z: mix(a.z, b.z, t), tx: (b.x - a.x) / (b.s - a.s), tz: (b.z - a.z) / (b.s - a.s), me: mix(a.me, b.me, t), md: mix(a.md, b.md, t) }; } }
   for (const r of ruas) for (const s of r.fx){ const e = em_(r, s); for (const [k, m] of [[1, e.md], [-1, e.me]]) rampas.push({ x: e.x + e.tz * k * m, z: e.z - e.tx * k * m, tx: e.tx, tz: e.tz, l: 1.8, f: 1.5 }); }
   const dentro = (x, z, folga) => { for (const l of D.lotes){ const [a, b] = l.frente, L = Math.hypot(b[0] - a[0], b[1] - a[1]), tx = (b[0] - a[0]) / L, tz = (b[1] - a[1]) / L, u = (x - a[0]) * tx + (z - a[1]) * tz, w = (x - a[0]) * -tz + (z - a[1]) * tx; if (u > folga && u < L - folga && w < -folga && w > -l.fundo + folga) return l; } return null; };
@@ -37,7 +37,7 @@ export function criaChao(D){
 function corta(P, c, lo, hi){ for (const [v, s] of [[lo, 1], [hi, -1]]){ if (!isFinite(v)) continue; const Q = []; for (let i = 0; i < P.length; i++){ const a = P[i], b = P[(i + 1) % P.length], da = (a[c] - v) * s, db = (b[c] - v) * s; if (da >= 0) Q.push(a); if (da * db < 0){ const t = da / (da - db), q = {}; for (const k in a) q[k] = a[k] + (b[k] - a[k]) * t; Q.push(q); } } P = Q; if (P.length < 3) return []; } return P; }
 const PISOS = ['concreto', 'ladrilho', 'mosaico', 'remendo', 'granito'];
 export function chao(m, ch, x0, z0, x1, z1, nd){
-  const st = nd === 0 ? .5 : nd === 1 ? 1 : 4, { D } = ch; m.quadro(0, 0, 0, 1, 0); m.chao = 0;
+  const { D } = ch, st = D.plano ? [1, 2, 4, 4][nd] : nd === 0 ? .5 : nd === 1 ? 1 : 4; m.quadro(0, 0, 0, 1, 0); m.chao = 0;
   const nx = Math.round((x1 - x0) / st), nz = Math.round((z1 - z0) / st), W = nx + 1, G = new Array(W * (nz + 1)), zmin = D.emenda ? D.emenda.z : -1e9;
   const pt = (i, j) => { const k = j * W + i; if (G[k]) return G[k]; const x = x0 + i * st, z = z0 + j * st, q = ch.ponto(x, z); return (G[k] = { x, z, d: q.d, q }); };
   const eps = .05, nor = (h, x, z) => { const a = h(x + eps, z) - h(x - eps, z), b = h(x, z + eps) - h(x, z - eps), l = Math.hypot(a, 2 * eps, b); return [-a / l, 2 * eps / l, -b / l]; };
@@ -49,7 +49,7 @@ export function chao(m, ch, x0, z0, x1, z1, nd){
     if (dm > .3 && ch.dentro(a.x, a.z, .35) && ch.dentro(c.x, c.z, .35) && ch.dentro(b.x, b.z, .35) && ch.dentro(d.x, d.z, .35)) continue;
     const mx = (a.x + c.x) / 2, mz = (a.z + c.z) / 2, qm = ch.ponto(mx, mz), ru = ch.ruas[qm.i];
     for (const tri of [[a, b, c], [a, c, d]]){
-      let P = tri.map((p) => { const kk = qm.i + '|' + p.x + '|' + p.z; let r = GP.get(kk); if (!r){ r = ch.proj(ru, p.x, p.z); GP.set(kk, r); } return { x: p.x, z: p.z, d: p.d, s: r.s, l: r.lat, e: r.lat + r.me, m: r.m }; }); P = corta(P, 'z', zmin, Infinity); if (!P.length) continue;
+      let P = tri.map((p) => { const kk = qm.i + '|' + p.x + '|' + p.z; let r = GP.get(kk); if (!r){ r = ch.proj(ru, p.x, p.z); GP.set(kk, r); } return { x: p.x, z: p.z, d: p.d, s: r.s, l: r.lat, e: r.lat + r.me, m: r.m }; }); P = corta(P, 'z', zmin, Infinity); if (D.corte && P.length){ P = corta(P, 'x', ...D.corte.x); if (P.length) P = corta(P, 'z', ...D.corte.z); } if (!P.length) continue;
       const dn = Math.min(...P.map((p) => p.d)), dx = Math.max(...P.map((p) => p.d));
       if (dn < 0){ const fx = ru.fx.length ? ru.fx.reduce((k, s) => Math.abs(s - P[0].s) < Math.abs(k - P[0].s) ? s : k) : 1e4; m.mat(T.PISTA, C.ASFALTO, [ru.mao === 'dupla' ? 255 : 0, Math.ceil((ru.faixas || 2) / 2) * 20, 130], .5, qm.p.w / 40, (ru.faixas || 2) / 10); emite(corta(P, 'd', -1e9, 0), ch.hPista, (p) => [p.s, p.e, qm.cruz ? 900 : Math.max(-900, Math.min(900, p.s - fx)), p.d]); }
       if (dx > 0 && dn < 0){ // face da guia

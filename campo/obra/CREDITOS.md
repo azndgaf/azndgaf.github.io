@@ -10,3 +10,5 @@
 | three.js r160 (carregado do jsDelivr) | autores do three.js | MIT |
 
 Marcas e grupos de pixo são inventados. Nada do Google foi consultado.
+
+- `dados/masp.json`: contornos e alturas © colaboradores do OpenStreetMap, ODbL (openstreetmap.org/copyright).

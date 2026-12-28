@@ -47,3 +47,7 @@ Quadro da loja: `grupo.position = origem`, `grupo.rotation.y = giro`; origem no 
 - `letreiros[]`: `ponto` (`letreiro_1..n`), `peca` (id no `letreiros.json` do Marca), centro `x y z`, `larg`, `alt`, `fundo_max`, `apoio` (parede, vidro, teto, chao, outro). `provisorio: true` pede conferência.
 - `parede`, `vao`, `vitrines[]`, `porta`, `planta` (espaço livre para o cômodo), `sala_falsa` (o que o vidro mostra), `calcada` (altura da rua em relação ao piso), `semente`.
 - `obra.fabricado(id, true)`: some com a placa de textura e o toldo. `obra.interior(id, true)`: tira a sala falsa, põe vidro transparente e abre a colisão. `obra.porta(id, 0..1)`: só com o interior ligado.
+
+## Trecho do MASP (`dados/masp.json`, `js/marco.js`)
+`ferramentas/masp.py CAMINHO/paulista` gera os dados (contornos do OpenStreetMap, ODbL). O que é único na cidade fica em `js/marco.js` e entra por `marcos: [{ tipo, x, z, r, h }]`: `masp`, `vao`, `esqueleto`, `trianon`, `canteiro`. Campos novos: `plano: true` (rua sem caimento, na altura do `groundH`), `corte` (até onde o chão vai), rua com `fecha: true` (começa no primeiro ponto), lote com `solto: true` (fachada nas quatro faces), lote `tipo: 'praca'` (só reserva o chão).
+Material novo: camada 16, concreto de forma. Prédio de fundo: janela com recuo calculado no material.

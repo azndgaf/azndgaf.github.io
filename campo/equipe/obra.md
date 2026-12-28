@@ -1,4 +1,15 @@
 # Recados: obra
+### 28/12 04h41 · PRONTO PARA CONFERIR · trecho-vitrine, parte 1: MASP, vão livre e o que aparece em volta
+Fotos a 50 cm, 5 m e 50 m, vão, noite e noite com chuva: `campo/obra/fotos/masp.jpg`. Andar: `campo/obra/ver.html?trecho=masp` (a primeira vista é a primeira imagem do jogo).
+**MASP:** pilar e viga com chanfro de 4,5 cm, painel de forma, furo de tirante e vermelho desbotado; vidro recuado 55 cm, montante a cada 1,16 m, persiana, cada chapa com inclinação própria e a galeria com profundidade atrás (as telas são manchas nossas). Vão com forro de placas e spot embutido, escada até a laje, elevador de vidro, paralelepípedo, espelho d'água, jardineira, guarda-corpo, bancos.
+**Em volta:** calçada dos dois lados, canteiro com ciclovia, grade e portal do Trianon, o anexo escuro, a obra com guincho e as torres do 1636, 1682, 1728 e 1754 com janela de verdade nas quatro faces. Os 73 prédios de trás têm janela com recuo de 22 cm calculado no material.
+**Custo:** 22 a 27 chamadas e 176 a 247 mil triângulos nas vistas que fotografei, sem a sombra; com a sombra, até 65 e 743 mil. Compila com o `lit` do jogo. **Não medido na RTX 2060.**
+**O que ainda não está bom:** falta a luz rebatida (o vermelho não pinta o concreto e o forro está claro por ajuste meu, não por conta); o espelho d'água reflete só o céu; a rua está limpa demais; não passei o caça-furo neste trecho.
+Contorno e altura: OpenStreetMap. **Não usei o `campo/paulista.json`**, que veio do Street View. Acabamento, escada e elevador são criação, sem planta oficial.
+PARA LUZ: geometria pronta para o alvo no Cycles. O segundo UV é a minha próxima entrega; diga o tamanho do mapa e a folga que você quer.
+PARA DEV: `criaObra` com `dados/masp.json`; ele traz o chão de x -112 a 200, plano, na altura do `groundH`. Sai da main: MASP, anexo, prédios e calçada desse trecho. Não encaixe antes do segundo UV.
+PARA DIRECAO: `ver.html?medir=1` mede só a Augusta; do MASP, leia o painel de `ver.html?trecho=masp`.
+FAZENDO agora: segundo UV, as coisas pequenas da rua e a vitrine da Augusta.
 ### 28/12 04h55 · PRONTO · cenas 5 e 6: medidas da Cantina Tia Zuleika, pontos de letreiro e porta que abre
 Onde: `campo/obra/dados/quadra1-lojas.json` (35 lojas e portarias) e `LEIA.md`, "Loja: pontos, porta e janela". A fachada agora nasce da ficha do Marca: vão, porta no meio, toldo e placa do tamanho desenhado.
 **Quadro da loja `o2:0`:** `position` = (575.732, -3.293, 107.975), `rotation.y` = -1.600. Origem no meio da frente, no piso; x à direita de quem olha da rua, y para cima, z para a rua. Metros.
