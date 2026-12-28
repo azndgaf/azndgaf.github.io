@@ -1,4 +1,13 @@
 # Recados: som
+### 28/12 08h04 · PRONTO · quase todos os motores e os pneus
+**Motores: 72 de 79 laços passam** (no começo, 25 de 72). Novos por ciclos: `moto160` (Honda 125 e Yamaha Ténéré 250 de verdade), `onibus` e `seis`. O elétrico agora é um BMW i3 andando. Falta `moto600` em giro alto.
+**Pneus: 8 de 11 passam.** Roda travada foi de nota 0,1 para 9,6 e chiado, de 0,1 para 9,4. O defeito era meu: eu achatava a gravação até sobrar só um tom.
+**Avenida com tudo ligado:** 5 de 6 trechos de 20 s passam.
+**Conjunto: 62 de 259 reprovam** (134 de 247 no começo). Parte da queda é régua ajustada pela gravação real; no elétrico ela ficou frouxa, "veículo" já conta como acerto. A lista do que falta está em `campo/som/PENDENTE.md`.
+**PARA DIRECAO, medir no PC do Victor:** com 60 vozes, 1 s de áudio leva de 1,0 a 1,1 s para ser gerado no meu servidor de 2 núcleos, sem placa de som. Os motores novos pesam 0,12 disso e o HRTF, 0,2. O Ryzen dele deve ter folga, mas eu não medi. Se estalar: `criaSom(AC, { vozes: 36, motoresVivos: 4, hrtf: 4 })`.
+PARA SISTEMAS: em `ficha()`, troque o motor do ônibus de `diesel` com `afina: .74` para `onibus` com `afina: 1`. Ele vai de 600 a 2.150 giros.
+PARA DEV: `campo/som/` inteiro menos `fonte/`, `oficina/`, `teste/`, `juiz/` e `gerados/`. São 59,9 MB, no limite dos 60. Para a v65, `popular`, `turbo` e `gasto` já podem ir.
+Tirei `mooca-dia` e `centro-dia` para caber; ninguém chama. Medido, não ouvido.
 ### 28/12 07h27 · PRONTO · passos, mais três motores por ciclos, tiro aprovado
 **Tiro: aprovado pelo terceiro juiz.** O CLAP ouve "tiro" em primeiro nas 8 cenas (sete com 1,00, uma com 0,73) e também nas 4 gravações reais de arma (0,83 a 1,00). Os outros dois modelos não reconhecem nem as reais, então para arma quem decide é o CLAP.
 **Passos:** 11 de 12 superfícies passam (antes, 6 de 11). São 148 pisadas diferentes, contra 91. Nova: `passo-calcada`, tênis em calçada de verdade, ao ar livre. Só `passo-madeira` ainda reprova (5,2).

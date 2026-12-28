@@ -1,9 +1,9 @@
 # Popular 1.0: grava o banco de ciclos e refaz os laços antigos (mesmos nomes) com o próprio banco, 8 s cada e sem repetir a ordem
 from banco import *
 import soundfile as sf,glob
-o=pickle.load(open('pop.pkl','rb'));y,m=faz(o,'popular',4,-20);sr=32000;A=RAIZ+'/arquivos/motor/'
+o=pickle.load(open('pop.pkl','rb'));y,m=faz(o,'popular',4,-20);sr=24000;A=RAIZ+'/arquivos/motor/'
 os.makedirs('/tmp/b',exist_ok=True);y.astype(np.float32).tofile('/tmp/b/popular.f32');json.dump(m,open('/tmp/b/popular.json','w'))
-q=S.resample_poly(y,2,3);sf.write('/tmp/b/p32.wav',q,sr,subtype='FLOAT');subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/b/p32.wav','-c:a','flac','-compression_level','12','-sample_fmt','s16','-dither_method','triangular_hp',A+'banco-popular.flac'],check=True)
+q=S.resample_poly(y,1,2);sf.write('/tmp/b/p32.wav',q,sr,subtype='FLOAT');subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/b/p32.wav','-c:a','flac','-compression_level','12','-sample_fmt','s16','-dither_method','triangular_hp',A+'banco-popular.flac'],check=True)
 B=json.load(open(RAIZ+'/bancos.json')) if os.path.exists(RAIZ+'/bancos.json') else {}
 B['popular']=dict(arquivo='arquivos/motor/banco-popular.flac',sr=SR,passo=m['passo'],amostras=len(y),ganho=.73,fontes=['FS:141267','FS:141268','FS:141269','FS:141459','BSB:187'],kb=os.path.getsize(A+'banco-popular.flac')//1024,trechos=m['trechos']);B['popular-cabine']=dict(usa='popular',corte=3200,ganho=.73)
 json.dump(B,open(RAIZ+'/bancos.json','w'),separators=(',',':'));print(B['popular']['kb'],'kB')

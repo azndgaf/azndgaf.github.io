@@ -162,142 +162,34 @@
 ]
 },
 "paulista--12.4-0.wav": {
-"nota": 4.5,
-"passa": false,
-"ouviu": [
-[
-"Vehicle",
-0.32
-],
-[
-"Animal",
-0.11
-],
-[
-"Traffic noise, roadway noise",
-0.11
-],
-[
-"Train",
-0.1
-]
-],
-"certo": 0.11,
-"errado": [
-"Animal",
-0.11
-]
-},
-"paulista--12.4-20.wav": {
-"nota": 7.6,
+"nota": 7.8,
 "passa": true,
 "ouviu": [
 [
 "Vehicle",
-0.5
+0.48
 ],
 [
 "Traffic noise, roadway noise",
-0.16
+0.27
 ],
 [
 "Car",
 0.14
 ],
 [
-"Outside, urban or manmade",
-0.13
+"Train",
+0.09
 ]
 ],
-"certo": 0.16,
-"errado": [
-"Animal",
-0.03
-]
-},
-"paulista--12.4-40.wav": {
-"nota": 7.5,
-"passa": true,
-"ouviu": [
-[
-"Vehicle",
-0.5
-],
-[
-"Traffic noise, roadway noise",
-0.21
-],
-[
-"Car",
-0.15
-],
-[
-"Outside, urban or manmade",
-0.1
-]
-],
-"certo": 0.21,
+"certo": 0.27,
 "errado": [
 "Wind",
-0.05
-]
-},
-"paulista--18.2-0.wav": {
-"nota": 6.0,
-"passa": true,
-"ouviu": [
-[
-"Vehicle",
-0.38
-],
-[
-"Car",
-0.14
-],
-[
-"Traffic noise, roadway noise",
-0.13
-],
-[
-"Outside, urban or manmade",
-0.11
-]
-],
-"certo": 0.14,
-"errado": [
-"Animal",
-0.07
-]
-},
-"paulista--18.2-20.wav": {
-"nota": 5.3,
-"passa": false,
-"ouviu": [
-[
-"Vehicle",
-0.47
-],
-[
-"Train",
-0.16
-],
-[
-"Outside, urban or manmade",
-0.11
-],
-[
-"Rail transport",
-0.1
-]
-],
-"certo": 0.09,
-"errado": [
-"Train horn",
 0.06
 ]
 },
-"paulista--18.2-40.wav": {
-"nota": 7.7,
+"paulista--12.4-20.wav": {
+"nota": 6.2,
 "passa": true,
 "ouviu": [
 [
@@ -306,21 +198,129 @@
 ],
 [
 "Train",
-0.23
-],
-[
-"Traffic noise, roadway noise",
-0.17
-],
-[
-"Rail transport",
 0.16
+],
+[
+"Bus",
+0.1
+],
+[
+"Railroad car, train wagon",
+0.1
+]
+],
+"certo": 0.1,
+"errado": [
+"Music",
+0.04
+]
+},
+"paulista--12.4-40.wav": {
+"nota": 8.3,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.45
+],
+[
+"Emergency vehicle",
+0.38
+],
+[
+"Siren",
+0.31
+],
+[
+"Police car (siren)",
+0.18
 ]
 ],
 "certo": 0.17,
 "errado": [
-"Music",
+"Wind",
+0.01
+]
+},
+"paulista--18.2-0.wav": {
+"nota": 7.1,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.45
+],
+[
+"Train",
+0.13
+],
+[
+"Traffic noise, roadway noise",
+0.13
+],
+[
+"Car",
+0.11
+]
+],
+"certo": 0.13,
+"errado": [
+"Animal",
 0.03
+]
+},
+"paulista--18.2-20.wav": {
+"nota": 3.6,
+"passa": false,
+"ouviu": [
+[
+"Vehicle",
+0.37
+],
+[
+"Outside, urban or manmade",
+0.11
+],
+[
+"Train",
+0.1
+],
+[
+"Animal",
+0.09
+]
+],
+"certo": 0.06,
+"errado": [
+"Animal",
+0.09
+]
+},
+"paulista--18.2-40.wav": {
+"nota": 6.3,
+"passa": true,
+"ouviu": [
+[
+"Vehicle",
+0.35
+],
+[
+"Car",
+0.13
+],
+[
+"Traffic noise, roadway noise",
+0.08
+],
+[
+"Bird",
+0.07
+]
+],
+"certo": 0.13,
+"errado": [
+"Animal",
+0.06
 ]
 },
 "paulista--2.5-0.wav": {

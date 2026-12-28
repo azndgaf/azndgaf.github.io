@@ -2,10 +2,11 @@
 from oficina import *
 import pickle
 from scipy.ndimage import gaussian_filter1d
+CICLO1=False
 PQ=.02
 def fase(x,t,f):
     # fase da ignição: demodula a ordem 1 e a 2 em volta do giro rastreado e corrige a integral
-    n=len(x);tt=np.arange(n)/SR;ff=np.interp(tt,t,f);ph=np.cumsum(ff)/SR;z=x*np.exp(-2j*np.pi*ph);w=int(max(.03,min(.05,2.2/np.median(f)))*SR);k=np.hanning(w);k/=k.sum();z=S.fftconvolve(z,k,'same');d=np.unwrap(np.angle(z[::48]))/2/np.pi;d=gaussian_filter1d(d,7);return ph+np.interp(np.arange(n),np.arange(len(d))*48,d)
+    n=len(x);tt=np.arange(n)/SR;ff=np.interp(tt,t,f);ph=np.cumsum(ff)/SR;z=x*np.exp(-2j*np.pi*ph);w=int(np.clip((2.2 if np.median(f)<20 or CICLO1 else 1.7)/np.median(f),.03,.2)*SR);k=np.hanning(w);k/=k.sum();z=S.fftconvolve(z,k,'same');d=np.unwrap(np.angle(z[::48]))/2/np.pi;d=gaussian_filter1d(d,7);return ph+np.interp(np.arange(n),np.arange(len(d))*48,d)
 def ciclo(x,p,a,b,n=512,ordens=20):
     # onda média de um ciclo completo (4 ignições) entre as amostras a e b
     q=p[a:b];i0,i1=int(np.ceil(q[0]/4)),int(q[-1]/4)

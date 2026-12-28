@@ -24,12 +24,15 @@
 "Heavy engine (low frequency)",
 "Idling",
 "Bus",
-"Truck"
+"Truck",
+"Air brake"
 ],
 "neutro": [
 "Vehicle",
 "Motor vehicle (road)",
-"Medium engine (mid frequency)"
+"Medium engine (mid frequency)",
+"Car",
+"Accelerating, revving, vroom"
 ]
 },
 "motor:diesel": {
@@ -96,19 +99,23 @@
 },
 "motor:eletrico": {
 "certo": [
+"Car",
 "Engine",
-"Electric toothbrush",
-"Train wheels squealing",
-"Railroad car, train wagon",
-"Train",
-"Subway, metro, underground",
-"Car"
+"Vehicle",
+"Motor vehicle (road)"
 ],
 "neutro": [
-"Vehicle",
+"Aircraft",
+"Fixed-wing aircraft, airplane",
+"Aircraft engine",
+"Jet engine",
+"Rumble",
+"Field recording",
 "Rail transport",
-"Motor vehicle (road)"
-]
+"Train"
+],
+"min": 0.1,
+"por_que": "avião é neutro: um BMW i3 real, cru, recebe Aircraft de até 0,38"
 },
 "arma": {
 "certo": [

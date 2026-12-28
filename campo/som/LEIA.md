@@ -54,3 +54,7 @@ Pneu no asfalto seco (`pneu-asfalto`) entrou dentro de `som.motor`: sobe com `vx
 - Os 8 sons importantes mais próximos passam por HRTF (`criaSom(AC, { hrtf: 8 })`), que separa frente de trás. `hrtf: 0` desliga. Só funciona bem de fone.
 - `criaChuva(som, pontos)` em `rua-eventos.js`: `poca`, `lata`, `bueiro`, `toldo` e `carro`, cada um no seu lugar; tocam os 5 mais próximos.
 - `trovao-perto` tem 6 gravações com estalo. Toque até 1 km; além disso, `trovao`.
+
+## Motores e peso (atualizado)
+Por ciclos: `popular`, `popular-cabine`, `turbo`, `gasto`, `scooter`, `moto160`, `seis`, `onibus`. Só em laços: `diesel`, `moto600`, `eletrico`.
+Modo leve, para máquina fraca: `criaSom(AC, { vozes: 36, motoresVivos: 4, hrtf: 4 })`.

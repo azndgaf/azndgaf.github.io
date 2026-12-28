@@ -1,14 +1,11 @@
-# Som: o que falta e o que é provisório
-
-## Sem gravação boa ainda
-- **Apito de turbo**, motor **boxer a ar** (fofoca, trambolho, taguatinga) e **ônibus em giro alto**. O ônibus hoje é a marcha lenta acelerada.
-- **Alavanca de câmbio**: usa estalo de freio de mão.
-- **Pássaros de São Paulo** (bem-te-vi, sabiá-laranjeira, maritaca). As gravações CC0 que achei são de pássaro europeu, então ficaram de fora.
-- **Música vazando de porta de bar**, **rádio da polícia** e **pandeiro ou sanfona de rua**: dependem de material nosso.
-- **Mooca** e **Augusta**: fundo gravado em outra cidade.
-
-## Provisório, com substituto declarado na página
-Para-choque de plástico (balde), vapor do radiador (vapor de locomotiva), paralelepípedo (brita marcada pedra a pedra), cápsula no asfalto (concreto abafado), sirene de ambulância (sirene rápida desacelerada), inversor do elétrico (bonde), motor turbo acima de 4.000 rpm (motor de 4 cilindros afinado pela ignição).
-
-## Não testado
-Nada foi ouvido por mim. Safari não foi testado. A medida de 60 fontes é de processador, em máquina de dois núcleos, não no PC do Victor.
+# Pendente do som
+Laudo completo, som por som: `juiz/laudo-arquivos.json`. Reprovam 62 de 259 eventos:
+- **Motor:** `moto600` acima de 5.000 giros (cinco laços) e `seis` com carga a 2.600 e 3.600. Falta gravação boa.
+- **Pneu:** `pneu-asfalto`, `pneu-agua` e `pneu-areia` sozinhos soam como mar ou vento. Com motor junto, o asfalto passa.
+- **Arma:** seis peças de manejo, `calibre12-seco` e `bala-passa`. Cinco delas dependem do pedido do ElevenLabs.
+- **Batida e metal:** `batida-1`, `batida-2`, `bate-concreto`, `bate-plastico`, `metal-arrasta`, `metal-raspa`, `peca-cai`, `para-brisa`, `impacto-vidro`, cápsulas de asfalto, metal e poça.
+- **Carro por dentro:** câmbio, cinto, freio de mão, trava, seta, limpador na chuva, porta por dentro, partida a pedal, fim de freada, guincho e pastilha.
+- **Buzina segurada:** caminhão, moto, ônibus, scooter e sedã; e o toque curto do caminhão. Também `alarme-carro`.
+- **Outros:** `chute`, `corpo-cai`, `soco-forte`, `passo-madeira`, `pulo-concreto`, `helicoptero-passa`, dois do metrô, `parque-folhas` e três da interface.
+Substitutos declarados: `seis` é um V8 e um Aston Martin; `turbo` é um Mini Cooper S; ambulância e boxer a ar ainda não têm gravação própria.
+Não testado: Safari, PC do Victor, ouvido humano.
