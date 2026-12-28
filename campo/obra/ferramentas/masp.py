@@ -50,7 +50,7 @@ for p in O['predios']:
 M = D['mobilia']; mm = lambda t, x, z, g=0, **k: M.append(dict(tipo=t, x=x, z=z, giro=g, **k))
 for x in range(-96, 200, 32):
     for sd in (1, -1):
-        if min(abs(x-c) for c in (-52.5, 127)) > 9 and not (sd > 0 and abs(x-45) < 8): mm('poste', x, sd*14.5, 180 if sd < 0 else 0, so_luz=True)
+        if min(abs(x-c) for c in (-52.5, 127)) > 9 and not (sd > 0 and abs(x-45) < 8): mm('poste', x, sd*14.5, 180 if sd < 0 else 0, so_luz=True, alto=1.38)
 for x in (56, 63, 70, 101, 109, 117, 139, 147, 155, 170, 178, 186, -64, -73, -86, -95): mm('arvore', x, 15.4, porte=[.5,.8,.62][x % 3])
 for x in (-62, -71, -80, -90, -36, 30, 52, 66, 80, 95, 110): mm('arvore', x, -15.4, porte=[.55,.75,.9][x % 3])
 for i, x in enumerate(range(-40, 116, 9)): mm('arvore', x+2*math.sin(x), -31-(i*7) % 11, porte=[1.15,.95,1.3][i % 3])
