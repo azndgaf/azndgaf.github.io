@@ -2,8 +2,8 @@
  "modelo": "eleven_text_to_sound_v2",
  "teto_creditos": 10000,
  "piso_do_saldo": 6200,
- "pior_caso_creditos": 7860,
- "segundos": 196.5,
+ "pior_caso_creditos": 6880,
+ "segundos": 172.0,
  "formato": "mp3_44100_192",
  "itens": [
   {
@@ -23,7 +23,7 @@
   {
    "id": "boxer-acelera",
    "segundos": 5,
-   "versoes": 4,
+   "versoes": 3,
    "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Air-cooled flat-four Volkswagen Beetle engine revving up from idle to high rpm and falling back, raspy exhaust, parked car",
    "laco": false
   },
@@ -37,28 +37,28 @@
   {
    "id": "ambulancia",
    "segundos": 8,
-   "versoes": 4,
+   "versoes": 3,
    "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Ambulance electronic siren, slow wail rising and falling, recorded on a city street from ten metres, slight street reflection",
    "laco": true
   },
   {
    "id": "radio-chiado",
    "segundos": 2.5,
-   "versoes": 5,
+   "versoes": 4,
    "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Police two-way radio squelch: click, burst of static, short beep and click off. No words",
    "laco": false
   },
   {
    "id": "parachoque-raspa",
    "segundos": 3,
-   "versoes": 5,
+   "versoes": 3,
    "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Plastic car bumper dragging and scraping on asphalt, hollow rattling plastic, no metal",
    "laco": false
   },
   {
    "id": "semaforo-pedestre",
    "segundos": 3,
-   "versoes": 4,
+   "versoes": 3,
    "texto": "Ultra realistic close field recording, dry, no music, no voice, no ambience. Audible pedestrian crossing signal for the blind, small street speaker, regular short electronic ticking tones, outdoors",
    "laco": false
   },
