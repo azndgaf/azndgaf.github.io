@@ -3,6 +3,7 @@
 const lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), suave = (a, b, x) => { x = lim((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k, mixV = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
 export const BATE = 60 / 76.02, FORTE = 25.35, batida = (n) => FORTE + n * BATE;      // batida(0) = onde a música entra com tudo
 export const TEMPO = { neblina: [0, batida(-24)], barreira: [batida(-24), batida(-17)], padaria: [batida(-17), 17.05], lata: [17.05, FORTE], augusta: [FORTE, batida(5)], volante: [batida(5), batida(10)], vultos: [batida(10), batida(15)], titulo: [batida(15), 45] };
+export const QUEDAS = [1.05, 1.05 + 1.5 * BATE];      // quando cada bala solta, contado do título; bate no chão 0,40 s depois
 // três aberturas: [modo do tempo, hora] de cada plano. `noite` é o cenário fixo das 21 h com chuva
 export const VERSOES = {
   chuva: { neblina: ['neblina', '05:10'], barreira: ['noite'], padaria: ['garoa', '05:08'], augusta: ['noite'], volante: ['noite'], vultos: ['noite'], titulo: ['noite'] },
@@ -27,13 +28,13 @@ export function criaPlanos(op, pecas){
   novo('barreira', (G, dur) => { let b, x; return {
     zona: [[-74, 40, 2.1, 5.9]], gente: [-69.5, -58.5, 1, 6.6], hora: 5.9,
     async monta(){ G.position.set(-60.8, 0, 4); G.rotation.y = -1.35; b = await pecas.barreira(); b.rotation.y = -Math.PI / 2; x = await pecas.pixo('asen', 1.93, .48, -30); x.position.set(0, .568, .135); x.rotation.x = -.104; G.add(b, x); },
-    passo(t){ x.escreve(lim((t - .55) / (dur - 1.75))); },
+    passo(t){ x.escreve(lim((t - .55) / 2.25)); },
     cam: (u) => { const p = [-70, .27, mix(3.62, 2.86, u)]; return { p, a: olha(p, -1.80, .10), fov: 22, foco: { d: 9.6, f: 1.6 } }; } }; });
 
   // ---------- a padaria abre. Movimento: chega perto
-  novo('padaria', (G, dur) => { let pt, x, lz, vp, w; const ABRE = dur - 3 * BATE, H = 2.72; return { zona: [[561, 575, 78, 108]], gente: [570, 576.3, 91.6, 98.4], hora: 5.9, chave: .55,
+  novo('padaria', (G, dur) => { let pt, x, lz, vp, w; const ABRE = dur - 3 * BATE, H = 2.72; return { entra(){ this.a0 = undefined; }, sai(){ op.portaAnda && op.portaAnda(null, 0); }, zona: [[561, 575, 78, 108]], gente: [570, 576.3, 91.6, 98.4], hora: 5.9, chave: .55,
     async monta(){ G.position.set(576.112, -2.629, 95.4); G.rotation.y = -1.596697; pt = await pecas.porta(4.42, H); x = await pecas.pixo('sao-paulo', 3.2, 1.165); lz = pecas.vazaLuz(); vp = pecas.vapor(); G.add(pt, x, lz, vp); G.updateMatrixWorld(true); w = no(G); },
-    passo(t){ const k = lim((t - ABRE) / 2.2), a = .68 * (k < .12 ? k * k / .24 : k - .06) / .94 + (k > 0 && k < 1 ? .006 * Math.sin(t * 34) : 0); pt.sobe(a); x.position.set(-.34, a + 1.60, -.012); x.escreve(lim((t - .35) / (ABRE - .75))); lz.forca(1.25 * suave(0, .6, a)); pt.brilha(a); vp.passo(t, suave(.1, .55, a)); },
+    passo(t){ const k = lim((t - ABRE) / 2.2), a = .68 * (k < .12 ? k * k / .24 : k - .06) / .94 + (k > 0 && k < 1 ? .006 * Math.sin(t * 34) : 0); pt.sobe(a); op.portaAnda && op.portaAnda(G, a - (this.a0 ?? a)); this.a0 = a; x.position.set(-.34, a + 1.60, -.012); x.escreve(lim((t - .35) / 2.05)); lz.forca(1.25 * suave(0, .6, a)); pt.brilha(a); vp.passo(t, suave(.1, .55, a)); },
     cam: (u) => ({ p: w(mixV([-3.35, .40, 4.95], [-2.75, .46, 4.15], u)), a: w([.62, 1.34, 0]), fov: 48, foco: { d: mix(5.9, 5.1, u), f: 2.8 } }) }; });
 
   // ---------- o Lampião desce a Augusta. Movimento: segue o carro, que vai abrindo distância
@@ -70,7 +71,7 @@ export function criaPlanos(op, pecas){
       cam: (u) => ({ p: em(mix(-3.0, -2.1, u), 3.5, .42), a: em(mix(2.2, 2.6, u), .4, 1.52), fov: 45, foco: { d: 5.6, f: 2 } }) }; });
 
   // ---------- título, em silêncio. Movimento: chega devagar
-  novo('titulo', (G) => { let t0, w; const CAI = [1.05, 1.05 + 1.5 * BATE]; return {
+  novo('titulo', (G) => { let t0, w; const CAI = QUEDAS; return {
     zona: [[-70, 60, -14.5, 0]], hora: 20, gente: [-27, -13, -13.5, 0],
     async monta(){ G.position.set(-20, 0, -7); G.rotation.y = 2.4; t0 = await pecas.titulo(); G.add(t0); G.updateMatrixWorld(true); w = no(G); },
     passo(t){ for (let i = 0; i < 2; i++) t0.bala(i, t - CAI[i]); },

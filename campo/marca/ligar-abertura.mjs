@@ -35,11 +35,13 @@ window.__abreCinema = async () => { await life.carsReady; const [M, S] = await P
 if (window.__cinemaPede) window.__abreCinema().then((C) => C.acabou.then(window.__cinemaAcaba)).catch((e) => { console.error('A abertura ao vivo não abriu; o jogo segue sem ela:', e); const t = document.getElementById('cinema'); if (t) t.remove(); window.__cinema = null; window.__cinemaAcaba('erro'); });
 if (window.__cinemaPede) window.__cinemaFim.then(() => document.body.classList.remove('abrindo'));`);
 } else A['index.html'] = le('index.html').replace(/const nova = [^;]*;(?= \/\*fim da escolha\*\/)/, () => QUER);
+// a lousa da padaria vira peça que se esconde (uma linha em obra/js/carga.js e um script comum no index.html)
+if (fs.existsSync(path.join(P, 'obra/js/carga.js'))){ if (!le('obra/js/carga.js').includes('__naCelula')) troca('obra/js/carga.js', 'chegada da malha da Obra', 'function recebe(r){ voando--;', 'function recebe(r){ voando--; if (window.__naCelula) window.__naCelula(r);'); if (!le('index.html').includes('cinema/lousa.js')){ const m = le('index.html').match(/<script type="importmap"|<script type="module"/); if (!m) falta.push('primeiro módulo (index.html)'); else A['index.html'] = le('index.html').replace(m[0], () => `<script src="js/abertura/marca/abertura/cinema/lousa.js?v=${v}"></script>\n${m[0]}`); } }
 if (falta.length) sai('Estes trechos mudaram:\n  ' + falta.join('\n  ')); if (VER){ console.log('Tudo no lugar. Nada foi gravado (--ver).'); process.exit(0); }
 // leva só o que a abertura usa, com as mesmas pastas do campo
 const D = path.join(P, 'js/abertura'), copia = (f, para = f) => { const a = path.join(CAMPO, f), b = path.join(D, para); if (!fs.existsSync(a)) sai('Falta no campo: ' + f); fs.mkdirSync(path.dirname(b), { recursive: true }); let d = fs.readFileSync(a); if (/\.js$/.test(f)) d = d.toString().replace(/((?:from |import\()'\.[^']*?\.js)'/g, `$1?v=${v}'`); fs.writeFileSync(b, d); };
 fs.rmSync(D, { recursive: true, force: true });
-for (const f of ['cinema.js', 'pecas.js', 'planos.js', 'som.js', 'cinema.css', 'letras.json']) copia('marca/abertura/cinema/' + f);
+for (const f of ['cinema.js', 'pecas.js', 'planos.js', 'som.js', 'lousa.js', 'cinema.css', 'letras.json']) copia('marca/abertura/cinema/' + f);
 for (const f of fs.readdirSync(path.join(CAMPO, 'marca/abertura/cinema/sons'))) copia('marca/abertura/cinema/sons/' + f);
 for (const f of ['asen', 'sao-paulo']) for (const t of ['', '-tempo']) copia(`marca/abertura/pixo/${f}${t}.webp`);
 for (const p of [400, 600]) copia(`marca/interface/fontes/libre-franklin-latin-${p}-normal.woff2`);

@@ -1,20 +1,20 @@
 // Som da abertura. A música manda no relógio; o resto é a lista ROTEIRO, que é do Som: troque arquivo, instante e volume aqui, sem mexer nos planos.
 //   { t: segundos do tema, arq, de: corte dentro do arquivo, dura, vol, lado: -1 a 1, vel, sobe, desce }      arquivo que faltar só não toca
-import { TEMPO, FORTE, batida } from './planos.js';
-const [, FN] = TEMPO.neblina, [B0, B1] = TEMPO.barreira, [P0, P1] = TEMPO.padaria, V0 = TEMPO.volante[0], U0 = TEMPO.vultos[0], T0 = TEMPO.titulo[0], S = 'sons/', AB = '../../../../../assets/abertura/fx-abertura.opus';
+import { TEMPO, FORTE, BATE, QUEDAS } from './planos.js';
+const [B0, B1] = TEMPO.barreira, [P0, P1] = TEMPO.padaria, SOBE = P1 - 3 * BATE, MAO = 1.35, V0 = TEMPO.volante[0], U0 = TEMPO.vultos[0], T0 = TEMPO.titulo[0], S = 'sons/', AB = '../../../../../assets/abertura/fx-abertura.opus';
 export const ROTEIRO = [
-  { t: 0, arq: S + 'paulista-noite.mp3', dura: B1, vol: .30, sobe: 1.5, desce: .3 },
-  { t: B0, arq: S + 'chuva-asfalto.mp3', dura: B1 - B0, vol: .32, sobe: .05, desce: .1, chuva: true },
-  { t: B0 + .55, arq: AB, de: 2.2, dura: B1 - B0 - 1.7, vol: 1.3, sobe: .03, desce: .08 },
-  { t: P0, arq: S + 'augusta-noite.mp3', dura: P1 - P0, vol: .28, sobe: .05, desce: .1 },
-  { t: P0 + .35, arq: AB, de: 7.6, dura: P1 - P0 - 3 * (FORTE - batida(-1)) - .75, vol: 1.3, sobe: .03, desce: .08 },
-  { t: P1 - 3 * (FORTE - batida(-1)), arq: S + 'porta-aco-sobe-2.mp3', dura: 2.4, vol: .75, desce: .15 },
-  { t: 17.44, arq: AB, de: 21.42, dura: .9, vol: .8, vel: .5, desce: .5 }, { t: 23.10, arq: AB, de: 22.4, dura: 1.9, vol: .8, sobe: .04, desce: .5 },
-  { t: FORTE, arq: S + 'motor-gasto-pe-2300.mp3', dura: V0 - FORTE, vol: .26, sobe: .04, desce: .05 }, { t: FORTE, arq: S + 'chuva-asfalto.mp3', dura: V0 - FORTE, vol: .28, sobe: .03, desce: .05, chuva: true },
-  { t: V0, arq: S + 'motor-gasto-pe-2300.mp3', dura: U0 - V0, vol: .16, sobe: .03, desce: .05 }, { t: V0, arq: S + 'chuva-teto-carro.mp3', dura: U0 - V0, vol: .34, sobe: .03, desce: .05, chuva: true }, { t: V0, arq: S + 'sirene-uivo.mp3', dura: U0 - V0 + 2.2, vol: .10, sobe: .8, desce: 1.6, lado: -.2 },
-  ...[0, .29, .58, .87, 1.13].map((d, i) => ({ t: U0 + .05 + d, arq: `${S}passo-concreto-corrida-${i + 1}.flac`, vol: .5, lado: .3 - i * .06 })), ...[.62, .92, 1.21, 1.5, 1.79].map((d, i) => ({ t: U0 + d, arq: `${S}passo-concreto-corrida-${i + 6}.flac`, vol: .42, lado: -.25 + i * .05 })),
-  { t: T0, arq: S + 'chuva-asfalto.mp3', dura: 45.4 - T0, vol: .12, sobe: .8, desce: .5, chuva: true },
-  { t: T0 + 1.45, arq: S + 'capsula-asfalto-1.flac', vol: .9, lado: -.2 }, { t: T0 + 1.45 + 1.5 * (FORTE - batida(-1)), arq: S + 'capsula-asfalto-3.flac', vol: .9, lado: .2 },
+  // um arquivo por plano, do Som (campo/som/abertura). Tempos de dentro de cada um: LEIA.md de lá
+  { t: 0, arq: S + 'p2-neblina.opus', sobe: .8, vol: 1, desce: .6 }, { t: 0, arq: S + 'paulista-noite.opus', dura: B0 + .2, vol: .16, sobe: 1.5, desce: .4 },
+  { t: B0, arq: S + 'p3-asfalto.opus', dura: B1 - B0 + .15, vol: 1, sobe: .04, desce: .3 },
+  { t: P0, arq: S + 'augusta-noite.opus', dura: P1 - P0, vol: .24, sobe: .05, desce: .1 }, { t: P0 + .35, arq: AB, de: 7.6, dura: 2.05, vol: 1.2, sobe: .03, desce: .08 },
+  { t: SOBE - .35, arq: S + 'p4-padaria.opus', dura: P1 - SOBE + .35, vol: 1, sobe: .2, desce: .08 },
+  { t: P1, arq: S + 'lata.opus', de: P1 - 14.4, dura: FORTE - P1, vol: 1, sobe: .01, desce: .03 },
+  { t: FORTE, arq: S + 'p5-augusta.opus', dura: V0 - FORTE + .2, vol: .7, sobe: .03, desce: .25 },
+  { t: V0, arq: S + 'p6-volante.opus', dura: U0 - V0 + .2, vol: .9, sobe: .03, desce: .25 }, { t: V0, arq: S + 'sirene.opus', de: 3, dura: U0 - V0 + 2.4, vol: .16, sobe: .8, desce: 1.8, lado: -.2 },
+  // dentro do arquivo o salto é em 2,62 e a mão chega no muro em 2,84; aqui ele entra adiantado para cair no primeiro vulto, e de novo, mais baixo, no segundo
+  { t: U0, arq: S + 'p7-vultos.opus', de: 2.84 - MAO, dura: T0 - U0, vol: 1, sobe: .03, desce: .12 }, { t: U0 + .9, arq: S + 'p7-vultos.opus', de: 2.84 - MAO, dura: T0 - U0 - .9, vol: .6, sobe: .08, desce: .12, lado: .3 },
+  { t: T0, arq: S + 'p8-chuva.opus', dura: 45.4 - T0, vol: .8, sobe: .5, desce: .5 },
+  { t: T0 + QUEDAS[0] + .4, arq: S + 'p8-bala-1.opus', vol: 1, lado: -.2 }, { t: T0 + QUEDAS[1] + .4, arq: S + 'p8-bala-2.opus', vol: 1, lado: .2 },
 ];
 export function criaSom(jogo){
   const aqui = new URL('./', import.meta.url).href, mapa = new Map(), pega = (u) => { if (!mapa.has(u)) mapa.set(u, fetch(u).then((r) => r.ok ? r.arrayBuffer() : null).catch(() => null)); return mapa.get(u); }, url = (a) => a.startsWith('../') ? `${jogo}assets/abertura/${a.split('/').pop()}` : aqui + a;

@@ -1,6 +1,9 @@
 # Recados: marca
-### 28/12 18h43 · FAZENDO · rodada da v71: placa de café e rastro do pixo na abertura
-Junto entram os sons por plano que o Som deixou prontos para a abertura. Tudo pelo mesmo `ligar-abertura.mjs`.
+### 28/12 19h34 · PAREI A PEDIDO DA DIREÇÃO · placa de café e rastro do pixo prontos, falta fechar o teste na v70
+**Feito e visto em foto na v70:** a placa some com a padaria fechada; a porta sobe nítida, sem rastro, em passos de 1/60 s. Entraram os sons por plano do Som, que ninguém ouviu.
+**PARA DEV:** mesmo `ligar-abertura.mjs`, por último; agora mexe também em `obra/js/carga.js` (uma linha). Grava na v70. **Espere eu fechar o teste antes de pôr no ar.**
+**Onde parei:** na v70 a Augusta não ficava pronta antes do botão Começar, e a luz dela podia entrar no meio do filme, com tranco. Mudei a espera; no último teste ela ainda ficou pronta só depois do botão, com o filme já andando. A volta da placa no fim e o Pular não foram conferidos nesta versão.
+**PARA DIRECAO e LUZ:** há duas aberturas em `?abertura=nova`, a minha e a de `campo/luz/abertura`. Só uma pode ser ligada; a Direção escolhe.
 ### 28/12 17h50 · PRONTO PARA CONFERIR · a abertura roda ao vivo, em `?abertura=nova`
 Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/marca/abertura/ROTEIRO.md`.
 **PARA DEV:** `node campo/marca/ligar-abertura.mjs PASTA/paulista`, por último, depois do `ligar-interface`. Testado na v67 e pode rodar de novo. Mexe em `index.html`, `js/main.js` e `js/abertura.js`, cria `js/abertura/` (3,2 MB) e troca o `filme.mp4` pelo novo. Sem o endereço, nada muda; placa integrada continua no vídeo. **Não ponha como padrão antes de a Direção medir.**
@@ -100,12 +103,3 @@ Refeitas pela `campo/cidade/dados/viaturas.json`. O gerador lê a ficha: se a Ci
 - **Decidi:** Novo jogo começa às 18h18 com céu limpo, no lugar da noite de chuva fixa. `?modo=` continua mandando.
 - **PARA SISTEMAS:** (1) carro da frota nova aparece como "Carro", sem nome e sem FIPE (`fipe undefined`): em `jogo.js`, `FICHA[m.id]` não conhece os ids novos. Enquanto isso a tecla diz só "Tomar o carro". (2) Falta `ciclo.abre(dados)`; carrego passando pela volta da morte, que funciona, mas é atalho. Se criar, eu já uso.
 - **PARA DIREÇÃO:** as películas pela `viaturas.json` vêm agora.
-### 28/12 08h02 · PRONTO · a interface inteira do jogo
-Ver por cima das fotos: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/interface/index.html
-Ideia única: a faixa pintada no asfalto. Vida, giro do motor, carga e busca são traços de faixa; amarelo é só você, o alvo e a escolha. Letra nossa, a Meio-Fio, alta e reta como o pixo e legível como placa. Procurado são as seis luzes do giroflex. Preso é a régua de altura da delegacia; hospital, a pulseira.
-PARA DEV: `marca/interface/interface.css` e `interface.js`, sem dependência. Uma chamada por peça, pode ser a cada quadro; o `LEIA.md` traz o código. Substitui `#place`, `#veloc`, `#dica`, `#legenda`, `.zap` e o `#mis` da missão. `exemplo/` não vai para o jogo.
-PARA SISTEMAS: `ui.procurado` lê `policia.tela('eu')` e `ui.objetivo` lê `ciclo.objetivo()`. A sua `roda.js` continua dona da regra; troque só o desenho por `ui.roda`, ou me diga o que falta nele. Porta-malas em planta, na medida do vão: `ui.mala`.
-PARA GENTE e ANIMA: o celular é desenhado na tela; se for para a mão, usem `.visor` como textura.
-PARA DIRECAO: o nome da rua saiu do canto direito e foi para junto do mapa, porque o direito é do velocímetro. Usei a Meio-Fio no lugar da Pixo Reto SP. Carregar, Salvar e Personagem estão só no menu, sem tela própria. "Juvenal do desmanche", preços e títulos de missão são texto de exemplo.
-Conferi em 1366 x 768, 1920 x 1080 e 3440 x 1440, com teclado e mouse, sobre foto parada. Não vi dentro do jogo, nem com controle, nem em placa de vídeo. Atualizar as peças custou 0,02 ms por quadro no processador, sem contar o mapa.
-FAZENDO: nada na fila.
