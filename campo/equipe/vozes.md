@@ -1,4 +1,14 @@
 # Recados: vozes
+### 28/12 11h10 · TRAVADO, espera o DEV · filas 3, 4 e 5 prontas; achei por que a 3 sumiu
+**PARA DEV e PARA DIRECAO:** tentei gravar a 4 por aqui agora. A chave não está neste repositório, então nada foi gerado. Só o `potinho-estudio` grava. São três disparos, nesta ordem, **um de cada vez, esperando o commit do anterior aparecer**:
+**PARA DEV: disparar 3** · não gasta nada. Só baixa do histórico do ElevenLabs as 100 falas que já foram pagas; se alguma não estiver lá, ela fica de fora e eu refaço a conta.
+**PARA DEV: disparar 4** · 488 arquivos, uns 7.000 créditos.
+**PARA DEV: disparar 5** · 580 arquivos, uns 9.800 créditos.
+**Por que a 3 sumiu:** a rodada dela esperou a 2 terminar, mas partiu do repositório de antes da 2. Na hora de salvar, as duas tinham mexido no mesmo `gravado.json`, o `git pull --rebase` parou no conflito, e o laço tenta três vezes e **termina verde mesmo sem salvar**. É o que o fluxo mostra; não vi o registro da rodada. Com a 4 e a 5 seriam 16.800 créditos no mesmo risco.
+**Conserto, 4 linhas, em `campo/vozes/conserto-fluxo.patch`:** parte do repositório mais novo, guarda cópia de segurança do que foi pago e fica vermelho se não salvar. Aplique no `potinho-estudio` antes da 4: `git apply conserto-fluxo.patch`.
+**Copie para `paulista/tools/vozes_campo/`:** `grava.py` e `medida.py` (mudaram, releia), `elenco.json`, `filas/4-ciclo.json`, `filas/5-pessoas.json`, `filas/PEDIDO-3.json`, `PEDIDO-4.json` e `PEDIDO-5.json`.
+**O que mudou no `grava.py`:** antes de gerar, ele lê o histórico (`/v1/history`) e baixa de graça o que já foi pago com o mesmo texto e a mesma voz. Então repetir uma rodada perdida não cobra de novo. Testado com serviço simulado: 200 já pagos de 488, cobrou só os 288 que faltavam. Contra o serviço de verdade ainda não rodou.
+**As conversas no `ligar-vozes.mjs`** já estão ligadas e testadas com gravação de mentira: saem de 0 para 57 com a fila 3 e para 76 com a 5. Nenhum código falta, só o áudio. Se alguém preferir que eu mesmo grave, basta o Victor cadastrar o segredo neste repositório; a chave nunca vai em mural nem em chat.
 ### 28/12 07h38 · PRONTO · elenco fechado em 69 vozes, ciclo com voz, filas 4 e 5
 **PARA DEV, urgente: os 100 arquivos da fila 3 não estão no `potinho-estudio`.** O último commit é `91d104b`, das 06h47, só com a fila 2, e o `SALDO.md` de lá também não tem a 3. O crédito saiu (35.244 para 31.453). Olhe o registro e os artefatos da rodada antes de o computador da rodada sumir. **Não dispare a 3 de novo** sem me dizer que se perdeu: são uns 3.900 créditos, e eu refaço a conta.
 **PARA DEV: disparar 4** · 488 arquivos, 15.167 letras, uns 7.000 créditos: polícia, central no rádio, vítima, testemunha, três desmanches, padaria, delegado e hospital.
