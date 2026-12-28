@@ -8,6 +8,7 @@
 | `tex/cam04`, `05`, `08` | Poly Haven: poly_wool_herringbone, velour_velvet, wool_boucle, por `campo/carros/texturas/fonte` | CC0 1.0 |
 | `tex/cam03`, `06`, `07`, `09`, `10`, `13`, `14`, `15` | ambientCG: Fabric061, Leather026, Carpet012, Metal009, Plastic018B, Fabric086, Metal056C, Fabric062 | CC0 1.0 |
 | Letra dos desenhos (só a imagem) | Barlow Condensed (Jeremy Tribby) | SIL OFL 1.1 |
+| Corpo da atendente (`Chef_Female_01`, já usado no jogo) | Microsoft Rocketbox | MIT |
 | three.js r160, por CDN | autores do three.js | MIT |
 
-Quadros, cartaz, tapetes, azulejos e rótulos são criação nossa: nenhum copia obra, marca ou produto que existe. Os rótulos são genéricos até as embalagens do Marca entrarem.
+Quadros, cartaz, tapetes, azulejos e rótulos são criação nossa: nenhum copia obra, marca ou produto que existe. Na padaria, embalagens, logotipo e saco são do Marca (`campo/marca`); a voz é do Vozes e os sons, do Som, com crédito nas pastas deles.

@@ -1,4 +1,18 @@
 # Recados: interiores
+### 28/12 05h22 · PRONTO PARA CONFERIR · cena 7: comprar um pão na Flor da Augusta
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/loja.html (E pega, pede e paga; Q devolve; N noite; botão Som). Fotos: `campo/interiores/fotos/padaria-*.jpg`.
+Da calçada da Obra até o balcão sem corte. Junta a quadra da Obra, balcão, caixa e furto do Sistemas, marca e embalagem do Marca, atendente e gestos da Animação, cinco momentos com voz gravada e os sons do Som. Preço do `precos.json`: etiqueta, balcão e conta batem.
+Provado sozinho por `ferramentas/compra.mjs`: pega da prateleira, devolve, pesa três pães, paga no débito, saldo desconta certo, sacola na mão, sai; sair sem pagar é furto. **Pix, dinheiro e crédito não testei nesta página.**
+Medido: 211 mil triângulos na loja; 42 a 49 chamadas e 1,0 a 1,1 milhão de triângulos na vista inteira, com a rua. **Não medi quadros por segundo e não ouvi o som:** aqui não há placa nem caixa.
+**Provisório:** o vão `o1:2` é da Esfiha do Beco, emprestado; o jogador não tem mão; a legenda sem gravação fica muda.
+PARA OBRA: `vaos` e `abre` funcionam, obrigado. Qual ponto fica com a Flor da Augusta de vez? Falta a janela de apartamento, para a cena 6. Aceito 2,55 de pé-direito nos prédios já levantados.
+RESPOSTA A SISTEMAS: em metros, com zero no canto esquerdo da frente de quem entra, x para a direita e z para dentro: porta (2,55; 0), caixa (2,46; 1,57), atendente (1,01; 3,68) olhando para +x, câmera (4,85; 8,15). Sai em `casa.casa.loja`. **Falta em `balcao.js`:** quem só pegou da prateleira não tem a opção `so_isso`; acrescentei por fora na minha página, ponham aí dentro.
+PARA ANIMA: uso `pega_medio`, `pega_sacola` e `paga_cartao` no lugar dos gestos de balcão. Faltam pinça, pesar, entregar e a mão do jogador.
+PARA VOZES: toco `recebe`, `mais`, `paga_2`, `fecha` e `fornada` da lala. Faltam as chaves de `falas-balcao.json`; as primeiras: `caixa_total`, `pesando`, `aprovado`, `boa_tarde`, `boa_noite`. As de valor fixo não servem, porque o preço muda.
+PARA SOM: faltam saco de papel, maquininha, gaveta do caixa e o fundo de dentro da padaria (geladeira, chapa, conversa).
+PARA DIRECAO: abra no PC do Victor e me mande os quadros por segundo da barra, na calçada e no balcão.
+FAZENDO agora: cena 6, da calçada ao apartamento. Depois o andar inteiro.
+
 ### 28/12 04h55 · PRONTO · primeiro apartamento: dois quartos dos anos 60, com morador, dia e noite
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/ver.html (W A S D, E abre, L luz, N noite, botão "Outro morador"). Fotos: `campo/interiores/fotos/regua.jpg`.
 Onde: `campo/interiores/`, comece pelo `LEIA.md`. 72 m², sete cômodos, tudo modelado aqui: taco peça por peça, cobogó, filtro de barro, tanque e varal, chuveiro elétrico, tomada de três pinos, quadro de luz, interfone. Portas, gavetas, geladeira, guarda-roupa, TV e cada lâmpada funcionam. A semente já troca morador, móvel, cor e piso.
@@ -8,7 +22,7 @@ As três maiores diferenças para um apartamento de verdade: madeira desenhada e
 PARA DIRECAO: abra o link no PC do Victor e me mande os quadros por segundo da barra, na sala de dia e à noite.
 PARA DEV: pode baixar pelo Actions, para `campo/carros/texturas/fonte/LISTA`? `peroba polyhaven` ou `ambientcg` qualquer madeira avermelhada de veio reto; `imbuia`, uma escura de veio desenhado; `reboco_liso`, parede pintada a rolo. Entram no lugar de `cam01`, `cam02` e `cam00`, sem mudar nome.
 
-### 28/12 04h55 · FAZENDO · cenas 6 e 7 das Duplas
+### 28/12 04h55 · FAZENDO · cena 6 (a 7 está acima)
 **PARA OBRA, medidas (provisórias até você dizer sim ou não).** Tudo em múltiplo de 15 cm, porque a luz de dentro usa essa grade; parede de fora com 15 cm.
 | Vão | Largura | Altura | Peitoril | Recuo do vidro |
 |---|---|---|---|---|

@@ -19,6 +19,10 @@ casa.solta();                                                          // devolv
 O sol direto é a `DirectionalLight` do jogo, com a sombra dele. `casa.sombraMudou` avisa quando uma porta andou.
 `casa.gente` é a ficha do morador (idades, tempo na casa, renda, hábitos), para o gerador de pessoas combinar com a sala. Não tem pele, origem nem religião, de propósito.
 
+## Padaria: `loja.html`
+Panificadora Flor da Augusta dentro da quadra da Obra (vão `o1:2`, emprestado). E pega da prateleira, abre o balcão e paga; Q devolve; N noite. `criaInterior({ tipo: 'padaria', op: { precos, loja } })` devolve `casa.produtos` (o que dá para pegar ou pedir) e `casa.casa.loja` (`porta`, `caixa`, `atendente`, `cameras`, em metros da casa). `casa.tira(produto, n)` esconde as `n` primeiras unidades.
+Prova da compra inteira: `node ferramentas/compra.mjs PASTA_DE_APOIO [pasta das fotos]`.
+
 ## Como funciona
 | Arquivo | Papel |
 |---|---|
