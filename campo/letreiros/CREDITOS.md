@@ -35,3 +35,6 @@ Fio, ponto, relevo e aspereza: desenhados em código (`ferramentas/trama.py`). D
 
 ## Folha de árvore (`folha/`)
 Lâmina e nervura da foto `Leaf001` (ambientCG, CC0 1.0), frente e verso; contorno, ramo e disposição desenhados em código (`ferramentas/folha.py`).
+
+## Chão (`chao/`)
+Pedra, junta, desenho de mosaico e ladrilho, tampas, folhas, papel e sujeira: feitos em código (`ferramentas/chao.py`), desenhos nossos e sem marca. Grão das fotos CC0 já listadas acima (`asfalto_h`, `grao_c`) e do granito do jogo (`paulista/assets/tex/granito`, crédito em `paulista/CREDITOS.md`).
