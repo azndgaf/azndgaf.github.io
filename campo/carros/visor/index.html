@@ -3,10 +3,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 // Versão: o githack e o navegador guardam arquivo velho. Cada módulo entra com ?v=, e a página troca de endereço sozinha se houver versão nova.
-const VERSAO = "1228042524"; window.__versao = VERSAO; window.__medida = { estado: 'nada medido', versao: VERSAO };
+const VERSAO = "1228043605"; window.__versao = VERSAO; window.__medida = { estado: 'nada medido', versao: VERSAO };
 document.write('<link rel="stylesheet" href="visor.css?v=' + VERSAO + '">');
 { const im = { three: 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', 'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/', 'jolt-physics': 'https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js' };
-  for (const n of ['visor', 'pista', 'carro', 'materiais', 'ambiente', 'dano', 'malha', 'mecanica', 'colisao', 'particulas', 'cofre', 'completo', 'biblioteca', 'malas', 'medir', 'jogo/veiculo']) im['./' + n + '.js'] = './' + n + '.js?v=' + VERSAO;
+  for (const n of ['visor', 'pista', 'carro', 'materiais', 'ambiente', 'dano', 'malha', 'mecanica', 'colisao', 'particulas', 'cofre', 'completo', 'biblioteca', 'malas', 'real', 'medir', 'jogo/veiculo']) im['./' + n + '.js'] = './' + n + '.js?v=' + VERSAO;
   document.write('<script type="importmap">' + JSON.stringify({ imports: im }) + '<\/script>'); }
 fetch('versao.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { const u = new URL(location.href); if (j.versao !== VERSAO && u.searchParams.get('v') !== j.versao){ u.searchParams.set('v', j.versao); location.replace(u); } }).catch(() => {});
 </script>
@@ -15,7 +15,7 @@ fetch('versao.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()
 <div id="solte" hidden>Solte o arquivo .glb aqui</div>
 <aside id="painel">
   <header><h1>Visor de carros</h1><button id="recolhe" aria-label="Recolher painel" title="Recolher painel (H)">‹</button></header>
-  <nav role="tablist"><button role="tab" data-aba="carro" aria-selected="true">Carro</button><button role="tab" data-aba="dano" aria-selected="false">Dano</button><button role="tab" data-aba="pista" aria-selected="false">Pista</button></nav>
+  <nav role="tablist"><button role="tab" data-aba="carro" aria-selected="true">Carro</button><button role="tab" data-aba="dano" aria-selected="false">Dano</button><button role="tab" data-aba="pista" aria-selected="false">Pista</button><button role="tab" data-aba="batida" aria-selected="false">Batida</button></nav>
   <section data-aba="carro">
     <h2>Luz</h2><div class="seg" id="luz"><button data-v="estudio">Estúdio</button><button data-v="rua">Dia</button><button data-v="noite">Noite</button></div>
     <h2>Câmera</h2><div class="seg" id="cam"><button data-v="orbita">Órbita</button><button data-v="motorista">Motorista</button></div>
@@ -37,6 +37,13 @@ fetch('versao.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()
     <h2>Porta-malas</h2><div class="chips"><button id="d-enche">Encher</button><button id="d-tampa">Abrir tampa</button><button id="d-forca">Pé de cabra</button></div>
     <h2>Lataria</h2><ul class="lista" id="d-lista"></ul>
     <button class="acao cheia" id="d-novo">Carro novo</button></section>
+  <section data-aba="batida" hidden>
+    <p class="dica">A pancada vem da física do jogo, e o som sai na força dela.</p>
+    <h2>Cena</h2><div class="chips" id="j-tomadas"></div><p class="dica" id="j-texto"></p>
+    <div class="chips"><button id="j-som" aria-pressed="true">Som ligado</button></div>
+    <label class="linha chk"><input type="checkbox" id="j-lento"> Câmera lenta</label>
+    <h2>Última pancada</h2><ul class="lista placar" id="j-placar"><li><span>Ainda não bateu</span></li></ul>
+    <h2>Dirigir</h2><button class="acao cheia" id="j-dirige">Dirigir</button><p class="dica"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> dirige, <kbd>Espaço</kbd> freio de mão, <kbd>C</kbd> câmera.</p></section>
   <section data-aba="pista" hidden>
     <h2>Batidas de teste</h2><div class="chips" id="p-testes"></div>
     <label class="linha chk"><input type="checkbox" id="p-lento"> Câmera lenta</label>

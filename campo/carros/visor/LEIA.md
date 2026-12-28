@@ -64,6 +64,13 @@ Motor atrás: `criaMecanica({ ..., motorAtras: true })`; motor a ar: `semRadiado
 - Carro do jogador: `const bib = await biblioteca(base, veste)` uma vez, depois `new Carro(mod, { materiais, completo: true, bib })` e `carro.atualiza()` a cada quadro. São **3 desenhos**: opaco, vidro e sombra. Porta, capô, tampa, roda e volante continuam se mexendo, porque a posição de cada peça vai num vetor lido pelo shader. No visor, `?separado` volta ao modo antigo para comparar.
 - O Tor completo tem 126 mil triângulos no arquivo e 175 mil depois de a chapa ser subdividida para amassar: acima dos 120 mil do contrato. A sombra desenha tudo de novo.
 
+## Batida inteira, com a Física e o Som (`real.js`)
+Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `muro`, `poste`, `cruzamento`, `toque`). O navegador só solta o som depois de um clique.
+- `LigaReal({ mundo, fis, dano, raiz })` liga o carro de `campo/fisica/ponte-jolt.js` ao `Dano`. A cada passo de 1/120 s: `antes()`, `mundo.passo()`, `depois(h)`; a cada quadro: `quadro(dt)`. No caminho, `mecanica.efeito` entra em `carro.fis.dano`, e `furo`, `torto` e `travada` nas rodas.
+- A chapa cede **junto** com o contato: `dano.abreGolpe({ p, d, dv, forma, larg, fundo })` devolve `g`; escreva `g.alvo` (m, contados da chapa de fábrica) a cada passo; `dano.fechaGolpe(g, { fundo, dv })` quando a compressão acaba. `dano.cedeJa(g)` solta trinco, vidro e farol no meio do tranco.
+- `Ouvido` toca a pancada no primeiro toque, com força = velocidade × parte da massa ÷ 18 m/s. O painel mostra essa previsão ao lado da medida no fim.
+- `node teste/batida-inteira.mjs` roda as seis cenas e salva as fotos em `teste/img/cena3/`.
+
 ## Porta-malas (`malas.js`)
 - `const carga = new Carga(carro.F.malas); const sobrou = carga.poe([{ id, tipo: 'bolsa' }, { id, tipo: 'arma', comp: 1.05 }]); dano.guarda(carga);` Usa os encaixes do `<id>.json`. `sobrou` traz o que não coube. `carga.tira(id)` devolve o volume.
 - Passe `acelBruta` (aceleração do carro sem filtro, m/s², eixo do carro) em `dano.passo`: é ela que joga a carga contra a tampa.

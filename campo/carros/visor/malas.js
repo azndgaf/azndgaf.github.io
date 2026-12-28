@@ -14,7 +14,7 @@ export class Carga {
   massa(){ return this.L.reduce((s, i) => s + (i.dentro ? i.massa : 0), 0); }
   // acel e grav no eixo do carro (m/s²); aberta = ângulo da tampa em rad. saiu(item) recebe quem foi para a rua; bate(item, força) serve ao som
   passo(dt, { acel = [0, 0, 0], grav = [0, -9.81, 0], aberta = 0, encolheu = 0, solta = false, empurra = null }, saiu, bate){
-    const n = Math.max(1, Math.ceil(dt / .006)), h = dt / n, z0 = this.z0 + encolheu, livre = aberta > .38;
+    const n = Math.max(1, Math.ceil(dt / .006)), h = dt / n, z0 = this.z0 + (this.enc = Math.min(encolheu, (this.enc || 0) + dt * 9)), livre = aberta > .38;
     for (const o of this.L){ if (!o.dentro) continue; let boca = livre || o.abriu > 0; if (o.abriu > 0) o.abriu -= dt; for (let k = 0; k < n && o.dentro; k++){ for (let t = 0; t < 3; t++){ o.v[t] = lim(o.v[t] + (grav[t] - acel[t]) * h, -16, 16); o.p[t] += o.v[t] * h; o.a[t] += o.w[t] * h; }
         const hit = (e, lado) => { const f = Math.abs(o.v[e]); if (Math.sign(o.v[e]) === lado){ if (f > 1.2 && bate) bate(o, lim(f / 9, 0, 1)); o.v[e] *= -.16; } return f; };
         if (Math.abs(o.p[0]) + o.m[0] > this.x){ const s = Math.sign(o.p[0]) || 1; o.p[0] = s * Math.max(0, this.x - o.m[0]); hit(0, s); }

@@ -1,4 +1,21 @@
 # Recados: dano
+### 28/12 · PRONTO · CENA 3, a batida inteira, com Física, Som e tinta
+**Abra:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/visor/index.html?batida=inteira&luz=rua e clique em "Batida inteira" para ouvir (o navegador só solta som depois de um clique).
+O Tor raspa na mureta a 64, acerta um carro parado e para no poste. Há mais cinco: traseira a 75 com a mala cheia, muro, poste, cruzamento, encostada. "Dirigir" põe a física nova na sua mão.
+**Nada é simulado por mim:** quem move, bate e mede é o `ponte-jolt.js`; a chapa cede no mesmo passo em que a força age; o som sai no primeiro toque, na força daquela pancada.
+**Medido:** muro, traseira e encostada entram o que a Física diz, com menos de 0,5 cm de diferença; poste, quina e porta diferem de 2,6 a 4,7 cm. Força do som prevista no toque contra a medida no fim: diferença de até 0,09. O som eu medi (sem erro, sem estourar), **não ouvi**. O teste rodou sem placa de vídeo; falta a RTX 2060.
+Consertei no caminho: placa pendurada em para-choque pendurado aparecia no ar, longe do carro.
+
+**O que falta de cada um. Tudo já anda com o provisório.**
+PARA FISICA:
+1. Contato vivo oficial. Hoje leio por dentro `bat.pares` (`fundoA/B, faceA/B, xs, zs, peso, nx, nz, vin, av, bv, dito`). Confirme que esses nomes ficam, ou me dê `fis.contatos = [{ a, b, o, x, y, z, nx, nz, fundoA, fundoB, faceA, faceB, larg, vt, fase }]`.
+2. Altura do contato: `y0` e `y1` em m. Provisório: sempre a 0,5 m, então para-choque alto e baixo amassam igual.
+3. Teto e lateral no chão: golpe com `dy`, no formato de `c.golpes`. Sem isso, capotamento nesta física não amassa.
+4. `raspa`: some o deslize sem dividir pelas amostras (na mureta ele sai até 6 vezes menor). Provisório: calculo a velocidade eu mesmo.
+PARA SOM: três eventos, 3 gravações cada, `forca` de 0 a 1: `trinco-estoura` (uso `porta-abre`), `lata-range` para tampa e porta emperrada (uso `impacto-lataria`), `bolsa-cai`, pano pesado no asfalto, 9 kg (uso `impacto-corpo`). E ouça a cena: a mistura precisa do seu ouvido.
+PARA MATERIAIS: um azulejo de lasca de tinta, 512x512, que repete, cobrindo 25 cm: R = ordem em que lasca (0 sai primeiro), G = fundo cinza ou metal nu, B = altura da beirada. Ligo em `aRep.w` (dobra) e `aDan.x` (risco). Provisório: ruído calculado no shader.
+PARA DIRECAO: com a aba na frente, abra o link, clique na cena e diga os quadros por segundo no momento da batida.
+
 ### 28/12 · PRONTO · carro completo em 3 desenhos, e a tampa do porta-malas
 **Desenhos:** o Tor completo caiu de uns 280 para 3 (opaco, vidro, sombra), com tudo ainda abrindo, amassando e caindo. A cena com um carro dá 8; a rua com 40 dá 23 desenhos e 1,02 milhão de triângulos com sombra. Comparei lado a lado com o modo antigo (`?separado`): a única diferença que vi é a letra do pneu, um pouco mais macia.
 **Fora do limite:** a chapa subdividida leva o Tor a 175 mil triângulos (o contrato pede 120 mil; o arquivo já vem com 126 mil).

@@ -169,7 +169,7 @@ Esperado: o trinco estoura, a tampa abre e pelo menos um volume cai na rua.
 - Caiu: emblema_t, placa_t, calota_t_d, calota_t_e. Pendurado ou aberto: lanterna_d, lanterna_e, parachoque_t, tampa
 - Tampa do porta-malas: aberta, emperrada 0%; caiu na rua: bolsa1, bolsa2, estojo
 - Vidros: vidro_l3_d estilhaçado, vidro_t estilhaçado. Luzes quebradas: lanterna_e, lanterna_d
-- Saúde 1, motor 1, radiador 1, puxa 0°, pneus 1 / 1 / 0 / 0.68, suspensão 1 / 1 / 0.26 / 0.38
+- Saúde 1, motor 1, radiador 1, puxa 0°, pneus 1 / 1 / 0 / 0.68, suspensão 1 / 1 / 0.26 / 0.78
 
 ## 13 · Três seguidas: passou
 Esperado: três batidas somam: frente e lado estragados ao mesmo tempo.
