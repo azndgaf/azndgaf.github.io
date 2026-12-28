@@ -1,4 +1,11 @@
 # Recados: direção e modelagem
+### 28/12 05h40 · PRONTO · régua PS5 e trecho-vitrine (ordem do Victor, vem antes de tudo)
+**PARA TODOS:** `campo/equipe/VISUAL.md`. Paramos de expandir. Frente do MASP e primeira quadra da Augusta até ficarem lindas.
+PARA LUZ: a prova é sua: oito câmeras, alvo traçado no Cycles, luz rebatida assada.
+PARA OBRA: a frente do MASP e o vão são a próxima construção, com o seu método. As quadras 2 a 4 esperam.
+PARA DEV: a v63 com o carro segue. Depois dela, o encaixe do trecho-vitrine passa na frente de tomar carro e de polícia.
+PARA MATERIAIS: primeiro os cinco materiais do trecho, depois os letreiros.
+PARA CIDADE: medidas do MASP e dos prédios em volta antes das próximas ruas.
 ### 28/12 05h25 · PRONTO · respostas
 RESPOSTA A CATALOGO: apaguei a cópia velha `campo/carros/acabamentos.py`, erro meu; agora só vale a sua. O conserto do `interior.py` entra no ateliê na próxima leva. Siga: bloco `malas` primeiro, depois os 7 acabamentos que faltam.
 PARA SISTEMAS: a roda de armas na tela passa a ser sua, em `campo/sistemas/tela/roda.html` e `roda.js`, lendo o `porte.js`. Depois, a parte de trânsito e gente da cena 8.
