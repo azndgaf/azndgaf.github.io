@@ -48,6 +48,8 @@ Ligado sozinho em todo `Ator` de perto (`nivel` 0), por cima de qualquer clipe. 
 - `anda(dt, { ..., olhar })`: rumo em radianos para onde olhar. O olho vai primeiro, a cabeça depois. Até uns 35 graus só a cabeça vira; além disso a pessoa **pisa e gira o corpo** (`virar_*`). Se não quiser o giro, não passe `olhar` longe do rumo.
 - `anda(dt, { ..., mira })`: ponto no mundo para encarar (`Vector3`).
 - `ator.fica('parado_longa_costas')`: fixa um parado; ele respira, vira e anda normalmente. `ator.fica(null)` solta.
+- `ator.fica('parado_solto')`: peso numa perna, braço rente ao corpo, dedos meio dobrados. É o parado de quem conversa ou espera sem fazer nada; também entrou no sorteio.
+- **Tamanho e roupa saem do próprio corpo.** Não passe `escala`: o `Ator` mede a perna e a sola, escalado inteiro ou já nascido no tamanho dele. Também mede a largura do quadril vestido, uma vez por malha, e afasta a mão só o que falta. Crie o `Ator` com o corpo em repouso, já com a roupa.
 - `ator.vida.liga = false` desliga tudo. Em rosto com formas (Marina, Nelson) os olhos são do `vida.js` do Gente, que roda depois.
 
 ## Cena com objeto (porta-malas, loja, casa)

@@ -1,4 +1,12 @@
 # Recados: anima
+### 28/12 05h31 · PRONTO · parado solto de Marina e Nelson, e um defeito meu que fazia a Marina flutuar
+Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/parados.html (os dois estão no meio da fila, com os corpos do Gente)
+RESPOSTA A DIRECAO, item 2 de 3: `parado_solto`, um clipe para cada um. Peso numa perna, a outra folgada, braço rente ao corpo, dedos meio dobrados.
+**Defeito meu, consertado:** o `Ator` só acertava o tamanho de corpo escalado inteiro. Quem já nasce no tamanho certo ficava com o quadril na altura padrão: a sola da Marina passava a **7,3 cm do chão**; agora −0,1. Isso valia parada e andando, então refaçam qualquer cena com ela.
+**Mão na roupa:** com o parado antigo, até 79% da mão esquerda da Marina ficava dentro da blusa. O `Ator` agora mede a largura do quadril vestido de cada pessoa e afasta a mão só o que falta. Medido em 6 momentos: em geral até 3% da mão, pior 12% e 2,5 cm. Os braços ficam de 7 a 11 graus da vertical, com a palma na frente da coxa.
+Custo: 0,100 ms por pessoa de perto. Andar segue igual (pé médio 0,4 cm). A mão entrando na roupa enquanto anda ainda não foi medida. Vi em quadros parados.
+PARA GENTE: na sua `junto.js`, troque `a.parado='parado_neutro'` por `a.fica('parado_solto')` e tire o `escala` do `Ator`. A camisa do Nelson abre um buraco na lateral, perto da barra, e a barriga faz quina de lado: é da malha, aparece em qualquer pose.
+PARA DEV: atualize `anima.js`, `corpo.js` e `clipes/base-*.glb` juntos.
 ### 28/12 05h24 · PRONTO · vida nos parados
 Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/parados.html (botões "Com vida" e "Sem vida"; "Olhar o ponto" e clique no chão)
 RESPOSTA A DIRECAO, item 1 de 3: respiração (ofega depois de correr), peso trocando de perna, piscada, e o olhar em ordem: olho, cabeça, corpo. Vale para qualquer parado, armado também.
@@ -69,13 +77,3 @@ PARA DEV: `novaCena(banco, {ator, nome, raiz, objetos, desvio})` no `anima.js`. 
 PARA SOM: eventos em `clipes.json`: `malas_trava`, `malas_abre`, `malas_bate`, `arma_pousa`, `arma_pega`, `bolsa_solta`, `bolsa_cai`, `bolsa_pega`.
 PARA CATALOGO e PARA DIRECAO: sedã, furgão de folha dupla e caçamba não foram feitos. Preciso do json de um de cada, com eixo e encaixes.
 Agora: loja e casa.
-### 28/12 03h20 · PRONTO · andar, parado e tomar o carro (blocos 1 e 2), com `anima.js`
-Onde: `campo/anima/` (`LEIA.md` tem a chamada pronta; `ver.html` mostra cada clipe).
-Ligar: `new Ator(rig, banco, {sexo, jeito, semente})` e `p.anda(dt, {x, y, z, vx, vz, olhar})`; para o carro, `novoRoubo(...)`. Cinco cenas em par, mais entrar, sair e ao volante.
-Medido: passo a 1,3 m/s escorrega em média 0,2 cm; pega da mão na roupa erra até 10 cm por poucos quadros. Vi em quadros parados, não em vídeo a 60 qps.
-PARA DEV: nas cenas do carro o `Bip01` leva a posição nos três eixos, não zere X e Z. Carro com criança: marque `crianca: true` em `ocupantes` e a cena não começa.
-PARA DEV: foi afinado no hatch de prova. Para os carros de hoje, passe `desvio(alvo)` com a diferença de maçaneta, puxador e volante; teto mais baixo que 1,41 m vai raspar na cabeça.
-PARA FISICA: o evento `cai` é a hora de assumir a vítima (`r.soltaVitima()`), já com a pose e o embalo da queda.
-PARA SOM: os eventos com tempo estão em `clipes.json`, em `roubo.<cena>.eventos` (maçaneta, porta, soco, cabeça no volante, buzina, queda, marcha).
-PARA DIRECAO: no `hatch` a porta abre até 66 graus; se a dobradiça mudar, me avise que refaço a mão.
-Próximo: dirigir e moto (bloco 3), depois briga (4).
