@@ -26,9 +26,14 @@ h1{font:700 clamp(28px,5vh,42px)/1 var(--disp);letter-spacing:.03em;text-transfo
 .livre{width:30px;height:30px;border-radius:50%;overflow:hidden;background:conic-gradient(#e33,#ec3,#3b5,#3ad,#53c,#e33);box-shadow:0 0 0 1px rgba(255,255,255,.25);cursor:pointer}.livre input{opacity:0;width:100%;height:100%;cursor:pointer;padding:0;border:0}
 .rot{font:500 14.5px/1.3 var(--corpo);margin-top:6px}
 .pe{position:fixed;left:clamp(16px,3vw,44px);right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;z-index:3;pointer-events:none}.pe button{pointer-events:auto;font:500 15px/1 var(--cond);letter-spacing:.06em;padding:10px 13px 9px;border-radius:5px;background:rgba(20,28,37,.86);box-shadow:0 0 0 1px rgba(255,255,255,.12);transition:background .16s}.pe button:hover{background:#26323f}.pe button:disabled{opacity:.4;cursor:default}
-#dica{position:fixed;left:46%;bottom:64px;text-shadow:0 1px 4px #000;transform:translateX(-50%);font:500 15px/1.3 var(--cond);letter-spacing:.05em;color:var(--concreto);text-align:center;z-index:1;pointer-events:none}#dica b{color:var(--faixa);font-weight:600}
+#idade{position:fixed;left:46%;bottom:62px;transform:translateX(-50%);width:min(460px,46vw);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 16px;z-index:3;background:rgba(11,16,22,.78);border-radius:8px;padding:10px 18px 8px 14px}
+#idade output{font:700 40px/1 var(--disp);min-width:1.15em;text-align:right;font-variant-numeric:tabular-nums}#idade label{font:600 14px/1 var(--cond);letter-spacing:.08em;color:var(--concreto);grid-column:2;margin-bottom:2px}#idade .n{grid-row:1/3;display:flex;align-items:baseline;gap:6px;font:500 15px/1 var(--cond);color:var(--concreto)}#idade .n output{color:var(--cal)}
+#idade input{grid-column:2;-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;background:none;cursor:pointer}
+#idade input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--faixa) var(--p),rgba(255,255,255,.2) var(--p))}#idade input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--faixa) var(--p),rgba(255,255,255,.2) var(--p))}
+#idade input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--cal);box-shadow:0 2px 8px rgba(0,0,0,.6)}#idade input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--cal)}
+#dica{position:fixed;left:46%;bottom:138px;text-shadow:0 1px 4px #000;transform:translateX(-50%);font:500 15px/1.3 var(--cond);letter-spacing:.05em;color:var(--concreto);text-align:center;z-index:1;pointer-events:none}#dica b{color:var(--faixa);font-weight:600}
 #carga{position:fixed;inset:0;display:grid;place-items:center;font:600 20px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--concreto);z-index:4;background:#0b1016;transition:opacity .4s}#carga.fim{opacity:0;pointer-events:none}
-@media(max-width:760px){.dir{top:auto;left:0;width:100%;height:42%;padding:12px 16px 66px;background:rgba(8,12,17,.86)}.abas{grid-auto-flow:column;gap:0;overflow-x:auto;max-width:92vw}.abas button{font-size:15px;padding:3px 7px;border-left:0;transform:none!important}h1{font-size:24px;margin-bottom:6px}#dica{display:none}.pe button{padding:9px 10px 8px;font-size:14px}}
+@media(max-width:760px){.dir{top:auto;left:0;width:100%;height:42%;padding:12px 16px 66px;background:rgba(8,12,17,.86)}.abas{grid-auto-flow:column;gap:0;overflow-x:auto;max-width:92vw}.abas button{font-size:15px;padding:3px 7px;border-left:0;transform:none!important}h1{font-size:24px;margin-bottom:6px}#dica{display:none}#idade{left:50%;bottom:calc(42% + 8px);width:88vw}#idade output{font-size:30px}.pe button{padding:9px 10px 8px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
@@ -37,7 +42,8 @@ h1{font:700 clamp(28px,5vh,42px)/1 var(--disp);letter-spacing:.03em;text-transfo
 <div class="lado"><h1>Personagem</h1><div class="abas" role="tablist" id="abas"></div></div>
 <div id="dica" aria-live="polite"></div>
 <aside class="dir" id="dir" aria-label="Ajustes"></aside>
-<div class="pe"><button id="b-des">Desfazer</button><button id="b-ref">Refazer</button><button id="b-sor">Sortear</button><button id="b-ant">Segure: antes</button><button id="b-zer">Zerar</button></div>
+<div id="idade"><div class="n"><output id="n-idade" for="i-idade">32</output>anos</div><label for="i-idade">Idade</label><input id="i-idade" type="range" min="18" max="80" step="1" value="32"></div>
+<div class="pe"><button id="b-des">Desfazer</button><button id="b-ref">Refazer</button><button id="b-sor">Sortear</button><button id="b-gir">Virar a cabeça</button><button id="b-ant">Segure: antes</button><button id="b-zer">Zerar</button></div>
 <div id="carga">Carregando</div>
 <script src="rosto-dados.js"></script>
 <script type="module" src="rosto.js"></script>

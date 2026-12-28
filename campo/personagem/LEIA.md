@@ -17,3 +17,10 @@ Cabelo: 15 cortes em fios (até 44 mil), mechas por fio guia; cacho e trança us
 Barba: 7 desenhos, densidade, comprimento, grisalha. Maquiagem, óculos, brinco, corrente, 5 peças de roupa, assimetria, expressão, piscar.
 `PJ.S` é o personagem inteiro em JSON. No jogo: usar a versão completa só na tela de criação e no close; na rua, assar textura e trocar os fios por cartões.
 Falta: corpo inteiro com esqueleto, roupa por peça, cabelo comprido sobre o ombro.
+
+## Versão 3 (27/12, 21:40)
+
+- Cabelo com inércia: duas molas (raiz 130/11, ponta 46/4,6) recebem o giro da cabeça; `PJ.DIN.uGA/uGB/uLin`. No jogo, alimentar com a velocidade angular do osso da cabeça.
+- Encaixe: mapa 96 x 64 do raio real da cabeça, pescoço e peito (`fazMapa`), refeito a cada mudança de forma; o fio assenta nele e não atravessa. Serve também para boné e capacete.
+- Pele: duas texturas de 1024 px geradas na placa (poros e rede de sulcos), aplicadas por três projeções; penugem; brilho de óleo por zona; luz atravessando a orelha.
+- Idade: `IDD(st)` concentra tudo que a idade muda (forma, linhas, manchas, grisalho, rarefação, entradas, calvície, sobrancelha, barba, íris). É a mesma função para gerar pedestres de qualquer idade.
