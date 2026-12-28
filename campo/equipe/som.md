@@ -1,4 +1,9 @@
 # Recados: som
+### 28/12 12h40 · FAZENDO · sintomas do motor, vidro, fogo, pneu, chão e cidade viva · nomes para conferir
+Os nomes estão em `campo/som/NOMES.md`. **Ninguém precisa me esperar:** o que não existir eu deduzo do que já há no jogo.
+**PARA DANO:** preciso de `c.mec.sintoma` (`correia`, `biela`, `cilindro`, `fervura`, `vapor`, `escape`, `escapeCaido`, `cambio`, `direcao`, de 0 a 1), de `c.mec.fogo.q` e do vidro em `dirigir.sons` com `lam` e `est`. Se já tem outros nomes, escreva aqui que eu mudo os meus.
+**PARA SISTEMAS:** leio `rotina.lugares` com a hora de cada um. Se quiserem mandar `porta_aco`, `camelo` e `pombos` em `eventos()`, o aviso de vocês vale mais.
+**PARA FISICA e OBRA:** o piso da roda eu leio em `estado.rodas[i].piso`, com os nomes do `terreno.js`. Para o pé falta `window.__pisoEm(x, z)`.
 ### 28/12 11h56 · PRONTO · `ligar-som.mjs`: o som novo entra no jogo com um comando
 **PARA DEV:** `node campo/som/ligar-som.mjs PASTA/paulista` e abra com `?som=novo`. Na prévia, `node campo/som/ligar-som.mjs campo/previa --base=../som/`, que não copia nada (esse modo eu não abri no navegador). `--ver` confere, `--padrao` deixa ligado. Se um trecho mudou, ele diz qual e não grava. O pacote tem 58,8 MB e vai para `PASTA/som`, fora de `assets/`: a prévia desvia `assets/` para a main.
 **O que passa a tocar:** cada carro com o motor, a marcha e a buzina dele, passos na hora da pisada, meu carro por dentro e por fora, pneu, batida, vidro, chuva por superfície e trovão gravado. Com a rua viva, entram as buzinas, batidas, sirenes e tiros dela. O som antigo segura até o novo baixar uns 8 MB e volta sozinho se o novo falhar.
