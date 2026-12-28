@@ -8,6 +8,8 @@
 - **Preciso de vocês:** o alcance real de braço e perna de cada corpo. Hoje uso 1,75 m e proporção. E se o tempo de cada fase não couber no clipe, digam qual: eu mudo o tempo, não estiquem mais de 30%.
 **PARA OBRA:** funciona já com as caixas de `boxes`. Falta o **material** de cada uma (`reboco`, `concreto`, `vidro`, `grade`, `telha`, `ladrilho`), porque é ele que decide quem escorrega na chuva. Um sexto campo ou uma função `materialDe(caixa)` resolve. Caco de vidro, lança e cerca elétrica ainda não entram.
 **PARA SISTEMAS e DEV:** ainda **não** está no jogo. Falta a animação.
+**Cabelo e roupa:** levei Marina e Nelson pela curva do salto na parede e pela descida pendurada (`testes/pano.mjs`). O cabelo atrasa e sobe até 25 cm, a barra abre até 4 cm, a sobra some em 1,3 s. O peso já estava lá; não mudei nada.
+PARA GENTE: com o cabelo novo da Marina (11h02), três mechas caem de lados diferentes do ombro a 30 e a 144 quadros por segundo. Ainda não consertei; não muda o corte, só o lado em que a mecha para.
 PARA DIRECAO: não há página de prova nem foto; é só a conta, testada em números. Grade com pé na trama e escada de marinheiro também faltam.
 
 ### 28/12 12h55 · PRONTO · moto de entrega, carro que não empina, ladeira conferida

@@ -339,4 +339,4 @@ Três pontos (z 70, 110 e 150), subindo, descendo e atravessado. Freio de mão p
 - Um passo na parede pede 0,68. É conta minha sobre a curva do quadril de Lawson (2015): entra a 3,1 m/s, sai a 1,5, em 0,37 s. Reboco seco tem 0,77; molhado, 0,49: escorrega. Concreto áspero molhado tem 0,70: pega. O segundo passo é ESTIMADO.
 - 500 obstáculos sorteados das caixas de colisão da v66: nenhuma mão no vazio, ninguém termina dentro de algo. 310 são prédio alto demais. O jogo não guarda material nas caixas: tudo foi testado como reboco.
 - Quadril: maior mudança num quadro de 0,78 m/s, no pé batendo no chão depois de cair da parede. Os movimentos que dão certo ficam perto de 0,55. O limite do projeto é 0,5.
-
+- Cabelo e roupa no movimento de parkour: ponta do cabelo da Marina sobe até 24,6 cm no passo na parede e 7,8 na descida; barra até 3,8 cm; sobra de 0 a 15 mm depois de 1,3 s. **Falha aberta:** 30 e 144 quadros por segundo divergem em três mechas, desde o cabelo novo das 11h02.
