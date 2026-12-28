@@ -31,7 +31,7 @@ precision highp sampler2DArray;
 varying vec3 vTp,vTn;flat varying int vPano;uniform sampler2DArray tTrDet,tTrCor;uniform sampler2D tTrTom;uniform vec4 uTr[7];uniform vec3 uFio2;uniform float uMolha;uniform float uTrama;
 vec2 trR=vec2(0.);float trA=-1.,trPeso=0.,trPelo=0.;vec2 trU,trUx,trUy;
 void trama(inout vec3 cor){
- if(vPano<0||uTrama<.5)return; vec4 P=uTr[vPano]; vec3 a=abs(normalize(vTn)); vec3 dx=dFdx(vTp),dy=dFdy(vTp); trPelo=P.z;
+ if(vPano<0||uTrama<.5)return; vec4 P=uTr[vPano]; vec3 a=abs(vTn)/max(length(vTn),1e-6); vec3 dx=dFdx(vTp),dy=dFdy(vTp); trPelo=P.z;
  // projeção pelo lado que a peça olha; perto da quina mistura as duas
  vec2 h=a.xz/(a.x+a.z+1e-4); bool cima=a.y>.80; float w=cima?1.:smoothstep(.42,.58,h.y);
  vec2 uF=cima?vTp.xz:vTp.xy,uL=vTp.zy,Fx=cima?dx.xz:dx.xy,Fy=cima?dy.xz:dy.xy,Lx=dx.zy,Ly=dy.zy; bool f=w>=.5; trU=f?uF:uL;trUx=f?Fx:Lx;trUy=f?Fy:Ly;
@@ -51,7 +51,7 @@ function liga(THREE, m, o, atr) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + FRAG).replace('#include <color_fragment>', '#include <color_fragment>\ntrama(diffuseColor.rgb);')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nif(trA>=0.)roughnessFactor=mix(roughnessFactor,trA*mix(1.,.62,uMolha),.9*trPeso);')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-if(trPeso>0.){vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition),a=cross(q1,normal),b=cross(normal,q0),X=a*trUx.x+b*trUy.x,Y=a*trUx.y+b*trUy.y;float e=inversesqrt(max(max(dot(X,X),dot(Y,Y)),1e-20));normal=normalize(normal+(X*trR.x+Y*trR.y)*e*faceDirection);}`)
+if(trPeso>0.){vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition),a=cross(q1,normal),b=cross(normal,q0),X=a*trUx.x+b*trUy.x,Y=a*trUx.y+b*trUy.y;float e=inversesqrt(max(max(dot(X,X),dot(Y,Y)),1e-20));vec3 nt=normal+(X*trR.x+Y*trR.y)*e*faceDirection;if(dot(nt,nt)>1e-12)normal=normalize(nt);}`)
       // penugem: fibra em pé na borda pega a luz que chega, mesmo em pano escuro
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
 if(trPelo>0.){float z=pow(1.-saturate(dot(normalize(vViewPosition),normal)),2.5)*trPelo*(1.-.8*uMolha);vec3 E=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.03));reflectedLight.indirectDiffuse+=E*z*mix(vec3(.28),diffuseColor.rgb,.6)*.55;}`); };

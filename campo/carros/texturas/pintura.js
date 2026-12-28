@@ -48,7 +48,7 @@ vec3 pinTriN(sampler2D t, vec3 p, vec3 w){ // inclinação (rg em -1..1) levada 
   vec3 o = (vec3(0., a.y, a.x)*w.x + vec3(b.x, 0., b.y)*w.y + vec3(c.x, c.y, 0.)*w.z) * uEixos; return normalize(normalMatrix * o + 1e-6) * length(o); }
 vec3 pinRelevo(vec3 n, vec3 pos, float h, float face){ // relevo por derivada da altura (m)
   vec3 sx = dFdx(pos), sy = dFdy(pos), r1 = cross(sy, n), r2 = cross(n, sx); float d = dot(sx, r1) * face;
-  vec3 g = sign(d) * (dFdx(h)*r1 + dFdy(h)*r2); return normalize(abs(d)*n - g); }
+  vec3 g = sign(d) * (dFdx(h)*r1 + dFdy(h)*r2); vec3 r = abs(d)*n - g; float l = dot(r, r); return l > 1e-24 ? r*inversesqrt(l) : n; } // triângulo de quina: vetor nulo não pode ir ao normalize
 `;
 const CORPO = /* glsl */`
 {

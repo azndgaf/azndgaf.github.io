@@ -11,7 +11,7 @@ void folhaVeste(vec3 V,float dist){ if(int(vOM.x+.5)!=8) return; bool cheio=vOA.
  // a tinta da árvore muda a folha pela metade: serve para separar uma espécie da outra, não para pintar
  vec3 tn=clamp(vOK.rgb/vec3(.150,.206,.047),.55,1.7); tn=mix(vec3(1.),tn,uFolha.y); float v=.66+.36*p2;
  // face do cartão que olha para a câmera
- vec3 a=dFdx(vOP), b=dFdy(vOP), n=normalize(cross(a,b)); if(dot(n,V)>0.) n=-n; bool atras=!gl_FrontFacing; float l=dot(c,vec3(.21,.72,.07)); vec3 ver=vec3(.068,.105,.042)*clamp(l/.075,.5,1.5); if(atras) c=mix(c,ver,.45);
+ vec3 a=dFdx(vOP), b=dFdy(vOP), n=cross(a,b); float ln=dot(n,n); n=ln>1e-24?n*inversesqrt(ln):-V; if(dot(n,V)>0.) n=-n; bool atras=!gl_FrontFacing; float l=dot(c,vec3(.21,.72,.07)); vec3 ver=vec3(.068,.105,.042)*clamp(l/.075,.5,1.5); if(atras) c=mix(c,ver,.45);
  vec3 s1=cross(b,n), s0=cross(n,a); vec3 T=s1*ux.x+s0*uy.x, B=s1*ux.y+s0*uy.y; float iv=1./sqrt(max(max(dot(T,T),dot(B,B)),1e-20)); vec2 r=(d.rg*2.-1.)*uFolha.z*(1.-smoothstep(12.,60.,dist)*.6); foNf=normalize(n+(T*r.x+B*-r.y)*iv);
  float ao=vOA.z; oAlb=c*vec3(.70,.64,.52)*tn*v*mix(.42,.86,ao); foPassa=d.b*uFolha.x*mix(.25,1.,ao); foT=vec3(.052,.092,.014)*mix(vec3(1.),tn,.7)*mix(.75,1.25,clamp(l/.12,0.,1.));
  oRug=atras?.82:.58; oEmi=vec3(0.); oAO=ao*mix(.6,1.,ao); if(obMolha>.01){ oAlb*=mix(1.,.78,obMolha); oRug=mix(oRug,.46,obMolha*.8); } }`;
