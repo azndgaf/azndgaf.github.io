@@ -43,7 +43,7 @@ def baixa(nome,o,i,lado=None):
     if o=='ambientcg':
         pag=f'https://ambientcg.com/a/{i}'; b=pega(f'https://ambientcg.com/get?file={i}_2K-JPG.zip') or pega(f'https://ambientcg.com/get?file={i}_2K-PNG.zip')
         if not b: return None
-        z=zipfile.ZipFile(io.BytesIO(b)); P=dict(cor='_Color',normal='_NormalGL',rug='_Roughness',alt='_Displacement',ao='_AmbientOcclusion',metal='_Metalness')
+        z=zipfile.ZipFile(io.BytesIO(b)); P=dict(cor='_Color',normal='_NormalGL',rug='_Roughness',alt='_Displacement',ao='_AmbientOcclusion',metal='_Metalness',alfa='_Opacity')
         for k,s in P.items():
             n=[a for a in z.namelist() if s+'.' in a and a.lower().endswith(('jpg','png'))]
             if n: M[k]=Image.open(io.BytesIO(z.read(n[0])))
@@ -60,9 +60,10 @@ def baixa(nome,o,i,lado=None):
     def arr(k,c):
         if k not in M: return None
         a=np.asarray(M[k]); a=(a/257).astype(np.uint8) if a.dtype==np.uint16 or a.dtype==np.int32 else a.astype(np.uint8); return np.asarray(Image.fromarray(a).convert('RGB' if c==3 else 'L').resize((1024,1024),Image.LANCZOS)).reshape(1024,1024,c)
-    cor,nor=arr('cor',3),arr('normal',3); D=[arr(k,1) for k in ('rug','alt','ao')]; D=np.dstack([d if d is not None else np.full((1024,1024,1),v,np.uint8) for d,v in zip(D,(180,128,255))]); T=np.dstack([cor,nor,D]); e=[round(float(emenda(x)),2) for x in (cor,nor)]; cost=max(e)>2.2
+    cor,nor=arr('cor',3),arr('normal',3); D=[arr(k,1) for k in ('rug','alt','ao')]; D=np.dstack([d if d is not None else np.full((1024,1024,1),v,np.uint8) for d,v in zip(D,(180,128,255))]); T=np.dstack([cor,nor,D]); e=[round(float(emenda(x)),2) for x in (cor,nor)]; cost='alfa' not in M and max(e)>2.2
     if cost: T=np.clip(costura(T.astype(np.float32)),0,255).astype(np.uint8); lado=lado and lado*7/8
     for s,a,q in (('cor',T[...,:3],90),("normal",T[...,3:6],90),('dados',T[...,6:],86)): Image.fromarray(a).save(f'{F}/{nome}_{s}.webp',quality=q,method=5,use_sharp_yuv=True)
+    if 'alfa' in M: Image.fromarray(arr('alfa',1)[...,0]).save(f'{F}/{nome}_alfa.webp',lossless=True)
     met=float(np.asarray(M['metal'].convert('L')).mean()/255) if 'metal' in M else 0
     return dict(origem=o,id=i,pagina=pag,licenca='CC0 1.0',licenca_url='https://docs.ambientcg.com/license/' if o=='ambientcg' else 'https://polyhaven.com/license',lado_m=lado,emenda=e,costurado=cost,metal=round(met,3),mapas=sorted(M))
 if __name__=='__main__':
