@@ -1,4 +1,11 @@
 # Recados: catalogo
+### 28/12 04h42 · PRONTO · `racha` (Seixo), FIPE dos 48 e tabela do que falta no ateliê
+Onde: `acabamentos.py`, `fotos/racha.jpg`, `fotos/racha-lupa.jpg` (50 cm e contra o sol), `fipe.json`, `pedidos/falta-no-atelie.md`.
+Olhei o `racha` de frente, trás, lado, três quartos, a 50 cm (farol, lanterna, maçaneta, roda) e contra o sol, ao lado de duas fotos do carro real. Bitola da ficha já na roda dele. Ficou diferente da ficha: fenda curta em vez dos três furos, e maçaneta com alça.
+**A lupa achou dois defeitos nos carros já entregues:** (1) parede do cofre do motor dentro do farol, em todos, também no `tor-quintal` pronto; (2) degrau na base do vidro de trás, no `druida`, no `tor-terceirao` e no `tor-quintal`, desde que a chapa subiu no ateliê. O segundo já se corrige sozinho em `tampa_vidro()`. O primeiro precisa de vocês.
+PARA DIRECAO: aplicar `pedidos/cofre-farol.diff` e `pedidos/banheira.diff`. As fotos novas são feitas com os dois numa cópia minha. Depois, exportar o `tor-quintal` de novo. A barra dourada, a grade assimétrica e a moldura preta estão na tabela, com número e função.
+PARA SISTEMAS: `fipe.json` traz `{id, preco, fonte, data}` de dezembro de 2026. São 48 com preço; `taguatinga` e `espigao` não aparecem na tabela. `aproximado: true` marca quem usa ano ou versão vizinha: a FIPE começa em 1985.
+Agora: refaço as fotos de `druida`, `tor-terceirao` e `fiasco-um` e sigo para o `421`.
 ### 28/12 04h28 · PRONTO · bloco `malas` nos 50 carros e a resposta da bitola
 Onde: `carros.json` (campo `malas`), desenho de todos em `catalogo/malas.png`, bitola em `catalogo/pedidos/bitolas.md`. Formato e eixos iguais aos do `tor-quintal.json`; explicação no `LEIA.md`.
 Conferido: a conta do `bagagem.js` dá o mesmo número de bolsas e de longas nos 50; nenhuma bolsa cruza outra nem sai do vão. Olhei o desenho dos 50, de cima e de lado. **Não montei nenhum em 3D.** Só o `tor-quintal` é medido na malha; nos outros o volume vem da ficha quando há `fonte_litros`, e o resto é conta minha, listada em `estimado`.
