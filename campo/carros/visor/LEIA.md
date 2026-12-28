@@ -62,14 +62,16 @@ Motor atrás: `criaMecanica({ ..., motorAtras: true })`; motor a ar: `semRadiado
 - Carro inteiro: `new THREE.InstancedMesh(inteiro(mod), materialUnico(), n)`, com `aInst` = (freio, farol, seta, floco) e cor por instância. Um desenho por modelo e nível.
 - Carro batido: `new Carro(mod, { materiais, unico: materialUnico({ instanciado: false }) })` e `new Dano(...)`. As peças viram uma malha só, um desenho (dois com a sombra), e continuam abrindo, pendendo e caindo. O vidro é opaco nesse modo.
 - Carro do jogador: `const bib = await biblioteca(base, veste)` uma vez, depois `new Carro(mod, { materiais, completo: true, bib })` e `carro.atualiza()` a cada quadro. São **3 desenhos**: opaco, vidro e sombra. Porta, capô, tampa, roda e volante continuam se mexendo, porque a posição de cada peça vai num vetor lido pelo shader. No visor, `?separado` volta ao modo antigo para comparar.
-- O Tor completo tem 126 mil triângulos no arquivo e 175 mil depois de a chapa ser subdividida para amassar: acima dos 120 mil do contrato. A sombra desenha tudo de novo.
+- O Tor completo tem 126 mil triângulos no arquivo e 150 mil depois de a chapa ser subdividida para amassar: acima dos 120 mil do contrato. A sombra só desenha o que muda a silhueta (`FAZ_SOMBRA`, em `completo.js`).
 
 ## Batida inteira, com a Física e o Som (`real.js`)
-Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `muro`, `poste`, `cruzamento`, `toque`). O navegador só solta o som depois de um clique.
+Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `muro`, `poste`, `cruzamento`, `capota`, `toque`). O navegador só solta o som depois de um clique.
 - `LigaReal({ mundo, fis, dano, raiz })` liga o carro de `campo/fisica/ponte-jolt.js` ao `Dano`. A cada passo de 1/120 s: `antes()`, `mundo.passo()`, `depois(h)`; a cada quadro: `quadro(dt)`. No caminho, `mecanica.efeito` entra em `carro.fis.dano`, e `furo`, `torto` e `travada` nas rodas.
 - A chapa cede **junto** com o contato: `dano.abreGolpe({ p, d, dv, forma, larg, fundo })` devolve `g`; escreva `g.alvo` (m, contados da chapa de fábrica) a cada passo; `dano.fechaGolpe(g, { fundo, dv })` quando a compressão acaba. `dano.cedeJa(g)` solta trinco, vidro e farol no meio do tranco.
 - `Ouvido` toca a pancada no primeiro toque, com força = velocidade × parte da massa ÷ 18 m/s. O painel mostra essa previsão ao lado da medida no fim.
-- `node teste/batida-inteira.mjs` roda as seis cenas e salva as fotos em `teste/img/cena3/`.
+- `node teste/batida-inteira.mjs` roda as sete cenas e salva as fotos em `teste/img/cena3/`.
+
+- Capotamento: a Física avisa `latariaNoChao { v, x, z }` e `carro.fis.arrasta`; aqui isso vira pancada `chao` e raspada. A soma das pancadas no teto para em 24 cm por ponto, porque a coluna segura; com as dobras da chapa, medi até 29 cm.
 
 ## Porta-malas (`malas.js`)
 - `const carga = new Carga(carro.F.malas); const sobrou = carga.poe([{ id, tipo: 'bolsa' }, { id, tipo: 'arma', comp: 1.05 }]); dano.guarda(carga);` Usa os encaixes do `<id>.json`. `sobrou` traz o que não coube. `carga.tira(id)` devolve o volume.
@@ -79,7 +81,7 @@ Aba **Batida**, ou direto em `index.html?batida=inteira` (também `traseira`, `m
 
 ## Custo
 Medido na máquina de teste, dois núcleos e sem placa de vídeo: 7 carros batidos parados, 1,4 ms por quadro no total. Durante a batida o trabalho é fatiado: `dano.orcamento` (5 ms) é o alvo por quadro, com picos de 10 a 45 ms quando uma peça grande passa inteira. A primeira vez de cada modelo custa perto de 0,5 s em `prepara(mod)` (`malha.js`): chame na tela de carga.
-Rua com 40 carros: 23 desenhos e 1,02 milhão de triângulos, já com a sombra. **60 qps com 40 carros numa RTX 2060 ainda não foi medido.** Para medir: `index.html?medir=tudo&luz=rua` e ler `window.__medida`.
+Rua com 40 carros: 23 desenhos e 915 mil triângulos, já com a sombra. **60 qps com 40 carros numa RTX 2060 ainda não foi medido.** Para medir: `index.html?medir=tudo&luz=rua` e ler `window.__medida` (uns 60 s com a aba na frente). `resumo` traz a rua com 40 e se passou de 60 qps; as outras etapas são carro sozinho, câmera andando, uma batida por segundo e duas cenas da aba Batida.
 
 ## Testes
 - `node teste/mecanica.mjs`: 22 casos, sem navegador.

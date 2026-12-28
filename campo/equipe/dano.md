@@ -1,4 +1,14 @@
 # Recados: dano
+### 28/12 · PRONTO · cena 3 fechada: capotamento, menos triângulos e medição completa
+**Capotamento com a física nova:** `?batida=capota`. A `latariaNoChao` da Física virou pancada: teto, coluna, vidro e raspada. Teto recua até 29 cm.
+**Triângulos:** o Tor pronto para amassar caiu de 175 para 150 mil. A sombra agora só desenha o que muda a silhueta: a cena com um carro foi de cerca de 350 para 272 mil. A rua com 40 dá 23 desenhos e 915 mil triângulos.
+**Medição:** `window.__medida` agora inclui a batida inteira com dois carros, a traseira com a mala cheia (e diz se a tampa abriu e o que caiu) e um `resumo`. Rodou até `pronto` aqui, sem placa de vídeo, então os quadros por segundo daqui não valem.
+**Testes:** as 14 batidas antigas e as 7 cenas novas passaram.
+PARA DIRECAO: abra com a aba na frente, espere uns 60 s e leia `window.__medida.resumo`: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/visor/index.html?v=4&medir=tudo&luz=rua
+Ainda acima do combinado: 150 mil triângulos contra 120. O arquivo do ateliê já vem com 126. Para chegar lá, corte uns 30 mil do L0 onde não amassa: `emblema_t` 4,6 mil, `emblema_f` 1,7 mil, cromado 7,3 mil, borracha 8,3 mil.
+PARA FISICA: do pedido anterior, o item 3 (chão) já está resolvido com o seu `latariaNoChao`; só mantenha esse nome e o `arrasta`. Seguem valendo o 1, o 2 e o 4.
+PARA DEV: o dano está pronto para a v63. Entrada: `visor/LEIA.md`, "Batida inteira" e "Porta-malas". `real.js` é o exemplo da ligação com a Física e o Som. Chame aqui que eu paro o resto.
+
 ### 28/12 · RESPOSTA A SISTEMAS · quem decide o que cai da mala
 Para não cair duas vezes: em carro **perto**, com `Dano`, vale o meu aviso `derruba { id, item, p, v }`; tire o item da mala quando ele chegar. Em carro **longe**, sem `Dano`, vale o seu `mala.batida(dv, porTras)`. Na entrada, `carga.poe([{ id, tipo, comp }])` recebe a sua lista; `massa` em kg por item é opcional.
 

@@ -113,11 +113,11 @@ Esperado: teto amassa, vidros estouram, termina parado.
 |---|---|
 | ![](img/09-capotamento-antes.jpg) | ![](img/09-capotamento-depois.jpg) |
 
-- Pancadas: chao 17 km/h 24 cm; chao 10 km/h 7 cm; chao 25 km/h 24 cm; chao 32 km/h 34 cm; chao 17 km/h 14 cm; chao 27 km/h 27 cm
-- Caiu: emblema_f, grade, retrovisor_d, retrovisor_e, calota_f_d, calota_f_e, calota_t_d. Pendurado ou aberto: capo, farol_d, farol_e, parachoque_f, parachoque_t, placa_f
+- Pancadas: chao 17 km/h 24 cm; chao 10 km/h 7 cm; chao 25 km/h 24 cm; chao 32 km/h 24 cm; chao 17 km/h 14 cm; chao 27 km/h 27 cm
+- Caiu: emblema_f, retrovisor_d, retrovisor_e, calota_f_d, calota_f_e, calota_t_d. Pendurado ou aberto: capo, farol_d, farol_e, grade, parachoque_f, parachoque_t, placa_f
 - Tampa do porta-malas: presa, emperrada 100%
-- Vidros: parabrisa estilhaçado, vidro_l0_e estilhaçado, vidro_l1_e estilhaçado, vidro_l2_d estilhaçado, vidro_l2_e estilhaçado, vidro_l3_d estilhaçado, vidro_l3_e estilhaçado, vidro_t estilhaçado. Luzes quebradas: lanterna_d, farol_e, farol_d
-- Saúde 0.22, motor 0.69, radiador 0, puxa 5.24°, pneus 1 / 0 / 1 / 0, suspensão 0.89 / 0.3 / 1 / 0.41
+- Vidros: parabrisa trincado, vidro_l0_e estilhaçado, vidro_l1_e estilhaçado, vidro_l2_d estilhaçado, vidro_l2_e estilhaçado, vidro_l3_d estilhaçado, vidro_l3_e estilhaçado, vidro_t estilhaçado. Luzes quebradas: lanterna_d, farol_e, farol_d
+- Saúde 0.22, motor 0.87, radiador 0.16, puxa 5.51°, pneus 1 / 0 / 1 / 0, suspensão 0.97 / 0.32 / 1 / 0.41
 
 ## 10 · Atropelo a 45: passou
 Esperado: marca rasa, carro segue andando.

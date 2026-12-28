@@ -4,7 +4,7 @@
 //  3. monta a armação: uma grade de nós de uns 24 cm com barras que esmagam e não voltam, e prende cada vértice na célula dele
 import { fichaVertice } from './materiais.js';
 import { pontos } from './cofre.js';
-const FINO = { pintura: .062, plastico: .10, vidro: .09, lanterna: .09, lente: .09, forro: .20, preto: .20, placa: .07 };      // o Tor já vem com aresta curta: só parte o que passar disto
+const FINO = { pintura: .08, plastico: .13, vidro: .10, lanterna: .10, lente: .10, forro: .28, preto: .40, placa: .10 };      // o Tor já vem com aresta curta: só parte o que passar disto
 const DENTRO = /^(forro|painel|painel_claro|tecido2?|carpete|preto|preto_liso|disco|borracha|refletor|cromado|bulbo|farol_fundo|aro_escuro|aco|cinza|motor_bloco|motor_tampa|radiador|escape|bateria_polo|reservatorio|pintura_fosca)$/;
 const MOLE = { pintura: 1, plastico: .45, forro: .5, preto: .5, carpete: .4, placa: 0, cromado: .3, vidro: 0, serigrafia: 0, lente: 0, lanterna: 0, espelho: 0 };
 
@@ -27,7 +27,7 @@ export function prepara(mod, { fator } = {}){ fator ??= mod.triangulos > 60000 ?
   // ---------- peças
   for (const [nome, d] of mod.pecas){
     const rigida = /^(roda|calota)_/.test(nome), Pp = [], Np = [], Tp = [], Ip = [], grupos = [], Cp = [], Mp = [], mole = [], den = []; let base = 0;
-    for (const { mat, g } of d.partes){ const at = g.attributes, L = fator > 1 && !/^(pintura|plastico|vidro|parabrisa)$/.test(mat) ? 9 : (FINO[mat] || .5) * fator; const q = rigida ? { p: at.position.array, n: at.normal.array, t: at.uv.array, idx: g.index.array } : divide(at.position.array, at.normal.array, at.uv.array, g.index.array, L);
+    for (const { mat, g } of d.partes){ const at = g.attributes, L = fator > 1 && !/^(pintura|plastico|vidro|parabrisa)$/.test(mat) ? 9 : (FINO[mat] || .8) * fator; const q = rigida ? { p: at.position.array, n: at.normal.array, t: at.uv.array, idx: g.index.array } : divide(at.position.array, at.normal.array, at.uv.array, g.index.array, L);
       grupos.push({ mat, start: Ip.length, count: q.idx.length, v0: base, v1: base + q.p.length / 3 }); for (let i = 0; i < q.idx.length; i++) Ip.push(q.idx[i] + base); for (let i = 0; i < q.p.length; i++){ Pp.push(q.p[i]); Np.push(q.n[i]); } for (let i = 0; i < q.t.length; i++) Tp.push(q.t[i]);
       const f = fichaVertice(mat, nome), mo = MOLE[mat] ?? .25; for (let i = 0; i < q.p.length / 3; i++){ Cp.push(...f.cor); Mp.push(...f.mat); mole.push(mo); den.push(DENTRO.test(mat) ? 1 : 0); } base += q.p.length / 3; }
     const n = base, o = { nome, rigida, n, grupos, P0: new Float32Array(Pp), N0: new Float32Array(Np), uv: new Float32Array(Tp), idx: new Uint32Array(Ip), cor: new Float32Array(Cp), mat: new Float32Array(Mp), mole: new Float32Array(mole), dentro: new Uint8Array(den), cel: new Uint32Array(n), wt: new Float32Array(n * 3), grp: new Uint32Array(n), borda: new Float32Array(n).fill(1), caixa: d.caixa };

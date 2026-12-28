@@ -1,8 +1,8 @@
 // medir.js: mede o visor sozinho e deixa o resultado em window.__medida, para ler sem clicar.
-//   index.html?medir=tudo      carro sozinho, rua com 40 carros parada, câmera andando e uma batida por segundo (uns 35 s)
+//   index.html?medir=tudo      carro sozinho, rua com 40 carros parada, câmera andando uma batida por segundo, e as duas batidas com a física nova (uns 60 s)
 //   window.__medida.estado     'aquecendo' | 'medindo ...' | 'aba escondida' | 'pronto' | 'erro'
 // gpu_ms é o tempo da placa de vídeo por quadro (só existe se o navegador deixar): vale mais que qps, porque qps para no limite do monitor.
-export function ligaMedida(V, { rua, sai }){
+export function ligaMedida(V, { rua, sai, cena, saiCena }){
   const gl = V.renderer.getContext(), ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'), dbg = gl.getExtension('WEBGL_debug_renderer_info'), caixa = document.querySelector('#p-medida'); let col = null;
   const desenha0 = V.renderer.render.bind(V.renderer), fila = [];
   V.renderer.render = (s, c) => { if (!col || !ext){ desenha0(s, c); return; } const q = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, q); desenha0(s, c); gl.endQuery(ext.TIME_ELAPSED_EXT); fila.push(q); };
@@ -15,6 +15,7 @@ export function ligaMedida(V, { rua, sai }){
   V.mede = async () => { const c = V.renderer.domElement; window.__medida = { estado: 'aquecendo', versao: window.__versao, placa: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), tela: [c.width, c.height], luz: V.luz, carro: V.base() }; mostra();
     try { if (V.rua) await sai(); document.body.classList.add('sem'); V.vista('fq'); await etapa('carro_sozinho', 6); await rua(); const o = V.cam.position.clone(); await etapa('rua_40_parada', 8); await etapa('rua_40_camera_andando', 8, (t) => { V.cam.position.set(o.x - t * 1.1, o.y - t * .15, o.z + t * 2.2); V.orb.update(); });
       let n = 0; const D = V.rua.danos; await etapa('rua_40_uma_batida_por_segundo', 8, (t) => { if (t > n + .5){ n++; D[n % D.length].bate({ p: [(n % 3 - 1) * .5, .55, 1.95], d: [0, 0, -1], dv: 9, forma: n % 2 ? 'poste' : 'carro' }); } });
-      await sai(); window.__medida.estado = 'pronto'; window.__medida.quando = new Date().toISOString(); } catch (e){ console.error(e); window.__medida.estado = 'erro'; window.__medida.erro = String(e.message); } document.body.classList.remove('sem'); mostra(); V.aba('pista'); return window.__medida; };
+      await sai(); await cena(0); await etapa('batida_inteira_2_carros', 6.5); await saiCena(); await cena(1); await etapa('traseira_75_mala_cheia', 4.5); const o1 = V.F.meu.dano; window.__medida.porta_malas = { tampa: o1.pecas.tampa.est, caiu: o1.carga.L.filter((x) => !x.dentro).map((x) => x.id) }; await saiCena();
+      const m = window.__medida, q = m.rua_40_parada; m.resumo = { rua_40_qps: q.qps, rua_40_gpu_ms: q.gpu_ms && q.gpu_ms.meio, meta_60_qps: q.qps >= 58 && m.rua_40_camera_andando.qps >= 58, desenhos_rua: q.desenhos, triangulos_rua: q.triangulos }; window.__medida.estado = 'pronto'; window.__medida.quando = new Date().toISOString(); } catch (e){ console.error(e); window.__medida.estado = 'erro'; window.__medida.erro = String(e.message); } document.body.classList.remove('sem'); mostra(); V.aba('pista'); return window.__medida; };
   document.querySelector('#p-medir').onclick = () => V.mede();
 }
