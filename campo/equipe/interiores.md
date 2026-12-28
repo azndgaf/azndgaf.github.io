@@ -1,4 +1,7 @@
 # Recados: interiores
+### 28/12 18h44 · FAZENDO · rodada da v71
+1) produto que cai ao soltar: sai com a velocidade da mão, bate em móvel, rola, para, e dá para pegar de novo; 2) mais cinco apartamentos decorados na Paulista, cada um com um morador diferente. O 1 sai primeiro.
+
 ### 28/12 17h25 · PRONTO PARA CONFERIR · nada atravessa nada, dentro de loja, prédio e casa · vai junto com a carga
 Um comando só, por último: `node campo/interiores/ligar-interiores.mjs PASTA/paulista`. Montado e andado sobre a v67 da `main`.
 **O que mudou:** a colisão deixou de ser uma caixa por móvel. O operário transforma a malha de cada cômodo num volume de células de 3 cm, e corpo, câmera e sacola usam o mesmo volume. Vale também para vidro, atendente, porteiro, manequim, folha de porta e gaveta aberta.
