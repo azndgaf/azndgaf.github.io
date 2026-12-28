@@ -95,13 +95,13 @@ def lateral(s):
     def f(c):
         for x,y,a,b in MACANETAS: c.save(); c.translate(s.X(x),y); c.scale(a,b); c.arc(0,0,1,0,7); c.restore(); c.fill()
     m=s.masc(f); s.A*=1-m; s.R*=1-m; x,y,r=TANQUE; s.corta([(x+r*math.cos(a),y+r*math.sin(a)) for a in np.linspace(0,6.283,60)],2.2)
-def escudo(s,tipo,x,y,h,cores,refl=1,gira=0):
+def escudo(s,tipo,x,y,h,cores,refl=1,gira=0,larg=1.):
     """escudos nossos: PM, lampião de rua sob coroa de muralha; GCM, portão de muralha; nenhum brasão oficial"""
     x=s.X(x); esc,cla,des=cores
     def cam(c,k):
         w=.40*k; t=.5*k; c.move_to(-w,-t*.80); c.curve_to(-w*.6,-t*.80,-w*.25,-t*.86,0,-t); c.curve_to(w*.25,-t*.86,w*.6,-t*.80,w,-t*.80); c.curve_to(w*1.04,-t*.05,w*.86,t*.52,0,t); c.curve_to(-w*.86,t*.52,-w*1.04,-t*.05,-w,-t*.80); c.close_path()
     def em(f):
-        def g(c): c.save(); c.translate(x,y); c.rotate(gira); c.scale(h,h); f(c); c.restore()
+        def g(c): c.save(); c.translate(x,y); c.rotate(gira); c.scale(h*larg,h); f(c); c.restore()
         return s.masc(g)
     s.cola(em(lambda c:(cam(c,1.0),c.fill())),esc,refl); s.cola(em(lambda c:(cam(c,.945),c.fill())),cla,refl,.2); s.cola(em(lambda c:(cam(c,.905),c.fill())),esc,refl,.2)
     campo=em(lambda c:(cam(c,.70),c.fill())); s.cola(campo,cla,refl,.2)
@@ -135,38 +135,87 @@ def logo_svg(s,arq,x,y,h,cor,so_tinta=True,refl=0,gira=0):
 def quina(s,y0,y1,cor,l=112,refl=0,inc=0):
     """a faixa do lado dobra a quina e morre na frente ou atrás"""
     for m in(0,1): s.pol([(abs(m*1050-q),y) for q,y in((40,y0),(l,y0),(l+inc,y1),(40,y1))],cor,refl,(1,2))
-B7,B8,B6='barlow-condensed-700-normal','barlow-condensed-800-normal','barlow-condensed-600-normal'; S8='saira-condensed-800-normal'; AR='archivo-800-normal'
+B7,B8,B6='barlow-condensed-700-normal','barlow-condensed-800-normal','barlow-condensed-600-normal'; S8='saira-condensed-800-normal'; AR='archivo-800-normal'; SERIFA='alfa-slab-one-400-normal'; LG='encode-sans-expanded-900-normal'
 F90,FT90=-math.pi/2,math.pi/2
+# ---------- PM, GCM e táxi pela ficha da Cidade (campo/cidade/dados/viaturas.json, em metros). Conversão para o px do gabarito:
+FICHA=json.load(open(os.path.join(AQUI,'../../../cidade/dados/viaturas.json')))['veiculos']
+def px(s,u,v):
+    if s.n=='cima': return (u+2.396)*500,(1.05-v)*500
+    return ((u+2.396)*500 if 'lado' in s.n else (u+1.05)*500 if s.n=='frente' else (1.05-u)*500),(1.431-v)*500
+def quadros(s,p,refl=0):
+    """os quadradinhos soltos, do canto de baixo e de trás; vizinhos da mesma cor saem numa tira só"""
+    cores={}
+    for u,v,l,c in p['quadros']: x,y=px(s,u,v); x1,y1=px(s,u+l,v+l); cores.setdefault(c,[]).append((min(x,x1),min(y,y1),l*500))
+    for c,l in cores.items():
+        def f(k):
+            for x,y,t in l: k.rectangle(min(s.X(x),s.X(x+t))-.15,y-.15,t+.3,t+.3)
+            k.fill()
+        s.cola(s.masc(f),c,refl); [s.cantos.append((np.array((s.X(x),y)),np.array((t,0.))*(-1 if s.esq else 1),np.array((0.,t)),c)) for x,y,t in l[::4]]
+def largo(s,t,f,p,refl=0,ital=0,esp=.02,cor=None):
+    """texto com altura e largura da ficha: estica a letra até a medida, inclina se pedir"""
+    x,y=px(s,*p['centro']); h=p['altura']*500; w=mede(t,f,h,esp); sx=p['largura']*500/w; x=s.X(x); g=math.radians(p.get('gira',0))
+    def k(c): c.save(); c.translate(x,y); c.rotate(-g); c.transform(cairo.Matrix(sx,0,-.24*ital,1,0,0)); letra(c,t,f,h,0,h/2,'m',esp,True); c.restore()
+    s.cola(s.masc(k),cor or p['cor'],refl)
+def numero(s,N,p,h=None):
+    x,y=px(s,*p['centro']); h=h or p['altura']*500; g=math.radians(p.get('gira',0)); N(s,'prefixo',x+math.sin(g)*h/2,y+math.cos(g)*h/2,h,p['cor'],'m',-g)
+def faixa(s,p,refl=0): a,b=px(s,*p['de']),px(s,*p['ate']); s.ret(min(a[0],b[0]),min(a[1],b[1]),abs(a[0]-b[0]),abs(a[1]-b[1]),p['cor'],refl,(0,1,2,3))
+def grade(s,p,refl=1):
+    a,b=px(s,*p['de']),px(s,*p['ate']); x,y=min(a[0],b[0]),min(a[1],b[1]); w,h=abs(a[0]-b[0]),abs(a[1]-b[1]); q=p['quadro']*500; s.ret(x,y,w,h,p['cor'],refl,(0,1,2,3))
+    def f(c):
+        for i in range(int(w/q+.99)):
+            for j in range(int(h/q+.99)):
+                if (i+j)%2: c.rectangle(min(s.X(x+i*q),s.X(x+min(w,i*q+q))),y+j*q,min(q,w-i*q)+.1,min(q,h-j*q)+.1)
+        c.fill()
+    s.cola(s.masc(f),p['cor2'],refl,0)
+def pecas(id,vista): return FICHA[id]['lado' if 'lado' in vista else vista]
 def pm(s,N):
-    P,C,V,W='#17181b','#8d9196','#b3202a','#f4f3ef'
-    if 'lado' in s.n:
-        y=506; m=.62; b=lambda y0,l,x0=0:[(2330,y0),(985+x0,y0),(985+x0-(y0-196)*m,196),(985+x0-(y0-196)*m-l*1.24,196),(985+x0-l*.55,y0+l),(2330,y0+l)]
-        s.pol(b(y,13,20),V,1,(0,5)); s.pol(b(y+21,26,0),C,0,(0,5)); s.pol(b(y+55,90,-46),P,0,(0,5)); s.pol([(20,196),(702,196),(934,570),(934,640),(20,640)],P)
-        s.txt('POLÍCIA',S8,66,1118,386,P,'e',.05); s.txt('MILITAR',S8,66,1118,474,P,'e',.05,larg=mede('POLÍCIA',S8,66,.05)); escudo(s,'pm',1560,392,204,(P,W,'#c9ccd0'))
-        s.txt('190',S8,80,236,374,W,'m',.03,1); N(s,'prefixo',1872,342,40,P,'m')
-        lateral(s); s.envelhece(1.,(1480,2140,300) )
-    elif s.n=='cima':
-        s.txt('POLÍCIA',S8,92,2110,524,P,'m',.10,gira=F90);
-        N(s,'prefixo',700,524,98,P,'m',FT90); s.envelhece(1.15,())
-    elif s.n=='frente': quina(s,506,519,V,262,1,-7); quina(s,527,553,C,250,0,-14); quina(s,561,650,P,232,0,-46); s.txt('POLÍCIA',S8,34,525,452,P,'m',.10); s.envelhece(1.1)
-    else:
-        quina(s,196,640,P,176,0,70); s.pol([(236,470),(814,470),(815,479),(235,479)],V,1,(0,2)); s.pol([(238,486),(812,486),(814,500),(236,500)],C,0,(1,3)); s.txt('POLÍCIA MILITAR',S8,42,525,446,P,'m',.06); s.txt('190',S8,40,302,362,P,'m',.03); N(s,'prefixo',728,362,34,P,'m'); s.envelhece(1.)
-def taxi(s,N):
-    V,A,P,W='#1f5a49','#e3b53b','#1b1d1f','#f6f4ee'
-    if 'lado' in s.n:
-        s.ret(132,322,2088,42,V,0,(0,1,2,3)); s.xadrez(132,2220,364,12,2,P,A,0); s.txt('TÁXI',AR,58,1250,474,V,'m',.06); s.txt('LICENÇA',B7,17,1530,424,P,'m',.14); N(s,'licenca',1530,476,42,P,'m')
-        s.txt('COMUM',B7,24,905,436,P,'m',.16); s.txt('PONTO 118',B7,24,905,472,P,'m',.10); lateral(s); s.envelhece(1.15,(820,1420,2020))
-    elif s.n=='cima': N(s,'licenca',700,524,92,P,'m',FT90); s.envelhece(1.2)
-    elif s.n=='frente': s.txt('TÁXI',AR,24,300,440,V,'m',.10); N(s,'licenca',742,440,24,P,'m'); s.envelhece(1.1)
-    else: s.txt('TÁXI',AR,44,300,358,V,'m',.06); N(s,'licenca',728,358,34,P,'m'); s.ret(165,408,720,26,V,0,(0,1,2,3)); s.xadrez(165,885,434,12,2,P,A,0); s.envelhece(1.1)
+    for p in pecas('pm',s.n):
+        t=p.get('texto')
+        if p['tipo']=='quadros_soltos': quadros(s,p)
+        elif p['tipo']=='escudo_nosso': x,y=px(s,*p['centro']); escudo(s,'pm',x,y,p['altura']*500,(p.get('cor') or '#17181b','#f4f3ef','#c9ccd0'),larg=1.32)
+        elif t=='190' and 'lado' in s.n:
+            p=dict(p,centro=[1.21,.785]); x,y=px(s,*p['centro'])      # inteiro no para-lama: na ficha ele cai no vão da porta e na dobra de cima
+            def fone(c): c.save(); c.translate(s.X(x)-p['largura']*250-24,y); c.scale(17,17); c.arc(0,0,1,0,7); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); c.set_line_width(.30); c.arc(.0,.0,.52,math.radians(35),math.radians(235)); c.stroke(); [ (c.arc(.52*math.cos(a),.52*math.sin(a),.24,0,7),c.fill()) for a in(math.radians(35),math.radians(235))]; c.restore()
+            s.desenho(fone,'#17181b'); largo(s,t,LG,p)
+        elif t in('M-20417','20417'): numero(s,N,p,None if t[0]=='M' else 118)
+        elif t: largo(s,t,LG,p,ital=p.get('italico',False))
+    if 'lado' in s.n: lateral(s)
+    s.envelhece({'cima':1.15,'frente':1.1}.get(s.n,1.),(1480,) if 'lado' in s.n else ())
 def gcm(s,N):
-    A,E,W,C='#1d4f9c','#12284d','#eef0f2','#9aa3ad'
-    if 'lado' in s.n:
-        s.pol([(2330,300),(26,300),(26,640),(2330,640)],A,0); s.xadrez(26,2330,300,16,3,E,W,1); s.ret(26,356,2304,5,W,1,(0,1)); 
-        s.txt('GUARDA CIVIL',S8,52,1112,436,W,'e',.04,1,larg=356); s.txt('METROPOLITANA',S8,52,1112,502,W,'e',.04,1,larg=356); escudo(s,'gcm',1572,462,184,(E,W,A)); s.txt('153',S8,74,905,486,W,'m',.03,1); s.txt('LIGUE',B7,18,905,400,W,'m',.18,1); N(s,'prefixo',212,462,42,W,'m'); lateral(s); s.envelhece(1.,(1420,2100,240))
-    elif s.n=='cima': N(s,'prefixo',700,524,104,W,'m',FT90); s.xadrez(1890,1938,300,16,28,E,W,1); s.txt('GCM',S8,120,2130,524,W,'m',.08,1,gira=F90); s.envelhece(1.15)
-    elif s.n=='frente': quina(s,356,650,A,300,0,-90); s.txt('GUARDA CIVIL',S8,30,525,450,W,'m',.10,1); s.envelhece(1.1)
-    else:  s.ret(40,452,970,190,A); quina(s,300,460,A,190,0,20); s.xadrez(45,1005,400,16,3,E,W,1); s.txt('GUARDA CIVIL METROPOLITANA',S8,28,525,487,W,'m',.05,1); s.txt('153',S8,40,302,362,W,'m',.03,1); N(s,'prefixo',728,362,34,W,'m'); s.envelhece(1.)
+    for p in pecas('gcm',s.n):
+        t=p.get('texto')
+        if t=='153' and 'lado' in s.n: p=dict(p,centro=[1.15,.775])      # a ficha cai no vão da porta do Jaçanã
+        if p['tipo']=='chapa':      # película fosca das portas: segue o vão das duas
+            s.pol(PORTA_T+SOLEIRA[1:]+PORTA_F[::-1],p['cor'],0)
+        elif p['tipo']=='faixa': faixa(s,p,1)
+        elif p['tipo']=='xadrez': grade(s,p)
+        elif p['tipo']=='escudo_nosso': x,y=px(s,*p['centro']); escudo(s,'gcm',x,y,p['altura']*500,('#e9e9e4','#1b2036','#e9e9e4'),gira=F90)
+        elif t=='G-1086': numero(s,N,p)
+        elif t: largo(s,t,SERIFA if t=='GCM' else S8,p,1)
+    if 'lado' in s.n: lateral(s)
+    s.envelhece({'cima':.9,'frente':1.}.get(s.n,.8),(1260,) if 'lado' in s.n else ())
+def taxi(s,N):
+    for p in pecas('taxi_comum',s.n):
+        t=p.get('texto')
+        if s.esq and t in('TÁXI','SP'): p=dict(p,centro=[{'TÁXI':.51,'SP':.19}[t],p['centro'][1]])      # do lado esquerdo a leitura também é TÁXI SP
+        if 'lado' in s.n and p['tipo'].startswith('xadrez'): p=dict(p,ate=[.985,p['ate'][1]])      # para no vão da porta: no para-lama do Jaçanã a chapa vira para cima e comia a faixa em cunha
+        if p['tipo']=='xadrez_inclinado':
+            (x0,y1),(x1,y0)=px(s,*p['de']),px(s,*p['ate']); w,h=[q*500 for q in p['quadro']]; s.ret(x0,y0,x1-x0,y1-y0,p['cor2'],0,(0,1,2,3)); d=1/math.tan(math.radians(p['angulo']))
+            def f(c):
+                for j in range(2):
+                    for i in range(-1,int((x1-x0)/w)+1):
+                        if (i+j)%2: continue
+                        P=[(x0+i*w+(y1-y)*d+k*w,y) for k,y in((0,y0+j*h),(1,y0+j*h),(1,y0+j*h+h),(0,y0+j*h+h))]; [(c.line_to if n else c.move_to)(s.X(min(max(q[0],x0),x1)),q[1]) for n,q in enumerate(P)]; c.close_path()
+                c.fill()
+            s.desenho(f,p['cor'])
+        elif p['tipo']=='xadrez': grade(s,dict(p,cor=p['cor2'],cor2=p['cor']),0)
+        elif t and t.startswith('SMT'):      # "SMT - " é fixo; os cinco números são carimbados por carro
+            x,y=px(s,*p['centro']); h=p['altura']*500; a=mede('SMT -',B7,h,.04); b=mede('00000',B7,h,.05); g=h*.24; tot=a+g+b; e=s.X(x)-tot/2; s.txt('SMT -',B7,h,(s.w-(e+a/2)) if s.esq else e+a/2,y+h/2,p['cor'],'m',.04); xn=e+a+g+b/2; N(s,'licenca',s.X(xn),y+h/2,h,p['cor'],'m')
+        elif t=='Reclamações 156': x,y=px(s,*p['centro']); a=mede('Reclamações',B7,8,.03); s.txt('Reclamações',B7,8,x-20,y+7,p['cor'],'m',.03); s.txt('156',B7,18,x+a/2+2,y+7,p['cor'],'m',.03)
+        elif t=='417': continue                # prefixo do para-lama é só de táxi de frota: o nosso é autônomo
+        elif t: largo(s,t,AR if t in('TÁXI','SP') else B7,p,ital=p.get('italico',False))
+    if 'lado' in s.n: lateral(s)
+    s.envelhece({'cima':1.2,'frente':1.1}.get(s.n,1.1),(820,1420,2020) if 'lado' in s.n else ())
 def cet(s,N):
     A,P,W,C='#e8a21c','#1c1e20','#f5f4f0','#5c6267'
     if 'lado' in s.n:
@@ -191,8 +240,8 @@ def fudi(s,N):
     elif s.n=='cima': s.pol([(570,262),(1000,262),(1000,786),(570,786)],A,0,(0,1,2,3)); logo_svg(s,'myfudi.svg',790,524,230,W,gira=FT90); logo_svg(s,'myfudi.svg',2080,524,200,A,gira=F90); s.envelhece(1.2)
     elif s.n=='frente': s.txt('ENTREGA',AR,26,525,450,E,'m',.10); s.envelhece(1.1)
     else: quina(s,196,640,A,170,0,60); s.ret(92,392,866,104,A,0,(0,1,2,3)); logo_svg(s,'myfudi.svg',525,446,128,W); N(s,'frota',728,362,28,M,'m'); s.txt('ENTREGA',AR,24,298,362,E,'m',.04); s.envelhece(1.05)
-FROTA={'pm':(pm,'#f1f1ee',S8,'M-20417','00000','Polícia Militar'),'taxi':(taxi,'#f3f2ee',B7,'30.417-26','00.000-00','Táxi'),'gcm':(gcm,'#141619',S8,'G-1086','0000','Guarda Civil Metropolitana'),'cet':(cet,'#f2f2ef',S8,'T-532','000','Engenharia de tráfego'),'entrega-myfudi':(fudi,'#f4f2ec',B7,'E-0231','0000','Entrega MyFudi')}
-PADRAO={'pm':'M-#####','taxi':'##.###-##','gcm':'G-####','cet':'T-###','entrega-myfudi':'E-####'}
+FROTA={'pm':(pm,'#f1f1ee',S8,'M-20417','00000','Polícia Militar'),'taxi':(taxi,'#f3f2ee',B7,'00417','00000','Táxi'),'gcm':(gcm,'#121418',S8,'G-1086','0000','Guarda Civil Metropolitana'),'cet':(cet,'#f2f2ef',S8,'T-532','000','Engenharia de tráfego'),'entrega-myfudi':(fudi,'#f4f2ec',B7,'E-0231','0000','Entrega MyFudi')}
+PADRAO={'pm':'M-#####','taxi':'#####','gcm':'G-####','cet':'T-###','entrega-myfudi':'E-####'}
 def digitos(pasta,fonte,cor):
     """atlas dos números, 12 casas de 128 x 160: 0-9 . -  (letra fixa do prefixo entra na casa 12)"""
     n='0123456789.-'+(PADRAO[os.path.basename(pasta)][0] if PADRAO[os.path.basename(pasta)][0]!='#' else ' '); W,H=128*len(n),160; q=cairo.ImageSurface(cairo.FORMAT_A8,W*2,H*2); c=cairo.Context(q); c.scale(2,2); av={}

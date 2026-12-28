@@ -15,8 +15,8 @@
  },
  "dados": "R relevo (borda, emenda, bolha, canto), G refletivo, B onde há película",
  "numero": {
-  "padrao": "##.###-##",
-  "exemplo": "30.417-26",
+  "padrao": "#####",
+  "exemplo": "00417",
   "atlas": "numeros.webp",
   "casas": "0123456789.- ",
   "casa_px": [
@@ -43,41 +43,27 @@
   "onde": {
    "lado-direito": [
     {
-     "x": 0.6453,
-     "base": 0.66573,
-     "altura_px": 36.28,
+     "x": 0.39334,
+     "base": 0.71923,
+     "altura_px": 23.75,
      "gira": 0
     }
    ],
    "lado-esquerdo": [
     {
-     "x": 0.3547,
-     "base": 0.66573,
-     "altura_px": 36.28,
+     "x": 0.64429,
+     "base": 0.71923,
+     "altura_px": 23.75,
      "gira": 0
     }
    ],
-   "cima": [
-    {
-     "x": 0.29523,
-     "base": 0.49905,
-     "altura_px": 79.47,
-     "gira": 1.5708
-    }
-   ],
-   "frente": [
-    {
-     "x": 0.70667,
-     "base": 0.61538,
-     "altura_px": 23.41,
-     "gira": 0
-    }
-   ],
+   "cima": [],
+   "frente": [],
    "tras": [
     {
-     "x": 0.69333,
-     "base": 0.5007,
-     "altura_px": 33.16,
+     "x": 0.75162,
+     "base": 0.4958,
+     "altura_px": 17.55,
      "gira": 0
     }
    ]

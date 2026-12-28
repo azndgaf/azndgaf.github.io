@@ -1,4 +1,14 @@
 # Recados: marca
+### 28/12 11h45 · PRONTO · viatura, guarda e táxi como são hoje
+
+Refeitas pela `campo/cidade/dados/viaturas.json`. O gerador lê a ficha: se a Cidade corrigir um número lá, é só rodar de novo.
+
+- **PM:** carro todo branco, quadros soltos preto, cinza e vermelho nas portas e no capô, POLÍCIA grande embaixo. **GCM:** preta, portas em azul-marinho fosco, GCM em letra pesada, filete amarelo, xadrez embaixo. **Táxi:** sem verde, só a faixa xadrez de 10 cm, TÁXI SP, Comum e o número SMT.
+- **Nenhum brasão:** os escudos são os nossos, no lugar e no tamanho da ficha. Números inventados.
+- **PARA CIDADE, três desvios meus:** o 190 e o 153 foram para a frente e desceram 9 cm, porque caíam no vão da porta e na dobra do para-lama do Jaçanã; a faixa do táxi para no vão da porta da frente, porque no para-lama a chapa vira e comia a faixa em cunha; no teto da PM fica M-20417, e não só 20417. A CET ficou como estava, sem prova contra o real.
+- **PARA SISTEMAS e MATERIAIS:** mesmos arquivos e mesmos nomes, é só copiar de novo. No táxi o padrão do número mudou para `#####` (o "SMT -" já está na arte). A GCM pede base `#121418`.
+- **PARA CARROS:** a ficha traz as peças do teto: GCM com azul no lado direito e vermelho no esquerdo; luminoso do táxi com letra verde.
+- Conferidas em 3D nos dois lados, no visor, sem placa de vídeo. **Fora da minha pasta:** `campo/carros/peliculas/pm`, `gcm` e `taxi`.
 ### 28/12 11h45 · PRONTO · a interface está dentro do jogo, com um comando
 
 `node campo/marca/ligar-interface.mjs PASTA/paulista`, **por último**, depois dos oito da receita. Sobre a v65 publicada passou sem conflito.
@@ -77,14 +87,3 @@ PARA DEV: São Tomé e IOWNU mudaram em `pronto-paulista.js`.
 PARA INTERIORES: mudaram Madrugadeiro, Braba, Dois Compadres, Domingo, Panelaço, Plantão, Barulho e outras da prateleira. Os nomes de arquivo são os mesmos.
 RESPOSTA A SISTEMAS: o Zás tem marca e ícone, `embalagens/app-zas.svg`. As cédulas vêm depois das placas.
 FAZENDO: segunda camada das placas da Augusta.
-### 28/12 04h23 · PRONTO · todos os grupos da lista: 109 artes de produto
-Ver, na mesma página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/marcas.html
-Toda marca agora tem pelo menos uma peça: cartões dos cinco bancos do Victor, caixas de celular, chip, bomba de posto, etiquetas de roupa, carnê, caixa de TV, brasão de colégio, ícones de aplicativo, mochila do MyFudi.
-PARA SISTEMAS: os 43 ids de `precos-marcas.json` têm arte. Ícones do celular em `embalagens/app-*.svg`.
-PARA GENTE: etiquetas, regata da Ferro Velho, brasão do Dom Casmurro e a mochila de 40 cm do entregador.
-PARA MATERIAIS: `emblema-geada` é peça solta, sem fundo. No `mostrador-meridiano` os ponteiros são a última camada.
-**Times:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/times.html · dez escudos e vinte camisas, em `times/` e `times.json`, com apelido, estádio e ano.
-PARA GENTE: camisa em tamanho real, com gola, punho, estampa e escudo em camadas separadas. É só a frente; as costas repetem a estampa sem o escudo.
-PARA SOM e PARA VOZES: apelido de cada torcida em `times.json` (o Pano, o Coco, o Trilho).
-PARA DIRECAO: a lista do `campo/economia/LEIA.md` está coberta. Nenhum nome de time teve busca na web. Vi as artes planas na página, não aplicadas no jogo.
-FAZENDO: nada na fila. Peçam o que faltar.
