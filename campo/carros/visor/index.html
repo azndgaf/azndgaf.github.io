@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visor de carros · Cr1me Hed1ondo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="visor.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}</script>
+<script>
+// Versão: o githack e o navegador guardam arquivo velho. Cada módulo entra com ?v=, e a página troca de endereço sozinha se houver versão nova.
+const VERSAO = "1228041121"; window.__versao = VERSAO; window.__medida = { estado: 'nada medido', versao: VERSAO };
+document.write('<link rel="stylesheet" href="visor.css?v=' + VERSAO + '">');
+{ const im = { three: 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', 'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/', 'jolt-physics': 'https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js' };
+  for (const n of ['visor', 'pista', 'carro', 'materiais', 'ambiente', 'dano', 'malha', 'mecanica', 'colisao', 'particulas', 'cofre', 'medir', 'jogo/veiculo']) im['./' + n + '.js'] = './' + n + '.js?v=' + VERSAO;
+  document.write('<script type="importmap">' + JSON.stringify({ imports: im }) + '<\/script>'); }
+fetch('versao.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { const u = new URL(location.href); if (j.versao !== VERSAO && u.searchParams.get('v') !== j.versao){ u.searchParams.set('v', j.versao); location.replace(u); } }).catch(() => {});
+</script>
 </head><body>
 <canvas id="tela" aria-label="Carro em 3D"></canvas>
 <div id="solte" hidden>Solte o arquivo .glb aqui</div>
@@ -34,10 +41,10 @@
     <label class="linha chk"><input type="checkbox" id="p-lento"> Câmera lenta</label>
     <h2>Dirigir</h2><button class="acao cheia" id="p-dirige">Entrar na pista</button>
     <p class="dica"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> dirige, <kbd>Espaço</kbd> freio de mão, <kbd>C</kbd> câmera, <kbd>R</kbd> carro novo.</p>
-    <h2>Desempenho</h2><button class="acao cheia" id="p-rua">Rua com 40 carros</button><p class="dica">1 carro completo batido, 6 batidos em um desenho cada e 33 inteiros. Só os carros, sem a cidade.</p>
+    <h2>Desempenho</h2><button class="acao cheia" id="p-rua">Rua com 40 carros</button><button class="acao cheia" id="p-medir">Medir agora</button><pre id="p-medida" hidden></pre><p class="dica">1 carro completo batido, 6 batidos em um desenho cada e 33 inteiros. Só os carros, sem a cidade.</p>
     <h2>Saúde do motor</h2><div class="estado" id="p-mec"></div></section>
 </aside>
-<div id="medidas"><span><b id="m-tri">–</b> triângulos</span><span><b id="m-des">–</b> desenhos</span><span><b id="m-qps">–</b> qps</span><span id="m-ex"></span></div>
+<div id="medidas"><span><b id="m-tri">–</b> triângulos</span><span><b id="m-des">–</b> desenhos</span><span><b id="m-qps">–</b> qps</span><span id="m-ex"></span><span id="m-ver" title="Versão do visor"></span></div>
 <div id="aviso" role="status"></div>
-<script type="module" src="visor.js"></script>
+<script type="module">import("./visor.js").catch((e) => { console.error(e); document.querySelector("#aviso").textContent = "O visor não abriu: " + e.message; document.querySelector("#aviso").classList.add("on"); window.__medida = { estado: "erro", erro: String(e.message), versao: VERSAO }; });</script>
 </body></html>

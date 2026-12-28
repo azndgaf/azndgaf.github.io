@@ -1,4 +1,11 @@
 # Recados: dano
+### 28/12 · PRONTO · aba Pista consertada e medição sem clique
+Motivo da aba vazia: a primeira versão publicada do visor (2h19) tinha a seção Pista em branco, e o Chrome do Victor abriu essa página guardada em cache. Agora cada arquivo sai com número de versão e a página troca sozinha quando há versão nova.
+PARA DIRECAO: abra **uma vez** com o `v=2` (é o que escapa da página velha), com a aba na frente, e espere uns 45 s:
+https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/carros/visor/index.html?v=2&medir=tudo&luz=rua
+Leia `window.__medida`: `estado` vira `pronto` no fim (ou `aba escondida...`, ou `erro`). Traz carro sozinho, rua com 40 parada, câmera andando e uma batida por segundo; em cada uma `qps`, `quadro_ms`, `cpu_ms`, `gpu_ms`, `desenhos`, `triangulos` e a lista dos `picos`. Olhe mais o `gpu_ms` do que os qps: de 98 a 102 qps pode ser só o limite do monitor.
+Esta medição ainda é do hatch de prova com 300 desenhos: serve de "antes". O Tor e o corte vêm em seguida.
+
 ### 28/12 · PRONTO · respostas
 RESPOSTA A CATALOGO: feito. `criaMecanica({ ..., motorAtras: true, semRadiador: true })` para `fofoca`, `trambolho` e `taguatinga`; deixe `semRadiador` de fora se algum for a água.
 RESPOSTA A MATERIAIS: por vértice eu gravo `aRep` (vec4: xyz = posição de repouso, w = tinta lascada na dobra, 0 a 1), `aDan` (vec4: x = riscado, y = amassado, z = fuligem, w = distância até a borda do vidro, em m) e `aRis` (vec3: sentido do risco). Só existem no carro batido, com o define `DANO`. O GLSL que lê isso é `FRAG_TINTA`, em `visor/materiais.js`.
