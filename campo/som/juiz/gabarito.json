@@ -1975,5 +1975,86 @@
    "Crushing",
    "Tearing"
   ]
+ },
+ "porta-macaneta": {
+  "certo": [
+   "Door",
+   "Clicking",
+   "Mechanisms",
+   "Cupboard open or close",
+   "Drawer open or close",
+   "Thunk",
+   "Clang"
+  ]
+ },
+ "porta-range": {
+  "certo": [
+   "Creak",
+   "Squeak",
+   "Door"
+  ]
+ },
+ "porta-borracha": {
+  "certo": [
+   "Door",
+   "Rub",
+   "Squeak",
+   "Creak",
+   "Thump, thud"
+  ]
+ },
+ "mao-aro": {
+  "certo": [
+   "Rub",
+   "Scrape",
+   "Creak",
+   "Squeak",
+   "Rustle",
+   "Crumpling, crinkling"
+  ]
+ },
+ "mao-pega": {
+  "certo": [
+   "Tap",
+   "Knock",
+   "Thump, thud",
+   "Slap, smack"
+  ]
+ },
+ "mao-painel": {
+  "certo": [
+   "Slap, smack",
+   "Thump, thud",
+   "Whack, thwack",
+   "Knock",
+   "Bang"
+  ]
+ },
+ "testa-volante": {
+  "certo": [
+   "Thump, thud",
+   "Thunk",
+   "Whack, thwack",
+   "Knock",
+   "Bang"
+  ]
+ },
+ "roupa": {
+  "certo": [
+   "Rustle",
+   "Rub",
+   "Crumpling, crinkling",
+   "Zipper (clothing)"
+  ]
+ },
+ "guarda-chuva": {
+  "certo": [
+   "Rustle",
+   "Flap",
+   "Crumpling, crinkling",
+   "Whoosh, swoosh, swish",
+   "Zipper (clothing)",
+   "Mechanisms"
+  ]
  }
 }

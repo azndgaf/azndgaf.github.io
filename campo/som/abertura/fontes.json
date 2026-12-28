@@ -1,0 +1,108 @@
+{
+ "lata": [
+  "ambiente/paulista-noite.mp3",
+  "ambiente/pinga-ar-1.flac",
+  "ambiente/pinga-ar-2.flac",
+  "ambiente/pinga-ar-3.flac",
+  "ambiente/pinga-ar-4.flac",
+  "chuva/chuva-asfalto.mp3",
+  "chuva/chuva-poca.mp3",
+  "fs390334",
+  "fs461692",
+  "fs548243",
+  "fs548245",
+  "fs548246",
+  "fs548247",
+  "fs548249",
+  "passo/passo-concreto-salto-2.flac",
+  "passo/passo-concreto-salto-3.flac",
+  "passo/passo-concreto-salto-5.flac",
+  "passo/passo-poca-12.flac",
+  "passo/passo-poca-3.flac",
+  "passo/passo-poca-7.flac",
+  "passo/passo-poca-9.flac",
+  "trovao/trovao-3.mp3",
+  "veiculo/carro-passa-2.mp3"
+ ],
+ "sirene": [
+  "sirene/sirene-curta.mp3",
+  "sirene/sirene-uivo.mp3"
+ ],
+ "p2-neblina": [
+  "ambiente/cachorro-3.mp3",
+  "ambiente/paulista-noite.mp3",
+  "chuva/chuva-asfalto.mp3",
+  "veiculo/carro-passa-4.mp3"
+ ],
+ "p3-asfalto": [
+  "ambiente/paulista-noite.mp3",
+  "ambiente/pinga-ar-1.flac",
+  "ambiente/pinga-ar-2.flac",
+  "ambiente/pinga-ar-3.flac",
+  "ambiente/pinga-ar-4.flac",
+  "chuva/chuva-asfalto.mp3",
+  "chuva/chuva-poca.mp3",
+  "fs339121",
+  "pneu/pneu-molhado.mp3",
+  "veiculo/carro-passa-1.mp3"
+ ],
+ "p4-padaria": [
+  "805",
+  "ambiente/bar-gente.mp3",
+  "ambiente/paulista-noite.mp3",
+  "chuva/chuva-asfalto.mp3",
+  "veiculo/porta-aco-sobe-1.mp3"
+ ],
+ "p5-augusta": [
+  "chuva/chuva-asfalto.mp3",
+  "motor/motor-seis-pe-2600.mp3",
+  "pneu/pneu-molhado.mp3",
+  "veiculo/carro-passa-3.mp3",
+  "veiculo/carro-passa-5.mp3"
+ ],
+ "p6-volante": [
+  "carro/cabine-molhado.mp3",
+  "carro/limpador-seco.mp3",
+  "fs630005",
+  "sirene/sirene-uivo.mp3"
+ ],
+ "p7-vultos": [
+  "ambiente/paulista-noite.mp3",
+  "chuva/chuva-asfalto.mp3",
+  "fs771247",
+  "passo/passo-concreto-corrida-1.flac",
+  "passo/passo-concreto-corrida-10.flac",
+  "passo/passo-concreto-corrida-2.flac",
+  "passo/passo-concreto-corrida-3.flac",
+  "passo/passo-concreto-corrida-4.flac",
+  "passo/passo-concreto-corrida-5.flac",
+  "passo/passo-concreto-corrida-6.flac",
+  "passo/passo-concreto-corrida-7.flac",
+  "passo/passo-concreto-corrida-8.flac",
+  "passo/passo-concreto-corrida-9.flac",
+  "passo/passo-concreto-salto-4.flac",
+  "passo/passo-concreto-salto-6.flac",
+  "passo/passo-poca-1.flac",
+  "passo/passo-poca-11.flac",
+  "passo/passo-poca-13.flac",
+  "passo/passo-poca-3.flac",
+  "passo/passo-poca-7.flac",
+  "passo/passo-poca-9.flac",
+  "sirene/sirene-curta.mp3"
+ ],
+ "p8-chuva": [
+  "ambiente/paulista-noite.mp3",
+  "chuva/chuva-asfalto.mp3",
+  "chuva/chuva-poca.mp3"
+ ],
+ "p8-bala-1": [
+  "capsula/capsula-concreto-2.flac",
+  "capsula/capsula-poca-1.flac",
+  "passo/passo-concreto-salto-1.flac"
+ ],
+ "p8-bala-2": [
+  "capsula/capsula-concreto-5.flac",
+  "capsula/capsula-poca-2.flac",
+  "passo/passo-concreto-salto-1.flac"
+ ]
+}
