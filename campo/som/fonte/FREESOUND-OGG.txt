@@ -19,7 +19,10 @@
 94341 | Fotsteg i gräs.wav by Ryding | CC0
 104026 | Tires Squeaking.aif by RutgerMuller | CC0
 106839 | City ambience.wav by chimerical | CC0
+110129 | Bus driving.wav by Ryding | CC0
 118565 | Motorcycle Passing.mp3 by Antwash | CC0
+119455 | Motorbike Idling.wav by lmbubec | CC0
+119774 | Motorcycle Start Engine.wav by spenceomatic | CC0
 134964 | wipers.WAV by jjastr1 | CC0
 135055 | Bus Int Transit Pull Up Doors Exit Onto Street The Bus Departs.wav by mzui | CC0
 139967 | Several cars cross the highway at high speed.wav by Oscar de Ávila | CC0
@@ -27,6 +30,7 @@
 141268 | auto2.wav by escortmarius | CC0
 141269 | auto1.wav by escortmarius | CC0
 141459 | auto5.wav by escortmarius | CC0
+148868 | motorbike crm 250 cc onboard ride pullaway.wav by martian | CC0
 151624 | Clank Car Crash Collision by qubodup | CC0
 152661 | Car Acceleration Inside Car.wav by alexftw123 | CC0
 155174 | GunSLide.wav by RazzDaSpazz | CC0
@@ -73,8 +77,11 @@
 275190 | Footfalls.wav by sardan1972 | CC0
 321482 | Metal Hit 2  by dslrguide | CC0
 323143 | Jackhammer.wav by Michael-DB | CC0
+324119 | Electric car start-up and drive away by evsecrets | CC0
 329624 | Van door.wav by LOVEBURD | CC0
+330391 | bus engine by supersnd | CC0
 331446 | Walking On A Wooden Floor by ralph.whitehead | CC0
+331895 | Motorcycle by Sulainar | CC0
 337096 | Construction_Site_Pickhammer.WAV by ivolipa | CC0
 337156 | City traffic in the rain.wav by evsecrets | CC0
 343424 | Car passing by.wav by dankri2 | CC0
@@ -91,11 +98,13 @@
 379914 | 4WD Engine & Rev.wav by Alex_hears_things | CC0
 380207 | Car Passing Winter Day Wet Road Doppler - Sound Devices 702 - Senn K6.WAV by lunchmoney | CC0
 390798 | tire_rolling_1.wav by mhad | CC0
+391671 | Chevrolet Caprice (motor at different speeds & driving away) by romanholtwick | CC0
 393734 | Glock 19 Handgun Pistol Slide Cocking Sounds by jackthemurray | CC0
 394088 | BUZINA.wav by amandacardarelli | CC0
 397952 | Thunder Clap And Rumble #1 by Kinoton | CC0
 399822 | Cars passing in a rainy street.WAV by BonnyOrbit | CC0
 403715 | Transport truck roll up door open - close edited.wav by douglasbruce@look.ca | CC0
+405285 | electric car - bmw i3 - driving - M+S 48k24b.WAV by tferrino | CC0
 417525 | STREET AMBIANCE by SamuelGremaud | CC0
 425170 | Motorcycle is passing by.wav by Audeption | CC0
 433584 | Car Starting and Accelerating by jackthemurray | CC0
@@ -106,7 +115,9 @@
 438638 | G39-21-Tire Squeals.wav by craigsmith | CC0
 441881 | car passing by.wav by brunobegot | CC0
 448130 | Vespa Driving by derjuli | CC0
+450020 | motorcycle dirt bike motocross onboard idle start accelerate fast.wav by kyles | CC0
 450702 | scooters pass by slow and medium speed.flac by kyles | CC0
+453415 | bus coach ext diesel truck engine idle throaty.flac by kyles | CC0
 454420 | bus coach ext pull up brake air release idle.wav by kyles | CC0
 455679 | city after rain wet traffic cars buses drippy sewer drain trickle and neighbour activity Montreal, Canada.flac by kyles | CC0
 456764 | Car Brakes sqeak screech squeal stop.wav by WavJunction.com | CC0
@@ -115,12 +126,14 @@
 469411 | Police siren by sofialomba | CC0
 473693 | City Ambience At Night 1.wav by Joao_Janz | CC0
 484486 | Motorbike Passing By by JPBILLINGSLEYJR | CC0
+487159 | R16-56-Loud Sputtering Engine with Squeaks.wav by craigsmith | CC0
 490309 | Foley_Ammo_Bullet_Shell_Concrete_Drop_Sequence_Mono.wav by Nox_Sound | CC0
 490849 | Car acceleration inside by billgrip | CC0
 501157 | Baustelle/construction area, Arbeitsgerät/working tool, jackhammer.mp3 by Filmheldin | CC0
 505113 | Thunder, Close by Fission9 | CC0
 505832 | Footsteps indoors wood floor.wav by jedg | CC0
 508179 | Walking through Mud by Breviceps | CC0
+510230 | Exhaust of a Motorcycle_Yamaha_Tenere_250CC.wav by Singular_Estudio | CC0
 511509 | Jackhammer.WAV by mindgraveyard | CC0
 520999 | 191115_SkodaRoomster_Autobahn_ST.wav by blaukreuz | CC0
 521590 | Hiking Boot Footsteps on Stone by Fission9 | CC0
@@ -145,6 +158,7 @@
 558844 | Car Engine Revving.WAV by DigPro120 | CC0
 561463 | Ambience from 5th floor balcony in Sao Paulo Brazil traffic construction machine pile driver foundation walla by anapb | CC0
 571317 | horn, hooter.WAV by specrad1 | CC0
+574322 | Jerry Honda 125 Kickstart & ride off.wav by 3bagbrew | CC0
 587443 | Scrap metal dropping / crashing by SamsterBirdies | CC0
 590763 | City Night field recording by LeoGuimaray99 | CC0
 591079 | Car rolling on asphalt .wav by orlandorizo | CC0
@@ -155,6 +169,7 @@
 640629 | São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil by tferrino | CC0
 648786 | Cars and trucks passing by on a wet road by klau78 | CC0
 649184 | cans falling.m4a by davidnz | CC0
+651534 | v8 engine rev.wav by overmedium | CC0
 669618 | Car Engine Contact Recording-Mini Cooper S 2019.wav by TheLittleCrow | CC0
 669718 | kicking car window and breaking glass.wav by vestibule-door | CC0
 684521 | Car horn, short passage with road traffic by felix.blume | CC0
