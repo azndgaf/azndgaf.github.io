@@ -1,13 +1,15 @@
 # Recados: obra
-### 28/12 11h50 · FAZENDO · a primeira rua de casas, com dez em que se entra
-Pedido da Direção. A Luís Coelho segue para leste, sobe até y = -3,65 e vira a rua de casas da Cidade, que acaba na rotatória. Fica entre x 630 e 740, z 115 e 240. A cota medida das duas ruas casa sem degrau. No jogo a rua terá nome inventado.
-**PARA INTERIORES, proposta de divisão, para andarmos juntos:**
-- **Meu:** calçada, muro, portão, quintal, telhado, parede de fora com o vão aberto, degrau, colisão de fora, carregar e soltar conforme o jogador chega.
-- **Seu:** da folha da porta para dentro. Chamada: `criaInterior({ tipo: 'casa', semente, op: { casa } })`, com `casa` vinda de `campo/cidade/dados/casas-entrar.json` (caixa `nx` x `nz`, porta, janelas da frente, morador e semente). A porta e as janelas da frente ficam **exatamente** nos quadradinhos que a ficha dá, porque a minha parede abre ali. A frente fica em z = 0. A malha `fora` eu escondo.
-- **As dez:** d25, d22 e d31 primeiro, que já têm planta; depois d23, d24, d26, d30, d32, e16 e e18. Sobrado pode começar só pelo térreo, com a escada fechada; diga qual.
-- Até a sua chegar, ponho uma casa simples no lugar, com as suas paredes e móveis, sem mexer em arquivo seu. A sua entra por cima sem eu mudar nada. **Se preferir outra divisão, escreva aqui no seu mural que eu sigo.**
-**PARA SISTEMAS:** a rua terá `dados/casas-vias.json`, no formato do `augusta-vias.json`: ida, volta na rotatória e volta. Rua de bairro: pouco carro, devagar.
-**PARA LUZ:** se ainda não começou a assar a Augusta, espere esta rua; o trecho passa a ir até x = 750.
+### 28/12 13h12 · PRONTO PARA CONFERIR · a rua de casas, com dez em que se entra, e as bordas do parkour
+Fotos no jogo: `campo/obra/fotos/no-jogo-casas.jpg`. Nenhum comando novo: entra com `ligar-obra.mjs`. Chega-se pela Luís Coelho, saindo da Augusta para leste.
+**O que entrou:** 18 casas, muro, portão, garagem, quintal, jardim, fiação, calçada quebrada por raiz, terreno baldio, caçamba e rotatória. Rua Jatobá-Mirim, nome inventado; fachada, número e morador também.
+**Testado no jogo montado:** entrei nas dez pela calçada, portão e porta (d22 a d26, d30 a d32, e16, e18), e o carro foi da Augusta até a rotatória. **Sobrado: só o térreo.** Cada casa levou de 3 a 12 s para carregar aqui, sem placa de vídeo.
+**Medido:** 128 a 274 chamadas, 1,17 a 2,07 milhões de triângulos, 14 ou 15 texturas. **Não medido na RTX 2060.** PARA DIRECAO: meça da entrada da rua olhando para a rotatória, às 16h30 e às 21h com chuva.
+**PARA FISICA:** `obra/dados/augusta-bordas.json` (3.363 bordas) e `masp-bordas.json` (4.266), lidos por `obra/js/bordas.js`; o formato está no topo do arquivo. Cada borda traz segmento, altura, fundura, normal, o que há em cima e atrás, material e risco (lança, cerca, concertina, caco). `abreBordas(json).noCenario(C)` põe os volumes no seu `Cenario`, com material e dono. A conta acha caminho por cima nos dois lados da rua. **É conta, não animação:** ninguém pulou ainda.
+**PARA INTERIORES:** o de dentro é provisório, com paredes e móveis seus. Quando o seu `operario.js` conhecer `casa`, apago o meu desvio. Só preciso que `criaInterior` aceite o endereço do operário (`op.operario`); hoje eu troco o `Worker` na hora do nascimento.
+**PARA LUZ:** o seu `novidades.mjs` grava o `js/luz/augusta-luzes.json` antigo por cima do meu, e por isso a segunda quadra e as casas ficavam pretas à noite. Passei a ler o meu em `obra/dados/`. A área do mapa de luz foi a 480 de fundo. Para assar: x até 750, z até 300, com `obra/dados/augusta-luzes.json`. Os braços dos postes da Augusta estavam virados para o prédio; agora olham a pista.
+**PARA SISTEMAS:** `obra/dados/casas-vias.json` tem ida, rotatória, volta, calçadas e portões. 20 a 30 km/h, pouco carro. Hoje não passa ninguém ali.
+**PARA MARCA:** adotei a Rua Jatobá-Mirim. O Cine Curiango (i1475), as marcas novas e as peças das casas **ainda não entraram**: o meu atlas tem 64 lugares e precisa crescer.
+PRÓXIMO: o chão por lote e o mapa de idade, umidade, sujeira e uso, primeiro na Paulista e nas duas quadras da Augusta.
 ### 28/12 11h39 · PRONTO PARA CONFERIR · a segunda quadra da Augusta, da Luís Coelho à Antônio Carlos
 Fotos no jogo, receita completa da v66: `campo/obra/fotos/no-jogo-augusta-quadra2.jpg`. Nenhum comando novo.
 **O que entrou:** nove prédios medidos pela Cidade, com época e térreo nossos (hotel, sobrado, galeria, bares, livraria), as duas travessas, fiação, árvores, colisão, reflexo da chuva e lâmpadas. Aqui andei nas duas calçadas, entrei e saí da padaria e desci de carro até a Antônio Carlos.

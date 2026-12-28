@@ -52,11 +52,18 @@ for c in C2['casas']:
     while prof > Pf + .15 and corpo(prof).difference(alvo).area > .05: prof -= .25
     # o que da casa medida sobra na frente do corpo reto (garagem coberta, varanda, quarto avançado)
     av = [q for q in (casa_p[0].difference(corpo(40)),) ]
+    # edícula com laje no fundo, encostada na divisa: lavanderia embaixo, caminho por cima
+    edi = None
+    for sx in ((0, 1) if len(D['lotes']) % 2 else (1, 0)):
+        for w_, d_, dz in ((3.2, 2.8, 1.5), (2.8, 2.4, 1.5), (2.4, 2.2, 1.3), (2.1, 2.0, 1.2), (2.1, 2.0, 2.4)):
+            for desl in (0, .5, 1.0, -.5):
+                x_ = (-m0 + w_ / 2 - desl) if sx == 0 else (W + m1 - w_ / 2 + desl); z_ = max(prof, Pf + .15) + dz + d_ / 2; cx, cz = O[0] + X[0] * x_ + Zi[0] * z_, O[1] + X[1] * x_ + Zi[1] * z_; q_ = Polygon([(cx + X[0] * a_ * w_ / 2 + Zi[0] * b_ * d_ / 2, cz + X[1] * a_ * w_ / 2 + Zi[1] * b_ * d_ / 2) for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+                if edi is None and pol.buffer(-.16).contains(q_) and pol.buffer(-1.1).intersection(q_).area < q_.area * .93: edi = [n2(cx), n2(cz), n2(w_ / 2), n2(d_ / 2)]
     port = [dict(papel=p['papel'], de=T(p['de']), ate=T(p['ate']), alt=p['alt'], tipo=p['tipo'], cor=p['cor']) for p in c['portoes']]
     mu = {q: v for q, v in c['muro'].items() if q != 'trechos'}; mu['trechos'] = [[T(t['de']), T(t['ate'])] for t in c['muro']['trechos']]
     D['lotes'].append(dict(id=c['id'], numero=c['numero_jogo'], rua='luis-coelho', lado='sul' if c['id'][0] == 'd' else 'norte', frente=[a, b], fundo=n2(min(c['fundo_m'], 34)), altura_m=n2(k['altura_m'] + 1.2), andares=k['andares'], uso='residencial', tipo='casa', cor=k['cor'], estado=c.get('estado', .4), terreo=[], poli=cont, vagas=c['vagas'],
         casa=dict(origem=[O[0], ya, O[1]], x=[round(X[0], 5), round(X[1], 5)], larg=n2(W), dentro=n2(Pf), prof=n2(max(prof, Pf + .15)), folga=[n2(m0), n2(m1)], pd=pd, porta=pt, janelas=jn, degraus=dg, caminho=cam, entra=c['id'] in ENTRA, ano=k['ano'], estilo=k['estilo'], parede=k['parede'], telhado=k['telhado'], esquadria=k['esquadria'], geminada=k['geminada'], semente=e.get('semente', 1), quem=e.get('quem'), **({'planta': e['plantas'][0]} if e.get('plantas') else {})),
-        muro=mu, portoes=port, arvores=[dict(em=T(t['em']), altura=t['altura_m'], copa=t['copa_m'], onde=t.get('onde')) for t in c['arvores']], jardim=c['jardim'], detalhes=c['detalhes'], fonte='terreno e volume: GeoSampa; o resto é nosso'))
+        muro=mu, portoes=port, edicula=edi, arvores=[dict(em=T(t['em']), altura=t['altura_m'], copa=t['copa_m'], onde=t.get('onde')) for t in c['arvores']], jardim=c['jardim'], detalhes=c['detalhes'], fonte='terreno e volume: GeoSampa; o resto é nosso'))
 # ---- o que fecha a vista: muro comprido na travessa e em volta da rotatória
 def murada(i, a, b, dentro, **k): a, b = frente(a, b, dentro); D['lotes'].append(dict(id=i, rua='luis-coelho', lado='sul', frente=[[n2(v) for v in a], [n2(v) for v in b]], fundo=k.pop('fundo', 5), altura_m=k.get('alt', 2.6), andares=1, uso='muro', tipo='murada', cor=k.pop('cor', '#b9b2a2'), estado=k.pop('estado', .6), terreo=[], **k))
 def na_borda(lado, x):       # ponto na linha dos muros, seguindo a largura da rua
@@ -91,8 +98,27 @@ for m in C2['mobilia']:
     if m['tipo'] == 'arvore': po('arvore', x, z, porte=m.get('porte', .6), giro=0)
     if m['tipo'] == 'poste': po('poste', x, z, giro=giro(x, z, q), luz=True)
 po('arvore', *RC, porte=1.05, giro=0)
+for l in D['lotes']:
+    if l['tipo'] == 'casa':
+        yj = l['casa']['origem'][1] - l['casa']['degraus'] * .17
+        for t in l['arvores']: po('arvore', *t['em'], porte=n2(min(.95, max(.05, (t['altura'] - 3.2) / 6))), giro=0, y=n2(yj))
+# degraus para quem foge por cima: caixa de força colada no muro, caçamba na guia
+for x, s in ((620.5, 1), (647, -1)): e = nac(x, s, .34); po('caixa_eletrica', *e, giro=giro(*e, perto(*e)))
+for x, s in ((667.5, -1), (690.5, 1)): e = nac(x, s, 1.75 + 1.05); q = perto(*e); i = eixo.index(q); po('cacamba', *e, giro=n2(giro(*e, q)))
 for x in (606, 623.5): X_, Z_ = nac(x, 1, 1.75 + .9); po('poste', X_, Z_, giro=giro(X_, Z_, perto(X_, Z_)), luz=True)
 for x, p in ((612, .6), (630, .72)): X_, Z_ = nac(x, 1, 2.1); po('arvore', X_, Z_, porte=p, giro=0)
+# o braço da luminária sai para trás do poste (giro + 180): vira todo mundo para a pista mais próxima
+retas = [(a, b) for r in D['ruas'] if not r.get('disco') for a, b in zip(r['eixo'], r['eixo'][1:])]
+def pista(x, z):
+    best = None
+    for a, b in retas:
+        dx, dz = b[0] - a[0], b[1] - a[1]; t = min(1, max(0, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); q = (a[0] + dx * t, a[1] + dz * t); d = math.dist(q, (x, z))
+        if best is None or d < best[0]: best = (d, q)
+    return RC if math.dist(RC, (x, z)) < 16 else best[1]
+for m in M:
+    if m['tipo'] == 'poste':
+        q = pista(m['x'], m['z']); g = math.radians(m['giro']); n = (math.sin(g), math.cos(g))
+        if n[0] * (q[0] - m['x']) + n[1] * (q[1] - m['z']) > 0: m['giro'] = n2((m['giro'] + 360) % 360 - 180)
 D['mobilia'] = M
 pis = dict(d22='caquinho', d23='ladrilho', d24='concreto', d25='granito', d26='remendo', d27='caquinho', d28='caquinho', d29='ladrilho', d30='granito', d31='mosaico', d32='concreto', e13='remendo', e14='caquinho', e15='granito', e16='ladrilho', e17='concreto', e18='remendo', e19='remendo')
 for l in D['lotes']:

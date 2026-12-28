@@ -76,3 +76,17 @@ Vai junto no comando único (`campo/luz/ligar-obra.mjs PASTA/paulista`); quem es
 - São duas quadras, da Paulista à Rua Antônio Carlos, num arquivo só: `dados/augusta.json`. Refazer, nesta ordem: `quadra1.py`, `quadra2.py`, `lojas.mjs augusta`, `testes.mjs dados/augusta.json`, `caixas.mjs augusta`, `vias.mjs` (tudo em `ferramentas/`) e `node ../luz/prova/luzes-obra.mjs augusta dados/augusta-luzes.json`. O `quadra1.json` segue valendo para quem só usa a primeira.
 - A altura do carro do trânsito na ladeira é do `campo/carros/ligar-frota.mjs`, e só dele. O `carro()` do `augusta.js` apenas esconde quem sai da pista.
 - Prova: `ferramentas/anda-augusta.mjs` anda, entra na loja e dirige.
+
+## A rua de casas (Rua Jatobá-Mirim)
+Liga na Luís Coelho, para leste da Augusta, e acaba na rotatória. Vai junto em `?augusta=nova`, sem comando novo.
+- `ferramentas/casas.py` (depois do `quadra2.py`): leva o levantamento da Cidade para os eixos do jogo, junta os dois relevos numa superfície só e escreve tudo no `dados/augusta.json` (lotes `casa` e `murada`).
+- `js/casa.js`: muro, portão, jardim, fachada, telha, edícula, raiz na calçada. `medidas(lote, alt)` é a régua única: quem desenha, quem pisa e quem bate usam a mesma.
+- `js/casas.js`: em jogo, `__augusta.casas`. Carrega o cômodo a 17 m da porta, no máximo três casas vivas, solta a 34 m, abre a porta a 2 m e empurra na medida exata. A pé o muro é daqui; as caixas com sétimo número 1 em `augusta-caixas.json` são só para o carro.
+- `js/casa-dentro.js` e `js/casa-operario.js`: o de dentro, **provisório**, com paredes e móveis dos Interiores. Para trocar, basta o `operario.js` deles conhecer `casa` e apagar o desvio em `nasce()`.
+- `dados/augusta-luzes.json` é lido daqui (`obra/dados`), não de `js/luz`.
+- Provas: `ferramentas/teste-casas.mjs [id]` (planta e caminho), `ferramentas/anda-casas.mjs APOIO PASTA [ids | carro]` (no jogo).
+- `dados/casas-vias.json`: percurso do carro, calçadas e portões, para o Sistemas.
+
+## Bordas para o parkour
+`node ferramentas/bordas.mjs augusta|masp` escreve `dados/<trecho>-bordas.json`; `js/bordas.js` lê e procura, e tem o formato comentado no topo. Sai da geometria que se vê: o modelador anota cada caixa (`Malha.solido`) e cada perigo (`Malha.perigo`: lança, cerca, concertina, caco), e a ferramenta mede de 20 em 20 cm. Peça nova feita com `caixa()` já entra; feita com `painel()`, chame `m.solido(...)`.
+`abreBordas(json).noCenario(C)` põe os volumes no `Cenario` de `campo/fisica/parkour.js`, com material e dono. `rota()` confere se há caminho por cima.
