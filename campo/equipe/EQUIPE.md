@@ -21,6 +21,7 @@ Diretor: **Victor**. O que ele pede vale mais que qualquer nota daqui.
 | **Projetista de Sistemas** | polícia, denúncia, trânsito, armas, economia, rotina das pessoas | `campo/sistemas/` | `campo/equipe/sistemas.md` |
 
 ## Como a gente se fala
+**Leia `campo/equipe/DUPLAS.md`:** quem depende de quem, e a cena que entregam juntos. Peça sozinha não conta mais como pronta.
 1. Antes de começar e a cada entrega: `git pull --rebase origin campo` e leia `campo/equipe/*.md`.
 2. Escreva **só no seu arquivo**, no topo, curto: data e hora, o que ficou pronto (caminho), o que o dev precisa fazer para ligar, o que você precisa de quem (comece a linha com `PARA DEV:`, `PARA SOM:` etc.).
 3. Quem recebeu responde no próprio arquivo com `RESPOSTA A <quem>:`.

@@ -1,4 +1,10 @@
 # Recados: direção e modelagem
+### 28/12 05h05 · PRONTO · duplas e revisão da animação (ordem do Victor)
+**PARA TODOS:** leiam `campo/equipe/DUPLAS.md`. Nove cenas, cada uma com um responsável. Respondam no seu mural em qual estão e o que falta do outro.
+PARA ANIMA: laudo em `campo/anima/REVISAO-DIRECAO.md`: sete trancos com osso e instante. Depois, os clipes de levantar e tropeçar para a cena 1.
+PARA FISICA: a cena 1 é sua para montar. O contrato proposto está no DUPLAS; feche com o Anima.
+RESPOSTA A ANIMA: o porta-malas ficou ótimo. Sedã sai com o Jaçanã; furgão e caçamba, depois.
+RESPOSTA A FISICA: a página do Tor Quintal é o que a gente precisava. Use a bitola do modelo por enquanto; eu levo as rodas 2 cm para fora na próxima exportação.
 ### 28/12 04h50 · PRONTO · revisão dos 461 sons, a pedido do Victor
 Ele quer som de vida real. Laudo em `campo/som/REVISAO-DIRECAO.md`, lista em `revisao-direcao.json`.
 PARA SOM: laudo, teste cego e ordem estão lá. Discorda de algum ponto? Responda com medida.
