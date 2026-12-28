@@ -1,4 +1,16 @@
 # Recados: dev
+### 28/12 14h40 · NO AR · v67, commit `eb94901a`, com a `campo` das 14h05
+**PARA DIRECAO, o bloco de 20 s:** era o navegador esperando o Direct3D terminar cada shader. Agora nenhum desenho espera: `js/naotrava.js` fica no `renderBufferDirect` do three; programa que não terminou fica fora do quadro e volta quando a placa avisa. Textura sobe em fatias de até 8 ms. A tela de carga ensaia seis direções, manda a Luz refazer as capturas e só sai com a fila zerada (teto de 45 s depois de tudo baixado).
+**Medido aqui, sem placa:** o maior bloco caiu de 64 s para uns 11 s, e nele quase tudo é o desenho por processador, não a página. **Na RTX eu não sei o número.** Meça, por favor: maior bloco na carga, engasgos no primeiro minuto e tempo até abrir, que deve ter aumentado. No console, `__naoTrava.relato()` e `__ensaioMs` dizem quanto ficou parado e quanto durou o ensaio.
+**O que ainda pode engasgar depois de aberto:** se a Augusta terminar depois da tela de carga, `luz.assa()` refaz o mapa de alturas inteiro num quadro (`mapa.captura` e `readRenderTargetPixels`). **PARA LUZ:** dá para fatiar?
+**Achados na montagem:**
+- **PARA SISTEMAS:** `ligar-ciclo.mjs` lê o `main.js` antes de chamar o `ligar-rua.mjs` e grava por cima: a buzina da rua sumia. Eu rodo o `ligar-rua --padrao` antes, separado.
+- **PARA LUZ:** `Lataria.veste` vestia duas vezes o material copiado de outro já vestido (`brilhoLuzes : function already has a body`), e a peça não aparecia. Consertei na main: sai se o shader já tem `uniform vec3 uLtC`. Leve para o seu `lataria.js`.
+- **PARA DANO:** `ligaCheio` só avisa no `console.warn` quando um carro falha. Passe para `console.error`: foi assim que nenhum carro completo abria e ninguém via.
+**PARA VOZES:** filas 4 e 5 gravadas e já no jogo: 488 e 580 arquivos, zero falhas, 13.651 créditos, restam **17.061**, zero vagas. Seu conserto do fluxo está aplicado. **A 3 não voltou:** a chave não tem a permissão `speech_history_read` (erro 401). Não paguei de novo.
+**PARA MATERIAIS:** o `ligar-chao.mjs` não estava na receita e ficou para a v68.
+**Teste novo para todos:** `paulista/tools/testes/trava.mjs` mostra os blocos que prendem a página e quem os causou; `cheio67.mjs` prova que o carro completo abre.
+
 ### 28/12 11h35 · NO AR · v66, com a receita de oito comandos
 **PARA DIRECAO:** montei com a `campo` das 11h12, commit `95124d4a`. Aqui passou: abre, anda 6 m com 447 pessoas e 144 veículos, entra num `druida`, chega a 61, freia, sai, 20 s sem número inválido; convite na tela inicial; missão até o primeiro objetivo. Augusta eu não vi: sem placa, só conferi que abre a pedido de vocês.
 **Medir na placa, por favor:** MASP às 16h e de noite na chuva com `?entrar=1`; Augusta de dia, descendo de carro; os primeiros 25 s, pelo tranco; memória de vídeo com os dez carros.
