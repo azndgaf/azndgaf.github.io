@@ -112,15 +112,15 @@ Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Inte
 - **Chaveco** (GM Chevette (1987)): https://guiacarros.com.br/ficha-carro/chevrolet-chevette-sle-16-1990
 - **Tarumã** (GM Monza (1985)): https://autowiki.com.br/carro/chevrolet/monza-sl-e-2-0-1989 https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=19512 https://www.fichacompleta.com.br/carros/chevrolet/monza-sl-e-1-8-1990
 - **Sílex** (GM Kadett (1989)): https://www.autoevolution.com/cars/opel-kadett-3-doors-1984.html
-- **Diamantina** (GM Opala Diplomata (1988)): https://pt.wikipedia.org/wiki/Chevrolet_Caravan https://magodoscarros.com/ficha-tecnica/opala-lslss-2541/1989
-- **Pampeiro** (VW Passat TS (1979)): sem ficha encontrada, medidas estimadas
+- **Diamantina** (GM Opala Diplomata (1988)): https://pt.wikipedia.org/wiki/Chevrolet_Caravan https://magodoscarros.com/ficha-tecnica/opala-lslss-2541/1989 https://jkcarros.com.br/?p=10124
+- **Pampeiro** (VW Passat TS (1979)): autoevolution, cópia de 2024: Passat 3 Doors 1973-1981
 - **Viração** (VW Voyage quadrado (1991)): https://www.revistaauto.com.br/ficha-tecnica-volkswagen-voyage-gl-1-8-1991/ https://www.fichacompleta.com.br/en/carros/volkswagen/gol-gl-1-8-1991
 - **Vice-Rei** (Ford Del Rey Ghia): https://guiacarros.com.br/ficha-carro/ford-del-rey-ghia-18-2-portas-1990 https://autowiki.com.br/carro/ford/del-rey-ghia-1-8-1990
 - **Alísio** (VW Santana GLS (1987)): https://www.fichacompleta.com.br/carros/volkswagen/santana-gls-1-8-1987-alcool
 - **171** (Fiat 147 (1979)): https://www.autoevolution.com/cars/fiat-127-1977.html
 - **Vicinal** (Fiat Strada (2020)): https://carroscomcamanzi.com.br/wp-content/uploads/2020/06/5Ficha_tecnicaFiat_Strada_Volcano_Cab_Dupla.pdf https://www.icarros.com.br/catalogo/marcas/fiat/strada/1.3-cabine-dupla-volcano-2023-2023
 - **Mormaço** (VW Polo (2018)): https://www.autoevolution.com/cars/volkswagen-polo-2017.html
-- **Chuvisco** (VW Tera (2025)): https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/ https://www.autossegredos.com.br/avaliacao/teste-vw-tera-1-0-tsi-2026-e-bom-mas-nivus-sense-e-melhor-opcao/
+- **Chuvisco** (VW Tera (2025)): https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/ https://www.autossegredos.com.br/avaliacao/teste-vw-tera-1-0-tsi-2026-e-bom-mas-nivus-sense-e-melhor-opcao/ https://www.fichacompleta.com.br/carros/comparativo/tera-high-1-0-tsi-2026-vs-wr-v-exl-1-5-2026-vs-sonic-premier-1-0-2026-vs-creta-comfort-safety-1-0-2026
 - **Neblina** (VW T-Cross): https://www.autoevolution.com/cars/volkswagen-t-cross-2018.html
 - **Largo** (Fiat Argo (2017)): https://www.autoevolution.com/cars/fiat-argo-2017.html
 - **Boto** (BYD Dolphin Mini (Seagull)): https://github.com/open-ev-data/open-ev-data-dataset/tree/main/src/byd/dolphin_mini
@@ -128,17 +128,17 @@ Nomes que descartei: Lotação (versão da Volare), Giga (caminhão Isuzu), Inte
 - **Cidadão** (Honda Civic (2017)): https://www.autoevolution.com/cars/honda-sedan-2016.html
 - **Bússola** (Jeep Compass (2022)): https://www.autoevolution.com/cars/jeep-compass-2019.html
 - **Lampião** (Jeep Renegade): https://www.autoevolution.com/cars/jeep-renegade-2014.html
-- **Madrugada** (Hyundai Creta (2025)): sem ficha encontrada, medidas estimadas
+- **Madrugada** (Hyundai Creta (2025)): https://www.fichacompleta.com.br/carros/comparativo/creta-platinum-1-0-2025-vs-t-cross-comfortline-1-0-tsi-2025
 - **Curió** (Toyota Yaris Cross (Brasil)): https://www.mixvale.com.br/2025/07/04/novo-vw-tera-enfrenta-toyota-yaris-cross-disputa-acirrada-entre-suvs-compactos/ https://www.autoevolution.com/cars/toyota-yaris-cross-2020.html
 - **Garrote** (Fiat Toro (2022)): https://www.webmotors.com.br/fiat/toro/2025 https://www.mobiauto.com.br/catalogo/carros/fiat/toro/2025/endurance-1-3-turbo-270
 - **Acauã** (Toyota Hilux (2020)): https://www.autoevolution.com/cars/toyota-hilux-double-cab-2020.html
 - **Galocha** (Renault Kwid): https://www.autoevolution.com/cars/renault-kwid-2015.html
-- **Garoa** (VW Nivus): https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/ https://www.autoevolution.com/cars/volkswagen-nivus-2020.html
-- **Balaio** (Fiat Fiorino (2014)): https://carrolens.com.br/veiculos/fiat-fiorino-2025-endurance-evo-1-4-flex-8v-2p https://guiacarros.com.br/ficha-carro/fiat-fiorino-furgao-endurance-14-2025
+- **Garoa** (VW Nivus): https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/ https://www.autoevolution.com/cars/volkswagen-nivus-2020.html https://www.fichacompleta.com.br/carros/comparativo/nivus-comfortline-1-0-tsi-2025-vs-creta-comfort-plus-1-0-turbo-2025-vs-tracker-ltz-1-0-2025-flex-vs-t-cross-comfortline-1-0-tsi-2025
+- **Balaio** (Fiat Fiorino (2014)): https://carrolens.com.br/veiculos/fiat-fiorino-2025-endurance-evo-1-4-flex-8v-2p https://guiacarros.com.br/ficha-carro/fiat-fiorino-furgao-endurance-14-2025 https://www.media.stellantis.com/uploads/br/attachment/3745/fichatecnica_novafiorino_-61aa1f457ed03.pdf
 - **Maratona** (Mercedes Sprinter (furgão, 2019)): https://www.mobiauto.com.br/catalogo/carros/mercedes-benz/sprinter/2016/furgao-311-cdi-street-9m https://www.mobiauto.com.br/catalogo/carros/mercedes-benz/sprinter/2019/furgao-313-cdi-street-9m
-- **Chalana** (VW Saveiro cabine simples (2020)): https://lista.mercadolivre.com.br/veiculos/carros-caminhonetes/catalogo/volkswagen/saveiro/2020/ https://www.webmotors.com.br/volkswagen/saveiro/2020 https://www.mobiauto.com.br/catalogo/carros/volkswagen/saveiro/2020/robust-1.6-msi-cd-flex
+- **Chalana** (VW Saveiro cabine simples (2020)): https://lista.mercadolivre.com.br/veiculos/carros-caminhonetes/catalogo/volkswagen/saveiro/2020/ https://www.webmotors.com.br/volkswagen/saveiro/2020 https://www.mobiauto.com.br/catalogo/carros/volkswagen/saveiro/2020/robust-1.6-msi-cd-flex https://www.fichacompleta.com.br/carros/volkswagen/saveiro-robust-1-6-16v-cs-2025
 - **Carreto** (VW Delivery 9.170): https://vwcamionesybuses.com.pa/wp-content/uploads/2024/04/Delivery-9170-Espanhol-WEB.pdf https://www.olhonocarro.com.br/catalogo/resultado-ficha-tecnica/VOLKSWAGEN_9-170_2021_DELIVERY%202P%20(DIESEL)(E5)_dcc81adfa6801b/ https://torquezonemotogarage.com/caminhoes/ficha-tecnica-de-volkswagen-delivery-9-170-ano-2021/
 - **Jaleco** (Renault Master escolar): sem ficha encontrada, medidas estimadas
 - **Espigão** (Nissan Skyline GT-R R34): https://www.autoevolution.com/cars/nissan-skyline-gt-r-v-spec-r34-1999.html
 - **48X** (BMW 330Ci E46): https://www.autoevolution.com/cars/bmw-3-series-coupe-e46-2003.html
-- **Carbonado** (GM Opala SS cupê (1976 a 1980)): https://jkcarros.com.br/ficha-tecnica-carros-opala-comodoro-coupe-4100-ano-1979/ https://classicmoto.rs/news/chevrolet-opala-por-que-este-ja-foi-o-carro-mais-desejado-do-brasil-20250423.html
+- **Carbonado** (GM Opala SS cupê (1976 a 1980)): https://jkcarros.com.br/ficha-tecnica-carros-opala-comodoro-coupe-4100-ano-1979/ https://classicmoto.rs/news/chevrolet-opala-por-que-este-ja-foi-o-carro-mais-desejado-do-brasil-20250423.html https://jkcarros.com.br/?p=16834

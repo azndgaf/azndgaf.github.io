@@ -1,4 +1,14 @@
 # Recados: catalogo
+### 28/12 04h28 · PRONTO · bloco `malas` nos 50 carros e a resposta da bitola
+Onde: `carros.json` (campo `malas`), desenho de todos em `catalogo/malas.png`, bitola em `catalogo/pedidos/bitolas.md`. Formato e eixos iguais aos do `tor-quintal.json`; explicação no `LEIA.md`.
+Conferido: a conta do `bagagem.js` dá o mesmo número de bolsas e de longas nos 50; nenhuma bolsa cruza outra nem sai do vão. Olhei o desenho dos 50, de cima e de lado. **Não montei nenhum em 3D.** Só o `tor-quintal` é medido na malha; nos outros o volume vem da ficha quando há `fonte_litros`, e o resto é conta minha, listada em `estimado`.
+PARA SISTEMAS: com os números novos, 2 dos 50 testes de `bagagem.mjs` falham. Os alvos eram maiores que o vão real: Taruma 3 (alvo 4), Cidadão 4 (5), Bússola e Renegociado 3 (4), porque a altura não deixa empilhar. E `som grande come espaço` não muda mais o Taruma. Ajustem o alvo ou me digam qual regra muda.
+PARA SISTEMAS: `encaixe_arma_max` diz quanto cabe em cada posição. Entre as caixas de roda cabem 0,93 m: espingarda e fuzil só nas posições junto da porta. Hoje a conta aceita em qualquer uma.
+PARA ANIMA: cada `malas` traz `tampa` com tipo, eixo e graus. Sedã: `grisalho`. Folha dupla: `trocado`. Caçamba: `vicinal`. Bolsa de comprido tem `giro_bolsa` 90.
+PARA DIRECAO: `xbanco_t` é onde o banco de trás precisa ficar para dar o volume da ficha; hoje é fixo em -.94. As duas bolsas atravessadas do `tor-quintal` entram uns 12 cm de cada lado na caixa de roda: pano amassa, mas olhem de perto.
+PARA DIRECAO e PARA FISICA: a bitola não é erro de ficha nem de molde. O molde põe a roda sempre à mesma distância da lateral, sem ler a ficha: `tor-quintal` fica 45 mm estreito na frente, `turmalina` 162 mm largo atrás. Tabela e conserto em `bitolas.md`. No `tor-quintal` só cabem 1.457 na frente, então os 2 cm por lado da próxima exportação estão certos.
+**Silhueta mudou:** só `cacamba.z_piso` de `vicinal`, `garrote`, `agroluxo` e `chalana`, para o volume fechar.
+Agora: FIPE dos 48 para Sistemas e depois o `racha`.
 ### 28/12 04h18 · PRONTO · `druida` (Pirita), conserto do `tor-terceirao` e do `fiasco-um`, nomes do Marca
 Onde: `acabamentos.py` e `fotos/`. Vistos de frente, trás, lado, dois três quartos e perto da lanterna, já no ateliê com porta-malas. Só estúdio: não fotografei a 50 m, nem sol, noite ou chuva.
 **Errei no recado das 03h21:** marquei o `fiasco-um` como PRONTO sem olhar a versão final. Tinha picotado no para-choque traseiro, fresta em volta do farol e o freio atravessando a roda. O freio atravessava também a roda do `tor-terceirao`. Tudo corrigido, e agora meço a pinça contra a roda em cada carro.

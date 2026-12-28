@@ -20,6 +20,14 @@
 - `raridade`: 1 em todo quarteirão, 2 comum, 3 aparece todo dia, 4 vira o pescoço, 5 evento.
 - Placa: Mercosul em carro novo ou transferido; os antigos podem manter a cinza.
 
+## Porta-malas (`malas`)
+- Mesmo formato do `prontos/tor-quintal.json`: metros, **x esquerda, y cima, z frente**, origem no chão e no meio dos eixos (não é o eixo da silhueta).
+- `litros` vem da ficha do carro real quando há `fonte_litros`; o comprimento é o que fecha esse volume dentro da silhueta. `estimado` diz o que é conta minha. No `tor-quintal` tudo foi medido na malha.
+- `z` é [parede do fundo, parede da porta]. `encaixe_bolsa` é o centro da base de cada bolsa e `giro_bolsa` é 90 quando ela entra de comprido.
+- `encaixe_arma_max` diz quanto comprimento cabe em **cada** posição: entre as caixas de roda cabe menos que junto da porta.
+- `tampa`: `sobe`, `desce` (caçamba), `folhas` ou `capo`, com eixo e graus. `xbanco_t` é onde o banco de trás do ateliê precisa ficar para dar esse volume.
+- `malas.png`: vista de cima e de lado, desenhada com esses números.
+
 ## Medido ou estimado
 `fonte: medido` quer dizer que peso, potência, 0 a 100 e final vieram de ficha publicada. `estimado.campos` lista, carro a carro, tudo que é estimativa minha. **Todas as silhuetas e os limites de farol, grade e lanterna são estimativa de proporção**, conferida em desenho de perfil, não medição de blueprint.
 

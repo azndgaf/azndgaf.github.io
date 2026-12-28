@@ -168,7 +168,87 @@
   "cx": 0.45,
   "fonte": "medido",
   "observacao": "Frota: fatia estimada de 33% dos 2.088.120 Gols de todas as gerações.",
-  "peso_no_transito": 0.01139
+  "peso_no_transito": 0.01139,
+  "malas": {
+   "litros": 246,
+   "comp": 0.445,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.46,
+   "piso_z": 0.382,
+   "z": [-1.276, -1.721],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.597,
+    "topo": 1.31
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.382,
+     -1.499
+    ],
+    [
+     0.302,
+     0.382,
+     -1.499
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.394,
+     -1.331
+    ],
+    [
+     0.0,
+     0.394,
+     -1.443
+    ],
+    [
+     0.0,
+     0.394,
+     -1.554
+    ],
+    [
+     0.0,
+     0.394,
+     -1.666
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.694,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.297,
+     -0.959
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.901,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://autopapo.com.br/noticia/vw-gol-historia-bolinha-g3-g4"
+  }
  },
  {
   "id": "tor-bolota",
@@ -198,7 +278,9 @@
    "entre_eixos": 2468,
    "balanco_diant": 800,
    "balanco_tras": 539,
-   "altura_solo": 130
+   "altura_solo": 130,
+   "bitola_diant": 1410,
+   "bitola_tras": 1410
   },
   "pneu": "175/70 R13",
   "aro": 13,
@@ -318,7 +400,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -340,7 +424,87 @@
   "cx": 0.35,
   "fonte": "estimado",
   "observacao": "Frota: fatia estimada de 22% dos 2.088.120 Gols.",
-  "peso_no_transito": 0.01658
+  "peso_no_transito": 0.01658,
+  "malas": {
+   "litros": 285,
+   "comp": 0.504,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.47,
+   "piso_z": 0.422,
+   "z": [-1.209, -1.713],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.637,
+    "topo": 1.34
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.422,
+     -1.461
+    ],
+    [
+     0.302,
+     0.422,
+     -1.461
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.434,
+     -1.264
+    ],
+    [
+     0.0,
+     0.434,
+     -1.395
+    ],
+    [
+     0.0,
+     0.434,
+     -1.527
+    ],
+    [
+     0.0,
+     0.434,
+     -1.658
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.734,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.327,
+     -1.034
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.834,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.fichacompleta.com.br/carros/comparativo/gol-1-0-1997-vs-gol-gti-2-0-16v-1997-vs-gol-gti-2-0-1997-vs-gol-1-0-1997-gasolina"
+  }
  },
  {
   "id": "tor-terceirao",
@@ -370,7 +534,9 @@
    "entre_eixos": 2468,
    "balanco_diant": 845,
    "balanco_tras": 570,
-   "altura_solo": 130
+   "altura_solo": 130,
+   "bitola_diant": 1385,
+   "bitola_tras": 1385
   },
   "pneu": "175/70 R13",
   "aro": 13,
@@ -487,7 +653,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -510,7 +678,87 @@
   "cx": 0.34,
   "fonte": "medido",
   "observacao": "Frota: fatia estimada de 20% dos 2.088.120 Gols (terceira e quarta gerações).",
-  "peso_no_transito": 0.02232
+  "peso_no_transito": 0.02232,
+  "malas": {
+   "litros": 285,
+   "comp": 0.509,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.465,
+   "piso_z": 0.427,
+   "z": [-1.235, -1.744],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.642,
+    "topo": 1.345
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.427,
+     -1.489
+    ],
+    [
+     0.302,
+     0.427,
+     -1.489
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.439,
+     -1.29
+    ],
+    [
+     0.0,
+     0.439,
+     -1.423
+    ],
+    [
+     0.0,
+     0.439,
+     -1.556
+    ],
+    [
+     0.0,
+     0.439,
+     -1.689
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.739,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.332,
+     -1.134
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.86,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.fichacompleta.com.br/carros/comparativo/gol-gti-2-0-1997-vs-gol-gls-2-0-1999-vs-gol-tsi-2-0-1997-vs-gol-2-0-2002"
+  }
  },
  {
   "id": "tor-quintal",
@@ -681,7 +929,79 @@
   "cx": 0.34,
   "fonte": "medido",
   "observacao": "Mesmas proporções do hatch de prova em campo/carros/hatch.py: serve para fechar aquele modelo. Frota: fatia estimada de 25% dos 2.088.120 Gols.",
-  "peso_no_transito": 0.05177
+  "peso_no_transito": 0.05177,
+  "malas": {
+   "litros": 301,
+   "comp": 0.439,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.57,
+   "piso_z": 0.397,
+   "z": [-1.298, -1.737],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.612,
+    "topo": 1.372
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.397,
+     -1.518
+    ],
+    [
+     0.302,
+     0.397,
+     -1.518
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.228,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.409,
+     -1.353
+    ],
+    [
+     0.0,
+     0.409,
+     -1.463
+    ],
+    [
+     0.0,
+     0.409,
+     -1.572
+    ],
+    [
+     0.0,
+     0.409,
+     -1.682
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.699,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0.0,
+     1.357,
+     -1.186
+    ],
+    "graus": 78
+   },
+   "litros_ficha": 283,
+   "estimado": [],
+   "obs": "medido na malha do carro pronto, até o tampão",
+   "fonte_litros": "https://www.autoevolution.com/cars/volkswagen-gol-2008.html"
+  }
  },
  {
   "id": "fiasco-um",
@@ -857,7 +1177,81 @@
   "cx": 0.36,
   "fonte": "estimado",
   "observacao": "Nome aprovado pelo Victor. Medidas do Uno europeu de 1989, mesma carroceria.",
-  "peso_no_transito": 0.07712
+  "peso_no_transito": 0.07712,
+  "malas": {
+   "litros": 224,
+   "comp": 0.409,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.455,
+   "piso_z": 0.397,
+   "z": [-1.332, -1.741],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.612,
+    "topo": 1.355
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.397,
+     -1.536
+    ],
+    [
+     0.302,
+     0.397,
+     -1.536
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.409,
+     -1.387
+    ],
+    [
+     0.0,
+     0.409,
+     -1.536
+    ],
+    [
+     0.0,
+     0.409,
+     -1.686
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.709,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.342,
+     -1.378
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.957,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/fiat-uno-5-doors-1989.html"
+  }
  },
  {
   "id": "pareo",
@@ -887,7 +1281,9 @@
    "entre_eixos": 2373,
    "balanco_diant": 790,
    "balanco_tras": 664,
-   "altura_solo": 150
+   "altura_solo": 150,
+   "bitola_diant": 1395,
+   "bitola_tras": 1395
   },
   "pneu": "165/70 R13",
   "aro": 13,
@@ -1013,7 +1409,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -1034,7 +1432,87 @@
   "cx": 0.33,
   "fonte": "estimado",
   "observacao": "Não achei a ficha desta geração nas buscas; medidas estimadas de cabeça, conferir antes de usar como referência.",
-  "peso_no_transito": 0.07052
+  "peso_no_transito": 0.07052,
+  "malas": {
+   "litros": 300,
+   "comp": 0.504,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.495,
+   "piso_z": 0.407,
+   "z": [-1.287, -1.79],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.622,
+    "topo": 1.34
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.407,
+     -1.539
+    ],
+    [
+     0.302,
+     0.407,
+     -1.539
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.419,
+     -1.342
+    ],
+    [
+     0.0,
+     0.419,
+     -1.473
+    ],
+    [
+     0.0,
+     0.419,
+     -1.604
+    ],
+    [
+     0.0,
+     0.419,
+     -1.735
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.719,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.327,
+     -1.271
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.912,
+   "estimado": [
+    "litros",
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "sem ficha: banco no mesmo lugar do Tor Quintal em relação à roda"
+  }
  },
  {
   "id": "racha",
@@ -1204,7 +1682,87 @@
   "cx": 0.35,
   "fonte": "medido",
   "observacao": "Ficha do equivalente europeu 1.0 de 1993, mesma carroceria.",
-  "peso_no_transito": 0.01167
+  "peso_no_transito": 0.01167,
+  "malas": {
+   "litros": 280,
+   "comp": 0.49,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.475,
+   "piso_z": 0.427,
+   "z": [-1.17, -1.66],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.642,
+    "topo": 1.33
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.427,
+     -1.415
+    ],
+    [
+     0.302,
+     0.427,
+     -1.415
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.439,
+     -1.225
+    ],
+    [
+     0.0,
+     0.439,
+     -1.352
+    ],
+    [
+     0.0,
+     0.439,
+     -1.479
+    ],
+    [
+     0.0,
+     0.439,
+     -1.605
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.739,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.317,
+     -1.157
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.795,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/opel-corsa-5-doors-1993.html"
+  }
  },
  {
   "id": "druida",
@@ -1378,7 +1936,81 @@
   "abs": false,
   "cx": 0.35,
   "fonte": "estimado",
-  "peso_no_transito": 0.04808
+  "peso_no_transito": 0.04808,
+  "malas": {
+   "litros": 240,
+   "comp": 0.416,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.48,
+   "piso_z": 0.422,
+   "z": [-1.318, -1.734],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.637,
+    "topo": 1.325
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.422,
+     -1.526
+    ],
+    [
+     0.302,
+     0.422,
+     -1.526
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.434,
+     -1.373
+    ],
+    [
+     0.0,
+     0.434,
+     -1.526
+    ],
+    [
+     0.0,
+     0.434,
+     -1.679
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.734,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.312,
+     -1.226
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.943,
+   "estimado": [
+    "litros",
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "sem ficha: banco no mesmo lugar do Tor Quintal em relação à roda; a ficha achada diz 365 L, que não cabe na silhueta"
+  }
  },
  {
   "id": "balada",
@@ -1549,7 +2181,87 @@
   "cx": 0.34,
   "fonte": "medido",
   "observacao": "Nome aprovado pelo Victor.",
-  "peso_no_transito": 0.0396
+  "peso_no_transito": 0.0396,
+  "malas": {
+   "litros": 283,
+   "comp": 0.48,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.49,
+   "piso_z": 0.437,
+   "z": [-1.335, -1.816],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.652,
+    "topo": 1.36
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.437,
+     -1.575
+    ],
+    [
+     0.302,
+     0.437,
+     -1.575
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.449,
+     -1.39
+    ],
+    [
+     0.0,
+     0.449,
+     -1.514
+    ],
+    [
+     0.0,
+     0.449,
+     -1.637
+    ],
+    [
+     0.0,
+     0.449,
+     -1.761
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.749,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.347,
+     -1.254
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.96,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/ford-fiesta-5-doors-2002.html"
+  }
  },
  {
   "id": "cade",
@@ -1717,7 +2429,81 @@
   "cx": 0.35,
   "fonte": "medido",
   "observacao": "Frota conta todas as gerações do Ka.",
-  "peso_no_transito": 0.01076
+  "peso_no_transito": 0.01076,
+  "malas": {
+   "litros": 170,
+   "comp": 0.333,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.425,
+   "piso_z": 0.477,
+   "z": [-1.313, -1.646],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.692,
+    "topo": 1.34
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.477,
+     -1.479
+    ],
+    [
+     0.302,
+     0.477,
+     -1.479
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.489,
+     -1.368
+    ],
+    [
+     0.0,
+     0.489,
+     -1.479
+    ],
+    [
+     0.0,
+     0.489,
+     -1.591
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.789,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.327,
+     -1.024
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.938,
+   "estimado": [
+    "litros",
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "sem ficha: banco no mesmo lugar do Tor Quintal em relação à roda; a ficha achada diz 716 L, que é com o banco deitado"
+  }
  },
  {
   "id": "raposao",
@@ -1891,7 +2677,87 @@
   "cx": 0.35,
   "fonte": "estimado",
   "observacao": "Nome trocado pelo Victor em 28/12/2026; antes era Fuchs, que é marca real de lubrificante e de roda.",
-  "peso_no_transito": 0.04569
+  "peso_no_transito": 0.04569,
+  "malas": {
+   "litros": 261,
+   "comp": 0.421,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.515,
+   "piso_z": 0.477,
+   "z": [-1.348, -1.77],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.692,
+    "topo": 1.45
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.477,
+     -1.559
+    ],
+    [
+     0.302,
+     0.477,
+     -1.559
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.489,
+     -1.403
+    ],
+    [
+     0.0,
+     0.489,
+     -1.507
+    ],
+    [
+     0.0,
+     0.489,
+     -1.611
+    ],
+    [
+     0.0,
+     0.489,
+     -1.715
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.789,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.437,
+     -1.288
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.973,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/volkswagen-fox-2005.html"
+  }
  },
  {
   "id": "bijuteria",
@@ -2066,7 +2932,87 @@
   "abs": true,
   "cx": 0.35,
   "fonte": "estimado",
-  "peso_no_transito": 0.05724
+  "peso_no_transito": 0.05724,
+  "malas": {
+   "litros": 280,
+   "comp": 0.448,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.52,
+   "piso_z": 0.457,
+   "z": [-1.338, -1.785],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.672,
+    "topo": 1.39
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.457,
+     -1.562
+    ],
+    [
+     0.302,
+     0.457,
+     -1.562
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.469,
+     -1.393
+    ],
+    [
+     0.0,
+     0.469,
+     -1.505
+    ],
+    [
+     0.0,
+     0.469,
+     -1.618
+    ],
+    [
+     0.0,
+     0.469,
+     -1.73
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.769,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.377,
+     -1.355
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.963,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/chevrolet-onix-2012.html"
+  }
  },
  {
   "id": "421",
@@ -2098,7 +3044,9 @@
    "entre_eixos": 2500,
    "balanco_diant": 805,
    "balanco_tras": 595,
-   "altura_solo": 165
+   "altura_solo": 165,
+   "bitola_diant": 1435,
+   "bitola_tras": 1435
   },
   "pneu": "175/70 R14",
   "aro": 14,
@@ -2214,7 +3162,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -2238,7 +3188,87 @@
   "cx": 0.33,
   "fonte": "medido",
   "observacao": "Nome trocado pelo Victor em 28/12/2026; antes era 420, número usado em modelos reais.",
-  "peso_no_transito": 0.04776
+  "peso_no_transito": 0.04776,
+  "malas": {
+   "litros": 300,
+   "comp": 0.466,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.535,
+   "piso_z": 0.457,
+   "z": [-1.319, -1.785],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.672,
+    "topo": 1.38
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.457,
+     -1.552
+    ],
+    [
+     0.302,
+     0.457,
+     -1.552
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.469,
+     -1.374
+    ],
+    [
+     0.0,
+     0.469,
+     -1.493
+    ],
+    [
+     0.0,
+     0.469,
+     -1.611
+    ],
+    [
+     0.0,
+     0.469,
+     -1.73
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.769,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.367,
+     -1.338
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.944,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://guiacarros.com.br/ficha-carro/hyundai-hb20-comfort-style-10-2014"
+  }
  },
  {
   "id": "chinelo",
@@ -2408,7 +3438,87 @@
   "cx": 0.36,
   "fonte": "medido",
   "observacao": "Ficha do equivalente europeu de 2008, mesma carroceria.",
-  "peso_no_transito": 0.02074
+  "peso_no_transito": 0.02074,
+  "malas": {
+   "litros": 320,
+   "comp": 0.512,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.52,
+   "piso_z": 0.477,
+   "z": [-1.355, -1.867],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.692,
+    "topo": 1.43
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.477,
+     -1.611
+    ],
+    [
+     0.302,
+     0.477,
+     -1.611
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.489,
+     -1.41
+    ],
+    [
+     0.0,
+     0.489,
+     -1.544
+    ],
+    [
+     0.0,
+     0.489,
+     -1.678
+    ],
+    [
+     0.0,
+     0.489,
+     -1.812
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.789,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.417,
+     -1.404
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.98,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/dacia-sandero-2008.html"
+  }
  },
  {
   "id": "fofoca",
@@ -2581,7 +3691,77 @@
   "cx": 0.48,
   "fonte": "estimado",
   "observacao": "Potência líquida estimada; a base cita 54 hp brutos.",
-  "peso_no_transito": 0.00329
+  "peso_no_transito": 0.00329,
+  "malas": {
+   "litros": 136,
+   "comp": 0.42,
+   "larg": 0.96,
+   "larg_min": 0.84,
+   "alt": 0.36,
+   "piso_z": 0.34,
+   "z": [1.17, 1.59],
+   "boca": {
+    "larg": 0.9,
+    "soleira": 0.39,
+    "topo": 0.79,
+    "comp": 0.42
+   },
+   "acesso": "frente",
+   "bolsas": 1,
+   "encaixe_bolsa": [
+    [
+     0.0,
+     0.34,
+     1.38
+    ]
+   ],
+   "giro_bolsa": [
+    0
+   ],
+   "arma_max": 0.92,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.352,
+     1.225
+    ],
+    [
+     0.0,
+     0.352,
+     1.328
+    ],
+    [
+     0.0,
+     0.352,
+     1.432
+    ],
+    [
+     0.0,
+     0.352,
+     1.535
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.92,
+    0.92,
+    0.92,
+    0.92
+   ],
+   "arma_sobre_bolsa_z": 0.652,
+   "tampa": {
+    "tipo": "capo",
+    "eixo": [
+     0,
+     0.85,
+     0.83
+    ],
+    "graus": 70
+   },
+   "estimado": [
+    "tudo"
+   ],
+   "obs": "debaixo do capô da frente, atrás do estepe"
+  }
  },
  {
   "id": "trambolho",
@@ -2754,7 +3934,173 @@
   "cx": 0.45,
   "fonte": "estimado",
   "observacao": "A ficha consultada traz 40,4 s de 0 a 100 e 112 km/h. Os 40,4 s não fecham com 58 cv, segundo a conta da física; uso 25 s, estimado, sem fonte própria.",
-  "peso_no_transito": 0.01102
+  "peso_no_transito": 0.01102,
+  "malas": {
+   "litros": 2438,
+   "comp": 1.5,
+   "larg": 1.27,
+   "larg_min": 1.1,
+   "alt": 1.25,
+   "piso_z": 0.5,
+   "z": [0.2, -1.3],
+   "boca": {
+    "larg": 1.05,
+    "soleira": 0.52,
+    "topo": 1.72
+   },
+   "acesso": "lateral",
+   "bolsas": 12,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.5,
+     -1.14
+    ],
+    [
+     0.302,
+     0.5,
+     -1.14
+    ],
+    [
+     -0.324,
+     0.5,
+     -0.68
+    ],
+    [
+     0.0,
+     0.5,
+     -0.68
+    ],
+    [
+     0.324,
+     0.5,
+     -0.68
+    ],
+    [
+     0.0,
+     0.5,
+     -0.22
+    ],
+    [
+     -0.302,
+     0.8,
+     -1.14
+    ],
+    [
+     0.302,
+     0.8,
+     -1.14
+    ],
+    [
+     -0.324,
+     0.8,
+     -0.68
+    ],
+    [
+     0.0,
+     0.8,
+     -0.68
+    ],
+    [
+     0.324,
+     0.8,
+     -0.68
+    ],
+    [
+     0.0,
+     0.8,
+     -0.22
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    90,
+    90,
+    90,
+    0,
+    0,
+    0,
+    90,
+    90,
+    90,
+    0
+   ],
+   "arma_max": 1.744,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.512,
+     0.145
+    ],
+    [
+     0.0,
+     0.512,
+     -0.054
+    ],
+    [
+     0.0,
+     0.512,
+     -0.252
+    ],
+    [
+     0.0,
+     0.512,
+     -0.451
+    ],
+    [
+     0.0,
+     0.512,
+     -0.649
+    ],
+    [
+     0.0,
+     0.512,
+     -0.848
+    ],
+    [
+     0.0,
+     0.512,
+     -1.046
+    ],
+    [
+     0.0,
+     0.512,
+     -1.245
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.23,
+    1.23,
+    1.23,
+    1.23,
+    1.23,
+    1.06,
+    1.06,
+    1.06
+   ],
+   "arma_sobre_bolsa_z": 1.112,
+   "tampa": {
+    "tipo": "folhas",
+    "eixos": [
+     [
+      -0.853,
+      1.1,
+      0.77
+     ],
+     [
+      -0.853,
+      1.1,
+      -0.36
+     ]
+    ],
+    "graus": 100
+   },
+   "estimado": [
+    "tudo"
+   ],
+   "obs": "sem o banco do meio; o motor fica atrás desta parede; porta do lado direito"
+  }
  },
  {
   "id": "taguatinga",
@@ -2927,7 +4273,77 @@
   "abs": false,
   "cx": 0.46,
   "fonte": "medido",
-  "peso_no_transito": 0.00073
+  "peso_no_transito": 0.00073,
+  "malas": {
+   "litros": 136,
+   "comp": 0.42,
+   "larg": 0.96,
+   "larg_min": 0.84,
+   "alt": 0.36,
+   "piso_z": 0.406,
+   "z": [1.17, 1.59],
+   "boca": {
+    "larg": 0.9,
+    "soleira": 0.456,
+    "topo": 0.856,
+    "comp": 0.42
+   },
+   "acesso": "frente",
+   "bolsas": 1,
+   "encaixe_bolsa": [
+    [
+     0.0,
+     0.406,
+     1.38
+    ]
+   ],
+   "giro_bolsa": [
+    0
+   ],
+   "arma_max": 0.92,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.418,
+     1.225
+    ],
+    [
+     0.0,
+     0.418,
+     1.328
+    ],
+    [
+     0.0,
+     0.418,
+     1.432
+    ],
+    [
+     0.0,
+     0.418,
+     1.535
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.92,
+    0.92,
+    0.92,
+    0.92
+   ],
+   "arma_sobre_bolsa_z": 0.718,
+   "tampa": {
+    "tipo": "capo",
+    "eixo": [
+     0,
+     0.92,
+     0.9
+    ],
+    "graus": 70
+   },
+   "estimado": [
+    "tudo"
+   ],
+   "obs": "debaixo do capô da frente, atrás do estepe"
+  }
  },
  {
   "id": "chaveco",
@@ -2957,7 +4373,9 @@
    "entre_eixos": 2395,
    "balanco_diant": 755,
    "balanco_tras": 1043,
-   "altura_solo": 140
+   "altura_solo": 140,
+   "bitola_diant": 1300,
+   "bitola_tras": 1300
   },
   "pneu": "165/80 R13",
   "aro": 13,
@@ -3098,7 +4516,84 @@
   "abs": false,
   "cx": 0.43,
   "fonte": "medido",
-  "peso_no_transito": 0.0016
+  "peso_no_transito": 0.0016,
+  "malas": {
+   "litros": 267,
+   "comp": 0.514,
+   "larg": 1.15,
+   "larg_min": 0.94,
+   "alt": 0.488,
+   "piso_z": 0.34,
+   "z": [-1.637, -2.151],
+   "boca": {
+    "larg": 0.97,
+    "soleira": 0.59,
+    "topo": 0.925,
+    "comp": 0.79
+   },
+   "acesso": "tras",
+   "bolsas": 1,
+   "encaixe_bolsa": [
+    [
+     0.0,
+     0.34,
+     -1.894
+    ]
+   ],
+   "giro_bolsa": [
+    0
+   ],
+   "arma_max": 1.11,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.352,
+     -1.692
+    ],
+    [
+     0.0,
+     0.352,
+     -1.826
+    ],
+    [
+     0.0,
+     0.352,
+     -1.961
+    ],
+    [
+     0.0,
+     0.352,
+     -2.095
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.11,
+    1.11,
+    1.11,
+    1.11
+   ],
+   "arma_sobre_bolsa_z": 0.652,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.92,
+     -1.433
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://guiacarros.com.br/ficha-carro/chevrolet-chevette-sle-16-1990"
+  }
  },
  {
   "id": "taruma",
@@ -3271,7 +4766,120 @@
   "abs": false,
   "cx": 0.39,
   "fonte": "medido",
-  "peso_no_transito": 0.00477
+  "peso_no_transito": 0.00477,
+  "malas": {
+   "litros": 510,
+   "comp": 0.885,
+   "larg": 1.248,
+   "larg_min": 0.94,
+   "alt": 0.513,
+   "piso_z": 0.37,
+   "z": [-1.244, -2.129],
+   "boca": {
+    "larg": 1.068,
+    "soleira": 0.63,
+    "topo": 0.98,
+    "comp": 0.68
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.37,
+     -1.969
+    ],
+    [
+     0.302,
+     0.37,
+     -1.969
+    ],
+    [
+     0.0,
+     0.37,
+     -1.649
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.319,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.382,
+     -1.299
+    ],
+    [
+     0.0,
+     0.382,
+     -1.41
+    ],
+    [
+     0.0,
+     0.382,
+     -1.521
+    ],
+    [
+     0.0,
+     0.382,
+     -1.631
+    ],
+    [
+     0.0,
+     0.382,
+     -1.742
+    ],
+    [
+     0.0,
+     0.382,
+     -1.853
+    ],
+    [
+     0.0,
+     0.382,
+     -1.963
+    ],
+    [
+     0.0,
+     0.382,
+     -2.074
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    1.21,
+    1.21,
+    1.21,
+    1.21
+   ],
+   "arma_sobre_bolsa_z": 0.682,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.975,
+     -1.503
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://autowiki.com.br/carro/chevrolet/monza-sl-e-2-0-1989"
+  }
  },
  {
   "id": "recruta",
@@ -3441,7 +5049,108 @@
   "cx": 0.32,
   "fonte": "medido",
   "observacao": "Ficha do equivalente europeu 1.8i de 90 hp, mesma carroceria.",
-  "peso_no_transito": 0.00192
+  "peso_no_transito": 0.00192,
+  "malas": {
+   "litros": 391,
+   "comp": 0.714,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.455,
+   "piso_z": 0.427,
+   "z": [-1.147, -1.861],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.642,
+    "topo": 1.33
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.427,
+     -1.701
+    ],
+    [
+     0.302,
+     0.427,
+     -1.701
+    ],
+    [
+     0.0,
+     0.427,
+     -1.381
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.27,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.439,
+     -1.202
+    ],
+    [
+     0.0,
+     0.439,
+     -1.323
+    ],
+    [
+     0.0,
+     0.439,
+     -1.443
+    ],
+    [
+     0.0,
+     0.439,
+     -1.564
+    ],
+    [
+     0.0,
+     0.439,
+     -1.685
+    ],
+    [
+     0.0,
+     0.439,
+     -1.806
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.739,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.317,
+     -1.098
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.772,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/opel-kadett-3-doors-1984.html"
+  }
  },
  {
   "id": "turmalina",
@@ -3471,7 +5180,9 @@
    "entre_eixos": 2667,
    "balanco_diant": 860,
    "balanco_tras": 1268,
-   "altura_solo": 140
+   "altura_solo": 140,
+   "bitola_diant": 1410,
+   "bitola_tras": 1380
   },
   "pneu": "195/70 R14",
   "aro": 14,
@@ -3604,7 +5315,8 @@
   "fontes": [
    "https://pt.wikipedia.org/wiki/Chevrolet_Caravan",
    "https://magodoscarros.com/ficha-tecnica/opala-lslss-2541/1989",
-   "https://guiacarros.com.br/frota/estado/sao-paulo"
+   "https://guiacarros.com.br/frota/estado/sao-paulo",
+   "https://jkcarros.com.br/?p=10124"
   ],
   "tipo": 1,
   "idade_media": 38,
@@ -3616,7 +5328,114 @@
   "abs": false,
   "cx": 0.43,
   "fonte": "estimado",
-  "peso_no_transito": 0.00135
+  "peso_no_transito": 0.00135,
+  "malas": {
+   "litros": 410,
+   "comp": 0.65,
+   "larg": 1.346,
+   "larg_min": 1.036,
+   "alt": 0.516,
+   "piso_z": 0.36,
+   "z": [-1.861, -2.512],
+   "boca": {
+    "larg": 1.166,
+    "soleira": 0.62,
+    "topo": 0.98,
+    "comp": 1.08
+   },
+   "acesso": "tras",
+   "bolsas": 4,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.36,
+     -2.186
+    ],
+    [
+     -0.162,
+     0.36,
+     -2.186
+    ],
+    [
+     0.162,
+     0.36,
+     -2.186
+    ],
+    [
+     0.486,
+     0.36,
+     -2.186
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.327,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.372,
+     -1.916
+    ],
+    [
+     0.0,
+     0.372,
+     -2.024
+    ],
+    [
+     0.0,
+     0.372,
+     -2.132
+    ],
+    [
+     0.0,
+     0.372,
+     -2.24
+    ],
+    [
+     0.0,
+     0.372,
+     -2.348
+    ],
+    [
+     0.0,
+     0.372,
+     -2.457
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.31,
+    1.31,
+    1.31,
+    1.31,
+    1.31,
+    1.31
+   ],
+   "arma_sobre_bolsa_z": 0.672,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.975,
+     -1.487
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://jkcarros.com.br/?p=6228"
+  }
  },
  {
   "id": "minuano",
@@ -3645,7 +5464,9 @@
    "entre_eixos": 2470,
    "balanco_diant": 850,
    "balanco_tras": 940,
-   "altura_solo": 140
+   "altura_solo": 140,
+   "bitola_diant": 1400,
+   "bitola_tras": 1410
   },
   "pneu": "175/70 R13",
   "aro": 13,
@@ -3778,7 +5599,8 @@
    "exemplos": []
   },
   "fontes": [
-   "https://guiacarros.com.br/frota/estado/sao-paulo"
+   "https://guiacarros.com.br/frota/estado/sao-paulo",
+   "autoevolution, cópia de 2024: Passat 3 Doors 1973-1981"
   ],
   "tipo": 0,
   "idade_media": 47,
@@ -3791,7 +5613,114 @@
   "cx": 0.42,
   "fonte": "estimado",
   "observacao": "A ficha da base trazia medidas da geração seguinte e foi rejeitada. Tudo estimado de cabeça.",
-  "peso_no_transito": 0.00063
+  "peso_no_transito": 0.00063,
+  "malas": {
+   "litros": 391,
+   "comp": 0.65,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.5,
+   "piso_z": 0.377,
+   "z": [-1.465, -2.115],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.592,
+    "topo": 1.3
+   },
+   "acesso": "tras",
+   "bolsas": 4,
+   "encaixe_bolsa": [
+    [
+     -0.48,
+     0.377,
+     -1.79
+    ],
+    [
+     -0.16,
+     0.377,
+     -1.79
+    ],
+    [
+     0.16,
+     0.377,
+     -1.79
+    ],
+    [
+     0.48,
+     0.377,
+     -1.79
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.262,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.389,
+     -1.52
+    ],
+    [
+     0.0,
+     0.389,
+     -1.628
+    ],
+    [
+     0.0,
+     0.389,
+     -1.736
+    ],
+    [
+     0.0,
+     0.389,
+     -1.844
+    ],
+    [
+     0.0,
+     0.389,
+     -1.952
+    ],
+    [
+     0.0,
+     0.389,
+     -2.06
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    1.24,
+    1.24,
+    1.24,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.689,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.287,
+     -0.763
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -1.09,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "autoevolution, cópia de 2024: Passat 3 Doors 1973-1981"
+  }
  },
  {
   "id": "bate-volta",
@@ -3965,7 +5894,114 @@
   "cx": 0.43,
   "fonte": "estimado",
   "observacao": "Frota conta todas as gerações do Voyage. Desempenho estimado pelo hatch irmão de mesmo motor (10,9 s e 166 km/h).",
-  "peso_no_transito": 0.00557
+  "peso_no_transito": 0.00557,
+  "malas": {
+   "litros": 430,
+   "comp": 0.779,
+   "larg": 1.181,
+   "larg_min": 0.94,
+   "alt": 0.509,
+   "piso_z": 0.34,
+   "z": [-1.174, -1.953],
+   "boca": {
+    "larg": 1.001,
+    "soleira": 0.6,
+    "topo": 0.95,
+    "comp": 0.73
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.324,
+     0.34,
+     -1.564
+    ],
+    [
+     0.0,
+     0.34,
+     -1.564
+    ],
+    [
+     0.324,
+     0.34,
+     -1.564
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.211,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.352,
+     -1.229
+    ],
+    [
+     0.0,
+     0.352,
+     -1.341
+    ],
+    [
+     0.0,
+     0.352,
+     -1.452
+    ],
+    [
+     0.0,
+     0.352,
+     -1.564
+    ],
+    [
+     0.0,
+     0.352,
+     -1.675
+    ],
+    [
+     0.0,
+     0.352,
+     -1.787
+    ],
+    [
+     0.0,
+     0.352,
+     -1.898
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.9,
+    0.9,
+    0.9,
+    1.14,
+    1.14,
+    1.14,
+    1.14
+   ],
+   "arma_sobre_bolsa_z": 0.652,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.945,
+     -1.281
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "litros",
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa"
+  }
  },
  {
   "id": "vice-rei",
@@ -4134,7 +6170,108 @@
   "abs": false,
   "cx": 0.42,
   "fonte": "medido",
-  "peso_no_transito": 0.00114
+  "peso_no_transito": 0.00114,
+  "malas": {
+   "litros": 360,
+   "comp": 0.648,
+   "larg": 1.256,
+   "larg_min": 0.946,
+   "alt": 0.491,
+   "piso_z": 0.345,
+   "z": [-1.671, -2.319],
+   "boca": {
+    "larg": 1.076,
+    "soleira": 0.605,
+    "topo": 0.94,
+    "comp": 0.9
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.345,
+     -2.159
+    ],
+    [
+     0.302,
+     0.345,
+     -2.159
+    ],
+    [
+     0.0,
+     0.345,
+     -1.839
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.242,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.357,
+     -1.726
+    ],
+    [
+     0.0,
+     0.357,
+     -1.834
+    ],
+    [
+     0.0,
+     0.357,
+     -1.941
+    ],
+    [
+     0.0,
+     0.357,
+     -2.049
+    ],
+    [
+     0.0,
+     0.357,
+     -2.156
+    ],
+    [
+     0.0,
+     0.357,
+     -2.264
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.22,
+    1.22,
+    1.22,
+    1.22,
+    1.22,
+    1.22
+   ],
+   "arma_sobre_bolsa_z": 0.657,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.935,
+     -1.461
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://autowiki.com.br/carro/ford/del-rey-ghia-1-8-1990"
+  }
  },
  {
   "id": "santinho",
@@ -4305,7 +6442,120 @@
   "abs": false,
   "cx": 0.4,
   "fonte": "medido",
-  "peso_no_transito": 0.00205
+  "peso_no_transito": 0.00205,
+  "malas": {
+   "litros": 501,
+   "comp": 0.841,
+   "larg": 1.275,
+   "larg_min": 0.965,
+   "alt": 0.518,
+   "piso_z": 0.36,
+   "z": [-1.451, -2.292],
+   "boca": {
+    "larg": 1.095,
+    "soleira": 0.62,
+    "topo": 0.985,
+    "comp": 0.81
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.36,
+     -2.132
+    ],
+    [
+     0.302,
+     0.36,
+     -2.132
+    ],
+    [
+     0.0,
+     0.36,
+     -1.812
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.328,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.372,
+     -1.506
+    ],
+    [
+     0.0,
+     0.372,
+     -1.611
+    ],
+    [
+     0.0,
+     0.372,
+     -1.715
+    ],
+    [
+     0.0,
+     0.372,
+     -1.819
+    ],
+    [
+     0.0,
+     0.372,
+     -1.924
+    ],
+    [
+     0.0,
+     0.372,
+     -2.028
+    ],
+    [
+     0.0,
+     0.372,
+     -2.133
+    ],
+    [
+     0.0,
+     0.372,
+     -2.237
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24,
+    1.24,
+    1.24,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.672,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.98,
+     -1.545
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "autoevolution, cópia de 2024: Santana 1982-1985"
+  }
  },
  {
   "id": "171",
@@ -4483,7 +6733,108 @@
   "cx": 0.47,
   "fonte": "estimado",
   "observacao": "Medidas do 127 europeu de 1977, base do carro brasileiro.",
-  "peso_no_transito": 0.00036
+  "peso_no_transito": 0.00036,
+  "malas": {
+   "litros": 365,
+   "comp": 0.66,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.46,
+   "piso_z": 0.367,
+   "z": [-1.148, -1.807],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.582,
+    "topo": 1.32
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.367,
+     -1.647
+    ],
+    [
+     0.302,
+     0.367,
+     -1.647
+    ],
+    [
+     0.0,
+     0.367,
+     -1.327
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.257,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.379,
+     -1.203
+    ],
+    [
+     0.0,
+     0.379,
+     -1.313
+    ],
+    [
+     0.0,
+     0.379,
+     -1.423
+    ],
+    [
+     0.0,
+     0.379,
+     -1.533
+    ],
+    [
+     0.0,
+     0.379,
+     -1.643
+    ],
+    [
+     0.0,
+     0.379,
+     -1.752
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.679,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.307,
+     -0.935
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.773,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/fiat-127-1977.html"
+  }
  },
  {
   "id": "vicinal",
@@ -4552,7 +6903,7 @@
     {"porta": "diant", "x_frente": -380, "x_tras": -1350},
     {"porta": "tras", "x_frente": -1360, "x_tras": -2160}
    ],
-   "cacamba": {"x_frente": -2310, "x_tras": -3590, "z_piso": 760, "z_borda": 1090},
+   "cacamba": {"x_frente": -2310, "x_tras": -3590, "z_piso": 523, "z_borda": 1090},
    "estimado": true
   },
   "frente": {
@@ -4657,7 +7008,129 @@
   "abs": true,
   "cx": 0.38,
   "fonte": "medido",
-  "peso_no_transito": 0.05131
+  "peso_no_transito": 0.05131,
+  "malas": {
+   "litros": 844,
+   "comp": 1.17,
+   "larg": 1.363,
+   "larg_min": 1.059,
+   "alt": 0.567,
+   "piso_z": 0.523,
+   "z": [-0.997, -2.166],
+   "boca": {
+    "larg": 1.303,
+    "soleira": 0.523,
+    "topo": 1.09
+   },
+   "acesso": "cacamba",
+   "bolsas": 5,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.523,
+     -1.866
+    ],
+    [
+     -0.162,
+     0.523,
+     -1.866
+    ],
+    [
+     0.162,
+     0.523,
+     -1.866
+    ],
+    [
+     0.486,
+     0.523,
+     -1.866
+    ],
+    [
+     0.0,
+     0.523,
+     -1.406
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90,
+    0
+   ],
+   "arma_max": 1.568,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.535,
+     -1.052
+    ],
+    [
+     0.0,
+     0.535,
+     -1.203
+    ],
+    [
+     0.0,
+     0.535,
+     -1.354
+    ],
+    [
+     0.0,
+     0.535,
+     -1.506
+    ],
+    [
+     0.0,
+     0.535,
+     -1.657
+    ],
+    [
+     0.0,
+     0.535,
+     -1.809
+    ],
+    [
+     0.0,
+     0.535,
+     -1.96
+    ],
+    [
+     0.0,
+     0.535,
+     -2.111
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.32,
+    1.32,
+    1.32
+   ],
+   "arma_sobre_bolsa_z": 0.835,
+   "tampa": {
+    "tipo": "desce",
+    "eixo": [
+     0,
+     0.523,
+     -2.221
+    ],
+    "graus": 90
+   },
+   "estimado": [
+    "comp",
+    "alt",
+    "piso_z",
+    "tampa"
+   ],
+   "obs": "comprimento da silhueta; a altura é a que fecha o volume",
+   "fonte_medidas": "https://carroscomcamanzi.com.br/wp-content/uploads/2023/08/Ficha-Tecnica_Fiat-Strada-Endurance-CP-MY24.pdf e https://autopapo.com.br/noticia/nova-strada-2021-cabine-plus/",
+   "fonte_litros": "https://carroscomcamanzi.com.br/wp-content/uploads/2020/06/5Ficha_tecnicaFiat_Strada_Volcano_Cab_Dupla.pdf"
+  }
  },
  {
   "id": "bocha",
@@ -4831,7 +7304,93 @@
   "cx": 0.33,
   "fonte": "estimado",
   "observacao": "Ficha europeia 1.0 turbo de 115 hp. Frota conta todas as gerações do Polo hatch.",
-  "peso_no_transito": 0.03112
+  "peso_no_transito": 0.03112,
+  "malas": {
+   "litros": 354,
+   "comp": 0.566,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.52,
+   "piso_z": 0.457,
+   "z": [-1.329, -1.895],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.672,
+    "topo": 1.37
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.457,
+     -1.612
+    ],
+    [
+     0.302,
+     0.457,
+     -1.612
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.243,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.469,
+     -1.384
+    ],
+    [
+     0.0,
+     0.469,
+     -1.498
+    ],
+    [
+     0.0,
+     0.469,
+     -1.612
+    ],
+    [
+     0.0,
+     0.469,
+     -1.726
+    ],
+    [
+     0.0,
+     0.469,
+     -1.84
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.769,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.357,
+     -1.414
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.954,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/volkswagen-polo-2017.html"
+  }
  },
  {
   "id": "quilo",
@@ -4862,7 +7421,9 @@
    "entre_eixos": 2566,
    "balanco_diant": 820,
    "balanco_tras": 765,
-   "altura_solo": 178
+   "altura_solo": 178,
+   "bitola_diant": 1531,
+   "bitola_tras": 1517
   },
   "pneu": "205/60 R16",
   "aro": 16,
@@ -4991,7 +7552,8 @@
    "https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/",
    "https://www.autossegredos.com.br/avaliacao/teste-vw-tera-1-0-tsi-2026-e-bom-mas-nivus-sense-e-melhor-opcao/",
    "https://guiacarros.com.br/frota/estado/sao-paulo",
-   "https://terrabrasilnoticias.com/2026/12/fiat-strada-lidera-carros-mais-vendidos-de-novembro/"
+   "https://terrabrasilnoticias.com/2026/12/fiat-strada-lidera-carros-mais-vendidos-de-novembro/",
+   "https://www.fichacompleta.com.br/carros/comparativo/tera-high-1-0-tsi-2026-vs-wr-v-exl-1-5-2026-vs-sonic-premier-1-0-2026-vs-creta-comfort-safety-1-0-2026"
   ],
   "tipo": 2,
   "idade_media": 1,
@@ -5003,7 +7565,108 @@
   "abs": true,
   "cx": 0.34,
   "fonte": "estimado",
-  "peso_no_transito": 0.00443
+  "peso_no_transito": 0.00443,
+  "malas": {
+   "litros": 350,
+   "comp": 0.632,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.46,
+   "piso_z": 0.562,
+   "z": [-1.356, -1.988],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.732,
+    "topo": 1.41
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.324,
+     0.562,
+     -1.672
+    ],
+    [
+     0.0,
+     0.562,
+     -1.672
+    ],
+    [
+     0.324,
+     0.562,
+     -1.672
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.251,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.574,
+     -1.411
+    ],
+    [
+     0.0,
+     0.574,
+     -1.515
+    ],
+    [
+     0.0,
+     0.574,
+     -1.62
+    ],
+    [
+     0.0,
+     0.574,
+     -1.724
+    ],
+    [
+     0.0,
+     0.574,
+     -1.829
+    ],
+    [
+     0.0,
+     0.574,
+     -1.933
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.874,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.397,
+     -1.445
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.981,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/"
+  }
  },
  {
   "id": "travessa",
@@ -5184,7 +7847,108 @@
   "cx": 0.35,
   "fonte": "estimado",
   "observacao": "A ficha encontrada é da versão europeia, mais curta (entre-eixos 2.560 mm). As medidas da versão brasileira são estimadas de cabeça.",
-  "peso_no_transito": 0.02629
+  "peso_no_transito": 0.02629,
+  "malas": {
+   "litros": 373,
+   "comp": 0.713,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.435,
+   "piso_z": 0.602,
+   "z": [-1.305, -2.018],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.772,
+    "topo": 1.48
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.602,
+     -1.858
+    ],
+    [
+     0.302,
+     0.602,
+     -1.858
+    ],
+    [
+     0.0,
+     0.602,
+     -1.538
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.27,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.614,
+     -1.36
+    ],
+    [
+     0.0,
+     0.614,
+     -1.48
+    ],
+    [
+     0.0,
+     0.614,
+     -1.601
+    ],
+    [
+     0.0,
+     0.614,
+     -1.721
+    ],
+    [
+     0.0,
+     0.614,
+     -1.842
+    ],
+    [
+     0.0,
+     0.614,
+     -1.963
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.914,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.467,
+     -1.503
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.93,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.fichacompleta.com.br/carros/comparativo/creta-platinum-1-0-2025-vs-t-cross-comfortline-1-0-tsi-2025"
+  }
  },
  {
   "id": "largo",
@@ -5356,7 +8120,87 @@
   "abs": true,
   "cx": 0.33,
   "fonte": "medido",
-  "peso_no_transito": 0.01686
+  "peso_no_transito": 0.01686,
+  "malas": {
+   "litros": 320,
+   "comp": 0.502,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.53,
+   "piso_z": 0.467,
+   "z": [-1.355, -1.857],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.682,
+    "topo": 1.4
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.467,
+     -1.606
+    ],
+    [
+     0.302,
+     0.467,
+     -1.606
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.479,
+     -1.41
+    ],
+    [
+     0.0,
+     0.479,
+     -1.541
+    ],
+    [
+     0.0,
+     0.479,
+     -1.671
+    ],
+    [
+     0.0,
+     0.479,
+     -1.802
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.779,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.387,
+     -1.397
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.98,
+   "estimado": [
+    "litros",
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "sem ficha: banco no mesmo lugar do Tor Quintal em relação à roda"
+  }
  },
  {
   "id": "boto",
@@ -5386,7 +8230,9 @@
    "entre_eixos": 2500,
    "balanco_diant": 690,
    "balanco_tras": 590,
-   "altura_solo": 120
+   "altura_solo": 120,
+   "bitola_diant": 1465,
+   "bitola_tras": 1465
   },
   "pneu": "175/55 R16",
   "aro": 16,
@@ -5502,7 +8348,9 @@
     "silhueta",
     "limites_mm de frente e traseira",
     "rpm_cv",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -5523,7 +8371,87 @@
   "abs": true,
   "cx": 0.29,
   "fonte": "estimado",
-  "peso_no_transito": 0.00304
+  "peso_no_transito": 0.00304,
+  "malas": {
+   "litros": 280,
+   "comp": 0.439,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.53,
+   "piso_z": 0.497,
+   "z": [-1.341, -1.78],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.712,
+    "topo": 1.44
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.497,
+     -1.56
+    ],
+    [
+     0.302,
+     0.497,
+     -1.56
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.509,
+     -1.396
+    ],
+    [
+     0.0,
+     0.509,
+     -1.506
+    ],
+    [
+     0.0,
+     0.509,
+     -1.615
+    ],
+    [
+     0.0,
+     0.509,
+     -1.725
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.809,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.427,
+     -1.298
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.966,
+   "estimado": [
+    "litros",
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "sem ficha: banco no mesmo lugar do Tor Quintal em relação à roda"
+  }
  },
  {
   "id": "grisalho",
@@ -5694,7 +8622,114 @@
   "cx": 0.28,
   "fonte": "medido",
   "observacao": "Frota conta todas as gerações do Corolla.",
-  "peso_no_transito": 0.04083
+  "peso_no_transito": 0.04083,
+  "malas": {
+   "litros": 470,
+   "comp": 0.691,
+   "larg": 1.361,
+   "larg_min": 1.051,
+   "alt": 0.55,
+   "piso_z": 0.41,
+   "z": [-1.569, -2.26],
+   "boca": {
+    "larg": 1.181,
+    "soleira": 0.67,
+    "topo": 1.06,
+    "comp": 0.45
+   },
+   "acesso": "tras",
+   "bolsas": 4,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.41,
+     -1.915
+    ],
+    [
+     -0.162,
+     0.41,
+     -1.915
+    ],
+    [
+     0.162,
+     0.41,
+     -1.915
+    ],
+    [
+     0.486,
+     0.41,
+     -1.915
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.355,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.422,
+     -1.624
+    ],
+    [
+     0.0,
+     0.422,
+     -1.74
+    ],
+    [
+     0.0,
+     0.422,
+     -1.857
+    ],
+    [
+     0.0,
+     0.422,
+     -1.973
+    ],
+    [
+     0.0,
+     0.422,
+     -2.089
+    ],
+    [
+     0.0,
+     0.422,
+     -2.205
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.01,
+    1.32,
+    1.32,
+    1.32,
+    1.32,
+    1.32
+   ],
+   "arma_sobre_bolsa_z": 0.722,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.055,
+     -1.87
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://www.autoevolution.com/cars/toyota-corolla-eu-2019.html"
+  }
  },
  {
   "id": "cidadao",
@@ -5867,7 +8902,108 @@
   "cx": 0.29,
   "fonte": "estimado",
   "observacao": "Nome aprovado pelo Victor. Frota conta todas as gerações do Civic.",
-  "peso_no_transito": 0.0334
+  "peso_no_transito": 0.0334,
+  "malas": {
+   "litros": 428,
+   "comp": 0.621,
+   "larg": 1.378,
+   "larg_min": 1.068,
+   "alt": 0.55,
+   "piso_z": 0.42,
+   "z": [-1.669, -2.29],
+   "boca": {
+    "larg": 1.198,
+    "soleira": 0.68,
+    "topo": 1.045,
+    "comp": 0.31
+   },
+   "acesso": "tras",
+   "bolsas": 4,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.42,
+     -1.98
+    ],
+    [
+     -0.162,
+     0.42,
+     -1.98
+    ],
+    [
+     0.162,
+     0.42,
+     -1.98
+    ],
+    [
+     0.486,
+     0.42,
+     -1.98
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.35,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.432,
+     -1.724
+    ],
+    [
+     0.0,
+     0.432,
+     -1.852
+    ],
+    [
+     0.0,
+     0.432,
+     -1.98
+    ],
+    [
+     0.0,
+     0.432,
+     -2.107
+    ],
+    [
+     0.0,
+     0.432,
+     -2.235
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.34
+   ],
+   "arma_sobre_bolsa_z": 0.732,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.04,
+     -2.03
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://www.autoevolution.com/cars/honda-sedan-2016.html"
+  }
  },
  {
   "id": "bussola",
@@ -5897,7 +9033,9 @@
    "entre_eixos": 2637,
    "balanco_diant": 890,
    "balanco_tras": 867,
-   "altura_solo": 198
+   "altura_solo": 198,
+   "bitola_diant": 1555,
+   "bitola_tras": 1555
   },
   "pneu": "225/60 R17",
   "aro": 17,
@@ -6015,7 +9153,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -6037,7 +9177,114 @@
   "cx": 0.38,
   "fonte": "estimado",
   "observacao": "Nome aprovado pelo Victor.",
-  "peso_no_transito": 0.01991
+  "peso_no_transito": 0.01991,
+  "malas": {
+   "litros": 439,
+   "comp": 0.802,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.455,
+   "piso_z": 0.622,
+   "z": [-1.323, -2.126],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.792,
+    "topo": 1.5
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.622,
+     -1.966
+    ],
+    [
+     0.302,
+     0.622,
+     -1.966
+    ],
+    [
+     0.0,
+     0.622,
+     -1.646
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.303,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.634,
+     -1.378
+    ],
+    [
+     0.0,
+     0.634,
+     -1.494
+    ],
+    [
+     0.0,
+     0.634,
+     -1.609
+    ],
+    [
+     0.0,
+     0.634,
+     -1.724
+    ],
+    [
+     0.0,
+     0.634,
+     -1.84
+    ],
+    [
+     0.0,
+     0.634,
+     -1.955
+    ],
+    [
+     0.0,
+     0.634,
+     -2.071
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.934,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.487,
+     -1.589
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.948,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/jeep-compass-2019.html"
+  }
  },
  {
   "id": "renegociado",
@@ -6211,7 +9458,108 @@
   "abs": true,
   "cx": 0.37,
   "fonte": "estimado",
-  "peso_no_transito": 0.0251
+  "peso_no_transito": 0.0251,
+  "malas": {
+   "litros": 351,
+   "comp": 0.656,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.445,
+   "piso_z": 0.622,
+   "z": [-1.401, -2.057],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.792,
+    "topo": 1.58
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.622,
+     -1.897
+    ],
+    [
+     0.302,
+     0.622,
+     -1.897
+    ],
+    [
+     0.0,
+     0.622,
+     -1.577
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.257,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.634,
+     -1.456
+    ],
+    [
+     0.0,
+     0.634,
+     -1.565
+    ],
+    [
+     0.0,
+     0.634,
+     -1.675
+    ],
+    [
+     0.0,
+     0.634,
+     -1.784
+    ],
+    [
+     0.0,
+     0.634,
+     -1.893
+    ],
+    [
+     0.0,
+     0.634,
+     -2.002
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.934,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.567,
+     -1.653
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -1.026,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/jeep-renegade-2014.html"
+  }
  },
  {
   "id": "treta",
@@ -6241,7 +9589,9 @@
    "entre_eixos": 2610,
    "balanco_diant": 860,
    "balanco_tras": 860,
-   "altura_solo": 190
+   "altura_solo": 190,
+   "bitola_diant": 1560,
+   "bitola_tras": 1560
   },
   "pneu": "215/60 R17",
   "aro": 17,
@@ -6374,7 +9724,8 @@
    "exemplos": []
   },
   "fontes": [
-   "https://guiacarros.com.br/frota/estado/sao-paulo"
+   "https://guiacarros.com.br/frota/estado/sao-paulo",
+   "https://www.fichacompleta.com.br/carros/comparativo/creta-platinum-1-0-2025-vs-t-cross-comfortline-1-0-tsi-2025"
   ],
   "tipo": 2,
   "idade_media": 1,
@@ -6387,7 +9738,114 @@
   "cx": 0.35,
   "fonte": "estimado",
   "observacao": "Não achei a ficha nas buscas; medidas estimadas de cabeça.",
-  "peso_no_transito": 0.02219
+  "peso_no_transito": 0.02219,
+  "malas": {
+   "litros": 422,
+   "comp": 0.788,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.445,
+   "piso_z": 0.622,
+   "z": [-1.317, -2.105],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.792,
+    "topo": 1.52
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.622,
+     -1.945
+    ],
+    [
+     0.302,
+     0.622,
+     -1.945
+    ],
+    [
+     0.0,
+     0.622,
+     -1.625
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.301,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.634,
+     -1.372
+    ],
+    [
+     0.0,
+     0.634,
+     -1.485
+    ],
+    [
+     0.0,
+     0.634,
+     -1.598
+    ],
+    [
+     0.0,
+     0.634,
+     -1.711
+    ],
+    [
+     0.0,
+     0.634,
+     -1.824
+    ],
+    [
+     0.0,
+     0.634,
+     -1.937
+    ],
+    [
+     0.0,
+     0.634,
+     -2.05
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.934,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.507,
+     -1.603
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.942,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.fichacompleta.com.br/carros/comparativo/creta-platinum-1-0-2025-vs-t-cross-comfortline-1-0-tsi-2025"
+  }
  },
  {
   "id": "cruzado",
@@ -6417,7 +9875,9 @@
    "entre_eixos": 2620,
    "balanco_diant": 860,
    "balanco_tras": 830,
-   "altura_solo": 190
+   "altura_solo": 190,
+   "bitola_diant": 1515,
+   "bitola_tras": 1515
   },
   "pneu": "215/60 R17",
   "aro": 17,
@@ -6540,7 +10000,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -6563,7 +10025,108 @@
   "cx": 0.36,
   "fonte": "estimado",
   "observacao": "Comprimento e entre-eixos da versão brasileira; o resto é estimado.",
-  "peso_no_transito": 0.00229
+  "peso_no_transito": 0.00229,
+  "malas": {
+   "litros": 400,
+   "comp": 0.731,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.455,
+   "piso_z": 0.632,
+   "z": [-1.349, -2.08],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.802,
+    "topo": 1.54
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.632,
+     -1.92
+    ],
+    [
+     0.302,
+     0.632,
+     -1.92
+    ],
+    [
+     0.0,
+     0.632,
+     -1.6
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.277,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.644,
+     -1.404
+    ],
+    [
+     0.0,
+     0.644,
+     -1.528
+    ],
+    [
+     0.0,
+     0.644,
+     -1.653
+    ],
+    [
+     0.0,
+     0.644,
+     -1.777
+    ],
+    [
+     0.0,
+     0.644,
+     -1.901
+    ],
+    [
+     0.0,
+     0.644,
+     -2.025
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.944,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.527,
+     -1.568
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.974,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.fichacompleta.com.br/carros/comparativo/creta-comfort-safety-1-0-2026-vs-yaris-cross-xr-1-5-2026-vs-yaris-cross-xre-1-5-2026-vs-yaris-cross-xre-hybrid-1-5-2026"
+  }
  },
  {
   "id": "garrote",
@@ -6593,7 +10156,9 @@
    "entre_eixos": 2990,
    "balanco_diant": 930,
    "balanco_tras": 1025,
-   "altura_solo": 200
+   "altura_solo": 200,
+   "bitola_diant": 1575,
+   "bitola_tras": 1575
   },
   "pneu": "225/65 R17",
   "aro": 17,
@@ -6628,7 +10193,7 @@
     {"porta": "diant", "x_frente": -450, "x_tras": -1510},
     {"porta": "tras", "x_frente": -1520, "x_tras": -2540}
    ],
-   "cacamba": {"x_frente": -2790, "x_tras": -3950, "z_piso": 830, "z_borda": 1180},
+   "cacamba": {"x_frente": -2790, "x_tras": -3950, "z_piso": 524, "z_borda": 1180},
    "estimado": true
   },
   "frente": {
@@ -6712,7 +10277,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -6734,7 +10301,130 @@
   "abs": true,
   "cx": 0.4,
   "fonte": "estimado",
-  "peso_no_transito": 0.0166
+  "peso_no_transito": 0.0166,
+  "malas": {
+   "litros": 937,
+   "comp": 1.05,
+   "larg": 1.45,
+   "larg_min": 1.15,
+   "alt": 0.656,
+   "piso_z": 0.524,
+   "z": [-1.35, -2.4],
+   "boca": {
+    "larg": 1.39,
+    "soleira": 0.524,
+    "topo": 1.18
+   },
+   "acesso": "cacamba",
+   "bolsas": 5,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.524,
+     -2.1
+    ],
+    [
+     -0.162,
+     0.524,
+     -2.1
+    ],
+    [
+     0.162,
+     0.524,
+     -2.1
+    ],
+    [
+     0.486,
+     0.524,
+     -2.1
+    ],
+    [
+     0.0,
+     0.524,
+     -1.64
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90,
+    0
+   ],
+   "arma_max": 1.572,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.536,
+     -1.405
+    ],
+    [
+     0.0,
+     0.536,
+     -1.539
+    ],
+    [
+     0.0,
+     0.536,
+     -1.674
+    ],
+    [
+     0.0,
+     0.536,
+     -1.808
+    ],
+    [
+     0.0,
+     0.536,
+     -1.942
+    ],
+    [
+     0.0,
+     0.536,
+     -2.076
+    ],
+    [
+     0.0,
+     0.536,
+     -2.211
+    ],
+    [
+     0.0,
+     0.536,
+     -2.345
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.11,
+    1.11,
+    1.11,
+    1.11,
+    1.41,
+    1.41,
+    1.41,
+    1.41
+   ],
+   "arma_sobre_bolsa_z": 0.836,
+   "tampa": {
+    "tipo": "desce",
+    "eixo": [
+     0,
+     0.524,
+     -2.455
+    ],
+    "graus": 90
+   },
+   "estimado": [
+    "larg",
+    "larg_min",
+    "comp",
+    "alt",
+    "piso_z",
+    "tampa"
+   ],
+   "obs": "comprimento da silhueta; a altura é a que fecha o volume",
+   "fonte_litros": "https://seminovos.localiza.com/blog/posts/tamanho-fiat-toro"
+  }
  },
  {
   "id": "agroluxo",
@@ -6800,7 +10490,7 @@
     {"porta": "diant", "x_frente": -560, "x_tras": -1540},
     {"porta": "tras", "x_frente": -1550, "x_tras": -2380}
    ],
-   "cacamba": {"x_frente": -2620, "x_tras": -4230, "z_piso": 850, "z_borda": 1290},
+   "cacamba": {"x_frente": -2620, "x_tras": -4230, "z_piso": 815, "z_borda": 1290},
    "estimado": true
   },
   "frente": {
@@ -6903,7 +10593,142 @@
   "abs": true,
   "cx": 0.42,
   "fonte": "medido",
-  "peso_no_transito": 0.01266
+  "peso_no_transito": 0.01266,
+  "malas": {
+   "litros": 1033,
+   "comp": 1.5,
+   "larg": 1.6,
+   "larg_min": 1.1,
+   "alt": 0.475,
+   "piso_z": 0.815,
+   "z": [-1.132, -2.632],
+   "boca": {
+    "larg": 1.54,
+    "soleira": 0.815,
+    "topo": 1.29
+   },
+   "acesso": "cacamba",
+   "bolsas": 8,
+   "encaixe_bolsa": [
+    [
+     -0.64,
+     0.815,
+     -2.332
+    ],
+    [
+     -0.32,
+     0.815,
+     -2.332
+    ],
+    [
+     0.0,
+     0.815,
+     -2.332
+    ],
+    [
+     0.32,
+     0.815,
+     -2.332
+    ],
+    [
+     0.64,
+     0.815,
+     -2.332
+    ],
+    [
+     -0.324,
+     0.815,
+     -1.732
+    ],
+    [
+     0.0,
+     0.815,
+     -1.732
+    ],
+    [
+     0.324,
+     0.815,
+     -1.732
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.966,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.827,
+     -1.187
+    ],
+    [
+     0.0,
+     0.827,
+     -1.386
+    ],
+    [
+     0.0,
+     0.827,
+     -1.584
+    ],
+    [
+     0.0,
+     0.827,
+     -1.783
+    ],
+    [
+     0.0,
+     0.827,
+     -1.981
+    ],
+    [
+     0.0,
+     0.827,
+     -2.18
+    ],
+    [
+     0.0,
+     0.827,
+     -2.378
+    ],
+    [
+     0.0,
+     0.827,
+     -2.577
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.06,
+    1.06,
+    1.06,
+    1.06,
+    1.56,
+    1.56,
+    1.56,
+    1.56
+   ],
+   "arma_sobre_bolsa_z": 1.127,
+   "tampa": {
+    "tipo": "desce",
+    "eixo": [
+     0,
+     0.815,
+     -2.687
+    ],
+    "graus": 90
+   },
+   "estimado": [
+    "tudo"
+   ],
+   "obs": "comprimento da silhueta; a altura é a que fecha o volume"
+  }
  },
  {
   "id": "merreca",
@@ -6935,7 +10760,9 @@
    "entre_eixos": 2423,
    "balanco_diant": 690,
    "balanco_tras": 565,
-   "altura_solo": 180
+   "altura_solo": 180,
+   "bitola_diant": 1350,
+   "bitola_tras": 1350
   },
   "pneu": "165/70 R14",
   "aro": 14,
@@ -7056,7 +10883,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -7078,7 +10907,93 @@
   "abs": true,
   "cx": 0.36,
   "fonte": "estimado",
-  "peso_no_transito": 0.0193
+  "peso_no_transito": 0.0193,
+  "malas": {
+   "litros": 300,
+   "comp": 0.531,
+   "larg": 1.28,
+   "larg_min": 0.97,
+   "alt": 0.47,
+   "piso_z": 0.517,
+   "z": [-1.186, -1.716],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.732,
+    "topo": 1.4
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.517,
+     -1.451
+    ],
+    [
+     0.302,
+     0.517,
+     -1.451
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.24,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.529,
+     -1.241
+    ],
+    [
+     0.0,
+     0.529,
+     -1.346
+    ],
+    [
+     0.0,
+     0.529,
+     -1.451
+    ],
+    [
+     0.0,
+     0.529,
+     -1.556
+    ],
+    [
+     0.0,
+     0.529,
+     -1.661
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.24,
+    1.24
+   ],
+   "arma_sobre_bolsa_z": 0.829,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.387,
+     -1.236
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.811,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.autoevolution.com/cars/renault-kwid-2015.html"
+  }
  },
  {
   "id": "garoa",
@@ -7108,7 +11023,9 @@
    "entre_eixos": 2566,
    "balanco_diant": 860,
    "balanco_tras": 840,
-   "altura_solo": 176
+   "altura_solo": 176,
+   "bitola_diant": 1531,
+   "bitola_tras": 1516
   },
   "pneu": "205/55 R17",
   "aro": 17,
@@ -7238,7 +11155,8 @@
   "fontes": [
    "https://autoentusiastas.com.br/2025/05/volkswagen-tera-e-apresentado-a-imprensa-automobilistica/",
    "https://www.autoevolution.com/cars/volkswagen-nivus-2020.html",
-   "https://guiacarros.com.br/frota/estado/sao-paulo"
+   "https://guiacarros.com.br/frota/estado/sao-paulo",
+   "https://www.fichacompleta.com.br/carros/comparativo/nivus-comfortline-1-0-tsi-2025-vs-creta-comfort-plus-1-0-turbo-2025-vs-tracker-ltz-1-0-2025-flex-vs-t-cross-comfortline-1-0-tsi-2025"
   ],
   "tipo": 2,
   "idade_media": 1,
@@ -7250,7 +11168,114 @@
   "abs": true,
   "cx": 0.34,
   "fonte": "estimado",
-  "peso_no_transito": 0.01336
+  "peso_no_transito": 0.01336,
+  "malas": {
+   "litros": 415,
+   "comp": 0.775,
+   "larg": 1.27,
+   "larg_min": 0.97,
+   "alt": 0.445,
+   "piso_z": 0.582,
+   "z": [-1.288, -2.063],
+   "boca": {
+    "larg": 1.17,
+    "soleira": 0.752,
+    "topo": 1.38
+   },
+   "acesso": "tras",
+   "bolsas": 3,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.582,
+     -1.903
+    ],
+    [
+     0.302,
+     0.582,
+     -1.903
+    ],
+    [
+     0.0,
+     0.582,
+     -1.583
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.294,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.594,
+     -1.343
+    ],
+    [
+     0.0,
+     0.594,
+     -1.454
+    ],
+    [
+     0.0,
+     0.594,
+     -1.565
+    ],
+    [
+     0.0,
+     0.594,
+     -1.675
+    ],
+    [
+     0.0,
+     0.594,
+     -1.786
+    ],
+    [
+     0.0,
+     0.594,
+     -1.897
+    ],
+    [
+     0.0,
+     0.594,
+     -2.008
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.93,
+    0.93,
+    0.93,
+    1.23,
+    1.23,
+    1.23,
+    1.23
+   ],
+   "arma_sobre_bolsa_z": 0.894,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     1.367,
+     -1.335
+    ],
+    "graus": 78
+   },
+   "xbanco_t": -0.913,
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume da ficha",
+   "fonte_litros": "https://www.fichacompleta.com.br/carros/comparativo/nivus-comfortline-1-0-tsi-2025-vs-creta-comfort-plus-1-0-turbo-2025-vs-tracker-ltz-1-0-2025-flex-vs-t-cross-comfortline-1-0-tsi-2025"
+  }
  },
  {
   "id": "trocado",
@@ -7281,7 +11306,9 @@
    "entre_eixos": 2716,
    "balanco_diant": 810,
    "balanco_tras": 881,
-   "altura_solo": 176
+   "altura_solo": 176,
+   "bitola_diant": 1424,
+   "bitola_tras": 1420
   },
   "pneu": "175/70 R14",
   "aro": 14,
@@ -7405,7 +11432,8 @@
   "fontes": [
    "https://carrolens.com.br/veiculos/fiat-fiorino-2025-endurance-evo-1-4-flex-8v-2p",
    "https://guiacarros.com.br/ficha-carro/fiat-fiorino-furgao-endurance-14-2025",
-   "https://guiacarros.com.br/frota/estado/sao-paulo"
+   "https://guiacarros.com.br/frota/estado/sao-paulo",
+   "https://www.media.stellantis.com/uploads/br/attachment/3745/fichatecnica_novafiorino_-61aa1f457ed03.pdf"
   ],
   "tipo": 6,
   "idade_media": 1,
@@ -7417,7 +11445,202 @@
   "abs": true,
   "cx": 0.4,
   "fonte": "medido",
-  "peso_no_transito": 0.0261
+  "peso_no_transito": 0.0261,
+  "malas": {
+   "litros": 3345,
+   "comp": 1.7,
+   "larg": 1.5,
+   "larg_min": 1.07,
+   "alt": 1.34,
+   "piso_z": 0.5,
+   "z": [-0.479, -2.179],
+   "boca": {
+    "larg": 1.12,
+    "soleira": 0.52,
+    "topo": 1.7
+   },
+   "acesso": "tras",
+   "bolsas": 16,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.5,
+     -1.879
+    ],
+    [
+     -0.162,
+     0.5,
+     -1.879
+    ],
+    [
+     0.162,
+     0.5,
+     -1.879
+    ],
+    [
+     0.486,
+     0.5,
+     -1.879
+    ],
+    [
+     -0.324,
+     0.5,
+     -1.279
+    ],
+    [
+     0.0,
+     0.5,
+     -1.279
+    ],
+    [
+     0.324,
+     0.5,
+     -1.279
+    ],
+    [
+     0.0,
+     0.5,
+     -0.819
+    ],
+    [
+     -0.486,
+     0.8,
+     -1.879
+    ],
+    [
+     -0.162,
+     0.8,
+     -1.879
+    ],
+    [
+     0.162,
+     0.8,
+     -1.879
+    ],
+    [
+     0.486,
+     0.8,
+     -1.879
+    ],
+    [
+     -0.324,
+     0.8,
+     -1.279
+    ],
+    [
+     0.0,
+     0.8,
+     -1.279
+    ],
+    [
+     0.324,
+     0.8,
+     -1.279
+    ],
+    [
+     0.0,
+     0.8,
+     -0.819
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    0,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    0
+   ],
+   "arma_max": 2.039,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.512,
+     -0.534
+    ],
+    [
+     0.0,
+     0.512,
+     -0.761
+    ],
+    [
+     0.0,
+     0.512,
+     -0.988
+    ],
+    [
+     0.0,
+     0.512,
+     -1.215
+    ],
+    [
+     0.0,
+     0.512,
+     -1.443
+    ],
+    [
+     0.0,
+     0.512,
+     -1.67
+    ],
+    [
+     0.0,
+     0.512,
+     -1.897
+    ],
+    [
+     0.0,
+     0.512,
+     -2.124
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.46,
+    1.46,
+    1.46,
+    1.03,
+    1.03,
+    1.03,
+    1.46,
+    1.46
+   ],
+   "arma_sobre_bolsa_z": 1.112,
+   "tampa": {
+    "tipo": "folhas",
+    "eixos": [
+     [
+      0.6,
+      1.16,
+      -2.239
+     ],
+     [
+      -0.6,
+      1.16,
+      -2.239
+     ]
+    ],
+    "graus": 180
+   },
+   "estimado": [
+    "larg",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "fonte_medidas": "https://seminovos.localiza.com/blog/posts/capacidade-de-carga-da-fiorino",
+   "obs": "comp, alt e largura entre as rodas publicados; largura total sai do volume",
+   "fonte_litros": "https://www.media.stellantis.com/uploads/br/attachment/3745/fichatecnica_novafiorino_-61aa1f457ed03.pdf"
+  }
  },
  {
   "id": "maratona",
@@ -7446,7 +11669,9 @@
    "entre_eixos": 3665,
    "balanco_diant": 1000,
    "balanco_tras": 1245,
-   "altura_solo": 170
+   "altura_solo": 170,
+   "bitola_diant": 1705,
+   "bitola_tras": 1705
   },
   "pneu": "225/75 R16",
   "aro": 16,
@@ -7564,7 +11789,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -7586,7 +11813,262 @@
   "cx": 0.38,
   "fonte": "estimado",
   "observacao": "Comprimento e altura da ficha de 2016, mesma geração.",
-  "peso_no_transito": 0.00732
+  "peso_no_transito": 0.00732,
+  "malas": {
+   "litros": 9000,
+   "comp": 3.375,
+   "larg": 1.787,
+   "larg_min": 1.35,
+   "alt": 1.719,
+   "piso_z": 0.66,
+   "z": [0.367, -3.008],
+   "boca": {
+    "larg": 1.55,
+    "soleira": 0.66,
+    "topo": 2.2
+   },
+   "acesso": "tras",
+   "corredor": true,
+   "bolsas": 26,
+   "encaixe_bolsa": [
+    [
+     0.733,
+     0.66,
+     -2.708
+    ],
+    [
+     0.413,
+     0.66,
+     -2.708
+    ],
+    [
+     -0.733,
+     0.66,
+     -2.708
+    ],
+    [
+     -0.413,
+     0.66,
+     -2.708
+    ],
+    [
+     0.515,
+     0.66,
+     -2.108
+    ],
+    [
+     -0.515,
+     0.66,
+     -2.108
+    ],
+    [
+     0.515,
+     0.66,
+     -1.508
+    ],
+    [
+     -0.515,
+     0.66,
+     -1.508
+    ],
+    [
+     0.515,
+     0.66,
+     -0.908
+    ],
+    [
+     -0.515,
+     0.66,
+     -0.908
+    ],
+    [
+     0.375,
+     0.66,
+     -0.448
+    ],
+    [
+     0.375,
+     0.66,
+     -0.128
+    ],
+    [
+     0.375,
+     0.66,
+     0.192
+    ],
+    [
+     0.733,
+     0.96,
+     -2.708
+    ],
+    [
+     0.413,
+     0.96,
+     -2.708
+    ],
+    [
+     -0.733,
+     0.96,
+     -2.708
+    ],
+    [
+     -0.413,
+     0.96,
+     -2.708
+    ],
+    [
+     0.515,
+     0.96,
+     -2.108
+    ],
+    [
+     -0.515,
+     0.96,
+     -2.108
+    ],
+    [
+     0.515,
+     0.96,
+     -1.508
+    ],
+    [
+     -0.515,
+     0.96,
+     -1.508
+    ],
+    [
+     0.515,
+     0.96,
+     -0.908
+    ],
+    [
+     -0.515,
+     0.96,
+     -0.908
+    ],
+    [
+     0.375,
+     0.96,
+     -0.448
+    ],
+    [
+     0.375,
+     0.96,
+     -0.128
+    ],
+    [
+     0.375,
+     0.96,
+     0.192
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    0,
+    0,
+    0,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    0,
+    0,
+    0
+   ],
+   "arma_max": 3.627,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.672,
+     0.312
+    ],
+    [
+     0.0,
+     0.672,
+     -0.154
+    ],
+    [
+     0.0,
+     0.672,
+     -0.62
+    ],
+    [
+     0.0,
+     0.672,
+     -1.087
+    ],
+    [
+     0.0,
+     0.672,
+     -1.553
+    ],
+    [
+     0.0,
+     0.672,
+     -2.02
+    ],
+    [
+     0.0,
+     0.672,
+     -2.486
+    ],
+    [
+     0.0,
+     0.672,
+     -2.953
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.75,
+    1.75,
+    1.75,
+    1.75,
+    1.31,
+    1.31,
+    1.75,
+    1.75
+   ],
+   "arma_sobre_bolsa_z": 1.272,
+   "tampa": {
+    "tipo": "folhas",
+    "eixos": [
+     [
+      0.8,
+      1.43,
+      -3.078
+     ],
+     [
+      -0.8,
+      1.43,
+      -3.078
+     ]
+    ],
+    "graus": 180
+   },
+   "estimado": [
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "fonte_medidas": "https://motorshow.com.br/avaliacao-andamos-no-mercedes-benz-sprinter-furgao-315-cdi-street",
+   "obs": "as medidas internas são do modelo seguinte com o mesmo volume e entre-eixos",
+   "fonte_litros": "https://www.fichacompleta.com.br/carros/comparativo/sprinter-furgao-313-curto-2-2-2018-vs-sprinter-furgao-313-longo-tb-2-2-2018-vs-sprinter-furgao-313-longo-ta-2-2-2018-vs-sprinter-furgao-314-longo-ta-2-2-2021"
+  }
  },
  {
   "id": "chalana",
@@ -7616,7 +12098,9 @@
    "entre_eixos": 2753,
    "balanco_diant": 830,
    "balanco_tras": 891,
-   "altura_solo": 165
+   "altura_solo": 165,
+   "bitola_diant": 1431,
+   "bitola_tras": 1493
   },
   "pneu": "175/70 R14",
   "aro": 14,
@@ -7650,7 +12134,7 @@
    "corte_portas": [
     {"porta": "diant", "x_frente": -430, "x_tras": -1530}
    ],
-   "cacamba": {"x_frente": -1790, "x_tras": -3590, "z_piso": 700, "z_borda": 1050},
+   "cacamba": {"x_frente": -1790, "x_tras": -3590, "z_piso": 621, "z_borda": 1050},
    "estimado": true
   },
   "frente": {
@@ -7746,7 +12230,8 @@
    "https://lista.mercadolivre.com.br/veiculos/carros-caminhonetes/catalogo/volkswagen/saveiro/2020/",
    "https://www.webmotors.com.br/volkswagen/saveiro/2020",
    "https://www.mobiauto.com.br/catalogo/carros/volkswagen/saveiro/2020/robust-1.6-msi-cd-flex",
-   "https://guiacarros.com.br/frota/estado/sao-paulo"
+   "https://guiacarros.com.br/frota/estado/sao-paulo",
+   "https://www.fichacompleta.com.br/carros/volkswagen/saveiro-robust-1-6-16v-cs-2025"
   ],
   "tipo": 5,
   "idade_media": 6,
@@ -7759,7 +12244,148 @@
   "cx": 0.4,
   "fonte": "estimado",
   "observacao": "Desempenho da ficha da cabine dupla. A largura e a altura vêm da tabela por versão; o texto do Webmotors repete 1.728 mm nas duas por engano. Frota conta todas as gerações.",
-  "peso_no_transito": 0.04903
+  "peso_no_transito": 0.04903,
+  "malas": {
+   "litros": 924,
+   "comp": 1.69,
+   "larg": 1.36,
+   "larg_min": 1.07,
+   "alt": 0.429,
+   "piso_z": 0.621,
+   "z": [-0.468, -2.158],
+   "boca": {
+    "larg": 1.3,
+    "soleira": 0.621,
+    "topo": 1.05
+   },
+   "acesso": "cacamba",
+   "bolsas": 8,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.621,
+     -1.858
+    ],
+    [
+     -0.162,
+     0.621,
+     -1.858
+    ],
+    [
+     0.162,
+     0.621,
+     -1.858
+    ],
+    [
+     0.486,
+     0.621,
+     -1.858
+    ],
+    [
+     -0.324,
+     0.621,
+     -1.258
+    ],
+    [
+     0.0,
+     0.621,
+     -1.258
+    ],
+    [
+     0.324,
+     0.621,
+     -1.258
+    ],
+    [
+     0.0,
+     0.621,
+     -0.798
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    0
+   ],
+   "arma_max": 1.94,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.633,
+     -0.523
+    ],
+    [
+     0.0,
+     0.633,
+     -0.749
+    ],
+    [
+     0.0,
+     0.633,
+     -0.975
+    ],
+    [
+     0.0,
+     0.633,
+     -1.201
+    ],
+    [
+     0.0,
+     0.633,
+     -1.426
+    ],
+    [
+     0.0,
+     0.633,
+     -1.652
+    ],
+    [
+     0.0,
+     0.633,
+     -1.878
+    ],
+    [
+     0.0,
+     0.633,
+     -2.103
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.32,
+    1.32,
+    1.32,
+    1.03,
+    1.03,
+    1.03,
+    1.32,
+    1.32
+   ],
+   "arma_sobre_bolsa_z": 0.933,
+   "tampa": {
+    "tipo": "desce",
+    "eixo": [
+     0,
+     0.621,
+     -2.213
+    ],
+    "graus": 90
+   },
+   "estimado": [
+    "larg",
+    "larg_min",
+    "comp",
+    "alt",
+    "piso_z",
+    "tampa"
+   ],
+   "obs": "comprimento da silhueta; a altura é a que fecha o volume",
+   "fonte_litros": "https://www.fichacompleta.com.br/carros/volkswagen/saveiro-robust-1-6-16v-cs-2025"
+  }
  },
  {
   "id": "carreto",
@@ -7934,7 +12560,438 @@
   "cx": 0.6,
   "fonte": "estimado",
   "observacao": "Chassi e cabine medidos (cabine com 2.440 mm); baú e altura total são estimados. Peso já com baú vazio.",
-  "peso_no_transito": 0.00498
+  "peso_no_transito": 0.00498,
+  "malas": {
+   "litros": 17566,
+   "comp": 4.51,
+   "larg": 2.05,
+   "larg_min": 2.05,
+   "alt": 1.9,
+   "piso_z": 1.05,
+   "z": [1.31, -3.2],
+   "boca": {
+    "larg": 2.01,
+    "soleira": 1.05,
+    "topo": 2.92
+   },
+   "acesso": "tras",
+   "corredor": true,
+   "bolsas": 56,
+   "encaixe_bolsa": [
+    [
+     0.725,
+     1.05,
+     -3.04
+    ],
+    [
+     -0.725,
+     1.05,
+     -3.04
+    ],
+    [
+     0.725,
+     1.05,
+     -2.72
+    ],
+    [
+     -0.725,
+     1.05,
+     -2.72
+    ],
+    [
+     0.725,
+     1.05,
+     -2.4
+    ],
+    [
+     -0.725,
+     1.05,
+     -2.4
+    ],
+    [
+     0.725,
+     1.05,
+     -2.08
+    ],
+    [
+     -0.725,
+     1.05,
+     -2.08
+    ],
+    [
+     0.725,
+     1.05,
+     -1.76
+    ],
+    [
+     -0.725,
+     1.05,
+     -1.76
+    ],
+    [
+     0.725,
+     1.05,
+     -1.44
+    ],
+    [
+     -0.725,
+     1.05,
+     -1.44
+    ],
+    [
+     0.725,
+     1.05,
+     -1.12
+    ],
+    [
+     -0.725,
+     1.05,
+     -1.12
+    ],
+    [
+     0.725,
+     1.05,
+     -0.8
+    ],
+    [
+     -0.725,
+     1.05,
+     -0.8
+    ],
+    [
+     0.725,
+     1.05,
+     -0.48
+    ],
+    [
+     -0.725,
+     1.05,
+     -0.48
+    ],
+    [
+     0.725,
+     1.05,
+     -0.16
+    ],
+    [
+     -0.725,
+     1.05,
+     -0.16
+    ],
+    [
+     0.725,
+     1.05,
+     0.16
+    ],
+    [
+     -0.725,
+     1.05,
+     0.16
+    ],
+    [
+     0.725,
+     1.05,
+     0.48
+    ],
+    [
+     -0.725,
+     1.05,
+     0.48
+    ],
+    [
+     0.725,
+     1.05,
+     0.8
+    ],
+    [
+     -0.725,
+     1.05,
+     0.8
+    ],
+    [
+     0.725,
+     1.05,
+     1.12
+    ],
+    [
+     -0.725,
+     1.05,
+     1.12
+    ],
+    [
+     0.725,
+     1.35,
+     -3.04
+    ],
+    [
+     -0.725,
+     1.35,
+     -3.04
+    ],
+    [
+     0.725,
+     1.35,
+     -2.72
+    ],
+    [
+     -0.725,
+     1.35,
+     -2.72
+    ],
+    [
+     0.725,
+     1.35,
+     -2.4
+    ],
+    [
+     -0.725,
+     1.35,
+     -2.4
+    ],
+    [
+     0.725,
+     1.35,
+     -2.08
+    ],
+    [
+     -0.725,
+     1.35,
+     -2.08
+    ],
+    [
+     0.725,
+     1.35,
+     -1.76
+    ],
+    [
+     -0.725,
+     1.35,
+     -1.76
+    ],
+    [
+     0.725,
+     1.35,
+     -1.44
+    ],
+    [
+     -0.725,
+     1.35,
+     -1.44
+    ],
+    [
+     0.725,
+     1.35,
+     -1.12
+    ],
+    [
+     -0.725,
+     1.35,
+     -1.12
+    ],
+    [
+     0.725,
+     1.35,
+     -0.8
+    ],
+    [
+     -0.725,
+     1.35,
+     -0.8
+    ],
+    [
+     0.725,
+     1.35,
+     -0.48
+    ],
+    [
+     -0.725,
+     1.35,
+     -0.48
+    ],
+    [
+     0.725,
+     1.35,
+     -0.16
+    ],
+    [
+     -0.725,
+     1.35,
+     -0.16
+    ],
+    [
+     0.725,
+     1.35,
+     0.16
+    ],
+    [
+     -0.725,
+     1.35,
+     0.16
+    ],
+    [
+     0.725,
+     1.35,
+     0.48
+    ],
+    [
+     -0.725,
+     1.35,
+     0.48
+    ],
+    [
+     0.725,
+     1.35,
+     0.8
+    ],
+    [
+     -0.725,
+     1.35,
+     0.8
+    ],
+    [
+     0.725,
+     1.35,
+     1.12
+    ],
+    [
+     -0.725,
+     1.35,
+     1.12
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "arma_max": 4.783,
+   "encaixe_arma": [
+    [
+     0.0,
+     1.062,
+     1.255
+    ],
+    [
+     0.0,
+     1.062,
+     0.626
+    ],
+    [
+     0.0,
+     1.062,
+     -0.002
+    ],
+    [
+     0.0,
+     1.062,
+     -0.631
+    ],
+    [
+     0.0,
+     1.062,
+     -1.259
+    ],
+    [
+     0.0,
+     1.062,
+     -1.888
+    ],
+    [
+     0.0,
+     1.062,
+     -2.516
+    ],
+    [
+     0.0,
+     1.062,
+     -3.145
+    ]
+   ],
+   "encaixe_arma_max": [
+    2.01,
+    2.01,
+    2.01,
+    2.01,
+    2.01,
+    2.01,
+    2.01,
+    2.01
+   ],
+   "arma_sobre_bolsa_z": 1.662,
+   "tampa": {
+    "tipo": "folhas",
+    "eixos": [
+     [
+      1.075,
+      1.98,
+      -3.25
+     ],
+     [
+      -1.075,
+      1.98,
+      -3.25
+     ]
+    ],
+    "graus": 270
+   },
+   "estimado": [
+    "tudo"
+   ],
+   "obs": "baú: as medidas saem da silhueta"
+  }
  },
  {
   "id": "recreio",
@@ -7965,7 +13022,9 @@
    "entre_eixos": 3682,
    "balanco_diant": 840,
    "balanco_tras": 1026,
-   "altura_solo": 180
+   "altura_solo": 180,
+   "bitola_diant": 1770,
+   "bitola_tras": 1770
   },
   "pneu": "225/65 R16",
   "aro": 16,
@@ -8088,7 +13147,9 @@
     "rpm_cv",
     "torque",
     "rpm_torque",
-    "cx"
+    "cx",
+    "bitola_diant",
+    "bitola_tras"
    ]
   },
   "checagem_nome": {
@@ -8109,7 +13170,101 @@
   "cx": 0.37,
   "fonte": "estimado",
   "observacao": "Não achei a ficha nas buscas; medidas estimadas. A faixa amarela com a palavra ESCOLAR em preto é exigência de trânsito, não desenho de marca.",
-  "peso_no_transito": 0.00782
+  "peso_no_transito": 0.00782,
+  "malas": {
+   "litros": 1118,
+   "comp": 0.5,
+   "larg": 1.72,
+   "larg_min": 1.3,
+   "alt": 1.3,
+   "piso_z": 0.66,
+   "z": [-2.287, -2.787],
+   "boca": {
+    "larg": 1.5,
+    "soleira": 0.66,
+    "topo": 2.2
+   },
+   "acesso": "tras",
+   "bolsas": 4,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.66,
+     -2.537
+    ],
+    [
+     0.302,
+     0.66,
+     -2.537
+    ],
+    [
+     -0.302,
+     0.96,
+     -2.537
+    ],
+    [
+     0.302,
+     0.96,
+     -2.537
+    ]
+   ],
+   "giro_bolsa": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "arma_max": 1.68,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.672,
+     -2.342
+    ],
+    [
+     0.0,
+     0.672,
+     -2.472
+    ],
+    [
+     0.0,
+     0.672,
+     -2.602
+    ],
+    [
+     0.0,
+     0.672,
+     -2.732
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.68,
+    1.68,
+    1.68,
+    1.68
+   ],
+   "arma_sobre_bolsa_z": 1.272,
+   "tampa": {
+    "tipo": "folhas",
+    "eixos": [
+     [
+      0.78,
+      1.43,
+      -2.867
+     ],
+     [
+      -0.78,
+      1.43,
+      -2.867
+     ]
+    ],
+    "graus": 180
+   },
+   "estimado": [
+    "tudo"
+   ],
+   "obs": "só o espaço atrás do último banco"
+  }
  },
  {
   "id": "espigao",
@@ -8276,7 +13431,81 @@
   "cx": 0.34,
   "fonte": "estimado",
   "observacao": "Potência declarada na época. A ficha traz 4,9 s de 0 a 100, que não fecha com 280 cv; uso 5,4 s, estimado.",
-  "peso_no_transito": 0.0
+  "peso_no_transito": 0.0,
+  "malas": {
+   "litros": 181,
+   "comp": 0.347,
+   "larg": 1.366,
+   "larg_min": 1.056,
+   "alt": 0.42,
+   "piso_z": 0.47,
+   "z": [-1.991, -2.338],
+   "boca": {
+    "larg": 1.186,
+    "soleira": 0.66,
+    "topo": 0.97,
+    "comp": 0.9
+   },
+   "acesso": "tras",
+   "bolsas": 2,
+   "encaixe_bolsa": [
+    [
+     -0.302,
+     0.47,
+     -2.165
+    ],
+    [
+     0.302,
+     0.47,
+     -2.165
+    ]
+   ],
+   "giro_bolsa": [0, 0],
+   "arma_max": 1.326,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.482,
+     -2.046
+    ],
+    [
+     0.0,
+     0.482,
+     -2.165
+    ],
+    [
+     0.0,
+     0.482,
+     -2.283
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.33,
+    1.33,
+    1.33
+   ],
+   "arma_sobre_bolsa_z": 0.782,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.965,
+     -1.488
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://www.autoevolution.com/cars/nissan-skyline-gt-r-v-spec-r34-1999.html"
+  }
  },
  {
   "id": "48x",
@@ -8443,7 +13672,114 @@
   "abs": true,
   "cx": 0.32,
   "fonte": "medido",
-  "peso_no_transito": 0.00038
+  "peso_no_transito": 0.00038,
+  "malas": {
+   "litros": 411,
+   "comp": 0.686,
+   "larg": 1.338,
+   "larg_min": 1.028,
+   "alt": 0.494,
+   "piso_z": 0.4,
+   "z": [-1.589, -2.276],
+   "boca": {
+    "larg": 1.158,
+    "soleira": 0.66,
+    "topo": 0.965,
+    "comp": 0.7
+   },
+   "acesso": "tras",
+   "bolsas": 4,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.4,
+     -1.932
+    ],
+    [
+     -0.162,
+     0.4,
+     -1.932
+    ],
+    [
+     0.162,
+     0.4,
+     -1.932
+    ],
+    [
+     0.486,
+     0.4,
+     -1.932
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.33,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.412,
+     -1.644
+    ],
+    [
+     0.0,
+     0.412,
+     -1.76
+    ],
+    [
+     0.0,
+     0.412,
+     -1.875
+    ],
+    [
+     0.0,
+     0.412,
+     -1.99
+    ],
+    [
+     0.0,
+     0.412,
+     -2.105
+    ],
+    [
+     0.0,
+     0.412,
+     -2.221
+    ]
+   ],
+   "encaixe_arma_max": [
+    0.99,
+    1.3,
+    1.3,
+    1.3,
+    1.3,
+    1.3
+   ],
+   "arma_sobre_bolsa_z": 0.712,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.96,
+     -1.627
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://www.autoevolution.com/cars/bmw-3-series-coupe-e46-2003.html"
+  }
  },
  {
   "id": "turmalina-seis-bocas",
@@ -8472,7 +13808,9 @@
    "entre_eixos": 2667,
    "balanco_diant": 830,
    "balanco_tras": 1174,
-   "altura_solo": 115
+   "altura_solo": 115,
+   "bitola_diant": 1440,
+   "bitola_tras": 1420
   },
   "pneu": "225/60 R15",
   "aro": 15,
@@ -8602,7 +13940,8 @@
   },
   "fontes": [
    "https://jkcarros.com.br/ficha-tecnica-carros-opala-comodoro-coupe-4100-ano-1979/",
-   "https://classicmoto.rs/news/chevrolet-opala-por-que-este-ja-foi-o-carro-mais-desejado-do-brasil-20250423.html"
+   "https://classicmoto.rs/news/chevrolet-opala-por-que-este-ja-foi-o-carro-mais-desejado-do-brasil-20250423.html",
+   "https://jkcarros.com.br/?p=16834"
   ],
   "tipo": 7,
   "idade_media": 47,
@@ -8615,6 +13954,113 @@
   "cx": 0.44,
   "fonte": "estimado",
   "observacao": "O carro de base tem 171 cv brutos e 1.359 mm de altura; preparação, peso e desempenho são estimados.",
-  "peso_no_transito": 1e-05
+  "peso_no_transito": 1e-05,
+  "malas": {
+   "litros": 400,
+   "comp": 0.7,
+   "larg": 1.338,
+   "larg_min": 1.028,
+   "alt": 0.471,
+   "piso_z": 0.34,
+   "z": [-1.718, -2.418],
+   "boca": {
+    "larg": 1.158,
+    "soleira": 0.57,
+    "topo": 0.915,
+    "comp": 0.78
+   },
+   "acesso": "tras",
+   "bolsas": 4,
+   "encaixe_bolsa": [
+    [
+     -0.486,
+     0.34,
+     -2.068
+    ],
+    [
+     -0.162,
+     0.34,
+     -2.068
+    ],
+    [
+     0.162,
+     0.34,
+     -2.068
+    ],
+    [
+     0.486,
+     0.34,
+     -2.068
+    ]
+   ],
+   "giro_bolsa": [
+    90,
+    90,
+    90,
+    90
+   ],
+   "arma_max": 1.33,
+   "encaixe_arma": [
+    [
+     0.0,
+     0.352,
+     -1.773
+    ],
+    [
+     0.0,
+     0.352,
+     -1.891
+    ],
+    [
+     0.0,
+     0.352,
+     -2.009
+    ],
+    [
+     0.0,
+     0.352,
+     -2.127
+    ],
+    [
+     0.0,
+     0.352,
+     -2.245
+    ],
+    [
+     0.0,
+     0.352,
+     -2.363
+    ]
+   ],
+   "encaixe_arma_max": [
+    1.3,
+    1.3,
+    1.3,
+    1.3,
+    1.3,
+    1.3
+   ],
+   "arma_sobre_bolsa_z": 0.652,
+   "tampa": {
+    "tipo": "sobe",
+    "eixo": [
+     0,
+     0.91,
+     -1.657
+    ],
+    "graus": 75
+   },
+   "estimado": [
+    "comp",
+    "larg",
+    "larg_min",
+    "alt",
+    "piso_z",
+    "boca",
+    "tampa"
+   ],
+   "obs": "o comprimento é o que fecha o volume; boca.comp é o vão deitado da tampa",
+   "fonte_litros": "https://jkcarros.com.br/?p=1990"
+  }
  }
 ]
