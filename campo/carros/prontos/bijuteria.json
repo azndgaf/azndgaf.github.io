@@ -1,0 +1,244 @@
+{
+ "id": "bijuteria",
+ "nome": "Bijuteria",
+ "montadora": "kaassouffle",
+ "tipo": 0,
+ "len": 3.929,
+ "larg": 1.72,
+ "alt": 1.483,
+ "entre_eixos": 2.527,
+ "centro_z": 0.119,
+ "rodas": {
+  "roda_f_e": {
+   "centro": [
+    0.743,
+    0.307,
+    1.2635
+   ],
+   "raio": 0.307,
+   "largura": 0.185,
+   "aro": 0.178
+  },
+  "roda_t_e": {
+   "centro": [
+    0.747,
+    0.307,
+    -1.2635
+   ],
+   "raio": 0.307,
+   "largura": 0.185,
+   "aro": 0.178
+  },
+  "roda_f_d": {
+   "centro": [
+    -0.743,
+    0.307,
+    1.2635
+   ],
+   "raio": 0.307,
+   "largura": 0.185,
+   "aro": 0.178
+  },
+  "roda_t_d": {
+   "centro": [
+    -0.747,
+    0.307,
+    -1.2635
+   ],
+   "raio": 0.307,
+   "largura": 0.185,
+   "aro": 0.178
+  }
+ },
+ "pivos": {
+  "porta_f_e": [
+   0.7795,
+   0.6,
+   0.9024
+  ],
+  "roda_f_e": [
+   0.743,
+   0.307,
+   1.2635
+  ],
+  "porta_t_e": [
+   0.7781,
+   0.6,
+   -0.173
+  ],
+  "roda_t_e": [
+   0.747,
+   0.307,
+   -1.2635
+  ],
+  "retrovisor_e": [
+   0.7274,
+   1.0294,
+   0.7974
+  ],
+  "porta_f_d": [
+   -0.7795,
+   0.6,
+   0.9024
+  ],
+  "roda_f_d": [
+   -0.743,
+   0.307,
+   1.2635
+  ],
+  "porta_t_d": [
+   -0.7781,
+   0.6,
+   -0.173
+  ],
+  "roda_t_d": [
+   -0.747,
+   0.307,
+   -1.2635
+  ],
+  "retrovisor_d": [
+   -0.7274,
+   1.0294,
+   0.7974
+  ],
+  "capo": [
+   0.0,
+   0.9555,
+   1.1186
+  ],
+  "tampa": [
+   0.0,
+   1.365,
+   -1.4321
+  ],
+  "parachoque_f": [
+   0.0,
+   0.4483,
+   1.5364
+  ],
+  "parachoque_t": [
+   0.0,
+   0.4541,
+   -1.559
+  ],
+  "volante": [
+   0.3554,
+   0.96,
+   0.5135
+  ],
+  "tampao": [
+   0.0,
+   1.018,
+   -1.2065
+  ]
+ },
+ "eixo_volante": [
+  0,
+  0.4067,
+  -0.9135
+ ],
+ "olho": [
+  0.3554,
+  1.135,
+  0.0435
+ ],
+ "cores": [
+  {
+   "nome": "Branco chapado",
+   "hex": "#E8E6DE"
+  },
+  {
+   "nome": "Prata areia",
+   "hex": "#B9BCBE"
+  },
+  {
+   "nome": "Preto estojo",
+   "hex": "#101114"
+  },
+  {
+   "nome": "Vermelho strass",
+   "hex": "#9C1C22"
+  },
+  {
+   "nome": "Azul miçanga",
+   "hex": "#2F5E9A"
+  },
+  {
+   "nome": "Cinza alfinete",
+   "hex": "#5A5E62"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
+ "malas": {
+  "litros": 398,
+  "comp": 0.599,
+  "larg": 1.28,
+  "larg_min": 0.97,
+  "alt": 0.558,
+  "piso_z": 0.445,
+  "boca": {
+   "larg": 1.22,
+   "soleira": 0.66,
+   "topo": 1.38
+  },
+  "acesso": "tras",
+  "bolsas": 2,
+  "encaixe_bolsa": [
+   [
+    -0.302,
+    0.445,
+    -1.486
+   ],
+   [
+    0.302,
+    0.445,
+    -1.486
+   ]
+  ],
+  "arma_max": 1.251,
+  "encaixe_arma": [
+   [
+    0.0,
+    0.457,
+    -1.241
+   ],
+   [
+    0.0,
+    0.457,
+    -1.404
+   ],
+   [
+    0.0,
+    0.457,
+    -1.567
+   ],
+   [
+    0.0,
+    0.457,
+    -1.73
+   ]
+  ],
+  "arma_sobre_bolsa_z": 0.747,
+  "obs": "litros até o tampão, medidos na malha"
+ },
+ "sobe_com_a_tampa": [
+  "tampa",
+  "vidro_t",
+  "emblema_t",
+  "tampao",
+  "placa_t"
+ ],
+ "abre": {
+  "tampa": 78,
+  "tampao": 52
+ },
+ "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
+ "triangulos": {
+  "l0": 126263,
+  "l1": 54229,
+  "l2": 10991,
+  "l3": 3423,
+  "l4": 411
+ }
+}

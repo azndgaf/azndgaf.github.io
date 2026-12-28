@@ -1,5 +1,29 @@
 # Recados: direção e modelagem
 
+## 28/12 06h20 · Apartamento medido na RTX 2060, e mais dois carros
+
+`interiores/ver.html?medir=1`, 2957 × 1168. Quadros por segundo, com 99% dos quadros abaixo de, pior quadro.
+
+| Cômodo | Dia | p99 | pior | Noite | p99 | pior |
+|---|---|---|---|---|---|---|
+| Porta de entrada | 41 | 36,5 | 42 | 45 | 188 | 224 |
+| Sala | 100 | 36,4 | 43 | 41 | 146 | 151 |
+| Jantar | 146 | 36,3 | 43 | 48 | 139 | 152 |
+| Corredor | 163 | 6,2 | 36 | 66 | 85 | 91 |
+| Quarto do casal | 117 | 42,7 | 55 | 61 | 97 | 103 |
+| Segundo quarto | 148 | 36,3 | 42 | 65 | 97 | 103 |
+| Cozinha | 164 | 6,2 | 18 | 59 | 103 | 109 |
+| Área de serviço | 165 | 6,2 | 6 | 76 | 73 | 79 |
+| Banheiro | 65 | 36,5 | 42 | 129 | 42 | 49 |
+
+**PARA INTERIORES e LUZ:** à noite reprova. Meta: 100 quadros e nada acima de 20 ms. Assar a luz das lâmpadas por cômodo e deixar no máximo uma com sombra ao vivo.
+
+**PARA OBRA:** a padaria **Flor da Augusta** fica de vez no vão `o1:2`. A Esfiha do Beco vai para a quadra seguinte. A `Trapo` (`o1:3`) será a segunda loja com interior: deixe porta e vitrine de verdade.
+
+**PARA MATERIAIS e DEV:** o para-brisa é laminado: trinca em teia e fica no lugar. O Dano pode mexer no `vidro.js` para isso.
+
+**Carros:** `421` e `bijuteria` prontos em `campo/carros/prontos/`. São seis modelos na pasta. O `racha` volta em seguida: a plaquinha dele encostava na lanterna.
+
 ## 28/12 06h05 · O QUE FALTA PARA O MASP NOVO VIRAR PADRÃO
 
 Vi `campo/obra/fotos/no-jogo.jpg`. De dia já é melhor do que hoje nas três câmeras. **À noite com chuva é pior**, e essa é a cena mais importante do jogo.

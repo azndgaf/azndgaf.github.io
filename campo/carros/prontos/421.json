@@ -1,0 +1,244 @@
+{
+ "id": "421",
+ "nome": "421",
+ "montadora": "myownnight",
+ "tipo": 0,
+ "len": 3.9,
+ "larg": 1.695,
+ "alt": 1.47,
+ "entre_eixos": 2.5,
+ "centro_z": 0.105,
+ "rodas": {
+  "roda_f_e": {
+   "centro": [
+    0.7175,
+    0.3,
+    1.25
+   ],
+   "raio": 0.3,
+   "largura": 0.175,
+   "aro": 0.178
+  },
+  "roda_t_e": {
+   "centro": [
+    0.7175,
+    0.3,
+    -1.25
+   ],
+   "raio": 0.3,
+   "largura": 0.175,
+   "aro": 0.178
+  },
+  "roda_f_d": {
+   "centro": [
+    -0.7175,
+    0.3,
+    1.25
+   ],
+   "raio": 0.3,
+   "largura": 0.175,
+   "aro": 0.178
+  },
+  "roda_t_d": {
+   "centro": [
+    -0.7175,
+    0.3,
+    -1.25
+   ],
+   "raio": 0.3,
+   "largura": 0.175,
+   "aro": 0.178
+  }
+ },
+ "pivos": {
+  "porta_f_e": [
+   0.7654,
+   0.6,
+   0.88
+  ],
+  "roda_f_e": [
+   0.7175,
+   0.3,
+   1.25
+  ],
+  "porta_t_e": [
+   0.7661,
+   0.6,
+   -0.1765
+  ],
+  "roda_t_e": [
+   0.7175,
+   0.3,
+   -1.25
+  ],
+  "retrovisor_e": [
+   0.7188,
+   1.0204,
+   0.7739
+  ],
+  "porta_f_d": [
+   -0.7654,
+   0.6,
+   0.88
+  ],
+  "roda_f_d": [
+   -0.7175,
+   0.3,
+   1.25
+  ],
+  "porta_t_d": [
+   -0.7661,
+   0.6,
+   -0.1765
+  ],
+  "roda_t_d": [
+   -0.7175,
+   0.3,
+   -1.25
+  ],
+  "retrovisor_d": [
+   -0.7188,
+   1.0204,
+   0.7739
+  ],
+  "capo": [
+   0.0,
+   0.9449,
+   1.0944
+  ],
+  "tampa": [
+   0.0,
+   1.35,
+   -1.4121
+  ],
+  "parachoque_f": [
+   0.0,
+   0.4476,
+   1.5371
+  ],
+  "parachoque_t": [
+   0.0,
+   0.4957,
+   -1.5457
+  ],
+  "volante": [
+   0.3504,
+   0.95,
+   0.49
+  ],
+  "tampao": [
+   0.0,
+   1.012,
+   -1.23
+  ]
+ },
+ "eixo_volante": [
+  0,
+  0.4067,
+  -0.9135
+ ],
+ "olho": [
+  0.3504,
+  1.17,
+  0.02
+ ],
+ "cores": [
+  {
+   "nome": "Branco chapado",
+   "hex": "#E8E6DE"
+  },
+  {
+   "nome": "Prata areia",
+   "hex": "#B9BCBE"
+  },
+  {
+   "nome": "Preto apagão",
+   "hex": "#0F1013"
+  },
+  {
+   "nome": "Vermelho sirene",
+   "hex": "#8E1B25"
+  },
+  {
+   "nome": "Azul meia-noite",
+   "hex": "#1B2C52"
+  },
+  {
+   "nome": "Bronze terra",
+   "hex": "#7D6047"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
+ "malas": {
+  "litros": 378,
+  "comp": 0.575,
+  "larg": 1.28,
+  "larg_min": 0.97,
+  "alt": 0.547,
+  "piso_z": 0.45,
+  "boca": {
+   "larg": 1.2,
+   "soleira": 0.665,
+   "topo": 1.365
+  },
+  "acesso": "tras",
+  "bolsas": 2,
+  "encaixe_bolsa": [
+   [
+    -0.302,
+    0.45,
+    -1.498
+   ],
+   [
+    0.302,
+    0.45,
+    -1.498
+   ]
+  ],
+  "arma_max": 1.247,
+  "encaixe_arma": [
+   [
+    0.0,
+    0.462,
+    -1.265
+   ],
+   [
+    0.0,
+    0.462,
+    -1.42
+   ],
+   [
+    0.0,
+    0.462,
+    -1.575
+   ],
+   [
+    0.0,
+    0.462,
+    -1.73
+   ]
+  ],
+  "arma_sobre_bolsa_z": 0.752,
+  "obs": "litros até o tampão, medidos na malha"
+ },
+ "sobe_com_a_tampa": [
+  "tampa",
+  "vidro_t",
+  "emblema_t",
+  "tampao",
+  "placa_t"
+ ],
+ "abre": {
+  "tampa": 78,
+  "tampao": 52
+ },
+ "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
+ "triangulos": {
+  "l0": 124779,
+  "l1": 51901,
+  "l2": 11066,
+  "l3": 3384,
+  "l4": 419
+ }
+}
