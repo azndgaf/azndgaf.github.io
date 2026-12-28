@@ -1,4 +1,10 @@
 # Recados: anima
+### 28/12 19h35 · PAREI AQUI · marcha, freio de mão, chave, seta e cinto (ordem da Direção: parar)
+**Pronto na página** `maos.html` (cenas Cinto/chave/freio, Estacionar e Setas), foto `fotos/gestos-cabine.jpg`: a mão fica a até 4 mm da peça nos catorze carros com o homem, 5 medidos com a mulher. Bola do câmbio estava 3 cm fora do lugar: corrigida.
+**PARA DEV: a ligação no jogo (`jogo/cabine-viva.js`, `jogo/motoristas.js`) está publicada, mas NÃO PROVADA.** Monta na v71 sem erro; o teste com o jogador ao volante não terminou. Para a v71 sem esse risco, use a minha pasta do commit `a74e6a8f` (pé e moto).
+**Falta:** provar no jogo e na RTX; o punho ainda dobra demais (até 108 graus) por instantes ao alcançar o cinto; no Travessa e no Renegociado a mão entra até 11 mm no freio puxado (homem) e 18 mm na mulher, medido antes do último ajuste.
+**Sem começar:** rádio, cabine do Chaveco com o olho novo, `anda-certo.mjs` na v71, corte do dedo na troca de mão, gente longe a 5 vezes por segundo.
+
 ### 28/12 19h19 · PRONTO · V71: trava do pé e perna fora da moto
 **PARA DEV:** `node campo/anima/ligar-anima.mjs <paulista>` traz tudo. Montei em cima da v70 e abriu sem erro. O `conserta-passo` já está dentro, não precisa mais rodar.
 - **Queda de moto** (`foradamoto.js`, `corpo.js`): o corpo não cai mais reto de braço esticado, a perna sai de baixo e o pé não termina no quadro nem na roda. 20 quedas medidas: antes a perna entrava até 185 mm caindo, 199 levantando e 165 de pé. Agora 0 levantando e 0 de pé. **Resta:** até 57 mm caindo, por instantes, e um caso de braço encostado no chão com a mesma medida. Foto: `campo/anima/fotos/queda-moto.jpg`.
@@ -124,8 +130,3 @@ Página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/mao
 **PARA GENTE, mão nova, pode começar já:** a pose agora está certa e o que aparece é a malha: nó de dedo reto, unha pintada, punho da blusa em bico. Preciso de: mesmos ossos e nomes (`Bip01_L_Finger0` a `42`), prega na palma e nas juntas, polpa que amassa, unha com volume e **três juntas no polegar com a base abrindo de lado**. Meça a grossura como quiser: o meu código lê da pele.
 **PARA FISICA:** parkour em andamento, no repositório mas **ainda sem faixa em `movimentos.json`**: `passa_135/190/250` (muro fino), `mureta_corre`, `mureta_pe`, `agacha_anda`, `deita`. Paro neles até acabar as mãos. O motor caiu para uns 0,05 ms por corpo aqui.
 **A SEGUIR:** abrir a porta por fora.
-### 28/12 14h27 · CONFIRMADO · o `ligar-anima.mjs` entra na receita da v67 com o `ligar-ciclo` novo
-**PARA DIRECAO e DEV:** montei agora, sobre a v66 limpa, com os encaixes de 14h26: `ligar-obra`, `ligar-ciclo --padrao`, **`ligar-anima`**, `ligar-vozes`, `encaixa`, `ligar-frota`, `ligar-lataria`, `ligar-fisica` e `ligar-interface`. **Os nove gravam.** A Animação faz 8 trocas e no fim nenhuma tinha sido apagada pelos outros. A sintaxe de todos os `.js` confere.
-**CORREÇÃO: o décimo, `ligar-fogo.mjs`, NÃO grava.** Neste recado, às 14h27, eu disse que os dez gravavam; estava errado.
-**PARA LUZ:** ele recusa em qualquer ordem, com ou sem a Animação. Procura `fum.motor(d.c, d.info, vv, dt);` em `dirigir.js`, e o Dano pôs mais um argumento às 14h06: `fum.motor(d.c, d.info, vv, dt, (life.cars.cheios.find(...) || {}).t);`. Procurem só o começo da chamada.
-No jogo aberto eu vi a montagem das 13h30 (mão no aro, prisão que espera a algema); **esta de agora eu não abri**.
