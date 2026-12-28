@@ -1,1 +1,158 @@
-{"estados":["nova","circulada","surrada","durex","molhada"],"notas":[{"valor":200}],"creditos":[{"autor":"Mary Harrsch","licenca":"CC BY 2.0"}]}
+{
+ "emissor": "Tesouro da Garoa",
+ "medida_mm": [
+  156,
+  66
+ ],
+ "textura_px": [
+  1024,
+  433
+ ],
+ "aviso": "Dinheiro de jogo, sem valor, criação nossa. Só textura, no máximo 1.024 px de largura. Não aumentar, não imprimir, não tirar o aviso.",
+ "arquivo": "dinheiro/<valor>-<estado>-<frente|verso>.webp",
+ "dados": "mesmo nome com -dados: R relevo, G brilho e tinta que muda de cor, B marca-d'água",
+ "estados": [
+  "nova",
+  "circulada",
+  "surrada",
+  "durex",
+  "molhada"
+ ],
+ "notas": [
+  {
+   "valor": 2,
+   "bicho": "beta",
+   "cor": "azul-esverdeado"
+  },
+  {
+   "valor": 5,
+   "bicho": "pombo",
+   "cor": "vinho para lilás"
+  },
+  {
+   "valor": 10,
+   "bicho": "galinha caipira",
+   "cor": "tijolo"
+  },
+  {
+   "valor": 20,
+   "bicho": "gorila",
+   "cor": "oliva com ocre"
+  },
+  {
+   "valor": 50,
+   "bicho": "gato doméstico",
+   "cor": "terracota"
+  },
+  {
+   "valor": 100,
+   "bicho": "piranha",
+   "cor": "azul-petróleo"
+  },
+  {
+   "valor": 200,
+   "bicho": "vira-lata caramelo",
+   "cor": "caramelo claro"
+  }
+ ],
+ "moedas": {
+  "arquivo": "dinheiro/moeda-<centavos>-<valor|bicho>.webp",
+  "dados": "R relevo, G aspereza, B oclusão",
+  "lista": [
+   {
+    "centavos": 5,
+    "diametro_mm": 18.5,
+    "espessura_mm": 1.7,
+    "metal": "bronze",
+    "bicho": "beta"
+   },
+   {
+    "centavos": 10,
+    "diametro_mm": 20.5,
+    "espessura_mm": 1.8,
+    "metal": "bronze",
+    "bicho": "pombo"
+   },
+   {
+    "centavos": 25,
+    "diametro_mm": 22.5,
+    "espessura_mm": 1.9,
+    "metal": "níquel",
+    "bicho": "galinha"
+   },
+   {
+    "centavos": 50,
+    "diametro_mm": 25,
+    "espessura_mm": 2.1,
+    "metal": "níquel",
+    "bicho": "gato"
+   },
+   {
+    "centavos": 100,
+    "diametro_mm": 27,
+    "espessura_mm": 2.1,
+    "metal": "latão",
+    "bicho": "caramelo"
+   }
+  ]
+ },
+ "tres_d": "dinheiro/nota3d.js: nota, folha, material, maco, pilha, bolo, moeda",
+ "creditos": [
+  {
+   "autor": "Mary Harrsch",
+   "licenca": "CC BY 2.0",
+   "uso": "busto da Garoa",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Marble_head_of_a_Roman_woman_Imperial_period_1st_century_CE_copy_of_a_Hellenistic_statue_of_the_3rd_or_2nd_century_BCE_(548381099).jpg",
+   "alterada": true
+  },
+  {
+   "autor": "Allie_Caulfield",
+   "licenca": "CC BY 2.0",
+   "uso": "piranha",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pygocentrus_nattereri_4.jpg",
+   "alterada": true
+  },
+  {
+   "autor": "sloalan",
+   "licenca": "CC0",
+   "uso": "pombo",
+   "pagina": "https://www.flickr.com/photos/8101022@N05/51640987857",
+   "alterada": true
+  },
+  {
+   "autor": "rawpixel",
+   "licenca": "CC0",
+   "uso": "caramelo",
+   "pagina": "https://www.rawpixel.com/image/6039068",
+   "alterada": true
+  },
+  {
+   "autor": "rawpixel",
+   "licenca": "CC0",
+   "uso": "beta",
+   "pagina": "https://www.rawpixel.com/image/5913097",
+   "alterada": true
+  },
+  {
+   "autor": "rawpixel",
+   "licenca": "CC0",
+   "uso": "gorila",
+   "pagina": "https://www.rawpixel.com/image/6050740",
+   "alterada": true
+  },
+  {
+   "autor": "rawpixel",
+   "licenca": "CC0",
+   "uso": "gato",
+   "pagina": "https://www.rawpixel.com/image/3297051",
+   "alterada": true
+  },
+  {
+   "autor": "rawpixel",
+   "licenca": "CC0",
+   "uso": "galinha",
+   "pagina": "https://www.rawpixel.com/image/6067411",
+   "alterada": true
+  }
+ ]
+}

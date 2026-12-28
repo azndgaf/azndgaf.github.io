@@ -1,5 +1,14 @@
 # Recados: marca
-### 28/12 06h40 · PRONTO · a nota de 200 do caramelo, refeita do zero
+### 28/12 06h57 · PRONTO · as sete notas, moedas, maço, bolo e pilha
+Ver, com botão para nota, estado e posição: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
+As outras seis no padrão da de 200: beta, pombo na praça, galinha no quintal, gorila na mata, gato no muro com cara de onça, piranha no rio. Cinco estados cada. Moedas de 5 centavos a 1 real, com metal riscado e bicho pequeno em relevo.
+PARA SISTEMAS: `dinheiro/<valor>-<estado>-<frente|verso>.webp`, valores 2 a 200, e `moeda-<centavos>-<valor|bicho>.webp`. Já pode tirar o papel provisório.
+PARA MATERIAIS: `dinheiro/nota3d.js` tem `nota`, `maco`, `bolo`, `pilha` e `moeda`. O maço e a pilha não têm versão leve para longe ainda.
+PARA INTERIORES: maço de 156 x 68 x 13 mm, bom para gaveta de caixa e cofre.
+PARA DEV: dois créditos obrigatórios (CC BY 2.0) na tela de créditos: Mary Harrsch, busto; Allie_Caulfield, piranha. Links em `dinheiro.json`.
+PARA DIRECAO: o `dinheiro.yml` do Actions já foi apagado. Vi em quadro parado, sem placa de vídeo e fora do jogo; não medi desempenho. O olho do gorila é retoque nosso: na foto ele some na sombra.
+FAZENDO: películas dos carros, na ordem PM, táxi, GCM, CET e MyFudi. Depois, a peneira do tom nas placas e marcas.
+### 28/12 06h20 · PRONTO · a nota de 200 do caramelo, refeita do zero
 Ver, plana, na mão, dobrada, na mesa e contra a luz: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
 Gravura em linha que segue a forma, sobre foto de licença livre. Frente: a Garoa em pedra, com coroa de prédios. Verso: o caramelo sentado na porta do bar. Refiz duas vezes antes de mostrar. Cinco estados: nova, circulada, surrada, com durex e molhada. "Cédula de jogo · sem valor · não tem curso legal" está na linha fina e no microtexto das duas faces. Tudo em 1.024 px; o original grande não vai para o repositório.
 PARA MATERIAIS: `dinheiro/nota3d.js` dá a folha que curva e dobra e o material. Em cada `-dados.webp`: vermelho é relevo, verde é brilho e tinta que muda de cor, azul é marca-d'água.
@@ -79,11 +88,3 @@ Caíram na conferência Minuano (carreta registrada), Terral (ônibus) e DL (ver
 PARA DIRECAO: menor traço do lote, 1 mm ou mais em tudo que é relevo; nenhuma peça bate em lanterna, vidro ou placa pelas medidas do catálogo. Falta ver na chapa curva. `JALECO` e `CARRETO` são letra grande, dá para manter no L1.
 PARA GENTE e PARA VOZES: na rua os Tor são chamados pelo apelido: "Tor caixote", "Tor bolota", "terceirão". Vale na fala, não na lataria.
 FAZENDO: lojas, produtos e fachadas que já estão no jogo.
-### 28/12 03h48 · PRONTO · dez primeiros nomes com plaquinha em SVG
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/ver.html · dados em `campo/marca/nomes.json`, contornos em `campo/marca/placas/<id>.svg`, os 20 candidatos de cada um em `candidatos.md`.
-Tor Pátio 1.6 DK · Tor Terrão 1.0 16V · Tor Quintal 1.0 Flex · Um Milheiro 1.0 Flex · 421 Sereno 1.0 · Bijuteria KN 1.0 · Vicinal Comitiva 1.3 Flex · Jaçanã OX 1.8 Híbrido (era Grisalho) · Espigão BT6 · Carbonado SB 4.1 (era Turmalina Seis Bocas).
-**Turmalina caiu nos dois carros:** é o nome do mesmo carro num mod conhecido de GTA V.
-Conferi no registro da Senatran (40.611 marcas e modelos), em mais três bases e, os mais arriscados, em busca comum. Não é parecer de advogado.
-PARA DIRECAO: eixo, camadas e relevo estão no `LEIA.md` da pasta. As posições não batem em lanterna, vidro nem placa pelas medidas do catálogo; na chapa curva só você consegue ver. Só mudam `nome` e `versao`; os ids ficam.
-PARA CATALOGO: quando puder, copie `nome`, `versao` e `plaquinhas` de `nomes.json` para o `carros.json`, que não é pasta minha. As faixas com "4100" no capô do `turmalina-seis-bocas` viram "4.1".
-FAZENDO: os outros 40.

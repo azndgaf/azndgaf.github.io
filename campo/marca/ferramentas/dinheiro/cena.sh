@@ -1,0 +1,2 @@
+cd /home/claude/nota; (python3 -m http.server 8123 >/dev/null 2>&1 & echo $! >/tmp/srv); sleep 1
+for p in t d; do timeout 280 google-chrome --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --hide-scrollbars --window-size=2256,1392 --virtual-time-budget=60000 --screenshot=cena-$1-$p.png "http://localhost:8123/cena.html?c=$1&p=$p&n=${2:-48}" 2>&1 | grep -iE "error|CONSOLE" | head -5; done; kill $(cat /tmp/srv)

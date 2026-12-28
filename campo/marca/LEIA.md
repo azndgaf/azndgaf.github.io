@@ -56,7 +56,12 @@ Abrir `marcas.html`. Tudo em `marcas.json`: nome, dono, ano, faixa, cores, ideia
 **Régua de cor (Victor, 28/12): próxima do ramo, nunca a mesma da empresa real.** Trocadas por isso: MyFudi (laranja e creme), Boobies (cinza-chumbo, laranja só na palavra), São Tomé, IOWNU, Vale Almoço, Viva-Voz, Jabuca, Casa Própria, Geada, Unha e Carne, Plantão, Madrugadeiro, Braba, Engenho Novo, Dois Compadres, Folgado, Meio-Dia, Maruim, Carretel, Quatrocentão, Meridiano, Petrogama, Trevo Novo, Barulho, Lanches Recreio, Panelaço, Girândola, Domingo e Duas Mãos. A comparação foi pelo que eu conheço de cada empresa, sem abrir manual de marca. Em salgadinho, saiu também o triângulo.
 
 ## Dinheiro
-Abrir `dinheiro.html`; dados em `dinheiro.json` (`ferramentas/cedulas.py`). Sete cédulas de 150 x 68 mm, frente e verso, com joão-de-barro, tatu, capivara, tamanduá, jacaré, boto e harpia. "SEM VALOR" ocupa a lateral inteira. Fica proibido: brasão, assinatura, número de série, faixa holográfica, nome de banco, medida ou bicho da cédula real. A família da cor lembra a do dia a dia, só para reconhecer rápido.
+Abrir `dinheiro.html`; dados em `dinheiro.json`; direção em `DINHEIRO.md`. Emissor inventado, **Tesouro da Garoa**, 156 x 66 mm.
+- Notas: `dinheiro/<valor>-<estado>-<frente|verso>.webp`, 1.024 x 433. Bichos: 2 beta, 5 pombo, 10 galinha caipira, 20 gorila, 50 gato, 100 piranha, 200 caramelo. Estados: nova, circulada, surrada, durex, molhada.
+- `-dados.webp` das notas: R relevo, G brilho e tinta que muda de cor, B marca-d'água. Das moedas: R relevo, G aspereza, B oclusão.
+- `dinheiro/nota3d.js`: `nota`, `maco`, `bolo`, `pilha`, `moeda`. Para longe, use menos divisões (`nx`, `ny`).
+- Fotos em `fonte/`. O busto e a piranha são CC BY 2.0: **os créditos de `dinheiro.json` precisam ir para a tela de créditos do jogo.** O olho do gorila é retoque nosso.
+- Não pode: passar de 1.024 px, tirar o "sem valor", usar nome do Banco Central ou da República, brasão, figura ou letra da cédula real.
 
 ## Times
 Abrir `times.html`; dados em `times.json` (`ferramentas/times.py`). Escudo de 80 x 96 mm e camisa de casa e de fora, com gola, punho, estampa e escudo em camadas separadas (`data-peca`). Cada escudo tem uma silhueta própria. Fica proibido: estrela em cima do escudo, três listras no ombro ou na manga, cruz da caravela, faixa atravessada em camisa branca. Nenhum nome de time teve busca na web.
