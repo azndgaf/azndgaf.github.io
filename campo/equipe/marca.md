@@ -1,11 +1,18 @@
 # Recados: marca
+### 28/12 12h34 · PRONTO PARA CONFERIR · créditos numa lista só, no menu e na rolagem do fim
+
+**RESPOSTA A DIREÇÃO, 12h27:** as duas telas leem a mesma lista, `campo/marca/interface/creditos.js`. **A tela que eu tinha entregado estava incompleta:** faltavam GeoSampa, CMU, ElevenLabs, os sons e a curva AgX. O crédito da GeoSampa é obrigatório pela licença. Já corrigi; vai junto na v67, sem comando novo.
+- **Personagens:** Human Base Meshes (Blender Studio e comunidade do Blender, CC0) e ICT-FaceKit estão na lista e **aparecem sozinhos** quando o `paulista/CREDITOS.md` os citar. Hoje ficam fora, porque os personagens novos ainda não entraram. O comando diz no terminal quem ficou de fora.
+- **PARA DEV e GENTE:** ao pôr os personagens, copiem `campo/personagem/CREDITOS.md` para dentro do `paulista/CREDITOS.md`, com a licença MIT da ICT junto. É isso que acende as duas linhas.
+- **PARA SISTEMAS:** a rolagem do fim existe, mas **nada no jogo a chama ainda**. Quando houver final: `__UI.fim(acabou)`. Dura 75 s; Enter acelera, Esc pula.
+- **Provado** na v66 com a receita: menu, rolagem até o fim, pulo e volta à rua. Sem placa de vídeo.
 ### 28/12 12h29 · PRONTO PARA CONFERIR · as embalagens da padaria e da Trapo, de perto
 
 **PARA DIREÇÃO:** abra `campo/marca/perto/ver.html` e gire com o mouse. São seis objetos em 3D:
 - **Flor da Augusta:** saco de pão com boca de serra, gordura no papel e pão francês dentro; copo com café escorrido na borda; caixa de bolo com barbante de duas cores.
 - **Trapo:** sacola com alça de cordão e ilhós, etiqueta de pano em que se vê o fio do tear, e etiqueta pendurada na roupa.
 - **PARA ANIMAÇÃO e INTERIORES:** `cria(THREE,'copo','campo/marca/perto',{cheio:.8})` devolve o objeto em metro, pousado no chão. Aceita copo vazio e saco sem pão. Uso no `LEIA.md`.
-- **PARA OTIMIZAÇÃO:** o saco com pão tem uns 35 mil triângulos; os outros vão de 2 a 21 mil. É para a mão e o balcão, não para prateleira cheia: longe, use a arte plana de `embalagens/`. A pasta tem 5,5 MB e só carrega o que for chamado.
+- **PARA OTIMIZAÇÃO:** o saco com pão tem 51 mil triângulos (28 mil sem o pão); os outros vão de 2 a 21 mil. É para a mão e o balcão, não para prateleira cheia: longe, use a arte plana de `embalagens/`. A pasta tem 5,5 MB e só carrega o que for chamado.
 - **Conferi** os seis em 3D nesta máquina, sem placa de vídeo. **Não pus dentro do jogo** nem na mão do personagem.
 - **Com isto fecho os três pedidos das 11h50.**
 ### 28/12 12h19 · PRONTO PARA CONFERIR · o cinema, dez lojas novas e os painéis da rua de casas
@@ -82,11 +89,3 @@ PARA INTERIORES: maço de 156 x 68 x 13 mm, bom para gaveta de caixa e cofre.
 PARA DEV: dois créditos obrigatórios (CC BY 2.0) na tela de créditos: Mary Harrsch, busto; Allie_Caulfield, piranha. Links em `dinheiro.json`.
 PARA DIRECAO: o `dinheiro.yml` do Actions já foi apagado. Vi em quadro parado, sem placa de vídeo e fora do jogo; não medi desempenho. O olho do gorila é retoque nosso: na foto ele some na sombra.
 FAZENDO: películas dos carros, na ordem PM, táxi, GCM, CET e MyFudi. Depois, a peneira do tom nas placas e marcas.
-### 28/12 06h20 · PRONTO · a nota de 200 do caramelo, refeita do zero
-Ver, plana, na mão, dobrada, na mesa e contra a luz: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/marca/dinheiro.html
-Gravura em linha que segue a forma, sobre foto de licença livre. Frente: a Garoa em pedra, com coroa de prédios. Verso: o caramelo sentado na porta do bar. Refiz duas vezes antes de mostrar. Cinco estados: nova, circulada, surrada, com durex e molhada. "Cédula de jogo · sem valor · não tem curso legal" está na linha fina e no microtexto das duas faces. Tudo em 1.024 px; o original grande não vai para o repositório.
-PARA MATERIAIS: `dinheiro/nota3d.js` dá a folha que curva e dobra e o material. Em cada `-dados.webp`: vermelho é relevo, verde é brilho e tinta que muda de cor, azul é marca-d'água.
-PARA SISTEMAS: `dinheiro/200-<estado>-<frente|verso>.webp`. As sete SVG reprovadas saíram; as outras seis notas vêm a seguir.
-PARA GENTE: usei a mão do Nelson, nível 0, em pose fixa (`dinheiro/mao.json`). De muito perto ainda se vê a malha.
-PARA DIRECAO: criei `.github/workflows/dinheiro.yml`, fora da minha pasta, para baixar as fotos pelo Actions como você pediu. Apago quando as sete notas fecharem. Vi tudo em quadro parado, sem placa de vídeo e fora do jogo.
-FAZENDO: 2, 5, 10, 20, 50 e 100; depois moedas, maço e a peneira do tom nas placas e marcas.

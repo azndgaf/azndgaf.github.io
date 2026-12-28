@@ -205,8 +205,14 @@
 .ih .t-opc .faixas{width:calc(var(--u)*260);height:calc(var(--u)*11);gap:calc(var(--u)*7)}.ih .t-opc .val b{min-width:2.4ch;text-align:right;font-weight:600}
 .ih .t-opc .diz{position:absolute;left:var(--lado);bottom:var(--borda);max-width:calc(var(--u)*900);font:400 calc(var(--u)*25)/1.35 var(--texto)}
 /* créditos */
-.ih .t-cred .rolo{position:absolute;left:var(--lado);right:var(--lado);top:calc(var(--borda) + var(--u)*140);bottom:calc(var(--borda) + var(--u)*60);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
-.ih .t-cred dl{columns:2;column-gap:calc(var(--u)*90);max-width:calc(var(--u)*1500);padding-top:calc(var(--u)*50)}.ih .t-cred dl div{break-inside:avoid;padding-bottom:calc(var(--u)*30)}.ih .t-cred dt{font-size:calc(var(--u)*25);color:var(--concreto)}.ih .t-cred dd{font:400 calc(var(--u)*38)/1.22 var(--titulo);text-transform:uppercase}.ih .t-cred dd small{font:400 calc(var(--u)*21)/1.35 var(--texto);display:block;text-transform:none;color:var(--concreto)}
+.ih .t-cred .rolo{position:absolute;left:var(--lado);right:var(--lado);top:calc(var(--borda) + var(--u)*120);bottom:calc(var(--borda) + var(--u)*60);overflow:auto;scrollbar-width:none;outline:0;-webkit-mask:linear-gradient(transparent,#000 7%,#000 88%,transparent);mask:linear-gradient(transparent,#000 7%,#000 88%,transparent)}
+.ih .t-cred .cols{columns:2;column-gap:calc(var(--u)*110);max-width:calc(var(--u)*1560);padding:calc(var(--u)*56) 0 calc(var(--u)*110)}.ih .t-cred section{padding-bottom:calc(var(--u)*34)}
+.ih .t-cred h3,.ih .t-fim h3{font:600 calc(var(--u)*24)/1.2 var(--texto);color:var(--faixa)}.ih .t-cred h3{padding-bottom:calc(var(--u)*16);break-after:avoid}
+.ih .t-cred dl div{break-inside:avoid;padding-bottom:calc(var(--u)*24)}.ih .t-cred dt,.ih .t-fim dt{font-size:calc(var(--u)*24);color:var(--concreto)}.ih .t-cred dd,.ih .t-fim dd{font:400 calc(var(--u)*36)/1.2 var(--titulo);text-transform:uppercase}.ih .t-cred dd small,.ih .t-fim dd small{text-wrap:balance;font:400 calc(var(--u)*21)/1.35 var(--texto);display:block;text-transform:none;color:var(--concreto)}
+/* rolagem do fim: preto, quem fez de um lado e o quê do outro, como no cinema */
+.ih .t-fim{background:#000;overflow:hidden}.ih .t-fim.mao{overflow:auto;scrollbar-width:none}.ih .t-fim .fita{position:absolute;left:0;right:0;top:0;will-change:transform}.ih .t-fim .marca{position:static;margin:0 auto calc(var(--u)*190)}
+.ih .t-fim section{padding-bottom:calc(var(--u)*110)}.ih .t-fim h3{text-align:center;padding-bottom:calc(var(--u)*34)}.ih .t-fim dl div{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*44);padding-bottom:calc(var(--u)*30);align-items:baseline}.ih .t-fim dt{text-align:right}.ih .t-fim dd{max-width:calc(var(--u)*640)}
+.ih .t-fim .ass{font:400 calc(var(--u)*64)/1 var(--titulo);text-transform:uppercase;text-align:center;padding:50vh 0}.ih .t-fim .pe{opacity:.55}
 
 @media (prefers-reduced-motion:reduce){.ih *,.ih *::before,.ih *::after{animation:none!important;transition-duration:.01s!important}}
 .ih.calmo *,.ih.calmo *::before,.ih.calmo *::after{animation:none!important;transition-duration:.01s!important}

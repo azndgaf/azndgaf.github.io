@@ -62,3 +62,6 @@ addEventListener('keydown', (e) => { if (ui.aoTeclar(e)) e.stopImmediatePropagat
 
 ## Refazer
 `ferramentas/interface/`: `fonte.py` (letra), `icones.mjs` (ícones, com as silhuetas de `sistemas/tela/icones.js`), `fundos.py` (fotos sem a interface velha), `mapa.mjs` (mapa de exemplo), `retratos.html` (Ele e Ela da tela Personagem).
+
+## Créditos
+Lista única em `creditos.js`: o menu e a rolagem do fim leem dela. Cada linha tem uma prova, um trecho que precisa existir no `CREDITOS.md` do jogo; o `ligar-interface.mjs` deixa fora da tela o que não tem prova e escreve quais foram. Entrou material novo? Primeiro o `CREDITOS.md`, depois a linha aqui. No fim do jogo, chame `__UI.fim(acabou)`: `acabou()` roda uma vez, no fim ou no pulo; sem ela, volta ao menu.
