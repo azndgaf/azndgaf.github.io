@@ -7883,8 +7883,8 @@
 "gabarito": "escape-furado"
 },
 "extintor": {
-"nota": 8.6,
-"passa": true,
+"nota": 5.1,
+"passa": false,
 "ouviu": [
 [
 "Hiss",
@@ -7905,8 +7905,8 @@
 ],
 "certo": 0.24,
 "errado": [
-"Mechanisms",
-0.02
+"Snake",
+0.21
 ],
 "gabarito": "extintor"
 },
@@ -8247,8 +8247,8 @@
 "gabarito": "cachorro"
 },
 "camelo-mexe": {
-"nota": 6.9,
-"passa": true,
+"nota": 4.6,
+"passa": false,
 "ouviu": [
 [
 "Crackle",
@@ -8269,8 +8269,8 @@
 ],
 "certo": 0.09,
 "errado": [
-"Scrape",
-0.02
+"Crushing",
+0.09
 ],
 "gabarito": "camelo-mexe"
 },
@@ -8443,7 +8443,7 @@
 "gabarito": "gari-varre"
 },
 "papel-vento": {
-"nota": 4.6,
+"nota": 2.8,
 "passa": false,
 "ouviu": [
 [
@@ -8465,8 +8465,8 @@
 ],
 "certo": 0.07,
 "errado": [
-"Crack",
-0.06
+"Crushing",
+0.16
 ],
 "gabarito": "papel-vento"
 },

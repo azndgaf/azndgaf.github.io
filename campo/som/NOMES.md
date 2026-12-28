@@ -1,4 +1,5 @@
 # Nomes combinados: motor quebrando, vidro, fogo, pneu, chão e cidade viva
+**O Dano já escreve `c.mec.sintoma` (os nove) e `c.mec.fogo = { q, onde }`** (`carros/visor/mecanica.js`). Conferido nos dois sentidos em `teste/quebra.mjs`. `cilindro` = .5 é um cilindro morto, 1 são dois; no ouvido os dois viram uma explosão a menos em cada quatro.
 Quem manda no estado é o dono do sistema; o Som só lê. **Campo que não existir, eu deduzo do que já há no jogo (última coluna).** Ninguém precisa esperar ninguém.
 Quem lê é `campo/som/jogo/quebra.js` e `campo/som/jogo/vida.js`, ligados pelo mesmo `ligar-som.mjs`.
 
@@ -10,7 +11,7 @@ Quem lê é `campo/som/jogo/quebra.js` e `campo/som/jogo/vida.js`, ligados pelo 
 | `cilindro` | uma explosão a menos a cada quatro, sempre a mesma | o próprio motor, falhando | `efeito.falha` |
 | `fervura` | água borbulhando sob o capô; continua com o motor desligado | `agua-ferve` | `est.temp` de 104 a 122 com água |
 | `vapor` | chiado de pressão | `vapor-radiador` | `efeito.fumaca` do tipo `vapor` |
-| `escape` | ronco aberto e estouros ao aliviar | `escape-furado`, `escape-estouro` | `est.tanque` abaixo de .95 (pancada por baixo, atrás) |
+| `escape` | ronco aberto e estouros ao aliviar | `escape-furado-lenta` até 1.250 giros, `escape-furado` acima de 1.900, `escape-estouro` ao aliviar | `est.tanque` abaixo de .95 (pancada por baixo, atrás) |
 | `escapeCaido` | cano arrastando | `escape-arrasta` | `escape` acima de .8 |
 | `cambio` | arranhada na troca | `cambio-arranha` | `est.cambio` abaixo de .7 |
 | `direcao` | roda raspando na lata | `roda-raspa` | maior `est.toe`, acima de 6 graus |
@@ -29,20 +30,20 @@ Passagens de estado, tocadas uma vez: motor que funde (`est.morto`), `motor-trav
 `fogo-pega` uma vez; `fogo-pequeno` até .35, `fogo-medio` de .2 a .75, `fogo-grande` de .55 em diante, cruzando. Sem o campo, `efeito.fogo` cresce sozinho em 75 s. Fogo fora de carro: `dirigir.fogos = [{ x, y, z, q }]`. Extintor: `{ tipo: 'extintor', x, y, z, f }` com `f` em segundos.
 
 ## 4. Pneu (Dano e Física)
-`pneu-estoura` quando `est.pneu[i]` cai mais de .5 de uma vez ou `{ tipo: 'pneu', x, y, z, f, roda }`; `pneu-esvazia` enquanto murcha devagar; `pneu-murcho` rodando vazio. No calor, quem decide a hora é o Dano.
+`pneu-estoura` quando `est.pneu[i]` cai mais de .5 de uma vez ou `{ tipo: 'pneu', x, y, z, f, roda }`; `pneu-esvazia` enquanto murcha devagar; `pneu-murcho` rodando vazio; `aro-asfalto` quando a banda acaba ou a roda sai. No calor, quem decide a hora é o Dano.
 
-## 5. Chão: os nomes de `campo/fisica/terreno.js`, mais os que o pedido novo criou
-A roda diz o piso em `dirigir.estado.rodas[i].piso`; o pé usa `window.__pisoEm(x, z)`, que devolve o nome. Peço à **Obra** ou à **Física** essa função. Sem ela, uso calçada, grama do Trianon e poça, como hoje.
+## 5. Chão: os 24 nomes de `campo/fisica/pisos.js`, os do `terreno.js` e as camadas de sujeira
+Ligado (28/12): a roda lê `estado.rodas[i].piso`; o pé, e a roda sem piso, usam `window.__pisoEm(x, z)` se a Física criar, senão `obra.chao.piso(x, z)` da Obra, na Paulista e na Augusta. Emenda de placa: `V.sai.junta` da Física. Sem nada disso, uso calçada, grama do Trianon e poça.
 | Nome | Passo | Pneu |
 |---|---|---|
 | `asfalto`, `remendo`, `faixa` | concreto | asfalto |
 | `concreto` | concreto | asfalto, com `baque-junta` |
 | `calcada`, `mosaico`, `cimento`, `bloco`, `placa`, `tatil` | calçada | asfalto |
 | `ladrilho`, `granito`, `caco`, `miracema` | `passo-ladrilho` | asfalto |
-| `paralelepipedo` | calçada | `pneu-paralelo` |
-| `terra` | brita baixa | `pneu-terra` |
-| `areia` | brita | `pneu-terra` |
-| `grama` | grama | `pneu-terra` baixo |
+| `paralelepipedo` | calçada | `pneu-pedra` (mosaico, miracema, intertravado, tátil e caco: 45%; asfalto jacaré: 22%) |
+| `terra` | brita baixa | `pneu-areia` |
+| `areia` | brita | `pneu-areia` |
+| `grama` | grama | `pneu-areia` a 40% |
 | `metal` | calçada | `baque-tampa` |
 | `lama`, `poca`, `madeira`, `brita` | os que já existem | `pneu-molhado` na poça |
 Por cima do piso: `folha` toca `passo-folha` e `vidro` toca `passo-caco`; mande `{ piso, sobre }` se tiver.
@@ -52,7 +53,7 @@ Leio `cidade.rotina.lugares` (`tipo`, `x`, `z`, `abre`, `fecha`), a ladeira e `v
 | Vida | Som |
 |---|---|
 | porta de aço, na hora de abrir e de fechar | `porta-aco-sobe`, `porta-aco-desce` |
-| camelô montando, vendendo, desmontando | `camelo-monta`, `camelo-gente` |
+| camelô montando, vendendo, desmontando | `camelo-monta`, `camelo-mexe` |
 | pombo no chão e em revoada | `pombo-arrulha`, `pombo-voa` |
 | bar, boteco e lanchonete | `bar-gente`, `bar-radio` |
 | resto | `gari-varre`, `caminhao-lixo`, `cachorro`, `papel-vento`, `pinga-ar` |
