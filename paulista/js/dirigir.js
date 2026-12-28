@@ -2,12 +2,12 @@
 // O carro do jogador é um veículo do motor Jolt (js/veiculo.js): motor, câmbio, diferencial, suspensão e pneu por roda.
 // O mundo físico é montado com o que a avenida já tem: pista, calçadas, canteiro, caixas de colisão (prédios, bancas, postes) e troncos.
 // Os outros carros do trânsito entram como corpos levados pelo trânsito: o jogador bate neles, mas eles ainda não reagem (isso é a próxima versão).
-import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=54';
-import { banco } from './motoristas.js?v=54';
-import { MundoV, Carro } from './veiculo.js?v=54';
-import { fazMarcas } from './marcas.js?v=54';
-import { montaSomCarro } from './som_carro.js?v=54';
-import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=54';
+import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=55';
+import { banco } from './motoristas.js?v=55';
+import { MundoV, Carro } from './veiculo.js?v=55';
+import { fazMarcas } from './marcas.js?v=55';
+import { montaSomCarro } from './som_carro.js?v=55';
+import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=55';
 // osso do avatar que segue cada peça do boneco físico (o mesmo mapa do laboratório, js/boneco_tela.js)
 const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spine2', cabeca: 'Bip01_Head', bracoE: 'Bip01_L_UpperArm', antebracoE: 'Bip01_L_Forearm', maoE: 'Bip01_L_Hand', bracoD: 'Bip01_R_UpperArm', antebracoD: 'Bip01_R_Forearm', maoD: 'Bip01_R_Hand',
   coxaE: 'Bip01_L_Thigh', pernaE: 'Bip01_L_Calf', peE: 'Bip01_L_Foot', coxaD: 'Bip01_R_Thigh', pernaD: 'Bip01_R_Calf', peD: 'Bip01_R_Foot' };
@@ -19,7 +19,7 @@ export function fazDirigir(life, scene, U){
   const bom = [0, 0, 0], camBoa = new THREE.Vector3(); let recolocado = 0;
   let falha = '', presoT = 0, trancoT = 0, desentalou = 0;
   let Jolt = null, mundo = null, carga = null, erro = '', meu = null, dirigindo = false, est = null, tombadoT = 0, passoMs = 0;
-  let camModo = 0, camYaw = 0, camPitch = -.16, olhaT = 9, rumoCam = 0, som = null, batidas = 0, maiorBatida = 0;
+  let mergulho = 0, tranco = 0, camModo = 0, camYaw = 0, camPitch = -.16, olhaT = 9, rumoCam = 0, som = null, batidas = 0, maiorBatida = 0;
   const bonecos = [], qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), vb = new THREE.Vector3(); let ESQ = null, grupoB = 0, bonecosFeitos = 0, autoT = 0, bonecoMs = 0, piorY = 9, piorJunta = 0;
   const npc = [], sons = [], perigos = [];       // carros do trânsito que viraram corpo de verdade depois de uma batida (no máximo 8); sons a tocar; carros de que as pessoas têm de fugir
   const cin = new Map(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v = new THREE.Vector3(), um = new THREE.Vector3(1, 1, 1), eu = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -185,7 +185,7 @@ export function fazDirigir(life, scene, U){
       else { recolocado++; meu.fis.poe(clamp(bom[0], -330, 930), .3, clamp(bom[1], -100, 55), bom[2] || 0); meu.vx = meu.vz = 0; le(); c.dano = null; } }
     for (const k of cones){ const t = k.b.GetPosition(), r = k.b.GetRotation(); k.me.position.set(t.GetX(), t.GetY(), t.GetZ()); k.me.quaternion.set(r.GetX(), r.GetY(), r.GetZ(), r.GetW()); }
     { const fo = (r) => r.chao ? Math.min(1, Math.max((r.esc - .15) / .6, (r.der - 9) / 26, r.trav ? .8 : 0)) : 0;
-      marcas.passo(dt, est.rodas.map((r, i) => { const R0 = meu.fis.rodas[i], x = c.x + c.ux * R0[0] - c.uz * R0[2], z = c.z + c.uz * R0[0] + c.ux * R0[2]; return { x, z, forca: Math.max(0, fo(r)), dx: r.vx, dz: r.vz }; }), Math.min(1, U.wet.value), .17, innerHeight); }
+      marcas.passo(dt, est.rodas.map((r, i) => { const R0 = meu.fis.rodas[i], x = c.x + c.ux * R0[0] - c.uz * R0[2], z = c.z + c.uz * R0[0] + c.ux * R0[2]; return { x, z, forca: Math.max(0, fo(r), meu.fis.absAtivo && c.v > 2 ? .35 : 0), abs: meu.fis.absAtivo && !r.trav && r.der < 12, peso: (meu.fis.carga ? meu.fis.carga[i] : 0) * 4 / (9.81 * meu.fis.F.massa) || 1, dx: r.vx, dz: r.vz }; }), Math.min(1, U.wet.value), .17, innerHeight); }
     passoMs += (performance.now() - t0 - passoMs) * .05;
   }
 
@@ -204,8 +204,10 @@ export function fazDirigir(life, scene, U){
     const c = meu.c, e = est, info = meu.info; q.set(e.q[0], e.q[1], e.q[2], e.q[3]);
     camYaw = volta(camYaw + dY); camPitch = clamp(camPitch + dP, -1.1, .9); if (Math.abs(dY) + Math.abs(dP) > 1e-5) olhaT = 0; else olhaT += dt;
     if (olhaT > 1.4 && c.v > 1.5){ const k = 1 - Math.exp(-dt * 2.4); camYaw -= camYaw * k; camPitch += ((camModo ? -.04 : -.16) - camPitch) * k; }      // solta o mouse e a câmera volta para trás do carro
+    // a frente mergulha na freada (2,5 a 3 graus): a câmera de fora acompanha 40% disso; no banco, o ABS dá um tranco curto 10 vezes por segundo (recado ED)
+    v.set(1, 0, 0).applyQuaternion(q); mergulho += (Math.asin(clamp(v.y, -.2, .2)) * .4 - mergulho) * (1 - Math.exp(-dt * 9)); tranco = meu.fis.absAtivo && c.v > 2 ? tranco + dt : 0;
     if (camModo === 1){
-      const b = banco(info); v.set(b[0] + .02, b[1] + .71, b[2]).applyQuaternion(q); cam.position.set(e.x + v.x, e.y + v.y, e.z + v.z);
+      const b = banco(info); v.set(b[0] + .02, b[1] + .71, b[2]).applyQuaternion(q); cam.position.set(e.x + v.x, e.y + v.y + (tranco ? Math.sin(tranco * 62.8) * .0022 : 0), e.z + v.z);
       eu.set(camPitch, -PI / 2 + camYaw, 0); q2.setFromEuler(eu); cam.quaternion.copy(q).multiply(q2);
       eu.setFromQuaternion(cam.quaternion, 'YXZ'); return { yaw: eu.y, pitch: eu.x };
     }
@@ -214,7 +216,7 @@ export function fazDirigir(life, scene, U){
     // a câmera não atravessa prédio, banca, poste nem tronco (recado DP 2): raio do carro até ela; encurta depressa (com folga para nunca entrar na parede), volta devagar, e sobe quando fica curta para não entrar no próprio carro
     { const livre = raioCamera(ax, ay, az, px - ax, py - ay, pz - az), alvo = Math.min(1, livre); fCam += (alvo - fCam) * (1 - Math.exp(-dt * (alvo < fCam ? 26 : 2.2))); const folga = .28 / dist; if (fCam > alvo + folga) fCam = alvo + folga; camCurta = fCam;
       px = ax + (px - ax) * fCam; pz = az + (pz - az) * fCam; py = ay + (py - ay) * fCam + (1 - fCam) * 1.5; }
-    py = Math.max(py, groundH(px, pz) + .35); if (!Number.isFinite(px + py + pz + th)){ cam.position.copy(camBoa); return { yaw: cam.rotation.y, pitch: cam.rotation.x }; } camBoa.set(px, py, pz); cam.position.set(px, py, pz); cam.rotation.set(Math.atan2(ay - py, Math.hypot(ax - px, az - pz)) + .09, th, 0, 'YXZ');
+    py = Math.max(py, groundH(px, pz) + .35); if (!Number.isFinite(px + py + pz + th)){ cam.position.copy(camBoa); return { yaw: cam.rotation.y, pitch: cam.rotation.x }; } camBoa.set(px, py, pz); cam.position.set(px, py, pz); cam.rotation.set(Math.atan2(ay - py, Math.hypot(ax - px, az - pz)) + .09 + mergulho, th, 0, 'YXZ');
     return { yaw: th, pitch: cam.rotation.x };
   }
 

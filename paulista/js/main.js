@@ -1,17 +1,17 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=54';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=54';
-import { makeEnv, MODES } from './env.js?v=54';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=54';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=54';
-import { makeGround } from './ground.js?v=54';
-import { makeAtmosphere } from './atmos.js?v=54';
-import { makeLife } from './life.js?v=54';
-import { fazMotoristas } from './motoristas.js?v=54';
-import { fazVozes } from './vozes.js?v=54';
-import { fazDialogo } from './dialogo.js?v=54';
-import { fazDirigir } from './dirigir.js?v=54';
-import { montaRua } from './som_carro.js?v=54';
+import { makeSunShadow } from './shadow.js?v=55';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=55';
+import { makeEnv, MODES } from './env.js?v=55';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=55';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=55';
+import { makeGround } from './ground.js?v=55';
+import { makeAtmosphere } from './atmos.js?v=55';
+import { makeLife } from './life.js?v=55';
+import { fazMotoristas } from './motoristas.js?v=55';
+import { fazVozes } from './vozes.js?v=55';
+import { fazDialogo } from './dialogo.js?v=55';
+import { fazDirigir } from './dirigir.js?v=55';
+import { montaRua } from './som_carro.js?v=55';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -284,7 +284,7 @@ function conversa(dt){
 }
 window.__camPos = () => camera.position.clone(); window.__cam = camera;
 window.__medida = () => ({ chamadas: dbgCalls, triangulos: dbgTris, blocos: BLOCOS.map((b) => [b.k, Math.round(b.geo.index ? b.geo.index.count / 3 : 0), b.na ? 1 : 0]) });
-window.__fala = { passos(n, dt = 1 / 60){ let t = U.time.value; for (let k = 0; k < n; k++){ t += dt; update(dt, t); } }, vai(x, z, y){ P.x = x; P.z = z; P.y = groundH(x, z) + EYE; yaw = lastYaw = y; pitch = 0; vel.set(0, 0, 0); }, get pos(){ return [P.x, P.z, yaw]; }, perto: pertoAgora, abre: abreFala, escolhe: escolheFala,
+window.__fala = { passos(n, dt = 1 / 60, cada){ let t = U.time.value; for (let k = 0; k < n; k++){ t += dt; update(dt, t); if (cada) cada(k); } }, vai(x, z, y){ P.x = x; P.z = z; P.y = groundH(x, z) + EYE; yaw = lastYaw = y; pitch = 0; vel.set(0, 0, 0); }, get pos(){ return [P.x, P.z, yaw]; }, perto: pertoAgora, abre: abreFala, escolhe: escolheFala,
   get menu(){ return menuFala; }, get legenda(){ return { texto: legTxt, ligada: legOn, visivel: getComputedStyle($('legenda')).display === 'block', resta: +legT.toFixed(2) }; }, mostra: legenda, troca: trocaLegendas };
 function place(){
   let n = 'Avenida Paulista', s = `Altura do nº ${Math.round((1578 + P.x) / 2) * 2 + (P.z < 0 ? 1 : 0)} · lado ${P.z < 0 ? 'ímpar (Trianon)' : 'par (MASP)'}`;
@@ -693,10 +693,10 @@ function start(d){
   resolvePronto(Promise.all([assetsReady, retratos, life.carsReady, sentados, life.carsReady.then(() => life.cars && life.cars.perto)]));
   if (STILL){
     window.__frame = (t, pose) => { if (pose){ P.set(pose[0], pose[1], pose[2]); yaw = lastYaw = pose[3]; pitch = pose[4]; fly = pose[1] > 2.2; } for (let i = 0; i < 3; i++) update(.016, t + i * .016); composer.render(); place(); };
-    window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra, tp };
+    window.__dbg = { U, scene, ground, composer, renderer, THREE, env, life, sombra, tp };
     Promise.all([assetsReady, retratos, life.carsReady, sentados]).then(() => { window.__ready = true; });
   } else {
-    window.__dbg = { scene, ground, composer, renderer, THREE, env, life, sombra, tp };
+    window.__dbg = { U, scene, ground, composer, renderer, THREE, env, life, sombra, tp };
     requestAnimationFrame((now) => { loop(now); loadTxt = ` · carregou em ${((performance.now() - T0) / 1000).toFixed(1).replace('.', ',')} s`; });
   }
 }

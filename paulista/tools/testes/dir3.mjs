@@ -34,8 +34,8 @@ await tecla('Space', true); await anda(120); await tecla('Space', false); await 
 const b2 = await E(() => { const o = window.__o, d = window.__dirigir.d; return { fora: !!o.fora, din: !!o.din, kmh: +(o.v * 3.6).toFixed(1), z: +o.z.toFixed(1), y: o.yF, batidosAgora: d.batidos.length, estado: (d.batidos.find((m) => m.c === o) || {}).estado }; });
 ok('depois de 14 s o atingido voltou para o trânsito ou ficou parado de pisca-alerta', (!b2.fora && !b2.din) || b2.estado === 'batido', b2);
 // carro largado na faixa: o trânsito contorna
-await page.keyboard.press('KeyF'); await anda(60 * 30); const tr = await E(() => { const L = window.__dbg.life, me = window.__dirigir.d.meu, v = L.vehicles.filter((c) => !c.fora); return { contornaram: L.desvios, andando: v.filter((c) => c.v > 2).length, de: v.length, presosAtras: v.filter((c) => c.atrasDe === me && c.v < .5).length, meuZ: +me.z.toFixed(1) }; });
-ok('30 s com o meu carro largado na faixa: o trânsito segue contornando', tr.contornaram >= 1 && tr.presosAtras <= 2, tr);
+await page.keyboard.press('KeyF'); await anda(60 * 60); const tr = await E(() => { const L = window.__dbg.life, me = window.__dirigir.d.meu, v = L.vehicles.filter((c) => !c.fora); return { contornaram: L.desvios, andando: v.filter((c) => c.v > 2).length, de: v.length, presosAtras: v.filter((c) => c.atrasDe === me && c.v < .5).length, meuZ: +me.z.toFixed(1) }; });
+ok('60 s (um ciclo inteiro do semáforo) com o meu carro largado na faixa: o trânsito segue contornando', tr.contornaram >= 1 && tr.presosAtras <= 2, tr);
 // pessoas: carro na calçada, no meio de quem anda
 await page.keyboard.press('KeyF'); await anda(3);
 const pp = await E(() => { const L = window.__dbg.life, d = window.__dirigir.d; if (!d.dirigindo) window.__dirigir.entra(d.meu); d.estaciona(d.meu, -150, 19.4, 0); return { dirigindo: d.dirigindo, antes: [L.atropelados, L.fugas] }; });
