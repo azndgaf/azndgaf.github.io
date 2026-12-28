@@ -4,25 +4,26 @@ fonte/LISTA: 'nome origem id [lado_m]'; baixa a versão 2K, reduz, confere a eme
 import io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile, numpy as np
 from PIL import Image, ImageDraw
 F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','fonte')
-def pega(u,n=3):
+def pega(u,n=3,t=45):
     for i in range(n):
-        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Cr1meHed1ondo/1.0 (jogo gratuito; github.com/azndgaf)'}),timeout=120).read()
-        except Exception as e: er=e; time.sleep(2+3*i)
+        t0=time.time()
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Cr1meHed1ondo/1.0 (jogo gratuito; github.com/azndgaf)'}),timeout=t).read()
+        except Exception as e: er=e; print('tentativa',i,round(time.time()-t0,1),'s',u[:110],repr(e)[:120],flush=True); time.sleep(1+2*i)
     print('FALHOU',u,er); return None
 def linhas(a): p=os.path.join(F,a); return [l.split('#')[0].strip() for l in open(p) if l.split('#')[0].strip()] if os.path.exists(p) else []
 def busca():
     L=linhas('BUSCA'); C=[]
     if not L: return
-    ph=json.loads(pega('https://api.polyhaven.com/assets?t=textures') or b'{}')
+    ph=json.loads(pega('https://api.polyhaven.com/assets?t=textures') or b'{}'); print('polyhaven',len(ph),flush=True)
     for q in L:
-        r=json.loads(pega('https://ambientcg.com/api/v2/full_json?type=Material&limit=60&include=displayData,dimensionsData,imageData&q='+urllib.parse.quote(q)) or b'{}')
+        r=json.loads(pega('https://ambientcg.com/api/v2/full_json?type=Material&limit=60&include=displayData,dimensionsData,imageData&q='+urllib.parse.quote(q)) or b'{}'); print(q,'ambientcg',len(r.get('foundAssets',[])),flush=True)
         for a in r.get('foundAssets',[]):
             im=a.get('previewImage') or {}; C.append(dict(q=q,o='ambientcg',id=a['assetId'],dim=[a.get('dimensionX'),a.get('dimensionY')],mini=im.get('256-PNG') or im.get('256-JPG-FFFFFF') or next(iter(im.values()),None)))
         for i,a in ph.items():
             if q.lower() in (i+' '+' '.join(a.get('tags',[])+a.get('categories',[]))).lower(): C.append(dict(q=q,o='polyhaven',id=i,dim=a.get('dimensions'),mini=f'https://cdn.polyhaven.com/asset_img/thumbs/{i}.png?width=256&height=256'))
     vis=set(); C=[c for c in C if not ((c['o'],c['id']) in vis or vis.add((c['o'],c['id'])))]; json.dump(C,open(f'{F}/candidatos.json','w'),indent=0); print(len(C),'candidatos')
     from concurrent.futures import ThreadPoolExecutor
-    ims=list(ThreadPoolExecutor(8).map(lambda c:pega(c['mini'],2) if c['mini'] else None,C)); n=70
+    ims=list(ThreadPoolExecutor(8).map(lambda c:pega(c['mini'],1,15) if c['mini'] else None,C)); n=70
     for k in range(0,len(C),n):
         S=Image.new('RGB',(10*200,7*216),(40,40,40)); d=ImageDraw.Draw(S)
         for i,(c,b) in enumerate(zip(C[k:k+n],ims[k:k+n])):
