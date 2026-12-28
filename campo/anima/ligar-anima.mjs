@@ -1,12 +1,12 @@
 // Encaixa a animação nova no jogo. Um comando; nada muda no jogo sem ?anima=nova no endereço.
 //   node campo/anima/ligar-anima.mjs PASTA/paulista          (muda no lugar; --ver só confere; --padrao liga sempre, e aí ?anima=velha desliga)
-// Mexe em js/people.js, js/gente.js e js/main.js (corpo do jogador e tomar o carro). Se a missão do Sistemas (ligar-ciclo.mjs) já estiver no jogo, mexe também em js/rua/missao.js e js/rua/ciclo.js:
+// Mexe em js/people.js, js/gente.js, js/main.js (corpo do jogador e tomar o carro) e js/cars.js (porta aberta). Se a missão do Sistemas (ligar-ciclo.mjs) já estiver no jogo, mexe também em js/rua/missao.js e js/rua/ciclo.js:
 // rode este DEPOIS do ligar-ciclo.mjs. Com o ligar-rua.mjs e o ligar-obra.mjs a ordem não importa. Rodar de novo completa o que faltou.
 // Cada troca é por texto. Se a versão nova tiver mudado um trecho, diz qual e NÃO GRAVA NADA. Rodar duas vezes não faz mal: só atualiza a pasta js/anima/.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { assa, LONGE } from './jogo/assa.mjs';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), P = path.resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) || 'paulista'), VER = process.argv.includes('--ver'), J = (f) => path.join(P, 'js', f);
 for (const f of ['people.js', 'gente.js', 'main.js', 'shared.js']) if (!fs.existsSync(J(f))){ console.error('Não achei ' + J(f)); process.exit(1); }
-const MARCA = { 'people.js': 'ANIMA_M', 'gente.js': 'CLIPS.arquivo', 'main.js': 'anima/jogador.js', 'rua/missao.js': '__tomar', 'rua/ciclo.js': '__tomar' }, txt = {}; for (const f in MARCA) if (fs.existsSync(J(f))) txt[f] = fs.readFileSync(J(f), 'utf8');
+const MARCA = { 'people.js': 'ANIMA_M', 'gente.js': 'CLIPS.arquivo', 'main.js': 'anima/jogador.js', 'cars.js': 'c.portaV', 'rua/missao.js': '__tomar', 'rua/ciclo.js': '__tomar' }, txt = {}; for (const f in MARCA) if (fs.existsSync(J(f))) txt[f] = fs.readFileSync(J(f), 'utf8');
 const v = (txt['people.js'].match(/shared\.js\?v=(\d+)/) || [0, '64'])[1], ja = Object.fromEntries(Object.keys(txt).map((f) => [f, txt[f].includes(MARCA[f])])), novos = Object.keys(txt).filter((f) => !ja[f]);
 const COND = ["get('anima') === 'nova'", "get('anima') !== 'velha'"], padrao = process.argv.includes('--padrao') || txt['people.js'].includes(COND[1]), liga = `new URLSearchParams(location.search).${COND[+padrao]}`;
 const T = [
@@ -37,6 +37,7 @@ const T = [
   ['main.js', 'passo da cena', 'passoDirigir(dt); passoCorpo(dt);', (m) => m + ' if (window.__tomar) window.__tomar.passo(dt);'],
   ['main.js', 'tecla F', 'function teclaF(){ ', (m) => m + 'if (window.__tomar && window.__tomar.tecla()) return; '],
   ['main.js', 'sair do carro', "$('veloc').style.display = 'none'; MOTOR.esconde(); return true;", (m) => m.replace('return true;', 'if (window.__tomar) window.__tomar.saiu(dirigir.meu); return true;')],
+  ['cars.js', 'porta aberta em carro sem batida', 'd < 2 && c.golpes && c.golpes.length && lataria(', () => 'd < 2 && c.golpes && (c.golpes.length || c.portaV) && lataria('],
   ['rua/missao.js', 'começo da cena', "if (a.tipo === 'tomando'){ vaga = R.vagaDe(a.carro);", (m) => m + ' if (vaga && globalThis.__tomar) globalThis.__tomar.comeca(vaga, { cena: a.clipe, reacao: a.reacao, vit: a.vit, regra: true });'],
   ['rua/ciclo.js', 'quem dirigia', 'dura: e.t, carro: c.id,', (m) => m + ' vit: vit ? vit.id : 0,'],
   ['rua/ciclo.js', 'a cena fecha com a animação', '(cena.tf -= dt) <= 0', (m) => m + ' && !(globalThis.__tomar && globalThis.__tomar.segura)'],
