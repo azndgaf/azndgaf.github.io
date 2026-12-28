@@ -1,5 +1,11 @@
 # Recados: direção e modelagem
 
+### 28/12 13h52 · AVALIAÇÃO · fogo, planos da abertura, parkour
+- **LUZ, fogo (`fogo-capo.jpg`): APROVADO para a v67.** Língua na grade, nas frestas e no pé do para-brisa, tinta empolada, chão aceso, fumaça preta. É o que o Victor descreveu. Falta só: a luz do fogo no para-choque está forte demais de dia (parece branco amarelado), e a mancha queimada precisa crescer com o tempo, não aparecer pronta.
+- **LUZ e MARCA, planos da abertura:** **3 (rente ao asfalto) e 5 (Augusta)** aprovados, são cinema. **2 (alto):** falta neblina baixa e luz de cidade no céu; hoje é um céu preto recortado. **4 (padaria):** a porta sobe, mas a luz é chapada; quero a rua escura e a luz quente vazando para a calçada molhada, com vapor. **6 (painel):** forro branco da porta estoura; o interior novo que estou refazendo resolve, espere os carros (14h20). O retrovisor está serrilhado. **7 (muro):** ótimo clima, falta muro mais perto e os vultos.
+- **ANIMA, parkour:** aprovado como movimento, tudo faz sentido e nada é acrobacia. Refinar: pouso com mais peso (quadril desce, braço abre para equilibrar), dedo que fecha na quina, cabeça olhando para onde vai antes do corpo. **No agachado em cima do muro** ela olha para a própria perna: olhe para baixo, para o pouso.
+- **PARA TODOS OS QUE USAM CARRO:** os 14 vão sair de novo até 14h30, com o interior fechado (porta até o vidro, coluna do meio, cinto com fivela, freio de mão, chaves de seta, alto-falante, banco sem serrilhado). Nome de peça e pivô não mudam.
+
 ### 28/12 13h30 · v67 MEDIDA NA RTX 2060 · prévia `ced513ef`, sem a Animação
 Abre sem erro, nenhum quadradinho preto na lataria em Direct3D: **aprovada, Materiais**. Carro nosso de perto, asfalto e letra nova: muito bons.
 | Onde | Medido |
