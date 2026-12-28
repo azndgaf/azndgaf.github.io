@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paulista ao vivo</title>
+<title>Cr1me Hed1ondo · São Paulo</title>
 <meta name="claude:search" content="Cena 3D navegável da Avenida Paulista em uma noite de chuva, feita em Three.js. Você anda em primeira pessoa ou voa em modo drone pelo quarteirão do MASP, com o Parque Trianon e o prédio da FIESP, asfalto molhado refletindo faróis e letreiros, neblina e relâmpagos. Passeio virtual, walking simulator, demo de cidade em WebGL.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Um mundo só: noite. Tema único por escolha. Layout: canvas em tela cheia, HUD nos cantos. */
 :root{
@@ -68,7 +66,7 @@ body.in:not(.cmd) #keys,body.in:not(.cmd) #bars,body.in:not(.cmd) #stats,body.in
 .zap .fo{grid-row:1/3;width:42px;height:42px;border-radius:50%;background:#465861 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23465861'/%3E%3Ccircle cx='21' cy='16.5' r='7.6' fill='%238fa2ab'/%3E%3Cpath d='M5.5 42c0-10.5 6.6-15.4 15.5-15.4S36.5 31.5 36.5 42z' fill='%238fa2ab'/%3E%3C/svg%3E") center/cover}.zap b{font-weight:600}.zap .cb{display:flex;justify-content:space-between;gap:10px}.zap time{color:#8a989f;font-size:12.5px}.zap p{margin:0;color:#c9d1d5}.zap kbd{font:600 14px/1 var(--body);color:#0f1518;background:#e9edef;border-radius:5px;padding:3px 8px;box-shadow:0 2px 0 #97a3a8;margin:0 2px}
 @media(prefers-reduced-motion:reduce){.zap{transition:opacity .25s;transform:none}.zap.bz{animation:none}}
 #mode{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px #000}
-body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit,body:not(.in) #wx{visibility:hidden}
+body:not(.in) #bars,body:not(.in) #place,body:not(.in) #keys,body:not(.in) #stats,body:not(.in) #credit,body:not(.in) #wx{visibility:hidden}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:min(560px,70vw);background:rgba(7,9,14,.86);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.4;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
 /* conversa com quem passa: dica e escolha */
 #veloc{position:fixed;right:22px;bottom:92px;display:none;z-index:4;background:rgba(7,9,14,.72);border:1px solid var(--line);border-radius:12px;padding:8px 14px 10px;color:var(--ink);font-family:var(--display);min-width:150px;text-align:right}
@@ -148,46 +146,52 @@ body.nohud .zap,body.nohud #ajuda,body.nohud #hud,body.nohud #dbg,body.nohud #be
 <pre id="bench" aria-label="Resultado do benchmark"></pre>
 
 <style>
-#start{position:fixed;inset:0;display:grid;place-items:safe center;overflow:auto;padding:24px;background:linear-gradient(180deg,rgba(5,6,10,.25),rgba(5,6,10,.78))}
-#card{max-width:440px;width:100%}
-#card .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-#card h1{font-family:var(--display);font-weight:700;font-size:clamp(52px,11vw,88px);line-height:.9;text-transform:uppercase;margin:10px 0 14px;text-wrap:balance}
-#card h1 em{font-style:normal;color:var(--red)}
-#card p{margin:0 0 20px;color:var(--dim);font-size:16px;line-height:1.5;max-width:36ch}
-#quem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-size:15px;color:var(--dim)}#quem button{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font:500 15px var(--body);cursor:pointer}#quem button[aria-pressed=true]{background:var(--ink);color:#0b0d13}
-#go{background:var(--red);border:0;border-radius:8px;padding:14px 26px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
-#go:hover{filter:brightness(1.12)}
-#card ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:6px;font-size:14px;color:var(--dim)}
-#card li b{color:var(--ink);font-weight:500;display:inline-block;min-width:92px}
-#card li b:not(:first-child){min-width:0}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(assets/fontes/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(assets/fontes/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(assets/fontes/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(assets/fontes/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(assets/fontes/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:700;font-display:swap;src:url(assets/fontes/big-shoulders-display-latin-700-normal.woff2) format("woff2")}
+/* abertura por cima de tudo; ao terminar, some e a cidade aparece */
+#abertura{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:#000;opacity:1;transition:opacity 1.2s ease}#abertura.some{opacity:0;pointer-events:none}
+body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{visibility:hidden}
+/* tela de entrada: o título do jogo e a cidade ao vivo atrás */
+#start{--g:clamp(20px,5vw,72px);position:fixed;inset:0;display:grid;align-items:safe end;overflow:auto;padding:var(--g);background:linear-gradient(90deg,rgba(6,9,13,.82),rgba(6,9,13,.35) 46%,transparent 72%),linear-gradient(0deg,rgba(6,9,13,.6),transparent 45%)}
+#card{max-width:560px;width:100%}
+#card .logo{display:grid;grid-template-columns:auto auto auto;width:max-content;margin:0;font:900 clamp(56px,14vh,132px)/.84 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4f2ec}
+#card .logo span:nth-child(3n+1){justify-self:end}#card .logo i{height:.74em;display:grid;place-items:center;padding:0 .05em;align-self:center}#card .logo i::before{content:"";height:.8em;aspect-ratio:116/620;background:url(assets/menu/municao.webp) center/100% 100% no-repeat}
+#card .marca{width:max-content}#card .sub{display:flex;justify-content:space-between;font:700 clamp(20px,3.6vh,32px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;color:#aab3bd;margin:.55em 0 clamp(22px,6vh,58px)}
+#go{position:relative;display:flex;align-items:center;gap:16px;background:none;border:0;padding:8px 0;font:600 clamp(26px,4.6vh,38px)/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#f4f2ec;cursor:pointer;transition:transform .22s cubic-bezier(.22,.8,.24,1)}
+#go i{width:40px;height:16px;display:grid;place-items:center}#go i::before{content:"";width:9px;height:42px;margin:-13px 0;background:url(assets/menu/municao.webp) center/100% 100% no-repeat;transform:rotate(90deg)}
+#go:hover,#go:focus-visible{transform:translateX(12px)}
+#quem{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:14px 0 0 56px;font:600 19px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#8d97a1}#quem button{background:none;color:#8d97a1;border:0;border-bottom:2px solid transparent;padding:6px 2px;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}#quem button:hover{color:#f4f2ec}#quem button[aria-pressed=true]{color:#f4f2ec;border-bottom-color:#f5b800}
+#card .cred{margin:clamp(20px,5vh,44px) 0 0;font-size:13px;line-height:1.5;color:#8d97a1;text-wrap:balance}#card .cred a{color:inherit}
+#go:focus-visible{outline:none}#quem button:focus-visible{outline:2px solid #f5b800;outline-offset:4px}
 /* tela baixa (celular deitado): cabe tudo, com o botão Entrar sempre à vista */
-@media (max-height:620px){#start{padding:12px 24px}#card h1{font-size:clamp(34px,13vh,60px);margin:4px 0 6px}#card p{display:none}#quem{margin:0 0 10px}#go{padding:9px 22px;font-size:19px}#card ul{margin:12px 0 0;gap:3px;font-size:13px}body:not(.in) #bars,body:not(.in) #carga{opacity:.25}}
+@media (max-height:480px){#start{padding:16px 24px}#card .logo{font-size:19vh}#card .sub{margin:.4em 0 3vh;font-size:16px}#quem{margin-top:6px}#card .cred{margin-top:3vh;font-size:12px}}
 #err{display:none;margin-top:16px;color:#ffb3b3;font-size:14px}
 </style>
 <div id="start">
   <div id="ver" class="ver"></div>
   <div id="card">
-    <div class="kicker">São Paulo · Avenida Paulista</div>
-    <h1>Paulista <em>ao vivo</em></h1>
-    <p>O quarteirão do MASP, o Parque Trianon e a FIESP numa noite de tempestade, ou na hora e no tempo que faz agora em São Paulo. Ande pela calçada ou voe de drone por cima.</p>
-    <div id="quem" role="group" aria-label="Voz do seu personagem"><span>Seu personagem fala com voz de</span><button type="button" data-quem="jogador" aria-pressed="true">homem</button><button type="button" data-quem="jogadora" aria-pressed="false">mulher</button></div>
-    <button type="button" id="go">Entrar</button>
-    <ul>
-      <li><b>WASD</b> andar, com o mouse ou as setas para olhar</li>
-      <li><b>Shift</b> correr</li>
-      <li><b>F</b> entrar no carro mais próximo e sair · no carro: <b>W S A D</b>, <b>Espaço</b> freio de mão, <b>V</b> câmera</li>
-      <li><b>Z</b> alternar a pé e drone (Q/E desce e sobe)</li>
-      <li><b>1 a 6</b> teleporte: MASP, vão, FIESP, Trianon, aérea, Augusta</li>
-      <li><b>No celular</b> arraste à esquerda para andar, à direita para olhar</li>
-    </ul>
+    <div class="marca"><h1 class="logo" aria-label="Cr1me Hed1ondo"><span>CR</span><i></i><span>ME</span><span>HED</span><i></i><span>ONDO</span></h1>
+    <div class="sub" aria-label="São Paulo"><span>S</span><span>ã</span><span>o</span><span class="v"></span><span>P</span><span>a</span><span>u</span><span>l</span><span>o</span></div></div>
+    <button type="button" id="go"><i aria-hidden="true"></i>Entrar na rua</button>
+    <div id="quem" role="group" aria-label="Seu personagem"><span>Jogar como</span><button type="button" data-quem="jogador" aria-pressed="true">Ele</button><button type="button" data-quem="jogadora" aria-pressed="false">Ela</button></div>
+    <div class="cred">Criação, roteiro e direção: Victor Asen · Produção: Asen Studios · <a href="CREDITOS.md" target="_blank" rel="noopener">créditos e licenças</a></div>
     <div id="err">Seu navegador não conseguiu iniciar o WebGL 2. Tente no Chrome ou Edge atualizado, com aceleração de hardware ligada.</div>
   </div>
 </div>
+<script>
+// abertura: entra em toda visita normal; endereços de teste e ?entrar=1 passam direto
+(() => { const q = new URLSearchParams(location.search); if (['entrar', 'teste', 'bench', 'diag', 'carro', 'still', 'atlas'].some((k) => q.get(k) !== null) || q.get('abertura') === '0') return;
+  const f = document.createElement('iframe'); f.id = 'abertura'; f.title = 'Abertura de Cr1me Hed1ondo'; f.allow = 'autoplay; fullscreen'; f.src = 'assets/abertura/index.html'; document.body.classList.add('abrindo'); document.body.append(f); })();
+</script>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<script type="module" src="js/main.js?v=58"></script>
+<script type="module" src="js/main.js?v=59"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -197,13 +201,13 @@ body.nohud .zap,body.nohud #ajuda,body.nohud #hud,body.nohud #dbg,body.nohud #be
   // jogável: a barra avisa e fica discreta; o resto continua chegando por baixo
   window.__podeJogar = () => { joga = tempo.jogavel = Math.round((performance.now() - T0) / 100) / 10; const t = document.getElementById('cargaTxt'); if (!t.textContent.startsWith('Tudo')) t.textContent = 'Pode jogar · chegando os detalhes'; };
   window.__carga = (fase, feito, total) => { f[fase] = Math.max(f[fase], total ? Math.min(1, feito / total) : 1); if (f[fase] >= 1 && tempo[fase] === undefined) tempo[fase] = Math.round((performance.now() - T0) / 100) / 10; const t = f.cenario * peso.cenario + f.carros * peso.carros + f.pessoas * peso.pessoas, el = document.getElementById('carga');
-    document.getElementById('cargaBar').style.width = Math.round(t * 100) + '%'; const falta = ['cenario', 'carros', 'pessoas'].find((k) => f[k] < 1);
+    document.getElementById('cargaBar').style.width = Math.round(t * 100) + '%'; window.__cargaTotal = t; const falta = ['cenario', 'carros', 'pessoas'].find((k) => f[k] < 1);
     const seg = (v) => String(v).replace('.', ',') + ' s';
     document.getElementById('cargaTxt').textContent = falta ? (joga ? 'Pode jogar · chegando os detalhes' : nome[falta]) + ' · ' + Math.round(t * 100) + '%' : 'Tudo carregado · jogável em ' + seg(joga) + ' · cenário ' + seg(tempo.cenario) + ' · carros ' + seg(tempo.carros) + ' · pessoas ' + seg(tempo.pessoas); if (!falta) setTimeout(() => el.classList.add('pronto'), 8000); }; })();
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 58;
+window.__VERSAO__ = 59;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

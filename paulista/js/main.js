@@ -1,20 +1,21 @@
 // Monta tudo: renderizador, pós-processamento, qualidade dinâmica, jogador (a pé e drone), som e o laço principal.
-import { makeSunShadow } from './shadow.js?v=58';
-import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=58';
-import { makeEnv, MODES } from './env.js?v=58';
-import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=58';
-import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=58';
-import { makeGround } from './ground.js?v=58';
-import { makeAtmosphere } from './atmos.js?v=58';
-import { makeLife } from './life.js?v=58';
-import { fazMotoristas } from './motoristas.js?v=58';
-import { fazVozes } from './vozes.js?v=58';
-import { fazCorpo } from './corpo.js?v=58';
-import { livre as raioLivre, braco, PE } from './camera3.js?v=58';
-import { fazDica } from './dica.js?v=58';
-import { fazDialogo } from './dialogo.js?v=58';
-import { fazDirigir } from './dirigir.js?v=58';
-import { montaRua } from './som_carro.js?v=58';
+import { makeSunShadow } from './shadow.js?v=59';
+import { THREE, L, PARK, METRO, NOISE, FOG, U, boxes, trees, groundH, std, vendedores, JAN, MUNDO } from './shared.js?v=59';
+import { makeEnv, MODES } from './env.js?v=59';
+import { pedeTodosCeus, assetsReady, pbr } from './assets.js?v=59';
+import { buildCity, vents, updateTrees, atualizaBlocos, BLOCOS } from './city.js?v=59';
+import { makeGround } from './ground.js?v=59';
+import { makeAtmosphere } from './atmos.js?v=59';
+import { makeLife } from './life.js?v=59';
+import { fazMotoristas } from './motoristas.js?v=59';
+import { fazVozes } from './vozes.js?v=59';
+import { fazCorpo } from './corpo.js?v=59';
+import { livre as raioLivre, braco, PE } from './camera3.js?v=59';
+import * as ABRE from './abertura.js?v=59';
+import { fazDica } from './dica.js?v=59';
+import { fazDialogo } from './dialogo.js?v=59';
+import { fazDirigir } from './dirigir.js?v=59';
+import { montaRua } from './som_carro.js?v=59';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -253,6 +254,7 @@ let andaDesde = 0, avisouH = false;
 function avisaH(){ if (avisouH || !entered || !window.__jogavel) return; if (document.body.classList.contains('cmd')){ avisouH = true; return; } if (!andaDesde) andaDesde = performance.now(); if (performance.now() - andaDesde < 4000) return; avisouH = true;
   DICA.mostra({ de: 'Número desconhecido', html: touch ? 'Tá perdido? Toca no <kbd>?</kbd> que eu te mostro os comandos.' : 'Tá perdido? Aperta <kbd>H</kbd> que eu te mostro os comandos.', seg: 10 }); }
 if (Q.get('cmd') === '1') trocaComandos(true); $('ajuda').addEventListener('click', () => trocaComandos()); if (!Q.get('teste')) setInterval(avisaH, 250);
+window.__abre = ABRE; ABRE.terminou.then(() => { last = performance.now() / 1000; const g = $('go'); if (!entered && g) g.focus({ preventScroll: true }); });
 window.__dirigir = { get d(){ return dirigir; }, entra(c){ return entraNoCarro(c || dirigir.maisPerto(P.x, P.z)); }, sai: saiDoCarro, f: teclaF, tecla(k, on){ keys[k] = !!on; }, get P(){ return [P.x, P.y, P.z, yaw, pitch]; } };
 function movePlayer(dt){
   const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x;
@@ -593,7 +595,18 @@ async function runBench(){
   lines.push('O fps nunca passa da taxa do monitor; quando ele encosta nela, compare pelo tempo de GPU (16,6 ms = 60 fps).', 'Tecla B repete. Tecla H esconde os painéis. Os mesmos números ficam em window.__bench.');
   el.textContent = lines.join('\n');
 }
+// enquanto a abertura passa, a cidade não é desenhada a 60 quadros: só alguns quadros de aquecimento, em momento sem filme (ver js/abertura.js)
+let aquece = 0, tAquece = 0, prontoJa = false;
+function seguraAbertura(now){
+  if (!ABRE.abre.ativa) return false; ABRE.progresso(Math.min(.99, window.__cargaTotal || 0)); const f = ABRE.fase(), calmo = f === 'espera' || f === 'letras' || f === 'artes';
+  // tudo carregado: seis quadros espaçados (compila, envia texturas e assenta a cena) e aí o título pode entrar
+  if (tudoPronto && !prontoJa && calmo && now - tAquece > 220){ tAquece = now; if (++aquece >= 6){ prontoJa = true; setTimeout(() => ABRE.pronto(), 60); } last = now / 1000 - .016; return false; }
+  // um quadro antes, assim que os carros chegam, para dividir o trabalho
+  if (!tudoPronto && window.__jogavel && aquece === 0 && calmo){ aquece = 1; last = now / 1000 - .016; return false; }
+  return true;
+}
 function loop(now){
+  if (seguraAbertura(now)){ setTimeout(() => requestAnimationFrame(loop), 90); return; }
   const t = now / 1000, raw = t - last, dt = Math.min(.05, raw || .016); last = t;
   renderer.info.reset();
   tReflQ = tCenaQ = 0;
@@ -702,7 +715,7 @@ function start(d){
   document.querySelectorAll('#nav [data-go]').forEach((b) => b.addEventListener('click', () => { if (!entered) $('go').click(); goTo(b.dataset.go); }));
   $('dica').addEventListener('click', () => { abreFala(); canvas.focus(); }); $('dicaCarro').addEventListener('click', () => { teclaF(); canvas.focus(); });
   for (const b of document.querySelectorAll('[data-quem]')){ const marca = () => { for (const x of document.querySelectorAll('[data-quem]')) x.setAttribute('aria-pressed', String(x.dataset.quem === dialogo.est.personagem)); }; marca(); b.addEventListener('click', () => { dialogo.troca(b.dataset.quem); try { localStorage.setItem('paulista-personagem', b.dataset.quem); } catch (e) { /* vale só agora */ } marca(); }); }
-  $('go').addEventListener('click', () => { entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch && !mouseFree){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
+  $('go').addEventListener('click', () => { ABRE.cala(); entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; startAudio(); canvas.focus(); if (!touch && !mouseFree){ try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
   if (touch) $('keys').textContent = 'Arraste à esquerda para andar e à direita para olhar';
   if (Q.get('debug') === '1') setDebug(true);
   if ((Q.get('entrar') === '1' || Q.get('bench') === '1' || Q.get('teste')) && !entered){ entered = true; document.body.classList.add('in'); $('start').style.display = 'none'; }

@@ -1,11 +1,11 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { casca, resumo, GLSL_DANO } from './dano.js?v=58';
-import { THREE, U, lit, JAN } from './shared.js?v=58';
-import { banco } from './motoristas.js?v=58';
+import { casca, resumo, GLSL_DANO } from './dano.js?v=59';
+import { THREE, U, lit, JAN } from './shared.js?v=59';
+import { banco } from './motoristas.js?v=59';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { liberaFotos } from './assets.js?v=58';
-import { abrePac } from './pac.js?v=58';
+import { liberaFotos } from './assets.js?v=59';
+import { abrePac } from './pac.js?v=59';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], DEGRAU = [45, 120, 350], FAIXA = 10, SOME = [312, 344];      // troca de degrau a 45, 120 e 350 m, ao longo de 10 m em que os dois modelos aparecem juntos, pontilhados; na ponta do trecho o carro se desfaz entre x 312 e 344
@@ -241,6 +241,6 @@ export async function makeCars(scene, veh){
     },
     // passada do reflexo do chão: nenhum modelo detalhado, todos os carros no modelo leve
 reflexo(dentro){ for (const m of modelos){ if (m.nr === undefined) continue; m.niveis.forEach((v, d) => { const n = d === 2 ? (dentro ? m.nr : v.n) : d === 3 ? v.n : (dentro ? 0 : v.n); if (v.op) v.op.count = n; if (v.vi) v.vi.count = n; }); } },
-    get latarias(){ return vivas; }, stats(){ const q = [0, 0, 0, 0]; let t = 0; for (const m of modelos) m.niveis.forEach((v, d) => { q[d] += v.n; t += v.n * (tris(v.op) + tris(v.vi)); }); return { perto: q[0], longe: q[1] + q[2] + q[3], degraus: q, tris: Math.round(t) }; },
+    get latarias(){ return vivas; }, geometria(k, d){ const v = modelos[k].niveis[d]; return { op: v.op && v.op.geometry, vi: v.vi && v.vi.geometry }; }, stats(){ const q = [0, 0, 0, 0]; let t = 0; for (const m of modelos) m.niveis.forEach((v, d) => { q[d] += v.n; t += v.n * (tris(v.op) + tris(v.vi)); }); return { perto: q[0], longe: q[1] + q[2] + q[3], degraus: q, tris: Math.round(t) }; },
   };
 }

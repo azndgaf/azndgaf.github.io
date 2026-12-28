@@ -8,7 +8,7 @@ page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !t.i
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)$/);
   if (m) return route.fulfill({ path: path.join(base, 'node_modules/three', m[1]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:8767')) return route.continue(); return route.abort(); });
-await page.goto('http://localhost:8767/index.html');
+await page.goto('http://localhost:8767/index.html?abertura=0');
 await page.waitForTimeout(6000);
 await page.click('#go'); await page.waitForTimeout(3000);
 await page.keyboard.press('Digit3'); await page.waitForTimeout(2500);

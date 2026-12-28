@@ -2,14 +2,14 @@
 // O carro do jogador é um veículo do motor Jolt (js/veiculo.js): motor, câmbio, diferencial, suspensão e pneu por roda.
 // O mundo físico é montado com o que a avenida já tem: pista, calçadas, canteiro, caixas de colisão (prédios, bancas, postes) e troncos.
 // Os outros carros do trânsito entram como corpos levados pelo trânsito: o jogador bate neles, mas eles ainda não reagem (isso é a próxima versão).
-import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=58';
-import { banco } from './motoristas.js?v=58';
-import { MundoV, Carro } from './veiculo.js?v=58';
-import { fazMarcas } from './marcas.js?v=58';
-import { anota } from './dano.js?v=58';
-import { livre as raio } from './camera3.js?v=58';
-import { montaSomCarro } from './som_carro.js?v=58';
-import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=58';
+import { THREE, std, L, XS, STREETS, boxes, trees, groundH } from './shared.js?v=59';
+import { banco } from './motoristas.js?v=59';
+import { MundoV, Carro } from './veiculo.js?v=59';
+import { fazMarcas } from './marcas.js?v=59';
+import { anota } from './dano.js?v=59';
+import { livre as raio } from './camera3.js?v=59';
+import { montaSomCarro } from './som_carro.js?v=59';
+import { Mundo as MundoB, Boneco, PECAS, qMul, qInv, qGira } from './boneco.js?v=59';
 // osso do avatar que segue cada peça do boneco físico (o mesmo mapa do laboratório, js/boneco_tela.js)
 const OSSO = { bacia: 'Bip01_Pelvis', abdomen: 'Bip01_Spine', torax: 'Bip01_Spine2', cabeca: 'Bip01_Head', bracoE: 'Bip01_L_UpperArm', antebracoE: 'Bip01_L_Forearm', maoE: 'Bip01_L_Hand', bracoD: 'Bip01_R_UpperArm', antebracoD: 'Bip01_R_Forearm', maoD: 'Bip01_R_Hand',
   coxaE: 'Bip01_L_Thigh', pernaE: 'Bip01_L_Calf', peE: 'Bip01_L_Foot', coxaD: 'Bip01_R_Thigh', pernaD: 'Bip01_R_Calf', peD: 'Bip01_R_Foot' };

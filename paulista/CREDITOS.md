@@ -17,7 +17,18 @@ estão em ROTEIRO.md, seção 4. Cada item novo é conferido arquivo por arquivo
 | Item | Autor | Licença | Como é usado |
 |---|---|---|---|
 | three.js 0.160.0 | autores do three.js | MIT | carregado do jsDelivr (não está copiado no repositório) |
-| Fontes Barlow e Barlow Condensed | Jeremy Tribby | SIL Open Font License 1.1 | carregadas do Google Fonts |
+| Fontes Barlow e Barlow Condensed | Jeremy Tribby | SIL Open Font License 1.1 | cópias em `assets/fontes`, com o texto da licença |
+| Fonte Big Shoulders Display | Patric King, The Big Shoulders Project | SIL Open Font License 1.1 | cópia em `assets/fontes`, com o texto da licença |
+| Fonte Pixo Reto SP (só o eixo dos traços das letras pixadas da abertura; o arquivo da fonte não está no repositório) | Bruno Corrente | SIL Open Font License 1.1 | redesenhada como traço de spray em `assets/abertura` |
+
+## Abertura e tela de entrada
+Criação, roteiro e direção: **Victor Asen**. Produção: **Asen Studios**.
+
+| O quê | De quem | Licença ou condição |
+|---|---|---|
+| Filme da latinha e título (`assets/abertura/filme.mp4`, `titulo.mp4`) | Asen Studios, renderizados em Blender para este projeto | conteúdo nosso; corredor e corrida a partir da Microsoft Rocketbox (MIT); chão do título com [Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02) e [Asphalt 02](https://polyhaven.com/a/asphalt_02), de Rob Tuytel, Poly Haven (CC0) |
+| Artes do carregamento (`assets/abertura/arte-*.webp`) | geradas com o Gemini para este projeto e retocadas; marcas inventadas | conferir os termos do Google antes de vender o jogo |
+| Tema "Midnight Rain on the Avenida" (`assets/abertura/tema.mp3`) | Victor Asen, feito no Gemini | conferir os termos do Google antes de vender o jogo |
 
 ## Arte
 

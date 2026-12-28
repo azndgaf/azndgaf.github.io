@@ -9,7 +9,7 @@ const page = await browser.newPage({ viewport: { width: 1171, height: 741 } }); 
 page.on('pageerror', (e) => erros.push(e.message));
 await page.route('**/*', (route) => { const u = route.request().url(); const m = u.match(/cdn\.jsdelivr\.net\/npm\/(three@0\.160\.0|jolt-physics@1\.1\.2)\/(.*)$/);
   if (m) return route.fulfill({ path: path.join('/home/claude/paulista/node_modules', m[1].split('@')[0], m[2]), contentType: 'text/javascript' }); if (u.startsWith('http://localhost:' + porta)) return route.continue(); return route.abort(); });
-await page.goto(`http://localhost:${porta}/index.html?q=low&modo=sol&hora=15&x=-150&z=19.4&yaw=90&mouse=livre&res=50&personagem=${quem}`);
+await page.goto(`http://localhost:${porta}/index.html?abertura=0&q=low&modo=sol&hora=15&x=-150&z=19.4&yaw=90&mouse=livre&res=50&personagem=${quem}`);
 const E = (f, a) => page.evaluate(f, a), diz = (ok, t, d) => { if (!ok) ruins++; console.log(ok ? 'OK  ' : 'FALHOU', t, JSON.stringify(d).slice(0, 420)); };
 await page.waitForFunction(() => window.__dbg && window.__dbg.life.people && window.__dbg.life.people.assado && window.__dbg.life.cars, null, { timeout: 400000 });
 await page.screenshot({ path: 'out/dlg_0.png' }); await page.click('#go'); await page.waitForTimeout(1500);
