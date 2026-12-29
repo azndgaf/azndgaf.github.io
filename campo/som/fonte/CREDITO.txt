@@ -44,6 +44,7 @@ fs 147380 | Bike Pedal and Chain by JZProductions | CC BY | https://freesound.or
 fs 161966 | Bike freewheel 1.wav by donkpow | CC0 | https://freesound.org/s/161966/
 fs 168709 | Bell Ring by qubodup | CC0 | https://freesound.org/s/168709/
 fs 181137 | Foley Bike 2.wav by jamesrodavidson | CC BY | https://freesound.org/s/181137/
+fs 184945 | Squeak, Engine and Metal.flac by qubodup | CC0 | https://freesound.org/s/184945/
 fs 19024 | Car acceleration.mp3 by han1 | CC BY | https://freesound.org/s/19024/
 fs 19025 | Car start and drive.mp3 by han1 | CC BY | https://freesound.org/s/19025/
 fs 212663 | Bike bell by mboscolo | CC BY | https://freesound.org/s/212663/
@@ -51,6 +52,7 @@ fs 218298 | Bike wheel, coasting, varying speed.wav by SpliceSound | CC0 | https
 fs 218301 | Bike tire on dirt road.wav by SpliceSound | CC0 | https://freesound.org/s/218301/
 fs 218302 | Bike, back wheel coasting.wav by SpliceSound | CC0 | https://freesound.org/s/218302/
 fs 231812 | Indoor Brake lever.wav by crazy_freerider | NAO ['licenses/by-nc']
+fs 326898 | Bicycle.wav by RynoStols | NAO ['licenses/by-nc']
 fs 330956 | Bicycle_Bell.wav by nikiforov5000 | CC0 | https://freesound.org/s/330956/
 fs 336788 | Car revs and drives away.WAV by luminadii | CC BY | https://freesound.org/s/336788/
 fs 337079 | Bicycle spokes.aif by TiesWijnen | CC0 | https://freesound.org/s/337079/
