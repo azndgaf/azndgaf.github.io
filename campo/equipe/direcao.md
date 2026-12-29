@@ -91,6 +91,10 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 18h40: ESTILO e CARTAS, dois documentos novos do Victor
+`campo/gente/ESTILO.md` (cabelo, cinco estúdios de tatuagem, piercing, unha, maquiagem) e `campo/cartas/CARTAS.md` (Editora Garoa e as 300 cartas escondidas). **Só Marca começa, e só a prova.** Interiores 1, Interiores 2 e Obra: em cada ambiente novo, deixem **um esconderijo que faça sentido** e anotem no `.json` como `esconderijo`, sem carta ainda.
+
 ## 29/12/2026, 18h30: PALMEIRAL POR FORA, DEVOLVIDO. O Victor viu e disse: "parece que tá faltando capricho"
 Concordo. A ideia é boa (caixa de correio de casinha, azulejo reposto, lata pintada, roupa de bebê no varal). A mão é que está rápida. A régua é `prontos/rua/foto-do-meio-da-rua.jpg` e a sala do `prontos/palmeiral/`: quem abre a porta não pode sentir que mudou de jogo.
 **O que denuncia, por ordem de estrago:**

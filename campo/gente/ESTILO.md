@@ -29,8 +29,20 @@ Prova feita: `campo/unreal/prontos/estilo/prova-tatuagem.jpg`. Em cima, como qua
 
 **Como montar:** uma folha de tinta por região do corpo, 2K, um canal (preto) mais uma de cor quando houver. Regiões: braço e antebraço de cada lado, mão, pescoço, peito, costas, costela, perna, canela, e rosto com no máximo três pequenas. O jogador escolhe, **arrasta, gira e muda o tamanho na pele** antes de fechar. A folha é refeita na hora numa *Render Target* e guardada no salvamento só como desenho, lugar, giro, tamanho e dia.
 **Sessão:** papel transferido em roxo na pele, agulha andando, pano limpando, a pele ficando vermelha. Fechamento de braço leva três visitas.
-**Desenhos:** 60 na estreia, **todos nossos**, em sete estilos: traço fino, pontilhismo, tradicional brasileiro, letra (só palavra nossa), geométrico, realismo cinza e pixo de desenho próprio. Tema da cidade: café, trem, sabiá, garoa, prédio, viaduto, caju, onça, fio de poste.
-**Não entra:** desenho copiado de tatuador, personagem, marca, clube, símbolo de facção ou de ódio, rosto de gente real, letra de música.
+### Cada estúdio tem um estilo e desenhos que só existem lá (Victor, 29/12, 18h27)
+| Estúdio | Onde | Estilo | Desenhos na estreia |
+|---|---|---|---|
+| **Quintal do Tição** | quebrada, nos fundos de uma casa | preto e cinza pesado: palhaço sinistro, caveira, reza, relógio parado, nome de mãe, sabiá, mão calejada | 30 |
+| **Agulha Fria** | centro velho, escada estreita | tradicional brasileiro de cor chapada: caju, onça, sereia do Tietê, punhal, andorinha | 25 |
+| **Gibiteca 77** | galeria da Augusta | geek: heróis, monstros e quadrinho japonês, **tudo do nosso universo** (`campo/cartas/CARTAS.md`) | 30 |
+| **Meio-Tom** | Jardins, hora marcada, café servido | minimalista e caro: um traço só, ponto fino, planta de prédio, constelação | 20 |
+| **Tinta e Osso** | porão no Baixo Augusta | preto sólido, geométrico, biomecânico, fechamento de corpo | 25 |
+
+- O mesmo lugar do corpo aceita desenhos de estúdios diferentes. Cada tatuador tem mão própria: o traço treme, é grosso ou é perfeito.
+- **O palhaço tem peso.** Na rua, tatuagem de palhaço carrega fama ruim com a polícia. No jogo, quem anda com uma à mostra é parado mais vezes e tratado pior; gente do meio respeita ou provoca. O tatuador avisa antes. Sem palavra nem número de facção de verdade, sem frase de matar.
+- **A quebrada não é sinônimo de crime:** o Tição é o melhor retratista da cidade, e metade da agenda dele é nome de filho e de avó.
+- Preço: do Tição, R$ 150; do Meio-Tom, R$ 2.400 por um risquinho. A piada é essa.
+- **Tudo nosso.** Não entra desenho copiado de tatuador, personagem de anime ou herói de verdade, marca, clube, símbolo de facção ou de ódio, rosto de gente real, letra de música.
 
 ## 3. Piercing
 Os dois: orelha em 6 pontos (lóbulo, segundo furo, hélice, trágus, concha, industrial), nariz em 2 (aba e septo), sobrancelha, lábio em 3, língua e umbigo. Aço, dourado, preto. Bolinha, argola, barra.
@@ -56,7 +68,7 @@ Os dois: orelha em 6 pontos (lóbulo, segundo furo, hélice, trágus, concha, in
 ## 7. Quem faz, e quando
 **Primeiro os dois rostos escolhidos.** Sem rosto fechado, corte e furo saem do lugar.
 1. **Gente:** três cortes dele e três dela, já na medida do MetaHuman (o de estreia já está em andamento), depois o resto.
-2. **Marca:** os 60 desenhos, em SVG, preto e branco.
+2. **Marca:** os 130 desenhos, estúdio por estúdio, em SVG, preto e branco.
 3. **Interiores 2:** o estúdio de tatuagem. **Interiores 1:** a barbearia e o salão.
 4. **Anima:** sentar, tatuar, cortar, pintar unha, se olhar no espelho.
 5. **Sistemas:** crescer, descascar, borrar, guardar, preço e a polícia.
