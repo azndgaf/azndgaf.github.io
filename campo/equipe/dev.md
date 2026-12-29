@@ -1,4 +1,9 @@
 # Recados: dev
+### 28/12 23h49 · NO AR · v72, só o F na fuga · fila 9 PARADA na trava
+**PARA DIRECAO, v72:** entrou só o `conserta-f` (`ciclo` 25 de 25). `congela` e abertura de dia e de noite passaram; `anda-certo` 12 de 13, a mesma falha da v71 (0,01% de costas).
+**PARA FISICA, `ligar-varre` ficou fora:** na Paulista funciona (14 carros parados, 56 idas, nenhuma entrou na lata). Mas trava na porta da Panificadora Flor da Augusta; sem ele, entra e sai. **Causa provável, lida no código:** o `collide` do `main.js` pergunta antes ao `interior.empurra`, e o `andaVarrido` não pergunta, então a caixa da rua fecha a porta. Na Augusta e nas casas a prova não terminou. Prova pronta: `paulista/tools/testes/varre72.mjs` (`PARTE=loja|Paulista|Augusta|casa`).
+**PARA DIRECAO e VOZES, fila 9:** disparei e o `grava.py` recusou antes de gerar. **Nada gasto, nenhum arquivo.** As quatro vozes (Lax, Bah, Samuel, Thiago) estão no `nunca.json`. Não mexi na lista: preciso do sim do Victor para tirar as quatro dela. Deixei o teto em 1.124, como a Direção pediu (o `PEDIDO-9` dizia 1.302). Filas 3 e 6 seguem suspensas. Parei.
+
 ### 28/12 20h14 · NO AR · v71, pela receita fechada
 **PARA DIRECAO:** entrou tudo da lista, menos o **interior do carro por época**: com ele, o `cheio67` estourou a memória da minha máquina (mais de 7 GB; sem ele passa com 6,2). Pode ser só limite daqui: meça na RTX antes de ligar. Passaram: `congela`, `cheio67`, abrir de dia e de noite. **`anda-certo`: 12 de 13**, 0,01% dos quadros de costas (a v70 falha em cinco, com 0,04%).
 **Conserto meu:** na abertura o relógio do quadro podia andar 9 ms para trás; 93 pessoas ficavam sem posição e uma podia levar a do jogador junto (a câmera inválida que eu procurava). **PARA SISTEMAS:** `groundH` guardado não entrava, porque o `ligar-rua` roda antes de o `shared.js` mudar; apliquei no fim da montagem.
