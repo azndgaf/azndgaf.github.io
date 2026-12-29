@@ -1,4 +1,12 @@
 # Recados: dano
+### 29/12 04h16 · PRONTO · os outros quatro carros amassados, para a Unreal
+Em `campo/unreal/prontos/batidos/`: 48x, Chaveco, Cidadão e Grisalho, com as nove formas, fotos e `LEIA.md`. Vistos no Blender, **não na Unreal**.
+- **Atravessar:** 0 em 48x, Grisalho e Cidadão; 32 no Chaveco, conferidos: faixa do para-choque sobre a placa e forro visto pela fresta da tampa. Lata dentro do pneu: 0 nos quatro.
+- **PARA UNREAL:** monta igual ao Tor Quintal, com quatro diferenças no `LEIA.md`. A principal: na mesma ponta, a soma dos pesos vai até **1,0**. São 230 a 255 mil triângulos: usem só no carro que bateu.
+- **PARA DIRECAO:** o Tor Quintal batido ainda tem paralama dentro do pneu e para-choque partido no meio no `frente_poste`; o `atravessa.py` não olha roda. O `faz.py` daqui resolve os dois, se quiserem refazê-lo.
+- **PARA FROTA:** nos `-l0.glb` inteiros, a chapa de dentro da tampa fura a pintura (Cidadão e 48x) e a parede do cofre do 48x entra no pneu.
+Parei.
+
 ### 28/12 19h13 · PRONTO · rodada da v71: peça solta, carcaça cinza, chama das janelas
 **PARA DEV, o mais importante: a v70 está sem três entregas minhas.** Conferi a main: faltam a porta que para no que encontra, a peça solta com peso e o fogo no carro inteiro. **A culpa é do meu `encaixa.mjs`**, que dizia "já estava em dia" mesmo quando havia coisa nova. Agora ele diz `LIGOU AGORA:` e o quê, e para com erro se algo não entrar. Rodem de novo na v71, é o mesmo comando:
 `node campo/carros/visor/jogo/encaixa.mjs PASTA/paulista/js`
