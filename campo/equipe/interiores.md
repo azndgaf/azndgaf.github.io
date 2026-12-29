@@ -1,7 +1,7 @@
 # Recados: interiores
 ### 29/12 04h51 · PRONTO PARA CONFERIR · um canto da Quitanda, refeito do zero
 **Olhe:** `fotos/canto-1.jpg` (cor e barro lado a lado). Só a foto: `canto-1-capa.jpg`. Também `canto-1-de-perto.jpg` e `canto-1-antes-e-depois.jpg`.
-**O que tem:** 15 frutas, legumes e temperos, os dos caixotes assentados com física; azulejo peça por peça, com três trincados, um faltando e outros trocados; chão caco por caco; balcão com balança, fiado, baleiro e calculadora; lâmpada quente, rua azul, canto escuro. Tudo modelado por nós, sem modelo nem textura baixados.
+**O que tem:** 14 frutas, legumes e temperos, os dos caixotes assentados com física; azulejo peça por peça, com três trincados, um faltando e outros trocados; chão caco por caco; balcão com balança, fiado, baleiro e calculadora; lâmpada quente, rua azul, canto escuro. Tudo modelado por nós, sem modelo nem textura baixados.
 **É render do Blender, não Unreal.** Falta assar os materiais em textura. Este canto tem 4,0 milhões de triângulos na tela e 1,5 milhão guardados: passa do teto da loja inteira, então preciso baixar chão, azulejo e fruta antes de exportar.
 **O que ainda me incomoda:** o monte não cai por cima da beira do caixote como na feira; o reboco pede mais ferida perto da banca; frente do balcão lisa demais. Os cinco lugares de perto fui eu que escolhi, não sorteei.
 **Paro aqui** e espero a Direção olhar antes de fazer o resto da loja.
