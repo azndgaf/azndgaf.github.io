@@ -1,37 +1,37 @@
-# Giro: acha a frequência de ignição ao longo da gravação e estica o tempo para o giro ficar constante. O timbre é o da gravação.
-from oficina import *
-def pontos(x,fmin,fmax,harm=6,jan=.13,passo=.01,meio=True):
-    n=int(jan*SR);nf=1<<17;h=int(passo*SR);w=S.get_window('hann',n);T=range(0,max(1,len(x)-n),h)
-    fr=np.fft.rfftfreq(nf,1/SR);kmax=np.searchsorted(fr,fmax*(harm+.6));F=np.exp(np.linspace(np.log(fmin),np.log(fmax),int(np.log(fmax/fmin)/.004)))
-    P=[]
-    for t in T:
-        A=np.abs(np.fft.rfft(x[t:t+n]*w,nf)[:kmax]);L=np.log(A+1e-9);b=int(fmin/fr[1]*.9)|1
-        from scipy.ndimage import uniform_filter1d
-        L=L-uniform_filter1d(L,b*2+1);s=np.zeros(len(F))
-        for k in range(1,harm+1):s+=np.interp(F*k,fr[:kmax],L)/k**.45-(.45*np.interp(F*(k-.5),fr[:kmax],L)/k**.45 if meio else 0)
-        P.append(s)
-    return F,np.array(P),passo,jan
-def trilha(x,fmin,fmax,vel=3.,**k):
-    F,P,passo,jan=pontos(x,fmin,fmax,**k);mx=max(1,int(vel*passo/.004));C=P[0].copy();B=[]
-    for p in P[1:]:
-        best=np.full(len(C),-1e9);arg=np.zeros(len(C),int)
-        for d in range(-mx,mx+1):
-            v=np.roll(C,d);
-            if d>0:v[:d]=-1e9
-            if d<0:v[d:]=-1e9
-            v=v-abs(d)*.05;m=v>best;best[m]=v[m];arg[m]=np.arange(len(C))[m]-d
-        C=best+p;B.append(arg)
-    i=int(C.argmax());o=[i]
-    for a in B[::-1]:i=a[i];o.append(i)
-    f=F[np.array(o[::-1])];f=S.savgol_filter(f,9,2) if len(f)>9 else f;return np.arange(len(f))*passo+jan/2,f
-def plano(x,t,f,t0,t1,alvo):
-    # reamostra o trecho t0..t1 para que a ignição fique em "alvo" Hz do começo ao fim
-    a,b=int(t0*SR),int(t1*SR);tt=np.arange(a,b)/SR;ff=np.interp(tt,t,f);fase=np.concatenate([[0],np.cumsum(ff[:-1]/SR)]);n=int(fase[-1]/alvo*SR);q=np.interp(np.arange(n)*alvo/SR,fase,np.arange(b-a))
-    seg=x[max(0,a-64):b+64];from scipy.ndimage import map_coordinates
-    y=S.resample_poly(seg,4,1);return map_coordinates(y,[(q+min(a,64))*4],order=3)
+"""Rastreia o giro de um motor de 4 cilindros (explosao = giro/30) por soma de harmonicos + Viterbi, e estica o tempo para o giro ficar parado."""
+import numpy as np,subprocess,glob,sys
+S=48000;C='/home/claude/azndgaf.github.io/campo/som/fonte/credito/'
+def le(k,ch=None):
+    p=k if k[0]=='/' else (glob.glob(C+k+'*') or glob.glob(C.replace('credito/','')+k+'*'))[0]
+    n=int(subprocess.run(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=channels','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip().split()[0])
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ar',str(S),'-'],capture_output=True).stdout,'f4').reshape(-1,n).astype(float)
+    if ch is not None:return x[:,ch]
+    return x[:,int((x**2).sum(0).argmax())]   # um canal so: somar os dois cancela agudo
+def giro(x,lo=650,hi=7200,passo=.01,jan=.12,anda=.03,meio=.5,pr=None,denso=None):
+    h=int(passo*S);n=int(jan*S);N=1<<16;w=np.hanning(n);T=np.arange(0,len(x)-n,h);R=np.exp(np.arange(np.log(lo),np.log(hi),.006));f=R/30
+    P=np.zeros((len(T),len(R)));fr=S/N;m=int(3000/fr)
+    # espectro branqueado
+    for i,t in enumerate(T):
+        s=np.log(np.abs(np.fft.rfft(x[t:t+n]*w,N))[:m]+1e-7);k=int(160/fr);c=np.convolve(np.pad(s,k,'edge'),np.ones(2*k+1)/(2*k+1),'valid');s=np.maximum(s-c,-1.)
+        for o,g in((1,1),(2,1),(3,.8),(4,.7),(5,.5),(6,.5),(.5,meio*.5),(1.5,meio*.5),(2.5,meio*.4)):
+            q=np.minimum((f*o/fr).round().astype(int),m-1);P[i]+=g*s[q]*(f*o<2900)
+        for o in(.75,1.25,1.33,1.67):P[i]-=.25*np.maximum(s[np.minimum((f*o/fr).round().astype(int),m-1)],0)
+    if pr is not None:
+        for t0,r in pr:
+            i=min(len(T)-1,int(t0/passo));P[i]-=80*np.minimum(np.abs(np.log(R/r)),.5)
+    if denso:
+        pt=np.interp(T/S,[q[0] for q in denso],np.log([q[1] for q in denso]));P-=60*np.maximum(np.abs(np.log(R)[None]-pt[:,None])-.05,0)
+    M=max(1,int(anda/.006));A=P[0].copy();B=np.zeros(P.shape,int);pen=.12*np.abs(np.arange(-M,M+1))
+    for i in range(1,len(T)):
+        Z=np.stack([np.pad(A,M,constant_values=-1e9)[j:j+len(R)]-pen[j] for j in range(2*M+1)]);b=Z.argmax(0);B[i]=np.arange(len(R))+b-M;A=Z.max(0)+P[i]
+    j=int(A.argmax());o=np.zeros(len(T),int)
+    for i in range(len(T)-1,-1,-1):o[i]=j;j=B[i][j] if i else j
+    r=R[o];k=np.hanning(9);k/=k.sum();r=np.exp(np.convolve(np.pad(np.log(r),4,'edge'),k,'valid'));return (T+n/2)/S,r,P[np.arange(len(T)),o]
+def folha(k,o,pr=None,t0=0,t1=None,**a):
+    import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as p
+    x=le(k).astype("f4");x=x[int(t0*S):int((t1 or t0+110)*S)];t,r,c=giro(x,pr=pr,**a);p.figure(figsize=(18,6));p.specgram(x,8192,S,noverlap=7200,cmap='magma',vmin=-130,vmax=-40);p.ylim(0,900)
+    for q,l in((1,'c'),(2,'w')):p.plot(t,r/30*q,l+':',lw=.8)
+    p.twinx().plot(t,r,'lime',lw=1.2);p.title(k);p.tight_layout();p.savefig(o,dpi=60);p.close();return t,r,c
 if __name__=='__main__':
-    import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as P,json,warnings;warnings.filterwarnings('ignore')
-    J=json.loads(sys.argv[1]);f_,a=P.subplots(-(-len(J)//2),2,figsize=(20,3.4*(-(-len(J)//2))),squeeze=False)
-    for i,(k,t0,t1,lo,hi) in enumerate(J):
-        x=canal(le(F+k+'.flac'))[int(t0*SR):int(t1*SR)];t,f=trilha(x,lo,hi);y=S.decimate(x,20,ftype='fir');ff,tt,Z=S.spectrogram(y,2400,nperseg=300,noverlap=260,nfft=2048);Z=10*np.log10(Z+1e-14);q=a.flat[i];q.pcolormesh(tt+t0,ff,Z,vmin=np.percentile(Z,30),vmax=np.percentile(Z,99.7));q.plot(t+t0,f,'r',lw=1);q.plot(t+t0,2*f,'r:',lw=.7);q.set_ylim(0,600);q.set_title(k);q.locator_params(axis='x',nbins=25)
-    P.tight_layout();P.savefig('/tmp/o.png',dpi=48)
+    for k in sys.argv[2:]:
+        t,r,c=folha(k,f"{sys.argv[1]}/{k.replace('/','_')[:22]}.png");i=np.arange(0,len(t),50);print(k,round(t[-1],1),'s conf',round(c.mean(),1),' '.join(f'{r[j]:.0f}' for j in i))

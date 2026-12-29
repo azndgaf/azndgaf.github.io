@@ -1,78 +1,81 @@
-from giro import *
-import random
-def guiada(x,guia,harm=6,meio=False,tol=.1,passo=.01):
-    gt=np.array([g[0] for g in guia],float);gf=np.array([g[1] for g in guia],float);jan=.12
-    F_,P,ps,jan=pontos(x,gf.min()*(1-tol)*.98,gf.max()*(1+tol)*1.02,harm=harm,jan=jan,passo=passo,meio=meio)
-    T=np.arange(len(P))*ps+jan/2;al=np.exp(np.interp(T,gt,np.log(gf)));P=P.copy()
-    for i in range(len(P)):P[i][np.abs(np.log(F_/al[i]))>tol]=-1e6
-    C=P[0].copy();B=[];mx=14
-    for p in P[1:]:
-        best=np.full(len(C),-1e12);arg=np.zeros(len(C),int);ix=np.arange(len(C))
-        for d in range(-mx,mx+1):
-            v=np.full(len(C),-1e12)
-            if d>=0:v[d:]=C[:len(C)-d]
-            else:v[:d]=C[-d:]
-            v=v-abs(d)*.12;m=v>best;best[m]=v[m];arg[m]=ix[m]-d
-        C=best+p;B.append(arg)
-    i=int(C.argmax());o=[i]
-    for a in B[::-1]:i=a[i];o.append(i)
-    f=np.exp(S.savgol_filter(np.log(F_[np.array(o[::-1])]),min(15,len(o)//2*2-1),2));f[(T<gt[0])|(T>gt[-1])]=np.nan;return T,f
-TR={}
-def fonte(k,t0,t1,guia,harm=6,meio=False,canal_=None):
-    ch=(k,t0,t1)
-    if ch in TR:return TR[ch]
-    x=le(F+k+'.flac');x=(canal(x) if canal_ is None else x[:,canal_])[int(t0*SR):int(t1*SR)];t,f=guiada(x,[(a-t0,b) for a,b in guia],harm,meio);TR[ch]=(x,t,f,k);return TR[ch]
-def fatias(src,alvo,sinal,tol,minimo=.18):
-    x,t,f,k=src;d=np.gradient(np.log(np.nan_to_num(f,nan=1e-3)),t);d=np.convolve(d,np.ones(9)/9,'same');ok=np.isfinite(f)&(np.abs(np.log(np.nan_to_num(f,nan=1)/alvo))<tol)
-    if sinal>0:ok&=d>.03
-    if sinal<0:ok&=d<-.03
+#!/usr/bin/env python3
+"""Motores 1.5 (Mazda) e 1.3 (Swift) para a Unreal. So gravacao: estica o tempo de trechos reais ate o giro ficar parado (no maximo ~15% de tom),
+prende na mesma fase da explosao, emenda ciclos inteiros e fecha em circulo. Nenhum tom gerado."""
+import numpy as np,random,sys,os
+from giro import le,S
+from scipy.ndimage import map_coordinates
+from scipy.signal import resample_poly
+TR='/tmp/ab/tr/';MAX=1.155
+_x={};_t={}
+def som(k):
+    if k not in _x:x=le(k).astype('f4');x-=x.mean();_x[k]=resample_poly(x,2,1).astype('f4')
+    return _x[k]
+def trilha(k):
+    if k not in _t:z=np.load(TR+k+'.npz');_t[k]=(z['t'],z['r'])
+    return _t[k]
+suave=lambda y,n:np.convolve(np.pad(y,n//2,'edge'),np.hanning(n+2)[1:-1]/np.hanning(n+2)[1:-1].sum(),'same')[n//2:len(y)+n//2]
+def ciclo(R):return int(round(S*120/R))
+def prende(k,a,b,R):  # trecho a..b s da gravacao -> giro parado em R, fase da explosao presa. Devolve ciclos inteiros
+    t,r=trilha(k);x=som(k);C=ciclo(R);R=S*120/C;tt=np.arange(a,b,1/2000);rr=np.interp(tt,t,r);u=np.concatenate([[0],np.cumsum(rr[1:]+rr[:-1])/2/2000/R])
+    def puxa(tempo):return map_coordinates(x,[tempo*S*2],order=3,mode='nearest')
+    n=int(u[-1]*S);v=np.arange(n)/S;f=R/30
+    for volta in range(3):
+        y=puxa(np.interp(v,u,tt));q=y*np.exp(-2j*np.pi*f*v);w=max(8,int(S/f*(6 if volta==0 else 4)));w=min(w,n//2);c=suave(q.real,w)+1j*suave(q.imag,w);th=np.unwrap(np.angle(c));nv=v+th/(2*np.pi*f)
+        nv=np.maximum.accumulate(nv);nu=np.interp(np.interp(tt,np.interp(v,u,tt),v),v,nv);u=nu-nu[0]+(nu[0]% (120/R));n=int(u[-1]*S);v=np.arange(n)/S
+    # segundo aperto: cada ciclo casa com a media corrente dos anteriores (ate 1/14 de ciclo), com o desvio alisado
+    for volta in range(2):
+        y=puxa(np.interp(v,u,tt));y=baixa(y,1100);M=len(y)//C
+        if M<4:break
+        Y=y[:M*C].reshape(M,C);mx=C//14;ref=None;L=np.zeros(M);meio=M//2
+        for ordem in (range(meio,M),range(meio-1,-1,-1)):
+            ref=Y[meio].copy();l=0
+            for i in ordem:
+                F=np.fft.irfft(np.fft.rfft(Y[i])*np.conj(np.fft.rfft(ref)),C);k2=np.arange(-mx,mx+1);l=k2[int(np.argmax(F[k2]-1e-9*np.abs(k2)))];L[i]=l;ref=.75*ref+.25*np.roll(Y[i],-l)
+        L=suave(np.convolve(np.pad(L,1,'edge'),np.ones(3)/3,'valid'),3);d=np.interp(v,(np.arange(M)+.5)*C/S,L/S);nu=np.interp(np.interp(tt,np.interp(v,u,tt),v),v,np.maximum.accumulate(v-d));u=nu-min(0,nu[0]);n=int(u[-1]*S);v=np.arange(n)/S
+    c0=int(np.ceil(u[0]*S/C));y=puxa(np.interp(v,u,tt));m=n//C-c0;return y[c0*C:(c0+m)*C].astype(float) if m>1 else np.zeros(0)
+def trechos(k,R,modo,janelas=None,minimo=.12,mx=MAX):
+    t,r=trilha(k);d=np.gradient(suave(np.log(r),31),t[1]-t[0]);ok=(r>R/mx)&(r<R*mx)
+    if modo=='carga':ok&=d>-.02
+    if modo=='alivio':ok&=d<.02
+    if janelas:ok&=np.any([(t>=a)&(t<=b) for a,b in janelas],0)
     o=[];i=0
-    while i<len(ok):
+    while i<len(t):
         if ok[i]:
             j=i
-            while j+1<len(ok) and ok[j+1]:j+=1
-            if t[j]-t[i]>=minimo:o.append(plano(x,t,np.nan_to_num(f,nan=alvo),t[i],t[j],alvo))
-            i=j+1
-        else:i+=1
+            while j+1<len(t) and ok[j+1]:j+=1
+            if t[j]-t[i]>=max(minimo,3.2*120/R):o.append((t[i],t[j]))
+            i=j
+        i+=1
     return o
-def tece(Y,dur,Tc,seed=1,ov=.07):
-    # junta pedaços da gravação (já em giro constante) em ordem sorteada; cada emenda procura o ponto em que a onda casa
-    r=random.Random(seed);n=int(ov*SR);bus=int(min(Tc,.09)*SR);Y=[y/np.sqrt((y**2).mean()) for y in Y if len(y)>n*2+bus*2+200]
-    if not Y:return None
-    out=np.array(Y[r.randrange(len(Y))][:]);G=int(.5*SR);out=out[:max(n*2,min(len(out),G))];ult=None;R=[]
-    while len(out)<(dur+.5)*SR:
-        y=r.choice(Y);lim_=len(y)-n-bus-n;s=r.randrange(0,max(1,lim_));
-        if ult is not None and len(Y)*len(y)>3*G and ult[0] is y and abs(s-ult[1])<G//2:continue
-        ult=(y,s);cau=out[-n:];seg=y[s:s+n+bus];c=S.correlate(seg,cau,'valid',method='fft');e=np.concatenate([[0],np.cumsum(seg**2)]);en=np.sqrt((e[n:n+len(c)]-e[:len(c)])*(cau**2).sum())+1e-9;c=c/en;j=int(c.argmax());R.append(c[j]);s+=j
-        g=y[s:s+r.randrange(int(.28*SR),G+n)]
-        if len(g)<n*2:continue
-        q=max(0,min(1,R[-1]));u=np.linspace(0,1,n);fi=np.sin(u*np.pi/2)**2;fo=1-fi;d=np.sqrt(fi**2+fo**2+2*q*fi*fo);out=np.concatenate([out[:-n],cau*fo/d+g[:n]*fi/d,g[n:]])
-    return out,float(np.mean(R)) if R else 1.
-def uniforme(Y,mx=14.):
-    # iguala o timbre dos pedaços: cada faixa de 1/3 de oitava segue a mediana do conjunto, devagar (0,2 s), sem tocar na batida do motor
-    from scipy.ndimage import gaussian_filter1d
-    N=2048;H=512;fr=np.fft.rfftfreq(N,1/SR);ce=np.exp(np.arange(np.log(35),np.log(20000),.13));W=np.exp(-.5*((np.log(np.maximum(fr,10))[None]-np.log(ce)[:,None])/.13)**2);W/=W.sum(1,keepdims=True);Z=[];B=[]
-    for y in Y:
-        y=y/np.sqrt((y**2).mean());p=np.pad(y,(N,N),mode='reflect') if len(y)>N else np.pad(y,(N,N));f,t,z=S.stft(p,SR,nperseg=N,noverlap=N-H);Z.append((z,len(y)));B.append(10*np.log10(W@(np.abs(z)**2)+1e-12))
-    alvo=np.median(np.concatenate(B,1),1);o=[]
-    for (z,n),b in zip(Z,B):
-        g=np.clip(alvo[:,None]-gaussian_filter1d(b,max(1,.09*SR/H),axis=1),-mx,mx);G=np.stack([np.interp(np.log(np.maximum(fr,10)),np.log(ce),g[:,i]) for i in range(g.shape[1])],1);y=S.istft(z*10**(G/20),SR,nperseg=N,noverlap=N-H)[1];o.append(y[N:N+n])
-    return o
-CIL={3:40,4:30,6:20,1:120,'1x2':60}   # rpm = CIL × ignição (Hz)
-AP={}
-def anima(x,g=.55):  # grave puro some em caixa pequena: soma os harmônicos que a própria gravação gera quando satura
-    r=np.sqrt((x**2).mean());h=hp(sat(x/np.abs(x).max(),16),140);return x+h*(g*r/(np.sqrt((h**2).mean())+1e-9))
-def camada(motor,nome,cil,carga,rpm,srcs,sinal,tol=.13,dur=3.2,trat=None,ganho=0,minimo=.18,ov=.07,cru=False,**ex):
-    alvo=rpm/CIL[cil];Y=[]
-    for s in srcs:Y+=[s[0]] if cru else fatias(s,alvo,sinal,tol,minimo)
-    seg=sum(len(y) for y in Y)/SR
-    if seg<.22:print('POUCO',motor,carga,rpm,round(seg,2));return
-    cy=1/alvo*(cil if isinstance(cil,int) else 1)
-    if not cru:Y=uniforme(Y)
-    r=tece(Y,dur,cy,seed=rpm,ov=ov)
-    if r is None:print('CURTO',motor,carga,rpm);return
-    y,c=r;y=hp(y,28)
-    if trat:y=trat(y)
-    z,q=laco(y,dur,.07);id=f'motor-{motor}-{carga}-{rpm}'
-    f=grava(id,z,'motor',sorted({('BSB:' if s[3].isdigit() else 'FS:')+s[3].replace('fs','') for s in srcs}),f'{nome}, {rpm} rpm, '+('pé embaixo' if carga=='pe' else 'aliviando'),loop=True,nivel=-20,motor=motor,carga=carga,giro=rpm,evento=id,segundos_reais=round(seg,2),ganho=ganho,**ex)
-    print(id,'material %.1f s'%seg,'casamento %.2f/%.2f'%(c,q),f['med']['lufs'],f['med']['cen'],'emenda',f['emenda'])
+def baixa(y,f):F=np.fft.rfft(y);F[np.fft.rfftfreq(len(y),1/S)>f]=0;return np.fft.irfft(F,len(y))
+def nivel(y,exp=.9,j=.22):
+    n=int(j*S);p=np.pad(y,n,'reflect') if len(y)>n else np.pad(y,n,'wrap');e=np.sqrt(np.convolve(p**2,np.hanning(n)/np.hanning(n).sum(),'same'))[n:n+len(y)]+1e-6;return y/e**exp*1.
+def acerta(G,C):  # qual das 4 explosoes vem primeiro: gira o ciclo ate casar com o primeiro trecho
+    med=lambda g:baixa(g[:len(g)//C*C].reshape(-1,C).mean(0),1200);ref=med(G[0]);o=[G[0]]
+    for g in G[1:]:
+        m=med(g);q=C//4;s=max(range(4),key=lambda s:np.dot(np.roll(m,-s*q),ref));g=g[s*q:];o.append(g[:len(g)//C*C]);ref=ref+np.roll(m,-s*q)
+    return [g for g in o if len(g)>=2*C]
+def monta(G,C,dur,seed,peca=(.45,1.3)):  # corre pelos trechos reais, em pecas de ciclos inteiros, fecha em circulo
+    g=random.Random(seed);N=max(8,int(round(dur*S/C)));tot=sum(len(x)//C for x in G);o=np.zeros(N*C);w=np.zeros(N*C);pos=0;usadas=[]
+    while pos<N:
+        me=None
+        for _ in range(40):
+            x=g.choices(range(len(G)),[len(z) for z in G])[0];M=len(G[x])//C;n=max(2,min(M-1,int(round(g.uniform(*peca)*S/C))));n=min(n,N-pos) if N-pos>2 else N-pos
+            n=max(1,min(n,M-1));a=g.randrange(0,M-n);col=sum(max(0,min(a+n,q[2])-max(a,q[1]))*(1 if i<4 else .3) for i,q in enumerate(reversed(usadas)) if q[0]==x)/n
+            if me is None or col<me[0]:me=(col,x,a,n)
+            if col==0:break
+        _,x,a,n=me;p=G[x][a*C:(a+n+1)*C];k=C;e=np.ones(len(p));f=np.sin(np.linspace(0,np.pi/2,k))**2;e[:k]=f;e[-k:]=1-f;i=(np.arange(len(p))+pos*C)%(N*C);o[i]+=p*e;w[i]+=e;usadas.append((x,a,a+n));pos+=n
+    return o/np.maximum(w,1e-3)
+def media(P,f,larg):  # espectro de potencia por banda larga (oitavas)
+    c=np.concatenate([[0],np.cumsum(P)]);h=2**(larg/2);a=np.clip((f/h/f[1]).astype(int),0,len(P)-1);b=np.clip((f*h/f[1]).astype(int)+1,1,len(P));return (c[b]-c[a])/(b-a)
+CB=np.geomspace(30,15000,90)
+def curva(y,larg=1.):
+    F=np.abs(np.fft.rfft(y))**2;f=np.fft.rfftfreq(len(y),1/S);m=media(F,np.maximum(f,f[1]),larg);z=10*np.log10(np.interp(CB,f,m)+1e-12);return z-10*np.log10((y**2).mean()*len(y)+1e-12)
+def pinta(y,db,corta=30,teto=16000):  # ganho em dB por frequencia (CB), fase zero, em circulo: nao abre a emenda
+    f=np.fft.rfftfreq(len(y),1/S);g=np.interp(np.log(np.maximum(f,1)),np.log(CB),db);h=1/(1+(corta/np.maximum(f,1))**6)/(1+(f/teto)**10);return np.fft.irfft(np.fft.rfft(y)*10**(g/20)*h,len(y))
+def norma(y,rms=-20):y=y-y.mean();y=y*10**(rms/20)/np.sqrt((y**2).mean());p=np.abs(y).max();return y*min(1,.97/p)
+def tira(y,C,ordens,larg=.35):  # abaixa notas presas a volta do motor que nao sao explosao (apito da caixa) ate o nivel do que esta em volta
+    F=np.fft.rfft(y);f=np.fft.rfftfreq(len(y),1/S)/(2*S/C);A=np.abs(F)
+    for o in ordens:
+        v=np.sqrt((A[(np.abs(f-o)>larg)&(np.abs(f-o)<larg*3)]**2).mean());i=np.abs(f-o)<larg;F[i]*=np.minimum(1,v/np.maximum(A[i],1e-12))
+    return np.fft.irfft(F,len(y))

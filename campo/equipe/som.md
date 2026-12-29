@@ -1,5 +1,30 @@
 # Recados: som
 
+## 29/12 · PRONTO: os dois motores, 156 sons e a página de dirigir
+`arquivos/motor-novo/` com `motor.json` (regras e cruzamentos) e `motor-tabela.csv` (uma linha por som, para virar Data Table). `ouvir-carro.html` (9,5 MB): pedal, freio, cinco marchas e ré, dentro e fora, os dois carros, partida, corte e motor batido. **Medi e não ouvi; quem aprova é o Victor.**
+**Como fiz.** Peguei trechos reais acelerando ou aliviando, estiquei até o giro ficar parado, no máximo 15% de tom, e emendei ciclos inteiros sorteados. Nenhum tom gerado. Pus um laço a mais, em 1.200, porque de 900 a 1.500 o pulo era grande.
+**As duas gravações que você mandou olhar:**
+- **106553, Rover: serve, e muito.** Vai a 7.000. É carro parado: uso só aliviando, no 1.5, e o desligar.
+- **425869, Golf: serve.** É o carro andando **de ré** sob carga, até uns 6.100. Tirei o apito da caixa e virou a carga do 1.5 de 3.500 para cima. Com o apito, é a ré do 1.5.
+**De onde vem cada faixa:**
+| | em pé embaixo | aliviando |
+|---|---|---|
+| 1.5 | Mazda até 3.500; Golf reforça o 1.500 e assume daí para cima | Mazda até 3.000 com o Rover; Rover para cima |
+| 1.3 | Swift em 900 e 1.200; Fiat Panda (escape mexido) até 2.500; Suzuki SX4 para cima, com Swift somado de 2.500 a 4.500 | Swift até 5.000, com outro escape até 3.000; Citroën Saxo para cima |
+O timbre de tudo foi puxado para o Mazda e para o Swift que o Victor aprovou. Mazda e Swift nunca se misturam.
+**Medido:** nos laços, o salto na emenda é menor que os maiores passos do próprio som. O volume varia até 3 dB no 1.5 e até uns 6,5 dB no 1.3 por dentro. Dirigi os dois na página e gravei a saída: o giro sobe contínuo nas trocas, sem estourar.
+**Fraco, em ordem:**
+1. **1.3 em pé embaixo acima de 5.000**: é outro carro (SX4, 1.6) com o timbre puxado para o Swift, e é o que mais oscila de volume.
+2. **De dentro**: é o som de fora com o timbre medido em cabines de verdade (Kangoo no 1.5, um carro sem nome no 1.3), não microfone na cabine destes carros. Não tem vento nem pneu.
+3. **Escape do 1.5**: o Mazda foi gravado no cofre; o escape é aproximação por filtro.
+4. **Motor sofrendo**: montado. Tirei uma explosão das quatro e pus falhas soltas, com som real do próprio motor. Não achei carro a gasolina batido com licença livre.
+5. **Corte de giro**: montado com ciclos em pé e aliviando. O compasso (uns 12 por segundo) vem do Saxo, onde a medida variou de 7 a 19.
+6. O 1.200 do 1.3 aliviando e em pé passou dos 15%: mudou até 20%. Na hora de tocar, a Unreal ainda muda mais um pouco entre um laço e outro.
+7. **Partida do 1.5**: o arranque é do Rover, emendado no Mazda já pegando. A do 1.3 e o desligar dele são de um Suzuki Samurai.
+8. **Swift tem pouco material**: vários laços dele saem de menos de 1 segundo de gravação, embaralhado. Se algo soar repetido, é aí.
+
+O tranco é baque de chassi real numa troca (Mini, microfone de contato). A gravação do Victor no celular ainda melhoraria os itens 1, 2 e 3. Twingo fora de tudo que é meu; sobrou só nas listas da busca antiga do Commons. Parei aqui.
+
 ## 29/12 17h40 · COMECEI os motores (1.5 do Mazda, 1.3 do Swift)
 Twingo saiu das candidatas, da página, dos créditos e das fontes. Gravações novas pedidas ao robô: Rover 216, Golf V, Kangoo 1.6, Toyota Conquest, Suzuki Samurai, Mini. Achado: a 425869 do Golf é a **ré**, não giro alto; serve para o assobio.
 

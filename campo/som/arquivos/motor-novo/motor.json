@@ -1,0 +1,4731 @@
+{
+ "sobre": "Motores 1.5 e 1.3 para MetaSounds. FLAC mono 48 kHz 16 bits. Cada carro usa so os arquivos dele (m15-*, m13-*).",
+ "regras": {
+  "tom": "semitons = 12 x log2(giro do carro / giro do laco). Vale para lacos, corte, re e sofrendo.",
+  "volume": "ganho_final_dB = ganho + 20 x log10(peso_giro x peso_carga)",
+  "peso_giro": "entra: sen(90 graus x (giro - entra_de)/(entra_ate - entra_de)); sai: cos(90 graus x (giro - sai_de)/(sai_ate - sai_de)); limitar entre 0 e 1",
+  "peso_carga": "carga 1: raiz(pedal); carga 0: raiz(1 - pedal). Alisar o pedal em 80 ms",
+  "lacos": "todos tocam sem parar, cada um comecando num ponto sorteado; so o volume muda",
+  "marcha_lenta": "abaixo de 1.100 giros e sem pedal, o laco lenta entra no lugar do 900 aliviando (cruzar em 250 ms)",
+  "troca": {
+   "corta_pedal_s": 0.05,
+   "buraco_s": 0.42,
+   "queda_do_giro_por_s": 2600,
+   "volta_do_pedal_s": 0.12,
+   "tranco": "toca tranco quando a embreagem volta",
+   "medido": "na gravacao do Mazda o giro cai de 3.270 a 1.930 em 1,1 s (troca calma)"
+  },
+  "corte": {
+   "entra_em": 6500,
+   "giro_oscila": [
+    6350,
+    6500
+   ],
+   "batidas_por_s": 12.4,
+   "cruzar_s": 0.04
+  },
+  "re": "lacos re no lugar dos de carga; sem pedal, 6 dB abaixo",
+  "sofrendo": "no lugar dos lacos de carga e aliviando; limitar a 3.800 giros e balancar o giro 3%. Por cima, os do jogo: arquivos/carro/biela-bate, correia-chia, agua-ferve",
+  "dentro_fora": "os lacos de dentro e de fora saem dos mesmos ciclos: comecar os dois no mesmo ponto e so cruzar o volume em 200 ms"
+ },
+ "sons": [
+  {
+   "arquivo": "m15-fora-carga-900.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.5,
+   "cruza": {
+    "entra_de": 0,
+    "entra_ate": 0,
+    "sai_de": 990,
+    "sai_ate": 1110
+   },
+   "med": {
+    "emenda": 0.27,
+    "onda_db": 1.4,
+    "ciclos_iguais": 0.42,
+    "centro_hz": 898,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-1200.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -13.8,
+   "cruza": {
+    "entra_de": 990,
+    "entra_ate": 1110,
+    "sai_de": 1290,
+    "sai_ate": 1410
+   },
+   "med": {
+    "emenda": 0.15,
+    "onda_db": 1.6,
+    "ciclos_iguais": 0.44,
+    "centro_hz": 835,
+    "segundos_de_gravacao": 3.1,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-1500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -12.0,
+   "cruza": {
+    "entra_de": 1290,
+    "entra_ate": 1410,
+    "sai_de": 1650,
+    "sai_ate": 1850
+   },
+   "med": {
+    "emenda": 0.33,
+    "onda_db": 0.7,
+    "ciclos_iguais": 0.11,
+    "centro_hz": 699,
+    "segundos_de_gravacao": 1.8,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-2000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -10.0,
+   "cruza": {
+    "entra_de": 1650,
+    "entra_ate": 1850,
+    "sai_de": 2150,
+    "sai_ate": 2350
+   },
+   "med": {
+    "emenda": 0.67,
+    "onda_db": 1.1,
+    "ciclos_iguais": 0.37,
+    "centro_hz": 611,
+    "segundos_de_gravacao": 2.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-2500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -8.8,
+   "cruza": {
+    "entra_de": 2150,
+    "entra_ate": 2350,
+    "sai_de": 2650,
+    "sai_ate": 2850
+   },
+   "med": {
+    "emenda": 0.49,
+    "onda_db": 1.3,
+    "ciclos_iguais": 0.31,
+    "centro_hz": 599,
+    "segundos_de_gravacao": 3.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-3000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -7.5,
+   "cruza": {
+    "entra_de": 2650,
+    "entra_ate": 2850,
+    "sai_de": 3150,
+    "sai_ate": 3350
+   },
+   "med": {
+    "emenda": 0.52,
+    "onda_db": 1.8,
+    "ciclos_iguais": 0.52,
+    "centro_hz": 597,
+    "segundos_de_gravacao": 3.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-3500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -6.5,
+   "cruza": {
+    "entra_de": 3150,
+    "entra_ate": 3350,
+    "sai_de": 3650,
+    "sai_ate": 3850
+   },
+   "med": {
+    "emenda": 0.27,
+    "onda_db": 0.9,
+    "ciclos_iguais": 0.77,
+    "centro_hz": 629,
+    "segundos_de_gravacao": 3.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-4000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -5.5,
+   "cruza": {
+    "entra_de": 3650,
+    "entra_ate": 3850,
+    "sai_de": 4150,
+    "sai_ate": 4350
+   },
+   "med": {
+    "emenda": 0.06,
+    "onda_db": 1.4,
+    "ciclos_iguais": 0.72,
+    "centro_hz": 675,
+    "segundos_de_gravacao": 3.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-4500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 4500.0,
+   "laco": true,
+   "ganho": -4.2,
+   "cruza": {
+    "entra_de": 4150,
+    "entra_ate": 4350,
+    "sai_de": 4650,
+    "sai_ate": 4850
+   },
+   "med": {
+    "emenda": 0.25,
+    "onda_db": 1.4,
+    "ciclos_iguais": 0.76,
+    "centro_hz": 655,
+    "segundos_de_gravacao": 2.2,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-5000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 5000.0,
+   "laco": true,
+   "ganho": -3.0,
+   "cruza": {
+    "entra_de": 4650,
+    "entra_ate": 4850,
+    "sai_de": 5150,
+    "sai_ate": 5350
+   },
+   "med": {
+    "emenda": 0.4,
+    "onda_db": 1.8,
+    "ciclos_iguais": 0.88,
+    "centro_hz": 522,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-5500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 5501.43,
+   "laco": true,
+   "ganho": -2.0,
+   "cruza": {
+    "entra_de": 5150,
+    "entra_ate": 5350,
+    "sai_de": 5650,
+    "sai_ate": 5850
+   },
+   "med": {
+    "emenda": 0.24,
+    "onda_db": 1.1,
+    "ciclos_iguais": 0.91,
+    "centro_hz": 491,
+    "segundos_de_gravacao": 3.1,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-6000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 6000.0,
+   "laco": true,
+   "ganho": -1.0,
+   "cruza": {
+    "entra_de": 5650,
+    "entra_ate": 5850,
+    "sai_de": 6150,
+    "sai_ate": 6350
+   },
+   "med": {
+    "emenda": 0.16,
+    "onda_db": 1.1,
+    "ciclos_iguais": 0.92,
+    "centro_hz": 508,
+    "segundos_de_gravacao": 2.2,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-carga-6500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 6501.13,
+   "laco": true,
+   "ganho": 0.0,
+   "cruza": {
+    "entra_de": 6150,
+    "entra_ate": 6350,
+    "sai_de": 9000,
+    "sai_ate": 9000
+   },
+   "med": {
+    "emenda": 0.27,
+    "onda_db": 0.9,
+    "ciclos_iguais": 0.92,
+    "centro_hz": 549,
+    "segundos_de_gravacao": 1.2,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-900.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.5,
+   "cruza": {
+    "entra_de": 0,
+    "entra_ate": 0,
+    "sai_de": 990,
+    "sai_ate": 1110
+   },
+   "med": {
+    "emenda": 0.25,
+    "onda_db": 1.4,
+    "ciclos_iguais": 0.43,
+    "centro_hz": 722,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-1200.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -15.8,
+   "cruza": {
+    "entra_de": 990,
+    "entra_ate": 1110,
+    "sai_de": 1290,
+    "sai_ate": 1410
+   },
+   "med": {
+    "emenda": 0.18,
+    "onda_db": 1.5,
+    "ciclos_iguais": 0.37,
+    "centro_hz": 724,
+    "segundos_de_gravacao": 3.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-1500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -16.0,
+   "cruza": {
+    "entra_de": 1290,
+    "entra_ate": 1410,
+    "sai_de": 1650,
+    "sai_ate": 1850
+   },
+   "med": {
+    "emenda": 0.18,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.23,
+    "centro_hz": 663,
+    "segundos_de_gravacao": 2.2,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-2000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -14.5,
+   "cruza": {
+    "entra_de": 1650,
+    "entra_ate": 1850,
+    "sai_de": 2150,
+    "sai_ate": 2350
+   },
+   "med": {
+    "emenda": 0.1,
+    "onda_db": 1.3,
+    "ciclos_iguais": 0.28,
+    "centro_hz": 672,
+    "segundos_de_gravacao": 3.7,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-2500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -13.8,
+   "cruza": {
+    "entra_de": 2150,
+    "entra_ate": 2350,
+    "sai_de": 2650,
+    "sai_ate": 2850
+   },
+   "med": {
+    "emenda": 0.13,
+    "onda_db": 1.4,
+    "ciclos_iguais": 0.27,
+    "centro_hz": 625,
+    "segundos_de_gravacao": 3.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-3000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -12.2,
+   "cruza": {
+    "entra_de": 2650,
+    "entra_ate": 2850,
+    "sai_de": 3150,
+    "sai_ate": 3350
+   },
+   "med": {
+    "emenda": 0.26,
+    "onda_db": 1.7,
+    "ciclos_iguais": 0.46,
+    "centro_hz": 621,
+    "segundos_de_gravacao": 3.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-3500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -11.0,
+   "cruza": {
+    "entra_de": 3150,
+    "entra_ate": 3350,
+    "sai_de": 3650,
+    "sai_ate": 3850
+   },
+   "med": {
+    "emenda": 0.15,
+    "onda_db": 1.5,
+    "ciclos_iguais": 0.65,
+    "centro_hz": 595,
+    "segundos_de_gravacao": 1.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-4000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -9.8,
+   "cruza": {
+    "entra_de": 3650,
+    "entra_ate": 3850,
+    "sai_de": 4150,
+    "sai_ate": 4350
+   },
+   "med": {
+    "emenda": 0.13,
+    "onda_db": 1.5,
+    "ciclos_iguais": 0.72,
+    "centro_hz": 593,
+    "segundos_de_gravacao": 1.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-4500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 4500.0,
+   "laco": true,
+   "ganho": -8.2,
+   "cruza": {
+    "entra_de": 4150,
+    "entra_ate": 4350,
+    "sai_de": 4650,
+    "sai_ate": 4850
+   },
+   "med": {
+    "emenda": 0.34,
+    "onda_db": 1.3,
+    "ciclos_iguais": 0.86,
+    "centro_hz": 569,
+    "segundos_de_gravacao": 1.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-5000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 5000.0,
+   "laco": true,
+   "ganho": -6.8,
+   "cruza": {
+    "entra_de": 4650,
+    "entra_ate": 4850,
+    "sai_de": 5150,
+    "sai_ate": 5350
+   },
+   "med": {
+    "emenda": 0.2,
+    "onda_db": 1.1,
+    "ciclos_iguais": 0.83,
+    "centro_hz": 594,
+    "segundos_de_gravacao": 1.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-5500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 5501.43,
+   "laco": true,
+   "ganho": -5.5,
+   "cruza": {
+    "entra_de": 5150,
+    "entra_ate": 5350,
+    "sai_de": 5650,
+    "sai_ate": 5850
+   },
+   "med": {
+    "emenda": 0.02,
+    "onda_db": 1.7,
+    "ciclos_iguais": 0.83,
+    "centro_hz": 640,
+    "segundos_de_gravacao": 1.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-6000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 6000.0,
+   "laco": true,
+   "ganho": -4.2,
+   "cruza": {
+    "entra_de": 5650,
+    "entra_ate": 5850,
+    "sai_de": 6150,
+    "sai_ate": 6350
+   },
+   "med": {
+    "emenda": 0.43,
+    "onda_db": 3.0,
+    "ciclos_iguais": 0.86,
+    "centro_hz": 666,
+    "segundos_de_gravacao": 1.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-alivio-6500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 6501.13,
+   "laco": true,
+   "ganho": -3.0,
+   "cruza": {
+    "entra_de": 6150,
+    "entra_ate": 6350,
+    "sai_de": 9000,
+    "sai_ate": 9000
+   },
+   "med": {
+    "emenda": 0.24,
+    "onda_db": 2.5,
+    "ciclos_iguais": 0.89,
+    "centro_hz": 662,
+    "segundos_de_gravacao": 1.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-900.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.0,
+   "cruza": {
+    "entra_de": 0,
+    "entra_ate": 0,
+    "sai_de": 990,
+    "sai_ate": 1110
+   },
+   "med": {
+    "emenda": 0.22,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.69,
+    "centro_hz": 138,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-1200.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -13.6,
+   "cruza": {
+    "entra_de": 990,
+    "entra_ate": 1110,
+    "sai_de": 1290,
+    "sai_ate": 1410
+   },
+   "med": {
+    "emenda": 0.07,
+    "onda_db": 1.1,
+    "ciclos_iguais": 0.75,
+    "centro_hz": 133,
+    "segundos_de_gravacao": 3.1,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-1500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -12.3,
+   "cruza": {
+    "entra_de": 1290,
+    "entra_ate": 1410,
+    "sai_de": 1650,
+    "sai_ate": 1850
+   },
+   "med": {
+    "emenda": 0.32,
+    "onda_db": 1.2,
+    "ciclos_iguais": 0.31,
+    "centro_hz": 130,
+    "segundos_de_gravacao": 1.8,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-2000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -10.0,
+   "cruza": {
+    "entra_de": 1650,
+    "entra_ate": 1850,
+    "sai_de": 2150,
+    "sai_ate": 2350
+   },
+   "med": {
+    "emenda": 0.39,
+    "onda_db": 2.5,
+    "ciclos_iguais": 0.7,
+    "centro_hz": 125,
+    "segundos_de_gravacao": 2.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-2500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -9.2,
+   "cruza": {
+    "entra_de": 2150,
+    "entra_ate": 2350,
+    "sai_de": 2650,
+    "sai_ate": 2850
+   },
+   "med": {
+    "emenda": 0.4,
+    "onda_db": 2.5,
+    "ciclos_iguais": 0.72,
+    "centro_hz": 143,
+    "segundos_de_gravacao": 3.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-3000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -8.5,
+   "cruza": {
+    "entra_de": 2650,
+    "entra_ate": 2850,
+    "sai_de": 3150,
+    "sai_ate": 3350
+   },
+   "med": {
+    "emenda": 0.36,
+    "onda_db": 2.5,
+    "ciclos_iguais": 0.82,
+    "centro_hz": 167,
+    "segundos_de_gravacao": 3.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-3500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -7.8,
+   "cruza": {
+    "entra_de": 3150,
+    "entra_ate": 3350,
+    "sai_de": 3650,
+    "sai_ate": 3850
+   },
+   "med": {
+    "emenda": 0.55,
+    "onda_db": 1.6,
+    "ciclos_iguais": 0.92,
+    "centro_hz": 198,
+    "segundos_de_gravacao": 3.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-4000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -7.0,
+   "cruza": {
+    "entra_de": 3650,
+    "entra_ate": 3850,
+    "sai_de": 4150,
+    "sai_ate": 4350
+   },
+   "med": {
+    "emenda": 0.08,
+    "onda_db": 1.1,
+    "ciclos_iguais": 0.88,
+    "centro_hz": 226,
+    "segundos_de_gravacao": 3.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-4500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 4500.0,
+   "laco": true,
+   "ganho": -6.0,
+   "cruza": {
+    "entra_de": 4150,
+    "entra_ate": 4350,
+    "sai_de": 4650,
+    "sai_ate": 4850
+   },
+   "med": {
+    "emenda": 0.05,
+    "onda_db": 3.0,
+    "ciclos_iguais": 0.9,
+    "centro_hz": 218,
+    "segundos_de_gravacao": 2.2,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-5000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 5000.0,
+   "laco": true,
+   "ganho": -5.0,
+   "cruza": {
+    "entra_de": 4650,
+    "entra_ate": 4850,
+    "sai_de": 5150,
+    "sai_ate": 5350
+   },
+   "med": {
+    "emenda": 0.3,
+    "onda_db": 0.8,
+    "ciclos_iguais": 0.96,
+    "centro_hz": 212,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-5500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 5501.43,
+   "laco": true,
+   "ganho": -4.3,
+   "cruza": {
+    "entra_de": 5150,
+    "entra_ate": 5350,
+    "sai_de": 5650,
+    "sai_ate": 5850
+   },
+   "med": {
+    "emenda": 0.21,
+    "onda_db": 1.2,
+    "ciclos_iguais": 0.97,
+    "centro_hz": 224,
+    "segundos_de_gravacao": 3.1,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-6000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 6000.0,
+   "laco": true,
+   "ganho": -3.7,
+   "cruza": {
+    "entra_de": 5650,
+    "entra_ate": 5850,
+    "sai_de": 6150,
+    "sai_ate": 6350
+   },
+   "med": {
+    "emenda": 0.05,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.97,
+    "centro_hz": 244,
+    "segundos_de_gravacao": 2.2,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-carga-6500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 6501.13,
+   "laco": true,
+   "ganho": -3.0,
+   "cruza": {
+    "entra_de": 6150,
+    "entra_ate": 6350,
+    "sai_de": 9000,
+    "sai_ate": 9000
+   },
+   "med": {
+    "emenda": 0.28,
+    "onda_db": 0.7,
+    "ciclos_iguais": 0.97,
+    "centro_hz": 259,
+    "segundos_de_gravacao": 1.2,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-900.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.0,
+   "cruza": {
+    "entra_de": 0,
+    "entra_ate": 0,
+    "sai_de": 990,
+    "sai_ate": 1110
+   },
+   "med": {
+    "emenda": 0.23,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.7,
+    "centro_hz": 134,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-1200.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -15.6,
+   "cruza": {
+    "entra_de": 990,
+    "entra_ate": 1110,
+    "sai_de": 1290,
+    "sai_ate": 1410
+   },
+   "med": {
+    "emenda": 0.18,
+    "onda_db": 1.3,
+    "ciclos_iguais": 0.69,
+    "centro_hz": 143,
+    "segundos_de_gravacao": 3.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-1500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -16.3,
+   "cruza": {
+    "entra_de": 1290,
+    "entra_ate": 1410,
+    "sai_de": 1650,
+    "sai_ate": 1850
+   },
+   "med": {
+    "emenda": 0.23,
+    "onda_db": 1.4,
+    "ciclos_iguais": 0.61,
+    "centro_hz": 144,
+    "segundos_de_gravacao": 2.2,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-2000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -14.5,
+   "cruza": {
+    "entra_de": 1650,
+    "entra_ate": 1850,
+    "sai_de": 2150,
+    "sai_ate": 2350
+   },
+   "med": {
+    "emenda": 0.13,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.86,
+    "centro_hz": 100,
+    "segundos_de_gravacao": 3.7,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-2500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -14.2,
+   "cruza": {
+    "entra_de": 2150,
+    "entra_ate": 2350,
+    "sai_de": 2650,
+    "sai_ate": 2850
+   },
+   "med": {
+    "emenda": 0.14,
+    "onda_db": 1.7,
+    "ciclos_iguais": 0.84,
+    "centro_hz": 132,
+    "segundos_de_gravacao": 3.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-3000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -13.2,
+   "cruza": {
+    "entra_de": 2650,
+    "entra_ate": 2850,
+    "sai_de": 3150,
+    "sai_ate": 3350
+   },
+   "med": {
+    "emenda": 0.07,
+    "onda_db": 2.7,
+    "ciclos_iguais": 0.86,
+    "centro_hz": 150,
+    "segundos_de_gravacao": 3.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-3500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -12.2,
+   "cruza": {
+    "entra_de": 3150,
+    "entra_ate": 3350,
+    "sai_de": 3650,
+    "sai_ate": 3850
+   },
+   "med": {
+    "emenda": 0.19,
+    "onda_db": 2.3,
+    "ciclos_iguais": 0.91,
+    "centro_hz": 162,
+    "segundos_de_gravacao": 1.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-4000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -11.2,
+   "cruza": {
+    "entra_de": 3650,
+    "entra_ate": 3850,
+    "sai_de": 4150,
+    "sai_ate": 4350
+   },
+   "med": {
+    "emenda": 0.14,
+    "onda_db": 3.1,
+    "ciclos_iguais": 0.88,
+    "centro_hz": 193,
+    "segundos_de_gravacao": 1.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-4500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 4500.0,
+   "laco": true,
+   "ganho": -10.0,
+   "cruza": {
+    "entra_de": 4150,
+    "entra_ate": 4350,
+    "sai_de": 4650,
+    "sai_ate": 4850
+   },
+   "med": {
+    "emenda": 0.09,
+    "onda_db": 0.6,
+    "ciclos_iguais": 0.95,
+    "centro_hz": 206,
+    "segundos_de_gravacao": 1.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-5000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 5000.0,
+   "laco": true,
+   "ganho": -8.8,
+   "cruza": {
+    "entra_de": 4650,
+    "entra_ate": 4850,
+    "sai_de": 5150,
+    "sai_ate": 5350
+   },
+   "med": {
+    "emenda": 0.29,
+    "onda_db": 1.6,
+    "ciclos_iguais": 0.92,
+    "centro_hz": 225,
+    "segundos_de_gravacao": 1.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-5500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 5501.43,
+   "laco": true,
+   "ganho": -7.8,
+   "cruza": {
+    "entra_de": 5150,
+    "entra_ate": 5350,
+    "sai_de": 5650,
+    "sai_ate": 5850
+   },
+   "med": {
+    "emenda": 0.02,
+    "onda_db": 1.8,
+    "ciclos_iguais": 0.92,
+    "centro_hz": 231,
+    "segundos_de_gravacao": 1.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-6000.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 6000.0,
+   "laco": true,
+   "ganho": -6.9,
+   "cruza": {
+    "entra_de": 5650,
+    "entra_ate": 5850,
+    "sai_de": 6150,
+    "sai_ate": 6350
+   },
+   "med": {
+    "emenda": 0.71,
+    "onda_db": 2.1,
+    "ciclos_iguais": 0.95,
+    "centro_hz": 250,
+    "segundos_de_gravacao": 1.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-alivio-6500.flac",
+   "tipo": "laco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 6501.13,
+   "laco": true,
+   "ganho": -6.0,
+   "cruza": {
+    "entra_de": 6150,
+    "entra_ate": 6350,
+    "sai_de": 9000,
+    "sai_ate": 9000
+   },
+   "med": {
+    "emenda": 0.33,
+    "onda_db": 2.2,
+    "ciclos_iguais": 0.96,
+    "centro_hz": 266,
+    "segundos_de_gravacao": 1.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-900.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.5,
+   "cruza": {
+    "entra_de": 0,
+    "entra_ate": 0,
+    "sai_de": 990,
+    "sai_ate": 1110
+   },
+   "med": {
+    "emenda": 0.39,
+    "onda_db": 0.2,
+    "ciclos_iguais": 0.39,
+    "centro_hz": 1009,
+    "segundos_de_gravacao": 0.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-1200.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -13.8,
+   "cruza": {
+    "entra_de": 990,
+    "entra_ate": 1110,
+    "sai_de": 1290,
+    "sai_ate": 1410
+   },
+   "med": {
+    "emenda": 0.19,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.38,
+    "centro_hz": 996,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 20
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-1500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -12.0,
+   "cruza": {
+    "entra_de": 1290,
+    "entra_ate": 1410,
+    "sai_de": 1650,
+    "sai_ate": 1850
+   },
+   "med": {
+    "emenda": 0.1,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.29,
+    "centro_hz": 584,
+    "segundos_de_gravacao": 3.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-2000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -10.0,
+   "cruza": {
+    "entra_de": 1650,
+    "entra_ate": 1850,
+    "sai_de": 2150,
+    "sai_ate": 2350
+   },
+   "med": {
+    "emenda": 0.06,
+    "onda_db": 1.6,
+    "ciclos_iguais": 0.37,
+    "centro_hz": 617,
+    "segundos_de_gravacao": 8.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-2500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -8.8,
+   "cruza": {
+    "entra_de": 2150,
+    "entra_ate": 2350,
+    "sai_de": 2650,
+    "sai_ate": 2850
+   },
+   "med": {
+    "emenda": 0.02,
+    "onda_db": 0.8,
+    "ciclos_iguais": 0.5,
+    "centro_hz": 756,
+    "segundos_de_gravacao": 7.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    },
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-3000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -7.5,
+   "cruza": {
+    "entra_de": 2650,
+    "entra_ate": 2850,
+    "sai_de": 3150,
+    "sai_ate": 3350
+   },
+   "med": {
+    "emenda": 0.11,
+    "onda_db": 1.1,
+    "ciclos_iguais": 0.57,
+    "centro_hz": 845,
+    "segundos_de_gravacao": 2.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-3500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -6.5,
+   "cruza": {
+    "entra_de": 3150,
+    "entra_ate": 3350,
+    "sai_de": 3650,
+    "sai_ate": 3850
+   },
+   "med": {
+    "emenda": 0.31,
+    "onda_db": 1.8,
+    "ciclos_iguais": 0.51,
+    "centro_hz": 869,
+    "segundos_de_gravacao": 4.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-4000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -5.5,
+   "cruza": {
+    "entra_de": 3650,
+    "entra_ate": 3850,
+    "sai_de": 4150,
+    "sai_ate": 4350
+   },
+   "med": {
+    "emenda": 0.06,
+    "onda_db": 2.1,
+    "ciclos_iguais": 0.44,
+    "centro_hz": 1056,
+    "segundos_de_gravacao": 3.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-4500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 4500.0,
+   "laco": true,
+   "ganho": -4.2,
+   "cruza": {
+    "entra_de": 4150,
+    "entra_ate": 4350,
+    "sai_de": 4650,
+    "sai_ate": 4850
+   },
+   "med": {
+    "emenda": 0.12,
+    "onda_db": 1.4,
+    "ciclos_iguais": 0.51,
+    "centro_hz": 940,
+    "segundos_de_gravacao": 4.7,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-5000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 5000.0,
+   "laco": true,
+   "ganho": -3.0,
+   "cruza": {
+    "entra_de": 4650,
+    "entra_ate": 4850,
+    "sai_de": 5150,
+    "sai_ate": 5350
+   },
+   "med": {
+    "emenda": 0.5,
+    "onda_db": 2.2,
+    "ciclos_iguais": 0.39,
+    "centro_hz": 888,
+    "segundos_de_gravacao": 3.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-5500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 5501.43,
+   "laco": true,
+   "ganho": -2.0,
+   "cruza": {
+    "entra_de": 5150,
+    "entra_ate": 5350,
+    "sai_de": 5650,
+    "sai_ate": 5850
+   },
+   "med": {
+    "emenda": 0.01,
+    "onda_db": 2.1,
+    "ciclos_iguais": 0.45,
+    "centro_hz": 843,
+    "segundos_de_gravacao": 3.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-6000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 6000.0,
+   "laco": true,
+   "ganho": -1.0,
+   "cruza": {
+    "entra_de": 5650,
+    "entra_ate": 5850,
+    "sai_de": 6150,
+    "sai_ate": 6350
+   },
+   "med": {
+    "emenda": 0.05,
+    "onda_db": 4.4,
+    "ciclos_iguais": 0.37,
+    "centro_hz": 939,
+    "segundos_de_gravacao": 2.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-carga-6500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 1,
+   "giro": 6501.13,
+   "laco": true,
+   "ganho": 0.0,
+   "cruza": {
+    "entra_de": 6150,
+    "entra_ate": 6350,
+    "sai_de": 9000,
+    "sai_ate": 9000
+   },
+   "med": {
+    "emenda": 0.62,
+    "onda_db": 4.4,
+    "ciclos_iguais": 0.4,
+    "centro_hz": 963,
+    "segundos_de_gravacao": 2.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-900.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.5,
+   "cruza": {
+    "entra_de": 0,
+    "entra_ate": 0,
+    "sai_de": 990,
+    "sai_ate": 1110
+   },
+   "med": {
+    "emenda": 0.42,
+    "onda_db": 0.2,
+    "ciclos_iguais": 0.43,
+    "centro_hz": 767,
+    "segundos_de_gravacao": 0.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-1200.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -15.8,
+   "cruza": {
+    "entra_de": 990,
+    "entra_ate": 1110,
+    "sai_de": 1290,
+    "sai_ate": 1410
+   },
+   "med": {
+    "emenda": 0.71,
+    "onda_db": 1.2,
+    "ciclos_iguais": 0.37,
+    "centro_hz": 800,
+    "segundos_de_gravacao": 2.9,
+    "maior_mudanca_de_tom": 20
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-1500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -16.0,
+   "cruza": {
+    "entra_de": 1290,
+    "entra_ate": 1410,
+    "sai_de": 1650,
+    "sai_ate": 1850
+   },
+   "med": {
+    "emenda": 0.5,
+    "onda_db": 0.7,
+    "ciclos_iguais": 0.23,
+    "centro_hz": 778,
+    "segundos_de_gravacao": 1.8,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-2000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -14.5,
+   "cruza": {
+    "entra_de": 1650,
+    "entra_ate": 1850,
+    "sai_de": 2150,
+    "sai_ate": 2350
+   },
+   "med": {
+    "emenda": 0.01,
+    "onda_db": 0.1,
+    "ciclos_iguais": 0.41,
+    "centro_hz": 779,
+    "segundos_de_gravacao": 1.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-2500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -13.8,
+   "cruza": {
+    "entra_de": 2150,
+    "entra_ate": 2350,
+    "sai_de": 2650,
+    "sai_ate": 2850
+   },
+   "med": {
+    "emenda": 0.16,
+    "onda_db": 1.3,
+    "ciclos_iguais": 0.23,
+    "centro_hz": 829,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-3000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -12.2,
+   "cruza": {
+    "entra_de": 2650,
+    "entra_ate": 2850,
+    "sai_de": 3150,
+    "sai_ate": 3350
+   },
+   "med": {
+    "emenda": 0.03,
+    "onda_db": 1.3,
+    "ciclos_iguais": 0.54,
+    "centro_hz": 734,
+    "segundos_de_gravacao": 2.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-3500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -11.0,
+   "cruza": {
+    "entra_de": 3150,
+    "entra_ate": 3350,
+    "sai_de": 3650,
+    "sai_ate": 3850
+   },
+   "med": {
+    "emenda": 0.29,
+    "onda_db": 2.0,
+    "ciclos_iguais": 0.44,
+    "centro_hz": 741,
+    "segundos_de_gravacao": 1.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-4000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -9.8,
+   "cruza": {
+    "entra_de": 3650,
+    "entra_ate": 3850,
+    "sai_de": 4150,
+    "sai_ate": 4350
+   },
+   "med": {
+    "emenda": 0.34,
+    "onda_db": 1.8,
+    "ciclos_iguais": 0.52,
+    "centro_hz": 812,
+    "segundos_de_gravacao": 0.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-4500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 4500.0,
+   "laco": true,
+   "ganho": -8.2,
+   "cruza": {
+    "entra_de": 4150,
+    "entra_ate": 4350,
+    "sai_de": 4650,
+    "sai_ate": 4850
+   },
+   "med": {
+    "emenda": 0.89,
+    "onda_db": 2.3,
+    "ciclos_iguais": 0.46,
+    "centro_hz": 924,
+    "segundos_de_gravacao": 0.8,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-5000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 5000.0,
+   "laco": true,
+   "ganho": -6.8,
+   "cruza": {
+    "entra_de": 4650,
+    "entra_ate": 4850,
+    "sai_de": 5150,
+    "sai_ate": 5350
+   },
+   "med": {
+    "emenda": 0.12,
+    "onda_db": 2.2,
+    "ciclos_iguais": 0.51,
+    "centro_hz": 852,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-5500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 5501.43,
+   "laco": true,
+   "ganho": -5.5,
+   "cruza": {
+    "entra_de": 5150,
+    "entra_ate": 5350,
+    "sai_de": 5650,
+    "sai_ate": 5850
+   },
+   "med": {
+    "emenda": 0.2,
+    "onda_db": 4.1,
+    "ciclos_iguais": 0.57,
+    "centro_hz": 833,
+    "segundos_de_gravacao": 2.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-6000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 6000.0,
+   "laco": true,
+   "ganho": -4.2,
+   "cruza": {
+    "entra_de": 5650,
+    "entra_ate": 5850,
+    "sai_de": 6150,
+    "sai_ate": 6350
+   },
+   "med": {
+    "emenda": 0.48,
+    "onda_db": 4.0,
+    "ciclos_iguais": 0.59,
+    "centro_hz": 840,
+    "segundos_de_gravacao": 2.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-alivio-6500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "carga": 0,
+   "giro": 6501.13,
+   "laco": true,
+   "ganho": -3.0,
+   "cruza": {
+    "entra_de": 6150,
+    "entra_ate": 6350,
+    "sai_de": 9000,
+    "sai_ate": 9000
+   },
+   "med": {
+    "emenda": 0.2,
+    "onda_db": 3.3,
+    "ciclos_iguais": 0.56,
+    "centro_hz": 909,
+    "segundos_de_gravacao": 2.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-900.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.0,
+   "cruza": {
+    "entra_de": 0,
+    "entra_ate": 0,
+    "sai_de": 990,
+    "sai_ate": 1110
+   },
+   "med": {
+    "emenda": 0.41,
+    "onda_db": 0.5,
+    "ciclos_iguais": 0.65,
+    "centro_hz": 183,
+    "segundos_de_gravacao": 0.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-1200.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -13.6,
+   "cruza": {
+    "entra_de": 990,
+    "entra_ate": 1110,
+    "sai_de": 1290,
+    "sai_ate": 1410
+   },
+   "med": {
+    "emenda": 0.03,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.55,
+    "centro_hz": 195,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 20
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-1500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -12.3,
+   "cruza": {
+    "entra_de": 1290,
+    "entra_ate": 1410,
+    "sai_de": 1650,
+    "sai_ate": 1850
+   },
+   "med": {
+    "emenda": 0.21,
+    "onda_db": 0.5,
+    "ciclos_iguais": 0.35,
+    "centro_hz": 169,
+    "segundos_de_gravacao": 3.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-2000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -10.0,
+   "cruza": {
+    "entra_de": 1650,
+    "entra_ate": 1850,
+    "sai_de": 2150,
+    "sai_ate": 2350
+   },
+   "med": {
+    "emenda": 0.37,
+    "onda_db": 1.0,
+    "ciclos_iguais": 0.47,
+    "centro_hz": 187,
+    "segundos_de_gravacao": 8.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-2500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -9.2,
+   "cruza": {
+    "entra_de": 2150,
+    "entra_ate": 2350,
+    "sai_de": 2650,
+    "sai_ate": 2850
+   },
+   "med": {
+    "emenda": 0.04,
+    "onda_db": 0.7,
+    "ciclos_iguais": 0.75,
+    "centro_hz": 164,
+    "segundos_de_gravacao": 7.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    },
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-3000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -8.5,
+   "cruza": {
+    "entra_de": 2650,
+    "entra_ate": 2850,
+    "sai_de": 3150,
+    "sai_ate": 3350
+   },
+   "med": {
+    "emenda": 0.15,
+    "onda_db": 1.2,
+    "ciclos_iguais": 0.71,
+    "centro_hz": 173,
+    "segundos_de_gravacao": 2.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-3500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -7.8,
+   "cruza": {
+    "entra_de": 3150,
+    "entra_ate": 3350,
+    "sai_de": 3650,
+    "sai_ate": 3850
+   },
+   "med": {
+    "emenda": 0.53,
+    "onda_db": 2.3,
+    "ciclos_iguais": 0.67,
+    "centro_hz": 187,
+    "segundos_de_gravacao": 4.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-4000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -7.0,
+   "cruza": {
+    "entra_de": 3650,
+    "entra_ate": 3850,
+    "sai_de": 4150,
+    "sai_ate": 4350
+   },
+   "med": {
+    "emenda": 0.07,
+    "onda_db": 2.8,
+    "ciclos_iguais": 0.61,
+    "centro_hz": 212,
+    "segundos_de_gravacao": 3.0,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-4500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 4500.0,
+   "laco": true,
+   "ganho": -6.0,
+   "cruza": {
+    "entra_de": 4150,
+    "entra_ate": 4350,
+    "sai_de": 4650,
+    "sai_ate": 4850
+   },
+   "med": {
+    "emenda": 0.21,
+    "onda_db": 1.9,
+    "ciclos_iguais": 0.68,
+    "centro_hz": 231,
+    "segundos_de_gravacao": 4.7,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-5000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 5000.0,
+   "laco": true,
+   "ganho": -5.0,
+   "cruza": {
+    "entra_de": 4650,
+    "entra_ate": 4850,
+    "sai_de": 5150,
+    "sai_ate": 5350
+   },
+   "med": {
+    "emenda": 0.06,
+    "onda_db": 2.9,
+    "ciclos_iguais": 0.56,
+    "centro_hz": 230,
+    "segundos_de_gravacao": 3.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-5500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 5501.43,
+   "laco": true,
+   "ganho": -4.3,
+   "cruza": {
+    "entra_de": 5150,
+    "entra_ate": 5350,
+    "sai_de": 5650,
+    "sai_ate": 5850
+   },
+   "med": {
+    "emenda": 0.14,
+    "onda_db": 4.1,
+    "ciclos_iguais": 0.61,
+    "centro_hz": 239,
+    "segundos_de_gravacao": 3.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-6000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 6000.0,
+   "laco": true,
+   "ganho": -3.7,
+   "cruza": {
+    "entra_de": 5650,
+    "entra_ate": 5850,
+    "sai_de": 6150,
+    "sai_ate": 6350
+   },
+   "med": {
+    "emenda": 0.06,
+    "onda_db": 6.0,
+    "ciclos_iguais": 0.56,
+    "centro_hz": 248,
+    "segundos_de_gravacao": 2.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-carga-6500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 1,
+   "giro": 6501.13,
+   "laco": true,
+   "ganho": -3.0,
+   "cruza": {
+    "entra_de": 6150,
+    "entra_ate": 6350,
+    "sai_de": 9000,
+    "sai_ate": 9000
+   },
+   "med": {
+    "emenda": 0.75,
+    "onda_db": 6.6,
+    "ciclos_iguais": 0.59,
+    "centro_hz": 255,
+    "segundos_de_gravacao": 2.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-900.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.0,
+   "cruza": {
+    "entra_de": 0,
+    "entra_ate": 0,
+    "sai_de": 990,
+    "sai_ate": 1110
+   },
+   "med": {
+    "emenda": 0.39,
+    "onda_db": 0.4,
+    "ciclos_iguais": 0.65,
+    "centro_hz": 179,
+    "segundos_de_gravacao": 0.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-1200.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -15.6,
+   "cruza": {
+    "entra_de": 990,
+    "entra_ate": 1110,
+    "sai_de": 1290,
+    "sai_ate": 1410
+   },
+   "med": {
+    "emenda": 0.46,
+    "onda_db": 2.3,
+    "ciclos_iguais": 0.55,
+    "centro_hz": 190,
+    "segundos_de_gravacao": 2.9,
+    "maior_mudanca_de_tom": 20
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-1500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -16.3,
+   "cruza": {
+    "entra_de": 1290,
+    "entra_ate": 1410,
+    "sai_de": 1650,
+    "sai_ate": 1850
+   },
+   "med": {
+    "emenda": 0.04,
+    "onda_db": 0.5,
+    "ciclos_iguais": 0.39,
+    "centro_hz": 161,
+    "segundos_de_gravacao": 1.8,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-2000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -14.5,
+   "cruza": {
+    "entra_de": 1650,
+    "entra_ate": 1850,
+    "sai_de": 2150,
+    "sai_ate": 2350
+   },
+   "med": {
+    "emenda": 0.08,
+    "onda_db": 0.3,
+    "ciclos_iguais": 0.76,
+    "centro_hz": 167,
+    "segundos_de_gravacao": 1.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-2500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -14.2,
+   "cruza": {
+    "entra_de": 2150,
+    "entra_ate": 2350,
+    "sai_de": 2650,
+    "sai_ate": 2850
+   },
+   "med": {
+    "emenda": 0.24,
+    "onda_db": 2.5,
+    "ciclos_iguais": 0.43,
+    "centro_hz": 170,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-3000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -13.2,
+   "cruza": {
+    "entra_de": 2650,
+    "entra_ate": 2850,
+    "sai_de": 3150,
+    "sai_ate": 3350
+   },
+   "med": {
+    "emenda": 0.4,
+    "onda_db": 1.1,
+    "ciclos_iguais": 0.74,
+    "centro_hz": 176,
+    "segundos_de_gravacao": 2.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-3500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -12.2,
+   "cruza": {
+    "entra_de": 3150,
+    "entra_ate": 3350,
+    "sai_de": 3650,
+    "sai_ate": 3850
+   },
+   "med": {
+    "emenda": 0.47,
+    "onda_db": 3.1,
+    "ciclos_iguais": 0.62,
+    "centro_hz": 191,
+    "segundos_de_gravacao": 1.3,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-4000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -11.2,
+   "cruza": {
+    "entra_de": 3650,
+    "entra_ate": 3850,
+    "sai_de": 4150,
+    "sai_ate": 4350
+   },
+   "med": {
+    "emenda": 0.33,
+    "onda_db": 1.9,
+    "ciclos_iguais": 0.79,
+    "centro_hz": 203,
+    "segundos_de_gravacao": 0.9,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-4500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 4500.0,
+   "laco": true,
+   "ganho": -10.0,
+   "cruza": {
+    "entra_de": 4150,
+    "entra_ate": 4350,
+    "sai_de": 4650,
+    "sai_ate": 4850
+   },
+   "med": {
+    "emenda": 0.39,
+    "onda_db": 2.8,
+    "ciclos_iguais": 0.74,
+    "centro_hz": 233,
+    "segundos_de_gravacao": 0.8,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-5000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 5000.0,
+   "laco": true,
+   "ganho": -8.8,
+   "cruza": {
+    "entra_de": 4650,
+    "entra_ate": 4850,
+    "sai_de": 5150,
+    "sai_ate": 5350
+   },
+   "med": {
+    "emenda": 0.42,
+    "onda_db": 2.5,
+    "ciclos_iguais": 0.71,
+    "centro_hz": 241,
+    "segundos_de_gravacao": 2.5,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-5500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 5501.43,
+   "laco": true,
+   "ganho": -7.8,
+   "cruza": {
+    "entra_de": 5150,
+    "entra_ate": 5350,
+    "sai_de": 5650,
+    "sai_ate": 5850
+   },
+   "med": {
+    "emenda": 0.28,
+    "onda_db": 4.1,
+    "ciclos_iguais": 0.67,
+    "centro_hz": 253,
+    "segundos_de_gravacao": 2.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-6000.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 6000.0,
+   "laco": true,
+   "ganho": -6.9,
+   "cruza": {
+    "entra_de": 5650,
+    "entra_ate": 5850,
+    "sai_de": 6150,
+    "sai_ate": 6350
+   },
+   "med": {
+    "emenda": 0.52,
+    "onda_db": 4.3,
+    "ciclos_iguais": 0.75,
+    "centro_hz": 266,
+    "segundos_de_gravacao": 2.6,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-alivio-6500.flac",
+   "tipo": "laco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "carga": 0,
+   "giro": 6501.13,
+   "laco": true,
+   "ganho": -6.0,
+   "cruza": {
+    "entra_de": 6150,
+    "entra_ate": 6350,
+    "sai_de": 9000,
+    "sai_ate": 9000
+   },
+   "med": {
+    "emenda": 0.25,
+    "onda_db": 3.6,
+    "ciclos_iguais": 0.7,
+    "centro_hz": 281,
+    "segundos_de_gravacao": 2.4,
+    "maior_mudanca_de_tom": 15
+   },
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-lenta.flac",
+   "tipo": "marcha-lenta",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 950,
+   "laco": true,
+   "ganho": -15.5,
+   "dur": 9.979,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-lenta.flac",
+   "tipo": "marcha-lenta",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 950,
+   "laco": true,
+   "ganho": -15.0,
+   "dur": 9.979,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-lenta.flac",
+   "tipo": "marcha-lenta",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 950,
+   "laco": true,
+   "ganho": -15.5,
+   "dur": 9.979,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-lenta.flac",
+   "tipo": "marcha-lenta",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 950,
+   "laco": true,
+   "ganho": -15.0,
+   "dur": 9.979,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-partida.flac",
+   "tipo": "partida",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "laco": false,
+   "ganho": -5.7,
+   "entra_lenta_em": 2.6,
+   "dur": 3.74,
+   "rms": -26.4,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    },
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-partida.flac",
+   "tipo": "partida",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "laco": false,
+   "ganho": -5.2,
+   "entra_lenta_em": 2.6,
+   "dur": 3.74,
+   "rms": -17.9,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    },
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-partida.flac",
+   "tipo": "partida",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "laco": false,
+   "ganho": -22.7,
+   "entra_lenta_em": 2.2,
+   "dur": 3.18,
+   "rms": -15.7,
+   "fontes": [
+    {
+     "nome": "samurai_tailpipe.wav by tim.kahn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106015/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-partida.flac",
+   "tipo": "partida",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "laco": false,
+   "ganho": -22.2,
+   "entra_lenta_em": 2.2,
+   "dur": 3.18,
+   "rms": -14.9,
+   "fontes": [
+    {
+     "nome": "samurai_tailpipe.wav by tim.kahn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106015/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-morre.flac",
+   "tipo": "morre",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "laco": false,
+   "ganho": -20.3,
+   "dur": 1.32,
+   "rms": -17.9,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-morre.flac",
+   "tipo": "morre",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "laco": false,
+   "ganho": -19.8,
+   "dur": 1.32,
+   "rms": -15.5,
+   "fontes": [
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-morre.flac",
+   "tipo": "morre",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "laco": false,
+   "ganho": -23.6,
+   "dur": 1.85,
+   "rms": -18.5,
+   "fontes": [
+    {
+     "nome": "samurai_tailpipe.wav by tim.kahn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106015/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-morre.flac",
+   "tipo": "morre",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "laco": false,
+   "ganho": -23.1,
+   "dur": 1.85,
+   "rms": -17.9,
+   "fontes": [
+    {
+     "nome": "samurai_tailpipe.wav by tim.kahn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106015/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-troca-real.flac",
+   "tipo": "troca-real",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "laco": false,
+   "ganho": -6,
+   "nota": "passagem de marcha gravada inteira: referencia para a curva de giro",
+   "dur": 3.0,
+   "rms": -20.2,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-troca-real.flac",
+   "tipo": "troca-real",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "laco": false,
+   "ganho": -5.5,
+   "nota": "passagem de marcha gravada inteira: referencia para a curva de giro",
+   "dur": 3.0,
+   "rms": -18.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-troca-real.flac",
+   "tipo": "troca-real",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "laco": false,
+   "ganho": -6,
+   "nota": "passagem de marcha gravada inteira: referencia para a curva de giro",
+   "dur": 2.6,
+   "rms": -16.8,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-troca-real.flac",
+   "tipo": "troca-real",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "laco": false,
+   "ganho": -5.5,
+   "nota": "passagem de marcha gravada inteira: referencia para a curva de giro",
+   "dur": 2.6,
+   "rms": -15.8,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-corte.flac",
+   "tipo": "corte",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 6500,
+   "laco": true,
+   "ganho": 0.0,
+   "batidas_por_s": 12.4,
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-corte.flac",
+   "tipo": "corte",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 6500,
+   "laco": true,
+   "ganho": -3.0,
+   "batidas_por_s": 12.4,
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-corte.flac",
+   "tipo": "corte",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 6500,
+   "laco": true,
+   "ganho": 0.0,
+   "batidas_por_s": 12.4,
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-corte.flac",
+   "tipo": "corte",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 6500,
+   "laco": true,
+   "ganho": -3.0,
+   "batidas_por_s": 12.4,
+   "dur": 3.599,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Citroën Saxo, JDMİZMİR Racing TV (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-re-1200.flac",
+   "tipo": "re",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -13.8,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-re-1200.flac",
+   "tipo": "re",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 1200.0,
+   "laco": true,
+   "ganho": -13.6,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-re-2000.flac",
+   "tipo": "re",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -10.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-re-2000.flac",
+   "tipo": "re",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -10.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-re-3000.flac",
+   "tipo": "re",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -7.5,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-re-3000.flac",
+   "tipo": "re",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -8.5,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-re-4000.flac",
+   "tipo": "re",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -5.5,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-re-4000.flac",
+   "tipo": "re",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 4000.0,
+   "laco": true,
+   "ganho": -7.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-re-2000.flac",
+   "tipo": "re",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -10.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "renault kangoo 1.6 16v exterior short reverse and slow drive away mono NTG3.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425648/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-re-2000.flac",
+   "tipo": "re",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 2000.0,
+   "laco": true,
+   "ganho": -10.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "renault kangoo 1.6 16v exterior short reverse and slow drive away mono NTG3.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425648/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-re-2500.flac",
+   "tipo": "re",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -8.8,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "renault kangoo 1.6 16v exterior short reverse and slow drive away mono NTG3.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425648/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-re-2500.flac",
+   "tipo": "re",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -9.2,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "renault kangoo 1.6 16v exterior short reverse and slow drive away mono NTG3.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425648/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-re-3000.flac",
+   "tipo": "re",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -7.5,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "renault kangoo 1.6 16v exterior short reverse and slow drive away mono NTG3.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425648/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-re-3000.flac",
+   "tipo": "re",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 3000.0,
+   "laco": true,
+   "ganho": -8.5,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "renault kangoo 1.6 16v exterior short reverse and slow drive away mono NTG3.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425648/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-sofre-900.flac",
+   "tipo": "sofrendo",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.5,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-sofre-1500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -12.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    },
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-sofre-2500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -8.8,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-fora-sofre-3500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.5 (Mazda)",
+   "escuta": "fora",
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -6.5,
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-sofre-900.flac",
+   "tipo": "sofrendo",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-sofre-1500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -12.3,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    },
+    {
+     "nome": "Car start and drive.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19025/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-sofre-2500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -9.2,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-sofre-3500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -7.8,
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Car acceleration.mp3 by han1",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/19024/"
+    },
+    {
+     "nome": "Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/425869/"
+    },
+    {
+     "nome": "car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/106553/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-sofre-900.flac",
+   "tipo": "sofrendo",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.5,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-sofre-1500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -12.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-sofre-2500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -8.8,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    },
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-fora-sofre-3500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.3 (Swift)",
+   "escuta": "fora",
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -6.5,
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-sofre-900.flac",
+   "tipo": "sofrendo",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 900.0,
+   "laco": true,
+   "ganho": -15.0,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-sofre-1500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 1500.0,
+   "laco": true,
+   "ganho": -12.3,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-sofre-2500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 2500.0,
+   "laco": true,
+   "ganho": -9.2,
+   "dur": 3.6,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Fiat Panda with modified exhaust, Filipe Duque (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus"
+    },
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    },
+    {
+     "nome": "Car Starting and Accelerating by jackthemurray",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/433584/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-sofre-3500.flac",
+   "tipo": "sofrendo",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "giro": 3499.39,
+   "laco": true,
+   "ganho": -7.8,
+   "dur": 3.601,
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "Suzuki SX4, smb (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus"
+    },
+    {
+     "nome": "Suzuki Swift, Highr Revs (YouTube)",
+     "licenca": "CC BY 3.0",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus"
+    }
+   ]
+  },
+  {
+   "arquivo": "m15-dentro-tranco.flac",
+   "tipo": "tranco",
+   "carro": "1.5 (Mazda)",
+   "escuta": "dentro",
+   "laco": false,
+   "ganho": -18,
+   "nota": "baque do chassi na troca de marcha, microfone de contato; por fora, use 10 dB mais baixo",
+   "dur": 0.34,
+   "rms": -16.3,
+   "fontes": [
+    {
+     "nome": "Car Engine Contact Recording-Mini Cooper S 2019_Gear Shift.wav by TheLittleCrow",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/669623/"
+    }
+   ]
+  },
+  {
+   "arquivo": "m13-dentro-tranco.flac",
+   "tipo": "tranco",
+   "carro": "1.3 (Swift)",
+   "escuta": "dentro",
+   "laco": false,
+   "ganho": -18,
+   "nota": "baque do chassi na troca de marcha, microfone de contato; por fora, use 10 dB mais baixo",
+   "dur": 0.304,
+   "rms": -14.1,
+   "fontes": [
+    {
+     "nome": "Car Engine Contact Recording-Mini Cooper S 2019_Gear Shift.wav by TheLittleCrow",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/669623/"
+    }
+   ]
+  }
+ ]
+}

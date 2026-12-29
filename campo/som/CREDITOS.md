@@ -1007,3 +1007,23 @@ Cortadas, filtradas e somadas. Quais fontes entram em cada arquivo: `porta.json`
 - WoodDebrisFall5.wav by zimbot, CC BY, https://freesound.org/s/89387/: lasca-cai
 - Door falls to floor.wav by CastIronCarousel, CC BY, https://freesound.org/s/216749/: porta-cede
 - Kick door open by me-audio, CC BY, https://freesound.org/s/816456/: porta-cede
+
+<!-- motor novo -->
+## Motores 1.5 e 1.3 (`arquivos/motor-novo/`)
+
+Esticadas, filtradas e emendadas. Quais entram em cada arquivo: `motor.json`.
+
+- [Car start and drive.mp3 by han1](https://freesound.org/s/19025/), CC BY: 1.5 (Mazda): laco, 1.5 (Mazda): marcha-lenta, 1.5 (Mazda): partida, 1.5 (Mazda): sofrendo
+- [Car acceleration.mp3 by han1](https://freesound.org/s/19024/), CC BY: 1.5 (Mazda): laco, 1.5 (Mazda): sofrendo, 1.5 (Mazda): troca-real
+- [Volkswagen Golf V 1.6 FSI engine reverse mono.wav by Soundholder](https://freesound.org/s/425869/), CC BY: 1.5 (Mazda): corte, 1.5 (Mazda): laco, 1.5 (Mazda): re, 1.5 (Mazda): sofrendo
+- [car engine revving up to 7000 rpm (Rover 216 GSi).aif by Tomlija](https://freesound.org/s/106553/), CC BY: 1.5 (Mazda): corte, 1.5 (Mazda): laco, 1.5 (Mazda): morre, 1.5 (Mazda): partida, 1.5 (Mazda): sofrendo
+- [Suzuki Swift, Highr Revs (YouTube)](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus), CC BY 3.0: 1.3 (Swift): laco, 1.3 (Swift): marcha-lenta, 1.3 (Swift): sofrendo
+- [Fiat Panda with modified exhaust, Filipe Duque (YouTube)](https://commons.wikimedia.org/wiki/File:Fiat_Panda_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_ptpK4J-d5zc).opus), CC BY 3.0: 1.3 (Swift): laco, 1.3 (Swift): sofrendo
+- [Suzuki SX4, smb (YouTube)](https://commons.wikimedia.org/wiki/File:Suzuki_SX4_-_engine_and_exhaust_sound_(YouTube_b0aAR3F5lqU).opus), CC BY 3.0: 1.3 (Swift): corte, 1.3 (Swift): laco, 1.3 (Swift): sofrendo, 1.3 (Swift): troca-real
+- [Car Starting and Accelerating by jackthemurray](https://freesound.org/s/433584/), CC0: 1.3 (Swift): laco, 1.3 (Swift): sofrendo
+- [Citroën Saxo, JDMİZMİR Racing TV (YouTube)](https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Saxo_-_engine_and_exhaust_sound_(YouTube_sU7zs51MbWY).opus), CC BY 3.0: 1.3 (Swift): corte, 1.3 (Swift): laco
+- [samurai_tailpipe.wav by tim.kahn](https://freesound.org/s/106015/), CC BY: 1.3 (Swift): morre, 1.3 (Swift): partida
+- [renault kangoo 1.6 16v exterior short reverse and slow drive away mono NTG3.wav by Soundholder](https://freesound.org/s/425648/), CC BY: 1.3 (Swift): re
+- [Car Engine Contact Recording-Mini Cooper S 2019_Gear Shift.wav by TheLittleCrow](https://freesound.org/s/669623/), CC0: 1.3 (Swift): tranco, 1.5 (Mazda): tranco
+- [renault kangoo 1.6 16v onboard engine rpm ramp short interior stereo M10.wav by Soundholder](https://freesound.org/s/425655/), CC BY: 1.5 (Mazda): molde do timbre de dentro, o som em si não entra
+- [Car Acceleration Inside Car.wav by alexftw123](https://freesound.org/s/152661/), CC0: 1.3 (Swift): molde do timbre de dentro, o som em si não entra
