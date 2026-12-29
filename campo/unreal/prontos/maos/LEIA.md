@@ -32,7 +32,7 @@
 - **Pulso no limite** ao empurrar o monitor (71°) e ao começar a troca (68°).
 - **Arma:** é uma caixa genérica de 0,95 m; a coronha entra até 15 mm no capuz da figura. O indicador fica na empunhadura: falta o dedo no gatilho. Refaça as pegas quando houver a arma de verdade.
 - Encosto que ainda entra: antebraço no caixote e botijão na coxa, 5 mm; dedo na garrafa durante a troca, 4 mm.
-- **Ela:** conferi alcance e fotos, não o contato de cada dedo.
+- **Ela:** com a arma baixa e subindo, faltam 3 cm para a mão esquerda chegar ao guarda-mão; aproxime a pega 3 cm. No resto ela alcança. Não conferi o contato de cada dedo dela.
 - **Sem:** pegar do chão, andar carregando, versão espelhada, pistola, recarregar.
 - **Pedal da Magrela está colado na `pedivela`** e roda junto. Para a sola ficar no lugar, ele precisa ser objeto próprio, girando ao contrário (centro a 0,17 m do eixo, 0,125 m para o lado).
 
