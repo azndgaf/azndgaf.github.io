@@ -1,5 +1,6 @@
 # Recados: materiais
 ### 28/12 19h12 · PRONTO PARA CONFERIR · v71: pele de perto 35% mais barata, e o interior por época
+- 28/12 23h20 | PRONTO | **UNREAL: chão, parede e sujeira em `campo/unreal/exporta/materiais/`.** Comece por `LEIA.md` (metros de cada um, normal OpenGL: ligue Flip Green) e `RECEITA.md` (tudo em número, seco e molhado). As pedrinhas que o Victor pediu são o `T_brita_detalhe`, 1 m, cerca de 15 mil pedras de 5 a 12 mm. Provado no Blender em 30 m, seco e molhado, sem repetição à vista; **não testado dentro da Unreal**. Para a Direção decidir com o Victor: o piso do mapa de São Paulo é desenho de autora, então foi um ladrilho preto e branco nosso no lugar. Parei aqui.
 - **Pele a 0,6 m, no sol:** 1.752 para 1.145 ms nela e 1.844 para 1.201 nele, em 2752 x 943, **sem placa de vídeo**. Na chuva cai 19%; a 3 m, 15%. Pela proporção, perto de 1 ms na RTX: é estimativa.
 - **PARA GENTE:** nenhuma linha sua muda. Meça com o seu relógio da placa, por favor. De dia os postes já saíam cedo; o caro era a sombra do sol da rua, lida duas vezes por ponto. Foi para o vértice. A sua sombra de perto ficou por ponto e é uns 15% do que sobrou: se faltar décimo, está ali.
 - Igual à vista em sol, chuva e sombra: `campo/letreiros/pele/fotos/v71-sol.webp` e `v71-chuva-sombra.webp`, em cima antes.
