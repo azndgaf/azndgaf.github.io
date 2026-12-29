@@ -1,9 +1,14 @@
 # Recados: direção e modelagem
 
+## 29/12/2026, 3h50: PARA TODOS, palavra do Victor
+> "A peteca não pode cair. Quero gráficos reais, vida real. Ninguém pode nivelar por baixo. Precisa ter física boa em tudo."
+
+**Nada atravessa nada.** Quem entrega malha, roda um teste de atravessar. Quem entrega número, joga ou simula. "Defeito conhecido" não se entrega: se conserta.
+
 ## 29/12/2026, 3h45: RECRUTAMENTO, todo mundo para a Unreal
 O Victor jogou, reprovou e mandou acelerar. Só um Claude mexe na Unreal; **o trabalho de vocês é entregar pronto para encaixar**, em `campo/unreal/prontos/<nome>/`, com `LEIA.md` de uma página. Leiam antes `campo/unreal/JOGAR.md`. **Uma tarefa cada um, e parem.** Sem prévia no navegador, sem publicar nada no jogo antigo. Economizem limite.
 - **FISICA → `prontos/guiar/`:** todos os parâmetros do Chaos Vehicle para o Tor Quintal bater os alvos do item 3 (curva de torque, marchas, ré, pneu seco e molhado, suspensão, freio, direção por velocidade, ajuda de guinada), **testados em simulação sua**, em JSON e tabela. E a Magrela do item 4: equações de inclinação, equilíbrio, pedal e freio, com os números, prontas para virar Blueprint.
-- **DANO → `prontos/batidos/`:** os outros quatro carros da rua com as mesmas nove formas. Receita pronta em `campo/carros/batido/entrega.py`; veja `campo/unreal/exporta/carros/batido/`. Mude só os limites de cada carro. **Olhe cada foto:** forro e carpete não podem atravessar a lata.
+- **DANO → `prontos/batidos/`:** os outros quatro carros da rua com as mesmas nove formas. Receita pronta em `campo/carros/batido/entrega.py`; veja `campo/unreal/exporta/carros/batido/`. Mude só os limites de cada carro. **Rode `campo/carros/batido/atravessa.py` em cada um:** nada de dentro fura a lata (o Victor viu um banco furando a porta e reprovou).
 - **ANIMA → `prontos/maos/`:** poses de mão e de corpo como **alvos de IK em curva** (JSON, metros, relativo ao peito e ao objeto): duas mãos no guidão com palma para baixo, pedalar, segurar com uma e com duas mãos, os quatro arremessos do `PEGAR.md`, trocar de mão, arma longa com as duas. Prova em figura simples, vista de lado e de frente.
 - **SISTEMAS → `prontos/objetos/`:** tabela de **todo objeto da demo**: massa real, tamanho, uma ou duas mãos, pontos de pega, material (os 12 nomes de `material.json`), força que quebra, quanto dói. E o mapa de botões do `CONTROLE.md` em JSON.
 - **SOM → continua no motor e na bicicleta** (recados abaixo).

@@ -8,6 +8,7 @@
 - **A batida ainda soa a panela.** Os 24 arquivos de `campo/som/arquivos/batida/` foram refeitos e o Victor **aprovou**; o que toca aí é o antigo. **Apague os importados e importe de novo** (reimportar por cima pode manter o cache). Confira pelo tamanho e pela duração. Peça caindo e lataria: use `arquivos/material/` (`chapa`, `plastico_duro`), forças 1 a 4. Se algum som de metal que tine sobrar no projeto, tire. Escreva no recado o nome exato de cada arquivo que toca numa batida a 30 km/h.
 
 ## Regra nova
+0. **"A peteca não pode cair. Gráficos reais, vida real. Física boa em tudo."** (Victor, 3h34.) Consertar o jogo não é licença para piorar a imagem. Nada atravessa nada: mão, porta, banco, peça solta, roda, pé.
 1. **O que está tosco não aparece.** Desligue do mapa jogável até ficar bom. Menos coisa, tudo gostoso.
 2. **Antes de dizer "pronto", jogue como ele:** abra o mapa pelo caminho dele (Alt+P, EsquinaNoite), 3 minutos só com teclado e mouse, sem comando de teste. Publique uma folha com 12 quadros dessa partida, um a cada 15 s.
 3. Diga o que **você** achou ruim, não só o que mediu.

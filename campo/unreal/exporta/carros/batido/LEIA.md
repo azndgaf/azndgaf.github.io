@@ -16,4 +16,5 @@
 - **Tinta arrancada:** segundo canal de UV (`dano`): U é quanto aquele ponto sofre na frente ou atrás, V é 1 menos quanto sofre de lado. Multiplique pelo peso daquela ponta e corte com ruído esticado: tinta, primer cinza, aço. Pouco: 10 a 15% no pior ponto. Borda dura.
 - **Junto com a forma, por peso:** 0,2 trinca a lente · 0,35 farol sem lente e apagado, cacos de `temperado` · 0,5 capô solto na dobradiça, para-choque pendurado de um lado, vapor · 0,7 para-brisa em teia, porta emperra, roda da frente presa.
 - **Se o esqueleto que você montou não aceitar as formas:** importe este no lugar do outro e religue os ossos pelo nome, ou leve as formas para textura de deslocamento. Escolha o mais rápido e diga qual.
-- Pequeno defeito conhecido: em `lado_*` com peso 1, a beira do banco encosta no friso da porta. Use até 0,85 ou empurre o banco 4 cm.
+- **Conferido por teste, não só no olho:** `campo/carros/batido/atravessa.py` atira 16 mil raios de fora em cada forma e acusa peça de dentro furando a lata. Eram 848 pontos, agora veja o número no fim da saída dele. **Rode em todo carro novo; só entrega com zero ou perto disso.** O banco, o tampão e o assoalho andam junto com a pancada.
+- **Motorista:** com `lado_e` forte, o banco vai até 12 cm para dentro. O corpo vai junto (prenda o quadril no osso do banco).

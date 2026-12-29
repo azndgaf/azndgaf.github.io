@@ -8,9 +8,11 @@ smooth,vinco,miudo=ns['smooth'],ns['vinco'],ns['miudo']
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath='campo/unreal/exporta/carros/tor-quintal-l0.glb')
 def ponta(p,n,nome,D,perfil,ini,tras=False):
+    if nome.startswith('tampao'):
+        q=p.copy(); q[:,1]-=D*1.12*smooth(1.05,1.5,p[:,1]); q[:,2]-=D*.05; return q,np.zeros(len(p))
     x,z=p[:,0].copy(),p[:,2].copy(); f=(p[:,1] if tras else -p[:,1]).copy()
     F0,F1=(1.28,1.80) if tras else (.78,2.06)
-    u=np.clip((f-F0)/(F1-F0),0,1); L=perfil(x); e=smooth(ini,1,u)*L; f2=f-D*e; meio=np.clip((u-ini)/(1-ini),0,1)
+    u=np.clip((f-F0)/(F1-F0),0,1); L=perfil(x); e=smooth(ini,1,u)*L; f2=f-D*e-e*({'radi':.085,'cofr':.05,'moto':.05,'grad':.022}.get(nome[:4],0) if not tras else 0); meio=np.clip((u-ini)/(1-ini),0,1)
     arco=np.where(meio<.55,meio/.55,(1-meio)/.45).clip(0,1)
     cap=nome.startswith(('capo','tampa')); lat=nome.startswith(('paralama','farol','lanterna')) or (tras and nome.startswith('carroceria'))
     if cap: z=z+D*(.62 if not tras else .16)*arco*L**.5
@@ -24,6 +26,8 @@ def ponta(p,n,nome,D,perfil,ini,tras=False):
     if tras: q=np.stack([x,f2+v*.8,z],1) if not lat else np.stack([x+np.sign(x)*v*.5,f2,z],1)
     return q,np.clip((des*1.1+smooth(.6,1,meio)*L*.35)*(u>0),0,1)*min(1,D/.3)
 def lado(p,n,nome,s,D):
+    if nome.startswith('banco'):  # banco e trilho: anda inteiro para dentro, inclina um pouco
+        q=p.copy(); q[:,0]-=s*D*(.62 if '_f_' in nome else .50)*(.55+.45*smooth(.2,.9,p[:,2])); return q,np.zeros(len(p))
     # carro bate na porta: centro entre as duas portas, na altura do para-choque
     x,y,z=p[:,0],p[:,1],p[:,2]; k=np.exp(-(np.abs(y+.02)/.78)**3.2)*np.exp(-(np.abs(z-.58)/.34)**3); fora=np.ones(len(p)) if nome.startswith(('porta','vidro_l','retrovisor')) else smooth(.30,.50,x*s)
     e=k*fora; P=np.stack([y,z,0*x],1); v=vinco(P)*D*.10*e*(1-e*.5)*2
@@ -41,13 +45,12 @@ casos={
  'lado_d':       lambda p,n,m:lado(p,n,m,-1,.20)}
 FR=('capo','paralama','parachoque_f','grade','farol','placa_f','emblema_f','radiador','cofre','motor','bateria','churrasqueira','limpador')
 TR=('tampa','parachoque_t','lanterna','placa_t','emblema_t','malas','vidro_t','escapamento','teto_int')
-LA=('porta','retrovisor','vidro_l','teto_int','cinto')
+LA=('banco','porta','retrovisor','vidro_l','teto_int','cinto')
 AM=('carroceria','chassi','centro')
 FINO=('chassi','capo','paralama','parachoque','carroceria','porta','tampa')
 tot=0; info={}
 for o in [o for o in bpy.data.objects if o.type=='MESH']:
     nm=o.name
-    if nm.startswith('tampao'): continue
     usa=[c for c in casos if (c.startswith('frente') and nm.startswith(FR+AM)) or (c.startswith('tras') and nm.startswith(TR+AM)) or (c.startswith('lado') and nm.startswith(LA+AM) and (nm.endswith(c[-2:]) or nm in('centro',)))]
     me=o.data; M=o.matrix_world.copy(); R=np.array(M)
     if usa and nm.startswith(FINO):
