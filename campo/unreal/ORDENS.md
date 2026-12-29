@@ -61,4 +61,4 @@ O Victor quer nível de jogo grande de PS5. A geometria está certa; o que falta
 **Publique:** duas fotos do mesmo ponto da ordem 1 (dia e noite), uma da calçada perto de uma vitrine, e os números. **Depois deixe o `espera.sh` rodando.**
 
 ## As próximas, só para saber (não comece)
-3. Carro parado e depois o Tor Quintal dirigível na chuva. 4. **Uma loja de verdade, de entrar:** porta que abre, prateleira e balcão modelados; a Direção manda a malha. 5. Uma pessoa. 6. O pedaço da Paulista na frente da esquina. 7. Medir contra o jogo do navegador, por `TESTE.md`.
+3. Carro parado e depois o Tor Quintal dirigível na chuva. 4. **Uma loja de verdade, de entrar** (Interiores está exportando). 5. Chão e parede novos (Materiais). 6. Os dois protagonistas em MetaHuman, com o rosto esculpido por nós (Gente). 7. O pedaço da Paulista na frente da esquina. 8. Medir contra o jogo do navegador, por `TESTE.md`. Quem faz cada peça: `EQUIPE.md`.
