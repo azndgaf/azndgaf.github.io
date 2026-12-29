@@ -37,6 +37,15 @@ Entregue em `exporta/materiais/`, repetíveis e na escala real (diga quantos met
 5. `RECEITA.md`: como misturar isso num material da Unreal, com variação grande para não repetir, e a versão molhada (quanto escurece, quanto a rugosidade cai, onde a água junta). Valores em número, não em adjetivo.
 **Pronto quando:** 30 m de rua renderizados, no seco e no molhado, não mostram repetição.
 
+## MATERIAIS, rodada 2: pneu, metal de porta e casca de fruta
+A brita foi **aprovada com louvor**: o Victor amou uma pedra mais alta que a outra. Agora ele quer isso em tudo. A régua é `DETALHE.md`; leia antes. Entregue em `exporta/materiais/detalhe/`:
+1. **Pneu:** banda com sulco, trava e pelinho; lateral com letra em relevo, marca nossa e medida (185/60 R15 e 175/70 R13). Cor, normal, rugosidade e altura, mais máscara de gasto e de pedrinha presa. Encaixe na UV das rodas de `exporta/carros` (materiais `banda`, `pneu`, `pneu_lado`); se a UV não servir, diga qual falta.
+2. **Porta de aço de enrolar:** uma lâmina de 9 cm que repete, com dobra funda; máscaras de lasca, ferrugem na borda, escorrido e amassado; e o puxador e a maçaneta polidos pela mão.
+3. **Casca de fruta,** detalhe que repete, 1K: laranja, limão, banana, maçã, mamão, melancia, abacaxi, tomate. Mais uma máscara de batida e murcho. As malhas estão em `exporta/loja/quitanda/mercadoria.gltf`; se alguma for redonda demais para convencer, aponte.
+4. Quatro fotos a 40 cm com luz rasante: pneu, porta de aço, banca de fruta, e a porta na chuva.
+**Na brita:** um pouco mais de piche entre as pedras e faixa gasta onde o pneu passa, **sem baixar o relevo**. A trinca tem de afundar e juntar água; hoje parece fita por cima.
+**Pronto quando:** as cinco perguntas da régua dão "sim" nas quatro fotos. Uma rodada, recado com UNREAL, e pare.
+
 ## DANO: sangue e ferida (fila; só comece quando a Direção chamar)
 Pedido do Victor: gente que sangra como gente, com sangue que brilha molhado e respingo só quando a física pede. O estudo está em `SANGUE.md`. Valem as regras de sempre: cinco níveis de violência com aviso de 18 anos, e **criança nunca é alvo nem se fere.**
 
