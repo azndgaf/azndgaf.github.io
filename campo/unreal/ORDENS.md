@@ -11,7 +11,11 @@ Ryzen 5 5600X, 32 GB, **RTX 2060 de 6 GB**. Unreal 5.9.0 em `D:\Unreal\UE_5.9`; 
 - Mexa só dentro de `D:\CrimeHediondo-Unreal`. **Não apague nada** que já exista no projeto; o que ele já fez fica no mapa dele.
 - Salve antes e depois de cada ordem. Senha, conta, licença e aviso do Windows são com o Victor: pare e chame.
 - Se a memória de vídeo passar de 5,5 GB, pare e baixe a qualidade antes de seguir.
-- Errou duas vezes no mesmo ponto? Pare e conte. O limite de uso dele está curto (volta em 04/01, 7h): **uma ordem por vez, poucas fotos, nada de reler tudo.**
+- **NÃO PARE ENTRE ITENS (Victor, 29/12, 15h35).** Publicou um item? Comece o próximo **no mesmo turno**, sem esperar resposta da Direção: o retorno chega sozinho no próximo `git pull`, e você corrige no caminho. Faça `git pull` antes de cada item.
+- **Só três coisas param tudo:** senha, conta, licença ou aviso do Windows; memória de vídeo acima de 5,5 GB que não baixou; risco de perder trabalho. Escreva o motivo na **primeira linha** de `campo/equipe/unreal.md` e publique, senão ninguém fica sabendo.
+- **Errou duas vezes no mesmo ponto?** Conte no recado, desfaça e **vá para o próximo item**. Não encerre.
+- **Fila vazia?** Não encerre: rode o `espera.sh` em segundo plano. Enquanto isso, jogue três minutos e conserte o pior defeito que aparecer.
+- Limite de uso: o teto agora é 90% da semana. Continue econômico, poucas fotos, nada de reler tudo.
 
 ## Baixar a esquina (uma vez)
 ```
@@ -25,7 +29,7 @@ Para atualizar: `git pull` nessa pasta. Sem Git, peça ao Victor para instalar o
 O Victor não precisa mais levar recado. Tudo no **Git Bash**, dentro de `D:\CrimeHediondo-Unreal\repo`:
 1. **Contar:** escreva no topo de `campo/equipe/unreal.md`, em até dez linhas, com hora, o que ficou pronto, fps, memória de vídeo, o que veio errado e a sua pergunta, se houver. Foto em `campo/unreal/fotos/`, JPG de até 400 KB, no máximo três por vez.
 2. **Publicar:** `bash campo/unreal/ferramentas/fala.sh "ordem 1 pronta"`.
-3. **Esperar:** rode `bash campo/unreal/ferramentas/espera.sh` **em segundo plano**. Ele olha o repositório a cada minuto, sem gastar o limite, e termina quando houver ordem nova. Aí leia este arquivo e siga. Passou de duas horas sem ordem: pare.
+3. **Esperar:** rode `bash campo/unreal/ferramentas/espera.sh` **em segundo plano**. Ele olha o repositório a cada minuto, sem gastar o limite, e termina quando houver ordem nova. Aí leia este arquivo e siga. Ele espera 12 horas; se acabar o prazo, rode de novo.
 
 - **Primeira vez:** o GitHub abre uma janela de entrada. **Quem entra é o Victor**; nunca digite, peça nem guarde senha ou chave.
 - **Só o ramo `campo`**, e só esses dois lugares. Nunca a `main`, nunca forçar envio, nunca o projeto da Unreal, que é pesado.
