@@ -1,0 +1,16 @@
+# Câmeras, luzes e ajuste de foto, usados pelo rascunho e pela prova.
+import bpy, os, math; from mathutils import Vector, Matrix
+CAM = {'luminaria': ((.95, 2.6, 1.55), (.34, 3.13, 1.80), 32, 1.6, 8), 'aberta': ((1.7, 2.55, 1.35), (2.2, 4.4, .75), 20, 1.6, 8), 'mochila': ((2.0, 1.25, 1.45), (1.75, .1, 1.35), 32, 1.6, 8), 'santa': ((2.75, 2.35, 1.80), (3.27, 2.42, 1.74), 32, 1.6, 8), 'jaqueta': ((1.25, 1.85, 1.35), (.38, 2.75, .72), 30, 1.6, 5.6), 'sofa_perto': ((1.75, 1.3, 1.2), (.35, 1.5, .55), 26, 1.6, 5.6), 'porta': ((.74, .10, 1.55), (1.98, 3.9, 1.04), 18.5, 1.6, 5.6), 'sofa': ((.40, 2.16, 1.20), (2.42, .02, 1.02), 18.5, 1.6, 5.6), 'pia': ((2.1, 2.6, 1.5), (1.5, 4.75, 1.0), 22, 1.6, 5.6), 'mesa': ((1.55, 2.35, 1.38), (.34, 3.13, .86), 32, 1.6, 5.6), 'prateleira': ((1.75, 1.6, 1.55), (3.3, 2.05, 1.6), 30, 1.6, 5.6), 'quarto': ((2.55, 2.75, 1.5), (4.5, 4.2, .5), 20, 1.6, 5.6), 'tv': ((1.0, 1.2, 1.3), (3.3, 1.9, 1.0), 24, 1.6, 5.6), 'teto': ((2.0, 2.6, 1.3), (.3, 4.6, 2.3), 24, 1.6, 5.6), 'esquerda': ((2.4, 1.3, 1.45), (.2, 2.3, .75), 24, 1.6, 5.6), 'cabide': ((1.7, 1.9, 1.4), (1.6, 0, 1.25), 28, 1.6, 5.6)}
+COR = {2200: (1, .50, .20), 2700: (1, .62, .33), 3000: (1, .70, .43), 4000: (1, .90, .74), 6500: (.80, .90, 1.), 9000: (.52, .72, 1.)}
+def camera(S, q, pos=Vector):
+    p, a, mm, prop, ab = CAM[q]; p, a = pos(p), pos(a); c = bpy.data.cameras.new(q); c.lens = mm; c.clip_start = .03; c.dof.use_dof = True; c.dof.aperture_fstop = ab; c.dof.focus_distance = min(2.9, (Vector(a) - Vector(p)).length); o = bpy.data.objects.new(q, c); S.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector(a) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); S.camera = o; S['prop'] = prop; return o
+def luzes(S, L, versao, k=.034, pos=Vector):
+    for l in L:
+        if versao not in l['v']: continue
+        d = bpy.data.lights.new(l['nome'], 'POINT' if l['tipo'] == 'PointLight' else 'AREA'); d.energy = l['lm'] * k * (1 if d.type == 'POINT' else .5); d.color = COR[l['k']]; o = bpy.data.objects.new('luz_' + l['nome'], d); S.collection.objects.link(o); o.location = pos(l['p'])
+        if d.type == 'POINT': d.shadow_soft_size = l['raio']
+        else: d.shape = 'RECTANGLE'; d.size, d.size_y = l['tam']; o.rotation_euler = (pos(l['dire']) - pos((0, 0, 0))).to_track_quat('-Z', 'Y').to_euler()
+def ajusta(S, sai, larg, am, barro=False):
+    W = bpy.data.worlds.new('w'); S.world = W; n = W.node_tree and next((n for n in W.node_tree.nodes if n.type == 'BACKGROUND'), None)
+    if n: n.inputs[0].default_value = (.20, .27, .42, 1); n.inputs[1].default_value = .02
+    S.render.engine = 'CYCLES'; y = S.cycles; y.samples = am; y.use_adaptive_sampling = True; y.adaptive_threshold = .02; y.use_denoising = True; y.denoising_prefilter = 'ACCURATE'; y.max_bounces = 8; y.diffuse_bounces = 5; y.transparent_max_bounces = 12; y.sample_clamp_indirect = 3; y.caustics_reflective = y.caustics_refractive = False; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast' if barro else 'AgX - Punchy'; S.view_settings.exposure = float(os.environ.get('EXP', 1.5)); S.render.resolution_x = larg; S.render.resolution_y = int(larg / S['prop']); S.render.image_settings.file_format = 'PNG'; S.render.filepath = sai; S.render.use_persistent_data = True
