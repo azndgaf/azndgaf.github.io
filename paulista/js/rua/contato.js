@@ -1,7 +1,7 @@
 // Ninguém dentro de nada: a última conta de cada passo da gente (campo/fisica/CONTATO.md, item 7). Sem DOM e sem Three.
 // Pessoa vista de cima é uma elipse: ombro 44 cm, peito 24. Para passar apertado ela gira o ombro, e aí ocupa menos. Quem não consegue passar pede licença, e o outro dá um passo para o lado.
 // Ordem: gente com gente, carro, parede. A parede fala por último, então ninguém é empurrado para dentro dela.
-import { lim, dist2 } from './base.js?v=71';
+import { lim, dist2 } from './base.js?v=72';
 export const OMBRO = .22, PEITO = .12, CORPO = .2, GIRA = 1.05;      // metade do ombro, metade do peito, folga até a parede (m); quanto o ombro vira (rad)
 // os campos desta conta nascem com a pessoa: criados depois, deixam toda a rotina três vezes mais lenta
 export const novoContato = () => ({ ct: { ombro: 0, desvia: null, qx: undefined, qz: undefined, alvoOmbro: 0, trava_: null, tTrava: 0, proxLic: 0, cede: null, m_: 0, vistoEm: -1 }, esp: 0, dtp: 0, conta: false, trav: -1, ix: 0, iz: 0, rx_: 0, rz_: 0, tBar: 0, nBar: 0, cx_: undefined, cz_: 0, cd_: 0, tCon: 0, para_: 0 });      // esp: tempo que ainda não pensou; dtp: quanto pensa neste passo (rotina.js, turnos)

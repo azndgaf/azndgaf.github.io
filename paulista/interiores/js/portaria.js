@@ -1,6 +1,6 @@
 // O caminho da rua até a porta do apartamento, num prédio de 1956: a portaria no térreo e o hall de cada andar, os dois com o MESMO elevador.
 // A cabine é idêntica nos dois, por isso o jogo troca de andar com a porta fechada e ninguém vê a emenda (jogo/predio.js).
-import { T, Malha, novaParte, reb, rebCaixa, vira } from './malha.js?v=71'; import { fila } from './sorte.js?v=71'; import { ret, casca, porta, C } from './planta.js?v=71'; import * as V from './moveis.js?v=71'; import { barra } from './pegas.js?v=71';
+import { T, Malha, novaParte, reb, rebCaixa, vira } from './malha.js?v=72'; import { fila } from './sorte.js?v=72'; import { ret, casca, porta, C } from './planta.js?v=72'; import * as V from './moveis.js?v=72'; import { barra } from './pegas.js?v=72';
 const { mad, metal, plast, ferro } = V;
 // cabine: 1,35 x 1,35 m, logo atrás da parede do elevador
 export const CABINE = { n: 9, folha: .53, alto: 14 };

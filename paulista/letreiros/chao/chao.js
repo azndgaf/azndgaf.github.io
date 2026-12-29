@@ -1,6 +1,6 @@
 // Chão que varia: seis asfaltos e doze calçadas misturados por idade, umidade, sujeira e uso. Só o texto da conta; quem liga é masp/obra.js (vesteObra com { chao: true }).
 // Camadas na mesma pilha de texturas do vesteObra: nenhuma textura ligada a mais.
-import { TIPOS } from '../masp/glsl.js?v=71';
+import { TIPOS } from '../masp/glsl.js?v=72';
 export const PISO = ['asfalto_novo', 'asfalto_velho', 'asfalto_jacare', 'concreto_onibus', 'mosaico_onda', 'mosaico_losango', 'mosaico_faixa', 'ladrilho_geo', 'cimento_liso', 'intertravado', 'placa_concreto', 'granito', 'caco_ceramica', 'miracema', 'terra', 'grama'];
 export const METROS = [1.5, 1.3, 2.6, 2.4, 2, 2, 2, 1.6, 2.4, 1.6, 2, 1.8, 1.6, 1.6, 2.4, 2];
 // som do passo e do pneu, e atrito seco e molhado, para Som e Física: mesmo número do piso

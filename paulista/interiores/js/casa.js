@@ -1,7 +1,7 @@
 // As casas em que se entra na rua de casas. A planta é da Cidade, o lote e a fachada são da Obra, daqui para dentro é nosso. Quem mora vem antes do móvel.
 //   d22: casa de vila dos anos 50, senhora aposentada há quarenta anos ali, com o quarto da frente alugado.   d31: casa dos anos 30, dois amigos, e a copa virou sala de música.
 //   d25: sobrado reformado, casal com criança, térreo e andar de cima (d25-cima), ligados pela escada. O quarto da criança é só cenário.
-import { T } from './malha.js?v=71'; import { casca, porta, janela, C } from './planta.js?v=71'; import { PLANTAS } from './casas-planta.js?v=71'; import * as V from './moveis.js?v=71'; import * as W from './moveis2.js?v=71'; import { criaKit, claraboias } from './kit.js?v=71'; import { SOBE, DEGRAUS, PISADA } from './escada.js?v=71';
+import { T } from './malha.js?v=72'; import { casca, porta, janela, C } from './planta.js?v=72'; import { PLANTAS } from './casas-planta.js?v=72'; import * as V from './moveis.js?v=72'; import * as W from './moveis2.js?v=72'; import { criaKit, claraboias } from './kit.js?v=72'; import { SOBE, DEGRAUS, PISADA } from './escada.js?v=72';
 const { mad, metal, plast, ferro, pano } = V;
 export const minha = (op) => !!FEITAS[op?.casa?.planta?.nome || op?.casa?.nome];
 // para que lado cada porta abre e em que ponta fica a dobradiça: sempre contra a parede livre do cômodo em que se entra

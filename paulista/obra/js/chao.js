@@ -2,7 +2,7 @@
 // ch.ficha.calcada: [{ rua, lado, s0, s1, d0, d1, tipo, tom, idade, umidade, sujeira, uso, degrau, lote }]   s ao longo da rua, d da guia para dentro, em metros
 // ch.ficha.pista:   [{ rua, s0, s1, e0, e1, tipo, idade, umidade, sujeira, uso }]                             e da guia de lat < 0 até a outra
 // idade, umidade, sujeira e uso de 0 a 1. Quem vem depois na lista fica por cima. Tudo sai de sorteio com semente: igual em qualquer máquina.
-import { sorte, sat } from './malha.js?v=71';
+import { sorte, sat } from './malha.js?v=72';
 export const CALCADAS = ['concreto', 'ladrilho', 'mosaico', 'remendo', 'granito', 'grafite', 'tatil', 'caquinho', 'terra', 'intertravado', 'miracema', 'geometrico', 'desempenado', 'cru', 'granilite'];
 export const PISTAS = ['velho', 'novo', 'remendado', 'recapeado', 'jacare', 'concreto', 'betume', 'paralelepipedo'];
 // o nome de cada um em campo/fisica/pisos.js (CHAOS): quanto segura e que som faz

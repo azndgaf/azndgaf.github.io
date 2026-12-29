@@ -1,10 +1,10 @@
 // Rotina: cada pessoa tem casa, trabalho, horário, lugar e jeito, tudo saído de um número. Mesma semente, mesma pessoa, para sempre.
 // O PAPEL (trabalho, hábito, se comete crime) e o ROSTO saem de sorteios separados: um não consegue influenciar o outro.
-import { criaSorte, criaFila, lim, dist2, Grade } from './base.js?v=71';
-import { sinalPedestre, XS, FECHADAS } from './mapa.js?v=71';
-import { lotacao, ruaAberta } from './ritmo.js?v=71';
-import { criaContato, novoContato } from './contato.js?v=71';
-import { ouve, passaGesto, sente, criaBriga, vePerto, rumoDoGesto } from './reacoes.js?v=71';
+import { criaSorte, criaFila, lim, dist2, Grade } from './base.js?v=72';
+import { sinalPedestre, XS, FECHADAS } from './mapa.js?v=72';
+import { lotacao, ruaAberta } from './ritmo.js?v=72';
+import { criaContato, novoContato } from './contato.js?v=72';
+import { ouve, passaGesto, sente, criaBriga, vePerto, rumoDoGesto } from './reacoes.js?v=72';
 
 // taxas do Victor (data/comportamento.json e data/eventos_rua.json da main)
 export const TAXAS = { falando_ao_celular: .01, digitando: .01, chuva_tira: .33, furto_por_minuto: .0008, discussao_por_minuto: .0005, reage_ao_roubo: .01 };

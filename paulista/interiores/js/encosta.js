@@ -1,5 +1,5 @@
 // Corpo em pé que anda num cômodo: varrido em passos de 4 cm, encosta e escorrega, nunca corrige do outro lado.
-import { grade, C } from './planta.js?v=71'; import { perto } from './volume.js?v=71';
+import { grade, C } from './planta.js?v=72'; import { perto } from './volume.js?v=72';
 export function criaCorpo(P, vol, moveis = () => []){ const g = grade(P); let ult = null, viva = 0;
   // folha e gaveta: [e, l, y0, y1] = matriz e caixa local; gente: { x, z, r }
   const caixa = (x, z, r, x0, z0, x1, z1) => { const a = Math.max(x0, Math.min(x, x1)), b = Math.max(z0, Math.min(z, z1)), dx = x - a, dz = z - b, d = Math.hypot(dx, dz); if (d >= r) return null; if (d > 1e-5) return [dx / d, dz / d, r - d]; const o = [[x - x0 + r, -1, 0], [x1 - x + r, 1, 0], [z - z0 + r, 0, -1], [z1 - z + r, 0, 1]].sort((p, q) => p[0] - q[0])[0]; return [o[1], o[2], o[0]]; };

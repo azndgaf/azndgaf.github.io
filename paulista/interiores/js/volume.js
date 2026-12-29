@@ -1,6 +1,6 @@
 // A forma que bate é a que se vê: a malha fixa do cômodo vira um volume de células de 3 cm, feito no operário, e jogador, câmera, sacola e objeto solto perguntam ao mesmo volume.
 // Cada coluna (x, z) guarda 96 alturas em três números: 2,88 m. Folha de porta e gaveta não entram aqui, porque mexem: batem pela caixa delas, na posição do momento.
-import { T } from './malha.js?v=71';
+import { T } from './malha.js?v=72';
 export const CE = .03; const ALT = 96, FORA = new Set([T.MARCA, T.FOLHA]);
 export function volume(malhas, P, C = .15){ const F = Math.round(.9 / CE), nx = Math.ceil(P.nx * C / CE) + 2 * F, nz = Math.ceil(P.nz * C / CE) + 2 * F, o = -F * CE, b = new Uint32Array(nx * nz * 3), poe = (x, y, z) => { const j = Math.floor(y / CE); if (j < 1 || j >= ALT) return; const i = Math.floor((x - o) / CE), k = Math.floor((z - o) / CE); if (i < 0 || k < 0 || i >= nx || k >= nz) return; b[(k * nx + i) * 3 + (j >> 5)] |= 1 << (j & 31); };
   for (const { P: V, I, M } of malhas) for (let t = 0; t < I.length; t += 3){ const a = I[t] * 3, c = I[t + 1] * 3, d = I[t + 2] * 3; if (FORA.has(M[I[t] * 4])) continue; const ax = V[a], ay = V[a + 1], az = V[a + 2], ux = V[c] - ax, uy = V[c + 1] - ay, uz = V[c + 2] - az, wx = V[d] - ax, wy = V[d + 1] - ay, wz = V[d + 2] - az; if (ay < CE && ay + uy < CE && ay + wy < CE) continue;

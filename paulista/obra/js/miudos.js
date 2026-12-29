@@ -1,5 +1,5 @@
 // As mil coisas pequenas da rua, cada uma com causa: folha embaixo da árvore e na sarjeta, bituca perto do ponto e do bar, saco de lixo na frente de quem vende comida, mato na fresta, tampa de concessionária, cartaz no poste.
-import { T, C, mix, sat, sorte } from './malha.js?v=71';
+import { T, C, mix, sat, sorte } from './malha.js?v=72';
 const P = (m, cam, cor, suj = .4, lustro = 0, metal = 0) => m.mat(T.PAREDE, cam, cor, suj, lustro, metal);
 export const uvM = (i) => { const x = (i % 16) * 128 + 1.5, y = 1744 + Math.floor(i / 16) * 128 + 1.5, w = 125; return [[x / 2048, 1 - (y + w) / 2048], [(x + w) / 2048, 1 - (y + w) / 2048], [(x + w) / 2048, 1 - y / 2048], [x / 2048, 1 - y / 2048]]; };
 export const cartaz = (x) => x < .07 ? 16 : 17 + Math.min(4, Math.floor((x - .07) / .93 * 5));

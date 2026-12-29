@@ -1,5 +1,5 @@
 // Folha de árvore com frente, verso e luz atravessando, dentro do material de recorte da Obra. Nenhuma chamada nem triângulo a mais; uma textura a mais.
-//   import { vesteFolha } from './letreiros/folha/folha.js?v=71';  await vesteFolha(THREE, obra);   // uma vez, antes do obra.aquece()
+//   import { vesteFolha } from './letreiros/folha/folha.js?v=72';  await vesteFolha(THREE, obra);   // uma vez, antes do obra.aquece()
 // Troca o quadro de folhas do atlas (cor e recorte), a conta de cor do tipo 8 e a luz direta. Quem usa folhas em `placas` ou `cartazes` não muda.
 const RAIZ = new URL('./', import.meta.url).href;
 async function pixels(url, n) { const b = await createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), c = Object.assign(document.createElement('canvas'), { width: n, height: n }), g = c.getContext('2d', { willReadFrequently: true }); g.translate(0, n); g.scale(1, -1); g.drawImage(b, 0, 0, n, n); b.close(); return g.getImageData(0, 0, n, n).data; }

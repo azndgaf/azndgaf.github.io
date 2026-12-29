@@ -1,8 +1,8 @@
 // CARRO: corpo rígido de 6 graus de liberdade, 4 rodas com massa própria, mola, amortecedor, batente e barra, pneu com aderência combinada, motor, embreagem, câmbio, diferencial, freio com ABS.
 // Passo interno de 240 Hz. Referências: Milliken (Race Car Vehicle Dynamics), Gillespie (Fundamentals of Vehicle Dynamics), Pacejka (Tyre and Vehicle Dynamics).
-import { Corpo, G, GRAU, lim, suave } from './f_nucleo.js?v=71';
-import { Pneu, aderencia } from './f_pneu.js?v=71';
-import { torqueMotor } from './f_fichas.js?v=71'; import { Sintomas } from './f_sintomas.js?v=71'; import { Volante } from './f_volante.js?v=71';
+import { Corpo, G, GRAU, lim, suave } from './f_nucleo.js?v=72';
+import { Pneu, aderencia } from './f_pneu.js?v=72';
+import { torqueMotor } from './f_fichas.js?v=72'; import { Sintomas } from './f_sintomas.js?v=72'; import { Volante } from './f_volante.js?v=72';
 const VENTO = .5 * 1.17;                    // meia densidade do ar (nível do mar, 25 °C)
 export const SUB = 1 / 240;
 

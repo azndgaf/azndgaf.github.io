@@ -1,15 +1,15 @@
 // Carros de verdade no lugar dos blocos: modelos CC BY da biblioteca pedrosoandre/carros (autores em CREDITOS.md), sem emblema nem placa.
 // Cada modelo vem em duas versões: "perto" (até 20 m) e "longe". Tudo desenhado por instância: 3 chamadas de desenho por modelo.
-import { fazCheio } from './cheio.js?v=71';
-import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=71';
-import { limpaShader, refleteRua, arrumaNormais, baseParabrisa, UPEL, PELE_DEF, VERT_PARS, VERT, FRAG_PARS, FRAG_COR, FRAG_LUZ, ligaPeliculas, vestePelicula, vesteFrota } from './lataria.js?v=71';
-import { classifica } from './pecas.js?v=71';
-import { matrizPeca, chaveDe } from './solta.js?v=71';
-import { THREE, U, lit, JAN } from './shared.js?v=71';
-import { banco } from './motoristas.js?v=71';
+import { fazCheio } from './cheio.js?v=72';
+import { casca, resumo, campo, GLSL_DANO } from './dano.js?v=72';
+import { limpaShader, refleteRua, arrumaNormais, baseParabrisa, UPEL, PELE_DEF, VERT_PARS, VERT, FRAG_PARS, FRAG_COR, FRAG_LUZ, ligaPeliculas, vestePelicula, vesteFrota } from './lataria.js?v=72';
+import { classifica } from './pecas.js?v=72';
+import { matrizPeca, chaveDe } from './solta.js?v=72';
+import { THREE, U, lit, JAN } from './shared.js?v=72';
+import { banco } from './motoristas.js?v=72';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { liberaFotos } from './assets.js?v=71';
-import { abrePac } from './pac.js?v=71';
+import { liberaFotos } from './assets.js?v=72';
+import { abrePac } from './pac.js?v=72';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = 'assets/carros/', NIVEIS = ['perto', 'medio', 'longe', 'minimo'], DEGRAU = [26, 80, 240], FAIXA = 8, SOME = [312, 344];      // troca de degrau a 45, 120 e 350 m, ao longo de 10 m em que os dois modelos aparecem juntos, pontilhados; na ponta do trecho o carro se desfaz entre x 312 e 344

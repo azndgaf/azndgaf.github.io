@@ -2,7 +2,7 @@
 //   forma(p, i, alt)      { id, forma, pegas, mat, massa, como } da peça p (posição i na lista de mobília). alt(x, z) = altura do chão ali, em metros, já descontado o zero da peça
 //   abreFormas(json)      em jogo: .perto(x, z, raio) devolve { x, y, z, giro, forma, pegas, tipo, id, mat, massa, como }; o ponto do mundo sai de .noMundo(o, [x, y, z])
 // Quem desenha é js/mobilia.js e js/miudos.js; quem confere uma contra a outra é ferramentas/formas.mjs. Mudou o desenho, rode.
-import { sorte, mix, sat } from './malha.js?v=71';
+import { sorte, mix, sat } from './malha.js?v=72';
 const B = (x0, x1, y0, y1, z0, z1) => [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2], K = (a, b, r) => [...a, ...b, r];
 const pg = (nome, tipo, p, palma, dedos, r, x = {}) => ({ nome, tipo, p, palma, dedos, r, mao: 'qualquer', preso: true, ...x }), BAIXO = [0, -1, 0], TRAS = [0, 0, -1], tubo = (L, r) => L.slice(1).map((b, i) => K(L[i], b, Array.isArray(r) ? (r[i] + r[i + 1]) / 2 : r));
 // disco cheio em três caixas

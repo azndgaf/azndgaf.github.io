@@ -1,6 +1,6 @@
 // Braço da câmera: uma esfera sai da cabeça (ou do carro) e vai até o lugar da câmera; o primeiro obstáculo encurta o braço na hora, e ele volta devagar.
 // Regra do Victor (28/12/2026, "nada atravessa nada"): a câmera nunca entra em parede, poste, tronco, carro ou pessoa, e guarda 15 cm de tudo.
-import { boxes, trees } from './shared.js?v=71';
+import { boxes, trees } from './shared.js?v=72';
 export const FOLGA = .15; const M = .2;      // a esfera tem 20 cm: sobram 5 para o braço assentar sem furar os 15
 // medidas de verdade do carro: do modelo, quando o jogo diz qual é
 let medida = null; export function medeCarro(f){ medida = f; }

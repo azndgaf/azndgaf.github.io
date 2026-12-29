@@ -1,9 +1,9 @@
 // Loja: horário, estoque, fila, sacola, caixa e furto. Sem DOM. Preço sempre de `criaPrecos` (dinheiro.js): etiqueta, caixa e celular dão o mesmo número.
 // Quem trabalha na loja desconfia do que a pessoa FAZ (esconder, rondar, correr, rosto coberto, arma), nunca de como ela é. Nenhuma linha daqui recebe a aparência de ninguém.
 // Movimento, chance de alguém ver e tempo de reação são ESTIMADOS.
-import { criaSorte, lim } from './base.js?v=71';
-import { reais, escreve } from './dinheiro.js?v=71';
-import { clareza } from './denuncia.js?v=71';
+import { criaSorte, lim } from './base.js?v=72';
+import { reais, escreve } from './dinheiro.js?v=72';
+import { clareza } from './denuncia.js?v=72';
 
 // abre, fecha (hora corrida; 24 é meia-noite), fecha no domingo, caixas, tem alarme na porta, segurança, clientes no pico, quantas unidades por prateleira
 export const TIPOS = {

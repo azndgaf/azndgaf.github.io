@@ -1,6 +1,6 @@
 // Pneu com aderência combinada. Forma da curva: Fórmula Mágica (Pacejka, Tyre and Vehicle Dynamics) normalizada no pico, com escorregamento combinado por similaridade;
 // atraso por comprimento de relaxação (mola do pneu), que também segura o carro parado na ladeira. Aquaplanagem: Horne.
-import { lim } from './f_nucleo.js?v=71';
+import { lim } from './f_nucleo.js?v=72';
 const MEIO = Math.PI / 2;
 // curva: vale 1 em s = 1 e cai para "resto" quando s cresce
 export function curva(s, resto){ const C = 2 - Math.asin(lim(resto, .2, .999)) / MEIO; return Math.sin(C * Math.atan(s * Math.tan(MEIO / C))); }

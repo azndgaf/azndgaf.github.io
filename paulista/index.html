@@ -195,9 +195,9 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jolt-physics":"https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js"}}
 </script>
-<link rel="stylesheet" href="js/interface/interface.css?v=71">
-<link rel="stylesheet" href="js/interface/ponte.css?v=71">
-<script type="module" src="js/main.js?v=71"></script>
+<link rel="stylesheet" href="js/interface/interface.css?v=72">
+<link rel="stylesheet" href="js/interface/ponte.css?v=72">
+<script type="module" src="js/main.js?v=72"></script>
 <div id="carga"><i><b id="cargaBar"></b></i><span id="cargaTxt">Carregando o cenário</span></div>
 <div id="velha"></div>
 <script>
@@ -213,7 +213,7 @@ body.abrindo #start,body.abrindo #carga,body.abrindo #hud,body.abrindo #velha{vi
 </script>
 <script>
 // versão desta página; o arquivo versao.json diz qual é a publicada. Se a publicada for mais nova, avisa para recarregar.
-window.__VERSAO__ = 71;
+window.__VERSAO__ = 72;
 fetch('versao.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
   const igual = v && v.versao === window.__VERSAO__, txt = 'v' + window.__VERSAO__ + (igual ? ' · ' + v.data + ' · ' + v.commit : '');
   document.querySelectorAll('.ver').forEach((e) => { e.textContent = txt; });

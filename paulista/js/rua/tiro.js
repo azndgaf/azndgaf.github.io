@@ -1,8 +1,8 @@
 // Mirar e atirar, a regra: a arma sai do porte, os acertos de armas.js, e o que a rua faz vem de cidade.js. Sem DOM e sem Three.
 //   const T = criaTiro({ cid, porte, chao, parede });  T.mira(true); T.dispara([x, y, z], [dx, dy, dz]); T.passo(dt);
 // Criança: a mira em cima dela, ou de carro com ela dentro, abaixa a arma. Nenhum projétil a acerta.
-import { criaSorte } from './base.js?v=71';
-import { ARMAS, usa, passoArma, recarrega, espalha, miraLivre } from './armas.js?v=71';
+import { criaSorte } from './base.js?v=72';
+import { ARMAS, usa, passoArma, recarrega, espalha, miraLivre } from './armas.js?v=72';
 
 export function criaTiro({ cid, porte, chao = null, parede = null, semente = 1 }){
   const r = criaSorte(semente * 53 + 9), j = cid.jogador, gente = []; let mirando = false, tDisparo = 0, tVista = 0;

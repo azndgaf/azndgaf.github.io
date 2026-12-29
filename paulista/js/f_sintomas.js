@@ -2,7 +2,7 @@
 // carro.js chama sozinho: this.dano = efeito do Dano. Campos que ele já manda: torque, freio[4], aderencia[4], puxa, arrasto[4], altura[4], esterco, marchas, apagado, eletrica.
 // Com efeito.est = mecanica.est entram também: roda torta (toe, cambagem, susp, roda), cilindro morto (motor), câmbio que arranha (cambio), folga da direção (folga), bateria.
 // Campos que o Dano pode mandar para mandar em tudo, em vez de eu deduzir: cilindrosMortos, marchasRuins [n], discoTorto[4], direcaoPesada 0..1, travada[4]
-import { lim, suave, GRAU } from './f_nucleo.js?v=71';
+import { lim, suave, GRAU } from './f_nucleo.js?v=72';
 const U4 = [1, 1, 1, 1], Z4 = [0, 0, 0, 0];
 export class Sintomas {
   constructor(f, semente = 1){ this.f = f; this.cil = f.cilindros || 4; this.semente = semente; this.fase = 0; this.pulso = 1; this.folgaD = 0; this.vac = 1; this.freava = false; this.tr = 0;

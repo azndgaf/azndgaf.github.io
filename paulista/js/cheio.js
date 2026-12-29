@@ -1,15 +1,15 @@
 // O carro nosso inteiro, com os materiais de verdade (campo/carros/texturas), para quem o jogador dirige ou tem encostado: no máximo 2 por vez.
 // A malha vem de tools/carros/nosso0.mjs, já nos eixos do jogo. A chapa amassa com a MESMA lista de pancadas do resto do jogo (js/dano.js) e solta as mesmas peças (js/solta.js).
-import { THREE, U, lit } from './shared.js?v=71';
-import { abre, criaMateriais, pronto } from './materiais.js?v=71';
-import { refleteRua, UPEL, limpaShader, limpa } from './lataria.js?v=71';
-import { criaPintura, texturasPintura, PADRAO } from './pintura.js?v=71';
-import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=71';
-import { agua } from './agua.js?v=71';
+import { THREE, U, lit } from './shared.js?v=72';
+import { abre, criaMateriais, pronto } from './materiais.js?v=72';
+import { refleteRua, UPEL, limpaShader, limpa } from './lataria.js?v=72';
+import { criaPintura, texturasPintura, PADRAO } from './pintura.js?v=72';
+import { vidroDaPeca, refletorDaPeca } from './vidro.js?v=72';
+import { agua } from './agua.js?v=72';
 import './paineis.js';
-import { tosta, carvaoNo, queimaNo, cuidaVidro, dadosSolta, rodaDados, poeTirosNo, vestePneu, desceRoda, E_PNEU, abreCarro, vez, clona, enviaTextura, latariaAosPoucos, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=71';
+import { tosta, carvaoNo, queimaNo, cuidaVidro, dadosSolta, rodaDados, poeTirosNo, vestePneu, desceRoda, E_PNEU, abreCarro, vez, clona, enviaTextura, latariaAosPoucos, lataria, vestePint, vesteTeia, materialFresta, ponteirosVivos, poePainel, andaPainel } from './d_chapa.js?v=72';
 const AO_VOLANTE = { t: -1e9 };
-import { matrizPeca } from './solta.js?v=71';
+import { matrizPeca } from './solta.js?v=72';
 PADRAO.pelicula = UPEL;
 const TEX = 'assets/carros/tex/', I4 = new THREE.Matrix4();
 async function leCheio(url){

@@ -2,7 +2,7 @@
 // A pose é da Animação; aqui sai onde cada parte está, quanto dobra, onde tocou e com que força. Eixos do carro da Animação: +X esquerda, +Y cima, +Z frente; metros, newtons, radianos.
 // const o = new Ocupante({ cabine: cabines['421'], cinto: true, airbag: true }); o.bate([dvx, dvy, dvz]) na pancada; todo quadro o.passo(dt); ler o.sai e esvaziar o.eventos
 // Criança nunca entra nesta conta: com crianca: true, bate() devolve false e nada se mexe.
-import { lim, suave, G } from './f_nucleo.js?v=71';
+import { lim, suave, G } from './f_nucleo.js?v=72';
 const H = 1 / 2400, RC = .095, OC = .138, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], som = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], mod = (a) => Math.hypot(a[0], a[1], a[2]), uni = (a) => { const m = mod(a) || 1; return [a[0] / m, a[1] / m, a[2] / m]; };
 export const daFisica = (x, y, z) => [-z, y, x];                    // eixos do Carro da Física (+X frente, +Z direita) para os daqui
 // junta: até a1 (rad) o músculo segura t1 (N·m) em rampa; depois o osso e o queixo no peito endurecem k2. c = freio (N·m·s)

@@ -1,7 +1,7 @@
 // Gente que anda a qualquer distância (recado DZ): a caminhada de cada avatar fica assada em textura (posição e normal de cada vértice em 32 linhas por movimento) e o shader lê a linha certa por pessoa.
 // Uma versão leve (~1500 triângulos) e uma mais leve (~420) com os mesmos vértices: todo mundo sai em duas chamadas de desenho, sem esqueleto no processador.
 // O pé não escorrega por construção: as linhas da caminhada são espaçadas pela distância que o pé de apoio percorre, e a fase de cada pessoa vem dos metros andados.
-import { THREE, U, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=71';
+import { THREE, U, LAMP, LEDG, FOGU, ENVU } from './shared.js?v=72';
 export const NF = 32, ANDA = 0, RAPIDO = 1, PARADO = 2;
 const DIR = 'assets/pessoas/';
 async function abre(url){ const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); let b = await r.arrayBuffer(); const g = new Uint8Array(b, 0, 2); if (g[0] === 0x1f && g[1] === 0x8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();

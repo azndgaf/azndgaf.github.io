@@ -1,7 +1,7 @@
 // Chão da Augusta para o carro. O jogo tem uma laje plana em y = 0 na cidade inteira; na ladeira ela sai e entra a malha da rua.
 //   chao(mundo, rua, Jolt)            no lugar da linha "a pista" do dirigir.js
 //   laje(mundo, rua, ...argumentos)   no lugar de mundo.laje, para a calçada da Paulista parar na emenda
-import { Z0, FAIXA, FIM, CASAS as K } from './augusta.js?v=71';
+import { Z0, FAIXA, FIM, CASAS as K } from './augusta.js?v=72';
 const ZF = 408;
 export function pista(mundo, x0, x1, z0, z1){ for (const q of [[x0, x1, z0, Z0], [x0, FAIXA.x0, Z0, z1], [FAIXA.x1, x1, Z0, K.z0], [K.x1, x1, K.z0, K.z1], [FAIXA.x1, x1, K.z1, z1]]) mundo.estatico(q[0], q[1], -2, 0, q[2], q[3]); }
 export function laje(mundo, x0, x1, z0, z1, h, b){ if (z0 < 0 || x1 <= FAIXA.x0 || x0 >= FAIXA.x1) return mundo.laje(x0, x1, z0, z1, h, b); mundo.laje(x0, x1, z0, Z0, h, b); if (x0 < FAIXA.x0) mundo.estatico(x0, FAIXA.x0, -.5, h, Z0, z1); if (x1 > FAIXA.x1) mundo.estatico(FAIXA.x1, x1, -.5, h, Z0, z1); }

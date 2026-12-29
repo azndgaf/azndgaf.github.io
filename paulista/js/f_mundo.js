@@ -1,5 +1,5 @@
 // MUNDO: passo fixo de 1/120 s, três níveis de detalhe por veículo, troca de nível sem salto, sono, interpolação para o desenho. Junta carro, moto, batida e gente.
-import { G, lim } from './f_nucleo.js?v=71'; import { Terreno } from './f_terreno.js?v=71'; import { torqueMotor } from './f_fichas.js?v=71'; import { Batidas, carcaca } from './f_batida.js?v=71';
+import { G, lim } from './f_nucleo.js?v=72'; import { Terreno } from './f_terreno.js?v=72'; import { torqueMotor } from './f_fichas.js?v=72'; import { Batidas, carcaca } from './f_batida.js?v=72';
 export const DT = 1 / 120;
 // Nível 0: 240 Hz completo (jogador, quem está batendo, até 35 m). Nível 1: o mesmo modelo a 120 Hz (até 90 m). Nível 2: modelo de uma linha, a 40 Hz.
 export const NIVEL = { perto: 35, meio: 90, folga: 8 };

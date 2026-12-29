@@ -4,7 +4,7 @@
 //   por passo: soltos.passo(dt); P.passo(dt)   -> P.eventos: bateu (com estado do material, joules e ponto), vidro, raspa (com faísca), parou
 //   o carro que passa por cima:  P.calco(x, z) devolve a altura do calço debaixo da roda; P.pisa(x, z, N, Fx, Fz, dt) devolve o peso da roda para a peça
 // Eixos da peça: +X para a frente do carro, +Y para cima, +Z para a direita. y = 0 no centro de massa.
-import { caixas, giro, arestas, MATERIAIS } from './f_soltos.js?v=71';
+import { caixas, giro, arestas, MATERIAIS } from './f_soltos.js?v=72';
 const lim = (x, a, b) => Math.max(a, Math.min(b, x)), nada = () => 0;
 // cascos [x, y, z, meio x, meio y, meio z] no referencial do projeto; cada um com a parte da massa que carrega
 export const FORMAS = {

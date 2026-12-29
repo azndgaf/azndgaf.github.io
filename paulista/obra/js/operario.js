@@ -1,5 +1,5 @@
 // Operário: constrói célula fora da linha principal. Recebe os dados uma vez e devolve malhas prontas (buffers transferidos, sem cópia).
-import { Malha } from './malha.js?v=71'; import { predio, fundo } from './predio.js?v=71'; import { criaChao, chao } from './rua.js?v=71'; import { peca, fios, detalhesDoChao } from './mobilia.js?v=71'; import { miudos } from './miudos.js?v=71'; import { assentaUV2 } from './uv2.js?v=71'; import { marco } from './marco.js?v=71'; import { casa, murada, raizes, baldio } from './casa.js?v=71'; import { distribui } from './letreiros.js?v=71';
+import { Malha } from './malha.js?v=72'; import { predio, fundo } from './predio.js?v=72'; import { criaChao, chao } from './rua.js?v=72'; import { peca, fios, detalhesDoChao } from './mobilia.js?v=72'; import { miudos } from './miudos.js?v=72'; import { assentaUV2 } from './uv2.js?v=72'; import { marco } from './marco.js?v=72'; import { casa, murada, raizes, baldio } from './casa.js?v=72'; import { distribui } from './letreiros.js?v=72';
 export const CEL = 128, TIJ = 32;
 export function planeja(D){ // reparte tudo em objetos por célula
   const cel = new Map(), pega = (x, z) => { const i = Math.floor(x / CEL), j = Math.floor(z / CEL), k = i + ',' + j; if (!cel.has(k)) cel.set(k, { k, i, j, obj: [] }); return cel.get(k).obj; }, ch = criaChao(D);

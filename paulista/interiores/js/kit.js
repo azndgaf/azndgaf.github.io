@@ -1,6 +1,6 @@
 // O que toda loja e toda casa nova usam: malha por cômodo, porta que mexe, colisão, lâmpada, etiqueta com preço de verdade, prateleira, geladeira, caixa e fruta.
 // Roda no operário. Preço vem do Sistemas (precos.json) e embalagem do Marca, pelo atlas.
-import { T, Malha, novaParte } from './malha.js?v=71'; import { fila } from './sorte.js?v=71'; import { ret, C } from './planta.js?v=71'; import * as V from './moveis.js?v=71'; import { medida, sacolaBoca, barra } from './pegas.js?v=71'; import { embalagem } from './padaria.js?v=71'; import { criaPrecos } from '../../sistemas/dinheiro.js?v=71';
+import { T, Malha, novaParte } from './malha.js?v=72'; import { fila } from './sorte.js?v=72'; import { ret, C } from './planta.js?v=72'; import * as V from './moveis.js?v=72'; import { medida, sacolaBoca, barra } from './pegas.js?v=72'; import { embalagem } from './padaria.js?v=72'; import { criaPrecos } from '../../sistemas/dinheiro.js?v=72';
 const { mad, metal, plast, louca, ferro } = V;
 export function criaKit(P, semente, D, { precos, loja = { id: 'loja', bairro: 'Augusta', nivel: 0 }, pref = 'kit' } = {}){
   const nomes = Object.keys(P.salas), M = {}, R = {}, vid = new Malha('vidro', 600), partes = [], luzes = [], col = [], toque = [], produtos = [], PR = precos ? criaPrecos(precos) : null, S = (n) => fila(semente, pref + '-' + n); for (const n of [...nomes, 'comum', 'fora']) M[n] = new Malha(n, 9000); for (const n of nomes) R[n] = ret(P, n); let grupo = 0;

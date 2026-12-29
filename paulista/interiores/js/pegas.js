@@ -1,6 +1,6 @@
 // Ponto de pega e forma de tudo o que a mão alcança, no formato de campo/anima/PEGAS.md. Metros, no zero do próprio objeto, Y para cima, frente para +z.
 // Quem desenha a peça chama m.marca(modelo) no lugar dela; a malha guarda onde ficou. Confere: node ferramentas/pegas.mjs e depois o confere-pegas da Animação.
-import { metal } from './moveis.js?v=71';
+import { metal } from './moveis.js?v=72';
 const f3 = (v) => Math.round(v * 1e4) / 1e4, g3 = (a) => a.map(f3), E = [-1, 0, 0], FUNDO = [0, 0, -1], BAIXO = [0, -1, 0], CIMA = [0, 1, 0], mm = (v) => Math.round(v * 1000);
 // redondo (garrafa, lata, fruta): perfil [altura, raio], de baixo para cima
 export function redondo(id, giro){ const h = giro[giro.length - 1][0], raio = (y) => { for (let i = 1; i < giro.length; i++) if (y <= giro[i][0]){ const [a, p] = giro[i - 1], [b, q] = giro[i]; return b > a ? p + (q - p) * (y - a) / (b - a) : q; } return giro[giro.length - 1][1]; }, P = [], corpo = (nome, y) => { const r = raio(y); if (r >= .012 && r <= .045) P.push({ nome, tipo: 'cilindro_grosso', p: g3([0, y, 0]), palma: E, dedos: FUNDO, r: f3(r), mao: 'qualquer' }); return r; };

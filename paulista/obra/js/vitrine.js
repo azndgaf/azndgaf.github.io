@@ -1,6 +1,6 @@
 // Vitrine de verdade no prédio antigo do jogo (js/city.js): no lugar dos quadradinhos e dos bonecos chapados, a mesma sala fotografada em 3D que a Obra usa, com profundidade.
 // Quem liga é ferramentas/ligar-vitrine.mjs. As fotos saem de ferramentas/vitrines.mjs, com os cômodos dos Interiores.
-import { carregaSalas, SALA_FUNDO } from './material.js?v=71';
+import { carregaSalas, SALA_FUNDO } from './material.js?v=72';
 // sala de cada marca do letreiro, na ordem de BRANDS (city.js): 0 bar 1 padaria 2 roupa 3 mercearia 4 barbearia 5 livraria 6 restaurante 7 farmácia 10 portaria 15 escritório 19 moda 21 banco 22 beleza 23 celular
 export const DA_MARCA = [21, 21, 21, 21, 0, 1, 6, 6, 7, 7, 7, 7, 2, 2, 19, 19, 23, 5, 22, 23, 1, 1, 1, 1, 6, 0, 0, 1, 10, 19, 21, 22, 21, 0, 7, 2, 5, 1, 0, 10, 21, 6, 7, 2, 5, 1, 0, 4, 21, 6, 7, 19, 3, 1, 0, 3];
 export const uniformes = { obSala: { value: null }, uVit: { value: 0 } };

@@ -1,6 +1,6 @@
 // Motor de som do Cr1me Hed1ondo. Módulo puro: sem Three.js, sem DOM. Serve para AudioContext e OfflineAudioContext (testes).
 //
-//   import { criaSom } from './som.js?v=71';
+//   import { criaSom } from './som.js?v=72';
 //   const som = await criaSom(AC, { base: 'campo/som/', parede: (ax, ay, az, bx, by, bz) => 0 a 1 });
 //   som.lugar({ tipo: 'avenida', largura: 48, altura: 60 });      // refaz o eco quando o jogador muda de rua
 //   a cada quadro:  som.ouvinte({ x, y, z, fx, fz, vx, vz, dentro, isola });  som.quadro(dt);

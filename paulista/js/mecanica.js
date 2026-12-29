@@ -10,7 +10,7 @@
 const lim = (x, a, b) => x < a ? a : x > b ? b : x, sm = (a, b, x) => { const t = lim((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 // quanto a chapa entra (m) para uma pancada de dv m/s: abaixo de uns 8 km/h o para-choque devolve; a 50 km/h num muro a frente encurta meio metro
-import { I, incendioNovo, passaFogo, apagou, fase, extintor } from './incendio.js?v=71';
+import { I, incendioNovo, passaFogo, apagou, fase, extintor } from './incendio.js?v=72';
 export function esmaga(dv, { frente = 1, lado = 0, larg = 1.4 } = {}){ const fino = 1 + .45 * sm(.9, .25, larg); return lim(lado ? (dv - 1.6) / 27 : (dv - 2.2) / (frente ? 23.4 : 22), 0, .85) * fino; }
 
 // NOTAS DE CADA CARRO, de campo/carros/catalogo/carros.json (pedido 3d). 1 = carro médio de 2010; maior aguenta mais. Escolha de jogo, não medida de fábrica

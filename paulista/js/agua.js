@@ -1,7 +1,7 @@
 // Água de chuva em lataria e vidro, em GLSL, dividida entre pintura.js e vidro.js.
 // Gotas paradas que crescem, encostam uma na outra e somem quando pesam; filetes que descem aos trancos, deixam rastro molhado e gotinhas para trás.
 // Entrada em metros no espaço do carro (y para cima). Saída: xyz = inclinação da água no espaço do carro, w = quanto há de gota.
-import { SEGURO } from './limpo.js?v=71';
+import { SEGURO } from './limpo.js?v=72';
 export const AGUA = SEGURO + /* glsl */`
 uniform float uChuva, uTempo, uVento;
 float agH(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }

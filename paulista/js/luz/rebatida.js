@@ -3,8 +3,8 @@
 //    contra o mapa de alturas da cidade (não usa a parte de traçado de raio da placa: o navegador não dá acesso a ela).
 // 2) Tela (médias para cima): oclusão, rebatida curta, sombra de contato e reflexo calculados só com o que está na imagem do próprio quadro. Nada vem do quadro anterior, então não existe fantasma;
 //    em troca, o que está fora da tela não rebate nem reflete.
-import { THREE, passe } from './base.js?v=71';
-import { GLSL_SOMBRA } from './sombra.js?v=71';
+import { THREE, passe } from './base.js?v=72';
+import { GLSL_SOMBRA } from './sombra.js?v=72';
 
 const vazio3 = () => { const t = new THREE.Data3DTexture(new Uint16Array(4), 1, 1, 1); t.type = THREE.HalfFloatType; t.format = THREE.RGBAFormat; t.needsUpdate = true; return t; };
 const PX = 6, NY = 8, RAIOS = 48, yDe = (k) => 3 * (2 ** (k * .65) - 1) + .4;

@@ -1,6 +1,6 @@
 // Foco de cinema: o desfoque sai da lente de verdade (distância focal, abertura, distância de foco), num sensor Super 35. Só para cena filmada (abertura, conversa); jogando fica desligado.
 //   luz.foco = { d: 4.2, f: 2 };   d = metros até o que está nítido, f = abertura (1.4 desfoca muito, 8 quase nada). null desliga
-import { THREE, passe, pinta, alvo } from './base.js?v=71';
+import { THREE, passe, pinta, alvo } from './base.js?v=72';
 const G = `varying vec2 vUv; uniform sampler2D tC; uniform highp sampler2D tProf; uniform vec2 uNF; uniform vec3 uK;      // uK: tamanho do círculo no infinito (pixels da imagem cheia), distância do foco, teto
 float lin(vec2 u){ float z = textureLod(tProf, u, 0.).r; return uNF.x*uNF.y/(uNF.y - z*(uNF.y - uNF.x)); }
 float circ(float z){ return min(uK.x*abs(z - uK.y)/max(z, .05), uK.z); }`;

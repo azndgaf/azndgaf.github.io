@@ -3,7 +3,7 @@
 //   const p = new PortaDoCarro(dobradicasDoCarro(info.pronto).porta_f_e, { vidros: 0 });
 //   por passo:  p.maos = [{ em: 'macaneta', F: 30 }, { em: 'borda', F: 40, para: 'abre' }];  p.passo(dt, { g, vento: [vx, vz], limite })
 //   p.sai: { macaneta (0 a 1), ang, vel, aberta (0 a 1), estado: 'fechada' | 'meio_trinco' | 'solta', forcaNaMao }      p.eventos: maçaneta, trinco, segurou, encostou, bateu, meio_trinco, trancada
-import { lim, suave } from './f_nucleo.js?v=71';
+import { lim, suave } from './f_nucleo.js?v=72';
 // maçaneta comum: uns 24 N com o limitador de curso, 13 sem (patente US 10385602). O curso e o ponto em que o trinco solta são ESTIMADOS (o pedido da Animação fala em 2 a 3 cm)
 export const TRINCO = { curso: .030, solta: .024, k: 24 / .024, pre: 3, volta: .12 };
 const BORRACHA = { ate: .055, forca: 150 }, AR = { ate: .30, c: 13 }, DENTE = { meio: .040, cheio: 0, vMeio: .18, vCheio: .85 };      // ESTIMADO: borracha de volta inteira 150 N na fechadura; ar preso com os vidros fechados

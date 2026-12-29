@@ -3,17 +3,17 @@
 //   Com a missão do Sistemas (?missao=1), a cena é a que a regra escolheu (jeito e reação), e a regra só fecha quando a animação acaba.
 //   ?teste=tomar: um carro parado na travessa, sem trânsito. 1 a 5 escolhem a cena, 6 é carro vazio, V troca a câmera.
 import * as THREE from 'three';
-import { groundH } from '../shared.js?v=71';
-import { livre } from '../camera3.js?v=71';
-import { chaveDe } from '../solta.js?v=71';
-import { Ator, Clipe, novoRoubo, CENAS } from './anima.js?v=71';
-import { encaixe, MACANETA } from './carros.js?v=71';
-import { comPegas, PORTA } from './portas.js?v=71';
-import { cabineDe } from './volante-dados.js?v=71';
+import { groundH } from '../shared.js?v=72';
+import { livre } from '../camera3.js?v=72';
+import { chaveDe } from '../solta.js?v=72';
+import { Ator, Clipe, novoRoubo, CENAS } from './anima.js?v=72';
+import { encaixe, MACANETA } from './carros.js?v=72';
+import { comPegas, PORTA } from './portas.js?v=72';
+import { cabineDe } from './volante-dados.js?v=72';
 // a mão fecha na maçaneta, no peitoril, no apoio e no aro deste carro; carro que não está em portas.js segue como antes
 const maos = (carro, A, D, info) => { try { return PORTA[D.J.id] ? comPegas(carro, A, D.J, cabineDe(info)) : carro; } catch (e){ console.warn('mãos na porta:', e); return carro; } };
-import { abreGz } from './jogo.js?v=71';
-import { criaMotoristas, matrizDoCarro } from './motoristas.js?v=71';
+import { abreGz } from './jogo.js?v=72';
+import { criaMotoristas, matrizDoCarro } from './motoristas.js?v=72';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, PI = Math.PI, volta = (a) => a - Math.round(a / (2 * PI)) * 2 * PI, lim = (x, a, b) => Math.max(a, Math.min(b, x)), suave = (t) => { t = lim(t, 0, 1); return t * t * (3 - 2 * t); };
 const PARTIDA = -72 * PI / 180, EIXO = new V3(0, 1, 0);
 

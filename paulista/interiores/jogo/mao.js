@@ -1,6 +1,6 @@
 // O que está na mão de quem joga: a própria unidade sai da prateleira, vem para a mão e, ao soltar, cai de verdade. O corpo rígido é da Física (js/cai.js).
 //   mao.pega(p, un)   mao.some()   mao.solta() -> { p, un }   mao.recolhe(c)   mao.caidos   mao.passo(dt)
-import { CAM } from './comodo.js?v=71'; import { criaChao, forma, formaPessoa } from '../js/cai.js?v=71';
+import { CAM } from './comodo.js?v=72'; import { criaChao, forma, formaPessoa } from '../js/cai.js?v=72';
 const SOM_DE = { metal: 'cai-lata', plastico: 'cai-plastico', papelao: 'cai-caixa', tecido: 'cai-mole' };
 export function criaMao(X, A, { gentes = [] } = {}){ const { THREE, P } = X, { casa, G } = A, C = casa.casa, V3 = THREE.Vector3, M4 = THREE.Matrix4; if (!C.solto) return null;
   let H = null, eu = null; const pilha = [], caidos = [], outras = new Map(), geos = new Map(), hist = [], v = new V3(), v2 = new V3(), q = new THREE.Quaternion(), e = new THREE.Euler(0, 0, 0, 'YXZ'), mao = new M4(), alvo = new M4(), inv = new M4(), um = new V3(1, 1, 1); let recua = 0;

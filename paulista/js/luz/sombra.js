@@ -2,7 +2,7 @@
 // O que está parado (prédio, poste, árvore) é desenhado uma vez e guardado; o que anda (carro, gente) vai num mapa à parte, refeito a cada quadro.
 // Mapa parado se refaz em fatias, num sexto lugar da folha, e só troca quando fica pronto: nenhum quadro paga um mapa inteiro. Malha grande é repartida por quadrícula, para o mapa de 12 m não desenhar a cidade.
 // Por que não treme: cada mapa é preso à grade dos próprios pontos no espaço do sol, então redesenhar dá exatamente os mesmos pontos; e o centro não depende de para onde a câmera olha.
-import { THREE, alvo } from './base.js?v=71';
+import { THREE, alvo } from './base.js?v=72';
 
 const FUNDO = 900, ATRAS = 620, RAIOS = [12, 40, 130, 480], RVIVO = 42;       // metros
 const QUADRA = 48, FATIA = 260000, ESPERA = [.35, .5, 1.2, 2.5];      // quadrícula (m), triângulos por quadro nos mapas parados, de quanto em quanto tempo cada mapa aceita refazer por troca de detalhe (s)

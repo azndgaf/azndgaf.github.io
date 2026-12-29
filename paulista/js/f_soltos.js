@@ -1,6 +1,6 @@
 // OBJETOS SOLTOS: garrafa, lata, cadeira, prateleira, bolsa. Corpo rígido completo, impulso em sequência, dois microinstantes por passo. Parado, dorme e custa zero.
 // Contato por pontos: cada objeto tem pontos na quina (caixa) ou na beira dos anéis (garrafa) que encostam na FORMA do outro. Quina de um contra aresta de outro no ar passa: é o preço de ser barato.
-import { Corpo, G, lim, sorteio } from './f_nucleo.js?v=71';
+import { Corpo, G, lim, sorteio } from './f_nucleo.js?v=72';
 // atrito e quique contra piso duro; dureza: quanto da pancada vira trinca no que quebra (carpete e gente amortecem)
 export const MATERIAIS = { vidro: { mu: .38, e: .22, dureza: 1 }, louca: { mu: .42, e: .15, dureza: 1 }, plastico: { mu: .36, e: .28, dureza: .35 }, metal: { mu: .34, e: .20, dureza: 1 }, madeira: { mu: .45, e: .18, dureza: .75 }, papelao: { mu: .45, e: .06, dureza: .25 }, tecido: { mu: .58, e: .02, dureza: .06 }, piso: { mu: .55, e: .3, dureza: 1 }, asfalto: { mu: .75, e: .25, dureza: 1 }, carpete: { mu: .7, e: .05, dureza: .12 }, gente: { mu: .5, e: .02, dureza: .08 }, carro: { mu: .35, e: .08, dureza: .6 }, cacamba: { mu: .42, e: .08, dureza: .7 } };
 // ---- formas. y = 0 no centro de massa

@@ -1,14 +1,14 @@
 // O som novo dentro do jogo do Victor. Entra por campo/som/ligar-som.mjs, só com ?som=novo.
 // Lê o que o jogo já tem (life.vehicles, life.peds, dirigir, U.rain, câmera) e diz ao som.js onde está cada coisa. Funciona com e sem a rua viva do Sistemas.
 // Enquanto os arquivos não chegam, ou se algo der errado, quadro() devolve false e o jogo segue com o som de antes.
-import { criaSom } from './som.js?v=71';
-import { criaRua, criaChuva } from './rua-eventos.js?v=71';
-import { criaCambio, paredeDaAvenida, leito } from './escuta.js?v=71';
-import { XS } from './mapa.js?v=71';
-import { mistura } from '../som_pneu.js?v=71';
-import { criaQuebra, sintomas, passoDe } from './quebra.js?v=71';
-import { criaVida } from './vida.js?v=71';
-import { criaContato } from './contato.js?v=71';
+import { criaSom } from './som.js?v=72';
+import { criaRua, criaChuva } from './rua-eventos.js?v=72';
+import { criaCambio, paredeDaAvenida, leito } from './escuta.js?v=72';
+import { XS } from './mapa.js?v=72';
+import { mistura } from '../som_pneu.js?v=72';
+import { criaQuebra, sintomas, passoDe } from './quebra.js?v=72';
+import { criaVida } from './vida.js?v=72';
+import { criaContato } from './contato.js?v=72';
 
 const lim = (x, a, b) => x < a ? a : x > b ? b : x, LONGE = 8e3, BASE = "som/";
 // carros da biblioteca antiga: o mesmo som do carro nosso que os substitui

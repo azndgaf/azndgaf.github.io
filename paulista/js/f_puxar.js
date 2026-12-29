@@ -5,7 +5,7 @@
 //   s: { fase, ombro: [N em x, y, z], antebraco: [...], dedosE, dedosD (0 a 5), bacia: [x, y, z], inclina (rad, corpo de quem puxa), peEscorrega, canso, avanco (0 a 1) }
 //   eventos: agarrou, cinto_segura, dedo, mao_soltou, escorregou, saiu { v: [x, y, z] } -> corpo.js cai('puxado', { vel })
 // Criança nunca é puxada: new Puxao({ alvo: { crianca: true } }).ok é false e nada acontece.
-import { G, lim, suave } from './f_nucleo.js?v=71';
+import { G, lim, suave } from './f_nucleo.js?v=72';
 // força de puxar parado, com as duas mãos: 400 N homem, 244 mulher (Das, medida isométrica). No tranco, por menos de meio segundo, passa disso em um terço (ESTIMADO)
 export const PUXA = { m: 400, f: 244, tranco: 1.33 };
 // quanto cada mão aguenta agarrada ao aro, com o braço puxado de lado, antes de abrir (N) e a parte de cada dedo, na ordem em que soltam: mínimo, anelar, médio, indicador, polegar. ESTIMADO
