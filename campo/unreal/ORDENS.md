@@ -3,6 +3,15 @@
 Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir este arquivo. **Ao terminar uma ordem, atualize a cópia do repositório e leia de novo**: a ordem seguinte pode ter mudado.
 Fale com o Victor em português, curto e sem jargão.
 
+
+## PRIORIDADE NOVA, 29/12, 16h45: OS DOIS EM METAHUMAN
+O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que terminar o item em que você está, faça isto antes de seguir a fila.**
+1. Veja se a instalação tem o *MetaHuman Creator Core Data*. **Se não tiver, não baixe**: escreva na primeira linha do recado que falta, e siga a fila. O Victor marca essa opção no Epic Games Launcher; entrada na conta e aceite de termo também são com ele. Se ele pedir para fechar a Unreal, salve tudo, feche e avise.
+2. Com ele instalado: ligue o *MetaHuman Creator* num **mapa separado**, `GenteTeste`. Leia `campo/gente/ELES.md` (é a regra) e `exporta/gente/ficha.md` (só altura e corpo).
+3. Faça **três dele e três dela**, misturando predefinições e esculpindo. Seis pessoas diferentes, nenhuma parecida com gente famosa. Barba, cabelo e pele do próprio MetaHuman por enquanto.
+4. Fotos: uma folha dele e uma dela, em luz de documento **e** em luz de rua à noite. Quem escolhe é o Victor.
+5. Só depois da escolha: montagem na qualidade média, rosto no nosso personagem, `prontos/gente/` (roupa) e a conta da memória, que não passa de 5,5 GB.
+
 ## O PC
 Ryzen 5 5600X, 32 GB, **RTX 2060 de 6 GB**. Unreal 5.9.0 em `D:\Unreal\UE_5.9`; projeto `D:\CrimeHediondo-Unreal\CrimeHediondo`, Blueprint; cache em `A:\UnrealCache`. O `D:` é HD comum: importar e abrir demora, não é travamento.
 

@@ -80,6 +80,11 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 16h45: ROSTOS REPROVADOS, mudou o caminho
+Regra nova em `campo/gente/ELES.md`. O rosto final nasce no MetaHuman, na Unreal.
+- **Gente:** parar os seis rostos na cabeça de base. O que continua valendo e é teu: roupa, cabelo em mecha, barba falhada, máscara de pele (poro, sol, cicatriz, sarda, olheira) e a ficha com números para o montador.
+
 ## 29/12/2026, 16h40: O PONTO CERTO AVISA, e a mixa cansa
 Palavra do Victor: "precisa ter um som que indica q liberou ou uma vibração constante ou os dois". São os dois. Já está em `mixa.js`, `porta.js`, `simula.mjs`, na página de teste, no `PORTA-UNREAL.md` e no `VISUAL-MIXA.md`; 48 de 48 testes passam. Estes números substituem os das 16h25.
 - **Sistemas:** `P.gira` agora devolve também `livre`, `soltou` e `quebrou`, e a mixa que cansa sai do bolso dentro do próprio `gira`.
