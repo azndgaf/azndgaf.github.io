@@ -28,3 +28,9 @@
 ## Resultado da fila 9 (29/12, 0h10)
 32 falas, 786 créditos, **restam 9.940**. Medido na voz atual dele: ameaça a 87 Hz, carinho 107, raiva 264, pânico 321. Antes, calmo e bravo ficavam em 113 e 123. **A direção resolve; falta o ouvido do Victor.**
 **Sumiram 1.630 créditos por fora** entre 19h39 e 0h03; perguntado a ele. Novo limite: protagonistas 4.800, capítulo 1 4.200, folga 900.
+
+## Decisão do Victor (29/12, 1h17)
+**"As vozes atuais com expressão ficaram pica."** Ele fica com a Lax, ela com a Bah. Samuel e Thiago saem do teste e voltam para a gaveta.
+
+**Fila 10** (`fila10.py`): 116 falas da demo da Unreal, 58 de cada um, cada uma com a sua direção. Custo provável 2.600, teto 3.386. Ninguém repete o texto do outro: ele é seco e fala pouco; ela é rápida e cobre o medo com ironia. `pensa: true` é pensamento, com reverb leve e legenda em itálico. `texto` é a legenda; a marca de emoção nunca aparece na tela.
+**O que sobra, uns 7.300, é do capítulo 1**, que espera o Victor fechar a história. As 544 falas antigas não serão regravadas uma a uma: eram para o jogo do navegador, que parou.

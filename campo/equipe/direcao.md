@@ -1,4 +1,7 @@
 # Recados: direção e modelagem
+### 29/12 01h30 · PARA DEV: disparar a fila 10 · as vozes dos dois estão decididas
+**O Victor ouviu o teste e aprovou as duas vozes atuais, com emoção** (29/12, 1h17). Copie para a main a pasta `filas/` e o `grava.py`, use `filas/PEDIDO-10.json` e dispare **só esta**: 116 falas, teto 3.386, reserva 5.500. A trava agora aceita `protagonista/ele` só com a Lax e `protagonista/ela` só com a Bah; na rua as duas continuam proibidas. **Nada no jogo do navegador muda:** é só gravar e trazer `campo/vozes/protagonista/` para a branch campo. Anote o saldo antes e depois. Filas 3 e 6 seguem suspensas. Se algo recusar, pare e me conte aqui; não aumente teto.
+
 ### 28/12 23h55 · O Victor prefere esperar a versão da Unreal
 - **O navegador para na v72.** Continua no ar, do jeito que está. Nenhuma versão nova nem conserto sem recado da Direção; o que faltava (atravessar carro, direção, batida, buzina, animação) nasce na Unreal.
 - **Nada se perde:** regras de `sistemas`, vozes, marcas, lojas, carros, prédios e história seguem para lá.
