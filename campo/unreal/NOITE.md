@@ -1,6 +1,40 @@
 # A noite de verdade (Victor, 29/12: "onde realmente é escuro, o quanto a lua ilumina, o quanto cada luz ilumina")
 Direção. Três fontes: uma foto real de esquina paulistana na chuva, que o Victor mandou (medida ponto a ponto; não vai para o repositório porque não sabemos de quem é), a pesquisa sobre olho e luz, e o que se publicou sobre o GTA 6. **[F]** tem fonte, no fim. **[M]** eu medi. **[E]** é estimativa minha: ajuste no olho.
 
+## 0. O que os vídeos mostraram (29/12, 3h: 9 vídeos, uns 100 quadros pausados e medidos no navegador)
+**Isto vale mais que o resto do arquivo quando os dois discordarem.** Só olhamos e medimos; nenhum quadro foi salvo nem entra no projeto.
+
+| Mediana de cada grupo ou faixa | meio (mediana) | 95% | 99% | tela abaixo de 10% | verm./azul no escuro |
+|---|---|---|---|---|---|
+| **Augusta e Paulista a pé, chuva** (2 vídeos) | 0,004 a 0,014 | 0,07 a 0,27 | 0,2 a 0,8 | 45 a 80% | **0,9 a 1,3** |
+| Paulista de carro, chuva | 0,000 a 0,015 | 0,03 a 0,42 | 0,1 a 1,0 | 43 a 87% | **0,7 a 1,2** |
+| **"Brilho real a olho nu"** (autor marcou na escala de ISO) | **0,005** | **0,08** | **0,30** | **62%** | 1,2 |
+| GTA 6 a pé, chuva | 0,008 a 0,036 | 0,04 a 0,36 | 0,05 a 0,9 | 5 a 65% | 0,7 a 1,2 |
+| GTA 6 de carro, seco | 0,005 a 0,014 | 0,03 a 0,7 | 0,2 a 1,0 | 40 a 83% | 0,4 a 1,1 |
+| **Nossa (4ª ordem)** | 0,004 a 0,023 | 0,16 a 0,59 | 0,5 a 0,8 | 25 a 69% | **2,3 a 2,5** |
+
+**O brilho nosso está perto. A cor é que está fora de tudo o que existe.**
+
+**A exposição do olho, com número:** o vídeo da escala filmou a mesma rua a F4, 1/60, e escreveu "brilho a olho nu" em ISO 2500. Dá **EV100 = 5,3**. É o julgamento de uma pessoa, mas é o melhor que achamos. **Use EV100 fixo entre 4,8 e 5,3**; celular clareia para 3,5 a 4,3 e por isso foto de celular mente para mais.
+
+**As doze regras que saíram dali:**
+1. **A noite não tem uma cor, tem ilhas.** Base cinza fria. Em cima dela, uma ilha por lâmpada: poste branco, um poste velho quente, vitrine azulada, neon rosa, semáforo. Uma ilha não tinge a outra. No GTA 6 é igual: o parque é âmbar, a rua ao lado é cinza.
+2. **Um lado da calçada quase sempre é preto.** Loja fechada, muro e portão à noite somem; lê-se só a quina e o que a luz raspa.
+3. **Gente é silhueta** contra vitrine e farol, com um fio de luz no ombro molhado.
+4. **Cada luz faz um risco comprido no chão, embaixo dela, até o seu pé.** Dez luzes, dez riscos, cada um da sua cor. Quebrado em pontos no asfalto; **no piso de ladrilho o desenho inteiro da pedra aparece brilhando** com o rejunte escuro.
+5. **Faixa de pedestre e guia são foscas** e leem claras sobre o preto.
+6. **Farol de frente na chuva forte acende o ar:** a imagem inteira sobe 5 vezes (mediana de 0,013 para 0,073) e a rua vira véu dourado ou branco; passou o carro, volta em menos de 1 s. Névoa volumétrica **ligada ao farol**, não fixa.
+7. **Copa de árvore só é verde perto da lâmpada**; o resto é recorte preto contra o céu.
+8. **Céu:** carvão, com nuvem só um pouco mais clara. Nunca roxo, nunca marrom.
+9. **De dentro do carro:** cabine preta, painel aceso, e **as gotas do para-brisa viram centenas de pontos em volta de cada lâmpada**. O limpador deixa arcos finos riscados que brilham. Vermelho do freio da frente pinta o capô e o asfalto.
+10. **Farol nosso:** mancha que começa perto do para-choque, forte até uns 25 m e some; faixa pintada, placa e olho de gato **devolvem a luz e estouram**. O carro de trás acende a traseira do nosso.
+11. **Luz pequena até o fim da rua.** Sempre. Janela acesa: poucas, e quase todas de cor diferente.
+12. **Só com lua:** quase sem cor, contraste baixo, gente em recorte. Câmera precisou de ISO acima de 100 mil: a olho nu é quase nada.
+
+**Onde dá para ganhar do GTA 6:** nos quadros a pé que vimos, o chão molhado dele é discreto, mais fosco que o da Augusta de verdade. **O nosso trunfo é o asfalto.** Capriche no item 4 acima de qualquer outro.
+
+**Vídeos** (YouTube, para o PC só olhar, se puder): Augusta na chuva a pé `B3bDnT2s-vw`; *Sao Paulo. Night Rain. 4K Walk* `WeJ5bbpR_7M` (veja 40:00, 51:40 e 51:50); Paulista de carro `5ZAM7KwWHcc` (8:00 e 29:00); Zona Leste à Paulista `XJxwFOC5wVQ`; escala de ISO `gpadRSEHfWA` (2:09); lua `qOencBlvFrc`; GTA 6 `HQvJ-AIxOz4`, `CUamH_acGmQ`, `WgsrRHyp8iE`.
+
 ## 1. O que está errado hoje [M]
 | | Foto real | Nossa noite |
 |---|---|---|
@@ -38,10 +72,10 @@ Ponha **valor físico em tudo e uma exposição só**. Se estoura, mexa na expos
 | Lâmpada do poste, olhando para ela | mais de 20.000 | [E] |
 
 - **A lua não aparece na chuva.** Só serve no mapa de noite limpa, e lá ela é **80 vezes mais fraca** que o poste: só se nota onde não chega lâmpada (terreno, beco, quintal, laje).
-- **Farol:** 700 a 1.200 lm por lâmpada halógena [F]. Facho com corte reto em cima e degrau à direita; ilumina a rua até uns 40 m, **não** a parede toda.
+- **Farol:** 700 a 1.200 lm por lâmpada halógena [F]. Facho com corte reto em cima e degrau à direita; forte até uns 25 m, some perto de 40 m, **não** a parede toda.
 
 ## 3. Exposição
-Travada, **a mesma para a rua toda**, com alvo na imagem e não no número: mediana 0,015 a 0,02; 95% em 0,20 a 0,25; 99% em 0,5 a 0,6; estourado abaixo de 0,3%; 35% da tela abaixo de 10% (linear na mediana, sRGB nos 10%). Comece em EV100 perto de 4 (faixa citada para rua à noite: 3 a 5 [F]). Vitrine estourando: *Local Exposure* em realce perto de 0,75.
+Travada, **a mesma para a rua toda**, com alvo na imagem e não no número: mediana 0,006 a 0,015; 95% em 0,08 a 0,27; 99% em 0,3 a 0,7; estourado abaixo de 1%; 45 a 65% da tela abaixo de 10% (linear nas primeiras, sRGB nos 10%). **EV100 entre 4,8 e 5,3** (seção 0). Vitrine estourando: *Local Exposure* em realce perto de 0,75.
 - **Balanço de branco da câmera em 4300 K.** Em 6500 K, toda lâmpada quente vira caramelo. Confira se a cor da luz não está sendo aplicada duas vezes (temperatura **e** Light Color) e se a cor do asfalto e do concreto é cinza: a lâmpada diz 4000 K e o chão está saindo com 2200 K.
 - **Entrar e sair da loja:** só aí a exposição anda, até 1,5 EV, em 0,6 s para o claro e 1,5 s para o escuro.
 - **Farol na cara:** véu claro na tela toda e contraste baixo; volta em **0,8 s** [F]. É o tempo medido para gente jovem. Nada de 20 s cego.
@@ -64,12 +98,12 @@ Na foto, o asfalto **na mancha** do poste é **43 vezes** mais claro que o asfal
 Embaixo do poste a chuva sai **10 vezes** mais clara que o céu ao lado [M]: um cone de riscos finos. Fora dele, invisível. Halo macio na lâmpada, um pouco esticado; quanto mais longe, mais névoa. **Lâmpadas até o horizonte:** a foto tem nove postes seguidos sumindo na rua, e quem analisou o GTA 6 destacou a mesma coisa [F]. A nossa acaba num tapume. Ponha mais 10 a 15 pontos de luz de mentira (só brilho e reflexo comprido, sem luz de verdade), farol e lanterna ao longe, e prédio com 8% das janelas acesas, cada uma de uma cor. Custa quase nada.
 
 ## 7. O que o GTA 6 faz e o que dá para nós
-Pelo que se publicou da análise da Digital Foundry (li resumos, não vi o vídeo): luz que rebate e reflexo por *ray tracing* em todos os consoles; no PS5 comum a sombra direta ainda é mapa de sombra; cerca de 1440p a 30 quadros; e ainda assim tem ruído quando a porta abre para sala escura, e uma atualização teve de consertar sombra piscando.
+Pelo que se publicou da análise da Digital Foundry (resumos escritos) e do que vimos em três vídeos de jogo: luz que rebate e reflexo por *ray tracing* em todos os consoles; no PS5 comum a sombra direta ainda é mapa de sombra; cerca de 1440p a 30 quadros; e ainda assim tem ruído quando a porta abre para sala escura, e uma atualização teve de consertar sombra piscando.
 - **O nosso Lumen é a mesma ideia.** O que falta é proporção, cor e chão, e isso não custa placa.
 - **Teste de uma hora: *MegaLights*.** Feito para muita luz com sombra; se rodar na 2060 a menos de 3 ms e sem ferver, **acaba com a troca de sombra entre postes**. Se não, fique com os quatro em rampa. Meça e escreva.
 - Nada dele se copia: nem cena, nem placa, nem cor de Miami. Nossa noite é branca de LED, com ilhas quentes e vermelho no asfalto.
 
 ## Pronto quando
-Uma foto da esquina, sem carro nosso, com poste, semáforo vermelho e vitrine, cujos números caiam na coluna "foto real" da tabela 1 (`campo/unreal/mede-noite.py foto.jpg`), e outra de um ponto **sem** poste, onde só se vê silhueta. Perda máxima: 4 fps.
+Uma foto da esquina, sem carro nosso, com poste, semáforo vermelho e vitrine, cujos números caiam nas faixas da seção 3 (`campo/unreal/mede-noite.py foto.jpg`), e outra de um ponto **sem** poste, onde só se vê silhueta. Perda máxima: 4 fps.
 
 **Fontes:** documentação de iluminação do BeamNG (nits, lux, EV); Reeves, Grayhem e Hwang 2018, *Rapid Adaptation of Night Vision*, PMC5787096; polab.se, *Mesopic photometry*; Kyba e outros sobre luz da lua e céu de cidade; NBR 5101 e Manual de Desenho Urbano de SP; resumos da Digital Foundry em neogaf.com e ben3d.ca. Parte lida só em trecho de busca.

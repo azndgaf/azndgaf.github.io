@@ -133,6 +133,7 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 
 **8. A NOITE. Faça logo depois do pisca-pisca e antes da parte D.** Leia `NOITE.md` inteiro: tem quanto cada luz ilumina, a cor, a exposição e o que está errado hoje, medido. O Victor pediu e é o que mais muda a demo. O resumo:
    - **A nossa noite é marrom e a real é quase cinza.** Erro meu na ordem 2 (nuvem laranja). Nuvem neutra, poste 4000 K, câmera em 4300 K. O poste diz 4000 K e o asfalto sai com cara de 2200: ache onde a cor entra duas vezes. Prova: `fotos/noite-cor-antes-depois.jpg`.
+   - **Atualizado às 3h20 (seção 0 do arquivo):** estudamos 9 vídeos quadro a quadro, a Augusta real e o GTA 6. **EV100 entre 4,8 e 5,3**, base cinza fria com ilhas de cor, um risco comprido no chão por lâmpada, e farol de frente que acende o ar da chuva. O trunfo é o asfalto molhado.
    - Valor físico em toda lâmpada, **uma** exposição travada. Desfaça os 4,5% da quitanda por aí.
    - Chão molhado: mancha comprida e quebrada em pontinhos, preto em volta.
    - Cone de chuva embaixo do poste, luzes até o fim da rua, escuro de verdade entre elas.
