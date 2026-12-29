@@ -17,3 +17,11 @@ Modeladas por nós em `campo/obra/perto/` (`base.py` tem as funções; um arquiv
 - **Leve:** se pesar no disco, o poste é o primeiro a emagrecer. O que não pode sumir é a beira rasgada do papel e a lasca.
 - **Lixeira:** uma só na demo. As bitucas e a lata do chão são da mesma peça e pedem chão reto; em calçada inclinada, separe.
 - **Árvore:** os ramos são **instância**: importe os 3 e espalhe pelos nós do GLB, nunca 883 malhas soltas. Folha de dois lados com luz atravessando (`folha`), 3 cm de balanço no vento. `COLOR_0` traz a fenda escura, o líquen e o musgo. Raio da copa: 2,4 m. **É a peça mais cara da rua:** ponha uma, meça, e só então repita, girando. Se custar mais de 3 ms à noite, corte metade dos ramos do alto antes de mexer nos de baixo.
+
+## Pixo que pega na parede (Victor, 29/12: "parece que tá flutuando")
+**Por que flutuava:** era uma placa 2 cm na frente da parede, reta sobre lâmina ondulada, com brilho borrado em volta da letra. **Agora é tinta.**
+- **Tire o material `M_recorte_1`** (152 placas de pixo na `40_rua` e na `41_rua`) e ponha **decalque de projeção (DBuffer)** no lugar, com as posições de `pixo.json` (centro, normal, direita, largura, altura, célula do atlas 4 x 8). Profundidade de 12 cm; apague onde a parede vira mais de 60 graus.
+- **`T_pixo_tinta.png`**, 4096, dado linear: **R** tinta cheia, **G** névoa e pingo do spray, **B** espessura da borda e do escorrido. Os nomes são inventados.
+- **O decalque muda cor, rugosidade e metal, e NÃO muda a normal da parede.** É isso que faz a lâmina da porta aparecer por baixo da tinta. O canal B só soma um relevo de 0,3 mm.
+- **Tinta:** preto 0,012, rugosidade 0,50, metal 0. Na dobra funda da lâmina pega 40%; na barriga, risco fino horizontal de abrir e fechar. Ferrugem nova passa **por cima** da tinta. Molha junto com a parede.
+- Alvo: `campo/obra/pixo/prova.jpg`.

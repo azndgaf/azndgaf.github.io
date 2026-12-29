@@ -89,6 +89,31 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 5. **Câmera:** atrás e no banco (tecla V). Atrasa um pouco na curva, abre devagar com a velocidade, não treme.
 6. **Som:** motor, pneu, batida e buzina de `campo/som/arquivos`. Buzina sai do carro certo, com distância e eco da rua, e **para quando o dedo solta**. Nada de buzinaço sem motivo.
 
+**CONSERTOS DO VICTOR (29/12, 2h). Faça assim que a parte B estiver no ar, antes da C.** Ele estava olhando a sua tela e viu cinco coisas. **Publique cada uma quando ficar pronta.** Os nomes de comando abaixo valem até a 5.8 que se conhece: confira na 5.9 antes de usar.
+
+**1. Está tudo piscando** (asfalto, luz e grade de sacada). É a mais urgente. Ache a causa medindo, não no olho: câmera parada, chuva desligada, 12 quadros seguidos, e veja onde a imagem muda de um para o outro. Desligue um suspeito por vez e anote qual resolveu.
+   - **Memória primeiro:** estamos a 100 MB do teto. Se textura ou Nanite entram e saem, pisca tudo. Olhe `stat streaming` e `stat gpu`; feche o que não usa e baixe a piscina de textura.
+   - **Grade fina** (a foto dele mostra a sacada com borda de arco-íris): **aberração cromática em zero**, sempre. `r.TSR.ThinGeometryDetection 1`, veja a cobertura em `r.TSR.Visualize 15`, e `r.TSR.ShadingRejection.Flickering.Period` de 3 para 8. Se ainda tremer além de 20 m, engrosse a barra para nunca ter menos de 1,5 ponto de tela.
+   - **Luz que liga e desliga: o erro foi meu.** Pedi sombra só nos quatro postes mais perto, e eles trocam de repente. Faça a troca **em rampa de 1,5 s**, com folga (entra a 18 m, sai a 24 m), ou escolha quatro fixos para esta quadra. **Nenhuma luz muda de estado à vista do jogador.**
+   - **Sala acesa e letreiro** que clareiam a rua só por emissão fazem o Lumen ferver: luz de verdade na vitrine, e a emissão sem alimentar a iluminação.
+   - **Asfalto:** brilho muito liso com relevo fino pisca. Suba a rugosidade conforme a normal some na distância, e deixe o deslocamento sumir em rampa, não num corte.
+   - **Exposição travada** à noite. Chuva e folha **não fazem sombra** e não entram no cache de sombra.
+   - **Pronto quando:** parado, nada muda além da chuva; andando, nenhuma luz acende ou apaga. Mande um vídeo curto ou 4 quadros seguidos.
+
+**2. O pingo da chuva.** Hoje é um risco reto e igual. Chuva de verdade:
+   - **Quase invisível no escuro, acesa na luz.** Ela só aparece contra poste, farol, letreiro e vitrine. É isso que faz parecer cinema.
+   - Gota de 1 a 3 mm caindo a 6 a 9 m/s: risco de **10 a 15 cm**, fino, transparente, sem cor própria. Três camadas: perto (até 3 m, poucas, entortando o fundo), média (3 a 15 m), e longe (só dentro do cone de cada luz). Vento em rajada muda o ângulo de 4 a 12 graus; nunca duas gotas paralelas perfeitas.
+   - **Onde bate importa mais que a queda:** coroa de 2 cm por 80 ms no asfalto, no capô, na mesa, no orelhão; anel que abre na poça; e no carro, gota que junta, engorda e **escorre de repente**.
+   - **Goteira:** pingo grosso e lento, a cada 0,3 a 1 s, da ponta da marquise, do toldo, do fio e do galho, sempre no mesmo ponto, com a poça embaixo.
+   - Embaixo da marquise o chão é **seco**, com a borda molhada irregular.
+   - Custo: até 1,5 ms. Corte primeiro a camada longe.
+
+**3. O pixo flutua.** Era placa na frente da parede. Troque por tinta projetada: `exporta/rua/T_pixo_tinta.png` + `pixo.json`, receita no fim do `LEIA.md` de lá, alvo em `campo/obra/pixo/prova.jpg`. O mesmo vale para **todo cartaz e sujeira** que esteja solto da parede.
+
+**4. O carro batendo soava a porcelana.** `campo/som/arquivos/batida/` foi refeita: copie de novo os 24 `batida-*` e `bate-*`. O Victor aprovou.
+
+**5. Cada coisa soa pelo que é:** `campo/som/MATERIAIS.md`. Um Material Físico por linha da tabela, ligado ao evento de colisão do Chaos, com uma MetaSound só que recebe material, força e massa. Comece com o que já existe em `arquivos/impacto/`, `batida/peca-cai` e `vidro`; o banco completo chega em `arquivos/material/`.
+
 **Parte C, a bicicleta** (`exporta/bicicleta/`, leia o `LEIA.md`): troque as bicicletas simples da `40_rua` pela Magrela, em cinco cores, metade com cadeado. **F leva a que está solta**; com cadeado, não. Pedalar pode ficar para depois: por ora ela sai do lugar na mão dele.
 
 **Parte D, o chão de Materiais** (`exporta/materiais/`, leia `LEIA.md` e `RECEITA.md`): troque o asfalto e a brita que você fez por `T_asfalto_velho` e `T_brita_detalhe`, com remendo, trinca de piche e a poça da receita. Calçada: `T_cimento_gasto` na maior parte e `T_calcada_geo` na frente das lojas. Escorrido embaixo das janelas e encardido no rodapé. Alvo: `materiais/fotos/perto_molhado.jpg`. **O que o Victor amou e não pode se perder: o relevo.** Uma pedra mais alta que a outra, áspero de verdade. Só a normal não basta de perto: use a `T_brita_detalhe_altura` com deslocamento (Nanite Displacement) até uns 4 m ou, se não funcionar, Parallax Occlusion até 3 m, com 4 a 6 mm entre a pedra mais baixa e a mais alta, e sombra de uma na outra. Luz rasante é o teste: abaixe a câmera a 40 cm do chão, contra o poste, e mande essa foto. **Vigie a memória:** se passar de 5,5 GB, 2K no que não for asfalto.
@@ -105,7 +130,7 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 
 **Parte F, de perto** (aprovado pela Direção; o Victor amou a porta): `exporta/materiais/detalhe/` (pneu, porta de aço com `ferragem.gltf`, casca de fruta) e `exporta/rua/` (`orelhao`, `semaforo`, `poste`, `lixeira`, `arvore`). Leia os dois `LEIA.md`. Portas de aço da quadra primeiro, duas com ferrugem e o resto mais inteira, nenhuma igual à outra; depois pneu nos cinco carros, frutas da quitanda, um semáforo na esquina e um orelhão só. Alvo: `detalhe/fotos/porta_chuva.jpg`.
 
-**Parte G, a voz dos dois** (Victor aprovou as vozes, 29/12): `campo/vozes/protagonista/ele` e `/ela`, 116 falas; texto da legenda, situação e se é pensamento em `campo/vozes/filas/10-protagonistas.json`. Converta para WAV na importação. Ligue pela situação (`vidro_mao`, `caco_corta`, `bike_corrente`, `carro_toma`...), nunca duas ao mesmo tempo, intervalo mínimo de 8 s fora de emergência, e não repita a mesma fala em 10 minutos. `pensa: true` sai sem posição, com reverb leve. Vem depois da B.
+**Parte G, a voz dos dois** (Victor aprovou as vozes, 29/12): `campo/vozes/protagonista/ele` e `/ela`, 132 falas; use a lista única `campo/vozes/protagonista/falas.json` (texto da legenda, situação, se é pensamento). Converta para WAV na importação. Ligue pela situação (`vidro_mao`, `caco_corta`, `bike_corrente`, `carro_toma`...), nunca duas ao mesmo tempo, intervalo mínimo de 8 s fora de emergência, e não repita a mesma fala em 10 minutos. `pensa: true` sai sem posição, com reverb leve. Vem depois da B.
 
 **Leve de propósito:** antes de importar a loja e o chão, leia o fim de `DETALHE.md`. O principal: não importe de novo as 23 texturas da quitanda que já vieram com a `obra`, e limite em 2K tudo que não for cor e relevo do asfalto.
 

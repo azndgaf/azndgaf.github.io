@@ -1,0 +1,926 @@
+[
+{
+"arq": "ele/chuva_1.opus",
+"quem": "ele",
+"sit": "chuva",
+"texto": "Hoje vai lavar até a alma, viu.",
+"pensa": true
+},
+{
+"arq": "ele/chuva_2.opus",
+"quem": "ele",
+"sit": "chuva",
+"texto": "Tênis novo... tinha que ser hoje.",
+"pensa": true
+},
+{
+"arq": "ele/noite_1.opus",
+"quem": "ele",
+"sit": "noite",
+"texto": "Augusta de madrugada. Ninguém dorme nessa porra.",
+"pensa": true
+},
+{
+"arq": "ele/loja_entra_1.opus",
+"quem": "ele",
+"sit": "loja_entra",
+"texto": "Opa. Boa noite, chefe.",
+"pensa": false
+},
+{
+"arq": "ele/compra_1.opus",
+"quem": "ele",
+"sit": "compra",
+"texto": "Só isso aqui. Valeu, hein. Bom trampo aí.",
+"pensa": false
+},
+{
+"arq": "ele/sem_dinheiro_1.opus",
+"quem": "ele",
+"sit": "sem_dinheiro",
+"texto": "Putz... faltou. Deixa a laranja, vai. Fica pra próxima.",
+"pensa": false
+},
+{
+"arq": "ele/porta_fechada_1.opus",
+"quem": "ele",
+"sit": "porta_fechada",
+"texto": "Fechado. Claro que tá fechado.",
+"pensa": true
+},
+{
+"arq": "ele/vidro_mao_1.opus",
+"quem": "ele",
+"sit": "vidro_mao",
+"texto": "Ssss... ai, caralho! Minha mão.",
+"pensa": false
+},
+{
+"arq": "ele/vidro_quebrou_1.opus",
+"quem": "ele",
+"sit": "vidro_quebrou",
+"texto": "Agora todo mundo ouviu. Vai, vai.",
+"pensa": true
+},
+{
+"arq": "ele/vidro_piso_1.opus",
+"quem": "ele",
+"sit": "vidro_piso",
+"texto": "Devagar... tem vidro em tudo.",
+"pensa": true
+},
+{
+"arq": "ele/caco_pega_1.opus",
+"quem": "ele",
+"sit": "caco_pega",
+"texto": "Serve isso aqui mesmo.",
+"pensa": false
+},
+{
+"arq": "ele/caco_corta_1.opus",
+"quem": "ele",
+"sit": "caco_corta",
+"texto": "Tá me cortando também... merda.",
+"pensa": false
+},
+{
+"arq": "ele/caco_larga_1.opus",
+"quem": "ele",
+"sit": "caco_larga",
+"texto": "Não dá... não dá mais pra segurar.",
+"pensa": false
+},
+{
+"arq": "ele/sangra_1.opus",
+"quem": "ele",
+"sit": "sangra",
+"texto": "Tá saindo muito. Aperta. Aperta aí.",
+"pensa": true
+},
+{
+"arq": "ele/tontura_1.opus",
+"quem": "ele",
+"sit": "tontura",
+"texto": "Tá tudo rodando... não dorme, não dorme.",
+"pensa": true
+},
+{
+"arq": "ele/uma_mao_1.opus",
+"quem": "ele",
+"sit": "uma_mao",
+"texto": "Uma mão só. Vai ter que dar.",
+"pensa": true
+},
+{
+"arq": "ele/curativo_1.opus",
+"quem": "ele",
+"sit": "curativo",
+"texto": "Isso. Respira. Já tomei pior.",
+"pensa": true
+},
+{
+"arq": "ele/carro_toma_1.opus",
+"quem": "ele",
+"sit": "carro_toma",
+"texto": "Desce do carro. Agora. Deixa a chave.",
+"pensa": false
+},
+{
+"arq": "ele/carro_toma_2.opus",
+"quem": "ele",
+"sit": "carro_toma",
+"texto": "Ninguém precisa se machucar. Só desce.",
+"pensa": false
+},
+{
+"arq": "ele/carro_crianca_1.opus",
+"quem": "ele",
+"sit": "carro_crianca",
+"texto": "Opa... tem criança aí. Não, não. Pode ir. Vai com Deus.",
+"pensa": false
+},
+{
+"arq": "ele/carro_gosta_1.opus",
+"quem": "ele",
+"sit": "carro_gosta",
+"texto": "Olha o ronco disso, mano.",
+"pensa": true
+},
+{
+"arq": "ele/carro_bate_1.opus",
+"quem": "ele",
+"sit": "carro_bate",
+"texto": "Uh! Ai, meu pescoço...",
+"pensa": false
+},
+{
+"arq": "ele/carro_bate_2.opus",
+"quem": "ele",
+"sit": "carro_bate",
+"texto": "Porra, eu acabei de pegar!",
+"pensa": false
+},
+{
+"arq": "ele/quase_atropela_1.opus",
+"quem": "ele",
+"sit": "quase_atropela",
+"texto": "Ô! Tá cego, irmão?!",
+"pensa": false
+},
+{
+"arq": "ele/bike_corrente_1.opus",
+"quem": "ele",
+"sit": "bike_corrente",
+"texto": "Corrente dupla. Esse aí mora em São Paulo faz tempo.",
+"pensa": true
+},
+{
+"arq": "ele/bike_pega_1.opus",
+"quem": "ele",
+"sit": "bike_pega",
+"texto": "Desculpa aí, parceiro. Te devolvo. Mentira.",
+"pensa": false
+},
+{
+"arq": "ele/corre_1.opus",
+"quem": "ele",
+"sit": "corre",
+"texto": "Vai... vai... só mais uma quadra...",
+"pensa": false
+},
+{
+"arq": "ele/corre_fim_1.opus",
+"quem": "ele",
+"sit": "corre_fim",
+"texto": "Preciso... parar de... comer dogão.",
+"pensa": false
+},
+{
+"arq": "ele/cai_1.opus",
+"quem": "ele",
+"sit": "cai",
+"texto": "Hnf! Caí feio... caí feio.",
+"pensa": false
+},
+{
+"arq": "ele/levanta_1.opus",
+"quem": "ele",
+"sit": "levanta",
+"texto": "Tá inteiro. Tá inteiro. Levanta.",
+"pensa": true
+},
+{
+"arq": "ele/policia_ve_1.opus",
+"quem": "ele",
+"sit": "policia_ve",
+"texto": "Viatura. Anda normal. Não olha.",
+"pensa": true
+},
+{
+"arq": "ele/policia_foge_1.opus",
+"quem": "ele",
+"sit": "policia_foge",
+"texto": "Não fui eu! Não fui eu, porra!",
+"pensa": false
+},
+{
+"arq": "ele/policia_rende_1.opus",
+"quem": "ele",
+"sit": "policia_rende",
+"texto": "Calma! Calma. Tô com a mão pra cima, ó.",
+"pensa": false
+},
+{
+"arq": "ele/conversa_1.opus",
+"quem": "ele",
+"sit": "conversa",
+"texto": "E aí, meu. Tudo em paz?",
+"pensa": false
+},
+{
+"arq": "ele/conversa_2.opus",
+"quem": "ele",
+"sit": "conversa",
+"texto": "Cê é daqui? Cara, essa rua mudou, né.",
+"pensa": false
+},
+{
+"arq": "ele/conversa_3.opus",
+"quem": "ele",
+"sit": "conversa",
+"texto": "Cê viu o cara do gato? Colou cartaz até no poste.",
+"pensa": false
+},
+{
+"arq": "ele/conversa_ouve_1.opus",
+"quem": "ele",
+"sit": "conversa_ouve",
+"texto": "Hum. É foda. Imagino.",
+"pensa": false
+},
+{
+"arq": "ele/apazigua_1.opus",
+"quem": "ele",
+"sit": "apazigua",
+"texto": "Ei, ei. Tá tudo certo. Ninguém quer briga aqui.",
+"pensa": false
+},
+{
+"arq": "ele/desculpa_1.opus",
+"quem": "ele",
+"sit": "desculpa",
+"texto": "Foi mal. De verdade. Não te vi.",
+"pensa": false
+},
+{
+"arq": "ele/desculpa_2.opus",
+"quem": "ele",
+"sit": "desculpa",
+"texto": "Eu passei do ponto. Desculpa, tá?",
+"pensa": false
+},
+{
+"arq": "ele/despede_1.opus",
+"quem": "ele",
+"sit": "despede",
+"texto": "Falou. Se cuida nessa chuva, hein.",
+"pensa": false
+},
+{
+"arq": "ele/provocado_1.opus",
+"quem": "ele",
+"sit": "provocado",
+"texto": "Fala de novo. Mais perto.",
+"pensa": false
+},
+{
+"arq": "ele/briga_1.opus",
+"quem": "ele",
+"sit": "briga",
+"texto": "Vem! Vem então!",
+"pensa": false
+},
+{
+"arq": "ele/briga_ganha_1.opus",
+"quem": "ele",
+"sit": "briga_ganha",
+"texto": "Fica no chão. É melhor pra você.",
+"pensa": false
+},
+{
+"arq": "ele/ameaca_1.opus",
+"quem": "ele",
+"sit": "ameaca",
+"texto": "Eu não vou repetir.",
+"pensa": false
+},
+{
+"arq": "ele/socorre_1.opus",
+"quem": "ele",
+"sit": "socorre",
+"texto": "Ei! Ei, fica comigo. Olha pra mim. Já tão vindo.",
+"pensa": false
+},
+{
+"arq": "ele/socorre_fone_1.opus",
+"quem": "ele",
+"sit": "socorre_fone",
+"texto": "Manda alguém na Augusta. Rápido, ele... ele não tá bem.",
+"pensa": false
+},
+{
+"arq": "ele/arrepende_1.opus",
+"quem": "ele",
+"sit": "arrepende",
+"texto": "O que que eu fiz... o que que eu fiz, meu Deus.",
+"pensa": true
+},
+{
+"arq": "ele/orelhao_1.opus",
+"quem": "ele",
+"sit": "orelhao",
+"texto": "Isso aqui ainda funciona?",
+"pensa": true
+},
+{
+"arq": "ele/orelhao_cartao_1.opus",
+"quem": "ele",
+"sit": "orelhao_cartao",
+"texto": "Olha essa letra... \"carinho sem pressa\". Tá bom, viu.",
+"pensa": true
+},
+{
+"arq": "ele/liga_ela_1.opus",
+"quem": "ele",
+"sit": "liga_ela",
+"texto": "Oi, vida... não, tá tudo bem. Já tô indo. Não me espera acordada.",
+"pensa": false
+},
+{
+"arq": "ele/liga_ela_2.opus",
+"quem": "ele",
+"sit": "liga_ela",
+"texto": "Tô só com o Kauan. Não, é rapidinho. Confia.",
+"pensa": false
+},
+{
+"arq": "ele/sozinho_1.opus",
+"quem": "ele",
+"sit": "sozinho",
+"texto": "Só até juntar um dinheiro. Só até lá.",
+"pensa": true
+},
+{
+"arq": "ela/chuva_1.opus",
+"quem": "ela",
+"sit": "chuva",
+"texto": "Ai, que gelo! Minha franja já era.",
+"pensa": true
+},
+{
+"arq": "ela/chuva_2.opus",
+"quem": "ela",
+"sit": "chuva",
+"texto": "Chuva em Diadema tinha outro cheiro.",
+"pensa": true
+},
+{
+"arq": "ela/noite_1.opus",
+"quem": "ela",
+"sit": "noite",
+"texto": "Olha isso. Tudo aceso. E ninguém sabe meu nome.",
+"pensa": true
+},
+{
+"arq": "ela/loja_entra_1.opus",
+"quem": "ela",
+"sit": "loja_entra",
+"texto": "Oi, moço! Ainda tá aberto, né?",
+"pensa": false
+},
+{
+"arq": "ela/compra_1.opus",
+"quem": "ela",
+"sit": "compra",
+"texto": "Faz um descontinho, vai. Essa manga já viveu muito.",
+"pensa": false
+},
+{
+"arq": "ela/sem_dinheiro_1.opus",
+"quem": "ela",
+"sit": "sem_dinheiro",
+"texto": "Ai... deu ruim. Tira o suco. Não, tira a maçã também.",
+"pensa": false
+},
+{
+"arq": "ela/porta_fechada_1.opus",
+"quem": "ela",
+"sit": "porta_fechada",
+"texto": "Ah, não. Abre, vai... droga.",
+"pensa": true
+},
+{
+"arq": "ela/vidro_mao_1.opus",
+"quem": "ela",
+"sit": "vidro_mao",
+"texto": "Aai! Ai, ai, ai... burra, burra, burra.",
+"pensa": false
+},
+{
+"arq": "ela/vidro_quebrou_1.opus",
+"quem": "ela",
+"sit": "vidro_quebrou",
+"texto": "Meu Deus, que barulho! Entra, entra!",
+"pensa": true
+},
+{
+"arq": "ela/vidro_piso_1.opus",
+"quem": "ela",
+"sit": "vidro_piso",
+"texto": "Pisa leve... pisa leve.",
+"pensa": true
+},
+{
+"arq": "ela/caco_pega_1.opus",
+"quem": "ela",
+"sit": "caco_pega",
+"texto": "Chega perto pra você ver.",
+"pensa": false
+},
+{
+"arq": "ela/caco_corta_1.opus",
+"quem": "ela",
+"sit": "caco_corta",
+"texto": "Ai! Não solta. Não solta.",
+"pensa": true
+},
+{
+"arq": "ela/caco_larga_1.opus",
+"quem": "ela",
+"sit": "caco_larga",
+"texto": "Minha mão... não fecha mais...",
+"pensa": false
+},
+{
+"arq": "ela/sangra_1.opus",
+"quem": "ela",
+"sit": "sangra",
+"texto": "É muito sangue. É muito sangue. Pensa. Pensa.",
+"pensa": true
+},
+{
+"arq": "ela/tontura_1.opus",
+"quem": "ela",
+"sit": "tontura",
+"texto": "Fica acordada... fala alguma coisa... fala.",
+"pensa": true
+},
+{
+"arq": "ela/uma_mao_1.opus",
+"quem": "ela",
+"sit": "uma_mao",
+"texto": "Eu consigo com essa. Eu consigo.",
+"pensa": true
+},
+{
+"arq": "ela/curativo_1.opus",
+"quem": "ela",
+"sit": "curativo",
+"texto": "Pronto. Ó... ficou horrível. Mas parou.",
+"pensa": true
+},
+{
+"arq": "ela/carro_abre_1.opus",
+"quem": "ela",
+"sit": "carro_abre",
+"texto": "Vai, vai, vai... por favor, vai.",
+"pensa": true
+},
+{
+"arq": "ela/carro_toma_1.opus",
+"quem": "ela",
+"sit": "carro_toma",
+"texto": "Sai do carro! Sai, sai, sai! Deixa a chave!",
+"pensa": false
+},
+{
+"arq": "ela/carro_crianca_1.opus",
+"quem": "ela",
+"sit": "carro_crianca",
+"texto": "Ai, não... tem um bebê. Vai. Vai embora, moça. Desculpa.",
+"pensa": false
+},
+{
+"arq": "ela/carro_gosta_1.opus",
+"quem": "ela",
+"sit": "carro_gosta",
+"texto": "Ai, banco de couro! Eu mereço, vai.",
+"pensa": true
+},
+{
+"arq": "ela/carro_bate_2.opus",
+"quem": "ela",
+"sit": "carro_bate",
+"texto": "Eu buzinei! Eu buzinei, seu louco!",
+"pensa": false
+},
+{
+"arq": "ela/quase_atropela_1.opus",
+"quem": "ela",
+"sit": "quase_atropela",
+"texto": "Olha por onde anda! Quer me matar?!",
+"pensa": false
+},
+{
+"arq": "ela/bike_corrente_1.opus",
+"quem": "ela",
+"sit": "bike_corrente",
+"texto": "Nossa, tá presa até no pensamento.",
+"pensa": true
+},
+{
+"arq": "ela/bike_pega_1.opus",
+"quem": "ela",
+"sit": "bike_pega",
+"texto": "Faz dez anos que eu não ando nisso. Segura!",
+"pensa": false
+},
+{
+"arq": "ela/corre_1.opus",
+"quem": "ela",
+"sit": "corre",
+"texto": "Não para... não para... não para...",
+"pensa": true
+},
+{
+"arq": "ela/corre_fim_1.opus",
+"quem": "ela",
+"sit": "corre_fim",
+"texto": "Espera... espera... eu vou morrer aqui.",
+"pensa": false
+},
+{
+"arq": "ela/cai_1.opus",
+"quem": "ela",
+"sit": "cai",
+"texto": "Ai! Meu joelho...",
+"pensa": false
+},
+{
+"arq": "ela/policia_ve_1.opus",
+"quem": "ela",
+"sit": "policia_ve",
+"texto": "Polícia. Sorri. Continua andando.",
+"pensa": true
+},
+{
+"arq": "ela/policia_foge_1.opus",
+"quem": "ela",
+"sit": "policia_foge",
+"texto": "Eu não fiz nada! Me deixa em paz!",
+"pensa": false
+},
+{
+"arq": "ela/policia_escapa_1.opus",
+"quem": "ela",
+"sit": "policia_escapa",
+"texto": "Não acredito... não acredito que deu certo.",
+"pensa": true
+},
+{
+"arq": "ela/policia_rende_1.opus",
+"quem": "ela",
+"sit": "policia_rende",
+"texto": "Tá bom! Tá bom! Não atira, pelo amor de Deus!",
+"pensa": false
+},
+{
+"arq": "ela/conversa_1.opus",
+"quem": "ela",
+"sit": "conversa",
+"texto": "Oi! Desculpa, cê sabe que horas passa o ônibus?",
+"pensa": false
+},
+{
+"arq": "ela/conversa_2.opus",
+"quem": "ela",
+"sit": "conversa",
+"texto": "Adorei seu casaco. É sério! Onde cê achou?",
+"pensa": false
+},
+{
+"arq": "ela/conversa_3.opus",
+"quem": "ela",
+"sit": "conversa",
+"texto": "Diz que o gato do cartaz chama Pastel. Pastel, gente!",
+"pensa": false
+},
+{
+"arq": "ela/conversa_ouve_1.opus",
+"quem": "ela",
+"sit": "conversa_ouve",
+"texto": "Ah... eu sei como é. Sei mesmo.",
+"pensa": false
+},
+{
+"arq": "ela/apazigua_1.opus",
+"quem": "ela",
+"sit": "apazigua",
+"texto": "Calma. Respira. Olha pra mim. Tá tudo bem.",
+"pensa": false
+},
+{
+"arq": "ela/desculpa_1.opus",
+"quem": "ela",
+"sit": "desculpa",
+"texto": "Ai, desculpa! Machucou? Deixa eu ver.",
+"pensa": false
+},
+{
+"arq": "ela/desculpa_2.opus",
+"quem": "ela",
+"sit": "desculpa",
+"texto": "Eu não devia ter falado assim. Desculpa.",
+"pensa": false
+},
+{
+"arq": "ela/despede_1.opus",
+"quem": "ela",
+"sit": "despede",
+"texto": "Tchau! Vai pela luz, tá? Vai com cuidado.",
+"pensa": false
+},
+{
+"arq": "ela/insulta_1.opus",
+"quem": "ela",
+"sit": "insulta",
+"texto": "Nossa, que simpatia. Fez curso ou nasceu assim?",
+"pensa": false
+},
+{
+"arq": "ela/insulta_2.opus",
+"quem": "ela",
+"sit": "insulta",
+"texto": "Ah, vai catar coquinho, seu folgado! Vai!",
+"pensa": false
+},
+{
+"arq": "ela/provocado_1.opus",
+"quem": "ela",
+"sit": "provocado",
+"texto": "Ninguém fala assim comigo. Não mais.",
+"pensa": false
+},
+{
+"arq": "ela/briga_1.opus",
+"quem": "ela",
+"sit": "briga",
+"texto": "Encosta em mim de novo! Encosta!",
+"pensa": false
+},
+{
+"arq": "ela/briga_ganha_1.opus",
+"quem": "ela",
+"sit": "briga_ganha",
+"texto": "Acabou. Acabou... fica aí.",
+"pensa": false
+},
+{
+"arq": "ela/ameaca_1.opus",
+"quem": "ela",
+"sit": "ameaca",
+"texto": "Eu cresci com um cara pior que você. Pensa bem.",
+"pensa": false
+},
+{
+"arq": "ela/socorre_1.opus",
+"quem": "ela",
+"sit": "socorre",
+"texto": "Moço! Moço, me ouve! Aperta minha mão. Isso.",
+"pensa": false
+},
+{
+"arq": "ela/socorre_fone_1.opus",
+"quem": "ela",
+"sit": "socorre_fone",
+"texto": "Por favor, manda uma ambulância! Rua Augusta! Anda!",
+"pensa": false
+},
+{
+"arq": "ela/medo_1.opus",
+"quem": "ela",
+"sit": "medo",
+"texto": "Não respira. Não respira.",
+"pensa": true
+},
+{
+"arq": "ela/arrepende_1.opus",
+"quem": "ela",
+"sit": "arrepende",
+"texto": "Eu virei isso? Foi pra isso que eu saí de casa?",
+"pensa": true
+},
+{
+"arq": "ela/orelhao_1.opus",
+"quem": "ela",
+"sit": "orelhao",
+"texto": "Minha mãe me ligava de um desses.",
+"pensa": true
+},
+{
+"arq": "ela/orelhao_cartao_1.opus",
+"quem": "ela",
+"sit": "orelhao_cartao",
+"texto": "\"Atendo em domicílio e em duas línguas\". Que currículo!",
+"pensa": true
+},
+{
+"arq": "ela/liga_ele_1.opus",
+"quem": "ela",
+"sit": "liga_ele",
+"texto": "Oi... cê jantou? Tá, volta logo. A casa fica grande sem você.",
+"pensa": false
+},
+{
+"arq": "ela/liga_ele_2.opus",
+"quem": "ela",
+"sit": "liga_ele",
+"texto": "Que barulho é esse? Você tá com o Kauan, né. Me fala.",
+"pensa": false
+},
+{
+"arq": "ela/sozinho_1.opus",
+"quem": "ela",
+"sit": "sozinho",
+"texto": "Eu não volto pra lá. Nunca mais.",
+"pensa": true
+},
+{
+"arq": "ela/carro_toma_2_a.opus",
+"quem": "ela",
+"sit": "carro_toma",
+"texto": "Desce devagar. Isso. Agora anda.",
+"pensa": false
+},
+{
+"arq": "ela/carro_toma_2_b.opus",
+"quem": "ela",
+"sit": "carro_toma",
+"texto": "Desce. Devagar... isso. Agora vai andando.",
+"pensa": false
+},
+{
+"arq": "ela/carro_toma_2_c.opus",
+"quem": "ela",
+"sit": "carro_toma",
+"texto": "Vai, desce. Sem gracinha. Anda.",
+"pensa": false
+},
+{
+"arq": "ele/carro_abre_1_a.opus",
+"quem": "ele",
+"sit": "carro_abre",
+"texto": "Vamo... vamo... abre, vai.",
+"pensa": true
+},
+{
+"arq": "ele/carro_abre_1_b.opus",
+"quem": "ele",
+"sit": "carro_abre",
+"texto": "Qual é, colabora. Abre logo.",
+"pensa": true
+},
+{
+"arq": "ele/carro_abre_1_c.opus",
+"quem": "ele",
+"sit": "carro_abre",
+"texto": "Quase... quase... aí. Abriu.",
+"pensa": true
+},
+{
+"arq": "ela/carro_bate_1_a.opus",
+"quem": "ela",
+"sit": "carro_bate",
+"texto": "Ai... minha cabeça. Que que foi isso?",
+"pensa": false
+},
+{
+"arq": "ela/carro_bate_1_b.opus",
+"quem": "ela",
+"sit": "carro_bate",
+"texto": "Aah! ...Tá. Tá, eu tô viva.",
+"pensa": false
+},
+{
+"arq": "ela/carro_bate_1_c.opus",
+"quem": "ela",
+"sit": "carro_bate",
+"texto": "Nossa... nossa senhora. Tá todo mundo bem?",
+"pensa": false
+},
+{
+"arq": "ele/insulta_1_a.opus",
+"quem": "ele",
+"sit": "insulta",
+"texto": "Ah, vai se catar, vai.",
+"pensa": false
+},
+{
+"arq": "ele/insulta_1_b.opus",
+"quem": "ele",
+"sit": "insulta",
+"texto": "Vai encher outro, mano! Me deixa!",
+"pensa": false
+},
+{
+"arq": "ele/insulta_1_c.opus",
+"quem": "ele",
+"sit": "insulta",
+"texto": "Cê é chato assim sempre ou hoje caprichou?",
+"pensa": false
+},
+{
+"arq": "ele/insulta_2_a.opus",
+"quem": "ele",
+"sit": "insulta",
+"texto": "Qual é o teu problema, caralho?!",
+"pensa": false
+},
+{
+"arq": "ele/insulta_2_b.opus",
+"quem": "ele",
+"sit": "insulta",
+"texto": "Vai tomar no cu, porra! Sai da minha frente!",
+"pensa": false
+},
+{
+"arq": "ele/insulta_2_c.opus",
+"quem": "ele",
+"sit": "insulta",
+"texto": "Olha o tamanho do palhaço que me aparece.",
+"pensa": false
+},
+{
+"arq": "ele/policia_escapa_1_a.opus",
+"quem": "ele",
+"sit": "policia_escapa",
+"texto": "Caralho... despistei.",
+"pensa": true
+},
+{
+"arq": "ele/policia_escapa_1_b.opus",
+"quem": "ele",
+"sit": "policia_escapa",
+"texto": "Foi por pouco. Foi por muito pouco.",
+"pensa": true
+},
+{
+"arq": "ele/policia_escapa_1_c.opus",
+"quem": "ele",
+"sit": "policia_escapa",
+"texto": "Acho que perderam. Respira... respira.",
+"pensa": true
+},
+{
+"arq": "ela/levanta_1_a.opus",
+"quem": "ela",
+"sit": "levanta",
+"texto": "Levanta. Vai, levanta.",
+"pensa": true
+},
+{
+"arq": "ela/levanta_1_b.opus",
+"quem": "ela",
+"sit": "levanta",
+"texto": "Não vai ser hoje. Não vai ser aqui.",
+"pensa": true
+},
+{
+"arq": "ela/levanta_1_c.opus",
+"quem": "ela",
+"sit": "levanta",
+"texto": "Já caí pior. Bora. De pé.",
+"pensa": true
+},
+{
+"arq": "ele/medo_1_a.opus",
+"quem": "ele",
+"sit": "medo",
+"texto": "Tem alguém aqui.",
+"pensa": true
+},
+{
+"arq": "ele/medo_1_b.opus",
+"quem": "ele",
+"sit": "medo",
+"texto": "Ouvi alguma coisa. Quieto... quieto.",
+"pensa": true
+},
+{
+"arq": "ele/medo_1_c.opus",
+"quem": "ele",
+"sit": "medo",
+"texto": "Não tô sozinho aqui dentro, não.",
+"pensa": true
+}
+]
