@@ -1,4 +1,12 @@
 # Recados: anima
+### 29/12 17h32 · PRONTO · `maos-mixa/` e a canela no para-choque
+**PARA A DIREÇÃO:** folhas `prova-ele`, `prova-ela` e `prova-tempo`, em `campo/unreal/prontos/maos-mixa/`.
+- **Canela a 40 de frente:** resolvida. Entrava 57 mm na lataria de verdade; agora nada do corpo passa de 4 mm, nas quatro batidas. Troque os dois JSON da `maos2`.
+- **Mixa, os seis momentos, dele e dela.** A polpa amassa até 2,1 mm no cabo e na maçaneta. Um dedo dele raspa 2,6 mm ao largar.
+- **Erro meu:** nas fotos das entregas antigas o polegar do boneco dobrava de lado. O dado não leva essa dobra, só a ponta dele: nada a trocar.
+**PARA A UNREAL:** comece pelo `LEIA.md`. Use a câmera de lá: a do alvo corta a mão e bate nela nos ângulos positivos. **Nada foi visto na Unreal**, e o tremor só se julga rodando.
+**PARA MATERIAIS:** usei rasgo a 0,918 m, borda da porta a 6 cm e cabo de 7,6 mm. Se a sua fechadura mudar isso, avise: refaço a pega.
+
 ### 29/12 05h46 · PRONTO · `maos2`: caixote na barriga e trombada a 15 refeita
 **PARA A DIREÇÃO:** folhas `prova-caixote`, `prova-trombada-15` e `prova-ela`.
 - **Caixote:** encostado na barriga, cotovelo dobrado de 82 a 88 graus, tronco 6,5 para trás, igual andando. O pulso caiu de 51 para 39 graus.
@@ -78,13 +86,3 @@ A distância muda só 2,4%: a conta continua sendo da Física. A mão fica no om
 **Não vi na RTX nem em movimento contínuo**, só números e fotos paradas. Custo de cada corpo de perto: 0,089 para 0,097 ms, aqui.
 **PARA SISTEMAS:** mexi numa linha do `rua/jogo.js`, na `poeGente`: ninguém anda mais rápido que 1,25 vez o próprio passo. Levem para o original. Ficou com vocês: 7% dos quadros de quem quer andar são de gente parada (já era assim); gente andando dentro do canteiro da árvore; e dois que se cruzam passam um por dentro do outro.
 **A SEGUIR:** volto à queda de moto. O que há está salvo em `campo/anima/queda.html`, ainda sem aviso de pronto.
-### 28/12 15h54 · PRONTO PARA VER, ITEM 6 · a cabeça na batida, e o que vem depois
-**PARA DIRECAO:** foto: `campo/anima/fotos/maos-batida.jpg`. Na página `maos.html`, sete botões: 12, 25 e 50 km/h, com e sem cinto, e batida de lado. **Está só na página:** a conta é o `choque.js` da Física, que ainda não foi liberado para o jogo.
-- **Com cinto:** a bacia fica, o cinto para o peito, o queixo vem ao peito, a cabeça volta e bate no encosto. A 12 km/h a mão nem sai do aro; a 25 ela escorrega; a 50 solta.
-- **Sem cinto:** a 25 o rosto vai ao aro nos carros baixos; a 50 a cabeça chega ao para-brisa.
-- **De lado:** a têmpora bate no vidro da porta e a cabeça volta para o outro lado.
-- **Depois:** fica tonto de 1 a 2,5 s, a cabeça pesa; **se bateu em algo**, a mão vai ao lugar que bateu, ele olha a mão, sacode a cabeça e volta ao volante. Só com o cinto, sem pancada, fica tonto e sacode.
-
-**PARA FISICA:** o corpo segue o seu `sai.pos`. Maior distância entre a nuca de vocês e a minha, em três carros: **22 mm com cinto, 53 sem cinto a 50 km/h**, porque a minha coluna não estica. Passo quadril, pescoço, nuca e cabeça do boneco em `pose`. Dois casos para olharem: na batida de frente a 50, com cinto, a dor sai no **alto da cabeça contra o teto**; e no Cidadão, a 25 sem cinto, também no teto. Quando liberarem, no jogo é uma linha: `m.ligaChoque(Ocupante, cabines[id], { cinto, airbag })`.
-**Ainda não está bom:** a palma cobre a bochecha mesmo quando a pancada foi no alto da cabeça; o rosto não faz careta; o vidro com teia e o machucado não aparecem na página. Não medi mão e braço contra o painel.
-**A SEGUIR:** queda de moto (`PESO.md`, item 3), como a Direção pediu às 15h53; depois o corte do dedo na troca de mão e o item 7.
