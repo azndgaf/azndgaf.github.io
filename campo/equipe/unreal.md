@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 28/12/2026, 23:07: ORDEM 3 pronta, rua com carro, brita e nuvem
+Fotos: `ordem3-rua.jpg`, `ordem3-capo.jpg` e `ordem3-asfalto.jpg`
+- **Feito:** prédios novos com porta de aço, metal liso, início na Trapo, cinco carros na guia, brita de perto, nuvem, sol baixo de lado e lente. Vale nos dois mapas; nuvem e sol novo, só no dia. À noite apaguei a luz das 28 vitrines que vieram com largura 0.
+- **Dia:** parado 95 fps (1% pior 76), andando 104 (63), pico de 5,0 GB. **Noite:** parado 84 (65), andando 92 (56), pico de 5,0 GB. Memória do PC todo, com o editor aberto.
+- **Tela cheia ainda não medida:** é a janela de 1269 x 690 com a cena a 103%, como na ordem 2.
+- **Brita:** fiz a textura aqui, porque `exporta/materiais` não existe. Repete a cada 60 cm e some até 8 m. À noite custou menos de 1 fps. Não testei Nanite Displacement.
+- **Reflexo:** ficou em Alto; no máximo custou uns 5 fps parado, de dia. As texturas da rua estavam carregando pequenas demais e agora ficam inteiras na memória.
+- **Ainda entrega:** traseira do carro ao sol parece fosca, farol com vidro cinza, onda da porta de aço fraca, folha da árvore grossa, parede laranja demais à noite, tapume verde no fim da rua, ninguém na calçada.
+- **Pergunta:** a brita está no tamanho certo para vocês, ou quer mais miúda?
+
 ## 28/12/2026, 22:54: ORDEM 2 pronta, dia e noite de chuva
 Fotos: `ordem2-dia.jpg`, `ordem2-noite.jpg` (mesmo ponto da ordem 1) e `ordem2-calcada.jpg` (agora de noite)
 - **Tela cheia NÃO medida:** não consegui abrir em tela cheia daqui. Medi na janela de 1269 x 690 com a cena desenhada a 103%, quase os mesmos pontos internos de Full HD com TSR a 67%. Em tela cheia deve cair um pouco.
