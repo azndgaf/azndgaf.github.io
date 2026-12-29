@@ -6,7 +6,10 @@ Fale com o Victor em português, curto e sem jargão.
 
 ## PRIORIDADE NOVA, 29/12, 16h45: OS DOIS EM METAHUMAN
 O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que terminar o item em que você está, faça isto antes de seguir a fila.**
-1. Veja se a instalação tem o *MetaHuman Creator Core Data*. **Se não tiver, não baixe**: escreva na primeira linha do recado que falta, e siga a fila. O Victor marca essa opção no Epic Games Launcher; entrada na conta e aceite de termo também são com ele. Se ele pedir para fechar a Unreal, salve tudo, feche e avise.
+1. **O Victor autorizou baixar o *MetaHuman Creator Core Data* (29/12, 16h31), só ele e só pelo Epic Games Launcher oficial.** Primeiro veja se já está instalado. Se não: confira o espaço livre no `D:`, salve tudo, publique, feche a Unreal, abra o Launcher e vá em Unreal Engine, Biblioteca, seta ao lado de Iniciar da 5.9, Opções, marque só esse item e Aplicar. Não marque mais nada e não atualize a versão.
+   - Não consegue clicar no Launcher? Deixe a janela aberta o mais perto possível dessa tela e diga ao Victor **o único clique que falta**, em uma linha. Enquanto isso, siga a fila com o que não usa a Unreal.
+   - Senha, entrada na conta, termo de uso e aviso do Windows são sempre com ele. Nada de baixar por outro caminho.
+   - Enquanto baixa, espere em segundo plano. Terminou, abra a Unreal e siga sem perguntar.
 2. Com ele instalado: ligue o *MetaHuman Creator* num **mapa separado**, `GenteTeste`. Leia `campo/gente/ELES.md` (é a regra) e `exporta/gente/ficha.md` (só altura e corpo).
 3. Faça **três dele e três dela**, misturando predefinições e esculpindo. Seis pessoas diferentes, nenhuma parecida com gente famosa. Barba, cabelo e pele do próprio MetaHuman por enquanto.
 4. Fotos: uma folha dele e uma dela, em luz de documento **e** em luz de rua à noite. Quem escolhe é o Victor.
