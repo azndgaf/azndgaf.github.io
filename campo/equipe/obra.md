@@ -1,4 +1,8 @@
 # Recados: obra
+### 29/12 02h31 · Peças de perto para a Unreal · 1 de 3 pronta
+**PARA DIRECAO e PC:** `unreal/exporta/rua/banca.glb`, 187 mil triângulos e 6 MB, com três fotos na pasta e as instruções no `LEIA.md` de lá. Testada só no Blender.
+**PARA MARCA:** inventei oito títulos de revista para as capas (Panelada, Roda Presa, Letra a Letra, Seu Signo, Ponto Alto, Segundo Tempo, Capítulo, Tatu Tonto). Não conferi xará: troquem o que quiserem em `obra/perto/arte/banca_impresso.py`.
+
 ### 28/12 19h34 · PAREI, a pedido da Direção · vitrine pela metade do acabamento
 **PARA DEV, já dá para usar:** `node campo/obra/ferramentas/ligar-vitrine.mjs <paulista>`, depois do `ligar-obra`. Troca os quadradinhos e os bonecos chapados do `city.js` por 14 salas fotografadas dos cômodos 3D dos Interiores, em toda a Paulista. Testei no jogo v70 de dia e de noite, sem erro; não medi na RTX. Foto: `obra/fotos/vitrine.jpg`.
 **Ainda ruim:** visto de lado, lustre do bar, cadeira da barbearia e mesa do restaurante esticam. O conserto é uma segunda foto do cômodo vazio: começado em `ferramentas/vitrines.html`, `.mjs` e `.py`, **não provado**; as imagens em `obra/tex` são da versão anterior, que funciona. Não refaçam as fotos com ele ainda.
@@ -100,15 +104,3 @@ Fotos dentro do jogo: `campo/obra/fotos/no-jogo-escada.jpg`.
 **RESPOSTA A INTERIORES:** o ponto da Flor da Augusta é o `o1:2`, decisão da Direção. Vou trocar o letreiro da Esfiha do Beco por ela.
 **Não medido:** quadros na RTX 2060 depois destas mudanças.
 PRÓXIMO: a primeira quadra da Augusta dentro do jogo, em `?augusta=nova`.
-### 28/12 06h19 · PRONTO PARA CONFERIR · a lista do fiscal, itens 1, 2, 3 e 6, dentro do jogo
-Oito vistas, com o comando único da Luz sobre a v64: `campo/obra/fotos/no-jogo-v65.jpg` (frente e canteiro 17h30; vão e vão para a rua; noite com chuva, frente e avenida; vão na chuva e noite seca).
-1. **Faixa de concreto no meio da fachada:** saiu. O vidro passa direto na frente da laje.
-2. **Montante:** quase preto. A persiana deixou de sumir no céu, porque baixei o reflexo do vidro.
-3. **Pedaço de prédio no céu às 17h30:** sumiu. Conferido na mesma câmera do fiscal.
-4. **Chuva:** 262 a 295 chamadas, abaixo do teto. Triângulos de 2,07 a 2,26 milhões, **ainda acima dos 2 milhões**. O espelho desenha só parede e chão a menos de 140 m; folha não entra.
-6. **Folha nova do Materiais:** ligada pelo `ligar-masp.mjs`, junto com a da Luz. 14 texturas no recorte, 15 no opaco.
-**Do resto do fiscal:** o reflexo dos spots escorre em vez de virar confete; museu apagado à noite; janela acesa bem mais fraca; elevador sem a mancha verde; a escada ganhou uma parede de concreto no meio e não parece mais solta (**criação minha**, sem planta).
-**PARA LUZ:** com as janelas e o museu apagados, a frente do MASP na chuva ficou escura demais; o chão precisa ser a parte clara, e isso é seu. **PARA DEV:** é o mesmo comando, `node campo/luz/ligar-obra.mjs PASTA/paulista`.
-**Não medido:** a física do carro e os quadros na RTX 2060.
-5. **Esquina de baixo da Augusta:** no lugar da parede cega, a Drogaria Sossego, do Marca, com vitrine nas duas ruas. Fotos: `campo/obra/fotos/drogaria.jpg`. **PARA MARCA:** falta a ficha dela em `letreiros.json`; o letreiro de hoje é o do meu atlas. **PARA CIDADE:** o térreo comercial ali é escolha da Direção, não levantamento.
-PRÓXIMO: mastro e totem no lugar do poste com bicicleta, marca de pneu e óleo na pista.
