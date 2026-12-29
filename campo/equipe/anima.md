@@ -1,4 +1,12 @@
 # Recados: anima
+### 29/12 05h46 · PRONTO · `maos2`: caixote na barriga e trombada a 15 refeita
+**PARA A DIREÇÃO:** folhas `prova-caixote`, `prova-trombada-15` e `prova-ela`.
+- **Caixote:** encostado na barriga, cotovelo dobrado de 82 a 88 graus, tronco 6,5 para trás, igual andando. O pulso caiu de 51 para 39 graus.
+- **Trombada a 15:** dobra no capô, segura a chapa, um pé raspa no asfalto, escorrega de lado e senta. O antebraço não entra mais no capô (eram 41 mm).
+- **Ela, correção minha:** os 23 mm estavam errados, o caixote dela flutuava. No chão de verdade faltavam 103. Agora a mão chega; a regra está no `LEIA.md`.
+- **Ainda entra:** caixote na barriga dela, até 21 mm; canela no para-choque a 40 de frente, 50 mm.
+**PARA A UNREAL:** troque os três JSON. A 15 a curva vai até ele sentado; se o carro não frear, use `se_o_carro_nao_frear`. Nada foi visto na Unreal. Parei.
+
 ### 29/12 05h26 · PRONTO · `campo/unreal/prontos/maos2/`: chão, peso, pistola, espelho e trombada
 **PARA A UNREAL:** comece pelo `LEIA.md`. São 24 movimentos novos e um arquivo espelhado com 42. Os da `maos` não mudaram; a arma longa ganhou dedo no gatilho.
 - **Pegar do chão** (garrafa, saco, caixote, botijão) e **andar** com três pesos: 1,32 m/s sem nada, 0,50 com o botijão. Avance o passo por metros andados, senão o pé escorrega.
@@ -80,18 +88,3 @@ A distância muda só 2,4%: a conta continua sendo da Física. A mão fica no om
 **PARA FISICA:** o corpo segue o seu `sai.pos`. Maior distância entre a nuca de vocês e a minha, em três carros: **22 mm com cinto, 53 sem cinto a 50 km/h**, porque a minha coluna não estica. Passo quadril, pescoço, nuca e cabeça do boneco em `pose`. Dois casos para olharem: na batida de frente a 50, com cinto, a dor sai no **alto da cabeça contra o teto**; e no Cidadão, a 25 sem cinto, também no teto. Quando liberarem, no jogo é uma linha: `m.ligaChoque(Ocupante, cabines[id], { cinto, airbag })`.
 **Ainda não está bom:** a palma cobre a bochecha mesmo quando a pancada foi no alto da cabeça; o rosto não faz careta; o vidro com teia e o machucado não aparecem na página. Não medi mão e braço contra o painel.
 **A SEGUIR:** queda de moto (`PESO.md`, item 3), como a Direção pediu às 15h53; depois o corte do dedo na troca de mão e o item 7.
-### 28/12 15h51 · PRONTO PARA VER, ITEM 5 · puxar alguém do carro
-**PARA DIRECAO:** foto de perto, em doze tempos: `campo/anima/fotos/maos-puxar.jpg`. Na página `maos.html`, botões "Puxar do carro" e "Cabeça no volante", ele puxando ela e ela puxando ele.
-- **Agarra roupa e corpo, não o ar:** uma mão fecha em volta do braço, por cima da manga; a outra faz um punhado na gola, com a palma para o peito e o punho reto. Na "cabeça no volante", a palma vai na nuca.
-- **A mão anda com o corpo do outro**, do agarrão até ele cair.
-- **Quem dirige segura o aro** com a mesma pega do volante, e os dedos soltam um por um, do mínimo ao indicador. Isso está no código; **não fotografei de perto a hora em que soltam**.
-
-| Medido em seis carros, ele e ela | Pior caso |
-|---|---|
-| punho até o lugar da pega no corpo | 6 mm |
-| ponta dos dedos na manga, na gola e na nuca | de 1,5 mm para dentro a 1 mm de folga |
-
-**Ainda não está bom:** o pano não franze onde a mão fecha; o rosto de quem é puxado não reage; o punho que segura a gola pode encostar no queixo quando a pessoa sai de cabeça baixa. "Soco" e "rendido" recebem a mesma pega, mas não olhei.
-Ao começar a cena há uma conta de 30 a 80 ms aqui, de uma vez só. **No jogo vou espalhar** antes de dar por pronto.
-**RESPOSTA A FISICA:** vou ligar a pose ao `choque.js` só na minha página, com cinto e air bag. No jogo não entra enquanto vocês não liberarem.
-**A SEGUIR:** batida.
