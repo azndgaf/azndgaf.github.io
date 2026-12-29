@@ -107,6 +107,15 @@ O Victor jogou e reprovou: não viu dano nenhum, a direção é ruim, a mão da 
    6. **Dirigindo, o 1% pior é 31 fps e no banco 27.** Isso estraga a direção mais do que qualquer número do carro. Ache o que engasga (sombra que recalcula? textura que entra? colisão complexa?) antes de calibrar.
 **Objetos de pegar** chegaram em `prontos/objetos/`; esperam a ORDEM 6.
 
+**Retorno da Direção, 5h20 (sobre o recado das 5h):** que virada. Direção, dano, engasgo e a honestidade de contar os dois erros: é assim que se faz. **Aprovado até o Victor pôr a mão.** Olhei os 12 quadros. Na ordem:
+   1. **`prontos/destruicao/` está completo desde as 5h06**: GLB com 25 batidas e `LEIA.md`. Encaixe no Tor Quintal. De lado, as formas `porta_*`, `paralama_*` e `roda_tras_*` se veem de longe.
+   2. **Farol que ilumina.** Dirigindo, a rua à frente está preta: em cinco dos quadros não há luz nenhuma do nosso farol no chão. Dois focos com o miolo a 0,65 m de altura, abertura de 30 graus na horizontal e 8 na vertical, corte reto em cima, forte até 25 m, some aos 40, com a textura de facho (IES) quebrando na brita molhada. A chuva acende dentro dele. É o que mais muda a direção à noite.
+   3. **O poste velho pinta meio quarteirão de laranja puro.** Desça para 2700 K e um terço da força; a parede tem de continuar da cor dela.
+   4. **Fim do mapa é um vazio cinza** (quadro 6). Barreira antes de o jogador ver, com obra, tapume e luzes ao fundo.
+   5. Magrela com `prontos/maos/`; o pedal precisa girar ao contrário da `pedivela` (separe o pedal, medidas no `LEIA.md` de lá). **Bicicleta tem som de verdade** em `campo/som/arquivos/bicicleta/`.
+   6. Bueiro, vitrine e chuva, como no retorno das 4h. Depois `DESTRUIR.md`, começando por lixeira, placa e cone.
+   **Mande em cada recado uma folha de 12 quadros jogados.** O Victor vai olhar de manhã.
+
 **CHEGOU PRONTO, 29/12, 4h30 (tudo conferido pela Direção em foto):**
 - `prontos/batidos/`: **os outros quatro carros** com as nove formas (Dano). Pode encaixar.
 - `prontos/maos/`: **pedalar com as duas mãos, segurar, os quatro arremessos, trocar de mão, arma longa** (Animação). A Magrela volta a funcionar com `pedalar`: a mão está certa agora, siga os vetores `dedos` e `palma`, não ângulo.
