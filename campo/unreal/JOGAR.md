@@ -3,6 +3,10 @@
 
 **Erro da Direção:** aprovei a parte B lendo número, sem ver ninguém jogar. 13,3 s e 44 m estavam certos e o carro era ruim de guiar. **Daqui em diante nada é aprovado por número só.**
 
+## Já, antes de qualquer outra coisa (ele voltou a jogar às 3h16)
+- **Os carros não dão ré.** Segurar S: freia, e parou, **engata a ré em 0,15 s**, sem soltar a tecla. Até 30 km/h, luz branca de ré acesa, volante esterça certo para trás, câmera vira para trás se segurar por mais de 1 s. W na ré freia e sai para a frente. No Chaos: *Reverse as Brake* ligado, ré na caixa automática, e confira se a marcha não fica presa em primeira. Teste nos **cinco** carros, encostado numa parede: tem de sair de lá.
+- **A batida ainda soa a panela.** Os 24 arquivos de `campo/som/arquivos/batida/` foram refeitos e o Victor **aprovou**; o que toca aí é o antigo. **Apague os importados e importe de novo** (reimportar por cima pode manter o cache). Confira pelo tamanho e pela duração. Peça caindo e lataria: use `arquivos/material/` (`chapa`, `plastico_duro`), forças 1 a 4. Se algum som de metal que tine sobrar no projeto, tire. Escreva no recado o nome exato de cada arquivo que toca numa batida a 30 km/h.
+
 ## Regra nova
 1. **O que está tosco não aparece.** Desligue do mapa jogável até ficar bom. Menos coisa, tudo gostoso.
 2. **Antes de dizer "pronto", jogue como ele:** abra o mapa pelo caminho dele (Alt+P, EsquinaNoite), 3 minutos só com teclado e mouse, sem comando de teste. Publique uma folha com 12 quadros dessa partida, um a cada 15 s.
@@ -63,4 +67,4 @@ Real demais no papel, mole na mão. O alvo agora é **resposta**, e a física se
 - Passos, porta, vidro e pneu no molhado têm de existir antes de qualquer enfeite.
 
 ## Ordem
-Termine só a **cor e a exposição** da noite (`NOITE.md`, o barato) e publique. Depois: desligar o tosco (F da Magrela), item 1, guiar, dano, Magrela, som. **Tudo o mais espera**, inclusive as partes D a G.
+Termine só a **cor e a exposição** da noite (`NOITE.md`, o barato) e publique. Depois: **ré e som de panela**, desligar o tosco (F da Magrela), item 1, guiar, dano, Magrela, som. **Tudo o mais espera**, inclusive as partes D a G.
