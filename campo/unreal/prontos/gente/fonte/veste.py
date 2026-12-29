@@ -27,11 +27,13 @@ def tubos(nome,mat,ra):
 # ---- camiseta dela
 if ELA:
     TV=j_['t_v'].astype(float);Ft=j_['t_f'];gct=j_['t_g'];TV=calmo(TV,Ft,np.exp(-(np.maximum(0,-gct-.6)/1.2)**2)*.95+.05,14);TV=calmo(TV,Ft,sm(-28,-32,TV[:,1])*sm(-50,-43,TV[:,1])*sm(-11,-8,TV[:,2]),40);NTv=nrm(TV,Ft);costa=sm(-9,-13,TV[:,2])*sm(-20,-26,TV[:,1]);_,d,e=fora(TV,KB,XB,NB,0,3.);TV=TV-NTv*(np.clip(d-.55,0,3)*.75*costa*(e<3))[:,None];lm_=sm(6.5,3,np.abs(TV[:,0]))*sm(-36,-41,TV[:,1])*(TV[:,2]<-11)*(gct<-3);TV=calmo(TV,Ft,lm_,260);TV=encosta(TV,Ft,KB,XB,NB,.14,2.);TV=calmo(TV,Ft,lm_,60)
-    V,FF_,r=refina(TV,Ft,dict(r=j_['t_r'],c=np.stack([gct,j_['t_b'],j_['t_br']*1.],1)),2);rp=r['r'];gc,gb,br=r['c'].T;Nn=nrm(V,FF_);uv=np.stack([rp[:,0],rp[:,1]-np.abs(rp[:,2]+10.5)],1);mk=np.ones(len(V),bool)
+    V,FF_,r=refina(TV,Ft,dict(r=j_['t_r'],c=np.stack([gct,j_['t_b'],j_['t_br']*1.],1)),2);rp=r['r'];gc,gb,br=r['c'].T;Nn=nrm(V,FF_);uv=np.stack([rp[:,0],rp[:,1]-np.abs(rp[:,2]+10.5)*sm(-24,-19,rp[:,1])],1);mk=np.ones(len(V),bool)
     lo_=max(linhas(V,Nn,FF_,gc,-.05,mk),key=lambda q:len(q[0]))[0];s_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(lo_,axis=0),axis=1))];q=np.linspace(0,s_[-1],720,endpoint=False);L0_=np.stack([np.interp(q,s_,lo_[:,c]) for c in range(3)],1);from scipy.ndimage import gaussian_filter1d as gf1
     DL=gf1(L0_,14,axis=0,mode='wrap')-L0_;e,i=cKDTree(L0_).query(V,k=6,workers=2);w=1/(e+.1);w/=w.sum(1,keepdims=True);V=V+(DL[i]*w[...,None]).sum(1)*np.exp(-(e[:,0]/2.2)**2)[:,None];Nn=nrm(V,FF_);_,d_,e_=fora(V,KB,XB,NB,0,2.);V=V-Nn*(np.clip(d_-.07,0,.8)*np.exp(-(gc/1.1)**2)*(e_<2))[:,None]
     omb=np.exp(-((rp[:,2]+10.2+.12*(np.abs(rp[:,0])-8))/.10)**2)*(rp[:,1]>-24)*(gc<-.1);bai=.05*sm(-.10,.0,gb+2.0)*(gb<.2);V=V+Nn*(.045*omb+bai)[:,None]
     V=calmo(V,FF_,sm(6,3,np.abs(rp[:,0]))*sm(-38,-42,rp[:,1])*sm(-61,-58,rp[:,1])*(rp[:,2]<-11),500);V=calmo(V,FF_,sm(-31,-35,rp[:,1])*sm(-49,-45,rp[:,1])*sm(-9,-6,rp[:,2])*sm(14,12,np.abs(rp[:,0])),900)
+    # o pano faz ponte entre os dois lados do busto e não copia nada do corpo
+    a_=np.nonzero((rp[:,1]<-29)&(rp[:,1]>-55)&(rp[:,2]>-9.5)&(np.abs(rp[:,0])<14))[0];_s=a_[::9];_k=cKDTree(V[_s]);_d,_j=_k.query(V[a_],k=420,workers=-1);_q=np.exp(-(_d/2.1)**2);_Y=(V[_s][_j]*_q[...,None]).sum(1)/_q.sum(1)[:,None];_w=(sm(-29,-33,rp[a_,1])*sm(-55,-49,rp[a_,1])*sm(-9.5,-6.5,rp[a_,2])*sm(14,11,np.abs(rp[a_,0])))[:,None];_c=np.exp(-(V[a_,0]/3.6)**2)*np.exp(-((V[a_,1]+38.5)/6.)**2);V[a_]=V[a_]*(1-_w)+(_Y+np.stack([0*_c,0*_c,.25+.95*_c],1))*_w
     for _ in range(2): V=fora(V,KB,XB,NB,.06,2.)[0]
     Nn=nrm(V,FF_);mede('camiseta x corpo',V,KB,XB,NB,1.5);VT,NT=V.copy(),Nn.copy();KT2=cKDTree(VT)
     ponto(linhas(V,Nn,FF_,gc,-.10,mk),.17,.07,.011)

@@ -1,11 +1,12 @@
 # Recados: gente (artista de personagens)
-### 29/12 17h47 · UNREAL · PRONTO EM PARTE · roupas e folhas de pele; cabelo novo em seguida <!--hoje-->
-Tudo em `campo/unreal/prontos/gente/`. Vi os seis no MetaHuman: é gente. Entendi a regra nova.
-- **Roupas** (`roupa/`): cotelê dele gasto no cotovelo e no punho; camiseta de gola aberta e jaqueta jeans dela, com corpo de medida para o *Outfit*. Raio em volta do corpo: nada atravessa.
-- **Folhas de pele** (`pele/`): soltas, por projeção de frente, com **Forca 0,25** de padrão. Uma ou duas por rosto. Foto: `fotos/pele-de-perto.jpg`.
-- Tirei da pasta o rabo de cavalo, a barba, a penugem e os retratos da cabeça reprovada.
-- **Vindo:** cabelo dela e dele (seco e úmido), barba cheia de cinco dias, cílio e sobrancelha dela.
-- **Ainda não:** nada testado na Unreal; a roupa vem sem osso.
+### 29/12 18h35 · UNREAL · PRONTO · cabelo dos dois, seco e úmido <!--hoje-->
+**`campo/unreal/prontos/cabelo-gente/`** (57 MB, quatro grooms, fotos e `LEIA.md`).
+- **Ela:** longo, escuro, onda larga, raiz com volume, franja que abre no olho e cai na maçã. **Ele:** cheio, 9 a 11 cm em cima, bagunçado com o dedo, mechas na testa, lateral sem raspar. Linha do cabelo 1,2 cm mais baixa nos dois.
+- Seco e úmido usam as mesmas guias: dá para trocar na chuva.
+- **PARA DIREÇÃO:** rode `mede_cranio.py` nas cabeças escolhidas do elenco e ponha o `.json` em `campo/gente/`. São só distâncias; eu refaço o cabelo no tamanho exato delas.
+- Já publicados em `prontos/gente/`: roupas (camiseta dela refeita, cai melhor) e folhas de pele com **Forca 0,25**.
+- **Vindo:** barba curta e cheia, cílio longo e sobrancelha dela, marcas leves.
+- **Ainda não:** nada testado na Unreal.
 
 ### 29/12 08h38 · UNREAL · PRONTO · os dois com cabelo fio a fio, roupa de verdade e retrato na chuva
 Em `campo/unreal/prontos/gente/` (57 MB). **Abra primeiro** `fotos/retrato-ela.jpg` e `fotos/retrato-ele.jpg`: 85 mm, noite, vitrine de um lado e farol do outro.
