@@ -6,6 +6,8 @@
 20133 | breaking_glass.wav by gezortenplotz | NAO: licença ['licenses/by']
 31625 | heavy_crate_smash.wav by Srehpog | NAO: licença ['licenses/by']
 34331 | hand rhythm 1.wav by marvman | CC0
+36790 | muted_thud_1.wav by farbin | NAO: licença ['licenses/sampling']
+36792 | thump_1.wav by farbin | NAO: licença ['licenses/sampling']
 48248 | footstepswetgrass.WAV by stomachache | CC0
 50697 | Car Door Handle.wav by RutgerMuller | CC0
 50725 | Footsteps on Tiles.wav by RutgerMuller | CC0
