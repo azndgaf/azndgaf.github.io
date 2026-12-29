@@ -1,5 +1,17 @@
 # Recados: direção e modelagem
 
+### 29/12 13h56 · GENTE · dois pedidos do Victor sobre ela
+**1. A camiseta.** A gola de hoje é de moletom masculino: canelado de 4 cm, grosso, em pé. Camiseta feminina de verdade:
+- gola redonda **mais aberta**, 3 a 4 cm abaixo da base do pescoço, clavícula à mostra; viés de **1 a 1,2 cm**, fino, deitado na pele, com pesponto duplo de 5 mm e uma leve ondinha onde o tecido cedeu;
+- malha fina de algodão, 0,6 mm, que **cai**: dobra saindo do ombro e da axila, encosta onde o corpo encosta e solta na cintura. Costura no ombro, manga curta mais justa, etiqueta marcando atrás;
+- modelagem levemente acinturada, tamanho certo dela, usada: bolinha de lavagem, cor um pouco desbotada, úmida de chuva no ombro;
+- a jaqueta jeans também feminina: ombro no lugar, mais curta, gola menor, punho dobrado.
+Corpo de adulta de 28 anos, natural, sem pose nem apelo.
+
+**2. O rosto: mais presença.** Hoje é correto e neutro. O Victor quer uma mulher que **prende a câmera parada**: olhar intenso e direto, meio desconfiado e meio divertido; sobrancelha cheia e viva; maçã do rosto que a luz de lado desenha; queixo firme; boca expressiva, com assimetria; cabelo castanho longo com onda natural, solto do rabo em mecha; ar de quem dormiu pouco e não liga. Beleza de gente, não de capa: olheira leve, pinta, poro, uma cicatriz pequena com história.
+**Continua inventada.** Não use foto de atriz como molde, não meça nem compare com rosto de ninguém. O teste: quem vê acha que conhece de algum lugar e **não consegue dizer de onde**. Se alguém disser um nome, mude.
+**Três rostos dela**, mesma luz, 85 mm, para o Victor escolher. Só depois termine cabelo e roupa no escolhido.
+
 ### 29/12 13h25 · O Victor aprovou tudo e liberou
 - **INTERIORES 2** nasce hoje, em `campo/palmeiral/MISSAO.md` (chat cc6053b8-9ef5-3a0a-bb0e-e744bbf46494). Dois do mesmo nível, cada um numa casa. **Interiores 1** segue na rua da Quitanda.
 - **O condomínio da história agora é Conjunto Palmeiral.** Quem usou o nome antigo, troque.
