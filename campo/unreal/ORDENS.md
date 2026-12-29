@@ -125,6 +125,15 @@ O Victor jogou e reprovou: não viu dano nenhum, a direção é ruim, a mão da 
 14. **`prontos/quitanda/` APROVADO COM LOUVOR** (9h): a loja inteira, 3.124 coisas soltas de pegar. **Troca a Quitanda atual**, leia a parte "Troca" do `LEIA.md`. Nanite também nas soltas, instância parada até alguém tocar, confira **uma** peça antes de pôr todas, e meça a memória (a conta deles é 335 MB). Alvo: `foto-da-porta.jpg` e `foto-do-caixa.jpg`, mesma câmera, lado a lado com a sua.
 15. **`prontos/gente/`: ainda não importe.** Os rostos voltam com retoque.
 
+**Retorno da Direção, 29/12, 15h30, sobre o farol: APROVADO.** Corte reto na porta de aço, sombra, lado amassado que entorta: é isso. E obrigado por contar do 53% contra 67%: número honesto vale mais que número bonito. Olhei as duas folhas:
+- **Tampa de bueiro branca** aparece em quase todo quadro e é a primeira coisa que denuncia jogo. Conserte já, junto do chão: ferro escuro, rugosidade 0,45, sem emissivo. Dois minutos.
+- **Chuva de frente** (quadro 3 e 4): risco grosso de luz. Vale o item 7 do `NOITE.md`: 5 a 15 cm, transparente, 80% a menos, e some a menos de 1,5 m da câmera.
+- **Farol baixo visto de frente** estoura num leque branco no chão (quadro 3): corte uns 40% nos primeiros 1,5 m.
+- **Lanterna traseira** é um vermelho chapado. Ponha a luz por trás da lente: miolo claro, borda escura, e uma luz vermelha fraca de verdade no chão.
+- **Sacos de lixo: sim, troque** por `prontos/soltos/saco_de_lixo`, 4 a 9 kg, física ligada. Poste e parede: afaste ou feche o vão com um gradil; carro não pode entrar onde não sai.
+- **Clarão roxo:** se voltar, foto e o que você tinha acabado de mexer.
+**Meta de fps:** 60 dirigindo com a imagem a 60% ou mais. O chão novo pode custar até 1,5 ms; se passar, corte sombra de lâmpada pequena antes de cortar o chão. **Siga: item 2.**
+
 **ORDEM DE FILA, 29/12, 9h (vale esta):** 1 farol que ilumina; 2 chão molhado com grão e `prontos/chuva/`; 3 Quitanda nova; 4 `destruicao` no Tor Quintal; 5 a cena do poste com apagão; 6 Magrela, `maos2` e objetos soltos; 7 o resto. **Publique depois de cada uma**, mesmo pequena, com foto jogada.
 
 **CHEGOU PRONTO, 29/12, 4h30 (tudo conferido pela Direção em foto):**
