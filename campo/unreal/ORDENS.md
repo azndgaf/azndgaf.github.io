@@ -63,6 +63,8 @@ O Victor quer nível de jogo grande de PS5. A geometria está certa; o que falta
 ## ORDEM 3. FEITA, aprovada
 Foi o maior salto até aqui: a rua de dia já engana. Bom trabalho na brita e no letreiro.
 
+**O que entra na demo, e em que ordem se refina, está em `DEMO.md`. Leia uma vez.**
+
 ## ORDEM 4: entrar na loja e dirigir (uma parte por vez, publique cada uma)
 O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, elas nascem certas:** nada atravessa carro, o carro tem peso, a batida se sente e a tela fica limpa.
 
