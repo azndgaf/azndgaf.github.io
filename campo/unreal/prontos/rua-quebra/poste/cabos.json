@@ -1,0 +1,369 @@
+{
+"leia": "cada cabo sai para os dois lados (+X e -X) deste ponto e chega no mesmo ponto do poste vizinho a 35 m; energia = faz clarao azul",
+"saidas": [
+{
+"nome": "media_1",
+"peca": "cruzeta_alta",
+"ponto": [
+0.165,
+8.735,
+0.42
+],
+"raio": 0.0062,
+"material": "aluminio_nu",
+"barriga_35m": 0.36,
+"arrebenta_kN": 6.5,
+"energia": true
+},
+{
+"nome": "media_2",
+"peca": "cruzeta_alta",
+"ponto": [
+0.165,
+8.735,
+-0.38
+],
+"raio": 0.0062,
+"material": "aluminio_nu",
+"barriga_35m": 0.38,
+"arrebenta_kN": 6.5,
+"energia": true
+},
+{
+"nome": "media_3",
+"peca": "cruzeta_alta",
+"ponto": [
+0.165,
+8.735,
+-0.85
+],
+"raio": 0.0062,
+"material": "aluminio_nu",
+"barriga_35m": 0.4,
+"arrebenta_kN": 6.5,
+"energia": true
+},
+{
+"nome": "baixa_1",
+"peca": "ponta",
+"ponto": [
+0.0,
+7.16,
+0.265
+],
+"raio": 0.0075,
+"material": "fio_preto",
+"barriga_35m": 0.46,
+"arrebenta_kN": 3.2,
+"energia": true
+},
+{
+"nome": "baixa_2",
+"peca": "ponta",
+"ponto": [
+0.0,
+6.96,
+0.265
+],
+"raio": 0.0075,
+"material": "fio_preto",
+"barriga_35m": 0.495,
+"arrebenta_kN": 3.2,
+"energia": true
+},
+{
+"nome": "baixa_3",
+"peca": "ponta",
+"ponto": [
+0.0,
+6.76,
+0.265
+],
+"raio": 0.0075,
+"material": "fio_preto",
+"barriga_35m": 0.53,
+"arrebenta_kN": 3.2,
+"energia": true
+},
+{
+"nome": "baixa_4",
+"peca": "ponta",
+"ponto": [
+0.0,
+6.56,
+0.265
+],
+"raio": 0.0075,
+"material": "aluminio_nu",
+"barriga_35m": 0.565,
+"arrebenta_kN": 3.2,
+"energia": false
+},
+{
+"nome": "telefone_01",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.606,
+0.1725
+],
+"raio": 0.0085,
+"material": "fio_preto",
+"barriga_35m": 0.509,
+"arrebenta_kN": 2.05,
+"energia": false
+},
+{
+"nome": "telefone_02",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.57,
+0.1908
+],
+"raio": 0.0055,
+"material": "fio_preto",
+"barriga_35m": 0.954,
+"arrebenta_kN": 0.86,
+"energia": false
+},
+{
+"nome": "telefone_03",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.5567,
+0.2032
+],
+"raio": 0.0042,
+"material": "fio_velho",
+"barriga_35m": 0.488,
+"arrebenta_kN": 0.5,
+"energia": false
+},
+{
+"nome": "telefone_04",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.5129,
+0.2445
+],
+"raio": 0.0055,
+"material": "fio_preto",
+"barriga_35m": 1.157,
+"arrebenta_kN": 0.86,
+"energia": false
+},
+{
+"nome": "telefone_05",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.4857,
+0.1778
+],
+"raio": 0.0085,
+"material": "fio_preto",
+"barriga_35m": 0.671,
+"arrebenta_kN": 2.05,
+"energia": false
+},
+{
+"nome": "telefone_06",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.4351,
+0.2004
+],
+"raio": 0.0055,
+"material": "fio_preto",
+"barriga_35m": 0.567,
+"arrebenta_kN": 0.86,
+"energia": false
+},
+{
+"nome": "telefone_07",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.4099,
+0.2167
+],
+"raio": 0.0042,
+"material": "fio_velho",
+"barriga_35m": 1.124,
+"arrebenta_kN": 0.5,
+"energia": false
+},
+{
+"nome": "telefone_08",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.3549,
+0.2168
+],
+"raio": 0.0055,
+"material": "fio_velho",
+"barriga_35m": 1.032,
+"arrebenta_kN": 0.86,
+"energia": false
+},
+{
+"nome": "telefone_09",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.3405,
+0.1734
+],
+"raio": 0.0085,
+"material": "fio_preto",
+"barriga_35m": 0.901,
+"arrebenta_kN": 2.05,
+"energia": false
+},
+{
+"nome": "telefone_10",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.2936,
+0.1942
+],
+"raio": 0.0065,
+"material": "fio_preto",
+"barriga_35m": 0.538,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_11",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.2594,
+0.2368
+],
+"raio": 0.0065,
+"material": "fio_preto",
+"barriga_35m": 0.639,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_12",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.2233,
+0.2364
+],
+"raio": 0.0065,
+"material": "fio_preto",
+"barriga_35m": 1.121,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_13",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.1984,
+0.2215
+],
+"raio": 0.0065,
+"material": "fio_velho",
+"barriga_35m": 1.082,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_14",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.1536,
+0.215
+],
+"raio": 0.0065,
+"material": "fio_preto",
+"barriga_35m": 0.467,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_15",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.1266,
+0.1973
+],
+"raio": 0.0065,
+"material": "fio_preto",
+"barriga_35m": 0.916,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_16",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.0723,
+0.2413
+],
+"raio": 0.0065,
+"material": "fio_preto",
+"barriga_35m": 0.917,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_17",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.0333,
+0.1775
+],
+"raio": 0.0065,
+"material": "fio_velho",
+"barriga_35m": 0.728,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_18",
+"peca": "ponta",
+"ponto": [
+-0.0,
+5.0157,
+0.1863
+],
+"raio": 0.0065,
+"material": "fio_preto",
+"barriga_35m": 0.468,
+"arrebenta_kN": 1.2,
+"energia": false
+},
+{
+"nome": "telefone_19",
+"peca": "ponta",
+"ponto": [
+-0.0,
+4.961,
+0.2018
+],
+"raio": 0.0065,
+"material": "fio_velho",
+"barriga_35m": 0.505,
+"arrebenta_kN": 1.2,
+"energia": false
+}
+]
+}
