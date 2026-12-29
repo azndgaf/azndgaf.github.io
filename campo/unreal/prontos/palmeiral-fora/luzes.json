@@ -1,0 +1,156 @@
+{
+ "leia": "lumens e kelvin sao o que a lampada seria; watts_blender e o valor usado nas fotos. angulo em radianos. sala_b e tv_b sao provisorios e saem com a sala do Interiores 2",
+ "luzes": [
+  {
+   "nome": "lampada_b",
+   "pos": [
+    8.5,
+    2.345,
+    0.13
+   ],
+   "lumens": 810,
+   "kelvin": 3000,
+   "cor": [
+    1,
+    0.76,
+    0.5
+   ],
+   "watts_blender": 26,
+   "raio": 0.03,
+   "dia": false
+  },
+  {
+   "nome": "globo_a",
+   "pos": [
+    1.98,
+    2.02,
+    0.09
+   ],
+   "lumens": 470,
+   "kelvin": 2700,
+   "cor": [
+    1,
+    0.66,
+    0.36
+   ],
+   "watts_blender": 34,
+   "raio": 0.07,
+   "dia": false
+  },
+  {
+   "nome": "refletor_patio",
+   "pos": [
+    14.05,
+    2.52,
+    0.83
+   ],
+   "lumens": 4500,
+   "kelvin": 5000,
+   "cor": [
+    0.93,
+    0.96,
+    1
+   ],
+   "watts_blender": 900,
+   "raio": 0.07,
+   "dia": false,
+   "tipo": "SPOT",
+   "alvo": [
+    9.6,
+    0,
+    5.2
+   ],
+   "angulo": 2.3
+  },
+  {
+   "nome": "lampada_do_muro",
+   "pos": [
+    -6.7,
+    2.86,
+    3.1
+   ],
+   "lumens": 2400,
+   "kelvin": 2200,
+   "cor": [
+    1,
+    0.58,
+    0.26
+   ],
+   "watts_blender": 75,
+   "raio": 0.05,
+   "dia": false
+  },
+  {
+   "nome": "sala_a",
+   "pos": [
+    2.45,
+    1.84,
+    -1.9
+   ],
+   "lumens": 470,
+   "kelvin": 2700,
+   "cor": [
+    1,
+    0.66,
+    0.36
+   ],
+   "watts_blender": 46,
+   "raio": 0.04,
+   "dia": true
+  },
+  {
+   "nome": "sala_b",
+   "pos": [
+    7.0,
+    2.26,
+    -1.85
+   ],
+   "lumens": 810,
+   "kelvin": 3000,
+   "cor": [
+    1,
+    0.78,
+    0.54
+   ],
+   "watts_blender": 34,
+   "raio": 0.04,
+   "dia": true
+  },
+  {
+   "nome": "tv_b",
+   "pos": [
+    9.35,
+    1.25,
+    -2.1
+   ],
+   "lumens": 0,
+   "kelvin": 9000,
+   "cor": [
+    0.42,
+    0.58,
+    1
+   ],
+   "watts_blender": 16,
+   "raio": 0.25,
+   "dia": false
+  },
+  {
+   "nome": "sala_c",
+   "pos": [
+    12.2,
+    2.33,
+    -1.75
+   ],
+   "lumens": 810,
+   "kelvin": 6500,
+   "cor": [
+    0.86,
+    0.93,
+    1
+   ],
+   "watts_blender": 34,
+   "raio": 0.04,
+   "dia": true
+  }
+ ]
+}

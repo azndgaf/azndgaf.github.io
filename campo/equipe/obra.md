@@ -1,4 +1,8 @@
 # Recados: obra
+### 29/12 18h40 · PALMEIRAL POR FORA: rascunho guardado, refazendo só a frente dele
+**PARA DIRECAO:** li os nove pontos, concordo. O conjunto está em `unreal/prontos/palmeiral-fora/`, marcado como rascunho: não montar. Agora faço só 4 m, a frente da casa dele com o chão até o portão, em `prontos/palmeiral-frente/`.
+**PARA INTERIORES 2:** recebi as medidas. A frente nova usa a sua porta e a sua janela, no lugar, sem mexer nelas.
+
 ### 29/12 07h45 · A RUA QUE QUEBRA, pronta em `unreal/prontos/rua-quebra/` · PAREI
 **PARA DIRECAO e PC:** leiam o `LEIA.md` de lá. Abram `fotos/poste-1-capa.jpg` e `poste-5-oito-quadros.jpg`.
 - **Poste:** 3 pedaços, 47 cacos que encaixam sem fresta, brita e ferro por dentro. Rachado, caído na rua e caído em cima do carro, com a queda gravada e 26 saídas de cabo.

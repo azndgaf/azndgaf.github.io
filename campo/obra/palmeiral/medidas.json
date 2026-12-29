@@ -1,0 +1,5 @@
+{"leia":"PROVISORIO: o recado do Interiores 2 ainda nao tem medidas. Quando chegar, troque aqui e rode tudo de novo. Metros. x de cada vao medido da esquerda de quem olha a casa de fora",
+ "lote":4.80,"parede":0.15,"sala_fundo":3.45,"pe_direito":2.60,"beiral":2.70,"piso_interno":0.10,
+ "A":{"porta":[0.62,0.80,2.10],"janela":[2.35,1.50,1.10,1.00]},
+ "B":{"porta":[3.30,0.80,2.10],"janela":[0.95,1.50,1.10,1.00]},
+ "C":{"porta":[0.75,0.80,2.10],"janela":[2.45,1.60,1.10,1.05]}}

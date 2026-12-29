@@ -1,0 +1,35 @@
+{
+ "leia": "Encaixe da sala dele. Metros, eixos do glTF. Ponha a origem da sala (canto interno esquerdo de quem olha de fora, no piso acabado, na face de dentro da fachada) no no encaixe_sala_b. +X para a direita de quem olha de fora, -Z para o fundo da casa.",
+ "no": "encaixe_sala_b",
+ "arquivo": "casas.gltf",
+ "origem": [
+  4.875,
+  0.1,
+  -0.15
+ ],
+ "livre": {
+  "largura": 4.65,
+  "altura": 2.6,
+  "fundo": 3.45
+ },
+ "esconder_quando_a_sala_chegar": [
+  "dentro_b_provisorio.gltf",
+  "luzes.json: sala_b e tv_b"
+ ],
+ "janela": {
+  "x": 0.875,
+  "largura": 1.5,
+  "peitoril": 1.1,
+  "altura": 1.0
+ },
+ "porta": {
+  "x": 3.225,
+  "largura": 0.8,
+  "altura": 2.1,
+  "folha": "mexe_porta_b e mexe_vidro_porta_b, juntas",
+  "dobradica": "direita de quem olha de fora",
+  "abre": "para dentro"
+ },
+ "nao_vem_daqui": "parede de dentro, piso, forro e cortina: hoje sao provisorios, a sala traz os dela",
+ "medidas": "PROVISORIAS: o recado do Interiores 2 ainda nao tem numero. Se mudar, troque medidas.json e rode monta.py e exporta.py"
+}
