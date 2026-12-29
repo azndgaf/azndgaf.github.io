@@ -103,6 +103,8 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 7. **Para-brisa é outro vidro:** laminado, trinca em teia no ponto da batida e **não cai**.
 **Pronto quando:** três fotos da mesma vitrine: branca de pé, desabando e o monte no chão. **Antes de tudo isso, ela inteira reflete a rua**, com pó e dedo.
 
+**Parte F, de perto** (aprovado pela Direção; o Victor amou a porta): `exporta/materiais/detalhe/` (pneu, porta de aço com `ferragem.gltf`, casca de fruta) e `exporta/rua/` (`orelhao`, `semaforo`). Leia os dois `LEIA.md`. Portas de aço da quadra primeiro, duas com ferrugem e o resto mais inteira, nenhuma igual à outra; depois pneu nos cinco carros, frutas da quitanda, um semáforo na esquina e um orelhão só. Alvo: `detalhe/fotos/porta_chuva.jpg`.
+
 **Leve de propósito:** antes de importar a loja e o chão, leia o fim de `DETALHE.md`. O principal: não importe de novo as 23 texturas da quitanda que já vieram com a `obra`, e limite em 2K tudo que não for cor e relevo do asfalto.
 
 **Tela limpa, regra para tudo daqui em diante:** sem nada na tela andando à toa. Aparece só o que mudou, por 3 a 4 s, e some. Uma dica de tecla por vez, perto do objeto. Velocímetro só dirigindo. Nunca texto no meio da tela.
