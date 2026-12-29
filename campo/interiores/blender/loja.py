@@ -163,6 +163,8 @@ for zona in list(CXL):
         elif zona == 'monte' or zona == 'sacos':
             if zona == 'sacos' and min(math.hypot(p.x - x, p.y - y) for x, y, r, h, a, n in SAC.values()) > .27: continue
         else:
+            lo = [mm.inverted() @ p for mm in planta.b1b + planta.b2b + planta.iab + planta.ibb + planta.vib]; hi = [mm.inverted() @ p for mm in planta.b1a + planta.b2a + planta.iaa + planta.iba]
+            if any(abs(q.x) < CW / 2 + .06 and CD / 2 - .045 < q.y < CD / 2 + .20 and q.z > .06 for q in lo) and not any(abs(q.x) < CW / 2 + .02 and q.y > -CD / 2 + .012 and q.z > -.02 for q in hi): continue      # caiu entre um degrau e outro
             em = [a for a, mm in TODOS if dentro(mm, p)]
             if not em or (t not in em and (t in ('mamao', 'manga', 'abacate', 'berinjela', 'cenoura', 'pepino', 'repolho', 'alface', 'couve', 'cheiro', 'doce', 'pera') or rnd(int(abs(p.x * 1e5))).random() < .5)): continue
         if t in ('cenoura', 'pepino', 'berinjela') and (abs((m.to_3x3() @ Vector((0, 0, 1))).normalized().z) > (.42 if t == 'cenoura' else .70) or (t == 'cenoura' and p.z > .74)): continue

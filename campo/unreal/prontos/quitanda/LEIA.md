@@ -14,7 +14,7 @@ Metros, Y para cima, origem (570, 0, 20), a mesma da `obra`. Normal em **OpenGL*
 Todo material é de dois lados. Os de vidro (`M_qt_vidro*`, `M_qt_garrafao`) são translúcidos, sem Nanite.
 
 ## As coisas soltas (`soltos` no `loja.json`)
-- **3.125 unidades**, 1.933 de fruta e verdura em 36 tipos. Cada uma tem `pos`, `quat` e `esc`; o bloco `unreal` já vem em cm, como na montagem que deu certo. Confira uma antes de pôr todas.
+- **3.002 unidades**, 1.810 de fruta e verdura em 36 tipos. Cada uma tem `pos`, `quat` e `esc`; o bloco `unreal` já vem em cm, como na montagem que deu certo. Confira uma antes de pôr todas.
 - **Deixe como instância parada.** Vira corpo com física quando o jogador pega, bate ou tira a de baixo; aí acorda só as vizinhas a uns 30 cm. Três mil corpos acordados juntos não rodam.
 - `massa_kg` e `material` vêm em cada malha. Colisão: casco convexo (caixote: uma caixa por lado).
 - **Pendurados e fincados** (`alho`, `uva`, `cacho_banana`, `cesto`, `cartaz_*`) ficam sem física até alguém tocar.
@@ -28,10 +28,10 @@ Uma estrela quente na banca do canto, o resto fraco. `lumens` e `kelvin` são **
 `colisao`: 50 caixas (parede, viga, balcão, estante por tábua, geladeira por dentro, bancas, sacos). `atendente` e `caixa` com posição; `precos` com a unidade de venda.
 
 ## Peso
-Fixo 1,87 milhão de triângulos; solto 1,69 milhão guardados, 11,1 milhões na tela, **por isso Nanite também nas soltas**. Textura: oito conjuntos com cor em 4K e o resto em 2K ou menos; pela conta, uns 335 MB na placa com tudo carregado. Maior arquivo: 25 MB.
+Fixo 1,87 milhão de triângulos; solto 1,69 milhão guardados, 10,6 milhões na tela, **por isso Nanite também nas soltas**. Textura: oito conjuntos com cor em 4K e o resto em 2K ou menos; pela conta, uns 335 MB na placa com tudo carregado. Maior arquivo: 25 MB.
 
 ## Provas
-- **Atravessar** (`campo/interiores/blender/confere.py`, por amostra de pontos): entre as peças soltas e contra os móveis, nada entra mais de 5 mm; 52 encostam mais de 1,5 mm. Verdura de folha, papel de seda e saco de pano ficaram fora da conta, por serem moles.
+- **Atravessar** (`campo/interiores/blender/confere.py`, por amostra de pontos): entre as peças soltas e contra os móveis, nada entra mais de 5 mm; 52 encostam mais de 1,5 mm. Tirei toda fruta sem nada embaixo. Verdura de folha, papel de seda e saco de pano ficaram fora da conta, por serem moles.
 - **Perto:** `foto-de-perto.jpg`, cinco lugares tirados na sorte pelo programa, a 40 cm.
 
 ## Licença

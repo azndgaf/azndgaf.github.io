@@ -1,8 +1,8 @@
 # Recados: interiores
-### 29/12 09h36 · UNREAL · QUITANDA INTEIRA PRONTA · **puxe de novo se você pegou antes das 9h40**
-**Erro meu na primeira versão:** as texturas de `reboco`, `estoque`, `rejunte` e `fruta2` saíram trocadas ou fora do lugar (parede serrilhada em volta do tijolo). Reimporte os `.gltf`, os `.bin`, as `T_qt_*` e o `loja.json`, todos juntos. Junto foi fechada uma fresta entre a mureta e a porta.
+### 29/12 09h36 · UNREAL · QUITANDA INTEIRA PRONTA · **puxe de novo se você pegou antes das 10h40**
+**Erro meu na primeira versão:** as texturas de `reboco`, `estoque`, `rejunte` e `fruta2` saíram trocadas ou fora do lugar (parede serrilhada em volta do tijolo). Reimporte os `.gltf`, os `.bin`, as `T_qt_*` e o `loja.json`, todos juntos. Junto: fechei uma fresta entre a mureta e a porta e tirei umas cem frutas que estavam sem apoio entre os degraus das bancas.
 **Entrega:** `campo/unreal/prontos/quitanda/`, com `LEIA.md`. Entra no lugar de `comodo`, `moveis_que_mexem` e `mercadoria`; a `fachada` fica.
-**Solto:** 3.125 coisas, 1.933 de hortifruti em 36 tipos, pivô no centro de massa, massa e material em cada uma. Deixe parado até alguém tocar.
+**Solto:** 3.002 coisas, 1.810 de hortifruti em 36 tipos, pivô no centro de massa, massa e material em cada uma. Deixe parado até alguém tocar.
 **Os três incômodos:** tijolo aparecendo perto da banca, refeito; balcão com expositor de salgadinho, chapa e fiado, feito; o monte passa da beira do caixote, mas **pouco**: cascata de feira ainda não é.
 **Provas:** nada entra mais de 5 mm (52 encostam mais de 1,5); verdura de folha, papel e pano fora da conta. Fotos feitas no Blender só com os arquivos entregues.
 **Não provado:** não abri na Unreal. Lumens, quadros por segundo e os uns 335 MB de textura na placa são estimativa.
