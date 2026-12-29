@@ -30,6 +30,18 @@ O Victor viu os rostos em andamento e reprovou: "nada humano, parecendo tudo pla
 
 Os rostos de osso forte da ficha antiga **não vão fora**: viram gente da cidade. Na rua, de cada dez pessoas: uma ou duas muito bonitas, cinco ou seis comuns, duas ou três bem judiadas. Beleza e marca não têm ligação com tom de pele, classe nem com crime.
 
+### O que enfeia os seis primeiros (vistos em `fotos/gente-metahuman-*.jpg`)
+Pele e luz: aprovadas, é gente. O que falta é desenho:
+1. **Orelha grande e aberta demais** nos três homens: de 15 a 20% menor e mais colada. É o que mais pesa.
+2. **Testa alta**, cabelo começando longe: descer a linha do cabelo 1 a 1,5 cm, com franja ou mecha caindo.
+3. **Olho pequeno** e pálpebra caída: abrir e aumentar 8 a 12%, mais nelas; cílio que apareça.
+4. **Sobrancelha brava** nela, com o miolo baixo: subir a parte de dentro e afinar um pouco.
+5. **Boca torta e puxada para baixo:** cantos neutros ou um fio para cima, simétrica.
+6. **Ombro e trapézio largos nelas:** corpo leve, pescoço mais longo.
+7. **Rosto de uma cor e pescoço de outra** (ELE 3 e ELA 3): igualar rosto, orelha, pescoço e colo.
+8. Papada e pescoço enrugado: fora dos protagonistas.
+**Pontos de partida:** ELE 1 e ELA 1 são os mais perto, e a ELA 2 fica linda na luz da rua. ELE 2, ELE 3 e ELA 3 já são ótima gente da cidade: salvar.
+
 ### Como chegar no bonito no MetaHuman
 1. Comece por uma predefinição **que já é bonita** e misture com no máximo duas. Misturar muito dá rosto médio e sem graça.
 2. Esculpa pouco. Simetria quase inteira: 0,5 a 1 mm de diferença, não 3.
