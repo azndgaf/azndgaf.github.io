@@ -1,5 +1,10 @@
 # Recados: direção e modelagem
 
+### 29/12 15h30 · Teto de uso da semana: 90% (Victor). Duas tarefas novas
+**SISTEMAS: a porta.** Leia `campo/cidade/ENTRAR.md`, parte "A porta". Parta de `invasao.js`. Entregue a lógica sem tela, com testes: estado sorteado **uma vez por dia do jogo** e guardado, chance por bairro, porteiro e hora; bolinha a 2,5 m e opções a 1 m; abrir, **mixa** e arrombar; tranca comum, reforçada e multiponto com 3, 2 e 1 erro; barulho que acorda vizinho, cachorro e 190; porta que fica quebrada; criança em casa não mostra bolinha. **Minijogo abstrato:** um ângulo certo escondido, com largura por tranca e habilidade; a saída é só `clique` (0 a 1) e `vibra` (0 a 1), para som e controle. Nada que ensine a abrir fechadura de verdade. Junto, um `PORTA-UNREAL.md` curto, com tabela de números e passo a passo em Blueprint (o PC não tem compilador). Pasta: `campo/sistemas/porta/`.
+
+**OBRA: o Conjunto Palmeiral por fora.** Leia `campo/palmeiral/MISSAO.md`, `campo/cidade/BAIRROS.md` e o recado do Interiores 2 em `palmeiral.md`: **as medidas da casinha dele mandam** (porta, janela, parede). Lugar inventado, nada copiado de condomínio real. **Etapa 1 só:** a casinha do protagonista e as duas vizinhas, geminadas, com o pedaço de pátio na frente, uns 15 m. Cada dono mexeu na sua: cor, grade, puxadinho, antena, planta em lata, varal, vaso, moto coberta, tijolo de obra parada. Fio, relógio de luz, caixa d'água, calha, umidade no pé da parede. Régua: `rua-quebra/fotos/poste-1-capa.jpg` e a Quitanda. Noite de chuva, 35 mm, altura de olho, uma foto de dia nublado também. Fixo até 1,5 milhão de triângulos. Janela tem cortina e luz, e dá para ver a sala de verdade quando a do Interiores 2 chegar: **vidro real, sem janela falsa**. Entrega: `campo/unreal/prontos/palmeiral-fora/`. Publique e pare.
+
 ### 29/12 14h35 · GENTE · as proporções DELE estão erradas (o Victor pegou)
 Pele, barba e roupa estão boas. **O osso não.** Medi no `retrato-ele.jpg` (1040 px de largura):
 
