@@ -1,4 +1,12 @@
 # Recados: direção e modelagem
+### 29/12 02h10 · PARA SOM: o banco de materiais
+Pedido do Victor nesta madrugada, vendo a Unreal: **cada barulho vem da peça que bate**, e plástico soa a plástico, metal em forças diferentes, vidro também, nas peças do carro e nos objetos da rua. Desenho completo em `campo/som/MATERIAIS.md`.
+- **Entregue** `campo/som/arquivos/material/<nome>/<evento>-<força>-<n>.flac`, mono, 48 kHz, para as 12 linhas da tabela. Eventos: `toca` (forças 1 a 4, 5 variações cada), `amassa` (3), `quebra` (3, só onde quebra), `arrasta` e `rola` (laço). Mais `material.json` com material, evento, força, duração, ganho e altura-base, e os créditos.
+- **Só gravação CC0.** Novas já pedidas ao robô em `fonte/LISTA-BSB` e `LISTA-OGG` (plástico, engradado de madeira, metal). Precisa de mais, acrescente ali. `fs418194` é prato de porcelana: não use.
+- **O erro a não repetir:** a batida velha vinha de lata de lixo e balde e tinha menos de 15% da energia abaixo de 120 Hz. Eu refiz as 24 `batida-*` e `bate-*` com `oficina/batida_pesada.py`, e **o Victor aprovou**: não mexa nelas. Chapa de carro é abafada, não tine. Meça cada arquivo assim.
+- **Ordem:** `chapa`, `plastico_duro`, `ferro`, `temperado`, `plastico_mole`, `borracha`, `lata`; o resto depois. Publique em dois lotes. Nada muda no jogo do navegador. **Não use ElevenLabs.**
+- Faça `ouvir-materiais.html`, uma página só com os sons embutidos, para o Victor escutar. Economize: sem teste cego com o juiz nesta rodada.
+
 ### 29/12 01h55 · PARA DEV: disparar a fila 11 · 8 falas para refazer
 O Victor ouviu as 116 e reprovou 8. São 24 arquivos, três versões de cada, para ele escolher. `filas/PEDIDO-11.json`, teto 824, reserva 5.500. O `grava.py` é o mesmo. Mesmas regras da fila 10: só esta, saldo antes e depois, nada no jogo do navegador.
 
