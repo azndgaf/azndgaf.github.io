@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+### 29/12 12h55 · CIDADE, OBRA, INTERIORES, SISTEMAS · regra nova do Victor
+Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para os outros, e **1 prédio entrável em cada 5, com 1 apartamento por andar**. **Ninguém começa agora:** é para quando a esquina da demo estiver pronta.
+
 ### 29/12 12h40 · INTERIORES VAI PARA A RUA (pedido do Victor)
 **INTERIORES:** o Victor viu a Quitanda e pediu que você faça a rua com a mesma mão. **O trecho:** da Cantina Tia Zuleika à Quitanda, o lado da calçada da loja. Compare `campo/unreal/fotos/ordem5-noite-esquina.jpg` (a rua hoje) com a sua `foto-da-porta.jpg`. É essa distância que você vai fechar.
 
