@@ -27,8 +27,11 @@ def material(k):
         l,r,me=k[1:]; camada(l); m['name']=('M_pista' if tp==3 else 'M_calcada' if tp==4 else 'M_'+NOME[l])+(f'_r{r}' if r else '')+('_met' if me else ''); p['baseColorTexture']=tex(f'T_{NOME[l]}_cor.jpg'); p['metallicRoughnessTexture']=tex(f'T_{NOME[l]}_orm.jpg'); m['normalTexture']=tex(f'T_{NOME[l]}_normal.jpg'); p['roughnessFactor']=1-.35*r; p['metallicFactor']=.8 if me else 0.
         if tp==3: p['baseColorFactor']=[.088,.087,.088,1]
     elif tp==1:
-        m['name']='M_vidro_livre' if k[1]<0 else f'M_vidro_sala_{k[1]:02d}'; p['roughnessFactor']=.05; p['baseColorFactor']=[.05,.06,.065,.3 if k[1]<0 else 1]
+        m['name']='M_vidro_livre' if k[1]<0 else f'M_sala_{k[1]:02d}_'+('acesa' if k[3] else 'apagada'); p['roughnessFactor']=.05; p['baseColorFactor']=[.05,.06,.065,.3] if k[1]<0 else [.02,.02,.022,1]
         if k[1]<0: m['alphaMode']='BLEND'
+        else:
+            n=f'T_sala_{k[1]:02d}.jpg'; os.path.exists(f'{S}/{n}') or grava(im(f'sala_{k[1]:02d}'),n); m['emissiveTexture']=tex(n); m['emissiveFactor']=[1,1,1] if k[3] else [.05,.05,.06]
+    elif tp==99: m['name']='M_pintura_branca'; p['baseColorFactor']=[.62,.62,.6,1]; p['roughnessFactor']=.65
     elif tp==2: m['name']=f'M_letreiro_{k[1]}'; p['baseColorTexture']=tex(ARQ[k[1]]); p['roughnessFactor']=.45; m['emissiveTexture']=tex(ARQ[k[1]]); m['emissiveFactor']=[.6,.6,.6]
     elif tp==5: m['name']=f'M_luz_{k[1]}'; m['emissiveFactor']=[1,1,1]
     elif tp==10: m['name']='M_luminoso'; m['emissiveFactor']=[.7,.7,.7]
@@ -45,7 +48,7 @@ for l in L['lista']:
     s=tp==0; la=M[:,1].astype(int); la=np.select([la==14,la==15,la==16],[6,9,1],la); la=np.minimum(la,17); uv[s]/=np.float32(MET)[la[s]][:,None]; ch[s,1]=la[s]; ch[s,2]=np.round(M[s,2]/255*2); ch[s,3]=M[s,3]>110
     for t,c in((3,7),(4,8)): s=tp==t; uv[s]/=2.6; ch[s,1]=c
     C[tp==3]=1; C[tp==4]*=.75; C[(tp==1)|(tp==2)]=1
-    s=tp==1; ch[s,1]=np.where(K[s,3]>127,-1,M[s,1])
+    s=tp==1; ch[s,1]=np.where(K[s,3]>127,-1,M[s,1]); uv[s]/=np.maximum(A[s,:2],.01); h=np.modf(np.abs(np.sin(A[s,3]*7717.3))*43.7)[0]; ch[s,3]=np.where(K[s,3]>127,0,(M[s,3]>2)|(h<.35))   # vidro com sala: a foto da sala ocupa a vidraça inteira; loja sempre acesa, janela 35%
     for t in(2,8): s=tp==t; ch[s,1]=np.clip(np.round(A[s,0]),0,3) if t==2 else np.where(A[s,0]>2.5,3,2)
     s=(tp==8)&(A[:,0]<=1.5); uv[s]=np.stack([uv[s,0]*.25,.75+uv[s,1]*.25],-1); s=tp==8; C[s]=C[s]*2.2+.05; ch[tp==9,1]=1; ch[tp==5,1]=np.round(M[tp==5,2]/25.5)
     uv[:,1]=1-uv[:,1]   # o jogo lê as imagens de baixo para cima; o glTF, de cima para baixo
@@ -58,6 +61,26 @@ for l in L['lista']:
             f=q[inv==j]; v,ix=np.unique(f,return_inverse=True); prims.append((tuple(int(e) for e in k),P[v],N[v],uv[v],C[v],ix.reshape(-1,3).astype(np.uint32)))
         arqs[f"{l['nome'].split('_')[0]}{l['nome'].split('_')[1]}_{g}"].append((f'{t}_{i:03d}',prims)); tot+=len(q)
 rel=[]
+# faixas pintadas: a malha da pista guarda s (ao longo) e l (através); acha o ponto do mundo para cada traço
+from scipy.interpolate import LinearNDInterpolator
+Q=[]; R=[]
+for l in L['lista']:
+    if not l['nome'].endswith('_m'): continue
+    b=f"{E}/{l['nome']}."; M=np.fromfile(b+'M',np.uint8).reshape(-1,4); q=M[:,0]==3
+    if q.sum()<100: continue
+    A=np.fromfile(b+'A',np.float32).reshape(-1,4)[q]; P=np.fromfile(b+'P',np.float32).reshape(-1,3)[q]+np.float32([l['ox'],0,l['oz']]); W=np.median(M[q,2])/255*40; nf=int(np.median(M[q,3])/25.5+.5); e=np.unique(np.concatenate([A[:,:2],P],1).round(3),axis=0); f=LinearNDInterpolator(e[:,:2],e[:,2:]); s1=A[:,0].max(); V=[]; s=max(1.,float(A[:,0].min())+1)
+    s=np.ceil(s/6)*6
+    while s+2<s1:
+        for n in range(1,nf):
+            c=W/nf*n
+            for i in range(4): a=f([[s+i*.5,c-.06],[s+i*.5,c+.06],[s+i*.5+.5,c+.06],[s+i*.5+.5,c-.06]]); np.isfinite(a).all() and V.append(a+[0,.006,0])
+        s+=6
+    v=np.concatenate(V).astype(np.float32); n=len(v)//4; ix=np.concatenate([np.array([[0,1,2],[0,2,3]])+4*i for i in range(n)]).astype(np.uint32); g=np.cross(v[1]-v[0],v[2]-v[0]); ix=ix[:,::-1] if g[1]<0 else ix
+    arqs[f"{l['nome'].split('_')[0]}{l['nome'].split('_')[1]}_pintura"].append(('faixas',[((99,0,0,0),v,np.tile(np.float32([0,1,0]),(len(v),1)),np.tile(np.float32([[0,0],[1,0],[1,1],[0,1]]),(n,1)),np.ones((len(v),3)),ix)])); R.append((W,nf,n)); Q.append(P[::7])
+print('pista: largura, faixas, traços',R); from scipy.spatial import cKDTree; Q=np.concatenate(Q); kd=cKDTree(Q[:,[0,2]])
+D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../obra/dados/quadra1.json'))); postes=[]
+for p in D['mobilia']:
+    if p.get('luz') or p.get('so_luz'): g=np.radians(p.get('giro',0)); w=-2.35 if p.get('luz') else -2.0-(.5 if p.get('alto') else 0); y=Q[kd.query([p['x'],p['z']])[1],1]+.15+(8.8 if p.get('luz') else 8.75+p.get('alto',0)); postes.append([p['x']+np.sin(g)*w,float(y),p['z']+np.cos(g)*w])
 def fim(nome,objs):
     G['tex']={}; bufs=[];views=[];acc=[];mats=[];mi={};nodes=[];meshes=[];o=0
     def poe(a,t,ct,alvo,mm=False,norm=False):
@@ -84,4 +107,4 @@ for n,ob in sorted(arqs.items()):
         lote.append(x); ac+=tam(x[1])
     fim(f'{n}_{parte}' if grande else n,lote)
 for r in rel: print(*r)
-print('triangulos',tot); json.dump({'origem_no_jogo':ORI,'luzes':[[round(a-b,3) for a,b in zip(q[:3],ORI)]+q[3:] for q in L['luzes']]},open(S+'/luzes.json','w'))
+print('triangulos',tot); json.dump({'origem_no_jogo':ORI,'nota':'metros, Y para cima, mesma origem dos glTF. postes: ponto da lâmpada, foco para baixo, 3000 K. vitrines: [x,y,z,largura], luz da loja que cai na calçada','postes':[[round(a-b,2) for a,b in zip(q,ORI)] for q in postes],'vitrines':[[round(a-b,2) for a,b in zip(q[:3],ORI)]+[round(q[3],1)] for q in L['luzes'] if q[4]!=7 or q[3]!=1]},open(S+'/luzes.json','w'))
