@@ -4,7 +4,7 @@ Da parede até o meio do asfalto. Metros, Y para cima, origem (570, 0, 20), a me
 
 ## Troca (lista completa em `troca`, no `rua.json`)
 - **Somem:** `chao_039` (40_chao), `faixas` (40_pintura), `recortes_000`, `peca_026` e `peca_028` (40_rua), `porta_de_aco` e `placa_quitanda` (fachada).
-- **Entram no lugar:** os `vizinho_*` desta pasta: são as peças velhas com o buraco recortado. **O buraco cresce a cada trecho publicado**, então troque-os de novo junto com o trecho 2 e o 3. As texturas deles continuam em `exporta/obra/`.
+- **Entram no lugar:** os `vizinho_*` desta pasta: são as peças velhas com o buraco recortado. **O buraco cresce a cada trecho publicado: os que estão aqui agora já são para o trecho 1 e o 2 juntos (16 m).** `vizinho_predio` só entra com o hotel, no lugar de `lote_004_aberto`. Mudam de novo com o trecho 3. As texturas deles continuam em `exporta/obra/`.
 
 | Arquivo | O que é | Como entra |
 |---|---|---|

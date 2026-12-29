@@ -1,5 +1,5 @@
 # Trecho 2: o Hotel Palácio Novo e o orelhão. O porteiro cochilou, o hóspede da mala ainda não chegou. (roda dentro de monta.py)
-pano('parede_faixa', -6.05, -1.1, 3.36, 5.2, 0, 0, 2048, 762, -6.05, -1.1, 3.36, 5.2, 'tb')
+pano('parede_faixa', -5.70, -1.1, 3.36, 5.2, 0, 0, 2048, 762, -5.78, -1.1, 3.36, 5.2, 'tb')
 HX0, HX1, HZ, HT, HF = -5.44, -1.22, .345, 3.24, -8.375      # vão, piso, teto, fundo
 # ---------------- materiais só daqui
 def pedra_polida(nome, a, b, c_, esc=150): n = Nos(nome); P = n.geo('Position'); v = n.ruido(esc, P, 3, .7); v2 = n.vor(esc * .8, P, 'F1', 'Color'); c = n.mist(lin(a), lin(b), n.faixa(v, .42, .60)); c = n.mist(c, lin(c_), n.faixa(n.eixo(v2, 0), .80, .86)); s = n.ruido(3, P, 7, .6); c = n.mist(c, lin('231c18'), n.mat('MULTIPLY', n.faixa(n.fresta(.05), .85, .3), .7)); return n.fim(n.mist(c, (0, 0, 0, 1), .15), n.faixa(s, .35, .7, .10, .34), n.relevo(n.ruido(60, P, 4), .0003, .4))
@@ -73,9 +73,9 @@ def mala():      # mala de couro com cinta, etiqueta e canto de latão
     chapa3('friso', lambda s, t: ((s - .5) * (w + .001), -d / 2 - .0012 + 0 * s, h * .5 + .012 * (t - .5)), 2, 1, LATV); tubo([(.06, -.01, h + .04), (.10, -.06, h + .01), (.115, -d / 2 - .008, h - .05)], .0012, BRANCO, 5, 5); chapa3('etiqueta', lambda s, t: (.085 + .06 * s, -d / 2 - .007 - .004 * t, h - .145 + .095 * t), 2, 3, BRANCO)
 GCH = Nos('guarda_chuva'); u = GCH.coord('UV'); GCHM = GCH.fim(GCH.mist(lin('12151d'), lin('20242f'), GCH.ruido(30, None, 4)), .32, GCH.relevo(GCH.ruido(300, None, 2), .0003, .4))
 def guarda():      # aberto, secando de lado no piso
-    M_ = T(0, 0, .345, PI / 2 + .42, 0, 0); n8 = 8
+    M_ = T(0, 0, .462, PI / 2 + .42, 0, 0); n8 = 8
     def cap(u, v): a = u; k = np.abs(np.sin(a * n8 / 2)) ** .9; r = .50 * np.sin(v * 1.25) / math.sin(1.25) * (1 - .13 * k * v ** 2.2); z = .26 * np.cos(v * 1.25) - .08 - .030 * k * np.sin(v * PI * .8); return r * np.cos(a), r * np.sin(a), z
-    V, F, U = bola(lambda u, v: cap(u, v * .999 + .001), 96, 18); poe(malha('pano', V, F, GCHM, U), M=M_); tubo([tuple(M_ @ Vector(p)) for p in ((0, 0, .22), (0, 0, -.1), (0, 0, -.46))], .0045, ALUM, 3, 8); tubo([tuple(M_ @ Vector(p)) for p in ((0, 0, -.44), (0, 0, -.55), (0, .02, -.59), (0, .055, -.60), (0, .08, -.575))], .0095, plano('cabo_gc', '3a2010', .3), 6, 10)
+    V, F, U = bola(lambda u, v: cap(u, v * .999 + .001), 96, 18); poe(malha('pano', V, F, GCHM, U), M=M_); tubo([tuple(M_ @ Vector(p)) for p in ((0, 0, .22), (0, 0, -.1), (0, 0, -.38))], .0045, ALUM, 3, 8); tubo([tuple(M_ @ Vector(p)) for p in ((0, 0, -.36), (0, 0, -.45), (0, .02, -.49), (0, .055, -.50), (0, .08, -.475))], .0095, plano('cabo_gc', '3a2010', .3), 6, 10)
     for i in range(n8): a = i * TAU / n8; tubo([tuple(M_ @ Vector((.985 * p[0], .985 * p[1], p[2] - .004))) for v in (.02, .3, .6, .9, .995) for p in [cap(np.array(a), np.array(v))]], .0016, ALUM, 3, 5)
 def cinzeiro(): lathe([(0, .004), (.13, 0), (.135, .008), (.05, .024), (.014, .04), (.011, .3), (.011, .56), (.02, .575), (.085, .585), (.092, .60), (.088, .602), (.078, .590), (0, .588)], 40, ALUM, Matrix(), c=4); [toco_cig(g.uniform(-.05, .05), g.uniform(-.05, .05), .589) for _ in range(7)]
-SOLTO('mala', 9., 'couro', noPiso(-2.22, -8.56, .12), mala); SOLTO('guarda_chuva', .5, 'tecido', noPiso(-4.62, -8.80, .35), guarda); SOLTO('cinzeiro', 2.2, 'metal', noPiso(-1.42, -8.98), cinzeiro); CJ = 'solto'; CAPT = None
+SOLTO('mala', 9., 'couro', noPiso(-2.52, -8.56, .06), mala); SOLTO('guarda_chuva', .5, 'tecido', noPiso(-4.66, -8.93, .22), guarda); SOLTO('cinzeiro', 2.2, 'metal', noPiso(-1.42, -8.98), cinzeiro); CJ = 'solto'; CAPT = None

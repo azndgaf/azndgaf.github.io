@@ -17,7 +17,9 @@ CA = np.load(TMP + 'calcada.npz', allow_pickle=True); AS = np.load(TMP + 'asfalt
 from scipy.interpolate import RegularGridInterpolator as RG
 hc = RG((CA['s'], CA['x']), CA['h'], bounds_error=False, fill_value=None); ha = RG((-AS['y'], AS['x']), AS['h'], bounds_error=False, fill_value=None); hp = RG((-PA['z'], PA['x']), PA['h'], bounds_error=False, fill_value=None)
 DY = lambda x: -.0088 * np.maximum(0, -1.1 - np.asarray(x, float))      # a guia velha abre 14 cm em 16 m
-def zc(x, y): s = -9.03 - y; s = s + DY(x) * ss_(.3, 1.1, s); return float(z_calc(x, y) + hc([[s, x]])[0])      # altura de verdade da calçada
+_vz = TMP.rstrip('/')[:-1] + '2/calcada.npz'; hv = None      # do -9,1 para a direita o chão é o do vizinho (trecho 2)
+if TR == 3 and os.path.exists(_vz): CV_ = np.load(_vz, allow_pickle=True); hv = RG((CV_['s'], CV_['x']), CV_['h'], bounds_error=False, fill_value=None)
+def zc(x, y): s = -9.03 - y; s = s + DY(x) * ss_(.3, 1.1, s); return float(z_calc(x, y) + (hv if hv is not None and x > -9.1 else hc)([[s, x]])[0])      # altura de verdade da calçada
 def za(x, y): return float(z_rua(x, y) + ha([[-(y - DY(x)), x]])[0])
 def zz(x, y): return zc(x, y) if y > -10.31 + DY(x) else za(x, y)
 def textu(nome, base, emi=None):      # material de textura pronta

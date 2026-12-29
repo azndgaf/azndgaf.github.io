@@ -3,8 +3,8 @@ from pinta import *
 import sys; Z1 = 5.20; QJ = sys.argv[1] if len(sys.argv) > 1 else None      # sem nome: a parede toda, para a malha; com nome: uma janela do atlas
 # cada dono pintou a sua: extensão, vão, tinta de cima, a clara por cima, barra, camadas de baixo, e o que aconteceu nela
 CF = {1: dict(x=(-1.1, 6.9), z0=-.46, vao=(-.11, 5.80), at=(4096, 4096), jan={'faixa': (-1.1, 6.9, 2.78, 5.2, 4096, 1240, 0, 0), 'esq': (-1.1, -.08, -.46, 2.82, 1000, 2840, 0, 1256), 'dir': (5.75, 6.9, -.46, 2.82, 1120, 2840, 1016, 1256)}, tinta=('a8764c', 'b98f68'), barra=('1e4a33', 1.17), camadas=('667f84', 'c0b8a4')),
-      2: dict(x=(-6.05, -1.1), z0=3.36, vao=(-9, 0), at=(2048, 1024), jan={'faixa': (-6.05, -1.1, 3.36, 5.2, 2048, 762, 0, 0)}, tinta=('8f7f78', 'a39489'), barra=None, camadas=('a8764c', 'c0b8a4')),
-      3: dict(x=(-13.4, -6.05), z0=.20, vao=(-12.21, -6.61), at=(4096, 4096), jan={'faixa': (-13.4, -6.05, 3.28, 5.2, 4096, 1070, 0, 0), 'esq': (-13.4, -12.16, .20, 3.32, 1080, 2717, 0, 1086), 'dir': (-6.66, -6.05, .20, 3.32, 531, 2717, 1096, 1086)}, tinta=('b3a27c', 'c4b691'), barra=('5a1f1c', 1.62), camadas=('7d8f6a', 'a8764c'))}[TR]
+      2: dict(x=(-5.78, -1.1), z0=3.36, vao=(-9, 0), at=(2048, 1024), jan={'faixa': (-5.78, -1.1, 3.36, 5.2, 2048, 762, 0, 0)}, tinta=('8f7f78', 'a39489'), barra=None, camadas=('a8764c', 'c0b8a4')),
+      3: dict(x=(-13.4, -5.70), z0=.20, vao=(-12.21, -6.61), at=(4096, 4096), jan={'faixa': (-13.4, -5.70, 3.28, 5.2, 4096, 1070, 0, 0), 'esq': (-13.4, -12.16, .20, 3.32, 1080, 2717, 0, 1086), 'dir': (-6.66, -5.70, .20, 3.32, 836, 2717, 1096, 1086)}, tinta=('b3a27c', 'c4b691'), barra=('5a1f1c', 1.62), camadas=('7d8f6a', 'a8764c'))}[TR]
 WX0, WX1 = CF['x']; Z0 = CF['z0']; JAN = CF['jan']; LW = WX1 - WX0
 if QJ: a_, b_, c_, d_, W_, H_, UX, UY = JAN[QJ]; T = Tela(W_, H_, LW, Z1 - Z0, (a_ - WX0, Z1 - d_, b_ - a_, d_ - c_))
 else: T = Tela(int(LW * 350), int((Z1 - Z0) * 350), LW, Z1 - Z0)

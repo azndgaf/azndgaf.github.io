@@ -87,7 +87,7 @@ for m in bpy.data.materials:
     if 'M_qt_aceso' in m.name or 'M_q' in m.name and 'aceso' in m.name: b.inputs['Emission Strength'].default_value = 26 if m.name.split('aceso_')[1][:4] in ('banc', 'ilha', 'vitr', 'esto') else 12
     if m.get('forca'): b.inputs['Emission Strength'].default_value = m['forca']
     if m.name.endswith('_vidro') and 'emissive' in m.name: pass
-    if m.name.split('.')[0].endswith('_letreiro'): b.inputs['Emission Strength'].default_value = float(os.environ.get('LET', 1.5))
+    if m.name.split('.')[0].endswith('_letreiro') and 'cantina' not in m.name: b.inputs['Emission Strength'].default_value = float(os.environ.get('LET', 1.5))
     if m.name.split('.')[0].endswith('_toldo'):      # lona: a luz de dentro passa
         s = b.inputs['Base Color'].links[0].from_socket; tr = T.nodes.new('ShaderNodeBsdfTranslucent'); mx = T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .30; T.links.new(s, tr.inputs[0]); o = next(n for n in T.nodes if n.type == 'OUTPUT_MATERIAL'); T.links.new(b.outputs[0], mx.inputs[1]); T.links.new(tr.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], o.inputs[0])
     tk = [k for k in ('rua', 'hotel', 'cantina') if m.name.startswith('M_' + k + '_')]
@@ -132,8 +132,12 @@ for y, cx_, s_ in ((-13.1, -30., 1), (-13.3, -52., 1), (-18.0, 48., -1)):      #
     for k in (-.62, .62): spot('farol', (cx_, y + k, gz + .66), (cx_ + 26 * s_, y + k * .9, gz + (.1 if s_ > 0 else 1.) - .9 * s_ * .9), 260, (.96, 1, 1), 40, .06); bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.075, location=pos((cx_ - .1 * s_, y + k, gz + .66))); bo = bpy.context.object; fm = bpy.data.materials.get('farol_') or mat_e('farol_', (1, .95, .86), 60); bo.data.materials.append(fm); bo.visible_shadow = False
 if ATE < 2: area('hotel', (-1.44, -9.90, 3.9), (-1.0, -12.5, 1.), .3, 1.6, 5, (1, .22, .16))
 else:
-    area('hotel_letreiro', (-3.56, -9.40, 3.83), (-3.56, -13.5, .6), 3.8, .64, 52, (1, .80, .76)); area('hotel_vidro', (-3.33, -8.47, 1.75), (-3.33, -12, .9), 4., 2.4, 26, (.95, 1, .97)); d = bpy.data.lights.new('globo', 'POINT'); d.energy = 30; d.color = (.95, 1, .96); d.shadow_soft_size = .1; rede(bpy.data.objects.new('globo', d), (-3.33, -8.76, 2.95), (-3.33, -8.76, 0))
+    area('hotel_letreiro', (-3.56, -9.40, 3.83), (-3.56, -13.5, .6), 3.8, .64, 52, (1, .80, .76)); area('hotel_vidro', (-3.33, -8.47, 1.75), (-3.33, -12, .9), 4., 2.4, 26, (.95, 1, .97)); d = bpy.data.lights.new('globo', 'POINT'); d.energy = 9; d.color = (.95, 1, .96); d.shadow_soft_size = .1; rede(bpy.data.objects.new('globo', d), (-3.33, -8.76, 2.95), (-3.33, -8.76, 0))
     for s in (-1, 1): area('neon', (-1.36 + s * .20, -9.48, 4.3), (-1.36 + s * 4, -10.8, 1.2), .4, 1.8, 11, (1, .09, .05))
+if ATE > 2:
+    spot('luminaria', (-10.2, -9.60, 4.46), (-9.75, -9.18, 3.80), 34, (1, .70, .38), 125, .04, .8)
+    for l in [q for q in JS[2]['luzes'] if q['nome'][:4] == 'vela']: d = bpy.data.lights.new(l['nome'], 'POINT'); d.energy = .9; d.color = (1, .55, .20); d.shadow_soft_size = .008; o = bpy.data.objects.new(l['nome'], d); S.collection.objects.link(o); o.location = V(l['pos'])
+    area('ponto', (-14.72, -9.36, 3.22), (-14.72, -9.4, .8), 2.7, .12, 30, (.90, 1, .97))
 # ------------------------------------------------ chuva: risco curto, respingo no chão, pingo do toldo
 g = np.random.default_rng(12); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
 def mat_(nome, c, a, e=0.): m = bpy.data.materials.new(nome); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (*c, 1); b.inputs['Alpha'].default_value = a; b.inputs['Roughness'].default_value = .05; b.inputs['Transmission Weight'].default_value = .0; return m
@@ -141,7 +145,7 @@ Vs, Fs = [], []
 def fita(p, d, w):
     k = len(Vs); s = Vector((1, .3, 0)).normalized() * w; Vs.extend([p - s, p + s, p + s * .4 + d, p - s * .4 + d]); Fs.append((k, k + 1, k + 2, k + 3)); s = Vector((-.3, 1, 0)).normalized() * w; k += 4; Vs.extend([p - s, p + s, p + s * .4 + d, p - s * .4 + d]); Fs.append((k, k + 1, k + 2, k + 3))
 for _ in range(5200):
-    x, y, z = g.uniform(-5, 16), g.uniform(-17.5, -9.9), g.uniform(-.3, 5.5)
+    x, y, z = g.uniform(6.9 - 8 * ATE - 4, 22.9 - 8 * ATE), g.uniform(-17.5, -9.9), g.uniform(-.3, 6)
     if -.4 < x < 3.6 and y > -10.25 and z < 3: continue
     fita(pos((x, y, z)), Vector((.006, .004, g.uniform(.05, .13))), .00045)
 me = bpy.data.meshes.new('chuva'); me.from_pydata(Vs, [], Fs); me.materials.append(mat_('chuva', (.9, .92, 1), .22)); o = bpy.data.objects.new('chuva', me); S.collection.objects.link(o); o.visible_shadow = False
@@ -153,9 +157,9 @@ def coroa():      # respingo: coroinha fina e gotinhas
         a, r, z, t = g.uniform(0, 6.28), g.uniform(.008, .024), g.uniform(.006, .026), g.uniform(.0006, .0014); c = (r * math.cos(a), r * math.sin(a), z); k = len(V_); V_ += [(c[0] + t, c[1], c[2]), (c[0] - t, c[1], c[2]), (c[0], c[1] + t, c[2]), (c[0], c[1] - t, c[2]), (c[0], c[1], c[2] + t), (c[0], c[1], c[2] - t)]; F_ += [(k + a_, k + b_, k + c_) for a_ in (0, 1) for b_ in (2, 3) for c_ in (4, 5)]
     m = bpy.data.meshes.new('coroa'); m.from_pydata(V_, [], F_); m.polygons.foreach_set('use_smooth', [True] * len(m.polygons)); m.materials.append(AGU); return m
 AGU = mat_('respingo', (.7, .74, .78), .30); CO = [coroa() for _ in range(6)]
-def alvo(x, y): h = S.ray_cast(dg, pos((x, y, 1.5 if y < -10.2 else 1.8)), Vector((0, 0, -1)), distance=4); return h[1] if h[0] else None
+def alvo(x, y): h = S.ray_cast(dg, pos((x, y, 1.5 + max(0, -x * .062) if y < -10.2 else 1.8 + max(0, -x * .062))), Vector((0, 0, -1)), distance=4); return h[1] if h[0] else None
 def bate(x, y, e): p = alvo(x, y); o = bpy.data.objects.new('respingo', CO[int(g.integers(6))]); p and S.collection.objects.link(o); p and setattr(o, 'location', p + Vector((0, 0, .0003))); o.scale = [e] * 3; o.rotation_euler = (0, 0, g.uniform(0, 6)); o.visible_shadow = False
-for _ in range(1300): x, y = g.uniform(-2.5, 9), g.uniform(-16.5, -9.5); (x < -.2 or x > 3.5 or y < -10.12) and bate(x, y, g.uniform(.35, .8))
+for _ in range(1300): x, y = g.uniform(5.4 - 8 * ATE, 17.4 - 8 * ATE), g.uniform(-16.5, -9.35); (x < -.2 or x > 3.5 or y < -10.12) and (y < -9.75 or not -13.4 < x < -1.) and bate(x, y, g.uniform(.35, .8))
 for i in range(16):
     x = -.17 + .24 * (i + .5); k = int(g.integers(1, 4)); [fita(pos((x, -10.054, z)), Vector((0, 0, g.uniform(.012, .05))), .0014) if 0 else None for z in g.uniform(.1, 2.3, k)]; bate(x + g.normal() * .02, -10.054 + g.normal() * .015, g.uniform(1.3, 2.2)); bate(x + g.normal() * .03, -10.054 + g.normal() * .03, 1.)
     for z in list(g.uniform(.1, 2.28, k)) + [2.335]:      # gota
@@ -165,7 +169,7 @@ for i in range(16):
 if barro:
     B = bpy.data.materials.new('barro'); B.use_nodes = True; b = next(n for n in B.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (.42, .41, .39, 1); b.inputs['Roughness'].default_value = .7
     for me in bpy.data.meshes: [me.materials.__setitem__(i, B) for i in range(len(me.materials)) if me.materials[i] and not any(k in me.materials[i].name for k in ('aceso', 'vidro', 'letreiro', 'chuva', 'respingo'))]
-CAM.update({'hotel': ((-4.6, -17.1, 1.36 + .46), (-4.75, -9, 1.62), 35, 1.5, 8), 'hotel_calcada': ((1.6, -10.85, 1.62), (-7.5, -9.95, 1.35), 35, 16 / 9, 8), 'hotel_porta': ((-4.3, -11.4, 1.75), (-3.0, -8.6, 1.0), 35, 1.5, 8), 'rua_toda': ((8.6, -14.6, 1.05), (-6.5, -9.6, 1.7), 35, 16 / 9, 8), 'meio': ((2.95, -17.1, 1.36), (2.88, -9, .98), 35, 1.5, 8), 'calcada': ((9.0, -10.55, 1.10), (1.2, -10.75, .62), 35, 16 / 9, 8), 'esquina': ((7.6, -13.9, 1.12), (2.6, -9.6, .95), 35, 16 / 9, 8), 'chao': ((2.2, -14.4, .32), (3.2, -9.6, .35), 35, 16 / 9, 8), 'gato': ((1.05, -10.75, 1.0), (1.5, -9.5, .42), 50, 1.5, 8), 'boca': ((4.45, -11.5, .45), (5.25, -10.15, -.38), 35, 1.5, 8), 'tampa': ((2.3, -13.6, .75), (3.3, -12.33, -.3), 35, 1.5, 8), 'cano': ((-.2, -11.2, 1.45), (-.62, -9.1, .95), 35, 1.5, 8), 'porta': ((3.5, -11.3, 1.2), (5.3, -9.2, .7), 35, 1.5, 8)})
+CAM.update({'cantina': ((-9.6, -17.0, 2.38), (-9.75, -9, 2.15), 35, 1.5, 8), 'cantina_porta': ((-8.35, -10.75, 1.75), (-9.55, -8.85, 1.12), 35, 1.5, 8), 'cantina_calcada': ((-6.6, -10.75, 2.02), (-15.5, -9.75, 1.9), 35, 16 / 9, 8), 'hotel': ((-3.4, -17.1, 1.36 + .42), (-4.35, -9, 1.62), 35, 1.5, 8), 'hotel_calcada': ((1.6, -10.85, 1.62), (-7.5, -9.95, 1.35), 35, 16 / 9, 8), 'hotel_porta': ((-4.3, -11.4, 1.75), (-3.0, -8.6, 1.0), 35, 1.5, 8), 'rua_toda': ((8.6, -14.6, 1.05), (-6.5, -9.6, 1.7), 35, 16 / 9, 8), 'meio': ((2.95, -17.1, 1.36), (2.88, -9, .98), 35, 1.5, 8), 'calcada': ((9.0, -10.55, 1.10), (1.2, -10.75, .62), 35, 16 / 9, 8), 'esquina': ((7.6, -13.9, 1.12), (2.6, -9.6, .95), 35, 16 / 9, 8), 'chao': ((2.2, -14.4, .32), (3.2, -9.6, .35), 35, 16 / 9, 8), 'gato': ((1.05, -10.75, 1.0), (1.5, -9.5, .42), 50, 1.5, 8), 'boca': ((4.45, -11.5, .45), (5.25, -10.15, -.38), 35, 1.5, 8), 'tampa': ((2.3, -13.6, .75), (3.3, -12.33, -.3), 35, 1.5, 8), 'cano': ((-.2, -11.2, 1.45), (-.62, -9.1, .95), 35, 1.5, 8), 'porta': ((3.5, -11.3, 1.2), (5.3, -9.2, .7), 35, 1.5, 8)})
 if 'sorteio' in CAMS:      # cinco lugares tirados na sorte pelo programa, a 60 cm da coisa sorteada
     r = random.SystemRandom(); CAMS.remove('sorteio'); n = 0; iv = lambda v: inv((v.x, v.z, -v.y))
     while n < 5:
@@ -181,4 +185,4 @@ if 'sorteio' in CAMS:      # cinco lugares tirados na sorte pelo programa, a 60 
         if not ok: continue
         CAM[f's{n}'] = (iv(q), iv(c), 35, 1.25, 9); CAMS.append(f's{n}'); print('sorteado', h[4].name, [round(v, 2) for v in iv(c)], flush=True); n += 1
 # grava a cena e deixa a foto para outro processo, senão a memória da importação não volta: prova_rua.py cena | foto_rua.py fotografa
-json.dump({q: CAM[q] for q in CAMS + ['meio', 'calcada', 'esquina', 'chao', 'gato', 'boca', 'tampa', 'cano', 'porta', 'hotel', 'hotel_calcada', 'hotel_porta', 'rua_toda']}, open(SA + '.json', 'w')); S.render.use_simplify = False; bpy.ops.wm.save_as_mainfile(filepath=SA)
+json.dump({q: CAM[q] for q in CAMS + ['meio', 'calcada', 'esquina', 'chao', 'gato', 'boca', 'tampa', 'cano', 'porta', 'hotel', 'hotel_calcada', 'hotel_porta', 'rua_toda', 'cantina', 'cantina_porta', 'cantina_calcada']}, open(SA + '.json', 'w')); S.render.use_simplify = False; bpy.ops.wm.save_as_mainfile(filepath=SA)

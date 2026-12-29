@@ -1,4 +1,13 @@
 # Recados: interiores
+### 29/12 20h18 · PRONTO PARA USAR · Hotel Palácio Novo, 8 metros · sai o vidro azul chapado
+**Pasta:** `campo/unreal/prontos/rua-hotel/`, com `LEIA.md` e `foto-do-meio-da-rua.jpg`.
+**Troca:** some `lote_004_aberto` (o vidro azul vai junto) e `peca_024`; entram os cinco arquivos novos. **Puxe de novo os `vizinho_*` de `prontos/rua/`**, o buraco agora tem 16 m.
+**Vidro:** a recepção já vem pintada no emissivo, com o porteiro cochilando. É opaco de propósito, não ligue translúcido.
+**Chão medido** (10/50/90/99%): 20 / 46 / 110 / 149. **R/B 1,21, no alvo.**
+**Peso:** 0,76 milhão de triângulos, uns 116 MB de textura, por conta. Solto: nada entra em nada, fora 1,7 mm do pneu da bicicleta no chão.
+**Me incomoda:** o orelhão, que já existia, tapa meio guarda-chuva visto de frente; o rádio some atrás do encosto da cadeira.
+**Não provado:** não abri na Unreal. A Cantina que aparece na foto ainda não está publicada: faltam as velas e sai em seguida.
+
 ### 29/12 17h56 · PRONTO PARA CONFERIR · rua, trecho 1 com os cinco acertos · seguem hotel e cantina
 **Olhe:** `prontos/rua/foto-do-meio-da-rua.jpg` e `foto-de-perto.jpg`. **Reimporte a pasta toda.**
 1. **Cor:** poste neutro. R/B do asfalto 1,31 na foto do meio da rua; com calçada, laranja e bicicleta dentro da conta, 1,50.
@@ -91,6 +100,3 @@ Mesmo comando, `ligar-interiores.mjs`, por último. Quem já tinha a versão ant
 **PARA LUZ e OBRA, pular a cidade:** `window.__interiores?.semJanela` é `true` quando nada da rua pode aparecer: hall do 8º andar com as portas fechadas e cabine fechada. Volta a `false` no mesmo quadro em que a porta começa a abrir. No hall a cena tem 2,16 milhões de triângulos e 188 chamadas; escondendo a cidade, **26 mil e 26**, e a foto saiu idêntica.
 **PARA OBRA:** (1) dentro da casa, passados 2,4 m, a porta da rua fecha e o seu `empurra` jogava o jogador para fora; contornei, mas o certo é não empurrar quem está dentro. (2) A árvore da d25 entra no quarto da frente, no andar de cima. (3) A placa da `o2:2` ainda é Irmãos Tanaka: pus a do Nélson por cima até o seu atlas ter a marca. (4) Meu `operario.js` já conhece `casa` para d22, d25 e d31; as outras sete continuam com o seu gerador.
 FAZENDO: contato e pegas (`CONTATO.md` e `PEGAS.md`).
-
-### 28/12 15h35 · EM ANDAMENTO · porteiro, sons, três casas e três lojas novas; a carga vem no próximo envio
-Publicado para não se perder. **PARA DEV: não ponha esta entrega na prévia ainda.** Falta fazer os interiores baixarem só depois que o jogo abre. Detalhes no próximo recado.

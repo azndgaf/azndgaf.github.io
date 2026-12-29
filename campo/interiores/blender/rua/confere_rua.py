@@ -5,6 +5,7 @@ def imp(f): a = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.pat
 fixo = {}
 for f in [k for k in ('chao', 'parede', 'porta', 'pecas') if os.path.exists(SAI + k + '.gltf')]:
     for o in imp(SAI + f + '.gltf'): fixo[o.name] = o
+if 'rua-cantina' in SAI: fixo['calcada_do_vizinho'] = next(o for o in imp(SAI.replace('rua-cantina', 'rua-hotel') + 'chao.gltf') if o.name.startswith('calcada'))
 def malha(obs, A=Matrix()):
     P, T, k = [], [], 0
     for o in obs: me = o.data; me.calc_loop_triangles(); m = A @ o.matrix_world; c = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', c); m = np.array(m); c = c.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]; t = np.zeros(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('vertices', t); P.append(c); T.append(t.reshape(-1, 3) + k); k += len(c)
@@ -20,19 +21,19 @@ for s in J['de_fora']:
 def grava(u, A):
     q = A.to_quaternion(); p = A.to_translation(); g = [q.x, q.z, -q.y, q.w]; c = [p.x, p.z, -p.y]; f = lambda v, k: [round(float(x), k) for x in v]; u.update(pos=f(c, 4), quat=f(g, 5), unreal={'pos_cm': f((c[0] * 100, c[2] * 100, c[1] * 100), 2), 'quat': f((-g[0], -g[2], -g[1], g[3]), 5)})
 if 'conserta' in sys.argv:      # assenta: inclina até apoiar e encosta no chão de verdade
-    CH = [BF[n] for n in ('calcada_e_guia', 'asfalto', 'degrau_toco_boca', 'granito_e_piso', 'soleira_e_pedra') if n in BF]; US = [(s, u) for g_ in ('soltos', 'de_fora') for s in J[g_] for u in s['unidades']]; caixa = None
+    CH = [BF[n] for n in ('calcada_e_guia', 'asfalto', 'degrau_toco_boca', 'granito_e_piso', 'soleira_e_pedra', 'calcada_do_vizinho') if n in BF]; US = [(s, u) for g_ in ('soltos', 'de_fora') for s in J[g_] for u in s['unidades']]; caixa = None
     for (s, u), (n, P, T) in zip(US, un):
         pass
     for i, ((s, u), (n, P, T)) in enumerate(zip(US, un)):
-        if n.startswith(('gato', 'saco_de_lixo_2', 'Q_caixote_001', 'Q_caixote_002')): continue
-        dentro = n.startswith(('Q_alface', 'Q_mamao', 'Q_tomate_1', 'Q_banana')); AP = CH + ([BVHTree.FromPolygons(q[1].tolist(), q[2].tolist()) for q in un if q[0] == 'caixa_papelao'] if dentro else []); A = Matrix()
+        if n.startswith(('gato', 'saco_de_lixo_2', 'Q_caixote_001', 'Q_caixote_002', 'copo_vinho')): continue
+        dentro = n.startswith(('Q_alface', 'Q_mamao', 'Q_tomate_1', 'Q_banana')); AP = CH + ([BVHTree.FromPolygons(q[1].tolist(), q[2].tolist()) for q in un if q[0] == 'caixa_papelao'] if dentro else []) + [BVHTree.FromPolygons(q[1].tolist(), q[2].tolist()) for q in un if n.startswith('Q_radio') and q[0].startswith('cadeira')]; A = Matrix()
         for volta in range(7):
             m = np.array(A); W = P @ m[:3, :3].T + m[:3, 3]; b = W[W[:, 2] < W[:, 2].min() + (.05 if n in ('cavalete', 'bicicleta_0') else .02)]; b = b[:: max(1, len(b) // 1200)]; g = []
             for p in b: z = max((h[0].z for k in AP for h in [k.ray_cast(Vector((p[0], p[1], p[2] + .06)), Vector((0, 0, -1)), 1.)] if h[0]), default=-9); g.append(p[2] - z)
             g = np.array(g); c = W.mean(0)
             if volta < 5 and n in ('cavalete', 'bicicleta_0', 'banquinho', 'balde', 'Q_caixote_0', 'caixa_papelao'):
                 k = g < np.percentile(g, 35) + .004; D = np.stack([b[:, 0] - c[0], (b[:, 1] - c[1]) * (0 if n[0] == 'b' and n[1] == 'i' else 1), np.ones(len(b))], -1)[k]; s_ = np.linalg.lstsq(D, g[k], rcond=1e-4)[0] * .7; s_ = np.clip(s_, -.05, .05); R = Matrix.Rotation(math.atan(s_[0]), 4, 'Y') @ Matrix.Rotation(-math.atan(s_[1]), 4, 'X'); A = Matrix.Translation(Vector(c)) @ R @ Matrix.Translation(-Vector(c)) @ A
-            else: A = Matrix.Translation((0, 0, -np.sort(g)[min(2, len(g) - 1)] + .0002)) @ A
+            else: A = Matrix.Translation((0, 0, -np.sort(g)[0 if n == 'guarda_chuva' else min(2, len(g) - 1)] + .0002)) @ A
         grava(u, A @ mat(u).normalized() if u['esc'] == 1 else A @ mat(u)); m = np.array(A); un[i] = (n, P @ m[:3, :3].T + m[:3, 3], T); BA = A if n == 'banquinho' else None
         if BA:
             for (s2, u2), k in zip(US, range(len(un))):
@@ -41,7 +42,7 @@ if 'conserta' in sys.argv:      # assenta: inclina até apoiar e encosta no chã
             for (s2, u2), k in zip(US, range(len(un))):
                 if un[k][0].startswith(('Q_caixote_001', 'Q_caixote_002')): grava(u2, A @ mat(u2)); un[k] = (un[k][0], un[k][1] @ m[:3, :3].T + m[:3, 3], un[k][2])
     json.dump(J, open(SAI + 'rua.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-chao = [BF[n] for n in BF if n in ('calcada_e_guia', 'asfalto', 'degrau_toco_boca', 'granito_e_piso', 'soleira_e_pedra')]; B = [BVHTree.FromPolygons(p.tolist(), t.tolist()) for _, p, t in un]
+chao = [BF[n] for n in BF if n in ('calcada_e_guia', 'asfalto', 'degrau_toco_boca', 'granito_e_piso', 'soleira_e_pedra', 'calcada_do_vizinho')]; B = [BVHTree.FromPolygons(p.tolist(), t.tolist()) for _, p, t in un]
 def fundo(P, b):      # quanto um ponto está do lado de dentro da face mais perto; só conta se um raio para os dois lados também acha casca
     d = 0
     for p in P:
@@ -59,7 +60,7 @@ for i, (n, P, T) in enumerate(un):
     for p in Pp.tolist() + baixo.tolist():
         z = max((h[0].z for b in chao for h in [b.ray_cast(Vector((p[0], p[1], p[2] + .10)), Vector((0, 0, -1)), 1.)] if h[0]), default=None)
         if z is not None: af = max(af, z - p[2]); sol = min(sol, p[2] - z)
-    o = [(m, len(b.overlap(B[i]))) for m, b in BF.items() if m not in ('calcada_e_guia', 'asfalto', 'degrau_toco_boca', 'granito_e_piso', 'soleira_e_pedra') and b.overlap(B[i])]; e = []
+    o = [(m, len(b.overlap(B[i]))) for m, b in BF.items() if m not in ('calcada_e_guia', 'asfalto', 'degrau_toco_boca', 'granito_e_piso', 'soleira_e_pedra', 'calcada_do_vizinho') and b.overlap(B[i])]; e = []
     for j in range(len(un)):
         if j != i and B[i].overlap(B[j]): e.append((un[j][0], round(max(fundo(Pp[:2500], B[j]), 0) * 1000, 1)))
     print(f'{n:18s} afunda {max(af, 0) * 1000:5.1f} mm  folga {sol * 1000:6.1f} mm  fixo {o}  soltos {e}', flush=True)

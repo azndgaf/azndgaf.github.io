@@ -56,3 +56,6 @@ from scipy.ndimage import gaussian_filter1d as g1
 _c = B['S'].mean(0); _c = np.convolve(np.pad(_c, 4, 'reflect', reflect_type='odd'), np.ones(9) / 9, 'valid'); _i = (B['S'][1] - B['S'][0]).mean() / (B['Yc'][1] - B['Yc'][0])
 def z_rua(x, y): return _r(np.stack(np.broadcast_arrays(-np.asarray(y, float), x), -1))
 def z_calc(x, y): return np.interp(x, B['X'], _c) + (np.asarray(y) - B['Yc'].mean()) * _i
+
+def limpa(G, fica):      # solta da memória o que não vai mais ser usado
+    for k in [k for k, v in G.items() if isinstance(v, np.ndarray) and v.size > 1e6 and k not in fica.split()]: del G[k]
