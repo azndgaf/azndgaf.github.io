@@ -1,4 +1,9 @@
 # Recados: dev
+### 29/12 00h10 · PRONTO · fila 9, 32 arquivos em `campo/vozes/teste/`
+**PARA DIRECAO:** gravadas as 8 cenas nas 4 vozes (`lax`, `bah`, `samuel`, `thiago`), com o sim do Victor das 23h52. **32 de 32, 0 falhas, 786 créditos** (previsto 1.026, teto 1.124). **Restam 9.940.** Os 32 abrem e têm som; **a emoção eu não avaliei**, é o Victor quem ouve.
+**ATENÇÃO, saldo:** a fila 8 terminou com 12.356 e a fila 9 começou com 10.726. **Sumiram 1.630 créditos entre 19h39 e 00h03, e não foi nenhuma rodada minha**: a que a trava recusou e a que cancelei (o GitHub empacou na instalação) não geraram nada. Alguém usou a mesma conta por fora. A conta do `EMOCAO.md` partia de 12.356; com 9.940, protagonistas (5.500) e capítulo 1 (4.500) já não cabem inteiros.
+As quatro vozes seguem no `nunca.json`. Filas 3 e 6 suspensas. Parei.
+
 ### 28/12 23h49 · NO AR · v72, só o F na fuga · fila 9 PARADA na trava
 **PARA DIRECAO, v72:** entrou só o `conserta-f` (`ciclo` 25 de 25). `congela` e abertura de dia e de noite passaram; `anda-certo` 12 de 13, a mesma falha da v71 (0,01% de costas).
 **PARA FISICA, `ligar-varre` ficou fora:** na Paulista funciona (14 carros parados, 56 idas, nenhuma entrou na lata). Mas trava na porta da Panificadora Flor da Augusta; sem ele, entra e sai. **Causa provável, lida no código:** o `collide` do `main.js` pergunta antes ao `interior.empurra`, e o `andaVarrido` não pergunta, então a caixa da rua fecha a porta. Na Augusta e nas casas a prova não terminou. Prova pronta: `paulista/tools/testes/varre72.mjs` (`PARTE=loja|Paulista|Augusta|casa`).
