@@ -1,8 +1,9 @@
 # Ferramentas de pintar chão e parede por conta: tudo é campo de altura em metros mais cor linear. Só numpy e opencv.
 import numpy as np, cv2, os
 from PIL import Image, ImageDraw, ImageFont
-AQ = os.path.dirname(os.path.abspath(__file__)); UN = os.path.normpath(AQ + '/../../../unreal') + '/'; TMP = '/tmp/r/'; SAI = UN + 'prontos/rua/'; os.makedirs(SAI, exist_ok=True)
-X0, X1 = -1.1, 6.9
+AQ = os.path.dirname(os.path.abspath(__file__)); UN = os.path.normpath(AQ + '/../../../unreal') + '/'; TR = int(os.environ.get('TR', 1)); RZ = '/tmp/r/'; TMP = f'/tmp/r/t{TR}/'; SAI = UN + 'prontos/' + {1: 'rua', 2: 'rua-hotel', 3: 'rua-cantina'}[TR] + '/'; [os.makedirs(q, exist_ok=True) for q in (SAI, TMP)]
+# a rua é uma só: tudo é sorteado na régua de 24 m (XG0 a XG1), e cada trecho de 8 m é uma janela dela. É isso que faz a emenda sumir
+XG0, XG1 = -17.1, 6.9; X0 = {1: -1.1, 2: -9.1, 3: -17.1}[TR]; X1 = X0 + 8; LG = XG1 - XG0; JX = X0 - XG0; lx = lambda x: x - XG0
 f4 = np.float32
 def lin(h): c = np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]); return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4).astype(f4)
 def s2l(a): return np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4).astype(f4)
@@ -23,10 +24,10 @@ class Tela:      # px por metro nos dois eixos; x cresce para a direita, y para 
     def desenha(s, fn, ssaa=1):      # fn(desenho, escala) em pixels da tela
         im = Image.new('L', (s.w, s.h)); fn(ImageDraw.Draw(im)); return np.asarray(im).astype(f4) / 255
     def dist(s, m):      # distância em metros até onde m é verdade
-        k = 2 if s.w > 5000 else 1; q = cv2.resize((~m).astype(np.uint8), (int(s.lx * s.px / k), int(s.ly * s.px / k)), interpolation=cv2.INTER_NEAREST) if 1 else 0; d = cv2.distanceTransform(q, cv2.DIST_L2, 5) / (s.px / k); return cv2.resize(d, (s.w, s.h), interpolation=cv2.INTER_LINEAR)
+        k = 2 if s.w > 5000 else 1; q = cv2.resize((~m).astype(np.uint8), (int(s.w / k), int(s.h * s.px / s.py / k)), interpolation=cv2.INTER_NEAREST) if 1 else 0; d = cv2.distanceTransform(q, cv2.DIST_L2, 5) / (s.px / k); return cv2.resize(d, (s.w, s.h), interpolation=cv2.INTER_LINEAR)
     def cacos(s, n, sem, pts=None):      # voronoi: rótulo e distância à fresta (aprox.)
         from scipy.spatial import cKDTree
-        g = np.random.default_rng(sem); p = np.stack([g.random(n) * s.lx, g.random(n) * s.ly], -1) if pts is None else pts; t = cKDTree(p); W, H = min(s.w, 2048), min(s.h, int(2048 * s.ly / s.lx) + 1); xx, yy = np.meshgrid((np.arange(W) + .5) / W * s.lx, (np.arange(H) + .5) / H * s.ly); q = np.stack([xx + .012 * np.sin(yy * 40), yy + .012 * np.sin(xx * 37)], -1).reshape(-1, 2); d, i = t.query(q, 2); a, b = p[i[:, 0]], p[i[:, 1]]; e = np.abs(((q - (a + b) / 2) * (b - a)).sum(1)) / np.linalg.norm(b - a, axis=1); return cv2.resize(i[:, 0].reshape(H, W).astype(f4), (s.w, s.h), interpolation=cv2.INTER_NEAREST).astype(int), cv2.resize(e.reshape(H, W).astype(f4), (s.w, s.h), interpolation=cv2.INTER_LINEAR), p
+        g = np.random.default_rng(sem); p = np.stack([g.random(n) * s.lx, g.random(n) * s.ly], -1) if pts is None else pts; t = cKDTree(p); W, H = min(s.w, 2048), min(s.h, int(2048 * (s.h / s.py) / (s.w / s.px)) + 1); xx, yy = np.meshgrid((np.arange(W) + .5) / W * (s.w / s.px) + s.ox, (np.arange(H) + .5) / H * (s.h / s.py) + s.oy); q = np.stack([xx + .012 * np.sin(yy * 40), yy + .012 * np.sin(xx * 37)], -1).reshape(-1, 2); d, i = t.query(q, 2); a, b = p[i[:, 0]], p[i[:, 1]]; e = np.abs(((q - (a + b) / 2) * (b - a)).sum(1)) / np.linalg.norm(b - a, axis=1); return cv2.resize(i[:, 0].reshape(H, W).astype(f4), (s.w, s.h), interpolation=cv2.INTER_NEAREST).astype(int), cv2.resize(e.reshape(H, W).astype(f4), (s.w, s.h), interpolation=cv2.INTER_LINEAR), p
     def borra(s, a, r): a = a.astype(f4); return cv2.GaussianBlur(a, (0, 0), max(r * s.px, .3), sigmaY=max(r * s.py, .3))
     def trinca(s, p0, p1, sem, tor=.12, n=70, galho=2):      # risco tremido de p0 a p1, com galhos; devolve lista de linhas (m)
         g = np.random.default_rng(sem); t = np.linspace(0, 1, n)[:, None]; p0, p1 = np.array(p0, float), np.array(p1, float); L = np.linalg.norm(p1 - p0); d = (p1 - p0) / L; no = np.array([-d[1], d[0]]); w = np.cumsum(g.normal(size=n)); w = w - np.linspace(w[0], w[-1], n); w = w / (np.abs(w).max() + 1e-6) * tor * L * .5 + g.normal(size=n) * min(.006 * L, .006); l = [p0 + (p1 - p0) * t + no * w[:, None]]
@@ -34,7 +35,7 @@ class Tela:      # px por metro nos dois eixos; x cresce para a direita, y para 
         return l
     def risca(s, linhas, larg):      # máscara suave de linhas
         im = np.zeros((s.h, s.w), np.uint8)
-        for l in linhas: q = np.round(np.stack([l[:, 0] * s.px, l[:, 1] * s.py], -1) * 8).astype(np.int32); cv2.polylines(im, [q.reshape(-1, 1, 2)], False, 255, max(1, int(round(larg * s.px))), cv2.LINE_AA, 3)
+        for l in linhas: q = np.round(np.stack([(l[:, 0] - s.ox) * s.px, (l[:, 1] - s.oy) * s.py], -1) * 8).astype(np.int32); cv2.polylines(im, [q.reshape(-1, 1, 2)], False, 255, max(1, int(round(larg * s.px))), cv2.LINE_AA, 3)
         return im.astype(f4) / 255
     def textura(s, arq, tam, cs='l', gx=0, gy=0, giro=0, xx=None, yy=None):      # amostra uma textura que repete, com tam metros de lado
         a = np.asarray(Image.open(arq).convert('RGB' if cs != 'c' else 'L')).astype(f4) / 255; h, w = a.shape[:2]; f = max(1, int(w / (tam * s.px) + .3)); a = cv2.resize(a, (w // f, h // f), interpolation=cv2.INTER_AREA) if f > 1 else a; h, w = a.shape[:2]; x = s.X if xx is None else xx; y = s.Y if yy is None else yy
@@ -48,7 +49,7 @@ def letreiro(txt, fonte, tam, w, h, xy=None, ang=0):
     im = Image.new('L', (w, h)); d = ImageDraw.Draw(im); f = ImageFont.truetype(fonte, tam); d.text(xy or (w / 2, h / 2), txt, font=f, fill=255, anchor='mm'); return im.rotate(ang, Image.BICUBIC) if ang else im
 def salva(a, nome, tam=None, q=90): im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); im = im if tam is None or im.size == tuple(tam) else im.resize(tam, Image.LANCZOS); im.save(TMP + nome, quality=q); return im
 def salva_n(n, nome, tam=None, q=92): n = n if tam is None or (n.shape[1], n.shape[0]) == tuple(tam) else cv2.resize(n, tam, interpolation=cv2.INTER_AREA); n = n / (np.linalg.norm(n, axis=-1, keepdims=True) + 1e-6); salva(n * .5 + .5, nome, None, q)
-B = np.load(TMP + 'base.npz') if os.path.exists(TMP + 'base.npz') else np.load(AQ + '/base.npz')
+B = np.load(AQ + '/base.npz')
 from scipy.interpolate import RegularGridInterpolator as RG
 _r = RG((-B['Yr'], B['X']), B['R'], bounds_error=False, fill_value=None)
 from scipy.ndimage import gaussian_filter1d as g1

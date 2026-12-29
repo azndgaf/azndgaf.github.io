@@ -3,8 +3,8 @@ from pinta import *
 LP, HP, GO = 2.34, 2.72, .090; T = Tela(2048, 2048, LP, HP); X, Z = T.X, HP - T.Y; r = T.ru
 def curva(t):      # perfil do gomo, 0..1 na altura -> saliência em metros
     return .0165 * np.clip(np.sin(np.pi * ss(.06, .94, t)), 0, 1) ** .8 + .0035 * np.exp(-((t - .5) / .12) ** 2)
-AM = [(.62, .46, .20, .15, .034), (1.05, .30, .16, .12, .024), (1.72, .62, .26, .20, .030), (.30, .95, .14, .20, .012), (1.35, 1.35, .40, .30, .014), (2.02, .22, .14, .10, .020)]      # x, z, raio, raio, fundo: chute, carrinho, ombro
-def amassa(x, z): d = sum(-f * np.exp(-(((x - a) / p) ** 2 + ((z - b) / q) ** 2) ** 1.3) for a, b, p, q, f in AM); return d + .0045 * np.sin(x * 2.7 + 1) * np.sin(z * 1.9) - .006 * np.exp(-((z - .02) / .05) ** 2) * np.sin(x * 9) ** 2
+AM = [(.78, .47, .30, .055, .030), (1.17, .035, .10, .10, .016), (1.98, 1.18, .13, .16, .010)]      # x, z, raio, raio, fundo: para-choque de ré, pé de cabra no cadeado, ombro de quem tentou empurrar
+def amassa(x, z): return sum(-f * np.exp(-(((x - a) / p) ** 2 + ((z - b) / q) ** 2) ** 1.6) for a, b, p, q, f in AM)      # fora daí, o gomo é reto
 if __name__ == '__main__':
     t = (Z / GO) % 1; cz = curva(t); v1, v2, v3, v4 = r(1.1, 1, 4), r(.35, 2, 5), r(.10, 3, 5), r(.022, 4, 4); risco = r(.4, 5, 5, .65, 3., .04); esc = r(.12, 6, 5, .6, .3, 6.)
     cor = lin('7f8c86') * (.72 + .4 * v2[..., None]) * (.9 + .2 * risco[..., None]); rug = .40 + .12 * (v3 - .5); met = np.zeros_like(X); H = np.zeros_like(X)      # esmalte cinza-verde
@@ -15,6 +15,6 @@ if __name__ == '__main__':
     arr = np.zeros_like(X); g = np.random.default_rng(8)      # arranhão de carrinho e de abrir e fechar
     for _ in range(70): x, z, L, a = g.uniform(0, LP), g.beta(1, 2.5) * 1.6, g.uniform(.05, .4), g.normal() * .15; arr = np.maximum(arr, T.risca([np.stack([np.linspace(x, x + L * np.cos(a), 5), HP - np.linspace(z, z + L * np.sin(a), 5)], -1)], .0012)) if _ % 1 == 0 else arr
     arr *= topo ** .5; cor = mx(cor, lin('9a9b96'), arr * .6); met = np.maximum(met, arr * .5); suj = np.clip(dobra * .55 + ss(.45, .0, Z + .2 * (v3 - .5)) * .7 + ss(.5, .8, esc) * .4, 0, .9); cor = mx(cor, lin('1d1812'), suj * .72); rug = rug * (1 - suj * .5) + .7 * suj * .5
-    fl = ss(.60, .72, r(.035, 21, 4, .6, .4, 12.)); cor *= .74 + .1 * (1 - fl[..., None]); rug = rug * .55; rug = rug * (1 - fl) + .06 * fl; go = np.zeros_like(X); H += fl * .0003      # molhada: filete e gota
-    GN = np.asarray(Image.open(UN + 'exporta/materiais/detalhe/M_gotas.jpg').convert('RGB').resize((256, 256))).astype(f4) / 255; gg = cv2.remap(GN, ((X / .22) % 1 * 256).astype(f4), ((Z / .22) % 1 * 256).astype(f4), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)[..., 0] * (1 - dobra); go = ss(.25, .5, gg); H += gg * .0009; rug = rug * (1 - go) + .05 * go
+    fl = ss(.60, .72, r(.035, 21, 4, .6, .4, 12.)); cor *= .74 + .1 * (1 - fl[..., None]); rug = rug * .78; fl = fl * .45; rug = rug * (1 - fl) + .14 * fl; go = np.zeros_like(X); H += fl * .0003      # molhada: filete e gota
+    GN = np.asarray(Image.open(UN + 'exporta/materiais/detalhe/M_gotas.jpg').convert('RGB').resize((256, 256))).astype(f4) / 255; gg = cv2.remap(GN, ((X / .22) % 1 * 256).astype(f4), ((Z / .22) % 1 * 256).astype(f4), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)[..., 0] * (1 - dobra) * .6; go = ss(.25, .5, gg); H += gg * .0009; rug = rug * (1 - go) + .05 * go
     N = T.normal(H, 1.); salva_n(N, 'T_rua_porta_normal.jpg', None, 91); salva(l2s(cor), 'T_rua_porta_cor.jpg', None, 91); salva(np.stack([1 - .6 * dobra, np.clip(rug, .04, 1), np.clip(met, 0, 1) * .9], -1), 'T_rua_porta_orm.jpg', (1024, 1024), 91); salva(l2s(cor * 1.8), 'olha_por.jpg', (1200, 1395)); print('ok')

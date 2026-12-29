@@ -1,11 +1,13 @@
 # A prova da rua: monta a noite de chuva só com o que vai para a Unreal. python3 prova_rua.py CENA.blend [sorteio] [pula] [perto] [barro]
 import sys, os, json, math, random; AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ, AQ + '/..']; import bpy, numpy as np; from mathutils import Vector, Quaternion, Matrix; import camera as CC; from camera import luzes, ajusta, CAM
-U = os.path.normpath(AQ + '/../../../unreal') + '/'; Q = U + 'prontos/quitanda/'; R_ = U + 'prontos/rua/'; bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; J = json.load(open(Q + 'loja.json')); JR = json.load(open(R_ + 'rua.json')); V = lambda p: Vector((p[0], -p[2], p[1])); barro = 'barro' in sys.argv; sem_loja = 'semloja' in sys.argv
+U = os.path.normpath(AQ + '/../../../unreal') + '/'; Q = U + 'prontos/quitanda/'; ATE = int(os.environ.get('ATE', 1)); RS = [U + 'prontos/' + k + '/' for k in ('rua', 'rua-hotel', 'rua-cantina')[:ATE]]; R_ = RS[0]; bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; J = json.load(open(Q + 'loja.json')); JS = [json.load(open(q + 'rua.json')) for q in RS]; JR = JS[0]; V = lambda p: Vector((p[0], -p[2], p[1])); barro = 'barro' in sys.argv; sem_loja = 'semloja' in sys.argv
 def imp(f): a = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.normpath(f)); return [o for o in bpy.data.objects if o not in a]
 SA, CAMS = sys.argv[1], [a for a in sys.argv[2:] if a == 'sorteio']
 for f in ('40_chao', '40_pintura', '40_rua', '40_predios', '40_fundos'): imp(U + f'exporta/obra/{f}.gltf')
 bpy.data.objects.remove(bpy.data.objects['lote_004']); imp(U + 'exporta/loja/quitanda/fachada.gltf')
-for l in JR['troca']['some'].values(): [bpy.data.objects.remove(bpy.data.objects[n]) for n in l if n in bpy.data.objects]
+for J_ in JS:
+    for l in J_['troca']['some'].values(): [bpy.data.objects.remove(bpy.data.objects[n]) for n in l if n in bpy.data.objects]
+for f in JR['troca']['vizinho']: imp(R_ + f + '.gltf')
 velhos = {m.name for m in bpy.data.materials}
 for m in bpy.data.materials:      # o que já existia: cor de vértice vezes textura, letreiro aceso, chão molhado pela receita
     T = m.node_tree; b = T and next((n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'), None)
@@ -45,7 +47,10 @@ def chao(tex,esc,cx,rx,nf,poca):
     L(r,b.inputs['Roughness']); L(nn,b.inputs['Normal']); return m
 
 RP, RC = chao('asfalto_velho', 3, .5, .15, 2.6, .12), chao('cimento_gasto', 3, .5, .17, 2.6, .07)
-for f in JR['troca']['entra']: imp(R_ + f + '.gltf')
+MS = []
+for q, J_ in zip(RS, JS):
+    MS.append({})
+    for f in J_['troca']['entra']: MS[-1].update({o.name.split('.0')[0]: o for o in imp(q + f + '.gltf')})
 for me in bpy.data.meshes:
     for i, m in enumerate(me.materials):
         if m and m.name.startswith('M_pista'): me.materials[i] = RP
@@ -61,9 +66,10 @@ PERTO = 'perto' in sys.argv      # só a mercadoria da vitrine, quando a câmera
 VT = (lambda p: ((np.array(p) - VO) @ VR)[2] - 8.7) if 0 else None
 if not sem_loja: [poe(M[s['malha']], u) for s in J['soltos'] for u in s['unidades'] if not PERTO or u['pos'][0] < 7.9]
 esconde = list(M.values())
-for s in JR['soltos']: esconde.append(bpy.data.objects[s['malha']]); [poe(bpy.data.objects[s['malha']], u) for u in s['unidades']]
+for J_, MQ in zip(JS, MS):
+    for s in J_['soltos']: esconde.append(MQ[s['malha']]); [poe(MQ[s['malha']], u) for u in s['unidades']]
 CA_ = {}
-for s in JR['de_fora']:
+for s in [s for J_ in JS for s in J_['de_fora']]:
     a = os.path.normpath(R_ + s['arquivo'])
     if 'quitanda' in a: l = [M[s['malha']]]
     else:
@@ -74,21 +80,25 @@ for s in JR['de_fora']:
 for m in bpy.data.materials:
     T = m.node_tree; b = T and next((n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if not b: continue
-    cv = m.name.startswith(('M_qt_azulejo', 'M_rua_pelo')) or (m.name not in velhos and not m.name.startswith('M_'))
+    cv = m.name.startswith(('M_qt_azulejo',)) or m.name.split('.')[0].endswith(('_pelo',)) or (False,)[0] or m.name.startswith(('_nada_',)) or (m.name not in velhos and not m.name.startswith('M_'))
     if cv and not any(n.type in ('VERTEX_COLOR', 'ATTRIBUTE') for n in T.nodes): s = b.inputs['Base Color']; c = T.nodes.new('ShaderNodeVertexColor'); x = T.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; x.inputs[6].default_value = s.default_value; s.is_linked and T.links.new(s.links[0].from_socket, x.inputs[6]); T.links.new(c.outputs['Color'], x.inputs[7]); T.links.new(x.outputs[2], s)
     if 'vidro_vitrine' in m.name:
         im = next(n for n in T.nodes if n.type == 'TEX_IMAGE').image; T.nodes.clear(); N = T.nodes.new; o = N('ShaderNodeOutputMaterial'); g = N('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value = .02; t = N('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (.95, .98, .97, 1); f = N('ShaderNodeFresnel'); f.inputs[0].default_value = 1.25; k = N('ShaderNodeMixShader'); L = T.links.new; L(f.outputs[0], k.inputs[0]); L(t.outputs[0], k.inputs[1]); L(g.outputs[0], k.inputs[2]); d = N('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (.6, .6, .58, 1); e = N('ShaderNodeMixShader'); i = N('ShaderNodeTexImage'); i.image = im; mm = N('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = .35; L(i.outputs[1], mm.inputs[0]); L(mm.outputs[0], e.inputs[0]); L(k.outputs[0], e.inputs[1]); L(d.outputs[0], e.inputs[2]); L(e.outputs[0], o.inputs[0])
-    if 'aceso' in m.name: b.inputs['Emission Strength'].default_value = 26 if m.name.split('aceso_')[1][:4] in ('banc', 'ilha', 'vitr', 'esto') else 12
-    if m.name == 'M_rua_letreiro': b.inputs['Emission Strength'].default_value = float(os.environ.get('LET', 1.5))
-    if m.name == 'M_rua_toldo':      # lona: a luz de dentro passa
+    if 'M_qt_aceso' in m.name or 'M_q' in m.name and 'aceso' in m.name: b.inputs['Emission Strength'].default_value = 26 if m.name.split('aceso_')[1][:4] in ('banc', 'ilha', 'vitr', 'esto') else 12
+    if m.get('forca'): b.inputs['Emission Strength'].default_value = m['forca']
+    if m.name.endswith('_vidro') and 'emissive' in m.name: pass
+    if m.name.split('.')[0].endswith('_letreiro'): b.inputs['Emission Strength'].default_value = float(os.environ.get('LET', 1.5))
+    if m.name.split('.')[0].endswith('_toldo'):      # lona: a luz de dentro passa
         s = b.inputs['Base Color'].links[0].from_socket; tr = T.nodes.new('ShaderNodeBsdfTranslucent'); mx = T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .30; T.links.new(s, tr.inputs[0]); o = next(n for n in T.nodes if n.type == 'OUTPUT_MATERIAL'); T.links.new(b.outputs[0], mx.inputs[1]); T.links.new(tr.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], o.inputs[0])
-    if m.name in ('M_rua_asfalto', 'M_rua_calcada'):      # anel de pingo onde há água, com o atlas da pasta chuva
+    tk = [k for k in ('rua', 'hotel', 'cantina') if m.name.startswith('M_' + k + '_')]
+    if tk and m.name.split('.')[0].endswith(('_asfalto', '_calcada')):
+        PT = RS[('rua', 'hotel', 'cantina').index(tk[0])]; tk = tk[0]      # anel de pingo onde há água, com o atlas da pasta chuva
         N, L = T.nodes.new, T.links.new; uv = N('ShaderNodeUVMap'); sp = N('ShaderNodeSeparateXYZ'); L(uv.outputs[0], sp.inputs[0]); nm = next(n for n in T.nodes if n.type == 'NORMAL_MAP'); dim = (8., 5.12) if 'asf' in m.name else (8., 1.46); ns = []
         for esc_, qx, qy, gx in ((1., 1, 2, 0.), (1.4, 3, 1, .37)):
             c = N('ShaderNodeCombineXYZ')
             for i, q0 in ((0, qx), (1, qy)): a = N('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; L(sp.outputs[i], a.inputs[0]); a.inputs[1].default_value = dim[i] / esc_; a.inputs[2].default_value = gx * (i + 1); f = N('ShaderNodeMath'); f.operation = 'FRACT'; L(a.outputs[0], f.inputs[0]); z = N('ShaderNodeMath'); z.operation = 'MULTIPLY_ADD'; L(f.outputs[0], z.inputs[0]); z.inputs[1].default_value = .25; z.inputs[2].default_value = q0 * .25; L(z.outputs[0], c.inputs[i])
             i = N('ShaderNodeTexImage'); i.image = bpy.data.images.load(U + 'prontos/chuva/T_pingo_normal_4x4.png', check_existing=True); i.image.colorspace_settings.name = 'Non-Color'; L(c.outputs[0], i.inputs[0]); k = N('ShaderNodeNormalMap'); k.inputs[0].default_value = 1.; L(i.outputs[0], k.inputs[1]); ns.append(k.outputs[0])
-        w = N('ShaderNodeTexImage'); w.image = bpy.data.images.load(R_ + ('M_rua_agua_asfalto.png' if 'asf' in m.name else 'M_rua_agua_calcada.png')); w.image.colorspace_settings.name = 'Non-Color'; L(uv.outputs[0], w.inputs[0]); sc = N('ShaderNodeSeparateColor'); L(w.outputs[0], sc.inputs[0]); ad = N('ShaderNodeVectorMath'); ad.operation = 'ADD'; L(ns[0], ad.inputs[0]); L(ns[1], ad.inputs[1]); sb = N('ShaderNodeVectorMath'); sb.operation = 'SCALE'; L(ad.outputs[0], sb.inputs[0]); fc = N('ShaderNodeMath'); fc.operation = 'MULTIPLY_ADD'; L(sc.outputs[0], fc.inputs[0]); fc.inputs[1].default_value = .55; fc.inputs[2].default_value = .06; L(fc.outputs[0], sb.inputs[3]); a2 = N('ShaderNodeVectorMath'); a2.operation = 'ADD'; L(nm.outputs[0], a2.inputs[0]); L(sb.outputs[0], a2.inputs[1]); ult = a2.outputs[0]
+        w = N('ShaderNodeTexImage'); w.image = bpy.data.images.load(PT + f'M_{tk}_agua_' + ('asfalto.png' if 'asf' in m.name else 'calcada.png')); w.image.colorspace_settings.name = 'Non-Color'; L(uv.outputs[0], w.inputs[0]); sc = N('ShaderNodeSeparateColor'); L(w.outputs[0], sc.inputs[0]); ad = N('ShaderNodeVectorMath'); ad.operation = 'ADD'; L(ns[0], ad.inputs[0]); L(ns[1], ad.inputs[1]); sb = N('ShaderNodeVectorMath'); sb.operation = 'SCALE'; L(ad.outputs[0], sb.inputs[0]); fc = N('ShaderNodeMath'); fc.operation = 'MULTIPLY_ADD'; L(sc.outputs[0], fc.inputs[0]); fc.inputs[1].default_value = .55; fc.inputs[2].default_value = .06; L(fc.outputs[0], sb.inputs[3]); a2 = N('ShaderNodeVectorMath'); a2.operation = 'ADD'; L(nm.outputs[0], a2.inputs[0]); L(sb.outputs[0], a2.inputs[1]); ult = a2.outputs[0]
         if 'asf' in m.name:      # de perto (some entre 1,2 e 3,5 m): a pedrinha da T_brita_detalhe, a cada 0,60 m, fora da água
             mp = N('ShaderNodeVectorMath'); mp.operation = 'MULTIPLY'; L(uv.outputs[0], mp.inputs[0]); mp.inputs[1].default_value = (8 / .6, 5.12 / .6, 1); bi = N('ShaderNodeTexImage'); bi.image = bpy.data.images.load(U + 'exporta/materiais/T_brita_detalhe_normal.jpg'); bi.image.name = 'T_rua_brita'; bi.image.colorspace_settings.name = 'Non-Color'; L(mp.outputs[0], bi.inputs[0]); bn = N('ShaderNodeNormalMap'); bn.inputs[0].default_value = 1.6; L(bi.outputs[0], bn.inputs[1]); cd = N('ShaderNodeCameraData'); mr = N('ShaderNodeMapRange'); L(cd.outputs['View Distance'], mr.inputs[0]); [setattr(mr.inputs[k], 'default_value', v) for k, v in ((1, 1.2), (2, 3.5), (3, 1.5), (4, 0.))]; se = N('ShaderNodeMath'); se.operation = 'SUBTRACT'; se.inputs[0].default_value = 1; L(sc.outputs[0], se.inputs[1]); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L(mr.outputs[0], mu.inputs[0]); L(se.outputs[0], mu.inputs[1]); s3 = N('ShaderNodeVectorMath'); s3.operation = 'SCALE'; L(bn.outputs[0], s3.inputs[0]); L(mu.outputs[0], s3.inputs[3]); a3 = N('ShaderNodeVectorMath'); a3.operation = 'ADD'; L(ult, a3.inputs[0]); L(s3.outputs[0], a3.inputs[1]); ult = a3.outputs[0]
         no = N('ShaderNodeVectorMath'); no.operation = 'NORMALIZE'; L(ult, no.inputs[0]); L(no.outputs[0], b.inputs['Normal'])
@@ -98,8 +108,8 @@ for p in J['portas']:
 if 'vidro_porta' in bpy.data.objects: a, d = bpy.data.objects['vidro_porta'], bpy.data.objects['porta_rua']; pv = V(next(p for p in J['portas'] if p['objeto'] == 'porta_rua')['pivo']); m = Matrix.Translation(pv) @ Matrix.Rotation(math.radians(88), 4, 'Z') @ Matrix.Translation(-pv); a.matrix_world = m @ a.matrix_world if not any(p['objeto'] == 'vidro_porta' for p in J['portas']) else a.matrix_world
 QS = int(os.environ.get('QS', 2048)); [o.name for o in S.objects]
 for i in bpy.data.images:      # só para caber na memória desta máquina: loja e coisas de fora em tamanho menor
-    lim = QS if 'T_qt_' in i.name else 4096 if 'T_rua' in i.name else 1024
-    if max(i.size) > lim and 'pingo' not in i.name: f_ = lim / max(i.size); (i.scale(int(i.size[0] * f_), int(i.size[1] * f_)), i.pack()) if 'T_rua' not in i.name else None
+    meu = any(k in i.name for k in ('T_rua', 'T_hotel', 'T_cantina')); lim = QS if 'T_qt_' in i.name else 4096 if meu else 1024
+    if max(i.size) > lim and 'pingo' not in i.name: f_ = lim / max(i.size); (i.scale(int(i.size[0] * f_), int(i.size[1] * f_)), i.pack()) if not meu else None
 [bpy.data.objects.remove(o) for o in list(S.objects) if o.type == 'MESH' and o.hide_render]; bpy.data.orphans_purge(do_recursive=True); S.render.use_simplify = True; S.cycles.texture_limit_render = os.environ.get('LIM', 'OFF'); import resource; print('MEM', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, sorted([(round(i.size[0] * i.size[1] * 4 / 1e6), i.name) for i in bpy.data.images], reverse=True)[:12], open('/proc/self/statm').read().split()[1], flush=True)
 # ------------------------------------------------ luz
 F = next(l for l in json.load(open(U + 'exporta/obra/dados/quadra1-lojas.json'))['lojas'] if l['id'] == 'o2:2'); ry = lambda a: np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]); RL = ry(F['giro']) @ ry(np.pi); LO = np.array(F['origem']) - [570., 0, 20] + ry(F['giro']) @ np.array([3., 0, -.36]); pos = lambda p: V(LO + RL @ np.array([5.85 - p[0], p[2], p[1] + 8.70]))
@@ -109,18 +119,21 @@ luzes(S, LL, .052 * float(os.environ.get('LOJA', 1.)), pos)
 def rede(o, p, a): o.location = pos(p); o.rotation_euler = (pos(a) - pos(p)).to_track_quat('-Z', 'Y').to_euler(); S.collection.objects.link(o)
 def area(nome, p, a, w, h, e, c): d = bpy.data.lights.new(nome, 'AREA'); d.shape = 'RECTANGLE'; d.size, d.size_y = w, h; d.energy = e; d.color = c; rede(bpy.data.objects.new(nome, d), p, a)
 def spot(nome, p, a, e, c, ang, r, bl=.6): d = bpy.data.lights.new(nome, 'SPOT'); d.energy = e; d.color = c; d.spot_size = math.radians(ang); d.spot_blend = bl; d.shadow_soft_size = r; rede(bpy.data.objects.new(nome, d), p, a)
-KP = float(os.environ.get('POSTE', 1.)); area('letreiro', (2.85, -9.40, 3.25), (2.85, -13.5, .4), 3.4, .66, 80, (1, .82, .42)); LZ = json.load(open(U + 'exporta/obra/luzes.json')); inv = lambda p: (lambda q: (5.85 - q[0], q[2] - 8.70, q[1]))(RL.T @ (np.array(p[:3]) - LO))
-for i, p in enumerate(LZ['postes']): q = inv(p); s = -1 if q[1] > -12 else 1; spot('poste', q, (q[0], q[1] + s * 2.2, q[2] - 8), 1500 * KP, (1, .92, .80) if i % 6 else (1, .55, .25), 150, .12)
+KP = float(os.environ.get('POSTE', 1.)); area('letreiro', (2.85, -9.40, 3.25), (2.85, -13.5, .4), 3.4, .66, 76, (1, .92, .72)); LZ = json.load(open(U + 'exporta/obra/luzes.json')); inv = lambda p: (lambda q: (5.85 - q[0], q[2] - 8.70, q[1]))(RL.T @ (np.array(p[:3]) - LO))
+for i, p in enumerate(LZ['postes']): q = inv(p); s = -1 if q[1] > -12 else 1; spot('poste', q, (q[0], q[1] + s * 2.2, q[2] - 8), 1700 * KP, (.94, 1, 1.01) if i % 6 else (1, .74, .50), 150, .12)
 rd = random.Random(4)
 def mat_e(n_, c, e): m = bpy.data.materials.new(n_); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Emission Color'].default_value = (*c, 1); b.inputs['Emission Strength'].default_value = e; return m
 for p in LZ['postes']: bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=.10, location=V(p[:3]) + Vector((0, 0, .1))); bpy.context.object.data.materials.append(bpy.data.materials.get('led_') or mat_e('led_', (1, .9, .75), 80)); bpy.context.object.visible_shadow = False
 for p in LZ['vitrines']:
     q = inv(p)
-    if -30 < q[0] < 75 and not (-1.5 < q[0] < 7 and q[1] > -12) and rd.random() < .7: area('vitrine', q, (q[0], -15.5, q[2] - 1.), min(p[3] if len(p) > 3 else 2, 4), .8, 34 * KP, rd.choice([(1, .82, .6), (.82, .93, 1), (.8, 1, .92), (1, .12, .08), (1, .72, .42), (.35, .55, 1)]))
+    if -30 < q[0] < 75 and not (-1.5 < q[0] < 7 and q[1] > -12) and rd.random() < .7: area('vitrine', q, (q[0], -15.5, q[2] - 1.), min(p[3] if len(p) > 3 else 2, 4), .8, 34 * KP, rd.choice([(1, .92, .80), (.82, .95, 1), (.86, 1, .96), (1, .30, .24), (.9, .97, 1), (.45, .66, 1)]))
 for y, cx_, s_ in ((-13.1, -30., 1), (-13.3, -52., 1), (-18.0, 48., -1)):      # carro vindo, longe
     gz = float(np.interp(cx_, [-60, 0, 75], [3.4, -.09, -4.4]))
-    for k in (-.62, .62): spot('farol', (cx_, y + k, gz + .66), (cx_ + 26 * s_, y + k * .9, gz + (.1 if s_ > 0 else 1.) - .9 * s_ * .9), 260, (1, .95, .86), 40, .06); bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.075, location=pos((cx_ - .1 * s_, y + k, gz + .66))); bo = bpy.context.object; fm = bpy.data.materials.get('farol_') or mat_e('farol_', (1, .95, .86), 60); bo.data.materials.append(fm); bo.visible_shadow = False
-area('hotel', (-1.44, -9.90, 3.9), (-1.0, -12.5, 1.), .3, 1.6, 9, (1, .12, .07))
+    for k in (-.62, .62): spot('farol', (cx_, y + k, gz + .66), (cx_ + 26 * s_, y + k * .9, gz + (.1 if s_ > 0 else 1.) - .9 * s_ * .9), 260, (.96, 1, 1), 40, .06); bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.075, location=pos((cx_ - .1 * s_, y + k, gz + .66))); bo = bpy.context.object; fm = bpy.data.materials.get('farol_') or mat_e('farol_', (1, .95, .86), 60); bo.data.materials.append(fm); bo.visible_shadow = False
+if ATE < 2: area('hotel', (-1.44, -9.90, 3.9), (-1.0, -12.5, 1.), .3, 1.6, 5, (1, .22, .16))
+else:
+    area('hotel_letreiro', (-3.56, -9.40, 3.83), (-3.56, -13.5, .6), 3.8, .64, 52, (1, .80, .76)); area('hotel_vidro', (-3.33, -8.47, 1.75), (-3.33, -12, .9), 4., 2.4, 26, (.95, 1, .97)); d = bpy.data.lights.new('globo', 'POINT'); d.energy = 30; d.color = (.95, 1, .96); d.shadow_soft_size = .1; rede(bpy.data.objects.new('globo', d), (-3.33, -8.76, 2.95), (-3.33, -8.76, 0))
+    for s in (-1, 1): area('neon', (-1.36 + s * .20, -9.48, 4.3), (-1.36 + s * 4, -10.8, 1.2), .4, 1.8, 11, (1, .09, .05))
 # ------------------------------------------------ chuva: risco curto, respingo no chão, pingo do toldo
 g = np.random.default_rng(12); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
 def mat_(nome, c, a, e=0.): m = bpy.data.materials.new(nome); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (*c, 1); b.inputs['Alpha'].default_value = a; b.inputs['Roughness'].default_value = .05; b.inputs['Transmission Weight'].default_value = .0; return m
@@ -152,11 +165,11 @@ for i in range(16):
 if barro:
     B = bpy.data.materials.new('barro'); B.use_nodes = True; b = next(n for n in B.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (.42, .41, .39, 1); b.inputs['Roughness'].default_value = .7
     for me in bpy.data.meshes: [me.materials.__setitem__(i, B) for i in range(len(me.materials)) if me.materials[i] and not any(k in me.materials[i].name for k in ('aceso', 'vidro', 'letreiro', 'chuva', 'respingo'))]
-CAM.update({'meio': ((2.95, -17.1, 1.36), (2.88, -9, .98), 35, 1.5, 8), 'calcada': ((9.0, -10.55, 1.10), (1.2, -10.75, .62), 35, 16 / 9, 8), 'esquina': ((7.6, -13.9, 1.12), (2.6, -9.6, .95), 35, 16 / 9, 8), 'chao': ((2.2, -14.4, .32), (3.2, -9.6, .35), 35, 16 / 9, 8), 'gato': ((1.05, -10.75, 1.0), (1.5, -9.5, .42), 50, 1.5, 8), 'boca': ((4.45, -11.5, .45), (5.25, -10.15, -.38), 35, 1.5, 8), 'tampa': ((2.3, -13.6, .75), (3.3, -12.33, -.3), 35, 1.5, 8), 'cano': ((-.2, -11.2, 1.45), (-.62, -9.1, .95), 35, 1.5, 8), 'porta': ((3.5, -11.3, 1.2), (5.3, -9.2, .7), 35, 1.5, 8)})
+CAM.update({'hotel': ((-4.6, -17.1, 1.36 + .46), (-4.75, -9, 1.62), 35, 1.5, 8), 'hotel_calcada': ((1.6, -10.85, 1.62), (-7.5, -9.95, 1.35), 35, 16 / 9, 8), 'hotel_porta': ((-4.3, -11.4, 1.75), (-3.0, -8.6, 1.0), 35, 1.5, 8), 'rua_toda': ((8.6, -14.6, 1.05), (-6.5, -9.6, 1.7), 35, 16 / 9, 8), 'meio': ((2.95, -17.1, 1.36), (2.88, -9, .98), 35, 1.5, 8), 'calcada': ((9.0, -10.55, 1.10), (1.2, -10.75, .62), 35, 16 / 9, 8), 'esquina': ((7.6, -13.9, 1.12), (2.6, -9.6, .95), 35, 16 / 9, 8), 'chao': ((2.2, -14.4, .32), (3.2, -9.6, .35), 35, 16 / 9, 8), 'gato': ((1.05, -10.75, 1.0), (1.5, -9.5, .42), 50, 1.5, 8), 'boca': ((4.45, -11.5, .45), (5.25, -10.15, -.38), 35, 1.5, 8), 'tampa': ((2.3, -13.6, .75), (3.3, -12.33, -.3), 35, 1.5, 8), 'cano': ((-.2, -11.2, 1.45), (-.62, -9.1, .95), 35, 1.5, 8), 'porta': ((3.5, -11.3, 1.2), (5.3, -9.2, .7), 35, 1.5, 8)})
 if 'sorteio' in CAMS:      # cinco lugares tirados na sorte pelo programa, a 60 cm da coisa sorteada
     r = random.SystemRandom(); CAMS.remove('sorteio'); n = 0; iv = lambda v: inv((v.x, v.z, -v.y))
     while n < 5:
-        x, z = r.uniform(-1, 6.8), 0
+        x, z = r.uniform(6.9 - 8 * ATE + .2, 14.7 - 8 * ATE), 0
         if r.random() < .5: o_, d_ = pos((x, -11, r.uniform(-.2, 2.6))), pos((0, 0, 0)) * 0 + (pos((0, 1, 0)) - pos((0, 0, 0)))
         else: o_, d_ = pos((x, r.uniform(-14.5, -9.4), 1.5)), Vector((0, 0, -1))
         h = S.ray_cast(dg, o_, d_, distance=5)
@@ -168,4 +181,4 @@ if 'sorteio' in CAMS:      # cinco lugares tirados na sorte pelo programa, a 60 
         if not ok: continue
         CAM[f's{n}'] = (iv(q), iv(c), 35, 1.25, 9); CAMS.append(f's{n}'); print('sorteado', h[4].name, [round(v, 2) for v in iv(c)], flush=True); n += 1
 # grava a cena e deixa a foto para outro processo, senão a memória da importação não volta: prova_rua.py cena | foto_rua.py fotografa
-json.dump({q: CAM[q] for q in CAMS + ['meio', 'calcada', 'esquina', 'chao', 'gato', 'boca', 'tampa', 'cano', 'porta']}, open(SA + '.json', 'w')); S.render.use_simplify = False; bpy.ops.wm.save_as_mainfile(filepath=SA)
+json.dump({q: CAM[q] for q in CAMS + ['meio', 'calcada', 'esquina', 'chao', 'gato', 'boca', 'tampa', 'cano', 'porta', 'hotel', 'hotel_calcada', 'hotel_porta', 'rua_toda']}, open(SA + '.json', 'w')); S.render.use_simplify = False; bpy.ops.wm.save_as_mainfile(filepath=SA)

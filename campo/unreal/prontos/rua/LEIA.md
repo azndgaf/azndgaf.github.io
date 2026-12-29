@@ -1,9 +1,10 @@
-# A rua da frente da Quitanda, os primeiros 8 metros
+# A rua, trecho 1: a frente da Quitanda, 8 metros
+**Versão de 29/12 à noite, com os cinco acertos da Direção: reimporte tudo.** O trecho 2 (hotel) e o 3 (cantina) ficam em `prontos/rua-hotel/` e `prontos/rua-cantina/`, na mesma régua: textura, trinca, sarjeta e água continuam de um para o outro.
 Da parede até o meio do asfalto. Metros, Y para cima, origem (570, 0, 20), a mesma da `obra`. Normal em **OpenGL** (ligue Flip Green Channel). `_orm`: R oclusão, G rugosidade, B metal. As fotos `foto-*.jpg` são do Blender, **só com estes arquivos**, a loja, a `obra` e a pasta `chuva`. **Não abri na Unreal.**
 
 ## Troca (lista completa em `troca`, no `rua.json`)
 - **Somem:** `chao_039` (40_chao), `faixas` (40_pintura), `recortes_000`, `peca_026` e `peca_028` (40_rua), `porta_de_aco` e `placa_quitanda` (fachada).
-- **Entram no lugar:** `vizinho_chao`, `vizinho_pintura`, `vizinho_recortes`: são os mesmos três, com o buraco dos 8 m. As texturas deles continuam em `exporta/obra/`.
+- **Entram no lugar:** os `vizinho_*` desta pasta: são as peças velhas com o buraco recortado. **O buraco cresce a cada trecho publicado**, então troque-os de novo junto com o trecho 2 e o 3. As texturas deles continuam em `exporta/obra/`.
 
 | Arquivo | O que é | Como entra |
 |---|---|---|
@@ -26,7 +27,7 @@ Da parede até o meio do asfalto. Metros, Y para cima, origem (570, 0, 20), a me
 - **Pingo do toldo:** linha e espaço em `pingos`. A chuva e o respingo das fotos são da prova; aqui, Niagara.
 
 ## Luz
-Uma só minha, o **letreiro** (`luzes`), retangular, 1.550 lm: ponto de partida, acertado no olho. As fotos usam ainda as da loja, os postes e vitrines da `obra` e três carros ao longe.
+Uma só minha, o **letreiro** (`luzes`), retangular, 1.550 lm, cor (1; 0,92; 0,72): ponto de partida, acertado no olho. As fotos usam ainda as da loja, os postes e vitrines da `obra` e três carros ao longe. **Poste em branco neutro, quase frio (0,94; 1; 1,01):** é o que segura o chão perto de 1,3 de R/B. Quente, só a loja.
 
 ## Fechar a loja
 A cortina da esquerda é a mesma malha da direita, deslocada pelo valor em `fechar_a_esquerda`. Aí esconda `porta_esquerda_recolhida`. A do meio não tem cortina.
@@ -35,9 +36,9 @@ A cortina da esquerda é a mesma malha da direita, deslocada pelo valor em `fech
 Fixo 1,12 milhão de triângulos; solto 0,32 milhão, quase tudo gato. Textura: uns 185 MB na placa, pela conta.
 
 ## Provas
-- **Atravessar** (`campo/interiores/blender/rua/confere_rua.py`): as 21 coisas soltas contra chão, parede e umas contra as outras. Nada entra no chão. Os sacos de lixo se apertam até 4 mm, por serem moles.
+- **Atravessar** (`campo/interiores/blender/rua/confere_rua.py`): as 21 coisas soltas contra chão, parede e umas contra as outras. Nada entra no chão. Folha de alface e saco de lixo se encostam até 6 mm, por serem moles.
 - **Chão**, na tabela do `NOITE.md`: veja o recado no mural.
-- `foto-da-calcada` mistura 60% da imagem sem limpeza de ruído, porque o limpador do Blender apagava o brilho da pedra: parte do grão dela é ruído de render.
+- `foto-de-perto`: cinco lugares tirados na sorte pelo programa, a 60 cm.
 
 ## Licença
 Tudo modelado e pintado por nós. Base do asfalto e do cimento: `exporta/materiais` (CC0). Pixo: `T_pixo_tinta`. Letras: Bowlby One, Lobster, Caveat Brush, Reenie Beanie, Anton e Inter (OFL). Telefones 0555 não existem.

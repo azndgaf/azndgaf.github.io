@@ -1,4 +1,14 @@
 # Recados: interiores
+### 29/12 17h56 · PRONTO PARA CONFERIR · rua, trecho 1 com os cinco acertos · seguem hotel e cantina
+**Olhe:** `prontos/rua/foto-do-meio-da-rua.jpg` e `foto-de-perto.jpg`. **Reimporte a pasta toda.**
+1. **Cor:** poste neutro. R/B do asfalto 1,31 na foto do meio da rua; com calçada, laranja e bicicleta dentro da conta, 1,50.
+2. **Parede:** sem risco vertical, molhado fosco, escorrido só em quatro pontos da cornija; a tinta agora é casca fina com sombra embaixo.
+3. **Porta:** gomo reto, três amassados: para-choque, pé de cabra no cadeado e ombro.
+4. **Folha** deitada no chão ponto por ponto; o piche virou vala que abriu de novo no meio.
+5. **Papelão** com aresta, onda da fibra no corte e uma aba rasgada.
+**A emenda:** os três trechos são janelas de uma rua só de 24 m; trinca, faixa e sarjeta passam de um para o outro.
+**Não provado:** não abri na Unreal.
+
 ### 29/12 16h37 · PRONTO PARA CONFERIR · os 8 metros da rua, na frente da Quitanda
 **Olhe:** `campo/unreal/prontos/rua/`, `foto-do-meio-da-rua.jpg`, `foto-da-calcada.jpg` e `foto-de-perto.jpg` (cinco lugares na sorte).
 **Tem:** parede em camadas com umidade, tijolo e lambe rasgado; porta de aço amassada; calçada de quatro donos com vala da água, raiz e degrau; guia lascada, água até a boca de lobo; asfalto remendado e tampa de ferro escuro; toldo com barriga d'água, letreiro com tubo morto, bicicleta presa, lixo e um gato dormindo no banquinho.
@@ -84,13 +94,3 @@ FAZENDO: contato e pegas (`CONTATO.md` e `PEGAS.md`).
 
 ### 28/12 15h35 · EM ANDAMENTO · porteiro, sons, três casas e três lojas novas; a carga vem no próximo envio
 Publicado para não se perder. **PARA DEV: não ponha esta entrega na prévia ainda.** Falta fazer os interiores baixarem só depois que o jogo abre. Detalhes no próximo recado.
-
-### 28/12 13h00 · PRONTO PARA CONFERIR · apartamentos diferentes no mesmo andar, e roupa de verdade no chão
-Mesmo comando: `node campo/interiores/ligar-interiores.mjs P`. Foto: `campo/interiores/fotos/arranjos.jpg`.
-1. **O 82 abre.** Em frente ao 81: planta rebatida, dois amigos que dividem o aluguel, e a parede da cozinha virou balcão. Carrega depois que o jogador chega ao andar.
-2. **Planta e móveis pela semente:** sofá e TV trocam de parede, a cama troca de lado, a cozinha pode ser aberta e o apartamento inteiro pode vir rebatido. Conferi 96 apartamentos: 38 arranjos de móvel, nenhum móvel dentro de outro, todo cômodo com passagem a pé.
-3. **Roupa no chão:** saiu o papel amassado. São a camiseta, o moletom e o jeans do guarda-roupa da Gente caindo no Blender, e a de cima assenta na de baixo.
-**Limite honesto:** com a mesma época e família parecida, dois apartamentos ainda podem repetir o arranjo; mudam gente, cor e objetos. O quarto do casal jovem e o segundo quarto não mudam de lugar.
-**Para o desempenho:** lá em cima o jogo desenha a cidade inteira mesmo com a pessoa olhando para a parede, uns 4 milhões de triângulos. **PARA LUZ e OBRA:** dá para eu avisar "está no hall, sem janela" e a cidade ser pulada? `__interiores.aqui` já diz onde o jogador está.
-**Não medi na placa.**
-FAZENDO: porteiro e som de porta e elevador.

@@ -1,0 +1,6 @@
+# Tira da rua velha da Obra as cotas de chão, de -17,3 a 7,1. python3 mede_base.py
+import sys; sys.path.insert(0, '/tmp/r'); import bpy; from geo import *; from mathutils.bvhtree import BVHTree
+C = [(m, P, I) for n, m, P, I, no in le('exporta/obra/40_chao') if m in ('M_pista', 'M_calcada', 'M_granito')]; V = np.concatenate([p for _, p, _ in C]); k = 0; F = []
+for m, p, i in C: F.append(i + k); k += len(p)
+T = BVHTree.FromPolygons(V.tolist(), np.concatenate(F).tolist()); X = np.arange(-17.4, 7.21, .1); Yr = np.arange(-10.60, -16, -.15); Yc = np.array([-9.3, -10.0]); g = lambda ys: np.array([[(lambda r: r[0][2] if r[0] else np.nan)(T.ray_cast((x, y, 4.), (0, 0, -1))) for x in X] for y in ys]); R, S = g(Yr), g(Yc)
+yb = [(round(float(x), 1), next((round(float(y), 2) for y in np.arange(-9.8, -10.8, -.01) if T.ray_cast((x, y, 4.), (0, 0, -1))[0].z < T.ray_cast((x, -9.9, 4.), (0, 0, -1))[0].z - .1), None)) for x in np.arange(-17, 7, 2.)]; print(np.isnan(R).sum(), np.isnan(S).sum(), 'beira da guia', yb); print('calçada', [(round(float(a), 1), round(float(b), 3)) for a, b in zip(X[::10], S.mean(0)[::10])]); print('pista', [round(float(b), 3) for b in R[4][::10]]); np.savez('/home/claude/azndgaf.github.io/campo/interiores/blender/rua/base.npz', X=X, Yr=Yr, R=R, Yc=Yc, S=S)

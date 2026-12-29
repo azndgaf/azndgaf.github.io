@@ -1,10 +1,12 @@
 # Assa as peças modeladas, por conjunto: cor, relevo OpenGL e oclusão/rugosidade/metal. python3 assa_rua.py [conjunto...]
 import bpy, sys, math, time, numpy as np; from PIL import Image
-TMP = '/tmp/r/'; bpy.ops.wm.open_mainfile(filepath=TMP + 'rua.blend'); S = bpy.context.scene; S.render.engine = 'CYCLES'; S.cycles.use_denoising = False; S.render.bake.margin = 8; S.render.bake.use_clear = True
-GR = {'pedra': (['pedra'], 2048, 2048), 'ferro': (['ferro'], 4096, 2048), 'toldo': (['toldo'], 4096, 2048), 'miudo': (['papel', 'verde'], 2048, 1024), 'solto': (['solto'], 2048, 2048)}
-for nome in sys.argv[1:] or GR:
+import os; TR = int(os.environ.get('TR', 1)); TMP = f'/tmp/r/t{TR}/'; bpy.ops.wm.open_mainfile(filepath=TMP + 'rua.blend'); S = bpy.context.scene; S.render.engine = 'CYCLES'; S.cycles.use_denoising = False; S.render.bake.margin = 8; S.render.bake.use_clear = True
+GR = {'pedra': (['pedra'], 2048, 2048), 'ferro': (['ferro'], 2048, 2048), 'toldo': (['toldo'], 2048, 2048), 'miudo': (['papel', 'verde'], 2048, 1024), 'solto': (['solto'], 2048, 2048)}
+for nome in sys.argv[1:] or ('miudo', 'solto', 'pedra', 'ferro', 'toldo'):
 
-    t0 = time.time(); cj, r1, r2 = GR[nome]; obs = [o for o in S.objects if o.get('conj') in cj]; [o.select_set(False) for o in S.objects]
+    t0 = time.time(); cj, r1, r2 = GR[nome]; obs = [o for o in S.objects if o.get('conj') in cj]
+    if not obs: print(nome, 'nada'); continue
+    [o.select_set(False) for o in S.objects]
     if nome in ('ferro', 'miudo'):      # muita peça: junta antes, senão a cena é montada de novo para cada uma
         novos = []
         for l in [[o for o in obs if o['conj'] == c] for c in cj]:
