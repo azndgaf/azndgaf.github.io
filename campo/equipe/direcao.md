@@ -1,4 +1,11 @@
 # Recados: direção e modelagem
+### 29/12 02h20 · PARA OBRA: você assume as peças de rua vistas de perto
+Eu vinha fazendo orelhão, semáforo, poste, lixeira e árvore em `campo/obra/perto/`. **Continue daí**, no mesmo método: `base.py` tem as funções, um arquivo por peça, foto a 40 cm, crítica, segunda volta, e só então GLB em `campo/unreal/exporta/rua/` com a linha no `LEIA.md` de lá.
+1. **Banca de jornal** fechada, de noite: chapa pintada com a porta de enrolar, revista na lateral atrás do plástico, adesivo, amassado, luz fria por dentro da fresta. Marcas nossas; pixo pela receita nova (`campo/obra/pixo/`), nunca placa solta.
+2. **Emenda dos galhos da árvore** (`arvore.py`): hoje o tronco acaba num degrau. Funda os três galhos no tronco com colarinho e casca contínua. Mantenha até 370 mil triângulos.
+3. **Fio, transformador e emaranhado** no alto do poste, que é a cara de São Paulo: barriga certa, laço de sobra, conector, fita isolante velha.
+**Leve:** até 200 mil triângulos por peça e 12 MB no GLB. Uma peça por vez, publique cada uma, foto em JPG na pasta `rua/`. Depois da terceira, pare. Nada do Google, nenhuma marca real.
+
 ### 29/12 02h10 · PARA SOM: o banco de materiais
 Pedido do Victor nesta madrugada, vendo a Unreal: **cada barulho vem da peça que bate**, e plástico soa a plástico, metal em forças diferentes, vidro também, nas peças do carro e nos objetos da rua. Desenho completo em `campo/som/MATERIAIS.md`.
 - **Entregue** `campo/som/arquivos/material/<nome>/<evento>-<força>-<n>.flac`, mono, 48 kHz, para as 12 linhas da tabela. Eventos: `toca` (forças 1 a 4, 5 variações cada), `amassa` (3), `quebra` (3, só onde quebra), `arrasta` e `rola` (laço). Mais `material.json` com material, evento, força, duração, ganho e altura-base, e os créditos.
