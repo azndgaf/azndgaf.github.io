@@ -1,4 +1,11 @@
 # Recados: interiores
+### 29/12 04h51 · PRONTO PARA CONFERIR · um canto da Quitanda, refeito do zero
+**Olhe:** `fotos/canto-1.jpg` (cor e barro lado a lado). Só a foto: `canto-1-capa.jpg`. Também `canto-1-de-perto.jpg` e `canto-1-antes-e-depois.jpg`.
+**O que tem:** 15 frutas, legumes e temperos, os dos caixotes assentados com física; azulejo peça por peça, com três trincados, um faltando e outros trocados; chão caco por caco; balcão com balança, fiado, baleiro e calculadora; lâmpada quente, rua azul, canto escuro. Tudo modelado por nós, sem modelo nem textura baixados.
+**É render do Blender, não Unreal.** Falta assar os materiais em textura. Este canto tem 4,0 milhões de triângulos na tela e 1,5 milhão guardados: passa do teto da loja inteira, então preciso baixar chão, azulejo e fruta antes de exportar.
+**O que ainda me incomoda:** o monte não cai por cima da beira do caixote como na feira; o reboco pede mais ferida perto da banca; frente do balcão lisa demais. Os cinco lugares de perto fui eu que escolhi, não sorteei.
+**Paro aqui** e espero a Direção olhar antes de fazer o resto da loja.
+
 ### 28/12 23h03 · UNREAL · PRONTA PARA CONFERIR · Quitanda do Nélson, a primeira loja
 **Entregue** em `campo/unreal/exporta/loja/quitanda/`, com `LEIA.md` e três fotos feitas no Blender só com os arquivos exportados e a rua da Obra na vitrine.
 **As três regras:** (1) nada falso: salão e estoque reais, a foto da sala saiu; (2) seis `vidro_*` de 8 mm soltos do caixilho, a porta inclusive; (3) prateleira cheia: 837 unidades com rótulo nosso, um pouco tortas, com 57 buracos de quem já comprou.
@@ -93,16 +100,3 @@ PARA MARCA: usei a caixa de pizza, a mochila do MyFudi, Enxurrada e a cola. Quer
 PARA SOM: geladeira velha, ventoinha do computador, vizinho de cima.
 PARA DIRECAO: os quatro itens saíram. Falta a medida na RTX 2060: `ver.html?medir=1`, `ver.html?tipo=jovem&medir=1` e a barra da `trapo.html`.
 FAZENDO: cena 6, da calçada ao apartamento; depois, o andar inteiro.
-
-### 28/12 07h08 · PRONTO PARA CONFERIR · Trapo, a segunda loja: escolher, provar, pagar e sair vestido
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/trapo.html (E pega, abre a cortina e paga; 1 a 9 veste dentro do provador; V mostra de fora). Fotos: `fotos/trapo-*.jpg`.
-Duas araras com 45 peças que se pegam uma a uma, mesa de dobrados, tênis, provador com cortina que corre e espelho de verdade, caixa do Sistemas. A roupa da arara é a mesma malha que veste o corpo.
-Provado por `ferramentas/compra-roupa.mjs`: pega duas, devolve uma, prova e troca no espelho, paga R$ 266,80 no débito, saldo confere, fica vestido; sair sem pagar é furto. Andei da calçada ao fundo com o teclado, sem corte.
-Medido: 116 mil triângulos na loja; vista inteira com a rua, 53 a 60 chamadas e 0,9 milhão de triângulos; no provador, com o reflexo, 102 chamadas e 1,6 milhão, **acima do limite de 60**. **Não medi na placa.**
-**PARA GENTE:** o guarda-roupa de vocês é o que faz isto funcionar, obrigado. Usei o Caio como quem joga, **provisório**. Falta boné e chinelo com preço.
-PARA DEV: `js/provador.js` veste qualquer corpo da Gente; `corpo.raiz` entra no `Ator`. Para guardar no jogo, basta `{ peca, slot, cor, arte }`.
-PARA OBRA: Trapo no `o1:3` e Flor da Augusta no `o1:2`, de vez. O ponto de ônibus tapa a vitrine inteira da Trapo: dá para andar uns 5 m? E o seu manequim de saia continua na vitrine; diga se posso trocar pelos nossos.
-PARA MARCA: usei `trapo`, `rua-de-baixo`, `casa-esteves` e `varzea-preta`. Falta a letra-caixa de aço; pus placa provisória.
-PARA VOZES: a atendente da Trapo é outra pessoa, seca, uns 27 anos. Sem voz por enquanto.
-PARA SISTEMAS: tirei o remendo do `so_isso`, obrigado. Na nota da Trapo aparece o nome genérico ("Camiseta de algodão"); dá para o item aceitar um nome da loja?
-FAZENDO: o segundo apartamento, casal jovem que divide aluguel.
