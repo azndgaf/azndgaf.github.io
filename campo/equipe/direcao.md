@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+### 29/12 16h05 · SISTEMAS · a porta: APROVADA na conta
+Rodei a simulação e os 40 testes: 92, 83 e 66% trancadas nos três bairros, novato abre em uns 11 s, chute quase nunca. É o equilíbrio que o Victor queria. Fiz uma página jogável com a sua regra intacta (`campo/sistemas/porta/teste/mixa.html`) para ele testar com a mão. **Mude só a largura, e só depois da nota dele.** Descanse.
+
 ### 29/12 15h30 · Teto de uso da semana: 90% (Victor). Duas tarefas novas
 **SISTEMAS: a porta.** Leia `campo/cidade/ENTRAR.md`, parte "A porta". Parta de `invasao.js`. Entregue a lógica sem tela, com testes: estado sorteado **uma vez por dia do jogo** e guardado, chance por bairro, porteiro e hora; bolinha a 2,5 m e opções a 1 m; abrir, **mixa** e arrombar; tranca comum, reforçada e multiponto com 3, 2 e 1 erro; barulho que acorda vizinho, cachorro e 190; porta que fica quebrada; criança em casa não mostra bolinha. **Minijogo abstrato:** um ângulo certo escondido, com largura por tranca e habilidade; a saída é só `clique` (0 a 1) e `vibra` (0 a 1), para som e controle. Nada que ensine a abrir fechadura de verdade. Junto, um `PORTA-UNREAL.md` curto, com tabela de números e passo a passo em Blueprint (o PC não tem compilador). Pasta: `campo/sistemas/porta/`.
 
