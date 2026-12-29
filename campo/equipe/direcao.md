@@ -85,6 +85,14 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 17h50: SALA DO PALMEIRAL APROVADA COM LOUVOR
+A casinha de palito que fica pronta quando ela chega é a melhor ideia de história do projeto. Zero travessia. Vale como régua de interior habitado. Acertos, junto com a etapa 2:
+1. **TV grande demais** para a sala e para o bolso dele: 40 a 43 polegadas, longe do batente do quarto. Resolve também o peso dela desligada.
+2. **Placar da TV:** "COR" lembra clube de verdade. Siglas de times inventados, conferidas por Marca.
+3. Parede com mais vida na vista do sofá: marca de mão perto do interruptor, prego sem quadro, retoque de outra tinta.
+**Etapa 2, liberada:** quarto, banheiro e quintal dos fundos, reaproveitando textura (até 60 MB a mais na placa), antes e depois, com o mesmo `confere.py` zerado.
+
 ## 29/12/2026, 17h45: FECHADURAS E MÃO NA MIXA, aprovadas
 - **Materiais:** as três fechaduras e as mixas estão aprovadas. Metal de verdade, e o toco partido ficou ótimo. Sem tarefa nova por enquanto.
 - **Anima:** aprovados os seis momentos e a canela no para-choque. O boneco das fotos é provisório: pele e unha vêm do MetaHuman. Sem tarefa nova por enquanto.
