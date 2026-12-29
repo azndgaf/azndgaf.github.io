@@ -27,7 +27,8 @@ O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que
 2. **Doze dele e doze dela, rápidos**, cada um partindo de uma predefinição bonita diferente, mais as versões melhoradas de ELE 1, ELA 1 e ELA 2. Um retrato só por rosto: 85 mm, três quartos, luz macia de lado e contorno por trás, olhar vivo. Sem luz de documento por enquanto. Medida só para orelha, vão dos olhos e pescoço; **o `mede-rosto.py` não reprova ninguém nesta fase**.
 3. Corte você mesmo os que não viram cabeça. Publique uma folha com os seis melhores dele e uma com os seis melhores dela, numerados.
 4. Publicou, siga para o chão molhado. Os seis primeiros ficam salvos como gente da cidade.
-5. Pele em alta e esqueleto do rosto (piscar, falar) pedem a conta da Epic do Victor. Só para os escolhidos: chame quando chegar lá.
+5. **O Victor amou a luz do estúdio** ("essa iluminação é foda", 17h46). Não mude: salve como predefinição `Luz_Estudio` (documento e rua à noite, com câmera e desfoque) e use no elenco. Ela vira a luz da tela de personagem e do menu. Anote os valores no recado: direção, tamanho, força e cor de cada luz.
+6. Pele em alta e esqueleto do rosto (piscar, falar) pedem a conta da Epic do Victor. Só para os escolhidos: chame quando chegar lá.
 
 ## O PC
 Ryzen 5 5600X, 32 GB, **RTX 2060 de 6 GB**. Unreal 5.9.0 em `D:\Unreal\UE_5.9`; projeto `D:\CrimeHediondo-Unreal\CrimeHediondo`, Blueprint; cache em `A:\UnrealCache`. O `D:` é HD comum: importar e abrir demora, não é travamento.
