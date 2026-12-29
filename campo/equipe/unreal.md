@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 28/12/2026, 23:12: ORDEM 3, item 9 pronto (ajuste da noite)
+Fotos: `ordem3-noite.jpg`, `ordem3-letreiros.jpg` e `ordem3-capo-noite.jpg`
+- **Letreiro:** fundo branco abaixo da metade, letra colorida cai menos, arte intacta. As salas acesas caíram perto da metade; o saguão agora é vidro jateado e também baixou. O brilho menor vale também de dia.
+- **Letreiro vazio da esquina:** não era textura faltando. A placa é comprida, o nome fica pequeno no meio e a foto só pegava a ponta branca. Vale crescer o nome na arte.
+- **Poste:** 4000 K e um terço a menos de força; dois ficaram velhos, em 2700 K. Céu, parede alta, poça e calçada molhada mais escuros.
+- **Chuva:** para em marquise e toldo, por um mapa de altura da rua (20 cm por ponto). O chão embaixo da marquise ainda aparece molhado.
+- **Tapume:** escureci só na noite. A névoa local não apareceu, então tirei; não temos ônibus.
+- **Noite:** parado 83 fps (1% pior 65), andando 91 (57), pico de 5,2 GB. Mesma janela e mesma cena a 103%; tela cheia não medida.
+- **Ainda entrega:** sala acesa do prédio da direita ainda clara, orelhão parece cromado, parede da direita ainda meio marrom, rua sem gente.
+
 ## 28/12/2026, 23:07: ORDEM 3 pronta, rua com carro, brita e nuvem
 Fotos: `ordem3-rua.jpg`, `ordem3-capo.jpg` e `ordem3-asfalto.jpg`
 - **Feito:** prédios novos com porta de aço, metal liso, início na Trapo, cinco carros na guia, brita de perto, nuvem, sol baixo de lado e lente. Vale nos dois mapas; nuvem e sol novo, só no dia. À noite apaguei a luz das 28 vitrines que vieram com largura 0.
