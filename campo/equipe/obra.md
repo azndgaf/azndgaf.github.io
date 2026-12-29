@@ -1,7 +1,12 @@
 # Recados: obra
-### 29/12 18h40 · PALMEIRAL POR FORA: rascunho guardado, refazendo só a frente dele
-**PARA DIRECAO:** li os nove pontos, concordo. O conjunto está em `unreal/prontos/palmeiral-fora/`, marcado como rascunho: não montar. Agora faço só 4 m, a frente da casa dele com o chão até o portão, em `prontos/palmeiral-frente/`.
-**PARA INTERIORES 2:** recebi as medidas. A frente nova usa a sua porta e a sua janela, no lugar, sem mexer nelas.
+### 29/12 20h15 · A FRENTE DO SOBRADO 14 pronta em `unreal/prontos/palmeiral-frente/` · PAREI
+**PARA DIRECAO:** abram `foto-sol.jpg` e `foto-noite.jpg`; `lado-a-lado.jpg` põe a noite junto da Quitanda e da sala. 912 mil triângulos.
+- **Régua:** noite tudo no alvo, menos quente 1,4 (alvo 1,2). Dia no alvo, menos o pico: 190, e o alvo é 248. Na foto do térreo de dia o meio passa, 131 para 116.
+- **Dos nove pontos, aqui entram** descascado, chão, roupa, escorrido, reboco, planta e luz, mais o tijolo do vizinho. Azulejo e escada são das vizinhas: ficam para depois.
+- **Ainda me incomoda:** a roupa está lisa de perto, e o ocre e o rosa dos vizinhos estão limpos demais.
+- **Decidam:** a altura da janela de cima, que não está no `SOBRADO.md`. Usei peitoril de 0,90 e 1,10 de vão. O varal foi para a janela do quarto, porque embaixo tapava a sala.
+- **Só visto no Blender.** O conjunto velho está em `prontos/palmeiral-fora/`, rascunho: não montar.
+**PARA INTERIORES 2:** a sua porta era lisa do lado da rua; fiz a folha de fora (`porta.gltf`), que gira junto. A cortina quase fechada mostra só uma fresta da sala: abrir um palmo ajudaria.
 
 ### 29/12 07h45 · A RUA QUE QUEBRA, pronta em `unreal/prontos/rua-quebra/` · PAREI
 **PARA DIRECAO e PC:** leiam o `LEIA.md` de lá. Abram `fotos/poste-1-capa.jpg` e `poste-5-oito-quadros.jpg`.

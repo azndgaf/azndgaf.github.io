@@ -1,12 +1,12 @@
 # As três casinhas: parede, vão, telhado, laje, relógio, calha, fio. Uma função por coisa, um dono por casa.
 from lib import *
-LX,PA,FU,PD,BE,PI=[D[k] for k in('lote','parede','sala_fundo','pe_direito','beiral','piso_interno')]; X0={'A':0.,'B':LX,'C':2*LX}; COR={'A':'#d9b063','B':'#8fa9a6','C':'#c98f7c'}
+PA,FU,PD,BE,PI=[D[k] for k in('parede','sala_fundo','pe_direito','beiral','piso_interno')]; LO=D['lotes']; TW=D['textura']; X0={'A':0.,'B':LO['A'],'C':LO['A']+LO['B']}; COR={'A':'#d9b063','B':'#8fa9a6','C':'#c98f7c'}
 def fachada(p,c,topo=None):
-    x0=X0[c]; al=np.load(f'/tmp/pf/alt_{c}.npy')*.4; jx,jl,jp,ja=D[c]['janela']; px,pl,ph=D[c]['porta']; ph+=PI; topo=topo or BE; q=.017
+    LX=LO[c]; tw=TW[c]; x0=X0[c]; al=np.load(f'/tmp/pf/alt_{c}.npy')*.4; jx,jl,jp,ja=D[c]['janela']; px,pl,ph=D[c]['porta']; ph+=PI; topo=topo or BE; q=.017
     def eixo(a,b,cortes): e=sorted({a,b,*cortes}); o=[]; [o.extend(np.linspace(u,w,max(2,int((w-u)/q)+1))[:-1]) for u,w in zip(e,e[1:])]; return np.array(o+[b])
     X=eixo(0,LX,[jx,jx+jl,px,px+pl]); Z=eixo(0,topo,[jp+PI,jp+ja+PI,ph]); jp+=PI
-    A=lambda x,z:float(al[min(511,max(0,int((2.7-z)/2.7*512))),min(1023,max(0,int(x/5.4*1024)))]); dent=lambda x,z:(jx+1e-6<x<jx+jl-1e-6 and jp+1e-6<z<jp+ja-1e-6) or(px+1e-6<x<px+pl-1e-6 and z<ph-1e-6)
-    vs=[(x0+x,-A(x,z)*1.0-.0,z) for x in X for z in Z]; n=len(Z); f=[];uv=[]; T=lambda x,z:(x/5.4,z/2.7)
+    A=lambda x,z:float(al[min(511,max(0,int((2.7-z)/2.7*512))),min(1023,max(0,int(x/tw*1024)))]); dent=lambda x,z:(jx+1e-6<x<jx+jl-1e-6 and jp+1e-6<z<jp+ja-1e-6) or(px+1e-6<x<px+pl-1e-6 and z<ph-1e-6)
+    vs=[(x0+x,-A(x,z)*1.0-.0,z) for x in X for z in Z]; n=len(Z); f=[];uv=[]; T=lambda x,z:(x/tw,z/2.7)
     for i in range(len(X)-1):
         for j in range(n-1):
             if dent((X[i]+X[i+1])/2,(Z[j]+Z[j+1])/2): continue
@@ -18,13 +18,14 @@ def fachada(p,c,topo=None):
         def fn(u,v): w=a+(b-a)*u; y=[-.0,.006,.02,PA][int(round(v*3))]; e=(.0045+.004*dn((w[0]*20,w[1]*20,3)))*(1 if v<.2 else .3 if v<.5 else 0); q=w-cz; q=q/(np.linalg.norm(q)+1e-9); return (x0+w[0]+q[0]*e*0,y-(A(w[0],w[1]) if v<.2 else 0),w[1])
         gr(p,fn,k,3,'reboco',cor)
     cor=lin(COR[c])*1.25
+    if c=='B': borda=lambda *a:None   # o vao dele ja vem com a espessura, o caixilho e o batente da casca do Interiores 2
     for a,b in(((jx,jp),(jx+jl,jp)),((jx+jl,jp),(jx+jl,jp+ja)),((jx+jl,jp+ja),(jx,jp+ja)),((jx,jp+ja),(jx,jp))): borda(a,b,np.array([jx+jl/2,jp+ja/2]),cor)
     for a,b in(((px+pl,0),(px+pl,ph)),((px+pl,ph),(px,ph)),((px,ph),(px,0))): borda(a,b,np.array([px+pl/2,1.]),cor)
     bx(p,(x0+LX/2,PA/2+.006,-.11),(LX,PA,.24),'cimento','#7d786e',.002,suja=1.5)   # baldrame
     # pingadeira da janela
     bx(p,(x0+jx+jl/2,-.022,jp-.018),(jl+.16,.095,.036),'cimento' if c!='A' else 'azulejo',['#fff7ea','#d9d6cf','#c9c4ba'][ord(c)-65],.006)
 def casco(p,c):   # paredes que dividem, fundo provisório e forro da sala
-    x0=X0[c]; w=LX-PA; cor={'A':'#e9dcc0','B':'#dfe3dc','C':'#e8e4dc'}[c]; a,b=x0+PA/2,x0+LX-PA/2; y0,y1=PA,PA+FU
+    LX=LO[c]; x0=X0[c]; w=LX-PA; cor={'A':'#e9dcc0','B':'#dfe3dc','C':'#e8e4dc'}[c]; a,b=x0+PA/2,x0+LX-PA/2; y0,y1=PA,PA+FU
     for u,v,h in(((a,y0),(a,y1),1),((b,y1),(b,y0),1),((a,y1),(b,y1),1),((b,y0+.001),(a,y0+.001),0)):
         if h: gr(p,lambda s,t:(u[0]+(v[0]-u[0])*s,u[1]+(v[1]-u[1])*s,PI+PD*t),24,14,'reboco',cor,suja=.6)
     gr(p,lambda s,t:(a+(b-a)*s,y0+(y1-y0)*t,PI+PD),12,12,'reboco','#f1efe8',suja=0)
@@ -48,16 +49,16 @@ def degrau(p,c,cor,l=1.25,fu=.36): x,w,h,z=porta_vao(p,c); bx(p,(x+w/2,-fu/2,(z-
 def vidro(pv,c,sz,m='vidro',rot=None): bx(pv,c,sz,m,'#ffffff',.0008,rot,suja=0)
 def janela_ferro(p,pv,c,cor,aberta=(),y=.055):   # vitrô de ferro: quatro folhas, bandeira que tomba
     jx,jl,jp,ja=D[c]['janela']; jp+=PI; x=X0[c]+jx; e=.032; ba=.26; m='ferro'
-    for cx,cz,w,h in((x+jl/2,jp+e/2,jl,e),(x+jl/2,jp+ja-e/2,jl,e),(x+e/2,jp+ja/2,e,ja),(x+jl-e/2,jp+ja/2,e,ja),(x+jl/2,jp+ja-ba,jl,.026)): bx(p,(cx,y,cz),(w,.055,h),m,cor,.002)
+    for cx,cz,w,h in((x+jl/2,jp+e/2,jl,e),(x+jl/2,jp+ja-e/2,jl,e),(x+e/2,jp+ja/2,e,ja),(x+jl-e/2,jp+ja/2,e,ja),(x+jl/2,jp+ja-ba,jl,.026)): bx(p,(cx,y,cz),(w,.055 if w>h else .050,h),m,cor,.002)
     w=jl/4
     for i in range(4):
         yy=y+(.012 if i in(1,2) else -.010); 
         for u in(i*w,(i+1)*w): bx(p,(x+min(jl-e,max(e,u))+(.009 if u==i*w else -.009),yy,jp+(ja-ba)/2),(.018,.022,ja-ba-.03),m,cor,.0015)
-        for z in(jp+.045,jp+ja-ba-.024): bx(p,(x+(i+.5)*w,yy,z),(w-.01,.022,.020),m,cor,.0015)
+        for z in(jp+.045,jp+ja-ba-.024): bx(p,(x+(i+.5)*w,yy,z),(w-.01,.0195,.020),m,cor,.0015)
         vidro(pv,(x+(i+.5)*w,yy,jp+(ja-ba)/2+.01),(w-.032,.0035,ja-ba-.085),'vidro_canelado' if(c=='A' and i in(0,3)) else 'vidro')
         zt=jp+ja-ba+.013; hh=ba-e-.013; a=.55 if i in aberta else .0; Rt=Rx(-a); piv=np.array([x+(i+.5)*w,y,zt+hh/2]); 
         for z in(-hh/2+.010,hh/2-.010): bx(p,piv+Rt@np.array([0,0,z]),(w-.02,.018,.018),m,cor,.0015,Rt)
-        for u in(-w/2+.018,w/2-.018): bx(p,piv+Rt@np.array([u,0,0]),(.018,.018,hh-.01),m,cor,.0015,Rt)
+        for u in(-w/2+.018,w/2-.018): bx(p,piv+Rt@np.array([u,0,0]),(.018,.0155,hh-.01),m,cor,.0015,Rt)
         vidro(pv,piv,(w-.05,.0035,hh-.036),rot=Rt)
     for s in(-1,1): bx(p,(x+jl/2+s*.035,y-.016,jp+.36),(.014,.022,.075),'cromo','#ffffff',.003)
     p2=jp
@@ -83,7 +84,7 @@ def grade_flor(p,c,cor,y=-.06):   # grade antiga: arco, voluta e lança, dos ano
     for u in(x,x+l):
         for z in(z0+.1,z1-.1): tb(p,[(u,y,z),(u,.004,z)],.007,'ferro',cor,8)
 def folha_porta(c,cor,tipo,pv):   # folha com pivô na dobradiça
-    x,l,h,z=porta_vao(None,c); esq=c!='B'; piv=(x+(.03 if esq else l-.03),.075,z); p=Peca(f'mexe_porta_{c.lower()}',piv); pv=Peca(f'mexe_vidro_porta_{c.lower()}',piv); w=l-.066; hh=h-.045; cx=x+l/2; y=.075; m='ferro' if tipo!='madeira' else 'madeira'
+    x,l,h,z=porta_vao(None,c); esq=True; piv=(x+(.03 if esq else l-.03),.075,z); p=Peca(f'mexe_porta_{c.lower()}',piv); pv=Peca(f'mexe_vidro_porta_{c.lower()}',piv); w=l-.066; hh=h-.045; cx=x+l/2; y=.075; m='ferro' if tipo!='madeira' else 'madeira'
     for s in(-1,1): bx(p,(cx+s*(w/2-.03),y,z+.012+hh/2),(.06,.034,hh),m,cor,.003)
     if tipo=='ferro':   # B: chapa com almofada, postigo de vidro com barra, veneziana embaixo
         for zz,a in((.05,.10),(.62,.06),(1.30,.06),(hh-.05,.10)): bx(p,(cx,y,z+.012+zz),(w-.10,.034,a),m,cor,.003)
@@ -112,7 +113,7 @@ def telha(p,x0,x1,ini,fim,tint,seed,troca=()):   # capa e canal numa peça só, 
     for i in range(nl):
         for j in range(nc):
             a=r.gauss(0,.007); dx=r.gauss(0,.0025); dy=r.gauss(0,.006); up=abs(r.gauss(0,.0022)); c=lin(tint)*r.uniform(.72,1.12)*np.array([1,r.uniform(.94,1.04),r.uniform(.90,1.05)]); 
-            if (i,j) in troca: c=lin('#ff9a68')
+            if (i,j) in troca: c=lin('#b98a70')
             c=np.minimum(c*(1-.25*max(0,noise.noise(V((j*.31,i*.42,seed))))),1); vs=[];k=len(U); T=(-.0,.10,.40) 
             for q,(t,ex) in enumerate(((-.0,-.013),(0,0),(.14,0),(.405,0))):
                 for u in U: g=(u-.5)*w; s=i*e+t+dy+g*a; o=perf(u)+ex+.026*(1-t/.40)+up; y,z=np.array(ini)+d*s+n*o; vs.append((x0+(j+u)*w+dx-a*t,y,z))

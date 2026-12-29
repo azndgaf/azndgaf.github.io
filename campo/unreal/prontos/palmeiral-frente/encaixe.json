@@ -1,0 +1,33 @@
+{
+ "leia": "A sala da casa 14 e a do Interiores 2, sem mudar nada. Some esta origem ao lugar de tudo o que esta em prontos/palmeiral (gltf, soltos, luzes, portas, colisao). Metros, eixos do glTF, sem giro.",
+ "no": "encaixe_sala",
+ "arquivo": "parede.gltf",
+ "origem": [
+  0.075,
+  0.1,
+  -0.15
+ ],
+ "unreal_cm": [
+  7.5,
+  -15.0,
+  10.0
+ ],
+ "pasta": "campo/unreal/prontos/palmeiral",
+ "porta_por_fora": "porta.gltf gira junto com porta_rua, mesmo pivo (.406, .10, -.115): a folha dele e lisa do lado da rua",
+ "vem_de_la": "porta da rua, batente, janela, vidro, cortina, parede de dentro e luzes",
+ "nao_ligar": [
+  "poste_da_rua: era provisoria"
+ ],
+ "luz": {
+  "nome": "lampada_da_porta",
+  "pos": [
+   0.775,
+   2.345,
+   0.13
+  ],
+  "lumens": 810,
+  "kelvin": 3000,
+  "raio_m": 0.03,
+  "acende": "aceso_porta"
+ }
+}

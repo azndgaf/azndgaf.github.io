@@ -10,14 +10,14 @@ sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 def lin(h): h=h.lstrip('#'); c=np.array([int(h[i:i+2],16)/255 for i in(0,2,4)]); return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def normal(h,px): gx=(np.roll(h,-1,1)-np.roll(h,1,1))/(2*px); gy=(np.roll(h,1,0)-np.roll(h,-1,0))/(2*px); n=np.dstack([-gx,-gy,np.ones_like(h)]); return ((n/np.linalg.norm(n,axis=2,keepdims=True)*.5+.5)*255+.5).astype('u1')
 def poe(nome,cor,h,rug,px,ao=None,met=None,q=90):
-    s=np.clip(cor,0,1); s=np.where(s<=.0031308,s*12.92,1.055*s**(1/2.4)-.055); w=lambda k,a:cv2.imwrite(f'{S}/T_pf_{nome}_{k}.jpg',a[...,::-1],[1,q]); z=np.zeros_like(h); ao=np.ones_like(h) if ao is None else ao; w('cor',(s*255+.5).astype('u1')); w('normal',normal(h,px)); w('orm',(np.clip(np.dstack([ao,rug,z if met is None else met]),0,1)*255).astype('u1')); print(nome,s.shape,flush=True)
+    s=np.clip(cor,0,1); s=np.where(s<=.0031308,s*12.92,1.055*s**(1/2.4)-.055); w=lambda k,a:cv2.imwrite(f'{S}/T_pf_{nome}_{k}.jpg',(cv2.resize(a,(4096,2048),interpolation=cv2.INTER_CUBIC) if nome=='fachada_b' else a)[...,::-1],[1,q]); z=np.zeros_like(h); ao=np.ones_like(h) if ao is None else ao; w('cor',(s*255+.5).astype('u1')); w('normal',normal(h,px)); w('orm',(np.clip(np.dstack([ao,rug,z if met is None else met]),0,1)*255).astype('u1')); print(nome,s.shape,flush=True)
 mix=lambda a,b,m:a*(1-m[...,None])+b*m[...,None]
 quer=lambda n:so is None or n in so
 def tijolos(R,sh,px,cb=(.19,.19),junta=.012):   # bloco baiano assentado: cor, altura
     H,W=sh; y,x=np.mgrid[0:H,0:W]*px; fy=y/(cb[1]+junta); i=np.floor(fy); fx=(x+(i%2)*.10)/(cb[0]+junta); j=np.floor(fx); u=(fx-j)*(cb[0]+junta); v=(fy-i)*(cb[1]+junta); d=np.minimum(np.minimum(u,cb[0]+junta-u),np.minimum(v,cb[1]+junta-v))-junta/2; t=sm(-.001,.003,d+.0012*fbm(R,sh,14,3)); k=(np.sin(i*127.1+j*311.7)*43758.5)%1; ris=.5+.5*np.cos(v*2*np.pi/.0165); b=lin('#a2644a')*np.ones((H,W,1)); b=b*(.72+.55*k)[...,None]*(1+.13*fbm(R,sh,24,4))[...,None]; b=mix(b,lin('#8a8377')*np.ones((H,W,1))*(1+.12*fbm(R,sh,6,3))[...,None],1-t); return b,t*.006+t*ris*.0012+(1-t)*.0012*fbm(R,sh,5,3),t
 def fachada(casa):
     P={'A':dict(sem=11,novo='#d9b063',velho='#b7c2a4',desc=.36,barra=None,fuligem=.55),'B':dict(sem=23,novo='#8fa9a6',velho='#c9b48a',desc=.10,barra='#33484d',fuligem=.40),'C':dict(sem=37,novo='#c98f7c',velho='#a9a59a',desc=.62,barra=None,fuligem=.6)}[casa]
-    R=np.random.default_rng(P['sem']); W,H=4096,2048; px=5.4/W; sh=(H,W); y,x=np.mgrid[0:H,0:W].astype('f4'); x*=px; z=2.7-y*px; m=D[casa]; jx,jl,jp,ja=m['janela']; px0,pl,ph=m['porta']
+    R=np.random.default_rng(P['sem']); W,H=4096,2048; px=D['textura'][casa]/W; H=int(round(2.7/px)); sh=(H,W); y,x=np.mgrid[0:H,0:W].astype('f4'); x*=px; z=2.7-y*px; m=D[casa]; jx,jl,jp,ja=m['janela']; px0,pl,ph=m['porta']
     g0,g1,g2,g3=fbm(R,sh,420,4),fbm(R,sh,120,5),fbm(R,sh,34,4),fbm(R,sh,9,3); gr=ru(R,sh,.8)
     # massa: desempenadeira em arco, areia
     arco=ru(R,sh,(5,60))*.5+ru(R,sh,(40,9))*.3; plas=.0011*g0+.0007*g1+.00009*arco+.00016*g3+.00009*gr; cplas=lin('#8d867b')*np.ones((H,W,1))*(1+.10*g1+.07*g2+.05*gr)[...,None]
@@ -30,7 +30,7 @@ def fachada(casa):
         pts=np.array([[(a/px),(2.7-b)/px] for a,b in L]); [cv2.line(tr,tuple(int(v*8) for v in p),tuple(int(v*8) for v in q_),1.,1 if k>len(pts)*.5 else 2,cv2.LINE_AA,3) for k,(p,q_) in enumerate(zip(pts,pts[1:]))]
     trs=gf(tr,9); tr=np.clip(gf(tr,.8)*1.6,0,1)
     # umidade que sobe do chão
-    um=.34+.16*ru(R,sh,(900,170))+.10*ru(R,sh,(900,45))+.05*g2; um+=.32*np.exp(-((x-(4.62 if casa!='C' else .12))/.22)**2); molh=1-sm(um-.10,um+.04,z); sal=np.exp(-((z-um-.03)/.035)**2)*sm(-.3,.9,g2+.5*g3)
+    um=.34+.16*ru(R,sh,(900,170))+.10*ru(R,sh,(900,45))+.05*g2; um+=.32*np.exp(-((x-{'A':4.62,'B':6.02,'C':.12}[casa])/.22)**2); molh=1-sm(um-.10,um+.04,z); sal=np.exp(-((z-um-.03)/.035)**2)*sm(-.3,.9,g2+.5*g3)
     # o que se soltou: tinta nova, depois a velha, depois o reboco
     base=.62*g1+.42*g2+.20*g3+.06*gr; onde=-1.75+P['desc']*1.1+(1.15 if casa=='B' else 1.55)*np.exp(-(z/ (um+.12))**2)+1.2*trs*3+.55*np.exp(-((z-2.62)/.10)**2)
     t1=base+onde; sol1=sm(.0,.035,t1); sol2=sm(.42,.46,t1+.25*g2); sol3=sm(1.62,1.66,t1+.35*g1) if casa!='A' else np.zeros(sh)
@@ -39,7 +39,7 @@ def fachada(casa):
     rolo=ru(R,sh,(260,16))*.6+ru(R,sh,(380,38))*.5; casca=ru(R,sh,1.9)
     tn=1+.045*g0+.035*rolo+.03*g2
     if casa=='B':   # ele mesmo pintou: rolo falha perto do beiral e nas quinas, retoque de outro lote
-        fal=sm(.15,.75,.9*ru(R,sh,(30,70))+.55*casca+1.7*(z-2.50)/.12); sol1=np.maximum(sol1,fal*.92*(z>2.36)); ret=sm(-.05,.03,.16-np.hypot((x-2.75)*.9,(z-1.72)*.7)+.03*g2); tn=tn*(1-.10*ret)
+        fal=sm(.15,.75,.9*ru(R,sh,(30,70))+.55*casca+1.7*(z-2.50)/.12); sol1=np.maximum(sol1,fal*.92*(z>2.36)); ret=sm(-.05,.03,.16-np.hypot((x-4.15)*.9,(z-1.72)*.7)+.03*g2); tn=tn*(1-.10*ret)
     if casa=='C': tn*=(1-.13*sm(-.1,.1,x-3.55+.10*g1+.05*rolo))      # parou a tinta no meio: segunda demão só num lado
     cor=novo*tn[...,None]; hc=.00030*(1-sol1)+.00005*casca*(1-sol1)+.00022*bd*(1-sol1); rug=.70+.05*g2*.5-.03*rolo*.3
     if P['barra']:
@@ -53,12 +53,12 @@ def fachada(casa):
     mof=sm(.35,1.3,g2+.6*g3+1.3*np.exp(-np.maximum(2.7-z,0)/.16)-.35)*sm(2.2,2.66,z)*.8; cor=mix(cor,lin('#2a2c26')*np.ones((H,W,1)),mof*.75)
     # umidade, salitre, limo e barro que a chuva espirra
     cor=cor*(1-.48*molh)[...,None]; rug=rug-.16*molh; cor=mix(cor,lin('#cfc9bb')*np.ones((H,W,1)),np.clip(sal*.55,0,.6)); alt+=sal*.0005*np.clip(g3,0,2)
-    li=sm(.2,1.2,g2+.5*g3+1.8*np.exp(-z/.10)-.6)*np.exp(-z/.20); cor=mix(cor,lin('#3e4a2a')*np.ones((H,W,1)),np.clip(li*.75,0,.8)); P2=R.random((5200,2))*[5.4,1]; zb=R.exponential(.075,5200); r=R.uniform(.0008,.0050,5200)
+    li=sm(.2,1.2,g2+.5*g3+1.8*np.exp(-z/.10)-.6)*np.exp(-z/.20); cor=mix(cor,lin('#3e4a2a')*np.ones((H,W,1)),np.clip(li*.75,0,.8)); P2=R.random((5200,2))*[D['textura'][casa],1]; zb=R.exponential(.075,5200); r=R.uniform(.0008,.0050,5200)
     bar=np.zeros(sh,'f4'); [cv2.circle(bar,(int(a/px*8),int((2.7-b)/px*8)),int(c/px*8),1.,-1,cv2.LINE_AA,3) for (a,_),b,c in zip(P2,zb,r) if b<.6]; bar=np.clip(gf(bar,.7)+np.exp(-z/.055)*.75*(1+.3*g2),0,1); cor=mix(cor,lin('#5a4634')*np.ones((H,W,1))*(1+.1*g3)[...,None],bar*.62); rug=rug*(1-bar*.5)+.95*bar*.5
     # mão perto da maçaneta, mais escuro e liso
     mao=np.exp(-(((x-(px0+pl+.12))/.10)**2+((z-1.08)/.22)**2))*(.6+.3*g2)+np.exp(-(((x-(px0-.10))/.08)**2+((z-1.25)/.18)**2))*(.5+.3*g2); mao=np.clip(mao,0,1); cor*=(1-.22*mao)[...,None]; rug-=.18*mao
     if casa=='B':   # remendo de massa em volta do cano novo do relógio
-        rm=sm(-.02,.012,.052-np.abs(x-4.42-.010*g1)-.004*g3)*sm(1.25,1.30,z); cor=mix(cor,cplas*.92,rm); rug=rug*(1-rm)+.93*rm; alt+=rm*(.0016+.0006*arco)
+        rm=sm(-.02,.012,.052-np.abs(x-5.82-.010*g1)-.004*g3)*sm(1.25,1.30,z); cor=mix(cor,cplas*.92,rm); rug=rug*(1-rm)+.93*rm; alt+=rm*(.0016+.0006*arco)
     cor=mix(cor,cor*.12,tr*.95); alt-=tr*.0030
     ao=1-.45*tr-.25*bd*sol1; poe('fachada_'+casa.lower(),cor,alt,np.clip(rug,.22,1),px,ao); np.save(f'/tmp/pf/alt_{casa}.npy',cv2.resize(alt-.00009*gr,(1024,512),interpolation=cv2.INTER_AREA))
 for c in 'ABC': quer('fachada_'+c.lower()) and fachada(c)

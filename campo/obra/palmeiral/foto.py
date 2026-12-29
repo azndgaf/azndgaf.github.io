@@ -4,6 +4,8 @@ AQ=os.path.dirname(os.path.abspath(__file__)); O=os.path.abspath(AQ+'/../../unre
 bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; de={}
 for g in sorted(glob.glob(O+'*.gltf')):
     a=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=g); [de.__setitem__(o.name,os.path.basename(g)[:-5]) for o in set(bpy.data.objects)-a]
+# a sala dele: os arquivos do Interiores 2, no lugar que o encaixe diz
+sys.path.insert(0,AQ); from sala import poe_sala; poe_sala(O,noite)
 FORA={'casas','patio','plantas','mexe','soltos','fundo'}
 def dois(m): pass
 feito={}
@@ -53,15 +55,15 @@ for l in J['luzes']:
     if noite or l['dia']: x,y,z=l['pos']; p=(x,-z,y); a=l.get('alvo'); luz(p,l['watts_blender']*(1 if noite else .5),l['cor'],l['raio'],(a[0],-a[2],a[1]) if a else None,l.get('tipo','POINT'),l.get('angulo'))
 if noite:   # chuva: risca só onde há lâmpada; pingo que bate; fio d'água do beiral
     R=random.Random(4); vs=[];f=[]
-    CP=[(13.9,-5.5),(.35,-4.9)]
+    CP=[(14.6,-5.6),(1.0,-4.9)]
     def ris(x,y,z,l,w,dx=.02):
         if min(math.hypot(x-a,y-b) for a,b in CP)<2.2: return
         b=len(vs); vs.extend([(x-w,y,z),(x+w,y,z),(x+w+dx,y+.004,z+l),(x-w+dx,y+.004,z+l)]); f.append((b,b+1,b+2,b+3))
-    for _ in range(9000): ris(R.uniform(-6,17),R.uniform(-7.4,-1.1),R.uniform(.1,5.0),R.uniform(.05,.15),.0008)
-    for k in range(230): x=R.uniform(-.05,9.5); ris(x,-.60+R.gauss(0,.006),R.uniform(.05,2.45),R.uniform(.015,.05),.0009,0)
-    for k in range(120): x=R.uniform(9.6,14.4); ris(x,-.63,R.uniform(.05,2.6),R.uniform(.015,.05),.0009,0)
+    for _ in range(9000): ris(R.uniform(-6,18.4),R.uniform(-7.4,-1.1),R.uniform(.1,5.0),R.uniform(.05,.15),.0008)
+    for k in range(230): x=R.uniform(-.05,10.9); ris(x,-.60+R.gauss(0,.006),R.uniform(.05,2.45),R.uniform(.015,.05),.0009,0)
+    for k in range(120): x=R.uniform(11.,15.8); ris(x,-.63,R.uniform(.05,2.6),R.uniform(.015,.05),.0009,0)
     me=bpy.data.meshes.new('chuva'); me.from_pydata(vs,[],f); o=bpy.data.objects.new('chuva',me); s.collection.objects.link(o); m=bpy.data.materials.new('chuva'); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Transmission Weight'].default_value=1; b.inputs['Roughness'].default_value=.05; b.inputs['IOR'].default_value=1.33; b.inputs['Alpha'].default_value=.55; me.materials.append(m)
-CAM={'0':((13.9,-5.5,1.62),(5.6,-.2,1.45),35),'1':((.35,-4.9,1.62),(7.6,-.1,1.42),35),'2':((7.35,-6.6,1.60),(7.25,0,1.62),35),'3':((10.4,-3.1,1.55),(13.0,-.3,1.35),35),'4':((3.9,-3.3,1.55),(1.9,0,1.35),35),'5':((6.9,-2.7,1.5),(5.75,0,1.35),35)}
+CAM={'0':((14.6,-5.6,1.62),(6.5,-.2,1.45),35),'1':((1.0,-4.9,1.62),(8.6,-.1,1.42),35),'2':((7.35,-6.6,1.60),(7.25,0,1.62),35),'3':((11.8,-3.1,1.55),(14.4,-.3,1.35),35),'4':((3.9,-3.3,1.55),(1.9,0,1.35),35),'5':((6.9,-2.7,1.5),(5.75,0,1.35),35)}
 if os.path.exists(AQ+'/cam.json'): CAM.update(json.load(open(AQ+'/cam.json')))
 k=bpy.data.objects.new('c',bpy.data.cameras.new('c')); s.collection.objects.link(k); s.camera=k; k.data.clip_start=.02
 for q in quais.split(','): P,A,l=CAM[q]; k.location=P; k.rotation_euler=(V(A)-V(P)).to_track_quat('-Z','Y').to_euler(); k.data.lens=l; s.render.filepath=f'/tmp/pf/{modo}_{q}.png'; bpy.ops.render.render(write_still=True); print('FOTO',modo,q,flush=True)

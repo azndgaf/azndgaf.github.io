@@ -1,7 +1,7 @@
 import sys,pickle; from coisas import *
 bpy.ops.wm.read_factory_settings(use_empty=True); r=random.Random(3); ALT={}
 fix={c:Peca('casa_'+c.lower()) for c in 'ABC'}; vid={c:Peca('vidro_casa_'+c.lower()) for c in 'ABC'}; tel=Peca('telhado'); fios=Peca('fios'); pat=Peca('patio'); pla=Peca('plantas'); 
-for c in 'ABC': fachada(fix[c],c); casco(fix[c] if c!='B' else Peca('miolo_b_casca_provisoria'),c)
+for c in 'ABC': fachada(fix[c],c); c!='B' and casco(fix[c],c)
 A,B,C=fix['A'],fix['B'],fix['C']; xb,xc=X0['B'],X0['C']
 # ===== A: dona da casa há quarenta anos. Azulejo, planta, grade de flor, tudo no lugar
 soleira(A,'A','#a5523c'); degrau(A,'A','#9a4a36',1.35,.40); batente(A,'A','#b07a52','madeira'); folha_porta('A','#e0a878','madeira',vid['A']); janela_ferro(A,vid['A'],'A','#f0ead9',(1,)); grade_flor(A,'A','#2f5a45')
@@ -13,10 +13,10 @@ def azul(x0,x1,z0,z1,pula=()):   # azulejo assentado um a um, 15 x 15, dois caí
             cx,cz=x0+w*(i+.5),z0+h*(j+.5); uv=((i%4)*.25,1-((m-1-j)%4+1)*.25); rot=Ry(r.gauss(0,.006))@Rx(r.gauss(0,.006)); k=.94+.12*r.random(); y=-.011-r.uniform(0,.0012); vs=np.array([(-w/2+.001,0,-h/2+.001),(w/2-.001,0,-h/2+.001),(w/2-.001,0,h/2-.001),(-w/2+.001,0,h/2-.001)])@rot.T; A.add(np.r_[vs+[cx,y,cz],vs+[cx,.012,cz]],[(0,1,2,3),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],'azulejo',lin('#ffffff')*k,[[(uv[0],uv[1]),(uv[0]+.25,uv[1]),(uv[0]+.25,uv[1]+.25),(uv[0],uv[1]+.25)]]+[[(uv[0]+.002,uv[1]+.002)]*4]*4,False,.35)
 azul(.0,.60,.0,1.20,((2,1),)); azul(1.45,4.80,.0,1.05,((9,0),(10,0),(17,3)))
 for a,b in((.0,.60),(1.45,4.80)): bx(A,((a+b)/2,-.013,(1.215 if a<1 else 1.065)),(b-a,.030,.026),'cimento','#2f5674',.006)
-letra(A,'12',(0,0),.085,lambda u,w:(1.72+u,-.0135,1.62+w),'casca','#234a66','cinzel-600-normal'); bx(A,(1.72,-.008,1.62),(.17,.010,.15),'casca','#ece6d6',.003)
+letra(A,'6',(0,0),.085,lambda u,w:(1.72+u,-.0135,1.62+w),'casca','#234a66','cinzel-600-normal'); bx(A,(1.72,-.008,1.62),(.17,.010,.15),'casca','#ece6d6',.003)
 # ===== B: ele. Pintou sozinho, conserta, não enfeita
-soleira(B,'B','#b9b4aa'); degrau(B,'B','#b5b0a6',.96,.36); batente(B,'B','#2f3d42'); folha_porta('B','#3f525a','ferro',vid['B']); janela_ferro(B,vid['B'],'B','#d9dcd8',(0,2)); grade_reta(B,'B','#34434a')
-letra(B,'14',(0,0),.13,lambda u,w:(xb+2.88+u,-.0012-.0,1.60+w),'casca','#26343a','goldman-700-normal',gasto=.75,s=3,passo=.012)
+soleira(B,'B','#b9b4aa'); degrau(B,'B','#b5b0a6',.96,.36); grade_reta(B,'B','#34434a')
+letra(B,'7',(0,0),.15,lambda u,w:(xb+1.68+u,-.0012-.0,1.66+w),'casca','#26343a','goldman-700-normal',gasto=.75,s=3,passo=.012)
 # ===== C: casal novo, obra parada. Alumínio com o plástico, laje, bloco aparente
 soleira(C,'C','#a8a196'); bx(C,(xc+D['C']['porta'][0]+.40,-.17,.035),(1.0,.30,.07),'cimento','#a39c90',.012); bx(C,(xc+D['C']['porta'][0]+.42,-.30,.018),(.6,.10,.036),'madeira','#b9a78c',.004,Rz(.05)); batente(C,'C','#e8e9e8','casca'); folha_porta('C','#eceeec','lambri',vid['C'])
 def janela_alu(p,pv,c,y=.06):
@@ -31,13 +31,13 @@ def janela_alu(p,pv,c,y=.06):
     P=lambda u,w:(x+.34+u,y-.0215,jp+.50+w); gr(p,lambda u,v:(x+.27+.14*u,y-.0206-.0,jp+.45+.10*v),2,2,'pano','#e6e2d4',suja=.2); letra(p,'8 mm',(0,.02),.030,P,'casca','#b0242a'); letra(p,'TEMPERADO',(0,-.018),.018,P,'casca','#333333',larg=.12)
     for z in(jp+.0195,jp+ja-.0195): gr(p,lambda u,v:(x+.10+(jl-.35)*u,y-.0462-.0012*abs(dn((u*30,1,z*9))),z-.017+.034*v),50,2,'casca','#4f86bd',suja=.2)
 janela_alu(C,vid['C'],'C'); [bx(C,(xc+D['C']['janela'][0]+a,.02,D['C']['janela'][2]+PI+b),(.10+.05*k,.05,.035),'casca','#d8b96a',.014) for k,(a,b) in enumerate(((-.0,.3),(1.60,.62),(.9,1.05)))]
-gr(C,lambda u,v:(xc+.16+.34*u,-.0035-.0012*dn((u*9,v*9,2)),1.34+.24*v),14,10,'cimento','#8a8479'); letra(C,'16',(0,0),.15,lambda u,w:(xc+.33+u,-.0075,1.455+w),'casca','#f2efe6','caveat-brush-400-normal' if os.path.exists(LET+'caveat-brush-400-normal.ttf') else 'hammersmith-one-400-normal',gasto=.55,s=5,passo=.012)
+gr(C,lambda u,v:(xc+.16+.34*u,-.0035-.0012*dn((u*9,v*9,2)),1.34+.24*v),14,10,'cimento','#8a8479'); letra(C,'8',(0,0),.15,lambda u,w:(xc+.33+u,-.0075,1.455+w),'casca','#f2efe6','caveat-brush-400-normal' if os.path.exists(LET+'caveat-brush-400-normal.ttf') else 'hammersmith-one-400-normal',gasto=.55,s=5,passo=.012)
 # ===== telhado de A e B, laje de C
 y0,z0=-.47,2.625; ti=22*pi/180; y1=3.72; z1=z0+(y1-y0)*math.tan(ti)
-telha(tel,-.10,4.80,(y0,z0),(y1,z1),'#c9b2a2',1,((2,7),(3,15),(6,20))); telha(tel,4.80,9.52,(y0,z0),(y1,z1),'#f0d8c8',2,()); telha(tel,-.10,9.52,(2*y1-y0,z0),(y1,z1),'#c9b2a2',3); cumeeira(tel,-.10,9.52,y1,z1+.02,'#c9b2a2',4); ripas(tel,-.08,9.52,(y0+.02,z0-.005),(y1,z1-.005))
-for a,b,c in((-.075,4.80,'A'),(4.80,9.60,'B')): bx(tel,((a+b)/2,PA/2+.0,BE+.035),(b-a,PA-.004,.075),'reboco',lin(COR[c])*1.1,.004); bx(tel,((a+b)/2,y0+.045,z0-.055),(b-a-.01,.022,.12),'madeira','#8c6a4c' if c=='A' else '#d9d9d2',.003)
-gr(tel,lambda u,v:(-.0755,8.0*u,(0+ (z0+.02+ (min(8*u,2*y1-8*u)+.47)*math.tan(ti))*v)),60,30,'reboco','#b8a67c'); gr(tel,lambda u,v:(-.075+9.67*u,7.45,2.75*v),10,4,'reboco','#a9a294')
-gutA=Peca('calhas'); calha(gutA,gutA,-.06,4.74,y0-.075,z0-.055,'zinco','#ffffff',.10,1,.012); calha(gutA,gutA,4.86,9.50,y0-.075,z0-.055,'casca','#e4e2da',9.42,2,.03)
+telha(tel,-.10,4.80,(y0,z0),(y1,z1),'#c9b2a2',1,((2,7),(3,15),(6,20))); telha(tel,4.80,10.92,(y0,z0),(y1,z1),'#f0d8c8',2,()); telha(tel,-.10,10.92,(2*y1-y0,z0),(y1,z1),'#c9b2a2',3); cumeeira(tel,-.10,10.92,y1,z1+.02,'#c9b2a2',4); ripas(tel,-.08,10.92,(y0+.02,z0-.005),(y1,z1-.005))
+for a,b,c in((-.075,4.80,'A'),(4.80,11.00,'B')): bx(tel,((a+b)/2,PA/2+.0,BE+.035),(b-a,PA-.004,.075),'reboco',lin(COR[c])*1.1,.004); bx(tel,((a+b)/2,y0+.045,z0-.055),(b-a-.01,.022,.12),'madeira','#8c6a4c' if c=='A' else '#d9d9d2',.003)
+gr(tel,lambda u,v:(-.0755,8.0*u,(0+ (z0+.02+ (min(8*u,2*y1-8*u)+.47)*math.tan(ti))*v)),60,30,'reboco','#b8a67c'); gr(tel,lambda u,v:(-.075+11.07*u,7.45,2.75*v),10,4,'reboco','#a9a294')
+gutA=Peca('calhas'); calha(gutA,gutA,-.06,4.74,y0-.075,z0-.055,'zinco','#ffffff',.10,1,.012); calha(gutA,gutA,4.86,10.90,y0-.075,z0-.055,'casca','#e4e2da',10.82,2,.03)
 [tb(gutA,[(x,y0-.075+.0625*math.cos(a),z0-.0615+.0625*math.sin(a)) for a in np.linspace(pi*.98,2*pi*1.01,16)],.0035,'casca','#20242a',6) for x in(7.10,7.13)]
 la=Peca('laje'); 
 def beira(u,v): x=xc-.02+4.84*u; q=[(0,2.70),(-.0,2.705),(-.0,2.815),(.03,2.82)][int(round(v*3))]; return (x,-.62+q[0]-.006*dn((x*7,q[1]*30,1))-.004*(abs(((x*3.3)%1)-.5)>.47),q[1]+.004*dn((x*3,1,1)))
@@ -60,9 +60,9 @@ for e in(0,.004): gr(la,lambda a,b:O_+u*R0*b*math.cos(2*pi*a)+w*R0*1.08*b*math.s
 tb(la,curva([O_-w*.33+az*.08,O_-w*.25+az*.28,O_+az*.36-w*.03],5),.008,'zinco','#ffffff',8); tor(la,[(0,.022),(.07,.022),(.075,.03),(.10,.03),(.102,0)],O_+az*.36,-V(az),'casca','#d9d8d2',18); bx(la,O_+az*.375-w*.045,(.05,.05,.08),'casca','#d0cfc9',.006)
 ax,ay=xb+2.35,2.55; az_=z0+(ay-y0)*math.tan(ti); tb(tel,[(ax,ay,az_-.1),(ax,ay,az_+2.15)],.0135,'zinco','#ffffff',12); Pz=az_+2.05; tb(tel,[(ax-.62,ay,Pz),(ax+.52,ay,Pz)],.0095,'zinco','#ffffff',8); [tb(tel,[(ax-.60+.105*k,ay-l/2,Pz+.012),(ax-.60+.105*k,ay+l/2,Pz+.012+(.03 if k==7 else 0))],.0042,'zinco','#ffffff',6) for k,l in enumerate((.74,.62,.56,.52,.48,.45,.42,.40,.38,.36,.34))]; bx(tel,(ax-.49,ay,Pz-.03),(.07,.05,.05),'casca','#24262a',.006); fio(tel,[(ax-.49,ay,Pz-.055),(ax-.2,ay-.02,Pz-.13),(ax-.016,ay-.016,Pz-.35),(ax-.016,ay-.016,az_+.30),(ax-.10,ay-.5,az_-.04),(ax-.3,y0-.02,z0+.09),(ax-.33,y0-.145,z0-.06),(ax-.35,y0-.05,z0-.13),(ax-.38,-.03,2.47),(ax-.40,-.014,2.42),(ax-.72,-.014,2.38)],.0034,'#d9d7cf',10)
 # ===== relógio, pontalete e fio
-relogio(A,vid['A'],1.72+2.62,1.50,'41873'); relogio(B,vid['B'],xb+4.42,1.46,'07316'); relogio(C,vid['C'],xc+1.96,1.50,'00452','#d9d9d6'); T=[pontalete(tel,4.34,.42,2.86,4.02),pontalete(tel,xb+4.42,.42,2.86,4.10),pontalete(la,xc+1.96,-.18,2.82,4.35)]
-poste_=np.array([17.2,-3.4,5.6]); multiplex(fios,T[2],poste_,.22); multiplex(fios,T[1],T[2],.14); multiplex(fios,T[0],T[1],.16); multiplex(fios,(-7.5,.6,4.2),T[0],.30)
-for k,(z,c_) in enumerate(((2.555,'#15161a'),(2.535,'#1b1c20'),(2.515,'#2a2b30'))): fio(fios,[(-.05,-.012,z-.02)]+[(x,-.012-.003*k,z-.022*abs(math.sin(x*1.9+k))+.004*r.gauss(0,1)) for x in np.arange(.4,14.4,.45)],.0032,c_,5)
+relogio(A,vid['A'],1.72+2.62,1.50,'41873'); relogio(B,vid['B'],xb+5.82,1.46,'07316'); relogio(C,vid['C'],xc+1.96,1.50,'00452','#d9d9d6'); T=[pontalete(tel,4.34,.42,2.86,4.02),pontalete(tel,xb+5.82,.42,2.86,4.10),pontalete(la,xc+1.96,-.18,2.82,4.35)]
+poste_=np.array([18.6,-3.4,5.6]); multiplex(fios,T[2],poste_,.22); multiplex(fios,T[1],T[2],.14); multiplex(fios,T[0],T[1],.16); multiplex(fios,(-7.5,.6,4.2),T[0],.30)
+for k,(z,c_) in enumerate(((2.555,'#15161a'),(2.535,'#1b1c20'),(2.515,'#2a2b30'))): fio(fios,[(-.05,-.012,z-.02)]+[(x,-.012-.003*k,z-.022*abs(math.sin(x*1.9+k))+.004*r.gauss(0,1)) for x in np.arange(.4,15.8,.45)],.0032,c_,5)
 C0=np.array([xc-.38,-.045,2.30]); 
 for s_ in range(2): tb(fios,[C0+np.array([(.105+.010*math.sin(k*.7+s_)+.004*(k//24))*math.cos(2*pi*k/24+s_),-.006*(k//24)-.012*s_+.006*math.sin(k*1.1),(.125+.010*math.cos(k*.9))*math.sin(2*pi*k/24+s_)]) for k in range(24*5+1)],.0033,'casca','#17181c',5)
 tb(fios,[C0+np.array([.012*math.cos(a),-.02+.030*math.sin(a),.125]) for a in np.linspace(0,6.28,14)[:-1]],.0025,'casca','#c9c9c4',5,True); fio(fios,[C0+np.array([.02,-.02,.13]),(xc-.36,-.03,2.46),(xc-.34,-.014,2.54)],.0033,'#17181c')

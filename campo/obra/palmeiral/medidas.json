@@ -1,5 +1,5 @@
-{"leia":"PROVISORIO: o recado do Interiores 2 ainda nao tem medidas. Quando chegar, troque aqui e rode tudo de novo. Metros. x de cada vao medido da esquerda de quem olha a casa de fora",
- "lote":4.80,"parede":0.15,"sala_fundo":3.45,"pe_direito":2.60,"beiral":2.70,"piso_interno":0.10,
+{"leia":"Metros. x de cada vao medido da esquerda de quem olha a casa de fora. B vem do recado do Interiores 2 (29/12): sala 3,40 + parede 0,12 + quarto 2,53, porta 0,30 a 1,10, janela 2,10 a 3,10. A largura do quarto ainda e provisoria",
+ "lotes":{"A":4.80,"B":6.20,"C":4.80},"textura":{"A":5.4,"B":6.4,"C":5.4},"parede":0.15,"sala_fundo":3.45,"pe_direito":2.60,"beiral":2.70,"piso_interno":0.10,
  "A":{"porta":[0.62,0.80,2.10],"janela":[2.35,1.50,1.10,1.00]},
- "B":{"porta":[3.30,0.80,2.10],"janela":[0.95,1.50,1.10,1.00]},
+ "B":{"porta":[0.375,0.80,2.10],"janela":[2.175,1.00,1.02,1.04]},
  "C":{"porta":[0.75,0.80,2.10],"janela":[2.45,1.60,1.10,1.05]}}
