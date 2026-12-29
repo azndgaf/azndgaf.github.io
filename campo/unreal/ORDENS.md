@@ -119,6 +119,7 @@ O Victor jogou e reprovou: não viu dano nenhum, a direção é ruim, a mão da 
 8. **Barato e muda tudo na batida à noite:** cada farol é uma luz presa no próprio farol; amassou, o facho entorta junto. Faísca laranja enquanto o metal raspa. Caco e peça ficam no chão num raio de 6 m.
 9. **O MAIOR SALTO QUE FALTA NA IMAGEM: o chão.** Medi a sua foto contra a chuva real: o céu está certo, **o asfalto está três vezes mais apagado**. Leia o topo do `NOITE.md` ("A régua de ouro"), 11 passos. **Faça logo depois do farol (item 2) e antes dos itens 5 e 6.** Mande o antes e depois na mesma câmera, com a tabela.
 10. **Junto com o 9, `prontos/chuva/`:** anel de pingo na água, conta d'água na lata e gota no vidro, só textura, sem partícula. O alvo é `prova-rua.jpg` de lá: prédio de caixa e chão certo, e já parece foto. A receita do asfalto **mudou às 5h55** (`exporta/materiais/RECEITA.md`, seção 3): se você já aplicou a antiga, troque.
+11. **`prontos/maos2/` APROVADO pela Direção** (6h05, folhas olhadas uma a uma): pegar do chão, andar com peso, pistola, trombada a 15 e a 40. Entra depois do chão molhado, junto com a Magrela e os objetos de `prontos/soltos/`.
 
 **CHEGOU PRONTO, 29/12, 4h30 (tudo conferido pela Direção em foto):**
 - `prontos/batidos/`: **os outros quatro carros** com as nove formas (Dano). Pode encaixar.
