@@ -1,6 +1,36 @@
 # Saldo do ElevenLabs
 Mais novo em cima. Horario de Brasilia.
 
+## 29/12/2026 01h54 · gravação: filas/11-refaz.json
+- O histórico não abriu: 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission speech_history_read to execute this operation.","status":"missing_permissio
+- 24 arquivos (0 vieram do histórico, sem gastar), 1409 letras pagas, 0 falhas, 0 ficaram para outra rodada.
+- Gasto: **525** créditos (0.37 por letra). **Restam 6374**.
+- Vagas de voz na conta: 0 antes, 0 depois, limite 30.
+
+## 29/12/2026 01h25 · gravação: filas/10-protagonistas.json
+- O histórico não abriu: 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission speech_history_read to execute this operation.","status":"missing_permissio
+- 116 arquivos (0 vieram do histórico, sem gastar), 6652 letras pagas, 0 falhas, 0 ficaram para outra rodada.
+- Gasto: **2924** créditos (0.44 por letra). **Restam 6899**.
+- Vagas de voz na conta: 0 antes, 0 depois, limite 30.
+
+## 29/12/2026 00h04 · gravação: filas/9-emocao.json
+- O histórico não abriu: 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission speech_history_read to execute this operation.","status":"missing_permissio
+- 32 arquivos (0 vieram do histórico, sem gastar), 2052 letras pagas, 0 falhas, 0 ficaram para outra rodada.
+- Gasto: **786** créditos (0.38 por letra). **Restam 9940**.
+- Vagas de voz na conta: 0 antes, 0 depois, limite 30.
+
+## 28/12/2026 19h39 · gravação: filas/8-reage.json
+- O histórico não abriu: 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission speech_history_read to execute this operation.","status":"missing_permissio
+- 135 arquivos (0 vieram do histórico, sem gastar), 5122 letras pagas, 0 falhas, 0 ficaram para outra rodada.
+- Gasto: **627** créditos (0.12 por letra). **Restam 12356**.
+- Vagas de voz na conta: 0 antes, 0 depois, limite 30.
+
+## 28/12/2026 19h33 · gravação: filas/7-esforco.json
+- O histórico não abriu: 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission speech_history_read to execute this operation.","status":"missing_permissio
+- 183 arquivos (0 vieram do histórico, sem gastar), 5286 letras pagas, 0 falhas, 0 ficaram para outra rodada.
+- Gasto: **1028** créditos (0.19 por letra). **Restam 14269**.
+- Vagas de voz na conta: 0 antes, 0 depois, limite 30.
+
 ## 28/12/2026 12h28 · gravação: filas/5-pessoas.json
 - 580 arquivos (0 vieram do histórico, sem gastar), 21322 letras pagas, 0 falhas, 0 ficaram para outra rodada.
 - Gasto: **7617** créditos (0.36 por letra). **Restam 17061**.
