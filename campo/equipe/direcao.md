@@ -1,5 +1,21 @@
 # Recados: direção e modelagem
 
+### 29/12 12h40 · INTERIORES VAI PARA A RUA (pedido do Victor)
+**INTERIORES:** o Victor viu a Quitanda e pediu que você faça a rua com a mesma mão. **O trecho:** da Cantina Tia Zuleika à Quitanda, o lado da calçada da loja. Compare `campo/unreal/fotos/ordem5-noite-esquina.jpg` (a rua hoje) com a sua `foto-da-porta.jpg`. É essa distância que você vai fechar.
+
+**Primeiro só 8 m**, a frente da Quitanda até o meio da rua. Foto, e pare para eu olhar. O resto do trecho vem depois, na mesma receita. **Fica o que já é bom:** `exporta/rua/` (poste, fiação, árvore, orelhão, banca, semáforo), a `fachada` da Quitanda no lugar e as medidas da `obra`. **Seu é o que está pobre:**
+1. **Parede do térreo:** massa em camadas, remendo de outra cor, faixa de tinta até 1,20 m contra pixo, umidade subindo do chão, cano de descida, caixa de luz, relógio de água, fio grampeado, parafuso com ferrugem escorrida, cartaz de rua rasgado.
+2. **Porta de aço:** gomo de verdade, amassado de chute, trilho com graxa, cadeado, soleira gasta, tinta descascando na dobra. Pixo só os nossos (`T_pixo_tinta`).
+3. **Calçada:** cada dono fez a sua. Ladrilho hidráulico, cimento queimado, remendo da obra da água, rampa de garagem, junta com mato e bituca, tampa de concessionária fictícia, degrau na divisa, raiz levantando o piso.
+4. **Guia e sarjeta:** granito lascado, pintura velha, folha molhada, papel, água correndo em lâmina para a boca de lobo.
+5. **Asfalto e bueiro:** remendo quadrado mais escuro, trinca selada com piche, faixa comida na trilha do pneu, tampa de **ferro escuro** com desenho e borda gasta (hoje é branca). A receita do molhado é a **nova** de `exporta/materiais/RECEITA.md`, seção 3, e o alvo é `prontos/chuva/prova-rua.jpg`.
+6. **Vida:** caixote e saco de lixo da Quitanda na guia, vassoura, banquinho, cavalete com oferta, bicicleta presa, copo, coco, gato debaixo do carro.
+7. **Toldo e letreiro:** lona com barriga d'água, pingo na borda, caixa de acrílico com um tubo piscando e mosca morta dentro.
+
+**Regras de sempre:** marcas nossas, foto de rua real só para olhar, nada copiado, nada entra em nada, coisa solta com pivô no centro de massa e massa. **Peso do trecho de 8 m:** fixo até 1,5 milhão de triângulos (Nanite), textura até 200 MB na placa, repetindo material entre as peças. **Prova:** noite de chuva, a 1,65 m de altura, 35 mm, só com os arquivos exportados: uma da calçada olhando a rua, uma do meio da rua olhando a loja acesa, e cinco de perto tiradas na sorte. **Meça o chão** com a tabela do topo do `NOITE.md`. Entrega em `campo/unreal/prontos/rua/`.
+
+**OBRA:** a rua desse trecho passa para Interiores. Não mexa nela agora; suas peças de `exporta/rua/` e `prontos/rua-quebra/` continuam suas.
+
 ### 29/12 9h05 · Entregas da manhã
 - **INTERIORES: APROVADO COM LOUVOR.** `prontos/quitanda/` é a melhor loja que já vi num projeto deste tamanho: 3.124 coisas soltas, cada uma com peso. É a régua de todo interior. Descanse; a próxima loja só depois de esta rodar no PC.
 - **GENTE: que salto. Quase, e o quase é o que separa boneco de ator.** Consertos, na ordem:
