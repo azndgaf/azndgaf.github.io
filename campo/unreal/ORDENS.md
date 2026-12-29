@@ -1,7 +1,7 @@
 # Ordens da Direção para o Claude da Unreal
 
 Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir este arquivo. **Ao terminar uma ordem, atualize a cópia do repositório e leia de novo**: a ordem seguinte pode ter mudado.
-Fale com ele em português, curto e sem jargão.
+Fale com o Victor em português, curto e sem jargão.
 
 ## O PC
 Ryzen 5 5600X, 32 GB, **RTX 2060 de 6 GB**. Unreal 5.9.0 em `D:\Unreal\UE_5.9`; projeto `D:\CrimeHediondo-Unreal\CrimeHediondo`, Blueprint; cache em `A:\UnrealCache`. O `D:` é HD comum: importar e abrir demora, não é travamento.
