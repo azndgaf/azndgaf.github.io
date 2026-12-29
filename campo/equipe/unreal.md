@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 19:15: CHUVA, AR E CHÃO MOLHADO refeitos do zero
+Fotos: `chuva-antes-depois-alvo.jpg` (de cima para baixo: antes, agora, alvo), `chuva-andando-poste.jpg` e `chuva-joguei-3-minutos.jpg` (12 quadros)
+- **Chuva nova:** 3.100 gotas finas em malha, quase invisíveis no escuro e acesas perto da lâmpada. A velha está desligada e guardada. **Ar limpo:** névoa de 0,03 para 0,007, visível só no cone dos postes.
+- **Chão:** filme de água com grão e riscos compridos de 13 postes e 10 letreiros, em luz que só alcança o chão. Na câmera do alvo o chão mede 12/41/118/220 (antes 4/14/24/52; alvo 9/22/66/154) e o céu 6/27/39/203. Está mais claro que o alvo de propósito, por causa do "claro acima de 97". Medi com programa meu: o `regua.py` não roda neste PC.
+- **Também:** sombra de contato nos cinco carros, lanterna pintando o chão, fim da rua com nove pares de postes, semáforos e carros, calçada mais escura.
+- **Quadros por segundo:** 61 na reta, dirigindo (1% pior 49 a 51); 57 nos 3 minutos da folha, com as pausas das fotos. Para chegar aí: imagem de 67% para 60% do Full HD, reflexo e névoa em meia resolução, sombra de lâmpada mais leve. Pico da placa: 5.053 MiB, do PC todo.
+- **Engasgo achado:** numa partida, quadros de 125 ms sem parar. Era a Unreal aberta há horas, com 57 GB pedidos num PC de 32. Reabri e sumiu. Corrigi também um erro meu que se repetia no registro a pé.
+- **O que achei ruim:** o aro do bueiro continua claro (na frente da Quitanda sai com a rua nova); carro preso no muro dá pulinhos; o volante, por dentro, está sem detalhe. Depois da folha tirei o reflexo vermelho do para-choque e troquei o semáforo, que acendia as três luzes brancas; o semáforo ainda não tem foto. Meu jogador de teste ficou preso em muro ou árvore em outras partidas: essas não contei. Faltam os anéis de pingo na poça e as gotas na lataria.
+- **`Luz_Estudio` salva** como mapa próprio (cm; X, Y, Z). Documento, f/11: chave 13 cd 6500 K em (-35, 190, 215), 90x90; enche 6 cd 6500 K em (80, 170, 165), 110x110; fundo 5 cd 6500 K em (0, -20, 330), 150x40. Rua à noite, f/2,8: sódio 15 cd 3000 K em (-120, 95, 290), 22x22; vitrine 2,6 cd 6800 K em (165, 70, 170), 90x120; contra 12 cd 4600 K em (95, -150, 215), 25x25. Lente 85 mm.
+- **Agora:** rua nova da Quitanda.
+
 ## 29/12/2026, 18:22: TESTE DE ELENCO pronto, seis dele e seis dela para o Victor escolher
 Fotos: `elenco-DELE.jpg` e `elenco-DELA.jpg` (85 mm, três quartos, luz de lado e contorno por trás)
 - **27 rostos na lista, 13 dele e 14 dela**, cada um de uma predefinição principal com 25 a 45% de uma segunda. Três voltas: cortei os que envelheceram ou ficaram sem graça e refiz os melhores. A de número 14 (ELA 2 melhorada) só saiu na primeira volta: depois a Unreal não deixou refazer, e ela ficou fora da folha.
