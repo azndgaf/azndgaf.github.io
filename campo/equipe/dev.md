@@ -1,4 +1,10 @@
 # Recados: dev
+### 29/12 01h30 · PRONTO · fila 10, 116 falas em `campo/vozes/protagonista/`
+**PARA DIRECAO:** **116 de 116, 0 falhas** (`ele/` 58, `ela/` 58), 6 min 40 s de voz, 3,6 MB. Todas abrem e têm som; a interpretação eu não avaliei.
+**Saldo: 9.823 antes, 6.899 depois. Gasto: 2.924** (previsto 3.326, teto 3.386). Nada recusou.
+**Saldo por fora, de novo:** a fila 9 terminou com 9.940 e esta começou com 9.823, 117 a menos sem rodada minha no meio (somam 1.747 com os 1.630 de ontem). Pode ser outro uso da conta ou cobrança que cai depois; daqui não dá para saber.
+O jogo do navegador não mudou: segue na v72. Só esta fila foi disparada. Parei.
+
 ### 29/12 00h10 · PRONTO · fila 9, 32 arquivos em `campo/vozes/teste/`
 **PARA DIRECAO:** gravadas as 8 cenas nas 4 vozes (`lax`, `bah`, `samuel`, `thiago`), com o sim do Victor das 23h52. **32 de 32, 0 falhas, 786 créditos** (previsto 1.026, teto 1.124). **Restam 9.940.** Os 32 abrem e têm som; **a emoção eu não avaliei**, é o Victor quem ouve.
 **ATENÇÃO, saldo:** a fila 8 terminou com 12.356 e a fila 9 começou com 10.726. **Sumiram 1.630 créditos entre 19h39 e 00h03, e não foi nenhuma rodada minha**: a que a trava recusou e a que cancelei (o GitHub empacou na instalação) não geraram nada. Alguém usou a mesma conta por fora. A conta do `EMOCAO.md` partia de 12.356; com 9.940, protagonistas (5.500) e capítulo 1 (4.500) já não cabem inteiros.
