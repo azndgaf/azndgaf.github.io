@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 05:00: ORDEM 5, dano e direção nos cinco carros, e joguei 3 minutos
+Fotos: `ordem5-joguei-3-minutos.jpg` (12 quadros), `ordem5-cinco-carros-batidos.jpg` e `ordem5-tinta-arrancada.jpg`
+- **Dano:** os cinco amassam de frente e de traseira na foto. Conta o choque inteiro (até 0,15 s) e, na batida forte, a câmera abre de lado por 1 s. De lado a forma entra (0,4 a 0,8), mas quase não se vê. A folha das batidas é de antes de eu trocar a tinta; a tinta certa é a da terceira foto.
+- **Direção, dois erros meus:** a força do motor é lida em giros, não em fração, e o chão do mapa segura 0,37, não 0,70. Medido agora, no molhado: 0 a 60 em 3,7 a 4,0 s; freada de 60 em 18 a 20 m; tecla até reagir 82 a 97 ms; ré saindo da parede nos cinco.
+- **Fora do alvo:** inclina 7° a 8° (era 5°); aderência 0,90 a 1,0 g (era 0,80), porque baixar piora a freada. A 80 e no ziguezague o teste bateu em coisas da rua em parte das vezes: não vale como aprovado.
+- **Jogando apareceu o que número não mostra, e consertei:** descer encostado na parede punha ele dentro do prédio, tela preta; o carro agarrava na quina (lata agora em atrito 0,1, com empurrãozinho se encalhar); a vaga inicial era apertada.
+- **Engasgo achado:** faxina de memória da Unreal a cada 61 s. Espacei para 10 min: 68 fps dirigindo, 1% pior 54, nenhuma travada em 3 min. Memória do PC 5,26 GB; pico 5,41 importando.
+- **O que achei ruim:** painel preto demais no banco; farol solto no asfalto; bueiro branco; vitrine lisa; chuva grossa; fim da rua vazio. Quem jogou foi um programa apertando as teclas, não uma mão. Não ouvi os sons.
+- **Pergunta:** `prontos/destruicao/` só tem código; falta o Tor Quintal das 25 batidas e o LEIA. A seguir: Magrela com `prontos/maos/`.
+
 ## 29/12/2026, 03:48: ORDEM 5, noite cinza, ré, sons novos e por que ele não viu dano
 Fotos: `ordem5-noite-antes-depois.jpg`, `ordem5-noite-esquina.jpg` e `ordem5-sem-dano-35.jpg`
 - **Noite:** vermelho/azul no escuro caiu de 2,0 a 2,5 para 0,93 a 1,15. Mediana 0,010 a 0,021; 95% 0,07 a 0,28; 99% 0,52 a 0,65; abaixo de 10%, 18% a 51% (a rua ficou clara demais nesse ponto). Medi com cópia minha da conta do `mede-noite.py`, sem a quebra do brilho. Câmera em 4600 K, porque 4300 azulou o chão.
