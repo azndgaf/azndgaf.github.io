@@ -1,0 +1,2608 @@
+{
+ "sobre": "Banco de materiais para a Unreal. Mono, 48 kHz, 16 bits, FLAC. Desenho em campo/som/MATERIAIS.md.",
+ "campos": {
+  "forca": "toca: 1 encosta, 2 bate, 3 amassa, 4 arrebenta. amassa sai na forca 3 e quebra na 4. Lacos usam 1.",
+  "ganho": "dB a aplicar sobre o arquivo, que ja vem com o pico em -1,5 dB (lacos em -3)",
+  "altura": "frequencia mais forte, em Hz, com a massa de referencia",
+  "massa": "kg de referencia do arquivo. Altura no jogo: -2 semitons a cada dobro de massa, isto e, 2 ** (-log2(massa_da_peca / massa) / 6)",
+  "med": "grave <120 Hz, medio ate 1 kHz, alto ate 4 kHz, brilho acima, em % da energia; centro em Hz; tine = segundos ate o som acima de 700 Hz cair 20 dB; tom = quanto a energia se junta em poucas notas"
+ },
+ "sons": [
+  {
+   "material": "chapa",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "chapa/amassa-3-1.flac",
+   "dur": 0.97,
+   "ganho": -3,
+   "altura": 1241,
+   "massa": 7.5,
+   "laco": false,
+   "med": {
+    "grave": 26,
+    "medio": 63,
+    "alto": 12,
+    "brilho": 0,
+    "centro": 468,
+    "tine": 0.05,
+    "tom": 12
+   },
+   "fontes": [
+    "BSB:118",
+    "BSB:773",
+    "FS:157300",
+    "FS:556714",
+    "FS:819669"
+   ],
+   "nota": "lata esmagada bem mais lenta, dobra de aco e pancada surda"
+  },
+  {
+   "material": "chapa",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "chapa/amassa-3-2.flac",
+   "dur": 1.12,
+   "ganho": -3,
+   "altura": 423,
+   "massa": 7.5,
+   "laco": false,
+   "med": {
+    "grave": 25,
+    "medio": 52,
+    "alto": 23,
+    "brilho": 0,
+    "centro": 667,
+    "tine": 0.28,
+    "tom": 12
+   },
+   "fontes": [
+    "BSB:118",
+    "BSB:773",
+    "FS:157300",
+    "FS:263620",
+    "FS:403715",
+    "FS:556714",
+    "FS:819669"
+   ],
+   "nota": "lata esmagada bem mais lenta, dobra de aco e pancada surda"
+  },
+  {
+   "material": "chapa",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "chapa/amassa-3-3.flac",
+   "dur": 1.555,
+   "ganho": -3,
+   "altura": 394,
+   "massa": 7.5,
+   "laco": false,
+   "med": {
+    "grave": 42,
+    "medio": 46,
+    "alto": 11,
+    "brilho": 0,
+    "centro": 435,
+    "tine": 0.1,
+    "tom": 16
+   },
+   "fontes": [
+    "BSB:118",
+    "BSB:773",
+    "FS:157300",
+    "FS:556714",
+    "FS:840870"
+   ],
+   "nota": "lata esmagada bem mais lenta, dobra de aco e pancada surda"
+  },
+  {
+   "material": "chapa",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "chapa/arrasta-1-1.flac",
+   "dur": 6.75,
+   "ganho": -8,
+   "altura": 1331,
+   "massa": 8,
+   "laco": true,
+   "med": {
+    "grave": 11,
+    "medio": 61,
+    "alto": 28,
+    "brilho": 0,
+    "centro": 746,
+    "tine": 4.32,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:104351",
+    "FS:545562"
+   ],
+   "nota": "metal arrastado no concreto, mais lento"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "chapa/toca-1-1.flac",
+   "dur": 0.255,
+   "ganho": -20,
+   "altura": 304,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 27,
+    "medio": 70,
+    "alto": 3,
+    "brilho": 0,
+    "centro": 323,
+    "tine": 0.08,
+    "tom": 31
+   },
+   "fontes": [
+    "FS:475221",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "chapa/toca-1-2.flac",
+   "dur": 0.305,
+   "ganho": -20,
+   "altura": 567,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 12,
+    "medio": 79,
+    "alto": 9,
+    "brilho": 0,
+    "centro": 565,
+    "tine": 0.07,
+    "tom": 11
+   },
+   "fontes": [
+    "BSB:773",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "chapa/toca-1-3.flac",
+   "dur": 0.25,
+   "ganho": -20,
+   "altura": 767,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 6,
+    "medio": 87,
+    "alto": 6,
+    "brilho": 0,
+    "centro": 510,
+    "tine": 0.06,
+    "tom": 9
+   },
+   "fontes": [
+    "BSB:773",
+    "FS:819669"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "chapa/toca-1-4.flac",
+   "dur": 0.23,
+   "ganho": -20,
+   "altura": 266,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 16,
+    "medio": 83,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 223,
+    "tine": 0.05,
+    "tom": 26
+   },
+   "fontes": [
+    "FS:263620",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "chapa/toca-1-5.flac",
+   "dur": 0.22,
+   "ganho": -20,
+   "altura": 139,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 11,
+    "medio": 88,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 252,
+    "tine": 0.02,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:263620",
+    "FS:483191"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "chapa/toca-2-1.flac",
+   "dur": 0.415,
+   "ganho": -12,
+   "altura": 130,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 24,
+    "medio": 65,
+    "alto": 11,
+    "brilho": 0,
+    "centro": 395,
+    "tine": 0.04,
+    "tom": 11
+   },
+   "fontes": [
+    "BSB:773",
+    "FS:483191"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "chapa/toca-2-2.flac",
+   "dur": 0.37,
+   "ganho": -12,
+   "altura": 345,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 3,
+    "medio": 93,
+    "alto": 5,
+    "brilho": 0,
+    "centro": 435,
+    "tine": 0.04,
+    "tom": 15
+   },
+   "fontes": [
+    "BSB:773",
+    "FS:387982"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "chapa/toca-2-3.flac",
+   "dur": 0.305,
+   "ganho": -12,
+   "altura": 345,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 40,
+    "medio": 59,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 246,
+    "tine": 0.06,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:263620",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "chapa/toca-2-4.flac",
+   "dur": 0.325,
+   "ganho": -12,
+   "altura": 477,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 40,
+    "medio": 59,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 241,
+    "tine": 0.08,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:263620",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "chapa/toca-2-5.flac",
+   "dur": 0.295,
+   "ganho": -12,
+   "altura": 144,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 21,
+    "medio": 70,
+    "alto": 8,
+    "brilho": 0,
+    "centro": 342,
+    "tine": 0.06,
+    "tom": 12
+   },
+   "fontes": [
+    "FS:403715",
+    "FS:819669"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "chapa/toca-3-1.flac",
+   "dur": 0.39,
+   "ganho": -5,
+   "altura": 222,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 37,
+    "medio": 54,
+    "alto": 9,
+    "brilho": 0,
+    "centro": 384,
+    "tine": 0.09,
+    "tom": 20
+   },
+   "fontes": [
+    "BSB:773",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "chapa/toca-3-2.flac",
+   "dur": 0.445,
+   "ganho": -5,
+   "altura": 255,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 31,
+    "medio": 61,
+    "alto": 7,
+    "brilho": 0,
+    "centro": 323,
+    "tine": 0.06,
+    "tom": 23
+   },
+   "fontes": [
+    "BSB:773",
+    "FS:387982"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "chapa/toca-3-3.flac",
+   "dur": 0.45,
+   "ganho": -5,
+   "altura": 137,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 26,
+    "medio": 74,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 214,
+    "tine": 0.14,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:263620",
+    "FS:819669"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "chapa/toca-3-4.flac",
+   "dur": 0.46,
+   "ganho": -5,
+   "altura": 230,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 35,
+    "medio": 62,
+    "alto": 3,
+    "brilho": 0,
+    "centro": 251,
+    "tine": 0.12,
+    "tom": 33
+   },
+   "fontes": [
+    "FS:475221",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "chapa/toca-3-5.flac",
+   "dur": 0.365,
+   "ganho": -5,
+   "altura": 307,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 32,
+    "medio": 66,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 256,
+    "tine": 0.08,
+    "tom": 22
+   },
+   "fontes": [
+    "FS:263620",
+    "FS:819669"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "chapa/toca-4-1.flac",
+   "dur": 0.445,
+   "ganho": 0,
+   "altura": 56,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 62,
+    "medio": 31,
+    "alto": 6,
+    "brilho": 0,
+    "centro": 253,
+    "tine": 0.1,
+    "tom": 14
+   },
+   "fontes": [
+    "BSB:773",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "chapa/toca-4-2.flac",
+   "dur": 0.435,
+   "ganho": 0,
+   "altura": 194,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 16,
+    "medio": 77,
+    "alto": 7,
+    "brilho": 0,
+    "centro": 366,
+    "tine": 0.14,
+    "tom": 28
+   },
+   "fontes": [
+    "BSB:773",
+    "FS:387982"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "chapa/toca-4-3.flac",
+   "dur": 0.45,
+   "ganho": 0,
+   "altura": 72,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 82,
+    "medio": 18,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 112,
+    "tine": 0.04,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:263620",
+    "FS:483191"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "chapa/toca-4-4.flac",
+   "dur": 0.54,
+   "ganho": 0,
+   "altura": 200,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 36,
+    "medio": 62,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 229,
+    "tine": 0.16,
+    "tom": 36
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:475221"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "chapa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "chapa/toca-4-5.flac",
+   "dur": 0.445,
+   "ganho": 0,
+   "altura": 279,
+   "massa": 8,
+   "laco": false,
+   "med": {
+    "grave": 57,
+    "medio": 42,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 180,
+    "tine": 0.11,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:263620",
+    "FS:840870"
+   ],
+   "nota": "arquivo de aco, porta de caminhao e chapa; o que passa de 700 Hz e abafado para nao tinir"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "plastico_duro/amassa-3-1.flac",
+   "dur": 0.665,
+   "ganho": -5,
+   "altura": 88,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 51,
+    "medio": 45,
+    "alto": 4,
+    "brilho": 1,
+    "centro": 283,
+    "tine": 0.01,
+    "tom": 13
+   },
+   "fontes": [
+    "BSB:846",
+    "FS:450810",
+    "FS:504585",
+    "FS:762416",
+    "FS:762417"
+   ],
+   "nota": "plastico cedendo, mais lento porque a peca e grande"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "plastico_duro/amassa-3-2.flac",
+   "dur": 0.95,
+   "ganho": -5,
+   "altura": 733,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 27,
+    "medio": 63,
+    "alto": 9,
+    "brilho": 1,
+    "centro": 503,
+    "tine": 0.05,
+    "tom": 13
+   },
+   "fontes": [
+    "BSB:846",
+    "FS:450810",
+    "FS:504585",
+    "FS:762416",
+    "FS:762417"
+   ],
+   "nota": "plastico cedendo, mais lento porque a peca e grande"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "plastico_duro/amassa-3-3.flac",
+   "dur": 1.125,
+   "ganho": -5,
+   "altura": 155,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 27,
+    "medio": 52,
+    "alto": 18,
+    "brilho": 2,
+    "centro": 719,
+    "tine": 0.06,
+    "tom": 6
+   },
+   "fontes": [
+    "BSB:846",
+    "FS:201503",
+    "FS:504585",
+    "FS:762416",
+    "FS:762417"
+   ],
+   "nota": "plastico cedendo, mais lento porque a peca e grande"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "plastico_duro/arrasta-1-1.flac",
+   "dur": 5.75,
+   "ganho": -9,
+   "altura": 1045,
+   "massa": 4,
+   "laco": true,
+   "med": {
+    "grave": 2,
+    "medio": 43,
+    "alto": 36,
+    "brilho": 19,
+    "centro": 2115,
+    "tine": 0.42,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:79389"
+   ],
+   "nota": "caixa de plastico arrastada"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "plastico_duro/quebra-4-1.flac",
+   "dur": 0.74,
+   "ganho": 0,
+   "altura": 118,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 32,
+    "medio": 31,
+    "alto": 25,
+    "brilho": 12,
+    "centro": 1482,
+    "tine": 0.11,
+    "tom": 5
+   },
+   "fontes": [
+    "FS:151470",
+    "FS:450810",
+    "FS:504585"
+   ],
+   "nota": "peca de plastico rachando, e os pedacos caindo"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "plastico_duro/quebra-4-2.flac",
+   "dur": 0.715,
+   "ganho": 0,
+   "altura": 455,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 14,
+    "medio": 54,
+    "alto": 17,
+    "brilho": 15,
+    "centro": 1631,
+    "tine": 0.18,
+    "tom": 10
+   },
+   "fontes": [
+    "FS:151470",
+    "FS:450810",
+    "FS:504585"
+   ],
+   "nota": "peca de plastico rachando, e os pedacos caindo"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "plastico_duro/quebra-4-3.flac",
+   "dur": 0.76,
+   "ganho": 0,
+   "altura": 1122,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 17,
+    "medio": 47,
+    "alto": 25,
+    "brilho": 11,
+    "centro": 1389,
+    "tine": 0.06,
+    "tom": 6
+   },
+   "fontes": [
+    "FS:151470",
+    "FS:450810",
+    "FS:504585"
+   ],
+   "nota": "peca de plastico rachando, e os pedacos caindo"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "rola",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "plastico_duro/rola-1-1.flac",
+   "dur": 5.6,
+   "ganho": -11,
+   "altura": 548,
+   "massa": 4,
+   "laco": true,
+   "med": {
+    "grave": 7,
+    "medio": 68,
+    "alto": 24,
+    "brilho": 1,
+    "centro": 759,
+    "tine": 0.05,
+    "tom": 11
+   },
+   "fontes": [
+    "BSB:2895",
+    "BSB:2902",
+    "FS:151470"
+   ],
+   "nota": "toques reais no compasso de uma volta"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "plastico_duro/toca-1-1.flac",
+   "dur": 0.185,
+   "ganho": -20,
+   "altura": 841,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 86,
+    "alto": 13,
+    "brilho": 1,
+    "centro": 739,
+    "tine": 0.02,
+    "tom": 6
+   },
+   "fontes": [
+    "FS:128618",
+    "FS:201503"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "plastico_duro/toca-1-2.flac",
+   "dur": 0.16,
+   "ganho": -20,
+   "altura": 690,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 3,
+    "medio": 84,
+    "alto": 13,
+    "brilho": 1,
+    "centro": 602,
+    "tine": 0.02,
+    "tom": 7
+   },
+   "fontes": [
+    "FS:151470",
+    "FS:450810"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "plastico_duro/toca-1-3.flac",
+   "dur": 0.175,
+   "ganho": -20,
+   "altura": 219,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 6,
+    "medio": 49,
+    "alto": 37,
+    "brilho": 8,
+    "centro": 1452,
+    "tine": 0.04,
+    "tom": 20
+   },
+   "fontes": [
+    "BSB:2897",
+    "FS:450810"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "plastico_duro/toca-1-4.flac",
+   "dur": 0.2,
+   "ganho": -20,
+   "altura": 766,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 1,
+    "medio": 78,
+    "alto": 21,
+    "brilho": 1,
+    "centro": 712,
+    "tine": 0.03,
+    "tom": 7
+   },
+   "fontes": [
+    "FS:128618",
+    "FS:201503"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "plastico_duro/toca-1-5.flac",
+   "dur": 0.235,
+   "ganho": -20,
+   "altura": 89,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 65,
+    "medio": 35,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 145,
+    "tine": 0.06,
+    "tom": 43
+   },
+   "fontes": [
+    "BSB:2900",
+    "FS:450810"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "plastico_duro/toca-2-1.flac",
+   "dur": 0.27,
+   "ganho": -12,
+   "altura": 247,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 33,
+    "medio": 66,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 230,
+    "tine": 0.06,
+    "tom": 32
+   },
+   "fontes": [
+    "BSB:2899",
+    "FS:450810"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "plastico_duro/toca-2-2.flac",
+   "dur": 0.14,
+   "ganho": -12,
+   "altura": 1023,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 4,
+    "medio": 59,
+    "alto": 37,
+    "brilho": 0,
+    "centro": 759,
+    "tine": 0.02,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:133978",
+    "FS:201503"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "plastico_duro/toca-2-3.flac",
+   "dur": 0.165,
+   "ganho": -12,
+   "altura": 686,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 6,
+    "medio": 74,
+    "alto": 18,
+    "brilho": 2,
+    "centro": 790,
+    "tine": 0.02,
+    "tom": 7
+   },
+   "fontes": [
+    "FS:151470",
+    "FS:201503"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "plastico_duro/toca-2-4.flac",
+   "dur": 0.225,
+   "ganho": -12,
+   "altura": 556,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 5,
+    "medio": 58,
+    "alto": 30,
+    "brilho": 8,
+    "centro": 1207,
+    "tine": 0.04,
+    "tom": 6
+   },
+   "fontes": [
+    "BSB:2898",
+    "FS:450810"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "plastico_duro/toca-2-5.flac",
+   "dur": 0.225,
+   "ganho": -12,
+   "altura": 1059,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 4,
+    "medio": 33,
+    "alto": 60,
+    "brilho": 3,
+    "centro": 1162,
+    "tine": 0.04,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:128618",
+    "FS:201503"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "plastico_duro/toca-3-1.flac",
+   "dur": 0.275,
+   "ganho": -5,
+   "altura": 96,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 50,
+    "medio": 47,
+    "alto": 3,
+    "brilho": 0,
+    "centro": 270,
+    "tine": 0.1,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:450810"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "plastico_duro/toca-3-2.flac",
+   "dur": 0.385,
+   "ganho": -5,
+   "altura": 98,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 83,
+    "medio": 17,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 128,
+    "tine": 0.13,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:201503",
+    "FS:450810"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "plastico_duro/toca-3-3.flac",
+   "dur": 0.275,
+   "ganho": -5,
+   "altura": 1633,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 10,
+    "medio": 39,
+    "alto": 44,
+    "brilho": 7,
+    "centro": 1382,
+    "tine": 0.06,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:201503",
+    "FS:504585"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "plastico_duro/toca-3-4.flac",
+   "dur": 0.59,
+   "ganho": -5,
+   "altura": 159,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 25,
+    "medio": 75,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 176,
+    "tine": 0.11,
+    "tom": 22
+   },
+   "fontes": [
+    "FS:201503",
+    "FS:450810"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "plastico_duro/toca-3-5.flac",
+   "dur": 0.325,
+   "ganho": -5,
+   "altura": 671,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 32,
+    "medio": 46,
+    "alto": 18,
+    "brilho": 4,
+    "centro": 864,
+    "tine": 0.08,
+    "tom": 12
+   },
+   "fontes": [
+    "FS:450810",
+    "FS:504585"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "plastico_duro/toca-4-1.flac",
+   "dur": 0.44,
+   "ganho": 0,
+   "altura": 92,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 39,
+    "medio": 38,
+    "alto": 18,
+    "brilho": 6,
+    "centro": 838,
+    "tine": 0.1,
+    "tom": 6
+   },
+   "fontes": [
+    "FS:450810",
+    "FS:504585"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "plastico_duro/toca-4-2.flac",
+   "dur": 0.435,
+   "ganho": 0,
+   "altura": 79,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 56,
+    "medio": 28,
+    "alto": 11,
+    "brilho": 4,
+    "centro": 676,
+    "tine": 0.07,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:450810",
+    "FS:504585"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "plastico_duro/toca-4-3.flac",
+   "dur": 0.755,
+   "ganho": 0,
+   "altura": 360,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 26,
+    "medio": 69,
+    "alto": 4,
+    "brilho": 2,
+    "centro": 439,
+    "tine": 0.12,
+    "tom": 19
+   },
+   "fontes": [
+    "FS:450810",
+    "FS:504585"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "plastico_duro/toca-4-4.flac",
+   "dur": 0.385,
+   "ganho": 0,
+   "altura": 602,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 37,
+    "medio": 58,
+    "alto": 4,
+    "brilho": 2,
+    "centro": 436,
+    "tine": 0.07,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:201503",
+    "FS:450810",
+    "FS:504585"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "plastico_duro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "plastico_duro/toca-4-5.flac",
+   "dur": 0.405,
+   "ganho": 0,
+   "altura": 146,
+   "massa": 4,
+   "laco": false,
+   "med": {
+    "grave": 22,
+    "medio": 61,
+    "alto": 9,
+    "brilho": 7,
+    "centro": 874,
+    "tine": 0.06,
+    "tom": 7
+   },
+   "fontes": [
+    "FS:151470",
+    "FS:201503",
+    "FS:504585"
+   ],
+   "nota": "lixeira, balde, tampa e caixa de plastico de verdade"
+  },
+  {
+   "material": "ferro",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "ferro/arrasta-1-1.flac",
+   "dur": 6.75,
+   "ganho": -7,
+   "altura": 2057,
+   "massa": 5,
+   "laco": true,
+   "med": {
+    "grave": 4,
+    "medio": 28,
+    "alto": 67,
+    "brilho": 1,
+    "centro": 1484,
+    "tine": 2.19,
+    "tom": 23
+   },
+   "fontes": [
+    "FS:104361",
+    "FS:422431",
+    "FS:545562"
+   ],
+   "nota": "cano e ferro pesado no concreto"
+  },
+  {
+   "material": "ferro",
+   "evento": "rola",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "ferro/rola-1-1.flac",
+   "dur": 6.2,
+   "ganho": -10,
+   "altura": 363,
+   "massa": 5,
+   "laco": true,
+   "med": {
+    "grave": 2,
+    "medio": 81,
+    "alto": 13,
+    "brilho": 4,
+    "centro": 817,
+    "tine": 0.36,
+    "tom": 24
+   },
+   "fontes": [
+    "BSB:235",
+    "FS:362452",
+    "FS:383458",
+    "FS:426849",
+    "FS:562162"
+   ],
+   "nota": "toques reais no compasso de uma volta"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "ferro/toca-1-1.flac",
+   "dur": 0.23,
+   "ganho": -20,
+   "altura": 387,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 5,
+    "medio": 55,
+    "alto": 27,
+    "brilho": 13,
+    "centro": 1508,
+    "tine": 0.08,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:505669",
+    "FS:840870"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "ferro/toca-1-2.flac",
+   "dur": 0.325,
+   "ganho": -20,
+   "altura": 3896,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 9,
+    "alto": 80,
+    "brilho": 10,
+    "centro": 3280,
+    "tine": 0.06,
+    "tom": 24
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:426849"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "ferro/toca-1-3.flac",
+   "dur": 0.32,
+   "ganho": -20,
+   "altura": 4587,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 2,
+    "medio": 8,
+    "alto": 33,
+    "brilho": 57,
+    "centro": 3590,
+    "tine": 0.06,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:426849",
+    "FS:483191"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "ferro/toca-1-4.flac",
+   "dur": 0.315,
+   "ganho": -20,
+   "altura": 2392,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 2,
+    "medio": 4,
+    "alto": 81,
+    "brilho": 12,
+    "centro": 2546,
+    "tine": 0.04,
+    "tom": 4
+   },
+   "fontes": [
+    "FS:104353",
+    "FS:819669"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "ferro/toca-1-5.flac",
+   "dur": 0.295,
+   "ganho": -20,
+   "altura": 675,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 14,
+    "medio": 52,
+    "alto": 11,
+    "brilho": 23,
+    "centro": 1864,
+    "tine": 0.06,
+    "tom": 34
+   },
+   "fontes": [
+    "BSB:1778",
+    "FS:840870"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "ferro/toca-2-1.flac",
+   "dur": 0.5,
+   "ganho": -12,
+   "altura": 192,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 9,
+    "medio": 77,
+    "alto": 13,
+    "brilho": 1,
+    "centro": 538,
+    "tine": 0.1,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:151624",
+    "FS:321482"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "ferro/toca-2-2.flac",
+   "dur": 0.29,
+   "ganho": -12,
+   "altura": 4251,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 19,
+    "medio": 4,
+    "alto": 52,
+    "brilho": 25,
+    "centro": 2700,
+    "tine": 0.12,
+    "tom": 17
+   },
+   "fontes": [
+    "FS:426849",
+    "FS:840870"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "ferro/toca-2-3.flac",
+   "dur": 0.26,
+   "ganho": -12,
+   "altura": 3673,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 5,
+    "medio": 13,
+    "alto": 68,
+    "brilho": 13,
+    "centro": 2830,
+    "tine": 0.09,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:387982",
+    "FS:426849"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "ferro/toca-2-4.flac",
+   "dur": 0.55,
+   "ganho": -12,
+   "altura": 385,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 11,
+    "medio": 81,
+    "alto": 7,
+    "brilho": 0,
+    "centro": 461,
+    "tine": 0.18,
+    "tom": 19
+   },
+   "fontes": [
+    "BSB:2358",
+    "FS:483191"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "ferro/toca-2-5.flac",
+   "dur": 0.595,
+   "ganho": -12,
+   "altura": 1159,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 4,
+    "medio": 48,
+    "alto": 33,
+    "brilho": 15,
+    "centro": 1748,
+    "tine": 0.12,
+    "tom": 5
+   },
+   "fontes": [
+    "BSB:2359",
+    "FS:819669"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "ferro/toca-3-1.flac",
+   "dur": 0.71,
+   "ganho": -5,
+   "altura": 712,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 40,
+    "medio": 46,
+    "alto": 11,
+    "brilho": 3,
+    "centro": 724,
+    "tine": 0.11,
+    "tom": 20
+   },
+   "fontes": [
+    "BSB:1776",
+    "FS:151624"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "ferro/toca-3-2.flac",
+   "dur": 1.185,
+   "ganho": -5,
+   "altura": 2210,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 27,
+    "medio": 33,
+    "alto": 40,
+    "brilho": 1,
+    "centro": 1071,
+    "tine": 0.22,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:562162",
+    "FS:840870"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "ferro/toca-3-3.flac",
+   "dur": 0.765,
+   "ganho": -5,
+   "altura": 4426,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 24,
+    "medio": 44,
+    "alto": 22,
+    "brilho": 10,
+    "centro": 1063,
+    "tine": 0.1,
+    "tom": 7
+   },
+   "fontes": [
+    "FS:104353",
+    "FS:387982"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "ferro/toca-3-4.flac",
+   "dur": 0.28,
+   "ganho": -5,
+   "altura": 3812,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 1,
+    "medio": 24,
+    "alto": 71,
+    "brilho": 3,
+    "centro": 2141,
+    "tine": 0.22,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:426849"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "ferro/toca-3-5.flac",
+   "dur": 0.44,
+   "ganho": -5,
+   "altura": 2674,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 24,
+    "medio": 31,
+    "alto": 41,
+    "brilho": 3,
+    "centro": 1191,
+    "tine": 0.1,
+    "tom": 24
+   },
+   "fontes": [
+    "FS:426849",
+    "FS:483191"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "ferro/toca-4-1.flac",
+   "dur": 0.405,
+   "ganho": 0,
+   "altura": 1187,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 42,
+    "medio": 12,
+    "alto": 46,
+    "brilho": 1,
+    "centro": 895,
+    "tine": 0.14,
+    "tom": 47
+   },
+   "fontes": [
+    "FS:426849",
+    "FS:840870"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "ferro/toca-4-2.flac",
+   "dur": 1.19,
+   "ganho": 0,
+   "altura": 67,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 65,
+    "medio": 24,
+    "alto": 10,
+    "brilho": 0,
+    "centro": 383,
+    "tine": 0.18,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:133101",
+    "FS:151624"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "ferro/toca-4-3.flac",
+   "dur": 0.48,
+   "ganho": 0,
+   "altura": 1218,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 15,
+    "medio": 15,
+    "alto": 69,
+    "brilho": 1,
+    "centro": 1376,
+    "tine": 0.26,
+    "tom": 41
+   },
+   "fontes": [
+    "FS:426849",
+    "FS:819669"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "ferro/toca-4-4.flac",
+   "dur": 0.775,
+   "ganho": 0,
+   "altura": 164,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 45,
+    "medio": 50,
+    "alto": 5,
+    "brilho": 0,
+    "centro": 212,
+    "tine": 0.28,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:819669",
+    "FS:98867"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "ferro",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "ferro/toca-4-5.flac",
+   "dur": 0.46,
+   "ganho": 0,
+   "altura": 874,
+   "massa": 5,
+   "laco": false,
+   "med": {
+    "grave": 58,
+    "medio": 32,
+    "alto": 10,
+    "brilho": 0,
+    "centro": 381,
+    "tine": 0.1,
+    "tom": 10
+   },
+   "fontes": [
+    "FS:383458",
+    "FS:840870"
+   ],
+   "nota": "cano, vergalhao e grade reais; os finos foram baixados quase uma oitava"
+  },
+  {
+   "material": "temperado",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "temperado/arrasta-1-1.flac",
+   "dur": 5.75,
+   "ganho": -14,
+   "altura": 4285,
+   "massa": 1,
+   "laco": true,
+   "med": {
+    "grave": 0,
+    "medio": 1,
+    "alto": 35,
+    "brilho": 64,
+    "centro": 5417,
+    "tine": 0.01,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:511784",
+    "FS:591069"
+   ],
+   "nota": "cacos empurrados no chao"
+  },
+  {
+   "material": "temperado",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "temperado/quebra-4-1.flac",
+   "dur": 1.945,
+   "ganho": 0,
+   "altura": 4811,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 7,
+    "medio": 41,
+    "alto": 9,
+    "brilho": 43,
+    "centro": 3634,
+    "tine": 0.03,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:591069",
+    "FS:669718"
+   ],
+   "nota": "janela de carro real estourando: primeiro o baque, depois a chuva de cubinhos"
+  },
+  {
+   "material": "temperado",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "temperado/quebra-4-2.flac",
+   "dur": 1.835,
+   "ganho": 0,
+   "altura": 5573,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 3,
+    "medio": 14,
+    "alto": 18,
+    "brilho": 64,
+    "centro": 5499,
+    "tine": 1.08,
+    "tom": 3
+   },
+   "fontes": [
+    "FS:591069",
+    "FS:669718"
+   ],
+   "nota": "janela de carro real estourando: primeiro o baque, depois a chuva de cubinhos"
+  },
+  {
+   "material": "temperado",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "temperado/quebra-4-3.flac",
+   "dur": 1.85,
+   "ganho": 0,
+   "altura": 4825,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 2,
+    "medio": 13,
+    "alto": 16,
+    "brilho": 69,
+    "centro": 6123,
+    "tine": 1.27,
+    "tom": 3
+   },
+   "fontes": [
+    "FS:591069",
+    "FS:669718"
+   ],
+   "nota": "janela de carro real estourando: primeiro o baque, depois a chuva de cubinhos"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "temperado/toca-1-1.flac",
+   "dur": 0.12,
+   "ganho": -20,
+   "altura": 219,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 7,
+    "medio": 91,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 318,
+    "tine": 0.04,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:397597",
+    "FS:669718"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "temperado/toca-1-2.flac",
+   "dur": 0.11,
+   "ganho": -20,
+   "altura": 390,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 15,
+    "medio": 83,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 292,
+    "tine": 0.02,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "temperado/toca-1-3.flac",
+   "dur": 0.14,
+   "ganho": -20,
+   "altura": 363,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 13,
+    "medio": 87,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 277,
+    "tine": 0.03,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "temperado/toca-1-4.flac",
+   "dur": 0.145,
+   "ganho": -20,
+   "altura": 252,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 12,
+    "medio": 86,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 289,
+    "tine": 0.02,
+    "tom": 19
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "temperado/toca-1-5.flac",
+   "dur": 0.145,
+   "ganho": -20,
+   "altura": 534,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 7,
+    "medio": 90,
+    "alto": 3,
+    "brilho": 0,
+    "centro": 406,
+    "tine": 0.08,
+    "tom": 17
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:397597",
+    "FS:669718"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "temperado/toca-2-1.flac",
+   "dur": 0.165,
+   "ganho": -12,
+   "altura": 528,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 20,
+    "medio": 79,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 300,
+    "tine": 0.04,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "temperado/toca-2-2.flac",
+   "dur": 0.19,
+   "ganho": -12,
+   "altura": 811,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 15,
+    "medio": 80,
+    "alto": 5,
+    "brilho": 0,
+    "centro": 405,
+    "tine": 0.04,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "temperado/toca-2-3.flac",
+   "dur": 0.175,
+   "ganho": -12,
+   "altura": 667,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 21,
+    "medio": 79,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 327,
+    "tine": 0.04,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "temperado/toca-2-4.flac",
+   "dur": 0.175,
+   "ganho": -12,
+   "altura": 182,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 12,
+    "medio": 87,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 258,
+    "tine": 0.04,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:397597",
+    "FS:669718"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "temperado/toca-2-5.flac",
+   "dur": 0.165,
+   "ganho": -12,
+   "altura": 689,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 20,
+    "medio": 78,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 344,
+    "tine": 0.04,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "temperado/toca-3-1.flac",
+   "dur": 0.22,
+   "ganho": -5,
+   "altura": 160,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 13,
+    "medio": 86,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 260,
+    "tine": 0.04,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:397597",
+    "FS:669718"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "temperado/toca-3-2.flac",
+   "dur": 0.275,
+   "ganho": -5,
+   "altura": 438,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 39,
+    "medio": 60,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 225,
+    "tine": 0.09,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "temperado/toca-3-3.flac",
+   "dur": 0.235,
+   "ganho": -5,
+   "altura": 179,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 29,
+    "medio": 69,
+    "alto": 2,
+    "brilho": 1,
+    "centro": 271,
+    "tine": 0.04,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "temperado/toca-3-4.flac",
+   "dur": 0.21,
+   "ganho": -5,
+   "altura": 214,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 39,
+    "medio": 60,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 205,
+    "tine": 0.02,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "temperado/toca-3-5.flac",
+   "dur": 0.225,
+   "ganho": -5,
+   "altura": 155,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 15,
+    "medio": 83,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 273,
+    "tine": 0.04,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:397597",
+    "FS:669718"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "temperado/toca-4-1.flac",
+   "dur": 0.315,
+   "ganho": 0,
+   "altura": 126,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 19,
+    "medio": 77,
+    "alto": 2,
+    "brilho": 2,
+    "centro": 374,
+    "tine": 0.05,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:397597",
+    "FS:669718"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "temperado/toca-4-2.flac",
+   "dur": 0.325,
+   "ganho": 0,
+   "altura": 159,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 43,
+    "medio": 57,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 177,
+    "tine": 0.04,
+    "tom": 23
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "temperado/toca-4-3.flac",
+   "dur": 0.275,
+   "ganho": 0,
+   "altura": 167,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 44,
+    "medio": 55,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 195,
+    "tine": 0.04,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "temperado/toca-4-4.flac",
+   "dur": 0.325,
+   "ganho": 0,
+   "altura": 807,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 53,
+    "medio": 42,
+    "alto": 3,
+    "brilho": 1,
+    "centro": 321,
+    "tine": 0.04,
+    "tom": 7
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "temperado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "temperado/toca-4-5.flac",
+   "dur": 0.32,
+   "ganho": 0,
+   "altura": 123,
+   "massa": 12,
+   "laco": false,
+   "med": {
+    "grave": 25,
+    "medio": 75,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 202,
+    "tine": 0.04,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:397597",
+    "FS:669718"
+   ],
+   "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  }
+ ]
+}

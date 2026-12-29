@@ -221,3 +221,18 @@
 1160|Door squeaks and rubs #2
 1276|Car door #2
 1277|Car sliding door #1
+775|Plastic bottle crushed #1
+776|Plastic bottle crushed #2
+777|Plastic bottle crushed #3
+846|Plastic bottle crushed #4
+630|Plastic cup falling
+516|Wooden chair falling on carpet
+649|Recycling bin glass #1
+1121|Broken Christmas Ball #1
+1122|Broken Christmas Ball #2
+2897|Plastic cover #3
+2898|Plastic cover #4
+2899|Plastic cover #5
+2900|Plastic cover #6
+2901|Plastic cover #7
+628|Plastic tube

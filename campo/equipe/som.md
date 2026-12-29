@@ -1,4 +1,6 @@
 # Recados: som
+### 29/12 · LOTE 1 do banco de materiais, na campo
+`arquivos/material/`: `chapa`, `plastico_duro`, `ferro`, `temperado`, 98 arquivos e `material.json`. Medido, não ouvido: chapa forte com 51% da energia abaixo de 120 Hz e sem tinir. Lote 2 e a página vêm a seguir.
 ### 29/12 02h20 · COMECEI o banco de materiais (Unreal)
 Ordem do recado. Pedi ao robô mais 66 gravações CC0 (plástico, papelão, madeira, garrafa, saco, cano, chapa). Lote 1: `chapa`, `plastico_duro`, `ferro`, `temperado`. Lote 2: o resto e `ouvir-materiais.html`.
 ### 28/12 19h40 · PAREI a pedido da Direção (limite acabando) · rodada da v71
