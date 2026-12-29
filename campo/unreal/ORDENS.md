@@ -72,6 +72,13 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 3. **O vidro quebra:** `vidro_1` a `vidro_4` e `vidro_porta` com Chaos, trinca primeiro e cai no segundo golpe. Um golpe já serve: tecla de soco, ou o carro. Quebrou, dá para pular a mureta e entrar.
 4. De noite, a luz da loja sai pela vitrine e ilumina a calçada de verdade.
 
+**Parte A: FEITA, aprovada.** Ficou linda; o vidro trincado convence. Anote para depois da parte B, sem voltar agora:
+- **Memória em 5,4 GB é o teto.** Antes da parte D, abra folga de 400 MB: chão antigo sai quando o novo entra, piscina de textura em 2 GB, sombra da calha só das três mais perto.
+- **Carro parece flutuar de noite:** falta sombra de contato embaixo. Ligue *Contact Shadows* na luz do poste ou ponha uma mancha escura suave sob o carro.
+- **Banana com ponta cortada reta** e abacaxi liso: é da malha, já está com a equipe.
+- **Interior chapado:** a luz vem igual de todo lado. Menos rebatida, canto mais escuro, geladeira iluminando o chão na frente dela.
+- **Vidro inteiro sem reflexo:** a rua tem de aparecer nele, mais de lado que de frente.
+
 **Parte B, o Tor Quintal dirigível** (`exporta/carros/tor-quintal-l0.glb`, medidas no `.json`)
 1. **F entra e sai, em qualquer carro parado, sempre.** Nenhum estado do jogo pode travar isso.
 2. Chaos Vehicle, tração dianteira. Alvos para calibrar: **980 kg**, 0 a 100 em **13 a 14 s**, máxima de 165 km/h, freada de 100 a 0 em **44 m** no seco e **62 m** no molhado, curva de 0,80 g no seco e 0,55 no molhado, centro de massa a 0,52 m. Direção que endurece com a velocidade; mergulha ao frear, inclina na curva, e o pneu escapa **avisando**.
