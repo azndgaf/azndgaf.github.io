@@ -24,3 +24,7 @@
 | Folga para regravar | ~1.200 |
 
 **Suspensas até segunda ordem:** efeitos do Som (6.880), fila 3 e fila 6. Efeito tem acervo livre; voz de protagonista não tem.
+
+## Resultado da fila 9 (29/12, 0h10)
+32 falas, 786 créditos, **restam 9.940**. Medido na voz atual dele: ameaça a 87 Hz, carinho 107, raiva 264, pânico 321. Antes, calmo e bravo ficavam em 113 e 123. **A direção resolve; falta o ouvido do Victor.**
+**Sumiram 1.630 créditos por fora** entre 19h39 e 0h03; perguntado a ele. Novo limite: protagonistas 4.800, capítulo 1 4.200, folga 900.
