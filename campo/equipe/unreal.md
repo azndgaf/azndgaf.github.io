@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 02:56: conserto 1, o pisca-pisca
+Fotos: `ordem4-pisca-antes-depois.jpg` (4 quadros seguidos) e `ordem4-pisca-rua.jpg`
+- **Era do jogo, não só do teste.** Medi 12 quadros com a câmera parada e a chuva escondida, desligando um suspeito por vez.
+- **Grade:** de longe, a distância entre as barras fica do tamanho de um ponto da tela e a grade some e volta inteira. O ajuste do TSR sozinho não resolveu. Agora a barra engrossa com a distância e fica transparente na mesma medida: 6,6% para 0,2% de pontos mudando forte, com a mesma luz. São 2.000 barras em cópias; os prédios originais seguem intactos.
+- **Luz:** os 13 postes têm sombra fixa; custou 0,1 ms sobre os 4 de antes. Andei 71 m vigiando 76 luzes e nenhuma mudou. A memória de sombra estourava, dobrei e parou.
+- **Asfalto:** o anel de pingo ia até 16 m, menor que um ponto; agora para aos 7 m, e longe o brilho se espalha. 0,19% para 0,13%. Ainda é o que mais mexe, em parte é o próprio pingo.
+- **Também:** aberração cromática zero e exposição da noite travada.
+- **Noite:** a pé 65 fps (1% pior 54), dirigindo 60 (32), no banco 59 (49). **Dia:** 72, 71, 68. Memória do PC todo: 5,3 GB. Perdi 1 a 2 fps, e o banco à noite ficou 1 abaixo do alvo.
+- **Ainda falta:** veneziana e porta ondulada tremem um pouco; testei o truque da grade na veneziana, manchou, desfiz. Dirigindo eu não medi o pisca. Falta o olho do Victor.
+- **Para ele jogar:** com a Unreal aberta no mapa EsquinaNoite, Alt+P e clicar na imagem. Andar WASD, F entra no carro ou pega a bicicleta, V troca a câmera, Esc sai. Li os itens 8 e 9; a seguir vem a noite, depois as duas mãos na bicicleta.
+
 ## 29/12/2026, 02:22: ORDEM 4, parte C pronta, a Magrela
 Fotos: `ordem4c-magrela.jpg`, `ordem4c-na-mao.jpg` e `ordem4c-cadeado.jpg`
 - **Troca feita nos dois mapas:** eram 10 bicicletas simples, não 6. São 10 Magrelas em cinco cores, cinco com cadeado, sempre as mesmas, ao longo da calçada e no descanso.
