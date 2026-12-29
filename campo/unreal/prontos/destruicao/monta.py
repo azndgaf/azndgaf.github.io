@@ -8,7 +8,7 @@ def grupo(n):
     for g in (n,n[:-2] if n[-2:] in('_e','_d') else n):
         if g in G: return g
     for a in('banco','vidro_l','teto_int','tampao','quadro','volante','cinto','limpador'):
-        if n.startswith(a): return {'banco':'banco','teto_int':'teto','tampao':'malas','quadro':'painel','volante':'painel','cinto':'banco','limpador':'cofre'}.get(a,None)
+        if n.startswith(a): return {'banco':'banco','teto_int':None,'tampao':'malas','quadro':'painel','volante':'painel','cinto':'banco','limpador':'cofre'}.get(a,None)
     return None
 pts={}
 for o in bpy.data.objects:
@@ -29,7 +29,7 @@ def viga(a,b,l=.07,passo=.06):
 V=[]; 
 for s in(1,-1): V+= [('long_f',viga((s*.44,-.70,.40),(s*.46,-1.78,.44)),7),('long_t',viga((s*.46,.95,.42),(s*.46,1.62,.44)),6),('sol',viga((s*.70,-.80,.27),(s*.70,.95,.27),.09),13),('coluna',viga((s*.71,.18,.30),(s*.62,.22,1.30),.07),7),('teto_l',viga((s*.55,-.45,1.36),(s*.55,1.05,1.40),.06),6),('barra_p',viga((s*.735,-.62,.52),(s*.735,.12,.52),.04),4),('barra_q',viga((s*.735,.26,.52),(s*.735,.95,.52),.04),4)]
 V+=[('trav_f',viga((-.60,-1.80,.46),(.60,-1.80,.46),.07),6),('trav_t',viga((-.55,1.62,.46),(.55,1.62,.46),.07),5),('fogo',viga((-.68,-.72,.42),(.68,-.72,.42),.08),10),('assoalho',viga((-.68,.20,.25),(.68,.20,.25),.08),9),('eixo_t',viga((-.68,.95,.36),(.68,.95,.36),.08),9)]
-FV={'long_f':(7200,3000),'long_t':(6000,2500),'trav_f':(6500,3000),'trav_t':(5500,2500)}
+FV={'barra_p':(2600,1100),'barra_q':(2600,1100),'sol':(7000,3200),'coluna':(7500,3500),'assoalho':(8000,3800),'long_f':(7200,3000),'long_t':(6000,2500),'trav_f':(6500,3000),'trav_t':(5500,2500)}
 for nm,q,kg in V: nomes.append('v_'+nm+str(len(nomes))); P.append(q); M.append(np.full(len(q),kg/len(q))); Gi.append(np.full(len(q),len(nomes)-1)); 
 P=np.concatenate(P);M=np.concatenate(M);Gi=np.concatenate(Gi); N=len(P); M=np.maximum(M,.035); M*=985/M.sum(); T=cKDTree(P); H=[]
 FORCA=1.0
@@ -69,6 +69,9 @@ for i in range(N):
         forte=g.startswith('v_') and h.startswith('v_'); st=g.startswith('v_') or h.startswith('v_'); fy=14000 if forte else (2200 if st else 650); rm=.9 if forte else .45
         if any(q.startswith(('farol','grade','parachoque','lanterna','placa','emblema','retrovisor')) for q in par_): fy=420; rm=.30
         if 'motor' in par_ : fy=2600; rm=1.2
+        if 'capo' in par_: fy=5200; rm=.9
+        if 'tampa' in par_ and not par_&{'vidro_t','placa_t','emblema_t'}: fy=3000; rm=.8
+        if 'radiador' in par_: fy=1500; rm=1.0
         par(i,j,fy,rm,2,ey=.03); c+=1
         if c>=3: break
 # rodas no monobloco e motor nas longarinas
@@ -81,6 +84,18 @@ for s in(1,-1):
     al=np.argsort(np.linalg.norm(P-np.array([s*.45,-1.2,.42]),axis=1)); al=[j for j in al if nomes[Gi[j]].startswith('v_long_f')][:8]; me=I[np.argsort(np.linalg.norm(P[I]-np.array([s*.3,-1.2,.5]),axis=1))[:5]]
     for i in me:
         for j in al: par(i,j,1800,1.2,2,ey=.03)
+def liga(A,Bi,n,fy,rm,raio):
+    if not len(A) or not len(Bi): return
+    t=cKDTree(P[Bi]); d,j=t.query(P[A],k=n)
+    for a,dd,jj in zip(A,d,j):
+        for q,w in zip(np.atleast_1d(jj),np.atleast_1d(dd)):
+            if w<raio: par(a,Bi[q],fy,rm,2,ey=.03)
+eh=lambda *g:np.where(np.isin(Gi,[i for i,x in enumerate(nomes) if x.startswith(g)]))[0]
+C_=eh('capo'); tr=C_[(P[C_,1]<P[C_,1].min()+.13)&(abs(P[C_,0])<.16)]; do_=C_[(P[C_,1]>P[C_,1].max()-.13)&(abs(P[C_,0])>.40)]
+liga(tr,eh('v_trav_f','radiador','v_long_f'),5,1500,.45,.45); liga(do_,eh('v_fogo','carroceria'),6,3000,.8,.40)
+Tm=eh('tampa'); tb=Tm[(P[Tm,2]<P[Tm,2].min()+.12)&(abs(P[Tm,0])<.16)]; liga(tb,eh('v_trav_t','v_long_t','chassi'),5,1800,.5,.45)
+for q in('parachoque_f','parachoque_t'):
+    I=eh(q); I=I[abs(P[I,0])<.60]; liga(I[::3],eh('v_trav_f' if q[-1]=='f' else 'v_trav_t'),3,260,.8,.32)
 D={}; 
 for h in H: D[(min(h[0],h[1]),max(h[0],h[1]))]=h
 H=list(D.values()); 
