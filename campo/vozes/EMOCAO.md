@@ -34,3 +34,5 @@
 
 **Fila 10** (`fila10.py`): 116 falas da demo da Unreal, 58 de cada um, cada uma com a sua direção. Custo provável 2.600, teto 3.386. Ninguém repete o texto do outro: ele é seco e fala pouco; ela é rápida e cobre o medo com ironia. `pensa: true` é pensamento, com reverb leve e legenda em itálico. `texto` é a legenda; a marca de emoção nunca aparece na tela.
 **O que sobra, uns 7.300, é do capítulo 1**, que espera o Victor fechar a história. As 544 falas antigas não serão regravadas uma a uma: eram para o jogo do navegador, que parou.
+
+**Fila 10 gravada (29/12, 1h26):** 116 de 116, 2.924 créditos, **restam 6.899**. Medido: ele de 82 Hz (ameaça) a 289 (fuga); ela de 195 a 542. Variação do meio: 14 e 12 semitons. O Victor ouve em `Vozes da demo` e marca o que refazer. **1.747 créditos sumiram por fora**, sem rodada nossa. Capítulo 1: teto de 6.000.

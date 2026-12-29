@@ -7,6 +7,7 @@ Modeladas por nós em `campo/obra/perto/` (`base.py` tem as funções; um arquiv
 | `semaforo.glb` | 65 mil, Nanite | coluna, foco de carro, foco de pedestre e botoeira. LED por LED. Lentes por material: `lente_vermelha`, `lente_amarela`, `lente_verde`, `ped_pare`, `ped_siga`; acenda mudando só a emissão, e dê uma luz fraca da mesma cor em cada uma |
 | `poste.glb` | 325 mil, Nanite | concreto de 9,2 m com luminária. Emenda de forma, furinho de ar, lascas com ferro à mostra, sete cartazes em camadas, fita de aço, conduíte. A ferrugem escorrida está em `COLOR_0` |
 | `lixeira.glb` | 240 mil, Nanite | corpo de plástico com boca aberta e lixo dentro, cano galvanizado, bitucas e lata no chão em volta |
+| `arvore.glb` | 367 mil de tronco, galho e canteiro, mais 3 ramos de 21 mil repetidos 883 vezes | inspirada na sibipiruna. Folha composta de verdade, casca com fissura, raiz, guia quebrada e calçada levantada. 6,3 m de altura |
 
 - **Um orelhão só na demo.** Troca o de `40_rua` e some com o outro. Na cidade são raros: um a cada quatro ou cinco quadras, metade quebrada ou sem fone (Victor, 29/12).
 - **Papéis:** nomes inventados e números que não existem (0555). Dá para ler, e um dia dá para ligar.
@@ -15,3 +16,4 @@ Modeladas por nós em `campo/obra/perto/` (`base.py` tem as funções; um arquiv
 - **Poste:** o grão de areia do concreto da foto é do material do Blender e não vai no GLB. Na Unreal, use o concreto de `materiais/detalhe` ou um ruído fino de 2 mm na cor e no relevo; sem isso ele parece massa de modelar. A luz da rua continua sendo a sua (4000 K), na altura de 9 m; `led_poste` é só a parte que brilha. Os cartazes são iguais em todos: **um poste destes por quadra**, girado, e os outros sem cartaz (tire `papel_*`, `papel_fibra` e `tinta_preta`).
 - **Leve:** se pesar no disco, o poste é o primeiro a emagrecer. O que não pode sumir é a beira rasgada do papel e a lasca.
 - **Lixeira:** uma só na demo. As bitucas e a lata do chão são da mesma peça e pedem chão reto; em calçada inclinada, separe.
+- **Árvore:** os ramos são **instância**: importe os 3 e espalhe pelos nós do GLB, nunca 883 malhas soltas. Folha de dois lados com luz atravessando (`folha`), 3 cm de balanço no vento. `COLOR_0` traz a fenda escura, o líquen e o musgo. Raio da copa: 2,4 m. **É a peça mais cara da rua:** ponha uma, meça, e só então repita, girando. Se custar mais de 3 ms à noite, corte metade dos ramos do alto antes de mexer nos de baixo.

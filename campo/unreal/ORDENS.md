@@ -103,7 +103,9 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 7. **Para-brisa é outro vidro:** laminado, trinca em teia no ponto da batida e **não cai**.
 **Pronto quando:** três fotos da mesma vitrine: branca de pé, desabando e o monte no chão. **Antes de tudo isso, ela inteira reflete a rua**, com pó e dedo.
 
-**Parte F, de perto** (aprovado pela Direção; o Victor amou a porta): `exporta/materiais/detalhe/` (pneu, porta de aço com `ferragem.gltf`, casca de fruta) e `exporta/rua/` (`orelhao`, `semaforo`, `poste`, `lixeira`). Leia os dois `LEIA.md`. Portas de aço da quadra primeiro, duas com ferrugem e o resto mais inteira, nenhuma igual à outra; depois pneu nos cinco carros, frutas da quitanda, um semáforo na esquina e um orelhão só. Alvo: `detalhe/fotos/porta_chuva.jpg`.
+**Parte F, de perto** (aprovado pela Direção; o Victor amou a porta): `exporta/materiais/detalhe/` (pneu, porta de aço com `ferragem.gltf`, casca de fruta) e `exporta/rua/` (`orelhao`, `semaforo`, `poste`, `lixeira`, `arvore`). Leia os dois `LEIA.md`. Portas de aço da quadra primeiro, duas com ferrugem e o resto mais inteira, nenhuma igual à outra; depois pneu nos cinco carros, frutas da quitanda, um semáforo na esquina e um orelhão só. Alvo: `detalhe/fotos/porta_chuva.jpg`.
+
+**Parte G, a voz dos dois** (Victor aprovou as vozes, 29/12): `campo/vozes/protagonista/ele` e `/ela`, 116 falas; texto da legenda, situação e se é pensamento em `campo/vozes/filas/10-protagonistas.json`. Converta para WAV na importação. Ligue pela situação (`vidro_mao`, `caco_corta`, `bike_corrente`, `carro_toma`...), nunca duas ao mesmo tempo, intervalo mínimo de 8 s fora de emergência, e não repita a mesma fala em 10 minutos. `pensa: true` sai sem posição, com reverb leve. Vem depois da B.
 
 **Leve de propósito:** antes de importar a loja e o chão, leia o fim de `DETALHE.md`. O principal: não importe de novo as 23 texturas da quitanda que já vieram com a `obra`, e limite em 2K tudo que não for cor e relevo do asfalto.
 
