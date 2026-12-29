@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12, 21h05: HOTEL PALÁCIO NOVO NA RUA, E OS DOIS JÁ TÊM ESQUELETO DE ROSTO
+
+- **Hotel (trecho 2):** entrou inteiro. Letreiro, neon com o T queimado e o E falhando, vidro jateado com o porteiro, mala, cadeira com rádio, guarda-chuva e orelhão branco. Luz: usei de 2,5% a 8% dos lumens da ficha, porque a exposição da rua é travada; com o valor cheio a parede ficava toda vermelha.
+- **Some:** `lote_004_aberto`, `peca_024` e a luz velha do hotel, escondidos, não apagados. Os `vizinho_*` novos entraram.
+- **Achei e consertei:** o puxador da porta prendia o jogador. E o jogador não empurrava **nada** do cenário; agora esbarra e cinzeiro, cadeira, rádio e garrafa andam. A mala, de 9 kg, eu não consegui provar: ele passou sem encostar nela.
+- **Quadros:** loja 58,6; rua 61,2; dirigindo 59,5, pior 1% em 37,5.
+- **Memória:** sem o corte novo o pico foi 5.605 MiB. Achei a origem: reserva de partícula antiga e de textura virtual sem uso. Cortei e a placa inteira ficou entre 4.823 e 4.952 dirigindo, com o Hotel dentro. Parte da folga é de outros programas do PC; só a Unreal está em 3.425.
+- **Rosto dos dois:** o Victor entrou na conta da Epic. Esqueleto do rosto e pele em 2K baixados e salvos nos dois. **Agora:** montagem na qualidade média.
+- **Ficou ruim:** a emenda reta entre o chão novo e o velho aparece no meio da rua, e a Cantina ao lado ainda é a velha.
+
 ## 29/12, 20h35: PASSE DA RUA
 
 - **Purpurina:** saiu. O relevo da água ficava mais forte longe da câmera; agora some até 4,5 m, com rugosidade mínima 0,22 perto e 0,28 longe e anti-serrilhado especular ligado. A luz virou risca comprida. Na folha `passe-rua-chao.jpg`, o 1º quadro é o ajuste do meio e o 2º é o final.
