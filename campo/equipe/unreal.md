@@ -2,6 +2,18 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 19:28: a FRENTE NOVA DA QUITANDA está na rua (trecho 1)
+Fotos: `quitanda-frente.jpg` (em cima a minha, embaixo o alvo), `quitanda-rua-e-de-perto.jpg`, `quitanda-batida.jpg` (jogando: joguei o carro nos sacos)
+- **Entrou tudo do `LEIA.md`:** chão com tampa de ferro, calçada, parede, porta de aço, toldo, papéis, mato, letreiro, relógio de luz, cavalete e o gato. As peças velhas ficaram escondidas, nada apagado. No mapa há peças com o mesmo nome em cada quadra, então casei pela posição.
+- **Objetos com peso de verdade:** três sacos de 6 kg, caixa, balde, banquinho, coco, copo, vassoura e cavalete, parados até alguém bater. A uns 13 km/h a caixa foi a 4,9 m, um saco a 2,65 m e o balde a 45 cm.
+- **Chão:** pedrinha de perto e anel de pingo na água, os dois ligados. Ainda não olhei o anel a 60 cm.
+- **Quadros por segundo:** 57 na reta, dirigindo, com a rua nova; 57 com ela toda escondida. Não pesa. Os 61 de duas horas atrás não se repetiram nesta sessão. Placa em 4.057 MiB, fora do jogo.
+- **Mudei do arquivo de vocês:** cor do asfalto a 73%, com menos verde, para casar com o vizinho; calçada a 60%; toldo a 55%; letreiro com 700 lm em vez de 1.550.
+- **O que achei ruim:** de longe ainda se vê a emenda do asfalto novo, e deve sumir quando vierem os trechos 2 e 3; a loja por dentro é a antiga, clara demais, e estoura no branco atrás do carro; o letreiro reflete no chão como mancha branca.
+- **Semáforo:** agora com foto, vermelho certo; baixei o verde e o amarelo, que ainda acendiam juntos.
+- **Faltam:** caixotes, frutas no chão, a Magrela presa na placa e a goteira do toldo.
+- **Agora:** a loja nova por dentro, já importando.
+
 ## 29/12/2026, 19:15: CHUVA, AR E CHÃO MOLHADO refeitos do zero
 Fotos: `chuva-antes-depois-alvo.jpg` (de cima para baixo: antes, agora, alvo), `chuva-andando-poste.jpg` e `chuva-joguei-3-minutos.jpg` (12 quadros)
 - **Chuva nova:** 3.100 gotas finas em malha, quase invisíveis no escuro e acesas perto da lâmpada. A velha está desligada e guardada. **Ar limpo:** névoa de 0,03 para 0,007, visível só no cone dos postes.
