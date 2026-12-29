@@ -72,6 +72,7 @@ dep=bpy.context.evaluated_depsgraph_get(); bpy.context.view_layer.update(); dep=
 for k,os_ in GR.items():
     for i,o in enumerate(os_):
         if o.modifiers: me=bpy.data.meshes.new_from_object(o.evaluated_get(dep)); o.modifiers.clear(); o.data=me
+_t=GR['trafo']; _m=[o for o in _t if o.name not in cn and sum(v.co.y for v in o.data.vertices)/len(o.data.vertices)<.15]; GR['trafo']=[o for o in _t if o not in _m]; GR['miudeza']+=_m; print('caixinhas do fio',len(_m))   # conector mora no fio, não no transformador
 for k,os_ in GR.items():
     soltos=[o for o in os_ if o.name in cn or k in('miudeza','pipa')]; firmes=[o for o in os_ if o not in soltos]
     for i,o in enumerate(soltos):

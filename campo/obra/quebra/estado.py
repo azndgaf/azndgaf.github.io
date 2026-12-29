@@ -80,7 +80,7 @@ def monta(caso,t=None,abre=True):
                 ferros.verg(ferros.curva(P+q,8),FE,.0048,k,False)
             for i,z in enumerate((.475,.535,.60,.665,.73)): u=(z-.45)/.3; ferros.estribo(z,FE,.0 if i in(0,4) else .55+.2*i,i,lambda p,u=u:p.lerp(M@p,max(0,min(1,u))))
         elif t is None or t>Q['TI']+.02:
-            ferros.tocos(D['alt']['toco'],1,d0,FE,11,(.16,.44)); ferros.estribo(.475,FE,.8,2); a=list(ferros.G); L=po['tronco'].to_3x3().inverted(); G.clear(); cima=L@V((0,0,1)); ferros.tocos(D['alt']['tronco_a'],-1,cima*.55,FE,23,(.12,.38)); b=list(G)
+            ferros.tocos(D['alt']['toco'],1,V((1.5,-.3,-.25)) if caso=='carro' else d0,FE,11,(.03,.085) if caso=='carro' else (.16,.44)); ferros.estribo(.475,FE,.8,2); a=list(ferros.G); L=po['tronco'].to_3x3().inverted(); G.clear(); cima=L@V((0,0,1)); ferros.tocos(D['alt']['tronco_a'],-1,cima*.55,FE,23,(.12,.38)); b=list(G)
             tb=next((x[0] for x in Q['ev'] if x[1]=='segunda quebra'),9e9); fa=[(b,'tronco')]
             if t is None or t>tb: G.clear(); ferros.tocos(D['alt']['tronco_b'],1,cima*.5,FE,37,(.08,.26)); fa.append((list(G),'tronco')); G.clear(); ferros.tocos(D['alt']['ponta'],-1,(po['ponta'].to_3x3().inverted()@V((0,0,1)))*.5,FE,41,(.08,.26)); fa.append((list(G),'ponta'))
             for os_,b in fa:

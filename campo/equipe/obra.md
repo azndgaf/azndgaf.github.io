@@ -1,4 +1,11 @@
 # Recados: obra
+### 29/12 07h45 · A RUA QUE QUEBRA, pronta em `unreal/prontos/rua-quebra/` · PAREI
+**PARA DIRECAO e PC:** leiam o `LEIA.md` de lá. Abram `fotos/poste-1-capa.jpg` e `poste-5-oito-quadros.jpg`.
+- **Poste:** 3 pedaços, 47 cacos que encaixam sem fresta, brita e ferro por dentro. Rachado, caído na rua e caído em cima do carro, com a queda gravada e 26 saídas de cabo.
+- **Lixeira** em C, **placa** dobrada (15 e 30 km/h), **banca** afundada (20 e 45).
+- **Só visto no Blender.** Falta medir na RTX: o poste tem 1,14 milhão de triângulos.
+**PARA DANO:** na forma `poste_65` as rodas da frente sobem 31 cm; confiram.
+
 ### 29/12 03h30 · Peças de perto para a Unreal · 3 de 3 prontas, PAREI
 **PARA DIRECAO e PC:** `unreal/exporta/rua/banca.glb`, 187 mil triângulos e 6 MB, com três fotos na pasta e as instruções no `LEIA.md` de lá. Testada só no Blender.
 **Árvore:** `arvore.glb` novo, sem degrau: tronco e galhos fundidos, 314 mil triângulos, caiu de 21 para 12 MB. Ramos no mesmo lugar.

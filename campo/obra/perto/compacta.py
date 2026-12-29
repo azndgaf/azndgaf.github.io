@@ -1,7 +1,7 @@
 # Emagrece o GLB sem mudar a forma: cor do vértice em byte, sem a segunda UV onde ela não serve, sem dado repetido. Uso: from compacta import compacta; compacta('x.glb', com_arte={'revista'})
 import json,struct,numpy as np,os
 TP={5120:'i1',5121:'u1',5122:'<i2',5123:'<u2',5125:'<u4',5126:'<f4'}; NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}
-def compacta(arq,com_arte=()):
+def compacta(arq,com_arte=()):   # com_arte=None: mantém todas as UVs. Formas (morph) são mantidas
     d=open(arq,'rb').read(); n=struct.unpack('<I',d[12:16])[0]; j=json.loads(d[20:20+n]); b=d[28+n:]; A=j['accessors']; V=j['bufferViews']; novo=bytearray(); VV=[]; AA=[]; feito={}
     def bv(raw,alvo=None):
         while len(novo)%4: novo.append(0)
@@ -17,8 +17,9 @@ def compacta(arq,com_arte=()):
     for m in j['meshes']:
         for p in m['primitives']:
             nome=j['materials'][p['material']]['name']
-            if nome not in com_arte: p['attributes'].pop('TEXCOORD_1',0)
+            if com_arte is not None and nome not in com_arte: p['attributes'].pop('TEXCOORD_1',0)
             p['attributes']={k:poe(i,k.startswith('COLOR')) for k,i in p['attributes'].items()}; p['indices']=poe(p['indices'],False,True)
+            if 'targets' in p: p['targets']=[{k:poe(i) for k,i in t.items()} for t in p['targets']]
     for im in j.get('images',[]):
         if 'bufferView' in im: v=V[im['bufferView']]; o=v.get('byteOffset',0); im['bufferView']=bv(b[o:o+v['byteLength']])
     j['accessors']=AA; j['bufferViews']=VV; j['buffers']=[dict(byteLength=len(novo))]; t=json.dumps(j,separators=(',',':'),ensure_ascii=False).encode(); t+=b' '*(-len(t)%4); novo+=b'\0'*(-len(novo)%4)
