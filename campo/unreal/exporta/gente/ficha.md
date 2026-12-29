@@ -4,9 +4,9 @@
 
 | | Ela | Ele |
 |---|---|---|
-| Altura (proposta) | 1,68 m | 1,79 m |
-| Corpo (proposta) | médio, atlético leve, ombro reto | médio para forte, sem ser de academia |
-| Idade aparente (proposta) | 28 | 31 |
+| Altura (aprovada pelo Victor) | 1,68 m | 1,79 m |
+| Corpo (direção de 28/12) | magra e ágil, ombro reto | enxuto e firme, sem volume de academia |
+| Idade aparente (aprovada pelo Victor) | 28 | 31 |
 | Queixo ao topo da cabeça (medido) | 21,2 cm | 22,5 cm |
 | Largura do crânio / com orelhas (medido) | 13,3 / 16,0 cm | 15,0 / 17,1 cm |
 | Distância entre as pupilas (medido) | 6,6 cm | 6,6 cm |
