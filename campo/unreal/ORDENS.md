@@ -80,10 +80,12 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 5. **Câmera:** atrás e no banco (tecla V). Atrasa um pouco na curva, abre devagar com a velocidade, não treme.
 6. **Som:** motor, pneu, batida e buzina de `campo/som/arquivos`. Buzina sai do carro certo, com distância e eco da rua, e **para quando o dedo solta**. Nada de buzinaço sem motivo.
 
+**Parte C, a bicicleta** (`exporta/bicicleta/`, leia o `LEIA.md`): troque as bicicletas simples da `40_rua` pela Magrela, em cinco cores, metade com cadeado. **F leva a que está solta**; com cadeado, não. Pedalar pode ficar para depois: por ora ela sai do lugar na mão dele.
+
 **Tela limpa, regra para tudo daqui em diante:** sem nada na tela andando à toa. Aparece só o que mudou, por 3 a 4 s, e some. Uma dica de tecla por vez, perto do objeto. Velocímetro só dirigindo. Nunca texto no meio da tela.
 
 **Meça** os dois mapas em **tela cheia**, com o Victor apertando Alt+P e F11 se você não conseguir sozinho. Alvo: 60 fps e menos de 5,5 GB.
 **Publique:** foto de dentro da loja, vidro quebrado, carro em curva na chuva, e os números da parte B contra os alvos. **Depois, `espera.sh`.**
 
 ## As próximas, só para saber (não comece)
-5. Chão e parede de Materiais. 6. Bicicleta de verdade, que se leva se não tiver corrente. 7. Os dois protagonistas em MetaHuman, com o rosto esculpido por nós. 8. Outras lojas, uma por vez. 9. Gente e trânsito. 10. O pedaço da Paulista. 11. Medir contra o navegador, por `TESTE.md`. Quem faz cada peça: `EQUIPE.md`. A cidade que vem aí: `campo/historia/`.
+5. Chão e parede de Materiais. 6. Pedalar. 7. Os dois protagonistas em MetaHuman, com o rosto esculpido por nós. 8. Outras lojas, uma por vez. 9. Gente e trânsito. 10. O pedaço da Paulista. 11. Medir contra o navegador, por `TESTE.md`. Quem faz cada peça: `EQUIPE.md`. A cidade que vem aí: `campo/historia/`.
