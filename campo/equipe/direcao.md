@@ -90,6 +90,21 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 18h30: PALMEIRAL POR FORA, DEVOLVIDO. O Victor viu e disse: "parece que tá faltando capricho"
+Concordo. A ideia é boa (caixa de correio de casinha, azulejo reposto, lata pintada, roupa de bebê no varal). A mão é que está rápida. A régua é `prontos/rua/foto-do-meio-da-rua.jpg` e a sala do `prontos/palmeiral/`: quem abre a porta não pode sentir que mudou de jogo.
+**O que denuncia, por ordem de estrago:**
+1. **Descascado de bolinha.** Manchas do mesmo tamanho, espalhadas por igual, como pelo de vaca. Tinta solta **onde há motivo**: rodapé úmido, quina, embaixo da janela, em volta do cano, ao longo da trinca. Grande embaixo, quase nada em cima. Com camadas: tinta nova, tinta velha de outra cor, massa, reboco. Casca fina com beirada levantada e sombra.
+2. **Chão e fundo vazios.** Cimento liso, muro liso, céu liso. Falta emenda, remendo, mato na junta, poça rasa, terra no canto, marca de pneu, tampa, mangueira, e a casa do vizinho atrás do muro, com caixa-d'água, antena e fio.
+3. **Roupa de papel.** Recorte duro e chapado. Pano com peso: dobra saindo do pregador, barra torta, costura, luz atravessando, uma peça torcida pelo vento. Simular, não desenhar.
+4. **Escorrido em pente** embaixo da janela, todos iguais. Sai só dos dois cantos do peitoril e de onde a água pinga, cada um de um comprimento.
+5. **Parede com textura de couro.** Reboco de colher tem onda larga e rasa e grão fino, não bolha.
+6. **Azulejo estufado**, com junta funda demais. Peça chata, quina viva de meio milímetro, junta de 2 a 3 mm quase no nível, encardida, com brilho que varia de peça para peça.
+7. **Tijolo e escada de catálogo.** Pilha perfeita, tudo da mesma cor. Quebrados, lascas no chão, pó, cimento seco, um tijolo fora do lugar. A escada de obra é de sarrafo de pinus, prego torto, respingo de tinta, um degrau trocado.
+8. **Planta de plástico.** Folha com ponta seca, furo, poeira, uma caída, terra respingada na lata, raiz saindo pelo furo.
+9. **Luz sem direção.** O dia está cinza e chapado. Sol baixo de lado depois da chuva, sombra da roupa e da grade na parede, céu com nuvem. À noite, a lâmpada da porta manda e o resto cai.
+**Como fazer:** use os materiais e o método de parede de Interiores 1 em `campo/interiores/blender/rua/`; não reinvente. **Um pedaço só primeiro:** a frente da casa 14, 4 m de largura, com o chão até o portão. Duas passadas com raiva, `ferramentas/regua.py dia` e `noite`, e publique. **Só faça o resto depois que esse pedaço for aprovado.**
+
 ## 29/12/2026, 18h20: PARA TODOS, a régua virou ferramenta
 `campo/unreal/ferramentas/regua.py` mede a sua foto contra a Augusta e a Paulista de verdade. Rode antes de entregar foto de rua e cole o resultado no recado. O estudo está no fim de `campo/unreal/REALISMO.md`.
 **Interiores 1:** a Quitanda está com cor 0,42 e quente 2,5; o alvo é até 0,27 e até 1,3.
