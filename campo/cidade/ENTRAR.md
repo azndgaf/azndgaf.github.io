@@ -24,6 +24,7 @@ As três ou quatro peças-símbolo do distrito quase não vazam para fora. Os n�
 - **Cada um tem dono:** quem mora ali, idade, quanto ganha, o que acabou de fazer. A arrumação sai disso. Apartamento sem dono é cenário vazio.
 - **Todo entrável serve para algo:** fuga, vista, esconderijo, coisa para pegar, vizinho que chama a polícia, vista do interior de outro prédio.
 - **Criança em casa:** a casa não pode ser invadida nem roubada (regra já existente).
+- **Nada entra em nada, e tudo se usa:** o montador testa todo par de peças e recusa o cômodo se um móvel atravessar outro, se uma porta não abrir inteira ou se sobrar menos de 70 cm para passar. Refaz com outra arrumação; nunca aceita quebrado.
 - Só carrega o andar em que se está.
 
 ## A porta: abrir, mixa ou arrombar (Victor, 29/12, 13h03)

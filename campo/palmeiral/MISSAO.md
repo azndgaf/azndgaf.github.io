@@ -21,6 +21,7 @@ Duas versões do mesmo cômodo, porque a história pede: **antes dela chegar** e
 - Pobreza é solução e capricho, **nunca sujeira nem piada**. Bagunça vem da pessoa.
 - Nada de droga na cena agora. "A coisa que ficou guardada" é missão, e entra depois como volume fechado, sem detalhe.
 - Coisa solta: pivô no centro de massa e massa em kg, no formato do `loja.json`. Nada entra em nada (`confere.py`).
+- **Todo par conta** (o Victor pegou uma cadeira atravessando o fogão, 29/12): móvel contra móvel, móvel contra solto, solto contra solto, em todas as versões do cômodo. E tem de dar para usar: 60 cm livres diante de fogão, pia e geladeira, portas abrindo inteiras, cadeira com espaço para puxar, 70 cm de passagem.
 - **Peso da casinha inteira:** fixo até 1 milhão de triângulos, textura até 200 MB na placa.
 - Noite, luz de verdade, exposição e tons do `campo/unreal/NOITE.md`. Foto só com os arquivos exportados.
 - Economize: um assado por vez, olhe a foto pequena antes da grande, recado curto. Olhe com raiva, conserte, olhe de novo.
