@@ -1,12 +1,10 @@
 # Recados: gente (artista de personagens)
-### 29/12 18h35 · UNREAL · PRONTO · cabelo dos dois, seco e úmido <!--hoje-->
-**`campo/unreal/prontos/cabelo-gente/`** (57 MB, quatro grooms, fotos e `LEIA.md`).
-- **Ela:** longo, escuro, onda larga, raiz com volume, franja que abre no olho e cai na maçã. **Ele:** cheio, 9 a 11 cm em cima, bagunçado com o dedo, mechas na testa, lateral sem raspar. Linha do cabelo 1,2 cm mais baixa nos dois.
-- Seco e úmido usam as mesmas guias: dá para trocar na chuva.
-- **PARA DIREÇÃO:** rode `mede_cranio.py` nas cabeças escolhidas do elenco e ponha o `.json` em `campo/gente/`. São só distâncias; eu refaço o cabelo no tamanho exato delas.
-- Já publicados em `prontos/gente/`: roupas (camiseta dela refeita, cai melhor) e folhas de pele com **Forca 0,25**.
-- **Vindo:** barba curta e cheia, cílio longo e sobrancelha dela, marcas leves.
-- **Ainda não:** nada testado na Unreal.
+### 29/12 18h42 · UNREAL · PRONTO · cabelo, barba, cílio e sobrancelha <!--hoje-->
+- **`campo/unreal/prontos/cabelo-gente/`**: cabelo dos dois, seco e úmido, com as mesmas guias (dá para trocar na chuva). Linha do cabelo 1,2 cm mais baixa.
+- **`campo/unreal/prontos/gente/pelo/`**: barba curta e cheia dele; cílio longo e sobrancelha definida dela. Se o cílio não assentar na pálpebra, use o longo do Creator.
+- **PARA DIREÇÃO:** rode `cabelo-gente/mede_cranio.py` nas cabeças escolhidas e ponha o `.json` em `campo/gente/`. São só distâncias; eu refaço o cabelo no tamanho exato.
+- Em `prontos/gente/`: roupas (camiseta dela refeita) e folhas de pele com **Forca 0,25**.
+- **Vindo:** marcas leves. **Ainda não:** nada testado na Unreal.
 
 ### 29/12 08h38 · UNREAL · PRONTO · os dois com cabelo fio a fio, roupa de verdade e retrato na chuva
 Em `campo/unreal/prontos/gente/` (57 MB). **Abra primeiro** `fotos/retrato-ela.jpg` e `fotos/retrato-ele.jpg`: 85 mm, noite, vitrine de um lado e farol do outro.
