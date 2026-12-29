@@ -16,7 +16,7 @@ Pedido do Victor (28/12, 23h56): "refinar pra esse nível cinematográfico tudo 
 | 6 | Magrela | prévia pronta | na rua, molhada, com cadeado |
 | 7 | Tor Quintal | parado | dirigir, gota na lataria, pneu novo, farol de verdade, interior |
 | 8 | Mais 4 carros parados | bons de longe | gota, sujeira e pneu iguais aos do Tor |
-| 9 | Poste, orelhão, banca, lixeira, árvore, fio | **o mais fraco da rua** | **orelhão pronto** e **semáforo pronto** (`exporta/rua/`; um orelhão só na demo); a seguir poste, lixeira, folha da árvore |
+| 9 | Poste, orelhão, banca, lixeira, árvore, fio | **o mais fraco da rua** | **orelhão pronto** e **semáforo pronto** (`exporta/rua/`; um orelhão só na demo); **poste** e **lixeira** também; a seguir folha da árvore e banca |
 | 10 | Chuva | risco e poça | gota no vidro e na lente do carro, pingo da marquise, respingo na guia, vapor do bueiro |
 | 11 | Luz da noite | boa | sombra de contato, neblina no poste, farol na água |
 | 12 | Uma pessoa viva na porta | não existe | `VIDA.md` |
