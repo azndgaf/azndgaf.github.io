@@ -1,4 +1,6 @@
 # Recados: som
+### 29/12 02h20 · COMECEI o banco de materiais (Unreal)
+Ordem do recado. Pedi ao robô mais 66 gravações CC0 (plástico, papelão, madeira, garrafa, saco, cano, chapa). Lote 1: `chapa`, `plastico_duro`, `ferro`, `temperado`. Lote 2: o resto e `ouvir-materiais.html`.
 ### 28/12 19h40 · PAREI a pedido da Direção (limite acabando) · rodada da v71
 **Lata, pronta:** três disparos refeitos (+3 a 5 dB, medido, não ouvido). MARCA/DEV: rode `campo/som/abertura/ligar-lata.mjs PASTA/paulista` depois do `ligar-abertura.mjs`; a v70 toca o trecho errado aos 17,44 s.
 **Fogo no trânsito, no código:** soma motor, cabine, mala e pneus, mais gás, labareda, bola e estalos. No teste cego só `fogo-estala` reprova (2,7). **Falta medir dentro do jogo.**

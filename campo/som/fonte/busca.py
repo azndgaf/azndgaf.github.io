@@ -3,7 +3,7 @@ import re,os,time,html,urllib.request as U
 D=os.path.dirname(os.path.abspath(__file__));A={'User-Agent':'Mozilla/5.0'}
 def pega(u,t=60):return U.urlopen(U.Request(u,headers=A),timeout=t).read()
 P=D+'/FREESOUND-OGG.txt';J=dict((l.split(' | ')[0],l) for l in open(P)) if os.path.exists(P) else {}
-for i in open(D+'/LISTA-OGG').read().split():
+for i in reversed(open(D+'/LISTA-OGG').read().split()):  # os pedidos mais novos primeiro
     f=f'{D}/fs{i}.ogg'
     if os.path.exists(f) or 'NAO' in J.get(i,''):continue
     try:
@@ -16,19 +16,20 @@ for i in open(D+'/LISTA-OGG').read().split():
 open(P,'w').writelines(J[k] for k in sorted(J,key=int))
 # BigSoundBank: o acervo inteiro é CC0 (bigsoundbank.com/licenses.html). Guarda até 60 s em FLAC, como os do sons.yml
 import subprocess,tempfile
+FB=open(D+'/BSB-FALHOU.txt').read().split() if os.path.exists(D+'/BSB-FALHOU.txt') else []
 for i in (open(D+'/LISTA-BSB').read().split() if os.path.exists(D+'/LISTA-BSB') else []):
     f=f'{D}/{i}.flac'
-    if os.path.exists(f):continue
+    if os.path.exists(f) or i in FB:continue
     for e in('wav','flac','mp3'):
         ok=False
         for d in(f'UPLOAD/{e}','UPLOAD/bwf-en','UPLOAD/bwf-fr'):
             for n in(i.zfill(4),i):
                 try:
-                    b=pega(f'https://bigsoundbank.com/{d}/{n}.{e}',120);assert len(b)>8000
+                    b=pega(f'https://bigsoundbank.com/{d}/{n}.{e}',40);assert len(b)>8000
                     with tempfile.NamedTemporaryFile(suffix='.'+e) as t:t.write(b);t.flush();subprocess.run(['ffmpeg','-v','error','-y','-i',t.name,'-t','60',f],check=True)
                     ok=True;print('ok BSB',i,len(b));break
                 except Exception as x:pass
             if ok:break
         if ok:break
-    else:print('FALHOU BSB',i)
+    else:print('FALHOU BSB',i);open(D+'/BSB-FALHOU.txt','a').write(i+'\n')
     time.sleep(.6)
