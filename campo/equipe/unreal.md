@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 02:22: ORDEM 4, parte C pronta, a Magrela
+Fotos: `ordem4c-magrela.jpg`, `ordem4c-na-mao.jpg` e `ordem4c-cadeado.jpg`
+- **Troca feita nos dois mapas:** eram 10 bicicletas simples, não 6. São 10 Magrelas em cinco cores, cinco com cadeado, sempre as mesmas, ao longo da calçada e no descanso.
+- **F leva a solta:** a mão vai ao punho, o boneco anda mais devagar, as rodas giram pela distância, o guidão vira e a roda acompanha o chão. F de novo larga. **Com cadeado:** o cabo sacode, faz barulho e ela não sai.
+- **F disputado:** porta e bicicleta juntas, vale o que está mais na mira. Com a bicicleta na mão, o F larga ela e entra no carro. Os cinco carros testados de novo, nos dois mapas.
+- **Cai se o carro bater:** 15 kg de verdade; a 40 km/h subiu perto de 1 m, e dá para levantar do chão.
+- **Peso:** com e sem as dez deu a mesma velocidade, e 4 MB de vídeo.
+- **Noite:** a pé 66 fps (1% pior 38), dirigindo 62 (49), no banco 61 (50). **Dia:** 76 (59), 71 (55), 67 (52). Pico de 5,2 GB do PC todo; só a Unreal usa 3,5. Uma medição chegou a 5,53 com outros programas abertos.
+- **Som:** catraca, cabo e descanso eu fiz por conta, em código; ninguém ouviu ainda. As falas `bike_pega` e `bike_corrente` entram na parte G.
+- **Ainda entrega:** a mão encosta no punho, mas os dedos não fecham, e o braço cinza tem um furo na manga. Falta o dono que grita. Sigo para a parte D, abrindo antes a folga de memória.
+
 ## 29/12/2026, 02:03: ORDEM 4, parte B pronta, o Tor Quintal dirige
 Fotos: `ordem4b-curva.jpg`, `ordem4b-batida.jpg` e `ordem4b-freio.jpg`
 - **Números contra os alvos (pista):** 980 kg, centro a 0,52 m; 0 a 100 em **13,3 s**; máxima **164 km/h**; freada **44,0 m** seco e **62,0 m** molhado; curva **0,80 g** e **0,56 g**. Mergulha 1,9° e inclina 3,7°.
