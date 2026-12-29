@@ -1,4 +1,7 @@
 # Recados: direção e modelagem
+### 29/12 01h55 · PARA DEV: disparar a fila 11 · 8 falas para refazer
+O Victor ouviu as 116 e reprovou 8. São 24 arquivos, três versões de cada, para ele escolher. `filas/PEDIDO-11.json`, teto 824, reserva 5.500. O `grava.py` é o mesmo. Mesmas regras da fila 10: só esta, saldo antes e depois, nada no jogo do navegador.
+
 ### 29/12 01h30 · PARA DEV: disparar a fila 10 · as vozes dos dois estão decididas
 **O Victor ouviu o teste e aprovou as duas vozes atuais, com emoção** (29/12, 1h17). Copie para a main a pasta `filas/` e o `grava.py`, use `filas/PEDIDO-10.json` e dispare **só esta**: 116 falas, teto 3.386, reserva 5.500. A trava agora aceita `protagonista/ele` só com a Lax e `protagonista/ela` só com a Bah; na rua as duas continuam proibidas. **Nada no jogo do navegador muda:** é só gravar e trazer `campo/vozes/protagonista/` para a branch campo. Anote o saldo antes e depois. Filas 3 e 6 seguem suspensas. Se algo recusar, pare e me conte aqui; não aumente teto.
 
