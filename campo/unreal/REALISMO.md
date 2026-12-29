@@ -23,3 +23,44 @@ Vimos três vídeos de GTA 6 com DLSS 5 (um deles ligado contra desligado) e doi
 
 ## Onde ganhamos dele
 O chão molhado do GTA é quase fosco. O da Augusta de verdade é espelho quebrado. É aí que o nosso passa na frente.
+
+# Estudo de 29/12, 18h20: 164 quadros tirados de sete vídeos (uns 990 minutos no total)
+Cinco de GTA 6 (dois com DLSS 5, um de seis horas de noite com chuva, um de cinco horas de dia com chuva, um dirigindo à noite) e **dois da São Paulo de verdade**, Paulista e Augusta, de noite na chuva e de dia. Tudo na mesma conta. Não assistimos corrido: são quadros espalhados do começo ao fim. Nenhum foi salvo.
+
+| Valor do meio, 0 a 255 | preto (10%) | meio (50%) | claro (90%) | pico (99%) | cor | quente |
+|---|---|---|---|---|---|---|
+| **São Paulo real, noite e chuva** | 12 | 42 | **112** | **238** | 0,22 | 1,2 |
+| GTA 6, noite e chuva, a pé | 18 | 31 | 66 | 166 | 0,27 | 1,0 |
+| GTA 6, noite, dirigindo | 2 | 15 | 46 | 180 | 0,36 | 0,8 |
+| Nossa noite hoje | 10 | 28 | 51 | 183 | 0,24 | 1,1 |
+| Nosso alvo novo | 14 | 27 | 75 | 219 | 0,19 | 1,1 |
+| **São Paulo real, dia** | 33 | 104 | 182 | **251** | 0,21 | |
+| GTA 6 com DLSS 5, dia | 30 | 94 | 177 | 249 | 0,16 | 1,1 |
+| GTA 6, dia de chuva | 35 | 68 | 144 | 209 | 0,16 | 1,0 |
+| **Nossa de dia** | **52** | 100 | 175 | **194** | 0,17 | 1,1 |
+| Rua da Quitanda (Blender) | 20 | 52 | 133 | 219 | **0,42** | **2,5** |
+
+## O que isso ensina
+1. **São Paulo na chuva tem muito mais contraste que o GTA 6:** preto mais preto e claro quase duas vezes mais claro. É por aqui que passamos na frente. O claro vem de **farol de frente batendo no asfalto** e de **loja aberta**: todo quadro de rua à noite tem um dos dois.
+2. **O nosso dia está lavado.** Falta preto na sombra e falta branco: nada passa de 194, quando na rua real há sempre céu, parede clara ou reflexo de para-brisa estourando em 250. Conserto: sombra mais funda (menos *Sky Light* na sombra), branco verdadeiro no céu e brilho de sol na lataria.
+3. **Dia de chuva é quase sem cor** (0,12 a 0,18): céu cinza claro, folha escura, e o chão espelhando o céu. Cor só em toldo, carro e semáforo.
+4. **Quem dá realismo de dia em São Paulo não é o prédio, é a rua:** calçada portuguesa remendada, faixa gasta, tapume, porta de aço pichada, fio, árvore quebrando a calçada, sombra de copa no chão. Prédio alto fecha o céu dos dois lados.
+5. **A Quitanda está linda, mas quente e colorida demais** para virar regra. Alvo: cor até 0,27, quente até 1,3.
+
+## A ferramenta: `ferramentas/regua.py`
+`python3 regua.py noite foto.jpg` diz se está **ok, BAIXO ou ALTO** em cada linha. Toda foto de entrega de rua vem com ela. Não é lei: close, interior e estúdio fogem. Mas foto de rua com três linhas fora não é aprovada.
+
+# O que os manuais e fóruns dizem, já virado em ordem
+| Assunto | Regra para nós | Fonte |
+|---|---|---|
+| Orçamento de luz a 60 quadros | luz rebatida e reflexo juntos em até 4 ms; cada nível de qualidade custa metade do de cima | guia de desempenho do Lumen, Epic |
+| Reflexo do chão molhado | **reflexo fica no nível 2** (`sg.ReflectionQuality 2`): no 1 o Lumen desliga e sobra só o reflexo de tela, que some na borda. Se faltar tempo, baixe a **luz rebatida** para 1, não o reflexo | idem |
+| Quem ganha reflexo | *Max Roughness To Trace* em 0,30 a 0,40; folha em 0 (`r.Lumen.Reflections.MaxRoughnessToTraceForFoliage 0`) | idem |
+| Muita luz com sombra | até 5: sombra comum. De 10 a 30: medir os dois jeitos. Acima de 50: *MegaLights*. Lâmpada pequena e forte ferve: dê raio a ela e encurte o alcance | StraySpark e fórum da Epic |
+| Exposição | travada, com valores reais de lâmpada; nunca aumentar luz para clarear foto | Epic e 80 Level |
+| Cor de textura | seco e não metálico entre 50 e 243 em sRGB. Nada preto puro, nada branco puro. Metal de 186 a 255 | tabela de Sébastien Lagarde |
+| Molhado | escurece quem **absorve** (asfalto, reboco, tijolo, pano) e quase não muda quem não absorve (azulejo, vidro, metal, tinta) | MIT, *Rendering of Wet Materials*, e Lagarde |
+| Cabelo | fio a fio só em cena e a menos de 2 m; jogando, cartão. É a parte mais cara de uma pessoa | Epic e fóruns |
+| Rosto | nível de detalhe 0 só em close; na rua, a partir do 3 | fórum da Epic |
+
+**Nada disto foi medido na nossa placa.** Uma mudança por vez, com os quadros por segundo antes e depois.

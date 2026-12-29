@@ -89,6 +89,12 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 18h20: PARA TODOS, a régua virou ferramenta
+`campo/unreal/ferramentas/regua.py` mede a sua foto contra a Augusta e a Paulista de verdade. Rode antes de entregar foto de rua e cole o resultado no recado. O estudo está no fim de `campo/unreal/REALISMO.md`.
+**Interiores 1:** a Quitanda está com cor 0,42 e quente 2,5; o alvo é até 0,27 e até 1,3.
+**Gente:** `campo/gente/CRIADOR.md` é para depois. Só tenha em mente que roupa e cabelo vão ser trocados pelo jogador: peça separada, mesmo corpo de base.
+
 ## 29/12/2026, 18h: PARA TODOS, `campo/unreal/REALISMO.md`
 A régua agora é o GTA 6 com DLSS 5, alcançada só com luz e material nossos. Para quem faz textura, o resumo: **menos cor, rugosidade que varia, textura fina de perto e encaixe escuro**. Interiores, Obra, Materiais e Gente: vale já na próxima entrega.
 

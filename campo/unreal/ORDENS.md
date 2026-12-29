@@ -34,6 +34,7 @@ O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que
 ## PASSE DE CINEMA, 29/12, 18h: depois do elenco, junto com o chão molhado e a rua da Quitanda
 Leia `campo/unreal/CINEMA.md`: é a régua de beleza do jogo, pedida pelo Victor. Faça nesta ordem, uma foto antes e uma depois no **mesmo lugar**:
 **COMECE PELA CHUVA E PELO AR** (o Victor reclamou de novo às 17h49; já foi pedido quatro vezes e não saiu). Leia `prontos/chuva/CHUVA-E-AR.md` e iguale `prontos/chuva/alvo-rua.jpg`, na mesma câmera. **Apague a chuva atual e refaça do zero**, não ajuste a velha.
+**Régua nova, 18h20:** meça toda foto de rua com `ferramentas/regua.py`. A rua de noite precisa de **farol de frente no asfalto ou loja aberta** em cada quadro (o claro tem de passar de 97), e o dia está lavado: sombra mais funda e branco de verdade. A tabela de ajustes da Unreal está no fim do `REALISMO.md`.
 **O alvo e as LUTs foram refeitos às 18h**: ar limpo, preto de verdade, menos cor. Puxe de novo e leia `campo/unreal/REALISMO.md`, com a tabela de sombra de contato e textura fina.
 1. A luz da rua (seção 1): poste com névoa só no cone, lanterna pintando o chão, céu carvão, luzes miúdas no fim da rua, contorno nos carros.
 2. A lente (seção 2) e a exposição travada.
