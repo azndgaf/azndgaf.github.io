@@ -22,7 +22,7 @@ def mats2():
     M['abobora'] = pele('abobora', abo, sss=.02)
     def coc(n): p = n.por_peca(); c = n.mist(lin('5f7a24'), lin('9aa63a'), n.faixa(n.ruido(8, p), .35, .7)); return n.mist(c, lin('6a4a24'), n.mat('MULTIPLY', n.faixa(n.ruido(11, p, 6), .52, .68), .8)), .38, n.relevo(n.ruido(30, p, 5), .0015, .6)
     M['coco'] = pele('coco', coc, sss=.02)
-    M['repolho'] = m_folha('repolho', '8fb26a', 'cfdc9c'); M['alface'] = m_folha('alface', '5f9a26', 'a8cc4a'); M['couve'] = m_folha('couve', '1f4a26', '3f7238'); M['cheiro'] = m_folha('cheiro', '2c6a1c', '5a9632'); return M
+    M['repolho'] = m_folha('repolho', '6f9a52', 'b9cf86', 'f0f3cf', .95, .0024); M['alface'] = m_folha('alface', '5f9a26', 'a8cc4a'); M['couve'] = m_folha('couve', '1f4a26', '3f7238', 'a8c486', .85, .0016); M['cheiro'] = m_folha('cheiro', '2c6a1c', '5a9632'); return M
 MAIS = {'pim_verm': 'pim', 'pim_amar': 'pim', 'pim_verde': 'pim'}
 def monta(nome, partes, ms, casca=0):      # partes: [(V, F, U, C, indice do material)]
     V, F, U, C = junta([p[:4] for p in partes], nome); me = malha(nome, V, F, ms, U, C); me.polygons.foreach_set('material_index', [p[4] for p in partes for _ in p[1]]); casca and me.__setitem__('n_casca', casca); return me

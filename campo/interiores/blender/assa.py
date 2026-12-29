@@ -5,7 +5,7 @@ from PIL import Image
 TMP = '/tmp/c/'; bpy.ops.wm.open_mainfile(filepath=TMP + os.environ.get('BL', 'loja.blend')); S = bpy.context.scene
 class It:
     def __init__(s, me, M_): s.me = me; s.M = M_; s.color = (1, 1, 1, 1)
-t = open(AQ + '/loja.py').read(); exec(t[t.index('CA = {}'):t.index('def S_(')], globals())
+t = open(AQ + '/loja.py').read(); exec(t[t.index('CA = {}'):t.index('def S_(')].replace('if vp.any(): L_', "if vp.any(): print('desviraria', me.name)\n        if False: L_"), globals())      # aqui a ordem dos cantos não pode mudar: a UV volta para a malha original
 LG = json.load(open(TMP + os.environ.get('LU', 'lugares.json'))); NM = {k: v['nome'] for k, v in LG['soltos'].items()}; [NM.setdefault(o.name, o.data['solto']) for o in S.objects if o.name.startswith('S_')]
 FR1 = 'laranja limao tomate maca manga goiaba mamao pim_verm pim_amar pim_verde cenoura berinjela mexerica siciliano pera maracuja'.split(); FR2 = 'chuchu beterraba pepino abacate roxa batata cebola doce repolho alface couve cheiro coco melancia meia_melancia abobora abacaxi uva banana cacho_banana alho'.split()
 def qual(o):
@@ -29,7 +29,7 @@ def assa(nome):
     me = funde('assando', its); ob = bpy.data.objects.new('assando', me); S.collection.objects.link(ob); [o.select_set(False) for o in S.objects]; ob.select_set(True); bpy.context.view_layer.objects.active = ob; uv = me.uv_layers.new(name='Assado'); me.uv_layers.active = uv; me.uv_layers['UVMap'].active_render = True; n = len(me.loops); li = np.zeros(n, np.int32); me.loops.foreach_get('vertex_index', li); co = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)[li]
     if nome == 'chao': u = np.stack([(co[:, 0] + .1) / 9.05, (co[:, 1] + 8.9) / 9.05], -1); uv.data.foreach_set('uv', u.astype(np.float32).ravel())
     elif nome == 'azulejo': a = np.zeros(n * 2, np.float32); me.uv_layers['UVMap'].data.foreach_get('uv', a); uv.data.foreach_set('uv', a)
-    else: bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.0006 if nome not in ('rejunte', 'estoque', 'sacos') else .002, area_weight=.3, correct_aspect=False, scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
+    else: bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(80 if nome == 'reboco' else 66), island_margin=.0006 if nome not in ('rejunte', 'estoque', 'sacos') else .002, area_weight=.3, correct_aspect=False, scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
     print(nome, len(me.polygons), 'faces, uv', round(time.time() - t0), 's', flush=True); u = np.zeros(n * 2, np.float32); me.uv_layers['Assado'].data.foreach_get('uv', u); u = u.reshape(-1, 2)
     if nome != 'azulejo':
         k = 0

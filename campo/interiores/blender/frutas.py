@@ -6,8 +6,8 @@ def folha(l=.09, w=.036, sem=0, cai=.5, onda=.004, dobra=.5, nx=10, ny=18):     
     g = rnd(sem); c, o, tw = cai * g.uniform(.5, 1.3), g.uniform(0, TAU), g.uniform(-.5, .5)
     def f(s, t): a = c * t; lar = w / 2 * np.sin(PI * np.clip(t, 0, 1) ** .78) ** .8 * (1 - .25 * t) + .0006; y = (s * 2 - 1) * lar; x = np.where(abs(c) < 1e-3, l * t, l * np.sin(a) / c); z = -l * (1 - np.cos(a)) / c + np.abs(y) * dobra + onda * np.sin(t * 17 + o + s * 3) * np.abs(s * 2 - 1); return x, y * np.cos(tw * t) - z * 0, z + y * np.sin(tw * t)
     V, F, U = grade(nx, ny, f); return V, F, U
-def m_folha(nome='folha', a='2f5a1c', b='6f9a35'):
-    n = Nos(nome); u = n.coord('UV'); s, t = n.eixo(u, 0), n.eixo(u, 1); m = n.mat('ABSOLUTE', n.mat('SUBTRACT', s, .5)); v = n.mat('SINE', n.mat('MULTIPLY', n.mat('SUBTRACT', t, n.mat('MULTIPLY', m, .35)), 75)); ner = n.mat('MAXIMUM', n.faixa(m, .035, .0), n.mat('MULTIPLY', n.faixa(v, .86, 1), .5)); c = n.mist(lin(a), lin(b), n.mat('ADD', n.mat('MULTIPLY', n.acaso(), .5), n.mat('MULTIPLY', n.ruido(40), .4))); c = n.mist(c, lin('a9bd62'), n.mat('MULTIPLY', ner, .55)); c = n.mist(c, lin('8a6a2c'), n.faixa(n.ruido(55, n.por_peca()), .64, .72)); return n.fim(c, .34, n.relevo(ner, .0006, .7), Transmission_Weight=0, Subsurface_Weight=.25, Subsurface_Scale=.004, Subsurface_Radius=(.5, 1, .2))
+def m_folha(nome='folha', a='2f5a1c', b='6f9a35', veia='a9bd62', fv=.55, alt=.0006):
+    n = Nos(nome); u = n.coord('UV'); s, t = n.eixo(u, 0), n.eixo(u, 1); m = n.mat('ABSOLUTE', n.mat('SUBTRACT', s, .5)); v = n.mat('SINE', n.mat('MULTIPLY', n.mat('SUBTRACT', t, n.mat('MULTIPLY', m, .35)), 75)); ner = n.mat('MAXIMUM', n.faixa(m, .035, .0), n.mat('MULTIPLY', n.faixa(v, .86, 1), .5)); c = n.mist(lin(a), lin(b), n.mat('ADD', n.mat('MULTIPLY', n.acaso(), .5), n.mat('MULTIPLY', n.ruido(40), .4))); c = n.mist(c, lin(veia), n.mat('MULTIPLY', ner, fv)); c = n.mist(c, lin('8a6a2c'), n.faixa(n.ruido(55, n.por_peca()), .64, .72)); return n.fim(c, .34, n.relevo(ner, alt, .7 if alt < .001 else 1.), Transmission_Weight=0, Subsurface_Weight=.25, Subsurface_Scale=.004, Subsurface_Radius=(.5, 1, .2))
 MF = {}
 def mats():
     if MF: return MF

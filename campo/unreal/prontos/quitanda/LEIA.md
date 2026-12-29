@@ -14,7 +14,7 @@ Metros, Y para cima, origem (570, 0, 20), a mesma da `obra`. Normal em **OpenGL*
 Todo material é de dois lados. Os de vidro (`M_qt_vidro*`, `M_qt_garrafao`) são translúcidos, sem Nanite.
 
 ## As coisas soltas (`soltos` no `loja.json`)
-- **3.124 unidades**, 1.932 de fruta e verdura em 36 tipos. Cada uma tem `pos`, `quat` e `esc`; o bloco `unreal` já vem em cm, como na montagem que deu certo. Confira uma antes de pôr todas.
+- **3.125 unidades**, 1.932 de fruta e verdura em 36 tipos. Cada uma tem `pos`, `quat` e `esc`; o bloco `unreal` já vem em cm, como na montagem que deu certo. Confira uma antes de pôr todas.
 - **Deixe como instância parada.** Vira corpo com física quando o jogador pega, bate ou tira a de baixo; aí acorda só as vizinhas a uns 30 cm. Três mil corpos acordados juntos não rodam.
 - `massa_kg` e `material` vêm em cada malha. Colisão: casco convexo (caixote: uma caixa por lado).
 - **Pendurados e fincados** (`alho`, `uva`, `cacho_banana`, `cesto`, `cartaz_*`) ficam sem física até alguém tocar.

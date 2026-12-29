@@ -12,7 +12,7 @@ class Arq:
     def __init__(s, nome): s.nome = nome; s.b = []; s.o = 0; s.v = []; s.a = []; s.n = []; s.m = []; s.mt = []; s.im = []; s.tri = {}
     def poe(s, a, tp, ct, alvo, mm=False, norm=False):
         b = a.tobytes(); b += b'\0' * (-len(b) % 4); s.v.append({'buffer': 0, 'byteOffset': s.o, 'byteLength': len(b), 'target': alvo}); s.o += len(b); s.b.append(b); q = {'bufferView': len(s.v) - 1, 'componentType': ct, 'count': a.size if tp == 'SCALAR' else len(a), 'type': tp}; mm and q.update(min=a.min(0).tolist(), max=a.max(0).tolist()); norm and q.update(normalized=True); s.a.append(q); return len(s.a) - 1
-    def img(s, n): n in s.im or s.im.append(n); os.path.exists(SAI + n) or shutil.copy(TMP + n, SAI + n); return {'index': s.im.index(n)}
+    def img(s, n): n in s.im or s.im.append(n); shutil.copy(TMP + n, SAI + n); return {'index': s.im.index(n)}
     def mat(s, nome, conj=None, **x):
         for i, m in enumerate(s.mt):
             if m['name'] == nome: return i

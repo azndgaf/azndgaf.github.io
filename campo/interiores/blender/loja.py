@@ -72,7 +72,7 @@ def parede2(z, rec, amp, mat_, nome):      # reboco com ferida de verdade: onde 
     else: s1 = SQ[::3]
     q = np.stack([np.interp(s1, SQ, Q[:, k]) for k in (0, 1)], -1); nq = np.stack([np.interp(s1, SQ, NQ[:, k]) for k in (0, 1)], -1); V = np.zeros((len(z), len(q), 3)); V[..., :2] = q[None]; V[..., 2] = z[:, None]; d = amp * (ondas(V, 2.3, 3) * .55 + ondas(V, 7, 5) * .28 + ondas(V, 24, 6) * .10) + rec; fe = np.zeros(V.shape[:2])
     if nome != 'argamassa':
-        for pl, c, cz, rx, rz in FERIDAS: a = V[..., 0] if pl == 'back' else V[..., 1]; na = {'back': np.abs(V[..., 1]) < .03, 'esq': V[..., 0] < .03, 'dir': V[..., 0] > 5.67}[pl]; k = np.sqrt(((a - c) / rx) ** 2 + ((V[..., 2] - cz) / rz) ** 2) + .34 * ondas(V, 13, 5) + .07 * ondas(V, 38, 8); fe = np.maximum(fe, na * ss(1.0, .90, k))
+        for pl, c, cz, rx, rz in FERIDAS: a = V[..., 0] if pl == 'back' else V[..., 1]; na = {'back': np.abs(V[..., 1]) < .03, 'esq': V[..., 0] < .03, 'dir': V[..., 0] > 5.67}[pl]; k = np.sqrt(((a - c) / rx) ** 2 + ((V[..., 2] - cz) / rz) ** 2) + .42 * ondas(V, 23, 5) + .15 * ondas(V, 55, 8); fe = np.maximum(fe, na * ss(1.04, .80, k))
         d = d - .014 * fe + .002 * fe * ondas(V, 60, 3)
     V[..., :2] += nq[None] * d[..., None]; w = len(q); F = [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(len(z) - 1) for i in range(w - 1)]; f = fe.ravel(); poe(malha(nome, V.reshape(-1, 3), F, mat_, None, np.stack([f, f, f], -1)))
 def acha(pl, c): i = {'back': np.where(np.abs(Q[:, 1]) < .03)[0], 'esq': np.where(Q[:, 0] < .03)[0], 'dir': np.where(Q[:, 0] > 5.67)[0]}[pl]; k = 0 if pl == 'back' else 1; return SQ[i[np.argmin(np.abs(Q[i, k] - c))]]
@@ -113,6 +113,7 @@ for M_ in (T(.0, -3.5 * PA - .012, 5.5 * PA, 0, PI / 2, 0) @ T(rz=PI / 2), T(.5 
 # mureta da vitrine por dentro e peitoril de pedra
 PE = 'rejunte'
 for x0 in (0, 3.40): V, F, U = grade(2, 2, lambda s, t: (x0 + s * 2.3, -8.727 + 0 * s, t * .46)); poe(malha('mureta', V, [q[::-1] for q in F], REJ, U))
+for xm in (2.284, 3.416): V, F, U = almofada(.081, .29, .462, .004, 3); poe(malha('topo_da_mureta', V, F, REJ), M=T(xm, -8.835, 0))
 # ================================================================ chão, caco por caco
 cq = PARTES['paredes, com']; cq = cq[cq.index('from scipy.spatial'):]; cq = cq[:cq.index('poe(malha(\'chao\'')]
 cq = cq.replace("m = max(1, int(L_ / .016))", "m = max(1, int(L_ / .030))").replace("((.0020, -.004), (.0021, .0006), (.0027, .0019), (.0042, .0026), (.0075, .0029))", "((.0020, -.002), (.0024, .0014), (.0040, .0025), (.0072, .0029))").replace("range(4) for i in range(n0)] + [tuple(range(o + 4 * n0, o + 5 * n0))]; C += [cor] * (5 * n0)", "range(3) for i in range(n0)] + [tuple(range(o + 3 * n0, o + 4 * n0))]; C += [cor] * (4 * n0)")
@@ -165,7 +166,9 @@ for zona in list(CXL):
             em = [a for a, mm in TODOS if dentro(mm, p)]
             if not em or (t not in em and (t in ('mamao', 'manga', 'abacate', 'berinjela', 'cenoura', 'pepino', 'repolho', 'alface', 'couve', 'cheiro', 'doce', 'pera') or rnd(int(abs(p.x * 1e5))).random() < .5)): continue
         if t in ('cenoura', 'pepino', 'berinjela') and (abs((m.to_3x3() @ Vector((0, 0, 1))).normalized().z) > (.42 if t == 'cenoura' else .70) or (t == 'cenoura' and p.z > .74)): continue
+        if t == 'repolho' and p.z > .80: continue
         me = m_melancia(v) if t == 'melancia' else fruta(t, v); q = poe(me, M=m @ T(s=.976)); TOPO.setdefault(t, []).append(p); TPZ.setdefault((zona, t), []).append(q)
+for j, (x, y) in enumerate(((.12, .085), (.125, -.075), (-.02, .11))): q = poe(fruta('repolho', j), M=CXL['esquerda'][0][1] @ T(x, y, .098, .1 - j * .12, .08 * j - .1, j * 2.)); TPZ.setdefault(('esquerda', 'repolho'), []).append(q)
 print({f'{z}:{t}': len(q) for (z, t), q in TPZ.items()}, flush=True)
 # folha presa na própria fruta: se o jogador pega a laranja, a folha vai junto
 FO = [(lambda q: malha('folha', q[0], q[1], M['folha'], q[2]))(folha(g.uniform(.07, .105), g.uniform(.030, .042), i, g.uniform(.2, .9), nx=8, ny=12)) for i in range(6)]; FS = [(lambda q: malha('folhaseca', q[0], q[1], M['folhaseca'], q[2]))(folha(.08, .036, i + 9, 1.3, .007, nx=8, ny=12)) for i in range(3)]; RAMO = malha('ramo', *talo((0, 0, 0), (0, 0, 1), .035, .0016, sem=2)[:2], M['talo']); FC_ = {}
