@@ -12,7 +12,7 @@ def ponta(p,n,nome,D,perfil,ini,tras=False):
         q=p.copy(); q[:,1]-=D*1.12*smooth(1.05,1.5,p[:,1]); q[:,2]-=D*.05; return q,np.zeros(len(p))
     x,z=p[:,0].copy(),p[:,2].copy(); f=(p[:,1] if tras else -p[:,1]).copy()
     F0,F1=(1.28,1.80) if tras else (.78,2.06)
-    u=np.clip((f-F0)/(F1-F0),0,1); L=perfil(x); e=smooth(ini,1,u)*L; f2=f-D*e-e*({'radi':.085,'cofr':.05,'moto':.05,'grad':.022}.get(nome[:4],0) if not tras else 0); meio=np.clip((u-ini)/(1-ini),0,1)
+    u=np.clip((f-F0)/(F1-F0),0,1); L=perfil(x); e=smooth(ini,1,u)*L; f2=f-D*e-(e if not tras else 1)*({'radi':.15,'cofr':.05,'moto':.05,'grad':.062}.get(nome[:4],0) if not tras else e*0+smooth(0,.35,u)*{'mala':.09,'chas':.07}.get(nome[:4],0)); meio=np.clip((u-ini)/(1-ini),0,1)
     arco=np.where(meio<.55,meio/.55,(1-meio)/.45).clip(0,1)
     cap=nome.startswith(('capo','tampa')); lat=nome.startswith(('paralama','farol','lanterna')) or (tras and nome.startswith('carroceria'))
     if cap: z=z+D*(.62 if not tras else .16)*arco*L**.5
@@ -33,6 +33,14 @@ def lado(p,n,nome,s,D):
     e=k*fora; P=np.stack([y,z,0*x],1); v=vinco(P)*D*.10*e*(1-e*.5)*2
     q=p.copy(); q[:,0]=x-s*D*e+s*v; q[:,2]+=D*.04*e; return q,np.clip(e*.9,0,1)*min(1,D/.25)
 quina=lambda s:(lambda x:np.exp(-(np.clip(.62-x*s,0,9)/.62)**2.2))
+def roda(P,q,not_chassi=True):
+    # nada entra no pneu: ponto que cair dentro da roda e empurrado para fora do circulo
+    for cy in(-1.232,1.232):
+        for v,ref in((q,P),):
+            w=smooth(.34,.64,np.abs(v[:,0])); lado_=w>0; u0=v.copy(); dy,dz=v[:,1]-cy,v[:,2]-.288; r=np.hypot(dy,dz); r0=np.hypot(ref[:,1]-cy,ref[:,2]-.288); R2=.44; lim=.318+r*(R2-.318)/R2  # comprime em camadas: duas chapas nunca caem no mesmo lugar
+            k=lado_&(r<R2)&(r0>=.29)&(np.linalg.norm(q-P,axis=1)>.004)&(not_chassi); a=np.arctan2(dz,dy); a=np.where(dz<-.15,np.arctan2(np.full_like(dz,-.15),dy),a)
+            v[k,1]=cy+lim[k]*np.cos(a[k]); v[k,2]=.288+lim[k]*np.sin(a[k]); v[k]=u0[k]+(v[k]-u0[k])*w[k][:,None]
+    return q
 casos={
  'frente_leve':  lambda p,n,m:ponta(p,n,m,.10,lambda x:np.ones_like(x),.62),
  'frente_forte': lambda p,n,m:ponta(p,n,m,.38,lambda x:np.ones_like(x)*.95,.16),
@@ -67,7 +75,7 @@ for o in [o for o in bpy.data.objects if o.type=='MESH']:
     N=len(me.vertices); a=np.empty(N*3); me.vertices.foreach_get('co',a); a=a.reshape(-1,3); P=a@R[:3,:3].T+R[:3,3]; n=np.empty(N*3); me.vertices.foreach_get('normal',n); n=n.reshape(-1,3)@R[:3,:3].T
     Ri=np.linalg.inv(R); mx=np.zeros(N); my=np.zeros(N); o.shape_key_add(name='Basis',from_mix=False)
     for c in usa:
-        q,f=casos[c](P,n,nm); d=np.linalg.norm(q-P,axis=1)
+        q,f=casos[c](P,n,nm); q=roda(P,q.copy(),not nm.startswith(('banco','motor','radiador','cofre','bateria','malas','chassi'))); d=np.linalg.norm(q-P,axis=1)
         if d.max()<.002: continue
         k=o.shape_key_add(name=c,from_mix=False); k.value=0; k.data.foreach_set('co',(q@Ri[:3,:3].T+Ri[:3,3]).ravel()); mx=np.maximum(mx,f) if not c.startswith('lado') else mx; my=np.maximum(my,f) if c.startswith('lado') else my; info.setdefault(c,{})[nm]=round(float(d.max()),3)
     while len(me.uv_layers)<1: me.uv_layers.new(name='UVMap')

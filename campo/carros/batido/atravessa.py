@@ -35,3 +35,13 @@ for f in nomes:
     g={k:v for k,v in cont.items() if v>=2}; tot+=sum(g.values()); print('==',f,'pontos furando:',sum(g.values()))
     for k,v in sorted(g.items(),key=lambda t:-t[1])[:7]: print('    ',v,k,ex[k])
 print('TOTAL',tot)
+# lata dentro do pneu
+for f in nomes:
+    n=0
+    for o in O:
+        k=o.data.shape_keys.key_blocks.get(f)
+        if not k or o.name.startswith('roda'): continue
+        a=np.empty(len(k.data)*3); k.data.foreach_get('co',a); b=np.empty(len(k.data)*3); o.data.vertices.foreach_get('co',b); M=np.array(o.matrix_world); a=a.reshape(-1,3)@M[:3,:3].T+M[:3,3]; b=b.reshape(-1,3)@M[:3,:3].T+M[:3,3]
+        for cy in(-1.232,1.232):
+            g=lambda v:(np.abs(v[:,0])>.65)&(np.abs(v[:,0])<.80)&(np.hypot(v[:,1]-cy,v[:,2]-.288)<.286); n+=int((g(a)&~g(b)).sum())
+    print('no pneu',f,n)
