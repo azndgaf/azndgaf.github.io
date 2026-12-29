@@ -81,6 +81,19 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 16h45: RUA DA QUITANDA APROVADA; ficha dos seis APROVADA; missões novas
+**Interiores 1, a rua:** é a melhor imagem do projeto até hoje. Letreiro com tubo morto, gato, bicicleta presa, porta com luz de dentro: tudo conta história. Vale como régua da rua. Cinco acertos, já no trecho novo:
+1. **Quente demais.** R/B do chão em 1,2 a 1,3. O calor é só da loja; poste, céu e sombra são neutros ou frios.
+2. **Parede laranja parece madeira envernizada.** Menos risco vertical, molhado mais fosco, escorrido só onde a água desce de verdade (calha, beira de toldo). Borda da tinta descascada é casca fina e seca, com sombra embaixo; de perto está parecendo caramelo derretido.
+3. **Porta de aço ondula demais** e vira zebra de lado. Gomo reto; amassado em dois ou três lugares, com motivo (para-choque, pé de cabra).
+4. **Folha solta tem de encostar no chão**, com sombra de contato. Numa das fotos de perto ela parece no ar. E a trinca do asfalto é funda, nunca saliente.
+5. **Papelão molhado** está com cara de couro: aresta marcada, onda da fibra aparecendo no corte, canto rasgado.
+**Segue sem parar:** o resto do quarteirão até a Cantina, em trechos de 8 m, publicando cada um. Cada trecho com uma história própria e nenhum igual ao outro.
+**Gente:** ficha excelente, principalmente acusar rosto parente. Segue com pele, cabelo, barba e roupa.
+**Dano:** os quatro carros estão aprovados. Missão nova: a porta arrombada (`campo/sistemas/porta/`), três tipos, em fases.
+**Som:** missão nova: os sons da mixa e da porta.
+
 ## 29/12/2026, 16h45: ROSTOS REPROVADOS, mudou o caminho
 Regra nova em `campo/gente/ELES.md`. O rosto final nasce no MetaHuman, na Unreal.
 - **Gente:** parar os seis rostos na cabeça de base. O que continua valendo e é teu: roupa, cabelo em mecha, barba falhada, máscara de pele (poro, sol, cicatriz, sarda, olheira) e a ficha com números para o montador.

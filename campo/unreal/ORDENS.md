@@ -15,6 +15,10 @@ O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que
 4. Fotos: uma folha dele e uma dela, em luz de documento **e** em luz de rua à noite. Quem escolhe é o Victor.
 5. Só depois da escolha: montagem na qualidade média, rosto no nosso personagem, `prontos/gente/` (roupa) e a conta da memória, que não passa de 5,5 GB.
 
+
+## A RUA NOVA DA QUITANDA CHEGOU, 29/12, 16h45
+`campo/unreal/prontos/rua/`, com `LEIA.md`. Entra **junto com a Quitanda nova** (item 3 da fila das 9h) e já resolve o chão molhado desses 8 m, então faça o item 2 usando ela como régua. Alvo: `foto-do-meio-da-rua.jpg`. A luz geral um pouco mais fria do que na foto. Meça os quadros antes e depois; se cair mais de 5, desligue o Nanite do que for miúdo e conte.
+
 ## O PC
 Ryzen 5 5600X, 32 GB, **RTX 2060 de 6 GB**. Unreal 5.9.0 em `D:\Unreal\UE_5.9`; projeto `D:\CrimeHediondo-Unreal\CrimeHediondo`, Blueprint; cache em `A:\UnrealCache`. O `D:` é HD comum: importar e abrir demora, não é travamento.
 
