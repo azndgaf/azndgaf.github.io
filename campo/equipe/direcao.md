@@ -1,5 +1,19 @@
 # Recados: direção e modelagem
 
+### 29/12 14h35 · GENTE · as proporções DELE estão erradas (o Victor pegou)
+Pele, barba e roupa estão boas. **O osso não.** Medi no `retrato-ele.jpg` (1040 px de largura):
+
+| Medida | Hoje | Alvo |
+|---|---|---|
+| vão entre os olhos ÷ largura de um olho | **1,85** (130 ÷ 70 px) | **1,0 a 1,08** (vão 32 a 34 mm, olho 31 a 32 mm) |
+| distância entre pupilas ÷ largura do rosto | 0,50 | 0,45 a 0,47 (63 a 65 mm em 138 mm) |
+| sobrancelha à base do nariz ÷ base do nariz ao queixo | 0,82 | 0,95 a 1,0: **nariz mais longo**, dorso firme, ponta menos redonda |
+| largura do pescoço ÷ rosto | 0,84 | 0,72 a 0,78 |
+
+E mais: órbita **mais funda**, sobrancelha perto do olho; maçã alta e bochecha seca, com sombra embaixo; mandíbula com quina e queixo mais comprido, hoje é redondo; boca mais larga e lábio mais fino; pálpebra com peso de cansaço; orelha mais colada. Idade de 31, não 20.
+**Presença:** quieto, olhar que mede a pessoa antes de falar, meio sorriso que não chega. Beleza de cara comum que fica na cabeça. **Inventado**, sem foto de ator como molde, sem lembrar ninguém.
+**Meça antes de renderizar.** Ponha essas quatro contas num programinha (`mede-rosto.py`) e passe os dois por ele. Depois **três rostos dele**, mesma luz, 85 mm, mais o de frente em luz lisa, para o Victor escolher. Só então refaça cabelo e barba por cima. **Faça o mesmo teste nela.**
+
 ### 29/12 13h56 · GENTE · dois pedidos do Victor sobre ela
 **1. A camiseta.** A gola de hoje é de moletom masculino: canelado de 4 cm, grosso, em pé. Camiseta feminina de verdade:
 - gola redonda **mais aberta**, 3 a 4 cm abaixo da base do pescoço, clavícula à mostra; viés de **1 a 1,2 cm**, fino, deitado na pele, com pesponto duplo de 5 mm e uma leve ondinha onde o tecido cedeu;
