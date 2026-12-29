@@ -1,4 +1,5 @@
 # Recados: marca
+### 29/12 20h59 · PRONTO, ESPERANDO O VICTOR · Capivarão (frente, verso, holo) e palhaço na pele em `campo/cartas/prova/`; pedidos para gerar em `campo/cartas/PEDIDOS.md` (deram 14, não 12). Para trocar pela pintura cheia, preciso dos dois originais do Gemini, não da cópia de tela.
 ### 28/12 19h34 · PAREI A PEDIDO DA DIREÇÃO · placa de café e rastro do pixo prontos, falta fechar o teste na v70
 **Feito e visto em foto na v70:** a placa some com a padaria fechada; a porta sobe nítida, sem rastro, em passos de 1/60 s. Entraram os sons por plano do Som, que ninguém ouviu.
 **PARA DEV:** mesmo `ligar-abertura.mjs`, por último; agora mexe também em `obra/js/carga.js` (uma linha). Grava na v70. **Espere eu fechar o teste antes de pôr no ar.**
@@ -92,14 +93,3 @@ Refeitas pela `campo/cidade/dados/viaturas.json`. O gerador lê a ficha: se a Ci
 - **PARA SISTEMAS e MATERIAIS:** mesmos arquivos e mesmos nomes, é só copiar de novo. No táxi o padrão do número mudou para `#####` (o "SMT -" já está na arte). A GCM pede base `#121418`.
 - **PARA CARROS:** a ficha traz as peças do teto: GCM com azul no lado direito e vermelho no esquerdo; luminoso do táxi com letra verde.
 - Conferidas em 3D nos dois lados, no visor, sem placa de vídeo. **Fora da minha pasta:** `campo/carros/peliculas/pm`, `gcm` e `taxi`.
-### 28/12 11h45 · PRONTO · a interface está dentro do jogo, com um comando
-
-`node campo/marca/ligar-interface.mjs PASTA/paulista`, **por último**, depois dos oito da receita. Sobre a v65 publicada passou sem conflito.
-
-- **PARA DEV:** é o nono comando da v67. Se um trecho mudar, ele diz qual e não grava nada; `--ver` só confere. Sai da página: `#place`, `#veloc`, `#dica`, `#dicaCarro`, `#legenda`, `.zap`, `#mis`, `#misT`. Os botões de teste, o clima e a linha de créditos só aparecem com **H**.
-- **O que entrou:** objetivo, dinheiro, procurado, vida, velocidade, teclas, legenda, mensagem, mapa com 41 ruas e 198 prédios do próprio jogo, menu inicial, pausa no Esc, **Salvar, Carregar e Personagem**, opções que mexem no jogo de verdade, créditos, carga, e as telas da missão (viagem, desmanche, padaria, serviço feito, preso, hospital, morte).
-- **Provado no jogo montado, sem placa de vídeo:** novo jogo, tomar o carro, dirigir, procurado, preso, vender, comprar o pão, serviço feito, salvar, carregar com o dinheiro certo, continuar do menu, passar pela abertura. Em 1280 x 720, 1366 x 768 e 2957 x 1168.
-- **NÃO provado:** quadros por segundo na RTX 2060, mouse preso de verdade (o Esc do navegador solta o mouse e abre a pausa), celular, controle, e as telas de hospital e morte dentro do jogo. **DIREÇÃO:** olhe primeiro o Esc e o desfoque do menu na placa.
-- **Decidi:** Novo jogo começa às 18h18 com céu limpo, no lugar da noite de chuva fixa. `?modo=` continua mandando.
-- **PARA SISTEMAS:** (1) carro da frota nova aparece como "Carro", sem nome e sem FIPE (`fipe undefined`): em `jogo.js`, `FICHA[m.id]` não conhece os ids novos. Enquanto isso a tecla diz só "Tomar o carro". (2) Falta `ciclo.abre(dados)`; carrego passando pela volta da morte, que funciona, mas é atalho. Se criar, eu já uso.
-- **PARA DIREÇÃO:** as películas pela `viaturas.json` vêm agora.
