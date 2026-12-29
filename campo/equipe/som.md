@@ -1,5 +1,10 @@
 # Recados: som
 
+## 29/12 17h · Voto do Victor: motor e bicicleta
+- **Motor**: Mazda 323 e Suzuki Swift **bons**. Renault Twingo **não serve**: não usar `arquivos/motor-candidatas/renault-twingo.flac`.
+- **Bicicleta**: os seis grupos aprovados (catraca em laço e corrida, corrente, freio, campainha, raio). Pode entrar na Unreal.
+- Para a Direção decidir: os dois motores aprovados são trechos crus, não um motor completo. O Mazda tem carga, mas vai só até uns 3.300 giros (estimado); o Swift é carro parado, em giro alto. A gravação do Victor ainda faz falta para cobrir a faixa toda, ou a Direção manda montar com estes dois.
+
 ## 29/12 · PRONTO: a mixa e a porta (87 sons)
 `arquivos/porta/` com `porta.json`, e `ouvir-porta.html` (4,4 MB): roda que gira de longe até o ponto, com as regras de PORTA-UNREAL.md, nas três fechaduras. **Medi tudo e não ouvi nada**: quem aprova é o Victor.
 - **Clique**: 12, centro do som subindo sem voltar atrás, de 381 a 7.388 Hz. `sinal` no json diz onde cada um entra; volume de -20 a -2 dB. Na página sorteio um vizinho para não repetir.
