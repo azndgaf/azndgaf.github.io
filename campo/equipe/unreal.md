@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 02:03: ORDEM 4, parte B pronta, o Tor Quintal dirige
+Fotos: `ordem4b-curva.jpg`, `ordem4b-batida.jpg` e `ordem4b-freio.jpg`
+- **Números contra os alvos (pista):** 980 kg, centro a 0,52 m; 0 a 100 em **13,3 s**; máxima **164 km/h**; freada **44,0 m** seco e **62,0 m** molhado; curva **0,80 g** e **0,56 g**. Mergulha 1,9° e inclina 3,7°.
+- **Esqueleto de verdade nos cinco carros:** quatro rodas com mola, amortecedor e braço; volante gira com a roda; portas, capô e tampa na dobradiça; 21 a 25 caixas de colisão por carro. Alvo calibrado só no Tor Quintal; os outros quatro são estimativa.
+- **F** entrou e saiu dos cinco com a tecla de verdade, nos dois mapas. Andando a 31 km/h, freia e sai. V troca a câmera; buzina para ao soltar.
+- **Batida em carro:** 10 encosta e empurra 1,1 a 1,6 m; 40 amassa os dois; 70 cai peça e empurra o outro 16 a 18 m. **Poste, parede e guia:** 30 batidas de 20 a 70 km/h; volta no máximo 5 km/h. Peça caída não bate mais em carro: ela o jogava para trás.
+- **Corpo sólido:** 50 tentativas, nenhum carro mexeu. A conta dá de 1,8 cm para dentro a 3,7 cm de folga, com erro da ladeira. Atropelado, o boneco é jogado para a frente.
+- **Noite:** a pé 71 fps (1% pior 35 a 54), dirigindo 64 (48), no banco 64 (50), 5,05 GB. **Dia:** 81 (44), 77 (56), 74 (40 a 56), 4,9 GB. Janela 2739 x 1188 com os pontos do Full HD a 67%; tela cheia não medida. A qualidade tinha subido sozinha e dava 50 fps; agora o jogo a fixa ao começar.
+- **Ainda entrega:** chuva cai dentro da cabine, ponteiro do painel parado, amassado de porta com triângulo grande, carro ainda parece flutuar de noite.
+- **Som:** motor, pneu, batida e buzina tocam, mas só conferi por medição; ninguém ouviu. **Victor, dirija um minuto e diga se o motor convence.** Sigo para a parte C.
+
 ## 28/12/2026, 23:41: ORDEM 4, parte A pronta, a Quitanda abre
 Fotos: `ordem4a-rua-noite.jpg`, `ordem4a-dentro.jpg` e `ordem4a-vidro.jpg`
 - **Feito nos dois mapas:** salão, estoque, 837 produtos por instância, 16 caixas de colisão. F abre e fecha a porta da rua, a dos fundos e as 4 da geladeira, com a mão indo até o puxador. Testei com a tecla de verdade: porta da rua, fundos e uma geladeira.
