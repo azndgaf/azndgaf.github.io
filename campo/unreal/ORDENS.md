@@ -45,6 +45,17 @@ Leia `campo/unreal/CINEMA.md`: é a régua de beleza do jogo, pedida pelo Victor
 ## TECIDO QUE SE MEXE, 29/12, 18h45: entra junto com a sala do Palmeiral
 Regra do Victor em `campo/unreal/TECIDO.md`. Ao montar qualquer ambiente, os panos do bloco `tecidos` são *Chaos Cloth*, no máximo quatro por vez, 1 ms no total. Comece pela cortina do box, assim que o banheiro chegar.
 
+
+## RETORNO 19h35: CHUVA, AR E CHÃO, APROVADOS. É outro jogo
+Do preto chapado para uma rua viva, a 57 a 61 quadros. **O maior salto da imagem até agora.** Acertos, no caminho da Quitanda:
+1. **O chão está com purpurina:** pontos brancos demais, de perto. Normal mais fraca além de 3 m, rugosidade mínima 0,18 no grão, e o brilho some com a distância. O risco de luz fica mais macio e mais comprido, como no alvo.
+2. **Mancha de cor no chão longe do letreiro** (vermelho e roxo na ponta da tela): cada cor nasce embaixo da sua luz.
+3. **Lanterna de freio:** a tampa traseira inteira fica vermelha neon. Só a lente acende; na lata, um véu fraco.
+4. **Vitrine azul chapada** do outro lado: escura, com alguma coisa dentro e o reflexo da rua.
+5. **O tapume no fim da rua** ainda se lê como parede. Baixe a luz dele e ponha dois faróis parados na frente.
+6. Bueiro: some com a rua nova, como você disse.
+**Depois da Quitanda, um trabalho rápido:** oito **retratos de carta** com gente da cidade já salva, `Luz_Estudio` de documento, fundo liso, busto, 1200 × 1600, sendo quatro homens de bigode ou barba e quatro mulheres, de 25 a 65 anos. Ponha em `campo/cartas/retratos/`.
+
 ## O PC
 Ryzen 5 5600X, 32 GB, **RTX 2060 de 6 GB**. Unreal 5.9.0 em `D:\Unreal\UE_5.9`; projeto `D:\CrimeHediondo-Unreal\CrimeHediondo`, Blueprint; cache em `A:\UnrealCache`. O `D:` é HD comum: importar e abrir demora, não é travamento.
 
