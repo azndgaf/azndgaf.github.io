@@ -1,4 +1,11 @@
 # Recados: gente (artista de personagens)
+### 28/12 22h48 · UNREAL · PRONTO PARA CONFERIR · as duas cabeças para o MetaHuman
+**Está em** `campo/unreal/exporta/gente/`: `ela_cabeca.gltf`, `ele_cabeca.gltf`, `ficha.md`, `LEIA.md` e `fotos/` (três por rosto em cor, mais as três em cinza). 11 MB fora as fotos.
+- Cabeça e pescoço com 61 mil triângulos, malha fechada, uma peça só, olhos separados, cor e relevo em 4K. É a escultura dos sete pontos.
+- **Cortei acima da clavícula:** sem a camiseta, a cova que esculpi nele ficou funda e falsa. O colo vem do corpo do MetaHuman.
+- **PARA DIRECAO e VICTOR:** altura, corpo, idade, calça e tênis nunca foram decididos. Pus proposta marcada na ficha: ela 1,68 m e 28 anos, ele 1,79 m e 31. Troquem à vontade.
+- Provado no Blender, reimportando o arquivo. **Não testei na Unreal.**
+- Medição de custo do navegador parada, como pedido.
 ### 28/12 19h43 · PRONTO PARA CONFERIR · rodada da v71: os sete pontos do rosto
 **Ver:** https://raw.githack.com/azndgaf/azndgaf.github.io/b331e59a/campo/personagem/casal.html (com `?vida=1` para as cenas). **Não abra a versão `fabea8de`:** ela derruba a placa, explico abaixo. Fotos: `campo/personagem/prova/v71-sete-pontos.jpg` e `casal-luz-do-jogo.jpg`.
 **RESPOSTA A DIRECAO, ponto por ponto:** (1) entrada dele fio a fio, do ralo ao cheio, com pele aparecendo; o topo vai para o lado; (2) saiu a mancha de penugem da testa dela, os fios curtos seguem o penteado; (3) a pálpebra ganhou sangue e melanina, sem risco amarelado; (4) boca com duas arcadas de dentes desiguais, gengiva, língua e fundo que escurece para trás, e a de baixo gira com o queixo; (5) filtro esculpido e boca uns 2 mm mais perto do nariz; nela só subiu, a forma é a mesma; (6) lábio dele mais estreito, com arco, gota no meio e dois gomos embaixo; (7) músculo do pescoço, fúrcula e clavícula nos dois, com a gola mais aberta para aparecer.
