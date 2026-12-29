@@ -2,7 +2,7 @@
 import sys, os, json, math; AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ); import bpy; from mathutils import Vector, Quaternion; from camera import *
 Q = AQ + '/../../unreal/prontos/palmeiral/'; bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; J = json.load(open(Q + 'casa.json')); V = lambda p: Vector((p[0], -p[2], p[1])); SA, LG, AM, VE, CAMS = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5].split(','); barro = 'barro' in sys.argv
 def imp(f): a = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f); return [o for o in bpy.data.objects if o not in a]
-FX = [o for f in ('casca', 'quarto_provisorio', 'moveis', 'mexem') for o in imp(Q + f + '.gltf')]; M = {}; [M.update({o.name: o for o in imp(Q + f)}) for f in sorted({s['arquivo'] for s in J['soltos']})]; INST = []
+FX = [o for f in sorted(os.listdir(Q)) if f.endswith('.gltf') and not f.startswith('solto') for o in imp(Q + f)]; M = {}; [M.update({o.name: o for o in imp(Q + f)}) for f in sorted({s['arquivo'] for s in J['soltos']})]; INST = []
 for s in J['soltos']:
     for u in s['unidades']:
         if VE not in u['quando']: continue
@@ -23,6 +23,8 @@ for p in J['portas']:
     gr = p['abre_graus'] if 'abertas' in sys.argv and p['tipo'] != 'ventilador' and p['objeto'] != 'porta_rua' else p['aberta_no_inicio_graus']
     if gr: o = bpy.data.objects[p['objeto']]; e = p['eixo']; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Quaternion(V(e), math.radians(gr))
 luzes(S, [dict(nome=l['nome'], v=VE[0] if VE in l['quando'] else '-', p=V(l['pos']), k=l['kelvin'], lm=l['lumens'], tipo=l['tipo'], raio=l.get('raio_fonte_m'), tam=l.get('tamanho_m'), dire=V(l.get('aponta', (0, 1, 0)))) for l in J['luzes']], VE[0])
+if not os.path.exists(Q + 'banheiro_casca.gltf'):      # o banheiro ainda não existe: caixa fechada, só na foto
+    for v in ([(3.52, .2, 0), (6.1, .2, 0), (6.1, .2, 2.6), (3.52, .2, 2.6)], [(3.52, .2, 0), (6.1, .2, 0), (6.1, 1.5, 0), (3.52, 1.5, 0)], [(3.52, .2, 2.58), (6.1, .2, 2.58), (6.1, 1.5, 2.58), (3.52, 1.5, 2.58)]): me = bpy.data.meshes.new('fora'); me.from_pydata(v, [], [(0, 1, 2, 3)]); S.collection.objects.link(bpy.data.objects.new('fora', me))
 for y, h in ((7.2, 2.3), (-5, 2.8)):      # muro do quintal e casa da frente: só para a janela não dar no nada; não vai para o jogo
     me = bpy.data.meshes.new('fora'); me.from_pydata([(-1, y, 0), (5, y, 0), (5, y, h), (-1, y, h)], [], [(0, 1, 2, 3)]); S.collection.objects.link(bpy.data.objects.new('fora', me))
 if barro:
