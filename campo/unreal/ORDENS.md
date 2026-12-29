@@ -4,6 +4,17 @@ Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir e
 Fale com o Victor em português, curto e sem jargão.
 
 
+## RETORNO 20h45: PASSE DA RUA, APROVADO, e o caminho daqui até a Paulista
+A purpurina saiu, a luz virou risca e o letreiro pinta o chão. Os dois no estúdio estão **lindos**. Leia `campo/unreal/ESTEIRA.md`, é o plano novo. A sua fila:
+1. **Hotel (trecho 2)**, como você já começou.
+2. **Saco de lixo flutuando** (o Victor viu jogando). Agora: solte cada saco com física ao abrir o mapa e só congele depois de assentar no chão; se dormir a mais de 5 mm do chão, acorda. Logo chega o **saco mole** da Física em `prontos/saco/`: troque os três. Confira também o resto do que é solto na calçada, com a ladeira.
+3. **Rosto e corpo dos dois**, assim que o Victor entrar na conta da Epic. Passa na frente de tudo.
+4. **A base da rua até a Paulista**, assim que a Cidade publicar em `prontos/base/`. Primeiro dirigir até lá, depois enfeitar.
+5. **As horas do dia**: `LUZ-24H.md` chega hoje, com uma tabela pronta por hora e clima.
+6. Memória: a sua conta está certa em separar a Unreal do resto do PC. O teto passa a ser **3.900 MiB só da Unreal, jogando**. Meça assim daqui em diante.
+7. Portas arrombadas (`prontos/porta-quebrada/`) e a frente do sobrado (`prontos/palmeiral-frente/`): aprovadas, entram depois da primeira volta jogável.
+
+
 ## RETORNO 20h: QUITANDA POR DENTRO, APROVADA. Lado a lado com o alvo, quase não dá para separar
 Entrar, abrir a geladeira e quebrar o vidro com um soco: é isso. **Siga nos dois protagonistas.** Depois deles, um **passe da rua** (antes dos retratos de carta), porque a rua agora é o ponto fraco perto da loja:
 1. **Purpurina no asfalto:** é o defeito que mais aparece nos 12 quadros. A luz no chão molhado é uma **risca comprida e macia**, não uma bola de pontinhos. Normal some com a distância, rugosidade mínima mais alta no grão, anti-serrilhado especular ligado.

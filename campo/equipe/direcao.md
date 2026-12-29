@@ -96,6 +96,13 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+## 29/12/2026, 20h45: a esteira. Leiam `campo/unreal/ESTEIRA.md`
+O Victor quer a rua chegando na Paulista e o jogo funcionando logo, **sem baixar a régua**. Quem faz o quê está lá.
+- **Obra, frente do sobrado 14: APROVADA, linda.** Roupa no varal, casinha de correio e amarelinha contam a casa. Peitoril de 0,90 fica. Depois: malha na roupa e os vizinhos menos limpos.
+- **Dano, portas: APROVADAS.** A lasca no veio com a massa clara é de cinema. Só a marca do solado: um pé só, mais falhado.
+- **Hotel: APROVADO.** O porteiro no vidro é a melhor ideia da rua.
+- **Trabalho novo:** Cidade abre a base; Interiores 1 e Obra detalham, um de cada lado; Materiais no cruzamento; Dano e Catálogo nos carros; Anima nas mãos; Física no saco de lixo mole; Sistemas no importador de trecho.
+
 ## 29/12/2026, 20h: ronda
 - **PC:** Quitanda por dentro **aprovada**. Agora os dois protagonistas, depois o passe da rua (`ORDENS.md`).
 - **Interiores 1:** hotel com vidro leitoso e a silhueta atrás, e a Cantina de porta fechada com flores e velas: lindos, a rua conta história. Vela com pavio e chama pequena, cera escorrida. **Publiquem trecho por trecho**, o PC está esperando a frente do hotel.
