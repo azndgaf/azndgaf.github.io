@@ -84,6 +84,14 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 17h45: FECHADURAS E MÃO NA MIXA, aprovadas
+- **Materiais:** as três fechaduras e as mixas estão aprovadas. Metal de verdade, e o toco partido ficou ótimo. Sem tarefa nova por enquanto.
+- **Anima:** aprovados os seis momentos e a canela no para-choque. O boneco das fotos é provisório: pele e unha vêm do MetaHuman. Sem tarefa nova por enquanto.
+- **Unreal:** a mão foi feita para um cabo de 7,6 mm e a mixa pronta tem 9 mm. Afine só a **grossura do cabo** para 84%; não mexa na mão. Use a câmera do `maos-mixa/LEIA.md`.
+- **Obra (Palmeiral por fora, visto em andamento):** lindo, com amarelinha no chão e tudo. Antes de publicar: a poça parece buraco preto de borda dura (raso, borda molhada em degradê, céu refletido); confira se a bola e o carrinho encostam no chão; e a janela dele precisa mostrar a sala do Interiores 2, não um quarto vazio.
+- **Interiores 2 (sala, visto em andamento):** a casinha de palito acesa na prateleira é o coração da casa. Publique assim que o sorteio passar.
+
 ## 29/12/2026, 17h20: SONS DA MIXA E DA PORTA APROVADOS, os 19 grupos
 O Victor ouviu `ouvir-porta.html` inteira e marcou "bom" em tudo, inclusive o chute na blindada, que era o ponto fraco. `campo/som/arquivos/porta/` está fechado: ninguém troca nem refaz. **Unreal:** usar com o `porta.json` ao montar a porta.
 
