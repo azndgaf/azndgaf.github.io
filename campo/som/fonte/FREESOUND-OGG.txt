@@ -1,5 +1,6 @@
 3178 | PassingAirplaneHigh.wav by Pingel | CC0
 3190 | PassingMotorCycles02.wav by Pingel | CC0
+14371 | Tire rolling.wav by Pfujimoto | NAO: licença ['licenses/by-nc']
 17706 | car no start.wav by cognito perceptu | CC0
 17924 | highway urban.wav by cognito perceptu | CC0
 20133 | breaking_glass.wav by gezortenplotz | NAO: licença ['licenses/by']
@@ -18,6 +19,7 @@
 66777 | Crate Break 1.wav by kevinkace | CC0
 66778 | Crate Break 2.wav by kevinkace | CC0
 66779 | Crate Break 3.wav by kevinkace | CC0
+66780 | Crate Break 4.wav by kevinkace | CC0
 71179 | Blown Out Tire.mp3 by Alexir | NAO: licença ['licenses/sampling']
 71737 | Chrysler LHS tire squeal 02 (04-25-2009).wav by audible-edge | CC0
 71738 | Chrysler LHS tire squeal 03 (04-25-2009).wav by audible-edge | CC0
@@ -31,21 +33,33 @@
 76805 | AE0091 Volvo 740 GLE handbrake turn 02.flac by audible-edge | CC0
 76806 | AE0092 Volvo 740 GLE handbrake turn 03.flac by audible-edge | CC0
 78960 | Bike Falling on Concrete.wav by plivesey | NAO: licença ['licenses/sampling']
+79389 | slide.wav by j1987 | CC0
 87567 | breaking glass (4x).wav by FreqMan | NAO: licença ['licenses/by']
 94341 | Fotsteg i gräs.wav by Ryding | CC0
+98867 | Iron Clang.wav by Unstableuranium | CC0
 104026 | Tires Squeaking.aif by RutgerMuller | CC0
+104056 | Small Plastic Object Dropped in Large Concrete Basement.aif by RutgerMuller | CC0
 104351 | Metal Chair Scraping Concrete Basement Floor.aif by RutgerMuller | CC0
+104353 | Thin Metal Pipe Falling on Concrete in Basement.aif by RutgerMuller | CC0
+104355 | Metal Pipe Falling on Concrete in Basement.aif by RutgerMuller | CC0
 104361 | Metal Pipe Scraped on Concrete in Basement.aif by RutgerMuller | CC0
 104954 | Pigeons taking off.wav by Glaneur de sons | NAO: licença ['licenses/by']
 106839 | City ambience.wav by chimerical | CC0
 110129 | Bus driving.wav by Ryding | CC0
 118565 | Motorcycle Passing.mp3 by Antwash | CC0
+118619 | trash chute.WAV by krb21 | CC0
 119455 | Motorbike Idling.wav by lmbubec | CC0
+119490 | Sheet Metal 6.wav by ingudios | CC0
 119774 | Motorcycle Start Engine.wav by spenceomatic | CC0
 123686 | Chev 350 start then die.wav by lonemonk | NAO: licença ['licenses/by']
+128618 | plastic bucket drop.wav by N.A.N.I. | CC0
+131322 | Crushing aluminum can 3.wav by nahmandub | CC0
+133101 | metal pipe foley.wav by Alternicity | CC0
 133978 | Item Falling (Plastic).mp3 by EchoCinematics | CC0
 134964 | wipers.WAV by jjastr1 | CC0
+135039 | Glass Bottle Clink by twohoursago | CC0
 135055 | Bus Int Transit Pull Up Doors Exit Onto Street The Bus Departs.wav by mzui | CC0
+136887 | box of stuff falls.wav by animationIsaac | CC0
 138066 | walking_and_struggling_footsteps_tennis_shoes_tile_floor.wav by daboy291 | CC0
 139967 | Several cars cross the highway at high speed.wav by Oscar de Ávila | CC0
 141267 | auto3.wav by escortmarius | CC0
@@ -53,19 +67,23 @@
 141269 | auto1.wav by escortmarius | CC0
 141459 | auto5.wav by escortmarius | CC0
 145564 | Glass Steps.wav by Black Snow | NAO: licença ['licenses/by']
+146805 | Wood Chest Slid.3.wav by kforetek | CC0
 147069 | METAL Screech  by metrostock99 | CC0
 148868 | motorbike crm 250 cc onboard ride pullaway.wav by martian | CC0
 148918 | Umbrella Opening.mp3 by bewareofkites20 | CC0
+151216 | Crumpling Plastic by OwlStorm | CC0
 151470 | Plastic Hit 1.wav by bellick | CC0
 151624 | Clank Car Crash Collision by qubodup | CC0
 152661 | Car Acceleration Inside Car.wav by alexftw123 | CC0
 154758 | Car Engine Idling.wav by jpkweli | CC0
 155174 | GunSLide.wav by RazzDaSpazz | CC0
 156869 | Police siren.mp3 by MultiMax2121 | CC0
+157300 | Crushed Can.wav by husky70 | CC0
 157866 | Whelen Yelp.wav by Jefflix | CC0
 158891 | Vespa Scooter PX 200 GS old exhaust wav by druki | CC0
 161081 | flare.wav by smidoid | NAO: licença ['licenses/by-nc']
 170743 | Seat belt pulling and clicking by evsecrets | CC0
+173598 | Plastic Bottle Hit by WarcakeStudios | CC0
 174820 | cars passing close by wet road.WAV by goose278 | CC0
 175832 | Bus stop.wav by amthomas101 | CC0
 177242 | Cinematic Impact by deleted_user_3277771 | CC0
@@ -79,20 +97,25 @@
 182474 | car horn.wav by keweldog | CC0
 187136 | BodyFall.wav by 000600 | CC0
 187920 | Jack Hammer.wav by Sailor55 | CC0
+188204 | Wooden chair, slide scrape on wood floor.wav by SpliceSound | CC0
 188437 | Umbrella by scottemoil | CC0
 195586 | BONFIRE FX WITH WHOOSH-BASIC WITH SOME CRACKLE-CD QUALITY.wav by Scott_Snailham | NAO: licença ['licenses/by-nc']
 198522 | car moving 02.wav by jazbavac | CC0
 198523 | car moving 01.wav by jazbavac | CC0
 200975 | Windshield Wipers On.wav by NHumphrey | CC0
 200976 | Vehicle's Turning Signal - On.wav by NHumphrey | CC0
+201503 | BIN 13 kickig garbage can plastic variations.wav by martian | CC0
 202809 | Motorcycle Kickstart and Rev by bone666138 | CC0
 203962 | worn_engine_idle.flac by Kevaaq | CC0
 203963 | worn_engine_revving.flac by Kevaaq | CC0
 205748 | footsteps concrete by Yuval | CC0
 206030 | footsteps grass.wav by Yuval | CC0
+211450 | Body Hitting Wooden Door by FlatHill | CC0
 211667 | Suzuki1250BanditStart.wav by Sclolex | CC0
+212698 | Breaking a glass bottle by dasebr | CC0
 213563 | Closing Car Door by Woodylein | CC0
 213564 | At A Bus Stop by Woodylein | CC0
+213912 | DropBagOnWoodenFloor.wav by jakobhandersen | CC0
 216092 | Stone Metal Dragging by RICHERlandTV | NAO: licença ['licenses/by']
 216531 | Car Not Starting by Moondogg | CC0
 218300 | Bike wheel, coasting, medium speed.wav by SpliceSound | CC0
@@ -112,11 +135,14 @@
 244926 | fire-whoosh.wav by hnhnh | CC0
 249911 | footsteps in a water puddle by launemax | CC0
 251966 | Jet Plane 8 by clif_creates | CC0
+253337 | Wine bottles clinking on a concrete floor by jmayoff | CC0
 253953 | Thunder 1 by Yoyodaman234 | CC0
 256808 | tractor-engine-start.wav by radwoc | CC0
 258165 | Semi-quiet street in city, cars passing by, Light rain and raindrops from trees, Distant traffic noise by Pfannkuchn | CC0
 259622 | Diesel Engine Rattle.wav by Stevious42 | NAO: licença ['licenses/by']
 262516 | Metal Sheet Hit by Stereo Surgeon | CC0
+263620 | metal thud by zaneclampett | CC0
+268909 | dragging.WAV by caoimhe_s1 | CC0
 271038 | Cooing Doves by FairhavenCollection | CC0
 271337 | Car peels off by therisingorder | CC0
 271453 | Gun loading.wav by bdunis4 | CC0
@@ -134,10 +160,14 @@
 322353 | Creaking Door by Edo333 | CC0
 323143 | Jackhammer.wav by Michael-DB | CC0
 324119 | Electric car start-up and drive away by evsecrets | CC0
+325929 | Wooden box on wooden floor.wav by lizanejordaan | NAO: licença ['licenses/by-nc']
+326045 | cardboard box.wav by Freeman213SG | CC0
+326918 | Car Door.wav by GlenCurtisAdams | NAO: licença ['licenses/by-nc']
 327463 | Spray.wav by C_J | NAO: licença ['licenses/by-nc']
 329583 | Interior car moving on cobblestones by cassssi | NAO: licença ['licenses/by']
 329624 | Van door.wav by LOVEBURD | CC0
 330391 | bus engine by supersnd | CC0
+330735 | plastic cup falling onto floor.mp3 by BillsFilms | CC0
 330800 | Shattering Glass (Small) by Czarcazas | NAO: licença ['licenses/by']
 331446 | Walking On A Wooden Floor by ralph.whitehead | CC0
 331895 | Motorcycle by Sulainar | CC0
@@ -146,8 +176,10 @@
 337096 | Construction_Site_Pickhammer.WAV by ivolipa | CC0
 337156 | City traffic in the rain.wav by evsecrets | CC0
 340803 | Walking on Broken Glass by Akc1231 | NAO: licença ['licenses/by']
+343164 | Wood Crash.mp3 by benjaminpotter | CC0
 343424 | Car passing by.wav by dankri2 | CC0
 345313 | City Traffic (Outdoor).wav by liferecorded_archive | NAO: licença ['licenses/by']
+346169 | Cardboard Box Drop.wav by VSokorelos | CC0
 347853 | thunder crack.wav by cognito perceptu | CC0
 348155 | Pistol Manipulation 01.wav by GreenFireSound | CC0
 348430 | Classic Car Idle.wav by jackthemurray | CC0
@@ -158,39 +190,56 @@
 360409 | Pigeons taking off.wav by Nakhas | NAO: licença ['licenses/by-nc']
 361406 | Motorcycle Revving by richwise | CC0
 361487 | Wind Whipping By.wav by FunWithSound | CC0
+361660 | Item Drop_Plastic 002.wav by mjvilches | CC0
 361823 | Truck Door Open and Close by Jofae | CC0
 362452 | Rolling Metal by VincentBikeRider | CC0
 362940 | ignition, engine start, idle, stop, motorcycle, bike, CB400 vtec 3 by AlexanderChe | CC0
+364736 | equip-item-handle-cardboard-box.wav by newagesoup | CC0
+364738 | rip-tear-cardboard-box-slowly.wav by newagesoup | CC0
+364739 | quick-rip-tear-cardboard-box.wav by newagesoup | CC0
+364740 | open-cardboard-box-compartment.wav by newagesoup | CC0
 369053 | car_idle_loop.wav by AndrewAlexander | CC0
 369322 | Umbrella Opening by Sheyvan | CC0
+369711 | Hit Impact by Mrguff | CC0
+376666 | BOXES FALLING.wav by Alex_hears_things | CC0
 376809 | MUDDY AND WET FOOTSTEPS.wav by Alex_hears_things | CC0
+377016 | Dragging Furniture.wav by Mrthenoronha | CC0
 378670 | Falling scrap metal by 13FPanská_Tolar_David | CC0
 379372 | bus_door_opening.wav by 13FPanska_Sychra_Petr | CC0
 379914 | 4WD Engine & Rev.wav by Alex_hears_things | CC0
 380207 | Car Passing Winter Day Wet Road Doppler - Sound Devices 702 - Senn K6.WAV by lunchmoney | CC0
 382658 | Rubbing Hands Together.wav by bbrocer | CC0
 383348 | Buckling Unbuckling Car Truck Vehicle Seat Belt Sound Effect by deleted_user_7146007 | CC0
+383458 | Dropping Metal on Concrete by deleted_user_7146007 | CC0
 384406 | Seat belt unbuckle & buckling by Caitlin_100 | CC0
 386560 | fire roar and crackle.flac by laptaper | CC0
 387982 | Car Door Open and Close 02.wav by DCPoke | CC0
 388307 | creaky-leather.wav by isbeorn | CC0
+390175 | Plastic Bottle Scrunch 170427_1461.wav by megashroom | CC0
 390798 | tire_rolling_1.wav by mhad | CC0
 391671 | Chevrolet Caprice (motor at different speeds & driving away) by romanholtwick | CC0
+391961 | wood destruction by ssierra1202 | CC0
 393734 | Glock 19 Handgun Pistol Slide Cocking Sounds by jackthemurray | CC0
 394088 | BUZINA.wav by amandacardarelli | CC0
 394947 | Rolling shutter by Areti18 | CC0
 396940 | Bump against metal plate 01 170704_1197.wav by klankbeeld | NAO: licença ['licenses/by']
+397597 | Glass Clink by Nightflame | CC0
 397952 | Thunder Clap And Rumble #1 by Kinoton | CC0
 399822 | Cars passing in a rainy street.WAV by BonnyOrbit | CC0
 400698 | Rozenbaum Chords Bossa.wav by FullMetalJedi | CC0
+401773 | Plastic cup dropping by oztrum | CC0
 403715 | Transport truck roll up door open - close edited.wav by douglasbruce@look.ca | CC0
 405285 | electric car - bmw i3 - driving - M+S 48k24b.WAV by tferrino | CC0
 405322 | Car Engine Start.wav by tbsounddesigns | CC0
+416288 | Empty Beer Bottles Clinking, Clanking.wav by Fugeni | CC0
+416845 | Crinkling Plastic Water Bottle.wav by tonsil5 | CC0
 416963 | Car Door (Open and Close).mp3 by Yin_Yang_Jake007 | CC0
 417525 | STREET AMBIANCE by SamuelGremaud | CC0
 422431 | Metal scrape 1.wav by BehanSean | CC0
 422437 | metal scrape 2.wav by BehanSean | CC0
 425170 | Motorcycle is passing by.wav by Audeption | CC0
+426849 | Steel, hollow pipe on concrete, Indoor, 8 impacts.wav by Bibow | CC0
+427121 | Rolling Luggage Across A Concrete Floor - Rolly Bag Wheels by distressbear | CC0
 429689 | AMB_RAIN_Umbrella_Close_urban_00.wav by PLukx | CC0
 429948 | Seat belt click in by jonnythedonkey | CC0
 432668 | crate_break_4.wav by dxeyes | NAO: licença ['licenses/by']
@@ -203,10 +252,12 @@
 438259 | G21-05-Wing Flutter.wav by craigsmith | CC0
 438638 | G39-21-Tire Squeals.wav by craigsmith | CC0
 441881 | car passing by.wav by brunobegot | CC0
+443043 | Cardboard_Box_Edited.wav by AmberdeMeillon | CC0
 443983 | Fire.m4a by smont154 | NAO: licença ['licenses/by-nc']
 448130 | Vespa Driving by derjuli | CC0
 450020 | motorcycle dirt bike motocross onboard idle start accelerate fast.wav by kyles | CC0
 450702 | scooters pass by slow and medium speed.flac by kyles | CC0
+450810 | trash can plastic bin kick over angrily and bounce on pavement gritty garbage fall out.wav by kyles | CC0
 453415 | bus coach ext diesel truck engine idle throaty.flac by kyles | CC0
 454420 | bus coach ext pull up brake air release idle.wav by kyles | CC0
 455679 | city after rain wet traffic cars buses drippy sewer drain trickle and neighbour activity Montreal, Canada.flac by kyles | CC0
@@ -216,8 +267,10 @@
 461692 | Rolling Can by leonelmail | CC0
 462862 | Passing Car (Wet road) by Breviceps | CC0
 464924 | (Bossa Nova Loop) Thank You for Shopping! by plasterbrain | CC0
+465451 | foley_Cardboard Box Drop.wav by ittou | CC0
 469411 | Police siren by sofialomba | CC0
 473693 | City Ambience At Night 1.wav by Joao_Janz | CC0
+475221 | Impact: Metal 1 by Sheyvan | CC0
 475427 | Valve_1(air, release).wav by o_ciz | CC0
 481707 | R04-13-Noisy Engine Sputtering.wav by craigsmith | CC0
 483191 | R09-01-Metal Door Slam.wav by craigsmith | CC0
@@ -226,16 +279,22 @@
 487159 | R16-56-Loud Sputtering Engine with Squeaks.wav by craigsmith | CC0
 490309 | Foley_Ammo_Bullet_Shell_Concrete_Drop_Sequence_Mono.wav by Nox_Sound | CC0
 490849 | Car acceleration inside by billgrip | CC0
+491094 | Cardboard Box Table.wav by FlirtFM | CC0
 494328 | freewheel.wav by stib | CC0
 500023 | Broom 1.mp3 by Hope-Sounds | CC0
 500193 | Diesel engine starting revving and stopping by chlund | CC0
+500901 | Wood Crate Destory 2 by Bertsz | CC0
+500902 | Wood Crate Destory 1 by Bertsz | CC0
 501157 | Baustelle/construction area, Arbeitsgerät/working tool, jackhammer.mp3 by Filmheldin | CC0
+504585 | Small Plastic Break Sounds SFX.wav by knoptop | CC0
 505113 | Thunder, Close by Fission9 | CC0
+505669 | Metallic / mechanical sound (Clings and Clangs) by Breviceps | CC0
 505832 | Footsteps indoors wood floor.wav by jedg | CC0
 508179 | Walking through Mud by Breviceps | CC0
 510230 | Exhaust of a Motorcycle_Yamaha_Tenere_250CC.wav by Singular_Estudio | CC0
 511509 | Jackhammer.WAV by mindgraveyard | CC0
 511784 | walking_broken_glass.wav by jerry.berumen | CC0
+518731 | Cracking, snapping, and clanging (metal can) by Ashley12275 | CC0
 520999 | 191115_SkodaRoomster_Autobahn_ST.wav by blaukreuz | CC0
 521590 | Hiking Boot Footsteps on Stone by Fission9 | CC0
 522223 | Vehicle_Car_Peugeot_308_Idle_Interior_Loop_Mono_.wav by Nox_Sound | CC0
@@ -266,10 +325,12 @@
 550295 | Helmet drop Impact by adr1911 | CC0
 556323 | pigeon dove cooing singing sound effect by Garuda1982 | NAO: licença ['licenses/by']
 556689 | Car Door open and close.wav by NachtmahrTV | CC0
+556714 | Bending Metal by NachtmahrTV | CC0
 557377 | Electric shutters opening - close up by khenshom | CC0
 558146 | Vehicle_Car_Peugeot_Bipper_Door_Open_Close_Mono.wav by Nox_Sound | CC0
 558844 | Car Engine Revving.WAV by DigPro120 | CC0
 561463 | Ambience from 5th floor balcony in Sao Paulo Brazil traffic construction machine pile driver foundation walla by anapb | CC0
+562162 | Metal pipe being dropped.mp3 by Anzbot | CC0
 563765 | Fire Auto - car on fire by florianreichelt | CC0
 571317 | horn, hooter.WAV by specrad1 | CC0
 572492 | sneakers.mp3 by HiddenBandKid | NAO: licença ['licenses/by']
@@ -283,6 +344,7 @@
 592388 | Car Crash (with Glass) by magnuswaker | CC0
 595081 | carWhitenoise_1_M4A-waveform.m4a by ViorusMaster | CC0
 607820 | bus air brakes and drive away by PostProdDog | CC0
+607910 | Glass Bottle Breaking by IENBA | CC0
 614200 | helmet motorbike take off a head by cupido-1 | CC0
 614995 | escoba.wav by Mirandat7 | CC0
 620077 | Metal Impact by RyanKingArt | CC0
@@ -303,6 +365,7 @@
 684339 | BIRDSong_Park.Pigeons.Cooing.Flapping wings.Human voices.Traffic 3_EM.wav by newlocknew | NAO: licença ['licenses/by-nc']
 684521 | Car horn, short passage with road traffic by felix.blume | CC0
 685230 | Car driving on gravel dirt road, close recording from outside with slight motor and muffled wind by felix.blume | CC0
+698783 | Glass Bottle Spins And Rolls by mincedbeats | CC0
 703247 | Big falling debris (crash) by xkeril | CC0
 703248 | Fall debris (crash) by xkeril | CC0
 705049 | Small city ambience with traffic, motors, horn, siren, slight passerby hubbub by felix.blume | CC0
@@ -311,13 +374,20 @@
 710785 | car driving by 12 by veetitapio | CC0
 721413 | Honk Honk High Pitched Car Horn by FartMuffin | CC0
 755522 | breaking_concrete by zatar | CC0
+761706 | aluminium food can knocked over - 1 by FOSSarts | CC0
+762410 | crushing empty plastic water bottle - 2 by FOSSarts | CC0
+762416 | crushing empty plastic water bottle by hand - 3 by FOSSarts | CC0
+762417 | crushing empty plastic water bottle by hand - 4 by FOSSarts | CC0
+762423 | crushing empty plastic water bottle with hand - very short 2 by FOSSarts | CC0
 771247 | Hand Clap / High Five / Realistic Slap Sound Effect by olehenriksen | CC0
 778143 | Tauben im Taubenschlag (pigeons) by Beskinsky | CC0
+783771 | Small recycle bin foley by SmeckoGeck | CC0
 784151 | Glass break hammer by loganzsound | CC0
 789609 | Three People Walking on Concrete – Group Footsteps by ZackSoundLab | CC0
 795866 | Car Interior, Driving on Highway, Wet Pavement, with Slow Acceleration at Beginning and Abrupt Stop at End by bmacphail | CC0
 803464 | Car Driving Past by naturenotesuk | NAO: licença ['licenses/by']
 805167 | Car door open by mrspivey | CC0
+805564 | Glass bottle rolling 3 by giddster | CC0
 806423 | Car windshield crack by Sanderboah | CC0
 813622 | Footsteps - Stone, Rock, Concrete, Cement by SecureSubset | CC0
 817792 | night atmo, dogs bark, distant city 01 by tferrino | CC0
