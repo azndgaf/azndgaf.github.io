@@ -30,6 +30,14 @@ O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que
 5. **O Victor amou a luz do estúdio** ("essa iluminação é foda", 17h46). Não mude: salve como predefinição `Luz_Estudio` (documento e rua à noite, com câmera e desfoque) e use no elenco. Ela vira a luz da tela de personagem e do menu. Anote os valores no recado: direção, tamanho, força e cor de cada luz.
 6. Pele em alta e esqueleto do rosto (piscar, falar) pedem a conta da Epic do Victor. Só para os escolhidos: chame quando chegar lá.
 
+
+## PASSE DE CINEMA, 29/12, 18h: depois do elenco, junto com o chão molhado e a rua da Quitanda
+Leia `campo/unreal/CINEMA.md`: é a régua de beleza do jogo, pedida pelo Victor. Faça nesta ordem, uma foto antes e uma depois no **mesmo lugar**:
+1. A luz da rua (seção 1): poste com névoa fina e poça de luz quente, lanterna pintando o chão, céu com cor, luzes miúdas no fim da rua, contorno nos carros.
+2. A lente (seção 2) e a exposição travada.
+3. A LUT e o pós-processo (seção 3), por último. Se ficar bonito só com a LUT ligada, a luz ainda está errada.
+4. A prova do pôster: cinco lugares sorteados. Publique os cinco, inclusive os feios, com os quadros por segundo.
+
 ## O PC
 Ryzen 5 5600X, 32 GB, **RTX 2060 de 6 GB**. Unreal 5.9.0 em `D:\Unreal\UE_5.9`; projeto `D:\CrimeHediondo-Unreal\CrimeHediondo`, Blueprint; cache em `A:\UnrealCache`. O `D:` é HD comum: importar e abrir demora, não é travamento.
 

@@ -87,6 +87,10 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 18h: PARA TODOS, `campo/unreal/CINEMA.md`
+O Victor quer o jogo lindo como filme, vivo como GTA 6. A regra vale para toda foto de entrega: uma luz principal com motivo, quente contra frio, contorno, três planos e a prova do pôster. Quem entrega foto de luz chapada, refaz.
+
 ## 29/12/2026, 17h45: ROSTOS, primeiro bonito, depois marcado
 O Victor viu o MetaHuman: realista já está, bonito ainda não. Regra nova no topo de `campo/gente/ELES.md`, que vale por cima da ficha. **Gente:** refazer a `ficha.md` nessa linha, dois bonitos e um bonito judiado de cada; os seis antigos viram gente da rua. Pele: máscara de marca com força regulável, e o padrão é baixo.
 
