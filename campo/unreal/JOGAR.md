@@ -60,6 +60,7 @@ Real demais no papel, mole na mão. O alvo agora é **resposta**, e a física se
 - Empurrar a pé pode sumir: quem aperta F, monta.
 
 ## 5. Som
+- **O Victor ouviu e aprovou os 12 materiais** (`campo/som/arquivos/material/` + `material.json`), 29/12, 3h19. São eles que tocam em **toda** colisão, peça por peça: capô é `chapa`, para-choque é `plastico_duro`, farol e vidro lateral `temperado`, para-brisa `laminado`, roda `ferro` e `borracha`. O corpo grave da pancada continua sendo `batida-*`, a 60%.
 - O motor que você usa quase não tem agudo (1% da energia acima de 1 kHz): zumbe. **A Direção está refazendo e o Victor escolhe.** Troca quando eu avisar; prepare a MetaSound para receber **giro, carga (0 a 1) e troca de marcha**.
 - **MP3 em laço dá um buraco** a cada volta. Use WAV, sempre.
 - **Tire os sons da bicicleta feitos em código.** Vêm gravações de verdade.

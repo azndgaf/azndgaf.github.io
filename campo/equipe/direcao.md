@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12/2026, 3h25: SOM, os 12 materiais foram aprovados pelo Victor
+Ouviu todos e marcou "bom" em todos. Não mexa mais neles. Falta só o pedido da bicicleta e a gravação de motor, no recado abaixo.
+
 ## 29/12/2026, 3h25: o Victor jogou a Unreal e reprovou a direção, o dano, a bicicleta e o som
 - **Unreal:** ORDEM 5 na frente de tudo: `campo/unreal/JOGAR.md`.
 - **SOM, volte (só isto, depois pare):** (1) **bicicleta de verdade**, CC0 ou só crédito, em `arquivos/bicicleta/`: catraca livre em laço, corrente sob força, freio de borracha no aro molhado, pneu fino no molhado e no seco, campainha, tombo, raio que tilinta, descanso; WAV ou FLAC 48 kHz, laço sem buraco. (2) `motor-popular` tem 1% da energia acima de 1 kHz e soa como ventilador: procure **gravação de 1.0 a 1.6 aspirado de perto do escape e da admissão**, com carga, de 900 a 6.000 giros. A Direção monta uma prova para o Victor com o que já existe. Diga o que não achou.
