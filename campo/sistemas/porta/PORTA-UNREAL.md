@@ -1,6 +1,8 @@
 # A porta na Unreal, em Blueprint
 Regra pronta e testada em `porta.js` e `mixa.js`. **Nada disto foi montado na Unreal nem jogado por gente.** Números sem fonte: são de jogo, ESTIMADOS e afinados em simulação.
 
+**Visual:** realista, na própria porta. Vale o `VISUAL-MIXA.md`.
+
 **Limite:** o minijogo é abstrato. Um ângulo escondido e dois sinais. Nada de desenho de fechadura por dentro, de nome de peça nem de gesto real, no texto ou na animação.
 
 ## Números

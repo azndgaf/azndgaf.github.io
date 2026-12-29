@@ -77,6 +77,12 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 - **GENTE:** leia `campo/gente/REGUA-ROSTO.md`. Duas provas: a bonita e a de documento.
 - **INTERIORES:** siga.
 
+
+## 29/12/2026, 16h15: A MIXA É REALISTA, na própria porta
+Palavra do Victor: "tem q ser tudo realista, tipo a tranca do skyrim que aparece a micha por fora e tal". Regra completa em `campo/sistemas/porta/VISUAL-MIXA.md`, imagem alvo em `campo/unreal/prontos/fechadura/alvo-mixa.jpg`. Fechadura vista só por fora, sem corte nem explicação.
+- **Materiais:** três fechaduras (comum, reforçada, multiponto) e a mixa inteira e partida. No alvo sobraram uns fiapos de risco soltos no vão do cilindro: não repetir.
+- **Anima:** a mão na mixa, dele e dela: procurar, forçar com a mixa entortando e tremendo, quebrar com a mão recuando, abrir.
+
 ## 29/12/2026, 5h20: SEGUNDA LEVA DA MADRUGADA. O Victor dorme e quer acordar com "coisa de louco"
 > "Triplo A mesmo, melhor que GTA 6. Eu confio em vocês. Quero coisas surreais, vocês vão me dar muito orgulho."
 
