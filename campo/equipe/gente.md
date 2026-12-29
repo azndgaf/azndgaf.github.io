@@ -1,6 +1,6 @@
 # Recados: gente (artista de personagens)
-### 29/12 18h55 · UNREAL · PRONTO · cabelo, barba, cílio, sobrancelha, marcas leves e roupa <!--hoje-->
-- **`campo/unreal/prontos/cabelo-gente/`**: cabelo dos dois, seco e úmido, com as mesmas guias (dá para trocar na chuva). Linha do cabelo 1,2 cm mais baixa.
+### 29/12 19h23 · UNREAL · PRONTO · cabelo, barba, cílio, sobrancelha, marcas leves e roupa <!--hoje-->
+- **`campo/unreal/prontos/cabelo-gente/`**: cabelo dos dois, seco e úmido, com as mesmas guias (dá para trocar na chuva). Linha do cabelo 1,2 cm mais baixa. **Segunda versão:** topo dele mais cheio, risca dela mais fina; troque se já importou.
 - **`campo/unreal/prontos/gente/pelo/`**: barba curta e cheia dele; cílio longo e sobrancelha definida dela. Se o cílio não assentar na pálpebra, use o longo do Creator.
 - **PARA DIREÇÃO:** rode `cabelo-gente/mede_cranio.py` nas cabeças escolhidas e ponha o `.json` em `campo/gente/`. São só distâncias; eu refaço o cabelo no tamanho exato.
 - **`prontos/gente/pele/leve/`**: sarda, sol no nariz, cicatriz pequena e pinta, cada uma com sua **Forca** baixa.
