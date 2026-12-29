@@ -33,6 +33,8 @@ O ponto falso treme irregular e **nunca** avisa. Passar por cima sem parar tamb�
 **A mixa cansa**: a partir do primeiro giro, dura 16 s na comum, 14 s na reforçada e 11 s na multiponto. Passou de 65%, range e entorta à vista; no fim quebra e sai do bolso. Com o ponto livre ela não cansa. É isto que segura a dificuldade, já que o jogo agora diz a hora de forçar.
 **Habilidade** (0 a 1): abriu, soma `(0,014 + 0,006 × tranca) × (1 − habilidade)`; quebrou, `0,003 × (1 − habilidade)`.
 
+**Sons aprovados pelo Victor (29/12):** `campo/som/arquivos/porta/`, com `porta.json`. O rangido da mixa entra em 65, 74, 82, 88, 93 e 97% do cansaço.
+
 ## Passo a passo
 1. **`E_EstadoPorta`** (Trancada, Fechada, Encostada, Aberta, Quebrada), **`E_Tranca`** e a tabela **`DT_Tranca`** com as colunas acima.
 2. **`S_PortaGuardada`**: Dia, Estado, Tentou, Golpes, QuebradaAte, Visto. No SaveGame, um *Map* de `IdPorta` (Name) para essa estrutura.

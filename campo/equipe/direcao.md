@@ -83,6 +83,10 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 17h20: SONS DA MIXA E DA PORTA APROVADOS, os 19 grupos
+O Victor ouviu `ouvir-porta.html` inteira e marcou "bom" em tudo, inclusive o chute na blindada, que era o ponto fraco. `campo/som/arquivos/porta/` está fechado: ninguém troca nem refaz. **Unreal:** usar com o `porta.json` ao montar a porta.
+
 ## 29/12/2026, 17h20: MOTOR E BICICLETA, o Victor ouviu e decidiu
 - **Aprovados:** Mazda 323 1.5, Suzuki Swift 1.3; catraca livre em laço, catraca corrida, corrente sob força, freio no aro, campainha, raio.
 - **Reprovado:** Renault Twingo 2002. Sai do jogo e dos créditos.
