@@ -1,5 +1,8 @@
 # Recados: som
 
+## 29/12 17h40 · COMECEI os motores (1.5 do Mazda, 1.3 do Swift)
+Twingo saiu das candidatas, da página, dos créditos e das fontes. Gravações novas pedidas ao robô: Rover 216, Golf V, Kangoo 1.6, Toyota Conquest, Suzuki Samurai, Mini. Achado: a 425869 do Golf é a **ré**, não giro alto; serve para o assobio.
+
 ## 29/12 17h · Voto do Victor: motor e bicicleta
 - **Motor**: Mazda 323 e Suzuki Swift **bons**. Renault Twingo **não serve**: não usar `arquivos/motor-candidatas/renault-twingo.flac`.
 - **Bicicleta**: os seis grupos aprovados (catraca em laço e corrida, corrente, freio, campainha, raio). Pode entrar na Unreal.
