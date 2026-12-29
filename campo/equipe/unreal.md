@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 19:50: a QUITANDA NOVA POR DENTRO está no jogo
+Fotos: `loja-lado-a-lado.jpg` (esquerda jogo, direita alvo), `loja-de-perto.jpg`, `loja-jogada.jpg` (12 quadros jogados)
+- **Entrou inteira:** as 3.002 unidades soltas, móveis, azulejo, estoque, ventilador girando, porta da rua e as duas da geladeira abrindo com F. Um soco quebra o vidro da frente em 33 cacos. A loja antiga ficou escondida, nada apagado.
+- **Jogando achei e consertei:** a Magrela tapava a porta (foi para a placa, como no `rua.json`); a parede nova fechava a entrada com colisão invisível; dava para subir nas bancas como escada. Depois fiz a volta completa a pé, passando pelo caixa, sem travar.
+- **Quadros por segundo:** uns 50 dentro da loja, contando a pausa das fotos. Na reta de carro, 56 com a loja e 56 sem: não pesa na rua. Numa das medidas a loja engasgou a 20 por uns 15 s; repeti duas vezes e não voltou, a causa não ficou provada.
+- **Memória da placa: pico de 5.472 MiB numa partida**, 5.351 nas últimas. Está perto do limite.
+- **Mudei do arquivo:** lâmpadas a 12% dos lumens (banca 16%, tubos 5 a 6%, geladeira 3%), porque a exposição é travada para a rua; dentro da loja, exposição 0,35 mais baixa.
+- **O que achei ruim:** teto mais escuro que o alvo; brilho dourado forte no piso perto da geladeira; pela vitrine a rua parece clara e cinza.
+- **Falta:** pegar fruta com a mão e derrubar a pilha (hoje as unidades estão paradas), a porta dos fundos começar entreaberta, e o Nélson.
+- **Agora:** os dois protagonistas, DELE 1 e DELA 3.
+
 ## 29/12/2026, 19:28: a FRENTE NOVA DA QUITANDA está na rua (trecho 1)
 Fotos: `quitanda-frente.jpg` (em cima a minha, embaixo o alvo), `quitanda-rua-e-de-perto.jpg`, `quitanda-batida.jpg` (jogando: joguei o carro nos sacos)
 - **Entrou tudo do `LEIA.md`:** chão com tampa de ferro, calçada, parede, porta de aço, toldo, papéis, mato, letreiro, relógio de luz, cavalete e o gato. As peças velhas ficaram escondidas, nada apagado. No mapa há peças com o mesmo nome em cada quadra, então casei pela posição.
