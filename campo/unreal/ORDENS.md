@@ -120,6 +120,16 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 
 **5. Cada coisa soa pelo que é:** `campo/som/MATERIAIS.md`. Um Material Físico por linha da tabela, ligado ao evento de colisão do Chaos, com uma MetaSound só que recebe material, força e massa. Comece com o que já existe em `arquivos/impacto/`, `batida/peca-cai` e `vidro`; o banco completo chega em `arquivos/material/`.
 
+**6. Entrar e sair do carro de verdade.** O Victor olhou o teste e não viu animação nenhuma: hoje o F troca o boneco de lugar? **Se for isso, é este o conserto que mais muda o jogo.** Está pronta em `exporta/anima/` (`LEIA.md` e `carro.json`).
+   - Importe `carro-m.glb`, faça o IK Retargeter para o boneco atual e, depois, para o MetaHuman.
+   - **Apertou F:** ele anda até o ponto da porta (até 3 m, contornando o carro), e só então começa, ajustado com Motion Warping à maçaneta daquele carro. Porta abre pela curva do `carro.json`, no mesmo tempo da mão.
+   - **Mão por IK** no que o `contatos` diz: maçaneta, borda da porta, puxador, volante. Dirigindo, as duas no aro, acompanhando o giro.
+   - Som nos `eventos`: maçaneta, porta abre, **porta bate**, marcha. O carro balança na mola quando ele senta.
+   - **Pode cancelar:** andar para trás antes de sentar desiste. Perigo perto: versão a 1,35x, sem fechar a porta com calma.
+   - Lado do passageiro bloqueado pela parede: entra pelo outro e passa por cima do banco, ou avisa. Nunca atravessa.
+   - Andando a mais de 15 km/h, sair vira queda (corpo físico), não teletransporte.
+   - **Pronto quando:** quatro quadros de fora e dois de dentro, no Tor Quintal, sem mão atravessando porta. Depois os outros quatro carros.
+
 **Parte C, a bicicleta** (`exporta/bicicleta/`, leia o `LEIA.md`): troque as bicicletas simples da `40_rua` pela Magrela, em cinco cores, metade com cadeado. **F leva a que está solta**; com cadeado, não. Pedalar pode ficar para depois: por ora ela sai do lugar na mão dele.
 
 **Parte D, o chão de Materiais** (`exporta/materiais/`, leia `LEIA.md` e `RECEITA.md`): troque o asfalto e a brita que você fez por `T_asfalto_velho` e `T_brita_detalhe`, com remendo, trinca de piche e a poça da receita. Calçada: `T_cimento_gasto` na maior parte e `T_calcada_geo` na frente das lojas. Escorrido embaixo das janelas e encardido no rodapé. Alvo: `materiais/fotos/perto_molhado.jpg`. **O que o Victor amou e não pode se perder: o relevo.** Uma pedra mais alta que a outra, áspero de verdade. Só a normal não basta de perto: use a `T_brita_detalhe_altura` com deslocamento (Nanite Displacement) até uns 4 m ou, se não funcionar, Parallax Occlusion até 3 m, com 4 a 6 mm entre a pedra mais baixa e a mais alta, e sombra de uma na outra. Luz rasante é o teste: abaixe a câmera a 40 cm do chão, contra o poste, e mande essa foto. **Vigie a memória:** se passar de 5,5 GB, 2K no que não for asfalto.
