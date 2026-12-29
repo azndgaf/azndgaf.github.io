@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 17:42: PRIORIDADE MetaHuman: seis rostos prontos para o Victor escolher
+Fotos: `gente-metahuman-ELE.jpg` e `gente-metahuman-ELA.jpg` (em cima luz de documento, embaixo luz de rua)
+- **Core Data instalado** pelo Launcher, só esse item (5,8 GB). Mapa separado `GenteTeste`; a esquina não foi tocada. Os seis nascem por programa: mistura por região de presets, medida, assimetria, pele, olho, dente e pelo, então mudar um número e refazer leva cerca de um minuto.
+- **O `mede-rosto.py` dá NÃO PASSA.** Medi pelos pontos do próprio MetaHuman, não marcando na foto, então a largura do rosto é aproximada. ELE-1, ELE-2, ELA-1 e ELA-3 ficaram a no máximo 3 mm da ficha. ELE-3 (até 9 mm) e ELA-2 (até 6 mm) ficaram longe de propósito: na medida exata, ele entortava e ela mostrava dente no canto da boca. No ELE-3 também mudei as metas. Ele acusa quatro pares de parentes (ELE-1 com ELE-3 e com ELA-2; ELA-3 com ELE-2 e com ELA-1); olhando, não vejo parentesco.
+- **Fugi da ficha:** `pupila` e `veia` têm outra escala na 5.9 (pupila vai de 0,85 a 1,2). A falha na sobrancelha do ELE-1 saiu: a pronta parece risco de navalha. Faltam as cicatrizes, as pintas marcadas e as folhas de `pele/`.
+- **O que achei ruim:** ELE-2 e ELE-3 parecem ter mais de 40; lápis dela quase não aparece; cabelo da ELA-1 é meio preso e o da ELA-2 vai só até o ombro; íris ainda um pouco clara.
+- **Não testei** piscar, falar e olhar de lado: precisa do esqueleto do rosto, feito no serviço on-line da Epic, com a conta do Victor. Textura de pele em alta também vem de lá; esta é a local.
+- **Memória do PC todo:** até 5,0 GB (5120 MiB), com um rosto por vez no estúdio. Não é a conta do jogo.
+- **Pergunta:** qual dele e qual dela? Enquanto isso sigo para o chão molhado.
+
 ## 29/12/2026, 15:01: fila das 9h, item 1: farol que ilumina
 Fotos: `ordem5-farol-joguei.jpg` (12 quadros) e `ordem5-farol.jpg` (de cima, na parede, lado amassado, de trás; tirada antes de eu baixar um pouco o clarão junto do para-choque)
 - **Farol:** duas luzes nos cinco carros, uma em cada lente, com facho IES feito por mim: corte reto, degrau para a direita, 14 mil candelas, sombra ligada. No mesmo trajeto custa 1 a 2 fps. Amassou o lado, a luz dele entorta e enfraquece.
