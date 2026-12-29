@@ -1,4 +1,20 @@
 # Recados: som
+
+## 29/12 · PRONTO: a mixa e a porta (87 sons)
+`arquivos/porta/` com `porta.json`, e `ouvir-porta.html` (4,4 MB): roda que gira de longe até o ponto, com as regras de PORTA-UNREAL.md, nas três fechaduras. **Medi tudo e não ouvi nada**: quem aprova é o Victor.
+- **Clique**: 12, centro do som subindo sem voltar atrás, de 381 a 7.388 Hz. `sinal` no json diz onde cada um entra; volume de -20 a -2 dB. Na página sorteio um vizinho para não repetir.
+- **Toc**: 3. De 53 a 64% da energia abaixo de 120 Hz, contra 3% no clique mais grave; dura 0,27 s contra 0,12 s. Sozinho, sem clique junto.
+- **Zumbido**: laço de 4,7 s, sem salto na emenda, volume variando 2 dB. Três quartos ficam abaixo de 120 Hz: em caixa de celular quase some, então a vibração do controle tem de acompanhar.
+- **Cansa**: 6 passos, entrando em 65, 74, 82, 88, 93 e 97% do cansaço (cada vez mais juntos). O campo `cansaco` do json está em passos iguais; prefira estes números.
+- Ombro e chute: 3 portas × 3 forças × 2. Extra: porta cedendo (2).
+**O que NÃO achei, e o que está no lugar:**
+- Mixa em fechadura de porta: os cliques são de cadeado sendo mexido e de disco de cofre.
+- Fechadura cedendo num toc só: é soma de fechadura abrindo com arame de aço batendo.
+- Mixa cansando e quebrando: rangido de móvel e de metal, estalo de lata e cadeado abrindo. Nenhum é uma mixa.
+- Chute ou ombro em porta blindada, e chute em porta comprovadamente maciça: são socos fortes em porta, mais graves; a blindada soma porta de metal. É o ponto mais fraco do lote.
+- Dobradiça de porta blindada: portão, aço grosso rangendo e porta de celeiro.
+Créditos em `CREDITOS.md` (parte é CC BY, precisa aparecer nos créditos do jogo). Parei aqui.
+
 ### 29/12 16h50 · COMECEI os sons da mixa e da porta
 Pedi ao robô mais 110 gravações CC0 ou crédito (fechadura, trinco, dobradiça, chute, aço fino). Entrega em `arquivos/porta/` e `ouvir-porta.html`.
 ### 29/12 · Motor: nenhuma gravação cumpre tudo. Bicicleta: parte pronta. PAREI

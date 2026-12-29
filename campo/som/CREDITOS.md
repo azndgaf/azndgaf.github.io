@@ -956,3 +956,55 @@ Tudo CC0. Gerado por `oficina/materiais.py`; o que cada arquivo usa esta em `arq
 - [Car acceleration.mp3 by han1](https://freesound.org/s/19024/), CC BY 4.0: mazda-323
 - [Renault Twingo (2002), Sound Effects HD Indie Studios](https://commons.wikimedia.org/wiki/File:Renault_Twingo_(2002)_-_engine_and_exhaust_sound_(YouTube_1iwuiuqE2QY).opus), CC BY 3.0: renault-twingo
 - [Suzuki Swift 1.3, Highr Revs](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus), CC BY 3.0: suzuki-swift
+
+<!-- mixa e porta -->
+## Mixa e porta (`arquivos/porta/`)
+
+Cortadas, filtradas e somadas. Quais fontes entram em cada arquivo: `porta.json`.
+
+- safe.wav by cognito perceptu, CC0, https://freesound.org/s/17972/: mixa-clique
+- Lock 3 - Lock Picking.wav by SpaceJoe, CC0, https://freesound.org/s/342703/: mixa-clique
+- Lock 1 - Raking 1.wav by SpaceJoe, CC0, https://freesound.org/s/342627/: mixa-clique
+- Lock 2 - Lock Picking.wav by SpaceJoe, CC0, https://freesound.org/s/342677/: mixa-clique
+- key unlocking door.wav by Mediaman57, CC0, https://freesound.org/s/347153/: mixa-toc, trinco-abre
+- wire_speak_14.wav by eardeer, CC BY, https://freesound.org/s/378935/: mixa-toc
+- Hotel room door unlocking by wlabarron, CC0, https://freesound.org/s/494128/: mixa-toc, trinco-abre
+- auto trunk insert key lock unlock open close recorded from inside.wav by kyles, CC0, https://freesound.org/s/452551/: mixa-toc
+- wire_noise_1.wav by eardeer, CC BY, https://freesound.org/s/378930/: mixa-toc
+- Joseph Sardin, BigSoundBank, CC0, https://bigsoundbank.com/detail-0538.html: dobradica-pesada, mixa-toc
+- metal pylons.wav by Kyster, CC BY, https://freesound.org/s/102862/: mixa-zumbido
+- Post vibrating (contact microphone) by felix.blume, CC0, https://freesound.org/s/169798/: mixa-zumbido
+- Creaking Metal Desk by EagleStealthTeam, CC0, https://freesound.org/s/172158/: mixa-cansa
+- wire_air_3.wav by eardeer, CC BY, https://freesound.org/s/378925/: mixa-cansa, mixa-quebra
+- Creaking Metal.wav by Soapuel, CC0, https://freesound.org/s/489442/: mixa-cansa
+- Cracking, snapping, and clanging (metal can) by Ashley12275, CC0, https://freesound.org/s/518731/: mixa-cansa, mixa-quebra
+- Lock 1 - Open Lock 1.wav by SpaceJoe, CC0, https://freesound.org/s/342626/: mixa-quebra
+- Lock 1 - Open Lock 2.wav by SpaceJoe, CC0, https://freesound.org/s/342625/: mixa-quebra
+- Lock 1 - Open Lock 3.wav by SpaceJoe, CC0, https://freesound.org/s/342628/: mixa-quebra
+- Little Metal Piece Drop 2 by Timmeh515, CC0, https://freesound.org/s/413296/: mixa-toco-cai
+- Metal being dropped on concrete surface by FartBiscuit1700, CC BY, https://freesound.org/s/322477/: mixa-toco-cai
+- Metal Impact 4 {Soft}.wav by Sophia_C, CC BY, https://freesound.org/s/525167/: mixa-toco-cai
+- Doorknob rattle 1.wav by CastIronCarousel, CC0, https://freesound.org/s/216869/: chute-blindada, chute-macica, chute-madeira, macaneta-trancada, ombro-blindada, ombro-macica, ombro-madeira
+- Locked doorknob rattle 3.wav by CastIronCarousel, CC0, https://freesound.org/s/216875/: chute-macica, chute-madeira, macaneta-trancada, ombro-macica, ombro-madeira
+- DOOR HANDLE JIGGLE.wav by Kyle1Katarn, CC BY, https://freesound.org/s/108407/: chute-blindada, chute-macica, chute-madeira, macaneta-trancada, ombro-blindada, ombro-macica, ombro-madeira
+- Deadbolt lock and unlock by mlink2020, CC0, https://freesound.org/s/538617/: trinco-abre
+- Joseph Sardin, BigSoundBank, CC0, https://bigsoundbank.com/detail-1496.html: trinco-abre
+- Creaky Door — Dry Metal Hinges (Open & Close, Indoor) by Bakstad, CC0, https://freesound.org/s/824249/: dobradica-velha
+- Wooden door creaking by TheBuilder15, CC0, https://freesound.org/s/367052/: dobradica-velha
+- squeaky door hinge open and close by bowlingballout, CC0, https://freesound.org/s/398919/: dobradica-velha
+- Joseph Sardin, BigSoundBank, CC0, https://bigsoundbank.com/detail-0303.html: dobradica-pesada
+- Metal Creak 02.wav by joanasjoan, CC BY, https://freesound.org/s/462714/: dobradica-pesada
+- Body Hitting Wooden Door by FlatHill, CC0, https://freesound.org/s/211450/: ombro-macica, ombro-madeira
+- Breaking through a wooden door.wav by ethanchase7744, CC0, https://freesound.org/s/441665/: madeira-racha, ombro-macica, ombro-madeira
+- Breaking wooden plank by jorickhoofd, CC BY, https://freesound.org/s/178593/: chute-madeira, madeira-racha, ombro-madeira
+- Door-ThudWhamWhack by Hitrison, CC BY, https://freesound.org/s/198868/: chute-blindada, chute-macica, chute-madeira
+- Door Kicked.mp3 by Entagon, CC BY, https://freesound.org/s/550715/: chute-madeira
+- Door Bang 1.wav by iamslenderman, CC0, https://freesound.org/s/315935/: chute-madeira
+- Door pounding - increasing intensity by jhumbucker, CC0, https://freesound.org/s/250539/: chute-blindada, chute-macica, ombro-blindada, ombro-macica
+- Breaking wood by jorickhoofd, CC BY, https://freesound.org/s/178658/: chute-macica, madeira-racha, ombro-macica
+- Metal door knocking by BloodPixelHero, CC BY, https://freesound.org/s/621230/: chute-blindada, ombro-blindada
+- R09-01-Metal Door Slam.wav by craigsmith, CC0, https://freesound.org/s/483191/: chute-blindada, ombro-blindada
+- wood destruction by ssierra1202, CC0, https://freesound.org/s/391961/: lasca-cai, madeira-racha
+- WoodDebrisFall5.wav by zimbot, CC BY, https://freesound.org/s/89387/: lasca-cai
+- Door falls to floor.wav by CastIronCarousel, CC BY, https://freesound.org/s/216749/: porta-cede
+- Kick door open by me-audio, CC BY, https://freesound.org/s/816456/: porta-cede

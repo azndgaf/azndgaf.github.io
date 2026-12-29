@@ -4,7 +4,7 @@ from scipy.signal import butter,sosfilt
 S=48000;F='/home/claude/azndgaf.github.io/campo/som/fonte/';_c={}
 def le(k):
     if k not in _c:
-        f=F+(k+'.ogg' if k.startswith('fs') else k+'.flac');x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','2','-ar',str(S),'-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float);_c[k]=x[:,int((x**2).sum(0).argmax())]
+        f=next(p for p in (F+(k+'.ogg' if k.startswith('fs') else k+'.flac'),F+'credito/'+(k+'.ogg' if k.startswith('fs') else 'bsb'+k+'.flac')) if os.path.exists(p));x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','2','-ar',str(S),'-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float);_c[k]=x[:,int((x**2).sum(0).argmax())]
     return _c[k]
 def fil(x,a=None,b=None,o=2):
     if a:x=sosfilt(butter(o,a,'hp',fs=S,output='sos'),x)

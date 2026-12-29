@@ -1,0 +1,2771 @@
+{
+ "sobre": "Mixa e porta, para a Unreal. FLAC mono 48 kHz 16 bits. Regra em campo/sistemas/porta/PORTA-UNREAL.md.",
+ "campos": {
+  "ganho": "dB sobre o arquivo",
+  "sinal": "mixa-clique: valor do clique (0 a 1) em que este entra",
+  "cansaco": "mixa-cansa: cansaco (0 a 1) em que este entra",
+  "forca": "1 a 3",
+  "med": "grave <120 Hz, medio ate 1 kHz, alto ate 4 kHz, brilho acima, em %; centro em Hz; tine = s ate o som acima de 700 Hz cair 20 dB"
+ },
+ "sons": [
+  {
+   "arquivo": "mixa-clique-01.flac",
+   "evento": "mixa-clique",
+   "dur": 0.12,
+   "ganho": -20.0,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 98.0,
+    "alto": 2.0,
+    "brilho": 0.0,
+    "centro": 381.0,
+    "tine": 0.08,
+    "tom": 26.0
+   },
+   "rms": -18.1,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.0
+  },
+  {
+   "arquivo": "mixa-clique-02.flac",
+   "evento": "mixa-clique",
+   "dur": 0.115,
+   "ganho": -18.4,
+   "laco": false,
+   "med": {
+    "grave": 3.0,
+    "medio": 84.0,
+    "alto": 13.0,
+    "brilho": 0.0,
+    "centro": 682.0,
+    "tine": 0.03,
+    "tom": 9.0
+   },
+   "rms": -18.5,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.09
+  },
+  {
+   "arquivo": "mixa-clique-03.flac",
+   "evento": "mixa-clique",
+   "dur": 0.12,
+   "ganho": -16.7,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 43.0,
+    "alto": 56.0,
+    "brilho": 0.0,
+    "centro": 1166.0,
+    "tine": 0.04,
+    "tom": 8.0
+   },
+   "rms": -20.5,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.18
+  },
+  {
+   "arquivo": "mixa-clique-04.flac",
+   "evento": "mixa-clique",
+   "dur": 0.115,
+   "ganho": -15.1,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 12.0,
+    "alto": 87.0,
+    "brilho": 0.0,
+    "centro": 1403.0,
+    "tine": 0.04,
+    "tom": 32.0
+   },
+   "rms": -15.2,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.27
+  },
+  {
+   "arquivo": "mixa-clique-05.flac",
+   "evento": "mixa-clique",
+   "dur": 0.105,
+   "ganho": -13.5,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 35.0,
+    "alto": 64.0,
+    "brilho": 0.0,
+    "centro": 1480.0,
+    "tine": 0.03,
+    "tom": 8.0
+   },
+   "rms": -19.9,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.36
+  },
+  {
+   "arquivo": "mixa-clique-06.flac",
+   "evento": "mixa-clique",
+   "dur": 0.105,
+   "ganho": -11.8,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 3.0,
+    "alto": 94.0,
+    "brilho": 3.0,
+    "centro": 2012.0,
+    "tine": 0.05,
+    "tom": 8.0
+   },
+   "rms": -19.4,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.45
+  },
+  {
+   "arquivo": "mixa-clique-07.flac",
+   "evento": "mixa-clique",
+   "dur": 0.11,
+   "ganho": -10.2,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 5.0,
+    "alto": 92.0,
+    "brilho": 3.0,
+    "centro": 2045.0,
+    "tine": 0.04,
+    "tom": 7.0
+   },
+   "rms": -20.2,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.55
+  },
+  {
+   "arquivo": "mixa-clique-08.flac",
+   "evento": "mixa-clique",
+   "dur": 0.06,
+   "ganho": -8.5,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 1.0,
+    "alto": 95.0,
+    "brilho": 4.0,
+    "centro": 2308.0,
+    "tine": 0.0,
+    "tom": 7.0
+   },
+   "rms": -26.1,
+   "fontes": [
+    {
+     "nome": "Lock 3 - Lock Picking.wav by SpaceJoe",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/342703/"
+    }
+   ],
+   "sinal": 0.64
+  },
+  {
+   "arquivo": "mixa-clique-09.flac",
+   "evento": "mixa-clique",
+   "dur": 0.095,
+   "ganho": -6.9,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 4.0,
+    "alto": 46.0,
+    "brilho": 50.0,
+    "centro": 3547.0,
+    "tine": 0.04,
+    "tom": 11.0
+   },
+   "rms": -17.9,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.73
+  },
+  {
+   "arquivo": "mixa-clique-10.flac",
+   "evento": "mixa-clique",
+   "dur": 0.1,
+   "ganho": -5.3,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 6.0,
+    "alto": 26.0,
+    "brilho": 68.0,
+    "centro": 4563.0,
+    "tine": 0.05,
+    "tom": 11.0
+   },
+   "rms": -18.3,
+   "fontes": [
+    {
+     "nome": "safe.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/17972/"
+    }
+   ],
+   "sinal": 0.82
+  },
+  {
+   "arquivo": "mixa-clique-11.flac",
+   "evento": "mixa-clique",
+   "dur": 0.06,
+   "ganho": -3.6,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 2.0,
+    "alto": 14.0,
+    "brilho": 84.0,
+    "centro": 5116.0,
+    "tine": 0.0,
+    "tom": 12.0
+   },
+   "rms": -21.9,
+   "fontes": [
+    {
+     "nome": "Lock 1 - Raking 1.wav by SpaceJoe",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/342627/"
+    }
+   ],
+   "sinal": 0.91
+  },
+  {
+   "arquivo": "mixa-clique-12.flac",
+   "evento": "mixa-clique",
+   "dur": 0.06,
+   "ganho": -2.0,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 23.0,
+    "brilho": 77.0,
+    "centro": 7388.0,
+    "tine": 0.0,
+    "tom": 6.0
+   },
+   "rms": -26.9,
+   "fontes": [
+    {
+     "nome": "Lock 2 - Lock Picking.wav by SpaceJoe",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/342677/"
+    }
+   ],
+   "sinal": 1.0
+  },
+  {
+   "arquivo": "mixa-toc-1.flac",
+   "evento": "mixa-toc",
+   "dur": 0.265,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 53.0,
+    "medio": 42.0,
+    "alto": 5.0,
+    "brilho": 0.0,
+    "centro": 217.0,
+    "tine": 0.08,
+    "tom": 14.0
+   },
+   "rms": -14.7,
+   "fontes": [
+    {
+     "nome": "key unlocking door.wav by Mediaman57",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/347153/"
+    },
+    {
+     "nome": "wire_speak_14.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378935/"
+    },
+    {
+     "nome": "Hotel room door unlocking by wlabarron",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/494128/"
+    }
+   ],
+   "nota": "a fechadura cede: grave e macio"
+  },
+  {
+   "arquivo": "mixa-toc-2.flac",
+   "evento": "mixa-toc",
+   "dur": 0.28,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 56.0,
+    "medio": 42.0,
+    "alto": 2.0,
+    "brilho": 0.0,
+    "centro": 158.0,
+    "tine": 0.04,
+    "tom": 12.0
+   },
+   "rms": -14.7,
+   "fontes": [
+    {
+     "nome": "auto trunk insert key lock unlock open close recorded from inside.wav by kyles",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/452551/"
+    },
+    {
+     "nome": "wire_noise_1.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378930/"
+    },
+    {
+     "nome": "key unlocking door.wav by Mediaman57",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/347153/"
+    }
+   ],
+   "nota": "a fechadura cede: grave e macio"
+  },
+  {
+   "arquivo": "mixa-toc-3.flac",
+   "evento": "mixa-toc",
+   "dur": 0.265,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 64.0,
+    "medio": 35.0,
+    "alto": 1.0,
+    "brilho": 0.0,
+    "centro": 177.0,
+    "tine": 0.08,
+    "tom": 21.0
+   },
+   "rms": -14.9,
+   "fontes": [
+    {
+     "nome": "Joseph Sardin, BigSoundBank",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0538.html"
+    },
+    {
+     "nome": "wire_speak_14.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378935/"
+    },
+    {
+     "nome": "Hotel room door unlocking by wlabarron",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/494128/"
+    }
+   ],
+   "nota": "a fechadura cede: grave e macio"
+  },
+  {
+   "arquivo": "mixa-zumbido-1.flac",
+   "evento": "mixa-zumbido",
+   "dur": 4.72,
+   "ganho": -20,
+   "laco": true,
+   "med": {
+    "grave": 74.0,
+    "medio": 26.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 105.0,
+    "tine": 0.41,
+    "tom": 84.0
+   },
+   "rms": -15.9,
+   "fontes": [
+    {
+     "nome": "metal pylons.wav by Kyster",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/102862/"
+    },
+    {
+     "nome": "Post vibrating (contact microphone) by felix.blume",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/169798/"
+    }
+   ],
+   "nota": "ferro vibrando de verdade; entrar e sair em 0,15 s"
+  },
+  {
+   "arquivo": "mixa-cansa-1.flac",
+   "evento": "mixa-cansa",
+   "dur": 0.42,
+   "ganho": -18,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 1.0,
+    "alto": 98.0,
+    "brilho": 0.0,
+    "centro": 1204.0,
+    "tine": 0.02,
+    "tom": 71.0
+   },
+   "rms": -15.8,
+   "fontes": [
+    {
+     "nome": "Creaking Metal Desk by EagleStealthTeam",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/172158/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    }
+   ],
+   "cansaco": 0.65
+  },
+  {
+   "arquivo": "mixa-cansa-2.flac",
+   "evento": "mixa-cansa",
+   "dur": 0.52,
+   "ganho": -16,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 28.0,
+    "alto": 62.0,
+    "brilho": 10.0,
+    "centro": 1775.0,
+    "tine": 0.16,
+    "tom": 14.0
+   },
+   "rms": -15.1,
+   "fontes": [
+    {
+     "nome": "Creaking Metal.wav by Soapuel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/489442/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    }
+   ],
+   "cansaco": 0.72
+  },
+  {
+   "arquivo": "mixa-cansa-3.flac",
+   "evento": "mixa-cansa",
+   "dur": 0.64,
+   "ganho": -13,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 27.0,
+    "alto": 61.0,
+    "brilho": 13.0,
+    "centro": 1907.0,
+    "tine": 0.27,
+    "tom": 11.0
+   },
+   "rms": -14.0,
+   "fontes": [
+    {
+     "nome": "Creaking Metal.wav by Soapuel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/489442/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    }
+   ],
+   "cansaco": 0.79
+  },
+  {
+   "arquivo": "mixa-cansa-4.flac",
+   "evento": "mixa-cansa",
+   "dur": 0.77,
+   "ganho": -11,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 2.0,
+    "alto": 90.0,
+    "brilho": 8.0,
+    "centro": 1942.0,
+    "tine": 0.12,
+    "tom": 57.0
+   },
+   "rms": -14.4,
+   "fontes": [
+    {
+     "nome": "Creaking Metal Desk by EagleStealthTeam",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/172158/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    },
+    {
+     "nome": "Cracking, snapping, and clanging (metal can) by Ashley12275",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/518731/"
+    }
+   ],
+   "cansaco": 0.86
+  },
+  {
+   "arquivo": "mixa-cansa-5.flac",
+   "evento": "mixa-cansa",
+   "dur": 0.92,
+   "ganho": -8,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 20.0,
+    "alto": 55.0,
+    "brilho": 24.0,
+    "centro": 2637.0,
+    "tine": 0.61,
+    "tom": 11.0
+   },
+   "rms": -15.4,
+   "fontes": [
+    {
+     "nome": "Creaking Metal.wav by Soapuel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/489442/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    },
+    {
+     "nome": "Cracking, snapping, and clanging (metal can) by Ashley12275",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/518731/"
+    }
+   ],
+   "cansaco": 0.93
+  },
+  {
+   "arquivo": "mixa-cansa-6.flac",
+   "evento": "mixa-cansa",
+   "dur": 1.12,
+   "ganho": -6,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 2.0,
+    "alto": 60.0,
+    "brilho": 38.0,
+    "centro": 3657.0,
+    "tine": 0.38,
+    "tom": 54.0
+   },
+   "rms": -13.4,
+   "fontes": [
+    {
+     "nome": "Creaking Metal Desk by EagleStealthTeam",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/172158/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    },
+    {
+     "nome": "Cracking, snapping, and clanging (metal can) by Ashley12275",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/518731/"
+    }
+   ],
+   "cansaco": 1.0
+  },
+  {
+   "arquivo": "mixa-quebra-1.flac",
+   "evento": "mixa-quebra",
+   "dur": 0.235,
+   "ganho": -2,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 7.0,
+    "alto": 34.0,
+    "brilho": 58.0,
+    "centro": 6299.0,
+    "tine": 0.04,
+    "tom": 6.0
+   },
+   "rms": -20.5,
+   "fontes": [
+    {
+     "nome": "Cracking, snapping, and clanging (metal can) by Ashley12275",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/518731/"
+    },
+    {
+     "nome": "Lock 1 - Open Lock 1.wav by SpaceJoe",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/342626/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    }
+   ],
+   "nota": "aba de aco partindo"
+  },
+  {
+   "arquivo": "mixa-quebra-2.flac",
+   "evento": "mixa-quebra",
+   "dur": 0.275,
+   "ganho": -2,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 13.0,
+    "alto": 31.0,
+    "brilho": 56.0,
+    "centro": 7025.0,
+    "tine": 0.04,
+    "tom": 3.0
+   },
+   "rms": -20.4,
+   "fontes": [
+    {
+     "nome": "Cracking, snapping, and clanging (metal can) by Ashley12275",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/518731/"
+    },
+    {
+     "nome": "Lock 1 - Open Lock 2.wav by SpaceJoe",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/342625/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    }
+   ],
+   "nota": "aba de aco partindo"
+  },
+  {
+   "arquivo": "mixa-quebra-3.flac",
+   "evento": "mixa-quebra",
+   "dur": 0.255,
+   "ganho": -2,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 10.0,
+    "alto": 15.0,
+    "brilho": 74.0,
+    "centro": 7860.0,
+    "tine": 0.04,
+    "tom": 3.0
+   },
+   "rms": -20.6,
+   "fontes": [
+    {
+     "nome": "Cracking, snapping, and clanging (metal can) by Ashley12275",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/518731/"
+    },
+    {
+     "nome": "Lock 1 - Open Lock 3.wav by SpaceJoe",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/342628/"
+    },
+    {
+     "nome": "wire_air_3.wav by eardeer",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/378925/"
+    }
+   ],
+   "nota": "aba de aco partindo"
+  },
+  {
+   "arquivo": "mixa-toco-cai-1.flac",
+   "evento": "mixa-toco-cai",
+   "dur": 0.515,
+   "ganho": -12,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 3.0,
+    "alto": 22.0,
+    "brilho": 74.0,
+    "centro": 7222.0,
+    "tine": 0.04,
+    "tom": 12.0
+   },
+   "rms": -30.2,
+   "fontes": [
+    {
+     "nome": "Little Metal Piece Drop 2 by Timmeh515",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/413296/"
+    }
+   ],
+   "nota": "peca pequena de metal no piso"
+  },
+  {
+   "arquivo": "mixa-toco-cai-2.flac",
+   "evento": "mixa-toco-cai",
+   "dur": 0.565,
+   "ganho": -12,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 8.0,
+    "alto": 19.0,
+    "brilho": 73.0,
+    "centro": 8632.0,
+    "tine": 0.04,
+    "tom": 6.0
+   },
+   "rms": -25.4,
+   "fontes": [
+    {
+     "nome": "Metal being dropped on concrete surface by FartBiscuit1700",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/322477/"
+    }
+   ],
+   "nota": "peca pequena de metal no piso"
+  },
+  {
+   "arquivo": "mixa-toco-cai-3.flac",
+   "evento": "mixa-toco-cai",
+   "dur": 0.295,
+   "ganho": -12,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 13.0,
+    "brilho": 86.0,
+    "centro": 8047.0,
+    "tine": 0.12,
+    "tom": 29.0
+   },
+   "rms": -21.4,
+   "fontes": [
+    {
+     "nome": "Metal Impact 4 {Soft}.wav by Sophia_C",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/525167/"
+    }
+   ],
+   "nota": "peca pequena de metal no piso"
+  },
+  {
+   "arquivo": "macaneta-trancada-1.flac",
+   "evento": "macaneta-trancada",
+   "dur": 0.95,
+   "ganho": -6,
+   "laco": false,
+   "med": {
+    "grave": 13.0,
+    "medio": 70.0,
+    "alto": 15.0,
+    "brilho": 2.0,
+    "centro": 607.0,
+    "tine": 0.1,
+    "tom": 16.0
+   },
+   "rms": -20.6,
+   "fontes": [
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ]
+  },
+  {
+   "arquivo": "macaneta-trancada-2.flac",
+   "evento": "macaneta-trancada",
+   "dur": 1.49,
+   "ganho": -6,
+   "laco": false,
+   "med": {
+    "grave": 12.0,
+    "medio": 73.0,
+    "alto": 13.0,
+    "brilho": 3.0,
+    "centro": 636.0,
+    "tine": 0.12,
+    "tom": 18.0
+   },
+   "rms": -21.9,
+   "fontes": [
+    {
+     "nome": "Locked doorknob rattle 3.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216875/"
+    }
+   ]
+  },
+  {
+   "arquivo": "macaneta-trancada-3.flac",
+   "evento": "macaneta-trancada",
+   "dur": 1.15,
+   "ganho": -6,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 50.0,
+    "alto": 40.0,
+    "brilho": 10.0,
+    "centro": 1539.0,
+    "tine": 0.05,
+    "tom": 9.0
+   },
+   "rms": -22.2,
+   "fontes": [
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ]
+  },
+  {
+   "arquivo": "macaneta-trancada-4.flac",
+   "evento": "macaneta-trancada",
+   "dur": 0.9,
+   "ganho": -6,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 53.0,
+    "alto": 45.0,
+    "brilho": 2.0,
+    "centro": 1208.0,
+    "tine": 0.07,
+    "tom": 8.0
+   },
+   "rms": -22.0,
+   "fontes": [
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ]
+  },
+  {
+   "arquivo": "trinco-abre-1.flac",
+   "evento": "trinco-abre",
+   "dur": 0.415,
+   "ganho": -5,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 52.0,
+    "alto": 27.0,
+    "brilho": 21.0,
+    "centro": 2456.0,
+    "tine": 0.02,
+    "tom": 9.0
+   },
+   "rms": -22.3,
+   "fontes": [
+    {
+     "nome": "Hotel room door unlocking by wlabarron",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/494128/"
+    }
+   ]
+  },
+  {
+   "arquivo": "trinco-abre-2.flac",
+   "evento": "trinco-abre",
+   "dur": 0.65,
+   "ganho": -5,
+   "laco": false,
+   "med": {
+    "grave": 11.0,
+    "medio": 70.0,
+    "alto": 18.0,
+    "brilho": 1.0,
+    "centro": 579.0,
+    "tine": 0.08,
+    "tom": 23.0
+   },
+   "rms": -20.0,
+   "fontes": [
+    {
+     "nome": "key unlocking door.wav by Mediaman57",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/347153/"
+    }
+   ]
+  },
+  {
+   "arquivo": "trinco-abre-3.flac",
+   "evento": "trinco-abre",
+   "dur": 0.49,
+   "ganho": -5,
+   "laco": false,
+   "med": {
+    "grave": 18.0,
+    "medio": 19.0,
+    "alto": 39.0,
+    "brilho": 24.0,
+    "centro": 2852.0,
+    "tine": 0.07,
+    "tom": 3.0
+   },
+   "rms": -23.9,
+   "fontes": [
+    {
+     "nome": "Deadbolt lock and unlock by mlink2020",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/538617/"
+    }
+   ]
+  },
+  {
+   "arquivo": "trinco-abre-4.flac",
+   "evento": "trinco-abre",
+   "dur": 0.75,
+   "ganho": -5,
+   "laco": false,
+   "med": {
+    "grave": 10.0,
+    "medio": 36.0,
+    "alto": 47.0,
+    "brilho": 8.0,
+    "centro": 1569.0,
+    "tine": 0.02,
+    "tom": 7.0
+   },
+   "rms": -26.5,
+   "fontes": [
+    {
+     "nome": "Joseph Sardin, BigSoundBank",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1496.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "dobradica-velha-1.flac",
+   "evento": "dobradica-velha",
+   "dur": 5.0,
+   "ganho": -9,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 19.0,
+    "alto": 75.0,
+    "brilho": 6.0,
+    "centro": 2560.0,
+    "tine": 1.18,
+    "tom": 11.0
+   },
+   "rms": -18.9,
+   "fontes": [
+    {
+     "nome": "Creaky Door — Dry Metal Hinges (Open & Close, Indoor) by Bakstad",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/824249/"
+    }
+   ]
+  },
+  {
+   "arquivo": "dobradica-velha-2.flac",
+   "evento": "dobradica-velha",
+   "dur": 2.4,
+   "ganho": -9,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 3.0,
+    "alto": 36.0,
+    "brilho": 61.0,
+    "centro": 4157.0,
+    "tine": 0.08,
+    "tom": 9.0
+   },
+   "rms": -14.8,
+   "fontes": [
+    {
+     "nome": "Wooden door creaking by TheBuilder15",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/367052/"
+    }
+   ]
+  },
+  {
+   "arquivo": "dobradica-velha-3.flac",
+   "evento": "dobradica-velha",
+   "dur": 1.5,
+   "ganho": -9,
+   "laco": false,
+   "med": {
+    "grave": 2.0,
+    "medio": 38.0,
+    "alto": 57.0,
+    "brilho": 3.0,
+    "centro": 1502.0,
+    "tine": 0.6,
+    "tom": 8.0
+   },
+   "rms": -15.0,
+   "fontes": [
+    {
+     "nome": "squeaky door hinge open and close by bowlingballout",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/398919/"
+    }
+   ]
+  },
+  {
+   "arquivo": "dobradica-pesada-1.flac",
+   "evento": "dobradica-pesada",
+   "dur": 1.1,
+   "ganho": -9,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 77.0,
+    "alto": 19.0,
+    "brilho": 3.0,
+    "centro": 967.0,
+    "tine": 0.39,
+    "tom": 73.0
+   },
+   "rms": -16.3,
+   "fontes": [
+    {
+     "nome": "Joseph Sardin, BigSoundBank",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0303.html"
+    }
+   ],
+   "nota": "portao de ferro, mais lento"
+  },
+  {
+   "arquivo": "dobradica-pesada-2.flac",
+   "evento": "dobradica-pesada",
+   "dur": 2.0,
+   "ganho": -9,
+   "laco": false,
+   "med": {
+    "grave": 10.0,
+    "medio": 84.0,
+    "alto": 5.0,
+    "brilho": 0.0,
+    "centro": 325.0,
+    "tine": 0.19,
+    "tom": 37.0
+   },
+   "rms": -16.1,
+   "fontes": [
+    {
+     "nome": "Metal Creak 02.wav by joanasjoan",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/462714/"
+    }
+   ],
+   "nota": "aco grosso rangendo, nao e dobradica"
+  },
+  {
+   "arquivo": "dobradica-pesada-3.flac",
+   "evento": "dobradica-pesada",
+   "dur": 2.4,
+   "ganho": -9,
+   "laco": false,
+   "med": {
+    "grave": 22.0,
+    "medio": 71.0,
+    "alto": 7.0,
+    "brilho": 0.0,
+    "centro": 488.0,
+    "tine": 0.06,
+    "tom": 20.0
+   },
+   "rms": -26.6,
+   "fontes": [
+    {
+     "nome": "Joseph Sardin, BigSoundBank",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0538.html"
+    }
+   ],
+   "nota": "porta de celeiro, pesada"
+  },
+  {
+   "arquivo": "ombro-madeira-f1-1.flac",
+   "evento": "ombro-madeira-f1",
+   "dur": 0.41,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 8.0,
+    "medio": 66.0,
+    "alto": 27.0,
+    "brilho": 0.0,
+    "centro": 730.0,
+    "tine": 0.04,
+    "tom": 6.0
+   },
+   "rms": -20.4,
+   "fontes": [
+    {
+     "nome": "Body Hitting Wooden Door by FlatHill",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/211450/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "ombro",
+   "forca": 1
+  },
+  {
+   "arquivo": "ombro-madeira-f1-2.flac",
+   "evento": "ombro-madeira-f1",
+   "dur": 0.33,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 20.0,
+    "medio": 75.0,
+    "alto": 5.0,
+    "brilho": 0.0,
+    "centro": 320.0,
+    "tine": 0.04,
+    "tom": 15.0
+   },
+   "rms": -17.0,
+   "fontes": [
+    {
+     "nome": "Body Hitting Wooden Door by FlatHill",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/211450/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "ombro",
+   "forca": 1
+  },
+  {
+   "arquivo": "ombro-madeira-f2-1.flac",
+   "evento": "ombro-madeira-f2",
+   "dur": 0.68,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 19.0,
+    "medio": 76.0,
+    "alto": 6.0,
+    "brilho": 0.0,
+    "centro": 297.0,
+    "tine": 0.06,
+    "tom": 10.0
+   },
+   "rms": -20.1,
+   "fontes": [
+    {
+     "nome": "Body Hitting Wooden Door by FlatHill",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/211450/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "ombro",
+   "forca": 2
+  },
+  {
+   "arquivo": "ombro-madeira-f2-2.flac",
+   "evento": "ombro-madeira-f2",
+   "dur": 0.42,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 7.0,
+    "medio": 62.0,
+    "alto": 30.0,
+    "brilho": 0.0,
+    "centro": 780.0,
+    "tine": 0.05,
+    "tom": 6.0
+   },
+   "rms": -20.3,
+   "fontes": [
+    {
+     "nome": "Body Hitting Wooden Door by FlatHill",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/211450/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "ombro",
+   "forca": 2
+  },
+  {
+   "arquivo": "ombro-madeira-f3-1.flac",
+   "evento": "ombro-madeira-f3",
+   "dur": 0.43,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 19.0,
+    "medio": 69.0,
+    "alto": 10.0,
+    "brilho": 1.0,
+    "centro": 491.0,
+    "tine": 0.06,
+    "tom": 19.0
+   },
+   "rms": -14.8,
+   "fontes": [
+    {
+     "nome": "Body Hitting Wooden Door by FlatHill",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/211450/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    },
+    {
+     "nome": "Breaking through a wooden door.wav by ethanchase7744",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/441665/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "ombro",
+   "forca": 3
+  },
+  {
+   "arquivo": "ombro-madeira-f3-2.flac",
+   "evento": "ombro-madeira-f3",
+   "dur": 0.555,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 17.0,
+    "medio": 75.0,
+    "alto": 7.0,
+    "brilho": 1.0,
+    "centro": 394.0,
+    "tine": 0.08,
+    "tom": 11.0
+   },
+   "rms": -17.4,
+   "fontes": [
+    {
+     "nome": "Body Hitting Wooden Door by FlatHill",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/211450/"
+    },
+    {
+     "nome": "Locked doorknob rattle 3.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216875/"
+    },
+    {
+     "nome": "Breaking wooden plank by jorickhoofd",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/178593/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "ombro",
+   "forca": 3
+  },
+  {
+   "arquivo": "chute-madeira-f1-1.flac",
+   "evento": "chute-madeira-f1",
+   "dur": 0.41,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 35.0,
+    "medio": 54.0,
+    "alto": 11.0,
+    "brilho": 0.0,
+    "centro": 437.0,
+    "tine": 0.04,
+    "tom": 11.0
+   },
+   "rms": -19.4,
+   "fontes": [
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "chute",
+   "forca": 1
+  },
+  {
+   "arquivo": "chute-madeira-f1-2.flac",
+   "evento": "chute-madeira-f1",
+   "dur": 0.695,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 24.0,
+    "medio": 33.0,
+    "alto": 43.0,
+    "brilho": 0.0,
+    "centro": 917.0,
+    "tine": 0.1,
+    "tom": 6.0
+   },
+   "rms": -20.2,
+   "fontes": [
+    {
+     "nome": "Door Kicked.mp3 by Entagon",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/550715/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "chute",
+   "forca": 1
+  },
+  {
+   "arquivo": "chute-madeira-f2-1.flac",
+   "evento": "chute-madeira-f2",
+   "dur": 0.67,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 63.0,
+    "medio": 35.0,
+    "alto": 2.0,
+    "brilho": 0.0,
+    "centro": 186.0,
+    "tine": 0.2,
+    "tom": 24.0
+   },
+   "rms": -17.1,
+   "fontes": [
+    {
+     "nome": "Door Bang 1.wav by iamslenderman",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/315935/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Locked doorknob rattle 3.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216875/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "chute",
+   "forca": 2
+  },
+  {
+   "arquivo": "chute-madeira-f2-2.flac",
+   "evento": "chute-madeira-f2",
+   "dur": 0.435,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 38.0,
+    "medio": 49.0,
+    "alto": 12.0,
+    "brilho": 1.0,
+    "centro": 510.0,
+    "tine": 0.08,
+    "tom": 8.0
+   },
+   "rms": -18.8,
+   "fontes": [
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "chute",
+   "forca": 2
+  },
+  {
+   "arquivo": "chute-madeira-f3-1.flac",
+   "evento": "chute-madeira-f3",
+   "dur": 0.7,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 18.0,
+    "medio": 37.0,
+    "alto": 43.0,
+    "brilho": 2.0,
+    "centro": 1059.0,
+    "tine": 0.15,
+    "tom": 6.0
+   },
+   "rms": -17.8,
+   "fontes": [
+    {
+     "nome": "Door Kicked.mp3 by Entagon",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/550715/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    },
+    {
+     "nome": "Breaking wooden plank by jorickhoofd",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/178593/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "chute",
+   "forca": 3
+  },
+  {
+   "arquivo": "chute-madeira-f3-2.flac",
+   "evento": "chute-madeira-f3",
+   "dur": 0.695,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 59.0,
+    "medio": 38.0,
+    "alto": 3.0,
+    "brilho": 1.0,
+    "centro": 239.0,
+    "tine": 0.2,
+    "tom": 26.0
+   },
+   "rms": -15.2,
+   "fontes": [
+    {
+     "nome": "Door Bang 1.wav by iamslenderman",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/315935/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    },
+    {
+     "nome": "Breaking wooden plank by jorickhoofd",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/178593/"
+    }
+   ],
+   "porta": "madeira",
+   "gesto": "chute",
+   "forca": 3
+  },
+  {
+   "arquivo": "ombro-macica-f1-1.flac",
+   "evento": "ombro-macica-f1",
+   "dur": 0.59,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 63.0,
+    "medio": 37.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 136.0,
+    "tine": 0.16,
+    "tom": 33.0
+   },
+   "rms": -16.3,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "ombro",
+   "forca": 1
+  },
+  {
+   "arquivo": "ombro-macica-f1-2.flac",
+   "evento": "ombro-macica-f1",
+   "dur": 0.415,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 40.0,
+    "medio": 59.0,
+    "alto": 1.0,
+    "brilho": 0.0,
+    "centro": 189.0,
+    "tine": 0.06,
+    "tom": 28.0
+   },
+   "rms": -16.0,
+   "fontes": [
+    {
+     "nome": "Body Hitting Wooden Door by FlatHill",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/211450/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "ombro",
+   "forca": 1
+  },
+  {
+   "arquivo": "ombro-macica-f2-1.flac",
+   "evento": "ombro-macica-f2",
+   "dur": 0.665,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 40.0,
+    "medio": 58.0,
+    "alto": 2.0,
+    "brilho": 0.0,
+    "centro": 209.0,
+    "tine": 0.16,
+    "tom": 21.0
+   },
+   "rms": -17.8,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Locked doorknob rattle 3.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216875/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "ombro",
+   "forca": 2
+  },
+  {
+   "arquivo": "ombro-macica-f2-2.flac",
+   "evento": "ombro-macica-f2",
+   "dur": 0.675,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 64.0,
+    "medio": 35.0,
+    "alto": 1.0,
+    "brilho": 0.0,
+    "centro": 136.0,
+    "tine": 0.17,
+    "tom": 26.0
+   },
+   "rms": -15.9,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "ombro",
+   "forca": 2
+  },
+  {
+   "arquivo": "ombro-macica-f3-1.flac",
+   "evento": "ombro-macica-f3",
+   "dur": 0.545,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 52.0,
+    "medio": 42.0,
+    "alto": 5.0,
+    "brilho": 0.0,
+    "centro": 262.0,
+    "tine": 0.06,
+    "tom": 21.0
+   },
+   "rms": -14.9,
+   "fontes": [
+    {
+     "nome": "Body Hitting Wooden Door by FlatHill",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/211450/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    },
+    {
+     "nome": "Breaking wood by jorickhoofd",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/178658/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "ombro",
+   "forca": 3
+  },
+  {
+   "arquivo": "ombro-macica-f3-2.flac",
+   "evento": "ombro-macica-f3",
+   "dur": 0.68,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 38.0,
+    "medio": 57.0,
+    "alto": 5.0,
+    "brilho": 0.0,
+    "centro": 275.0,
+    "tine": 0.19,
+    "tom": 18.0
+   },
+   "rms": -16.1,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Locked doorknob rattle 3.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216875/"
+    },
+    {
+     "nome": "Breaking through a wooden door.wav by ethanchase7744",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/441665/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "ombro",
+   "forca": 3
+  },
+  {
+   "arquivo": "chute-macica-f1-1.flac",
+   "evento": "chute-macica-f1",
+   "dur": 0.59,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 42.0,
+    "medio": 57.0,
+    "alto": 2.0,
+    "brilho": 0.0,
+    "centro": 216.0,
+    "tine": 0.16,
+    "tom": 29.0
+   },
+   "rms": -19.7,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "chute",
+   "forca": 1
+  },
+  {
+   "arquivo": "chute-macica-f1-2.flac",
+   "evento": "chute-macica-f1",
+   "dur": 0.605,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 41.0,
+    "medio": 57.0,
+    "alto": 2.0,
+    "brilho": 0.0,
+    "centro": 207.0,
+    "tine": 0.14,
+    "tom": 28.0
+   },
+   "rms": -19.1,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "chute",
+   "forca": 1
+  },
+  {
+   "arquivo": "chute-macica-f2-1.flac",
+   "evento": "chute-macica-f2",
+   "dur": 0.68,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 71.0,
+    "medio": 28.0,
+    "alto": 2.0,
+    "brilho": 0.0,
+    "centro": 151.0,
+    "tine": 0.2,
+    "tom": 15.0
+   },
+   "rms": -16.6,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Locked doorknob rattle 3.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216875/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "chute",
+   "forca": 2
+  },
+  {
+   "arquivo": "chute-macica-f2-2.flac",
+   "evento": "chute-macica-f2",
+   "dur": 0.665,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 71.0,
+    "medio": 27.0,
+    "alto": 1.0,
+    "brilho": 0.0,
+    "centro": 137.0,
+    "tine": 0.2,
+    "tom": 19.0
+   },
+   "rms": -13.9,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "chute",
+   "forca": 2
+  },
+  {
+   "arquivo": "chute-macica-f3-1.flac",
+   "evento": "chute-macica-f3",
+   "dur": 0.685,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 62.0,
+    "medio": 34.0,
+    "alto": 3.0,
+    "brilho": 0.0,
+    "centro": 194.0,
+    "tine": 0.18,
+    "tom": 20.0
+   },
+   "rms": -15.3,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Locked doorknob rattle 3.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216875/"
+    },
+    {
+     "nome": "Breaking wood by jorickhoofd",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/178658/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "chute",
+   "forca": 3
+  },
+  {
+   "arquivo": "chute-macica-f3-2.flac",
+   "evento": "chute-macica-f3",
+   "dur": 0.69,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 69.0,
+    "medio": 28.0,
+    "alto": 3.0,
+    "brilho": 0.0,
+    "centro": 181.0,
+    "tine": 0.19,
+    "tom": 23.0
+   },
+   "rms": -13.2,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    },
+    {
+     "nome": "Breaking wood by jorickhoofd",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/178658/"
+    }
+   ],
+   "porta": "macica",
+   "gesto": "chute",
+   "forca": 3
+  },
+  {
+   "arquivo": "ombro-blindada-f1-1.flac",
+   "evento": "ombro-blindada-f1",
+   "dur": 0.57,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 56.0,
+    "medio": 44.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 132.0,
+    "tine": 0.1,
+    "tom": 18.0
+   },
+   "rms": -16.0,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "ombro",
+   "forca": 1
+  },
+  {
+   "arquivo": "ombro-blindada-f1-2.flac",
+   "evento": "ombro-blindada-f1",
+   "dur": 0.625,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 68.0,
+    "medio": 32.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 118.0,
+    "tine": 0.12,
+    "tom": 23.0
+   },
+   "rms": -15.1,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "ombro",
+   "forca": 1
+  },
+  {
+   "arquivo": "ombro-blindada-f2-1.flac",
+   "evento": "ombro-blindada-f2",
+   "dur": 0.615,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 51.0,
+    "medio": 48.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 152.0,
+    "tine": 0.09,
+    "tom": 26.0
+   },
+   "rms": -15.4,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "ombro",
+   "forca": 2
+  },
+  {
+   "arquivo": "ombro-blindada-f2-2.flac",
+   "evento": "ombro-blindada-f2",
+   "dur": 0.645,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 68.0,
+    "medio": 32.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 118.0,
+    "tine": 0.07,
+    "tom": 25.0
+   },
+   "rms": -14.5,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "ombro",
+   "forca": 2
+  },
+  {
+   "arquivo": "ombro-blindada-f3-1.flac",
+   "evento": "ombro-blindada-f3",
+   "dur": 0.685,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 50.0,
+    "medio": 49.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 148.0,
+    "tine": 0.12,
+    "tom": 30.0
+   },
+   "rms": -13.1,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "ombro",
+   "forca": 3
+  },
+  {
+   "arquivo": "ombro-blindada-f3-2.flac",
+   "evento": "ombro-blindada-f3",
+   "dur": 0.675,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 64.0,
+    "medio": 36.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 121.0,
+    "tine": 0.15,
+    "tom": 21.0
+   },
+   "rms": -13.7,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "ombro",
+   "forca": 3
+  },
+  {
+   "arquivo": "chute-blindada-f1-1.flac",
+   "evento": "chute-blindada-f1",
+   "dur": 0.59,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 70.0,
+    "medio": 29.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 113.0,
+    "tine": 0.12,
+    "tom": 26.0
+   },
+   "rms": -15.5,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "chute",
+   "forca": 1
+  },
+  {
+   "arquivo": "chute-blindada-f1-2.flac",
+   "evento": "chute-blindada-f1",
+   "dur": 0.605,
+   "ganho": -10,
+   "laco": false,
+   "med": {
+    "grave": 62.0,
+    "medio": 38.0,
+    "alto": 0.0,
+    "brilho": 0.0,
+    "centro": 136.0,
+    "tine": 0.14,
+    "tom": 26.0
+   },
+   "rms": -15.5,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "chute",
+   "forca": 1
+  },
+  {
+   "arquivo": "chute-blindada-f2-1.flac",
+   "evento": "chute-blindada-f2",
+   "dur": 0.64,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 61.0,
+    "medio": 38.0,
+    "alto": 1.0,
+    "brilho": 0.0,
+    "centro": 139.0,
+    "tine": 0.17,
+    "tom": 23.0
+   },
+   "rms": -14.0,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "chute",
+   "forca": 2
+  },
+  {
+   "arquivo": "chute-blindada-f2-2.flac",
+   "evento": "chute-blindada-f2",
+   "dur": 0.64,
+   "ganho": -4,
+   "laco": false,
+   "med": {
+    "grave": 67.0,
+    "medio": 33.0,
+    "alto": 1.0,
+    "brilho": 0.0,
+    "centro": 129.0,
+    "tine": 0.1,
+    "tom": 20.0
+   },
+   "rms": -15.1,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "chute",
+   "forca": 2
+  },
+  {
+   "arquivo": "chute-blindada-f3-1.flac",
+   "evento": "chute-blindada-f3",
+   "dur": 0.685,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 59.0,
+    "medio": 40.0,
+    "alto": 1.0,
+    "brilho": 0.0,
+    "centro": 155.0,
+    "tine": 0.2,
+    "tom": 26.0
+   },
+   "rms": -14.3,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "Doorknob rattle 1.wav by CastIronCarousel",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/216869/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "chute",
+   "forca": 3
+  },
+  {
+   "arquivo": "chute-blindada-f3-2.flac",
+   "evento": "chute-blindada-f3",
+   "dur": 0.68,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 61.0,
+    "medio": 38.0,
+    "alto": 1.0,
+    "brilho": 0.0,
+    "centro": 148.0,
+    "tine": 0.16,
+    "tom": 20.0
+   },
+   "rms": -13.3,
+   "fontes": [
+    {
+     "nome": "Door pounding - increasing intensity by jhumbucker",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250539/"
+    },
+    {
+     "nome": "Door-ThudWhamWhack by Hitrison",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/198868/"
+    },
+    {
+     "nome": "Metal door knocking by BloodPixelHero",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/621230/"
+    },
+    {
+     "nome": "R09-01-Metal Door Slam.wav by craigsmith",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/483191/"
+    },
+    {
+     "nome": "DOOR HANDLE JIGGLE.wav by Kyle1Katarn",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/108407/"
+    }
+   ],
+   "porta": "blindada",
+   "gesto": "chute",
+   "forca": 3
+  },
+  {
+   "arquivo": "madeira-racha-1.flac",
+   "evento": "madeira-racha",
+   "dur": 3.18,
+   "ganho": -3,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 4.0,
+    "alto": 40.0,
+    "brilho": 56.0,
+    "centro": 6462.0,
+    "tine": 0.02,
+    "tom": 3.0
+   },
+   "rms": -31.6,
+   "fontes": [
+    {
+     "nome": "Breaking wood by jorickhoofd",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/178658/"
+    }
+   ]
+  },
+  {
+   "arquivo": "madeira-racha-2.flac",
+   "evento": "madeira-racha",
+   "dur": 0.72,
+   "ganho": -3,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 72.0,
+    "alto": 9.0,
+    "brilho": 19.0,
+    "centro": 2202.0,
+    "tine": 0.03,
+    "tom": 18.0
+   },
+   "rms": -23.1,
+   "fontes": [
+    {
+     "nome": "Breaking wooden plank by jorickhoofd",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/178593/"
+    }
+   ]
+  },
+  {
+   "arquivo": "madeira-racha-3.flac",
+   "evento": "madeira-racha",
+   "dur": 0.615,
+   "ganho": -3,
+   "laco": false,
+   "med": {
+    "grave": 1.0,
+    "medio": 85.0,
+    "alto": 7.0,
+    "brilho": 7.0,
+    "centro": 951.0,
+    "tine": 0.14,
+    "tom": 15.0
+   },
+   "rms": -16.2,
+   "fontes": [
+    {
+     "nome": "Breaking through a wooden door.wav by ethanchase7744",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/441665/"
+    }
+   ]
+  },
+  {
+   "arquivo": "madeira-racha-4.flac",
+   "evento": "madeira-racha",
+   "dur": 1.6,
+   "ganho": -3,
+   "laco": false,
+   "med": {
+    "grave": 9.0,
+    "medio": 58.0,
+    "alto": 24.0,
+    "brilho": 9.0,
+    "centro": 1291.0,
+    "tine": 0.34,
+    "tom": 13.0
+   },
+   "rms": -17.9,
+   "fontes": [
+    {
+     "nome": "wood destruction by ssierra1202",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/391961/"
+    }
+   ]
+  },
+  {
+   "arquivo": "lasca-cai-1.flac",
+   "evento": "lasca-cai",
+   "dur": 0.625,
+   "ganho": -12,
+   "laco": false,
+   "med": {
+    "grave": 1.0,
+    "medio": 67.0,
+    "alto": 14.0,
+    "brilho": 18.0,
+    "centro": 1668.0,
+    "tine": 0.02,
+    "tom": 8.0
+   },
+   "rms": -21.3,
+   "fontes": [
+    {
+     "nome": "WoodDebrisFall5.wav by zimbot",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/89387/"
+    }
+   ]
+  },
+  {
+   "arquivo": "lasca-cai-2.flac",
+   "evento": "lasca-cai",
+   "dur": 0.62,
+   "ganho": -12,
+   "laco": false,
+   "med": {
+    "grave": 0.0,
+    "medio": 25.0,
+    "alto": 61.0,
+    "brilho": 14.0,
+    "centro": 2183.0,
+    "tine": 0.14,
+    "tom": 4.0
+   },
+   "rms": -21.0,
+   "fontes": [
+    {
+     "nome": "wood destruction by ssierra1202",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/391961/"
+    }
+   ]
+  },
+  {
+   "arquivo": "lasca-cai-3.flac",
+   "evento": "lasca-cai",
+   "dur": 0.31,
+   "ganho": -12,
+   "laco": false,
+   "med": {
+    "grave": 2.0,
+    "medio": 71.0,
+    "alto": 14.0,
+    "brilho": 13.0,
+    "centro": 1261.0,
+    "tine": 0.04,
+    "tom": 11.0
+   },
+   "rms": -19.9,
+   "fontes": [
+    {
+     "nome": "WoodDebrisFall5.wav by zimbot",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/89387/"
+    }
+   ]
+  },
+  {
+   "arquivo": "porta-cede-1.flac",
+   "evento": "porta-cede",
+   "dur": 2.355,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 57.0,
+    "medio": 15.0,
+    "alto": 16.0,
+    "brilho": 12.0,
+    "centro": 1338.0,
+    "tine": 0.37,
+    "tom": 5.0
+   },
+   "rms": -13.8,
+   "fontes": [
+    {
+     "nome": "Door falls to floor.wav by CastIronCarousel",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/216749/"
+    }
+   ],
+   "nota": "porta caindo no chao"
+  },
+  {
+   "arquivo": "porta-cede-2.flac",
+   "evento": "porta-cede",
+   "dur": 1.2,
+   "ganho": 0,
+   "laco": false,
+   "med": {
+    "grave": 24.0,
+    "medio": 62.0,
+    "alto": 12.0,
+    "brilho": 2.0,
+    "centro": 623.0,
+    "tine": 0.13,
+    "tom": 14.0
+   },
+   "rms": -16.6,
+   "fontes": [
+    {
+     "nome": "Kick door open by me-audio",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/816456/"
+    }
+   ],
+   "nota": "porta aberta no chute"
+  }
+ ]
+}
