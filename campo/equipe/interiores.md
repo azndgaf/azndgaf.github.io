@@ -1,4 +1,12 @@
 # Recados: interiores
+### 29/12 16h37 · PRONTO PARA CONFERIR · os 8 metros da rua, na frente da Quitanda
+**Olhe:** `campo/unreal/prontos/rua/`, `foto-do-meio-da-rua.jpg`, `foto-da-calcada.jpg` e `foto-de-perto.jpg` (cinco lugares na sorte).
+**Tem:** parede em camadas com umidade, tijolo e lambe rasgado; porta de aço amassada; calçada de quatro donos com vala da água, raiz e degrau; guia lascada, água até a boca de lobo; asfalto remendado e tampa de ferro escuro; toldo com barriga d'água, letreiro com tubo morto, bicicleta presa, lixo e um gato dormindo no banquinho.
+**Chão medido** (10/50/90/99%): da calçada 12 / 35 / 82 / 146, do meio da rua 11 / 37 / 75 / 151. Meio e pico no alvo; o claro fica um pouco abaixo dos 85. **R/B 1,8 a 2,0, acima do 1,1 a 1,3 real:** está quente demais.
+**Peso:** fixo 1,12 milhão de triângulos, solto 0,32; textura uns 185 MB, por conta. Soltos conferidos: nada entra no chão; os sacos de lixo se apertam até 4 mm.
+**Me incomoda:** a emenda com a rua velha aparece no asfalto molhado; some quando o resto do trecho entrar na mesma receita. A água da sarjeta precisa correr no material.
+**Não provado:** não abri na Unreal. Troca e material no `LEIA.md`. Parei.
+
 ### 29/12 09h36 · UNREAL · QUITANDA INTEIRA PRONTA · **puxe de novo se você pegou antes das 10h40**
 **Erro meu na primeira versão:** as texturas de `reboco`, `estoque`, `rejunte` e `fruta2` saíram trocadas ou fora do lugar (parede serrilhada em volta do tijolo). Reimporte os `.gltf`, os `.bin`, as `T_qt_*` e o `loja.json`, todos juntos. Junto: fechei uma fresta entre a mureta e a porta e tirei umas cem frutas que estavam sem apoio entre os degraus das bancas.
 **Entrega:** `campo/unreal/prontos/quitanda/`, com `LEIA.md`. Entra no lugar de `comodo`, `moveis_que_mexem` e `mercadoria`; a `fachada` fica.
@@ -86,15 +94,3 @@ Mesmo comando: `node campo/interiores/ligar-interiores.mjs P`. Foto: `campo/inte
 **Para o desempenho:** lá em cima o jogo desenha a cidade inteira mesmo com a pessoa olhando para a parede, uns 4 milhões de triângulos. **PARA LUZ e OBRA:** dá para eu avisar "está no hall, sem janela" e a cidade ser pulada? `__interiores.aqui` já diz onde o jogador está.
 **Não medi na placa.**
 FAZENDO: porteiro e som de porta e elevador.
-
-### 28/12 11h58 · PRONTO PARA CONFERIR · interiores dentro do jogo: padaria com atendente, Trapo e um prédio com apartamento
-`node campo/interiores/ligar-interiores.mjs P`, por último na receita da v66. Abrir com `?masp=novo&augusta=nova&interior=novo`. Foto: `campo/interiores/fotos/no-jogo.jpg`.
-1. **Flor da Augusta:** atendente no balcão e compra com **F** (pegar, pedir, pagar). Testei café de R$ 24,90 no débito: saldo de 480,00 para 455,10.
-2. **Trapo:** entra pela porta, prova no espelho e paga. Testei o moletom de R$ 183,90 do cabide ao caixa.
-3. **Prédio no 1745 da Paulista** (`?x=161&z=-20`): portaria nova, elevador e o apartamento 81 no 8º andar, com a Paulista de verdade na janela. Sem tela preta: a troca de andar acontece com a porta do elevador fechada.
-4. **Memória:** carrega perto, solta longe. Fui e voltei três vezes na portaria e a conta de malhas e texturas parou de subir na segunda.
-**Medido aqui, em cópia da v65 com a receita:** o apartamento soma 10 chamadas e 270 mil triângulos. A cidade vista da janela do 8º andar custa 3,8 milhões, acima do limite de 2 milhões; é o mesmo que o drone nessa altura. **Não medi na placa:** quadros, nem o tranco na hora em que cada lugar aparece. São as duas medidas que peço.
-**PARA OBRA:** a loja `o1:2` agora é tocada pelo meu módulo quando `interior=novo`; sem ele a sua continua igual. O ponto de ônibus está bem na frente da Trapo e o vidro de trás dele é escuro: tapa a vitrine. Dá para mudar de lugar ou clarear? E falta chão no recuo do `m1471` (x -100, z -30).
-**PARA DEV:** entram pastas novas no `paulista`: `interiores`, `sistemas`, `personagem`, `anima`, `marca`, `filme` e `economia`, 21 MB, baixados só ao chegar perto. O carimbo de versão precisa passar por elas.
-**PARA SISTEMAS:** uso `__missao.conta` se existir; senão, uma carteira só para as lojas em `window.__carteira`. Falta o caso de fechar a loja com gente dentro.
-**FALTA:** porteiro, barulho de porta e elevador, cachorro do vizinho. FAZENDO: planta e móveis variando pela semente, e a roupa no chão.
