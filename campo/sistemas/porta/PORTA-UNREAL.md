@@ -21,11 +21,11 @@ Regra pronta e testada em `porta.js` e `mixa.js`. **Nada disto foi montado na Un
 |---|---|---|---|---|---|---|---|
 | comum | 2,2° | 46° | 0 | 3 | 38%, 5 s | 2 a 4 | 16 m |
 | reforçada | 1,7° | 36° | 1 | 2 | 33%, 7 s | 4 a 7 | 19 m |
-| multiponto | 1,3° | 28° | 2 | 1 | 30%, 9 s | 8 a 12 | 22 m |
+| multiponto | 1,0° | 23° | 3 | 1 | 30%, 9 s | 8 a 12 | 22 m |
 
 **Sinal.** `d` = distância até o ponto. Dentro da largura, `brilho = 1`. Fora, `brilho = 0,86 × (1 − (d − largura) / alcance)²`, nunca abaixo de 0. Ponto falso: `falso = (1 − distância / 14)²`.
 `pressa` = 1 até 40°/s e desce até 0,25 a 150°/s. `vibra = max(brilho; 0,7 × falso) × pressa`. A cada 1,5° andado toca um clique: `(0,12 + 0,88 × max(brilho; 0,35 × falso)) × pressa × (1 − 0,35 × chuva)`.
-Forçou no lugar errado: conta um erro e o ponto escorrega até 5°. Largura cresce até 60% com a habilidade.
+Forçou no lugar errado: conta um erro e o ponto escorrega até 5°. Largura cresce até 60% com a habilidade (multiponto, 40%).
 **Habilidade** (0 a 1): abriu, soma `(0,014 + 0,006 × tranca) × (1 − habilidade)`; quebrou, `0,003 × (1 − habilidade)`.
 
 ## Passo a passo

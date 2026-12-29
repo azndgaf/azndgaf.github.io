@@ -78,6 +78,10 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 - **INTERIORES:** siga.
 
 
+
+## 29/12/2026, 16h25: Mixa jogada pelo Victor: curtiu, a mais difícil estava "um pouco fácil"
+Comum e reforçada ficam como estão. Multiponto: ponto certo de 1,3° para 1,0°, sinal de 28° para 23°, pontos falsos de 2 para 3, e o treino ajuda menos (40% em vez de 60%). Na simulação, com uma mixa: novato 19 para 14%, médio 34 para 24%, bom 59 para 48%. **Sistemas:** números já trocados no `mixa.js`, no `PORTA-UNREAL.md` e na página de teste; partir deles.
+
 ## 29/12/2026, 16h15: A MIXA É REALISTA, na própria porta
 Palavra do Victor: "tem q ser tudo realista, tipo a tranca do skyrim que aparece a micha por fora e tal". Regra completa em `campo/sistemas/porta/VISUAL-MIXA.md`, imagem alvo em `campo/unreal/prontos/fechadura/alvo-mixa.jpg`. Fechadura vista só por fora, sem corte nem explicação.
 - **Materiais:** três fechaduras (comum, reforçada, multiponto) e a mixa inteira e partida. No alvo sobraram uns fiapos de risco soltos no vão do cilindro: não repetir.

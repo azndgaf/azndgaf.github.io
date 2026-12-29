@@ -2,11 +2,11 @@
 // Entra: o giro do jogador (graus, 0 a 180) e "forçar". Sai: clique (0 a 1, para o som) e vibra (0 a 1, para o controle). Mais nada.
 import { criaSorte, lim } from '../base.js';
 
-// largura: meia-largura do ponto certo, em graus. alcance: de que distância o sinal começa. erros: quantos a mixa aguenta. auto: chance fixa e segundos do modo automático
+// largura: meia-largura do ponto certo, em graus. alcance: de que distância o sinal começa. erros: quantos a mixa aguenta. treino: quanto a habilidade alarga o ponto. auto: chance fixa e segundos do modo automático
 export const PONTO = {
-  1: { nome: 'comum', largura: 2.2, alcance: 46, erros: 3, auto: .38, autoSeg: 5, falso: 0 },
-  2: { nome: 'reforçada', largura: 1.7, alcance: 36, erros: 2, auto: .33, autoSeg: 7, falso: 1 },
-  3: { nome: 'multiponto', largura: 1.3, alcance: 28, erros: 1, auto: .30, autoSeg: 9, falso: 2 } };
+  1: { nome: 'comum', largura: 2.2, alcance: 46, erros: 3, auto: .38, autoSeg: 5, falso: 0, treino: .6 },
+  2: { nome: 'reforçada', largura: 1.7, alcance: 36, erros: 2, auto: .33, autoSeg: 7, falso: 1, treino: .6 },
+  3: { nome: 'multiponto', largura: 1.0, alcance: 23, erros: 1, auto: .30, autoSeg: 9, falso: 3, treino: .4 } };
 export const GIRO = { passo: 1.5, calmo: 40, max: 150 };      // um clique a cada 1,5 grau; até 40 graus por segundo o sinal vem inteiro
 export const MAX_MIXAS = 10, ESCORREGA = 8;      // graus que o ponto anda quando se força no lugar errado
 export const criaBolso = ({ mixas = 0, habilidade = 0 } = {}) => ({ mixas: lim(mixas, 0, MAX_MIXAS), habilidade: lim(habilidade, 0, 1) });
@@ -16,7 +16,7 @@ export function aprende(bolso, tranca, deu){ bolso.habilidade = lim(bolso.habili
 
 // semente: a da porta no dia. O ponto nasce no mesmo lugar o dia todo e escorrega um pouco a cada erro: o jogador recomeça de perto, nunca do zero
 export function criaMixa({ semente, tranca = 1, habilidade = 0 }){
-  const T = PONTO[tranca], r = criaSorte(semente * 31 + 17), falsos = [], largura = T.largura * (1 + .6 * habilidade); let ponto = r.entre(14, 166); for (let k = 0; k < T.falso; k++){ let a, n = 0; do a = r.entre(10, 170); while (Math.abs(a - ponto) < T.alcance * .8 && ++n < 30); falsos.push(a); }
+  const T = PONTO[tranca], r = criaSorte(semente * 31 + 17), falsos = [], largura = T.largura * (1 + T.treino * habilidade); let ponto = r.entre(14, 166); for (let k = 0; k < T.falso; k++){ let a, n = 0; do a = r.entre(10, 170); while (Math.abs(a - ponto) < T.alcance * .8 && ++n < 30); falsos.push(a); }
   let ang = 90, vel = 0, erros = 0, resto = 0, chuva = 0;
   const brilho = (a) => { const d = Math.abs(a - ponto); return d <= largura ? 1 : lim(1 - (d - largura) / T.alcance, 0, 1) ** 2 * .86; };
   // ponto falso: vibra, mas o clique sai abafado. É assim que se separa um do outro
