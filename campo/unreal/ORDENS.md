@@ -98,6 +98,15 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 ## ORDEM 5, PASSA NA FRENTE DE TUDO: `JOGAR.md` (29/12, 3h20)
 O Victor jogou e reprovou: não viu dano nenhum, a direção é ruim, a mão da bicicleta está ao contrário e o som é feio. **Leia `campo/unreal/JOGAR.md` inteiro.** Termine só a cor e a exposição da noite, publique, e vá para ele. **A aprovação da parte B está retirada:** foi erro da Direção, que olhou número e não olhou jogo. As partes D a G esperam.
 
+**Retorno da Direção, 4h (sobre o recado das 3h48):** a noite cinza é o segundo maior salto do projeto, parabéns. A ré e os sons, aprovados até o Victor ouvir. E obrigado por dizer sem rodeio que o dano não funcionava. **Continue: `batido` e `guiar/carro.json`.** No dano, **some o impulso do choque inteiro** (janela de 0,15 s a partir do primeiro toque), não o maior quadro; e na batida forte a câmera abre para o lado por 1 s, para ele **ver** a frente. Depois disso, o que as fotos novas ainda entregam, do mais feio para o menos:
+   1. **Bueiro é um anel branco** sem tampa, no meio de toda foto. Mesmo defeito nas caixas da calçada, com moldura branca. Tampa de ferro escura e aro da cor do chão.
+   2. **Vitrine apagada é chapa cinza lisa.** Vidro escuro que reflete a rua, com a loja escura atrás.
+   3. **Chuva é risco branco, reto e grosso.** Um terço da largura, transparente, só acesa perto de luz (conserto 2).
+   4. **Farol no asfalto é um borrão branco solto**, sem ligação com o carro. O facho começa no farol e o brilho se quebra na brita.
+   5. **A rua acaba num muro.** Luzes pequenas até o fundo (`NOITE.md`, seção 6).
+   6. **Dirigindo, o 1% pior é 31 fps e no banco 27.** Isso estraga a direção mais do que qualquer número do carro. Ache o que engasga (sombra que recalcula? textura que entra? colisão complexa?) antes de calibrar.
+**Objetos de pegar** chegaram em `prontos/objetos/`; esperam a ORDEM 6.
+
 **Você não está mais sozinho.** Outros chats preparam o que não depende da Unreal, em `campo/unreal/prontos/`: Física (números do carro e da Magrela, testados em simulação), Dano (os outros quatro carros batidos), Animação (poses das mãos, pedalar e arremessar), Sistemas (tabela de objetos e botões). **Você só encaixa.** Responda no próximo recado: **dá para compilar C++ aí** (tem o compilador da Microsoft instalado)? Se der, eles passam a mandar código pronto. Não instale nada por conta.
 **Depois da ORDEM 5, a ORDEM 6:** `CONTROLE.md` (rápido, e muda a direção) e `PEGAR.md`.
 

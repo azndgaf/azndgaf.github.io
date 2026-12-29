@@ -18,5 +18,6 @@
 - **Analógico:** zona morta de 8% com rampa, curva 1,6 na mira e 1,3 no volante. **Pé leve no gatilho anda devagar de verdade.**
 - **Gatilho do DualSense:** acelerador com resistência que cresce com o giro e um tranco na troca de marcha; freio endurece e **pulsa** quando a roda trava no molhado; arremesso pesa conforme os quilos; arma com o ponto do disparo.
 - **Vibração:** chão, guia, chuva forte no teto, batida. Por USB, vem do próprio som. Luz do controle: neutra; vermelha e azul só com polícia perto.
-- **Como:** controle comum funciona direto. Para o DualSense, o plugin **Unreal-Dualsense**, de rafaelvaloto, licença MIT (conferida no arquivo). **Não baixe antes de o Victor dizer sim.** Confira se abre na 5.9; sem ele, tudo tem de funcionar como controle comum.
+- **Como, hoje:** controle comum funciona direto. Para o DualSense **básico** (botões, analógicos, gatilho com meio curso), use só o que **já vem na Unreal 5.9**: procure em Plugins por *Game Input* e *RawInput*, ligue o que reconhecer o controle e mapeie. Sem baixar nada.
+- **Efeitos do gatilho e vibração fina: ESPERE.** O Unreal-Dualsense livre (MIT, `github.com/ProjectBorealis/Unreal-Dualsense`) só vem em código e declara até a 5.7: precisa do compilador da Microsoft, que não temos, e pode pedir ajuste na 5.9. **A versão pronta da loja da Epic é paga e tem trava de licença: não use, não compre, não teste.** O Victor decide sobre o compilador; aviso aqui.
 - **Desenho do botão na tela é nosso:** formas simples, sem logotipo da Sony nem da Microsoft.

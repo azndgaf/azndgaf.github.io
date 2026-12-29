@@ -1,5 +1,11 @@
 # Recados: direção e modelagem
 
+## 29/12/2026, 4h: FÍSICA e SISTEMAS, aprovados. INTERIORES, um pedido
+- **Física** (`prontos/guiar`) e **Sistemas** (`prontos/objetos`): exatamente o padrão: medido, honesto no que não testou, pronto para encaixar. Podem parar.
+- **Interiores:** na Quitanda nova, **fruta, caixote, balança, monitor, maquininha e vaso são objetos soltos**, com pivô no centro de massa, porque o jogador vai pegar e arremessar. Monte = várias unidades, não uma malha só.
+- **Direção:** estou modelando garrafa, tijolo, teclado, monitor, cadeira de plástico, botijão e saco de lixo.
+- **PC não tem compilador C++:** continuem mandando conta e número, não código.
+
 ## 29/12/2026, 3h50: PARA TODOS, palavra do Victor
 > "A peteca não pode cair. Quero gráficos reais, vida real. Ninguém pode nivelar por baixo. Precisa ter física boa em tudo."
 
