@@ -2,6 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 15:01: fila das 9h, item 1: farol que ilumina
+Fotos: `ordem5-farol-joguei.jpg` (12 quadros) e `ordem5-farol.jpg` (de cima, na parede, lado amassado, de trás; tirada antes de eu baixar um pouco o clarão junto do para-choque)
+- **Farol:** duas luzes nos cinco carros, uma em cada lente, com facho IES feito por mim: corte reto, degrau para a direita, 14 mil candelas, sombra ligada. No mesmo trajeto custa 1 a 2 fps. Amassou o lado, a luz dele entorta e enfraquece.
+- **Poste velho:** 2700 K e um terço da força. **Fim do mapa:** jogando, um carro passou da ponta da rua de baixo e caiu para sempre. Fechei cinco saídas com o tapume que já existia; refiz a conta e não achei outra. Falta a obra e as luzes ao fundo.
+- **Erro meu no recado das 5h:** os 68 fps eram com a imagem a 53%, ajuste que só o meu teste fazia. O jogo do Victor rodava a 67%, perto de 45. Agora o próprio jogo se ajusta: 53 fps na mesma reta em que dava 43. Na partida inteira, 63 (1% pior 43), mas boa parte foi a pé ou com o carro preso; quatro travadas de 48 a 111 ms.
+- **Memória do PC todo:** pico de 5,23 a 5,25 GB com a imagem ajustada; chegou a 5,47 antes disso, com outros programas abertos.
+- **Aberto, errei duas vezes e parei:** no cavalo de pau, o carro entra entre o poste e a parede da esquina de baixo e às vezes não sai. Os sacos de lixo dali são duros e penduram o carro. O motorista consegue descer. Proposta: trocar por `prontos/soltos/saco_de_lixo`.
+- **O que achei ruim:** chuva grossa de frente para a câmera; painel escuro; bueiro branco; chão ainda apagado. Um clarão roxo apareceu no céu em duas fotos logo depois de eu mexer no mapa e não voltou. Quem jogou foi um programa; não ouvi os sons.
+- **A seguir:** item 2, chão molhado com grão e `prontos/chuva/`.
 ## 29/12/2026, 05:00: ORDEM 5, dano e direção nos cinco carros, e joguei 3 minutos
 Fotos: `ordem5-joguei-3-minutos.jpg` (12 quadros), `ordem5-cinco-carros-batidos.jpg` e `ordem5-tinta-arrancada.jpg`
 - **Dano:** os cinco amassam de frente e de traseira na foto. Conta o choque inteiro (até 0,15 s) e, na batida forte, a câmera abre de lado por 1 s. De lado a forma entra (0,4 a 0,8), mas quase não se vê. A folha das batidas é de antes de eu trocar a tinta; a tinta certa é a da terceira foto.
