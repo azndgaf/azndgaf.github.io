@@ -1,39 +1,25 @@
-# Gente: cabelo fio a fio, roupa e pele dos dois protagonistas
+# Gente: peças para vestir os MetaHumans
 
-**Comece pelas fotos:** `fotos/retrato-ela.jpg` e `fotos/retrato-ele.jpg` (Cycles, noite, chuva, vitrine de um lado e farol do outro, 85 mm). `fotos/arquivos-reabertos.jpg` são os arquivos desta pasta reabertos do zero sobre as cabeças de `exporta/gente`.
+O rosto nasce no MetaHuman (`campo/gente/ELES.md`, `campo/unreal/exporta/gente/ficha.md`). Aqui está o que vai **por cima** dele. Tudo foi conferido num manequim **sem rosto**, em luz lisa: veja `fotos/`.
 
-| Arquivo | O que é |
+| Pasta | O que é |
 |---|---|
-| `ela_cabelo.abc` | 43 mil fios presos em rabo baixo, 279 soltos, 3 mil curtos na borda |
-| `ele_cabelo.abc`, `ele_barba.abc` | 60 mil fios em degradê, mil rebeldes; 21 mil de barba de três dias |
-| `*_sobrancelha_cilio.abc`, `*_penugem.abc` | sobrancelha e cílio; penugem do rosto (só para perto) |
-| `ela_roupa.glb`, `ele_roupa.glb` | casaco, camiseta, ribana, botões e cada ponto de linha, em malhas soltas (cerca de 200 mil triângulos cada) |
-| `jeans`, `cotele`, `malha` | cor, normal **OpenGL**, ORM; repetem a cada 10 cm. O GLB já aponta para elas: deixe na mesma pasta |
-| `poro_normal.jpg` | poro que se repete a cada 4 cm (OpenGL) |
-| `*_pele_mascaras.png` | no UV das cabeças: R óleo, G luz que atravessa, B couro sob o cabelo |
-
-## Cabelo (Groom)
-Ligue os plugins *Groom* e *Alembic Groom Importer*. Importe com **rotação 0 e escala 1**: está em centímetros, x igual, y frente, z alto, origem no meio dos olhos, e deve cair em cima da cabeça importada do glTF. Se vier deitado, X = 90. Traz largura, cor, grupo e UV da raiz por fio; não traz guia: peça para a Unreal gerar. No MetaHuman, crie o *Binding* para a cabeça final e ajuste a raiz.
-Material de cabelo: melanina 0,93 (ela) e 0,92 (ele), vermelho 0,5 e 0,45; rugosidade 0,30 seco e **0,20 molhado**; brilho baixo. Barba 0,93; cílio 0,98.
-
-## Pele (perfil de *Subsurface* e segundo brilho)
-| | Valor |
-|---|---|
-| Alcance da luz, R G B | 4,2 / 1,5 / 0,84 mm; IOR 1,42 |
-| Rugosidade | a do ORM × 0,72 + 0,055, menos 0,17 × R da máscara |
-| Película molhada (*clear coat*) | seca 0,10 × R; na chuva 0,06 a 0,46 em manchas; rugosidade 0,17 |
-| Poro | `poro_normal` a 0,75 na pele e pela metade na película |
-| Olho | córnea IOR 1,376; íris recuada; linha d'água na pálpebra de baixo; sombra da pálpebra no branco |
+| `mede-rosto.py` | quatro contas de proporção numa captura de tela, e aviso de rostos parentes |
+| `pele/` | poro, sol, cicatriz, espinha, sarda, olheira, lábio seco: folhas soltas, com `LEIA.md` próprio |
+| `roupa/ele_jaqueta.glb` | cotelê gasto no cotovelo, no punho, na barra e na gola, com graxa no punho |
+| `roupa/ela_camiseta.glb` | gola aberta, viés de 1,1 cm com pesponto duplo, manga curta, bainha dupla, etiqueta, cintura leve |
+| `roupa/ela_jaqueta.glb` | jeans curta, ombro no lugar, gola menor, punho dobrado mostrando o avesso |
+| `roupa/*_corpo_de_medida.glb` | o corpo, sem cabeça, em que cada roupa foi costurada |
 
 ## Roupa
-Metros, Y alto, mesma origem das cabeças. Material de dois lados. `UV1` do casaco e da camiseta: x onde a chuva molha, y onde o tecido gasta. Molhado: cor × 0,37 e rugosidade 0,5 (jeans) ou 0,62 (cotelê). A pose é parada, braços abertos: falta pele de osso, que depende do corpo do MetaHuman.
+GLB em metros, Y alto, mesma origem, braços abertos. Deixe as texturas na mesma pasta. A cor da jaqueta usa o **segundo UV**; o relevo do tecido usa o primeiro e repete a cada 10 cm. `*_gasto_sujo.png`: vermelho = gasto, verde = sujeira, para ligar chuva ou mais uso. Material de dois lados.
+Para vestir no MetaHuman, faça o *Outfit* redimensionável com o `corpo_de_medida` como corpo de origem.
 
-## Provado
-`fonte/confere.py` reabre tudo no Blender e testa **face contra face**: casaco, camiseta, ribana e cabeça, nos dois, **zero cruzamentos** (o controle, casaco contra a própria linha, acusa 33 mil, como deve). Fio dela: nenhum trecho dentro do couro.
+## Conferido
+`fonte/confere_roupa.py`: raio de fora para dentro em volta do corpo e cruzamento de faces: **zero** nos dois. A minha conta antiga dizia zero e deixava passar uma prega da camiseta nas costas; a de raio pegou, e consertei.
 
 ## Ainda não
-- **Não testei na Unreal**: nem o eixo do Groom, nem o custo. Penugem e barba podem ficar só no plano fechado.
-- O retrato é de estúdio (minutos por quadro), com mais fios e gotas que os arquivos do jogo: é o alvo, não uma captura do jogo.
-- O colo dela aparece vazio na foto dos arquivos: a cabeça publicada acaba acima da clavícula; ele vem do corpo do MetaHuman.
+- **Nada passou pela Unreal:** eixo e custo do groom, redimensionar a roupa e a projeção das folhas são por conta e documentação.
+- A roupa vem parada, sem osso. A mão machucada com graxa e o cabelo dele amassado de capacete (`ELES.md`) não estavam neste pedido.
 
-Licença: base Human Base Meshes 1.4.1 (Blender Studio, CC0); cabelo, roupa, tecido e poro feitos aqui. Rostos inventados. A pasta `fonte/` guarda os programas como rodaram, com os caminhos da minha máquina.
+Base do corpo: Human Base Meshes 1.4.1 (Blender Studio, CC0). O resto foi feito aqui, sem foto de ninguém. `fonte/` tem os programas como rodaram, com os caminhos da minha máquina.

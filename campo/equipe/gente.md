@@ -1,9 +1,11 @@
 # Recados: gente (artista de personagens)
-### 29/12 16h32 · UNREAL · EM ANDAMENTO · ficha nova dos seis e o medidor <!--hoje-->
-- Parei os seis rostos na cabeça antiga. **Nada mais é renderizado nela.**
-- `campo/unreal/exporta/gente/ficha.md`: três dele e três dela para o MetaHuman, com números; `alvos.json` e `ficha.py` (preenche os números por script, não testado).
-- `campo/unreal/prontos/gente/mede-rosto.py`: marque os pontos numa captura; dá as quatro contas e **acusa rostos parentes**. Os seis alvos passam.
-- **Vindo agora, nesta ordem:** folhas de pele, cabelo solto dela e barba falhada dele em groom, roupas gastas.
+### 29/12 17h47 · UNREAL · PRONTO EM PARTE · roupas e folhas de pele; cabelo novo em seguida <!--hoje-->
+Tudo em `campo/unreal/prontos/gente/`. Vi os seis no MetaHuman: é gente. Entendi a regra nova.
+- **Roupas** (`roupa/`): cotelê dele gasto no cotovelo e no punho; camiseta de gola aberta e jaqueta jeans dela, com corpo de medida para o *Outfit*. Raio em volta do corpo: nada atravessa.
+- **Folhas de pele** (`pele/`): soltas, por projeção de frente, com **Forca 0,25** de padrão. Uma ou duas por rosto. Foto: `fotos/pele-de-perto.jpg`.
+- Tirei da pasta o rabo de cavalo, a barba, a penugem e os retratos da cabeça reprovada.
+- **Vindo:** cabelo dela e dele (seco e úmido), barba cheia de cinco dias, cílio e sobrancelha dela.
+- **Ainda não:** nada testado na Unreal; a roupa vem sem osso.
 
 ### 29/12 08h38 · UNREAL · PRONTO · os dois com cabelo fio a fio, roupa de verdade e retrato na chuva
 Em `campo/unreal/prontos/gente/` (57 MB). **Abra primeiro** `fotos/retrato-ela.jpg` e `fotos/retrato-ele.jpg`: 85 mm, noite, vitrine de um lado e farol do outro.
