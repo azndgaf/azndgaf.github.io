@@ -41,6 +41,10 @@ Leia `campo/unreal/CINEMA.md`: é a régua de beleza do jogo, pedida pelo Victor
 3. A LUT e o pós-processo (seção 3), por último. Se ficar bonito só com a LUT ligada, a luz ainda está errada.
 4. A prova do pôster: cinco lugares sorteados. Publique os cinco, inclusive os feios, com os quadros por segundo.
 
+
+## TECIDO QUE SE MEXE, 29/12, 18h45: entra junto com a sala do Palmeiral
+Regra do Victor em `campo/unreal/TECIDO.md`. Ao montar qualquer ambiente, os panos do bloco `tecidos` são *Chaos Cloth*, no máximo quatro por vez, 1 ms no total. Comece pela cortina do box, assim que o banheiro chegar.
+
 ## O PC
 Ryzen 5 5600X, 32 GB, **RTX 2060 de 6 GB**. Unreal 5.9.0 em `D:\Unreal\UE_5.9`; projeto `D:\CrimeHediondo-Unreal\CrimeHediondo`, Blueprint; cache em `A:\UnrealCache`. O `D:` é HD comum: importar e abrir demora, não é travamento.
 

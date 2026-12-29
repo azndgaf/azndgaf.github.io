@@ -92,6 +92,11 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 18h45: TODO PANO SOLTO É TECIDO DE VERDADE
+Regra em `campo/unreal/TECIDO.md`. **Interiores 2:** cortina do box, cortininha da pia, toalha, roupa e cama da casa dele. **Interiores 1:** o toldo e a cortina da Quitanda. **Obra:** o varal da casa 14. Malha à parte, presa por cor de vértice, com o bloco `tecidos` no `.json`.
+**Som:** quando terminar os motores, argola correndo no varão, plástico de box, pano batendo no vento e toalha caindo.
+
 ## 29/12/2026, 18h40: ESTILO e CARTAS, dois documentos novos do Victor
 `campo/gente/ESTILO.md` (cabelo, cinco estúdios de tatuagem, piercing, unha, maquiagem) e `campo/cartas/CARTAS.md` (Editora Garoa e as 300 cartas escondidas). **Só Marca começa, e só a prova.** Interiores 1, Interiores 2 e Obra: em cada ambiente novo, deixem **um esconderijo que faça sentido** e anotem no `.json` como `esconderijo`, sem carta ainda.
 
