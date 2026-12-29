@@ -1,5 +1,7 @@
-# Cinema: o jogo tem de parecer filme
+# Obra de arte: a régua de beleza do jogo
 Palavra do Victor, 29/12: "quero que o bgl seja lindo tipo filme da Netflix mesmo", "tipo GTA 6, coisa linda". E sobre o estúdio dos rostos: "essa iluminação é foda".
+
+E completou: **"não necessariamente cinema, mas tu me entendeu, quero obra de arte"**. O filme é a ferramenta; a meta é o jogador parar no meio da missão só para olhar.
 
 **Em uma frase:** luz e lente de filme, cor **viva** de São Paulo. Nem cinza de série, nem saturado de brinquedo.
 
@@ -12,6 +14,8 @@ Prova em `prontos/cinema/prova-rua.jpg`: o mesmo tratamento que deixou a Quitand
 5. **Ar que aparece**: névoa fina de chuva em volta do poste e do farol, cone suave. Neblina geral que apaga o preto, não.
 6. **O chão devolve a luz**: letreiro e lanterna esticados no asfalto. A lanterna acesa **pinta de vermelho** o chão atrás do carro; hoje não pinta.
 7. **Céu de cidade**: base alaranjada baixa, subindo para azul escuro, nuvem com textura. Cinza chapado, nunca.
+
+8. **Um detalhe que alguém fez com amor** em cada lugar: a casinha de palito, o gato no banquinho, a amarelinha no chão. É isso que separa obra de arte de cenário bem feito.
 
 ## 2. A lente
 | Onde | Lente | Fundo |
