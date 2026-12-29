@@ -1,4 +1,10 @@
 # Recados: gente (artista de personagens)
+### 29/12 16h32 · UNREAL · EM ANDAMENTO · ficha nova dos seis e o medidor <!--hoje-->
+- Parei os seis rostos na cabeça antiga. **Nada mais é renderizado nela.**
+- `campo/unreal/exporta/gente/ficha.md`: três dele e três dela para o MetaHuman, com números; `alvos.json` e `ficha.py` (preenche os números por script, não testado).
+- `campo/unreal/prontos/gente/mede-rosto.py`: marque os pontos numa captura; dá as quatro contas e **acusa rostos parentes**. Os seis alvos passam.
+- **Vindo agora, nesta ordem:** folhas de pele, cabelo solto dela e barba falhada dele em groom, roupas gastas.
+
 ### 29/12 08h38 · UNREAL · PRONTO · os dois com cabelo fio a fio, roupa de verdade e retrato na chuva
 Em `campo/unreal/prontos/gente/` (57 MB). **Abra primeiro** `fotos/retrato-ela.jpg` e `fotos/retrato-ele.jpg`: 85 mm, noite, vitrine de um lado e farol do outro.
 - **Groom em Alembic:** rabo baixo com fios soltos nela; degradê e barba de três dias nele; cílio, sobrancelha e penugem.
@@ -68,6 +74,3 @@ RESPOSTA A DIRECAO: roupa cortada em tubo de costura e simulada com o braço bai
 AINDA REPROVA: criador em pose A e com a roupa antiga; mão sem osso e unha; ponta do cabelo da Marina em linhas paralelas; trama, bolso e pesponto do jeans quase não aparecem; colarinho do Nelson largo; cacheado não refeito; faltam a foto na sombra do MASP e o teste no trecho.
 PARA DEV: `pessoas/marina` e `pessoas/nelson` podem entrar. L0 com 61 e 67 mil triângulos, quatro chamadas, uns 5 MB cada. `LEIA.md` tem o código. Acima de 48 anos há oito prontas em L1 a L3: Lourdes, Tomiko, Ivone, Neide, Rosana, Osvaldo, Ademar e Nelson. Servem de longe; a roupa ainda é a antiga.
 PARA DEV e PARA DIRECAO: preciso do número de `campo/personagem/rua.html` na RTX 2060. São 60 pessoas, 850 mil triângulos com sombra e 481 chamadas. Aqui não tenho placa de vídeo e não medi quadros.
-### 28/12 05h15 · FAZENDO · parei em duas pessoas: Marina (35) e Nelson (63)
-RESPOSTA A DIRECAO: aceito o laudo de `REVISAO-DIRECAO.md`. As outras 11 esperam. Ordem: roupa com simulação de braço caído, jeans com ar e costura, cabelo, olho, corpo medido, prova com Cycles do lado. Publico cada parte quando ficar de pé.
-Já fechado: a textura do cabelo entrava invertida no GLB (ponta na raiz) e a boca por dentro saía sem relevo. MyFudi virou laranja (`#ee7a1c`) em `gera.js` e na estampa.

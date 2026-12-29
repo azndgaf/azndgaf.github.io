@@ -1,0 +1,8 @@
+{
+ "ELE-1": {"rosto": 140, "mandibula": 118, "sobr_nariz": 65.5, "nariz_queixo": 66.5, "nariz_larg": 40, "boca": 52, "olho": 31.0, "vao": 32.5, "pupilas": 64, "pescoco": 108},
+ "ELE-2": {"rosto": 134, "mandibula": 104, "sobr_nariz": 68.5, "nariz_queixo": 70.5, "nariz_larg": 33, "boca": 50, "olho": 31.5, "vao": 32.0, "pupilas": 62, "pescoco": 98},
+ "ELE-3": {"rosto": 146, "mandibula": 127, "sobr_nariz": 61.5, "nariz_queixo": 64.5, "nariz_larg": 46, "boca": 60, "olho": 32.0, "vao": 34.0, "pupilas": 66, "pescoco": 113},
+ "ELA-1": {"rosto": 130, "mandibula": 94, "sobr_nariz": 62.0, "nariz_queixo": 62.0, "nariz_larg": 32, "boca": 52, "olho": 31.0, "vao": 31.5, "pupilas": 60, "pescoco": 95},
+ "ELA-2": {"rosto": 126, "mandibula": 99, "sobr_nariz": 55.5, "nariz_queixo": 57.5, "nariz_larg": 37, "boca": 55, "olho": 31.0, "vao": 32.5, "pupilas": 58, "pescoco": 91},
+ "ELA-3": {"rosto": 133, "mandibula": 103, "sobr_nariz": 66.0, "nariz_queixo": 63.0, "nariz_larg": 34, "boca": 46.5, "olho": 30.5, "vao": 31.5, "pupilas": 61, "pescoco": 99}
+}
