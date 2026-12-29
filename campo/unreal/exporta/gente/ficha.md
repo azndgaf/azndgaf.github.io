@@ -31,3 +31,11 @@
 - **Roupa:** camiseta lisa azul-petróleo (63, 77, 82), gola redonda. **Proposta** para o resto: calça de sarja grafite e tênis escuro sem marca.
 
 Foto dos dois com cabelo e roupa: `campo/personagem/prova/casal-luz-do-jogo.jpg`.
+
+## Direção de elenco (Victor, 28/12): o clima, não o rosto de ninguém
+Os dois são pessoas inventadas. **Não use foto, nome nem medida de ator ou atriz**, nem aproxime o rosto de alguém conhecido. O que muda é presença, corpo e atuação, a partir das cabeças que já temos.
+- **Ele, o quieto:** mais enxuto que a proposta acima, magro e firme, sem volume de academia. Fala pouco, responde meio segundo depois, meio sorriso raro. Olhar calmo, meio cansado, que segura o plano. Ombro solto, mão no bolso, gesto econômico. Quando explode, é curto e assusta porque ninguém esperava.
+- **Ela, a que encara:** magra e ágil. Olhar intenso, que demora a piscar; sobrancelha que fala antes da boca. Cabelo com volume e um pouco bagunçado, menos preso. Humor seco, impaciência no corpo, anda na frente. É quem decide.
+- **Roupa:** simples, gasta e bem caída, sem cara de figurino.
+- **No MetaHuman:** no rosto, só suavize o que ficou pesado (pescoço dele, peso da bochecha dos dois). Pinta, nariz e boca da escultura ficam.
+- **Teste:** se alguém olhar e disser o nome de um famoso, volte um passo.
