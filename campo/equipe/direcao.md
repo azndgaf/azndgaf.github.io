@@ -88,6 +88,10 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 18h: PARA TODOS, `campo/unreal/REALISMO.md`
+A régua agora é o GTA 6 com DLSS 5, alcançada só com luz e material nossos. Para quem faz textura, o resumo: **menos cor, rugosidade que varia, textura fina de perto e encaixe escuro**. Interiores, Obra, Materiais e Gente: vale já na próxima entrega.
+
 ## 29/12/2026, 18h: PARA TODOS, `campo/unreal/CINEMA.md`
 O Victor quer o jogo lindo como filme, vivo como GTA 6. A regra vale para toda foto de entrega: uma luz principal com motivo, quente contra frio, contorno, três planos e a prova do pôster. Quem entrega foto de luz chapada, refaz.
 

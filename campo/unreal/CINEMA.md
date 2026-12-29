@@ -3,17 +3,17 @@ Palavra do Victor, 29/12: "quero que o bgl seja lindo tipo filme da Netflix mesm
 
 E completou: **"não necessariamente cinema, mas tu me entendeu, quero obra de arte"**. O filme é a ferramenta; a meta é o jogador parar no meio da missão só para olhar.
 
-**Em uma frase:** luz e lente de filme, cor **viva** de São Paulo. Nem cinza de série, nem saturado de brinquedo.
+**Em uma frase (18h):** parecido com GTA 6 e o mais perto possível do que o olho vê. Luz com capricho, **cor contida e verdadeira**. Leia junto o `REALISMO.md`; se os dois discordarem, vale ele.
 
 ## 1. Primeiro a luz (vale 70%)
-Prova em `prontos/cinema/prova-rua.jpg`: o mesmo tratamento que deixou a Quitanda linda quase não muda a nossa rua. **Filtro não salva cena mal iluminada.** Todo quadro precisa de:
+**Filtro não salva cena mal iluminada.** Todo quadro precisa de:
 1. **Uma luz principal com motivo**: vitrine, poste, farol, letreiro. De lado ou por trás, nunca da câmera.
 2. **Quente contra frio.** Loja e poste velho em 2.700 a 3.200 K; céu, sombra e farol novo em 5.500 a 7.500 K. Nunca a rua inteira da mesma cor.
 3. **Contorno**: carro e gente se separam do fundo por um fio de luz. Carro preto em rua preta é erro.
 4. **Três planos**: algo escuro perto, o assunto, e fundo com luzes miúdas. O fim da rua **nunca é vazio**.
-5. **Ar que aparece**: névoa fina de chuva em volta do poste e do farol, cone suave. Neblina geral que apaga o preto, não.
+5. **Névoa só dentro da luz**: cone curto no poste e no farol. Neblina geral que apaga o preto, não.
 6. **O chão devolve a luz**: letreiro e lanterna esticados no asfalto. A lanterna acesa **pinta de vermelho** o chão atrás do carro; hoje não pinta.
-7. **Céu de cidade**: base alaranjada baixa, subindo para azul escuro, nuvem com textura. Cinza chapado, nunca.
+7. **Céu carvão**, quase preto e neutro, com um resto de claridade no horizonte. Cinza claro chapado, nunca.
 
 8. **Um detalhe que alguém fez com amor** em cada lugar: a casinha de palito, o gato no banquinho, a amarelinha no chão. É isso que separa obra de arte de cenário bem feito.
 
@@ -27,7 +27,7 @@ Prova em `prontos/cinema/prova-rua.jpg`: o mesmo tratamento que deixou a Quitand
 Câmera com peso: chega atrasada, assenta, respira. Nunca gira em volta do próprio centro como drone.
 
 ## 3. A cor
-`prontos/cinema/LUT_filme_noite.png` e `LUT_filme_dia.png`, 256×16, feitas por nós (`cor.py`). Importar como *Color LUT*, sem mip, sem compressão, *sRGB desligado*. *Color Grading LUT Intensity* **0,7**. Sombra levemente azul, luz levemente quente, laranja gritante contido, vermelho de lanterna continua vermelho.
+`prontos/cinema/LUT_filme_noite.png` e `LUT_filme_dia.png`, 256×16, feitas por nós (`cor.py`). Importar como *Color LUT*, sem mip, sem compressão, *sRGB desligado*. *Color Grading LUT Intensity* **0,7**. Refeitas às 18h: preto de verdade, cor contida (0,90), laranja gritante bem contido, sombra e luz neutras.
 Pós-processo, ponto de partida: *Bloom* padrão 0,5 a 0,7 (o de convolução é caro); *Film Grain* 0,15; *Vignette* 0,25; aberração cromática **zero**; sujeira na lente **zero**; *Motion Blur* 0,25. O jogador desliga grão, borrão e vinheta nas opções.
 **Exposição:** travada numa faixa estreita, para o preto continuar preto. Alvo do chão em `NOITE.md`.
 

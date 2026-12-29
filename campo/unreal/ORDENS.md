@@ -34,7 +34,8 @@ O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que
 ## PASSE DE CINEMA, 29/12, 18h: depois do elenco, junto com o chão molhado e a rua da Quitanda
 Leia `campo/unreal/CINEMA.md`: é a régua de beleza do jogo, pedida pelo Victor. Faça nesta ordem, uma foto antes e uma depois no **mesmo lugar**:
 **COMECE PELA CHUVA E PELO AR** (o Victor reclamou de novo às 17h49; já foi pedido quatro vezes e não saiu). Leia `prontos/chuva/CHUVA-E-AR.md` e iguale `prontos/chuva/alvo-rua.jpg`, na mesma câmera. **Apague a chuva atual e refaça do zero**, não ajuste a velha.
-1. A luz da rua (seção 1): poste com névoa fina e poça de luz quente, lanterna pintando o chão, céu com cor, luzes miúdas no fim da rua, contorno nos carros.
+**O alvo e as LUTs foram refeitos às 18h**: ar limpo, preto de verdade, menos cor. Puxe de novo e leia `campo/unreal/REALISMO.md`, com a tabela de sombra de contato e textura fina.
+1. A luz da rua (seção 1): poste com névoa só no cone, lanterna pintando o chão, céu carvão, luzes miúdas no fim da rua, contorno nos carros.
 2. A lente (seção 2) e a exposição travada.
 3. A LUT e o pós-processo (seção 3), por último. Se ficar bonito só com a LUT ligada, a luz ainda está errada.
 4. A prova do pôster: cinco lugares sorteados. Publique os cinco, inclusive os feios, com os quadros por segundo.
