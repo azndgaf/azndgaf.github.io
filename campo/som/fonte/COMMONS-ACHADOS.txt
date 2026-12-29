@@ -1,3 +1,5 @@
+0.6 | CC0 | 156064 marcolo91 bicycle-bell.wav | marcolo91 | Recording of a bicycle bell in Barcelona. It is a sound of the urban-scape we are recording for our last project in Sound Creation Laboratory (upf)
+2.9 | CC BY 3.0 | 186096 marcel-farres bicycle-bell.wav | marcel_farres | Sounding the bicycle bell. Recorded by a Zoom H2 in front of campus Poblenou UPF. Harmonic and relax sound. Audacity software used to introduces appearance and 
 137.1 | CC BY 3.0 | 2002-Honda-F20C.ogg | Tyler Riddle | A 2002 Honda F20C engine recorded with an Audio-Technica Proformance P735 in the engine bay routed to a M-Audio USB FastTrack 48khz 24bit capture device using R
 9.0 | CC BY-SA 4.0 | 225 Slant Six.ogg | Scheinwerfermann | Chrysler 225 slant-6 engine in 1965 Chrysler Valiant cranks, fires, idles high, idles medium, shuts off.
 43.8 | CC BY 3.0 | 255122 ylearkisto henkiloauto-lahto-asfaltilla-a-car-pulling-away-on-asphalt-lada-1500-combi-a-1981-model.wav | YleArkisto | Lada 1500 Combi, vm 1981. Meno autoon, ovi, käynnistys, lähtö, etääntyy. Äänitetty / Rec: Analoginen nauha, Nagra / Analog tape, Nagra Paikka/Place: Suomi / Fin
@@ -87,7 +89,9 @@
 431.7 | CC BY 3.0 | Audi TT RS - engine and exhaust sound (YouTube MH4ek7tBg6I).opus | Speedster Turbo Berlin (YouTube) | Audi TT RS engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Speedster Turbo Berlin on YouTube.
 119.7 | CC BY 3.0 | Audi TT with Fi Exhaust - engine and exhaust sound (YouTube -OGSXoT8spk).opus | FiExhaust (YouTube) | Audi TT with Fi Exhaust engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by FiExhaust on YouTube.
 60.9 | CC BY 3.0 | Austin Healey - engine and exhaust sound (YouTube Sry9AwH-3F0).opus | Supper Car (YouTube) | Austin Healey engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Supper Car on YouTube.
+70.2 | CC BY-SA 3.0 | Autos auf der Bundesautobahn 23 01.ogg | Huhu Uet | Autos auf der Bundesautobahn 23 bei Tornesch . Aufnahmegerät: Pronomic HR2 24Bit Wave/MP3 Recorder(48kHz, 320Kbps).
 8.0 | CC BY-SA 3.0 | Autostarten und wegfahren 01.ogg | Huhu Uet | Motor starten und wegfahren mit einem Dacia Logan MCV. Aufnahmegerät: Pronomic HR2 24Bit Wave/MP3 Recorder( 48kHz, 320Kbps) .
+12.1 | CC BY 3.0 | Avertisseur piétons Renault Zoe.opus | Erwin Lindsen | Extrait de l'avertisseur piétons ("faux bruit") de la Renault Zoe.
 140.7 | CC BY 3.0 | BMW 1 Series with modified exhaust - engine and exhaust sound (YouTube 44C2-A4LJoc).opus | TUCKER01 (YouTube) | BMW 1 Series with modified exhaust engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by TUCKER01 on YouTube.
 199.3 | CC BY 3.0 | BMW 330i - engine and exhaust sound (YouTube brjd2SF0OPM).opus | Foot to Pedal (YouTube) | BMW 330i engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Foot to Pedal on YouTube.
 88.8 | CC BY 3.0 | BMW 330i with Armytrix exhaust - engine and exhaust sound (YouTube 5PH9A0be6o8).opus | ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube) | BMW 330i with Armytrix exhaust engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by ARMYTRIX OFFICIAL SECOND CHANNEL on YouTu
@@ -134,10 +138,18 @@
 76.1 | CC BY 3.0 | BMW i8 - engine and exhaust sound (YouTube IzZtX5KCbvs).opus | Erwin Lindsen (YouTube) | BMW i8 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Erwin Lindsen on YouTube.
 89.0 | CC BY 3.0 | BMW i8 with Fi Exhaust - engine and exhaust sound (YouTube EDCl-C29ojQ).opus | FiExhaust (YouTube) | BMW i8 with Fi Exhaust engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by FiExhaust on YouTube.
 144.0 | CC BY 3.0 | BMW i8 with Fi Exhaust - engine and exhaust sound (YouTube z6QAtl7Fdvw).opus | Auto World (YouTube) | BMW i8 with Fi Exhaust engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Auto World on YouTube.
+3.0 | CC0 | Bell-ring.flac | qubodup | Just my bike's bell. Recorded using a Zoom H2.
 472.0 | CC BY 3.0 | Bentley Bentayga - engine and exhaust sound (YouTube OjhC7D9RT9M).opus | FOUR PIPES ONLY (YouTube) | Bentley Bentayga engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by FOUR PIPES ONLY on YouTube.
 74.8 | CC BY 3.0 | Bentley Bentayga with Fi Exhaust - engine and exhaust sound (YouTube cIFuFeWN0lU).opus | FiExhaust (YouTube) | Bentley Bentayga with Fi Exhaust engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by FiExhaust on YouTube.
 147.8 | CC BY 3.0 | Bentley Continental GT - engine and exhaust sound (YouTube -bw4NjaboM4).opus | GLITTER (YouTube) | Bentley Continental GT engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by GLITTER on YouTube.
 120.0 | CC BY 3.0 | Bentley Flying Spur - engine and exhaust sound (YouTube v13IJJNpR4g).opus | AfricaAuddyTech (YouTube) | Bentley Flying Spur engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by AfricaAuddyTech on YouTube.
+1.3 | CC BY 3.0 | Bicycle-bell-2.wav | KeyKrusher | Recorded my bicycle bell with and ipod touch 3g fitted with blue mikey 2 stereo mic and FiRe app. This is one of those simple free bells that are supplied with 
+0.8 | CC0 | Bicycle-bell-3.wav | Soundscape_Leuphana | A bicycle bell, recorded on the campus of the university Wave, 44.1kHz, 24bit, stereo Recording Device: Zoom H2 with y-capsule Low-Cut: yes (80Hz) Normalized to
+3.0 | CC BY 3.0 | Bicycle-bell.wav | Xampi8 | This sound was recorded in front of the university Pompeu Fabra, Campus Poblenou. Is the sound of a bicycle bell.
+7.1 | CC BY 3.0 | Bike-bell.wav | kklab5050 | point park
+1.7 | Public domain | Bizikletaren atzeko aldagailuaren soinua.wav | Claude | Bizikletaren atzeko aldagailuaren soinua
+1.7 | Public domain | Bizikletaren aurreko aldagailuaren soinua.wav | Claude | Bizikletaren aurreko aldagailuaren soinua
+1.8 | CC0 | Bsumusictech bike-bell.wav | bsumusictech | A short stereo recording of a bell typically found on bicycles. BB
 102.5 | CC BY 3.0 | Bugatti Chiron - engine and exhaust sound (YouTube BtBU0O3j ZE).opus | aTOz (YouTube) | Bugatti Chiron engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by aTOz on YouTube.
 110.9 | CC BY 3.0 | Bugatti EB110 - engine and exhaust sound (YouTube r1GoPGO j8w).opus | juliano silva (YouTube) | Bugatti EB110 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by juliano silva on YouTube.
 9.2 | CC BY-SA 3.0 | Bugatti Veyron Grand Sport.ogg | Edvvc | Bugatti Veyron Grand Sport pulling away from the start on the Friday of the Goodwood Festival of Speed hillclimb 2009
@@ -147,7 +159,12 @@
 151.9 | CC BY 3.0 | Cadillac CTS-V - engine and exhaust sound (YouTube Hy 3QD QdCg).opus | Whiep (YouTube) | Cadillac CTS-V engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Whiep on YouTube.
 117.9 | CC BY 3.0 | Cadillac DeVille - engine and exhaust sound (YouTube 3F5ktbb-zhs).opus | Zachary Petty (YouTube) | Cadillac DeVille engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Zachary Petty on YouTube.
 92.8 | CC BY 3.0 | Cadillac Series 62 - engine and exhaust sound (YouTube 85V7dXyucjY).opus | Clay Benson (YouTube) | Cadillac Series 62 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Clay Benson on YouTube.
+10.0 | CC BY-SA 4.0 | Campana clásica de bicicleta (sonido) 01.wav | Luisalvaz | Campana clásica de bicicleta
+34.1 | CC BY-SA 4.0 | Campana clásica de bicicleta (sonido) 02.wav | Luisalvaz | Campana clásica de bicicleta
+10.7 | CC BY-SA 4.0 | Campana clásica de bicicleta (sonido) 03.wav | Luisalvaz | Campana clásica de bicicleta
+20.9 | CC BY-SA 4.0 | Campana clásica de bicicleta (sonido) 04.wav | Luisalvaz | Campana clásica de bicicleta
 81.8 | Public domain | Cars passing over bridge.ogg | Dsw4 | This is an unedited field recording of cars passing by over a grated bridge.
+77.8 | CC BY-SA 4.0 | Catharus ustulatus - Swainson's Thrush XC563220.mp3 | jordan | :Added some noise reduction. Bird was in an evergreen along the trail near our house. Habitat is suburban neighborhood along a bicycle path. It sang for several
 210.1 | CC BY 3.0 | Chevrolet Bel Air - engine and exhaust sound (YouTube h2EslS4y9Ds).opus | DREAMGOATINC (YouTube) | Chevrolet Bel Air engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by DREAMGOATINC on YouTube.
 44.9 | CC BY 3.0 | Chevrolet Blazer - engine and exhaust sound (YouTube m5mJGRabz94).opus | Luciano's Classics (YouTube) | Chevrolet Blazer engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Luciano's Classics on YouTube.
 30.7 | CC BY 3.0 | Chevrolet Camaro Z28 - engine and exhaust sound (YouTube b4ruFRha5dI).opus | Luciano's Classics (YouTube) | Chevrolet Camaro Z28 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Luciano's Classics on YouTube.
@@ -178,6 +195,28 @@
 128.7 | CC BY 3.0 | Cupra León - engine and exhaust sound (YouTube 86 nyQ-r9No).opus | Calvin MotorSport (YouTube) | Cupra León engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Calvin MotorSport on YouTube.
 64.7 | CC BY 3.0 | Datsun 240Z - engine and exhaust sound (YouTube onKs-1u-Aeo).opus | Played N Faved - Sound Effects & Stock Footage (YouTube) | Datsun 240Z engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Played N Faved - Sound Effects & Stock Footage on YouTube.
 342.0 | CC BY 3.0 | Datsun 280Z - engine and exhaust sound (YouTube 7Pi9iqSjA M).opus | backpain4 (YouTube) | Datsun 280Z engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by backpain4 on YouTube.
+1.3 | CC BY-SA 4.0 | De-ADFC 01 (fcm).ogg | Frank C. Müller, Frankfurt am Main | "ADFC", gesprochen von Frank C. Müller, männlich, Muttersprache Deutsch, Südwestdeutschland
+1.6 | CC BY-SA 4.0 | De-Fahrrad2.ogg | Jeuwre | Pronunciation recording of German noun "Fahrrad", IPA: /ˈfaːɐ̯ˌʁaːt/. Male voice, recorded by native German speaker from Berlin, Germany.
+2.2 | CC BY-SA 4.0 | De-Fahrradpumpe.ogg | Jeuwre | pronunciation recording
+2.3 | CC BY-SA 4.0 | De-Fahrradständer.ogg | Jeuwre | Pronunciation recording of German noun "Fahrradständer", IPA: /ˈfaːɐ̯ʁaːtˌʃtɛndɐ/. Male voice, recorded by native German speaker from Berlin, Germany.
+2.4 | CC BY-SA 4.0 | De-Felgenbremse2.ogg | Jeuwre | Pronunciation recording of German noun "Felgenbremse", IPA: /ˈfɛlɡŋ̩ˌbʁɛmzə/. Male voice, recorded by native German speaker from Berlin, Germany.
+1.4 | CC BY-SA 4.0 | De-Fixie.ogg | Jeuwre | pronunciation recording
+2.2 | CC BY-SA 4.0 | De-Hollandfahrrad.ogg | Jeuwre | pronunciation recording
+2.0 | CC BY-SA 4.0 | De-Hollandrad.ogg | Jeuwre | pronunciation recording
+1.1 | CC BY-SA 4.0 | De-Kettenschaltung 01 (fcm).ogg | Frank C. Müller, Frankfurt am Main | "Kettenschaltung", gesprochen von Frank C. Müller, männlich, Muttersprache Deutsch, Südwestdeutschland
+2.1 | CC BY-SA 4.0 | De-Kettenschloss.ogg | Jeuwre | pronunciation recording
+2.0 | CC BY-SA 4.0 | De-Klapprad.ogg | Jeuwre | Pronunciation recording of German noun "Klapprad", IPA: /ˈklapˌʁaːt/. Male voice, recorded by native German speaker from Berlin, Germany.
+2.5 | CC BY-SA 4.0 | De-Lastenfahrrad.ogg | Jeuwre | Pronunciation recording of German noun "Lastenfahrrad", IPA: /ˈlastn̩ˌfaːɐ̯ʁaːt/. Male voice, recorded by native German speaker from Berlin, Germany.
+2.1 | CC BY-SA 4.0 | De-Leihfahrrad.ogg | Jeuwre | Pronunciation recording of German noun "Leihfahrra", IPA: /ˈlaɪ̯ˌfaːɐ̯ʁaːt/. Male voice, recorded by native German speaker from Berlin, Germany.
+2.3 | CC BY-SA 4.0 | De-Lenkertasche.ogg | Jeuwre | Pronunciation recording of German noun "Lenkertasche", IPA: /ˈlɛŋkɐˌtaʃə/. Male voice, recorded by native German speaker from Berlin, Germany.
+2.1 | CC BY-SA 4.0 | De-Lenkstange.ogg | Jeuwre | Pronunciation recording of German noun "Lenkstange", IPA: /ˈlɛŋkˌʃtaŋə/. Male voice, recorded by native German speaker from Berlin, Germany.
+0.9 | CC BY-SA 4.0 | De-Nabe 01 (fcm).ogg | Frank C. Müller, Frankfurt am Main | "Nabe", gesprochen von Frank C. Müller, männlich, Muttersprache Deutsch, Südwestdeutschland
+1.4 | CC BY-SA 4.0 | De-Nabenschaltung 01 (fcm).ogg | Frank C. Müller, Frankfurt am Main | "Nabenschaltung", gesprochen von Frank C. Müller, männlich, Muttersprache Deutsch, Südwestdeutschland
+2.4 | CC BY-SA 4.0 | De-Polizeifahrrad.ogg | Jeuwre | pronunciation recording
+2.0 | CC BY-SA 4.0 | De-Stützrad.ogg | Jeuwre | pronunciation recording
+2.3 | CC BY-SA 4.0 | De-Tretkurbel.ogg | Jeuwre | Pronunciation recording of German noun "Tretkurbel", IPA: /ˈtʁeːtˌkʊʁbl̩/. Male voice, recorded by native German speaker from Berlin, Germany.
+2.0 | Public domain | De-at-Felgenbremse.ogg | Priwo | Pronunciation of the word "Felgenbremse" in German, male speaker from Austria
+2.3 | Public domain | De-at-Gabel.ogg | Priwo | Pronunciation of the word "Gabel" in German, male speaker from Austria
 56.5 | CC BY 3.0 | DeLorean DMC-12 - engine and exhaust sound (YouTube 6Icm0zMDP4M).opus | Scott Schiller (YouTube) | DeLorean DMC-12 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Scott Schiller on YouTube.
 218.3 | CC BY 3.0 | Dodge Coronet - engine and exhaust sound (YouTube etYSBsOh3VE).opus | chickinsaw (YouTube) | Dodge Coronet engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by chickinsaw on YouTube.
 126.3 | CC BY 3.0 | Dodge Dart - engine and exhaust sound (YouTube UxuDa-Vs670).opus | ELLOSEE (YouTube) | Dodge Dart engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by ELLOSEE on YouTube.
@@ -355,6 +394,7 @@
 91.8 | CC BY 3.0 | Land Rover Defender with Fi Exhaust - engine and exhaust sound (YouTube WBXa7ncTz1A).opus | FiExhaust (YouTube) | Land Rover Defender with Fi Exhaust engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by FiExhaust on YouTube.
 57.6 | CC BY 3.0 | Land Rover Discovery - engine and exhaust sound (YouTube Hlmo1mDYs3M).opus | Electric Auto Sport (YouTube) | Land Rover Discovery engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Electric Auto Sport on YouTube.
 6.5 | CC BY-SA 4.0 | Launching sound Challenger.ogg | Axepas12 | Son du démarrage de la Challenger Hellcat
+41.8 | CC BY-SA 4.0 | Learn Morse code by sound - Lesson 12 drill 3.ogg | AhmadMeer | Morse code practice audio for the Wikiversity course Learn Morse code by sound, Lesson 12. Content: COUNTRY,HARBOUR,BICYCLE,LANTERN,POSTMAN,THUNDER. Speeds and 
 66.5 | CC BY 3.0 | Lexus GS F - engine and exhaust sound (YouTube AP2aZpKx2Fw).opus | Javier Mota (YouTube) | Lexus GS F engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Javier Mota on YouTube.
 15.0 | CC BY-SA 4.0 | Lexus IS-F dynamometer 2UR-GSE (2008).ogg | Altair78 | IS-F on dynamometer at Taste of Lexus
 173.1 | CC BY 3.0 | Lexus IS300 - engine and exhaust sound (YouTube 686ZpNvX1sY).opus | Mathieu Bernier (YouTube) | Lexus IS300 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Mathieu Bernier on YouTube.
@@ -404,6 +444,11 @@
 12.3 | CC BY-SA 3.0 | McLaren MP4-12C.ogg | Edvvc | McLaren MP4-12C (2011) pulling away from the start on the Saturday of the Goodwood Festival of Speed hillclimb 2010
 137.0 | CC BY 3.0 | McLaren P1 - engine and exhaust sound (YouTube M1xuT1ue10c).opus | Alfisti J (YouTube) | McLaren P1 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Alfisti J on YouTube.
 185.9 | CC BY 3.0 | McLaren P1 - engine and exhaust sound (YouTube Z6JYvh9rKSc).opus | SOL - Supercars of London (YouTube) | McLaren P1 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by SOL - Supercars of London on YouTube.
+3316.9 | CC BY 4.0 | Medea Vox (IA medea vox-14).mp3 | Medea, Malmö University | Medea Vox is an academic podcast by and with scholars. The focus is on media, design and public engagement (and a wide range of other topics). Medea is a transd
+4621.2 | CC BY 4.0 | Medea Vox (IA medea vox-16).mp3 | Medea, Malmö University | Medea Vox is an academic podcast by and with scholars. The focus is on media, design and public engagement (and a wide range of other topics). Medea is a transd
+1868.8 | CC BY 4.0 | Medea Vox (IA medea vox-23).mp3 | Medea, Malmö University | Medea Vox is an academic podcast by and with scholars. The focus is on media, design and public engagement (and a wide range of other topics). Medea is a transd
+3463.4 | CC BY 4.0 | Medea Vox (IA medea vox-25).mp3 | Medea, Malmö University | Medea Vox is an academic podcast by and with scholars. The focus is on media, design and public engagement (and a wide range of other topics). Medea is a transd
+2325.3 | CC BY 4.0 | Medea Vox (IA medea vox-26).mp3 | Medea, Malmö University | Medea Vox is an academic podcast by and with scholars. The focus is on media, design and public engagement (and a wide range of other topics). Medea is a transd
 63.4 | CC BY 3.0 | Mercedes-Benz 190E - engine and exhaust sound (YouTube hqtXFWBBU64).opus | Luciano's Classics (YouTube) | Mercedes-Benz 190E engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Luciano's Classics on YouTube.
 83.7 | CC BY 3.0 | Mercedes-Benz 560 SEL (W126) - engine and exhaust sound (YouTube oZfxiIetpJ4).opus | MEC DESIGN (YouTube) | Mercedes-Benz 560 SEL (W126) engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by MEC DESIGN on YouTube.
 41.0 | CC BY 3.0 | Mercedes-Benz A 250 (W177) with Fi Exhaust system - engine and exhaust sound (YouTube CANln710xJs).opus | FiExhaust (YouTube) | Mercedes-Benz A 250 (W177) with Fi Exhaust system engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by FiExhaust on YouTube.
@@ -474,6 +519,7 @@
 42.3 | CC BY 3.0 | Opel Omega B 3.0 V6 - engine and exhaust sound (YouTube pK-1MhnSEuk).opus | SzPHamer (YouTube) | Opel Omega B 3.0 V6 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by SzPHamer on YouTube.
 31.0 | CC BY 3.0 | Opel Zafira A OPC - engine and exhaust sound (YouTube g4a9J7M6REo).opus | Lustrzane Auto (YouTube) | Opel Zafira A OPC engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Lustrzane Auto on YouTube.
 4.0 | Public domain | Open Corsa E model 2014 engine startup sound.ogg | MKFI | Open Corsa E model 2014 engine startup sound.
+5.0 | Public domain | Open Corsa E model 2014 parking sensor sound.oga | MKFI | Open Corsa E model 2014 parking sensor sound.
 67.1 | CC BY 3.0 | Pagani Huayra - engine and exhaust sound (YouTube FbglaI pVV8).opus | TvdL Films (YouTube) | Pagani Huayra engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by TvdL Films on YouTube.
 13.1 | CC BY-SA 3.0 | Pagani Zonda Roadster F.ogg | Edvvc | Pagani Zonda Roadster F pulling away from the start on the Saturday of the Goodwood Festival of Speed hillclimb 2010
 17.7 | CC BY-SA 3.0 | Parkhaus Einsteigen und wegfahren 01.ogg | Huhu Uet | Einsteigen, Motor starten und wegfahren mit einem Dacia Logan MCV. Aufnahmegerät: Pronomic HR2 24Bit Wave/MP3 Recorder(48kHz, 320Kbps).
@@ -547,6 +593,7 @@
 72.9 | CC BY 3.0 | Renault Mégane RS - engine and exhaust sound (YouTube TplQIptv-ME).opus | Electric Auto Sport (YouTube) | Renault Mégane RS engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Electric Auto Sport on YouTube.
 43.8 | CC BY 3.0 | Renault Mégane RS - engine and exhaust sound (YouTube peJRdGfL9n0).opus | gt moderne/classic (YouTube) | Renault Mégane RS engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by gt moderne/classic on YouTube.
 36.0 | CC BY 3.0 | Renault Twingo (2002) - engine and exhaust sound (YouTube 1iwuiuqE2QY).opus | Sound Effects HD Indie Studios (YouTube) | Renault Twingo (2002) engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Sound Effects HD Indie Studios on YouTube.
+1.3 | CC0 | Rotating-bicycle-bell.wav | AntumDeluge | A child's rotating bicycle bell
 45.2 | CC BY 3.0 | Rover Mini - engine and exhaust sound (YouTube ZHldlI5F9Io).opus | Luciano's Classics (YouTube) | Rover Mini engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Luciano's Classics on YouTube.
 23.7 | Public domain | Scirocco r 0.ogg | myvolkswagen | Title Scirocco R Artist myvolkswagen Original mp3 data Length:0:24 minutes (374.33 KB) Format:MP3 Mono 44kHz 128Kbps (CBR) User tags Auto, Fahrzeug, individual,
 259.0 | CC BY 3.0 | Seat Ibiza - engine and exhaust sound (YouTube nfhooHn6Mqw).opus | Dj BBL (YouTube) | Seat Ibiza engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Dj BBL on YouTube.
@@ -561,6 +608,7 @@
 81.4 | CC BY 3.0 | Skoda Felicia - engine and exhaust sound (YouTube WYDhFlVmC2Y).opus | Roman Weber (YouTube) | Skoda Felicia engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Roman Weber on YouTube.
 83.7 | CC BY 3.0 | Skoda Superb - engine and exhaust sound (YouTube 6udLh9p8gPM).opus | Speed MAX (YouTube) | Skoda Superb engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Speed MAX on YouTube.
 10.5 | CC BY-SA 4.0 | Son stratus 2L.ogg | Axepas11 | Dodge Stratus 2.0l sound
+17.0 | CC BY-SA 3.0 | Spectrogram bicycle.OGG | Quistnix | Software-generated sound using an image of a bicycle as input. Generated by self-made software, based on a Labview platform. The spectrogram when viewed in the 
 10.5 | CC BY-SA 3.0 | Spyker C8 Aileron recorded2010.ogg | Edvvc | Spyker C8 Aileron pulling away from the start on the Saturday of the Goodwood Festival of Speed hillclimb 2010
 11.3 | CC BY-SA 3.0 | Spyker C8 Aileron.ogg | Edvvc | Spyker C8 Aileron pulling away from the start on the Friday of the Goodwood Festival of Speed hillclimb 2009
 387.0 | CC BY 3.0 | Subaru BRZ - engine and exhaust sound (YouTube YtkrB7Hcv7A).opus | M4C477 (YouTube) | Subaru BRZ engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by M4C477 on YouTube.
@@ -580,6 +628,8 @@
 7.7 | CC BY-SA 3.0 | Tramontana R.ogg | Edvvc | 2009 Tramontana R pulling away from the start on the Friday of the Goodwood Festival of Speed hillclimb 2009
 72.4 | CC BY 3.0 | Triumph GT6 - engine and exhaust sound (YouTube swbJtRtJMF0).opus | Luciano's Classics (YouTube) | Triumph GT6 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Luciano's Classics on YouTube.
 11.4 | CC BY-SA 3.0 | Triumph-I6 engine.ogg | Netlore | This is a short recording of a Triumph 6 cylinder engine running.
+111.0 | CC BY-SA 3.0 | Turdus merula - Common Blackbird XC125792.ogg | Dan Stowell | :Blackbird in some trees by a lake in Rennes, about 6m from me, on a mild evening. It hopped from tree to tree occasionally, a bit wary of me. Some wind noise i
+14.5 | Public domain | USSR bicycle 2T engine D-4.wav | Віктор Ходєєв /Viktor Khodyeyev | The sound of USSR two-stroke auxiliary bicycle engine D-4, 1956
 8.9 | CC BY-SA 3.0 | Vauxhall VXR8 Bathurst S.ogg | Edvvc | 2009 Vauxhall VXR8 Bathurst S pulling away from the start on the Friday of the Goodwood Festival of Speed hillclimb 2009
 32.2 | CC BY 3.0 | Vauxhall Vectra - engine and exhaust sound (YouTube 1lsSO9cxLO0).opus | Stomanata93 (YouTube) | Vauxhall Vectra engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Stomanata93 on YouTube.
 68.6 | CC BY 3.0 | Volkswagen Beetle 1300 (1972) - engine and exhaust sound (YouTube 6eRGDPTtxYI).opus | LUNI Classic Cars (YouTube) | Volkswagen Beetle 1300 (1972) engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by LUNI Classic Cars on YouTube.
@@ -604,8 +654,11 @@
 123.9 | CC BY 3.0 | Volvo XC60 - engine and exhaust sound (YouTube qBb4y9f2dNk).opus | Erwin Lindsen (YouTube) | Volvo XC60 engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Erwin Lindsen on YouTube.
 43.8 | CC BY 3.0 | Volvo XC60 with Fi Exhaust - engine and exhaust sound (YouTube wIZH4a6pyC0).opus | FiExhaust (YouTube) | Volvo XC60 with Fi Exhaust engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by FiExhaust on YouTube.
 28.4 | CC BY 4.0 | WWS Policevanpassingby.ogg | Work With Sounds / Werstas | Volkswagen Transporter Made in 2010. Registered to eight policemen. In the back there is a cage for four to transport detainees and intoxicated.  Sounds were re
+64.2 | CC BY 4.0 | WWS Thetyreisdeflated.ogg | Work With Sounds / La Fonderie | The tyre is deflated so that it can be handled.  BikeEmotion is a bicycle shop in Uccle. Geert Heugebart took over this shop in 2011 and is responsible for the 
+60.6 | CC BY 4.0 | WWS UltrasonicCleaner.ogg | Work With Sounds / Werstas | The ultrasonic washing is based on high-frequency sound vibrations, which cause strong cavitation in liquid. Microscopic cavitation bubbles implode on the surfa
 54.8 | CC BY 4.0 | WWS VolkswagenBeetle8211engine.ogg | Work With Sounds / Technical Museum of Slovenia | The Volkswagen Beetle in the recording is the property of Anja Tomažin from Ljubljana who affectionately calls him ‘Carlos’. This is the story Anja told us: "Ca
 22.5 | CC BY 4.0 | WWS VolkswagenBeetle8211horn.ogg | Work With Sounds / Technical Museum of Slovenia | The Volkswagen Beetle in the recording is the property of Anja Tomažin from Ljubljana who affectionately calls him ‘Carlos’. This is the story Anja told us: "Ca
+340.0 | CC BY 4.0 | WWS Warningsignal.ogg | Work With Sounds / Torsten Nilsson | A bicycle, a couple of cars and pedestrians all passing the corner of Tunnbindargatan och Sandgatan in Norrköping, Sweden. People talking in different languages
 19.8 | CC BY 4.0 | Zero car Toyota Corolla 1600 GT 2 Door AE86 Jyväskylän Talviralli 2023 Kuohu.opus | Antti Leppänen | Zero car Toyota Corolla 1600 GT 2 Door AE86 of Jonne Halttunen at Kuohu stage of 2023 Jyväskylän Talviralli
 434.5 | CC BY 3.0 | Škoda Octavia - engine and exhaust sound (YouTube FhTMFcVZuWI).opus | Acoustikarium (YouTube) | Škoda Octavia engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Acoustikarium on YouTube.
 228.5 | CC BY 3.0 | Škoda Octavia RS - engine and exhaust sound (YouTube dJHz8MF8eXw).opus | Ultravihlop (YouTube) | Škoda Octavia RS engine and exhaust sound (start-up, revving or acceleration). Audio track of a video by Ultravihlop on YouTube.
