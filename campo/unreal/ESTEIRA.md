@@ -24,7 +24,7 @@ A Quitanda fica no 100. **Subindo até a avenida faltam 86 metros.**
 | 24 a -20 | **O cruzamento Augusta com Paulista** (Materiais no chão, Cidade na base) | |
 
 Depois: a Paulista do cruzamento até o MASP. **Falta base entre o 191 e o 545**; o levantamento de rua já existe em `campo/paulista.json`.
-**Interior de verdade, na ordem:** Panificadora, Farmácia, Galeria. As outras lojas: porta de aço baixada ou vitrine funda de verdade, nunca vidro chapado.
+**Interior de verdade, na ordem:** Panificadora, Farmácia, Galeria. A ficha de cada comércio está em `campo/cidade/COMERCIOS.md`; quem faz é o **Interiores 3**, novo na equipe. As outras lojas: porta de aço baixada ou vitrine funda de verdade, nunca vidro chapado.
 
 ## Carros no nível dos interiores
 "O nível de detalhe pros carros também, seguindo à risca os interiores." Um por vez, do lado de dentro e do lado de fora, com história: Dano faz o **Tor Quintal**, Catálogo faz o **Cidadão**. A régua: foto a 40 cm do painel, do banco, da maçaneta e da roda, ao lado da foto da Quitanda.
