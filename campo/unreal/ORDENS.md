@@ -120,7 +120,7 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 
 **5. Cada coisa soa pelo que é:** `campo/som/MATERIAIS.md`. Um Material Físico por linha da tabela, ligado ao evento de colisão do Chaos, com uma MetaSound só que recebe material, força e massa. Comece com o que já existe em `arquivos/impacto/`, `batida/peca-cai` e `vidro`; o banco completo chega em `arquivos/material/`.
 
-**6. Entrar e sair do carro de verdade.** O Victor olhou o teste e não viu animação nenhuma: hoje o F troca o boneco de lugar? **Se for isso, é este o conserto que mais muda o jogo.** Está pronta em `exporta/anima/` (`LEIA.md` e `carro.json`).
+**6. Entrar e sair do carro de verdade.** **ESPERE: o Victor reprovou o clipe `exporta/anima/` (mão torta). Não importe.** Faça agora só o que não depende dele: andar até a porta, porta abrindo **para fora** pela dobradiça, som, cancelar, câmera. O movimento virá de captura de gente de verdade, numa pasta local, que **nunca vai para o GitHub**; aviso aqui. O Victor olhou o teste e não viu animação nenhuma: hoje o F troca o boneco de lugar? **Se for isso, é este o conserto que mais muda o jogo.** Está pronta em `exporta/anima/` (`LEIA.md` e `carro.json`).
    - Importe `carro-m.glb`, faça o IK Retargeter para o boneco atual e, depois, para o MetaHuman.
    - **Apertou F:** ele anda até o ponto da porta (até 3 m, contornando o carro), e só então começa, ajustado com Motion Warping à maçaneta daquele carro. Porta abre pela curva do `carro.json`, no mesmo tempo da mão.
    - **Mão por IK** no que o `contatos` diz: maçaneta, borda da porta, puxador, volante. Dirigindo, as duas no aro, acompanhando o giro.
