@@ -1,0 +1,128 @@
+Name,Nome,Grupo,MassaKg,TamXcm,TamYcm,TamZcm,Maos,Modo,Jeito,Material,Dureza,LevantaS,ArremessoMs,Cd,AreaM2,QuebraJ,QuebraN,AmassaJ,ModoQuebra,DorCorpo,DorCabeca,TemMalha
+arroz_5kg,Arroz Dois Compadres 5 kg,mercadoria,5.03,26.1,10.3,36.0,2,pega,peito,saco,0.25,0.6,5.83,1.05,0.0395,123.361,9869,-1,rasga e espalha,2,2,1
+acucar_5kg,Açúcar Engenho Novo 5 kg,mercadoria,5.03,23.2,10.5,33.0,2,pega,peito,saco,0.3,0.6,5.83,1.05,0.0339,123.361,9869,-1,rasga e espalha,2,3,1
+refrigerante_2l,Guaraci 2 L,mercadoria,2.13,10.5,10.5,33.0,1,pega,lado,plastico_mole,0.5,0.43,11.6,0.8,0.0201,83.581,8358,-1,racha e esguicha em jato,2,3,1
+papel_higienico,Papel higiênico Folgado,mercadoria,0.45,30.0,20.0,20.0,2,pega,peito,saco,0.02,0.3,13.39,1.05,0.04,-1,-1,-1,amassa e volta,1,1,1
+feijao_kg,Feijão Panela Preta 1 kg,mercadoria,1.01,13.0,7.1,19.0,1,pega,ombro,saco,0.3,0.35,15.07,1.05,0.0119,24.77,1982,-1,rasga e espalha,2,3,1
+farinha_trigo_kg,Farinha Quebra-Torto 1 kg,mercadoria,1.01,11.1,8.1,17.0,1,pega,ombro,papelao,0.25,0.35,15.07,1.05,0.0104,15.853,2114,-1,rasga e solta pó,2,2,1
+sabao_po_kg,Sabão em pó Lavadeira,mercadoria,1.05,16.0,6.0,23.0,1,pega,ombro,papelao,0.35,0.35,14.88,1.05,0.015,16.481,2197,-1,rasga e solta pó,2,3,1
+agua_sanitaria,Água sanitária Pinho Velho,mercadoria,1.08,8.5,8.5,25.0,1,pega,ombro,plastico_mole,0.5,0.36,14.75,0.8,0.0124,31.784,5297,-1,racha e derrama,2,3,1
+cafe_po_500,Café Madrugadeiro 500 g,mercadoria,0.51,11.5,6.4,17.5,1,pega,ombro,papelao,0.45,0.3,18.1,1.05,0.0097,8.005,1067,-1,rasga e solta pó,2,3,1
+macarrao_500,Macarrão Domingo 500 g,mercadoria,0.505,9.5,4.7,26.0,1,pega,ombro,saco,0.4,0.3,18.14,1.05,0.0103,5.449,1211,-1,esfarela dentro,2,3,1
+detergente,Detergente Unha e Carne,mercadoria,0.54,6.2,4.6,21.0,1,pega,ombro,plastico_mole,0.5,0.31,17.86,1.05,0.0064,15.892,2649,-1,racha e derrama,2,3,1
+amaciante_2l,Amaciante Lavadeira 2 L,mercadoria,2.09,13.0,9.1,28.0,2,pega,peito,plastico_duro,0.5,0.43,8.41,1.05,0.0184,61.509,10252,-1,racha e derrama,2,3,1
+extrato_tomate,Extrato de tomate Domingo,mercadoria,0.39,7.5,7.5,11.0,1,pega,ombro,lata,0.95,0.29,19.14,0.8,0.0055,7.652,3061,-1,"amassa, não abre",2,4,1
+oleo_900,Óleo Girândola 900 ml,mercadoria,0.85,7.8,7.8,25.0,1,pega,ombro,plastico_mole,0.5,0.34,15.87,0.8,0.0113,50.031,4002,-1,racha e esguicha,2,3,1
+sabao_barra,Sabão em barra Lavadeira,mercadoria,0.541,20.0,5.0,5.5,1,pega,ombro,plastico_duro,0.8,0.31,17.85,1.05,0.0059,15.922,10615,-1,"marca, não quebra",2,4,1
+multiuso,Multiuso Pinho Velho,mercadoria,0.54,7.0,5.1,23.0,1,pega,ombro,plastico_mole,0.5,0.31,17.86,1.05,0.0078,15.892,2649,-1,racha e derrama,2,3,1
+biscoito_maisena,Bolacha maisena Rebouças,mercadoria,0.2,16.6,6.5,6.2,1,pega,ombro,saco,0.25,0.26,21.24,1.05,0.0063,2.158,480,-1,esfarela dentro,1,1,1
+biscoito_recheado,Bolacha recheada Rebouças,mercadoria,0.14,19.1,6.3,6.2,1,pega,ombro,saco,0.25,0.25,22.06,1.05,0.0069,1.511,336,-1,esfarela dentro,1,1,1
+pao_de_forma,Pão de forma,mercadoria,0.5,25.1,11.7,12.0,2,pega,peito,saco,0.03,0.3,13.09,1.05,0.0184,-1,-1,-1,amassa e volta,1,1,1
+ovos_duzia,"Ovos, 1 dúzia",mercadoria,0.71,25.1,11.2,7.0,1,pega,ombro,plastico_mole,0.15,0.32,16.68,1.05,0.0134,2.09,418,-1,quebra os de baixo,2,2,1
+agua_500,Água Itororó 510 ml,mercadoria,0.53,6.6,6.6,22.0,1,pega,ombro,plastico_mole,0.5,0.31,17.94,0.8,0.0083,31.196,2496,-1,racha e esguicha,2,3,1
+cerveja_lata,Cambuci lata,mercadoria,0.367,6.6,6.6,12.2,1,pega,ombro,lata,0.9,0.29,19.36,0.8,0.0051,9.001,3000,-1,amassa; na quina fura e esguicha,2,4,1
+refrigerante_lata,Guaraci lata,mercadoria,0.377,6.6,6.6,12.2,1,pega,ombro,lata,0.9,0.29,19.26,0.8,0.0051,9.246,3082,-1,amassa; na quina fura e esguicha,2,4,1
+leite_litro,Leite Bom Pasto 1 L,mercadoria,1.06,7.1,7.0,20.0,1,pega,ombro,papelao,0.5,0.36,14.84,1.05,0.0083,16.638,2377,-1,amassa; na quina abre e derrama,2,3,1
+margarina_250,Margarina Braba 250 g,mercadoria,0.265,9.7,9.7,7.0,1,pega,ombro,plastico_mole,0.6,0.27,20.45,0.8,0.0057,3.899,975,-1,tampa solta,1,3,1
+manteiga_200,Manteiga Braba 200 g,mercadoria,0.215,8.7,8.7,7.0,1,pega,ombro,plastico_mole,0.65,0.26,21.05,0.8,0.0049,3.164,791,-1,tampa solta,1,3,1
+tomate,Tomate,fruta,0.117,6.6,6.7,5.7,1,pega,ombro,saco,0.12,0.25,22.41,0.5,0.003,1.377,230,-1,esmaga,1,1,1
+batata,Batata,fruta,0.128,7.9,5.8,5.2,1,pega,ombro,saco,0.6,0.25,22.24,0.5,0.0029,4.395,1256,-1,racha,1,2,1
+cebola,Cebola,fruta,0.134,7.0,7.1,7.1,1,pega,ombro,saco,0.5,0.25,22.15,0.5,0.0037,4.601,1315,-1,racha,1,2,1
+alho,Cabeça de alho,fruta,0.0459,5.5,4.8,5.3,1,pega,ombro,saco,0.35,0.25,23.57,0.5,0.002,1.576,450,-1,racha,0,0,1
+banana,Penca de 6 bananas,fruta,0.868,13.4,20.7,9.8,1,pega,ombro,saco,0.15,0.34,15.77,0.9,0.0153,10.218,1703,-1,esmaga,2,2,1
+laranja,Laranja,fruta,0.179,7.4,7.5,6.9,1,pega,ombro,saco,0.45,0.25,21.52,0.5,0.004,6.146,1756,-1,racha,1,2,0
+limao,Limão,fruta,0.0841,5.6,5.6,5.9,1,pega,ombro,saco,0.5,0.25,22.92,0.5,0.0024,2.888,825,-1,racha,1,2,0
+maca,Maçã,fruta,0.127,7.0,7.1,6.2,1,pega,ombro,saco,0.55,0.25,22.26,0.5,0.0034,4.361,1246,-1,racha,1,2,0
+mamao,Mamão,fruta,1.479,12.4,24.0,11.5,1,pega,ombro,saco,0.2,0.39,13.28,0.5,0.0179,17.411,2902,-1,esmaga,2,2,0
+melancia,Melancia,fruta,8.711,24.8,31.0,23.2,2,pega,balanco,saco,0.4,0.77,4.53,0.5,0.0516,60,10000,-1,esmaga,3,4,0
+abacaxi,Abacaxi,fruta,1.07,21.5,17.6,30.6,1,pega,ombro,saco,0.55,0.36,14.8,0.9,0.0394,36.738,10497,-1,racha,2,3,0
+alface,Pé de alface,fruta,0.3,24.5,27.0,13.6,1,pega,ombro,saco,0.02,0.28,20.05,1.0,0.034,26.487,1766,-1,despedaça,1,1,0
+caixote_vazio,Caixote de feira vazio,mobiliário,2.797,70.0,32.8,22.0,2,pega,peito,madeira,0.85,0.48,7.49,1.0,0.1139,110,27500,-1,solta ripa,3,4,0
+caixote_estoque,"Caixote do estoque, vazio",mobiliário,3.255,45.0,59.8,22.0,2,pega,peito,madeira,0.85,0.5,7.04,1.0,0.1249,110,27500,-1,solta ripa,3,4,0
+caixote_banca,"Caixote da banca, cheio",mobiliário,12.073,74.0,41.8,17.0,2,pega,balanco,madeira,0.85,0.9,3.89,1.0,0.1265,110,27500,-1,solta ripa,3,4,0
+sacola,"Sacola plástica, vazia",mobiliário,0.006,23.2,12.7,30.6,1,pega,ombro,saco,0,0.25,24,1.3,0.0348,-1,-1,-1,nada,0,0,1
+caixa_registradora,Caixa com monitor,mobiliário,6.5,38.0,36.0,48.0,2,pega,peito,plastico_duro,0.8,0.67,5.19,1.0,0.123,51.012,34008,-1,"tela trinca, gabinete racha",3,4,0
+balanca,Balança de ponteiro com prato,mobiliário,7,30.4,30.4,34.4,2,pega,peito,ferro,0.95,0.69,5.02,1.0,0.0754,-1,-1,-1,marca a tinta,3,4,0
+maquininha,Maquininha de cartão,mobiliário,0.3,7.8,17.0,3.6,1,pega,ombro,plastico_duro,0.8,0.28,20.05,1.0,0.0055,2.354,1569,-1,"tela trinca, gabinete racha",2,4,0
+baleiro,Baleiro de balcão,mobiliário,1.3,21.0,23.0,22.0,2,pega,peito,plastico_duro,0.6,0.37,9.99,1.0,0.0363,12.753,8502,-1,racha e espalha o que tem dentro,2,4,0
+vaso,Vaso de barro com espada-de-são-jorge,mobiliário,5.4,21.0,21.0,16.0,2,pega,peito,garrafa,0.95,0.62,5.64,1.0,0.0278,26.487,26487,-1,quebra em cacos e solta terra,3,4,0
+magrela,"Magrela, a bicicleta",rua,15,177.1,63.8,103.5,2,pega,balanco,ferro,0.9,1.01,3.5,1.0,0.2415,-1,-1,-1,marca a tinta,3,4,1
+garrafa_da_magrela,Garrafinha da Magrela,rua,0.33,7.1,7.1,15.8,1,pega,ombro,plastico_mole,0.4,0.28,19.74,0.8,0.0069,19.424,1554,-1,racha e esguicha,1,2,1
+magrela_roda_f,Roda da frente da Magrela,rua,1.9,67.5,13.2,67.5,1,pega,lado,borracha,0.7,0.42,12.12,1.0,0.0528,-1,-1,-1,amassa,3,4,1
+magrela_roda_t,Roda de trás da Magrela,rua,2.6,67.5,15.6,67.5,1,pega,lado,borracha,0.7,0.46,10.72,1.0,0.0555,-1,-1,-1,amassa,3,4,1
+cadeado,Corrente com cadeado,rua,1.1,24.9,19.0,14.7,1,pega,ombro,ferro,0.9,0.36,14.67,1.0,0.0149,-1,-1,-1,marca a tinta,2,4,1
+lata_amassada,Lata vazia amassada,rua,0.013,10.1,8.1,5.3,1,pega,ombro,lata,0.3,0.25,24,1.0,0.0045,-1,-1,-1,amassa,0,0,0
+copo_de_papel,"Copo de café vazio, com tampa",rua,0.014,9.7,10.2,11.3,1,pega,ombro,papelao,0.02,0.25,24,1.0,0.0081,-1,-1,-1,amassa,0,0,0
+papel_amassado,Bola de papel,rua,0.005,8.3,9.0,7.9,1,pega,ombro,papelao,0,0.25,24,1.0,0.0053,-1,-1,-1,nada,0,0,0
+maco_de_jornal,Maço de jornal amarrado,rua,15.027,35.5,41.5,20.4,2,pega,balanco,papelao,0.4,1.01,2.63,1.0,0.0761,368.537,29483,-1,rasga e espalha,3,4,0
+tor-quintal_porta_frente,"porta frente, Tor Quintal",carro,24,65.7,106.1,117.8,2,pega,balanco,chapa,0.9,1.31,2.09,1.0,0.5442,405,40500,11,amassa,3,4,1
+tor-quintal_porta_tras,"porta de trás, Tor Quintal",carro,18.8,29.8,107.5,113.4,2,pega,balanco,chapa,0.9,1.14,2.36,1.0,0.3755,405,40500,11,amassa,3,4,1
+tor-quintal_capo,"capô, Tor Quintal",carro,14.2,141.4,96.8,25.5,2,pega,balanco,chapa,0.85,0.98,3.6,1.0,0.3952,405,40500,11,amassa,3,4,1
+tor-quintal_tampa,"tampa, Tor Quintal",carro,20.0,121.9,62.2,80.7,2,pega,balanco,chapa,0.85,1.18,2.29,1.0,0.4488,405,40500,11,amassa,3,4,1
+tor-quintal_parachoque_frente,"parachoque frente, Tor Quintal",carro,3.5,162.6,52.3,52.9,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.3974,270,27000,54,amassa,2,3,1
+tor-quintal_parachoque_tras,"parachoque de trás, Tor Quintal",carro,3.5,163.2,29.5,50.9,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.2925,270,27000,54,amassa,2,3,1
+tor-quintal_paralama,"paralama, Tor Quintal",carro,2.9,28.0,111.6,76.8,2,pega,peito,chapa,0.85,0.48,7.38,1.0,0.2769,405,40500,11,amassa,3,4,1
+tor-quintal_roda,"roda, Tor Quintal",carro,14.9,17.5,57.6,57.6,2,pega,balanco,borracha,0.7,1.01,3.52,1.0,0.1067,-1,-1,-1,nada,3,4,1
+tor-quintal_retrovisor,"retrovisor, Tor Quintal",carro,0.8,28.6,13.8,14.9,1,pega,ombro,plastico_duro,0.75,0.33,16.14,1.0,0.0205,15,10000,-1,"tela trinca, gabinete racha",2,4,1
+tor-quintal_farol,"farol, Tor Quintal",carro,1.9,48.2,57.8,16.8,2,pega,peito,plastico_duro,0.75,0.42,8.72,1.0,0.0913,16,10667,-1,racha e espalha o que tem dentro,2,4,1
+tor-quintal_lanterna,"lanterna, Tor Quintal",carro,0.9,26.0,29.0,28.5,1,pega,ombro,plastico_duro,0.7,0.34,15.6,1.0,0.0464,14,9333,-1,racha e espalha o que tem dentro,2,4,1
+tor-quintal_placa,"placa, Tor Quintal",carro,0.15,40.0,0.2,13.0,1,pega,ombro,lata,0.8,0.25,21.92,1.0,0.0106,-1,-1,3,amassa,1,2,1
+tor-quintal_bateria,"bateria, Tor Quintal",carro,11,29.1,24.0,20.5,2,pega,balanco,plastico_duro,0.95,0.86,4.06,1.0,0.0357,60,10000,-1,racha e derrama,3,4,1
+chaveco_porta_frente,"porta frente, Chaveco",carro,24,62.3,95.8,107.2,2,pega,balanco,chapa,0.9,1.31,2.09,1.0,0.4583,405,40500,11,amassa,3,4,1
+chaveco_capo,"capô, Chaveco",carro,14,137.2,128.6,18.2,2,pega,balanco,chapa,0.85,0.97,3.62,1.0,0.4496,405,40500,11,amassa,3,4,1
+chaveco_tampa,"tampa, Chaveco",carro,9.7,127.0,79.2,35.1,2,pega,balanco,chapa,0.85,0.81,4.31,1.0,0.3459,405,40500,11,amassa,3,4,1
+chaveco_parachoque_frente,"parachoque frente, Chaveco",carro,3.5,166.8,50.7,50.9,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.3906,270,27000,54,amassa,2,3,1
+chaveco_parachoque_tras,"parachoque de trás, Chaveco",carro,3.5,165.4,78.0,37.0,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.4381,270,27000,54,amassa,2,3,1
+chaveco_paralama,"paralama, Chaveco",carro,2.9,11.8,138.1,68.5,2,pega,peito,chapa,0.85,0.48,7.38,1.0,0.238,405,40500,11,amassa,3,4,1
+chaveco_roda,"roda, Chaveco",carro,14.7,16.5,59.4,59.4,2,pega,balanco,borracha,0.7,1.0,3.54,1.0,0.1098,-1,-1,-1,nada,3,4,1
+chaveco_retrovisor,"retrovisor, Chaveco",carro,0.8,25.7,11.6,11.3,1,pega,ombro,plastico_duro,0.75,0.33,16.14,1.0,0.0144,15,10000,-1,"tela trinca, gabinete racha",2,4,1
+chaveco_farol,"farol, Chaveco",carro,1.9,34.8,11.6,13.0,2,pega,peito,plastico_duro,0.75,0.42,8.72,1.0,0.0201,16,10667,-1,racha e espalha o que tem dentro,2,4,1
+chaveco_lanterna,"lanterna, Chaveco",carro,0.9,31.0,6.1,14.4,1,pega,ombro,plastico_duro,0.7,0.34,15.6,1.0,0.0145,14,9333,-1,racha e espalha o que tem dentro,2,4,1
+chaveco_placa,"placa, Chaveco",carro,0.15,40.0,0.2,13.0,1,pega,ombro,lata,0.8,0.25,21.92,1.0,0.0106,-1,-1,3,amassa,1,2,1
+chaveco_bateria,"bateria, Chaveco",carro,11,29.1,24.0,20.5,2,pega,balanco,plastico_duro,0.95,0.86,4.06,1.0,0.0357,60,10000,-1,racha e derrama,3,4,1
+cidadao_porta_frente,"porta frente, Cidadão",carro,27.3,72.9,121.0,112.8,2,arrasta,balanco,chapa,0.9,1.41,1.97,1.0,0.6139,405,40500,11,amassa,3,4,1
+cidadao_porta_tras,"porta de trás, Cidadão",carro,21.9,33.1,115.8,109.8,2,pega,balanco,chapa,0.9,1.24,2.19,1.0,0.4036,405,40500,11,amassa,3,4,1
+cidadao_capo,"capô, Cidadão",carro,16.6,154.5,102.8,22.2,2,pega,balanco,chapa,0.85,1.07,2.5,1.0,0.4319,405,40500,11,amassa,3,4,1
+cidadao_tampa,"tampa, Cidadão",carro,11.5,127.2,44.4,42.4,2,pega,balanco,chapa,0.85,0.88,3.98,1.0,0.2585,405,40500,11,amassa,3,4,1
+cidadao_parachoque_frente,"parachoque frente, Cidadão",carro,3.5,177.7,57.8,54.3,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.4612,270,27000,54,amassa,2,3,1
+cidadao_parachoque_tras,"parachoque de trás, Cidadão",carro,3.5,180.4,83.2,47.0,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.548,270,27000,54,amassa,2,3,1
+cidadao_paralama,"paralama, Cidadão",carro,3.4,34.5,120.4,72.5,2,pega,peito,chapa,0.85,0.51,6.91,1.0,0.3077,405,40500,11,amassa,3,4,1
+cidadao_roda,"roda, Cidadão",carro,17.4,21.5,64.6,64.5,2,pega,balanco,borracha,0.7,1.09,2.45,1.0,0.1388,-1,-1,-1,nada,3,4,1
+cidadao_retrovisor,"retrovisor, Cidadão",carro,0.9,28.6,13.8,14.8,1,pega,ombro,plastico_duro,0.75,0.34,15.6,1.0,0.0204,15,10000,-1,"tela trinca, gabinete racha",2,4,1
+cidadao_farol,"farol, Cidadão",carro,2.2,48.0,44.3,11.7,2,pega,peito,plastico_duro,0.75,0.44,8.25,1.0,0.0641,16,10667,-1,racha e espalha o que tem dentro,2,4,1
+cidadao_lanterna,"lanterna, Cidadão",carro,0.9,37.0,40.9,17.5,1,pega,ombro,plastico_duro,0.7,0.34,15.6,1.0,0.0575,14,9333,-1,racha e espalha o que tem dentro,2,4,1
+cidadao_placa,"placa, Cidadão",carro,0.15,40.0,0.2,13.0,1,pega,ombro,lata,0.8,0.25,21.92,1.0,0.0106,-1,-1,3,amassa,1,2,1
+cidadao_bateria,"bateria, Cidadão",carro,11.5,29.1,24.0,20.5,2,pega,balanco,plastico_duro,0.95,0.88,3.98,1.0,0.0357,60,10000,-1,racha e derrama,3,4,1
+grisalho_porta_frente,"porta frente, Jaçanã",carro,27.8,72.9,122.1,114.6,2,arrasta,balanco,chapa,0.9,1.42,1.95,1.0,0.625,405,40500,11,amassa,3,4,1
+grisalho_porta_tras,"porta de trás, Jaçanã",carro,22.3,33.1,116.9,111.8,2,pega,balanco,chapa,0.9,1.25,2.17,1.0,0.4128,405,40500,11,amassa,3,4,1
+grisalho_capo,"capô, Jaçanã",carro,16.8,153.0,103.6,25.2,2,pega,balanco,chapa,0.85,1.07,2.49,1.0,0.4463,405,40500,11,amassa,3,4,1
+grisalho_tampa,"tampa, Jaçanã",carro,11.7,129.6,57.4,42.6,2,pega,balanco,chapa,0.85,0.89,3.95,1.0,0.3081,405,40500,11,amassa,3,4,1
+grisalho_parachoque_frente,"parachoque frente, Jaçanã",carro,3.5,176.2,61.6,54.4,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.4758,270,27000,54,amassa,2,3,1
+grisalho_parachoque_tras,"parachoque de trás, Jaçanã",carro,3.5,178.9,86.6,48.1,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.5653,270,27000,54,amassa,2,3,1
+grisalho_paralama,"paralama, Jaçanã",carro,3.5,50.6,126.8,74.4,2,pega,peito,chapa,0.85,0.52,6.82,1.0,0.3923,405,40500,11,amassa,3,4,1
+grisalho_roda,"roda, Jaçanã",carro,17.7,20.5,63.2,63.1,2,pega,balanco,borracha,0.7,1.1,2.43,1.0,0.1315,-1,-1,-1,nada,3,4,1
+grisalho_retrovisor,"retrovisor, Jaçanã",carro,0.9,28.6,13.8,14.8,1,pega,ombro,plastico_duro,0.75,0.34,15.6,1.0,0.0204,15,10000,-1,"tela trinca, gabinete racha",2,4,1
+grisalho_farol,"farol, Jaçanã",carro,2.3,45.7,41.6,12.8,2,pega,peito,plastico_duro,0.75,0.44,8.1,1.0,0.0604,16,10667,-1,racha e espalha o que tem dentro,2,4,1
+grisalho_lanterna,"lanterna, Jaçanã",carro,0.9,41.6,43.8,13.6,1,pega,ombro,plastico_duro,0.7,0.34,15.6,1.0,0.0597,14,9333,-1,racha e espalha o que tem dentro,2,4,1
+grisalho_placa,"placa, Jaçanã",carro,0.15,40.0,0.2,13.0,1,pega,ombro,lata,0.8,0.25,21.92,1.0,0.0106,-1,-1,3,amassa,1,2,1
+grisalho_bateria,"bateria, Jaçanã",carro,11.7,29.1,24.0,20.5,2,pega,balanco,plastico_duro,0.95,0.89,3.95,1.0,0.0357,60,10000,-1,racha e derrama,3,4,1
+48x_porta_frente,"porta frente, 48X",carro,29,72.5,126.2,110.2,2,arrasta,balanco,chapa,0.9,1.46,1.91,1.0,0.6209,405,40500,11,amassa,3,4,1
+48x_capo,"capô, 48X",carro,17.6,151.1,125.5,22.7,2,pega,balanco,chapa,0.85,1.1,2.43,1.0,0.5048,405,40500,11,amassa,3,4,1
+48x_tampa,"tampa, 48X",carro,12.2,127.8,83.6,37.5,2,pega,balanco,chapa,0.85,0.91,3.87,1.0,0.3722,405,40500,11,amassa,3,4,1
+48x_parachoque_frente,"parachoque frente, 48X",carro,3.5,174.7,48.1,51.4,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.3971,270,27000,54,amassa,2,3,1
+48x_parachoque_tras,"parachoque de trás, 48X",carro,3.5,176.3,78.3,44.2,2,pega,peito,plastico_duro,0.5,0.52,6.82,1.0,0.5012,270,27000,54,amassa,2,3,1
+48x_paralama,"paralama, 48X",carro,3.6,48.6,153.0,71.4,2,pega,peito,chapa,0.85,0.52,6.74,1.0,0.4366,405,40500,11,amassa,3,4,1
+48x_roda,"roda, 48X",carro,18.5,22.5,63.4,63.4,2,pega,balanco,borracha,0.7,1.13,2.38,1.0,0.1375,-1,-1,-1,nada,3,4,1
+48x_retrovisor,"retrovisor, 48X",carro,1,28.6,13.8,14.9,1,pega,ombro,plastico_duro,0.75,0.35,15.11,1.0,0.0205,15,10000,-1,"tela trinca, gabinete racha",2,4,1
+48x_farol,"farol, 48X",carro,2.4,40.4,30.4,10.6,2,pega,peito,plastico_duro,0.75,0.45,7.97,1.0,0.0396,16,10667,-1,racha e espalha o que tem dentro,2,4,1
+48x_lanterna,"lanterna, 48X",carro,0.9,37.1,35.5,14.1,1,pega,ombro,plastico_duro,0.7,0.34,15.6,1.0,0.0468,14,9333,-1,racha e espalha o que tem dentro,2,4,1
+48x_placa,"placa, 48X",carro,0.15,40.0,0.2,13.0,1,pega,ombro,lata,0.8,0.25,21.92,1.0,0.0106,-1,-1,3,amassa,1,2,1
+48x_bateria,"bateria, 48X",carro,12.2,29.1,24.0,20.5,2,pega,balanco,plastico_duro,0.95,0.91,3.87,1.0,0.0357,60,10000,-1,racha e derrama,3,4,1
+garrafa_600_cheia,"Garrafa de vidro de 600 ml, cheia",sem modelo,1.05,7.3,7.3,28.9,1,pega,ombro,garrafa,0.95,0.35,14.88,0.8,0.0119,4.6,4600,-1,quebra em cacos e solta terra,2,4,0
+garrafa_600_vazia,"Garrafa de vidro de 600 ml, vazia",sem modelo,0.43,7.3,7.3,28.9,1,pega,ombro,garrafa,0.95,0.29,18.77,0.8,0.0119,3.2,3200,-1,quebra em cacos e solta terra,2,4,0
+long_neck,Long neck cheia,sem modelo,0.56,6.1,6.1,23.0,1,pega,ombro,garrafa,0.95,0.31,17.71,0.8,0.0079,2.6,2600,-1,quebra em cacos e solta terra,2,4,0
+tijolo,Tijolo maciço,sem modelo,2.2,20.0,10.0,6.0,1,pega,lado,garrafa,1,0.44,11.45,0.8,0.0095,25,25000,-1,quebra em cacos e solta terra,3,4,0
+teclado,Teclado,sem modelo,0.8,44.0,14.0,2.5,1,pega,ombro,plastico_duro,0.6,0.33,16.14,1.05,0.019,6.278,4185,-1,"tela trinca, gabinete racha",2,4,0
+cadeira_de_plastico,Cadeira de plástico,sem modelo,2.4,48.0,48.0,85.0,2,pega,peito,plastico_duro,0.5,0.45,7.97,1.0,0.157,160,16000,-1,amassa,2,3,0
+saco_de_lixo,"Saco de lixo de 50 L, cheio",sem modelo,4,40.0,40.0,55.0,1,pega,lado,saco,0.1,0.54,8.95,1.1,0.15,98.1,7848,-1,rasga e espalha,2,2,0
+botijao_13kg,"Botijão de 13 kg, cheio",sem modelo,27,36.0,36.0,47.0,2,arrasta,balanco,ferro,1,1.4,1.98,1.0,0.117,-1,-1,-1,marca a tinta,3,4,0

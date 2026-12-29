@@ -1,0 +1,52 @@
+{
+ "sobre": "Mapa de botões do CONTROLE.md para Enhanced Input. Os nomes de tecla são os FKey da Unreal; o DualSense, como controle comum, chega com os mesmos nomes Gamepad_*. Não testado na Unreal.",
+ "regras": {
+  "aparelho_ativo": "quem mexeu por último; troca a dica na tela em 0,2 s. Eixo só conta como mexido acima de 0,25, senão um controle largado na mesa rouba a dica do teclado",
+  "zona_morta": 0.08,
+  "rampa": "saida = ((|v| - 0,08) / 0,92) ^ curva, com o sinal; no analógico, aplique no comprimento do vetor, não em cada eixo",
+  "curva_mira": 1.6,
+  "curva_volante": 1.3,
+  "toque_curto_s": 0.18,
+  "carrega_arremesso_s": 0.7
+ },
+ "contextos": {
+  "IMC_Pe": { "prioridade": 0, "quando": "a pé" },
+  "IMC_Mao": { "prioridade": 1, "quando": "com objeto ou arma na mão; soma ao IMC_Pe" },
+  "IMC_Carro": { "prioridade": 2, "quando": "dirigindo; tira o IMC_Pe" },
+  "IMC_Magrela": { "prioridade": 2, "quando": "na bicicleta; tira o IMC_Pe" }
+ },
+ "acoes": [
+  { "acao": "IA_Andar", "nome": "Andar", "tipo": "Axis2D", "contexto": ["IMC_Pe"], "teclado": { "W": [0, 1], "S": [0, -1], "A": [-1, 0], "D": [1, 0] }, "controle": ["Gamepad_Left2D"], "modificadores": ["zona_morta"], "nota": "pouco analógico anda devagar de verdade" },
+  { "acao": "IA_Olhar", "nome": "Olhar", "tipo": "Axis2D", "contexto": ["IMC_Pe", "IMC_Carro", "IMC_Magrela"], "teclado": ["Mouse2D"], "controle": ["Gamepad_Right2D"], "modificadores": ["zona_morta", "curva_mira"], "nota": "curva e zona morta só no controle; o mouse entra cru" },
+  { "acao": "IA_Correr", "nome": "Correr", "tipo": "Bool", "contexto": ["IMC_Pe"], "teclado": ["LeftShift"], "controle": ["Gamepad_LeftThumbstick"], "xbox": "LS apertado", "dualsense": "L3", "nota": "no controle, um clique liga e solta quando parar" },
+  { "acao": "IA_Usar", "nome": "Usar, entrar, abrir, sair", "tipo": "Bool", "contexto": ["IMC_Pe", "IMC_Carro", "IMC_Magrela"], "teclado": ["F"], "controle": ["Gamepad_FaceButton_Top"], "xbox": "Y", "dualsense": "triângulo" },
+  { "acao": "IA_Pegar", "nome": "Pegar, largar", "tipo": "Bool", "contexto": ["IMC_Pe"], "teclado": ["E"], "controle": ["Gamepad_FaceButton_Left"], "xbox": "X", "dualsense": "quadrado", "nota": "mão vazia pega; mão cheia larga no chão, sem jogar" },
+  { "acao": "IA_Mirar", "nome": "Mirar", "tipo": "Axis1D", "contexto": ["IMC_Mao"], "teclado": ["RightMouseButton"], "controle": ["Gamepad_LeftTriggerAxis"], "xbox": "LT", "dualsense": "L2", "limiar": 0.3 },
+  { "acao": "IA_Arremessar", "nome": "Arremessar, atirar", "tipo": "Axis1D", "contexto": ["IMC_Mao"], "teclado": ["LeftMouseButton"], "controle": ["Gamepad_RightTriggerAxis"], "xbox": "RT", "dualsense": "R2", "limiar": 0.3, "gatilhos": ["Pressed", "Hold 0,7 s", "Released"], "nota": "segura carrega o braço, solta e vai; até 0,18 s larga ou joga de leve. Com arma na mão, atira" },
+  { "acao": "IA_TrocarMao", "nome": "Trocar de mão", "tipo": "Bool", "contexto": ["IMC_Mao"], "teclado": ["Q"], "controle": ["Gamepad_DPad_Left"], "xbox": "direcional para a esquerda", "dualsense": "direcional para a esquerda" },
+  { "acao": "IA_Pular", "nome": "Pular", "tipo": "Bool", "contexto": ["IMC_Pe"], "teclado": ["SpaceBar"], "controle": ["Gamepad_FaceButton_Bottom"], "xbox": "A", "dualsense": "xis" },
+  { "acao": "IA_Agachar", "nome": "Agachar", "tipo": "Bool", "contexto": ["IMC_Pe"], "teclado": ["LeftControl"], "controle": ["Gamepad_FaceButton_Right"], "xbox": "B", "dualsense": "círculo" },
+  { "acao": "IA_Acelerar", "nome": "Acelerar", "tipo": "Axis1D", "contexto": ["IMC_Carro"], "teclado": ["W"], "controle": ["Gamepad_RightTriggerAxis"], "xbox": "RT", "dualsense": "R2", "modificadores": ["zona_morta"], "nota": "analógico até o fim: um quarto do gatilho é um quarto do pedal" },
+  { "acao": "IA_Frear", "nome": "Frear e ré", "tipo": "Axis1D", "contexto": ["IMC_Carro"], "teclado": ["S"], "controle": ["Gamepad_LeftTriggerAxis"], "xbox": "LT", "dualsense": "L2", "modificadores": ["zona_morta"], "nota": "parado há 0,15 s, engata a ré (JOGAR.md)" },
+  { "acao": "IA_Volante", "nome": "Volante", "tipo": "Axis1D", "contexto": ["IMC_Carro", "IMC_Magrela"], "teclado": { "A": -1, "D": 1 }, "controle": ["Gamepad_LeftX"], "modificadores": ["zona_morta", "curva_volante"] },
+  { "acao": "IA_FreioDeMao", "nome": "Freio de mão", "tipo": "Bool", "contexto": ["IMC_Carro"], "teclado": ["SpaceBar"], "controle": ["Gamepad_FaceButton_Bottom"], "xbox": "A", "dualsense": "xis" },
+  { "acao": "IA_Buzina", "nome": "Buzina", "tipo": "Bool", "contexto": ["IMC_Carro"], "teclado": ["H"], "controle": ["Gamepad_LeftThumbstick"], "xbox": "LS apertado", "dualsense": "L3", "nota": "toca enquanto segura" },
+  { "acao": "IA_Pedalar", "nome": "Pedalar", "tipo": "Axis1D", "contexto": ["IMC_Magrela"], "teclado": ["W"], "controle": ["Gamepad_RightTriggerAxis"], "xbox": "RT", "dualsense": "R2", "modificadores": ["zona_morta"], "proposta": true },
+  { "acao": "IA_FrearMagrela", "nome": "Frear a bicicleta", "tipo": "Axis1D", "contexto": ["IMC_Magrela"], "teclado": ["S"], "controle": ["Gamepad_LeftTriggerAxis"], "xbox": "LT", "dualsense": "L2", "modificadores": ["zona_morta"], "proposta": true },
+  { "acao": "IA_PedalarForte", "nome": "Pedalar em pé", "tipo": "Bool", "contexto": ["IMC_Magrela"], "teclado": ["LeftShift"], "controle": ["Gamepad_LeftThumbstick"], "xbox": "LS apertado", "dualsense": "L3", "proposta": true },
+  { "acao": "IA_Camera", "nome": "Câmera", "tipo": "Bool", "contexto": ["IMC_Pe", "IMC_Carro", "IMC_Magrela"], "teclado": ["V"], "controle": ["Gamepad_Special_Left"], "xbox": "Select", "dualsense": "toque no painel", "nota": "o painel só chega com o plugin; sem ele, o DualSense usa o botão Criar, que chega como Gamepad_Special_Left" }
+ ],
+ "dualsense_efeitos": {
+  "so_com_o_plugin": true,
+  "unidade": "posição do gatilho de 0 a 1; força de 0 a 1. São ESTIMADOS: precisam de um dedo no gatilho para acertar",
+  "acelerador": { "gatilho": "R2", "inicio": 0.05, "forca_parado": 0.12, "forca_no_corte": 0.45, "tranco_troca": { "forca": 0.8, "dura_s": 0.07 } },
+  "freio": { "gatilho": "L2", "inicio": 0.1, "forca_fim": 0.75, "roda_travada_no_molhado": { "pulsa_hz": 12, "forca": 0.7 } },
+  "arremesso": { "gatilho": "R2", "inicio": 0.1, "forca": "0,15 + 0,55 x raiz(massa_kg / 27), teto 0,7; a massa vem de objetos.json" },
+  "arma": { "gatilho": "R2", "parede_em": 0.35, "solta_em": 0.55, "forca": 0.8 },
+  "luz": { "normal": "#8A8F98", "policia_perto": ["#C01818", "#1838C0"], "alterna_s": 0.5 }
+ },
+ "duvidas_para_a_direcao": [
+  "Largar e jogar de leve: o CONTROLE.md dá E para largar e o PEGAR.md diz que toque curto no arremesso também larga. Deixei os dois: E pousa no chão, toque curto joga de leve.",
+  "A tabela não fala da Magrela: as três ações com \"proposta\": true são sugestão minha, iguais às do carro."
+ ]
+}

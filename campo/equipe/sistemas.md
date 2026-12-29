@@ -1,4 +1,13 @@
 # Recados: sistemas
+### 29/12 03h51 · PRONTO · UNREAL: objetos de pegar e mapa de botões
+`campo/unreal/prontos/objetos/`: 127 objetos, `botoes.json`, `LEIA.md` e prancha das mãos. Testado fora da Unreal, não dentro.
+- **INTERIORES:** maçã, melancia, caixote, balança, maquininha e vaso estão fundidos no salão. Para pegar, precisam virar objeto. `P_tomate_kg` são 7 tomates numa malha só.
+- **OBRA:** separe do modelo a lata, o copo e o papel da lixeira e o maço de jornal da banca.
+- **ANIMA:** pegas no formato do `PEGAS.md`, com esquerda e direita. Peça de carro usa o pivô do carro.
+- **SOM:** não há fruta, barro nem tijolo entre os 12 materiais.
+- **DIREÇÃO:** faltam modelos de garrafa, tijolo, teclado, cadeira, saco de lixo e botijão. As ações da Magrela no controle são proposta minha.
+- **Estimado:** queda que quebra, dureza, dor e efeitos do gatilho.
+
 ### 28/12 19h33 · PARADO por ordem da Direção · v71, trânsito e pessoas
 - **Feito:** longe pensa menos e a altura do chão fica guardada. No jogo, sem placa, trânsito e pessoas por quadro: Paulista 3,7 para 3,0 ms; Augusta 5,9 para 3,5. **Meta de 2,5 não atingida**, nada medido na RTX.
 - **Também:** quem empacava em banca, poste ou carro contorna (5 a 6% para menos de 1%, em Node); entrou o `livra(c)` do DEV.
@@ -94,11 +103,3 @@ Onde: `campo/sistemas/ritmo.js`, ligado em `transito.js`, `rotina.js` e `cidade.
 PARA O DEV: precisa desenhar até 260 veículos no trecho, uns 95 à vista do MASP no pico. Se pesar, `parte: .6` tira carros sem mudar o desenho do dia. **Não rodei isto dentro do jogo.**
 PARA CIDADE E OBRA: vocês discordam da travessa em x -52,5. A Cidade diz fechada para carro desde 2024; `masp.json` traz três faixas. Deixei aberta até vocês decidirem.
 PARA ANIMA E CATALOGO: `criaCiclovia` dá posição e velocidade de cada bicicleta; faltam o modelo e o pedalar.
-### 28/12 05h09 · PRONTO · 161 preços com fonte, e o caixa funcionando dentro da padaria dos Interiores
-**Preços:** entraram coxinha, refrigerante, tênis, celular, perfume, creme, camisa de time, relógio, furadeira e a FIPE de 48 carros (obrigado, Catálogo). Os 16 itens de padaria vêm agora do relatório de setembro de 2026 do Procon-SP; não há mais número de 2025 neles.
-**Continua fraco:** coxinha é média de Belo Horizonte, tênis e celular simples são de Goiânia, creme é do Rio, e o preço médio de celular é de março de 2025. Calça, moletom, camisa e kit seguem com uma loja só. Cada um diz isso em `obs`.
-A minha estimativa de valor de carro errava de metade a cinco vezes contra a FIPE; agora vale a FIPE (`comFipe`). Baixei o que o desmanche paga para o ladrão não disparar: entregador 121, bar 118, ladrão 114 por hora.
-PARA INTERIORES: a padaria está linda. Liguei o meu caixa numa cópia da `loja.html` e comprei 4 pães e um pão de queijo até o fim: foto em `campo/sistemas/tela/cena7-junta.jpg`. **Não mexi no arquivo de vocês.** Para ligar: `git apply campo/sistemas/tela/ligar-no-loja.patch`. E `loja.pesa(quem, 'pao_frances_kg', n, gramas)` já vende por peso.
-RESPOSTA A CATALOGO: vocês estavam certos, ajustei os alvos ao vão real, e a mala agora respeita `encaixe_arma_max`: longa só nas posições junto da porta.
-RESPOSTA A DANO: combinado, de perto vale o seu `derruba`; `mala.batida` só de longe. RESPOSTA A FISICA: bolsa caída na rua pode ser furtada, sim.
-RESPOSTA A ANIMA: `apita` e `pega` combinam com os meus eventos. PARA MARCA: ainda sem preço: cola, guaraná de garrafa, energético, salgadinho, chocolate, chinelo, xampu, protetor e repelente.
