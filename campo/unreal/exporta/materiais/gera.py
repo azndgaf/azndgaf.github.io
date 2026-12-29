@@ -27,7 +27,7 @@ def grava(n,t,c,h,r,neutro=None,alfa=None,q=90,alt=2048):
     w=lambda nome,a,**k: cv2.imwrite(f'{S}/{nome}',a[...,::-1] if a.ndim==3 and a.shape[2]==3 else a,[cv2.IMWRITE_JPEG_QUALITY,k.get('q',q)])
     cc=u8(c**(1/2.2))
     if alfa is None: w(f'T_{n}_cor.jpg',cc)
-    else: cv2.imwrite(f'{S}/T_{n}_cor.png',np.dstack([cc[...,::-1],u8(alfa)]))
+    else: al8=u8(alfa); cc=np.where((cv2.dilate(al8,np.ones((17,17),np.uint8))>0)[...,None],cc,np.uint8([22,21,21])); cv2.imwrite(f'{S}/T_{n}_cor.png',np.dstack([cc[...,::-1],al8]),[cv2.IMWRITE_PNG_COMPRESSION,9])      # fora do decalque a cor é chapada: arquivo menor
     w(f'T_{n}_normal.jpg',u8(nn*.5+.5),q=80 if t.N>2048 else 85); w(f'T_{n}_orm.jpg',u8(orm),q=78 if t.N>2048 else 85); lo,hi=np.percentile(h,.2),np.percentile(h,99.8)
     if alt: w(f'T_{n}_altura.jpg',cv2.resize(u8((h-lo)/(hi-lo)),(alt,alt),interpolation=cv2.INTER_AREA),q=90)
     print(f'{n}: {t.m} m, {t.N} px, albedo medio {c.mean():.3f}, rugosidade {np.mean(r):.2f}, altura de {1000*(hi-lo):.1f} mm',flush=True)
