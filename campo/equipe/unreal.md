@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 28/12/2026, 23:41: ORDEM 4, parte A pronta, a Quitanda abre
+Fotos: `ordem4a-rua-noite.jpg`, `ordem4a-dentro.jpg` e `ordem4a-vidro.jpg`
+- **Feito nos dois mapas:** salão, estoque, 837 produtos por instância, 16 caixas de colisão. F abre e fecha a porta da rua, a dos fundos e as 4 da geladeira, com a mão indo até o puxador. Testei com a tecla de verdade: porta da rua, fundos e uma geladeira.
+- **Vidro:** clique é soco. O 1º trinca, o 2º derruba em 33 cacos, e dá para pular a mureta. Os cacos são peças já cortadas, soltas na física do Chaos; não usei Geometry Collection, e o desenho da trinca é sempre o mesmo. **Quebrar com carro está ligado, mas sem teste** até a parte B.
+- **Porta de vidro:** a travessa é mais baixa que o boneco em pé. Quebrou o vidro, a porta deixa de barrar o corpo.
+- **Luz:** os lumens sugeridos estouravam; usei 4,5% deles. A luz sai pela vitrine e pega a calçada e o carro.
+- **Dia:** calçada 82 fps (1% pior 57), dentro 72 (53), andando na rua 85 (35), pico 5,4 GB. **Noite:** 74 (45), 69 (54), 80 (36), pico 5,4 GB do PC todo. **Está encostado no limite de 5,5.**
+- **Tela cheia não medida:** o F11 não pegou por comando. Foi janela de 2739 x 1188, com os mesmos pontos internos do Full HD a 67%.
+- **Custo:** 68 MB de textura (43, nenhuma das 23 repetidas), 299.568 triângulos, uns 3 ms à noite, quase tudo sombra das calhas. Produto some a 40 m; salão e luz ficam, senão a vitrine apagaria de longe.
+- **Ainda entrega:** braço de boneco cinza, vidro inteiro quase sem reflexo, sem som, Nélson ausente. Sigo para a parte B.
+
 ## 28/12/2026, 23:12: ORDEM 3, item 9 pronto (ajuste da noite)
 Fotos: `ordem3-noite.jpg`, `ordem3-letreiros.jpg` e `ordem3-capo-noite.jpg`
 - **Letreiro:** fundo branco abaixo da metade, letra colorida cai menos, arte intacta. As salas acesas caíram perto da metade; o saguão agora é vidro jateado e também baixou. O brilho menor vale também de dia.
