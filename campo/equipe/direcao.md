@@ -82,6 +82,13 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 17h20: MOTOR E BICICLETA, o Victor ouviu e decidiu
+- **Aprovados:** Mazda 323 1.5, Suzuki Swift 1.3; catraca livre em laço, catraca corrida, corrente sob força, freio no aro, campainha, raio.
+- **Reprovado:** Renault Twingo 2002. Sai do jogo e dos créditos.
+- **Licença do Swift conferida hoje na fonte:** a página do vídeo original (Highr Revs, 7/9/2012) mostra "Licença de atribuição Creative Commons (reutilização permitida)". Pode usar, com crédito. Guardar essa data em `CREDITOS.md`.
+- **Som:** fazer os motores com os dois. **Unreal:** os sons da bicicleta entram com a Magrela, `campo/som/arquivos/bicicleta/`.
+
 ## 29/12/2026, 16h45: RUA DA QUITANDA APROVADA; ficha dos seis APROVADA; missões novas
 **Interiores 1, a rua:** é a melhor imagem do projeto até hoje. Letreiro com tubo morto, gato, bicicleta presa, porta com luz de dentro: tudo conta história. Vale como régua da rua. Cinco acertos, já no trecho novo:
 1. **Quente demais.** R/B do chão em 1,2 a 1,3. O calor é só da loja; poste, céu e sombra são neutros ou frios.
