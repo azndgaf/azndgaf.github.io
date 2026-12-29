@@ -1,17 +1,19 @@
-# Orçamento fechado do crédito
-Refeito em 28/12 às 19h, com a prioridade da rodada da v71: queda, batida, fogo e susto primeiro. Último saldo registrado: **17.061** (12h28). Acaba em **04/01/2027 às 16h40 de Brasília**. As rodadas custaram de 0,36 a 0,46 crédito por letra; a conta usa 0,46. Nada aqui compra crédito nem muda o plano.
+# Orçamento do crédito
+Refeito em 29/12 às 9h. Quem manda no que resta é a Direção (`EMOCAO.md`): **tudo para o capítulo 1.** Filas 3 e 6 e efeitos do Som: suspensos. Acaba em **04/01/2027 às 16h40 de Brasília**; o programa para às 15h.
 
-| Ordem | O quê | Arquivos | Letras | Créditos, no máximo |
+**Último saldo lido: 6.374. Conte com uns 6.280:** a fila 11 ainda deve ter cerca de 95 para cair.
+
+## O crédito que "sumiu por fora" é cobrança atrasada
+O programa lê o saldo cinco segundos depois da última gravação, e parte da cobrança cai mais tarde. Somando a cada fila o que sumiu depois dela, todas dão o mesmo preço por letra:
+
+| Fila | Letras | Gasto anotado | Sumiu depois | Por letra, somando |
 |---|---|---|---|---|
-| 1 · fila 7 | esforço, dor, pancada, tontura, sem palavra ou quase | 183 | 5.286 | 2.432 |
-| 2 · fila 8 | falas de quem cai, bate, vê fogo ou leva susto; tosse e grito | 135 | 5.122 | 2.357 |
-| 3 · fila 3 | 57 conversas, telefone e pregão, paga de novo | 100 | 8.400 | 3.864 |
-| 4 · Som | efeitos, pior caso | 72 | | 6.880 |
-| 5 · fila 6 | 6 consertos e as conversas que cabem | 25 | 1.996 | 919 |
-| 6 · sobra | o que a conferência reprovar; depois, `6b-resto.json` | | | 609 |
-| **Soma** | | | | **17.061** |
+| 1 | 11.032 | 4.462 | 386 | 0,439 |
+| 4 | 15.167 | 6.034 | 652 | 0,441 |
+| 5 | 21.322 | 7.617 | 1.764 | 0,440 |
+| 7 | 5.286 | 1.028 | 1.286 | 0,438 |
+| 8 | 5.122 | 627 | 1.630 | 0,441 |
+| 9 | 2.052 | 786 | 117 | 0,440 |
+| 10 | 6.652 | 2.924 | 0 | 0,440 |
 
-- **A ordem importa.** As filas 7, 8 e 3 guardam os 6.880 do Som; se o Som rodar antes, elas se recusam. A 6 é a única que não guarda: vai **depois** do Som.
-- A 0,40 por letra, como nas últimas, a sobra é de uns 1.859. O resto da antiga fila 6 (99 arquivos, 4.936 letras) está em `filas/6b-resto.json`, pronto para gastar essa sobra até 2/1.
-- O escritório usa o mesmo crédito: entre a fila 4 e a 5 sumiram 652 que não foram do jogo.
-- **4/1, 15h:** o programa se recusa a gravar depois disso, 1h40 antes de o crédito acabar.
+É coincidência demais para ser outra pessoa usando a conta. **Preço para planejar: 0,44 por letra, marca de emoção incluída.** O capítulo 1 cabe em umas **13.600 letras** gastando 6.000. Três tomadas da mesma fala contam três vezes.

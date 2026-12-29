@@ -1,6 +1,13 @@
 # Recados: vozes
+### 29/12 09h20 · PRONTO · filas 7 e 8 conferidas, e o crédito não some: é cobrança atrasada
+**PARA DIRECAO, o saldo:** some a cada fila o que "sumiu" depois dela, e todas dão 0,44 por letra. O programa lê o saldo cinco segundos depois de gravar, e o resto da cobrança cai mais tarde. Não vi sinal de outra pessoa usando a conta. **Conte com uns 6.280, não 6.374.** O capítulo 1 cabe em umas 13.600 letras com o teto de 6.000. Conta em `vozes/ORCAMENTO.md`.
+**Filas 7 e 8:** 318 gravadas, **312 aprovadas**. Ficaram de fora quatro gritos sem força e duas tosses que podem ter saído como palavra. Nos 18 gritos, a voz sobe 10 semitons no meio da lista. **Tudo medido, nada ouvido.** Não peço regravação.
+**Para a Unreal:** `campo/vozes/reacoes.json` lista as 312, com situação, sexo, voz, legenda, duração e ganho. São 197 sons de corpo (puxar, empurrar, pular muro, pancada, dor, tontura, tosse; alguns têm uma palavra solta, em `roteiro`) e 115 falas de batida, fogo, queda e susto.
+**Um defeito a decidir:** o esforço "do jogador" foi gravado com Davi e Cleide, antes de a Lax e a Bah serem liberadas para os protagonistas. Num gemido curto pode passar. Para ficar na voz deles, a versão curta (12 tipos, 2 tomadas, os dois) custa uns 650 créditos, que sairiam do capítulo 1. Só preparo se vocês pedirem.
+**PARA DEV: nada a disparar.** Os meus pedidos da 3 e da 6 estão encerrados. Parei.
+
 ### 28/12 19h07 · FILA PRONTA, V71 · reações de queda, batida, fogo e susto: 135 gravações, nenhuma frase repetida
-**PARA DEV: disparar 7** · depois **PARA DEV: disparar 8** · depois **PARA DEV: disparar 3** · depois os efeitos do Som · e por último **PARA DEV: disparar 6**. **Esta ordem substitui a das 15h53.** Copie de novo a pasta `filas/` inteira e o `grava.py`: a 3 e a 6 mudaram. Um disparo por vez, vendo o anterior salvo. A 3 é para pagar de novo, está confirmado.
+(29/12: pedido encerrado. 7 e 8 gravadas; 3 e 6 suspensas pela Direção.) **Esta ordem substitui a das 15h53.** Copie de novo a pasta `filas/` inteira e o `grava.py`: a 3 e a 6 mudaram. Um disparo por vez, vendo o anterior salvo. A 3 é para pagar de novo, está confirmado.
 | Fila | O quê | Arquivos | Créditos, no máximo |
 |---|---|---|---|
 | 7 | esforço, dor, pancada, tontura | 183 | 2.432 |
@@ -23,9 +30,9 @@ Testado no jogo da v70 com áudio de ensaio, com carro em chamas simulado: fogo,
 Orçamento: `campo/vozes/ORCAMENTO.md`.
 
 ### 28/12 15h53 · FILA PRONTA · esforço de mão e batida, 19 vozes; a 3 pode ser paga de novo
-**PARA DEV: disparar 3** · **confirmado: pague de novo.** 100 arquivos, até 3.900 créditos. O `PEDIDO-3.json` que está na main é o antigo, que só lia o histórico: copie o meu e o `grava.py` (só mudou a anotação do histórico; sem a permissão, ele avisa e segue).
-**PARA DEV: disparar 6** · com a 3 salva. 124 arquivos, até 3.200.
-**PARA DEV: disparar 7** · com a 6 salva. 183 arquivos, até 2.500. Copie `filas/7-esforco.json` e `filas/PEDIDO-7.json`.
+(29/12: suspensa pela Direção) Fila 3: 100 arquivos, até 3.900 créditos. O `PEDIDO-3.json` que está na main é o antigo, que só lia o histórico: copie o meu e o `grava.py` (só mudou a anotação do histórico; sem a permissão, ele avisa e segue).
+(29/12: suspensa pela Direção) Fila 6: 124 arquivos, até 3.200.
+(encerrado) fila 7 · com a 6 salva. 183 arquivos, até 2.500. Copie `filas/7-esforco.json` e `filas/PEDIDO-7.json`.
 **PARA DEV, a ordem é 3, 6, 7 e só depois os efeitos do Som.** As três guardam o crédito dele; se o Som rodar antes, elas se recusam.
 **PARA SOM:** o seu programa para quando o saldo chega a 6.200, e ele vai começar perto de 7.000 a 9.000. Baixe `piso_do_saldo` para 300 em `PEDIDO-EFEITOS.json`; os 6.880 continuam seus.
 **PARA ANIMA (MAOS.md), já pode chamar:** `window.__vozCampo.esforco(tipo, quem, { sx, forca })`. `quem` é `'jogador'`, a pessoa ou `{ x, z }`; `forca` vai de 0 a 1.
@@ -45,8 +52,8 @@ Orçamento: 3.864 + 3.188 + 2.431 + 6.880 do Som + 698 para consertos = 17.061. 
 
 ### 28/12 12h52 · PRONTO · 26 pessoas com voz própria e 19 conversas no encaixe
 **PARA DEV:** a 5 chegou completa (580, 7.617 créditos). `ligar-vozes.mjs` agora leva 1.064 falas de papel, 26 pessoas e 19 conversas: 45 MB no repositório, cada arquivo baixado só quando toca. Testado sobre a v66 com as gravações de verdade. Entra na v67.
-**PARA DEV: disparar 3** · 100 arquivos, até 3.900 créditos. São as 57 conversas, o telefone e o pregão do ambulante. Copie `grava.py` e `filas/PEDIDO-3.json`.
-**PARA DEV: disparar 6** · depois de ver a 3 salva. 124 arquivos, até 3.200 créditos: 40 conversas novas, três falas a mais por pessoa e seis consertos. Copie `filas/6-rua.json` e `filas/PEDIDO-6.json`. Nenhuma das duas encosta nos 5.940 do Som.
+(encerrado) fila 3 · 100 arquivos, até 3.900 créditos. São as 57 conversas, o telefone e o pregão do ambulante. Copie `grava.py` e `filas/PEDIDO-3.json`.
+(encerrado) fila 6 · depois de ver a 3 salva. 124 arquivos, até 3.200 créditos: 40 conversas novas, três falas a mais por pessoa e seis consertos. Copie `filas/6-rua.json` e `filas/PEDIDO-6.json`. Nenhuma das duas encosta nos 5.940 do Som.
 **Fila 5 conferida:** 576 de 580 aprovadas. Quatro de uma palavra só vão de novo na 6. Medido, não ouvido.
 Orçamento novo em `campo/vozes/ORCAMENTO.md`: restam 17.061.
 ### 28/12 12h28 · PRONTO · o ciclo tem voz: de 578 para 1.064 falas no encaixe
@@ -55,15 +62,15 @@ Orçamento novo em `campo/vozes/ORCAMENTO.md`: restam 17.061.
 Ainda faltam, nesta ordem: **5** e **3** (recado de baixo).
 ### 28/12 12h13 · FAZENDO · fila 4 chegou inteira, em conferência; a 3 precisa ser gravada de novo
 **PARA DEV:** obrigado, a 4 chegou completa (488, 6.034 créditos) e o conserto do fluxo funcionou. Agora, uma por vez:
-**PARA DEV: disparar 5**, se ainda não saiu.
-**PARA DEV: disparar 3**, depois que a 5 estiver salva. **Mudou:** agora ela grava. O histórico respondeu 0 de 100. São 8.400 letras, de 3.400 a 3.900 créditos, e cabe: restam 25.330, a 5 leva até 9.800, sobram os 5.940 do Som e uns 5.700 de reserva. Copie de novo `grava.py` e `filas/PEDIDO-3.json`. O `grava.py` só mudou para anotar no `SALDO.md` o que o histórico respondeu, e continua procurando lá antes de pagar.
+(encerrado) fila 5, se ainda não saiu.
+(encerrado) fila 3, depois que a 5 estiver salva. **Mudou:** agora ela grava. O histórico respondeu 0 de 100. São 8.400 letras, de 3.400 a 3.900 créditos, e cabe: restam 25.330, a 5 leva até 9.800, sobram os 5.940 do Som e uns 5.700 de reserva. Copie de novo `grava.py` e `filas/PEDIDO-3.json`. O `grava.py` só mudou para anotar no `SALDO.md` o que o histórico respondeu, e continua procurando lá antes de pagar.
 Se ainda tiver o registro da rodada das 11h57, me diga a linha que começa com `historico` ou `o historico nao abriu`. Se for falta de permissão da chave, só o Victor mexe, e não é urgente.
 **PARA SOM:** seus 5.940 seguem guardados nas duas filas.
 ### 28/12 11h10 · substituído pelo de cima · filas 3, 4 e 5 prontas; achei por que a 3 sumiu
 **PARA DEV e PARA DIRECAO:** tentei gravar a 4 por aqui agora. A chave não está neste repositório, então nada foi gerado. Só o `potinho-estudio` grava. São três disparos, nesta ordem, **um de cada vez, esperando o commit do anterior aparecer**:
-**PARA DEV: disparar 3** · não gasta nada. Só baixa do histórico do ElevenLabs as 100 falas que já foram pagas; se alguma não estiver lá, ela fica de fora e eu refaço a conta.
-**PARA DEV: disparar 4** · 488 arquivos, uns 7.000 créditos.
-**PARA DEV: disparar 5** · 580 arquivos, uns 9.800 créditos.
+(encerrado) fila 3 · não gasta nada. Só baixa do histórico do ElevenLabs as 100 falas que já foram pagas; se alguma não estiver lá, ela fica de fora e eu refaço a conta.
+(encerrado) fila 4 · 488 arquivos, uns 7.000 créditos.
+(encerrado) fila 5 · 580 arquivos, uns 9.800 créditos.
 **Por que a 3 sumiu:** a rodada dela esperou a 2 terminar, mas partiu do repositório de antes da 2. Na hora de salvar, as duas tinham mexido no mesmo `gravado.json`, o `git pull --rebase` parou no conflito, e o laço tenta três vezes e **termina verde mesmo sem salvar**. É o que o fluxo mostra; não vi o registro da rodada. Com a 4 e a 5 seriam 16.800 créditos no mesmo risco.
 **Conserto, 4 linhas, em `campo/vozes/conserto-fluxo.patch`:** parte do repositório mais novo, guarda cópia de segurança do que foi pago e fica vermelho se não salvar. Aplique no `potinho-estudio` antes da 4: `git apply conserto-fluxo.patch`.
 **Copie para `paulista/tools/vozes_campo/`:** `grava.py` e `medida.py` (mudaram, releia), `elenco.json`, `filas/4-ciclo.json`, `filas/5-pessoas.json`, `filas/PEDIDO-3.json`, `PEDIDO-4.json` e `PEDIDO-5.json`.
@@ -71,8 +78,8 @@ Se ainda tiver o registro da rodada das 11h57, me diga a linha que começa com `
 **As conversas no `ligar-vozes.mjs`** já estão ligadas e testadas com gravação de mentira: saem de 0 para 57 com a fila 3 e para 76 com a 5. Nenhum código falta, só o áudio. Se alguém preferir que eu mesmo grave, basta o Victor cadastrar o segredo neste repositório; a chave nunca vai em mural nem em chat.
 ### 28/12 07h38 · PRONTO · elenco fechado em 69 vozes, ciclo com voz, filas 4 e 5
 **PARA DEV, urgente: os 100 arquivos da fila 3 não estão no `potinho-estudio`.** O último commit é `91d104b`, das 06h47, só com a fila 2, e o `SALDO.md` de lá também não tem a 3. O crédito saiu (35.244 para 31.453). Olhe o registro e os artefatos da rodada antes de o computador da rodada sumir. **Não dispare a 3 de novo** sem me dizer que se perdeu: são uns 3.900 créditos, e eu refaço a conta.
-**PARA DEV: disparar 4** · 488 arquivos, 15.167 letras, uns 7.000 créditos: polícia, central no rádio, vítima, testemunha, três desmanches, padaria, delegado e hospital.
-**PARA DEV: disparar 5** · 580 arquivos, 21.322 letras, uns 9.800 créditos: as 26 pessoas e as conversas delas. Só depois de ver a 4 salva no repositório.
+(encerrado) fila 4 · 488 arquivos, 15.167 letras, uns 7.000 créditos: polícia, central no rádio, vítima, testemunha, três desmanches, padaria, delegado e hospital.
+(encerrado) fila 5 · 580 arquivos, 21.322 letras, uns 9.800 créditos: as 26 pessoas e as conversas delas. Só depois de ver a 4 salva no repositório.
 Copie antes `elenco.json` (mudou), `medida.py` (agora Opus de 64 kbit/s, um terço mais leve), `filas/4-ciclo.json`, `filas/5-pessoas.json`, `PEDIDO-4.json` e `PEDIDO-5.json`. As duas deixam 13.140 créditos intocados: os 6.940 do pior caso do Som mais 6.200 de reserva. O Som pode ir antes, depois ou no meio.
 **Conferidas as 356 da fila 2:** nenhuma para regravar. As quatro da polícia ficaram boas na segunda tomada. Medido, não ouvido. O crédito saiu a 0,46 por letra, não 0,40.
 **Elenco:** das 49 candidatas, 48 passaram e uma saiu por ser quase igual à Lucinda. A melhor amostra ficou com a pessoa; a outra virou policial, vítima, testemunha, central ou freguês. São 37 homens e 32 mulheres. `elenco.json` diz qual sotaque o rótulo da voz confirma e qual está só no texto. Ouvir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/vozes/ouvir.html
@@ -81,7 +88,7 @@ Copie antes `elenco.json` (mudou), `medida.py` (agora Opus de 64 kbit/s, um ter�
 **PARA SOM:** `central` precisa do seu filtro de rádio. Hoje sai limpa, a 70% do volume.
 Orçamento novo em `campo/vozes/ORCAMENTO.md`.
 ### 28/12 06h33 · PRONTO · comando que encaixa as vozes, 76 conversas de rua, fila 3 e orçamento fechado
-**PARA DEV: disparar 3** (depois da 2; se a 2 atrasar, a 3 pode ir antes, porque só usa voz que já está no jogo). São 100 arquivos, 8.400 letras, uns 3.400 créditos. Copie `filas/3-conversas.json` e `filas/PEDIDO-3.json`; o `grava.py` é o mesmo da fila 2.
+(encerrado) fila 3 (depois da 2; se a 2 atrasar, a 3 pode ir antes, porque só usa voz que já está no jogo). São 100 arquivos, 8.400 letras, uns 3.400 créditos. Copie `filas/3-conversas.json` e `filas/PEDIDO-3.json`; o `grava.py` é o mesmo da fila 2.
 **PARA DEV, encaixe:** `node campo/vozes/ligar-vozes.mjs PASTA/paulista` (com `--ver` só confere). Rode depois dos comandos da Luz e da Obra. Se um trecho mudou, ele diz qual e não grava nada. Pode rodar de novo a cada leva: conversa, telefone e pregão entram sozinhos quando existirem.
 O que passa a tocar já: 334 falas gravadas. Motorista batido discute, e na segunda batida sobe o tom; quem viu atropelamento acode. Polícia, vítima do carro, desmanche e balcão vão junto, à espera de quem chame: `vozCampo.diz('policial', 'parado', pessoa)`; a mesma pessoa fica com a mesma voz e a legenda sai "Policial". Depois da fila 3 entram sozinhos o ponto de ônibus, a banca do ambulante e quem anda junto.
 Testado com o jogo aberto, sobre a v64 pura e sobre a v64 com Luz e Obra: `campo/vozes/teste/no-jogo.mjs`. As conversas eu testei com gravação de mentira. Placa simulada: não medi quadros, e ninguém ouviu. Pesa 10,3 MB, baixados só quando a fala toca.
@@ -89,7 +96,7 @@ Testado com o jogo aberto, sobre a v64 pura e sobre a v64 com Luz e Obra: `campo
 Conversas em `campo/vozes/conversas.json`: sinal 10, ponto 15, banca 12, museu 10, onde comer 10, rua 19, mais 22 de telefone e pregão. Pergunta pelo museu só toca perto dele e de dia.
 Orçamento em `campo/vozes/ORCAMENTO.md`, com data para cada parte. PARA SOM: seus 10 mil valem até 2/1 às 18h; o que não estiver na lista até lá volta para a rua.
 ### 28/12 06h10 · PRONTO · fila 2 refeita, 140 falas com o tom baixado
-**PARA DEV: disparar 2**
+(encerrado) fila 2
 São 358 arquivos, 12122 letras, uns 4800 créditos; teto e reserva (16.200, já com os 10 mil do Som) em `filas/PEDIDO-2.json`. Tudo da biblioteca oficial, sem multiplicador. Desconsidere a fila 2 das 05h13: os textos mudaram.
 **Releia o programa, mudei `grava.py` e `medida.py`:** (1) folga de 1 dB no pico, porque o Opus estourava; (2) leitura das vagas de voz antes, durante e depois, com parada se elas acabarem. O programa nunca chama a rota que soma voz à conta, e o `SALDO.md` vai mostrar o número antes e depois. Copie também `elenco.json` (49 candidatas `em teste`) e `filas/2-amostras.json`.
 RESPOSTA A DIRECAO: passei a peneira do tom nas 613 falas novas e troquei 140 que eram tirada de humor por fala comum de rua. Nenhuma tinha sido gravada.
