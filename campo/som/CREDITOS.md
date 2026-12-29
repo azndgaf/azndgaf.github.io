@@ -934,3 +934,25 @@ Tudo CC0. Gerado por `oficina/materiais.py`; o que cada arquivo usa esta em `arq
 - [Car Door by Ultra-Edward](https://freesound.org/s/819669/), Freesound, CC0: borracha, chapa, ferro, laminado, temperado
 - [Car Doors Opening and Unlocking by justamudkip](https://freesound.org/s/840870/), Freesound, CC0: borracha, chapa, ferro
 - [Iron Clang.wav by Unstableuranium](https://freesound.org/s/98867/), Freesound, CC0: ferro
+
+<!-- bicicleta e motor -->
+## Bicicleta (`arquivos/bicicleta/`)
+
+- [Bicycle Pedalling Rolling Braking_01 by Rudmer_Rotteveel](https://freesound.org/s/719482/), CC0: catraca-andando-1, catraca-andando-2, corrente-forca-1, corrente-forca-2, freio-para
+- [Bicycle spokes.aif by TiesWijnen](https://freesound.org/s/337079/), CC0: raio-tilinta
+- [Bike bell 1.wav by pallen33](https://freesound.org/s/405628/), CC0: campainha-1, campainha-2, campainha-3, campainha-4
+- [Bike, back wheel coasting.wav by SpliceSound](https://freesound.org/s/218302/), CC0: catraca-livre-lenta, catraca-livre-media, catraca-livre-rapida, catraca-para
+- [Foley Bike 2.wav by jamesrodavidson](https://freesound.org/s/181137/), CC BY: corrente-forca-3
+- [Joseph Sardin, BigSoundBank](https://bigsoundbank.com/detail-0275.html), CC0: campainha-8
+- [Joseph Sardin, BigSoundBank](https://bigsoundbank.com/detail-1042.html), CC0: campainha-9
+- [Joseph Sardin, BigSoundBank](https://bigsoundbank.com/detail-1087.html), CC0: freio-aro-1
+- [Joseph Sardin, BigSoundBank](https://bigsoundbank.com/detail-1088.html), CC0: freio-aro-2
+- [Joseph Sardin, BigSoundBank](https://bigsoundbank.com/detail-1089.html), CC0: freio-aro-3
+- [Joseph Sardin, BigSoundBank](https://bigsoundbank.com/detail-1090.html), CC0: freio-aro-4
+- [Traditional Bicycle Bell.wav by trpete](https://freesound.org/s/688055/), CC0: campainha-5, campainha-6, campainha-7
+
+## Motores em avaliação (`arquivos/motor-candidatas/`), ainda fora do jogo
+
+- [Car acceleration.mp3 by han1](https://freesound.org/s/19024/), CC BY 4.0: mazda-323
+- [Renault Twingo (2002), Sound Effects HD Indie Studios](https://commons.wikimedia.org/wiki/File:Renault_Twingo_(2002)_-_engine_and_exhaust_sound_(YouTube_1iwuiuqE2QY).opus), CC BY 3.0: renault-twingo
+- [Suzuki Swift 1.3, Highr Revs](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus), CC BY 3.0: suzuki-swift

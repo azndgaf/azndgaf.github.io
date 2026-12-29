@@ -195,7 +195,7 @@ def salva():
     U={};[U.setdefault(k,set()).add(f['material']) for f in L for k in f['fontes']];T=['','<!-- materiais -->','## Banco de materiais (`arquivos/material/`)','Tudo CC0. Gerado por `oficina/materiais.py`; o que cada arquivo usa esta em `arquivos/material/material.json`.','']
     for k in sorted(U):
         a,n=k.split(':');t,u=(FS[n],f'https://freesound.org/s/{n}/') if a=='FS' else (B[n]+' by '+('cecilegatina' if n=='628' else 'Joseph Sardin'),f'https://bigsoundbank.com/detail-{int(n):04d}.html');T.append(f'- [{t}]({u}), {"Freesound" if a=="FS" else "BigSoundBank"}, CC0: {", ".join(sorted(U[k]))}')
-    c=F_+'../CREDITOS.md';o=open(c).read().split('\n<!-- materiais -->')[0].rstrip('\n');open(c,'w').write(o+'\n'+'\n'.join(T)+'\n')
+    c=F_+'../CREDITOS.md';O=open(c).read();o=O.split('\n<!-- materiais -->')[0].rstrip('\n');z=O.split('\n<!-- bicicleta e motor -->');open(c,'w').write(o+'\n'+'\n'.join(T)+'\n'+('\n<!-- bicicleta e motor -->'+z[1] if len(z)>1 else ''))
 TODOS=['chapa','plastico_duro','ferro','temperado','plastico_mole','borracha','lata','laminado','garrafa','madeira','papelao','saco']
 if __name__=='__main__':
     for m in sys.argv[1:] or TODOS:globals()[m]()

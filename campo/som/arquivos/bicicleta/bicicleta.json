@@ -1,0 +1,471 @@
+{
+ "sobre": "Bicicleta. FLAC mono 48 kHz. ganho em dB sobre o arquivo, que vem com o pico em -2 dB. Nos lacos de catraca, velocidade de reproducao = cliques desejados / cliques_por_segundo.",
+ "nao_achei": [
+  "pneu fino no asfalto seco",
+  "pneu fino no asfalto molhado",
+  "tombo de bicicleta de verdade",
+  "freio com o aro comprovadamente molhado",
+  "descanso"
+ ],
+ "sons": [
+  {
+   "arquivo": "catraca-livre-lenta.flac",
+   "laco": true,
+   "ganho": -10,
+   "dur": 5.362,
+   "fonte": "Bike, back wheel coasting.wav by SpliceSound",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/218302/",
+   "obs": "roda traseira solta, microfone perto",
+   "med": {
+    "grave": 0.0,
+    "medio": 1.0,
+    "alto": 6.0,
+    "brilho": 91.0,
+    "centro": 10545.0,
+    "tine": 0.02,
+    "tom": 3.0
+   },
+   "cliques_por_segundo": 18.6
+  },
+  {
+   "arquivo": "catraca-livre-media.flac",
+   "laco": true,
+   "ganho": -10,
+   "dur": 6.211,
+   "fonte": "Bike, back wheel coasting.wav by SpliceSound",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/218302/",
+   "obs": "roda traseira solta, microfone perto",
+   "med": {
+    "grave": 0.0,
+    "medio": 2.0,
+    "alto": 4.0,
+    "brilho": 93.0,
+    "centro": 10844.0,
+    "tine": 0.02,
+    "tom": 3.0
+   },
+   "cliques_por_segundo": 29.6
+  },
+  {
+   "arquivo": "catraca-livre-rapida.flac",
+   "laco": true,
+   "ganho": -10,
+   "dur": 5.994,
+   "fonte": "Bike, back wheel coasting.wav by SpliceSound",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/218302/",
+   "obs": "roda traseira solta, microfone perto",
+   "med": {
+    "grave": 0.0,
+    "medio": 4.0,
+    "alto": 5.0,
+    "brilho": 90.0,
+    "centro": 10130.0,
+    "tine": 0.16,
+    "tom": 4.0
+   },
+   "cliques_por_segundo": 46.9
+  },
+  {
+   "arquivo": "catraca-para.flac",
+   "laco": false,
+   "ganho": -10,
+   "dur": 23.2,
+   "fonte": "Bike, back wheel coasting.wav by SpliceSound",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/218302/",
+   "obs": "a roda girando solta e perdendo velocidade, inteira",
+   "med": {
+    "grave": 0.0,
+    "medio": 2.0,
+    "alto": 3.0,
+    "brilho": 95.0,
+    "centro": 12094.0,
+    "tine": 2.88,
+    "tom": 6.0
+   }
+  },
+  {
+   "arquivo": "catraca-andando-1.flac",
+   "laco": false,
+   "ganho": -10,
+   "dur": 3.35,
+   "fonte": "Bicycle Pedalling Rolling Braking_01 by Rudmer_Rotteveel",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/719482/",
+   "obs": "para de pedalar e a bicicleta segue",
+   "med": {
+    "grave": 0.0,
+    "medio": 1.0,
+    "alto": 6.0,
+    "brilho": 92.0,
+    "centro": 9746.0,
+    "tine": 0.03,
+    "tom": 3.0
+   }
+  },
+  {
+   "arquivo": "catraca-andando-2.flac",
+   "laco": false,
+   "ganho": -10,
+   "dur": 3.7,
+   "fonte": "Bicycle Pedalling Rolling Braking_01 by Rudmer_Rotteveel",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/719482/",
+   "obs": "para de pedalar e a bicicleta segue",
+   "med": {
+    "grave": 0.0,
+    "medio": 1.0,
+    "alto": 7.0,
+    "brilho": 91.0,
+    "centro": 9550.0,
+    "tine": 0.01,
+    "tom": 3.0
+   }
+  },
+  {
+   "arquivo": "corrente-forca-1.flac",
+   "laco": true,
+   "ganho": -12,
+   "dur": 5.314,
+   "fonte": "Bicycle Pedalling Rolling Braking_01 by Rudmer_Rotteveel",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/719482/",
+   "obs": "pedalando de verdade",
+   "med": {
+    "grave": 0.0,
+    "medio": 1.0,
+    "alto": 6.0,
+    "brilho": 93.0,
+    "centro": 9469.0,
+    "tine": 0.01,
+    "tom": 3.0
+   }
+  },
+  {
+   "arquivo": "corrente-forca-2.flac",
+   "laco": true,
+   "ganho": -12,
+   "dur": 6.958,
+   "fonte": "Bicycle Pedalling Rolling Braking_01 by Rudmer_Rotteveel",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/719482/",
+   "obs": "a mesma bicicleta, outra pedalada",
+   "med": {
+    "grave": 0.0,
+    "medio": 1.0,
+    "alto": 6.0,
+    "brilho": 93.0,
+    "centro": 9478.0,
+    "tine": 0.01,
+    "tom": 3.0
+   }
+  },
+  {
+   "arquivo": "corrente-forca-3.flac",
+   "laco": true,
+   "ganho": -12,
+   "dur": 6.26,
+   "fonte": "Foley Bike 2.wav by jamesrodavidson",
+   "licenca": "CC BY",
+   "pagina": "https://freesound.org/s/181137/",
+   "obs": "outra bicicleta, corrente que bate na capa",
+   "med": {
+    "grave": 2.0,
+    "medio": 10.0,
+    "alto": 16.0,
+    "brilho": 71.0,
+    "centro": 7049.0,
+    "tine": 0.04,
+    "tom": 6.0
+   }
+  },
+  {
+   "arquivo": "freio-aro-1.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 2.239,
+   "fonte": "Joseph Sardin, BigSoundBank",
+   "licenca": "CC0",
+   "pagina": "https://bigsoundbank.com/detail-1087.html",
+   "obs": "freada que chia; a pagina nao diz se o aro estava molhado",
+   "med": {
+    "grave": 0.0,
+    "medio": 73.0,
+    "alto": 26.0,
+    "brilho": 1.0,
+    "centro": 1234.0,
+    "tine": 0.42,
+    "tom": 43.0
+   }
+  },
+  {
+   "arquivo": "freio-aro-2.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 2.43,
+   "fonte": "Joseph Sardin, BigSoundBank",
+   "licenca": "CC0",
+   "pagina": "https://bigsoundbank.com/detail-1088.html",
+   "obs": "freada que chia; a pagina nao diz se o aro estava molhado",
+   "med": {
+    "grave": 0.0,
+    "medio": 53.0,
+    "alto": 39.0,
+    "brilho": 8.0,
+    "centro": 1896.0,
+    "tine": 1.08,
+    "tom": 31.0
+   }
+  },
+  {
+   "arquivo": "freio-aro-3.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 3.241,
+   "fonte": "Joseph Sardin, BigSoundBank",
+   "licenca": "CC0",
+   "pagina": "https://bigsoundbank.com/detail-1089.html",
+   "obs": "freada que chia; a pagina nao diz se o aro estava molhado",
+   "med": {
+    "grave": 0.0,
+    "medio": 86.0,
+    "alto": 13.0,
+    "brilho": 1.0,
+    "centro": 1109.0,
+    "tine": 0.11,
+    "tom": 54.0
+   }
+  },
+  {
+   "arquivo": "freio-aro-4.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 2.001,
+   "fonte": "Joseph Sardin, BigSoundBank",
+   "licenca": "CC0",
+   "pagina": "https://bigsoundbank.com/detail-1090.html",
+   "obs": "freada que chia; a pagina nao diz se o aro estava molhado",
+   "med": {
+    "grave": 0.0,
+    "medio": 72.0,
+    "alto": 26.0,
+    "brilho": 2.0,
+    "centro": 1317.0,
+    "tine": 0.82,
+    "tom": 40.0
+   }
+  },
+  {
+   "arquivo": "freio-para.flac",
+   "laco": false,
+   "ganho": -6,
+   "dur": 0.9,
+   "fonte": "Bicycle Pedalling Rolling Braking_01 by Rudmer_Rotteveel",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/719482/",
+   "obs": "a roda para no freio",
+   "med": {
+    "grave": 0.0,
+    "medio": 8.0,
+    "alto": 22.0,
+    "brilho": 69.0,
+    "centro": 7424.0,
+    "tine": 0.01,
+    "tom": 3.0
+   }
+  },
+  {
+   "arquivo": "raio-tilinta.flac",
+   "laco": false,
+   "ganho": -10,
+   "dur": 4.98,
+   "fonte": "Bicycle spokes.aif by TiesWijnen",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/337079/",
+   "obs": "raios de bicicleta velha, a roda desacelera ate parar",
+   "med": {
+    "grave": 5.0,
+    "medio": 6.0,
+    "alto": 15.0,
+    "brilho": 73.0,
+    "centro": 9015.0,
+    "tine": 0.02,
+    "tom": 4.0
+   }
+  },
+  {
+   "arquivo": "campainha-1.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 1.186,
+   "fonte": "Bike bell 1.wav by pallen33",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/405628/",
+   "obs": "",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 17.0,
+    "brilho": 83.0,
+    "centro": 7006.0,
+    "tine": 0.17,
+    "tom": 35.0
+   }
+  },
+  {
+   "arquivo": "campainha-2.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 1.126,
+   "fonte": "Bike bell 1.wav by pallen33",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/405628/",
+   "obs": "",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 4.0,
+    "brilho": 96.0,
+    "centro": 8810.0,
+    "tine": 0.1,
+    "tom": 52.0
+   }
+  },
+  {
+   "arquivo": "campainha-3.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 1.056,
+   "fonte": "Bike bell 1.wav by pallen33",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/405628/",
+   "obs": "",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 1.0,
+    "brilho": 99.0,
+    "centro": 9894.0,
+    "tine": 0.25,
+    "tom": 49.0
+   }
+  },
+  {
+   "arquivo": "campainha-4.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 0.936,
+   "fonte": "Bike bell 1.wav by pallen33",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/405628/",
+   "obs": "",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 1.0,
+    "brilho": 99.0,
+    "centro": 9627.0,
+    "tine": 0.4,
+    "tom": 55.0
+   }
+  },
+  {
+   "arquivo": "campainha-5.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 1.526,
+   "fonte": "Traditional Bicycle Bell.wav by trpete",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/688055/",
+   "obs": "",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 0.0,
+    "brilho": 98.0,
+    "centro": 9361.0,
+    "tine": 0.22,
+    "tom": 80.0
+   }
+  },
+  {
+   "arquivo": "campainha-6.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 1.496,
+   "fonte": "Traditional Bicycle Bell.wav by trpete",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/688055/",
+   "obs": "",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 0.0,
+    "brilho": 99.0,
+    "centro": 8680.0,
+    "tine": 0.22,
+    "tom": 93.0
+   }
+  },
+  {
+   "arquivo": "campainha-7.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 1.856,
+   "fonte": "Traditional Bicycle Bell.wav by trpete",
+   "licenca": "CC0",
+   "pagina": "https://freesound.org/s/688055/",
+   "obs": "",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 0.0,
+    "brilho": 99.0,
+    "centro": 10103.0,
+    "tine": 0.28,
+    "tom": 76.0
+   }
+  },
+  {
+   "arquivo": "campainha-8.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 1.18,
+   "fonte": "Joseph Sardin, BigSoundBank",
+   "licenca": "CC0",
+   "pagina": "https://bigsoundbank.com/detail-0275.html",
+   "obs": "trim-trim",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 27.0,
+    "brilho": 73.0,
+    "centro": 6140.0,
+    "tine": 0.42,
+    "tom": 37.0
+   }
+  },
+  {
+   "arquivo": "campainha-9.flac",
+   "laco": false,
+   "ganho": -4,
+   "dur": 1.55,
+   "fonte": "Joseph Sardin, BigSoundBank",
+   "licenca": "CC0",
+   "pagina": "https://bigsoundbank.com/detail-1042.html",
+   "obs": "trim-trim",
+   "med": {
+    "grave": 0.0,
+    "medio": 0.0,
+    "alto": 19.0,
+    "brilho": 81.0,
+    "centro": 6546.0,
+    "tine": 0.17,
+    "tom": 67.0
+   }
+  }
+ ]
+}
