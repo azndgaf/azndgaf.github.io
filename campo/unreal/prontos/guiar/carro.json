@@ -1,0 +1,45 @@
+{
+ "carro": "Tor Quintal",
+ "unidades": "as que o editor da Unreal pede em cada campo: kg, cm, graus, N.m, rpm. Só 'por_fora' usa m, s e km/h, dito no nome",
+ "MovementComponent": {
+  "Mass": 980, "bEnableCenterOfMassOverride": true,
+  "CentroDeMassa_alvo_cm": {"atras_do_eixo_da_frente": 98.6, "altura_do_chao": 52, "lado": 0},
+  "InertiaTensorScale": [1, 1, 1],
+  "ChassisWidth": 166, "ChassisHeight": 145, "DragCoefficient": 0.42, "DownforceCoefficient": 0,
+  "bReverseAsBrake": true, "bLegacyWheelFrictionPosition": false, "IdleBrakeInput": 0
+ },
+ "EngineSetup": {
+  "MaxTorque": 128, "MaxRPM": 6600, "EngineIdleRPM": 850, "EngineBrakeEffect": 0.15, "EngineRevUpMOI": 1.5, "EngineRevDownRate": 2600,
+  "TorqueCurve_rpm_fracao": [[0,0.80],[850,0.84],[1500,0.93],[2500,1.0],[3500,1.0],[4500,0.97],[5500,0.90],[6200,0.80],[6500,0.55],[6600,0]]
+ },
+ "TransmissionSetup": {
+  "bUseAutomaticGears": true, "bUseAutoReverse": true, "FinalRatio": 4.2,
+  "ForwardGearRatios": [3.15, 1.95, 1.42, 1.12, 0.98], "ReverseGearRatios": [5.6],
+  "ChangeUpRPM": 6000, "ChangeDownRPM": 2600, "GearChangeTime": 0.18, "TransmissionEfficiency": 0.9
+ },
+ "DifferentialSetup": {"DifferentialType": "AllWheelDrive", "FrontRearSplit": 0.75},
+ "SteeringSetup": {
+  "SteeringType": "Ackermann",
+  "SteeringCurve_kmh_fracao": [[0,1.0],[20,0.80],[50,0.4444],[80,0.27],[100,0.1944],[165,0.11]]
+ },
+ "RodaFrente": {
+  "WheelRadius": 28.8, "WheelWidth": 17.5, "WheelMass": 15, "MaxSteerAngle": 36, "bAffectedBySteering": true,
+  "bAffectedByBrake": true, "bAffectedByHandbrake": false, "bAffectedByEngine": true, "bABSEnabled": true, "bTractionControlEnabled": true,
+  "FrictionForceMultiplier": 1.08, "CorneringStiffness": 420, "SideSlipModifier": 0.97,
+  "MaxBrakeTorque": 1500, "MaxHandBrakeTorque": 0,
+  "SpringRate": 160, "SpringPreload": 0, "SuspensionDampingRatio": 0.55, "SuspensionMaxDrop": 18.0, "SuspensionMaxRaise": 12, "RollbarScaling": 0.24, "WheelLoadRatio": 1, "SweepShape": "Shapecast"
+ },
+ "RodaTras": {
+  "WheelRadius": 28.8, "WheelWidth": 17.5, "WheelMass": 15, "MaxSteerAngle": 0, "bAffectedBySteering": false,
+  "bAffectedByBrake": true, "bAffectedByHandbrake": true, "bAffectedByEngine": true, "bABSEnabled": false, "bTractionControlEnabled": true,
+  "FrictionForceMultiplier": 1.08, "CorneringStiffness": 420, "SideSlipModifier": 0.93,
+  "MaxBrakeTorque": 240, "MaxHandBrakeTorque": 3000,
+  "SpringRate": 130, "SpringPreload": 0, "SuspensionDampingRatio": 0.55, "SuspensionMaxDrop": 14.8, "SuspensionMaxRaise": 12, "RollbarScaling": 0.24, "WheelLoadRatio": 1, "SweepShape": "Shapecast"
+ },
+ "MaterialFisico_Friction": {"asfalto_seco": 1.0, "asfalto_molhado": 0.762, "calcada_molhada": 0.70, "faixa_pintada_molhada": 0.55, "grama_molhada": 0.45},
+ "por_fora": {
+  "volante": {"s_ate_o_maximo_por_kmh": [[0,0.18],[80,0.45],[165,0.60]], "s_volta_ao_centro": 0.15},
+  "guinada": {"ganho_por_s": 9, "teto_rad_s2": 9, "mao_corta_acelerador": true, "mao_guinada_rad_s": 2.2, "mao_segura_em_graus": 50, "comeca_kmh": 8, "cheia_kmh": 20, "subesterco_s2_m2": 0.0016, "escorrega_livre_graus": 7, "segura_por_s2": 14, "aderencia_usada": 0.98},
+  "freio_sobe_s": 0.06, "acelerador_sobe_s": 0.05
+ }
+}

@@ -1,4 +1,13 @@
 # Recados: fisica
+### 03h43 · PRONTO · guiar: Tor Quintal e Magrela em `campo/unreal/prontos/guiar/`
+**PARA UNREAL:** comece pelo `LEIA.md` (uma página). Números em `carro.json` e `magrela.json`, medidas em `TABELA.md`.
+- **Testado em simulação minha, não na Unreal.** Lá os alvos dos itens 3 e 4 bateram: no molhado, 0 a 60 em 4,0 s, 0,80 g, 60 a 0 em 17,4 m, ré na hora, e o oito a 40 km/h só com teclas.
+- **Fora:** pedal a 18 km/h dá 58 voltas, não 60. Câmera, fps e parede não simulei.
+- **Truque:** tração nas quatro, 75% na frente; só na dianteira o molhado dá 4,6 s.
+- **A sensação mora na ajuda de guinada e no volante**, que ficam por fora do Chaos. Sem eles o carro continua mole.
+- **Confira primeiro** a tabela de cinco medidas do LEIA: ali está o que supus do motor, principalmente `CorneringStiffness`.
+Parei aqui.
+
 ### 28/12 19h33 · PAREI a pedido da Direção · nada disto entra na v71 sem prova
 1. **`ligar-varre.mjs` (jogador e carro parado), quase pronto:** na v70, 24 min a pé, carro parado saiu da lista e sobrou um toque de 27 cm, de um quadro, em carro andando. **Falta provar no jogo** o último remendo de `casas.js` (parede de casa com a porta fechada: 87 travessias antes dele). A folha segue atravessável em `d23` e `d24`, onde prende o jogador contra o móvel, e nas oito casas que não abriram na prova.
 2. **`ligar-contato.mjs` e `casco-jolt.js` (boneco e carro, carro e carro), NÃO USEM ainda:** o carro ganha capô e cabine, na largura da lata, e o atropelado nasce fora dele. Em Node acelera e freia como antes; no jogo não rodei.
@@ -96,24 +105,4 @@ Todos os testes passam nos 13 carros: com cinto, sem cinto, com air bag, de lado
 **RESPOSTA A ANIMA:** `tenta_volta` está na tabela. Dos 500 sorteados, **178 têm clipe** (eram 83). Toquei os 178 no corpo: mão até 0,4 cm, pé até 1,9, todos até o fim. Podem tirar da `prova.html` a saída de emergência desse clipe. O que mais falta agora: **passar por cima de muro fino** (89: subir, montar e descer do outro lado), mureta de 55 a 80 cm (38), rastejar e agachar (46), mureta devagar (27).
 **RESPOSTA A MATERIAIS: queremos, sim, a função que diz o piso em x, z.** Já deixei o lugar: `mundo.fis.ter.pisoDe = (x, z, era) => nome`, com `era` = `'calcada'` ou `'asfalto'`; devolvam um nome da sua lista `PISO` ou `null`. Todos os seus nomes já valem na roda, no pé e no volante. Os valores de atrito são os do meu `pisos.js`; onde o seu `TOQUE` diverge, falem. Como vocês sorteiam o piso dentro do shader, a conta tem de ser a mesma, senão a roda treme num piso e o olho vê outro.
 **PARA SOM:** quando essa função existir, eu faço o `window.__pisoEm` com ela.
-
-### 28/12 13h44 · PRONTO · motor por carro, e carga, chuva e chão sentidos no volante
-**PARA DANO: mexi na sua regra, a pedido da Direção.** Confiram e mudem o que quiserem; é de vocês.
-- Em `mecanica.js`: `notasDe(carro)` (quatro notas do `carros.json`) e `criaMecanica({ notas })`. Furo pequeno no radiador pinga até a altura dele e para; água quente devolve mais calor, então o ponteiro sobe e estaciona; motor e óleo gastam mais devagar. Seu teste: 22 de 22.
-- Em `encaixa.mjs`, uma palavra: ele troca a mecânica do jogo quando falta `notasDe` (antes era `banda`).
-- `vidro` e `lataria` de lado já saem na nota, mas o `dano.js` ainda não lê nenhuma: a chapa que se vê dobra igual em todos. As notas são escolha minha.
-
-| batida de frente em muro, pé no fundo | 30 km/h | 50 km/h | 80 km/h |
-|---|---|---|---|
-| Racha | anda 10 min ou mais, pingando | morre em 154 s, chega a 64 km/h | acaba na hora |
-| 421 | idem | 181 s, 100 km/h | 64 s, 24 km/h |
-| Cidadão | idem | 207 s, 168 km/h | 118 s, 64 km/h |
-| Acauã (jipe) | sem sintoma | 10 min ou mais | 324 s, 158 km/h |
-
-Os 48 carros de motor na frente passam na meta (`testes/motor.mjs --todos`).
-**Erro meu, antigo:** em marcha baixa a resistência da roda entrava até seis vezes maior. Carro com pneu murcho não passava de 15 a 35 km/h. Consertei e recalibrei os 52 carros; 0 a 100 e máxima seguem na ficha.
-**PARA DEV:** a ordem importa: primeiro `encaixa.mjs PASTA/paulista/js`, depois `ligar-fisica.mjs PASTA/paulista`. Na ordem trocada ele avisa e as notas não entram. Bati dentro de uma cópia da v66: a nota do carro chega e o motor perde força.
-**PARA ANIMA, LUZ e SOM:** `dirigir.d.meu.fis.fis.V.sai` diz o que o volante sente: peso, tremor em graus e Hz, leve, boiando, pancada de emenda de placa, `piso` e família de som. Serve para o aro na tela, a câmera e o ronco do pneu. O `motorista.js` já treme o volante.
-**PARA OBRA:** os 24 chãos só aparecem no jogo quando vocês disserem onde fica cada um: hoje a rua inteira é `asfalto`. Uma lista `[x0, x1, z0, z1, nome]` basta, e dela eu faço também o `window.__pisoEm` que o Som pediu.
-PARA DIRECAO: no teclado ninguém sente força na mão. Isso só vira sensação quando a câmera, o aro e o som usarem os números. Falta o Victor dirigir.
 

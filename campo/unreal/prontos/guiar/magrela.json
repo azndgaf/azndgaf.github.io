@@ -1,0 +1,11 @@
+{
+ "unidades": "m, s, graus, km/h, kg; na Unreal multiplique metro por 100",
+ "corpo": {"massa_bicicleta_kg": 15, "massa_gente_kg": 75, "entre_eixos_m": 1.06, "raio_roda_m": 0.336, "voltas_da_roda_por_pedalada": 2.44},
+ "andar": {"normal_kmh": 18, "shift_kmh": 28, "arranque_m_s2": 1.4, "chega_ganho_por_s": 2.5, "potencia_w": 520, "potencia_shift_w": 950, "rolagem": 0.008, "arrasto_CdA_m2": 0.55, "ar_kg_m3": 1.2, "solta_a_tecla_s": 0.12},
+ "inclinar": {"max_seco_graus": 28, "max_molhado_graus": 18, "tempo_s": 0.2, "rigidez_por_s": 26, "guidao_max_graus": 40, "guidao_tempo_s": 0.12, "volta_a_pe_menor_que_kmh": 6},
+ "ginga": {"some_em_kmh": 6, "inclina_graus": 2.0, "guidao_graus": 6, "ciclos_por_s": 0.9},
+ "parado": {"pe_no_chao_abaixo_kmh": 1.8, "inclina_para_a_esquerda_graus": 6, "tempo_s": 0.25},
+ "freio": {"dois_seco_m_s2": 4.8, "dois_molhado_m_s2": 3.2, "tras_seco_m_s2": 2.6, "tras_molhado_m_s2": 1.7, "sobe_s": 0.10, "mergulho_graus_por_m_s2": 0.5, "derrapa_ate_graus": 25, "derrapa_graus_por_s": 70, "volta_s": 0.3},
+ "camera": {"inclina_junto_fracao": 0.35},
+ "re_a_pe": {"kmh": 3}
+}
