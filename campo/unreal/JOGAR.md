@@ -33,6 +33,8 @@ Você relatou que a 40 km/h amassa os dois carros. Ele jogou e não viu nada. Re
 - Faísca no arrasto, caco no chão que fica, buzina presa uma vez em cada vinte.
 
 ## 3. Guiar
+**Pronto para encaixar:** `prontos/guiar/` (Física, 3h44): todos os campos do Chaos, a ajuda de guinada, a ré e a Magrela inteira, testados em simulação. Comece pela tabela "Confira na Unreal" de lá. Os alvos abaixo continuam valendo.
+
 Real demais no papel, mole na mão. O alvo agora é **resposta**, e a física serve a ela:
 
 | | Agora | Passe para |

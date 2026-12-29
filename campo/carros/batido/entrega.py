@@ -75,7 +75,7 @@ for o in [o for o in bpy.data.objects if o.type=='MESH']:
     N=len(me.vertices); a=np.empty(N*3); me.vertices.foreach_get('co',a); a=a.reshape(-1,3); P=a@R[:3,:3].T+R[:3,3]; n=np.empty(N*3); me.vertices.foreach_get('normal',n); n=n.reshape(-1,3)@R[:3,:3].T
     Ri=np.linalg.inv(R); mx=np.zeros(N); my=np.zeros(N); o.shape_key_add(name='Basis',from_mix=False)
     for c in usa:
-        q,f=casos[c](P,n,nm); q=roda(P,q.copy(),not nm.startswith(('banco','motor','radiador','cofre','bateria','malas','chassi'))); d=np.linalg.norm(q-P,axis=1)
+        q,f=casos[c](P,n,nm); q=roda(P,q.copy(),not nm.startswith(('banco','motor','radiador','cofre','bateria','malas'))); d=np.linalg.norm(q-P,axis=1)
         if d.max()<.002: continue
         k=o.shape_key_add(name=c,from_mix=False); k.value=0; k.data.foreach_set('co',(q@Ri[:3,:3].T+Ri[:3,3]).ravel()); mx=np.maximum(mx,f) if not c.startswith('lado') else mx; my=np.maximum(my,f) if c.startswith('lado') else my; info.setdefault(c,{})[nm]=round(float(d.max()),3)
     while len(me.uv_layers)<1: me.uv_layers.new(name='UVMap')
