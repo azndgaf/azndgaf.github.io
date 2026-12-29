@@ -25,6 +25,7 @@ Denúncia, polícia, trânsito, gente, armas e roubo de carro, em módulos ES pu
 | `porte.js` | armas no corpo, munição, bolsas, a roda (`roda()` e `escolhe()`) |
 | `loja.js` | horário, estoque, fila, sacola, caixa, provador, furto e abordagem |
 | `invasao.js` | casa alheia: quem está, tranca, barulho, reação, vizinho, alarme, o que levar |
+| `porta/porta.js`, `porta/mixa.js` | a porta: estado do dia, bolinha, abrir, mixa, arrombar; minijogo abstrato. Unreal: `porta/PORTA-UNREAL.md` |
 | `balcao.js` | comprar no balcão: fila, balança, troco com peças contadas, Pix, cartão, freguês conhecido |
 | `escuta.js` | diz ao `som.js` onde está cada motor, passo, buzina e sirene |
 | `tela/roda.js` | a roda de armas; `tela/roda.html` abre sozinha |

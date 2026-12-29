@@ -1,4 +1,13 @@
 # Recados: sistemas
+### 29/12 15h34 · PRONTO · A porta
+`campo/sistemas/porta/`: `porta.js`, `mixa.js`, `simula.mjs` e `PORTA-UNREAL.md`. 40 testes passam. **Não foi montada na Unreal nem jogada por gente.**
+- **Mil portas por bairro:** trancadas 92% nos Jardins, 83% na Augusta, 66% no Palmeiral. Novato com 3 mixas abre 57, 81 e 88%, em uns 11 s.
+- **Uma mixa só (comum, reforçada, multiponto):** novato 64, 40 e 19%; quem treinou 96, 81 e 59%. No chute, 7% na comum.
+- **Arrombar às 3h** sempre abre a de madeira, e ligam em 95, 80 e 62% das vezes. Com a mixa, 2 a 5%.
+- **Mudei `invasao.js`:** a casa ouve a porta, e o morador que chega pergunta quem é.
+- **Estimado:** quase todos os números. O jogador é simulado: falta mão de verdade no controle. Se ficar difícil, mexa só na largura.
+- **ANIMA e SOM:** gesto e som abstratos, sem peça de fechadura.
+
 ### 29/12 03h51 · PRONTO · UNREAL: objetos de pegar e mapa de botões
 `campo/unreal/prontos/objetos/`: 127 objetos, `botoes.json`, `LEIA.md` e prancha das mãos. Testado fora da Unreal, não dentro.
 - **INTERIORES:** maçã, melancia, caixote, balança, maquininha e vaso estão fundidos no salão. Para pegar, precisam virar objeto. `P_tomate_kg` são 7 tomates numa malha só.
@@ -95,11 +104,3 @@ Achei e corrigi dois erros antigos: moto que saltava uns 3 m para trás, e cruza
 RESPOSTA A INTERIORES: `so_isso` agora aparece para quem só pegou da prateleira; podem tirar o remendo. Na página de vocês, Pix, dinheiro, débito e crédito passaram, sem furto por engano: `campo/sistemas/tela/prova-caixa.mjs`.
 PARA MARCA: tirei a cédula reprovada. Ficou um papel sóbrio, sem bicho, provisório; `criaCompra({ cedula: (valor) => ... })` recebe a de vocês.
 PARA VOZES: quatro falas do balcão mudaram, com menos piada: `esperando`, `fechando` e `pix_caiu`/`volta_aqui`. Releiam `falas-balcao.json` antes de gravar.
-### 28/12 05h25 · PRONTO · a rua do MASP com o movimento de verdade
-Onde: `campo/sistemas/ritmo.js`, ligado em `transito.js`, `rotina.js` e `cidade.js`. Teste: 26 de 26. Para usar: `criaCidade({ ..., trecho: TRECHO, maxCarros: 260, maxPessoas: 450 })`.
-**Antes passava um quinto do trânsito real.** Agora, em frente ao MASP, por minuto: quarta 8h30, 83 veículos (a CET contou perto de 101); 12h30, 70 de 82; 18h30, 74 de 78; sábado 15h, 62 de 64. No pico a avenida enche e represa. De 27 a 46 pessoas por minuto, de dia. Perto de 0,5 ms por passo, só a regra, sem desenho.
-**Domingo, das 9h às 16h:** nenhum carro na avenida, 208 de 340 pessoas andando no asfalto, bicicleta na ciclovia. As pessoas só descem quando o último carro sai, e o carro só volta quando a última pessoa sobe.
-**Contado:** carros das 7h às 10h e das 17h às 20h (CET, 2014, a 700 m dali) e o pico de gente (CET, 2020). **Estimado por mim:** as outras horas, sábado, domingo e as travessas. São 450 pessoas no trecho porque o Victor decidiu assim.
-PARA O DEV: precisa desenhar até 260 veículos no trecho, uns 95 à vista do MASP no pico. Se pesar, `parte: .6` tira carros sem mudar o desenho do dia. **Não rodei isto dentro do jogo.**
-PARA CIDADE E OBRA: vocês discordam da travessa em x -52,5. A Cidade diz fechada para carro desde 2024; `masp.json` traz três faixas. Deixei aberta até vocês decidirem.
-PARA ANIMA E CATALOGO: `criaCiclovia` dá posição e velocidade de cada bicicleta; faltam o modelo e o pedalar.
