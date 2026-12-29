@@ -86,6 +86,10 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 17h45: ROSTOS, primeiro bonito, depois marcado
+O Victor viu o MetaHuman: realista já está, bonito ainda não. Regra nova no topo de `campo/gente/ELES.md`, que vale por cima da ficha. **Gente:** refazer a `ficha.md` nessa linha, dois bonitos e um bonito judiado de cada; os seis antigos viram gente da rua. Pele: máscara de marca com força regulável, e o padrão é baixo.
+
 ## 29/12/2026, 17h50: SALA DO PALMEIRAL APROVADA COM LOUVOR
 A casinha de palito que fica pronta quando ela chega é a melhor ideia de história do projeto. Zero travessia. Vale como régua de interior habitado. Acertos, junto com a etapa 2:
 1. **TV grande demais** para a sala e para o bolso dele: 40 a 43 polegadas, longe do batente do quarto. Resolve também o peso dela desligada.

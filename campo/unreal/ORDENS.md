@@ -11,6 +11,7 @@ O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que
    - Senha, entrada na conta, termo de uso e aviso do Windows são sempre com ele. Nada de baixar por outro caminho.
    - Enquanto baixa, espere em segundo plano. Terminou, abra a Unreal e siga sem perguntar.
 2. Com ele instalado: ligue o *MetaHuman Creator* num **mapa separado**, `GenteTeste`. Leia `campo/gente/ELES.md` (é a regra) e `exporta/gente/ficha.md` (só altura e corpo).
+**CORREÇÃO DO VICTOR, 17h42:** realista já está, **mas ainda estão feios**. Releia `campo/gente/ELES.md`, que mudou: primeiro bonito, depois marcado. Ele é o bonitão bad boy, ela tem beleza delicada; uma ou duas marcas por rosto. Os que você já fez: **salve como gente da rua**, não apague, e refaça os seis a partir de predefinições bonitas.
 3. Faça **três dele e três dela**, misturando predefinições e esculpindo. Seis pessoas diferentes, nenhuma parecida com gente famosa. Barba, cabelo e pele do próprio MetaHuman por enquanto.
 4. Fotos: uma folha dele e uma dela, em luz de documento **e** em luz de rua à noite. Quem escolhe é o Victor.
 5. Só depois da escolha: montagem na qualidade média, rosto no nosso personagem, `prontos/gente/` (roupa) e a conta da memória, que não passa de 5,5 GB.

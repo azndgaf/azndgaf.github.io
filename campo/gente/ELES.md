@@ -3,23 +3,43 @@ O Victor viu os rostos em andamento e reprovou: "nada humano, parecendo tudo pla
 
 **Decisão: o rosto do jogo nasce no MetaHuman, dentro da Unreal.** Lá pele, olho, dente, pálpebra e expressão já vêm de gente. A nossa cabeça vira só estudo de medida. **Rosto inventado: nenhuma foto de pessoa real como molde, em nenhuma etapa, e nenhum nome de ator em arquivo.**
 
-## Ele: rústico, perigoso e calado
-- 32 a 34 anos, vividos. Magro forte, não de academia. Olhar parado, de quem escuta mais do que fala; meio sorriso só de um lado.
-- **Nariz que já quebrou**: desvio leve e calombo no osso. Falha de cicatriz numa sobrancelha. Uma orelha um pouco diferente da outra.
-- Pele de rua: poro aberto no nariz e na bochecha, vermelho de sol no nariz e no pescoço, olheira, vinco entre as sobrancelhas, marca antiga de espinha na mandíbula, lábio ressecado.
-- Barba de cinco a sete dias, **falhada**, mais densa no queixo, fios de tamanhos e tons diferentes. Cabelo castanho sem pente, com peso, amassado de capacete.
-- Mão com nó de dedo machucado e graxa na unha. Jaqueta gasta no cotovelo e no punho, camiseta que perdeu a cor.
-- **Proibido:** pele lisa, testa brilhando, sobrancelha desenhada, simetria, cara de modelo.
+## Correção do Victor, 29/12, 17h42 (vale por cima da `ficha.md`)
+"Tá muito realista, mas os bonecos ainda estão muito esteticamente feios." E: marca de gente judiada continua, **mas tem que ter alguns bem bonitos também**. O erro foi da Direção: pediu defeito demais em todo mundo.
 
-## Ela: intensa, bonita sem se arrumar
-- 27 a 29 anos. Olhar que encara e não desvia, desconfiado e divertido ao mesmo tempo. Sobrancelha cheia, natural, com fio fora do lugar.
-- Rosto **de outra pessoa**: osso, nariz, boca e queixo diferentes dos dele. Mais estreito, maçã alta, mandíbula fina. Ombro e pescoço femininos.
-- Pele com sarda leve, olheira de quem dormiu pouco, vermelho em volta do nariz, brilho só na ponta do nariz e no lábio. Lápis de olho borrado de ontem.
-- Cabelo castanho escuro longo, solto, onda irregular, úmido, fio na cara. Nada de rabo de cavalo esticado.
-- Camiseta feminina gasta, jaqueta jeans no tamanho dela.
-- **Proibido:** ombro de homem, boca de batom, rosto de boneca, a mesma pele dele.
+**A regra: primeiro bonito, depois marcado.** O osso, o olho e a boca são de gente que vira cabeça na rua. A vida entra por cima, em **uma ou duas** marcas, nunca seis no mesmo rosto. O que deixa feio é osso torto e proporção errada; o que dá verdade é a pele.
+
+### Ele: bonito e perigoso
+31 a 33 anos. O bonitão que dá problema: charme sem esforço, calado, meio sorriso.
+- Mandíbula marcada, queixo firme, maçã alta com sombra embaixo, nariz reto com um calombo **bem leve** (desvio de 1 mm, não 3), sobrancelha reta e cheia, olho fundo e claro ou castanho quente, com olhar parado.
+- Boca média bem desenhada. Pescoço forte, ombro largo, corpo atlético e seco.
+- Barba curta de quatro ou cinco dias, desenhada pela natureza e não falhada a ponto de parecer doente. Cabelo cheio, meio comprido em cima, bagunçado de propósito.
+- Marca: **a** cicatriz pequena na sobrancelha e um pouco de sol no nariz. Só.
+
+### Ela: linda, beleza delicada
+26 a 28 anos. Daquelas que a câmera não larga.
+- Rosto oval e estreito, maçã alta, mandíbula fina, queixo pequeno. Olho **grande** e amendoado, cílio longo de verdade, sobrancelha cheia e definida. Nariz fino e pequeno. Lábio cheio e bem desenhado, natural.
+- Pescoço longo, clavícula marcada, corpo leve. Cabelo escuro, comprido, com onda e volume, solto, caindo no rosto.
+- Pele bonita **com poro**, viço na maçã e no nariz. Lápis esfumado e nada mais.
+- Marca: sarda leve ou uma pinta. Só. Olheira quase nada.
+
+### Os seis
+| | Dele | Dela |
+|---|---|---|
+| 1 e 2 | bonitos, dois tipos diferentes de bonito | lindas, dois tipos diferentes |
+| 3 | bonito **e** judiado: as mesmas proporções boas, com a pele de quem apanhou da vida | linda **e** cansada: a que não dormiu |
+
+Os rostos de osso forte da ficha antiga **não vão fora**: viram gente da cidade. Na rua, de cada dez pessoas: uma ou duas muito bonitas, cinco ou seis comuns, duas ou três bem judiadas. Beleza e marca não têm ligação com tom de pele, classe nem com crime.
+
+### Como chegar no bonito no MetaHuman
+1. Comece por uma predefinição **que já é bonita** e misture com no máximo duas. Misturar muito dá rosto médio e sem graça.
+2. Esculpa pouco. Simetria quase inteira: 0,5 a 1 mm de diferença, não 3.
+3. Olho manda em metade: tamanho, pálpebra, cílio e o **ponto de luz** nele. Íris nem escura demais nem acesa.
+4. Cabelo manda na outra metade: cheio, com volume e fio solto. Cabelo ralo ou colado enfeia qualquer rosto.
+5. Retrato em 85 mm, luz macia de lado e um contorno por trás, expressão viva: boca levemente aberta, olhar em alguém. Rosto parado de documento é teste, não vitrine.
+6. Continua proibido: copiar rosto de ator, atriz, pessoa ou personagem de outro jogo. É o **tipo**, não a pessoa.
 
 ## Só vai para o Victor se passar
+0. **É bonito? De verdade, à primeira vista?** Se precisar explicar, não é.
 1. Luz de documento, de frente, fundo cinza: alguém que não conhece o jogo diria que é foto?
 2. Os dois lado a lado parecem de famílias diferentes?
 3. A silhueta e o olhar dizem quem é, sem roupa e sem cenário?
