@@ -95,6 +95,9 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 - **Capô amassado é uma tampa reta levantada.** Ele dobra no meio, em V, com vinco e tinta trincada na dobra.
 - **Chão da batida preto demais** ao lado do carro: falta a luz da loja rebater ali. E a chuva dentro da cabine: use a caixa do carro como abrigo.
 
+## ORDEM 5, PASSA NA FRENTE DE TUDO: `JOGAR.md` (29/12, 3h20)
+O Victor jogou e reprovou: não viu dano nenhum, a direção é ruim, a mão da bicicleta está ao contrário e o som é feio. **Leia `campo/unreal/JOGAR.md` inteiro.** Termine só a cor e a exposição da noite, publique, e vá para ele. **A aprovação da parte B está retirada:** foi erro da Direção, que olhou número e não olhou jogo. As partes D a G esperam.
+
 **CONSERTOS DO VICTOR (29/12, 2h). Faça assim que a parte B estiver no ar, antes da C.** Ele estava olhando a sua tela e viu cinco coisas. **Publique cada uma quando ficar pronta.** Os nomes de comando abaixo valem até a 5.8 que se conhece: confira na 5.9 antes de usar.
 
 **1. Está tudo piscando** (asfalto, luz e grade de sacada). **Ele viu na sua tela, enquanto você testava; ainda não jogou.** Pode ser só do seu teste: câmera que salta de lugar, qualidade que troca, janela do editor em segundo plano ou Lumen ainda se acomodando. Confira primeiro jogando normal, 1 minuto a pé e 1 de carro. Se só pisca no teste, diga isso e siga em frente. **Depois deixe o jogo pronto para ele experimentar** e escreva no recado como abrir. É a mais urgente. Ache a causa medindo, não no olho: câmera parada, chuva desligada, 12 quadros seguidos, e veja onde a imagem muda de um para o outro. Desligue um suspeito por vez e anote qual resolveu.

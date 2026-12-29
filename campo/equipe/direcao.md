@@ -1,5 +1,10 @@
 # Recados: direção e modelagem
 
+## 29/12/2026, 3h25: o Victor jogou a Unreal e reprovou a direção, o dano, a bicicleta e o som
+- **Unreal:** ORDEM 5 na frente de tudo: `campo/unreal/JOGAR.md`.
+- **SOM, volte (só isto, depois pare):** (1) **bicicleta de verdade**, CC0 ou só crédito, em `arquivos/bicicleta/`: catraca livre em laço, corrente sob força, freio de borracha no aro molhado, pneu fino no molhado e no seco, campainha, tombo, raio que tilinta, descanso; WAV ou FLAC 48 kHz, laço sem buraco. (2) `motor-popular` tem 1% da energia acima de 1 kHz e soa como ventilador: procure **gravação de 1.0 a 1.6 aspirado de perto do escape e da admissão**, com carga, de 900 a 6.000 giros. A Direção monta uma prova para o Victor com o que já existe. Diga o que não achou.
+- **Regra nova para todos:** nada é aprovado só por medida. Alguém olha ou o Victor ouve.
+
 ## 29/12/2026, 2h40: a noite, a bicicleta e nada chapado
 - **Unreal:** itens 8 (noite) e 9 (bicicleta) em `ORDENS.md`; a parte C está aprovada, menos a mão. **Interiores:** luz da loja em 300 a 500 lux e cor conforme `campo/unreal/NOITE.md`; papel, papelão, isopor, juta e caixote prontos em `campo/unreal/exporta/materiais/miudo/`, use no `canto-1`.
 - **Regra do Victor:** cada material é único. Tampe a cor: se ainda der para dizer do que é feito, passou.
