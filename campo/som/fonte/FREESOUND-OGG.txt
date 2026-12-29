@@ -3,6 +3,7 @@
 17706 | car no start.wav by cognito perceptu | CC0
 17924 | highway urban.wav by cognito perceptu | CC0
 20133 | breaking_glass.wav by gezortenplotz | NAO: licença ['licenses/by']
+31625 | heavy_crate_smash.wav by Srehpog | NAO: licença ['licenses/by']
 34331 | hand rhythm 1.wav by marvman | CC0
 48248 | footstepswetgrass.WAV by stomachache | CC0
 50697 | Car Door Handle.wav by RutgerMuller | CC0
@@ -14,6 +15,9 @@
 54909 | Bus Motor/Engine Sound Loop by qubodup | CC0
 58014 | wail.wav by guitarguy1985 | CC0
 62532 | Car hitting pot hole.wav by bsumusictech | CC0
+66777 | Crate Break 1.wav by kevinkace | CC0
+66778 | Crate Break 2.wav by kevinkace | CC0
+66779 | Crate Break 3.wav by kevinkace | CC0
 71179 | Blown Out Tire.mp3 by Alexir | NAO: licença ['licenses/sampling']
 71737 | Chrysler LHS tire squeal 02 (04-25-2009).wav by audible-edge | CC0
 71738 | Chrysler LHS tire squeal 03 (04-25-2009).wav by audible-edge | CC0
@@ -39,6 +43,7 @@
 119455 | Motorbike Idling.wav by lmbubec | CC0
 119774 | Motorcycle Start Engine.wav by spenceomatic | CC0
 123686 | Chev 350 start then die.wav by lonemonk | NAO: licença ['licenses/by']
+133978 | Item Falling (Plastic).mp3 by EchoCinematics | CC0
 134964 | wipers.WAV by jjastr1 | CC0
 135055 | Bus Int Transit Pull Up Doors Exit Onto Street The Bus Departs.wav by mzui | CC0
 138066 | walking_and_struggling_footsteps_tennis_shoes_tile_floor.wav by daboy291 | CC0
@@ -111,6 +116,7 @@
 256808 | tractor-engine-start.wav by radwoc | CC0
 258165 | Semi-quiet street in city, cars passing by, Light rain and raindrops from trees, Distant traffic noise by Pfannkuchn | CC0
 259622 | Diesel Engine Rattle.wav by Stevious42 | NAO: licença ['licenses/by']
+262516 | Metal Sheet Hit by Stereo Surgeon | CC0
 271038 | Cooing Doves by FairhavenCollection | CC0
 271337 | Car peels off by therisingorder | CC0
 271453 | Gun loading.wav by bdunis4 | CC0
@@ -135,6 +141,8 @@
 330800 | Shattering Glass (Small) by Czarcazas | NAO: licença ['licenses/by']
 331446 | Walking On A Wooden Floor by ralph.whitehead | CC0
 331895 | Motorcycle by Sulainar | CC0
+332056 | Fast Collision by qubodup | CC0
+332058 | Collision by qubodup | CC0
 337096 | Construction_Site_Pickhammer.WAV by ivolipa | CC0
 337156 | City traffic in the rain.wav by evsecrets | CC0
 340803 | Walking on Broken Glass by Akc1231 | NAO: licença ['licenses/by']
@@ -185,6 +193,7 @@
 425170 | Motorcycle is passing by.wav by Audeption | CC0
 429689 | AMB_RAIN_Umbrella_Close_urban_00.wav by PLukx | CC0
 429948 | Seat belt click in by jonnythedonkey | CC0
+432668 | crate_break_4.wav by dxeyes | NAO: licença ['licenses/by']
 433584 | Car Starting and Accelerating by jackthemurray | CC0
 433772 | Car Ignition by iainmccurdy | NAO: licença ['licenses/by']
 434878 | Car Honking by MicktheMicGuy | CC0
@@ -276,6 +285,7 @@
 607820 | bus air brakes and drive away by PostProdDog | CC0
 614200 | helmet motorbike take off a head by cupido-1 | CC0
 614995 | escoba.wav by Mirandat7 | CC0
+620077 | Metal Impact by RyanKingArt | CC0
 622408 | slow 50c  scooter street 200420_0157.wav by klankbeeld | NAO: licença ['licenses/by']
 630005 | RUBBING LEATHER.wav by trexlasso | CC0
 630020 | Walking on Tile Floor.wav by Flem0527 | CC0
