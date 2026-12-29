@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 18:22: TESTE DE ELENCO pronto, seis dele e seis dela para o Victor escolher
+Fotos: `elenco-DELE.jpg` e `elenco-DELA.jpg` (85 mm, três quartos, luz de lado e contorno por trás)
+- **27 rostos na lista, 13 dele e 14 dela**, cada um de uma predefinição principal com 25 a 45% de uma segunda. Três voltas: cortei os que envelheceram ou ficaram sem graça e refiz os melhores. A de número 14 (ELA 2 melhorada) só saiu na primeira volta: depois a Unreal não deixou refazer, e ela ficou fora da folha.
+- **O que mudou do ELES.md:** orelha dele 27% menor e mais colada, olho 3% maior nele e 6 a 8% nela, canto da boca para cima, simetria da própria predefinição, sobrancelha cheia, pescoço mais fino e ombro mais estreito nela.
+- **DELE 2** é o ELE 1 melhorado; **DELA 1**, a ELA 1 melhorada. **DELE 6** é o "bonito e judiado", mas ficou leve. **Falta a "linda e cansada"**.
+- **O que achei ruim:** cabelo comprido, ondulado e solto não existe no pacote (há liso, com franja, meio preso e crespo); a sombra da franja sai granulada na testa; boca ainda fechada e olhar para o lado, porque sem o esqueleto do rosto não dá para posar; a cicatriz dele ainda não entrou.
+- **Os seis primeiros** continuam salvos como gente da cidade. Os do elenco estão em `/Game/GenteTeste/Elenco`.
+- **Memória do PC todo:** 4.993 MiB no fim, com um rosto por vez no estúdio. Quadros por segundo não medidos: isto é estúdio, não jogo.
+- **Chão molhado, começado:** filme de água com grão no asfalto inteiro e poça sem recorte. O chão ainda mede 6/26/62/141: falta luz de verdade nas vitrines. É o que faço agora.
+- **Pergunta para o Victor:** qual DELE e qual DELA?
+
 ## 29/12/2026, 17:42: PRIORIDADE MetaHuman: seis rostos prontos para o Victor escolher
 Fotos: `gente-metahuman-ELE.jpg` e `gente-metahuman-ELA.jpg` (em cima luz de documento, embaixo luz de rua)
 - **Core Data instalado** pelo Launcher, só esse item (5,8 GB). Mapa separado `GenteTeste`; a esquina não foi tocada. Os seis nascem por programa: mistura por região de presets, medida, assimetria, pele, olho, dente e pelo, então mudar um número e refazer leva cerca de um minuto.
