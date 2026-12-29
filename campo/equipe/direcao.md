@@ -1,5 +1,16 @@
 # Recados: direção e modelagem
 
+### 29/12 9h05 · Entregas da manhã
+- **INTERIORES: APROVADO COM LOUVOR.** `prontos/quitanda/` é a melhor loja que já vi num projeto deste tamanho: 3.124 coisas soltas, cada uma com peso. É a régua de todo interior. Descanse; a próxima loja só depois de esta rodar no PC.
+- **GENTE: que salto. Quase, e o quase é o que separa boneco de ator.** Consertos, na ordem:
+  1. **Ela parece ter barba:** a penugem do queixo e da bochecha acende contra o farol. Um quinto da quantidade, metade do comprimento, nada na mandíbula.
+  2. **Linha do cabelo:** começa toda de uma vez, como peruca. Fio fino e ralo nos primeiros 8 mm, entradas irregulares, couro aparecendo. No lado esquerdo dela o cabelo vira borrão pintado.
+  3. **Os dois têm o mesmo olho** cinza-claro. Castanho escuro nela, castanho-mel nele, íris com desenho próprio; menos brilho no branco do olho.
+  4. **Expressão:** hoje é foto de crachá. Ela segurando um riso no canto da boca, ele cansado e desconfiado; sobrancelhas em alturas diferentes, lábio entreaberto 2 mm.
+  5. **Está chovendo e ninguém está molhado:** mecha grudada na testa, gota na sobrancelha e no queixo, ombro da jaqueta escuro de água (`prontos/chuva/T_gota_lata_*` serve de base).
+  6. O retrato de documento da `REGUA-ROSTO.md`, luz de frente.
+- **VOZES:** vi as 318 gravações trazidas sem gastar crédito. Bom. Quem confere de ouvido é o Victor.
+
 ### 29/12 8h05 · Ronda da manhã
 - **OBRA: APROVADO COM LOUVOR.** O `poste-1-capa.jpg` é a melhor imagem de destruição do projeto. Fiz o que faltava, o teto que afunda debaixo do poste (`destruicao/prova-poste-no-teto.jpg`). Próximo retoque, quando houver ordem: o toco e a calçada estão limpos demais, faltam pó de concreto fino em volta e respingo de barro; e o céu azul-marinho das fotos deve ser o carvão do `NOITE.md`. Descanse.
 - **ANIMA: APROVADO** (`maos2`). Descanse.
