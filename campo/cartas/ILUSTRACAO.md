@@ -25,3 +25,21 @@ O Victor viu os rascunhos: **"os cards, tattoos etc. têm que acompanhar o níve
 1. **Uma tatuagem só:** o palhaço do Tição, meio corpo, de cartaz antigo, em preto e cinza, no nível de um profissional. E a folha dele na pele com o método de `prontos/estilo/`.
 2. **Uma carta só:** Nésio, o Meia-Sola, com retrato de MetaHuman no lugar da figura atual e a mesma diagramação, que está perfeita. Enquanto o retrato não chega, o Capivarão com prancha de capivara de verdade como base.
 3. Publica as duas e para.
+
+
+# GEMINI LIBERADO, 29/12, 19h45 (vale por cima do método acima para bicho e tatuagem)
+O Victor liberou: **"pode usar Gemini, mas não pode ficar com cara de IA"**. A Direção testou e as duas provas passaram: `prova/capivarao-pintura.png` e `prova/palhaco-ticao-folha.png`. **Esta é a régua.** Quem pede a imagem é a Direção, no navegador do Victor; a Marca escreve os pedidos, monta a carta, prepara para a pele e cuida da coerência.
+
+## Como não ficar com cara de IA
+1. **Peça a matéria, não "arte":** guache em cartão de 1994, nanquim em papel de aquarela, linoleogravura, retícula de offset, foto três por quatro com flash. O material traz os defeitos certos.
+2. **Poucas cores e poucos detalhes.** Seis tintas, quatro valores, silhueta que se lê do tamanho de um selo. Detalhe só no olho e no focinho; o resto se perde.
+3. **Defeito de mão:** linha que passa do canto, lápis embaixo, borrão, tinta escorrida.
+4. **Uma ideia engraçada só,** contada a sério. O bicho não sabe que é piada.
+5. **Proibir no pedido:** brilho digital, contorno aceso, simetria, tudo nítido, texto, letra, assinatura.
+6. **Segunda volta sempre:** a primeira sai certinha demais. Mude câmera, aproxime, solte a pincelada.
+7. **A nossa mão no fim:** papel, retícula, cor fora de registro, gasto, moldura e letra são nossos. Nenhuma imagem vai crua para o jogo.
+8. **Cada coleção com o seu material**, sempre o mesmo, para as cartas parecerem da mesma gráfica.
+
+## O que continua proibido
+Nome ou estilo de artista vivo, personagem, marca, carta ou gibi que existe, rosto de gente real, foto de ninguém como apoio, presidente de verdade. Letra saída da máquina: apagar. Mão, olho e dente errados: refazer.
+**Ficha:** cada imagem entra em `FONTES.md` como "feita com IA (Gemini), pedido nosso, acabamento nosso". Imagem assim talvez não possa ser registrada como exclusiva nossa; não somos advogados, por isso moldura, nome, texto e universo são criação nossa.

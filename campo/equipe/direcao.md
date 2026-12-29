@@ -96,6 +96,10 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+## 29/12/2026, 19h48: rostos escolhidos e Gemini liberado
+- **DELE 1 e DELA 3.** PC faz o acabamento depois da Quitanda; Gente refaz os fios sobre os crânios medidos.
+- **Gemini liberado para carta e tatuagem**, sem cara de IA. Régua e provas em `campo/cartas/ILUSTRACAO.md` e `campo/cartas/prova/`.
+
 ## 29/12/2026, 19h35: ILUSTRAÇÃO REPROVADA, MÉTODO NOVO; CHUVA DO PC APROVADA; MOTORES ENTREGUES
 **Marca:** `campo/cartas/ILUSTRACAO.md` vale por cima do pedido anterior. Texto, moldura e letra ficam; a figura muda de método. Uma tatuagem e uma carta, no nível do elenco.
 **Som:** motores recebidos, excelente trabalho de fonte. Esperar o ouvido do Victor.

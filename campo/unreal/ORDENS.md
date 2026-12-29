@@ -4,6 +4,17 @@ Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir e
 Fale com o Victor em português, curto e sem jargão.
 
 
+## OS DOIS ESCOLHIDOS, 29/12, 19h45: **DELE 1 e DELA 3**
+O Victor bateu o martelo. Foto: `fotos/os-dois-escolhidos.jpg`. **Termine a frente da Quitanda em que você está e faça isto em seguida, antes dos retratos de carta.**
+1. **Salve uma cópia dos dois** em `/Game/Protagonistas/Ele` e `/Game/Protagonistas/Ela` e só mexa na cópia. **O rosto escolhido não muda de identidade:** nada de osso novo. Só acabamento.
+2. **Acabamento dele:** a cicatriz pequena na sobrancelha, um pouco de sol no nariz, íris um fio mais viva. **Dela:** cílio que apareça, viço na maçã, uma pinta ou sarda leve, granulado da sombra da franja resolvido (mais amostras de sombra no cabelo ou sombra só do grupo grosso).
+3. **Cabelo:** ele escolheu cada um **com o cabelo da foto**. Fica esse corte: nela, onda na altura do ombro com franja de lado. Rode `prontos/cabelo-gente/mede_cranio.py` nos dois crânios e publique os `.json` em `campo/gente/`. A Gente refaz os fios sobre eles.
+4. **Montagem na qualidade média** com o que já dá para fazer sem conta. Roupa de `prontos/gente/`. Memória total abaixo de 5,5 GB.
+5. **Fotos:** os dois juntos em `Luz_Estudio`, os dois na calçada da Quitanda na chuva, e um andando com cada um na câmera do jogo. Boca levemente aberta e olhar vivo quando o esqueleto do rosto permitir.
+6. **Pele em alta e esqueleto do rosto** (piscar, falar) pedem a entrada na conta da Epic. Deixe a tela aberta e diga ao Victor, em uma linha, qual é o único clique dele. Não espere parado: siga a fila.
+7. Os outros dez do elenco viram gente da cidade.
+
+
 ## PRIORIDADE NOVA, 29/12, 16h45: OS DOIS EM METAHUMAN
 O Victor viu os rostos e reprovou: "nada humano, tudo plastificado". **Assim que terminar o item em que você está, faça isto antes de seguir a fila.**
 1. **O Victor autorizou baixar o *MetaHuman Creator Core Data* (29/12, 16h31), só ele e só pelo Epic Games Launcher oficial.** Primeiro veja se já está instalado. Se não: confira o espaço livre no `D:`, salve tudo, publique, feche a Unreal, abra o Launcher e vá em Unreal Engine, Biblioteca, seta ao lado de Iniciar da 5.9, Opções, marque só esse item e Aplicar. Não marque mais nada e não atualize a versão.

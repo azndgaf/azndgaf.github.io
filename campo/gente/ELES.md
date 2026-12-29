@@ -1,4 +1,5 @@
 # Os dois, versão que vale (29/12, 16h45)
+**ESCOLHIDOS PELO VICTOR, 29/12, 19h45: DELE 1 e DELA 3** (`campo/unreal/fotos/os-dois-escolhidos.jpg`). O que segue vale para o acabamento; o osso não muda mais. O cabelo dela é o da foto: onda na altura do ombro, franja de lado. O longo que já está pronto vira opção do cabeleireiro.
 O Victor viu os rostos em andamento e reprovou: "nada humano, parecendo tudo plastificado", "o cara tem que ser mais rústico, bad boy". Ele tem razão. Ele e ela saíram da mesma cabeça de base, com a mesma pele, e deformar mais não resolve.
 
 **Decisão: o rosto do jogo nasce no MetaHuman, dentro da Unreal.** Lá pele, olho, dente, pálpebra e expressão já vêm de gente. A nossa cabeça vira só estudo de medida. **Rosto inventado: nenhuma foto de pessoa real como molde, em nenhuma etapa, e nenhum nome de ator em arquivo.**
