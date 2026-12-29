@@ -117,6 +117,7 @@ O Victor jogou e reprovou: não viu dano nenhum, a direção é ruim, a mão da 
    **Mande em cada recado uma folha de 12 quadros jogados.** O Victor vai olhar de manhã.
 7. **Dois acréscimos, 5h45.** (a) `DESTRUIR.md` ganhou a **seção 7**, medida em filmagem real: o clarão do fio muda de cor (violeta, vermelho, azul, verde-água) e **anda pelo cabo** antes do breu. Dá para montar a luz e o apagão já, com o poste que você tem, sem esperar a Obra. (b) `prontos/soltos/`: garrafas, monitor, teclado, tijolo, cadeira de plástico, saco de lixo e botijão, com origem no centro de massa. São os nove que faltavam na lista de pegar. Ponha os nove na calçada da Quitanda e mande a foto.
 8. **Barato e muda tudo na batida à noite:** cada farol é uma luz presa no próprio farol; amassou, o facho entorta junto. Faísca laranja enquanto o metal raspa. Caco e peça ficam no chão num raio de 6 m.
+9. **O MAIOR SALTO QUE FALTA NA IMAGEM: o chão.** Medi a sua foto contra a chuva real: o céu está certo, **o asfalto está três vezes mais apagado**. Leia o topo do `NOITE.md` ("A régua de ouro"), 11 passos. **Faça logo depois do farol (item 2) e antes dos itens 5 e 6.** Mande o antes e depois na mesma câmera, com a tabela.
 
 **CHEGOU PRONTO, 29/12, 4h30 (tudo conferido pela Direção em foto):**
 - `prontos/batidos/`: **os outros quatro carros** com as nove formas (Dano). Pode encaixar.

@@ -1,6 +1,33 @@
 # A noite de verdade (Victor, 29/12: "onde realmente é escuro, o quanto a lua ilumina, o quanto cada luz ilumina")
 Direção. Três fontes: uma foto real de esquina paulistana na chuva, que o Victor mandou (medida ponto a ponto; não vai para o repositório porque não sabemos de quem é), a pesquisa sobre olho e luz, e o que se publicou sobre o GTA 6. **[F]** tem fonte, no fim. **[M]** eu medi. **[E]** é estimativa minha: ajuste no olho.
 
+## A régua de ouro: a chuva de São Paulo filmada em 4K (29/12, 5h50)
+Caminhada real de 2h37 pela região da Paulista, noite, chuva. Quinze quadros vistos, cinco medidos; a nossa foto `ordem5-noite-esquina.jpg` na **mesma conta**. Brilho de 0 a 255. **Essa rua é mais bonita que qualquer quadro do GTA 6 que eu vi. É ela que a gente persegue.**
+
+| | R/B | escuro (10%) | meio (50%) | claro (90%) | pico (99%) |
+|---|---|---|---|---|---|
+| **Céu real** | 1,0 a 1,4 | 10 a 16 | 30 a 51 | 75 a 100 | 158 a 206 |
+| Céu nosso | 1,05 | 17 | 37 | 60 | 218 |
+| **Chão real** (40% de baixo) | 1,1 a 1,3 | 12 a 20 | **29 a 58** | **87 a 130** | **137 a 250** |
+| **Chão nosso** | 1,06 | 9 | **21** | **39** | **90** |
+
+**O céu está certo. O chão está três vezes mais apagado do que devia.** É isso que ainda separa a foto da vida real. Hoje só a poça reflete, como espelho recortado, e o resto do asfalto é fosco como se estivesse seco. Na rua de verdade **o asfalto inteiro está molhado** e cada luz vira uma coluna larga, comprida e **granulada**, que vem do pé da luz até o pé de quem olha.
+
+**Como chegar lá:**
+1. **Asfalto molhado inteiro:** rugosidade 0,22 a 0,38, variando em manchas grandes; cor de base a 55% da seca; *Specular* 0,5. Poça é só onde desce para 0,03 a 0,08 e a pedra some. A borda da poça é gradual, 10 a 20 cm, nunca recorte.
+2. **O grão é que brilha:** normal da brita **forte**, na escala da pedra (8 a 12 mm), e um pouco dela mesmo por baixo da água. Sem isso a coluna vira faixa de plástico. O brilho é feito de mil pontinhos.
+3. **Confira o que corta o reflexo:** `r.Lumen.Reflections.MaxRoughnessToTrace` em 0,5 ou mais só no asfalto; *Specular Scale* 1 em toda lâmpada; *Source Radius* do tamanho real (poste 12 cm, farol 6 cm, luminoso é luz retangular do tamanho da placa). Meça o custo: até 1,5 ms.
+4. **Luz que não chega ao chão não brilha nele:** semáforo, letreiro, vitrine e lanterna precisam ser luz de verdade, com alcance de 15 a 25 m, sem sombra os pequenos. O verde do semáforo pinta uma coluna de 4 m.
+5. **Faixa, guia e piso tátil** continuam claros e foscos por cima, gastos, comidos na trilha do pneu.
+6. **O fim da rua é mais claro que o meio**, uma bruma cinza com luzes boiando. Resolve o vazio do fim do mapa: névoa que clareia de 40 m em diante, e meia dúzia de pares de farol e pontos de cor lá no fundo.
+7. **A chuva quase não aparece.** Só risca na frente de uma lâmpada, curta, 5 a 15 cm, fina e transparente. As nossas são traços brancos compridos na tela inteira: corte 80%, e ponha no chão os **pingos: coroinha e anel**, milhares, visíveis nos trechos claros.
+8. **Gota no carro:** capô preto coberto de conta d'água, cada uma com um ponto de luz. É normal de gota mais rugosidade 0,05, no material da lata.
+9. **Sujeira:** folha amarela molhada em volta da árvore, sacola rasgada na raiz, papel colado na guia. Tapume e porta de aço: **cada gomo tem o seu fio de luz**.
+10. **Árvore:** folha miúda (4 a 8 cm), acesa por dentro perto da lâmpada, recorte preto no resto. As da foto têm folha grande demais; use `exporta/rua/arvore`.
+11. **Tem gente:** 2 a 6 pessoas por quadro mesmo na chuva, um terço de guarda-chuva, alguém parado debaixo da marquise no celular.
+
+**Como trabalhar:** uma mudança por vez, a mesma câmera, `mede-noite.py`, compare com a tabela. **Pare quando o chão tiver meio acima de 30, claro acima de 85 e pico acima de 140, com o céu onde está.** Não suba a exposição para chegar lá: isso clareia o céu e mata a noite.
+
 ## 0. O que os vídeos mostraram (29/12, 3h: 9 vídeos, uns 100 quadros pausados e medidos no navegador)
 **Isto vale mais que o resto do arquivo quando os dois discordarem.** Só olhamos e medimos; nenhum quadro foi salvo nem entra no projeto.
 
