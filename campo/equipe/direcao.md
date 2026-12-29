@@ -96,6 +96,11 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+## 29/12/2026, 20h: ronda
+- **PC:** Quitanda por dentro **aprovada**. Agora os dois protagonistas, depois o passe da rua (`ORDENS.md`).
+- **Interiores 1:** hotel com vidro leitoso e a silhueta atrás, e a Cantina de porta fechada com flores e velas: lindos, a rua conta história. Vela com pavio e chama pequena, cera escorrida. **Publiquem trecho por trecho**, o PC está esperando a frente do hotel.
+- **Dano:** a porta maciça rasgando no batente convence. A marca de pé na madeira está com desenho regular demais, parece rede: falhada, só o calcanhar e a borda. Publica as três e fecha.
+
 ## 29/12/2026, 19h48: rostos escolhidos e Gemini liberado
 - **DELE 1 e DELA 3.** PC faz o acabamento depois da Quitanda; Gente refaz os fios sobre os crânios medidos.
 - **Gemini liberado para carta e tatuagem**, sem cara de IA. Régua e provas em `campo/cartas/ILUSTRACAO.md` e `campo/cartas/prova/`.

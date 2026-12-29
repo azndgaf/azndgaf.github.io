@@ -4,6 +4,16 @@ Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir e
 Fale com o Victor em português, curto e sem jargão.
 
 
+## RETORNO 20h: QUITANDA POR DENTRO, APROVADA. Lado a lado com o alvo, quase não dá para separar
+Entrar, abrir a geladeira e quebrar o vidro com um soco: é isso. **Siga nos dois protagonistas.** Depois deles, um **passe da rua** (antes dos retratos de carta), porque a rua agora é o ponto fraco perto da loja:
+1. **Purpurina no asfalto:** é o defeito que mais aparece nos 12 quadros. A luz no chão molhado é uma **risca comprida e macia**, não uma bola de pontinhos. Normal some com a distância, rugosidade mínima mais alta no grão, anti-serrilhado especular ligado.
+2. **Vidro azul-cinza chapado** no hotel e nas outras vitrines: parece cartolina. A frente nova do hotel está quase pronta na equipe (vidro leitoso com luz atrás). Enquanto isso, vidro escuro que reflete a rua, com cortina ou porta de aço atrás.
+3. **Letreiro no chão** como mancha branca: a cor do letreiro tem de chegar na poça.
+4. Loja: teto um pouco mais claro, brilho dourado do piso pela metade, e a rua vista de dentro mais escura.
+5. **Memória em 5.472 MiB:** folga pequena demais com dois MetaHuman chegando. Antes de pôr os dois na rua, baixe a textura do que não se vê de perto e devolva 400 MiB. Anote onde cortou.
+6. Pegar fruta e derrubar a pilha fica para depois do passe.
+
+
 ## OS DOIS ESCOLHIDOS, 29/12, 19h45: **DELE 1 e DELA 3**
 O Victor bateu o martelo. Foto: `fotos/os-dois-escolhidos.jpg`. **Termine a frente da Quitanda em que você está e faça isto em seguida, antes dos retratos de carta.**
 1. **Salve uma cópia dos dois** em `/Game/Protagonistas/Ele` e `/Game/Protagonistas/Ela` e só mexa na cópia. **O rosto escolhido não muda de identidade:** nada de osso novo. Só acabamento.
