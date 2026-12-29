@@ -32,7 +32,7 @@ Choque de um carro de 1 tonelada. Fontes no fim; o que não tem fonte é estimat
 1. **0 s:** o carro para nele (o poste ganha; o carro amassa com `poste_*`). Racha a 60 cm do chão, estilhaço de concreto, **vergalhão enferrujado aparece**.
 2. **0,1 s:** o tranco sobe: transformador e luminária chicoteiam, a lâmpada pisca.
 3. **0,4 a 2,5 s:** abaixo de 65 km/h fica **torto, pendurado nos fios**, e geme. Acima, tomba para o lado do carro, **freado pelos cabos**, que esticam e puxam o poste vizinho 5 a 10 graus.
-4. **Fio arrebenta** no ponto mais fraco: chicote, estalo e **clarão azul-branco** que ilumina a rua inteira por 0,1 s. Duas a quatro faíscas grossas quicam no chão molhado e apagam com chiado.
+4. **Fio arrebenta** no ponto mais fraco: chicote, estalo e o **clarão medido da seção 7**. Não é um piscar branco: dura segundos, muda de cor e ilumina a rua inteira.
 5. **A luz do quarteirão cai em sequência**, loja por loja, poste por poste. Sobra farol, celular e a nuvem. **Esse é o momento.** Luz de emergência acende em duas lojas 1,5 s depois.
 6. Fio no chão: estala de tempos em tempos sobre a poça. Quem chega perto leva choque; os pedestres recuam e filmam. **Criança nunca entra na área.**
 7. Fica assim. Volta outro dia com fita zebrada e cone.
@@ -52,6 +52,42 @@ Choque de um carro de 1 tonelada. Fontes no fim; o que não tem fonte é estimat
 
 ## 6. Pronto quando
 Uma folha de 8 quadros seguidos da mesma batida no poste, e outra da banca, tiradas **jogando**. O Victor bate em dez coisas diferentes e nenhuma parece feita de borracha, isopor ou nada.
+
+## 7. Medido quadro a quadro na madrugada de 29/12
+### O clarão do fio (filmagem real de vento forte à noite, 24 quadros em 6 s)
+Cor média do **chão** da cena, de 0 a 255:
+
+| Tempo | Chão (R, G, B) | O que se vê |
+|---|---|---|
+| 0,0 s | 94, 92, 140 | estoura **azul-violeta**, sombra dura de tudo |
+| 0,25 | 117, 90, 106 | rosa |
+| 0,5 | 111, 50, 44 | **vermelho** no quarteirão inteiro |
+| 0,75 a 1,5 | 80, 76, 70 | volta a azul, passa por amarelado, treme |
+| 1,5 a 3,5 | 62 a 95, puxando a azul | **a bola anda pelo fio**; segundo arco menor ao lado |
+| 3,75 a 4,5 | 60, 110, 95 | **verde-água**, o mais forte de todos: é o cobre queimando |
+| 4,75 | 16, 9, 2 | **corta em menos de 0,25 s. Breu.** |
+| 5 a 6 | 50, 36, 18 | chuva de faísca **laranja** caindo devagar, só ela ilumina |
+
+**Na Unreal:** uma luz pontual que **caminha** pelo cabo (1 a 2 m/s), com curva de cor dessas linhas, intensidade tremendo 25% a 12 vezes por segundo, **sombra ligada**, e a névoa pegando a cor. Céu e nuvem baixa ficam quase tão claros quanto o chão. Bola branca estourada no centro, cor só em volta. Depois do corte, 150 a 300 faíscas com gravidade, vida de 1,5 s, quicando. **No jogo dura 3 s, não 5.** Aviso de luz piscando na abertura e opção de reduzir no menu.
+O apagão acontece **no corte**, não no começo: a rua passa de verde-água para breu. É aí que o jogador larga o controle.
+
+### Poste derrubado de verdade (reportagem, mesmo dia)
+O poste **quase nunca chega ao chão**: fica deitado no ar, pendurado nos fios, a 1 ou 2 m. O toco fica de pé, com a quebra em lasca. Cruzeta e transformador pendem de cabeça para baixo. Os vizinhos inclinam na mesma direção.
+
+### GTA 6, batidas em 4K (15 quadros por segundo de cena)
+- **Farol quebrado ainda acende torto:** o facho lava a grama e a guia de lado. É metade da beleza da batida à noite. **Cada farol é uma luz própria presa no próprio farol.**
+- **Capô sai inteiro voando** e cai 4 m adiante, girando. Para-choque fica onde bateu.
+- **O chão guarda tudo:** dezenas de cacos escuros espalhados num raio de 6 m, marca de pneu, e ninguém some.
+- Faísca laranja às centenas **só enquanto o metal raspa**.
+- Fumaça clara do motor sobe por muito tempo; o para-brisa trinca antes de sair.
+- Asfalto à noite **cintila grão por grão** com a luz de trás. O nosso é liso demais: suba o relevo fino.
+- A câmera de batida: corta para o alto ou para o lado, 40% da velocidade, borda escura, **1,5 a 3 s**, e devolve o controle. Só em batida acima de 60 km/h, e dá para desligar.
+- **Onde ganhamos dele:** a placa grande nem mexeu com um carro a mais de 100. Poste, fio e luz são cenário. Aqui caem.
+
+### BeamNG em 4K
+- A roda da batida **entorta e trava**; o carro segue puxando para aquele lado. É o que mais diz "bateu".
+- O para-lama abre como asa e o para-choque **arrasta por um lado só** antes de soltar.
+- Depois de parar, ainda **balança uma vez** na suspensão, vaza vapor e pinga. O silêncio de dois segundos vale tanto quanto a pancada.
 
 **Ordem:** carro → lixeira, placa e cone → vitrine → banca → poste e apagão → o resto.
 
