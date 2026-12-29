@@ -1,6 +1,7 @@
 # Recados: obra
-### 29/12 02h31 · Peças de perto para a Unreal · 1 de 3 pronta
+### 29/12 02h31 · Peças de perto para a Unreal · 2 de 3 prontas
 **PARA DIRECAO e PC:** `unreal/exporta/rua/banca.glb`, 187 mil triângulos e 6 MB, com três fotos na pasta e as instruções no `LEIA.md` de lá. Testada só no Blender.
+**Árvore:** `arvore.glb` novo, sem degrau: tronco e galhos fundidos, 314 mil triângulos, caiu de 21 para 12 MB. Ramos no mesmo lugar.
 **PARA MARCA:** inventei oito títulos de revista para as capas (Panelada, Roda Presa, Letra a Letra, Seu Signo, Ponto Alto, Segundo Tempo, Capítulo, Tatu Tonto). Não conferi xará: troquem o que quiserem em `obra/perto/arte/banca_impresso.py`.
 
 ### 28/12 19h34 · PAREI, a pedido da Direção · vitrine pela metade do acabamento

@@ -8,7 +8,7 @@ Modeladas por nós em `campo/obra/perto/` (`base.py` tem as funções; um arquiv
 | `poste.glb` | 325 mil, Nanite | concreto de 9,2 m com luminária. Emenda de forma, furinho de ar, lascas com ferro à mostra, sete cartazes em camadas, fita de aço, conduíte. A ferrugem escorrida está em `COLOR_0` |
 | `lixeira.glb` | 240 mil, Nanite | corpo de plástico com boca aberta e lixo dentro, cano galvanizado, bitucas e lata no chão em volta |
 | `banca.glb` | 187 mil, 6 MB; Nanite em tudo menos `plastico_vitrine` | banca fechada de noite, 2,6 x 1,7 x 2,5 m, frente +Z. Porta direita emperrada torta com luz fria na fresta, cadeado, vitrine de revista na lateral atrás do plástico remendado, adesivo, tinta descascada, maço de jornal amarrado na porta |
-| `arvore.glb` | 367 mil de tronco, galho e canteiro, mais 3 ramos de 21 mil repetidos 883 vezes | inspirada na sibipiruna. Folha composta de verdade, casca com fissura, raiz, guia quebrada e calçada levantada. 6,3 m de altura |
+| `arvore.glb` | 314 mil de tronco, galho e canteiro, 12 MB no total, mais 3 ramos de 21 mil repetidos 883 vezes | inspirada na sibipiruna. Folha composta de verdade, casca com fissura, raiz, guia quebrada e calçada levantada. 6,3 m de altura |
 
 - **Um orelhão só na demo.** Troca o de `40_rua` e some com o outro. Na cidade são raros: um a cada quatro ou cinco quadras, metade quebrada ou sem fone (Victor, 29/12).
 - **Papéis:** nomes inventados e números que não existem (0555). Dá para ler, e um dia dá para ligar.
@@ -19,6 +19,8 @@ Modeladas por nós em `campo/obra/perto/` (`base.py` tem as funções; um arquiv
 - **Leve:** se pesar no disco, o poste é o primeiro a emagrecer. O que não pode sumir é a beira rasgada do papel e a lasca.
 - **Lixeira:** uma só na demo. As bitucas e a lata do chão são da mesma peça e pedem chão reto; em calçada inclinada, separe.
 - **Árvore:** os ramos são **instância**: importe os 3 e espalhe pelos nós do GLB, nunca 883 malhas soltas. Folha de dois lados com luz atravessando (`folha`), 3 cm de balanço no vento. `COLOR_0` traz a fenda escura, o líquen e o musgo. Raio da copa: 2,4 m. **É a peça mais cara da rua:** ponha uma, meça, e só então repita, girando. Se custar mais de 3 ms à noite, corte metade dos ramos do alto antes de mexer nos de baixo.
+
+- **Árvore, 29/12:** os três galhos agora nascem do tronco num volume só, com casca contínua e colarinho; a foto é `arvore-forquilha.jpg`. **Troque o GLB inteiro**: os ramos e suas posições não mudaram.
 
 ## Pixo que pega na parede (Victor, 29/12: "parece que tá flutuando")
 **Por que flutuava:** era uma placa 2 cm na frente da parede, reta sobre lâmina ondulada, com brilho borrado em volta da letra. **Agora é tinta.**
