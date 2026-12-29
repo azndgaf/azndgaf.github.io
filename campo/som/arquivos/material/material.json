@@ -2603,6 +2603,5221 @@
     "FS:669718"
    ],
    "nota": "chute num vidro de carro de verdade, sem quebrar, e copo grosso por cima"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "plastico_mole/amassa-3-1.flac",
+   "dur": 1.6,
+   "ganho": -6,
+   "altura": 3721,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 8,
+    "alto": 47,
+    "brilho": 45,
+    "centro": 4816,
+    "tine": 0.38,
+    "tom": 2
+   },
+   "fontes": [
+    "FS:762417"
+   ],
+   "nota": "garrafa sendo amassada"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "plastico_mole/amassa-3-2.flac",
+   "dur": 1.895,
+   "ganho": -6,
+   "altura": 3997,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 5,
+    "alto": 47,
+    "brilho": 48,
+    "centro": 4554,
+    "tine": 0.02,
+    "tom": 2
+   },
+   "fontes": [
+    "FS:762416"
+   ],
+   "nota": "garrafa sendo amassada"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "plastico_mole/amassa-3-3.flac",
+   "dur": 1.69,
+   "ganho": -6,
+   "altura": 2570,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 11,
+    "alto": 65,
+    "brilho": 24,
+    "centro": 3093,
+    "tine": 0.03,
+    "tom": 3
+   },
+   "fontes": [
+    "BSB:776"
+   ],
+   "nota": "garrafa sendo amassada"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "plastico_mole/arrasta-1-1.flac",
+   "dur": 5.75,
+   "ganho": -16,
+   "altura": 4846,
+   "massa": 0.05,
+   "laco": true,
+   "med": {
+    "grave": 0,
+    "medio": 7,
+    "alto": 38,
+    "brilho": 56,
+    "centro": 5084,
+    "tine": 0.02,
+    "tom": 2
+   },
+   "fontes": [
+    "FS:151216",
+    "FS:416845"
+   ],
+   "nota": "sacola e garrafa arrastadas"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "rola",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "plastico_mole/rola-1-1.flac",
+   "dur": 5.04,
+   "ganho": -15,
+   "altura": 810,
+   "massa": 0.05,
+   "laco": true,
+   "med": {
+    "grave": 0,
+    "medio": 72,
+    "alto": 22,
+    "brilho": 5,
+    "centro": 1254,
+    "tine": 0.02,
+    "tom": 13
+   },
+   "fontes": [
+    "BSB:630",
+    "FS:330735"
+   ],
+   "nota": "toques reais no compasso de uma volta"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "plastico_mole/toca-1-1.flac",
+   "dur": 0.135,
+   "ganho": -20,
+   "altura": 2867,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 26,
+    "alto": 59,
+    "brilho": 15,
+    "centro": 2531,
+    "tine": 0.02,
+    "tom": 9
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:630"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "plastico_mole/toca-1-2.flac",
+   "dur": 0.16,
+   "ganho": -20,
+   "altura": 740,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 91,
+    "alto": 9,
+    "brilho": 1,
+    "centro": 731,
+    "tine": 0.04,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:330735"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "plastico_mole/toca-1-3.flac",
+   "dur": 0.16,
+   "ganho": -20,
+   "altura": 440,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 53,
+    "alto": 42,
+    "brilho": 6,
+    "centro": 1475,
+    "tine": 0.02,
+    "tom": 12
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:630"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "plastico_mole/toca-1-4.flac",
+   "dur": 0.125,
+   "ganho": -20,
+   "altura": 426,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 7,
+    "medio": 57,
+    "alto": 13,
+    "brilho": 22,
+    "centro": 2428,
+    "tine": 0.02,
+    "tom": 17
+   },
+   "fontes": [
+    "BSB:628",
+    "FS:173598"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "plastico_mole/toca-1-5.flac",
+   "dur": 0.08,
+   "ganho": -20,
+   "altura": 1803,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 34,
+    "alto": 57,
+    "brilho": 10,
+    "centro": 1793,
+    "tine": 0.02,
+    "tom": 6
+   },
+   "fontes": [
+    "BSB:846",
+    "FS:330735"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "plastico_mole/toca-2-1.flac",
+   "dur": 0.21,
+   "ganho": -12,
+   "altura": 367,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 81,
+    "alto": 13,
+    "brilho": 6,
+    "centro": 1010,
+    "tine": 0.02,
+    "tom": 23
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:630"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "plastico_mole/toca-2-2.flac",
+   "dur": 0.12,
+   "ganho": -12,
+   "altura": 703,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 43,
+    "alto": 29,
+    "brilho": 28,
+    "centro": 2562,
+    "tine": 0.04,
+    "tom": 12
+   },
+   "fontes": [
+    "BSB:846",
+    "FS:330735"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "plastico_mole/toca-2-3.flac",
+   "dur": 0.205,
+   "ganho": -12,
+   "altura": 385,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 72,
+    "alto": 24,
+    "brilho": 4,
+    "centro": 1112,
+    "tine": 0.02,
+    "tom": 20
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:630"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "plastico_mole/toca-2-4.flac",
+   "dur": 0.18,
+   "ganho": -12,
+   "altura": 354,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 58,
+    "alto": 27,
+    "brilho": 15,
+    "centro": 1707,
+    "tine": 0.02,
+    "tom": 19
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:846"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "plastico_mole/toca-2-5.flac",
+   "dur": 0.245,
+   "ganho": -12,
+   "altura": 588,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 1,
+    "medio": 96,
+    "alto": 2,
+    "brilho": 1,
+    "centro": 600,
+    "tine": 0.04,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:330735"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "plastico_mole/toca-3-1.flac",
+   "dur": 0.215,
+   "ganho": -5,
+   "altura": 631,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 60,
+    "alto": 18,
+    "brilho": 21,
+    "centro": 2101,
+    "tine": 0.08,
+    "tom": 10
+   },
+   "fontes": [
+    "BSB:846",
+    "FS:330735"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "plastico_mole/toca-3-2.flac",
+   "dur": 0.335,
+   "ganho": -5,
+   "altura": 872,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 81,
+    "alto": 18,
+    "brilho": 1,
+    "centro": 772,
+    "tine": 0.05,
+    "tom": 19
+   },
+   "fontes": [
+    "BSB:628",
+    "FS:401773"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "plastico_mole/toca-3-3.flac",
+   "dur": 0.25,
+   "ganho": -5,
+   "altura": 312,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 83,
+    "alto": 12,
+    "brilho": 4,
+    "centro": 909,
+    "tine": 0.02,
+    "tom": 31
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:777"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "plastico_mole/toca-3-4.flac",
+   "dur": 0.215,
+   "ganho": -5,
+   "altura": 658,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 49,
+    "alto": 20,
+    "brilho": 31,
+    "centro": 2939,
+    "tine": 0.04,
+    "tom": 10
+   },
+   "fontes": [
+    "FS:330735",
+    "FS:762416"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "plastico_mole/toca-3-5.flac",
+   "dur": 0.45,
+   "ganho": -5,
+   "altura": 650,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 98,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 586,
+    "tine": 0.04,
+    "tom": 17
+   },
+   "fontes": [
+    "BSB:628",
+    "FS:330735"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "plastico_mole/toca-4-1.flac",
+   "dur": 0.33,
+   "ganho": 0,
+   "altura": 285,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 95,
+    "alto": 4,
+    "brilho": 1,
+    "centro": 450,
+    "tine": 0.04,
+    "tom": 41
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:846"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "plastico_mole/toca-4-2.flac",
+   "dur": 0.295,
+   "ganho": 0,
+   "altura": 271,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 90,
+    "alto": 6,
+    "brilho": 3,
+    "centro": 630,
+    "tine": 0.04,
+    "tom": 42
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:846"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "plastico_mole/toca-4-3.flac",
+   "dur": 0.205,
+   "ganho": 0,
+   "altura": 531,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 89,
+    "alto": 10,
+    "brilho": 1,
+    "centro": 766,
+    "tine": 0.06,
+    "tom": 22
+   },
+   "fontes": [
+    "BSB:777",
+    "FS:330735"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "plastico_mole/toca-4-4.flac",
+   "dur": 0.285,
+   "ganho": 0,
+   "altura": 283,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 64,
+    "alto": 17,
+    "brilho": 18,
+    "centro": 2081,
+    "tine": 0.17,
+    "tom": 28
+   },
+   "fontes": [
+    "BSB:628",
+    "FS:762417"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "plastico_mole",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "plastico_mole/toca-4-5.flac",
+   "dur": 0.29,
+   "ganho": 0,
+   "altura": 283,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 91,
+    "alto": 6,
+    "brilho": 3,
+    "centro": 635,
+    "tine": 0.08,
+    "tom": 44
+   },
+   "fontes": [
+    "BSB:628",
+    "BSB:777"
+   ],
+   "nota": "garrafa e copo descartavel de verdade"
+  },
+  {
+   "material": "borracha",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "borracha/arrasta-1-1.flac",
+   "dur": 6.75,
+   "ganho": -10,
+   "altura": 2544,
+   "massa": 10,
+   "laco": true,
+   "med": {
+    "grave": 1,
+    "medio": 12,
+    "alto": 65,
+    "brilho": 21,
+    "centro": 2822,
+    "tine": 0.08,
+    "tom": 3
+   },
+   "fontes": [
+    "BSB:163"
+   ],
+   "nota": "borracha raspando"
+  },
+  {
+   "material": "borracha",
+   "evento": "rola",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "borracha/rola-1-1.flac",
+   "dur": 6.3,
+   "ganho": -10,
+   "altura": 59,
+   "massa": 10,
+   "laco": true,
+   "med": {
+    "grave": 45,
+    "medio": 31,
+    "alto": 23,
+    "brilho": 1,
+    "centro": 646,
+    "tine": 0.03,
+    "tom": 7
+   },
+   "fontes": [
+    "BSB:163",
+    "FS:173598",
+    "FS:187136",
+    "FS:62532",
+    "FS:805167"
+   ],
+   "nota": "pneu solto rolando: toques reais no compasso de uma volta"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "borracha/toca-1-1.flac",
+   "dur": 0.295,
+   "ganho": -20,
+   "altura": 155,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 38,
+    "medio": 61,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 218,
+    "tine": 0.08,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:62532",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "borracha/toca-1-2.flac",
+   "dur": 0.325,
+   "ganho": -20,
+   "altura": 50,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 97,
+    "medio": 3,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 56,
+    "tine": 0.02,
+    "tom": 28
+   },
+   "fontes": [
+    "FS:62532",
+    "FS:840870"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "borracha/toca-1-3.flac",
+   "dur": 0.205,
+   "ganho": -20,
+   "altura": 531,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 54,
+    "medio": 45,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 236,
+    "tine": 0.02,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:805167",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "borracha/toca-1-4.flac",
+   "dur": 0.385,
+   "ganho": -20,
+   "altura": 55,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 84,
+    "medio": 15,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 106,
+    "tine": 0.03,
+    "tom": 10
+   },
+   "fontes": [
+    "FS:173598",
+    "FS:62532"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "borracha/toca-1-5.flac",
+   "dur": 0.205,
+   "ganho": -20,
+   "altura": 207,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 23,
+    "medio": 72,
+    "alto": 5,
+    "brilho": 0,
+    "centro": 295,
+    "tine": 0.04,
+    "tom": 34
+   },
+   "fontes": [
+    "FS:187136",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "borracha/toca-2-1.flac",
+   "dur": 0.44,
+   "ganho": -12,
+   "altura": 43,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 89,
+    "medio": 11,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 84,
+    "tine": 0.02,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:62532",
+    "FS:805167"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "borracha/toca-2-2.flac",
+   "dur": 0.27,
+   "ganho": -12,
+   "altura": 103,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 74,
+    "medio": 26,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 125,
+    "tine": 0.06,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:805167",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "borracha/toca-2-3.flac",
+   "dur": 0.315,
+   "ganho": -12,
+   "altura": 55,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 95,
+    "medio": 5,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 60,
+    "tine": 0.06,
+    "tom": 43
+   },
+   "fontes": [
+    "FS:62532",
+    "FS:840870"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "borracha/toca-2-4.flac",
+   "dur": 0.4,
+   "ganho": -12,
+   "altura": 45,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 97,
+    "medio": 3,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 54,
+    "tine": 0.02,
+    "tom": 19
+   },
+   "fontes": [
+    "FS:62532",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "borracha/toca-2-5.flac",
+   "dur": 0.445,
+   "ganho": -12,
+   "altura": 49,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 93,
+    "medio": 7,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 80,
+    "tine": 0.03,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:173598",
+    "FS:62532"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "borracha/toca-3-1.flac",
+   "dur": 0.35,
+   "ganho": -5,
+   "altura": 47,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 74,
+    "medio": 27,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 130,
+    "tine": 0.05,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:805167",
+    "FS:840870"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "borracha/toca-3-2.flac",
+   "dur": 0.32,
+   "ganho": -5,
+   "altura": 45,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 88,
+    "medio": 12,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 104,
+    "tine": 0.04,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:173598",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "borracha/toca-3-3.flac",
+   "dur": 0.31,
+   "ganho": -5,
+   "altura": 87,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 79,
+    "medio": 21,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 110,
+    "tine": 0.06,
+    "tom": 23
+   },
+   "fontes": [
+    "FS:805167",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "borracha/toca-3-4.flac",
+   "dur": 0.445,
+   "ganho": -5,
+   "altura": 36,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 99,
+    "medio": 1,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 42,
+    "tine": 0.02,
+    "tom": 21
+   },
+   "fontes": [
+    "FS:62532"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "borracha/toca-3-5.flac",
+   "dur": 0.345,
+   "ganho": -5,
+   "altura": 128,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 55,
+    "medio": 38,
+    "alto": 6,
+    "brilho": 0,
+    "centro": 240,
+    "tine": 0.04,
+    "tom": 21
+   },
+   "fontes": [
+    "FS:187136",
+    "FS:840870"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "borracha/toca-4-1.flac",
+   "dur": 0.44,
+   "ganho": 0,
+   "altura": 34,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 98,
+    "medio": 2,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 44,
+    "tine": 0.02,
+    "tom": 29
+   },
+   "fontes": [
+    "FS:62532",
+    "FS:840870"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "borracha/toca-4-2.flac",
+   "dur": 0.405,
+   "ganho": 0,
+   "altura": 85,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 72,
+    "medio": 28,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 159,
+    "tine": 0.16,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:62532",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "borracha/toca-4-3.flac",
+   "dur": 0.45,
+   "ganho": 0,
+   "altura": 34,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 96,
+    "medio": 4,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 46,
+    "tine": 0.06,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:62532",
+    "FS:805167"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "borracha/toca-4-4.flac",
+   "dur": 0.385,
+   "ganho": 0,
+   "altura": 92,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 77,
+    "medio": 22,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 145,
+    "tine": 0.03,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:173598",
+    "FS:819669"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "borracha",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "borracha/toca-4-5.flac",
+   "dur": 0.415,
+   "ganho": 0,
+   "altura": 39,
+   "massa": 10,
+   "laco": false,
+   "med": {
+    "grave": 82,
+    "medio": 18,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 90,
+    "tine": 0.04,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:805167",
+    "FS:840870"
+   ],
+   "nota": "pneu no buraco, sola e baque surdo; nao achei pneu caindo em CC0"
+  },
+  {
+   "material": "lata",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "lata/amassa-3-1.flac",
+   "dur": 1.61,
+   "ganho": -5,
+   "altura": 2141,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 6,
+    "alto": 43,
+    "brilho": 51,
+    "centro": 5610,
+    "tine": 0.05,
+    "tom": 3
+   },
+   "fontes": [
+    "FS:157300"
+   ],
+   "nota": "lata esmagada"
+  },
+  {
+   "material": "lata",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "lata/amassa-3-2.flac",
+   "dur": 1.15,
+   "ganho": -5,
+   "altura": 2105,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 22,
+    "alto": 48,
+    "brilho": 30,
+    "centro": 3393,
+    "tine": 0.04,
+    "tom": 3
+   },
+   "fontes": [
+    "BSB:118"
+   ],
+   "nota": "lata esmagada"
+  },
+  {
+   "material": "lata",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "lata/amassa-3-3.flac",
+   "dur": 0.9,
+   "ganho": -5,
+   "altura": 1817,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 3,
+    "alto": 52,
+    "brilho": 45,
+    "centro": 4743,
+    "tine": 0.04,
+    "tom": 4
+   },
+   "fontes": [
+    "BSB:118",
+    "FS:157300"
+   ],
+   "nota": "lata esmagada"
+  },
+  {
+   "material": "lata",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "lata/arrasta-1-1.flac",
+   "dur": 5.75,
+   "ganho": -14,
+   "altura": 4424,
+   "massa": 0.05,
+   "laco": true,
+   "med": {
+    "grave": 0,
+    "medio": 2,
+    "alto": 31,
+    "brilho": 66,
+    "centro": 5429,
+    "tine": 0.04,
+    "tom": 5
+   },
+   "fontes": [
+    "FS:422431",
+    "FS:422437",
+    "FS:656203"
+   ],
+   "nota": "raspada fina de metal"
+  },
+  {
+   "material": "lata",
+   "evento": "rola",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "lata/rola-1-1.flac",
+   "dur": 5.1,
+   "ganho": -13,
+   "altura": 1302,
+   "massa": 0.05,
+   "laco": true,
+   "med": {
+    "grave": 0,
+    "medio": 25,
+    "alto": 66,
+    "brilho": 10,
+    "centro": 2129,
+    "tine": 0.08,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:461692"
+   ],
+   "nota": "lata rolando no cimento, gravacao inteira"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "lata/toca-1-1.flac",
+   "dur": 0.195,
+   "ganho": -20,
+   "altura": 538,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 90,
+    "alto": 9,
+    "brilho": 1,
+    "centro": 688,
+    "tine": 0.04,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:548243"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "lata/toca-1-2.flac",
+   "dur": 0.155,
+   "ganho": -20,
+   "altura": 1179,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 10,
+    "alto": 76,
+    "brilho": 14,
+    "centro": 2281,
+    "tine": 0.04,
+    "tom": 29
+   },
+   "fontes": [
+    "FS:548247"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "lata/toca-1-3.flac",
+   "dur": 0.265,
+   "ganho": -20,
+   "altura": 557,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 94,
+    "alto": 4,
+    "brilho": 1,
+    "centro": 598,
+    "tine": 0.02,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:548243"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "lata/toca-1-4.flac",
+   "dur": 0.24,
+   "ganho": -20,
+   "altura": 1170,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 15,
+    "alto": 59,
+    "brilho": 26,
+    "centro": 3257,
+    "tine": 0.04,
+    "tom": 5
+   },
+   "fontes": [
+    "FS:548249"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "lata/toca-1-5.flac",
+   "dur": 0.195,
+   "ganho": -20,
+   "altura": 2568,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 10,
+    "alto": 72,
+    "brilho": 17,
+    "centro": 2710,
+    "tine": 0.04,
+    "tom": 4
+   },
+   "fontes": [
+    "FS:548245"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "lata/toca-2-1.flac",
+   "dur": 0.315,
+   "ganho": -12,
+   "altura": 838,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 30,
+    "alto": 36,
+    "brilho": 34,
+    "centro": 3882,
+    "tine": 0.06,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:548244"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "lata/toca-2-2.flac",
+   "dur": 0.17,
+   "ganho": -12,
+   "altura": 582,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 82,
+    "alto": 12,
+    "brilho": 6,
+    "centro": 1186,
+    "tine": 0.06,
+    "tom": 22
+   },
+   "fontes": [
+    "BSB:246"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "lata/toca-2-3.flac",
+   "dur": 0.21,
+   "ganho": -12,
+   "altura": 656,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 1,
+    "medio": 92,
+    "alto": 6,
+    "brilho": 1,
+    "centro": 692,
+    "tine": 0.06,
+    "tom": 10
+   },
+   "fontes": [
+    "FS:548243"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "lata/toca-2-4.flac",
+   "dur": 0.22,
+   "ganho": -12,
+   "altura": 5580,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 18,
+    "alto": 34,
+    "brilho": 48,
+    "centro": 4873,
+    "tine": 0.06,
+    "tom": 4
+   },
+   "fontes": [
+    "FS:548244"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "lata/toca-2-5.flac",
+   "dur": 0.16,
+   "ganho": -12,
+   "altura": 1068,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 47,
+    "alto": 40,
+    "brilho": 13,
+    "centro": 2155,
+    "tine": 0.04,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:548247"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "lata/toca-3-1.flac",
+   "dur": 0.285,
+   "ganho": -5,
+   "altura": 515,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 65,
+    "alto": 27,
+    "brilho": 8,
+    "centro": 1353,
+    "tine": 0.08,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:649184"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "lata/toca-3-2.flac",
+   "dur": 0.315,
+   "ganho": -5,
+   "altura": 953,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 86,
+    "alto": 11,
+    "brilho": 2,
+    "centro": 839,
+    "tine": 0.1,
+    "tom": 37
+   },
+   "fontes": [
+    "FS:761706"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "lata/toca-3-3.flac",
+   "dur": 0.425,
+   "ganho": -5,
+   "altura": 609,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 85,
+    "alto": 11,
+    "brilho": 3,
+    "centro": 906,
+    "tine": 0.14,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:649184"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "lata/toca-3-4.flac",
+   "dur": 0.2,
+   "ganho": -5,
+   "altura": 986,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 40,
+    "alto": 45,
+    "brilho": 14,
+    "centro": 2321,
+    "tine": 0.07,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:761706"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "lata/toca-3-5.flac",
+   "dur": 0.23,
+   "ganho": -5,
+   "altura": 816,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 33,
+    "alto": 34,
+    "brilho": 33,
+    "centro": 3623,
+    "tine": 0.08,
+    "tom": 6
+   },
+   "fontes": [
+    "FS:548243"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "lata/toca-4-1.flac",
+   "dur": 0.205,
+   "ganho": 0,
+   "altura": 524,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 76,
+    "alto": 18,
+    "brilho": 6,
+    "centro": 1154,
+    "tine": 0.08,
+    "tom": 21
+   },
+   "fontes": [
+    "FS:157300",
+    "FS:649184"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "lata/toca-4-2.flac",
+   "dur": 0.33,
+   "ganho": 0,
+   "altura": 500,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 88,
+    "alto": 7,
+    "brilho": 5,
+    "centro": 944,
+    "tine": 0.14,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:157300",
+    "FS:649184"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "lata/toca-4-3.flac",
+   "dur": 0.145,
+   "ganho": 0,
+   "altura": 1859,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 17,
+    "alto": 43,
+    "brilho": 40,
+    "centro": 4085,
+    "tine": 0.05,
+    "tom": 7
+   },
+   "fontes": [
+    "BSB:118",
+    "FS:548245"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "lata/toca-4-4.flac",
+   "dur": 0.635,
+   "ganho": 0,
+   "altura": 3703,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 59,
+    "alto": 20,
+    "brilho": 21,
+    "centro": 2261,
+    "tine": 0.07,
+    "tom": 19
+   },
+   "fontes": [
+    "BSB:246",
+    "FS:157300"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "lata",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "lata/toca-4-5.flac",
+   "dur": 0.25,
+   "ganho": 0,
+   "altura": 2596,
+   "massa": 0.05,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 40,
+    "alto": 49,
+    "brilho": 11,
+    "centro": 2331,
+    "tine": 0.04,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:157300",
+    "FS:761706"
+   ],
+   "nota": "latinha e lata de conserva no concreto"
+  },
+  {
+   "material": "laminado",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "laminado/amassa-3-1.flac",
+   "dur": 0.55,
+   "ganho": -6,
+   "altura": 3770,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 10,
+    "alto": 68,
+    "brilho": 22,
+    "centro": 3213,
+    "tine": 0.03,
+    "tom": 3
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2206",
+    "BSB:2208",
+    "FS:806423"
+   ],
+   "nota": "a trinca andando: gelo real trincando sobre para-brisa real"
+  },
+  {
+   "material": "laminado",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "laminado/amassa-3-2.flac",
+   "dur": 1.065,
+   "ganho": -6,
+   "altura": 3801,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 6,
+    "alto": 62,
+    "brilho": 31,
+    "centro": 3470,
+    "tine": 0.03,
+    "tom": 3
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2206",
+    "BSB:2207",
+    "BSB:2208",
+    "FS:806423"
+   ],
+   "nota": "a trinca andando: gelo real trincando sobre para-brisa real"
+  },
+  {
+   "material": "laminado",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "laminado/amassa-3-3.flac",
+   "dur": 1.61,
+   "ganho": -6,
+   "altura": 3770,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 7,
+    "alto": 68,
+    "brilho": 25,
+    "centro": 3230,
+    "tine": 0.03,
+    "tom": 3
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2206",
+    "BSB:2208",
+    "FS:806423"
+   ],
+   "nota": "a trinca andando: gelo real trincando sobre para-brisa real"
+  },
+  {
+   "material": "laminado",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "laminado/quebra-4-1.flac",
+   "dur": 0.985,
+   "ganho": 0,
+   "altura": 118,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 34,
+    "medio": 32,
+    "alto": 24,
+    "brilho": 10,
+    "centro": 1325,
+    "tine": 0.12,
+    "tom": 4
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2206",
+    "BSB:2207",
+    "BSB:2208",
+    "BSB:387",
+    "FS:669718",
+    "FS:806423"
+   ],
+   "nota": "cede e fica pendurado: sem chuva de caco"
+  },
+  {
+   "material": "laminado",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "laminado/quebra-4-2.flac",
+   "dur": 0.985,
+   "ganho": 0,
+   "altura": 2942,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 26,
+    "medio": 37,
+    "alto": 27,
+    "brilho": 10,
+    "centro": 1375,
+    "tine": 0.12,
+    "tom": 5
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2206",
+    "BSB:2208",
+    "BSB:387",
+    "FS:669718",
+    "FS:806423"
+   ],
+   "nota": "cede e fica pendurado: sem chuva de caco"
+  },
+  {
+   "material": "laminado",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "laminado/quebra-4-3.flac",
+   "dur": 0.985,
+   "ganho": 0,
+   "altura": 2942,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 11,
+    "medio": 41,
+    "alto": 33,
+    "brilho": 16,
+    "centro": 1927,
+    "tine": 0.13,
+    "tom": 7
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2206",
+    "BSB:2207",
+    "BSB:2208",
+    "BSB:387",
+    "FS:806423"
+   ],
+   "nota": "cede e fica pendurado: sem chuva de caco"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "laminado/toca-1-1.flac",
+   "dur": 0.17,
+   "ganho": -20,
+   "altura": 337,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 7,
+    "medio": 91,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 333,
+    "tine": 0.04,
+    "tom": 21
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:806423"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "laminado/toca-1-2.flac",
+   "dur": 0.19,
+   "ganho": -20,
+   "altura": 210,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 14,
+    "medio": 86,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 201,
+    "tine": 0.03,
+    "tom": 29
+   },
+   "fontes": [
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "laminado/toca-1-3.flac",
+   "dur": 0.19,
+   "ganho": -20,
+   "altura": 244,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 20,
+    "medio": 80,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 202,
+    "tine": 0.04,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "laminado/toca-1-4.flac",
+   "dur": 0.235,
+   "ganho": -20,
+   "altura": 345,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 13,
+    "medio": 85,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 308,
+    "tine": 0.06,
+    "tom": 23
+   },
+   "fontes": [
+    "FS:387982",
+    "FS:806423"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "laminado/toca-1-5.flac",
+   "dur": 0.18,
+   "ganho": -20,
+   "altura": 237,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 30,
+    "medio": 70,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 186,
+    "tine": 0.02,
+    "tom": 19
+   },
+   "fontes": [
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "laminado/toca-2-1.flac",
+   "dur": 0.195,
+   "ganho": -12,
+   "altura": 192,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 45,
+    "medio": 55,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 155,
+    "tine": 0.02,
+    "tom": 26
+   },
+   "fontes": [
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "laminado/toca-2-2.flac",
+   "dur": 0.225,
+   "ganho": -12,
+   "altura": 291,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 13,
+    "medio": 86,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 288,
+    "tine": 0.05,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:213563",
+    "FS:806423"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "laminado/toca-2-3.flac",
+   "dur": 0.26,
+   "ganho": -12,
+   "altura": 87,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 50,
+    "medio": 50,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 146,
+    "tine": 0.04,
+    "tom": 24
+   },
+   "fontes": [
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "laminado/toca-2-4.flac",
+   "dur": 0.245,
+   "ganho": -12,
+   "altura": 239,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 33,
+    "medio": 67,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 175,
+    "tine": 0.04,
+    "tom": 29
+   },
+   "fontes": [
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "laminado/toca-2-5.flac",
+   "dur": 0.33,
+   "ganho": -12,
+   "altura": 164,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 27,
+    "medio": 72,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 234,
+    "tine": 0.06,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:387982",
+    "FS:806423"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "laminado/toca-3-1.flac",
+   "dur": 0.425,
+   "ganho": -5,
+   "altura": 135,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 32,
+    "medio": 66,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 233,
+    "tine": 0.08,
+    "tom": 21
+   },
+   "fontes": [
+    "BSB:2205",
+    "FS:387982",
+    "FS:806423"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "laminado/toca-3-2.flac",
+   "dur": 0.315,
+   "ganho": -5,
+   "altura": 165,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 45,
+    "medio": 54,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 170,
+    "tine": 0.04,
+    "tom": 43
+   },
+   "fontes": [
+    "BSB:2206",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "laminado/toca-3-3.flac",
+   "dur": 0.355,
+   "ganho": -5,
+   "altura": 74,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 61,
+    "medio": 38,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 153,
+    "tine": 0.01,
+    "tom": 26
+   },
+   "fontes": [
+    "BSB:2207",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "laminado/toca-3-4.flac",
+   "dur": 0.285,
+   "ganho": -5,
+   "altura": 260,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 49,
+    "medio": 50,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 218,
+    "tine": 0.05,
+    "tom": 29
+   },
+   "fontes": [
+    "BSB:2205",
+    "FS:806423",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "laminado/toca-3-5.flac",
+   "dur": 0.3,
+   "ganho": -5,
+   "altura": 137,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 25,
+    "medio": 74,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 195,
+    "tine": 0.04,
+    "tom": 21
+   },
+   "fontes": [
+    "BSB:2206",
+    "FS:213563",
+    "FS:669718"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "laminado/toca-4-1.flac",
+   "dur": 0.385,
+   "ganho": 0,
+   "altura": 106,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 50,
+    "medio": 47,
+    "alto": 2,
+    "brilho": 1,
+    "centro": 243,
+    "tine": 0.02,
+    "tom": 23
+   },
+   "fontes": [
+    "BSB:2206",
+    "BSB:2208",
+    "FS:213563",
+    "FS:669718"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "laminado/toca-4-2.flac",
+   "dur": 0.44,
+   "ganho": 0,
+   "altura": 107,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 49,
+    "medio": 49,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 203,
+    "tine": 0.1,
+    "tom": 24
+   },
+   "fontes": [
+    "BSB:2206",
+    "FS:387982",
+    "FS:806423"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "laminado/toca-4-3.flac",
+   "dur": 0.415,
+   "ganho": 0,
+   "altura": 158,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 52,
+    "medio": 44,
+    "alto": 2,
+    "brilho": 1,
+    "centro": 236,
+    "tine": 0.02,
+    "tom": 17
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2208",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "laminado/toca-4-4.flac",
+   "dur": 0.4,
+   "ganho": 0,
+   "altura": 57,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 64,
+    "medio": 34,
+    "alto": 2,
+    "brilho": 1,
+    "centro": 194,
+    "tine": 0.02,
+    "tom": 16
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2208",
+    "FS:669718",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "laminado",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "laminado/toca-4-5.flac",
+   "dur": 0.435,
+   "ganho": 0,
+   "altura": 60,
+   "massa": 15,
+   "laco": false,
+   "med": {
+    "grave": 69,
+    "medio": 26,
+    "alto": 5,
+    "brilho": 1,
+    "centro": 278,
+    "tine": 0.06,
+    "tom": 14
+   },
+   "fontes": [
+    "BSB:2205",
+    "BSB:2206",
+    "FS:806423",
+    "FS:819669"
+   ],
+   "nota": "para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima"
+  },
+  {
+   "material": "garrafa",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "garrafa/arrasta-1-1.flac",
+   "dur": 5.75,
+   "ganho": -15,
+   "altura": 5034,
+   "massa": 0.1,
+   "laco": true,
+   "med": {
+    "grave": 0,
+    "medio": 0,
+    "alto": 18,
+    "brilho": 82,
+    "centro": 5715,
+    "tine": 0.1,
+    "tom": 23
+   },
+   "fontes": [
+    "FS:511784",
+    "FS:607910"
+   ],
+   "nota": "cacos de garrafa empurrados"
+  },
+  {
+   "material": "garrafa",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "garrafa/quebra-4-1.flac",
+   "dur": 1.61,
+   "ganho": 0,
+   "altura": 5159,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 3,
+    "alto": 27,
+    "brilho": 70,
+    "centro": 6616,
+    "tine": 0.13,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:607910"
+   ],
+   "nota": "garrafa quebrando no concreto"
+  },
+  {
+   "material": "garrafa",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "garrafa/quebra-4-2.flac",
+   "dur": 1.615,
+   "ganho": 0,
+   "altura": 4154,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 2,
+    "alto": 14,
+    "brilho": 84,
+    "centro": 6208,
+    "tine": 0.12,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:607910"
+   ],
+   "nota": "garrafa quebrando no concreto"
+  },
+  {
+   "material": "garrafa",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "garrafa/quebra-4-3.flac",
+   "dur": 0.6,
+   "ganho": 0,
+   "altura": 3593,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 2,
+    "medio": 41,
+    "alto": 25,
+    "brilho": 32,
+    "centro": 3961,
+    "tine": 0.06,
+    "tom": 5
+   },
+   "fontes": [
+    "FS:212698"
+   ],
+   "nota": "garrafa quebrando no concreto"
+  },
+  {
+   "material": "garrafa",
+   "evento": "rola",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "garrafa/rola-1-1.flac",
+   "dur": 5.75,
+   "ganho": -12,
+   "altura": 2407,
+   "massa": 0.4,
+   "laco": true,
+   "med": {
+    "grave": 0,
+    "medio": 36,
+    "alto": 34,
+    "brilho": 31,
+    "centro": 4065,
+    "tine": 0.04,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:698783",
+    "FS:805564"
+   ],
+   "nota": "garrafa rolando"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "garrafa/toca-1-1.flac",
+   "dur": 0.19,
+   "ganho": -20,
+   "altura": 2653,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 11,
+    "alto": 86,
+    "brilho": 3,
+    "centro": 2089,
+    "tine": 0.04,
+    "tom": 4
+   },
+   "fontes": [
+    "FS:253337",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "garrafa/toca-1-2.flac",
+   "dur": 0.135,
+   "ganho": -20,
+   "altura": 2194,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 2,
+    "alto": 93,
+    "brilho": 5,
+    "centro": 2324,
+    "tine": 0.04,
+    "tom": 28
+   },
+   "fontes": [
+    "FS:253337",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "garrafa/toca-1-3.flac",
+   "dur": 0.155,
+   "ganho": -20,
+   "altura": 3306,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 4,
+    "alto": 84,
+    "brilho": 12,
+    "centro": 3582,
+    "tine": 0.03,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:135039",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "garrafa/toca-1-4.flac",
+   "dur": 0.22,
+   "ganho": -20,
+   "altura": 3246,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 40,
+    "alto": 54,
+    "brilho": 5,
+    "centro": 2128,
+    "tine": 0.03,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:416288"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "garrafa/toca-1-5.flac",
+   "dur": 0.205,
+   "ganho": -20,
+   "altura": 3159,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 5,
+    "alto": 78,
+    "brilho": 17,
+    "centro": 3216,
+    "tine": 0.04,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:416288",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "garrafa/toca-2-1.flac",
+   "dur": 0.245,
+   "ganho": -12,
+   "altura": 2171,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 7,
+    "alto": 93,
+    "brilho": 1,
+    "centro": 2099,
+    "tine": 0.04,
+    "tom": 49
+   },
+   "fontes": [
+    "FS:253337",
+    "FS:397597"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "garrafa/toca-2-2.flac",
+   "dur": 0.35,
+   "ganho": -12,
+   "altura": 2224,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 16,
+    "alto": 72,
+    "brilho": 12,
+    "centro": 2401,
+    "tine": 0.14,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:253337",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "garrafa/toca-2-3.flac",
+   "dur": 0.16,
+   "ganho": -12,
+   "altura": 3387,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 3,
+    "alto": 79,
+    "brilho": 18,
+    "centro": 3627,
+    "tine": 0.07,
+    "tom": 32
+   },
+   "fontes": [
+    "FS:135039",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "garrafa/toca-2-4.flac",
+   "dur": 0.275,
+   "ganho": -12,
+   "altura": 3059,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 15,
+    "alto": 79,
+    "brilho": 6,
+    "centro": 2459,
+    "tine": 0.06,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:416288",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "garrafa/toca-2-5.flac",
+   "dur": 0.245,
+   "ganho": -12,
+   "altura": 2982,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 48,
+    "alto": 43,
+    "brilho": 9,
+    "centro": 1935,
+    "tine": 0.05,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:416288"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "garrafa/toca-3-1.flac",
+   "dur": 0.29,
+   "ganho": -5,
+   "altura": 4305,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 25,
+    "alto": 36,
+    "brilho": 40,
+    "centro": 2725,
+    "tine": 0.12,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:253337",
+    "FS:397597"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "garrafa/toca-3-2.flac",
+   "dur": 0.225,
+   "ganho": -5,
+   "altura": 2436,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 68,
+    "alto": 31,
+    "brilho": 1,
+    "centro": 1047,
+    "tine": 0.04,
+    "tom": 5
+   },
+   "fontes": [
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "garrafa/toca-3-3.flac",
+   "dur": 0.42,
+   "ganho": -5,
+   "altura": 2056,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 6,
+    "alto": 92,
+    "brilho": 2,
+    "centro": 2006,
+    "tine": 0.06,
+    "tom": 44
+   },
+   "fontes": [
+    "FS:253337",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "garrafa/toca-3-4.flac",
+   "dur": 0.355,
+   "ganho": -5,
+   "altura": 2324,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 67,
+    "alto": 32,
+    "brilho": 2,
+    "centro": 1042,
+    "tine": 0.09,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "garrafa/toca-3-5.flac",
+   "dur": 0.31,
+   "ganho": -5,
+   "altura": 2930,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 74,
+    "alto": 24,
+    "brilho": 2,
+    "centro": 1127,
+    "tine": 0.08,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:416288"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "garrafa/toca-4-1.flac",
+   "dur": 0.455,
+   "ganho": 0,
+   "altura": 1815,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 6,
+    "alto": 93,
+    "brilho": 2,
+    "centro": 1839,
+    "tine": 0.05,
+    "tom": 63
+   },
+   "fontes": [
+    "FS:253337",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "garrafa/toca-4-2.flac",
+   "dur": 0.445,
+   "ganho": 0,
+   "altura": 2350,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 45,
+    "alto": 54,
+    "brilho": 0,
+    "centro": 1398,
+    "tine": 0.12,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:253337",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "garrafa/toca-4-3.flac",
+   "dur": 0.43,
+   "ganho": 0,
+   "altura": 2121,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 72,
+    "alto": 27,
+    "brilho": 0,
+    "centro": 842,
+    "tine": 0.13,
+    "tom": 10
+   },
+   "fontes": [
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "garrafa/toca-4-4.flac",
+   "dur": 0.525,
+   "ganho": 0,
+   "altura": 2266,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 84,
+    "alto": 15,
+    "brilho": 1,
+    "centro": 779,
+    "tine": 0.1,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:397597",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "garrafa",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "garrafa/toca-4-5.flac",
+   "dur": 0.35,
+   "ganho": 0,
+   "altura": 3025,
+   "massa": 0.4,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 12,
+    "alto": 76,
+    "brilho": 13,
+    "centro": 3028,
+    "tine": 0.04,
+    "tom": 24
+   },
+   "fontes": [
+    "FS:135039",
+    "FS:698783"
+   ],
+   "nota": "garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira"
+  },
+  {
+   "material": "madeira",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "madeira/arrasta-1-1.flac",
+   "dur": 5.75,
+   "ganho": -9,
+   "altura": 663,
+   "massa": 6,
+   "laco": true,
+   "med": {
+    "grave": 2,
+    "medio": 82,
+    "alto": 16,
+    "brilho": 0,
+    "centro": 664,
+    "tine": 2.78,
+    "tom": 12
+   },
+   "fontes": [
+    "FS:146805",
+    "FS:188204"
+   ],
+   "nota": "cadeira e bau arrastados"
+  },
+  {
+   "material": "madeira",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "madeira/quebra-4-1.flac",
+   "dur": 0.8,
+   "ganho": 0,
+   "altura": 1675,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 15,
+    "medio": 45,
+    "alto": 34,
+    "brilho": 6,
+    "centro": 1310,
+    "tine": 0.22,
+    "tom": 6
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:211450",
+    "FS:500901",
+    "FS:66777",
+    "FS:66780"
+   ],
+   "nota": "engradado de madeira arrebentando, com as ripas caindo"
+  },
+  {
+   "material": "madeira",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "madeira/quebra-4-2.flac",
+   "dur": 0.8,
+   "ganho": 0,
+   "altura": 1419,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 16,
+    "medio": 50,
+    "alto": 28,
+    "brilho": 6,
+    "centro": 1300,
+    "tine": 0.06,
+    "tom": 7
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:211450",
+    "FS:500901",
+    "FS:66778",
+    "FS:66779"
+   ],
+   "nota": "engradado de madeira arrebentando, com as ripas caindo"
+  },
+  {
+   "material": "madeira",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "madeira/quebra-4-3.flac",
+   "dur": 0.8,
+   "ganho": 0,
+   "altura": 1969,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 18,
+    "medio": 40,
+    "alto": 36,
+    "brilho": 6,
+    "centro": 1331,
+    "tine": 0.12,
+    "tom": 5
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:211450",
+    "FS:500901",
+    "FS:66778",
+    "FS:66779"
+   ],
+   "nota": "engradado de madeira arrebentando, com as ripas caindo"
+  },
+  {
+   "material": "madeira",
+   "evento": "rola",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "madeira/rola-1-1.flac",
+   "dur": 5.6,
+   "ganho": -11,
+   "altura": 111,
+   "massa": 6,
+   "laco": true,
+   "med": {
+    "grave": 15,
+    "medio": 67,
+    "alto": 17,
+    "brilho": 0,
+    "centro": 559,
+    "tine": 0.04,
+    "tom": 12
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:369711"
+   ],
+   "nota": "toques reais no compasso de uma volta"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "madeira/toca-1-1.flac",
+   "dur": 0.16,
+   "ganho": -20,
+   "altura": 1418,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 8,
+    "medio": 72,
+    "alto": 20,
+    "brilho": 0,
+    "centro": 688,
+    "tine": 0.02,
+    "tom": 6
+   },
+   "fontes": [
+    "BSB:516"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "madeira/toca-1-2.flac",
+   "dur": 0.215,
+   "ganho": -20,
+   "altura": 134,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 12,
+    "medio": 85,
+    "alto": 2,
+    "brilho": 1,
+    "centro": 242,
+    "tine": 0.04,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:211450",
+    "FS:369711"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "madeira/toca-1-3.flac",
+   "dur": 0.2,
+   "ganho": -20,
+   "altura": 735,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 19,
+    "medio": 71,
+    "alto": 10,
+    "brilho": 0,
+    "centro": 599,
+    "tine": 0.02,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:211450",
+    "FS:500901"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "madeira/toca-1-4.flac",
+   "dur": 0.28,
+   "ganho": -20,
+   "altura": 221,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 33,
+    "medio": 53,
+    "alto": 13,
+    "brilho": 1,
+    "centro": 522,
+    "tine": 0.02,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:211450"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "madeira/toca-1-5.flac",
+   "dur": 0.18,
+   "ganho": -20,
+   "altura": 272,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 9,
+    "medio": 81,
+    "alto": 11,
+    "brilho": 0,
+    "centro": 453,
+    "tine": 0.04,
+    "tom": 18
+   },
+   "fontes": [
+    "BSB:516"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "madeira/toca-2-1.flac",
+   "dur": 0.26,
+   "ganho": -12,
+   "altura": 68,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 42,
+    "medio": 56,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 268,
+    "tine": 0.04,
+    "tom": 13
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:500901"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "madeira/toca-2-2.flac",
+   "dur": 0.235,
+   "ganho": -12,
+   "altura": 370,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 35,
+    "medio": 53,
+    "alto": 12,
+    "brilho": 0,
+    "centro": 416,
+    "tine": 0.04,
+    "tom": 13
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:211450"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "madeira/toca-2-3.flac",
+   "dur": 0.305,
+   "ganho": -12,
+   "altura": 148,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 44,
+    "medio": 55,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 167,
+    "tine": 0.08,
+    "tom": 26
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:211450"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "madeira/toca-2-4.flac",
+   "dur": 0.26,
+   "ganho": -12,
+   "altura": 143,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 39,
+    "medio": 58,
+    "alto": 3,
+    "brilho": 0,
+    "centro": 242,
+    "tine": 0.04,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:211450"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "madeira/toca-2-5.flac",
+   "dur": 0.575,
+   "ganho": -12,
+   "altura": 697,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 10,
+    "medio": 88,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 484,
+    "tine": 0.24,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:343164",
+    "FS:500901"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "madeira/toca-3-1.flac",
+   "dur": 0.625,
+   "ganho": -5,
+   "altura": 2677,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 16,
+    "medio": 45,
+    "alto": 25,
+    "brilho": 14,
+    "centro": 1655,
+    "tine": 0.06,
+    "tom": 14
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:391961"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "madeira/toca-3-2.flac",
+   "dur": 0.295,
+   "ganho": -5,
+   "altura": 331,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 39,
+    "medio": 52,
+    "alto": 9,
+    "brilho": 0,
+    "centro": 391,
+    "tine": 0.03,
+    "tom": 10
+   },
+   "fontes": [
+    "FS:211450"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "madeira/toca-3-3.flac",
+   "dur": 0.7,
+   "ganho": -5,
+   "altura": 192,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 33,
+    "medio": 65,
+    "alto": 2,
+    "brilho": 1,
+    "centro": 264,
+    "tine": 0.18,
+    "tom": 27
+   },
+   "fontes": [
+    "FS:211450",
+    "FS:391961"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "madeira/toca-3-4.flac",
+   "dur": 0.415,
+   "ganho": -5,
+   "altura": 63,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 64,
+    "medio": 34,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 187,
+    "tine": 0.04,
+    "tom": 14
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:500901"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "madeira/toca-3-5.flac",
+   "dur": 0.29,
+   "ganho": -5,
+   "altura": 638,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 16,
+    "medio": 76,
+    "alto": 7,
+    "brilho": 0,
+    "centro": 466,
+    "tine": 0.04,
+    "tom": 9
+   },
+   "fontes": [
+    "BSB:516"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "madeira/toca-4-1.flac",
+   "dur": 0.34,
+   "ganho": 0,
+   "altura": 160,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 26,
+    "medio": 66,
+    "alto": 8,
+    "brilho": 0,
+    "centro": 370,
+    "tine": 0.06,
+    "tom": 10
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:500901"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "madeira/toca-4-2.flac",
+   "dur": 0.39,
+   "ganho": 0,
+   "altura": 117,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 54,
+    "medio": 42,
+    "alto": 4,
+    "brilho": 0,
+    "centro": 245,
+    "tine": 0.07,
+    "tom": 12
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:211450",
+    "FS:66777"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "madeira/toca-4-3.flac",
+   "dur": 0.79,
+   "ganho": 0,
+   "altura": 625,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 19,
+    "medio": 75,
+    "alto": 5,
+    "brilho": 1,
+    "centro": 428,
+    "tine": 0.1,
+    "tom": 21
+   },
+   "fontes": [
+    "FS:146805",
+    "FS:211450",
+    "FS:66777"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "madeira/toca-4-4.flac",
+   "dur": 0.82,
+   "ganho": 0,
+   "altura": 52,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 63,
+    "medio": 22,
+    "alto": 10,
+    "brilho": 6,
+    "centro": 687,
+    "tine": 0.08,
+    "tom": 6
+   },
+   "fontes": [
+    "FS:391961",
+    "FS:500901",
+    "FS:66778"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "madeira",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "madeira/toca-4-5.flac",
+   "dur": 0.92,
+   "ganho": 0,
+   "altura": 168,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 25,
+    "medio": 71,
+    "alto": 3,
+    "brilho": 1,
+    "centro": 336,
+    "tine": 0.26,
+    "tom": 22
+   },
+   "fontes": [
+    "BSB:516",
+    "FS:391961",
+    "FS:66777"
+   ],
+   "nota": "cadeira, porta e tabua reais"
+  },
+  {
+   "material": "papelao",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "papelao/amassa-3-1.flac",
+   "dur": 0.63,
+   "ganho": -7,
+   "altura": 231,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 3,
+    "medio": 58,
+    "alto": 35,
+    "brilho": 5,
+    "centro": 1333,
+    "tine": 0.05,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:364738",
+    "FS:465451"
+   ],
+   "nota": "papelao cedendo"
+  },
+  {
+   "material": "papelao",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "papelao/amassa-3-2.flac",
+   "dur": 0.93,
+   "ganho": -7,
+   "altura": 233,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 2,
+    "medio": 45,
+    "alto": 38,
+    "brilho": 15,
+    "centro": 1934,
+    "tine": 0.04,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:364738",
+    "FS:465451"
+   ],
+   "nota": "papelao cedendo"
+  },
+  {
+   "material": "papelao",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "papelao/amassa-3-3.flac",
+   "dur": 1.23,
+   "ganho": -7,
+   "altura": 834,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 2,
+    "medio": 47,
+    "alto": 36,
+    "brilho": 15,
+    "centro": 2011,
+    "tine": 0.11,
+    "tom": 7
+   },
+   "fontes": [
+    "FS:364738",
+    "FS:465451"
+   ],
+   "nota": "papelao cedendo"
+  },
+  {
+   "material": "papelao",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "papelao/arrasta-1-1.flac",
+   "dur": 6.75,
+   "ganho": -12,
+   "altura": 280,
+   "massa": 1,
+   "laco": true,
+   "med": {
+    "grave": 37,
+    "medio": 41,
+    "alto": 17,
+    "brilho": 4,
+    "centro": 833,
+    "tine": 0.04,
+    "tom": 17
+   },
+   "fontes": [
+    "FS:326045"
+   ],
+   "nota": "caixa com peso arrastada"
+  },
+  {
+   "material": "papelao",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "papelao/quebra-4-1.flac",
+   "dur": 0.42,
+   "ganho": -5,
+   "altura": 796,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 3,
+    "medio": 28,
+    "alto": 35,
+    "brilho": 34,
+    "centro": 3958,
+    "tine": 0.24,
+    "tom": 5
+   },
+   "fontes": [
+    "FS:364739"
+   ],
+   "nota": "papelao rasgando"
+  },
+  {
+   "material": "papelao",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "papelao/quebra-4-2.flac",
+   "dur": 0.9,
+   "ganho": -5,
+   "altura": 4120,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 4,
+    "alto": 21,
+    "brilho": 76,
+    "centro": 8467,
+    "tine": 0.04,
+    "tom": 3
+   },
+   "fontes": [
+    "FS:364738"
+   ],
+   "nota": "papelao rasgando"
+  },
+  {
+   "material": "papelao",
+   "evento": "quebra",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "papelao/quebra-4-3.flac",
+   "dur": 0.7,
+   "ganho": -5,
+   "altura": 2428,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 0,
+    "medio": 4,
+    "alto": 29,
+    "brilho": 67,
+    "centro": 7143,
+    "tine": 0.04,
+    "tom": 3
+   },
+   "fontes": [
+    "FS:364738"
+   ],
+   "nota": "papelao rasgando"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "papelao/toca-1-1.flac",
+   "dur": 0.21,
+   "ganho": -20,
+   "altura": 382,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 11,
+    "medio": 86,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 371,
+    "tine": 0.04,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:376666"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "papelao/toca-1-2.flac",
+   "dur": 0.175,
+   "ganho": -20,
+   "altura": 397,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 11,
+    "medio": 75,
+    "alto": 14,
+    "brilho": 0,
+    "centro": 501,
+    "tine": 0.02,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:376666",
+    "FS:491094"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "papelao/toca-1-3.flac",
+   "dur": 0.245,
+   "ganho": -20,
+   "altura": 289,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 27,
+    "medio": 70,
+    "alto": 4,
+    "brilho": 0,
+    "centro": 321,
+    "tine": 0.06,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:376666",
+    "FS:465451"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "papelao/toca-1-4.flac",
+   "dur": 0.155,
+   "ganho": -20,
+   "altura": 282,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 3,
+    "medio": 80,
+    "alto": 15,
+    "brilho": 1,
+    "centro": 638,
+    "tine": 0.04,
+    "tom": 14
+   },
+   "fontes": [
+    "FS:376666",
+    "FS:465451"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "papelao/toca-1-5.flac",
+   "dur": 0.27,
+   "ganho": -20,
+   "altura": 492,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 9,
+    "medio": 78,
+    "alto": 11,
+    "brilho": 1,
+    "centro": 642,
+    "tine": 0.06,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:364740",
+    "FS:491094"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "papelao/toca-2-1.flac",
+   "dur": 0.275,
+   "ganho": -12,
+   "altura": 344,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 30,
+    "medio": 69,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 262,
+    "tine": 0.04,
+    "tom": 21
+   },
+   "fontes": [
+    "FS:376666",
+    "FS:491094"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "papelao/toca-2-2.flac",
+   "dur": 0.375,
+   "ganho": -12,
+   "altura": 347,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 4,
+    "medio": 94,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 352,
+    "tine": 0.05,
+    "tom": 22
+   },
+   "fontes": [
+    "FS:376666"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "papelao/toca-2-3.flac",
+   "dur": 0.25,
+   "ganho": -12,
+   "altura": 449,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 14,
+    "medio": 73,
+    "alto": 12,
+    "brilho": 0,
+    "centro": 492,
+    "tine": 0.02,
+    "tom": 11
+   },
+   "fontes": [
+    "FS:376666",
+    "FS:465451"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "papelao/toca-2-4.flac",
+   "dur": 0.255,
+   "ganho": -12,
+   "altura": 573,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 31,
+    "medio": 57,
+    "alto": 11,
+    "brilho": 1,
+    "centro": 497,
+    "tine": 0.04,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:465451",
+    "FS:491094"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "papelao/toca-2-5.flac",
+   "dur": 0.385,
+   "ganho": -12,
+   "altura": 140,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 8,
+    "medio": 91,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 207,
+    "tine": 0.08,
+    "tom": 21
+   },
+   "fontes": [
+    "FS:346169",
+    "FS:376666"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "papelao/toca-3-1.flac",
+   "dur": 0.325,
+   "ganho": -5,
+   "altura": 378,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 33,
+    "medio": 65,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 254,
+    "tine": 0.08,
+    "tom": 19
+   },
+   "fontes": [
+    "FS:376666",
+    "FS:491094"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "papelao/toca-3-2.flac",
+   "dur": 0.57,
+   "ganho": -5,
+   "altura": 89,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 82,
+    "medio": 18,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 115,
+    "tine": 0.1,
+    "tom": 25
+   },
+   "fontes": [
+    "FS:364736",
+    "FS:376666"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "papelao/toca-3-3.flac",
+   "dur": 0.425,
+   "ganho": -5,
+   "altura": 324,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 21,
+    "medio": 78,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 244,
+    "tine": 0.06,
+    "tom": 23
+   },
+   "fontes": [
+    "FS:376666"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "papelao/toca-3-4.flac",
+   "dur": 0.33,
+   "ganho": -5,
+   "altura": 56,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 39,
+    "medio": 48,
+    "alto": 11,
+    "brilho": 2,
+    "centro": 526,
+    "tine": 0.05,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:465451",
+    "FS:491094"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "papelao/toca-3-5.flac",
+   "dur": 0.695,
+   "ganho": -5,
+   "altura": 99,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 76,
+    "medio": 22,
+    "alto": 1,
+    "brilho": 1,
+    "centro": 186,
+    "tine": 0.18,
+    "tom": 21
+   },
+   "fontes": [
+    "FS:364736",
+    "FS:376666"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "papelao/toca-4-1.flac",
+   "dur": 0.435,
+   "ganho": 0,
+   "altura": 312,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 38,
+    "medio": 61,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 245,
+    "tine": 0.06,
+    "tom": 39
+   },
+   "fontes": [
+    "FS:376666"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "papelao/toca-4-2.flac",
+   "dur": 0.375,
+   "ganho": 0,
+   "altura": 318,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 48,
+    "medio": 52,
+    "alto": 0,
+    "brilho": 0,
+    "centro": 183,
+    "tine": 0.06,
+    "tom": 27
+   },
+   "fontes": [
+    "FS:376666",
+    "FS:491094"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "papelao/toca-4-3.flac",
+   "dur": 0.45,
+   "ganho": 0,
+   "altura": 121,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 36,
+    "medio": 61,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 255,
+    "tine": 0.06,
+    "tom": 19
+   },
+   "fontes": [
+    "FS:376666",
+    "FS:465451"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "papelao/toca-4-4.flac",
+   "dur": 0.435,
+   "ganho": 0,
+   "altura": 303,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 40,
+    "medio": 55,
+    "alto": 5,
+    "brilho": 0,
+    "centro": 371,
+    "tine": 0.04,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:346169",
+    "FS:376666"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "papelao",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "papelao/toca-4-5.flac",
+   "dur": 0.375,
+   "ganho": 0,
+   "altura": 53,
+   "massa": 1,
+   "laco": false,
+   "med": {
+    "grave": 54,
+    "medio": 39,
+    "alto": 6,
+    "brilho": 1,
+    "centro": 307,
+    "tine": 0.04,
+    "tom": 8
+   },
+   "fontes": [
+    "FS:465451",
+    "FS:491094"
+   ],
+   "nota": "caixa de papelao caindo"
+  },
+  {
+   "material": "saco",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "saco/amassa-3-1.flac",
+   "dur": 0.61,
+   "ganho": -7,
+   "altura": 157,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 38,
+    "medio": 52,
+    "alto": 7,
+    "brilho": 2,
+    "centro": 444,
+    "tine": 0.04,
+    "tom": 9
+   },
+   "fontes": [
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco de lixo esmagado"
+  },
+  {
+   "material": "saco",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "saco/amassa-3-2.flac",
+   "dur": 0.92,
+   "ganho": -7,
+   "altura": 775,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 63,
+    "medio": 30,
+    "alto": 6,
+    "brilho": 1,
+    "centro": 332,
+    "tine": 0.14,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco de lixo esmagado"
+  },
+  {
+   "material": "saco",
+   "evento": "amassa",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "saco/amassa-3-3.flac",
+   "dur": 1.195,
+   "ganho": -7,
+   "altura": 765,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 45,
+    "medio": 45,
+    "alto": 7,
+    "brilho": 2,
+    "centro": 505,
+    "tine": 0.1,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco de lixo esmagado"
+  },
+  {
+   "material": "saco",
+   "evento": "arrasta",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "saco/arrasta-1-1.flac",
+   "dur": 6.75,
+   "ganho": -12,
+   "altura": 3587,
+   "massa": 6,
+   "laco": true,
+   "med": {
+    "grave": 5,
+    "medio": 27,
+    "alto": 53,
+    "brilho": 15,
+    "centro": 2186,
+    "tine": 2.02,
+    "tom": 4
+   },
+   "fontes": [
+    "FS:268909"
+   ],
+   "nota": "saco pesado arrastado"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 1,
+   "n": 1,
+   "arquivo": "saco/toca-1-1.flac",
+   "dur": 0.415,
+   "ganho": -20,
+   "altura": 155,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 32,
+    "medio": 66,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 234,
+    "tine": 0.08,
+    "tom": 19
+   },
+   "fontes": [
+    "BSB:1523",
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 1,
+   "n": 2,
+   "arquivo": "saco/toca-1-2.flac",
+   "dur": 0.345,
+   "ganho": -20,
+   "altura": 455,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 7,
+    "medio": 86,
+    "alto": 7,
+    "brilho": 0,
+    "centro": 480,
+    "tine": 0.1,
+    "tom": 23
+   },
+   "fontes": [
+    "FS:118619",
+    "FS:151216",
+    "FS:213912",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 1,
+   "n": 3,
+   "arquivo": "saco/toca-1-3.flac",
+   "dur": 0.32,
+   "ganho": -20,
+   "altura": 3151,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 9,
+    "medio": 53,
+    "alto": 33,
+    "brilho": 5,
+    "centro": 1306,
+    "tine": 0.12,
+    "tom": 5
+   },
+   "fontes": [
+    "FS:118619",
+    "FS:151216",
+    "FS:213912",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 1,
+   "n": 4,
+   "arquivo": "saco/toca-1-4.flac",
+   "dur": 0.36,
+   "ganho": -20,
+   "altura": 112,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 53,
+    "medio": 46,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 185,
+    "tine": 0.08,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 1,
+   "n": 5,
+   "arquivo": "saco/toca-1-5.flac",
+   "dur": 0.46,
+   "ganho": -20,
+   "altura": 852,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 11,
+    "medio": 64,
+    "alto": 21,
+    "brilho": 3,
+    "centro": 904,
+    "tine": 0.04,
+    "tom": 11
+   },
+   "fontes": [
+    "BSB:1523",
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 2,
+   "n": 1,
+   "arquivo": "saco/toca-2-1.flac",
+   "dur": 0.47,
+   "ganho": -12,
+   "altura": 328,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 18,
+    "medio": 79,
+    "alto": 3,
+    "brilho": 1,
+    "centro": 387,
+    "tine": 0.22,
+    "tom": 33
+   },
+   "fontes": [
+    "FS:118619",
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 2,
+   "n": 2,
+   "arquivo": "saco/toca-2-2.flac",
+   "dur": 0.43,
+   "ganho": -12,
+   "altura": 487,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 59,
+    "medio": 35,
+    "alto": 5,
+    "brilho": 1,
+    "centro": 333,
+    "tine": 0.13,
+    "tom": 13
+   },
+   "fontes": [
+    "FS:118619",
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 2,
+   "n": 3,
+   "arquivo": "saco/toca-2-3.flac",
+   "dur": 0.285,
+   "ganho": -12,
+   "altura": 170,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 50,
+    "medio": 49,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 160,
+    "tine": 0.15,
+    "tom": 20
+   },
+   "fontes": [
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 2,
+   "n": 4,
+   "arquivo": "saco/toca-2-4.flac",
+   "dur": 0.36,
+   "ganho": -12,
+   "altura": 206,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 39,
+    "medio": 59,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 221,
+    "tine": 0.08,
+    "tom": 28
+   },
+   "fontes": [
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 2,
+   "n": 5,
+   "arquivo": "saco/toca-2-5.flac",
+   "dur": 0.375,
+   "ganho": -12,
+   "altura": 1104,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 55,
+    "medio": 31,
+    "alto": 14,
+    "brilho": 0,
+    "centro": 419,
+    "tine": 0.06,
+    "tom": 6
+   },
+   "fontes": [
+    "BSB:1523",
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 3,
+   "n": 1,
+   "arquivo": "saco/toca-3-1.flac",
+   "dur": 0.73,
+   "ganho": -5,
+   "altura": 86,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 65,
+    "medio": 33,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 195,
+    "tine": 0.1,
+    "tom": 18
+   },
+   "fontes": [
+    "FS:118619",
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 3,
+   "n": 2,
+   "arquivo": "saco/toca-3-2.flac",
+   "dur": 0.505,
+   "ganho": -5,
+   "altura": 341,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 24,
+    "medio": 69,
+    "alto": 6,
+    "brilho": 1,
+    "centro": 391,
+    "tine": 0.16,
+    "tom": 24
+   },
+   "fontes": [
+    "FS:118619",
+    "FS:151216",
+    "FS:213912",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 3,
+   "n": 3,
+   "arquivo": "saco/toca-3-3.flac",
+   "dur": 0.38,
+   "ganho": -5,
+   "altura": 164,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 54,
+    "medio": 44,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 191,
+    "tine": 0.12,
+    "tom": 15
+   },
+   "fontes": [
+    "FS:151216",
+    "FS:213912",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 3,
+   "n": 4,
+   "arquivo": "saco/toca-3-4.flac",
+   "dur": 0.33,
+   "ganho": -5,
+   "altura": 45,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 79,
+    "medio": 20,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 132,
+    "tine": 0.15,
+    "tom": 12
+   },
+   "fontes": [
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 3,
+   "n": 5,
+   "arquivo": "saco/toca-3-5.flac",
+   "dur": 0.69,
+   "ganho": -5,
+   "altura": 991,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 46,
+    "medio": 49,
+    "alto": 5,
+    "brilho": 0,
+    "centro": 372,
+    "tine": 0.04,
+    "tom": 8
+   },
+   "fontes": [
+    "BSB:1523",
+    "FS:151216",
+    "FS:213912",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 4,
+   "n": 1,
+   "arquivo": "saco/toca-4-1.flac",
+   "dur": 0.85,
+   "ganho": 0,
+   "altura": 79,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 66,
+    "medio": 32,
+    "alto": 2,
+    "brilho": 0,
+    "centro": 174,
+    "tine": 0.1,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:118619",
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 4,
+   "n": 2,
+   "arquivo": "saco/toca-4-2.flac",
+   "dur": 0.51,
+   "ganho": 0,
+   "altura": 297,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 25,
+    "medio": 69,
+    "alto": 5,
+    "brilho": 1,
+    "centro": 335,
+    "tine": 0.18,
+    "tom": 28
+   },
+   "fontes": [
+    "FS:118619",
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 4,
+   "n": 3,
+   "arquivo": "saco/toca-4-3.flac",
+   "dur": 0.395,
+   "ganho": 0,
+   "altura": 76,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 76,
+    "medio": 23,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 154,
+    "tine": 0.1,
+    "tom": 16
+   },
+   "fontes": [
+    "FS:151216",
+    "FS:213912",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 4,
+   "n": 4,
+   "arquivo": "saco/toca-4-4.flac",
+   "dur": 0.41,
+   "ganho": 0,
+   "altura": 80,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 87,
+    "medio": 12,
+    "alto": 1,
+    "brilho": 0,
+    "centro": 121,
+    "tine": 0.1,
+    "tom": 12
+   },
+   "fontes": [
+    "FS:213912",
+    "FS:416845",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
+  },
+  {
+   "material": "saco",
+   "evento": "toca",
+   "forca": 4,
+   "n": 5,
+   "arquivo": "saco/toca-4-5.flac",
+   "dur": 1.175,
+   "ganho": 0,
+   "altura": 812,
+   "massa": 6,
+   "laco": false,
+   "med": {
+    "grave": 42,
+    "medio": 54,
+    "alto": 4,
+    "brilho": 0,
+    "centro": 338,
+    "tine": 0.04,
+    "tom": 10
+   },
+   "fontes": [
+    "BSB:1523",
+    "FS:151216",
+    "FS:213912",
+    "FS:783771"
+   ],
+   "nota": "saco cheio caindo, plastico por fora e miolo de lixo"
   }
  ]
 }

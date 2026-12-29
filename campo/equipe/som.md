@@ -1,4 +1,10 @@
 # Recados: som
+### 29/12 · LOTE 2 e página prontos · banco de materiais completo, e PAREI
+**DIRECAO e VICTOR:** abram `campo/som/ouvir-materiais.html` (15,7 MB, tudo embutido). Tem os 12 materiais, controle de tamanho da peça e uma batida montada peça por peça, com o corpo aprovado a 60%. **Tudo medido, nada ouvido:** o ouvido do Victor decide.
+**PC/UNREAL:** `campo/som/arquivos/material/`, 297 FLAC mono 48 kHz e `material.json` (material, evento, força, duração, ganho, altura, massa de referência). `toca` tem 5 variações em cada uma das 4 forças. `amassa` sai na força 3 e `quebra` na 4. Laços fecham sem estalo.
+**Não existe por escolha:** `quebra` de chapa, ferro, lata, borracha e saco; `amassa` de ferro, temperado, garrafa, madeira e borracha; `rola` de chapa, vidro plano, papelão e saco; `arrasta` de laminado.
+**Pontos fracos:** `borracha` não tem pneu caindo de verdade (usei pneu no buraco e baque surdo). `temperado` e `laminado` partem de só 2 ou 3 golpes reais em vidro de carro. `rola` de ferro, plástico, madeira e borracha é montado com toques reais, não é gravação de peça rolando.
+**Falta decidir:** o desenho pede um fundo de `asfalto` por baixo do toque, mas ele não está entre os 12 nomes; não fiz. As `batida-*` e `bate-*` não foram tocadas. Nada mudou no jogo do navegador.
 ### 29/12 · LOTE 1 do banco de materiais, na campo
 `arquivos/material/`: `chapa`, `plastico_duro`, `ferro`, `temperado`, 98 arquivos e `material.json`. Medido, não ouvido: chapa forte com 51% da energia abaixo de 120 Hz e sem tinir. Lote 2 e a página vêm a seguir.
 ### 29/12 02h20 · COMECEI o banco de materiais (Unreal)

@@ -52,7 +52,7 @@ def grava(mat,ev,f,i,y,ganho,usa,massa,loop=False,nota=None):
     subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(S),'-ac','1','-i','-','-sample_fmt','s16','-map_metadata','-1',p],input=np.asarray(y,'f4').tobytes(),check=True)
     m=medida(y);P=np.abs(np.fft.rfft(y,max(len(y),S)))**2;q=np.fft.rfftfreq(max(len(y),S),1/S);w=(q>30)&(q<6000);alt=float(q[w][np.argmax(np.convolve(P[w]*q[w],np.ones(7),'same'))])
     FICHA.append(dict(material=mat,evento=ev,forca=f,n=i,arquivo=f'{mat}/{n}.flac',dur=round(len(y)/S,3),ganho=ganho,altura=round(alt),massa=massa,laco=loop,med=m,fontes=sorted({('FS:'+k[2:] if k.startswith('fs') else 'BSB:'+k) for k in usa}),**({'nota':nota} if nota else {})))
-LO={'plastico_duro':(110,100,90,80),'chapa':(40,40,40,40)}
+LO={'plastico_mole':(150,)*4,'lata':(200,)*4,'garrafa':(250,)*4,'plastico_duro':(110,100,90,80),'chapa':(40,40,40,40)}
 GAN={1:-20,2:-12,3:-5,4:0}
 def toca(mat,massa,macia,forte,corpo,par,seed,nota=None,extra=None):
     """par[f]=(r, seco, cai, hi, corpo dB, corpo r, corpo hi, corpo cai, aperta)"""
@@ -119,6 +119,64 @@ def plastico_duro():
     feitos('quebra','plastico_duro',4,[qb(1,(5.13,4.17,5.79)),qb(3,(4.17,6.83,6.08)),qb(5,(6.83,5.13,3.94))],4,0,'peca de plastico rachando, e os pedacos caindo',4)
     arrasto('plastico_duro','arrasta',4,nivela(tecido([('fs79389',.15,1.65)],6,2,130,9000,.85)),-9,{'fs79389'},'caixa de plastico arrastada')
     arrasto('plastico_duro','rola',4,rolada(piscina(['fs151470'])+piscina([('2895',[.24]),('2902',[.35])]),.7,5.6,8,.9,.045,5000,4),-11,{'fs151470','2895','2902'},'toques reais no compasso de uma volta',x=0)
+def plastico_mole():
+    A=piscina(['630'],lambda m,p,d:p>-26)+piscina(['fs330735'],lambda m,p,d:p>-32)+piscina([('fs401773',[.01]),('fs173598',[.04])])+piscina(['846'],lambda m,p,d:p>-24)
+    B=piscina(['fs762416','fs762417'],lambda m,p,d:p>-14)+piscina(['777','775','846'],lambda m,p,d:p>-30)+piscina(['fs416845'],lambda m,p,d:p>-22)+piscina([('fs330735',[.81]),('fs401773',[.01])])
+    O=[('628',.06,.2,0),('628',.88,.2,0),('fs330735',.81,.18,0)]
+    toca('plastico_mole',.05,A,B,O,{1:(1.1,.05,.06,12000,-16,1.3,1500,.03,0),2:(1.04,.06,.09,13000,-11,1.15,1300,.04,1),3:(1.,.08,.13,14000,-7,1.0,1200,.05,3),4:(.92,.11,.19,15000,-4,.88,1100,.07,5)},21,nota='garrafa e copo descartavel de verdade')
+    feitos('amassa','plastico_mole',.05,[(pega(k,a,d,r,120,15000,exato=False),{k}) for k,a,d,r in (('fs762417',.02,1.6,1),('fs762416',.02,1.9,.95),('776',.05,1.7,.95))],3,-6,'garrafa sendo amassada',2)
+    arrasto('plastico_mole','arrasta',.05,nivela(tecido([('fs151216',.05,1.7),('fs416845',.2,3.),('fs416845',8,14)],6,3,300,14000,1.),.5),-16,{'fs151216','fs416845'},'sacola e garrafa arrastadas')
+    arrasto('plastico_mole','rola',.05,rolada([p for p in A if p[0] in('630','fs330735')],.42,5.04,3,1.08,.05,9000,4),-15,{'630','fs330735'},'toques reais no compasso de uma volta',x=0)
+def lata():
+    A=piscina(['fs548243','fs548244','fs548245','fs548246','fs548247','fs548249'],lambda m,p,d:p>-24)+piscina(['246','247'],lambda m,p,d:p>-30)
+    B=piscina(['fs649184'],lambda m,p,d:p>-9)+piscina(['fs761706'],lambda m,p,d:p>-9)+piscina(['fs548243','fs548244','fs548245','fs548247','fs548249'],lambda m,p,d:p>-10)+piscina([('246',[.45])])
+    am=[('118',.72),('118',2.85),('118',6.75),('fs157300',.7),('fs157300',1.4),('fs157300',2.04)]
+    toca('lata',.05,A,B,[],{1:(1.08,.05,.07,13000,None,1,1,1,0),2:(1.,.08,.11,14000,None,1,1,1,1),3:(.95,.11,.17,15000,None,1,1,1,3),4:(.86,.15,.25,16000,None,1,1,1,5)},22,nota='latinha e lata de conserva no concreto',extra=lambda f,i,g:[] if f<4 else [(g.uniform(.0,.02),-6,pega(*c,.2,.85,300,None,.05),c[0]) for c in (g.choice(am),)])
+    feitos('amassa','lata',.05,[(pega('fs157300',.68,1.75,1,100),{'fs157300'}),(junta((0,0,pega('118',.7,.6,.9,100)),(.28,-1,pega('118',2.64,.7,.95,100)),(.7,-3,pega('118',5.4,.5,1,100))),{'118'}),(junta((0,0,pega('fs157300',1.38,.9,.85,100)),(.45,-3,pega('118',6.73,.5,.9,100))),{'fs157300','118'})],3,-5,'lata esmagada',2)
+    arrasto('lata','arrasta',.05,nivela(tecido([('fs422431',.38,.95),('fs422437',.36,.95),('fs656203',.4,.95),('fs656203',4.1,4.9)],6,4,500,13000,.85),.5),-14,{'fs422431','fs422437','fs656203'},'raspada fina de metal')
+    y=le('fs461692');e=env(fil(y,200),4800);n=len(e);w=55;b=max(range(0,n-w),key=lambda i:e[i:i+w].mean()-1.5*e[i:i+w].std());arrasto('lata','rola',.05,nivela(fil(y[b*4800:(b+w)*4800],150,14000),1.5),-13,{'fs461692'},'lata rolando no cimento, gravacao inteira',.4)
+def laminado():
+    C=[('fs669718',t,.3,0) for t in (.42,3.0)]+[('fs806423',.04,.3,0)];K=[('2205',.54),('2205',1.03),('2206',.26),('2206',.64),('2206',1.04),('2207',.29),('2208',.24),('2208',.44)]
+    toca('laminado',15,C,C,[SOCO[i] for i in (0,1,2,6,8)],{1:(1.1,.015,.05,2600,-6,1.0,420,.05,0),2:(.96,.018,.07,3000,-2,.9,380,.07,2),3:(.84,.022,.10,3800,0,.75,340,.10,4),4:(.72,.03,.15,4800,1,.6,300,.14,6)},23,nota='para-brisa e vidro de carro chutado; a partir da forca 3 vem estalo por cima',extra=lambda f,i,g:[] if f<3 else [(g.uniform(.004,.05)+.06*z,-9+(f-3)*4-3*z,pega(*c,.15,g.uniform(.7,.95),400,10000,.04),c[0]) for z,c in enumerate(g.sample(K,f-2))])
+    def cresce(dur,s):
+        g=random.Random(s);L=[(0,0,pega('fs806423',.36,.4,.9,200,9000,.12))];t=.05;us={'fs806423'}
+        while t<dur:k,a=g.choice(K);x=t/dur;L.append((t,-9+8*np.sin(np.pi*min(1,x*1.1))+g.uniform(-5,2),pega(k,a,.2,g.uniform(.75,1.1),350,11000,.05)));us.add(k);t+=g.expovariate(1/.075)+.012
+        return junta(*L),us
+    feitos('amassa','laminado',15,[cresce(.6,1),cresce(1.0,2),cresce(1.5,3)],3,-6,'a trinca andando: gelo real trincando sobre para-brisa real',2)
+    def cede(s):c,us=cresce(.7,10+s);g=random.Random(s);return junta((0,1,pega(*C[s][:2],.4,.6,28,900,.14)),(.0,0,pega('fs806423',.04,1.1,(.95,.88,1.02)[s],60,9000,.3)),(.02,-2,c/np.abs(c).max()),(.10,-8,pega('387',.05,.9,.75,90,5000,.3))),us|{C[s][0],'fs806423','387'}
+    feitos('quebra','laminado',15,[cede(0),cede(1),cede(2)],4,0,'cede e fica pendurado: sem chuva de caco',4)
+def garrafa():
+    A=piscina([('fs416288',[.26,.43]),('fs135039',[.10,.28])])+piscina(['fs253337'],lambda m,p,d:p>-34 and d>.2)
+    B=piscina(['fs253337'],lambda m,p,d:p>-28)+piscina([('fs135039',[.10]),('fs416288',[.26])])+piscina(['fs698783'],lambda m,p,d:p>-26);O=[('fs698783',15.2,.4,0),('fs698783',8.31,.4,0),('fs698783',10.71,.4,0),('fs397597',2.16,.18,0)]
+    toca('garrafa',.4,A,B,O,{1:(1.03,.05,.06,15000,-10,1.1,2500,.05,0),2:(1.,.08,.10,16000,-7,1.0,2500,.07,0),3:(.96,.11,.15,17000,-3,.95,2600,.10,2),4:(.9,.15,.22,18000,0,.88,2800,.13,3)},24,nota='garrafas de verdade no concreto; forca 4 ainda e a garrafa inteira')
+    feitos('quebra','garrafa',.4,[(pega(k,a,d,1,60),{k}) for k,a,d in (('fs607910',2.82,2.0),('fs607910',6.18,1.9),('fs212698',.51,1.8))],4,0,'garrafa quebrando no concreto',1)
+    arrasto('garrafa','arrasta',.1,nivela(tecido([('fs511784',a,a+.24) for a in (2.29,2.97,3.77)]+[('fs607910',3.15,4.0),('fs607910',6.75,7.4)],6,13,900,16000,.95),.5),-15,{'fs511784','fs607910'},'cacos de garrafa empurrados')
+    arrasto('garrafa','rola',.4,nivela(tecido([('fs805564',.2,1.6),('fs698783',.5,1.7),('fs698783',8.3,9.0),('fs698783',19.3,20.2)],6,14,150,14000,1.),.6),-12,{'fs805564','fs698783'},'garrafa rolando')
+def madeira():
+    A=piscina(['516'],lambda m,p,d:p>-24)+piscina(['fs211450'],lambda m,p,d:p>-29)+piscina(['fs343164'],lambda m,p,d:p>-30)+piscina([('fs369711',[.02])]);B=piscina(['516'],lambda m,p,d:p>-14)+piscina(['fs211450'],lambda m,p,d:p>-18)+piscina([('fs343164',[1.34]),('fs369711',[.02]),('fs391961',[.15,1.12]),('fs146805',[.45])])
+    Q=[('fs66777',.01),('fs66778',.02),('fs66779',.01),('fs66780',.01),('fs500901',.37),('fs500901',.57)]
+    toca('madeira',6,A,B,[('fs211450',9.75,.4,0),('fs211450',1.22,.3,0),('fs500901',.1,.27,0),('516',8.76,.34,0)],{1:(1.1,.04,.06,6000,-14,1.1,500,.04,0),2:(1.,.05,.09,7000,-9,1.0,450,.06,2),3:(.9,.07,.14,8000,-5,.9,400,.09,4),4:(.78,.10,.20,9500,-3,.75,360,.12,6)},25,nota='cadeira, porta e tabua reais',extra=lambda f,i,g:[] if f<4 else [(.004,-7,pega(*c,.2,.85,300,None,.06),c[0]) for c in (g.choice(Q),)])
+    def q(a,b,c):L=[(0,0,pega(*Q[a],1.1,.9,50,None,.35)),(.05,-4,pega(*Q[b],.8,.85,80,None,.2)),(.14,-7,pega(*Q[c],.8,1,150,None,.2)),(0,-4,pega('fs211450',1.22,.4,.7,28,400,.12))]+[(t,-14,pega('516',x,.25,1.5,200,6000,.05)) for t,x in ((.38,4.12),(.52,4.49),(.71,12.66))];return junta(*L),{Q[a][0],Q[b][0],Q[c][0],'fs211450','516'}
+    feitos('quebra','madeira',6,[q(0,4,3),q(1,2,5),q(2,1,4)],4,0,'engradado de madeira arrebentando, com as ripas caindo',4)
+    arrasto('madeira','arrasta',6,nivela(tecido([('fs188204',4.05,5.5),('fs188204',6.1,7.6),('fs188204',.6,2.),('fs146805',.5,1.3)],6,5,60,8000,.9)),-9,{'fs188204','fs146805'},'cadeira e bau arrastados')
+    arrasto('madeira','rola',6,rolada(piscina(['516'],lambda m,p,d:p>-17)+piscina([('fs369711',[.02])]),.8,5.6,9,.95,.06,4500,3),-11,{'516','fs369711'},'toques reais no compasso de uma volta',x=0)
+def papelao():
+    A=piscina(['fs465451','fs346169'],lambda m,p,d:p>-33)+piscina(['fs376666'],lambda m,p,d:p>-30)+piscina([('fs364740',[.21])]);B=piscina(['fs465451','fs346169'],lambda m,p,d:p>-17)+piscina(['fs376666'],lambda m,p,d:p>-21)+piscina([('fs364736',[.01,.30])]);a=lambda k,x,d:(k,x,d)
+    toca('papelao',1,A,B,[('fs376666',4.68,.3,0),('fs376666',6.14,.4,0),('fs491094',6.61,.4,0)],{1:(1.08,.03,.05,5000,-12,1.1,450,.05,0),2:(1.,.04,.08,6000,-8,1.0,400,.07,1),3:(.92,.05,.12,7000,-4,.9,360,.09,3),4:(.82,.07,.18,8000,-2,.8,330,.12,5)},26,nota='caixa de papelao caindo')
+    feitos('amassa','papelao',1,[(junta((0,0,pega('fs465451',8.59,.4,.85,40,5000,.1)),(.03,-3,pega('fs364738',x,d,.7,150,6000,exato=False))),{'fs465451','fs364738'}) for x,d in ((.38,.6),(1.25,.9),(2.6,1.2))],3,-7,'papelao cedendo',3)
+    feitos('quebra','papelao',1,[(pega('fs364739',.06,.42,.85,60),{'fs364739'}),(pega('fs364738',.80,.9,1,60,exato=False),{'fs364738'}),(pega('fs364738',1.26,.7,.9,60,exato=False),{'fs364738'})],4,-5,'papelao rasgando',2)
+    arrasto('papelao','arrasta',1,nivela(tecido([('fs326045',3.9,4.9),('fs326045',2.3,3.4),('fs326045',5.2,20)],7,6,60,8000,1.),.5),-12,{'fs326045'},'caixa com peso arrastada')
+def saco():
+    A=piscina(['fs213912'],lambda m,p,d:p>-24)+piscina(['1523'],lambda m,p,d:p>-41)+piscina(['fs118619'],lambda m,p,d:p>-28);B=piscina(['fs213912'],lambda m,p,d:p>-12)+piscina(['fs118619'],lambda m,p,d:p>-20)+piscina([('1523',[.73])]);X=[('fs416845',.48),('fs151216',.47),('fs416845',.18),('fs151216',1.01)];Z=[('fs783771',t) for t in (.6,1.92,2.15)]
+    toca('saco',6,A,B,[('fs213912',t,.4,0) for t in (7.87,12.9,18.41)],{1:(1.1,.04,.07,3500,-6,1.1,300,.07,0),2:(1.,.05,.10,4000,-2,1.0,280,.10,2),3:(.92,.06,.15,4500,0,.9,260,.14,3),4:(.82,.08,.22,5000,1,.8,240,.19,5)},27,nota='saco cheio caindo, plastico por fora e miolo de lixo',extra=lambda f,i,g:[(.01,-15+f,pega(*c,.35,.9,600,9000,.1,exato=False),c[0]) for c in (g.choice(X),)]+[(.02,-20+2*f,pega(*g.choice(Z),.3,.85,200,3500,.08),'fs783771')])
+    feitos('amassa','saco',6,[(junta((0,0,pega('fs213912',t,.5,.9,28,1500,.15)),(.03,-6,pega('fs416845',x,d,.8,200,7000,exato=False)),(.05,-9,pega('fs783771',z,.5,.8,150,3000,.2))),{'fs213912','fs416845','fs783771'}) for t,x,d,z in ((7.87,.4,.6,.6),(12.9,3,.9,1.92),(18.41,8,1.2,2.15))],3,-7,'saco de lixo esmagado',3)
+    arrasto('saco','arrasta',6,nivela(tecido([('fs268909',.7,1.6),('fs268909',2.4,11)],7,7,60,6500,.85),.5),-12,{'fs268909'},'saco pesado arrastado')
+def borracha():
+    T=(['fs36792'] if os.path.exists(F_+'fs36792.ogg') else [])+(['fs36790'] if os.path.exists(F_+'fs36790.ogg') else [])
+    B=(piscina(T) if T else [])+[('fs62532',t,.4,0) for t in (10.70,14.77,14.99)]+[('fs173598',.04,.24,0),('fs805167',1.91,.2,0),('fs805167',1.48,.2,0),('fs805167',.07,.25,0),('fs187136',.33,.4,0)]
+    toca('borracha',10,B,B,[SOCO[0],SOCO[2],SOCO[4]]+[('fs62532',14.77,.3,0)],{1:(1.15,.02,.05,1600,-6,1.1,260,.06,0),2:(1.,.022,.08,2000,-3,1.0,240,.08,2),3:(.88,.025,.12,2400,0,.85,220,.11,4),4:(.75,.03,.17,2800,1,.7,200,.15,6)},28,nota='pneu no buraco, sola e baque surdo'+('' if T else '; nao achei pneu caindo em CC0'))
+    arrasto('borracha','arrasta',10,nivela(tecido([('163',.6,5.),('163',6,11.)],7,8,90,6000,.8),.5),-10,{'163'},'borracha raspando')
+    arrasto('borracha','rola',10,rolada([(k,t,d,p) for k,t,d,p in B[-7:]],.9,6.3,5,.95,.06,1600,3,seco=.02)+.12*np.resize(nivela(fil(le('163')[int(.6*S):int(6*S)],80,1800)),int(6.3*S)),-10,{'fs62532','fs173598','fs805167','fs187136','163'},'pneu solto rolando: toques reais no compasso de uma volta',x=0)
 def resumo():
     M=sorted({f['material'] for f in FICHA})
     for m in M:
@@ -138,7 +196,7 @@ def salva():
     for k in sorted(U):
         a,n=k.split(':');t,u=(FS[n],f'https://freesound.org/s/{n}/') if a=='FS' else (B[n]+' by '+('cecilegatina' if n=='628' else 'Joseph Sardin'),f'https://bigsoundbank.com/detail-{int(n):04d}.html');T.append(f'- [{t}]({u}), {"Freesound" if a=="FS" else "BigSoundBank"}, CC0: {", ".join(sorted(U[k]))}')
     c=F_+'../CREDITOS.md';o=open(c).read().split('\n<!-- materiais -->')[0].rstrip('\n');open(c,'w').write(o+'\n'+'\n'.join(T)+'\n')
-TODOS=['chapa','plastico_duro','ferro','temperado']
+TODOS=['chapa','plastico_duro','ferro','temperado','plastico_mole','borracha','lata','laminado','garrafa','madeira','papelao','saco']
 if __name__=='__main__':
     for m in sys.argv[1:] or TODOS:globals()[m]()
     resumo()

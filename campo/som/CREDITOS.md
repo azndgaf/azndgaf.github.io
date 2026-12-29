@@ -820,54 +820,117 @@ Todos os arquivos foram cortados, limpos, nivelados e, em alguns casos, somados.
 ## Banco de materiais (`arquivos/material/`)
 Tudo CC0. Gerado por `oficina/materiais.py`; o que cada arquivo usa esta em `arquivos/material/material.json`.
 
-- [Can that are crushed by Joseph Sardin](https://bigsoundbank.com/detail-0118.html), BigSoundBank, CC0: chapa
+- [Can that are crushed by Joseph Sardin](https://bigsoundbank.com/detail-0118.html), BigSoundBank, CC0: chapa, lata
+- [Garbage bag in container by Joseph Sardin](https://bigsoundbank.com/detail-1523.html), BigSoundBank, CC0: saco
+- [Straw broom by Joseph Sardin](https://bigsoundbank.com/detail-0163.html), BigSoundBank, CC0: borracha
 - [Fall 2 sheet steel bars #1 by Joseph Sardin](https://bigsoundbank.com/detail-1776.html), BigSoundBank, CC0: ferro
 - [Fall 2 sheet steel bars #3 by Joseph Sardin](https://bigsoundbank.com/detail-1778.html), BigSoundBank, CC0: ferro
+- [Cracking ice #1 by Joseph Sardin](https://bigsoundbank.com/detail-2205.html), BigSoundBank, CC0: laminado
+- [Cracking ice #2 by Joseph Sardin](https://bigsoundbank.com/detail-2206.html), BigSoundBank, CC0: laminado
+- [Cracking ice #3 by Joseph Sardin](https://bigsoundbank.com/detail-2207.html), BigSoundBank, CC0: laminado
+- [Cracking ice #4 by Joseph Sardin](https://bigsoundbank.com/detail-2208.html), BigSoundBank, CC0: laminado
 - [Iron bar falls #2 by Joseph Sardin](https://bigsoundbank.com/detail-0235.html), BigSoundBank, CC0: ferro
 - [Metal barrier: Closure #1 by Joseph Sardin](https://bigsoundbank.com/detail-2358.html), BigSoundBank, CC0: ferro
 - [Metal barrier: Closure #2 by Joseph Sardin](https://bigsoundbank.com/detail-2359.html), BigSoundBank, CC0: ferro
+- [Tin can #1 by Joseph Sardin](https://bigsoundbank.com/detail-0246.html), BigSoundBank, CC0: lata
 - [Plastic cover #1 by Joseph Sardin](https://bigsoundbank.com/detail-2895.html), BigSoundBank, CC0: plastico_duro
 - [Plastic cover #3 by Joseph Sardin](https://bigsoundbank.com/detail-2897.html), BigSoundBank, CC0: plastico_duro
 - [Plastic cover #4 by Joseph Sardin](https://bigsoundbank.com/detail-2898.html), BigSoundBank, CC0: plastico_duro
 - [Plastic cover #5 by Joseph Sardin](https://bigsoundbank.com/detail-2899.html), BigSoundBank, CC0: plastico_duro
 - [Plastic cover #6 by Joseph Sardin](https://bigsoundbank.com/detail-2900.html), BigSoundBank, CC0: plastico_duro
 - [Plastic cover #8 by Joseph Sardin](https://bigsoundbank.com/detail-2902.html), BigSoundBank, CC0: plastico_duro
+- [A Mirror Explodes by Joseph Sardin](https://bigsoundbank.com/detail-0387.html), BigSoundBank, CC0: laminado
+- [Wooden chair falling on carpet by Joseph Sardin](https://bigsoundbank.com/detail-0516.html), BigSoundBank, CC0: madeira
+- [Plastic tube by cecilegatina](https://bigsoundbank.com/detail-0628.html), BigSoundBank, CC0: plastico_mole
+- [Plastic cup falling by Joseph Sardin](https://bigsoundbank.com/detail-0630.html), BigSoundBank, CC0: plastico_mole
 - [Metal filing cabinet by Joseph Sardin](https://bigsoundbank.com/detail-0773.html), BigSoundBank, CC0: chapa
-- [Plastic bottle crushed #4 by Joseph Sardin](https://bigsoundbank.com/detail-0846.html), BigSoundBank, CC0: plastico_duro
+- [Plastic bottle crushed #2 by Joseph Sardin](https://bigsoundbank.com/detail-0776.html), BigSoundBank, CC0: plastico_mole
+- [Plastic bottle crushed #3 by Joseph Sardin](https://bigsoundbank.com/detail-0777.html), BigSoundBank, CC0: plastico_mole
+- [Plastic bottle crushed #4 by Joseph Sardin](https://bigsoundbank.com/detail-0846.html), BigSoundBank, CC0: plastico_duro, plastico_mole
 - [Metal Chair Scraping Concrete Basement Floor.aif by RutgerMuller](https://freesound.org/s/104351/), Freesound, CC0: chapa
 - [Thin Metal Pipe Falling on Concrete in Basement.aif by RutgerMuller](https://freesound.org/s/104353/), Freesound, CC0: ferro
 - [Metal Pipe Scraped on Concrete in Basement.aif by RutgerMuller](https://freesound.org/s/104361/), Freesound, CC0: ferro
+- [trash chute.WAV by krb21](https://freesound.org/s/118619/), Freesound, CC0: saco
 - [plastic bucket drop.wav by N.A.N.I.](https://freesound.org/s/128618/), Freesound, CC0: plastico_duro
 - [metal pipe foley.wav by Alternicity](https://freesound.org/s/133101/), Freesound, CC0: ferro
 - [Item Falling (Plastic).mp3 by EchoCinematics](https://freesound.org/s/133978/), Freesound, CC0: plastico_duro
+- [Glass Bottle Clink by twohoursago](https://freesound.org/s/135039/), Freesound, CC0: garrafa
+- [Wood Chest Slid.3.wav by kforetek](https://freesound.org/s/146805/), Freesound, CC0: madeira
+- [Crumpling Plastic by OwlStorm](https://freesound.org/s/151216/), Freesound, CC0: plastico_mole, saco
 - [Plastic Hit 1.wav by bellick](https://freesound.org/s/151470/), Freesound, CC0: plastico_duro
 - [Clank Car Crash Collision by qubodup](https://freesound.org/s/151624/), Freesound, CC0: ferro
-- [Crushed Can.wav by husky70](https://freesound.org/s/157300/), Freesound, CC0: chapa
+- [Crushed Can.wav by husky70](https://freesound.org/s/157300/), Freesound, CC0: chapa, lata
+- [Plastic Bottle Hit by WarcakeStudios](https://freesound.org/s/173598/), Freesound, CC0: borracha, plastico_mole
+- [BodyFall.wav by 000600](https://freesound.org/s/187136/), Freesound, CC0: borracha
+- [Wooden chair, slide scrape on wood floor.wav by SpliceSound](https://freesound.org/s/188204/), Freesound, CC0: madeira
 - [BIN 13 kickig garbage can plastic variations.wav by martian](https://freesound.org/s/201503/), Freesound, CC0: plastico_duro
-- [Closing Car Door by Woodylein](https://freesound.org/s/213563/), Freesound, CC0: chapa, ferro, temperado
+- [Body Hitting Wooden Door by FlatHill](https://freesound.org/s/211450/), Freesound, CC0: madeira
+- [Breaking a glass bottle by dasebr](https://freesound.org/s/212698/), Freesound, CC0: garrafa
+- [Closing Car Door by Woodylein](https://freesound.org/s/213563/), Freesound, CC0: chapa, ferro, laminado, temperado
+- [DropBagOnWoodenFloor.wav by jakobhandersen](https://freesound.org/s/213912/), Freesound, CC0: saco
+- [Wine bottles clinking on a concrete floor by jmayoff](https://freesound.org/s/253337/), Freesound, CC0: garrafa
 - [metal thud by zaneclampett](https://freesound.org/s/263620/), Freesound, CC0: chapa
+- [dragging.WAV by caoimhe_s1](https://freesound.org/s/268909/), Freesound, CC0: saco
 - [Metal Hit 2  by dslrguide](https://freesound.org/s/321482/), Freesound, CC0: ferro
+- [cardboard box.wav by Freeman213SG](https://freesound.org/s/326045/), Freesound, CC0: papelao
+- [plastic cup falling onto floor.mp3 by BillsFilms](https://freesound.org/s/330735/), Freesound, CC0: plastico_mole
+- [Wood Crash.mp3 by benjaminpotter](https://freesound.org/s/343164/), Freesound, CC0: madeira
+- [Cardboard Box Drop.wav by VSokorelos](https://freesound.org/s/346169/), Freesound, CC0: papelao
 - [Rolling Metal by VincentBikeRider](https://freesound.org/s/362452/), Freesound, CC0: ferro
+- [equip-item-handle-cardboard-box.wav by newagesoup](https://freesound.org/s/364736/), Freesound, CC0: papelao
+- [rip-tear-cardboard-box-slowly.wav by newagesoup](https://freesound.org/s/364738/), Freesound, CC0: papelao
+- [quick-rip-tear-cardboard-box.wav by newagesoup](https://freesound.org/s/364739/), Freesound, CC0: papelao
+- [open-cardboard-box-compartment.wav by newagesoup](https://freesound.org/s/364740/), Freesound, CC0: papelao
+- [Hit Impact by Mrguff](https://freesound.org/s/369711/), Freesound, CC0: madeira
+- [BOXES FALLING.wav by Alex_hears_things](https://freesound.org/s/376666/), Freesound, CC0: papelao
 - [Dropping Metal on Concrete by deleted_user_7146007](https://freesound.org/s/383458/), Freesound, CC0: ferro
-- [Car Door Open and Close 02.wav by DCPoke](https://freesound.org/s/387982/), Freesound, CC0: chapa, ferro
-- [Glass Clink by Nightflame](https://freesound.org/s/397597/), Freesound, CC0: temperado
+- [Car Door Open and Close 02.wav by DCPoke](https://freesound.org/s/387982/), Freesound, CC0: chapa, ferro, laminado
+- [wood destruction by ssierra1202](https://freesound.org/s/391961/), Freesound, CC0: madeira
+- [Glass Clink by Nightflame](https://freesound.org/s/397597/), Freesound, CC0: garrafa, temperado
+- [Plastic cup dropping by oztrum](https://freesound.org/s/401773/), Freesound, CC0: plastico_mole
 - [Transport truck roll up door open - close edited.wav by douglasbruce@look.ca](https://freesound.org/s/403715/), Freesound, CC0: chapa
-- [Metal scrape 1.wav by BehanSean](https://freesound.org/s/422431/), Freesound, CC0: ferro
+- [Empty Beer Bottles Clinking, Clanking.wav by Fugeni](https://freesound.org/s/416288/), Freesound, CC0: garrafa
+- [Crinkling Plastic Water Bottle.wav by tonsil5](https://freesound.org/s/416845/), Freesound, CC0: plastico_mole, saco
+- [Metal scrape 1.wav by BehanSean](https://freesound.org/s/422431/), Freesound, CC0: ferro, lata
+- [metal scrape 2.wav by BehanSean](https://freesound.org/s/422437/), Freesound, CC0: lata
 - [Steel, hollow pipe on concrete, Indoor, 8 impacts.wav by Bibow](https://freesound.org/s/426849/), Freesound, CC0: ferro
 - [trash can plastic bin kick over angrily and bounce on pavement gritty garbage fall out.wav by kyles](https://freesound.org/s/450810/), Freesound, CC0: plastico_duro
+- [Rolling Can by leonelmail](https://freesound.org/s/461692/), Freesound, CC0: lata
+- [foley_Cardboard Box Drop.wav by ittou](https://freesound.org/s/465451/), Freesound, CC0: papelao
 - [Impact: Metal 1 by Sheyvan](https://freesound.org/s/475221/), Freesound, CC0: chapa
 - [R09-01-Metal Door Slam.wav by craigsmith](https://freesound.org/s/483191/), Freesound, CC0: chapa, ferro
+- [Cardboard Box Table.wav by FlirtFM](https://freesound.org/s/491094/), Freesound, CC0: papelao
+- [Wood Crate Destory 2 by Bertsz](https://freesound.org/s/500901/), Freesound, CC0: madeira
 - [Small Plastic Break Sounds SFX.wav by knoptop](https://freesound.org/s/504585/), Freesound, CC0: plastico_duro
 - [Metallic / mechanical sound (Clings and Clangs) by Breviceps](https://freesound.org/s/505669/), Freesound, CC0: ferro
-- [walking_broken_glass.wav by jerry.berumen](https://freesound.org/s/511784/), Freesound, CC0: temperado
+- [walking_broken_glass.wav by jerry.berumen](https://freesound.org/s/511784/), Freesound, CC0: garrafa, temperado
 - [kettlebell concrete drag metal rock stone earth.wav by rsellick](https://freesound.org/s/545562/), Freesound, CC0: chapa, ferro
+- [can-drop-05.wav by cyoung510](https://freesound.org/s/548243/), Freesound, CC0: lata
+- [can-drop-10.wav by cyoung510](https://freesound.org/s/548244/), Freesound, CC0: lata
+- [can-drop-09.wav by cyoung510](https://freesound.org/s/548245/), Freesound, CC0: lata
+- [can-drop-13.wav by cyoung510](https://freesound.org/s/548247/), Freesound, CC0: lata
+- [can-drop-11.wav by cyoung510](https://freesound.org/s/548249/), Freesound, CC0: lata
 - [Bending Metal by NachtmahrTV](https://freesound.org/s/556714/), Freesound, CC0: chapa
 - [Metal pipe being dropped.mp3 by Anzbot](https://freesound.org/s/562162/), Freesound, CC0: ferro
 - [Breaking glass.mp3 by the_epic1357](https://freesound.org/s/591069/), Freesound, CC0: temperado
-- [kicking car window and breaking glass.wav by vestibule-door](https://freesound.org/s/669718/), Freesound, CC0: temperado
-- [crushing empty plastic water bottle by hand - 3 by FOSSarts](https://freesound.org/s/762416/), Freesound, CC0: plastico_duro
-- [crushing empty plastic water bottle by hand - 4 by FOSSarts](https://freesound.org/s/762417/), Freesound, CC0: plastico_duro
+- [Glass Bottle Breaking by IENBA](https://freesound.org/s/607910/), Freesound, CC0: garrafa
+- [Car hitting pot hole.wav by bsumusictech](https://freesound.org/s/62532/), Freesound, CC0: borracha
+- [cans falling.m4a by davidnz](https://freesound.org/s/649184/), Freesound, CC0: lata
+- [Scraping metal 004.wav by shpira](https://freesound.org/s/656203/), Freesound, CC0: lata
+- [Crate Break 1.wav by kevinkace](https://freesound.org/s/66777/), Freesound, CC0: madeira
+- [Crate Break 2.wav by kevinkace](https://freesound.org/s/66778/), Freesound, CC0: madeira
+- [Crate Break 3.wav by kevinkace](https://freesound.org/s/66779/), Freesound, CC0: madeira
+- [Crate Break 4.wav by kevinkace](https://freesound.org/s/66780/), Freesound, CC0: madeira
+- [kicking car window and breaking glass.wav by vestibule-door](https://freesound.org/s/669718/), Freesound, CC0: laminado, temperado
+- [Glass Bottle Spins And Rolls by mincedbeats](https://freesound.org/s/698783/), Freesound, CC0: garrafa
+- [aluminium food can knocked over - 1 by FOSSarts](https://freesound.org/s/761706/), Freesound, CC0: lata
+- [crushing empty plastic water bottle by hand - 3 by FOSSarts](https://freesound.org/s/762416/), Freesound, CC0: plastico_duro, plastico_mole
+- [crushing empty plastic water bottle by hand - 4 by FOSSarts](https://freesound.org/s/762417/), Freesound, CC0: plastico_duro, plastico_mole
+- [Small recycle bin foley by SmeckoGeck](https://freesound.org/s/783771/), Freesound, CC0: saco
 - [slide.wav by j1987](https://freesound.org/s/79389/), Freesound, CC0: plastico_duro
-- [Car Door by Ultra-Edward](https://freesound.org/s/819669/), Freesound, CC0: chapa, ferro, temperado
-- [Car Doors Opening and Unlocking by justamudkip](https://freesound.org/s/840870/), Freesound, CC0: chapa, ferro
+- [Car door open by mrspivey](https://freesound.org/s/805167/), Freesound, CC0: borracha
+- [Glass bottle rolling 3 by giddster](https://freesound.org/s/805564/), Freesound, CC0: garrafa
+- [Car windshield crack by Sanderboah](https://freesound.org/s/806423/), Freesound, CC0: laminado
+- [Car Door by Ultra-Edward](https://freesound.org/s/819669/), Freesound, CC0: borracha, chapa, ferro, laminado, temperado
+- [Car Doors Opening and Unlocking by justamudkip](https://freesound.org/s/840870/), Freesound, CC0: borracha, chapa, ferro
 - [Iron Clang.wav by Unstableuranium](https://freesound.org/s/98867/), Freesound, CC0: ferro
