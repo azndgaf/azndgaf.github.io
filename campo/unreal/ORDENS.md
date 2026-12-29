@@ -89,6 +89,12 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 5. **Câmera:** atrás e no banco (tecla V). Atrasa um pouco na curva, abre devagar com a velocidade, não treme.
 6. **Som:** motor, pneu, batida e buzina de `campo/som/arquivos`. Buzina sai do carro certo, com distância e eco da rua, e **para quando o dedo solta**. Nada de buzinaço sem motivo.
 
+**Parte B: FEITA, aprovada.** 13,3 s, 164 km/h, 44 m e 0,80 g contra os alvos: impecável, e o esqueleto com mola de verdade é o que faltava ao outro jogo. **Agora vá direto aos consertos abaixo.** O que as suas fotos ainda entregam, para corrigir junto com o item 2:
+- **Farol são três discos brancos chapados.** Só o miolo da lâmpada estoura; o refletor em volta aparece, com a lente por cima. O facho nasce na lâmpada, não no para-lama, e abre em leque no asfalto molhado.
+- **Pneu marrom e fosco.** Borracha é quase preta (0,02), e molhada brilha. Use o pneu de `materiais/detalhe`.
+- **Capô amassado é uma tampa reta levantada.** Ele dobra no meio, em V, com vinco e tinta trincada na dobra.
+- **Chão da batida preto demais** ao lado do carro: falta a luz da loja rebater ali. E a chuva dentro da cabine: use a caixa do carro como abrigo.
+
 **CONSERTOS DO VICTOR (29/12, 2h). Faça assim que a parte B estiver no ar, antes da C.** Ele estava olhando a sua tela e viu cinco coisas. **Publique cada uma quando ficar pronta.** Os nomes de comando abaixo valem até a 5.8 que se conhece: confira na 5.9 antes de usar.
 
 **1. Está tudo piscando** (asfalto, luz e grade de sacada). É a mais urgente. Ache a causa medindo, não no olho: câmera parada, chuva desligada, 12 quadros seguidos, e veja onde a imagem muda de um para o outro. Desligue um suspeito por vez e anote qual resolveu.
