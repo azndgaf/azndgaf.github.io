@@ -1,0 +1,26 @@
+# Emoção nas vozes (Victor, 28/12: "a do principal chega a ser triste de tanta expressão que falta")
+
+## O que estava errado, medido
+- **As 544 falas dos dois protagonistas foram mandadas sem nenhuma marca de emoção.** Só 41 têm ponto de exclamação. O modelo leu, não atuou.
+- **O ajuste de estabilidade nunca foi mexido.** No padrão, ele segura a interpretação; baixo, solta.
+- **Cada fala foi gravada sozinha, sem cena.** "Calma" dito a um amigo e a um cara armado saíram iguais.
+- **A voz dele é de narração sussurrada**, rouca e soprada: na medida, é a menos limpa do elenco e a que tem menos parte cantada. Boa para pensamento, difícil para grito.
+- Pedir desculpa é o pior caso: 9 semitons de variação nele e 7,5 nela, contra 13 a 15 na rua.
+
+## A regra nova
+1. **Toda fala tem cena:** quem ouve, o que ele quer, o que acabou de acontecer. Vai no texto, em marca curta: `[low, threatening]`, `[out of breath]`, `[half laughing]`.
+2. **Estabilidade entre 0,20 e 0,35** para emoção; 0,5 só para fala neutra. `ajuste` agora existe na fila.
+3. **Fala de gente:** interrompe, engole sílaba, respira, ri no meio. Reticências e quebra valem mais que exclamação.
+4. **Três tomadas da fala importante** (`toma: 1, 2, 3`), e fica a melhor.
+5. **Medida que reprova:** variação de tom abaixo de 10 semitons em fala com emoção, ou grito que não sobe pelo menos 4 semitons sobre a voz normal da pessoa.
+6. O jogo casa o volume e o corpo: grito com veia, sussurro perto do ouvido. Voz boa em boneco parado também parece morta.
+
+## O crédito que resta: 12.356, até 04/01, 15h
+| O quê | Créditos |
+|---|---|
+| Fila 9: teste de emoção, 8 cenas em 4 vozes | ~1.100 |
+| Protagonistas: as 150 falas que mais se ouvem, de cada um, dirigidas | ~5.500 |
+| **Capítulo 1 da história**, escrito até 02/01 | ~4.500 |
+| Folga para regravar | ~1.200 |
+
+**Suspensas até segunda ordem:** efeitos do Som (6.880), fila 3 e fila 6. Efeito tem acervo livre; voz de protagonista não tem.
