@@ -954,7 +954,6 @@ Tudo CC0. Gerado por `oficina/materiais.py`; o que cada arquivo usa esta em `arq
 ## Motores em avaliação (`arquivos/motor-candidatas/`), ainda fora do jogo
 
 - [Car acceleration.mp3 by han1](https://freesound.org/s/19024/), CC BY 4.0: mazda-323
-- [Renault Twingo (2002), Sound Effects HD Indie Studios](https://commons.wikimedia.org/wiki/File:Renault_Twingo_(2002)_-_engine_and_exhaust_sound_(YouTube_1iwuiuqE2QY).opus), CC BY 3.0: renault-twingo
 - [Suzuki Swift 1.3, Highr Revs](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus), CC BY 3.0: suzuki-swift
 
 <!-- mixa e porta -->

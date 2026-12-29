@@ -3,7 +3,6 @@ import json,base64,subprocess,glob,os,numpy as np
 R='/home/claude/azndgaf.github.io/campo/som/';D=R+'fonte/credito/';O=R+'arquivos/motor-candidatas/';os.makedirs(O,exist_ok=True);S=48000
 b=lambda p:base64.b64encode(open(p,'rb').read()).decode()
 M=[('mazda-323','fs19024.ogg',2.5,'Mazda 323, 1.5','Microfone dentro do cofre, carro andando e trocando marcha.',['Com carga: sim','De perto: sim, no cofre','Vai até perto de 3.300 giros (estimado)','51 segundos ao todo, em duas gravações'],'han1, Freesound, crédito (CC BY 4.0)','https://freesound.org/s/19024/'),
-('renault-twingo','cm-Renault-Twingo*',9.4,'Renault Twingo 2002, 58 cv','Carro parado, com aceleradas.',['Com carga: não','De perto: parece, mas o autor não diz onde estava o microfone','24 segundos aproveitáveis'],'Sound Effects HD Indie Studios, pelo Wikimedia Commons, crédito (CC BY 3.0)','https://commons.wikimedia.org/wiki/File:Renault_Twingo_(2002)_-_engine_and_exhaust_sound_(YouTube_1iwuiuqE2QY).opus'),
 ('suzuki-swift','cm-Suzuki-Swift-engine*',19.5,'Suzuki Swift, 1.3','Escape original, carro parado, giro alto.',['Com carga: não','De perto: no escape, segundo o título','17 segundos aproveitáveis'],'Highr Revs, pelo Wikimedia Commons, crédito (CC BY 3.0)','https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus')]
 C=[]
 for k,f,t,n,d,L,a,u in M:
