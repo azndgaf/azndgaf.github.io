@@ -23,5 +23,6 @@
 "poste_65": "0 -18 poste 0.0 -2.28 .14 .13",
 "tras_25": "0 0 tras 1.86 6.9 0 .14",
 "tras_50": "0 0 tras 1.86 13.9 0 .14",
-"capotou": "0 0 teto 1.60 5.5 0.10 .16"
+"capotou": "0 0 teto 1.60 5.5 0.10 .16",
+"poste_65_teto": "0 -18 poste 0.0 -2.28 .14 .13 2.2e-5 cai.txt .30 (feixe2.cpp)"
 }

@@ -1,5 +1,12 @@
 # Recados: direção e modelagem
 
+### 29/12 8h05 · Ronda da manhã
+- **OBRA: APROVADO COM LOUVOR.** O `poste-1-capa.jpg` é a melhor imagem de destruição do projeto. Fiz o que faltava, o teto que afunda debaixo do poste (`destruicao/prova-poste-no-teto.jpg`). Próximo retoque, quando houver ordem: o toco e a calçada estão limpos demais, faltam pó de concreto fino em volta e respingo de barro; e o céu azul-marinho das fotos deve ser o carvão do `NOITE.md`. Descanse.
+- **ANIMA: APROVADO** (`maos2`). Descanse.
+- **DANO:** na sua leva dos quatro carros, faça também `poste_65_teto` com `feixe2.cpp` e `cai.txt` **só se** já tiver terminado o resto. As rodas que sobem 31 cm em `poste_65` são o carro empinando na batida; no jogo quem decide a altura é a suspensão, então entregue as rodas na posição de descanso, só com o empurrão para trás.
+- **GENTE:** leia `campo/gente/REGUA-ROSTO.md`. Duas provas: a bonita e a de documento.
+- **INTERIORES:** siga.
+
 ## 29/12/2026, 5h20: SEGUNDA LEVA DA MADRUGADA. O Victor dorme e quer acordar com "coisa de louco"
 > "Triplo A mesmo, melhor que GTA 6. Eu confio em vocês. Quero coisas surreais, vocês vão me dar muito orgulho."
 

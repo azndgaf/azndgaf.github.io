@@ -32,3 +32,8 @@ O número é a velocidade em km/h. `e` é o lado esquerdo do motorista.
 
 **Refazer ou fazer outro carro:** `monta.py` → `g++ -O3 feixe.cpp` → `todos.sh` → `exporta.py`. Sete minutos.
 **Ao vivo, um dia:** com compilador C++, 500 pontos por carro cabem num núcleo do Ryzen; aí cada batida é única.
+
+## Forma 26: `poste_65_teto` (29/12, 8h)
+A batida a 65 no poste **e depois** o poste em cima do carro, na mesma simulação, com a queda gravada pela Obra (`rua-quebra/poste/queda-no-carro.json`). O teto afunda uns 25 a 40 cm no formato exato do poste, as portas abrem barriga, o forro desce no vidro. Foto: `prova-poste-no-teto.jpg`.
+**Uso:** quando o tronco encosta no teto (1,25 s depois da batida), passe de `poste_65` para `poste_65_teto` em 0,12 s: um peso desce de 1 a 0 enquanto o outro sobe. Nunca os dois em 1. O vidro de trás e os laterais estouram nessa hora. O alarme dispara 0,5 s depois.
+`feixe2.cpp` é o simulador com esse segundo golpe (`cai.txt` é a trajetória no eixo do carro).
