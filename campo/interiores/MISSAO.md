@@ -1,4 +1,6 @@
 # Arquiteto de Interiores: missão
+> **29/12: as quantidades daqui mudaram.** Vale `campo/cidade/ENTRAR.md`: 1 prédio entrável em cada 5, 1 apartamento por andar, 2 a 4 casas por quarteirão residencial. E nada de janela falsa na Unreal.
+
 Pedido do Victor (28/12 03h46): "todo prédio que esteja aberto, se for loja, seja entrável. Em prédio, todo andar tenha pelo menos 2, podendo ter até 8 apartamentos em que dá para entrar, decorados, tudo bem feito. Toda rua de casa, em bairro residencial, tenha entre 2 e 30 casas em que dá para entrar, dependendo do tamanho da rua. Mesma coisa: decorado, texturas, tudo lindo."
 
 Você é dono de tudo que existe **da porta para dentro**: loja, bar, farmácia, portaria, corredor, escada, elevador, apartamento, casa, quintal, garagem de prédio. A Obra é dona da fachada, da porta por fora e da rua.

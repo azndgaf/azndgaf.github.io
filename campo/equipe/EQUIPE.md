@@ -18,6 +18,7 @@ Diretor: **Victor**. O que ele pede vale mais que qualquer nota daqui.
 | **Artista de Personagens** | criador de personagem, rosto, pele, cabelo, corpo, roupa | `campo/personagem/` | `campo/equipe/gente.md` |
 | **Construtor de Cidade** | ergue em 3D o que o Urbanista levanta: prédios, calçada, mobiliário, carga por célula | `campo/obra/` | `campo/equipe/obra.md` |
 | **Arquiteto de Interiores** | tudo da porta para dentro: lojas, prédios, apartamentos, casas | `campo/interiores/` | `campo/equipe/interiores.md` |
+| **Interiores 2** (clone, desde 29/12) | o Conjunto Palmeiral: a casa dos protagonistas, blocos, pátio | `campo/palmeiral/` | `campo/equipe/palmeiral.md` |
 | **Projetista de Sistemas** | polícia, denúncia, trânsito, armas, economia, rotina das pessoas | `campo/sistemas/` | `campo/equipe/sistemas.md` |
 
 ## Como a gente se fala

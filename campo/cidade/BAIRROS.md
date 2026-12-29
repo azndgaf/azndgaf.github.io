@@ -4,7 +4,7 @@ Pedido do Victor, 29/12, 13h06. Completa `ENTRAR.md` (mistura 60/30/10, portas, 
 ## Como a ficha gera um lugar que faz sentido
 Quarteirão -> tipo de construção -> planta -> **morador** (quem, idade, renda, tempo na casa) -> móveis que essa pessoa teria -> marcas de uso -> o que acabou de acontecer -> 1 a 3 coisas únicas. **Nada é sorteado solto:** cada passo só escolhe entre o que o anterior permite. Se o sorteio der uma combinação sem sentido, refaz.
 
-| Ficha | Entorno do Ibirapuera | Morumbi | Conjunto habitacional | Heliópolis | Paraisópolis |
+| Ficha | Entorno do Ibirapuera | Morumbi | Conjunto Palmeiral | Heliópolis | Paraisópolis |
 |---|---|---|---|---|---|
 | **Construção** | casa grande de rua arborizada; prédio raro, largo, um apartamento por andar | mansão em terreno inclinado, condomínio murado, torre alta com varanda | blocos iguais de 4 a 5 andares sem elevador, casinhas geminadas, pátio e estacionamento no meio | tijolo aparente, laje, sobrado por cima de sobrado, viela; barraco só nas pontas | igual em técnica, mas em morro: escada, viela íngreme, vista das torres vizinhas |
 | **Rua** | larga, quieta, muro verde, guarita | curva, ladeira, muro alto, pouca gente a pé | quadra, varal, churrasqueira, carro velho na vaga | estreita, cheia, fio por cima, moto, comércio em toda porta | feira, ladeira, moto, laje com som |
@@ -34,4 +34,4 @@ Um shopping grande inspirado na região, **com nome nosso** (Marca decide), nunc
 Cada peça nova entra com: tipo de cômodo, bairros onde vale, faixa de renda, época, peso no sorteio, se é símbolo do bairro, se é única. Interiores faz as peças; Cidade, as fichas; Sistemas, o sorteio. **Meta por bairro:** 60 peças próprias, 6 plantas, 25 únicas. Só cresce o que passou na foto de perto.
 
 ## Ordem
-Esquina da demo -> prédio de teste -> primeiro bairro completo -> os outros. **Primeiro bairro: a decidir com o Victor.**
+Esquina da demo -> prédio de teste -> primeiro bairro completo -> os outros. **Primeiro bairro: Conjunto Palmeiral** (Victor, 29/12, 13h17). Já começou, com o Interiores 2.

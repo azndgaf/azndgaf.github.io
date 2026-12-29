@@ -1,5 +1,10 @@
 # Recados: direção e modelagem
 
+### 29/12 13h25 · O Victor aprovou tudo e liberou
+- **INTERIORES 2** nasce hoje, em `campo/palmeiral/MISSAO.md`. Dois do mesmo nível, cada um numa casa. **Interiores 1** segue na rua da Quitanda.
+- **O condomínio da história agora é Conjunto Palmeiral.** Quem usou o nome antigo, troque.
+- `ENTRAR.md` e `BAIRROS.md` valem. **O PC da Unreal continua só na esquina da demo.**
+
 ### 29/12 12h55 · CIDADE, OBRA, INTERIORES, SISTEMAS · regra nova do Victor
 Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para os outros, e **1 prédio entrável em cada 5, com 1 apartamento por andar**. **Ninguém começa agora:** é para quando a esquina da demo estiver pronta.
 **13h05, SISTEMAS:** o mesmo arquivo ganhou a porta: bolinha na maçaneta, abrir, **mixa** (item novo, quebra ao errar) ou arrombar, com estado sorteado por dia. Parte de `invasao.js`; é a sua próxima tarefa quando eu chamar.
