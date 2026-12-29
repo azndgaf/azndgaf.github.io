@@ -120,15 +120,16 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 
 **5. Cada coisa soa pelo que é:** `campo/som/MATERIAIS.md`. Um Material Físico por linha da tabela, ligado ao evento de colisão do Chaos, com uma MetaSound só que recebe material, força e massa. Comece com o que já existe em `arquivos/impacto/`, `batida/peca-cai` e `vidro`; o banco completo chega em `arquivos/material/`.
 
-**6. Entrar e sair do carro de verdade.** **ESPERE: o Victor reprovou o clipe `exporta/anima/` (mão torta). Não importe.** Faça agora só o que não depende dele: andar até a porta, porta abrindo **para fora** pela dobradiça, som, cancelar, câmera. O movimento virá de captura de gente de verdade, numa pasta local, que **nunca vai para o GitHub**; aviso aqui. O Victor olhou o teste e não viu animação nenhuma: hoje o F troca o boneco de lugar? **Se for isso, é este o conserto que mais muda o jogo.** Está pronta em `exporta/anima/` (`LEIA.md` e `carro.json`).
-   - Importe `carro-m.glb`, faça o IK Retargeter para o boneco atual e, depois, para o MetaHuman.
-   - **Apertou F:** ele anda até o ponto da porta (até 3 m, contornando o carro), e só então começa, ajustado com Motion Warping à maçaneta daquele carro. Porta abre pela curva do `carro.json`, no mesmo tempo da mão.
-   - **Mão por IK** no que o `contatos` diz: maçaneta, borda da porta, puxador, volante. Dirigindo, as duas no aro, acompanhando o giro.
-   - Som nos `eventos`: maçaneta, porta abre, **porta bate**, marcha. O carro balança na mola quando ele senta.
+**6. Entrar e sair do carro de verdade.** **ESPERE: o Victor reprovou o clipe que eu tinha mandado (mão torta); tirei do repositório.** Faça agora só o que não depende dele: andar até a porta, porta abrindo **para fora** pela dobradiça (use `pivos.porta_f_e` do `.json` do carro; a origem do nó no GLB fica no meio da porta e, girada ali, metade entra no carro), som, cancelar, câmera. O movimento virá de captura de gente de verdade, numa pasta local, que **nunca vai para o GitHub**; aviso aqui. O Victor olhou o teste e não viu animação nenhuma: hoje o F troca o boneco de lugar? **Se for isso, é este o conserto que mais muda o jogo.**
+   - **Apertou F:** ele anda até o ponto da porta (até 3 m, contornando o carro), e só então começa, ajustado com Motion Warping à maçaneta daquele carro. Porta abre no mesmo tempo da mão, até uns 62 graus.
+   - **Mão por IK** em cada apoio: maçaneta, borda da porta, puxador, volante. Dirigindo, as duas no aro, acompanhando o giro.
+   - Som em cada momento: maçaneta, porta abre, **porta bate**, marcha. O carro balança na mola quando ele senta.
    - **Pode cancelar:** andar para trás antes de sentar desiste. Perigo perto: versão a 1,35x, sem fechar a porta com calma.
    - Lado do passageiro bloqueado pela parede: entra pelo outro e passa por cima do banco, ou avisa. Nunca atravessa.
    - Andando a mais de 15 km/h, sair vira queda (corpo físico), não teletransporte.
    - **Pronto quando:** quatro quadros de fora e dois de dentro, no Tor Quintal, sem mão atravessando porta. Depois os outros quatro carros.
+
+**7. A Quitanda vai ser refeita por dentro** (o Victor achou quadrada). Não gaste tempo embelezando a atual. Só a luz, se sobrar: apague metade, deixe canto escuro e uma lâmpada quente na fruta.
 
 **Parte C, a bicicleta** (`exporta/bicicleta/`, leia o `LEIA.md`): troque as bicicletas simples da `40_rua` pela Magrela, em cinco cores, metade com cadeado. **F leva a que está solta**; com cadeado, não. Pedalar pode ficar para depois: por ora ela sai do lugar na mão dele.
 

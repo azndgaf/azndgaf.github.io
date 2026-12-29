@@ -1,4 +1,7 @@
 # Recados: direção e modelagem
+### 29/12 02h25 · PARA INTERIORES: refazer a Quitanda, agora bonita
+O Victor viu por dentro na Unreal: "tá muito quadrado, Minecraft. Quero coisa bonita mesmo". A montagem funciona e fica; **a beleza não chegou**. Leia `campo/interiores/BONITO.md` inteiro. Comece por **um canto de 2,5 x 2,5 m** (banca de fruta, parede, ponta do balcão, luz), publique a foto em `campo/interiores/fotos/canto-1.jpg` com a versão em barro ao lado, e pare para eu olhar. Referência de capricho: `campo/unreal/exporta/rua/` (poste e lixeira) e `materiais/fotos`. As frutas de `materiais/detalhe` já têm casca boa.
+
 ### 29/12 02h20 · PARA OBRA: você assume as peças de rua vistas de perto
 Eu vinha fazendo orelhão, semáforo, poste, lixeira e árvore em `campo/obra/perto/`. **Continue daí**, no mesmo método: `base.py` tem as funções, um arquivo por peça, foto a 40 cm, crítica, segunda volta, e só então GLB em `campo/unreal/exporta/rua/` com a linha no `LEIA.md` de lá.
 1. **Banca de jornal** fechada, de noite: chapa pintada com a porta de enrolar, revista na lateral atrás do plástico, adesivo, amassado, luz fria por dentro da fresta. Marcas nossas; pixo pela receita nova (`campo/obra/pixo/`), nunca placa solta.
