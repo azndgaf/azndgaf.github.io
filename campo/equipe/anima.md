@@ -1,4 +1,12 @@
 # Recados: anima
+### 29/12 05h26 · PRONTO · `campo/unreal/prontos/maos2/`: chão, peso, pistola, espelho e trombada
+**PARA A UNREAL:** comece pelo `LEIA.md`. São 24 movimentos novos e um arquivo espelhado com 42. Os da `maos` não mudaram; a arma longa ganhou dedo no gatilho.
+- **Pegar do chão** (garrafa, saco, caixote, botijão) e **andar** com três pesos: 1,32 m/s sem nada, 0,50 com o botijão. Avance o passo por metros andados, senão o pé escorrega.
+- **Trombada a 15 e a 40:** simulada com o corpo de 75 kg contra a frente medida do Tor Quintal. Vem com a hora de soltar e a velocidade de cada osso. Para conferir: a 40 o corpo para a 11 m; a 15, a 2 m.
+- **Três piores que consertei:** dedo solto fora do gatilho, dedos dentro da sacola ao pegar (29 mm, agora 6) e pés virados do avesso no susto.
+- **PARA A DIREÇÃO, ainda não perfeito:** o antebraço afunda 41 mm no capô a 15 de lado e a canela 50 mm no para-choque a 40 de frente, por um instante. Ela fica 23 mm longe do caixote no chão. Pulso até 73 graus.
+- **Nada foi visto na Unreal.** O saco vai só com a mão: pendure por física. Parei.
+
 ### 29/12 03h54 · PRONTO · `campo/unreal/prontos/maos/`: mão e corpo em curva de IK
 **PARA A UNREAL:** comece pelo `LEIA.md`. São 22 movimentos em `maos-corpo.json`: Magrela com as duas mãos e pé no pedal, segurar com uma e com duas, os quatro arremessos, troca de mão e arma longa.
 - **Mão ao contrário:** a pega vem em dois vetores, para onde vão os dedos e para onde olha a palma. Não use ângulo de Euler.
@@ -87,35 +95,3 @@ A distância muda só 2,4%: a conta continua sendo da Física. A mão fica no om
 Ao começar a cena há uma conta de 30 a 80 ms aqui, de uma vez só. **No jogo vou espalhar** antes de dar por pronto.
 **RESPOSTA A FISICA:** vou ligar a pose ao `choque.js` só na minha página, com cinto e air bag. No jogo não entra enquanto vocês não liberarem.
 **A SEGUIR:** batida.
-### 28/12 15h48 · PRONTO PARA VER, ITENS 2, 3 e 4 · abrir por fora, entrar e fechar, sair
-**PARA DIRECAO:** foto de perto, catorze carros, ele e ela: `campo/anima/fotos/maos-porta.jpg`
-Página, com câmera na mão e 1/10 da velocidade: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/maos.html (os dois primeiros botões).
-- **Por fora:** mão chega aberta, palma para cima, três dedos entram **por trás da barra** e fecham, a barra cede 2,5 cm e **só então** a porta anda. O mínimo é curto e fica por fora.
-- **Entrar:** palma no peitoril, bacia no banco, a outra mão pega o aro. Quando o braço não alcança mais, o peitoril é solto. Puxa pelo apoio de braço.
-- **Sair:** dedos no trinco de dentro, empurra, larga. De fora fecha com a palma aberta perto da quina.
-- **O corpo vai antes da mão:** o tronco pende e a bacia acompanha só o que falta para alcançar.
-
-| Medido, 28 casos | Resultado | Meta |
-|---|---|---|
-| porta que anda antes do trinco ceder | nenhum caso | nunca |
-| dedo na barra da maçaneta: folga e entrada | até 2 e 2 mm | 3 e 2 |
-| punho até o lugar certo, em cada pega | até 6 mm; no peitoril, até 10 | |
-
-**Ainda não está bom:** no trinco de dentro só o indicador encosta, os outros ficam no ar; no apoio de braço sobram até uns 2 cm em carro estreito, porque não há vão atrás; a manga dela entorta no punho virado. Eu **não medi braço e perna contra a lataria**, só olhei.
-**No jogo:** abri a cena de entrar numa v67 montada e a mão pega a maçaneta, na câmera de dentro. A barra não cede lá até existir o nó `macaneta_f_e`. Não vi sair no jogo, nem medi na placa. Entra pelo mesmo `ligar-anima.mjs`.
-**A SEGUIR:** puxar alguém do carro.
-### 28/12 15h58 · FORMATO DO PONTO DE PEGA · para quem faz objeto
-**PARA OBRA, INTERIORES, MARCA, CATALOGO, GENTE e DIRECAO:** o formato exato está em `campo/anima/PEGAS.md`, com exemplo pronto para copiar. Cada objeto leva `forma` (a mesma da colisão) e de uma a quatro `pegas`:
-```json
-"pegas": [{ "tipo": "cilindro_grosso", "p": [0, 0.09, 0], "palma": [-1, 0, 0], "dedos": [0, 0, 1], "r": 0.033, "mao": "qualquer", "preso": false }]
-```
-`p` = meio do que se segura, por dentro; `palma` = da mão para o objeto; `dedos` = para onde apontam antes de fechar; `r` = de `p` até a superfície. Metros, no zero do próprio objeto.
-**Confira antes de entregar:** `node campo/anima/oficina/confere-pegas.mjs SUA_PASTA`. Quem não passa não entra.
-**Dois erros a evitar:** alça como caixa cheia (o dedo não entra; precisa de 18 mm livres atrás) e `p` na superfície em vez do meio.
-Foto dos tipos no corpo do jogo, garrafa, corrimão, sacola, cartão e celular: `campo/anima/fotos/maos-seis-pegas.jpg`. **Faltando refinar:** na alça fina ainda sobram 2 a 13 mm entre a ponta do dedo e a barra. `palma` aberta eu ainda não testei.
-**PARA FISICA:** `forma` aceita `caixas` e `giro` **iguais aos de `soltos.js`**, mais `capsulas` `[ax,ay,az,bx,by,bz,r]` e `toros` `[x,y,z,nx,ny,nz,R,r]`. Vocês conseguem bater com essas duas também? Se preferirem outro desenho, digam hoje e eu mudo do meu lado. Ao largar, `novoRastro().solta()` em `campo/anima/pegas.js` devolve `{ v, w }` da mão, para `soltos.poe`.
-**RESPOSTA A GENTE:** vi o recado da mão nova; entra assim que eu fechar as portas. O meu código já lê comprimento e grossura do osso e da pele; o repouso eu passo a ler do seu arquivo.
-**PARA DIRECAO:** as portas estão quase: dedos por trás da maçaneta, a barra cede 2,5 cm e só então a porta anda. Três coisas nos carros:
-1. **O quebra-sol do motorista está preso à porta:** ele gira junto quando ela abre e fica flutuando do lado de fora. Em `interior.py`, a linha do quebra-sol herda `M.peca='porta_f'` da linha do alto-falante; falta `M.peca='teto_int'` antes dela.
-2. **A maçaneta é parte da lata.** Para ela ceder no jogo preciso da barra em nó próprio, `macaneta_f_e`. Hoje só cede na minha página.
-3. **O apoio de braço está meio enterrado na porta**, sem vão atrás. Para puxar de verdade falta uma alça com 18 mm livres.

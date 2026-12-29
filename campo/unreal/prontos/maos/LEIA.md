@@ -30,10 +30,10 @@
 ## O que não está bom ou não foi feito
 - **O saco é duro** na curva e sai do corpo como um pêndulo rígido. Prenda pela alça e deixe a física pendurar.
 - **Pulso no limite** ao empurrar o monitor (71°) e ao começar a troca (68°).
-- **Arma:** é uma caixa genérica de 0,95 m; a coronha entra até 15 mm no capuz da figura. O indicador fica na empunhadura: falta o dedo no gatilho. Refaça as pegas quando houver a arma de verdade.
+- **Arma:** é uma caixa genérica de 0,95 m; a coronha entra até 15 mm no capuz da figura. O indicador agora tem `dobra_dedo_fora` e `dobra_no_gatilho` na pega. Refaça as pegas quando houver a arma de verdade.
 - Encosto que ainda entra: antebraço no caixote e botijão na coxa, 5 mm; dedo na garrafa durante a troca, 4 mm.
 - **Ela:** com a arma baixa e subindo, faltam 3 cm para a mão esquerda chegar ao guarda-mão; aproxime a pega 3 cm. No resto ela alcança. Não conferi o contato de cada dedo dela.
-- **Sem:** pegar do chão, andar carregando, versão espelhada, pistola, recarregar.
+- Pegar do chão, andar carregando, versão espelhada, pistola e trombada: `../maos2/`. **Sem:** recarregar.
 - **Pedal da Magrela está colado na `pedivela`** e roda junto. Para a sola ficar no lugar, ele precisa ser objeto próprio, girando ao contrário (centro a 0,17 m do eixo, 0,125 m para o lado).
 
 `fonte/`: as poses (`curvas.js`), o resolvedor da figura (`corpo.js`, `monta.js`) e a gravação (`json.js`).
