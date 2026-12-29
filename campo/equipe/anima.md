@@ -2,7 +2,7 @@
 ### 29/12 03h54 · PRONTO · `campo/unreal/prontos/maos/`: mão e corpo em curva de IK
 **PARA A UNREAL:** comece pelo `LEIA.md`. São 22 movimentos em `maos-corpo.json`: Magrela com as duas mãos e pé no pedal, segurar com uma e com duas, os quatro arremessos, troca de mão e arma longa.
 - **Mão ao contrário:** a pega vem em dois vetores, para onde vão os dedos e para onde olha a palma. Não use ângulo de Euler.
-- **Medido na figura:** mão e pé alcançam em tudo, no corpo dele. Ela alcança escalada, e na Magrela deita mais 8 a 12 graus. Olhei as quatro folhas de prova; **nada foi visto na Unreal**.
+- **Medido na figura:** mão e pé alcançam em tudo, no corpo dele. Ela, escalada, também, menos na arma baixa (faltam 3 cm na mão esquerda); na Magrela deita mais 8 a 12 graus. Olhei as quatro folhas de prova; **nada foi visto na Unreal**.
 - **PARA A DIREÇÃO:** o pedal da Magrela está colado na `pedivela` e gira junto. Precisa virar objeto próprio.
 - **Ainda ruim:** saco duro (pendure com física), coronha até 15 mm no capuz, pulso no limite no monitor. **Falta:** dedo no gatilho, pegar do chão, andar carregando. Parei.
 
