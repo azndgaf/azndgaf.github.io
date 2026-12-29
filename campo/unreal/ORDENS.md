@@ -131,6 +131,20 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 
 **7. A Quitanda vai ser refeita por dentro** (o Victor achou quadrada). Não gaste tempo embelezando a atual. Só a luz, se sobrar: apague metade, deixe canto escuro e uma lâmpada quente na fruta.
 
+**8. A NOITE. Faça logo depois do pisca-pisca e antes da parte D.** Leia `NOITE.md` inteiro: tem quanto cada luz ilumina, a cor, a exposição e o que está errado hoje, medido. O Victor pediu e é o que mais muda a demo. O resumo:
+   - **A nossa noite é marrom e a real é quase cinza.** Erro meu na ordem 2 (nuvem laranja). Nuvem neutra, poste 4000 K, câmera em 4300 K. O poste diz 4000 K e o asfalto sai com cara de 2200: ache onde a cor entra duas vezes. Prova: `fotos/noite-cor-antes-depois.jpg`.
+   - Valor físico em toda lâmpada, **uma** exposição travada. Desfaça os 4,5% da quitanda por aí.
+   - Chão molhado: mancha comprida e quebrada em pontinhos, preto em volta.
+   - Cone de chuva embaixo do poste, luzes até o fim da rua, escuro de verdade entre elas.
+   - Teste curto do *MegaLights*, com número.
+   - **Meça cada foto** com `campo/unreal/mede-noite.py` e ponha o resultado no recado.
+   - Vi nas suas fotos: **o semáforo acende as três lentes, todas brancas** (uma só, na cor dela, e que pinte o asfalto); o **bueiro virou um anel branco** sem tampa; a vitrine apagada da esquerda é uma chapa cinza que brilha sozinha: vidro escuro refletindo a rua.
+   - O Victor pode pôr fotos em `D:\CrimeHediondo-Unreal\referencia`. **Só para olhar: nunca vão para o GitHub nem viram textura.**
+
+**9. A bicicleta** (`BICICLETA.md`): duas mãos nela **já** (ele viu a mão só e achou bizarro; você avisou dos dedos, está certo); **ninguém monta** ainda. O dano por peça e por km/h vem depois da parte D.
+
+**Materiais miúdos** (`exporta/materiais/miudo/`, `LEIA.md`): papelão, papel, saco de pão, isopor, juta, sacola e caixote, prontos. Use onde houver caixa, saco ou papel. **Regra do Victor para tudo: nada chapado, cada material único.**
+
 **Parte C, a bicicleta** (`exporta/bicicleta/`, leia o `LEIA.md`): troque as bicicletas simples da `40_rua` pela Magrela, em cinco cores, metade com cadeado. **F leva a que está solta**; com cadeado, não. Pedalar pode ficar para depois: por ora ela sai do lugar na mão dele.
 
 **Parte D, o chão de Materiais** (`exporta/materiais/`, leia `LEIA.md` e `RECEITA.md`): troque o asfalto e a brita que você fez por `T_asfalto_velho` e `T_brita_detalhe`, com remendo, trinca de piche e a poça da receita. Calçada: `T_cimento_gasto` na maior parte e `T_calcada_geo` na frente das lojas. Escorrido embaixo das janelas e encardido no rodapé. Alvo: `materiais/fotos/perto_molhado.jpg`. **O que o Victor amou e não pode se perder: o relevo.** Uma pedra mais alta que a outra, áspero de verdade. Só a normal não basta de perto: use a `T_brita_detalhe_altura` com deslocamento (Nanite Displacement) até uns 4 m ou, se não funcionar, Parallax Occlusion até 3 m, com 4 a 6 mm entre a pedra mais baixa e a mais alta, e sombra de uma na outra. Luz rasante é o teste: abaixe a câmera a 40 cm do chão, contra o poste, e mande essa foto. **Vigie a memória:** se passar de 5,5 GB, 2K no que não for asfalto.

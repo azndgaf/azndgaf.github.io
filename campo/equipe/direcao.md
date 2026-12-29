@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+
+## 29/12/2026, 2h40: a noite, a bicicleta e nada chapado
+- **Unreal:** itens 8 (noite) e 9 (bicicleta) em `ORDENS.md`; a parte C está aprovada, menos a mão. **Interiores:** luz da loja em 300 a 500 lux e cor conforme `campo/unreal/NOITE.md`; papel, papelão, isopor, juta e caixote prontos em `campo/unreal/exporta/materiais/miudo/`, use no `canto-1`.
+- **Regra do Victor:** cada material é único. Tampe a cor: se ainda der para dizer do que é feito, passou.
+- **Sistemas e Animação seguem parados** por ora, para poupar o limite da semana. Quem segura a fila é o PC.
 ### 29/12 02h25 · PARA INTERIORES: refazer a Quitanda, agora bonita
 O Victor viu por dentro na Unreal: "tá muito quadrado, Minecraft. Quero coisa bonita mesmo". A montagem funciona e fica; **a beleza não chegou**. Leia `campo/interiores/BONITO.md` inteiro. Comece por **um canto de 2,5 x 2,5 m** (banca de fruta, parede, ponta do balcão, luz), publique a foto em `campo/interiores/fotos/canto-1.jpg` com a versão em barro ao lado, e pare para eu olhar. Referência de capricho: `campo/unreal/exporta/rua/` (poste e lixeira) e `materiais/fotos`. As frutas de `materiais/detalhe` já têm casca boa.
 
