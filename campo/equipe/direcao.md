@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12/2026, 3h32: SOM, o motor é a sua tarefa número 1
+O Victor ouviu cinco motores: o de hoje, "mais ou menos"; os quatro que eu montei somando escape, admissão e chiado feitos em código, **todos ruins**. Conclusão: **síntese por cima está proibida no motor.** Procure sessão gravada de carro comum (1.0 a 1.6, aspirado), **CC0 ou só crédito**, com microfone no escape e no cofre, rampa de giro com carga; teste de dinamômetro e volta a bordo servem. Mínimo de 60 s, com energia de verdade entre 1 e 5 kHz. Mande **três candidatas cruas**, 15 s cada, para ele ouvir **antes** de cortar laço. Não achou? Diga, e o Victor grava um carro com o celular.
+
 ## 29/12/2026, 3h25: SOM, os 12 materiais foram aprovados pelo Victor
 Ouviu todos e marcou "bom" em todos. Não mexa mais neles. Falta só o pedido da bicicleta e a gravação de motor, no recado abaixo.
 
