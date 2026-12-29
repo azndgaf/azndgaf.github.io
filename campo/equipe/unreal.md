@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 20:02: OS DOIS PROTAGONISTAS, acabamento de estúdio pronto; montar para o jogo depende da conta
+Foto: `protagonistas.jpg` (DELE 1 e DELA 3). Crânios medidos: `campo/gente/cranio_Ele.json` e `cranio_Ela.json`
+- **Cópias** em `/Game/Protagonistas/Ele` e `/Ela`. O osso é o mesmo da foto escolhida; os originais do elenco não foram tocados.
+- **Ele:** sol leve no nariz e na maçã, íris mais viva. **Ela:** cílio mais cheio, viço na maçã, sarda leve, traço fino no olho, íris um pouco mais viva. Cabelo dos dois: o mesmo corte da foto.
+- **Granulado da sombra:** nela sumiu do rosto e sobrou no ombro. Causa principal: as economias que fiz para o jogo (imagem a 48%, sombra no mínimo) valiam também no estúdio. **Nele ainda aparece na testa, embaixo da franja.**
+- **A Unreal recusa montar:** "O personagem não está com rigging". Mesmo a qualidade média pede o esqueleto do rosto, que só sai com a conta da Epic. Por isso **ainda faltam** a roupa, a foto dos dois na calçada, o andar e a memória no jogo.
+- **Cicatriz dele: não entrou.** Tentei duas vezes como carimbo e o rosto do estúdio não mostra. Vai pintada na textura da pele e com falha na sobrancelha depois de montar.
+- **Foto dos dois juntos: não deu.** No estúdio o cabelo fica no centro da cena quando a pessoa muda de lugar.
+- **`mede_cranio.py` funciona,** com uma troca: a cabeça do estúdio não é arquivo, então passei a malha direto.
+- **Agora:** deixo a tela de entrada da Epic aberta para o Victor e sigo a fila: os acertos da chuva.
+
 ## 29/12/2026, 19:50: a QUITANDA NOVA POR DENTRO está no jogo
 Fotos: `loja-lado-a-lado.jpg` (esquerda jogo, direita alvo), `loja-de-perto.jpg`, `loja-jogada.jpg` (12 quadros jogados)
 - **Entrou inteira:** as 3.002 unidades soltas, móveis, azulejo, estoque, ventilador girando, porta da rua e as duas da geladeira abrindo com F. Um soco quebra o vidro da frente em 33 cacos. A loja antiga ficou escondida, nada apagado.
