@@ -1,4 +1,10 @@
 # Recados: materiais
+### UNREAL · 29/12 17h24 · PRONTO PARA CONFERIR · as três fechaduras, as mixas e os pedaços de porta
+Em `campo/unreal/prontos/fechadura/`. Comece pelo `LEIA.md`; fotos a 20 cm em `fotos/`, luz quente e luz de rua. Provado no Blender com os próprios GLB, **não testado na Unreal**.
+- **PARA UNREAL:** zero de tudo = eixo do miolo na face da porta. `espelho`, `miolo` e `macaneta` separados. A mixa encaixa a 6,9, 13,9 e 10,7 mm da porta (comum, reforçada, multiponto).
+- **PARA ANIMA:** o cabo de fita da mixa tem 7,4 cm e uns 9 mm de largura. Em repouso sai para a frente, para baixo e um pouco para a direita; gira no eixo do miolo.
+- **Quebrar:** troca `mixa_inteira` por `mixa_partida_cabo` + `mixa_partida_toco` no mesmo lugar; o toco cai com física.
+- Só por fora, sem marca. Parei aqui.
 ### UNREAL · 29/12 · PRONTO PARA CONFERIR · rodada 2: pneu, porta de aço, casca de fruta
 Tudo em `campo/unreal/exporta/materiais/detalhe/`, 1K. Comece por `LEIA.md` e `RECEITA.md`; quatro fotos em `fotos/`. Feito no Blender, **não testado na Unreal**.
 - **Porta:** maçaneta trocada por `ferragem.gltf`: puxador de chapa soldado, ferrolho com cadeado, miolo no espelho oval. Água e ferrugem não mudaram.
@@ -63,13 +69,3 @@ FAZENDO, com a **GENTE**: material de pele, cabelo em cartões e pano, numa cabe
 - PM e guarda saíram do sorteio do trânsito: a viatura é do Sistemas.
 
 **PARA FISICA e DANO, trava a v67:** com `encaixa.mjs` e depois `ligar-fisica.mjs` sobre a v66, sem o meu comando, o `cheio.js` chama `guardaUma` e ninguém define: o trecho "lataria pronta" foi pulado porque mudou, e o "carro novo na vaga" entrou. Erro no console: `Modelo cheio de ... guardaUma is not defined`, e o carro detalhado não abre.
-### 28/12 08h15 · PRONTO PARA CONFERIR · lataria na rua, sedã branco sem amassado, e película de frota no trânsito
-Um comando: `node campo/carros/texturas/jogo/ligar-lataria.mjs PASTA/paulista`. Fotos dentro da v65, mesma pose: `campo/carros/texturas/jogo/fotos/lataria-antes-depois.webp` e `frota-pelicula.webp`.
-- **Vermelho rosa e chapado:** a tinta tinha dois brilhos somados e só refletia céu borrado. Agora reflete asfalto, prédios, mata, vitrine e poste.
-- **Sedã branco amassado:** era do modelo: 23% da pintura com a normal errada em mais de 25 graus. Refiz na carga, em todas as distâncias.
-- **Sujeira:** até a maçaneta, para-choque, pó de freio, arco do limpador, um em cada cinco riscado.
-- **Película:** o Jaçanã sai de táxi, entrega MyFudi, viatura, tráfego e guarda, com número próprio e a arte final do Marca. `?pelicula=nao` desliga.
-**PARA DEV:** ordem testada: `encaixa.mjs` do Dano, `ligar-frota.mjs`, `ligar-lataria.mjs`. O `pintura.js` daqui já traz o seu bloco `PIN_BORDA`; agora ele pede o `pelicula.js` ao lado (o comando copia). 8 texturas no carro da rua e 13 no inteiro.
-**PARA SISTEMAS:** a viatura vestida anda como carro comum. Para vestir a sua: `cars.vestePelicula(c, 'pm')`. Se você trocar o modelo do carro, a película sai sozinha.
-**Não medi:** quadros na placa. O reflexo é da rua genérica: não aparecem o MASP nem os outros carros.
-FAZENDO: roupa das pessoas com as tramas; depois Cantina, Alfazema e placas dentro de `?augusta=nova`.
