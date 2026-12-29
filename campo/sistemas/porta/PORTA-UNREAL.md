@@ -19,13 +19,18 @@ Regra pronta e testada em `porta.js` e `mixa.js`. **Nada disto foi montado na Un
 
 | Tranca | Largura do ponto (±) | Sinal começa a | Pontos falsos | Erros | Automático | Golpes | Raio do golpe |
 |---|---|---|---|---|---|---|---|
-| comum | 2,2° | 46° | 0 | 3 | 38%, 5 s | 2 a 4 | 16 m |
-| reforçada | 1,7° | 36° | 1 | 2 | 33%, 7 s | 4 a 7 | 19 m |
-| multiponto | 1,0° | 23° | 3 | 1 | 30%, 9 s | 8 a 12 | 22 m |
+| comum | 1,8° | 46° | 0 | 3 | 38%, 5 s | 2 a 4 | 16 m |
+| reforçada | 1,2° | 36° | 1 | 2 | 33%, 7 s | 4 a 7 | 19 m |
+| multiponto | 0,7° | 23° | 3 | 1 | 30%, 9 s | 8 a 12 | 22 m |
 
 **Sinal.** `d` = distância até o ponto. Dentro da largura, `brilho = 1`. Fora, `brilho = 0,86 × (1 − (d − largura) / alcance)²`, nunca abaixo de 0. Ponto falso: `falso = (1 − distância / 14)²`.
 `pressa` = 1 até 40°/s e desce até 0,25 a 150°/s. `vibra = max(brilho; 0,7 × falso) × pressa`. A cada 1,5° andado toca um clique: `(0,12 + 0,88 × max(brilho; 0,35 × falso)) × pressa × (1 − 0,35 × chuva)`.
 Forçou no lugar errado: conta um erro e o ponto escorrega até 8°. Largura cresce até 60% com a habilidade (multiponto, 40%).
+**O ponto certo avisa** (pedido do Victor, 29/12). Parado em cima dele, abaixo de 12°/s, por 0,12 s na comum, 0,20 s na reforçada e 0,30 s na multiponto:
+- `soltou`: toca **uma vez** um "toc" grave de metal cedendo;
+- `livre`: vibração **constante e lisa** no controle, com um zumbido baixo do metal, até sair do ponto ou forçar. No DualSense, o gatilho amolece.
+O ponto falso treme irregular e **nunca** avisa. Passar por cima sem parar também não avisa. Na tela não aparece nada, só o sinal visual de acessibilidade.
+**A mixa cansa**: a partir do primeiro giro, dura 16 s na comum, 14 s na reforçada e 11 s na multiponto. Passou de 65%, range e entorta à vista; no fim quebra e sai do bolso. Com o ponto livre ela não cansa. É isto que segura a dificuldade, já que o jogo agora diz a hora de forçar.
 **Habilidade** (0 a 1): abriu, soma `(0,014 + 0,006 × tranca) × (1 − habilidade)`; quebrou, `0,003 × (1 − habilidade)`.
 
 ## Passo a passo
@@ -43,4 +48,4 @@ Forçou no lugar errado: conta um erro e o ponto escorrega até 8°. Largura cre
 ## Conferir ao montar
 - Sair do bairro e voltar no mesmo dia: a porta está igual.
 - Criança chega com o jogador na maçaneta: tudo para e a mixa não é gasta.
-- Em 30 quadros por segundo dá para parar dentro de 2,2°? Se não der, aumente **a largura**: é o único número que muda a dificuldade sem mexer no resto.
+- Em 30 quadros por segundo dá para parar dentro de 1,8° (e 0,7° na multiponto)? Se não der, aumente **a largura**: é o único número que muda a dificuldade sem mexer no resto.

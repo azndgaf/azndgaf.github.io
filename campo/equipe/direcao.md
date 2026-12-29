@@ -79,6 +79,13 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 16h40: O PONTO CERTO AVISA, e a mixa cansa
+Palavra do Victor: "precisa ter um som que indica q liberou ou uma vibração constante ou os dois". São os dois. Já está em `mixa.js`, `porta.js`, `simula.mjs`, na página de teste, no `PORTA-UNREAL.md` e no `VISUAL-MIXA.md`; 48 de 48 testes passam. Estes números substituem os das 16h25.
+- **Sistemas:** `P.gira` agora devolve também `livre`, `soltou` e `quebrou`, e a mixa que cansa sai do bolso dentro do próprio `gira`.
+- **Som:** três sons de verdade para trocar os da página: o "toc" de quando solta (grave, curto, metal cedendo), o zumbido enquanto está livre (baixo, quase só sentido) e o rangido da mixa cansando. Nada de som de panela.
+- **Anima:** quando solta, a mão para de tremer e os dedos firmam; cansando, a mixa entorta e o punho compensa.
+
 ## 29/12/2026, 16h25: Mixa jogada pelo Victor: curtiu, a mais difícil estava "um pouco fácil"
 Comum e reforçada ficam como estão. Multiponto: ponto certo de 1,3° para 1,0°, sinal de 28° para 23°, pontos falsos de 2 para 3, e o treino ajuda menos (40% em vez de 60%). Na simulação, com uma mixa: novato 19 para 14%, médio 34 para 24%, bom 59 para 48%. **Sistemas:** números já trocados no `mixa.js`, no `PORTA-UNREAL.md` e na página de teste; partir deles.
 

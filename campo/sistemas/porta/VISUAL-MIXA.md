@@ -13,12 +13,14 @@ Alvo de imagem: `campo/unreal/prontos/fechadura/alvo-mixa.jpg` (feito por nós; 
 | Momento | Imagem | Som e controle |
 |---|---|---|
 | Procurando | mixa gira, reflexo corre no aço | clique baixo; seco perto do ponto |
+| **Achou o ponto** (parou em cima) | miolo cede um fio, reflexo muda e a mixa para de tremer | **"toc" grave, depois zumbido baixo e vibração constante** |
+| Cansando (depois de 65%) | mixa entorta aos poucos | rangido cada vez mais junto |
 | Forçou no lugar certo | miolo gira macio até o fim | estalo grave, vibração curta |
 | Forçou no lugar errado | miolo anda pouco e trava; mixa **entorta e treme** | rangido, vibração áspera, gatilho duro no DualSense |
 | Quebrou | ponta parte, mão recua, o toco cai com física no chão | estalo agudo |
 | Abriu | câmera volta para trás junto com a porta abrindo, sem corte | trinco e dobradiça |
 
-Quanto o miolo gira ao forçar = `brilho` do `mixa.js` × 90°. Quanto a mixa entorta = tempo forçando ÷ tempo até quebrar, no máximo 14°.
+Quanto o miolo gira ao forçar = `brilho` do `mixa.js` × 90°. Quanto a mixa entorta = `cansaco` ao quadrado × 14°.
 
 ## Fechaduras (malhas separadas: espelho, miolo, maçaneta, mixa inteira, mixa partida)
 | Porta | Aparência |
