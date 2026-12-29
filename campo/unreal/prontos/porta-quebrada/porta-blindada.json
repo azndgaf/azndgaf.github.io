@@ -1,0 +1,50 @@
+{
+ "inteira": {
+  "triangulos": 8248,
+  "folha_graus": 0,
+  "soltas": {},
+  "pecas": [
+   "inteira_batente",
+   "inteira_caixa_trinco",
+   "inteira_contratesta",
+   "inteira_dobradicas_batente",
+   "inteira_dobradicas_folha",
+   "inteira_fechadura_dentro",
+   "inteira_fechadura_fora",
+   "inteira_folha",
+   "inteira_olho_magico"
+  ]
+ },
+ "marcada": {
+  "triangulos": 32548,
+  "folha_graus": 0,
+  "soltas": {},
+  "pecas": [
+   "marcada_batente",
+   "marcada_caixa_trinco",
+   "marcada_contratesta",
+   "marcada_dobradicas_batente",
+   "marcada_dobradicas_folha",
+   "marcada_fechadura_dentro",
+   "marcada_fechadura_fora",
+   "marcada_folha",
+   "marcada_olho_magico"
+  ]
+ },
+ "castigada": {
+  "triangulos": 32548,
+  "folha_graus": 0,
+  "soltas": {},
+  "pecas": [
+   "castigada_batente",
+   "castigada_caixa_trinco",
+   "castigada_contratesta",
+   "castigada_dobradicas_batente",
+   "castigada_dobradicas_folha",
+   "castigada_fechadura_dentro",
+   "castigada_fechadura_fora",
+   "castigada_folha",
+   "castigada_olho_magico"
+  ]
+ }
+}

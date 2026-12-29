@@ -1,4 +1,13 @@
 # Recados: dano
+### 29/12 20h28 · PRONTO · a porta arrombada: popular, apartamento e blindada
+Em `campo/unreal/prontos/porta-quebrada/`: três GLB com batente e todas as fases dentro, JSON de massa e pivô, folha de fotos de cada porta, `LEIA.md` e a ferramenta.
+- **Popular e apartamento:** inteira, marcada, lascada, aberta. A racha corre no veio, a tinta e a massa saltam antes e o miolo aparece claro. Aberta: batente rasgado, fechadura pendurada, ripas e lascas soltas.
+- **Blindada:** inteira, marcada, castigada. Não abre: só amassa e marca.
+- **Fechaduras:** são as de Materiais, mais leves, no mesmo zero do arquivo dela.
+- **Triângulos:** no máximo 39,4 mil por porta. **Teste:** zero cruzamentos entre peças, em todas as fases.
+- **Dev:** `PORTA-UNREAL.md` diz que a multiponto cede com 8 a 12 golpes. Pela ordem nova, a blindada não cede; essa linha precisa mudar.
+- **Falta:** ver na Unreal e medir na RTX 2060. As fotos são do Blender.
+
 ### 29/12 09h03 · PRONTO · 48x, Chaveco, Cidadão e Grisalho destruídos por física
 - **Onde:** `unreal/prontos/destruicao/<carro>/` (GLB de 66 a 78 MB, JSON, foto das 26 batidas, energia). Receita e uso: `destruicao/ferramenta-quatro/LEIA.md`.
 - **O que é:** as mesmas 25 formas do Tor, mais `poste_65_teto`. Porta-malas de sedã dobra e levanta.

@@ -1,0 +1,678 @@
+{
+ "inteira": {
+  "triangulos": 6879,
+  "folha_graus": 0,
+  "soltas": {},
+  "pecas": [
+   "inteira_batente",
+   "inteira_caixa_trinco",
+   "inteira_contratesta",
+   "inteira_dobradicas_batente",
+   "inteira_dobradicas_folha",
+   "inteira_fechadura_dentro",
+   "inteira_fechadura_fora",
+   "inteira_folha",
+   "inteira_olho_magico"
+  ]
+ },
+ "marcada": {
+  "triangulos": 6879,
+  "folha_graus": 0,
+  "soltas": {},
+  "pecas": [
+   "marcada_batente",
+   "marcada_caixa_trinco",
+   "marcada_contratesta",
+   "marcada_dobradicas_batente",
+   "marcada_dobradicas_folha",
+   "marcada_fechadura_dentro",
+   "marcada_fechadura_fora",
+   "marcada_folha",
+   "marcada_olho_magico"
+  ]
+ },
+ "lascada": {
+  "triangulos": 36521,
+  "folha_graus": 0,
+  "soltas": {
+   "ripa_1": {
+    "massa_kg": 0.1277,
+    "sai_de": [
+     0.7858,
+     0.0212,
+     0.8194
+    ]
+   },
+   "ripa_2": {
+    "massa_kg": 0.0917,
+    "sai_de": [
+     0.7487,
+     0.0191,
+     1.1263
+    ]
+   },
+   "ripa_3": {
+    "massa_kg": 0.0404,
+    "sai_de": [
+     0.7498,
+     0.0117,
+     0.8742
+    ]
+   },
+   "ripa_4": {
+    "massa_kg": 0.0022,
+    "sai_de": [
+     0.7326,
+     0.0289,
+     0.8826
+    ]
+   },
+   "chapa_1": {
+    "massa_kg": 0.0232,
+    "sai_de": [
+     0.7711,
+     0.0053,
+     1.0139
+    ]
+   },
+   "chapa_2": {
+    "massa_kg": 0.0176,
+    "sai_de": [
+     0.774,
+     0.0021,
+     0.7652
+    ]
+   },
+   "chapa_3": {
+    "massa_kg": 0.0212,
+    "sai_de": [
+     0.7645,
+     0.0396,
+     0.7665
+    ]
+   },
+   "lasca_batente_1": {
+    "massa_kg": 0.0166,
+    "sai_de": [
+     0.8181,
+     0.0349,
+     0.9533
+    ]
+   },
+   "lasca_batente_2": {
+    "massa_kg": 0.0243,
+    "sai_de": [
+     0.8112,
+     0.033,
+     0.8398
+    ]
+   },
+   "guarnicao_meio": {
+    "massa_kg": 0.1533,
+    "sai_de": [
+     0.8395,
+     0.0609,
+     1.0212
+    ]
+   }
+  },
+  "pecas": [
+   "lascada_batente",
+   "lascada_caixa_trinco",
+   "lascada_chapa_1",
+   "lascada_chapa_2",
+   "lascada_chapa_3",
+   "lascada_contratesta",
+   "lascada_dobradicas_batente",
+   "lascada_dobradicas_folha",
+   "lascada_fechadura_dentro",
+   "lascada_fechadura_fora",
+   "lascada_folha",
+   "lascada_guarnicao_baixo",
+   "lascada_guarnicao_cima",
+   "lascada_guarnicao_meio",
+   "lascada_lasca_batente_1",
+   "lascada_lasca_batente_2",
+   "lascada_olho_magico",
+   "lascada_presa_batente",
+   "lascada_presa_borda",
+   "lascada_presa_frente",
+   "lascada_presa_tras",
+   "lascada_ripa_1",
+   "lascada_ripa_2",
+   "lascada_ripa_3",
+   "lascada_ripa_4"
+  ]
+ },
+ "aberta": {
+  "triangulos": 39223,
+  "folha_graus": 58.0,
+  "soltas": {
+   "ripa_1": {
+    "massa_kg": 0.1487,
+    "sai_de": [
+     0.785,
+     0.0201,
+     0.828
+    ],
+    "no_chao": {
+     "pos": [
+      0.3129,
+      0.924,
+      0.0153
+     ],
+     "quat_wxyz": [
+      0.58607,
+      -0.38787,
+      -0.59065,
+      -0.3965
+     ]
+    }
+   },
+   "ripa_2": {
+    "massa_kg": 0.1156,
+    "sai_de": [
+     0.7481,
+     0.0198,
+     1.1226
+    ],
+    "no_chao": {
+     "pos": [
+      0.2392,
+      0.174,
+      0.0162
+     ],
+     "quat_wxyz": [
+      0.24144,
+      -0.24113,
+      -0.66489,
+      0.66445
+     ]
+    }
+   },
+   "ripa_3": {
+    "massa_kg": 0.0481,
+    "sai_de": [
+     0.7493,
+     0.012,
+     0.8674
+    ],
+    "no_chao": {
+     "pos": [
+      0.5125,
+      0.2672,
+      0.008
+     ],
+     "quat_wxyz": [
+      0.70695,
+      0.70724,
+      0.00212,
+      0.00479
+     ]
+    }
+   },
+   "ripa_4": {
+    "massa_kg": 0.0066,
+    "sai_de": [
+     0.756,
+     0.0307,
+     0.9498
+    ],
+    "no_chao": {
+     "pos": [
+      0.891,
+      0.2458,
+      0.0053
+     ],
+     "quat_wxyz": [
+      0.37752,
+      -0.37731,
+      0.59791,
+      -0.59802
+     ]
+    }
+   },
+   "chapa_1": {
+    "massa_kg": 0.0383,
+    "sai_de": [
+     0.7569,
+     0.0018,
+     1.0087
+    ],
+    "no_chao": {
+     "pos": [
+      0.7896,
+      0.9075,
+      0.0022
+     ],
+     "quat_wxyz": [
+      0.26885,
+      0.26833,
+      -0.65421,
+      -0.65401
+     ]
+    }
+   },
+   "chapa_2": {
+    "massa_kg": 0.0275,
+    "sai_de": [
+     0.7676,
+     0.0018,
+     0.783
+    ],
+    "no_chao": {
+     "pos": [
+      0.6749,
+      0.1762,
+      0.0021
+     ],
+     "quat_wxyz": [
+      0.70463,
+      0.70443,
+      0.06005,
+      0.06053
+     ]
+    }
+   },
+   "chapa_3": {
+    "massa_kg": 0.0921,
+    "sai_de": [
+     0.7482,
+     0.0382,
+     0.9299
+    ],
+    "no_chao": {
+     "pos": [
+      0.4079,
+      -0.0288,
+      0.0023
+     ],
+     "quat_wxyz": [
+      0.7038,
+      0.70355,
+      0.07001,
+      0.06923
+     ]
+    }
+   },
+   "lasca_batente_1": {
+    "massa_kg": 0.0321,
+    "sai_de": [
+     0.8177,
+     0.033,
+     0.964
+    ],
+    "no_chao": {
+     "pos": [
+      0.5869,
+      0.659,
+      0.0113
+     ],
+     "quat_wxyz": [
+      0.16587,
+      -0.168,
+      0.68737,
+      -0.68687
+     ]
+    }
+   },
+   "lasca_batente_2": {
+    "massa_kg": 0.0273,
+    "sai_de": [
+     0.8114,
+     0.0325,
+     0.8391
+    ],
+    "no_chao": {
+     "pos": [
+      0.8639,
+      0.3375,
+      0.0086
+     ],
+     "quat_wxyz": [
+      0.69261,
+      -0.14075,
+      -0.69325,
+      -0.14102
+     ]
+    }
+   },
+   "guarnicao_meio": {
+    "massa_kg": 0.1525,
+    "sai_de": [
+     0.8393,
+     0.0499,
+     1.0214
+    ],
+    "no_chao": {
+     "pos": [
+      0.6231,
+      0.8158,
+      0.0058
+     ],
+     "quat_wxyz": [
+      0.20239,
+      -0.20206,
+      0.67767,
+      -0.67747
+     ]
+    }
+   },
+   "lasca_01": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.8588,
+      0.9542,
+      0.0014
+     ],
+     "quat_wxyz": [
+      0.03641,
+      -0.09011,
+      0.69368,
+      -0.71369
+     ]
+    }
+   },
+   "lasca_02": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.6672,
+      0.5566,
+      0.001
+     ],
+     "quat_wxyz": [
+      0.63611,
+      -0.60794,
+      -0.34107,
+      0.33082
+     ]
+    }
+   },
+   "lasca_03": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.8836,
+      0.4355,
+      0.001
+     ],
+     "quat_wxyz": [
+      0.63783,
+      -0.59781,
+      -0.35727,
+      0.32887
+     ]
+    }
+   },
+   "lasca_04": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.6925,
+      0.5229,
+      0.001
+     ],
+     "quat_wxyz": [
+      0.37786,
+      -0.31728,
+      -0.62016,
+      0.60989
+     ]
+    }
+   },
+   "lasca_05": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.3086,
+      -0.0439,
+      0.001
+     ],
+     "quat_wxyz": [
+      0.05571,
+      -0.0295,
+      -0.69719,
+      0.71411
+     ]
+    }
+   },
+   "lasca_06": {
+    "massa_kg": 0.0008,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.364,
+      0.9393,
+      0.0019
+     ],
+     "quat_wxyz": [
+      0.70886,
+      -0.69619,
+      0.04601,
+      -0.10348
+     ]
+    }
+   },
+   "lasca_07": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      1.0305,
+      -0.1875,
+      0.0013
+     ],
+     "quat_wxyz": [
+      0.21048,
+      -0.27662,
+      0.63917,
+      -0.68603
+     ]
+    }
+   },
+   "lasca_08": {
+    "massa_kg": 0.0007,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.7724,
+      0.2674,
+      0.0017
+     ],
+     "quat_wxyz": [
+      0.42564,
+      0.47914,
+      -0.5325,
+      -0.5529
+     ]
+    }
+   },
+   "lasca_09": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.2786,
+      -0.4158,
+      0.0015
+     ],
+     "quat_wxyz": [
+      0.29299,
+      -0.35014,
+      0.60552,
+      -0.65185
+     ]
+    }
+   },
+   "lasca_10": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.868,
+      1.1281,
+      0.0017
+     ],
+     "quat_wxyz": [
+      0.48436,
+      -0.43363,
+      -0.54539,
+      0.52906
+     ]
+    }
+   },
+   "lasca_11": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.2783,
+      0.1284,
+      0.0016
+     ],
+     "quat_wxyz": [
+      0.62392,
+      -0.57116,
+      -0.39713,
+      0.35607
+     ]
+    }
+   },
+   "lasca_12": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.2007,
+      -0.4204,
+      0.0012
+     ],
+     "quat_wxyz": [
+      0.66962,
+      -0.61906,
+      -0.32227,
+      0.25399
+     ]
+    }
+   },
+   "lasca_13": {
+    "massa_kg": 0.0005,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.4111,
+      0.5517,
+      0.0014
+     ],
+     "quat_wxyz": [
+      0.70002,
+      -0.68965,
+      0.11032,
+      -0.14896
+     ]
+    }
+   },
+   "lasca_14": {
+    "massa_kg": 0.0006,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.5853,
+      -0.294,
+      0.0012
+     ],
+     "quat_wxyz": [
+      0.25767,
+      -0.22324,
+      -0.66043,
+      0.66903
+     ]
+    }
+   },
+   "lasca_15": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.2728,
+      0.0437,
+      0.0012
+     ],
+     "quat_wxyz": [
+      0.44654,
+      -0.40742,
+      -0.5675,
+      0.55906
+     ]
+    }
+   },
+   "lasca_16": {
+    "massa_kg": 0.0004,
+    "sai_de": null,
+    "no_chao": {
+     "pos": [
+      0.8813,
+      -0.4306,
+      0.0009
+     ],
+     "quat_wxyz": [
+      0.3709,
+      -0.32543,
+      -0.61682,
+      0.61324
+     ]
+    }
+   }
+  },
+  "pecas": [
+   "aberta_batente",
+   "aberta_caixa_trinco",
+   "aberta_chapa_1",
+   "aberta_chapa_2",
+   "aberta_chapa_3",
+   "aberta_contratesta",
+   "aberta_dobradicas_batente",
+   "aberta_dobradicas_folha",
+   "aberta_fechadura_dentro",
+   "aberta_fechadura_fora",
+   "aberta_folha",
+   "aberta_guarnicao_baixo",
+   "aberta_guarnicao_cima",
+   "aberta_guarnicao_meio",
+   "aberta_lasca_01",
+   "aberta_lasca_02",
+   "aberta_lasca_03",
+   "aberta_lasca_04",
+   "aberta_lasca_05",
+   "aberta_lasca_06",
+   "aberta_lasca_07",
+   "aberta_lasca_08",
+   "aberta_lasca_09",
+   "aberta_lasca_10",
+   "aberta_lasca_11",
+   "aberta_lasca_12",
+   "aberta_lasca_13",
+   "aberta_lasca_14",
+   "aberta_lasca_15",
+   "aberta_lasca_16",
+   "aberta_lasca_batente_1",
+   "aberta_lasca_batente_2",
+   "aberta_olho_magico",
+   "aberta_presa_batente",
+   "aberta_presa_borda",
+   "aberta_presa_frente",
+   "aberta_presa_tras",
+   "aberta_ripa_1",
+   "aberta_ripa_2",
+   "aberta_ripa_3",
+   "aberta_ripa_4"
+  ]
+ }
+}
