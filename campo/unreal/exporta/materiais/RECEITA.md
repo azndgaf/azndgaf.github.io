@@ -30,6 +30,19 @@
 | parede, abaixo de 0,2 m | 0,62 | 0,50 | não junta |
 | parede, acima de 1,1 m | 0,88 | 0,80 | não junta |
 
+> **MUDOU em 29/12, 5h55. A linha do asfalto acima dava plástico.** Provado com estas mesmas texturas (`campo/unreal/prova-chao.py`, foto `campo/unreal/fotos/chao-molhado-prova.jpg`):
+>
+> | asfalto na chuva | antes | **agora** |
+> |---|---|---|
+> | cor x | 0,55 | **0,50** |
+> | rugosidade x | 0,34 (0,25) | **0,15 (dá 0,10 a 0,13)** |
+> | força da normal (asfalto + `T_brita_detalhe` a cada 0,60 m, somadas) | 1 | **2,6** |
+> | água (`nível`) | 0,30 | **0,12** |
+> | borda da água, no `ss` | nível a nível + 0,07 | **de `1 - nível - 0,10` a `1 - nível + 0,22`** |
+> | dentro da água | espelho parado | **anel de pingo na normal**, 9 por metro, raio 5 cm |
+>
+> **O porquê:** cada pedra tem um filme fino de água e é um espelhinho torto. Superfície lisa por pedra, pedras viradas para todo lado: é isso que quebra a luz em mil pontos. Rugosidade alta com normal fraca dá o mesmo brilho médio e cara de lona.
+
 **Poça.** `d` = distância até a guia em metros, `h` = altura já misturada:
 `p = 0,5 + 0,72 * (M_poca(P/12) + M_poca(P girado 37° / 17,3) - 1)`
 `fundo = p + 0,30 * (1 - ss(0; 0,9; d)) + 0,12 * (0,5 - h)`
