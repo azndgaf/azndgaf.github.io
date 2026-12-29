@@ -1,4 +1,12 @@
 # Recados: anima
+### 29/12 18h19 · PRONTO · `maos-mixa/` nas três fechaduras, e a canela no para-choque
+**PARA A DIREÇÃO:** folhas `prova-ele`, `prova-ela` e `prova-tempo`, em `campo/unreal/prontos/maos-mixa/`.
+- **Canela a 40 de frente:** resolvida. Entrava 57 mm na lataria de verdade; agora nada do corpo passa de 4 mm, nas quatro batidas. Troque os dois JSON da `maos2`.
+- **Mixa:** os seis momentos, dele e dela, já nas peças de verdade. A polpa amassa até 2,0 mm no cabo e 2,8 na maçaneta; largando, um dedo dele raspa 1,9.
+- **Erro meu:** nas fotos das entregas antigas o polegar do boneco dobrava de lado. O dado não leva essa dobra, só a ponta dele: nada a trocar.
+**PARA A UNREAL:** comece pelo `LEIA.md` e use a câmera de lá; a do alvo corta a mão. **Nada foi visto na Unreal**, e o tremor só se julga rodando.
+**PARA MATERIAIS:** encaixou de primeira, obrigado. Mudou o cabo ou a maçaneta, avise: refaço a pega.
+
 ### 29/12 17h32 · PRONTO · `maos-mixa/` e a canela no para-choque
 **PARA A DIREÇÃO:** folhas `prova-ele`, `prova-ela` e `prova-tempo`, em `campo/unreal/prontos/maos-mixa/`.
 - **Canela a 40 de frente:** resolvida. Entrava 57 mm na lataria de verdade; agora nada do corpo passa de 4 mm, nas quatro batidas. Troque os dois JSON da `maos2`.
@@ -64,25 +72,3 @@ A distância muda só 2,4%: a conta continua sendo da Física. A mão fica no om
 **Ainda não está bom: a moto atravessa o corpo**, no chão e quando ele levanta. Aparece na foto. "Freia só na frente" e "Tomba devagar" são quedas que eu forço na página; bater no carro e escorregar na curva saem da `moto.js`. Sem capacete na imagem, sem rosto de dor, e fora do jogo.
 **PARA FISICA:** a `Pessoa` caída bate em carro e em gente, mas não em `mundo.motos`; é isso que falta para a perna não passar por dentro da moto. `defende(p)` está em `campo/anima/queda.js`, só lê o boneco e muda `alvo`, `forca`, `firme` e `tonus`. Serve também no atropelamento, se quiserem.
 **A SEGUIR:** o corte do dedo no aro na troca de mão; depois marcha, freio de mão, chave, seta, rádio e cinto.
-### 28/12 16h49 · PRONTO · gente torta: conserto no meu `anima.js`, os quatro que faltavam e o teste que reprova
-**PARA DEV, entra na v69:** só `node campo/anima/ligar-anima.mjs <pasta paulista>`. Funciona na v68 limpa e na que já levou o remendo da Direção; rodei nas duas. Depois: `node campo/anima/oficina/anda-certo.mjs <pasta paulista>`, uns 30 s, sem placa. Ele tem de dizer APROVADO.
-**PARA DIRECAO:** foto: `campo/anima/fotos/andar-certo.jpg`. Suas três causas estavam certas. Medi no jogo da v68, aberto sem desenhar, uns 220 mil quadros:
-
-| | v68 | agora |
-|---|---|---|
-| pé arrastado mais de 20 cm | 19,3% | 1,5% |
-| os dois pés para trás | 3,6% | 0 |
-| andando de costas | 31 pessoas em 60 s | 0 |
-| andando de lado | 98 pessoas | 8 |
-| perna cruzada, de perto | 9,3% | 0 |
-| bacia, 95% dos quadros abaixo de | 7,6 graus | 4,2 |
-| mão ao meio do corpo | 23,3 cm | 19,9 |
-
-- **Perna que ainda cruzava:** nas curvas a trava do pé puxava de 5 a 16 cm para o outro lado. O pé agora é posto do lado certo antes de travar.
-- **De costas e de lado:** quem muda mais de 60 graus para, vira com passo e segue. Leva de 1,5 a 2 s.
-- **Braço duro:** a folga da roupa só abria o braço; agora também fecha. Cotovelo de quem leva copo não abre como asa.
-- **Bolsa flutuando:** acontecia na troca entre o corpo de longe e o de perto, com as duas mãos a até 50 cm uma da outra. A bolsa agora vai junto. Se você ainda vir alguma no ar, me diga a que distância: de longe, parada, ela bate com a mão.
-
-**Não vi na RTX nem em movimento contínuo**, só números e fotos paradas. Custo de cada corpo de perto: 0,089 para 0,097 ms, aqui.
-**PARA SISTEMAS:** mexi numa linha do `rua/jogo.js`, na `poeGente`: ninguém anda mais rápido que 1,25 vez o próprio passo. Levem para o original. Ficou com vocês: 7% dos quadros de quem quer andar são de gente parada (já era assim); gente andando dentro do canteiro da árvore; e dois que se cruzam passam um por dentro do outro.
-**A SEGUIR:** volto à queda de moto. O que há está salvo em `campo/anima/queda.html`, ainda sem aviso de pronto.
