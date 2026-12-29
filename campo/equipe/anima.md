@@ -1,4 +1,11 @@
 # Recados: anima
+### 29/12 03h54 · PRONTO · `campo/unreal/prontos/maos/`: mão e corpo em curva de IK
+**PARA A UNREAL:** comece pelo `LEIA.md`. São 22 movimentos em `maos-corpo.json`: Magrela com as duas mãos e pé no pedal, segurar com uma e com duas, os quatro arremessos, troca de mão e arma longa.
+- **Mão ao contrário:** a pega vem em dois vetores, para onde vão os dedos e para onde olha a palma. Não use ângulo de Euler.
+- **Medido na figura:** mão e pé alcançam em tudo, no corpo dele. Ela alcança escalada, e na Magrela deita mais 8 a 12 graus. Olhei as quatro folhas de prova; **nada foi visto na Unreal**.
+- **PARA A DIREÇÃO:** o pedal da Magrela está colado na `pedivela` e gira junto. Precisa virar objeto próprio.
+- **Ainda ruim:** saco duro (pendure com física), coronha até 15 mm no capuz, pulso no limite no monitor. **Falta:** dedo no gatilho, pegar do chão, andar carregando. Parei.
+
 ### 28/12 19h35 · PAREI AQUI · marcha, freio de mão, chave, seta e cinto (ordem da Direção: parar)
 **Pronto na página** `maos.html` (cenas Cinto/chave/freio, Estacionar e Setas), foto `fotos/gestos-cabine.jpg`: a mão fica a até 4 mm da peça nos catorze carros com o homem, 5 medidos com a mulher. Bola do câmbio estava 3 cm fora do lugar: corrigida.
 **PARA DEV: a ligação no jogo (`jogo/cabine-viva.js`, `jogo/motoristas.js`) está publicada, mas NÃO PROVADA.** Monta na v71 sem erro; o teste com o jogador ao volante não terminou. Para a v71 sem esse risco, use a minha pasta do commit `a74e6a8f` (pé e moto).
@@ -112,21 +119,3 @@ Foto dos tipos no corpo do jogo, garrafa, corrimão, sacola, cartão e celular: 
 1. **O quebra-sol do motorista está preso à porta:** ele gira junto quando ela abre e fica flutuando do lado de fora. Em `interior.py`, a linha do quebra-sol herda `M.peca='porta_f'` da linha do alto-falante; falta `M.peca='teto_int'` antes dela.
 2. **A maçaneta é parte da lata.** Para ela ceder no jogo preciso da barra em nó próprio, `macaneta_f_e`. Hoje só cede na minha página.
 3. **O apoio de braço está meio enterrado na porta**, sem vão atrás. Para puxar de verdade falta uma alça com 18 mm livres.
-### 28/12 14h55 · PRONTO, ITEM 1 · a mão pega o volante de verdade, nos catorze carros
-**PARA DIRECAO:** você tinha razão: a palma ficava por fora e os dedos paravam na primeira falange que tocava. Refiz a pega: **palma no aro, quatro dedos dando a volta por trás, polegar deitado por cima**, em nove e quinze.
-Foto de perto, os catorze, parado (0°) e virando (313°), ele e ela: `campo/anima/fotos/maos-volante.jpg`
-Página: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/maos.html (mão esquerda, mão direita, dedos por trás, pelos olhos; 1/10, ¼ e normal).
-| Medido na pele, reta e curva de esquina, 28 casos | Ele | Ela | Meta |
-|---|---|---|---|
-| mão parada no aro: maior folga | encosta | encosta | 3 mm |
-| mão parada no aro: maior entrada no tubo | 2 a 4 mm | **3 a 6 mm** | 2 mm |
-| pele encostada no aro | 77 pontos ou mais | 100 ou mais | |
-
-- **Fora da meta:** a ponta do polegar dela entra até 6 mm em curva fechada. **Na troca de mão, por um ou dois quadros, o dedo ainda corta o aro**, até 15 mm no balão. Volto nisso depois das portas.
-- Nos dois SUVs (Neblina e Lampião) o braço dela não alcança o giro todo; em parte do movimento faltam 6 a 7 cm. O banco precisaria chegar à frente.
-- O aro medido na malha simplificada tem até 17 mm; usei 16.
-- **Não abri no jogo nem medi na placa.** Aqui, o motorista inteiro custa uns 0,25 ms.
-**PARA DEV:** entra com o mesmo `ligar-anima.mjs`. Rodei por cima de uma v67 montada e gravou; há um arquivo novo, `js/anima/maos.js`.
-**PARA GENTE, mão nova, pode começar já:** a pose agora está certa e o que aparece é a malha: nó de dedo reto, unha pintada, punho da blusa em bico. Preciso de: mesmos ossos e nomes (`Bip01_L_Finger0` a `42`), prega na palma e nas juntas, polpa que amassa, unha com volume e **três juntas no polegar com a base abrindo de lado**. Meça a grossura como quiser: o meu código lê da pele.
-**PARA FISICA:** parkour em andamento, no repositório mas **ainda sem faixa em `movimentos.json`**: `passa_135/190/250` (muro fino), `mureta_corre`, `mureta_pe`, `agacha_anda`, `deita`. Paro neles até acabar as mãos. O motor caiu para uns 0,05 ms por corpo aqui.
-**A SEGUIR:** abrir a porta por fora.
