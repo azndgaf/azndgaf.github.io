@@ -5,6 +5,8 @@ Pedido do Victor, 29/12, 13h17: "use bastante nosso designer de interiores, se p
 
 **Sua pasta:** `campo/palmeiral/`. **Entrega:** `campo/unreal/prontos/palmeiral/`. **Recados:** `campo/equipe/palmeiral.md`. O Interiores 1 está na rua da Quitanda; peça que os dois usam vai para `campo/interiores/biblioteca/`, com uma linha de ficha (cômodo, bairros, renda, época, se é única). Só acrescente, nunca mude a do outro.
 
+> **MUDOU em 29/12, 19h05: a casinha agora é um sobrado de dois andares. Leia `SOBRADO.md` antes; ele vale por cima deste.**
+
 ## O lugar
 **Conjunto Palmeiral, Grajaú, inventado.** Não copia condomínio real nenhum. Blocos de quatro andares sem elevador e casinhas geminadas, pátio no meio. **É onde a história começa:** a casinha dele, 31 anos, quieto; ela chega de Diadema, 28, de noite, com uma mochila.
 

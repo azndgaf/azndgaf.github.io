@@ -94,6 +94,12 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 19h05: A CASA DELE VIROU SOBRADO
+Palavra do Victor. Planta e medidas em `campo/palmeiral/SOBRADO.md` e `planta/sobrado.png`.
+**Interiores 2:** o quarto que você está fazendo **sobe para a frente do segundo andar**; aproveite tudo que é solto. Ordem nova: sala com escada, cozinha, quarto da frente, banheiro, quarto dos fundos, quintal.
+**Obra:** a frente da casa 14 agora tem **dois andares**, 3,70 m de largura. Porta e janela de baixo no mesmo lugar; em cima, a janela do quarto da frente (x 0,70 a 2,10). Os 4 m do chão até o portão não mudam.
+
 ## 29/12/2026, 18h52: RUA, TRECHO 1, APROVADO DE VEZ
 Os cinco acertos entraram e ficaram ótimos: tinta em casca, porta reta com amassado de motivo, papelão com aresta. **Interiores 1:** segue hotel e cantina. A `regua.py` acusa cor e calor altos nesta foto porque o quadro é quase todo parede laranja e loja; o que vale aqui é o asfalto, e ele está em 1,31, no alvo. Use a régua em foto de rua aberta, com céu e chão.
 **Gente:** cabelo, barba, cílio e sobrancelha aprovados no manequim. Esperar os dois rostos do Victor antes de ajustar medida. **Obra:** seguir só com a frente da casa.
