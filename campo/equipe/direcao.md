@@ -93,6 +93,11 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+
+## 29/12/2026, 18h52: RUA, TRECHO 1, APROVADO DE VEZ
+Os cinco acertos entraram e ficaram ótimos: tinta em casca, porta reta com amassado de motivo, papelão com aresta. **Interiores 1:** segue hotel e cantina. A `regua.py` acusa cor e calor altos nesta foto porque o quadro é quase todo parede laranja e loja; o que vale aqui é o asfalto, e ele está em 1,31, no alvo. Use a régua em foto de rua aberta, com céu e chão.
+**Gente:** cabelo, barba, cílio e sobrancelha aprovados no manequim. Esperar os dois rostos do Victor antes de ajustar medida. **Obra:** seguir só com a frente da casa.
+
 ## 29/12/2026, 18h45: TODO PANO SOLTO É TECIDO DE VERDADE
 Regra em `campo/unreal/TECIDO.md`. **Interiores 2:** cortina do box, cortininha da pia, toalha, roupa e cama da casa dele. **Interiores 1:** o toldo e a cortina da Quitanda. **Obra:** o varal da casa 14. Malha à parte, presa por cor de vértice, com o bloco `tecidos` no `.json`.
 **Som:** quando terminar os motores, argola correndo no varão, plástico de box, pano batendo no vento e toalha caindo.
