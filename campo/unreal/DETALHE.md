@@ -21,3 +21,15 @@ Uma resposta "não": volta.
 
 ## Onde gastar
 Memória da placa é curta (5,5 GB). **Textura de detalhe pequena que se repete, 1K, dividida por muitas peças**, mais máscara de uso, em vez de 4K por objeto. O detalhe some entre 3 e 8 m. Primeiro o que a mão toca: pneu, maçaneta, porta de aço, balcão, fruta, embalagem, volante, guidão, roupa, pele.
+
+## Leve de propósito (Victor: "vamos otimizando o que der, pra não ficar enorme")
+Medido em 28/12: as 161 texturas exportadas, todas inteiras na placa, dariam perto de **490 MB**; os arquivos somam 178 MB. Cortes que não se veem:
+1. **Uma textura, um arquivo no projeto.** A quitanda traz 23 texturas idênticas às da `obra` (`T_reboco_*`, `T_metal_*`, `T_concreto_*`, `T_granito_*`, `T_cimento_*`, `T_porta_enrolar_*`, `T_atlas0`, `T_sala_*`). Aponte para a que já existe e não importe de novo. Toda loja nova segue isso.
+2. **4K só na cor e no relevo do asfalto.** Rugosidade em 2K; calçada e cimento em 2K. Use *Maximum Texture Size* na Unreal; o arquivo original fica. Só isso tira uns 100 MB.
+3. **Material mestre só um por família** (pedra, metal, vidro, tecido, casca, tinta), e o resto é instância.
+4. **Streaming de textura ligado**, com piscina de 2,5 GB, e textura virtual para a parede dos prédios.
+5. **Instância** para tudo que repete: produto, fruta, bicicleta, cadeira, lixeira.
+6. **Longe é barato:** carro a mais de 25 m usa `-l1`; interior de loja só existe a menos de 40 m; sombra só do que está perto.
+7. **O jogo final** mede no máximo **3 GB** para esta esquina. Acima disso, alguém explica por quê.
+
+A cada entrega: quantos MB entraram, quantos triângulos, quantos ms custou.
