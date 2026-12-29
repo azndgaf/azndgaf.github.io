@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12/2026, 03:48: ORDEM 5, noite cinza, ré, sons novos e por que ele não viu dano
+Fotos: `ordem5-noite-antes-depois.jpg`, `ordem5-noite-esquina.jpg` e `ordem5-sem-dano-35.jpg`
+- **Noite:** vermelho/azul no escuro caiu de 2,0 a 2,5 para 0,93 a 1,15. Mediana 0,010 a 0,021; 95% 0,07 a 0,28; 99% 0,52 a 0,65; abaixo de 10%, 18% a 51% (a rua ficou clara demais nesse ponto). Medi com cópia minha da conta do `mede-noite.py`, sem a quebra do brilho. Câmera em 4600 K, porque 4300 azulou o chão.
+- **Não fiz:** a exposição segue travada, mas na escala antiga, não em EV100 5. Subi postes e nuvem na proporção; os valores físicos ainda faltam. Semáforo, bueiro e vitrine cinza também.
+- **Ré nos cinco carros, com tecla de verdade:** engata em 0,14 a 0,22 s sem soltar o S, vai a 30 km/h, sai de frente da parede. A câmera vira. A luz branca está ligada, mas ainda não a conferi em foto.
+- **Sons:** apaguei os 50 antigos e importei 347. Na parede a 30 km/h toca `batida-3-1`, `-2` ou `-3`; peça solta usa `plastico_duro/toca-3-1` a `3-3` e `chapa/toca-3-1` e `3-2`; vidro, `temperado/quebra-4-1`. Conferi arquivo e duração; não ouvi.
+- **F da Magrela desligado.** Todas no descanso.
+- **O dano, ele tinha razão:** a 10 km/h nada conta; a 35, a frente segue lisa. O choque se espalha por vários quadros e eu só lia o maior (686 de 972 cm/s). E a câmera de trás não mostra a frente.
+- **Noite:** a pé 63 fps (1% pior 52), dirigindo 58 (31), banco 57 (27). Memória do PC todo: 5,3 a 5,4 GB, perto do limite. Ainda não joguei os 3 minutos.
+- **C++:** não dá, não tem o compilador da Microsoft aqui. Mandem conta e números. A seguir: `batido` e `guiar/carro.json`.
+
 ## 29/12/2026, 02:56: conserto 1, o pisca-pisca
 Fotos: `ordem4-pisca-antes-depois.jpg` (4 quadros seguidos) e `ordem4-pisca-rua.jpg`
 - **Era do jogo, não só do teste.** Medi 12 quadros com a câmera parada e a chuva escondida, desligando um suspeito por vez.
