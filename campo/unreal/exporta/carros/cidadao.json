@@ -1,0 +1,258 @@
+{
+ "id": "cidadao",
+ "nome": "Cidadão",
+ "montadora": "kazan",
+ "tipo": 1,
+ "len": 4.63,
+ "larg": 1.819,
+ "alt": 1.415,
+ "entre_eixos": 2.7,
+ "centro_z": -0.065,
+ "rodas": {
+  "roda_f_e": {
+   "centro": [
+    0.7735,
+    0.323,
+    1.35
+   ],
+   "raio": 0.323,
+   "largura": 0.215,
+   "aro": 0.2159
+  },
+  "roda_t_e": {
+   "centro": [
+    0.781,
+    0.323,
+    -1.35
+   ],
+   "raio": 0.323,
+   "largura": 0.215,
+   "aro": 0.2159
+  },
+  "roda_f_d": {
+   "centro": [
+    -0.7735,
+    0.323,
+    1.35
+   ],
+   "raio": 0.323,
+   "largura": 0.215,
+   "aro": 0.2159
+  },
+  "roda_t_d": {
+   "centro": [
+    -0.781,
+    0.323,
+    -1.35
+   ],
+   "raio": 0.323,
+   "largura": 0.215,
+   "aro": 0.2159
+  }
+ },
+ "pivos": {
+  "porta_f_e": [
+   0.8239,
+   0.6,
+   0.9451
+  ],
+  "roda_f_e": [
+   0.7735,
+   0.323,
+   1.35
+  ],
+  "porta_t_e": [
+   0.8297,
+   0.6,
+   -0.1964
+  ],
+  "roda_t_e": [
+   0.781,
+   0.323,
+   -1.35
+  ],
+  "retrovisor_e": [
+   0.7709,
+   0.9828,
+   0.8439
+  ],
+  "porta_f_d": [
+   -0.8239,
+   0.6,
+   0.9451
+  ],
+  "roda_f_d": [
+   -0.7735,
+   0.323,
+   1.35
+  ],
+  "porta_t_d": [
+   -0.8297,
+   0.6,
+   -0.1964
+  ],
+  "roda_t_d": [
+   -0.781,
+   0.323,
+   -1.35
+  ],
+  "retrovisor_d": [
+   -0.7709,
+   0.9828,
+   0.8439
+  ],
+  "capo": [
+   0.0,
+   0.9114,
+   1.169
+  ],
+  "tampa": [
+   0.0,
+   1.0469,
+   -1.9407
+  ],
+  "parachoque_f": [
+   0.0,
+   0.4548,
+   1.6717
+  ],
+  "parachoque_t": [
+   0.0,
+   0.404,
+   -1.5436
+  ],
+  "volante": [
+   0.3695,
+   0.92,
+   0.535
+  ]
+ },
+ "eixo_volante": [
+  0,
+  0.4067,
+  -0.9135
+ ],
+ "olho": [
+  0.3695,
+  1.135,
+  0.055
+ ],
+ "cores": [
+  {
+   "nome": "Prata areia",
+   "hex": "#B9BCBE"
+  },
+  {
+   "nome": "Branco título de eleitor",
+   "hex": "#EDEDE8"
+  },
+  {
+   "nome": "Preto breu",
+   "hex": "#121316"
+  },
+  {
+   "nome": "Cinza vulcânica",
+   "hex": "#4A4E52"
+  },
+  {
+   "nome": "Azul passaporte",
+   "hex": "#1F2F55"
+  },
+  {
+   "nome": "Vermelho lava",
+   "hex": "#8E1A1E"
+  }
+ ],
+ "eixos": "+Y cima, +Z frente, +X esquerda; metros; origem no chão, meio dos eixos",
+ "quina_do_meio": "metades _e e _d têm os vértices de y=0 na mesma posição",
+ "malas": {
+  "litros": 428,
+  "comp": 0.852,
+  "larg": 1.28,
+  "larg_min": 0.97,
+  "alt": 0.431,
+  "piso_z": 0.569,
+  "boca": {
+   "larg": 1.276,
+   "soleira": 0.644,
+   "topo": 1.06
+  },
+  "acesso": "cima",
+  "bolsas": 4,
+  "encaixe_bolsa": [
+   [
+    -0.302,
+    0.569,
+    -1.614
+   ],
+   [
+    0.302,
+    0.569,
+    -1.614
+   ],
+   [
+    -0.302,
+    0.569,
+    -1.924
+   ],
+   [
+    0.302,
+    0.569,
+    -1.924
+   ]
+  ],
+  "arma_max": 1.301,
+  "encaixe_arma": [
+   [
+    0.0,
+    0.581,
+    -1.51
+   ],
+   [
+    0.0,
+    0.581,
+    -1.757
+   ],
+   [
+    0.0,
+    0.581,
+    -2.005
+   ],
+   [
+    0.0,
+    0.581,
+    -2.252
+   ]
+  ],
+  "arma_sobre_bolsa_z": 0.871,
+  "obs": "litros até o tampão, medidos na malha"
+ },
+ "sobe_com_a_tampa": [
+  "tampa",
+  "emblema_t",
+  "placa_t"
+ ],
+ "abre": {
+  "tampa": 72
+ },
+ "obs_malas": "tampa gira no eixo X do carro até 78 graus; o tampão gira junto até 52, preso pelos cordões; arma deitada ao longo de X (largura do carro)",
+ "triangulos": {
+  "l0": 121215,
+  "l1": 43922,
+  "l2": 11008,
+  "l3": 3634,
+  "l4": 511
+ },
+ "encaixe_teto": {
+  "giroflex": [
+   0,
+   1.411,
+   -0.376
+  ],
+  "luminoso_taxi": [
+   0,
+   1.411,
+   -0.426
+  ]
+ }
+}

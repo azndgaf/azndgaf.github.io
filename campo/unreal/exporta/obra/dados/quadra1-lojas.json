@@ -1,0 +1,5257 @@
+{
+ "sobre": "Quadro de cada loja: origem no meio da frente, no piso; x à direita de quem olha da rua, y para cima, z para fora. Em metros. grupo.position = origem; grupo.rotation.y = giro.",
+ "licenca": "Lote, altura, ladeira, largura, árvore e poste: GeoSampa, Prefeitura de São Paulo, CC BY-SA 4.0 (este arquivo segue a mesma licença). Dois contornos (o1, o2): © colaboradores do OpenStreetMap, ODbL.",
+ "lojas": [
+  {
+   "id": "i1559:0",
+   "loja": "bar-quixada",
+   "nome": "Bar Quixadá",
+   "lote": "i1559",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "boteco",
+   "semente": 255916956,
+   "origem": [
+    559.615,
+    -5.785,
+    167.01
+   ],
+   "giro": 1.548,
+   "aberta": true,
+   "fechada": false,
+   "frente": 6.4,
+   "parede": {
+    "x0": -3.751,
+    "x1": 3.751,
+    "y0": 2.71,
+    "y1": 4.051,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.2,
+    "x1": 3.2,
+    "altura": 2.71
+   },
+   "calcada": {
+    "esquerda": -0.264,
+    "meio": -0.11,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -3.671,
+    "x1": 3.671,
+    "z0": -0.36,
+    "z1": -26.5,
+    "altura": 3.931
+   },
+   "vitrines": [],
+   "porta": {
+    "x0": -3.2,
+    "x1": 3.2,
+    "altura": 2.71,
+    "z": -1.1,
+    "tipo": "vao livre"
+   },
+   "sala_falsa": {
+    "indice": 0,
+    "x0": -3.2,
+    "x1": 3.2,
+    "y0": 0,
+    "y1": 2.71,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "mural",
+     "tecnica": "pintura à mão",
+     "onde": "pintura da esquina",
+     "x": 0,
+     "y": 3.2,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.78,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "porta",
+     "tecnica": "pintura à mão",
+     "onde": "porta de aço, só com o bar fechado",
+     "x": 0,
+     "y": 1.3,
+     "z": 0,
+     "larg": 2.6,
+     "alt": 2.3,
+     "fundo_max": 0.15,
+     "apoio": "outro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "luminoso",
+     "tecnica": "luminoso de acrílico",
+     "onde": "por dentro, sobre a geladeira, visto pela porta aberta",
+     "x": 1.4,
+     "y": 2.05,
+     "z": -0.45,
+     "larg": 0.6,
+     "alt": 0.6,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": -2.35,
+     "y": 0.357,
+     "z": 0.75,
+     "larg": 0.58,
+     "alt": 0.88,
+     "fundo_max": 0.04,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 2.3,
+     "y": 1.25,
+     "z": 0,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro",
+     "provisorio": true
+    }
+   ]
+  },
+  {
+   "id": "i1559e:0",
+   "lote": "i1559e",
+   "terreo": 0,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 807988588,
+   "origem": [
+    542.218,
+    -6.192,
+    170.368
+   ],
+   "giro": -0.023,
+   "aberta": false,
+   "fechada": false,
+   "frente": 1.3,
+   "parede": {
+    "x0": -6.683,
+    "x1": 3.667,
+    "y0": 2.5,
+    "y1": 4.458,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.65,
+    "x1": 0.65,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.015,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -6.603,
+    "x1": 3.587,
+    "z0": -0.36,
+    "z1": -7.202,
+    "altura": 4.338
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1559e:1",
+   "lote": "i1559e",
+   "terreo": 1,
+   "tipo": "loja",
+   "ramo": "boteco",
+   "semente": 797977308,
+   "origem": [
+    551.199,
+    -6.19,
+    170.571
+   ],
+   "giro": -0.023,
+   "aberta": true,
+   "fechada": false,
+   "frente": 4.6,
+   "parede": {
+    "x0": -5.317,
+    "x1": 8.333,
+    "y0": 3.15,
+    "y1": 4.456,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.3,
+    "x1": 2.3,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.016,
+    "meio": -0.016,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -5.237,
+    "x1": 8.253,
+    "z0": -0.36,
+    "z1": -7.202,
+    "altura": 4.336
+   },
+   "vitrines": [],
+   "porta": {
+    "x0": -2.3,
+    "x1": 2.3,
+    "altura": 3.15,
+    "z": -1.1,
+    "tipo": "vao livre"
+   },
+   "sala_falsa": {
+    "indice": 0,
+    "x0": -2.3,
+    "x1": 2.3,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 8.6
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.803,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ]
+  },
+  {
+   "id": "i1563:0",
+   "loja": "salao-ideal",
+   "nome": "Salão Ideal",
+   "lote": "i1563",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "barbearia",
+   "semente": 357592791,
+   "origem": [
+    559.744,
+    -5.61,
+    160.387
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.4,
+   "parede": {
+    "x0": -3.134,
+    "x1": 2.917,
+    "y0": 2.85,
+    "y1": 3.846,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.7,
+    "x1": 2.7,
+    "altura": 2.85
+   },
+   "calcada": {
+    "esquerda": -0.168,
+    "meio": -0.091,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -3.054,
+    "x1": 2.837,
+    "z0": -0.36,
+    "z1": -24.1,
+    "altura": 3.726
+   },
+   "vitrines": [
+    {
+     "x0": -2.7,
+     "x1": -0.55,
+     "y0": 0.42,
+     "y1": 2.85,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 2.7,
+     "y0": 0.42,
+     "y1": 2.85,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.85,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     168,
+     171,
+     172
+    ],
+    "metal": 0.7
+   },
+   "sala_falsa": {
+    "indice": 4,
+    "x0": -2.7,
+    "x1": 2.7,
+    "y0": 0,
+    "y1": 2.85,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "vidro",
+     "tecnica": "adesivo no vidro",
+     "onde": "dourado por trás do vidro, na vitrine",
+     "x": -1.633,
+     "y": 1.75,
+     "z": -0.158,
+     "larg": 1.396,
+     "alt": 0.44,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "placa",
+     "tecnica": "letra-caixa",
+     "onde": "parede",
+     "x": 0,
+     "y": 3.18,
+     "z": 0,
+     "larg": 1.9,
+     "alt": 0.247,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "poste",
+     "tecnica": "luminoso de acrílico",
+     "onde": "cilindro giratório ao lado da porta",
+     "x": 2.59,
+     "y": 1.95,
+     "z": 0,
+     "larg": 0.19,
+     "alt": 0.83,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "placar",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "lousa na vitrine",
+     "x": 1.633,
+     "y": 1.5,
+     "z": 0,
+     "larg": 0.62,
+     "alt": 0.46,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.45,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.09,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -2.595,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1563:1",
+   "lote": "i1563",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 766089453,
+   "origem": [
+    559.834,
+    -5.562,
+    156.604
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 1.3,
+   "parede": {
+    "x0": -0.867,
+    "x1": 1.084,
+    "y0": 2.5,
+    "y1": 3.797,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.65,
+    "x1": 0.65,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.051,
+    "meio": -0.033,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -0.787,
+    "x1": 1.004,
+    "z0": -0.36,
+    "z1": -24.1,
+    "altura": 3.677
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1585:0",
+   "loja": "livraria-colofao",
+   "nome": "Livraria Colofão",
+   "lote": "i1585",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "livraria",
+   "semente": 807031203,
+   "origem": [
+    560.359,
+    -4.945,
+    137.925
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.072,
+   "parede": {
+    "x0": -2.916,
+    "x1": 2.726,
+    "y0": 2.744,
+    "y1": 4.587,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.536,
+    "x1": 2.536,
+    "altura": 2.744
+   },
+   "calcada": {
+    "esquerda": -0.189,
+    "meio": -0.105,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -2.836,
+    "x1": 2.646,
+    "z0": -0.36,
+    "z1": -39.7,
+    "altura": 4.467
+   },
+   "vitrines": [
+    {
+     "x0": -2.536,
+     "x1": -0.55,
+     "y0": 0,
+     "y1": 2.744,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 2.536,
+     "y0": 0,
+     "y1": 2.744,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.744,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 5,
+    "x0": -2.536,
+    "x1": 2.536,
+    "y0": 0,
+    "y1": 2.744,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "nome",
+     "tecnica": "letra-caixa",
+     "onde": "parede",
+     "x": 0,
+     "y": 3.09,
+     "z": 0,
+     "larg": 1.55,
+     "alt": 0.492,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "vidro",
+     "tecnica": "adesivo no vidro",
+     "onde": "rodapé da vitrine, como um colofão",
+     "x": -1.533,
+     "y": 0.62,
+     "z": -0.158,
+     "larg": 0.997,
+     "alt": 0.176,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "oculos",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro",
+     "x": 1.533,
+     "y": 1.75,
+     "z": -0.24,
+     "larg": 0.849,
+     "alt": 0.249,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "sarau",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na porta de vidro",
+     "x": 0,
+     "y": 1,
+     "z": -0.188,
+     "larg": 0.297,
+     "alt": 0.42,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.65,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.097,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 0.56,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -2.445,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "i1585:1",
+   "lote": "i1585",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 757002176,
+   "origem": [
+    560.45,
+    -4.858,
+    134.115
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 1.79,
+   "parede": {
+    "x0": -1.085,
+    "x1": 1.275,
+    "y0": 2.5,
+    "y1": 4.501,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.895,
+    "x1": 0.895,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.087,
+    "meio": -0.052,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -1.005,
+    "x1": 1.195,
+    "z0": -0.36,
+    "z1": -39.7,
+    "altura": 4.381
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1593:0",
+   "loja": "bar-do-tio-nercio",
+   "nome": "Bar do Tio Nércio",
+   "lote": "i1593",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "boteco",
+   "semente": 422778583,
+   "origem": [
+    560.612,
+    -4.606,
+    130.096
+   ],
+   "giro": 1.547,
+   "aberta": true,
+   "fechada": false,
+   "frente": 4.589,
+   "parede": {
+    "x0": -2.675,
+    "x1": 2.485,
+    "y0": 2.68,
+    "y1": 3.36,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.295,
+    "x1": 2.295,
+    "altura": 2.68
+   },
+   "calcada": {
+    "esquerda": -0.234,
+    "meio": -0.129,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -2.595,
+    "x1": 2.405,
+    "z0": -0.36,
+    "z1": -10.3,
+    "altura": 3.24
+   },
+   "vitrines": [],
+   "porta": {
+    "x0": -2.295,
+    "x1": 2.295,
+    "altura": 2.68,
+    "z": -1.1,
+    "tipo": "vao livre"
+   },
+   "sala_falsa": {
+    "indice": 0,
+    "x0": -2.295,
+    "x1": 2.295,
+    "y0": 0,
+    "y1": 2.68,
+    "prof": 8.589
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "luminoso",
+     "tecnica": "luminoso de acrílico",
+     "onde": "fachada, dado pela cervejaria",
+     "x": 0,
+     "y": 3.08,
+     "z": 0.14,
+     "larg": 2.35,
+     "alt": 0.6,
+     "fundo_max": 0.15,
+     "apoio": "parede",
+     "suporte": "calço de 14 cm: a cornija passa por trás"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "espelho",
+     "tecnica": "adesivo no vidro",
+     "onde": "azulejo ao lado do balcão",
+     "x": -1.5,
+     "y": 1.7,
+     "z": 0,
+     "larg": 0.432,
+     "alt": 0.164,
+     "fundo_max": 0.15,
+     "apoio": "vidro",
+     "provisorio": true
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "cerveja",
+     "tecnica": "neon de vidro",
+     "onde": "por dentro, na parede do fundo, visto pela porta aberta",
+     "x": 0.9,
+     "y": 1.95,
+     "z": -0.45,
+     "larg": 0.676,
+     "alt": 0.525,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "lousa na parede de azulejo",
+     "x": -1.5,
+     "y": 2.15,
+     "z": 0,
+     "larg": 0.62,
+     "alt": 0.56,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 1.65,
+     "y": 1.25,
+     "z": 0,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro",
+     "provisorio": true
+    }
+   ],
+   "afasta": 0.14
+  },
+  {
+   "id": "i1593:1",
+   "lote": "i1593",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 322506823,
+   "origem": [
+    560.686,
+    -4.533,
+    126.924
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 0.998,
+   "parede": {
+    "x0": -0.689,
+    "x1": 0.689,
+    "y0": 2.5,
+    "y1": 3.287,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.499,
+    "x1": 0.499,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.068,
+    "meio": -0.042,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -0.609,
+    "x1": 0.609,
+    "z0": -0.36,
+    "z1": -10.3,
+    "altura": 3.167
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1593:2",
+   "loja": "chaves-piratininga",
+   "nome": "Chaves Piratininga",
+   "lote": "i1593",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "chaveiro",
+   "semente": 483730084,
+   "origem": [
+    560.729,
+    -4.406,
+    125.097
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 1.896,
+   "parede": {
+    "x0": -1.138,
+    "x1": 1.328,
+    "y0": 2.48,
+    "y1": 3.16,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.948,
+    "x1": 0.948,
+    "altura": 2.48
+   },
+   "calcada": {
+    "esquerda": -0.121,
+    "meio": -0.069,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -1.058,
+    "x1": 1.248,
+    "z0": -0.36,
+    "z1": -10.3,
+    "altura": 3.04
+   },
+   "vitrines": [
+    {
+     "x0": -0.048,
+     "x1": 0.948,
+     "y0": 0,
+     "y1": 2.48,
+     "z": -0.16
+    },
+    {
+     "x0": -0.948,
+     "x1": -0.048,
+     "y0": 2.1,
+     "y1": 2.48,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.948,
+    "x1": -0.048,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 18,
+    "x0": -0.948,
+    "x1": 0.948,
+    "y0": 0,
+    "y1": 2.48,
+    "prof": 5.896
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "esmalte",
+     "tecnica": "pintura à mão",
+     "onde": "chapa esmaltada",
+     "x": 0,
+     "y": 2.8,
+     "z": 0.14,
+     "larg": 1.5,
+     "alt": 0.44,
+     "fundo_max": 0.15,
+     "apoio": "parede",
+     "suporte": "calço de 14 cm: a cornija passa por trás"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "aberto",
+     "tecnica": "painel de LED",
+     "onde": "por dentro do vidro",
+     "x": 0,
+     "y": 2.15,
+     "z": -0.24,
+     "larg": 0.62,
+     "alt": 0.17,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "servico",
+     "tecnica": "adesivo no vidro",
+     "onde": "vitrine",
+     "x": 0,
+     "y": 1.45,
+     "z": -0.158,
+     "larg": 0.543,
+     "alt": 0.361,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": 0.845,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "afasta": 0.14,
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "i1603:0",
+   "loja": "santa-agulha",
+   "nome": "Santa Agulha",
+   "lote": "i1603",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "tatuagem",
+   "semente": 932151877,
+   "origem": [
+    560.708,
+    -4.095,
+    121.197
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.207,
+   "parede": {
+    "x0": -2.484,
+    "x1": 2.294,
+    "y0": 2.7,
+    "y1": 4.025,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.104,
+    "x1": 2.104,
+    "altura": 2.7
+   },
+   "calcada": {
+    "esquerda": -0.269,
+    "meio": -0.147,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -2.404,
+    "x1": 2.214,
+    "z0": -0.36,
+    "z1": -39.7,
+    "altura": 3.905
+   },
+   "vitrines": [
+    {
+     "x0": -2.104,
+     "x1": -0.55,
+     "y0": 0,
+     "y1": 2.7,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 2.104,
+     "y0": 0,
+     "y1": 2.7,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.7,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     96,
+     62,
+     40
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 9,
+    "x0": -2.104,
+    "x1": 2.104,
+    "y0": 0,
+    "y1": 2.7,
+    "prof": 8.207
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "mural",
+     "tecnica": "pintura à mão",
+     "onde": "parede preta, dourado à mão",
+     "x": 0,
+     "y": 3.08,
+     "z": 0,
+     "larg": 2.65,
+     "alt": 0.56,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "neon",
+     "tecnica": "neon de vidro",
+     "onde": "por dentro do vidro",
+     "x": -1.4,
+     "y": 1.6,
+     "z": -0.24,
+     "larg": 0.413,
+     "alt": 0.881,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "flash",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na vitrine: desenhos para escolher",
+     "x": 1.4,
+     "y": 1.45,
+     "z": 0,
+     "larg": 0.594,
+     "alt": 0.841,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.085,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.05,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -2.245,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "i1603:1",
+   "lote": "i1603",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 663188416,
+   "origem": [
+    560.779,
+    -4.006,
+    118.177
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 1.074,
+   "parede": {
+    "x0": -0.727,
+    "x1": 0.727,
+    "y0": 2.5,
+    "y1": 3.936,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.537,
+    "x1": 0.537,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.081,
+    "meio": -0.048,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -0.647,
+    "x1": 0.647,
+    "z0": -0.36,
+    "z1": -39.7,
+    "altura": 3.816
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1603:2",
+   "loja": "chaveiro-gira-mundo",
+   "nome": "Chaveiro Gira-Mundo",
+   "lote": "i1603",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "chaveiro",
+   "semente": 250859261,
+   "origem": [
+    560.821,
+    -3.871,
+    116.41
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": true,
+   "frente": 1.701,
+   "parede": {
+    "x0": -1.04,
+    "x1": 1.23,
+    "y0": 2.47,
+    "y1": 3.801,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.85,
+    "x1": 0.85,
+    "altura": 2.47
+   },
+   "calcada": {
+    "esquerda": -0.127,
+    "meio": -0.069,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -0.96,
+    "x1": 1.15,
+    "z0": -0.36,
+    "z1": -39.7,
+    "altura": 3.681
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": {
+    "indice": 18,
+    "x0": -0.85,
+    "x1": 0.85,
+    "y0": 0,
+    "y1": 2.47,
+    "prof": 5.701
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "placa",
+     "tecnica": "pintura à mão",
+     "onde": "chapa pintada",
+     "x": 0,
+     "y": 2.85,
+     "z": 0,
+     "larg": 1.75,
+     "alt": 0.56,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "chave",
+     "tecnica": "bandeirola",
+     "onde": "chave de chapa que gira no vento",
+     "x": 1,
+     "y": 3.3,
+     "z": 0.14,
+     "larg": 0.279,
+     "alt": 0.742,
+     "fundo_max": 0.15,
+     "apoio": "parede",
+     "suporte": "calço de 14 cm: a cornija passa por trás"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "faixa",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de aço, adesivo de emergência",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.9,
+     "alt": 0.3,
+     "fundo_max": 0.15,
+     "apoio": "outro"
+    }
+   ],
+   "afasta": 0.14
+  },
+  {
+   "id": "i1619:0",
+   "loja": "alfazema-77",
+   "nome": "Alfazema 77",
+   "lote": "i1619",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "roupa",
+   "semente": 208412111,
+   "origem": [
+    561.081,
+    -3.409,
+    110.775
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.2,
+   "parede": {
+    "x0": -4.277,
+    "x1": 3.938,
+    "y0": 2.85,
+    "y1": 5.293,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.6,
+    "x1": 3.6,
+    "altura": 2.85
+   },
+   "calcada": {
+    "esquerda": -0.421,
+    "meio": -0.217,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -4.197,
+    "x1": 3.858,
+    "z0": -0.36,
+    "z1": -39.7,
+    "altura": 5.173
+   },
+   "vitrines": [
+    {
+     "x0": -3.6,
+     "x1": -0.55,
+     "y0": 0,
+     "y1": 2.85,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 3.6,
+     "y0": 0,
+     "y1": 2.85,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.85,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     58,
+     56,
+     54
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 2,
+    "x0": -3.6,
+    "x1": 3.6,
+    "y0": 0,
+    "y1": 2.85,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "nome",
+     "tecnica": "letra-caixa com luz",
+     "onde": "parede, sem fundo",
+     "x": -0.18,
+     "y": 3.23,
+     "z": 0,
+     "larg": 1.781,
+     "alt": 0.312,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "ramo",
+     "tecnica": "adesivo no vidro",
+     "onde": "vitrine esquerda, do chão ao alto",
+     "x": -2.233,
+     "y": 1.33,
+     "z": -0.158,
+     "larg": 0.461,
+     "alt": 2.232,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.35,
+     "z": -0.188,
+     "larg": 0.288,
+     "alt": 0.255,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": 3.495,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartao",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na vitrine",
+     "x": 2.233,
+     "y": 0.42,
+     "z": 0,
+     "larg": 0.21,
+     "alt": 0.13,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "i1619:1",
+   "lote": "i1619",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 409753863,
+   "origem": [
+    561.236,
+    -3.113,
+    104.2
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.6,
+   "parede": {
+    "x0": -2.638,
+    "x1": 2.638,
+    "y0": 2.5,
+    "y1": 4.997,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.3,
+    "x1": 2.3,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.273,
+    "meio": -0.144,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -2.558,
+    "x1": 2.558,
+    "z0": -0.36,
+    "z1": -39.7,
+    "altura": 4.877
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1619:2",
+   "loja": "restaurante-virado",
+   "nome": "Restaurante Virado",
+   "lote": "i1619",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "restaurante",
+   "semente": 917477369,
+   "origem": [
+    561.4,
+    -2.637,
+    97.225
+   ],
+   "giro": 1.547,
+   "aberta": false,
+   "fechada": false,
+   "frente": 8,
+   "parede": {
+    "x0": -4.338,
+    "x1": 4.677,
+    "y0": 2.776,
+    "y1": 4.521,
+    "z": 0
+   },
+   "vao": {
+    "x0": -4,
+    "x1": 4,
+    "altura": 2.776
+   },
+   "calcada": {
+    "esquerda": -0.454,
+    "meio": -0.232,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -4.258,
+    "x1": 4.597,
+    "z0": -0.36,
+    "z1": -39.7,
+    "altura": 4.401
+   },
+   "vitrines": [
+    {
+     "x0": -4,
+     "x1": -0.55,
+     "y0": 0.42,
+     "y1": 2.776,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 4,
+     "y0": 0.42,
+     "y1": 2.776,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.776,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 6,
+    "x0": -4,
+    "x1": 4,
+    "y0": 0,
+    "y1": 2.776,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "nome",
+     "tecnica": "letra-caixa com luz",
+     "onde": "fachada, frente acesa",
+     "x": -0.3,
+     "y": 3.23,
+     "z": 0,
+     "larg": 2.237,
+     "alt": 0.707,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "semana",
+     "tecnica": "adesivo no vidro",
+     "onde": "vitrine: a semana inteira",
+     "x": -2.5,
+     "y": 1.65,
+     "z": -0.158,
+     "larg": 1.2,
+     "alt": 0.58,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": 3,
+     "y": 0.511,
+     "z": 0.75,
+     "larg": 0.6,
+     "alt": 0.94,
+     "fundo_max": 0.04,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.089,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.05,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "panela",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro",
+     "x": 2.5,
+     "y": 1.7,
+     "z": -0.24,
+     "larg": 0.539,
+     "alt": 0.524,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "i1655:2",
+   "lote": "i1655",
+   "terreo": 2,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 793283668,
+   "origem": [
+    559.941,
+    -1.691,
+    76.675
+   ],
+   "giro": 1.548,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.2,
+   "parede": {
+    "x0": -2.675,
+    "x1": 2.675,
+    "y0": 2.5,
+    "y1": 5.102,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.1,
+    "x1": 2.1,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.203,
+    "meio": -0.108,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -2.595,
+    "x1": 2.595,
+    "z0": -0.36,
+    "z1": -35.2,
+    "altura": 4.982
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1693:0",
+   "lote": "i1693",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "mercado",
+   "semente": 657184025,
+   "origem": [
+    560.634,
+    -0.671,
+    52.896
+   ],
+   "giro": 1.552,
+   "aberta": false,
+   "fechada": false,
+   "frente": 8,
+   "parede": {
+    "x0": -6.125,
+    "x1": 5.063,
+    "y0": 3.15,
+    "y1": 5.324,
+    "z": 0
+   },
+   "vao": {
+    "x0": -4,
+    "x1": 4,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.334,
+    "meio": -0.175,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -6.045,
+    "x1": 4.983,
+    "z0": -0.36,
+    "z1": -35.1,
+    "altura": 5.204
+   },
+   "vitrines": [
+    {
+     "x0": -2.9,
+     "x1": 4,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -4,
+     "x1": -2.9,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -4,
+    "x1": -2.9,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 3,
+    "x0": -4,
+    "x1": 4,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 4.237,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1693:1",
+   "lote": "i1693",
+   "terreo": 1,
+   "tipo": "loja",
+   "ramo": "papelaria",
+   "semente": 653670794,
+   "origem": [
+    560.799,
+    -0.357,
+    43.972
+   ],
+   "giro": 1.552,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.6,
+   "parede": {
+    "x0": -3.863,
+    "x1": 3.863,
+    "y0": 3.15,
+    "y1": 5.01,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.8,
+    "x1": 2.8,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.243,
+    "meio": -0.13,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -3.783,
+    "x1": 3.783,
+    "z0": -0.36,
+    "z1": -35.1,
+    "altura": 4.89
+   },
+   "vitrines": [
+    {
+     "x0": -1.7,
+     "x1": 2.8,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -2.8,
+     "x1": -1.7,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -2.8,
+    "x1": -1.7,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     58,
+     56,
+     54
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 3,
+    "x0": -2.8,
+    "x1": 2.8,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 4.08,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1693:2",
+   "lote": "i1693",
+   "terreo": 2,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 737033598,
+   "origem": [
+    560.935,
+    -0.057,
+    36.648
+   ],
+   "giro": 1.552,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.8,
+   "parede": {
+    "x0": -3.463,
+    "x1": 3.463,
+    "y0": 2.5,
+    "y1": 4.71,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.4,
+    "x1": 2.4,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.226,
+    "meio": -0.122,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -3.383,
+    "x1": 3.383,
+    "z0": -0.36,
+    "z1": -35.1,
+    "altura": 4.59
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1693:3",
+   "lote": "i1693",
+   "terreo": 3,
+   "tipo": "loja",
+   "ramo": "roupa",
+   "semente": 674584677,
+   "origem": [
+    561.09,
+    0.17,
+    28.324
+   ],
+   "giro": 1.552,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.6,
+   "parede": {
+    "x0": -4.863,
+    "x1": 5.925,
+    "y0": 3.15,
+    "y1": 4.483,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.8,
+    "x1": 3.8,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.146,
+    "meio": -0.025,
+    "direita": -0.019
+   },
+   "planta": {
+    "x0": -4.783,
+    "x1": 5.845,
+    "z0": -0.36,
+    "z1": -35.1,
+    "altura": 4.363
+   },
+   "vitrines": [
+    {
+     "x0": -3.8,
+     "x1": 2.7,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2.7,
+     "x1": 3.8,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2.7,
+    "x1": 3.8,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     58,
+     56,
+     54
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 2,
+    "x0": -3.8,
+    "x1": 3.8,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.817,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "i1693e:0",
+   "lote": "i1693e",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "lanchonete",
+   "semente": 59326346,
+   "origem": [
+    555.541,
+    0.165,
+    22.295
+   ],
+   "giro": 3.123,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.4,
+   "parede": {
+    "x0": -5.66,
+    "x1": 4.68,
+    "y0": 3.15,
+    "y1": 4.488,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.7,
+    "x1": 3.7,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.015,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -5.58,
+    "x1": 4.6,
+    "z0": -0.36,
+    "z1": -36.326,
+    "altura": 4.368
+   },
+   "vitrines": [
+    {
+     "x0": -3.7,
+     "x1": 2.6,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2.6,
+     "x1": 3.7,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2.6,
+    "x1": 3.7,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 1,
+    "x0": -3.7,
+    "x1": 3.7,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.819,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1693e:1",
+   "lote": "i1693e",
+   "terreo": 1,
+   "tipo": "loja",
+   "ramo": "discos",
+   "semente": 822919168,
+   "origem": [
+    546.882,
+    0.165,
+    22.134
+   ],
+   "giro": 3.123,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6,
+   "parede": {
+    "x0": -3.98,
+    "x1": 3.98,
+    "y0": 3.15,
+    "y1": 4.488,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3,
+    "x1": 3,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.015,
+    "direita": -0.016
+   },
+   "planta": {
+    "x0": -3.9,
+    "x1": 3.9,
+    "z0": -0.36,
+    "z1": -36.326,
+    "altura": 4.368
+   },
+   "vitrines": [
+    {
+     "x0": -3,
+     "x1": 1.9,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 1.9,
+     "x1": 3,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 1.9,
+    "x1": 3,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     96,
+     62,
+     40
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 8,
+    "x0": -3,
+    "x1": 3,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.819,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "i1693e:2",
+   "lote": "i1693e",
+   "terreo": 2,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 280619180,
+   "origem": [
+    539.524,
+    0.164,
+    21.997
+   ],
+   "giro": 3.123,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.8,
+   "parede": {
+    "x0": -3.38,
+    "x1": 3.38,
+    "y0": 2.5,
+    "y1": 4.489,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.4,
+    "x1": 2.4,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.016,
+    "direita": -0.017
+   },
+   "planta": {
+    "x0": -3.3,
+    "x1": 3.3,
+    "z0": -0.36,
+    "z1": -36.326,
+    "altura": 4.369
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "i1693e:3",
+   "lote": "i1693e",
+   "terreo": 3,
+   "tipo": "loja",
+   "ramo": "roupa",
+   "semente": 698254640,
+   "origem": [
+    531.465,
+    0.161,
+    21.848
+   ],
+   "giro": 3.123,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.4,
+   "parede": {
+    "x0": -4.68,
+    "x1": 5.66,
+    "y0": 3.15,
+    "y1": 4.492,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.7,
+    "x1": 3.7,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.018,
+    "direita": -0.022
+   },
+   "planta": {
+    "x0": -4.6,
+    "x1": 5.58,
+    "z0": -0.36,
+    "z1": -36.326,
+    "altura": 4.372
+   },
+   "vitrines": [
+    {
+     "x0": -3.7,
+     "x1": 2.6,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2.6,
+     "x1": 3.7,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2.6,
+    "x1": 3.7,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 2,
+    "x0": -3.7,
+    "x1": 3.7,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.821,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "o1:0",
+   "loja": "casa-do-trinca-ferro",
+   "nome": "Casa do Trinca-Ferro",
+   "lote": "o1",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "instrumentos",
+   "semente": 73464094,
+   "origem": [
+    576.32,
+    -2.213,
+    87.4
+   ],
+   "giro": -1.597,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.6,
+   "parede": {
+    "x0": -3.101,
+    "x1": 2.701,
+    "y0": 2.75,
+    "y1": 4.524,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.3,
+    "x1": 2.3,
+    "altura": 2.75
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.13,
+    "direita": -0.247
+   },
+   "planta": {
+    "x0": -3.021,
+    "x1": 2.621,
+    "z0": -0.36,
+    "z1": -29.7,
+    "altura": 4.404
+   },
+   "vitrines": [
+    {
+     "x0": -2.3,
+     "x1": -0.55,
+     "y0": 0.42,
+     "y1": 2.75,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 2.3,
+     "y0": 0.42,
+     "y1": 2.75,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.75,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 8,
+    "x0": -2.3,
+    "x1": 2.3,
+    "y0": 0,
+    "y1": 2.75,
+    "prof": 8.6
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "placa",
+     "tecnica": "pintura à mão",
+     "onde": "madeira pintada na fachada",
+     "x": 0,
+     "y": 3.2,
+     "z": 0,
+     "larg": 3.1,
+     "alt": 0.7,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "viola",
+     "tecnica": "adesivo no vidro",
+     "onde": "dourado por trás do vidro, na vitrine",
+     "x": -1.367,
+     "y": 1.45,
+     "z": -0.158,
+     "larg": 0.382,
+     "alt": 1.055,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "aula",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel com tirinhas, na vitrine",
+     "x": 1.367,
+     "y": 1.3,
+     "z": 0,
+     "larg": 0.21,
+     "alt": 0.294,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.094,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "o1:1",
+   "lote": "o1",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 772091158,
+   "origem": [
+    576.215,
+    -2.487,
+    91.45
+   ],
+   "giro": -1.597,
+   "aberta": false,
+   "fechada": false,
+   "frente": 1.9,
+   "parede": {
+    "x0": -1.351,
+    "x1": 1.351,
+    "y0": 2.5,
+    "y1": 4.798,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.95,
+    "x1": 0.95,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.065,
+    "direita": -0.115
+   },
+   "planta": {
+    "x0": -1.271,
+    "x1": 1.271,
+    "z0": -0.36,
+    "z1": -29.7,
+    "altura": 4.678
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "o1:2",
+   "loja": "padaria-flor-da-augusta",
+   "nome": "Panificadora Flor da Augusta",
+   "lote": "o1",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "padaria",
+   "semente": 431159960,
+   "origem": [
+    576.112,
+    -2.629,
+    95.4
+   ],
+   "giro": -1.597,
+   "aberta": true,
+   "fechada": false,
+   "frente": 4.4,
+   "parede": {
+    "x0": -2.601,
+    "x1": 2.601,
+    "y0": 2.7,
+    "y1": 4.941,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.2,
+    "x1": 2.2,
+    "altura": 2.7
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.134,
+    "direita": -0.255
+   },
+   "planta": {
+    "x0": -2.521,
+    "x1": 2.521,
+    "z0": -0.36,
+    "z1": -29.7,
+    "altura": 4.821
+   },
+   "vitrines": [],
+   "porta": {
+    "x0": -2.2,
+    "x1": 2.2,
+    "altura": 2.7,
+    "z": -1.1,
+    "tipo": "vao livre"
+   },
+   "sala_falsa": {
+    "indice": 1,
+    "x0": -2.2,
+    "x1": 2.2,
+    "y0": 0,
+    "y1": 2.7,
+    "prof": 8.4
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "fachada",
+     "tecnica": "lona com luz por trás",
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.2,
+     "z": 0,
+     "larg": 3.4,
+     "alt": 0.85,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ]
+  },
+  {
+   "id": "o1:3",
+   "loja": "trapo",
+   "nome": "Trapo",
+   "lote": "o1",
+   "terreo": 3,
+   "tipo": "loja",
+   "ramo": "roupa",
+   "semente": 398312427,
+   "origem": [
+    575.978,
+    -2.913,
+    100.6
+   ],
+   "giro": -1.597,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.4,
+   "parede": {
+    "x0": -2.601,
+    "x1": 3.001,
+    "y0": 2.777,
+    "y1": 5.225,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.2,
+    "x1": 2.2,
+    "altura": 2.777
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.138,
+    "direita": -0.261
+   },
+   "planta": {
+    "x0": -2.521,
+    "x1": 2.921,
+    "z0": -0.36,
+    "z1": -29.7,
+    "altura": 5.105
+   },
+   "vitrines": [
+    {
+     "x0": -2.2,
+     "x1": -0.55,
+     "y0": 0,
+     "y1": 2.777,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 2.2,
+     "y0": 0,
+     "y1": 2.777,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.777,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 2,
+    "x0": -2.2,
+    "x1": 2.2,
+    "y0": 0,
+    "y1": 2.777,
+    "prof": 8.4
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "nome",
+     "tecnica": "letra-caixa",
+     "onde": "parede",
+     "x": 0,
+     "y": 3.1,
+     "z": 0,
+     "larg": 2.817,
+     "alt": 0.445,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "vidro",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.45,
+     "z": -0.188,
+     "larg": 0.3,
+     "alt": 0.055,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "fila",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": 1.7,
+     "y": 0.247,
+     "z": 0.75,
+     "larg": 0.46,
+     "alt": 0.78,
+     "fundo_max": 0.025,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "luz",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro, no fundo da loja",
+     "x": -1.3,
+     "y": 1.75,
+     "z": -0.24,
+     "larg": 0.872,
+     "alt": 0.012,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 0.96,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "o2:0",
+   "loja": "cantina-tia-zuleika",
+   "nome": "Cantina Tia Zuleika",
+   "lote": "o2",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "restaurante",
+   "semente": 375580980,
+   "origem": [
+    575.732,
+    -3.293,
+    107.975
+   ],
+   "giro": -1.6,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.6,
+   "parede": {
+    "x0": -3.977,
+    "x1": 3.389,
+    "y0": 2.643,
+    "y1": 4.551,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.8,
+    "x1": 2.8,
+    "altura": 2.643
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.173,
+    "direita": -0.331
+   },
+   "planta": {
+    "x0": -3.897,
+    "x1": 3.309,
+    "z0": -0.36,
+    "z1": -29.7,
+    "altura": 4.431
+   },
+   "vitrines": [
+    {
+     "x0": -2.56,
+     "x1": -0.86,
+     "y0": 0.745,
+     "y1": 2.46,
+     "z": -0.16
+    },
+    {
+     "x0": 0.86,
+     "x1": 2.56,
+     "y0": 0.745,
+     "y1": 2.46,
+     "z": -0.16
+    }
+   ],
+   "porta": {
+    "x0": -0.6,
+    "x1": 0.6,
+    "altura": 2.46,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     84,
+     52,
+     34
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 6,
+    "x0": -2.8,
+    "x1": 2.8,
+    "y0": 0,
+    "y1": 2.643,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "fachada",
+     "tecnica": "neon de vidro",
+     "onde": "parede acima da porta",
+     "x": 0,
+     "y": 3.18,
+     "z": 0,
+     "larg": 2.764,
+     "alt": 0.874,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "massas",
+     "tecnica": "luminoso de acrílico",
+     "onde": "por dentro do vidro",
+     "x": -1.7,
+     "y": 1.95,
+     "z": -0.24,
+     "larg": 0.98,
+     "alt": 0.3,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.42,
+     "alt": 0.467,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "toldo",
+     "tecnica": "toldo",
+     "onde": "sobre a vitrine",
+     "x": -1.7,
+     "y": 2.64,
+     "z": 0,
+     "larg": 2.3,
+     "alt": 0.261,
+     "fundo_max": 0.7,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": 2.25,
+     "y": 0.26,
+     "z": 0.75,
+     "larg": 0.56,
+     "alt": 0.9,
+     "fundo_max": 0.04,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "vinhos",
+     "tecnica": "neon de vidro",
+     "onde": "por dentro do vidro, segunda vitrine",
+     "x": 1.7,
+     "y": 1.75,
+     "z": -0.24,
+     "larg": 0.921,
+     "alt": 0.35,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.01,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "o2:1",
+   "loja": "hotel-palacio-novo",
+   "nome": "Hotel Palácio Novo",
+   "lote": "o2",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "hotel",
+   "semente": 455325673,
+   "origem": [
+    575.553,
+    -3.676,
+    114.05
+   ],
+   "giro": -1.6,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.2,
+   "parede": {
+    "x0": -2.689,
+    "x1": 2.689,
+    "y0": 2.9,
+    "y1": 4.934,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.1,
+    "x1": 2.1,
+    "altura": 2.9
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.134,
+    "direita": -0.256
+   },
+   "planta": {
+    "x0": -2.609,
+    "x1": 2.609,
+    "z0": -0.36,
+    "z1": -29.7,
+    "altura": 4.814
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "marquise",
+     "tecnica": "letra-caixa",
+     "onde": "na testa da marquise",
+     "x": 0,
+     "y": 3.42,
+     "z": 0,
+     "larg": 2.715,
+     "alt": 0.301,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "vertical",
+     "tecnica": "neon de vidro",
+     "onde": "bandeirola de ferro, rente à lei: topo a 4,95 m",
+     "x": 1.95,
+     "y": 3.89,
+     "z": 0,
+     "larg": 0.535,
+     "alt": 2.115,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "vagas",
+     "tecnica": "neon de vidro",
+     "onde": "por dentro do vidro, ao lado da recepção",
+     "x": 1.233,
+     "y": 1.95,
+     "z": -0.24,
+     "larg": 0.95,
+     "alt": 0.31,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, dourado por trás",
+     "x": 0,
+     "y": 1.5,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.428,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    }
+   ]
+  },
+  {
+   "id": "o2:2",
+   "loja": "quitanda-do-nelson",
+   "nome": "Quitanda do Nélson",
+   "lote": "o2",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "mercado",
+   "semente": 540248663,
+   "origem": [
+    575.37,
+    -3.987,
+    120.225
+   ],
+   "giro": -1.6,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.8,
+   "parede": {
+    "x0": -3.489,
+    "x1": 4.077,
+    "y0": 2.75,
+    "y1": 5.245,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.9,
+    "x1": 2.9,
+    "altura": 2.75
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.194,
+    "direita": -0.375
+   },
+   "planta": {
+    "x0": -3.409,
+    "x1": 3.997,
+    "z0": -0.36,
+    "z1": -29.7,
+    "altura": 5.125
+   },
+   "vitrines": [
+    {
+     "x0": -2.9,
+     "x1": -0.55,
+     "y0": 0.42,
+     "y1": 2.75,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 2.9,
+     "y0": 0.42,
+     "y1": 2.75,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.75,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 3,
+    "x0": -2.9,
+    "x1": 2.9,
+    "y0": 0,
+    "y1": 2.75,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "mural",
+     "tecnica": "pintura à mão",
+     "onde": "pintado na parede",
+     "x": 0,
+     "y": 3.23,
+     "z": 0,
+     "larg": 3.5,
+     "alt": 0.76,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "precos",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão nas caixas",
+     "x": -1.2,
+     "y": 0.9,
+     "z": 0,
+     "larg": 0.34,
+     "alt": 0.24,
+     "fundo_max": 0.15,
+     "apoio": "outro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "cavalete na calçada",
+     "x": 2.25,
+     "y": 0.225,
+     "z": 0.75,
+     "larg": 0.56,
+     "alt": 0.88,
+     "fundo_max": 0.04,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "banana",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão nas caixas",
+     "x": 0.25,
+     "y": 0.9,
+     "z": 0,
+     "larg": 0.34,
+     "alt": 0.24,
+     "fundo_max": 0.15,
+     "apoio": "outro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "ovos",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão nas caixas",
+     "x": 1.3,
+     "y": 0.9,
+     "z": 0,
+     "larg": 0.3,
+     "alt": 0.22,
+     "fundo_max": 0.15,
+     "apoio": "outro"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1562:3",
+   "lote": "p1562",
+   "terreo": 3,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 780601539,
+   "origem": [
+    576.244,
+    -5.473,
+    155.016
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 3.2,
+   "parede": {
+    "x0": -2.271,
+    "x1": 2.271,
+    "y0": 2.5,
+    "y1": 4.806,
+    "z": 0
+   },
+   "vao": {
+    "x0": -1.6,
+    "x1": 1.6,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.059,
+    "direita": -0.104
+   },
+   "planta": {
+    "x0": -2.191,
+    "x1": 2.191,
+    "z0": -0.36,
+    "z1": -21.8,
+    "altura": 4.686
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "p1562:5",
+   "lote": "p1562",
+   "terreo": 5,
+   "tipo": "loja",
+   "ramo": "farmacia",
+   "semente": 553127910,
+   "origem": [
+    575.993,
+    -5.736,
+    165.798
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6.2,
+   "parede": {
+    "x0": -3.771,
+    "x1": 4.443,
+    "y0": 3.15,
+    "y1": 5.068,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.1,
+    "x1": 3.1,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.105,
+    "direita": -0.215
+   },
+   "planta": {
+    "x0": -3.691,
+    "x1": 4.363,
+    "z0": -0.36,
+    "z1": -21.8,
+    "altura": 4.948
+   },
+   "vitrines": [
+    {
+     "x0": -2,
+     "x1": 3.1,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -3.1,
+     "x1": -2,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -3.1,
+    "x1": -2,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     168,
+     171,
+     172
+    ],
+    "metal": 0.7
+   },
+   "sala_falsa": {
+    "indice": 7,
+    "x0": -3.1,
+    "x1": 3.1,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 4.109,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1562e:0",
+   "lote": "p1562e",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "farmacia",
+   "semente": 165523813,
+   "origem": [
+    579.806,
+    -6.081,
+    170.331
+   ],
+   "giro": -0.023,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.8,
+   "parede": {
+    "x0": -3.917,
+    "x1": 3.408,
+    "y0": 3.15,
+    "y1": 5.413,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.9,
+    "x1": 2.9,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.094,
+    "direita": -0.104
+   },
+   "planta": {
+    "x0": -3.837,
+    "x1": 3.328,
+    "z0": -0.36,
+    "z1": -33.699,
+    "altura": 5.293
+   },
+   "vitrines": [
+    {
+     "x0": -2.9,
+     "x1": 1.8,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 1.8,
+     "x1": 2.9,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 1.8,
+    "x1": 2.9,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     168,
+     171,
+     172
+    ],
+    "metal": 0.7
+   },
+   "sala_falsa": {
+    "indice": 7,
+    "x0": -2.9,
+    "x1": 2.9,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 4.282,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1562e:2",
+   "lote": "p1562e",
+   "terreo": 2,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 293191845,
+   "origem": [
+    588.137,
+    -6.173,
+    170.525
+   ],
+   "giro": -0.023,
+   "aberta": false,
+   "fechada": false,
+   "frente": 1.6,
+   "parede": {
+    "x0": -1.308,
+    "x1": 1.308,
+    "y0": 2.5,
+    "y1": 5.505,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.8,
+    "x1": 0.8,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.015,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -1.228,
+    "x1": 1.228,
+    "z0": -0.36,
+    "z1": -33.699,
+    "altura": 5.385
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "p1594:0",
+   "loja": "salao-da-neide",
+   "nome": "Salão da Neide",
+   "lote": "p1594",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "salao",
+   "semente": 117016003,
+   "origem": [
+    576.974,
+    -4.46,
+    127.668
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 3.9,
+   "parede": {
+    "x0": -2.348,
+    "x1": 2.149,
+    "y0": 2.85,
+    "y1": 4.508,
+    "z": 0
+   },
+   "vao": {
+    "x0": -1.95,
+    "x1": 1.95,
+    "altura": 2.85
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.121,
+    "direita": -0.22
+   },
+   "planta": {
+    "x0": -2.268,
+    "x1": 2.069,
+    "z0": -0.36,
+    "z1": -27.8,
+    "altura": 4.388
+   },
+   "vitrines": [
+    {
+     "x0": -1.95,
+     "x1": -0.55,
+     "y0": 0.42,
+     "y1": 2.85,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 1.95,
+     "y0": 0.42,
+     "y1": 2.85,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.85,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     168,
+     171,
+     172
+    ],
+    "metal": 0.7
+   },
+   "sala_falsa": {
+    "indice": 4,
+    "x0": -1.95,
+    "x1": 1.95,
+    "y0": 0,
+    "y1": 2.85,
+    "prof": 7.9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "toldo",
+     "tecnica": "toldo",
+     "onde": "toldo de policarbonato",
+     "x": 0,
+     "y": 2.9,
+     "z": 0,
+     "larg": 3.3,
+     "alt": 0.42,
+     "fundo_max": 0.85,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "neon",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro",
+     "x": -1.133,
+     "y": 1.9,
+     "z": -0.24,
+     "larg": 0.478,
+     "alt": 0.185,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "servicos",
+     "tecnica": "adesivo no vidro",
+     "onde": "vitrine",
+     "x": 1.133,
+     "y": 1.65,
+     "z": -0.158,
+     "larg": 0.288,
+     "alt": 0.368,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "cartaz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na vitrine",
+     "x": 1.133,
+     "y": 0.82,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.56,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.55,
+     "z": -0.188,
+     "larg": 0.311,
+     "alt": 0.1,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.1,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -1.845,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "p1594:1",
+   "lote": "p1594",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 679542013,
+   "origem": [
+    576.893,
+    -4.685,
+    131.115
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 2.2,
+   "parede": {
+    "x0": -1.299,
+    "x1": 1.299,
+    "y0": 2.5,
+    "y1": 4.732,
+    "z": 0
+   },
+   "vao": {
+    "x0": -1.1,
+    "x1": 1.1,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.067,
+    "direita": -0.117
+   },
+   "planta": {
+    "x0": -1.219,
+    "x1": 1.219,
+    "z0": -0.36,
+    "z1": -27.8,
+    "altura": 4.612
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "p1594:2",
+   "loja": "inferninho-de-bolso",
+   "nome": "Inferninho de Bolso",
+   "lote": "p1594",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "bar",
+   "semente": 814798311,
+   "origem": [
+    576.818,
+    -4.805,
+    134.262
+   ],
+   "giro": -1.594,
+   "aberta": true,
+   "fechada": false,
+   "frente": 3.3,
+   "parede": {
+    "x0": -1.849,
+    "x1": 2.048,
+    "y0": 2.438,
+    "y1": 4.852,
+    "z": 0
+   },
+   "vao": {
+    "x0": -1.65,
+    "x1": 1.65,
+    "altura": 2.438
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.084,
+    "direita": -0.148
+   },
+   "planta": {
+    "x0": -1.769,
+    "x1": 1.968,
+    "z0": -0.36,
+    "z1": -27.8,
+    "altura": 4.732
+   },
+   "vitrines": [],
+   "porta": {
+    "x0": -1.65,
+    "x1": 1.65,
+    "altura": 2.438,
+    "z": -1.1,
+    "tipo": "vao livre"
+   },
+   "sala_falsa": {
+    "indice": 0,
+    "x0": -1.65,
+    "x1": 1.65,
+    "y0": 0,
+    "y1": 2.438,
+    "prof": 7.3
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "porta",
+     "tecnica": "neon de vidro",
+     "onde": "parede preta sobre a porta",
+     "x": 0,
+     "y": 2.98,
+     "z": 0,
+     "larg": 2.713,
+     "alt": 0.883,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "campainha",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de ferro",
+     "x": 0,
+     "y": 1.45,
+     "z": 0,
+     "larg": 0.26,
+     "alt": 0.034,
+     "fundo_max": 0.15,
+     "apoio": "vidro",
+     "provisorio": true
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "cartaz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel colado na parede, ao lado da entrada",
+     "x": 1.65,
+     "y": 1.5,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.594,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "lotacao",
+     "tecnica": "pintura à mão",
+     "onde": "plaquinha sobre a porta de ferro",
+     "x": 0,
+     "y": 2.08,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.11,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ]
+  },
+  {
+   "id": "p1638:0",
+   "loja": "coador",
+   "nome": "coador",
+   "lote": "p1638",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "cafe",
+   "semente": 529985849,
+   "origem": [
+    583.077,
+    -1.5,
+    75.225
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.4,
+   "parede": {
+    "x0": -3.126,
+    "x1": 2.913,
+    "y0": 2.85,
+    "y1": 4.253,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.7,
+    "x1": 2.7,
+    "altura": 2.85
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.131,
+    "direita": -0.251
+   },
+   "planta": {
+    "x0": -3.046,
+    "x1": 2.833,
+    "z0": -0.36,
+    "z1": -5,
+    "altura": 4.133
+   },
+   "vitrines": [
+    {
+     "x0": -2.7,
+     "x1": -0.55,
+     "y0": 0.42,
+     "y1": 2.85,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 2.7,
+     "y0": 0.42,
+     "y1": 2.85,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.85,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 1,
+    "x0": -2.7,
+    "x1": 2.7,
+    "y0": 0,
+    "y1": 2.85,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "nome",
+     "tecnica": "letra-caixa",
+     "onde": "parede",
+     "x": -0.9,
+     "y": 3.08,
+     "z": 0,
+     "larg": 0.96,
+     "alt": 0.195,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "bandeira",
+     "tecnica": "bandeirola",
+     "onde": "braço de ferro",
+     "x": 2.35,
+     "y": 2.95,
+     "z": 0,
+     "larg": 0.54,
+     "alt": 0.54,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "vidro",
+     "tecnica": "adesivo no vidro",
+     "onde": "vitrine",
+     "x": 1.633,
+     "y": 1.6,
+     "z": -0.158,
+     "larg": 0.846,
+     "alt": 0.348,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "giz",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "lousa na parede de entrada",
+     "x": -2.15,
+     "y": 1.5,
+     "z": 0,
+     "larg": 0.52,
+     "alt": 0.76,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.4,
+     "alt": 0.094,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.05,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": -2.595,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1638:1",
+   "lote": "p1638",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 359578682,
+   "origem": [
+    582.989,
+    -1.755,
+    78.95
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 1.2,
+   "parede": {
+    "x0": -0.813,
+    "x1": 0.813,
+    "y0": 2.5,
+    "y1": 4.508,
+    "z": 0
+   },
+   "vao": {
+    "x0": -0.6,
+    "x1": 0.6,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.042,
+    "direita": -0.07
+   },
+   "planta": {
+    "x0": -0.733,
+    "x1": 0.733,
+    "z0": -0.36,
+    "z1": -5,
+    "altura": 4.388
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "p1638:2",
+   "loja": "outra-vida",
+   "nome": "Outra Vida Brechó",
+   "lote": "p1638",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "brecho",
+   "semente": 331132034,
+   "origem": [
+    582.928,
+    -1.83,
+    81.575
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 3.2,
+   "parede": {
+    "x0": -1.813,
+    "x1": 2.026,
+    "y0": 2.76,
+    "y1": 4.583,
+    "z": 0
+   },
+   "vao": {
+    "x0": -1.6,
+    "x1": 1.6,
+    "altura": 2.76
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.09,
+    "direita": -0.167
+   },
+   "planta": {
+    "x0": -1.733,
+    "x1": 1.946,
+    "z0": -0.36,
+    "z1": -5,
+    "altura": 4.463
+   },
+   "vitrines": [
+    {
+     "x0": -1.6,
+     "x1": -0.475,
+     "y0": 0.42,
+     "y1": 2.76,
+     "z": -0.16
+    },
+    {
+     "x0": 0.475,
+     "x1": 1.6,
+     "y0": 0.42,
+     "y1": 2.76,
+     "z": -0.16
+    },
+    {
+     "x0": -0.475,
+     "x1": 0.475,
+     "y0": 2.1,
+     "y1": 2.76,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.475,
+    "x1": 0.475,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     168,
+     171,
+     172
+    ],
+    "metal": 0.7
+   },
+   "sala_falsa": {
+    "indice": 19,
+    "x0": -1.6,
+    "x1": 1.6,
+    "y0": 0,
+    "y1": 2.76,
+    "prof": 7.2
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "faixa",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "pano esticado na parede",
+     "x": 0,
+     "y": 3.12,
+     "z": 0,
+     "larg": 2.3,
+     "alt": 0.52,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "neon",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro",
+     "x": -0.9,
+     "y": 1.9,
+     "z": -0.24,
+     "larg": 0.849,
+     "alt": 0.309,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "etiqueta",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão pendurado na porta de vidro",
+     "x": 0,
+     "y": 1.35,
+     "z": -0.188,
+     "larg": 0.38,
+     "alt": 0.6,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0.9,
+     "y": 0.9,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "p1680:0",
+   "loja": "papelaria-borrao",
+   "nome": "Papelaria Borrão",
+   "lote": "p1680",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "papelaria",
+   "semente": 56863177,
+   "origem": [
+    584.475,
+    -0.349,
+    47.763
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7,
+   "parede": {
+    "x0": -4.474,
+    "x1": 3.987,
+    "y0": 2.71,
+    "y1": 4.525,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.5,
+    "x1": 3.5,
+    "altura": 2.71
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.158,
+    "direita": -0.3
+   },
+   "planta": {
+    "x0": -4.394,
+    "x1": 3.907,
+    "z0": -0.36,
+    "z1": -23.7,
+    "altura": 4.405
+   },
+   "vitrines": [
+    {
+     "x0": -3.5,
+     "x1": -0.55,
+     "y0": 0.42,
+     "y1": 2.71,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 3.5,
+     "y0": 0.42,
+     "y1": 2.71,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.71,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 3,
+    "x0": -3.5,
+    "x1": 3.5,
+    "y0": 0,
+    "y1": 2.71,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "luminoso",
+     "tecnica": "luminoso de acrílico",
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.15,
+     "z": 0,
+     "larg": 3.4,
+     "alt": 0.68,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "servicos",
+     "tecnica": "adesivo no vidro",
+     "onde": "vitrine",
+     "x": -2.167,
+     "y": 1.85,
+     "z": -0.158,
+     "larg": 1.043,
+     "alt": 0.615,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "lapis",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro",
+     "x": 2.167,
+     "y": 1.85,
+     "z": -0.24,
+     "larg": 0.864,
+     "alt": 0.195,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "aulas",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na vitrine",
+     "x": -2.167,
+     "y": 0.76,
+     "z": 0,
+     "larg": 0.42,
+     "alt": 0.594,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.384,
+     "alt": 0.099,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 1.15,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "numero",
+     "tecnica": "pintura à mão",
+     "onde": "chapinha de número da rua, na entrada",
+     "x": 3.395,
+     "y": 2.28,
+     "z": 0,
+     "larg": 0.25,
+     "alt": 0.15,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "p1680:1",
+   "loja": "galeria-zodiaco",
+   "nome": "Galeria Zodíaco",
+   "lote": "p1680",
+   "terreo": 1,
+   "tipo": "galeria",
+   "ramo": "galeria",
+   "semente": 570542013,
+   "origem": [
+    584.305,
+    -0.673,
+    55.035
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 5.6,
+   "parede": {
+    "x0": -3.287,
+    "x1": 3.287,
+    "y0": 3.4,
+    "y1": 4.849,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.8,
+    "x1": 2.8,
+    "altura": 3.4
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.127,
+    "direita": -0.239
+   },
+   "planta": {
+    "x0": -3.207,
+    "x1": 3.207,
+    "z0": -0.36,
+    "z1": -23.7,
+    "altura": 4.729
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "nome",
+     "tecnica": "letra-caixa",
+     "onde": "na marquise",
+     "x": 0.12,
+     "y": 3.3,
+     "z": 0,
+     "larg": 2.687,
+     "alt": 0.506,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "quadro",
+     "tecnica": "pintura à mão",
+     "onde": "parede da entrada: quadro de lojas",
+     "x": -2.1,
+     "y": 1.6,
+     "z": 0,
+     "larg": 0.62,
+     "alt": 0.9,
+     "fundo_max": 0.15,
+     "apoio": "outro"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "entrada",
+     "tecnica": "luminoso de acrílico",
+     "onde": "por dentro da entrada, pendurado no teto",
+     "x": 0,
+     "y": 2.15,
+     "z": -0.24,
+     "larg": 1.5,
+     "alt": 0.28,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "treze",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel na porta 13, no fundo da entrada",
+     "x": 1.9,
+     "y": 1.45,
+     "z": 0,
+     "larg": 0.21,
+     "alt": 0.297,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    }
+   ]
+  },
+  {
+   "id": "p1680:2",
+   "loja": "33-rotacoes",
+   "nome": "33 Rotações",
+   "lote": "p1680",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "discos",
+   "semente": 518664691,
+   "origem": [
+    584.135,
+    -0.936,
+    62.307
+   ],
+   "giro": -1.594,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7,
+   "parede": {
+    "x0": -3.987,
+    "x1": 4.474,
+    "y0": 2.732,
+    "y1": 5.112,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.5,
+    "x1": 3.5,
+    "altura": 2.732
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.153,
+    "direita": -0.289
+   },
+   "planta": {
+    "x0": -3.907,
+    "x1": 4.394,
+    "z0": -0.36,
+    "z1": -23.7,
+    "altura": 4.992
+   },
+   "vitrines": [
+    {
+     "x0": -3.5,
+     "x1": -0.55,
+     "y0": 0,
+     "y1": 2.732,
+     "z": -0.16
+    },
+    {
+     "x0": 0.55,
+     "x1": 3.5,
+     "y0": 0,
+     "y1": 2.732,
+     "z": -0.16
+    },
+    {
+     "x0": -0.55,
+     "x1": 0.55,
+     "y0": 2.1,
+     "y1": 2.732,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -0.55,
+    "x1": 0.55,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     168,
+     171,
+     172
+    ],
+    "metal": 0.7
+   },
+   "sala_falsa": {
+    "indice": 8,
+    "x0": -3.5,
+    "x1": 3.5,
+    "y0": 0,
+    "y1": 2.732,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": "letra",
+     "tecnica": "letra-caixa",
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.15,
+     "z": 0,
+     "larg": 2.968,
+     "alt": 0.637,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    },
+    {
+     "ponto": "letreiro_2",
+     "peca": "disco",
+     "tecnica": "neon de LED",
+     "onde": "por dentro do vidro, girando devagar",
+     "x": -2.167,
+     "y": 1.65,
+     "z": -0.24,
+     "larg": 0.675,
+     "alt": 0.713,
+     "fundo_max": 0.5,
+     "apoio": "teto"
+    },
+    {
+     "ponto": "letreiro_3",
+     "peca": "sair",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papel colado na porta",
+     "x": 0,
+     "y": 1.5,
+     "z": -0.188,
+     "larg": 0.21,
+     "alt": 0.297,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_4",
+     "peca": "adesivos",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, adesivo por cima de adesivo",
+     "x": 0,
+     "y": 0.9,
+     "z": -0.188,
+     "larg": 0.44,
+     "alt": 0.315,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_5",
+     "peca": "ladob",
+     "tecnica": "cavalete, giz, faixa ou papel",
+     "onde": "papelão no caixote da calçada",
+     "x": 2.3,
+     "y": 0.457,
+     "z": 0.75,
+     "larg": 0.42,
+     "alt": 0.26,
+     "fundo_max": 0.003,
+     "apoio": "chao"
+    },
+    {
+     "ponto": "letreiro_6",
+     "peca": "porta",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro",
+     "x": 0,
+     "y": 1.9,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.099,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    },
+    {
+     "ponto": "letreiro_7",
+     "peca": "cartoes",
+     "tecnica": "adesivo no vidro",
+     "onde": "porta de vidro, bandeiras de cartão",
+     "x": 0,
+     "y": 0.56,
+     "z": -0.188,
+     "larg": 0.278,
+     "alt": 0.122,
+     "fundo_max": 0.15,
+     "apoio": "vidro"
+    }
+   ],
+   "recuo_da_vitrine": 0.85
+  },
+  {
+   "id": "p1712:0",
+   "lote": "p1712",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "farmacia",
+   "semente": 476596191,
+   "origem": [
+    584.375,
+    0.206,
+    26.613
+   ],
+   "giro": -1.593,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6.4,
+   "parede": {
+    "x0": -4.214,
+    "x1": 3.707,
+    "y0": 3.15,
+    "y1": 4.481,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.2,
+    "x1": 3.2,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.056,
+    "meio": -0.035,
+    "direita": -0.024
+   },
+   "planta": {
+    "x0": -4.134,
+    "x1": 3.627,
+    "z0": -0.36,
+    "z1": -24.8,
+    "altura": 4.361
+   },
+   "vitrines": [
+    {
+     "x0": -3.2,
+     "x1": 2.1,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2.1,
+     "x1": 3.2,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2.1,
+    "x1": 3.2,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 7,
+    "x0": -3.2,
+    "x1": 3.2,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.815,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1712:1",
+   "lote": "p1712",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 696558252,
+   "origem": [
+    584.233,
+    0.181,
+    32.925
+   ],
+   "giro": -1.593,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.2,
+   "parede": {
+    "x0": -2.607,
+    "x1": 2.607,
+    "y0": 2.5,
+    "y1": 4.507,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.1,
+    "x1": 2.1,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.079,
+    "direita": -0.17
+   },
+   "planta": {
+    "x0": -2.527,
+    "x1": 2.527,
+    "z0": -0.36,
+    "z1": -24.8,
+    "altura": 4.387
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "p1712:2",
+   "lote": "p1712",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "livraria",
+   "semente": 397037488,
+   "origem": [
+    584.093,
+    -0.018,
+    39.137
+   ],
+   "giro": -1.593,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6.2,
+   "parede": {
+    "x0": -3.607,
+    "x1": 4.114,
+    "y0": 3.15,
+    "y1": 4.705,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.1,
+    "x1": 3.1,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.146,
+    "direita": -0.275
+   },
+   "planta": {
+    "x0": -3.527,
+    "x1": 4.034,
+    "z0": -0.36,
+    "z1": -24.8,
+    "altura": 4.585
+   },
+   "vitrines": [
+    {
+     "x0": -3.1,
+     "x1": 2,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": 2,
+     "x1": 3.1,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": 2,
+    "x1": 3.1,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "direita",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 5,
+    "x0": -3.1,
+    "x1": 3.1,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.928,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1712e:0",
+   "lote": "p1712e",
+   "terreo": 0,
+   "tipo": "loja",
+   "ramo": "otica",
+   "semente": 37702098,
+   "origem": [
+    604.69,
+    0.163,
+    22.856
+   ],
+   "giro": 3.119,
+   "aberta": false,
+   "fechada": false,
+   "frente": 6.4,
+   "parede": {
+    "x0": -4.875,
+    "x1": 4.038,
+    "y0": 3.15,
+    "y1": 4.524,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.2,
+    "x1": 3.2,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.018,
+    "meio": -0.016,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -4.795,
+    "x1": 3.958,
+    "z0": -0.36,
+    "z1": -20.555,
+    "altura": 4.404
+   },
+   "vitrines": [
+    {
+     "x0": -2.1,
+     "x1": 3.2,
+     "y0": 0,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -3.2,
+     "x1": -2.1,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -3.2,
+    "x1": -2.1,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     28,
+     29,
+     31
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 7,
+    "x0": -3.2,
+    "x1": 3.2,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.837,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  },
+  {
+   "id": "p1712e:1",
+   "lote": "p1712e",
+   "terreo": 1,
+   "tipo": "portaria",
+   "ramo": "portaria",
+   "semente": 462283778,
+   "origem": [
+    597.517,
+    0.165,
+    22.694
+   ],
+   "giro": 3.119,
+   "aberta": false,
+   "fechada": false,
+   "frente": 4.6,
+   "parede": {
+    "x0": -3.138,
+    "x1": 3.137,
+    "y0": 2.5,
+    "y1": 4.523,
+    "z": 0
+   },
+   "vao": {
+    "x0": -2.3,
+    "x1": 2.3,
+    "altura": 2.5
+   },
+   "calcada": {
+    "esquerda": -0.016,
+    "meio": -0.015,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -3.058,
+    "x1": 3.057,
+    "z0": -0.36,
+    "z1": -20.555,
+    "altura": 4.403
+   },
+   "vitrines": [],
+   "porta": null,
+   "sala_falsa": null,
+   "letreiros": []
+  },
+  {
+   "id": "p1712e:2",
+   "lote": "p1712e",
+   "terreo": 2,
+   "tipo": "loja",
+   "ramo": "cafe",
+   "semente": 556596906,
+   "origem": [
+    589.844,
+    0.165,
+    22.521
+   ],
+   "giro": 3.119,
+   "aberta": false,
+   "fechada": false,
+   "frente": 7.4,
+   "parede": {
+    "x0": -4.538,
+    "x1": 5.375,
+    "y0": 3.15,
+    "y1": 4.522,
+    "z": 0
+   },
+   "vao": {
+    "x0": -3.7,
+    "x1": 3.7,
+    "altura": 3.15
+   },
+   "calcada": {
+    "esquerda": -0.015,
+    "meio": -0.015,
+    "direita": -0.015
+   },
+   "planta": {
+    "x0": -4.458,
+    "x1": 5.295,
+    "z0": -0.36,
+    "z1": -20.555,
+    "altura": 4.402
+   },
+   "vitrines": [
+    {
+     "x0": -2.6,
+     "x1": 3.7,
+     "y0": 0.42,
+     "y1": 3.15,
+     "z": -0.16
+    },
+    {
+     "x0": -3.7,
+     "x1": -2.6,
+     "y0": 2.1,
+     "y1": 3.15,
+     "z": -0.19
+    }
+   ],
+   "porta": {
+    "x0": -3.7,
+    "x1": -2.6,
+    "altura": 2.1,
+    "z": -0.19,
+    "esp": 0.04,
+    "folhas": 1,
+    "dobradica": "esquerda",
+    "abre": "dentro",
+    "tipo": "vidro",
+    "cor": [
+     208,
+     206,
+     200
+    ],
+    "metal": 0.2
+   },
+   "sala_falsa": {
+    "indice": 1,
+    "x0": -3.7,
+    "x1": 3.7,
+    "y0": 0,
+    "y1": 3.15,
+    "prof": 9
+   },
+   "letreiros": [
+    {
+     "ponto": "letreiro_1",
+     "peca": null,
+     "tecnica": null,
+     "onde": "fachada",
+     "x": 0,
+     "y": 3.836,
+     "z": 0,
+     "larg": 3,
+     "alt": 0.5,
+     "fundo_max": 0.15,
+     "apoio": "parede"
+    }
+   ],
+   "recuo_da_vitrine": 0
+  }
+ ]
+}
