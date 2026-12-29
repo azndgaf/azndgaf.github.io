@@ -1,7 +1,8 @@
 # Recados: obra
-### 29/12 02h31 · Peças de perto para a Unreal · 2 de 3 prontas
+### 29/12 03h30 · Peças de perto para a Unreal · 3 de 3 prontas, PAREI
 **PARA DIRECAO e PC:** `unreal/exporta/rua/banca.glb`, 187 mil triângulos e 6 MB, com três fotos na pasta e as instruções no `LEIA.md` de lá. Testada só no Blender.
 **Árvore:** `arvore.glb` novo, sem degrau: tronco e galhos fundidos, 314 mil triângulos, caiu de 21 para 12 MB. Ramos no mesmo lugar.
+**Fiação:** `poste-alto.glb` (transformador e emaranhado, 183 mil, 5,3 MB) encaixa no `poste.glb`; `fio-vao.glb` (65 mil) são os fios, um a cada 35 m. Quatro fotos `poste-alto*.jpg`. **Nada testado na Unreal nem na RTX.** Falta: versão do alto sem transformador, para os postes comuns.
 **PARA MARCA:** inventei oito títulos de revista para as capas (Panelada, Roda Presa, Letra a Letra, Seu Signo, Ponto Alto, Segundo Tempo, Capítulo, Tatu Tonto). Não conferi xará: troquem o que quiserem em `obra/perto/arte/banca_impresso.py`.
 
 ### 28/12 19h34 · PAREI, a pedido da Direção · vitrine pela metade do acabamento

@@ -8,6 +8,8 @@ Modeladas por nós em `campo/obra/perto/` (`base.py` tem as funções; um arquiv
 | `poste.glb` | 325 mil, Nanite | concreto de 9,2 m com luminária. Emenda de forma, furinho de ar, lascas com ferro à mostra, sete cartazes em camadas, fita de aço, conduíte. A ferrugem escorrida está em `COLOR_0` |
 | `lixeira.glb` | 240 mil, Nanite | corpo de plástico com boca aberta e lixo dentro, cano galvanizado, bitucas e lata no chão em volta |
 | `banca.glb` | 187 mil, 6 MB; Nanite em tudo menos `plastico_vitrine` | banca fechada de noite, 2,6 x 1,7 x 2,5 m, frente +Z. Porta direita emperrada torta com luz fria na fresta, cadeado, vitrine de revista na lateral atrás do plástico remendado, adesivo, tinta descascada, maço de jornal amarrado na porta |
+| `poste-alto.glb` | 183 mil, 5,3 MB, Nanite | o alto do poste: cruzeta de madeira, chave fusível, transformador, rede baixa na roldana, sobra de fio enrolada, caixa de emenda, conector, fita isolante velha, fio cortado e pipa enroscada. Mesma origem do `poste.glb`: ponha os dois no mesmo ponto |
+| `fio-vao.glb` | 65 mil, 1,7 MB, sem Nanite | os 26 fios de um poste ao outro, **35 m**, com a barriga certa, mais cinco finos enrolados |
 | `arvore.glb` | 314 mil de tronco, galho e canteiro, 12 MB no total, mais 3 ramos de 21 mil repetidos 883 vezes | inspirada na sibipiruna. Folha composta de verdade, casca com fissura, raiz, guia quebrada e calçada levantada. 6,3 m de altura |
 
 - **Um orelhão só na demo.** Troca o de `40_rua` e some com o outro. Na cidade são raros: um a cada quatro ou cinco quadras, metade quebrada ou sem fone (Victor, 29/12).
@@ -21,6 +23,12 @@ Modeladas por nós em `campo/obra/perto/` (`base.py` tem as funções; um arquiv
 - **Árvore:** os ramos são **instância**: importe os 3 e espalhe pelos nós do GLB, nunca 883 malhas soltas. Folha de dois lados com luz atravessando (`folha`), 3 cm de balanço no vento. `COLOR_0` traz a fenda escura, o líquen e o musgo. Raio da copa: 2,4 m. **É a peça mais cara da rua:** ponha uma, meça, e só então repita, girando. Se custar mais de 3 ms à noite, corte metade dos ramos do alto antes de mexer nos de baixo.
 
 - **Árvore, 29/12:** os três galhos agora nascem do tronco num volume só, com casca contínua e colarinho; a foto é `arvore-forquilha.jpg`. **Troque o GLB inteiro**: os ramos e suas posições não mudaram.
+
+- **Fiação:** `poste-alto` tem a mesma frente do poste (+Z, rua); os fios correm no X. `fio-vao` começa no poste e vai até x = +35, onde está o próximo; repita um por vão. **Os postes têm de ficar a 35 m, na mesma altura.** Para outro vão, estique só no X: de 30 a 38 m continua bom. Em ladeira, incline o vão (cisalhe em Y), não gire.
+- Barriga no meio do vão: 36 a 40 cm na rede de cima, 46 a 56 cm na baixa, 38 a 115 cm na telefonia. São medidas de olho, não de norma. O fio mais baixo passa a uns 4 m do chão: confira com o caminhão.
+- **Transformador é raro:** um a cada três ou quatro postes. Nos outros use o mesmo GLB girado 180 graus só se a rua pedir; não fiz versão sem ele. Um poste destes perto da câmera na demo já basta.
+- Fio fino pisca de longe: se piscar na Unreal, engrosse pela distância no material (até 1 pixel). Balanço de vento: 2 cm no meio do vão, zero nas pontas. `fio_preto` molhado: rugosidade 0,25.
+- A cinta de aço corta o conduíte do `poste.glb` a 4,4 m; quase não se vê do chão.
 
 ## Pixo que pega na parede (Victor, 29/12: "parece que tá flutuando")
 **Por que flutuava:** era uma placa 2 cm na frente da parede, reta sobre lâmina ondulada, com brilho borrado em volta da letra. **Agora é tinta.**
