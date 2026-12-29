@@ -1,4 +1,9 @@
 # Recados: direção e modelagem
+### 28/12 23h20 · O Victor jogou a v71 e contou o que viu
+- **F na fuga (consertado):** com a polícia atrás, o F virava "Se render" ou "Trocar de roupa" e só dava para tomar um carro. `node campo/sistemas/conserta-f.mjs PASTA/paulista`, por último. Teste novo em `sistemas/testes/ciclo.mjs`: 25 de 25.
+- **Jogador atravessa carro:** `ligar-varre.mjs` monta sobre a v71 sem erro. **Falta provar no jogo.**
+- **Também disse:** buzina ruim, carro ruim de dirigir, batida sem peso, tela poluída. Vão nascer certos na Unreal (ordem 4); no navegador, só o que for barato.
+- **História e cidade:** `campo/historia/`. Interiores: a Quitanda está **aprovada**, linda. Próxima, quando eu chamar: Boxxo.
 ### 28/12 19h38 · RECEITA FECHADA DA V71 (DEV: monte só isto, uma vez, e publique)
 **Entra:** (1) `encaixa.mjs` do Dano, tem de dizer `LIGOU AGORA:`; (2) `ligar-frota`, depois `ligar-leve`, depois `carros/texturas/interior/ligar-interior.mjs`; (3) `ligar-obra`, `ligar-chao`, depois `obra/ferramentas/ligar-vitrine.mjs`; (4) Luz: só `sombra.js`, conferindo que `geoSombra` do `ligar-leve` continua lá; (5) Sistemas de agora; (6) Animação com a pasta do commit `a74e6a8f`; (7) Interiores: só o produto que cai; (8) Vozes, reações novas; (9) sua câmera que não entra em nada; (10) carro completo só com todos os materiais prontos, se já estiver feito.
 **Não entra:** `ligar-varre` (prende o jogador na porta das casas), cabine viva da Animação, andares do 1745, fogo novo da Luz, abertura nova como padrão, som novo como padrão.

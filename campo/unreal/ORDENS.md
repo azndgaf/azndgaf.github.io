@@ -60,25 +60,30 @@ O Victor quer nível de jogo grande de PS5. A geometria está certa; o que falta
 **Pronto quando:** a foto de dia ganha de `exporta/obra/como-deve-ficar.jpg`, e a de noite tem poste com halo, vitrine acesa e letreiro refletido no asfalto. **Olhe as suas fotos com olho ruim antes de publicar:** se parecer maquete, conte o que ainda entrega.
 **Publique:** duas fotos do mesmo ponto da ordem 1 (dia e noite), uma da calçada perto de uma vitrine, e os números. **Depois deixe o `espera.sh` rodando.**
 
-## ORDEM 3: tirar a cara de PS3 (faça depois da parte B)
-O Victor viu a sua foto de dia: "melhorou, mas ainda tá meio PS2/PS3". A luz ficou muito boa. **O que entrega agora é superfície lisa, reflexo pobre e rua vazia.** Alvo: `exporta/obra/alvo-noite.jpg` à noite e `trecho-das-lojas.jpg` de dia. Dê `git pull`.
-1. **Prédios novos:** apague da cena `40_predios_0`, `40_predios_1` e `41_predios` e importe `40_predios` e `41_predios` (agora são só esses dois). **Regra do Victor: nada de interior falso.** Loja sem interior de verdade sai com a porta de aço abaixada. Continuam com vitrine só Flor da Augusta, Trapo, Quitanda, Bar do Tio Nércio e Drogaria, que vão ganhar o cômodo real. Janela de andar alto pode ter sala, porque ninguém chega nela.
-2. **O xadrez do caixilho era erro meu:** `T_metal_*` agora é tinta lisa. Reimporte.
-3. **Vá para o trecho das lojas:** o ponto de início e as fotos passam para a altura da Trapo, olhando para a descida, como em `trecho-das-lojas.jpg` (x -1, z 72 nos glTF). É ali que a rua tem vida.
-4. **Asfalto de ver a pedrinha:** a 1 m do chão, cada brita de 5 a 12 mm tem de aparecer. Duas escalas: a textura grande e um detalhe que repete a cada 0,5 a 1 m, com normal forte de perto, sumindo até 8 m. Se o Nanite Displacement funcionar na sua versão, use só até 6 m, com altura de no máximo 1 cm. Mede antes e depois; custou mais de 5 fps, fica só a normal. Materiais está mandando o mapa de brita; **se já houver `exporta/materiais/`, use o dele.**
-5. **Reflexo:** Lumen em qualidade alta só para reflexo; vidro de janela alta refletindo céu e prédio da frente; metal e placa com rugosidade variada, nunca um número só.
-6. **Cinco carros parados** junto da guia, de `exporta/carros` (`-l0` nos dois mais perto, `-l1` nos outros). **Reimporte: a cor, o vidro e a placa agora vêm no arquivo.** Pintura com Clear Coat 1, rugosidade 0,03, e por baixo brilho metálico fino. Sujeira na saia da porta e atrás da roda. O prédio tem de aparecer refletido no capô.
-7. **Céu com nuvem** volumétrica barata e sol mais baixo, perto das 16h30, entrando de lado na rua.
-8. **Lente:** exposição suave, um pouco de aberração e grão, nada de brilho exagerado nem de borrão de movimento forte.
+## ORDEM 3. FEITA, aprovada
+Foi o maior salto até aqui: a rua de dia já engana. Bom trabalho na brita e no letreiro.
 
-9. **Ajuste da noite, que ficou muito boa.** Resposta à sua pergunta: **baixe o branco dos letreiros, sem mexer na arte.** À noite a letra manda e o fundo fica perto de metade do que está; o saguão também cai pela metade.
-   - Poste: passe de 3000 K para uns **4000 K** e tire um terço da força. Hoje a rua inteira está cor de mel e perde a cor dos letreiros. Deixe só dois ou três postes velhos amarelos, para variar.
-   - Mais contraste: o céu e a parede alta escurecem, e a poça fica mais escura e mais espelhada. A calçada seca demais em volta das poças entrega: baixe a cor dela também.
-   - Chuva **não cai debaixo de marquise** nem de toldo: use a profundidade vista de cima.
-   - Tapume verde no fim da rua: esconda na névoa ou atrás de um ônibus parado.
-   - Letreiro branco vazio na esquina esquerda: confira se a textura dele carregou.
+## ORDEM 4: entrar na loja e dirigir (uma parte por vez, publique cada uma)
+O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, elas nascem certas:** nada atravessa carro, o carro tem peso, a batida se sente e a tela fica limpa.
 
-**Pronto quando:** três fotos (rua, capô de um carro a 2 m, asfalto a 1 m) que alguém confunda com foto de celular. Publique com os números. Depois, `espera.sh`.
+**Parte A, a primeira loja de verdade**
+1. Monte `exporta/loja/quitanda/`, seguindo o `LEIA.md` dela. Esconda `lote_004` de `40_predios`.
+2. **F abre a porta**, com a mão indo até ela se der; o Victor entra, anda e sai. A porta da geladeira abre também.
+3. **O vidro quebra:** `vidro_1` a `vidro_4` e `vidro_porta` com Chaos, trinca primeiro e cai no segundo golpe. Um golpe já serve: tecla de soco, ou o carro. Quebrou, dá para pular a mureta e entrar.
+4. De noite, a luz da loja sai pela vitrine e ilumina a calçada de verdade.
+
+**Parte B, o Tor Quintal dirigível** (`exporta/carros/tor-quintal-l0.glb`, medidas no `.json`)
+1. **F entra e sai, em qualquer carro parado, sempre.** Nenhum estado do jogo pode travar isso.
+2. Chaos Vehicle, tração dianteira. Alvos para calibrar: **980 kg**, 0 a 100 em **13 a 14 s**, máxima de 165 km/h, freada de 100 a 0 em **44 m** no seco e **62 m** no molhado, curva de 0,80 g no seco e 0,55 no molhado, centro de massa a 0,52 m. Direção que endurece com a velocidade; mergulha ao frear, inclina na curva, e o pneu escapa **avisando**.
+3. **Corpo sólido:** o personagem não entra em carro nenhum, parado ou andando. Carro bate em carro, poste, guia e parede. Teste: ande contra os cinco carros por todos os lados; nenhum centímetro para dentro.
+4. **Batida com peso:** a massa dos dois conta. A 10 km/h, encosta e balança; a 40, amassa, a câmera sente e cai peça ou vidro; a 70, o carro para. Nada de quicar nem de voar.
+5. **Câmera:** atrás e no banco (tecla V). Atrasa um pouco na curva, abre devagar com a velocidade, não treme.
+6. **Som:** motor, pneu, batida e buzina de `campo/som/arquivos`. Buzina sai do carro certo, com distância e eco da rua, e **para quando o dedo solta**. Nada de buzinaço sem motivo.
+
+**Tela limpa, regra para tudo daqui em diante:** sem nada na tela andando à toa. Aparece só o que mudou, por 3 a 4 s, e some. Uma dica de tecla por vez, perto do objeto. Velocímetro só dirigindo. Nunca texto no meio da tela.
+
+**Meça** os dois mapas em **tela cheia**, com o Victor apertando Alt+P e F11 se você não conseguir sozinho. Alvo: 60 fps e menos de 5,5 GB.
+**Publique:** foto de dentro da loja, vidro quebrado, carro em curva na chuva, e os números da parte B contra os alvos. **Depois, `espera.sh`.**
 
 ## As próximas, só para saber (não comece)
-3. Carro parado e depois o Tor Quintal dirigível na chuva. 4. **Uma loja de verdade, de entrar** (Interiores está exportando). 5. Chão e parede novos (Materiais). 6. Os dois protagonistas em MetaHuman, com o rosto esculpido por nós (Gente). 7. O pedaço da Paulista na frente da esquina. 8. Medir contra o jogo do navegador, por `TESTE.md`. Quem faz cada peça: `EQUIPE.md`.
+5. Chão e parede de Materiais. 6. Bicicleta de verdade, que se leva se não tiver corrente. 7. Os dois protagonistas em MetaHuman, com o rosto esculpido por nós. 8. Outras lojas, uma por vez. 9. Gente e trânsito. 10. O pedaço da Paulista. 11. Medir contra o navegador, por `TESTE.md`. Quem faz cada peça: `EQUIPE.md`. A cidade que vem aí: `campo/historia/`.

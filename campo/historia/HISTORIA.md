@@ -1,0 +1,32 @@
+# História: o que o Victor contou, em ordem (28/12/2026)
+
+Rascunho dele, organizado para o futuro **Roteirista**. **[V]** = ideia do Victor, não mexer sem ele. **[P]** = proposta da Direção, pode cair.
+Tom: realista e sério; humor só em detalhe pequeno. Diálogo original. Droga e crime são história: **nunca receita, preço real, lugar real de venda nem método**. Papel de crime não tem cor de pele nem sotaque. Todos os envolvidos são adultos.
+
+## Os dois
+- **Ela, 28 [V]:** morava em **Diadema**. O pai batia nela e na mãe. Um dia vai embora e corre para a casa do namorado. **[P]** Ela ficou até essa idade pela mãe, e a mãe não quis sair junto: é a ferida que puxa a história inteira, e a razão de cada real juntado. A violência do pai **não é mostrada como espetáculo**: som atrás da porta, um copo no chão, a mochila já pronta.
+- **Ele, 31 [V]:** mora no **Grajaú**, numa casinha de condomínio. Quieto. Kauan é amigo dele desde criança.
+- **O condomínio [V]: Palmares.** **[P]** Trocar o nome por um inventado (**Conjunto Palmeiral**): pode haver um lugar real com esse nome, e ligar moradores de verdade a tráfico é injusto e arriscado.
+
+## Capítulo 1: Grajaú
+1. **A fuga.** Diadema, de noite. Ela sai com uma mochila, pega o ônibus. Primeiros controles: andar, esconder, correr, celular.
+2. **A casinha.** Os dois, o colchão no chão, a conta de luz na geladeira. Escolha pequena que já diz quem eles são.
+3. **Kauan [V].** Traficante de fora, amigo de infância dele que entrou para o crime. Pede uma ajuda: **buscar uma mercadoria. Missão tranquila.** Ida e volta, conversa boa no carro, nada dá errado. É isso que preocupa.
+4. **"Guarda aí" [V].** Kauan diz que precisa ficar na casa deles. A casinha muda: agora tem uma coisa ali.
+5. **O troco [V].** Ele dá um dinheiro: "pra você e sua mina comprarem umas roupas no shopping". Abre a cidade: **shopping, lojas, comida, atividades.**
+6. **Os corres pequenos [V].** Vendem dentro do condomínio para o Kauan. O jogador escolhe o quanto se envolve; os vizinhos mudam com ele.
+
+## Capítulo 2: a parte melhor da cidade
+**O assaltante que vira amigo [V].** Os dois se mudam. Na rua, um cara em situação de rua, dependente, tenta roubar o jogador e **fracassa**. O jogador toma a arma dele: "Porra, irmão, não faz isso. Pelo menos me chama pra fumar um beck." **O jogador escolhe aceitar ou não**, e é a escolha que decide se ele vira personagem.
+- **Se aceita, ele cresce [V]:** o jogador arruma um trampo para ele, de **motoboy** (MyFudi). A entrega de comida vira entrega de droga. Depois o jogador ajuda a colocar ele no **galpão da Rio**, onde ele descobre **esquemas de carga de droga passando escondida**, e chama o jogador para **roubar essas cargas**.
+- **Por isso o rosto é o mesmo:** o cara da arte de conceito, o do MyFudi e o da Rio **são uma pessoa só, em três fases da vida.** O que era falta de rosto virou roteiro.
+- **[P]** Em cada fase muda o corpo, não só o uniforme: magro e curvado, sem dormir; depois banho tomado, capacete, meio desconfiado da sorte; depois crachá, peso de volta, dente arrumado. A recaída é possível e depende do jogador: droga entregue por ele cobra dele.
+- **[P]** Nome: **Binho**. O Victor decide.
+- Ele é gente do começo ao fim: tem humor, passado e orgulho. Nunca piada.
+
+## A pensar com o Roteirista
+- Quem é o Kauan de verdade, e o que ele deve a quem.
+- O que a mãe dela faz quando a filha volta com dinheiro.
+- O pai aparece? O jogador escolhe o que fazer com ele?
+- A casa muda a cada capítulo: é o placar que o jogador vê.
+- História própria e **rosto próprio** para cada personagem com nome, com arte de conceito antes do modelo. Ninguém repete rosto, fora o Binho.
