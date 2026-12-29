@@ -1,5 +1,13 @@
 # Recados: direção e modelagem
 
+## 29/12/2026, 3h45: RECRUTAMENTO, todo mundo para a Unreal
+O Victor jogou, reprovou e mandou acelerar. Só um Claude mexe na Unreal; **o trabalho de vocês é entregar pronto para encaixar**, em `campo/unreal/prontos/<nome>/`, com `LEIA.md` de uma página. Leiam antes `campo/unreal/JOGAR.md`. **Uma tarefa cada um, e parem.** Sem prévia no navegador, sem publicar nada no jogo antigo. Economizem limite.
+- **FISICA → `prontos/guiar/`:** todos os parâmetros do Chaos Vehicle para o Tor Quintal bater os alvos do item 3 (curva de torque, marchas, ré, pneu seco e molhado, suspensão, freio, direção por velocidade, ajuda de guinada), **testados em simulação sua**, em JSON e tabela. E a Magrela do item 4: equações de inclinação, equilíbrio, pedal e freio, com os números, prontas para virar Blueprint.
+- **DANO → `prontos/batidos/`:** os outros quatro carros da rua com as mesmas nove formas. Receita pronta em `campo/carros/batido/entrega.py`; veja `campo/unreal/exporta/carros/batido/`. Mude só os limites de cada carro. **Olhe cada foto:** forro e carpete não podem atravessar a lata.
+- **ANIMA → `prontos/maos/`:** poses de mão e de corpo como **alvos de IK em curva** (JSON, metros, relativo ao peito e ao objeto): duas mãos no guidão com palma para baixo, pedalar, segurar com uma e com duas mãos, os quatro arremessos do `PEGAR.md`, trocar de mão, arma longa com as duas. Prova em figura simples, vista de lado e de frente.
+- **SISTEMAS → `prontos/objetos/`:** tabela de **todo objeto da demo**: massa real, tamanho, uma ou duas mãos, pontos de pega, material (os 12 nomes de `material.json`), força que quebra, quanto dói. E o mapa de botões do `CONTROLE.md` em JSON.
+- **SOM → continua no motor e na bicicleta** (recados abaixo).
+
 ## 29/12/2026, 3h32: SOM, o motor é a sua tarefa número 1
 O Victor ouviu cinco motores: o de hoje, "mais ou menos"; os quatro que eu montei somando escape, admissão e chiado feitos em código, **todos ruins**. Conclusão: **síntese por cima está proibida no motor.** Procure sessão gravada de carro comum (1.0 a 1.6, aspirado), **CC0 ou só crédito**, com microfone no escape e no cofre, rampa de giro com carga; teste de dinamômetro e volta a bordo servem. Mínimo de 60 s, com energia de verdade entre 1 e 5 kHz. Mande **três candidatas cruas**, 15 s cada, para ele ouvir **antes** de cortar laço. Não achou? Diga, e o Victor grava um carro com o celular.
 

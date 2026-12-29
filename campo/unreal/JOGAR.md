@@ -27,7 +27,7 @@ Você relatou que a 40 km/h amassa os dois carros. Ele jogou e não viu nada. Re
 | Acima de 40 | frente entra 40 a 55 cm, para-brisa em teia, motor morre, roda presa |
 
 - **No lugar do choque**, dos quatro lados, nos **dois** carros. Poste deixa um U fundo e estreito; parede achata a frente toda; quina com quina gira o carro.
-- **Como:** a Direção está modelando as formas amassadas do Tor Quintal (vêm como *morph targets* no próprio GLB, com vinco de verdade). Enquanto não chegam: ponto de choque no material, até 12 por carro (posição, direção, raio, fundura), empurrando os vértices, com ruído de vinco e normal recalculada. Tinta riscada por máscara no mesmo ponto.
+- **Como:** pronto em `exporta/carros/batido/` (leia o `LEIA.md`): o Tor Quintal com nove formas amassadas. Os outros quatro carros vêm do Dano, no mesmo formato. Até lá, neles, ponto de choque no material.
 - **Guiar muda:** puxa para o lado, volante torto, farol cego de um lado, fumaça.
 - Faísca no arrasto, caco no chão que fica, buzina presa uma vez em cada vinte.
 
