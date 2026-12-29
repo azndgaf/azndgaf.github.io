@@ -1,0 +1,46 @@
+# Motor e bicicleta: gravações CC0 ou só crédito (CC BY). 1) CONSULTA-COMMONS: buscas no Wikimedia Commons, resultado em COMMONS-ACHADOS.txt. 2) LISTA-CREDITO: "fs ID" (Freesound), "cm Título do arquivo" (Commons) ou "bsb N". Tudo anotado em CREDITO.txt.
+import re,os,time,html,json,subprocess,urllib.request as U,urllib.parse as P
+D=os.path.dirname(os.path.abspath(__file__));A={'User-Agent':'Cr1meHed1ondo-som/1.0 (https://github.com/azndgaf/azndgaf.github.io; gravacoes livres para jogo)'};os.makedirs(D+'/credito',exist_ok=True)
+def pega(u,t=60,a=A):return U.urlopen(U.Request(u,headers=a),timeout=t).read()
+def api(**q):return json.loads(pega('https://commons.wikimedia.org/w/api.php?'+P.urlencode(dict(q,action='query',format='json',maxlag=5))))
+def info(p):
+    i=p['imageinfo'][0];m=i.get('extmetadata',{});v=lambda k:re.sub('<[^>]+>','',html.unescape(m.get(k,{}).get('value',''))).strip().replace('\n',' ');return dict(t=p['title'],u=i['url'],pg=i.get('descriptionurl'),d=round(float(i.get('duration') or 0),1),l=v('LicenseShortName'),a=v('Artist')[:80],s=v('ImageDescription')[:160])
+def livre(l):l=l.lower();return l.startswith(('cc0','public domain','cc by ','cc-by ','cc by-')) and not any(k in l for k in('nc','nd','sa'))
+f=D+'/CONSULTA-COMMONS'
+if os.path.exists(f):
+    V={}
+    for q in open(f).read().splitlines():
+        if not q.strip():continue
+        try:
+            c={}
+            while True:
+                r=api(generator='search',gsrsearch='filetype:audio '+q,gsrnamespace=6,gsrlimit=50,prop='imageinfo',iiprop='url|extmetadata|size|dimensions',**c)
+                for p in r.get('query',{}).get('pages',{}).values():
+                    if 'imageinfo' in p:V[p['title']]=info(p)
+                if 'continue' not in r or len(V)>900:break
+                c=r['continue'];time.sleep(.6)
+        except Exception as e:print('FALHOU',q,e)
+    open(D+'/COMMONS-ACHADOS.txt','w').writelines(f"{x['d']} | {x['l']} | {x['t'][5:]} | {x['a']} | {x['s']}\n" for x in sorted(V.values(),key=lambda x:x['t']));print(len(V),'achados')
+C=D+'/CREDITO.txt';J=dict((l.split(' | ')[0],l) for l in open(C)) if os.path.exists(C) else {}
+for l in (open(D+'/LISTA-CREDITO').read().splitlines() if os.path.exists(D+'/LISTA-CREDITO') else []):
+    if not l.strip() or l in J:continue
+    k,i=l.split(' ',1)
+    try:
+        if k=='fs':
+            h=pega(f'https://freesound.org/s/{i}/',a={'User-Agent':'Mozilla/5.0'}).decode('utf8','ignore');t=html.unescape(re.search(r'<title>Freesound - ([^<]*)',h).group(1)).strip();lic=set(re.findall(r'creativecommons\.org/([a-z]+/[a-z0-9-]+)',h));ok=lic<= {'publicdomain/zero','licenses/by'} and lic
+            if not ok:J[l]=f'{l} | {t} | NAO {sorted(lic)}\n';print('fora',t,lic);continue
+            m=re.search(r'https://cdn\.freesound\.org/previews/[0-9]+/'+i+r'_[0-9]+-(?:lq|hq)\.(?:mp3|ogg)',h);b=pega(re.sub(r'-(lq|hq)\.(mp3|ogg)$','-hq.ogg',m.group(0)),180);assert b[:4]==b'OggS' and len(b)<30e6;open(f'{D}/credito/fs{i}.ogg','wb').write(b);J[l]=f"{l} | {t} | {'CC0' if lic=={'publicdomain/zero'} else 'CC BY'} | https://freesound.org/s/{i}/\n"
+        elif k=='cm':
+            r=api(titles='File:'+i,prop='imageinfo',iiprop='url|extmetadata|size|dimensions');x=info(list(r['query']['pages'].values())[0])
+            if not livre(x['l']):J[l]=f"{l} | {x['l']} | NAO\n";continue
+            b=pega(x['u'],300);assert len(b)<45e6,len(b);n=re.sub(r'[^A-Za-z0-9]+','-',i.rsplit('.',1)[0])[:70].strip('-');open(f"{D}/credito/cm-{n}.{i.rsplit('.',1)[1]}",'wb').write(b);J[l]=f"{l} | {x['a']} | {x['l']} | {x['pg']}\n"
+        elif k=='bsb':
+            b=None
+            for u in(f'UPLOAD/wav/{i.zfill(4)}.wav',f'UPLOAD/bwf-en/{i.zfill(4)}.wav',f'UPLOAD/flac/{i.zfill(4)}.flac',f'UPLOAD/mp3/{i.zfill(4)}.mp3'):
+                try:b=pega('https://bigsoundbank.com/'+u,40,{'User-Agent':'Mozilla/5.0'});assert len(b)>8000;break
+                except Exception:b=None
+            assert b;open('/tmp/x','wb').write(b);subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/x','-t','90',f'{D}/credito/bsb{i}.flac'],check=True);J[l]=f'{l} | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-{i.zfill(4)}.html\n'
+        print('ok',l)
+    except Exception as e:print('FALHOU',l,e)
+    time.sleep(1)
+open(C,'w').writelines(J[k] for k in sorted(J))

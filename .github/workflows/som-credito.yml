@@ -1,0 +1,22 @@
+# Som: motor e bicicleta. Busca no Wikimedia Commons e baixa gravações CC0 ou só crédito. Só escreve em campo/som/fonte/.
+name: Som, motor e bicicleta (branch campo)
+on:
+  push:
+    branches: [campo]
+    paths: ['campo/som/fonte/LISTA-CREDITO', 'campo/som/fonte/CONSULTA-COMMONS']
+permissions:
+  contents: write
+jobs:
+  busca:
+    runs-on: ubuntu-latest
+    concurrency: { group: som-credito, cancel-in-progress: false }
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/som/fonte, sparse-checkout-cone-mode: true }
+      - run: which ffmpeg || (sudo apt-get update -q; sudo apt-get install -y -q ffmpeg) >/dev/null
+      - run: timeout 22m python3 campo/som/fonte/credito.py || true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add campo/som/fonte && git diff --cached --quiet && exit 0
+          git commit -qm "sons: motor e bicicleta, CC0 ou crédito"; for i in 1 2 3 4; do git pull -q --rebase origin campo && git push -q origin HEAD:campo && break; sleep 6; done
