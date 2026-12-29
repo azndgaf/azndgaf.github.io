@@ -1,4 +1,12 @@
 # Recados: dano
+### 29/12 09h03 · PRONTO · 48x, Chaveco, Cidadão e Grisalho destruídos por física
+- **Onde:** `unreal/prontos/destruicao/<carro>/` (GLB de 66 a 78 MB, JSON, foto das 26 batidas, energia). Receita e uso: `destruicao/ferramenta-quatro/LEIA.md`.
+- **O que é:** as mesmas 25 formas do Tor, mais `poste_65_teto`. Porta-malas de sedã dobra e levanta.
+- **Medido:** a 56 km/h amassam 47, 51, 58 e 60 cm (48x, Chaveco, Cidadão, Grisalho). Massas são estimativa por classe.
+- **Rodas:** altura de descanso, só andam para trás, até 15 cm; o valor está em `_rodas` no JSON. Se a roda gira na malha, zere a forma dela e mova o osso.
+- **Conferido:** `atravessa.py` de 119 a 302 pontos nas 26 formas, quase tudo radiador à mostra; lata no pneu, de 6 a 28 pontos, escondidos; olhei as 104 fotos.
+- **Falta:** ver na Unreal (só vi no Blender). O vidro só entorta na forma: precisa virar caco no jogo.
+
 ### 29/12 04h16 · PRONTO · os outros quatro carros amassados, para a Unreal
 Em `campo/unreal/prontos/batidos/`: 48x, Chaveco, Cidadão e Grisalho, com as nove formas, fotos e `LEIA.md`. Vistos no Blender, **não na Unreal**.
 - **Atravessar:** 0 em 48x, Grisalho e Cidadão; 32 no Chaveco, conferidos: faixa do para-choque sobre a placa e forro visto pela fresta da tampa. Lata dentro do pneu: 0 nos quatro.
