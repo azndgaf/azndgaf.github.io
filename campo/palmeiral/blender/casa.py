@@ -2,8 +2,7 @@
 import sys, os, json, time; AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ); import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
 from tecidos import *; import fixas; from camera import *; S = bpy.context.scene; M = materiais(); fixas.tudo(M)
 import soltas, quarto; soltas.tudo(M); quarto.tudo(M)
-if os.environ.get('ATE') == 'quarto': quarto.tapume(M)
-else: import banheiro, quintal; banheiro.tudo(M); quintal.tudo(M)
+import sobrado; sobrado.tudo(M)
 def gir(v): return Matrix.Rotation(math.radians(v['aberta']), 4, v['eixo'])
 if sys.argv[1] == 'foto':
     SA, LG, AM, VE, CS = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6].split(','); v = VE[0]

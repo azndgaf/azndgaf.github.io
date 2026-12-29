@@ -10,11 +10,17 @@ Fixo, porta e parede não mudam. O campo `quando` de cada unidade em `soltos` e 
 | `moveis` | pia, fogão, geladeira, sofá, rack, TV, prateleira, luminária | Nanite, menos `vidro_*`. `M_pm_voal` (cortina) pede Two Sided Foliage: a luz do poste atravessa |
 | `mexem` | porta da rua e do quarto, forno, 2 portas da geladeira, hélice | pivô na dobradiça; `portas` diz eixo e giro; `leva_junto` diz o que está preso em cada uma |
 | `solto_coisas`, `solto_panos`, `solto_casinha` | 69 malhas, 114 unidades, pivô no centro de massa, massa em kg | todas no zero; o lugar está em `soltos`, em metros e em cm da Unreal |
-| `quarto_provisorio` | só o que se vê pela porta | **sai na etapa 2** |
+| `quarto_casca`, `quarto_moveis` | o quarto inteiro | iguais a `casca` e `moveis` |
 
 - `dorme_ate_tocar`: pendurado, fincado ou no imã. `pano`: já vem assentado, sem simulação.
 - O que passa em cima de uma porta do forno ou da geladeira tem de ser preso nela.
 - **Luz:** lumens e kelvin acertados no olho, no Blender. `poste_da_rua`, `quintal` e `lua_do_quarto` são provisórias. A sombra dos furos do escorredor precisa de sombra boa na luz `mesa`.
+
+## Tecido (`campo/unreal/TECIDO.md`)
+Bloco `tecidos` do `casa.json`: 17 panos, um lado só, quadrado de 2 a 3 cm, caimento simulado. **O vermelho da cor de vértice é a máscara do que está preso, não é tinta: não multiplique pela cor do material.** Se um pano aparecer preto, é isso. Bainha em malha separada, que segue o pano. Bloco `esconderijos`: um lugar por cômodo.
+
+## Etapa intermediária
+Este pacote ainda é a planta **térrea**, com o quarto fechado (0 travessias em 16.473 e 14.657 pares). O sobrado entra por cima. As fotos do sofá, de perto, da casinha e da porta no antes são da etapa 1, com a TV antiga.
 
 ## Conferência (`campo/palmeiral/blender/confere.py`; está em `casa.json`, `conferencia`)
 Todos contra todos: móvel, porta, coisa solta e parede. Dois corpos que se cruzam têm de se separar com um empurrão de até 3 mm (6 mm se for pano ou almofada). `exporta.py` se recusa a gravar se não estiver zerado.

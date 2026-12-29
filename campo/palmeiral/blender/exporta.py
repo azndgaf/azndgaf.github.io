@@ -7,8 +7,8 @@ if 1:
     O = {o.name: o for o in bpy.data.objects if o.type == 'MESH'}; G0 = np.array([[1., 0, 0], [0, 0, 1], [0, -1, 0]])
 r4 = lambda v, k=4: [round(float(x), k) for x in v]; ue = lambda p: [round(float(v) * 100, 2) for v in (p[0], p[2], p[1])]
 def quat(R): q = Matrix(np.asarray(R).tolist()).to_quaternion(); return [q.x, q.y, q.z, q.w]
-KEL = {'aceso_tv': None, 'aceso_bulbo': [1, .62, .30], 'aceso_tubo': [1, .93, .80], 'aceso_mini': [1, .55, .20], 'aceso_abajur': [1, .60, .28], 'aceso_led': [1, .1, .06], 'aceso_lampada_quarto': [.92, .96, 1], 'aceso_banho': [1, .93, .82], 'aceso_tartaruga': [1, .66, .36], 'aceso_lampada_nova': [1, .64, .33]}
-FORCA = {'aceso_tv': .36, 'aceso_bulbo': 34, 'aceso_tubo': 13, 'aceso_mini': 16, 'aceso_abajur': 5, 'aceso_led': 6, 'aceso_lampada_quarto': 20, 'aceso_banho': 16, 'aceso_tartaruga': 9, 'aceso_lampada_nova': 22}
+KEL = {'aceso_tv': None, 'aceso_bulbo': [1, .62, .30], 'aceso_tubo': [1, .93, .80], 'aceso_mini': [1, .55, .20], 'aceso_abajur': [1, .60, .28], 'aceso_led': [1, .1, .06], 'aceso_lampada_quarto': [.92, .96, 1], 'aceso_banho': [1, .93, .82], 'aceso_tartaruga': [1, .66, .36], 'aceso_lampada_nova': [1, .64, .33], 'aceso_chama': [1, .52, .16]}
+FORCA = {'aceso_tv': .36, 'aceso_bulbo': 34, 'aceso_tubo': 13, 'aceso_mini': 16, 'aceso_abajur': 5, 'aceso_led': 6, 'aceso_lampada_quarto': 20, 'aceso_banho': 16, 'aceso_tartaruga': 9, 'aceso_lampada_nova': 22, 'aceso_chama': 30}
 def UVD(o, conj):      # textura da peça: a dela, a da peça copiada, ou a de outra peça já assada, parte por parte
     q = (L['fixo'] if o.name[0] == 'F' else L['mexe'] if o.name[0] == 'X' else L['soltos'])[o.name[2:]]
     if q.get('copia'): return np.load(f'{P_}uv_{q["copia"]}.npy')
@@ -22,7 +22,7 @@ def UVD(o, conj):      # textura da peça: a dela, a da peça copiada, ou a de o
         if p.area > maior.get(k, (0,))[0]: maior[k] = (p.area, p)
     for k, (ar, p) in maior.items():
         ix = np.arange(p.loop_start, p.loop_start + p.loop_total); X = lo[li[ix]]; ei = [i for i in range(3) if i != np.ptp(X, 0).argmin()]; w = np.array([s.data.vertices[v].co for v in p.vertices]).mean(0)
-        if q['reusa'] == 'chao' and ar < .2 and (ar < .110 or not (.95 < w[0] < 2.9 and .5 < w[1] < 3.6)): continue      # só peça inteira, no meio da sala, longe da sombra dos móveis
+        if q['reusa'] == 'chao' and ar < .2 and (ar < .106 or not (.95 < w[0] < 2.9 and .5 < w[1] < 3.6)): continue      # só peça inteira, no meio da sala, longe da sombra dos móveis
         A = np.linalg.lstsq(np.c_[X[:, ei], np.ones(len(X))], us[ix], rcond=None)[0]; KI = s.data.uv_layers['UVMap'].data; F[s.data.materials[p.material_index].name + (str(int(4 * np.mean([KI[int(i)].uv[0] for i in ix]))) if q['reusa'] == 'azulejo' else '')].append((ei, A, np.ptp(X, 0)[ei]))
     li, lo, pa = le(o); uv = np.zeros((len(li), 2), np.float32); mp = {}
     for p in o.data.polygons: mp.setdefault(pa[li[p.loop_start]], o.data.materials[p.material_index].name + (str(int(4 * o.data.uv_layers['UVMap'].data[p.loop_start].uv[0])) if q['reusa'] == 'azulejo' else ''))
@@ -64,7 +64,7 @@ class Arq:
 MF = lambda k: np.array(O['F_' + k].matrix_world); A = {}; GR = {'parede': 'casca', 'chao': 'casca', 'quarto': 'quarto_casca', 'quarto_coisas': 'quarto_moveis', 'banho': 'banheiro_casca', 'banho_coisas': 'banheiro_moveis', 'quintal': 'quintal_casca', 'quintal_coisas': 'quintal_moveis'}; COM = lambda k: 'quarto' if k.startswith('quarto') else 'banheiro' if k.startswith('banho') else 'quintal' if k.startswith('quintal') else None; TR = {}
 for k, q in sorted(L['fixo'].items()):
     if k.startswith('fora'): continue
-    g = f'{COM(k)}_casca' if COM(k) and q['conj'] in ('chao', 'quarto', 'banho', 'quintal') else f'{COM(k)}_moveis' if COM(k) else GR.get(q['conj'], 'moveis'); TR[k] = A.setdefault(g, Arq(g)).no(k, O['F_' + k], q['conj'], G0 @ MF(k)[:3, :3], np.zeros(3), G0 @ MF(k)[:3, 3], 'M_pm_voal' if (q.get('copia') or k).endswith('cortina') else None)
+    g = f'{COM(k)}_casca' if COM(k) and q['conj'] in ('chao', 'quarto', 'banho', 'quintal') else f'{COM(k)}_moveis' if COM(k) else GR.get(q['conj'], 'moveis'); TR[k] = A.setdefault(g, Arq(g)).no(k, O['F_' + k], q['conj'], G0 @ MF(k)[:3, :3], np.zeros(3), G0 @ MF(k)[:3, 3], 'M_pm_voal' if (q.get('copia') or k).replace('F_', '') in ('cortina', 'cortina_2', 'cortina_barra', 'cortina_2_barra') else None)
 PORTAS = []; NOTA = {'helice': 'ventilador'}
 for k, q in sorted(L['mexe'].items()):
     m = np.array(q['M']); pv = G0 @ m[:3, 3]; TR[k] = A.setdefault('mexem', Arq('mexem')).no(k, O['X_' + k], q['conj'], G0 @ m[:3, :3], np.zeros(3), pv); ei = G0 @ m[:3, :3] @ {'Z': [0, 0, 1], 'X': [1, 0, 0]}[q['eixo']]

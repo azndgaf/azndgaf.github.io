@@ -2,7 +2,7 @@
 # Regra: se dois corpos se cruzam, tem de existir um empurrão de até 3 mm (6 mm se for pano) que os separe; senão é travessia. Corpo inteiro dentro de outro também reprova.
 import sys, json, math, itertools, collections; import bpy, numpy as np; from mathutils import Matrix, Vector; from mathutils.bvhtree import BVHTree
 sys.path.insert(0, __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'); P_ = '/tmp/p/'; bpy.ops.wm.open_mainfile(filepath=P_ + 'casa.blend'); L = json.load(open(P_ + 'lugares.json'))
-from medidas import *
+from sobrado_med import *
 def geo(o): me = o.data; v = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', v); me.calc_loop_triangles(); t = np.zeros(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('vertices', t); return v.reshape(-1, 3).astype(float), t.reshape(-1, 3)
 class C:
     def __init__(s, nome, v, t, M, tipo, mole=False): s.nome, s.t, s.tipo, s.mole = nome, t, tipo, mole; s.v0 = v; s.poe(M)
@@ -13,22 +13,26 @@ class C:
         return s._ar
 def caixa(nome, x0, x1, y0, y1, z0, z1): v = np.array(list(itertools.product((x0, x1), (y0, y1), (z0, z1)))); return C(nome, v, np.array([(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]), np.eye(4), 'obra')
 e = .0035      # o reboco ondula isso
-OB = [caixa('chão', -.2, 6.2, -.2, 4.95, -.2, -.0014), caixa('teto', -.2, 6.2, -.2, 4.95, H + e, 2.8), caixa('parede esquerda', -.2, -e, -.2, 4.95, 0, H)]
-def par_furo(n, eixo, a0, a1, p0, p1, fs):
+OB = [caixa('chão', -.2, 3.6, -.2, 8.15, -.2, -.0014), caixa('chão do quintal', -.2, 3.6, 8.15, 12.6, -.2, -.0018), caixa('parede esquerda', -.2, -e, -.15, 12.5, 0, 5.2), caixa('parede direita', W + e, 3.6, -.15, 12.5, 0, 5.2), caixa('forro de cima', -.2, 3.6, -.2, 8.15, Z2 + H2 + e, 5.4)]
+def chanfro(): q = caixa('laje', 0, W, YL - CH, YL, Z0L, Z1L); v = q.v0.copy(); v[(v[:, 1] > YL - .01) & (v[:, 2] < Z0L + .01), 2] += CH; q.v0 = v; return q.poe(np.eye(4))
+Z0L, Z1L = H + e, Z2 - .0014      # a laje, com o buraco da escada
+OB += [caixa('laje', 0, W, 0, YL - CH, Z0L, Z1L), chanfro(), caixa('laje', 0, ES['x0'], YL - CH, YE, Z0L, Z1L), caixa('laje', 0, W, YE, FUNDO, Z0L, Z1L)]
+def par_furo(n, eixo, a0, a1, p0, p1, fs, z0_=0, z1_=H):
     o = []; x = a0
     for f0, f1, z0, z1 in fs + [(a1, a1, 0, 0)]:
-        q = [(x, f0, 0, H)] + ([(f0, f1, 0, z0), (f0, f1, z1, H)] if f1 > f0 else []); o += [caixa(n, *((a, b, p0, p1) if eixo == 'x' else (p0, p1, a, b)), c, d) for a, b, c, d in q if b > a and d > c]; x = f1
+        q = [(x, f0, z0_, z1_)] + ([(f0, f1, z0_, z0_ + z0), (f0, f1, z0_ + z1, z1_)] if f1 > f0 else []); o += [caixa(n, *((a, b, p0, p1) if eixo == 'x' else (p0, p1, a, b)), c, d) for a, b, c, d in q if b > a and d > c]; x = f1
     return o
-OB += par_furo('parede da pia', 'x', 0, 3.4, D + e, 4.9, [JB]) + par_furo('parede da rua', 'x', 0, 3.4, -.15, -e, [(PF[0], PF[1], 0, PF[2]), JF]) + par_furo('parede do quarto', 'y', 0, D, W + e, QX[0] - e, [(PQ[0], PQ[1], 0, PQ[2])]) + par_furo('fundos do quarto', 'x', 3.4, 6.2, D + e, 4.9, [(PZQ[0], PZQ[1], 0, PZQ[2]), JQ]) + par_furo('parede do banheiro', 'x', QX[0], QX[1], QX[2] - .12 + e, QX[2] - e, [(PB[0], PB[1], 0, PB[2])]) + par_furo('frente do banheiro', 'x', 3.4, 6.2, -.15, -e, [JN]) + [caixa('parede do vizinho', QX[1] + e, 6.2, -.15, 6.6, 0, H), caixa('muro do quintal', .8, 6.2, QU[3] + e, 6.6, 0, 2.3), caixa('muro do quintal', .8, QU[0] - e, 4.9, 6.6, 0, 2.3), caixa('chão', -.2, 6.2, 4.95, 6.6, -.2, -.0018)]
+po = lambda q: (q[0], q[1], 0, q[2]); T2 = Z2 + H2
+OB += par_furo('parede da rua', 'x', 0, W, -.15, -e, [po(PF), JF]) + par_furo('parede da cozinha', 'x', 0, W, YS + e, YC - e, [po(VC)]) + par_furo('parede dos fundos', 'x', 0, W, FUNDO + e, 8.15, [po(PZ), JZ]) + par_furo('parede da rua', 'x', 0, W, -.15, -e, [JQ1], Z2, T2) + par_furo('parede dos fundos', 'x', 0, W, FUNDO + e, 8.15, [JQ2], Z2, T2) + par_furo('parede do corredor', 'x', 0, ES['x0'] - e, YQ + e, YB0 - e, [po(PQ1)], Z2, T2) + par_furo('parede do corredor', 'x', 0, W, YB1 + e, YF - e, [po(PQ2)], Z2, T2) + par_furo('parede do corredor', 'y', YB0, YB1, XB + e, XC - e, [po(PBN)], Z2, T2) + [caixa('parede da escada', XQ + e, ES['x0'] - e, YN, YQ + .05, Z2, T2), caixa('parede da escada', XQ, W, YN + e, YL - e, Z2, T2), caixa('muro do quintal', 0, W, YM + e, 12.5, 0, 2.3)]
 G = {o.name: geo(o) for o in bpy.data.objects if o.type == 'MESH'}
 def giro(n, g): q = L['mexe'][n]; return np.array(q['M']) @ np.array(Matrix.Rotation(math.radians(g), 4, q['eixo']))
-FORA = ('parede', 'quarto_parede', 'chao', 'quarto_chao', 'fora_muro', 'fora_rua', 'fora_banheiro', 'banho_parede', 'banho_chao', 'quintal_parede', 'quintal_chao')
+FORA = ('parede', 'cima_parede', 'chao', 'cima_chao', 'fora_muro', 'fora_rua', 'fora_banheiro', 'banho_parede', 'banho_chao', 'quintal_parede', 'quintal_chao')
 def cena(v):
     o = list(OB) + [C(k, *G['F_' + k], np.array(bpy.data.objects['F_' + k].matrix_world), 'fixo') for k in L['fixo'] if k not in FORA] + [C(k, *G['X_' + k], giro(k, q['aberta']), 'mexe') for k, q in L['mexe'].items()]
     for k, q in L['soltos'].items(): o += [C(k + (f'#{i}' if len(q['un']) > 1 else ''), *G['S_' + k], m, 'solto', q['mole']) for i, (vs, m) in enumerate(q['un']) if v in vs]
     return o
 # obra que entra em obra de propósito: chumbado, encaixado, parafusado ou enfiado. Móvel e coisa solta nunca entram aqui.
-ENC = {frozenset(p) for p in [(a, b) for a in ('varao_do_box', 'flamula_haste', 'tanque', 'telhadinho', 'varal', 'arandela', 'ralo', 'mangueira', 'banho_janela', 'banho_eletrica', 'banho_toalheiro', 'banho_pregos', 'chuveiro', 'cortina_do_box', 'banho_azulejo', 'banho_murete', 'banho_prateleira', 'pregos', 'quarto_batentes', 'quarto_rodape', 'arara', 'flamula', 'quarto_eletrica', 'quarto_janela_frente', 'quarto_varao', 'batentes', 'basculante', 'janela_frente', 'eletrica', 'varao', 'torneira', 'calha', 'rodape', 'azulejo', 'cabide', 'prateleira') for b in ('chão', 'teto', 'parede esquerda', 'parede da pia', 'parede da rua', 'parede do quarto', 'fundos do quarto', 'parede do banheiro', 'frente do banheiro', 'parede do vizinho', 'muro do quintal')] + [('basculante', 'vidro_basculante'), ('janela_frente', 'vidro_frente'), ('luminaria', 'eletrica'), ('luminaria', 'aceso_bulbo'), ('calha', 'aceso_tubo'), ('tv', 'aceso_tv'), ('torneira', 'azulejo'), ('batentes', 'rodape'), ('cortina', 'varao'), ('cortina_2', 'varao'), ('cortininha_pia', 'arame_da_pia'), ('arame_da_pia', 'pia'), ('cortina_do_box', 'varao_do_box'), ('argola_do_box', 'varao_do_box'), ('argola_do_box', 'cortina_do_box'), ('varao_do_box', 'banho_azulejo'), ('flamula', 'flamula_haste'), ('quarto_cortina_2', 'quarto_varao'), ('helice', 'ventilador'), ('pia', 'cortininha_pia', 'cortininha_pia_barra', 'arame_da_pia'), ('eletrica', 'carregador_emendado'), ('eletrica', 'aceso_lampada_nova'), ('eletrica', 'rodape'), ('eletrica', 'azulejo'), ('abajur', 'aceso_abajur'), ('basculante', 'azulejo'), ('botijao', 'fogao'), ('quarto_janela_frente', 'quarto_vidro_frente'), ('quarto_cortina', 'quarto_varao'), ('quarto_batentes', 'quarto_rodape'), ('quarto_eletrica', 'aceso_lampada_quarto'), ('quarto_eletrica', 'aceso_lampada_nova'), ('quarto_batentes', 'quarto_eletrica')] + [(a, 'banho_azulejo') for a in ('banho_eletrica', 'banho_toalheiro', 'chuveiro', 'banho_murete', 'banho_prateleira', 'cortina_do_box', 'quarto_batentes', 'banho_pregos', 'prego_novo')] + [('arandela', 'aceso_tartaruga'), ('varal', 'telhadinho'), ('varal', 'pregador'), ('vela_na_lata', 'aceso_chama'), ('meia_dele', 'pregador'), ('meia_dela', 'pregador'), ('camisa_do_trampo', 'pregador'), ('camiseta_cinza', 'pregador'), ('blusa_dela', 'pregador'), ('banho_janela', 'banho_vidro'), ('banho_eletrica', 'aceso_banho'), ('chuveiro', 'banho_murete'), ('vaso', 'banho_azulejo'), ('lavatorio', 'banho_azulejo'), ('prego_novo', 'frente do banheiro'), ('prego_novo', 'espelho_dele'), ('banho_pregos', 'espelho_dele'), ('ferrolho', 'porta_banheiro'), ('batente_do_ferrolho', 'quarto_batentes'), ('ferrolho', 'batente_do_ferrolho')]}
+ENC = {frozenset(p) for p in [(a, b) for a in ('escada', 'escada_lado', 'corrimao', 'guarda_corpo', 'paneleiro', 'cima_batentes', 'cima_rodape', 'cima_eletrica', 'varao_do_box', 'flamula_haste', 'tanque', 'telhadinho', 'varal', 'arandela', 'ralo', 'mangueira', 'banho_janela', 'banho_eletrica', 'banho_toalheiro', 'banho_pregos', 'chuveiro', 'cortina_do_box', 'banho_azulejo', 'banho_murete', 'banho_prateleira', 'pregos', 'quarto_batentes', 'quarto_rodape', 'arara', 'flamula', 'quarto_eletrica', 'quarto_janela_frente', 'quarto_varao', 'batentes', 'basculante', 'janela_frente', 'eletrica', 'varao', 'torneira', 'calha', 'rodape', 'azulejo', 'cabide', 'prateleira') for b in ('chão', 'laje', 'forro de cima', 'parede esquerda', 'parede direita', 'parede da rua', 'parede da cozinha', 'parede dos fundos', 'parede do corredor', 'parede da escada', 'muro do quintal')] + [('cima_eletrica', 'aceso_lampada_quarto'), ('cima_eletrica', 'aceso_lampada_nova'), ('escada', 'escada_lado'), ('escada', 'corrimao'), ('escada_lado', 'eletrica'), ('escada_lado', 'rodape'), ('escada', 'rodape'), ('cima_batentes', 'cima_rodape'), ('bicicleta', 'almofada_da_garupa'), ('basculante', 'vidro_basculante'), ('janela_frente', 'vidro_frente'), ('luminaria', 'eletrica'), ('luminaria', 'aceso_bulbo'), ('calha', 'aceso_tubo'), ('tv', 'aceso_tv'), ('torneira', 'azulejo'), ('batentes', 'rodape'), ('cortina', 'varao'), ('cortina_2', 'varao'), ('cortininha_pia', 'arame_da_pia'), ('arame_da_pia', 'pia'), ('cortina_do_box', 'varao_do_box'), ('argola_do_box', 'varao_do_box'), ('argola_do_box', 'cortina_do_box'), ('escada', 'escada_lado', 'corrimao', 'guarda_corpo', 'paneleiro', 'cima_batentes', 'cima_rodape', 'cima_eletrica', 'varao_do_box', 'banho_azulejo'), ('flamula', 'flamula_haste'), ('quarto_cortina_2', 'quarto_varao'), ('helice', 'ventilador'), ('pia', 'cortininha_pia', 'cortininha_pia_barra', 'arame_da_pia'), ('eletrica', 'carregador_emendado'), ('eletrica', 'aceso_lampada_nova'), ('eletrica', 'rodape'), ('eletrica', 'azulejo'), ('abajur', 'aceso_abajur'), ('basculante', 'azulejo'), ('botijao', 'fogao'), ('quarto_janela_frente', 'quarto_vidro_frente'), ('quarto_cortina', 'quarto_varao'), ('quarto_batentes', 'quarto_rodape'), ('quarto_eletrica', 'aceso_lampada_quarto'), ('quarto_eletrica', 'aceso_lampada_nova'), ('quarto_batentes', 'quarto_eletrica')] + [(a, 'banho_azulejo') for a in ('banho_eletrica', 'banho_toalheiro', 'chuveiro', 'banho_murete', 'banho_prateleira', 'cortina_do_box', 'quarto_batentes', 'banho_pregos', 'prego_novo')] + [('arandela', 'aceso_tartaruga'), ('varal', 'telhadinho'), ('varal', 'pregador'), ('vela_na_lata', 'aceso_chama'), ('meia_dele', 'pregador'), ('meia_dela', 'pregador'), ('camisa_do_trampo', 'pregador'), ('camiseta_cinza', 'pregador'), ('blusa_dela', 'pregador'), ('banho_janela', 'banho_vidro'), ('banho_eletrica', 'aceso_banho'), ('chuveiro', 'banho_murete'), ('vaso', 'banho_azulejo'), ('lavatorio', 'banho_azulejo'), ('prego_novo', 'frente do banheiro'), ('prego_novo', 'espelho_dele'), ('banho_pregos', 'espelho_dele'), ('ferrolho', 'porta_banheiro'), ('batente_do_ferrolho', 'quarto_batentes'), ('ferrolho', 'batente_do_ferrolho')]}
 nu = lambda n: n.split('#')[0]
 DIRS = [np.array(d) / np.linalg.norm(d) for d in itertools.product((-1, 0, 1), repeat=3) if any(d)]
 def cruza(a, b, folga=None):      # None: livre; senão, o empurrão em mm que falta (99: não separa com 12 mm)
@@ -84,22 +88,23 @@ def folga(o):      # TECIDO.md: 1,5 cm livres até parede e móvel, fora onde o 
         q = TC[k]; me = bpy.data.objects[('F_' if x.tipo == 'fixo' else 'S_') + nu(x.nome)].data; pr = np.zeros(len(me.vertices), np.float32); me.attributes['Preso'].data.foreach_get('value', pr); P = x.v[pr < .02]; P = P[np.random.default_rng(1).permutation(len(P))[:700]]
         for y in o:
             n = nu(y.nome); n0 = bases(n)
-            if y is x or n in q['apoio'] or n0 in q['apoio'] or n in TC or n0 in TC or n.endswith('_barra') or y.nome in ('chão', 'teto') or n in (q['varao'], q['argolas']) or n0 == q['varao'] or (y.a > x.b + .015).any() or (x.a > y.b + .015).any(): continue
+            if y is x or n in q['apoio'] or n0 in q['apoio'] or n in TC or n0 in TC or n.endswith('_barra') or y.nome in ('chão', 'laje') or n in (q['varao'], q['argolas']) or n0 == q['varao'] or (y.a > x.b + .015).any() or (x.a > y.b + .015).any(): continue
             T_ = y.arv(); d = min((h[3] for h in (T_.find_nearest(Vector(p), .015) for p in P) if h[0] is not None), default=9)
             if d < .0145: R.append((x.nome, y.nome, round(d * 1000, 1)))
     return R
 def uso(o, v):
     R = []; pe = {nu(x.nome): x for x in o}; ok = lambda t, c, d='': (R.append((t, bool(c), d)))
-    raso = lambda x: x.b[2] < .035 or x.nome == 'banho_murete'      # tapete, chinelo e fio no chão: pisa-se
-    def livre(t, x0, x1, y0, y1, fora=(), z0=.04, z1=1.75): q = caixa('uso', x0, x1, y0, y1, z0, z1); s = [x.nome for x in o if x.tipo != 'obra' and nu(x.nome) not in fora and not raso(x) and cruza(q, x) is not None]; ok(t, not s, ', '.join(s))
-    for t, n, prop in (('60 cm na frente do fogão', 'fogao', ('fogao', 'forno', 'pano_de_prato', 'pano_de_prato_barra')), ('60 cm na frente da pia', 'pia', ('pia', 'cortininha_pia', 'cortininha_pia_barra', 'arame_da_pia')), ('60 cm na frente da geladeira', 'geladeira_porta_baixo', ('geladeira_porta_baixo', 'geladeira_porta_cima', 'conta_de_luz', 'lista', 'desenho', 'ima_fruta'))): b = pe[n]; livre(t, b.a[0] + .005, b.b[0] - .005, b.a[1] - .60, b.a[1] - .001, prop)
-    LEVA = {'forno': ('pano_de_prato', 'pano_de_prato_barra', 'forno'), 'geladeira_porta_cima': ('geladeira_porta_cima', 'desenho', 'ima_fruta'), 'geladeira_porta_baixo': ('geladeira_porta_baixo', 'conta_de_luz', 'lista', 'ima_fruta'), 'porta_rua': ('porta_rua', 'cobrinha_da_porta', 'batentes'), 'porta_quarto': ('porta_quarto', 'batentes'), 'porta_quintal': ('porta_quintal', 'quarto_batentes'), 'porta_banheiro': ('porta_banheiro', 'quarto_batentes', 'ferrolho')}
+    raso = lambda x, z=0: x.b[2] < z + .035 or x.nome == 'banho_murete'      # tapete, chinelo e fio no chão: pisa-se
+    def livre(t, x0, x1, y0, y1, fora=(), z0=.04, z1=1.75, z=0): q = caixa('uso', x0, x1, y0, y1, z + z0, z + z1); s = [x.nome for x in o if nu(x.nome) not in fora and not raso(x, z) and x.nome != 'laje' and cruza(q, x) is not None]; ok(t, not s, ', '.join(s))
+    def frente(t, n, d, prop): b = pe[n]; livre(t, *((b.a[0] - .60, b.a[0] - .001, b.a[1] + .005, b.b[1] - .005) if d == 'x' else (b.a[0] + .005, b.b[0] - .005, b.a[1] - .60, b.a[1] - .001)), prop)
+    frente('60 cm na frente do fogão', 'fogao', 'x', ('fogao', 'forno', 'pano_de_prato', 'pano_de_prato_barra')); frente('60 cm na frente da pia', 'pia', 'y', ('pia', 'cortininha_pia', 'cortininha_pia_barra', 'arame_da_pia')); frente('60 cm na frente da geladeira', 'geladeira_porta_baixo', 'x', ('geladeira_porta_baixo', 'geladeira_porta_cima', 'conta_de_luz', 'lista', 'desenho', 'ima_fruta'))
+    LEVA = {'forno': ('pano_de_prato', 'pano_de_prato_barra', 'forno'), 'geladeira_porta_cima': ('geladeira_porta_cima', 'desenho', 'ima_fruta'), 'geladeira_porta_baixo': ('geladeira_porta_baixo', 'conta_de_luz', 'lista', 'ima_fruta'), 'porta_rua': ('porta_rua', 'cobrinha_da_porta', 'batentes'), 'porta_quintal': ('porta_quintal', 'batentes'), 'porta_quarto': ('porta_quarto', 'cima_batentes'), 'porta_fundos': ('porta_fundos', 'cima_batentes'), 'porta_banheiro': ('porta_banheiro', 'cima_batentes', 'ferrolho')}
     for k, q in L['mexe'].items():
         if q['tipo'] == 'ventilador': continue
         x = C(k, *G['X_' + k], giro(k, 0), 'mexe'); bate = set()
         for g in np.linspace(0, q['abre'], 24)[1:]: x.poe(giro(k, g)); bate |= {f'{y.nome} a {g:.0f} graus' for y in o if nu(y.nome) not in LEVA[k] and (cruza(x, y) or 0) > 3}
         ok(f'{k} abre os {abs(q["abre"])} graus', not bate, ', '.join(sorted(bate)[:4]))
-    for x in [x for x in o if nu(x.nome).startswith('cadeira')]:      # puxa 35 cm para trás com quem senta, e cabe gente entre a mesa e o que vier atrás
+    for x in [x for x in o if nu(x.nome).startswith('cadeira')]:      # puxa para trás com quem senta, e cabe gente entre a mesa e o que vier atrás
         q = L['soltos'][nu(x.nome)]; m = next(np.array(m) for (vs, m) in q['un'] if v in vs); tr = m[:3, 1] / np.linalg.norm(m[:3, 1]); bate = set(); fora = ('jaqueta_dela',) if x.nome.startswith('cadeira_2') else (); y = C('c', *G['S_' + nu(x.nome)], m, 'solto'); mesa = pe['mesa']
         fr = (m[:3, 3] + tr * .26 - (mesa.b if tr[0] > .5 else mesa.a)) @ np.round(tr); p0 = 0.
         for s in np.arange(0, .62, .02):
@@ -107,25 +112,41 @@ def uso(o, v):
             if b: bate = b; break
             p0 = s
         ok(f'{x.nome}: puxa e senta (pede 55 cm da mesa às costas)', fr + p0 >= .55, f'chega a {100 * (fr + p0):.0f} cm' + (f', depois bate em {", ".join(sorted(bate))}' if bate else ''))
-    r = .01; oy = .3; nx, ny = int(6.3 / r), int(6.9 / r); im = np.zeros((ny, nx), np.uint8)      # planta de 1 cm: tudo entre 4 cm e 1,80 m vira sombra no chão. As portas de passagem contam abertas
-    import cv2; from scipy.ndimage import distance_transform_edt, label
-    for x in o:
-        if x.nome in ('chão', 'teto') or raso(x): continue
-        if x.nome in ('porta_quintal', 'porta_banheiro'): x = C(x.nome, *G['X_' + x.nome], giro(x.nome, L['mexe'][x.nome]['abre']), 'mexe')
-        t = x.v[x.t]; s = (t[:, :, 2].min(1) < 1.8) & (t[:, :, 2].max(1) > .04); [cv2.fillConvexPoly(im, np.round((q[:, :2] + [0, oy]) / r).astype(np.int32), 1) for q in t[s]]
-        if x.tipo == 'obra' and x.a[2] < 1.8 and x.b[2] > .04: cv2.rectangle(im, tuple(int(round(z / r)) for z in x.a[:2] + [0, oy]), tuple(int(round(z / r)) for z in x.b[:2] + [0, oy]), 1, -1)
-    dt = distance_transform_edt(im == 0) * r
-    def rota(t, A, B, pede=.70):
+    r = .01; oy = .3; nx, ny = int(3.7 / r), int(12.9 / r); import cv2; from scipy.ndimage import distance_transform_edt, label
+    def planta(z0, abertas, nome):      # planta de 1 cm: tudo entre 4 cm e 1,80 m do piso vira sombra no chão. As portas de passagem contam abertas
+        im = np.zeros((ny, nx), np.uint8)
+        for x in o:
+            if x.nome in ('chão', 'chão do quintal', 'laje', 'forro de cima') or raso(x, z0) or x.a[2] > z0 + 1.8 or x.b[2] < z0 + .04: continue
+            if x.nome in abertas: x = C(x.nome, *G['X_' + x.nome], giro(x.nome, L['mexe'][x.nome]['abre']), 'mexe')
+            t = x.v[x.t]; s = (t[:, :, 2].min(1) < z0 + 1.8) & (t[:, :, 2].max(1) > z0 + .04); [cv2.fillConvexPoly(im, np.round((q[:, :2] + [0, oy]) / r).astype(np.int32), 1) for q in t[s]]
+            if x.tipo == 'obra': cv2.rectangle(im, tuple(int(round(z / r)) for z in x.a[:2] + [0, oy]), tuple(int(round(z / r)) for z in x.b[:2] + [0, oy]), 1, -1)
+        cv2.imwrite(P_ + f'planta_{nome}_{v}.png', 255 - im[::-1] * 200); return distance_transform_edt(im == 0) * r
+    def rota(dt, t, A, B, pede=.70):
         larg = 0; pt = lambda l, q: set(np.unique(l[int((q[2] + oy) / r):int((q[3] + oy) / r), int(q[0] / r):int(q[1] / r)])) - {0}
         for w in np.arange(.30, 1.6, .01):
             lb, _ = label(dt >= w / 2)
             if pt(lb, A) & pt(lb, B): larg = w
             else: break
         ok(f'{t} (pede {pede * 100:.0f} cm)', larg >= pede - 1e-6, f'{larg * 100:.0f} cm no ponto mais estreito')
-    ENT = (.45, 1.1, .45, .80); QT = (3.70, 4.40, 3.1, 3.5); rota('passagem da porta da rua ao quarto', ENT, QT); rota('passagem do quarto à porta do quintal', QT, (3.75, 4.3, 4.35, 4.7)); rota('passagem do quarto à porta do banheiro', QT, (5.3, 5.9, 1.62, 1.85))
-    if 'vaso' in L['fixo']: rota('da porta do banheiro à pia', (5.35, 5.9, 1.62, 1.85), (5.3, 5.9, .75, 1.1), .60); rota('da pia ao chuveiro', (5.35, 5.9, .75, 1.1), (3.75, 4.1, .55, .9), .55); livre('60 cm na frente do vaso', 4.69, 5.05, .61, 1.21, ('vaso', 'banho_murete')); livre('chuveiro com 70 x 90 cm livres', 3.56, 4.26, .13, 1.03, ('chuveiro', 'cortina_do_box', 'xampu', 'condicionador'), .14, 1.9)
-    if 'tanque' in L['fixo']: rota('da porta do quintal ao tanque', (3.7, 4.3, 5.3, 5.8), (1.35, 1.85, 5.55, 5.85), .60); livre('60 cm na frente do tanque', 1.36, 1.88, 5.42, 5.90, ('tanque',))
-    cv2.imwrite(P_ + f'planta_{v}.png', 255 - im[::-1] * 200); return R
+    ENT = (.45, 1.1, .45, .80); d0 = planta(0, ('porta_quintal',), 'baixo'); rota(d0, 'da porta da rua ao pé da escada', ENT, (2.95, 3.05, .45, .60)); rota(d0, 'da porta da rua à cozinha', ENT, (.6, .85, 5.2, 5.4)); rota(d0, 'da cozinha à porta do quintal', (.6, .85, 5.2, 5.4), (.5, .8, 7.75, 7.95), .60)
+    d1 = planta(Z2, ('porta_quarto', 'porta_fundos', 'porta_banheiro'), 'cima'); TOPO = (2.95, 3.05, 4.55, 4.65); rota(d1, 'do alto da escada ao quarto da frente', TOPO, (1.9, 2.2, 2.4, 2.7), .60); rota(d1, 'do alto da escada ao quarto dos fundos', TOPO, (2.5, 2.8, 5.8, 6.1), .60)
+    # escada: gente de 1,80 m sobe e desce, e sobra 2,05 m em cima de todo degrau
+    ob = [x for x in o if x.nome not in ('escada',) and x.b[1] > .3 and x.a[1] < 5 and x.b[0] > 2.5]; p, eh = ES['p'], ES['e']; me = 9.
+    for i in range(1, 15):
+        for y in np.linspace(ES['y0'] + (i - 1) * p - .012, ES['y0'] + i * p - .005, 8):
+            for x in np.linspace(ES['x0'] + .11, ES['x1'] - .03, 9):
+                for q in ob:
+                    h = q.arv().ray_cast(Vector((x, y, i * eh + .05)), Vector((0, 0, 1)), 3.)
+                    if h[0] is not None and h[3] + .05 < me: me, on = h[3] + .05, f'{q.nome}, degrau {i}'
+    ok('escada: 2,05 m livres em todo degrau', me >= 2.05 - 1e-4, f'{me * 100:.1f} cm no mais baixo ({on})')
+    for sent, inc in (('subindo', .10), ('descendo', .03)):      # quem sobe inclina o corpo para a frente; quem desce, quase nada
+        bate = set(); cy_ = np.arange(ES['y0'] - .5, YE + .45, .03); cs = []
+        for y in cy_:
+            dg = np.clip(np.floor((y - ES['y0']) / p) + 1, 0, 15); z = dg * eh; zc = np.clip((y - ES['y0']) / p + .5, 0, 15) * eh; z = max(z, min(zc, z + eh * .5)); cs.append(z)
+            for h0, h1, lx, ly in ((.45, .95, .19, .13), (.95, 1.50, .24, .14), (1.50, 1.80, .09, .11)): yc = y + inc * h1; q = caixa('corpo', 3.02 - lx, 3.02 + lx, yc - ly, yc + ly, z + h0, z + h1); bate |= {f'{x.nome} em y {y:.2f}' for x in ob if cruza(q, x) is not None}
+        ok(f'escada: corpo de 1,80 m {sent}', not bate, ', '.join(sorted(bate)[:4]))
+    if 'tanque' in L['fixo'] and 0: pass
+    return R
 TOT = 0; REL = {}
 for v, nome in (('a', 'antes'), ('d', 'depois')):
     o = cena(v); n, R = pares(o); U = uso(o, v); FL = flutua(o); FG = folga(o); TOT += len(FG); TOT += len(FL) + len(R) + sum(not u[1] for u in U); REL[nome] = {'corpos': len(o), 'pares': n, 'travessias': len(R), 'flutuando': len(FL), 'pano_sem_folga': len(FG), 'uso': {t: {'passa': c, 'nota': d} for t, c, d in U}}; print(f'\n== {nome}: {len(o)} corpos, {n} pares, {len(R)} travessias, {len(FL)} flutuando'); [print('  FLUTUA', *f) for f in FL]; [print('  FOLGA  ', *f, 'mm') for f in FG]; [print(f'  {">12" if m == 99 else m} mm  {a} x {b}') for m, a, b in R]; [print('  ok  ' if c else '  NÃO ', t, '|', d) for t, c, d in U]

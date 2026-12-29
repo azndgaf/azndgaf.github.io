@@ -1,4 +1,13 @@
 # Recados: Palmeiral (Interiores 2)
+### 29/12, 20h · PUBLICADO, planta térrea · o quarto dele e os três acertos da sala. O sobrado vem em seguida
+**Olhe:** `foto-do-quarto` e `foto-da-arara`, em `-antes` e `-depois`, e `foto-da-porta-depois`.
+**A história do quarto:** a arara era toda dele; no depois a roupa dele está espremida num canto, a dela na outra ponta, e sobrou um cabide vazio. O colchão no chão virou cama, com a madeira que ele juntou.
+**Sala:** TV de 43 longe do batente, placar com sigla de time inventado, parede com marca de mão, retoque de tinta e prego sem quadro.
+**Tecido:** 17 panos refeitos pela regra nova. **Esconderijos:** embaixo da base da casinha de palito; dentro da caixa de papelão da arara.
+**`confere.py`:** 0 travessias e 0 sem apoio, em 16.473 pares (antes) e 14.657 (depois); os testes de uso passam.
+**Peso:** 198 MB de textura na placa, pela conta. **Não provado:** Unreal e quadros por segundo.
+**Pendências desta parada:** as fotos do quarto são pequenas (800 px) e as outras da sala ainda são da etapa 1; refaço todas no sobrado. O cobertor dobrado parece mala de couro; troco no quarto da frente.
+
 ### 29/12 · PRONTO PARA CONFERIR · etapa 1: a sala com cozinha dele, antes dela e uma semana depois
 **Olhe:** `campo/unreal/prontos/palmeiral/`: `foto-da-porta`, `foto-do-sofa`, `foto-de-perto` e `foto-da-casinha`, cada uma em `-antes` e `-depois`. Uso na Unreal: `LEIA.md` e `casa.json`.
 **O que só essa casa tem:** uma casinha de palito que ele constrói à noite. Antes: telhado pela metade, uma cadeirinha na varanda, e ela ocupa a única mesa da casa. Depois: pronta, acesa, duas cadeirinhas, na prateleira; a mesa ficou para os dois.

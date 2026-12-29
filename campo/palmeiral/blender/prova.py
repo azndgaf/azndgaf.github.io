@@ -11,6 +11,8 @@ for s in J['soltos']:
 for m in bpy.data.materials:
     T = m.node_tree; b = T and next((n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'), None); n = m.name.split('.')[0]
     if not b: continue
+    for vc in [n_ for n_ in T.nodes if n_.type in ('VERTEX_COLOR', 'ATTRIBUTE')]:      # o vermelho do vértice é do tecido (preso), não é tinta
+        for l_ in list(vc.outputs[0].links): mx_ = l_.to_node; tx_ = next(n_ for n_ in T.nodes if n_.type == 'TEX_IMAGE' and n_.image and '_cor' in n_.image.name); [T.links.new(tx_.outputs[0], z_.to_socket) for o_ in mx_.outputs for z_ in list(o_.links)]
     if n in J['forca_do_emissivo_na_foto']: b.inputs['Emission Strength'].default_value = J['forca_do_emissivo_na_foto'][n] * J['acende'].get(n, {}).get(VE, 1)
     if n.startswith('M_pm_vidro'):
         c = 'canelado' in n; [T.links.remove(l) for l in list(b.inputs['Alpha'].links)]; b.inputs['Alpha'].default_value = 1; b.inputs['Transmission Weight'].default_value = 1; b.inputs['Base Color'].default_value = (.86, .93, .90, 1) if c else (.95, .98, .96, 1); b.inputs['IOR'].default_value = 1.45
