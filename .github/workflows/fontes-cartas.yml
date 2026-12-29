@@ -5,18 +5,19 @@ on:
     paths: ['campo/cartas/fonte/LISTA', 'campo/cartas/fonte/BUSCA']
 permissions:
   contents: write
-concurrency: { group: fontes-cartas, cancel-in-progress: false }
+concurrency: { group: fontes-cartas-2, cancel-in-progress: false }
 jobs:
   busca:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: { ref: campo, sparse-checkout: campo/cartas }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
-      - run: pip install -q pillow && python3 -u campo/cartas/fonte/baixa.py
-      - run: |
+      - run: pip install -q pillow && timeout 480 python3 -u campo/cartas/fonte/baixa.py
+      - if: always()
+        run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add campo/cartas/fonte && git commit -qm "cartas: gravuras em domínio público, com ficha" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin campo && git push -q origin HEAD:campo && exit 0; sleep 5; done; exit 1

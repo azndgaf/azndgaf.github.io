@@ -5,10 +5,10 @@ from PIL import Image,ImageDraw
 Image.MAX_IMAGE_PIXELS=None
 P=os.path.dirname(os.path.abspath(__file__));UA={'User-Agent':'CrimeHediondoFontes/1.0 (https://github.com/azndgaf/azndgaf.github.io)'}
 def pega(u,js=True):
-    for k in range(4):
+    for k in range(2):
         try:
-            d=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read();return json.loads(d) if js else d
-        except Exception as e: err=e;time.sleep(2+4*k)
+            d=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=18).read();return json.loads(d) if js else d
+        except Exception as e: err=e;time.sleep(1+2*k)
     print('falhou',u,err);return None
 Q=urllib.parse.quote
 def met(q,n=24):
@@ -52,6 +52,13 @@ def com(q,n=30):
         if not re.search('public domain|cc0',l,re.I) or not i.get('thumburl'): continue
         o.append(dict(acervo='com',id=x['title'],titulo=e.get('ObjectName',''),autor=e.get('Artist',''),data=e.get('DateTimeOriginal',''),direito=l,ficha=i['descriptionurl'],mini=i['thumburl'],imagem=i['url'],tam=[i['width'],i['height']]))
     return o
+def wel(q,n=60):
+    r=pega('https://api.wellcomecollection.org/catalogue/v2/images?pageSize=%d&locations.license=pdm,cc-0&include=source.contributors&query=%s'%(n,Q(q))) or {};o=[]
+    for x in r.get('results',[]):
+        b=x['thumbnail']['url'].replace('/info.json','');s=x['source'];o.append(dict(acervo='wel',id=x['id'],titulo=s.get('title',''),autor='; '.join(c['agent']['label'] for c in s.get('contributors',[])),data='',direito=x['thumbnail']['license']['label'],ficha='https://wellcomecollection.org/works/'+s['id'],mini=b+'/full/500,/0/default.jpg',imagem=b+'/full/full/0/default.jpg'))
+    return o
+def cle(q,n=40):
+    r=pega('https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&has_image=1&limit=%d&q=%s'%(n,Q(q))) or {};return [dict(acervo='cle',id=x['accession_number'],titulo=x['title'],autor='; '.join(c['description'] for c in x.get('creators',[])),data=x.get('creation_date',''),direito=x.get('share_license_status',''),ficha=x['url'],mini=x['images']['web']['url'],imagem=(x['images'].get('full') or x['images']['print'])['url'] if 0 else x['images'].get('print',x['images']['web'])['url']) for x in r.get('data',[]) if x.get('images') and x['images'].get('web')]
 def folha(nome,o):
     C,T=6,330;W=C*T;L=(len(o)+C-1)//C;f=Image.new('RGB',(W,max(1,L)*(T+34)),'white');d=ImageDraw.Draw(f)
     for k,x in enumerate(o):
@@ -61,14 +68,16 @@ def folha(nome,o):
         d.text((X+4,Y+T),f"{k} {x['acervo']} {x['id'][-40:]}\n{x['data'][:20]} {x['titulo'][:38]}".encode('latin1','replace').decode('latin1'),fill='black')
     f.save(f'{P}/busca/{nome}.jpg',quality=82)
 os.makedirs(P+'/busca',exist_ok=True)
-for l in open(P+'/BUSCA'):
-    if '|' not in l: continue
+from concurrent.futures import ThreadPoolExecutor
+def um(l):
+    if '|' not in l: return
     a,q=l.strip().split('|',1);n=a+'-'+re.sub(r'\W+','-',q)
-    if os.path.exists(f'{P}/busca/{n}.json'): continue
-    try: o=dict(met=met,loc=loc,rijks=rijks,com=com)[a](q)
-    except Exception as e: print(l,repr(e));continue
-    print(n,len(o))
-    if o: json.dump(o,open(f'{P}/busca/{n}.json','w'),ensure_ascii=False,indent=0);folha(n,o)
+    if os.path.exists(f'{P}/busca/{n}.json'): return
+    try:
+        o=dict(met=met,loc=loc,rijks=rijks,com=com,wel=wel,cle=cle)[a](q);print(n,len(o),flush=True)
+        if o: json.dump(o,open(f'{P}/busca/{n}.json','w'),ensure_ascii=False,indent=0);folha(n,o)
+    except Exception as e: print(l,repr(e),flush=True)
+with ThreadPoolExecutor(6) as ex: list(ex.map(um,open(P+'/BUSCA')))
 if os.path.exists(P+'/LISTA'):
     for l in open(P+'/LISTA'):
         if l.count('|')<2 or l[0]=='#': continue
