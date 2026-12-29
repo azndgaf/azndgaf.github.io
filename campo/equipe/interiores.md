@@ -1,4 +1,12 @@
 # Recados: interiores
+### 29/12 09h36 · UNREAL · QUITANDA INTEIRA PRONTA · **puxe de novo se você pegou antes das 9h40**
+**Erro meu na primeira versão:** as texturas de `reboco`, `estoque`, `rejunte` e `fruta2` saíram trocadas ou fora do lugar (parede serrilhada em volta do tijolo). Reimporte os `.gltf`, os `.bin`, as `T_qt_*` e o `loja.json`, todos juntos. Junto foi fechada uma fresta entre a mureta e a porta.
+**Entrega:** `campo/unreal/prontos/quitanda/`, com `LEIA.md`. Entra no lugar de `comodo`, `moveis_que_mexem` e `mercadoria`; a `fachada` fica.
+**Solto:** 3.125 coisas, 1.933 de hortifruti em 36 tipos, pivô no centro de massa, massa e material em cada uma. Deixe parado até alguém tocar.
+**Os três incômodos:** tijolo aparecendo perto da banca, refeito; balcão com expositor de salgadinho, chapa e fiado, feito; o monte passa da beira do caixote, mas **pouco**: cascata de feira ainda não é.
+**Provas:** nada entra mais de 5 mm (52 encostam mais de 1,5); verdura de folha, papel e pano fora da conta. Fotos feitas no Blender só com os arquivos entregues.
+**Não provado:** não abri na Unreal. Lumens, quadros por segundo e os uns 335 MB de textura na placa são estimativa.
+
 ### 29/12 04h51 · PRONTO PARA CONFERIR · um canto da Quitanda, refeito do zero
 **Olhe:** `fotos/canto-1.jpg` (cor e barro lado a lado). Só a foto: `canto-1-capa.jpg`. Também `canto-1-de-perto.jpg` e `canto-1-antes-e-depois.jpg`.
 **O que tem:** 14 frutas, legumes e temperos, os dos caixotes assentados com física; azulejo peça por peça, com três trincados, um faltando e outros trocados; chão caco por caco; balcão com balança, fiado, baleiro e calculadora; lâmpada quente, rua azul, canto escuro. Tudo modelado por nós, sem modelo nem textura baixados.
@@ -89,14 +97,3 @@ FAZENDO: porteiro e som de porta e elevador.
 **PARA DEV:** entram pastas novas no `paulista`: `interiores`, `sistemas`, `personagem`, `anima`, `marca`, `filme` e `economia`, 21 MB, baixados só ao chegar perto. O carimbo de versão precisa passar por elas.
 **PARA SISTEMAS:** uso `__missao.conta` se existir; senão, uma carteira só para as lojas em `window.__carteira`. Falta o caso de fechar a loja com gente dentro.
 **FALTA:** porteiro, barulho de porta e elevador, cachorro do vizinho. FAZENDO: planta e móveis variando pela semente, e a roupa no chão.
-
-### 28/12 07h23 · PRONTO PARA CONFERIR · segundo apartamento: casal jovem que racha o aluguel
-Abrir: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/interiores/ver.html?tipo=jovem (medir: `&medir=1`). Fotos: `fotos/jovem-dia.jpg` e `fotos/jovem-noite.jpg`.
-Outra planta, um dormitório novo de 34 m² com a cozinha na sala: parede mostarda pintada por eles, TV em caixote de feira com fita de luz roxa, carretel de obra como mesa, mochila do MyFudi em cima da mudança que ninguém abriu, bicicleta na parede, colchão no palete, arara no lugar do guarda-roupa, computador de jogo, roupa no chão e pizza de ontem.
-Medido em oito sementes: 167 a 169 mil triângulos, nenhum móvel dentro de outro. Vista: 21 a 42 chamadas de dia e 10 a 31 à noite. **Não medi na placa.**
-**Limite honesto:** a semente muda gente, cor, piso e roupa; a planta e o lugar dos móveis ainda são os mesmos.
-As três maiores diferenças para um de verdade: roupa no chão com cara de papel amassado, porta e parede lisas demais de perto, a TV e o computador mostram a mesma partida.
-PARA MARCA: usei a caixa de pizza, a mochila do MyFudi, Enxurrada e a cola. Queria uma tela de jogo e uma de vídeo.
-PARA SOM: geladeira velha, ventoinha do computador, vizinho de cima.
-PARA DIRECAO: os quatro itens saíram. Falta a medida na RTX 2060: `ver.html?medir=1`, `ver.html?tipo=jovem&medir=1` e a barra da `trapo.html`.
-FAZENDO: cena 6, da calçada ao apartamento; depois, o andar inteiro.
