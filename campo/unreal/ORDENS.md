@@ -92,4 +92,5 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 **Publique:** foto de dentro da loja, vidro quebrado, carro em curva na chuva, e os números da parte B contra os alvos. **Depois, `espera.sh`.**
 
 ## As próximas, só para saber (não comece)
-5. Parede de Materiais nos prédios. 6. Pedalar. 7. Os dois protagonistas em MetaHuman, com o rosto esculpido por nós. 8. Outras lojas, uma por vez. 9. Gente e trânsito. 10. O pedaço da Paulista. 11. Medir contra o navegador, por `TESTE.md`. Quem faz cada peça: `EQUIPE.md`. A cidade que vem aí: `campo/historia/`.
+**5. Gente viva** (`VIDA.md`): é a mais importante depois da ordem 4. O Victor vai baixar o **Game Animation Sample** pela conta dele; quando a pasta existir, comece pela etapa 1. **Não baixe nada nem entre em conta por ele.**
+6. Os dois protagonistas em MetaHuman, com o rosto esculpido por nós (`exporta/gente/`). 7. Parede e detalhe de Materiais (`DETALHE.md`). 8. Pedalar. 9. Outras lojas, uma por vez. 10. Um PM que olha e fala (`campo/historia/POLICIA-E-COMBATE.md`). 11. O pedaço da Paulista. 12. Medir contra o navegador, por `TESTE.md`. Quem faz cada peça: `EQUIPE.md`.
