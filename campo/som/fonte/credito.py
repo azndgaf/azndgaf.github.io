@@ -36,8 +36,8 @@ for l in (open(D+'/LISTA-CREDITO').read().splitlines() if os.path.exists(D+'/LIS
             b=pega(x['u'],300);assert len(b)<45e6,len(b);n=re.sub(r'[^A-Za-z0-9]+','-',i.rsplit('.',1)[0])[:70].strip('-');open(f"{D}/credito/cm-{n}.{i.rsplit('.',1)[1]}",'wb').write(b);J[l]=f"{l} | {x['a']} | {x['l']} | {x['pg']}\n"
         elif k=='bsb':
             b=None
-            for u in(f'UPLOAD/wav/{i.zfill(4)}.wav',f'UPLOAD/bwf-en/{i.zfill(4)}.wav',f'UPLOAD/flac/{i.zfill(4)}.flac',f'UPLOAD/mp3/{i.zfill(4)}.mp3'):
-                try:b=pega('https://bigsoundbank.com/'+u,40,{'User-Agent':'Mozilla/5.0'});assert len(b)>8000;break
+            for u in[f'UPLOAD/{d}/{n}.{e}' for e in('wav','flac','mp3') for d in(e,'bwf-en','bwf-fr') for n in(i.zfill(4),i)]:
+                try:b=pega('https://bigsoundbank.com/'+u,40,{'User-Agent':'Mozilla/5.0'});assert b[:4] in(b'RIFF',b'fLaC') or b[:3]==b'ID3' or b[:2] in(b'\xff\xfb',b'\xff\xf3');break
                 except Exception:b=None
             assert b;open('/tmp/x','wb').write(b);subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/x','-t','90',f'{D}/credito/bsb{i}.flac'],check=True);J[l]=f'{l} | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-{i.zfill(4)}.html\n'
         print('ok',l)
