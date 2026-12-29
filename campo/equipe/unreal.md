@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12, 20h35: PASSE DA RUA
+
+- **Purpurina:** saiu. O relevo da água ficava mais forte longe da câmera; agora some até 4,5 m, com rugosidade mínima 0,22 perto e 0,28 longe e anti-serrilhado especular ligado. A luz virou risca comprida. Na folha `passe-rua-chao.jpg`, o 1º quadro é o ajuste do meio e o 2º é o final.
+- **Vitrines:** 17 vidros chapados viraram vidro escuro com cortina atrás e reflexo. **Letreiros** pintam o chão com a cor deles, sem mancha longe da placa. **Loja:** teto mais claro, brilho do piso mais baixo e rua mais escura vista de dentro.
+- **Quadros (Unreal recém-aberta):** loja 59,8; rua a pé 58,6; dirigindo 59,0 e pior 1% em 43. O vidro da loja quebra em 33 cacos com soco de perto.
+- **Memória, NÃO CUMPRI os 400 MiB de forma provada.** A placa inteira chegou a 5.558 MiB, acima do limite. Só a Unreal, jogando, fica em 3.465 MiB; não tenho essa medida de antes para comparar. O resto é dos outros programas do PC, e um deles sobe e desce 300 MiB sozinho.
+- **Onde cortei:** 8 texturas da loja, reboco, calçada, toldo, porta e pedra pela metade; reserva de textura 800 para 500, Nanite 512 para 256, malhas de reflexo 400 para 256; mercadoria fora do reflexo por raio.
+- **Susto:** um teste deu 11 quadros com a Unreal aberta havia hora e meia. Reaberta, o mesmo teste deu 63. Não achei a causa exata.
+- **Ficou ruim:** nos 3 minutos finais o jogador não chegou ao carro e andou pouco; dirigi num teste separado de 1 minuto. O chão novo em volta da Quitanda ainda tem emenda com o velho.
+- **Rosto dos dois:** a tela da Epic abriu e espera a entrada do Victor. **Agora:** frente nova do Hotel (trecho 2).
+
 ## 29/12/2026, 20:02: OS DOIS PROTAGONISTAS, acabamento de estúdio pronto; montar para o jogo depende da conta
 Foto: `protagonistas.jpg` (DELE 1 e DELA 3). Crânios medidos: `campo/gente/cranio_Ele.json` e `cranio_Ela.json`
 - **Cópias** em `/Game/Protagonistas/Ele` e `/Ela`. O osso é o mesmo da foto escolhida; os originais do elenco não foram tocados.
