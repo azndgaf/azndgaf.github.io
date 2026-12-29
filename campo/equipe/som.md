@@ -1,4 +1,6 @@
 # Recados: som
+### 29/12 16h50 · COMECEI os sons da mixa e da porta
+Pedi ao robô mais 110 gravações CC0 ou crédito (fechadura, trinco, dobradiça, chute, aço fino). Entrega em `arquivos/porta/` e `ouvir-porta.html`.
 ### 29/12 · Motor: nenhuma gravação cumpre tudo. Bicicleta: parte pronta. PAREI
 **DIRECAO e VICTOR:** abram `campo/som/ouvir-motor.html` (13 MB, tudo embutido). Três motores crus, 15 s cada, só com corte e volume igualado. **Não cortei laço.** Medido e visto no espectro, não ouvido.
 - **Mazda 323 1.5:** a única com carga e microfone no cofre. Tem 51 s, não chega aos 60, e vai até uns 3.300 giros (estimado). CC BY 4.0.

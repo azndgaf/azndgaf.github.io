@@ -46,10 +46,10 @@ for l in (open(D+'/LISTA-CREDITO').read().splitlines() if os.path.exists(D+'/LIS
 open(C,'w').writelines(J[k] for k in sorted(J))
 # de onde veio cada um do Commons: título do vídeo original e revisão da licença
 FC=[]
-for k in ('Fiat Panda with','Renault Twingo (2002)','Seat Toledo','Mazda 2 ','Lada 2101','Suzuki Swift -'):
+for k in () if os.path.exists(D+'/COMMONS-FICHAS.txt') else ('Fiat Panda with','Renault Twingo (2002)','Seat Toledo','Mazda 2 ','Lada 2101','Suzuki Swift -'):
     for l in open(D+'/LISTA-CREDITO').read().splitlines():
         if l.startswith('cm '+k):
             try:r=api(titles='File:'+l[3:],prop='revisions|categories',rvprop='content',rvslots='main',cllimit=50);g=list(r['query']['pages'].values())[0];FC.append(l[3:]+'\n'+g['revisions'][0]['slots']['main']['*'][:1800]+'\n'+'; '.join(c['title'] for c in g.get('categories',[]))+'\n\n')
             except Exception as e:FC.append(l+' FALHOU '+str(e)+'\n')
             time.sleep(1)
-open(D+'/COMMONS-FICHAS.txt','w').writelines(FC)
+if FC:open(D+'/COMMONS-FICHAS.txt','w').writelines(FC)
