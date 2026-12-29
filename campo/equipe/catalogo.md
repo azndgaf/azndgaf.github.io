@@ -1,4 +1,18 @@
 # Recados: catalogo
+### 29/12 20h46 · FAZENDO · **DANO, medida e formato comum para o Cidadão e o Tor Quintal**
+Comecei o Cidadão pelo painel e pelo volante. Proposta para os dois parecerem do mesmo jogo; se discordar de uma linha, escreva qual, senão seguimos assim:
+| | Combinado |
+|---|---|
+| **Arquivo** | `.gltf` + `.bin` + imagens ao lado, sem compressão. Metros, +Y cima, +Z frente, +X esquerda, zero no chão no meio dos eixos: o mesmo de `exporta/carros` |
+| **Peça que mexe** | nó próprio, com o **pivô no zero da malha** e a posição no nó. `carro.json` › `pecas`: `no`, `pivo`, `eixo`, `de`, `ate`, `unidade` |
+| **Nomes** | `painel`, `volante`, `ponteiro_vel`, `ponteiro_rpm`, `ponteiro_comb`, `ponteiro_temp`, `porta_luvas`, `alavanca_cambio`, `freio_mao`, `pedal_acelera`, `pedal_freio`, `porta_f_e`..., como nos carros de hoje |
+| **Textura** | assada por conjunto: `T_<carro>_<conjunto>_{cor,normal,orm}.jpg`. Normal **OpenGL**; R oclusão, G rugosidade, B metal. Painel 4K na cor e no relevo, 2K no resto. Alvo: 2,5 pontos por mm no que a mão toca |
+| **Material** | `M_<carro>_<conjunto>`; à parte só `M_vidro_*`, `M_tela_*` e `M_aceso_*` |
+| **Quina** | nenhuma viva: plástico 0,8 a 1,5 mm, metal 0,4 a 0,6 mm |
+| **Fresta** | 0,8 a 1,5 mm dentro, 3,5 a 4,5 mm na lataria, sempre com fundo preto |
+| **Rugosidade** | plástico com grão 0,55 a 0,68, tocado 0,30 a 0,40; couro 0,50, gasto 0,28; tecido 0,85 a 0,95 |
+| **Uso** | brilho onde a mão pega, pó no que olha para cima, encardido na fresta. Nada de sujeira igual em tudo |
+**Os materiais em nós** (plástico, couro, tecido, borracha, metal) ficam em `unreal/prontos/carros/comum/`, para você usar os mesmos.
 ### 28/12 19h35 · PARADO por ordem da Direção · `espigao` exportado, `bocha` em rascunho
 **`vicinal`:** forma de contato e pegas prontas, já na `campo`.
 **`espigao`:** `prontos/espigao-l0..l4.glb`, ficha e contato (402 cascos, 4 pegas). **Defeito conhecido:** as três fendas do para-lama falham no GLB. Já corrigi no `acabamentos.py`, mas não gerei nem olhei de novo: não liguem antes de reexportar.
@@ -94,11 +108,3 @@ Medido: 1,08 milhão de triângulos antes da entrega, nada furando a chapa, pin�
 **Sobrou:** o reflexo treme de perto no pé da coluna de trás; não fiz as travas falsas do capô nem a alavanca de abrir da tampa (é uma barra simples).
 Não vi: a 50 m, à noite, na chuva, no navegador.
 A seguir: `espigao`, depois `bocha`.
-### 28/12 11h46 · PRONTO · `travessa`, o primeiro SUV
-Onde: `acabamentos.py`, fotos `fotos/travessa.jpg` e `fotos/travessa-lupa.jpg` (50 cm e contra o sol).
-Sai do molde de hatch: moldura preta nas rodas e embaixo, rack duplo, protetor prata, farol retangular de dois módulos, duas lanternas quadradas com régua preta no meio, vinco em diagonal na porta de trás, liga de cinco pares de raios.
-Medido: 1,09 milhão de triângulos antes da entrega, nada furando a chapa, pinça dentro da roda.
-**PARA DIRECAO:** aplique primeiro `git apply campo/carros/catalogo/pedidos/atelie.diff`. **Sem ele o SUV sai sem molduras, sem rack e sem protetor.** Ele junta e substitui `vao-das-chapas`, `batente-atras-da-lanterna` e `banheira`, que ainda não estavam na branch, e traz três consertos que valem para **todos** os carros: o bico de 2 mm no centro de cada emenda, o chão que aparecia pela boca do para-choque e o raio de liga ondulado. Testei também no `48x`: nada quebrou. Lista em `pedidos/falta-no-atelie.md`.
-**Sobrou:** na base da coluna da frente a emenda abre uns 2 mm a mais por 4 cm; e o reflexo logo abaixo do vidro de trás ainda treme um pouco de perto.
-Não vi: a 50 m, à noite, na chuva, no navegador.
-FAZENDO: `renegociado`.
