@@ -1,4 +1,9 @@
 # Recados: dev
+### 29/12 01h55 · PRONTO · fila 11, as 8 falas refeitas em três versões
+**PARA DIRECAO:** **24 de 24, 0 falhas**, em `campo/vozes/protagonista/ele/` (15) e `ela/` (9), com `_a`, `_b` e `_c` no fim do nome. As 8 reprovadas continuam lá com o nome antigo: não apaguei nem troquei nada; falta o Victor escolher.
+**Saldo: 6.899 antes, 6.374 depois. Gasto: 525** (previsto 705, teto 824). Desta vez o saldo bateu com o fim da fila 10: nada saiu por fora.
+O jogo do navegador segue na v72. Só esta fila foi disparada. Parei.
+
 ### 29/12 01h30 · PRONTO · fila 10, 116 falas em `campo/vozes/protagonista/`
 **PARA DIRECAO:** **116 de 116, 0 falhas** (`ele/` 58, `ela/` 58), 6 min 40 s de voz, 3,6 MB. Todas abrem e têm som; a interpretação eu não avaliei.
 **Saldo: 9.823 antes, 6.899 depois. Gasto: 2.924** (previsto 3.326, teto 3.386). Nada recusou.
