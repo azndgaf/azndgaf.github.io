@@ -12,7 +12,7 @@ PERF=[(.03,.18),(.0,.45),(.0,.52),(.04,.63),(.11,.71),(.21,.775),(.31,.815),(.51
 KG=dict(bacia=9.5,lombo=11,torax=20,cabeca=5.1,coxa=8.2,canela=3.4,pe=1.05,braco=2.1,ante=1.25,mao=.45)
 SOLA=((.206,.040,-.094),(.201,.061,-.094),(.143,.095,-.100),(.110,.092,-.102),(.142,.097,-.084),(-.033,.043,-.102),(-.056,.031,-.100),(-.076,.026,-.013),(-.068,.009,-.098),(-.084,-.013,-.015),(-.050,-.031,-.100),(-.069,-.044,-.013),(-.033,-.034,-.102),(-.034,-.063,.0),(.140,-.010,-.102),(.197,.019,-.096))  # contorno do sapato esquerdo no eixo do pé
 RIG=dict(quadril=(110,9),joelho=(110,7),tornozelo=(60,3.5),lombar=(260,18),dorsal=(300,20),pescoco=(70,3.2),ombro=(90,5),cotovelo=(80,3),punho=(16,.7))
-def modelo(caso):
+def modelo(caso,rotula=False):
     P=TQ[caso]; p={k:F(P[k]) for k in P if isinstance(P[k],list) and not isinstance(P[k][0],list)}
     B,T,H=base(P['bacia']),base(P['peito']),base(P['cabeca']); hip=(p['L_Thigh']+p['R_Thigh'])/2; ombro=F(P['peito_p']); lom=hip+B@[ -.02,0,.13]; dor=(lom*.5+ombro*.5); pes=p['Neck']; cab=p['Head']
     G=[]
@@ -24,7 +24,7 @@ def modelo(caso):
         # flexão = girar a canela para trás em torno de -eixo
         f0=c+E@[-.045,0,-.056]; f1=c+E@[.145,0,-.060]; k=KG
         return f'''<body name="{L}coxa" pos="{S(a-hip)}">{J(L+'quadril','quadril','limited="true" range="0 1.9"')}{cap(a+u*.05,b-u*.03,.086,a,k['coxa'])}
-        <body name="{L}canela" pos="{S(b-a)}"><joint name="{L}joelho" type="hinge" axis="{S(-eixo)}" stiffness="110" damping="7" armature=".01" limited="true" range="{-fl-.05:.3f} {2.5-fl:.3f}"/>{cap(b,c-v*.03,.084,b,k['canela'])}
+        <body name="{L}canela" pos="{S(b-a)}"><joint name="{L}joelho" type="hinge" axis="{S(-eixo)}" stiffness="110" damping="7" armature=".01" limited="true" range="{-fl-.05:.3f} {2.5-fl:.3f}"/>{cap(b,c-v*.03,.084,b,k['canela'])}{f'<geom type="sphere" pos="{S(fr*.026)}" size=".088" mass="0"/><geom type="capsule" fromto="{S(v*.03+fr*.026)} {S(v*.16+fr*.026*.8)}" size=".082" mass="0"/>' if rotula else ''}
         <body name="{L}pe" pos="{S(c-b)}">{J(L+'tornozelo','tornozelo','limited="true" range="0 .8"')}{cap(f0+E@[0,.018,0],f1+E@[0,.022,0],.042,c,k['pe']/2,'friction=".85 .01 .001"')}{cap(f0+E@[0,-.018,0],f1+E@[0,-.022,0],.042,c,k['pe']/2,'friction=".85 .01 .001"')}</body></body></body>'''
     def braco(L):
         a,b,c=p[L+'_UpperArm'],p[L+'_Forearm'],p[L+'_Hand']; u=(b-a)/np.linalg.norm(b-a); v=(c-b)/np.linalg.norm(c-b); fl=np.arccos(np.clip(u@v,-1,1)); e=np.cross(u,v); e/=np.linalg.norm(e); d=F(P['mao'+L]['d']); k=KG
@@ -87,7 +87,10 @@ def acordado(m,d,t,caso,f,lat,P,A0,car,est):
         M=d.xmat[i].reshape(3,3)@base(P['pe'+L]); bico=np.radians(48)*min(1,max(0,h-.01)/.09)*(1 if L=='R' else .6); up=rot(M[:,1],bico)@z; tq=45*np.cross(M[:,2],up)-.6*w; d.xfrc_applied[i,3:]=tq*(1-s3(t,.8,1.1))  # no ar, o bico do pé desce e raspa
     d.xfrc_applied[b('bacia'),:3]+=lat*c['empurra']*s3(t,.34,.55)*(1-s3(t,.85,1.10)); d.xfrc_applied[b('bacia'),2]-=c.get('agacha',0)*s3(t,.02,.07)*(1-s3(t,.17,.27)); d.xfrc_applied[b('bacia'),2]+=c['segura']*s3(t,.30,.42)*(1-s3(t,.62,1.12))  # as pernas ainda aguentam: desce, não despenca
 def roda(caso,kmh,solta,tom,mole=.05,dur=3.2,lado_carro=.22,freia=6.5,ver=False):
-    x,B,T,H,P=modelo(caso); m=mujoco.MjModel.from_xml_string(x); d=mujoco.MjData(m); mujoco.mj_forward(m,d); bid=lambda n:m.body(n).id; car=bid('carro'); pessoa=[i for i in range(1,m.nbody) if i!=car]
+    x,B,T,H,P=modelo(caso,kmh>20); m=mujoco.MjModel.from_xml_string(x)
+    if kmh>20:   # batida forte: chapa dura e passo menor, senão a perna entra no para-choque antes de o contato segurar
+        m.opt.timestep=.00025; cg=[g for g in range(m.ngeom) if m.geom_bodyid[g]==m.body('carro').id]; m.geom_solref[cg]=[.001,1]; m.geom_solimp[cg,:3]=[.97,.995,.003]; m.geom_priority[cg]=1
+    d=mujoco.MjData(m); mujoco.mj_forward(m,d); bid=lambda n:m.body(n).id; car=bid('carro'); pessoa=[i for i in range(1,m.nbody) if i!=car]
     # encosta o carro: anda até faltar 5 mm
     f=np.array([0,-1,0.]) if caso=='lado' else np.array([-1,0,0.]); lat=np.array([-1,0,0.]) if caso=='lado' else np.array([0,1.,0]); ini=-f*2.2-lat*lado_carro*(-1); ini[2]=0
     m.body_pos[car]=ini; g0=[g for g in range(m.ngeom) if m.geom_bodyid[g]==car]; gp=[g for g in range(m.ngeom) if m.geom_bodyid[g] in pessoa]; fr=np.zeros(6)
@@ -118,7 +121,7 @@ def roda(caso,kmh,solta,tom,mole=.05,dur=3.2,lado_carro=.22,freia=6.5,ver=False)
         if not ac: m.jnt_stiffness[:]=K0*k; m.dof_damping[:]=D0*max(.22,k**.5*.8)
         if d.qvel[jc]>0: d.qfrc_applied[jc]=-1040*freia*min(1,t/.15)
         else: d.qfrc_applied[jc]=0; d.qvel[jc]=0
-        if i%8==0:
+        if i%round(.004/dt)==0:
             Q.append((t,d.xpos.copy(),d.xmat.reshape(-1,3,3).copy(),d.cvel.copy(),d.qpos[0],d.qvel[jc],d.subtree_com.copy()))
         mujoco.mj_step(m,d)
         for c in d.contact[:d.ncon]:

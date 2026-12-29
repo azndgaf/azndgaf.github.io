@@ -36,7 +36,7 @@ Simulação de um corpo de 75 kg contra a frente **medida** do Tor Quintal (1.04
 - Do outro lado, use a espelhada. De costas não há. **Só adulto.**
 
 ## O que ainda não está perfeito, com número
-- **Batida:** a 15, antebraço e mão não entram mais no capô; a coxa entra 13 mm de frente e a sola 5 mm no chão. A 40 de frente, a canela ainda entra 50 mm no para-choque, por um instante.
+- **Batida:** a 15, antebraço e mão não entram mais no capô; a coxa entra 13 mm de frente e a sola 5 mm no chão. A 40, nada do corpo entra mais de 4 mm no carro até soltar, medido na malha de verdade (a canela entrava 57).
 - **Encosto:** mão no caixote e na alça do saco, 6 mm ao chegar; antebraço e barriga no caixote, até 6 mm.
 - **Pulso:** até 81° por um instante, na queda a 15; 73° na garrafa do chão, 71° no saco, 69° ao subir a pistola. É perto do limite.
 - **Andar sem nada:** a perna fica 5 mm curta no toque do calcanhar.
