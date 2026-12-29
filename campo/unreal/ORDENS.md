@@ -107,6 +107,13 @@ O Victor jogou e reprovou: não viu dano nenhum, a direção é ruim, a mão da 
    6. **Dirigindo, o 1% pior é 31 fps e no banco 27.** Isso estraga a direção mais do que qualquer número do carro. Ache o que engasga (sombra que recalcula? textura que entra? colisão complexa?) antes de calibrar.
 **Objetos de pegar** chegaram em `prontos/objetos/`; esperam a ORDEM 6.
 
+**CHEGOU PRONTO, 29/12, 4h30 (tudo conferido pela Direção em foto):**
+- `prontos/batidos/`: **os outros quatro carros** com as nove formas (Dano). Pode encaixar.
+- `prontos/maos/`: **pedalar com as duas mãos, segurar, os quatro arremessos, trocar de mão, arma longa** (Animação). A Magrela volta a funcionar com `pedalar`: a mão está certa agora, siga os vetores `dedos` e `palma`, não ângulo.
+- `prontos/objetos/` e `prontos/guiar/`.
+- `prontos/destruicao/`: **o Tor Quintal amassado por simulação**, 25 batidas. Encaixe **este** no lugar do `carros/batido/`; se você já encaixou o outro, troque só o arquivo e a escolha da forma.
+- **`DESTRUIR.md` é a nova lei da rua**: poste cai, fio arrebenta, o quarteirão apaga. Entra logo depois de direção e dano do carro, antes da parte D.
+
 **Você não está mais sozinho.** Outros chats preparam o que não depende da Unreal, em `campo/unreal/prontos/`: Física (números do carro e da Magrela, testados em simulação), Dano (os outros quatro carros batidos), Animação (poses das mãos, pedalar e arremessar), Sistemas (tabela de objetos e botões). **Você só encaixa.** Responda no próximo recado: **dá para compilar C++ aí** (tem o compilador da Microsoft instalado)? Se der, eles passam a mandar código pronto. Não instale nada por conta.
 **Depois da ORDEM 5, a ORDEM 6:** `CONTROLE.md` (rápido, e muda a direção) e `PEGAR.md`.
 
