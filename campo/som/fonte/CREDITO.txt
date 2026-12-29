@@ -4,11 +4,28 @@ bsb 1088 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-1
 bsb 1089 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-1089.html
 bsb 1090 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-1090.html
 bsb 1102 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-1102.html
+bsb 1159 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-1159.html
+bsb 1160 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-1160.html
 bsb 1286 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-1286.html
+bsb 1496 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-1496.html
+bsb 15 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0015.html
 bsb 189 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0189.html
 bsb 275 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0275.html
 bsb 28 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0028.html
 bsb 291 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0291.html
+bsb 302 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0302.html
+bsb 303 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0303.html
+bsb 305 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0305.html
+bsb 306 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0306.html
+bsb 3205 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-3205.html
+bsb 3206 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-3206.html
+bsb 3207 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-3207.html
+bsb 3208 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-3208.html
+bsb 3211 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-3211.html
+bsb 37 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0037.html
+bsb 378 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0378.html
+bsb 538 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0538.html
+bsb 787 | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-0787.html
 cm 255122 ylearkisto henkiloauto-lahto-asfaltilla-a-car-pulling-away-on-asphalt-lada-1500-combi-a-1981-model.wav | YleArkisto | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:255122_ylearkisto_henkiloauto-lahto-asfaltilla-a-car-pulling-away-on-asphalt-lada-1500-combi-a-1981-model.wav
 cm Alfa Romeo 147 - engine and exhaust sound (YouTube tVyI5DC3F9k).opus | G (YouTube) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_147_-_engine_and_exhaust_sound_(YouTube_tVyI5DC3F9k).opus
 cm Alfa Romeo 156 - engine and exhaust sound (YouTube UwnBSjQfJt8).opus | Erwin Lindsen (YouTube) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_156_-_engine_and_exhaust_sound_(YouTube_UwnBSjQfJt8).opus
@@ -39,37 +56,137 @@ cm Suzuki SX4 - engine and exhaust sound (YouTube b0aAR3F5lqU).opus | smb (YouTu
 cm Suzuki Swift - engine and exhaust sound (YouTube kAWnNJYrR6k).opus | Highr Revs (YouTube) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Suzuki_Swift_-_engine_and_exhaust_sound_(YouTube_kAWnNJYrR6k).opus
 cm Volkswagen Beetle 1300 (1972) - engine and exhaust sound (YouTube 6eRGDPTtxYI).opus | LUNI Classic Cars (YouTube) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Volkswagen_Beetle_1300_(1972)_-_engine_and_exhaust_sound_(YouTube_6eRGDPTtxYI).opus
 cm Volkswagen Polo - engine and exhaust sound (YouTube r-caBc0XuEA).opus | Lettuce550 (YouTube) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_-_engine_and_exhaust_sound_(YouTube_r-caBc0XuEA).opus
+fs 102862 | metal pylons.wav by Kyster | CC BY | https://freesound.org/s/102862/
+fs 108407 | DOOR HANDLE JIGGLE.wav by Kyle1Katarn | CC BY | https://freesound.org/s/108407/
+fs 119467 | Metal Creak 3.wav by ingudios | CC0 | https://freesound.org/s/119467/
+fs 119468 | Metal Creak 4.wav by ingudios | CC0 | https://freesound.org/s/119468/
 fs 147242 | Car Engine Loop by qubodup | CC BY | https://freesound.org/s/147242/
 fs 147380 | Bike Pedal and Chain by JZProductions | CC BY | https://freesound.org/s/147380/
+fs 151582 | Door-Handle-Jiggle-07.wav by DWOBoyle | CC BY | https://freesound.org/s/151582/
+fs 151584 | Door-Handle-Jiggle-05.wav by DWOBoyle | CC BY | https://freesound.org/s/151584/
 fs 161966 | Bike freewheel 1.wav by donkpow | CC0 | https://freesound.org/s/161966/
 fs 168709 | Bell Ring by qubodup | CC0 | https://freesound.org/s/168709/
+fs 169798 | Post vibrating (contact microphone) by felix.blume | CC0 | https://freesound.org/s/169798/
+fs 172158 | Creaking Metal Desk by EagleStealthTeam | CC0 | https://freesound.org/s/172158/
+fs 175663 | big_metal_unlock_and_slam.wav by simpsi | CC BY | https://freesound.org/s/175663/
+fs 178593 | Breaking wooden plank by jorickhoofd | CC BY | https://freesound.org/s/178593/
+fs 178658 | Breaking wood by jorickhoofd | CC BY | https://freesound.org/s/178658/
+fs 17972 | safe.wav by cognito perceptu | CC0 | https://freesound.org/s/17972/
 fs 181137 | Foley Bike 2.wav by jamesrodavidson | CC BY | https://freesound.org/s/181137/
+fs 183602 | Body_impact_wood.aiff by MaxDemianAGL | CC BY | https://freesound.org/s/183602/
 fs 184945 | Squeak, Engine and Metal.flac by qubodup | CC0 | https://freesound.org/s/184945/
+fs 187444 | Old wooden door creaking by VlatkoBlazek | CC BY | https://freesound.org/s/187444/
+fs 190035 | Padlock locking and unlocking by eizzof | CC0 | https://freesound.org/s/190035/
 fs 19024 | Car acceleration.mp3 by han1 | CC BY | https://freesound.org/s/19024/
 fs 19025 | Car start and drive.mp3 by han1 | CC BY | https://freesound.org/s/19025/
+fs 198854 | Safe Click by bone666138 | CC BY | https://freesound.org/s/198854/
+fs 198868 | Door-ThudWhamWhack by Hitrison | CC BY | https://freesound.org/s/198868/
 fs 212663 | Bike bell by mboscolo | CC BY | https://freesound.org/s/212663/
+fs 216749 | Door falls to floor.wav by CastIronCarousel | CC BY | https://freesound.org/s/216749/
+fs 216869 | Doorknob rattle 1.wav by CastIronCarousel | CC0 | https://freesound.org/s/216869/
+fs 216875 | Locked doorknob rattle 3.wav by CastIronCarousel | CC0 | https://freesound.org/s/216875/
 fs 218298 | Bike wheel, coasting, varying speed.wav by SpliceSound | CC0 | https://freesound.org/s/218298/
 fs 218301 | Bike tire on dirt road.wav by SpliceSound | CC0 | https://freesound.org/s/218301/
 fs 218302 | Bike, back wheel coasting.wav by SpliceSound | CC0 | https://freesound.org/s/218302/
 fs 231812 | Indoor Brake lever.wav by crazy_freerider | NAO ['licenses/by-nc']
+fs 245945 | Metal creak.wav by sophiehall3535 | CC0 | https://freesound.org/s/245945/
+fs 250539 | Door pounding - increasing intensity by jhumbucker | CC0 | https://freesound.org/s/250539/
+fs 315935 | Door Bang 1.wav by iamslenderman | CC0 | https://freesound.org/s/315935/
+fs 321087 | Door Locked by BenjaminNelan | CC0 | https://freesound.org/s/321087/
+fs 322477 | Metal being dropped on concrete surface by FartBiscuit1700 | CC BY | https://freesound.org/s/322477/
 fs 326898 | Bicycle.wav by RynoStols | NAO ['licenses/by-nc']
 fs 330956 | Bicycle_Bell.wav by nikiforov5000 | CC0 | https://freesound.org/s/330956/
+fs 333250 | Deadbolt and Doorknob lock.wav by Barnface | CC0 | https://freesound.org/s/333250/
 fs 336788 | Car revs and drives away.WAV by luminadii | CC BY | https://freesound.org/s/336788/
 fs 337079 | Bicycle spokes.aif by TiesWijnen | CC0 | https://freesound.org/s/337079/
+fs 342624 | Lock 1 - Insert Key 2.wav by SpaceJoe | CC0 | https://freesound.org/s/342624/
+fs 342625 | Lock 1 - Open Lock 2.wav by SpaceJoe | CC0 | https://freesound.org/s/342625/
+fs 342626 | Lock 1 - Open Lock 1.wav by SpaceJoe | CC0 | https://freesound.org/s/342626/
+fs 342627 | Lock 1 - Raking 1.wav by SpaceJoe | CC0 | https://freesound.org/s/342627/
+fs 342628 | Lock 1 - Open Lock 3.wav by SpaceJoe | CC0 | https://freesound.org/s/342628/
+fs 342629 | Lock 1 - Shackle.wav by SpaceJoe | CC0 | https://freesound.org/s/342629/
+fs 342677 | Lock 2 - Lock Picking.wav by SpaceJoe | CC0 | https://freesound.org/s/342677/
+fs 342678 | Lock 2 - Insert Key 3.wav by SpaceJoe | CC0 | https://freesound.org/s/342678/
+fs 342680 | Lock 2 - Open Lock 3.wav by SpaceJoe | CC0 | https://freesound.org/s/342680/
+fs 342693 | Lock 2 - Raking.wav by SpaceJoe | CC0 | https://freesound.org/s/342693/
+fs 342703 | Lock 3 - Lock Picking.wav by SpaceJoe | CC0 | https://freesound.org/s/342703/
+fs 342704 | Lock 3 - Insert Key 3.wav by SpaceJoe | CC0 | https://freesound.org/s/342704/
+fs 342705 | Lock 3 - Insert Key 2.wav by SpaceJoe | CC0 | https://freesound.org/s/342705/
+fs 342706 | Lock 3 - Open Lock 3.wav by SpaceJoe | CC0 | https://freesound.org/s/342706/
+fs 345080 | FX METAL CLANKING ON CONCRETE 501.wav by metrostock99 | CC0 | https://freesound.org/s/345080/
+fs 347153 | key unlocking door.wav by Mediaman57 | CC0 | https://freesound.org/s/347153/
 fs 360841 | Bicycle Spokes.wav by sjpicket2 | CC BY | https://freesound.org/s/360841/
+fs 366384 | Padlock Variations by Piggimon | NAO ['licenses/by-nc']
+fs 367025 | stick breaking.wav by tanapistorius | NAO ['licenses/by-nc']
+fs 367052 | Wooden door creaking by TheBuilder15 | CC0 | https://freesound.org/s/367052/
+fs 377552 | Wooden Creak by Mafon2 | CC0 | https://freesound.org/s/377552/
 fs 378211 | Bike click by fredelisle | CC0 | https://freesound.org/s/378211/
+fs 378922 | Wood_falling.WAV by 13FPanska_Cerny_Jan | CC0 | https://freesound.org/s/378922/
+fs 378925 | wire_air_3.wav by eardeer | CC BY | https://freesound.org/s/378925/
+fs 378928 | wire_noise_11.wav by eardeer | CC BY | https://freesound.org/s/378928/
+fs 378930 | wire_noise_1.wav by eardeer | CC BY | https://freesound.org/s/378930/
+fs 378933 | wire_noise_12.wav by eardeer | CC BY | https://freesound.org/s/378933/
+fs 378935 | wire_speak_14.wav by eardeer | CC BY | https://freesound.org/s/378935/
+fs 378938 | wire_speak_6.wav by eardeer | CC BY | https://freesound.org/s/378938/
+fs 381963 | Door Creeking open hinge rusty.wav by MattRuthSound | CC BY | https://freesound.org/s/381963/
+fs 389811 | Wooden Door Slamming Open.wav by krnash | CC0 | https://freesound.org/s/389811/
+fs 398919 | squeaky door hinge open and close by bowlingballout | CC0 | https://freesound.org/s/398919/
+fs 400584 | Metallic Thump by ZurfR | NAO ['licenses/by-nc']
+fs 403355 | Door_Slam01.flac by corpocracy | CC BY | https://freesound.org/s/403355/
+fs 404820 | Squeaking Door Sound for Halloween by FreeToUseSounds | CC BY | https://freesound.org/s/404820/
 fs 405572 | Bicycle ring bell by lechufly | CC0 | https://freesound.org/s/405572/
 fs 405628 | Bike bell 1.wav by pallen33 | CC0 | https://freesound.org/s/405628/
+fs 406197 | door metal big heavy close kinda slam thud echo offmic.wav by kyles | CC0 | https://freesound.org/s/406197/
+fs 413288 | Screws Drop on Floor by Timmeh515 | CC0 | https://freesound.org/s/413288/
+fs 413296 | Little Metal Piece Drop 2 by Timmeh515 | CC0 | https://freesound.org/s/413296/
 fs 431472 | Retro Bicycle-Minsk AIST 20 - Ride Loop-Rear Wheel.wav by Debsound | NAO ['licenses/by-nc']
 fs 433772 | Car Ignition by iainmccurdy | CC BY | https://freesound.org/s/433772/
+fs 434332 | Metal blade drop by draftcraft | CC0 | https://freesound.org/s/434332/
+fs 43707 | Unlocking Security Door.wav by digifishmusic | CC BY | https://freesound.org/s/43707/
+fs 438308 | G24-09-Falling on Wooden or Dirt Floor with Splinters.wav by craigsmith | CC0 | https://freesound.org/s/438308/
+fs 441665 | Breaking through a wooden door.wav by ethanchase7744 | CC0 | https://freesound.org/s/441665/
+fs 452551 | auto trunk insert key lock unlock open close recorded from inside.wav by kyles | CC0 | https://freesound.org/s/452551/
+fs 462714 | Metal Creak 02.wav by joanasjoan | CC BY | https://freesound.org/s/462714/
+fs 464846 | MetalScrape-Piezo.wav by eyenorth | CC BY | https://freesound.org/s/464846/
+fs 473794 | Creaking Door by BennettFilmTeacher | CC0 | https://freesound.org/s/473794/
 fs 487553 | Honda Engine Start and Rev.wav by thepodcastdoctor | CC0 | https://freesound.org/s/487553/
+fs 489442 | Creaking Metal.wav by Soapuel | CC0 | https://freesound.org/s/489442/
+fs 48980 | Metal Door Slam_SoundSmith.wav by Lunardrive | CC0 | https://freesound.org/s/48980/
+fs 491045 | Breaking wooden sticks by DelonOW | CC BY | https://freesound.org/s/491045/
+fs 494128 | Hotel room door unlocking by wlabarron | CC0 | https://freesound.org/s/494128/
 fs 509626 | 4A-GE Engine Loop 1 by qopsinonstudios | CC0 | https://freesound.org/s/509626/
 fs 509627 | 4A-GE Engine Loop 2 by qopsinonstudios | CC0 | https://freesound.org/s/509627/
 fs 509628 | 4A-GE Engine Starting and Loop by qopsinonstudios | CC BY | https://freesound.org/s/509628/
+fs 513392 | Rattling Locked Door.wav by shelbyshark | CC0 | https://freesound.org/s/513392/
+fs 525167 | Metal Impact 4 {Soft}.wav by Sophia_C | CC BY | https://freesound.org/s/525167/
+fs 533961 | Struggling to Open Door.wav by beticbert | CC BY | https://freesound.org/s/533961/
+fs 538617 | Deadbolt lock and unlock by mlink2020 | CC0 | https://freesound.org/s/538617/
+fs 547945 | Slam_Heavy_Metal_Door.m4a by 81120889 | NAO ['licenses/by-nc']
+fs 547996 | old door creaking by Federico_Casazza | CC BY | https://freesound.org/s/547996/
+fs 550715 | Door Kicked.mp3 by Entagon | CC BY | https://freesound.org/s/550715/
+fs 575307 | Door Handle jiggle.WAV by taure | CC0 | https://freesound.org/s/575307/
 fs 592413 | FR- Car engine, start, revs lots, exhaust.wav by Dan_AudioFile | CC BY | https://freesound.org/s/592413/
+fs 593112 | Unlocking lock.wav by Stefan21100190 | CC BY | https://freesound.org/s/593112/
+fs 594999 | SFX_Opening & Closing a Padlock.wav by Davidjala | NAO ['licenses/by-nc']
+fs 621230 | Metal door knocking by BloodPixelHero | CC BY | https://freesound.org/s/621230/
+fs 629507 | deadbolt;lock.wav by Abir19 | CC0 | https://freesound.org/s/629507/
+fs 632480 | Turning the key in a steel padlock by ani_music | CC0 | https://freesound.org/s/632480/
 fs 638651 | Bike Chain Peddling.wav by datasoundsample | CC BY | https://freesound.org/s/638651/
+fs 644859 | DOOR-SQUEAKY METAL DOOR 1.wav by Scott_Snailham | NAO ['licenses/by-nc']
+fs 654789 | Slowly breaking stick.wav by Jo_vanvuuren | NAO ['licenses/by-nc']
+fs 662888 | Key Turning in Lock.wav by Solar01 | CC0 | https://freesound.org/s/662888/
 fs 67055 | frenada.wav by sonsdebarcelona | NAO ['licenses/by-nc']
+fs 678251 | Bank Vault Combination Lock Sound - V3 by Pixeliota | CC0 | https://freesound.org/s/678251/
+fs 678253 | Bank Vault Combination Lock Sound - V5 by Pixeliota | CC0 | https://freesound.org/s/678253/
 fs 688055 | Traditional Bicycle Bell.wav by trpete | CC0 | https://freesound.org/s/688055/
 fs 719482 | Bicycle Pedalling Rolling Braking_01 by Rudmer_Rotteveel | CC0 | https://freesound.org/s/719482/
+fs 754539 | large metal door in wind 4430 150329_01 by klankbeeld | CC BY | https://freesound.org/s/754539/
 fs 78958 | Bike Bell.wav by plivesey | NAO ['licenses/sampling']
 fs 79074 | Bike Wheel Squeaking.wav by plivesey | NAO ['licenses/sampling']
+fs 816456 | Kick door open by me-audio | CC BY | https://freesound.org/s/816456/
+fs 824249 | Creaky Door — Dry Metal Hinges (Open & Close, Indoor) by Bakstad | CC0 | https://freesound.org/s/824249/
+fs 83668 | Opening Dead Bolt, Door Knob and Door.wav by Scott_Kelly | NAO ['licenses/sampling']
+fs 85130 | unlocking keyed padlock.wav by Wrylytucker | CC BY | https://freesound.org/s/85130/
+fs 89387 | WoodDebrisFall5.wav by zimbot | CC BY | https://freesound.org/s/89387/
+fs 89398 | WoodSnap5.wav by zimbot | CC BY | https://freesound.org/s/89398/
+fs 94732 | door slam.wav by ttiimm54 | NAO ['licenses/sampling']
