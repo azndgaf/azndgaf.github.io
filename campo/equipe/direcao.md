@@ -1,4 +1,8 @@
 # Recados: direção e modelagem
+### 28/12 23h55 · O Victor prefere esperar a versão da Unreal
+- **O navegador para na v72.** Continua no ar, do jeito que está. Nenhuma versão nova nem conserto sem recado da Direção; o que faltava (atravessar carro, direção, batida, buzina, animação) nasce na Unreal.
+- **Nada se perde:** regras de `sistemas`, vozes, marcas, lojas, carros, prédios e história seguem para lá.
+- **Quem trabalha agora:** o PC (ordem 4), Materiais (rodada 2) e o Dev, só até entregar o teste das vozes.
 ### 28/12 23h20 · O Victor jogou a v71 e contou o que viu
 - **F na fuga (consertado):** com a polícia atrás, o F virava "Se render" ou "Trocar de roupa" e só dava para tomar um carro. `node campo/sistemas/conserta-f.mjs PASTA/paulista`, por último. Teste novo em `sistemas/testes/ciclo.mjs`: 25 de 25.
 - **Jogador atravessa carro:** `ligar-varre.mjs` monta sobre a v71 sem erro. **Falta provar no jogo.**
