@@ -11,7 +11,7 @@ Pedido do Victor (28/12, 23h56): "refinar pra esse nível cinematográfico tudo 
 | 1 | Asfalto e guia | brita amada na prévia | montar na Unreal com relevo, piche entre as pedras, trinca funda com água |
 | 2 | Porta de aço | **água e ferrugem amadas** | **puxador e fechadura certos**, pichação por cima do relevo, amassado |
 | 3 | Parede e calçada da quadra | lisa de perto | material de Materiais, escorrido e rodapé encardido |
-| 4 | Vitrine e letreiro | vidro sem reflexo | rua refletida, pó, gota escorrendo, letra com espessura |
+| 4 | Vitrine e letreiro | vidro sem reflexo, trinca sempre igual | rua refletida, pó, gota escorrendo, letra com espessura; **temperado, estilhaça em mil cubinhos** |
 | 5 | Quitanda | aprovada | fruta com casca, luz com canto escuro, Nélson |
 | 6 | Magrela | prévia pronta | na rua, molhada, com cadeado |
 | 7 | Tor Quintal | parado | dirigir, gota na lataria, pneu novo, farol de verdade, interior |

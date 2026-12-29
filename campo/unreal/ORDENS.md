@@ -93,6 +93,16 @@ O Victor jogou a versão do navegador e reclamou de quatro coisas. **Na Unreal, 
 
 **Parte D, o chão de Materiais** (`exporta/materiais/`, leia `LEIA.md` e `RECEITA.md`): troque o asfalto e a brita que você fez por `T_asfalto_velho` e `T_brita_detalhe`, com remendo, trinca de piche e a poça da receita. Calçada: `T_cimento_gasto` na maior parte e `T_calcada_geo` na frente das lojas. Escorrido embaixo das janelas e encardido no rodapé. Alvo: `materiais/fotos/perto_molhado.jpg`. **O que o Victor amou e não pode se perder: o relevo.** Uma pedra mais alta que a outra, áspero de verdade. Só a normal não basta de perto: use a `T_brita_detalhe_altura` com deslocamento (Nanite Displacement) até uns 4 m ou, se não funcionar, Parallax Occlusion até 3 m, com 4 a 6 mm entre a pedra mais baixa e a mais alta, e sombra de uma na outra. Luz rasante é o teste: abaixe a câmera a 40 cm do chão, contra o poste, e mande essa foto. **Vigie a memória:** se passar de 5,5 GB, 2K no que não for asfalto.
 
+**Parte E, vidro temperado** (pedido do Victor, 29/12: "estilhaça em mil pedacinhos"). Vale para vitrine, porta de vidro e **vidro lateral e traseiro de carro**. Troca a trinca de hoje:
+1. **Soco:** o vidro aguenta, treme e o reflexo ondula; fica a marca da mão. **Segundo soco, objeto pesado ou carro:** quebra de uma vez.
+2. **Em 0,05 s o painel inteiro fica branco**, coberto de rachadinha miúda que **nasce no ponto do golpe** e corre até a borda. Fica de pé um instante, 0,1 a 0,3 s, e **desaba como cortina**, de cima para baixo, com alguns torrões ainda grudados que se desfazem no chão.
+3. **Os pedaços são cubinhos de 6 a 12 mm**, de canto arredondado e tom esverdeado na quina, nunca lasca comprida. Brilham rolando na luz da loja e do poste.
+4. **Como fazer barato:** o branco é material (Voronoi com frente que avança a partir do golpe); uns 30 torrões em Chaos; 3 a 5 mil cubinhos em Niagara na placa, com malha de 12 triângulos e colisão pelo mapa de profundidade. Parou, vira monte fixo por instância. Alvo: menos de 2 ms no pico e zero depois de 3 s.
+5. **Sobra:** monte na soleira, cubinhos presos no caixilho e espalhados até 2 m. Pisar em cima estala e empurra. Na chuva, brilham molhados.
+6. **Som:** estalo seco e uma chuva de granizo fino que dura 1 s. Sem "crash" de garrafa.
+7. **Para-brisa é outro vidro:** laminado, trinca em teia no ponto da batida e **não cai**.
+**Pronto quando:** três fotos da mesma vitrine: branca de pé, desabando e o monte no chão. **Antes de tudo isso, ela inteira reflete a rua**, com pó e dedo.
+
 **Leve de propósito:** antes de importar a loja e o chão, leia o fim de `DETALHE.md`. O principal: não importe de novo as 23 texturas da quitanda que já vieram com a `obra`, e limite em 2K tudo que não for cor e relevo do asfalto.
 
 **Tela limpa, regra para tudo daqui em diante:** sem nada na tela andando à toa. Aparece só o que mudou, por 3 a 4 s, e some. Uma dica de tecla por vez, perto do objeto. Velocímetro só dirigindo. Nunca texto no meio da tela.
