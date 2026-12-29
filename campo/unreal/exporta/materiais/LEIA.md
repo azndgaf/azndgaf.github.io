@@ -1,10 +1,10 @@
 # Materiais da esquina: chão, parede e sujeira
-Texturas repetíveis em escala real. A mistura, o molhado e os números estão em `RECEITA.md`. As provas estão em `fotos/`.
+Texturas repetíveis em escala real. A mistura, o molhado e os números estão em `RECEITA.md`. As provas estão em `fotos/` (`rua_` e `alto_` ainda mostram a trinca antiga). De perto, pneu, porta e fruta: pasta `detalhe/`.
 
 | Material | Cobre | Tamanho | Relevo (preto ao branco da altura) |
 |---|---|---|---|
 | `T_asfalto_velho` | 4,0 m | 4096 | 6,3 mm |
-| `T_brita_detalhe` (pedras de 5 a 12 mm) | **1,0 m** | 2048 | 4,6 mm |
+| `T_brita_detalhe` (pedras de 5 a 12 mm) | **1,0 m** | 2048 | 4,5 mm |
 | `T_calcada_geo` (ladrilho de 20 cm) | 3,2 m | 4096 | 4,3 mm |
 | `T_cimento_gasto` (quadro de 1,2 m) | 3,6 m | 4096 | 7,1 mm |
 | `T_reboco` | 3,0 m | 2048 | 5,3 mm |
@@ -12,7 +12,7 @@ Texturas repetíveis em escala real. A mistura, o molhado e os números estão e
 | `T_granito` (placa de 60 cm) | 1,8 m | 2048 | 1,9 mm |
 | `T_concreto` (tábua de 15 cm, em pé) | 2,4 m | 2048 | 5,6 mm |
 | `T_remendo_a`, `T_remendo_b` (decalque) | 2,0 m | 1024 | 8,2 e 8,6 mm |
-| `T_trinca_piche` (decalque, emenda na horizontal) | 4,0 m | 2048 | 4,0 mm |
+| `T_trinca_piche` (decalque, vala funda, emenda na horizontal, com altura) | 4,0 m | 2048 | 11,6 mm |
 
 | Máscara (cinza) | Cobre | Como fica em pé |
 |---|---|---|

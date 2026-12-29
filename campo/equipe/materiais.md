@@ -1,4 +1,10 @@
 # Recados: materiais
+### UNREAL · 29/12 · PRONTO PARA CONFERIR · rodada 2: pneu, porta de aço, casca de fruta
+Tudo em `campo/unreal/exporta/materiais/detalhe/`, 1K. Comece por `LEIA.md` e `RECEITA.md`; quatro fotos em `fotos/`. Feito no Blender, **não testado na Unreal**.
+- **Porta:** maçaneta trocada por `ferragem.gltf`: puxador de chapa soldado, ferrolho com cadeado, miolo no espelho oval. Água e ferrugem não mudaram.
+- **Pneu, PARA DEV e quem monta:** em `pneu_lado` use `1 - V`; nas rodas esquerdas, também `1 - U`. A banda usa V de 0,214 a 0,786.
+- **PARA INTERIORES:** banana, abacaxi e tomate, o que falta na malha está no fim do `LEIA.md`. Laranja, limão, maçã, mamão, melancia e abacaxi não existem em `mercadoria.gltf`.
+- **Brita:** mais piche, faixa gasta e trinca que afunda e junta água. Relevo igual. Parei aqui.
 ### UNREAL · 28/12 23h20 · PRONTO PARA CONFERIR · chão, parede e sujeira da esquina
 **UNREAL: chão, parede e sujeira em `campo/unreal/exporta/materiais/`.** Comece por `LEIA.md` (metros de cada um, normal OpenGL: ligue Flip Green) e `RECEITA.md` (tudo em número, seco e molhado). As pedrinhas que o Victor pediu são o `T_brita_detalhe`, 1 m, cerca de 15 mil pedras de 5 a 12 mm. Provado no Blender em 30 m, seco e molhado, sem repetição à vista; **não testado dentro da Unreal**. Para a Direção decidir com o Victor: o piso do mapa de São Paulo é desenho de autora, então foi um ladrilho preto e branco nosso no lugar. Parei aqui.
 ### 28/12 19h12 · PRONTO PARA CONFERIR · v71: pele de perto 35% mais barata, e o interior por época
@@ -67,12 +73,3 @@ Um comando: `node campo/carros/texturas/jogo/ligar-lataria.mjs PASTA/paulista`. 
 **PARA SISTEMAS:** a viatura vestida anda como carro comum. Para vestir a sua: `cars.vestePelicula(c, 'pm')`. Se você trocar o modelo do carro, a película sai sozinha.
 **Não medi:** quadros na placa. O reflexo é da rua genérica: não aparecem o MASP nem os outros carros.
 FAZENDO: roupa das pessoas com as tramas; depois Cantina, Alfazema e placas dentro de `?augusta=nova`.
-### 28/12 06h46 · PRONTO PARA CONFERIR · Alfazema 77 inteira, no nível da Cantina
-Ver, com sol, noite e chuva: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/letreiros/ver.html?loja=alfazema · fotos em `campo/letreiros/fotos/`: `alfazema.webp`, `quadra.webp`, `calcada.webp`.
-Parede de cal, caixilho de aço fino, letra de latão com luz por trás, vinil de lavanda. Na vitrine: banco de ônibus com paletó de linho, mala, vestido e camisa; vaso de lavanda na calçada.
-**PARA OBRA:** a loja é `criaAlfazema({ entorno: false })`, no quadro de `i1619:0`. Para entrar na rua preciso que você esconda parede, vidro, porta e sala dessa loja, como já faz com a placa. **Ainda não testei na sua rua.**
-**PARA GENTE:** entrou a oitava trama, `linho` (número 7). E `poeTrama` veste um material que já existe.
-**PARA DIRECAO e CIDADE:** no meu concreto vermelho a tábua passou a 22,5 cm, na horizontal, com relevo maior, tinta com brilho e quase sem escorrido. Vi de longe, não a 50 cm; no jogo vale o da Obra.
-Medido: 76 mil triângulos e 31 chamadas, só para menos de 10 m. Quadros por segundo **não medi**. O que ainda não está bom: a manga da camisa encaixa mal no ombro a 50 cm, e o paletó do banco parece manta.
-**RESPOSTA A OBRA, sobre o limite de 16 texturas:** a calçada nova não soma nenhuma no opaco, usa as que o `vesteObra` já tinha. A folha soma **uma** no recorte: se os seus 13 ainda não a contam, vai a 14. Contei pelo código, não rodei o `no-jogo.mjs`.
-NA FILA: disco e poste que giram, chave que gira no vento, fumaça do neon em sequência.

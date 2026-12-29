@@ -26,7 +26,7 @@ def chao(nome,met,gira,cel,desl,molha,rmolh,agua,guia,trilha=False):
         dA=P; dB=k.V('ADD',k.rot(P,53),(.37,.61,0)); td=k.sm(.46,.54,k.sep(k.img('M_variacao.png',k.esc(P,1/3.1)).outputs[0])[1]); J=lambda s,c=False:(k.img(f'T_brita_detalhe_{s}.jpg',dA,c).outputs[0],k.img(f'T_brita_detalhe_{s}.jpg',dB,c).outputs[0])
         c=k.mix(c,k.mix(*J('cor',True),td),f); a,b=J('normal'); n=k.mix(n,k.mix(dec(a),k.rot(dec(b),-53),td),f); r=k.mf(r,k.M('ADD',k.sep(k.mix(*J('orm'),td))[1],k.M('MULTIPLY',.22,k.M('SUBTRACT',va(13.,1),.5))),f); h=k.mf(h,k.sep(k.mix(*J('altura'),td))[0],f)
     X=k.sep(P)
-    if trilha: d=k.M('ABSOLUTE',k.M('SUBTRACT',k.M('ABSOLUTE',k.M('SUBTRACT',k.M('PINGPONG',X[0],3.5),1.75)),.75)); tr=k.M('SUBTRACT',1.,k.sm(.12,.45,d)); tom=k.M('MULTIPLY',tom,k.mf(1.,.86,tr)); r=k.M('SUBTRACT',r,k.M('MULTIPLY',.10,tr))
+    if trilha: d=k.M('ABSOLUTE',k.M('SUBTRACT',k.M('ABSOLUTE',k.M('SUBTRACT',k.M('PINGPONG',X[0],3.5),1.75)),.75)); tr=k.M('SUBTRACT',1.,k.sm(.12,.45,d)); tom=k.M('MULTIPLY',tom,k.mf(1.,.86,tr)); r=k.M('SUBTRACT',r,k.M('MULTIPLY',.10,tr)); pol=k.M('MULTIPLY',k.M('MULTIPLY',tr,k.sm(.50,.72,h)),f); c=k.mix(c,k.V('ADD',k.esc(c,1.12),(.030,.029,.027)),pol); r=k.M('SUBTRACT',r,k.M('MULTIPLY',.16,pol))
     c=k.esc(c,tom)
     if MOLH:
         dg=k.M('ABSOLUTE',k.M('SUBTRACT',X[0],guia)); niv=k.M('ADD',k.M('ADD',.5,k.M('MULTIPLY',.72,k.M('SUBTRACT',k.M('ADD',k.sep(k.img('M_poca.jpg',k.esc(P,1/12.)).outputs[0])[0],k.sep(k.img('M_poca.jpg',k.esc(k.rot(P,37),1/17.3)).outputs[0])[0]),1.))),k.M('ADD',k.M('MULTIPLY',.30,k.M('SUBTRACT',1.,k.sm(0.,.9,dg))),k.M('MULTIPLY',.12,k.M('SUBTRACT',.5,h)))); w=k.sm(1-agua,1-agua+.07,niv); c=k.esc(c,k.mf(molha,molha*.80,w)); r=k.M('MULTIPLY',r,rmolh); r=k.mf(r,.03,w); n=k.mix(n,(0,0,1),k.M('MULTIPLY',w,.97))
@@ -34,7 +34,7 @@ def chao(nome,met,gira,cel,desl,molha,rmolh,agua,guia,trilha=False):
 def decal(nome,mold=None):
     k=N('d_'+nome); uv=k.n('ShaderNodeUVMap').outputs[0]
     if mold: k.b.inputs['Base Color'].default_value=(.012,.010,.008,1); k.b.inputs['Roughness'].default_value=.12 if MOLH else .32; al=k.M('MULTIPLY',k.sep(k.img(mold,uv).outputs[0])[0],.75)
-    else: i=k.img(f'T_{nome}_cor.png',uv,True); al=i.outputs[1]; k.l(k.esc(i.outputs[0],.6 if MOLH else 1.),k.b.inputs['Base Color']); o=k.sep(k.img(f'T_{nome}_orm.jpg',uv).outputs[0]); k.l(k.M('MULTIPLY',o[1],.45 if MOLH else 1.),k.b.inputs['Roughness']); nm=k.n('ShaderNodeNormalMap'); k.l(k.img(f'T_{nome}_normal.jpg',uv).outputs[0],nm.inputs[1]); k.l(nm.outputs[0],k.b.inputs['Normal'])
+    else: i=k.img(f'T_{nome}_cor.png',uv,True); al=i.outputs[1]; k.l(k.esc(i.outputs[0],.6 if MOLH else 1.),k.b.inputs['Base Color']); o=k.sep(k.img(f'T_{nome}_orm.jpg',uv).outputs[0]); ag=k.M('SUBTRACT',1.,k.sm(.38,.62,k.sep(k.img('T_trinca_piche_altura.jpg',uv).outputs[0])[0])) if MOLH and nome=='trinca_piche' else 0.; k.l(k.mf(k.M('MULTIPLY',o[1],.45 if MOLH else 1.),.03,ag),k.b.inputs['Roughness']); nm=k.n('ShaderNodeNormalMap'); k.l(k.mix(k.img(f'T_{nome}_normal.jpg',uv).outputs[0],(.5,.5,1.),ag),nm.inputs[1]); k.l(nm.outputs[0],k.b.inputs['Normal'])
     k.l(al,k.b.inputs['Alpha']); return k.m
 def parede(nome,met,cor,larg):
     k=N('p_'+nome+str(cor[0])); uv=k.n('ShaderNodeUVMap').outputs[0]; u=k.esc(uv,1/met); s=k.sep(uv); g=lambda m,c: k.sep(k.img('M_variacao.png',k.esc(uv,1/m)).outputs[0])[c]
@@ -56,7 +56,7 @@ pl(0,9,-4,60,0,chao('asfalto_velho',4.,37,0,(1.48,2.44),.55,.34,.30,0.,True)); z
 fx=cor('faixa',(.30,.30,.29) if MOLH else (.55,.54,.51),0,.18 if MOLH else .65)
 for i in range(0,9): pl(3.44,3.56,i*7,i*7+3,.0025,fx)
 D=lambda n,x,y,m,g,zz,mold=None: (lambda o:(setattr(o,'location',(x,y,zz)),setattr(o,'rotation_euler',(0,0,math.radians(g)))))(quad([(-m/2,-m/2,0),(m/2,-m/2,0),(m/2,m/2,0),(-m/2,m/2,0)],decal(n,mold)))
-D('remendo_a',1.5,7.2,2.,3,.0012); D('remendo_b',5.2,12.5,2.,-2,.0012); D('remendo_a',2.0,24,2.,91,.0012); D('trinca_piche',2.4,4.6,4.,8,.0016); D('trinca_piche',4.6,18,4.,95,.0016); D('oleo',1.75,3.4,1.2,0,.002,'M_oleo.jpg'); D('oleo',5.3,8.0,1.2,70,.002,'M_oleo.jpg')
+D('remendo_a',1.5,7.2,2.,3,.0012); D('remendo_b',5.2,12.5,2.,-2,.0012); D('remendo_a',2.0,24,2.,91,.0012); D('trinca_piche',2.4 if 'perto' not in OUT else 1.55,4.6 if 'perto' not in OUT else 3.62,4.,8,.0016); D('trinca_piche',4.6,18,4.,95,.0016); D('oleo',1.75,3.4,1.2,0,.002,'M_oleo.jpg'); D('oleo',5.3,8.0,1.2,70,.002,'M_oleo.jpg')
 PA=[('reboco',3.,(.95,.80,.52)),('pastilha',1.2,(.42,.62,.66)),('granito',1.8,(.42,.36,.33)),('concreto',2.4,(.78,.76,.72)),('reboco',3.,(.62,.30,.24)),('pastilha',1.2,(.85,.83,.76))]; y=-4; L=[5.6,5,5,6,8,30]
 vit=cor('vitrine',(1.,.62,.30),.45 if MOLH else .0,.05); le=[cor('l1',(1.,.12,.10),1.6 if MOLH else 0),cor('l2',(.10,.55,1.),1.6 if MOLH else 0),cor('l3',(1.,.55,.08),1.6 if MOLH else 0)]; esq=cor('esq',(.03,.03,.032),0,.4); al=cor('vidro',(.02,.025,.03),0,.05)
 for i,((n,m,c),l) in enumerate(zip(PA,L)):
