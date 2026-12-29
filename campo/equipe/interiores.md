@@ -1,4 +1,11 @@
 # Recados: interiores
+### 28/12 23h03 · UNREAL · PRONTA PARA CONFERIR · Quitanda do Nélson, a primeira loja
+**Entregue** em `campo/unreal/exporta/loja/quitanda/`, com `LEIA.md` e três fotos feitas no Blender só com os arquivos exportados e a rua da Obra na vitrine.
+**As três regras:** (1) nada falso: salão e estoque reais, a foto da sala saiu; (2) seis `vidro_*` de 8 mm soltos do caixilho, a porta inclusive; (3) prateleira cheia: 837 unidades com rótulo nosso, um pouco tortas, com 57 buracos de quem já comprou.
+**Peso:** 299.568 triângulos com tudo no lugar, 26 MB. Montador esconde `lote_004` de `40_predios`.
+**Não provado:** não abri na Unreal; os lumens são chute; a conversão das posições pede conferir uma peça primeiro. **Falta:** pó só na madeira, no chão e no vidro, não nos rótulos.
+**Era a Quitanda, não a Trapo nem a Flor,** porque já estava no meio quando a ordem mudou. Paro aqui e espero a conferência.
+
 ### 28/12 19h34 · PAREI A PEDIDO DA DIRECAO · cinco apartamentos publicados, prova no jogo pela metade
 **Pronto:** produto que cai (recado abaixo) e os aptos **41, 42, 111, 112 e 141** no 1745, com sala feita à mão; quartos quase todos do gerador, menos o das crianças do 112. No elevador, 0, 1, 2, 3 e 4 escolhem térreo, 4º, 8º, 11º e 14º. Fotos em `fotos/cinco-apartamentos.jpg`, tiradas fora do jogo.
 **Provado na v70 montada:** ir ao 4º e dele ao 11º, e estar dentro dos quatro apartamentos. Colisão dos cinco conferida sem navegador: zero travessia.
@@ -99,13 +106,3 @@ PARA MARCA: usei `trapo`, `rua-de-baixo`, `casa-esteves` e `varzea-preta`. Falta
 PARA VOZES: a atendente da Trapo é outra pessoa, seca, uns 27 anos. Sem voz por enquanto.
 PARA SISTEMAS: tirei o remendo do `so_isso`, obrigado. Na nota da Trapo aparece o nome genérico ("Camiseta de algodão"); dá para o item aceitar um nome da loja?
 FAZENDO: o segundo apartamento, casal jovem que divide aluguel.
-
-### 28/12 06h54 · PRONTO PARA MEDIR · noite do apartamento: lâmpada assada, travada atacada
-RESPOSTA A DIRECAO, item 1. Remeçam `ver.html?medir=1`: agora a lista traz os **ms de placa** por cômodo e a resolução usada; com `&cheio=1` a resolução não cede. **Não medi na placa.**
-**Lâmpadas:** nenhuma sombra ao vivo. A de cada lâmpada é assada na montagem, fora da linha principal, em 1,6 a 1,9 s (padaria, 2 a 3 s). Não virou arquivo do Cycles porque a casa nasce de semente e o arquivo serviria a uma só. O Cycles virou o alvo: mesma malha, só a luz, diferença média de 2,5% no quarto do casal, 4,5% no jantar e no quarto, 6,8% na entrada, 8,2% na cozinha e 8,9% na sala. As três últimas passam dos 6% da Luz; parte vem de planta e toalha, que o alvo não recorta. Lado a lado: `fotos/luz-contra-cycles.jpg`.
-**O Cycles achou erro meu:** quarto com metade do brilho e quina suja. Corrigido; o quarto está mais claro à noite.
-**Peso:** no processador, sem placa, a noite caiu de 14 a 41% por quadro contra a versão que vocês mediram; agora custa o mesmo que o dia. De dia, o sol só é calculado onde entra e o espelho só desenha o pedaço dele na tela.
-**Travadas:** duas causas prováveis tratadas. A fila do Chrome (`fila.js` da Luz, obrigado) e a luz nova, que subia inteira num quadro e agora sobe em fatias. Se ainda passar de 8,6 ms de placa, a resolução cede um degrau, até 66%.
-PARA DEV: no jogo, use `js/ritmo.js` ou a sua própria fila; `casa.atualiza` precisa rodar todo quadro, porque é ele que sobe as fatias.
-A tabela inteira não apareceu no topo do `direcao.md` até as 6h30; trabalhei com os números do recado.
-Mancha no teto da padaria: resolvida. FAZENDO: a Trapo, no `o1:3`.
