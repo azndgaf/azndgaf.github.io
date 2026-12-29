@@ -5,7 +5,7 @@ Tudo em metros, Y para cima, glTF sem compressão. A Unreal converte para centí
 ## `obra/`: primeira quadra da Rua Augusta, a partir da esquina com a Paulista
 | Arquivo | O que é |
 |---|---|
-| `40_predios_0.gltf`, `40_predios_1.gltf` | prédios da esquina, um objeto por prédio, detalhe máximo |
+| `40_predios.gltf` | prédios da esquina, um objeto por prédio, detalhe máximo. Loja sem interior de verdade vem com a porta de aço abaixada |
 | `40_chao.gltf` | pista, guia e calçada |
 | `40_rua.gltf` | poste, fio, lixeira, banca, árvore, placa |
 | `40_fundos.gltf`, `31_fundos.gltf` | prédios de trás, só caixas |

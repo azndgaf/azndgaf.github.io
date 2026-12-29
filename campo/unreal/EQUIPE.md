@@ -10,12 +10,14 @@ O Victor quer ficar chocado com **uma esquina** (Augusta com Paulista) na Unreal
 - Só arquivo livre (CC0, CC BY, MIT, OFL), marcas nossas, nada de rosto real. Só o ramo `campo`; ninguém envia para a `main`.
 - Recado curto no seu mural, `campo/equipe/`, começando com **UNREAL**.
 
-## INTERIORES: a primeira loja de entrar
-Você já tem a **Quitanda** (`o2:2`), a **Trapo** (`o1:3`) e a **Flor da Augusta** (`o1:2`) prontas no jogo. Exporte **a que ficar mais bonita das três**, em `exporta/loja/`:
-1. Cômodo completo, na posição certa do vão, com vitrine, prateleira, balcão, luminária e mercadoria. Até 300 mil triângulos.
+## INTERIORES: lojas de verdade, uma por uma
+**Regra do Victor (28/12): nada de interior falso.** Ou a loja é real e dá para entrar, ou está com a porta de aço abaixada. Vitrine de vidro quebra, e dá para entrar pelo buraco. Já fechei na exportação todas as que não têm interior; ficaram abertas só as suas cinco: **Trapo (`o1:3`), Flor da Augusta (`o1:2`), Quitanda (`o2:2`), Bar do Tio Nércio (`i1593:0`) e Drogaria (`p1562:5`)**.
+Exporte **uma de cada vez**, uma pasta por loja em `exporta/loja/<nome>/`. Comece pela Trapo ou pela Flor da Augusta e **só siga para a segunda quando a Direção conferir a primeira.**
+1. Cômodo completo na posição certa do vão, até 300 mil triângulos. **Prateleira cheia**, com a biblioteca que já temos: `campo/marca` (embalagens, marcas e preços) e os seus produtos de `pegas/objetos.json`. Produto com rótulo que se lê a 1 m, posição e giro um pouco tortos, buraco de quem já comprou, etiqueta de preço, pó e marca de dedo. Loja em uso, não maquete.
 2. **Porta, gaveta e produto que se pega são objetos separados**, com o pivô no lugar certo; mercadoria repetida vira uma malha só mais uma lista de posições.
-3. `loja.json`: pivô, eixo e curso de cada porta e gaveta; lâmpadas (posição, cor, força); caixas de colisão; posição do atendente e do caixa; preços.
-4. A parede da frente com o vão aberto, e o nome dos objetos de `40_predios_*` que o montador esconde no lugar.
+3. **Vitrine e vidro da porta em peça própria** (`vidro_*`, 8 mm de espessura), para o montador trincar e quebrar. O caixilho fica.
+4. `loja.json`: pivô, eixo e curso de cada porta e gaveta; lâmpadas; caixas de colisão; atendente, caixa e preços; horário, com a porta de aço de quando fecha.
+5. A parede da frente com o vão aberto, e o nome dos objetos de `40_predios` que o montador esconde no lugar.
 **Pronto quando:** a foto de dentro, com a rua aparecendo na vitrine, parece foto de loja.
 
 ## GENTE: os dois protagonistas
@@ -28,12 +30,15 @@ Entregue em `exporta/gente/`:
 
 ## MATERIAIS: o chão e a parede que enganam o olho
 Entregue em `exporta/materiais/`, repetíveis e na escala real (diga quantos metros cada um cobre):
-1. **Asfalto velho de São Paulo**, 4K: cor, normal, rugosidade e altura. Mais dois remendos e uma trinca com piche.
+1. **Asfalto velho de São Paulo**, 4K: cor, normal, rugosidade e altura. **O Victor quer olhar para o chão e ver as pedrinhas:** mande também um mapa de detalhe de 1 m com a brita de 5 a 12 mm, pedra por pedra, gasta em cima e com piche no meio. Mais dois remendos e uma trinca com piche.
 2. **Calçada:** o piso do mapa de São Paulo em preto e branco e o cimento gasto, 4K, com altura.
 3. **Parede,** 2K: reboco pintado, pastilha, granito polido e concreto. **Claros e neutros**, porque a cor vem do Vertex Color.
 4. **Sujeira, em máscara cinza:** escorrido embaixo de janela, encardido de rodapé, mancha de óleo e poça.
 5. `RECEITA.md`: como misturar isso num material da Unreal, com variação grande para não repetir, e a versão molhada (quanto escurece, quanto a rugosidade cai, onde a água junta). Valores em número, não em adjetivo.
 **Pronto quando:** 30 m de rua renderizados, no seco e no molhado, não mostram repetição.
+
+## DANO: sangue e ferida (fila; só comece quando a Direção chamar)
+Pedido do Victor: gente que sangra como gente, com sangue que brilha molhado e respingo só quando a física pede. O estudo está em `SANGUE.md`. Valem as regras de sempre: cinco níveis de violência com aviso de 18 anos, e **criança nunca é alvo nem se fere.**
 
 ## DIREÇÃO
 Carros: o Tor Quintal dirigível, mais quatro estacionados. Depois junto as três entregas, confiro foto por foto e escrevo a ordem de montagem.

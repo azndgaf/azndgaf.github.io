@@ -14,7 +14,11 @@ def tex(n):
 feitos=set()
 def camada(l):
     if l in feitos: return
-    feitos.add(l); c=lin(im(f'c{l:02d}')); c=c*1.15 if l in(3,11,13) else c*4; grava(srgb(np.clip(c,0,1)),f'T_{NOME[l]}_cor.jpg')
+    feitos.add(l)
+    if l==6:   # caixilho, poste e chapa pintada: metal liso com pele de tinta, sem o xadrez de piso
+        g=np.random.default_rng(6); q=np.asarray(Image.fromarray((g.random((256,256))*255).astype(np.uint8)).resize((1024,1024),Image.BICUBIC)).astype(np.float32)/255; w=np.asarray(Image.fromarray((g.random((9,9))*255).astype(np.uint8)).resize((1024,1024),Image.BICUBIC)).astype(np.float32)/255
+        grava(np.repeat((.90+.05*w+.03*q)[...,None],3,2),'T_metal_cor.jpg'); gy,gx=np.gradient(q); n=np.stack([-gx*.9,gy*.9,np.ones_like(q)],-1); grava(n/np.linalg.norm(n,axis=-1,keepdims=True)*.5+.5,'T_metal_normal.jpg'); grava(np.stack([np.ones_like(q),.42+.22*w+.06*q,np.ones_like(q)],-1),'T_metal_orm.jpg'); return
+    c=lin(im(f'c{l:02d}')); c=c*1.15 if l in(3,11,13) else c*4; grava(srgb(np.clip(c,0,1)),f'T_{NOME[l]}_cor.jpg')
     n=im(f'n{l:02d}'); x=n[...,0]*2-1; y=n[...,1]*2-1; z=np.sqrt(np.clip(1-x*x-y*y,.05,1)); grava(np.stack([x,y,z],-1)*.5+.5,f'T_{NOME[l]}_normal.jpg'); grava(np.stack([np.ones_like(x),n[...,2],np.ones_like(x)],-1),f'T_{NOME[l]}_orm.jpg')
 imf=lambda n:im(n)[::-1]
 def atlas():
@@ -27,6 +31,7 @@ def material(k):
         l,r,me=k[1:]; camada(l); m['name']=('M_pista' if tp==3 else 'M_calcada' if tp==4 else 'M_'+NOME[l])+(f'_r{r}' if r else '')+('_met' if me else ''); p['baseColorTexture']=tex(f'T_{NOME[l]}_cor.jpg'); p['metallicRoughnessTexture']=tex(f'T_{NOME[l]}_orm.jpg'); m['normalTexture']=tex(f'T_{NOME[l]}_normal.jpg'); p['roughnessFactor']=1-.35*r; p['metallicFactor']=.8 if me else 0.
         if tp==3: p['baseColorFactor']=[.088,.087,.088,1]
     elif tp==1:
+        if k[1]==-2: m['name']='M_vidro_jateado'; p['roughnessFactor']=.5; p['baseColorFactor']=[.30,.33,.32,1]; m['emissiveFactor']=[.10,.085,.06]; return m
         m['name']='M_vidro_livre' if k[1]<0 else f'M_sala_{k[1]:02d}_'+('acesa' if k[3] else 'apagada'); p['roughnessFactor']=.05; p['baseColorFactor']=[.05,.06,.065,.3] if k[1]<0 else [.02,.02,.022,1]
         if k[1]<0: m['alphaMode']='BLEND'
         else:
@@ -41,6 +46,10 @@ def material(k):
     return m
 GRUPO={'lote':'predios','fundo':'fundos'}
 arqs=collections.defaultdict(list); tot=0; L=json.load(open(E+'/lista.json'))
+from scipy.spatial import cKDTree; RUA=[]
+for l in L['lista']:
+    b=f"{E}/{l['nome']}."; q=np.fromfile(b+'M',np.uint8).reshape(-1,4)[:,0]==3; q.any() and RUA.append((np.fromfile(b+'P',np.float32).reshape(-1,3)[q]+np.float32([l['ox'],0,l['oz']]))[::5])
+RUA=np.concatenate(RUA); KR=cKDTree(RUA[:,[0,2]])
 for l in L['lista']:
     if not l['n']: continue
     b=f"{E}/{l['nome']}."; rd=lambda c,t,w:np.fromfile(b+c,t).reshape(-1,w); P=rd('P',np.float32,3)+np.float32([l['ox'],0,l['oz']]); N=rd('N',np.int8,4)[:,:3].astype(np.float32); N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-6); UV=rd('UV',np.float32,2); K=rd('K',np.uint8,4); M=rd("M",np.uint8,4).astype(int); A=rd('A',np.float32,4); I=rd('I',np.uint32,3)
@@ -49,6 +58,7 @@ for l in L['lista']:
     for t,c in((3,7),(4,8)): s=tp==t; uv[s]/=2.6; ch[s,1]=c
     C[tp==3]=1; C[tp==4]*=.75; C[(tp==1)|(tp==2)]=1
     s=tp==1; ch[s,1]=np.where(K[s,3]>127,-1,M[s,1]); uv[s]/=np.maximum(A[s,:2],.01); h=np.modf(np.abs(np.sin(A[s,3]*7717.3))*43.7)[0]; ch[s,3]=np.where(K[s,3]>127,0,(M[s,3]>2)|(h<.35))   # vidro com sala: a foto da sala ocupa a vidraça inteira; loja sempre acesa, janela 35%
+    s=(tp==1)&(ch[:,1]>=0); alt=np.full(len(P),99.); alt[s]=P[s,1]-RUA[KR.query(P[s][:,[0,2]])[1],1]; ch[s&((ch[:,1]==10)|((alt<3.6)&(ch[:,1]>=11)&(ch[:,1]<=18))),1]=-2; ch[ch[:,1]==-2,3]=0   # térreo que não abre: vidro jateado, sem sala desenhada
     for t in(2,8): s=tp==t; ch[s,1]=np.clip(np.round(A[s,0]),0,3) if t==2 else np.where(A[s,0]>2.5,3,2)
     s=(tp==8)&(A[:,0]<=1.5); uv[s]=np.stack([uv[s,0]*.25,.75+uv[s,1]*.25],-1); s=tp==8; C[s]=C[s]*2.2+.05; ch[tp==9,1]=1; ch[tp==5,1]=np.round(M[tp==5,2]/25.5)
     uv[:,1]=1-uv[:,1]   # o jogo lê as imagens de baixo para cima; o glTF, de cima para baixo

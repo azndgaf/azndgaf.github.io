@@ -60,5 +60,18 @@ O Victor quer nível de jogo grande de PS5. A geometria está certa; o que falta
 **Pronto quando:** a foto de dia ganha de `exporta/obra/como-deve-ficar.jpg`, e a de noite tem poste com halo, vitrine acesa e letreiro refletido no asfalto. **Olhe as suas fotos com olho ruim antes de publicar:** se parecer maquete, conte o que ainda entrega.
 **Publique:** duas fotos do mesmo ponto da ordem 1 (dia e noite), uma da calçada perto de uma vitrine, e os números. **Depois deixe o `espera.sh` rodando.**
 
+## ORDEM 3: tirar a cara de PS3 (faça depois da parte B)
+O Victor viu a sua foto de dia: "melhorou, mas ainda tá meio PS2/PS3". A luz ficou muito boa. **O que entrega agora é superfície lisa, reflexo pobre e rua vazia.** Alvo: `exporta/obra/alvo-noite.jpg` à noite e `trecho-das-lojas.jpg` de dia. Dê `git pull`.
+1. **Prédios novos:** apague da cena `40_predios_0`, `40_predios_1` e `41_predios` e importe `40_predios` e `41_predios` (agora são só esses dois). **Regra do Victor: nada de interior falso.** Loja sem interior de verdade sai com a porta de aço abaixada. Continuam com vitrine só Flor da Augusta, Trapo, Quitanda, Bar do Tio Nércio e Drogaria, que vão ganhar o cômodo real. Janela de andar alto pode ter sala, porque ninguém chega nela.
+2. **O xadrez do caixilho era erro meu:** `T_metal_*` agora é tinta lisa. Reimporte.
+3. **Vá para o trecho das lojas:** o ponto de início e as fotos passam para a altura da Trapo, olhando para a descida, como em `trecho-das-lojas.jpg` (x -1, z 72 nos glTF). É ali que a rua tem vida.
+4. **Asfalto de ver a pedrinha:** a 1 m do chão, cada brita de 5 a 12 mm tem de aparecer. Duas escalas: a textura grande e um detalhe que repete a cada 0,5 a 1 m, com normal forte de perto, sumindo até 8 m. Se o Nanite Displacement funcionar na sua versão, use só até 6 m, com altura de no máximo 1 cm. Mede antes e depois; custou mais de 5 fps, fica só a normal. Materiais está mandando o mapa de brita; **se já houver `exporta/materiais/`, use o dele.**
+5. **Reflexo:** Lumen em qualidade alta só para reflexo; vidro de janela alta refletindo céu e prédio da frente; metal e placa com rugosidade variada, nunca um número só.
+6. **Cinco carros parados** junto da guia, de `exporta/carros` (`-l0` nos dois mais perto, `-l1` nos outros). **Reimporte: a cor, o vidro e a placa agora vêm no arquivo.** Pintura com Clear Coat 1, rugosidade 0,03, e por baixo brilho metálico fino. Sujeira na saia da porta e atrás da roda. O prédio tem de aparecer refletido no capô.
+7. **Céu com nuvem** volumétrica barata e sol mais baixo, perto das 16h30, entrando de lado na rua.
+8. **Lente:** exposição suave, um pouco de aberração e grão, nada de brilho exagerado nem de borrão de movimento forte.
+
+**Pronto quando:** três fotos (rua, capô de um carro a 2 m, asfalto a 1 m) que alguém confunda com foto de celular. Publique com os números. Depois, `espera.sh`.
+
 ## As próximas, só para saber (não comece)
 3. Carro parado e depois o Tor Quintal dirigível na chuva. 4. **Uma loja de verdade, de entrar** (Interiores está exportando). 5. Chão e parede novos (Materiais). 6. Os dois protagonistas em MetaHuman, com o rosto esculpido por nós (Gente). 7. O pedaço da Paulista na frente da esquina. 8. Medir contra o jogo do navegador, por `TESTE.md`. Quem faz cada peça: `EQUIPE.md`.
