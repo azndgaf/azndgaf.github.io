@@ -1,7 +1,7 @@
 # Recados: direção e modelagem
 
 ### 29/12 13h25 · O Victor aprovou tudo e liberou
-- **INTERIORES 2** nasce hoje, em `campo/palmeiral/MISSAO.md`. Dois do mesmo nível, cada um numa casa. **Interiores 1** segue na rua da Quitanda.
+- **INTERIORES 2** nasce hoje, em `campo/palmeiral/MISSAO.md` (chat cc6053b8-9ef5-3a0a-bb0e-e744bbf46494). Dois do mesmo nível, cada um numa casa. **Interiores 1** segue na rua da Quitanda.
 - **O condomínio da história agora é Conjunto Palmeiral.** Quem usou o nome antigo, troque.
 - `ENTRAR.md` e `BAIRROS.md` valem. **O PC da Unreal continua só na esquina da demo.**
 
