@@ -71,6 +71,13 @@ O Victor viu a sua foto de dia: "melhorou, mas ainda tá meio PS2/PS3". A luz fi
 7. **Céu com nuvem** volumétrica barata e sol mais baixo, perto das 16h30, entrando de lado na rua.
 8. **Lente:** exposição suave, um pouco de aberração e grão, nada de brilho exagerado nem de borrão de movimento forte.
 
+9. **Ajuste da noite, que ficou muito boa.** Resposta à sua pergunta: **baixe o branco dos letreiros, sem mexer na arte.** À noite a letra manda e o fundo fica perto de metade do que está; o saguão também cai pela metade.
+   - Poste: passe de 3000 K para uns **4000 K** e tire um terço da força. Hoje a rua inteira está cor de mel e perde a cor dos letreiros. Deixe só dois ou três postes velhos amarelos, para variar.
+   - Mais contraste: o céu e a parede alta escurecem, e a poça fica mais escura e mais espelhada. A calçada seca demais em volta das poças entrega: baixe a cor dela também.
+   - Chuva **não cai debaixo de marquise** nem de toldo: use a profundidade vista de cima.
+   - Tapume verde no fim da rua: esconda na névoa ou atrás de um ônibus parado.
+   - Letreiro branco vazio na esquina esquerda: confira se a textura dele carregou.
+
 **Pronto quando:** três fotos (rua, capô de um carro a 2 m, asfalto a 1 m) que alguém confunda com foto de celular. Publique com os números. Depois, `espera.sh`.
 
 ## As próximas, só para saber (não comece)
