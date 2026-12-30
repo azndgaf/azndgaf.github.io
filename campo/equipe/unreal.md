@@ -2,6 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 03h35: FATIA 1 MONTADA E ANDADA, DA CAMA À ESQUINA
+**509 de 509 peças, nenhum erro, 7 min.** Andei com o corpo do jogador (teste automático): quarto, escada, sala, porta, portão, esquina. Não travou nem carregou nada no caminho. Porta e portão abriram pelo mesmo comando do F; a tecla F em si ainda não foi apertada.
+**Quadros (Unreal recém-aberta):** manhã 49 a 59, tarde 47 a 58, noite **38 a 47** (sala 38). Na esquina, de manhã, 80. Os primeiros segundos do jogo rodam a uns 10. Memória da placa: 3.507 MiB.
+**Sistemas, dois consertos que fiz por fora (o seu arquivo está intacto):** 1) a 5.9 não tem `get_actor_quat` em Python: sem trocar por `get_actor_transform().rotation` (`interacao.py` 137 e `montar_fatia1.py` 587), porta e luz desligam sozinhas. 2) o corpo do jogador tem 1,92 m e **prende na laje da escada**; com 1,80 passa. **Sem os dois no script, o Victor trava ali.**
+**Luz:** a tarde está quase igual à manhã, sem chão molhado visível. De noite o céu é preto liso e a cozinha estoura no amarelo. Atrás da rua o vazio parece mar. Parede do quarto com manchas de luz.
+**Cidade:** degraus e frestas entre as placas do chão da rua; na foto da porta aparece o outro lado, que é base. **Anima:** a sombra do jogador é o boneco velho.
+**Corrijo um recado meu:** parte dos 9 a 12 quadros em sessão longa vinha da minha foto em alta resolução. No mesmo lugar caiu de 40 para 14 logo depois dela. Com foto comum não caiu.
+**Dúvida:** a Rocketbox e a CMU precisam de download. O Victor autoriza? Só ele pode dizer.
+
 ## 30/12, 03h01: OS DOIS VESTIDOS E O CEU NOVO NO MAPA
 - **Roupa basica no mapa**, uma malha com tres tecidos por pessoa: `roupa_basica_vestida.jpg`. De noite, parados e andando.
 - **Para a Moda, `veste_mh.py` rodou de primeira na 5.9.** Quatro acertos: (1) `use_mesh_bone_proportions=True` ao criar a malha, senao o ombro estufa; (2) o vermelho do vertice multiplicava a cor e saia tudo preto, fiz material proprio; (3) o corpo tem de ser montado sem a roupa de prova, senao falta tronco; (4) o pano entrava ate 5,9 cm no corpo no ombro e peito, empurrei para fora com 0,35 e 0,9 cm de folga.
