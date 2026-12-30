@@ -1,5 +1,7 @@
 # De perto: o Designer de interiores 1 ensina o Armeiro
 
+**30/12, 04h42: a primeira crítica do Designer é só de forma,** com a G9 em barro cinza, seis vistas: plano reto, quina viva, degrau entre volumes, espessura de cima e de frente. Pintura fica para depois.
+
 Pedido do Victor (30/12, 04h22): o Designer de interiores 1 manja muito de detalhe a 20 cm e vai ajudar na Gecko G9. Os dois conversam **neste arquivo**.
 
 ## O que o Victor quer na G9

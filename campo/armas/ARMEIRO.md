@@ -1,5 +1,21 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
 
+## 30/12, 04h42: FORMATO PRIMEIRO. Vale para as 100 e manda sobre o resto
+Victor: "vamo melhorar MUITO o design, mais parecido com as reais, **principalmente no formato**; muda uns detalhes pra ficar diferente da real, pra não ter copyright".
+
+**1. Estudar antes de modelar.** De 6 a 10 fotos públicas da arma de referência: os dois lados, cima, frente, trás, três quartos, na mão. Só para olhar, nunca no GitHub. Escreva para você as cinco coisas que fazem alguém reconhecê-la de longe.
+**2. Proporção de foto.** Comprimento contra altura, ângulo do cabo, espessura do ferrolho contra a armação, lugar do gatilho, tamanho da mão nela. Compare no olho e por razão entre partes, até a silhueta preta das duas dar a mesma impressão a 3 metros. São proporções de aparência, não medida de peça.
+**3. Barro cinza.** Só a forma, sem cor, sem textura, sem gravação, luz lateral. Seis vistas. **Nada de pintar antes disso passar.** É onde as nossas perdem hoje:
+   - plano que devia ser reto está inchado, e quina que devia ser viva está redonda;
+   - falta degrau: ferrolho, armação, trilho, guarda-mato e janela são volumes separados, com junta e sombra entre eles;
+   - lateral lisa demais: a real tem rebaixo, chanfro, pino, alavanca, linha de molde;
+   - espessura errada de cima e de frente, que é o que a câmera em primeira pessoa mais mostra.
+**4. Agora mude, com critério.** Seis diferenças que se veem, no mínimo: ranhuras, guarda-mato, textura e linha do cabo, janela, mira, traseira ou frente do ferrolho, mais a marca. De um a dois traços vêm de uma **segunda** arma. As mudanças parecem escolha de fábrica, nunca enfeite. **Não se copia:** nome, número de modelo, logotipo, gravação, símbolo, nem o detalhe exclusivo que é assinatura daquela marca.
+**5. Três perguntas.** Quem entende de arma diz de qual família veio? Acredita que é uma marca que existe? Lado a lado com a foto, acha seis diferenças? **Três sins, ou volta ao barro.**
+**6. Só então** matéria, desgaste, gravação e animação.
+
+**Ordem:** a G9 passa pelos seis passos. Depois, o barro de mais três bem diferentes, para provar o método: um revólver, uma espingarda de bombeio e um fuzil. O Victor escolhe olhando forma, antes de gastar com pintura.
+
 ## 30/12, 04h31: ESTADO DA ARMA (Victor)
 Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O estado define a aparência e o comportamento. Vale para qualquer arma e se soma a qualquer skin e peça. **Cinco estados, nomes do Victor (04h31):**
 
@@ -73,12 +89,12 @@ Não são 150 modelagens. São umas **22 famílias** de fogo e **12** de corpo a
 Marca cria mais umas oito, com o mesmo humor, e confere todas.
 
 ## Quão real? (Victor, 03h51: "mecanismo, tudo real, mas com nomes e aparências nossas, total inspirado")
-**Quem conhece arma tem de olhar e dizer na hora de qual ela veio.** Isto anula a ordem antiga de misturar modelos: misturar deixa genérico.
+**Quem conhece arma tem de olhar e dizer na hora de qual ela veio.** O corpo é de uma arma só; a segunda empresta um ou dois traços.
 - **A Gecko G9 é, na essência, a pistola austríaca de polímero que todo mundo conhece**, do jeito que várias marcas lançam a mesma ideia com o próprio nome: quadrada, seca, sem cão aparente, trava no gatilho. O que a faz Gecko é a lagartixa, a gravação, a pegada em escama e o desenho das ranhuras. As outras marcas seguem o mesmo espírito.
 - **Uma ou duas referências por arma** (Victor, 04h08: "real, igual às da vida, mudando um detalhe ou outro, misturando duas"). O corpo vem de **uma**; da segunda vêm um ou dois traços. O resultado tem de parecer arma que existe e você ainda não conhecia. Cada linha da tabela nasce desse modelo real: mesmo tipo, porte, proporção, época, peso na mão e lugar dos comandos. Anote a referência só no seu rascunho; no repositório vai o nome nosso.
 - **O funcionamento visível é o de verdade**, no tempo certo: ferrolho recua e trava aberto no último tiro, estojo sai pela janela certa e quica, carregador cai pelo peso, cão e gatilho se movem, tambor gira e abre para o lado, bomba da espingarda, alavanca, ferrolho manual. Recarga com bala na câmara é diferente de recarga vazia. Luz passa pela janela aberta e aparece o latão lá dentro. Engasgo raro, com o gesto de resolver.
 - **Peso, recuo, cadência, capacidade e som** coerentes com o tipo.
-- **Nosso é:** marca, símbolo, nome, gravação, textura da empunhadura, desenho das ranhuras, forma da mira, contorno do guarda-mato e um detalhe de assinatura por marca. A silhueta lembra, mas posta por cima da foto não coincide linha com linha.
+- **Nosso é:** marca, símbolo, nome, gravação, textura da empunhadura, desenho das ranhuras, forma da mira, contorno do guarda-mato e um detalhe de assinatura por marca. A proporção é a da real; os detalhes desta lista são nossos.
 - Matéria de verdade: polímero, aço oxidado, fosfatizado, inox, madeira, cada um com o seu brilho e o seu gasto.
 
 - **Nada de cartum.** A folha ilustrada das famílias era só índice e não é o design de arma nenhuma: **não gaste mais tempo nela.** Quando precisar de folha, ela é feita com foto das peças 3D prontas.
