@@ -23,7 +23,7 @@ O Victor ouviu **CEP** e **Buried Receipt** e respondeu: **"PORRA FICOU FODA ess
 | **Punho** | **Old Testament**, 55 | Mississippi, baixo profundo, juiz | lenta, frase curta, silêncio | 70, slide de violão, bumbo de pé |
 | **Punho** | **Kilo & Prayer**, dupla | Detroit, um agudo e nervoso, outro calmo e pior | diálogo, história de dois lados | 84, sintetizador gelado, 808 limpo |
 | **Punho** | **Nine Lives Nita**, 29, mulher | Memphis, arrastada, ameaça sorrindo | tercinas, cadência em três | 74, sino, coro grave, 808 que desliza |
-| **Bicho solto** | **Uncle Loose Tooth**, 39 | Brooklyn, voz quebrada, meio canta, meio berra | cai fora do tempo e volta | 93, piano bêbado, baixo gordo |
+| **Bicho solto** | **Lonnie Rabies** (Repo My Teeth) | Brooklyn, voz quebrada, meio canta, meio berra | cai fora do tempo e volta | 94, piano bêbado, baixo gordo |
 | **Bicho solto** | **Greasy Lou**, 46 | Nova Orleans, rouca de festa, gargalhada | chamada e resposta | 100, fanfarra suja, bumbo de rua |
 | **Bicho solto** | **Baby Hurricane**, 24, mulher | Bronx, esganiçada, imprevisível | sussurra, grita, para, xinga | 104, funk torto, cowbell, palma |
 
