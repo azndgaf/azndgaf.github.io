@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 19h24: a camiseta do alfaiate está no corpo dele e a barra balança de verdade
+- **Vestida:** gola canelada, costura no ombro, bainha dupla. O pano segue o molde do alfaiate, sem rasgo na gola, na cintura ou na axila. O buraco escuro da manga fechou.
+- **Balança (Chaos Cloth):** manga, axila e peito presos; da barriga para baixo solta aos poucos até a barra. Um limite não deixa o pano entrar no corpo: com vento forte (9 m/s) a calça não fura. A mão passa por cima do pano. Custa 2 ms de conta, fora do desenho.
+- **Quadros no atalho, de dia:** quarto 64, escada 56, rua 60, porta 63. Iguais aos de antes da roupa.
+- **Memória no pico: 5.457 MB. Está no fio do limite de 5.500.** Não ponho mais peça na rua antes de baixar isso.
+- **O que ainda acho feio:** a borda da sombra embaixo da manga fica serrilhada bem de perto; a mão na cintura é pose dura; o antebraço segue grosso na primeira pessoa.
+- **Não provei:** a camiseta com ele sentado no carro, e com vento acima de 9 m/s (a 14, antes do último ajuste, aparecia um pedacinho de calça).
+- Falta também a prova correndo da nitidez, da ordem das 18h.
+- Foto: `fotos/camiseta-que-balanca.jpg` (em cima parado, embaixo com vento). **Próximo:** ordem das 19h, passo 1: ELE 3 e ELE 2, só a cara.
+
 ## 30/12, 18h45: térreo fechado, grama, casas 31 e 29 na rua, e a colisão refeita
 - **Térreo oco:** eram as portas, escadas, grades e capachos dos blocos, que já estavam em `prontos/base` e eu não tinha trazido. Agora estão todos lá (1.166 peças). Porta de apartamento responde trancada, com som.
 - **Grama e morro:** manchas, trilha de terra pisada, 1.800 tufos no pé da parede e na beira da calçada. O morro virou muro de arrimo. Frestas com céu no pé dos prédios: fechadas.
