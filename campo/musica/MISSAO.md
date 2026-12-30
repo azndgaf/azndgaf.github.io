@@ -16,7 +16,9 @@ Ele **amou a velha guarda** e pediu: mais coisa brasileira livre, **rap gringo "
 | **Pop e k-pop** | pop de rádio; grupo de k-pop **nosso, inventado** | pop: CC BY; k-pop: quase certo que composto por nós |
 | **Depois** | funk e trap, pagode e forró, rock da Augusta, notícia e trânsito | como estava |
 
-**Primeira leva: seis a oito faixas por rádio, não mais.** Poucas e boas. Uma página só, com abas por rádio, sim e não por faixa, endereço do githack. Ordem: **rap gringo, eletrônica 1 e 2, latina, reggae, pop.**
+**META DO VICTOR (22h55): 30 faixas por rádio**, cerca de uma hora e meia sem repetir. Beat e as duas eletrônicas chegam lá com material livre. Rap gringo com voz, latina, reggae e pop podem parar antes: completa-se com música nossa, gente rimando ou cantando sobre batida livre. **Nunca encher com faixa fraca: 18 boas valem mais que 30 médias**, e o buraco vira locutor, notícia e propaganda. No máximo três faixas do mesmo artista por rádio. Áudio comprimido, cerca de 1 GB no total.
+
+**Primeira leva: seis a oito faixas por rádio**, para o Victor dizer o gosto dele antes de alguém procurar as outras. Poucas e boas. Uma página só, com abas por rádio, sim e não por faixa, endereço do githack. Ordem: **rap gringo, eletrônica 1 e 2, latina, reggae, pop.**
 
 **Pistas da Direção (busca de hoje; licença lida só na listagem, conferir cada página):**
 - **ccMixter:** tem voz de rap e reggae em CC BY para montar por cima de batida nossa: *Leaving Babylon* (i_rebel, 126 bpm, falada, reggae), *Brake Dance* e *Me Robo El Show* (andrewfranco; a segunda é latina), *Wayo Wayo* (Jhonblack, latina e reggae), *Like A Rapper* (donnieozone). Remix pronto costuma misturar vozes de licença diferente: **abrir a lista de fontes de cada um**.
