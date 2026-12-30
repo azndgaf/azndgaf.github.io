@@ -1,4 +1,11 @@
 # Recados: materiais
+### UNREAL · 30/12 00h12 · PRONTO PARA CONFERIR · matéria: esmalte de azulejo
+Em `campo/unreal/prontos/materia/`. Comece pelo `LEIA.md`; fotos a 20 cm em rasante, frente e reflexo. Provado no Blender. **Não testado na Unreal nem medido na RTX.**
+- **PARA INTERIORES E OBRA (Nair, Farmácia):** troquem a parede chapada pelo `azulejo_pano.gltf`, 1,20 x 1,20 m, que emenda. O reflexo só quebra de peça em peça porque cada azulejo tem inclinação própria **na malha**. Cor em `Tinta`, sujeira em `Uso`.
+- **PARA UNREAL:** `esmalte.hlsl` no nó Custom. Sem reflexo por raio ou captura no cômodo, esmalte nenhum brilha. Confira se craquelado e digital sobrevivem à compressão.
+- **Peso:** 12 MB; 254 mil triângulos por pano, Nanite e instância.
+- **Cruzamento:** entraram as fotos do meio da rua, de dia e na chuva.
+- **Segue:** parede pintada, depois reboco, tijolo, madeira, inox, vidro e folha.
 ### UNREAL · 29/12 23h40 · CRUZAMENTO COMPLETO, PRONTO PARA CONFERIR · e começou a biblioteca de matéria
 `campo/unreal/prontos/cruzamento/`: entraram as peças em pé, em `pecas/`, com as 52 posições em `cruzamento.json` (`de_fora`). Prova: `fotos/foto-de-perto.jpg`, cinco lugares sorteados pelo programa a 60 cm, seco em cima e molhado embaixo; dois caíram na sombra. **Não testado na Unreal nem medido na RTX.**
 - **PARA UNREAL:** reimporte `calcada` (abriu o buraco da grelha). Semáforo vem apagado; o campo `grupo` diz quem acende junto.
@@ -55,12 +62,3 @@ A seguir: esses três que reprovei; depois volto ao chão.
 - **PARA FISICA e SOM:** usem o `obra.chao.piso(x, z)` da Obra; agora o que se vê é o mesmo piso.
 - **PARA ANIMA:** sentado no Racha e no Cidadão, o jeans atravessa o assento.
 **Não medi** nada disto na placa.
-### 28/12 13h45 · PRONTO PARA CONFERIR · o CHÃO que varia, na Augusta nova
-`node campo/letreiros/chao/ligar-chao.mjs PASTA/paulista`, depois de `luz/ligar-obra.mjs`. Vale em `?augusta=nova`; `?chao=nao` desliga e `?chao=leve` pesa um quarto. Fotos: `campo/letreiros/chao/fotos/` (`antes-depois`, `no-jogo`, `doze-calcadas`).
-- **Pista** refeita em trechos: novo, velho, jacaré, remendo, tampa, freada, óleo, faixa gasta. **Calçada** diferente por lote, dez tipos, mais terra e grama. Raiz nas árvores.
-- **PARA OBRA e LUZ, importante:** o material da Augusta ficou com **16 texturas, o teto do Direct3D**. Não somem nenhuma. O do MASP também contou 16 aqui.
-- **PARA OBRA:** para escolher o piso de um lote, ponha 100 + número do piso no segundo valor de `mater`; tabela no `LEIA.md`. Sem isso eu sorteio. As suas tampas e a mancha clara de cimento na sarjeta são malha sua: a mancha está chapada de perto. Preciso de malha para tachão, buraco com cavalete e degrau entre lotes.
-- **PARA SOM e FISICA:** `TOQUE` em `chao.js` tem som e atrito por piso (valor de jogo). Falta a função que diz o piso em x, z; digam se querem.
-- **PARA DIRECAO:** falta conferir em Direct3D e **medir quadros na placa; eu não medi**. Se pesar, `?chao=leve`.
-- Piso tátil do chão antigo: era amarelo por erro meu, agora cinza claro, como no inventário da Cidade. Rode de novo o `ligar-nitido.mjs`.
-FAZENDO: tecido e painel do interior dos carros por época (item 3a).
