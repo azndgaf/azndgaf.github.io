@@ -1,5 +1,11 @@
 # Música e rádios
 
+## ISTO É RÁDIO (Victor, 29/12, 23h39: "precisam parecer hosts de rádio, mas gostei dos personagens, do humor, da personalidade")
+A primeira versão das falas era engraçada, mas era **monólogo de palco**. A Direção reescreveu as 110 em `radios/falas.py`. Daqui em diante, toda fala faz **um serviço de rádio**, e o humor entra dentro dele:
+1. **Prefixo:** nome da rádio, quem fala, sobe o som. 2. **Desanúncio:** a que acabou de tocar. 3. **Já já:** segura o ouvinte para depois. 4. **Alô:** nome, bairro, o que a pessoa está fazendo. 5. **Promoção.** 6. **Oferecimento** de marca nossa, com o ramo certo (conferir em `marca/marcas.json`). 7. **Passa a bola** para outro apresentador. 8. **Serviço:** hora, chuva, trânsito. 9. **Reação** ao que o jogador fez.
+**Toda fala termina jogando para a música.** Curta, em voz alta, no ritmo da rádio: grita quem toca pista, sussurra quem toca madrugada. Uma piada por fala, nunca duas.
+Nomes provisórios, para a Marca: Subsolo, Concreto, Ponte Aérea, Goma-Laca, Tamarindo, Varanda, Estrobo, Neblina, Chiclete, Bigorna, Veludo e Urgente. Conferir se existe rádio de verdade com o nome.
+
 ## O GOSTO DO VICTOR (votos de 29/12, 23h27). Leia antes de procurar qualquer faixa
 | Rádio | Sim | Não |
 |---|---|---|
