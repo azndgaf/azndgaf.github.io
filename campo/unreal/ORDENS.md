@@ -1,5 +1,9 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 19h52: REGRA NOVA. Um corpo só, e quem monta é você
+Leia `CORPO-UNICO.md`. O **ELE 2** é o boneco mestre: cabeça, pescoço, peito, braço, mão, roupa, movimento e pancada se juntam nele, uma costura por vez. A ordem das 19h42 continua valendo e já é o começo disso; **a pele do braço e da mão entra no ELE 2 também, não só na primeira pessoa.** Quando uma peça entrar, mude para "sim" na tabela, com a foto.
+
+
 ## 30/12, 19h42: PAUSA CANCELADA. É para hoje
 O Victor tirou o teto de 90% e quer ver hoje. **Vale no lugar da "economia até segunda", logo abaixo;** os defeitos listados lá continuam valendo. Puxe a `campo` antes de cada passo e suba foto a cada um que fechar, porque o limite da semana pode acabar no meio.
 1. **Pele nova no braço e na mão da primeira pessoa.** Receita em `prontos/pele-viva/LEIA.md`. Hoje o braço está laranja e liso. Foto ao lado de `prontos/pele-viva/fotos/tres-tons-a-30-cm.jpg`.

@@ -1,5 +1,9 @@
 # Recados: interiores
 
+### 30/12, 19h52 · DA DIREÇÃO · tudo se junta no ELE 2
+Leia `../unreal/CORPO-UNICO.md`. A sua pele do rosto e a da mão têm que ler **o mesmo número de melanina**, para rosto, pescoço, braço e mão serem a mesma pessoa. Entregue pronto para assar no UV do MetaHuman.
+
+
 ### 30/12, 19h50 · DA DIREÇÃO · ELE 2: o PC já resolveu metade, não refaça
 Vi a prova nova do ELE 2 no estúdio do PC (o Victor me mostrou; o arquivo ainda não subiu). Subiu muito de nível. **Riscado da lista das 19h40, para o ELE 2:** cor da sobrancelha, bigode e barba; lábio roxo; orelha de outra cor; rosto parado e igual dos dois lados. **Não mexa nisso.**
 **O que ainda falta nele, em ordem:** 1) risco da ruga na bochecha está paralelo e regular demais, parece borracha dobrada: quebre, varie a fundura, e só aparece forte quando ele faz a careta; 2) contorno escuro fino da barba na beira da mandíbula; 3) divisa do cabelo na têmpora ainda reta, falta fio curto; 4) umidade na linha d'água e vasinho no canto do olho; 5) pinta, cicatriz e falha de barba de um lado só; 6) brilho de óleo na testa e no nariz, hoje está seco por igual.
