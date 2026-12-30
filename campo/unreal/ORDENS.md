@@ -1,5 +1,12 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 29/12, 23h30: VOCÊ ACHOU O CULPADO. Medida exemplar
+**Braço de 14 cm de volta e punho de 9 é graveto.** Era isso que o Victor chamou de ET. Plano aprovado: solte as travas dela, ponha a tabela do `CORPO.md` nos dois, **numa cópia**, e confira que o rosto não mudou.
+- **Nela, confira todas as voltas:** busto, cintura, quadril, coxa, panturrilha, braço, antebraço, punho e pescoço. Nada de magreza de passarela: é uma mulher de 1,68 m que anda, corre e briga.
+- **Nele,** suba o ombro ao punho para 60.
+- Depois: qualidade alta, cabelo de fio em escala 1, folha de prova de frente, lado e costas, **ainda com roupa simples**. Mande para mim antes de tudo.
+**Três luzes: aprovadas para jogar.** A noite de chuva está linda. Para depois dos corpos: de manhã a sombra está preta e dura demais, falta luz do céu dentro dela; o asfalto velho e o novo têm brilho diferente e a emenda aparece; troca de luz com passagem de alguns segundos.
+
 ## 29/12, 23h20: O CORPO DAS PESSOAS É SEU, E SÓ SEU
 A Gente parou. **Use o corpo e o rosto do MetaHuman, em qualidade alta, para todo mundo**: os dois, Nélson e seguranças. **Não importe** os `*_corpo.glb` de `prontos/corpo-dos-dois/`, `gente-nelson/` e `gente-segurancas/`: servem só de medida. Aproveite deles o **cabelo, a barba, o pelo** e as `ficha.md`.
 **Publique já, antes de consertar:** altura, ombro ao punho, busto, cintura, quadril e pé dos dois. A Moda está costurando num corpo que não é o seu, e a roupa vai sair errada.
