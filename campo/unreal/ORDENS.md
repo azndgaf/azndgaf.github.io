@@ -4,6 +4,16 @@ Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir e
 Fale com o Victor em português, curto e sem jargão.
 
 
+## 21h15: O HOTEL ESTÁ APROVADO NO JOGO. CHEGOU MUITA COISA, NESTA ORDEM
+Leia `VOLTA-1.md` (Sistemas): são os 12 passos do que o Victor quer jogar logo. A sua fila agora:
+1. **Os dois montados** na qualidade média, com o cabelo novo de `prontos/cabelo-escolhidos/` e a roupa. Se travar mais de 40 minutos, publique o erro e pule para o 2.
+2. **`ferramentas/importa_trecho.py`**: teste numa **cópia do mapa** e marque os nove itens do guia. Se funcionar, é ele que monta tudo daqui em diante. Se falhar, 20 minutos no máximo: escreva o que deu errado para Sistemas e siga na mão.
+3. **Base do cruzamento da Paulista**, `prontos/base/cruzamento/`. É a prioridade do Victor: **ele quer dirigir até a Paulista**. Dirija da Quitanda até lá e volte, e publique os 12 quadros mesmo sem enfeite.
+4. **Cantina (trecho 3)**, `prontos/rua-cantina/`. A foto da calçada é a melhor imagem do projeto até hoje.
+5. **As dez luzes**, `LUZ-24H.md` e `prontos/luz/horas.json`. Comece por três: noite de chuva (a que já existe), sol depois da chuva e manhã de sol, trocando com as teclas 1, 2 e 3.
+6. Saco de lixo: assentar no chão os de hoje; o mole chega da Física.
+
+
 ## RETORNO 20h45: PASSE DA RUA, APROVADO, e o caminho daqui até a Paulista
 A purpurina saiu, a luz virou risca e o letreiro pinta o chão. Os dois no estúdio estão **lindos**. Leia `campo/unreal/ESTEIRA.md`, é o plano novo. A sua fila:
 1. **Hotel (trecho 2)**, como você já começou.
