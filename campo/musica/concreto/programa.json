@@ -3,10 +3,10 @@
  "programa": "Lado B",
  "locutor": {
   "nome": "Ademir, o Fita",
-  "quem": "61 anos, Zona Leste. Ganhou o apelido vendendo fita gravada em porta de baile. Trabalhou em obra de dia e tocou de noite por vinte anos. Hoje abre a rádio às seis da tarde.",
-  "voz": "Grave, gasta, sem pressa. Fala perto do microfone e deixa silêncio. Paulistano de bairro, sem gíria de gente nova.",
+  "quem": "61 anos, Zona Leste. Ganhou o apelido vendendo fita gravada em porta de baile. É da primeira turma do rap de São Paulo: dançou em roda no Centro quando gente parava só para entender o que era aquilo. Trabalhou em obra de dia e tocou de noite por vinte anos. Hoje abre a rádio às seis da tarde.",
+  "voz": "Grave, gasta, sem pressa, com o balanço de quem já foi mestre de cerimônia: a frase cai no tempo da batida. Fala perto do microfone e deixa silêncio. Paulistano de bairro, com gíria de veterano, nunca de gente nova.",
   "faz": "Conta história curta, de gente comum. Dá o nome de quem fez a música. Nunca grita, nunca faz voz de comercial, nunca elogia crime.",
-  "nunca": "Cita pessoa, grupo ou música de verdade além dos autores tocados. Fala de facção. Ri de alguém pelo que a pessoa é."
+  "nunca": "Cita pessoa, grupo ou música de verdade além dos autores tocados. Fala de facção. Ri de alguém pelo que a pessoa é. Imita a voz, o bordão ou a vida de artista conhecido: o clima é o da velha escola, a pessoa é inventada."
  },
  "vinhetas": [
   {
@@ -131,12 +131,12 @@
   {
    "t": "fala",
    "id": "fala-3",
-   "sobre": "kids",
-   "texto": "O Marcão paga em dia. Isso eu falo de graça. {tempo} Agora baixa um pouco, que tem criança voltando da escola. Holizna, Kids."
+   "sobre": "limbo2",
+   "texto": "O Marcão paga em dia. Isso eu falo de graça. {tempo} Agora baixa um pouco, que tem criança voltando da escola. Kontext, Limbo2."
   },
   {
    "t": "faixa",
-   "id": "kids"
+   "id": "limbo2"
   },
   {
    "t": "fala",

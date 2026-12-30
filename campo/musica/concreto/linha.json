@@ -1,5 +1,5 @@
 {
- "total_s": 1199,
+ "total_s": 1237,
  "aviso": "Tempo de fala estimado a 2,3 palavras por segundo; nada gravado.",
  "linha": [
   {
@@ -66,18 +66,18 @@
    "seg": 13,
    "tipo": "fala",
    "id": "fala-3",
-   "texto": "O Marcão paga em dia. Isso eu falo de graça. {tempo} Agora baixa um pouco, que tem criança voltando da escola. Holizna, Kids.",
-   "sobre": "kids"
+   "texto": "O Marcão paga em dia. Isso eu falo de graça. {tempo} Agora baixa um pouco, que tem criança voltando da escola. Kontext, Limbo2.",
+   "sobre": "limbo2"
   },
   {
    "t": 493,
-   "seg": 194,
+   "seg": 232,
    "tipo": "faixa",
-   "id": "kids",
-   "texto": "Kids, HoliznaCC0"
+   "id": "limbo2",
+   "texto": "Limbo2 Instrumental, Kontext"
   },
   {
-   "t": 687,
+   "t": 725,
    "seg": 28,
    "tipo": "fala",
    "id": "fala-4",
@@ -85,14 +85,14 @@
    "sobre": null
   },
   {
-   "t": 715,
+   "t": 753,
    "seg": 181,
    "tipo": "faixa",
    "id": "sick-af-2",
    "texto": "Sick AF 2, JMHBM (Beat Mekanik)"
   },
   {
-   "t": 896,
+   "t": 934,
    "seg": 41,
    "tipo": "fala",
    "id": "fala-laje",
@@ -100,14 +100,14 @@
    "sobre": null
   },
   {
-   "t": 937,
+   "t": 975,
    "seg": 28,
    "tipo": "peça",
    "id": "propaganda-madrugadeiro",
    "texto": "Propaganda, Café Madrugadeiro"
   },
   {
-   "t": 965,
+   "t": 1003,
    "seg": 34,
    "tipo": "fala",
    "id": "fala-5",
@@ -115,14 +115,14 @@
    "sobre": null
   },
   {
-   "t": 999,
+   "t": 1037,
    "seg": 194,
    "tipo": "faixa",
    "id": "who-da-illest",
    "texto": "Who da Illest, Ketsa"
   },
   {
-   "t": 1193,
+   "t": 1231,
    "seg": 6,
    "tipo": "peça",
    "id": "vinheta-2",

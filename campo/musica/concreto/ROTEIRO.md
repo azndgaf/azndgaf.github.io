@@ -1,14 +1,14 @@
-# Rádio Concreto, programa Lado B: 19:59
+# Rádio Concreto, programa Lado B: 20:37
 Só texto, nada gravado. O tempo de fala é estimado.
 
 ## O locutor: Ademir, o Fita
-61 anos, Zona Leste. Ganhou o apelido vendendo fita gravada em porta de baile. Trabalhou em obra de dia e tocou de noite por vinte anos. Hoje abre a rádio às seis da tarde.
+61 anos, Zona Leste. Ganhou o apelido vendendo fita gravada em porta de baile. É da primeira turma do rap de São Paulo: dançou em roda no Centro quando gente parava só para entender o que era aquilo. Trabalhou em obra de dia e tocou de noite por vinte anos. Hoje abre a rádio às seis da tarde.
 
-**Voz:** Grave, gasta, sem pressa. Fala perto do microfone e deixa silêncio. Paulistano de bairro, sem gíria de gente nova.
+**Voz:** Grave, gasta, sem pressa, com o balanço de quem já foi mestre de cerimônia: a frase cai no tempo da batida. Fala perto do microfone e deixa silêncio. Paulistano de bairro, com gíria de veterano, nunca de gente nova.
 
 **Faz:** Conta história curta, de gente comum. Dá o nome de quem fez a música. Nunca grita, nunca faz voz de comercial, nunca elogia crime.
 
-**Nunca:** Cita pessoa, grupo ou música de verdade além dos autores tocados. Fala de facção. Ri de alguém pelo que a pessoa é.
+**Nunca:** Cita pessoa, grupo ou música de verdade além dos autores tocados. Fala de facção. Ri de alguém pelo que a pessoa é. Imita a voz, o bordão ou a vida de artista conhecido: o clima é o da velha escola, a pessoa é inventada.
 
 ## O programa
 
@@ -28,23 +28,23 @@ Só texto, nada gravado. O tempo de fala é estimado.
 
 **7:42** · Propaganda, Academia Ferro Velho
 
-**8:12** · Ademir (os últimos segundos por cima da introdução): O Marcão paga em dia. Isso eu falo de graça. {tempo} Agora baixa um pouco, que tem criança voltando da escola. Holizna, Kids.
+**8:12** · Ademir (os últimos segundos por cima da introdução): O Marcão paga em dia. Isso eu falo de graça. {tempo} Agora baixa um pouco, que tem criança voltando da escola. Kontext, Limbo2.
 
-**8:13** · ♪ Kids, HoliznaCC0 (3:14)
+**8:13** · ♪ Limbo2 Instrumental, Kontext (3:52)
 
-**11:27** · Ademir: Tem uma barbearia aqui na rua de baixo que não tem relógio. O dono tirou. Eu perguntei por quê. Ele falou que o freguês olhava a hora, ficava com pressa, mexia a cabeça, e aí saía torto e a culpa era dele. Sem relógio, ninguém sai torto. {pausa} Eu fui cortar o cabelo às três. Saí de noite. Tava reto. Agora, Beat Mekanik.
+**12:05** · Ademir: Tem uma barbearia aqui na rua de baixo que não tem relógio. O dono tirou. Eu perguntei por quê. Ele falou que o freguês olhava a hora, ficava com pressa, mexia a cabeça, e aí saía torto e a culpa era dele. Sem relógio, ninguém sai torto. {pausa} Eu fui cortar o cabelo às três. Saí de noite. Tava reto. Agora, Beat Mekanik.
 
-**11:55** · ♪ Sick AF 2, JMHBM (Beat Mekanik) (3:01)
+**12:33** · ♪ Sick AF 2, JMHBM (Beat Mekanik) (3:01)
 
-**14:56** · Ademir: Eu bati muita laje nessa cidade. Laje se bate de uma vez. Começou, não para, porque se para ela emenda, e emenda vaza. Então vinha o bairro inteiro: um na lata, um na enxada, um só pra dizer que tava errado. {pausa} Teve uma que a gente terminou já de noite, com farol de carro aceso pra enxergar. E o rádio desse carro tava ligado. Eu lembro da música e não lembro de quem era a casa. {pausa} Outro dia passei na frente. Tem três andares em cima. Não vazou.
+**15:34** · Ademir: Eu bati muita laje nessa cidade. Laje se bate de uma vez. Começou, não para, porque se para ela emenda, e emenda vaza. Então vinha o bairro inteiro: um na lata, um na enxada, um só pra dizer que tava errado. {pausa} Teve uma que a gente terminou já de noite, com farol de carro aceso pra enxergar. E o rádio desse carro tava ligado. Eu lembro da música e não lembro de quem era a casa. {pausa} Outro dia passei na frente. Tem três andares em cima. Não vazou.
 
-**15:37** · Propaganda, Café Madrugadeiro
+**16:15** · Propaganda, Café Madrugadeiro
 
-**16:05** · Ademir: Recado que chegou aqui. A Dalva, do Grajaú, pede pra avisar o Wilson que a chave tá com a vizinha. Wilson, a chave tá com a vizinha. {pausa} Semana que vem eu trago a fita com a minha mãe chamando. Achei no fundo de uma caixa, e o gravador ainda puxa. Escutei uma vez só. A janta era sopa. {pausa} Pra fechar, Ketsa. Quem tá no volante, vai devagar. Quem tá chegando, boa noite.
+**16:43** · Ademir: Recado que chegou aqui. A Dalva, do Grajaú, pede pra avisar o Wilson que a chave tá com a vizinha. Wilson, a chave tá com a vizinha. {pausa} Semana que vem eu trago a fita com a minha mãe chamando. Achei no fundo de uma caixa, e o gravador ainda puxa. Escutei uma vez só. A janta era sopa. {pausa} Pra fechar, Ketsa. Quem tá no volante, vai devagar. Quem tá chegando, boa noite.
 
-**16:39** · ♪ Who da Illest, Ketsa (3:14)
+**17:17** · ♪ Who da Illest, Ketsa (3:14)
 
-**19:53** · Vinheta 2, passagem
+**20:31** · Vinheta 2, passagem
 
 ## Vinhetas
 

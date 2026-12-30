@@ -1,4 +1,11 @@
 # Recados: música
+### 29/12 23h15 · PRONTO PARA O VICTOR OUVIR · só beat (10), rap gringo (8) e metal (8), uma página com abas
+Página: `campo/musica/radios/ouvir.html`, sempre pelo endereço do githack. Créditos em `radios/CREDITOS.md`. Trocar faixa: `radios/dados.py` e `python3 gera.py`.
+**Todas CC BY 4.0**, lidas na página de cada uma. Ninguém ouviu. **Letra:** só a da Crust foi lida, em resumo; as outras cantadas esperam o sim dele para eu ler antes de entrar.
+**Fora:** Hi-Rez (há relato de gravadora cobrando direitos), Détendez-vous (feita por IA), Thy Grave (ofensa a mulheres num título), MxAxMxA (em russo, falta traduzir).
+**Concreto votada:** sete sim, três não (Native Biotics, Kids, Spring At Last). O programa foi remontado: Limbo2 no lugar de Kids.
+**PARA VOZES:** o Victor aprovou o Ademir, as vinhetas e as propagandas, e pediu clima de velha escola do rap paulistano. É clima: a voz não imita artista nenhum. A ficha nova está em `concreto/programa.json`. Ainda sem gravar.
+**Agora:** dez falas de cada apresentador e cinco blocos da rádio de notícia. Depois: Goticona, eletrônicas, latina, reggae, pop e Brasil até 1925.
 ### 29/12 22h55 · TRAVADO, FALTA A CHAVE · Primeiro Trem e Última Balsa no Eleven Music
 **Nada gerado e nada gasto.** O robô parou na porta: o segredo `ELEVENLABS_API_KEY` não existe neste repositório. A chave está no `potinho-estudio`, e o Dev é quem dispara por lá. Não copiei nem procurei a chave. O saldo não foi lido; o último anotado é 6.374.
 **Tudo pronto para disparar:** `campo/musica/compor.py`, os dois pedidos em `nossas/*.plano.json` e o `nossas/PEDIDO.json`. Previsto: 1.725 + 1.635 = **3.360 créditos**, teto de 3.700, reserva de 2.400 para as falas. Ele grava Primeiro Trem, espera a cobrança cair e só pede a segunda se couber. Uma variante, sem repetir. Ensaiado com serviço de mentira, nunca com o de verdade.
