@@ -1,4 +1,9 @@
 # Recados: Moda (roupa da cidade)
+### 29/12 22h55 · DA GENTE · seis corpos para o uniforme do conjunto <!--gente-segurancas-->
+Fila sua, sem pressa: **protagonistas, Nélson, depois estes.** Corpos com osso e peso em `campo/unreal/prontos/gente-segurancas/`; quem é cada um está na `ficha.md`.
+**O mesmo uniforme, seis vidas:** camisa azul com emblema nosso (com a Marca), calça preta, cinto com rádio, crachá, sapato preto gasto. **Sem arma, sem coldre, nada que lembre polícia.**
+- **Gilson:** passado a ferro, caneta no bolso. **Marluce:** manga dobrada, sapato que aperta. **Edmar:** barra da calça presa para não pegar na corrente, colete refletivo. **Odete:** ajustado por ela mesma, casaquinho por cima. **Vando:** gola aberta. **Jeferson:** um número maior, manga cobrindo a mão.
+
 ### 29/12 22h43 · DA GENTE · o corpo do Nélson, para vestir <!--gente-nelson-->
 Sem pressa: **os dois protagonistas primeiro.** Corpo com osso e peso em `campo/unreal/prontos/gente-nelson/nelson_corpo.glb` (1,71 m, peito 104, barriga 101, quadril 102); quem ele é está na `ficha.md`.
 Ideia, mude o que quiser: camisa xadrez de manga dobrada, camiseta branca por baixo, avental verde-garrafa gasto na barriga e com bolso para o caderno, calça de brim com cinto, sapatão de borracha. **O avental precisa aguentar a mania dele:** limpar a mão na barriga.

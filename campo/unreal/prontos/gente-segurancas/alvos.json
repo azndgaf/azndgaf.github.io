@@ -1,0 +1,290 @@
+{
+ "gilson": {
+  "rosto_mm": {
+   "rosto": 149,
+   "mandibula": 130,
+   "sobr_nariz": 60,
+   "nariz_queixo": 66,
+   "nariz_larg": 45,
+   "boca": 57,
+   "olho": 30,
+   "vao": 35,
+   "pupilas": 65,
+   "pescoco": 126
+  },
+  "corpo_cm": {
+   "altura": 176,
+   "ombro_ao_punho": 58.4,
+   "mao": 19.0,
+   "braco": 33.5,
+   "antebraco": 28,
+   "punho": 17.8,
+   "peito": 108,
+   "cintura": 104,
+   "quadril": 104
+  },
+  "tom_srgb": [
+   141,
+   99,
+   73
+  ],
+  "rugosidade": 1.02,
+  "sarda": [
+   0.1,
+   0.08
+  ],
+  "vermelho": {
+   "nose": 0.25,
+   "cheeks": 0.15,
+   "under_eye": 0.35,
+   "ears": 0.25,
+   "forehead": 0.1,
+   "chin": 0.1
+  },
+  "pupila": 0.42,
+  "veia_olho": [
+   0.45,
+   0.4
+  ]
+ },
+ "marluce": {
+  "rosto_mm": {
+   "rosto": 139,
+   "mandibula": 112,
+   "sobr_nariz": 57,
+   "nariz_queixo": 60,
+   "nariz_larg": 36,
+   "boca": 55,
+   "olho": 31,
+   "vao": 32.5,
+   "pupilas": 61.5,
+   "pescoco": 108
+  },
+  "corpo_cm": {
+   "altura": 163,
+   "ombro_ao_punho": 54.0,
+   "mao": 17.6,
+   "braco": 33,
+   "antebraco": 25.5,
+   "punho": 16.5,
+   "peito": 106,
+   "cintura": 94,
+   "quadril": 110
+  },
+  "tom_srgb": [
+   192,
+   150,
+   120
+  ],
+  "rugosidade": 1.0,
+  "sarda": [
+   0.25,
+   0.18
+  ],
+  "vermelho": {
+   "nose": 0.35,
+   "cheeks": 0.35,
+   "under_eye": 0.3,
+   "ears": 0.2,
+   "forehead": 0.1,
+   "chin": 0.1
+  },
+  "pupila": 0.48,
+  "veia_olho": [
+   0.35,
+   0.35
+  ]
+ },
+ "edmar": {
+  "rosto_mm": {
+   "rosto": 138,
+   "mandibula": 113,
+   "sobr_nariz": 62,
+   "nariz_queixo": 69,
+   "nariz_larg": 44,
+   "boca": 56,
+   "olho": 31,
+   "vao": 34,
+   "pupilas": 65,
+   "pescoco": 112
+  },
+  "corpo_cm": {
+   "altura": 174,
+   "ombro_ao_punho": 57.8,
+   "mao": 18.8,
+   "braco": 30,
+   "antebraco": 27,
+   "punho": 17,
+   "peito": 96,
+   "cintura": 82,
+   "quadril": 94
+  },
+  "tom_srgb": [
+   84,
+   57,
+   43
+  ],
+  "rugosidade": 0.98,
+  "sarda": [
+   0,
+   0
+  ],
+  "vermelho": {
+   "nose": 0.15,
+   "cheeks": 0.1,
+   "under_eye": 0.3,
+   "ears": 0.15,
+   "forehead": 0.05,
+   "chin": 0.05
+  },
+  "pupila": 0.46,
+  "veia_olho": [
+   0.45,
+   0.4
+  ]
+ },
+ "odete": {
+  "rosto_mm": {
+   "rosto": 128,
+   "mandibula": 99,
+   "sobr_nariz": 55,
+   "nariz_queixo": 56,
+   "nariz_larg": 39,
+   "boca": 50,
+   "olho": 29,
+   "vao": 32,
+   "pupilas": 59,
+   "pescoco": 94
+  },
+  "corpo_cm": {
+   "altura": 151,
+   "ombro_ao_punho": 50.0,
+   "mao": 16.6,
+   "braco": 27.5,
+   "antebraco": 22.5,
+   "punho": 15,
+   "peito": 89,
+   "cintura": 80,
+   "quadril": 94
+  },
+  "tom_srgb": [
+   108,
+   72,
+   51
+  ],
+  "rugosidade": 1.08,
+  "sarda": [
+   0.2,
+   0.14
+  ],
+  "vermelho": {
+   "nose": 0.2,
+   "cheeks": 0.15,
+   "under_eye": 0.4,
+   "ears": 0.2,
+   "forehead": 0.1,
+   "chin": 0.1
+  },
+  "pupila": 0.36,
+  "veia_olho": [
+   0.6,
+   0.55
+  ]
+ },
+ "vando": {
+  "rosto_mm": {
+   "rosto": 141,
+   "mandibula": 120,
+   "sobr_nariz": 61,
+   "nariz_queixo": 67,
+   "nariz_larg": 42,
+   "boca": 55,
+   "olho": 31.5,
+   "vao": 33.5,
+   "pupilas": 65,
+   "pescoco": 121
+  },
+  "corpo_cm": {
+   "altura": 180,
+   "ombro_ao_punho": 59.8,
+   "mao": 19.4,
+   "braco": 33,
+   "antebraco": 28,
+   "punho": 17.5,
+   "peito": 100,
+   "cintura": 80,
+   "quadril": 98
+  },
+  "tom_srgb": [
+   168,
+   122,
+   92
+  ],
+  "rugosidade": 1.0,
+  "sarda": [
+   0.1,
+   0.08
+  ],
+  "vermelho": {
+   "nose": 0.35,
+   "cheeks": 0.3,
+   "under_eye": 0.15,
+   "ears": 0.3,
+   "forehead": 0.2,
+   "chin": 0.1
+  },
+  "pupila": 0.5,
+  "veia_olho": [
+   0.25,
+   0.25
+  ]
+ },
+ "jeferson": {
+  "rosto_mm": {
+   "rosto": 133,
+   "mandibula": 106,
+   "sobr_nariz": 63,
+   "nariz_queixo": 63,
+   "nariz_larg": 37,
+   "boca": 50,
+   "olho": 32,
+   "vao": 32,
+   "pupilas": 64,
+   "pescoco": 101
+  },
+  "corpo_cm": {
+   "altura": 177,
+   "ombro_ao_punho": 58.8,
+   "mao": 19.0,
+   "braco": 27,
+   "antebraco": 24.5,
+   "punho": 16.4,
+   "peito": 89,
+   "cintura": 74,
+   "quadril": 90
+  },
+  "tom_srgb": [
+   181,
+   137,
+   107
+  ],
+  "rugosidade": 0.97,
+  "sarda": [
+   0.2,
+   0.15
+  ],
+  "vermelho": {
+   "nose": 0.3,
+   "cheeks": 0.35,
+   "under_eye": 0.1,
+   "ears": 0.3,
+   "forehead": 0.1,
+   "chin": 0.2
+  },
+  "pupila": 0.54,
+  "veia_olho": [
+   0.2,
+   0.2
+  ]
+ }
+}
