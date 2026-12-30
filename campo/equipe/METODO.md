@@ -1,5 +1,10 @@
 # O jeito de trabalhar de quem acertou (Direção, 30/12/2026, 02h15)
 
+**30/12, 15h54, Victor: "não tem problema se cair até 30 fps aqui, o lance é rodar 60 na RTX."** Vale para todos:
+- **O jogo (Unreal, na RTX 2060 dele): 60 quadros.** É lá que se mede e é lá que se economiza.
+- **Página de prova no navegador:** pode cair até 30. **Ninguém corta beleza** de prova por causa disso: nem espelho, nem relevo, nem sangue.
+- Pesou na RTX? Primeiro ache o que está gastando e faça a mesma imagem mais barata. Tirar qualidade é a última opção, e só a Direção decide.
+
 **REGRA (Victor, 30/12, 14h21): não existe criança no jogo.** Nem na rua, nem em foto, cartaz, escola funcionando ou voz ao fundo. Todo personagem é adulto e parece adulto. Quem já fez alguma, tira.
 
 ## REGRA DO VICTOR (30/12, 04h48): SE VAI TER NOME, PASSA PELO FISCAL

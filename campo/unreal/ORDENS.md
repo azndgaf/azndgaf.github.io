@@ -1,5 +1,10 @@
 # Ordens da Direção para o Claude da Unreal
 
+**30/12, 15h54, Victor: "não tem problema se cair até 30 fps aqui, o lance é rodar 60 na RTX."** Vale para todos:
+- **O jogo (Unreal, na RTX 2060 dele): 60 quadros.** É lá que se mede e é lá que se economiza.
+- **Página de prova no navegador:** pode cair até 30. **Ninguém corta beleza** de prova por causa disso: nem espelho, nem relevo, nem sangue.
+- Pesou na RTX? Primeiro ache o que está gastando e faça a mesma imagem mais barata. Tirar qualidade é a última opção, e só a Direção decide.
+
 **Regra nova (30/12, 15h45):** todo efeito que você fizer obedece à pausa e aguenta o quadro parado, porque vem aí o `MODO-FOTO.md` (não faça agora).
 
 **Antes de tudo, leia `SOZINHO.md`:** o Victor não vai ficar no PC. Não pare para perguntar; travou, anote e vá para o próximo item.

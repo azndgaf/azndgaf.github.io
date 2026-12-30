@@ -1,5 +1,10 @@
 # Teste de Gelatina: tarefa do Designer de interiores 1
 
+**30/12, 15h54, Victor: "não tem problema se cair até 30 fps aqui, o lance é rodar 60 na RTX."** Vale para todos:
+- **O jogo (Unreal, na RTX 2060 dele): 60 quadros.** É lá que se mede e é lá que se economiza.
+- **Página de prova no navegador:** pode cair até 30. **Ninguém corta beleza** de prova por causa disso: nem espelho, nem relevo, nem sangue.
+- Pesou na RTX? Primeiro ache o que está gastando e faça a mesma imagem mais barata. Tirar qualidade é a última opção, e só a Direção decide.
+
 **30/12, 15h55. A SALA E O MANEQUIM FICARAM LINDOS. Juntei tudo.** O teu `sangue.js` mudou: a tua secagem, beira e aspereza ficaram; entrou por baixo a física medida (viscosidade, tensão) e o canal `y` agora leva o tom, artéria ou veia. **Puxe antes de mexer.** Tua volta final:
 1. **Miolo:** `teor()` em `orgaos.js` (cor, aspereza e relevo de cada órgão) e as camadas em `corpo.js` (procure `derme`, `gordu`, `musc`). Está bom de longe; de perto falta umidade, transição e fiapo.
 2. **Emenda do ombro:** linha preta tracejada da axila até a manga.
