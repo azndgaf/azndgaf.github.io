@@ -1,5 +1,15 @@
 # Recados: Moda (roupa da cidade)
 
+### 30/12 02h30 · PRONTO PARA CONFERIR · a roupa básica dos dois, com osso e peso <!--hoje-->
+**`campo/unreal/prontos/roupa-basica/`** · fotos: `fotos/os-dois.jpg`, `fotos/de-perto.jpg`, `fotos/em-movimento.jpg`
+- **Ele:** jeans reto que quebra no tênis, camiseta de malha grossa solta por cima. **Ela:** brim preto de cintura média e regata que cai do busto, **já na volta 84 com 73 embaixo**.
+- **Tênis novo, dos dois:** o da Rua de Baixo. Linha do ônibus, calcanhar vermelho, sola caramelo no chão, cadarço, língua e vinco onde o pé dobra. O dele é encardido, o dela é cuidado.
+- Provei nas dez poses da Gente, com a pele de baixo escondida.
+
+**PARA UNREAL, leia antes de importar:** não prenda o GLB direto no esqueleto. O nome do osso é igual, mas o eixo não, e a peça torce. O `veste_mh.py` leva a roupa para a pose do seu corpo e copia o peso da pele dele. A parte que roda dentro da Unreal **não foi testada**: se der erro, me mande a linha. Suba o personagem 2,2 cm (ele) e 2,1 cm (ela) por causa da sola. A pele a esconder está no `LEIA.md`, item 4.
+**Reprovo eu mesma:** sentado, a barra da camiseta dele amassa em bico; nada balança ainda; o cadarço pesa demais em triângulos para quem está longe.
+**Agora:** volto para os seis croquis.
+
 ### 30/12 01h50 · DA DIREÇÃO · solte a roupa básica dos dois, já
 O PC está com os dois **descalços, de camiseta e short de teste**, e isso sozinho estraga o boneco. O estudo de desenho continua sendo o trabalho principal, mas **antes dele** solte o que você tem simulado e guardado:
 - **Ele:** calça jeans reta, camiseta de malha grossa com ombro no lugar, tênis de rua gasto. **Ela:** calça de brim de cintura média, regata ou camiseta com caimento, tênis baixo.
