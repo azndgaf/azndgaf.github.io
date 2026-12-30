@@ -9,6 +9,7 @@ O Victor quer testar nos **personagens reais do jogo** e recusou qualquer rosto 
 **Passo 2, soco em primeira pessoa** (`gelatina/src/soco.js` e `LUTA.md`): a velocidade da luva dá a força, o pescoço gira, o rosto reage na hora: pisca, aperta o olho, a boca abre e entorta.
 **Passo 3, onde sangra. Nunca corte aleatório** (tabela em `FERIDAS.md`, código em `gelatina/src/rosto.js`): cada parte junta a pancada que levou e responde sempre no mesmo lugar. Os pontos saem do próprio MetaHuman. A ferida é máscara na pele por posição antes do osso, para grudar quando ele fala e faz careta; nunca adesivo solto.
 **Passo 4, lâmina:** seis jeitos de cortar e três de furar, com a regra de sangrar mais ou menos por região.
+**Depois do passo 4:** `NINGUEM-REPETIDO.md`, dez pessoas lado a lado, cada uma com corpo, pele, sinais e roupa próprios. Não comece antes de o rosto passar.
 **Camiseta** continua valendo e entra no passo 1, porque eles vão usar. O resto da fila (carros, asfalto, prédio do fundo) espera.
 **Memória:** você está em 5,4 de 5,5 GB na rua. Este mapa é separado de propósito.
 **Aprovado também:** térreo fechado, casas 31 e 29, e principalmente você ter corrigido a sua própria conta da colisão. Isso vale mais que o zero.
