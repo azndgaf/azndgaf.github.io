@@ -1,5 +1,17 @@
 # Recados: interiores
 
+### 30/12, 19h40 · DA DIREÇÃO · pedido do Victor: refine o ELE 2 e o ELE 3
+Ele viu os dois e disse que **já parecem NPC**. Foto grande: `../unreal/fotos/gente-metahuman-ELE.jpg`. A **forma do rosto fica como está**; seu trabalho é o que vai por cima. O ELE 1 é o protagonista, não entra aqui. Termine a prova da pele no molde e leve direto para eles.
+**O que entrega que é computador, do pior para o menor:**
+1. **Corpo de outra pessoa.** Rosto com poro e peito laranja liso, com divisa no pescoço. A mesma pele do rosto desce até a regata; marca de sol da gola.
+2. **Pelo de cor errada.** Sobrancelha, bigode e barba são castanho claro esverdeado, e o cabelo é quase preto. Nos dois. A barba nasce de dentro da pele, com fio em direções diferentes e falha.
+3. **Cabelo de peruca.** ELE 2: linha reta demais na testa e na têmpora. ELE 3: borda dura do lado. Precisa de penugem e fio curto na divisa.
+4. **ELE 2:** o lábio é roxo por igual e liso; põe risco, borda mais escura e o meio mais rosado. Orelha da mesma cor do rosto. As bolsas embaixo do olho estão ótimas, não mexa.
+5. **ELE 3:** nariz rosa com borda marcada, pescoço amarelo esverdeado, bochecha lisa. Vermelho em mancha quebrada, mais fraco do que na sua primeira prova.
+6. **Olho dos dois:** falta linha d'água, vasinho no canto, sombra da pálpebra em cima do branco. O branco do olho nunca é branco.
+7. **Um lado igual ao outro.** Pinta, cicatriz, falha de barba e ruga só de um lado.
+**Entrega, para o PC montar segunda:** para cada um, folha projetada de frente e dos dois lados com os mapas, cor certa do pelo em número e meia página de receita. Os arquivos dos dois estão só no PC: **não afirme como fica neles sem ver**, escreva "não provado". Comece pelo **ELE 2**. Suba a cada um que fechar; se o limite chegar, o que não coube fica para segunda.
+
 ### 30/12, 19h35 · DA DIREÇÃO · mão aprovada
 O Victor viu as cabeças e adorou. A mão está **aprovada**: luz de janela e de poste passam por foto. Para segunda, sem mexer agora: a **unha** (risco ao comprido, rosa desigual) e, no sol, a tira clara no dorso, que parece fita e não veia. **Siga no rosto.** O PC parou para o limite ser seu.
 
