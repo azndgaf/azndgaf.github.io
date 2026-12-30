@@ -9,17 +9,17 @@ Fotos em `fotos/` (a primeira de cada tira está no ângulo de `os-dois-escolhid
 
 Seco e úmido usam as mesmas guias: troque um pelo outro na chuva.
 
-## Pôr na cabeça (mudou às 21h30: já vem na medida)
-Os quatro foram refeitos sobre `campo/gente/cranio_Ele.json` e `cranio_Ela.json` e gravados **no espaço da malha do MetaHuman**, em cm.
-1. Reimporte com rotação 0 e **escala 1. Não use mais a conta de escala.** Posição 0,0,0, a mesma origem da malha da cabeça. Se sair virado para trás, gire 180 no Z: o json não diz o sinal da frente e eu supus +Y.
+## Pôr na cabeça (mudou às 22h: medida nova, com o osso do olho)
+Os quatro foram refeitos sobre `campo/gente/cranio_DELE_1.json` e `cranio_DELA_3.json` e gravados **no espaço da malha do MetaHuman**, em cm.
+1. Reimporte com rotação 0 e **escala 1. Não use mais 1,137 e 1,114, nem empurre à mão.** Posição 0,0,0, a mesma origem da malha da cabeça. Se sair virado para trás, gire 180 no Z: o json não diz o sinal da frente e eu supus +Y.
 2. Faça o *Groom Binding* na malha que você mediu.
 
 | | tamanho contra a minha base | raiz fora do couro medido (metade / 95% dos fios) |
 |---|---|---|
-| Ela | 1,00 largura, 1,01 altura, 0,97 fundo | 0,5 mm / 2,0 mm |
-| Ele | 1,09 largura, 1,09 altura, 1,06 fundo | 0,6 mm / 2,5 mm |
+| Ela | 0,97 largura, 0,97 altura, 0,97 fundo | 0,5 mm / 1,8 mm |
+| Ele | 1,06 largura, 1,00 altura, 1,05 fundo | 0,5 mm / 1,9 mm |
 
-O medidor chutava a altura do olho; corrigi pelo perfil do rosto. Se a linha do cabelo ficar alta ou baixa na testa, me diga quantos milímetros. As fotos são da minha base, antes desse ajuste. O teste contra a roupa também foi feito nela: confira gola e ombro.
+A altura e o lugar do olho agora são os medidos no osso. Se a linha do cabelo ficar alta ou baixa na testa, me diga quantos milímetros. As fotos são da minha base, antes desse ajuste. O teste contra a roupa também foi feito nela: confira gola e ombro.
 
 ## Material
 | | melanina | vermelho | rugosidade seco / úmido |

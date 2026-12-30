@@ -20,7 +20,7 @@ def encaixe(arq):
         for i in range(24):
             for k in range(13): a=np.radians(i*15);e=b_[k];d=np.array([np.cos(e)*np.sin(a),np.sin(e),np.cos(e)*np.cos(a)]);t=U@d;p=(U*U).sum(1)-t*t;h=np.exp(-p/.18)*(t>0)*np.exp((t-t[(p<.6)&(t>0)].max() if ((p<.6)&(t>0)).any() else 0)*3);D[i,k]=(h*t).sum()/(h.sum()+1e-9)
         return D
-    f_=lambda q:np.nan_to_num(np.r_[((raio_(passa(Q0,q))-M)*w).ravel(),(q[:3]-1)*6,(q[0]-q[1])*4,q[3]*.6]);r=least_squares(f_,[1,1,1,0,-1.],diff_step=.004,loss='soft_l1',f_scale=.4,max_nfev=14);q=r.x;dl=M-raio_(passa(Q0,q));dl=np.where(np.isnan(dl),0,dl);dl[:,:2]*=.3;dl[4:9,:4]*=.2;dl[16:21,:4]*=.2;dl=np.clip(dl,-1.2,1.2);dl=(dl+dl[(-np.arange(24))%24])/2;dl=gaussian_filter(dl,(.7,.5),mode=('wrap','nearest'))
+    f_=lambda q:np.nan_to_num(np.r_[((raio_(passa(Q0,q))-M)*w).ravel(),(q[:3]-1)*6,(q[0]-q[1])*4,q[3]*(6. if 'FACIAL' in str(j.get('olho')) else .6)]);r=least_squares(f_,[1,1,1,0,-1.],diff_step=.004,loss='soft_l1',f_scale=.4,max_nfev=14);q=r.x;dl=M-raio_(passa(Q0,q));dl=np.where(np.isnan(dl),0,dl);dl[:,:2]*=.3;dl[4:9,:4]*=.2;dl[16:21,:4]*=.2;dl=np.clip(dl,-1.2,1.2);dl=(dl+dl[(-np.arange(24))%24])/2;dl=gaussian_filter(dl,(.7,.5),mode=('wrap','nearest'))
     print('encaixe: escala x %.3f y %.3f z %.3f | olho %.2f cm acima e %.2f cm à frente do palpite | sobra média %.2f cm'%(*q,np.abs(dl).mean()));return dict(q=q,dl=dl,C=C,passa=passa,olho=np.array([0,j['olho_z']+q[4-1]+0.,j['olho_frente']+q[4]]))
 def assenta(P,E):
     """quadro do olho estimado -> fio sobre o crânio medido, origem no olho de verdade"""
