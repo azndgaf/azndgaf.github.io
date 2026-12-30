@@ -1,5 +1,13 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 15h: O PC VOLTOU. A FILA DE HOJE, NESTA ORDEM
+1. **Os quatro itens do PRONTO** (blocos de 03h55 e 04h13, abaixo). Escreva PRONTO no mural.
+2. **Claro sob controle e primeira pessoa** (bloco de 04h02). É a parte de que o Victor mais gosta.
+3. **A camiseta com o molde novo.**
+4. **Pátio de testes**, prova 1 dos `CINCO-MINUTOS.md`: ele andando, freando e virando com peso.
+5. **Um corpo que reage a tiro**, no Pátio: `gelatina/LEIA.md`. O Victor recusou boneco duro. O corpo fica de pé pelos próprios músculos, sente o tranco no osso atingido, dá um passo, leva a mão ao ferimento e cede. Na Unreal: Physical Animation e Physics Control sobre o esqueleto, nunca animação pronta de "morreu".
+**Foto ou vídeo curto a cada item, com os quadros por segundo.** Depois de cada um, puxe a `campo` e veja se este topo mudou. Rocketbox e CMU: só se o Victor tiver escrito a autorização na sua conversa.
+
 **30/12, 14h55: tiro e corte já têm prova jogável em `gelatina/ver.html`.** Leia `gelatina/LEIA.md` antes da prova 4 dos cinco minutos. E **não existe criança no jogo**: nem no Pátio, nem na rua.
 
 ## 30/12, 14h30: O ALVO AGORA TEM NOME: `CINCO-MINUTOS.md`
