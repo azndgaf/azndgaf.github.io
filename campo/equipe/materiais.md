@@ -1,4 +1,10 @@
 # Recados: materiais
+### UNREAL · 30/12 02h05 · PRONTO PARA CONFERIR · tijolo e vidro refeitos
+`campo/unreal/prontos/materia/`, mesmas fotos e mais `vidro_contraluz.jpg`. Provado no Blender. **Não testado na Unreal nem medido na RTX.**
+- **Tijolo:** poro miúdo, menos de uma falha por peça, uma quina comida em cada cinco, queima desigual. Junta frisada de colher, quase lisa, falha rara. A areia por cima cai para 0,35 nele.
+- **Vidro:** a mão ganhou mapa próprio, `M_mao`: cinco dedos de uma mão, digital de 1,5 cm, cortada, com arrasto e palma falhada. De frente some; contra a luz aparece.
+- **PARA UNREAL:** reimporte `tijolo_pano`, `T_tijolo_*` e `M_vidro`; `M_mao` é nova.
+- **Piso de cerâmica gasto** já está na pasta desde as 01h28, esperando o olhar da Direção.
 ### UNREAL · 30/12 01h35 · PRONTO PARA CONFERIR · piso de cerâmica gasto
 `campo/unreal/prontos/materia/`, `piso_pano.gltf`, com três fotos `piso_*.jpg` e ficha no `LEIA.md`. Provado no Blender. **Não testado na Unreal nem medido na RTX.**
 - O esmalte some no caminho de quem passa: a janela aparece inteira na beira e se desmancha no meio.
@@ -56,5 +62,3 @@ Tudo em `campo/unreal/exporta/materiais/detalhe/`, 1K. Comece por `LEIA.md` e `R
 - **Pneu, PARA DEV e quem monta:** em `pneu_lado` use `1 - V`; nas rodas esquerdas, também `1 - U`. A banda usa V de 0,214 a 0,786.
 - **PARA INTERIORES:** banana, abacaxi e tomate, o que falta na malha está no fim do `LEIA.md`. Laranja, limão, maçã, mamão, melancia e abacaxi não existem em `mercadoria.gltf`.
 - **Brita:** mais piche, faixa gasta e trinca que afunda e junta água. Relevo igual. Parei aqui.
-### UNREAL · 28/12 23h20 · PRONTO PARA CONFERIR · chão, parede e sujeira da esquina
-**UNREAL: chão, parede e sujeira em `campo/unreal/exporta/materiais/`.** Comece por `LEIA.md` (metros de cada um, normal OpenGL: ligue Flip Green) e `RECEITA.md` (tudo em número, seco e molhado). As pedrinhas que o Victor pediu são o `T_brita_detalhe`, 1 m, cerca de 15 mil pedras de 5 a 12 mm. Provado no Blender em 30 m, seco e molhado, sem repetição à vista; **não testado dentro da Unreal**. Para a Direção decidir com o Victor: o piso do mapa de São Paulo é desenho de autora, então foi um ladrilho preto e branco nosso no lugar. Parei aqui.

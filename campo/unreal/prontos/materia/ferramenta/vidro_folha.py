@@ -1,15 +1,21 @@
 # Vidro de vitrine (0,80 x 0,60 m, 4 mm) e quatro folhas com espessura. python3 vidro_folha.py
-from base import *; import scipy.ndimage as nd
+import sys; from base import *; import scipy.ndimage as nd
+def mao(m=2048,l=.22):      # uma mão que empurrou o vidro: 0,11 mm por ponto; digital de 1,5 cm, cortada e arrastada. Dedos para cima
+    e=l/m; g=(np.arange(m)+.5)*e; X,Y=np.meshgrid(g,g); g1,g2,g3,g4=[grao(m,e,a,b,k) for k,(a,b) in enumerate(((.012,.04),(.003,.010),(.0007,.0018),(.0002,.0005)))]; T=np.zeros((m,m),f4)
+    def crista(p,q,s,tipo):      # laço, arco ou redemoinho; crista a cada 0,48 mm, que falha e bifurca
+        p=p+.0005*g1+.00016*g2; q=q+.0004*np.roll(g1,300,0); cx=.0010*s; up=np.hypot((p-cx)*1.12,(q+.0010)); lado=np.where(q<-.0010,up,np.abs(p-cx-.55*s*(q+.0010))*.92); arco=q+.0042*np.exp(-(p/.0042)**2); f_=lado if tipo==0 else arco if tipo==1 else np.hypot(p*1.25+.12*q,q*.82); return .5+.5*np.sin(f_/.00048*2*np.pi+.5*g2)
+    for x,y,w,rx,ry,tipo,forc,arr,cor_ in((.0600,.0520,-.20,.0066,.0088,0,.95,.006,(.8,-.5)),(.0835,.0400,-.06,.0070,.0092,2,1.,.011,(-.2,1.)),(.1060,.0425,.05,.0068,.0090,0,.85,.004,(.9,.3)),(.1270,.0580,.20,.0056,.0076,1,.55,.002,(-1.,-.2)),(.0235,.1130,-1.02,.0080,.0100,1,.75,.007,(.3,-1.))):
+        p=(X-x)*math.cos(w)+(Y-y)*math.sin(w); q=-(X-x)*math.sin(w)+(Y-y)*math.cos(w); el=np.hypot(p/rx,q/ry)+.10*g1+.05*g2; lin=(p*cor_[0]+q*cor_[1])/math.hypot(*cor_)/rx; press=ss(1.02,.72,el)*ss(.95,.45,lin+.18*g1); fa=ss(-1.5,-.2,g2+.5*g1+.6)*(.75+.25*ss(-1,1,g3)); d=press*crista(p,q,1 if x<.09 else -1,tipo)**1.6*fa; bor=.30*press*ss(-.6,1.2,g1); u=np.clip(q/arr,0,1); est=np.hypot(p/(rx*.8),0)+.12*g1; rast=(q>-.2*ry)*np.exp(-np.maximum(q-ry*.5,0)/arr)*ss(1.,.55,est)*ss(-.8,1.6,cv2.GaussianBlur(g3,(0,0),sigmaX=.8,sigmaY=22)*3)*(q<ry*.6+arr*3)*.45; T=np.maximum(T,forc*np.maximum(np.maximum(d,bor),rast))
+        q2=q-.0235; el2=np.hypot(p/(rx*.92),q2/.0072)+.16*g1; T=np.maximum(T,.38*forc*ss(1.,.6,el2)*ss(.1,1.3,g1+.5*g2+.4)*(.5+.5*np.sin((p*.25+q2)/.00055*2*np.pi*.9+g2))*(1 if x>.03 else 0))      # segunda junta do dedo, quase não encosta
+    pal=ss(1.05,.55,np.hypot((X-.075)/.026,(Y-.150)/.020)+.22*g1)+ss(1.05,.6,np.hypot((X-.112)/.018,(Y-.132)/.026)+.25*g1); pr=np.exp(-(np.abs(Y-.148-.25*(X-.08)+.0015*g1)/.0009)**2); T=np.maximum(T,np.clip(pal,0,1)*(1-.8*pr)*ss(-.5,1.7,g1+.6*g2)*(.55+.45*np.sin((X*.5+Y)/.00056*2*np.pi*.9+.8*g1))*.50); png('M_mao',u8(np.clip(T*(1+.10*g4),0,1)))
 def vidro():
     Lx,Ly=.8,.6; n,m=2048,1536; px=Lx/n; N=lambda e,s,o=4,g=.55,**k:ruido(n,Lx,e,s,o,g,m=m,**k); X,Y=np.meshgrid((np.arange(n)+.5)*px,(np.arange(m)+.5)*px); R=np.random.default_rng(3); a,b,c=N(.05,1),N(.006,2),N(.25,3); q=np.minimum(np.minimum(X,Lx-X),np.minimum(Y,Ly-Y)); f=np.zeros((m,n),f4)
-    def dedo(cx,cy,g,s=1.,k=1.):
-        nonlocal f; p=(X-cx)*math.cos(g)+(Y-cy)*math.sin(g); w=-(X-cx)*math.sin(g)+(Y-cy)*math.cos(g); e=np.hypot(p/.0078,w/.011)/s; f=np.maximum(f,k*ss(1.06,.80,e)*(.25+.75*(.5+.5*np.sin(np.hypot(p*1.2,w+.004*s)/.00050*np.pi/2*1.1+2.2*(a-.5)*2)))*ss(.12,.42,b+.35))
-    for i,(x,y,g) in enumerate(((.30,.25,-.35),(.326,.228,-.12),(.352,.226,.05),(.377,.240,.22),(.283,.300,-1.0))): dedo(x,y,g,k=.95)      # a mão que empurrou
-    f=np.maximum(f,.55*ss(1.1,.5,np.hypot((X-.338)/.040,(Y-.300)/.034)+.6*(a-.5))*(.5+.8*(b-.3)))
-    for x,y,g in((.58,.40,.5),(.605,.385,.9),(.14,.12,.2)): dedo(x,y,g,.95,.7)
     im=np.zeros((m,n),f4)
-    for k in range(80): r=.21+R.normal(0,.035); s=np.linspace(3.5+R.normal(0,.1),5.6+R.normal(0,.12),50); cv2.polylines(im,[np.round(np.stack([.46+r*np.cos(s),.52+r*np.sin(s)],1)/px*16).astype(np.int32)],False,float(R.uniform(.2,1)),1,cv2.LINE_AA,4)
-    f=np.clip(.10*c+.30*cv2.GaussianBlur(im,(0,0),1.1)*(1-.8*ss(.1,.5,f))+f,0,1); go=np.zeros((m,n),f4)
+    for z in range(4):      # quatro passadas de pano, cada uma com seu centro, tremida e falhada
+        cx,cy,r0,a0,a1,la=((.44,.62,.26,3.7,5.3,.030),(.52,.66,.24,3.9,5.7,.026),(.40,.58,.31,4.1,5.0,.034),(.60,.60,.20,3.5,5.1,.022))[z]; cam=np.zeros((m,n),f4); t=np.linspace(0,1,70); tre=nd.gaussian_filter1d(R.normal(0,1,170),14)[50:120]*.030
+        for k in range(34): r=r0+R.normal(0,la*.5); s_=np.linspace(a0+R.uniform(0,.5),a1-R.uniform(0,.5),70); p=r*(1+tre+.10*(t-.5)*(z%2-.5)+nd.gaussian_filter1d(R.normal(0,1,70),9)*.008); cv2.polylines(cam,[np.round(np.stack([cx+p*np.cos(s_),cy+p*.8*np.sin(s_)],1)/px*16).astype(np.int32)],False,float(R.uniform(.15,.8)),int(R.choice([1,1,2,3])),cv2.LINE_AA,4)
+        im=np.maximum(im*.8,cv2.GaussianBlur(cam,(0,0),1.5)*ss(.30,.75,.6*N(.06,40+z,3)+.4*N(.018,50+z,3)))
+    f=np.clip(.045*c+.30*im+f,0,1); go=np.zeros((m,n),f4)
     for x,y,r in zip(R.uniform(0,Lx,230),R.beta(2.5,1.5,230)*Ly,R.gamma(2.5,.0008,230)+.0005): e=np.hypot(X-x,Y-y)/r+.2*(b-.5); go=np.maximum(go,np.exp(-((e-.92)/.10)**2)*R.uniform(.3,1)+.12*(e<.9))
     can=np.exp(-np.hypot(np.minimum(X,Lx-X),Ly-Y)/.035); po=np.clip(ss(.022,.0,Ly-Y+.016*(a-.5))*.75+ss(.007,.0,q+.004*(b-.5))*.5+can*ss(.3,.7,a)*.9+.45*go+.05*N(.0012,9,1),0,1)
     co=np.zeros((m,n),f4)
@@ -48,4 +54,4 @@ def folhas():
         lado=np.array([(p1,p2) for p1,p2 in E if (p2,p1) not in E]); FF.append(np.stack([lado[:,0],lado[:,0]+k0,lado[:,1]+k0,lado[:,1]],-1)); UVv=np.stack([U,V],-1).reshape(-1,2); G.append(dict(nome=d['nome'],mat='folha',P=np.concatenate([A,B]),UV=np.concatenate([UVv,UVv]),F=np.concatenate(FF)))
         w_=np.linspace(0,2*np.pi,9); tt=np.linspace(0,1,14); cen=np.stack([.004*np.sin(tt*3),-.055*tt,-.020*tt**2],1); P=np.stack([cen[:,None,0]+(.0013+.0007*tt**4)[:,None]*np.cos(w_)[None],cen[:,None,1]+0*w_[None],cen[:,None,2]-.0004+(.0013+.0007*tt**4)[:,None]*np.sin(w_)[None]],-1); I=np.arange(14*9).reshape(14,9); u0=((i%2)+.5)/2; v0=((i//2)+.75)/2; G.append(dict(nome=d['nome'],mat='folha',P=P.reshape(-1,3),UV=np.stack([u0+0*P[...,0],v0+P[...,1]*.4],-1).reshape(-1,2),F=np.stack([I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]],-1).reshape(-1,4)))      # cabinho
     e=.12/k; textura('folha',C,H,Rg,0,e,e,ao=(.002,.0006),q=90); jpg('T_folha_luz',u8(Lz),88); gltf('folhas',G,{'folha':dict(dupla=True)})
-if __name__=='__main__': vidro(); folhas()
+if __name__=='__main__': mao(); vidro(); (folhas() if 'so_vidro' not in sys.argv else 0)

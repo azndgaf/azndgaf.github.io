@@ -58,7 +58,7 @@ Dois panos de 2,40 x 2,40 m, frente em +Z, que emendam na horizontal **um com o 
 - **Falta:** quina batida, que precisa da malha do canto de cada casa. Se a Obra quiser, faço uma quina de 2,40 m para encaixar.
 
 ## Tijolo e reboco cru
-`tijolo_pano.gltf` (164 mil triângulos) e `reboco_pano.gltf` (45 mil), 1,20 x 1,20 m, repetem nos dois sentidos. Massa espremida e quina comida estão **na malha**. Três mapas em UV 0 (`T_tijolo_*`, `T_reboco_cru_*`, 2K) mais a **areia** por cima, `T_areia_normal` e `T_areia_cor`, a cada 0,20 m: some o XY do normal com força 0,8 e multiplique a cor por 0,72 a 1,32. A areia serve a qualquer massa ou barro da cidade.
+`tijolo_pano.gltf` (164 mil triângulos) e `reboco_pano.gltf` (45 mil), 1,20 x 1,20 m, repetem nos dois sentidos. Quina gasta, junta frisada de colher e tijolo desnivelado estão **na malha**. Tijolo comum: poro miúdo, menos de uma falha por peça, queima desigual. Três mapas em UV 0 (`T_tijolo_*`, `T_reboco_cru_*`, 2K) mais a **areia** por cima, `T_areia_normal` e `T_areia_cor`, a cada 0,20 m: some o XY do normal com força 0,8 no reboco e **0,35 no tijolo**, e multiplique a cor por 0,72 a 1,32. A areia serve a qualquer massa ou barro da cidade.
 
 ## Madeira envernizada e inox
 Placas de 1,20 x 0,60 m com quina redonda: `madeira_tampo.gltf` (3 cm) e `inox_chapa.gltf` (1,5 mm, com solda, amassado e parafuso de fenda gasta).
@@ -67,7 +67,7 @@ Placas de 1,20 x 0,60 m com quina redonda: `madeira_tampo.gltf` (3 cm) e `inox_c
 - **Inox:** `T_inox_normal` guarda 3 vezes a inclinação: multiplique XY por 0,33. Fibra x 0,06. Anisotropia 0,45.
 
 ## Vidro e folha
-- **`vidro_chapa.gltf`**, 0,80 x 0,60 m, 4 mm, com ondinha e uma quina lascada. `M_vidro` R = dedo, pano e risco (rugosidade 0 a 0,42), G = poeira (branco fosco, 55%), B = cola de fita (72%). Verde só pela espessura: absorção na Unreal, ou pinte a borda de (0,25; 0,55; 0,42). Só aparece contra a luz, de propósito.
+- **`vidro_chapa.gltf`**, 0,80 x 0,60 m, 4 mm, com ondinha e uma quina lascada. `M_vidro` R = pano e risco (rugosidade 0 a 0,30), G = poeira (branco fosco, 55%), B = cola de fita (72%). Gordura espalha a luz para a frente: some 0,20 x R de translúcido claro, senão a mão não aparece contra a luz. Verde só pela espessura: absorção na Unreal, ou pinte a borda de (0,25; 0,55; 0,42). **A mão é um mapa à parte**, `M_mao` 2K, 0,22 x 0,22 m, dedos para cima, borda preta: some no R com `max`, onde alguém empurrou. Digital de 1,5 cm, cortada e arrastada. Uma ou duas por vitrine, giradas. Só aparece contra a luz, de propósito: veja `fotos/vidro_contraluz.jpg`.
 - **`folhas.gltf`**: `folha_larga`, `folha_nova`, `folha_velha`, `folha_comprida`, 34 mil triângulos cada, com espessura, avesso, cabinho e furo de bicho. Pé da folha no zero, ponta em +Y, frente em +Z. Material Two Sided Foliage: `T_folha_*` 2K, luz atravessando = cor x (1,9; 1,9; 0,8) x `T_folha_luz` x 0,55. São para o vaso que se olha de perto; longe, use as de vocês.
 
 ## Piso de cerâmica gasto
