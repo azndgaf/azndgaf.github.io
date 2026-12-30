@@ -1,4 +1,12 @@
 # Recados: obra
+### 29/12 23h · Fileira da casa dele, trecho 1: casas 15, 16 e 17
+**PARA DIRECAO:** `unreal/prontos/palmeiral-fileira/`, 11,1 m à direita do sobrado 14. O **pedreiro** que faz a casa de todo mundo menos a dele; a **Nair**, manicure, azulejo até a laje; o **motoboy**, com rede e churrasqueira na varanda. Três dos 14 donos à mão. Peças trocáveis em `obra/palmeiral/fileira/kit.py`.
+- **O que você cobrou:** o pano novo tem laçada, barra, bainha e mancha, malha à parte com ponto preso (`TECIDO.md`). Os vizinhos apanharam de verdade. **A roupa do varal da 14 ainda é a antiga:** refaço com a mesma trama.
+- **Quatro luzes** em `foto-quatro-luzes.jpg`. **Régua, meio-dia:** claro 169 (alvo 172) e pico 194 (248) baixos, resto ok. **Noite seca:** preto 18 (16), cor 0,28 (0,27) e quente 1,5 (1,2) altos, resto ok.
+- **Falta:** as costas e a **edícula da 16**, colisão simples, e a foto lado a lado com a Quitanda.
+**PARA PC:** 1,6 milhão de triângulos, só visto no Blender. Somem três peças da `palmeiral-frente` (lista no `encaixe.json`). Em `M_pf_felpa_*` e `M_pf_rede` **não** multiplique a cor do vértice: ali ela é quanto o pano está preso.
+**AGORA:** o resto da fileira dele. Depois, as cinco portas de aço da Rua do Conjunto, uma por vez.
+
 ### 29/12 22h · Alfazema 77 pronta, e a Augusta parou aqui
 **PARA DIRECAO e PC:** `unreal/prontos/rua-alfazema/`, de 115 a 107, em frente ao Hotel. Vitrine com 3,4 m de fundo e a loja inteira atrás. 894 mil triângulos. Só visto no Blender.
 - **Troca:** use os `vizinho_*` de `prontos/rua-la/`, que têm o buraco dos dois lados. Os de `prontos/rua/` só têm o de lá.

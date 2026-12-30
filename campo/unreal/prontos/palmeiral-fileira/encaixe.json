@@ -1,0 +1,251 @@
+{
+ "leia": "Mesma origem de prontos/palmeiral-frente (sobrado 14). Metros, eixos do glTF. Lotes 78, 79 e 80 de palmeiral/planta/conjunto.json.",
+ "lotes": {
+  "15": 3.625,
+  "16": 7.325,
+  "17": 11.025
+ },
+ "some_da_frente": [
+  "vizinho_direita",
+  "vizinhanca",
+  "chao"
+ ],
+ "troca": {
+  "chao_14": "o chao da frente do 14, seco e cortado no limite do lote"
+ },
+ "luzes": [
+  {
+   "nome": "lampada_15",
+   "pos": [
+    4.475,
+    2.24,
+    0.125
+   ],
+   "lumens": 700,
+   "kelvin": 4000,
+   "cor": [
+    1.0,
+    0.94,
+    0.84
+   ],
+   "raio_m": 0.03
+  },
+  {
+   "nome": "salao_16",
+   "pos": [
+    8.205,
+    1.92,
+    -1.0
+   ],
+   "lumens": 900,
+   "kelvin": 3500,
+   "cor": [
+    1.0,
+    0.9,
+    0.78
+   ],
+   "raio_m": 0.05
+  },
+  {
+   "nome": "janela_16_cima",
+   "pos": [
+    8.8,
+    4.99,
+    -0.55
+   ],
+   "lumens": 260,
+   "kelvin": 2900,
+   "cor": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "raio_m": 0.05
+  },
+  {
+   "nome": "tartaruga_17",
+   "pos": [
+    12.475,
+    2.36,
+    0.1
+   ],
+   "lumens": 620,
+   "kelvin": 5000,
+   "cor": [
+    0.94,
+    0.97,
+    1.0
+   ],
+   "raio_m": 0.045
+  },
+  {
+   "nome": "janela_17",
+   "pos": [
+    13.3,
+    1.9,
+    -0.6
+   ],
+   "lumens": 200,
+   "kelvin": 6500,
+   "cor": [
+    0.72,
+    0.84,
+    1.0
+   ],
+   "raio_m": 0.08
+  }
+ ],
+ "tecidos": {
+  "toalha_1": {
+   "tipo": "toalha",
+   "preso": [
+    [
+     9.688,
+     4.522,
+     0.52
+    ],
+    [
+     9.821,
+     4.515,
+     0.52
+    ],
+    [
+     9.931,
+     4.511,
+     0.52
+    ]
+   ],
+   "peso_kg": 0.061
+  },
+  "toalha_2": {
+   "tipo": "toalha",
+   "preso": [
+    [
+     10.046,
+     4.508,
+     0.52
+    ],
+    [
+     10.312,
+     4.506,
+     0.52
+    ]
+   ],
+   "peso_kg": 0.058
+  },
+  "toalha_3": {
+   "tipo": "toalha",
+   "preso": [
+    [
+     10.435,
+     4.509,
+     0.52
+    ],
+    [
+     10.683,
+     4.518,
+     0.52
+    ]
+   ],
+   "peso_kg": 0.063
+  },
+  "toalha_4": {
+   "tipo": "toalha",
+   "preso": [
+    [
+     9.859,
+     4.514,
+     0.35
+    ],
+    [
+     10.011,
+     4.509,
+     0.35
+    ],
+    [
+     10.14,
+     4.506,
+     0.35
+    ]
+   ],
+   "peso_kg": 0.065
+  },
+  "toalha_5": {
+   "tipo": "toalha",
+   "preso": [
+    [
+     10.272,
+     4.506,
+     0.35
+    ],
+    [
+     10.526,
+     4.511,
+     0.35
+    ]
+   ],
+   "peso_kg": 0.055
+  },
+  "toalha_6": {
+   "tipo": "toalha",
+   "preso": [
+    [
+     10.55,
+     4.512,
+     0.18
+    ],
+    [
+     10.749,
+     4.522,
+     0.18
+    ]
+   ],
+   "peso_kg": 0.041
+  },
+  "rede_17": {
+   "tipo": "rede",
+   "preso": [
+    [
+     11.735,
+     4.42,
+     0.1
+    ],
+    [
+     14.535,
+     4.42,
+     0.36
+    ]
+   ],
+   "peso_kg": 1.1
+  }
+ },
+ "esconderijo": [
+  {
+   "casa": 15,
+   "onde": "debaixo do saco de cimento de baixo, no estrado",
+   "pos": [
+    6.365,
+    0.12,
+    0.36
+   ]
+  },
+  {
+   "casa": 16,
+   "onde": "atras da plaquinha do salao",
+   "pos": [
+    9.945,
+    1.62,
+    2.61
+   ]
+  },
+  {
+   "casa": 17,
+   "onde": "dentro da churrasqueira, embaixo da grelha",
+   "pos": [
+    12.005,
+    3.36,
+    0.42
+   ]
+  }
+ ]
+}
