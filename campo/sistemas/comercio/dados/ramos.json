@@ -3204,6 +3204,73 @@
    "vende": [],
    "leva": 0.94,
    "itens_max": 3
+  },
+  "loja_de_tudo": {
+   "horas": {
+    "util": [
+     8.5,
+     19.5
+    ],
+    "sab": [
+     8.5,
+     18
+    ],
+    "dom": [
+     9,
+     14
+    ]
+   },
+   "fregueses": 140,
+   "curva": [
+    [
+     11,
+     0.8,
+     2
+    ],
+    [
+     17.5,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     8.5,
+     19.5
+    ],
+    [
+     "atendente",
+     2,
+     8.5,
+     19.5
+    ]
+   ],
+   "cabe": 16,
+   "crianca": 0.18,
+   "aqui": 0,
+   "fica": [
+    4,
+    14
+   ],
+   "paga": "antes",
+   "vivo": 0.35,
+   "troco": 80,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "caderno",
+    "detergente",
+    "sabonete",
+    "oculos_escuros"
+   ],
+   "roubo": "sim",
+   "leva": 0.9,
+   "itens_max": 3
   }
  }
 }

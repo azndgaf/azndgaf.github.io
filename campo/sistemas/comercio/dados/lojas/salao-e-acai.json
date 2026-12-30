@@ -1,0 +1,18 @@
+{
+ "id": "salao-e-acai",
+ "nome": "Salão & Açaí da Preta",
+ "ramo": "salao",
+ "bairro": "periferia",
+ "onde": "Rua do Conjunto, norte",
+ "dono": "Preta e a filha",
+ "detalhe": "Quem faz a unha ganha a colher.",
+ "nivel": -1,
+ "rua": "Rua do Conjunto",
+ "vivo": 0.35,
+ "vende": [
+  "corte_bairro",
+  "acai",
+  "creme_corpo"
+ ],
+ "nome_provisorio": true
+}

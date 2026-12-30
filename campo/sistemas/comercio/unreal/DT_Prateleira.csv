@@ -1,0 +1,72 @@
+---,Loja,Item,Nome,Preco,Vida,Vigor,Foco,Segundos,Anima
+bar-da-esquina-conjunto_cerveja_600,bar-da-esquina-conjunto,cerveja_600,"Cerveja pilsen, garrafa",11.4,3,6,0,30,gole
+bar-da-esquina-conjunto_cerveja_lata,bar-da-esquina-conjunto,cerveja_lata,"Cerveja pilsen em lata",5.1,2,4,0,14,gole
+bar-da-esquina-conjunto_cerveja_escura,bar-da-esquina-conjunto,cerveja_escura,"Cerveja escura, garrafa",13.9,4,8,0,30,gole
+bar-da-esquina-conjunto_pinga,bar-da-esquina-conjunto,pinga,"Dose de cachaça",5.6,0,2,3,4,gole
+bar-da-esquina-conjunto_energetico_plantao,bar-da-esquina-conjunto,energetico_plantao,"Energético Plantão",10.4,0,22,18,10,gole
+bar-da-esquina-conjunto_cigarro,bar-da-esquina-conjunto,cigarro,"Maço de cigarro",10,0,0,14,30,trago
+bar-da-esquina-conjunto_ovo_colorido,bar-da-esquina-conjunto,ovo_colorido,"Ovo colorido",3.3,4,6,0,6,mordida
+bar-da-esquina-conjunto_torresmo,bar-da-esquina-conjunto,torresmo,"Torresmo",11.8,4,12,0,10,mordida
+bar-da-esquina-conjunto_prato_feito,bar-da-esquina-conjunto,prato_feito,"Prato feito",35.9,26,28,4,40,garfo
+bar-da-esquina-conjunto_refrigerante_lata,bar-da-esquina-conjunto,refrigerante_lata,"Refrigerante em lata",4.4,0,8,3,9,gole
+bar-da-esquina-conjunto_ficha_sinuca,bar-da-esquina-conjunto,ficha_sinuca,"Ficha de sinuca",3.3,0,0,0,0,
+barbearia-do-conjunto_corte_bairro,barbearia-do-conjunto,corte_bairro,"Corte de cabelo",36.9,0,0,0,0,
+barbearia-do-conjunto_barba,barbearia-do-conjunto,barba,"Barba",28,0,0,0,0,
+borracharia-do-gordo_remendo_pneu,borracharia-do-gordo,remendo_pneu,"Remendo de pneu",30.9,0,0,0,0,
+borracharia-do-gordo_pneu_novo,borracharia-do-gordo,pneu_novo,"Pneu montado",341,0,0,0,0,
+farmacia-anchieta-conjunto_tira_zica,farmacia-anchieta-conjunto,tira_zica,"Tira-Zica",15.12,30,0,0,20,comprimido
+farmacia-anchieta-conjunto_curativo,farmacia-anchieta-conjunto,curativo,"Curativo Remendo",12.3,22,0,0,8,
+farmacia-anchieta-conjunto_soro,farmacia-anchieta-conjunto,soro,"Soro",6.32,10,14,0,14,gole
+farmacia-anchieta-conjunto_vitamina,farmacia-anchieta-conjunto,vitamina,"Vitamina",23.92,6,14,6,6,comprimido
+farmacia-anchieta-conjunto_isotonico,farmacia-anchieta-conjunto,isotonico,"Isotônico",7.92,4,22,2,9,gole
+farmacia-anchieta-conjunto_agua_500,farmacia-anchieta-conjunto,agua_500,"Água",3.8,3,8,1,6,gole
+farmacia-anchieta-conjunto_creme_dental,farmacia-anchieta-conjunto,creme_dental,"Creme dental, 90 g",4.8,0,0,0,0,
+farmacia-anchieta-conjunto_sabonete,farmacia-anchieta-conjunto,sabonete,"Sabonete, 90 g",1.81,0,0,0,0,
+farmacia-anchieta-conjunto_desodorante,farmacia-anchieta-conjunto,desodorante,"Desodorante spray, 90 ml",10.1,0,0,0,0,
+farmacia-anchieta-conjunto_absorvente,farmacia-anchieta-conjunto,absorvente,"Absorvente, 10 unidades",5.3,0,0,0,0,
+farmacia-anchieta-conjunto_papel_higienico,farmacia-anchieta-conjunto,papel_higienico,"Papel higiênico, 4 rolos",6.5,0,0,0,0,
+loja-de-tudo-conjunto_caderno,loja-de-tudo-conjunto,caderno,"Caderno e caneta",19.9,0,0,0,0,
+loja-de-tudo-conjunto_detergente,loja-de-tudo-conjunto,detergente,"Detergente, 500 ml",2.1,0,0,0,0,
+loja-de-tudo-conjunto_sabonete,loja-de-tudo-conjunto,sabonete,"Sabonete, 90 g",1.9,0,0,0,0,
+loja-de-tudo-conjunto_oculos_escuros,loja-de-tudo-conjunto,oculos_escuros,"Óculos escuros",96,0,0,0,0,
+mercadinho-palmeiral_arroz_5kg,mercadinho-palmeiral,arroz_5kg,"Arroz, 5 kg",18.8,0,0,0,0,
+mercadinho-palmeiral_feijao_kg,mercadinho-palmeiral,feijao_kg,"Feijão carioca, 1 kg",7.5,0,0,0,0,
+mercadinho-palmeiral_leite_litro,mercadinho-palmeiral,leite_litro,"Leite, 1 litro",5.2,0,0,0,0,
+mercadinho-palmeiral_ovos_duzia,mercadinho-palmeiral,ovos_duzia,"Ovos brancos, dúzia",9.1,0,0,0,0,
+mercadinho-palmeiral_banana_duzia,mercadinho-palmeiral,banana_duzia,"Bananas",10.71,5,10,0,8,mordida
+mercadinho-palmeiral_tomate_kg,mercadinho-palmeiral,tomate_kg,"Tomate",17.3,0,0,0,0,
+mercadinho-palmeiral_pao_de_forma,mercadinho-palmeiral,pao_de_forma,"Pão de forma, 500 g",6.1,0,0,0,0,
+mercadinho-palmeiral_biscoito_recheado,mercadinho-palmeiral,biscoito_recheado,"Biscoito recheado",2.52,2,8,0,10,mordida
+mercadinho-palmeiral_refrigerante_2l,mercadinho-palmeiral,refrigerante_2l,"Refrigerante, 2 litros",11,0,0,0,0,
+mercadinho-palmeiral_refrigerante_lata,mercadinho-palmeiral,refrigerante_lata,"Refrigerante em lata",4.4,0,8,3,9,gole
+mercadinho-palmeiral_cerveja_lata,mercadinho-palmeiral,cerveja_lata,"Cerveja pilsen em lata",5.2,2,4,0,14,gole
+mercadinho-palmeiral_agua_500,mercadinho-palmeiral,agua_500,"Água",3.6,3,8,1,6,gole
+mercadinho-palmeiral_detergente,mercadinho-palmeiral,detergente,"Detergente, 500 ml",2.1,0,0,0,0,
+mercadinho-palmeiral_papel_higienico,mercadinho-palmeiral,papel_higienico,"Papel higiênico, 4 rolos",6.4,0,0,0,0,
+mercadinho-palmeiral_sabonete,mercadinho-palmeiral,sabonete,"Sabonete, 90 g",1.9,0,0,0,0,
+padaria-do-conjunto_pao_frances_kg,padaria-do-conjunto,pao_frances_kg,"Pão francês",23.91,0,0,0,0,
+padaria-do-conjunto_pao_na_chapa,padaria-do-conjunto,pao_na_chapa,"Pão na chapa",6.8,6,8,0,14,mordida
+padaria-do-conjunto_pao_de_queijo,padaria-do-conjunto,pao_de_queijo,"Pão de queijo",9.4,4,8,0,8,mordida
+padaria-do-conjunto_misto_quente,padaria-do-conjunto,misto_quente,"Misto quente",21.05,10,12,0,16,mordida
+padaria-do-conjunto_americano,padaria-do-conjunto,americano,"Americano",18.9,14,16,0,20,mordida
+padaria-do-conjunto_mortadela,padaria-do-conjunto,mortadela,"Sanduíche de mortadela",21.16,14,18,0,20,mordida
+padaria-do-conjunto_coxinha,padaria-do-conjunto,coxinha,"Coxinha",7,6,10,0,10,mordida
+padaria-do-conjunto_bauru,padaria-do-conjunto,bauru,"Bauru",22.97,12,14,0,18,mordida
+padaria-do-conjunto_cafe_coado,padaria-do-conjunto,cafe_coado,"Café coado",6,0,4,10,8,gole
+padaria-do-conjunto_cafe_expresso,padaria-do-conjunto,cafe_expresso,"Expresso",8,0,4,13,6,gole
+padaria-do-conjunto_pingado,padaria-do-conjunto,pingado,"Pingado",9.5,2,5,8,9,gole
+padaria-do-conjunto_suco_laranja,padaria-do-conjunto,suco_laranja,"Suco de laranja",15.2,6,8,2,10,gole
+padaria-do-conjunto_refrigerante_lata,padaria-do-conjunto,refrigerante_lata,"Refrigerante em lata",4.33,0,8,3,9,gole
+padaria-do-conjunto_cigarro,padaria-do-conjunto,cigarro,"Maço de cigarro",9.7,0,0,14,30,trago
+padaria-do-conjunto_sonho_kg,padaria-do-conjunto,sonho_kg,"Sonho",68.9,0,0,0,0,
+quintal-do-ticao_tatuagem_ticao,quintal-do-ticao,tatuagem_ticao,"Tatuagem do Tição",150,0,0,0,0,
+salao-e-acai_corte_bairro,salao-e-acai,corte_bairro,"Corte de cabelo",36.9,0,0,0,0,
+salao-e-acai_acai,salao-e-acai,acai,"Açaí na tigela",19.9,8,20,4,22,colher
+salao-e-acai_creme_corpo,salao-e-acai,creme_corpo,"Creme para o corpo, 250 g",119.9,0,0,0,0,
+tabacaria-do-beco_narguile,tabacaria-do-beco,narguile,"Sessão de narguilé",44,0,-4,10,90,trago
+tabacaria-do-beco_seda,tabacaria-do-beco,seda,"Seda",4,0,0,0,0,
+tabacaria-do-beco_energetico_plantao,tabacaria-do-beco,energetico_plantao,"Energético Plantão",10.5,0,22,18,10,gole
+tabacaria-do-beco_energetico_2,tabacaria-do-beco,energetico_2,"Energético em lata alta",12.9,0,28,14,12,gole
+tabacaria-do-beco_cigarro,tabacaria-do-beco,cigarro,"Maço de cigarro",9.8,0,0,14,30,trago
+tabacaria-do-beco_cerveja_lata,tabacaria-do-beco,cerveja_lata,"Cerveja pilsen em lata",5,2,4,0,14,gole
+tabacaria-do-beco_refrigerante_lata,tabacaria-do-beco,refrigerante_lata,"Refrigerante em lata",4.4,0,8,3,9,gole

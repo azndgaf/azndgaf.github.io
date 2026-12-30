@@ -3,9 +3,10 @@
  "nome": "Tabacaria do Beco",
  "ramo": "tabacaria",
  "bairro": "periferia",
- "onde": "quebrada, 1 de 3",
+ "onde": "Rua do Conjunto, sul",
  "dono": "Juninho, 26",
  "detalhe": "A caixa de som é do primo.",
  "nome_provisorio": true,
- "nivel": -1
+ "nivel": -1,
+ "rua": "Rua do Conjunto"
 }

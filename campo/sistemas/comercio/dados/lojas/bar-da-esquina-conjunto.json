@@ -1,0 +1,47 @@
+{
+ "id": "bar-da-esquina-conjunto",
+ "nome": "Bar do Zelão",
+ "ramo": "boteco",
+ "bairro": "periferia",
+ "onde": "Rua do Conjunto com a Teotônio, norte",
+ "dono": "Zelão, 58",
+ "detalhe": "A mesa de sinuca pende para a avenida, e só os de casa sabem.",
+ "nivel": -1,
+ "rua": "Rua do Conjunto",
+ "nome_provisorio": true,
+ "habitues": [
+  {
+   "quem": "a dupla da sinuca",
+   "hora": 19,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "cerveja_600",
+    "ficha_sinuca"
+   ],
+   "fica": 120,
+   "faz": "sinuca"
+  },
+  {
+   "quem": "motorista de ônibus depois do turno",
+   "hora": 15.5,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "prato_feito"
+   ],
+   "fica": 35,
+   "faz": "jornal"
+  }
+ ]
+}

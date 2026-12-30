@@ -1,0 +1,12 @@
+{
+ "id": "loja-de-tudo-conjunto",
+ "nome": "Tem de Tudo",
+ "ramo": "loja_de_tudo",
+ "bairro": "periferia",
+ "onde": "Rua do Conjunto, sul",
+ "dono": "Seu Chico e a nora",
+ "detalhe": "Tem mesmo. É só esperar ele achar.",
+ "nivel": -1,
+ "rua": "Rua do Conjunto",
+ "nome_provisorio": true
+}

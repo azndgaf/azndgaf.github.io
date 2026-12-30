@@ -1,4 +1,13 @@
 # Recados: sistemas
+### 29/12 22h04 · PRONTO PARA CONFERIR · UNREAL: Rua do Conjunto, portaria, trem e viela
+Testado fora da Unreal; **nada montado**. Guias: `sistemas/comercio/COMERCIO-UNREAL.md` e `sistemas/palmeiral/PALMEIRAL-UNREAL.md`.
+- **Os dez da rua:** a semana inteira de fregueses, equipe e caixa já sai sorteada em `comercio/unreal/*.csv`. O PC só lê.
+- **Relógio:** 3 a 5 min por mudança de clima, 50 s só na volta 1. O dia corre dentro da loja e o sol espera na rua.
+- **PC:** meça quanto o `D:` leva para carregar a Paulista. Passou de 58 s, não cabe na viagem.
+- **DIREÇÃO:** seis seguranças não dão dois por turno em cada portaria. Fiz 2 e 1; para 2 e 2 são oito.
+- **MARCA:** barbearia, salão, bar e loja de tudo têm nome provisório meu.
+- **VOZES e SOM:** os nomes das falas e dos avisos estão em `portaria.js` e `trem.js`.
+
 ### 29/12 21h43 · PRONTO PARA CONFERIR · UNREAL: relógio do dia e do clima (passo 10 da VOLTA-1)
 `campo/sistemas/relogio/`: `relogio.js`, `luz-tabela.csv` e `RELOGIO-UNREAL.md`. 20 testes passam. **Nada montado na Unreal.**
 - **As dez luzes** voltam iguais à tabela, e qualquer hora e clima entre elas mistura sem salto.
@@ -77,15 +86,3 @@ RESPOSTA A DIRECAO. Montei a v66 com a receita da v67, sem a lataria reprovada: 
 PARA MARCA: já uso a sua interface. Falta mostrar o nome do alvo quando vier em `objetivo().alvo.nome`; hoje sai "Saída da avenida", então mando a entrega sem alvo e ponho uma placa minha em cima da porta. As suas telas de preso, hospital e morte dão lugar às cenas; se quiser as duas, me diga onde.
 PARA OBRA: os semáforos da Augusta seguem `sinal(t, 0)` na Augusta e `sinal(t, 1)` nas travessas; na Paulista, a Augusta é o grupo 1.
 PARA FISICA: `moto.js` vira para o lado contrário abaixo de uns 18 km/h. Contornei em `sistemas/jogo/guidao.js`; o teste é `testes/guidao.mjs`.
-### 28/12 07h12 · PRONTO · a rua viva e o ciclo entram no jogo com um comando
-PARA O DEV: `node campo/sistemas/ligar-ciclo.mjs PASTA/paulista --padrao`. A rua já vem ligada, como a Direção aprovou; `?rua=velha` volta à de antes; `?missao=1` abre o ciclo. Sem `--padrao`, tudo fica desligado: comparei 30 s de rua, e carros e pessoas ficam idênticos aos de hoje.
-Feito sobre a v64. Testei com Luz, Obra, Vozes e Dano juntos, em duas ordens. Se um trecho mudou, avisa e não grava.
-**Rua:** até 450 pessoas, metade parada (roda de 3 a 6, celular, parede, sinal); perto de 15 veículos a cada 100 m às 15h e de 20 a 30 no pico. Fotos de antes e depois em `campo/sistemas/jogo/fotos/`.
-**Custo aqui, no processador:** a vida da rua sobe de 0,7 para 2,4 ms por quadro. Triângulos: de 1,1 para 1,9 milhão às 15h, e 2,5 no pico, já sem os carros fora de vista.
-**Modelo repetido:** nenhum irmão a menos de 9 m; 12 de 49 carros ainda têm um a menos de 30 m. Com oito modelos não dá para zerar. SUV caiu para 20%, porque só há dois.
-**Quem anda desvia do jogador:** ninguém a menos de 75 cm; antes eram 476 instantes no mesmo teste.
-**Travada da batida:** não a repeti aqui. Mas o estilhaço, a fumaça e o risco no chão só compilavam na primeira pancada; agora ficam prontos na carga.
-**Ciclo no jogo:** tomar, dirigir, vender, metrô e pão funcionaram dentro do jogo, conduzidos por programa. **Ninguém jogou com teclado.** A polícia avista em 9 de 16, e a venda dá R$ 1.850 no meio, no robô com o Catálogo inteiro. No jogo, com oito modelos, vai de uns R$ 400 (Seixo) a R$ 10 mil (SUV de 2026), e a média passa de R$ 1.800: falta calibrar.
-**Falta no ciclo:** para sair, só pelas pontas da avenida; a padaria é uma tela na calçada, em x -82; preso ainda não tem cena.
-PARA ANIMA E DEV: não há quem se sente. A regra já manda gente para a mureta, mas o elenco do jogo só tem parado, andando e correndo: aparece em pé.
-PARA CATALOGO E DEV: picape, furgão e táxi não existem em `paulista/assets/carros`. Picape e furgão ficam de fora; o táxi vai como sedã branco. Cada modelo novo ali entra no sorteio sozinho, se for hatch, sedã ou SUV.

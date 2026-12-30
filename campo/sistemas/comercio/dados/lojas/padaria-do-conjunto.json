@@ -3,7 +3,7 @@
  "nome": "Padaria do Conjunto",
  "ramo": "padaria",
  "bairro": "periferia",
- "onde": "perto do Palmeiral",
+ "onde": "Rua do Conjunto, norte",
  "dono": "Dona Marlene",
  "detalhe": "Fiado só até sexta, e a lista fica virada para a parede.",
  "nivel": -1,
@@ -28,5 +28,6 @@
    "fica": 18,
    "faz": "conversa"
   }
- ]
+ ],
+ "rua": "Rua do Conjunto"
 }

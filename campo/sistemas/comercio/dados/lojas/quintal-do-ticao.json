@@ -3,11 +3,12 @@
  "nome": "Quintal do Tição",
  "ramo": "tatuagem",
  "bairro": "periferia",
- "onde": "fundos de uma casa, perto do Palmeiral",
+ "onde": "Rua do Conjunto, sul, corredor até os fundos da casa",
  "dono": "Tição",
  "detalhe": "Metade da agenda é nome de filho e de avó.",
  "vende": [
   "tatuagem_ticao"
  ],
- "vivo": 0.5
+ "vivo": 0.5,
+ "rua": "Rua do Conjunto"
 }

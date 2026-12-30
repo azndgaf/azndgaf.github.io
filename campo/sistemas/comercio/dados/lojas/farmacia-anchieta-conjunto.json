@@ -1,0 +1,27 @@
+{
+ "id": "farmacia-anchieta-conjunto",
+ "nome": "Farmácia Anchieta",
+ "ramo": "farmacia",
+ "bairro": "periferia",
+ "onde": "Rua do Conjunto, norte",
+ "dono": "Dona Ivete abriu esta primeiro, em 1991; quem toca é a irmã, Neusa",
+ "detalhe": "O caderno de pressão do bairro inteiro está atrás do balcão.",
+ "nivel": -1,
+ "rua": "Rua do Conjunto",
+ "vivo": 0.25,
+ "fregueses": 150,
+ "habitues": [
+  {
+   "quem": "três vizinhas, pressão às quartas",
+   "hora": 9,
+   "dias": [
+    3
+   ],
+   "compra": [
+    "sabonete"
+   ],
+   "fica": 25,
+   "faz": "conversa"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "barbearia-do-conjunto",
+ "nome": "Barbearia do Conjunto",
+ "ramo": "barbearia",
+ "bairro": "periferia",
+ "onde": "Rua do Conjunto, norte",
+ "dono": "Leandro, 29",
+ "detalhe": "Sábado tem fila até a calçada e som na janela.",
+ "nivel": -1,
+ "rua": "Rua do Conjunto",
+ "vivo": 0.4,
+ "nome_provisorio": true
+}

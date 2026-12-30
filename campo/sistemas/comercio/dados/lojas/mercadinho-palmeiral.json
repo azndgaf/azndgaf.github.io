@@ -3,9 +3,10 @@
  "nome": "Mercadinho do Palmeiral",
  "ramo": "mercado",
  "bairro": "periferia",
- "onde": "entrada do Palmeiral",
+ "onde": "Rua do Conjunto, sul, com caixa eletrônico",
  "dono": "Seu Bené",
  "detalhe": "O freezer de sorvete é a sala de visita da rua.",
  "nivel": -1,
- "vivo": 0.35
+ "vivo": 0.35,
+ "rua": "Rua do Conjunto"
 }
