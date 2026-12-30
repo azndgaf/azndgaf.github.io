@@ -31,7 +31,7 @@ def pilha_(q):
     u, v, w = X(q); hu = .101 + .024 * np.clip((v + .155) / .31, 0, 1); return ext(rmax(rmax(np.abs(u) - hu, np.abs(v) - .157, .020), (np.abs(u) + np.abs(v) - (hu + .157 - .045)) * .7071, .006), w + .35 * u * u, -.12, 0, .006)
 CUB = lambda u, v, f=0.: oct2(u, v + .110, .078 + f, .030 + f, .022, .006)
 def pilha(p):
-    u, v, w = X(p); d = pilha_(p); d = np.maximum(d, -ext(cx2(u, v - .046, .0922, .0262, .002), w, -.05, .1)); d = np.maximum(d, -ext(oct2(u, v + .029, .097, .032, .020, .003), w, -.0042, .1))
+    u, v, w = X(p); d = pilha_(p); d = np.maximum(d, -ext(cx2(u, v - .046, .0922, .0262, .002), w, -.064, .1)); d = np.maximum(d, -ext(oct2(u, v + .029, .097, .032, .020, .003), w, -.0042, .1))
     for s in (-1, 1): d = np.maximum(d, -ext(oct2(u - s * .066, v - .112, DA + .0028, DB + .0028, .026, .003), w, -.056, .1))
     d = np.maximum(d, -ext(cx2(u, v - .112, .0148, .0118, .002), w, -.02, .1)); c = ext(CUB(u, v), w, -.066, .1); d = smax(d, -c, .004); return d
 # ---- porta-luvas

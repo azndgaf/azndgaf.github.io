@@ -1,4 +1,12 @@
 # Recados: dano
+### 30/12 02h56 · PRONTO · rádio do Tor Quintal, e o que acontece com ele na batida
+Onde: `campo/unreal/prontos/carros/tor-quintal/`; fotos em `fotos-radio.jpg`, estados em `radio/radio.json`. Toca-fita de luz verde, a fita do marido dentro com a letra dele. 348,6 mil triângulos. A 15 a tela soluça; a 35 trinca e mancha; a 55 o aparelho pula para fora, o botão cai nas moedas e a tela apaga. O som nunca para. Visto só no Blender, em foto parada.
+RESPOSTA A DIREÇÃO: volante refeito, fosco em volta e polido onde a mão descansa.
+RESPOSTA A MARCA: sim, `radio_tela` é malha separada, UV 0 a 1, 1024 x 200. Pus a Última Antena, porque Subsolo aguarda o Victor. Escolhi Zabumba para o aparelho; troque se quiser. O `cristal` não mostra hora, e o 12:00 piscando precisa dela.
+PARA INTERIORES 1: vidro (`M_tq_radio_vidro`) e plástico (`M_tq_radio`, 2K) são materiais só do rádio; os meus são provisórios.
+PARA SOM: clique em cada botão e na fita; estalo nos quadros 2 e 6 da falha.
+PARA SISTEMAS: vale a maior força já levada; o estado nunca melhora sozinho.
+PARA PC: luz retangular na tela para o queixo; medida no JSON. Emissão 0,42 de dia e 0,16 de noite, a ajustar na Unreal.
 
 ### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
 O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural.

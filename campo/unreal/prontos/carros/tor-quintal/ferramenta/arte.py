@@ -39,12 +39,14 @@ def quadro_():
     for j, (s, c) in enumerate((('oleo', (120, 26, 16, 255)), ('bateria', (120, 26, 16, 255)), ('freio', (235, 52, 24, 255)), ('motor', (245, 150, 20, 255)), ('cinto', (120, 26, 16, 255)), ('nevoa', (40, 90, 40, 255)))): simb(d, s, cx + (-70 + 28 * j) * k + (0 if j < 3 else 0), cy + 48 * k, 3.3 * k, c)
     [txt(d, cx + s * 56 * k, cy - 38 * k, t, f('semi', 8 * k), (30, 70, 34, 255)) for s, t in ((-1, '«'), (1, '»'))]; txt(d, cx + 93 * k, cy - 43 * k, 'TOR', f('semi', 4 * k), (150, 152, 150, 255)); guarda('quadro', i)
 def radio_():
-    k = 16; W, H = 182 * k, 52 * k; i, d = nova(W, H); X = lambda x: (x + 91) * k; Y = lambda y: (26 - y) * k
-    txt(d, X(-66), Y(20.6), 'ZABUMBA', f('semi', 4.6 * k), (205, 206, 204, 255)); txt(d, X(74), Y(-20.8), 'MP3 · USB · 4 x 45 W', f('med', 2.5 * k), (150, 150, 148, 255)); txt(d, X(-66), Y(-21), 'VOL', f('med', 2.7 * k), (170, 170, 168, 255))
-    for j in range(6): txt(d, X(-25 + 15.2 * j), Y(-13.3), str(j + 1), f('semi', 4 * k), (190, 192, 190, 255))
-    for x, s in ((-41, 'AM/FM'), (72, '|<<'), (85, '>>|')): txt(d, X(x), Y(6 if x < 0 else 4), s, f('semi', 2.7 * k), (200, 200, 198, 255))
-    txt(d, X(-41), Y(-3), 'MUDO', f('semi', 2.6 * k), (200, 200, 198, 255)); guarda('radio', i)
-    W, H = 88 * k, 17 * k; i, d = nova(W, H, (14, 30, 46, 255)); txt(d, 30 * k, 8.2 * k, '98.1', f('monob', 13 * k), (120, 220, 255, 255)); txt(d, 55 * k, 5 * k, 'FM 2', f('monob', 4.4 * k), (120, 220, 255, 255)); txt(d, 74 * k, 11.2 * k, '05:48', f('monob', 5.4 * k), (120, 220, 255, 255)); [d.rectangle([(53 + j * 2.2) * k, (14 - h) * k, (54.6 + j * 2.2) * k, 14 * k], fill=(120, 220, 255, 255)) for j, h in enumerate((2, 4, 5, 3, 1.5))]; txt(d, 10 * k, 5 * k, 'ST', f('monob', 4 * k), (120, 220, 255, 255)); guarda('visor', i)
+    k = 20; W, H = 182 * k, 52 * k; i, d = nova(W, H); X = lambda x: (x + 91) * k; Y = lambda y: (26 - y) * k; c = (214, 226, 216, 255)
+    txt(d, X(-70.5), Y(20.4), 'ZABUMBA', f('semi', 4.7 * k), c); txt(d, X(-70.5), Y(-22.6), 'VOLUME', f('med', 2.3 * k), c); d.line([(X(-81), Y(16.9)), (X(-60), Y(16.9))], c, 5); [txt(d, X(-70.5 + s * 17.6), Y(-14.5), t, f('med', 2.1 * k), c) for s, t in ((-.62, 'GRAVE'), (.62, ' AGUDO'))] if False else None
+    for j in range(6): txt(d, X(-39 + 15.6 * j), Y(-19.2), str(j + 1), f('semi', 4.3 * k), c)
+    x, y = X(70.5), Y(16.9); d.polygon([(x - 1.9 * k, y + .3 * k), (x + 1.9 * k, y + .3 * k), (x, y - 1.7 * k)], fill=c); d.rectangle([x - 1.9 * k, y + 1.0 * k, x + 1.9 * k, y + 1.7 * k], fill=c)
+    for s in (-1, 1):
+        for q in (0, 1.9): x, y = X(70.5 + s * (9.2 + q)), Y(4.5); d.polygon([(x, y - 1.35 * k), (x, y + 1.35 * k), (x + s * 1.9 * k, y)], fill=c)
+    txt(d, X(70.5), Y(4.5), 'BUSCA', f('semi', 2.6 * k), c); txt(d, X(70.5), Y(-7.9), 'LADO A/B', f('semi', 2.7 * k), c); txt(d, X(62.2), Y(-19.2), 'AM/FM', f('semi', 2.6 * k), c); txt(d, X(78.8), Y(-19.2), 'MUDO', f('semi', 2.6 * k), c); guarda('radio', i)
+    k = 34; W, H = 80 * k, int(7.6 * k); i, d = nova(W, H, (232, 224, 200, 255)); d.rectangle([0, 0, W, int(.75 * k)], fill=(176, 62, 44, 255)); d.line([(2 * k, 6.5 * k), (78 * k, 6.5 * k)], (150, 160, 170, 255), 4); txt(d, 3.2 * k, 3.8 * k, 'A', f('semi', 4.4 * k), (176, 62, 44, 255)); txt(d, 43 * k, 3.75 * k, 'pra Dirce  -  baile de 94', f('gochi', 6.2 * k), (30, 42, 110, 255)); guarda('fita_marido', i)
 def clima():
     k = 14; W, H = 194 * k, 64 * k; i, d = nova(W, H); c = (225, 226, 222, 255)
     for x in (-64, 0, 64):

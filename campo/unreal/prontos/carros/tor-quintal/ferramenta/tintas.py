@@ -14,7 +14,7 @@ def carimba(d, p, n, c, h, r, me, lz):
     # simbolo so some onde o dedo passa
     c = c.copy(); c[m] = mix(c[m], cc, a) if not d.get('papel') else c[m] * cc / .86
     if d.get('rel'): h = h.copy(); h[m] += a * d['rel']; r = r.copy(); r[m] = r[m] * (1 - a) + .32 * a
-    if d.get('brilho') and d['brilho'] >= 1: lz = lz.copy(); lz[m] = np.maximum(lz[m], cc * a[:, None] * .5 * (cc.max(1, keepdims=True) > .02))
+    if d.get('brilho') and d['brilho'] >= 1: lz = lz.copy(); lz[m] = np.maximum(lz[m], (C(*d['luz']) if d.get('luz') else cc) * a[:, None] * .5 * (cc.max(1, keepdims=True) > .02))
     return c, h, r, me, lz
 def grao(p, tam=.0011, f=.045, sem=3): k = celula(p, tam, sem); return f * (sg(.0, .22, k[:, 1] - k[:, 0]) - .6 + .3 * k[:, 2])
 def poeira(E, forca=1., sem=9):
@@ -107,14 +107,14 @@ def pele(q, E):
     if m in ('plastico_miudo', 'plastico_pad'):
         E['calmo'] = m == 'plastico_pad'
         c, h, r, me = plast(E, (.026, .0265, .028), gr=.0007, fg=.018 if m == 'plastico_miudo' else .05, rug=.50, po=.75 if m == 'plastico_miudo' else .06, gasto=.6 if m == 'plastico_miudo' else 0, sem=11 + len(q['nome']) % 7)
-        if q['nome'].startswith('clima_') and q['nome'] not in ('clima_ac', 'clima_recircula') or q['nome'] in ('luz_botao', 'radio_volume'): ri = (np.abs(p[:, 0]) < .0009) * (p[:, 1] > .006) * (E['n'][:, 2] > .5); c = mix(c, C(.80, .79, .75), ri * .9)
+        if q['nome'].startswith('clima_') and q['nome'] not in ('clima_ac', 'clima_recircula') or q['nome'] in ('luz_botao',): ri = (np.abs(p[:, 0]) < .0009) * (p[:, 1] > .006) * (E['n'][:, 2] > .5); c = mix(c, C(.80, .79, .75), ri * .9)
         if m == 'plastico_pad': u, v = p[:, 0], p[:, 1]; k = sg(.02, .06, v + .3 * np.abs(u)); r = r - .06 * k; c = mix(c, c * 1.4 + .01, .25 * k)
         if q['nome'].startswith('difusor'): fr = np.clip(sg(.15, .6, E['conc']) + .8 * sg(.55, .25, E['ao']) + .5 * sg(.3, .9, E['nw'][:, 2]), 0, 1) * (.75 + .25 * fbm(w, .0018, 504, 3)); c = mix(c, C(.33, .295, .235), fr * .62); r = r + .35 * fr; h = h + .05 * fr
         return c, h, r, me
     if m == 'volante':
         E['calmo'] = True
-        c, h, r, me = plast(E, (.030, .030, .031), gr=.0009, fg=.045, rug=.60, po=.12, gasto=.2, sem=15); u, v = p[:, 0], p[:, 1]; R = L_(u, v); a = np.degrees(np.arctan2(v, u)); g = sg(.150, .172, R) * (np.exp(-((a - 118) / 26) ** 2) + .75 * np.exp(-((a - 38) / 20) ** 2) + .4 * np.exp(-((a - 178) / 22) ** 2)); g = np.clip(g * (1 + .07 * fbm(p, .010, 111, 5)), 0, 1.3)
-        li = sg(.10, .95, g); c = mix(c, C(.0115, .0105, .0098), li * .8); h = h * (1 - .96 * li); r = r * (1 - li) + .20 * li + .015 * li * fbm(p, .010, 112, 3); rc = celula(p, .0032, 113); des = sg(.12, .03, rc[:, 1] - rc[:, 0]) * sg(1.05, 1.28, g) * (E['n'][:, 2] > .1); c = mix(c, C(.070, .058, .045), des * .7); h = h - .10 * des; r = r + .30 * des; return c, h, np.clip(r, .15, .95), me
+        c, h, r, me = plast(E, (.034, .034, .035), gr=.0013, fg=.09, rug=.68, po=.34, gasto=.2, sem=15); u, v = p[:, 0], p[:, 1]; R = L_(u, v); a = np.degrees(np.arctan2(v, u)); g = sg(.150, .172, R) * (np.exp(-((a - 118) / 26) ** 2) + .75 * np.exp(-((a - 38) / 20) ** 2) + .4 * np.exp(-((a - 178) / 22) ** 2)); g = np.clip(g * (1 + .16 * fbm(p, .012, 111, 5)), 0, 1.3)
+        li = sg(.05, 1.0, g) ** .85; c = mix(c, C(.0115, .0105, .0098), li * .80); h = h * (1 - .96 * li); r = r * (1 - li) +     .20 * li + .02 * li * fbm(p, .010, 112, 3); rc = celula(p, .0032, 113); des = sg(.12, .03, rc[:, 1] - rc[:, 0]) * sg(1.05, 1.28, g) * (E['n'][:, 2] > .1); c = mix(c, C(.070, .058, .045), des * .7); h = h - .10 * des; r = r + .30 * des; return c, h, np.clip(r, .15, .95), me
     if m == 'courino':
         c, h, r, me = plast(E, (.026, .026, .027), gr=.0021, fg=.11, rug=.52, po=1.0, gasto=.3, sem=16); a = np.arctan2(p[:, 1], p[:, 0]); s = p[:, 0]; f, al, su = ponto(np.where(p[:, 1] > 0, s, 9), p[:, 2], .0045); c = mix(c, C(.13, .13, .13), f); h = h + al + su * (np.abs(s) < .004); ra = E['conv'] * sg(0, 1., fbm(p, .008, 115, 4)); c = mix(c, C(.16, .14, .12), sg(.25, .5, ra) * .6); return c, h, r, me
     if m == 'pomo':
@@ -135,7 +135,10 @@ def pele(q, E):
     if m == 'preto_fundo': c, h, r, me = plast(E, (.012, .012, .013), rug=.75, po=1.6, gasto=.2, sem=22); return c, h, r, me
     if m == 'mostrador': return cheio(p, (.010, .010, .012)), .01 * fbm(p, .0006, 130, 2), np.full(N, .55, 'f4'), np.zeros(N, 'f4')
     if m == 'ponteiro': k = L_(p[:, 0], p[:, 1]) < (.0075 if 'velo' in q['nome'] else .0052); c = np.where(k[:, None], C(.012, .012, .012), C(.85, .10, .025)); return c, 0 * x, np.full(N, .45, 'f4'), 0 * x
-    if m == 'radio': c, h, r, me = plast(E, (.020, .0205, .022), gr=.0006, fg=.008, rug=.38, po=.8, gasto=.5, sem=23); return c, h, r, me
+    if m == 'radio': c, h, r, me = plast(E, (.0165, .0168, .0175), gr=.0006, fg=.010, rug=.44, po=.95, gasto=.5, sem=23, risc=[((.0887, .0145, 0), (.004, .006, .002), 34), ((-.0887, .0145, 0), (.004, .006, .002), 26), ((0, .0235, 0), (.05, .002, .002), 16)]); return c, h, r, me
+    if m == 'radio_tecla': c, h, r, me = plast(E, (.023, .0235, .0245), gr=.0005, fg=.007, rug=.50, po=.45, gasto=.7, sem=23); g = sg(.8, .1, L_(x / .006, y / .0034)) * (z > .0008); r = r - .20 * g; h = h * (1 - .8 * g); return c, h, r, me
+    if m == 'radio_borracha': c, h, r, me = plast(E, (.017, .017, .0172), gr=.0004, fg=.012, rug=.70, po=.55, gasto=.25, sem=24); g = sg(.0105, .0135, L_(x, y)) * sg(-.6, .9, fbm(p, .006, 241, 3)); c = mix(c, C(.010, .010, .010), g * .5); r = r - .34 * g; ri = (np.abs(x) < .0009) * (y > .0085) * (z > .009); c = mix(c, C(.75, .78, .72), ri * .9); return c, h, r, me
+    if m == 'fita_velha': c, h, r, me = plast(E, (.50, .455, .36), gr=.0008, fg=.012, rug=.40, po=.7, gasto=.3, sem=25); return c, h, r, me
     if m == 'visor': return cheio(p, (.008, .016, .026)), 0 * x, np.full(N, .10, 'f4'), 0 * x
     if m == 'vermelho_botao': return plast(E, (.42, .028, .018), gr=.0008, fg=.008, rug=.42, po=.7, gasto=.25, sem=24)
     if m == 'plastico_branco': return plast(E, (.66, .63, .55), gr=.0008, fg=.006, rug=.42, po=.5, gasto=.1, sem=25)

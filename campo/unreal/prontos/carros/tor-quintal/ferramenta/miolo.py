@@ -38,9 +38,7 @@ def faz():
     v, u = np.meshgrid(np.linspace(-.0645, .0645, 9), np.linspace(-.1555, .1555, 25), indexing='ij'); ok = oct2(u, v, .157, .066, .075, .010)
     reg('quadro_vidro', folha(.311, .129, 25, lambda u, v: (np.clip(u, -(.155 - np.maximum(np.abs(v) - .0, 0) * 0), .155) * np.clip((.156 + .065 - .075 - np.abs(v)) / .155, .5, 1), v, .016 + .012 * (1 - (v / .065) ** 2) - .10 * v), .0012), 'vidro_quadro', 'vidro', M=FQ)
     # radio
-    peca('radio', radio, (-.094, -.028, -.022), (.094, .028, .005), .0006, 9000, 'radio', 'miudo', M=FR, tira=lambda c: c[:, 2] < -.013, decal=[dec('radio', T_(0, 0, .002), .182, .052, .006, brilho=.25, gasta=[(-.066, -.021, .012), (-.025, -.0133, .006), (-.041, -.003, .007)])])
-    peca('radio_visor', lambda p: rmax(cx2(p[..., 0], p[..., 1], .0443, .0090, .0014), np.abs(p[..., 2]) - .0006, .0003), (-.046, -.011, -.001), (.046, .011, .001), .0005, 500, 'visor', 'miudo', M=FR @ T_(.016, .0055, .0000), decal=[dec('visor', T_(0, 0, .0006), .088, .017, .002, brilho=2)])
-    peca('radio_volume', botao(.0140, .0135, 24), (-.016, -.016, -.001), (.016, .016, .016), .0005, 2200, 'plastico_miudo', 'miudo', M=FR @ T_(-.066, 0, -.0025) @ R_('z', -38))
+    import radio_; radio_.faz()
     # ar
     P_ = [q for q in P if q['nome'] == 'pilha'][0]; P_['decal'] = [dec('clima', T_(0, -.029, -.0042), .194, .064, .0025, gasta=[(0, 0, .030)])]
     for n, x, g in (('temperatura', -.064, 120), ('vento', 0, 38), ('direcao', .064, -60)): peca('clima_' + n, clima_botao, (-.023, -.023, -.001), (.023, .023, .022), .0006, 2000, 'plastico_miudo', 'miudo', M=FC @ T_(x, -.029, -.0040) @ R_('z', g))

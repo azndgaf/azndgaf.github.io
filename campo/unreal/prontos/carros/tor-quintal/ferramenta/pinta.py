@@ -28,7 +28,7 @@ def abre(L, R, pad=4):
 def cena(tira=()):
     V = []; F = []; k = 0
     for q in P:
-        if q['atlas'] in ('vidro', 'vidros') or q['nome'] in tira: continue
+        if q['atlas'] in ('vidro', 'vidros', 'radio_tela', 'radio_vidro') or q['nome'] in tira: continue
         for M in ([q['B'] @ M for M in q['inst']] if q['inst'] else [q['W']]): V.append(q['V'] @ M[:3, :3].T + M[:3, 3]); F.append(q['F'] + k); k += len(q['V'])
     s = rs.EmbreeScene(); V = np.concatenate(V).astype('f4'); TriangleMesh(s, V, np.concatenate(F).astype('i4')); return s
 def sombra(s, p, n, nr=20, alc=.22, sem=0):

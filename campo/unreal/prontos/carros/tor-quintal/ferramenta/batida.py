@@ -44,7 +44,7 @@ def fontes(n):
     if n in ('ventoinha', 'defletor'): return ['radiador']
     if n.startswith('emblema_t'): return ['emblema_t']
     return DENTRO
-RIG = ('roda_', 'freio_', 'pedal_', 'ponteiro_', 'difusor_', 'clima_', 'luz_', 'alerta', 'radio_', 'chave', 'cambio_', 'freio_mao', 'volante', 'haste_', 'moeda', 'bala', 'alfineteiro', 'carretel', 'fita_', 'desenho', 'bilhete', 'retrovisor_interno', 'bola', 'quebra', 'nota', 'caixa_', 'maleta', 'triangulo', 'retalhos', 'ventoinha', 'porta_luvas')
+RIG = ('radio', 'roda_', 'freio_', 'pedal_', 'ponteiro_', 'difusor_', 'clima_', 'luz_', 'alerta', 'radio_', 'chave', 'cambio_', 'freio_mao', 'volante', 'haste_', 'moeda', 'bala', 'alfineteiro', 'carretel', 'fita_', 'desenho', 'bilhete', 'retrovisor_interno', 'bola', 'quebra', 'nota', 'caixa_', 'maleta', 'triangulo', 'retalhos', 'ventoinha', 'porta_luvas')
 def kab(A, B, w=None): ca, cb = A.mean(0), B.mean(0); U, S, Vt = np.linalg.svd((A - ca).T @ (B - cb)); d = np.sign(np.linalg.det(Vt.T @ U.T)); Rr = Vt.T @ np.diag([1, 1, d]) @ U.T; return Rr, cb - Rr @ ca
 j = json.load(open(ENT)); B = bytearray(open(os.path.join(os.path.dirname(ENT), j['buffers'][0]['uri']), 'rb').read()); W = mundo(j); novo = bytearray(); bv = j['bufferViews']; tot = 0; T = {}; mx = {}
 def poe(a, alvo=None):
@@ -55,7 +55,9 @@ for i, o in enumerate(j['nodes']):
     nm = o['name']; f = tuple(fontes(nm))
     if f not in T: V = np.concatenate([ANT[k][0] for k in f]); D = np.concatenate([ANT[k][1] for k in f], 1); T[f] = (cKDTree(V), V, D)
     tr, V0, D0 = T[f]; me = j['meshes'][o['mesh']]; L = [acc(j, B, p['attributes']['POSITION']) @ W[i][:3, :3].T + W[i][:3, 3] for p in me['primitives']]; X = np.concatenate(L); Ri = np.linalg.inv(W[i][:3, :3]); usa = []
-    d, q = tr.query(X, k=6, workers=-1); w = 1 / (d + .0008) ** 3; w /= w.sum(1, keepdims=True); rig = nm.startswith(RIG) and not nm.startswith(('porta_f', 'porta_t')); G = []
+    d, q = tr.query(X, k=6, workers=-1); 
+    if nm.startswith('radio'): d, q = tr.query(np.array([W[[k for k, n_ in enumerate(j['nodes']) if n_['name'] == 'radio'][0]][:3, 3] + [a, b_, 0] for a in (-.09, 0, .09) for b_ in (-.03, .03)]), k=6)   # o aparelho e os botoes andam juntos, como um corpo so
+    w = 1 / (d + .0008) ** 3; w /= w.sum(1, keepdims=True); rig = nm.startswith(RIG) and not nm.startswith(('porta_f', 'porta_t')); G = []
     for k in range(len(NOMES)):
         if rig: r, t = kab(V0[np.unique(q)], (V0 + D0[k])[np.unique(q)]); y = X @ r.T + t - X
         else: y = (D0[k][q] * w[..., None]).sum(1)
