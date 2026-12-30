@@ -1,5 +1,5 @@
 # A folhinha da cozinha: paisagem nossa, sem nome de loja nem ano. No depois, um dia tem um círculo vermelho e os sete seguintes um risco: é a única pista do dia em que ela chegou.
-from papel import *; import math
+from papel import *; import math; from PIL import ImageFilter
 def folhinha(dep):
     W_, H_ = 620, 900; im = Image.fromarray(np.clip(papel(W_, H_, (238, 233, 218)), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); r = np.random.default_rng(5)
     for y in range(30, 440): t = (y - 30) / 410; c = [int(a + (b - a) * min(1, t * 1.5)) for a, b in zip((86, 132, 158), (240, 196, 142))]; d.line((30, y, 590, y), fill=tuple(c))
@@ -68,3 +68,23 @@ def mascaras_do_quintal():      # chão: R pegada de gato e emenda da forma, G m
     for _ in range(26): x, z, a = r.uniform(.3, 3.1), r.uniform(.3, 2.1), .105; e.ellipse(((x - a) * k, y(z + a), (x + a) * k, y(z - a)), fill=int(r.uniform(50, 130)))
     Image.merge('RGB', [m.filter(ImageFilter.GaussianBlur(s)) for m, s in ((R_, 2), (G_, 7), (Image.new('L', (W_, H_), 0), 1))]).save(S + 'muro_fundo.png')
 papeis_do_quarto(); mascaras_do_quintal()
+def planta_no_chao():      # a casa que ele vai fazer, riscada no piso em tamanho de verdade: parede, porta, janela, cama
+    r = np.random.default_rng(5); k = 500; im = Image.new('L', (1700, 2100), 0); d = ImageDraw.Draw(im); L = lambda *p: d.line([(x * k + r.normal(0, 1.6), y * k + r.normal(0, 1.6)) for x, y in p], fill=255, width=9)
+    L((.22, 1.72), (.95, 1.72)); L((1.75, 1.72), (3.22, 1.72)); L((3.22, 1.70), (3.22, 4.05)); L((.22, 1.70), (.22, 4.05)); L((.10, 4.04), (3.30, 4.04)); a = np.linspace(0, math.pi / 2, 24); d.line([((.95 + .8 * math.cos(t)) * k, (1.72 + .8 * math.sin(t)) * k) for t in a], fill=200, width=4); L((.95, 1.72), (.95, 2.52))
+    L((1.92, 2.75), (3.22, 2.75)); L((1.92, 2.75), (1.92, 3.25)); L((.36, 2.62), (1.70, 2.62), (1.70, 3.98), (.36, 3.98), (.36, 2.62)); L((.44, 3.62), (.98, 3.62), (.98, 3.92), (.44, 3.92), (.44, 3.62)); L((1.08, 3.62), (1.62, 3.62), (1.62, 3.92), (1.08, 3.92), (1.08, 3.62))
+    f = F(CV, 92)
+    for t, x, y in (('cama', 1.02, 3.10), ('banho', 2.62, 3.30), ('cozinha', 2.45, 2.20)):
+        q = Image.new('L', (700, 170), 0); ImageDraw.Draw(q).text((350, 85), t, font=f, fill=235, anchor='mm'); q = q.transpose(1); im.paste(255, (int(x * k - 350), int(y * k - 85)), q)
+    im.transpose(1).filter(ImageFilter.GaussianBlur(1.1)).save(S + 'planta_chao.png')
+def etiqueta_e_calca():      # a fita crepe da caixa que ele nunca abriu; e o molde da calça
+    r = np.random.default_rng(9); im = Image.new('RGB', (900, 170), (206, 184, 134)); d = ImageDraw.Draw(im); [d.line((x, 0, x + r.normal(0, 4), 170), fill=tuple(int(v + r.normal(0, 7)) for v in (206, 184, 134)), width=2) for x in range(0, 900, 5)]; d.text((450, 84), 'ABRIR DEPOIS', font=F(CV, 128), fill=(34, 32, 40), anchor='mm'); im.filter(ImageFilter.GaussianBlur(.8)).save(S + 'abrir.png')
+    im = Image.new('RGBA', (620, 1000), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.polygon([(110, 10), (510, 10), (560, 300), (590, 985), (365, 985), (330, 380), (290, 380), (255, 985), (30, 985), (60, 300)], fill=(60, 80, 110, 255)); im.save(S + 'calca.png')
+planta_no_chao(); etiqueta_e_calca()
+def pote_e_relogio():
+    r = np.random.default_rng(4); im = Image.new('RGB', (760, 270), (214, 194, 146)); d = ImageDraw.Draw(im); [d.line((x, 0, x + r.normal(0, 3), 270), fill=tuple(int(v + r.normal(0, 7)) for v in (214, 194, 146)), width=2) for x in range(0, 760, 5)]; d.text((380, 134), 'TIJOLO', font=F(CV, 210), fill=(38, 58, 120), anchor='mm'); im.save(S + 'tijolo_pote.png')
+    im = Image.new('RGB', (600, 600), (236, 232, 216)); d = ImageDraw.Draw(im); d.ellipse((14, 14, 586, 586), outline=(40, 40, 42), width=8)
+    for h in range(60): a = h / 60 * 2 * math.pi; d.line([(300 + k * math.sin(a), 300 - k * math.cos(a)) for k in (268, 246 if h % 5 else 228)], fill=(40, 40, 42), width=4 if h % 5 else 9)
+    for h in range(1, 13): a = h / 12 * 2 * math.pi; d.text((300 + 188 * math.sin(a), 300 - 188 * math.cos(a)), str(h), font=F(BB, 62), fill=(36, 36, 40), anchor='mm')
+    for v, l, w, c in ((2.62, 120, 18, (30, 30, 34)), (37 / 5, 200, 12, (30, 30, 34)), (4.5, 150, 6, (190, 50, 40))): a = v / 12 * 2 * math.pi; d.line([(300 - 24 * math.sin(a), 300 + 24 * math.cos(a)), (300 + l * math.sin(a), 300 - l * math.cos(a))], fill=c, width=w)
+    d.ellipse((284, 284, 316, 316), fill=(30, 30, 34)); im.save(S + 'mostrador.png')
+pote_e_relogio()

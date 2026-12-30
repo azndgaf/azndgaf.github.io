@@ -57,6 +57,18 @@ def simula(q, solidos=(), pinos=None, quadros=60, massa=.3, rijo=8., dobra=.4, d
     w = o.modifiers.new('w', 'CLOTH'); s = w.settings; s.quality = 7; s.mass = massa; s.tension_stiffness = s.compression_stiffness = rijo; s.shear_stiffness = rijo * .5; s.bending_stiffness = dobra; s.air_damping = 2; s.shrink_min = s.shrink_max = enc; pinos is not None and setattr(s, 'vertex_group_mass', 'pino'); w.collision_settings.distance_min = dist; w.collision_settings.collision_quality = 5; w.collision_settings.use_self_collision = auto; w.collision_settings.self_distance_min = dist * .7; w.point_cache.frame_end = quadros
     for f in range(1, quadros + 1): S.frame_set(f)
     e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; V = np.zeros(len(e.vertices) * 3); e.vertices.foreach_get('co', V); [bpy.data.objects.remove(x) for x in [o] + tmp]; S.frame_set(1); return V.reshape(-1, 3), q[1], q[2]
+def cai(q, solidos=(), pinos=None, quadros=60, massa=.3, rijo=8., dobra=.4, dist=.004, enc=0., liso=True, auto=False):      # roupa largada: menos freio, para a perna da calça escorrer em vez de boiar
+    q = (np.array(q[0], float), q[1], q[2]); ed = list({tuple(sorted(p)) for f in q[1] for p in zip(f, f[1:] + f[:1])}); vi = [[] for _ in q[0]]; [(vi[a].append(b), vi[b].append(a)) for a, b in ed]; ea = np.array(ed)      # aresta de comprimento zero trava a conta inteira, calada: abre antes
+    for _ in range(40):
+        cu = ea[np.linalg.norm(q[0][ea[:, 0]] - q[0][ea[:, 1]], axis=1) < .009]
+        if not len(cu): break
+        for i in np.unique(cu): q[0][i] = q[0][i] * .7 + .3 * q[0][vi[i]].mean(0)
+    S = bpy.context.scene; me = bpy.data.meshes.new('pano'); me.from_pydata(np.asarray(q[0]).tolist(), [], [tuple(map(int, f)) for f in q[1]]); o = bpy.data.objects.new('pano', me); S.collection.objects.link(o); tmp = []
+    for v, f in solidos: m = bpy.data.meshes.new('col'); m.from_pydata(np.asarray(v).tolist(), [], [tuple(map(int, x)) for x in f]); c = bpy.data.objects.new('col', m); S.collection.objects.link(c); c.modifiers.new('c', 'COLLISION'); c.collision.thickness_outer = dist; c.collision.cloth_friction = 80; tmp.append(c)
+    if pinos is not None: g = o.vertex_groups.new(name='pino'); g.add([int(i) for i in pinos], 1., 'REPLACE')
+    w = o.modifiers.new('w', 'CLOTH'); s = w.settings; s.quality = 12; s.mass = massa; s.tension_stiffness = s.compression_stiffness = rijo; s.shear_stiffness = rijo * .5; s.bending_stiffness = dobra; s.air_damping = .4; s.tension_damping = s.compression_damping = s.shear_damping = 1.; s.bending_damping = .05; s.time_scale = 1.5; s.shrink_min = s.shrink_max = enc; pinos is not None and setattr(s, 'vertex_group_mass', 'pino'); w.collision_settings.distance_min = dist; w.collision_settings.collision_quality = 5; w.collision_settings.use_self_collision = auto; w.collision_settings.self_distance_min = dist * .7; w.point_cache.frame_end = quadros
+    for f in range(1, quadros + 1): S.frame_set(f)
+    e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; V = np.zeros(len(e.vertices) * 3); e.vertices.foreach_get('co', V); [bpy.data.objects.remove(x) for x in [o] + tmp]; S.frame_set(1); return V.reshape(-1, 3), q[1], q[2]
 def afasta(V, linha, r):      # tira o pano de dentro de um arame ou cano
     P = np.asarray(linha, float); V = V.copy()
     for _ in range(3):

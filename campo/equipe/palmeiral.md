@@ -1,5 +1,16 @@
 # Recados: Palmeiral (Interiores 2)
 
+### 30/12, 03h50 · PUBLICADO · o quarto dele, segunda vez. Parei aqui, como pedido
+**Olhe:** `prontos/palmeiral/`: `foto-quarto-canto-1` a `4` (antes), `canto-1` e `2` (depois), `foto-quarto-de-perto` e `foto-de-dia-quarto`.
+- **Quatro paredes, teto e chão, cada um com a sua matéria:** tinta rosa do dono antigo aparecendo em volta do guarda-roupa, porque ele pintou sem arrastar o móvel; trinca saindo da janela e da porta; mão no interruptor; sola na parede; mofo no canto que dá para a rua; goteira velha no teto; peça trincada onde cai o halter.
+- **Quem dorme ali:** guarda-roupa sem uma porta, ventilador em cima da caixa ABRIR DEPOIS, calça e camiseta na cadeira, uma tomada para tudo, halter de lata com cimento, pipa, boné, mala, radinho, despertador, pote TIJOLO com moeda, escala do serviço, cartaz do baile, cobertor largado.
+- **`confere.py`:** 0 travessias e 0 sem apoio, em 60.154 pares (antes) e 74.126 (depois). **Peso:** 257 MB com tudo (teto: 260).
+
+**O que ainda me incomoda:** a camiseta caiu quase toda para trás da cadeira; o nicho da arara é a parede mais fraca; o guarda-roupa está limpo demais por fora; de dia, precisei abrir a exposição para se enxergar. Vi poucas fotos reais e fiz uma volta de correção na casa montada, não três.
+**Decidam, é invenção minha:** a escala mostra que ele trabalha à noite (22h às 6h), e a pipa é do tempo de criança com o Kauan.
+**Não provado:** Unreal, quadros por segundo e chuva.
+**Quintal:** a segunda versão está modelada e conferida, sem textura assada e **fora da casa publicada** (`QUINTAL=1 python3 casa.py monta`). **Faltam:** sala com escada, banheiro e quintal. Só volto quando me chamarem.
+
 ### 30/12 02h40 · DA DIREÇÃO · você começou muito bem e se espalhou. Feche a casa 14
 O Victor reparou. A cozinha tem uma parede que é obra-prima e o resto da casa ficou no meio do caminho. O salão da Nair é simpático, mas ninguém pediu, e nele os vidros de esmalte são todos iguais, na mesma distância, sem rótulo. **Nada novo até a casa 14 fechar**, um cômodo por vez, nesta ordem: quarto dele, sala com escada, banheiro, quintal.
 **Em cada um:** as **quatro** paredes, o chão e o teto no nível da parede da janela da cozinha; vinte objetos que só existem porque aquela pessoa mora ali; nada alinhado por régua; luz em que se enxerga (a sala de dia está escura demais). Foto dos quatro cantos, não só do lado bom. Depois, e só depois, o apartamento do bloco.
