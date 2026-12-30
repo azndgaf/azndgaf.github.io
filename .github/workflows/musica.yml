@@ -1,0 +1,35 @@
+name: Compor música (branch campo)
+on:
+  push:
+    branches: [campo]
+    paths: ['campo/musica/nossas/PEDIDO.json']
+permissions:
+  contents: write
+concurrency:
+  group: vozes-elevenlabs
+  cancel-in-progress: false
+jobs:
+  compor:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: campo, sparse-checkout: campo/musica }
+      - run: git fetch -q --depth 1 origin "$GITHUB_SHA" && git show "$GITHUB_SHA:campo/musica/nossas/PEDIDO.json" > /tmp/PEDIDO.json
+      - name: Falar com o ElevenLabs
+        env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
+        run: python3 campo/musica/compor.py
+      - name: Salvar
+        if: always()
+        run: |
+          bash campo/musica/salva.sh "musica: teste das nossas letras no Eleven Music"
+      - name: Guardar cópia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'musica-${{ github.run_id }}', path: campo/musica/nossas/*.mp3, retention-days: 90, if-no-files-found: ignore }
+      - name: Conferir a letra (sem crédito)
+        run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q faster-whisper
+          python3 campo/musica/ouve.py
+          bash campo/musica/salva.sh "musica: conferência da letra"
