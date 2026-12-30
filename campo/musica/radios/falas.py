@@ -57,8 +57,8 @@ DJS=[
 '(chovendo) Marisol: Tá chovendo, e tem roupa no varal! | Ramiro: Eu recolho no refrão. | Marisol: Então corre, que essa é curta! | Ramiro: {voz longe} Já volto!',
 '(domingo, hora do almoço) Marisol: Bom domingo, família Tamarindo! Rádio na cozinha! | Ramiro: Quem ouve da sala ouve metade. | Marisol: Quem ouve da sala vem lavar a louça e ouve inteiro! Bora!',
 '(o jogador levou um passageiro ontem) Ramiro: Essa vai pro motorista que ontem esperou a música acabar pra abrir a porta. | Marisol: Esse aí é casado. | Ramiro: Ou quer ser. | Marisol: Vai um bolero de incentivo!']),
-('nena','Nena Calmaria','Rádio Varanda, reggae','Surfista da Baixada, 44 anos. Quanto pior a notícia, mais tranquila ela fica.','Lenta, sorrindo, com ar no fim da frase, no balanço do baixo. Nunca parece chapada: é calma mesmo.',[
-'Oi, oi. Chega mais, senta aqui na Varanda. Eu sou a Nena, o mar tá liso, o estúdio tá com um vazamento na altura do tornozelo, e a próxima é uma delícia.',
+('zuzu','Zuzu Calmaria','Rádio Varanda, reggae','Surfista da Baixada, 44 anos. Quanto pior a notícia, mais tranquila ela fica.','Lenta, sorrindo, com ar no fim da frase, no balanço do baixo. Nunca parece chapada: é calma mesmo.',[
+'Oi, oi. Chega mais, senta aqui na Varanda. Eu sou a Zuzu, o mar tá liso, o estúdio tá com um vazamento na altura do tornozelo, e a próxima é uma delícia.',
 'Que som, né? Ouvi de olho fechado. Quando abri, tinham levado a minha prancha. {pausa} Tomara que a pessoa saiba nadar. Varanda, vamos de outra.',
 'Fica por aí que daqui a pouco tem quarenta minutos de dub, sem intervalo. Eu ia dizer a hora certa, mas o relógio caiu na água. Uma hora ele chega.',
 'Um alô pro Jorge, nosso técnico, que tá segurando a rádio no ar com uma bateria de caminhão. Valeu, Jorge. Respira, Jorge. Essa é tua.',

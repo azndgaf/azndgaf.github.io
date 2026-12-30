@@ -87,7 +87,7 @@ Endereços da lista da Prefeitura, só para pôr no lugar certo do mapa. **A fac
 **Falta confirmar** se algum endereço mudou: a lista da Prefeitura não diz a data.
 
 ## Marcas
-Tira-Zica e CheiraCola (e a Light) são do Victor e ficam, com rótulo **nosso**: nada de vermelho com faixa branca em onda. **Delly** está a uma letra de um refrigerante de verdade: a Direção sugeriu trocar por **Dalila**; até ele responder, use Dalila. Caneta de emagrecer: nome inventado pela Marca, sem lembrar remédio que existe.
+Tira-Zica e CheiraCola (e a Light) são do Victor e ficam, com rótulo **nosso**: nada de vermelho com faixa branca em onda. O refrigerante chama **Dalila** (Victor, 30/12). Caneta de emagrecer: nome inventado pela Marca, sem lembrar remédio que existe.
 
 ## Como fazer cada um
 1. **Dez fotos de lugares de verdade** achadas na internet, só olhadas: anote em palavras o que se repete (altura do balcão, piso, luz, cartaz, bagunça). Nenhuma foto entra no repositório e nenhum lugar real é copiado.

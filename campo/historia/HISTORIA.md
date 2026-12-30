@@ -1,5 +1,7 @@
 # História: o que o Victor contou, em ordem (28/12/2026)
 
+**Victor, 30/12, 00h44:** a história do **Marcinho está aprovada** como proposta. A cidade da praia fica **Baixada**.
+
 Rascunho dele, organizado para o futuro **Roteirista**. **[V]** = ideia do Victor, não mexer sem ele. **[P]** = proposta da Direção, pode cair.
 Tom: realista e sério; humor só em detalhe pequeno. Diálogo original. Droga e crime são história: **nunca receita, preço real, lugar real de venda nem método**. Papel de crime não tem cor de pele nem sotaque. Todos os envolvidos são adultos.
 
@@ -21,7 +23,7 @@ Tom: realista e sério; humor só em detalhe pequeno. Diálogo original. Droga e
 - **Se aceita, ele cresce [V]:** o jogador arruma um trampo para ele, de **motoboy** (MyFudi). A entrega de comida vira entrega de droga. Depois o jogador ajuda a colocar ele no **galpão da Rio**, onde ele descobre **esquemas de carga de droga passando escondida**, e chama o jogador para **roubar essas cargas**.
 - **Por isso o rosto é o mesmo:** o cara da arte de conceito, o do MyFudi e o da Rio **são uma pessoa só, em três fases da vida.** O que era falta de rosto virou roteiro.
 - **[P]** Em cada fase muda o corpo, não só o uniforme: magro e curvado, sem dormir; depois banho tomado, capacete, meio desconfiado da sorte; depois crachá, peso de volta, dente arrumado. A recaída é possível e depende do jogador: droga entregue por ele cobra dele.
-- **[P]** Nome: **Binho**. O Victor decide.
+- Nome: **Nena**, decidido pelo Victor (30/12).
 - Ele é gente do começo ao fim: tem humor, passado e orgulho. Nunca piada.
 
 ## Mais para frente: a Baixada
@@ -30,7 +32,7 @@ Tom: realista e sério; humor só em detalhe pequeno. Diálogo original. Droga e
 - **[P]** O charme é dele, não um prêmio: mulher nenhuma da história existe só para mostrar que ele é pegador. Uma delas enxerga o Marcinho melhor que ele mesmo.
 - **[P]** A rachadura: ele nunca mandou em nada. É a porta, não o dono da casa, e tem medo de quem fica do outro lado do mar.
 - **[P]** Como aparece: primeiro só a voz no telefone, uma vez, no meio do capítulo 2. Cara a cara, num quiosque da orla, fora de temporada, com o lugar vazio. A cena das docas é de noite, com navio passando perto demais.
-- **[P]** Ligação com o que já existe: as cargas que o Binho descobre no galpão da Rio saem de lá. O caminho do porto fecha as duas histórias.
+- **[P]** Ligação com o que já existe: as cargas que o Nena descobre no galpão da Rio saem de lá. O caminho do porto fecha as duas histórias.
 - Regra de sempre: nunca rota, método, preço nem nome de grupo. O porto é cenário e tensão, não aula.
 
 ## A pensar com o Roteirista
@@ -38,4 +40,4 @@ Tom: realista e sério; humor só em detalhe pequeno. Diálogo original. Droga e
 - O que a mãe dela faz quando a filha volta com dinheiro.
 - O pai aparece? O jogador escolhe o que fazer com ele?
 - A casa muda a cada capítulo: é o placar que o jogador vê.
-- História própria e **rosto próprio** para cada personagem com nome, com arte de conceito antes do modelo. Ninguém repete rosto, fora o Binho.
+- História própria e **rosto próprio** para cada personagem com nome, com arte de conceito antes do modelo. Ninguém repete rosto, fora o Nena.

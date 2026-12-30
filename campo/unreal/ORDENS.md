@@ -1,5 +1,9 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 00h50: DUAS COISAS NOVAS, NENHUMA PASSA NA FRENTE DOS CORPOS
+1. **Compilador da Microsoft: o Victor autorizou instalar** (00h44, "pode instalar"). Só pelo instalador oficial da Microsoft, a versão que a página da Epic pede para a 5.9, edição **Community**, com o mínimo: desenvolvimento de jogos com C++ e o kit do Windows. Antes, veja o espaço em disco e anote quanto vai ocupar. Unreal fechada durante a instalação. **Se o Windows pedir senha ou permissão de administrador, pare e avise: quem aperta é o Victor.** Nada de extra, nada de iniciar com o Windows. Faça quando os dois corpos passarem.
+2. **A planta do conjunto mudou nos blocos** (`cidade/GRAJAU.md`, topo). Não monte `conjunto-blocos-a`, `conjunto-blocos-b` nem `mata` de antes de 30/12 00h50: a Cidade está refazendo. Casas, ruas e lojas valem.
+
 ## 30/12, 00h32: CORPO APROVADO NA MEDIDA. Agora cabelo, mão e prova na rua
 Sete pontos em `equipe/direcao.md`, no topo. Ordem: reiniciar e medir quadros; sobrancelha e barba na nuca; cabelo dos dois; mão relaxada (Anima, 00h14); roupa da Moda; foto na rua, de perto e andando. Depois, as 13 mulheres. Depois, a Fatia 1.
 

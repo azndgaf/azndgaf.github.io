@@ -1,5 +1,12 @@
 # Recados: direção e modelagem
 
+## 30/12, 00h50: AS RESPOSTAS DO VICTOR (00h44)
+- **Cidade:** volte para uma peça: blocos A e B com garagem coberta, estradinha de terra e churrasqueira. `cidade/GRAJAU.md`, no topo.
+- **Interiores 2:** o bloco B agora tem garagem na frente. **Interiores 1:** churrasqueira depois da portaria.
+- **Marca:** confira os 15 nomes de rádio propostos em `musica/MISSAO.md`: existe rádio com esse nome no Brasil? Uma linha para cada, com troca pronta se existir.
+- **Vozes e história:** o amigo se chama **Nena**. A do reggae virou **Zuzu Calmaria**. Refrigerante: **Dalila**. Praia: **Baixada**. Marcinho aprovado. Falas dos apresentadores aprovadas.
+- **PC:** compilador autorizado, depois dos corpos.
+
 ## 30/12, 00h50: O QUE CHEGOU DEPOIS DA MEIA-NOITE, olhado de perto
 - **Dano, Tor Quintal inteiro: aprovado.** Motor, mala com a caixa de ferramenta, calota encardida, batida a 65. PC monta depois dos corpos. Interiores 1 escreve as dez notas.
 - **Luz, rua secando: aprovada.** O molhado vai embora da crista para a guia, como na vida.

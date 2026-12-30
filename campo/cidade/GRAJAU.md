@@ -1,5 +1,19 @@
 # Grajaú: é daqui que a cidade cresce
 
+## 30/12, 00h44: O VICTOR OLHOU A PLANTA. O formato está certo, faltavam três coisas
+`palmeiral/planta/conjunto.py`, `.json` e `.png` já têm as três. **Casas, favelinha, comércio e ruas não mudaram de lugar.** A casa dele fica onde está.
+1. **Garagem aberta e coberta na frente de cada bloco**, entre um bloco e outro (`garagens`): 7 vagas de 2,6 m, 5 m de fundo. Pilar fino de ferro pintado, telha de fibrocimento ou zinco com mancha de folha, número da vaga no chão ou na viga, guia de concreto batida de para-choque, mancha de óleo, uma luz que falha. **Dentro, carro de gente de verdade:** um na capa, um sem roda no cavalete, moto acorrentada, vaga que virou depósito, bicicleta pendurada, varal clandestino.
+2. **Estradinha de terra** (`estradinha`), 3,4 m: sai da rua de cima das casas, desce **por trás dos blocos B**, encostada na mata. Terra batida com dois sulcos, mato no meio, poça depois da chuva, raiz, garrafa, atalho de quem não quer dar a volta. Sem poste: de noite só chega luz dos blocos.
+3. **Área de churrasqueira** (`churrasqueira`), no fim dela, ao lado da portaria dos blocos A: quiosque de telha, churrasqueira de tijolo preta de fumaça, pia, mesas de concreto, banco, tomada gambiarra, placa de regra que ninguém lê. **Usa-se de verdade:** fim de semana tem carvão, som e gente; segunda tem saco de lixo e cachorro.
+**Mudou de lugar:** os blocos. Agora 14 B e 16 A, com 21 m entre fileiras para caber passeio, garagem e rua interna.
+
+| O quê | Dono |
+|---|---|
+| Refazer a base dos blocos A e B, estradinha, churrasqueira e a borda da mata pelo `.json` novo | **Cidade** (volta a titular para isto) |
+| O bloco B de perto, com a **garagem dele** no mesmo nível | **Interiores 2** |
+| A churrasqueira de perto | **Interiores 1**, depois da portaria |
+| Os carros das vagas | Dano e Catálogo, os que já existem |
+
 ## PLACAR DO CONDOMÍNIO (29/12, 23h25). O Victor: "quero ver o condomínio nos mínimos detalhes, funcionando"
 **A Augusta para depois do que já está aberto. Todo mundo que faz coisa à vista vem para cá.** Atualize a sua linha a cada entrega.
 | Peça | Estado | Dono | Próximo passo |

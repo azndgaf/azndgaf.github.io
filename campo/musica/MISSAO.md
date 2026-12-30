@@ -1,5 +1,29 @@
 # Música e rádios
 
+## 30/12, 00h44: NOMES MAIS DE CINEMA (Victor: "mais hollywoodiano, pica, criativo, uma ou outra com número")
+Proposta da Direção, **esperando o sim dele**; a Marca confere se existe rádio com o nome antes de gravar. Não troquem as falas ainda.
+| Hoje | Proposta | Toca |
+|---|---|---|
+| Subsolo | **Subsolo 88** | boom bap |
+| Concreto | **Sangue Bom 104** | rap daqui |
+| Ponte Aérea | **Red Eye 101** | rap gringo |
+| sem nome | **Pneu Queimado** | phonk |
+| sem nome | **Queda Livre**, com **Noa** | ethereal |
+| Goma-Laca | **Goma-Laca** | velha guarda |
+| Tamarindo | **Veneno 99** | latina |
+| Varanda | **Sossego 94** | reggae |
+| Estrobo | **Overdrive 103** | pista |
+| Neblina | **Três e Quinze** | eletrônica da madrugada |
+| Chiclete | **Chiclete 100** | pop e k-pop |
+| Bigorna | **Matadouro 666** | metal |
+| Veludo | **Veludo Negro** | goticona |
+| nova | **Garagem 2003** | emo e hardcore daqui, com *Última Balsa* |
+| Urgente | **Urgente 24 Horas** | notícia |
+
+**Noa**, a apresentadora nova: 27 anos, técnica de antena. Transmite de cima da torre, de madrugada, e conta o que vê lá do alto como quem fala dormindo. Nunca explica como subiu. Exemplo: *"Queda Livre. {pausa} Daqui de cima a Marginal é um colar que alguém deixou cair. {pausa} Você é uma das luzinhas. {pausa} Pisca, que eu te acho."*
+
+**As 110 falas dos apresentadores: aprovadas** ("agora parecem rádio"). Gravar só com o sim dele, rádio por rádio. **Velha guarda: todas aprovadas**; continua valendo a trava de venda até o IMS responder.
+
 ## 30/12, 00h45: SUBSOLO NO AR, a primeira rádio inteira
 `radios/no-ar/subsolo.html`: 14 minutos, seis faixas, Quase Nada, um ouvinte, um comercial e duas vinhetas. **É o molde das outras**, se o Victor aprovar: o locutor fala em cima da introdução e cala um instante antes de a bateria entrar; a ligação vem por filtro de telefone; o comercial tem trilha própria. Montador: `nossas/beats/fonte/radio.py`. Não gravar outra rádio antes da resposta dele.
 
@@ -73,7 +97,7 @@ Ele **amou a velha guarda** e pediu: mais coisa brasileira livre, **rap gringo "
 | Rap gringo | **Tia Brooklyn**, da Mooca, nunca saiu de São Paulo e jura que morou em Nova York |
 | Velha guarda | **Seu Alcebíades**, 84, conta mentira de cada cantor e dorme no ar |
 | Latina | **Marisol e Ramiro**, bolivianos da Zona Norte, casados, brigam por música e fazem as pazes no refrão |
-| Reggae | **Nena Calmaria**, surfista da Baixada; quanto pior a notícia, mais tranquila ela fica |
+| Reggae | **Zuzu Calmaria** (era Nena; o nome ficou com o amigo do protagonista), surfista da Baixada; quanto pior a notícia, mais tranquila ela fica |
 | Eletrônica 1 | **DJ Boleto**, nunca dorme, grita, deve dinheiro para todo mundo |
 | Eletrônica 2 | **Íris**, da madrugada; lê recado de quem está dirigindo sozinho |
 | Pop e k-pop | **Duda e Theo**, sabem tudo de todo mundo e erram metade |

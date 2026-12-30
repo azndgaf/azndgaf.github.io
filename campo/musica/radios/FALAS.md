@@ -71,10 +71,10 @@ Casados há 31 anos, bolivianos da Zona Norte. Brigam por música e fazem as paz
 9. *Quando: domingo, hora do almoço.* Marisol: Bom domingo, família Tamarindo! Rádio na cozinha!  /  Ramiro: Quem ouve da sala ouve metade.  /  Marisol: Quem ouve da sala vem lavar a louça e ouve inteiro! Bora! (12 s)
 10. *Quando: o jogador levou um passageiro ontem.* Ramiro: Essa vai pro motorista que ontem esperou a música acabar pra abrir a porta.  /  Marisol: Esse aí é casado.  /  Ramiro: Ou quer ser.  /  Marisol: Vai um bolero de incentivo! (13 s)
 
-## Nena Calmaria (Rádio Varanda, reggae)
+## Zuzu Calmaria (Rádio Varanda, reggae)
 Surfista da Baixada, 44 anos. Quanto pior a notícia, mais tranquila ela fica. **Voz:** Lenta, sorrindo, com ar no fim da frase, no balanço do baixo. Nunca parece chapada: é calma mesmo.
 
-1. Oi, oi. Chega mais, senta aqui na Varanda. Eu sou a Nena, o mar tá liso, o estúdio tá com um vazamento na altura do tornozelo, e a próxima é uma delícia. (14 s)
+1. Oi, oi. Chega mais, senta aqui na Varanda. Eu sou a Zuzu, o mar tá liso, o estúdio tá com um vazamento na altura do tornozelo, e a próxima é uma delícia. (14 s)
 2. Que som, né? Ouvi de olho fechado. Quando abri, tinham levado a minha prancha. {pausa} Tomara que a pessoa saiba nadar. Varanda, vamos de outra. (12 s)
 3. Fica por aí que daqui a pouco tem quarenta minutos de dub, sem intervalo. Eu ia dizer a hora certa, mas o relógio caiu na água. Uma hora ele chega. (13 s)
 4. Um alô pro Jorge, nosso técnico, que tá segurando a rádio no ar com uma bateria de caminhão. Valeu, Jorge. Respira, Jorge. Essa é tua. (11 s)
