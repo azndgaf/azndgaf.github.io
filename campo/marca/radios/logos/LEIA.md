@@ -8,6 +8,16 @@
 
 Semelhança com logo de verdade: `SEMELHANCA.md`.
 
+## Novos, do Diretor de marcas: esperando a Direção, em `finais/`
+| Logo | De onde nasce |
+|---|---|
+| **Paredão** (rádio) | A palavra é a parede. PARE em cima, no agudo; DÃO embaixo, no grave. Cada miolo de letra é um alto-falante |
+| **Acréscimos** (Boato FM) | Adesivo de rádio de 1971. A palavra não cabe no oval, e o rabo segue até acabar a tinta, como o fôlego do Seu Gino |
+| **Bola na Pista** (Teto Baixo) | O O está vazio: a bola do Kauê ainda não chegou. São oito atrasos no ar, um para cada segundo, e ela cai em cima da PISTA. Rosa e tinta do Teto Baixo |
+
+Os mesmos arquivos dos outros: `-4k.jpg`, `-uma-cor`, `-40px`, `-80px` e `-provas.jpg`. Nenhuma fonte. Refazer: `python3 programas.py paredao 2.4 saida.jpg`, `python3 programas.py pequeno`, `python3 programas.py provas`.
+**Paredão em 96,0** é só para a prova: a frequência é da Direção.
+
 ## Esperando a escolha, em `rascunhos/`
 Abra `*-tres.jpg`; os dez estão em `*-os-dez.jpg`.
 

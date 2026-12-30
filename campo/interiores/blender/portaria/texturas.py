@@ -1,4 +1,4 @@
-# Matéria da portaria do Conjunto Palmeiral: tudo gerado aqui, emenda com ela mesma, em metros. python3 texturas.py [nome...]
+# Matéria da portaria do Residencial Palm Lame: tudo gerado aqui, emenda com ela mesma, em metros. python3 texturas.py [nome...]
 import numpy as np, cv2, sys, os; from scipy.spatial import cKDTree
 SAI = os.environ.get('TX', '/tmp/p/tx/'); f4 = np.float32
 def lin(h): c = np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]); return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4).astype(f4)

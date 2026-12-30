@@ -65,7 +65,7 @@ if Q=='15t':   # ele arrancou o reboco podre do canto e refez: massa nova, risco
 for (x,z,rx) in ((.0,.0,.0),): pass
 if Q=='13e':   # o letreiro da entrega do conjunto, que quarenta anos de cal não conseguiram cobrir
     from PIL import ImageFont as IF
-    im=Image.new('L',(T.w,T.h)); d=ImageDraw.Draw(im); fd=UN+'../marca/letras/'; [d.text((x*T.px,(A-z)*T.py),t,font=IF.truetype(fd+f_n,int(h*T.py)),fill=255,anchor='mm') for t,x,z,h,f_n in(('CONJUNTO',3.05,3.62,.34,'barlow-condensed-700-normal.ttf'),('PALMEIRAL',3.05,3.02,.86,'barlow-condensed-700-normal.ttf'),('RUA DE DENTRO, 5',3.05,2.46,.24,'barlow-condensed-700-normal.ttf'))]; d.rectangle([1.25*T.px,(A-2.68)*T.py,4.85*T.px,(A-2.655)*T.py],fill=255)
+    im=Image.new('L',(T.w,T.h)); d=ImageDraw.Draw(im); fd=UN+'../marca/letras/'; [d.text((x*T.px,(A-z)*T.py),t,font=IF.truetype(fd+f_n,int(h*T.py)),fill=255,anchor='mm') for t,x,z,h,f_n in(('RESIDENCIAL',3.05,3.62,.34,'barlow-condensed-700-normal.ttf'),('PALM LAME',3.05,3.02,.86,'barlow-condensed-700-normal.ttf'),('RUA DE DENTRO, 5',3.05,2.46,.24,'barlow-condensed-700-normal.ttf'))]; d.rectangle([1.25*T.px,(A-2.68)*T.py,4.85*T.px,(A-2.655)*T.py],fill=255)
     le=np.asarray(im).astype(f4)/255; le=T.borra(le,.004); vis=np.clip(.16+1.1*(ss(.40,.70,.5*v1+.35*v2+.15*v3)),0,1)*(.72+.28*r(.05,75,4)); cor=mx(cor,lin('54687e')*(.85+.3*v3[...,None]),le*vis*.92); Hh+=le*.00015
 for k_ in(0,):
     pass

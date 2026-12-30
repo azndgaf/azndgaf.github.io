@@ -18,13 +18,14 @@
  "origem": "a de campo/palmeiral/planta/conjunto.json, igual aos blocos da base; os nós já estão no lugar",
  "triangulos": {
   "estrutura": 500654,
-  "ferragem": 183688,
+  "ferragem": 142569,
   "luz": 1684,
   "miudo": 88312,
   "vidro": 12880,
   "azulejo": 266240,
   "mexe": 61600,
-  "solto": 79534
+  "solto": 79534,
+  "letreiro": 20756
  },
  "mexe": [
   {

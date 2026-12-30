@@ -7,6 +7,7 @@ Busca na web e olho em foto. **Não é pesquisa no INPI nem parecer de advogado*
 | Matadouro, o nome | "Matadouro 18" é música da banda Matanza | Nada a mudar, mas é bom saber |
 | **Zero a Cem** | Nenhum logo parecido na busca. Continua valendo o risco do podcast, no `NOMES.md` | Nada |
 | **Tabaxixe** | Nada com o nome e nenhum logo parecido na busca | Nada |
+| **Paredão, Acréscimos, Bola na Pista** | Busca só do nome, nenhuma igual. **O desenho foi comparado de cabeça, não com busca de imagem de logo:** letra-caixa de som, oval de adesivo e bola de espelho são ideias comuns, e pode haver parecido | Tirei o que lembrava outra coisa: a cruz grande atrás de Acréscimos, a cabeça com olho no Paredão pequeno e o globo de internet na bola pequena |
 
 **Nomes que faltavam no `NOMES.md`:** Tabaxixe e Agulha Cega, nada achado. **Lovezinhos: "Lovezinho" é nome de várias músicas**, uma delas com Ivete Sangalo. O plural como rádio não apareceu, mas é o mesmo mundo.
 

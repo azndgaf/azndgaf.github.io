@@ -75,7 +75,7 @@ lambe(-1.55,1.62,.34,.30,COLA,[],0,.10); lambe(-1.05,1.30,.26,.22,COLA,[],0,.16)
 lambe(-1.62,1.63,.30,.40,PAP['branco'],[('FRETE',.095),('E CARRETO',.050),('Seu Almir',.040),('0555-0126',.062),('zona sul e ABC',.028)],1,.02)
 lambe(-1.27,1.86,.21,.29,PAP['amarelo'],[('COMPRO',.052),('OURO',.075),('0555-0151',.040)],2,.05,TIN,.03)
 lambe(-1.80,1.33,.21,.148,PAP['rosa'],[('AMARRAÇÃO',.032),('volta em 3 dias',.022),('0555-0172',.034)],2,.0)
-lambe(-1.42,1.34,.21,.297,PAP['verde'],[('BAILE',.070),('SÁB  23h',.040),('quadra do',.024),('Palmeiral',.034)],3,.12,TIN,.02)
+lambe(-1.42,1.34,.21,.297,PAP['verde'],[('BAILE',.070),('SÁB  23h',.040),('quadra do',.024),('Palm Lame',.034)],3,.12,TIN,.02)
 lambe(-2.10,1.98,.15,.21,PAP['azul'],[('ALUGA-SE',.032),('quarto',.030),('0555-0140',.026)],2,.10,PAP['branco'],.03)
 # fita de aço, conduíte, plaqueta, luminária
 def fita(z,h=.019):

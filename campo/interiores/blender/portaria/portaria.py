@@ -1,4 +1,4 @@
-# Portaria principal do Conjunto Palmeiral (blocos A, Rua do Conjunto). Quadro local: x entra no conjunto, y norte, z sobe; zero no meio da pista, no asfalto. python3 portaria.py
+# Portaria principal do Residencial Palm Lame (blocos A, Rua do Conjunto). Quadro local: x entra no conjunto, y norte, z sobe; zero no meio da pista, no asfalto. python3 portaria.py
 from kit import *
 RAMPA = .0265; zr = lambda u: RAMPA * u; zc = lambda u: zr(u) + .15; W_ = (1, 1, 1); LIXO = c('8d8878')
 AM, VM, PR, CZ, BRc = c('e2ab22'), c('b32a1e'), c('1d1d1f'), c('9a9a96'), c('e8e4d8'); FONTE = 'jost-600-normal.ttf'
@@ -28,16 +28,7 @@ for dz, r_ in ((.045, .005), (.085, .004)): y = np.linspace(BAT - .34, BAT + .32
 LAMP = [(-3.2, y) for y in (-7.3, -4.4, -1.95, 1.95, 4.6, 6.15)]
 for i, (x, y) in enumerate(LAMP):
     M = T(x, y, ZS - .001); roda('ferro_branco', [(.155, 0), (.155, -.010), (.147, -.016), (.128, -.017), (.122, -.008), (.120, .02)], 48, None, M); roda('luz' if i != 1 else 'luz_morta', [(.121, -.004), (.10, -.010), (.05, -.013), (0, -.014)], 40, None, M, suja=0.); [parafuso(M @ T(.140 * math.cos(a), .140 * math.sin(a), -.0165, rx=PI), .004) for a in (.4, 2.5, 4.6)]
-# letreiro em pé na beira, virado para a rua; o M foi trocado e ficou mais novo, o L escorrega
-tx = 'CONJUNTO PALMEIRAL'; larg = []; HL = .66; ZL = ZS + .44 + .055
-def mede(s): d = bpy.data.curves.new('m', 'FONT'); d.body = s; d.font = bpy.data.fonts.load(LETRA + FONTE, check_existing=True); d.size = 1; o = bpy.data.objects.new('m', d); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); w = o.dimensions.x; bpy.data.objects.remove(o); return w * HL / .70
-x = 0.; pos = []
-for ch in tx: w = mede(ch) if ch != ' ' else .32; pos.append((ch, x + w / 2)); x += w + .115
-for i, (ch, xc) in enumerate(pos):
-    if ch == ' ': continue
-    v = (x - .115) / 2 - xc; M = T(MU0 + .16, v, ZL, rz=-PI / 2) @ T(ry={16: .055, 3: -.012}.get(i, 0.), z=-.018 if i == 16 else 0); novo = i == 12; a, b = letra('ferro_branco', ch, FONTE, HL, .07, M, W_ if not novo else (1.12, 1.13, 1.12), .003, suja=0) if 0 else letra('ferro_branco', ch, FONTE, HL, .07, M, W_ if not novo else (1.12, 1.13, 1.12), .003)
-    for s in ((a + b) / 2 - .10, (a + b) / 2 + .10) if ch not in 'IJL' else ((a + b) / 2,): barra('galvanizado', M @ Vector((s, .036, .42)), M @ Vector((s, .30, -.05)), .025, .004); barra('galvanizado', M @ Vector((s, .036, .10)), M @ Vector((s, .30, -.045)), .025, .004)
-barra('ferro_grafite', (MU0 + .16, x / 2 + .15, ZL - .032), (MU0 + .16, -x / 2 - .02, ZL - .032), .05, .05); [caixa('ferro_grafite', MU0 + .13, MU0 + .19, v - .03, v + .03, ZS + .43, ZL - .05, .003, .1) for v in np.linspace(-x / 2 + .1, x / 2 - .1, 9)]
+# o letreiro pintado de 1979 sai de campo/marca/letreiro-palm-lame/gera/monta.py (letreiro.gltf), apoiado nesta marquise
 for v in (-2.6, 2.6): caixa('ferro_grafite', MU0 + .02, MU0 + .10, v - .65, v + .65, ZS + .44, ZS + .475, .006, .1); tubo('luz', [(MU0 + .055, v - .6, ZS + .49), (MU0 + .055, v + .6, ZS + .49)], .013, suja=0.)
 placa('altura', .44, T(MU0 - .009, -3.62, ZS + .215, rz=-PI / 2), redonda=True); [parafuso(T(MU0 - .010, -3.62 + d, ZS + .215 + .205, ry=-PI / 2), .005) for d in (-.02, .02)]
 # ============================================================ guarita: quatro pilares que seguram a marquise, peitoril, esquadria

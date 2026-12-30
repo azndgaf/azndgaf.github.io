@@ -50,7 +50,7 @@ def main():
     o=open(M+'/../obra/js/letreiros.js').read(); L=o[o.index('`')+1:o.index('`;')].split('\n'); L+=[n for n in NOVAS if n not in L]; aug=[];txt=[]
     for k,l in enumerate(L):
         r=l.split('|'); r[1]=VOLTA.get(r[1],r[1]); novo=AUG.get(r[1])   # a Obra já aplicou os nomes: desfaz para guardar o antes e o depois
-        aug.append(dict(indice=k,ramo=r[0],antes=r[1],nome=novo[0] if novo else r[1],muda=bool(novo),porque=novo[1] if novo else 'fica',fundo=r[2],tinta=r[3],fonte=r[4],desenho=int(r[5])))
+        aug.append(dict(indice=k,ramo=r[0],antes=r[1],nome=novo[0] if novo else r[1],muda=bool(novo),porque=novo[1] if novo else 'loja nova, ficha em letreiros.json' if l in NOVAS else 'fica',fundo=r[2],tinta=r[3],fonte=r[4],desenho=int(r[5])))
         r[1]=aug[-1]['nome']; txt.append('|'.join(r))
     falta=set(AUG)-{a['antes'] for a in aug}
     if falta: print('já trocados ou sumiram da Obra:',falta)

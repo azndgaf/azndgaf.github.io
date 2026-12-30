@@ -12,7 +12,7 @@ def papel(w, h, tom): a = np.ones((h, w, 3)) * tom; a += (ru(w, h, 6, 14) - 7 + 
 def conta():
     w, h = 1050, 1485; im = Image.fromarray(np.clip(papel(w, h, (240, 238, 230)), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); az, lr = (22, 74, 110), (226, 132, 30)
     d.rectangle((0, 0, w, 150), fill=az); d.polygon([(70, 30), (120, 30), (96, 70), (130, 70), (66, 128), (84, 84), (54, 84)], fill=lr); d.text((150, 26), 'Clarão', font=F('fredoka-600', 84), fill=(250, 248, 240)); d.text((620, 40), 'Conta de energia', font=F(BB, 46), fill=(250, 248, 240)); d.text((620, 92), 'dezembro', font=F(BA, 38), fill=(220, 230, 236))
-    d.text((54, 180), 'Conjunto Palmeiral, casa 7', font=F(BB, 40), fill=(30, 30, 34)); d.text((54, 228), 'Grajaú, São Paulo', font=F(BA, 36), fill=(60, 60, 66))
+    d.text((54, 180), 'Residencial Palm Lame, casa 7', font=F(BB, 40), fill=(30, 30, 34)); d.text((54, 228), 'Grajaú, São Paulo', font=F(BA, 36), fill=(60, 60, 66))
     d.rounded_rectangle((54, 300, 996, 470), 18, outline=az, width=5); [d.text((x, 318), t, font=F(BA, 32), fill=(70, 74, 80)) for x, t in ((84, 'Vencimento'), (400, 'Consumo'), (690, 'Total a pagar'))]; [d.text((x, 368), t, font=F(BB, 66), fill=c) for x, t, c in ((84, '10/01', (30, 30, 34)), (400, '118 kWh', (30, 30, 34)), (690, 'R$ 124,60', (160, 34, 24)))]
     d.text((54, 520), 'Seu consumo nos últimos 12 meses', font=F(BB, 34), fill=az); q = [96, 92, 101, 88, 84, 90, 97, 95, 99, 104, 101, 118]
     for i, v in enumerate(q): x = 70 + i * 78; d.rectangle((x, 850 - (v - 50) * 3.6, x + 50, 850), fill=lr if i == 11 else (128, 160, 182)); d.text((x + 10, 858), 'JFMAMJJASOND'[i], font=F(BA, 30), fill=(70, 70, 76))

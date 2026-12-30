@@ -1,5 +1,11 @@
 # Nomes: o fiscal (Diretor de marcas)
 
+## 30/12, tarde: resposta do fiscal
+**Pedidos de nome respondidos** em `PEDIDOS-DE-NOME.md`: nenhum vermelho novo, treze amarelos com duas reservas. Faltam seis rádios que chegaram depois das buscas. INPI não consultado.
+
+**Arte trocada para Palm Lame:** letreiro da portaria (novo, em `letreiro-palm-lame/`), placa VISITANTE e etiquetas de caixa, estação (entrada e plataforma), mapa, bilhete, cartaz e recado do trem, placa da base, parede da casa 13, tampa do bueiro, lambe do poste, conta de luz da cozinha, bloco da farmácia e planta do conjunto.
+**Falta:** as falas do trem, que são das Vozes; em `vozes/grajau` ainda há "Próxima estação: Palmeiral. Fim da viagem." As fotos antigas dos colegas e a cópia em `previa/` ainda mostram o nome velho. O carro Praça ainda aparece como Largo.
+
 **30/12, 11h30, da Direção:** criei Morumbas e Baixada em `ferramentas/times.py`; `times.html` já saiu certo, falta só gerar `mundo.html`. **Pesquise:** Baixada como clube (busca minha: não achei clube com esse nome; "clube da Baixada" é jeito comum de falar do time real de lá, e há um estádio real em Curitiba com Baixada no nome: amarelo), Tigela do Barranco, Armazém Nove, e se pavão ou siri é escudo de clube profissional.
 
 **30/12, 11h20, Victor:** clube no Brás não existe mais. Na capital só **Morumbas, Cortinas e Coqueiros**; saíram Ferroviários do Brás, Colegial, Caravela e Tecelão (dados e geradores já limpos pela Direção; faltam as páginas `times.html` e `mundo.html`). **Falta criar o Morumbas em `times.json`**: escudo, camisas, mascote; vinho, creme e grafite, listra fina na horizontal.

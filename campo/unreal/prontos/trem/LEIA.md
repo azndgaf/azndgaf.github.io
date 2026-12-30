@@ -21,12 +21,12 @@ Desenho nosso, com cara de trem de São Paulo: sem marca de operadora e sem copi
 
 **Peso:** 354 mil triângulos, 17 MB de malha, 23 MB de textura. **É pesado:** ligue Nanite no que é opaco; vidro e adesivo ficam fora.
 
-**A história:** o Júnior levava o bolo de 70 anos da vó Cida, dormiu, acordou no Palmeiral e desceu correndo. Ficou a caixa no banco amarelo com o bilhete da mãe: "NÃO DORMIR, Júnior". Em volta: jornal, guarda-chuva, garrafa, bilhete, recado de caneta, nome riscado no vidro.
+**A história:** o Júnior levava o bolo de 70 anos da vó Cida, dormiu, acordou na Palm Lame e desceu correndo. Ficou a caixa no banco amarelo com o bilhete da mãe: "NÃO DORMIR, Júnior". Em volta: jornal, guarda-chuva, garrafa, bilhete, recado de caneta, nome riscado no vidro.
 
 **Conferido no Blender, pelo próprio `.gltf`:** de dia, de noite, porta abrindo. **Não vi na Unreal** nem medi na placa. A paisagem das fotos é só para a foto.
 
 As pontas deste pedaço são abertas: é um corte. No jogo, use o carro inteiro.
 
-**Crédito:** estações da linha 9 pelo nome público; Palmeiral é nossa. Cartazes, adesivos e nomes inventados. Letras Barlow Condensed (OFL). Nada foi baixado.
+**Crédito:** estações da linha 9 pelo nome público; Palm Lame é nossa. Cartazes, adesivos e nomes inventados. Letras Barlow Condensed (OFL). Nada foi baixado.
 
 **Fonte:** `fonte/`: `python3 arte.py`, `pronto.py assa piso` (e os outros), `pronto.py junta`, `prova.py trem-pedaco-6m fundo 1100 saida.jpg noite`.

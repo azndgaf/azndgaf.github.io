@@ -7,7 +7,7 @@ C={'mapa':(0,0,4096,520),'ad_tabuada':(0,528,1360,420),'ad_acai':(1366,528,1360,
 Dd={'nao_encoste':(0,0,640,420),'vao':(650,0,560,560),'proibido':(1220,0,820,560),'emergencia':(0,430,640,130),'interfone':(0,570,640,220),'preferencial':(650,570,560,760),'caneta1':(1220,570,820,360),'caneta2':(1220,940,820,300),'colado1':(0,800,500,500),'colado2':(0,1310,640,400),'chiclete':(1220,1250,300,300),'passo':(1530,1250,500,790),'rasgado':(650,1340,560,400),'num':(0,1730,640,150),'linha9':(0,1885,160,160),'gangway':(180,1885,460,160),'extintor':(650,1760,300,280)}
 def casa(n):
     x,y,w,h=C[n] if n in C else Dd[n]; a,b=(W,H) if n in C else (2048,2048); e=1.; return (x+e)/a,1-(y+h-e)/b,(x+w-e)/a,1-(y+e)/b,h/w
-EST='Osasco|Presidente Altino|Ceasa|Villa Lobos|Cidade Universitária|Pinheiros|Hebraica|Cidade Jardim|Vila Olímpia|Berrini|Morumbi|Granja Julieta|João Dias|Santo Amaro|Socorro|Jurubatuba|Autódromo|Interlagos|Grajaú|Palmeiral|Vila Natal|Varginha'.split('|')
+EST='Osasco|Presidente Altino|Ceasa|Villa Lobos|Cidade Universitária|Pinheiros|Hebraica|Cidade Jardim|Vila Olímpia|Berrini|Morumbi|Granja Julieta|João Dias|Santo Amaro|Socorro|Jurubatuba|Autódromo|Interlagos|Grajaú|Palm Lame|Vila Natal|Varginha'.split('|')
 LIG={0:'8',1:'8',5:'4',13:'5'}; VD=(0,150,122); PT=(28,32,36); CZ=(120,126,130)
 def mapa():
     im=Image.new('RGB',(4096,520),(240,240,234)); d=ImageDraw.Draw(im); T=lambda x,y,t,k,c=PT,a='lm',p='SemiBold':d.text((x,y),t,font=F(k,p),fill=c,anchor=a); d.rectangle([0,0,210,520],fill=VD); T(105,215,'9',250,(255,255,255),'mm','Bold'); T(105,370,'LINHA',54,(255,255,255),'mm')
@@ -15,7 +15,7 @@ def mapa():
     d.line([(X[0],y+66),(X[7],y+66),(X[9],y+66),(X[15],y+66)],fill=(176,208,222),width=26); T((X[8]+X[9])/2,y+108,'rio Pinheiros',36,(96,142,166),'mm','Medium'); d.ellipse([X[17]+10,y+44,X[19]-20,y+110],fill=(176,208,222)); T((X[17]+X[19])/2,y+128,'represa',32,(96,142,166),'mm','Medium')
     d.line([(X[0],y),(X[-1],y)],fill=VD,width=30)
     for i,(x,e) in enumerate(zip(X,EST)):
-        g=i in LIG; aq=e=='Palmeiral'; r=30 if g else 21; d.ellipse([x-r-6,y-r-6,x+r+6,y+r+6],fill=VD if not aq else (214,60,40)); d.ellipse([x-r+3,y-r+3,x+r-3,y+r-3],fill=(255,255,255))
+        g=i in LIG; aq=e=='Palm Lame'; r=30 if g else 21; d.ellipse([x-r-6,y-r-6,x+r+6,y+r+6],fill=VD if not aq else (214,60,40)); d.ellipse([x-r+3,y-r+3,x+r-3,y+r-3],fill=(255,255,255))
         t=Image.new('L',(560,92),0); ImageDraw.Draw(t).text((8,46),e,font=F(66 if not aq else 74,'Bold' if (g or aq) else 'SemiBold'),fill=255,anchor='lm'); t=t.rotate(38,expand=True,resample=3); im.paste((190,40,26) if aq else PT,(int(x-32),int(y-52-t.size[1]+44)),t)
         if g: c={'8':(140,140,136),'4':(240,190,20),'5':(130,60,150)}[LIG[i]]; d.rounded_rectangle([x-34,y+46,x+34,y+102],10,fill=c); T(x,y+74,LIG[i],48,(255,255,255),'mm','Bold')
     im=im.convert('RGB'); a=np.asarray(im,np.float32); g=np.random.default_rng(1); a*=(.93+.07*np.asarray(Image.fromarray((g.random((6,40))*255).astype(np.uint8)).resize((4096,520),3),np.float32)[...,None]/255)*np.array([1,.985,.93]); return Image.fromarray(a.astype(np.uint8))
@@ -33,16 +33,16 @@ def folha():
     P('ad_acai',cartaz((124,40,132),ac))
     def cu(i,d): d.polygon([(0,0),(520,0),(380,420),(0,420)],fill=(220,84,34)); T(d,50,130,'ELETRICISTA',92,(255,255,255)); T(d,50,230,'em 4 meses',84,(255,230,180)); T(d,560,120,'Curso à noite, com certificado.',62,(40,44,50)); T(d,560,220,'Primeira aula é de graça. Traz o amigo.',52,(90,94,100),p='Medium'); T(d,560,320,'Escola Oficina do Sul · perto do Socorro',48,(220,84,34),p='SemiBold')
     P('ad_curso',cartaz((236,232,222),cu))
-    def fa(i,d): d.rectangle([0,0,1360,96],fill=(0,120,96)); T(d,50,48,'FARMÁCIA ANCHIETA',72,(255,255,255)); T(d,50,190,'Dor nas costas de ficar em pé?',88,(0,90,74)); T(d,50,300,'A gente entende. Estamos na Rua do Conjunto,',58,(60,70,70),p='Medium'); T(d,50,366,'a dois minutos da Estação Palmeiral.',58,(60,70,70),p='Medium'); d.rounded_rectangle([1130,170,1290,330],30,fill=(0,120,96)); d.rectangle([1192,190,1228,310],fill=(255,255,255)); d.rectangle([1150,232,1270,268],fill=(255,255,255))
+    def fa(i,d): d.rectangle([0,0,1360,96],fill=(0,120,96)); T(d,50,48,'FARMÁCIA ANCHIETA',72,(255,255,255)); T(d,50,190,'Dor nas costas de ficar em pé?',88,(0,90,74)); T(d,50,300,'A gente entende. Estamos na Rua do Conjunto,',58,(60,70,70),p='Medium'); T(d,50,366,'a dois minutos da Estação Palm Lame.',58,(60,70,70),p='Medium'); d.rounded_rectangle([1130,170,1290,330],30,fill=(0,120,96)); d.rectangle([1192,190,1228,310],fill=(255,255,255)); d.rectangle([1150,232,1270,268],fill=(255,255,255))
     P('ad_farmacia',cartaz((238,244,238),fa))
     def ig(i,d): T(d,680,110,'BAILE DA SAUDADE',130,(250,226,170),'mm'); T(d,680,220,'todo domingo, 17h, salão do Clube Beira-Represa',62,(255,255,255),'mm','Medium'); T(d,680,315,'dama acompanhada não paga · tem caldo',58,(240,150,120),'mm','SemiBold'); [d.ellipse([x-7,24-7,x+7,24+7],fill=(250,226,170)) for x in range(40,1340,44)]; [d.ellipse([x-7,396-7,x+7,396+7],fill=(250,226,170)) for x in range(40,1340,44)]
     P('ad_igreja',cartaz((112,24,40),ig))
     i=Image.new('RGB',(1000,420),(244,238,228)); d=ImageDraw.Draw(i); [d.rectangle([x,0,x+34,420],fill=(238,196,196)) for x in range(0,1000,68)]; d.rounded_rectangle([200,90,800,330],120,fill=(250,247,240),outline=(180,60,70),width=8); T(d,500,175,'Padaria',76,(180,60,70),'mm','SemiBold'); T(d,500,255,'do Seu Agenor',84,(180,60,70),'mm'); P('caixa_lado',i)
-    i=Image.new('RGB',(350,210),(236,232,214)); d=ImageDraw.Draw(i); d.rectangle([0,0,350,44],fill=VD); T(d,175,22,'BILHETE UNITÁRIO',30,(255,255,255),'mm'); T(d,20,90,'Estação Palmeiral',34,PT); T(d,20,132,'29 DEZ  17:52',34,PT,p='Medium'); d.rectangle([20,166,330,192],fill=(60,56,52)); P('bilhete',i)
+    i=Image.new('RGB',(350,210),(236,232,214)); d=ImageDraw.Draw(i); d.rectangle([0,0,350,44],fill=VD); T(d,175,22,'BILHETE UNITÁRIO',30,(255,255,255),'mm'); T(d,20,90,'Estação Palm Lame',34,PT); T(d,20,132,'29 DEZ  17:52',34,PT,p='Medium'); d.rectangle([20,166,330,192],fill=(60,56,52)); P('bilhete',i)
     i=Image.new('RGB',(350,200),(230,40,70)); d=ImageDraw.Draw(i); [d.line([(x,0),(x-60,200)],fill=(250,220,90),width=16) for x in range(0,420,52)]; T(d,175,100,'Tuti-Fru',84,(255,255,255),'mm'); P('papel_bala',i)
     i=Image.new('RGB',(2000,120),(190,30,54)); d=ImageDraw.Draw(i); d.rectangle([0,8,2000,16],fill=(236,150,150)); d.rectangle([0,104,2000,112],fill=(236,150,150)); a=np.asarray(i,np.float32)*(.86+.14*np.sin(np.arange(2000)*1.9))[None,:,None]; P('fita',Image.fromarray(a.astype(np.uint8)))
     i=Image.new('RGB',(700,430),(250,244,206)); d=ImageDraw.Draw(i); [d.line([(0,y),(700,y)],fill=(196,208,226),width=3) for y in range(70,430,58)]; g=np.random.default_rng(3)
-    for k,l in enumerate(('Bolo da vó Cida','70 anos!! chegar até 19h','descer no PALMEIRAL','NÃO DORMIR, Júnior')):
+    for k,l in enumerate(('Bolo da vó Cida','70 anos!! chegar até 19h','descer na PALM LAME','NÃO DORMIR, Júnior')):
         x=40
         for ch in l: f=F(66 if k!=3 else 70,'Medium'); q=Image.new('L',(110,120),0); ImageDraw.Draw(q).text((25,60),ch,font=f,fill=255,anchor='lm'); q=q.rotate(g.uniform(-7,7),resample=3); i.paste((26,46,140) if k!=3 else (190,30,40),(int(x-25),int(28+k*98+g.uniform(-4,4)-14)),q); x+=d.textlength(ch,font=f)*1.02
     d.line([(40,424),(560,418)],fill=(190,30,40),width=7); P('recado',i)
