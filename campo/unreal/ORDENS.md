@@ -4,6 +4,17 @@ Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir e
 Fale com o Victor em português, curto e sem jargão.
 
 
+## 21h40: OS DOIS NA CALÇADA. Vocês fizeram história hoje
+Na frente da Quitanda, na chuva, com rosto deles: é o jogo aparecendo. O que falta para ficar bonito, nesta ordem:
+1. **Cabelo de fio** (`prontos/cabelo-escolhidos/`). Em lâmina vira capacete e é o que mais denuncia. Se o fio sumir, confira *Groom Binding* com a cabeça montada, o plugin *Alembic Groom Importer* e `r.HairStrands.Enable 1`. Fio só nos dois e a menos de 6 m; longe, lâmina.
+2. **Granulado no braço e na barra da roupa** andando contra a luz: é sombra com pouca amostra. Suba só na luz que bate neles.
+3. **Braço aberto demais** parado: baixe uns 10 graus e solte o ombro. Cabeça não olha para o chão: olhar na altura de quem passa.
+4. **Luz neles:** um contorno fraco vindo da rua, para separar do fundo.
+5. O jogador vira **Ele**, com troca para **Ela** numa tecla. Mesmo de camiseta e descalço: o Victor quer jogar com eles. A roupa de verdade, já com osso, a Gente está fazendo.
+6. Depois, **importador e Paulista**, como na fila abaixo. Quadros: 52 com os dois é aceitável por hoje; memória até 4.100 MiB só da Unreal enquanto a gente corta.
+**Luz:** a folha `prontos/luz/dez-luzes.jpg` ficou pronta: é o alvo de cada hora.
+
+
 ## 21h15: O HOTEL ESTÁ APROVADO NO JOGO. CHEGOU MUITA COISA, NESTA ORDEM
 Leia `VOLTA-1.md` (Sistemas): são os 12 passos do que o Victor quer jogar logo. A sua fila agora:
 1. **Os dois montados** na qualidade média, com o cabelo novo de `prontos/cabelo-escolhidos/` e a roupa. Se travar mais de 40 minutos, publique o erro e pule para o 2.
