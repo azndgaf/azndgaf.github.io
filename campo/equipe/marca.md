@@ -1,5 +1,8 @@
 # Recados: marca
 
+### 30/12 12h18 · PRONTO, tarefa 1 de 4 · todos os pedidos de nome respondidos
+**PARA DIREÇÃO:** `campo/marca/PEDIDOS-DE-NOME.md`. Nenhum vermelho novo. **Palm Lame é verde** na segunda busca. Amarelos que pedem cuidado: **Yesocean** (lembra um jogador real famoso; cara, cabelo, número e história precisam ser bem outros), Morumbas, Baixada, Armazém Nove, Momy, Fujirofast, MC Juninho Represa. INPI não consultado; reservas ainda sem busca.
+**PARA ARMEIRO:** gravar sempre **Gattolocco V9** junto, nunca só V9. Buffalo Mosquito, Buffalo Boi Bravo e Nonna Tempestade são amarelos: não modelem o nome em metal ainda.
 ### 30/12 04h52 · PRONTO, bloco 3 de 3 · clubes e rádios. Parei aqui
 **PARA DIREÇÃO:** Tabaxixe: não achei nada. Agulha Cega e Lovezinhos: amarelos, podem ficar com cuidado. **Ferroviários do Brás é vermelho**: Ferroviário é clube de verdade. Não troquei nada do Victor. Resumo no topo de `campo/marca/NOMES.md`; lista em `fiscal-nomes.json`. **Falta:** nove marcas de arma, os modelos de arma, nove clubes, INPI e as lojas da Fatia 1.
 ### 30/12 04h52 · PRONTO, bloco 2 de 3 · armas e carros
@@ -42,7 +45,3 @@ Ele gostou dos visores e quer um rádio único por carro. Proposta dos 50 em `ca
 Logos de Subsolo, Zero a Cem e Última Antena: `campo/marca/radios/tres-logos.jpg`.
 **PARA CARROS:** o Victor pediu mais cores e modelos de visor. São oito, em oito cores, nas suas medidas: `visores.html`, `telas/` e `gera/visor.js`. Não mexi nos seus arquivos. A 101,7 do visor atual é de rádio real; proponho outras no `LEIA.md`.
 **Não provado:** nenhum visto dentro do carro.
-### 29/12 22h30 · PRONTO, parte 2 de 2 · letreiros da Rua do Conjunto e Estação Palm Lame
-`campo/marca/rua-do-conjunto/`, comece por `fotos/as-onze.jpg` e o `LEIA.md`. Dez comércios, cada um feito de um jeito: esmaltado de 1958, acrílico queimado, adesivo no vidro, PVC com letra solta, lona, LED, tábua, parede pintada à mão e pneu. A estação tem placa de entrada, plataforma e saída.
-**PARA CIDADE e INTERIORES:** `rua_do_conjunto.gltf` tem 20 malhas; `rua.json` diz lugar, cor de parede e barra, história e três coisas de cada dono. As frentes das fotos são estudo meu, não use a parede.
-**PARA DIREÇÃO:** três letreiros passam da Cidade Limpa de propósito (mercadinho, bazar e bar). **Falta:** ver na Unreal e com chuva, e alguém de fora aprovar.

@@ -4,68 +4,6 @@
  "inpi": "não consultado",
  "nomes": [
   {
-   "id": "palmeiral",
-   "nome": "Palmeiral",
-   "ramo": "conjunto e estação",
-   "nota": "vermelho",
-   "quem_decide": "Victor",
-   "achei": "o Victor encontrou condomínio com o nome",
-   "opcoes": [
-    {
-     "id": "curiango",
-     "nome": "Curiango",
-     "de_onde": "Pássaro da noite, que canta no chão da estradinha",
-     "apelido": "o Curi",
-     "busca": "não achei condomínio, conjunto, bairro ou estação com o nome"
-    },
-    {
-     "id": "sete-varais",
-     "nome": "Sete Varais",
-     "de_onde": "O que se vê da linha do trem: roupa de sete janelas",
-     "apelido": "os Varais",
-     "busca": "não achei nada com o nome; perto disso só há Sete Praias, bairro da zona sul"
-    },
-    {
-     "id": "mutamba",
-     "nome": "Mutamba",
-     "de_onde": "Árvore de mato ralo, dessas que nascem sozinhas no barranco",
-     "apelido": "a Mutamba",
-     "busca": "não achei condomínio, conjunto, bairro ou estação com o nome"
-    },
-    {
-     "id": "marimbondo",
-     "nome": "Marimbondo",
-     "de_onde": "A casa cheia de portinha: mexeu com um, saem todos",
-     "apelido": "o Marimba",
-     "busca": "não achei condomínio, conjunto, bairro ou estação com o nome na capital"
-    },
-    {
-     "id": "tapereba",
-     "nome": "Taperebá",
-     "de_onde": "A fruta que o Sudeste chama de cajá, trazida por quem veio do Norte",
-     "apelido": "o Tapera",
-     "busca": "não achei com o nome; achei Residencial Taperaçu, em Artur Alvim, que só soa parecido"
-    },
-    {
-     "id": "sambura",
-     "nome": "Samburá",
-     "de_onde": "O cesto do pescador, por causa da represa",
-     "apelido": "o Samba",
-     "busca": "achei um Edifício Samburá em Santos, fora da Grande São Paulo; nada na capital"
-    }
-   ],
-   "descartados": [
-    {
-     "nome": "Candeeiro",
-     "por": "existe Residencial Candeeiro, Tremembé, São Paulo"
-    },
-    {
-     "nome": "Lua Cheia",
-     "por": "existe Edifício Lua Cheia, São Bernardo do Campo"
-    }
-   ]
-  },
-  {
    "id": "tor-caixote",
    "nome": "Tor Pátio",
    "ramo": "carro",
@@ -470,144 +408,6 @@
    "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
   },
   {
-   "id": "arma-gecko",
-   "nome": "Gecko",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "vermelho",
-   "quem_decide": "Victor",
-   "achei": "GECO, marca alemã de munição, à venda até como \"Gecko\"",
-   "sugestao": "Lagartixa (não pesquisada); o símbolo já é uma"
-  },
-  {
-   "id": "arma-buffalo",
-   "nome": "Buffalo",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "verde",
-   "quem_decide": "Victor",
-   "achei": "não achei marca de arma com o nome"
-  },
-  {
-   "id": "arma-vick_junior",
-   "nome": "Vick Junior",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Victor",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-silva_wilson",
-   "nome": "Silva & Wilson",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "amarelo",
-   "quem_decide": "Victor",
-   "achei": "a piada com Smith & Wesson é de propósito; sem busca hoje"
-  },
-  {
-   "id": "arma-nonna",
-   "nome": "Nonna",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "verde",
-   "quem_decide": "Marca",
-   "achei": "não achei marca de arma com o nome"
-  },
-  {
-   "id": "arma-kalma",
-   "nome": "Kalma",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "verde",
-   "quem_decide": "Marca",
-   "achei": "não achei marca de arma com o nome"
-  },
-  {
-   "id": "arma-zwei_halb",
-   "nome": "Zwei & Halb",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Marca",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-coice",
-   "nome": "Coice",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "verde",
-   "quem_decide": "Marca",
-   "achei": "não achei marca de arma com o nome"
-  },
-  {
-   "id": "arma-tio_sammy",
-   "nome": "Tio Sammy",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Marca",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-dom_polvora",
-   "nome": "Dom Pólvora",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Marca",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-usina_tres",
-   "nome": "Usina Três",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Marca",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-sem_nota",
-   "nome": "Sem Nota",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Marca",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-tranqueira",
-   "nome": "Tranqueira",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Marca",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-dona_cida",
-   "nome": "Dona Cida",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Marca",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-canela",
-   "nome": "Canela",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "sem_busca",
-   "quem_decide": "Marca",
-   "achei": "ainda não pesquisado"
-  },
-  {
-   "id": "arma-dois_primos",
-   "nome": "Dois Primos",
-   "ramo": "marca de arma ou ferramenta",
-   "nota": "verde",
-   "quem_decide": "Marca",
-   "achei": "não achei marca de faca com o nome"
-  },
-  {
-   "id": "nonna-tempestade",
-   "nome": "Nonna Tempestade",
-   "ramo": "modelo de arma",
-   "nota": "amarelo",
-   "quem_decide": "Marca",
-   "achei": "existe Cx4 Storm, da Beretta, que é o alvo da piada; tempestade é a tradução",
-   "sugestao": "Nonna Bronca (não pesquisada)"
-  },
-  {
    "id": "clube-cortinas",
    "nome": "Cortinas",
    "ramo": "clube",
@@ -622,51 +422,6 @@
    "nota": "sem_busca",
    "quem_decide": "Victor",
    "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
-  },
-  {
-   "id": "clube-colegial",
-   "nome": "Colegial",
-   "ramo": "clube",
-   "nota": "sem_busca",
-   "quem_decide": "Victor",
-   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria",
-   "saiu": "30/12, Victor: na capital só Cortinas, Coqueiros e Morumbas"
-  },
-  {
-   "id": "clube-estivadores",
-   "nome": "Estivadores",
-   "ramo": "clube",
-   "nota": "sem_busca",
-   "quem_decide": "Victor",
-   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
-  },
-  {
-   "id": "clube-caravela",
-   "nome": "Caravela",
-   "ramo": "clube",
-   "nota": "sem_busca",
-   "quem_decide": "Victor",
-   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria",
-   "saiu": "30/12, Victor: na capital só Cortinas, Coqueiros e Morumbas"
-  },
-  {
-   "id": "clube-tecelao",
-   "nome": "Tecelão",
-   "ramo": "clube",
-   "nota": "sem_busca",
-   "quem_decide": "Victor",
-   "achei": "ainda não pesquisado",
-   "saiu": "30/12, Victor: na capital só Cortinas, Coqueiros e Morumbas"
-  },
-  {
-   "id": "ferroviarios",
-   "nome": "Ferroviários do Brás",
-   "ramo": "clube",
-   "nota": "vermelho",
-   "quem_decide": "Victor",
-   "achei": "Ferroviário é clube profissional em Fortaleza, e há outros com o nome em mais estados",
-   "sugestao": "Trilho do Brás (não pesquisada); o apelido já é o Trilho",
-   "saiu": "30/12, Victor: na capital só Cortinas, Coqueiros e Morumbas"
   },
   {
    "id": "clube-bondinho",
@@ -815,6 +570,434 @@
    "nota": "verde",
    "quem_decide": "Victor",
    "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "gattolocco",
+   "nome": "Gattolocco (marca)",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "segunda busca, com Gatto Loco e Gato Loco: não achei em arma"
+  },
+  {
+   "id": "gattolocco-v9",
+   "nome": "Gattolocco V9",
+   "ramo": "pistola",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "a marca passa; \"V9\" sozinho já é pistola da Wilson Combat (achado da Direção). Nunca gravar só V9 no metal",
+   "reservas": [
+    "Gattolocco Sete Vidas",
+    "Gattolocco Telhado"
+   ]
+  },
+  {
+   "id": "arma-vick_junior",
+   "nome": "Vick Junior",
+   "ramo": "marca de arma",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "não achei arma com o nome; mas Vick é remédio muito conhecido e Vickers é fabricante antigo de arma (de cabeça, sem busca)",
+   "reservas": [
+    "Vico Filho",
+    "Vitório Junior"
+   ]
+  },
+  {
+   "id": "arma-silva_wilson",
+   "nome": "Silva & Wilson",
+   "ramo": "marca de arma",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "lembra Smith & Wesson de propósito. Nada de letra entrelaçada nem moldura parecida",
+   "reservas": [
+    "Silva & Irmão",
+    "Cartório Silva"
+   ]
+  },
+  {
+   "id": "nonna-tempestade",
+   "nome": "Nonna Tempestade",
+   "ramo": "modelo de arma",
+   "nota": "amarelo",
+   "quem_decide": "Marca",
+   "achei": "tradução da Cx4 Storm, da Beretta",
+   "reservas": [
+    "Nonna Bronca",
+    "Nonna Chinelada"
+   ]
+  },
+  {
+   "id": "buffalo-boi-bravo",
+   "nome": "Buffalo Boi Bravo",
+   "ramo": "modelo de arma",
+   "nota": "amarelo",
+   "quem_decide": "Marca",
+   "achei": "tradução quase direta de Raging Bull, revólver da Taurus (de cabeça, sem busca)",
+   "reservas": [
+    "Buffalo Porteira Fechada",
+    "Buffalo Cabeçudo"
+   ]
+  },
+  {
+   "id": "buffalo-mosquito",
+   "nome": "Buffalo Mosquito",
+   "ramo": "modelo de arma",
+   "nota": "amarelo",
+   "quem_decide": "Marca",
+   "achei": "a SIG Sauer tem uma pistola Mosquito (de cabeça, sem busca)",
+   "reservas": [
+    "Buffalo Carrapato",
+    "Buffalo Mutuca"
+   ]
+  },
+  {
+   "id": "arma-buffalo",
+   "nome": "Buffalo",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei marca de arma com o nome"
+  },
+  {
+   "id": "arma-nonna",
+   "nome": "Nonna",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei marca de arma com o nome"
+  },
+  {
+   "id": "arma-kalma",
+   "nome": "Kalma",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei. Só lembra Kalashnikov pelo começo; não usar letra com cara de russo"
+  },
+  {
+   "id": "arma-coice",
+   "nome": "Coice",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei; é nome de peça da coronha"
+  },
+  {
+   "id": "arma-dois_primos",
+   "nome": "Dois Primos",
+   "ramo": "faca e pesca",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei"
+  },
+  {
+   "id": "arma-zwei_halb",
+   "nome": "Zwei & Halb",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei, numa busca com vários nomes juntos (vale menos)"
+  },
+  {
+   "id": "arma-tio_sammy",
+   "nome": "Tio Sammy",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei, numa busca com vários nomes juntos (vale menos)"
+  },
+  {
+   "id": "arma-dom_polvora",
+   "nome": "Dom Pólvora",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei, numa busca com vários nomes juntos (vale menos)"
+  },
+  {
+   "id": "arma-usina_tres",
+   "nome": "Usina Três",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei, numa busca com vários nomes juntos (vale menos)"
+  },
+  {
+   "id": "arma-dona_cida",
+   "nome": "Dona Cida",
+   "ramo": "faca e panela",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei, numa busca com vários nomes juntos (vale menos)"
+  },
+  {
+   "id": "arma-tranqueira",
+   "nome": "Tranqueira",
+   "ramo": "ferramenta",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei, numa busca com vários nomes juntos (vale menos)"
+  },
+  {
+   "id": "arma-canela",
+   "nome": "Canela",
+   "ramo": "esporte",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei, numa busca com vários nomes juntos (vale menos)"
+  },
+  {
+   "id": "arma-sem_nota",
+   "nome": "Sem Nota",
+   "ramo": "marca de arma",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "expressão comum, não procurei sozinha; serve para arma clandestina, sem fabricante"
+  },
+  {
+   "id": "clube-morumbas",
+   "nome": "Morumbas",
+   "ramo": "clube",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "não achei clube com o nome; mas fica a uma letra de Morumbis, estádio de clube grande. Passa como piada se nada mais lembrar: nem vermelho, nem santo, nem três cores",
+   "reservas": [
+    "Casarões",
+    "Barranco"
+   ]
+  },
+  {
+   "id": "clube-baixada",
+   "nome": "Baixada",
+   "ramo": "clube",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "existe Baxada Futebol Clube, em Cabo Verde, e há estádio e campeonato amador com Baixada no nome. É palavra de lugar: pode ficar, sem peixe, baleia nem branco com preto",
+   "reservas": [
+    "Cais",
+    "Maré Baixa"
+   ]
+  },
+  {
+   "id": "estadio-tigela",
+   "nome": "Tigela do Barranco",
+   "ramo": "estádio",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei"
+  },
+  {
+   "id": "estadio-armazem",
+   "nome": "Armazém Nove",
+   "ramo": "estádio",
+   "nota": "amarelo",
+   "quem_decide": "Direção",
+   "achei": "os armazéns do porto de Santos têm número, e o 3, o 4 e o 7 já viraram lugar público. Não achei o 9 em uso, mas pode virar",
+   "reservas": [
+    "Trapiche Velho",
+    "Guindaste Parado"
+   ]
+  },
+  {
+   "id": "escudo-pavao-siri",
+   "nome": "pavão e siri nos escudos",
+   "ramo": "escudo",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei clube profissional com um dos dois nas listas de mascote que abri; lista não é completa"
+  },
+  {
+   "id": "som-momy",
+   "nome": "Momy",
+   "ramo": "som de carro",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "não achei marca de som. Soa como Sony de propósito: letra nossa, nunca a serifada larga dela",
+   "reservas": [
+    "Mômi",
+    "Komori"
+   ]
+  },
+  {
+   "id": "som-fujirofast",
+   "nome": "Fujirofast",
+   "ramo": "som de carro",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "não achei. O começo lembra Fuji e Fujitsu: escrever sempre inteiro, sem vermelho com verde",
+   "reservas": [
+    "Hirofast",
+    "Fugiro"
+   ]
+  },
+  {
+   "id": "som-hayaoto",
+   "nome": "Hayaoto",
+   "ramo": "som de carro",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei. O japonês da placa precisa ser conferido antes de gravar"
+  },
+  {
+   "id": "yesocean",
+   "nome": "Yesocean",
+   "ramo": "jogador",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "não achei jogador com o nome; existe Yocean, marca de cerâmica. O risco é outro: lido ao contrário em inglês, lembra um jogador real muito famoso, e o personagem vive de transferência e publi. O nome só passa se cara, cabelo, número, família e história forem bem outros",
+   "reservas": [
+    "Jean Maresia",
+    "Ondinaldo"
+   ]
+  },
+  {
+   "id": "gino-goela",
+   "nome": "Seu Gino Goela",
+   "ramo": "narrador",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei"
+  },
+  {
+   "id": "kaue-delay",
+   "nome": "Kauê Delay",
+   "ramo": "narrador",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei"
+  },
+  {
+   "id": "bola-na-pista",
+   "nome": "Bola na Pista",
+   "ramo": "programa",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei programa com o nome. \"Bola na...\" é fórmula comum (existe Bola na Rede): falar sempre inteiro"
+  },
+  {
+   "id": "everaldo-talvez",
+   "nome": "Everaldo Talvez",
+   "ramo": "juiz",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei; Everaldo sozinho é nome comum, há jogador"
+  },
+  {
+   "id": "acrescimos",
+   "nome": "Acréscimos",
+   "ramo": "programa",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei programa com o nome; é palavra de todo jogo, pode haver xará pequeno"
+  },
+  {
+   "id": "radio-paredao",
+   "nome": "Paredão",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei rádio com o nome exato. É a palavra que todo mundo usa para parede de caixa de som, então deve haver xará. No logo, nada de olho nem casa: lembraria programa de TV"
+  },
+  {
+   "id": "mus-garupa",
+   "nome": "Garupa",
+   "ramo": "música",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "palavra comum; há funk com garupa no título, nenhum igual que eu tenha visto"
+  },
+  {
+   "id": "mc-juninho-represa",
+   "nome": "MC Juninho Represa",
+   "ramo": "artista",
+   "nota": "amarelo",
+   "quem_decide": "Direção",
+   "achei": "não achei o nome inteiro; há vários MC Juninho de verdade. Nunca abreviar",
+   "reservas": [
+    "MC Tico Represa",
+    "MC Binho da Represa"
+   ]
+  },
+  {
+   "id": "mus-farol",
+   "nome": "Dança do Farol, de MC Jô do Farol",
+   "ramo": "música",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei nenhum dos dois"
+  },
+  {
+   "id": "mus-quarters",
+   "nome": "Two Quarters, de Ray Delmar",
+   "ramo": "música",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei nenhum dos dois; há Penny & The Quarters, grupo antigo de soul, sem confusão"
+  },
+  {
+   "id": "mus-tres",
+   "nome": "Três Pontinho, de MC Lili da Vila",
+   "ramo": "música",
+   "nota": "verde",
+   "quem_decide": "Direção",
+   "achei": "não achei nenhum dos dois"
+  },
+  {
+   "id": "palmeiral",
+   "nome": "Residencial Palm Lame e Estação Palm Lame",
+   "ramo": "conjunto e estação",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "segunda busca: não achei Palm Lame nem Palm Lane. Perto: Palm D'Or (Alto da Lapa), Palm Collection (Pacaembu) e Park Lane (Santa Cecília)"
+  },
+  {
+   "id": "radio-garoa-174",
+   "nome": "Garoa 174",
+   "ramo": "rádio",
+   "nota": "sem_busca",
+   "quem_decide": "Direção",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "radio-porteira-eletronica",
+   "nome": "Porteira Eletrônica",
+   "ramo": "rádio",
+   "nota": "sem_busca",
+   "quem_decide": "Direção",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "radio-moisture",
+   "nome": "Moisture",
+   "ramo": "rádio",
+   "nota": "sem_busca",
+   "quem_decide": "Direção",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "radio-meia-luz",
+   "nome": "Meia-Luz",
+   "ramo": "rádio",
+   "nota": "sem_busca",
+   "quem_decide": "Direção",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "radio-segunda-feira",
+   "nome": "Segunda-Feira",
+   "ramo": "rádio",
+   "nota": "sem_busca",
+   "quem_decide": "Direção",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "radio-laje-de-domingo",
+   "nome": "Laje de Domingo",
+   "ramo": "rádio",
+   "nota": "sem_busca",
+   "quem_decide": "Direção",
+   "achei": "ainda não pesquisado"
   }
  ]
 }
