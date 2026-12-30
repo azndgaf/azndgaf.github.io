@@ -1,5 +1,18 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h: retorno da ronda
+**APROVADOS, nível da casa ou acima:**
+- **Farmácia Anchieta (Interiores 3): a melhor entrega da noite.** Ajustes: madeira do balcão com veio e batida a 40 cm; variar caixa e posição na vitrine; à noite baixar a luz, hoje noite seca e meio-dia parecem a mesma loja. **Siga: estoque, sala do farmacêutico, escritório com cofre; depois o bar da esquina.**
+- **Sobrado, térreo (Interiores 2):** cozinha e escada lindas, o ladrilho que sobrou nos degraus conta a vida dele. A foto da escada está escura demais para julgar.
+- **Tor Quintal, painel e banco (Dano):** o rasgo costurado com linha verde está no nível da Quitanda. É a régua dos carros daqui em diante.
+- **Letreiros da Rua do Conjunto (Marca):** aprovados. Descanse.
+**VOLTAM:**
+- **Cidadão (Catálogo):** bem feito e **sem dono**. Limpo demais, plástico igual em toda parte. É carro de aplicativo que roda 14 horas: conte isso. Depois do vagão do trem.
+- **Céus 1 e 2 (Luz):** o fiapo sai todo do mesmo ponto, parece risco de velocidade; quebre a direção e varie o tamanho. **Céu 5:** listras horizontais finas. Os outros três, lindos. A rua na hora azul está de cinema.
+- **Nélson (Gente):** corpo certo; o bigode ainda é uma placa branca. Espera a cabeça do MetaHuman.
+**PC:** corpo dos dois. A Cantina está escura demais por dentro: guarde para depois deles.
+**Limite: 63%.** Marca, Física, Sistemas e Vozes **não pegam tarefa nova** até de manhã.
+
 ## 29/12, 22h55: comércio espalhado
 O Victor quer as lojas distribuídas, não amontoadas. Números novos em `campo/cidade/MUNDO.md`. **SISTEMAS e MARCA**, sem pressa: escolher 19 das 39 lojas da Augusta para mudar de bairro.
 
