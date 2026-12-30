@@ -1,0 +1,886 @@
+{
+ "esconderijo": {
+  "onde": "atrás do azulejo bege que não combina, na altura do peito, no painel da palmeira",
+  "pos": [
+   -14.577,
+   6.736,
+   -89.224
+  ],
+  "medida_m": [
+   0.12,
+   0.12,
+   0.07
+  ],
+  "abre": "solto/azulejo_solto",
+  "nota": "cabe uma chave ou um papel dobrado; sem carta"
+ },
+ "nome": "Portaria principal do Conjunto Palmeiral",
+ "origem": "a de campo/palmeiral/planta/conjunto.json, igual aos blocos da base; os nós já estão no lugar",
+ "triangulos": {
+  "estrutura": 500654,
+  "ferragem": 183688,
+  "luz": 1684,
+  "miudo": 88312,
+  "vidro": 12880,
+  "azulejo": 266240,
+  "mexe": 61600,
+  "solto": 79534
+ },
+ "mexe": [
+  {
+   "no": "janela_carros",
+   "pos": [
+    -14.24202,
+    6.66062,
+    -96.58258
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "corre": [
+    -1,
+    0,
+    0
+   ],
+   "curso": 1.218,
+   "aberta": 0.52
+  },
+  {
+   "no": "porta_carros",
+   "pos": [
+    -12.7706,
+    5.66562,
+    -97.87701
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "eixo": [
+    0,
+    0,
+    1
+   ],
+   "abre_graus": [
+    0,
+    100
+   ]
+  },
+  {
+   "no": "janela_pedestre",
+   "pos": [
+    -13.99145,
+    6.63003,
+    -104.69887
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "corre": [
+    -1,
+    0,
+    0
+   ],
+   "curso": 0.867,
+   "aberta": 0.52
+  },
+  {
+   "no": "porta_pedestre",
+   "pos": [
+    -12.85573,
+    5.63503,
+    -106.38599
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "eixo": [
+    0,
+    0,
+    1
+   ],
+   "abre_graus": [
+    0,
+    100
+   ]
+  },
+  {
+   "no": "portinhola",
+   "pos": [
+    -14.00579,
+    5.5922,
+    -102.48788
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "eixo": [
+    0,
+    0,
+    1
+   ],
+   "abre_graus": [
+    0,
+    95
+   ],
+   "som": "portao_pedestre"
+  },
+  {
+   "no": "catraca_giro",
+   "pos": [
+    -13.95483,
+    6.3722,
+    -103.86394
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "eixo": [
+    0.0,
+    0.57735,
+    -0.8165
+   ],
+   "passo_graus": 120,
+   "som": "catraca"
+  },
+  {
+   "no": "cancela_entrada",
+   "pos": [
+    -11.6118,
+    6.50087,
+    -96.60725
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "eixo": [
+    1,
+    0,
+    0
+   ],
+   "abre_graus": [
+    0,
+    -86
+   ],
+   "tempo_s": 2.2,
+   "som": "cancela"
+  },
+  {
+   "no": "cancela_saida",
+   "pos": [
+    -16.9437,
+    6.3583,
+    -98.00555
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "eixo": [
+    1,
+    0,
+    0
+   ],
+   "abre_graus": [
+    0,
+    86
+   ],
+   "tempo_s": 2.2,
+   "som": "cancela"
+  }
+ ],
+ "soltos": [
+  {
+   "malha": "azulejo_solto",
+   "massa_kg": 0.38,
+   "material": "ceramica",
+   "pos": [
+    -14.61684,
+    6.73622,
+    -89.22634
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "medida_m": [
+    0.004,
+    0.15,
+    0.15
+   ],
+   "triangulos": 512
+  },
+  {
+   "malha": "caixa_do_gato",
+   "massa_kg": 0.6,
+   "material": "papelao",
+   "pos": [
+    -10.3715,
+    5.77911,
+    -97.48069
+   ],
+   "quat": [
+    0.002065,
+    0.155838,
+    0.013088,
+    0.987694
+   ],
+   "medida_m": [
+    0.46,
+    0.24,
+    0.33
+   ],
+   "triangulos": 6548
+  },
+  {
+   "malha": "pote_do_gato",
+   "massa_kg": 0.12,
+   "material": "plastico",
+   "pos": [
+    -10.81991,
+    5.66593,
+    -97.73871
+   ],
+   "quat": [
+    -0.000245,
+    -0.018507,
+    0.013247,
+    0.999741
+   ],
+   "medida_m": [
+    0.132,
+    0.04,
+    0.132
+   ],
+   "triangulos": 2440
+  },
+  {
+   "malha": "livro_de_ocorrencia",
+   "massa_kg": 0.9,
+   "material": "papel",
+   "pos": [
+    -15.27337,
+    6.41721,
+    -97.17316
+   ],
+   "quat": [
+    0.0,
+    0.749223,
+    0.0,
+    0.662318
+   ],
+   "medida_m": [
+    0.45,
+    0.019,
+    0.304
+   ],
+   "triangulos": 3172
+  },
+  {
+   "malha": "caneta",
+   "massa_kg": 0.008,
+   "material": "plastico",
+   "pos": [
+    -15.20221,
+    6.43088,
+    -97.28855
+   ],
+   "quat": [
+    -0.00905,
+    0.905002,
+    -0.004253,
+    0.425291
+   ],
+   "medida_m": [
+    0.144,
+    0.01,
+    0.01
+   ],
+   "triangulos": 78
+  },
+  {
+   "malha": "radio_de_pilha",
+   "massa_kg": 0.8,
+   "material": "plastico",
+   "pos": [
+    -15.36269,
+    6.58719,
+    -97.89532
+   ],
+   "quat": [
+    -0.0,
+    -0.740563,
+    -0.0,
+    0.671987
+   ],
+   "medida_m": [
+    0.22,
+    0.361,
+    0.076
+   ],
+   "triangulos": 4612
+  },
+  {
+   "malha": "termica",
+   "massa_kg": 0.9,
+   "material": "plastico",
+   "pos": [
+    -14.57122,
+    6.55632,
+    -97.86264
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "medida_m": [
+    0.174,
+    0.299,
+    0.122
+   ],
+   "triangulos": 1452
+  },
+  {
+   "malha": "copinho",
+   "massa_kg": 0.006,
+   "material": "plastico",
+   "pos": [
+    -14.41692,
+    6.43283,
+    -97.87194
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "medida_m": [
+    0.058,
+    0.052,
+    0.058
+   ],
+   "triangulos": 360
+  },
+  {
+   "malha": "pilha_de_copinhos",
+   "massa_kg": 0.03,
+   "material": "plastico",
+   "pos": [
+    -14.33542,
+    6.46382,
+    -97.90895
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "medida_m": [
+    0.059,
+    0.114,
+    0.058
+   ],
+   "triangulos": 2112
+  },
+  {
+   "malha": "radio_ht",
+   "massa_kg": 0.3,
+   "material": "plastico",
+   "pos": [
+    -14.9278,
+    6.53932,
+    -97.88649
+   ],
+   "quat": [
+    0.0,
+    0.990313,
+    0.0,
+    0.138856
+   ],
+   "medida_m": [
+    0.09,
+    0.265,
+    0.081
+   ],
+   "triangulos": 3208
+  },
+  {
+   "malha": "cadeira_carros",
+   "massa_kg": 9.0,
+   "material": "metal",
+   "pos": [
+    -14.56416,
+    6.13493,
+    -97.09293
+   ],
+   "quat": [
+    0.0,
+    0.964167,
+    0.0,
+    0.265295
+   ],
+   "medida_m": [
+    0.595,
+    0.976,
+    0.565
+   ],
+   "triangulos": 10440
+  },
+  {
+   "malha": "ventilador",
+   "massa_kg": 2.2,
+   "material": "plastico",
+   "pos": [
+    -13.95389,
+    6.61873,
+    -97.8544
+   ],
+   "quat": [
+    -0.0,
+    -0.89945,
+    -0.0,
+    0.437023
+   ],
+   "medida_m": [
+    0.211,
+    0.424,
+    0.303
+   ],
+   "triangulos": 14248
+  },
+  {
+   "malha": "mochila_do_edmar",
+   "massa_kg": 2.4,
+   "material": "pano",
+   "pos": [
+    -13.11925,
+    5.88874,
+    -96.82365
+   ],
+   "quat": [
+    0.0,
+    0.180495,
+    0.0,
+    0.983576
+   ],
+   "medida_m": [
+    0.3,
+    0.482,
+    0.283
+   ],
+   "triangulos": 3904
+  },
+  {
+   "malha": "apostila",
+   "massa_kg": 0.7,
+   "material": "papel",
+   "pos": [
+    -14.06253,
+    6.38601,
+    -105.00871
+   ],
+   "quat": [
+    0.0,
+    0.05646,
+    0.0,
+    0.998405
+   ],
+   "medida_m": [
+    0.2,
+    0.018,
+    0.275
+   ],
+   "triangulos": 1028
+  },
+  {
+   "malha": "cruzadas",
+   "massa_kg": 0.1,
+   "material": "papel",
+   "pos": [
+    -13.66502,
+    6.38257,
+    -104.93395
+   ],
+   "quat": [
+    0.0,
+    -0.167714,
+    0.0,
+    0.985836
+   ],
+   "medida_m": [
+    0.16,
+    0.005,
+    0.197
+   ],
+   "triangulos": 400
+  },
+  {
+   "malha": "cadeira_pedestre",
+   "massa_kg": 9.0,
+   "material": "metal",
+   "pos": [
+    -13.97103,
+    6.10433,
+    -105.53317
+   ],
+   "quat": [
+    0.0,
+    -0.588262,
+    0.0,
+    0.80867
+   ],
+   "medida_m": [
+    0.595,
+    0.976,
+    0.565
+   ],
+   "triangulos": 9924
+  },
+  {
+   "malha": "encomenda_1",
+   "massa_kg": 6.0,
+   "material": "papelao",
+   "pos": [
+    -14.51626,
+    5.76658,
+    -106.26559
+   ],
+   "quat": [
+    0.0,
+    -0.00351,
+    0.0,
+    0.999994
+   ],
+   "medida_m": [
+    0.46,
+    0.302,
+    0.363
+   ],
+   "triangulos": 3044
+  },
+  {
+   "malha": "encomenda_2",
+   "massa_kg": 2.5,
+   "material": "papelao",
+   "pos": [
+    -14.52598,
+    6.02861,
+    -106.27599
+   ],
+   "quat": [
+    0.0,
+    -0.058477,
+    0.0,
+    0.998289
+   ],
+   "medida_m": [
+    0.38,
+    0.222,
+    0.303
+   ],
+   "triangulos": 2364
+  },
+  {
+   "malha": "encomenda_3",
+   "massa_kg": 0.8,
+   "material": "papelao",
+   "pos": [
+    -14.49585,
+    6.20066,
+    -106.27488
+   ],
+   "quat": [
+    0.0,
+    0.041478,
+    0.0,
+    0.999139
+   ],
+   "medida_m": [
+    0.3,
+    0.122,
+    0.243
+   ],
+   "triangulos": 1696
+  },
+  {
+   "malha": "encomenda_4",
+   "massa_kg": 4.0,
+   "material": "papelao",
+   "pos": [
+    -14.04553,
+    5.78661,
+    -106.27821
+   ],
+   "quat": [
+    0.0,
+    -0.043496,
+    0.0,
+    0.999054
+   ],
+   "medida_m": [
+    0.4,
+    0.342,
+    0.303
+   ],
+   "triangulos": 2796
+  },
+  {
+   "malha": "encomenda_5",
+   "massa_kg": 0.9,
+   "material": "papelao",
+   "pos": [
+    -14.06495,
+    6.0337,
+    -106.28895
+   ],
+   "quat": [
+    0.0,
+    0.091362,
+    0.0,
+    0.995818
+   ],
+   "medida_m": [
+    0.26,
+    0.151,
+    0.203
+   ],
+   "triangulos": 1596
+  },
+  {
+   "malha": "guarda_chuva",
+   "massa_kg": 0.5,
+   "material": "pano",
+   "pos": [
+    -13.61822,
+    6.04277,
+    -106.45421
+   ],
+   "quat": [
+    -0.059954,
+    -0.018476,
+    -0.00111,
+    0.99803
+   ],
+   "medida_m": [
+    0.094,
+    0.851,
+    0.055
+   ],
+   "triangulos": 832
+  },
+  {
+   "malha": "esmalte_de_unha",
+   "massa_kg": 0.03,
+   "material": "vidro",
+   "pos": [
+    -13.43814,
+    6.41073,
+    -104.84549
+   ],
+   "quat": [
+    0.0,
+    -0.018509,
+    0.0,
+    0.999829
+   ],
+   "medida_m": [
+    0.029,
+    0.069,
+    0.029
+   ],
+   "triangulos": 228
+  },
+  {
+   "malha": "tapete",
+   "massa_kg": 0.8,
+   "material": "borracha",
+   "pos": [
+    -12.46529,
+    5.5778,
+    -105.98526
+   ],
+   "quat": [
+    0.0,
+    0.70816,
+    0.0,
+    0.706053
+   ],
+   "medida_m": [
+    0.58,
+    0.01,
+    0.34
+   ],
+   "triangulos": 2540
+  }
+ ],
+ "luzes": [
+  {
+   "nome": "marquise_1",
+   "pos": [
+    -14.468,
+    9.432,
+    -90.008
+   ],
+   "lumens": 900,
+   "kelvin": 4000,
+   "tipo": "PointLight",
+   "raio_m": 0.12,
+   "nota": ""
+  },
+  {
+   "nome": "marquise_2",
+   "pos": [
+    -14.361,
+    9.432,
+    -92.906
+   ],
+   "lumens": 0,
+   "kelvin": 4000,
+   "tipo": "PointLight",
+   "raio_m": 0.12,
+   "nota": "queimada"
+  },
+  {
+   "nome": "marquise_3",
+   "pos": [
+    -14.27,
+    9.432,
+    -95.355
+   ],
+   "lumens": 900,
+   "kelvin": 4000,
+   "tipo": "PointLight",
+   "raio_m": 0.12,
+   "nota": ""
+  },
+  {
+   "nome": "marquise_4",
+   "pos": [
+    -14.126,
+    9.432,
+    -99.252
+   ],
+   "lumens": 900,
+   "kelvin": 4000,
+   "tipo": "PointLight",
+   "raio_m": 0.12,
+   "nota": ""
+  },
+  {
+   "nome": "marquise_5",
+   "pos": [
+    -14.028,
+    9.432,
+    -101.9
+   ],
+   "lumens": 900,
+   "kelvin": 4000,
+   "tipo": "PointLight",
+   "raio_m": 0.12,
+   "nota": ""
+  },
+  {
+   "nome": "marquise_6",
+   "pos": [
+    -13.97,
+    9.432,
+    -103.449
+   ],
+   "lumens": 900,
+   "kelvin": 4000,
+   "tipo": "PointLight",
+   "raio_m": 0.12,
+   "nota": ""
+  },
+  {
+   "nome": "guarita_carros",
+   "pos": [
+    -14.198,
+    8.006,
+    -97.303
+   ],
+   "lumens": 1500,
+   "kelvin": 5000,
+   "tipo": "RectLight",
+   "tamanho_m": [
+    1.2,
+    0.05
+   ]
+  },
+  {
+   "nome": "guarita_pedestre",
+   "pos": [
+    -13.94,
+    7.975,
+    -105.61
+   ],
+   "lumens": 1100,
+   "kelvin": 5000,
+   "tipo": "RectLight",
+   "tamanho_m": [
+    0.9,
+    0.05
+   ]
+  },
+  {
+   "nome": "letreiro_1",
+   "pos": [
+    -16.183,
+    9.962,
+    -94.775
+   ],
+   "lumens": 700,
+   "kelvin": 4300,
+   "tipo": "RectLight",
+   "tamanho_m": [
+    1.2,
+    0.05
+   ],
+   "nota": "aponta para cima, para as letras"
+  },
+  {
+   "nome": "letreiro_2",
+   "pos": [
+    -15.99,
+    9.962,
+    -99.972
+   ],
+   "lumens": 700,
+   "kelvin": 4300,
+   "tipo": "RectLight",
+   "tamanho_m": [
+    1.2,
+    0.05
+   ],
+   "nota": "aponta para cima, para as letras"
+  }
+ ]
+}
