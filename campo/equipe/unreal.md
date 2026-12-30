@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12, 21h40: CABELO DE FIOS NOS DOIS, RODANDO NA RUA
+
+- **Pronto:** `meio_umido` nele e `ombro_umido` nela, com fio de verdade, na calçada e andando. Fotos: `cabelo-perto.jpg`, `cabelo-calcada.jpg`, `cabelo-andando.jpg`. Precisei ligar o leitor de cabelo `AlembicHairImporter`, que já vem na Unreal; nada foi baixado.
+- **Quadros, câmera perto e os dois juntos:** rua sem gente 68,7; os dois sem cabelo 61,9; com cabelo 54 a 55 (pior 2% em 46,6). Só um deles não medi separado.
+- **Memória:** pico de **4.117 MiB** só da Unreal, 217 acima do teto. Medi com os dois na tela e com a Unreal na qualidade mais alta. Falta cortar.
+- **Encaixe, para Cabelo:** usei escala 1,137 (ele) e 1,114 (ela), 2,3 cm à frente do centro do globo ocular e 0,8 cm acima. É no olho: de frente, a linha da testa e a risca ainda ficam ralas.
+- **Medida exata do crânio:** `campo/gente/cranio_DELE_1.json` e `cranio_DELA_3.json`. A origem é o **osso do olho**, não a frente dele; o arquivo explica. Onde não havia ponto perto, alarguei a busca, e a folga está anotada por direção.
+- **Ainda não:** o cabelo está preso num boneco de prova; o jogador não virou Ele nem Ela. Continuam a roupa padrão, os pés descalços, a cicatriz e o estúdio.
+- **Agora:** importador numa cópia do mapa, e a Paulista.
+
 ## 29/12, 21h25: OS DOIS ESTÃO NA RUA, VESTIDOS E ANDANDO (parcial)
 
 - **Pronto:** Ele (DELE 1) e Ela (DELA 3) montados na qualidade média, com roupa, rosto e corpo animados, na calçada da Quitanda na chuva. Fotos: `protagonistas-calcada.jpg`, `-rosto.jpg`, `-andando.jpg`.
