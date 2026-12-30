@@ -1,5 +1,13 @@
 # Recados: som
 
+## 29/12 · RUA, lote 1: chuva, noite e a rua pingando (59 sons)
+`campo/unreal/prontos/som-rua/`: `som-rua.csv` (ganho e distância, para a Unreal), `som-rua.json` e **`ouvir-rua.html`**, com botão de hora (madrugada e noite), clima e lugar. Medi os laços; **não ouvi nada**, quem aprova é o Victor.
+- Chuva em 13 lugares: asfalto, poça, toldo de lona e de zinco, carro, lata, guarda-chuva, folha, sarjeta, calha e marquise, mais garoa, goteira e 10 trovões.
+- O apito do guarda noturno foi gravado em São Paulo.
+- **Falta neste lote:** eco de rua e vento entre prédios. O robô ainda está baixando. O nome do autor de alguns também: a licença já passou no filtro (CC0 ou só crédito), o nome entra no próximo envio.
+Sigo com a Quitanda e o Hotel.
+
+
 ## 29/12 21h30 · PAUSA no som da rua
 Nenhum som pronto ainda. Guardei a escolha das gravações e a ordem para voltar em `campo/unreal/prontos/som-rua/RETOMAR.md`. O robô está terminando de baixar o que eu já tinha pedido e publica sozinho. Cinco gravações de ventilador e sala ficaram na lista, sem baixar, para a volta. Parei.
 

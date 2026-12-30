@@ -1,0 +1,1195 @@
+{
+ "sobre": "Som da rua, da chuva e das lojas. FLAC 48 kHz 16 bits. ganho em dB sobre o arquivo; distancia em metros: ate dist_perto o som e cheio, em dist_longe some; 0 e 0 = cama sem posicao, 2D.",
+ "porta": {
+  "fechar_s": 0.5,
+  "abafa_db": -16,
+  "corta_agudos_hz": 450,
+  "aberta_db": -5,
+  "aberta_hz": 3500
+ },
+ "clima": {
+  "passagem_s": 4
+ },
+ "sons": [
+  {
+   "arquivo": "chuva/chuva-asfalto-media.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 28.0,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 3,
+   "dist_longe_m": 25,
+   "rms": -35.1,
+   "centro_hz": 6634,
+   "emenda": 0.06,
+   "onda_db": 6.4,
+   "fontes": [
+    {
+     "nome": "Rain on concrete, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1289.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-asfalto-forte.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": 0,
+   "dist_perto_m": 4,
+   "dist_longe_m": 40,
+   "rms": -30.1,
+   "centro_hz": 4783,
+   "emenda": 0.11,
+   "onda_db": 3.0,
+   "fontes": [
+    {
+     "nome": "fs826025",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/826025/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-poca.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 28.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 1,
+   "dist_longe_m": 10,
+   "rms": -35.1,
+   "centro_hz": 6190,
+   "emenda": 0.04,
+   "onda_db": 4.1,
+   "fontes": [
+    {
+     "nome": "Rain on Puddle, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1290.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-toldo.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": -7,
+   "dist_perto_m": 1,
+   "dist_longe_m": 9,
+   "rms": -29.5,
+   "centro_hz": 2426,
+   "emenda": 0.21,
+   "onda_db": 3.3,
+   "fontes": [
+    {
+     "nome": "fs164875",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/164875/"
+    }
+   ],
+   "nota": "lona de barraca de verdade"
+  },
+  {
+   "arquivo": "chuva/chuva-toldo-zinco.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 22.0,
+   "canais": 2,
+   "ganho": -7,
+   "dist_perto_m": 1,
+   "dist_longe_m": 12,
+   "rms": -30.3,
+   "centro_hz": 1778,
+   "emenda": 0.47,
+   "onda_db": 5.2,
+   "fontes": [
+    {
+     "nome": "fs23087",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/23087/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-carro.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 28.0,
+   "canais": 2,
+   "ganho": -11,
+   "dist_perto_m": 1,
+   "dist_longe_m": 9,
+   "rms": -23.0,
+   "centro_hz": 671,
+   "emenda": 0.23,
+   "onda_db": 2.6,
+   "fontes": [
+    {
+     "nome": "Rain on car roof, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1293.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-carro-forte.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 28.0,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 1,
+   "dist_longe_m": 14,
+   "rms": -23.0,
+   "centro_hz": 682,
+   "emenda": 0.16,
+   "onda_db": 5.3,
+   "fontes": [
+    {
+     "nome": "Big rain on car roof, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1294.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-lata.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 28.0,
+   "canais": 2,
+   "ganho": -11,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -30.2,
+   "centro_hz": 2086,
+   "emenda": 0.03,
+   "onda_db": 3.4,
+   "fontes": [
+    {
+     "nome": "Rain on wheelbarrow, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1291.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-guarda-chuva.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 18.0,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 0.3,
+   "dist_longe_m": 3,
+   "rms": -28.0,
+   "centro_hz": 1791,
+   "emenda": 0.04,
+   "onda_db": 4.6,
+   "fontes": [
+    {
+     "nome": "Rain Under an Umbrella, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2679.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-folha.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 2,
+   "dist_longe_m": 14,
+   "rms": -38.5,
+   "centro_hz": 3672,
+   "emenda": 0.09,
+   "onda_db": 2.8,
+   "fontes": [
+    {
+     "nome": "fs836064",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/836064/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-folha-forte.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 26.0,
+   "canais": 2,
+   "ganho": -7,
+   "dist_perto_m": 2,
+   "dist_longe_m": 18,
+   "rms": -27.7,
+   "centro_hz": 2814,
+   "emenda": 0.17,
+   "onda_db": 2.3,
+   "fontes": [
+    {
+     "nome": "fs131587",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/131587/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-sarjeta.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": -12,
+   "dist_perto_m": 1.5,
+   "dist_longe_m": 16,
+   "rms": -23.0,
+   "centro_hz": 871,
+   "emenda": 0.29,
+   "onda_db": 1.1,
+   "fontes": [
+    {
+     "nome": "fs258187",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/258187/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-calha.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 22.0,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 1,
+   "dist_longe_m": 10,
+   "rms": -27.2,
+   "centro_hz": 653,
+   "emenda": 0.14,
+   "onda_db": 4.3,
+   "fontes": [
+    {
+     "nome": "fs787956",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/787956/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/chuva-beirada.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 1,
+   "dist_longe_m": 12,
+   "rms": -26.2,
+   "centro_hz": 764,
+   "emenda": 0.08,
+   "onda_db": 2.2,
+   "fontes": [
+    {
+     "nome": "fs788147",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/788147/"
+    }
+   ],
+   "nota": "agua caindo da marquise no piso"
+  },
+  {
+   "arquivo": "chuva/garoa.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": -15,
+   "dist_perto_m": 3,
+   "dist_longe_m": 25,
+   "rms": -24.5,
+   "centro_hz": 1067,
+   "emenda": 0.33,
+   "onda_db": 2.9,
+   "fontes": [
+    {
+     "nome": "fs773195",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/773195/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/garoa-folha.flac",
+   "grupo": "chuva",
+   "laco": true,
+   "dur": 20.0,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 2,
+   "dist_longe_m": 12,
+   "rms": -32.6,
+   "centro_hz": 5489,
+   "emenda": 0.49,
+   "onda_db": 1.9,
+   "fontes": [
+    {
+     "nome": "fs751100",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/751100/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-1.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -22.4,
+   "centro_hz": 1176,
+   "fontes": [
+    {
+     "nome": "Drops of water #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1384.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-2.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -25.3,
+   "centro_hz": 1234,
+   "fontes": [
+    {
+     "nome": "Drops of water #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1384.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-3.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -22.2,
+   "centro_hz": 1833,
+   "fontes": [
+    {
+     "nome": "Drops of water #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1384.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-4.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -22.3,
+   "centro_hz": 1291,
+   "fontes": [
+    {
+     "nome": "Drops of water #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1384.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-5.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -22.9,
+   "centro_hz": 1150,
+   "fontes": [
+    {
+     "nome": "Drops of water #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1384.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-6.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -28.1,
+   "centro_hz": 1420,
+   "fontes": [
+    {
+     "nome": "Drops of Water #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1386.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-7.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -25.0,
+   "centro_hz": 1171,
+   "fontes": [
+    {
+     "nome": "Drops of Water #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1386.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-8.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -26.4,
+   "centro_hz": 1366,
+   "fontes": [
+    {
+     "nome": "Drops of Water #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1386.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-9.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -28.4,
+   "centro_hz": 1467,
+   "fontes": [
+    {
+     "nome": "Drops of Water #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1386.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/goteira-10.flac",
+   "grupo": "chuva",
+   "laco": false,
+   "dur": 0.55,
+   "canais": 2,
+   "ganho": -25,
+   "dist_perto_m": 1,
+   "dist_longe_m": 8,
+   "rms": -23.2,
+   "centro_hz": 1228,
+   "fontes": [
+    {
+     "nome": "Drops of Water #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1386.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-longe-1.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 26.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -28.9,
+   "centro_hz": 99,
+   "fontes": [
+    {
+     "nome": "fs177926",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/177926/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-longe-2.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 24.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.3,
+   "centro_hz": 122,
+   "fontes": [
+    {
+     "nome": "fs177926",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/177926/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-longe-3.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 24.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -25.0,
+   "centro_hz": 92,
+   "fontes": [
+    {
+     "nome": "fs177926",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/177926/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-longe-4.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 32.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -29.4,
+   "centro_hz": 95,
+   "fontes": [
+    {
+     "nome": "fs177926",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/177926/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-longe-5.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -30.5,
+   "centro_hz": 82,
+   "fontes": [
+    {
+     "nome": "fs177926",
+     "licenca": "CC0 ou CC BY, a conferir",
+     "pagina": "https://freesound.org/s/177926/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-perto-1.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 17.28,
+   "canais": 2,
+   "ganho": 0,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -32.1,
+   "centro_hz": 365,
+   "fontes": [
+    {
+     "nome": "Thunder, Close by Fission9",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/505113/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-perto-2.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 20.0,
+   "canais": 2,
+   "ganho": 0,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -21.9,
+   "centro_hz": 163,
+   "fontes": [
+    {
+     "nome": "Thunder #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2718.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-perto-3.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 11.0,
+   "canais": 2,
+   "ganho": 0,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -19.8,
+   "centro_hz": 232,
+   "fontes": [
+    {
+     "nome": "Thunder #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-3114.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-perto-4.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 16.5,
+   "canais": 2,
+   "ganho": 0,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -22.8,
+   "centro_hz": 253,
+   "fontes": [
+    {
+     "nome": "Thunder #4, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-3115.html"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/trovao-perto-5.flac",
+   "grupo": "trovao",
+   "laco": false,
+   "dur": 18.0,
+   "canais": 2,
+   "ganho": 0,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -22.1,
+   "centro_hz": 109,
+   "fontes": [
+    {
+     "nome": "thunder crack.wav by cognito perceptu",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/347853/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/cama-madrugada.flac",
+   "grupo": "noite",
+   "laco": true,
+   "dur": 60.0,
+   "canais": 2,
+   "ganho": -15,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 310,
+   "emenda": 0.42,
+   "onda_db": 3.8,
+   "fontes": [
+    {
+     "nome": "City Night field recording by LeoGuimaray99",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/590763/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/cama-noite.flac",
+   "grupo": "noite",
+   "laco": true,
+   "dur": 60.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 218,
+   "emenda": 0.17,
+   "onda_db": 3.4,
+   "fontes": [
+    {
+     "nome": "night atmo, dogs bark, distant city 01 by tferrino",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/817792/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/vozes-longe-noite.flac",
+   "grupo": "noite",
+   "laco": true,
+   "dur": 21.5,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 490,
+   "emenda": 0.2,
+   "onda_db": 5.2,
+   "fontes": [
+    {
+     "nome": "Pedestrian Place, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0526.html"
+    },
+    {
+     "nome": "Outdoor Market #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2728.html"
+    },
+    {
+     "nome": "Atmosphere Bar #2, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0480.html"
+    }
+   ],
+   "nota": "conversa sem palavra que se entenda"
+  },
+  {
+   "arquivo": "rua/apito-guarda-1.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 2.6,
+   "canais": 2,
+   "ganho": -18,
+   "dist_perto_m": 15,
+   "dist_longe_m": 120,
+   "rms": -21.3,
+   "centro_hz": 1811,
+   "fontes": [
+    {
+     "nome": "São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil by tferrino",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/640629/"
+    }
+   ],
+   "nota": "apito de guarda noturno, gravado em Sao Paulo"
+  },
+  {
+   "arquivo": "rua/apito-guarda-2.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 2.6,
+   "canais": 2,
+   "ganho": -18,
+   "dist_perto_m": 15,
+   "dist_longe_m": 120,
+   "rms": -17.9,
+   "centro_hz": 1614,
+   "fontes": [
+    {
+     "nome": "São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil by tferrino",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/640629/"
+    }
+   ],
+   "nota": "apito de guarda noturno, gravado em Sao Paulo"
+  },
+  {
+   "arquivo": "rua/apito-guarda-3.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 2.6,
+   "canais": 2,
+   "ganho": -18,
+   "dist_perto_m": 15,
+   "dist_longe_m": 120,
+   "rms": -21.3,
+   "centro_hz": 1743,
+   "fontes": [
+    {
+     "nome": "São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil by tferrino",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/640629/"
+    }
+   ],
+   "nota": "apito de guarda noturno, gravado em Sao Paulo"
+  },
+  {
+   "arquivo": "rua/apito-guarda-4.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 2.6,
+   "canais": 2,
+   "ganho": -18,
+   "dist_perto_m": 15,
+   "dist_longe_m": 120,
+   "rms": -20.7,
+   "centro_hz": 1808,
+   "fontes": [
+    {
+     "nome": "São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil by tferrino",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/640629/"
+    }
+   ],
+   "nota": "apito de guarda noturno, gravado em Sao Paulo"
+  },
+  {
+   "arquivo": "rua/cachorro-longe-1.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 14.0,
+   "canais": 2,
+   "ganho": -22,
+   "dist_perto_m": 20,
+   "dist_longe_m": 140,
+   "rms": -23.5,
+   "centro_hz": 651,
+   "fontes": [
+    {
+     "nome": "night atmo, dogs bark, distant city 01 by tferrino",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/817792/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/cachorro-longe-2.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 13.0,
+   "canais": 2,
+   "ganho": -22,
+   "dist_perto_m": 20,
+   "dist_longe_m": 140,
+   "rms": -24.0,
+   "centro_hz": 663,
+   "fontes": [
+    {
+     "nome": "night atmo, dogs bark, distant city 01 by tferrino",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/817792/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/carro-longe-1.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 22.0,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 20,
+   "dist_longe_m": 150,
+   "rms": -20.7,
+   "centro_hz": 350,
+   "fontes": [
+    {
+     "nome": "Single Car Passing By - City and Nature Ambience by tonu.muzic",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/877215/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/carro-longe-2.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 13.01,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 20,
+   "dist_longe_m": 150,
+   "rms": -22.8,
+   "centro_hz": 916,
+   "fontes": [
+    {
+     "nome": "At A Bus Stop by Woodylein",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/213564/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/carro-longe-3.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 14.0,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 20,
+   "dist_longe_m": 150,
+   "rms": -24.1,
+   "centro_hz": 838,
+   "fontes": [
+    {
+     "nome": "At A Bus Stop by Woodylein",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/213564/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/moto-longe-1.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 8.85,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 20,
+   "dist_longe_m": 180,
+   "rms": -14.2,
+   "centro_hz": 180,
+   "fontes": [
+    {
+     "nome": "Motorcycle Passing.mp3 by Antwash",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/118565/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/moto-longe-2.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 16.0,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 20,
+   "dist_longe_m": 180,
+   "rms": -20.6,
+   "centro_hz": 253,
+   "fontes": [
+    {
+     "nome": "Motorcycle Passing By by sebnx",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/536173/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/moto-longe-3.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 16.0,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 20,
+   "dist_longe_m": 180,
+   "rms": -22.3,
+   "centro_hz": 747,
+   "fontes": [
+    {
+     "nome": "Motorbike Passing By by JPBILLINGSLEYJR",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/484486/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/onibus-longe-1.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 12.0,
+   "canais": 2,
+   "ganho": -21,
+   "dist_perto_m": 20,
+   "dist_longe_m": 150,
+   "rms": -25.5,
+   "centro_hz": 175,
+   "fontes": [
+    {
+     "nome": "Bus stop.wav by amthomas101",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/175832/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/onibus-longe-2.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 18.0,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 20,
+   "dist_longe_m": 150,
+   "rms": -21.7,
+   "centro_hz": 384,
+   "fontes": [
+    {
+     "nome": "bus air brakes and drive away by PostProdDog",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/607820/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/sirene-longe-1.flac",
+   "grupo": "noite",
+   "laco": false,
+   "dur": 13.26,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 60,
+   "dist_longe_m": 400,
+   "rms": -19.1,
+   "centro_hz": 1015,
+   "fontes": [
+    {
+     "nome": "Police siren by sofialomba",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/469411/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/pingando-rua.flac",
+   "grupo": "depois",
+   "laco": true,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 1266,
+   "emenda": 0.45,
+   "onda_db": 4.5,
+   "fontes": [
+    {
+     "nome": "city after rain wet traffic cars buses drippy sewer drain trickle and neighbour activity Montreal, Canada.flac by kyles",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/455679/"
+    }
+   ]
+  },
+  {
+   "arquivo": "chuva/pingando-arvore.flac",
+   "grupo": "depois",
+   "laco": true,
+   "dur": 40.0,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 3,
+   "dist_longe_m": 20,
+   "rms": -23.0,
+   "centro_hz": 542,
+   "emenda": 0.17,
+   "onda_db": 1.8,
+   "fontes": [
+    {
+     "nome": "Semi-quiet street in city, cars passing by, Light rain and raindrops from trees, Distant traffic noise by Pfannkuchn",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/258165/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/carro-molhado-1.flac",
+   "grupo": "depois",
+   "laco": false,
+   "dur": 28.0,
+   "canais": 2,
+   "ganho": -18,
+   "dist_perto_m": 5,
+   "dist_longe_m": 60,
+   "rms": -23.3,
+   "centro_hz": 1451,
+   "fontes": [
+    {
+     "nome": "Cars passing in a rainy street.WAV by BonnyOrbit",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/399822/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/carro-molhado-2.flac",
+   "grupo": "depois",
+   "laco": false,
+   "dur": 19.99,
+   "canais": 2,
+   "ganho": -18,
+   "dist_perto_m": 5,
+   "dist_longe_m": 60,
+   "rms": -21.1,
+   "centro_hz": 1687,
+   "fontes": [
+    {
+     "nome": "City traffic in the rain.wav by evsecrets",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/337156/"
+    }
+   ]
+  },
+  {
+   "arquivo": "rua/carro-molhado-3.flac",
+   "grupo": "depois",
+   "laco": false,
+   "dur": 16.0,
+   "canais": 2,
+   "ganho": -18,
+   "dist_perto_m": 5,
+   "dist_longe_m": 60,
+   "rms": -19.0,
+   "centro_hz": 330,
+   "fontes": [
+    {
+     "nome": "Semi-quiet street in city, cars passing by, Light rain and raindrops from trees, Distant traffic noise by Pfannkuchn",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/258165/"
+    }
+   ]
+  }
+ ]
+}
