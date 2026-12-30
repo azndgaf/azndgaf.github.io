@@ -63,13 +63,13 @@ def unreal(D):
             # perto do horizonte a passagem e em rampa (log), senao o numero cai de 128000 para 5000 num minuto; tapado, sobra um resto de sol
             T25=float(AR.sol(2.5,.8)@[.2126,.7152,.0722]); alvo=(SOL(max(al,2.5))/(T if al>2.5 else T25)); p=min(1,max(0,(al+4)/6.5)); fora=128000.**(1-p)*min(128000.,alvo)**p
             n=r.pop('_n'); t=r.pop('_t'); piso=2500**(1-max(0,n-1))*150**max(0,n-1); fora=math.exp(math.log(fora)*(1-t)+math.log(min(fora,piso))*t); r['sol_lux']=round(fora*T,1)
-            gv=1+.7*rampa(10,30,al)*(1-min(1,n)); k=k*gv; h=CP.hazul(al_); f=h*k*128000./fora
-            r.update(sol_fora_lux=round(fora),ceu_fator_r=round(f[0],4),ceu_fator_g=round(f[1],4),ceu_fator_b=round(f[2],4),**{f'nuvem_sol_{c}':float('%.5g'%(S[i]*k)) for i,c in enumerate('rgb')},**{f'nuvem_ceu_{c}':float('%.5g'%(B[i]*k)) for i,c in enumerate('rgb')},**{f'nuvem_baixo_{c}':float('%.5g'%(G[i]*k)) for i,c in enumerate('rgb')},**{f'fundo_{c}':float('%.5g'%(U[i]*k)) for i,c in enumerate('rgb')},cidade_nits=float('%.4g'%(r['cidade']*k)),sky_light=round(1/gv,3))
+            gv=1+.6*rampa(5,13.4,al)*(1-min(1,n)); k=k*gv; r['ceu_lux']=round(r['ceu_lux']*gv,2); h=CP.hazul(al_); f=h*k*128000./fora
+            r.update(sol_fora_lux=round(fora),ceu_fator_r=round(f[0],4),ceu_fator_g=round(f[1],4),ceu_fator_b=round(f[2],4),**{f'nuvem_sol_{c}':float('%.5g'%(S[i]*k)) for i,c in enumerate('rgb')},**{f'nuvem_ceu_{c}':float('%.5g'%(B[i]*k)) for i,c in enumerate('rgb')},**{f'nuvem_baixo_{c}':float('%.5g'%(G[i]*k)) for i,c in enumerate('rgb')},**{f'fundo_{c}':float('%.5g'%(U[i]*k)) for i,c in enumerate('rgb')},cidade_nits=float('%.4g'%(r['cidade']*k)),sky_light=1.0)
 if __name__=='__main__':
     unreal(D)
     os.makedirs(AQ+'/../dia',exist_ok=True)
     for n,L in D.items():
-        for r,o in zip(L,acesos(L)): r['postes']=round(o,3); r['letreiros']=round(1-rampa(12000,15500,r['ceu_lux']+r['sol_lux']*.25),2)
+        for r,o in zip(L,acesos(L)): r['postes']=round(o,3); r['letreiros']=round(1-rampa(15000,19500,r['ceu_lux']+r['sol_lux']*.25),2)
         w=csv.DictWriter(open(AQ+f'/../dia/{n}.csv','w',newline=''),L[0].keys()); w.writeheader(); w.writerows(L)
         mx=lambda k,ini=0:max((abs(b[k]-a[k]),b['hora']) for a,b in zip(L,L[1:])); s=sum(r['segundos_por_minuto'] for r in L)
         print(n,'| maior passo de EV por minuto',tuple(mx('ev100')),'| nevoa',mx('nevoa'),'| dia inteiro',round(s/60,1),'min reais | postes acendem',next(r['hora'] for r in L if r['minuto']>600 and r['postes']>0),'a',next(r['hora'] for r in L if r['minuto']>1100 and r['postes']>=1),'| apagam',next(r['hora'] for r in L if r['postes']<1),'a',next(r['hora'] for r in L if r['postes']==0))
