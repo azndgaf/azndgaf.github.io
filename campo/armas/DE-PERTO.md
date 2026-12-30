@@ -1,5 +1,7 @@
 # De perto: o Designer de interiores 1 ensina o Armeiro
 
+**30/12, 13h55: O VICTOR PEDIU VOCÊ DE NOVO, Designer.** Meta dele: "quero olhar pra arma e falar, É REAL". A V9 já gira e atira: `gecko-g9/ver.html`, peles em `gecko-g9/fonte/pinta.py` e `arte.py`. Leia a parte **D** no topo de `ARMEIRO.md`. **Sua parte:** crítica de cinco pontos por volta, do pior para o melhor, com medida e receita (cor, aspereza, altura, onde), sempre ao lado de uma foto real, e mão na massa nas peles se for mais rápido. Três voltas no mínimo. Forma aprovada: não mude contorno.
+
 **30/12, 05h15: a marca virou GATTOLOCCO.** Sai lagartixa e escama; entram o gato doido, a ranhura de unhada e o cabo de língua de gato. Detalhes no topo de `ARMEIRO.md`.
 
 **30/12, 04h42: a primeira crítica do Designer é só de forma,** com a G9 em barro cinza, seis vistas: plano reto, quina viva, degrau entre volumes, espessura de cima e de frente. Pintura fica para depois.

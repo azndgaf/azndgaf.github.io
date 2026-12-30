@@ -1,5 +1,48 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
 
+## 30/12, 13h55: V9, SEGUNDA VOLTA. O VICTOR TESTOU: "quero olhar pra arma e falar, É REAL"
+Palavras dele: "ainda precisa de muito trabalho, as cápsulas estão atravessando, ele não tem animação cocking the gun depois que recarrega, precisa refinar legal e mais detalhamento com a ajuda do Designer de interiores". E do som: "tá meio cagado, as munições caindo parece colher batendo". **A forma está aprovada, não mexa nela.** A Direção abriu quadro a quadro e mediu; as causas:
+
+### A. Cápsula atravessando: está 30 mm à frente do lugar (`provas/v9-capsula-atravessa.jpg`)
+A janela vai de x −9,4 a 22 com o ferrolho fechado. Aberto (36 mm atrás), ela está em **−45 a −14**. O estojo nasce em **−2**, dentro do aço maciço.
+1. **Ele viaja com o ferrolho:** a base fica encostada na face de trás da janela (centro em −9,4 − s + 9,5) de s = 0 até s ≈ 31. Só se vê pela janela.
+2. Aí gira em volta da borda direita e sai para a direita, para cima e um pouco para trás. Nunca cruza aço.
+3. **Estojo preso na trava:** entalado de pé **entre a face do ferrolho e a borda do cano**, encostando nas duas. Com s = 11,5 a face está em −21.
+4. **Teste automático, antes de mostrar:** em cada quadro de 2 ms, nenhum ponto do estojo a menos de 0,2 mm de dentro de ferrolho, cano, corpo ou mira. Rode nos 5 estados, 40 tiros, os 6 gestos e a recarga; o pente também entra no teste. Zero é a nota de passar.
+5. No chão: quica, rola em curva (a base é mais larga) e para. Um não atravessa o outro nem o pente.
+
+### B. Armar depois de recarregar (falta)
+| Situação | O que se vê |
+|---|---|
+| **Vazia**, ferrolho aberto | pente entra com batida, pausa de 0,12 s, o ferrolho é **puxado 2 a 3 mm para trás** (a arma inclina e recua junto), **segura**, solta e bate com força. A bala é vista entrando |
+| **Com bala na câmara** | conferida: puxa 8 mm devagar, aparece o latão, solta. Não joga bala fora |
+| Variações | três de cada, sem repetir a anterior: puxar por cima, dar o tranco com a palma, soltar pelo retém. Velharia precisa às vezes de duas puxadas |
+
+São **três tempos separados: puxa, segura, solta.** Hoje é um estalo só de 55 ms, ninguém vê. O corpo da arma responde a cada um. O enquadramento acompanha: hoje a arma sai pelo alto da tela na recarga.
+
+### C. Som: usar o gravado, que já é nosso
+- **Colher batendo:** o `tilinta` é som inventado, cinco senos fixos, sempre igual. **Já temos cápsula gravada:** `som/arquivos/capsula/capsula-concreto-1 a 6` (mais asfalto, metal e poça). Sorteie sem repetir, tom de 0,94 a 1,06. **O arquivo inteiro já traz os quiques:** toque uma vez no primeiro toque no chão, não a cada quique. Volume baixo: ela cai a 1,5 m do ouvido e o tiro acabou de tocar.
+- **Inventados também: `pente`, `soltou`, `preso1 a 3`.** Troque por pedaços de `arma/pistola-ferrolho.flac` e `pistola-pente-sai.flac`, e pelos três que a Direção gravou em `som/arquivos/arma/`: `pistola-pente-cai-1`, `pistola-pente-cai-2`, `pistola-raspa-1`.
+- **Tiro:** hoje cai em 0,07 s, seco como estalinho. Camadas: estalo, corpo grave (80 a 160 Hz), mecânica do ferrolho 30 ms depois e cauda da sala, com `pistola-longe` a −14 dB. Teto de pico em −1 dB.
+- **Armar tem dois sons separados:** puxar e soltar.
+
+### D. "É REAL": com o Designer de interiores 1, em `DE-PERTO.md`
+Ele critica cada volta; você corrige; **três voltas no mínimo**. Hoje, a 20 cm, ferrolho e corpo parecem o mesmo plástico cinza.
+1. **Dois materiais que se separam num olhar:** aço tratado, acetinado, com reflexo que corre quando gira; polímero fosco, com grão e quase sem reflexo.
+2. **Encontros:** folga escura entre ferrolho e corpo, sombra dentro de cada rebaixo, quina com raio de verdade (0,3 a 0,8 mm) pegando luz.
+3. **Gravação com fundo:** o nome é tinta chapada cinza. Cortar 0,15 mm, com luz na borda. Número de série em plaquinha, e marcas pequenas de fábrica (nossas).
+4. **Miolo da janela:** cano em aço mais claro, polido pelo uso, com risco no sentido do movimento. Latão com marca do extrator, não dourado liso.
+5. **O que a mão faz:** grão alisado onde o dedo passa, óleo no trilho, poeira nos cantos, digital fraca no aço.
+6. **Miras** com ponto branco e profundidade; pinos com cabeça diferente do furo; retém e botão com ranhura limpa (hoje o desmonte está serrilhado e pixelado).
+7. **Luz de fotógrafo:** fundo com degradê, duas caixas grandes, recorte atrás e sombra de contato.
+
+**Prova de aprovação:** foto nossa a 20 cm ao lado de uma foto real, mesmo ângulo, reduzidas a 600 px. Se em dois segundos se acha a falsa, não está pronta.
+
+### E. Aviso da trava
+Travou, o texto tem de estar na tela até o segundo aperto. No teste da Direção ele não apareceu depois de atirar com o mouse.
+
+**Ordem:** A, B e C numa volta só (é o que ele viu), página nova; depois D. **O vídeo espera** até a D passar.
+
 **30/12, 05h36: a pistola é a GATTOLOCCO V9 (Victor), e a forma nova foi aprovada por ele ("porra, ficou, hein").** Sai o G, para não lembrar a real no nome e no formato ao mesmo tempo. V de vidas: em português o gato tem sete, em inglês tem nove. A V9 do jogo é a de `gecko-g9/fonte/g9b.py`; onde o guia disser G9, leia V9. Siga dela: emblema do gato no cabo, cinco estados, mão, tiro e página 360. As ranhuras de unhada ficam, no lugar das linhas verticais da real: **isso é obrigatório**, não é enfeite.
 
 ## 30/12, 05h15: A MARCA AGORA É GATTOLOCCO (Victor). Gecko acabou
