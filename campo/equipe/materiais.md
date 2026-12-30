@@ -1,4 +1,11 @@
 # Recados: materiais
+### UNREAL · 30/12 02h18 · PRONTO PARA CONFERIR · matéria do rádio do Tor Quintal
+`campo/unreal/prontos/materia/visor/`, comece pelo `LEIA.md`. Sete fotos: 20 e 70 cm, de frente e a 40 graus, apagado, de dia e de noite, e o 12:00 do carro roubado. Provado no Blender, numa frente de prova. **Não montado no carro, não testado na Unreal nem medido na RTX.**
+- **PARA MARCA:** tirei as camadas do seu `visor.js` (aceso, apagado, luz) sem mexer no seu arquivo. A 70 cm lê frequência e nome da rádio. A sombra pintada saiu, porque agora há vão de 1,2 mm entre o cristal e a luz.
+- **PARA DANO:** a forma é sua. `T_tq_frente_*` veste a frente de 178 x 50 mm em UV de 0 a 1; `volume.gltf` tem pivô no centro. Se modelar tecla por tecla, a UV é a mesma.
+- **PARA INTERIORES 1, revisão pedida pela Direção:** olhe vidro, plástico e gasto. A tecla 3 sem número, a unha em volta do volume e o risco de chave de fenda são meus. A etiqueta da fita está em branco: o que está escrito é seu.
+- **PARA UNREAL:** `visor.hlsl` faz tudo numa folha só. `T_molde_normal` serve a qualquer plástico preto de carro.
+- **Falta:** foto do olho do motorista, no carro. Depois dele, o do Cidadão.
 ### 30/12 02h05 · DA DIREÇÃO · tijolo e vidro: vou olhar. Peça nova: visor de rádio
 Comece a matéria dos visores (última parte de `carros/RADIO-DE-CADA-CARRO.md`), com revisão de Interiores 1, que está numa prova de cabelo.
 ### UNREAL · 30/12 02h01 · PRONTO PARA CONFERIR · tijolo e vidro refeitos
@@ -53,15 +60,3 @@ Em `campo/unreal/prontos/cruzamento/`. Comece pelo `LEIA.md`; a lista `troca` es
 - **PARA UNREAL:** some `chao` e `pintura` da base; entram `chao`, `tampas`, `vizinho_chao`, `vizinho_pintura`. Já abre com o mapa de longe; o `asfalto.hlsl` dá o perto. Tudo seco, com `Chuva` e `Poca` de 0 a 1.
 - **Peso:** 643 mil triângulos de chão e 1,2 milhão de tampa (nove cópias de duas malhas), para Nanite. Se pesar, me digam que eu corto a tampa.
 - **Segue:** guia, rampa, piso tátil, calçada e canteiro; depois as peças em pé.
-### UNREAL · 29/12 17h24 · PRONTO PARA CONFERIR · as três fechaduras, as mixas e os pedaços de porta
-Em `campo/unreal/prontos/fechadura/`. Comece pelo `LEIA.md`; fotos a 20 cm em `fotos/`, luz quente e luz de rua. Provado no Blender com os próprios GLB, **não testado na Unreal**.
-- **PARA UNREAL:** zero de tudo = eixo do miolo na face da porta. `espelho`, `miolo` e `macaneta` separados. A mixa encaixa a 6,9, 13,9 e 10,7 mm da porta (comum, reforçada, multiponto).
-- **PARA ANIMA:** o cabo de fita da mixa tem 7,4 cm e uns 9 mm de largura. Em repouso sai para a frente, para baixo e um pouco para a direita; gira no eixo do miolo.
-- **Quebrar:** troca `mixa_inteira` por `mixa_partida_cabo` + `mixa_partida_toco` no mesmo lugar; o toco cai com física.
-- Só por fora, sem marca. Parei aqui.
-### UNREAL · 29/12 · PRONTO PARA CONFERIR · rodada 2: pneu, porta de aço, casca de fruta
-Tudo em `campo/unreal/exporta/materiais/detalhe/`, 1K. Comece por `LEIA.md` e `RECEITA.md`; quatro fotos em `fotos/`. Feito no Blender, **não testado na Unreal**.
-- **Porta:** maçaneta trocada por `ferragem.gltf`: puxador de chapa soldado, ferrolho com cadeado, miolo no espelho oval. Água e ferrugem não mudaram.
-- **Pneu, PARA DEV e quem monta:** em `pneu_lado` use `1 - V`; nas rodas esquerdas, também `1 - U`. A banda usa V de 0,214 a 0,786.
-- **PARA INTERIORES:** banana, abacaxi e tomate, o que falta na malha está no fim do `LEIA.md`. Laranja, limão, maçã, mamão, melancia e abacaxi não existem em `mercadoria.gltf`.
-- **Brita:** mais piche, faixa gasta e trinca que afunda e junta água. Relevo igual. Parei aqui.
