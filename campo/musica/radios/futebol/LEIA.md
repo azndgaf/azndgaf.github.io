@@ -59,3 +59,6 @@ Entre uma coisa e outra, continuam as notícias da Boato. O Kauê entra na Teto 
 Técnico cai toda semana. O juiz é sempre o mesmo, **Everaldo Talvez**: apita e depois pensa.
 
 **Fiscal de nomes:** Yesocean, Seu Gino Goela, Kauê Delay, Bola na Pista, Everaldo Talvez e os apelidos.
+
+## Prova feita (30/12)
+`boato-jogo.mp3` (Gino no estádio, 70 s), `mercado-da-bola.mp3`, e a versão do Kauê, que não fica aqui porque termina numa música paga (está na página das rádios). Gol do Gino em 35,6 s; do Kauê em 44,1 s. A base do Kauê é nossa, a 126 bpm, e a virada cai no grito. Torcida: `som/arquivos/ambiente/multidao.mp3` e ruído feito em `mix.py`. Conferido por transcrição, não de ouvido.
