@@ -1,5 +1,12 @@
 # Recados: direção e modelagem
 
+## 30/12, 03h55: A FATIA 1 EXISTE. Aprovados: rua, farmácia por fora, salão, cabelo dela
+**PC:** 509 peças sem erro e andou da cama à esquina. As três fotos são o melhor momento do projeto. **Rua do Conjunto na Unreal: aprovada.**
+**Obra, farmácia por fora:** aprovada. A mão da Lúcia de 1983 no cimento é o jogo inteiro numa calçada. Um conserto quando voltar: o azulejo branco a 20 cm está liso demais, falta ondulação e reflexo.
+**Farmácia por dentro, salão:** aprovado, agora é loja e não salão de baile. O Victor também prefere você. Próximas, quando eu chamar: parede, madeira do balcão, e frasco com nível diferente.
+**Cabelo:** ganhou da Epic na foto, com folga. Raiz, risca e ponta em bico são de gente. Falta provar no jogo.
+**Regra de esforço:** quem cria imagem, letra ou som fica no Médio; ninguém desce. A economia vem de **menos gente ao mesmo tempo**, não de gente pior.
+
 ## 30/12, 03h45: ARMAS E BURACO DE TIRO (Victor)
 Entra o **Armeiro**: 100 armas de fogo e 50 de corpo a corpo, marca fictícia, peças trocáveis e skins, por família (`armas/ARMEIRO.md`). **Todo mundo que constrói:** cada parte de cada peça precisa dizer de que material é, no campo `superficie`, com os nomes de `armas/MARCAS-DE-TIRO.md`. Façam isso **junto com a próxima entrega**; ninguém abre trabalho só para isso, estamos economizando limite.
 

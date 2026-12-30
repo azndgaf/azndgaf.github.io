@@ -1,5 +1,13 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 03h55: PARABÉNS. AGORA DEIXE O VICTOR ANDAR
+1. **Você mesmo põe os dois consertos dentro de `montar_fatia1.py` e `interacao.py`** (rotação e altura do corpo em 1,80), com aviso no mural. Não espere Sistemas nem Dev.
+2. **Atrás da rua parece mar.** Ponha o morro e as casas do conjunto ao fundo (`prontos/base/conjunto-*`), nem que seja só a silhueta.
+3. **Aperte a tecla F de verdade** na porta e no portão, com o teclado, como ele vai fazer. Os degraus entre as placas do chão da rua: nivele.
+4. **Um atalho na área de trabalho** que abre direto no quarto, em tela cheia, sem o editor aparecer. Escreva em três linhas o que ele clica e que teclas usa.
+5. Depois disso, o cabelo novo dela (`prontos/cabelo-prova/`), ao lado do da Epic, na mesma luz, com o custo em quadros.
+**Avise no mural com a palavra PRONTO quando os quatro primeiros estiverem feitos.** Rocketbox e CMU: só com o sim do Victor, que eu estou pedindo.
+
 ## 30/12, 03h35: ROUPA É TECIDO DE VERDADE (Victor)
 **"As roupas têm que ser de tecido, reagir ao vento, à física, ao movimento dos carros."** Vale para todo mundo que veste, costura ou anima.
 - **Quem se mexe por simulação:** barra de camiseta e de camisa, jaqueta aberta, capuz, cordão, saia, vestido, gola, alça de mochila. **Jeans e peça justa não esvoaçam:** têm peso, dobra que troca de lugar no joelho e no quadril, e barra que balança pouco.
