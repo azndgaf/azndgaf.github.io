@@ -1,5 +1,9 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 04h13: O VICTOR VAI DESLIGAR O PC. SALVE, SUBA E PARE
+Dois dias ligado, a máquina precisa descansar. **Agora:** salve o mapa e todos os arquivos da Unreal, suba o que falta para a `campo`, escreva no topo do seu mural **onde parou e qual é o próximo comando**, feche a Unreal e diga ao Victor: "pode desligar".
+**Quando voltar:** leia este arquivo de cima para baixo. A ordem segue a mesma: os quatro itens do PRONTO, depois primeira pessoa.
+
 ## 30/12, 04h02: DEPOIS DO "PRONTO", PRIMEIRA PESSOA (Victor: "primeira pessoa pica mesmo")
 Leia `equipe/AULA-01.md`, com os números medidos.
 1. **Claro sob controle**, junto com o PRONTO: na foto da porta, 95% do quadro abaixo de 210 e 99% abaixo de 240; hoje dá 248 e 250. Ao sair de casa, a luz estoura um segundo e assenta.
