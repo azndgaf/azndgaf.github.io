@@ -8,9 +8,9 @@ PES=os.environ.get('PESSOA','molde')
 FICHA=dict(
  molde=dict(tom=.164,desl=0.,verm=1.,oleo=1.,olheira=1.,barba=dict(bigode=1.,queixo=1.,mandibula=1.,pescoco=1.),falha=.25,couro=0.,poro=1.,sarda=1.,marcas=[(-4.9,152.6,.10,2.2),(2.1,148.6,.075,2.)],esp=[(-3.6,149.,.17),(4.4,149.6,.14),(1.2,161.6,.15),(-5.6,153.4,.13)],cic=None,labio=(1.,1.)),
  # ELE 2: moreno escuro, cabeça raspada, bigode e cavanhaque, pele de quem trabalha no sol
- ele2=dict(tom=.232,desl=41.3,verm=.75,oleo=1.10,olheira=.55,barba=dict(bigode=1.35,queixo=1.25,mandibula=.80,pescoco=.55),falha=.62,couro=1.,poro=1.10,sarda=.8,marcas=[(5.2,154.6,.11,2.0),(-2.2,149.4,.07,1.8),(3.0,162.6,.08,1.9)],esp=[(-4.8,150.6,.16),(-4.1,151.9,.12),(5.0,150.2,.13)],cic=((-3.0,148.3),(-3.9,147.2)),labio=(1.18,.86)),
+ ele2=dict(tom=.232,desl=41.3,verm=.75,pelo=.965,oleo=1.22,olheira=.55,barba=dict(bigode=1.35,queixo=1.25,mandibula=.80,pescoco=.55),falha=.62,couro=1.,poro=1.10,sarda=.8,marcas=[(5.2,154.6,.11,2.0),(-2.2,149.4,.07,1.8),(3.0,162.6,.08,1.9)],esp=[(-4.8,150.6,.16),(-4.1,151.9,.12),(5.0,150.2,.13)],cic=((-3.0,148.3),(-3.9,147.2)),labio=(1.34,.82)),
  # ELE 3: claro, bochecha cheia que cora, barba cerrada
- ele3=dict(tom=.108,desl=87.9,verm=.62,oleo=.95,olheira=.70,barba=dict(bigode=1.,queixo=1.2,mandibula=1.15,pescoco=.9),falha=.35,couro=.0,poro=1.15,sarda=.7,marcas=[(-5.4,151.2,.12,1.9),(4.2,156.1-1.4,.07,1.7),(1.1,146.9,.08,1.8)],esp=[(3.9,151.0,.15),(-1.8,162.4,.13),(-4.6,149.2,.14),(5.3,152.7,.11)],cic=((1.9,159.9),(2.7,160.5)),labio=(1.,1.)))[PES]
+ ele3=dict(tom=.108,desl=87.9,verm=.62,pelo=.95,oleo=.95,olheira=.70,barba=dict(bigode=1.,queixo=1.2,mandibula=1.15,pescoco=.9),falha=.35,couro=.0,poro=1.15,sarda=.7,marcas=[(-5.4,151.2,.12,1.9),(4.2,156.1-1.4,.07,1.7),(1.1,146.9,.08,1.8)],esp=[(3.9,151.0,.15),(-1.8,162.4,.13),(-4.6,149.2,.14),(5.3,152.7,.11)],cic=((1.9,159.9),(2.7,160.5)),labio=(1.,1.)))[PES]
 _r0=ruido
 def ruido(P,f,o,s): return _r0((np.asarray(P,'f4')+np.float32(FICHA['desl'])),f,o,s)      # cada pessoa cai noutro pedaço do ruído: nenhuma mancha se repete
 def sm(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
@@ -82,8 +82,8 @@ def pinta(P,Nn):
     asa=g(np.hypot(ax-1.75,(zz-153.4)*.8),.55)*frente; ves=(1-sm(0,.055,np.abs(ruido(P+wp*3,2.4,3,330))))*sm(.1,.6,ruido(P,1.1,2,331)+.35)*np.clip(bo*.8+asa+na*.5,0,1)
     san=san*(1-(bo+.55*na+.3*asa)*(1-FICHA['verm'])*.55)*(1+.13*moq*(bo+na*.6+.5)+.07*n3+.10*n2)+.10*asa*(.8+.3*n2)*FICHA['verm']+.022*ves+.055*FICHA['verm']*bo*sm(.0,.7,n1*.6+.6*n2+.5*n4)+.03*g(dl+.12,.14)*frente
     lp=np.where(zz>lin,1,0); ml=RG['labio_cima']['mapa_melanina']*lp+RG['labio_baixo']['mapa_melanina']*(1-lp); sl=RG['labio_cima']['mapa_sangue']*lp+RG['labio_baixo']['mapa_sangue']*(1-lp)
-    mel=mel*(1-lb)+lb*(ml*(np.where(zz>lin,FICHA['labio'][0],1+(FICHA['labio'][0]-1)*.5)-(1-FICHA['labio'][1])*g(ax,1.3)*g(zz-lin+.45,.42)*1.1)*(1+.14*n2+.06*n3)+.17*g(dl,.12)*(FICHA['labio'][0]**1.5)); san=san*(1-lb)+lb*(sl*.92*(1+.14*moq)+.012*s3-.07*seco); ole=ole*(1-lb)+lb*(.30+.55*g(zz-lin,.16)-.22*seco)
-    ole=ole*(1+.18*n2+.10*n3)-.18*p1*lig-.05*s1*lig; ole+=.10*na*g(zz-154.1,.9)
+    mel=mel*(1-lb)+lb*(ml*(np.where(zz>lin,FICHA['labio'][0],1+(FICHA['labio'][0]-1)*.9)-(1-FICHA['labio'][1])*g(ax,1.3)*g(zz-lin+.45,.42)*1.1)*(1+.14*n2+.06*n3)+.17*g(dl,.12)*(FICHA['labio'][0]**1.5)); san=san*(1-lb)+lb*(sl*.92*(1+.14*moq)+.012*s3-.07*seco); ole=ole*(1-lb)+lb*(.30+.55*g(zz-lin,.16)-.22*seco)
+    ole=ole*(1+.18*n2+.10*n3)-.18*p1*lig-.05*s1*lig; ole+=.10*na*g(zz-154.1,.9)+.16*te*g(ax,2.6)*(.7+.5*n2)
     for c,r,f in MARCAS: d=np.linalg.norm(P-c,axis=1)*(1+.18*n3); k=1-sm(.65,1.05,d/r); mel=mel*(1-k)+k*(.62+.24*(f-1)); h+=k*.05
     for c,r in ESP: d=np.linalg.norm(P-c,axis=1)+.03*n3; k=g(d,r); san+=.13*k; mel+=.10*k; h=h*(1-.6*k)-.035*k
     som=np.clip(den,0,1)**1.6; vei=np.clip(.22*FICHA['olheira']*ol*(.6+.5*moq)+.10*pa+.17*som*(1+.35*n2)+.38*fio*(den>0),0,1)
