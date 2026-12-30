@@ -1,5 +1,15 @@
 # Música e rádios
 
+## 30/12, 00h16: O VICTOR VOTOU NAS NOSSAS BATIDAS, 15 de 20
+| Rádio | Entraram | Ficaram fora |
+|---|---|---|
+| **Subsolo** (boom bap) | Freguês Bêbado, Cimento Fresco, Marquise, Lata de Sardinha, Portão Enferrujado | Vapor do Bueiro |
+| **Phonk** | Fita 94, Boca de Lobo, Marginal 4 da Manhã, Contramão (**as quatro**) | |
+| **Ethereal** | Porão, Quarto dos Fundos, Chuva no Vidro, Visto por Último, Última Catraca, e a **Escada de Incêndio** | Elevador Parado |
+| Trap sombrio seco | | Cadeado, Chapa Quente, Sem Sinal: **não haverá rádio disso** |
+
+**O que parece agradar (leitura da Direção, não palavra dele):** instrumento de verdade com frase que anda, bateria na frente, cowbell. **O que parece cansar:** melodia de uma linha só sobre 808 seco, e loop parado raspando no mesmo semitom. As recusadas saem do jogo.
+
 ## A SÓ BEAT VOLTA PARA O BOOM BAP, E O PHONK SAI PARA UMA RÁDIO PRÓPRIA (Victor, 30/12, 00h03)
 Ele não curtiu o phonk na só beat. Quer **boom bap de porão de Nova York dos anos 90**: sujo, torto, piano desafinado, bateria que estala. **Clima, nunca cópia** de melodia, sample, voz ou nome de ninguém. Não é o macio que ele recusou às 23h27.
 - **Subsolo (só beat):** boom bap sujo, produzido pela Direção com bateria e instrumentos reais em CC0 (Virtuosity Drums e VSCO 2 Community Edition).
