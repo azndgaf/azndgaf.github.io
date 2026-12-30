@@ -96,6 +96,15 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+## 29/12, 21h55: Moda na equipe, e quem faz o quê nos dois protagonistas
+Estudo de gente de verdade e dos melhores jogos no fim de `campo/gente/CORPO.md`: **braço, mão, pose e roupa**, nesta ordem.
+- **PC:** mede osso parado e animado, conserta o braço, monta em qualidade alta, cabelo de fio.
+- **Moda (nova):** desenha, modela e simula a roupa em camadas e o calçado dos dois. `campo/gente/MODA.md`.
+- **Gente:** prende a roupa da Moda no osso, em dez poses sem furar; corrige grossura de antebraço, ombro e mão; cor da pele por região, pelo curto no braço.
+- **Anima:** antes de qualquer pegada nova, seis poses paradas com a mão ocupada, peso numa perna só, e o andar dos dois. Mão aberta e mole não passa mais.
+- **Marca:** com a Moda, seis casas de esporte e rua, a partir das 11 de roupa que já temos.
+Ninguém mostra os dois ao Victor antes de passarem ao lado de `loja-de-perto.jpg`.
+
 ## 29/12/2026, 21h45: o corpo dos dois foi REPROVADO pelo Victor
 Régua e conserto em `campo/gente/CORPO.md`. **PC** para a fila e conserta. **Gente** entrega a roupa com folga e osso antes de qualquer outra coisa. **Anima** faz a pose parada e o andar dos dois antes das outras pegas.
 
