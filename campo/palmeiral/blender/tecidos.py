@@ -1,7 +1,7 @@
 # Pano de verdade (campo/unreal/TECIDO.md): uma face só, quadrados de 2 a 3 cm, pose tirada de simulação, pontos presos em vermelho na cor de vértice, bainha em malha à parte.
 from oficina import *
-TEC = {}; GSM = {'cortina de box': 120, 'cortininha de pia': 110, 'cortina de janela': 60, 'toalha': 450, 'camiseta': 165, 'lencol': 150, 'jaqueta': 420, 'manta': 380, 'flamula': 160}
-RIJ = {'cortina de box': (14, 2.2), 'cortininha de pia': (9, .25), 'cortina de janela': (7, .06), 'toalha': (10, 1.4), 'camiseta': (8, .25), 'lencol': (9, .30), 'jaqueta': (12, 1.6), 'manta': (9, .9), 'flamula': (9, .4)}
+TEC = {}; GSM = {'cortina de box': 120, 'cortininha de pia': 110, 'cortina de janela': 60, 'toalha': 450, 'camiseta': 165, 'lencol': 150, 'jaqueta': 420, 'manta': 380, 'flamula': 160, 'toldo e lona': 500}
+RIJ = {'cortina de box': (14, 2.2), 'cortininha de pia': (9, .25), 'cortina de janela': (7, .06), 'toalha': (10, 1.4), 'camiseta': (8, .25), 'lencol': (9, .30), 'jaqueta': (12, 1.6), 'manta': (9, .9), 'flamula': (9, .4), 'toldo e lona': (13, 2.6)}
 def pano(nome, q, mt, pinos, tipo, corre=False, mao=False, bate=(), apoio=(), passa=.03, barra=None, varao=None, argolas=None, nota=''):      # devolve a malha pronta, com 'Preso'
     V = np.asarray(q[0]); me = peca('T_' + nome, [(V, q[1], q[2], mt)], ang=180); pr = np.zeros(len(V))
     if pinos is not None and len(pinos): P = V[list(pinos)]; d = np.min(np.linalg.norm(V[:, None] - P[None], axis=2), axis=1); pr = 1 - np.clip((d - .002) / passa, 0, 1)

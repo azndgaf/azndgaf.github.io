@@ -32,6 +32,7 @@ def anda(M):
         g = LG.get(l['nome']); 
         if g: l['p'] = list(G[g] @ Vector(l['p'])); l['dire'] = l['dire'] and tuple(G[g].to_3x3() @ Vector(l['dire']))
         if l['nome'] == 'pia': l['lm'] = 1300
+        if l['nome'] == 'quarto_quente': l['lm'] = 380
         if l['nome'] in ('quarto', 'quarto_quente'): l['p'][2] += H2 - H
         if l['nome'] == 'abajur': l['p'][0] -= 1.255
         if l['nome'] == 'quintal': l['p'] = [1.7, 9.9, 2.9]
@@ -186,15 +187,13 @@ def materiais2(M):
     [M.__setitem__('i_folhinha_' + v, imagem('i_folhinha_' + v, f'folhinha_{v}.png', .5, rel=.0002, sj=.06)) for v in 'ad']; M['laranja'] = (lambda n: n.fim(n.mist(lin('d8791e'), lin('e39a34'), n.faixa(n.ruido(20, n.por_peca(), 5), .3, .7)), .42, n.relevo(n.vor(420, None, 'SMOOTH_F1'), .0010, .6)))(Nos('laranja')); M['folha_seca'] = plastico('folha_seca', '5a6a34', .7)
     M['cano_verde'] = esmalte('cano_verde', '2f5a4c', '274b40', .34, '8a8f8e', .22); M['bici'] = esmalte('bici', '7a2420', '661c1a', .26, '4a3428', .2); M['palha'] = plastico('palha', 'c09a4e', .7, .0004); M['feijao'] = (lambda n: n.fim(n.mist(lin('5a2c18'), lin('8a5230'), n.faixa(n.vor(170, None, 'F1'), .15, .6)), .18, n.relevo(n.vor(170, None, 'SMOOTH_F1'), .0022, .8), Coat_Weight=.5))(Nos('feijao'))
 def posto(faz, M, onde):      # monta um cômodo no canto dele e leva para o lugar
-    f0, u0, l0, e0 = set(FIXO), {k: len(q['un']) for k, q in SOLTO.items()}, len(LUZ), len(ESCONDE); faz(M)
+    f0, u0, l0, e0 = set(FIXO), {k: len(q['un']) for k, q in SOLTO.items()}, [id(l) for l in LUZ], len(ESCONDE); faz(M)
     for k, q in FIXO.items(): k in f0 or q.update(M=onde @ q['M'])
     for k, q in SOLTO.items(): n = u0.get(k, 0); q['un'] = q['un'][:n] + [(v, onde @ m) for v, m in q['un'][n:]]
-    for l in LUZ[l0:]: l['p'] = list(onde @ Vector(l['p']))
+    for l in [l for l in LUZ if id(l) not in l0]: l['p'] = list(onde @ Vector(l['p']))
     for z in ESCONDE[e0:]: z['pos'] = list(onde @ Vector(z['pos']))
 def banho2(M):
     import banheiro; posto(banheiro.tudo, M, T(0, YB0, Z2)); d = MEXE['porta_banheiro']['M']; SOLTO['ferrolho']['un'] = [('d', d @ T(.538, .0386, 1.22, 0, 0, PI))]; SOLTO['batente_do_ferrolho']['un'] = [('d', T(XC + .017 - .0506, PBN[1] - .0302, Z2 + 1.22))]
     a0, a1, b0, b1 = CL; zt = Z2 + H2 + .30; c = ((a0 + a1) / 2, (b0 + b1) / 2); B = M['ferro_branco']; o = [cx(a1 - a0, .035, .035, .003)[:3] + (B, T(c[0], y, zt)) for y in (b0 + .0175, b1 - .0175, c[1])] + [cx(.035, b1 - b0 - .07, .034, .003)[:3] + (B, T(x, c[1], zt)) for x in (a0 + .0175, a1 - .0175)]; fixo('claraboia', o, 'banho_coisas'); fixo('vidro_claraboia', [cx(a1 - a0 - .02, b1 - b0 - .02, .005, .001, 2)[:3] + (M['vidro_canelado'], T(c[0], c[1], zt + .0355))], None)
     luz('claraboia', (c[0], c[1], zt + .22), 9000, 260, 'RectLight', tam=(.62, .62), dire=(0, 0, -1), nota='noite pela claraboia. De dia vira o facho de sol; na chuva, os pingos batem no vidro')
-def sem_dizer():      # como os dois dormem é a história que diz: os dois travesseiros ficam um em cima do outro
-    q = SOLTO['travesseiro']['un']; d = [m for v, m in q if v == 'd']; m0 = d[0].copy(); m0.translation = (d[0].translation + d[1].translation) / 2; m1 = m0 @ T(.012, -.008, .126, 0, 0, .06); q[:] = [z for z in q if z[0] != 'd'] + [('d', m0), ('d', m1)]
-def tudo(M): materiais2(M); anda(M); casca2(M); portas2(M); eletrica2(M); escada(M); coisas(M); cozinha2(M); fora2(M); banho2(M); import fundos; posto(fundos.tudo, M, T(0, YF, Z2)); solto('cobertor', fundos.cobertor(M), [(v, m) for v, m in SOLTO['cobertor']['un']], 'panos_soltos', 1.3, 'pano', mole=True, dens=.8); sem_dizer()
+def tudo(M): materiais2(M); anda(M); casca2(M); portas2(M); eletrica2(M); escada(M); coisas(M); cozinha2(M); banho2(M); import fundos; posto(fundos.tudo, M, T(0, YF, Z2)); solto('cobertor', fundos.cobertor(M), [(v, m) for v, m in SOLTO['cobertor']['un']], 'panos_soltos', 1.3, 'pano', mole=True, dens=.8); import quintal; posto(quintal.tudo, M, T(0, 8.15, 0)); luz('do_vizinho', (2.7, 13.9, 5.7), 4000, 5200, raio=.06, nota='lâmpada da casa de trás: é ela que desenha a grade no chão do quarto dos fundos quando a de dentro está queimada')
