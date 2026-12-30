@@ -1,5 +1,10 @@
 # Recados: direção e modelagem
 
+## 30/12, 02h20: QUEM SAIU, QUEM ENTROU, E O QUE ESTÁ APROVADO
+O Victor autorizou tirar quem não rende. **Saem:** Anima (método errado por dois dias), Interiores 3 (Farmácia e Cidadão pesados e fora do nível), Gente (cabelo e corpo), Vozes (o texto das rádios passa para a Direção). **Entram:** Cabelo, Letrista, Movimento, Farmácia por dentro, todos com `METODO.md`.
+**Aprovados:** tijolo e vidro (Materiais), ipê (Catálogo: a flor no chão ficou linda). Os dois ficam em espera.
+**Rádio:** `musica/radios/HORAS.md`.
+
 **Antes de qualquer coisa: `equipe/ORDEM-DO-DIA.md`.**
 
 ## 30/12, 02h05: FARMÁCIA NÃO ESTÁ PRONTA. EU APROVEI CEDO DEMAIS
