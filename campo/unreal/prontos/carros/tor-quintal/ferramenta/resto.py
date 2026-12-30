@@ -62,8 +62,8 @@ def faz():
     for k, (y, g, dx, n) in enumerate(((-.265, 8, .0, 'posto'), (-.295, -13, .006, 'posto'))): reg(f'nota_posto_{k + 1}', folha(.057, .090, 8, lambda u, v, k=k: .004 * np.sin(v * 70 + k) + .10 * np.maximum(v - .01, 0) ** 1.5), 'papel', at, M=quadro((.706 + dx, y, .468), (-1, 0, .12)) @ R_('z', g), decal=[dec(n, T_(0, 0, .01), .057, .090, .05, papel=1)], escala=1.5)
     peca('polvilho', saco, (-.096, -.146, -.032), (.096, .146, .032), .0014, 3000, 'embalagem', at, M=T_(-.300, -.120, .5480) @ R_('z', 160) @ R_('x', 4), decal=[dec('polvilho', T_(0, 0, .0), .184, .280, .05, papel=1)], escala=1.6)
     peca('termica', termica, (-.09, -.037, -.037), (.13, .037, .037), .0018, 1600, 'lata_flor', at, M=T_(-.395, .070, .5400) @ R_('z', 12), escala=1.2)
-    peca('trava_volante', trava, (-.275, -.03, -.025), (.32, .065, .025), .0020, 2800, 'trava', at, M=T_(-.330, -.330, .2470) @ R_('z', -7), escala=1.1)
-    peca('boina', boina, (-.13, -.15, -.035), (.13, .165, .062), .0024, 3000, 'tweed', at, M=T_(-.27, 1.418, .9880 + .030) @ R_('z', 205), escala=1.2)
+    peca('trava_volante', trava, (-.275, -.03, -.025), (.32, .065, .025), .0020, 2800, 'trava', at, M=T_(-.408, -.400, .2480) @ R_('z', -27), escala=1.1)
+    peca('boina', boina, (-.13, -.15, -.035), (.13, .165, .062), .0024, 3000, 'tweed', at, M=T_(-.27, 1.440, .9880 + .030) @ R_('z', 205), escala=1.2)
     peca('soleira', soleira, (.69, -.80, .24), (.752, .20, .386), .0016, 3000, 'plastico_baixo', at, inst=[I4, np.diag([-1., 1, 1, 1])], tira=lambda c: c[:, 2] < .262)
     for n, f, a, b, k in (('lateral_t', lateral_t, (.65, .82, .19), (.80, 1.34, 1.02), 3000), ('lateral_f', lateral_f, (.69, -1.0, .28), (.75, -.72, .97), 1400)): peca(n, f, a, b, .0026, k, 'plastico_baixo', at, inst=[I4, np.diag([-1., 1, 1, 1])], tira=(lambda c: c[:, 0] > np.minimum(.668 + .085 * sg(.98, .84, c[:, 1]), .668 - .062 * sg(.352, .338, L_(c[:, 1] - 1.232, c[:, 2] - .288))) + .008) if n == 'lateral_t' else None)
     peca('solta_capo', solta_capo, (-.02, -.033, .0), (.02, .033, .03), .0009, 500, 'plastico_miudo', at, M=quadro((.700, -.80, .50), (-1, 0, 0)))
@@ -78,7 +78,7 @@ def faz():
     am = lambda u, v: .0045 * np.sin(u * 170 + 60 * v) * np.sin(v * 95 + 1) + .003 * np.sin(v * 210 + u * 120) + .10 * np.maximum(v + .02, 0) ** 1.6 * 1.6 + .011 + .05 * np.maximum(-v - .05, 0)
     reg('nota_fiscal', folha(.058, .138, 12, lambda u, v: (u, v, am(u, v))), 'papel', at, M=T_(.425, -.452, .2262) @ R_('z', -28), decal=[dec('nota', T_(0, 0, .01), .058, .138, .04, papel=1)])
     # porta-luvas: manual, caixa de oculos e a lata de botoes
-    M = T_(-.375, -.770, .6535) @ R_('z', 176); peca('manual', lambda p: caixa(p, (0, 0, 0), (.104, .074, .0088), .0025) + .0006 * np.sin(p[..., 2] / .0004) * (p[..., 1] > .072), (-.108, -.078, -.011), (.108, .078, .011), .0012, 700, 'capa_manual', at, M=M, decal=[dec('manual', T_(0, 0, .009), .206, .146, .003)], escala=1.8)
+    M = T_(-.385, -.795, .6535) @ R_('z', 176); peca('manual', lambda p: caixa(p, (0, 0, 0), (.104, .074, .0088), .0025) + .0006 * np.sin(p[..., 2] / .0004) * (p[..., 1] > .072), (-.108, -.078, -.011), (.108, .078, .011), .0012, 700, 'capa_manual', at, M=M, decal=[dec('manual', T_(0, 0, .009), .206, .146, .003)], escala=1.8)
     peca('caixa_oculos', lambda p: (L_(p[..., 0] / .078, p[..., 1] / .031, p[..., 2] / .021) - 1) * .021 + .0012 * np.exp(-((p[..., 2] - .002) / .0012) ** 2), (-.082, -.034, -.024), (.082, .034, .024), .0014, 1100, 'courino_vinho', at, M=T_(-.435, -.745, .6850) @ R_('z', 12), escala=1.4)
     reg('lata_botoes', torno([(1e-7, .0), (.033, .0), (.0345, .002), (.0345, .032), (.0358, .032), (.0360, .043), (.0345, .0448), (.031, .0440), (1e-7, .0440)], 40), 'lata_flor', at, M=T_(-.232, -.735, .6430), escala=1.5)
     # banco de tras

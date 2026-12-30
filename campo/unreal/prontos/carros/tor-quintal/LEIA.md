@@ -22,6 +22,8 @@ Doze grupos `M_tq_*`: cor, normal (padrão glTF) e ORM. 4K, menos `vidros`, `ban
 - **Voam:** `caixa_vestido` com `fita_caixa`, `alfineteiro`, `carretel`, `fita_metrica`, `moeda_*`, `bala_*`, `nota_fiscal`, `nota_posto_*`, `flanela`, `polvilho`, `termica`, `trava_volante` (1,5 kg, machuca), `boina`; do porta-luvas aberto, `manual`, `caixa_oculos`, `lata_botoes`; na mala, `maleta` (9 kg), `caixa_retalhos` com `retalhos`, `triangulo`.
 - **Presos:** `desenho` e `bilhete` (colados), `bola_croche` (balança no cordão).
 
+**Roda na batida:** nas formas fortes de frente o bico empina e a roda sobe junto (uns 30 cm em `poste_65`). No jogo quem manda na altura é a suspensão: se a roda ficar no chão, zere a forma nela e baixe o bico pelo corpo do veículo.
+
 ## A dona
 Dirce, costureira. O rasgo do banco está remendado com a linha verde do carretel. No sábado às 18h ela entrega o vestido da Ana Paula, que está na caixa atrás. O neto Caio desenhou a casa. A máquina Rouxinol e os retalhos vão na mala. Escreveram "me lava" no vidro. Come polvilho com café da térmica no banco do lado. A trava de volante no chão do passageiro é o medo dela. A boina no tampão era do marido. O rasgo é o que ela promete consertar.
 
