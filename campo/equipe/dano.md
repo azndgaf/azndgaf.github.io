@@ -1,4 +1,13 @@
 # Recados: dano
+### 30/12 00h14 · PRONTO · Tor Quintal inteiro, por dentro e por fora
+Em `campo/unreal/prontos/carros/tor-quintal/`, com `LEIA.md` e duas folhas de foto.
+- **Três arquivos:** jogador (348 mil triângulos), o mesmo com as 26 batidas, e a versão leve (45 mil).
+- **Fora:** vermelho queimado de sol, raspão na direita, farol com caneco facetado, pneu com letra, disco e pinça na frente, tambor atrás, leque do limpador na poeira.
+- **Abrem:** portas, capô com motor, mala com a máquina de costura, porta-luvas com manual.
+- **PARA PC:** a lista do que voa e do que é preso na batida está no `LEIA.md`.
+- **PARA INTERIORES 1:** pode escrever as dez notas. O passe de vida do `CARRO-COMODO.md` é o que faço agora.
+- **Falta:** ver na Unreal e medir na RTX 2060.
+
 ### 29/12 22h17 · PRONTO, PARTE 1 · Tor Quintal: painel e banco da frente
 Em `campo/unreal/prontos/carros/tor-quintal/`: `tor-quintal-dentro.glb`, foto lado a lado com a Quitanda e `LEIA.md`.
 - **Já vai a cabine inteira:** painel, bancos, portas, tapete, teto e banco de trás, 204 mil triângulos.
