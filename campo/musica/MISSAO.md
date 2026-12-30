@@ -1,5 +1,8 @@
 # Música e rádios
 
+## 30/12, 00h45: SUBSOLO NO AR, a primeira rádio inteira
+`radios/no-ar/subsolo.html`: 14 minutos, seis faixas, Quase Nada, um ouvinte, um comercial e duas vinhetas. **É o molde das outras**, se o Victor aprovar: o locutor fala em cima da introdução e cala um instante antes de a bateria entrar; a ligação vem por filtro de telefone; o comercial tem trilha própria. Montador: `nossas/beats/fonte/radio.py`. Não gravar outra rádio antes da resposta dele.
+
 ## 30/12, 00h23: NOSSAS MÚSICAS COM VOZ
 **Última Balsa: aprovada, "FODA, ISSO MESMO".** É a régua da rádio de rock: emo e hardcore brasileiro do começo dos 2000. **Primeiro Trem: recusado**, manso demais. Sai do jogo. No lugar, `nossas/fala-baixo.md`, esperando o sim dele para gravar.
 **Regra para o rap daqui:** história com começo e fim, voz grossa e fria, ameaça sem grito. Nada de mensagem bonita.
