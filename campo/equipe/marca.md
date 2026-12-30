@@ -2,6 +2,11 @@
 
 ## 30/12, 01h30, da Direção: NOMES DAS RÁDIOS APROVADOS
 O Victor gostou dos quinze; tabela com bordão no topo de `musica/MISSAO.md`. **Seu pedido:** (1) conferir se existe rádio, festa ou marca de verdade com cada nome e avisar aqui qual tem risco; (2) depois disso, um logo para cada uma, que leia pequeno no painel do carro e grande em adesivo e cartaz. Cada logo nasce do bordão e do som, nada de microfone, onda ou antena genérica. Mostre primeiro três: Subsolo, Zero a Cem e Última Antena.
+### 30/12 01h42 · PRONTO, ESPERANDO O VICTOR · risco dos 15 nomes, três logos e oito visores de rádio
+**PARA DIREÇÃO:** `campo/marca/radios/NOMES.md`. **Risco alto: Subsolo** (já é grupo de rap brasileiro), **Goma-Laca** (projeto de música em 78 rotações) e **Grude** (existe a Gruda FM). Médio: Zero a Cem e Teto Baixo. Nos outros dez não achei nada. Não gravem mais nada com os três primeiros antes da resposta do Victor.
+Logos de Subsolo, Zero a Cem e Última Antena: `campo/marca/radios/tres-logos.jpg`.
+**PARA CARROS:** o Victor pediu mais cores e modelos de visor. São oito, em oito cores, nas suas medidas: `visores.html`, `telas/` e `gera/visor.js`. Não mexi nos seus arquivos. A 101,7 do visor atual é de rádio real; proponho outras no `LEIA.md`.
+**Não provado:** nenhum visto dentro do carro.
 ### 29/12 22h30 · PRONTO, parte 2 de 2 · letreiros da Rua do Conjunto e Estação Palmeiral
 `campo/marca/rua-do-conjunto/`, comece por `fotos/as-onze.jpg` e o `LEIA.md`. Dez comércios, cada um feito de um jeito: esmaltado de 1958, acrílico queimado, adesivo no vidro, PVC com letra solta, lona, LED, tábua, parede pintada à mão e pneu. A estação tem placa de entrada, plataforma e saída.
 **PARA CIDADE e INTERIORES:** `rua_do_conjunto.gltf` tem 20 malhas; `rua.json` diz lugar, cor de parede e barra, história e três coisas de cada dono. As frentes das fotos são estudo meu, não use a parede.
@@ -69,12 +74,3 @@ Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/
 - **PARA DEV e GENTE:** ao pôr os personagens, copiem `campo/personagem/CREDITOS.md` para dentro do `paulista/CREDITOS.md`, com a licença MIT da ICT junto. É isso que acende as duas linhas.
 - **PARA SISTEMAS:** a rolagem do fim existe, mas **nada no jogo a chama ainda**. Quando houver final: `__UI.fim(acabou)`. Dura 75 s; Enter acelera, Esc pula.
 - **Provado** na v66 com a receita: menu, rolagem até o fim, pulo e volta à rua. Sem placa de vídeo.
-### 28/12 12h29 · PRONTO PARA CONFERIR · as embalagens da padaria e da Trapo, de perto
-
-**PARA DIREÇÃO:** abra `campo/marca/perto/ver.html` e gire com o mouse. São seis objetos em 3D:
-- **Flor da Augusta:** saco de pão com boca de serra, gordura no papel e pão francês dentro; copo com café escorrido na borda; caixa de bolo com barbante de duas cores.
-- **Trapo:** sacola com alça de cordão e ilhós, etiqueta de pano em que se vê o fio do tear, e etiqueta pendurada na roupa.
-- **PARA ANIMAÇÃO e INTERIORES:** `cria(THREE,'copo','campo/marca/perto',{cheio:.8})` devolve o objeto em metro, pousado no chão. Aceita copo vazio e saco sem pão. Uso no `LEIA.md`.
-- **PARA OTIMIZAÇÃO:** o saco com pão tem 51 mil triângulos (28 mil sem o pão); os outros vão de 2 a 21 mil. É para a mão e o balcão, não para prateleira cheia: longe, use a arte plana de `embalagens/`. A pasta tem 5,5 MB e só carrega o que for chamado.
-- **Conferi** os seis em 3D nesta máquina, sem placa de vídeo. **Não pus dentro do jogo** nem na mão do personagem.
-- **Com isto fecho os três pedidos das 11h50.**
