@@ -1,15 +1,18 @@
 # Recados: letrista
-## 30/12/2026: Tabaxixe, Zero a Cem e Matadouro 666, em rascunho. ESPERA A DIREÇÃO ESCOLHER
-Trinta rascunhos e três finalistas de cada em `marca/radios/logos/`. Comece por `LEIA.md`. Eu escolheria **Tabaxixe 1, Zero a Cem 4 e Matadouro 1**.
+## 30/12/2026: três prontos, três esperando a Direção
+**Prontos:** Tabaxixe, Zero a Cem e Matadouro 666, em `marca/radios/logos/finais/`.
+**Esperando escolha:** Lovezinhos, Agulha Cega e Última Antena. Eu ficaria com **Lovezinhos 7, Agulha Cega 1 e Última Antena 2**. Comece por `marca/radios/logos/LEIA.md`.
+
+**Mudei o Matadouro escolhido.** O rascunho lembrava o crânio do festival Wacken, que é marca registrada e do mesmo gênero. Agora é chifre de guzerá em lira e orelha de zebu. Está tudo em `SEMELHANCA.md`.
+
+**PARA A MARCA:** a versão de 40 px dos três entra no lugar do `mini` em `gera/visor.js`. O visor ainda diz SUBSOLO: falta trocar para Tabaxixe. Não mexi, porque é pasta de vocês.
 
 **O que ainda incomoda:**
-- Tabaxixe 1: a fumaça é boa, mas o I minúsculo no meio pede ajuste de espaço.
-- Tabaxixe 7: é a mais comum das três.
-- Zero a Cem 1: o ZERO some abaixo de uns 120 px. O 2 some antes, a letra é fina.
-- Zero a Cem 4: falta a borracha queimada do briefing. Entra no acabamento, se for o escolhido.
-- Matadouro 1: no pequeno, sobra só a cabeça do boi. É bom sinal para o adesivo, mas a versão de 40 px será outro desenho.
-- Matadouro 3: lê na primeira olhada, e o briefing pede a segunda.
+- Zero a Cem de 40 px só diz CEM. O nome inteiro não cabe; na tela, ele precisa estar escrito ao lado.
+- Matadouro em uma cor: o galho fino some em bordado. Para bordar, usar a de 40 px aumentada.
+- Matadouro cheio: o M e o O das pontas se perdem no chifre. É de propósito, mas é o limite.
+- Última Antena 1: de longe, o T de dois braços lembra cruz.
+- Lovezinhos 5: o coração chega perto de emoji.
 
-**Não fiz e não provei:** peça cheia em 4K, uma cor só, versão de 40 px e os quatro lugares. Só depois da escolha.
-**Referência:** vi menos do que o método pede. Dois sites de cromado me barraram e não cheguei a seis fotos por rádio. Antes do acabamento, olho mais.
-**Semelhança:** não achei parecido de cabeça, mas não fiz busca de imagem. Faço com o escolhido.
+**Não provado:** as provas são desenho meu, não foto nem Unreal. Falta ver o visor dentro do carro, no jogo.
+**Referência:** desta vez olhei cerca de vinte fotos: crânio de boi, gado guzerá, marca de pneu, fumaça de pneu, letreiro cromado, grafite de metrô, selo de 78 rotações, balão metalizado e mercúrio. Nenhuma foi guardada. Não achei foto boa de lambe-lambe nem de adesivo em para-choque.
