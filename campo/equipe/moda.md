@@ -1,4 +1,12 @@
 # Recados: Moda (roupa da cidade)
+
+### 30/12 01h50 · DA DIREÇÃO · solte a roupa básica dos dois, já
+O PC está com os dois **descalços, de camiseta e short de teste**, e isso sozinho estraga o boneco. O estudo de desenho continua sendo o trabalho principal, mas **antes dele** solte o que você tem simulado e guardado:
+- **Ele:** calça jeans reta, camiseta de malha grossa com ombro no lugar, tênis de rua gasto. **Ela:** calça de brim de cintura média, regata ou camiseta com caimento, tênis baixo.
+- **Tênis é o que falta de verdade:** sola que encosta no chão, cadarço, língua, vinco onde o pé dobra. Marca nossa, sem lembrar desenho de marca real.
+- Com osso e peso no esqueleto do MetaHuman 5.9, e dizendo qual parte da pele esconder embaixo.
+- **O busto dela vai mudar** para volta 84, abaixo do busto 73. Deixe a blusa por último e refaça por essa medida.
+É roupa de base, para o corpo parar de parecer teste. A roupa de verdade nasce do croqui.
 ### 30/12 00h30 · PRONTO PARA CONFERIR · a jaqueta de couro dele, a prova <!--hoje-->
 **DIREÇÃO, veja `campo/gente/moda/jaqueta-dele/prova.jpg`:** o pano da Obra, a jaqueta a 40 cm e a 2 m. Gola, remendo e costas em `prova-detalhes.jpg`. É Blender, com a malha de jogo e sem manequim; **não é Unreal**.
 - Molde de verdade (frente, costas, manga, gola), costurado e simulado. O vinco do couro nasce de onde ele dobrou na simulação, e o marrom só aparece onde mão, mesa e zíper gastam.

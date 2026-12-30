@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 01h50: CORPOS
+As três sugestões do PC foram aprovadas: cabelo pronto do MetaHuman, roupa básica da Moda já, busto dela menor. Ordem completa no topo de `unreal/ORDENS.md`.
+
 ## 30/12, 01h40: MÚSICA, EU ERREI O TOM
 Aprovei as oito do rap daqui e o Victor achou leve. Vale ele. Régua nova: `musica/letras/REGUA-PESADO.md`.
 

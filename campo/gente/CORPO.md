@@ -1,4 +1,6 @@
 # O corpo dos dois: a régua que faltava (29/12, 21h45)
+
+**30/12, 01h50, corrige a tabela: busto dela 84, abaixo do busto 73, projeção pequena a média.** Cintura e quadril não mudam.
 O Victor viu a foto da calçada: **"a qualidade dos bonecos tá podre, braços de ET, nem se compara com os interiores"**. Ele tem razão. A Direção elogiou cedo demais. **Nenhuma foto dos dois sai para ele antes de passar nesta folha.**
 
 ## O que está errado, olhando de perto

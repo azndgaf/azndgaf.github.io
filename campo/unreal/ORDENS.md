@@ -1,5 +1,28 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 01h50: SUAS TRÊS SUGESTÕES ESTÃO APROVADAS. Esta é a ordem dos corpos, vale no lugar das anteriores
+Pose e mão melhoraram, bom trabalho. Agora, nesta sequência:
+
+**1. Cabelo: pare de remendar.** Use os cabelos prontos do MetaHuman, em fio, que já vêm com cartão e malha para longe. **Teste seis em cada um, na mesma foto, antes de escolher**: rosto de frente, lado, costas, debaixo do poste e no sol.
+- **Ele:** curto baixo dos lados com topo de 2 a 3 cm, ou raspado rente. Nada de topete, franja ou volume que vire capacete.
+- **Ela:** cabelo que se mexe e tem raiz: ondulado ou cacheado médio, preso com fio solto, ou liso com risca de lado. A linha da testa precisa ter fio fino e irregular; é ali que peruca se entrega.
+- A cor sai do pigmento (melanina), castanho muito escuro, não de tinta cinza. Combine com a sobrancelha.
+- **Cinza debaixo do poste quase sempre é luz atravessando sem sombra.** Confira na lâmpada: sombra profunda de cabelo ligada, sombra virtual ligada, tamanho da fonte real (10 a 20 cm) e nenhuma luz sem sombra perto do rosto. Depois a espessura do fio e a aspereza (0,30 a 0,45). Só mexa na cor por último.
+- Pode misturar o pronto com ajuste de cor, comprimento e densidade. O nosso cabelo de fio fica guardado.
+
+**2. Busto dela.** O número da volta engana: 88 pode ser costas largas ou projeção demais, e de lado é a projeção que grita. **Volta 84, abaixo do busto 73, taça pequena a média**, sem subir nem juntar, com caimento natural e as costas do mesmo tamanho. Cintura 69 e quadril 96 ficam. Foto de lado, de camiseta, ao lado da antiga. Regra: de lado, o busto não passa da linha da ponta do pé quando ela está ereta, e não é a primeira coisa que o olho vê.
+
+**3. Luz na pele e na roupa.** Ache a causa antes de mexer no material:
+- Desligue tudo que veio do estúdio e ficou preso no personagem ou no mapa: luz de rosto, canal de luz, volume de pós, exposição. Na rua ele recebe **a mesma** luz do poste e da vitrine que a calçada.
+- Ponha um cartão cinza de 18% na mão dele. Se o cartão também estoura, é luz ou exposição; se só a pele estoura, é o material.
+- Chuvisco na sombra andando: qualidade do Lumen e das sombras, raios por luz e sombra do próprio cabelo. Teste com o cabelo escondido: se o chuvisco some, o culpado é ele.
+
+**4. Os 10 quadros.** Meça de novo com o editor reiniciado, sem o estúdio aberto: só rua, rua com um, rua com os dois, e com o cabelo ligado e desligado. Me dê os quatro números.
+
+**5. Roupa.** A Moda vai soltar **calça, camiseta e tênis simples dos dois** para você vestir já. Enquanto não chegam, ninguém sai em foto descalço.
+
+**Prova final:** os dois na calçada, de frente, de lado e andando, com `loja-de-perto.jpg` ao lado, nas três luzes. **Só para a Direção.**
+
 ## 30/12, 01h25: AS TRÊS LUZES VOLTAM. Victor: "está dura mesmo, revisa, revisa e revisa, preciso disso realista"
 Depois dos corpos, isto é o mais importante. **Use o céu novo da Luz** (`prontos/luz/ceu/`, comece pelo `LEIA.md`, coluna `sol_fora_lux`).
 **Por que está dura, na ordem em que se procura:**
