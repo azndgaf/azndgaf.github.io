@@ -1,5 +1,15 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 01h25: AS TRÊS LUZES VOLTAM. Victor: "está dura mesmo, revisa, revisa e revisa, preciso disso realista"
+Depois dos corpos, isto é o mais importante. **Use o céu novo da Luz** (`prontos/luz/ceu/`, comece pelo `LEIA.md`, coluna `sol_fora_lux`).
+**Por que está dura, na ordem em que se procura:**
+1. **Pouca luz de céu.** Sol a pino em rua aberta: sombra no asfalto fica entre 1/5 e 1/8 do sol, azulada, e nunca preta. Meça com um cartão cinza de 18% no sol e na sombra e **anote a razão**.
+2. **Borda da sombra.** Ângulo do sol em 0,53 grau, com névoa 0,8 a 1,2. Encostada no objeto a borda é nítida; a 6 m ela já abre uns 6 cm. Suba os raios da sombra virtual até sumir o grão. Sombra recortada igual de perto e de longe é o erro.
+3. **Rebote.** Parede laranja pinta a calçada; asfalto claro acende a barriga da marquise. Confira se o Lumen vê as fachadas (cartões e distância) e se a cor base não está escura demais: asfalto velho 0,10 a 0,14, calçada 0,25 a 0,35, parede clara 0,55 a 0,70.
+4. **Exposição.** Uma só por cena, com adaptação lenta. Nada de contraste de filtro por cima. Branco não estoura antes da parede branca no sol.
+5. **Ar.** Névoa fraca de cidade entre 60 e 400 m: o fundo clareia e perde contraste.
+**Três voltas obrigatórias:** foto, compare, conserte, foto. **Mande as três voltas lado a lado, com a razão sol e sombra de cada uma.** Noite de chuva: lâmpada com luz que cai com a distância, poça que devolve a cor certa, nada de preto sem informação. Sol depois da chuva: asfalto secando da crista para a guia, céu mais claro que a parede.
+
 ## 30/12, 00h50: DUAS COISAS NOVAS, NENHUMA PASSA NA FRENTE DOS CORPOS
 1. **Compilador da Microsoft: o Victor autorizou instalar** (00h44, "pode instalar"). Só pelo instalador oficial da Microsoft, a versão que a página da Epic pede para a 5.9, edição **Community**, com o mínimo: desenvolvimento de jogos com C++ e o kit do Windows. Antes, veja o espaço em disco e anote quanto vai ocupar. Unreal fechada durante a instalação. **Se o Windows pedir senha ou permissão de administrador, pare e avise: quem aperta é o Victor.** Nada de extra, nada de iniciar com o Windows. Faça quando os dois corpos passarem.
 2. **A planta do conjunto mudou nos blocos** (`cidade/GRAJAU.md`, topo). Não monte `conjunto-blocos-a`, `conjunto-blocos-b` nem `mata` de antes de 30/12 00h50: a Cidade está refazendo. Casas, ruas e lojas valem.

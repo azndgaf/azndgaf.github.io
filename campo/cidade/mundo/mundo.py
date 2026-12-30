@@ -82,7 +82,7 @@ def estadio(x,y,rx,ry,gr,casca,cadeira,redondo):
     for i in range(8): ax.add_patch(Rectangle((x-w/2+i*w/8,y-h/2),w/8,h,color=('#4d9b4a','#5cae55')[i%2],lw=0,transform=T,zorder=6.7))
     b=dict(fill=False,ec='#f2f6ee',lw=.5,transform=T,zorder=6.8); ax.add_patch(Rectangle((x-w*.47,y-h*.45),w*.94,h*.9,**b)); ax.add_patch(Ellipse((x,y),h*.3,h*.3,**b)); ax.plot([x,x],[y-h*.45,y+h*.45],color='#f2f6ee',lw=.5,transform=T,zorder=6.8)
     for s in(-1,1): ax.add_patch(Rectangle((x+s*w*.47-(w*.13 if s>0 else 0),y-h*.24),w*.13,h*.48,**b))
-estadio(4.28,11.42,.2,.155,14,'#e9eee6','#2f8a55',True); estadio(9.62,11.42,.205,.15,-12,'#d9dcdf','#3a3f45',False)
+estadio(4.28,11.42,.2,.155,14,'#e9eee6','#2f8a55',True); estadio(9.62,11.42,.205,.15,-12,'#d9dcdf','#3a3f45',False); estadio(1.62,9.62,.2,.17,20,'#cbbfa8','#7a2436',True)
 f.savefig(AQ+'/base.jpg',dpi=200,pil_kwargs={'quality':88}); plt.close(f)
 G={}
 for i,k in enumerate(ids):

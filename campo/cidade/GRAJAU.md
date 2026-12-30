@@ -1,5 +1,13 @@
 # Grajaú: é daqui que a cidade cresce
 
+## 30/12, 01h12: PLANTA APROVADA PELO VICTOR ("está certo"). E A FAVELA É DE VERDADE
+"A favela tem que ser real, porque vamos cercar tudo de mar no fim das contas."
+- **Nada de pano de fundo.** A favela atrás do muro (`favela_atras`) é lugar onde se anda, inteira, até onde ela acaba. Quando a vista vai longe, o que se vê existe: outro bairro, represa, serra ou mar.
+- **Como caber na placa:** uma família de umas 14 casas (tijolo, reboco, laje, puxadinho, escada externa, garagem embaixo) que se combinam e empilham, e três tipos de viela: a que passa carro, a que passa moto e a que passa um só. Perto, detalhe; de longe, a mesma casa mais leve. **Nunca a mesma casa duas vezes na mesma vista.**
+- **Relevo:** sobe o morro. Laje de um é quintal do outro. Dá para atravessar por cima.
+- **Vida:** mercadinho na janela, salão, igreja de porta de aço, fio, caixa-d'água, pipa, roupa, som de cinco casas ao mesmo tempo. Uma em cada quinze casas entra. É bairro, não cenário de crime.
+- **Ordem:** depois do bloco B, das portarias e da rua do comércio. **Cidade** desenha as 14 casas e as três vielas; **Obra** e **Interiores** dão o acabamento.
+
 ## 30/12, 01h05: A BIQUEIRA MUDOU DE LUGAR (vale por cima do texto antigo)
 Continua perto, dá para ir a pé em uns cinco minutos, mas entra **umas quadras para dentro da favela inventada**, do outro lado do muro: `biqueira` e `viela_alta` no `conjunto.json`. O caminho é campo, favelinha, viela que sobe, aperta e perde a luz. **Lugar inventado, sem base em ponto real nenhum.** Criança só até a metade da favelinha. No antigo lugar, no fim da favelinha, fica um terreno com horta e galinheiro. **Cidade:** tire a biqueira da base da `favelinha` quando chegar nela, depois do bloco.
 

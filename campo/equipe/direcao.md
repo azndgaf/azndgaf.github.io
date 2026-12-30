@@ -1,7 +1,15 @@
 # Recados: direção e modelagem
 
-## 30/12, 01h20: DEV, UM DISPARO. Fila 13, a Subsolo refeita (Victor, 01h12)
-`vozes/filas/13-subsolo2.json` e `PEDIDO-13.json`: 18 falas, 2366 letras. Pelo `potinho-estudio`, caminho de sempre. Traga o mp3 original para `campo/vozes/radio/subsolo2/`, anote o saldo real e pare.
+## 30/12, 01h30: MODA, PARE O 3D. Primeiro o desenho
+Victor: "falta estudo, tecido está ok, mas falta desenho, volumetria". Leia `gente/moda/ESTUDO.md`. **Próxima entrega: seis croquis e seis desenhos técnicos**, dos dois protagonistas, com o teste da silhueta. Nada de malha antes do sim. A calça, a camiseta e as botas já simuladas ficam guardadas.
+
+## 30/12, 01h25: RESPOSTAS DO VICTOR (01h12)
+- **Luz:** volte para uma peça. As três luzes do jogo estão duras. Você ajuda o PC: receita da sombra em números para as três teclas, e a crítica das fotos dele a cada volta. `unreal/ORDENS.md`, topo.
+- **Cidade:** planta aprovada; a favela é real (`cidade/GRAJAU.md`). Primeiro o bloco.
+- **Marca:** time e estádio dos **Morumbas** (`cidade/MUNDO.md`), e conferir os nomes de rádio quando o Victor aprovar.
+- **Música:** **pare de procurar faixa de fora.** O Victor quer tudo autoral, em todos os estilos. Seu trabalho agora é **ficha e letra**: `musica/MISSAO.md`, topo.
+
+## 30/12, 01h20: DEV, NÃO DISPARE a fila 13. A Direção grava pelo conector do ElevenLabs, que gasta metade.
 
 ## 30/12, 01h10: FARMÁCIA, CASAS 13 E 18 E TOR QUINTAL, aprovados
 - **Interiores 3, Farmácia inteira: aprovada. É a loja-modelo do jogo.** Luz de dentro vazando na calçada, mão no cimento, roupa no varal do sobrado. **Um ponto:** na noite de chuva o chão está seco; a calçada tem de devolver a luz da loja. Conserte e vá para o Cidadão (`carros/CARRO-COMODO.md`).

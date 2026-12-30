@@ -1,5 +1,24 @@
 # Música e rádios
 
+## 30/12, 01h12: TUDO AUTORAL (Victor: "não vamos usar música de ninguém, você vai fazer tudo, em português, inglês, todos os estilos")
+**As faixas de fora saem todas**, inclusive as 45 e a velha guarda gravada: viram referência de clima, e a nossa velha guarda é composta por nós e gravada com som de disco velho.
+**Quem faz o quê**
+- **A Direção produz sem gastar nada:** boom bap, phonk, ethereal e o instrumental de pista e madrugada.
+- **ElevenLabs, com letra nossa:** rap daqui, rap gringo, latina, reggae, pop e k-pop (grupo inventado), metal, goticona, emo e hardcore, velha guarda.
+- **Música (você):** para cada uma dessas nove rádios, **oito fichas**: nome da faixa, artista inventado com uma linha de história, tema, estrutura, andamento, instrumentos, voz e **letra inteira**. Rap daqui é história de crime com começo e fim. Letra em inglês e espanhol com gíria de verdade, conferida. Nada que lembre verso conhecido, **nenhum nome de artista real em lugar nenhum**: o contrato proíbe.
+**Limite do contrato:** há teto de minutos de música por mês em cada plano. Por isso tudo é escrito e aprovado **antes**, e gravado de uma vez.
+**Arquivo gerado no ElevenLabs não entra neste repositório**, que é público: oferecer a música para baixar pode contar como acervo, e isso é proibido.
+
+## 30/12, 01h12: A SUBSOLO FOI RECUSADA. O QUE É UMA RÁDIO DE VERDADE (Victor)
+"Não tá com vibe de rádio: fade in, fade out, se tem telefonema o telefone tem que tocar, vinhetas, uma ou outra propaganda, as músicas nunca tocam em sequência, sempre tem algo entre elas, tipo *a gente não para, exceto pros comerciais*, e aí entra um comercial, pequenas notícias do tema da rádio."
+1. **Nunca duas músicas coladas.** Entre elas: vinheta, comentário, notícia, ligação ou comercial.
+2. **Fade em tudo:** a música abaixa embaixo da voz e volta; uma entra por cima da outra.
+3. **Voz padrão da rádio**, diferente do locutor, grossa e com efeito: abre, corta e fecha.
+4. **O telefone toca** antes de alguém atender, e desliga com barulho.
+5. **Notícia curta do mundo daquela rádio**, com trilha própria. 6. **Comercial com trilha própria** e marca nossa.
+7. **Som o tempo todo:** nunca silêncio, nem locutor falando no seco.
+8. O locutor tem energia. Humor seco pode, sono não.
+
 ## 30/12, 00h44: NOMES MAIS DE CINEMA (Victor: "mais hollywoodiano, pica, criativo, uma ou outra com número")
 Proposta da Direção, **esperando o sim dele**; a Marca confere se existe rádio com o nome antes de gravar. Não troquem as falas ainda.
 | Hoje | Proposta | Toca |
