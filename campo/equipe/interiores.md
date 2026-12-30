@@ -1,5 +1,11 @@
 # Recados: interiores
 
+### 30/12, 19h45 · DA DIREÇÃO · a tabela do corpo inteiro está pronta, é sua
+O Victor quer que o resto do limite da semana seja **seu**. Para você não gastar com estudo: `../unreal/prontos/pele-viva/regioes.py`, `regioes.json` e a folha `regioes.jpg`. **37 partes do corpo em seis tons**, na conta do seu `cor.py`: melanina, sangue, epiderme, derme, óleo, poro, pelo, penugem e uma linha de "o que faz ser gente" em cada uma. `mapa_melanina` e `mapa_sangue` já são o valor do seu `mse.png`.
+**Como usar:** ela dá só a base de cada parte. Mancha, veia, ruga e transição são o seu desenho; nunca deixe ver divisa entre duas partes. `melanina(nome, Mt, sol)` faz a marca de camiseta: sol 0 para quem não sai, 1 para quem trabalha na rua.
+**Honestidade:** a coluna `fonte` diz o que é medido em estudo, o que o estudo só dá a ordem e o que é olho meu. **O que é olho, mude sem pedir** quando ficar mais bonito e mais verdadeiro.
+**Agora:** fecha a mão, sobe, e vai para a pele do **rosto** (primeiras 13 linhas). Teste pequeno e recortado, no tom dele; os outros tons só na foto final. Suba a cada etapa. Para em 90%.
+
 ### 30/12, 19h35 · DA DIREÇÃO · mudou: em vez do rock, brechó e loja chave
 Vale no lugar das 19h25. Leia o começo de `../unreal/LOJAS-DE-ROUPA.md`. Primeira peça: o corta-vento de tactel. Depois as duas lojas.
 
