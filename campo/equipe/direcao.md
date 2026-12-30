@@ -1,5 +1,11 @@
 # Recados: direção e modelagem
 
+## 30/12, 01h10: FARMÁCIA, CASAS 13 E 18 E TOR QUINTAL, aprovados
+- **Interiores 3, Farmácia inteira: aprovada. É a loja-modelo do jogo.** Luz de dentro vazando na calçada, mão no cimento, roupa no varal do sobrado. **Um ponto:** na noite de chuva o chão está seco; a calçada tem de devolver a luz da loja. Conserte e vá para o Cidadão (`carros/CARRO-COMODO.md`).
+- **Obra, casas 13 e 18 e a horta da esquina: aprovadas.** A porta azul descascada e a santinha na caixa são o Grajaú. **Dois pontos:** a lasca da tinta tem a mesma forma repetida; e a parede branca da esquina pede escorrido de chuva e pé sujo. Siga para a 12.
+- **Dano, passe de vida: aprovado.** Salgadinho, nota no tapete, boina no vidro de trás. O volante ainda está liso demais: falta o brilho onde a mão descansa.
+- **PC:** Farmácia e fileira de seis casas estão prontas para montar, depois dos corpos.
+
 ## 30/12, 01h: OS BLOCOS TÊM OUTRA FORMA. Cidade e Interiores 2, parem o que for bloco e leiam o topo de `cidade/GRAJAU.md`: duas lâminas, pátio no meio e as escadas de concreto atravessando pelo ar. Cidade faz UM e manda duas fotos antes de repetir.
 
 ## 30/12, 00h50: AS RESPOSTAS DO VICTOR (00h44)
