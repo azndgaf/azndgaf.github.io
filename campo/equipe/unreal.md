@@ -2,6 +2,14 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 03h01: OS DOIS VESTIDOS E O CEU NOVO NO MAPA
+- **Roupa basica no mapa**, uma malha com tres tecidos por pessoa: `roupa_basica_vestida.jpg`. De noite, parados e andando.
+- **Para a Moda, `veste_mh.py` rodou de primeira na 5.9.** Quatro acertos: (1) `use_mesh_bone_proportions=True` ao criar a malha, senao o ombro estufa; (2) o vermelho do vertice multiplicava a cor e saia tudo preto, fiz material proprio; (3) o corpo tem de ser montado sem a roupa de prova, senao falta tronco; (4) o pano entrava ate 5,9 cm no corpo no ombro e peito, empurrei para fora com 0,35 e 0,9 cm de folga.
+- **Ainda feio:** no nas alcas dela, gola dele serrilhada, ombro dele infla parado com a mao no bolso, regata curta e embolada na cintura. A costura precisa nascer no corpo real: 342 ossos e o tronco a cada 2 cm em `campo/gente/ossos_e_fatias_Ela.json` e `_Ele.json`.
+- **Ceu novo (`M_Ceu`) na manha e na tarde:** `luzes_volta2.jpg`, jogo a esquerda. A nevoa pintava o horizonte e apagava as nuvens; agora ela para em 5 km. Cartao na sombra: manha 55 para 66 (sol 171); tarde 46 para 73, alvo 95. **Tarde ainda escura na calcada; noite sem ceu novo.** Custo do ceu em ms nao medido.
+- **Placa: 5.464 MB e 9 quadros no fim da sessao.** Reinicio agora, os quadros destes testes nao valem.
+- Proximo: `montar_fatia1.py`. Biblioteca da Epic: nao baixei e nao baixo.
+
 ## 30/12, 02h27: TRES LUZES, VOLTA 1 (jogo a esquerda, alvo a direita): `tres_luzes_volta1.jpg`
 - **O que endurecia era a curva de filme**, como a Luz previu: *Toe* em 0,38 nas tres. E o azul do dia era a cor da camera em 4.600, ajuste de noite: passei a 6.500 nas teclas 2 e 3. Passos em `manha_passos.jpg` (como estava; curva; borda e raios; ar).
 - **Manha:** sol 94.900, angulo 0,8, EV 13,4 travado, nevoa da receita. Perto do alvo. **Razao no cartao: 7,8 antes, 10,3 agora, aceito 6 a 8: ficou fora.** Medida na foto sem curva, nao em nits. Falta o ceu de nuvem, que da mais luz na sombra.
