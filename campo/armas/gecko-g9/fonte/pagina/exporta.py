@@ -22,23 +22,23 @@ def pele(cod, L=2048):
         else: im.save(b, 'JPEG', quality=(96 if crom else 90) if k == 'normal' else (93 if crom else 86), subsampling=0, optimize=True) # relevo e brilho sem misturar canal
         o[k] = f'data:image/{"webp" if b.getvalue()[8:12] == b"WEBP" else "jpeg"};base64,' + b64(b.getvalue())
     f = f'{SAI}/pele_{nome}.js'; open(f, 'w').write(f'(window.V9_PELE=window.V9_PELE||{{}})["{nome}"]=' + json.dumps(o)); print(nome, os.path.getsize(f) // 1024, 'KB')
-def sons():
-    A = CAMPO + '/som/arquivos/arma/pistola-'; o = {}
-    def f(nome, src, a='0', b='9', ex='anull'): o[nome] = b64(subprocess.run(['ffmpeg', '-v', 'error', '-ss', a, '-t', b, '-i', A + src + '.flac', '-af', ex, '-ac', '1', '-ar', '44100', '-b:a', '128k', '-f', 'mp3', '-'], capture_output=True, check=True).stdout)
-    for i in range(1, 6): f(f'tiro{i}', f'tiro-{i}')
-    f('eco', 'longe-1'); f('abre', 'ferrolho', '0', '0.13', 'afade=t=out:st=0.1:d=0.03'); f('fecha', 'ferrolho', '0.135', '0.4'); f('entra', 'pente-entra'); f('sai', 'pente-sai'); f('seco', 'seco')
-    for k, v in sintese().items(): o[k] = b64(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', '-', '-b:a', '128k', '-f', 'mp3', '-'], input=np.pad(v, (0, 2000)).tobytes(), capture_output=True, check=True).stdout)
-    open(SAI + '/sons.js', 'w').write('window.V9_SONS=' + json.dumps(o)); print('sons', os.path.getsize(SAI + '/sons.js') // 1024, 'KB')
-def sintese(): # o que a biblioteca não tem: estojo no chão, ferrolho preso, soltou, pente caindo
-    from scipy.signal import butter, sosfilt; sr = 44100; r = np.random.default_rng(9)
-    def modos(d, L, atraso=0): t = np.arange(int(sr * d)) / sr; y = sum(a * np.sin(6.2832 * f * t + p) * np.exp(-t / k) for f, a, k, p in L); return np.concatenate([np.zeros(int(atraso * sr)), y])
-    def chiado(d, lo, hi, k, atraso=0): t = np.arange(int(sr * d)) / sr; y = sosfilt(butter(2, [lo, hi], 'band', fs=sr, output='sos'), r.standard_normal(len(t))) * np.exp(-t / k); y *= np.minimum(t / .0006, 1); return np.concatenate([np.zeros(int(atraso * sr)), y])
-    def junta(*x): n = max(map(len, x)); return sum(np.pad(i, (0, n - len(i))) for i in x)
-    o = dict(tilinta=junta(modos(.35, [(4310, .5, .07, 0), (6870, .4, .05, 1), (9930, .25, .035, 2), (12650, .14, .02, 0), (2650, .12, .03, 1)]), .5 * chiado(.05, 3000, 12000, .004)),
-        pente=junta(modos(.25, [(210, .7, .03, 0), (470, .4, .022, 1), (1130, .2, .015, 2)]), 1.1 * chiado(.2, 250, 2400, .022), .5 * chiado(.1, 1500, 5000, .012, .034), .3 * chiado(.1, 800, 4000, .01, .07)),
-        soltou=junta(modos(.4, [(2140, .30, .09, 0), (3420, .22, .06, 1), (5610, .12, .04, 0), (185, .7, .025, 0)]), 1.2 * chiado(.12, 900, 6000, .012), .8 * chiado(.1, 1500, 9000, .009, .045)))
-    for i, (f, g) in enumerate(((160, .031), (210, .022), (135, .044))): o[f'preso{i+1}'] = junta(modos(.18, [(f, .8, .02, 0), (f * 5.3, .3, .016, 1), (f * 12.1, .16, .012, 2)]), .9 * chiado(.1, 700, 3800, .009), .45 * chiado(.1, 1800, 7000, .008, g))
-    return {k: (v / np.abs(v).max() * .85).astype(np.float32) for k, v in o.items()}
+def sons(): # tudo gravado, do campo/som (créditos em campo/som/CREDITOS.md); aqui só corto e misturo
+    from scipy.signal import butter, sosfiltfilt; SR = 44100; A = CAMPO + '/som/arquivos/'; o = {}
+    def le(n): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + n + '.flac', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
+    def corta(x, a, b, sai=.02): y = x[int(a * SR):int(b * SR)].copy(); k = int(sai * SR); y[-k:] *= np.linspace(1, 0, k); m = int(.001 * SR); y[:m] *= np.linspace(0, 1, m); return y
+    def soma(*p): n = max(int(t * SR) + len(x) for t, x, _ in p); y = np.zeros(n); [y.__setitem__(slice(int(t * SR), int(t * SR) + len(x)), y[int(t * SR):int(t * SR) + len(x)] + x * g) for t, x, g in p]; return y
+    def pico(x, db=-1.): return x / np.abs(x).max() * 10 ** (db / 20)
+    def faixa(x, lo, hi): return sosfiltfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
+    fer, raspa, sai, cai = le('arma/pistola-ferrolho'), le('arma/pistola-raspa-1'), le('arma/pistola-pente-sai'), [le(f'arma/pistola-pente-cai-{i}') for i in (1, 2)]
+    for i in range(1, 6): # estalo + corpo grave + ferrolho 30 ms depois + cauda da sala
+        t, l = pico(le(f'arma/pistola-tiro-{i}')), pico(le(f'arma/pistola-longe-{1 + i % 3}')); grave = pico(faixa(np.pad(t, (0, 9000)), 80, 160)) * np.exp(-np.arange(len(t) + 9000) / SR / .16); y = soma((0, t, 1), (0, grave, .55), (.03, pico(corta(fer, 0, .4)), 10 ** (-17 / 20)), (.004, l, 10 ** (-14 / 20))); y = np.tanh(y * 1.25); o[f'tiro{i}'] = pico(y)
+    o['puxa'] = pico(soma((0, corta(raspa, .03, .24), .9), (.10, corta(fer, 0, .12), .35)), -5); o['raspa'] = pico(corta(raspa, .03, .30), -6); o['fecha'] = pico(corta(fer, .135, .5), -2); o['entra'] = pico(le('arma/pistola-pente-entra'), -2); o['sai'] = pico(sai, -4); o['seco'] = pico(le('arma/pistola-seco'), -4)
+    o['preso1'] = pico(corta(fer, 0, .11), -4); o['preso2'] = pico(corta(raspa, .04, .17), -4); o['preso3'] = pico(corta(sai, 0, .10), -5); o['preso4'] = pico(soma((0, corta(raspa, .05, .13), 1), (.045, corta(fer, 0, .09), .8)), -4)
+    o['soltou'] = pico(soma((0, corta(raspa, .03, .14), .7), (.03, corta(fer, 0, .12), 1)), -2)
+    for i in (1, 2): o[f'pente_cai{i}'] = pico(cai[i - 1], -3)
+    for i in range(1, 7): x = pico(le(f'capsula/capsula-concreto-{i}'), -3); k = np.argmax(np.abs(x) > .05); o[f'capsula{i}'] = x[max(0, k - 60):]
+    o = {k: b64(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '112k', '-f', 'mp3', '-'], input=v.astype(np.float32).tobytes(), capture_output=True, check=True).stdout) for k, v in o.items()}
+    open(SAI + '/sons.js', 'w').write('window.V9_SONS=' + json.dumps(o)); print(len(o), 'sons', os.path.getsize(SAI + '/sons.js') // 1024, 'KB')
 if __name__ == '__main__':
     os.makedirs(SAI, exist_ok=True)
     if sys.argv[1] == 'malha': malha()

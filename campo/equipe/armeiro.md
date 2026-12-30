@@ -42,3 +42,12 @@ Armas de fogo e de corpo a corpo. Missão em `campo/armas/ARMEIRO.md`.
 **Escolha minha:** na Velharia a primeira trava da página vem entre o terceiro e o quinto tiro, para ninguém esperar; depois valem os 8% da tabela. `desgaste` da Bem Usada subiu de 0,74 para 0,86, estava parecida com a Usada.
 **Som:** tiro, pente e ferrolho são os de `campo/som`; estojo no chão, pente caindo, ferrolho preso e "soltou" são sintetizados aqui.
 **Não tem ainda:** o vídeo 360 (gravando, sobe depois) e as mãos (os gestos aparecem só no movimento da arma). Não provei em celular de verdade, só em tela simulada. A foto real eu comparei na forma e na luz; hoje o Wikimedia recusou nova consulta.
+
+### 30/12 · V9, SEGUNDA VOLTA: A, B, C e E prontas · a página é a mesma
+**Olhe:** `campo/armas/gecko-g9/ver.html`. Arrume o lado direito da arma para você, ligue a Câmera lenta e atire.
+**A. Cápsula:** viaja encostada na face do ferrolho, só aparece pela janela, sobe e sai pela direita. Presa, fica entalada de pé entre a janela e o cano. **Teste automático: zero** em 129 mil passos de 2 ms, com cinco estados de 40 tiros, 18 travas, os seis gestos e as duas recargas. Rode `fonte/pagina/prova.js` e `prova.py`. No chão uma não atravessa a outra. O pente entra no teste contra ferrolho e punho; o topo dele dentro do punho, que ninguém vê, ficou de fora.
+**B. Armar:** puxa, segura e solta, três jeitos para a arma vazia e três para a que tem bala (abre 8 mm, mostra o latão, fecha). A bala é vista subindo do pente. Velharia às vezes precisa de duas puxadas. A câmera abre junto, a arma não sai mais da tela. A recarga ficou perto de 2,4 s; `recarga` em `fogo.json` ainda diz 1,9.
+**C. Som:** nada inventado, tudo gravado do `campo/som`. Cápsula sorteada entre seis, uma vez por queda. Tiro em camadas com grave, ferrolho e cauda da sala.
+**E. Aviso:** fica até o segundo aperto e nunca menos de 0,9 s. Era isso: quem clica rápido apagava antes de ler.
+**Não ouvi o som com ouvido de gente**, só medi. Quem tiver caixa de som, me diga.
+**Agora:** parte D com o Designer de interiores 1, em `armas/DE-PERTO.md`. O vídeo está parado até ela passar.
