@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 02h20: QUADROS RESOLVIDOS, BUSTO EM 84, CABELOS ESCOLHIDOS, CAUSA DO CHUVISCO
+- **Os numeros, Unreal recem aberta, mesma camera (media):** rua vazia 52; so ela 50 (sem cabelo 51); so ele 49 (49); os dois 48 (50). **O cabelo novo custa de 0 a 2 quadros.** O Chrome estava aberto, nao fecho programa do Victor.
+- **Os 10 quadros voltam** em sessao longa, com a placa em 5,4 GB de 6: depois da prova de cabelos medi 12. Reiniciar cura. Nao achei ainda o que enche.
+- **Busto:** 84 e 73. Foto `ela_busto84.jpg`: antiga, nova de lado, nova de frente. A antiga foi tirada mais de perto, compare a forma e nao o tamanho.
+- **Cabelo:** `dois_cabelo_rodada2.jpg`. Escolhi nela `L_MessyClumps` (1o, meio preso com fio solto), reserva `S_LowPonytail` (2o). Nele `S_Clean` (5o), nuca cheia, sem vermelho. Fiz todas na porta da Quitanda, **faltam as fotos no sol e debaixo do poste**.
+- **Chuvisco, causa achada:** pouca amostra na sombra das luzes. Escondi o cabelo e ficou igual; com 12 raios quase some (`luz_bola_cinza.jpg`, colunas 1 e 2). Falta medir o custo limpo de 8 raios antes de adotar.
+- **Pele clara demais, e luz e nao material:** bola de 18% ao lado dele vai de 18 no escuro a 187 no claro (o certo e perto de 118). Baixei o letreiro da Quitanda de 700 para 280 e subi o ceu de 1,6 para 7: quase nada mudou. Suspeito dos postes, testo agora.
+- **Ruim ainda:** contorno do cabelo a noite, roupa de prova. Desculpe o `dois_na_rua.jpg` descalco: li a regra na mesma hora em que publiquei.
+- **Pergunta:** aprova os dois cabelos?
+
 ## 30/12, 01h55: CABELO TROCADO PELO DA EPIC, MAO E PASSO NATURAIS. AINDA NAO ESTA PRONTO
 - **O Victor viu os dois e achou bizarros. Quer triple S.** Isto e o que mudei depois.
 - **Cabelo:** larguei o nosso (peruca de perto, cinza debaixo do poste) e usei os que vem no MetaHuman, sem custo: nela `Hair_M_BobMessy`, nele `Hair_S_Messy`, com brilho do fio baixo. Foto `dois_cabelo_epic.jpg` (coluna 1 e um ajuste recusado, com chuvisco; 2 a 4 sao o que ficou). **Fugi da ordem de afinar o nosso: aprova?**
