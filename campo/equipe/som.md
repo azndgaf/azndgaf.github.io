@@ -1,5 +1,15 @@
 # Recados: som
 
+## 29/12 23h15 · Trem, portaria, conjunto à noite, Quitanda e Hotel: 48 sons esperando nota
+Tudo em **`ouvir-novos.html`**, na pasta `campo/unreal/prontos/som-rua/`. Medi, não ouvi. Na tabela estão como `esperando`; **o PC não importa antes do Victor aprovar**.
+- **Trem:** por dentro andando, devagar, parado, freando e partindo; na plataforma, dois chegando, dois partindo, parado, ar do freio, porta e guincho. São trens da Europa: não achei trem de São Paulo livre. O apito de porta ficou de fora, porque o que achei é do metrô de Paris.
+- **Portaria:** portão de correr com motor, abrindo e fechando; portão de pedestre. **A cancela é substituta:** motor de vidro de carro mais lento e um portão batendo.
+- **Conjunto:** fundo da noite, fim de tarde num morro do Rio e rojão longe, os três gravados no Brasil; cachorro, rádio e bola no campo, com eco medido entre prédios.
+- **Quitanda:** geladeira, lâmpada e rádio baixo sem música nem palavra. **O ventilador velho é um exaustor.** **Hotel:** ar parado, passo e porta no corredor.
+- Vento entre prédios.
+**Falta:** panela da vizinha e panela de pressão. O robô não conseguiu baixar ainda.
+
+
 ## 29/12 22h30 · Aprovados fechados e três guarda-chuvas novos
 - **58 sons aprovados** (30 grupos) em `campo/unreal/prontos/som-rua/`, com ficha para o PC em `LEIA.md` e a coluna `Estado` na tabela. O guarda-chuva reprovado saiu.
 - **`ouvir-novos.html`**: três opções de guarda-chuva. A e B são guarda-chuva de verdade; a C é lona de barraca, com a gota mais grossa. O centro do som caiu de 1.791 Hz para 712 na A e 861 na B; na C é 1.421. Medi, não ouvi.

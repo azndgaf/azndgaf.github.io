@@ -1299,6 +1299,1105 @@
    "nota": "lona de barraca esticada, gota grossa: nao e guarda-chuva",
    "estado": "esperando",
    "titulo": "Guarda-chuva C: lona esticada, gota grossa"
+  },
+  {
+   "arquivo": "dentro/geladeira-quitanda.flac",
+   "grupo": "quitanda",
+   "laco": true,
+   "dur": 24.0,
+   "canais": 2,
+   "ganho": -14,
+   "dist_perto_m": 1,
+   "dist_longe_m": 7,
+   "rms": -23.0,
+   "centro_hz": 631,
+   "emenda": 0.06,
+   "onda_db": 1.2,
+   "fontes": [
+    {
+     "nome": "Insides of a Fridge 1 by unfa",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/162322/"
+    },
+    {
+     "nome": "IR_Speakers_living_room.wav by mansardian",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/172677/"
+    }
+   ],
+   "nota": "geladeira velha de loja",
+   "estado": "esperando",
+   "titulo": "Quitanda: geladeira"
+  },
+  {
+   "arquivo": "dentro/ventilador-velho.flac",
+   "grupo": "quitanda",
+   "laco": true,
+   "dur": 12.0,
+   "canais": 2,
+   "ganho": -20,
+   "dist_perto_m": 1,
+   "dist_longe_m": 6,
+   "rms": -23.0,
+   "centro_hz": 622,
+   "emenda": 0.27,
+   "onda_db": 2.4,
+   "fontes": [
+    {
+     "nome": "Bathroom Extractor Fan, A.wav by InspectorJ",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/400577/"
+    }
+   ],
+   "nota": "e um exaustor pequeno: nao achei ventilador velho livre",
+   "estado": "esperando",
+   "titulo": "Quitanda: exaustor no lugar do ventilador"
+  },
+  {
+   "arquivo": "dentro/lampada-velha.flac",
+   "grupo": "quitanda",
+   "laco": true,
+   "dur": 6.2,
+   "canais": 2,
+   "ganho": -27,
+   "dist_perto_m": 0.5,
+   "dist_longe_m": 4,
+   "rms": -23.0,
+   "centro_hz": 385,
+   "emenda": 0.2,
+   "onda_db": 0.4,
+   "fontes": [
+    {
+     "nome": "Fluorescent Shop Light with Magnetic Ballast Startup by TehBreakerPanel",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/513210/"
+    }
+   ],
+   "nota": "reator de lampada fluorescente",
+   "estado": "esperando",
+   "titulo": "Quitanda: lâmpada velha"
+  },
+  {
+   "arquivo": "dentro/radio-baixo.flac",
+   "grupo": "quitanda",
+   "laco": true,
+   "dur": 21.0,
+   "canais": 2,
+   "ganho": -27,
+   "dist_perto_m": 0.7,
+   "dist_longe_m": 6,
+   "rms": -23.0,
+   "centro_hz": 810,
+   "emenda": 0.23,
+   "onda_db": 3.7,
+   "fontes": [
+    {
+     "nome": "Pedestrian Place, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0526.html"
+    },
+    {
+     "nome": "Atmosphere Bar #2, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0480.html"
+    },
+    {
+     "nome": "Outdoor Market #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2728.html"
+    },
+    {
+     "nome": "old radio Channel search sound effect by Garuda1982",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/553530/"
+    },
+    {
+     "nome": "IR_Speakers_living_room.wav by mansardian",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/172677/"
+    }
+   ],
+   "nota": "conversa sem palavra e sem musica, em caixinha de radio, com chiado",
+   "estado": "esperando",
+   "titulo": "Quitanda: rádio baixo"
+  },
+  {
+   "arquivo": "dentro/ar-hotel.flac",
+   "grupo": "hotel",
+   "laco": true,
+   "dur": 25.0,
+   "canais": 2,
+   "ganho": -24,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 103,
+   "emenda": 0.53,
+   "onda_db": 1.2,
+   "fontes": [
+    {
+     "nome": "BG SaSc Roomtone Hotel Restroom Bathroom Fan Ventilation.wav by Profispiesser",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/583052/"
+    }
+   ],
+   "nota": "exaustor gravado em hotel de verdade",
+   "estado": "esperando",
+   "titulo": "Hotel: ar parado com exaustor"
+  },
+  {
+   "arquivo": "dentro/hotel-passo-1.flac",
+   "grupo": "hotel",
+   "laco": false,
+   "dur": 7.5,
+   "canais": 2,
+   "ganho": -24,
+   "dist_perto_m": 2,
+   "dist_longe_m": 14,
+   "rms": -31.8,
+   "centro_hz": 509,
+   "fontes": [
+    {
+     "nome": "footsteps concrete by Yuval",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/205748/"
+    },
+    {
+     "nome": "Great,Hall,IR,Reverb.wav by jaimage",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/269619/"
+    }
+   ],
+   "nota": "alguem passando no corredor",
+   "estado": "esperando",
+   "titulo": "Hotel: passo no corredor"
+  },
+  {
+   "arquivo": "dentro/hotel-passo-2.flac",
+   "grupo": "hotel",
+   "laco": false,
+   "dur": 7.5,
+   "canais": 2,
+   "ganho": -24,
+   "dist_perto_m": 2,
+   "dist_longe_m": 14,
+   "rms": -34.0,
+   "centro_hz": 501,
+   "fontes": [
+    {
+     "nome": "footsteps concrete by Yuval",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/205748/"
+    },
+    {
+     "nome": "Great,Hall,IR,Reverb.wav by jaimage",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/269619/"
+    }
+   ],
+   "nota": "alguem passando no corredor",
+   "estado": "esperando",
+   "titulo": "Hotel: passo no corredor"
+  },
+  {
+   "arquivo": "dentro/hotel-passo-3.flac",
+   "grupo": "hotel",
+   "laco": false,
+   "dur": 7.5,
+   "canais": 2,
+   "ganho": -24,
+   "dist_perto_m": 2,
+   "dist_longe_m": 14,
+   "rms": -32.0,
+   "centro_hz": 478,
+   "fontes": [
+    {
+     "nome": "footsteps concrete by Yuval",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/205748/"
+    },
+    {
+     "nome": "Great,Hall,IR,Reverb.wav by jaimage",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/269619/"
+    }
+   ],
+   "nota": "alguem passando no corredor",
+   "estado": "esperando",
+   "titulo": "Hotel: passo no corredor"
+  },
+  {
+   "arquivo": "dentro/hotel-porta-1.flac",
+   "grupo": "hotel",
+   "laco": false,
+   "dur": 2.59,
+   "canais": 2,
+   "ganho": -22,
+   "dist_perto_m": 2,
+   "dist_longe_m": 16,
+   "rms": -29.5,
+   "centro_hz": 744,
+   "fontes": [
+    {
+     "nome": "Hotel room door unlocking by wlabarron",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/494128/"
+    },
+    {
+     "nome": "Great,Hall,IR,Reverb.wav by jaimage",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/269619/"
+    }
+   ],
+   "nota": "porta no corredor, atras da parede",
+   "estado": "esperando",
+   "titulo": "Hotel: porta no corredor"
+  },
+  {
+   "arquivo": "dentro/hotel-porta-2.flac",
+   "grupo": "hotel",
+   "laco": false,
+   "dur": 3.3,
+   "canais": 2,
+   "ganho": -22,
+   "dist_perto_m": 2,
+   "dist_longe_m": 16,
+   "rms": -31.2,
+   "centro_hz": 752,
+   "fontes": [
+    {
+     "nome": "Deadbolt lock and unlock by mlink2020",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/538617/"
+    },
+    {
+     "nome": "Great,Hall,IR,Reverb.wav by jaimage",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/269619/"
+    }
+   ],
+   "nota": "porta no corredor, atras da parede",
+   "estado": "esperando",
+   "titulo": "Hotel: porta no corredor"
+  },
+  {
+   "arquivo": "rua/vento-predios.flac",
+   "grupo": "rua",
+   "laco": true,
+   "dur": 34.0,
+   "canais": 2,
+   "ganho": -17,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 386,
+   "emenda": 0.35,
+   "onda_db": 6.1,
+   "fontes": [
+    {
+     "nome": "WIND_Autumn.Evening.Residential area.Wind In The Trees, Fence.Passersby.Dist Traffic 1_EM by newlocknew",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/760434/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Rua: vento entre prédios"
+  },
+  {
+   "arquivo": "trem/dentro-andando.flac",
+   "grupo": "trem",
+   "laco": true,
+   "dur": 44.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 767,
+   "emenda": 0.24,
+   "onda_db": 2.3,
+   "fontes": [
+    {
+     "nome": "130512_REweissenfels_AT_4816_F.wav by blaukreuz",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/188170/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Trem por dentro, andando"
+  },
+  {
+   "arquivo": "trem/dentro-devagar.flac",
+   "grupo": "trem",
+   "laco": true,
+   "dur": 26.0,
+   "canais": 2,
+   "ganho": -13,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 788,
+   "emenda": 0.32,
+   "onda_db": 2.3,
+   "fontes": [
+    {
+     "nome": "130512_REweissenfels_AT_4816_F.wav by blaukreuz",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/188170/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Trem por dentro, devagar"
+  },
+  {
+   "arquivo": "trem/dentro-parado.flac",
+   "grupo": "trem",
+   "laco": true,
+   "dur": 12.0,
+   "canais": 2,
+   "ganho": -22,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 188,
+   "emenda": 0.44,
+   "onda_db": 1.6,
+   "fontes": [
+    {
+     "nome": "Train stopping by VlatkoBlazek",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/322886/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Trem por dentro, parado"
+  },
+  {
+   "arquivo": "trem/dentro-freando.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 56.0,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -18.4,
+   "centro_hz": 476,
+   "fontes": [
+    {
+     "nome": "130512_REweissenfels_AT_4816_F.wav by blaukreuz",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/188170/"
+    }
+   ],
+   "nota": "toca por cima de dentro-andando, que some em 2 s",
+   "estado": "esperando",
+   "titulo": "Trem por dentro, freando"
+  },
+  {
+   "arquivo": "trem/dentro-partindo.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 40.0,
+   "canais": 2,
+   "ganho": -10,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -21.4,
+   "centro_hz": 728,
+   "fontes": [
+    {
+     "nome": "130512_REweissenfels_AT_4816_F.wav by blaukreuz",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/188170/"
+    }
+   ],
+   "nota": "some em 4 s sobre dentro-andando",
+   "estado": "esperando",
+   "titulo": "Trem por dentro, partindo"
+  },
+  {
+   "arquivo": "trem/plataforma-chega-1.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 20.0,
+   "canais": 2,
+   "ganho": -4,
+   "dist_perto_m": 8,
+   "dist_longe_m": 140,
+   "rms": -25.5,
+   "centro_hz": 713,
+   "fontes": [
+    {
+     "nome": "train arriving at the station by launemax",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250516/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Plataforma: trem chegando"
+  },
+  {
+   "arquivo": "trem/plataforma-chega-2.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 29.0,
+   "canais": 2,
+   "ganho": -5,
+   "dist_perto_m": 8,
+   "dist_longe_m": 140,
+   "rms": -20.7,
+   "centro_hz": 1288,
+   "fontes": [
+    {
+     "nome": "Stockholm commuter train from platform.wav by Johan_G",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/496169/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Plataforma: trem chegando"
+  },
+  {
+   "arquivo": "trem/plataforma-parado.flac",
+   "grupo": "trem",
+   "laco": true,
+   "dur": 30.0,
+   "canais": 2,
+   "ganho": -12,
+   "dist_perto_m": 3,
+   "dist_longe_m": 30,
+   "rms": -23.0,
+   "centro_hz": 580,
+   "emenda": 0.09,
+   "onda_db": 1.6,
+   "fontes": [
+    {
+     "nome": "Intercity ICM4 Rotterdam Centraal 080630.wav by LG",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/56625/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Plataforma: trem parado"
+  },
+  {
+   "arquivo": "trem/ar-do-freio.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 7.0,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 2,
+   "dist_longe_m": 40,
+   "rms": -19.2,
+   "centro_hz": 7474,
+   "fontes": [
+    {
+     "nome": "Intercity ICM4 Rotterdam Centraal 080630.wav by LG",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/56625/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Plataforma: ar do freio"
+  },
+  {
+   "arquivo": "trem/porta-do-trem.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 3.0,
+   "canais": 2,
+   "ganho": -8,
+   "dist_perto_m": 1.5,
+   "dist_longe_m": 20,
+   "rms": -36.6,
+   "centro_hz": 3897,
+   "fontes": [
+    {
+     "nome": "train arriving at the station by launemax",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250516/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Porta do trem"
+  },
+  {
+   "arquivo": "trem/plataforma-parte-1.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 15.0,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 8,
+   "dist_longe_m": 140,
+   "rms": -26.0,
+   "centro_hz": 354,
+   "fontes": [
+    {
+     "nome": "train arriving at the station by launemax",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/250516/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Plataforma: trem partindo"
+  },
+  {
+   "arquivo": "trem/plataforma-parte-2.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 16.5,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 8,
+   "dist_longe_m": 140,
+   "rms": -23.4,
+   "centro_hz": 1464,
+   "fontes": [
+    {
+     "nome": "Stockholm commuter train from platform.wav by Johan_G",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/496169/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Plataforma: trem partindo"
+  },
+  {
+   "arquivo": "trem/freio-guincha.flac",
+   "grupo": "trem",
+   "laco": false,
+   "dur": 16.0,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 6,
+   "dist_longe_m": 120,
+   "rms": -23.0,
+   "centro_hz": 4705,
+   "fontes": [
+    {
+     "nome": "Train stopping by VlatkoBlazek",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/322886/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Freio guinchando"
+  },
+  {
+   "arquivo": "portaria/portao-carro-abre.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 12.7,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 2,
+   "dist_longe_m": 35,
+   "rms": -29.6,
+   "centro_hz": 738,
+   "fontes": [
+    {
+     "nome": "Automatic sliding gate, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0513.html"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Portão dos carros abrindo"
+  },
+  {
+   "arquivo": "portaria/portao-carro-fecha.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 13.6,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 2,
+   "dist_longe_m": 35,
+   "rms": -28.3,
+   "centro_hz": 1001,
+   "fontes": [
+    {
+     "nome": "Automatic sliding gate, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0513.html"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Portão dos carros fechando"
+  },
+  {
+   "arquivo": "portaria/portao-pedestre-abre-1.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 2.53,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 1.5,
+   "dist_longe_m": 18,
+   "rms": -17.9,
+   "centro_hz": 941,
+   "fontes": [
+    {
+     "nome": "Metal barrier: Opening #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2355.html"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Portão de pedestre abrindo"
+  },
+  {
+   "arquivo": "portaria/portao-pedestre-abre-2.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 2.21,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 1.5,
+   "dist_longe_m": 18,
+   "rms": -19.1,
+   "centro_hz": 953,
+   "fontes": [
+    {
+     "nome": "Metal barrier: Opening #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2357.html"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Portão de pedestre abrindo"
+  },
+  {
+   "arquivo": "portaria/portao-pedestre-bate-1.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 4.18,
+   "canais": 2,
+   "ganho": -7,
+   "dist_perto_m": 1.5,
+   "dist_longe_m": 25,
+   "rms": -25.5,
+   "centro_hz": 860,
+   "fontes": [
+    {
+     "nome": "Metal barrier: Closure #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2358.html"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Portão de pedestre batendo"
+  },
+  {
+   "arquivo": "portaria/portao-pedestre-bate-2.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 4.08,
+   "canais": 2,
+   "ganho": -7,
+   "dist_perto_m": 1.5,
+   "dist_longe_m": 25,
+   "rms": -25.1,
+   "centro_hz": 1530,
+   "fontes": [
+    {
+     "nome": "Metal barrier: Closure #2, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2359.html"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Portão de pedestre batendo"
+  },
+  {
+   "arquivo": "portaria/portao-pedestre-bate-3.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 4.39,
+   "canais": 2,
+   "ganho": -7,
+   "dist_perto_m": 1.5,
+   "dist_longe_m": 25,
+   "rms": -26.7,
+   "centro_hz": 829,
+   "fontes": [
+    {
+     "nome": "Metal barrier: Closure #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2360.html"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Portão de pedestre batendo"
+  },
+  {
+   "arquivo": "portaria/cancela-1.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 5.93,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 2,
+   "dist_longe_m": 22,
+   "rms": -26.6,
+   "centro_hz": 826,
+   "fontes": [
+    {
+     "nome": "Power window raised, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-3511.html"
+    },
+    {
+     "nome": "Metal barrier: Closure #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2358.html"
+    }
+   ],
+   "nota": "motor de vidro de carro mais lento e um portao: nao achei cancela gravada",
+   "estado": "esperando",
+   "titulo": "Cancela (motor substituto)"
+  },
+  {
+   "arquivo": "portaria/cancela-2.flac",
+   "grupo": "portaria",
+   "laco": false,
+   "dur": 6.41,
+   "canais": 2,
+   "ganho": -9,
+   "dist_perto_m": 2,
+   "dist_longe_m": 22,
+   "rms": -25.8,
+   "centro_hz": 514,
+   "fontes": [
+    {
+     "nome": "Electric car window, opening #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1502.html"
+    },
+    {
+     "nome": "Metal barrier: Closure #3, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2360.html"
+    }
+   ],
+   "nota": "motor de vidro de carro mais lento e um portao: nao achei cancela gravada",
+   "estado": "esperando",
+   "titulo": "Cancela (motor substituto)"
+  },
+  {
+   "arquivo": "conjunto/cama-noite.flac",
+   "grupo": "conjunto",
+   "laco": true,
+   "dur": 50.0,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -23.0,
+   "centro_hz": 1665,
+   "emenda": 0.29,
+   "onda_db": 2.3,
+   "fontes": [
+    {
+     "nome": "Some fireworks during the night in the countryside of Brazil by felix.blume",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/410431/"
+    }
+   ],
+   "nota": "noite no interior do Brasil",
+   "estado": "esperando",
+   "titulo": "Conjunto: fundo da noite"
+  },
+  {
+   "arquivo": "conjunto/cama-fim-de-tarde.flac",
+   "grupo": "conjunto",
+   "laco": true,
+   "dur": 34.0,
+   "canais": 2,
+   "ganho": -11,
+   "dist_perto_m": 0,
+   "dist_longe_m": 0,
+   "rms": -25.5,
+   "centro_hz": 477,
+   "emenda": 0.11,
+   "onda_db": 5.8,
+   "fontes": [
+    {
+     "nome": "Favela Vidigal: End of the afternoon in Rio de Janeiro by felix.blume",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/410430/"
+    }
+   ],
+   "nota": "fim de tarde num morro do Rio",
+   "estado": "esperando",
+   "titulo": "Conjunto: fundo do fim de tarde"
+  },
+  {
+   "arquivo": "conjunto/rojao-longe-1.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 11.0,
+   "canais": 2,
+   "ganho": -12,
+   "dist_perto_m": 40,
+   "dist_longe_m": 400,
+   "rms": -24.5,
+   "centro_hz": 519,
+   "fontes": [
+    {
+     "nome": "Some fireworks during the night in the countryside of Brazil by felix.blume",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/410431/"
+    }
+   ],
+   "nota": "fogos a noite, gravado no Brasil",
+   "estado": "esperando",
+   "titulo": "Rojão longe"
+  },
+  {
+   "arquivo": "conjunto/cachorro-1.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 7.85,
+   "canais": 2,
+   "ganho": -17,
+   "dist_perto_m": 8,
+   "dist_longe_m": 110,
+   "rms": -31.6,
+   "centro_hz": 704,
+   "fontes": [
+    {
+     "nome": "Old dog barking #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-2352.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Cachorro no conjunto"
+  },
+  {
+   "arquivo": "conjunto/cachorro-2.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 10.2,
+   "canais": 2,
+   "ganho": -17,
+   "dist_perto_m": 8,
+   "dist_longe_m": 110,
+   "rms": -29.3,
+   "centro_hz": 868,
+   "fontes": [
+    {
+     "nome": "Barking dog #1, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0916.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Cachorro no conjunto"
+  },
+  {
+   "arquivo": "conjunto/cachorro-3.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 9.7,
+   "canais": 2,
+   "ganho": -17,
+   "dist_perto_m": 8,
+   "dist_longe_m": 110,
+   "rms": -25.5,
+   "centro_hz": 821,
+   "fontes": [
+    {
+     "nome": "Barking Dogs, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0288.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Cachorro no conjunto"
+  },
+  {
+   "arquivo": "conjunto/bola-campo-1.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 3.8,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 10,
+   "dist_longe_m": 120,
+   "rms": -35.2,
+   "centro_hz": 359,
+   "fontes": [
+    {
+     "nome": "Ball kicked, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1044.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Bola no campo"
+  },
+  {
+   "arquivo": "conjunto/bola-campo-2.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 3.8,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 10,
+   "dist_longe_m": 120,
+   "rms": -35.7,
+   "centro_hz": 484,
+   "fontes": [
+    {
+     "nome": "Ball kicked, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1044.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Bola no campo"
+  },
+  {
+   "arquivo": "conjunto/bola-campo-3.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 3.8,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 10,
+   "dist_longe_m": 120,
+   "rms": -32.9,
+   "centro_hz": 335,
+   "fontes": [
+    {
+     "nome": "Ball kicked, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1044.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Bola no campo"
+  },
+  {
+   "arquivo": "conjunto/bola-campo-4.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 3.8,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 10,
+   "dist_longe_m": 120,
+   "rms": -34.2,
+   "centro_hz": 438,
+   "fontes": [
+    {
+     "nome": "Ball kicked, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1044.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Bola no campo"
+  },
+  {
+   "arquivo": "conjunto/bola-campo-5.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 3.38,
+   "canais": 2,
+   "ganho": -16,
+   "dist_perto_m": 10,
+   "dist_longe_m": 120,
+   "rms": -35.6,
+   "centro_hz": 417,
+   "fontes": [
+    {
+     "nome": "Ball kicked, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-1044.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Bola no campo"
+  },
+  {
+   "arquivo": "conjunto/radio-longe.flac",
+   "grupo": "conjunto",
+   "laco": true,
+   "dur": 21.0,
+   "canais": 2,
+   "ganho": -24,
+   "dist_perto_m": 3,
+   "dist_longe_m": 45,
+   "rms": -23.0,
+   "centro_hz": 608,
+   "emenda": 0.5,
+   "onda_db": 4.3,
+   "fontes": [
+    {
+     "nome": "Atmosphere Bar #2, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0480.html"
+    },
+    {
+     "nome": "Pedestrian Place, Joseph Sardin (BigSoundBank)",
+     "licenca": "CC0",
+     "pagina": "https://bigsoundbank.com/detail-0526.html"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "nota": "conversa sem palavra e sem musica em caixinha, com eco de predio",
+   "estado": "esperando",
+   "titulo": "Rádio longe"
   }
  ]
 }

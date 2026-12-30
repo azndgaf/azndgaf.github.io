@@ -1058,9 +1058,9 @@ Cortadas, filtradas e emendadas.
 - [thunder crack.wav by cognito perceptu](https://freesound.org/s/347853/), CC0: trovao-perto
 - [City Night field recording by LeoGuimaray99](https://freesound.org/s/590763/), CC0: cama-madrugada
 - [night atmo, dogs bark, distant city 01 by tferrino](https://freesound.org/s/817792/), CC0: cachorro-longe, cama-noite
-- [Pedestrian Place, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0526.html), CC0: vozes-longe-noite
-- [Outdoor Market #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2728.html), CC0: vozes-longe-noite
-- [Atmosphere Bar #2, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0480.html), CC0: vozes-longe-noite
+- [Pedestrian Place, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0526.html), CC0: radio-baixo, radio-longe, vozes-longe-noite
+- [Outdoor Market #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2728.html), CC0: radio-baixo, vozes-longe-noite
+- [Atmosphere Bar #2, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0480.html), CC0: radio-baixo, radio-longe, vozes-longe-noite
 - [São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil by tferrino](https://freesound.org/s/640629/), CC0: apito-guarda
 - [Single Car Passing By - City and Nature Ambience by tonu.muzic](https://freesound.org/s/877215/), CC0: carro-longe
 - [At A Bus Stop by Woodylein](https://freesound.org/s/213564/), CC0: carro-longe
@@ -1076,3 +1076,34 @@ Cortadas, filtradas e emendadas.
 - [City traffic in the rain.wav by evsecrets](https://freesound.org/s/337156/), CC0: carro-molhado
 - [Rain on Umbrella (improved).wav by MWsfx](https://freesound.org/s/575402/), CC0: guarda-chuva-A
 - [AMB_RAIN_Umbrella_Close_urban_00.wav by PLukx](https://freesound.org/s/429689/), CC0: guarda-chuva-B
+- [Insides of a Fridge 1 by unfa](https://freesound.org/s/162322/), CC0: geladeira-quitanda
+- [IR_Speakers_living_room.wav by mansardian](https://freesound.org/s/172677/), CC0: geladeira-quitanda, radio-baixo
+- [Bathroom Extractor Fan, A.wav by InspectorJ](https://freesound.org/s/400577/), CC BY: ventilador-velho
+- [Fluorescent Shop Light with Magnetic Ballast Startup by TehBreakerPanel](https://freesound.org/s/513210/), CC BY: lampada-velha
+- [old radio Channel search sound effect by Garuda1982](https://freesound.org/s/553530/), CC BY: radio-baixo
+- [BG SaSc Roomtone Hotel Restroom Bathroom Fan Ventilation.wav by Profispiesser](https://freesound.org/s/583052/), CC0: ar-hotel
+- [footsteps concrete by Yuval](https://freesound.org/s/205748/), CC0: hotel-passo
+- [Great,Hall,IR,Reverb.wav by jaimage](https://freesound.org/s/269619/), CC0: hotel-passo, hotel-porta
+- [Hotel room door unlocking by wlabarron](https://freesound.org/s/494128/), CC0: hotel-porta
+- [Deadbolt lock and unlock by mlink2020](https://freesound.org/s/538617/), CC0: hotel-porta
+- [WIND_Autumn.Evening.Residential area.Wind In The Trees, Fence.Passersby.Dist Traffic 1_EM by newlocknew](https://freesound.org/s/760434/), CC BY: vento-predios
+- [130512_REweissenfels_AT_4816_F.wav by blaukreuz](https://freesound.org/s/188170/), CC0: dentro-andando, dentro-devagar, dentro-freando, dentro-partindo
+- [Train stopping by VlatkoBlazek](https://freesound.org/s/322886/), CC BY: dentro-parado, freio-guincha
+- [train arriving at the station by launemax](https://freesound.org/s/250516/), CC0: plataforma-chega, plataforma-parte, porta-do-trem
+- [Stockholm commuter train from platform.wav by Johan_G](https://freesound.org/s/496169/), CC0: plataforma-chega, plataforma-parte
+- [Intercity ICM4 Rotterdam Centraal 080630.wav by LG](https://freesound.org/s/56625/), CC BY: ar-do-freio, plataforma-parado
+- [Automatic sliding gate, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0513.html), CC0: portao-carro-abre, portao-carro-fecha
+- [Metal barrier: Opening #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2355.html), CC0: portao-pedestre-abre
+- [Metal barrier: Opening #3, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2357.html), CC0: portao-pedestre-abre
+- [Metal barrier: Closure #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2358.html), CC0: cancela, portao-pedestre-bate
+- [Metal barrier: Closure #2, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2359.html), CC0: portao-pedestre-bate
+- [Metal barrier: Closure #3, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2360.html), CC0: cancela, portao-pedestre-bate
+- [Power window raised, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-3511.html), CC0: cancela
+- [Electric car window, opening #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1502.html), CC0: cancela
+- [Some fireworks during the night in the countryside of Brazil by felix.blume](https://freesound.org/s/410431/), CC0: cama-noite, rojao-longe
+- [Favela Vidigal: End of the afternoon in Rio de Janeiro by felix.blume](https://freesound.org/s/410430/), CC0: cama-fim-de-tarde
+- [Old dog barking #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2352.html), CC0: cachorro
+- [IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew](https://freesound.org/s/816877/), CC0: bola-campo, cachorro, radio-longe
+- [Barking dog #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0916.html), CC0: cachorro
+- [Barking Dogs, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0288.html), CC0: cachorro
+- [Ball kicked, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1044.html), CC0: bola-campo
