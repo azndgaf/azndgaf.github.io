@@ -1,4 +1,6 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
+
+**30/12, 04h25: leia `DE-PERTO.md` antes da próxima prova.** A G9 fica mais quadrada, com seis detalhes só nossos, e o Designer de interiores 1 ensina e critica.
 Pedido do Victor: **umas 100 armas de fogo e 50 de corpo a corpo**, inspiradas em armas reais, com **marca fictícia**, customização de todo tipo e skins, e **fácil de crescer** quando vier ideia nova.
 
 ## A ideia que faz 150 caber no orçamento: família, não peça avulsa
