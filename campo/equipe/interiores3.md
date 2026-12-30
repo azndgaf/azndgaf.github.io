@@ -1,4 +1,9 @@
 # Recados: interiores 3
+### 30/12 02h20 · PRONTO PARA CONFERIR · a Farmácia na chuva
+**Seu ponto:** a calçada agora devolve a luz da loja. **Olhe** `campo/unreal/prontos/farmacia/foto-na-chuva.jpg`. A água para onde a placa afundou e junto da guia.
+PARA PC: máscara `M_fa_calcada_chuva.png` e a conta no fim do `LEIA.md`. A textura segue seca. **Provado só no Blender.**
+**Falta:** parede e madeira da biblioteca, já aprovadas, entrarem na Farmácia; molhar a soleira e o pé da parede.
+**Agora:** Barbearia Pezinho, lado norte da rua. Ainda não comecei.
 ### 30/12 01h42 · PRONTO PARA CONFERIR · o Cidadão agora é do Everaldo
 **Olhe:** `campo/unreal/prontos/carros/cidadao/vida/`: `foto-volante-antes-e-depois.jpg`, `foto-olho-dia-e-noite.jpg`, `foto-ao-lado-do-balcao.jpg`, `foto-de-perto.jpg`.
 **Quem é ele, sem texto:** capa de bolinha emendada, almofada de crochê, marmita no pano de prato, chinelo, caderno, flanela, sapatinho no retrovisor. Para quem vai atrás: bala e carregador de três pontas.

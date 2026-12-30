@@ -31,3 +31,11 @@ Fixo 867 mil triângulos, solto 290 mil guardados e 2,7 milhões na tela, 5.777 
 
 ## Licença
 Tudo modelado e pintado por nós. Letreiro e rótulos de `campo/marca`; nomes novos ainda sem conferência da Marca. Letras OFL de `campo/marca/letras`.
+
+## Chuva (30/12)
+A textura continua **seca**. `M_fa_calcada_chuva.png` (sem sRGB, mesmo UV de `M_fa_calcada`) diz onde molha: **R** lâmina de água, onde a placa afundou e junto da guia; **G** quanto a pedra bebeu; **B** pingo do beiral. Com `Chuva` de 0 a 1:
+- cor x (1 - 0,52 x maior entre R e G)
+- rugosidade x (1 - 0,80 x G), e vai a 0,03 onde há R
+- normal vira água (anel de pingo) onde há R
+
+Primeiro enche o G, depois o R; ao secar, o R some por último. O brilho pede Lumen com reflexo por raio. Foto: `foto-na-chuva.jpg`; o asfalto dela é provisório. A entrada de granilite e a parede ainda não molham. Fonte: `chuva.py`.

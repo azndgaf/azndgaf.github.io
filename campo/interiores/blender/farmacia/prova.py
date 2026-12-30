@@ -24,6 +24,7 @@ CAMS = sys.argv[4].split(','); HORA = os.environ.get('HORA', 'noite')
 [bpy.data.objects.remove(o) for o in list(S.objects) if 'plantao' not in sys.argv and o.name.startswith(('grade_2', 'porta_de_aco'))]; os.environ['CEU'] = HORA; from medidas import *; zr = ZC + (YG0 - YA) * .022 - .124
 # a rua ainda não existe: chão neutro e céu, só para a foto
 me = bpy.data.meshes.new('rua'); me.from_pydata([tuple(pos(p)) for p in ((-26, -14, zr), (24, -14, zr), (24, YG0 - .93, zr), (-26, YG0 - .93, zr))], [], [(0, 1, 2, 3)]); o = bpy.data.objects.new('rua_provisoria', me); S.collection.objects.link(o); mr = bpy.data.materials.new('rua'); mr.use_nodes = True; b = next(n for n in mr.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (.035, .035, .036, 1) if HORA in ('noite', 'chuva') else (.17, .165, .155, 1); b.inputs['Roughness'].default_value = .10 if HORA == 'chuva' else .85; me.materials.append(mr)
+if HORA == 'chuva': import chuva; [chuva.molha(m) for m in bpy.data.materials if m.name == 'M_fa_calcada']
 CEU = None
 if 'sorteio' in CAMS:
     import random; CAMS.remove('sorteio'); r = random.Random(int(os.environ.get('SORTE', random.SystemRandom().randrange(10 ** 6)))); alvo = [(s['malha'], u) for s in J['soltos'] for u in s['unidades']]; dg = bpy.context.evaluated_depsgraph_get(); n = t = 0
