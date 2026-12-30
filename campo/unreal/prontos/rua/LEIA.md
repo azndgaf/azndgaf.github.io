@@ -4,7 +4,7 @@ Da parede até o meio do asfalto. Metros, Y para cima, origem (570, 0, 20), a me
 
 ## Troca (lista completa em `troca`, no `rua.json`)
 - **Somem:** `chao_039` (40_chao), `faixas` (40_pintura), `recortes_000`, `peca_026` e `peca_028` (40_rua), `porta_de_aco` e `placa_quitanda` (fachada).
-- **Entram no lugar:** os `vizinho_*` desta pasta: são as peças velhas com o buraco recortado. **O buraco cresce a cada trecho publicado: os que estão aqui agora são para os três trechos juntos (24 m).** `vizinho_predio` entra no lugar de `lote_004_aberto`. Ponha os três de uma vez, senão abre buraco na Cantina. As texturas deles continuam em `exporta/obra/`.
+- **Entram no lugar:** os `vizinho_*` desta pasta: são as peças velhas com o buraco recortado. **O buraco cresce a cada trecho publicado: os que estão aqui agora são para os quatro trechos juntos (32 m), da Quitanda à padaria.** `vizinho_predio` entra no lugar de `lote_004_aberto`; `vizinho_predio_subida`, no de `lote_003`. Ponha os quatro de uma vez, senão abre buraco na frente da padaria. As texturas deles continuam em `exporta/obra/`.
 
 | Arquivo | O que é | Como entra |
 |---|---|---|
@@ -19,7 +19,7 @@ Da parede até o meio do asfalto. Metros, Y para cima, origem (570, 0, 20), a me
 **Soltos:** lugar, massa e material de cada um em `soltos`. `de_fora` diz onde pousam peças que já existem: três sacos de lixo, três caixotes, fruta caída e a Magrela presa na placa. O bloco `unreal` vem em cm, igual ao da loja. O **gato** é enfeite parado (cor de vértice, material `M_rua_pelo`): troque quando houver bicho com osso.
 
 ## Material
-- **As texturas já vêm molhadas.** Não aplique a tabela do molhado por cima.
+- **Asfalto, calçada, parede e porta de aço agora vêm secos.** A conta do molhado, com as máscaras, está em `prontos/rua-padaria/LEIA.md`, parte "Seco e molhado". Vale igual para `rua-hotel` e `rua-cantina`. **Peças e soltos deste trecho e do hotel** ainda têm um pouco de molhado na cor: use neles metade do efeito.
 - **Asfalto:** a normal já vem com a força certa: use **1**, não 2,6. *Composite Texture* desligado e *LOD Bias* -1. Um texel tem 2 mm, pouco para ver de perto: **some a normal da `T_brita_detalhe`**, a cada 0,60 m, força 1,6, com peso 1,5 até 1,2 m da câmera e zero em 3,5 m, fora da água. Sem ela o grão vira minhoca (testei).
 - **`M_rua_agua_asfalto`:** R água parada ou correndo, G só a que corre na sarjeta, B fundura. **Arraste a normal** onde há G, a 0,5 m/s, no rumo de `agua_corre`.
 - **`M_rua_agua_calcada`:** R água, G a faixa onde o toldo pinga, B molhado. Debaixo do toldo é quase seco, com pegada até a porta.

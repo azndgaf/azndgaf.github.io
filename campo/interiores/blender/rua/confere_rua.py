@@ -25,7 +25,7 @@ if 'conserta' in sys.argv:      # assenta: inclina até apoiar e encosta no chã
     for (s, u), (n, P, T) in zip(US, un):
         pass
     for i, ((s, u), (n, P, T)) in enumerate(zip(US, un)):
-        if n.startswith(('gato', 'saco_de_lixo_2', 'Q_caixote_001', 'Q_caixote_002', 'copo_vinho')): continue
+        if n.startswith(('gato', 'saco_de_lixo_2', 'Q_caixote_001', 'Q_caixote_002', 'copo_vinho', 'saco_de_pao', 'pingado', 'copo_pingado', 'saco_de_farinha', 'caixa_de_pao', 'pires', 'pao_mordido')): continue
         dentro = n.startswith(('Q_alface', 'Q_mamao', 'Q_tomate_1', 'Q_banana')); AP = CH + ([BVHTree.FromPolygons(q[1].tolist(), q[2].tolist()) for q in un if q[0] == 'caixa_papelao'] if dentro else []) + [BVHTree.FromPolygons(q[1].tolist(), q[2].tolist()) for q in un if n.startswith('Q_radio') and q[0].startswith('cadeira')]; A = Matrix()
         for volta in range(7):
             m = np.array(A); W = P @ m[:3, :3].T + m[:3, 3]; b = W[W[:, 2] < W[:, 2].min() + (.05 if n in ('cavalete', 'bicicleta_0') else .02)]; b = b[:: max(1, len(b) // 1200)]; g = []

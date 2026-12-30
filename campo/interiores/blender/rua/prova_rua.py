@@ -1,19 +1,20 @@
 # A prova da rua: monta a noite de chuva só com o que vai para a Unreal. python3 prova_rua.py CENA.blend [sorteio] [pula] [perto] [barro]
 import sys, os, json, math, random; AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ, AQ + '/..']; import bpy, numpy as np; from mathutils import Vector, Quaternion, Matrix; import camera as CC; from camera import luzes, ajusta, CAM
-U = os.path.normpath(AQ + '/../../../unreal') + '/'; Q = U + 'prontos/quitanda/'; ATE = int(os.environ.get('ATE', 1)); RS = [U + 'prontos/' + k + '/' for k in ('rua', 'rua-hotel', 'rua-cantina')[:ATE]]; R_ = RS[0]; bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; J = json.load(open(Q + 'loja.json')); JS = [json.load(open(q + 'rua.json')) for q in RS]; JR = JS[0]; V = lambda p: Vector((p[0], -p[2], p[1])); barro = 'barro' in sys.argv; sem_loja = 'semloja' in sys.argv
+U = os.path.normpath(AQ + '/../../../unreal') + '/'; Q = U + 'prontos/quitanda/'; ATE = int(os.environ.get('ATE', 1)); RS = [U + 'prontos/' + k + '/' for k in ('rua', 'rua-hotel', 'rua-cantina', 'rua-padaria', 'rua-trinca', 'rua-trapo')[:ATE]]; R_ = RS[0]; bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; J = json.load(open(Q + 'loja.json')); JS = [json.load(open(q + 'rua.json')) for q in RS]; JR = JS[0]; V = lambda p: Vector((p[0], -p[2], p[1])); barro = 'barro' in sys.argv; sem_loja = 'semloja' in sys.argv
 def imp(f): a = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.normpath(f)); return [o for o in bpy.data.objects if o not in a]
 SA, CAMS = sys.argv[1], [a for a in sys.argv[2:] if a == 'sorteio']
 for f in ('40_chao', '40_pintura', '40_rua', '40_predios', '40_fundos'): imp(U + f'exporta/obra/{f}.gltf')
 bpy.data.objects.remove(bpy.data.objects['lote_004']); imp(U + 'exporta/loja/quitanda/fachada.gltf')
 for J_ in JS:
     for l in J_['troca']['some'].values(): [bpy.data.objects.remove(bpy.data.objects[n]) for n in l if n in bpy.data.objects]
-for f in JR['troca']['vizinho']: imp(R_ + f + '.gltf')
+for f in sorted(os.listdir(R_)):
+    if f.startswith('vizinho') and f.endswith('.gltf'): imp(R_ + f)
 velhos = {m.name for m in bpy.data.materials}
 for m in bpy.data.materials:      # o que já existia: cor de vértice vezes textura, letreiro aceso, chão molhado pela receita
     T = m.node_tree; b = T and next((n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if not b or m.name.startswith('M_q_'): continue
     s = b.inputs['Base Color']; c = T.nodes.new('ShaderNodeVertexColor'); x = T.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; x.inputs[6].default_value = s.default_value; s.is_linked and T.links.new(s.links[0].from_socket, x.inputs[6]); T.links.new(c.outputs['Color'], x.inputs[7]); T.links.new(x.outputs[2], s)
-    if m.name.startswith(('M_pista', 'M_calcada', 'M_granito', 'M_concreto')): T.links.remove(b.inputs['Roughness'].links[0]) if b.inputs['Roughness'].is_linked else 0; b.inputs['Roughness'].default_value = .13 if 'pista' in m.name else .28; [setattr(n.inputs[0], 'default_value', 2.6) for n in T.nodes if n.type == 'NORMAL_MAP' and 'pista' in m.name]; y = T.nodes.new('ShaderNodeMix'); y.data_type = 'RGBA'; y.blend_type = 'MULTIPLY'; y.inputs[0].default_value = 1; y.inputs[7].default_value = (.5, .5, .5, 1); T.links.new(x.outputs[2], y.inputs[6]); T.links.new(y.outputs[2], s)
+    if m.name.startswith(('M_pista', 'M_calcada', 'M_granito', 'M_concreto')): T.links.remove(b.inputs['Roughness'].links[0]) if b.inputs['Roughness'].is_linked else 0; b.inputs['Roughness'].default_value = .13 if 'pista' in m.name else .28; [setattr(n.inputs[0], 'default_value', 2.6) for n in T.nodes if n.type == 'NORMAL_MAP' and 'pista' in m.name]; y = T.nodes.new('ShaderNodeMix'); y.data_type = 'RGBA'; y.blend_type = 'MULTIPLY'; y.inputs[0].default_value = 1; y.name = 'MOLHA_Y'; y.inputs[7].default_value = (.5, .5, .5, 1); T.links.new(x.outputs[2], y.inputs[6]); T.links.new(y.outputs[2], s)
     if m.name.startswith(('M_letreiro', 'M_luminoso')) or m.name.endswith('_acesa') or m.name.startswith('M_luz'): T.links.new(x.outputs[2], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = {'M_let': 1.4, 'M_lum': 1.4, 'M_luz': 3.}.get(m.name[:5], .3)
 # o resto da rua, fora dos 8 m, com a receita do molhado (exporta/materiais/RECEITA.md, conta de prova-chao.py)
 modo = 'grao'
@@ -77,6 +78,31 @@ for s in [s for J_ in JS for s in J_['de_fora']]:
         l = CA_[a]
     [poe(o, u) for u in s['unidades'] for o in l]
 [setattr(o, 'hide_render', True) for o in esconde]
+# a conta do molhado, igual à do LEIA.md: a textura é seca; um número (MOLHADO, 0 a 1) molha tudo
+CONTA = {'asfalto': (.50, .16, 0., 1.), 'calcada': (.58, .36, 0., 1.), 'parede': (.66, .74, .26, 1.), 'azulejo': (.90, .60, .10, 1.), 'porta': (.80, .76, .14, 1.)}      # cor x, aspereza x, aspereza do filete, tinta fria
+def molha(m, tk, PT):
+    T = m.node_tree; b = next(n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'); k = m.name.split('.')[0].split('_')[-1]; N, L = T.nodes.new, T.links.new; v = N('ShaderNodeValue'); v.name = 'MOLHADO'; v.outputs[0].default_value = 1.; W = v.outputs[0]
+    if k in ('letreiro', 'placa', 'vidro', 'chama', 'globo', 'vela', 'dentro', 'vitrine', 'mercadoria'): return
+    def mt(op, a, b_, c=None):
+        n = N('ShaderNodeMath'); n.operation = op
+        for i, q in enumerate((a, b_) + ((c,) if c is not None else ())): L(q, n.inputs[i]) if hasattr(q, 'node') else setattr(n.inputs[i], 'default_value', q)
+        return n.outputs[0]
+    lerp = lambda a, b_, f: mt('ADD', mt('MULTIPLY', a, mt('SUBTRACT', 1., f)), mt('MULTIPLY', b_, f)); kc, kr, rf, _ = CONTA.get(k, (.80, .62, 0., 1.)); G = A = None
+    arq = PT + {'asfalto': f'M_{tk}_agua_asfalto.png', 'calcada': f'M_{tk}_agua_calcada.png'}.get(k, f'M_{tk}_molhado_{k}.png')
+    if k in CONTA and os.path.exists(arq):
+        i = N('ShaderNodeTexImage'); i.image = bpy.data.images.load(arq, check_existing=True); i.image.colorspace_settings.name = 'Non-Color'; uv = N('ShaderNodeUVMap'); L(uv.outputs[0], i.inputs[0]); s = N('ShaderNodeSeparateColor'); L(i.outputs[0], s.inputs[0]); R_c, G_c, B_c = s.outputs; exp = {'asfalto': 1., 'calcada': B_c}.get(k, R_c); G = G_c; A = mt('MULTIPLY', W, R_c) if k in ('asfalto', 'calcada') else None
+    else:      # peça: molha o que olha para cima e um pouco do resto
+        g_ = N('ShaderNodeNewGeometry'); s = N('ShaderNodeSeparateXYZ'); L(g_.outputs['Normal'], s.inputs[0]); exp = mt('MAXIMUM', mt('MULTIPLY_ADD', s.outputs[2], .6, .4), .15)
+    w = mt('MULTIPLY', W, exp); c = b.inputs['Base Color']; o_ = b.inputs['Roughness']; fria = (.965, 1., 1.044) if k in ('asfalto', 'calcada', 'parede') else (1, 1, 1)
+    if c.is_linked: x = N('ShaderNodeMix'); x.data_type = 'RGBA'; L(w, x.inputs[0]); x.inputs[6].default_value = (1, 1, 1, 1); x.inputs[7].default_value = (*[kc * q for q in fria], 1); y = N('ShaderNodeMix'); y.data_type = 'RGBA'; y.blend_type = 'MULTIPLY'; y.inputs[0].default_value = 1; L(c.links[0].from_socket, y.inputs[6]); L(x.outputs[2], y.inputs[7]); L(y.outputs[2], c)
+    r0 = o_.links[0].from_socket if o_.is_linked else o_.default_value; r1 = lerp(r0, mt('MULTIPLY', r0, kr), w)
+    if rf and G is not None: r1 = lerp(r1, rf, mt('MULTIPLY', mt('MULTIPLY', W, G), .8))
+    if A is not None: r1 = lerp(r1, .035, A)
+    L(r1, o_)
+    if A is not None:      # onde há água a normal deita; na sarjeta entra a da água correndo
+        nm = next(n for n in T.nodes if n.type == 'NORMAL_MAP'); g_ = N('ShaderNodeNewGeometry'); alvo = g_.outputs['Normal']
+        if k == 'asfalto': mp = N('ShaderNodeVectorMath'); mp.operation = 'MULTIPLY'; L(uv.outputs[0], mp.inputs[0]); mp.inputs[1].default_value = (8., 5.12 / .35, 1); ti = N('ShaderNodeTexImage'); ti.image = bpy.data.images.load(R_ + 'T_rua_agua_corre_normal.jpg', check_existing=True); ti.image.colorspace_settings.name = 'Non-Color'; L(mp.outputs[0], ti.inputs[0]); kn = N('ShaderNodeNormalMap'); L(ti.outputs[0], kn.inputs[1]); L(G, kn.inputs[0]); alvo = kn.outputs[0]
+        z = N('ShaderNodeMix'); z.data_type = 'VECTOR'; z.name = 'N_AGUA'; L(A, z.inputs[0]); L(nm.outputs[0], z.inputs[4]); L(alvo, z.inputs[5]); fim_ = N('ShaderNodeVectorMath'); fim_.operation = 'NORMALIZE'; z.name = 'N_MIX'; L(z.outputs[1], fim_.inputs[0]); fim_.name = 'N_AGUA'; m['NORMAL_AGUA'] = 1
 for m in bpy.data.materials:
     T = m.node_tree; b = T and next((n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if not b: continue
@@ -87,18 +113,18 @@ for m in bpy.data.materials:
     if 'M_qt_aceso' in m.name or 'M_q' in m.name and 'aceso' in m.name: b.inputs['Emission Strength'].default_value = 26 if m.name.split('aceso_')[1][:4] in ('banc', 'ilha', 'vitr', 'esto') else 12
     if m.get('forca'): b.inputs['Emission Strength'].default_value = m['forca']
     if m.name.endswith('_vidro') and 'emissive' in m.name: pass
-    if m.name.split('.')[0].endswith('_letreiro') and 'cantina' not in m.name: b.inputs['Emission Strength'].default_value = float(os.environ.get('LET', 1.5))
+    if m.name.split('.')[0].endswith(('_letreiro', '_placa', '_vidro')) and b.inputs['Emission Color'].is_linked: b.inputs['Emission Strength'].default_value = float(os.environ.get('LET', 1.5))
     if m.name.split('.')[0].endswith('_toldo'):      # lona: a luz de dentro passa
         s = b.inputs['Base Color'].links[0].from_socket; tr = T.nodes.new('ShaderNodeBsdfTranslucent'); mx = T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .30; T.links.new(s, tr.inputs[0]); o = next(n for n in T.nodes if n.type == 'OUTPUT_MATERIAL'); T.links.new(b.outputs[0], mx.inputs[1]); T.links.new(tr.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], o.inputs[0])
-    tk = [k for k in ('rua', 'hotel', 'cantina') if m.name.startswith('M_' + k + '_')]
+    TKS = ('rua', 'hotel', 'cantina', 'padaria', 'trinca', 'trapo'); tk = [k for k in TKS if m.name.startswith('M_' + k + '_')]; molha(m, tk[0], RS[TKS.index(tk[0])]) if tk else None
     if tk and m.name.split('.')[0].endswith(('_asfalto', '_calcada')):
-        PT = RS[('rua', 'hotel', 'cantina').index(tk[0])]; tk = tk[0]      # anel de pingo onde há água, com o atlas da pasta chuva
+        PT = RS[TKS.index(tk[0])]; tk = tk[0]      # anel de pingo onde há água, com o atlas da pasta chuva
         N, L = T.nodes.new, T.links.new; uv = N('ShaderNodeUVMap'); sp = N('ShaderNodeSeparateXYZ'); L(uv.outputs[0], sp.inputs[0]); nm = next(n for n in T.nodes if n.type == 'NORMAL_MAP'); dim = (8., 5.12) if 'asf' in m.name else (8., 1.46); ns = []
         for esc_, qx, qy, gx in ((1., 1, 2, 0.), (1.4, 3, 1, .37)):
             c = N('ShaderNodeCombineXYZ')
             for i, q0 in ((0, qx), (1, qy)): a = N('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; L(sp.outputs[i], a.inputs[0]); a.inputs[1].default_value = dim[i] / esc_; a.inputs[2].default_value = gx * (i + 1); f = N('ShaderNodeMath'); f.operation = 'FRACT'; L(a.outputs[0], f.inputs[0]); z = N('ShaderNodeMath'); z.operation = 'MULTIPLY_ADD'; L(f.outputs[0], z.inputs[0]); z.inputs[1].default_value = .25; z.inputs[2].default_value = q0 * .25; L(z.outputs[0], c.inputs[i])
             i = N('ShaderNodeTexImage'); i.image = bpy.data.images.load(U + 'prontos/chuva/T_pingo_normal_4x4.png', check_existing=True); i.image.colorspace_settings.name = 'Non-Color'; L(c.outputs[0], i.inputs[0]); k = N('ShaderNodeNormalMap'); k.inputs[0].default_value = 1.; L(i.outputs[0], k.inputs[1]); ns.append(k.outputs[0])
-        w = N('ShaderNodeTexImage'); w.image = bpy.data.images.load(PT + f'M_{tk}_agua_' + ('asfalto.png' if 'asf' in m.name else 'calcada.png')); w.image.colorspace_settings.name = 'Non-Color'; L(uv.outputs[0], w.inputs[0]); sc = N('ShaderNodeSeparateColor'); L(w.outputs[0], sc.inputs[0]); ad = N('ShaderNodeVectorMath'); ad.operation = 'ADD'; L(ns[0], ad.inputs[0]); L(ns[1], ad.inputs[1]); sb = N('ShaderNodeVectorMath'); sb.operation = 'SCALE'; L(ad.outputs[0], sb.inputs[0]); fc = N('ShaderNodeMath'); fc.operation = 'MULTIPLY_ADD'; L(sc.outputs[0], fc.inputs[0]); fc.inputs[1].default_value = .55; fc.inputs[2].default_value = .06; L(fc.outputs[0], sb.inputs[3]); a2 = N('ShaderNodeVectorMath'); a2.operation = 'ADD'; L(nm.outputs[0], a2.inputs[0]); L(sb.outputs[0], a2.inputs[1]); ult = a2.outputs[0]
+        w = N('ShaderNodeTexImage'); w.image = bpy.data.images.load(PT + f'M_{tk}_agua_' + ('asfalto.png' if 'asf' in m.name else 'calcada.png')); w.image.colorspace_settings.name = 'Non-Color'; L(uv.outputs[0], w.inputs[0]); sc = N('ShaderNodeSeparateColor'); L(w.outputs[0], sc.inputs[0]); ad = N('ShaderNodeVectorMath'); ad.operation = 'ADD'; L(ns[0], ad.inputs[0]); L(ns[1], ad.inputs[1]); sb = N('ShaderNodeVectorMath'); sb.operation = 'SCALE'; L(ad.outputs[0], sb.inputs[0]); fc = N('ShaderNodeMath'); fc.operation = 'MULTIPLY_ADD'; L(sc.outputs[0], fc.inputs[0]); fc.inputs[1].default_value = .55; fc.inputs[2].default_value = .06; fw = N('ShaderNodeMath'); fw.operation = 'MULTIPLY'; L(fc.outputs[0], fw.inputs[0]); L(next(q for q in T.nodes if q.name == 'MOLHADO').outputs[0], fw.inputs[1]); L(fw.outputs[0], sb.inputs[3]); a2 = N('ShaderNodeVectorMath'); a2.operation = 'ADD'; L(T.nodes['N_AGUA'].outputs[0], a2.inputs[0]); L(sb.outputs[0], a2.inputs[1]); ult = a2.outputs[0]
         if 'asf' in m.name:      # de perto (some entre 1,2 e 3,5 m): a pedrinha da T_brita_detalhe, a cada 0,60 m, fora da água
             mp = N('ShaderNodeVectorMath'); mp.operation = 'MULTIPLY'; L(uv.outputs[0], mp.inputs[0]); mp.inputs[1].default_value = (8 / .6, 5.12 / .6, 1); bi = N('ShaderNodeTexImage'); bi.image = bpy.data.images.load(U + 'exporta/materiais/T_brita_detalhe_normal.jpg'); bi.image.name = 'T_rua_brita'; bi.image.colorspace_settings.name = 'Non-Color'; L(mp.outputs[0], bi.inputs[0]); bn = N('ShaderNodeNormalMap'); bn.inputs[0].default_value = 1.6; L(bi.outputs[0], bn.inputs[1]); cd = N('ShaderNodeCameraData'); mr = N('ShaderNodeMapRange'); L(cd.outputs['View Distance'], mr.inputs[0]); [setattr(mr.inputs[k], 'default_value', v) for k, v in ((1, 1.2), (2, 3.5), (3, 1.5), (4, 0.))]; se = N('ShaderNodeMath'); se.operation = 'SUBTRACT'; se.inputs[0].default_value = 1; L(sc.outputs[0], se.inputs[1]); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L(mr.outputs[0], mu.inputs[0]); L(se.outputs[0], mu.inputs[1]); s3 = N('ShaderNodeVectorMath'); s3.operation = 'SCALE'; L(bn.outputs[0], s3.inputs[0]); L(mu.outputs[0], s3.inputs[3]); a3 = N('ShaderNodeVectorMath'); a3.operation = 'ADD'; L(ult, a3.inputs[0]); L(s3.outputs[0], a3.inputs[1]); ult = a3.outputs[0]
         no = N('ShaderNodeVectorMath'); no.operation = 'NORMALIZE'; L(ult, no.inputs[0]); L(no.outputs[0], b.inputs['Normal'])
@@ -108,7 +134,7 @@ for p in J['portas']:
 if 'vidro_porta' in bpy.data.objects: a, d = bpy.data.objects['vidro_porta'], bpy.data.objects['porta_rua']; pv = V(next(p for p in J['portas'] if p['objeto'] == 'porta_rua')['pivo']); m = Matrix.Translation(pv) @ Matrix.Rotation(math.radians(88), 4, 'Z') @ Matrix.Translation(-pv); a.matrix_world = m @ a.matrix_world if not any(p['objeto'] == 'vidro_porta' for p in J['portas']) else a.matrix_world
 QS = int(os.environ.get('QS', 2048)); [o.name for o in S.objects]
 for i in bpy.data.images:      # só para caber na memória desta máquina: loja e coisas de fora em tamanho menor
-    meu = any(k in i.name for k in ('T_rua', 'T_hotel', 'T_cantina')); lim = QS if 'T_qt_' in i.name else 4096 if meu else 1024
+    meu = any(k in i.name for k in ('T_rua', 'T_hotel', 'T_cantina', 'T_padaria', 'T_trinca', 'T_trapo')); lim = QS if 'T_qt_' in i.name else 4096 if meu else 1024
     if max(i.size) > lim and 'pingo' not in i.name: f_ = lim / max(i.size); (i.scale(int(i.size[0] * f_), int(i.size[1] * f_)), i.pack()) if not meu else None
 [bpy.data.objects.remove(o) for o in list(S.objects) if o.type == 'MESH' and o.hide_render]; bpy.data.orphans_purge(do_recursive=True); S.render.use_simplify = True; S.cycles.texture_limit_render = os.environ.get('LIM', 'OFF'); import resource; print('MEM', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, sorted([(round(i.size[0] * i.size[1] * 4 / 1e6), i.name) for i in bpy.data.images], reverse=True)[:12], open('/proc/self/statm').read().split()[1], flush=True)
 # ------------------------------------------------ luz
@@ -138,6 +164,12 @@ if ATE > 2:
     spot('luminaria', (-10.2, -9.60, 4.46), (-9.75, -9.18, 3.80), 34, (1, .70, .38), 125, .04, .8)
     for l in [q for q in JS[2]['luzes'] if q['nome'][:4] == 'vela']: d = bpy.data.lights.new(l['nome'], 'POINT'); d.energy = .9; d.color = (1, .55, .20); d.shadow_soft_size = .008; o = bpy.data.objects.new(l['nome'], d); S.collection.objects.link(o); o.location = V(l['pos'])
     area('ponto', (-14.72, -9.36, 3.22), (-14.72, -9.4, .8), 2.7, .12, 30, (.90, 1, .97))
+if ATE > 3:      # a padaria: luzes do rua.json
+    for l in JS[3]['luzes']:
+        n = l['nome']; lm = l['lumens']; k3 = l['kelvin'] > 2900; c = (1, .84, .60) if k3 else (1, .70, .42)
+        if n == 'letreiro': area('padaria_letreiro', (-21.98, -9.42, 4.93), (-21.98, -13.5, 2.2), 3.4, .85, 62, c); continue
+        if n == 'vitrine': area('padaria_vitrine', (-22.9, -8.60, 2.62), (-22.9, -8.66, 2.0), 1.7, .05, 3.5, c); continue
+        d = bpy.data.lights.new(n, 'POINT'); d.energy = lm * .052; d.color = c; d.shadow_soft_size = l['unreal']['tamanho_cm'][0] / 200; o = bpy.data.objects.new('padaria_' + n, d); S.collection.objects.link(o); o.location = V(l['pos'])
 # ------------------------------------------------ chuva: risco curto, respingo no chão, pingo do toldo
 g = np.random.default_rng(12); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
 def mat_(nome, c, a, e=0.): m = bpy.data.materials.new(nome); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (*c, 1); b.inputs['Alpha'].default_value = a; b.inputs['Roughness'].default_value = .05; b.inputs['Transmission Weight'].default_value = .0; return m
@@ -169,7 +201,7 @@ for i in range(16):
 if barro:
     B = bpy.data.materials.new('barro'); B.use_nodes = True; b = next(n for n in B.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (.42, .41, .39, 1); b.inputs['Roughness'].default_value = .7
     for me in bpy.data.meshes: [me.materials.__setitem__(i, B) for i in range(len(me.materials)) if me.materials[i] and not any(k in me.materials[i].name for k in ('aceso', 'vidro', 'letreiro', 'chuva', 'respingo'))]
-CAM.update({'cantina': ((-9.6, -17.0, 2.38), (-9.75, -9, 2.15), 35, 1.5, 8), 'cantina_porta': ((-8.35, -10.75, 1.75), (-9.55, -8.85, 1.12), 35, 1.5, 8), 'cantina_calcada': ((-6.6, -10.75, 2.02), (-15.5, -9.75, 1.9), 35, 16 / 9, 8), 'hotel': ((-3.4, -17.1, 1.36 + .42), (-4.35, -9, 1.62), 35, 1.5, 8), 'hotel_calcada': ((1.6, -10.85, 1.62), (-7.5, -9.95, 1.35), 35, 16 / 9, 8), 'hotel_porta': ((-4.3, -11.4, 1.75), (-3.0, -8.6, 1.0), 35, 1.5, 8), 'rua_toda': ((8.6, -14.6, 1.05), (-6.5, -9.6, 1.7), 35, 16 / 9, 8), 'meio': ((2.95, -17.1, 1.36), (2.88, -9, .98), 35, 1.5, 8), 'calcada': ((9.0, -10.55, 1.10), (1.2, -10.75, .62), 35, 16 / 9, 8), 'esquina': ((7.6, -13.9, 1.12), (2.6, -9.6, .95), 35, 16 / 9, 8), 'chao': ((2.2, -14.4, .32), (3.2, -9.6, .35), 35, 16 / 9, 8), 'gato': ((1.05, -10.75, 1.0), (1.5, -9.5, .42), 50, 1.5, 8), 'boca': ((4.45, -11.5, .45), (5.25, -10.15, -.38), 35, 1.5, 8), 'tampa': ((2.3, -13.6, .75), (3.3, -12.33, -.3), 35, 1.5, 8), 'cano': ((-.2, -11.2, 1.45), (-.62, -9.1, .95), 35, 1.5, 8), 'porta': ((3.5, -11.3, 1.2), (5.3, -9.2, .7), 35, 1.5, 8)})
+CAM.update({'padaria': ((-19.0, -17.2, 2.72), (-21.75, -9, 3.0), 35, 1.5, 8), 'padaria_calcada': ((-15.8, -10.3, 2.62), (-25.0, -9.55, 2.42), 35, 16 / 9, 8), 'padaria_balcao': ((-22.35, -10.95, 2.62), (-23.15, -9.0, 2.02), 35, 1.5, 8), 'padaria_porta': ((-19.75, -11.3, 2.75), (-21.7, -8.6, 2.05), 35, 1.5, 8), 'subida': ((-11.4, -13.4, 2.35), (-23.5, -9.6, 2.9), 35, 16 / 9, 8), 'cantina': ((-9.6, -17.0, 2.38), (-9.75, -9, 2.15), 35, 1.5, 8), 'cantina_porta': ((-8.35, -10.75, 1.75), (-9.55, -8.85, 1.12), 35, 1.5, 8), 'cantina_calcada': ((-6.6, -10.75, 2.02), (-15.5, -9.75, 1.9), 35, 16 / 9, 8), 'hotel': ((-3.4, -17.1, 1.36 + .42), (-4.35, -9, 1.62), 35, 1.5, 8), 'hotel_calcada': ((1.6, -10.85, 1.62), (-7.5, -9.95, 1.35), 35, 16 / 9, 8), 'hotel_porta': ((-4.3, -11.4, 1.75), (-3.0, -8.6, 1.0), 35, 1.5, 8), 'rua_toda': ((8.6, -14.6, 1.05), (-6.5, -9.6, 1.7), 35, 16 / 9, 8), 'meio': ((2.95, -17.1, 1.36), (2.88, -9, .98), 35, 1.5, 8), 'calcada': ((9.0, -10.55, 1.10), (1.2, -10.75, .62), 35, 16 / 9, 8), 'esquina': ((7.6, -13.9, 1.12), (2.6, -9.6, .95), 35, 16 / 9, 8), 'chao': ((2.2, -14.4, .32), (3.2, -9.6, .35), 35, 16 / 9, 8), 'gato': ((1.05, -10.75, 1.0), (1.5, -9.5, .42), 50, 1.5, 8), 'boca': ((4.45, -11.5, .45), (5.25, -10.15, -.38), 35, 1.5, 8), 'tampa': ((2.3, -13.6, .75), (3.3, -12.33, -.3), 35, 1.5, 8), 'cano': ((-.2, -11.2, 1.45), (-.62, -9.1, .95), 35, 1.5, 8), 'porta': ((3.5, -11.3, 1.2), (5.3, -9.2, .7), 35, 1.5, 8)})
 if 'sorteio' in CAMS:      # cinco lugares tirados na sorte pelo programa, a 60 cm da coisa sorteada
     r = random.SystemRandom(); CAMS.remove('sorteio'); n = 0; iv = lambda v: inv((v.x, v.z, -v.y))
     while n < 5:
@@ -185,4 +217,4 @@ if 'sorteio' in CAMS:      # cinco lugares tirados na sorte pelo programa, a 60 
         if not ok: continue
         CAM[f's{n}'] = (iv(q), iv(c), 35, 1.25, 9); CAMS.append(f's{n}'); print('sorteado', h[4].name, [round(v, 2) for v in iv(c)], flush=True); n += 1
 # grava a cena e deixa a foto para outro processo, senão a memória da importação não volta: prova_rua.py cena | foto_rua.py fotografa
-json.dump({q: CAM[q] for q in CAMS + ['meio', 'calcada', 'esquina', 'chao', 'gato', 'boca', 'tampa', 'cano', 'porta', 'hotel', 'hotel_calcada', 'hotel_porta', 'rua_toda', 'cantina', 'cantina_porta', 'cantina_calcada']}, open(SA + '.json', 'w')); S.render.use_simplify = False; bpy.ops.wm.save_as_mainfile(filepath=SA)
+json.dump({q: CAM[q] for q in CAMS + [q for q in CAM if q.startswith(('padaria', 'subida', 'trinca', 'trapo'))] + ['meio', 'calcada', 'esquina', 'chao', 'gato', 'boca', 'tampa', 'cano', 'porta', 'hotel', 'hotel_calcada', 'hotel_porta', 'rua_toda', 'cantina', 'cantina_porta', 'cantina_calcada']}, open(SA + '.json', 'w')); S.render.use_simplify = False; bpy.ops.wm.save_as_mainfile(filepath=SA)

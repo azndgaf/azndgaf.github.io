@@ -1,9 +1,10 @@
 # Ferramentas de pintar chão e parede por conta: tudo é campo de altura em metros mais cor linear. Só numpy e opencv.
 import numpy as np, cv2, os
 from PIL import Image, ImageDraw, ImageFont
-AQ = os.path.dirname(os.path.abspath(__file__)); UN = os.path.normpath(AQ + '/../../../unreal') + '/'; TR = int(os.environ.get('TR', 1)); RZ = '/tmp/r/'; TMP = f'/tmp/r/t{TR}/'; SAI = UN + 'prontos/' + {1: 'rua', 2: 'rua-hotel', 3: 'rua-cantina'}[TR] + '/'; [os.makedirs(q, exist_ok=True) for q in (SAI, TMP)]
+AQ = os.path.dirname(os.path.abspath(__file__)); UN = os.path.normpath(AQ + '/../../../unreal') + '/'; TR = int(os.environ.get('TR', 1)); RZ = '/tmp/r/'; TMP = f'/tmp/r/t{TR}/'; SAI = UN + 'prontos/' + {1: 'rua', 2: 'rua-hotel', 3: 'rua-cantina', 4: 'rua-padaria', 5: 'rua-trinca', 6: 'rua-trapo'}[TR] + '/'; [os.makedirs(q, exist_ok=True) for q in (SAI, TMP)]
 # a rua é uma só: tudo é sorteado na régua de 24 m (XG0 a XG1), e cada trecho de 8 m é uma janela dela. É isso que faz a emenda sumir
-XG0, XG1 = -17.1, 6.9; X0 = {1: -1.1, 2: -9.1, 3: -17.1}[TR]; X1 = X0 + 8; LG = XG1 - XG0; JX = X0 - XG0; lx = lambda x: x - XG0
+# do trecho 4 para cima a régua é outra, a seguinte de 24 m; na passagem, o 4 começa em cima da sobra que o 3 deixou (cola)
+XG0, XG1 = (-17.1, 6.9) if TR < 4 else (-41.1, -17.1); X0 = 6.9 - 8 * TR; X1 = X0 + 8; LG = XG1 - XG0; JX = X0 - XG0; lx = lambda x: x - XG0
 f4 = np.float32
 def lin(h): c = np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]); return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4).astype(f4)
 def s2l(a): return np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4).astype(f4)
@@ -49,13 +50,21 @@ def letreiro(txt, fonte, tam, w, h, xy=None, ang=0):
     im = Image.new('L', (w, h)); d = ImageDraw.Draw(im); f = ImageFont.truetype(fonte, tam); d.text(xy or (w / 2, h / 2), txt, font=f, fill=255, anchor='mm'); return im.rotate(ang, Image.BICUBIC) if ang else im
 def salva(a, nome, tam=None, q=90): im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); im = im if tam is None or im.size == tuple(tam) else im.resize(tam, Image.LANCZOS); im.save(TMP + nome, quality=q); return im
 def salva_n(n, nome, tam=None, q=92): n = n if tam is None or (n.shape[1], n.shape[0]) == tuple(tam) else cv2.resize(n, tam, interpolation=cv2.INTER_AREA); n = n / (np.linalg.norm(n, axis=-1, keepdims=True) + 1e-6); salva(n * .5 + .5, nome, None, q)
-B = np.load(AQ + '/base.npz')
+B = dict(np.load(AQ + '/base.npz')); _i = (B['S'][1] - B['S'][0]).mean() / (B['Yc'][1] - B['Yc'][0])
+if TR > 2:      # a ladeira acima da Cantina
+    B2 = np.load(AQ + '/base_sobe.npz'); k = B2['X'] < B['X'][0] - .05; B.update(X=np.concatenate([B2['X'][k], B['X']]), R=np.concatenate([B2['R'][:, k], B['R']], 1), S=np.concatenate([B2['S'][:, k], B['S']], 1))
 from scipy.interpolate import RegularGridInterpolator as RG
 _r = RG((-B['Yr'], B['X']), B['R'], bounds_error=False, fill_value=None)
 from scipy.ndimage import gaussian_filter1d as g1
-_c = B['S'].mean(0); _c = np.convolve(np.pad(_c, 4, 'reflect', reflect_type='odd'), np.ones(9) / 9, 'valid'); _i = (B['S'][1] - B['S'][0]).mean() / (B['Yc'][1] - B['Yc'][0])
+_c = B['S'].mean(0); _c = np.convolve(np.pad(_c, 4, 'reflect', reflect_type='odd'), np.ones(9) / 9, 'valid')
 def z_rua(x, y): return _r(np.stack(np.broadcast_arrays(-np.asarray(y, float), x), -1))
 def z_calc(x, y): return np.interp(x, B['X'], _c) + (np.asarray(y) - B['Yc'].mean()) * _i
 
+def cola(nome, G, chaves, wpx, sobra):      # trecho 3 guarda a sobra da esquerda; o 4 nasce dela e vira ele mesmo em 'sobra' metros
+    n = int(round(sobra * wpx)); f = f'/tmp/r/t3/cola_{nome}.npz'
+    if TR == 3: np.savez(f, **{k: G[k][:, :n].astype(np.float16 if k not in ('Hh', 'Hs') else f4) for k in chaves})
+    if TR == 4:
+        q = np.load(f); W_ = G[chaves[0]].shape[1]; s = slice(W_ - 2 * n, W_ - n); m = ss(.05, .95, (np.arange(n) + .5) / n)[None].astype(f4)
+        for k in chaves: a = G[k]; b = q[k].astype(f4); w = m[..., None] if a.ndim == 3 else m; a[:, s] = a[:, s] * (1 - w) + b * w; a[:, W_ - n:] = b[:, -1:]; G[k] = a
 def limpa(G, fica):      # solta da memória o que não vai mais ser usado
     for k in [k for k, v in G.items() if isinstance(v, np.ndarray) and v.size > 1e6 and k not in fica.split()]: del G[k]

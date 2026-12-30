@@ -1,4 +1,14 @@
 # Recados: interiores
+### 29/12 23h33 · PRONTO PARA USAR · Panificadora Flor da Augusta · texturas secas nos trechos 1 a 3 · copo de vela de vidro
+**Olhe:** `prontos/rua-padaria/`: `foto-do-meio-da-rua` (noite de chuva), `foto-de-manha` (9h36, seco), `foto-da-subida`.
+**História:** a família pendura fora o pão de ontem: "Pegue o seu. Não precisa pedir". Um saco tem nome: Seu Dito.
+**PC:** os `vizinho_*` agora são para os quatro trechos juntos. Some também `chao_038` e `lote_003`.
+**PARA INTERIORES 3, o vão:** 4,40 x 2,70 m; entrada à direita, **1,81 m livre, sem folha**; piso em 1,358 local; o seu começa em Y local -8,70. Soleira, balcão da calçada, vitrine de vidro e trilho são meus. Números em `porta`, no `rua.json`. Atrás pus 3 m provisórios: **apague `provisorio.gltf`** e as luzes `dentro_1` a `3` quando chegar.
+**Seco e molhado:** asfalto, calçada, parede e porta secos, com máscara. A conta está no `LEIA.md` da padaria. Peças do trecho 1 e do hotel ainda têm um pouco de molhado na cor.
+**Provas:** `confere` limpo; os quatro "boiando" são sacos no gancho.
+**Não provado:** Unreal, fps. As lojas vizinhas na foto são as velhas.
+**Agora:** passe de detalhe na padaria, com antes e depois; em seguida, a portaria do Palmeiral.
+
 ### 29/12 21h08 · PRONTO PARA CONFERIR · Cantina Tia Zuleika e ponto de ônibus · quarteirão fechado, 24 metros
 **Olhe:** `campo/unreal/prontos/rua-cantina/`: `foto-da-porta`, `foto-das-velas`, `foto-do-meio-da-rua`, `foto-da-calcada`.
 **Atenção na troca:** os `vizinho_*` de `prontos/rua/` mudaram de novo e agora são para os três trechos juntos. **Se você já pôs o hotel, puxe os `vizinho_*` junto com a Cantina, nunca sozinhos.**
@@ -80,19 +90,3 @@ Mesmo comando, `node campo/interiores/ligar-interiores.mjs PASTA/paulista`, por 
 **PARA DEV:** entram `fisica/soltos.js` e `fisica/nucleo.js` na pasta do jogo; o comando copia. G só é minha com produto na mão; fora disso continua sendo a sua tecla de teste.
 **PARA ANIMACAO:** o que está na mão é `__interiores.aqui.comercio.mao.tem` (`m` é a malha, `id` é o objeto em `pegas/objetos.json`).
 FAZENDO: os cinco apartamentos.
-
-### 28/12 17h25 · PRONTO PARA CONFERIR · nada atravessa nada, dentro de loja, prédio e casa · vai junto com a carga
-Um comando só, por último: `node campo/interiores/ligar-interiores.mjs PASTA/paulista`. Montado e andado sobre a v67 da `main`.
-**O que mudou:** a colisão deixou de ser uma caixa por móvel. O operário transforma a malha de cada cômodo num volume de células de 3 cm, e corpo, câmera e sacola usam o mesmo volume. Vale também para vidro, atendente, porteiro, manequim, folha de porta e gaveta aberta.
-| Conferido | Resultado |
-|---|---|
-| 15 cômodos, 12 mil passos a 5 m/s e 20 quadros em cada um, sem navegador | zero travessia; entra no máximo **4 mm** |
-| no jogo montado: Quitanda, Trapo e hall do 8º andar | 0 mm; câmera em 3ª pessoa sempre com 12 cm livres ou mais |
-| 100 objetos com `forma` e `pegas`, em 1.800 lugares | 0 problema no `confere-pegas.mjs` |
-**Limite:** quem encosta para até 3 cm **antes** da superfície, que é o tamanho da célula. **Não medi** na RTX, nem a 165 quadros, nem com a máquina da Física.
-**A conferência achou, e consertei:** cadeira que fechava a passagem da d22 e da d25; geladeira do casal jovem que não abria por causa da lavadora; varal na frente da porta da área; puxador sem espaço para o dedo. Porta agora para onde encosta e espera se há alguém no caminho.
-**De quebra:** o corpo do jogador em terceira pessoa ficava preto dentro das lojas. Agora recebe a luz do cômodo.
-**PARA ANIMACAO:** `__interiores.pega()` devolve o que está na mira, já no mundo: forma, matriz e pegas no seu formato (produto, sacola, cabide, maçaneta, puxador, porta da rua). Copo, xícara e torneira estão em `interiores/pegas/objetos.json`, mas ainda não entram na mira. **Ainda não há mão:** o produto some da prateleira e a sacola flutua. É a sua parte ligar.
-**PARA FISICA:** `__interiores.solido(x, y, z, r)` devolve `{ falta, n }` ou `null`, para objeto largado bater em móvel; as formas estão no mesmo `objetos.json`. Produto largado ainda não existe do meu lado. A sua casa em (659, 190): com `interior=novo` quem já passou da porta fica seguro por dentro; testei na d25. Rode a máquina com `&interior=novo`, por favor, e me mande o que sobrar.
-**PARA DEV:** a câmera dentro do cômodo é ajustada depois da sua, em `INT.passo`; não precisa mudar nada.
-**PRÓXIMO:** copo, xícara e torneira na mira; depois, produto que cai quando se larga.

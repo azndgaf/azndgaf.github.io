@@ -1,15 +1,15 @@
 # Assa as peças modeladas, por conjunto: cor, relevo OpenGL e oclusão/rugosidade/metal. python3 assa_rua.py [conjunto...]
 import bpy, sys, math, time, numpy as np; from PIL import Image
 import os; TR = int(os.environ.get('TR', 1)); TMP = f'/tmp/r/t{TR}/'; bpy.ops.wm.open_mainfile(filepath=TMP + 'rua.blend'); S = bpy.context.scene; S.render.engine = 'CYCLES'; S.cycles.use_denoising = False; S.render.bake.margin = 8; S.render.bake.use_clear = True
-GR = {'pedra': (['pedra'], 2048, 2048), 'ferro': (['ferro'], 2048, 2048), 'toldo': (['toldo'], 2048, 2048), 'miudo': (['papel', 'verde'], 2048, 1024), 'solto': (['solto'], 2048, 2048)}
-for nome in sys.argv[1:] or ('miudo', 'solto', 'pedra', 'ferro', 'toldo'):
+GR = {'pedra': (['pedra'], 2048, 2048), 'ferro': (['ferro'], 2048, 2048), 'toldo': (['toldo'], 2048, 2048), 'miudo': (['papel', 'verde'], 2048, 1024), 'solto': (['solto'], 1024 if TR > 3 else 2048, 1024 if TR > 3 else 2048), 'carta': (['carta'], 2048, 2048), 'vitrine': (['vitrine'], 2048, 2048), 'dentro': (['dentro'], 2048, 2048)}
+for nome in sys.argv[1:] or ('miudo', 'solto', 'pedra', 'ferro', 'toldo', 'vitrine', 'dentro', 'carta'):
 
-    t0 = time.time(); cj, r1, r2 = GR[nome]; obs = [o for o in S.objects if o.get('conj') in cj]
+    t0 = time.time(); cj, r1, r2 = GR[nome]; S.render.bake.margin = 8 if nome in ('ferro', 'miudo', 'vitrine', 'dentro') else 2; obs = [o for o in S.objects if o.get('conj') in cj]
     if not obs: print(nome, 'nada'); continue
     [o.select_set(False) for o in S.objects]
-    if nome in ('ferro', 'miudo'):      # muita peça: junta antes, senão a cena é montada de novo para cada uma
+    if nome in ('ferro', 'miudo', 'vitrine', 'dentro'):      # muita peça: junta antes, senão a cena é montada de novo para cada uma
         novos = []
-        for l in [[o for o in obs if o['conj'] == c] for c in cj]:
+        for l in [q for q in [[o for o in obs if o['conj'] == c] for c in cj] if q]:
             for o in l: o.data = o.data.copy() if o.data.users > 1 else o.data; o.data.transform(o.matrix_world); o.matrix_world = __import__('mathutils').Matrix(); u = o.data.uv_layers; u or u.new(name='UVMap')
             [o.select_set(False) for o in S.objects]; [o.select_set(True) for o in l]; bpy.context.view_layer.objects.active = l[0]; bpy.ops.object.join(); novos.append(bpy.context.view_layer.objects.active)
         obs = novos; [o.select_set(False) for o in S.objects]
