@@ -8,7 +8,7 @@ from matplotlib.patches import Polygon as P
 random.seed(14)
 AQ=os.path.dirname(os.path.abspath(__file__))
 casas=Polygon([(22,262),(40,300),(74,318),(142,318),(196,120),(196,92),(134,92),(116,150),(98,208),(16,212)])
-B=Polygon([(18,200),(92,200),(108,150),(124,98),(-4,110),(2,150)])
+B=Polygon([(4,201),(94,201),(108,150),(124,98),(-6,110),(-6,150)])
 A1=Polygon([(-2,84),(66,72),(60,2),(14,8),(-10,40)])
 A2=Polygon([(82,72),(146,66),(154,34),(128,-6),(78,2)])
 ruas={ # nome: (linha, largura)
@@ -31,24 +31,28 @@ def fileiras(area,ang,L,D,passo,meta,folga=0.0):
 rb=[LineString(l).buffer(w/2+1.0) for l,w in ruas.values()]
 livre=lambda g:not any(g.intersects(r) for r in rb)
 sob=[g for g in fileiras(casas,14,3.7,8.3,(18.1,-1.4),0) if livre(g)]
-def bl(area,ang,evita=None): # testa os encaixes e fica com o que cabe mais bloco, ja contando a garagem da frente
+# BLOCO (Victor, 30/12): um par de laminas compridas de quatro andares, em niveis diferentes do morro; no meio, patio com as escadas e passarelas de concreto.
+LC,LF,VAO,VIELA,PASSO=26,8,5,5,33.5   # lamina 26 x 8, vao de 5, viela de degrau entre blocos, passo entre fileiras (sobra rua interna com garagem coberta)
+def peca(x0,y0,x1,y1,dx,dy,ang,c): return translate(rotate(translate(box(x0,y0,x1,y1),dx,dy),ang,origin=(0,0)),c.x,c.y)
+def bl(area,ang,evita=None):
     c=area.centroid; melhor=[]
-    for ang_ in (ang,):
-        for ox in range(0,23,2):
-            for oy in range(0,21,2):
-                o=[]
-                for iy in range(-7,8):
-                    for ix in range(-9,10):
-                        g=translate(rotate(translate(box(-9.5,-4.75,9.5,4.75),ix*22.5+ox,iy*21+oy),ang_,origin=(0,0)),c.x,c.y)
-                        k=translate(rotate(translate(box(-9.1,-2.5,9.1,2.5),ix*22.5+ox,iy*21+oy-8.85),ang_,origin=(0,0)),c.x,c.y)
-                        if area.buffer(1.5).contains(g) and area.buffer(4).contains(k) and livre(g) and livre(k) and not(evita and (g.distance(evita)<3 or k.distance(evita)<3)): o.append((g,k))
-                if len(o)>len(melhor): melhor=o
+    for ox in range(0,31,2):
+        for oy in range(0,34,2):
+            o=[]
+            for iy in range(-4,5):
+                for ix in range(-5,6):
+                    dx,dy=ix*(LC+VIELA)+ox,iy*PASSO+oy; h=VAO/2
+                    p=dict(cima=peca(-LC/2,h,LC/2,h+LF,dx,dy,ang,c),baixo=peca(-LC/2,-h-LF,LC/2,-h,dx,dy,ang,c),patio=peca(-LC/2,-h,LC/2,h,dx,dy,ang,c),garagem=peca(-LC/2,-h-LF-1.4-5,LC/2-2.6,-h-LF-1.4,dx,dy,ang,c),viela=peca(LC/2,-h-LF,LC/2+VIELA,h+LF,dx,dy,ang,c),escadas=[peca(e-1.6,-h,e+1.6,h,dx,dy,ang,c) for e in(-8,0,8)])
+                    k=p['cima'].union(p['baixo']).union(p['patio'])
+                    if area.buffer(2.5).contains(k) and livre(k) and livre(p['garagem']) and not(evita and (k.distance(evita)<3 or p['garagem'].distance(evita)<2)): o.append(p)
+            if len(o)>len(melhor): melhor=o
+    for p in melhor: # viela so existe entre dois blocos
+        p['viela']=p['viela'] if any(q is not p and q['cima'].distance(p['viela'])<.6 for q in melhor) else None
     return melhor
-adm=rotate(box(62,101,90,117),-8); pB=bl(B,-9,adm); pA=bl(A1,-9)+bl(A2,-9); bB=[g for g,_ in pB]; bA=[g for g,_ in pA]
-# garagem aberta e coberta na frente de cada bloco (Victor, 30/12): 7 vagas de 2,6 m, 5 m de fundo, passeio de 1,6 e rua interna de 5,9 m ate o bloco de baixo
-gar=[k for _,k in pB+pA]
-# estradinha de terra: sai da rua de cima, desce por tras dos blocos B e chega na churrasqueira
-terra=[(12,206),(6,196),(1,182),(-3,166),(-6,150),(-11,138),(-16,130)]
+adm=rotate(box(84,100,110,113),-8); pB=bl(B,-9,adm); pA=bl(A1,-9)+bl(A2,-9)
+bB=[g for p in pB for g in(p['cima'],p['baixo'])]; bA=[g for p in pA for g in(p['cima'],p['baixo'])]; gar=[p['garagem'] for p in pB+pA]
+# estradinha de terra: sai da rua de cima, desce por tras dos blocos B, do lado do trem, e chega na churrasqueira
+terra=[(12,206),(4,198),(-6,182),(-11,166),(-14,150),(-17,138),(-19,130)]
 churras=rotate(box(-26.5,113.5,-10,130),-6)
 # favelinha: casas pequenas e tortas em volta de uma viela que vai do campo ate a biqueira
 viela=LineString([(258,140),(250,158),(268,178),(256,200),(276,222),(268,246),(284,268)])
@@ -69,12 +73,12 @@ for _ in range(26000):
     if tras.contains(g) and abs((y-386)%26-13+4*math.sin(x/17))>1.6-13+13 and abs((x+y*.4)%38-19)>1.3 and all(g.distance(o)>.3 for o in longe[-1:]+[q for q in longe if abs(q.centroid.x-x)<12 and abs(q.centroid.y-y)<12]): longe.append(g)
 gramado=Polygon([(52,336),(74,334),(150,334),(176,336),(186,374),(40,374)])
 muro=[(22,379),(200,379),(258,316),(268,296)]
-print(len(longe),'casas atras do muro',len(fav),'casas na favelinha',len(sob),'sobrados',len(bB),'blocos B',len(bA),'blocos A',len(gar),'garagens')
+print(len(pB),'blocos B em par',len(pA),'blocos A em par');print(len(longe),'casas atras do muro',len(fav),'casas na favelinha',len(sob),'sobrados',len(bB),'blocos B',len(bA),'blocos A',len(gar),'garagens')
 f,ax=plt.subplots(figsize=(17,14.4),dpi=130); f.patch.set_facecolor('#12151b'); ax.set_facecolor('#12151b')
 def pg(g,**k): ax.add_patch(P(list(g.exterior.coords),closed=True,**k))
 for a,c in ((casas,'#1d2430'),(B,'#262021'),(A1,'#262021'),(A2,'#262021')): pg(a.buffer(2),fc=c,ec='#3b4452',lw=1)
 ocup=[g.buffer(1.5) for g in sob+bB+bA+gar+[adm,churras]]+rb+[LineString(terra).buffer(3)]
-mata=[Polygon([(-120,-70),(-10,-72),(30,0),(-16,36),(-20,72),(-120,68)]),Polygon([(-112,128),(-34,134),(-30,142),(-16,150),(-10,182),(4,212),(20,262),(36,318),(8,374),(-60,462),(-96,462)]),
+mata=[Polygon([(-120,-70),(-10,-72),(30,0),(-16,36),(-20,72),(-120,68)]),Polygon([(-112,128),(-36,134),(-34,146),(-24,160),(-18,184),(2,214),(20,262),(36,318),(8,374),(-60,462),(-96,462)]),
       Polygon([(156,-70),(345,-70),(345,84),(212,72),(150,70),(160,20)]),Polygon([(196,268),(226,262),(262,270),(258,300),(196,366),(186,366)]),Polygon([(318,150),(345,150),(345,250),(324,262)]),
       Polygon([(-330,130),(-262,130),(-168,462),(-330,462)]),Polygon([(-330,-75),(-300,-75),(-262,60),(-262,120),(-330,120)]),Polygon([(-245,-75),(-190,-75),(-184,60),(-216,70)])]
 def copa(a,n,r0,r1,ver):
@@ -97,10 +101,11 @@ for n,(l,w) in ruas.items(): rua(l,w,'#39424f')
 cor=['#d98f5a','#c9775f','#b9a06a','#8fa37d','#7f94ab','#c7b9a0','#a97f8e']
 for g in sob: pg(g,fc=random.choice(cor),ec='#12151b',lw=.6,zorder=4)
 for g in bB+bA: pg(g,fc='#b9b2a4',ec='#6f6a60',lw=.8,zorder=4)
-for g in gar:
-    pg(g,fc='#8fa3b3',ec='#dbe6ee',lw=.9,zorder=4)
-    for i in range(1,7):
-        m=translate(rotate(LineString([(-9.1+i*2.6,-2.5),(-9.1+i*2.6,2.5)]),-9,origin=(0,0)),g.centroid.x,g.centroid.y); ax.plot(*m.xy,color='#5d6f7d',lw=.7,zorder=4.1)
+for p in pB+pA:
+    pg(p['patio'],fc='#4d7a4a',ec='none',zorder=3.6)
+    if p['viela']: pg(p['viela'],fc='#a98a78',ec='none',zorder=3)
+    for e in p['escadas']: pg(e,fc='#e8a98f',ec='#7a4a3a',lw=.6,zorder=4.6)
+    g=p['garagem']; pg(g,fc='#8fa3b3',ec='#dbe6ee',lw=.9,zorder=4)
 rua(terra,3.4,'#8a6440',3); rua(terra,1.0,'#a37d55',3.1)
 pg(churras,fc='#7d5f41',ec='#c79a66',lw=1.4,zorder=4); pg(rotate(box(-24.5,122.5,-16.5,128),-6,origin=churras.centroid),fc='#b5563c',ec='#f0c9b8',lw=.8,zorder=5)
 for x,y in ((-22.5,118),(-17.5,117.2),(-13,121)): pg(Point(x,y).buffer(1.1),fc='#e8d9b8',ec='none',zorder=5)
@@ -145,7 +150,7 @@ t(275,110,'CAMPO',fs=13,weight='bold',bbox=bx); t(292,206,'FAVELINHA',fs=12,weig
 pg(Polygon([(272,268),(300,264),(306,290),(276,294)]),fc='#6a2f35',ec='#d0636b',lw=1.4,zorder=4); t(289,279,'biqueira',fs=11,c='#ffd0d3',weight='bold')
 ax.plot([270,320],[-50,-50],color='#e9edf3',lw=3); t(295,-42,'50 metros',fs=11,bbox=bx)
 ax.set_xlim(-335,340); ax.set_ylim(-75,456); ax.set_aspect('equal'); ax.axis('off')
-t(-322,444,'CONJUNTO PALMEIRAL',fs=17,weight='bold',ha='left',bbox=bx); t(-322,-62,'cinza azulado: garagem coberta      laranja forte: entra de verdade primeiro',fs=11,ha='left',bbox=bx,c='#f0a58c')
+t(-322,444,'CONJUNTO PALMEIRAL',fs=17,weight='bold',ha='left',bbox=bx); t(-322,-62,'salmão: escada aberta entre as duas lâminas      cinza: garagem coberta      laranja forte: entra de verdade primeiro',fs=11,ha='left',bbox=bx,c='#f0a58c')
 f.savefig(AQ+'/conjunto.png',bbox_inches='tight',facecolor=f.get_facecolor(),pad_inches=.15)
 r=lambda g:[[round(a,2),round(b,2)] for a,b in list(g.exterior.coords)[:-1]]
-json.dump({'unidade':'m, x leste, y norte','casa_dele':r(dele),'sobrados':[r(g) for g in sob],'blocos_b':[r(g) for g in bB],'blocos_a':[r(g) for g in bA],'garagens':[r(g) for g in gar],'estradinha':{'linha':terra,'largura':3.4,'piso':'terra batida'},'churrasqueira':r(churras),'ruas':{k:{'linha':l,'largura':w} for k,(l,w) in ruas.items()},'comercios':[{'nome':n.replace('\n',' '),'lado':l,'x':x,'entra':bool(e)} for n,l,x,e in com],'adm':r(adm),'portarias':{'adm':[95,88],'blocos_a':[-11,98],'casas':[205.5,104]},'campo':[246,84,304,136],'favelinha':[r(g) for g in fav],'favela_atras':[r(g) for g in longe],'gramado':r(gramado),'muro':muro,'viela':list(viela.coords),'biqueira':[[272,268],[300,264],[306,290],[276,294]],'avenida':av,'trilho':tr},open(AQ+'/conjunto.json','w'),ensure_ascii=False)
+json.dump({'unidade':'m, x leste, y norte','casa_dele':r(dele),'sobrados':[r(g) for g in sob],'blocos_b':[r(g) for g in bB],'blocos_a':[r(g) for g in bA],'garagens':[r(g) for g in gar],'blocos':[{'grupo':n,'cima':r(p['cima']),'baixo':r(p['baixo']),'patio':r(p['patio']),'viela':r(p['viela']) if p['viela'] else None,'garagem':r(p['garagem']),'escadas':[r(e) for e in p['escadas']]} for n,q in(('B',pB),('A',pA)) for p in q],'estradinha':{'linha':terra,'largura':3.4,'piso':'terra batida'},'churrasqueira':r(churras),'ruas':{k:{'linha':l,'largura':w} for k,(l,w) in ruas.items()},'comercios':[{'nome':n.replace('\n',' '),'lado':l,'x':x,'entra':bool(e)} for n,l,x,e in com],'adm':r(adm),'portarias':{'adm':[95,88],'blocos_a':[-11,98],'casas':[205.5,104]},'campo':[246,84,304,136],'favelinha':[r(g) for g in fav],'favela_atras':[r(g) for g in longe],'gramado':r(gramado),'muro':muro,'viela':list(viela.coords),'biqueira':[[272,268],[300,264],[306,290],[276,294]],'avenida':av,'trilho':tr},open(AQ+'/conjunto.json','w'),ensure_ascii=False)

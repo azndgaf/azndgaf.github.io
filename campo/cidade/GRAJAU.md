@@ -1,26 +1,29 @@
 # Grajaú: é daqui que a cidade cresce
 
-## 30/12, 00h50: OS PRÉDIOS SÃO DE ESCADINHA POR FORA (Victor: "são tudo de escadinha por fora, sabe CDHU")
-Vale para **todos os blocos, A e B**, e passa por cima de qualquer texto antigo que fale em hall, corredor ou portaria dentro do bloco. É o tipo de conjunto popular do estado: conhecido de qualquer paulista. **Tipologia, não cópia:** sem sigla, sem logotipo, sem placa de programa.
-**Forma**
-- Dois corpos iguais, lado a lado, e **a escada aberta no meio, do lado de fora**, ligando os dois. Quatro andares, contando o térreo, sem elevador. Quatro apartamentos por andar: 16 por bloco.
-- **Escada de concreto**, dois lances por andar, patamar que passa de um corpo ao outro. Peito de bloco ou guarda-corpo de ferro. Aberta para o vento: da rua se vê quem sobe, e quem sobe vê a rua inteira.
-- Cobertura de telha baixa, ou platibanda curta. Caixa-d'água em cima da escada. Lateral cega, com uma janelinha de banheiro e a mancha da chuva descendo.
-- Medida do bloco na planta (19 por 9,5) continua: dois corpos de 8,2 e 2,6 de escada no meio. **Garagem coberta na frente.**
-**O que faz parecer verdade**
-- Pintura do conjunto em duas cores já gastas, e o térreo repintado por conta própria. Número grande do bloco na lateral.
-- Cada janela é de uma família: grade diferente, ar-condicionado com cano pingando, antena, varal de janela, cortina, bandeira de time inventado, vaso, toldo. Térreo fechado com muro, virou quintal, lojinha de bolo ou salão.
-- **Na escada mora a vida:** tapete na porta, bicicleta presa no guarda-corpo, vaso, chinelo, saco de lixo, gato, fio cruzando, caixa de luz com número pintado à mão, corrimão descascado onde a mão pega, degrau lascado, sensor de luz que demora, eco do passo.
-- De noite, cada patamar com uma lâmpada de cor diferente, uma queimada.
-**No jogo:** dá para subir a escada até o último andar de qualquer bloco, sem carregar tela, olhar a vista e ouvir as casas por trás das portas. Correr de alguém ali em cima é uma cena pronta.
-**Cidade:** refaça a base já com essa forma. **Interiores 2:** o "bloco B perfeito" é este, começando pela escada.
+## 30/12, 01h: A FORMA CERTA DOS BLOCOS, conferida pela Direção em foto e de cima. Vale por cima de tudo que veio antes
+Victor: "esses prédios são tudo de escadinha por fora". A Direção foi olhar como é de verdade. **A base de hoje está errada** (prédio sozinho, portinha e escada fechada). O certo:
+
+**1. Um bloco são DUAS LÂMINAS paralelas**, compridas e finas, de quatro andares, com um **pátio estreito de 5 m no meio**. Uma lâmina fica mais alta que a outra, porque o morro desce. Na planta: 26 por 8 m cada, grupo `blocos` no `conjunto.json`, com `cima`, `baixo`, `patio`, `escadas`, `viela` e `garagem`.
+**2. As escadas atravessam o pátio pelo ar.** É a cara do lugar: lances e passarelas de concreto, grossos, em zigue-zague, ligando uma lâmina à outra em cada andar. Três conjuntos por bloco. Como os níveis são diferentes, a passarela sai de meio andar de um lado e chega no andar do outro. Laterais de concreto pintadas de salmão, guarda-corpo de ferro azul. **De ponta, dá para ver todas elas empilhadas, e o céu entre elas.**
+**3. O pátio** é jardim apertado e escuro: mamoeiro, palmeira, bananeira, vaso, piso de cerâmica quebrada junto da parede, tampa de ralo, janela gradeada baixa, ar-condicionado. O sol só entra por entre as escadas.
+**4. Fachada:** placa de concreto pintada, com a junta de cada andar e a vertical marcadas. Duas cores alternando por trecho (verde acinzentado e pêssego, já desbotados). Janela branca de veneziana de correr, grade por dentro, janelinha de banheiro. Ponta quase cega, com uma porta de metal no térreo e o cano de chuva descendo por fora da caixinha do alto. **Telhado não aparece:** platibanda reta, telha de fibrocimento baixa atrás, antena, caixa mais alta no meio. Número do bloco em letra branca grande na quina: o nosso formato, `B 7`.
+**5. Entre um bloco e o vizinho, viela de degrau**, piso claro, canteiro e muretinha.
+**6. Entre as fileiras, rua de estacionamento** com garagem aberta: pilar de madeira escura ou ferro, telha ondulada escura de fibrocimento, vaga pintada, planta espinhuda na frente.
+**7. Em volta:** gramado em barranco, guia baixa de concreto, caminho de asfalto estreito que desce, poste de tubo galvanizado, árvore grande, cupinzeiro no gramado.
+**8. A estradinha de terra** corre do lado do trem, por trás de tudo, e acaba no pátio de carro da churrasqueira.
+
+**É o tipo, não o endereço:** o nosso é o Palmeiral. Não use nem cite o nome do lugar real, não publique as fotos, não copie numeração nem placa.
+**No jogo:** as escadas são o melhor brinquedo do Grajaú. Subir, trocar de lâmina no terceiro andar, ver a pessoa passar embaixo, perder alguém ali dentro, conversar de uma porta para a outra. Colisão certa em cada degrau.
+**Vida:** tapete na porta, bicicleta presa no guarda-corpo, vaso, varal de janela, saco de lixo, gato no degrau, cada patamar com lâmpada de uma cor, uma queimada.
+
+**Ordem de trabalho:** Cidade faz **UM bloco**, com pátio, três escadas e garagem, e manda duas fotos: de ponta, com as escadas empilhadas, e de dentro do pátio olhando para cima. **Só depois do sim da Direção repete.** Interiores 2 pega esse mesmo bloco para o acabamento.
 
 ## 30/12, 00h44: O VICTOR OLHOU A PLANTA. O formato está certo, faltavam três coisas
 `palmeiral/planta/conjunto.py`, `.json` e `.png` já têm as três. **Casas, favelinha, comércio e ruas não mudaram de lugar.** A casa dele fica onde está.
-1. **Garagem aberta e coberta na frente de cada bloco**, entre um bloco e outro (`garagens`): 7 vagas de 2,6 m, 5 m de fundo. Pilar fino de ferro pintado, telha de fibrocimento ou zinco com mancha de folha, número da vaga no chão ou na viga, guia de concreto batida de para-choque, mancha de óleo, uma luz que falha. **Dentro, carro de gente de verdade:** um na capa, um sem roda no cavalete, moto acorrentada, vaga que virou depósito, bicicleta pendurada, varal clandestino.
+1. **Garagem aberta e coberta na frente de cada bloco**, entre uma fileira e outra (`garagens`): 9 vagas de 2,6 m, 5 m de fundo. Pilar fino de ferro pintado, telha de fibrocimento ou zinco com mancha de folha, número da vaga no chão ou na viga, guia de concreto batida de para-choque, mancha de óleo, uma luz que falha. **Dentro, carro de gente de verdade:** um na capa, um sem roda no cavalete, moto acorrentada, vaga que virou depósito, bicicleta pendurada, varal clandestino.
 2. **Estradinha de terra** (`estradinha`), 3,4 m: sai da rua de cima das casas, desce **por trás dos blocos B**, encostada na mata. Terra batida com dois sulcos, mato no meio, poça depois da chuva, raiz, garrafa, atalho de quem não quer dar a volta. Sem poste: de noite só chega luz dos blocos.
 3. **Área de churrasqueira** (`churrasqueira`), no fim dela, ao lado da portaria dos blocos A: quiosque de telha, churrasqueira de tijolo preta de fumaça, pia, mesas de concreto, banco, tomada gambiarra, placa de regra que ninguém lê. **Usa-se de verdade:** fim de semana tem carvão, som e gente; segunda tem saco de lixo e cachorro.
-**Mudou de lugar:** os blocos. Agora 14 B e 16 A, com 21 m entre fileiras para caber passeio, garagem e rua interna.
+**Mudou:** os blocos. Agora 8 pares nos B e 8 pares nos A. A forma está no recado de cima.
 
 | O quê | Dono |
 |---|---|
