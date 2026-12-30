@@ -1,0 +1,11 @@
+# Talisman
+- Autor: JMHBM (Beat Mekanik)
+- Licença: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Escrito na página: "is licensed under a Attribution 4.0 International License"
+- Página: https://freemusicarchive.org/music/beat-mekanik/single/talisman
+- Conferido em: 2026-12-29
+- Feita por IA, segundo a página: não
+- Duração: 4:55
+- Crédito no jogo: Talisman, JMHBM (Beat Mekanik), CC BY 4.0, com o endereço da página. Avisar se a faixa foi cortada ou editada.
+- Risco de sample: médio. Mesma pergunta ao autor: tem sample de alguém aqui?
+- Ouvida por nós: não

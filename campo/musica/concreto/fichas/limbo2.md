@@ -1,0 +1,11 @@
+# Limbo2 Instrumental
+- Autor: Kontext
+- Licença: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Escrito na página: "is licensed under a Attribution 4.0 International License"
+- Página: https://freemusicarchive.org/music/Kontext/rest-in-beats-john-dope/limbo2-instrumental
+- Conferido em: 2026-12-29
+- Feita por IA, segundo a página: não
+- Duração: 3:52
+- Crédito no jogo: Limbo2 Instrumental, Kontext, CC BY 4.0, com o endereço da página. Avisar se a faixa foi cortada ou editada.
+- Risco de sample: médio. O autor tirou uma faixa deste disco ao achar um sample protegido nela. Perguntar a ele sobre esta. O site marca "instrumental: não": ouvir se há voz.
+- Ouvida por nós: não

@@ -1,0 +1,11 @@
+# Native Biotics Instrumental
+- Autor: Kontext
+- Licença: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Escrito na página: "is licensed under a Attribution 4.0 International License"
+- Página: https://freemusicarchive.org/music/Kontext/rest-in-beats-john-dope/native-biotics-instrumental
+- Conferido em: 2026-12-29
+- Feita por IA, segundo a página: não
+- Duração: 4:32
+- Crédito no jogo: Native Biotics Instrumental, Kontext, CC BY 4.0, com o endereço da página. Avisar se a faixa foi cortada ou editada.
+- Risco de sample: médio. Mesma dúvida de sample e de voz da Limbo2.
+- Ouvida por nós: não

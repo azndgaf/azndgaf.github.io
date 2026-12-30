@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Rádio Concreto: ouvir e aprovar</title>
+<style>/*CSS*/
+html{scroll-padding-top:150px}.g{background:var(--placa)}.s{box-shadow:0 0 0 1px var(--linha)}.g{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}.s{align-content:start}.s input[type=text],.larg{grid-column:1/4}
+.anda{grid-column:1/4;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--fraco);font-variant-numeric:tabular-nums}.anda input{flex:1;width:auto;min-width:0;height:24px}
+details{grid-column:1/4;font-size:13px;color:var(--fraco)}summary{cursor:pointer;padding:4px 0}details p{margin:4px 0}a{color:var(--faixa)}
+.t{grid-template-columns:1fr auto}.t .larg,.t input[type=text]{grid-column:1/3}.fala{margin:0;line-height:1.55;max-width:68ch}.fala b{color:var(--fraco);font-weight:600}
+.erro{color:var(--nao)}ol{list-style:none;margin:0;padding:0;border:1px solid var(--linha);border-radius:8px;overflow:hidden}ol li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 14px;background:var(--placa);border-top:1px solid var(--linha)}ol li:first-child{border:0}ol time{color:var(--fraco);font-variant-numeric:tabular-nums}ol .faixa{color:var(--faixa);font-weight:600}
+@media(max-width:620px){html{scroll-padding-top:60px}nav{background:var(--fundo)}}
+</style></head><body>
+<header><div class="topo"><h1>Rádio Concreto</h1><div class="linha"><span id="conta" class="d" role="status"></span><label>Volume <input id="vol" type="range" min="0" max="1" step=".01" value=".8"></label><button class="bt" id="para">Parar</button><button class="bt" id="copia">Copiar respostas</button></div><nav aria-label="Partes"><a href="#faixas">Faixas</a><a href="#locutor">Locutor</a><a href="#vinhetas">Vinhetas</a><a href="#propagandas">Propagandas</a><a href="#programa">Programa inteiro</a></nav></div></header>
+<main id="m"></main><div id="aviso" role="status"></div>
+<script type="application/json" id="dados">/*DADOS*/</script>
+<script>
+const D=JSON.parse(document.getElementById('dados').textContent),$=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const TOCA='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg>',PARA='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z"/></svg>';
+const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),CH='crime-radio-concreto';let R={};try{R=JSON.parse(localStorage.getItem(CH)||'{}')||{}}catch(_){}
+const guarda=()=>{try{localStorage.setItem(CH,JSON.stringify(R))}catch(_){}conta()},itens=[];
+const avisa=t=>{const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(avisa.r);avisa.r=setTimeout(()=>a.classList.remove('on'),3200)};
+function conta(){const s=itens.filter(i=>R[i.id]?.v==='sim').length,n=itens.filter(i=>R[i.id]?.v==='nao').length;$('#conta').textContent=`${s} sim, ${n} não, ${itens.length-s-n} sem resposta`}
+function voto(id,nome,cx){itens.push({id,nome});const v=el('div','v'),n=el('input');n.type='text';n.placeholder='Comentário (opcional)';n.setAttribute('aria-label','Comentário sobre '+nome);n.value=R[id]?.n||'';n.oninput=()=>{(R[id]||={}).n=n.value;guarda()};
+ for(const [k,s,l] of [['sim','✓','Sim'],['nao','✕','Não']]){const b=el('button',k,s);b.setAttribute('aria-label',l+': '+nome);b.title=l;b.setAttribute('aria-pressed',R[id]?.v===k);b.onclick=()=>{const r=R[id]||={};r.v=r.v===k?'':k;v.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.classList.contains(r.v||'-')));guarda()};v.append(b)}return[v,n]}
+function secao(id,t,d){const s=el('section');s.id=id;s.append(el('h2','',t));if(d)s.append(el('p','',d));const g=el('div','g');s.append(g);$('#m').append(s);return g}
+const som=new Audio();som.preload='none';som.volume=.8;let agora=null;
+function para(){som.pause();if(agora){agora.b.innerHTML=TOCA;agora.b.classList.remove('on');agora.b.setAttribute('aria-label','Tocar '+agora.f.titulo);agora.cx.classList.remove('vai');agora=null}}
+function erro(c){c.st.textContent='não abriu';c.st.classList.add('erro');avisa('A faixa não abriu aqui. Abra a página dela, na ficha.');para()}
+function comeca(c,pos){para();agora=c;c.res=false;c.pos=pos||0;c.st.classList.remove('erro');c.st.textContent='abrindo…';c.b.innerHTML=PARA;c.b.classList.add('on');c.b.setAttribute('aria-label','Parar '+c.f.titulo);c.cx.classList.add('vai');som.src=c.f.url;vai()}
+function vai(){som.play().catch(e=>{if(e.name==='NotAllowedError'){avisa('Toque de novo para ouvir.');para()}})}
+som.onerror=()=>{const c=agora;if(!c)return;if(!c.res){c.res=true;som.src=c.f.reserva;vai()}else erro(c)};
+som.onloadedmetadata=()=>{if(agora?.pos)som.currentTime=agora.pos};
+som.ontimeupdate=()=>{if(!agora||agora.mexe)return;agora.r.value=som.currentTime;agora.st.textContent=mm(som.currentTime)+' de '+mm(agora.f.segundos)};som.onended=para;
+let g=secao('faixas','Faixas','Dez candidatas para cinco lugares. São todas batidas, sem letra anunciada. Ninguém da equipe ouviu: se alguma tiver voz, anote. O som vem direto do Free Music Archive, então precisa de internet.');
+for(const f of D.faixas){const cx=el('div','s'),b=el('button','toca'),d=el('div');b.innerHTML=TOCA;b.setAttribute('aria-label','Tocar '+f.titulo);d.append(el('div','n',f.titulo),el('div','d',`${f.autor}, ${f.licenca}`));const[v,n]=voto(f.id,f.titulo,cx),a=el('div','anda'),r=el('input'),st=el('span','',mm(f.segundos));r.type='range';r.min=0;r.max=f.segundos;r.value=0;r.setAttribute('aria-label','Posição em '+f.titulo);const c={f,b,cx,r,st};
+ b.onclick=()=>agora===c?para():comeca(c,+r.value>=f.segundos-1?0:+r.value);r.oninput=()=>{c.mexe=true;st.textContent=mm(+r.value)+' de '+mm(f.segundos)};r.onchange=()=>{c.mexe=false;agora===c?som.currentTime=+r.value:comeca(c,+r.value)};a.append(r,st);
+ const de=el('details'),l=el('a','','página da faixa'),li=el('a','',f.licenca);l.href=f.pagina;li.href=f.licenca_url;l.target=li.target='_blank';l.rel=li.rel='noopener';const p=el('p');p.append('Licença ',li,', lida em 29/12/2026 na ',l,'. A página diz que não foi feita por IA.');de.append(el('summary','','Ficha de licença, risco '+f.risco),p,el('p','',f.nota));cx.append(b,d,v,a,el('div','d larg',f.diz),de,n);g.append(cx)}
+function texto(g,id,nome,paras,peq){const cx=el('div','s t'),[v,n]=voto(id,nome);cx.append(el('div','n',nome),v);const w=el('div','larg');for(const[a,b]of paras){const p=el('p','fala');if(a)p.append(el('b','',a+' '));p.append(b);w.append(p)}cx.append(w);if(peq)cx.append(el('div','d larg',peq));cx.append(n);g.append(cx)}
+const P=D.p,L=P.locutor;g=secao('locutor','Locutor','Só texto. Nada foi gravado.');texto(g,'locutor-ademir',L.nome,[['',L.quem],['Voz:',L.voz]],'Nunca: '+L.nunca);
+g=secao('vinhetas','Vinhetas');for(const v of P.vinhetas)texto(g,v.id,v.nome,[['','“'+v.texto+'”']],`${v.seg} s. ${v.tom} ${v.som}`);
+g=secao('propagandas','Propagandas','Marcas que já existem no jogo.');for(const v of P.propagandas)texto(g,v.id,v.nome,v.falas.map(([a,b])=>[a+':',b]),`${v.seg} s. ${v.som}`);
+g=secao('programa',`Programa inteiro, ${mm(D.total)}`,'Uma ordem possível, com cinco das dez. Se você reprovar uma, outra entra no lugar. O tempo das falas é estimado. O que está entre chaves muda conforme o jogo.');const ol=el('ol');for(const x of D.linha){const li=el('li');li.append(el('time','',mm(x.t)),el('span',x.tipo==='faixa'?'faixa':'',x.texto));ol.append(li)}g.replaceWith(ol);
+$('#vol').oninput=e=>som.volume=+e.target.value;$('#para').onclick=para;
+$('#copia').onclick=async()=>{const q=k=>itens.filter(i=>(R[i.id]?.v||'')===k).map(i=>`- ${i.nome}${R[i.id]?.n?.trim()?': '+R[i.id].n.trim():''}`).join('\n')||'nenhum',t=`Respostas da Rádio Concreto\nSim:\n${q('sim')}\nNão:\n${q('nao')}\nSem resposta:\n${q('')}`;try{await navigator.clipboard.writeText(t);avisa('Copiado. Cole na conversa com o Claude da música.')}catch(_){prompt('Copie o texto:',t)}};
+conta();
+</script></body></html>

@@ -1,0 +1,11 @@
+# At Stake
+- Autor: Ketsa
+- Licença: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Escrito na página: "is licensed under a Attribution 4.0 International License"
+- Página: https://freemusicarchive.org/music/Ketsa/boom-bap-bop/at-stake/
+- Conferido em: 2026-12-29
+- Feita por IA, segundo a página: não
+- Duração: 3:04
+- Crédito no jogo: At Stake, Ketsa.uk, CC BY 4.0, com o endereço da página. Avisar se a faixa foi cortada ou editada.
+- Risco de sample: baixo. O autor pede o crédito escrito como Ketsa.uk nas outras faixas do disco.
+- Ouvida por nós: não

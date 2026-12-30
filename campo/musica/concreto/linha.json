@@ -1,0 +1,132 @@
+{
+ "total_s": 1199,
+ "aviso": "Tempo de fala estimado a 2,3 palavras por segundo; nada gravado.",
+ "linha": [
+  {
+   "t": 0,
+   "seg": 8,
+   "tipo": "peça",
+   "id": "vinheta-1",
+   "texto": "Vinheta 1, abertura"
+  },
+  {
+   "t": 8,
+   "seg": 18,
+   "tipo": "fala",
+   "id": "fala-1",
+   "texto": "São {hora} em São Paulo. Aqui é o Ademir. Quem me conhece de antigamente me chama de Fita, e quem me conhece de antigamente tá ficando pouco. Vinte minutos de Lado B. Começa com Ketsa.",
+   "sobre": "dope-beatz"
+  },
+  {
+   "t": 14,
+   "seg": 194,
+   "tipo": "faixa",
+   "id": "dope-beatz",
+   "texto": "Dope Beatz, Ketsa"
+  },
+  {
+   "t": 208,
+   "seg": 32,
+   "tipo": "fala",
+   "id": "fala-2",
+   "texto": "Eu vendia fita na porta do baile. Gravava em casa, uma por uma, no tempo da música mesmo, porque não tinha outro jeito. Sessenta minutos de fita, sessenta minutos sentado. Uma vez um rapaz voltou e reclamou que no meio da música dava pra ouvir minha mãe chamando pra jantar. Eu falei: devolvo o dinheiro. Ele falou: não, eu quero outra igual. {pausa} Ketsa de novo. Essa chama On Dat Road.",
+   "sobre": null
+  },
+  {
+   "t": 240,
+   "seg": 187,
+   "tipo": "faixa",
+   "id": "on-dat-road",
+   "texto": "On Dat Road, Ketsa"
+  },
+  {
+   "t": 427,
+   "seg": 27,
+   "tipo": "fala",
+   "id": "fala-transito",
+   "texto": "Me ligou agora um motorista de ônibus. Não vou dizer a linha, que ele pediu. Falou que gosta de pegar todo farol fechado quando a música é boa, e que hoje pegou seis. Então, se você tá no ponto, olhando pra esquina, achando que o problema é trânsito: não é trânsito. É culpa minha. {pausa} Ele já tá chegando.",
+   "sobre": null
+  },
+  {
+   "t": 454,
+   "seg": 8,
+   "tipo": "peça",
+   "id": "vinheta-1",
+   "texto": "Vinheta 1, abertura"
+  },
+  {
+   "t": 462,
+   "seg": 30,
+   "tipo": "peça",
+   "id": "propaganda-ferro-velho",
+   "texto": "Propaganda, Academia Ferro Velho"
+  },
+  {
+   "t": 492,
+   "seg": 13,
+   "tipo": "fala",
+   "id": "fala-3",
+   "texto": "O Marcão paga em dia. Isso eu falo de graça. {tempo} Agora baixa um pouco, que tem criança voltando da escola. Holizna, Kids.",
+   "sobre": "kids"
+  },
+  {
+   "t": 493,
+   "seg": 194,
+   "tipo": "faixa",
+   "id": "kids",
+   "texto": "Kids, HoliznaCC0"
+  },
+  {
+   "t": 687,
+   "seg": 28,
+   "tipo": "fala",
+   "id": "fala-4",
+   "texto": "Tem uma barbearia aqui na rua de baixo que não tem relógio. O dono tirou. Eu perguntei por quê. Ele falou que o freguês olhava a hora, ficava com pressa, mexia a cabeça, e aí saía torto e a culpa era dele. Sem relógio, ninguém sai torto. {pausa} Eu fui cortar o cabelo às três. Saí de noite. Tava reto. Agora, Beat Mekanik.",
+   "sobre": null
+  },
+  {
+   "t": 715,
+   "seg": 181,
+   "tipo": "faixa",
+   "id": "sick-af-2",
+   "texto": "Sick AF 2, JMHBM (Beat Mekanik)"
+  },
+  {
+   "t": 896,
+   "seg": 41,
+   "tipo": "fala",
+   "id": "fala-laje",
+   "texto": "Eu bati muita laje nessa cidade. Laje se bate de uma vez. Começou, não para, porque se para ela emenda, e emenda vaza. Então vinha o bairro inteiro: um na lata, um na enxada, um só pra dizer que tava errado. {pausa} Teve uma que a gente terminou já de noite, com farol de carro aceso pra enxergar. E o rádio desse carro tava ligado. Eu lembro da música e não lembro de quem era a casa. {pausa} Outro dia passei na frente. Tem três andares em cima. Não vazou.",
+   "sobre": null
+  },
+  {
+   "t": 937,
+   "seg": 28,
+   "tipo": "peça",
+   "id": "propaganda-madrugadeiro",
+   "texto": "Propaganda, Café Madrugadeiro"
+  },
+  {
+   "t": 965,
+   "seg": 34,
+   "tipo": "fala",
+   "id": "fala-5",
+   "texto": "Recado que chegou aqui. A Dalva, do Grajaú, pede pra avisar o Wilson que a chave tá com a vizinha. Wilson, a chave tá com a vizinha. {pausa} Semana que vem eu trago a fita com a minha mãe chamando. Achei no fundo de uma caixa, e o gravador ainda puxa. Escutei uma vez só. A janta era sopa. {pausa} Pra fechar, Ketsa. Quem tá no volante, vai devagar. Quem tá chegando, boa noite.",
+   "sobre": null
+  },
+  {
+   "t": 999,
+   "seg": 194,
+   "tipo": "faixa",
+   "id": "who-da-illest",
+   "texto": "Who da Illest, Ketsa"
+  },
+  {
+   "t": 1193,
+   "seg": 6,
+   "tipo": "peça",
+   "id": "vinheta-2",
+   "texto": "Vinheta 2, passagem"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# Sick AF 2
+- Autor: JMHBM (Beat Mekanik)
+- Licença: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Escrito na página: "is licensed under a Attribution 4.0 International License"
+- Página: https://freemusicarchive.org/music/beat-mekanik/single/sick-af-2
+- Conferido em: 2026-12-29
+- Feita por IA, segundo a página: não
+- Duração: 3:01
+- Crédito no jogo: Sick AF 2, JMHBM (Beat Mekanik), CC BY 4.0, com o endereço da página. Avisar se a faixa foi cortada ou editada.
+- Risco de sample: médio. A página não fala de sample. O mesmo autor usa sample em outra faixa e publicou um remix de música famosa: perguntar a ele antes de pôr no jogo.
+- Ouvida por nós: não

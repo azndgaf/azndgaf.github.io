@@ -1,0 +1,176 @@
+{
+ "radio": "Concreto",
+ "programa": "Lado B",
+ "locutor": {
+  "nome": "Ademir, o Fita",
+  "quem": "61 anos, Zona Leste. Ganhou o apelido vendendo fita gravada em porta de baile. Trabalhou em obra de dia e tocou de noite por vinte anos. Hoje abre a rádio às seis da tarde.",
+  "voz": "Grave, gasta, sem pressa. Fala perto do microfone e deixa silêncio. Paulistano de bairro, sem gíria de gente nova.",
+  "faz": "Conta história curta, de gente comum. Dá o nome de quem fez a música. Nunca grita, nunca faz voz de comercial, nunca elogia crime.",
+  "nunca": "Cita pessoa, grupo ou música de verdade além dos autores tocados. Fala de facção. Ri de alguém pelo que a pessoa é."
+ },
+ "vinhetas": [
+  {
+   "id": "vinheta-1",
+   "nome": "Vinheta 1, abertura",
+   "seg": 8,
+   "texto": "Concreto. A rádio.",
+   "tom": "Duas palavras, com um segundo entre elas.",
+   "som": "Betoneira girando ao longe, vira batida de bumbo e caixa. Para seco."
+  },
+  {
+   "id": "vinheta-2",
+   "nome": "Vinheta 2, passagem",
+   "seg": 6,
+   "texto": "Tá alto? Então tá certo. Concreto.",
+   "tom": "Fala de quem está do lado, no carro.",
+   "som": "Botão de volume girando, grave entrando, porta de carro velho."
+  },
+  {
+   "id": "vinheta-3",
+   "nome": "Vinheta 3, madrugada",
+   "seg": 8,
+   "texto": "Todo mundo dormiu. A gente não. Concreto.",
+   "tom": "Quase cochicho.",
+   "som": "Rua molhada, portão de ferro, um acorde só. Só toca depois da meia-noite."
+  }
+ ],
+ "propagandas": [
+  {
+   "id": "propaganda-ferro-velho",
+   "nome": "Propaganda, Academia Ferro Velho",
+   "marca": "ferro-velho",
+   "seg": 30,
+   "falas": [
+    [
+     "Marcão",
+     "Aqui é o Marcão, da Academia Ferro Velho. Perguntaram se tem ar-condicionado. Tem porta."
+    ],
+    [
+     "Marcão",
+     "Tem anilha, tem barra, tem banco. Espelho tem um. Quem quiser, espera a vez."
+    ],
+    [
+     "Cliente",
+     "Marcão, cadê a de vinte?"
+    ],
+    [
+     "Marcão",
+     "Onde você largou! ... Primeira semana você não paga. Na segunda você não levanta o braço. Na terceira você volta."
+    ],
+    [
+     "Marcão",
+     "Academia Ferro Velho. Desde oitenta e dois no mesmo lugar, com os mesmos pesos."
+    ]
+   ],
+   "som": "Gravado no salão, com eco e ferro batendo. Marcão não é ator e lê mal."
+  },
+  {
+   "id": "propaganda-madrugadeiro",
+   "nome": "Propaganda, Café Madrugadeiro",
+   "marca": "madrugadeiro",
+   "seg": 28,
+   "falas": [
+    [
+     "Mulher",
+     "Quatro e dez. O primeiro ônibus passa quatro e trinta e cinco."
+    ],
+    [
+     "Mulher",
+     "Dá tempo de um café. Não dá tempo de dois."
+    ],
+    [
+     "Mulher",
+     "Eu faço forte, que é pra valer pelos dois."
+    ],
+    [
+     "Locutora",
+     "Madrugadeiro. Torrado e moído em São Paulo desde mil novecentos e quarenta e oito."
+    ],
+    [
+     "Mulher",
+     "Quatro e trinta e um. Tchau, Bento. Tem na garrafa."
+    ]
+   ],
+   "som": "Cozinha quieta: água, colher, cachorro longe, ônibus chegando no fim. Sem música."
+  }
+ ],
+ "ordem": [
+  {
+   "t": "vinheta-1"
+  },
+  {
+   "t": "fala",
+   "id": "fala-1",
+   "sobre": "dope-beatz",
+   "texto": "São {hora} em São Paulo. Aqui é o Ademir. Quem me conhece de antigamente me chama de Fita, e quem me conhece de antigamente tá ficando pouco. Vinte minutos de Lado B. Começa com Ketsa."
+  },
+  {
+   "t": "faixa",
+   "id": "dope-beatz"
+  },
+  {
+   "t": "fala",
+   "id": "fala-2",
+   "texto": "Eu vendia fita na porta do baile. Gravava em casa, uma por uma, no tempo da música mesmo, porque não tinha outro jeito. Sessenta minutos de fita, sessenta minutos sentado. Uma vez um rapaz voltou e reclamou que no meio da música dava pra ouvir minha mãe chamando pra jantar. Eu falei: devolvo o dinheiro. Ele falou: não, eu quero outra igual. {pausa} Ketsa de novo. Essa chama On Dat Road."
+  },
+  {
+   "t": "faixa",
+   "id": "on-dat-road"
+  },
+  {
+   "t": "fala",
+   "id": "fala-transito",
+   "texto": "Me ligou agora um motorista de ônibus. Não vou dizer a linha, que ele pediu. Falou que gosta de pegar todo farol fechado quando a música é boa, e que hoje pegou seis. Então, se você tá no ponto, olhando pra esquina, achando que o problema é trânsito: não é trânsito. É culpa minha. {pausa} Ele já tá chegando."
+  },
+  {
+   "t": "vinheta-1"
+  },
+  {
+   "t": "propaganda-ferro-velho"
+  },
+  {
+   "t": "fala",
+   "id": "fala-3",
+   "sobre": "kids",
+   "texto": "O Marcão paga em dia. Isso eu falo de graça. {tempo} Agora baixa um pouco, que tem criança voltando da escola. Holizna, Kids."
+  },
+  {
+   "t": "faixa",
+   "id": "kids"
+  },
+  {
+   "t": "fala",
+   "id": "fala-4",
+   "texto": "Tem uma barbearia aqui na rua de baixo que não tem relógio. O dono tirou. Eu perguntei por quê. Ele falou que o freguês olhava a hora, ficava com pressa, mexia a cabeça, e aí saía torto e a culpa era dele. Sem relógio, ninguém sai torto. {pausa} Eu fui cortar o cabelo às três. Saí de noite. Tava reto. Agora, Beat Mekanik."
+  },
+  {
+   "t": "faixa",
+   "id": "sick-af-2"
+  },
+  {
+   "t": "fala",
+   "id": "fala-laje",
+   "texto": "Eu bati muita laje nessa cidade. Laje se bate de uma vez. Começou, não para, porque se para ela emenda, e emenda vaza. Então vinha o bairro inteiro: um na lata, um na enxada, um só pra dizer que tava errado. {pausa} Teve uma que a gente terminou já de noite, com farol de carro aceso pra enxergar. E o rádio desse carro tava ligado. Eu lembro da música e não lembro de quem era a casa. {pausa} Outro dia passei na frente. Tem três andares em cima. Não vazou."
+  },
+  {
+   "t": "propaganda-madrugadeiro"
+  },
+  {
+   "t": "fala",
+   "id": "fala-5",
+   "texto": "Recado que chegou aqui. A Dalva, do Grajaú, pede pra avisar o Wilson que a chave tá com a vizinha. Wilson, a chave tá com a vizinha. {pausa} Semana que vem eu trago a fita com a minha mãe chamando. Achei no fundo de uma caixa, e o gravador ainda puxa. Escutei uma vez só. A janta era sopa. {pausa} Pra fechar, Ketsa. Quem tá no volante, vai devagar. Quem tá chegando, boa noite."
+  },
+  {
+   "t": "faixa",
+   "id": "who-da-illest"
+  },
+  {
+   "t": "vinheta-2"
+  }
+ ],
+ "variaveis": {
+  "{hora}": "Hora do jogo por extenso, gravada à parte. O programa entra a partir das 18h; antes disso, usar outra abertura.",
+  "{tempo}": "Uma destas, conforme a previsão do jogo. Chuva: \"Vai chover. Tira a roupa do varal.\" Frio: \"Esfriou. Leva blusa, depois reclama do peso.\" Calor: \"Calor. Garrafa d'água, e paciência com os outros.\" Seco: \"Tempo seco. Garganta também.\"",
+  "{pausa}": "Silêncio de um a dois segundos. É do personagem, não cortar."
+ }
+}

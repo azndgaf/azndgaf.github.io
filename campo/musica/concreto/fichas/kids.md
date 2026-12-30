@@ -1,0 +1,11 @@
+# Kids
+- Autor: HoliznaCC0
+- Licença: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Escrito na página: "is licensed under a CC0 1.0 Universal License"
+- Página: https://freemusicarchive.org/music/holiznacc0/spring-at-last-lofi-tape/kids/
+- Conferido em: 2026-12-29
+- Feita por IA, segundo a página: não
+- Duração: 3:14
+- Crédito no jogo: Kids, HoliznaCC0 (não é obrigatório), CC0 1.0, com o endereço da página. Avisar se a faixa foi cortada ou editada.
+- Risco de sample: médio. O autor usa sample que diz ser de domínio público em outra série; aqui a página não diz. O risco de lo-fi é soar como fundo de vídeo.
+- Ouvida por nós: não
