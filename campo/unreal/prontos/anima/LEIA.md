@@ -1,4 +1,6 @@
 # Os dois, parados e andando
+
+**30/12, 02h11: o método mudou.** O que está abaixo fica só como medida. O caminho agora é captura de gente de verdade: `CAPTURA.md` (o que usar e como levar) e `ROTEIRO-12-GESTOS.md` (o que filmar).
 `anima-ele.glb` e `anima-ela.glb`: oito clipes cada um, já no corpo certo, com os ossos no nome dos do MetaHuman. **Feito e provado fora da Unreal.** Movimento todo escrito por nós, em conta; sem captura de ninguém.
 **Antes de ligar, leia `LEVAR-SEM-ESTICAR.md`:** é o que mantém o braço do tamanho certo.
 

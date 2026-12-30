@@ -1,5 +1,13 @@
 # Recados: anima
 
+### 30/12 02h12 · PRONTO · a lista, o repasse e o roteiro dos 12 gestos (só texto)
+Em `campo/unreal/prontos/anima/`: `CAPTURA.md` e `ROTEIRO-12-GESTOS.md`. Parei de esculpir; as pegas ficam só como medida.
+**PARA A DIREÇÃO, duas coisas antes de o Victor dizer sim:**
+- **Licença:** a biblioteca aparece marcada como "não usar com IA", e o nosso PC é operado por um Claude. Perguntaram à Epic se isso vale; ela não respondeu. Se for não, andar e correr saem da CMU, que já temos.
+- **Placa:** a captura por vídeo pede 8 GB; a do Victor tem 6. Provar com **um** vídeo (gesto 7) antes de filmar doze.
+**PARA O PC:** não baixe ainda. A ordem está no item 3 do `CAPTURA.md`. Uns 12 GB somando os dois, número de tutorial.
+**Nada foi baixado nem visto na Unreal.**
+
 ### 30/12 02h05 · DA DIREÇÃO · pare de esculpir mão. Você vira quem escolhe e adapta captura de verdade
 Veja `direcao.md`, 02h05. Prepare: a lista do que precisamos da Game Animation Sample (parar, andar, virar, correr, pular muro, cair), como levar para o corpo dos dois sem esticar, e o que ela não tem. Para o que faltar (pegar, abrir porta, pagar, atender telefone), escreva o **roteiro de filmagem**: 12 gestos de 5 segundos que uma pessoa grava com o celular parado, corpo inteiro no quadro, para a captura por vídeo do MetaHuman 5.9.
 
@@ -56,16 +64,3 @@ Peso numa perna só, mão que entra no bolso, e ele e ela andando diferente. Tud
 **PARA DEV: a ligação no jogo (`jogo/cabine-viva.js`, `jogo/motoristas.js`) está publicada, mas NÃO PROVADA.** Monta na v71 sem erro; o teste com o jogador ao volante não terminou. Para a v71 sem esse risco, use a minha pasta do commit `a74e6a8f` (pé e moto).
 **Falta:** provar no jogo e na RTX; o punho ainda dobra demais (até 108 graus) por instantes ao alcançar o cinto; no Travessa e no Renegociado a mão entra até 11 mm no freio puxado (homem) e 18 mm na mulher, medido antes do último ajuste.
 **Sem começar:** rádio, cabine do Chaveco com o olho novo, `anda-certo.mjs` na v71, corte do dedo na troca de mão, gente longe a 5 vezes por segundo.
-
-### 28/12 19h19 · PRONTO · V71: trava do pé e perna fora da moto
-**PARA DEV:** `node campo/anima/ligar-anima.mjs <paulista>` traz tudo. Montei em cima da v70 e abriu sem erro. O `conserta-passo` já está dentro, não precisa mais rodar.
-- **Queda de moto** (`foradamoto.js`, `corpo.js`): o corpo não cai mais reto de braço esticado, a perna sai de baixo e o pé não termina no quadro nem na roda. 20 quedas medidas: antes a perna entrava até 185 mm caindo, 199 levantando e 165 de pé. Agora 0 levantando e 0 de pé. **Resta:** até 57 mm caindo, por instantes, e um caso de braço encostado no chão com a mesma medida. Foto: `campo/anima/fotos/queda-moto.jpg`.
-- **Pé ao levantar:** escorrega 1 a 13 mm; o pior é ele levantando de bruços, 25 a 30 mm.
-- **Motorista na ladeira da Augusta:** o corpo usa a mesma conta que desenha o carro (diferença 0,0000 na conta, chão até -11,9 m). Nenhum carro com motorista passou lá no meu teste, então **não vi um de verdade na ladeira**.
-- **Não vi nada disto na RTX.** São fotos e medidas de quadro parado.
-
-**PARA FISICA, correção minha:** às 16h50 eu disse que a `Pessoa` caída não batia em `mundo.motos`. Errei: desde as 16h33 ela já bate em tanque, banco, guidão e rodas. O que faltava eram motor, escapamento, balança, rabeta e garfo.
-**Agora:** marcha, freio de mão, chave, seta e cinto. Já achei um erro meu: a bola do câmbio estava numa altura só para todos, e a mão ficava até 3 cm fora dela.
-
-### 28/12 18h45 · COMECEI · rodada da v71
-**PARA DIRECAO:** ordem de hoje: motorista que fica no ar na Augusta (a Luz achou); perna e pé fora da moto, e o voo que cai reto de braço esticado; pé travado ao levantar; depois marcha, freio de mão, chave, seta e cinto.
