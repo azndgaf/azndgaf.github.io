@@ -1,0 +1,69 @@
+{
+ "leia": "Um lugar só para o nome que o jogador lê. nota: vermelho, amarelo, verde, ou sem_busca. 'Não achei' não é prova de que não existe. id técnico não muda.",
+ "buscado_em": "2026-12-30",
+ "inpi": "não consultado",
+ "nomes": [
+  {
+   "id": "palmeiral",
+   "nome": "Palmeiral",
+   "ramo": "conjunto e estação",
+   "nota": "vermelho",
+   "quem_decide": "Victor",
+   "achei": "o Victor encontrou condomínio com o nome",
+   "opcoes": [
+    {
+     "id": "curiango",
+     "nome": "Curiango",
+     "de_onde": "Pássaro da noite, que canta no chão da estradinha",
+     "apelido": "o Curi",
+     "busca": "não achei condomínio, conjunto, bairro ou estação com o nome"
+    },
+    {
+     "id": "sete-varais",
+     "nome": "Sete Varais",
+     "de_onde": "O que se vê da linha do trem: roupa de sete janelas",
+     "apelido": "os Varais",
+     "busca": "não achei nada com o nome; perto disso só há Sete Praias, bairro da zona sul"
+    },
+    {
+     "id": "mutamba",
+     "nome": "Mutamba",
+     "de_onde": "Árvore de mato ralo, dessas que nascem sozinhas no barranco",
+     "apelido": "a Mutamba",
+     "busca": "não achei condomínio, conjunto, bairro ou estação com o nome"
+    },
+    {
+     "id": "marimbondo",
+     "nome": "Marimbondo",
+     "de_onde": "A casa cheia de portinha: mexeu com um, saem todos",
+     "apelido": "o Marimba",
+     "busca": "não achei condomínio, conjunto, bairro ou estação com o nome na capital"
+    },
+    {
+     "id": "tapereba",
+     "nome": "Taperebá",
+     "de_onde": "A fruta que o Sudeste chama de cajá, trazida por quem veio do Norte",
+     "apelido": "o Tapera",
+     "busca": "não achei com o nome; achei Residencial Taperaçu, em Artur Alvim, que só soa parecido"
+    },
+    {
+     "id": "sambura",
+     "nome": "Samburá",
+     "de_onde": "O cesto do pescador, por causa da represa",
+     "apelido": "o Samba",
+     "busca": "achei um Edifício Samburá em Santos, fora da Grande São Paulo; nada na capital"
+    }
+   ],
+   "descartados": [
+    {
+     "nome": "Candeeiro",
+     "por": "existe Residencial Candeeiro, Tremembé, São Paulo"
+    },
+    {
+     "nome": "Lua Cheia",
+     "por": "existe Edifício Lua Cheia, São Bernardo do Campo"
+    }
+   ]
+  }
+ ]
+}

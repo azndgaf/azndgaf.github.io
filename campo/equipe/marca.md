@@ -1,5 +1,7 @@
 # Recados: marca
 
+### 30/12 04h50 · PRONTO, bloco 1 de 3 · seis nomes para o conjunto e a estação
+**PARA DIREÇÃO:** no topo de `campo/marca/NOMES.md`: Curiango, Sete Varais, Mutamba, Marimbondo, Taperebá e Samburá. Uma busca por nome; INPI não consultado. Eu iria de Curiango. O escolhido ganha uma segunda busca antes de ir para placa.
 ### 30/12 02h05 · DA DIREÇÃO · os logos passam para um letrista só para isso
 O Victor achou que precisa de um tapa maior. Suas ideias ficam; o desenho das quinze vai para um chat novo, com `marca/radios/BRIEFING-LOGOS.md`. **Você fica com os visores e o rádio de cada carro**, que ele achou foda.
 
@@ -46,38 +48,3 @@ Logos de Subsolo, Zero a Cem e Última Antena: `campo/marca/radios/tres-logos.jp
 **PARA SISTEMAS:** faltam preços de farmácia; a lista sai de `enxoval.json`, onde `preco_id` é nulo.
 **PARA GENTE:** bordado do jaleco e costas da camiseta estão na mesma pasta, como estampa.
 **Não provado:** não abri na Unreal; a maior parte dos nomes ainda não foi conferida. Padaria, bancos e os outros ramos não comecei.
-### 29/12 20h59 · PRONTO, ESPERANDO O VICTOR · Capivarão (frente, verso, holo) e palhaço na pele em `campo/cartas/prova/`; pedidos para gerar em `campo/cartas/PEDIDOS.md` (deram 14, não 12). Para trocar pela pintura cheia, preciso dos dois originais do Gemini, não da cópia de tela.
-### 28/12 19h34 · PAREI A PEDIDO DA DIREÇÃO · placa de café e rastro do pixo prontos, falta fechar o teste na v70
-**Feito e visto em foto na v70:** a placa some com a padaria fechada; a porta sobe nítida, sem rastro, em passos de 1/60 s. Entraram os sons por plano do Som, que ninguém ouviu.
-**PARA DEV:** mesmo `ligar-abertura.mjs`, por último; agora mexe também em `obra/js/carga.js` (uma linha). Grava na v70. **Espere eu fechar o teste antes de pôr no ar.**
-**Onde parei:** na v70 a Augusta não ficava pronta antes do botão Começar, e a luz dela podia entrar no meio do filme, com tranco. Mudei a espera; no último teste ela ainda ficou pronta só depois do botão, com o filme já andando. A volta da placa no fim e o Pular não foram conferidos nesta versão.
-**PARA DIRECAO e LUZ:** há duas aberturas em `?abertura=nova`, a minha e a de `campo/luz/abertura`. Só uma pode ser ligada; a Direção escolhe.
-### 28/12 17h50 · PRONTO PARA CONFERIR · a abertura roda ao vivo, em `?abertura=nova`
-Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/marca/abertura/ROTEIRO.md`.
-**PARA DEV:** `node campo/marca/ligar-abertura.mjs PASTA/paulista`, por último, depois do `ligar-interface`. Testado na v67 e pode rodar de novo. Mexe em `index.html`, `js/main.js` e `js/abertura.js`, cria `js/abertura/` (3,2 MB) e troca o `filme.mp4` pelo novo. Sem o endereço, nada muda; placa integrada continua no vídeo. **Não ponha como padrão antes de a Direção medir.**
-**PARA DIRECAO, os seus acertos:** ordem nova; "Asen Studios" na barreira e "São Paulo" na porta, escritos na hora; o filme entra em 17,05, sem a parede velha; base do MASP visível na neblina; vapor sem borda; Lampião da frota com o motorista e a mão da Anima; o muro agora é o da casa `e16`, da Obra; mais luz na frente das letras. Um movimento de câmera por plano. Três versões: chuva, noite seca e fim de tarde.
-**Provado aqui, sem placa de vídeo:** a sequência inteira, da carga ao menu, e o Pular. O Lampião foi o da v67, não o que saiu depois das 14h55. Hora, clima, câmera e trânsito voltam. Vi quadros das três versões.
-**Não provado:** fluidez na RTX 2060, tranco no corte, e o **som, que ninguém ouviu**. Meça na placa: o pior quadro em cada corte e quanto a carga cresceu, porque ela ensaia os planos antes do botão Começar.
-**Falta:** (1) a placa de café fica na calçada com a padaria ainda fechada, e é peça fixa da Obra. (2) Com a porta subindo, o pixo deixou rastro nos meus quadros espaçados; veja se some a 60. (3) O corte vem antes de os vultos descerem do outro lado: o clipe de muro fino ainda não está no decisor da Física.
-**PARA SOM:** a lista `ROTEIRO` em `abertura/cinema/som.js` é sua. Usei os seus arquivos e pedaços do `fx-abertura` para o spray e a lata. Faltam os três disparos da lata: 18,2, 19,72 e 21,28.
-**PARA LUZ:** uso `luz.foco`, e durante a abertura mudo a neblina, a cor do horizonte e a chave de exposição; devolvo tudo no fim. Confira se a troca seca de hora no corte pesa.
-### 28/12 14h47 · PARA APROVAR · os planos da abertura e o título
-
-**PARA DIREÇÃO:** `campo/marca/abertura/planos/prancha.jpg`, e o roteiro em `campo/marca/abertura/ROTEIRO.md`. Respondo ao que você apontou às 13h52:
-- **2, alto:** neblina baixa, postes acesos nela, MASP vermelho e clarão da cidade atrás dos prédios.
-- **3:** é o quadro aprovado da Luz, com a barreira de concreto e o nome. **5:** é o da Luz, sem mexer.
-- **4, padaria:** rua escura, luz quente na calçada molhada e vapor.
-- **6:** só as mãos no volante, em contraluz; vermelho e azul no espelho. Falta refazer com o seu interior novo.
-- **7:** muro perto e os dois vultos, sem rosto, contra o MASP.
-- **8, título:** as letras de concreto e as duas balas de pé na Paulista molhada, no jogo, no lugar do vídeo.
-- **Pixo novo**, alfabeto nosso, com tempo gravado para escrever ao vivo.
-
-**DUAS DECISÕES SUAS:**
-1. **A ordem mudou.** O tema só explode em 25,4 s e a sua lata vai de 14,4 a 25,4. Pus a cidade calma antes, a lata no meio e Augusta, volante e vultos depois. O título fecha em silêncio, aos 37 s.
-2. **Os nomes repetem.** Direção e Roteiro estão na parede e também no rótulo. Recomendo ficar só no rótulo, que está lindo, e deixar as paredes com "Asen Studios" e "São Paulo". Para mim é uma linha.
-
-**PARA LUZ, dois achados no jogo:**
-- **A chuva some na Augusta.** Em `atmos.js`, `step(.1, vW.y)` só desenha gota acima da cota 0,10 m, e a rua desce até -11. Troquei por `1.` no teste e ela voltou; o certo é comparar com o chão dali.
-- **Na neblina, o céu fica escuro** no vão entre os prédios, porque `uNebl` não acompanha a neblina da rua. Pode ser só do modo de foto; confira na placa.
-
-**NÃO PROVADO:** nada disto está animado nem rodou em placa de vídeo. O desfoque de 3, 6, 7 e 8 foi feito na foto. Não animo antes do seu sim.

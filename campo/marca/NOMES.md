@@ -1,5 +1,27 @@
 # Nomes: o fiscal (Diretor de marcas)
 
+## Resumo de 30/12
+
+### 1. Conjunto e estação: o Victor escolhe
+Soa como Conjunto X e Estação X. Uma busca na web por nome, INPI não consultado.
+
+| Nome | De onde vem | Apelido | O que a busca deu |
+|---|---|---|---|
+| **Curiango** | Pássaro da noite, que canta no chão da estradinha | o Curi | não achei condomínio, conjunto, bairro ou estação com o nome |
+| **Sete Varais** | O que se vê da linha do trem: roupa de sete janelas | os Varais | não achei nada com o nome; perto disso só há Sete Praias, bairro da zona sul |
+| **Mutamba** | Árvore de mato ralo, dessas que nascem sozinhas no barranco | a Mutamba | não achei condomínio, conjunto, bairro ou estação com o nome |
+| **Marimbondo** | A casa cheia de portinha: mexeu com um, saem todos | o Marimba | não achei condomínio, conjunto, bairro ou estação com o nome na capital |
+| **Taperebá** | A fruta que o Sudeste chama de cajá, trazida por quem veio do Norte | o Tapera | não achei com o nome; achei Residencial Taperaçu, em Artur Alvim, que só soa parecido |
+| **Samburá** | O cesto do pescador, por causa da represa | o Samba | achei um Edifício Samburá em Santos, fora da Grande São Paulo; nada na capital |
+
+**Eu iria de Curiango:** curto, tem cara de placa de 1978, e o bicho é da noite, como o jogo. Segundo: Sete Varais, que já é título de música.
+**Caíram na busca:** Candeeiro (há um residencial no Tremembé) e Lua Cheia (há um edifício em São Bernardo).
+**Falta:** depois da escolha, uma segunda busca só do nome escolhido, incluindo rua e loteamento.
+
+<!--2-->
+
+---
+
 Victor, 30/12, 04h47: **"já existe condomínio Palmeiral, vamos ter que mudar de nome"** e **"vai ter que ter alguém pra pesquisar o nome de tudo e ir mudando"**. Esse alguém é você, de agora em diante. **Nome novo nenhum entra no jogo sem passar por aqui.**
 
 ## 1. Listar tudo
