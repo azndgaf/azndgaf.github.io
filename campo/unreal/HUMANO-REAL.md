@@ -94,6 +94,15 @@ Em pé, a respiração mexe tronco e pernas perto de **meio grau**, e o corpo co
 4. **Linha da testa e fio solto:** Cabeleireiro, depois de segunda.
 5. **Sorriso, piscada e olhar:** quem vier para o rosto.
 
+## 6d. Terceira rodada
+- **Boca em português:** há um estudo da Unicamp com 34 formas de boca que mudam conforme o som vizinho (Costa e De Martino, 2013). **P, B e M sempre fecham o lábio; F e V encostam o dente no lábio.** Som de bico começa antes e termina depois.
+- **Choro:** o queixo treme e o canto da boca desce por músculos quase impossíveis de controlar (Scientific American). O nariz corre junto, porque a lágrima desce por dentro. Quem segura o choro treme o queixo primeiro.
+- **Arrepio:** aparece mais no antebraço e é lento: uns 5 s para subir, 10 para sumir (PeerJ 5292; Genebra, 2016). Frio, medo, música.
+- **Tatuagem:** tinta entre 1 e 4 mm dentro da pele; com os anos a borda borra, porque células carregam a tinta (Dermatology Times). A nossa fica **por baixo** do brilho e do poro, e tem idade.
+- **Cicatriz:** nasce rosa ou vermelha, leva um ano ou mais para clarear; em pele escura costuma ficar mais escura; não bronzeia (Springer; Cleveland Clinic; NI Direct).
+- **Dente:** a cor vem de dentro, o esmalte é meio transparente e azulado na ponta; escurece e amarela com a idade (PMC2525795; Eur. J. Dent., 2017). Dente branco puro e igual reprova.
+- **Ferida:** pancada deixa fio de tecido, borda irregular e pouco sangue, menos no couro cabeludo e na boca; lâmina tem borda limpa e sangra muito (RCEM Learning).
+
 ## 7. A lista de reprovação, rosto inteiro
 Qualquer "sim" volta: olho seco ou parado; branco do olho branco puro; os dois lados iguais; pele de uma cor só; cabelo que nasce em linha; sobrancelha pintada; boca sem umidade; pescoço de outra cor; gola que não encosta; ombro que não sobe com o braço; dedos em placa; respiração que não se vê.
 

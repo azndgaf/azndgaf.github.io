@@ -1,5 +1,8 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+## Versão 6 (30/12, 17h40): o corpo aprendeu com os vídeos
+Veja `../VIDEOS-VISTOS.md`. Quem leva na perna inclina, olha para a ferida, põe a mão nela e abre o outro braço para equilibrar. Segura o ferimento por 9 a 21 s, não 3. Perdendo sangue, fica tonto e balança antes de cair. Quem cai de costas ainda vivo senta primeiro.
+
 ## Versão 5 (30/12, 17h): o esqueleto. O Victor achou "meio estranho", e estava
 **O que estava errado:** a cintura girava como parafuso, a perna abria demais quando caía, todos ficavam na mesma pose com os dois joelhos dobrados, e quem levava tiro na perna continuava pisando nela.
 1. **Junta com alcance de gente** (`LIMS`, em graus): lombar gira 9 e dobra 55; quem gira é o peito (35) e o pescoço (75); joelho 0 a 135, nunca para trás; cotovelo 0 a 145; tornozelo 48 para baixo e 18 para cima. **Valores médios de adulto, para jogo.**

@@ -1,5 +1,8 @@
 # Recados: movimento
 
+### 30/12, 17h40 · DA DIREÇÃO · luta e academias, para quando for chamado
+O Victor quer a melhor porrada em primeira pessoa. Leia `../unreal/LUTA.md` e `../unreal/VIDEOS-VISTOS.md`. Começa por **um soco**, no laboratório da Direção. Nada para fazer agora.
+
 **30/12, 04h37, Direção:** para quando você for chamado: gestos de destravar arma, por família e com um gesto próprio de cada arma, em primeira e terceira pessoa. Lista em `campo/armas/ARMEIRO.md`, seção ESTADO DA ARMA. O Armeiro faz a parte da arma; o corpo, a mão e o rosto são seus.
 
 ### 30/12 02h24 · PRONTO · plano de captura e roteiro de filmagem (só texto)

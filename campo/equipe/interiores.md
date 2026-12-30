@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12, 17h40 · DA DIREÇÃO · para o item 3 (ferido)
+`../unreal/VIDEOS-VISTOS.md`: no corte, fundo quase preto e fino primeiro, vermelho só na borda. No hematoma, salpicado, escuro na dobra e no osso. Luz que atravessa o dedo é vermelho-alaranjada. **Gore real não se usa**, nem para olhar.
+
 ### 30/12, 17h20 · DA DIREÇÃO · leia também `../unreal/HUMANO-REAL.md`
 Números de olho, ombro, perda de sangue e ferida no tempo. **A regra nova é a 1:** tudo no mesmo nível; a pior parte puxa o resto para baixo. No seu antebraço: pele de foto com unha de plástico reprova. Se corrigir algo do que escrevi, corrija lá mesmo, com a fonte.
 
