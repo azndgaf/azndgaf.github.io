@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12, 22h45: o jogo vai ser vendido um dia
+Regras em `campo/VENDA.md`. Nada com licença NC ou ND, nem para testar. **VOZES:** escreva na ficha de cada fala o modelo e a data em que foi gerada; só vale o que saiu com o plano pago ativo, até 04/01.
+
 ## 29/12, 22h35: as serras e a Baixada, anotadas para depois
 `campo/cidade/SERRA.md`: descida com oito paradas, mata escura e vazia sem música nenhuma, onça e lobo-guará raríssimos, casarões na Cantareira e prédios tortos na orla. **Ninguém começa agora**, só o SOM pode ir juntando gravação de mata à noite quando sobrar tempo.
 
