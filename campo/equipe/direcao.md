@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12, 22h35: as serras e a Baixada, anotadas para depois
+`campo/cidade/SERRA.md`: descida com oito paradas, mata escura e vazia sem música nenhuma, onça e lobo-guará raríssimos, casarões na Cantareira e prédios tortos na orla. **Ninguém começa agora**, só o SOM pode ir juntando gravação de mata à noite quando sobrar tempo.
+
 ## 29/12, 22h20: o mapa do mundo e a Música
 **Mapa completo** em `campo/cidade/MUNDO.md`: ilha de 60 km², 17 bairros, mar, serra, praia e 632 comércios na proporção real, 129 com interior de verdade. Cidade, Sistemas e Marca: usem `comercio.json` para saber quantas lojas de cada tipo um bairro pede.
 **Entra a MÚSICA** (`campo/musica/MISSAO.md`): rádios, uma de cada vez, só CC0, CC BY ou nossa.

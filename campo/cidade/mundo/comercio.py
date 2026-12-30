@@ -41,7 +41,7 @@ def casa(l):
     return {'Augusta':'paulista_augusta','Paulista':'paulista_augusta','centro':'centro','Jardins':'jardins','Pinheiros':'pinheiros','Mooca':'mooca_tatuape','Zona Leste':'mooca_tatuape'}[b]
 nomes={k:[] for k in geo['bairros']}
 for l in lojas: nomes[casa(l)].append([l['nome'],l['ramo'].replace('_',' ')])
-vias=[LineString(v) for k,v in geo['ruas'].items() if k!='Estrada da serra']
+vias=[LineString(v) for k,v in geo['ruas'].items() if k not in('Estrada da serra','Subida da Cantareira')]
 B={};P=[]
 for k,b in geo['bairros'].items():
     g=Polygon(b['contorno']).buffer(0); d=osm['bairros'].get(k,{}).get('c',{}); ar=km2(CX[k]); tp=b['tipo']; per=tp in FATOR
