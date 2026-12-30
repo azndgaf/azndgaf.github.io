@@ -29,6 +29,7 @@ for l in (open(D+'/LISTA-CREDITO').read().splitlines() if os.path.exists(D+'/LIS
         if k=='fs':
             h=pega(f'https://freesound.org/s/{i}/',a={'User-Agent':'Mozilla/5.0'}).decode('utf8','ignore');t=html.unescape(re.search(r'<title>Freesound - ([^<]*)',h).group(1)).strip();lic=set(re.findall(r'creativecommons\.org/([a-z]+/[a-z0-9-]+)',h));ok=lic<= {'publicdomain/zero','licenses/by'} and lic
             if not ok:J[l]=f'{l} | {t} | NAO {sorted(lic)}\n';print('fora',t,lic);continue
+            if os.path.exists(f'{D}/credito/fs{i}.ogg'):J[l]=f"{l} | {t} | {'CC0' if lic=={'publicdomain/zero'} else 'CC BY'} | https://freesound.org/s/{i}/\n";open(C,'w').writelines(J[k] for k in sorted(J));continue
             m=re.search(r'https://cdn\.freesound\.org/previews/[0-9]+/'+i+r'_[0-9]+-(?:lq|hq)\.(?:mp3|ogg)',h);b=pega(re.sub(r'-(lq|hq)\.(mp3|ogg)$','-hq.ogg',m.group(0)),180);assert b[:4]==b'OggS' and len(b)<30e6;open(f'{D}/credito/fs{i}.ogg','wb').write(b);J[l]=f"{l} | {t} | {'CC0' if lic=={'publicdomain/zero'} else 'CC BY'} | https://freesound.org/s/{i}/\n"
         elif k=='cm':
             r=api(titles='File:'+i,prop='imageinfo',iiprop='url|extmetadata|size|dimensions');x=info(list(r['query']['pages'].values())[0])
@@ -42,6 +43,7 @@ for l in (open(D+'/LISTA-CREDITO').read().splitlines() if os.path.exists(D+'/LIS
             assert b;open('/tmp/x','wb').write(b);subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/x','-t','90',f'{D}/credito/bsb{i}.flac'],check=True);J[l]=f'{l} | Joseph Sardin, BigSoundBank | CC0 | https://bigsoundbank.com/detail-{i.zfill(4)}.html\n'
         print('ok',l)
     except Exception as e:print('FALHOU',l,e)
+    open(C,'w').writelines(J[k] for k in sorted(J))  # salva a cada item: o tempo do robo pode acabar
     time.sleep(1)
 open(C,'w').writelines(J[k] for k in sorted(J))
 # de onde veio cada um do Commons: título do vídeo original e revisão da licença
