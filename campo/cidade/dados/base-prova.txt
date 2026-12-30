@@ -1,0 +1,38 @@
+sobe a Augusta por x 566.2          120.2 m  buracos 0  maior degrau 6.0 mm em x 570.65 z -33.41 OK
+sobe a Augusta por x 568            120.1 m  buracos 0  maior degrau 6.0 mm em x 571.73 z -33.43 OK
+sobe a Augusta por x 571            120.1 m  buracos 0  maior degrau 0.2 mm em x 570.66 z 55.0 OK
+sobe a Augusta por x 573            120.0 m  buracos 0  maior degrau 6.0 mm em x 574.44 z -24.53 OK
+sobe a Augusta por x 574.6          120.0 m  buracos 0  maior degrau 6.0 mm em x 574.38 z 43.52 OK
+Paulista a -12.6 m do eixo          422.8 m  buracos 0  maior degrau 0.0 mm em x 506.0 z -16.67 OK
+Paulista a -9.5 m do eixo           422.8 m  buracos 0  maior degrau 6.0 mm em x 537.52 z -13.17 OK
+Paulista a -6.5 m do eixo           422.8 m  buracos 0  maior degrau 6.0 mm em x 213.2 z -6.53 OK
+Paulista a -3.6 m do eixo           422.8 m  buracos 0  maior degrau 6.0 mm em x 471.3 z -7.74 OK
+Paulista a 3.6 m do eixo            422.8 m  buracos 0  maior degrau 6.0 mm em x 372.77 z 0.84 OK
+Paulista a 6.5 m do eixo            422.8 m  buracos 0  maior degrau 0.2 mm em x 539.98 z 2.87 OK
+Paulista a 9.5 m do eixo            422.8 m  buracos 0  maior degrau 6.1 mm em x 609.61 z 6.9 OK
+Paulista a 12.6 m do eixo           422.8 m  buracos 0  maior degrau 0.0 mm em x 474.0 z 8.45 OK
+Augusta, entra rumo ao MASP         434.7 m  buracos 0  maior degrau 6.0 mm em x 213.18 z -7.03 OK
+Paulista, desce a Augusta            85.1 m  buracos 0  maior degrau 6.0 mm em x 567.63 z 50.88 OK
+Paulista rumo ao MASP, desce        114.4 m  buracos 0  maior degrau 6.0 mm em x 567.77 z 51.44 OK
+a pé, 17.5 m do eixo, x 206 a 250    44.0 m  buracos 0  maior degrau 0.0 mm em x 210.0 z 17.48 OK
+a pé, 17.5 m do eixo, x 276 a 380   104.0 m  buracos 0  maior degrau 3.0 mm em x 315.13 z 15.99 OK
+a pé, 17.5 m do eixo, x 412 a 520   108.0 m  buracos 0  maior degrau 3.0 mm em x 492.3 z 13.36 OK
+a pé, 21.5 m do eixo, x 206 a 250    44.0 m  buracos 0  maior degrau 0.0 mm em x 210.0 z 21.48 OK
+a pé, 21.5 m do eixo, x 276 a 380   104.0 m  buracos 0  maior degrau 0.0 mm em x 294.02 z 20.43 OK
+a pé, 21.5 m do eixo, x 412 a 520   108.0 m  buracos 0  maior degrau 0.0 mm em x 482.04 z 17.34 OK
+a pé, -17.5 m do eixo, x 206 a 250   44.0 m  buracos 0  maior degrau 0.0 mm em x 210.0 z -17.52 OK
+a pé, -17.5 m do eixo, x 276 a 415  138.0 m  buracos 0  maior degrau 0.0 mm em x 294.02 z -18.57 OK
+a pé, -17.5 m do eixo, x 447 a 520   72.0 m  buracos 0  maior degrau 3.0 mm em x 469.94 z -21.63 OK
+a pé, -21.5 m do eixo, x 206 a 250   44.0 m  buracos 0  maior degrau 0.0 mm em x 209.98 z -21.52 OK
+a pé, -21.5 m do eixo, x 276 a 415  138.0 m  buracos 0  maior degrau 0.0 mm em x 294.02 z -22.57 OK
+a pé, -21.5 m do eixo, x 447 a 520   72.0 m  buracos 0  maior degrau 0.0 mm em x 502.0 z -25.6 OK
+entra na Rocha Azevedo, centro       50.3 m  buracos 0  maior degrau 0.1 mm em x 253.49 z 11.21 OK
+Rocha Azevedo, atravessa             98.0 m  buracos 0  maior degrau 6.0 mm em x 260.68 z -24.02 OK
+entra na Padre João Manuel           62.8 m  buracos 0  maior degrau 0.0 mm em x 441.58 z -14.68 OK
+entra na Frei Caneca                 53.6 m  buracos 0  maior degrau 0.0 mm em x 389.56 z 8.58 OK
+a pé pela calçada, x 561.7           22.0 m  buracos 0  maior degrau 1.1 mm em x 561.7 z 19.0 OK
+a pé pela calçada, x 562.6           22.0 m  buracos 0  maior degrau 3.0 mm em x 562.6 z 17.08 OK
+a pé pela calçada, x 580.6           22.0 m  buracos 0  maior degrau 1.2 mm em x 580.6 z 17.02 OK
+a pé pela calçada, x 581.5           22.0 m  buracos 0  maior degrau 3.4 mm em x 581.5 z 17.46 OK
+a pé pela calçada, x 583             10.6 m  buracos 0  maior degrau 0.0 mm em x 582.8 z 24.52 OK
+varredura do chão fora dos prédios: 51598 pontos, 0 sem chão []

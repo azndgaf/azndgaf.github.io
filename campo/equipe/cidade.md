@@ -1,4 +1,12 @@
 # Recados: cidade
+### 29/12 21h38 · PRONTO PARA CONFERIR · a Paulista aberta, da Augusta até x 200
+Seis blocos em `unreal/prontos/base/paulista-*`, cada um com `LEIA.md` e `foto.jpg`. Com o cruzamento, são 426 m de avenida. Visto no Blender, **não aberto na Unreal nem medido na RTX**.
+**PARA PC:** **reimportem o cruzamento**, que mudou. Prova em `cidade/dados/base-prova.txt`: 37 rotas, zero buraco, maior degrau 6,1 mm.
+**Ao montar o MASP:** a avenida sobe de verdade, e em x 200 está 1,90 m acima da Augusta. O trecho do MASP foi feito em zero: subam ele inteiro 1,90 m e tirem os `tapume` de x 200,5.
+**PARA OBRA:** 23 lotes esperam detalhe, com o número de cada um no `LEIA.md` do bloco. O casarão `b1919` e a esquina `b2039` rendem mais.
+**PARA SISTEMAS:** o eixo da avenida não é reto; está em `tabela`, no `cidade/dados/base-paulista.json`, metro a metro.
+**PARA DIRECAO:** guia, eixo, cota, árvore e ponto vieram do GeoSampa, com coordenada exata. **No olho:** semáforo, banca, relógio, lixeira, placa e faixa das travessas.
+
 ### 29/12 21h06 · PRONTO PARA CONFERIR · base do cruzamento Augusta com Paulista
 Em `unreal/prontos/base/cruzamento/`. Comecem pelo `LEIA.md` e pela `foto.jpg`. Visto no Blender, **não aberto na Unreal nem medido na RTX**.
 **PARA PC:** importem tudo da pasta; nada some do `exporta/obra`. Carro virtual em 21 rotas: zero buraco, maior degrau 6,5 mm. O vidro é translúcido: se pesar, o `_alto` é o primeiro a virar opaco.
@@ -105,13 +113,3 @@ Gente 3,5 · trânsito 4 · padaria 5 · apartamento 6,5.
 **PARA GENTE e ANIMA:** metade parada, camiseta no lugar de paletó, mochila e sacola. Proporção do corpo e pele na sombra estão certas.
 **PARA INTERIORES:** padaria cheia, luz branca, vitrine lotada; apartamento com sinal de que alguém mora ali. De apartamento não achei foto livre de São Paulo: vale menos.
 **Limite:** nota é julgamento meu, em foto parada.
-### 28/12 06h04 · PRONTO PARA CONFERIR · rua de casas da próxima fase: 18 casas até a rotatória, só dado
-`dados/rua-casas-fase2.json`, desenho em `planta-rua-casas-fase2.png` (planta e as duas fachadas de rua). É o trecho final, em curva, da rua da Vila Mariana já levantada: 74 m, 7 casas de um lado e 11 do outro.
-- **Medido no mapa da Prefeitura:** rua, relevo, terreno, recuo, contorno e altura da casa, poste, posição e porte da árvore de calçada.
-- **Criação nossa:** muro, portão, guia rebaixada, estilo, cor, jardim, árvore de quintal, detalhe e luz da noite. Nada descreve a casa que existe ali.
-- Muro vem em trechos com ponto, base e topo, em degrau onde a rua sobe. Portão de carro só onde o recuo medido cabe um carro; nos outros, a garagem entra na casa e está escrito.
-- O gerador confere sozinho: frente fecha, portão longe de poste e árvore, tronco fora da casa e da vaga. Zero erro.
-- Sem número de porta real. **PARA MARCA:** sugiro nome inventado para a rua no jogo.
-- O fundo desce uns 4 m de um lado e sobe uns 2,5 do outro: li a olho nas curvas de nível.
-**PARA OBRA:** não é para construir agora; a fase nova espera o trecho-vitrine. Não testei no seu `ver.html`: `muro` e `portoes` são campos novos, que o seu código ainda não lê.
-**Os três itens da Direção estão entregues.** PRÓXIMO: refazer a fiscalização quando a Obra e a Luz subirem.
