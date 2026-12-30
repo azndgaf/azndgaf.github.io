@@ -12,7 +12,7 @@ def lamina(cx,cy,ang,L,W,cor,idade,z):
 def mao(cx,cy,mm,cor,idade,k=5):
     b=np.array([cx,cy+472.]); c=np.array([cx+g.uniform(-10,10),cy+190.]); risco([b,(b+c)/2+[6,0],c],mm*2.2,mm*1.6,(.16,.17,.06) if idade<2 else (.24,.15,.06),2.)
     for i in sorted(range(k),key=lambda i:-abs(i-(k-1)/2)): t=(i-(k-1)/2)/((k-1)/2); L=mm*(160-58*abs(t)**1.4)*g.uniform(.94,1.04); a=-math.pi/2+t*1.72+g.normal(0,.05); p=c+np.array([math.cos(a),math.sin(a)])*mm*(26-6*abs(t)); risco([c,p],mm*1.1,mm*.9,(.17,.18,.06) if idade<2 else (.24,.15,.06),3.); lamina(*p,a,L,.37*g.uniform(.92,1.06),cor,idade,4+3*(1-abs(t)))
-CORES=dict(roxo=((.62,.115,.42),(.80,.48,.10)),amarelo=((.90,.56,.018),(.62,.20,.02)),branco=((.83,.80,.76),(.72,.52,.14)))
+CORES=dict(roxo=((.72,.20,.55),(.80,.48,.10)),amarelo=((.95,.67,.025),(.80,.36,.02)),branco=((.83,.80,.76),(.72,.52,.14)))
 def trombeta(cx,cy,r,cor,z=6.):
     """flor de frente: cinco lobos crespos e a garganta funda"""
     c,gar=map(np.array,CORES[cor]); R=int(r*1.15)+2; x0,y0=int(cx-R),int(cy-R)
@@ -36,6 +36,6 @@ def tudo():
     x,y=casa('tapete_folha',3072,3072,1024,1024)
     for q,a in zip(np.sqrt(g.random(46)),g.uniform(0,6.28,46)): k=g.random(); b=g.uniform(0,6.28); X,Y=x+q*400*math.cos(a),y+q*400*math.sin(a); lamina(X-60*math.cos(b),Y-60*math.sin(b),b,g.uniform(90,140),.38,(.20,.11,.05) if k<.7 else (.42,.30,.05),3 if k<.7 else 2,g.uniform(1,8))
     x,y=casa('petala',3072,2048,1024,512)                    # tira para vestir a trombeta de verdade: três cores, garganta embaixo, borda em cima
-    for i,c in enumerate(CORES): X0=3072+i*340; h,w=512,340; V,U=np.mgrid[0:h,0:w].astype(np.float32); v=1-V/h; u=U/w; ca,ga=map(np.array,CORES[c]); ve=np.abs(np.sin(u*math.pi*10))**6; C=ca*(1-.16*ve*ss(.2,.9,v)+.10*ss(.7,1,v)-.10*np.abs(np.sin(u*math.pi*5))**5)[...,None]; C=C*(1-ss(.55,.15,v)[...,None]*.7)+ga*ss(.55,.15,v)[...,None]*.7; pinta(X0,2048,X0+w,2560,np.ones((h,w),np.float32),np.clip(C,0,1).astype(np.float32),(ve*2.2+np.sin(u*60+v*9)*1.2*ss(.6,1,v)).astype(np.float32),np.full((h,w),.55,np.float32),np.clip(C*np.array([1.15,1.3,1.3]),0,1).astype(np.float32)); f.CASA['petala_'+c]=(X0+3,2048,w-6,512)
+    for i,c in enumerate(CORES): X0=3072+i*340; h,w=512,340; V,U=np.mgrid[0:h,0:w].astype(np.float32); v=1-V/h; u=U/w; ca,ga=map(np.array,CORES[c]); ve=np.abs(np.sin(u*math.pi*10))**6; C=ca*(1-.16*ve*ss(.2,.9,v)+.10*ss(.7,1,v)-.10*np.abs(np.sin(u*math.pi*5))**5)[...,None]; C=C*(1-ss(.45,.10,v)[...,None]*.55)+ga*ss(.45,.10,v)[...,None]*.55; pinta(X0,2048,X0+w,2560,np.ones((h,w),np.float32),np.clip(C,0,1).astype(np.float32),(ve*2.2+np.sin(u*60+v*9)*1.2*ss(.6,1,v)).astype(np.float32),np.full((h,w),.55,np.float32),np.clip(C*np.array([1.15,1.3,1.3]),0,1).astype(np.float32)); f.CASA['petala_'+c]=(X0+3,2048,w-6,512)
 if __name__=='__main__':
     tudo(); grava(); i=Image.open(SAI+'T_sib_folha_cor.png').convert('RGB'); [i.crop((3072+k*340+3,2048,3072+k*340+337,2560)).resize((512,512),3).save(f'{SAI}T_ipe_flor_{c}_cor.jpg',quality=92) for k,c in enumerate(CORES)]; [os.replace(SAI+x,SAI+x.replace('T_sib_','T_ipe_')) for x in os.listdir(SAI) if x.startswith('T_sib_')]

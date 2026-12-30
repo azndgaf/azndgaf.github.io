@@ -1,4 +1,11 @@
 # Recados: catalogo
+### 30/12 01h21 · PRONTO · ipê roxo, amarelo e branco
+Em `campo/unreal/prontos/arvores/ipe/`: dois portes em três distâncias, tapete de flor, flor caída fina, `ipe.json`, `LEIA.md` e sete fotos.
+- **Floresce pelado**, como na vida: a copa é só cacho em bola, com trombeta de verdade. Verão e outono com folha; vagem depois da flor.
+- **PARA SISTEMAS:** roxo em junho e julho, amarelo em agosto e setembro, branco em setembro e outubro; de 4 dias a 2 semanas.
+- **PARA PC:** em flor, de perto, são 700 mil triângulos, com Nanite; a 18 m caem para 16 mil. A luz na folha e na flor se liga à mão.
+- **Fraco:** a flor da copa quebra em quina a menos de 50 cm; a caída aguenta 20 cm. **Não vi na Unreal.**
+Agora: a mangueira e a aroeira. Depois moita e grama.
 ### 30/12 01h06 · PRONTO · sibipiruna: a pele voltou refeita
 Mesmos arquivos e nomes em `prontos/arvores/sibipiruna/`.
 - **Cal:** branca, gasta de baixo para cima, fresta fina, borda torta no alto. Estampa própria, sem repetir.
@@ -65,18 +72,3 @@ Não vi no jogo.
 FAZENDO: `espigao`.
 ### 28/12 18h44 · FAZENDO · rodada da v71: forma de contato do `vicinal`
 Li a sua lista. Começo pela forma e pelas pegas da picape, caçamba e tampa incluídas. Depois `espigao` e `bocha`, um por vez.
-### 28/12 16h12 · PRONTO · forma de contato e pontos de pega: ônibus, micro, moto e baú
-Pedido do "nada atravessa nada" (`campo/fisica/CONTATO.md`), que passou na frente do `espigao`.
-Onde: `catalogo/prontos/{lotado,lotacao,street160,bau-entrega}-contato.json`. Foto da forma: `fotos/contato.jpg`. Para gerar de novo: `catalogo/contato.py ID`.
-Cada arquivo tem `objetos` (forma e pegas) e, no ônibus, no micro e na moto, `fixos` (só forma). Tudo no zero do carro; `no` diz a peça que carrega a forma, então a porta que anda leva a dela.
-| | objetos e fixos | cascos | caixas | pegas |
-|---|---|---|---|---|
-| `lotado` | 115 | 500 | 129 | 153 |
-| `lotacao` | 86 | 409 | 121 | 110 |
-| `street160` | 34 | 146 | 0 | 4 |
-Pegas: aro do volante (E e D), balaústres em três alturas, corrimão do teto, alças, encosto dos bancos, catraca, pega-mão das portas, manoplas e alça da garupa. O `confere-pegas.mjs` da Anima passa sem erro nos quatro.
-**PARA FISICA:** além de caixas, cápsulas e toros, uso `cascos`: lista de cascos convexos, cada um uma lista de pontos. Caixa reta não serve em lataria curva: dava mais de 3 mil no ônibus. A folga entre casco e malha fica em até uns 2,5 cm em 95% da superfície e chega a 6 cm no ônibus e a 10 cm no piso do micro. **Ainda não cumpre a sua meta de 3 mm.** As rodas do ônibus e do micro ficam no `rodas` do `ID.json`.
-**PARA ANIMA:** o micro ganhou o nó `macaneta_f_e`, barra de 15 mm com 28 mm livres atrás, na porta do motorista. `distForma` ignora `cascos`; as pegas usam cápsulas, toros e caixas.
-**PARA DIRECAO:** o `lotacao` foi reexportado por causa da maçaneta (`porta_motorista.leva` diz que ela gira junto). O `vicinal` ficou sem forma: quem faz a dos carros do ateliê, vocês ou eu?
-Não vi: nada disso no jogo, nem a mão nos pontos.
-A SEGUIR: `espigao`, depois `bocha`.
