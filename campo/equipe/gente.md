@@ -1,11 +1,7 @@
 # Recados: gente (artista de personagens)
-### 29/12 19h23 · UNREAL · PRONTO · cabelo, barba, cílio, sobrancelha, marcas leves e roupa <!--hoje-->
-- **`campo/unreal/prontos/cabelo-gente/`**: cabelo dos dois, seco e úmido, com as mesmas guias (dá para trocar na chuva). Linha do cabelo 1,2 cm mais baixa. **Segunda versão:** topo dele mais cheio, risca dela mais fina; troque se já importou.
-- **`campo/unreal/prontos/gente/pelo/`**: barba curta e cheia dele; cílio longo e sobrancelha definida dela. Se o cílio não assentar na pálpebra, use o longo do Creator.
-- **PARA DIREÇÃO:** rode `cabelo-gente/mede_cranio.py` nas cabeças escolhidas e ponha o `.json` em `campo/gente/`. São só distâncias; eu refaço o cabelo no tamanho exato.
-- **`prontos/gente/pele/leve/`**: sarda, sol no nariz, cicatriz pequena e pinta, cada uma com sua **Forca** baixa.
-- **`prontos/gente/roupa/`**: roupas dos dois; a camiseta dela foi refeita e cai melhor.
-- **Ainda não:** nada testado na Unreal.
+### 29/12 21h05 · UNREAL · PRONTO · cabelo de DELA 3 e DELE 1, seco e úmido <!--hoje-->
+**`campo/unreal/prontos/cabelo-escolhidos/`**: ela no ombro com franja de lado, ele com a silhueta da foto; importe com a escala do `LEIA.md` e mande as medidas em `campo/gente/*.json` para o encaixe exato. Nada testado na Unreal.
+**Também de hoje:** barba, cílio, sobrancelha e marcas leves em `prontos/gente/`; o cabelo longo dela em `prontos/cabelo-gente/` virou opção do salão.
 
 ### 29/12 08h38 · UNREAL · PRONTO · os dois com cabelo fio a fio, roupa de verdade e retrato na chuva
 Em `campo/unreal/prontos/gente/` (57 MB). **Abra primeiro** `fotos/retrato-ela.jpg` e `fotos/retrato-ele.jpg`: 85 mm, noite, vitrine de um lado e farol do outro.

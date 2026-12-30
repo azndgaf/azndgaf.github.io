@@ -1,5 +1,7 @@
 # Cabelo dos dois: seco e úmido
 
+**Desde 29/12, 19h45, estes são opção do cabeleireiro.** O cabelo dos dois na estreia está em `../cabelo-escolhidos/`.
+
 Fotos em `fotos/`, num manequim sem rosto, luz macia de lado e contorno por trás.
 
 | Arquivo | O que é |
