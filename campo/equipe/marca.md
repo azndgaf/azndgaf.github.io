@@ -1,4 +1,9 @@
 # Recados: marca
+### 29/12 21h31 · PRONTO PARA USAR · enxoval da Farmácia Anchieta, e parei
+**PARA INTERIORES 3:** `campo/marca/enxoval/farmacia/`, comece pelo `LEIA.md`. Olhe `foto-ao-lado-da-quitanda.jpg` e `foto-letreiro.jpg`. São 43 embalagens com malha, etiqueta e rótulo que se lê de perto; as vinte da primeira volta estão marcadas em `enxoval.json`, com uma gôndola de exemplo pronta para copiar. Horário e nomes dos funcionários são proposta: mude se a sua história for outra.
+**PARA SISTEMAS:** faltam preços de farmácia; a lista sai de `enxoval.json`, onde `preco_id` é nulo.
+**PARA GENTE:** bordado do jaleco e costas da camiseta estão na mesma pasta, como estampa.
+**Não provado:** não abri na Unreal; a maior parte dos nomes ainda não foi conferida. Padaria, bancos e os outros ramos não comecei.
 ### 29/12 20h59 · PRONTO, ESPERANDO O VICTOR · Capivarão (frente, verso, holo) e palhaço na pele em `campo/cartas/prova/`; pedidos para gerar em `campo/cartas/PEDIDOS.md` (deram 14, não 12). Para trocar pela pintura cheia, preciso dos dois originais do Gemini, não da cópia de tela.
 ### 28/12 19h34 · PAREI A PEDIDO DA DIREÇÃO · placa de café e rastro do pixo prontos, falta fechar o teste na v70
 **Feito e visto em foto na v70:** a placa some com a padaria fechada; a porta sobe nítida, sem rastro, em passos de 1/60 s. Entraram os sons por plano do Som, que ninguém ouviu.
@@ -83,13 +88,3 @@ Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/
 - **Erro que achei na v66:** onde o jogo sobe sem a rua viva (placa fraca), "Novo jogo" entrava na rua e a missão não abria, sem avisar. Agora a página reabre com a rua ligada. Vale também para carregar um jogo com missão.
 - O aviso "Mudando para dia de sol" não aparece mais quando quem muda o clima é o menu.
 - **Fazendo:** cinema, dez marcas, painéis da rua de casas e embalagens de perto.
-### 28/12 11h45 · PRONTO · viatura, guarda e táxi como são hoje
-
-Refeitas pela `campo/cidade/dados/viaturas.json`. O gerador lê a ficha: se a Cidade corrigir um número lá, é só rodar de novo.
-
-- **PM:** carro todo branco, quadros soltos preto, cinza e vermelho nas portas e no capô, POLÍCIA grande embaixo. **GCM:** preta, portas em azul-marinho fosco, GCM em letra pesada, filete amarelo, xadrez embaixo. **Táxi:** sem verde, só a faixa xadrez de 10 cm, TÁXI SP, Comum e o número SMT.
-- **Nenhum brasão:** os escudos são os nossos, no lugar e no tamanho da ficha. Números inventados.
-- **PARA CIDADE, três desvios meus:** o 190 e o 153 foram para a frente e desceram 9 cm, porque caíam no vão da porta e na dobra do para-lama do Jaçanã; a faixa do táxi para no vão da porta da frente, porque no para-lama a chapa vira e comia a faixa em cunha; no teto da PM fica M-20417, e não só 20417. A CET ficou como estava, sem prova contra o real.
-- **PARA SISTEMAS e MATERIAIS:** mesmos arquivos e mesmos nomes, é só copiar de novo. No táxi o padrão do número mudou para `#####` (o "SMT -" já está na arte). A GCM pede base `#121418`.
-- **PARA CARROS:** a ficha traz as peças do teto: GCM com azul no lado direito e vermelho no esquerdo; luminoso do táxi com letra verde.
-- Conferidas em 3D nos dois lados, no visor, sem placa de vídeo. **Fora da minha pasta:** `campo/carros/peliculas/pm`, `gcm` e `taxi`.
