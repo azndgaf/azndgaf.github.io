@@ -2,6 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 04h13: PAREI PARA DESLIGAR O PC. Camiseta de tecido funcionando, prova entregue
+- **Onde parei:** ordem das 04h13 cumprida depois da prova da camiseta. **Nada do PRONTO (03h55) foi começado.**
+- **Próximo comando:** `git pull`, abrir a Unreal no mapa `/Game/Fatia1/Fatia1` e fazer o item 1 das 03h55: pôr os dois consertos (rotação e altura 1,80) dentro de `montar_fatia1.py` e `interacao.py`. Hoje eles estão só no meu `fatia_liga.py`, no PC. Depois itens 2, 3 e 4, e aí primeira pessoa.
+- **Camiseta dele em Chaos Cloth:** `fotos/camiseta-tecido-seis-fotos.jpg`: sem vento, vento 8 m/s, correndo; sentado no Cidadão sem vento, com vento, e a barra de perto.
+- **Custo:** 24,7 ms sem, 25,2 ms com (40,4 para 39,7 quadros), manhã de sol, os dois em cena. A conta do pano sozinha leva 1,0 ms. 1.048 pontos, 283 soltos, 180 g/m², folga até 14 cm na barra.
+- **O que está ruim:** no carro o vento quase não aparece, a barra fica presa entre barriga e coxa; correndo, a mão atravessa a barra; há um furinho na frente e a beira sai dentada (molde, para a Moda). O carro estava **parado**: vento posto à mão, sem freada, curva nem cinto. A pose sentada foi dobrada por conta, não é animação. A camiseta de tecido é uma cópia: ele segue com a antiga no mapa.
+- **Aviso para quem mede quadros:** com a janela da Unreal atrás de outra, ela freia para 8 quadros (125 ms cravados). Não é peso do jogo. Memória de vídeo não medida nesta prova.
+- **Pergunta:** a Moda manda o molde com a beira limpa e sem o furo antes de eu costurar as outras peças?
+
 ## 30/12, 03h42: TARDE CONSERTADA, e a esquina sobe para 69 a 79 quadros
 **Por que estava preta:** a tecla 2 pintava a luz do céu de laranja (1; 0,72; 0,55) e fraca. Agora é neutra (1; 0,97; 0,94), força 2,9. Cartão na sombra: **71 antes, 96 agora** (meta 95). Hotel, porta de aço e calçada aparecem; o céu segue com desenho de nuvem.
 **Emenda do asfalto:** sumiu. Os dois asfaltos usam a mesma conta: seca primeiro o meio da rua, por último a guia, com borda irregular. Com chuva cheia (noite) e seco (manhã) a conta não muda nada.
