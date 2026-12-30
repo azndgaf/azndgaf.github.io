@@ -20,7 +20,7 @@ def grava(t,x,z,h,lado,esp=1.12):
     o.rotation_euler=(math.pi/2,0,math.pi if lado>0 else 0); o.location=(x,lado*.012775,z); c.materials.append(lz)
 FT=R+'/../marca/letras/'+LETRA
 lz=mat((.17,.17,.175),.6,.6,.1,2600)
-if LETRA: grava('GATTOLOCCO',.066,.0046,.0058,1); grava('G9',.040,.0046,.0058,1); grava('9 mm  ·  FEITA PARA CORRER',.056,.0046,.0030,-1)
+if LETRA: grava('GATTOLOCCO',.066,.0046,.0058,1); grava('V9',.040,.0046,.0058,1); grava('9 mm  ·  FEITA PARA CORRER',.056,.0046,.0030,-1)
 C=Vector((.006,0,-.044)); mundo(.35,(.9,.95,1)); nt=bpy.context.scene.world.node_tree; lp=nt.nodes.new('ShaderNodeLightPath'); mx=nt.nodes.new('ShaderNodeMixShader'); b2=nt.nodes.new('ShaderNodeBackground'); b2.inputs[0].default_value=(.42,.43,.44,1); nt.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); nt.links.new(nt.nodes['Background'].outputs[0],mx.inputs[1]); nt.links.new(b2.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],nt.nodes['World Output'].inputs[0])
 D={'esq':(0,1,0),'dir':(0,-1,0),'tq':(.62,.74,.30),'tq2':(-.62,.70,.36),'cima':(-.30,.50,.95)}
 bpy.context.scene.cycles.device='CPU'

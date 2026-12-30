@@ -1,5 +1,7 @@
 # Nomes: o fiscal (Diretor de marcas)
 
+**30/12, 05h36: pistola = Gattolocco V9.** Busca da Direção: Pantera é vermelho (pistola SPS Pantera, marca Panther Arms); P19 já é pistola real. "V9" sozinho é **amarelo**: existe uma Wilson Combat V9, pistola de aço de outro tipo, e a VP9 da HK soa perto. Com a marca na frente, fica. Sempre escrever junto: Gattolocco V9.
+
 ## 30/12, 05h15: GECKO VIROU GATTOLOCCO (Victor)
 Busca da Direção, uma só: não achei "Gattolocco" nem "Gatto Locco"; "Gatto" sozinho existe em sapato, lã, joia e café, nenhum de arma. **Para você:** segunda busca, com "Gatto Loco" e grafias próximas, e os nove modelos novos (Filhote, Siamesa, No Cio, Pulga, Vira-Lata, Jaguatirica, Suçuarana, de Botas, Novelo). O gato não pode lembrar o de fogos, rolha, energético nem time conhecido.
 

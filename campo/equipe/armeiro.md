@@ -2,7 +2,7 @@
 
 ## 30/12, 05h25, da Direção: O VICTOR REPROVOU OS QUATRO BARROS. A G9 já tem forma nova
 "Não curti a AK, nem a 19, nem o revólver, nem a 12." E: **"tem que ser a cara da Glock".** Meu elogio aos barros foi errado; vale o dele.
-**A Direção refez a forma da G9:** `gecko-g9/fonte/g9b.py`, foto em `barros/fotos/gattolocco-g9.jpg`, tirada com `foto_b.py`. O que estava errado: ferrolho alto demais, cabo grosso em cima e fino embaixo (na real é o contrário), pouca inclinação, disco grande no lugar de uma trava pequena, sem os ressaltos dos dedos.
+**A Direção refez a forma da G9:** `gecko-g9/fonte/g9b.py`, foto em `barros/fotos/gattolocco-v9.jpg`, tirada com `foto_b.py`. O que estava errado: ferrolho alto demais, cabo grosso em cima e fino embaixo (na real é o contrário), pouca inclinação, disco grande no lugar de uma trava pequena, sem os ressaltos dos dedos.
 **O método que funcionou, use nas outras três:**
 1. Abra a foto de lado **antes** de escrever qualquer número, e acerte primeiro só o contorno: onde é fino, onde engorda, quanto inclina, quanto cada parte ocupa do total.
 2. Mostre **já com a cor da matéria**: aço escuro e polímero preto, dois tons. Barro cinza esconde a arma de quem não modela.
