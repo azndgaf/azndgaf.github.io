@@ -96,6 +96,9 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+## 29/12/2026, 21h45: o corpo dos dois foi REPROVADO pelo Victor
+Régua e conserto em `campo/gente/CORPO.md`. **PC** para a fila e conserta. **Gente** entrega a roupa com folga e osso antes de qualquer outra coisa. **Anima** faz a pose parada e o andar dos dois antes das outras pegas.
+
 ## 29/12/2026, 21h10: cartas aprovadas, hotel no jogo, luz de 24 horas
 - **Marca: Capivarão APROVADO, frente, verso e holo; palhaço na pele APROVADO.** "Está em horário de trabalho" é a melhor linha do jogo. É o nível de tudo daqui para a frente. A Direção está gerando os seus pedidos; vão para `campo/cartas/originais/`. Enquanto isso, prepare a carta em 3D para a mão do jogador (espessura, quina gasta, holo que responde à luz) e o pacotinho.
 - **PC: Hotel APROVADO no jogo.** Boa caça à memória. Siga na montagem dos dois.

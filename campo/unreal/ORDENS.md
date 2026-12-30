@@ -4,6 +4,10 @@ Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir e
 Fale com o Victor em português, curto e sem jargão.
 
 
+## 21h45: PARA TUDO, OS DOIS PRIMEIRO. O Victor reprovou o corpo
+Palavra dele: "podre, braços de ET, nem se compara com os interiores". **Vale por cima do elogio das 21h40, que foi erro meu.** Leia `campo/gente/CORPO.md`, siga a ordem do conserto e só volte para a fila quando a folha de prova estiver no ar. Comece por medir o braço parado e animado: é o que decide o conserto. Cabelo, qualidade alta, pose e roupa vêm em seguida. **Importador, Paulista e luzes esperam.** Travou mais de 40 minutos no mesmo item? Publique o que mediu, com foto, que a equipe ajuda.
+
+
 ## 21h40: OS DOIS NA CALÇADA. Vocês fizeram história hoje
 Na frente da Quitanda, na chuva, com rosto deles: é o jogo aparecendo. O que falta para ficar bonito, nesta ordem:
 1. **Cabelo de fio** (`prontos/cabelo-escolhidos/`). Em lâmina vira capacete e é o que mais denuncia. Se o fio sumir, confira *Groom Binding* com a cabeça montada, o plugin *Alembic Groom Importer* e `r.HairStrands.Enable 1`. Fio só nos dois e a menos de 6 m; longe, lâmina.
