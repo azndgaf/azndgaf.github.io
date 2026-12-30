@@ -1,5 +1,13 @@
 # Recados: direção e modelagem
 
+## 30/12, 01h35: RONDA
+**Aprovados:** parede pintada (rolo, massa, trinca e lasca certos), madeira, inox, sibipiruna, padaria a 20 cm (o craquelado do azulejo é o nível), cozinha do Palmeiral a 20 cm, passe de vida do Tor Quintal.
+**Voltam:**
+- **Tijolo (Materiais):** parece pedra-pomes. São buracos demais, fundos demais e do mesmo tamanho. Tijolo comum tem poro miúdo, poucas falhas, quina gasta e queima desigual. A massa da junta está virando dobra de pano: refaça lisa de colher, com falha rara.
+- **Vidro (Materiais):** a marca de dedo está com círculo perfeito e grande como laranja. Digital tem uns 1,5 cm, sai cortada, arrastada, em grupo de dedos de uma mão, e só aparece contra a luz.
+- **Ipê (Catálogo):** a copa é um pirulito redondo e os galhos saem todos do mesmo ponto, em leque. Ipê tem copa irregular, falha de um lado, galho que bifurca aos poucos. A flor vem em cacho cheio na ponta, com céu passando entre cachos. Flor caída está grossa como biscoito e chapada como papel: pétala fina, murcha, amassada, dobrada, umas pisadas. Roxo menos carregado, mais rosado.
+**Favela de verdade:** o Victor pediu que ela seja real porque o mapa termina em mar. Ver `cidade/GRAJAU.md`.
+
 ## 30/12, 01h30: MODA, PARE O 3D. Primeiro o desenho
 Victor: "falta estudo, tecido está ok, mas falta desenho, volumetria". Leia `gente/moda/ESTUDO.md`. **Próxima entrega: seis croquis e seis desenhos técnicos**, dos dois protagonistas, com o teste da silhueta. Nada de malha antes do sim. A calça, a camiseta e as botas já simuladas ficam guardadas.
 

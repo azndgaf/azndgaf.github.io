@@ -1,5 +1,10 @@
 # Música e rádios
 
+## 30/12, 01h35: SUBSOLO, SEGUNDA VERSÃO, É O MOLDE (esperando o ouvido do Victor)
+Som: `radios/no-ar/subsolo.mp3`. Montagem: `nossas/beats/fonte/radio2.py` e `radio2_monta.py`. Falas inteiras: `vozes/radio/subsolo2/`.
+**Ordem no ar:** dial gira por duas estações, identidade, grito riscado no disco, assinatura de três notas, música com o apresentador na introdução, saída falada em cima da cauda, "a gente não para", freio, "exceto pros comerciais", dois comerciais com trilha própria, "voltamos", música, notícia com trilha, música, assinatura no grave, telefone toca três vezes, engano da pizzaria, música, "trinta minutos sem comercial, começando depois deste comercial", academia, bipes da hora, música, assinatura.
+**Regras que já provaram:** cada música toca uns 75 s no corpo e apaga em 7,5 s; entre duas músicas há sempre pelo menos um acontecimento; a mesma assinatura de três notas do começo ao fim.
+
 ## 30/12, 01h35: NOMES DAS RÁDIOS, terceira tentativa (Victor: "tem umas bem genéricas, pesquise referência foda")
 **O que faz nome de rádio de jogo grudar:** uma imagem com duplo sentido, que já conta o som e a piada, e um bordão que completa. Nada de adjetivo com número.
 | Toca | Nome | Bordão |
