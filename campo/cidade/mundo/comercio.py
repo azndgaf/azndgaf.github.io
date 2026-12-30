@@ -40,7 +40,7 @@ lojas=[json.load(open(f)) for f in sorted(glob.glob(AQ+'/../../sistemas/comercio
 def casa(l):
     b,o=l.get('bairro'),l.get('onde','')
     if 'Liberdade' in o: return 'liberdade'
-    if 'Palmeiral' in o or 'Conjunto' in o or b=='periferia' and l['ramo']=='tabacaria' and '1 de' in o: return 'grajau'
+    if 'Palmeiral' in o or 'Palm Lame' in o or 'Conjunto' in o or b=='periferia' and l['ramo']=='tabacaria' and '1 de' in o: return 'grajau'
     if b=='periferia': return 'capao'
     return {'Augusta':'paulista_augusta','Paulista':'paulista_augusta','centro':'centro','Jardins':'jardins','Pinheiros':'pinheiros','Mooca':'mooca_tatuape','Zona Leste':'mooca_tatuape'}[b]
 nomes={k:[] for k in geo['bairros']}

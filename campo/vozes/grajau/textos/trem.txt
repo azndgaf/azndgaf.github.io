@@ -1,6 +1,6 @@
 estacao|chegada|Trem chegando. Espere atrás da faixa e deixe um espaço para quem vai descer.
 estacao|direcao|Este trem segue para o norte, pela margem do rio, com parada em Pinheiros.
-estacao|fim_da_linha|Este trem termina a viagem aqui, na Estação Palmeiral. Todos devem descer, por favor.
+estacao|fim_da_linha|Este trem termina a viagem aqui, na Estação Palm Lame. Todos devem descer, por favor.
 estacao|nao_para|O próximo trem passa direto por esta plataforma. Fique longe da borda.
 estacao|atraso|O próximo trem está atrasado. Voltamos a informar em alguns minutos.
 estacao|atraso_longo|Os trens circulam mais devagar nesta manhã. Se puder, avise quem espera por você.

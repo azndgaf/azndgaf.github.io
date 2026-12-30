@@ -1,5 +1,5 @@
 # RASCUNHO, devolvido pela Direção em 29/12. Não montar no jogo
-# Conjunto Palmeiral por fora, etapa 1: três casinhas e o pátio
+# Residencial Palm Lame por fora, etapa 1: três casinhas e o pátio
 Metros, Y para cima, pátio em +Z, origem no pé da parede da casa da esquerda. Normal em **OpenGL**. `_orm`: R oclusão, G rugosidade, B metal. As fotos `foto-*.jpg` foram feitas no Blender **só com estes arquivos**. **Não abri na Unreal e não medi na RTX 2060.**
 
 **Guardado para não perder a ideia; o acabamento vai ser refeito.** Os nove pontos estão em `campo/equipe/direcao.md`, 29/12 18h30.

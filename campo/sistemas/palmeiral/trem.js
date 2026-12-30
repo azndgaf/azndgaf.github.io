@@ -1,4 +1,4 @@
-// O trem da Estação Palmeiral até a Paulista. A viagem de 90 segundos esconde a troca de mapa: o jogador nunca vê tela de carregar.
+// O trem da Estação Palm Lame até a Paulista. A viagem de 90 segundos esconde a troca de mapa: o jogador nunca vê tela de carregar.
 // Horário, intervalo e lotação são ESTIMADOS, com cara de linha 9. Nenhuma marca de empresa. Sem DOM.
 import { criaSorte, lim, mix } from '../base.js';
 export const HORARIO = { util: [4, 24], sab: [4, 25], dom: [4, 24] }, VIAGEM = { seg: 90, horas: 1.2, some: 16, limite: 74, espera: 45 }, PARADO = 22;      // seg de verdade; horas do jogo que passam; quando o mapa de trás pode sair; quando o da frente tem de estar pronto; quanto dá para esticar

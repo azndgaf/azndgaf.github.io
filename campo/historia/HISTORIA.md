@@ -8,7 +8,7 @@ Tom: realista e sério; humor só em detalhe pequeno. Diálogo original. Droga e
 ## Os dois
 - **Ela, 28 [V]:** morava em **Diadema**. O pai batia nela e na mãe. Um dia vai embora e corre para a casa do namorado. **[P]** Ela ficou até essa idade pela mãe, e a mãe não quis sair junto: é a ferida que puxa a história inteira, e a razão de cada real juntado. A violência do pai **não é mostrada como espetáculo**: som atrás da porta, um copo no chão, a mochila já pronta.
 - **Ele, 31 [V]:** mora no **Grajaú**, numa casinha de condomínio. Quieto. Kauan é amigo dele desde criança.
-- **O condomínio [V]: Conjunto Palmeiral**, no Grajaú, inventado; nome aprovado pelo Victor em 29/12.
+- **O condomínio [V]: Residencial Palm Lame**, no Grajaú, inventado; nome do Victor, fechado em 30/12 (antes Palmeiral, que existe de verdade). **[V]** Em 1979 a construtora quis ar de Miami e batizou de *Palm Lane*, alameda das palmeiras. O pintor do letreiro errou uma letra e saiu *Palm Lame*, palmeira sem graça. Consertar custava caro. **[P]** O povo fala "Pamelame", "o Lame" ou "lá na Pamela"; em toda reunião alguém quer trocar o M, e sempre perde. O trem anuncia sério: "Estação Palm Lame". A graça é o erro na placa, nunca uma pessoa.
 
 ## Capítulo 1: Grajaú
 1. **A fuga.** Diadema, de noite. Ela sai com uma mochila, pega o ônibus. Primeiros controles: andar, esconder, correr, celular.

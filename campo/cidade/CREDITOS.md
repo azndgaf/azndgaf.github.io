@@ -51,5 +51,5 @@ Medidas do táxi: Manual de Identidade Visual da Modalidade Táxi (Portaria SMT 
 
 `base-paulista.json` e `unreal/prontos/base/`: guia, calçada, árvore, poste e cota do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0); contorno e altura dos prédios, © colaboradores do OpenStreetMap (ODbL 1.0). Fachada, loja e cor são nossas.
 
-## Conjunto Palmeiral
+## Residencial Palm Lame
 Lugar inventado: relevo, casa, loja e textura (`prontos/base/conjunto-comum`) feitos por nós, sem mapa de terceiros. Letras das placas de `campo/marca/letras` (OFL).

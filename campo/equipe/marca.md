@@ -42,7 +42,7 @@ Ele gostou dos visores e quer um rádio único por carro. Proposta dos 50 em `ca
 Logos de Subsolo, Zero a Cem e Última Antena: `campo/marca/radios/tres-logos.jpg`.
 **PARA CARROS:** o Victor pediu mais cores e modelos de visor. São oito, em oito cores, nas suas medidas: `visores.html`, `telas/` e `gera/visor.js`. Não mexi nos seus arquivos. A 101,7 do visor atual é de rádio real; proponho outras no `LEIA.md`.
 **Não provado:** nenhum visto dentro do carro.
-### 29/12 22h30 · PRONTO, parte 2 de 2 · letreiros da Rua do Conjunto e Estação Palmeiral
+### 29/12 22h30 · PRONTO, parte 2 de 2 · letreiros da Rua do Conjunto e Estação Palm Lame
 `campo/marca/rua-do-conjunto/`, comece por `fotos/as-onze.jpg` e o `LEIA.md`. Dez comércios, cada um feito de um jeito: esmaltado de 1958, acrílico queimado, adesivo no vidro, PVC com letra solta, lona, LED, tábua, parede pintada à mão e pneu. A estação tem placa de entrada, plataforma e saída.
 **PARA CIDADE e INTERIORES:** `rua_do_conjunto.gltf` tem 20 malhas; `rua.json` diz lugar, cor de parede e barra, história e três coisas de cada dono. As frentes das fotos são estudo meu, não use a parede.
 **PARA DIREÇÃO:** três letreiros passam da Cidade Limpa de propósito (mercadinho, bazar e bar). **Falta:** ver na Unreal e com chuva, e alguém de fora aprovar.

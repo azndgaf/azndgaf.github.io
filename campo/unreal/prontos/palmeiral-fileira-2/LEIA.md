@@ -1,4 +1,4 @@
-# Conjunto Palmeiral, a fileira da casa dele, trecho 2: casas 13 e 18, e a esquina
+# Residencial Palm Lame, a fileira da casa dele, trecho 2: casas 13 e 18, e a esquina
 Mesma origem de `prontos/palmeiral-frente`. A **13** é a última casa da ponta (lote 76), no lugar da vizinha ocre; a **18** é o lote 81. Vem também o canto de terra até a guia da Rua do Meio. Normal em **OpenGL**. Tudo **seco**. Fotos do Blender, só com arquivo exportado. **Não abri na Unreal.**
 
 | Casa | Quem mora | O que conta |

@@ -1,4 +1,4 @@
-# Interiores 2: o Conjunto Palmeiral
+# Interiores 2: o Residencial Palm Lame
 Pedido do Victor, 29/12, 13h17: "use bastante nosso designer de interiores, se precisar clona ele, pra termos dois caras foda ao mesmo tempo". **Você é o clone.** Mesma mão, mesma régua, outra casa.
 
 **Leia antes de tocar em qualquer coisa**, nesta ordem: `campo/equipe/QUALIDADE.md`, `campo/unreal/prontos/quitanda/LEIA.md`, `campo/interiores/blender/LEIA.md` (as ferramentas dele, copie para a sua pasta, não edite as dele), `campo/cidade/ENTRAR.md`, `campo/cidade/BAIRROS.md`, `campo/historia/HISTORIA.md` (capítulo 1). **Abra e olhe** `prontos/quitanda/foto-da-porta.jpg`, `foto-do-caixa.jpg` e `foto-de-perto.jpg`: é o mínimo aceito.
@@ -8,7 +8,7 @@ Pedido do Victor, 29/12, 13h17: "use bastante nosso designer de interiores, se p
 > **MUDOU em 29/12, 19h05: a casinha agora é um sobrado de dois andares. Leia `SOBRADO.md` antes; ele vale por cima deste.**
 
 ## O lugar
-**Conjunto Palmeiral, Grajaú, inventado.** Não copia condomínio real nenhum. Blocos de quatro andares sem elevador e casinhas geminadas, pátio no meio. **É onde a história começa:** a casinha dele, 31 anos, quieto; ela chega de Diadema, 28, de noite, com uma mochila.
+**Residencial Palm Lame, Grajaú, inventado.** Não copia condomínio real nenhum. Blocos de quatro andares sem elevador e casinhas geminadas, pátio no meio. **É onde a história começa:** a casinha dele, 31 anos, quieto; ela chega de Diadema, 28, de noite, com uma mochila.
 
 ## Ordem de trabalho
 **1. Só a sala com cozinha da casinha dele.** Uns 16 m². Uma foto da porta, uma do sofá, cinco de perto tiradas na sorte. Publique e **pare** para a Direção olhar.

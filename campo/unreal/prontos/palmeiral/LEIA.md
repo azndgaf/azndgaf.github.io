@@ -1,4 +1,4 @@
-# Conjunto Palmeiral, casa 14: o sobrado dele, inteiro
+# Residencial Palm Lame, casa 14: o sobrado dele, inteiro
 Metros, Y para cima. Origem no chão, canto esquerdo de quem entra; X para a direita, -Z para dentro. Normal em **OpenGL**. Textura seca. As fotos saíram do Blender **só com estes arquivos**. **Não abri na Unreal.**
 
 Sala, cozinha, escada, quarto da frente, banheiro, quarto dos fundos e quintal. A janela da rua do quarto de cima vem da Obra: `prontos/palmeiral-frente/janela_cima.gltf`, no lugar que o `encaixe.json` de lá manda. Lá, desligue `provisorio`.

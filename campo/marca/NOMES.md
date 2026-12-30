@@ -1,5 +1,13 @@
 # Nomes: o fiscal (Diretor de marcas)
 
+## 30/12, 05h10: O VICTOR ESCOLHEU: RESIDENCIAL PALM LAME, ESTAÇÃO PALM LAME
+A história do erro na placa está em `historia/HISTORIA.md`. Busca da Direção: nada igual em São Paulo; parecidos, Palm Hill (Santo Amaro) e Palm D'Or (Alto da Lapa). **A Direção já trocou os textos** (guias, dados, história, falas do trem). Pastas e ids `palmeiral` ficam.
+**Falta, com você na frente:**
+1. Segunda busca, de rua, loteamento e marca.
+2. **Artes para refazer** (o texto ainda é o antigo dentro do gerador): placas da estação em `marca/rua-do-conjunto/gera/artes_rua.py`; letreiro da portaria em `interiores/blender/portaria/portaria.py`, `desenhos.py` e `exporta.py`; letreiro do Mercadinho do Lame (antes Mercadinho do Palmeiral); mapa e bilhete do trem em `unreal/prontos/trem/fonte/arte.py`; papéis em `palmeiral/blender/papel.py`; lambe e parede em `obra/perto/poste.py` e `obra/palmeiral/fileira/parede.py`; bueiro em `obra/palmeiral/farmacia/monta_farmacia.py`; placas da base em `cidade/gerador/conjunto_tex.py`; `palmeiral/planta/conjunto.py`.
+3. **O letreiro da portaria é a peça principal:** letra pintada à mão de 1979, elegante, com palmeirinha. O M é visivelmente do mesmo pintor, sem emenda: ele errou com capricho. Alguém já tentou riscar uma perna do M a chave.
+4. **Voz do trem para regravar:** `vozes/grajau`, fala "Este trem termina a viagem aqui, na Estação Palm Lame". Pronúncia da locutora: "pálm lâime", séria.
+
 ## Resumo de 30/12
 **93 nomes na lista: 3 vermelhos** (Palmeiral, Gecko e Ferroviários do Brás, à espera do Victor), **8 amarelos, 64 verdes, 18 sem busca.** O quarto vermelho, o carro Largo, já virou Praça. Lista completa em `fiscal-nomes.json`.
 Foi busca comum na web. **INPI: não consultado.** Sugestão sem busca está marcada na lista e passa por aqui antes de entrar. Faltam as lojas da Fatia 1 e o resto.

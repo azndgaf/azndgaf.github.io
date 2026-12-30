@@ -1,5 +1,5 @@
 # Farmácia Anchieta: gente, história e planta
-Rua do Conjunto, lado norte, Conjunto Palmeiral. Frente 9,90 m, fundo 13,24 m, pé-direito 3,40 m. Desenho: `planta.png`.
+Rua do Conjunto, lado norte, Residencial Palm Lame. Frente 9,90 m, fundo 13,24 m, pé-direito 3,40 m. Desenho: `planta.png`.
 
 ## De quem é
 **Seu Agenor Prado**, 76, abriu em 1983. **Lúcia**, 47, a filha, é a farmacêutica e mora em cima. Ele ainda mede pressão de manhã e senta na cadeira vermelha o resto do dia.

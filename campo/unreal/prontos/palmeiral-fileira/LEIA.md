@@ -1,4 +1,4 @@
-# Conjunto Palmeiral, a fileira da casa dele, trecho 1: casas 15, 16 e 17
+# Residencial Palm Lame, a fileira da casa dele, trecho 1: casas 15, 16 e 17
 11,1 m de frente, da parede até a rua de dentro, à direita do sobrado 14 (lotes 78, 79 e 80 de `palmeiral/planta/conjunto.json`, contando do zero). Metros, Y para cima, **mesma origem de `prontos/palmeiral-frente`**: a 15 começa em x 3,625. Normal em **OpenGL** (ligue Flip Green Channel). `_orm`: R oclusão, G rugosidade, B metal. Fotos do Blender, só com arquivo exportado. **Não abri na Unreal.**
 
 | Casa | Quem mora | O que conta |

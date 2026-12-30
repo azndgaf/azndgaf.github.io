@@ -1,4 +1,4 @@
-# Estação Palmeiral, corte e trilho
+# Estação Palm Lame, corte e trilho
 Base andável, lugar inventado. Metros, Y para cima, x leste, z sul; origem no zero de `campo/palmeiral/planta/conjunto.json` (planta x, y vira x, -z). **Todos os blocos entram na mesma origem.** Visto no Blender, **não aberto na Unreal nem medido na RTX 2060**.
 
 | Arquivo | Triângulos | O que é |

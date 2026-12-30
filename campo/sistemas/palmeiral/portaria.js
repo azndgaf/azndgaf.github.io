@@ -1,4 +1,4 @@
-// Portaria do Conjunto Palmeiral. Conhece quem mora, abre a cancela, anota a placa de quem não mora e chama a polícia.
+// Portaria do Residencial Palm Lame. Conhece quem mora, abre a cancela, anota a placa de quem não mora e chama a polícia.
 // NUNCA tem arma, nunca corre atrás, nunca encosta em ninguém. Não lê aparência: conhece a PESSOA (id), a placa e o que ela faz.
 import { criaSorte, lim } from '../base.js';
 export const PORTARIAS = { blocos: { nome: 'Rua do Conjunto', principal: true }, pedestre: { nome: 'Rua do Conjunto, a pé', principal: true }, casas: { nome: 'campo', principal: false } }, CANCELA = { abre: 2.2, fecha: 6, empena: .06 };

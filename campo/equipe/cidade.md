@@ -16,7 +16,7 @@ A lâmina de cima fica meio andar acima (1,40 m) e o lance de 8 degraus atravess
 **Não repeti nada.** A base antiga dos blocos continua no lugar até o sim. Depois dele: os 16 blocos, a mata, a estradinha e a churrasqueira.
 **PARA INTERIORES 2:** o bloco é este, medidas no `LEIA.md`. Faltam bicicleta, gato, saco de lixo e o apartamento.
 
-### 29/12 22h43 · PRONTO PARA CONFERIR · base andável do Conjunto Palmeiral
+### 29/12 22h43 · PRONTO PARA CONFERIR · base andável do Residencial Palm Lame
 Pastas `conjunto-*`, `estacao`, `avenida-1`, `campo`, `favelinha` e `mata-*` em `unreal/prontos/base/`, todas na **mesma origem**. Comecem por `conjunto-rua-4` (a rua da casa dele) e `conjunto-entrada` (Rua do Conjunto). Visto no Blender, **não aberto na Unreal nem medido na RTX**.
 **Relevo:** da Teotônio à portaria sobe 5,5 m; cada rua de dentro é plana e fica 1,45 m acima da anterior, com ladeira entre elas. O trilho passa 7,2 m abaixo da ponte.
 **Prova** (`cidade/dados/conjunto-prova.txt`): carro e a pé, zero buraco, nenhum degrau acima de 6,5 mm fora de escada, e agora testa também parede no caminho.

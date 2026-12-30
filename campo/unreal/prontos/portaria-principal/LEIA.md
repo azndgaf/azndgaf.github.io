@@ -1,4 +1,4 @@
-# Portaria principal do Conjunto Palmeiral (blocos A, Rua do Conjunto)
+# Portaria principal do Residencial Palm Lame (blocos A, Rua do Conjunto)
 **Modelada e exportada; o passe de foto parou no meio** porque a Direção me passou para a roupa. Só há foto do fim de tarde, no Blender. **Não vi na Unreal, nem de noite, nem na chuva.** A ADM ainda não começou.
 - Origem do `conjunto.json`, igual aos blocos da base. Sai `portaria_principal` de `conjunto-entrada/provisorio`.
 - `estrutura`, `azulejo`, `ferragem`, `miudo`, `vidro`, `luz`: ficam parados. `mexe`: cancelas, portas, janelas, portinhola e catraca, com pivô e eixo em `portaria.json`. `solto`: 24 coisas, com massa.

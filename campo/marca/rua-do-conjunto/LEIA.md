@@ -13,7 +13,7 @@ Veja `fotos/as-onze.jpg`, `fotos/rua-norte-noite.jpg`, `fotos/rua-sul-dia.jpg` e
 | Loja de tudo | **Bazar Chega Quinta** | lona com a lista do que vende |
 | Bar com sinuca | **Bar Última Ficha** | pintado à mão na parede |
 | Borracharia | **Borracharia do Seu Olavo** | tábua e pneu pintados |
-| Estação | **Estação Palmeiral** | placa de entrada, de plataforma e de saída |
+| Estação | **Estação Palm Lame** | placa de entrada, de plataforma e de saída |
 
 ## O que usar
 - `rua_do_conjunto.gltf`: 20 malhas `rc_*`, 33 mil triângulos ao todo, em metros, frente para +Z, costas em zero, pivô no meio da face. Todas estão no zero, uma sobre a outra: use uma de cada vez.

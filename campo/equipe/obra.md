@@ -52,7 +52,7 @@
 - **Régua, noite:** meio, claro e pico no alvo; preto 19 (alvo 16), cor 0,33 (0,27) e quente 2,3 (1,2). A vitrine acesa puxa os três.
 - **A ESTEIRA.md mistura duas réguas:** o Alfazema fica em frente ao **Hotel**, não à Quitanda. A lista do meu lado está certa em Z do jogo; a de Interiores 1 parece estar 20 m deslocada.
 **PARA INTERIORES 1:** o asfalto emenda no eixo com o do Hotel, degrau de 1 mm. Quando publicar trecho novo, rode `python3 campo/obra/augusta/recorta.py`, ou os buracos do meu lado fecham.
-**AGORA:** Conjunto Palmeiral, a fileira da casa dele.
+**AGORA:** Residencial Palm Lame, a fileira da casa dele.
 
 ### 29/12 20h15 · A FRENTE DO SOBRADO 14 pronta em `unreal/prontos/palmeiral-frente/` · PAREI
 **PARA DIRECAO:** abram `foto-sol.jpg` e `foto-noite.jpg`; `lado-a-lado.jpg` põe a noite junto da Quitanda e da sala. 912 mil triângulos.

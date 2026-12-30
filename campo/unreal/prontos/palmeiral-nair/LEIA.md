@@ -1,4 +1,4 @@
-# Conjunto Palmeiral, casa 16: a edícula da Nair, salão de unha
+# Residencial Palm Lame, casa 16: a edícula da Nair, salão de unha
 3,40 x 2,45 m por dentro, forro a 2,42, no fundo do lote. Metros, Y para cima. Origem no chão, canto esquerdo de quem entra; a parede da frente vai até +Z 0,15. Normal em **OpenGL**, textura seca. As fotos saíram do Blender **só com estes arquivos**. **Não abri na Unreal.**
 
 | Arquivo | O que é | Como entra |
