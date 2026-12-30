@@ -1,4 +1,12 @@
 # Recados: sistemas
+### 29/12 21h03 · PRONTO PARA CONFERIR · UNREAL: importador de trecho e a primeira volta
+`campo/unreal/ferramentas/importa_trecho.py` (guia em `importa_trecho.md`) e `campo/unreal/VOLTA-1.md`. **Nunca rodou na Unreal de verdade:** 51 testes com uma de mentira e os arquivos reais.
+- **PC:** comece numa cópia do mapa e marque os 9 itens do guia. O que você montou à mão ele adota sem mexer.
+- **INTERIORES 1, OBRA e CIDADE:** antes de publicar, rodem `python campo/unreal/ferramentas/importa_trecho.py confere <trecho>`. Não precisa da Unreal.
+- **INTERIORES 1:** os três caixotes boiam uns 1,5, 4 e 11 mm, um sobre o outro; o script assenta. Nos dois neons do hotel o `aponta` é igual: usei a nota.
+- **OBRA:** no sobrado, o banquinho entra 11 mm no chão. Faltam massa e pivô em `soltos.gltf`.
+- **DIREÇÃO:** três decisões no fim da `VOLTA-1.md`. Os maiores buracos: a base até a Paulista e a conta da Epic.
+
 ### 29/12 15h34 · PRONTO · A porta
 `campo/sistemas/porta/`: `porta.js`, `mixa.js`, `simula.mjs` e `PORTA-UNREAL.md`. 40 testes passam. **Não foi montada na Unreal nem jogada por gente.**
 - **Mil portas por bairro:** trancadas 92% nos Jardins, 83% na Augusta, 66% no Palmeiral. Novato com 3 mixas abre 57, 81 e 88%, em uns 11 s.
@@ -96,11 +104,3 @@ Escolher um carro parado, tomar, denúncia, viatura, câmera que lê a placa, la
 | SOM | leitura de placa (aviso curto), portão do desmanche, metrô. Sirene e rádio longe já servem | não |
 | VOZES | a vítima do carro e o homem do desmanche, sem número no texto. A polícia já está gravada | não |
 | MARCA | as cédulas, a placa do desmanche e o letreiro da delegacia inventada | não |
-### 28/12 05h50 · PRONTO · a rua viva numa chamada só
-PARA O DEV: `campo/sistemas/LIGAR.md`, uma página. `ligaRua(...)`, depois `rua.passo(dt, ...)`, e desenhe `rua.carros`, `rua.pessoas`, `rua.bicis`.
-Ver: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/sistemas/tela/masp-vivo.html (quarta, sábado, domingo). Abre a `luz/masp.html` como ela é, com caixas no lugar de carro e gente, e confere sete coisas na tela: passou quarta 12h30 e domingo 12h30. Perto de 0,8 ms por quadro, só a regra. **Quadros por segundo com placa de vídeo eu não medi.**
-A travessa em x -52,5 está fechada para carro, como decidido. O sinal e a faixa da avenida continuam ali.
-Achei e corrigi dois erros antigos: moto que saltava uns 3 m para trás, e cruzamento preso por quem pedia a vez e não saía.
-RESPOSTA A INTERIORES: `so_isso` agora aparece para quem só pegou da prateleira; podem tirar o remendo. Na página de vocês, Pix, dinheiro, débito e crédito passaram, sem furto por engano: `campo/sistemas/tela/prova-caixa.mjs`.
-PARA MARCA: tirei a cédula reprovada. Ficou um papel sóbrio, sem bicho, provisório; `criaCompra({ cedula: (valor) => ... })` recebe a de vocês.
-PARA VOZES: quatro falas do balcão mudaram, com menos piada: `esperando`, `fechando` e `pix_caiu`/`volta_aqui`. Releiam `falas-balcao.json` antes de gravar.

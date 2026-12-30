@@ -1,0 +1,5 @@
+{
+ "leia": "O que o PC decidiu no olho e não pode se perder quando um trecho for importado de novo. '*' vale para todos. luz: lumens por nome. materiais: nome do material no glTF -> caminho no projeto. textura_max: nome da textura -> lado em pixels. substitutos: arquivo de várias peças -> Blueprint do projeto.",
+ "*": {"materiais": {}, "textura_max": {}, "substitutos": {}},
+ "rua": {"luz": {"letreiro": 700}}
+}
