@@ -14,25 +14,25 @@
  },
  "portes": {
   "adulta": {
-   "l0": 657884,
-   "l1": 51378,
+   "l0": 657784,
+   "l1": 51278,
    "l2": 192,
    "nos": {
     "l0": {
      "madeira": 107536,
      "folhas_verao": 224388,
      "folhas_primavera": 191004,
-     "tufos_primavera": 9056,
+     "tufos_primavera": 8952,
      "folhas_inverno": 125160,
-     "tufos_inverno": 740
+     "tufos_inverno": 744
     },
     "l1": {
      "madeira": 11448,
      "folhas_verao": 12466,
      "folhas_primavera": 10676,
-     "tufos_primavera": 9056,
+     "tufos_primavera": 8952,
      "folhas_inverno": 6992,
-     "tufos_inverno": 740
+     "tufos_inverno": 744
     },
     "l2": {
      "longe_verao": 64,
@@ -45,25 +45,25 @@
    "tronco": 0.43
   },
   "larga": {
-   "l0": 518826,
-   "l1": 40174,
+   "l0": 518834,
+   "l1": 40182,
    "l2": 192,
    "nos": {
     "l0": {
      "madeira": 79946,
      "folhas_verao": 179004,
      "folhas_primavera": 152220,
-     "tufos_primavera": 7356,
+     "tufos_primavera": 7396,
      "folhas_inverno": 99708,
-     "tufos_inverno": 592
+     "tufos_inverno": 560
     },
     "l1": {
      "madeira": 8184,
      "folhas_verao": 9946,
      "folhas_primavera": 8522,
-     "tufos_primavera": 7356,
+     "tufos_primavera": 7396,
      "folhas_inverno": 5574,
-     "tufos_inverno": 592
+     "tufos_inverno": 560
     },
     "l2": {
      "longe_verao": 64,
@@ -76,25 +76,25 @@
    "tronco": 0.37
   },
   "nova": {
-   "l0": 90930,
-   "l1": 6976,
+   "l0": 90870,
+   "l1": 6916,
    "l2": 192,
    "nos": {
     "l0": {
      "madeira": 18694,
      "folhas_verao": 29328,
      "folhas_primavera": 25104,
-     "tufos_primavera": 1264,
+     "tufos_primavera": 1200,
      "folhas_inverno": 16452,
-     "tufos_inverno": 88
+     "tufos_inverno": 92
     },
     "l1": {
      "madeira": 1690,
      "folhas_verao": 1630,
      "folhas_primavera": 1406,
-     "tufos_primavera": 1264,
+     "tufos_primavera": 1200,
      "folhas_inverno": 898,
-     "tufos_inverno": 88
+     "tufos_inverno": 92
     },
     "l2": {
      "longe_verao": 64,

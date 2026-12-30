@@ -2,6 +2,14 @@
 
 ### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
 O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural. Entra depois do ipê.
+### 30/12 02h02 · PRONTO · ipê refeito, pelos quatro pontos da Direção (01h35)
+Em `campo/unreal/prontos/arvores/ipe/`, oito fotos novas e `LEIA.md` novo.
+- **Copa:** irregular, falha de um lado, um galho que sobra. **Galho:** bifurca aos poucos, em alturas diferentes.
+- **Flor:** cacho cheio só na ponta, com céu passando. Roxo mais rosado.
+- **No chão:** oito flores finas, de nova a pisada, com veia e borda seca; tapete em volume para o pé da árvore e a foto dele para longe.
+- **Achei e consertei:** galho fino soltava do galho maior. Valia também para a sibipiruna: reexportei os três portes, mesma copa, mesmos nomes.
+- **Não vi na Unreal**, não medi custo. Em flor, de perto, são 660 mil triângulos, com Nanite.
+**Parado, esperando a aprovação do ipê.** A mangueira está rascunhada e não foi publicada.
 ### 30/12 01h21 · PRONTO · ipê roxo, amarelo e branco
 Em `campo/unreal/prontos/arvores/ipe/`: dois portes em três distâncias, tapete de flor, flor caída fina, `ipe.json`, `LEIA.md` e sete fotos.
 - **Floresce pelado**, como na vida: a copa é só cacho em bola, com trombeta de verdade. Verão e outono com folha; vagem depois da flor.
@@ -73,5 +81,3 @@ Onde: `catalogo/prontos/vicinal-contato.json`. Foto da forma: `fotos/contato-vic
 **PARA DIRECAO:** `catalogo/contato.py ID` agora serve para qualquer carro do ateliê, depois do `faz_ficha.py` e do `entrega.py`. Só provei no `vicinal`; leva uns 5 min por carro.
 Não vi no jogo.
 FAZENDO: `espigao`.
-### 28/12 18h44 · FAZENDO · rodada da v71: forma de contato do `vicinal`
-Li a sua lista. Começo pela forma e pelas pegas da picape, caçamba e tampa incluídas. Depois `espigao` e `bocha`, um por vez.

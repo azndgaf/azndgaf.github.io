@@ -20,25 +20,25 @@
  },
  "portes": {
   "adulto": {
-   "l0": 894382,
-   "l1": 47228,
+   "l0": 750784,
+   "l1": 35858,
    "l2": 256,
    "nos": {
     "l0": {
-     "madeira": 63042,
-     "folhas_verao": 117864,
-     "folhas_outono": 74112,
-     "flor": 637320,
-     "vagens": 2044
+     "madeira": 33356,
+     "folhas_verao": 54816,
+     "folhas_outono": 34584,
+     "flor": 627164,
+     "vagens": 864
     },
     "l1": {
-     "madeira": 7076,
-     "folhas_verao": 6548,
-     "folhas_outono": 4116,
-     "flor_roxo": 9148,
-     "flor_amarelo": 9148,
-     "flor_branco": 9148,
-     "vagens": 2044
+     "madeira": 4138,
+     "folhas_verao": 3046,
+     "folhas_outono": 1926,
+     "flor_roxo": 8628,
+     "flor_amarelo": 8628,
+     "flor_branco": 8628,
+     "vagens": 864
     },
     "l2": {
      "longe_folhas_verao": 64,
@@ -47,30 +47,30 @@
      "longe_flor_branco": 64
     }
    },
-   "altura": 9.6,
-   "copa": 7.0,
-   "tronco": 0.33
+   "altura": 9.8,
+   "copa": 8.4,
+   "tronco": 0.34
   },
   "novo": {
-   "l0": 197024,
-   "l1": 10360,
+   "l0": 190142,
+   "l1": 9146,
    "l2": 256,
    "nos": {
     "l0": {
-     "madeira": 19568,
-     "folhas_verao": 24888,
-     "folhas_outono": 15768,
-     "flor": 136400,
-     "vagens": 400
+     "madeira": 11938,
+     "folhas_verao": 12576,
+     "folhas_outono": 7836,
+     "flor": 157572,
+     "vagens": 220
     },
     "l1": {
-     "madeira": 1854,
-     "folhas_verao": 1384,
-     "folhas_outono": 878,
-     "flor_roxo": 1948,
-     "flor_amarelo": 1948,
-     "flor_branco": 1948,
-     "vagens": 400
+     "madeira": 1272,
+     "folhas_verao": 700,
+     "folhas_outono": 462,
+     "flor_roxo": 2164,
+     "flor_amarelo": 2164,
+     "flor_branco": 2164,
+     "vagens": 220
     },
     "l2": {
      "longe_folhas_verao": 64,
@@ -79,9 +79,9 @@
      "longe_flor_branco": 64
     }
    },
-   "altura": 5.6,
-   "copa": 3.8,
-   "tronco": 0.15
+   "altura": 5.9,
+   "copa": 4.4,
+   "tronco": 0.144
   }
  }
 }

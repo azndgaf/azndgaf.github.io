@@ -41,12 +41,13 @@ def cadeias(P,pai,r0):
 RZ=[]; CAIADA=True; ALT_CAL=1.25
 def tubos(P,C,r,g,H,partes=1.,leve=False):
     """pele dos galhos; o tronco abre em raiz e leva a casca em volume até 3 m"""
-    V,N,U,F,K,M=[],[],[],[],[],[]; pont=[]; b=0; RZ[:]=[]
+    V,N,U,F,K,M=[],[],[],[],[],[]; pont=[]; b=0; RZ[:]=[]; Pn=P.copy()
     for ci,c in enumerate(C):
-        p=P[c].copy(); q=r[c].copy(); 
+        p=P[c]+(Pn[c[0]]-P[c[0]]); q=r[c].copy(); 
         if ci: q[0]=min(q[0],q[1]*1.25)
         for _ in range(3 if q[0]>.03 else 14): p[1:-1]=.25*p[:-2]+.5*p[1:-1]+.25*p[2:]
         L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]; fino=np.clip(1-q/.03,0,1); p[:,2]-=.10*fino*(L/max(L[-1],.3))**2*min(L[-1],1.2); 
+        Pn[c[1:]]=p[1:]                                     # o filho nasce de onde o pai ficou depois de alisado
         if L[-1]<.05 or (leve and q[0]<.0095): continue
         ps=(.05 if ci==0 else max(.14,min(q[0]*2.2,.22)))*(3.2 if leve else 1); t=np.linspace(0,L[-1],max(3,int(L[-1]/ps)+1)); X=np.stack([np.interp(t,L,p[:,k]) for k in range(3)],-1); 
         if len(X)>4: X[1:-1]=.25*X[:-2]+.5*X[1:-1]+.25*X[2:]
