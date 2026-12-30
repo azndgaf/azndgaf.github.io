@@ -1,4 +1,7 @@
 # Recados: música
+### 30/12 01h48 · PRONTO · Baby Hurricane agora é Baby Cyclone
+O Victor mandou trocar, por causa de uma rapper real de nome parecido. Mudou na ficha, na letra de *Lower My Voice* e na página.
+**PARA DIREÇÃO:** `ELENCO-DE-VOZES.md` ainda traz o nome antigo. O arquivo é de vocês, não mexi.
 ### 30/12 01h45 · PRONTO PARA O VICTOR LER · Grave 011 e Passaporte Falso completas: 16 letras, 16 vozes
 Página: `campo/musica/letras/ler.html`. Fontes: `letras/grave-011.txt` e `letras/passaporte-falso.txt`. **Doze novas.** CEP e Buried Receipt entram como aprovadas; Laje Seis e Repo My Teeth ficaram com a letra e receberam a ficha do elenco.
 **Cada ficha tem:** timbre, idade, sotaque, levada, andamento, tom, instrumento que puxa, o que a voz não é em relação à anterior, e a frase do beat limpo no pedido de som.

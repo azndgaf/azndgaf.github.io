@@ -962,7 +962,7 @@ One of us gotta be sorry. One of us gotta be alive.
 (Prayer) Heat work now.  
 
 ## Lower My Voice
-**Baby Hurricane.** 24 anos, Bronx. Foi demitida de onze empregos por causa do volume. Do décimo segundo, demitiram o chefe.
+**Baby Cyclone.** 24 anos, Bronx. Foi demitida de onze empregos por causa do volume. Do décimo segundo, demitiram o chefe.
 
 **Tema:** Uma recepcionista temporária ouve que fala alto demais. O chefe passa a mão. Ela anota tudo num caderno e um dia pega o microfone do prédio.
 **Em português:** Ela sussurra o que mandaram e grita o que pensa. Anota data, hora e qual mão. O RH é irmã dele e pede menos barulho. Numa reunião ele encosta de novo, ela vira a jarra no colo dele, tranca-se com o interfone e lê o caderno para onze andares. As mulheres do prédio saem para a escada. A segurança também estava esperando. Ele sai com o vaso de planta. A planta volta.
@@ -1025,7 +1025,7 @@ She said, "I been waitin' on this since they cut my dental and my gym"
 (whisper) We walked him out. With his plant. And his little plaque  
 (scream) AND THE PLANT CAME BACK! THE PLANT CAME BACK!  
 (whisper) Now I answer every phone up there. My name on the wall  
-(scream) HURRICANE AND DENISE AND THEM! HOW MAY I DIRECT YOUR CALL?  
+(scream) CYCLONE AND DENISE AND THEM! HOW MAY I DIRECT YOUR CALL?  
 
 [Chorus]
 (whisper) They said lower my voice. (floors) WHAT?  
@@ -1046,7 +1046,7 @@ Please hold.
 **Instrumentos:** Sino, coro grave de mulheres, 808 limpo que desliza, prato de porcelana e garfo no contratempo
 **Voz:** Mulher de 29, Memphis, arrastada, doce, ameaça sorrindo. Quanto mais mel, mais perigo
 **Levada:** Tercinas, cadência em três, como valsa em chão molhado
-**O que ela não é:** A Hurricane grita para ser ouvida. A Nita sussurra porque a sala já calou
+**O que ela não é:** A Cyclone grita para ser ouvida. A Nita sussurra porque a sala já calou
 **Pedido de som:** `southern gothic triplet rap, 74 BPM, D minor, funeral bell, low female choir, clean gliding 808, porcelain plate and fork percussion, African American female rapper 29, Memphis drawl, sweet honeyed smiling menacing voice, rolling triplet waltz-like flow, slow burn revenge, heavy, deep clean controlled sub bass, articulate bassline with movement, punchy kick, headroom, no distortion, no clipping`
 
 [Verse 1]
