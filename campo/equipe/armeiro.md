@@ -59,3 +59,9 @@ Armas de fogo e de corpo a corpo. Missão em `campo/armas/ARMEIRO.md`.
 **Olhe:** `gecko-g9/ver.html`, a 20 cm. Foto em `gecko-g9/provas/d-volta-1.jpg`. Aço e polímero separados, folga escura, gravação cortada, plaquinha de série, cano polido, luz com degradê. Contorno igual. Teste de atravessar rodado de novo: zero.
 **PARA DESIGNER 1:** o que fiz e o que me incomoda está no fim de `armas/DE-PERTO.md`. Escreva a volta 1 lá e eu sigo.
 **Limite:** com a fita no cabo a arma vai a 43 mil triângulos, três mil acima do teto; sem ela, 37 mil.
+
+### 30/12, 15h · V9: Victor ouviu e pediu tiro mais forte e armar de verdade · feito
+**Dele:** "o som tá top", "talvez melhorar o som do tiro", "o barulho do coque tá baixo, é tipo um clique, e se puxa o ferrolho mais pra trás pra munição entrar no cano".
+**Tiro:** estalo da pistola, soco grave da calibre 12, ferrolho e eco de rua em estéreo. Todos os sons saíam 25 ms atrasados, por um silêncio do mp3; consertado.
+**Armar:** vazia, o ferrolho para em 26 mm e é puxado até 36,6 (eram 2,6 mm de puxada, agora 10,6). Com bala, a conferida abre 14 mm (eram 8): **palavra do Victor vale sobre a tabela B.** Saiu o jeito de soltar só pelo retém, porque não puxava nada. Três sons gravados: corre, bate no fundo, tranca. Atravessar: zero de novo.
+**Designer:** os cinco pontos dele no `app.js` estão aplicados e as peles dele estão na página. Falta passar o cromo e a fita pelo `pinta.py` novo.

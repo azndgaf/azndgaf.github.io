@@ -35,14 +35,24 @@ def sons(): # tudo gravado, do campo/som (créditos em campo/som/CREDITOS.md); a
     def pico(x, db=-1.): return x / np.abs(x).max() * 10 ** (db / 20)
     def faixa(x, lo, hi): return sosfiltfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
     fer, raspa, sai, cai = le('arma/pistola-ferrolho'), le('arma/pistola-raspa-1'), le('arma/pistola-pente-sai'), [le(f'arma/pistola-pente-cai-{i}') for i in (1, 2)]
-    for i in range(1, 6): # estalo + corpo grave + ferrolho 30 ms depois + cauda da sala
-        t, l = pico(le(f'arma/pistola-tiro-{i}')), pico(le(f'arma/pistola-longe-{1 + i % 3}')); grave = pico(faixa(np.pad(t, (0, 9000)), 80, 160)) * np.exp(-np.arange(len(t) + 9000) / SR / .16); y = soma((0, t, 1), (0, grave, .55), (.03, pico(corta(fer, 0, .4)), 10 ** (-17 / 20)), (.004, l, 10 ** (-14 / 20))); y = np.tanh(y * 1.25); o[f'tiro{i}'] = pico(y)
-    o['puxa'] = pico(soma((0, corta(raspa, .03, .24), .9), (.10, corta(fer, 0, .12), .35)), -5); o['raspa'] = pico(corta(raspa, .03, .30), -6); o['fecha'] = pico(corta(fer, .135, .5), -2); o['entra'] = pico(le('arma/pistola-pente-entra'), -2); o['sai'] = pico(sai, -4); o['seco'] = pico(le('arma/pistola-seco'), -4)
+    def env(n, k): return np.exp(-np.arange(n) / SR / k)
+    for i in range(1, 6): # estalo da pistola + soco grave da calibre 12 + ferrolho + sala e eco de rua, cada ouvido com o seu
+        t, d = pico(le(f'arma/pistola-tiro-{i}')), le(f'arma/calibre12-tiro-{1 + i % 4}'); d = np.pad(d, (0, 12000)); la, lb = (pico(le(f'arma/pistola-longe-{1 + (i + k) % 3}')) for k in (0, 1))
+        soco, peito = pico(faixa(d, 38, 125)) * env(len(d), .15), pico(faixa(d, 125, 480)) * env(len(d), .09); agudo = pico(t - faixa(t, 20, 1800)) * env(len(t), .05); lados = []
+        for l, atr in ((la, .118), (lb, .171)):
+            eco = pico(faixa(l, 120, 2200)); y = soma((0, t, .85), (0, agudo, .30), (.002, soco, 1.0), (0, peito, .55), (.034, pico(corta(fer, 0, .4)), .13), (.006, l, .30), (atr, eco, .11), (atr * 2.1, eco, .05)); lados.append(np.tanh(y * 1.9))
+        n = max(map(len, lados)); y = pico(np.stack([np.pad(x, (0, n - len(x))) for x in lados], 1), -1.5); k = max(0, np.argmax(np.abs(y).max(1) > .12) - 66); y = y[k:]; y[:44] *= np.linspace(0, 1, 44)[:, None]; o[f'tiro{i}'] = y
+    f76, sub, bomba = le('arma/fuzil762-ferrolho'), le('arma/submetralhadora-ferrolho'), le('arma/calibre12-bombeia')
+    def bate(*p, forca=2.4): # várias batidas com o pico no mesmo instante: um CLAC só, cheio
+        q = [(pico(x, 0), g) for x, g in p]; m = max(int(np.argmax(np.abs(x))) for x, _ in q); y = soma(*(((m - int(np.argmax(np.abs(x)))) / SR, x, g) for x, g in q)); y = np.tanh(y / np.abs(y).max() * forca); return pico(y, -1)
+    y = bate((corta(raspa, .03, .30), 1.), (corta(f76, 0, .115), .7), (corta(bomba, .02, .12), .35), forca=3.); o['corre'] = pico(y, -4)
+    o['fundo'] = bate((corta(f76, .10, .20), 1.), (corta(sub, .185, .30), .9), (corta(fer, 0, .11), .6), (corta(bomba, .10, .24), .55))
+    o['tranca'] = bate((corta(fer, .135, .5), 1.), (corta(f76, .245, .45), .9), (corta(sub, .41, .60), .7), (corta(bomba, .33, .47), .6), forca=2.8); o['raspa'] = pico(corta(raspa, .03, .30), -6); o['fecha'] = pico(corta(fer, .135, .5), -2); o['entra'] = pico(le('arma/pistola-pente-entra'), -2); o['sai'] = pico(sai, -4); o['seco'] = pico(le('arma/pistola-seco'), -4)
     o['preso1'] = pico(corta(fer, 0, .11), -4); o['preso2'] = pico(corta(raspa, .04, .17), -4); o['preso3'] = pico(corta(sai, 0, .10), -5); o['preso4'] = pico(soma((0, corta(raspa, .05, .13), 1), (.045, corta(fer, 0, .09), .8)), -4)
     o['soltou'] = pico(soma((0, corta(raspa, .03, .14), .7), (.03, corta(fer, 0, .12), 1)), -2)
     for i in (1, 2): o[f'pente_cai{i}'] = pico(cai[i - 1], -3)
     for i in range(1, 7): x = pico(le(f'capsula/capsula-concreto-{i}'), -3); k = np.argmax(np.abs(x) > .05); o[f'capsula{i}'] = x[max(0, k - 60):]
-    o = {k: b64(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '112k', '-f', 'mp3', '-'], input=v.astype(np.float32).tobytes(), capture_output=True, check=True).stdout) for k, v in o.items()}
+    o = {k: b64(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', str(v.shape[1] if v.ndim > 1 else 1), '-i', '-', '-b:a', '160k' if v.ndim > 1 else '112k', '-f', 'mp3', '-'], input=v.astype(np.float32).tobytes(), capture_output=True, check=True).stdout) for k, v in o.items()}
     open(SAI + '/sons.js', 'w').write('window.V9_SONS=' + json.dumps(o)); print(len(o), 'sons', os.path.getsize(SAI + '/sons.js') // 1024, 'KB')
 if __name__ == '__main__':
     os.makedirs(SAI, exist_ok=True)
