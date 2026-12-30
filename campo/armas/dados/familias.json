@@ -1,7 +1,7 @@
 {
  "leia": "Família é corpo + encaixes + peças. Arma nova = uma linha em fogo.json ou corpo.json com o nome de uma destas famílias.",
  "marcas": {
-  "gecko": {"nome": "Gecko", "simbolo": "uma lagartixa", "de": "Victor"},
+  "gecko": {"nome": "Gattolocco", "simbolo": "uma lagartixa", "de": "Victor"},
   "buffalo": {"nome": "Buffalo", "simbolo": "cabeça de búfalo de frente", "de": "Victor"},
   "vick_junior": {"nome": "Vick Junior", "simbolo": "assinatura de pai para filho", "de": "Victor"},
   "silva_wilson": {"nome": "Silva & Wilson", "simbolo": "placa de cartório", "de": "Victor"},

@@ -1,5 +1,13 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
 
+## 30/12, 05h15: A MARCA AGORA É GATTOLOCCO (Victor). Gecko acabou
+Existe marca alemã de munição com o mesmo som de Gecko. A nova é do Victor: **Gattolocco**, tudo junto, dois T, dois C. Ouve-se de longe de qual família ela veio, e o nome é nosso. A pistola é a **Gattolocco G9**; "G19" é número de modelo real e não entra.
+- **Sai a lagartixa. Entra o gato doido:** cabeça de gato de rua, orelha rasgada, um olho maior que o outro. Marca pequena, a traço só, que funcione gravada a laser com 6 mm.
+- **Os detalhes nossos mudam junto:** ranhuras do ferrolho como **unhada**, quatro cortes inclinados que afinam na ponta; cabo áspero como **língua de gato**, papilas miúdas viradas para trás; no fundo do carregador, uma patinha discreta. O resto da lista (guarda-mato, janela, mira, traseira) continua.
+- **Forma:** nada muda. O barro segue como está, e isto só entra depois de ele passar.
+- **Nomes da família trocados** em `dados/fogo.json`: Filhote, Siamesa, No Cio, Pulga, Vira-Lata, Jaguatirica, Suçuarana, de Botas, Novelo. São provisórios até o fiscal pesquisar. Ids e a pasta `gecko-g9` ficam.
+- Onde este guia ainda disser Gecko ou escama, leia Gattolocco e unhada.
+
 ## 30/12, 04h42: FORMATO PRIMEIRO. Vale para as 100 e manda sobre o resto
 Victor: "vamo melhorar MUITO o design, mais parecido com as reais, **principalmente no formato**; muda uns detalhes pra ficar diferente da real, pra não ter copyright".
 
@@ -82,7 +90,7 @@ Não são 150 modelagens. São umas **22 famílias** de fogo e **12** de corpo a
 ## Marcas que o Victor já criou
 | Fictícia | Símbolo |
 |---|---|
-| **Gecko** (a primeira pistola é a **Gecko G9**; "G19" é número de modelo real, então não usamos) | uma lagartixa |
+| **Gattolocco** (a primeira pistola é a **Gattolocco G9**; "G19" é número de modelo real, então não usamos) | um gato de rua doido |
 | **Buffalo** | cabeça de búfalo, brasileira, a mais comum na rua |
 | **Vick Junior** | assinatura de pai para filho |
 | **Silva & Wilson** | revólver, placa de cartório de sócios. Desenho próprio, nada de iniciais entrelaçadas |

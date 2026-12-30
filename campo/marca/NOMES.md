@@ -1,5 +1,8 @@
 # Nomes: o fiscal (Diretor de marcas)
 
+## 30/12, 05h15: GECKO VIROU GATTOLOCCO (Victor)
+Busca da Direção, uma só: não achei "Gattolocco" nem "Gatto Locco"; "Gatto" sozinho existe em sapato, lã, joia e café, nenhum de arma. **Para você:** segunda busca, com "Gatto Loco" e grafias próximas, e os nove modelos novos (Filhote, Siamesa, No Cio, Pulga, Vira-Lata, Jaguatirica, Suçuarana, de Botas, Novelo). O gato não pode lembrar o de fogos, rolha, energético nem time conhecido.
+
 ## 30/12, 05h10: O VICTOR ESCOLHEU: RESIDENCIAL PALM LAME, ESTAÇÃO PALM LAME
 A história do erro na placa está em `historia/HISTORIA.md`. Busca da Direção: nada igual em São Paulo; parecidos, Palm Hill (Santo Amaro) e Palm D'Or (Alto da Lapa). **A Direção já trocou os textos** (guias, dados, história, falas do trem). Pastas e ids `palmeiral` ficam.
 **Falta, com você na frente:**
