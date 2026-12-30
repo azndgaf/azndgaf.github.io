@@ -54,8 +54,8 @@ def monta(luz,alvo=(1.2,1.1)):
     for z in(.8,1.21,1.63,2.04): tijolo('g',(3.355,-1.38,z-.012),(3.38,-.18,z+.012),esc)
     k=K('ceu'); k.t.nodes.remove(k.b); e=k.n('ShaderNodeEmission'); g=k.sep(k.P)[2]; ceu=k.mix((.30,.33,.30),(.62,.80,1.),k.ss(1.12,1.22,g)); ceu=k.mix(ceu,(1.,.97,.92),k.ss(1.5,2.1,g)); k.l(ceu,e.inputs[0]); e.inputs[1].default_value={'rasante':.25,'frente':1.2,'reflexo':5.}[luz]; k.l(e.outputs[0],k.o.inputs[0]); quadro('ceu',3.9,-.8,1.4,2.6,2.2,(-1,0,0),k.m)
     def area(p,a,w,h,en,c): l=bpy.data.lights.new('a','AREA'); l.shape='RECTANGLE'; l.size=w; l.size_y=h; l.energy=en; l.color=c; o=bpy.data.objects.new('a',l); o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(o)
-    if luz=='rasante': area((ax-.55,-.075,az+.42),(ax,0,az),.04,.04,7.5,(1,.82,.60))
-    if luz=='frente': area((ax-.5,-1.1,az+.7),(ax,0,az),.35,.35,14,(1,.93,.84))
+    if luz=='rasante': area((ax-.55,-.075,min(az+.42,2.34)),(ax,0,az),.04,.04,7.5,(1,.82,.60))
+    if luz=='frente': area((ax-.5,-1.1,min(az+.7,2.25)),(ax,0,az),.35,.35,14,(1,.93,.84))
     if luz=='reflexo': area((3.3,-.8,1.4),(1,-.3,1.1),1.1,1.2,26,(.82,.91,1))
     b=liso('bulbo',(1,.78,.5),.5,0,40 if luz!='rasante' else 4); bpy.ops.mesh.primitive_uv_sphere_add(radius=.032,location=(1.9,-.9,1.95)); bpy.context.object.data.materials.append(b)
     sc.world=bpy.data.worlds.new('w'); sc.world.use_nodes=True; (sc.world.node_tree.nodes.get('Background') or sc.world.node_tree.nodes.new('ShaderNodeBackground')).inputs[1].default_value=0.

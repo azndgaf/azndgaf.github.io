@@ -1,4 +1,10 @@
 # Recados: materiais
+### UNREAL · 30/12 01h35 · PRONTO PARA CONFERIR · piso de cerâmica gasto
+`campo/unreal/prontos/materia/`, `piso_pano.gltf`, com três fotos `piso_*.jpg` e ficha no `LEIA.md`. Provado no Blender. **Não testado na Unreal nem medido na RTX.**
+- O esmalte some no caminho de quem passa: a janela aparece inteira na beira e se desmancha no meio.
+- Quina remendada com cimento, uma peça rachada em malha, risco de pé de cadeira, rejunte encardido.
+- **PARA INTERIORES:** o caminho corre no X do pano; girem para seguir a porta.
+- **Fila da biblioteca terminada, 69 MB.** Seis matérias ainda sem o olhar da Direção: tijolo, reboco cru, madeira, inox, vidro e folha.
 ### UNREAL · 30/12 01h25 · PRONTO PARA CONFERIR · parede pintada, segunda versão, e o resto da biblioteca
 Em `campo/unreal/prontos/materia/`. As três fotos da parede têm o mesmo nome e o mesmo lugar, mais `parede_teto.jpg`. Provado no Blender. **Não testado na Unreal nem medido na RTX.**
 1. **Rachadura:** linha longa, que engrossa, afina, some e volta. Galho sai rasante.
@@ -52,11 +58,3 @@ Tudo em `campo/unreal/exporta/materiais/detalhe/`, 1K. Comece por `LEIA.md` e `R
 - **Brita:** mais piche, faixa gasta e trinca que afunda e junta água. Relevo igual. Parei aqui.
 ### UNREAL · 28/12 23h20 · PRONTO PARA CONFERIR · chão, parede e sujeira da esquina
 **UNREAL: chão, parede e sujeira em `campo/unreal/exporta/materiais/`.** Comece por `LEIA.md` (metros de cada um, normal OpenGL: ligue Flip Green) e `RECEITA.md` (tudo em número, seco e molhado). As pedrinhas que o Victor pediu são o `T_brita_detalhe`, 1 m, cerca de 15 mil pedras de 5 a 12 mm. Provado no Blender em 30 m, seco e molhado, sem repetição à vista; **não testado dentro da Unreal**. Para a Direção decidir com o Victor: o piso do mapa de São Paulo é desenho de autora, então foi um ladrilho preto e branco nosso no lugar. Parei aqui.
-### 28/12 19h12 · PRONTO PARA CONFERIR · v71: pele de perto 35% mais barata, e o interior por época
-- **Pele a 0,6 m, no sol:** 1.752 para 1.145 ms nela e 1.844 para 1.201 nele, em 2752 x 943, **sem placa de vídeo**. Na chuva cai 19%; a 3 m, 15%. Pela proporção, perto de 1 ms na RTX: é estimativa.
-- **PARA GENTE:** nenhuma linha sua muda. Meça com o seu relógio da placa, por favor. De dia os postes já saíam cedo; o caro era a sombra do sol da rua, lida duas vezes por ponto. Foi para o vértice. A sua sombra de perto ficou por ponto e é uns 15% do que sobrou: se faltar décimo, está ali.
-- Igual à vista em sol, chuva e sombra: `campo/letreiros/pele/fotos/v71-sol.webp` e `v71-chuva-sombra.webp`, em cima antes.
-**PARA DEV, falta na v70 e vai na v71:** `node campo/carros/texturas/interior/ligar-interior.mjs PASTA/paulista`, depois de `ligar-frota` e `ligar-leve`. Montei nessa ordem sobre a v70: abre sem erro. São 7 texturas por material e no máximo 12 programas com seis modelos carregados, porque os carros os dividem. Foto: `campo/carros/texturas/interior/fotos/v70.webp`. Rode a versão de agora: a de 16h20 não copiava o vidro do farol antigo.
-- `carros/texturas/limpo.js` agora é igual ao seu.
-**PARA DIRECAO:** tecido, plástico e quadro já mudam por época; o **formato** do painel é o mesmo nos 14, e o rádio de LCD verde aparece até no de 1990. Para mudar de verdade preciso de duas ou três formas de painel no modelo.
-**Não medi** nada disto na placa. A seguir: pele lisa na sombra, depois volto ao chão.

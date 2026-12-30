@@ -8,7 +8,7 @@ Uma biblioteca só, para todo mundo usar a mesma. **Interiores e Obra ligam daqu
 | Tijolo e reboco cru | pronto | 16 MB |
 | Madeira envernizada e inox | pronto | 9 MB |
 | Vidro e folha | pronto | 10 MB |
-| Piso de cerâmica gasto | fazendo | |
+| Piso de cerâmica gasto | pronto | 8 MB |
 
 ## Esmalte de azulejo
 Fotos a 20 cm: `fotos/esmalte_rasante.jpg`, `esmalte_frente.jpg`, `esmalte_reflexo.jpg`.
@@ -69,6 +69,13 @@ Placas de 1,20 x 0,60 m com quina redonda: `madeira_tampo.gltf` (3 cm) e `inox_c
 ## Vidro e folha
 - **`vidro_chapa.gltf`**, 0,80 x 0,60 m, 4 mm, com ondinha e uma quina lascada. `M_vidro` R = dedo, pano e risco (rugosidade 0 a 0,42), G = poeira (branco fosco, 55%), B = cola de fita (72%). Verde só pela espessura: absorção na Unreal, ou pinte a borda de (0,25; 0,55; 0,42). Só aparece contra a luz, de propósito.
 - **`folhas.gltf`**: `folha_larga`, `folha_nova`, `folha_velha`, `folha_comprida`, 34 mil triângulos cada, com espessura, avesso, cabinho e furo de bicho. Pé da folha no zero, ponta em +Y, frente em +Z. Material Two Sided Foliage: `T_folha_*` 2K, luz atravessando = cor x (1,9; 1,9; 0,8) x `T_folha_luz` x 0,55. São para o vaso que se olha de perto; longe, use as de vocês.
+
+## Piso de cerâmica gasto
+`piso_pano.gltf`, 1,20 x 1,20 m, 4 x 4 peças de 30 cm, 95 mil triângulos, deitado (Y para cima), repete nos dois sentidos. **O caminho de quem passa corre no X**, no meio do pano; gire para seguir a porta. Materiais: `piso` e `trinca` (preto fosco).
+- **Na malha:** peça desnivelada, rejunte 1,6 mm fundo, quina lascada, uma peça rachada com degrau de 0,4 mm, em x 0,60 a 0,90.
+- **`T_piso_*` 2K:** estampa de pedra de mentira, em quatro giros; quina remendada com cimento; risco de borracha; respingo seco. A rugosidade já traz o gasto: 0,13 onde brilha, 0,50 no caminho.
+- **Perto:** some `T_risco_normal` (PNG, a cada 0,20 m, inclinação 3 vezes maior) com força 0,12 a 1,05, guiado por `M_piso_uso`. É o micro risco que apaga o reflexo onde se pisa.
+- Uma peça rachada a cada 1,20 m denuncia: gire os panos vizinhos ou troque o pedaço pelo de outro giro.
 
 ## Licença
 Tudo gerado por nós em código (`ferramenta/`), sem foto. A mancha grande da prova usa `exporta/materiais/M_variacao.png`, nossa.
