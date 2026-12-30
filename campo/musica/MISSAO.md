@@ -20,6 +20,21 @@ Ele **amou a velha guarda** e pediu: mais coisa brasileira livre, **rap gringo "
 
 **Primeira leva: seis a oito faixas por rádio**, para o Victor dizer o gosto dele antes de alguém procurar as outras. Poucas e boas. Uma página só, com abas por rádio, sim e não por faixa, endereço do githack. Ordem: **rap gringo, eletrônica 1 e 2, latina, reggae, pop.**
 
+**TODA RÁDIO TEM DJ (Victor, 22h55: "com dj no meio falando, e tals").** Fala a cada duas ou três músicas, de 8 a 25 segundos: entra por cima da introdução e cala antes da voz. Uma em cada quatro falas reage ao jogo: hora, chuva, trânsito, estação, o que o jogador aprontou ontem. **Mínimo de 60 falas por rádio**, senão em dois dias o jogador já decorou. Nomes são proposta, a Marca confere:
+| Rádio | DJ |
+|---|---|
+| Só beat | **Quase Nada**: fala três palavras por hora, e todo mundo espera por elas |
+| Rap daqui | **Ademir, o Fita**, 61 anos, dono de loja de disco, história de rua sem fim |
+| Rap gringo | **Tia Brooklyn**, da Mooca, nunca saiu de São Paulo e jura que morou em Nova York |
+| Velha guarda | **Seu Alcebíades**, 84, conta mentira de cada cantor e dorme no ar |
+| Latina | **Marisol e Ramiro**, bolivianos da Zona Norte, casados, brigam por música e fazem as pazes no refrão |
+| Reggae | **Nena Calmaria**, surfista da Baixada; quanto pior a notícia, mais tranquila ela fica |
+| Eletrônica 1 | **DJ Boleto**, nunca dorme, grita, deve dinheiro para todo mundo |
+| Eletrônica 2 | **Íris**, da madrugada; lê recado de quem está dirigindo sozinho |
+| Pop e k-pop | **Duda e Theo**, sabem tudo de todo mundo e erram metade |
+Sotaque é jeito de falar, **nunca a piada**. DJ de rádio diferente se conhece, manda indireta e um dia troca de programa.
+**Texto primeiro:** dez falas de cada um, para o Victor ler e rir. Voz só depois do sim dele, e cada DJ com voz própria. Nenhuma usa a voz dos dois protagonistas nem lembra gente famosa.
+
 **Pistas da Direção (busca de hoje; licença lida só na listagem, conferir cada página):**
 - **ccMixter:** tem voz de rap e reggae em CC BY para montar por cima de batida nossa: *Leaving Babylon* (i_rebel, 126 bpm, falada, reggae), *Brake Dance* e *Me Robo El Show* (andrewfranco; a segunda é latina), *Wayo Wayo* (Jhonblack, latina e reggae), *Like A Rapper* (donnieozone). Remix pronto costuma misturar vozes de licença diferente: **abrir a lista de fontes de cada um**.
 - **Free Music Archive:** gêneros Rap, Reggae - Dub, Cumbia, House, Techno, Synth Pop. Só CC BY e CC0.

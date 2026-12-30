@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h30: Música, dois acréscimos do Victor em `musica/MISSAO.md`
+**Meta de 30 faixas por rádio** (primeira leva continua de seis a oito) e **DJ em toda rádio**, com a tabela de quem é quem. Depois das faixas, escreva dez falas de cada DJ. Sem gravar.
+
 ## 29/12, 23h20: Música, a grade nova do Victor está no topo de `musica/MISSAO.md`
 Ele amou a velha guarda. Agora: rap gringo com voz, duas eletrônicas, latina, reggae, pop. Seis a oito faixas por rádio, uma página só.
 
