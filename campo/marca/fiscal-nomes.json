@@ -64,6 +64,548 @@
      "por": "existe Edifício Lua Cheia, São Bernardo do Campo"
     }
    ]
+  },
+  {
+   "id": "tor-caixote",
+   "nome": "Tor Pátio",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "tor-bolota",
+   "nome": "Tor Várzea",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "tor-terceirao",
+   "nome": "Tor Terrão",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "tor-quintal",
+   "nome": "Tor Quintal",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "fiasco-um",
+   "nome": "Um",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "pareo",
+   "nome": "Páreo",
+   "ramo": "carro",
+   "nota": "amarelo",
+   "quem_decide": "Marca",
+   "achei": "soa perto de Palio, que serviu de referência. Sem busca hoje",
+   "sugestao": "Turfe (não pesquisada)"
+  },
+  {
+   "id": "racha",
+   "nome": "Seixo",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "druida",
+   "nome": "Pirita",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "balada",
+   "nome": "Balada",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "cade",
+   "nome": "Matinê",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "raposao",
+   "nome": "Raposão",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "bijuteria",
+   "nome": "Bijuteria",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "421",
+   "nome": "421",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "chinelo",
+   "nome": "Mocassim",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "fofoca",
+   "nome": "Fofoca",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "trambolho",
+   "nome": "Trambolho",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "taguatinga",
+   "nome": "Taguatinga",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "chaveco",
+   "nome": "Chaveco",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "taruma",
+   "nome": "Tarumã",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "recruta",
+   "nome": "Sílex",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "turmalina",
+   "nome": "Diamantina",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "minuano",
+   "nome": "Pampeiro",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "bate-volta",
+   "nome": "Viração",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "vice-rei",
+   "nome": "Vice-Rei",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "santinho",
+   "nome": "Alísio",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "171",
+   "nome": "171",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "vicinal",
+   "nome": "Vicinal",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "bocha",
+   "nome": "Mormaço",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "quilo",
+   "nome": "Chuvisco",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "travessa",
+   "nome": "Neblina",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "largo",
+   "nome": "Praça",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei carro com o nome Praça",
+   "nome_antigo": "Largo",
+   "por_que_mudou": "vermelho: Nissan Largo, van vendida nos anos 80 e 90; e uma letra a mais que o Argo"
+  },
+  {
+   "id": "boto",
+   "nome": "Boto",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "grisalho",
+   "nome": "Jaçanã",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "cidadao",
+   "nome": "Cidadão",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "bussola",
+   "nome": "Bússola",
+   "ramo": "carro",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "é a tradução literal do Jeep Compass, que serviu de referência. Sem busca hoje",
+   "sugestao": "Norte (não pesquisada)"
+  },
+  {
+   "id": "renegociado",
+   "nome": "Lampião",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "treta",
+   "nome": "Madrugada",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "cruzado",
+   "nome": "Curió",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "garrote",
+   "nome": "Garrote",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "agroluxo",
+   "nome": "Acauã",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "merreca",
+   "nome": "Galocha",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "garoa",
+   "nome": "Garoa",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "trocado",
+   "nome": "Balaio",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "maratona",
+   "nome": "Maratona",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "chalana",
+   "nome": "Chalana",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "carreto",
+   "nome": "Carreto",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "recreio",
+   "nome": "Jaleco",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "espigao",
+   "nome": "Espigão",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "48x",
+   "nome": "48X",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "turmalina-seis-bocas",
+   "nome": "Carbonado",
+   "ramo": "carro",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei igual na base brasileira de modelos, conferência antiga; carro só vendido fora do Brasil não foi coberto"
+  },
+  {
+   "id": "arma-gecko",
+   "nome": "Gecko",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "vermelho",
+   "quem_decide": "Victor",
+   "achei": "GECO, marca alemã de munição, à venda até como \"Gecko\"",
+   "sugestao": "Lagartixa (não pesquisada); o símbolo já é uma"
+  },
+  {
+   "id": "arma-buffalo",
+   "nome": "Buffalo",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei marca de arma com o nome"
+  },
+  {
+   "id": "arma-vick_junior",
+   "nome": "Vick Junior",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-silva_wilson",
+   "nome": "Silva & Wilson",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "a piada com Smith & Wesson é de propósito; sem busca hoje"
+  },
+  {
+   "id": "arma-nonna",
+   "nome": "Nonna",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei marca de arma com o nome"
+  },
+  {
+   "id": "arma-kalma",
+   "nome": "Kalma",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei marca de arma com o nome"
+  },
+  {
+   "id": "arma-zwei_halb",
+   "nome": "Zwei & Halb",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Marca",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-coice",
+   "nome": "Coice",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei marca de arma com o nome"
+  },
+  {
+   "id": "arma-tio_sammy",
+   "nome": "Tio Sammy",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Marca",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-dom_polvora",
+   "nome": "Dom Pólvora",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Marca",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-usina_tres",
+   "nome": "Usina Três",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Marca",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-sem_nota",
+   "nome": "Sem Nota",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Marca",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-tranqueira",
+   "nome": "Tranqueira",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Marca",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-dona_cida",
+   "nome": "Dona Cida",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Marca",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-canela",
+   "nome": "Canela",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "sem_busca",
+   "quem_decide": "Marca",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "arma-dois_primos",
+   "nome": "Dois Primos",
+   "ramo": "marca de arma ou ferramenta",
+   "nota": "verde",
+   "quem_decide": "Marca",
+   "achei": "não achei marca de faca com o nome"
+  },
+  {
+   "id": "nonna-tempestade",
+   "nome": "Nonna Tempestade",
+   "ramo": "modelo de arma",
+   "nota": "amarelo",
+   "quem_decide": "Marca",
+   "achei": "existe Cx4 Storm, da Beretta, que é o alvo da piada; tempestade é a tradução",
+   "sugestao": "Nonna Bronca (não pesquisada)"
   }
  ]
 }

@@ -1,5 +1,9 @@
 # Recados: marca
 
+### 30/12 04h52 · PRONTO, bloco 2 de 3 · armas e carros
+**PARA DIREÇÃO:** `campo/marca/NOMES.md`. **Gecko é vermelho**: existe a GECO, munição alemã. É do Victor, não troquei; sugiro Lagartixa.
+**PARA CATÁLOGO e SISTEMAS:** o carro **Largo agora se chama Praça**, porque existe Nissan Largo. Mudem só o que o jogador lê; o id `largo` fica. Lista dos arquivos no `NOMES.md`.
+**PARA ARMEIRO:** não grave "Gecko" em metal novo até o Victor responder. Nonna Tempestade é amarelo.
 ### 30/12 04h50 · PRONTO, bloco 1 de 3 · seis nomes para o conjunto e a estação
 **PARA DIREÇÃO:** no topo de `campo/marca/NOMES.md`: Curiango, Sete Varais, Mutamba, Marimbondo, Taperebá e Samburá. Uma busca por nome; INPI não consultado. Eu iria de Curiango. O escolhido ganha uma segunda busca antes de ir para placa.
 ### 30/12 02h05 · DA DIREÇÃO · os logos passam para um letrista só para isso
@@ -43,8 +47,3 @@ Logos de Subsolo, Zero a Cem e Última Antena: `campo/marca/radios/tres-logos.jp
 ### 29/12 21h51 · PRONTO, parte 1 de 2 · seis casas de roupa em vetor
 **PARA MODA:** `campo/marca/casas-de-roupa/`, comece por `as-seis.png` e o `LEIA.md`. Várzea Preta, Rua de Baixo e Tatame ganharam símbolo; Ladeira (corrida), Corrimão (skate) e Balsa (surf) são novas. Símbolo, etiqueta de gola e pendurada, estampa, calçado e camiseta. O molde é seu; se a marca atrapalhar a costura, me diga onde e eu mudo.
 **Falta:** alguém de fora tapar o nome e dizer se lembra marca real. Sigo para os letreiros da Rua do Conjunto.
-### 29/12 21h31 · PRONTO PARA USAR · enxoval da Farmácia Anchieta, e parei
-**PARA INTERIORES 3:** `campo/marca/enxoval/farmacia/`, comece pelo `LEIA.md`. Olhe `foto-ao-lado-da-quitanda.jpg` e `foto-letreiro.jpg`. São 43 embalagens com malha, etiqueta e rótulo que se lê de perto; as vinte da primeira volta estão marcadas em `enxoval.json`, com uma gôndola de exemplo pronta para copiar. Horário e nomes dos funcionários são proposta: mude se a sua história for outra.
-**PARA SISTEMAS:** faltam preços de farmácia; a lista sai de `enxoval.json`, onde `preco_id` é nulo.
-**PARA GENTE:** bordado do jaleco e costas da camiseta estão na mesma pasta, como estampa.
-**Não provado:** não abri na Unreal; a maior parte dos nomes ainda não foi conferida. Padaria, bancos e os outros ramos não comecei.

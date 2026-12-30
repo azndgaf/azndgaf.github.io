@@ -18,7 +18,21 @@ Soa como Conjunto X e Estação X. Uma busca na web por nome, INPI não consulta
 **Caíram na busca:** Candeeiro (há um residencial no Tremembé) e Lua Cheia (há um edifício em São Bernardo).
 **Falta:** depois da escolha, uma segunda busca só do nome escolhido, incluindo rua e loteamento.
 
-<!--2-->
+### 2. Armas e carros
+| Nota | Nome | O que a busca deu | O que fiz |
+|---|---|---|---|
+| **Vermelho** | **Gecko** (do Victor) | GECO, marca alemã de munição com mais de cem anos; há loja que escreve "Gecko" | **não troquei.** Sugestão: Lagartixa, que já é o símbolo |
+| **Vermelho** | **Largo**, carro | Nissan Largo, van dos anos 80 e 90 | **virou Praça.** Largo é praça pequena; a ideia fica |
+| Amarelo | Bússola, carro | tradução do Compass, que é a referência | sugestão: Norte |
+| Amarelo | Páreo, carro | soa como Palio, que é a referência | sugestão: Turfe |
+| Amarelo | Silva & Wilson (do Victor) | piada direta com Smith & Wesson | só aviso |
+| Amarelo | Nonna Tempestade, arma | Cx4 Storm, da Beretta | sugestão: Nonna Bronca |
+
+**Não achei nada:** Buffalo, Nonna, Kalma, Coice e Dois Primos.
+**Artes e textos do Largo para refazer:** `marca/placas/largo.svg` (minha); `carros/catalogo/carros.json`, `LEIA.md` e `FONTES.md` (Catálogo); `economia/precos.json` (Sistemas); `menu/index.html` e `cidade/mundo/index.html`. O id `largo` fica.
+**Não pesquisado:** nove marcas de arma e os cerca de 140 nomes de modelo de arma. Os outros 47 carros têm só a conferência antiga, na base brasileira; o Largo passou por ela, então carro de fora ainda pode aparecer.
+
+<!--3-->
 
 ---
 
