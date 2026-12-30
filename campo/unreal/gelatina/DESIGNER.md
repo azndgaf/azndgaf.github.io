@@ -1,5 +1,10 @@
 # Teste de Gelatina: tarefa do Designer de interiores 1
 
+**30/12, 15h30. O VICTOR QUER CAMADA E ÓRGÃO, "lindo, nível designer de interiores".** Dividimos assim, para ninguém pisar no outro:
+- **Direção faz agora:** `corpo.js` por dentro (pele, gordura, músculo, osso, órgãos, artérias), `orgaos.js` novo, quanto cada um sangra e o que causa. Também a parte do material que pinta **o que está aberto**.
+- **Você faz agora:** sala, luz, chão e parede (em `app.js`, só as linhas da sala e da luz) e o manequim **por fora**: borracha, camiseta, jeans, tênis (em `corpo.js`, só a parte `pele`, `camisa`, `calca`, `tenis` do texto do material). Suba em pedaços pequenos, assim que cada um ficar bom.
+- **Depois que eu subir:** você faz a volta final de beleza no miolo: cor, umidade, brilho e veio de cada tecido.
+
 **30/12, 15h10. Pedido do Victor:** "o sangue muito mal trabalhado, precisa do designer de interiores pra deixar as coisas lindas." A física e o líquido já estão refeitos. **Falta a beleza, e essa é sua.** Só comece depois de fechar a V9 (`armas/DE-PERTO.md`).
 
 Abra `ver.html`. Fonte em `src/`, monta com `src/monta.sh` (npm: three, @dimforge/rapier3d-compat, esbuild).
