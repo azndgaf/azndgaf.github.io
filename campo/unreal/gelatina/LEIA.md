@@ -1,5 +1,14 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+## Versão 7 (30/12, noite): o sangue na parede. O Victor viu: "escorre e fica mais largo, geralmente é o contrário". Estava certo
+**O erro:** a mancha inteira andava e se espalhava para os lados. Na parede de verdade os lados grudam e só a ponta de baixo avança.
+1. **Escorrido novo** (`src/escorridos.js`): cabeça cheia na frente, rastro mais fino atrás. Cada pedaço de rastro gasta sangue da cabeça, então ela afina, anda aos trancos e para com um pinguinho na ponta. Dois que se encontram viram um; quem passa em trilha molhada vai mais longe.
+2. **Gota pequena nunca escorre.** Só desce onde juntou bastante.
+3. **Gota na parede é mancha chata**, não bolinha de vidro. As que se encostam viram uma mancha só. Muito mais pontinho fino do que gota média; miolo carregado.
+4. **Buraco na parede** não tem gota boiando em cima.
+**Para a Unreal:** a regra é a mesma (cabeça que gasta volume, rastro fino que fica). Nunca espalhar a mancha para os lados na parede. No chão continua a poça.
+**Falta:** escorrer em volta de quina e rejunte, e o mesmo escorrido na pele e na roupa. Fluidez na máquina do Victor não foi medida nesta versão.
+
 ## Versão 6 (30/12, 17h40): o corpo aprendeu com os vídeos
 Veja `../VIDEOS-VISTOS.md`. Quem leva na perna inclina, olha para a ferida, põe a mão nela e abre o outro braço para equilibrar. Segura o ferimento por 9 a 21 s, não 3. Perdendo sangue, fica tonto e balança antes de cair. Quem cai de costas ainda vivo senta primeiro.
 
