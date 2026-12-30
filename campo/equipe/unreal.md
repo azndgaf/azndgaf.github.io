@@ -2,7 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-### 30/12, 20h16 · ELE 2 e ELE 3, só a cara: `fotos/ele2-ele3-so-a-cara.jpg`
+### 30/12, 20h56: pele viva entrou no ELE 2, no ELE 3 e na mão da primeira pessoa
+**Pronto:** a conta da pele do Designer roda dentro do material do MetaHuman (`fatia1/pele_viva.py`): rosto, pescoço, braço e mão leem a mesma `Melanina`. Posição antes do osso, então não escorrega.
+**Mão e braço:** junta avermelhada, unha, veia do antebraço e relevo fino, presos nos ossos da mão. A mesma tabela serve para os três (diferença de até 2 mm). Fotos: `mao-dele-pele-viva.jpg`, `mao-ele2-ele3.jpg`. **ELE 2:** `ele2-pele-viva.jpg`; o pescoço agora casa com o rosto nessa luz.
+**Jogo da rua, pelo atalho, de dia:** 55 a 64 quadros, igual a antes da pele. A primeira abertura depois da troca deu 48 a 56; da segunda em diante voltou.
+**Memória da placa:** pico de 5.532 MB, **32 acima do limite**, com a outra Unreal aberta junto. Não ponho nada novo na rua.
+**O que ainda está ruim:** a unha perde para a referência (falta borda e brilho); poro da mão fraco; dedos do ELE 2 e do ELE 3 atravessam a barra da camiseta; têmpora reta; ombro inflado; sombra listrada na axila do ELE 3.
+**Não provado:** noite, contra o sol, junta dobrada, seis tons, a 2 metros. Por isso a tabela do `CORPO-UNICO.md` diz "entrou, falta a prova de emenda", e não "sim".
+**Atenção:** estas fotos ainda usam as folhas antigas do rosto, as que o Designer avisou que saíram quebradas.
+**Próximo:** trocar pelas folhas novas e seguir a `RECEITA.md` de cada um; depois o atalho do mapa pequeno.
+
+## 30/12, 20h16 · ELE 2 e ELE 3, só a cara: `fotos/ele2-ele3-so-a-cara.jpg`
 **Feito:** mapa separado (`Teste_de_pancada`), os dois de camiseta, respirando, piscando fora de compasso e olhando para a câmera (erro do olhar medido: 0,2 a 3 graus). Montados no nível de cinema: o nível "Alta" jogava fora a malha fina do rosto e o poro. Barba não some mais de longe; pelo da mesma cor do cabelo; gola a 0,3–1,3 cm do pescoço em toda a volta.
 **Para o Designer, sem pelo e luz chapada:** `fotos/limpa-ele2.jpg` e `fotos/limpa-ele3.jpg` (frente, esquerda dele, direita dele). Medidas em cm, x para a esquerda dele, y para a frente, z alto:
 ELE 2: olhos x +3,32 e -3,25, y 9,7, z 171,85; ponta do nariz y 13,04, z 167,73; base do nariz z 166,78; lábio de cima z 165,32, de baixo z 163,83; cantos da boca x ±2,5, z 164,4; orelha x 7,46, y 0,94, z 169,17.

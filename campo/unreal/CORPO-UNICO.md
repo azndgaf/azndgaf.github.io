@@ -21,8 +21,8 @@ Pedido do Victor, 30/12, 19h49: "precisa ver um jeito de ir juntando os trabalho
 | Peça | Dono | Onde | No mestre? |
 |---|---|---|---|
 | Rosto | PC | projeto da Unreal | **sim** |
-| Pele da mão e do antebraço | Designer de interiores | `prontos/pele-viva/` | não: falta assar |
-| Pele do rosto e pescoço | Designer de interiores | fazendo | não |
+| Pele da mão e do antebraço | Designer de interiores | `fatia1/pele_viva.py` | entrou, falta a prova de emenda: `fotos/mao-ele2-ele3.jpg` |
+| Pele do rosto e pescoço | Designer de interiores | `fatia1/pele_viva.py` | entrou, falta a prova de emenda: `fotos/ele2-pele-viva.jpg` |
 | Peito, costas, pernas | Designer de interiores | depois do rosto | não |
 | Cabelo e barba | Cabeleireiro e PC | `prontos/cabelo-*` | em parte |
 | Roupa | alfaiate e Estilista, PC veste | camiseta | ajustando no corpo dele |
