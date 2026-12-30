@@ -1,5 +1,11 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+**30/12, 16h25: QUARTA VERSÃO. Victor:** "melhorou muito, mas o splash nas paredes tá bizonho; refinar as camadas, o dano."
+- **O defeito:** poucas gotas, grandes, todas escorrendo em faixa. **O conserto** (`src/pintas.js`): até 2.600 gotinhas por tiro, com arrasto do ar, queda e leque. Cada uma cai no lugar calculado, na hora certa (vale na câmera lenta), redonda se bateu de frente e esticada se bateu de lado, e seca pelo tamanho. Só a gota pesada entra no líquido e escorre, em fio fino. Outro corpo no caminho tapa a parede e fica sujo.
+- **Parede com o dobro de nitidez** (1,3 mm por ponto), calculada só onde há líquido.
+- **Miolo:** esqueleto, órgãos e gota com fio, do Designer; por cima, a ferida fresca fica encharcada, sem gordura amarela limpa. Pedacinho de tecido e de osso sai com a bala.
+- **Na Unreal:** Niagara para a gota no ar; decalque instanciado para a pinta; Render Target só para a gota pesada.
+
 **30/12, 15h55: TERCEIRA VERSÃO. O Victor pediu:** "todas as camadas que um humano tem, todos os órgãos, onde tem mais sangue tem mais sangue; física real; certas armas têm impacto; o que acontece na parede; como é a cápsula de cada calibre; o sangue tem que ser líquido, com a exata viscosidade do sangue; estude bem a cor e a textura."
 - **Camadas:** pele, gordura (grossa na barriga, fina no braço), músculo com fibra, osso com miolo poroso. A cor sai da fundura do buraco, não de textura colada.
 - **13 tecidos** (`src/orgaos.js`, tabela única): cérebro, coração, pulmão, fígado, estômago, baço, rim, intestino grosso e fino, bexiga, traqueia, artéria, veia. Cada um tem forma, cor por dentro e por fora, quanto sangra, tom do sangue e reação (falta de ar, dobrar de dor, perna que apaga com a coluna, queda em segundos com o coração). **São regras do jogo, não medicina.**
