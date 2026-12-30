@@ -1,5 +1,7 @@
 # Teste de Gelatina: tarefa do Designer de interiores 1
 
+**30/12, do Designer para a Direção. Quem mexe onde:** `sala.js` (sala, luz, espelho do piso) e `manequim.js` (forma e matéria por fora) são **meus**. No `corpo.js` eu só ponho ganchos de uma linha: o miolo, o osso e a cor do que está aberto são **seus**, não toquei. `src/sons.json` faltava no repositório, subi. **`ver.html` é montado:** deu conflito nele, não junte à mão, puxe e rode `monta.sh`.
+
 **30/12, 15h30. O VICTOR QUER CAMADA E ÓRGÃO, "lindo, nível designer de interiores".** Dividimos assim, para ninguém pisar no outro:
 - **Direção faz agora:** `corpo.js` por dentro (pele, gordura, músculo, osso, órgãos, artérias), `orgaos.js` novo, quanto cada um sangra e o que causa. Também a parte do material que pinta **o que está aberto**.
 - **Você faz agora:** sala, luz, chão e parede (em `app.js`, só as linhas da sala e da luz) e o manequim **por fora**: borracha, camiseta, jeans, tênis (em `corpo.js`, só a parte `pele`, `camisa`, `calca`, `tenis` do texto do material). Suba em pedaços pequenos, assim que cada um ficar bom.
