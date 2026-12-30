@@ -1,11 +1,32 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
 
+## 30/12, 04h31: ESTADO DA ARMA (Victor)
+Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O estado define a aparência e o comportamento. Vale para qualquer arma e se soma a qualquer skin e peça. Nomes nossos:
+
+| Estado | Cara | Trava, por tiro | Precisão | Preço |
+|---|---|---|---|---|
+| **Na Caixa** | nova, óleo de fábrica, quina viva, nenhum risco | 0 | 100% | 1,6x |
+| **De Gaveta** | guardada, um ou dois riscos finos, poeira na fresta | 0 | 100% | 1,2x |
+| **De Cintura** | usada: brilho onde o coldre raspa, cabo liso na mão | 0,2% | 98% | 1x |
+| **Rodada** | acabamento sumido nas quinas, risco fundo, marca de queda | 0,8% | 95% | 0,7x |
+| **Sobrevivente** | veterana: metal à mostra, amassado, ferrugem seca, peça trocada de outra cor | 2% | 91% | 0,45x |
+
+- São números de jogo, para afinar jogando. Outras diferenças: o som fica mais solto e metálico, o ferrolho treme mais.
+- **Travou:** a cápsula fica presa na janela, à vista. O jogador bate no carregador e puxa o ferrolho (uma tecla, cerca de 1 s). Nunca duas travadas seguidas, nunca no primeiro tiro.
+- **Cada arma tem uma semente própria:** duas Rodadas do mesmo modelo têm riscos em lugares diferentes, e a sua é sempre a mesma.
+- **Sobrevivente tem de ser desejada:** a melhor história, não só a pior arma. Algumas únicas, com nome próprio, vêm de missão.
+- Chuva e sangue molham e secam, mas não mudam o estado.
+- **Tabela:** campo `estado` no exemplar da arma, não no modelo. Uma textura base com máscara de desgaste guiada por um número só, para as 150 funcionarem sem refazer nenhuma.
+- **Skins** são outra camada: de fábrica, cromada, camuflada, gravada, madeira, artística, gambiarra. Variedade grande, cada uma nos cinco estados.
+
+**Prova da G9:** a mesma arma nos cinco estados, lado a lado, mesma luz. Na página, um botão **Estado**.
+
 ## 30/12, 04h30: SKIN VERDE REPROVADA, A FITA FICA (Victor)
 "Odiei aquela verde, única coisa legal foi a empunhadura improvisada."
 - **Sai:** a skin `verde_portao` inteira, das tabelas e da G9: tinta verde, nome riscado e cor chapada no corpo todo.
 - **Fica e cresce:** a **empunhadura de fita** vira peça própria (`empunhadura_fita`), que se põe em qualquer arma curta ou longa. Variações: isolante preta gasta, fita de tecido, câmara de bicicleta, barbante, esparadrapo encardido. Volta torta, ponta descolando, cola na borda, brilho onde a mão pega, sujeira na dobra.
 - **No lugar da verde:** a G9 preta de fábrica, usada de verdade, com o cabo na fita. A mudança se vê na mão, não numa pintura.
-- **Regra para toda skin:** matéria, desgaste e gambiarra antes de cor. Cor forte só em peça pequena, nunca o corpo inteiro. Nada que pareça brinquedo.
+- **Skin:** nada que pareça brinquedo. Gambiarra é **uma opção**, não a regra: ver ESTADO DA ARMA, acima.
 
 **Da Direção, olhando a mesma folha:** metal e granulado já estão no caminho. Piores três: 1) a gravação "GECKO G9" está grande, só com o contorno, parece etiqueta: menor, funda e limpa, como gravação a laser; 2) o desgaste claro segue todas as quinas por igual: tem de estar onde o coldre e a mão raspam, e sumir no resto; 3) a madeira da mesa tem veio gigante e tira a escala da arma: veio fino, mesa mais escura e fosca.
 
@@ -51,7 +72,7 @@ Raridade segue São Paulo: revólver e pistola batida em todo canto, fuzil raro,
 
 ## Customização
 Mira, cano, freio, silenciador, lanterna, carregador, empunhadura, coronha, bandoleira, e cano serrado onde couber. **Tudo se vê na arma e muda o jogo:** peso, recuo, barulho, tempo de sacar.
-**Skin é matéria, não adesivo chapado:** pintura gasta na quina, oxidado, cromado, madeira, fita isolante, adesivo das rádios e do Cortinas, nome riscado a chave. Gasta com o uso, suja, molha. **Só com dinheiro do jogo; nunca caixa surpresa nem dinheiro de verdade.**
+**Skin é matéria, não adesivo chapado:** pintura gasta na quina, oxidado, cromado, madeira, fita isolante, adesivo das rádios e do Cortinas, nome riscado a chave. O desgaste é fixo (ver ESTADO DA ARMA). **Só com dinheiro do jogo; nunca caixa surpresa nem dinheiro de verdade.**
 
 ## A régua de qualidade
 Método do estúdio: `equipe/METODO.md`. 20 cm em primeira pessoa é a distância que manda: aresta gasta, parafuso com fenda, óleo na junta, digital, número raspado. Até 40 mil triângulos em primeira pessoa, 6 mil no chão. A mão segura de verdade, o dedo só entra no guarda-mato para atirar.
