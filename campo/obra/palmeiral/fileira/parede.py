@@ -2,13 +2,20 @@
 import sys,os; AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQ+'/../../../interiores/blender/rua'); from pinta import *; import pinta
 S='/tmp/pf/fi/'; pinta.TMP=S; Q=sys.argv[1]
 # vao: x0,x1,z0,z1 (z0=0 é porta). velha: tinta que aparece embaixo. gasto: quanto a casa apanhou. sol: desbota
-C={'15t':dict(A=2.75,tinta=('a5796d','b18b7e'),barra=('6b5a52',.62),velha=('b9ad93','8f9c96'),vao=[(.45,1.25,0,2.20),(2.25,3.25,1.02,2.06)],gasto=.13,sem=1500,Zu=.62),
+ZU=dict(tinta=('c9c5b6','d6d2c5'),velha=('9fb3bb','c2b596'),sem=1300); FE=dict(tinta=('667c5d','748a6a'),velha=('bfae80','9fb0b0'),sem=1800)
+C={'13t':dict(ZU,A=2.75,barra=('46617f',.92),vao=[(.55,1.35,0,2.20),(2.25,3.25,1.02,2.06)],gasto=.07,Zu=.42),
+ '13c':dict(ZU,A=2.66,barra=None,vao=[(1.0,2.3,1.0,2.10)],gasto=.05,sem=1350,Zu=-.4),
+ '13e':dict(ZU,L=8.3,A=5.5,f=.55,barra=('46617f',.92),vao=[(5.2,5.8,3.95,4.55)],gasto=.11,sem=1380,Zu=.75),
+ '18t':dict(FE,A=2.75,barra=('a59c80',.98),vao=[(.45,1.65,1.02,2.06),(2.45,3.25,0,2.20)],gasto=.08,Zu=.40),
+ '18c':dict(FE,A=2.66,barra=None,vao=[(1.3,2.7,1.0,2.10)],gasto=.06,sem=1850,Zu=-.4),
+ 'm18':dict(L=2.8,A=1.75,tinta=('667c5d','748a6a'),barra=None,velha=('bfae80','9fb0b0'),vao=[],gasto=.14,sem=1880,Zu=.55),
+ '15t':dict(A=2.75,tinta=('a5796d','b18b7e'),barra=('6b5a52',.62),velha=('b9ad93','8f9c96'),vao=[(.45,1.25,0,2.20),(2.25,3.25,1.02,2.06)],gasto=.13,sem=1500,Zu=.62),
  '16c':dict(A=2.66,tinta=('b9ab88','c6bb9d'),barra=None,velha=('9aa88f','b7aea0'),vao=[(.75,2.15,1.0,2.10)],gasto=.03,sem=1600,Zu=-.4),
  '17t':dict(A=2.75,tinta=('9a6048','a6705a'),barra=None,velha=('8d9a9c','b5a88e'),vao=[(.35,1.15,0,2.20),(1.95,3.15,1.02,2.06)],gasto=.08,sem=1700,Zu=.45),
  '17c':dict(A=2.66,tinta=('9a6048','a6705a'),barra=None,velha=('8d9a9c','b5a88e'),vao=[(1.15,2.55,.07,2.20)],gasto=.07,sem=1750,Zu=.16),
  'm16':dict(L=2.8,A=1.75,tinta=('b9ab88','c6bb9d'),barra=None,velha=('9aa88f','b7aea0'),vao=[],gasto=.12,sem=1650,Zu=.5),
  'm17':dict(L=2.8,A=1.75,tinta=('9c9a92','a8a69c'),barra=None,velha=('9a6048','b5a88e'),vao=[],gasto=.15,sem=1780,Zu=.6)}[Q]
-L_=C.get('L',3.7); A=C['A']; T=Tela(int(L_/3.7*4096),int(A/2.75*3072)//2*2,L_,A); X=T.X; Z=A-T.Y; s0=C['sem']; r=lambda tam,sem,*a:T.ru(tam,sem+s0,*a); em_cima=Q[-1]=='c'; mu_=Q[0]=='m'
+L_=C.get('L',3.7); A=C['A']; f_=C.get('f',1); T=Tela(int(L_/3.7*4096*f_)//2*2,int(A/2.75*3072*f_)//2*2,L_,A); X=T.X; Z=A-T.Y; s0=C['sem']; r=lambda tam,sem,*a:T.ru(tam,sem+s0,*a); em_cima=Q[-1]=='c'; mu_=Q[0]=='m'
 v0,v1,v2,v3,v4=r(3.,0,3),r(1.4,1,4),r(.5,2,5),r(.13,3,5),r(.03,4,4); gao=r(.0034,5,2,.7); arco=r(.60,6,2,.4,1.7,.7)
 Hh=(r(3.,0,2)-.5)*.010+(r(1.4,1,2)-.5)*.0050+(arco-.5)*.0014+(r(.16,8,1)-.5)*.0005+(gao-.5)*.00022; rug=.84+.08*(v2-.5)
 massa=lin('9c9688')*(.74+.42*v3[...,None])*(.90+.2*gao[...,None]); cor=lin(C['tinta'][0])*(.88+.24*v1[...,None])*(.95+.10*v3[...,None]); cor=mx(cor,lin(C['tinta'][1])*(.93+.14*v2[...,None]),ss(.40,.75,.5*v1+.5*arco)*.65)
@@ -57,6 +64,8 @@ for k in range(3): x,z=rg.uniform(.3,L_-.3),rg.uniform(A*.45,A*.92); d=np.hypot(
 for (a,b,c,d) in C['vao']:
     if c==0: mao=np.clip(g(b+.12,1.08,.075,.17)*1.1+g(b+.10,1.36,.05,.10)*.5,0,1)*ss(.30,.62,v3+.12*(v2-.5)); cor*=(1-.32*mao)[...,None]; rug-=.12*mao; pe=np.clip(g(b+.35,.28,.22,.10)+g(b+.75,.33,.16,.07),0,1)*ss(.45,.62,v3); cor*=(1-.28*pe)[...,None]
 fu=ss(.16,.0,A-Z-.10*(v2-.5)-.03)*.65; cor*=(1-.50*fu)[...,None]; fulig=ss(.45,.75,.6*v1+.4*v3)*.16; cor*=(1-fulig*np.array([.8,1.,1.15],f4)[None,None]) if 0 else (1-fulig)[...,None]
+if Q[:2]=='13':   # cal: brocha cruzada, camada sobre camada; escorrido de anil
+    br_=r(.09,71,3,.6,4.,.22); br2=r(.09,72,3,.6,.22,4.); cor*=(1+.10*(np.where(v2>.5,br_,br2)-.5))[...,None]; Hh+=(np.where(v2>.5,br_,br2)-.5)*.0005
 sal=np.exp(-((Z-Zu-.05*(v3-.5)-.01)/.028)**2)*ss(.46,.66,v3)*ss(.3,.6,v1); cor=mx(cor,lin('b4b2a8'),sal*.35*ss(.45,.6,v4+.4*(v3-.5))); cor*=(1-.20*um)[...,None]; mus=ss(.48,.70,v3+.15*(v2-.5))*ss(.19,.0,Z-.08*(v2-.5))*(.25 if em_cima else 1); cor=mx(cor,lin('3a4627'),mus*.62)
 res=np.zeros((T.h,T.w),np.uint8); ch=0 if em_cima else 1
 for x,z,R in zip(rg.random(4200)*L_,rg.exponential(.085,4200),rg.gamma(2.2,.00055,4200)): z<.55 and cv2.ellipse(res,(int(x*T.px*8),int((A-z)*T.py*8)),(max(6,int(R*T.px*8)),max(6,int(R*T.py*8*rg.uniform(1,1.8)))),0,0,360,int(rg.uniform(120,255)),-1,cv2.LINE_AA,3)

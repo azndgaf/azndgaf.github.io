@@ -9,8 +9,10 @@
 
 ## Como entra
 - **Somem da `palmeiral-frente`:** `vizinho_direita`, `vizinhanca`, `chao`. O `chao_14`, que vem aqui em `chao.gltf`, entra no lugar: é o mesmo chão, seco e cortado no limite do lote.
-- **Base Color vezes Vertex Color** em todos os `M_pf_*`, **menos** `M_pf_felpa_*` e `M_pf_rede`: neles o vermelho do vértice é o quanto está preso (`TECIDO.md`). Multiplicar deixa a toalha preta.
+- **Base Color vezes Vertex Color** em todos os `M_pf_*`, **menos** `M_pf_felpa_*`, `M_pf_rede` e, na `palmeiral-frente`, `M_pf_camiseta`, `M_pf_calca` e `M_pf_meia`: neles o vermelho do vértice é o quanto está preso (`TECIDO.md`). Multiplicar deixa a toalha preta.
 - **Tudo vem seco.** Molhado pelo material, como manda a `LUZ-24H.md`. A parede do 14 ainda é a molhada da entrega anterior.
+- **Azulejo (`M_pf_azul`):** esmalte com rugosidade de 0,04 a 0,2 e inclinação própria por peça; é o que quebra o reflexo. Precisa de reflexo de verdade (Lumen) para aparecer: **PC, confira se chega ao jogo**. Rejunte (`M_pf_rejunte`) é malha, 1,6 mm atrás.
+- **Folha (`M_pf_folhaj`):** duas faces de malha, 0,6 mm entre elas. Ligue *Two Sided Foliage*, para a luz passar.
 - `encaixe.json`: luzes, tecidos (6 toalhas e a rede) e três esconderijos.
 - `panos.gltf` e `vidros.gltf` sem Nanite; o resto pode.
 

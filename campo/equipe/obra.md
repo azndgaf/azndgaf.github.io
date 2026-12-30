@@ -1,4 +1,12 @@
 # Recados: obra
+### 30/12 · O brilho no azulejo, e a folha
+**PARA DIRECAO:** `prontos/palmeiral-fileira/foto-20cm-antes-e-depois.jpg`, mesma câmera, contra o sol.
+- **Azulejo da Nair:** esmalte refeito, com onda, crista na borda, poro e gota do forno. Cada peça tem o seu prumo, e o reflexo quebra de uma para outra. O craquelê saiu de metade delas, porque igual em todas apagava o brilho. Rejunte vira malha, 1,6 mm atrás (era um vão de 7 mm). Quina lascada mostra o barro.
+- **Folha:** borda curva, base em coração, duas faces, nervura em relevo, ponta seca.
+- **Roupa da 14:** sarja, malha e costura com ponto, sem mudar a queda aprovada (`palmeiral-frente/foto-roupa.jpg`).
+**PARA MATERIAIS:** esmalte, rejunte, folha e felpa prontos para a biblioteca: `T_pf_azul_*`, `T_pf_rejunte_*`, `T_pf_folhaj_*`, `T_pf_felpa_*`. Receita em `obra/palmeiral/fileira/` (`azulejo.py`, `folhas.py`, `trama.py`).
+**PARA CIDADE:** a planta tem **um lote só à esquerda da casa dele** (o 76). A ocre é a **13**, a última da ponta. Uma 12 ficaria a 36 cm da Rua do Meio, sem calçada; faço a 13 com a empena e a horta da esquina. Se quiserem a 12, a rua tem de andar 3,7 m.
+
 ### 29/12 23h · Fileira da casa dele, trecho 1: casas 15, 16 e 17
 **PARA DIRECAO:** `unreal/prontos/palmeiral-fileira/`, 11,1 m à direita do sobrado 14. O **pedreiro** que faz a casa de todo mundo menos a dele; a **Nair**, manicure, azulejo até a laje; o **motoboy**, com rede e churrasqueira na varanda. Três dos 14 donos à mão. Peças trocáveis em `obra/palmeiral/fileira/kit.py`.
 - **O que você cobrou:** o pano novo tem laçada, barra, bainha e mancha, malha à parte com ponto preso (`TECIDO.md`). Os vizinhos apanharam de verdade. **A roupa do varal da 14 ainda é a antiga:** refaço com a mesma trama.

@@ -9,7 +9,7 @@ def cai(nome,ini,fs,pin,obst=(),quadros=70,massa_=.3,dobra=.3,**k):   # simula u
 gradef=lambda nu,nv:[(i*(nv+1)+j,(i+1)*(nv+1)+j,(i+1)*(nv+1)+j+1,i*(nv+1)+j+1) for i in range(nu) for j in range(nv)]
 for k in E:   # chão
     G=GC[k]; h,w=G.shape; c=Peca(f'chao_{k}'); xs=np.linspace(E[k],E[k]+L,w); ys=np.linspace(0,6.6,h); vs=np.stack([np.repeat(xs,h),-np.tile(ys,w),G.T.ravel()],-1); q=lambda i,j:i*h+j; c.add(vs,[(q(i,j),q(i,j+1),q(i+1,j+1),q(i+1,j)) for i in range(w-1) for j in range(h-1)],f'chao{k}','#ffffff',[[(a/(w-1),1-b/(h-1)) for a,b in((i,j),(i,j+1),(i+1,j+1),(i+1,j))] for i in range(w-1) for j in range(h-1)],True,0)
-G=np.load(S+'alt_chao14.npy').astype('f4'); h,w=G.shape; c=Peca('chao_14'); xs=np.linspace(-1,3.625,w); ys=np.linspace(0,6.6,h); vs=np.stack([np.repeat(xs,h),-np.tile(ys,w),G.T.ravel()],-1); q=lambda i,j:i*h+j; c.add(vs,[(q(i,j),q(i,j+1),q(i+1,j+1),q(i+1,j)) for i in range(w-1) for j in range(h-1)],'chao14','#ffffff',[[(a/(w-1),1-b/(h-1)) for a,b in((i,j),(i,j+1),(i+1,j+1),(i+1,j))] for i in range(w-1) for j in range(h-1)],True,0)
+G=np.load(S+'alt_chao14.npy').astype('f4'); h,w=G.shape; c=Peca('chao_14'); xs=np.linspace(-1,3.625,w); ys=np.linspace(0,6.6,h); vs=np.stack([np.repeat(xs,h),-np.tile(ys,w),G.T.ravel()],-1); q=lambda i,j:i*h+j; i0=int(round(.925/4.625*(w-1))); vs[i0*h:(i0+1)*h,0]=-.075; vs=vs[i0*h:]; q=lambda i,j:(i-i0)*h+j; c.add(vs,[(q(i,j),q(i,j+1),q(i+1,j+1),q(i+1,j)) for i in range(i0,w-1) for j in range(h-1)],'chao14','#ffffff',[[(a/(w-1),1-b/(h-1)) for a,b in((i,j),(i,j+1),(i+1,j+1),(i+1,j))] for i in range(i0,w-1) for j in range(h-1)],True,0)
 rel=Peca('relogios'); vd=Peca('vidros')
 def degrau(p,x,l,cor,h=.10,f=.32): gr(p,lambda u,v:(x-.10+(l+.20)*u,)+(lambda q:(q[0]*(1+.012*dn((u*9,q[1]*20,x))),q[1]-(.008*math.exp(-((u-.5)/.22)**2) if v>.25 else 0)+.0025*dn((u*7,q[0]*9,x))))([(0,-.03),(0,h-.004),(-.02,h),(-f+.02,h-.003),(-f,h-.014),(-f,-.04)][int(round(v*5))]),40,5,'cimento',cor); [gr(p,lambda u,v:(x+s_,-f*u,-.04+(h+.036)*v),5,3,'cimento',cor) for s_ in(-.10,l+.10)]
 def lampada(p,al,x,z,y=-.10): tor(al,[(0,.013),(.012,.015),(.030,.027),(.052,.031),(.072,.026),(.084,.012),(.087,0)],(x,y,z),(0,0,-1),'aceso_b','#ffffff',22,suja=0); tor(p,[(0,.018),(.006,.021),(.045,.022),(.048,.016)],(x,y,z+.046),(0,0,-1),'casca','#1a1a1c',20)
@@ -67,33 +67,7 @@ fi=Peca('fios'); lampada(fi,AC,e+.85,2.36,-.085); fio(fi,[(e+.85,-.085,2.40),(e+
 NU=Peca('numeros'); letra(NU,'15',(0,0),.20,lambda u,w:(e+1.86+u*.8,-.0085,2.13+w*.62),'casca','#3a3634','caveat-brush-400-normal',gasto=.7,s=4,passo=.02)
 # ============================================================ 16: a manicure
 e=E[16]; H=Peca('casa_16'); vaos=[(.45,1.25,0,2.20),(2.05,3.25,1.02,2.06)]
-X=eixo(e,e+L,[e+q for v in vaos for q in v[:2]],.2); Z=eixo(-.03,2.70,[q for v in vaos for q in v[2:] if q],.2)   # massa atrás do azulejo
-for i in range(len(X)-1):
-    for j in range(len(Z)-1):
-        mx_,mz_=(X[i]+X[i+1])/2-e,(Z[j]+Z[j+1])/2
-        if not any(a<mx_<b and c<mz_<d for a,b,c,d in vaos): H.add([(X[i],.0005,Z[j]),(X[i+1],.0005,Z[j]),(X[i+1],.0005,Z[j+1]),(X[i],.0005,Z[j+1])],[(0,1,2,3)],'cimento','#8a8272')
-requadro(H,e,0,vaos,'#b9ab88'); rz=random.Random(16); p_=.1535; LI={(20,3),(20,4),(3,15)}; FA={(23,1),(13,0),(12,1),(23,2)}
-for i in range(25):
-    for j in range(18):
-        x0,x1=e+.005+i*p_,min(e+L-.003,e+.005+i*p_+.150); z0,z1=.012+j*p_,min(2.664,.012+j*p_+.150)
-        if x1-x0<.02 or z1-z0<.02 or(i,j) in FA: continue
-        cel=rz.randrange(8); u0,v0=(cel%4)*.25,(cel//4)*.5; P0=[(x0,x1,z0,z1)]
-        for a,b,c,d in vaos:   # recorta no vão, como o azulejista
-            n_=[]
-            for q in P0:
-                A_=(e+a,e+b,c,d)
-                if q[1]<=A_[0] or q[0]>=A_[1] or q[3]<=A_[2] or q[2]>=A_[3]: n_.append(q); continue
-                if q[0]<A_[0]: n_.append((q[0],A_[0]-.002,q[2],q[3]))
-                if q[1]>A_[1]: n_.append((A_[1]+.002,q[1],q[2],q[3]))
-                w0,w1=max(q[0],A_[0]),min(q[1],A_[1])
-                if q[2]<A_[2]: n_.append((w0,w1,q[2],A_[2]-.002))
-                if q[3]>A_[3]: n_.append((w0,w1,A_[3]+.002,q[3]))
-            P0=n_
-        tx,tz,dy=rz.gauss(0,.0045),rz.gauss(0,.0045),rz.gauss(0,.0005); liso_=(i,j) in LI
-        for a,b,c,d in P0:
-            if b-a<.012 or d-c<.012: continue
-            xs=[a,a+.0016,a+.004,b-.004,b-.0016,b]; zs=[c,c+.0016,c+.004,d-.004,d-.0016,d]; bo=[.0005,-.0058,-.0072,-.0072,-.0058,.0005]; vs=[(x,max(bo[m],bo[k])+(0 if m in(0,5) or k in(0,5) else dy+tx*(x-(x0+.075))+tz*(z-(z0+.075))),z) for m,x in enumerate(xs) for k,z in enumerate(zs)]; f=[(m*6+k,(m+1)*6+k,(m+1)*6+k+1,m*6+k+1) for m in range(5) for k in range(5)]; T=lambda q:(u0+min(1,max(0,(vs[q][0]-x0)/.150))*.25,v0+min(1,max(0,(vs[q][2]-z0)/.150))*.5)
-            H.add(vs,f,'azul' if not liso_ else 'casca','#ffffff' if not liso_ else '#a9b9a6',[[T(q) for q in t] for t in f],True,0)
+requadro(H,e,0,vaos,'#b9ab88'); azulejar(H,e,L,2.664,vaos,16,{(20,3),(20,4),(3,15)},{(23,1),(13,0),(12,1),(23,2)})
 testa_laje(H,e,e+L,'#a39a80',16); peitoril(H,e+2.05,1.2,1.02,-.004); degrau(H,e+.45,.80,'#8a3f30'); C16=Peca('casa_16_cima'); parede(C16,'16c',e,2.66,ZL,[(.75,2.15,1.0,2.10)],cor_vao='#b9ab88'); peitoril(C16,e+.75,1.4,3.80)
 janela(J,vd,e+2.05,1.2,1.02,1.04,'#c9c6bb',(0,)); fundo(QF,e+2.05,e+3.25,1.02,2.06,'#b3a0a4',ab=.18); com_vao(CS.grade_flor,e+2.05,1.2,1.02,1.04,H,'B','#c5c3b8'); janela(J,vd,e+.75,1.4,3.80,1.10,'#c9c6bb',(1,2)); fundo(QF,e+.75,e+2.15,3.80,4.90,'#b9b4a0',ab=.4,n=7)
 P16=Peca('porta_16'); y=.075; cp_='#c9c7bd'   # porta de vidro canelado, entreaberta para dentro: tem cliente

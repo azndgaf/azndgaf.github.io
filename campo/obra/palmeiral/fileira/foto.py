@@ -1,11 +1,18 @@
 # Fotos só com arquivo entregue. python3 foto.py meiodia|tarde|noite|chuva LARG ALT AMOSTRAS cam,cam   (sol e céu de campo/unreal/LUZ-24H.md, aproximados)
 import sys,os,json,math,glob; AF=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AF,AF+'/..']; import bpy,numpy as np; from mathutils import Vector as V; from sala import poe_sala
-P_=os.path.abspath(AF+'/../../../unreal/prontos')+'/'; O=P_+'palmeiral-fileira/'; modo=sys.argv[1]; W,H,am=map(int,sys.argv[2:5]); quais=sys.argv[5].split(','); noite=modo in('noite','chuva'); molhado=modo=='chuva'
-bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; [bpy.ops.import_scene.gltf(filepath=g) for g in sorted(glob.glob(O+'*.gltf'))]
-sai=json.load(open(O+'encaixe.json'))['some_da_frente']; F=P_+'palmeiral-frente/'
-for g in sorted(glob.glob(F+'*.gltf')):
-    a=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=g); [bpy.data.objects.remove(o) for o in set(bpy.data.objects)-a if o.name.split('.')[0] in sai]
-poe_sala(F,noite); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('sala_quarto_')]
+P_=os.environ.get('PRONTOS',os.path.abspath(AF+'/../../../unreal/prontos')+'/'); O=P_+'palmeiral-fileira/'; modo=sys.argv[1]; W,H,am=map(int,sys.argv[2:5]); quais=sys.argv[5].split(','); noite=modo in('noite','chuva'); molhado=modo=='chuva'
+bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; perto=quais[0].endswith('20'); F=P_+'palmeiral-frente/'; PS=[p for p in sorted(glob.glob(P_+'palmeiral-fileira*/')) if os.path.exists(p+'encaixe.json') and not(perto and p!=(O if quais[0]<'q' else P_+'palmeiral-fileira-2/'))]; EN=[json.load(open(p+'encaixe.json')) for p in PS]; some={}
+for e in EN: [some.setdefault(k,set()).update(v) for k,v in dict(e.get('some',{}),**({'palmeiral-frente':e['some_da_frente']} if 'some_da_frente' in e else {})).items()]
+for p in PS+([] if perto else [F]):
+    sai=some.get(os.path.basename(p[:-1]),set())
+    for g in sorted(glob.glob(p+'*.gltf')):
+        a=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=g); [bpy.data.objects.remove(o) for o in set(bpy.data.objects)-a if o.name.split('.')[0] in sai]
+if perto: [setattr(o,'hide_render',True) for o in bpy.data.objects if o.type=='MESH' and o.name in('chao_14','chao_15','muro_15_16') and quais[0]<'q']
+else:
+    poe_sala(F,noite); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('sala_quarto_')]; s.render.use_simplify=True; s.cycles.texture_limit_render='2048' if 'roupa14' not in quais else '4096'
+for i in list(bpy.data.images):
+    if not i.users: bpy.data.images.remove(i)
+bpy.ops.outliner.orphans_purge(do_recursive=True)
 nos=lambda m:m.node_tree and next((x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED'),None)
 def mistura(m,f,cor):
     T=m.node_tree; b=nos(m); o=next(x for x in T.nodes if x.type=='OUTPUT_MATERIAL'); tr=T.nodes.new('ShaderNodeBsdfTranslucent'); mx=T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=f; e=b.inputs['Base Color']; mu=T.nodes.new('ShaderNodeMix'); mu.data_type='RGBA'; mu.blend_type='MULTIPLY'; mu.inputs[0].default_value=1; mu.inputs[7].default_value=(*cor,1); e.links and T.links.new(e.links[0].from_socket,mu.inputs[6]); T.links.new(mu.outputs[2],tr.inputs[0]); T.links.new(b.outputs[0],mx.inputs[1]); T.links.new(tr.outputs[0],mx.inputs[2]); T.links.new(mx.outputs[0],o.inputs[0])
@@ -20,10 +27,10 @@ for m in list(bpy.data.materials):
     n=m.name.split('.')[0]
     if n.startswith('M_pf_vidro'): T=m.node_tree; b=nos(m); o_=next(x for x in T.nodes if x.type=='OUTPUT_MATERIAL'); lp=T.nodes.new('ShaderNodeLightPath'); tr=T.nodes.new('ShaderNodeBsdfTransparent'); mx=T.nodes.new('ShaderNodeMixShader'); T.links.new(lp.outputs['Is Shadow Ray'],mx.inputs[0]); T.links.new(b.outputs[0],mx.inputs[1]); T.links.new(tr.outputs[0],mx.inputs[2]); T.links.new(mx.outputs[0],o_.inputs[0])
     elif molhado and nos(m) and not n.startswith(('M_pf_f_','M_pf_aceso','M_pf_felpa','M_pf_azul','M_pf_cromo')): molha(m,1. if n.startswith('M_pf_chao') else .8,.10 if n.startswith('M_pf_chao') else .26)
-    if n.startswith(('M_pf_felpa','M_pf_rede')):   # o vermelho do vértice é "quanto está preso", não é cor: liga a textura direto
+    if n.startswith(('M_pf_felpa','M_pf_rede','M_pf_avental')) or n in('M_pf_camiseta','M_pf_calca','M_pf_meia'):   # o vermelho do vértice é "quanto está preso", não é cor: liga a textura direto
         T=m.node_tree; b=nos(m); i=next(x for x in T.nodes if x.type=='TEX_IMAGE' and '_cor' in x.image.name); T.links.new(i.outputs[0],b.inputs['Base Color'])
-    if n=='M_pf_roupa' or n.startswith(('M_pf_felpa','M_pf_rede')): mistura(m,.30,(1.2,1.1,.95))
-    if n=='M_pf_folha': mistura(m,.38,(1.3,1.45,.6))
+    if n in('M_pf_camiseta','M_pf_calca','M_pf_meia') or n.startswith(('M_pf_felpa','M_pf_rede')): mistura(m,.30,(1.2,1.1,.95))
+    if n.startswith('M_pf_folha'): mistura(m,.38,(1.3,1.45,.6))
     if n=='M_pf_capa': mistura(m,.18,(1.2,1.2,1.1))
     if n=='M_pf_aceso_b': nos(m).inputs['Emission Strength'].default_value=70 if noite else 0.
 s.render.engine='CYCLES'; c=s.cycles; c.samples=am; c.use_denoising=True; c.denoising_prefilter='ACCURATE'; c.max_bounces=6; c.diffuse_bounces=3; c.transparent_max_bounces=12; c.transmission_bounces=6; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=4; c.use_adaptive_sampling=True; c.adaptive_threshold=.03
@@ -44,7 +51,7 @@ def luz(p,w,cor,t=.03,tipo='POINT',alvo=None):
     if alvo is not None: o.rotation_euler=(V(alvo)-V(p)).to_track_quat('-Z','Y').to_euler()
 sol=lambda az,el,w,cor,t:luz(V((math.sin(math.radians(az))*math.cos(math.radians(el)),-math.cos(math.radians(az))*math.cos(math.radians(el)),math.sin(math.radians(el))))*30,w,cor,t,'SUN',(0,0,0))
 if noite:
-    for q in json.load(open(O+'encaixe.json'))['luzes']: p=q['pos']; luz((p[0],-p[2],p[1]),q['lumens']*.075,q['cor'],q['raio_m'])
+    for q in [l for e in EN for l in e['luzes']]: p=q['pos']; luz((p[0],-p[2],p[1]),q['lumens']*.075,q['cor'],q['raio_m'])
     luz((.775,-.13,2.345),62,(1,.88,.73),.032); luz((15.6,-6.6,6.6),330,(.90,.95,1.),.12); luz((-5.4,-7.6,6.6),230,(.90,.95,1.),.12)
 elif modo=='tarde': sol(-52,21,6.2,(1,.78,.54),.010)
 else: sol(24,66,5.6,(1,.955,.88),.0093)
