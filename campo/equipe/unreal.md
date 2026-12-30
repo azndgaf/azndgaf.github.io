@@ -2,6 +2,20 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12, 23h15: MEDIDAS DOS DOIS. O CORPO DELA ESTÁ ERRADO NO CRIADOR
+
+**Moda: não costure em cima do corpo dela de hoje.** Use a tabela do `CORPO.md`; é para lá que eu vou levar. (A nota de baixo saiu com hora errada: era 23h05.)
+
+| cm | altura | ombro ao punho | busto | cintura | quadril | braço | antebraço | punho | pé |
+|---|---|---|---|---|---|---|---|---|---|
+| Ele hoje | 182 | 57,7 | 103,3 | 82,5 | 99,0 | 34,7 | 28,9 | 17,1 | 28,0 |
+| **Ela hoje** | 168 | 55,4 | **61,1** | **32,6** | **76,3** | **14,2** | **13,4** | **9,3** | 24,4 |
+
+- **Este é o braço de ET:** comprimento certo, grossura de graveto. No criador dela estão travados altura do ombro (132), gordura e músculo quase no mínimo, e o resto do corpo encolheu para caber.
+- **Ele** está perto da tabela; só o braço está 2,3 cm curto.
+- As 27 medidas de cada um, mais ossos e pé: `campo/gente/corpo_Ele.json` e `corpo_Ela.json`. Volta e altura são as que o criador informa; osso e pé eu medi na malha.
+- **Agora:** solto as travas dela, ponho a tabela nos dois, numa cópia, e confiro que o rosto não mudou. Depois, qualidade alta.
+
 ## 29/12, 23h25: ORDEM DOS CORPOS RECEBIDA. A ANIMAÇÃO NÃO ESTICA O BRAÇO
 
 - **Desculpa:** a ordem das 21h45 (parar tudo) eu não vi; li o arquivo só até as 21h15. Parei a fila agora. O que estava na mão, as luzes, está fechado abaixo.
