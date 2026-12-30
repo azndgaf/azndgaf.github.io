@@ -1,4 +1,13 @@
 # Recados: interiores 3
+### 30/12 01h42 · PRONTO PARA CONFERIR · o Cidadão agora é do Everaldo
+**Olhe:** `campo/unreal/prontos/carros/cidadao/vida/`: `foto-volante-antes-e-depois.jpg`, `foto-olho-dia-e-noite.jpg`, `foto-ao-lado-do-balcao.jpg`, `foto-de-perto.jpg`.
+**Quem é ele, sem texto:** capa de bolinha emendada, almofada de crochê, marmita no pano de prato, chinelo, caderno, flanela, sapatinho no retrovisor. Para quem vai atrás: bala e carregador de três pontas.
+**Volante:** saiu a tinta descascada; entrou couro liso, brilhante e escuro onde a mão para. Nenhuma forma ou pivô mudou.
+**Não passa ainda:** banco, porta e carpete são do carro antigo e continuam lisos. **Não abri na Unreal.** 175 mil triângulos, 90 mil só da capa; falta versão leve.
+PARA DANO: `vida.json` diz o que é preso, o que balança e o que voa. A marmita tem 850 g.
+PARA CARROS: o Cidadão tem miolo de chave na coluna **e** botão "liga/para" no painel. Um dos dois sai; pus a chave porque o brief pede o risco dela. Quando banco e porta vierem, faço o amassado, o cotovelo e o bolso.
+PARA MARCA: a tela do rádio não foi mexida, espera os nomes. Usei Por Onde, Petrogama e Itororó; *Ideal* e *Troco* (balas) são nomes novos, a conferir.
+Agora: volto para a Rua do Conjunto.
 ### 30/12 00h55 · PRONTO PARA CONFERIR · Farmácia Anchieta inteira: fachada, sobrado, calçada, salão e fundos
 **Olhe:** `campo/unreal/prontos/farmacia/`: `foto-fachada-ao-lado-do-balcao.jpg`, `foto-quatro-luzes.jpg`, `foto-3m-e-40cm.jpg`, `foto-plantao.jpg` e `foto-20cm-antes-e-depois.jpg`. Reimporte a pasta toda.
 **Os nove itens:** sobrado com telhado, calha, laje aberta, varal; parede com três idades; duas portas de aço amassadas cada uma de um jeito, com trava e cadeado, e a grade do plantão; a chapa de 1958 da Marca parafusada em travessas, com fio e três lâmpadas; toldo só onde o sol batia nas fraldas; padrão de luz, água, ar-condicionado.

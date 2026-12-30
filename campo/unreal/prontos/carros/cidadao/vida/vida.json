@@ -1,0 +1,412 @@
+{
+ "carro": "cidadao",
+ "dono": "Everaldo",
+ "sistema": "o mesmo do carro.json: metros, +Y cima, +Z frente, +X esquerda do motorista, zero no chão no meio dos eixos",
+ "pele": {
+  "M_cid_painel": "T_eve_painel_*",
+  "M_cid_volante": "T_eve_volante_*",
+  "M_simbolo": "T_eve_simbolo_cor.png"
+ },
+ "pecas": [
+  {
+   "no": "almofada_de_lombar",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.25,
+   "pivo": [
+    0.3455,
+    0.6645,
+    -0.0316
+   ],
+   "medida_m": [
+    0.3611,
+    0.2426,
+    0.1239
+   ],
+   "pendulo": false,
+   "triangulos": 8800,
+   "nota": "mole; escorrega para o assento quando ele desce"
+  },
+  {
+   "no": "areia_do_tapete",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": null,
+   "massa_kg": 0.01,
+   "pivo": [
+    0.3119,
+    0.213,
+    0.6691
+   ],
+   "medida_m": [
+    0.3318,
+    0.003,
+    0.3711
+   ],
+   "pendulo": false,
+   "triangulos": 5004,
+   "nota": "enfeite, sem colisão"
+  },
+  {
+   "no": "caderno_das_contas",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.16,
+   "pivo": [
+    -0.3346,
+    0.4781,
+    0.2659
+   ],
+   "medida_m": [
+    0.2386,
+    0.0513,
+    0.189
+   ],
+   "pendulo": false,
+   "triangulos": 3424,
+   "nota": "solto no banco do lado"
+  },
+  {
+   "no": "capa_de_bolinha",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": "banco_f_e",
+   "massa_kg": 1.1,
+   "pivo": [
+    0.3482,
+    0.6412,
+    0.0346
+   ],
+   "medida_m": [
+    0.3789,
+    0.655,
+    0.6228
+   ],
+   "pendulo": false,
+   "triangulos": 90204,
+   "nota": "presa no banco do motorista; se o banco andar, vai junto"
+  },
+  {
+   "no": "carpete_furado",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": null,
+   "massa_kg": 0.01,
+   "pivo": [
+    0.3,
+    0.2068,
+    0.66
+   ],
+   "medida_m": [
+    0.11,
+    0.0009,
+    0.14
+   ],
+   "pendulo": false,
+   "triangulos": 384,
+   "nota": "a juta que aparece no buraco do calcanhar, sem colisão"
+  },
+  {
+   "no": "carregador_tres_pontas",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": "console",
+   "massa_kg": 0.06,
+   "pivo": [
+    0.0211,
+    0.3413,
+    -0.1413
+   ],
+   "medida_m": [
+    0.1128,
+    0.1738,
+    0.5291
+   ],
+   "pendulo": false,
+   "triangulos": 2724,
+   "nota": "preso atrás do console"
+  },
+  {
+   "no": "celular_no_suporte",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": "painel",
+   "massa_kg": 0.24,
+   "pivo": [
+    -0.153,
+    0.8454,
+    0.6087
+   ],
+   "medida_m": [
+    0.268,
+    0.642,
+    0.4918
+   ],
+   "pendulo": false,
+   "triangulos": 3670,
+   "nota": "garra na grade do ar; em batida forte solta"
+  },
+  {
+   "no": "chaves_com_apito",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": "coluna",
+   "massa_kg": 0.09,
+   "pivo": [
+    0.3155,
+    0.86,
+    0.596
+   ],
+   "medida_m": [
+    0.069,
+    0.082,
+    0.0371
+   ],
+   "pendulo": true,
+   "triangulos": 3348,
+   "nota": "na ignição; balança com a curva"
+  },
+  {
+   "no": "chinelo_direito",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.12,
+   "pivo": [
+    0.6155,
+    0.2469,
+    0.5083
+   ],
+   "medida_m": [
+    0.1516,
+    0.0551,
+    0.2593
+   ],
+   "pendulo": false,
+   "triangulos": 2668,
+   "nota": "em cima do outro"
+  },
+  {
+   "no": "chinelo_esquerdo",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.12,
+   "pivo": [
+    0.6069,
+    0.2276,
+    0.5675
+   ],
+   "medida_m": [
+    0.1014,
+    0.0484,
+    0.2708
+   ],
+   "pendulo": false,
+   "triangulos": 2668,
+   "nota": "chão, junto da soleira do motorista"
+  },
+  {
+   "no": "flanela_laranja",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.05,
+   "pivo": [
+    -0.0002,
+    0.4153,
+    0.1039
+   ],
+   "medida_m": [
+    0.084,
+    0.0601,
+    0.141
+   ],
+   "pendulo": false,
+   "triangulos": 3600,
+   "nota": "dobrada no console: o banco de trás é impecável por causa dela"
+  },
+  {
+   "no": "garrafa_de_agua",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.3,
+   "pivo": [
+    -0.0859,
+    0.2384,
+    0.5679
+   ],
+   "medida_m": [
+    0.2133,
+    0.0663,
+    0.1091
+   ],
+   "pendulo": false,
+   "triangulos": 2852,
+   "nota": "pela metade, rola no chão do passageiro"
+  },
+  {
+   "no": "marmita",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.85,
+   "pivo": [
+    -0.3965,
+    0.5858,
+    0.0436
+   ],
+   "medida_m": [
+    0.2027,
+    0.1619,
+    0.1716
+   ],
+   "pendulo": false,
+   "triangulos": 6804,
+   "nota": "solta no banco do lado: voa na batida"
+  },
+  {
+   "no": "papel_de_bala_0",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.001,
+   "pivo": [
+    0.4855,
+    0.2171,
+    0.7802
+   ],
+   "medida_m": [
+    0.053,
+    0.0064,
+    0.0458
+   ],
+   "pendulo": false,
+   "triangulos": 504,
+   "nota": "papel de bala"
+  },
+  {
+   "no": "papel_de_bala_1",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.001,
+   "pivo": [
+    0.4001,
+    0.2171,
+    0.5195
+   ],
+   "medida_m": [
+    0.0521,
+    0.0064,
+    0.056
+   ],
+   "pendulo": false,
+   "triangulos": 504,
+   "nota": "papel de bala"
+  },
+  {
+   "no": "papel_de_bala_2",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.001,
+   "pivo": [
+    -0.2996,
+    0.2101,
+    0.6998
+   ],
+   "medida_m": [
+    0.0507,
+    0.0064,
+    0.0555
+   ],
+   "pendulo": false,
+   "triangulos": 504,
+   "nota": "papel de bala"
+  },
+  {
+   "no": "pote_de_bala",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": "console",
+   "massa_kg": 0.22,
+   "pivo": [
+    0.0,
+    0.4242,
+    -0.0865
+   ],
+   "medida_m": [
+    0.108,
+    0.071,
+    0.108
+   ],
+   "pendulo": false,
+   "triangulos": 13104,
+   "nota": "colado no console com fita dupla-face, virado para trás"
+  },
+  {
+   "no": "recibo_pisado",
+   "arquivo": "soltos.gltf",
+   "preso": false,
+   "preso_em": null,
+   "massa_kg": 0.001,
+   "pivo": [
+    0.4301,
+    0.2163,
+    0.6
+   ],
+   "medida_m": [
+    0.1067,
+    0.0043,
+    0.1117
+   ],
+   "pendulo": false,
+   "triangulos": 504,
+   "nota": "nota do posto, pisada"
+  },
+  {
+   "no": "sapatinho_de_bebe",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": "teto_int",
+   "massa_kg": 0.02,
+   "pivo": [
+    0.0,
+    1.214,
+    0.334
+   ],
+   "medida_m": [
+    0.048,
+    0.1155,
+    0.0401
+   ],
+   "pendulo": true,
+   "triangulos": 4942,
+   "nota": "pêndulo preso no retrovisor, 11 cm de fio"
+  },
+  {
+   "no": "tapete_do_motorista",
+   "arquivo": "presos.gltf",
+   "preso": true,
+   "preso_em": null,
+   "massa_kg": 1.2,
+   "pivo": [
+    0.3543,
+    0.2121,
+    0.6861
+   ],
+   "medida_m": [
+    0.405,
+    0.0193,
+    0.43
+   ],
+   "pendulo": false,
+   "triangulos": 17190,
+   "nota": "preso no carpete"
+  }
+ ]
+}

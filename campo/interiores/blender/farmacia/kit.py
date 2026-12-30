@@ -1,7 +1,7 @@
 # Ferramentas de interior que servem para qualquer loja nossa: itens, peça solta, parte que mexe, materiais. Usa base.py, canto.py e loja.py da Quitanda.
 import sys, os, json, re; AQ = os.path.dirname(os.path.abspath(__file__)); BL = os.path.dirname(AQ); sys.path.insert(0, BL)
 from base import *; import bmesh; from mathutils import Euler
-os.makedirs('/tmp/c', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; g = rnd(1964); M = {}; TMP = '/tmp/f/'
+os.makedirs('/tmp/c', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; g = rnd(1964); M = {}; TMP = os.environ.get('KTMP', '/tmp/f/')
 _t = open(BL + '/loja.py').read(); exec(compile(_t[_t.index('class It:'):_t.index('ME = {}; FRC')], 'loja:itens', 'exec'), globals())
 _c = open(BL + '/canto.py').read(); exec(compile(_c[_c.index('def quina('):_c.index("def imagem(")].replace("MAD = madeira(", "MAD = 0 and madeira(").replace("MAD2 = madeira(", "MAD2 = 0 and madeira(").replace("VERDE = esmalte(", "VERDE = 0 and esmalte(").replace("VERDE2 = esmalte(", "VERDE2 = 0 and esmalte("), 'canto:materiais', 'exec'), globals())
 def pe_(n): global PE; PE = n

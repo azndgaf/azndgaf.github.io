@@ -1,0 +1,4 @@
+# Fotografa só com os arquivos entregues. HORA=noite EXP=.. python3 prova_e.py SAIDA% LARG AM cams
+import sys, os; AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ); import bpy, foto_e; U = AQ + '/../../../unreal/'; C = U + 'prontos/carros/cidadao/'; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=U + 'exporta/carros/cidadao-l0.glb'); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name in ('painel', 'volante', 'centro', 'quadro')]; L = 'LIMPO' in os.environ
+for f in ([C + 'cidadao-interior.gltf'] if L else [C + 'vida/' + f for f in ('cidadao-interior-gasto.gltf', 'presos.gltf', 'soltos.gltf', 'vidro.gltf')]): bpy.ops.import_scene.gltf(filepath=f)
+foto_e.foto(bpy.context.scene, None, sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4].split(','))
