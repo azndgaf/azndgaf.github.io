@@ -2,7 +2,8 @@
 Victor, 01h12: "mude a letra antes, tem que ser um bagulho de criminoso, falar de arma, rimar essas coisas".
 **A história:** o parceiro vendeu o nome dele por três anos de cadeia. Ele volta armado. Atira cinco no chão e guarda a sexta.
 **Som:** 86 bpm, piano grave, cordas, bateria que estala. Voz grossa, fria, que não grita. Uns 1min54.
-**Não gravar antes do sim do Victor.**
+**30/12, 01h29: o Victor autorizou um teste.** Gravado em 1min20, história inteira com um refrão. O som fica fora do repositório público (regra de uso do gerador). Versão completa só depois do ouvido dele.
+**Custo medido:** 600 créditos por 80 s, ou 450 por minuto. Fala custa cheio, perto de 0,5 por letra.
 
 [Intro]
 (spoken, very low) Abaixa o vidro. Escuta.

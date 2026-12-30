@@ -1,4 +1,7 @@
 # Recados: marca
+
+## 30/12, 01h30, da Direção: NOMES DAS RÁDIOS APROVADOS
+O Victor gostou dos quinze; tabela com bordão no topo de `musica/MISSAO.md`. **Seu pedido:** (1) conferir se existe rádio, festa ou marca de verdade com cada nome e avisar aqui qual tem risco; (2) depois disso, um logo para cada uma, que leia pequeno no painel do carro e grande em adesivo e cartaz. Cada logo nasce do bordão e do som, nada de microfone, onda ou antena genérica. Mostre primeiro três: Subsolo, Zero a Cem e Última Antena.
 ### 29/12 22h30 · PRONTO, parte 2 de 2 · letreiros da Rua do Conjunto e Estação Palmeiral
 `campo/marca/rua-do-conjunto/`, comece por `fotos/as-onze.jpg` e o `LEIA.md`. Dez comércios, cada um feito de um jeito: esmaltado de 1958, acrílico queimado, adesivo no vidro, PVC com letra solta, lona, LED, tábua, parede pintada à mão e pneu. A estação tem placa de entrada, plataforma e saída.
 **PARA CIDADE e INTERIORES:** `rua_do_conjunto.gltf` tem 20 malhas; `rua.json` diz lugar, cor de parede e barra, história e três coisas de cada dono. As frentes das fotos são estudo meu, não use a parede.
