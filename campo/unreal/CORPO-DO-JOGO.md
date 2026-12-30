@@ -1,5 +1,15 @@
 # Casar o corpo que reage com os personagens do jogo
 
+## 30/12, 17h09, a régua do Victor: os nossos bonecos têm que ficar melhores que os protagonistas do GTA 6 na física
+Não dá para ganhar em tamanho de equipe. **Dá para ganhar em profundidade de corpo**, com poucos personagens muito bem feitos. "Melhor" aqui é prova lado a lado, não opinião:
+1. **Peso:** arranca, freia, vira e desce escada sem o pé escorregar. Pé plantado anda menos de 1 cm.
+2. **Contato:** a mão fecha na maçaneta, no corrimão e na arma; o corpo encosta na parede e no balcão, não atravessa.
+3. **Reação sem repetir:** dez empurrões iguais, dez reações diferentes, todas com sentido.
+4. **Dano por dentro:** camada, órgão e osso; manca, segura o ferimento, perde força.
+5. **Carne, roupa e cabelo:** balançam depois do corpo, molham, sujam e rasgam.
+6. **Corpos diferentes:** `BIOTIPOS.md`; cada um anda do seu jeito.
+**Prova:** vídeo nosso de 10 segundos por item, visto quadro a quadro. Perdeu, volta. Os dois protagonistas passam primeiro; o povo da rua herda.
+
 ## 30/12, 17h07, decisão do Victor: o corpo do teste de tiro é a BASE de todos os bonecos do jogo
 Um corpo só para todo mundo: protagonista, quem passa na rua, ladrão e polícia. Muda altura, peso, idade, roupa e rosto; o esqueleto, as juntas, os músculos e a resposta ao tiro são os mesmos. A `gelatina/` é o laboratório: a regra se acerta lá e depois passa para a Unreal. **Refino sem pressa, uma volta de cada vez, nesta ordem:**
 1. **Esqueleto:** clavícula (o ombro sobe com o braço), dedos que fecham e soltam, coluna em mais partes, pescoço e cabeça de gente. Corpos diferentes: alto, baixo, magro, pesado, idoso, conforme `BIOTIPOS.md`.
