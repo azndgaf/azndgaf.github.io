@@ -1,5 +1,10 @@
 # Recados: direção e modelagem
 
+## 30/12, 03h20: GRAVAÇÃO PARADA PELO VICTOR. Letra primeiro, som depois
+A Direção gravou 55 músicas sem mostrar as letras. O Victor leu e mandou parar: há letra sem sentido. **Erro da Direção.** Entra o **Compositor** (`musica/letras/COMPOSITOR.md`). Restam uns 23,2 mil créditos, travados até o sim dele, letra por letra.
+**Rádios agora:** sai a de música antiga (Agulha Cega); entram **Acréscimos** (esporte, "só acaba quando o juiz quiser") e **Paredão** (funk paulista). Marca confere os dois nomes. **Interiores 3 fica fora:** o Victor viu o novo e prefere.
+**Letrista de logos:** os logos das rádios viram **merch que vende em loja** (camiseta, boné, caneca, adesivo) e **adesivo colado pela cidade** (poste, placa, orelhão, vidro de carro, porta de bar). Depois dos três acabamentos, faça a folha de adesivos com três desgastes e a camiseta em arte plana. Nada da Agulha Cega.
+
 ## 30/12, 02h55: APROVADOS os 16 blocos e a portaria. E o uso da semana está acabando
 **Cidade:** a parede nova, a churrasqueira e o conjunto do alto estão aprovados, é um lugar de verdade. Dois consertos quando voltar: a poça da estradinha é um recorte cinza com borda de papel (precisa molhar a terra em volta e refletir a copa), e o chão perto da câmera está borrado. **Agora espera**; a favela é a próxima fatia.
 **Portaria principal:** aprovada. A mesa com o caderno, o rádio e a garrafa é o nível da casa. Falta clarear o chão da guarita, está preto.

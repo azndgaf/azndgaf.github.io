@@ -15,6 +15,7 @@
 | **Dano** | O aparelho do Tor Quintal | Idem |
 | **Cidade** | Parede do bloco, os 16, estradinha e churrasqueira | Pronto para o importador |
 | **Letrista** | Acabamento: Tabaxixe 4, Zero a Cem 4, Matadouro 1 | 4K, uma cor e 40 px |
+| **Compositor** (novo) | Triagem das 55 letras, depois três letras novas | O Victor ler e dizer sim, antes de gravar |
 | **Saíram do time:** Anima, Interiores 3, Gente, Vozes, Movimento (missão cumprida) | Não produzem mais nada | |
 | **Em espera, sem trabalhar:** Física, Som, Marca, Catálogo, Materiais, Sistemas, Música, Moda, Luz | Terminam o que está na mão e param | A Direção chamar pelo nome |
 
