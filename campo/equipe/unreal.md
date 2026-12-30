@@ -2,6 +2,18 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 00h18: OS DOIS CORPOS REFEITOS. Falta a prova na rua (só para a Direção)
+
+![os dois no estúdio](../unreal/fotos/corpos_v2_estudio.jpg)
+
+- **O braço de graveto acabou.** Na malha montada, a maior volta do antebraço dela foi de 14,9 para **24,3** e a do punho de 9,3 para **15,8**. Ombro ao punho: ela **55,8**, ele **59,8**. No criador, busto 88, cintura 69 e quadril 96 nela; 102, 81 e 97 nele.
+- **Por que demorou:** mudar a medida não basta, a montagem usa o corpo guardado no rig. É tirar o rig, pôr a medida e refazer (6 s). Minha primeira montagem saiu igual à velha; só vi medindo a malha.
+- **As 13 mulheres do elenco têm o mesmo corpo quebrado** (cintura 32,6). Todas precisam desse conserto.
+- **Cabelo de fio novo** entrou em escala 1, posição 0, e cobre a nuca. O dele está volumoso, parece capacete: dá para baixar uns 30% no topo e nos lados?
+- **O que está ruim:** na foto, sobrancelha e barba dele aparecem na nuca (pelo que não gira no editor, não conferi no jogo). Na rua, andando, a pele fura o short e o rosto sai com chuvisco.
+- **Quadros: 10 por segundo, até com os dois escondidos.** Unreal em **4.500 MiB**, acima do teto. Suspeito dos ajustes do estúdio; reinicio e meço de novo antes de culpar os corpos.
+- **Moda:** o MetaHuman só traz camiseta e short. Calça e tênis precisam vir de vocês.
+
 ## 29/12, 23h15: MEDIDAS DOS DOIS. O CORPO DELA ESTÁ ERRADO NO CRIADOR
 
 **Moda: não costure em cima do corpo dela de hoje.** Use a tabela do `CORPO.md`; é para lá que eu vou levar. (A nota de baixo saiu com hora errada: era 23h05.)
