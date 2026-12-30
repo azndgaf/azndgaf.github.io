@@ -12,7 +12,15 @@ Não são 150 modelagens. São umas **22 famílias** de fogo e **12** de corpo a
 | **Buffalo** | cabeça de búfalo, brasileira, a mais comum na rua |
 | **Vick Junior** | assinatura de pai para filho |
 | **Silva & Wilson** | revólver, placa de cartório de sócios. Desenho próprio, nada de iniciais entrelaçadas |
-Marca cria mais umas oito, com o mesmo humor, e confere todas. **Nada de logo, número de modelo ou gravação real.** Forma: a época e a proporção se reconhecem na hora, mas ferrolho, empunhadura, guarda-mato, mira e textura são nossos, misturados. Nunca cópia peça por peça.
+Marca cria mais umas oito, com o mesmo humor, e confere todas.
+
+## Quão real? (Victor, 03h51: "mecanismo, tudo real, mas com nomes e aparências nossas, total inspirado")
+**Quem conhece arma tem de olhar e dizer na hora de qual ela veio.** Isto anula a ordem antiga de misturar modelos: misturar deixa genérico.
+- **Uma referência por arma.** Cada linha da tabela nasce de **um** modelo real: mesmo tipo, porte, proporção, época, peso na mão e lugar dos comandos. Anote a referência só no seu rascunho; no repositório vai o nome nosso.
+- **O funcionamento visível é o de verdade**, no tempo certo: ferrolho recua e trava aberto no último tiro, estojo sai pela janela certa e quica, carregador cai pelo peso, cão e gatilho se movem, tambor gira e abre para o lado, bomba da espingarda, alavanca, ferrolho manual. Recarga com bala na câmara é diferente de recarga vazia. Luz passa pela janela aberta e aparece o latão lá dentro. Engasgo raro, com o gesto de resolver.
+- **Peso, recuo, cadência, capacidade e som** coerentes com o tipo.
+- **Nosso é:** marca, símbolo, nome, gravação, textura da empunhadura, desenho das ranhuras, forma da mira, contorno do guarda-mato e um detalhe de assinatura por marca. A silhueta lembra, mas posta por cima da foto não coincide linha com linha.
+- Matéria de verdade: polímero, aço oxidado, fosfatizado, inox, madeira, cada um com o seu brilho e o seu gasto.
 
 ## Fogo, divisão sugerida das 100
 Pistola 24, revólver 10, submetralhadora 10, espingarda 12, fuzil 16, precisão 6, carabina 6, arma velha ou de colecionador 8, improvisada e curiosa 8. **Corpo a corpo, 50:** ferramenta, cozinha, esporte, rua, construção, lâmina, e as absurdas (espeto de churrasco, prancha de surfe, placa de rua, caco de vidro, que já tem regra).
@@ -26,7 +34,7 @@ Mira, cano, freio, silenciador, lanterna, carregador, empunhadura, coronha, band
 Método do estúdio: `equipe/METODO.md`. 20 cm em primeira pessoa é a distância que manda: aresta gasta, parafuso com fenda, óleo na junta, digital, número raspado. Até 40 mil triângulos em primeira pessoa, 6 mil no chão. A mão segura de verdade, o dedo só entra no guarda-mato para atirar.
 
 ## Limite
-É **boneco de jogo**: aparência, som e regra. **Nada que ensine a fazer, converter, desmontar ou carregar arma de verdade:** sem desenho interno, medida de peça funcional, receita de munição ou passo a passo, nem em comentário. Referência é foto pública, só para olhar. Nada de arma apontada para criança, sem facção, sem brasão real.
+É **boneco de jogo**: aparência, som e regra. **Nada que ensine a fazer, converter, desmontar ou carregar arma de verdade:** só o que se vê por fora e pela janela aberta; sem planta interna, medida de peça funcional, receita de munição ou passo a passo, nem em comentário. Referência é foto pública, só para olhar. Nada de arma apontada para criança, sem facção, sem brasão real.
 
 ## Primeira entrega, e pare
 1. As duas tabelas com as **150 linhas** preenchidas e o conferidor.
