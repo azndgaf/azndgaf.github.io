@@ -93,4 +93,10 @@ def vidro(q, E):
         d = d * (1 - .88 * np.clip(lim, 0, 1)) + .05
     elif b == 'vidro_t':
         d = .38 + .03 * fbm(w, .09, 309, 5) + .035 * fbm(w, .0016, 310, 2); import arte; I = arte.D['me_lava']; H_, W_ = I.shape[:2]; u = (.37 - x) / .74 * W_; v = (1 - (z - 1.03) / .26) * H_; ok = (u > 0) & (u < W_ - 1) & (v > 0) & (v < H_ - 1); a_ = np.zeros(N, 'f4'); a_[ok] = nd.map_coordinates(I[..., 3], [v[ok], u[ok]], order=1); d = d * (1 - .86 * a_)
+    if b == 'parabrisa':   # adesivo velho arrancado pela metade, no canto baixo do passageiro
+        a_ = E_(np.abs(x + .520) - .032, np.abs(s - .085) - .026); fi = sg(-.1, .15, fbm(w, .013, 520, 4) + (x + .520) * 22) * (a_ < 0); d = d + .55 * fi; co = .16 * (a_ < 0) * (.6 + .4 * fbm(w, .004, 521, 3)); d = d + co
+    if b in ('vidro_l2',) and x.mean() < 0:   # dedo de crianca
+        for cy, cz, g_ in ((.50, 1.075, 1.), (.56, 1.10, .8), (.46, 1.13, .7), (.66, 1.07, .8)):
+            for k_ in range(4): t_ = -.35 + .24 * k_; u_, v_ = y - cy - .026 * np.sin(t_) * 1.4, z - cz - .026 * np.cos(t_); e_ = L_(u_ / .0050, v_ / .0075); d = d + .22 * g_ * sg(1.05, .7, e_) * (.6 + .4 * np.sin(e_ * 16))
+            d = d + .10 * g_ * sg(1.1, .6, L_((y - cy) / .017, (z - cz + .004) / .014))
     ch = sg(1.0, 1.9, np.abs(fbm(w * C(3, 3, .08), .03, 311, 4))) * .06; d = np.clip(d + ch, .0, .7); col = mix(c, PO * 1.05, np.clip(d / (base + d), 0, 1)); return col, np.clip(base + (1 - base) * d, 0, .9), np.clip(.02 + .75 * d, 0, .7)

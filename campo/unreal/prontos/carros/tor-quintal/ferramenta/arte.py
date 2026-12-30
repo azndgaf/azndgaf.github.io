@@ -105,4 +105,9 @@ def manual():
     i, d = nova(2060, 1460); f_ = ImageFont.truetype(G + 'firasans/FiraSans-MediumItalic.ttf', 330); txt(d, 1030, 520, 'Quintal', f_, BR); txt(d, 1030, 800, 'MANUAL DO PROPRIETÁRIO', f('semi', 112), BR); txt(d, 1030, 1240, 'Doppelgänger do Brasil  ·  1.0 Flex', f('med', 78), (170, 180, 200, 255))
     for s in (-1, 1): x = 1030 + s * 60; d.polygon([(x + 40, 130), (x + 90, 130), (x + 10, 310), (x - 40, 310)], fill=BR)
     guarda('manual', i)
-for g in (manual, cofre, fora, atelie, quadro_, radio_, clima, papeis): g()
+def vida():
+    i = Image.open('/tmp/tq/polvilho.png').convert('RGBA'); D['polvilho'] = np.asarray(i, 'f4') / 255
+    i, d = nova(700, 1100, (238, 236, 228, 255)); y = 80
+    for s, q in (('POSTO PETROGAMA', 62), ('Rua Augusta', 44), ('-' * 22, 44), ('ETANOL COMUM', 50), ('10,02 L x 3,99', 46), ('TOTAL  40,00', 66), ('-' * 22, 44), ('29/12  07:41', 46), ('BOMBA 3', 46), ('sem valor fiscal', 36)): txt(d, 350, y, s, f('mono', q), (70, 66, 84, 255)); y += 96
+    guarda('posto', i)
+for g in (vida, manual, cofre, fora, atelie, quadro_, radio_, clima, papeis): g()

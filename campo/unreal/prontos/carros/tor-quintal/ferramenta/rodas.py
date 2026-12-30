@@ -15,7 +15,7 @@ def pneu():
     def t(r, z): L.append((r, z))
     lado = [(RA - .006, .060), (RA + .001, .068), (RA + .0055, .0725), (RA + .009, .0735), (RA + .0145, .0775), (RA + .019, .0768), (RA + .040, .0855), (RA + .062, .0878), (RA + .083, .0868), (RA + .098, .0815), (RA + .108, .0770)]
     top = [(R0 - .0105, .0745), (R0 - .0030, .0640), (R0 - .0010, .0445), (R0 - .0080, .0438), (R0 - .0080, .0372), (R0 - .0006, .0365), (R0 - .0001, .0165), (R0 - .0080, .0158), (R0 - .0080, .0092), (R0 - 0, .0085)]
-    meia = lado + top; perf = meia + [(r, -z) for r, z in meia[::-1]]; return torno(perf[::-1], 50)
+    meia = lado + top; perf = meia + [(r, -z) for r, z in meia[::-1]]; return torno(perf[::-1], 46)
 def cortes(n=60):   # blocos do ombro: sulcos transversais como laminas escuras por cima? nao: entram no relevo da pintura
     return n
 def calota(p):

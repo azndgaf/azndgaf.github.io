@@ -1,5 +1,5 @@
 # Tor Quintal, o carro da Dirce
-Metros, origem no chão, no meio dos eixos, igual ao `exporta/carros/tor-quintal-l0.glb` e às medidas do `guiar/`. Fotos: `fotos-regua.jpg` (a 40 cm, ao lado da Quitanda) e `fotos-carro.jpg`, todas do Blender. **Não vi na Unreal nem medi na RTX 2060.**
+Metros, origem no chão, no meio dos eixos, igual ao `exporta/carros/tor-quintal-l0.glb` e às medidas do `guiar/`. Fotos: `fotos-regua.jpg` (a 40 cm, ao lado da Quitanda) e `fotos-carro.jpg` e `fotos-vida.jpg`, todas do Blender. **Não vi na Unreal nem medi na RTX 2060.**
 
 | Arquivo | O que é |
 |---|---|
@@ -19,11 +19,13 @@ Doze grupos `M_tq_*`: cor, normal (padrão glTF) e ORM. 4K, menos `vidros`, `ban
 **Poeira e risco estão pintados.** Para trocar a cor do carro, refaça com `VERM` em `ferramenta/tintas_fora.py`.
 
 ## O que é preso e o que voa na batida
-- **Voam:** `caixa_vestido` com `fita_caixa`, `alfineteiro`, `carretel`, `fita_metrica`, `moeda_*`, `bala_*`, `nota_fiscal`, `flanela`; na mala, `maleta` (9 kg), `caixa_retalhos` com `retalhos`, `triangulo`.
+- **Voam:** `caixa_vestido` com `fita_caixa`, `alfineteiro`, `carretel`, `fita_metrica`, `moeda_*`, `bala_*`, `nota_fiscal`, `nota_posto_*`, `flanela`, `polvilho`, `termica`, `trava_volante` (1,5 kg, machuca), `boina`; do porta-luvas aberto, `manual`, `caixa_oculos`, `lata_botoes`; na mala, `maleta` (9 kg), `caixa_retalhos` com `retalhos`, `triangulo`.
 - **Presos:** `desenho` e `bilhete` (colados), `bola_croche` (balança no cordão).
 
 ## A dona
-Dirce, costureira. O rasgo do banco está remendado com a linha verde do carretel. No sábado às 18h ela entrega o vestido da Ana Paula, que está na caixa atrás. O neto Caio desenhou a casa. A máquina Rouxinol e os retalhos vão na mala. Escreveram "me lava" no vidro.
+Dirce, costureira. O rasgo do banco está remendado com a linha verde do carretel. No sábado às 18h ela entrega o vestido da Ana Paula, que está na caixa atrás. O neto Caio desenhou a casa. A máquina Rouxinol e os retalhos vão na mala. Escreveram "me lava" no vidro. Come polvilho com café da térmica no banco do lado. A trava de volante no chão do passageiro é o medo dela. A boina no tampão era do marido. O rasgo é o que ela promete consertar.
+
+**Gasto:** volante liso e escuro onde a mão descansa; ventosa do celular marcada no painel; furo do calcanhar no tapete; cotovelo no pano da porta; adesivo arrancado no canto do para-brisa; dedo de criança no vidro de trás, só contra a luz.
 
 ## Conferido
 `atravessa.py`: roda, pedal, difusor, carretel e fita não cruzam mais nada em volta. **Sobra encosto escondido**, até 1 cm: forro da porta na coluna, trilho do banco no carpete, chicote e mangueira no motor. Não testei porta e capô no meio do caminho.

@@ -38,7 +38,7 @@ def faz():
     reg('farol_mascara', mascara(FA), 'mascara', 'lata_e', inst=[I4, EX], no='farol')
 def mascara(FA):
     """fundo escuro: a propria lente, 3 cm para dentro, com furo redondo encostado no aro de cada caneco"""
-    V, F, N, _ = pega('farol_e', ['lente']); V, F, N = mais_leve(V, F, N, 190); u, i = np.unique(np.round(V, 5), axis=0, return_inverse=True); i = i.reshape(-1); F = i[F]; n = np.zeros_like(u); [np.add.at(n, i, N)]; n /= np.linalg.norm(n, axis=1, keepdims=True); V = (u - n * .030).astype('f8')
+    V, F, N, _ = pega('farol_e', ['lente']); V, F, N = mais_leve(V, F, N, 130); u, i = np.unique(np.round(V, 5), axis=0, return_inverse=True); i = i.reshape(-1); F = i[F]; n = np.zeros_like(u); [np.add.at(n, i, N)]; n /= np.linalg.norm(n, axis=1, keepdims=True); V = (u - n * .030).astype('f8')
     for _ in range(2):
         e = {}; L = list(V); G = []
         def m(a, b):

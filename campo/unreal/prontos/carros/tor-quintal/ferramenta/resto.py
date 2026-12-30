@@ -27,6 +27,14 @@ TP = (.345, -.545)
 def tapete(p):
     x, y, z = X(p); u, v = x - TP[0], y - TP[1]; o = oct2(u - .015 * sg(0, -.2, v), v, .205 + .012 * sg(.1, -.2, v), .235, .085, .012); f = z - piso_h(x, y) - .0008; borda = .0085 * np.exp(-((o + .010) / .0065) ** 2); nerv = .0026 * sg(.35, .55, np.abs(((u / .017) % 1) - .5) * 2) * sg(-.022, -.028, o); k = oct2(u - .02, v - .085, .088, .072, .040, .004); nerv = np.where(k < .0, .0030 * (np.maximum(np.abs(((u + v) / .015) % 1 - .5), np.abs(((u - v) / .015) % 1 - .5)) < .34) * (k < -.006) + .0035 * (k > -.004), nerv)
     return rmax(o, np.maximum(f - .0036 - borda - nerv, -f), .0012) * .8
+CALC = (.268, -.455)
+def furo_calcanhar(x, y): from ruido import fbm; q = np.stack([x, y, 0 * x], -1).reshape(-1, 3).astype('f4'); n = fbm(q, .012, 501, 4).reshape(np.shape(x)); return L_((x - CALC[0]) / .030, (y - CALC[1]) / .021) + .13 * n   # onde o calcanhar do acelerador mora
+def tapete_e(p): x, y, z = X(p); k = furo_calcanhar(x, y); d = tapete(p); d = d + .0030 * sg(2.6, 1.0, k) * (z > piso_h(x, y) + .002); return np.maximum(d, (1. - k) * .018)
+def boina(p):
+    x, y, z = X(p); d = (L_(x / .118, (y + .012) / .128, (z - .004 - .10 * y) / .046) - 1) * .044 + .0022 * np.sin(np.arctan2(y, x) * 5 + 40 * x) * sg(.03, .10, L_(x, y)); ab = rmax(L_(x / .085, (y - .085) / .070) * .07 - .07, np.abs(z + .022 + 1.8 * x * x) - .0035, .003); d = smin(E_(d, -z - .030), ab, .012); return np.minimum(d, (L_(x, y + .01, z - .050) - .0075)) if True else d
+def saco(p): x, y, z = X(p); e = .024 * np.sqrt(np.clip(1 - (np.abs(y) / .128) ** 2.4, 0, 1)) * np.sqrt(np.clip(1 - (np.abs(x) / .092) ** 4, 0, 1)); d = E_(np.abs(z) - e - .0017 + .0022 * np.sin(x * 130 + 40 * y) * sg(.05, .11, np.abs(y)) - .0012 * np.sin(y * 170 + x * 60) * sg(.090, .06, np.abs(x)), np.abs(x) - .086, np.abs(y) - .140 - .0012 * np.sign(np.sin(x / .0012))) ; return d * .6
+def trava(p): a = cap(p, (-.27, 0, 0), (.24, 0, 0), .0105); b = rmax(cx2(p[..., 1], p[..., 2], .022, .019, .006), np.abs(p[..., 0] - .02) - .055, .005); g = OU(*[linha(p, [(k, 0, 0), (k, .042, 0), (k + s * .030, .055, 0), (k + s * .044, .036, 0)], .0062) for k, s in ((-.262, 1), (.062, -1))]); return OU(a, b, g, cap(p, (.24, 0, 0), (.30, 0, 0), .0145))
+def termica(p): r = L_(p[..., 1], p[..., 2]); x = p[..., 0]; d = rmax(r - .0335, np.abs(x) - .085, .005); d = np.minimum(d, rmax(r - .029, np.abs(x - .105) - .022, .004)); return d + .0010 * np.exp(-((x - .083) / .0012) ** 2)
 def soleira(p): x, y, z = X(p); d = rmax(np.abs(x - .714) - .022, z - .372 - .008 * sg(.72, .74, x), .008); d = E_(d, .25 - z, np.abs(y + .30) - .47); return d + .0012 * sg(.5, .7, np.abs(((y / .012) % 1) - .5) * 2) * (z > .37) * (np.abs(y + .30) < .30)
 def assento_t(p):
     x, y, z = X(p); q = p - A(0, .745, .392); u, v, w = X(q); au = np.abs(u); d = caixa(q, (0, 0, 0), (.655, .262, .092), .050); d = d + (.30 * np.maximum(-w, 0) * 0); ce = np.abs(au - .315); aba = .012 * sg(.150, .20, ce) * sg(0, .05, w); d = d - aba; gomo = np.abs(((v + .015) / .064 + .5) % 1 - .5) * .064; d = d + (.0060 * np.exp(-(gomo / .0055) ** 2) - .002) * sg(.180, .172, ce) * sg(-.205, -.185, v) * sg(.03, .06, w) + .0070 * np.exp(-((ce - .180) / .005) ** 2) * sg(.02, .06, w); return np.maximum(d - .0012 * bc.rn(p, .032), -caixa_roda(x, y, z, .350))
@@ -47,7 +55,15 @@ def solta_capo(p): u, v, w = X(p); return rmax(cx2(u, v, .017, .030, .006), np.a
 def faz():
     r = np.random.default_rng(8); at = 'cabine'
     peca('carpete', piso, (-.745, -.995, .19), (.745, 1.32, .66), .0045, 20000, 'carpete', at, tira=lambda c: (c[:, 2] < .2100) | (np.abs(c[:, 0]) > .7365) | (c[:, 1] > 1.30) | (c[:, 1] < -.992))
-    peca('tapete', tapete, (.10, -.80, .20), (.60, -.29, .32), .0014, 17000, 'borracha_tapete', at, inst=[I4, np.diag([-1., 1, 1, 1])], tira=lambda c: c[:, 2] < piso_h(c[:, 0], c[:, 1]) + .0011)
+    tt = lambda c: c[:, 2] < piso_h(c[:, 0], c[:, 1]) + .0011
+    peca('tapete_e', tapete_e, (.10, -.80, .20), (.60, -.29, .32), .0014, 17000, 'borracha_tapete', at, tira=tt); peca('tapete_d', tapete, (.10, -.80, .20), (.60, -.29, .32), .0014, 17000, 'borracha_tapete', at, M=np.diag([-1., 1, 1, 1]), tira=tt)
+    # folha seca no tapete; notas do posto no bolso; o lanche, a termica, a trava e a boina dele
+    fo = lambda u, v: (u * np.clip(1 - np.abs(v / .0312) ** 1.7, .01, 1) ** .9 * 1.15, v, .0035 + 14 * u ** 2 + .5 * (v + .02) ** 2 * 3 + .0015 * np.sin(v * 260)); reg('folha_seca', folha(.030, .062, 9, fo), 'folha_seca', at, M=T_(.432, -.615, piso_h(np.array([.432]), np.array([-.615]))[0] + .0062) @ R_('z', 47), escala=1.8)
+    for k, (y, g, dx, n) in enumerate(((-.265, 8, .0, 'posto'), (-.295, -13, .006, 'posto'))): reg(f'nota_posto_{k + 1}', folha(.057, .090, 8, lambda u, v, k=k: .004 * np.sin(v * 70 + k) + .10 * np.maximum(v - .01, 0) ** 1.5), 'papel', at, M=quadro((.706 + dx, y, .468), (-1, 0, .12)) @ R_('z', g), decal=[dec(n, T_(0, 0, .01), .057, .090, .05, papel=1)], escala=1.5)
+    peca('polvilho', saco, (-.096, -.146, -.032), (.096, .146, .032), .0014, 3000, 'embalagem', at, M=T_(-.300, -.120, .5480) @ R_('z', 160) @ R_('x', 4), decal=[dec('polvilho', T_(0, 0, .0), .184, .280, .05, papel=1)], escala=1.6)
+    peca('termica', termica, (-.09, -.037, -.037), (.13, .037, .037), .0018, 1600, 'lata_flor', at, M=T_(-.395, .070, .5400) @ R_('z', 12), escala=1.2)
+    peca('trava_volante', trava, (-.275, -.03, -.025), (.32, .065, .025), .0020, 2800, 'trava', at, M=T_(-.330, -.330, .2470) @ R_('z', -7), escala=1.1)
+    peca('boina', boina, (-.13, -.15, -.035), (.13, .165, .062), .0024, 3000, 'tweed', at, M=T_(-.27, 1.418, .9880 + .030) @ R_('z', 205), escala=1.2)
     peca('soleira', soleira, (.69, -.80, .24), (.752, .20, .386), .0016, 3000, 'plastico_baixo', at, inst=[I4, np.diag([-1., 1, 1, 1])], tira=lambda c: c[:, 2] < .262)
     for n, f, a, b, k in (('lateral_t', lateral_t, (.65, .82, .19), (.80, 1.34, 1.02), 3000), ('lateral_f', lateral_f, (.69, -1.0, .28), (.75, -.72, .97), 1400)): peca(n, f, a, b, .0026, k, 'plastico_baixo', at, inst=[I4, np.diag([-1., 1, 1, 1])], tira=(lambda c: c[:, 0] > np.minimum(.668 + .085 * sg(.98, .84, c[:, 1]), .668 - .062 * sg(.352, .338, L_(c[:, 1] - 1.232, c[:, 2] - .288))) + .008) if n == 'lateral_t' else None)
     peca('solta_capo', solta_capo, (-.02, -.033, .0), (.02, .033, .03), .0009, 500, 'plastico_miudo', at, M=quadro((.700, -.80, .50), (-1, 0, 0)))
@@ -60,11 +76,11 @@ def faz():
     for k in range(9): s = r.uniform(.002, .0055); V = ic.vertices * (1 + r.normal(0, .22, (len(ic.vertices), 1))) * s; x, y = .50 + r.normal(0, .035), -.36 + r.normal(0, .04); V = V + [x, y, piso_h(np.array([x]), np.array([y]))[0] + .004 + s * .5]; L.append(lisa(V, ic.faces, 80))
     reg('farelo_espuma', soma(L), 'farelo', at)
     am = lambda u, v: .0045 * np.sin(u * 170 + 60 * v) * np.sin(v * 95 + 1) + .003 * np.sin(v * 210 + u * 120) + .10 * np.maximum(v + .02, 0) ** 1.6 * 1.6 + .011 + .05 * np.maximum(-v - .05, 0)
-    reg('nota_fiscal', folha(.058, .138, 12, lambda u, v: (u, v, am(u, v))), 'papel', at, M=T_(.262, -.500, .2262) @ R_('z', 24), decal=[dec('nota', T_(0, 0, .01), .058, .138, .04, papel=1)])
+    reg('nota_fiscal', folha(.058, .138, 12, lambda u, v: (u, v, am(u, v))), 'papel', at, M=T_(.425, -.452, .2262) @ R_('z', -28), decal=[dec('nota', T_(0, 0, .01), .058, .138, .04, papel=1)])
     # porta-luvas: manual, caixa de oculos e a lata de botoes
-    M = T_(-.375, -.770, .6485) @ R_('z', 176); peca('manual', lambda p: caixa(p, (0, 0, 0), (.104, .074, .0088), .0025) + .0006 * np.sin(p[..., 2] / .0004) * (p[..., 1] > .072), (-.108, -.078, -.011), (.108, .078, .011), .0012, 700, 'capa_manual', at, M=M, decal=[dec('manual', T_(0, 0, .009), .206, .146, .003)], escala=1.8)
-    peca('caixa_oculos', lambda p: (L_(p[..., 0] / .078, p[..., 1] / .031, p[..., 2] / .021) - 1) * .021 + .0012 * np.exp(-((p[..., 2] - .002) / .0012) ** 2), (-.082, -.034, -.024), (.082, .034, .024), .0014, 1100, 'courino_vinho', at, M=T_(-.435, -.745, .6795) @ R_('z', 12), escala=1.4)
-    reg('lata_botoes', torno([(1e-7, .0), (.033, .0), (.0345, .002), (.0345, .032), (.0358, .032), (.0360, .043), (.0345, .0448), (.031, .0440), (1e-7, .0440)], 40), 'lata_flor', at, M=T_(-.232, -.735, .6385), escala=1.5)
+    M = T_(-.375, -.770, .6535) @ R_('z', 176); peca('manual', lambda p: caixa(p, (0, 0, 0), (.104, .074, .0088), .0025) + .0006 * np.sin(p[..., 2] / .0004) * (p[..., 1] > .072), (-.108, -.078, -.011), (.108, .078, .011), .0012, 700, 'capa_manual', at, M=M, decal=[dec('manual', T_(0, 0, .009), .206, .146, .003)], escala=1.8)
+    peca('caixa_oculos', lambda p: (L_(p[..., 0] / .078, p[..., 1] / .031, p[..., 2] / .021) - 1) * .021 + .0012 * np.exp(-((p[..., 2] - .002) / .0012) ** 2), (-.082, -.034, -.024), (.082, .034, .024), .0014, 1100, 'courino_vinho', at, M=T_(-.435, -.745, .6850) @ R_('z', 12), escala=1.4)
+    reg('lata_botoes', torno([(1e-7, .0), (.033, .0), (.0345, .002), (.0345, .032), (.0358, .032), (.0360, .043), (.0345, .0448), (.031, .0440), (1e-7, .0440)], 40), 'lata_flor', at, M=T_(-.232, -.735, .6430), escala=1.5)
     # banco de tras
     peca('banco_t_assento', assento_t, (-.70, .44, .27), (.70, 1.04, .53), .0030, 15000, 'tecido', 'banco_t', tira=lambda c: c[:, 2] < .33, papel_='assento_t', ras=False)
     peca('banco_t_encosto', encosto_t, (-.70, -.09, -.05), (.70, .09, .58), .0030, 13000, 'tecido', 'banco_t', M=FT_, papel_='encosto_t', tira=lambda c: (c[:, 1] > .035) & (c[:, 2] < .30))

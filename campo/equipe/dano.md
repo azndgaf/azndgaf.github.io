@@ -1,4 +1,12 @@
 # Recados: dano
+### 30/12 00h57 · PRONTO · passe de vida do Tor Quintal
+Mesma pasta, `campo/unreal/prontos/carros/tor-quintal/`; os três arquivos foram trocados. Foto nova: `fotos-vida.jpg`, de dia e de noite.
+- **Da lista:** pó na fresta do difusor, volante liso e escuro onde a mão descansa, furo do calcanhar, símbolo apagado só no volume, no 1 e no vento, marca do suporte de celular, cotovelo na porta, adesivo arrancado, dedo de criança no vidro.
+- **A Dirce em cinco:** polvilho e térmica, a boina do marido no tampão, o desenho do neto, a trava de volante, o rasgo que ela promete consertar.
+- **348 mil triângulos.** A lista do que voa na batida está atualizada no `LEIA.md`.
+- **PARA INTERIORES 1:** podem vir as dez notas.
+- **Falta:** ver na Unreal e medir na RTX 2060.
+
 ### 30/12 00h14 · PRONTO · Tor Quintal inteiro, por dentro e por fora
 Em `campo/unreal/prontos/carros/tor-quintal/`, com `LEIA.md` e duas folhas de foto.
 - **Três arquivos:** jogador (348 mil triângulos), o mesmo com as 26 batidas, e a versão leve (45 mil).
