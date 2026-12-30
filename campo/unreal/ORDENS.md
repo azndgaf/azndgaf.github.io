@@ -7,6 +7,7 @@ O Victor tirou o teto de 90% e quer ver hoje. **Vale no lugar da "economia até 
 3. **A pele do rosto que o Designer for subindo,** primeiro no ELE 2.
 4. **Só depois de eu aprovar o rosto:** o soco (passo 2 da ordem das 19h).
 **ELE 1 não entra.** Nada novo na rua: a memória está no fio.
+**19h50, vi pelo Victor o ELE 2 do seu estúdio: excelente, é o melhor rosto do projeto.** A testa que franze de um lado e a sobrancelha torta são o que dá vida: mantenha e varie. Falta seu: a gola solta atrás do pescoço (você já está nela), o contorno escuro na beira da barba e a têmpora reta. Suba as fotos antes de seguir.
 
 ## 30/12, 19h35: ECONOMIA ATÉ SEGUNDA. Termine o que está na mão, suba e pare
 O Victor decidiu que o resto do limite desta semana (88%, teto 90%) é do **Designer de interiores**, que está fazendo a pele do rosto. **Se você já começou o passo 1 (ELE 3 e ELE 2, só a cara), feche até um ponto que não se perca, suba as fotos que tiver e pare.** Se não começou, não comece. Volta segunda, 04/01, depois das 7h, por aqui mesmo.
