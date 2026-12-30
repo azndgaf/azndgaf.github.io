@@ -7,7 +7,12 @@ O Victor, vendo o trabalho pela metade: "**tá arrebentando naquela mão, precis
 2. **Rosto e pescoço. É o que mais importa.** O Victor recusou rosto feio hoje. **Não esculpa rosto:** a forma vem do MetaHuman (`fotos/gente-metahuman-ELE.jpg`, ELE 2 e ELE 3). Você faz a pele que vai por cima: vermelho no nariz, bochecha e orelha; azulado na olheira e na barba feita; testa e nariz mais oleosos; poro grande no nariz e quase nada na pálpebra; ruga que só aparece quando mexe. Entregue em folha projetada de frente e de lado, como em `prontos/gente/pele/`.
 3. **Peito, costas, barriga e braço de cima.** Marca de sol da camiseta e da regata, pinta, espinha antiga nas costas, estria, pelo em quem tem.
 4. **Perna e pé.** Joelho escuro e grosso, canela com cicatriz e pelo, sola e calcanhar ressecados.
-**Três tons sempre,** e os três têm que convencer. **Corpo gordo e magro** mudam dobra, veia e tendão (`BIOTIPOS.md`): veia some no gordo, tendão salta no magro.
+**19h04, dele: "quero muito que dê para levar aquele nível de detalhe da mão para o resto dos corpos, de todos os tipos e cores".** Então a receita não pode ser pintura de uma pessoa. Tem que ser **controle**:
+- **Cor é uma régua contínua,** do mais claro ao mais escuro, com o fundo puxando para rosado, amarelado ou oliva. Prove com **seis tons**, não três. Em pele escura: brilho mais visível, palma e sola claras, dobra mais escura, vermelho que vira vinho. Nunca é a clara escurecida.
+- **Corpo é outra régua** (`unreal/METABOLISMO.md`, de 37 a 300 kg): gordura apaga veia e tendão e cria dobra e covinha no nó do dedo; músculo levanta veia; magreza extrema mostra osso e resseca.
+- **Idade é a terceira:** pele fina, mancha de sol, veia solta, ruga.
+- **Mapa é por parte do corpo, dividido por todos;** cada pessoa só tem os seus números, mais pinta, cicatriz e tatuagem. É isso que cabe na placa de 6 GB.
+**Prova da receita:** a mesma mão em seis tons e em três corpos (magro, comum, gordo). Se uma ficar de plástico, a receita não está pronta. **Corpo gordo e magro** mudam dobra, veia e tendão (`BIOTIPOS.md`): veia some no gordo, tendão salta no magro.
 **Ferido entra depois do liso** e segue `unreal/FERIDAS.md`, que tem agora o mapa de onde cada lugar sangra.
 **Gasto:** a semana está em 87% e o teto é 90 até segunda, 7h. Faça a mão e a receita agora. **O rosto começa agora só se a receita ficar pronta com folga; senão, segunda cedo.**
 
