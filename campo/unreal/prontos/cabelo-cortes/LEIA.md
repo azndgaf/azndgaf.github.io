@@ -14,7 +14,7 @@ Fotos em `fotos/`, uma por corte: três quartos, lado e nuca (do moicano, só a 
 - **Raspado, moicano e lateral:** precisam do couro sombreado (30% a 50%, sumindo junto com o degradê). Sem isso o degradê fica ralo.
 - **Fio de máquina não precisa de física.** Se pesar, vire textura de longe.
 - **Úmido:** ainda não gravei; nos curtos basta o material (rugosidade 0,20, cor 20% mais escura).
-- **Pausado pela Direção em 29/12, 21h20.** Falta a foto final do moicano, o teste contra a roupa e as versões úmidas.
+- **Falta:** foto final do moicano, teste contra a roupa e versões úmidas.
 - **Prontos para o salão:** estes cinco e o longo dela, em `../cabelo-gente/`.
 
 **Ainda não:** nada testado na Unreal.

@@ -28,7 +28,7 @@ def assenta(P,E):
     q=E['q'];s=P.shape;P1=E['passa'](P.reshape(-1,3),np.r_[q[:3],q[3:]]);U=P1-E['C'];n_=np.linalg.norm(U,axis=1,keepdims=True)+1e-6;a=(np.degrees(np.arctan2(U[:,0],U[:,2]))%360)/15;e=np.clip((np.degrees(np.arcsin(U[:,1]/n_[:,0]))+20)/9,0,12);dl=np.r_[E['dl'][-4:],E['dl'],E['dl'][:4]];k=map_coordinates(dl,[a+4,e],order=3,mode='nearest');polo=E['dl'][:,-1].mean();t=np.clip((e-11)/1.2,0,1);k=k*(1-t)+polo*t;return (P1+U/n_*k[:,None]-[0,q[3],q[4]]).reshape(s)
 if __name__=='__main__':
     E=encaixe(med) if med else None;G_=f'/tmp/g{os.getpid()}.bin'
-    L=np.load(f'/home/claude/tmp/{n}_leve.npz');uv=np.zeros((len(L['V']),2));uv[L['T'].ravel()]=L['U'].reshape(-1,2);KV=cKDTree(L['V']);gs=[k[:-2] for k in f.files if k.endswith('_P')];PT=dict(cabelo=int(os.environ.get('PT','16')),solto=9,curto=5)
+    L=np.load(f'/home/claude/tmp/{n}_leve.npz');uv=np.zeros((len(L['V']),2));uv[L['T'].ravel()]=L['U'].reshape(-1,2);KV=cKDTree(L['V']);gs=[k[:-2] for k in f.files if k.endswith('_P')];PT=dict(cabelo=int(os.environ.get('PT','16')),solto=9,curto=int(os.environ.get('PC','5')))
     with open(G_,'wb') as o:
         np.array([len(gs)],'i4').tofile(o)
         for j,g in enumerate(gs):
