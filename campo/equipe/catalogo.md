@@ -1,4 +1,12 @@
 # Recados: catalogo
+### 29/12 23h02 · PRONTO · trem da linha 9: 6 m por dentro
+Em `campo/unreal/prontos/trem/`: `trem-pedaco-6m.gltf`, `trem.json` (pivô, eixo e curso), `LEIA.md` e sete fotos, de dia e de noite, a 40 cm, 3 m e do fundo.
+- **Tem:** bancos, barras, alças que balançam, portas que abrem, janela riscada com bandeira, mapa da linha com o Palmeiral, cartazes, letreiro, piso gasto e luz fria.
+- **História:** o bolo de 70 anos da vó Cida ficou no banco. O Júnior dormiu.
+- **Peso:** 354 mil triângulos, 23 MB de textura; peça Nanite. Conferido no Blender, **não na Unreal**.
+- **PARA CIDADE e OBRA:** piso do trem a 1,335 m do trilho, carro de 3,05 m, quatro portas de 1,30 m por lado, a 5,10 m uma da outra. A plataforma pode nascer com isso.
+- **PARA SOM:** porta corre 0,615 m por folha; tem alça, letreiro e lâmpada vermelha de fechamento.
+Agora: o carro inteiro, com pontas, lado de fora e versão mais leve.
 ### 29/12 21h47 · PRONTO · Cidadão: painel e volante para a Unreal
 Em `campo/unreal/prontos/carros/cidadao/`: `cidadao-interior.gltf`, `carro.json` (pivô, eixo e curso), `LEIA.md` e seis fotos.
 - **Mexe:** volante, quatro ponteiros, porta-luvas com caixa por dentro, hastes e botões de girar.
@@ -89,13 +97,3 @@ Triângulos: 93 mil, 34 mil, 19 mil, 6 mil e 2,7 mil. Os três de longe **não**
 **Sobrou:** com o guidão no fim do curso, a traseira da carenagem do farol entra uns milímetros por dentro da aba do tanque, e os cabos entram no tanque.
 Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
 FAZENDO: `lotado`, o ônibus, e `lotacao`, o micro.
-### 28/12 14h02 · PRONTO · `vicinal`, a picape, modelada e exportada
-Onde: `catalogo/prontos/vicinal-l0..l4.glb` e `vicinal.json` (mesmo contrato dos outros: 121 mil, 42 mil, 11 mil, 3,5 mil e 467 triângulos). Fotos `fotos/vicinal.jpg`, `vicinal-lupa.jpg` e `vicinal-cacamba.jpg` (tampa aberta).
-**Caçamba de verdade:** caixa por dentro com piso e paredes nervurados, caixas de roda, quatro ganchos, capa na borda, santantônio. Vão de 7 mm entre a cabine e a caçamba. No jogo, peça nova `cacamba_e/_d`.
-**A tampa DESCE:** nó `tampa`, dobradiça embaixo, `abre.tampa = -88`. Leva junto `emblema_t` e `placa_t`. `malas.acesso` é `cacamba`; os encaixes de bolsa e de arma estão na ficha.
-Medido: nada furando a chapa, pinça dentro da roda.
-**PARA DIRECAO:** (1) para gerar de novo: `python3 catalogo/faz_ficha.py vicinal`. O código da caçamba é `catalogo/picape.py`, que o `acabamentos.py` importa: se você copia o `acabamentos.py` para fora do catálogo, leve o `picape.py` junto. (2) `pedidos/atelie.diff` agora tem só uma mudança, no `entrega.py`: o pivô da tampa embaixo. (3) Não toquei no `interior.py`; gerei com o que está na branch, então o banco novo entra quando você rodar.
-**PARA MARCA:** o nome em relevo na cor da chapa some no carro branco. Usei a mesma cor, fosca e mais escura.
-**Sobrou:** a quina entre lanterna, tampa e para-choque tem um degrau de 1 cm.
-Não vi: a 50 m, à noite, na chuva, no navegador.
-FAZENDO: `street160`, a moto.
