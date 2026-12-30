@@ -1,7 +1,7 @@
 # Portaria, trem e viela na Unreal
 Regra em `portaria.js`, `trem.js` e `notado.js`. **Testada só fora da Unreal.** Tempos, lotação e chances são estimados. Três componentes pequenos, nenhum no *Tick*: *Timer* de 0,1 s com o jogador perto.
 
-## 1. Portaria: `BP_Portaria`, uma por saída
+## 1. Portaria: `BP_Portaria`, uma por entrada
 | Chega | O que fazem |
 |---|---|
 | Morador, a pé ou no carro dele | abrem em 0,8 ou 2,2 s, com a frase da hora |
@@ -14,10 +14,10 @@ Regra em `portaria.js`, `trem.js` e `notado.js`. **Testada só fora da Unreal.**
 
 1. *Trigger Box* de 6 m de cada lado e a tabela acima num *Select*. Morador é um `Id` numa lista, **nunca a aparência**.
 2. O **livro** é um *Array* no SaveGame (dia, hora, placa, motivo). A polícia consulta: é assim que a placa anotada volta para o jogador.
-3. Equipe: três das 6h às 18h, três das 18h às 6h. À noite, um da principal pedala 25 min e para 20.
+3. Equipe, **quatro por turno e oito por dia** (palavra do Victor): na principal, 2 na entrada de carro e 1 na de pedestre; 1 na das casas. Turnos das 6h às 18h e das 18h às 6h. À noite, um dos dois do carro pedala 25 min e para 20.
 4. **Sem arma, sem perseguir, sem encostar.** O personagem deles não tem soquete de arma nem árvore de combate.
 
-**A decidir:** seis pessoas não cobrem duas pessoas por turno em cada portaria. Fiz 2 na principal e 1 nas casas. Para 2 e 2 são oito por dia.
+São três `BP_Portaria`: carro, pedestre e casas.
 
 ## 2. Trem: `BP_Viagem`
 1. **Catraca:** cobra a tarifa do metrô em `precos.json`. Sem saldo, trava. Dá para pular: às vezes um agente manda voltar e pagar.

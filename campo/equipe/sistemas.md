@@ -4,7 +4,7 @@ Testado fora da Unreal; **nada montado**. Guias: `sistemas/comercio/COMERCIO-UNR
 - **Os dez da rua:** a semana inteira de fregueses, equipe e caixa já sai sorteada em `comercio/unreal/*.csv`. O PC só lê.
 - **Relógio:** 3 a 5 min por mudança de clima, 50 s só na volta 1. O dia corre dentro da loja e o sol espera na rua.
 - **PC:** meça quanto o `D:` leva para carregar a Paulista. Passou de 58 s, não cabe na viagem.
-- **DIREÇÃO:** seis seguranças não dão dois por turno em cada portaria. Fiz 2 e 1; para 2 e 2 são oito.
+- **GENTE e MODA:** são **oito** seguranças, palavra do Victor: por turno, 2 na entrada de carro, 1 na de pedestre e 1 na das casas.
 - **MARCA:** barbearia, salão, bar e loja de tudo têm nome provisório meu.
 - **VOZES e SOM:** os nomes das falas e dos avisos estão em `portaria.js` e `trem.js`.
 
