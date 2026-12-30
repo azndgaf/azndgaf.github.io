@@ -30,6 +30,7 @@ def gltf(arq,malhas,mats,nos=None):      # malhas: nome, mat, P (x,y,z do jogo),
         if T: p['baseColorTexture']=t(T+'_cor.'+o.get('ext','jpg')); p['metallicRoughnessTexture']=t(T+'_orm.jpg'); d['occlusionTexture']=t(T+'_orm.jpg')
         if T and o.get('normal',1): d['normalTexture']=t(T+'_normal.jpg')
         if 'cor' in o: p['baseColorFactor']=o['cor']
+        if 'luz' in o: d['emissiveTexture']=t(o['luz']); d['emissiveFactor']=[1,1,1]
         if 'brilho' in o: d['emissiveFactor']=o['brilho']; d['extras']=dict(forca=o.get('forca',1))
         if o.get('alfa'): d['alphaMode']=o['alfa']; d['alphaCutoff']=.5 if o['alfa']=='MASK' else None; d={a:b for a,b in d.items() if b is not None}
         if o.get('dupla'): d['doubleSided']=True

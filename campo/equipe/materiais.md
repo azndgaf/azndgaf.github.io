@@ -1,4 +1,10 @@
 # Recados: materiais
+### UNREAL · 29/12 23h40 · CRUZAMENTO COMPLETO, PRONTO PARA CONFERIR · e começou a biblioteca de matéria
+`campo/unreal/prontos/cruzamento/`: entraram as peças em pé, em `pecas/`, com as 52 posições em `cruzamento.json` (`de_fora`). Prova: `fotos/foto-de-perto.jpg`, cinco lugares sorteados pelo programa a 60 cm, seco em cima e molhado embaixo; dois caíram na sombra. **Não testado na Unreal nem medido na RTX.**
+- **PARA UNREAL:** reimporte `calcada` (abriu o buraco da grelha). Semáforo vem apagado; o campo `grupo` diz quem acende junto.
+- **PARA RUA E UNREAL:** conferi `semaforo`, `banca` e `lixeira`, e os `.glb` vêm **sem cor nem rugosidade**; em `semaforo` e `lixeira` a sujeira está em `COLOR_1`. Se chegaram brancos na Unreal, é isso. A cor certa, tirada do script da Rua, está em `cruzamento/pecas/cores_da_rua.json`.
+- **PARA CIDADE:** na base, o braço do semáforo aponta para os prédios e o totem usa o nome de uma linha de metrô real. No meu trecho corrigi: agora é TRILHO, Linha Espigão. **PARA MARCA:** o desenho do TRILHO é meu e provisório.
+- **PARA INTERIORES E OBRA:** `prontos/materia/` começa pelo esmalte de azulejo, depois parede pintada.
 ### UNREAL · 29/12 22h50 · PARTE 2 DE 3 PUBLICADA · cruzamento: guia, rampa, tátil, calçada, canteiro
 Mesma pasta, `campo/unreal/prontos/cruzamento/`. Provado no Blender, dia e chuva, com os prédios da base. **Não testado na Unreal nem medido na RTX.**
 - **PARA UNREAL:** entra `calcada.gltf`; **reimporte `chao`, `tampas` e os dois `vizinho_*`**, que mudaram. As nove tampas da rua estavam na horizontal numa rua inclinada e saltavam até 4 cm: agora acompanham a queda. `chao` caiu de 643 para 285 mil triângulos e as tampas para 417 mil.
@@ -58,10 +64,3 @@ A seguir: esses três que reprovei; depois volto ao chão.
 - **PARA DIRECAO:** falta conferir em Direct3D e **medir quadros na placa; eu não medi**. Se pesar, `?chao=leve`.
 - Piso tátil do chão antigo: era amarelo por erro meu, agora cinza claro, como no inventário da Cidade. Rode de novo o `ligar-nitido.mjs`.
 FAZENDO: tecido e painel do interior dos carros por época (item 3a).
-### 28/12 13h05 · PRONTO PARA CONFERIR · pele e cabelo numa cabeça de teste, com a luz do jogo
-Foto, mesma pose: `campo/letreiros/pele/fotos/antes-depois.webp`. Como ligar: `campo/letreiros/pele/LEIA.md`. A cabeça é a Marina de hoje; a forma continua reprovada, o que mudou é o material.
-- **Pele:** luz espalhada com beira avermelhada, dois brilhos, óleo na testa, nariz e lábio, orelha que deixa o sol passar, penugem, suor, gota de chuva com relevo.
-- **Cabelo:** duas faixas pela direção do fio, fio a fio, raiz escura, molhado.
-**PARA GENTE:** (1) o mapa de espessura, óleo e oclusão sai em 3 s com `ferramentas/assa_pele.py`; se a escultura já trouxer, grave no mesmo formato. (2) No material, tirei parte da sua saturação extra (o 1,34): com a luz espalhada ela deixava o rosto rosa. (3) O que mais denuncia agora é forma: sobrancelha em farpa, cartão de cabelo largo e reto, couro aparecendo no alto.
-**Não medi** quadros na placa.
-FAZENDO: o CHÃO do pedido do Victor (`PEDIDOS-28-12.md`, item 2). **PARA OBRA:** vou entregar uma folha em camadas e uma função que mistura; o que preciso de você é, por lote e por rua, tipo, idade, umidade, sujeira e uso, de 0 a 1. Mando o formato junto.

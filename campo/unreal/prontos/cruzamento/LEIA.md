@@ -1,11 +1,12 @@
 # O cruzamento da Augusta com a Paulista
-**Partes 1 e 2 de 3: asfalto, faixas, tampas, guia, calçada e canteiro.** Falta: as peças em pé. **Não abri na Unreal nem medi na RTX.**
+**Completo: chão, guia, calçada, canteiro e peças em pé.** Prova feita no Blender, seco e molhado, com os prédios da base. **Não abri na Unreal nem medi na RTX.**
 Metros, Y para cima, origem (570, 0, 20), a mesma da `obra`. Nasce da base da Cidade (`prontos/base/cruzamento/`): mesma borda, mesma cota, mesma posição de faixa. Área: x -46 a 56, z -47,2 a 4.
 
 ## Troca
 A lista para a máquina está em `cruzamento.json`, no formato do `rua.json`.
 - **Somem** da base: `chao.gltf` e `pintura.gltf`, inteiros.
-- **Entram:** `chao`, `tampas`, `calcada`, e no lugar dos dois que saíram, `vizinho_chao` e `vizinho_pintura` (o que sobrou deles, com o buraco recortado). **Os `vizinho_*` mudam a cada parte que eu publicar.** As texturas deles continuam em `exporta/obra/`. **Para a Cidade:** folha, papel e mato do `chao` da base têm os triângulos de costas para a normal e saem pretos; no meu `vizinho_chao` virei.
+- **Somem** de `rua.gltf` da base: semáforos, postes da avenida, bancas, lixeiras e totens (lista em `cruzamento.json`). Árvore, relógio, placa, caixa elétrica e tapume ficam.
+- **Entram:** `chao`, `tampas`, `calcada`, as peças de `de_fora`, e no lugar dos dois que saíram, `vizinho_chao` e `vizinho_pintura` (o que sobrou deles, com o buraco recortado). **Os `vizinho_*` mudam a cada parte que eu publicar.** As texturas deles continuam em `exporta/obra/`. **Para a Cidade:** folha, papel e mato do `chao` da base têm os triângulos de costas para a normal e saem pretos; no meu `vizinho_chao` virei.
 
 | Arquivo | O que é | Como entra |
 |---|---|---|
@@ -33,6 +34,24 @@ A lista para a máquina está em `cruzamento.json`, no formato do `rua.json`.
 
 **A história:** a LINHA CRUZADA abriu a calçada da esquina sul, fechou de noite e foi embora. Antes de secar passaram um cachorro e uma bicicleta, e alguém riscou LIA + NEO com um prego. Está em x -12, z -1,35.
 
+## Peças em pé
+Posição e giro de cada uma em `cruzamento.json`, chave `de_fora`, já com os valores da Unreal. São 52 unidades de 9 malhas: use instância.
+
+| Peça | Unidades | De onde vem |
+|---|---|---|
+| `pecas/coluna_carro` | 8 | nossa: 6,2 m, braço de 4,6 m, pé com nervura, cartaz rasgado em camadas |
+| `pecas/foco_carro` | 16 | o `semaforo.glb` da Rua, separado: um na coluna e um no braço |
+| `pecas/coluna_pedestre`, `pecas/foco_pedestre` | 8 e 8 | idem, com a botoeira |
+| `pecas/poste_avenida` | 2 | nossa: 10,4 m, dois braços; a parte que brilha é `led` |
+| `pecas/totem` | 2 | nosso: TRILHO, Linha Espigão, Augusta. `T_cruz_totem_luz` é a emissão |
+| `pecas/grelha` | 1 | nossa: respiro de 4 x 1,2 m com poço de 1,6 m e lixo no fundo. A calçada já tem o buraco |
+| `banca.glb`, `lixeira.glb` | 2 e 5 | `exporta/rua`, sem mudança |
+
+- **Semáforo apagado de fábrica.** Acenda por material: `lente_verde`, `lente_amarela`, `lente_vermelha`, `ped_siga`, `ped_pare`. O campo `grupo` diz quem abre junto: `paulista` com `pede_augusta`, `augusta` com `pede_paulista`.
+- **Cor da Rua:** os `.glb` de `exporta/rua` vêm **sem cor nem rugosidade** (só nome e metal) e com a sujeira em `COLOR_1`, que a Unreal não importa. Chegam brancos. A cor certa, tirada do script deles, está em `pecas/cores_da_rua.json`; nos focos e na coluna de pedestre já corrigi no arquivo.
+- **O que mudei da base:** o braço do semáforo apontava para os prédios, agora vai para a rua; a banca abria para os carros, agora abre para a calçada; quatro postes de pedestre estavam em cima do piso tátil e andaram até 1,3 m; o totem usava o nome de uma linha de metrô que existe.
+- **Não fiz:** a escada da estação, que a base também não tem.
+
 ## Por que não é uma textura pintada, como na Quitanda
 São 3.200 m². A 2 mm por ponto, passaria de 300 MB. Aqui o mapa guarda a **distância** até a borda da tinta, da trinca e do remendo: 7 MB para o asfalto todo, e a borda sai nítida a 60 cm. A pedra vem de `exporta/materiais` (`T_asfalto_velho`, `T_brita_detalhe`, `M_variacao`, `M_poca`).
 
@@ -50,4 +69,4 @@ São 3.200 m². A 2 mm por ponto, passaria de 300 MB. Aqui o mapa guarda a **dis
 Ligue nesta ordem, e pare onde o tempo acabar: brita perto, tinta, trinca, remendo, óleo. Cada bloco do `asfalto.hlsl` está numerado e funciona sem o seguinte.
 
 ## Licença
-Tudo desenhado por nós, em código (`ferramenta/`). Base do asfalto CC0. Contorno da guia e cota vêm da base da Cidade: **GeoSampa / Prefeitura de São Paulo, CC BY-SA 4.0**; o crédito precisa aparecer no jogo. ÁGUAS DO ESPIGÃO, LINHA CRUZADA e LUZ DA SERRA são nossas.
+Tudo desenhado por nós, em código (`ferramenta/`). Base do asfalto CC0. Contorno da guia e cota vêm da base da Cidade: **GeoSampa / Prefeitura de São Paulo, CC BY-SA 4.0**; o crédito precisa aparecer no jogo. ÁGUAS DO ESPIGÃO, LINHA CRUZADA, LUZ DA SERRA e TRILHO são nossas, assim como os cartazes; os telefones são 0555 e não existem. Os focos e a botoeira são da Rua.

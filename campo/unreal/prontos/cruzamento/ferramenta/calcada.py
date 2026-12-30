@@ -8,7 +8,8 @@ def sd_cant(X,Z,r=.28):      # canteiro, positivo dentro, canto arredondado
     for a,b in CANT: u=np.abs(X-(a+b)/2)-(b-a)/2+r; w=D-2.+r; o=np.maximum(o,-(np.hypot(np.maximum(u,0),np.maximum(w,0))+np.minimum(np.maximum(u,w),0)-r))
     return o
 borda_=lambda X,Z:np.maximum(sd_pista(X,Z),sd_cant(X,Z))
-gola=lambda X,Z:np.max([GOLA-np.maximum(np.abs(X-a),np.abs(Z-b)) for a,b in ARV],0)
+GREL=(23.0,-5.55,2.03,.63)      # grelha de respiro: centro e meia medida, acompanha a avenida
+gola=lambda X,Z:np.maximum(np.max([GOLA-np.maximum(np.abs(X-a),np.abs(Z-b)) for a,b in ARV],0),np.minimum(GREL[2]-np.abs(X-GREL[0]),GREL[3]-np.abs(Z-GREL[1]-.0147*(X-GREL[0]))))
 def hpiso(X,Z): sd=borda_(X,Z); return yc(X,Z)+relevo_piso(X,Z)/1000*ss(.18,.7,sd)
 def grade(lado,ciclo,passo=.20):
     x0,x1=max(QX[lado],-46),min(QX[lado]+LADO,56); xs=np.linspace(x0,x1,int(round((x1-x0)/passo))+1); zs=np.linspace(Z0,ZF,int(round((ZF-Z0)/passo))+1); X,Z=[a.copy() for a in np.meshgrid(xs,zs)]; f=lambda X,Z:sd_cant(X,Z)-.150 if ciclo else np.minimum(sd_pista(X,Z)-.150,-gola(X,Z)); e=.03; d=f(X,Z); gx=(f(X+e,Z)-f(X-e,Z))/2/e; gz=(f(X,Z+e)-f(X,Z-e))/2/e; q=np.maximum(np.hypot(gx,gz),.5); D=d>0; c=D[:-1,:-1]|D[1:,:-1]|D[:-1,1:]|D[1:,1:]; m=np.minimum(np.where(d<-.004,-.004-d,0),.2); bx=(X>xs[0])&(X<xs[-1]); bz=(Z>zs[0])&(Z<zs[-1]); X+=m*gx/q*bx; Z+=m*gz/q*bz; Y=hpiso(X,Z); I=np.arange(X.size).reshape(X.shape); F=np.stack([I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]],-1)[c]; us,inv=np.unique(F,return_inverse=True)

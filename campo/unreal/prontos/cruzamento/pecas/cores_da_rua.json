@@ -1,0 +1,1587 @@
+{
+ "leia": "Cor linear. O .glb da Rua não traz cor nem rugosidade; a sujeira dele está em COLOR_1, que a Unreal não importa.",
+ "semaforo": {
+  "aco_pintado": {
+   "cor": [
+    0.028,
+    0.03,
+    0.032
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.3,
+   "sujeira": 0.55,
+   "cor_da_sujeira": [
+    0.16,
+    0.055,
+    0.018
+   ]
+  },
+  "plastico_preto": {
+   "cor": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "rugosidade": 0.42,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.08,
+    0.07,
+    0.055
+   ]
+  },
+  "inox": {
+   "cor": [
+    0.52,
+    0.52,
+    0.53
+   ],
+   "rugosidade": 0.24,
+   "metal": 1.0,
+   "sujeira": 0.35,
+   "cor_da_sujeira": [
+    0.1,
+    0.09,
+    0.08
+   ]
+  },
+  "borracha": {
+   "cor": [
+    0.015,
+    0.015,
+    0.016
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "amarelo_botoeira": {
+   "cor": [
+    0.7,
+    0.36,
+    0.012
+   ],
+   "rugosidade": 0.36,
+   "metal": 0.0,
+   "sujeira": 0.6,
+   "cor_da_sujeira": [
+    0.06,
+    0.05,
+    0.035
+   ]
+  },
+  "letra_branca": {
+   "cor": [
+    0.7,
+    0.69,
+    0.64
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "papel_velho": {
+   "cor": [
+    0.55,
+    0.5,
+    0.38
+   ],
+   "rugosidade": 0.8,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.22,
+    0.17,
+    0.1
+   ]
+  },
+  "placa_azul": {
+   "cor": [
+    0.02,
+    0.1,
+    0.35
+   ],
+   "rugosidade": 0.32,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "fundo_led": {
+   "cor": [
+    0.01,
+    0.01,
+    0.011
+   ],
+   "rugosidade": 0.25,
+   "metal": 0.0,
+   "sujeira": 0.1,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "lente_vermelha": {
+   "cor": [
+    0.224,
+    0.0117,
+    0.0084
+   ],
+   "rugosidade": 0.16,
+   "metal": 0,
+   "sujeira": 0,
+   "cor_da_sujeira": [
+    0,
+    0,
+    0
+   ],
+   "emissao": [
+    1.0,
+    0.035,
+    0.02
+   ]
+  },
+  "lente_amarela": {
+   "cor": [
+    0.224,
+    0.0964,
+    0.0084
+   ],
+   "rugosidade": 0.16,
+   "metal": 0,
+   "sujeira": 0,
+   "cor_da_sujeira": [
+    0,
+    0,
+    0
+   ],
+   "emissao": [
+    1.0,
+    0.42,
+    0.02
+   ]
+  },
+  "lente_verde": {
+   "cor": [
+    0.0106,
+    0.224,
+    0.0876
+   ],
+   "rugosidade": 0.16,
+   "metal": 0,
+   "sujeira": 0,
+   "cor_da_sujeira": [
+    0,
+    0,
+    0
+   ],
+   "emissao": [
+    0.03,
+    1.0,
+    0.38
+   ]
+  },
+  "ped_pare": {
+   "cor": [
+    0.224,
+    0.0117,
+    0.0084
+   ],
+   "rugosidade": 0.16,
+   "metal": 0,
+   "sujeira": 0,
+   "cor_da_sujeira": [
+    0,
+    0,
+    0
+   ],
+   "emissao": [
+    1.0,
+    0.035,
+    0.02
+   ]
+  },
+  "ped_siga": {
+   "cor": [
+    0.026,
+    0.224,
+    0.114
+   ],
+   "rugosidade": 0.16,
+   "metal": 0,
+   "sujeira": 0,
+   "cor_da_sujeira": [
+    0,
+    0,
+    0
+   ],
+   "emissao": [
+    0.1,
+    1.0,
+    0.5
+   ]
+  }
+ },
+ "banca": {
+  "chapa_azul": {
+   "cor": [
+    0.04,
+    0.098,
+    0.128
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.1,
+    0.085,
+    0.062
+   ]
+  },
+  "porta_enrolar": {
+   "cor": [
+    0.25,
+    0.27,
+    0.265
+   ],
+   "rugosidade": 0.44,
+   "metal": 0.25,
+   "sujeira": 0.95,
+   "cor_da_sujeira": [
+    0.075,
+    0.045,
+    0.025
+   ]
+  },
+  "galvanizado": {
+   "cor": [
+    0.44,
+    0.45,
+    0.46
+   ],
+   "rugosidade": 0.42,
+   "metal": 1.0,
+   "sujeira": 0.7,
+   "cor_da_sujeira": [
+    0.16,
+    0.1,
+    0.06
+   ]
+  },
+  "ferrugem": {
+   "cor": [
+    0.105,
+    0.03,
+    0.01
+   ],
+   "rugosidade": 0.88,
+   "metal": 0.0,
+   "sujeira": 1.0,
+   "cor_da_sujeira": [
+    0.018,
+    0.009,
+    0.006
+   ]
+  },
+  "fundo_tinta": {
+   "cor": [
+    0.33,
+    0.31,
+    0.28
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.7,
+   "cor_da_sujeira": [
+    0.16,
+    0.09,
+    0.05
+   ]
+  },
+  "borracha": {
+   "cor": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "latao": {
+   "cor": [
+    0.52,
+    0.36,
+    0.12
+   ],
+   "rugosidade": 0.3,
+   "metal": 1.0,
+   "sujeira": 0.55,
+   "cor_da_sujeira": [
+    0.07,
+    0.05,
+    0.03
+   ]
+  },
+  "inox": {
+   "cor": [
+    0.55,
+    0.55,
+    0.56
+   ],
+   "rugosidade": 0.24,
+   "metal": 1.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.12,
+    0.09,
+    0.07
+   ]
+  },
+  "letra_branca": {
+   "cor": [
+    0.7,
+    0.68,
+    0.61
+   ],
+   "rugosidade": 0.45,
+   "metal": 0.0,
+   "sujeira": 0.75,
+   "cor_da_sujeira": [
+    0.16,
+    0.14,
+    0.1
+   ]
+  },
+  "fundo_vitrine": {
+   "cor": [
+    0.21,
+    0.17,
+    0.12
+   ],
+   "rugosidade": 0.8,
+   "metal": 0.0,
+   "sujeira": 0.6,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "luz_fresta": {
+   "cor": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "rugosidade": 0.3,
+   "metal": 0.0,
+   "sujeira": 0.0,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "dentro": {
+   "cor": [
+    0.3,
+    0.31,
+    0.31
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "barbante": {
+   "cor": [
+    0.5,
+    0.4,
+    0.24
+   ],
+   "rugosidade": 0.9,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.12,
+    0.09,
+    0.05
+   ]
+  },
+  "papel_jornal": {
+   "cor": [
+    0.5,
+    0.48,
+    0.42
+   ],
+   "rugosidade": 0.9,
+   "metal": 0.0,
+   "sujeira": 0.35,
+   "cor_da_sujeira": [
+    0.25,
+    0.21,
+    0.15
+   ]
+  },
+  "plaqueta": {
+   "cor": [
+    0.62,
+    0.6,
+    0.52
+   ],
+   "rugosidade": 0.35,
+   "metal": 0.2,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.2,
+    0.09,
+    0.03
+   ]
+  },
+  "conduite": {
+   "cor": [
+    0.16,
+    0.16,
+    0.155
+   ],
+   "rugosidade": 0.5,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.05,
+    0.045,
+    0.035
+   ]
+  },
+  "faixa_amarela": {
+   "cor": [
+    0.62,
+    0.37,
+    0.03
+   ],
+   "rugosidade": 0.45,
+   "metal": 0.0,
+   "sujeira": 0.7,
+   "cor_da_sujeira": [
+    0.14,
+    0.1,
+    0.05
+   ]
+  },
+  "letra_azul": {
+   "cor": [
+    0.018,
+    0.045,
+    0.085
+   ],
+   "rugosidade": 0.45,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.1,
+    0.08,
+    0.05
+   ]
+  },
+  "fita_isolante": {
+   "cor": [
+    0.016,
+    0.016,
+    0.017
+   ],
+   "rugosidade": 0.42,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.1,
+    0.09,
+    0.07
+   ]
+  },
+  "cola_velha": {
+   "cor": [
+    0.42,
+    0.4,
+    0.34
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.14,
+    0.11,
+    0.08
+   ]
+  }
+ },
+ "lixeira": {
+  "plastico_verde": {
+   "cor": [
+    0.022,
+    0.105,
+    0.06
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.0,
+   "sujeira": 0.75,
+   "cor_da_sujeira": [
+    0.075,
+    0.085,
+    0.06
+   ]
+  },
+  "plastico_dentro": {
+   "cor": [
+    0.012,
+    0.03,
+    0.02
+   ],
+   "rugosidade": 0.75,
+   "metal": 0.0,
+   "sujeira": 0.9,
+   "cor_da_sujeira": [
+    0.03,
+    0.026,
+    0.018
+   ]
+  },
+  "galvanizado": {
+   "cor": [
+    0.44,
+    0.45,
+    0.46
+   ],
+   "rugosidade": 0.42,
+   "metal": 1.0,
+   "sujeira": 0.65,
+   "cor_da_sujeira": [
+    0.16,
+    0.1,
+    0.06
+   ]
+  },
+  "borracha": {
+   "cor": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "adesivo_branco": {
+   "cor": [
+    0.62,
+    0.61,
+    0.56
+   ],
+   "rugosidade": 0.45,
+   "metal": 0.0,
+   "sujeira": 0.6,
+   "cor_da_sujeira": [
+    0.2,
+    0.17,
+    0.11
+   ]
+  },
+  "queimado": {
+   "cor": [
+    0.006,
+    0.005,
+    0.004
+   ],
+   "rugosidade": 0.95,
+   "metal": 0.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "papel_amassado": {
+   "cor": [
+    0.56,
+    0.52,
+    0.44
+   ],
+   "rugosidade": 0.75,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.24,
+    0.17,
+    0.09
+   ]
+  },
+  "lata": {
+   "cor": [
+    0.6,
+    0.05,
+    0.035
+   ],
+   "rugosidade": 0.24,
+   "metal": 0.75,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "aluminio": {
+   "cor": [
+    0.62,
+    0.63,
+    0.64
+   ],
+   "rugosidade": 0.28,
+   "metal": 1.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "copo": {
+   "cor": [
+    0.7,
+    0.68,
+    0.62
+   ],
+   "rugosidade": 0.45,
+   "metal": 0.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "canudo": {
+   "cor": [
+    0.75,
+    0.1,
+    0.09
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.0,
+   "sujeira": 0.2,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "filtro": {
+   "cor": [
+    0.55,
+    0.27,
+    0.08
+   ],
+   "rugosidade": 0.8,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "seda": {
+   "cor": [
+    0.62,
+    0.6,
+    0.55
+   ],
+   "rugosidade": 0.85,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "papel_gato": {
+   "cor": [
+    0.66,
+    0.63,
+    0.55
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.2,
+    0.15,
+    0.09
+   ]
+  },
+  "adesivo_amarelo": {
+   "cor": [
+    0.75,
+    0.5,
+    0.03
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "tampa_copo": {
+   "cor": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "rugosidade": 0.15,
+   "metal": 0.0,
+   "sujeira": 0.1,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  }
+ },
+ "poste": {
+  "concreto": {
+   "cor": [
+    0.23,
+    0.222,
+    0.205
+   ],
+   "rugosidade": 0.78,
+   "metal": 0.0,
+   "sujeira": 0.95,
+   "cor_da_sujeira": [
+    0.045,
+    0.041,
+    0.034
+   ]
+  },
+  "ferrugem": {
+   "cor": [
+    0.105,
+    0.03,
+    0.01
+   ],
+   "rugosidade": 0.88,
+   "metal": 0.0,
+   "sujeira": 1.0,
+   "cor_da_sujeira": [
+    0.018,
+    0.009,
+    0.006
+   ]
+  },
+  "inox": {
+   "cor": [
+    0.52,
+    0.52,
+    0.53
+   ],
+   "rugosidade": 0.26,
+   "metal": 1.0,
+   "sujeira": 0.45,
+   "cor_da_sujeira": [
+    0.12,
+    0.09,
+    0.07
+   ]
+  },
+  "conduite": {
+   "cor": [
+    0.03,
+    0.031,
+    0.033
+   ],
+   "rugosidade": 0.45,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.1,
+    0.09,
+    0.07
+   ]
+  },
+  "tinta_preta": {
+   "cor": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "rugosidade": 0.55,
+   "metal": 0.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "furo": {
+   "cor": [
+    0.035,
+    0.031,
+    0.026
+   ],
+   "rugosidade": 0.95,
+   "metal": 0.0,
+   "sujeira": 0.2,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "papel_fibra": {
+   "cor": [
+    0.74,
+    0.72,
+    0.66
+   ],
+   "rugosidade": 0.8,
+   "metal": 0.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.2,
+    0.16,
+    0.1
+   ]
+  },
+  "cola_velha": {
+   "cor": [
+    0.4,
+    0.37,
+    0.3
+   ],
+   "rugosidade": 0.55,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.14,
+    0.11,
+    0.08
+   ]
+  },
+  "plaqueta": {
+   "cor": [
+    0.62,
+    0.6,
+    0.52
+   ],
+   "rugosidade": 0.35,
+   "metal": 0.2,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.2,
+    0.09,
+    0.03
+   ]
+  },
+  "led_poste": {
+   "cor": [
+    0.9,
+    0.8,
+    0.6
+   ],
+   "rugosidade": 0.2,
+   "metal": 0.0,
+   "sujeira": 0.0,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "aluminio": {
+   "cor": [
+    0.42,
+    0.43,
+    0.44
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.8,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  }
+ },
+ "poste_alto": {
+  "fio_preto": {
+   "cor": [
+    0.013,
+    0.013,
+    0.014
+   ],
+   "rugosidade": 0.42,
+   "metal": 0.0,
+   "sujeira": 0.42,
+   "cor_da_sujeira": [
+    0.05,
+    0.045,
+    0.038
+   ]
+  },
+  "fio_velho": {
+   "cor": [
+    0.036,
+    0.035,
+    0.034
+   ],
+   "rugosidade": 0.68,
+   "metal": 0.0,
+   "sujeira": 0.6,
+   "cor_da_sujeira": [
+    0.085,
+    0.075,
+    0.06
+   ]
+  },
+  "fio_branco": {
+   "cor": [
+    0.5,
+    0.48,
+    0.42
+   ],
+   "rugosidade": 0.5,
+   "metal": 0.0,
+   "sujeira": 0.9,
+   "cor_da_sujeira": [
+    0.17,
+    0.14,
+    0.1
+   ]
+  },
+  "fio_azul": {
+   "cor": [
+    0.03,
+    0.085,
+    0.2
+   ],
+   "rugosidade": 0.5,
+   "metal": 0.0,
+   "sujeira": 0.7,
+   "cor_da_sujeira": [
+    0.08,
+    0.07,
+    0.055
+   ]
+  },
+  "aluminio_nu": {
+   "cor": [
+    0.4,
+    0.41,
+    0.42
+   ],
+   "rugosidade": 0.42,
+   "metal": 1.0,
+   "sujeira": 0.7,
+   "cor_da_sujeira": [
+    0.1,
+    0.09,
+    0.08
+   ]
+  },
+  "cobre_velho": {
+   "cor": [
+    0.17,
+    0.085,
+    0.045
+   ],
+   "rugosidade": 0.55,
+   "metal": 0.8,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.05,
+    0.13,
+    0.1
+   ]
+  },
+  "fita_isolante": {
+   "cor": [
+    0.02,
+    0.019,
+    0.019
+   ],
+   "rugosidade": 0.52,
+   "metal": 0.0,
+   "sujeira": 0.55,
+   "cor_da_sujeira": [
+    0.075,
+    0.067,
+    0.055
+   ]
+  },
+  "galvanizado": {
+   "cor": [
+    0.4,
+    0.41,
+    0.42
+   ],
+   "rugosidade": 0.45,
+   "metal": 1.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.16,
+    0.09,
+    0.05
+   ]
+  },
+  "ferrugem": {
+   "cor": [
+    0.105,
+    0.03,
+    0.01
+   ],
+   "rugosidade": 0.88,
+   "metal": 0.0,
+   "sujeira": 1.0,
+   "cor_da_sujeira": [
+    0.018,
+    0.009,
+    0.006
+   ]
+  },
+  "tinta_transformador": {
+   "cor": [
+    0.27,
+    0.3,
+    0.295
+   ],
+   "rugosidade": 0.46,
+   "metal": 0.0,
+   "sujeira": 0.85,
+   "cor_da_sujeira": [
+    0.1,
+    0.075,
+    0.05
+   ]
+  },
+  "fundo_tinta": {
+   "cor": [
+    0.33,
+    0.2,
+    0.13
+   ],
+   "rugosidade": 0.65,
+   "metal": 0.0,
+   "sujeira": 0.7,
+   "cor_da_sujeira": [
+    0.16,
+    0.09,
+    0.05
+   ]
+  },
+  "porcelana": {
+   "cor": [
+    0.105,
+    0.03,
+    0.014
+   ],
+   "rugosidade": 0.19,
+   "metal": 0.0,
+   "sujeira": 0.55,
+   "cor_da_sujeira": [
+    0.09,
+    0.075,
+    0.06
+   ]
+  },
+  "polimero": {
+   "cor": [
+    0.2,
+    0.205,
+    0.215
+   ],
+   "rugosidade": 0.62,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.09,
+    0.08,
+    0.065
+   ]
+  },
+  "madeira_cruzeta": {
+   "cor": [
+    0.115,
+    0.088,
+    0.062
+   ],
+   "rugosidade": 0.86,
+   "metal": 0.0,
+   "sujeira": 0.9,
+   "cor_da_sujeira": [
+    0.035,
+    0.028,
+    0.02
+   ]
+  },
+  "plastico_caixa": {
+   "cor": [
+    0.02,
+    0.021,
+    0.022
+   ],
+   "rugosidade": 0.48,
+   "metal": 0.0,
+   "sujeira": 0.55,
+   "cor_da_sujeira": [
+    0.075,
+    0.067,
+    0.055
+   ]
+  },
+  "plastico_cinza": {
+   "cor": [
+    0.26,
+    0.27,
+    0.265
+   ],
+   "rugosidade": 0.52,
+   "metal": 0.0,
+   "sujeira": 0.9,
+   "cor_da_sujeira": [
+    0.11,
+    0.095,
+    0.07
+   ]
+  },
+  "etiqueta_amarela": {
+   "cor": [
+    0.72,
+    0.5,
+    0.03
+   ],
+   "rugosidade": 0.5,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.2,
+    0.16,
+    0.09
+   ]
+  },
+  "tinta_preta": {
+   "cor": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "rugosidade": 0.55,
+   "metal": 0.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "conector_verde": {
+   "cor": [
+    0.03,
+    0.3,
+    0.1
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "abracadeira": {
+   "cor": [
+    0.03,
+    0.03,
+    0.031
+   ],
+   "rugosidade": 0.45,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.12,
+    0.1,
+    0.08
+   ]
+  },
+  "pipa_papel": {
+   "cor": [
+    0.66,
+    0.035,
+    0.17
+   ],
+   "rugosidade": 0.75,
+   "metal": 0.0,
+   "sujeira": 0.45,
+   "cor_da_sujeira": [
+    0.35,
+    0.12,
+    0.13
+   ]
+  },
+  "pipa_papel_2": {
+   "cor": [
+    0.78,
+    0.52,
+    0.03
+   ],
+   "rugosidade": 0.75,
+   "metal": 0.0,
+   "sujeira": 0.45,
+   "cor_da_sujeira": [
+    0.4,
+    0.3,
+    0.1
+   ]
+  },
+  "bambu": {
+   "cor": [
+    0.4,
+    0.26,
+    0.11
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "linha": {
+   "cor": [
+    0.55,
+    0.54,
+    0.5
+   ],
+   "rugosidade": 0.7,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "concreto_f": {
+   "cor": [
+    0.23,
+    0.222,
+    0.205
+   ],
+   "rugosidade": 0.78,
+   "metal": 0.0,
+   "sujeira": 0.95,
+   "cor_da_sujeira": [
+    0.045,
+    0.041,
+    0.034
+   ]
+  }
+ },
+ "orelhao": {
+  "fibra_azul": {
+   "cor": [
+    0.012,
+    0.085,
+    0.25
+   ],
+   "rugosidade": 0.3,
+   "metal": 0.0,
+   "sujeira": 0.45,
+   "cor_da_sujeira": [
+    0.045,
+    0.05,
+    0.05
+   ]
+  },
+  "fibra_dentro": {
+   "cor": [
+    0.42,
+    0.4,
+    0.34
+   ],
+   "rugosidade": 0.45,
+   "metal": 0.0,
+   "sujeira": 0.55,
+   "cor_da_sujeira": [
+    0.1,
+    0.075,
+    0.045
+   ]
+  },
+  "borracha": {
+   "cor": [
+    0.015,
+    0.015,
+    0.016
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.3,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "aco_pintado": {
+   "cor": [
+    0.1,
+    0.11,
+    0.115
+   ],
+   "rugosidade": 0.42,
+   "metal": 0.4,
+   "sujeira": 0.6,
+   "cor_da_sujeira": [
+    0.16,
+    0.055,
+    0.018
+   ]
+  },
+  "inox": {
+   "cor": [
+    0.52,
+    0.52,
+    0.53
+   ],
+   "rugosidade": 0.24,
+   "metal": 1.0,
+   "sujeira": 0.35,
+   "cor_da_sujeira": [
+    0.1,
+    0.09,
+    0.08
+   ]
+  },
+  "plastico_preto": {
+   "cor": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "rugosidade": 0.38,
+   "metal": 0.0,
+   "sujeira": 0.35,
+   "cor_da_sujeira": [
+    0.07,
+    0.06,
+    0.05
+   ]
+  },
+  "tecla": {
+   "cor": [
+    0.3,
+    0.3,
+    0.31
+   ],
+   "rugosidade": 0.34,
+   "metal": 1.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.05,
+    0.045,
+    0.04
+   ]
+  },
+  "tela_verde": {
+   "cor": [
+    0.05,
+    0.12,
+    0.05
+   ],
+   "rugosidade": 0.12,
+   "metal": 0.0,
+   "sujeira": 0.0,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "papel_velho": {
+   "cor": [
+    0.55,
+    0.5,
+    0.38
+   ],
+   "rugosidade": 0.8,
+   "metal": 0.0,
+   "sujeira": 0.8,
+   "cor_da_sujeira": [
+    0.22,
+    0.17,
+    0.1
+   ]
+  },
+  "marca_laranja": {
+   "cor": [
+    0.72,
+    0.2,
+    0.015
+   ],
+   "rugosidade": 0.35,
+   "metal": 0.0,
+   "sujeira": 0.4,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "letra_branca": {
+   "cor": [
+    0.7,
+    0.69,
+    0.64
+   ],
+   "rugosidade": 0.4,
+   "metal": 0.0,
+   "sujeira": 0.5,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  }
+ },
+ "arvore": {
+  "casca": {
+   "cor": [
+    0.12,
+    0.104,
+    0.086
+   ],
+   "rugosidade": 0.88,
+   "metal": 0.0,
+   "sujeira": 0.45,
+   "cor_da_sujeira": [
+    0.022,
+    0.017,
+    0.012
+   ]
+  },
+  "folha": {
+   "cor": [
+    0.045,
+    0.125,
+    0.018
+   ],
+   "rugosidade": 0.34,
+   "metal": 0.0,
+   "sujeira": 0.35,
+   "cor_da_sujeira": [
+    0.11,
+    0.105,
+    0.015
+   ]
+  },
+  "talo": {
+   "cor": [
+    0.1,
+    0.115,
+    0.03
+   ],
+   "rugosidade": 0.5,
+   "metal": 0.0,
+   "sujeira": 0.2,
+   "cor_da_sujeira": [
+    0.05,
+    0.04,
+    0.03
+   ]
+  },
+  "terra": {
+   "cor": [
+    0.03,
+    0.019,
+    0.012
+   ],
+   "rugosidade": 0.75,
+   "metal": 0.0,
+   "sujeira": 0.6,
+   "cor_da_sujeira": [
+    0.008,
+    0.006,
+    0.004
+   ]
+  },
+  "cimento": {
+   "cor": [
+    0.135,
+    0.13,
+    0.12
+   ],
+   "rugosidade": 0.7,
+   "metal": 0.0,
+   "sujeira": 1.0,
+   "cor_da_sujeira": [
+    0.03,
+    0.028,
+    0.022
+   ]
+  },
+  "folha_seca": {
+   "cor": [
+    0.23,
+    0.11,
+    0.025
+   ],
+   "rugosidade": 0.6,
+   "metal": 0.0,
+   "sujeira": 0.6,
+   "cor_da_sujeira": [
+    0.05,
+    0.02,
+    0.008
+   ]
+  }
+ }
+}
