@@ -49,8 +49,8 @@ cl = lambda f, lo=None, hi=None: (lambda a, z, d: f(np.clip(a, lo, hi), z, d))  
 def casca2(M):
     P, Q, B, F_, Te = M['parede'], M['parede_q'], M['parede_b'], M['parede_f'], M['teto']; ps = []; A = ps.append
     A(muro(lambda a, z, d: (d, a, z), FUNDO, H, [], P, 1)); A(muro(lambda a, z, d: (W - d, a, z), FUNDO, H, [], P, 2)); fF = lambda a, z, d: (a, d, z); fS = lambda a, z, d: (a, YS - d, z); fT = lambda a, z, d: (a, FUNDO - d, z)
-    A(muro(fF, W, H, [(PF[0], PF[1], 0, PF[2]), JF], P, 4)); A(muro(fS, W, H, [(VC[0], VC[1], 0, VC[2])], P, 3)); A(muro(lambda a, z, d: (a, YC + d, z), W, H, [(VC[0], VC[1], 0, VC[2])], P, 5)); A(muro(fT, W, H, [(PZ[0], PZ[1], 0, PZ[2]), JZ], P, 6))
-    ps += vao(fF, JF, .15, P) + vao(fT, JZ, .15, P) + vao(fS, (VC[0], VC[1], -.02, VC[2]), .15, P); fu = (ES['x0'], W + .05, YL - CH, YE)
+    A(muro(fF, W, H, [(PF[0], PF[1], 0, PF[2]), JF], P, 4)); A(muro(fS, W, H, [(VC[0], VC[1], 0, VC[2])], P, 3)); A(muro(lambda a, z, d: (a, YC + d, z), W, H, [(VC[0], VC[1], 0, VC[2])], P, 5)); PF_ = M['parede_fundo']; fixo('parede_fundo', [muro(fT, W, H, [(PZ[0], PZ[1], 0, PZ[2]), JZ], PF_, 6)] + vao(fT, JZ, .15, PF_), 'parede_fundo', vira=False)
+    ps += vao(fF, JF, .15, P) + vao(fS, (VC[0], VC[1], -.02, VC[2]), .15, P); fu = (ES['x0'], W + .05, YL - CH, YE)
     A(muro(lambda a, z, d: (a, z, H - d), W, YS, [fu], Te, 7)); A(muro(lambda a, z, d: (a, YC + z, H - d), W, FUNDO - YC, [], Te, 8)); fixo('parede', ps, 'parede', vira=False)
     up = T(0, 0, Z2); ps = []; al = H2; A = lambda q: ps.append((*q, up))
     # quarto da frente, com o nicho da arara

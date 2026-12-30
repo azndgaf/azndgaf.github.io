@@ -30,7 +30,7 @@
 Vãos do térreo (x; z do piso): porta da rua 0,30 a 1,10; janela da sala 2,10 a 3,10, z 1,02 a 2,06; vão da cozinha 0,25 a 1,20; porta do quintal 0,34 a 1,14; altura dos vãos 2,10. Janela da cozinha, z 1,42 a 2,04.
 
 **Em obra agora:** quarto da frente, banheiro com claraboia, quarto dos fundos, quintal. Depois, o vizinho com edícula e os quatro apartamentos (`GRAJAU.md`). **Até lá, as portas de cima e a do quintal ficam trancadas no jogo.** A padaria fica com quem já está nela.
-As fotos do quarto, da arara e da casinha são da planta térrea.
+As fotos da casinha são da planta térrea.
 
 ### 29/12, 20h · PUBLICADO, planta térrea · o quarto dele e os três acertos da sala. O sobrado vem em seguida
 **Olhe:** `foto-do-quarto` e `foto-da-arara`, em `-antes` e `-depois`, e `foto-da-porta-depois`.
