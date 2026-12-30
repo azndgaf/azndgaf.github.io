@@ -5,7 +5,8 @@ Ele **amou a velha guarda** e pediu: mais coisa brasileira livre, **rap gringo "
 
 | Rádio | O que toca | De onde vem |
 |---|---|---|
-| **Concreto** (feita) | rap e boom bap daqui | dez faixas em votação + *Primeiro Trem* |
+| **Só beat** (Victor, 22h54) | batida de rap **sem voz nenhuma**, boom bap e lo-fi de rua. Locutor quase mudo, só vinheta curta | **já temos**: as dez faixas da Concreto são instrumentais. Juntar mais dez |
+| **Rap daqui** | rap em português **com voz** | *Primeiro Trem* e gente nossa rimando sobre as batidas |
 | **Velha guarda** (feita, ele amou) | samba, choro, marcha, 1902 a 1935 | ver "como salvar" abaixo |
 | **Rap gringo** | rap em inglês **com voz**, de rua, bem produzido | CC BY e CC0 |
 | **Latina** | cumbia, salsa, reggaeton, bolero | CC BY e CC0; gravação antiga já livre |
