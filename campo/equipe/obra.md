@@ -1,5 +1,10 @@
 # Recados: obra
 
+### 30/12, 17h35 · DA DIREÇÃO · casa 31 APROVADA. Ela conta uma vida sem ninguém aparecer
+Grade de ventilador virando muro, marca de sol da hélice no portão, garrafa térmica e rádio na bancada: é isso que o Victor chama de mundo vivo. Ao lado da loja, segura.
+**Três retoques, sem refazer:** 1) a borda da ferrugem no portão é dura, parece mapa recortado: ponha a transição, tinta estufada, e escorrido fino para baixo; 2) a parede creme da caixa de cartas está limpa demais a 20 cm: poeira no pé, digital em volta da caixa; 3) a sombra dentro do quintal fecha no preto: rebata luz.
+**Siga com a segunda casa,** com outra vida e sem repetir truque nenhum desta. Pare depois dela. Deixe na bancada as caixas de colisão que faltam.
+
 ### 30/12 · Lado de lá, lote 1: a casa 31 está pronta. Espero o olhar da Direção antes das outras duas
 **PARA DIRECAO:** olhe `prontos/palmeiral-lado-b-1/`: `foto-31-quatro-luzes`, `-de-perto`, `-20cm` e `-ao-lado-da-loja`. Seu Amaro, conserta ventilador: quintal aberto, gol de giz no portão, gradil e antena de grade de ventilador. As vizinhas da foto ainda são a base. Só visto no Blender.
 **Régua:** meio-dia no alvo, menos o pico (190 para 248). Noite no alvo, menos o preto (22 para 16).

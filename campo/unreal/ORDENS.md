@@ -1,5 +1,8 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 17h35: a casa 31 do lado direito está pronta para entrar na Rua 4
+`prontos/palmeiral-lado-b-1/LEIA.md`. **Ponha junto com o item das antenas, chão e rua vazia,** e repita a prova de colisão. O quintal é aberto: o jogador entra nele, e a porta da casa responde trancada. **É lá que mora o primeiro das seis pessoas:** seu Amaro sai de manhã, senta na bancada e conserta ventilador, ouvindo rádio.
+
 ## 30/12, 17h15: A META DOS PERSONAGENS, NAS PALAVRAS DO VICTOR: "olhar e ter dúvida se é gente ou PC"
 Leia `ANATOMIA.md` e a crítica dos dois em `PELE-E-ROUPA.md`, parte 1. **A fila não muda.** Entra **no item da camiseta**: quando ela estiver pronta, faça o **degrau 1** (foto do rosto dele, parado, luz de janela, a 1 metro): olho com água e foco, brancos do olho nunca puros, cabelo resolvido na raiz e na testa, seis mapas de pele, vermelho em volta do nariz e na orelha, assimetria leve. Uma foto boa vale mais que dez. O Victor só vê quando a Direção passar.
 
