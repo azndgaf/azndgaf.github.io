@@ -42,5 +42,17 @@ NOVAS=[
 ('haunting-bells','Haunting Bells','Cold Colours',178,'https://archive.org/details/laconia002_coldcolours',A+'laconia002_coldcolours/laconia002_coldcolours_03_HauntingBells_256.mp3','Rock gótico da Finlândia, de 2005, música própria da banda.','baixo',SEMLETRA+'Publicada pela conta do próprio selo, Laconia Records.','CC BY 2.5'),
 ('still','Still','Cold Colours',404,'https://archive.org/details/laconia002_coldcolours',A+'laconia002_coldcolours/laconia002_coldcolours_01_Still_256.mp3','Do mesmo disco, longa, para a madrugada.','baixo',SEMLETRA+'Publicada pela conta do próprio selo, Laconia Records.','CC BY 2.5'),
 ('dweller','The Dweller on the Threshold','Nihilore',288,'https://archive.org/details/nihilore-broken-parts',A+'nihilore-broken-parts/Nihilore%20-%20Broken%20Parts%20-%2008%20The%20Dweller%20on%20the%20Threshold.mp3','Synth escuro, do disco Broken Parts.','baixo','O autor diz que não usa IA. Não se pode mudar o nome da faixa.')]),
+('pista','Eletrônica: a pista','House, techno e trance para a festa cheia. Tudo instrumental.',[
+('string-theory','String Theory II','Andre Jetson',257,M+'Andre_Jetson/single/Andre_Jetson_-_String_Theory_II/',F+'music/none_given/Andre_Jetson/Andre_Jetson_-_Singles/Andre_Jetson_-_Andre_Jetson_-_String_Theory_II.mp3','Techno de pista, para abrir o programa.','baixo',''),
+('walkyra','Walkyra','Keith Jars',316,M+'Keith_Jars/Huesca_ep2/4Keith_Jars-Walkyra/',F+'music/no_curator/Keith_Jars/Huesca_ep2/Keith_Jars_-_04_-_Walkyra.mp3','A mais longa da lista, para o meio da noite.','baixo','','CC0 1.0'),
+('underground','Underground Techno Party','Splashkabona',184,M+'splashkabona/single/underground-techno-party/',T+'9831Pb7y3nqVdEjkYWnBS2MUPbRfXbSIEpRTVh3G.mp3','Techno de porão, curta e direta.','baixo',''),
+('baryon','Baryon','Grumplefunk',209,M+'grumplefunk/single/baryon/',T+'LL50I2PUTRNZla7cKVs3YNBJOCvjFs5P4LbjkN5G.mp3','House, mais leve que as duas de techno.','baixo',''),
+('la-nuit','La Nuit','Play House',228,M+'play-house/single/la-nuit/',T+'HMkMlrDL744ugBS7PecyB6hYaxtMbMtqSK6ni5hM.mp3','Deep house com percussão africana.','médio','O autor usa melodias de outros em algumas faixas. Falta perguntar sobre esta.','CC0 1.0')]),
+('madrugada','Eletrônica: a madrugada','Synthwave e eletrônica escura para dirigir de noite. Falta drum and bass: não achei nenhum bom com licença limpa.',[
+('pulsecode','Pulsecode Wave','Mach-Man Mini',207,'https://archive.org/details/mach-man-mini',A+'mach-man-mini/06-Pulsecode%20Wave.mp3','Synthwave, o retrato da avenida vazia.','baixo','Publicada na coleção do próprio selo.'),
+('whisper','Whisper','Mach-Man Mini',246,'https://archive.org/details/mach-man-mini',A+'mach-man-mini/04-Whisper.mp3','Do mesmo disco.','baixo','Publicada na coleção do próprio selo.'),
+('other-side','The Other Side','Nihilore',245,'https://archive.org/details/nihilore-broken-parts',A+'nihilore-broken-parts/Nihilore%20-%20Broken%20Parts%20-%2005%20The%20Other%20Side.mp3','Synth escuro, do mesmo disco que está na Goticona.','baixo','O autor diz que não usa IA. Não se pode mudar o nome da faixa.'),
+('starblaze','Starblaze','Drake Stafford',260,M+'Drake_Stafford/single/starblaze/',T+'AnK0GgC1XV8a01PuXBI7sCVDFKO73CdDnZCJwDsG.mp3','Anos 80, para a estrada.','baixo',''),
+('pvc','pvc','voide',207,M+'voide/soft-retaliation/pvc/',T+'QRtcJgadsPEhV4pBr0TwifXk4buHm7sfmvX4zmI9.mp3','Instrumental, a mais atual das cinco.','baixo','')]),
 ]
 RADIOS=NOVAS
