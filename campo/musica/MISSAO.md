@@ -1,5 +1,8 @@
 # Música e rádios
 
+## 30/12, 01h40: O RAP TEM DE SER PESADO (Victor, depois de ler as dezesseis)
+**"Quero tudo letra agressiva, pesadão."** Régua, limites e dois modelos em `letras/REGUA-PESADO.md`. Isto anula o "sigam para a próxima rádio" da Direção: primeiro acertem o rap. O erro de tom foi meu, que pedi "voz fria".
+
 ## 30/12, 01h35: SUBSOLO, SEGUNDA VERSÃO, É O MOLDE (esperando o ouvido do Victor)
 Som: `radios/no-ar/subsolo.mp3`. Montagem: `nossas/beats/fonte/radio2.py` e `radio2_monta.py`. Falas inteiras: `vozes/radio/subsolo2/`.
 **Ordem no ar:** dial gira por duas estações, identidade, grito riscado no disco, assinatura de três notas, música com o apresentador na introdução, saída falada em cima da cauda, "a gente não para", freio, "exceto pros comerciais", dois comerciais com trilha própria, "voltamos", música, notícia com trilha, música, assinatura no grave, telefone toca três vezes, engano da pizzaria, música, "trinta minutos sem comercial, começando depois deste comercial", academia, bipes da hora, música, assinatura.

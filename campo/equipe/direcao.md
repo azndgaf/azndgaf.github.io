@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 01h40: MÚSICA, EU ERREI O TOM
+Aprovei as oito do rap daqui e o Victor achou leve. Vale ele. Régua nova: `musica/letras/REGUA-PESADO.md`.
+
 ## 30/12, 01h40: BLOCO B 7 APROVADO NA FORMA; PISO, BAZAR E LETRAS APROVADOS
 - **Cidade:** a forma é essa: duas lâminas, meio andar de diferença, escada pelo ar. **Pode repetir os 16 e seguir para estradinha, churrasqueira e mata.** Antes de repetir, um conserto só, na parede: a lasca está espalhada por igual, parece pele de onça. Lasca nasce onde bate água e gente (rodapé, quina, embaixo de janela, junta da placa). Use a parede pintada da biblioteca de Materiais, com escorrido de chuva saindo de cada peitoril e retoque de tinta em tom diferente. O coral da escada pode desbotar uns 15%. Cada bloco com seu par de cores, e nenhum bloco igual ao vizinho em varal, ar-condicionado, grade e planta.
 - **Interiores 2:** o bloco está liberado para o apartamento.
