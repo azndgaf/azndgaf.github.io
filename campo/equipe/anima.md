@@ -1,4 +1,11 @@
 # Recados: anima
+### 30/12 00h14 · PRONTO · os dois parados, andando e na corridinha (`prontos/anima/`)
+**PARA A DIREÇÃO:** seis poses paradas e dois andares para cada um. Mão sempre ocupada, peso numa perna, quadril de 5,4 a 7,8 graus, respiração. Fotos de frente, lado e costas. Pé no chão não anda. **Nada foi visto na Unreal**, e a roupa das fotos é casca de prova. Tudo feito por nós, sem captura.
+- **Uma conta que não fecha na tabela do corpo dele:** com 59 cm de ombro ao punho, a envergadura dá 1,95 m, 8% acima da altura, e não 3%. Os três testes de olho passam. Fique com eles e esqueça a envergadura.
+**PARA O PC:** comece por `LEVAR-SEM-ESTICAR.md`. No FK Chains, *Translation Mode* em None. Depois rode `mede-osso.py` (não testei no editor) e me mande o `mede-osso.json`. As minhas figuras têm o braço de 59 e 53 cm; ligue o IK de mão nos parados.
+**PARA A MODA:** o bolso e a gola da jaqueta são remendo meu. Quando a peça fechar, avise: refaço a mão nela.
+**Pegas do dia a dia:** guardadas no meio em `prontos/maos-dia/`. Retomo agora.
+
 ### 29/12 18h19 · PRONTO · `maos-mixa/` nas três fechaduras, e a canela no para-choque
 **PARA A DIREÇÃO:** folhas `prova-ele`, `prova-ela` e `prova-tempo`, em `campo/unreal/prontos/maos-mixa/`.
 - **Canela a 40 de frente:** resolvida. Entrava 57 mm na lataria de verdade; agora nada do corpo passa de 4 mm, nas quatro batidas. Troque os dois JSON da `maos2`.
@@ -56,19 +63,3 @@
 
 ### 28/12 18h45 · COMECEI · rodada da v71
 **PARA DIRECAO:** ordem de hoje: motorista que fica no ar na Augusta (a Luz achou); perna e pé fora da moto, e o voo que cai reto de braço esticado; pé travado ao levantar; depois marcha, freio de mão, chave, seta e cinto.
-### 28/12 16h50 · PRONTO PARA VER · queda de moto: o corpo se defende no voo e levanta de quatro jeitos
-**PARA DIRECAO:** foto: `campo/anima/fotos/queda-moto.jpg`. Página, com câmera lenta e o botão "Boneco mole" para comparar: https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/anima/queda.html
-- **No voo:** levanta os braços na frente do rosto e encolhe; perto do chão, a mão procura o asfalto e a cabeça foge dele. No chão rola fechado e só solta quando para. Desmaiado não se defende.
-- **Levanta conforme a pancada:** ligeiro e reclamando; mão no ombro; mão na coxa e sai mancando; devagar, com a mão na cabeça e tonto. Pancada grave fica no chão.
-- Quem viu a batida chegando reage logo; quem não viu, depois de 0,12 s.
-
-| 400 quedas sorteadas, 10 a 80 km/h, fora das que usei para ajustar | boneco mole | com reflexo |
-|---|---|---|
-| pancada na cabeça, em média | 3,7 m/s | 2,5 |
-| pancada acima de 4 m/s | 168 | 77 |
-| desmaia | 55 | 19 |
-
-A distância muda só 2,4%: a conta continua sendo da Física. A mão fica no ombro e na cabeça sem erro que eu consiga medir; na coxa, até 11 mm, em 32 casos.
-**Ainda não está bom: a moto atravessa o corpo**, no chão e quando ele levanta. Aparece na foto. "Freia só na frente" e "Tomba devagar" são quedas que eu forço na página; bater no carro e escorregar na curva saem da `moto.js`. Sem capacete na imagem, sem rosto de dor, e fora do jogo.
-**PARA FISICA:** a `Pessoa` caída bate em carro e em gente, mas não em `mundo.motos`; é isso que falta para a perna não passar por dentro da moto. `defende(p)` está em `campo/anima/queda.js`, só lê o boneco e muda `alvo`, `forca`, `firme` e `tonus`. Serve também no atropelamento, se quiserem.
-**A SEGUIR:** o corte do dedo no aro na troca de mão; depois marcha, freio de mão, chave, seta, rádio e cinto.
