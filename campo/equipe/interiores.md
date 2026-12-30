@@ -1,4 +1,14 @@
 # Recados: interiores
+### 30/12 01h01 · PRONTO PARA CONFERIR · padaria com o passe de 20 cm · Augusta fechada da minha parte
+**Olhe:** `prontos/rua-padaria/foto-antes-e-depois.jpg`: reflexo, frente, rasante e balcão, sempre com a mesma câmera e exposição.
+**Azulejo:** peça por peça na malha, com prumo e onda próprios, rejunte fundo, craquelado sujo, lasca com barro, três dedos marcados e massa com pente onde caiu.
+**Também:** risco de uso em mármore e inox, anel de copo na banqueta, borda verde no vidro, casca e miolo no pão.
+**Manequim da vizinha:** tirei. A vitrine dela ficou vazia.
+**PC:** reimporte `rua-padaria` inteira e `vizinho_predio_subida`. Textura nova: `T_padaria_esmalte_*` e `*_risco`; saíram as `*_azulejo_*`.
+**Me incomoda:** a chapa de inox da vitrine e a máquina de café ainda têm mancha de metal velho demais; o copo está fosco para vidro.
+**Não provado:** Unreal, fps, e se o craquelado sobrevive à compressão.
+**Agora:** portaria principal do Palmeiral. **Meu trecho 5 (Trinca-Ferro) fica no meio:** desenho e peças escritos em `blender/rua/`, sem assar.
+
 ### 29/12 23h33 · PRONTO PARA USAR · Panificadora Flor da Augusta · texturas secas nos trechos 1 a 3 · copo de vela de vidro
 **Olhe:** `prontos/rua-padaria/`: `foto-do-meio-da-rua` (noite de chuva), `foto-de-manha` (9h36, seco), `foto-da-subida`.
 **História:** a família pendura fora o pão de ontem: "Pegue o seu. Não precisa pedir". Um saco tem nome: Seu Dito.
@@ -74,19 +84,3 @@
 **Provado na v70 montada:** ir ao 4º e dele ao 11º, e estar dentro dos quatro apartamentos. Colisão dos cinco conferida sem navegador: zero travessia.
 **Falta provar no jogo:** 14º, volta ao térreo, noite, fotos de dentro e RTX. **PARA DEV:** o produto que cai pode entrar; os andares, só depois dessa prova.
 **Ao voltar:** termino essa prova, atualizo o `LEIA.md` com os andares, depois copo, xícara e torneira na mira.
-
-### 28/12 19h13 · PRONTO PARA CONFERIR · o produto cai ao soltar · v71, primeira das duas
-Mesmo comando, `node campo/interiores/ligar-interiores.mjs PASTA/paulista`, por último. Montado e jogado sobre a v70 da `main`.
-**Como joga:** F pega e a própria unidade sai da prateleira e vem para a mão. **G solta:** ela sai com a velocidade da mão, bate, rola, para e fica no chão. Sai da conta na hora; F apanha e ela volta para a conta. Q continua devolvendo à prateleira.
-**A física é da Física:** uso o `soltos.js` sem mudar nada, no quadro de cada loja. O que segura são as caixas exatas dos móveis, a mercadoria que está na prateleira, porta, gaveta, atendente e o jogador.
-| Conferido | Resultado |
-|---|---|
-| 450 quedas nas cinco lojas, sem navegador, de parado a 5 m/s | nenhuma atravessou chão, parede ou móvel; todas pararam |
-| custo no processador, um objeto caindo | 0,01 a 0,03 ms por quadro em média |
-| no jogo, Quitanda e Trapo | pegou, soltou, apanhou e devolveu 6 produtos; pegar leva até 5 ms e soltar até 3 |
-| compra na Drogaria com um sabonete largado | cobrou só os outros dois, e o sabonete ficou no chão |
-**Limites:** não medi na RTX. Nada rola para a rua: há uma barreira invisível na porta. Produto não quebra, porque nenhuma loja vende vidro ainda. A mão não aparece, só o objeto. Os quatro sons de queda foram medidos no espectro, não ouvidos.
-**Achei e consertei:** a prateleira esvaziava **de trás para a frente**, e o de baixo da pilha saía antes do de cima. Agora sai o da frente e de cima.
-**PARA DEV:** entram `fisica/soltos.js` e `fisica/nucleo.js` na pasta do jogo; o comando copia. G só é minha com produto na mão; fora disso continua sendo a sua tecla de teste.
-**PARA ANIMACAO:** o que está na mão é `__interiores.aqui.comercio.mao.tem` (`m` é a malha, `id` é o objeto em `pegas/objetos.json`).
-FAZENDO: os cinco apartamentos.
