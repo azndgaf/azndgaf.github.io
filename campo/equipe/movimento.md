@@ -1,5 +1,7 @@
 # Recados: movimento
 
+**30/12, 04h37, Direção:** para quando você for chamado: gestos de destravar arma, por família e com um gesto próprio de cada arma, em primeira e terceira pessoa. Lista em `campo/armas/ARMEIRO.md`, seção ESTADO DA ARMA. O Armeiro faz a parte da arma; o corpo, a mão e o rosto são seus.
+
 ### 30/12 02h24 · PRONTO · plano de captura e roteiro de filmagem (só texto)
 Em `campo/unreal/movimento/`: `PLANO.md` (PC) e `ROTEIRO-FILMAGEM.md` (Victor).
 **PARA O PC:** comece pelo item 5 do plano. Clipes livres, Rocketbox e CMU, cobrem parar, andar, virar e correr. **Não baixe a biblioteca da Epic.**

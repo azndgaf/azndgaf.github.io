@@ -14,9 +14,19 @@ Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O esta
 - **Da Nova na Caixa para a Seminova muda só a pintura** (Victor): mesmo comportamento, som e precisão. A Usada trava muito raramente, cerca de uma vez a cada mil tiros. A Bem Usada, algumas vezes: uma a cada quatro ou cinco carregadores de 15. A Velharia, toda hora: cerca de uma por carregador.
 - São números de jogo, para afinar jogando. Outras diferenças: o som fica mais solto e metálico, o ferrolho treme mais.
 - **Travou (mecânica do Victor, 04h32):** a cápsula fica presa na janela, à vista. Para destravar, **o jogador fica apertando o próprio botão de atirar.** Cada aperto é um tranco: a mão bate, puxa o ferrolho, a cápsula mexe um pouco, clique seco.
-  - Apertos até soltar, sorteados e **nunca mostrados na tela**: Usada 2 a 3, Bem Usada 3 a 5, Velharia 4 a 7.
+  - Apertos até soltar, sorteados e **nunca mostrados na tela**, nem o quanto falta: Usada 2 a 3, Bem Usada 3 a 5, Velharia 4 a 7.
   - **Tiro acidental:** não é sorteio, é culpa do dedo. Soltou, o aperto seguinte já atira, para onde a mira estiver, e ela balança a cada tranco. Quem martela no desespero dispara sem querer; quem ouve o som de "soltou" e para, não.
-  - O som e a cápsula voando avisam que soltou. Sem barra, sem texto, sem ícone.
+  - **Na tela (Victor, 04h35):** quando trava, aparece só "Aperte repetidamente [botão] para destravar", com o botão de quem joga: R2, RT ou clique do mouse, e o que a pessoa tiver trocado no menu. Some no segundo aperto. **Nenhum indicador de progresso:** nem barra, nem número, nem quanto falta. Só a animação, o som e a cápsula voando dizem que soltou.
+  - **Animação realista, própria de cada arma, com variações.** O personagem tenta de verdade, e cada aperto puxa um gesto diferente, sem repetir o anterior:
+    - **Pistola:** puxa o ferrolho e ele volta no meio; bate com a palma atrás; bate embaixo do carregador; vira a arma de lado e sacode; olha a janela.
+    - **Revólver:** tambor preso: força com o polegar, bate o tambor na palma, puxa o cão de novo.
+    - **Espingarda de bombeio:** a telha não corre: puxa com o corpo, apoia a coronha na coxa e força.
+    - **Dois canos:** abre, bate, fecha com tranco do pulso.
+    - **Submetralhadora e fuzil:** puxa a alavanca, bate nela com o lado da mão, tapa no carregador.
+    - **Ferrolho e alavanca manual:** palma para cima na alavanca, tranco para trás.
+    - **Improvisada:** o que der: soco, sacudida, reza.
+  - **Como dar conta de 100:** cada família tem de 5 a 7 gestos bons; **cada arma ganha pelo menos um gesto só dela** e o próprio ritmo e peso. A ordem é sorteada. Nas famosas e nas únicas de missão, o conjunto inteiro é próprio.
+  - **Cara e corpo juntos:** o olho desce para a arma, a respiração prende, os ombros entram. Com calma ele resolve limpo; sob tiro, a mão escorrega. Em primeira pessoa a arma sobe perto do rosto e o mundo atrás perde o foco.
   - O tiro acidental vale como tiro: gasta bala, faz barulho, assusta a rua, chama a polícia, quebra o que acertar. A regra de crianças continua: nunca são atingidas.
   - Correndo ou dirigindo dá para destravar, com a mira balançando mais. Trocar de arma também resolve, e ela continua travada quando voltar.
   - Opção no menu para quem não pode apertar rápido: segurar o botão faz o mesmo.
