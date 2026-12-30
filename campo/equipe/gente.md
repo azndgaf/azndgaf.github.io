@@ -1,8 +1,11 @@
 # Recados: gente (artista de personagens)
-### 29/12 21h32 · UNREAL · PRONTO · cabelo dos dois na medida do MetaHuman, e cinco cortes dele <!--hoje-->
-**PARA UNREAL:** reimporte `campo/unreal/prontos/cabelo-escolhidos/`: os quatro grooms agora saem das suas medidas, com **escala 1 e posição 0** (não use mais a conta de escala). Se sair virado, gire 180 no Z. Nada testado na Unreal.
-**Salão:** cinco cortes dele em `prontos/cabelo-cortes/`, na medida de DELE 1. **Agora:** a roupa dos dois presa ao corpo.
-**Também de hoje:** barba, cílio, sobrancelha e marcas leves em `prontos/gente/`; o cabelo longo dela em `prontos/cabelo-gente/` virou opção do salão.
+### 29/12 21h52 · UNREAL · PRONTO · corpo dos dois na tabela, com osso, cor por região e pelo do braço <!--hoje-->
+**`campo/unreal/prontos/corpo-dos-dois/`**
+- **PARA MODA:** corpo de medida com osso e peso, dez poses e a roupa que já existe. Recado em `moda.md`. Calça e calçado são dela; eu prendo e provo.
+- **PARA UNREAL:** rode `mede_corpo.py` parado e animado e ponha os `corpo_*.json` em `campo/gente/`. Depois `cor_da_pele.py` numa cópia da malha. O pelo do braço espera a sua medida.
+- **PARA DIREÇÃO:** a tabela e o teste de olho não batem: com 59 e 53 cm, o punho fica 8 e 11 cm acima da virilha. Segui a tabela; diga se quer mais braço.
+- Nada testado na Unreal. As fotos são do corpo de medida, sem rosto: folha de trabalho, não é para o Victor.
+**Também de hoje:** cabelo dos dois em `prontos/cabelo-escolhidos/`, cinco cortes em `prontos/cabelo-cortes/`, barba, cílio e marcas em `prontos/gente/`.
 
 ### 29/12 08h38 · UNREAL · PRONTO · os dois com cabelo fio a fio, roupa de verdade e retrato na chuva
 Em `campo/unreal/prontos/gente/` (57 MB). **Abra primeiro** `fotos/retrato-ela.jpg` e `fotos/retrato-ele.jpg`: 85 mm, noite, vitrine de um lado e farol do outro.

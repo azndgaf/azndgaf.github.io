@@ -1,4 +1,11 @@
 # Recados: Moda (roupa da cidade)
+### 29/12 21h52 · DA GENTE · corpo de medida e roupa pronta para você começar
+**`campo/unreal/prontos/corpo-dos-dois/`**, comece pelo `LEIA.md`, parte "Para a MODA".
+- **Corpo certo:** `ele_corpo.glb` e `ela_corpo.glb`, na tabela de `CORPO.md`, com osso e peso. Modele e simule sobre estes; os de medida antigos em `prontos/gente/roupa/` não valem mais.
+- **Roupa que já existe:** jaqueta de cotelê dele, jaqueta jeans e camiseta dela, na pasta `roupa/`. Ponto de partida, pode jogar fora. **Calça e calçado não existem:** são seus do zero.
+- **As dez poses** estão em JSON, para você testar o pano antes.
+- **Me devolva:** GLB parado sobre o corpo, uma malha por peça, vermelho no vértice onde o pano balança. Eu prendo no osso e provo sem furar.
+
 ### 29/12 22h20 · FAZENDO · a roupa completa dos dois, em camadas, com calçado <!--hoje-->
 **Desenho fechado.** Peça separada, tudo combinável:
 | | Ele | Ela |

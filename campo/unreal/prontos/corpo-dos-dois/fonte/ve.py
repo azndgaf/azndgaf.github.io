@@ -1,0 +1,22 @@
+"""python3 ve.py saida.png LARG ALT amostras  cena.npz... ; cena: lista de (V,F,cor) por célula. Render rápido."""
+import bpy,numpy as np,sys,math,cv2,pickle
+from mathutils import Vector
+CE=pickle.load(open(sys.argv[1],'rb'));sai=sys.argv[2];W,H,AM=map(int,sys.argv[3:6]);col=int(sys.argv[6]);im=[];V3=lambda P:np.stack([P[...,0],-P[...,2],P[...,1]],-1)/100
+for ce in CE:
+    bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;lo=np.min([m['V'].min(0) for m in ce['m']],0);hi=np.max([m['V'].max(0) for m in ce['m']],0)
+    for m in ce['m']:
+        me=bpy.data.meshes.new('m');V=V3(m['V']);F=np.asarray(m['F']);k=F.shape[1];me.vertices.add(len(V));me.vertices.foreach_set('co',V.astype('f4').ravel());me.loops.add(F.size);me.loops.foreach_set('vertex_index',F.astype('i4').ravel());me.polygons.add(len(F));me.polygons.foreach_set('loop_start',np.arange(0,F.size,k,dtype='i4'));me.update();me.validate();me.shade_smooth();o=bpy.data.objects.new('m',me);S.collection.objects.link(o);M=bpy.data.materials.new('m');M.use_nodes=True;b=M.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*m['cor'],1);b.inputs['Roughness'].default_value=m.get('rug',.75);me.materials.append(M)
+        if 'vc' in m:
+            a=me.color_attributes.new('vc','FLOAT_COLOR','POINT');a.data.foreach_set('color',np.c_[m['vc'],np.ones(len(V))].astype('f4').ravel());t=M.node_tree;e=t.nodes.new('ShaderNodeAttribute');e.attribute_name='vc';t.links.new(e.outputs[0],b.inputs['Base Color'])
+        if 'uv' in m and 'tex' in m:
+            u=me.uv_layers.new(name='u');u.data.foreach_set('uv',np.asarray(m['uv'],'f4').ravel());t=M.node_tree;i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(m['tex']);t.links.new(i.outputs[0],b.inputs['Base Color'])
+    for h in ce.get('fio',[]):
+        P=h['P'];c=bpy.data.hair_curves.new('h');c.add_curves([P.shape[1]]*len(P));c.points.foreach_set('position',V3(P).astype('f4').ravel());ra=np.repeat(h['r'][:,None],P.shape[1],1)*np.linspace(1,.35,P.shape[1])/100;'radius' in c.attributes or c.attributes.new('radius','FLOAT','POINT');c.attributes['radius'].data.foreach_set('value',ra.astype('f4').ravel());M=bpy.data.materials.new('h');M.use_nodes=True;M.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*h['cor'],1);M.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.4;c.materials.append(M);S.collection.objects.link(bpy.data.objects.new('h',c))
+    m=bpy.data.meshes.new('f');R=9;z0=ce.get('chao',lo[1])/100;m.from_pydata([(-R,-R,z0),(R,-R,z0),(R,R,z0),(-R,R,z0)],[],[(0,1,2,3)]);o=bpy.data.objects.new('f',m);S.collection.objects.link(o);M=bpy.data.materials.new('f');M.use_nodes=True;M.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.35,.35,.36,1);m.materials.append(M);w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.5,.51,.53,1);w.node_tree.nodes['Background'].inputs[1].default_value=.55
+    al=Vector(V3(np.array(ce.get('alvo',(lo+hi)/2))));d=ce.get('dist',4.6);a=math.radians(ce.get('giro',35));el=math.radians(ce.get('elev',6));p=al+Vector((math.sin(a)*math.cos(el),-math.cos(a)*math.cos(el),math.sin(el)))*d
+    def luz(p,e,t): l=bpy.data.lights.new('l','AREA');l.energy=e;l.size=t;o=bpy.data.objects.new('l',l);S.collection.objects.link(o);o.location=p;o.rotation_euler=(al-Vector(p)).to_track_quat('-Z','Y').to_euler()
+    q=Vector((math.cos(a),math.sin(a),0));luz(al+(p-al).normalized()*2.4+Vector((0,0,1.6))-q*1.8,170,1.2);luz(al-(p-al).normalized()*2.2+Vector((0,0,1.6))+q*1.4,70,.8)
+    c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);S.collection.objects.link(co);S.camera=co;co.location=p;co.rotation_euler=(al-p).to_track_quat('-Z','Y').to_euler();c.lens=ce.get('mm',62);c.sensor_width=24;c.sensor_fit='VERTICAL' if H>W else 'HORIZONTAL';c.sensor_height=24
+    r=S.render;r.engine='CYCLES';S.cycles.samples=AM;S.cycles.use_denoising=True;r.resolution_x=W;r.resolution_y=H;S.view_settings.view_transform='AgX';r.filepath='/tmp/ve.png';bpy.ops.render.render(write_still=True);i=cv2.imread('/tmp/ve.png');cv2.putText(i,ce.get('nome','').encode('ascii','ignore').decode(),(10,H-14),0,.55,(235,235,235),1,cv2.LINE_AA);im.append(i)
+while len(im)%col: im.append(im[0]*0+90)
+cv2.imwrite(sai,np.vstack([np.hstack(im[i:i+col]) for i in range(0,len(im),col)]),[1,92] if sai.endswith('jpg') else [])
