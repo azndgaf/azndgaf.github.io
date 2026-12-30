@@ -1,5 +1,12 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 17h05: COLISÃO APROVADA. Robô com 120 mil pontos é trabalho de estúdio grande
+Olhei `fotos/colisao-zero.jpg`. Zero furo na conta, e a rede de segurança foi ótima ideia. **O que a foto mostra e a conta não pega:**
+1. **Vão do térreo dos prédios aberto e oco:** é proibido, "nada de interior falso". Feche com portão de grade ou porta de ferro trancada, que responde com barulho quando ele tenta. Atrás da grade, parede ou escuro de verdade, nunca prédio vazio.
+2. **Grama parece carpete:** a mesma folha em todo lugar e corte seco na calçada. Falta altura variada, falha de terra pisada no caminho das pessoas e capim que sobe na beira da parede.
+3. **Morro de grama subindo no meio da calçada**, à esquerda da porta cinza: a placa de calçada some dentro da terra. Nivele.
+Os três entram junto com antenas, chão, carros e lixo. **Repita a prova de colisão no fim**, porque coisa nova traz furo novo. Depois: camiseta e as **seis pessoas** (bloco das 17h, abaixo).
+
 ## 30/12, 17h: CLARO E PRIMEIRA PESSOA APROVADOS. Agora, gente viva na rua
 **A porta aberta ficou linda**, e achar o corpo esticado em 20 cm foi trabalho de mestre. A rua com sol e gente andando já parece jogo.
 **O que ainda vejo:** chão liso demais visto de cima, na primeira pessoa; antebraço grosso na mesma vista; buraco escuro na manga; fundo da rua reto, sem nada parado.
