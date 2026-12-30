@@ -1,0 +1,398 @@
+[
+ {
+  "arq": "radio/subsolo2/00_id1.opus",
+  "vozes": [
+   "khDw9lXS12bb00ZnFRac"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deep movie-trailer radio station ID voice, powerful, close, punchy] Você caiu no porão de São Paulo."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "id1",
+  "n": 0,
+  "quem": "padrao",
+  "texto": "Você caiu no porão de São Paulo.",
+  "tom": "deep movie-trailer radio station ID voice, powerful, close, punchy",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/01_id2.opus",
+  "vozes": [
+   "khDw9lXS12bb00ZnFRac"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deep movie-trailer radio station ID voice, powerful, close, punchy, shouting] SUBSOLO!"
+   ]
+  ],
+  "ev": "radio",
+  "sit": "id2",
+  "n": 1,
+  "quem": "padrao",
+  "texto": "SUBSOLO!",
+  "tom": "deep movie-trailer radio station ID voice, powerful, close, punchy, shouting",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/02_abre.opus",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "[late night radio DJ on air, smooth, dry humor, confident, moving with the beat] Meia-noite e dezoito na cidade, garoa fina, trânsito nenhum. Quem tá acordado levanta a mão! No volante não, né. Eu sou o Quase Nada, e essa aqui já chega chutando a porta: Portão Enferrujado!"
+   ]
+  ],
+  "ev": "radio",
+  "sit": "abre",
+  "n": 2,
+  "quem": "quase-nada",
+  "texto": "Meia-noite e dezoito na cidade, garoa fina, trânsito nenhum. Quem tá acordado levanta a mão! No volante não, né. Eu sou o Quase Nada, e essa aqui já chega chutando a porta: Portão Enferrujado!",
+  "tom": "late night radio DJ on air, smooth, dry humor, confident, moving with the beat",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/03_para.opus",
+  "vozes": [
+   "khDw9lXS12bb00ZnFRac"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deep movie-trailer radio station ID voice, powerful, close, punchy, then deadpan] A gente não para! ... Exceto pros comerciais."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "para",
+  "n": 3,
+  "quem": "padrao",
+  "texto": "A gente não para! Exceto pros comerciais.",
+  "tom": "deep movie-trailer radio station ID voice, powerful, close, punchy, then deadpan",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/04_ferro.opus",
+  "vozes": [
+   "wTABSOIKENuRDeLiHYDF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[over the top gym radio commercial, screaming with energy] Academia Ferro Velho! Sem espelho! Sem ar-condicionado! Sem desculpa! Primeira semana grátis! ... A segunda você não volta mesmo."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "ferro",
+  "n": 4,
+  "quem": "anuncio",
+  "texto": "Academia Ferro Velho! Sem espelho! Sem ar-condicionado! Sem desculpa! Primeira semana grátis! A segunda você não volta mesmo.",
+  "tom": "over the top gym radio commercial, screaming with energy",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/05_volta.opus",
+  "vozes": [
+   "khDw9lXS12bb00ZnFRac"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deep movie-trailer radio station ID voice, powerful, close, punchy, deadpan] Voltamos. Ninguém sentiu falta."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "volta",
+  "n": 5,
+  "quem": "padrao",
+  "texto": "Voltamos. Ninguém sentiu falta.",
+  "tom": "deep movie-trailer radio station ID voice, powerful, close, punchy, deadpan",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/06_dica.opus",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "[late night radio DJ on air, smooth, dry humor, confident, moving with the beat, laughing a little] Essa é a Freguês Bêbado, dedicada a quem tá procurando a chave desde as dez. Tá no bolso, irmão."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "dica",
+  "n": 6,
+  "quem": "quase-nada",
+  "texto": "Essa é a Freguês Bêbado, dedicada a quem tá procurando a chave desde as dez. Tá no bolso, irmão.",
+  "tom": "late night radio DJ on air, smooth, dry humor, confident, moving with the beat, laughing a little",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/07_news.opus",
+  "vozes": [
+   "J7YJHN3HA03m6jg4lzBk"
+  ],
+  "linhas": [
+   [
+    0,
+    "[serious fast radio news anchor] Subsolo Notícias. Ladrão leva os toca-discos do baile do Capão e devolve no dia seguinte. Deixou um bilhete: faltou o cabo."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "news",
+  "n": 7,
+  "quem": "noticia",
+  "texto": "Subsolo Notícias. Ladrão leva os toca-discos do baile do Capão e devolve no dia seguinte. Deixou um bilhete: faltou o cabo.",
+  "tom": "serious fast radio news anchor",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/08_news2.opus",
+  "vozes": [
+   "J7YJHN3HA03m6jg4lzBk"
+  ],
+  "linhas": [
+   [
+    0,
+    "[serious fast radio news anchor] E a batalha de rima da estação foi suspensa por excesso de ofensa. Volta sábado, com mais."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "news2",
+  "n": 8,
+  "quem": "noticia",
+  "texto": "E a batalha de rima da estação foi suspensa por excesso de ofensa. Volta sábado, com mais.",
+  "tom": "serious fast radio news anchor",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/09_fonte.opus",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "[late night radio DJ on air, smooth, dry humor, confident, moving with the beat, amused] Fonte segura: eu tava lá, apanhando. Segue o som, Lata de Sardinha."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "fonte",
+  "n": 9,
+  "quem": "quase-nada",
+  "texto": "Fonte segura: eu tava lá, apanhando. Segue o som, Lata de Sardinha.",
+  "tom": "late night radio DJ on air, smooth, dry humor, confident, moving with the beat, amused",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/10_grave.opus",
+  "vozes": [
+   "khDw9lXS12bb00ZnFRac"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deep whispered radio ID, very close] Aqui embaixo não pega sinal. ... Pega grave."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "grave",
+  "n": 10,
+  "quem": "padrao",
+  "texto": "Aqui embaixo não pega sinal. Pega grave.",
+  "tom": "deep whispered radio ID, very close",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/11_atende.opus",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "[on air, a phone is ringing, annoyed then answering] Ninguém vai atender? ... Tá bom, eu atendo. Subsolo, boa noite."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "atende",
+  "n": 11,
+  "quem": "quase-nada",
+  "texto": "Ninguém vai atender? Tá bom, eu atendo. Subsolo, boa noite.",
+  "tom": "on air, a phone is ringing, annoyed then answering",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/12_liga1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[on the phone, hungry, in a hurry] Oi! É da pizzaria?"
+   ]
+  ],
+  "ev": "radio",
+  "sit": "liga1",
+  "n": 12,
+  "quem": "ouvinte",
+  "texto": "Oi! É da pizzaria?",
+  "tom": "on the phone, hungry, in a hurry",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/13_radio.opus",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] É da rádio, minha senhora."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "radio",
+  "n": 13,
+  "quem": "quase-nada",
+  "texto": "É da rádio, minha senhora.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/14_liga2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[on the phone, disappointed, then hopeful] Ah... E vocês entregam?"
+   ]
+  ],
+  "ev": "radio",
+  "sit": "liga2",
+  "n": 14,
+  "quem": "ouvinte",
+  "texto": "AhE vocês entregam?",
+  "tom": "on the phone, disappointed, then hopeful",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/15_entrega.opus",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "[late night radio DJ on air, smooth, dry humor, confident, moving with the beat] Entrego agora. Cimento Fresco, borda recheada, saindo!"
+   ]
+  ],
+  "ev": "radio",
+  "sit": "entrega",
+  "n": 15,
+  "quem": "quase-nada",
+  "texto": "Entrego agora. Cimento Fresco, borda recheada, saindo!",
+  "tom": "late night radio DJ on air, smooth, dry humor, confident, moving with the beat",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/16_trinta.opus",
+  "vozes": [
+   "khDw9lXS12bb00ZnFRac"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deep movie-trailer radio station ID voice, powerful, close, punchy] Trinta minutos sem comercial! ... Começando depois deste comercial."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "trinta",
+  "n": 16,
+  "quem": "padrao",
+  "texto": "Trinta minutos sem comercial! Começando depois deste comercial.",
+  "tom": "deep movie-trailer radio station ID voice, powerful, close, punchy",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "radio/subsolo2/17_fecha.opus",
+  "vozes": [
+   "sNOgqySaECh2Vh5sDQNY"
+  ],
+  "linhas": [
+   [
+    0,
+    "[late night radio DJ on air, smooth, dry humor, confident, moving with the beat, warm] Meia-noite e trinta. Vou ali tomar um café e já volto com estreia. Fica com a Marquise, e não aceita carona de desconhecido. Nem de conhecido."
+   ]
+  ],
+  "ev": "radio",
+  "sit": "fecha",
+  "n": 17,
+  "quem": "quase-nada",
+  "texto": "Meia-noite e trinta. Vou ali tomar um café e já volto com estreia. Fica com a Marquise, e não aceita carona de desconhecido. Nem de conhecido.",
+  "tom": "late night radio DJ on air, smooth, dry humor, confident, moving with the beat, warm",
+  "ajuste": {
+   "stability": 0.28,
+   "similarity_boost": 0.75
+  }
+ }
+]

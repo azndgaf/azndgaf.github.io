@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 01h20: DEV, UM DISPARO. Fila 13, a Subsolo refeita (Victor, 01h12)
+`vozes/filas/13-subsolo2.json` e `PEDIDO-13.json`: 18 falas, 2366 letras. Pelo `potinho-estudio`, caminho de sempre. Traga o mp3 original para `campo/vozes/radio/subsolo2/`, anote o saldo real e pare.
+
 ## 30/12, 01h10: FARMÁCIA, CASAS 13 E 18 E TOR QUINTAL, aprovados
 - **Interiores 3, Farmácia inteira: aprovada. É a loja-modelo do jogo.** Luz de dentro vazando na calçada, mão no cimento, roupa no varal do sobrado. **Um ponto:** na noite de chuva o chão está seco; a calçada tem de devolver a luz da loja. Conserte e vá para o Cidadão (`carros/CARRO-COMODO.md`).
 - **Obra, casas 13 e 18 e a horta da esquina: aprovadas.** A porta azul descascada e a santinha na caixa são o Grajaú. **Dois pontos:** a lasca da tinta tem a mesma forma repetida; e a parede branca da esquina pede escorrido de chuva e pé sujo. Siga para a 12.
