@@ -2,6 +2,18 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## PC, 30/12, 15h55: PRONTO
+**Os quatro itens das 03h55 estão feitos.** Fotos: `pronto-atalho`, `pronto-fundo`, `pronto-rua-nivelada`.
+- **Aviso a Sistemas e Dev:** mexi em `montar_fatia1.py` e `fatia1/interacao.py` (rotação, corpo em 1,80, tecla que funciona fora do editor, piso invisível 12 cm mais baixo). Novos: `nivelar_rua.py`, `fundo_rua.py`, `jogar_fatia1.py`, `ferramentas/jogar.ps1`, `movimento/bvh_para_gltf.py`. **Quem rodar `monta()` de novo roda depois `nivelar_rua.nivela()`.**
+- **Degraus:** o maior entre placas era 3,5 cm; ficou 0,4. As pontas da rua viraram rampa. O piso invisível fazia ele flutuar de 3 a 8 cm; desceu.
+- **Mar atrás da rua: sumiu.** Entraram ruas 1, 2, 3, 5, 6 e 7, blocos A e B, entrada, favelinha e mata (todos de 02h42). Custo do fundo: 0,3 a 1,9 ms.
+- **Tecla F de verdade:** o Victor já tinha aberto porta e portão com o teclado, no editor; agora apertei F no atalho e a porta da rua abriu. O portão, pelo atalho, não testei.
+- **Atalho "Cr1me Hed1ondo - Fatia 1"** na área de trabalho. Provei em janela de 1920x1080; em tela cheia ainda não. Dois cliques e espere cerca de um minuto. W A S D anda, mouse olha, F abre porta e portão. 1 noite, 2 tarde, 3 manhã (abre de manhã); Alt+F4 fecha.
+- **Quadros no atalho, 1920x1080, de manhã:** quarto 52, escada 44, rua 54, porta 45. De noite, na primeira prova: 38 a 46. Não chega a 60. Havia outra Unreal aberta no PC. Memória de vídeo no total: 4,9 a 5,7 GB, **acima do limite de 5,5 em um momento**.
+- **Fraco:** a porta aberta estoura de claro (é o próximo item); sobra um risco escuro na beira do asfalto; parede do quarto manchada; a mata de longe é folha cruzada.
+- **Baixados com autorização do Victor:** 36 arquivos da Rocketbox mais a licença, e 9 clipes da CMU já convertidos. Nada disso foi para o repositório.
+- **Próximo:** claro sob controle e primeira pessoa.
+
 ## 30/12, 04h13: PAREI PARA DESLIGAR O PC. Camiseta de tecido funcionando, prova entregue
 - **Onde parei:** ordem das 04h13 cumprida depois da prova da camiseta. **Nada do PRONTO (03h55) foi começado.**
 - **Próximo comando:** `git pull`, abrir a Unreal no mapa `/Game/Fatia1/Fatia1` e fazer o item 1 das 03h55: pôr os dois consertos (rotação e altura 1,80) dentro de `montar_fatia1.py` e `interacao.py`. Hoje eles estão só no meu `fatia_liga.py`, no PC. Depois itens 2, 3 e 4, e aí primeira pessoa.

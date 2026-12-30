@@ -134,7 +134,7 @@ class Partida:
     def acha(s):
         for a in unreal.GameplayStatics.get_all_actors_of_class(s.w, unreal.Actor):
             for t in I.tags(a):
-                if t.startswith(MV): id, n = t[len(MV):].split(':'); m = next(x for x in s.g.moveis if x.id == id); l = a.get_actor_location(); q = a.get_actor_quat(); s.pecas.append((a, m, m.folhas[int(n)], (l.x, l.y, l.z), (q.x, q.y, q.z, q.w)))
+                if t.startswith(MV): id, n = t[len(MV):].split(':'); m = next(x for x in s.g.moveis if x.id == id); l = a.get_actor_location(); q = a.get_actor_transform().rotation; s.pecas.append((a, m, m.folhas[int(n)], (l.x, l.y, l.z), (q.x, q.y, q.z, q.w)))
                 elif t.startswith(LU): s.luzes[t[len(LU):]] = a.get_component_by_class(unreal.LocalLightComponent)
                 elif t == BO: s.bola = a
         s.poe_tudo(True); return s
@@ -153,12 +153,23 @@ class Partida:
         if e != (0., 0.): v = I.ue(gira(s.E.q, (e[0], 0, e[1]))); p.add_movement_input(unreal.Vector(*v), .6, True)
         if s.bola: s.bola.set_actor_hidden_in_game(not al); al and s.bola.set_actor_location(unreal.Vector(*s.E.ue(al[2])), False, True)
         for ev in s.g.le(): unreal.log('fatia1: %s %s' % (ev[0], ev[1]))
-def tecla(n): k = unreal.Key(); k.set_editor_property('key_name', n); return k
+def tecla(n): k = unreal.Key(); k.import_text(n); return k      # set_editor_property('key_name') só funciona dentro do editor
 TECLAS = []; PARTIDA = None; GANCHO = None; ERROS = 0
+def mundo_do_jogo():                                     # no editor, o mundo do Play; no jogo aberto pelo atalho (-game) não há editor: procura o mundo que tem jogador
+    try: return unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
+    except Exception: pass
+    if PARTIDA is not None:
+        try:
+            if unreal.GameplayStatics.get_player_pawn(PARTIDA.w, 0): return PARTIDA.w
+        except Exception: pass
+    for w in unreal.ObjectIterator(unreal.World):
+        try:
+            if unreal.GameplayStatics.get_player_pawn(w, 0): return w
+        except Exception: pass
 def tique(dt):
     global PARTIDA, ERROS
     try:
-        w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
+        w = mundo_do_jogo()
         if not w: PARTIDA = None; return
         if PARTIDA is None or PARTIDA.w != w:
             if not unreal.GameplayStatics.get_player_pawn(w, 0): return

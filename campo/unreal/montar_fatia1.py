@@ -89,7 +89,7 @@ def caixas():                                            # as outras, simples e 
     P, FORA, DENTRO = planta(); r = []
     for no, n in FILEIRA.items():
         if n != 14: r.append(('casa_%d' % n, P[no]*Lugar((1.85, 2.75, -4.15 if n != 16 else -4.5)), (1.85, 2.75, 4.15 if n != 16 else 3.8)))      # a porta da 16 fica aberta: a caixa começa 70 cm para dentro
-    r.append(('piso_de_seguranca_rua', FORA*Lugar((5.3, -.13, 3.3)), (13.2, .1, 3.35))); r.append(('piso_de_seguranca_canto', FORA*Lugar((-5.8, -.13, -4.15)), (2.05, .1, 4.15)))
+    r.append(('piso_de_seguranca_rua', FORA*Lugar((5.3, -.25, 3.3)), (13.2, .1, 3.35))); r.append(('piso_de_seguranca_canto', FORA*Lugar((-5.8, -.25, -4.15)), (2.05, .1, 4.15)))
     g = I.Gltf(arq_de(BASE, 'colisao')); velho = P[LOTE_VELHO]
     for no, o in g.nos.items():
         h = next((h for h in list(FILEIRA)+[LOTE_VELHO] if h in no), None)
@@ -580,11 +580,11 @@ def interage(v, feito):
     jogar()
 class Partida(X.Partida):
     def acha(s):
-        super().acha(); G = unreal.GameplayStatics; s.fino = False; s.antes = set(); s.brilho = []; s.helice = []; s.quem = {}; s.vi = {}; s.trava = {}; s.col = EAL().load_asset(JOGO+'/Mat/MPC_Fatia1')
+        super().acha(); G = unreal.GameplayStatics; s.fino = False; s.antes = set(); s.brilho = []; s.helice = []; s.quem = {}; s.vi = {}; s.trava = {}; s.col = unreal.load_asset(JOGO+'/Mat/MPC_Fatia1')
         for a in G.get_all_actors_of_class(s.w, unreal.Actor):
             t = I.tags(a); n = I.tag(a, 'F1_brilho:'); k = I.tag(a, I.K)
             if n: c = comp(a); s.brilho.append((n, [c.create_dynamic_material_instance(i) for i in range(c.get_num_materials()) if 'aceso' in c.get_material(i).get_name()]))
-            if 'F1_helice' in t: l = a.get_actor_location(); q = a.get_actor_quat(); s.helice.append((a, (q.x, q.y, q.z, q.w)))
+            if 'F1_helice' in t: l = a.get_actor_location(); q = a.get_actor_transform().rotation; s.helice.append((a, (q.x, q.y, q.z, q.w)))
             if k and I.T+TRECHO in t: s.quem[k] = a
         h = next((p for p in le('palmeiral', 'casa.json')['portas'] if p['objeto'] == 'helice'), None); s.eixo = I.ue(h['eixo']) if h else (0, 0, 1); s.rpm = h['gira_rpm'] if h else 0; s.g360 = 0.
         s.tecla = [X.tecla(n) for n in ('One', 'Two', 'Three')]; s.quem and aplica_luz(LUZ, s.quem, s.w, s.col); return s
@@ -595,6 +595,7 @@ class Partida(X.Partida):
             s.fino = True
             for c in p.get_components_by_class(unreal.CapsuleComponent):
                 r = c.get_unscaled_capsule_radius()
+                if c.get_unscaled_capsule_half_height() > 90: c.set_capsule_half_height(90.)      # a escada e a laje são para 1,80 m; o corpo do projeto tinha 1,92
                 if r > LARGURA*100: c.set_capsule_radius(LARGURA*100); unreal.log('fatia1: corpo do jogador de %.0f para %.0f cm de raio, só no Play deste mapa' % (r, LARGURA*100))
         super().passo(dt)
         for a, m, *_ in s.pecas:                         # fechada, segura; saiu do batente, deixa passar. Quem não deixa a folha entrar no corpo é a regra de Sistemas
