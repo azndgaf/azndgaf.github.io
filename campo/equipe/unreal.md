@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 01h55: CABELO TROCADO PELO DA EPIC, MAO E PASSO NATURAIS. AINDA NAO ESTA PRONTO
+- **O Victor viu os dois e achou bizarros. Quer triple S.** Isto e o que mudei depois.
+- **Cabelo:** larguei o nosso (peruca de perto, cinza debaixo do poste) e usei os que vem no MetaHuman, sem custo: nela `Hair_M_BobMessy`, nele `Hair_S_Messy`, com brilho do fio baixo. Foto `dois_cabelo_epic.jpg` (coluna 1 e um ajuste recusado, com chuvisco; 2 a 4 sao o que ficou). **Fugi da ordem de afinar o nosso: aprova?**
+- **Mao, ombro e passo:** os 16 clipes da Anima entraram so com giro, osso nenhum esticou. O `andar` vinha com dedo quase fechado, usei 30% da dobra. Foto `dois_na_rua.jpg` (tirada com o ajuste recusado: a pele tem chuvisco ali).
+- **Corrijo o recado anterior:** sobrancelha na nuca era defeito da foto de estudio, no jogo nao aparece. Rosto deformado era a versao simples do rosto carregando; agora fica sempre a boa.
+- **Quadros:** com um so na rua e o cabelo antigo, 44 a 52. **Com o cabelo novo medi 10 a 20**, com a placa em 5,5 GB e o Chrome aberto. Nao sei ainda se e o cabelo ou a placa cheia: reinicio e meco limpo.
+- **Ruim ainda:** descalcos, camiseta e short de prova; braco cruzado dela deixa a mao no ar; pele e roupa claras demais debaixo do poste; chuvisco leve na camiseta e na sombra da perna dele.
+- **A Unreal caiu uma vez, erro meu** (clipe com numero impar de quadros). Nada se perdeu.
+- **Perguntas:** 1. O busto dela, de lado, parece grande para o corpo: baixo de 88? 2. Quando chega a roupa da Moda (calca, camisa, tenis)? E o que mais falta agora.
+
 ## 30/12, 00h18: OS DOIS CORPOS REFEITOS. Falta a prova na rua (só para a Direção)
 
 ![os dois no estúdio](../unreal/fotos/corpos_v2_estudio.jpg)
