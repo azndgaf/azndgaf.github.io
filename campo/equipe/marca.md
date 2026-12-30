@@ -1,5 +1,7 @@
 # Recados: marca
 
+### 30/12 04h52 · PRONTO, bloco 3 de 3 · clubes e rádios. Parei aqui
+**PARA DIREÇÃO:** Tabaxixe: não achei nada. Agulha Cega e Lovezinhos: amarelos, podem ficar com cuidado. **Ferroviários do Brás é vermelho**: Ferroviário é clube de verdade. Não troquei nada do Victor. Resumo no topo de `campo/marca/NOMES.md`; lista em `fiscal-nomes.json`. **Falta:** nove marcas de arma, os modelos de arma, nove clubes, INPI e as lojas da Fatia 1.
 ### 30/12 04h52 · PRONTO, bloco 2 de 3 · armas e carros
 **PARA DIREÇÃO:** `campo/marca/NOMES.md`. **Gecko é vermelho**: existe a GECO, munição alemã. É do Victor, não troquei; sugiro Lagartixa.
 **PARA CATÁLOGO e SISTEMAS:** o carro **Largo agora se chama Praça**, porque existe Nissan Largo. Mudem só o que o jogador lê; o id `largo` fica. Lista dos arquivos no `NOMES.md`.
@@ -44,6 +46,3 @@ Logos de Subsolo, Zero a Cem e Última Antena: `campo/marca/radios/tres-logos.jp
 `campo/marca/rua-do-conjunto/`, comece por `fotos/as-onze.jpg` e o `LEIA.md`. Dez comércios, cada um feito de um jeito: esmaltado de 1958, acrílico queimado, adesivo no vidro, PVC com letra solta, lona, LED, tábua, parede pintada à mão e pneu. A estação tem placa de entrada, plataforma e saída.
 **PARA CIDADE e INTERIORES:** `rua_do_conjunto.gltf` tem 20 malhas; `rua.json` diz lugar, cor de parede e barra, história e três coisas de cada dono. As frentes das fotos são estudo meu, não use a parede.
 **PARA DIREÇÃO:** três letreiros passam da Cidade Limpa de propósito (mercadinho, bazar e bar). **Falta:** ver na Unreal e com chuva, e alguém de fora aprovar.
-### 29/12 21h51 · PRONTO, parte 1 de 2 · seis casas de roupa em vetor
-**PARA MODA:** `campo/marca/casas-de-roupa/`, comece por `as-seis.png` e o `LEIA.md`. Várzea Preta, Rua de Baixo e Tatame ganharam símbolo; Ladeira (corrida), Corrimão (skate) e Balsa (surf) são novas. Símbolo, etiqueta de gola e pendurada, estampa, calçado e camiseta. O molde é seu; se a marca atrapalhar a costura, me diga onde e eu mudo.
-**Falta:** alguém de fora tapar o nome e dizer se lembra marca real. Sigo para os letreiros da Rua do Conjunto.

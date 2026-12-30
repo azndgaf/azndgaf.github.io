@@ -1,6 +1,8 @@
 # Nomes: o fiscal (Diretor de marcas)
 
 ## Resumo de 30/12
+**93 nomes na lista: 3 vermelhos** (Palmeiral, Gecko e Ferroviários do Brás, à espera do Victor), **8 amarelos, 64 verdes, 18 sem busca.** O quarto vermelho, o carro Largo, já virou Praça. Lista completa em `fiscal-nomes.json`.
+Foi busca comum na web. **INPI: não consultado.** Sugestão sem busca está marcada na lista e passa por aqui antes de entrar. Faltam as lojas da Fatia 1 e o resto.
 
 ### 1. Conjunto e estação: o Victor escolhe
 Soa como Conjunto X e Estação X. Uma busca na web por nome, INPI não consultado.
@@ -32,7 +34,18 @@ Soa como Conjunto X e Estação X. Uma busca na web por nome, INPI não consulta
 **Artes e textos do Largo para refazer:** `marca/placas/largo.svg` (minha); `carros/catalogo/carros.json`, `LEIA.md` e `FONTES.md` (Catálogo); `economia/precos.json` (Sistemas); `menu/index.html` e `cidade/mundo/index.html`. O id `largo` fica.
 **Não pesquisado:** nove marcas de arma e os cerca de 140 nomes de modelo de arma. Os outros 47 carros têm só a conferência antiga, na base brasileira; o Largo passou por ela, então carro de fora ainda pode aparecer.
 
-<!--3-->
+### 3. Clubes e rádios (o Victor decide; não troquei nada)
+| Nota | Nome | O que a busca deu | Sugestão |
+|---|---|---|---|
+| **Vermelho** | **Ferroviários do Brás** | Ferroviário é clube profissional em Fortaleza, e há outros pelo país | Trilho do Brás; o apelido já é o Trilho |
+| Amarelo | Agulha Cega | não achei igual; existe a Rádio Agulha, em Porto Alegre | pode ficar, sempre com o nome inteiro |
+| Amarelo | Lovezinhos | Lovezinho é música conhecida; não achei rádio | pode ficar, sem nada que lembre a música |
+| Amarelo | Zero a Cem | 0 a 100, podcast de carro | pode ficar, sempre por extenso |
+| Amarelo | Teto Baixo | Teto Preto, grupo de São Paulo | pode ficar, sem preto e branco |
+
+**Tabaxixe: não achei nada.** Também não achei nada nas outras dez rádios.
+**Clubes que faltam:** sete só entraram numa busca com vários nomes juntos, que vale pouco; Cortinas e Tecelão não foram pesquisados.
+
 
 ---
 

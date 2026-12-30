@@ -606,6 +606,211 @@
    "quem_decide": "Marca",
    "achei": "existe Cx4 Storm, da Beretta, que é o alvo da piada; tempestade é a tradução",
    "sugestao": "Nonna Bronca (não pesquisada)"
+  },
+  {
+   "id": "clube-cortinas",
+   "nome": "Cortinas",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "clube-coqueiros",
+   "nome": "Coqueiros",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+  },
+  {
+   "id": "clube-colegial",
+   "nome": "Colegial",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+  },
+  {
+   "id": "clube-estivadores",
+   "nome": "Estivadores",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+  },
+  {
+   "id": "clube-caravela",
+   "nome": "Caravela",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+  },
+  {
+   "id": "clube-tecelao",
+   "nome": "Tecelão",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "ainda não pesquisado"
+  },
+  {
+   "id": "ferroviarios",
+   "nome": "Ferroviários do Brás",
+   "ramo": "clube",
+   "nota": "vermelho",
+   "quem_decide": "Victor",
+   "achei": "Ferroviário é clube profissional em Fortaleza, e há outros com o nome em mais estados",
+   "sugestao": "Trilho do Brás (não pesquisada); o apelido já é o Trilho"
+  },
+  {
+   "id": "clube-bondinho",
+   "nome": "Bondinho",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+  },
+  {
+   "id": "clube-garimpo",
+   "nome": "Garimpo",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+  },
+  {
+   "id": "clube-coxilha",
+   "nome": "Coxilha",
+   "ramo": "clube",
+   "nota": "sem_busca",
+   "quem_decide": "Victor",
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+  },
+  {
+   "id": "radio-tabaxixe",
+   "nome": "Tabaxixe",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-agulha-cega",
+   "nome": "Agulha Cega",
+   "ramo": "rádio",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "não achei igual; existe a Rádio Agulha, rádio web de Porto Alegre",
+   "sugestao": "usar sempre o nome inteiro"
+  },
+  {
+   "id": "radio-lovezinhos",
+   "nome": "Lovezinhos",
+   "ramo": "rádio",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "Lovezinho é música brasileira conhecida; não achei rádio com o nome",
+   "sugestao": "pode ficar, sem citar letra, melodia, dança ou capa"
+  },
+  {
+   "id": "radio-zero-a-cem",
+   "nome": "Zero a Cem",
+   "ramo": "rádio",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "0 a 100, podcast de carro do Acelerados",
+   "sugestao": "sempre por extenso"
+  },
+  {
+   "id": "radio-teto-baixo",
+   "nome": "Teto Baixo",
+   "ramo": "rádio",
+   "nota": "amarelo",
+   "quem_decide": "Victor",
+   "achei": "Teto Preto, grupo de música eletrônica de São Paulo",
+   "sugestao": "sem preto e branco"
+  },
+  {
+   "id": "radio-grave-011",
+   "nome": "Grave 011",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-passaporte-falso",
+   "nome": "Passaporte Falso",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-sudor",
+   "nome": "Sudor",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-sem-pressa",
+   "nome": "Sem Pressa",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-3h15",
+   "nome": "3h15",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-matadouro-666",
+   "nome": "Matadouro 666",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-luto-fechado",
+   "nome": "Luto Fechado",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-franja",
+   "nome": "Franja",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-boato-fm",
+   "nome": "Boato FM",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
+  },
+  {
+   "id": "radio-ultima-antena",
+   "nome": "Última Antena",
+   "ramo": "rádio",
+   "nota": "verde",
+   "quem_decide": "Victor",
+   "achei": "não achei nada com o nome"
   }
  ]
 }
