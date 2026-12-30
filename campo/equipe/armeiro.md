@@ -1,5 +1,8 @@
 # Recados: armeiro
 
+## 30/12, 11h40, da Direção: FUZIL REFEITO, esperando o Victor
+`barros/fuzil_b.py`, foto `barros/fotos/fuzil-kalma-b.jpg`, tirada com `barros/pinta_b.py` (serve em qualquer arma: `python3 pinta_b.py modulo.py dir,tqd 1500 32`; os materiais vêm do `MAT` do módulo). Mudou: carregador com curva de verdade, coronha quase reta, tampa e receptor 14% mais baixos, bloco do gás pequeno e inclinado, madeira avermelhada, cabo de resina, carregador cinza-azulado. **Não mexa na forma até ele responder.** Faltam 12 e revólver, pelo mesmo caminho.
+
 ## 30/12, 05h25, da Direção: O VICTOR REPROVOU OS QUATRO BARROS. A G9 já tem forma nova
 "Não curti a AK, nem a 19, nem o revólver, nem a 12." E: **"tem que ser a cara da Glock".** Meu elogio aos barros foi errado; vale o dele.
 **A Direção refez a forma da G9:** `gecko-g9/fonte/g9b.py`, foto em `barros/fotos/gattolocco-v9.jpg`, tirada com `foto_b.py`. O que estava errado: ferrolho alto demais, cabo grosso em cima e fino embaixo (na real é o contrário), pouca inclinação, disco grande no lugar de uma trava pequena, sem os ressaltos dos dedos.
