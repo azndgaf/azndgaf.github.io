@@ -21,9 +21,17 @@ Pedido do Victor, 29/12, 21h37: "melhorar muito mesmo a qualidade, e acho que co
 Na calçada: churrasquinho, banca, ponto de moto, gente esperando ônibus.
 A Teotônio, no fim da rua, é o choque: larga, barulhenta, ônibus, letreiro grande. A esquina das duas é a foto do bairro.
 
-**3. A biqueira, mais para trás do conjunto.** Fora dos muros, depois de um portão de ferro, numa viela que **só existe no nosso mapa**. É lugar de tensão, não vitrine: sofá velho debaixo de um telheiro, lâmpada só, cachorro, rádio, um olheiro que assobia, silêncio quando você entra. O jogador é **notado** antes de chegar: passa reto, conversa, deve favor, arruma encrenca.
+**3. A biqueira, mais para trás do conjunto.** Fora dos muros, no fim da viela da favelinha, que **só existe no nosso mapa**. É lugar de tensão, não vitrine: sofá velho debaixo de um telheiro, lâmpada só, cachorro, rádio, um olheiro que assobia, silêncio quando você entra. O jogador é **notado** antes de chegar: passa reto, conversa, deve favor, arruma encrenca.
 **Nunca:** nome ou símbolo de facção, preço, quantidade, modo de fazer ou de vender, criança por perto, cor de pele ou sotaque marcando quem é do crime. Quem mora no conjunto tem opinião, e quase todo mundo só quer dormir. A volta por trás é escolha do jogador; a vida do bairro acontece na rua da frente.
 Quem faz: Obra (lugar), Luz (uma lâmpada e o resto escuro), Som (o silêncio), Sistemas (ser notado), por último, depois da rua.
+
+**4. Do Victor, 21h47** (a planta já mudou):
+- **Duas saídas.** Portaria dos blocos A, na Rua do Conjunto, a principal; portaria das casas, a leste, que dá no campo. São dois jeitos de sair de casa e dois climas: uma cai no comércio, a outra na várzea.
+- **ADM** ao lado da portaria principal: balcão com vidro, quadro de aviso, claviculário, câmera de quatro imagens com uma sempre sem sinal, livro de ocorrência, caixa de encomenda até o teto, café na térmica, mural com multa de barulho. **Entra de verdade.** Interiores 2, depois do sobrado.
+- **Seguranças do conjunto:** camisa azul e calça preta, rádio na mão, **sem arma nenhuma**. Seis pessoas, dois por turno em cada portaria, uma faz ronda de bicicleta à noite. Conhecem todo mundo, abrem a cancela para quem mora, anotam a placa de quem não mora, chamam a polícia e não correm atrás de ninguém. Emblema nosso, sem copiar empresa. Gente (rostos), Moda (uniforme gasto de verdade), Vozes (uma frase para cada hora), Sistemas (reconhecer morador).
+- **Campo, favelinha e biqueira são um lugar só, ligado.** Campo de várzea na frente, com trave torta, arquibancada de tábua e refletor que falha; depois a favelinha, umas 90 casas pequenas em volta de uma viela que sobe torcendo; **a biqueira na ponta mais longe do campo**. São uns 130 metros de viela entre um e outro, e o clima muda no caminho.
+- **A favelinha é casa de gente:** tijolo, madeira e telha, gato de luz, antena, vaso, varal, som, porta aberta, cachorro dormindo no meio da passagem, uma vendinha na janela, uma laje com festa. Dois moradores com história antes de qualquer figura do crime. Doze casas à mão e peças trocáveis para o resto; duas em que se entra.
+- **Criança joga bola no campo e não passa da metade da viela.** Nunca perto da biqueira, nunca alvo.
 
 ## Os quatro trechos, nesta ordem
 **G1. O Conjunto Palmeiral inteiro.** Portaria com porteiro que conhece todo mundo e cancela que empena; os sobrados geminados (já temos frente, sala e quarto); três blocos de quatro andares, quatro donos por escada; pátio, quadra com tabela torta, parquinho, caixa-d'água, bicicletário, lixeira, varal, horta de pneu, vaga pintada à mão, gato que é de todos. **Dá para andar em tudo e entrar em pelo menos seis casas.**

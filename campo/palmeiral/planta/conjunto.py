@@ -16,6 +16,7 @@ ruas={ # nome: (linha, largura)
  'Rua da Escola':([(76,90),(134,82),(206,84)],7),
  'Rua dos Blocos':([(76,90),(72,60),(68,0),(70,-14)],6),
  'Rua do Meio':([(130,86),(116,130),(106,170),(98,206)],6),
+ 'Rua do Campo':([(206,104),(246,103)],7),
  'Volta de Cima':([(98,206),(60,206),(14,206),(8,215),(18,262),(38,306),(74,326),(148,326),(204,120),(206,84)],6),
 }
 def fileiras(area,ang,L,D,passo,meta,folga=0.0):
@@ -31,15 +32,25 @@ rb=[LineString(l).buffer(w/2+1.0) for l,w in ruas.values()]
 livre=lambda g:not any(g.intersects(r) for r in rb)
 sob=[g for g in fileiras(casas,14,3.7,8.3,(18.1,-1.4),0) if livre(g)]
 bl=lambda a,ang:[g for g in fileiras(a,ang,19,9.5,(17.5,0),0,3.5) if livre(g)]
-bB=bl(B,-9); bA=bl(A1,-9)+bl(A2,-9)
+bB=bl(B,-9); adm=rotate(box(0,62,20,76),-9); bA=[g for g in bl(A1,-9)+bl(A2,-9) if not g.intersects(adm.buffer(2))]
+# favelinha: casas pequenas e tortas em volta de uma viela que vai do campo ate a biqueira
+viela=LineString([(258,140),(250,158),(268,178),(256,200),(276,222),(268,246),(284,268)])
+atalho=[LineString([(268,178),(296,184)]),LineString([(256,200),(226,206)]),LineString([(276,222),(300,232)]),LineString([(250,158),(222,164)])]
+morro=Polygon([(214,148),(304,146),(316,250),(300,262),(252,262),(222,240)])
+fav=[]
+for _ in range(9000):
+    w,h=random.uniform(4,7.5),random.uniform(5,9); x,y=random.uniform(212,316),random.uniform(144,264)
+    g=rotate(box(x-w/2,y-h/2,x+w/2,y+h/2),random.choice([0,90])+random.gauss(8,9))
+    if morro.contains(g) and g.distance(viela)>1.1 and all(g.distance(a)>.8 for a in atalho) and all(g.distance(o)>.35 for o in fav): fav.append(g)
+
 dele=min(sob,key=lambda g:g.centroid.distance(Point(118,176)))
-print(len(sob),'sobrados',len(bB),'blocos B',len(bA),'blocos A')
-f,ax=plt.subplots(figsize=(17,12),dpi=130); f.patch.set_facecolor('#12151b'); ax.set_facecolor('#12151b')
+print(len(fav),'casas na favelinha',len(sob),'sobrados',len(bB),'blocos B',len(bA),'blocos A')
+f,ax=plt.subplots(figsize=(18.5,12),dpi=130); f.patch.set_facecolor('#12151b'); ax.set_facecolor('#12151b')
 def pg(g,**k): ax.add_patch(P(list(g.exterior.coords),closed=True,**k))
 for a,c in ((casas,'#1d2430'),(B,'#262021'),(A1,'#262021'),(A2,'#262021')): pg(a.buffer(2),fc=c,ec='#3b4452',lw=1)
-ocup=[g.buffer(1.5) for g in sob+bB+bA]+rb
+ocup=[g.buffer(1.5) for g in sob+bB+bA+[adm]]+rb
 mata=[Polygon([(-120,-70),(-10,-72),(30,0),(-16,36),(-20,72),(-120,68)]),Polygon([(-112,128),(-22,128),(4,208),(20,262),(-60,345),(-116,345)]),
-      Polygon([(156,-70),(284,-70),(284,88),(212,72),(150,70),(160,20)]),Polygon([(214,150),(284,150),(284,240),(226,250)]),
+      Polygon([(156,-70),(345,-70),(345,84),(212,72),(150,70),(160,20)]),Polygon([(210,262),(262,268),(258,345),(176,345)]),Polygon([(312,150),(345,150),(345,345),(306,345),(318,262)]),
       Polygon([(-330,130),(-262,130),(-196,345),(-330,345)]),Polygon([(-330,-75),(-300,-75),(-262,60),(-262,120),(-330,120)]),Polygon([(-245,-75),(-190,-75),(-184,60),(-216,70)])]
 def copa(a,n,r0,r1,ver):
     x0,y0,x1,y1=a.bounds
@@ -75,18 +86,23 @@ def t(x,y,s,c='#e9edf3',fs=13,**k): ax.text(x,y,s,color=c,fontsize=fs,ha=k.pop('
 bx=dict(boxstyle='round,pad=.35',fc='#12151bdd',ec='none')
 t(92,268,'CASAS',fs=20,weight='bold',bbox=bx); t(52,152,'BLOCOS B',fs=18,weight='bold',bbox=bx)
 t(30,42,'BLOCOS A',fs=15,weight='bold',bbox=bx); t(112,36,'BLOCOS A',fs=15,weight='bold',bbox=bx)
-c=dele.centroid; ax.annotate('a casa dele',(c.x,c.y),(224,186),color='#ffd35a',fontsize=13,arrowprops=dict(arrowstyle='-',color='#ffd35a'),zorder=11,va='center')
-pg(box(-14,90,-9,106),fc='#ffd35a',ec='none',zorder=7); t(-8,72,'portaria',c='#ffd35a',fs=11)
+c=dele.centroid; t(c.x+5,c.y+1,'a casa dele',c='#ffd35a',fs=12,ha='left',bbox=bx)
+pg(box(-14,90,-9,106),fc='#ffd35a',ec='none',zorder=7); t(-13,125,'portaria\ndos blocos A',c='#ffd35a',fs=11,bbox=bx)
 pg(box(-168,18,-146,84),fc='#3f9c8b',ec='none',zorder=5); t(-157,51,'ESTAÇÃO',fs=11,rotation=85,weight='bold')
 pg(box(-160,84,-148,100),fc='#3f9c8b',ec='none',zorder=5)
 t(-206,196,'AVENIDA TEOTÔNIO',fs=13,weight='bold',rotation=72.5,bbox=bx)
 t(-79,97.5,'RUA DO CONJUNTO',fs=9,rotation=4.4)
-pg(Polygon([(222,262),(256,254),(266,300),(232,308)]),fc='#4a2f33',ec='#8a4a50',lw=1.2,zorder=4)
-rua([(182,214),(218,258),(236,280)],2.6,'#4a2f33',3); t(244,281,'viela\ndos fundos',fs=10,c='#e2a9ad')
-pg(box(214,100,266,138),fc='#31543a',ec='#5b8a66',zorder=4); t(240,119,'campo',fs=11,c='#bfe0c6')
-ax.plot([190,240],[-30,-30],color='#e9edf3',lw=3); t(215,-22,'50 metros',fs=11)
-ax.set_xlim(-335,285); ax.set_ylim(-75,350); ax.set_aspect('equal'); ax.axis('off')
+pg(adm,fc='#5fa8d8',ec='#cfe6f5',lw=1,zorder=5); c2=adm.centroid; t(c2.x,c2.y,'ADM',fs=9.5,c='#0d1b26',weight='bold')
+pg(box(203,99,208,109),fc='#ffd35a',ec='none',zorder=7); ax.annotate('portaria\ndas casas',(205.5,99),(176,58),color='#ffd35a',fontsize=11,ha='center',va='center',arrowprops=dict(arrowstyle='-',color='#ffd35a'),zorder=11)
+for g in fav: pg(g,fc=random.choice(['#b4694a','#c07a58','#a8604a','#8f8577','#9c9388','#7e9aa6','#c9a767']),ec='#12151b',lw=.5,zorder=4)
+for l in [viela]+atalho: ax.plot(*l.xy,color='#6b5f55',lw=3 if l is viela else 2,zorder=3)
+pg(box(246,84,304,136),fc='#31543a',ec='#5b8a66',lw=1.4,zorder=4); pg(box(249,87,301,133),fc='none',ec='#a9cfb1',lw=1,zorder=4.5)
+ax.plot([275,275],[87,133],color='#a9cfb1',lw=1,zorder=4.5); pg(Point(275,110).buffer(6.5),fc='none',ec='#a9cfb1',lw=1,zorder=4.5)
+t(275,110,'CAMPO',fs=13,weight='bold',bbox=bx); t(292,206,'FAVELINHA',fs=12,weight='bold',bbox=bx)
+pg(Polygon([(272,268),(300,264),(306,290),(276,294)]),fc='#6a2f35',ec='#d0636b',lw=1.4,zorder=4); t(289,279,'biqueira',fs=11,c='#ffd0d3',weight='bold')
+ax.plot([270,320],[-50,-50],color='#e9edf3',lw=3); t(295,-42,'50 metros',fs=11,bbox=bx)
+ax.set_xlim(-335,340); ax.set_ylim(-75,350); ax.set_aspect('equal'); ax.axis('off')
 t(-322,338,'CONJUNTO PALMEIRAL',fs=17,weight='bold',ha='left',bbox=bx); t(-322,-62,'laranja forte: entra de verdade primeiro',fs=11,ha='left',bbox=bx,c='#f0a58c')
 f.savefig(AQ+'/conjunto.png',bbox_inches='tight',facecolor=f.get_facecolor(),pad_inches=.15)
 r=lambda g:[[round(a,2),round(b,2)] for a,b in list(g.exterior.coords)[:-1]]
-json.dump({'unidade':'m, x leste, y norte','casa_dele':r(dele),'sobrados':[r(g) for g in sob],'blocos_b':[r(g) for g in bB],'blocos_a':[r(g) for g in bA],'ruas':{k:{'linha':l,'largura':w} for k,(l,w) in ruas.items()},'comercios':[{'nome':n.replace('\n',' '),'lado':l,'x':x,'entra':bool(e)} for n,l,x,e in com],'avenida':av,'trilho':tr},open(AQ+'/conjunto.json','w'),ensure_ascii=False)
+json.dump({'unidade':'m, x leste, y norte','casa_dele':r(dele),'sobrados':[r(g) for g in sob],'blocos_b':[r(g) for g in bB],'blocos_a':[r(g) for g in bA],'ruas':{k:{'linha':l,'largura':w} for k,(l,w) in ruas.items()},'comercios':[{'nome':n.replace('\n',' '),'lado':l,'x':x,'entra':bool(e)} for n,l,x,e in com],'adm':r(adm),'portarias':{'blocos_a':[-11,98],'casas':[205.5,104]},'campo':[246,84,304,136],'favelinha':[r(g) for g in fav],'viela':list(viela.coords),'biqueira':[[272,268],[300,264],[306,290],[276,294]],'avenida':av,'trilho':tr},open(AQ+'/conjunto.json','w'),ensure_ascii=False)
