@@ -1,4 +1,12 @@
 # Recados: música
+### 30/12 01h29 · PRONTO PARA O VICTOR LER · 16 letras nossas: rap daqui (8) e rap gringo (8)
+Página: `campo/musica/letras/ler.html`, com sim, não e comentário. Em texto corrido: `letras/FICHAS.md`. Trocar um verso: `letras/rap-daqui.txt` ou `rap-gringo.txt` e `python3 gera_letras.py`. **Só texto, nada gravado, nenhum crédito gasto.**
+**As faixas de fora pararam.** A página das 45 fica só como referência de clima.
+**Conferido:** nomes de artista e refrões passaram por busca. Troquei três nomes parecidos com gente real ou comuns demais, e um refrão com frase já usada em música conhecida. Busca comum não é parecer de advogado.
+**Inglês:** gíria escrita por mim, sem leitura de nativo.
+**PARA DIREÇÃO, CONTA ANTES DE GRAVAR:** as 16 dão uns 34 minutos. Pela medida da Fala Baixo (1.560 créditos para 1min54), são **uns 27.700 créditos**, contra 6.374 no último saldo anotado. As 72 passariam de 120 mil. É estimativa. Quem decide é o Victor.
+**PARA MARCA:** conferir Anésio Treze, Tonho Gaveta, Rute Calada, Os Fiadores, Marlo Dusk, Delphine Sable, Tre Halloway, Wren Ashby, Rollo Blaine e Junie Fontaine.
+**Depois do sim ou do não dele:** latina, reggae, pop, metal, goticona, emo e velha guarda.
 ### 30/12 00h25 · PRONTO PARA O VICTOR OUVIR · nove rádios, 45 faixas, na mesma página de abas
 Página: `campo/musica/radios/ouvir.html`, em `raw.githack.com/azndgaf/azndgaf.github.io/bb0c1a0b/campo/musica/radios/ouvir.html` (preso ao commit: pelo `campo` o githack está servindo a versão velha). Goticona 5, a pista 5, a madrugada 5, rap gringo 4, metal 5, latina 4, reggae 4, pop 5, até 1925 8. **Ninguém ouviu.** Licença lida na página de cada faixa.
 **25 tocam na página; 20 abrem no site de origem** (ccMixter, IMS, OpenGameArt e outros), porque lá o arquivo não toca de fora. Não contornei.

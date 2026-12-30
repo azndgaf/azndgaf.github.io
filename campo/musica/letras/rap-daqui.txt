@@ -1,0 +1,495 @@
+@radio rap-daqui | Rap daqui | pt | Oito histórias de crime, cada uma com começo, virada e fim. Ninguém grita. Fala Baixo, da Direção, soma com estas e segue esperando o sim.
+
+# Firma Reconhecida
+artista: Tonho Gaveta | 49 anos, ex-despachante de Santo Amaro. Voz macia de quem já vendeu de tudo, até o que não era dele.
+tema: Um golpista vende a mesma casa três vezes. A terceira compradora ele só reconhece pela letra.
+bpm: 84
+tom: Fá sustenido menor
+estrutura: Fala, verso 12, refrão, verso 12, refrão, verso 8, fala
+instrumentos: Piano elétrico abafado, contrabaixo acústico, caixa seca, carimbo batendo papel no lugar do estalo do refrão
+voz: Homem perto dos 50, grave e educada, quase simpática. No último verso perde a simpatia, nunca o volume
+prompt: 90s Brazilian boom bap, 84 BPM, F# minor, muted electric piano, upright bass, dry snare, rubber stamp percussion, Brazilian Portuguese male rapper late 40s, smooth deep polite voice, cold storytelling, São Paulo accent, dry close vocal
+---
+[Intro, falado]
+Assina aqui. Rubrica em todas.
+
+[Verso 1]
+Casa de esquina, portão verde, pé de acerola
+Vendi na segunda prum casal com filho na escola
+Na quarta vendi de novo, café no mesmo sofá
+A dona tá viajando, eu disse, e não pensa em voltar
+Terno de brechó, sapato que brilha por dois
+Quem tem pressa de casa deixa a pergunta pra depois
+Papel com carimbo é igual missa em latim
+Ninguém entende nada e todo mundo diz que sim
+Choram na assinatura, eu já deixo o lenço perto
+O sonho dos outros, irmão, é um cofre aberto
+Dois meses, e a mesma esquina já tinha três donos
+Eu durmo feito pedra. Quem comprou é que perde o sono
+
+[Refrão]
+Firma reconhecida, carimbo no papel
+Eu vendo chão que não piso, vendo laje, vendo céu
+Assina, minha senhora, que a chave tá na mão
+Toda casa é sua até baterem no portão
+
+[Verso 2]
+A terceira foi por telefone, a voz eu mal ouvia
+Ligação picotada, barulho de padaria
+"Moço, é pro meu filho, que vive de aluguel
+Vinte e dois anos de costura guardados num carretel"
+Mandei um menino buscar, eu nunca vou na entrega
+Dinheiro dobrado em pano, um nó que a unha não pega
+Contei na mesa da cozinha, cheirava a naftalina
+O pano era florido, retalho de uma cortina
+Cortina eu conhecia. Rasguei ela com seis anos
+Levei bronca e remendo, a linha azul entre os panos
+Virei o contrato devagar pra ver quem assinou
+A letra era tremida. Foi a letra que me ensinou
+
+[Refrão]
+Firma reconhecida, carimbo no papel
+Eu vendo chão que não piso, vendo laje, vendo céu
+Assina, minha senhora, que a chave tá na mão
+Toda casa é sua até baterem no portão
+
+[Verso 3]
+Domingo eu fui lá. Ela abriu, botou a mesa
+"Comprei uma casa pra você." Queria ver minha surpresa
+Portão verde, acerola, ela descrevia tudo
+Eu conhecia cada porta. Mastiguei e fiquei mudo
+Podia contar na hora. Engoli junto com o feijão
+Vinte e dois anos de agulha, eu gastei num verão
+"Quando é que a gente muda?" Eu disse: "Falta um papel"
+Faz quatro anos que falta. Ela espera, no aluguel
+
+[Final, falado]
+Ela já escolheu a cor da parede.
+
+# Quinze Minutos
+artista: Anésio Treze | 58 anos, foi vigia, pedreiro e porteiro. Começou a rimar aos cinquenta, na guarita, para não dormir.
+tema: Um vigia recebe para dar uma volta no quarteirão. Na noite errada, quem está na guarita é o compadre dele.
+bpm: 78
+tom: Ré menor
+estrutura: Fala, verso 12, refrão, verso 12, refrão, verso 8, fala
+instrumentos: Radinho de pilha fora da estação, violão de nylon grave, baixo, bumbo surdo e caixa com ferrugem, trem longe
+voz: Homem perto dos 60, rouca, cansada, reta. Conta como depoimento
+prompt: slow dark boom bap, 78 BPM, D minor, detuned AM radio static, low nylon guitar loop, dusty drums, distant freight train, Brazilian Portuguese male rapper late 50s, hoarse tired deadpan voice, confession storytelling, São Paulo working class accent
+---
+[Intro, falado]
+Eu só tinha que não olhar.
+
+[Verso 1]
+Depósito na beira do trilho, guarita de zinco
+Entro às dez da noite, largo só depois das cinco
+Garrafa térmica, radinho, cadeira bamba, café
+Quem guarda o que é dos outros aprende a dormir em pé
+O homem veio de chinelo, encostou no alambrado
+Falou do tempo, do filho, do meu salário atrasado
+Passou um envelope, grosso feito um pão
+"Quinze minutos, meu velho. Vai dar volta no quarteirão"
+Não perguntou se eu queria, perguntou que dia eu folgava
+Quem já sabe a tua resposta não gasta palavra
+Guardei no forro do casaco, encostado no pulmão
+Pesava mais que a chave, o cadeado e o portão
+
+[Refrão]
+Quinze minutos, foi só isso que eu vendi
+O que entrou e o que saiu, eu não vi
+Quem me pagou não pediu pra eu mentir
+Só pediu pra olhar pra lá, depois dormir
+
+[Verso 2]
+O combinado era quinta. Na quarta a febre pegou
+Liguei pro compadre Elias: "Me cobre?" Ele topou
+Vinte anos de amizade, padrinho da minha menina
+Falei do café, da goteira, do defeito da buzina
+Desliguei, lembrei do resto, com a mão no telefone
+Envelope não tem data, mas envelope tem nome
+Quarta, duas e dez, vieram. Adiantaram o trato
+Elias não deu a volta. Elias era homem exato
+Acendeu a lanterna, fez a pergunta que eu não fiz
+Tem noite em que ser honesto é só um jeito de ser infeliz
+De manhã tocou de novo. O dono, com voz de segredo:
+"Teu compadre..." Eu perguntei a hora. Eu já sabia, e era cedo
+
+[Refrão]
+Quinze minutos, foi só isso que eu vendi
+O que entrou e o que saiu, eu não vi
+Quem me pagou não pediu pra eu mentir
+Só pediu pra olhar pra lá, depois dormir
+
+[Verso 3]
+A viúva me abraçou: "Ele foi no teu lugar"
+Falou isso por carinho. Eu não consegui piscar
+Voltei pra guarita na sexta, o radinho ainda ligado
+O café dele na tampa, frio, um gole tomado
+O envelope tá no forro. Eu nunca abri, nem contei
+Todo mês eu levo a feira dela, digo que ganhei
+E toda noite, duas e dez, levanto da cadeira
+Dou a volta no quarteirão. Dou a volta inteira
+
+[Final, falado]
+Quem vem lá?
+
+# Laje Seis
+artista: Anésio Treze | 58 anos, foi vigia, pedreiro e porteiro. Começou a rimar aos cinquenta, na guarita, para não dormir.
+tema: O mestre de obra que encheu uma laje de noite vira porteiro do prédio. Todo maio vem uma moça com uma foto.
+bpm: 72
+tom: Dó menor
+estrutura: Fala, verso 12, refrão, verso 12, refrão, verso 8, fala
+instrumentos: Betoneira girando como chiado, piano de uma mão só na região grave, contrabaixo, caixa atrasada, interfone no fim
+voz: A mesma de Quinze Minutos, mais baixa ainda, colada no microfone
+prompt: very slow menacing boom bap, 72 BPM, C minor, concrete mixer rumble texture, one-hand low piano, upright bass, laid back snare, Brazilian Portuguese male rapper late 50s, hoarse whispering deadpan voice, guilt storytelling, sparse
+---
+[Intro, falado]
+Esse prédio não balança. Eu garanto.
+
+[Verso 1]
+Eu era mestre de obra, trinta homens na mão
+Levantei meia cidade sem pisar num salão
+Sexta, nove da noite, mandaram todo mundo embora
+"Fica você, a betoneira e o que chegar nessa hora"
+Chegou um carro comprido, farol baixo, sem pressa
+Três homens de sapato, e sapato em obra é promessa
+Um deles disse: "Enche a seis, e enche até a borda"
+Pergunta em certas noites é pescoço pedindo corda
+Eu vi um pedaço de manga, xadrez azul e branco
+Virei a cara, virei a massa, sentei no barranco
+De manhã a laje tava lisa que nem prato
+O engenheiro elogiou, pediu até retrato
+
+[Refrão]
+Laje seis, ninguém ouve, ninguém fala
+Tem criança correndo em cima, tem tapete na sala
+Eu que enchi, eu que alisei, só eu que sei
+O que segura esse prédio é a laje seis
+
+[Verso 2]
+Prédio pronto, pintado, nome de flor na fachada
+Precisavam de porteiro. Eu pedi a vaga, mais nada
+Vinte e seis anos de balcão, sei a vida de cada um
+O casal do seis reclama de um frio que não é comum
+Todo maio vem uma moça, foto na mão, plastificada
+"O senhor já viu meu pai?" Azul e branca, a camisa abotoada
+Na primeira ela tinha dez, veio na mão da avó
+Hoje tem ruga no olho, aliança, e vem só
+Eu digo: "Não, minha filha." Ela agradece e vai embora
+Concreto leva um mês pra curar. Eu, até agora
+O elevador sobe vazio, para sozinho no andar
+O técnico já veio cinco vezes. Não tem o que achar
+
+[Refrão]
+Laje seis, ninguém ouve, ninguém fala
+Tem criança correndo em cima, tem tapete na sala
+Eu que enchi, eu que alisei, só eu que sei
+O que segura esse prédio é a laje seis
+
+[Verso 3]
+Esse ano eu esperei com a verdade num papel
+Sexto andar, sexta à noite, três homens, um anel
+Ela veio sem a foto: "Vim dizer que eu desisti
+E agradecer. O senhor foi o mais gentil daqui"
+Fechei a mão no bolso, o papel virou farinha
+"Vai com Deus", eu falei. A voz nem parecia minha
+Ela apertou minha mão, demorada, com calor
+A mão que alisou a laje. Ela disse: "Obrigada, senhor"
+
+[Final, falado]
+O sexto andar tá pra alugar.
+
+# Motor Ligado
+artista: Os Fiadores | Dupla de Itaquera, Baixo e Ferrugem. Um rima, o outro só completa. Dividem o mesmo casaco desde a escola.
+tema: Um motorista de fuga tem uma regra de quatro minutos. Quem não voltou a tempo foi o irmão.
+bpm: 94
+tom: Mi menor
+estrutura: Verso 8, refrão, verso 12 contado no relógio, refrão, verso 8, fala
+instrumentos: Baixo sujo em nota presa, prato de condução como limpador de para-brisa, metal curto, motor em marcha lenta no fundo o tempo inteiro
+voz: Homem de 40, seca, cortada, quase sem ar. Ferrugem dobra só as horas. No fim, uma segunda voz, mais velha
+prompt: tense mid-tempo boom bap, 94 BPM, E minor, distorted pedal bass note, ticking ride cymbal, short brass stabs, idling car engine underneath, Brazilian Portuguese male rapper around 40, dry clipped breathless delivery, second male voice doubling key words, crime storytelling
+---
+[Verso 1]
+Eu não entro, eu não aponto, eu não sei nem o que é
+Meu serviço é um volante, um relógio e um pé
+Quatro minutos. Regra minha, eu que escrevi
+Quem não voltou em quatro volta a pé daqui
+Meu irmão riu da regra, botou o boné pra trás
+"Você me espera cinco, que eu sou teu sangue, rapaz"
+Eu disse: "Regra é regra." Ele bateu no capô
+Entrou assobiando uma que a mãe ensinou
+
+[Refrão]
+Motor ligado, farol apagado
+Um minuto é muito pra quem tá sentado
+Se der quatro e a porta não abrir
+Eu solto a embreagem sem ver quem ia vir
+
+[Verso 2]
+Um. A rua limpa, um gato em cima do muro
+Dois. Acendeu uma janela num prédio escuro
+Três. Saíram dois correndo, uma bolsa, nenhum riso
+"Cadê ele?" "Vem atrás." E a sirene, sem aviso
+Três e meia. Minha mão é de outro homem, tá gelada
+Três e quarenta. A porta me olhando, parada
+Três e cinquenta. Um deles reza com a boca no casaco
+O ponteiro anda fino. O tempo tem um buraco
+Quatro. O pé já desceu. Minha cabeça ainda não
+Quatro e um. Eu vi o boné virando o portão
+Quatro e dois. Já era esquina, já era avenida
+Dois segundos, irmão. O tamanho de uma vida
+
+[Refrão]
+Motor ligado, farol apagado
+Um minuto é muito pra quem tá sentado
+Se der quatro e a porta não abrir
+Eu solto a embreagem sem ver quem ia vir
+
+[Verso 3]
+Nove anos. Todo Natal eu fui, ele não me recebeu
+Mandei cigarro, mandei foto, tudo ele devolveu
+Saiu numa terça, sem mala, barba branca, andar reto
+Eu no mesmo carro, na esquina, motor ligado, quieto
+Ele abriu a porta, sentou, não disse oi nem irmão
+Olhou o painel, o relógio, olhou pra minha mão
+Esticou o braço devagar, girou a chave, desligou
+Ficou quatro minutos mudo. Aí ele falou:
+
+[Final, falado, o motor morre, voz do irmão]
+Cinco. Era só cinco.
+
+# Alça Esquerda
+artista: Tonho Gaveta | 49 anos, ex-despachante de Santo Amaro. Voz macia de quem já vendeu de tudo, até o que não era dele.
+tema: Quem matou o chefe carrega o caixão. A viúva tem um recado do morto, e o recado é para ele.
+bpm: 80
+tom: Sol menor
+estrutura: Verso 12, refrão, verso 8, refrão, verso 8, fala
+instrumentos: Banda de enterro com tuba e trompete surdo, bumbo de procissão virando batida, sino, relógio de corda no fim
+voz: Homem perto dos 50, elegante, orgulhosa no começo. No último verso, com medo e sem admitir
+prompt: funeral march boom bap, 80 BPM, G minor, muted trumpet, tuba, procession bass drum turning into hip hop beat, church bell, Brazilian Portuguese male rapper late 40s, elegant deep cold voice, mafia-like storytelling, wind-up watch ticking at the end
+---
+[Verso 1]
+Enterro de homem grande tem fila e tem manobrista
+Mandei a maior coroa, meu nome à primeira vista
+Peguei a alça esquerda, que é a do lado do peito
+Quem carrega o Nonato herda a mesa. É direito
+Passo curto, terno preto, cara de quem perdeu pai
+Eu sei o peso exato do homem que ali vai
+Fui eu. Digo sem culpa, como quem informa a hora
+Ele cochilava na rede. Nem viu que era embora
+Jantei com ele na véspera, elogiei o pirão
+Ele cortou minha carne. Me chamou de filho. Eu, de patrão
+Vinte anos segurando a porta pra outro passar
+Um dia a mão cansa, meu amigo, e a porta tem que fechar
+
+[Refrão]
+Alça esquerda, a mão na madeira
+Quem mais chora no enterro já mediu a cadeira
+Reza alto, anda devagar
+Coroa grande é pra ninguém perguntar
+
+[Verso 2]
+A viúva, dona Odete, de pé, sem lágrima no rosto
+Me serviu café amargo e perguntou se era do meu gosto
+Tirou do avental um relógio, de ouro, corrente fina
+"Ele deixou com recado", e encostou a porta da cozinha
+"Se eu morrer de velho, Odete, enterra ele comigo
+Mas se me matarem na rede, entrega pro meu amigo"
+"Pra qual amigo?", eu perguntei, a xícara tremendo
+"Pro que pegar na alça esquerda. Ele morreu sabendo"
+
+[Refrão]
+Alça esquerda, a mão na madeira
+Quem mais chora no enterro já mediu a cadeira
+Reza alto, anda devagar
+Coroa grande é pra ninguém perguntar
+
+[Verso 3]
+Hoje é minha a cabeceira, o anel, a chave, a vidraça
+Durmo de luz acesa, escutando quem passa
+Arrumei um rapaz novo, calado, trabalhador
+Ele segura a porta. Ele me chama de senhor
+Ontem jantou comigo, sentou do lado do coração
+Cortei a carne dele. Ele elogiou o pirão
+Eu olhei pro relógio. Ele olhou também, sem engano
+E limpou a faca, devagar, dos dois lados, no pano
+
+[Final, falado, relógio batendo]
+Eu dou corda todo dia. Ele não para.
+
+# Chamada a Cobrar
+artista: Rute Calada | 63 anos, costureira da Vila Matilde. Gravou a primeira fita aos sessenta. Nunca levantou a voz na vida, e não precisa.
+tema: De madrugada, um preso liga fingindo ser o filho dela. O filho dela já morreu. Ela atende assim mesmo.
+bpm: 76
+tom: Lá menor
+estrutura: Verso 10, refrão, verso 10, refrão, verso 8, fala. Termina no silêncio, sem refrão
+instrumentos: Quase nada: piano de armário, linha de telefone, bumbo no peito e um contrabaixo. A bateria some no último verso
+voz: Mulher de 60, baixa, seca, terna sem doçura. O refrão é falado no tempo, não cantado
+prompt: minimal cinematic hip hop, 76 BPM, A minor, old upright piano, telephone line hum, soft heartbeat kick, bowed double bass, Brazilian Portuguese female rapper in her 60s, low dry calm grave voice, intimate spoken rap, drums drop out in final verse
+---
+[Verso 1]
+Três e quinze da manhã, o telefone da sala
+Um número comprido, e do outro lado a fala:
+"Mãe, me pegaram, mãe, me ajuda, eu tô no chão"
+Choro bem ensaiado, soluço, afobação
+Sentei na beira do sofá, ajeitei a camisola
+Meu filho eu enterrei em março, de terno e de viola
+Podia ter desligado. Qualquer uma desligava
+Mas fazia tanto tempo que de mãe ninguém me chamava
+"Fala, meu filho", eu disse. Do lado de lá, um vazio
+Ele esqueceu o texto. Deu pra ouvir que tava frio
+
+[Refrão]
+Pode chamar, que eu atendo
+Eu sei que é mentira e tô te entendendo
+Mãe é palavra que dá nó
+Quem liga essa hora também tá só
+
+[Verso 2]
+Quinta ele ligou de novo. Sem choro, sem resgate
+"A senhora não tem medo?" "Medo é caro, meu filho, e é tarde"
+Perguntei se tinha comido. Ficou mudo um tempão
+Disse que o nome era Davi e dividia o colchão
+Toda quinta, três e quinze, eu já deixava o café
+Ele contava da roça, do irmão, de um bicho-de-pé
+Nunca pediu um centavo. Eu nunca falei "eu já sei"
+Só perguntei quantas mães. Ele disse: "Eu não contei"
+"Então conta", eu respondi. E ele foi contando, baixinho
+Deu treze e meia. A meia desligou no caminho
+
+[Refrão]
+Pode chamar, que eu atendo
+Eu sei que é mentira e tô te entendendo
+Mãe é palavra que dá nó
+Quem liga essa hora também tá só
+
+[Verso 3]
+Domingo, fila no sol, bolo de fubá na sacola
+Sapato preto do enterro, já comendo a sola
+Veio um moço magro, olhou, procurou, passou direto
+Eu falei: "Davi." Ele parou. Baixou os olhos, quieto
+Reconheceu a voz. Sentou. Uma mesa entre nós
+Sem linha, sem madrugada, sem o que esconde a voz
+Cortei o bolo em dois. Esperei ele mastigar
+Depois falei bem baixo, sem piscar, sem levantar:
+
+[Final, falado, sem música]
+Agora me chama de mãe. Olhando pra mim.
+
+# Caderneta
+artista: Anésio Treze e Rute Calada | Ele, o vigia que rima. Ela, a costureira que não levanta a voz. Só gravaram uma vez juntos, e foi esta.
+tema: Um agiota cobra de uma viúva a dívida do morto. Ela paga por oito anos e, enquanto isso, lê a caderneta para ele.
+bpm: 82
+tom: Si bemol menor
+estrutura: Verso 10, refrão, verso 10, refrão, verso dela 8, diálogo falado
+instrumentos: Acordeom gasto em duas notas, violão de sete cordas, baixo, moeda caindo na mesa como percussão
+voz: Dois personagens. Ele, homem velho, seguro. Ela só entra no terceiro verso, e a batida abre espaço para ela
+prompt: dark boom bap with worn accordion two-note riff, seven string guitar, 82 BPM, Bb minor, coins dropping on wood percussion, Brazilian Portuguese duet, old male hoarse confident rapper in verses 1 and 2, female low calm grave rapper in her 60s in verse 3, revenge storytelling
+---
+[Verso 1, ele]
+Caderneta de capa preta, elástico no meio
+Ali tem padre, tem doutor, tem noivo, tem receio
+Eu não corro atrás de ninguém, eu sento e tomo um café
+Dívida é igual gato: volta sozinha, e a pé
+O Juvenal me devia da reforma, do enxoval
+Três anos pagando juro, no dia certo, pontual
+Morreu num sábado, na mesa, a colher ainda na mão
+Fui no velório. Deixei a conta em cima do caixão
+O povo fez que não viu. A viúva viu, e dobrou
+Guardou no meio da Bíblia. Nem na missa ela chorou
+
+[Refrão]
+Tá escrito, tá na caderneta
+Quem morre deixa o resto na gaveta
+Eu risco o nome só quando acabar
+A tinta é preta, e eu sei esperar
+
+[Verso 2, ele]
+Ela veio no dia dez, o sapato limpo, a alma dura
+Contou moeda por moeda na minha mesa escura
+Todo dia dez, oito anos. Nunca sentou, nem sorriu
+Pedia pra ver a folha. Lia inteira. E partiu
+Eu fui ficando velho, a vista foi embaçando
+Ela lia pra mim os nomes, eu ia confiando
+"Dona Célia, soma aí." "Dona Célia, quem falta?"
+Ela dizia devagar, letra boa, voz alta
+Um dia trouxe um caderno novo, igual, da mesma cor
+"Passei a limpo", ela disse. Eu paguei até o favor
+
+[Refrão]
+Tá escrito, tá na caderneta
+Quem morre deixa o resto na gaveta
+Eu risco o nome só quando acabar
+A tinta é preta, e eu sei esperar
+
+[Verso 3, ela]
+O senhor não leu a última, seu Amaro. Deixa que eu leio
+Comprei cada nome daqui, do começo, do meio
+Costurando de madrugada, fui de porta em porta, a pé
+"Quanto é que o velho diz que falta?" E pagava o que é
+O padre, o doutor, o noivo, tá todo mundo quitado
+Sobrou um nome só nesse caderno fechado
+Oito anos eu paguei uma conta já vencida
+Soma o troco, seu Amaro. A casa cobre. Ou a vida
+
+[Final, falado]
+(ele) Dia dez?
+(ela) Dia dez.
+
+# Onze e Dez
+artista: Os Fiadores | Dupla de Itaquera, Baixo e Ferrugem. Um rima, o outro só completa. Dividem o mesmo casaco desde a escola.
+tema: Um escrivão muda uma hora num depoimento, porque mandaram. Vinte anos depois, o filho dele está do outro lado do balcão.
+bpm: 90
+tom: Si menor
+estrutura: Verso 10, refrão, verso 8, refrão, verso 10, fala
+instrumentos: Tecla de máquina de escrever fazendo o papel do chimbal, guitarra limpa abafada, baixo redondo, cordas só no último verso
+voz: Homem de 60, funcionário, sem emoção, como quem lê um documento. Ferrugem sussurra a hora no refrão
+prompt: noir boom bap, 90 BPM, B minor, typewriter keys as hi-hats, muted clean guitar, round bass, strings entering in last verse, Brazilian Portuguese male rapper around 60, flat bureaucratic cold voice, whispered male double on the hook, police drama storytelling
+---
+[Verso 1]
+Delegacia, segundo andar, ventilador de teto
+Eu bato o que me ditam, meu serviço é ficar quieto
+Vinte anos de tecla, já escrevi toda tragédia
+Com dois dedos, sem vírgula, na velocidade média
+Trouxeram um menino, uns vinte, uniforme de mercado
+Tremendo, nome completo, cabelo ainda molhado
+"Eu saí do turno às onze. Pergunta lá pro gerente"
+O crime foi onze e dez, a uma hora do batente
+O chefe leu por cima do ombro, tirou um fio do paletó
+"Onze, não. Bota dez." E eu botei. Um número só
+
+[Refrão]
+Onze e dez, onze e dez
+Uma hora a menos, e o chão some dos pés
+Não teve arma, não teve grito, não teve mão
+Dois dedos numa tecla fecharam um portão
+
+[Verso 2]
+Ele pegou doze anos. Eu peguei promoção
+Placa com meu nome, bolo, aperto de mão
+A mãe dele vinha toda terça, sentava no corredor
+Nunca falou comigo. Só olhava o computador
+Comprei casa, criei filho, o Caio, moço direito
+Trabalha num mercado. Uniforme, crachá no peito
+Eu passo a camisa dele, vinco reto, colarinho
+E às terças eu chego cedo, pra não cruzar no caminho
+
+[Refrão]
+Onze e dez, onze e dez
+Uma hora a menos, e o chão some dos pés
+Não teve arma, não teve grito, não teve mão
+Dois dedos numa tecla fecharam um portão
+
+[Verso 3]
+Ontem tocou o telefone: "Pai, me trouxeram pra cá
+Eu saí do turno às onze, o gerente vai falar"
+Subi a escada antiga, o ventilador ainda girando
+Um escrivão novo, dois dedos, um chefe novo ditando
+Eu disse: "Meu filho saiu às onze." Ele nem levantou
+"Aqui consta dez, senhor. Do jeito que o senhor ensinou"
+Desci pro corredor, o banco duro, a luz fraca
+Na parede ainda tava, torta, a minha placa
+Uma velha no banco, bolsa no colo, terça-feira
+Me olhou, chegou pro lado. Me deu metade da madeira
+
+[Final, falado, voz dela]
+É só a primeira terça. Depois acostuma.
