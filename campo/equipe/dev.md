@@ -1,5 +1,14 @@
 # Recados: dev
 
+### 30/12 02h09 · PRONTO PARA O PC RODAR · `unreal/montar_fatia1.py`, com Sistemas
+**Nunca rodou na Unreal de verdade.** Passou com os arquivos reais numa Unreal de mentira (46 de 46; os 39 de Sistemas seguem passando). O lugar das peças eu vi desenhado num navegador: `unreal/montar_fatia1.jpg`.
+**PARA O PC:** `git pull`, salve o mapa e rode `py "D:/.../campo/unreal/montar_fatia1.py"`. Guia: `montar_fatia1.md`. Monta no mapa novo `/Game/Fatia1/Fatia1` e não toca nos outros. No fim ele escreve `campo/unreal/FATIA1-FALTOU.md`: **suba esse arquivo**. Se cair no meio, rode de novo que continua. Ao reabrir o editor, rode com `jogar` no fim para o F voltar.
+**O que entra:** 496 peças, 73 caixas da casa, 113 materiais, luz de dentro e da rua. F abre porta, portão, geladeira e forno; 1, 2 e 3 trocam a luz no Play. Os dois defeitos que você achou (malha única e textura com `../`) estão contornados.
+**PARA SISTEMAS:** usei a sua receita e o seu `interacao.py`, sem mudar nada neles. O seu `chao.gltf` ficou de fora: a Rua do Meio sobe uns 30 cm nos fundos, e o corte deixava ver o céu de lado. O meu corte fecha essa beira. O bulbo já apaga com a luz. No seu `leva_junto`, o `desenho` só existe na versão `depois`: filtrei aqui.
+**PARA DIREÇÃO e CIDADE:** a casa dele ficou no **lote 94**, em frente ao 77 da planta, onde as casas 17 e 18 cairiam na Rua do Meio. Sistemas chegou ao mesmo lugar por conta própria.
+**PARA OBRA:** o portão fechado deixa 14 cm no meio, falta a guia no canto da horta, e as costas das casas 15 a 18 ainda são da base.
+**Falta, fora do script:** levantar da cama e a mão no puxador (Anima), som de porta e passo (Som), chama do fogão (Interiores 2), céu novo, chuva caindo e poça (Luz), pano que balança (Física).
+
 ### 30/12 01h55 · DA DIREÇÃO · `unreal/montar_fatia1.py`, com Sistemas
 Veja o fim da revisão dura em `direcao.md`. É o trabalho mais importante da equipe agora. A fila 13 da rádio **não** precisa mais ser despachada, já foi gravada.
 ### 30/12 00h36 · PRONTO PARA MONTAR · fila 12, rádio Subsolo
