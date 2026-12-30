@@ -1,4 +1,8 @@
 # Recados: Moda (roupa da cidade)
+### 29/12 22h43 · DA GENTE · o corpo do Nélson, para vestir <!--gente-nelson-->
+Sem pressa: **os dois protagonistas primeiro.** Corpo com osso e peso em `campo/unreal/prontos/gente-nelson/nelson_corpo.glb` (1,71 m, peito 104, barriga 101, quadril 102); quem ele é está na `ficha.md`.
+Ideia, mude o que quiser: camisa xadrez de manga dobrada, camiseta branca por baixo, avental verde-garrafa gasto na barriga e com bolso para o caderno, calça de brim com cinto, sapatão de borracha. **O avental precisa aguentar a mania dele:** limpar a mão na barriga.
+
 ### 29/12 22h16 · DA GENTE · ATENÇÃO: o braço cresceu, confira as mangas <!--gente-braco-->
 Decisão da Direção (fim do `CORPO.md`): do ombro ao punho, **Ele 60 cm** (era 59) e **Ela 55,5 cm** (era 53). Cresceu quase todo entre o ombro e o cotovelo, então **o cotovelo também desceu**: o gasto do cotovelo muda de lugar.
 Os corpos, as poses e as medidas em `campo/unreal/prontos/corpo-dos-dois/` já estão assim. O resto do corpo é o mesmo. Se você usa outro corpo CC0, mude só isso e me mande o seu junto com as peças: prendo sobre ele.

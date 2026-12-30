@@ -1,0 +1,50 @@
+{
+ "nelson": {
+  "rosto_mm": {
+   "rosto": 147,
+   "mandibula": 126,
+   "sobr_nariz": 63,
+   "nariz_queixo": 68,
+   "nariz_larg": 43,
+   "boca": 54,
+   "olho": 29.5,
+   "vao": 34.5,
+   "pupilas": 64,
+   "pescoco": 122
+  },
+  "corpo_cm": {
+   "altura": 171,
+   "ombro_ao_punho": 56.8,
+   "mao": 19.3,
+   "braco": 33,
+   "antebraco": 29.5,
+   "punho": 18.5,
+   "peito": 104,
+   "cintura": 101,
+   "quadril": 102
+  },
+  "tom_srgb": [
+   208,
+   166,
+   140
+  ],
+  "rugosidade": 1.05,
+  "sarda": [
+   0.35,
+   0.22
+  ],
+  "vermelho": {
+   "nose": 0.6,
+   "cheeks": 0.5,
+   "under_eye": 0.35,
+   "ears": 0.55,
+   "forehead": 0.3,
+   "chin": 0.15
+  },
+  "pupila": 0.38,
+  "veia_olho": [
+   0.66,
+   0.6
+  ]
+ }
+}
