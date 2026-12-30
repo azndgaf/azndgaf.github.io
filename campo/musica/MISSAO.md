@@ -1,5 +1,8 @@
 # Música e rádios
 
+## RÁDIO ETHEREAL (Victor, 29/12, 23h44: "esses beats ficaram muito ethereal, vai ter que ser uma rádio ethereal")
+As oito primeiras batidas nossas viram uma rádio própria: sino, coro, eco, nuvem. A **só beat** é outra coisa: seca, suja, na cara; segunda leva em `nossas/beats/seca/`. Íris pode apresentar as duas noturnas ou a Marca propõe alguém: decidir com o Victor.
+
 ## ISTO É RÁDIO (Victor, 29/12, 23h39: "precisam parecer hosts de rádio, mas gostei dos personagens, do humor, da personalidade")
 A primeira versão das falas era engraçada, mas era **monólogo de palco**. A Direção reescreveu as 110 em `radios/falas.py`. Daqui em diante, toda fala faz **um serviço de rádio**, e o humor entra dentro dele:
 1. **Prefixo:** nome da rádio, quem fala, sobe o som. 2. **Desanúncio:** a que acabou de tocar. 3. **Já já:** segura o ouvinte para depois. 4. **Alô:** nome, bairro, o que a pessoa está fazendo. 5. **Promoção.** 6. **Oferecimento** de marca nossa, com o ramo certo (conferir em `marca/marcas.json`). 7. **Passa a bola** para outro apresentador. 8. **Serviço:** hora, chuva, trânsito. 9. **Reação** ao que o jogador fez.

@@ -1,7 +1,7 @@
 # Motor de batida da Direcao: tudo sintetizado aqui, menos a guitarra (amostras Karoryfer, via tonejs-instruments, CC BY 3.0).
 import numpy as np, soundfile as sf, glob, os, re
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
-from pedalboard import Pedalboard, Chorus, Limiter, Compressor, HighpassFilter, LowpassFilter, LowShelfFilter, HighShelfFilter, PeakFilter, Delay
+from pedalboard import Pedalboard, Chorus, Limiter, Compressor, HighpassFilter, LowpassFilter, LowShelfFilter, HighShelfFilter, PeakFilter, Delay, Gain
 SR=44100; R=np.random.default_rng(7)
 hz=lambda m:440*2**((m-69)/12)
 NOTA={n:i for i,n in enumerate(['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'])}
@@ -88,7 +88,7 @@ def vinil(n,g=.02,seed=5):
     for a in i: x[a:a+40]+=(r.normal(0,1,(40,1))*np.exp(-np.arange(40)/6)[:,None])*r.random()**3*np.array([[r.random(),r.random()]])
     return filt(x,'high',900)*g*6+filt(r.normal(0,1,x.shape),'band',[300,2500])*g*.06
 def fx(x,*p): return Pedalboard(list(p))(x.T.astype(np.float32),SR).T.astype(float)
-PESO={'hat':2.5,'caixa':1.5,'caixa2':1.5,'808':.72,'kick':1.05}
+PESO={'hat':2.5,'caixa':1.5,'caixa2':1.5,'808':.58,'kick':1.0}
 class Mesa:
     def __init__(s,bpm,compassos,swing=0.): s.b=60/bpm; s.n=int((compassos*4*s.b+5)*SR); s.c={}; s.sw=swing; s.bomba=[]
     def t(s,beat): 
@@ -104,11 +104,15 @@ class Mesa:
         return x*filt(e-1,'low',60,1)[:,None]+x
 def mestre(x,alvo=-10.5,brilho=0.,grave=0.,pres=0.):
     import pyloudnorm as pl
-    x=filt(x,'high',26); x=fx(x,LowShelfFilter(90,grave),HighShelfFilter(7500,brilho),PeakFilter(3300,pres,.7),PeakFilter(260,-1.5,.9),Compressor(-16,2,18,140)); 
+    x=filt(x,'high',26); x=fx(x,LowShelfFilter(90,grave),HighShelfFilter(7500,brilho),PeakFilter(3300,pres,.7),PeakFilter(260,-1.5,.9),Compressor(-14,1.5,25,160)); 
     lo=filt(x,'low',130); mono=lo.mean(1,keepdims=True); x=x-lo+mono  # grave no centro
-    m=pl.Meter(SR); 
-    for _ in range(4):
-        g=10**((alvo-m.integrated_loudness(x))/20); x=x*g; x=np.where(np.abs(x)<.7,x,np.sign(x)*(.7+.3*np.tanh((np.abs(x)-.7)/.3))); x=fx(x,Limiter(-1.2,90))
-    pk=np.abs(resample_poly(x,4,1,axis=0)).max(); x=x*min(1,10**(-1/20)/pk); return x,m.integrated_loudness(x)
+    m=pl.Meter(SR); lim=Limiter(-1.0,120)
+    def fim_(g): y=x*g; y=np.where(np.abs(y)<.6,y,np.sign(y)*(.6+.36*np.tanh((np.abs(y)-.6)/.36))); return fx(y,Gain(-.3)) 
+    lo_,hi_=-30.,30.
+    for _ in range(14):
+        md=(lo_+hi_)/2; l=m.integrated_loudness(fim_(10**(md/20)))
+        if l<alvo: lo_=md
+        else: hi_=md
+    y=fim_(10**(lo_/20)); pk=np.abs(resample_poly(y,4,1,axis=0)).max(); y=y*min(1,10**(-1/20)/pk); return y,m.integrated_loudness(y)
 def salva(nome,x,titulo):
     e=int(3.5*SR); x=x.copy(); x[-e:]*=(np.linspace(1,0,e)**1.5)[:,None]; sf.write(nome+'.wav',x,SR,subtype='PCM_24'); os.system(f'ffmpeg -v error -y -i {nome}.wav -b:a 256k -metadata title="{titulo}" -metadata artist="Asen Studios" {nome}.mp3')

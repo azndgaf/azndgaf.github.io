@@ -153,7 +153,7 @@ def quarto_14(): # trap emo, guitarra limpa
     chimbal(M,44,48,.5,((3.5,4),),.10,3)
     for c in(8,48): sobe(M,c,4,.09); impacto(M,c,.28); vira(M,c-1,clap(),.2,4)
     corta(M,['808','kick'],23*4+2,24*4); corta(M,['g'],7*4+3.5,8*4,.25)
-    g=fx(M.c['g'],HighpassFilter(110),Chorus(.9,.28,8,.08,.38),Compressor(-20,2.5,8,120)); g2=fx(M.c['g2'],HighpassFilter(180),Chorus(.7,.3,9,.1,.4),Compressor(-22,3,6,120)); g2=sat(g2*2.2,1.6)*.42
+    g=1.35*fx(M.c['g'],HighpassFilter(110),Chorus(.9,.28,8,.08,.38),Compressor(-20,2.5,8,120)); g2=fx(M.c['g2'],HighpassFilter(180),Chorus(.7,.3,9,.1,.4),Compressor(-22,3,6,120)); g2=sat(g2*2.2,1.6)*.42
     mel=reverb(eco(g+g2,.75*M.b,.38,.2,3200),2.4,.27); x=M.bombeia(mel+reverb(M.c['pad'],3,.35),.3)+M.c['808']+M.c['kick']+reverb(M.c['caixa']+M.c['caixa2'],1.1,.14)+M.c['hat']+reverb(M.c['ar'],2.5,.3)
     x=fita(x,.0010,.0002,13500,.0009,1.2)+vinil(M.n,.010); return x,-10,2.5,0,'Quarto dos Fundos'
 
@@ -172,7 +172,7 @@ def chuva(): # trap emo mais lento, duas guitarras
         grave(M,a,b,p,raiz,1.7,.58,.6); bumbo(M,a,b,k,.55,d=.22,dr=1.6); caixa(M,a,b,snare(175,.8,.28),(2,),.42); caixa(M,a,b,rim(),(1.25,3.5),.22,'caixa2'); chimbal(M,a,b,.5,((1.5,3),(3.5,3)),.14,21,1.45)
     for c in(8,40): sobe(M,c,4,.08); impacto(M,c,.25)
     n=filt(R.normal(0,1,(M.n,2)),'band',[700,7000],1)*.010; i=np.arange(M.n)/SR; n*=(1+.35*np.sin(2*np.pi*.07*i))[:,None]
-    g=fx(M.c['g'],HighpassFilter(90),Chorus(.5,.35,10,.12,.45),Compressor(-20,2.5,8,120)); mel=reverb(eco(g+M.c['p'],1.5*M.b,.42,.26,2600),3.2,.34)
+    g=1.35*fx(M.c['g'],HighpassFilter(90),Chorus(.5,.35,10,.12,.45),Compressor(-20,2.5,8,120)); mel=reverb(eco(g+M.c['p'],1.5*M.b,.42,.26,2600),3.2,.34)
     x=M.bombeia(mel+reverb(M.c['pad'],3.6,.4),.3)+M.c['808']+M.c['kick']+reverb(M.c['caixa']+M.c['caixa2'],1.4,.18)+M.c['hat']+reverb(M.c['ar'],3,.3)+n
     x=fita(x,.0018,.0003,11000,.0009,1.2)+vinil(M.n,.014); return x,-10.5,2.5,0,'Chuva no Vidro'
 
@@ -215,4 +215,4 @@ TODAS=dict(fita_94=fita_94,marginal=marginal,porao=porao,elevador=elevador,quart
 if __name__=='__main__':
     os.makedirs('saida',exist_ok=True)
     for n in (sys.argv[1:] or TODAS):
-        x,alvo,br,gr,tit=TODAS[n](); x=x/np.abs(x).max()*.9; y,l=mestre(x,alvo,br,gr,dict(chuva=5,elevador=5,marginal=4,quarto_14=2,porao=2).get(n,1)); f=np.nonzero(np.abs(y).max(1)>1e-3)[0][-1]; y=y[:f+1]; salva('saida/'+n,y,tit); print(n,tit,'%.0fs'%(len(y)/SR),'LUFS %.1f'%l,flush=True)
+        x,alvo,br,gr,tit=TODAS[n](); x=x/np.abs(x).max()*.9; y,l=mestre(x,-11.5,br,gr,dict(chuva=5,elevador=5,marginal=4,quarto_14=2,porao=2).get(n,1)); f=np.nonzero(np.abs(y).max(1)>1e-3)[0][-1]; y=y[:f+1]; salva('saida/'+n,y,tit); print(n,tit,'%.0fs'%(len(y)/SR),'LUFS %.1f'%l,flush=True)
