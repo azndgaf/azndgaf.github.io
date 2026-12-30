@@ -13,14 +13,21 @@ Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O esta
 
 - **Da Nova na Caixa para a Seminova muda só a pintura** (Victor): mesmo comportamento, som e precisão. A Usada trava muito raramente, cerca de uma vez a cada mil tiros. A Bem Usada, algumas vezes: uma a cada quatro ou cinco carregadores de 15. A Velharia, toda hora: cerca de uma por carregador.
 - São números de jogo, para afinar jogando. Outras diferenças: o som fica mais solto e metálico, o ferrolho treme mais.
-- **Travou:** a cápsula fica presa na janela, à vista. O jogador bate no carregador e puxa o ferrolho (uma tecla, cerca de 1 s). Nunca duas travadas seguidas, nunca no primeiro tiro.
+- **Travou (mecânica do Victor, 04h32):** a cápsula fica presa na janela, à vista. Para destravar, **o jogador fica apertando o próprio botão de atirar.** Cada aperto é um tranco: a mão bate, puxa o ferrolho, a cápsula mexe um pouco, clique seco.
+  - Apertos até soltar, sorteados e **nunca mostrados na tela**: Usada 2 a 3, Bem Usada 3 a 5, Velharia 4 a 7.
+  - **Tiro acidental:** não é sorteio, é culpa do dedo. Soltou, o aperto seguinte já atira, para onde a mira estiver, e ela balança a cada tranco. Quem martela no desespero dispara sem querer; quem ouve o som de "soltou" e para, não.
+  - O som e a cápsula voando avisam que soltou. Sem barra, sem texto, sem ícone.
+  - O tiro acidental vale como tiro: gasta bala, faz barulho, assusta a rua, chama a polícia, quebra o que acertar. A regra de crianças continua: nunca são atingidas.
+  - Correndo ou dirigindo dá para destravar, com a mira balançando mais. Trocar de arma também resolve, e ela continua travada quando voltar.
+  - Opção no menu para quem não pode apertar rápido: segurar o botão faz o mesmo.
+  - Nunca duas travadas seguidas, nunca no primeiro tiro.
 - **Cada arma tem uma semente própria:** duas Bem Usadas do mesmo modelo têm riscos em lugares diferentes, e a sua é sempre a mesma.
 - **Velharia tem de ser desejada:** a melhor história, não só a pior arma. Algumas únicas, com nome próprio, vêm de missão.
 - Chuva e sangue molham e secam, mas não mudam o estado.
 - **Tabela:** campo `estado` no exemplar da arma, não no modelo. Uma textura base com máscara de desgaste guiada por um número só, para as 150 funcionarem sem refazer nenhuma.
 - **Skins** são outra camada: de fábrica, cromada, camuflada, gravada, madeira, artística, gambiarra. Variedade grande, cada uma nos cinco estados.
 
-**Prova da G9:** a mesma arma nos cinco estados, lado a lado, mesma luz. Na página, um botão **Estado**.
+**Prova da G9:** a mesma arma nos cinco estados, lado a lado, mesma luz. Na página, um botão **Estado**, e a travada funcionando: apertar Atirar várias vezes solta a cápsula, e o aperto a mais dispara.
 
 ## 30/12, 04h30: SKIN VERDE REPROVADA, A FITA FICA (Victor)
 "Odiei aquela verde, única coisa legal foi a empunhadura improvisada."

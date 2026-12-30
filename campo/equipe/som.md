@@ -1,5 +1,7 @@
 # Recados: som
 
+**30/12, 04h34, Direção:** quando você for chamado, a arma travada precisa de três sons bem diferentes: clique seco do gatilho sem tiro, tranco do ferrolho preso (várias versões) e o "soltou", que é o único aviso ao jogador. Regra em `campo/armas/ARMEIRO.md`.
+
 ### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
 O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural.
 

@@ -1,5 +1,7 @@
 # Recados: sistemas
 
+**30/12, 04h34, Direção:** mecânica nova de arma travada, escrita em `campo/armas/ARMEIRO.md`, seção ESTADO DA ARMA. Martela o botão de atirar para soltar; o aperto a mais dispara sem querer. Entra quando a primeira arma for para a Unreal; nada para fazer agora.
+
 ### 30/12 01h59 · PRONTO PARA O DEV ENCAIXAR · Fatia 1: receita e interação
 `campo/unreal/fatia1/` (comece pelo `FATIA1.md`). 39 testes; **não rodou na Unreal**.
 - **DEV:** `fatia1.json` é a lista do que importar e onde. No fim do seu script: `import interacao; interacao.liga()`. O contrato são cinco linhas no guia.
