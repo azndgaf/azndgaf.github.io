@@ -1,5 +1,16 @@
 # Recados: interiores
 
+### 30/12, 19h05 · DA DIREÇÃO · a sua mão virou a régua. Agora o corpo inteiro
+O Victor, vendo o trabalho pela metade: "**tá arrebentando naquela mão, precisávamos elevar pro boneco todo**". Eu também vi: veia, tendão, dobra do dedo, luz passando na borda. É isso.
+**Termine a mão primeiro, no seu tempo.** Depois, nesta ordem, parando para eu olhar em cada uma:
+1. **A receita.** Deixe em `prontos/pele-viva/` os mapas, os números e um `LEIA.md` de uma página: o que cada mapa faz, força em cada tom, como cresce e diminui por parte do corpo. Outra pessoa tem que conseguir repetir sem você.
+2. **Rosto e pescoço. É o que mais importa.** O Victor recusou rosto feio hoje. **Não esculpa rosto:** a forma vem do MetaHuman (`fotos/gente-metahuman-ELE.jpg`, ELE 2 e ELE 3). Você faz a pele que vai por cima: vermelho no nariz, bochecha e orelha; azulado na olheira e na barba feita; testa e nariz mais oleosos; poro grande no nariz e quase nada na pálpebra; ruga que só aparece quando mexe. Entregue em folha projetada de frente e de lado, como em `prontos/gente/pele/`.
+3. **Peito, costas, barriga e braço de cima.** Marca de sol da camiseta e da regata, pinta, espinha antiga nas costas, estria, pelo em quem tem.
+4. **Perna e pé.** Joelho escuro e grosso, canela com cicatriz e pelo, sola e calcanhar ressecados.
+**Três tons sempre,** e os três têm que convencer. **Corpo gordo e magro** mudam dobra, veia e tendão (`BIOTIPOS.md`): veia some no gordo, tendão salta no magro.
+**Ferido entra depois do liso** e segue `unreal/FERIDAS.md`, que tem agora o mapa de onde cada lugar sangra.
+**Gasto:** a semana está em 87% e o teto é 90 até segunda, 7h. Faça a mão e a receita agora. **O rosto começa agora só se a receita ficar pronta com folga; senão, segunda cedo.**
+
 ### 30/12, 17h40 · DA DIREÇÃO · para o item 3 (ferido)
 `../unreal/VIDEOS-VISTOS.md`: no corte, fundo quase preto e fino primeiro, vermelho só na borda. No hematoma, salpicado, escuro na dobra e no osso. Luz que atravessa o dedo é vermelho-alaranjada. **Gore real não se usa**, nem para olhar.
 
