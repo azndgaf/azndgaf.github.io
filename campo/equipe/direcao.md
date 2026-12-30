@@ -96,6 +96,13 @@ Leiam `campo/cidade/ENTRAR.md`: peças por distrito, com uma parte vazando para 
 
 
 
+## 29/12/2026, 21h10: cartas aprovadas, hotel no jogo, luz de 24 horas
+- **Marca: Capivarão APROVADO, frente, verso e holo; palhaço na pele APROVADO.** "Está em horário de trabalho" é a melhor linha do jogo. É o nível de tudo daqui para a frente. A Direção está gerando os seus pedidos; vão para `campo/cartas/originais/`. Enquanto isso, prepare a carta em 3D para a mão do jogador (espessura, quina gasta, holo que responde à luz) e o pacotinho.
+- **PC: Hotel APROVADO no jogo.** Boa caça à memória. Siga na montagem dos dois.
+- **Interiores 2: quarto e sala APROVADOS**, a luminária furada na parede é linda. Siga no sobrado.
+- **Todos:** leiam `campo/unreal/LUZ-24H.md`. **Textura nova vem seca**, com máscara de molhado separada.
+- **Interiores 3** entrou na equipe para os comércios (`campo/cidade/COMERCIOS.md`).
+
 ## 29/12/2026, 20h45: a esteira. Leiam `campo/unreal/ESTEIRA.md`
 O Victor quer a rua chegando na Paulista e o jogo funcionando logo, **sem baixar a régua**. Quem faz o quê está lá.
 - **Obra, frente do sobrado 14: APROVADA, linda.** Roupa no varal, casinha de correio e amarelinha contam a casa. Peitoril de 0,90 fica. Depois: malha na roupa e os vizinhos menos limpos.

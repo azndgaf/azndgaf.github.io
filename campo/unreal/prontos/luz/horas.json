@@ -1,0 +1,306 @@
+{
+ "sobre": "Dez luzes da cidade. Sol calculado para São Paulo (-23,557; -46,660). Valores de lux: céu e sol de verdade, arredondados; o resto foi acertado no olho, na prova do Blender. NÃO testado na Unreal.",
+ "eixo": "Unreal X aponta para 315 graus (Consolação) e Y para 45 (descendo a Augusta). yaw e pitch já são os da Directional Light.",
+ "luzes": [
+  {
+   "id": "amanhecer",
+   "nome": "Amanhecer limpo",
+   "data": "29/12",
+   "hora": "05h37",
+   "sol": {
+    "azimute": 114.3,
+    "altura": 2.6,
+    "lux": 2600,
+    "kelvin": 2300,
+    "unreal": {
+     "pitch": -2.6,
+     "yaw": -20.7
+    }
+   },
+   "ceu": {
+    "lux": 700,
+    "kelvin": 9000
+   },
+   "nuvem": 0.5,
+   "molhado": 0.25,
+   "chuva_mm_h": 0,
+   "nevoa_densidade": 0.01,
+   "ev100": [
+    7.0,
+    8.5
+   ],
+   "postes": true,
+   "letreiros": true
+  },
+  {
+   "id": "manha",
+   "nome": "Manhã de sol",
+   "data": "29/12",
+   "hora": "09h36",
+   "sol": {
+    "azimute": 97.3,
+    "altura": 55.2,
+    "lux": 82000,
+    "kelvin": 5200,
+    "unreal": {
+     "pitch": -55.2,
+     "yaw": -37.7
+    }
+   },
+   "ceu": {
+    "lux": 15000,
+    "kelvin": 10000
+   },
+   "nuvem": 0.38,
+   "molhado": 0,
+   "chuva_mm_h": 0,
+   "nevoa_densidade": 0.003,
+   "ev100": [
+    12.8,
+    14.0
+   ],
+   "postes": false,
+   "letreiros": false
+  },
+  {
+   "id": "meio_dia",
+   "nome": "Sol a pino",
+   "data": "29/12",
+   "hora": "11h12",
+   "sol": {
+    "azimute": 91.5,
+    "altura": 77.1,
+    "lux": 98000,
+    "kelvin": 5600,
+    "unreal": {
+     "pitch": -77.1,
+     "yaw": -43.5
+    }
+   },
+   "ceu": {
+    "lux": 17000,
+    "kelvin": 10000
+   },
+   "nuvem": 0.42,
+   "molhado": 0,
+   "chuva_mm_h": 0,
+   "nevoa_densidade": 0.002,
+   "ev100": [
+    13.0,
+    14.3
+   ],
+   "postes": false,
+   "letreiros": false
+  },
+  {
+   "id": "nublado",
+   "nome": "Nublado",
+   "data": "29/12",
+   "hora": "15h00",
+   "sol": {
+    "azimute": 261.6,
+    "altura": 50.7,
+    "lux": 0,
+    "kelvin": 6500,
+    "unreal": {
+     "pitch": -50.7,
+     "yaw": 126.6
+    }
+   },
+   "ceu": {
+    "lux": 11000,
+    "kelvin": 6800
+   },
+   "nuvem": 1.0,
+   "molhado": 0,
+   "chuva_mm_h": 0,
+   "nevoa_densidade": 0.005,
+   "ev100": [
+    10.6,
+    12.0
+   ],
+   "postes": false,
+   "letreiros": true
+  },
+  {
+   "id": "temporal",
+   "nome": "Temporal de verão",
+   "data": "29/12",
+   "hora": "16h30",
+   "sol": {
+    "azimute": 256.0,
+    "altura": 30.5,
+    "lux": 0,
+    "kelvin": 6500,
+    "unreal": {
+     "pitch": -30.5,
+     "yaw": 121.0
+    }
+   },
+   "ceu": {
+    "lux": 1300,
+    "kelvin": 7200
+   },
+   "nuvem": 1.0,
+   "molhado": 1,
+   "chuva_mm_h": 40,
+   "nevoa_densidade": 0.02,
+   "ev100": [
+    7.8,
+    9.2
+   ],
+   "postes": true,
+   "letreiros": true
+  },
+  {
+   "id": "sol_depois_da_chuva",
+   "nome": "Sol depois da chuva",
+   "data": "29/12",
+   "hora": "17h48",
+   "sol": {
+    "azimute": 250.2,
+    "altura": 13.4,
+    "lux": 26000,
+    "kelvin": 3100,
+    "unreal": {
+     "pitch": -13.4,
+     "yaw": 115.2
+    }
+   },
+   "ceu": {
+    "lux": 4600,
+    "kelvin": 9500
+   },
+   "nuvem": 0.66,
+   "molhado": 0.85,
+   "chuva_mm_h": 0,
+   "nevoa_densidade": 0.006,
+   "ev100": [
+    10.0,
+    11.8
+   ],
+   "postes": false,
+   "letreiros": true
+  },
+  {
+   "id": "hora_azul",
+   "nome": "Hora azul",
+   "data": "29/12",
+   "hora": "19h12",
+   "sol": {
+    "azimute": 242.4,
+    "altura": -4.2,
+    "lux": 0,
+    "kelvin": 0,
+    "unreal": {
+     "pitch": 4.2,
+     "yaw": 107.4
+    }
+   },
+   "ceu": {
+    "lux": 34,
+    "kelvin": 14000
+   },
+   "nuvem": 0.45,
+   "molhado": 0.35,
+   "chuva_mm_h": 0,
+   "nevoa_densidade": 0.007,
+   "ev100": [
+    5.4,
+    6.6
+   ],
+   "postes": true,
+   "letreiros": true
+  },
+  {
+   "id": "noite_seca",
+   "nome": "Noite seca",
+   "data": "29/12",
+   "hora": "22h00",
+   "sol": {
+    "azimute": 216.0,
+    "altura": -33.8,
+    "lux": 0,
+    "kelvin": 0,
+    "unreal": {
+     "pitch": 33.8,
+     "yaw": 81.0
+    }
+   },
+   "ceu": {
+    "lux": 0.35,
+    "kelvin": 4500
+   },
+   "nuvem": 0.8,
+   "molhado": 0,
+   "chuva_mm_h": 0,
+   "nevoa_densidade": 0.006,
+   "ev100": [
+    4.8,
+    5.3
+   ],
+   "postes": true,
+   "letreiros": true
+  },
+  {
+   "id": "garoa",
+   "nome": "Garoa de junho à noite",
+   "data": "21/06",
+   "hora": "23h00",
+   "sol": {
+    "azimute": 273.0,
+    "altura": -74.4,
+    "lux": 0,
+    "kelvin": 0,
+    "unreal": {
+     "pitch": 74.4,
+     "yaw": 138.0
+    }
+   },
+   "ceu": {
+    "lux": 0.6,
+    "kelvin": 4200
+   },
+   "nuvem": 1.0,
+   "molhado": 0.75,
+   "chuva_mm_h": 1,
+   "nevoa_densidade": 0.045,
+   "ev100": [
+    4.8,
+    5.4
+   ],
+   "postes": true,
+   "letreiros": true
+  },
+  {
+   "id": "inverno",
+   "nome": "Manhã fria de junho",
+   "data": "21/06",
+   "hora": "08h54",
+   "sol": {
+    "azimute": 48.5,
+    "altura": 23.5,
+    "lux": 62000,
+    "kelvin": 4300,
+    "unreal": {
+     "pitch": -23.5,
+     "yaw": -86.5
+    }
+   },
+   "ceu": {
+    "lux": 9500,
+    "kelvin": 9500
+   },
+   "nuvem": 0.3,
+   "molhado": 0.1,
+   "chuva_mm_h": 0,
+   "nevoa_densidade": 0.008,
+   "ev100": [
+    12.2,
+    13.6
+   ],
+   "postes": false,
+   "letreiros": false
+  }
+ ]
+}
