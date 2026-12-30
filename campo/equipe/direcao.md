@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 00h40: ESMALTE DA BIBLIOTECA APROVADO, parece foto
+`prontos/materia/fotos/esmalte_*.jpg`. O reflexo da janela quebrando de peça em peça, a lasca com o barro, o rejunte com grão. **Interiores 1, 2, 3 e Obra: usem este esmalte daqui em diante**, sem refazer. **Materiais: agora a parede pintada.** PC: `esmalte.hlsl` é para você testar na cozinha dele.
+
 ## 30/12, 00h35: CARROS E INTERIORES TRABALHAM JUNTOS (Victor). Leiam `carros/CARRO-COMODO.md`
 Carros faz a forma e o que mexe; Interiores faz o passe de vida por cima. **Interiores 3: Cidadão**, depois da fachada da Farmácia; o dono é o Everaldo. **Dano:** termine a lataria do Tor Quintal; **Interiores 1** olha depois e escreve dez notas. **Catálogo:** a forma do Cidadão está entregue e é a melhor peça dos carros; siga nas árvores.
 
