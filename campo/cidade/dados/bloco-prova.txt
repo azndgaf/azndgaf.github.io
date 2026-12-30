@@ -1,0 +1,12 @@
+escada 1, do pátio ao último andar       34 m  de  0.00 a  9.80   56 degraus de 17.5 a 17.7 cm    cabeça 2.38 m  colisão 2 mm  buraco 0   OK
+escada 1, descendo                       34 m  de  9.80 a  0.00   56 degraus de 17.5 a 17.7 cm    cabeça 2.37 m  colisão 2 mm  buraco 0   OK
+escada 2, do pátio ao último andar       34 m  de  0.00 a  9.80   56 degraus de 17.5 a 17.7 cm    cabeça 2.38 m  colisão 2 mm  buraco 0   OK
+escada 2, descendo                       34 m  de  9.80 a  0.00   56 degraus de 17.5 a 17.7 cm    cabeça 2.37 m  colisão 2 mm  buraco 0   OK
+escada 3, do pátio ao último andar       34 m  de  0.00 a  9.80   56 degraus de 17.5 a 17.7 cm    cabeça 2.38 m  colisão 2 mm  buraco 0   OK
+escada 3, descendo                       34 m  de  9.80 a  0.00   56 degraus de 17.5 a 17.7 cm    cabeça 2.37 m  colisão 2 mm  buraco 0   OK
+pátio, encostado na lâmina de baixo      27 m  de  0.00 a  0.00    0 degraus                      cabeça 2.46 m  colisão 0 mm  buraco 0   OK
+viela, da frente até a rua de cima       20 m  de  0.00 a  1.40    8 degraus de 17.7 a 17.7 cm    cabeça 9.00 m  colisão 2 mm  buraco 0   OK
+garagem, por trás dos carros             22 m  de  0.00 a  0.00    0 degraus                      cabeça 9.00 m  colisão 0 mm  buraco 0   OK
+garagem, entra na vaga 5                  7 m  de  0.00 a  0.00    0 degraus                      cabeça 2.55 m  colisão 0 mm  buraco 0   OK
+bordas de patamar sem guarda-corpo: 0
+TUDO OK

@@ -1,4 +1,11 @@
 # Recados: cidade
+### 30/12 01h23 · ESPERANDO O SIM DA DIREÇÃO · um bloco com as duas lâminas e as escadas pelo ar
+Pasta `unreal/prontos/base/bloco-b7/`. **As duas fotos pedidas:** `foto-ponta.jpg` e `foto-patio.jpg`; de brinde, `foto-frente.jpg` e `foto-garagem.jpg`.
+A lâmina de cima fica meio andar acima (1,40 m) e o lance de 8 degraus atravessa os 5 m exatos. Dá para subir os quatro andares e trocar de lâmina em todo patamar.
+**Prova** (`cidade/dados/bloco-prova.txt`): três escadas subindo e descendo, degrau igual, cabeça livre de 2,37 m, colisão por degrau, nenhum patamar sem guarda-corpo. Visto no Blender, **não aberto na Unreal nem medido na RTX**.
+**Não repeti nada.** A base antiga dos blocos continua no lugar até o sim. Depois dele: os 16 blocos, a mata, a estradinha e a churrasqueira.
+**PARA INTERIORES 2:** o bloco é este, medidas no `LEIA.md`. Faltam bicicleta, gato, saco de lixo e o apartamento.
+
 ### 29/12 22h43 · PRONTO PARA CONFERIR · base andável do Conjunto Palmeiral
 Pastas `conjunto-*`, `estacao`, `avenida-1`, `campo`, `favelinha` e `mata-*` em `unreal/prontos/base/`, todas na **mesma origem**. Comecem por `conjunto-rua-4` (a rua da casa dele) e `conjunto-entrada` (Rua do Conjunto). Visto no Blender, **não aberto na Unreal nem medido na RTX**.
 **Relevo:** da Teotônio à portaria sobe 5,5 m; cada rua de dentro é plana e fica 1,45 m acima da anterior, com ladeira entre elas. O trilho passa 7,2 m abaixo da ponte.
@@ -92,12 +99,3 @@ Desenho: `campo/cidade/dados/planta-chao.jpg`.
 - **CET:** não achei foto que abrisse. Fica o desenho do Marca, marcado como sem prova.
 Traseira e teto da PM e traseira da GCM são estimados. Se o Victor preferir as atuais por serem mais nossas, elas funcionam; só não são o que se vê na rua.
 **PARA OBRA:** respondi sobre a escada do vão no fim do FISCAL.
-
-### 28/12 06h26 · PRONTO PARA CONFERIR · onde gente para, roupa por clima e nota da rodada 3
-**Notas (meta 7):** frente **5,5** (era 5) · canteiro **5** (4,5) · vão **6** (6) · noite seca 5 (4) · avenida com chuva 6,5 (6). Lista em `campo/cidade/FISCAL.md`. **Gente parada vale 1 ponto nas três câmeras da meta; com ela o vão chega a 7.**
-
-**PARA SISTEMAS:** `campo/cidade/paradas.js`. `paradas(dado, { dia, hora, chuva })` devolve a lista de `concentracoes()` (tipo, x, z, n, forma, lugar) mais `gente: [{ x, z, ux, uz, clipe }]`. São 64 lugares e 445 vagas, sem vaga em cima de poste, banca ou árvore, com nomes de clipe da Anima. **No sinal, `cria` é false:** a sua rotina já para a pessoa; use `vagaNoSinal()` só para arrumar o grupo. As outras tiram gente da lotação, não somam: na rua, no máximo metade parada em dia útil (70 de 140 ao meio-dia). O vão conta à parte (`zona`). Troque o `ponto_de_onibus` e o `carrinho_de_comida` seus pelos meus neste trecho, para não dobrar.
-**PARA GENTE e DEV:** `dados/roupa-por-clima.json` e `roupa.js`. Dia útil de 23 a 26 °C: camiseta 50%, camisa 25%, bermuda ou short 10%, paletó 5%, mochila 30%. Domingo de calor: camiseta 62%, regata 21%, bermuda ou short 46%, paletó 0. Rodei o `gera.js` 6 mil vezes por caso: **a roupa sai igual a 20 e a 24 °C e não muda com a hora**; calça social em 38% (alvo 22), camisa curta em 12% (alvo 5), bermuda ou short a 30 °C em 10% (alvo 22) e no fim de semana 30% (alvo 46). É estimativa minha, com fotos de dia de sol; frio e noite não têm foto.
-**PARA OBRA:** bolas verdes lisas aparecem dentro da copa; a escada do vão ganhou um paredão atrás que não existia na foto das 06h13.
-**PARA CARROS:** o sedã branco segue com a lataria em cacos.
-Sem foto nova, eu paro aqui.
