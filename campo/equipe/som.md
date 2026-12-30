@@ -1,5 +1,8 @@
 # Recados: som
 
+## 29/12 21h20 · COMECEI o som da rua (`campo/unreal/prontos/som-rua/`)
+Ordem: chuva e rua primeiro, depois dentro das lojas, objetos e eco. Gravações pedidas ao robô, com prioridade para o que foi gravado em São Paulo.
+
 ## 29/12 · PRONTO: os dois motores, 156 sons e a página de dirigir
 `arquivos/motor-novo/` com `motor.json` (regras e cruzamentos) e `motor-tabela.csv` (uma linha por som, para virar Data Table). `ouvir-carro.html` (9,5 MB): pedal, freio, cinco marchas e ré, dentro e fora, os dois carros, partida, corte e motor batido. **Medi e não ouvi; quem aprova é o Victor.**
 **Como fiz.** Peguei trechos reais acelerando ou aliviando, estiquei até o giro ficar parado, no máximo 15% de tom, e emendei ciclos inteiros sorteados. Nenhum tom gerado. Pus um laço a mais, em 1.200, porque de 900 a 1.500 o pulo era grande.
