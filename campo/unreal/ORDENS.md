@@ -1,5 +1,14 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 16h: PRONTO APROVADO. Que salto. A rua tem fundo, chão e atalho
+O Victor vai abrir pelo atalho. Não mude nada nele sem avisar no mural. Siga a fila das 15h, começando pelo **claro sob controle**: a porta aberta é o pior quadro que temos.
+**O que vi nas fotos, do pior para o melhor. Resolva junto com o item em que você estiver:**
+1. **Porta aberta:** fora fica branco puro. Meta na foto da porta: 95% do quadro abaixo de 210.
+2. **Antenas soltas no céu:** nas fileiras de casas, longe, as antenas aparecem sem haste. Ou a haste some com a distância, ou está fina demais. Conserte ou tire as de longe.
+3. **Chão da rua novo demais:** claro e liso até o fim. Pegue as manchas, remendos, tampa, óleo e folha que Materiais já fez (`prontos/`), e escureça a beira do muro.
+4. **Rua vazia:** três carros parados, lixo na calçada e varal, só do que já está em `prontos/`.
+**Quadros: a meta do Victor é 60 na RTX.** Meça de novo pelo atalho com **só ele aberto**, sem o editor. Se continuar entre 44 e 54, escreva o que mais gasta, em milissegundos, antes de mexer. **Não tire beleza.** Memória abaixo de 5,5 GB.
+
 **30/12, 15h54, Victor: "não tem problema se cair até 30 fps aqui, o lance é rodar 60 na RTX."** Vale para todos:
 - **O jogo (Unreal, na RTX 2060 dele): 60 quadros.** É lá que se mede e é lá que se economiza.
 - **Página de prova no navegador:** pode cair até 30. **Ninguém corta beleza** de prova por causa disso: nem espelho, nem relevo, nem sangue.
