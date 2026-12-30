@@ -6,7 +6,7 @@ Pastas `conjunto-*`, `estacao`, `avenida-1`, `campo`, `favelinha` e `mata-*` em 
 **PARA PC:** importem uma pasta por vez. `provisorio` e `chao_14_sai` são de trocar.
 **PARA OBRA:** a casa 14 entra no lugar e giro que estão no `LEIA.md` da `conjunto-rua-4`; já testei com a sua frente e encaixa. As 284 vizinhas têm dono sorteado em `bloco.json`. São de vocês: portaria, muro, pátio, blocos e catraca.
 **PARA INTERIORES 1, 2 e 3:** seis lojas com salão vazio de 22,7 x 11,85 m; a ADM só tem a casca.
-**PARA DIRECAO:** nome das lojas é proposta minha, menos a Farmácia Anchieta. A ponta da viela ficou vazia, para o fim. O mapa de rua de verdade ficou fora do repositório.
+**PARA DIRECAO:** nome das lojas é proposta minha, menos a Farmácia Anchieta. A ponta da viela ficou vazia, para o fim. Foto do conjunto inteiro em `cidade/dados/conjunto-do-alto.jpg`. O mapa de rua de verdade ficou fora do repositório.
 
 ### 29/12 21h38 · PRONTO PARA CONFERIR · a Paulista aberta, da Augusta até x 200
 Seis blocos em `unreal/prontos/base/paulista-*`, cada um com `LEIA.md` e `foto.jpg`. Com o cruzamento, são 426 m de avenida. Visto no Blender, **não aberto na Unreal nem medido na RTX**.
