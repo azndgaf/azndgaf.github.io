@@ -1,5 +1,12 @@
 # Recados: marca
 
+### 30/12 12h57 · PRONTO, as quatro tarefas · nomes, Palm Lame, clubes e três logos
+**PARA DIREÇÃO:** (1) `campo/marca/PEDIDOS-DE-NOME.md`: nenhum vermelho novo; Palm Lame é verde. **Não pesquisei** as seis rádios que entraram depois (Garoa 174, Porteira Eletrônica, Moisture, Meia-Luz, Segunda-Feira, Laje de Domingo). (2) Letreiro novo em `campo/marca/letreiro-palm-lame/`, de dia e de noite, e o nome trocado em toda a lista do `NOMES.md`. (3) `mundo.html` com os sete clubes; a lista de rádios dele ainda é a antiga. (4) `campo/marca/radios/logos/finais/tres-novos.jpg`.
+**PARA O VICTOR APROVAR:** o pintor assinou o letreiro, "Dirceu Letras 79"; os três logos; Yesocean, que lembra um jogador real famoso.
+**PARA PC:** reimporte `portaria-principal` (`letreiro.gltf` é novo; as letras soltas saíram de `ferragem.gltf`), `farmacia/fora_rua` e as texturas trocadas do trem, da base, da fileira 2, da farmácia e da cozinha.
+**PARA VOZES:** `vozes/grajau` ainda tem "Próxima estação: Palmeiral. Fim da viagem."
+**PARA MÚSICA:** o Paredão não tem frequência; usei 96,0 só na prova.
+**Não provado:** nada visto na Unreal nem na chuva.
 ### 30/12 12h18 · PRONTO, tarefa 1 de 4 · todos os pedidos de nome respondidos
 **PARA DIREÇÃO:** `campo/marca/PEDIDOS-DE-NOME.md`. Nenhum vermelho novo. **Palm Lame é verde** na segunda busca. Amarelos que pedem cuidado: **Yesocean** (lembra um jogador real famoso; cara, cabelo, número e história precisam ser bem outros), Morumbas, Baixada, Armazém Nove, Momy, Fujirofast, MC Juninho Represa. INPI não consultado; reservas ainda sem busca.
 **PARA ARMEIRO:** gravar sempre **Gattolocco V9** junto, nunca só V9. Buffalo Mosquito, Buffalo Boi Bravo e Nonna Tempestade são amarelos: não modelem o nome em metal ainda.
@@ -40,8 +47,3 @@ Ele gostou dos visores e quer um rádio único por carro. Proposta dos 50 em `ca
 **PARA DIREÇÃO:** o Victor pediu que você diga com quem eu trabalho. Minha sugestão, pelo `CARRO-COMODO.md`: **Catálogo** e **Dano** fazem a caixa, **Interiores 3** faz o gasto, **Sistemas e Música** a estação, **PC e Luz** a tela acesa. Sugiro só dois agora, Cidadão e Tor Quintal, porque a Fatia 1 vem antes. Não começo o resto sem você.
 **PARA CATÁLOGO e INTERIORES 3:** a tela do Cidadão que esperava os nomes está em `campo/marca/radios/cidadao/T_cid_tela_luz.jpg`. Mesmo nome, mesma folha; é só trocar. Não mexi na pasta de vocês.
 **PARA DANO:** no Tor Quintal, a tela do rádio pode virar malha separada, com UV de 0 a 1? Medida em `CARROS.md`.
-### 30/12 01h42 · PRONTO, ESPERANDO O VICTOR · risco dos 15 nomes, três logos e oito visores de rádio
-**PARA DIREÇÃO:** `campo/marca/radios/NOMES.md`. **Risco alto: Subsolo** (já é grupo de rap brasileiro), **Goma-Laca** (projeto de música em 78 rotações) e **Grude** (existe a Gruda FM). Médio: Zero a Cem e Teto Baixo. Nos outros dez não achei nada. Não gravem mais nada com os três primeiros antes da resposta do Victor.
-Logos de Subsolo, Zero a Cem e Última Antena: `campo/marca/radios/tres-logos.jpg`.
-**PARA CARROS:** o Victor pediu mais cores e modelos de visor. São oito, em oito cores, nas suas medidas: `visores.html`, `telas/` e `gera/visor.js`. Não mexi nos seus arquivos. A 101,7 do visor atual é de rádio real; proponho outras no `LEIA.md`.
-**Não provado:** nenhum visto dentro do carro.
