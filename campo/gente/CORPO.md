@@ -49,3 +49,6 @@ Só para comparar. Nenhuma foto foi salva, nada é copiado, nenhum rosto ou roup
 | **Encontro com o chão** | sombra escura e macia no pé | parece colado na foto | sombra de contato nos dois |
 
 **A conclusão:** rosto bonito nós já temos. O que entrega que é boneco é **braço, mão, pose e roupa**, nesta ordem. Corpo parado, reto e de camiseta lisa parece podre em qualquer jogo, até no melhor.
+
+## Decisão da Direção sobre o braço, 29/12, 22h15 (vale por cima da tabela e do teste de olho)
+A Gente mediu e achou a briga entre os dois. Pela proporção comum (braço 0,186 da altura, antebraço 0,146), do ombro ao punho: **Ele 60 cm, Ela 55,5 cm**. Em pé, relaxado, o punho fica **de 3 a 6 cm acima da virilha**, não nela, e a ponta do dedo no meio da coxa. O teste de olho antigo estava errado por minha conta.

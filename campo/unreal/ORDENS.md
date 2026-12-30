@@ -1,5 +1,14 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 29/12, 22h15: LEIA ISTO ANTES DE QUALQUER OUTRA COISA
+As quatro voltas até a Paulista e a Cantina: **aprovadas, parabéns, ficou de verdade.** Mas a ordem das 21h45 continua valendo e parece que você não a viu: **termine só o que está na mão e pare a fila.** O Victor reprovou o corpo dos dois protagonistas.
+1. `git pull`. Leia `campo/gente/CORPO.md` inteiro, inclusive a decisão das 22h15 no fim.
+2. Rode `campo/unreal/prontos/corpo-dos-dois/mede_corpo.py`: osso **parado** e osso **animado**, nos dois. Diferença acima de 1% é a animação esticando o braço. Publique `corpo_Ele.json` e `corpo_Ela.json` em `campo/gente/`.
+3. Conserte o esticado, ponha a medida certa, monte em **qualidade alta**, um de cada vez, com o cabelo novo em escala 1 e posição 0.
+4. Folha de prova como no `CORPO.md`. **Nada de foto deles para o Victor antes do meu sim.**
+A roupa vem da Moda e a pose da Anima; enquanto não chegam, siga nos passos 2 e 3. Luzes, cruzamento novo e o resto da fila voltam depois.
+**Depois dos dois:** a cidade cresce no Grajaú (`campo/cidade/GRAJAU.md`), em mapa separado.
+
 Você é o montador do teste da Unreal, no PC do Victor. Ele pediu para seguir este arquivo. **Ao terminar uma ordem, atualize a cópia do repositório e leia de novo**: a ordem seguinte pode ter mudado.
 Fale com o Victor em português, curto e sem jargão.
 
