@@ -17,3 +17,20 @@ Victor, 30/12, 18h11 a 18h23: "todos os tipos de lâmina, cada um com seu impact
 - **Atropelamento:** nada de animação pronta. Para-choque pega a canela, o corpo sobe no capô, voa e arrasta. Na Unreal, usar o carro de verdade.
 **Para a Unreal:** esta tabela vira uma função só, chamada pelo contato da física. Primeiro o arrasto e a batida; lâmina depois.
 **Falta:** machado, canivete, navalha, serrote e garrafa quebrada; osso que quebra e muda a forma do membro; roupa que rasga e solta pedaço; quina de verdade no laboratório.
+
+## A régua: o boneco medido contra gente (30/12, noite)
+Victor: "precisa medir melhor a batida, peso, física, pesquisa bastante". Medidor em `gelatina/regua.py`. **Todo corpo novo passa por esta tabela antes de ir para o jogo.**
+
+| Medida | Estava | Ficou | De onde vem o alvo |
+|---|---|---|---|
+| Peso do corpo | 53 kg | 76 kg | homem médio; cada parte em % por de Leva 1996 (cabeça 6,9; coxa 14,2 cada; canela 4,3 cada) |
+| Atrito deitado no chão | 1,2 (medida ruim: batia nos outros) | 0,60 a 0,64 | 0,6 é o valor usado nas contas de atropelamento (arXiv 0803.2402) |
+| Luva no contato | 5,1 m/s | 7,7 m/s | olímpico: 9,1 em média, com 2,9 kg de massa (Walilko 2005) |
+| Cabeça depois do direto | 1,4 m/s | 2,9 m/s | conta da massa repartida |
+| Cabeça batendo no capô a 30 por hora | 80 ms, 8,6 m/s | 80 ms, 9,5 m/s | 50 a 140 ms na maioria; 83% da velocidade do carro, com folga de 23 (PMC8724547). O nosso está no alto |
+| Corpo depois do carro a 30 | 5,8 m/s | 7,0 m/s | perto de 0,9 da velocidade do carro |
+| Cabeça no chão em queda mole | 2,6 a 4,0 m/s | 3,0 a 4,4 m/s | 2,0 a 7,4 (PubMed 25608913) |
+| Empurrão do tiro | até 3 vezes o real | peso x velocidade do projétil | bala fura, não arremessa: quem cai, cai porque a perna falha |
+
+**Regras que saem daqui:** 1) peso é por parte do corpo, nunca um número só; 2) susto e empurrão são coisas separadas; 3) soco do jogador começa mais lento e chega ao olímpico treinando na academia; 4) gordo e magro mudam o peso de cada parte, não só a forma.
+**Não medido:** distância do arremesso a 45 e 60 por hora (a sala acaba antes), fluidez na máquina do Victor.

@@ -1,5 +1,8 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+## Versão 11 (30/12, noite): peso e batida medidos
+Corpo de 76 kg com o peso certo em cada parte, atrito de pano no chão, soco pela velocidade da luva, tiro que não arremessa. Tabela do antes e depois em `../FERIDAS.md`.
+
 ## Versões 9 e 10 (30/12, 18h45): lâminas, batida, ralado e atropelamento
 A regra toda está em `../FERIDAS.md`. Arquivos novos: `src/laminas.js` (facão, faca, estilete, vidro, punhal, na mão), `src/contato.js` (batida e arrasto), carrinho de teste em `src/sala.js`.
 Provado aqui: antebraço decepado com 103 J, sobrando 43; tronco e cabeça seguram o facão; atropelado a 30 por hora voa, rala mão, cotovelo e rosto e deixa rastro. **Não medido:** fluidez na máquina do Victor.
