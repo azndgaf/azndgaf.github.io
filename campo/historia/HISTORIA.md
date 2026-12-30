@@ -8,7 +8,7 @@ Tom: realista e sério; humor só em detalhe pequeno. Diálogo original. Droga e
 ## Os dois
 - **Ela, 28 [V]:** morava em **Diadema**. O pai batia nela e na mãe. Um dia vai embora e corre para a casa do namorado. **[P]** Ela ficou até essa idade pela mãe, e a mãe não quis sair junto: é a ferida que puxa a história inteira, e a razão de cada real juntado. A violência do pai **não é mostrada como espetáculo**: som atrás da porta, um copo no chão, a mochila já pronta.
 - **Ele, 31 [V]:** mora no **Grajaú**, numa casinha de condomínio. Quieto. Kauan é amigo dele desde criança.
-- **O condomínio [V]: Conjunto Palmeiral**, no Grajaú, inventado (era Palmares; o Victor aprovou a troca em 29/12, porque existe um Palmares de verdade).
+- **O condomínio [V]: Conjunto Palmeiral**, no Grajaú, inventado; nome aprovado pelo Victor em 29/12.
 
 ## Capítulo 1: Grajaú
 1. **A fuga.** Diadema, de noite. Ela sai com uma mochila, pega o ônibus. Primeiros controles: andar, esconder, correr, celular.
