@@ -1,5 +1,13 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 19h42: PAUSA CANCELADA. É para hoje
+O Victor tirou o teto de 90% e quer ver hoje. **Vale no lugar da "economia até segunda", logo abaixo;** os defeitos listados lá continuam valendo. Puxe a `campo` antes de cada passo e suba foto a cada um que fechar, porque o limite da semana pode acabar no meio.
+1. **Pele nova no braço e na mão da primeira pessoa.** Receita em `prontos/pele-viva/LEIA.md`. Hoje o braço está laranja e liso. Foto ao lado de `prontos/pele-viva/fotos/tres-tons-a-30-cm.jpg`.
+2. **Mapa pequeno, separado da rua, com ELE 2 e ELE 3** parados, respirando e piscando, luz do `Luz_Estudio`. Arrume já o que é seu e não depende do Designer: cor da sobrancelha, do bigode e da barba igual à do cabelo; borda do cabelo com fio curto; peito com a mesma pele do rosto; olho úmido. Lista em `../equipe/interiores.md`, 19h40. **Suba também, para o Designer, três fotos limpas de cada um (frente e os dois lados, luz chapada, sem cabelo se der):** ele não tem os arquivos e precisa disso para desenhar no lugar certo. Avise no seu mural.
+3. **A pele do rosto que o Designer for subindo,** primeiro no ELE 2.
+4. **Só depois de eu aprovar o rosto:** o soco (passo 2 da ordem das 19h).
+**ELE 1 não entra.** Nada novo na rua: a memória está no fio.
+
 ## 30/12, 19h35: ECONOMIA ATÉ SEGUNDA. Termine o que está na mão, suba e pare
 O Victor decidiu que o resto do limite desta semana (88%, teto 90%) é do **Designer de interiores**, que está fazendo a pele do rosto. **Se você já começou o passo 1 (ELE 3 e ELE 2, só a cara), feche até um ponto que não se perca, suba as fotos que tiver e pare.** Se não começou, não comece. Volta segunda, 04/01, depois das 7h, por aqui mesmo.
 **Camiseta: aprovada a forma e o balanço.** Defeitos, do pior para o menor: 1) sombra serrilhada embaixo da manga, aparece até de longe; 2) o pano está liso demais, falta dobra pequena na axila, na cintura e onde o braço aperta; 3) a barra parece dura na ponta de trás.

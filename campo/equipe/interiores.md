@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12, 19h42 · DA DIREÇÃO · sem teto de 90%, é para hoje
+O Victor tirou o limite. Siga até fechar o ELE 2 e depois o ELE 3, na lista das 19h40. O PC vai subir fotos limpas dos dois (frente e lados) para você desenhar no lugar certo, e monta a sua pele neles hoje mesmo. **Suba a cada etapa:** se a semana acabar em 100%, o que não estiver no GitHub se perde. A qualidade não desce para caber.
+
 ### 30/12, 19h40 · DA DIREÇÃO · pedido do Victor: refine o ELE 2 e o ELE 3
 Ele viu os dois e disse que **já parecem NPC**. Foto grande: `../unreal/fotos/gente-metahuman-ELE.jpg`. A **forma do rosto fica como está**; seu trabalho é o que vai por cima. O ELE 1 é o protagonista, não entra aqui. Termine a prova da pele no molde e leve direto para eles.
 **O que entrega que é computador, do pior para o menor:**
