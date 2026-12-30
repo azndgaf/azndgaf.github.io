@@ -15,8 +15,9 @@ def estrago(tipo, X, Z, fase):
     n1 = ruido(X.shape, (3, 3), 91) * .5 + ruido(X.shape, (18, 14), 92); dn = sm(-.9, .7, n1)
     P = [(L - 168, 872, 7, 1.)] + ([(L - 205, 760, -11, .8)] if fase != 'marcada' else []) + ([(L - 128, 905, 16, .9)] if fase in ('aberta', 'castigada') else [])
     for k, (cx, cz, a, f) in enumerate(P):
-        b = bota(X, Z, cx, cz, a); des = bota(X + 7, Z - 11, cx, cz, a); e['sola'] = np.maximum(e['sola'], np.maximum(b * dn, .30 * des * dn) * f * (.55 + .45 * sm(cz - 160, cz + 60, Z))); s = np.radians(a); sx, sz = cx + 105 * np.sin(s), cz - 105 * np.cos(s)
-        e['afunda'] += f * (1.5 * np.exp(-(((X - sx) / 30) ** 2 + ((Z - sz) / 26) ** 2) ** 1.4) + .7 * np.exp(-(((X - cx) / 46) ** 2 + ((Z - cz - 50) / 70) ** 2) ** 1.5)); e['po'] = np.maximum(e['po'], bota(X, Z, cx, cz, a, 1.02) * sm(.2, -1.2, n1) * .8 * f)
+        um = f if k == 0 else 0.   # um pe so: os outros golpes amassam, mas nao carimbam
+        falha = sm(.05, 1.15, n1 + .9 * np.exp(-(((X - cx - 14) / 34) ** 2 + ((Z - cz - 62) / 58) ** 2)) + .5 * np.exp(-(((X - cx) / 30) ** 2 + ((Z - cz + 104) / 26) ** 2)) - .15); b = bota(X, Z, cx, cz, a); e['sola'] = np.maximum(e['sola'], b * falha * um); s = np.radians(a); sx, sz = cx + 105 * np.sin(s), cz - 105 * np.cos(s)
+        e['afunda'] += f * (1.5 * np.exp(-(((X - sx) / 30) ** 2 + ((Z - sz) / 26) ** 2) ** 1.4) + .7 * np.exp(-(((X - cx) / 46) ** 2 + ((Z - cz - 50) / 70) ** 2) ** 1.5)); e['po'] = np.maximum(e['po'], bota(X, Z, cx, cz, a, 1.02) * sm(-.1, -1.5, n1) * .45 * um)
     om = np.exp(-(((X - (L - 190)) / 105) ** 2 + ((Z - 1400) / 62) ** 2) ** 1.6); e['afunda'] += .8 * om; e['po'] = np.maximum(e['po'], om * sm(-.2, 1.4, ruido(X.shape, (40, 5), 95)) * .55)
     e['risco'] = np.maximum(riscos(X, Z, L - 170, 860, (60, 90), 16 if fase == 'marcada' else 30, 7, (78, 28), (25, 120), .55), riscos(X, Z, L - 190, 1390, (80, 45), 9, 8, (12, 20), (40, 160), .45)); return e
 def popular(nome, F, box, tam, fase, dist=None, sem=3):
