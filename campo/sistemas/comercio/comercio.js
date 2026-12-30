@@ -36,7 +36,7 @@ export function criaComercio({ loja, ramos, produtos, precos, semente = 1, calor
   const turnos = equipe.flatMap((e) => e.b - e.a > 10 ? Array.from({ length: Math.ceil((e.b - e.a) / 9) }, (_, i, l = Math.ceil((e.b - e.a) / 9)) => ({ ...e, id: `${e.id}/${i + 1}`, a: e.a + (e.b - e.a) * i / l, b: e.a + (e.b - e.a) * (i + 1) / l, p: pessoa(semente * 97 + 500 + i * 29 + e.id.length) })) : [e]);
   // sábado e domingo a loja abre e fecha em outra hora: o turno acompanha
   const daHora = (e, Q) => { const u = F.horas.util || F.horas.sab || F.horas.dom; return [e.a <= u[0] ? Q[0] + (e.a - u[0]) : e.a, e.b >= u[1] ? Q[1] + (e.b - u[1]) : Math.min(e.b, Q[1] + .2)]; };
-  const marcaDe = (e) => e.marca ??= [...e.id].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) >>> 12;      // cada um com a sua sequência, mesmo no mesmo cargo
+  const marcaDe = (e) => e.marca ??= Math.imul([...e.id].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7), 0x9E3779B1) >>> 9;      // cada um com a sua sequência, mesmo no mesmo cargo
   // tarefas em grupos de 8 blocos: começa pela principal e nunca repete a anterior
   function tarefa(e, bl, q){ const l = [...(TAREFAS[e.papel] || []), ...COMUM], b0 = Math.floor(bl / 8) * 8; let x = l[marcaDe(e) % Math.min(l.length, 3)][0]; const primeira = x; for (let b = b0 + 1; b <= bl; b++){ const y = x, fim = b === b0 + 7; x = sorte(900 + b * 17 + marcaDe(e) % 9973, q).peso(l.filter(([a]) => a !== y && !(fim && a === primeira))); } return x; }
   // ---------- os fregueses do dia: sorteados uma vez, por hora de chegada. Os de sempre vêm primeiro
