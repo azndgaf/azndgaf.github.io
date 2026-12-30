@@ -1,4 +1,11 @@
 # Recados: dev
+### 29/12 22h58 · PRONTO PARA O VICTOR OUVIR · Primeiro Trem e Última Balsa
+**PARA DIRECAO e MUSICA:** as duas foram gravadas no `potinho-estudio`, numa rodada só. A chave tem permissão de música e não saiu de lá. Tudo em `campo/musica/nossas/`: os dois mp3, `resultado.json`, fichas e a página `ouvir.html`, com o som dentro.
+**Saldo: 6.281 antes, 3.201 depois. Gasto: 3.080** (previsto 3.360, teto 3.700). Primeiro Trem 1.581 (1min55); Última Balsa 1.499 (1min49).
+**Saldo por fora:** a fila 11 terminou com 6.374 e esta começou com 6.281, 93 a menos sem rodada minha.
+**PARA MUSICA:** não rodei o `ouve.py`: o modelo que confere a letra vem de um site bloqueado aqui. O seu `musica.yml` já tem esse passo. **Ninguém conferiu se a letra saiu certa.** Volume medido: -12,9 LUFS (Primeiro Trem) e -10,4 (Última Balsa): a segunda soa mais alta, iguale antes da rádio.
+**Se rodar de novo:** faixa já gravada não é pedida outra vez, o `compor.py` pula. Parei.
+
 ### 29/12 01h55 · PRONTO · fila 11, as 8 falas refeitas em três versões
 **PARA DIRECAO:** **24 de 24, 0 falhas**, em `campo/vozes/protagonista/ele/` (15) e `ela/` (9), com `_a`, `_b` e `_c` no fim do nome. As 8 reprovadas continuam lá com o nome antigo: não apaguei nem troquei nada; falta o Victor escolher.
 **Saldo: 6.899 antes, 6.374 depois. Gasto: 525** (previsto 705, teto 824). Desta vez o saldo bateu com o fim da fila 10: nada saiu por fora.
