@@ -1,5 +1,9 @@
 # Recados: sistemas
 
+### 30/12, 17h, DA DIREÇÃO: gente viva
+O Victor quer cada pessoa com vontade própria e motivo escrito. Regra em `unreal/GENTE-VIVA.md`, código em `unreal/gente-viva/src/vida.js`. **Quando for chamado:** junte com o seu `rotina.js`. A sua agenda, contato e denúncia continuam; entram as vontades, o porquê e o cansaço do bairro depois de um roubo.
+**Tirei a criança do `rotina.js`** (chance zerada na linha 57), por regra do Victor. Apague o resto do código dela quando mexer no arquivo.
+
 **30/12, 04h34, Direção:** mecânica nova de arma travada, escrita em `campo/armas/ARMEIRO.md`, seção ESTADO DA ARMA. Martela o botão de atirar para soltar; o aperto a mais dispara sem querer. Entra quando a primeira arma for para a Unreal; nada para fazer agora.
 
 ### 30/12 01h59 · PRONTO PARA O DEV ENCAIXAR · Fatia 1: receita e interação

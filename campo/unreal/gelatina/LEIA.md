@@ -1,5 +1,14 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+## Versão 5 (30/12, 17h): o esqueleto. O Victor achou "meio estranho", e estava
+**O que estava errado:** a cintura girava como parafuso, a perna abria demais quando caía, todos ficavam na mesma pose com os dois joelhos dobrados, e quem levava tiro na perna continuava pisando nela.
+1. **Junta com alcance de gente** (`LIMS`, em graus): lombar gira 9 e dobra 55; quem gira é o peito (35) e o pescoço (75); joelho 0 a 135, nunca para trás; cotovelo 0 a 145; tornozelo 48 para baixo e 18 para cima. **Valores médios de adulto, para jogo.**
+2. **Peso numa perna só:** a de apoio estica, a outra descansa, o quadril inclina e a coluna compensa. Troca de lado a cada 4 a 11 segundos. Cada um tem a sua postura.
+3. **Perna ferida não recebe peso:** ela dobra, o pé sai do chão e o corpo vai para a outra. Feridas as duas, cai.
+4. **Quem cai vivo tenta se aparar:** braço para a frente ou para trás, conforme o lado, e o queixo protege a cabeça. Quem morreu na hora não apara nada.
+5. **Ombro mais largo** (`manequim.js`, aviso ao Designer): deltoide e trapézio; antes o pescoço parecia comprido.
+**Na Unreal:** os mesmos limites no Physics Asset. Lá existe clavícula, que falta aqui: o ombro sobe junto quando o braço sobe. **Falta:** dedos que fecham e abrem, e a clavícula.
+
 **30/12, 16h25: QUARTA VERSÃO. Victor:** "melhorou muito, mas o splash nas paredes tá bizonho; refinar as camadas, o dano."
 - **O defeito:** poucas gotas, grandes, todas escorrendo em faixa. **O conserto** (`src/pintas.js`): até 2.600 gotinhas por tiro, com arrasto do ar, queda e leque. Cada uma cai no lugar calculado, na hora certa (vale na câmera lenta), redonda se bateu de frente e esticada se bateu de lado, e seca pelo tamanho. Só a gota pesada entra no líquido e escorre, em fio fino. Outro corpo no caminho tapa a parede e fica sujo.
 - **Parede com o dobro de nitidez** (1,3 mm por ponto), calculada só onde há líquido.

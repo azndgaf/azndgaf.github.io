@@ -1,5 +1,15 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 17h: CLARO E PRIMEIRA PESSOA APROVADOS. Agora, gente viva na rua
+**A porta aberta ficou linda**, e achar o corpo esticado em 20 cm foi trabalho de mestre. A rua com sol e gente andando já parece jogo.
+**O que ainda vejo:** chão liso demais visto de cima, na primeira pessoa; antebraço grosso na mesma vista; buraco escuro na manga; fundo da rua reto, sem nada parado.
+**Fila, nesta ordem:**
+1. **Prova de colisão**, junto com antenas, chão e rua com coisa parada (bloco das 16h).
+2. **A camiseta nova**, que fecha o buraco do ombro.
+3. **SEIS PESSOAS VIVENDO NA RUA 4:** `GENTE-VIVA.md`, prova 1. **Passou na frente do Pátio.** O Victor viu o rascunho no navegador e achou feio, "The Sims 1". Ele tem que ver isso na rua de verdade. A regra pronta está em `gente-viva/src/vida.js`: leia e traduza, não invente outra.
+4. **Pátio** e o **corpo que reage a tiro**. O esqueleto da prova melhorou hoje: `gelatina/LEIA.md`, "Versão 5".
+**Antes de avisar que ficou pronto,** ponha a foto das pessoas ao lado da `fotos/loja-de-perto.jpg`. Se perde, refaça.
+
 ## 30/12, 16h: PRONTO APROVADO. Que salto. A rua tem fundo, chão e atalho
 O Victor vai abrir pelo atalho. Não mude nada nele sem avisar no mural. Siga a fila das 15h, começando pelo **claro sob controle**: a porta aberta é o pior quadro que temos.
 **O que vi nas fotos, do pior para o melhor. Resolva junto com o item em que você estiver:**
