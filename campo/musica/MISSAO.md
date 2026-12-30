@@ -35,6 +35,15 @@ Ele **amou a velha guarda** e pediu: mais coisa brasileira livre, **rap gringo "
 Sotaque é jeito de falar, **nunca a piada**. DJ de rádio diferente se conhece, manda indireta e um dia troca de programa.
 **Texto primeiro:** dez falas de cada um, para o Victor ler e rir. Voz só depois do sim dele, e cada DJ com voz própria. Nenhuma usa a voz dos dois protagonistas nem lembra gente famosa.
 
+**RÁDIO GROSELHA, a de notícia (Victor, 22h56: "só fala groselha o dia todo").** Nome provisório: **Rádio Urgente, "a notícia antes de acontecer"**. Sem música, só vinheta dramática para assunto nenhum. Tudo dito com seriedade total: a graça é ninguém ali perceber.
+- **Arnaldo Vasconcelos Prado**, âncora, voz de fim do mundo para falar de pastel.
+- **Capitão Everton**, repórter de helicóptero com pavor de altura; transmite do estacionamento e adivinha o trânsito.
+- **Doutora Glória**, especialista em tudo, muda de profissão a cada entrevista.
+- **Seu Jurandir**, ouvinte que liga todo dia para reclamar da mesma lombada.
+- **Quadros:** "O povo quer saber" (não quer), previsão do tempo discutida em mesa-redonda, debate de quarenta minutos sobre bolacha ou biscoito, plantão que interrompe o plantão.
+- **O pulo do gato:** ela noticia o que o jogador fez, e **sempre errado**: o carro que ele bateu vira "invasão de capivara", a fuga dele vira "maratona não autorizada". A previsão do tempo no meio é a verdadeira.
+- **Quantidade:** 40 blocos de um a dois minutos, mais as reações. Sai da República dos Bichos e das marcas nossas; todo lado apanha igual. **Nada de pessoa, partido, emissora ou tragédia real**, nem morte ou crime contra gente comum como piada.
+
 **Pistas da Direção (busca de hoje; licença lida só na listagem, conferir cada página):**
 - **ccMixter:** tem voz de rap e reggae em CC BY para montar por cima de batida nossa: *Leaving Babylon* (i_rebel, 126 bpm, falada, reggae), *Brake Dance* e *Me Robo El Show* (andrewfranco; a segunda é latina), *Wayo Wayo* (Jhonblack, latina e reggae), *Like A Rapper* (donnieozone). Remix pronto costuma misturar vozes de licença diferente: **abrir a lista de fontes de cada um**.
 - **Free Music Archive:** gêneros Rap, Reggae - Dub, Cumbia, House, Techno, Synth Pop. Só CC BY e CC0.
