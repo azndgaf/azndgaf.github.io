@@ -16,6 +16,12 @@ Quem fizer música para o jogo assina uma autorização simples (modelo a fazer;
 | **Notícia, trânsito e tempo** | táxi, padaria, portaria | âncora sério, repórter de helicóptero que tem medo de altura |
 Mais tarde: jazz e MPB dos Jardins, gospel, sertaneja da estrada da serra.
 
+## Artista famoso, de graça e sem problema (pergunta do Victor, 29/12, 22h34)
+- **Atual e famoso, livre para jogo que vende: quase não existe.** Nine Inch Nails (*Ghosts I-IV*, *The Slip*) é CC BY-NC-SA e o acervo do Moby (mobygratis) só libera uso não comercial. **Os dois ficam fora**, a não ser que o jogo seja de graça para sempre, e isso não está decidido.
+- **Famoso e antigo, sim, e é brasileiro.** O site **Discografia Brasileira**, do Instituto Moreira Salles, separa mais de 6 mil gravações de 1902 a 1964 com selo **DP** (domínio público): Noel Rosa, Francisco Alves, Chiquinha Gonzaga, Ernesto Nazareth, João Pernambuco. Vira uma **sétima rádio, a da velha guarda**, com chiado de disco: táxi, boteco, casa de avó, elevador do hotel.
+- **Conferir faixa por faixa:** autor, coautor, letrista e intérprete, porque um parceiro mais novo prende a música inteira; ler os termos de uso do site do IMS; e o ano da gravação. **Domínio público no Brasil não é no mundo:** nos Estados Unidos, gravação antiga costuma ter prazo próprio e maior. Escrever na ficha "BR sim, fora a confirmar". Antes de vender o jogo lá fora, um advogado olha.
+- Outra saída: **regravar** a composição livre com gente nossa.
+
 ## O que faz parecer rádio
 Vinheta, propaganda das **nossas** marcas, hora certa, previsão de `campo/unreal/ESTACOES.md`, trânsito, notícia do que o jogador fez ontem. Locutor fala por cima da introdução e cala antes da voz da música. A mesma rádio toca na loja, no carro e no vizinho, **sincronizada**: sai do carro, entra na padaria, e a música continua do mesmo ponto. No túnel falha. De fora do carro, só o grave.
 
@@ -28,3 +34,6 @@ MetaSounds e uma linha do tempo por rádio, que anda mesmo desligada. Arquivo em
 3. As outras cinco, uma de cada vez.
 Vozes: texto primeiro, com a agente de Vozes. Gravar só com o sim do Victor; o crédito que resta no ElevenLabs vence em 04/01.
 **Régua:** se parecer música de fundo de vídeo de empresa, está reprovada. O Som cuida de efeito e ambiente; você, de tudo que tem ritmo. Recados em `campo/equipe/musica.md`.
+
+## Página de ouvir
+A prévia dentro do Claude **bloqueia áudio que vem de outro site** (o Victor clicou e não tocou nada, 29/12). Entregue sempre o endereço do githack para abrir em aba normal, com essa frase no topo da resposta, e avise na própria página quando o som não carregar.
