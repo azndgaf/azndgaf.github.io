@@ -1109,3 +1109,6 @@ Cortadas, filtradas e emendadas.
 - [Ball kicked, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1044.html), CC0: bola-campo
 - [PotsandPans44.wav by ahill86](https://freesound.org/s/206163/), CC0: panela
 - [Hissing.m4a by TheScarlettWitch89](https://freesound.org/s/415287/), CC BY: panela-de-pressao
+
+## Efeitos feitos no ElevenLabs (plano pago do Victor, 30/12/2026)
+- `arma/pistola-pente-cai-1.flac`, `arma/pistola-pente-cai-2.flac`, `arma/pistola-raspa-1.flac`. Custam uns 2 créditos cada: usar quando não houver gravação livre boa.
