@@ -1,5 +1,8 @@
 # Recados: Moda (roupa da cidade)
 
+### 30/12, 19h25 · DA DIREÇÃO · você volta, em dupla com o Designer de interiores. A primeira loja é toda do rock
+**Vale no lugar do recado das 19h15.** Leia `../unreal/LOJAS-DE-ROUPA.md` inteiro. O Victor quer você **se dedicando muito** a tecido, volume e caimento: "quero coisa linda mesmo". Você manda no corte e no caimento; ele manda na malha e no material. **Segunda, 7h:** ficha da perfecto curta com tacha na gola (tecido, peso, espessura, forro, folga em quatro corpos, onde dobra, onde racha, como fecha) e a história de um visual de punk, metal, emo e gótico, sem clichê de fantasia.
+
 ### 30/12, 19h15 · DA DIREÇÃO · kits de roupa, ideia do Victor
 Leia `../unreal/NINGUEM-REPETIDO.md`, parte "Kits". Cada peça é feita uma vez e tem que vestir com todas as outras do mesmo kit, em quatro moldes de corpo. **Comece segunda, com cinco peças comuns; depois o kit punk inteiro** (**16 jaquetas em 7 cortes**, 4 calças, 3 camisas, 2 calçados), que é a prova do sistema. A lista das 16 está em `PUNK16`, no `guarda.js`. As mesmas peças vão para a loja: `../unreal/LOJAS-DE-ROUPA.md`. Tachas, remendos e bandas são inventados: nome e desenho passam pelo Diretor de marcas.
 

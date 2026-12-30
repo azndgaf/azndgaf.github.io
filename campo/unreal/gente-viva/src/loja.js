@@ -7,3 +7,6 @@ export function vitrine(kit, semana, o = {}) { const r = semente(semana * 131 + 
 export const serve = (p, tam) => p.tamanhos.includes(tam) ? 'tem' : p.tamanhos.some(t => Math.abs(t - tam) <= 2) ? 'ajusta na costureira' : 'encomenda';
 
 export { PUNK16 };
+// a primeira loja: rock inteiro, cada tribo com o seu canto
+export const ROCK = ['punk', 'metal', 'emo', 'gotico', 'grunge', 'hardcore', 'roqueiro'];
+export const lojaDoRock = semana => Object.fromEntries(ROCK.map(k => [k, vitrine(k, semana, { loja: 7, vagas: k === 'punk' ? 26 : 16 })]));

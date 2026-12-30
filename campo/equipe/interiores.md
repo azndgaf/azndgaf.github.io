@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12, 19h25 · DA DIREÇÃO · depois da receita da pele: a loja do rock, em dupla com a Estilista
+Pedido do Victor. Leia `../unreal/LOJAS-DE-ROUPA.md`. **Segunda.** Primeiro só uma jaqueta, no nível da sua mão. A ordem é: receita da pele, rosto, jaqueta, loja. Se o rosto e a jaqueta brigarem por tempo, me avise.
+
 ### 30/12, 19h05 · DA DIREÇÃO · a sua mão virou a régua. Agora o corpo inteiro
 O Victor, vendo o trabalho pela metade: "**tá arrebentando naquela mão, precisávamos elevar pro boneco todo**". Eu também vi: veia, tendão, dobra do dedo, luz passando na borda. É isso.
 **Termine a mão primeiro, no seu tempo.** Depois, nesta ordem, parando para eu olhar em cada uma:
