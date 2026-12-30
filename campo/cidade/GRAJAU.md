@@ -1,4 +1,27 @@
 # Grajaú: é daqui que a cidade cresce
+
+## PLACAR DO CONDOMÍNIO (29/12, 23h25). O Victor: "quero ver o condomínio nos mínimos detalhes, funcionando"
+**A Augusta para depois do que já está aberto. Todo mundo que faz coisa à vista vem para cá.** Atualize a sua linha a cada entrega.
+| Peça | Estado | Dono | Próximo passo |
+|---|---|---|---|
+| Traçado, ruas, relevo, muro, 285 casas e 27 blocos em base | pronto, anda e dirige sem buraco | Cidade (parada) | só mede |
+| Casa dele por dentro | pronta, com dois quartos, banheiro e quintal | Interiores 2 | passe de maluco |
+| Casa dele por fora | pronta | Obra | |
+| Vizinhos: 15, 16 e 17 | prontos | Obra | 12, 13 e 18 |
+| As outras 281 casas | base | Obra | o `kit.py` com os 14 donos vira **sorteio com acabamento**: portão, grade, tinta, puxadinho, planta, carro na garagem. Trinta combinações à vista antes de repetir |
+| **Fatia 1 dentro do jogo** | não começou | **PC** | ver abaixo |
+| Portaria principal, ADM e as duas guaritas | base | **Interiores 1**, por dentro e por fora | logo depois da padaria |
+| Blocos A e B: fachada, escada, hall, caixa de correio, um apartamento | base | **Interiores 2** | depois da edícula: **um bloco B perfeito**, que depois se repete com variação |
+| Árvore, jardim e grama | base, a mais feia de todas: recorte de papel | **Catálogo** | depois do trem: sibipiruna, ipê, mangueira, aroeira, moita e grama, de perto e de longe (`ESTACOES.md`) |
+| Muro, calçada, asfalto, sarjeta | base | **Materiais** | depois do esmalte e da parede |
+| Campo, favelinha e viela | base | **Obra** | depois da fileira |
+| Rua do Conjunto | Farmácia por dentro pronta | Interiores 3 | fachada, e as lojas uma a uma |
+| Seis porteiros e vizinhança | fichas e cabelos prontos | PC e Moda | depois dos protagonistas |
+| Cancela, interfone, encomenda, ônibus escolar | tabelas prontas | Sistemas (parada) | PC liga |
+| Sons: portão, trem, noite do conjunto | prontos para o Victor ouvir | Som | |
+
+### Fatia 1: sair de casa. É a primeira coisa do Grajaú que se joga
+Acordar no quarto, descer a escada, abrir a porta, atravessar o quintal da frente, abrir o portão e andar na rua até a esquina e voltar, **sem carregar tela**. Vizinhos 15, 16 e 17 em volta; o resto da rua em base escondida pela curva, pela noite ou por carro parado. Três luzes. Nada de base à vista na foto.
 Pedido do Victor, 29/12, 21h37: "melhorar muito mesmo a qualidade, e acho que começar expandindo a partir do Grajaú, criar o condomínio todo, depois os arredores, a Teotônio ligando tudo, e talvez já começar a criar o trem que sai dali também."
 
 **Por que faz sentido:** a história começa aqui, o sobrado dele já existe, e **o trem resolve a distância**. Grajaú e Paulista ficam longe; ninguém vai modelar 25 km de avenida agora. A viagem de trem é a ponte: o jogador entra na plataforma, senta, vê a cidade passar, e enquanto isso o outro lado carrega. Dois mundos prontos valem mais que um corredor vazio entre eles.

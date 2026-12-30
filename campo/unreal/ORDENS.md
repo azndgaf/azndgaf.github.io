@@ -1,5 +1,13 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 29/12, 23h45: DEPOIS DOS DOIS CORPOS, A SUA PRÓXIMA COISA É O GRAJAÚ
+O Victor quer ver o condomínio funcionando. **Fatia 1: sair de casa** (fim do placar em `campo/cidade/GRAJAU.md`), em **mapa separado**.
+1. `prontos/base/conjunto-rua-4/` (chão, colisão), depois `prontos/palmeiral-frente/`, `prontos/palmeiral/` por dentro e `prontos/palmeiral-fileira/`. Leia o `encaixe.json` e o `LEIA.md` de cada um; o piso de cima do interior está em 2,70 e o da frente em 2,80.
+2. Porta, portão e escada funcionando. Da cama até a esquina sem tela de carregar.
+3. Três luzes. Quadros e memória, com o interior e a rua ao mesmo tempo.
+4. Doze quadros jogados e uma foto boa de cada cômodo. **Base não aparece em foto.**
+O brilho do azulejo, pedido às 23h40, confira **na cozinha dele** em vez da Quitanda.
+
 ## 29/12, 23h40: depois dos dois corpos, O BRILHO
 O Victor quer ver o reflexo no azulejo e o relevo da parede **dentro do jogo**. Quando os corpos passarem: confira se o esmalte, o inox e o vidro refletem de verdade nas lojas (reflexo do Lumen em qualidade alta até 6 m, câmera de captura onde precisar), se o relevo fino não some com a nitidez da imagem, e se a textura perto da câmera chega inteira. Foto a 20 cm, 1 m e 3 m do azulejo da Quitanda e quadros por segundo antes e depois. Meta: não baixar de 55.
 

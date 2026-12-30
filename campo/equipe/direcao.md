@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h45: TODO MUNDO PARA O GRAJAÚ. O placar está no topo de `cidade/GRAJAU.md`
+**Interiores 1:** acabe a padaria e **deixe a Augusta**: portaria principal, ADM e guaritas. **Interiores 2:** sobrado inteiro recebido; edícula e depois um bloco B perfeito. **Obra:** fileira, sorteio das 281 casas, campo e viela. **Catálogo:** depois do trem, as árvores, que hoje são a coisa mais feia do condomínio. **Materiais:** esmalte, parede e depois muro e calçada do conjunto. **PC:** corpos e, em seguida, a Fatia 1.
+
 ## 29/12, 23h40: O PASSE DE MALUCO. Leiam o topo de `unreal/DETALHE.md`
 O Victor quer ver o brilho no azulejo e a textura da parede. A prova agora é a **20 cm, com reflexo**. Vale para tudo o que está na mão e, uma por vez, para o que já foi aprovado.
 - **Materiais:** depois do cruzamento, a biblioteca `prontos/materia/`, **esmalte e parede pintada primeiro**. Publique cada uma assim que ficar pronta.
