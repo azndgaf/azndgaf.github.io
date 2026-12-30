@@ -56,14 +56,14 @@ def pinta(P,Nn):
     n1,n2,n3,n4=ruido(P,.55,3,1),ruido(P,1.7,3,5),ruido(P,6.,2,9),ruido(P,3.2,3,7); x=P[:,0]; ax=np.abs(x); zz=P[:,2]; dl,lin,u=labio(P); frente=sm(.1,-.3,Nn[:,1])*(P[:,1]<-7); lb=sm(-.055,.055,dl+.030*n3)*frente
     na,bo,te,ol,pa=[w[k] for k in('nariz','bochecha','testa','olheira','palpebra')]; fb=FICHA['barba']; barba=sum(w.get(k,ze)*q for k,q in(('bigode',1.2*fb['bigode']),('queixo',fb['queixo']),('mandibula',.92*fb['mandibula']),('pescoco_frente',.34*fb['pescoco']*sm(140.5,145.5,zz))))*(1-lb)*sm(1.1,-1.1,zz-152.6-.35*ax-.7*n2-.5*n1); fl=ruido(P,.62,2,350)+.45*ruido(P,1.9,2,351); barba=np.clip(barba,0,1.2)*(1-FICHA['falha']*sm(.05,.75,fl)); couro=FICHA['couro']*sm(.25,.85,w['couro_']+.10*n2+.12*n3+.05*n1)
     # ---- poro: cada lugar tem o seu tamanho, forma e direção
-    por=v('poro')*FICHA['poro']; wp=np.stack([ruido(P,8.,2,31+i) for i in range(3)],1)*.03; q=P+wp; q1=q.copy(); q1[:,2]*=1-.24*bo-.0*na; q1[:,2]*=1+.30*te; q1[:,0]*=1-.18*te
+    por=v('poro')*FICHA['poro']; wp=np.stack([ruido(P,8.,2,31+i) for i in range(3)],1)*.03; q=P+wp; q1=q.copy(); q1[:,2]-=.24*bo*(zz-152.8); q1[:,2]+=.30*te*(zz-162.); q1[:,0]*=1-.18*te
     d1,i1=ponto((q1*8.6).astype('f4'),11); d2,i2=ponto((q*15.).astype('f4'),12); r1=.10+.20*por*(.55+.9*i1); r2=.12+.12*por*i2; p1=1-sm(r1*.35,r1*1.15,d1); p2=1-sm(r2*.3,r2*1.2,d2); lig=(1-lb)
     h=-lig*(p1*(.030+.120*por)*(.5+.8*i1)+p2*(.014+.036*por)*i2)
     # ---- malha fina entre os poros
     a1,c1=celula((q*np.array([13.,13.,13.+5*0],'f4')).astype('f4'),3); s1=1-sm(0,.30,a1); a2,c2=celula((q*27.).astype('f4'),4); s2=1-sm(0,.32,a2); fz=.5+.5*sm(-.6,.6,n4)
     h+=lig*(-(.024+.012*pe+.010*pa)*s1*fz-.014*s2+.010*(c1-.5))+.045*ruido(P,2.6,2,60)*lig*(1-.6*na)+.028*n3*lig
     # testa: linha fina e deitada, quase nada em repouso
-    t1=ruido(np.stack([x*.28,zz*2.1+.30*n1+.05*ax,ze],1).astype('f4'),1.,2,70); h-=te*.045*(1-sm(0,.10,np.abs(t1))); t2=ruido(np.stack([x*.9,zz*9.,ze],1).astype('f4'),1.,2,71); h-=te*.014*(1-sm(0,.25,np.abs(t2)))
+    h-=te*.030*lig*(1-sm(0,.24,a2))*fz; t1=ruido(np.stack([x*.28,zz*2.1+.30*n1+.05*ax,ze],1).astype('f4'),1.,2,70); h-=te*.045*(1-sm(0,.10,np.abs(t1))); t2=ruido(np.stack([x*.9,zz*9.,ze],1).astype('f4'),1.,2,71); h-=te*.014*(1-sm(0,.25,np.abs(t2)))
     # pé de galinha e pálpebra: linhas que saem do canto do olho
     cx,cz=ax-5.0,zz-157.0; rr=np.hypot(cx,cz); an=np.arctan2(cz,cx); pg=sm(.1,.5,rr)*sm(2.3,.9,rr)*sm(1.5,.9,np.abs(an)); l1=ruido(np.stack([an*3.1,rr*.35,ze+3],1).astype('f4'),1.,2,72); h-=pg*.055*(1-sm(0,.16,np.abs(l1))); l2=ruido(np.stack([ax*1.1+zz*.4,zz*9.,ze+5],1).astype('f4'),1.,2,73); h-=(ol*.75+pa)*.030*(1-sm(0,.28,np.abs(l2)))
     # lábio: risco em pé, fundo, que abre em leque; meio seco
@@ -134,7 +134,7 @@ def relevo(v,H,mm):
     cv2.imwrite(f'{D_}T_{PES}_{v}_n.jpg',R_,[1,91])
 def folha(v,k,cor_=True):
     W_,H_=2048*k,4096*k; U=(projeta(X,v)*k-.5).astype('f8'); s=dict(frente=-X[:,1],esq=X[:,0],dir=-X[:,0])[v]; fz_=dict(frente=-N[:,1],esq=N[:,0],dir=-N[:,0])[v]; Tk=T[fz_[T].max(1)>.02]; ti=np.full((H_,W_),-1,np.int32); ba=np.zeros((H_,W_,2),np.float32); zb=np.full((H_,W_),-1e9,np.float32); rasterz(Tk,U,s,W_,H_,ti,ba,zb); yy,xx=np.nonzero(ti>=0); b=ba[yy,xx]; q=Tk[ti[yy,xx]]; mi=lambda V:(V[q[:,0]]*b[:,:1]+V[q[:,1]]*b[:,1:]+V[q[:,2]]*(1-b.sum(1))[:,None]).astype('f4'); Pm,Nm=mi(X),mi(N); del ba,zb,b,q; o=lote(Pm,Nm,None if cor_ else 1); del Pm,Nm; ma=(ti>=0); H=np.zeros((H_,W_),'f4'); H[yy,xx]=o[0]; H=enche(H[...,None],ma)[...,0]; mm=10/E/k
-    if v=='frente' and cor_: H=None
+    if cor_: H=None
     if H is not None: relevo(v,H,mm)
     if not cor_: return
     o[1][:,2]=o[3][:,0]      # no rosto a espessura é da Unreal (mapa próprio dela); o azul do mse leva a veia
@@ -142,7 +142,7 @@ def folha(v,k,cor_=True):
     print(v,len(yy),flush=True)
 D_=A+f'/../{PES}/'
 if __name__=='__main__' and sys.argv[1]=='folhas':
-    os.makedirs(D_,exist_ok=True); folha('frente',1); folha('frente',2,False); folha('esq',1); folha('dir',1)
+    os.makedirs(D_,exist_ok=True); folha('frente',1); folha('frente',2,False); [(folha(l_,1),folha(l_,2,False)) for l_ in('esq','dir')]
 elif __name__=='__main__':
     U=np.r_[uv[:,[0,1,2]],uv[:,[0,2,3]]]; tile=np.floor(U.mean(1)).astype(int); r=int(sys.argv[2]) if len(sys.argv)>2 else 4096
     for t in((0,0),(0,2)):
