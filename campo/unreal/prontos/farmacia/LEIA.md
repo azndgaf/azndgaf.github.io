@@ -6,8 +6,11 @@ Rua do Conjunto, lado norte, no lugar de `loja_farmacia` da base (porta em -118,
 
 | Arquivo | O que é | Como entra |
 |---|---|---|
-| `fachada` | sobrado, azulejo, chapa de 1958, toldo, janelas com cômodo atrás, telhado, calha, laje, fiação | Nanite |
-| `calcada` | cimento, cacos, nome riscado, guia, sarjeta | Nanite |
+| `fachada` | sobrado, azulejo 15 x 15, escada do 118, sacada, laje com caixa-d'água, telhado; chapa de 1958, toldo e fiação de Interiores 3 | Nanite. Vertex Color vezes Base Color em todo `M_pf_*` |
+| `calcada` | placa por placa, terra na junta, cacos, a mão da Lúcia, tampa, guia | Nanite. Idem |
+| `fora_rua` | 3,2 m de asfalto com remendo, óleo e bueiro | Nanite. **Não monte se a rua de vocês já passa ali** |
+| `fora_plantas`, `fora_panos`, `fora_vidros` | folha (duas faces), jaleco e toalha no varal (vermelho do vértice = quanto está preso; **não multiplique no jaleco**), vidro | sem Nanite |
+| `foto_rua` | chão dos vizinhos na foto | **não monte** |
 | `casca_piso`, `casca_azulejo`, `casca_parede` | por dentro, com os fundos | Nanite. **Vertex Color vezes Base Color** em `ladrilho`, `azulejo` e `rejunte`, dentro e fora |
 | `moveis` | balcão, armário, geladeira, balança, gôndolas, estoque, cofre | Nanite. `aceso_*` brilha; `tranca_corrente` some ao destrancar |
 | `mexem` | 2 portas de aço, 1 grade, portão da escada, portas de dentro, geladeira, armário, cofre, ventilador | pivô no zero; giro ou subida em `portas` |
@@ -18,6 +21,13 @@ Rua do Conjunto, lado norte, no lugar de `loja_farmacia` da base (porta em -118,
 **Brilho do azulejo:** esmalte com rugosidade de 0,05 a 0,10. *Max Roughness To Trace* tem de passar disso, senão some o reflexo.
 **Relevo fino da parede:** `T_fa_rolo_normal.jpg` entra como *Detail Normal* em `M_fa_parede` e `M_fa_fora`; números em `relevo_fino` do `loja.json`. O glTF não carrega isso sozinho.
 **Luz:** `lumens` é ponto de partida meu. O tubo do teto foi baixado para a noite não parecer meio-dia.
+
+## A parte de fora (Obra, 30/12)
+Luzes de fora em `fora.json`. **191 mil triângulos, já com rua, escada e sacada; a fachada e a calçada velhas somavam 258 mil.** O teto da loja inteira é 350 mil: o de dentro ainda tem uns 610 mil e precisa descer.
+**Textura:** cimento, asfalto, barro, reboco, ferro, madeira, óleo, folha são as mesmas da fileira do Palmeiral: carregue **uma vez** para a rua toda. Só daqui: `esmalte`, `mao`, `jaleco`, `cfas`, `cfac`. *Maximum Texture Size* sugerido: 2048 nas de rua, 1024 no resto.
+**Encosta na loja:** a cota do piso, os três vãos e a verga não mudaram. O trilho de cima da grade entra 4 mm na verga, chumbado.
+**Chuva:** `M_fa_calcada_chuva.png` era do UV da calçada velha e **não serve mais**. Até sair outra, molhe por altura (junta, sarjeta e placa afundada são malha).
+**Falta:** colisão simples da calçada nova; só foi visto no Blender, nunca na Unreal. Fonte: `obra/palmeiral/farmacia/`.
 
 ## Peso
 Fixo 867 mil triângulos, solto 290 mil guardados e 2,7 milhões na tela, 5.777 unidades. Dezoito conjuntos de textura; pasta de 104 MB. **Na placa, por conta, uns 500 MB se tudo carregar inteiro: é mais que a Quitanda (335).** Corte sem dó com *Maximum Texture Size* 2048 em `parede`, `chao`, `fora`, `rua`, `coisas`, `movel`: tira uns 100 MB. Nada medido em placa.

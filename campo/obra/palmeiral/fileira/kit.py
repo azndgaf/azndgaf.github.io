@@ -113,10 +113,11 @@ def jiboia(p,c,z,ramos,seed):
         Q=curva(P,9); tb(p,Q,[.0030+.0006*math.sin(i*1.7) for i in range(len(Q))],'folha','#7c8a45',7,suja=0)
         for i in range(1,len(Q),2):
             d=np.array([r.uniform(-1,1),r.uniform(-1.2,-.1),r.uniform(-.3,.5)]); e=Q[i]+d/np.linalg.norm(d)*.05; tb(p,curva([Q[i],(Q[i]+e)/2+np.array([0,0,.010]),e],4),.0015,'folha','#8a9550',6,suja=0); novo=i/len(Q); l=r.uniform(.075,.13)*(1.12-.35*novo); folhaj(p,e,(d[0]*.6,d[1]*.6,-.35),l,l*r.uniform(.70,.82),.9,int(r.random()<.38),seed*131+i*7+int(1e3*abs(P[1][0]))%97,r.uniform(-.5,.5),tint=r.uniform(.78,1.0),furo=r.random()<.16)
+GER=[56,5]   # pontos na volta e anéis da folha: baixe longe do chão
 def geranio(p,c,z,seed,flor='#c8262e',n=30):
     r=random.Random(seed)
     for _ in range(n):   # folha redonda de sete gomos, plissada, com o anel escuro
-        a=r.uniform(0,6.28); q=r.uniform(.02,.13); h=r.uniform(.06,.24); t=np.array([c[0]+q*math.cos(a),c[1]+q*math.sin(a),z+h]); tb(p,curva([(c[0]+q*.25*math.cos(a),c[1]+q*.25*math.sin(a),z-.01),(c[0]+q*.6*math.cos(a),c[1]+q*.6*math.sin(a),z+h*.6),t],5),.0021,'folha','#7d8a4a',6,suja=0); R0=r.uniform(.022,.038); tl=np.array([math.cos(a)*.5,math.sin(a)*.5,1]); tl/=np.linalg.norm(tl); u=np.cross(tl,(0,1,.2)); u/=np.linalg.norm(u); w=np.cross(tl,u); M=56; K=5; vs=[];uv=[]
+        a=r.uniform(0,6.28); q=r.uniform(.02,.13); h=r.uniform(.06,.24); t=np.array([c[0]+q*math.cos(a),c[1]+q*math.sin(a),z+h]); tb(p,curva([(c[0]+q*.25*math.cos(a),c[1]+q*.25*math.sin(a),z-.01),(c[0]+q*.6*math.cos(a),c[1]+q*.6*math.sin(a),z+h*.6),t],5),.0021,'folha','#7d8a4a',6,suja=0); R0=r.uniform(.022,.038); tl=np.array([math.cos(a)*.5,math.sin(a)*.5,1]); tl/=np.linalg.norm(tl); u=np.cross(tl,(0,1,.2)); u/=np.linalg.norm(u); w=np.cross(tl,u); M,K=GER; vs=[];uv=[]
         for k in range(K+1):
             for m in range(M+1): b=.30+(2*pi-.60)*m/M; ro=k/K; lo=1-.10*(1-abs(math.cos(b*3.5)))**2*ro-.02*abs(math.sin(b*14))*ro; vs.append(t+(u*math.sin(b)-w*math.cos(b))*R0*ro*lo+tl*(R0*(.30*ro**2+.055*ro*math.cos(b*7)))); uv.append((.0+.5*(.5+.47*ro*math.sin(b)),.0+.5*(.5-.47*ro*math.cos(b))))
         g=M+1; f=[(k*g+m,k*g+m+1,(k+1)*g+m+1,(k+1)*g+m) for k in range(K) for m in range(M)]; p.add(vs,f,'folhaj',np.full((len(vs),3),r.uniform(.72,1.)),[[uv[x] for x in q_] for q_ in f],True,0)

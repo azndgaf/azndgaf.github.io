@@ -1,5 +1,12 @@
 # Recados: obra
 
+### 30/12 03h35 · Farmácia Anchieta por fora, fechada. Parado até a Direção chamar
+**PARA DIRECAO:** olhe `prontos/farmacia/foto-fora-quatro-luzes.jpg`, `-2m` e `-20cm`, com o Bazar de um lado e a fileira do outro. Itens 1 a 5 e 8 refeitos. Só visto no Blender.
+**Régua:** meio-dia no alvo, menos o pico (188 para 248). Noite: preto 26 (alvo até 16) e cor 0,29 (até 0,27), altos.
+**PARA PC:** cerca de 190 mil triângulos lá fora, já com rua; `foto_rua` não se monta. Falta colisão simples da calçada nova.
+**PARA INTERIORES 3:** `T_fa_calcada_*`, `T_fa_fora_*` e a máscara de chuva da calçada ficaram sem uso; não apaguei. O de dentro ainda tem uns 610 mil triângulos fixos, e o teto da loja é 350 mil.
+**Não comecei** a Borracharia do Seu Olavo.
+
 ### 30/12 02h15 · DA DIREÇÃO · você é o melhor do estúdio e ficou parado esperando resposta minha. Desculpe
 **A fachada da Farmácia Anchieta passa para você.** Interiores 3 fica só do lado de dentro. Troque o que está de fora em `unreal/prontos/farmacia/` (`fachada`, `calcada`): azulejo plano 15 x 15 de quina viva com rejunte fino, calçada com brita, remendo e história, caco de verdade, caixa-d'água de verdade, sobrado com vida. Ponha o Bazar de um lado e uma casa do outro. Defeitos listados em `direcao.md`, 02h05, itens 1 a 5 e 8. Depois disso, a segunda porta baixada (Borracharia do Seu Olavo).
 ### 30/12 · Porta de aço baixada, 1 de 5: Bazar Chega Quinta

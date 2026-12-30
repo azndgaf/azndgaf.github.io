@@ -1,0 +1,267 @@
+{
+ "leia": "Luzes de fora e o que mudou. Mesma origem do loja.json. As luzes do letreiro e do corredor continuam no loja.json.",
+ "triangulos_fora": {
+  "fachada": 113809,
+  "calcada": 35826,
+  "fora_rua": 9932,
+  "fora_plantas": 25247,
+  "fora_panos": 6628,
+  "fora_vidros": 704
+ },
+ "nao_monte": [
+  "foto_rua.gltf"
+ ],
+ "luzes": [
+  {
+   "nome": "cordao_1",
+   "pos": [
+    1.886,
+    6.187,
+    -0.227
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_2",
+   "pos": [
+    2.138,
+    6.031,
+    -0.281
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_3",
+   "pos": [
+    2.391,
+    5.918,
+    -0.335
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_4",
+   "pos": [
+    2.643,
+    5.846,
+    -0.388
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_5",
+   "pos": [
+    2.895,
+    5.816,
+    -0.442
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_6",
+   "pos": [
+    3.148,
+    5.827,
+    -0.496
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_7",
+   "pos": [
+    3.4,
+    5.88,
+    -0.55
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_8",
+   "pos": [
+    3.665,
+    5.737,
+    -0.505
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_9",
+   "pos": [
+    3.931,
+    5.641,
+    -0.459
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_10",
+   "pos": [
+    4.196,
+    5.592,
+    -0.414
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_11",
+   "pos": [
+    4.462,
+    5.592,
+    -0.368
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "cordao_12",
+   "pos": [
+    4.727,
+    5.639,
+    -0.323
+   ],
+   "lumens": 38,
+   "kelvin": 2200,
+   "cor": [
+    1.0,
+    0.62,
+    0.3
+   ],
+   "raio_m": 0.015
+  },
+  {
+   "nome": "sala_da_lucia",
+   "pos": [
+    -0.95,
+    5.35,
+    -1.6
+   ],
+   "lumens": 420,
+   "kelvin": 2700,
+   "cor": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "raio_m": 0.08
+  },
+  {
+   "nome": "quarto_da_lucia",
+   "pos": [
+    -4.1,
+    5.7,
+    -1.3
+   ],
+   "lumens": 260,
+   "kelvin": 2700,
+   "cor": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "raio_m": 0.06
+  }
+ ],
+ "tecidos": {
+  "roupa_fora": {
+   "tipo": "jaleco",
+   "preso_no_varal": [
+    [
+     1.78,
+     6.166,
+     -1.02
+    ],
+    [
+     4.86,
+     6.146,
+     -1.07
+    ]
+   ]
+  }
+ },
+ "esconderijo": [
+  {
+   "onde": "debaixo da caixa velha que virou horta",
+   "pos": [
+    2.72,
+    4.16,
+    -0.62
+   ]
+  }
+ ]
+}

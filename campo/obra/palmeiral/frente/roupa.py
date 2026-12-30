@@ -20,7 +20,7 @@ def malha_molde(P,h):   # malha triangulada que respeita o contorno (Delaunay co
     for j,y in enumerate(np.arange(y0+h/2,y1,h*.866)):
         for x in np.arange(x0+(h/2 if j%2 else 0),x1,h):
             if dentro_(P,(x,y))>h*.55: G.append((x,y))
-    V=np.vstack([B,np.array(G)]); t=Delaunay(V); F=[tuple(s) for s in t.simplices if dentro_(P,V[s].mean(0))>1e-4]; cz=lambda a,b:a[0]*b[1]-a[1]*b[0]; F=[tuple(int(i) for i in f) for f in F]; F=[f if cz(V[f[1]]-V[f[0]],V[f[2]]-V[f[0]])>0 else f[::-1] for f in F]; return V,F,len(B)
+    V=np.vstack([B,np.array(G,float).reshape(-1,2)]); t=Delaunay(V); F=[tuple(s) for s in t.simplices if dentro_(P,V[s].mean(0))>1e-4]; cz=lambda a,b:a[0]*b[1]-a[1]*b[0]; F=[tuple(int(i) for i in f) for f in F]; F=[f if cz(V[f[1]]-V[f[0]],V[f[2]]-V[f[0]])>0 else f[::-1] for f in F]; return V,F,len(B)
 def veste(nome,P,abre,h,pinos,linha,uvc,p,quadros=70,vento=(.0,.0),massa_=.28,dobra=.25,solta=.02,gira=0.,seed=0,obst=(),topo=None):
     """P: contorno (u, v) com v para baixo a partir do varal; abre(u,v)=True onde a borda fica aberta; pinos: [u] presos; linha(t)->ponto no varal"""
     V,F,nb=malha_molde(P,h); n=len(V); r=np.random.default_rng(seed); seam=np.array([i<nb and not abre(*V[i]) for i in range(n)]); mp=np.where(seam,np.arange(n),-1); k=n; idx=np.arange(n).copy(); vs=list(range(n)); back=np.empty(n,int); nv=[]
