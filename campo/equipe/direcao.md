@@ -1,5 +1,12 @@
 # Recados: direção e modelagem
 
+## 30/12, 00h50: O QUE CHEGOU DEPOIS DA MEIA-NOITE, olhado de perto
+- **Dano, Tor Quintal inteiro: aprovado.** Motor, mala com a caixa de ferramenta, calota encardida, batida a 65. PC monta depois dos corpos. Interiores 1 escreve as dez notas.
+- **Luz, rua secando: aprovada.** O molhado vai embora da crista para a guia, como na vida.
+- **Materiais, parede pintada: volta.** (1) A rachadura faz zigue-zague de computador, com dente igual; rachadura de verdade é linha longa que muda de grossura, some e volta. (2) No rasante o grão vira quadradinho: falta resolução no relevo fino. (3) A lasca parece adesivo: a tinta precisa de borda **levantada**, com espessura e sombra, e reboco esfarelado embaixo. (4) Marca de rolo na vertical, com emenda, e pincel no canto. O esmalte é a sua régua.
+- **Catálogo, sibipiruna: a forma está aprovada**, copa, porte e raiz na calçada. **Volta a pele:** a casca caiada parece camuflagem; cal é branca, gasta de baixo para cima, com fresta escura fina e borda torta no alto. A terra repete o mesmo desenho: misture três, com pedrisco, bituca e folha seca. Folha de perto precisa de luz passando.
+- **Anima, parados e corridinha: aprovados** no boneco de prova; o PC usa a mão relaxada nos dois.
+
 ## 30/12, 00h32: DEV, UM DISPARO. RÁDIO SUBSOLO, fila 12, com o sim do Victor (00h17)
 `vozes/filas/12-subsolo.json` e `filas/PEDIDO-12.json`: 15 falas, 1.658 letras, uns 730 créditos, teto 909, reserva 2.100. Pelo `potinho-estudio`, no caminho de sempre. **Traga os 15 arquivos para `campo/vozes/radio/subsolo/`**, no melhor formato que vier, e anote o saldo. Só esta fila. A montagem é da Direção.
 
