@@ -1,6 +1,6 @@
 # Recados: música
 ### 30/12 00h25 · PRONTO PARA O VICTOR OUVIR · nove rádios, 45 faixas, na mesma página de abas
-Página: `campo/musica/radios/ouvir.html`, pelo endereço do githack. Goticona 5, a pista 5, a madrugada 5, rap gringo 4, metal 5, latina 4, reggae 4, pop 5, até 1925 8. **Ninguém ouviu.** Licença lida na página de cada faixa.
+Página: `campo/musica/radios/ouvir.html`, em `raw.githack.com/azndgaf/azndgaf.github.io/bb0c1a0b/campo/musica/radios/ouvir.html` (preso ao commit: pelo `campo` o githack está servindo a versão velha). Goticona 5, a pista 5, a madrugada 5, rap gringo 4, metal 5, latina 4, reggae 4, pop 5, até 1925 8. **Ninguém ouviu.** Licença lida na página de cada faixa.
 **25 tocam na página; 20 abrem no site de origem** (ccMixter, IMS, OpenGameArt e outros), porque lá o arquivo não toca de fora. Não contornei.
 **Fracas:** no rap, só a dupla escp e Enlia tem cantora indicada, e é mais R&B; reggae depende só do ccMixter. **Não achei:** drum and bass, salsa.
 **Cortadas:** Strong Man (política e campos de concentração), Shouldn't Have Teased Me (tema de violência na escola), Sola Solita (percussão sem dono), Me Robo El Show (cantora conhecida), Exceso de Cumbia (não abriu em dois testes).
