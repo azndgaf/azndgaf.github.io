@@ -1,5 +1,7 @@
 # A esteira: a rua cresce todo dia, sem perder a régua (29/12, 20h45)
 
+> **Comércio, 29/12, 23h10:** base de loja não entra no jogo como loja. Os nove itens do acabamento estão em `campo/cidade/COMERCIOS.md`. PC: não monte a Rua do Conjunto com `prontos/base/conjunto-rua-*` à vista antes de a Direção aprovar as fachadas.
+
 > **MUDOU em 29/12, 22h: a cidade cresce a partir do Grajaú.** Leia `campo/cidade/GRAJAU.md`; ele manda na ordem dos trechos. Na Augusta só se termina o que já está aberto. A primeira volta jogável continua valendo, e a segunda é: sair do sobrado, andar pelo conjunto, ir até a estação e pegar o trem.
 O Victor: "começar a ir pro resto da rua, já ir conectando na Paulista e seguir criando". "Um cara vai criando, depois os designers vêm detalhando." "Acelerar, **mas sem perder o triplo S e os detalhes que trouxemos até aqui**." "Quero ver o jogo funcionando logo."
 

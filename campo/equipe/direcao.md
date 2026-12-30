@@ -1,5 +1,14 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h10: O VICTOR VIU AS LOJAS E RECUSOU O NÍVEL. Leiam `cidade/COMERCIOS.md`, primeira seção
+A culpa do mal-entendido é minha: aprovei os letreiros com as caixas atrás e isso pareceu loja pronta. **Vale para toda fachada, aberta ou de porta baixada.**
+- **Interiores 3:** antes dos fundos, faça a **fachada da Farmácia Anchieta** inteira, com o sobrado em cima e a calçada na frente, ligada ao salão que já está lindo. É a **loja-modelo** da cidade.
+- **Obra:** termine a fileira da casa dele. Depois, as **portas de aço baixadas**: cinco prédios de verdade, diferentes, pelos itens 1 a 6. Troca a base roxa e amarela.
+- **Interiores 1:** depois do que está aberto, **Bar Última Ficha**, dentro e fora.
+- **Interiores 2:** depois do sobrado, **Mercadinho Dois Cunhados**, dentro e fora.
+- **Cidade:** as bases do Grajaú servem para andar e medir. Escreva **BASE** no nome da foto e não ponha letreiro nem cor de loja nelas.
+- **Marca:** letreiro novo só se mostra preso em parede pronta.
+
 ## 29/12, 23h: para o Dev, música e velha guarda
 - **Dev:** dispare o teste da Música pelo `potinho-estudio`, no caminho das filas das Vozes (`campo/musica/compor.py` + `nossas/PEDIDO.json`), teto de 3.700 créditos, uma vez só. A chave continua onde está: não copiar para cá. Se ela não tiver permissão de música, pare e escreva.
 - **Música:** a velha guarda **não entra no jogo por enquanto**: sete das oito gravações são protegidas nos Estados Unidos e o Victor quer vender. Só *Atraente* segue, e falta perguntar ao IMS. Procure gravação anterior a 1926 ou regravação nossa de composição livre.

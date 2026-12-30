@@ -1,5 +1,25 @@
 # Os comércios da cidade
 
+## O ACABAMENTO DO COMÉRCIO (Victor, 29/12, 22h45: viu as lojas e recusou o nível)
+**O que existe hoje na Rua do Conjunto é base e manequim de placa.** `prontos/base/conjunto-*` serve para andar e medir; `marca/rua-do-conjunto/` aprovou só o **letreiro**. Nenhuma das duas é loja. **Nenhuma aparece para o Victor nem entra no jogo como pronta.**
+
+**Fachada também é interior: mesma régua da Farmácia e da Quitanda.** Uma loja só existe quando tem tudo isto:
+1. **Prédio com corpo.** Parede com espessura, sobrado em cima com janela, varal ou caixa d'água, beiral, calha, rufo. Nunca uma caixa lisa com faixa colorida. Nenhuma vizinha com a mesma altura, largura ou recuo.
+2. **Parede com três idades.** Reboco, tinta velha aparecendo sob a nova, retoque de outro tom, respingo da calçada nos primeiros 40 cm, escorrido embaixo da calha e do ar-condicionado, ferrugem saindo do parafuso.
+3. **Porta de aço de verdade.** Lâmina, guia, caixa do rolo, trava, soleira gasta, cadeado. Sobe e desce. Amassada de um jeito em cada loja.
+4. **Letreiro preso em alguma coisa.** Estrutura, parafuso, fio, lâmpada; lona com ruga e desbotado do lado do sol. À noite ilumina a parede e a calçada.
+5. **Entrada viva.** Degrau, rampa, piso que muda da rua para dentro, tapete, balde segurando a porta, cartaz de verdade, preço à mão, toldo com volume.
+6. **A tralha da rua.** Padrão de luz com fio, relógio de água, tomada de ar, antena, planta em lata, bicicleta, cadeira do dono, engradado. Escolhida pela história da loja, não espalhada por sorteio.
+7. **Interior inteiro visto da calçada.** Nada de prateleira de cubinho colorido. Se ainda não há interior, a porta de aço fica **baixada**, e até ela tem o acabamento do item 3.
+8. **Quatro luzes:** meio-dia, fim de tarde, noite seca e noite de chuva. À noite a loja acesa é o que há de mais bonito na rua.
+9. **Uma história que se lê sem texto** e um detalhe que só quem chega perto acha.
+
+**As 500 lojas de porta baixada seguem os itens 1 a 6.** Em jogo grande é aí que a cidade parece barata.
+**Prova:** três fotos (40 cm, 3 m e do outro lado da rua) coladas ao lado de `prontos/farmacia/foto-do-balcao.jpg`. Se alguém aponta qual é a mais pobre, volta. **Quem fez não aprova.**
+**Uma por vez.** Vale mais uma loja perfeita por dia do que onze caixas.
+
+**Ordem:** 1) Farmácia Anchieta, a fachada que falta; 2) Bar Última Ficha; 3) Mercadinho Dois Cunhados; 4) Padaria Ponto Final; 5) Barbearia Pezinho; 6) Kelly e Mãe com o açaí; 7) Bazar Chega Quinta; 8) Borracharia; 9) Tabacaria Nuvem Baixa.
+
 > **Ordem nova, 29/12, 22h:** a primeira rua de comércio com interior de verdade é a **Rua do Conjunto, no Grajaú** (`GRAJAU.md`). A Farmácia Anchieta nasce lá. A Panificadora da Augusta termina onde está.
 Lista do Victor, 29/12, 20h54, com o que faltava de São Paulo. Régua: a Quitanda. **Interior perfeito, um por vez**, cada um com dono, história e um detalhe feito com amor.
 
