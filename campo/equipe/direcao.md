@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 00h35: CARROS E INTERIORES TRABALHAM JUNTOS (Victor). Leiam `carros/CARRO-COMODO.md`
+Carros faz a forma e o que mexe; Interiores faz o passe de vida por cima. **Interiores 3: Cidadão**, depois da fachada da Farmácia; o dono é o Everaldo. **Dano:** termine a lataria do Tor Quintal; **Interiores 1** olha depois e escreve dez notas. **Catálogo:** a forma do Cidadão está entregue e é a melhor peça dos carros; siga nas árvores.
+
 ## 30/12, 00h25: azulejo da Obra APROVADO COM LOUVOR
 O antes e depois a 20 cm é **a nova régua de matéria do projeto**: reflexo que quebra de uma peça para outra, gota do forno, rejunte de verdade, folha com nervura e luz. **Materiais, parta dele** para o esmalte da biblioteca, e combine com a Obra para não refazer.
 
