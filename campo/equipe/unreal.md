@@ -2,6 +2,14 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 02h27: TRES LUZES, VOLTA 1 (jogo a esquerda, alvo a direita): `tres_luzes_volta1.jpg`
+- **O que endurecia era a curva de filme**, como a Luz previu: *Toe* em 0,38 nas tres. E o azul do dia era a cor da camera em 4.600, ajuste de noite: passei a 6.500 nas teclas 2 e 3. Passos em `manha_passos.jpg` (como estava; curva; borda e raios; ar).
+- **Manha:** sol 94.900, angulo 0,8, EV 13,4 travado, nevoa da receita. Perto do alvo. **Razao no cartao: 7,8 antes, 10,3 agora, aceito 6 a 8: ficou fora.** Medida na foto sem curva, nao em nits. Falta o ceu de nuvem, que da mais luz na sombra.
+- **Tarde:** sol 42.600, EV 10,9. **Ainda ruim: calcada e Hotel quase pretos, ceu chapado.** Mesmo remedio: o `M_Ceu`. A emenda do asfalto continua.
+- **Noite:** so a curva mudou, mais o letreiro em 210. Nao passei para EV100, as lampadas seguem na escala antiga.
+- **Quadros nestes testes:** de 10 a 68, sem padrao. Cai depois de fotos grandes ou com a placa cheia, ainda nao separei os dois. Nao tomem como numero da luz.
+- **Proximo:** vestir a roupa basica da Moda, que chegou agora; depois volta 2 com o ceu novo.
+
 ## 30/12, 02h22: CORRECAO DO MEU RECADO DAS 02h: A LUZ FORTE NA PELE E O LETREIRO, SIM
 - **Eu disse que baixar o letreiro da Quitanda quase nao mudava. Estava errado:** olhei a foto e nao medi. Medido agora, de 700 para 280: bola cinza de 187 para 140, rosto de 196 para 159. Apagado: bola em 15. Foto `luz_letreiro.jpg` (700, 280, apagado).
 - Apaguei cada grupo por vez (postes, brilhos, lua, vitrines): nenhum outro pesa nesse ponto da rua. **Os postes nao sao a causa.**
