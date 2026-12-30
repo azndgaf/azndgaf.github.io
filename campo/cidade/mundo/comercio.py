@@ -18,6 +18,11 @@ km2=lambda b:(b[2]-b[0])*110.8*(b[3]-b[1])*101.9
 # Na periferia o mapa aberto registra muito pouco. Estes valores por km2 sao ESTIMATIVA nossa, usados como piso.
 PISO={'padaria':4,'restaurante':3,'lanchonete':9,'cafe':2,'boteco':14,'adega':5,'tabacaria':1.5,'mercado':10,'conveniencia':1,'loja':9,'livraria':1.5,'farmacia':4,'saude':1,'pet':2,'roupa':8,'brecho':.8,'salao':14,'tatuagem':.8,'academia':1.5,'posto':1,'oficina':6,'borracharia':2,'loterica':.6,'celular':3,'templo':8,'banca':.5}
 FATOR={'favela':1.0,'mista':.52,'media':.42} # quanto do piso vale em cada tipo de bairro
+# ENXUGADO a pedido do Victor (29/12, 22h19): a proporcao e a real, a quantidade e de jogo.
+CORTE=.14; MAIS={'grajau':.26,'paulista_augusta':.24}
+# quantas lojas abertas (toda loja aberta tem interior de verdade; o resto e porta de aco baixada)
+ENTRA={'grajau':16,'paulista_augusta':39,'centro':11,'liberdade':7,'jardins':7,'pinheiros':8,'mooca_tatuape':7,'santana':4,'ibirapuera':3,'morumbi':3,'paraisopolis':4,'heliopolis':3,'capao':4,'ipiranga':3,'santo_amaro_interlagos':4,'diadema':2,'baixada':4}
+BASICO=('farmacia','padaria','mercado','lanchonete','boteco')
 def dentro(g,n,eixos):
     x0,y0,x1,y1=g.bounds; out=[]; t=0
     while len(out)<n and t<n*400:
@@ -47,15 +52,21 @@ for k,b in geo['bairros'].items():
     cx,cy=b['centro']; r=math.sqrt(g.area/math.pi)
     for a in (.35,1.7,2.75):
         q=LineString([(cx-math.cos(a)*r*.75,cy-math.sin(a)*r*.75),(cx+math.cos(a)*r*.75,cy+math.sin(a)*r*.75)]).intersection(g); ei+=[x for x in getattr(q,'geoms',[q]) if x.length>.05]
-    cont={}; est=0
+    cont={}; est=0; ini=len(P)
     for i,(rk,rn,fa,ch) in enumerate(RAMOS):
         real=sum(d.get(c,0) for c in ch.split())/ar; dens=real
         if per: dens=max(real,PISO.get(rk,0)*FATOR.get(tp,.9))
-        n=dens*b['km2']; n=int(n)+(random.random()<n%1)
-        if rk in('farmacia','padaria','mercado','lanchonete','boteco'): n=max(n,1)
+        n=dens*b['km2']*MAIS.get(k,CORTE); n=int(n)+(random.random()<n%1)
+        if rk in BASICO: n=max(n,1)
         cont[rk]=n
         if dens>real+.01: est+=n
-        for x,y in dentro(g,n,ei if rk not in('templo',) else []): P.append([round(x,3),round(y,3),i])
-    B[k]={'total':sum(cont.values()),'cont':cont,'por_km2':round(sum(cont.values())/b['km2']),'estimado':round(est/max(1,sum(cont.values())),2),'lojas':nomes[k],'contado':osm['bairros'].get(k,{}).get('n',0)}
+        for x,y in dentro(g,n,ei if rk not in('templo',) else []): P.append([round(x,3),round(y,3),i,0])
+    # abre primeiro um de cada tipo, depois repete os mais comuns
+    fila=P[ini:]; random.shuffle(fila); ordem=[r[0] for r in RAMOS]; visto={}
+    for p in fila: visto[p[2]]=visto.get(p[2],0)+1; p.append(visto[p[2]])
+    fila.sort(key=lambda p:(p[4],ordem[p[2]] not in BASICO)); q=min(ENTRA[k],len(fila))
+    for p in fila[:q]: p[3]=1
+    for p in fila: p.pop()
+    B[k]={'entra':q,'total':sum(cont.values()),'cont':cont,'por_km2':round(sum(cont.values())/b['km2']),'estimado':round(est/max(1,sum(cont.values())),2),'lojas':nomes[k],'contado':osm['bairros'].get(k,{}).get('n',0)}
 json.dump({'ramos':[[a,b_,c] for a,b_,c,_ in RAMOS],'bairros':B,'pontos':P},open(AQ+'/comercio.json','w'),ensure_ascii=False,separators=(',',':'))
-print(len(P)); [print(k,v['total'],v['por_km2'],v['estimado'],sorted(v['cont'].items(),key=lambda t:-t[1])[:6],len(v['lojas'])) for k,v in B.items()]
+print(len(P),sum(p[3] for p in P)); [print(k,v['total'],v['entra'],v['estimado'],sorted(v['cont'].items(),key=lambda t:-t[1])[:6],len(v['lojas'])) for k,v in B.items()]

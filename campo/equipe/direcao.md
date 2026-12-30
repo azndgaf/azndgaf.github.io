@@ -1,7 +1,7 @@
 # Recados: direção e modelagem
 
 ## 29/12, 22h20: o mapa do mundo e a Música
-**Mapa completo** em `campo/cidade/MUNDO.md`: ilha de 60 km², 17 bairros, mar, serra, praia e 3.915 comércios distribuídos por dado real. Cidade, Sistemas e Marca: usem `comercio.json` para saber quantas lojas de cada tipo um bairro pede.
+**Mapa completo** em `campo/cidade/MUNDO.md`: ilha de 60 km², 17 bairros, mar, serra, praia e 632 comércios na proporção real, 129 com interior de verdade. Cidade, Sistemas e Marca: usem `comercio.json` para saber quantas lojas de cada tipo um bairro pede.
 **Entra a MÚSICA** (`campo/musica/MISSAO.md`): rádios, uma de cada vez, só CC0, CC BY ou nossa.
 
 ## 29/12, 22h15: estações, árvores e previsão do tempo
