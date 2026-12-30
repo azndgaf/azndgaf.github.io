@@ -1,25 +1,24 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
 
 ## 30/12, 04h31: ESTADO DA ARMA (Victor)
-Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O estado define a aparência e o comportamento. Vale para qualquer arma e se soma a qualquer skin e peça. Nomes nossos:
+Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O estado define a aparência e o comportamento. Vale para qualquer arma e se soma a qualquer skin e peça. **Quatro estados, nomes do Victor (04h30):**
 
 | Estado | Cara | Trava, por tiro | Precisão | Preço |
 |---|---|---|---|---|
-| **Na Caixa** | nova, óleo de fábrica, quina viva, nenhum risco | 0 | 100% | 1,6x |
-| **De Gaveta** | guardada, um ou dois riscos finos, poeira na fresta | 0 | 100% | 1,2x |
-| **De Cintura** | usada: brilho onde o coldre raspa, cabo liso na mão | 0,2% | 98% | 1x |
-| **Rodada** | acabamento sumido nas quinas, risco fundo, marca de queda | 0,8% | 95% | 0,7x |
-| **Sobrevivente** | veterana: metal à mostra, amassado, ferrugem seca, peça trocada de outra cor | 2% | 91% | 0,45x |
+| **Nova na Caixa** | óleo de fábrica, quina viva, nenhum risco | 0 | 100% | 1,5x |
+| **Usada** | riscos finos, brilho leve onde o coldre raspa, poeira na fresta | 0 | 99% | 1x |
+| **Bem Usada** | acabamento sumido nas quinas, risco fundo, cabo liso, marca de queda | 0,6% | 96% | 0,7x |
+| **Velharia** | veterana de guerra: metal à mostra, amassado, ferrugem seca, peça trocada de outra cor | 2% | 91% | 0,45x |
 
 - São números de jogo, para afinar jogando. Outras diferenças: o som fica mais solto e metálico, o ferrolho treme mais.
 - **Travou:** a cápsula fica presa na janela, à vista. O jogador bate no carregador e puxa o ferrolho (uma tecla, cerca de 1 s). Nunca duas travadas seguidas, nunca no primeiro tiro.
-- **Cada arma tem uma semente própria:** duas Rodadas do mesmo modelo têm riscos em lugares diferentes, e a sua é sempre a mesma.
-- **Sobrevivente tem de ser desejada:** a melhor história, não só a pior arma. Algumas únicas, com nome próprio, vêm de missão.
+- **Cada arma tem uma semente própria:** duas Bem Usadas do mesmo modelo têm riscos em lugares diferentes, e a sua é sempre a mesma.
+- **Velharia tem de ser desejada:** a melhor história, não só a pior arma. Algumas únicas, com nome próprio, vêm de missão.
 - Chuva e sangue molham e secam, mas não mudam o estado.
 - **Tabela:** campo `estado` no exemplar da arma, não no modelo. Uma textura base com máscara de desgaste guiada por um número só, para as 150 funcionarem sem refazer nenhuma.
-- **Skins** são outra camada: de fábrica, cromada, camuflada, gravada, madeira, artística, gambiarra. Variedade grande, cada uma nos cinco estados.
+- **Skins** são outra camada: de fábrica, cromada, camuflada, gravada, madeira, artística, gambiarra. Variedade grande, cada uma nos quatro estados.
 
-**Prova da G9:** a mesma arma nos cinco estados, lado a lado, mesma luz. Na página, um botão **Estado**.
+**Prova da G9:** a mesma arma nos quatro estados, lado a lado, mesma luz. Na página, um botão **Estado**.
 
 ## 30/12, 04h30: SKIN VERDE REPROVADA, A FITA FICA (Victor)
 "Odiei aquela verde, única coisa legal foi a empunhadura improvisada."
