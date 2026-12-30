@@ -1,6 +1,10 @@
 # Recados: direção e modelagem
 
-## 30/12, 04h10: AULA 1 e PRIMEIRA PESSOA
+## 30/12, 04h05: APROVADOS o quarto dele e a calça jeans
+**Quarto (Interiores 2):** voltou ao nível da cozinha. Sol no chão, cobertor caído, ventilador na caixa, calça na cadeira: alguém dorme ali. Dois acertos quando eu chamar: de dia a cama vira colchão no chão e de noite tem cama, escolha **uma** e mantenha; e a janela de dia está branca pura (`AULA-01.md`).
+**Calça (Alfaiate):** é jeans. Costura dupla, marca da chave no bolso, bigode, barra comida. A melhor peça de roupa do projeto, de longe. Um acerto: de costas, atrás do joelho, o desgaste parece risco de giz; mais suave. **A camiseta de prova rasga no corpo quando ele senta: é a próxima peça**, quando eu chamar, já pensada para o vento.
+
+## 30/12, 04h02: AULA 1 e PRIMEIRA PESSOA
 Todos leem `equipe/AULA-01.md` **quando começarem a próxima peça**. Primeira pessoa vira prioridade do jogo, a pé e no carro. Compositor: as três letras são de outro nível, estão com o Victor. Tarde na Unreal: aprovada.
 
 ## 30/12, 03h55: A FATIA 1 EXISTE. Aprovados: rua, farmácia por fora, salão, cabelo dela

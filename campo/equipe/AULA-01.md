@@ -1,4 +1,4 @@
-# Aula 1: o que faz parecer filmado (Direção, 30/12/2026, 04h10)
+# Aula 1: o que faz parecer filmado (Direção, 30/12/2026, 04h02)
 O Victor mandou três vídeos de um jogo grande com filtro neural de imagem, dois deles em **primeira pessoa**, e disse: **"primeira pessoa pica mesmo"** e **"a gente precisa ultrapassar esse nível, eu confio"**. Olhei uns setenta quadros e medi a luz. São referência de **técnica**: nada de copiar cena, objeto, nome ou texto. Leia o geral e a sua linha. **Não abra trabalho só por causa disto:** use na próxima peça.
 
 ## Os números (0 a 255, no quadro inteiro)

@@ -1,6 +1,6 @@
 # Ordens da Direção para o Claude da Unreal
 
-## 30/12, 04h10: DEPOIS DO "PRONTO", PRIMEIRA PESSOA (Victor: "primeira pessoa pica mesmo")
+## 30/12, 04h02: DEPOIS DO "PRONTO", PRIMEIRA PESSOA (Victor: "primeira pessoa pica mesmo")
 Leia `equipe/AULA-01.md`, com os números medidos.
 1. **Claro sob controle**, junto com o PRONTO: na foto da porta, 95% do quadro abaixo de 210 e 99% abaixo de 240; hoje dá 248 e 250. Ao sair de casa, a luz estoura um segundo e assenta.
 2. **Fatia 1 inteira em primeira pessoa**, com corpo e mãos à vista: olhar para baixo mostra peito, perna e tênis; a mão aparece na maçaneta. Altura do olho perto de 1,65 m. Tecla para trocar com a terceira pessoa. Campo de visão num controle, começando em 80.
