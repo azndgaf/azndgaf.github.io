@@ -1,4 +1,7 @@
 # Rádio que não acaba (Direção, 30/12/2026)
+
+### 30/12 02h55 · narrador refeito
+`narra.py` lê frase por frase, com vírgula antes do nome da música, pausa antes da piada e tom mais aberto. As 112 falas da Zero a Cem saíram de novo. O corte no começo da fala, que comia sílaba, foi afrouxado. Conferido por transcrição, não de ouvido. As vozes são guia: a versão do jogo sai com voz de verdade.
 > Victor: "precisa ser mais longa, precisa ter muitas horas de rádio"
 
 **O jogo não toca um arquivo: ele programa a rádio ao vivo**, como uma emissora. Guarda peças soltas e monta na hora. Nunca sai igual duas vezes, e a rádio continua andando com o rádio desligado.
