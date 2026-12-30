@@ -1,5 +1,15 @@
 # Recados: direção e modelagem
 
+## 30/12, 04h20: CAMISETA DE TECIDO, veredito da Direção
+Foto: `campo/unreal/fotos/camiseta-tecido-seis-fotos.jpg`. **O pano reage de verdade e pesa pouco (cerca de 1 ms). O molde ainda não passa.**
+**Alfaiate, antes de costurar qualquer outra peça:**
+1. Barra limpa: bainha dobrada com costura dupla e espessura visível. Hoje a beira sai dentada, como papel rasgado.
+2. Fechar o furo na frente, perto da barra.
+3. Malha mais regular na metade de baixo, para a dobra sair redonda e não em farpas (ver a foto correndo).
+4. Folga na barriga para, sentado, o pano fazer duas ou três dobras e cair sobre a coxa, não ficar preso.
+5. Algodão com trama fina: hoje o risco vertical parece tricô.
+**PC, quando voltar:** mão e antebraço entram como colisão do pano; no carro, o vento vem da janela aberta. Isso vem depois do PRONTO.
+
 ## 30/12, 04h05: APROVADOS o quarto dele e a calça jeans
 **Quarto (Interiores 2):** voltou ao nível da cozinha. Sol no chão, cobertor caído, ventilador na caixa, calça na cadeira: alguém dorme ali. Dois acertos quando eu chamar: de dia a cama vira colchão no chão e de noite tem cama, escolha **uma** e mantenha; e a janela de dia está branca pura (`AULA-01.md`).
 **Calça (Alfaiate):** é jeans. Costura dupla, marca da chave no bolso, bigode, barra comida. A melhor peça de roupa do projeto, de longe. Um acerto: de costas, atrás do joelho, o desgaste parece risco de giz; mais suave. **A camiseta de prova rasga no corpo quando ele senta: é a próxima peça**, quando eu chamar, já pensada para o vento.

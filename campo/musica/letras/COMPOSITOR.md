@@ -1,5 +1,8 @@
 # Compositor: missão (Direção, 30/12/2026, 03h20)
 
+## 30/12, 04h20: MELODY APROVADO
+O Victor amou **Two Quarters** e **Três Pontinho**. Com Garupa e Dança do Farol, a fita tem quatro faixas e é o padrão de qualidade de **todas** as rádios: história pequena com objeto, virada no último refrão, refrão que gruda.
+
 ## 30/12, 04h15: FUNK MELODY, a raiz é o freestyle de Miami
 O Victor quer mais melody, com a vibe romântica do freestyle do fim dos anos 80.
 - **Som:** 110 a 130 BPM (perto de 118 no importado, 124 a 128 no nacional), tom menor, bateria eletrônica sincopada, palma no 2 e no 4, chimbal rápido, baixo quebrado, golpes de metal e corda sintética, várias melodias curtas de teclado respondendo à voz.
