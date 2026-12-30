@@ -44,7 +44,7 @@ def casca(M):
     az = []; q = .152; xs = .955
     for l in range(3):
         for c in range(10):
-            v, fc, _ = cx(.1495, .1495, .007, .0022, 3); k = (0, 2, 0, 3)[(c + 2 * l) % 4] if (c, l) not in ((4, 1), (7, 2)) else 1; u = np.stack([(k + .5 + np.asarray(v)[:, 0] / .1495 * .97) / 4, .5 + np.asarray(v)[:, 1] / .1495 * .97], -1); az.append((v, fc, u, M['azulejo'], T(xs + (c + .5) * q, D - .0040 - g.uniform(0, .0011), .895 + (l + .5) * q, PI / 2 + g.normal(0, .0062), g.normal(0, .0045), g.normal(0, .0062))))
+            v, fc, _ = cx(.1495, .1495, .007, .0022, 3); k = (0, 2, 0, 3)[(c + 2 * l) % 4] if (c, l) not in ((4, 1), (7, 2)) else 1; u = np.stack([(k + .5 + np.asarray(v)[:, 0] / .1495 * .97) / 4, .5 + np.asarray(v)[:, 1] / .1495 * .97], -1); az.append((v, fc, u, M['azulejo'], T(xs + (c + .5) * q, D - .0030 - g.uniform(0, .0010), .895 + (l + .5) * q, PI / 2 + g.normal(0, .0062), g.normal(0, .0045), g.normal(0, .0062))))
     fixo('azulejo', az + [(np.array([(xs - .003, D - .0082, .89), (xs + 10 * q, D - .0082, .89), (xs + 10 * q, D - .0082, .893 + 3 * q), (xs - .003, D - .0082, .893 + 3 * q)]), [(0, 1, 2, 3)], None, M['rejunte_claro'])], 'azulejo')
 def janelas(M):
     B = M['ferro_branco']; g = rnd(8); a, b, z0, z1 = JB; o = []; y = D + .07; w = b - a; h = z1 - z0

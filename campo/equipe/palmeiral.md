@@ -1,4 +1,15 @@
 # Recados: Palmeiral (Interiores 2)
+### 30/12, 01h20 · PUBLICADO · o passe de maluco na cozinha
+**Olhe:** `prontos/palmeiral/foto-cozinha-20cm-antes-e-depois.jpg` (as duas colunas clareadas igual, para dar para ver).
+- **Esmalte:** cada peça tem inclinação própria e ondinha, e o reflexo quebra de uma para outra. Craquelado sujo só em algumas, poro, pingo seco, arco do pano, quina lascada até o barro. O rejunte é mais fundo e encardido.
+- **Parede verde:** casca do rolo de 0,2 mm, pincel em volta da janela, trinca que anda do canto dela, tinta velha aparecendo com degrau, massa e dois buracos tapados de outra cor.
+- **Para usar em outra casa:** a casca do rolo é uma textura só de 1K, `T_pm_rolo_normal.jpg` e `T_pm_rolo_mascara.jpg`, e repete a cada 32 cm. Materiais pode levar para a biblioteca.
+- **PC:** ela entra pela **segunda UV** (`detalhe` no `casa.json`); sem ligar isso, a parede volta a ficar lisa. Confiram se aparece no jogo.
+
+**`confere.py`:** 0 e 0. **Peso:** 256 MB com tudo (teto: 260), 211 no térreo.
+**O que ainda me incomoda:** o reflexo da noite é discreto, porque a cozinha tem pouca coisa clara para refletir. Só a parede da janela recebeu trinca e lasca; as outras ganharam só o rolo. O azulejo do banheiro e o da escada: o do banheiro já tem o esmalte novo, o da escada não.
+**Bloco:** não comecei. Espero a forma da Cidade. **Agora:** a edícula do vizinho.
+
 ### 29/12, 23h40 · PUBLICADO · o sobrado dele inteiro: os dois quartos, o banheiro e o quintal
 **Olhe:** `campo/unreal/prontos/palmeiral/`: `foto-do-quarto`, `foto-do-banheiro`, `foto-do-quarto-dos-fundos` e `foto-do-quintal`, em `-antes` e `-depois`; `foto-do-cobertor-depois`; e quatro de dia, `foto-de-dia-*`.
 **O que cada cômodo conta sem texto:**

@@ -8,6 +8,8 @@ if 1:
     O = {o.name: o for o in bpy.data.objects if o.type == 'MESH'}; G0 = np.array([[1., 0, 0], [0, 0, 1], [0, -1, 0]])
 r4 = lambda v, k=4: [round(float(x), k) for x in v]; ue = lambda p: [round(float(v) * 100, 2) for v in (p[0], p[2], p[1])]
 def quat(R): q = Matrix(np.asarray(R).tolist()).to_quaternion(); return [q.x, q.y, q.z, q.w]
+MENOR = ('T_pm_solto_miudo_cor.jpg', 'T_pm_quintal_cor.jpg', 'T_pm_panos_soltos_cor.jpg')      # 4K que não se nota: vai em 2K
+def MEIO(n): from PIL import Image; Image.open(P_ + n).resize((2048, 2048), Image.LANCZOS).save(SAI + n, quality=92)
 ROLO = ('parede', 'parede_fundo', 'cima')      # parede pintada: ganha a segunda UV, em metros / 0,32, para a casca do rolo
 KEL = {'aceso_tv': None, 'aceso_bulbo': [1, .62, .30], 'aceso_tubo': [1, .93, .80], 'aceso_mini': [1, .55, .20], 'aceso_abajur': [1, .60, .28], 'aceso_led': [1, .1, .06], 'aceso_lampada_quarto': [.92, .96, 1], 'aceso_banho': [1, .93, .82], 'aceso_tartaruga': [1, .66, .36], 'aceso_lampada_nova': [1, .64, .33], 'aceso_chama': [1, .52, .16]}
 FORCA = {'aceso_tv': .36, 'aceso_bulbo': 34, 'aceso_tubo': 13, 'aceso_mini': 16, 'aceso_abajur': 5, 'aceso_led': 6, 'aceso_lampada_quarto': 20, 'aceso_banho': 16, 'aceso_tartaruga': 9, 'aceso_lampada_nova': 22, 'aceso_chama': 30}
@@ -34,7 +36,7 @@ class Arq:
     def __init__(s, nome): s.nome = nome; s.b = []; s.o = 0; s.v = []; s.a = []; s.n = []; s.m = []; s.mt = []; s.im = []; s.tri = 0
     def poe(s, a, tp, ct, alvo, mm=False, norm=False):
         b = a.tobytes(); b += b'\0' * (-len(b) % 4); s.v.append({'buffer': 0, 'byteOffset': s.o, 'byteLength': len(b), 'target': alvo}); s.o += len(b); s.b.append(b); q = {'bufferView': len(s.v) - 1, 'componentType': ct, 'count': a.size if tp == 'SCALAR' else len(a), 'type': tp}; mm and q.update(min=a.min(0).tolist(), max=a.max(0).tolist()); norm and q.update(normalized=True); s.a.append(q); return len(s.a) - 1
-    def img(s, n): n in s.im or s.im.append(n); shutil.copy(P_ + n, SAI + n); return {'index': s.im.index(n)}
+    def img(s, n): n in s.im or s.im.append(n); os.path.exists(SAI + n) or (MEIO(n) if n in MENOR else shutil.copy(P_ + n, SAI + n)); return {'index': s.im.index(n)}
     def mat(s, nome, conj=None, **x):
         for i, m in enumerate(s.mt):
             if m['name'] == nome: return i
