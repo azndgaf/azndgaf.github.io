@@ -1,12 +1,13 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
 
 ## 30/12, 04h31: ESTADO DA ARMA (Victor)
-Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O estado define a aparência e o comportamento. Vale para qualquer arma e se soma a qualquer skin e peça. **Quatro estados, nomes do Victor (04h30):**
+Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O estado define a aparência e o comportamento. Vale para qualquer arma e se soma a qualquer skin e peça. **Cinco estados, nomes do Victor (04h31):**
 
 | Estado | Cara | Trava, por tiro | Precisão | Preço |
 |---|---|---|---|---|
 | **Nova na Caixa** | óleo de fábrica, quina viva, nenhum risco | 0 | 100% | 1,5x |
-| **Usada** | riscos finos, brilho leve onde o coldre raspa, poeira na fresta | 0 | 99% | 1x |
+| **Seminova** | um ou dois riscos finos, já saiu da caixa, ainda brilha | 0 | 100% | 1,25x |
+| **Usada** | riscos, brilho onde o coldre raspa, poeira na fresta | 0,2% | 98% | 1x |
 | **Bem Usada** | acabamento sumido nas quinas, risco fundo, cabo liso, marca de queda | 0,6% | 96% | 0,7x |
 | **Velharia** | veterana de guerra: metal à mostra, amassado, ferrugem seca, peça trocada de outra cor | 2% | 91% | 0,45x |
 
@@ -16,9 +17,9 @@ Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O esta
 - **Velharia tem de ser desejada:** a melhor história, não só a pior arma. Algumas únicas, com nome próprio, vêm de missão.
 - Chuva e sangue molham e secam, mas não mudam o estado.
 - **Tabela:** campo `estado` no exemplar da arma, não no modelo. Uma textura base com máscara de desgaste guiada por um número só, para as 150 funcionarem sem refazer nenhuma.
-- **Skins** são outra camada: de fábrica, cromada, camuflada, gravada, madeira, artística, gambiarra. Variedade grande, cada uma nos quatro estados.
+- **Skins** são outra camada: de fábrica, cromada, camuflada, gravada, madeira, artística, gambiarra. Variedade grande, cada uma nos cinco estados.
 
-**Prova da G9:** a mesma arma nos quatro estados, lado a lado, mesma luz. Na página, um botão **Estado**.
+**Prova da G9:** a mesma arma nos cinco estados, lado a lado, mesma luz. Na página, um botão **Estado**.
 
 ## 30/12, 04h30: SKIN VERDE REPROVADA, A FITA FICA (Victor)
 "Odiei aquela verde, única coisa legal foi a empunhadura improvisada."
