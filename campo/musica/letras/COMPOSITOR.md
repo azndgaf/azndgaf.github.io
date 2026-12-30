@@ -6,7 +6,7 @@ O Victor quer mais melody, com a vibe romântica do freestyle do fim dos anos 80
 - **Voz:** cantada de verdade, com saudade. Nunca rap por cima.
 - **Letra:** uma pessoa, uma noite, um objeto que carrega a história. Triste na letra, de pista na batida. O último refrão muda uma linha e vira o final.
 - **Não serve:** "te amo, te quero" solto, lista de elogio, frase que cabe em qualquer música.
-- Exemplos esperando o sim do Victor: `novas/fita-melody.md`.
+- Exemplos com letra liberada e já gravados: `novas/fita-melody.md`.
 
 ## 30/12, 04h11: O PADRÃO DO FUNK ESTÁ APROVADO
 O Victor ouviu Garupa e Dança do Farol gravadas e aprovou. **É a régua para todo funk novo:** uma história pequena que se entende inteira, refrão que se canta na segunda vez, resposta da galera, uma dança que o próprio refrão ensina e um lado respondendo ao outro. A fita continua: mostre a letra das próximas faixas ao Victor antes de qualquer gravação.

@@ -1,6 +1,6 @@
 # Fita melody: duas letras (Direção, 30/12, 04h15)
 
-**Estado: esperando o sim do Victor. Nada gravado.** Letras originais.
+**Estado: letras liberadas pelo Victor (04h14) e gravadas (04h17). Esperando ele ouvir.** Letras originais.
 
 ## 1. Two Quarters (inglês)
 Artista fictício: **Ray Delmar**. No jogo é "o clássico importado que todo baile conhece". 118 BPM, tom menor, freestyle de Miami do fim dos anos 80.
