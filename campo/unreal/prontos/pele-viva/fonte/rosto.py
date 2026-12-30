@@ -47,37 +47,37 @@ def pinta(P,Nn):
     # ---- poro: cada lugar tem o seu tamanho, forma e direção
     por=v('poro'); wp=np.stack([ruido(P,8.,2,31+i) for i in range(3)],1)*.03; q=P+wp; q1=q.copy(); q1[:,2]*=1-.24*bo-.0*na; q1[:,2]*=1+.30*te; q1[:,0]*=1-.18*te
     d1,i1=ponto((q1*8.6).astype('f4'),11); d2,i2=ponto((q*15.).astype('f4'),12); r1=.10+.20*por*(.55+.9*i1); r2=.12+.12*por*i2; p1=1-sm(r1*.35,r1*1.15,d1); p2=1-sm(r2*.3,r2*1.2,d2); lig=(1-lb)
-    h=-lig*(p1*(.020+.105*por)*(.5+.8*i1)+p2*(.010+.030*por)*i2)
+    h=-lig*(p1*(.030+.120*por)*(.5+.8*i1)+p2*(.014+.036*por)*i2)
     # ---- malha fina entre os poros
     a1,c1=celula((q*np.array([13.,13.,13.+5*0],'f4')).astype('f4'),3); s1=1-sm(0,.30,a1); a2,c2=celula((q*27.).astype('f4'),4); s2=1-sm(0,.32,a2); fz=.5+.5*sm(-.6,.6,n4)
-    h+=lig*(-(.017+.010*pe+.010*pa)*s1*fz-.010*s2+.010*(c1-.5))+.045*ruido(P,2.6,2,60)*lig*(1-.6*na)+.028*n3*lig
+    h+=lig*(-(.024+.012*pe+.010*pa)*s1*fz-.014*s2+.010*(c1-.5))+.045*ruido(P,2.6,2,60)*lig*(1-.6*na)+.028*n3*lig
     # testa: linha fina e deitada, quase nada em repouso
     t1=ruido(np.stack([x*.28,zz*2.1+.30*n1+.05*ax,ze],1).astype('f4'),1.,2,70); h-=te*.045*(1-sm(0,.10,np.abs(t1))); t2=ruido(np.stack([x*.9,zz*9.,ze],1).astype('f4'),1.,2,71); h-=te*.014*(1-sm(0,.25,np.abs(t2)))
     # pé de galinha e pálpebra: linhas que saem do canto do olho
     cx,cz=ax-5.0,zz-157.0; rr=np.hypot(cx,cz); an=np.arctan2(cz,cx); pg=sm(.1,.5,rr)*sm(2.3,.9,rr)*sm(1.5,.9,np.abs(an)); l1=ruido(np.stack([an*3.1,rr*.35,ze+3],1).astype('f4'),1.,2,72); h-=pg*.055*(1-sm(0,.16,np.abs(l1))); l2=ruido(np.stack([ax*1.1+zz*.4,zz*9.,ze+5],1).astype('f4'),1.,2,73); h-=(ol*.75+pa)*.030*(1-sm(0,.28,np.abs(l2)))
     # lábio: risco em pé, fundo, que abre em leque; meio seco
     vx=x*(1-.10*np.sign(zz-lin)*0); l3=ruido(np.stack([vx*5.2+.35*n2,(zz-lin)*.9,ze+7],1).astype('f4'),1.,2,74); l4=ruido(np.stack([vx*12.+.3*n2,(zz-lin)*1.6,ze+9],1).astype('f4'),1.,2,75); s3=1-sm(0,.20,np.abs(l3)); s4=1-sm(0,.30,np.abs(l4)); seco=lb*sm(-.1,.5,n4+.35*g(ax,1.4)-.2)*sm(.08,.35,np.abs(zz-lin))
-    h+=lb*(-.135*s3*(.5+.5*fz)-.040*s4+.03*n3)+seco*.030*(c2>.62)*(1-s2); h+=.05*g(dl-.02,.055)*frente*(1-.5*lb)      # a beira do vermelhão sobe
+    h+=lb*(-.085*s3*(.35+.65*fz)-.034*s4+.03*n3)+seco*.030*(c2>.62)*(1-s2); h+=.05*g(dl-.02,.055)*frente*(1-.5*lb)      # a beira do vermelhão sobe
     # pescoço: dois colares e a rede
-    for k,(z0,a) in enumerate(((144.6,.20),(142.3,.15))): h-=pe*a*g(zz-z0-.16*np.sin(x*.55+k)-.10*n2-.012*x*x,.055)*sm(7.5,5,ax)
+    for k,(z0,a) in enumerate(((144.6,.20),(142.3,.15))): dz=zz-z0-.30*np.sin(x*.5+k)-.22*n1-.10*n2-.012*x*x; h-=pe*a*(.62*g(dz,.16)+.30*g(dz+.05*n3,.05)*sm(-.4,.5,n4)+.22*g(dz-.34-.1*n2,.10)*sm(-.2,.6,n2))*sm(7.5,4,ax)
     # ---- barba feita: a raiz aparece como ponto azulado por baixo da pele
-    db,ib=ponto((q*7.4).astype('f4'),21); fio=(1-sm(.10,.20,db))*(ib<.93); h+=barba*(.030*g(db-.20,.10)-.02*fio)
+    db,ib=ponto((q*8.6).astype('f4'),21); fio=(1-sm(.08,.19,db))*(.35+.65*ib)*(ib<.95); h+=barba*(.030*g(db-.20,.10)-.02*fio)
     # ================ mapas
     mel=v('mapa_melanina'); san=v('mapa_sangue'); ole=v('oleo')
     moq=np.clip(n4*1.3,-1,1); mel=mel*(1+.09*n1+.075*n2+.045*n3)+.020*s1*lig+.05*na*p1+.05*te*n2
-    sar=ruido(P,5.,2,320); mel+=.10*(bo+na)*sm(.42,.75,sar)*lig      # sarda de sol, miúda
+    sar=ruido(P,5.,2,320); mel+=.07*(bo+na)*sm(.35,.8,sar)*lig      # sarda de sol, miúda
     mel+=.09*ol*(.6+.4*n2)+.06*pa
     # sangue: mancha irregular, vaso fino, asa do nariz, pálpebra
     asa=g(np.hypot(ax-1.75,(zz-153.4)*.8),.55)*frente; ves=(1-sm(0,.055,np.abs(ruido(P+wp*3,2.4,3,330))))*sm(.1,.6,ruido(P,1.1,2,331)+.35)*np.clip(bo*.8+asa+na*.5,0,1)
-    san=san*(1+.34*moq*(bo+na*.6+.35)+.16*n3)+.12*asa*(.7+.5*moq)+.055*ves+.055*bo*sm(-.2,.6,n1+.4*n2)+.03*g(dl+.12,.14)*frente
+    san=san*(1+.10*moq*(bo+na*.6+.5)+.07*n3+.10*n2)+.10*asa*(.8+.3*n2)+.022*ves+.035*bo*sm(-.6,.8,n1+.3*n2)+.03*g(dl+.12,.14)*frente
     lp=np.where(zz>lin,1,0); ml=RG['labio_cima']['mapa_melanina']*lp+RG['labio_baixo']['mapa_melanina']*(1-lp); sl=RG['labio_cima']['mapa_sangue']*lp+RG['labio_baixo']['mapa_sangue']*(1-lp)
-    mel=mel*(1-lb)+lb*(ml*(1+.14*n2+.06*n3)+.10*g(dl,.09)); san=san*(1-lb)+lb*(sl*.92*(1+.14*moq)+.05*s3-.10*seco); ole=ole*(1-lb)+lb*(.30+.55*g(zz-lin,.16)-.22*seco)
+    mel=mel*(1-lb)+lb*(ml*(1+.14*n2+.06*n3)+.10*g(dl,.09)); san=san*(1-lb)+lb*(sl*.92*(1+.14*moq)+.012*s3-.07*seco); ole=ole*(1-lb)+lb*(.30+.55*g(zz-lin,.16)-.22*seco)
     ole=ole*(1+.18*n2+.10*n3)-.18*p1*lig-.05*s1*lig; ole+=.10*na*g(zz-154.1,.9)
     for c,r,f in MARCAS: d=np.linalg.norm(P-c,axis=1)*(1+.18*n3); k=1-sm(.65,1.05,d/r); mel=mel*(1-k)+k*(.62+.24*(f-1)); h+=k*.05
     for c,r in ESP: d=np.linalg.norm(P-c,axis=1)+.03*n3; k=g(d,r); san+=.13*k; mel+=.10*k; h=h*(1-.6*k)-.035*k
     vei=np.clip(.22*ol*(.6+.5*moq)+.10*pa+.26*barba+.34*barba*fio,0,1)
     if 'tempora' in w: tv=ruido(P,.75,2,340); vei+=.20*w['tempora']*(1-sm(0,.045,np.abs(tv)))
-    cav=np.clip(lig*(p1*por*.9+.25*s1*fz)+lb*.8*s3,0,1); pel=np.clip(barba,0,1); po=np.clip(p1*por*1.2,0,1)
+    cav=np.clip(lig*(p1*por*.9+.25*s1*fz)+lb*(.22*s3+.10*s4),0,1); pel=np.clip(barba,0,1); po=np.clip(p1*por*1.2,0,1)
     return h.astype('f4'),np.stack([mel,san,np.full(m,.5)],1).clip(0,1),np.stack([ole,po,pel],1).clip(0,1),np.stack([vei,lb*0,lb*0],1).clip(0,1),np.stack([cav,lb,barba*fio],1).clip(0,1)
 def lote(P,Q): o=[pinta(P[i:i+1000000],nor(Q[i:i+1000000])) for i in range(0,len(P),1000000)]; return [np.concatenate(a) for a in zip(*o)]
 def estende(H,M,ma,k):
