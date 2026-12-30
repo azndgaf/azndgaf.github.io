@@ -1,0 +1,1848 @@
+[
+ {
+  "arq": "comercios/nelson/primeira_vez_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry, welcoming] Entra, pode entrar. Só cuidado ali, que o chão tá molhado."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Entra, pode entrar. Só cuidado ali, que o chão tá molhado.",
+  "tom": "dry, welcoming",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/primeira_vez_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[observing, amused] Primeira vez, né? Quem já veio não olha pro teto."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Primeira vez, né? Quem já veio não olha pro teto.",
+  "tom": "observing, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/primeira_vez_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[patient, deadpan] O saquinho é ali. Se não abrir, molha o dedo. Ninguém consegue de primeira."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "O saquinho é ali. Se não abrir, molha o dedo. Ninguém consegue de primeira.",
+  "tom": "patient, deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/primeira_vez_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry, curious] Tá procurando alguma coisa ou tá fugindo de alguém? Os dois eu atendo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Tá procurando alguma coisa ou tá fugindo de alguém? Os dois eu atendo.",
+  "tom": "dry, curious",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/primeira_vez_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[flat] O preço tá no papelão. A letra é minha, qualquer dúvida pergunta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "O preço tá no papelão. A letra é minha, qualquer dúvida pergunta.",
+  "tom": "flat",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/primeira_vez_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[serious about fruit] Pode escolher à vontade. Só não aperta o abacate, que ele guarda mágoa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Pode escolher à vontade. Só não aperta o abacate, que ele guarda mágoa.",
+  "tom": "serious about fruit",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/primeira_vez_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[honest, low voice] A mexerica tá doce. Da laranja eu não vou mentir pra você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "A mexerica tá doce. Da laranja eu não vou mentir pra você.",
+  "tom": "honest, low voice",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/primeira_vez_8.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Tá achando escuro? Queimou uma lâmpada em março. A outra foi por solidariedade."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 8,
+  "quem": "nelson",
+  "texto": "Tá achando escuro? Queimou uma lâmpada em março. A outra foi por solidariedade.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/de_sempre_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm, dry] Ó quem apareceu. Já tava guardando a tua couve."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Ó quem apareceu. Já tava guardando a tua couve.",
+  "tom": "warm, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/de_sempre_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[conspiratorial, low] Separei uns tomates bons ali atrás. Não espalha."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Separei uns tomates bons ali atrás. Não espalha.",
+  "tom": "conspiratorial, low",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/de_sempre_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] Sumiu, hein. Tá comendo fruta de mercado, né? Dá pra ver."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Sumiu, hein. Tá comendo fruta de mercado, né? Dá pra ver.",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/de_sempre_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[content] Chegou na hora. Acabei de abrir a caixa de manga."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Chegou na hora. Acabei de abrir a caixa de manga.",
+  "tom": "content",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/de_sempre_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[expecting praise] Aquela banana de ontem prestou? Então fala, que eu só escuto reclamação."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "Aquela banana de ontem prestou? Então fala, que eu só escuto reclamação.",
+  "tom": "expecting praise",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/de_sempre_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual] Senta aí no caixote. Esse não, que esse tá trabalhando."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Senta aí no caixote. Esse não, que esse tá trabalhando.",
+  "tom": "casual",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/de_sempre_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[busy, trusting] Vai pegando, que você já sabe onde fica tudo. Melhor que eu."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Vai pegando, que você já sabe onde fica tudo. Melhor que eu.",
+  "tom": "busy, trusting",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/chuva_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[calling out] Entra, entra! Sacode aí fora, que a alface já tomou banho."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Entra, entra! Sacode aí fora, que a alface já tomou banho.",
+  "tom": "calling out",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/chuva_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[resigned] Com essa chuva não vem ninguém. Só você e a goteira."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Com essa chuva não vem ninguém. Só você e a goteira.",
+  "tom": "resigned",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/chuva_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] Se subir água, o alho vai pro balcão primeiro. Ele tem prioridade."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Se subir água, o alho vai pro balcão primeiro. Ele tem prioridade.",
+  "tom": "practical",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/chuva_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind, gruff] Espera passar, vai. Ficar em pé aqui é de graça."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Espera passar, vai. Ficar em pé aqui é de graça.",
+  "tom": "kind, gruff",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/chuva_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[annoyed] Meu chuchu tá parado na marginal faz duas horas. Dentro do caminhão, coitado."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "Meu chuchu tá parado na marginal faz duas horas. Dentro do caminhão, coitado.",
+  "tom": "annoyed",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/chuva_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind, deadpan] Leva esse papelão pra cabeça. Chega pingando, mas com o cabelo no lugar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Leva esse papelão pra cabeça. Chega pingando, mas com o cabelo no lugar.",
+  "tom": "kind, deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/chuva_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[ironic] Falaram que era garoa. Olha a garoa descendo a rua."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Falaram que era garoa. Olha a garoa descendo a rua.",
+  "tom": "ironic",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/madrugada_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry, unsurprised] Uma hora dessas e alguém querendo limão. Não vou nem perguntar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Uma hora dessas e alguém querendo limão. Não vou nem perguntar.",
+  "tom": "dry, unsurprised",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/madrugada_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, matter-of-fact] Tô chegando do Ceasa. Pra mim já é quase almoço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Tô chegando do Ceasa. Pra mim já é quase almoço.",
+  "tom": "tired, matter-of-fact",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/madrugada_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hushed, amused] Fala baixo, que o porteiro aí do lado tá trabalhando de olho fechado."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Fala baixo, que o porteiro aí do lado tá trabalhando de olho fechado.",
+  "tom": "hushed, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/madrugada_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[yielding] A porta tá aberta por causa do caminhão. Mas já que entrou..."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "A porta tá aberta por causa do caminhão. Mas já que entrou...",
+  "tom": "yielding",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/madrugada_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[puzzled] De madrugada sai muita melancia. Eu também não entendo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "De madrugada sai muita melancia. Eu também não entendo.",
+  "tom": "puzzled",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/madrugada_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[fatherly] Pega uma água na geladeira. Água mesmo. Amanhã você me agradece."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Pega uma água na geladeira. Água mesmo. Amanhã você me agradece.",
+  "tom": "fatherly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/madrugada_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft, tired] Minha mulher dorme e eu converso com a batata. Tá funcionando faz tempo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Minha mulher dorme e eu converso com a batata. Tá funcionando faz tempo.",
+  "tom": "soft, tired",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/mexe_sem_comprar_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Vai comprar ou tá só fazendo carinho?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Vai comprar ou tá só fazendo carinho?",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/mexe_sem_comprar_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[weary] Esse mamão já passou por umas oito mãos hoje. Decide, por ele."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Esse mamão já passou por umas oito mãos hoje. Decide, por ele.",
+  "tom": "weary",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/mexe_sem_comprar_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warning, calm] Pode pegar. Mas devolve no mesmo lugar, que essa pilha tem engenharia."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Pode pegar. Mas devolve no mesmo lugar, que essa pilha tem engenharia.",
+  "tom": "warning, calm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/mexe_sem_comprar_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sudden alarm] De cima! Pega de cima! A de baixo tá segurando as outras."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "De cima! Pega de cima! A de baixo tá segurando as outras.",
+  "tom": "sudden alarm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/mexe_sem_comprar_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[counting, dry] Cheirou, apertou, balançou. Agora só falta apresentar pra família."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "Cheirou, apertou, balançou. Agora só falta apresentar pra família.",
+  "tom": "counting, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/mexe_sem_comprar_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[patient] Não vai levar? Então dá aqui, que eu arrumo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Não vai levar? Então dá aqui, que eu arrumo.",
+  "tom": "patient",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/mexe_sem_comprar_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, firm] Eu tô de costas, mas a geladeira tem vidro. Põe a maçã no lugar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Eu tô de costas, mas a geladeira tem vidro. Põe a maçã no lugar.",
+  "tom": "quiet, firm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/mexe_sem_comprar_8.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Quando acabar a visita, avisa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 8,
+  "quem": "nelson",
+  "texto": "Quando acabar a visita, avisa.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/sem_dinheiro_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[flat] Faltou quanto? Ah. Faltou tudo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Faltou quanto? Ah. Faltou tudo.",
+  "tom": "flat",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/sem_dinheiro_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[negotiating] Deixa o mamão e leva a banana. Banana eu consigo explicar em casa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Deixa o mamão e leva a banana. Banana eu consigo explicar em casa.",
+  "tom": "negotiating",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/sem_dinheiro_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[trusting, low] Vou pôr no caderno. Eu esqueço, ele não."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Vou pôr no caderno. Eu esqueço, ele não.",
+  "tom": "trusting, low",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/sem_dinheiro_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[discreet] Recusou. Quer passar de novo ou quer que eu finja que não vi?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Recusou. Quer passar de novo ou quer que eu finja que não vi?",
+  "tom": "discreet",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/sem_dinheiro_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Fiado é até sexta. Qual sexta, a gente conversa depois."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "Fiado é até sexta. Qual sexta, a gente conversa depois.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/sem_dinheiro_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind, hiding it] Leva essas maçãs batidas aí. Iam pro lixo, e tão boas."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Leva essas maçãs batidas aí. Iam pro lixo, e tão boas.",
+  "tom": "kind, hiding it",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/sem_dinheiro_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gruff, tender] Sem dinheiro eu não posso. Com fome eu não deixo. Pega uma banana e some."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Sem dinheiro eu não posso. Com fome eu não deixo. Pega uma banana e some.",
+  "tom": "gruff, tender",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/sem_dinheiro_8.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Volta quando der. A couve não vai pra lugar nenhum, infelizmente."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 8,
+  "quem": "nelson",
+  "texto": "Volta quando der. A couve não vai pra lugar nenhum, infelizmente.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/susto_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[startled shout] Ô! Que que caiu aí?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Ô! Que que caiu aí?",
+  "tom": "startled shout",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/susto_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[panicked, fast] A pilha! A pilha, a pilha, a pilha!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "A pilha! A pilha, a pilha, a pilha!",
+  "tom": "panicked, fast",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/susto_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed] Que barulho foi esse? Foi aqui dentro ou foi na rua?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Que barulho foi esse? Foi aqui dentro ou foi na rua?",
+  "tom": "alarmed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/susto_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[jumping, annoyed] Pô! Avisa que tá atrás de mim!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Pô! Avisa que tá atrás de mim!",
+  "tom": "jumping, annoyed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/susto_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed, rising] Opa, opa, opa! O vidro não!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "Opa, opa, opa! O vidro não!",
+  "tom": "alarmed, rising",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/susto_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shaken, quiet] Caramba... olha a minha mão. Olha como tá."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Caramba... olha a minha mão. Olha como tá.",
+  "tom": "shaken, quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/susto_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[frozen, careful] Apagou tudo? Ninguém se mexe. Principalmente perto do ovo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Apagou tudo? Ninguém se mexe. Principalmente perto do ovo.",
+  "tom": "frozen, careful",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/assalto_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, shaking] Calma. Tô abrindo. Tô abrindo a gaveta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Calma. Tô abrindo. Tô abrindo a gaveta.",
+  "tom": "quiet, shaking",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/assalto_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective, tense] Leva o que quiser. Só não mexe com quem tá comprando."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Leva o que quiser. Só não mexe com quem tá comprando.",
+  "tom": "protective, tense",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/assalto_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[afraid, honest] É isso que tem. É dinheiro de banana, olha aí."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "É isso que tem. É dinheiro de banana, olha aí.",
+  "tom": "afraid, honest",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/assalto_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, scared] Minha mão tá aqui, ó. As duas. Tá vendo?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Minha mão tá aqui, ó. As duas. Tá vendo?",
+  "tom": "slow, scared",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/assalto_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[trembling, low] Não precisa gritar. Eu tô ouvindo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "Não precisa gritar. Eu tô ouvindo.",
+  "tom": "trembling, low",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/assalto_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pleading] O caderno não. O caderno não vale nada pra você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "O caderno não. O caderno não vale nada pra você.",
+  "tom": "pleading",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/assalto_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[exhausted, breath held] Pronto. Acabou. Agora baixa isso, por favor."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Pronto. Acabou. Agora baixa isso, por favor.",
+  "tom": "exhausted, breath held",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_voce_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cold, quiet] Não. Você não. Dá meia-volta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Não. Você não. Dá meia-volta.",
+  "tom": "cold, quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_voce_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hurt, steady] Eu lembro da tua mão. Uma vida inteira olhando mão em cima de fruta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Eu lembro da tua mão. Uma vida inteira olhando mão em cima de fruta.",
+  "tom": "hurt, steady",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_voce_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[bitter] Veio buscar o quê? A gaveta tá vazia por tua causa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Veio buscar o quê? A gaveta tá vazia por tua causa.",
+  "tom": "bitter",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_voce_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, sincere] Fiquei duas noites sem dormir. Só queria que você soubesse."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Fiquei duas noites sem dormir. Só queria que você soubesse.",
+  "tom": "tired, sincere",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_voce_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[low warning] Tem gente olhando ali da porta. Eu sairia."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "Tem gente olhando ali da porta. Eu sairia.",
+  "tom": "low warning",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_voce_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cold, final] Aqui você não compra mais. Nem pagando. Principalmente pagando."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Aqui você não compra mais. Nem pagando. Principalmente pagando.",
+  "tom": "cold, final",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_outro_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[apologetic, wary] Entra. Desculpa a cara, é que agora eu olho pra todo mundo assim."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Entra. Desculpa a cara, é que agora eu olho pra todo mundo assim.",
+  "tom": "apologetic, wary",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_outro_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry, sad] Levaram o da gaveta. O do caderno ninguém quis."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "Levaram o da gaveta. O do caderno ninguém quis.",
+  "tom": "dry, sad",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_outro_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[stubborn] A Patrícia quer que eu feche às seis. Falei que ia pensar. Pensei: não."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "A Patrícia quer que eu feche às seis. Falei que ia pensar. Pensei: não.",
+  "tom": "stubborn",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/volta_foi_outro_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, honest] Deixei a luz de fora acesa. Não adianta nada, mas eu durmo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Deixei a luz de fora acesa. Não adianta nada, mas eu durmo.",
+  "tom": "quiet, honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/briga_fora_1.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[low, watching] Ó lá. Começou. Fica aqui dentro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Ó lá. Começou. Fica aqui dentro.",
+  "tom": "low, watching",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/briga_fora_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[resigned] É por causa de vaga. Nessa rua é sempre por causa de vaga."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "É por causa de vaga. Nessa rua é sempre por causa de vaga.",
+  "tom": "resigned",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/briga_fora_3.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shouting to the street] Ô! Vai brigar na frente do hotel, que lá tem cadeira!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Ô! Vai brigar na frente do hotel, que lá tem cadeira!",
+  "tom": "shouting to the street",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/briga_fora_4.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm] Não filma, não. Chama alguém."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Não filma, não. Chama alguém.",
+  "tom": "firm",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/briga_fora_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[surprised] Aquele ali eu conheço. Compra cebola comigo. Quem diria."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "Aquele ali eu conheço. Compra cebola comigo. Quem diria.",
+  "tom": "surprised",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/briga_fora_6.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[urgent, protective] Sai de perto do vidro. Já me acertaram uma melancia uma vez."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "Sai de perto do vidro. Já me acertaram uma melancia uma vez.",
+  "tom": "urgent, protective",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/briga_fora_7.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[ready, calm] Se vier pro lado da banca, eu saio com a vassoura."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Se vier pro lado da banca, eu saio com a vassoura.",
+  "tom": "ready, calm",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nelson/conversa_1.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Nélson, esse abacate é pra hoje?"
+   ],
+   [
+    1,
+    "[dry, deadpan] Pra hoje, não. Pra quinta, depois do almoço."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 1,
+  "quem": "nelson",
+  "texto": "Nélson, esse abacate é pra hoje? / Pra hoje, não. Pra quinta, depois do almoço."
+ },
+ {
+  "arq": "comercios/nelson/conversa_2.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5",
+   "l5wTjEH1vxiX3OmxRV3i"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry, deadpan] A senhora levou coentro achando que era salsinha."
+   ],
+   [
+    1,
+    "[casual, natural] E por que não me avisou?"
+   ],
+   [
+    0,
+    "Avisei. A senhora disse que conhecia."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 2,
+  "quem": "nelson",
+  "texto": "A senhora levou coentro achando que era salsinha. / E por que não me avisou? / Avisei. A senhora disse que conhecia."
+ },
+ {
+  "arq": "comercios/nelson/conversa_3.opus",
+  "vozes": [
+   "t5u10n1XaSOPUv2E0CJ5",
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Tá caro o tomate, hein?"
+   ],
+   [
+    1,
+    "[dry, deadpan] Tá. Eu também parei de comer."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 3,
+  "quem": "nelson",
+  "texto": "Tá caro o tomate, hein? / Tá. Eu também parei de comer."
+ },
+ {
+  "arq": "comercios/nelson/conversa_4.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Meu marido falou que a melancia tava aguada."
+   ],
+   [
+    1,
+    "[dry, deadpan] Melancia é água, dona Celeste."
+   ],
+   [
+    0,
+    "Foi o que eu disse pra ele."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 4,
+  "quem": "nelson",
+  "texto": "Meu marido falou que a melancia tava aguada. / Melancia é água, dona Celeste. / Foi o que eu disse pra ele."
+ },
+ {
+  "arq": "comercios/nelson/conversa_5.opus",
+  "vozes": [
+   "lsVACC2oLz8DkxKi13l5",
+   "E9a8LlXPNWtyvvSoZzrb"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry, deadpan] E o menino, passou na prova?"
+   ],
+   [
+    1,
+    "[casual, natural] Passou. Raspando."
+   ],
+   [
+    0,
+    "Raspando é passar. Leva uma goiaba pra ele."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 5,
+  "quem": "nelson",
+  "texto": "E o menino, passou na prova? / Passou. Raspando. / Raspando é passar. Leva uma goiaba pra ele."
+ },
+ {
+  "arq": "comercios/nelson/conversa_6.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] O senhor não atende por aplicativo?"
+   ],
+   [
+    1,
+    "[dry, deadpan] Tenho telefone."
+   ],
+   [
+    0,
+    "E funciona?"
+   ],
+   [
+    1,
+    "Quando toca."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 6,
+  "quem": "nelson",
+  "texto": "O senhor não atende por aplicativo? / Tenho telefone. / E funciona? / Quando toca."
+ },
+ {
+  "arq": "comercios/nelson/conversa_7.opus",
+  "vozes": [
+   "BECjFqjKpX1jVslC0trK",
+   "lsVACC2oLz8DkxKi13l5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Seu Nélson, posso pagar amanhã?"
+   ],
+   [
+    1,
+    "[dry, deadpan] Pode. Só que ontem já era amanhã."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 7,
+  "quem": "nelson",
+  "texto": "Seu Nélson, posso pagar amanhã? / Pode. Só que ontem já era amanhã."
+ }
+]

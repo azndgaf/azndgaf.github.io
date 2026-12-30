@@ -1,0 +1,98 @@
+nome: Nélson, da Quitanda
+sexo: m
+idade: 63
+onde: Quitanda do Nélson, Rua Augusta
+voz: Francisco Goulart
+sotaque: paulistano da Mooca, sem carregar
+timbre: baixo, seco, calmo; a graça sai sem ele rir
+tom_conversa: dry, deadpan
+quem: Herdou a banca do pai em 1989 e nunca fechou num dia de semana.
+quem: Sai de casa às duas e meia, compra no Ceasa e chega com a caixa ainda gelada de sereno.
+quem: Escreve os cartazes à mão e anota fiado num caderno que ninguém mais entende.
+quem: Este mês a geladeira parou dois dias e ele perdeu os morangos. Ainda não superou.
+quem: A filha, Patrícia, quer que ele feche às seis e ponha câmera. Ele diz que vai pensar.
+fala: Frase curta. Responde pergunta com outra pergunta ou com fruta. Trata legume como funcionário. Nunca levanta a voz, só quando a pilha vai cair.
+---
+primeira_vez|dry, welcoming|Entra, pode entrar. Só cuidado ali, que o chão tá molhado.
+primeira_vez|observing, amused|Primeira vez, né? Quem já veio não olha pro teto.
+primeira_vez|patient, deadpan|O saquinho é ali. Se não abrir, molha o dedo. Ninguém consegue de primeira.
+primeira_vez|dry, curious|Tá procurando alguma coisa ou tá fugindo de alguém? Os dois eu atendo.
+primeira_vez|flat|O preço tá no papelão. A letra é minha, qualquer dúvida pergunta.
+primeira_vez|serious about fruit|Pode escolher à vontade. Só não aperta o abacate, que ele guarda mágoa.
+primeira_vez|honest, low voice|A mexerica tá doce. Da laranja eu não vou mentir pra você.
+primeira_vez|deadpan|Tá achando escuro? Queimou uma lâmpada em março. A outra foi por solidariedade.
+de_sempre|warm, dry|Ó quem apareceu. Já tava guardando a tua couve.
+de_sempre|conspiratorial, low|Separei uns tomates bons ali atrás. Não espalha.
+de_sempre|teasing|Sumiu, hein. Tá comendo fruta de mercado, né? Dá pra ver.
+de_sempre|content|Chegou na hora. Acabei de abrir a caixa de manga.
+de_sempre|expecting praise|Aquela banana de ontem prestou? Então fala, que eu só escuto reclamação.
+de_sempre|casual|Senta aí no caixote. Esse não, que esse tá trabalhando.
+de_sempre|busy, trusting|Vai pegando, que você já sabe onde fica tudo. Melhor que eu.
+chuva|calling out|Entra, entra! Sacode aí fora, que a alface já tomou banho.
+chuva|resigned|Com essa chuva não vem ninguém. Só você e a goteira.
+chuva|practical|Se subir água, o alho vai pro balcão primeiro. Ele tem prioridade.
+chuva|kind, gruff|Espera passar, vai. Ficar em pé aqui é de graça.
+chuva|annoyed|Meu chuchu tá parado na marginal faz duas horas. Dentro do caminhão, coitado.
+chuva|kind, deadpan|Leva esse papelão pra cabeça. Chega pingando, mas com o cabelo no lugar.
+chuva|ironic|Falaram que era garoa. Olha a garoa descendo a rua.
+madrugada|dry, unsurprised|Uma hora dessas e alguém querendo limão. Não vou nem perguntar.
+madrugada|tired, matter-of-fact|Tô chegando do Ceasa. Pra mim já é quase almoço.
+madrugada|hushed, amused|Fala baixo, que o porteiro aí do lado tá trabalhando de olho fechado.
+madrugada|yielding|A porta tá aberta por causa do caminhão. Mas já que entrou...
+madrugada|puzzled|De madrugada sai muita melancia. Eu também não entendo.
+madrugada|fatherly|Pega uma água na geladeira. Água mesmo. Amanhã você me agradece.
+madrugada|soft, tired|Minha mulher dorme e eu converso com a batata. Tá funcionando faz tempo.
+mexe_sem_comprar|deadpan|Vai comprar ou tá só fazendo carinho?
+mexe_sem_comprar|weary|Esse mamão já passou por umas oito mãos hoje. Decide, por ele.
+mexe_sem_comprar|warning, calm|Pode pegar. Mas devolve no mesmo lugar, que essa pilha tem engenharia.
+mexe_sem_comprar|sudden alarm|De cima! Pega de cima! A de baixo tá segurando as outras.
+mexe_sem_comprar|counting, dry|Cheirou, apertou, balançou. Agora só falta apresentar pra família.
+mexe_sem_comprar|patient|Não vai levar? Então dá aqui, que eu arrumo.
+mexe_sem_comprar|quiet, firm|Eu tô de costas, mas a geladeira tem vidro. Põe a maçã no lugar.
+mexe_sem_comprar|dry|Quando acabar a visita, avisa.
+sem_dinheiro|flat|Faltou quanto? Ah. Faltou tudo.
+sem_dinheiro|negotiating|Deixa o mamão e leva a banana. Banana eu consigo explicar em casa.
+sem_dinheiro|trusting, low|Vou pôr no caderno. Eu esqueço, ele não.
+sem_dinheiro|discreet|Recusou. Quer passar de novo ou quer que eu finja que não vi?
+sem_dinheiro|dry|Fiado é até sexta. Qual sexta, a gente conversa depois.
+sem_dinheiro|kind, hiding it|Leva essas maçãs batidas aí. Iam pro lixo, e tão boas.
+sem_dinheiro|gruff, tender|Sem dinheiro eu não posso. Com fome eu não deixo. Pega uma banana e some.
+sem_dinheiro|deadpan|Volta quando der. A couve não vai pra lugar nenhum, infelizmente.
+susto|startled shout|Ô! Que que caiu aí?
+susto|panicked, fast|A pilha! A pilha, a pilha, a pilha!
+susto|alarmed|Que barulho foi esse? Foi aqui dentro ou foi na rua?
+susto|jumping, annoyed|Pô! Avisa que tá atrás de mim!
+susto|alarmed, rising|Opa, opa, opa! O vidro não!
+susto|shaken, quiet|Caramba... olha a minha mão. Olha como tá.
+susto|frozen, careful|Apagou tudo? Ninguém se mexe. Principalmente perto do ovo.
+assalto|quiet, shaking|Calma. Tô abrindo. Tô abrindo a gaveta.
+assalto|protective, tense|Leva o que quiser. Só não mexe com quem tá comprando.
+assalto|afraid, honest|É isso que tem. É dinheiro de banana, olha aí.
+assalto|slow, scared|Minha mão tá aqui, ó. As duas. Tá vendo?
+assalto|trembling, low|Não precisa gritar. Eu tô ouvindo.
+assalto|pleading|O caderno não. O caderno não vale nada pra você.
+assalto|exhausted, breath held|Pronto. Acabou. Agora baixa isso, por favor.
+volta_foi_voce|cold, quiet|Não. Você não. Dá meia-volta.
+volta_foi_voce|hurt, steady|Eu lembro da tua mão. Uma vida inteira olhando mão em cima de fruta.
+volta_foi_voce|bitter|Veio buscar o quê? A gaveta tá vazia por tua causa.
+volta_foi_voce|tired, sincere|Fiquei duas noites sem dormir. Só queria que você soubesse.
+volta_foi_voce|low warning|Tem gente olhando ali da porta. Eu sairia.
+volta_foi_voce|cold, final|Aqui você não compra mais. Nem pagando. Principalmente pagando.
+volta_foi_outro|apologetic, wary|Entra. Desculpa a cara, é que agora eu olho pra todo mundo assim.
+volta_foi_outro|dry, sad|Levaram o da gaveta. O do caderno ninguém quis.
+volta_foi_outro|stubborn|A Patrícia quer que eu feche às seis. Falei que ia pensar. Pensei: não.
+volta_foi_outro|quiet, honest|Deixei a luz de fora acesa. Não adianta nada, mas eu durmo.
+briga_fora|low, watching|Ó lá. Começou. Fica aqui dentro.
+briga_fora|resigned|É por causa de vaga. Nessa rua é sempre por causa de vaga.
+briga_fora|shouting to the street|Ô! Vai brigar na frente do hotel, que lá tem cadeira!
+briga_fora|firm|Não filma, não. Chama alguém.
+briga_fora|surprised|Aquele ali eu conheço. Compra cebola comigo. Quem diria.
+briga_fora|urgent, protective|Sai de perto do vidro. Já me acertaram uma melancia uma vez.
+briga_fora|ready, calm|Se vier pro lado da banca, eu saio com a vassoura.
+> f F: Nélson, esse abacate é pra hoje? | N: Pra hoje, não. Pra quinta, depois do almoço.
+> f N: A senhora levou coentro achando que era salsinha. | F: E por que não me avisou? | N: Avisei. A senhora disse que conhecia.
+> m F: Tá caro o tomate, hein? | N: Tá. Eu também parei de comer.
+> f F: Meu marido falou que a melancia tava aguada. | N: Melancia é água, dona Celeste. | F: Foi o que eu disse pra ele.
+> m N: E o menino, passou na prova? | F: Passou. Raspando. | N: Raspando é passar. Leva uma goiaba pra ele.
+> m F: O senhor não atende por aplicativo? | N: Tenho telefone. | F: E funciona? | N: Quando toca.
+> m F: Seu Nélson, posso pagar amanhã? | N: Pode. Só que ontem já era amanhã.

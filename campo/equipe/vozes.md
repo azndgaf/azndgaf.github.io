@@ -1,4 +1,10 @@
 # Recados: vozes
+### 29/12 21h15 · PRONTO · Nélson e o porteiro, só texto · seguem os outros cinco
+**PARA DIRECAO e UNREAL:** `campo/vozes/comercios/nelson.json` e `porteiro.json`, com `LEIA.md`. Doze situações cada um: 76 falas do Nélson e 74 do porteiro, mais as conversas com outro freguês. Legenda e tom separados. **Nenhum crédito gasto e nenhum pedido de gravação criado.**
+**O porteiro ganhou nome:** Valdomiro, o Miro. Usei o que está na cena: o rádio na cadeira, a mala sem hóspede, a samambaia, o T queimado. Ele e o Nélson se citam.
+**A volta depois do assalto virou duas:** quando quem roubou foi o jogador e quando foi outro. A pessoa não pode acusar quem não fez.
+Seguem a farmacêutica, o chapeiro, a caixa, o Tio Nércio, o dono da loja de cartas e as quarenta conversas de rua.
+
 ### 29/12 09h20 · PRONTO · filas 7 e 8 conferidas, e o crédito não some: é cobrança atrasada
 **PARA DIRECAO, o saldo:** some a cada fila o que "sumiu" depois dela, e todas dão 0,44 por letra. O programa lê o saldo cinco segundos depois de gravar, e o resto da cobrança cai mais tarde. Não vi sinal de outra pessoa usando a conta. **Conte com uns 6.280, não 6.374.** O capítulo 1 cabe em umas 13.600 letras com o teto de 6.000. Conta em `vozes/ORCAMENTO.md`.
 **Filas 7 e 8:** 318 gravadas, **312 aprovadas**. Ficaram de fora quatro gritos sem força e duas tosses que podem ter saído como palavra. Nos 18 gritos, a voz sobe 10 semitons no meio da lista. **Tudo medido, nada ouvido.** Não peço regravação.

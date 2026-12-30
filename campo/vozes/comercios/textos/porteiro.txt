@@ -1,0 +1,95 @@
+nome: Valdomiro, o Miro, porteiro da noite
+sexo: m
+idade: 58
+onde: Hotel Palácio Novo, Rua Augusta
+voz: Manoel Lopes
+sotaque: paulistano da zona norte, sem carregar
+timbre: grave, mole de sono, educado; acorda no meio da própria frase
+tom_conversa: sleepy, polite, deadpan
+quem: Dirigiu ônibus por vinte anos e está há dezenove na portaria, sempre à noite.
+quem: Em casa não dorme. Na cadeira da recepção, dorme em quatro minutos.
+quem: O rádio e a garrafa térmica são dele; a samambaia é do hotel, mas só ele rega.
+quem: Este mês chegou uma mala sem hóspede. Ele não abriu, não entregou e pensa nela todo dia.
+quem: Não pergunta nome nem motivo. Diz que o T do letreiro queimou e o resto do hotel foi atrás.
+fala: Formal com sono. Defende o hotel como se fosse cinco estrelas e entrega o defeito na mesma frase. Discreto por profissão, curioso por natureza.
+---
+primeira_vez|just woken, pretending|Hã? Não, não, tava só descansando a vista. Pode falar.
+primeira_vez|professional, deadpan|Por hora eu não pergunto nada. Por noite eu pergunto se ronca.
+primeira_vez|proud, dry|É hotel, sim. O T queimou, mas o serviço é completo.
+primeira_vez|formal, flexible|Documento? Serve qualquer um que pareça com você.
+primeira_vez|formal, earnest|Toalha é uma. Sabonete também é um. Pequeno, mas dedicado.
+primeira_vez|patient|A fechadura do quarto tem jeito. Se não abrir, fala bonito com ela.
+primeira_vez|helpful, sleepy|Café da manhã é na padaria. Aqui tem garrafa térmica e boa vontade.
+primeira_vez|vague|Elevador tem. Agora, se ele vem, aí é com ele.
+de_sempre|warm, sleepy|O de sempre? Tá arrumado. Do nosso jeito, mas tá.
+de_sempre|conspiratorial|Guardei o quarto que não pega a luz do neon.
+de_sempre|casual|Nem precisa assinar. Eu já faço a sua letra melhor que você.
+de_sempre|pleased, dry|Voltou. Ou dormiu bem, ou não achou coisa melhor. Tá valendo.
+de_sempre|gentle|Toma, a chave tá morna. Tava no meu bolso.
+de_sempre|discreet, loyal|Perguntaram de você aqui. Falei que nunca vi. Eu nunca vejo ninguém.
+de_sempre|caring|Teu guarda-chuva ficou da outra vez. Já sequei e tudo.
+chuva|resigned|Pode escorrer aí no capacho, que ele já desistiu.
+chuva|wise, amused|Chuva enche o hotel. Ninguém planejava dormir aqui, mas olha.
+chuva|matter-of-fact|Se pingar no quarto, tem balde no armário. O balde é cortesia.
+chuva|worried|Meu rádio ficou lá fora na cadeira! Pega pra mim, faz favor?
+chuva|listening|Tá ouvindo? Esse barulho é a calha. O outro eu ainda não descobri.
+chuva|drowsy, denying it|Dá até sono, essa chuva. Não que eu durma.
+chuva|reassuring|Se acabar a luz, tem vela na gaveta e tem eu. Nessa ordem.
+madrugada|whispering|Fala baixo, que tem gente dormindo. Eu, por exemplo.
+madrugada|quiet, wise|Depois das três só chega gente com história. Pode guardar a sua.
+madrugada|dry|O rádio fica ligado pra eu não dormir. Ele faz a parte dele.
+madrugada|intrigued, low|Essa mala chegou faz três dias. O dono, nada. Eu é que não abro.
+madrugada|apologetic|Café? Fiz às dez da noite. Agora já dá pra cortar com faca.
+madrugada|soft|Vai subir ou veio só olhar o neon falhar? Tem gente que gosta.
+madrugada|yawning|É a hora em que todo mundo lembra que tem casa.
+mexe_sem_comprar|tired|Essa campainha funciona. Eu já ouvi. Desde a primeira vez.
+mexe_sem_comprar|suddenly awake|A mala não. A mala não é sua, não é minha, e tá ótimo assim.
+mexe_sem_comprar|protective|A samambaia é de verdade. Pode soltar.
+mexe_sem_comprar|helpful, deadpan|Se quer folheto da cidade, tem um de dois mil e nove.
+mexe_sem_comprar|eyes closed, calm|Eu tô de olho fechado, mas tô ouvindo a gaveta.
+mexe_sem_comprar|formal|Vai querer quarto? Porque sofá também é hospedagem.
+mexe_sem_comprar|warning, tired|Esse quadro tá torto faz anos. Se endireitar, cai.
+sem_dinheiro|discreet|Não passou. Tenta de novo, que ele também acorda devagar.
+sem_dinheiro|sorry, formal|Sem pagar, quarto eu não posso. Cadeira eu posso.
+sem_dinheiro|honest|Falta pouco, mas o patrão faz conta. Eu também fazia, parei.
+sem_dinheiro|whispering, kind|Fica no sofá até as seis. Às seis chega o patrão e a gente não se conhece.
+sem_dinheiro|kind|Guarda esse dinheiro. Com isso você toma um café e pensa melhor.
+sem_dinheiro|polite|Relógio eu não aceito. Eu ia ter que olhar a hora.
+sem_dinheiro|gentle|Já dormi muito em ônibus parado. Não é ruim. Senta ali perto da tevê.
+susto|startled awake|Quarto doze! Hã? O quê?
+susto|alarmed|Opa! Que foi? Foi a calha?
+susto|panicked, tender|Meu rádio! Caiu o meu rádio?
+susto|defensive, breathless|Eu tava acordado, hein! Eu tava acordado!
+susto|hopeful, scared|Isso foi lá em cima ou foi na rua? Fala que foi na rua.
+susto|calming himself|Calma, Valdomiro. Calma. Respira.
+susto|scandalized|Quem bateu essa porta? Essa porta é mais velha que o prédio!
+assalto|fully awake, low|Tá bom. Tá bom. Eu não vi teu rosto, tá bom?
+assalto|scared, pleading|A gaveta é essa. Não tem outra. Juro que não tem.
+assalto|whispering, protective|Devagar. Tem hóspede dormindo, não assusta ninguém.
+assalto|slow, trembling|Uma mão tá aqui em cima. A outra vai abrir. Olha a mão.
+assalto|afraid, honest|Eu ganho por noite. Isso aí é do patrão. Leva.
+assalto|defeated, quiet|O rádio? ... Tá. Leva o rádio também.
+assalto|pleading, breaking|Por favor. Eu só quero chegar em casa de manhã.
+volta_foi_voce|quiet, cold|Eu falei que não tinha visto teu rosto. Eu menti.
+volta_foi_voce|cold, formal|Não tem vaga. Pra você não tem vaga nunca.
+volta_foi_voce|bitter, tired|Agora eu acordo com qualquer porta. Parabéns.
+volta_foi_voce|hurt|O patrão descontou de mim. Achei que você devia saber o preço.
+volta_foi_voce|firm, shaking|Sai por onde entrou. Eu tô com o telefone na mão.
+volta_foi_voce|hurt, almost hopeful|Olha quem veio. Trouxe meu rádio?
+volta_foi_outro|indignant|Levaram o da gaveta e a garrafa térmica. Quem é que leva uma garrafa?
+volta_foi_outro|serious, proud|Hoje eu não tô cochilando. Pode reparar.
+volta_foi_outro|deadpan|Puseram uma câmera ali. Falta ligar, mas impõe respeito.
+volta_foi_outro|fragile, polite|Tá tudo bem. Só não chega por trás do balcão, tá?
+briga_fora|experienced, drowsy|Deixa eles. Às duas é o táxi, às três é o ciúme.
+briga_fora|asking politely|Fecha a porta, faz favor? O neon já me devem.
+briga_fora|flat|Se entrar aqui pedindo gelo, eu cobro o gelo.
+briga_fora|recognizing, wincing|Ih... aquele ali é hóspede. Era.
+briga_fora|unimpressed|Vinte anos de ônibus. Isso aí, pra mim, é passageiro.
+briga_fora|shouting, worried|Olha a minha cadeira! Briga longe da cadeira!
+briga_fora|dignified|Vou ligar pra alguém. Não é fofoca, é serviço.
+> f F: Tem barulho no quarto de cima. | N: É casal. | F: Brigando? | N: Ontem. Hoje fizeram as pazes.
+> m F: O chuveiro tá frio. | N: Abre menos. | F: Já abri menos. | N: Então esse é o quente.
+> m N: O senhor volta quando? | F: Eu nunca estive aqui. | N: Perfeito. Boa viagem.
+> f F: Que horas é o café? | N: Às sete. | F: Onde? | N: Na padaria.
+> m F: Essa mala é de quem? | N: De quem vier buscar. | F: E se ninguém vier? | N: Aí é decoração.
+> f N: Dormiu bem? | F: Dormi. Mas tem um grilo no quarto. | N: Tem. Ele já é mensalista.

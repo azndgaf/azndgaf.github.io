@@ -1,0 +1,453 @@
+{
+ "id": "nelson",
+ "quem": [
+  "Herdou a banca do pai em 1989 e nunca fechou num dia de semana.",
+  "Sai de casa às duas e meia, compra no Ceasa e chega com a caixa ainda gelada de sereno.",
+  "Escreve os cartazes à mão e anota fiado num caderno que ninguém mais entende.",
+  "Este mês a geladeira parou dois dias e ele perdeu os morangos. Ainda não superou.",
+  "A filha, Patrícia, quer que ele feche às seis e ponha câmera. Ele diz que vai pensar."
+ ],
+ "nome": "Nélson, da Quitanda",
+ "sexo": "m",
+ "idade": 63,
+ "onde": "Quitanda do Nélson, Rua Augusta",
+ "voz": "Francisco Goulart",
+ "sotaque": "paulistano da Mooca, sem carregar",
+ "timbre": "baixo, seco, calmo; a graça sai sem ele rir",
+ "tom_conversa": "dry, deadpan",
+ "fala": "Frase curta. Responde pergunta com outra pergunta ou com fruta. Trata legume como funcionário. Nunca levanta a voz, só quando a pilha vai cair.",
+ "falas": {
+  "primeira_vez": [
+   {
+    "texto": "Entra, pode entrar. Só cuidado ali, que o chão tá molhado.",
+    "tom": "dry, welcoming"
+   },
+   {
+    "texto": "Primeira vez, né? Quem já veio não olha pro teto.",
+    "tom": "observing, amused"
+   },
+   {
+    "texto": "O saquinho é ali. Se não abrir, molha o dedo. Ninguém consegue de primeira.",
+    "tom": "patient, deadpan"
+   },
+   {
+    "texto": "Tá procurando alguma coisa ou tá fugindo de alguém? Os dois eu atendo.",
+    "tom": "dry, curious"
+   },
+   {
+    "texto": "O preço tá no papelão. A letra é minha, qualquer dúvida pergunta.",
+    "tom": "flat"
+   },
+   {
+    "texto": "Pode escolher à vontade. Só não aperta o abacate, que ele guarda mágoa.",
+    "tom": "serious about fruit"
+   },
+   {
+    "texto": "A mexerica tá doce. Da laranja eu não vou mentir pra você.",
+    "tom": "honest, low voice"
+   },
+   {
+    "texto": "Tá achando escuro? Queimou uma lâmpada em março. A outra foi por solidariedade.",
+    "tom": "deadpan"
+   }
+  ],
+  "de_sempre": [
+   {
+    "texto": "Ó quem apareceu. Já tava guardando a tua couve.",
+    "tom": "warm, dry"
+   },
+   {
+    "texto": "Separei uns tomates bons ali atrás. Não espalha.",
+    "tom": "conspiratorial, low"
+   },
+   {
+    "texto": "Sumiu, hein. Tá comendo fruta de mercado, né? Dá pra ver.",
+    "tom": "teasing"
+   },
+   {
+    "texto": "Chegou na hora. Acabei de abrir a caixa de manga.",
+    "tom": "content"
+   },
+   {
+    "texto": "Aquela banana de ontem prestou? Então fala, que eu só escuto reclamação.",
+    "tom": "expecting praise"
+   },
+   {
+    "texto": "Senta aí no caixote. Esse não, que esse tá trabalhando.",
+    "tom": "casual"
+   },
+   {
+    "texto": "Vai pegando, que você já sabe onde fica tudo. Melhor que eu.",
+    "tom": "busy, trusting"
+   }
+  ],
+  "chuva": [
+   {
+    "texto": "Entra, entra! Sacode aí fora, que a alface já tomou banho.",
+    "tom": "calling out"
+   },
+   {
+    "texto": "Com essa chuva não vem ninguém. Só você e a goteira.",
+    "tom": "resigned"
+   },
+   {
+    "texto": "Se subir água, o alho vai pro balcão primeiro. Ele tem prioridade.",
+    "tom": "practical"
+   },
+   {
+    "texto": "Espera passar, vai. Ficar em pé aqui é de graça.",
+    "tom": "kind, gruff"
+   },
+   {
+    "texto": "Meu chuchu tá parado na marginal faz duas horas. Dentro do caminhão, coitado.",
+    "tom": "annoyed"
+   },
+   {
+    "texto": "Leva esse papelão pra cabeça. Chega pingando, mas com o cabelo no lugar.",
+    "tom": "kind, deadpan"
+   },
+   {
+    "texto": "Falaram que era garoa. Olha a garoa descendo a rua.",
+    "tom": "ironic"
+   }
+  ],
+  "madrugada": [
+   {
+    "texto": "Uma hora dessas e alguém querendo limão. Não vou nem perguntar.",
+    "tom": "dry, unsurprised"
+   },
+   {
+    "texto": "Tô chegando do Ceasa. Pra mim já é quase almoço.",
+    "tom": "tired, matter-of-fact"
+   },
+   {
+    "texto": "Fala baixo, que o porteiro aí do lado tá trabalhando de olho fechado.",
+    "tom": "hushed, amused"
+   },
+   {
+    "texto": "A porta tá aberta por causa do caminhão. Mas já que entrou...",
+    "tom": "yielding"
+   },
+   {
+    "texto": "De madrugada sai muita melancia. Eu também não entendo.",
+    "tom": "puzzled"
+   },
+   {
+    "texto": "Pega uma água na geladeira. Água mesmo. Amanhã você me agradece.",
+    "tom": "fatherly"
+   },
+   {
+    "texto": "Minha mulher dorme e eu converso com a batata. Tá funcionando faz tempo.",
+    "tom": "soft, tired"
+   }
+  ],
+  "mexe_sem_comprar": [
+   {
+    "texto": "Vai comprar ou tá só fazendo carinho?",
+    "tom": "deadpan"
+   },
+   {
+    "texto": "Esse mamão já passou por umas oito mãos hoje. Decide, por ele.",
+    "tom": "weary"
+   },
+   {
+    "texto": "Pode pegar. Mas devolve no mesmo lugar, que essa pilha tem engenharia.",
+    "tom": "warning, calm"
+   },
+   {
+    "texto": "De cima! Pega de cima! A de baixo tá segurando as outras.",
+    "tom": "sudden alarm"
+   },
+   {
+    "texto": "Cheirou, apertou, balançou. Agora só falta apresentar pra família.",
+    "tom": "counting, dry"
+   },
+   {
+    "texto": "Não vai levar? Então dá aqui, que eu arrumo.",
+    "tom": "patient"
+   },
+   {
+    "texto": "Eu tô de costas, mas a geladeira tem vidro. Põe a maçã no lugar.",
+    "tom": "quiet, firm"
+   },
+   {
+    "texto": "Quando acabar a visita, avisa.",
+    "tom": "dry"
+   }
+  ],
+  "sem_dinheiro": [
+   {
+    "texto": "Faltou quanto? Ah. Faltou tudo.",
+    "tom": "flat"
+   },
+   {
+    "texto": "Deixa o mamão e leva a banana. Banana eu consigo explicar em casa.",
+    "tom": "negotiating"
+   },
+   {
+    "texto": "Vou pôr no caderno. Eu esqueço, ele não.",
+    "tom": "trusting, low"
+   },
+   {
+    "texto": "Recusou. Quer passar de novo ou quer que eu finja que não vi?",
+    "tom": "discreet"
+   },
+   {
+    "texto": "Fiado é até sexta. Qual sexta, a gente conversa depois.",
+    "tom": "dry"
+   },
+   {
+    "texto": "Leva essas maçãs batidas aí. Iam pro lixo, e tão boas.",
+    "tom": "kind, hiding it"
+   },
+   {
+    "texto": "Sem dinheiro eu não posso. Com fome eu não deixo. Pega uma banana e some.",
+    "tom": "gruff, tender"
+   },
+   {
+    "texto": "Volta quando der. A couve não vai pra lugar nenhum, infelizmente.",
+    "tom": "deadpan"
+   }
+  ],
+  "susto": [
+   {
+    "texto": "Ô! Que que caiu aí?",
+    "tom": "startled shout"
+   },
+   {
+    "texto": "A pilha! A pilha, a pilha, a pilha!",
+    "tom": "panicked, fast"
+   },
+   {
+    "texto": "Que barulho foi esse? Foi aqui dentro ou foi na rua?",
+    "tom": "alarmed"
+   },
+   {
+    "texto": "Pô! Avisa que tá atrás de mim!",
+    "tom": "jumping, annoyed"
+   },
+   {
+    "texto": "Opa, opa, opa! O vidro não!",
+    "tom": "alarmed, rising"
+   },
+   {
+    "texto": "Caramba... olha a minha mão. Olha como tá.",
+    "tom": "shaken, quiet"
+   },
+   {
+    "texto": "Apagou tudo? Ninguém se mexe. Principalmente perto do ovo.",
+    "tom": "frozen, careful"
+   }
+  ],
+  "assalto": [
+   {
+    "texto": "Calma. Tô abrindo. Tô abrindo a gaveta.",
+    "tom": "quiet, shaking"
+   },
+   {
+    "texto": "Leva o que quiser. Só não mexe com quem tá comprando.",
+    "tom": "protective, tense"
+   },
+   {
+    "texto": "É isso que tem. É dinheiro de banana, olha aí.",
+    "tom": "afraid, honest"
+   },
+   {
+    "texto": "Minha mão tá aqui, ó. As duas. Tá vendo?",
+    "tom": "slow, scared"
+   },
+   {
+    "texto": "Não precisa gritar. Eu tô ouvindo.",
+    "tom": "trembling, low"
+   },
+   {
+    "texto": "O caderno não. O caderno não vale nada pra você.",
+    "tom": "pleading"
+   },
+   {
+    "texto": "Pronto. Acabou. Agora baixa isso, por favor.",
+    "tom": "exhausted, breath held"
+   }
+  ],
+  "volta_foi_voce": [
+   {
+    "texto": "Não. Você não. Dá meia-volta.",
+    "tom": "cold, quiet"
+   },
+   {
+    "texto": "Eu lembro da tua mão. Uma vida inteira olhando mão em cima de fruta.",
+    "tom": "hurt, steady"
+   },
+   {
+    "texto": "Veio buscar o quê? A gaveta tá vazia por tua causa.",
+    "tom": "bitter"
+   },
+   {
+    "texto": "Fiquei duas noites sem dormir. Só queria que você soubesse.",
+    "tom": "tired, sincere"
+   },
+   {
+    "texto": "Tem gente olhando ali da porta. Eu sairia.",
+    "tom": "low warning"
+   },
+   {
+    "texto": "Aqui você não compra mais. Nem pagando. Principalmente pagando.",
+    "tom": "cold, final"
+   }
+  ],
+  "volta_foi_outro": [
+   {
+    "texto": "Entra. Desculpa a cara, é que agora eu olho pra todo mundo assim.",
+    "tom": "apologetic, wary"
+   },
+   {
+    "texto": "Levaram o da gaveta. O do caderno ninguém quis.",
+    "tom": "dry, sad"
+   },
+   {
+    "texto": "A Patrícia quer que eu feche às seis. Falei que ia pensar. Pensei: não.",
+    "tom": "stubborn"
+   },
+   {
+    "texto": "Deixei a luz de fora acesa. Não adianta nada, mas eu durmo.",
+    "tom": "quiet, honest"
+   }
+  ],
+  "briga_fora": [
+   {
+    "texto": "Ó lá. Começou. Fica aqui dentro.",
+    "tom": "low, watching"
+   },
+   {
+    "texto": "É por causa de vaga. Nessa rua é sempre por causa de vaga.",
+    "tom": "resigned"
+   },
+   {
+    "texto": "Ô! Vai brigar na frente do hotel, que lá tem cadeira!",
+    "tom": "shouting to the street"
+   },
+   {
+    "texto": "Não filma, não. Chama alguém.",
+    "tom": "firm"
+   },
+   {
+    "texto": "Aquele ali eu conheço. Compra cebola comigo. Quem diria.",
+    "tom": "surprised"
+   },
+   {
+    "texto": "Sai de perto do vidro. Já me acertaram uma melancia uma vez.",
+    "tom": "urgent, protective"
+   },
+   {
+    "texto": "Se vier pro lado da banca, eu saio com a vassoura.",
+    "tom": "ready, calm"
+   }
+  ]
+ },
+ "voz_id": "lsVACC2oLz8DkxKi13l5",
+ "conversas": [
+  {
+   "id": "nelson_conv_1",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "nelson",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Nélson, esse abacate é pra hoje?",
+    "Pra hoje, não. Pra quinta, depois do almoço."
+   ]
+  },
+  {
+   "id": "nelson_conv_2",
+   "onde": "balcao",
+   "a": "nelson",
+   "b": "fregues",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "A senhora levou coentro achando que era salsinha.",
+    "E por que não me avisou?",
+    "Avisei. A senhora disse que conhecia."
+   ]
+  },
+  {
+   "id": "nelson_conv_3",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "nelson",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Tá caro o tomate, hein?",
+    "Tá. Eu também parei de comer."
+   ]
+  },
+  {
+   "id": "nelson_conv_4",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "nelson",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Meu marido falou que a melancia tava aguada.",
+    "Melancia é água, dona Celeste.",
+    "Foi o que eu disse pra ele."
+   ]
+  },
+  {
+   "id": "nelson_conv_5",
+   "onde": "balcao",
+   "a": "nelson",
+   "b": "fregues",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "E o menino, passou na prova?",
+    "Passou. Raspando.",
+    "Raspando é passar. Leva uma goiaba pra ele."
+   ]
+  },
+  {
+   "id": "nelson_conv_6",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "nelson",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "O senhor não atende por aplicativo?",
+    "Tenho telefone.",
+    "E funciona?",
+    "Quando toca."
+   ]
+  },
+  {
+   "id": "nelson_conv_7",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "nelson",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Seu Nélson, posso pagar amanhã?",
+    "Pode. Só que ontem já era amanhã."
+   ]
+  }
+ ]
+}

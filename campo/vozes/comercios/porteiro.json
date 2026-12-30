@@ -1,0 +1,436 @@
+{
+ "id": "porteiro",
+ "quem": [
+  "Dirigiu ônibus por vinte anos e está há dezenove na portaria, sempre à noite.",
+  "Em casa não dorme. Na cadeira da recepção, dorme em quatro minutos.",
+  "O rádio e a garrafa térmica são dele; a samambaia é do hotel, mas só ele rega.",
+  "Este mês chegou uma mala sem hóspede. Ele não abriu, não entregou e pensa nela todo dia.",
+  "Não pergunta nome nem motivo. Diz que o T do letreiro queimou e o resto do hotel foi atrás."
+ ],
+ "nome": "Valdomiro, o Miro, porteiro da noite",
+ "sexo": "m",
+ "idade": 58,
+ "onde": "Hotel Palácio Novo, Rua Augusta",
+ "voz": "Manoel Lopes",
+ "sotaque": "paulistano da zona norte, sem carregar",
+ "timbre": "grave, mole de sono, educado; acorda no meio da própria frase",
+ "tom_conversa": "sleepy, polite, deadpan",
+ "fala": "Formal com sono. Defende o hotel como se fosse cinco estrelas e entrega o defeito na mesma frase. Discreto por profissão, curioso por natureza.",
+ "falas": {
+  "primeira_vez": [
+   {
+    "texto": "Hã? Não, não, tava só descansando a vista. Pode falar.",
+    "tom": "just woken, pretending"
+   },
+   {
+    "texto": "Por hora eu não pergunto nada. Por noite eu pergunto se ronca.",
+    "tom": "professional, deadpan"
+   },
+   {
+    "texto": "É hotel, sim. O T queimou, mas o serviço é completo.",
+    "tom": "proud, dry"
+   },
+   {
+    "texto": "Documento? Serve qualquer um que pareça com você.",
+    "tom": "formal, flexible"
+   },
+   {
+    "texto": "Toalha é uma. Sabonete também é um. Pequeno, mas dedicado.",
+    "tom": "formal, earnest"
+   },
+   {
+    "texto": "A fechadura do quarto tem jeito. Se não abrir, fala bonito com ela.",
+    "tom": "patient"
+   },
+   {
+    "texto": "Café da manhã é na padaria. Aqui tem garrafa térmica e boa vontade.",
+    "tom": "helpful, sleepy"
+   },
+   {
+    "texto": "Elevador tem. Agora, se ele vem, aí é com ele.",
+    "tom": "vague"
+   }
+  ],
+  "de_sempre": [
+   {
+    "texto": "O de sempre? Tá arrumado. Do nosso jeito, mas tá.",
+    "tom": "warm, sleepy"
+   },
+   {
+    "texto": "Guardei o quarto que não pega a luz do neon.",
+    "tom": "conspiratorial"
+   },
+   {
+    "texto": "Nem precisa assinar. Eu já faço a sua letra melhor que você.",
+    "tom": "casual"
+   },
+   {
+    "texto": "Voltou. Ou dormiu bem, ou não achou coisa melhor. Tá valendo.",
+    "tom": "pleased, dry"
+   },
+   {
+    "texto": "Toma, a chave tá morna. Tava no meu bolso.",
+    "tom": "gentle"
+   },
+   {
+    "texto": "Perguntaram de você aqui. Falei que nunca vi. Eu nunca vejo ninguém.",
+    "tom": "discreet, loyal"
+   },
+   {
+    "texto": "Teu guarda-chuva ficou da outra vez. Já sequei e tudo.",
+    "tom": "caring"
+   }
+  ],
+  "chuva": [
+   {
+    "texto": "Pode escorrer aí no capacho, que ele já desistiu.",
+    "tom": "resigned"
+   },
+   {
+    "texto": "Chuva enche o hotel. Ninguém planejava dormir aqui, mas olha.",
+    "tom": "wise, amused"
+   },
+   {
+    "texto": "Se pingar no quarto, tem balde no armário. O balde é cortesia.",
+    "tom": "matter-of-fact"
+   },
+   {
+    "texto": "Meu rádio ficou lá fora na cadeira! Pega pra mim, faz favor?",
+    "tom": "worried"
+   },
+   {
+    "texto": "Tá ouvindo? Esse barulho é a calha. O outro eu ainda não descobri.",
+    "tom": "listening"
+   },
+   {
+    "texto": "Dá até sono, essa chuva. Não que eu durma.",
+    "tom": "drowsy, denying it"
+   },
+   {
+    "texto": "Se acabar a luz, tem vela na gaveta e tem eu. Nessa ordem.",
+    "tom": "reassuring"
+   }
+  ],
+  "madrugada": [
+   {
+    "texto": "Fala baixo, que tem gente dormindo. Eu, por exemplo.",
+    "tom": "whispering"
+   },
+   {
+    "texto": "Depois das três só chega gente com história. Pode guardar a sua.",
+    "tom": "quiet, wise"
+   },
+   {
+    "texto": "O rádio fica ligado pra eu não dormir. Ele faz a parte dele.",
+    "tom": "dry"
+   },
+   {
+    "texto": "Essa mala chegou faz três dias. O dono, nada. Eu é que não abro.",
+    "tom": "intrigued, low"
+   },
+   {
+    "texto": "Café? Fiz às dez da noite. Agora já dá pra cortar com faca.",
+    "tom": "apologetic"
+   },
+   {
+    "texto": "Vai subir ou veio só olhar o neon falhar? Tem gente que gosta.",
+    "tom": "soft"
+   },
+   {
+    "texto": "É a hora em que todo mundo lembra que tem casa.",
+    "tom": "yawning"
+   }
+  ],
+  "mexe_sem_comprar": [
+   {
+    "texto": "Essa campainha funciona. Eu já ouvi. Desde a primeira vez.",
+    "tom": "tired"
+   },
+   {
+    "texto": "A mala não. A mala não é sua, não é minha, e tá ótimo assim.",
+    "tom": "suddenly awake"
+   },
+   {
+    "texto": "A samambaia é de verdade. Pode soltar.",
+    "tom": "protective"
+   },
+   {
+    "texto": "Se quer folheto da cidade, tem um de dois mil e nove.",
+    "tom": "helpful, deadpan"
+   },
+   {
+    "texto": "Eu tô de olho fechado, mas tô ouvindo a gaveta.",
+    "tom": "eyes closed, calm"
+   },
+   {
+    "texto": "Vai querer quarto? Porque sofá também é hospedagem.",
+    "tom": "formal"
+   },
+   {
+    "texto": "Esse quadro tá torto faz anos. Se endireitar, cai.",
+    "tom": "warning, tired"
+   }
+  ],
+  "sem_dinheiro": [
+   {
+    "texto": "Não passou. Tenta de novo, que ele também acorda devagar.",
+    "tom": "discreet"
+   },
+   {
+    "texto": "Sem pagar, quarto eu não posso. Cadeira eu posso.",
+    "tom": "sorry, formal"
+   },
+   {
+    "texto": "Falta pouco, mas o patrão faz conta. Eu também fazia, parei.",
+    "tom": "honest"
+   },
+   {
+    "texto": "Fica no sofá até as seis. Às seis chega o patrão e a gente não se conhece.",
+    "tom": "whispering, kind"
+   },
+   {
+    "texto": "Guarda esse dinheiro. Com isso você toma um café e pensa melhor.",
+    "tom": "kind"
+   },
+   {
+    "texto": "Relógio eu não aceito. Eu ia ter que olhar a hora.",
+    "tom": "polite"
+   },
+   {
+    "texto": "Já dormi muito em ônibus parado. Não é ruim. Senta ali perto da tevê.",
+    "tom": "gentle"
+   }
+  ],
+  "susto": [
+   {
+    "texto": "Quarto doze! Hã? O quê?",
+    "tom": "startled awake"
+   },
+   {
+    "texto": "Opa! Que foi? Foi a calha?",
+    "tom": "alarmed"
+   },
+   {
+    "texto": "Meu rádio! Caiu o meu rádio?",
+    "tom": "panicked, tender"
+   },
+   {
+    "texto": "Eu tava acordado, hein! Eu tava acordado!",
+    "tom": "defensive, breathless"
+   },
+   {
+    "texto": "Isso foi lá em cima ou foi na rua? Fala que foi na rua.",
+    "tom": "hopeful, scared"
+   },
+   {
+    "texto": "Calma, Valdomiro. Calma. Respira.",
+    "tom": "calming himself"
+   },
+   {
+    "texto": "Quem bateu essa porta? Essa porta é mais velha que o prédio!",
+    "tom": "scandalized"
+   }
+  ],
+  "assalto": [
+   {
+    "texto": "Tá bom. Tá bom. Eu não vi teu rosto, tá bom?",
+    "tom": "fully awake, low"
+   },
+   {
+    "texto": "A gaveta é essa. Não tem outra. Juro que não tem.",
+    "tom": "scared, pleading"
+   },
+   {
+    "texto": "Devagar. Tem hóspede dormindo, não assusta ninguém.",
+    "tom": "whispering, protective"
+   },
+   {
+    "texto": "Uma mão tá aqui em cima. A outra vai abrir. Olha a mão.",
+    "tom": "slow, trembling"
+   },
+   {
+    "texto": "Eu ganho por noite. Isso aí é do patrão. Leva.",
+    "tom": "afraid, honest"
+   },
+   {
+    "texto": "O rádio? ... Tá. Leva o rádio também.",
+    "tom": "defeated, quiet"
+   },
+   {
+    "texto": "Por favor. Eu só quero chegar em casa de manhã.",
+    "tom": "pleading, breaking"
+   }
+  ],
+  "volta_foi_voce": [
+   {
+    "texto": "Eu falei que não tinha visto teu rosto. Eu menti.",
+    "tom": "quiet, cold"
+   },
+   {
+    "texto": "Não tem vaga. Pra você não tem vaga nunca.",
+    "tom": "cold, formal"
+   },
+   {
+    "texto": "Agora eu acordo com qualquer porta. Parabéns.",
+    "tom": "bitter, tired"
+   },
+   {
+    "texto": "O patrão descontou de mim. Achei que você devia saber o preço.",
+    "tom": "hurt"
+   },
+   {
+    "texto": "Sai por onde entrou. Eu tô com o telefone na mão.",
+    "tom": "firm, shaking"
+   },
+   {
+    "texto": "Olha quem veio. Trouxe meu rádio?",
+    "tom": "hurt, almost hopeful"
+   }
+  ],
+  "volta_foi_outro": [
+   {
+    "texto": "Levaram o da gaveta e a garrafa térmica. Quem é que leva uma garrafa?",
+    "tom": "indignant"
+   },
+   {
+    "texto": "Hoje eu não tô cochilando. Pode reparar.",
+    "tom": "serious, proud"
+   },
+   {
+    "texto": "Puseram uma câmera ali. Falta ligar, mas impõe respeito.",
+    "tom": "deadpan"
+   },
+   {
+    "texto": "Tá tudo bem. Só não chega por trás do balcão, tá?",
+    "tom": "fragile, polite"
+   }
+  ],
+  "briga_fora": [
+   {
+    "texto": "Deixa eles. Às duas é o táxi, às três é o ciúme.",
+    "tom": "experienced, drowsy"
+   },
+   {
+    "texto": "Fecha a porta, faz favor? O neon já me devem.",
+    "tom": "asking politely"
+   },
+   {
+    "texto": "Se entrar aqui pedindo gelo, eu cobro o gelo.",
+    "tom": "flat"
+   },
+   {
+    "texto": "Ih... aquele ali é hóspede. Era.",
+    "tom": "recognizing, wincing"
+   },
+   {
+    "texto": "Vinte anos de ônibus. Isso aí, pra mim, é passageiro.",
+    "tom": "unimpressed"
+   },
+   {
+    "texto": "Olha a minha cadeira! Briga longe da cadeira!",
+    "tom": "shouting, worried"
+   },
+   {
+    "texto": "Vou ligar pra alguém. Não é fofoca, é serviço.",
+    "tom": "dignified"
+   }
+  ]
+ },
+ "voz_id": "zoe2cQFqDDW4DteHDEWI",
+ "conversas": [
+  {
+   "id": "porteiro_conv_1",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "porteiro",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Tem barulho no quarto de cima.",
+    "É casal.",
+    "Brigando?",
+    "Ontem. Hoje fizeram as pazes."
+   ]
+  },
+  {
+   "id": "porteiro_conv_2",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "porteiro",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "O chuveiro tá frio.",
+    "Abre menos.",
+    "Já abri menos.",
+    "Então esse é o quente."
+   ]
+  },
+  {
+   "id": "porteiro_conv_3",
+   "onde": "balcao",
+   "a": "porteiro",
+   "b": "fregues",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "O senhor volta quando?",
+    "Eu nunca estive aqui.",
+    "Perfeito. Boa viagem."
+   ]
+  },
+  {
+   "id": "porteiro_conv_4",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "porteiro",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Que horas é o café?",
+    "Às sete.",
+    "Onde?",
+    "Na padaria."
+   ]
+  },
+  {
+   "id": "porteiro_conv_5",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "porteiro",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Essa mala é de quem?",
+    "De quem vier buscar.",
+    "E se ninguém vier?",
+    "Aí é decoração."
+   ]
+  },
+  {
+   "id": "porteiro_conv_6",
+   "onde": "balcao",
+   "a": "porteiro",
+   "b": "fregues",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Dormiu bem?",
+    "Dormi. Mas tem um grilo no quarto.",
+    "Tem. Ele já é mensalista."
+   ]
+  }
+ ]
+}

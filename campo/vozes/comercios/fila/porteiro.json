@@ -1,0 +1,1802 @@
+[
+ {
+  "arq": "comercios/porteiro/primeira_vez_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[just woken, pretending] Hã? Não, não, tava só descansando a vista. Pode falar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Hã? Não, não, tava só descansando a vista. Pode falar.",
+  "tom": "just woken, pretending",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/primeira_vez_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[professional, deadpan] Por hora eu não pergunto nada. Por noite eu pergunto se ronca."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Por hora eu não pergunto nada. Por noite eu pergunto se ronca.",
+  "tom": "professional, deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/primeira_vez_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud, dry] É hotel, sim. O T queimou, mas o serviço é completo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "É hotel, sim. O T queimou, mas o serviço é completo.",
+  "tom": "proud, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/primeira_vez_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[formal, flexible] Documento? Serve qualquer um que pareça com você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Documento? Serve qualquer um que pareça com você.",
+  "tom": "formal, flexible",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/primeira_vez_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[formal, earnest] Toalha é uma. Sabonete também é um. Pequeno, mas dedicado."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Toalha é uma. Sabonete também é um. Pequeno, mas dedicado.",
+  "tom": "formal, earnest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/primeira_vez_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[patient] A fechadura do quarto tem jeito. Se não abrir, fala bonito com ela."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "A fechadura do quarto tem jeito. Se não abrir, fala bonito com ela.",
+  "tom": "patient",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/primeira_vez_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[helpful, sleepy] Café da manhã é na padaria. Aqui tem garrafa térmica e boa vontade."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "Café da manhã é na padaria. Aqui tem garrafa térmica e boa vontade.",
+  "tom": "helpful, sleepy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/primeira_vez_8.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[vague] Elevador tem. Agora, se ele vem, aí é com ele."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 8,
+  "quem": "porteiro",
+  "texto": "Elevador tem. Agora, se ele vem, aí é com ele.",
+  "tom": "vague",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/de_sempre_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm, sleepy] O de sempre? Tá arrumado. Do nosso jeito, mas tá."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "O de sempre? Tá arrumado. Do nosso jeito, mas tá.",
+  "tom": "warm, sleepy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/de_sempre_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[conspiratorial] Guardei o quarto que não pega a luz do neon."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Guardei o quarto que não pega a luz do neon.",
+  "tom": "conspiratorial",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/de_sempre_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual] Nem precisa assinar. Eu já faço a sua letra melhor que você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "Nem precisa assinar. Eu já faço a sua letra melhor que você.",
+  "tom": "casual",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/de_sempre_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pleased, dry] Voltou. Ou dormiu bem, ou não achou coisa melhor. Tá valendo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Voltou. Ou dormiu bem, ou não achou coisa melhor. Tá valendo.",
+  "tom": "pleased, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/de_sempre_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gentle] Toma, a chave tá morna. Tava no meu bolso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Toma, a chave tá morna. Tava no meu bolso.",
+  "tom": "gentle",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/de_sempre_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[discreet, loyal] Perguntaram de você aqui. Falei que nunca vi. Eu nunca vejo ninguém."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Perguntaram de você aqui. Falei que nunca vi. Eu nunca vejo ninguém.",
+  "tom": "discreet, loyal",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/de_sempre_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[caring] Teu guarda-chuva ficou da outra vez. Já sequei e tudo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "Teu guarda-chuva ficou da outra vez. Já sequei e tudo.",
+  "tom": "caring",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/chuva_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[resigned] Pode escorrer aí no capacho, que ele já desistiu."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Pode escorrer aí no capacho, que ele já desistiu.",
+  "tom": "resigned",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/chuva_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[wise, amused] Chuva enche o hotel. Ninguém planejava dormir aqui, mas olha."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Chuva enche o hotel. Ninguém planejava dormir aqui, mas olha.",
+  "tom": "wise, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/chuva_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[matter-of-fact] Se pingar no quarto, tem balde no armário. O balde é cortesia."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "Se pingar no quarto, tem balde no armário. O balde é cortesia.",
+  "tom": "matter-of-fact",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/chuva_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[worried] Meu rádio ficou lá fora na cadeira! Pega pra mim, faz favor?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Meu rádio ficou lá fora na cadeira! Pega pra mim, faz favor?",
+  "tom": "worried",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/chuva_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[listening] Tá ouvindo? Esse barulho é a calha. O outro eu ainda não descobri."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Tá ouvindo? Esse barulho é a calha. O outro eu ainda não descobri.",
+  "tom": "listening",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/chuva_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[drowsy, denying it] Dá até sono, essa chuva. Não que eu durma."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Dá até sono, essa chuva. Não que eu durma.",
+  "tom": "drowsy, denying it",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/chuva_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[reassuring] Se acabar a luz, tem vela na gaveta e tem eu. Nessa ordem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "Se acabar a luz, tem vela na gaveta e tem eu. Nessa ordem.",
+  "tom": "reassuring",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/madrugada_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[whispering] Fala baixo, que tem gente dormindo. Eu, por exemplo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Fala baixo, que tem gente dormindo. Eu, por exemplo.",
+  "tom": "whispering",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/madrugada_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, wise] Depois das três só chega gente com história. Pode guardar a sua."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Depois das três só chega gente com história. Pode guardar a sua.",
+  "tom": "quiet, wise",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/madrugada_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] O rádio fica ligado pra eu não dormir. Ele faz a parte dele."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "O rádio fica ligado pra eu não dormir. Ele faz a parte dele.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/madrugada_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[intrigued, low] Essa mala chegou faz três dias. O dono, nada. Eu é que não abro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Essa mala chegou faz três dias. O dono, nada. Eu é que não abro.",
+  "tom": "intrigued, low",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/madrugada_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[apologetic] Café? Fiz às dez da noite. Agora já dá pra cortar com faca."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Café? Fiz às dez da noite. Agora já dá pra cortar com faca.",
+  "tom": "apologetic",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/madrugada_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft] Vai subir ou veio só olhar o neon falhar? Tem gente que gosta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Vai subir ou veio só olhar o neon falhar? Tem gente que gosta.",
+  "tom": "soft",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/madrugada_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[yawning] É a hora em que todo mundo lembra que tem casa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "É a hora em que todo mundo lembra que tem casa.",
+  "tom": "yawning",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/mexe_sem_comprar_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired] Essa campainha funciona. Eu já ouvi. Desde a primeira vez."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Essa campainha funciona. Eu já ouvi. Desde a primeira vez.",
+  "tom": "tired",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/mexe_sem_comprar_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[suddenly awake] A mala não. A mala não é sua, não é minha, e tá ótimo assim."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "A mala não. A mala não é sua, não é minha, e tá ótimo assim.",
+  "tom": "suddenly awake",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/mexe_sem_comprar_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective] A samambaia é de verdade. Pode soltar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "A samambaia é de verdade. Pode soltar.",
+  "tom": "protective",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/mexe_sem_comprar_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[helpful, deadpan] Se quer folheto da cidade, tem um de dois mil e nove."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Se quer folheto da cidade, tem um de dois mil e nove.",
+  "tom": "helpful, deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/mexe_sem_comprar_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[eyes closed, calm] Eu tô de olho fechado, mas tô ouvindo a gaveta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Eu tô de olho fechado, mas tô ouvindo a gaveta.",
+  "tom": "eyes closed, calm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/mexe_sem_comprar_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[formal] Vai querer quarto? Porque sofá também é hospedagem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Vai querer quarto? Porque sofá também é hospedagem.",
+  "tom": "formal",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/mexe_sem_comprar_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warning, tired] Esse quadro tá torto faz anos. Se endireitar, cai."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "Esse quadro tá torto faz anos. Se endireitar, cai.",
+  "tom": "warning, tired",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/sem_dinheiro_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[discreet] Não passou. Tenta de novo, que ele também acorda devagar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Não passou. Tenta de novo, que ele também acorda devagar.",
+  "tom": "discreet",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/sem_dinheiro_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sorry, formal] Sem pagar, quarto eu não posso. Cadeira eu posso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Sem pagar, quarto eu não posso. Cadeira eu posso.",
+  "tom": "sorry, formal",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/sem_dinheiro_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[honest] Falta pouco, mas o patrão faz conta. Eu também fazia, parei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "Falta pouco, mas o patrão faz conta. Eu também fazia, parei.",
+  "tom": "honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/sem_dinheiro_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[whispering, kind] Fica no sofá até as seis. Às seis chega o patrão e a gente não se conhece."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Fica no sofá até as seis. Às seis chega o patrão e a gente não se conhece.",
+  "tom": "whispering, kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/sem_dinheiro_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind] Guarda esse dinheiro. Com isso você toma um café e pensa melhor."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Guarda esse dinheiro. Com isso você toma um café e pensa melhor.",
+  "tom": "kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/sem_dinheiro_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[polite] Relógio eu não aceito. Eu ia ter que olhar a hora."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Relógio eu não aceito. Eu ia ter que olhar a hora.",
+  "tom": "polite",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/sem_dinheiro_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gentle] Já dormi muito em ônibus parado. Não é ruim. Senta ali perto da tevê."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "Já dormi muito em ônibus parado. Não é ruim. Senta ali perto da tevê.",
+  "tom": "gentle",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/susto_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[startled awake] Quarto doze! Hã? O quê?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Quarto doze! Hã? O quê?",
+  "tom": "startled awake",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/susto_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed] Opa! Que foi? Foi a calha?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Opa! Que foi? Foi a calha?",
+  "tom": "alarmed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/susto_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[panicked, tender] Meu rádio! Caiu o meu rádio?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "Meu rádio! Caiu o meu rádio?",
+  "tom": "panicked, tender",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/susto_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[defensive, breathless] Eu tava acordado, hein! Eu tava acordado!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Eu tava acordado, hein! Eu tava acordado!",
+  "tom": "defensive, breathless",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/susto_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hopeful, scared] Isso foi lá em cima ou foi na rua? Fala que foi na rua."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Isso foi lá em cima ou foi na rua? Fala que foi na rua.",
+  "tom": "hopeful, scared",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/susto_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[calming himself] Calma, Valdomiro. Calma. Respira."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Calma, Valdomiro. Calma. Respira.",
+  "tom": "calming himself",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/susto_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[scandalized] Quem bateu essa porta? Essa porta é mais velha que o prédio!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "Quem bateu essa porta? Essa porta é mais velha que o prédio!",
+  "tom": "scandalized",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/assalto_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[fully awake, low] Tá bom. Tá bom. Eu não vi teu rosto, tá bom?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Tá bom. Tá bom. Eu não vi teu rosto, tá bom?",
+  "tom": "fully awake, low",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/assalto_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[scared, pleading] A gaveta é essa. Não tem outra. Juro que não tem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "A gaveta é essa. Não tem outra. Juro que não tem.",
+  "tom": "scared, pleading",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/assalto_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[whispering, protective] Devagar. Tem hóspede dormindo, não assusta ninguém."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "Devagar. Tem hóspede dormindo, não assusta ninguém.",
+  "tom": "whispering, protective",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/assalto_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, trembling] Uma mão tá aqui em cima. A outra vai abrir. Olha a mão."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Uma mão tá aqui em cima. A outra vai abrir. Olha a mão.",
+  "tom": "slow, trembling",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/assalto_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[afraid, honest] Eu ganho por noite. Isso aí é do patrão. Leva."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Eu ganho por noite. Isso aí é do patrão. Leva.",
+  "tom": "afraid, honest",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/assalto_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[defeated, quiet] O rádio? ... Tá. Leva o rádio também."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "O rádio? ... Tá. Leva o rádio também.",
+  "tom": "defeated, quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/assalto_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pleading, breaking] Por favor. Eu só quero chegar em casa de manhã."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "Por favor. Eu só quero chegar em casa de manhã.",
+  "tom": "pleading, breaking",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_voce_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, cold] Eu falei que não tinha visto teu rosto. Eu menti."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Eu falei que não tinha visto teu rosto. Eu menti.",
+  "tom": "quiet, cold",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_voce_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cold, formal] Não tem vaga. Pra você não tem vaga nunca."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Não tem vaga. Pra você não tem vaga nunca.",
+  "tom": "cold, formal",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_voce_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[bitter, tired] Agora eu acordo com qualquer porta. Parabéns."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "Agora eu acordo com qualquer porta. Parabéns.",
+  "tom": "bitter, tired",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_voce_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hurt] O patrão descontou de mim. Achei que você devia saber o preço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "O patrão descontou de mim. Achei que você devia saber o preço.",
+  "tom": "hurt",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_voce_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm, shaking] Sai por onde entrou. Eu tô com o telefone na mão."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Sai por onde entrou. Eu tô com o telefone na mão.",
+  "tom": "firm, shaking",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_voce_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hurt, almost hopeful] Olha quem veio. Trouxe meu rádio?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Olha quem veio. Trouxe meu rádio?",
+  "tom": "hurt, almost hopeful",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_outro_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[indignant] Levaram o da gaveta e a garrafa térmica. Quem é que leva uma garrafa?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Levaram o da gaveta e a garrafa térmica. Quem é que leva uma garrafa?",
+  "tom": "indignant",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_outro_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[serious, proud] Hoje eu não tô cochilando. Pode reparar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Hoje eu não tô cochilando. Pode reparar.",
+  "tom": "serious, proud",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_outro_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Puseram uma câmera ali. Falta ligar, mas impõe respeito."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "Puseram uma câmera ali. Falta ligar, mas impõe respeito.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/volta_foi_outro_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[fragile, polite] Tá tudo bem. Só não chega por trás do balcão, tá?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Tá tudo bem. Só não chega por trás do balcão, tá?",
+  "tom": "fragile, polite",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/briga_fora_1.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[experienced, drowsy] Deixa eles. Às duas é o táxi, às três é o ciúme."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Deixa eles. Às duas é o táxi, às três é o ciúme.",
+  "tom": "experienced, drowsy",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/briga_fora_2.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[asking politely] Fecha a porta, faz favor? O neon já me devem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "Fecha a porta, faz favor? O neon já me devem.",
+  "tom": "asking politely",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/briga_fora_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[flat] Se entrar aqui pedindo gelo, eu cobro o gelo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "Se entrar aqui pedindo gelo, eu cobro o gelo.",
+  "tom": "flat",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/briga_fora_4.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[recognizing, wincing] Ih... aquele ali é hóspede. Era."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Ih... aquele ali é hóspede. Era.",
+  "tom": "recognizing, wincing",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/briga_fora_5.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[unimpressed] Vinte anos de ônibus. Isso aí, pra mim, é passageiro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Vinte anos de ônibus. Isso aí, pra mim, é passageiro.",
+  "tom": "unimpressed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/briga_fora_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shouting, worried] Olha a minha cadeira! Briga longe da cadeira!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Olha a minha cadeira! Briga longe da cadeira!",
+  "tom": "shouting, worried",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/briga_fora_7.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dignified] Vou ligar pra alguém. Não é fofoca, é serviço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 7,
+  "quem": "porteiro",
+  "texto": "Vou ligar pra alguém. Não é fofoca, é serviço.",
+  "tom": "dignified",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/porteiro/conversa_1.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Tem barulho no quarto de cima."
+   ],
+   [
+    1,
+    "[sleepy, polite, deadpan] É casal."
+   ],
+   [
+    0,
+    "Brigando?"
+   ],
+   [
+    1,
+    "Ontem. Hoje fizeram as pazes."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 1,
+  "quem": "porteiro",
+  "texto": "Tem barulho no quarto de cima. / É casal. / Brigando? / Ontem. Hoje fizeram as pazes."
+ },
+ {
+  "arq": "comercios/porteiro/conversa_2.opus",
+  "vozes": [
+   "BECjFqjKpX1jVslC0trK",
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] O chuveiro tá frio."
+   ],
+   [
+    1,
+    "[sleepy, polite, deadpan] Abre menos."
+   ],
+   [
+    0,
+    "Já abri menos."
+   ],
+   [
+    1,
+    "Então esse é o quente."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 2,
+  "quem": "porteiro",
+  "texto": "O chuveiro tá frio. / Abre menos. / Já abri menos. / Então esse é o quente."
+ },
+ {
+  "arq": "comercios/porteiro/conversa_3.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI",
+   "t5u10n1XaSOPUv2E0CJ5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sleepy, polite, deadpan] O senhor volta quando?"
+   ],
+   [
+    1,
+    "[casual, natural] Eu nunca estive aqui."
+   ],
+   [
+    0,
+    "Perfeito. Boa viagem."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 3,
+  "quem": "porteiro",
+  "texto": "O senhor volta quando? / Eu nunca estive aqui. / Perfeito. Boa viagem."
+ },
+ {
+  "arq": "comercios/porteiro/conversa_4.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Que horas é o café?"
+   ],
+   [
+    1,
+    "[sleepy, polite, deadpan] Às sete."
+   ],
+   [
+    0,
+    "Onde?"
+   ],
+   [
+    1,
+    "Na padaria."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 4,
+  "quem": "porteiro",
+  "texto": "Que horas é o café? / Às sete. / Onde? / Na padaria."
+ },
+ {
+  "arq": "comercios/porteiro/conversa_5.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "zoe2cQFqDDW4DteHDEWI"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Essa mala é de quem?"
+   ],
+   [
+    1,
+    "[sleepy, polite, deadpan] De quem vier buscar."
+   ],
+   [
+    0,
+    "E se ninguém vier?"
+   ],
+   [
+    1,
+    "Aí é decoração."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 5,
+  "quem": "porteiro",
+  "texto": "Essa mala é de quem? / De quem vier buscar. / E se ninguém vier? / Aí é decoração."
+ },
+ {
+  "arq": "comercios/porteiro/conversa_6.opus",
+  "vozes": [
+   "zoe2cQFqDDW4DteHDEWI",
+   "F29zjlh5Wug425uW3MAD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sleepy, polite, deadpan] Dormiu bem?"
+   ],
+   [
+    1,
+    "[casual, natural] Dormi. Mas tem um grilo no quarto."
+   ],
+   [
+    0,
+    "Tem. Ele já é mensalista."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 6,
+  "quem": "porteiro",
+  "texto": "Dormiu bem? / Dormi. Mas tem um grilo no quarto. / Tem. Ele já é mensalista."
+ }
+]
