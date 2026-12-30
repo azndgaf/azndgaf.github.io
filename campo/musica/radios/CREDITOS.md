@@ -1,34 +1,9 @@
 # Créditos das rádios novas
-Candidatas: nenhuma está no jogo. Licença lida em 29/12/2026.
+Candidatas: nenhuma está no jogo. Licença lida em 30/12/2026.
 
-## Só beat
-- Soul Run, Ketsa, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/Ketsa/boom-bap-bop/soul-run/). Risco baixo. Crédito escrito como Ketsa.uk. A página não fala de sample.
-- Bap Boom, Ketsa, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/Ketsa/the-unveiling/bap-boom/). Risco baixo. Crédito escrito como Ketsa.uk. A página não fala de sample.
-- Hazy, Beat Mekanik, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/beat-mekanik/single/hazy/). Risco médio. O autor admite sample em outra faixa. Perguntar antes de usar no jogo.
-- Momentum, Beat Mekanik, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/beat-mekanik/single/momentum-3). Risco médio. O autor admite sample em outra faixa. Perguntar antes de usar no jogo. A licença credita JMHBM.
-- Kimura, 1000 Handz, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-melodic-rap-instrumentals/kimura/). Risco médio. A página não fala de sample. Perguntar.
-- Contra, 1000 Handz, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-melodic-rap-instrumentals/contra/). Risco médio. A página não fala de sample. Perguntar.
-- Snow White, 1000 Handz, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-melodic-rap-instrumentals-vol-2/snow-white/). Risco médio. A página não fala de sample. Perguntar.
-- can u rap that, Dirk Dehler, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/dirk-dehler/single/can-u-rap-that/). Risco médio. A página não fala de sample. Perguntar.
-- nighvision, snoozy beats, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/snoozy-beats/single/nighvision-1). Risco médio. A página não fala de sample. Perguntar.
-- La Maquina, The Top One Percent, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/the-top-one-percent/time-capsule-instrumentals/02-la-maquinamp3). Risco médio. A ficha marca "instrumental: não", embora o disco seja de instrumentais. Se tiver voz, anote.
-
-## Rap gringo
-- Shine, com Mseventy DeeTee, Tiga Maine, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/tiga-maine/single/shine-ft-mseventy-deetee-1/). Risco baixo. Letra ainda não lida. A página marca como limpa para rádio.
-- Low, com Mseventy DeeTee, Tiga Maine, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/tiga-maine/single/low-ft-mseventy-deetee-1/). Risco baixo. Letra ainda não lida. A página marca como limpa para rádio.
-- Snakes Remix, com Marka, TheeOri e ROBNORI, Tiga Maine, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/tiga-maine/single/tiga-maine-snakes-remix-ft-marka-theeori-robnori/). Risco baixo. Letra ainda não lida. A página marca como limpa para rádio.
-- GEEKIN 2 Cobie, com Bastardboy Production, JBlanked, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/J_Blanked_On_This_Beat/Friendly_Takeover/GEEKIN_2_Cobie_ft_Bastardboy_Production/). Risco médio. Letra ainda não lida. "Geekin" é gíria que pode falar de droga. A página não diz se tem palavrão nem sample.
-- Ruggles, com epsilon not, Uncle Milk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/Uncle_Milk/Route_9/1_Ruggles_ft_Epsilon_not/). Risco médio. Letra ainda não lida. A página não diz se tem palavrão nem sample.
-- cold, com Hailey Good, Vincent Augustus, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/Vincent_Augustus/cold-ft-hailey-good/cold-ft-hailey-goodmp3/). Risco médio. Letra ainda não lida. A página não diz se tem palavrão nem sample.
-- Suave Girls, com Keonna Evans, Def Manic, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/Def_Manic/3MOTIONS/Suave_171030_01_CLEAN_iz33_44k_256k/). Risco médio. Letra ainda não lida. A página não fala de sample.
-- Merging Currents, Mindseye, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://freemusicarchive.org/music/MindsEye/single/merging-currents/). Risco médio. Letra ainda não lida. A página não diz se tem palavrão nem sample.
-
-## Metal
-- Approaching Grave, Crust, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://archive.org/details/a-757). Risco baixo. Tema da letra, lido em resumo: a morte chegando. Nada de ódio nem de guerra. A banda também publica o disco em CC BY no Bandcamp.
-- When Winds Howl The Song of Death, Crust, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://archive.org/details/a-757). Risco baixo. Tema da letra, lido em resumo: morte, coveiro e censura, com imagem sangrenta. Licença igual no Bandcamp da banda.
-- When Eternal Sleep Falls Upon Men, Crust, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://archive.org/details/a-757). Risco baixo. Tema da letra, lido em resumo: fim do mundo, vingança e crítica ao preconceito. Licença igual no Bandcamp da banda.
-- Illegal Ones Theme, Illegal Ones, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://archive.org/details/a-794). Risco médio. Letra ainda não lida. Falta conferir a licença também no Bandcamp do selo.
-- Psychedelic Investigation, Illegal Ones, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://archive.org/details/a-794). Risco médio. Letra ainda não lida. Falta conferir a licença também no Bandcamp do selo.
-- Twist, Pressor, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://archive.org/details/a-748). Risco médio. Letra ainda não lida. Falta conferir a licença também no Bandcamp do selo.
-- Transmission Failed, Heavenscape, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://archive.org/details/a-768). Risco médio. Letra ainda não lida. Falta conferir a licença também no Bandcamp do selo.
-- Eyesplit, Shane Ivers, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://www.silvermansound.com/free-music/eyesplit). Risco baixo. Sem voz. A página não diz nada sobre IA. O autor pede o crédito com o endereço silvermansound.com.
+## Goticona
+- Through The Night, The Victory Park, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [página](https://archive.org/details/Rh014-TheVictoryPark-FalseSilence). Risco médio. Letra ainda não lida. Saiu pelo selo Radio Hand. Falta confirmar com a banda.
+- All What You See, The Victory Park, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [página](https://archive.org/details/Rh014-TheVictoryPark-FalseSilence). Risco médio. Letra ainda não lida. Saiu pelo selo Radio Hand. Falta confirmar com a banda.
+- Haunting Bells, Cold Colours, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), [página](https://archive.org/details/laconia002_coldcolours). Risco baixo. Letra ainda não lida. Publicada pela conta do próprio selo, Laconia Records.
+- Still, Cold Colours, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), [página](https://archive.org/details/laconia002_coldcolours). Risco baixo. Letra ainda não lida. Publicada pela conta do próprio selo, Laconia Records.
+- The Dweller on the Threshold, Nihilore, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [página](https://archive.org/details/nihilore-broken-parts). Risco baixo. O autor diz que não usa IA. Não se pode mudar o nome da faixa.

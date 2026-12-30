@@ -1,8 +1,9 @@
-# Uma linha por faixa: id, título, autor, segundos, página, mp3, o que a página diz, risco, nota. Todas CC BY 4.0.
+# Uma linha por faixa: id, título, autor, segundos, página, mp3, o que a página diz, risco, nota e, se não for CC BY 4.0, a licença.
+# APROVADAS e recusadas saem da votação: ver votos.json.
 F='https://files.freemusicarchive.org/storage-freemusicarchive-org/';T=F+'tracks/';C=F+'music/ccCommunity/';M='https://freemusicarchive.org/music/';A='https://archive.org/download/'
 HZ=M+'1000-handz/cc-by-free-to-use-melodic-rap-instrumentals'
 SEMLETRA='Letra ainda não lida. '
-RADIOS=[
+ANTIGAS=[ # primeira leva, já votada em 29/12
 ('beat','Só beat','Dez batidas sem voz, puxadas para o que você aprovou na Concreto: boom bap e trap com peso.',[
 ('soul-run','Soul Run','Ketsa',189,M+'Ketsa/boom-bap-bop/soul-run/',T+'5FKWpIlDYZVNsouIKIDw0j6QRG3pbeAx9oKdTpdb.mp3','Do mesmo disco das quatro que você aprovou.','baixo','Crédito escrito como Ketsa.uk. A página não fala de sample.'),
 ('bap-boom','Bap Boom','Ketsa',183,M+'Ketsa/the-unveiling/bap-boom/',T+'01QuyvrECXC0FtpoZ7mxgimjnj84BYvTuQhG3PTy.mp3','Do disco The Unveiling.','baixo','Crédito escrito como Ketsa.uk. A página não fala de sample.'),
@@ -32,3 +33,14 @@ RADIOS=[
 ('twist','Twist','Pressor',338,'https://archive.org/details/a-748',A+'a-748/01%20Twist.mp3','Sludge com toque industrial, a mais perto do metal alemão.','médio',SEMLETRA+'Falta conferir a licença também no Bandcamp do selo.'),
 ('transmission-failed','Transmission Failed','Heavenscape',402,'https://archive.org/details/a-768',A+'a-768/01%20Transmission%20Failed.mp3','Heavy, sludge e death.','médio',SEMLETRA+'Falta conferir a licença também no Bandcamp do selo.'),
 ('eyesplit','Eyesplit','Shane Ivers',153,'https://www.silvermansound.com/free-music/eyesplit','https://www.silvermansound.com/wp-content/uploads/eyesplit.mp3','Thrash instrumental, dois solos.','baixo','Sem voz. A página não diz nada sobre IA. O autor pede o crédito com o endereço silvermansound.com.')])]
+
+APROVADAS={'rap-cold','rap-suave-girls','metal-eyesplit'}
+NOVAS=[
+('goticona','Goticona','Baixo na frente, bateria seca e voz longe. Quatro têm voz em inglês; a última é instrumental.',[
+('through-the-night','Through The Night','The Victory Park',201,'https://archive.org/details/Rh014-TheVictoryPark-FalseSilence',A+'Rh014-TheVictoryPark-FalseSilence/TheVictoryPark-ThroughTheNight.mp3','Banda russa de subúrbio, post-punk de 2010. É a mais perto do clima que você descreveu.','médio',SEMLETRA+'Saiu pelo selo Radio Hand. Falta confirmar com a banda.','CC BY 3.0'),
+('all-what-you-see','All What You See','The Victory Park',157,'https://archive.org/details/Rh014-TheVictoryPark-FalseSilence',A+'Rh014-TheVictoryPark-FalseSilence/TheVictoryPark-AllWhatYouSee.mp3','Do mesmo disco, mais curta.','médio',SEMLETRA+'Saiu pelo selo Radio Hand. Falta confirmar com a banda.','CC BY 3.0'),
+('haunting-bells','Haunting Bells','Cold Colours',178,'https://archive.org/details/laconia002_coldcolours',A+'laconia002_coldcolours/laconia002_coldcolours_03_HauntingBells_256.mp3','Rock gótico da Finlândia, de 2005, música própria da banda.','baixo',SEMLETRA+'Publicada pela conta do próprio selo, Laconia Records.','CC BY 2.5'),
+('still','Still','Cold Colours',404,'https://archive.org/details/laconia002_coldcolours',A+'laconia002_coldcolours/laconia002_coldcolours_01_Still_256.mp3','Do mesmo disco, longa, para a madrugada.','baixo',SEMLETRA+'Publicada pela conta do próprio selo, Laconia Records.','CC BY 2.5'),
+('dweller','The Dweller on the Threshold','Nihilore',288,'https://archive.org/details/nihilore-broken-parts',A+'nihilore-broken-parts/Nihilore%20-%20Broken%20Parts%20-%2008%20The%20Dweller%20on%20the%20Threshold.mp3','Synth escuro, do disco Broken Parts.','baixo','O autor diz que não usa IA. Não se pode mudar o nome da faixa.')]),
+]
+RADIOS=NOVAS
