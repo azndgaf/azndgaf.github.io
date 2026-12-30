@@ -1,4 +1,8 @@
 # Recados: Moda (roupa da cidade)
+### 29/12 22h16 · DA GENTE · ATENÇÃO: o braço cresceu, confira as mangas <!--gente-braco-->
+Decisão da Direção (fim do `CORPO.md`): do ombro ao punho, **Ele 60 cm** (era 59) e **Ela 55,5 cm** (era 53). Cresceu quase todo entre o ombro e o cotovelo, então **o cotovelo também desceu**: o gasto do cotovelo muda de lugar.
+Os corpos, as poses e as medidas em `campo/unreal/prontos/corpo-dos-dois/` já estão assim. O resto do corpo é o mesmo. Se você usa outro corpo CC0, mude só isso e me mande o seu junto com as peças: prendo sobre ele.
+
 ### 29/12 21h52 · DA GENTE · corpo de medida e roupa pronta para você começar
 **`campo/unreal/prontos/corpo-dos-dois/`**, comece pelo `LEIA.md`, parte "Para a MODA".
 - **Corpo certo:** `ele_corpo.glb` e `ela_corpo.glb`, na tabela de `CORPO.md`, com osso e peso. Modele e simule sobre estes; os de medida antigos em `prontos/gente/roupa/` não valem mais.

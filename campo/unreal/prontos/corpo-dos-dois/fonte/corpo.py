@@ -2,7 +2,7 @@
 import numpy as np,sys,osso as o
 from scipy.spatial import ConvexHull
 sm,nor=o.sm,o.nor
-AL=dict(ela=dict(alt=168.,ubr=28.,abr=25.,mao=17.5,volta=dict(braco=27.,ante=23.,punho=15.5,peito=88.,cintura=69.,quadril=96.)),ele=dict(alt=181.,ubr=31.5,abr=27.5,mao=19.,volta=dict(braco=34.,ante=28.5,punho=17.5,peito=102.,cintura=81.,quadril=97.)))
+AL=dict(ela=dict(alt=168.,ubr=31.1,abr=24.4,mao=17.5,volta=dict(braco=27.,ante=23.,punho=15.5,peito=88.,cintura=69.,quadril=96.)),ele=dict(alt=181.,ubr=33.6,abr=26.4,mao=19.,volta=dict(braco=34.,ante=28.5,punho=17.5,peito=102.,cintura=81.,quadril=97.)))
 def volta(P): return ConvexHull(P).area if len(P)>8 else np.nan
 def anel(X,m,p,d,h=.35):
     d=nor(d);t=(X-p)@d;k=m&(np.abs(t)<h);u=nor(np.cross(d,[.3,.1,1.]));v=np.cross(d,u);return volta(np.stack([(X[k]-p)@u,(X[k]-p)@v],1))

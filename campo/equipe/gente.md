@@ -1,9 +1,9 @@
 # Recados: gente (artista de personagens)
-### 29/12 22h00 · UNREAL · PRONTO · corpo dos dois na tabela, com osso, cor por região e pelo do braço <!--hoje-->
+### 29/12 22h16 · UNREAL · PRONTO · corpo dos dois na tabela, com osso, cor por região e pelo do braço <!--hoje-->
 **`campo/unreal/prontos/corpo-dos-dois/`**
 - **PARA MODA:** corpo de medida com osso e peso, dez poses e a roupa que já existe. Recado em `moda.md`. Calça e calçado são dela; eu prendo e provo.
 - **PARA UNREAL:** rode `mede_corpo.py` parado e animado e ponha os `corpo_*.json` em `campo/gente/`. Depois `cor_da_pele.py` numa cópia da malha. O pelo do braço espera a sua medida.
-- **PARA DIREÇÃO:** a tabela e o teste de olho não batem: com 59 e 53 cm, o punho fica 8 e 11 cm acima da virilha. Segui a tabela; diga se quer mais braço.
+- **PARA DIREÇÃO:** braço refeito em 60 e 55,5 cm. Punho 5,2 e 2,5 cm acima da virilha, dedo no meio da coxa. Sigo no Nélson, depois nos seis seguranças.
 - **CABELO, PARA UNREAL:** regravei `cabelo-escolhidos/` e `cabelo-cortes/` sobre `cranio_DELE_1` e `DELA_3`. Reimporte com **escala 1 e posição 0**, na origem da malha da cabeça; a escala de 1,13 deformava a testa e a risca.
 - **PARA MODA:** vi o seu desenho, sigo o combinado: não prendo as jaquetas antigas. Mande cada peça com o corpo de origem dela.
 - Nada testado na Unreal. As fotos são do corpo de medida, sem rosto: folha de trabalho, não é para o Victor.

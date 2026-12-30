@@ -4,11 +4,11 @@ Fotos: `fotos/corpo-e-poses.jpg`, `fotos/braco-de-perto.jpg`, `fotos/roupa-antig
 
 | | altura | ombro ao punho | mão | braço | antebraço | punho | peito | cintura | quadril |
 |---|---|---|---|---|---|---|---|---|---|
-| Ele | 180,6 | 59,0 | 19,0 | 34,0 | 28,5 | 17,5 | 102,1 | 81,0 | 97,0 |
-| Ela | 167,7 | 53,0 | 17,5 | 27,0 | 23,0 | 15,5 | 88,0 | 69,0 | 96,0 |
+| Ele | 180,6 | **60,0** | 19,0 | 34,0 | 28,5 | 17,5 | 102,2 | 81,0 | 97,0 |
+| Ela | 167,7 | **55,5** | 17,5 | 27,0 | 23,0 | 15,5 | 88,0 | 69,0 | 96,0 |
 
-Medido na malha, em cm; tudo a até 4 mm da tabela. O antebraço é cheio nos dois terços de cima: no meio ainda tem 24,3 nele e 20,2 nela.
-**Um desencontro na folha:** com as medidas da tabela e o braço solto, o punho fica 8 cm (ele) e 11 cm (ela) **acima** da virilha, e o cotovelo 8 a 9 cm acima da cintura. Segui a tabela. Se o teste de olho mandar mais, o braço precisa de uns 4 a 5 cm a mais.
+Medido na malha, em cm; tudo a até 4 mm da tabela. O antebraço é cheio nos dois terços de cima: no meio ainda tem 24,3 nele e 20,1 nela.
+**Braço na decisão das 22h15:** em pé e relaxado, o punho fica 5,2 cm (ele) e 2,5 cm (ela) acima da virilha, e a ponta do dedo no meio da coxa nos dois. O comprimento cresceu quase todo entre ombro e cotovelo. A roupa, o pelo, as poses e as medidas já acompanham.
 
 ## Para a MODA
 - `ele_corpo.glb`, `ela_corpo.glb`: corpo de medida, 54 mil triângulos, com osso (nomes do MetaHuman) e peso. Metros, Y alto, origem no meio dos olhos, braço meio aberto. Modele e simule sobre estes.
