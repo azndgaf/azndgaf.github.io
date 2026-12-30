@@ -1,4 +1,4 @@
-# O que a transcrição automática ouviu das 55 gravações (30/12/2026)
+# O que a transcrição automática ouviu das gravações (30/12/2026)
 Pode trocar palavra e pular trecho cantado. Serve para julgar história e linha.
 
 ## Laje Seis · Anésio Treze (grave)
@@ -231,3 +231,145 @@ Come in mango season Even rain is pleasing I had one, I had two And I still want
 
 ## Small Boat · Prophet Anchor (sempressa)
 (upbeat music)
+Small boat big water Water them journey lining the sand with a ruler Them journey lining the sand with a ruler Type coming and it wash it a rotor Row row the moon down to on the sea Row row no king down to on the sea Small boat big water Small boat my data
+Water The upper man asks me Where is your paper? I show him my hand, it is
+I cross what you're scared of to throw pit his labor I cross what you're scared of to stand at your door This sea never asks what I came to restore Ro-ro the moon down to on the sea Ro-ro no king down to on the sea Small boat, big water Small boat, my daughter
+Water
+
+## Rude Landlord · The Leaky Taps (sempressa)
+[MUSIC]
+♪ My page ♪ ♪ Rool and lore ♪ ♪ Fix the top ♪ ♪ Rool and lore ♪ ♪ Mind the gap ♪ ♪ You want your money ♪ ♪ You can take it in rain ♪ ♪ There's a bucket in the kitchen ♪ ♪ With your name ♪ (upbeat music)
+The rat upstairs have a better bed He wear my slippers and he share my bed I paint the door, he raise the prize The rat move out, he wasn't nice Good night
+Roodline Lord, fix the top Roodline Lord, mind the gap You want your money, you can take it in rain There's a boy
+
+## Repo My Teeth · Lonnie Rabies (passaporte)
+(upbeat music) ♪ Ain't nobody home ♪ ♪ That was the TV ♪ (upbeat music) ♪ Got three gold teeth on a payment plan ♪ ♪ And I'm two months late ♪ ♪ Dennis calling my phone at night ♪ ♪ Breathing heavy like a date ♪ ♪ Lights off, gas off ♪ ♪ I been boiling eggs on an iron land ♪
+Say he smell smoke, I say landlord you lying Put a suit on my cousin dawg and I send him to court Judge say where Mr. Rabies dawg ain't say a damn thing Now his boots on the stairs and they heavy and they slow It's a man with some pliers saying line of you oh Ain't nobody home Come get it, rock Stick your hand in my mouth Count your fingers goin' in Count what's coming back out
+I'ma laugh at your funeral in the same damn deep Come get it Door came down big He was built like a stove Had a clipboard and a mustache Smell like menthol and clove We done rolled down three flights Took the banners to two I lost a sock in my madness He lost the eyebrow in his shoe Had my thumb up his nose When I looked at him right
+It's a price tag on his tooth and it's catching the light It's a price tag on his tooth and it's catching the light Same dinner, same paper Same rate, same clause Two broke fools in a stairwell fighting, fighting over rich man Jaws Ain't nobody home
+Come get it, rock Stick your hand in my mouth Count your fingers goin' in Count what's coming back out, come get it, rock Want the gold, say please I'ma laugh At your funeral in the same damn tea Come get it Ain't nobody home, who ain't for him?
+
+## Who Told · Kilo & Prayer (passaporte)
+They hit the straight to the top to the sake of the floor.
+You ain't shagged me to put your seatbelt on, wipe your cheek I been counting over sittin' there, it was me You and Dre on the pool, Dre like un-flocked up Boom dead, so that's me, so that's you We ain't out for saying can't eat, one can't, one spoon Heard number, you ain't first, but be goin' soon
+Who told? Somebody told It's supposed to be cold Who told? We'll get the road Everybody got a numb Everybody gets soap So if it ain't me That ain't Dre And who's
+♪ Send the brown by then ♪ ♪ Keep going ♪ ♪ Take your time ♪ ♪ Get out again ♪ ♪ Why you got a new phone, Pete? ♪ ♪ There you go ♪ ♪ Why they ain't never kicked your door in, Pete? ♪ ♪ They got me in a row tonight ♪ ♪ Now I was, they ain't raised a hand ♪ ♪ Show me a picture of my mother porch ♪ ♪ So you understand ♪ ♪ Pete ♪
+We brothers, we was Get out, stretch your legs It's a lake out here I know it is, but you stay You told me, look at the road Everybody got it now, everybody here
+
+## Make Sure He Stiff · Greasy Lou (passaporte)
+(upbeat music) ♪ As he said, "Black or bold, he's not sure" ♪ ♪ He's still with the four, he's scared for some more ♪ ♪ Strutting lead, strike up the band ♪ ♪ He done shook the devil hand ♪ ♪ And the devil lost the hand, oh no ♪ (upbeat music)
+The bull droid died on the toilet with my rent and his fist Died with his drawers at his ankles and the e-viction list Roof been leaking, it's the last storm, baby pick you a name I be showering in the kitchen, free, hell nah, he charged me for the rain So when they told me he was gone, whole war put on a hat Miss Earl I brought a hammer, it's a mill I ain't taking no chance with that, bang
+(upbeat music)
+I went up to pay my respects and I reached in the casket and stayed Got my deposit back, like, "Baby, how much?" Took it right off the deck, casket start knocking That's the drug, the drug, yeah, Lord (Yeah, Lord) Head post it in there, matters ahead in the storm (Holland) Rick is due on the first (Oh, yeah) So we shut it again (Bang) (Yeah, like a ball) (Burnt and cured like a ball) (Are you sure?) (Are you sure?) (
+He done shut the devil hand And the devil lost the hand Is he stiff? (Stiff) Is you sure? (Give it a minute) Sit on the lid (I'm sitting) Who else in it? (Just a minute) Miss Irline, give me another nail
+
+## High Water · Old Testament (passaporte)
+Man come up on the porch, paper in his hand Granddaddy made a X, there go the lane 40 acre of bottom, black dirt deep So for a mute, I promise, promise he won't finna keep
+♪ Granddaddy went to town ♪ ♪ Went to ask about the deed ♪ ♪ New came home ♪ ♪ Saddle came home ♪ ♪ Mother up to the knee ♪ ♪ Sheriff said he drowned ♪ ♪ River said that's a lie ♪ ♪ River don't talk loud ♪ ♪ But the river don't die ♪ ♪ High water ♪
+Bring it up, everything you bury Bring it up, high water Knock on wood, it's gon' rise It's gon' rise and it's gon' rise good Now his grandson got a porch Columns on the front Got a picture of my dirt Say family land, say hunt
+Then it rained nine days, Lord, it rained like a dead Levy broke on a Sunday, I was standing there He said, "How much you want?" I said, "Sit down" He said, "I ain't no" I said, "You do now" Don't want your money, don't want you scared Want a stone with his mane And I want it ready Highwater
+Bring it up, everything you bury Bring it up, high water, knock on wood It don't rise, it don't rise and it don't rise good.
+
+## Lower My Voice · Baby Cyclone (passaporte)
+What? Then I turned the whole damn building up on you.
+Mindful, none of y'all got sacks My feet been bleeding, mean these heels fall wide The carousel, the face, the stinger, my go-to-tip Mr. Curb, where it smell like a hot dog in a tea? I roll it down every time Take our every word You got your own chapter, sir You gon' be heard Took it to HR, HR said Oh, HR said boys HR's his sister And she told me to watch the north
+(upbeat music) ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up for your time ♪ ♪ They said low up f
+So Friday, big meeting all the suits, all the cheese on the tray. You got me pouring water, like a ghost on a holiday. Dumped that pitcher in his lap, ice and lemon, the whole damn lake. He jumped up like a toaster, serving up some water steak. Then I snatched the intercom, and I locked myself in with it. Read my notebook, two loving floors, age to age, everything.
+Please hold.
+
+## Wolf Tax · Lil Hubcap (passaporte)
+I ain't here to play I was raised by the teeth I was raised by the bay Mama had to be
+Full of ice and no meat I was counting other people Groceries out in the street, coach said run So I ran, took the hubcaps too Now the coach cut the grass and I'm in my interview I don't smile in the pictures, I just show 'em the gold Hard in the microwave and it still come out cold They want the old me, he asleep in the shed I feed 'em twice a day, he like his steaks red Wolf tax
+Wolf's everybody pay Moon come out better have it on the tray Wolf tax, Wolf's, I ain't here to play I was raised by the thief I was raised by the bay Pull up it's something that don't gotta do on it
+Don't got a roof on it, don't got a name Loyal and speed dial, preach on speed dial Both of them telling me, son, you a flame Friend in the front seat, friend in the back seat One of them sweating, and which one to blame I turn the music down, look in the mirror And all of a sudden, the car gets tame
+(dramatic music)
+
+## Airplane Mode · silverfisk (antena)
+(upbeat music) ♪ Angel on that pain mom ♪ ♪ No calls, no calls, no signal ♪ ♪ White shoes on a wet boat ♪ ♪ I cry and it comes out digital ♪ ♪ But a train that I never wear ♪ ♪ It sleeps in the box, it dreams of a neck ♪ ♪ Cold sun in my silver hair ♪ ♪ I wave at the crows and the crows wave back ♪ (upbeat music)
+Can't reach me, can't reach me I'm over the weather now Can't reach me, can't reach me I'm softer, I'm better now Cloud on my shoulder like a coat
+Angel on airplane mode Hotel with the ocean in the sink I ordered the moon and it came with a straw Too clean to feel and too hard to think Day out
+That's what I saw I said nothing I saw Can't reach me I'm over the weather now Can't reach me Can't reach me I'm softer I'm better now Cloud on my shoulder like a cold Angel on airplane mode
+
+## Stay on the Line · Vesper Line (antena)
+Sleep in the signal I'll hold the frequency
+♪ I'm gonna light on a tower ♪ ♪ And it's blinking for me ♪ ♪ Nobody told the city ♪ ♪ That the city could stop ♪ ♪ So I hum to the engines ♪ ♪ Till the engines drop ♪ ♪ Stay on the line ♪ ♪ Stay on the line ♪
+♪ I need your voice, only you're quiet ♪ ♪ Stay on the line ♪ ♪ Snow on the dial of fingerprints on the moon ♪ ♪ I recorded your breathing ♪ ♪ It's the B side of June ♪
+Morning comes looking Tell it I've moved But I live between stations With a view Stay on the line Stay on the line I don't need your voice Only your quiver
+Stay on the line Stay on the line
+
+## Hang Your Halo · Payday Sermon (matadouro)
+Big man preaching from a leather throne Sells you heaven on a payday loan Washed his hands in a silver bowl Sons you double for your own death's all Choir sings and the meter runs Praise the Father, reinforce the sons Hang your head low
+Hanging on the hook, hanging on the halo Burn the second book, no more kings hand, no more deal Hanging on the halo, taste the steel
+I saw your angel in a pawn shop case Two busted wings and a barcode face He asked for a light, I gave him a badge Now the whole death's demon is a burning stench
+On your feet and on your feet The floor was never holding on your feet Hey
+Your heart will be mine and I'll hold no more kings and no more deal in your whole land I will take your steel
+
+## Sorte Vand · Dybkrog (matadouro)
+Hebelteing den naune Hebelteakon imod Min fag i guld og døren Med salt i støver blod Han ståest og tombeboald Hans kniv af stærre i vægst
+Jeg skal apropå til toen Og følge om det bøgte vindet Sår til den, sår til den Giv mig ham til dig, Ør Sår til den, sår til den I dag tager de mine døger
+Jeg håber ud ved midnæt med kæde krog og lys Jeg hopte ned i dybet og dybte svale pengene Sortet vand, sortet vand, gi mig ham
+Til bagge, sorte vand, sorte vand Eller tage alle mine bagge Der synes ikke et bord Han trøbte
+[Song]
+
+## Konets · Tretiy Put (luto)
+Пустой вокзал, буфет закрыт На третьем пути никто не стоит Я купил билет До слова домой Касирша сказала, вагон не твой
+Остановка конец Выхода нет В каждом окне Выключен свет Остановка конец Счастливый билет Я танцую один
+Сто двадцать лет Мокрый асфальт, серый рассвет Ты мне писала, адреса нет, пальто на вешалке
+Пашет рукой, этот город болен, но он не больной. Остановка конец, выхода нет, в каждом окне выключен свет. Остановка конец, счастливый билет.
+Танцую один 120 лет
+
+## Draw the Curtains · Velvet Undertaker (luto)
+[Music]
+Draw the curtains, darling I'm not dead, I'm resting my eyes Draw the curtains, darling I look better when nobody cries The undertaker's handsome and he dances like a door He leads me
+by the shadow to the middle of the floor The widows clappin' lace gloves make the sound of falling snow He asks me if I'm ready and I tell him, "Sir, I'm slow" For the curtains, darling I'm not dead
+I'm resting my eyes for the curtains, darling I look better when nobody cries Black gloves, black tea Black cat looking at me
+Draw the curtains, darling I'm not dead, I'm resting my eyes
+
+## La Suegra Tiene Razón · Orquesta Candela Mojada (sudor)
+[Música]
+Se me fue el trabajo, la llanta la será Me siento en la mesa, me sirve el café Me mira despacio y ya sé, ya sé La suegra tiene razón, tiene razón
+Quiere razo, quiere razo La suegra tiene razo Y me duele el corazón Me dijo, no compres ese carro La suegra es razo Y el carro vino sin motor Quiere razo, quiere razo Me dijo, ese pelo no te queda
+La suena el razon Y se me cayo en el ascensor Tiene razon, tiene razon
+Suegra, el número número juego hoy La suegra tiene razón
+
+## Medianoche Sin Luz · Nera y Tavo (sudor)
+Apaga la luz que se ve mejor. Se fue la luz en todo el edificio. Y tú en mi puerta con cara de oficio. Tres una vela, tres una excusa. Tres la camisa.
+y que no se te usa. Medianoche sin luz, no sé si eres tú, pero he de a ti. Medianoche sin luz, que no vuelva la luz. Hasta el lunes así, sube y mueve.
+piso sin elevador Contelo de calones por tu respiración Tu vecina me vio, le dije soy el técnico Mi amor es tu ebuljente, esto es eléctrico Me da noche sin luz
+No sé si eres tú, pero huele a ti Me ve a noche sin luz, que no vuelva la luz Hasta el lunes así, volvió la luz, corta el cable
+
+## Bubblegum Lawyer · Poppy Vane (lovezinhos)
+You called your lawyer when I took the couch I called my mother and she called you out You want the dog but the dog wants me He signed with a par on page 23 Objection Overruled
+You look so guilty when you play it cool Bubble gum lawyer Choo choo pow I'll rest my case and the beat don't stop Bubble gum lawyer Zoom me, zoom me You can keep the ring but you gotta lose
+♪ Exhibit A is your text tattoo ♪ ♪ Exhibit B is the other shoe ♪ ♪ The jury's my girls and they brought their snacks ♪ ♪ We find you cute and we want it all back ♪
+Bubblegum lawyer Choo Choo pow I'll risk my case And the beat don't stop Bubblegum lawyer Sooty Sooty You can keep the ring But you gotta lose me How do you plead? Please? That's not a plea
+
+## Rua da Vó · MC Dinho do Fundão (paredao)
+Solta de gemarmitra Encostei de navio na rua da vó Cheirando a novo corrente em nó Quem falou que eu não ia hoje fala só Só proverso
+Pacheiros só!
+Encontrei de navio na rua da vó Cheirando a novo corrente em nó Quem falou que eu não ia hoje fala só Só progresso parceiro só É churrasco na lage é piscina de lona mais a lona
+Agora tem bordo e uma senhora de dona Nós é do fundão onde o bus não faz a turba Hoje a chuva é de nótimo e ninguém abriguarda a chuva Encontrei de nave na rua da vó Cheirando anogo corrente em nó Quem falou que eu não ia Hoje fala só só progresso Parcelo só
+
+## Raul · MC Liso e a Tropa (paredao)
+Alô, boa tarde. Falo com o título lá.
+O Raul é liso, o Raul é ligeiro Chegou de chinelo, saiu de herdeiro Três celular tocando e um nome em cada Doutor de manhã, cantor de madrugada Aluga mansão pra bater uma foto O carro é do primo, o após é do outro Fala bonito que nem comerciar
+Mas mora no fundo da casa do tio Val
+Se apaixonou no baile Mina de trança, perfume, detalhe Pide o emprestado ele fez na hora Bloqueou o Raul E foi embora! Alô, é do banco Cadê o Raul? Cadê Gavirinha? Cadê Raul? Alô, é do banco Cadê o Raul? De norte a sul De norte a sul
+
+## Mesa Farta · MC Nando da Laje (paredao)
+Ocorou, assenta aqui, largo pano da pia Hoje quem laveu, hoje quem serve a cria Lembrar que a luz cortava e a senhora cantava Pra nós achar que o escuro era só brincadeira brava Eu via a senhora dividir um ovo em três E falar que não tava
+Com fome, mês após mês Agora é mesa, farta, mãe Pode chamar a rua Cada tijolo dessa casa Tem a digital que é tua Eu saí do beco, beco Não saiu de mim Prometi com 7 anos e cumpri Foi assim
+Teve amigo que foi, só voltou no retrato Teve porta fechada, teve soco, teve asfalto Me ofereceram a talha, eu preferi a ladeira Demora, mas quem sobe não carrega a vida inteira Hoje o menor me pergunta qual que é o segredo É acordar com fome, nunca dormir com medo
+Agora é mesa, Farta mãe pode chamar a rua Cada tijolo dessa casa Tem a digital que atua Eu saí do pepo pepo, não saiu de mim Prometi com 7 anos e cumpri Foi assim
+
+## Treme o Portão · MC Marreco e MC Jô (paredao)
+Vizinho Desculpa nada Treino o portão, treino o portão O quaredão chegou no quarteirão Treino o portão, treino o portão Até a gelatina dançou no fogão Treino o portão
+Treino portão Eu cheguei de salto e o chão pediu calma Passinho na sola veneno, na palma Quem ficou parado virou decoração Segura o copo que lá vem o grazão Ligaram pro
+O 190 guarda desceu Botou cap na luka e o quadril se mexeu A dona do 32 veio pra reclamar Já tá de copo na mão e não quer mais parar Treme o portão, treme o portão O paredão chegou no quarteirão
+Trêmio portão, Trêmio portão, 6 da manhã E ninguém foi pro colchão! Trêmio, Trêmio, Trêmio, Trêmio, Vizinho, traz gelo.
+
+## Eu Que Banco · MC Lorena da Leste (paredao)
+Garçom, a conta Não morema Guá, guá Eu que banco, eu que piloto Eu que escolha a mesa, eu que tira foto Que eu que banco, eu que piloto Sobe na garupa e segura no meu...
+O meu ombro
+Tem nome sobre nome seguro E o meu ex tem saudade, pobre e no escuro Banco, eu que piloto Eu que escolho a mesa, eu que tira foto Eu que banco, eu que piloto Sobe na garupa e segura no meu ombro As meninas, as meninas no camarote, balde até o teto Ninguém aqui
+TROFÉL, NÓS, NÓS É O ARQUITÉTO, QUER CASAR COMIGO, FAZ FILE, DRÁS, CURRICULO, Sabe CUSINHAR, ENTÃO PASSA PROTRO CICLO. Eu que banco, eu que piloto, Eu que escolho a mesa, eu que tira foto.
