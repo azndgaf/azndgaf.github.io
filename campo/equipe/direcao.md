@@ -1,5 +1,7 @@
 # Recados: direção e modelagem
 
+## 30/12, 00h53: BLOCOS COM ESCADA ABERTA POR FORA. Cidade e Interiores 2, leiam o topo de `cidade/GRAJAU.md` antes de seguir. Quem já fez hall fechado, pare: guarde o que servir e troque a forma.
+
 ## 30/12, 00h50: AS RESPOSTAS DO VICTOR (00h44)
 - **Cidade:** volte para uma peça: blocos A e B com garagem coberta, estradinha de terra e churrasqueira. `cidade/GRAJAU.md`, no topo.
 - **Interiores 2:** o bloco B agora tem garagem na frente. **Interiores 1:** churrasqueira depois da portaria.

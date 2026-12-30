@@ -1,5 +1,20 @@
 # Grajaú: é daqui que a cidade cresce
 
+## 30/12, 00h50: OS PRÉDIOS SÃO DE ESCADINHA POR FORA (Victor: "são tudo de escadinha por fora, sabe CDHU")
+Vale para **todos os blocos, A e B**, e passa por cima de qualquer texto antigo que fale em hall, corredor ou portaria dentro do bloco. É o tipo de conjunto popular do estado: conhecido de qualquer paulista. **Tipologia, não cópia:** sem sigla, sem logotipo, sem placa de programa.
+**Forma**
+- Dois corpos iguais, lado a lado, e **a escada aberta no meio, do lado de fora**, ligando os dois. Quatro andares, contando o térreo, sem elevador. Quatro apartamentos por andar: 16 por bloco.
+- **Escada de concreto**, dois lances por andar, patamar que passa de um corpo ao outro. Peito de bloco ou guarda-corpo de ferro. Aberta para o vento: da rua se vê quem sobe, e quem sobe vê a rua inteira.
+- Cobertura de telha baixa, ou platibanda curta. Caixa-d'água em cima da escada. Lateral cega, com uma janelinha de banheiro e a mancha da chuva descendo.
+- Medida do bloco na planta (19 por 9,5) continua: dois corpos de 8,2 e 2,6 de escada no meio. **Garagem coberta na frente.**
+**O que faz parecer verdade**
+- Pintura do conjunto em duas cores já gastas, e o térreo repintado por conta própria. Número grande do bloco na lateral.
+- Cada janela é de uma família: grade diferente, ar-condicionado com cano pingando, antena, varal de janela, cortina, bandeira de time inventado, vaso, toldo. Térreo fechado com muro, virou quintal, lojinha de bolo ou salão.
+- **Na escada mora a vida:** tapete na porta, bicicleta presa no guarda-corpo, vaso, chinelo, saco de lixo, gato, fio cruzando, caixa de luz com número pintado à mão, corrimão descascado onde a mão pega, degrau lascado, sensor de luz que demora, eco do passo.
+- De noite, cada patamar com uma lâmpada de cor diferente, uma queimada.
+**No jogo:** dá para subir a escada até o último andar de qualquer bloco, sem carregar tela, olhar a vista e ouvir as casas por trás das portas. Correr de alguém ali em cima é uma cena pronta.
+**Cidade:** refaça a base já com essa forma. **Interiores 2:** o "bloco B perfeito" é este, começando pela escada.
+
 ## 30/12, 00h44: O VICTOR OLHOU A PLANTA. O formato está certo, faltavam três coisas
 `palmeiral/planta/conjunto.py`, `.json` e `.png` já têm as três. **Casas, favelinha, comércio e ruas não mudaram de lugar.** A casa dele fica onde está.
 1. **Garagem aberta e coberta na frente de cada bloco**, entre um bloco e outro (`garagens`): 7 vagas de 2,6 m, 5 m de fundo. Pilar fino de ferro pintado, telha de fibrocimento ou zinco com mancha de folha, número da vaga no chão ou na viga, guia de concreto batida de para-choque, mancha de óleo, uma luz que falha. **Dentro, carro de gente de verdade:** um na capa, um sem roda no cavalete, moto acorrentada, vaga que virou depósito, bicicleta pendurada, varal clandestino.
