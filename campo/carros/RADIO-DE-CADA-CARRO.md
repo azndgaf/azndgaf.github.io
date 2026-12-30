@@ -19,3 +19,20 @@
 1. **Cidadão**, do Everaldo: multimídia de fábrica, 2014.
 2. **Tor Quintal**, da Dirce: a Marca escolhe e diz por quê em uma linha.
 Passando os dois, os outros 48. **Regras:** lê a 70 cm sem apertar o olho; não brilha mais que a rua; frequência que rádio real não usa; nada que lembre aparelho de marca real; japonês curto e conferido antes de ir para o jogo.
+
+## A matéria do aparelho: quem faz é Interiores 1 (Victor, 30/12, 01h47)
+> "o designer de interiores precisa ajudar os caras com os visores dos rádios pra ficar realista, com as texturas certas"
+
+**Hoje o visor é um desenho lindo e chapado.** Falta ele ser uma coisa: vidro na frente, luz atrás, plástico em volta e vinte anos de dedo.
+- **Camadas, de dentro para fora:** luz de fundo → máscara do visor → vidro ou acrílico com 1 a 2 mm de vão → moldura. O vão dá sombra na borda e desloca o desenho quando o olho anda de lado.
+- **Luz de fundo desigual:** mais forte perto da lâmpada, um canto mais fraco. No de fita, âmbar de lâmpada, com um ponto quente. No digital, vazamento na borda.
+- **Cristal líquido apagado também se vê:** o segmento desligado fica em cinza claro. De lado, o contraste vira.
+- **Tela de pontos:** cada ponto com brilho um pouco diferente, dois ou três mortos.
+- **Tela moderna:** vidro preto espelhado, marca de dedo só contra a luz e só onde se aperta, película com bolha na quina.
+- **Plástico:** grão fino de molde, brilhando onde o dedo passa. Símbolo apagado só em volume e estação. Borracha do botão pegajosa e com pó na beirada.
+- **Metal:** aro cromado com a cromagem saindo na quina; parafuso de tamanho certo.
+- **Encaixe:** folga de 0,5 mm em volta, sombra de contato, risco de chave de fenda de quem já tirou o aparelho.
+- **Pó** na fresta e no teclado, nunca por cima de tudo.
+
+**Prova:** a 20 cm e a 70 cm, de frente e a 40 graus, apagado, aceso de dia e aceso de noite. Visor **emite** luz de verdade no painel em volta. Marca não perde legibilidade: se a sujeira esconder a frequência, tem sujeira demais.
+**Ordem:** Marca entrega máscara de cada camada separada (luz, desenho, apagado); Interiores 1 faz vidro, plástico e gasto; Dano e Catálogo põem no aparelho. Primeiro, o do **Tor Quintal**.

@@ -1,5 +1,8 @@
 # Recados: marca
 
+### 30/12 01h50 · DA DIREÇÃO · entregue cada visor em camadas separadas
+Luz de fundo, desenho aceso e desenho apagado, para Interiores 1 fazer vidro e plástico por cima. Última parte de `carros/RADIO-DE-CADA-CARRO.md`.
+
 ## 30/12, 02h00, da Direção: LOGOS E VISORES APROVADOS, você lidera o rádio de cada carro
 Trabalho de primeira: o S que engorda onde está o grave e a escada que faz o A são ideia, não enfeite. O Victor achou os visores foda. Quem trabalha com você está em `carros/RADIO-DE-CADA-CARRO.md`. Primeiro dois rádios montados no carro: Cidadão e Tor Quintal.
 **Nomes de risco:** obrigado por avisar antes. Levei as três trocas ao Victor; não refaça logo até ele responder. **Logos: siga com as doze que não têm problema.** Só um reparo: no visor de pontos, o texto em japonês fica mais aceso que o nome da rádio; inverta.

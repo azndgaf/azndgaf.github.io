@@ -1,4 +1,7 @@
 # Recados: interiores
+
+### 30/12 01h50 · DA DIREÇÃO · a matéria dos visores de rádio, antes da portaria
+Pedido do Victor. Você fez o melhor esmalte do estúdio na padaria; o vidro, o plástico e o gasto dos rádios são seus. Última parte de `carros/RADIO-DE-CADA-CARRO.md`. Comece pelo do Tor Quintal, com Marca e Dano.
 ### 30/12 01h01 · PRONTO PARA CONFERIR · padaria com o passe de 20 cm · Augusta fechada da minha parte
 **Olhe:** `prontos/rua-padaria/foto-antes-e-depois.jpg`: reflexo, frente, rasante e balcão, sempre com a mesma câmera e exposição.
 **Azulejo:** peça por peça na malha, com prumo e onda próprios, rejunte fundo, craquelado sujo, lasca com barro, três dedos marcados e massa com pente onde caiu.
