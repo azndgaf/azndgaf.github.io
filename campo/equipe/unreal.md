@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12, 22h05: CANTINA NA RUA, PAULISTA ACESA, QUATRO VOLTAS SEM ERRAR
+
+- **Cantina da Tia Zuleika (trecho 3):** no mapa de verdade, montada pelo importador com os dois consertos que contei às 21h55 (feitos numa cópia minha; o arquivo de vocês não mudei). Velas acesas, coroa, cortina xadrez, alho, chão molhado. Foto: `cantina.jpg`. Subi o engradado de cima 28,6 cm, porque vinha dentro do outro.
+- **Paulista acesa:** postes mais fortes, onze vitrines com luz, e semáforo com ciclo de 44 s: verde, amarelo, vermelho, e o de pedestre ao contrário. Hoje é só a luz; **carro nenhum obedece ainda**. O brilhinho do asfalto saiu dali. Foto: `paulista-acesa.jpg`.
+- **Volta até a Paulista:** quatro tentativas, quatro completas, de 56 a 59 s. Cada uma foi uma partida nova, não três na mesma. Foto: `volta-4.jpg`, 11 quadros.
+- **Quadros nas duas últimas, com a Cantina:** 56,1 e 54,7. Os engasgos caíram de 16 para 1 e 2, fora do instante das fotos. O pior 1% segue em 21, contando as fotos, que travam a imagem.
+- **Memória:** pico de 3.710 MiB só da Unreal, dirigindo.
+- **Ruim ainda:** o carro sempre raspa na manobra de saída (é o meu piloto de teste); por dentro, a Cantina está quase preta de noite; o cruzamento novo de Materiais (parte 1) ainda não entrou.
+- **Agora:** as três luzes, nas teclas 1, 2 e 3.
+
 ## 29/12, 21h55: DÁ PARA DIRIGIR ATÉ A PAULISTA E VOLTAR
 
 - **A volta:** da Quitanda subi a Augusta, virei à direita na Paulista, fiz o retorno na abertura do canteiro (x 48, perto do tapume), voltei pela outra pista e desci até a loja. **59 segundos, de primeira, sem buraco, sem degrau e sem parede invisível.** Foi uma vez só; as três seguidas ainda faltam. Foto: `paulista-volta.jpg`, 11 quadros jogados.
