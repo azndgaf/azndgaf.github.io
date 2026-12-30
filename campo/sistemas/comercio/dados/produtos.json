@@ -1,0 +1,1154 @@
+{
+ "sobre": "O que cada coisa faz no corpo e o preço que ainda falta em campo/economia/precos.json. Sem \"preco\" aqui, vale o de lá. \"estimado\": palpite nosso, falta fonte. \"faz\": pontos numa barra de 0 a 100, enchendo ao longo de \"seg\" segundos de verdade. NADA disto vira número na tela.",
+ "itens": [
+  {
+   "id": "pao_na_chapa",
+   "nome": "Pão na chapa",
+   "come": "mordida",
+   "faz": {
+    "vida": 6,
+    "vigor": 8,
+    "foco": 0,
+    "seg": 14,
+    "enche": 18
+   }
+  },
+  {
+   "id": "pao_de_queijo",
+   "nome": "Pão de queijo",
+   "come": "mordida",
+   "faz": {
+    "vida": 4,
+    "vigor": 8,
+    "foco": 0,
+    "seg": 8,
+    "enche": 12
+   }
+  },
+  {
+   "id": "misto_quente",
+   "nome": "Misto quente",
+   "come": "mordida",
+   "faz": {
+    "vida": 10,
+    "vigor": 12,
+    "foco": 0,
+    "seg": 16,
+    "enche": 26
+   }
+  },
+  {
+   "id": "bauru",
+   "nome": "Bauru",
+   "come": "mordida",
+   "faz": {
+    "vida": 12,
+    "vigor": 14,
+    "foco": 0,
+    "seg": 18,
+    "enche": 30
+   }
+  },
+  {
+   "id": "coxinha",
+   "nome": "Coxinha",
+   "come": "mordida",
+   "faz": {
+    "vida": 6,
+    "vigor": 10,
+    "foco": 0,
+    "seg": 10,
+    "enche": 18
+   }
+  },
+  {
+   "id": "brioche",
+   "nome": "Brioche",
+   "come": "mordida",
+   "faz": {
+    "vida": 4,
+    "vigor": 8,
+    "foco": 0,
+    "seg": 8,
+    "enche": 12
+   }
+  },
+  {
+   "id": "prato_feito",
+   "nome": "Prato feito",
+   "come": "garfo",
+   "faz": {
+    "vida": 26,
+    "vigor": 28,
+    "foco": 4,
+    "seg": 40,
+    "enche": 60
+   }
+  },
+  {
+   "id": "executivo_frango",
+   "nome": "Executivo de frango",
+   "come": "garfo",
+   "faz": {
+    "vida": 26,
+    "vigor": 28,
+    "foco": 4,
+    "seg": 40,
+    "enche": 58
+   }
+  },
+  {
+   "id": "lanche_carne",
+   "nome": "Lanche de carne",
+   "come": "mordida",
+   "faz": {
+    "vida": 16,
+    "vigor": 20,
+    "foco": 0,
+    "seg": 22,
+    "enche": 42
+   }
+  },
+  {
+   "id": "combo_lanche",
+   "nome": "Combo com batata e refrigerante",
+   "come": "mordida",
+   "faz": {
+    "vida": 18,
+    "vigor": 24,
+    "foco": 2,
+    "seg": 30,
+    "enche": 54
+   }
+  },
+  {
+   "id": "cafe_coado",
+   "nome": "Café coado",
+   "come": "gole",
+   "faz": {
+    "vida": 0,
+    "vigor": 4,
+    "foco": 10,
+    "seg": 8,
+    "cafeina": 1
+   }
+  },
+  {
+   "id": "cafe_expresso",
+   "nome": "Expresso",
+   "come": "gole",
+   "faz": {
+    "vida": 0,
+    "vigor": 4,
+    "foco": 13,
+    "seg": 6,
+    "cafeina": 1.2
+   }
+  },
+  {
+   "id": "pingado",
+   "nome": "Pingado",
+   "come": "gole",
+   "faz": {
+    "vida": 2,
+    "vigor": 5,
+    "foco": 8,
+    "seg": 9,
+    "cafeina": 0.8,
+    "enche": 5
+   }
+  },
+  {
+   "id": "cappuccino",
+   "nome": "Cappuccino",
+   "come": "gole",
+   "faz": {
+    "vida": 2,
+    "vigor": 5,
+    "foco": 9,
+    "seg": 10,
+    "cafeina": 0.8,
+    "enche": 6
+   }
+  },
+  {
+   "id": "suco_laranja",
+   "nome": "Suco de laranja",
+   "come": "gole",
+   "faz": {
+    "vida": 6,
+    "vigor": 8,
+    "foco": 2,
+    "seg": 10,
+    "enche": 8
+   }
+  },
+  {
+   "id": "refrigerante_lata",
+   "nome": "Refrigerante em lata",
+   "come": "gole",
+   "marca": "cola-bandeirante",
+   "faz": {
+    "vida": 0,
+    "vigor": 8,
+    "foco": 3,
+    "seg": 9,
+    "enche": 6,
+    "cafeina": 0.2
+   }
+  },
+  {
+   "id": "agua_500",
+   "nome": "Água",
+   "come": "gole",
+   "marca": "itororo",
+   "faz": {
+    "vida": 3,
+    "vigor": 8,
+    "foco": 1,
+    "seg": 6
+   }
+  },
+  {
+   "id": "cerveja_lata",
+   "nome": "Cerveja pilsen em lata",
+   "come": "gole",
+   "marca": "cambuci",
+   "faz": {
+    "vida": 2,
+    "vigor": 4,
+    "foco": 0,
+    "seg": 14,
+    "alcool": 1
+   }
+  },
+  {
+   "id": "banana_duzia",
+   "nome": "Bananas",
+   "come": "mordida",
+   "faz": {
+    "vida": 5,
+    "vigor": 10,
+    "foco": 0,
+    "seg": 8,
+    "enche": 12
+   }
+  },
+  {
+   "id": "biscoito_recheado",
+   "nome": "Biscoito recheado",
+   "come": "mordida",
+   "faz": {
+    "vida": 2,
+    "vigor": 8,
+    "foco": 0,
+    "seg": 10,
+    "enche": 14
+   }
+  },
+  {
+   "id": "americano",
+   "nome": "Americano",
+   "come": "mordida",
+   "faz": {
+    "vida": 14,
+    "vigor": 16,
+    "foco": 0,
+    "seg": 20,
+    "enche": 34
+   },
+   "preco": 21.9,
+   "faixa": [
+    18.61,
+    26.28
+   ],
+   "estimado": true
+  },
+  {
+   "id": "mortadela",
+   "nome": "Sanduíche de mortadela",
+   "come": "mordida",
+   "faz": {
+    "vida": 14,
+    "vigor": 18,
+    "foco": 0,
+    "seg": 20,
+    "enche": 36
+   },
+   "preco": 24.9,
+   "faixa": [
+    21.16,
+    29.88
+   ],
+   "estimado": true
+  },
+  {
+   "id": "ovo_colorido",
+   "nome": "Ovo colorido",
+   "come": "mordida",
+   "faz": {
+    "vida": 4,
+    "vigor": 6,
+    "foco": 0,
+    "seg": 6,
+    "enche": 8
+   },
+   "preco": 4,
+   "faixa": [
+    3.2,
+    5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "torresmo",
+   "nome": "Torresmo",
+   "come": "mordida",
+   "faz": {
+    "vida": 4,
+    "vigor": 12,
+    "foco": 0,
+    "seg": 10,
+    "enche": 20
+   },
+   "preco": 14,
+   "faixa": [
+    11.2,
+    18
+   ],
+   "estimado": true
+  },
+  {
+   "id": "pastel",
+   "nome": "Pastel de feira",
+   "come": "mordida",
+   "faz": {
+    "vida": 6,
+    "vigor": 14,
+    "foco": 0,
+    "seg": 14,
+    "enche": 26
+   },
+   "preco": 13,
+   "faixa": [
+    10.4,
+    16
+   ],
+   "estimado": true
+  },
+  {
+   "id": "dogao",
+   "nome": "Dogão completo",
+   "come": "mordida",
+   "monta": [
+    "completo",
+    "sem_pure",
+    "sem_cheddar",
+    "so_salsicha"
+   ],
+   "faz": {
+    "vida": 14,
+    "vigor": 20,
+    "foco": 0,
+    "seg": 22,
+    "enche": 44
+   },
+   "preco": 22,
+   "faixa": [
+    17.6,
+    28
+   ],
+   "estimado": true
+  },
+  {
+   "id": "fatia_pizza",
+   "nome": "Fatia de pizza",
+   "come": "mordida",
+   "faz": {
+    "vida": 8,
+    "vigor": 14,
+    "foco": 0,
+    "seg": 14,
+    "enche": 26
+   },
+   "preco": 14.9,
+   "faixa": [
+    12.66,
+    17.88
+   ],
+   "estimado": true
+  },
+  {
+   "id": "massa_cantina",
+   "nome": "Massa da casa",
+   "come": "garfo",
+   "faz": {
+    "vida": 26,
+    "vigor": 30,
+    "foco": 4,
+    "seg": 44,
+    "enche": 62
+   },
+   "preco": 58,
+   "faixa": [
+    48,
+    72
+   ],
+   "estimado": true
+  },
+  {
+   "id": "lamen",
+   "nome": "Lámen",
+   "come": "hashi",
+   "faz": {
+    "vida": 24,
+    "vigor": 28,
+    "foco": 8,
+    "seg": 40,
+    "enche": 54
+   },
+   "preco": 52,
+   "faixa": [
+    42,
+    64
+   ],
+   "estimado": true
+  },
+  {
+   "id": "acai",
+   "nome": "Açaí na tigela",
+   "come": "colher",
+   "faz": {
+    "vida": 8,
+    "vigor": 20,
+    "foco": 4,
+    "seg": 22,
+    "enche": 34
+   },
+   "preco": 24,
+   "faixa": [
+    19.2,
+    31.2
+   ],
+   "estimado": true
+  },
+  {
+   "id": "lanche_estufa",
+   "nome": "Lanche da estufa",
+   "come": "mordida",
+   "faz": {
+    "vida": 10,
+    "vigor": 14,
+    "foco": 8,
+    "seg": 16,
+    "enche": 28
+   },
+   "preco": 16.9,
+   "faixa": [
+    14.36,
+    20.28
+   ],
+   "estimado": true
+  },
+  {
+   "id": "churrasco",
+   "nome": "Rodízio",
+   "come": "garfo",
+   "faz": {
+    "vida": 30,
+    "vigor": 34,
+    "foco": 0,
+    "seg": 60,
+    "enche": 90
+   },
+   "preco": 119,
+   "faixa": [
+    95.2,
+    154.7
+   ],
+   "estimado": true
+  },
+  {
+   "id": "energetico_plantao",
+   "nome": "Energético Plantão",
+   "come": "gole",
+   "marca": "plantao",
+   "faz": {
+    "vida": 0,
+    "vigor": 22,
+    "foco": 18,
+    "seg": 10,
+    "cafeina": 3
+   },
+   "preco": 12.9,
+   "faixa": [
+    10.32,
+    15.9
+   ],
+   "estimado": true
+  },
+  {
+   "id": "energetico_2",
+   "nome": "Energético em lata alta",
+   "come": "gole",
+   "marca": null,
+   "faz": {
+    "vida": 0,
+    "vigor": 28,
+    "foco": 14,
+    "seg": 12,
+    "cafeina": 3.4
+   },
+   "preco": 15.9,
+   "faixa": [
+    12.9,
+    18.9
+   ],
+   "estimado": true
+  },
+  {
+   "id": "energetico_3",
+   "nome": "Energético sem açúcar",
+   "come": "gole",
+   "marca": null,
+   "faz": {
+    "vida": 0,
+    "vigor": 16,
+    "foco": 24,
+    "seg": 9,
+    "cafeina": 3
+   },
+   "preco": 13.9,
+   "faixa": [
+    11.12,
+    16.9
+   ],
+   "estimado": true
+  },
+  {
+   "id": "cerveja_600",
+   "nome": "Cerveja pilsen, garrafa",
+   "come": "gole",
+   "marca": "cambuci",
+   "divide": true,
+   "faz": {
+    "vida": 3,
+    "vigor": 6,
+    "foco": 0,
+    "seg": 30,
+    "alcool": 1.8
+   },
+   "preco": 14,
+   "faixa": [
+    11.2,
+    18.2
+   ],
+   "estimado": true
+  },
+  {
+   "id": "cerveja_escura",
+   "nome": "Cerveja escura, garrafa",
+   "come": "gole",
+   "marca": "madureira-preta",
+   "divide": true,
+   "faz": {
+    "vida": 4,
+    "vigor": 8,
+    "foco": 0,
+    "seg": 30,
+    "alcool": 1.7
+   },
+   "preco": 17,
+   "faixa": [
+    13.6,
+    22
+   ],
+   "estimado": true
+  },
+  {
+   "id": "cerveja_artesanal",
+   "nome": "Cerveja artesanal",
+   "come": "gole",
+   "marca": "enxurrada",
+   "faz": {
+    "vida": 3,
+    "vigor": 6,
+    "foco": 0,
+    "seg": 22,
+    "alcool": 1.5
+   },
+   "preco": 24,
+   "faixa": [
+    19.2,
+    31.2
+   ],
+   "estimado": true
+  },
+  {
+   "id": "pinga",
+   "nome": "Dose de cachaça",
+   "come": "gole",
+   "marca": "pau-a-pique",
+   "faz": {
+    "vida": 0,
+    "vigor": 2,
+    "foco": 3,
+    "seg": 4,
+    "alcool": 1.3
+   },
+   "preco": 7,
+   "faixa": [
+    5.6,
+    9.1
+   ],
+   "estimado": true
+  },
+  {
+   "id": "drinque",
+   "nome": "Drinque da casa",
+   "come": "gole",
+   "faz": {
+    "vida": 0,
+    "vigor": 4,
+    "foco": 3,
+    "seg": 16,
+    "alcool": 1.4
+   },
+   "preco": 38,
+   "faixa": [
+    30.4,
+    49.4
+   ],
+   "estimado": true
+  },
+  {
+   "id": "cigarro",
+   "nome": "Maço de cigarro",
+   "come": "trago",
+   "usos": 20,
+   "faz": {
+    "vida": 0,
+    "vigor": 0,
+    "foco": 14,
+    "seg": 30,
+    "fumaca": 1
+   },
+   "preco": 12,
+   "faixa": [
+    9.6,
+    15
+   ],
+   "estimado": true
+  },
+  {
+   "id": "narguile",
+   "nome": "Sessão de narguilé",
+   "come": "trago",
+   "so_aqui": true,
+   "faz": {
+    "vida": 0,
+    "vigor": -4,
+    "foco": 10,
+    "seg": 90,
+    "fumaca": 2
+   },
+   "preco": 55,
+   "faixa": [
+    44.0,
+    71.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "seda",
+   "nome": "Seda",
+   "preco": 5,
+   "faixa": [
+    4.0,
+    6.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "gelo",
+   "nome": "Saco de gelo",
+   "preco": 14,
+   "faixa": [
+    11.2,
+    18
+   ],
+   "estimado": true
+  },
+  {
+   "id": "tira_zica",
+   "nome": "Tira-Zica",
+   "come": "comprimido",
+   "do_victor": true,
+   "faz": {
+    "vida": 30,
+    "vigor": 0,
+    "foco": 0,
+    "seg": 20,
+    "remedio": 1
+   },
+   "preco": 18.9,
+   "faixa": [
+    15.12,
+    23.9
+   ],
+   "estimado": true
+  },
+  {
+   "id": "curativo",
+   "nome": "Curativo Remendo",
+   "marca": "remendo",
+   "faz": {
+    "vida": 22,
+    "vigor": 0,
+    "foco": 0,
+    "seg": 8,
+    "curativo": 1
+   },
+   "preco": 14.9,
+   "faixa": [
+    11.92,
+    19.37
+   ],
+   "estimado": true
+  },
+  {
+   "id": "soro",
+   "nome": "Soro",
+   "come": "gole",
+   "faz": {
+    "vida": 10,
+    "vigor": 14,
+    "foco": 0,
+    "seg": 14
+   },
+   "preco": 7.9,
+   "faixa": [
+    6.32,
+    10.27
+   ],
+   "estimado": true
+  },
+  {
+   "id": "vitamina",
+   "nome": "Vitamina",
+   "come": "comprimido",
+   "faz": {
+    "vida": 6,
+    "vigor": 14,
+    "foco": 6,
+    "seg": 6,
+    "remedio": 0.3
+   },
+   "preco": 29.9,
+   "faixa": [
+    23.92,
+    38.87
+   ],
+   "estimado": true
+  },
+  {
+   "id": "isotonico",
+   "nome": "Isotônico",
+   "come": "gole",
+   "faz": {
+    "vida": 4,
+    "vigor": 22,
+    "foco": 2,
+    "seg": 9
+   },
+   "preco": 9.9,
+   "faixa": [
+    7.92,
+    12.87
+   ],
+   "estimado": true
+  },
+  {
+   "id": "caneta",
+   "nome": "Caneta da geladeira trancada",
+   "trancado": true,
+   "revende": 0.2,
+   "nota": "Só mercadoria de valor. O jogador não usa e o jogo não explica. Nome com a Marca",
+   "preco": 1400,
+   "faixa": [
+    1120.0,
+    1820.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "corte_bairro",
+   "nome": "Corte de cabelo",
+   "servico": "cabelo",
+   "preco": 45,
+   "faixa": [
+    36.0,
+    58.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "corte_caro",
+   "nome": "Corte e finalização",
+   "servico": "cabelo",
+   "preco": 190,
+   "faixa": [
+    152.0,
+    247.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "barba",
+   "nome": "Barba",
+   "servico": "barba",
+   "preco": 35,
+   "faixa": [
+    28.0,
+    45.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "tatuagem_ticao",
+   "nome": "Tatuagem do Tição",
+   "servico": "tatuagem",
+   "preco": 150,
+   "faixa": [
+    150,
+    150
+   ],
+   "estimado": true
+  },
+  {
+   "id": "tatuagem",
+   "nome": "Tatuagem",
+   "servico": "tatuagem",
+   "preco": 650,
+   "faixa": [
+    520.0,
+    845.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "tatuagem_meio_tom",
+   "nome": "Um traço do Meio-Tom",
+   "servico": "tatuagem",
+   "preco": 2400,
+   "faixa": [
+    2400,
+    2400
+   ],
+   "estimado": true
+  },
+  {
+   "id": "quarto_hora",
+   "nome": "Quarto por três horas",
+   "servico": "descansa",
+   "horas": 3,
+   "preco": 70,
+   "faixa": [
+    56.0,
+    90
+   ],
+   "estimado": true
+  },
+  {
+   "id": "quarto_noite",
+   "nome": "Quarto por uma noite",
+   "servico": "dorme",
+   "horas": 8,
+   "preco": 160,
+   "faixa": [
+    128.0,
+    208.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "remendo_pneu",
+   "nome": "Remendo de pneu",
+   "servico": "pneu",
+   "preco": 35,
+   "faixa": [
+    28.0,
+    45.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "pneu_novo",
+   "nome": "Pneu montado",
+   "servico": "pneu",
+   "preco": 390,
+   "faixa": [
+    312.0,
+    507.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "funilaria",
+   "nome": "Funilaria, por peça",
+   "servico": "conserta",
+   "preco": 650,
+   "faixa": [
+    520.0,
+    845.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "mecanica",
+   "nome": "Mão de obra do motor",
+   "servico": "conserta",
+   "preco": 480,
+   "faixa": [
+    384.0,
+    624.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "lavagem",
+   "nome": "Lavagem completa",
+   "servico": "lava",
+   "preco": 80,
+   "faixa": [
+    64.0,
+    104.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "treino_dia",
+   "nome": "Diária da academia",
+   "servico": "treino",
+   "preco": 35,
+   "faixa": [
+    28.0,
+    45.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "ficha_sinuca",
+   "nome": "Ficha de sinuca",
+   "servico": "sinuca",
+   "preco": 4,
+   "faixa": [
+    3.2,
+    5.2
+   ],
+   "estimado": true
+  },
+  {
+   "id": "ficha_fliperama",
+   "nome": "Ficha de fliperama",
+   "servico": "fliperama",
+   "preco": 3,
+   "faixa": [
+    2.4,
+    3.9
+   ],
+   "estimado": true
+  },
+  {
+   "id": "entrada_casa",
+   "nome": "Entrada",
+   "servico": "entrada",
+   "preco": 60,
+   "faixa": [
+    48.0,
+    78.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "aposta",
+   "nome": "Aposta",
+   "servico": "aposta",
+   "preco": 6,
+   "faixa": [
+    5,
+    7.8
+   ],
+   "estimado": true
+  },
+  {
+   "id": "pacote_carta",
+   "nome": "Pacote de cartas",
+   "servico": "carta",
+   "preco": 14.9,
+   "faixa": [
+    12.9,
+    17.9
+   ],
+   "estimado": true
+  },
+  {
+   "id": "carta_avulsa",
+   "nome": "Carta avulsa",
+   "servico": "carta",
+   "preco": 45,
+   "faixa": [
+    36.0,
+    58.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "chave_copia",
+   "nome": "Cópia de chave",
+   "servico": "chave",
+   "preco": 15,
+   "faixa": [
+    12.0,
+    19.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "mixa",
+   "nome": "Mixa",
+   "por_baixo": true,
+   "nota": "Só para quem o chaveiro já conhece",
+   "preco": 30,
+   "faixa": [
+    24.0,
+    39.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "roupa_lavada",
+   "nome": "Lavar roupa",
+   "servico": "lava_roupa",
+   "preco": 28,
+   "faixa": [
+    22.4,
+    36.4
+   ],
+   "estimado": true
+  },
+  {
+   "id": "flor",
+   "nome": "Buquê",
+   "preco": 65,
+   "faixa": [
+    52.0,
+    84.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "gibi",
+   "nome": "Gibi",
+   "preco": 18,
+   "faixa": [
+    14.4,
+    23.4
+   ],
+   "estimado": true
+  },
+  {
+   "id": "disco",
+   "nome": "Disco usado",
+   "preco": 70,
+   "faixa": [
+    56.0,
+    91.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "livro_usado",
+   "nome": "Livro usado",
+   "preco": 25,
+   "faixa": [
+    20.0,
+    32.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "caderno",
+   "nome": "Caderno e caneta",
+   "preco": 24,
+   "faixa": [
+    19.2,
+    31.2
+   ],
+   "estimado": true
+  },
+  {
+   "id": "roupa_usada",
+   "nome": "Roupa de brechó",
+   "preco": 55,
+   "faixa": [
+    44.0,
+    71.5
+   ],
+   "estimado": true
+  },
+  {
+   "id": "racao",
+   "nome": "Ração",
+   "preco": 48,
+   "faixa": [
+    38.4,
+    62.4
+   ],
+   "estimado": true
+  },
+  {
+   "id": "oculos_escuros",
+   "nome": "Óculos escuros",
+   "disfarce": 0.25,
+   "preco": 120,
+   "faixa": [
+    96.0,
+    156.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "conserto_celular",
+   "nome": "Troca de tela",
+   "servico": "celular",
+   "preco": 320,
+   "faixa": [
+    256.0,
+    416.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "peca_usada",
+   "nome": "Peça usada",
+   "preco": 180,
+   "faixa": [
+    144.0,
+    234.0
+   ],
+   "estimado": true
+  },
+  {
+   "id": "estacionamento_h",
+   "nome": "Estacionamento, hora",
+   "servico": "vaga",
+   "preco": 20,
+   "faixa": [
+    16.0,
+    26.0
+   ],
+   "estimado": true
+  }
+ ]
+}

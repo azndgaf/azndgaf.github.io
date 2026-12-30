@@ -1,0 +1,25 @@
+{
+ "id": "galeria-zodiaco-cartas",
+ "nome": "Banca do Capivarão",
+ "ramo": "cartas",
+ "bairro": "Augusta",
+ "onde": "Galeria Zodíaco, térreo",
+ "dono": "Tadeu, 38, ex-contador",
+ "detalhe": "A carta mais cara da vitrine é cópia, e ele avisa quem pergunta.",
+ "nome_provisorio": true,
+ "habitues": [
+  {
+   "quem": "dupla que joga a tarde toda de sábado",
+   "hora": 14,
+   "dias": [
+    6
+   ],
+   "compra": [
+    "refrigerante_lata",
+    "pacote_carta"
+   ],
+   "fica": 170,
+   "faz": "duelo"
+  }
+ ]
+}

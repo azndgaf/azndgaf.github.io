@@ -1,0 +1,14 @@
+{
+ "id": "meio-tom",
+ "nome": "Meio-Tom",
+ "ramo": "tatuagem",
+ "bairro": "Jardins",
+ "onde": "Jardins, hora marcada",
+ "dono": "Theo",
+ "detalhe": "O café é servido antes de dizer o preço.",
+ "vende": [
+  "tatuagem_meio_tom"
+ ],
+ "fregueses": 3,
+ "vivo": 0
+}

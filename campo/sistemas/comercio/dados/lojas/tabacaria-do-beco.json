@@ -1,0 +1,11 @@
+{
+ "id": "tabacaria-do-beco",
+ "nome": "Tabacaria do Beco",
+ "ramo": "tabacaria",
+ "bairro": "periferia",
+ "onde": "quebrada, 1 de 3",
+ "dono": "Juninho, 26",
+ "detalhe": "A caixa de som é do primo.",
+ "nome_provisorio": true,
+ "nivel": -1
+}

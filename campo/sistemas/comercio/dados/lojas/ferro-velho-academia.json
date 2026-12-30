@@ -1,0 +1,12 @@
+{
+ "id": "ferro-velho-academia",
+ "nome": "Ferro Velho",
+ "ramo": "academia",
+ "bairro": "Mooca",
+ "onde": "Mooca",
+ "dono": "Marcão",
+ "detalhe": "Anilha enferrujada e ninguém filmando.",
+ "rede": false,
+ "nivel": -1,
+ "vivo": 0.3
+}

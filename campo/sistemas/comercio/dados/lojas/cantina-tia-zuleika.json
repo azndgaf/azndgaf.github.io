@@ -1,0 +1,28 @@
+{
+ "id": "cantina-tia-zuleika",
+ "nome": "Cantina Tia Zuleika",
+ "ramo": "restaurante",
+ "bairro": "Augusta",
+ "onde": "ao lado do hotel",
+ "dono": "sobrinhos da tia Zuleika",
+ "detalhe": "A foto dela olha para a mesa 4.",
+ "cofre": {
+  "nivel": 1,
+  "recolhe": 3
+ },
+ "habitues": [
+  {
+   "quem": "casal do aniversário, toda primeira terça",
+   "hora": 20,
+   "dias": [
+    2
+   ],
+   "compra": [
+    "massa_cantina",
+    "massa_cantina"
+   ],
+   "fica": 90,
+   "faz": "conversa"
+  }
+ ]
+}

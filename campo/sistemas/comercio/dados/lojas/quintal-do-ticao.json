@@ -1,0 +1,13 @@
+{
+ "id": "quintal-do-ticao",
+ "nome": "Quintal do Tição",
+ "ramo": "tatuagem",
+ "bairro": "periferia",
+ "onde": "fundos de uma casa, perto do Palmeiral",
+ "dono": "Tição",
+ "detalhe": "Metade da agenda é nome de filho e de avó.",
+ "vende": [
+  "tatuagem_ticao"
+ ],
+ "vivo": 0.5
+}

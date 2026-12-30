@@ -1,0 +1,83 @@
+{
+ "id": "padaria-flor-da-augusta",
+ "nome": "Panificadora Flor da Augusta",
+ "ramo": "padaria",
+ "bairro": "Augusta",
+ "onde": "Augusta, uns 100 m abaixo da Paulista",
+ "dono": "Seu Armindo e o genro",
+ "detalhe": "O relógio parou às 4h10, hora em que ele acorda, e ninguém arruma.",
+ "habitues": [
+  {
+   "quem": "taxista do ponto",
+   "hora": 5.8,
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "compra": [
+    "pingado",
+    "pao_na_chapa"
+   ],
+   "fica": 20,
+   "faz": "jornal"
+  },
+  {
+   "quem": "porteiro que troca o turno",
+   "hora": 7.05,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "cafe_coado",
+    "pao_na_chapa"
+   ],
+   "fica": 14,
+   "faz": "conversa"
+  },
+  {
+   "quem": "moça do 62, sempre no mesmo banco",
+   "hora": 8.2,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "cafe_expresso",
+    "pao_de_queijo"
+   ],
+   "fica": 16,
+   "faz": "celular"
+  },
+  {
+   "quem": "dois aposentados que discutem futebol",
+   "hora": 16,
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "compra": [
+    "cafe_coado",
+    "cafe_coado"
+   ],
+   "fica": 55,
+   "faz": "conversa"
+  }
+ ]
+}

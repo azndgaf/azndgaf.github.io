@@ -1,0 +1,10 @@
+{
+ "id": "lavanderia-roda",
+ "nome": "Lavanderia Dá uma Volta",
+ "ramo": "lavanderia",
+ "bairro": "Augusta",
+ "onde": "Augusta",
+ "dono": "rede",
+ "detalhe": "Sempre sobra uma meia.",
+ "nome_provisorio": true
+}

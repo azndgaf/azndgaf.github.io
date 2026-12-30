@@ -1,0 +1,37 @@
+{
+ "id": "drogaria-sossego",
+ "nome": "Drogaria Sossego",
+ "ramo": "farmacia",
+ "bairro": "Augusta",
+ "onde": "Augusta, lado do centro",
+ "dono": "seu Amadeu e a filha farmacêutica",
+ "detalhe": "A filha quer sistema novo; ele anota no caderno.",
+ "nivel": -1,
+ "trancado": {
+  "item": "caneta",
+  "onde": "geladeira atrás do balcão",
+  "tem": [
+   0,
+   3
+  ],
+  "nivel": 1
+ },
+ "habitues": [
+  {
+   "quem": "vizinha que só quer conversar",
+   "hora": 10.3,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "sabonete"
+   ],
+   "fica": 22,
+   "faz": "conversa"
+  }
+ ]
+}

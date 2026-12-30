@@ -1,0 +1,14 @@
+{
+ "id": "no-cego",
+ "nome": "Nó Cego",
+ "ramo": "roupa",
+ "bairro": "Jardins",
+ "onde": "Jardins",
+ "dono": "Seu Abraão, alfaiate",
+ "detalhe": "Três cinzas quase iguais, e ele sabe qual é o seu.",
+ "nivel": 1,
+ "fregueses": 9,
+ "vende": [
+  "camisa_social"
+ ]
+}

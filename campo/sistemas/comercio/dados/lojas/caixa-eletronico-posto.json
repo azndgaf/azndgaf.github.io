@@ -1,0 +1,9 @@
+{
+ "id": "caixa-eletronico-posto",
+ "nome": "Caixa eletrônico do posto",
+ "ramo": "caixa_eletronico",
+ "bairro": "Augusta",
+ "onde": "dentro do posto",
+ "dono": "vários bancos",
+ "detalhe": "Um dos dois está sempre fora do ar."
+}

@@ -1,0 +1,74 @@
+{
+ "id": "quitanda-do-nelson",
+ "nome": "Quitanda do Nélson",
+ "ramo": "mercado",
+ "bairro": "Augusta",
+ "onde": "marco zero da nossa rua",
+ "dono": "Nélson",
+ "detalhe": "A gata dorme na caixa de papelão da porta.",
+ "horas": {
+  "util": [
+   7,
+   20
+  ],
+  "sab": [
+   7,
+   20
+  ],
+  "dom": [
+   7,
+   13
+  ]
+ },
+ "fregueses": 95,
+ "equipe": [
+  [
+   "dono",
+   1,
+   6.5,
+   20
+  ],
+  [
+   "ajudante",
+   1,
+   8,
+   17
+  ]
+ ],
+ "cofre": null,
+ "sangria": 0,
+ "camera": 1,
+ "botao": 0,
+ "cabe": 8,
+ "vivo": 0.35,
+ "troco": 90,
+ "vende": [
+  "banana_duzia",
+  "tomate_kg",
+  "batata_kg",
+  "cebola_kg",
+  "ovos_duzia",
+  "alho_kg",
+  "cerveja_lata",
+  "refrigerante_lata",
+  "agua_500"
+ ],
+ "habitues": [
+  {
+   "quem": "Dona Cida, escolhe tomate um por um",
+   "hora": 8.4,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "tomate_kg"
+   ],
+   "fica": 16,
+   "faz": "escolhe"
+  }
+ ]
+}

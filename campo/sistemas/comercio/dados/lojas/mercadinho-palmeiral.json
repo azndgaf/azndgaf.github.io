@@ -1,0 +1,11 @@
+{
+ "id": "mercadinho-palmeiral",
+ "nome": "Mercadinho do Palmeiral",
+ "ramo": "mercado",
+ "bairro": "periferia",
+ "onde": "entrada do Palmeiral",
+ "dono": "Seu Bené",
+ "detalhe": "O freezer de sorvete é a sala de visita da rua.",
+ "nivel": -1,
+ "vivo": 0.35
+}

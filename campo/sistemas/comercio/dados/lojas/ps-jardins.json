@@ -1,0 +1,10 @@
+{
+ "id": "ps-jardins",
+ "nome": "Hospital Jardim Europa",
+ "ramo": "pronto_socorro",
+ "bairro": "Jardins",
+ "onde": "Jardins",
+ "dono": "particular",
+ "detalhe": "Tem piano, e ninguém toca.",
+ "nome_provisorio": true
+}

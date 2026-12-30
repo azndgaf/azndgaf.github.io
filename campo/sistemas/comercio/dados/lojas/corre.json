@@ -1,0 +1,15 @@
+{
+ "id": "corre",
+ "nome": "Corre",
+ "ramo": "roupa",
+ "bairro": "Paulista",
+ "onde": "Paulista",
+ "dono": "rede",
+ "detalhe": "Fila de lançamento vira acampamento.",
+ "rede": true,
+ "vende": [
+  "tenis_casual",
+  "tenis_corrida",
+  "camisa_time"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "id": "zorra",
+ "nome": "Zorra",
+ "ramo": "roupa",
+ "bairro": "Paulista",
+ "onde": "Paulista",
+ "dono": "rede",
+ "detalhe": "A música é mais cara que a roupa.",
+ "rede": true
+}

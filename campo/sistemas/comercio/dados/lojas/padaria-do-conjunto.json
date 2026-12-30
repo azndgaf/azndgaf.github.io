@@ -1,0 +1,32 @@
+{
+ "id": "padaria-do-conjunto",
+ "nome": "Padaria do Conjunto",
+ "ramo": "padaria",
+ "bairro": "periferia",
+ "onde": "perto do Palmeiral",
+ "dono": "Dona Marlene",
+ "detalhe": "Fiado só até sexta, e a lista fica virada para a parede.",
+ "nivel": -1,
+ "fregueses": 240,
+ "vivo": 0.35,
+ "nome_provisorio": true,
+ "habitues": [
+  {
+   "quem": "turma da obra",
+   "hora": 6,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "pingado",
+    "mortadela"
+   ],
+   "fica": 18,
+   "faz": "conversa"
+  }
+ ]
+}

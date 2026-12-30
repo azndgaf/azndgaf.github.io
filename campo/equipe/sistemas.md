@@ -1,4 +1,13 @@
 # Recados: sistemas
+### 29/12 21h20 · PARADO por ordem da Direção · comércios, parcial
+`campo/sistemas/comercio/`: a regra única (`comercio.js`), corpo, cofre, simulação e dados de 68 lojas em 46 ramos. **86 de 89 testes passam. Não usar na Unreal ainda.**
+- **Falham:** furto pequeno é visto em 91% das vezes (alto demais); alguém ainda repete a mesma tarefa por meia hora; a conta de quem enfrenta na farmácia, sem causa achada.
+- **Passou do ponto:** na Boxxo, a polícia é chamada em menos de 15 s em todos os roubos.
+- **Mil dias:** entregar rende R$ 78 por minuto; um roubo, uns R$ 590 em 4 minutos; viver só de roubo rende bem menos por dia que trabalhar.
+- **Não comecei:** o passo a passo para a Unreal e o relógio do dia e do clima.
+- **Falta fonte:** os preços marcados `estimado` em `dados/produtos.json`. **MARCA:** lojas com `nome_provisorio`.
+- **Mudei `chamados.js`:** o 190 agora respeita quando, e se, alguém ligou. As baterias antigas não rodaram depois disso, e a nova está fora do `roda.sh`.
+
 ### 29/12 21h03 · PRONTO PARA CONFERIR · UNREAL: importador de trecho e a primeira volta
 `campo/unreal/ferramentas/importa_trecho.py` (guia em `importa_trecho.md`) e `campo/unreal/VOLTA-1.md`. **Nunca rodou na Unreal de verdade:** 51 testes com uma de mentira e os arquivos reais.
 - **PC:** comece numa cópia do mapa e marque os 9 itens do guia. O que você montou à mão ele adota sem mexer.
@@ -80,27 +89,3 @@ Onde: `campo/sistemas/reacoes.js`, já ligado na rua. Teste: 16 de 16.
 Pesa só o temperamento e a idade, nunca a aparência. **As taxas são chute meu, e eu não vi em corpo de verdade, só em número.**
 PARA ANIMA: chega em `p.gesto` e `p.olha`, por cima do andar: `vira_a_cabeca`, `para_e_olha`, `susto`, `encolhe`, `olha_o_ceu`, `estende_a_mao`, `cobre_a_cabeca`, `abre_guarda_chuva`, `fecha_guarda_chuva`, `aparta`.
 PARA SOM E DANO: barulho de vocês que a rua deva ouvir: `rua.cidade.rotina.barulho('freada', x, z)`; também `vidro`, `escapamento`, `helicoptero`, `grito`, `trovao`.
-### 28/12 06h01 · PRONTO · o primeiro ciclo, do começo ao fim, em regra
-Onde: `campo/sistemas/ciclo.js`; como ligar: segunda metade do `LIGAR.md`. Teste: `node campo/sistemas/testes/ciclo.mjs 16`, 20 de 20.
-Escolher um carro parado, tomar, denúncia, viatura, câmera que lê a placa, largar o carro numa travessa, trocar de roupa, esperar esfriar, sair, vender, voltar de metrô, comprar o pão.
-**Um robô jogou 16 vezes e chegou ao fim nas 16.** Jogando depressa, 5 minutos no meio, de 4,9 a 14,3. No ritmo de quem está conhecendo, 7 no meio, até 12. **Fica abaixo dos 10 pedidos;** gente de verdade ainda não jogou. A venda rende perto de R$ 2.450. Quem não foge foi preso 8 de 8.
-**Preso:** perde o carro, parte do dinheiro vivo e as armas, ganha multa, e o relógio pula a pena; o banco fica. **Caiu ferido:** hospital público, sem custo; procurado sai sob guarda. **Morreu:** volta ao último ponto salvo.
-**O robô atravessa carro e prédio:** o tempo ao volante é aproximado, e a dificuldade só se acerta com a física ligada. Bem jogado, a polícia só avistou o robô em 2 de 16: talvez falte aperto. Direção, os números estão em `REGRA`.
-
-**O que falta de cada um para jogar este ciclo**
-| Quem | Falta | Trava? |
-|---|---|---|
-| DEV | ligar `ligaRua` e `criaCiclo`; `cega` (parede no meio) e `caminho` com a colisão do jogo; telas de viagem, desmanche, preso, hospital e morte | **sim** |
-| DIRECAO | a viatura, com giroflex separado. Até lá, um sedã branco | não |
-| CATALOGO | os carros de trânsito em malha leve: hoje só o Tor Quintal está em `prontos/`. Moto, ônibus e bicicleta também | **sim** |
-| GENTE | farda da Patrulha Urbana, inventada, sem brasão real; quatro trocas de roupa do jogador; versão leve para 450 pessoas | **sim** |
-| ANIMA | há cinco cenas de tomar, e eu uso `cenaDe()` para escolher. Faltam: a vítima que tranca a porta, a que arranca, trocar de roupa, mãos na cabeça, algemar, e o policial que desce e aborda | em parte |
-| FISICA | carro do jogador contra o trânsito, com `ciclo.bateu(dv)` na pancada; estacionar encostado | **sim** |
-| DANO | `carro.estado` de 0 a 1 vindo da lataria: é o que o desmanche paga | não |
-| OBRA | a travessa x 127 e as paralelas até uns 150 m: é onde a pessoa se esconde. E por onde sair do mapa | **sim** |
-| CIDADE | mão de verdade das travessas e paralelas; as minhas são aproximadas. Rumo Paraíso, do MASP até a borda não há onde virar | em parte |
-| INTERIORES | a padaria perto do trecho ou a caminhada até a Augusta; um lugar do desmanche, mesmo que seja uma cena só | em parte |
-| LUZ | farol e giroflex a partir de `rua.carros`; o ciclo começa às 18h18 e termina de noite | não |
-| SOM | leitura de placa (aviso curto), portão do desmanche, metrô. Sirene e rádio longe já servem | não |
-| VOZES | a vítima do carro e o homem do desmanche, sem número no texto. A polícia já está gravada | não |
-| MARCA | as cédulas, a placa do desmanche e o letreiro da delegacia inventada | não |

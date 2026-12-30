@@ -1,0 +1,26 @@
+{
+ "id": "bar-quixada",
+ "nome": "Bar Quixadá",
+ "ramo": "boteco",
+ "bairro": "Augusta",
+ "onde": "Augusta, descendo",
+ "dono": "Dona Raimunda",
+ "detalhe": "A carne de sol é quinta, e quinta tem fila.",
+ "habitues": [
+  {
+   "quem": "músicos antes do show",
+   "hora": 20,
+   "dias": [
+    4,
+    5,
+    6
+   ],
+   "compra": [
+    "cerveja_600",
+    "torresmo"
+   ],
+   "fica": 80,
+   "faz": "conversa"
+  }
+ ]
+}

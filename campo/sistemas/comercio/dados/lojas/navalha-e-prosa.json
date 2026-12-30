@@ -1,0 +1,23 @@
+{
+ "id": "navalha-e-prosa",
+ "nome": "Navalha & Prosa",
+ "ramo": "barbearia",
+ "bairro": "Augusta",
+ "onde": "Augusta",
+ "dono": "Seu Dirceu",
+ "detalhe": "Cadeira de 1958. Ele não corta em dia de jogo do Cortinas.",
+ "habitues": [
+  {
+   "quem": "freguês de toda sexta",
+   "hora": 18,
+   "dias": [
+    5
+   ],
+   "compra": [
+    "barba"
+   ],
+   "fica": 40,
+   "faz": "conversa"
+  }
+ ]
+}

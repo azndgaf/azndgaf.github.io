@@ -1,0 +1,18 @@
+{
+ "id": "restaurante-virado",
+ "nome": "Restaurante Virado",
+ "ramo": "restaurante",
+ "bairro": "Augusta",
+ "onde": "Augusta",
+ "dono": "Dona Célia",
+ "detalhe": "Segunda é virado, e segunda acaba às 13h.",
+ "nivel": -1,
+ "vende": [
+  "prato_feito",
+  "executivo_frango",
+  "suco_laranja",
+  "refrigerante_lata",
+  "agua_500"
+ ],
+ "vivo": 0.25
+}

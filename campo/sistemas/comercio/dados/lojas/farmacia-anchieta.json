@@ -1,0 +1,54 @@
+{
+ "id": "farmacia-anchieta",
+ "nome": "Farmácia Anchieta",
+ "ramo": "farmacia",
+ "bairro": "Paulista",
+ "onde": "esquina da Augusta com a Paulista",
+ "dono": "Dona Ivete, 61, farmacêutica",
+ "detalhe": "A balança antiga da entrada ainda funciona, e ela não cobra.",
+ "habitues": [
+  {
+   "quem": "senhor do 82, pressão às sextas",
+   "hora": 9.2,
+   "dias": [
+    5
+   ],
+   "compra": [
+    "tira_zica"
+   ],
+   "fica": 18,
+   "faz": "conversa"
+  },
+  {
+   "quem": "entregador que troca o curativo do joelho",
+   "hora": 14.5,
+   "dias": [
+    1,
+    3,
+    5
+   ],
+   "compra": [
+    "curativo",
+    "isotonico"
+   ],
+   "fica": 6,
+   "faz": "celular"
+  },
+  {
+   "quem": "enfermeira que sai do plantão",
+   "hora": 7.4,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "vitamina"
+   ],
+   "fica": 7,
+   "faz": "escolhe"
+  }
+ ]
+}

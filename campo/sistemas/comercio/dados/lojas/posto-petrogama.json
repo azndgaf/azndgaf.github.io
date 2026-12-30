@@ -1,0 +1,29 @@
+{
+ "id": "posto-petrogama",
+ "nome": "Posto Petrogama",
+ "ramo": "posto",
+ "bairro": "Augusta",
+ "onde": "rua Augusta, esquina de baixo",
+ "dono": "gerente Wagner",
+ "detalhe": "Às 4h, taxista, balada e padeiro na mesma mesa.",
+ "habitues": [
+  {
+   "quem": "taxistas da madrugada",
+   "hora": 3.6,
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "compra": [
+    "cafe_expresso"
+   ],
+   "fica": 25,
+   "faz": "conversa"
+  }
+ ]
+}

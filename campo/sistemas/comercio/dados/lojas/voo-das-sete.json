@@ -1,0 +1,45 @@
+{
+ "id": "voo-das-sete",
+ "nome": "Voo das Sete",
+ "ramo": "tabacaria",
+ "bairro": "Jardins",
+ "onde": "Jardins, lista na porta",
+ "dono": "dois sócios que não se falam",
+ "detalhe": "Uma poltrona por pessoa, como na primeira classe.",
+ "nome_provisorio": true,
+ "nivel": 1,
+ "fregueses": 45,
+ "vivo": 0.05,
+ "bolso_rico": true,
+ "equipe": [
+  [
+   "gerente",
+   1,
+   17,
+   26
+  ],
+  [
+   "atendente",
+   3,
+   17,
+   26
+  ],
+  [
+   "seguranca",
+   2,
+   18,
+   26
+  ]
+ ],
+ "horas": {
+  "util": [
+   18,
+   26
+  ],
+  "sab": [
+   18,
+   28
+  ],
+  "dom": null
+ }
+}

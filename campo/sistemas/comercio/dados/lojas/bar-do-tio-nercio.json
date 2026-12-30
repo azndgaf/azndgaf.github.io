@@ -1,0 +1,61 @@
+{
+ "id": "bar-do-tio-nercio",
+ "nome": "Bar do Tio Nércio",
+ "ramo": "boteco",
+ "bairro": "Augusta",
+ "onde": "Augusta, uns 130 m abaixo da Paulista",
+ "dono": "Tio Nércio, 67",
+ "detalhe": "O dinheiro fica na caixa de sapato embaixo da pia. Todo mundo sabe.",
+ "caixa": "caixa de sapato",
+ "habitues": [
+  {
+   "quem": "a mesa da sinuca",
+   "hora": 19,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "cerveja_600",
+    "cerveja_600",
+    "ficha_sinuca"
+   ],
+   "fica": 140,
+   "faz": "sinuca"
+  },
+  {
+   "quem": "advogado sem escritório",
+   "hora": 12.2,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "prato_feito",
+    "pinga"
+   ],
+   "fica": 50,
+   "faz": "jornal"
+  },
+  {
+   "quem": "senhora do bingo",
+   "hora": 17,
+   "dias": [
+    3,
+    5
+   ],
+   "compra": [
+    "cerveja_escura",
+    "torresmo"
+   ],
+   "fica": 70,
+   "faz": "conversa"
+  }
+ ]
+}

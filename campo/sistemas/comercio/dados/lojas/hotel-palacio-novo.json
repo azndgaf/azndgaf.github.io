@@ -1,0 +1,57 @@
+{
+ "id": "hotel-palacio-novo",
+ "nome": "Hotel Palácio Novo",
+ "ramo": "hotel",
+ "bairro": "Augusta",
+ "onde": "ao lado da Quitanda",
+ "dono": "Seu Osvaldo, porteiro da noite há 19 anos",
+ "detalhe": "O rádio na cadeira nunca sai da mesma estação.",
+ "habitues": [
+  {
+   "quem": "vendedor que fica toda terça",
+   "hora": 19.5,
+   "dias": [
+    2
+   ],
+   "compra": [
+    "quarto_noite"
+   ],
+   "fica": 6,
+   "faz": "conversa"
+  }
+ ],
+ "quartos": {
+  "tem": 14,
+  "acontece": [
+   [
+    "vazio",
+    0.42
+   ],
+   [
+    "hospede_dormindo",
+    0.22
+   ],
+   [
+    "briga_de_casal",
+    0.08
+   ],
+   [
+    "encontro",
+    0.1
+   ],
+   [
+    "dinheiro_esquecido",
+    0.05
+   ],
+   [
+    "coisa_escondida",
+    0.05
+   ],
+   [
+    "tv_ligada_ninguem",
+    0.08
+   ]
+  ],
+  "nota": "Quem dorme nunca é alvo. Encontro: só a porta fechada e a voz."
+ }
+}

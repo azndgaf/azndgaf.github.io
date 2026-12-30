@@ -1,0 +1,14 @@
+{
+ "id": "padaria-estrela-do-sul",
+ "nome": "Padaria Estrela do Sul",
+ "ramo": "padaria",
+ "bairro": "Pinheiros",
+ "onde": "esquina de Pinheiros",
+ "dono": "um grupo de investidores",
+ "detalhe": "Tudo novo demais, e a porta dos fundos tem dois fechos.",
+ "nivel": 1,
+ "nome_provisorio": true,
+ "fundos": {
+  "tipo": "sala_vigiada"
+ }
+}

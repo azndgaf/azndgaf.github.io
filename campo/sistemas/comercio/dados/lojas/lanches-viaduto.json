@@ -1,0 +1,30 @@
+{
+ "id": "lanches-viaduto",
+ "nome": "Lanches do Viaduto",
+ "ramo": "lanchonete",
+ "bairro": "centro",
+ "onde": "embaixo do viaduto",
+ "dono": "Seu Geraldo",
+ "detalhe": "O pernil é de anteontem, e é por isso que é bom.",
+ "nome_provisorio": true,
+ "nivel": -1,
+ "habitues": [
+  {
+   "quem": "turma do escritório de contabilidade",
+   "hora": 12.6,
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "compra": [
+    "combo_lanche",
+    "lanche_carne"
+   ],
+   "fica": 35,
+   "faz": "conversa"
+  }
+ ]
+}

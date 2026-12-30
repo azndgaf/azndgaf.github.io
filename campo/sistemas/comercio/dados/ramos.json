@@ -1,0 +1,3209 @@
+{
+ "sobre": "O padrão de cada ramo. Movimento, parte em dinheiro vivo, troco, sangria e reação são ESTIMADOS. horas: hora corrida, 25 é 1h da manhã seguinte. curva: [hora do pico, peso, largura em horas]. vivo: parte das vendas em dinheiro. sangria: quanto pode juntar na gaveta antes de ir para o cofre (0: o dono leva no bolso ao fechar). recolhe: de quantos em quantos dias o cofre esvazia. por_vez: gasto médio em reais, quando não é a soma dos itens. leva: parte de quem entra que compra. roubo: sim, nao (só ambiente), missao, nunca (respeito).",
+ "ramos": {
+  "padaria": {
+   "horas": {
+    "util": [
+     5.5,
+     22
+    ],
+    "sab": [
+     5.5,
+     22
+    ],
+    "dom": [
+     6,
+     20
+    ]
+   },
+   "fregueses": 310,
+   "curva": [
+    [
+     7.4,
+     1,
+     1.1
+    ],
+    [
+     10,
+     0.35,
+     1.2
+    ],
+    [
+     12.6,
+     0.5,
+     1
+    ],
+    [
+     17.8,
+     0.95,
+     1.3
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     6,
+     15
+    ],
+    [
+     "caixa",
+     2,
+     5.5,
+     22
+    ],
+    [
+     "chapeiro",
+     2,
+     5.5,
+     22
+    ],
+    [
+     "atendente",
+     2,
+     5.5,
+     22
+    ],
+    [
+     "padeiro",
+     1,
+     4,
+     12
+    ]
+   ],
+   "cabe": 30,
+   "crianca": 0.12,
+   "aqui": 0.45,
+   "fica": [
+    8,
+    26
+   ],
+   "paga": "depois",
+   "vivo": 0.22,
+   "troco": 160,
+   "sangria": 2400,
+   "cofre": {
+    "nivel": 1,
+    "recolhe": 2
+   },
+   "camera": 2,
+   "botao": 0.3,
+   "rede": false,
+   "vende": [
+    "pao_frances_kg",
+    "pao_na_chapa",
+    "pao_de_queijo",
+    "misto_quente",
+    "americano",
+    "mortadela",
+    "coxinha",
+    "bauru",
+    "cafe_coado",
+    "cafe_expresso",
+    "pingado",
+    "suco_laranja",
+    "refrigerante_lata",
+    "cigarro",
+    "sonho_kg"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "farmacia": {
+   "horas": {
+    "util": [
+     7,
+     23
+    ],
+    "sab": [
+     7,
+     23
+    ],
+    "dom": [
+     8,
+     21
+    ]
+   },
+   "fregueses": 170,
+   "curva": [
+    [
+     9.3,
+     0.6,
+     1.6
+    ],
+    [
+     13,
+     0.5,
+     1.4
+    ],
+    [
+     18.4,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "farmaceutico",
+     1,
+     7,
+     23
+    ],
+    [
+     "caixa",
+     1,
+     7,
+     23
+    ],
+    [
+     "atendente",
+     2,
+     7,
+     23
+    ],
+    [
+     "seguranca",
+     1,
+     18,
+     23
+    ]
+   ],
+   "cabe": 12,
+   "crianca": 0.14,
+   "aqui": 0,
+   "fica": [
+    4,
+    14
+   ],
+   "paga": "antes",
+   "vivo": 0.15,
+   "troco": 150,
+   "sangria": 1300,
+   "cofre": {
+    "nivel": 2,
+    "recolhe": 3
+   },
+   "camera": 4,
+   "botao": 0.8,
+   "rede": false,
+   "vende": [
+    "tira_zica",
+    "curativo",
+    "soro",
+    "vitamina",
+    "isotonico",
+    "agua_500",
+    "creme_dental",
+    "sabonete",
+    "desodorante",
+    "absorvente",
+    "papel_higienico"
+   ],
+   "trancado": {
+    "item": "caneta",
+    "onde": "geladeira dos fundos",
+    "tem": [
+     0,
+     6
+    ],
+    "nivel": 2
+   },
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "mercado": {
+   "horas": {
+    "util": [
+     7,
+     22
+    ],
+    "sab": [
+     7,
+     22
+    ],
+    "dom": [
+     8,
+     18
+    ]
+   },
+   "fregueses": 260,
+   "curva": [
+    [
+     9.5,
+     0.4,
+     1.5
+    ],
+    [
+     12,
+     0.5,
+     1.2
+    ],
+    [
+     18.4,
+     1,
+     1.5
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     7,
+     16
+    ],
+    [
+     "caixa",
+     2,
+     7,
+     22
+    ],
+    [
+     "repositor",
+     2,
+     7,
+     22
+    ]
+   ],
+   "cabe": 20,
+   "crianca": 0.18,
+   "aqui": 0.03,
+   "fica": [
+    5,
+    20
+   ],
+   "paga": "antes",
+   "vivo": 0.2,
+   "troco": 180,
+   "sangria": 1800,
+   "cofre": {
+    "nivel": 1,
+    "recolhe": 2
+   },
+   "camera": 3,
+   "botao": 0.3,
+   "rede": false,
+   "vende": [
+    "arroz_5kg",
+    "feijao_kg",
+    "leite_litro",
+    "ovos_duzia",
+    "banana_duzia",
+    "tomate_kg",
+    "pao_de_forma",
+    "biscoito_recheado",
+    "refrigerante_2l",
+    "refrigerante_lata",
+    "cerveja_lata",
+    "agua_500",
+    "detergente",
+    "papel_higienico",
+    "sabonete"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "conveniencia": {
+   "horas": {
+    "util": [
+     0,
+     24
+    ],
+    "sab": [
+     0,
+     24
+    ],
+    "dom": [
+     0,
+     24
+    ]
+   },
+   "fregueses": 230,
+   "curva": [
+    [
+     8,
+     0.5,
+     1.5
+    ],
+    [
+     13,
+     0.4,
+     1.5
+    ],
+    [
+     19,
+     0.8,
+     2
+    ],
+    [
+     23.5,
+     0.7,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "caixa",
+     2,
+     0,
+     24
+    ],
+    [
+     "repositor",
+     1,
+     8,
+     20
+    ]
+   ],
+   "cabe": 10,
+   "crianca": 0.05,
+   "aqui": 0.2,
+   "fica": [
+    3,
+    10
+   ],
+   "paga": "antes",
+   "vivo": 0.14,
+   "troco": 120,
+   "sangria": 450,
+   "cofre": {
+    "nivel": 2,
+    "recolhe": 3
+   },
+   "camera": 4,
+   "botao": 0.9,
+   "rede": true,
+   "vende": [
+    "energetico_plantao",
+    "energetico_2",
+    "energetico_3",
+    "cerveja_lata",
+    "cerveja_600",
+    "cerveja_artesanal",
+    "lanche_estufa",
+    "refrigerante_lata",
+    "agua_500",
+    "cafe_expresso",
+    "cigarro",
+    "biscoito_recheado",
+    "gelo"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "boteco": {
+   "horas": {
+    "util": [
+     8,
+     25
+    ],
+    "sab": [
+     9,
+     27
+    ],
+    "dom": [
+     10,
+     22
+    ]
+   },
+   "fregueses": 130,
+   "curva": [
+    [
+     12.4,
+     0.6,
+     1
+    ],
+    [
+     18.6,
+     1,
+     1.8
+    ],
+    [
+     22,
+     0.7,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     8,
+     25
+    ],
+    [
+     "cozinheiro",
+     1,
+     10,
+     23
+    ],
+    [
+     "garcom",
+     1,
+     17,
+     25
+    ]
+   ],
+   "cabe": 26,
+   "crianca": 0.02,
+   "aqui": 0.95,
+   "fica": [
+    18,
+    90
+   ],
+   "paga": "depois",
+   "vivo": 0.38,
+   "troco": 90,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "cerveja_600",
+    "cerveja_lata",
+    "cerveja_escura",
+    "pinga",
+    "energetico_plantao",
+    "cigarro",
+    "ovo_colorido",
+    "torresmo",
+    "prato_feito",
+    "refrigerante_lata",
+    "ficha_sinuca"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "bar": {
+   "horas": {
+    "util": [
+     18,
+     27
+    ],
+    "sab": [
+     18,
+     29
+    ],
+    "dom": [
+     17,
+     24
+    ]
+   },
+   "fregueses": 150,
+   "curva": [
+    [
+     20,
+     0.6,
+     1.4
+    ],
+    [
+     23.5,
+     1,
+     1.8
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     18,
+     27
+    ],
+    [
+     "bartender",
+     2,
+     18,
+     27
+    ],
+    [
+     "garcom",
+     2,
+     18,
+     27
+    ],
+    [
+     "seguranca",
+     1,
+     21,
+     27
+    ]
+   ],
+   "cabe": 60,
+   "crianca": 0,
+   "aqui": 1,
+   "fica": [
+    40,
+    150
+   ],
+   "paga": "depois",
+   "vivo": 0.12,
+   "troco": 150,
+   "sangria": 1200,
+   "cofre": {
+    "nivel": 2,
+    "recolhe": 2
+   },
+   "camera": 2,
+   "botao": 0.3,
+   "rede": false,
+   "so_adulto": true,
+   "vende": [
+    "cerveja_artesanal",
+    "cerveja_600",
+    "drinque",
+    "pinga",
+    "agua_500",
+    "torresmo",
+    "energetico_plantao"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "balada": {
+   "horas": {
+    "util": null,
+    "sab": [
+     22,
+     29
+    ],
+    "dom": null
+   },
+   "fregueses": 420,
+   "curva": [
+    [
+     24.5,
+     1,
+     1.4
+    ],
+    [
+     27,
+     0.6,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "gerente",
+     1,
+     21,
+     29
+    ],
+    [
+     "bartender",
+     4,
+     22,
+     29
+    ],
+    [
+     "caixa",
+     2,
+     22,
+     29
+    ],
+    [
+     "seguranca",
+     4,
+     22,
+     29
+    ],
+    [
+     "dj",
+     1,
+     22,
+     29
+    ]
+   ],
+   "cabe": 350,
+   "crianca": 0,
+   "aqui": 1,
+   "fica": [
+    90,
+    260
+   ],
+   "paga": "depois",
+   "vivo": 0.1,
+   "troco": 300,
+   "sangria": 2500,
+   "cofre": {
+    "nivel": 3,
+    "recolhe": 1
+   },
+   "camera": 6,
+   "botao": 0.6,
+   "rede": false,
+   "so_adulto": true,
+   "vende": [
+    "entrada_casa",
+    "drinque",
+    "cerveja_artesanal",
+    "energetico_plantao",
+    "agua_500"
+   ],
+   "dias": [
+    5,
+    6
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "tabacaria": {
+   "horas": {
+    "util": [
+     16,
+     25
+    ],
+    "sab": [
+     15,
+     28
+    ],
+    "dom": [
+     16,
+     24
+    ]
+   },
+   "fregueses": 70,
+   "curva": [
+    [
+     20,
+     0.6,
+     1.8
+    ],
+    [
+     23.5,
+     1,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     16,
+     25
+    ],
+    [
+     "atendente",
+     1,
+     18,
+     25
+    ]
+   ],
+   "cabe": 40,
+   "crianca": 0,
+   "aqui": 0.8,
+   "fica": [
+    40,
+    160
+   ],
+   "paga": "depois",
+   "vivo": 0.3,
+   "troco": 80,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "so_adulto": true,
+   "vende": [
+    "narguile",
+    "seda",
+    "energetico_plantao",
+    "energetico_2",
+    "cigarro",
+    "cerveja_lata",
+    "refrigerante_lata"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "lanchonete": {
+   "horas": {
+    "util": [
+     8,
+     23.5
+    ],
+    "sab": [
+     8,
+     23.5
+    ],
+    "dom": [
+     10,
+     22
+    ]
+   },
+   "fregueses": 190,
+   "curva": [
+    [
+     12.6,
+     1,
+     1
+    ],
+    [
+     16,
+     0.3,
+     1.2
+    ],
+    [
+     20,
+     0.8,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "caixa",
+     1,
+     8,
+     23.5
+    ],
+    [
+     "chapeiro",
+     2,
+     8,
+     23.5
+    ],
+    [
+     "atendente",
+     1,
+     11,
+     22
+    ]
+   ],
+   "cabe": 30,
+   "crianca": 0.14,
+   "aqui": 0.75,
+   "fica": [
+    14,
+    40
+   ],
+   "paga": "antes",
+   "vivo": 0.2,
+   "troco": 140,
+   "sangria": 1300,
+   "cofre": {
+    "nivel": 1,
+    "recolhe": 2
+   },
+   "camera": 2,
+   "botao": 0.3,
+   "rede": false,
+   "vende": [
+    "lanche_carne",
+    "combo_lanche",
+    "coxinha",
+    "misto_quente",
+    "suco_laranja",
+    "refrigerante_lata",
+    "cafe_expresso",
+    "agua_500"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "restaurante": {
+   "horas": {
+    "util": [
+     11.5,
+     23
+    ],
+    "sab": [
+     12,
+     24
+    ],
+    "dom": [
+     12,
+     17
+    ]
+   },
+   "fregueses": 120,
+   "curva": [
+    [
+     12.8,
+     1,
+     0.9
+    ],
+    [
+     20.5,
+     0.9,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     11,
+     23
+    ],
+    [
+     "cozinheiro",
+     2,
+     10,
+     23
+    ],
+    [
+     "garcom",
+     2,
+     11.5,
+     23
+    ],
+    [
+     "caixa",
+     1,
+     11.5,
+     23
+    ]
+   ],
+   "cabe": 60,
+   "crianca": 0.15,
+   "aqui": 1,
+   "fica": [
+    35,
+    90
+   ],
+   "paga": "depois",
+   "vivo": 0.1,
+   "troco": 150,
+   "sangria": 1200,
+   "cofre": {
+    "nivel": 2,
+    "recolhe": 3
+   },
+   "camera": 1,
+   "botao": 0.1,
+   "rede": false,
+   "vende": [
+    "massa_cantina",
+    "executivo_frango",
+    "suco_laranja",
+    "refrigerante_lata",
+    "cerveja_artesanal",
+    "agua_500"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "cafe": {
+   "horas": {
+    "util": [
+     8,
+     20
+    ],
+    "sab": [
+     9,
+     20
+    ],
+    "dom": [
+     10,
+     18
+    ]
+   },
+   "fregueses": 110,
+   "curva": [
+    [
+     9,
+     0.8,
+     1.2
+    ],
+    [
+     15.5,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     8,
+     17
+    ],
+    [
+     "barista",
+     2,
+     8,
+     20
+    ]
+   ],
+   "cabe": 24,
+   "crianca": 0.06,
+   "aqui": 0.8,
+   "fica": [
+    15,
+    70
+   ],
+   "paga": "antes",
+   "vivo": 0.06,
+   "troco": 100,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "cafe_expresso",
+    "cappuccino",
+    "cafe_coado",
+    "brioche",
+    "pao_de_queijo",
+    "suco_laranja",
+    "agua_500"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "hotel": {
+   "horas": {
+    "util": [
+     0,
+     24
+    ],
+    "sab": [
+     0,
+     24
+    ],
+    "dom": [
+     0,
+     24
+    ]
+   },
+   "fregueses": 34,
+   "curva": [
+    [
+     13,
+     0.4,
+     2
+    ],
+    [
+     20,
+     1,
+     3
+    ],
+    [
+     1.5,
+     0.8,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "porteiro",
+     1,
+     0,
+     24
+    ],
+    [
+     "camareira",
+     2,
+     8,
+     17
+    ]
+   ],
+   "cabe": 10,
+   "crianca": 0.01,
+   "aqui": 0,
+   "fica": [
+    4,
+    9
+   ],
+   "paga": "antes",
+   "vivo": 0.45,
+   "troco": 120,
+   "sangria": 1600,
+   "cofre": {
+    "nivel": 1,
+    "recolhe": 2
+   },
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "quarto_hora",
+    "quarto_noite",
+    "agua_500",
+    "cerveja_lata"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "cartas": {
+   "horas": {
+    "util": [
+     11,
+     19
+    ],
+    "sab": [
+     10,
+     19
+    ],
+    "dom": null
+   },
+   "fregueses": 30,
+   "curva": [
+    [
+     13,
+     0.6,
+     1.2
+    ],
+    [
+     17,
+     1,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     11,
+     19
+    ],
+    [
+     "atendente",
+     1,
+     13,
+     19
+    ]
+   ],
+   "cabe": 22,
+   "crianca": 0.3,
+   "aqui": 0.4,
+   "fica": [
+    15,
+    120
+   ],
+   "paga": "antes",
+   "vivo": 0.25,
+   "troco": 80,
+   "sangria": 0,
+   "cofre": {
+    "nivel": 2,
+    "recolhe": 6,
+    "sorte": {
+     "cheio": 0.35,
+     "vale": [
+      900,
+      4200
+     ]
+    }
+   },
+   "camera": 2,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "pacote_carta",
+    "carta_avulsa",
+    "refrigerante_lata"
+   ],
+   "roubo": "sim",
+   "leva": 0.6,
+   "itens_max": 3
+  },
+  "barbearia": {
+   "horas": {
+    "util": [
+     9,
+     20
+    ],
+    "sab": [
+     8,
+     19
+    ],
+    "dom": null
+   },
+   "fregueses": 30,
+   "curva": [
+    [
+     11,
+     0.6,
+     2
+    ],
+    [
+     17.5,
+     1,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     9,
+     20
+    ],
+    [
+     "barbeiro",
+     2,
+     9,
+     20
+    ]
+   ],
+   "cabe": 10,
+   "crianca": 0.12,
+   "aqui": 1,
+   "fica": [
+    30,
+    60
+   ],
+   "paga": "depois",
+   "vivo": 0.3,
+   "troco": 60,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "corte_bairro",
+    "barba"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "salao": {
+   "horas": {
+    "util": [
+     9,
+     20
+    ],
+    "sab": [
+     8,
+     20
+    ],
+    "dom": null
+   },
+   "fregueses": 26,
+   "curva": [
+    [
+     11,
+     0.7,
+     2
+    ],
+    [
+     16.5,
+     1,
+     2.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     9,
+     20
+    ],
+    [
+     "cabeleireiro",
+     3,
+     9,
+     20
+    ],
+    [
+     "caixa",
+     1,
+     9,
+     20
+    ]
+   ],
+   "cabe": 14,
+   "crianca": 0.05,
+   "aqui": 1,
+   "fica": [
+    50,
+    150
+   ],
+   "paga": "depois",
+   "vivo": 0.1,
+   "troco": 100,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "corte_caro",
+    "kit_cabelo",
+    "creme_corpo"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "tatuagem": {
+   "horas": {
+    "util": [
+     12,
+     21
+    ],
+    "sab": [
+     11,
+     21
+    ],
+    "dom": null
+   },
+   "fregueses": 7,
+   "curva": [
+    [
+     14,
+     0.7,
+     2
+    ],
+    [
+     18,
+     1,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     12,
+     21
+    ],
+    [
+     "tatuador",
+     2,
+     13,
+     21
+    ]
+   ],
+   "cabe": 10,
+   "crianca": 0,
+   "aqui": 1,
+   "fica": [
+    70,
+    220
+   ],
+   "paga": "depois",
+   "vivo": 0.25,
+   "troco": 50,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "so_adulto": true,
+   "vende": [
+    "tatuagem"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "posto": {
+   "horas": {
+    "util": [
+     0,
+     24
+    ],
+    "sab": [
+     0,
+     24
+    ],
+    "dom": [
+     0,
+     24
+    ]
+   },
+   "fregueses": 300,
+   "curva": [
+    [
+     7.8,
+     0.8,
+     1.4
+    ],
+    [
+     18.5,
+     1,
+     1.8
+    ],
+    [
+     3,
+     0.25,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "caixa",
+     1,
+     0,
+     24
+    ],
+    [
+     "frentista",
+     3,
+     0,
+     24
+    ],
+    [
+     "gerente",
+     1,
+     8,
+     17
+    ]
+   ],
+   "cabe": 16,
+   "crianca": 0.05,
+   "aqui": 0.15,
+   "fica": [
+    4,
+    12
+   ],
+   "paga": "antes",
+   "vivo": 0.16,
+   "troco": 200,
+   "sangria": 800,
+   "cofre": {
+    "nivel": 3,
+    "recolhe": 1
+   },
+   "camera": 6,
+   "botao": 0.8,
+   "rede": true,
+   "por_vez": 95,
+   "vende": [
+    "gasolina_l",
+    "etanol_l",
+    "energetico_plantao",
+    "lanche_estufa",
+    "cafe_expresso",
+    "agua_500",
+    "cigarro",
+    "cerveja_lata"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "oficina": {
+   "horas": {
+    "util": [
+     8,
+     18
+    ],
+    "sab": [
+     8,
+     13
+    ],
+    "dom": null
+   },
+   "fregueses": 5,
+   "curva": [
+    [
+     9,
+     1,
+     1.6
+    ],
+    [
+     16,
+     0.7,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     8,
+     18
+    ],
+    [
+     "mecanico",
+     2,
+     8,
+     18
+    ]
+   ],
+   "cabe": 8,
+   "crianca": 0.01,
+   "aqui": 0.4,
+   "fica": [
+    12,
+    50
+   ],
+   "paga": "depois",
+   "vivo": 0.3,
+   "troco": 80,
+   "sangria": 0,
+   "cofre": {
+    "nivel": 1,
+    "recolhe": 5
+   },
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "mecanica",
+    "funilaria",
+    "lavagem"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "borracharia": {
+   "horas": {
+    "util": [
+     7,
+     22
+    ],
+    "sab": [
+     7,
+     22
+    ],
+    "dom": [
+     8,
+     14
+    ]
+   },
+   "fregueses": 16,
+   "curva": [
+    [
+     8.5,
+     0.8,
+     2
+    ],
+    [
+     18,
+     1,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     7,
+     22
+    ],
+    [
+     "ajudante",
+     1,
+     8,
+     18
+    ]
+   ],
+   "cabe": 6,
+   "crianca": 0.02,
+   "aqui": 0.6,
+   "fica": [
+    12,
+    40
+   ],
+   "paga": "depois",
+   "vivo": 0.5,
+   "troco": 40,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "roubo": "nao",
+   "vende": [
+    "remendo_pneu",
+    "pneu_novo"
+   ],
+   "leva": 0.94,
+   "itens_max": 1,
+   "por_vez": 70
+  },
+  "desmanche": {
+   "horas": {
+    "util": [
+     9,
+     18
+    ],
+    "sab": [
+     9,
+     14
+    ],
+    "dom": null
+   },
+   "fregueses": 6,
+   "curva": [
+    [
+     11,
+     1,
+     2
+    ],
+    [
+     16,
+     0.8,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     9,
+     18
+    ],
+    [
+     "ajudante",
+     3,
+     9,
+     18
+    ]
+   ],
+   "cabe": 8,
+   "crianca": 0,
+   "aqui": 0,
+   "fica": [
+    15,
+    50
+   ],
+   "paga": "antes",
+   "vivo": 0.8,
+   "troco": 300,
+   "sangria": 0,
+   "cofre": {
+    "nivel": 2,
+    "recolhe": 4
+   },
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "reage_mais": 0.4,
+   "so_adulto": true,
+   "vende": [
+    "peca_usada"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "loterica": {
+   "horas": {
+    "util": [
+     8.5,
+     18
+    ],
+    "sab": [
+     8.5,
+     13
+    ],
+    "dom": null
+   },
+   "fregueses": 240,
+   "curva": [
+    [
+     10,
+     0.9,
+     1.4
+    ],
+    [
+     12.5,
+     1,
+     1.2
+    ],
+    [
+     16.8,
+     0.8,
+     1.2
+    ]
+   ],
+   "equipe": [
+    [
+     "caixa",
+     3,
+     8.5,
+     18
+    ],
+    [
+     "gerente",
+     1,
+     8.5,
+     18
+    ]
+   ],
+   "cabe": 18,
+   "crianca": 0.04,
+   "aqui": 0,
+   "fica": [
+    6,
+    28
+   ],
+   "paga": "antes",
+   "vivo": 0.7,
+   "troco": 400,
+   "sangria": 600,
+   "cofre": {
+    "nivel": 3,
+    "recolhe": 1
+   },
+   "camera": 4,
+   "botao": 0.95,
+   "rede": true,
+   "blindado": true,
+   "por_vez": 22,
+   "vende": [
+    "aposta"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "penhor": {
+   "horas": {
+    "util": [
+     10,
+     18
+    ],
+    "sab": [
+     10,
+     14
+    ],
+    "dom": null
+   },
+   "fregueses": 14,
+   "curva": [
+    [
+     12,
+     0.8,
+     2
+    ],
+    [
+     16,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     10,
+     18
+    ],
+    [
+     "seguranca",
+     1,
+     10,
+     18
+    ]
+   ],
+   "cabe": 6,
+   "crianca": 0.02,
+   "aqui": 0,
+   "fica": [
+    6,
+    20
+   ],
+   "paga": "antes",
+   "vivo": 0.5,
+   "troco": 500,
+   "sangria": 1500,
+   "cofre": {
+    "nivel": 3,
+    "recolhe": 5
+   },
+   "camera": 3,
+   "botao": 0.8,
+   "rede": false,
+   "compra": [
+    "relogio",
+    "corrente",
+    "anel"
+   ],
+   "vende": [
+    "oculos_escuros"
+   ],
+   "roubo": "sim",
+   "leva": 0.7,
+   "itens_max": 1
+  },
+  "celular": {
+   "horas": {
+    "util": [
+     9,
+     19
+    ],
+    "sab": [
+     9,
+     17
+    ],
+    "dom": null
+   },
+   "fregueses": 22,
+   "curva": [
+    [
+     12.5,
+     1,
+     2
+    ],
+    [
+     17.5,
+     0.9,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     9,
+     19
+    ],
+    [
+     "tecnico",
+     1,
+     10,
+     19
+    ]
+   ],
+   "cabe": 6,
+   "crianca": 0.04,
+   "aqui": 0,
+   "fica": [
+    8,
+    30
+   ],
+   "paga": "antes",
+   "vivo": 0.2,
+   "troco": 80,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "compra": [
+    "celular"
+   ],
+   "vende": [
+    "conserto_celular"
+   ],
+   "roubo": "sim",
+   "leva": 0.7,
+   "itens_max": 1
+  },
+  "adega": {
+   "horas": {
+    "util": [
+     14,
+     24
+    ],
+    "sab": [
+     12,
+     27
+    ],
+    "dom": [
+     12,
+     23
+    ]
+   },
+   "fregueses": 120,
+   "curva": [
+    [
+     19,
+     0.7,
+     1.8
+    ],
+    [
+     22.5,
+     1,
+     2
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     14,
+     24
+    ],
+    [
+     "atendente",
+     1,
+     17,
+     24
+    ]
+   ],
+   "cabe": 26,
+   "crianca": 0.02,
+   "aqui": 0.55,
+   "fica": [
+    6,
+    60
+   ],
+   "paga": "antes",
+   "vivo": 0.3,
+   "troco": 100,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "cerveja_lata",
+    "cerveja_600",
+    "gelo",
+    "energetico_2",
+    "cigarro",
+    "refrigerante_2l",
+    "pinga"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "pastelaria": {
+   "horas": {
+    "util": [
+     9,
+     20
+    ],
+    "sab": [
+     9,
+     20
+    ],
+    "dom": [
+     9,
+     15
+    ]
+   },
+   "fregueses": 150,
+   "curva": [
+    [
+     12.4,
+     1,
+     1.2
+    ],
+    [
+     17.5,
+     0.8,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     9,
+     20
+    ],
+    [
+     "cozinheiro",
+     1,
+     9,
+     20
+    ]
+   ],
+   "cabe": 14,
+   "crianca": 0.15,
+   "aqui": 0.8,
+   "fica": [
+    8,
+    22
+   ],
+   "paga": "antes",
+   "vivo": 0.3,
+   "troco": 90,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "pastel",
+    "suco_laranja",
+    "refrigerante_lata"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "dogao": {
+   "horas": {
+    "util": [
+     18,
+     28
+    ],
+    "sab": [
+     18,
+     28
+    ],
+    "dom": [
+     18,
+     25
+    ]
+   },
+   "fregueses": 80,
+   "curva": [
+    [
+     20.5,
+     0.7,
+     1.4
+    ],
+    [
+     25.5,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     18,
+     28
+    ]
+   ],
+   "cabe": 12,
+   "crianca": 0.05,
+   "aqui": 0.9,
+   "fica": [
+    8,
+    20
+   ],
+   "paga": "antes",
+   "vivo": 0.3,
+   "troco": 60,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "dogao",
+    "refrigerante_lata",
+    "agua_500"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "banca": {
+   "horas": {
+    "util": [
+     6,
+     20
+    ],
+    "sab": [
+     6,
+     18
+    ],
+    "dom": [
+     7,
+     13
+    ]
+   },
+   "fregueses": 70,
+   "curva": [
+    [
+     8,
+     1,
+     1.4
+    ],
+    [
+     18,
+     0.7,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     6,
+     20
+    ]
+   ],
+   "cabe": 5,
+   "crianca": 0.12,
+   "aqui": 0,
+   "fica": [
+    2,
+    8
+   ],
+   "paga": "antes",
+   "vivo": 0.35,
+   "troco": 60,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "gibi",
+    "pacote_carta",
+    "agua_500",
+    "cigarro",
+    "refrigerante_lata"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "roupa": {
+   "horas": {
+    "util": [
+     10,
+     20
+    ],
+    "sab": [
+     10,
+     20
+    ],
+    "dom": null
+   },
+   "fregueses": 55,
+   "curva": [
+    [
+     13,
+     0.8,
+     1.4
+    ],
+    [
+     17.5,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "gerente",
+     1,
+     10,
+     19
+    ],
+    [
+     "vendedor",
+     2,
+     10,
+     20
+    ],
+    [
+     "caixa",
+     1,
+     10,
+     20
+    ]
+   ],
+   "cabe": 16,
+   "crianca": 0.08,
+   "aqui": 0,
+   "fica": [
+    8,
+    35
+   ],
+   "paga": "antes",
+   "vivo": 0.06,
+   "troco": 120,
+   "sangria": 400,
+   "cofre": {
+    "nivel": 2,
+    "recolhe": 4
+   },
+   "camera": 3,
+   "botao": 0.5,
+   "alarme": 0.9,
+   "rede": false,
+   "vende": [
+    "camiseta",
+    "calca_jeans",
+    "moletom",
+    "camisa_social",
+    "tenis_casual"
+   ],
+   "roubo": "sim",
+   "leva": 0.35,
+   "itens_max": 1
+  },
+  "brecho": {
+   "horas": {
+    "util": [
+     11,
+     19
+    ],
+    "sab": [
+     11,
+     19
+    ],
+    "dom": null
+   },
+   "fregueses": 24,
+   "curva": [
+    [
+     15,
+     1,
+     2.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     11,
+     19
+    ]
+   ],
+   "cabe": 8,
+   "crianca": 0.05,
+   "aqui": 0,
+   "fica": [
+    8,
+    35
+   ],
+   "paga": "antes",
+   "vivo": 0.2,
+   "troco": 50,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "roupa_usada",
+    "oculos_escuros"
+   ],
+   "roubo": "sim",
+   "leva": 0.45,
+   "itens_max": 1
+  },
+  "discos": {
+   "horas": {
+    "util": [
+     11,
+     19
+    ],
+    "sab": [
+     10,
+     18
+    ],
+    "dom": null
+   },
+   "fregueses": 20,
+   "curva": [
+    [
+     13,
+     0.7,
+     1.6
+    ],
+    [
+     17,
+     1,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     11,
+     19
+    ]
+   ],
+   "cabe": 9,
+   "crianca": 0.03,
+   "aqui": 0,
+   "fica": [
+    10,
+    45
+   ],
+   "paga": "antes",
+   "vivo": 0.2,
+   "troco": 50,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "disco"
+   ],
+   "roubo": "sim",
+   "leva": 0.5,
+   "itens_max": 1
+  },
+  "livraria": {
+   "horas": {
+    "util": [
+     9,
+     19
+    ],
+    "sab": [
+     9,
+     17
+    ],
+    "dom": null
+   },
+   "fregueses": 28,
+   "curva": [
+    [
+     12.5,
+     0.8,
+     1.6
+    ],
+    [
+     17,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     9,
+     19
+    ]
+   ],
+   "cabe": 10,
+   "crianca": 0.12,
+   "aqui": 0,
+   "fica": [
+    8,
+    50
+   ],
+   "paga": "antes",
+   "vivo": 0.2,
+   "troco": 50,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "livro_usado",
+    "gibi"
+   ],
+   "roubo": "sim",
+   "leva": 0.45,
+   "itens_max": 3
+  },
+  "papelaria": {
+   "horas": {
+    "util": [
+     8,
+     19
+    ],
+    "sab": [
+     9,
+     14
+    ],
+    "dom": null
+   },
+   "fregueses": 60,
+   "curva": [
+    [
+     8.5,
+     0.8,
+     1
+    ],
+    [
+     13,
+     1,
+     1.2
+    ],
+    [
+     17.5,
+     0.7,
+     1
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     8,
+     19
+    ],
+    [
+     "atendente",
+     1,
+     8,
+     18
+    ]
+   ],
+   "cabe": 10,
+   "crianca": 0.35,
+   "aqui": 0,
+   "fica": [
+    4,
+    14
+   ],
+   "paga": "antes",
+   "vivo": 0.2,
+   "troco": 80,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "caderno",
+    "pacote_carta"
+   ],
+   "roubo": "sim",
+   "leva": 0.9,
+   "itens_max": 3
+  },
+  "instrumentos": {
+   "horas": {
+    "util": [
+     10,
+     19
+    ],
+    "sab": [
+     10,
+     17
+    ],
+    "dom": null
+   },
+   "fregueses": 12,
+   "curva": [
+    [
+     14,
+     0.8,
+     2
+    ],
+    [
+     17,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     10,
+     19
+    ]
+   ],
+   "cabe": 8,
+   "crianca": 0.06,
+   "aqui": 0,
+   "fica": [
+    10,
+    50
+   ],
+   "paga": "antes",
+   "vivo": 0.1,
+   "troco": 60,
+   "sangria": 0,
+   "cofre": {
+    "nivel": 1,
+    "recolhe": 6
+   },
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "disco"
+   ],
+   "roubo": "sim",
+   "leva": 0.25,
+   "itens_max": 1
+  },
+  "chaveiro": {
+   "horas": {
+    "util": [
+     8,
+     18.5
+    ],
+    "sab": [
+     8,
+     14
+    ],
+    "dom": null
+   },
+   "fregueses": 26,
+   "curva": [
+    [
+     10,
+     0.8,
+     2
+    ],
+    [
+     17,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     8,
+     18.5
+    ]
+   ],
+   "cabe": 4,
+   "crianca": 0.03,
+   "aqui": 0,
+   "fica": [
+    4,
+    12
+   ],
+   "paga": "antes",
+   "vivo": 0.3,
+   "troco": 40,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "chave_copia"
+   ],
+   "por_baixo": [
+    "mixa"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "academia": {
+   "horas": {
+    "util": [
+     6,
+     23
+    ],
+    "sab": [
+     8,
+     16
+    ],
+    "dom": [
+     9,
+     14
+    ]
+   },
+   "fregueses": 190,
+   "curva": [
+    [
+     7,
+     0.9,
+     1.2
+    ],
+    [
+     18.8,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "recepcao",
+     1,
+     6,
+     23
+    ],
+    [
+     "professor",
+     2,
+     6,
+     23
+    ]
+   ],
+   "cabe": 60,
+   "crianca": 0,
+   "aqui": 1,
+   "fica": [
+    45,
+    90
+   ],
+   "paga": "antes",
+   "vivo": 0.03,
+   "troco": 60,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 3,
+   "botao": 0.2,
+   "rede": true,
+   "por_vez": 0,
+   "vende": [
+    "treino_dia",
+    "isotonico",
+    "agua_500"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "floricultura": {
+   "horas": {
+    "util": [
+     0,
+     24
+    ],
+    "sab": [
+     0,
+     24
+    ],
+    "dom": [
+     0,
+     24
+    ]
+   },
+   "fregueses": 30,
+   "curva": [
+    [
+     11,
+     0.7,
+     2.4
+    ],
+    [
+     18.5,
+     1,
+     2
+    ],
+    [
+     23.5,
+     0.4,
+     1.5
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     8,
+     20
+    ],
+    [
+     "atendente",
+     1,
+     0,
+     24
+    ]
+   ],
+   "cabe": 6,
+   "crianca": 0.03,
+   "aqui": 0,
+   "fica": [
+    5,
+    14
+   ],
+   "paga": "antes",
+   "vivo": 0.2,
+   "troco": 70,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "flor"
+   ],
+   "roubo": "sim",
+   "leva": 0.9,
+   "itens_max": 1
+  },
+  "lavanderia": {
+   "horas": {
+    "util": [
+     7,
+     22
+    ],
+    "sab": [
+     7,
+     22
+    ],
+    "dom": [
+     7,
+     22
+    ]
+   },
+   "fregueses": 36,
+   "curva": [
+    [
+     10,
+     0.8,
+     2
+    ],
+    [
+     19,
+     1,
+     1.6
+    ]
+   ],
+   "equipe": [
+    [
+     "atendente",
+     1,
+     7,
+     22
+    ]
+   ],
+   "cabe": 8,
+   "crianca": 0.06,
+   "aqui": 0.6,
+   "fica": [
+    10,
+    45
+   ],
+   "paga": "antes",
+   "vivo": 0.1,
+   "troco": 40,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 2,
+   "botao": 0,
+   "rede": true,
+   "vende": [
+    "roupa_lavada"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "petshop": {
+   "horas": {
+    "util": [
+     9,
+     19
+    ],
+    "sab": [
+     9,
+     17
+    ],
+    "dom": null
+   },
+   "fregueses": 34,
+   "curva": [
+    [
+     11,
+     0.8,
+     1.6
+    ],
+    [
+     17.5,
+     1,
+     1.4
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     9,
+     19
+    ],
+    [
+     "atendente",
+     1,
+     9,
+     18
+    ]
+   ],
+   "cabe": 8,
+   "crianca": 0.16,
+   "aqui": 0,
+   "fica": [
+    6,
+    22
+   ],
+   "paga": "antes",
+   "vivo": 0.12,
+   "troco": 70,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "racao"
+   ],
+   "roubo": "sim",
+   "leva": 0.85,
+   "itens_max": 1
+  },
+  "fliperama": {
+   "horas": {
+    "util": [
+     12,
+     23
+    ],
+    "sab": [
+     12,
+     25
+    ],
+    "dom": [
+     13,
+     22
+    ]
+   },
+   "fregueses": 90,
+   "curva": [
+    [
+     16,
+     0.8,
+     1.8
+    ],
+    [
+     20.5,
+     1,
+     1.8
+    ]
+   ],
+   "equipe": [
+    [
+     "dono",
+     1,
+     12,
+     23
+    ],
+    [
+     "atendente",
+     1,
+     14,
+     23
+    ]
+   ],
+   "cabe": 30,
+   "crianca": 0.3,
+   "aqui": 1,
+   "fica": [
+    20,
+    90
+   ],
+   "paga": "antes",
+   "vivo": 0.4,
+   "troco": 80,
+   "sangria": 600,
+   "cofre": {
+    "nivel": 1,
+    "recolhe": 4
+   },
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "ficha_fliperama",
+    "ficha_sinuca",
+    "refrigerante_lata"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "estacionamento": {
+   "horas": {
+    "util": [
+     6,
+     24
+    ],
+    "sab": [
+     6,
+     24
+    ],
+    "dom": [
+     6,
+     24
+    ]
+   },
+   "fregueses": 80,
+   "curva": [
+    [
+     9,
+     1,
+     1.6
+    ],
+    [
+     19,
+     0.8,
+     1.8
+    ]
+   ],
+   "equipe": [
+    [
+     "atendente",
+     2,
+     6,
+     24
+    ]
+   ],
+   "cabe": 4,
+   "crianca": 0.02,
+   "aqui": 0,
+   "fica": [
+    2,
+    5
+   ],
+   "paga": "depois",
+   "vivo": 0.2,
+   "troco": 80,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 1,
+   "botao": 0,
+   "rede": false,
+   "vende": [
+    "estacionamento_h"
+   ],
+   "roubo": "sim",
+   "leva": 0.94,
+   "itens_max": 1
+  },
+  "feira": {
+   "horas": {
+    "util": null,
+    "sab": null,
+    "dom": [
+     7,
+     14
+    ]
+   },
+   "fregueses": 600,
+   "curva": [
+    [
+     10,
+     1,
+     1.6
+    ],
+    [
+     12.4,
+     0.8,
+     1
+    ]
+   ],
+   "equipe": [
+    [
+     "feirante",
+     8,
+     5,
+     15
+    ]
+   ],
+   "cabe": 90,
+   "crianca": 0.2,
+   "aqui": 0.3,
+   "fica": [
+    8,
+    40
+   ],
+   "paga": "antes",
+   "vivo": 0.4,
+   "troco": 80,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "roubo": "nao",
+   "vende": [
+    "pastel",
+    "tomate_kg",
+    "banana_duzia",
+    "batata_kg",
+    "cebola_kg"
+   ],
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "banco": {
+   "horas": {
+    "util": [
+     10,
+     16
+    ],
+    "sab": null,
+    "dom": null
+   },
+   "fregueses": 160,
+   "curva": [
+    [
+     11,
+     1,
+     1.4
+    ],
+    [
+     14.5,
+     0.8,
+     1.2
+    ]
+   ],
+   "equipe": [
+    [
+     "gerente",
+     2,
+     9,
+     17
+    ],
+    [
+     "caixa",
+     3,
+     10,
+     16
+    ],
+    [
+     "seguranca",
+     2,
+     9,
+     17
+    ]
+   ],
+   "cabe": 40,
+   "crianca": 0.05,
+   "aqui": 0,
+   "fica": [
+    12,
+    50
+   ],
+   "paga": "antes",
+   "vivo": 0,
+   "troco": 0,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 8,
+   "botao": 1,
+   "rede": true,
+   "roubo": "missao",
+   "vende": [],
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "caixa_eletronico": {
+   "horas": {
+    "util": [
+     6,
+     22
+    ],
+    "sab": [
+     6,
+     22
+    ],
+    "dom": [
+     6,
+     22
+    ]
+   },
+   "fregueses": 70,
+   "curva": [
+    [
+     12,
+     1,
+     2
+    ],
+    [
+     18,
+     0.9,
+     2
+    ]
+   ],
+   "equipe": [],
+   "cabe": 3,
+   "crianca": 0.03,
+   "aqui": 0,
+   "fica": [
+    2,
+    4
+   ],
+   "paga": "antes",
+   "vivo": 0,
+   "troco": 0,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 2,
+   "botao": 1,
+   "rede": true,
+   "roubo": "missao",
+   "vende": [],
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "delegacia": {
+   "horas": {
+    "util": [
+     0,
+     24
+    ],
+    "sab": [
+     0,
+     24
+    ],
+    "dom": [
+     0,
+     24
+    ]
+   },
+   "fregueses": 60,
+   "curva": [
+    [
+     11,
+     0.8,
+     3
+    ],
+    [
+     23.5,
+     1,
+     3
+    ]
+   ],
+   "equipe": [
+    [
+     "policial",
+     4,
+     0,
+     24
+    ],
+    [
+     "escrivao",
+     2,
+     0,
+     24
+    ]
+   ],
+   "cabe": 24,
+   "crianca": 0.05,
+   "aqui": 0,
+   "fica": [
+    30,
+    200
+   ],
+   "paga": "antes",
+   "vivo": 0,
+   "troco": 0,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 6,
+   "botao": 1,
+   "rede": true,
+   "roubo": "missao",
+   "vende": [],
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "pronto_socorro": {
+   "horas": {
+    "util": [
+     0,
+     24
+    ],
+    "sab": [
+     0,
+     24
+    ],
+    "dom": [
+     0,
+     24
+    ]
+   },
+   "fregueses": 120,
+   "curva": [
+    [
+     10,
+     1,
+     3
+    ],
+    [
+     20,
+     0.8,
+     3
+    ]
+   ],
+   "equipe": [
+    [
+     "recepcao",
+     2,
+     0,
+     24
+    ],
+    [
+     "enfermeiro",
+     3,
+     0,
+     24
+    ],
+    [
+     "medico",
+     2,
+     0,
+     24
+    ]
+   ],
+   "cabe": 50,
+   "crianca": 0.2,
+   "aqui": 0,
+   "fica": [
+    60,
+    300
+   ],
+   "paga": "antes",
+   "vivo": 0,
+   "troco": 0,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 4,
+   "botao": 1,
+   "rede": true,
+   "roubo": "nunca",
+   "vende": [],
+   "leva": 0.94,
+   "itens_max": 3
+  },
+  "templo": {
+   "horas": {
+    "util": [
+     8,
+     21
+    ],
+    "sab": [
+     8,
+     21
+    ],
+    "dom": [
+     8,
+     21
+    ]
+   },
+   "fregueses": 60,
+   "curva": [
+    [
+     8.5,
+     0.5,
+     1
+    ],
+    [
+     19.5,
+     1,
+     1
+    ]
+   ],
+   "equipe": [
+    [
+     "zelador",
+     1,
+     8,
+     21
+    ]
+   ],
+   "cabe": 120,
+   "crianca": 0.2,
+   "aqui": 0,
+   "fica": [
+    20,
+    90
+   ],
+   "paga": "antes",
+   "vivo": 0,
+   "troco": 0,
+   "sangria": 0,
+   "cofre": null,
+   "camera": 0,
+   "botao": 0,
+   "rede": false,
+   "roubo": "nunca",
+   "vende": [],
+   "leva": 0.94,
+   "itens_max": 3
+  }
+ }
+}
