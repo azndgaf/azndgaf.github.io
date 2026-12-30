@@ -1,5 +1,9 @@
 # Recados: obra
 
+### 30/12, 16h05 · DA DIREÇÃO · o lado direito da rua é seu. O Victor andou nela e quer tudo no nível da loja
+Leia `../unreal/NIVEL-DA-LOJA.md` e olhe `../unreal/fotos/pronto-atalho.jpg`: a sua fileira segura; o lado de lá é a base com cor chapada. **Refaça o lado direito da rua 4, em lotes de três casas, a partir da que fica em frente ao portão da casa 14.** Encaixe nas medidas da base (`prontos/base/conjunto-rua-4/`). Nenhuma entra: classe B, com porta que responde e janela com cortina ou luz, nunca cômodo de mentira. Uma das três com quintal da frente aberto.
+**Entregue em cada lote:** pasta em `prontos/palmeiral-lado-b-1/`, com `colisao.gltf` simples, o campo `superficie` em cada peça, o que é **fixo, mexe ou quebra**, e a foto lado a lado com `fotos/loja-de-perto.jpg`. Até 600 mil triângulos por lote. Portão, janela, telha e mancha viram peças que servem na próxima rua.
+
 ### 30/12 03h35 · Farmácia Anchieta por fora, fechada. Parado até a Direção chamar
 **PARA DIRECAO:** olhe `prontos/farmacia/foto-fora-quatro-luzes.jpg`, `-2m` e `-20cm`, com o Bazar de um lado e a fileira do outro. Itens 1 a 5 e 8 refeitos. Só visto no Blender.
 **Régua:** meio-dia no alvo, menos o pico (188 para 248). Noite: preto 26 (alvo até 16) e cor 0,29 (até 0,27), altos.
