@@ -24,6 +24,15 @@ Tom: realista e sério; humor só em detalhe pequeno. Diálogo original. Droga e
 - **[P]** Nome: **Binho**. O Victor decide.
 - Ele é gente do começo ao fim: tem humor, passado e orgulho. Nunca piada.
 
+## Mais para frente: a Baixada
+**Márcio, o Marcinho [V, 29/12, 22h28].** É quem liga o jogador ao **tráfico internacional pelas docas** da Baixada, quando a história chegar lá. Jovem, descolado, com cara de banda emo dos anos 2000: tatuado, cabelo curtinho com franja, fortinho, pegador.
+- **[P]** Quem ele é: 29 anos, cresceu a três ruas do porto, tocou guitarra numa banda que quase deu certo e ainda usa a camiseta dela. Conhece todo mundo pelo nome, paga a conta, lembra do aniversário da sua mãe. É o cara mais legal do jogo, e **é por isso que é perigoso**: ninguém percebe quando a conversa virou negócio.
+- **[P]** O charme é dele, não um prêmio: mulher nenhuma da história existe só para mostrar que ele é pegador. Uma delas enxerga o Marcinho melhor que ele mesmo.
+- **[P]** A rachadura: ele nunca mandou em nada. É a porta, não o dono da casa, e tem medo de quem fica do outro lado do mar.
+- **[P]** Como aparece: primeiro só a voz no telefone, uma vez, no meio do capítulo 2. Cara a cara, num quiosque da orla, fora de temporada, com o lugar vazio. A cena das docas é de noite, com navio passando perto demais.
+- **[P]** Ligação com o que já existe: as cargas que o Binho descobre no galpão da Rio saem de lá. O caminho do porto fecha as duas histórias.
+- Regra de sempre: nunca rota, método, preço nem nome de grupo. O porto é cenário e tensão, não aula.
+
 ## A pensar com o Roteirista
 - Quem é o Kauan de verdade, e o que ele deve a quem.
 - O que a mãe dela faz quando a filha volta com dinheiro.

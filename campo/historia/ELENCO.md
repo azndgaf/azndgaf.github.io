@@ -10,6 +10,7 @@ Regra do Victor (28/12): **ninguém repete rosto**, fora o Binho, que é a mesma
 | Binho (nome a confirmar) | tem arte: rua, MyFudi e Rio | juntar as três numa prancha só, mostrando a mudança |
 | A mãe dela | só ideia | retrato |
 | O pai | só ideia | silhueta, sem rosto, até a história pedir |
+| **Márcio, o Marcinho** | ideia do Victor (29/12): jovem, descolado, tatuado, franja curta, fortinho, visual emo dos anos 2000. **Rosto inventado, sem lembrar cantor nenhum** | corpo inteiro com as tatuagens, retrato rindo e retrato quando ninguém está olhando |
 | Vizinha do condomínio | falta criar | retrato |
 | Cara do dogão | falta criar | corpo inteiro com o carrinho |
 | Nélson, da quitanda | tem loja, falta corpo | retrato |
