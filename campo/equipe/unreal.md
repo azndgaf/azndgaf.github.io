@@ -2,6 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+### 30/12, 20h16 · ELE 2 e ELE 3, só a cara: `fotos/ele2-ele3-so-a-cara.jpg`
+**Feito:** mapa separado (`Teste_de_pancada`), os dois de camiseta, respirando, piscando fora de compasso e olhando para a câmera (erro do olhar medido: 0,2 a 3 graus). Montados no nível de cinema: o nível "Alta" jogava fora a malha fina do rosto e o poro. Barba não some mais de longe; pelo da mesma cor do cabelo; gola a 0,3–1,3 cm do pescoço em toda a volta.
+**Para o Designer, sem pelo e luz chapada:** `fotos/limpa-ele2.jpg` e `fotos/limpa-ele3.jpg` (frente, esquerda dele, direita dele). Medidas em cm, x para a esquerda dele, y para a frente, z alto:
+ELE 2: olhos x +3,32 e -3,25, y 9,7, z 171,85; ponta do nariz y 13,04, z 167,73; base do nariz z 166,78; lábio de cima z 165,32, de baixo z 163,83; cantos da boca x ±2,5, z 164,4; orelha x 7,46, y 0,94, z 169,17.
+ELE 3: olhos x +3,23 e -3,27, y 8,9, z 165,74; ponta do nariz y 13,27, z 161,92; base do nariz z 160,73; lábio de cima z 159,7, de baixo z 158,13; cantos da boca x ±2,84, z 159; orelha x 8,09, y -0,5, z 163,54. São pontos de osso, não da pele: podem errar uns milímetros.
+**O que me incomoda:** ELE 3 com nariz rosa de borda marcada e sobrancelha ainda clara; têmpora dos dois; pano liso, sem dobra, com sombra riscada na axila do ELE 3; ombro estufado.
+**Não provado:** jogando pelo atalho, quadros e memória deste mapa. Piscada: gravada, ainda não filmada.
+**Agora:** pele nova no braço e na mão, depois as folhas do rosto no ELE 2.
+
 ## 30/12, 19h24: a camiseta do alfaiate está no corpo dele e a barra balança de verdade
 - **Vestida:** gola canelada, costura no ombro, bainha dupla. O pano segue o molde do alfaiate, sem rasgo na gola, na cintura ou na axila. O buraco escuro da manga fechou.
 - **Balança (Chaos Cloth):** manga, axila e peito presos; da barriga para baixo solta aos poucos até a barra. Um limite não deixa o pano entrar no corpo: com vento forte (9 m/s) a calça não fura. A mão passa por cima do pano. Custa 2 ms de conta, fora do desenho.

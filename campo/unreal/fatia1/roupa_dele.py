@@ -1,10 +1,10 @@
 # A roupa do alfaiate (prontos/roupa-alfaiate) no corpo dele. No editor, fora do Play: roupa_dele.tudo(pasta). pasta: cópia de trabalho com os .glb, tex/ e veste_mh2.py (o de roupa-basica)
 # Sai /Game/Moda/Alfaiate/SK_ele_veste2 (calça, camiseta, acabamento, tênis) e a pele sem o que a roupa cobre: SKM_Ele_corpo2. Na manga, na gola e na barra a pele continua 9 cm para dentro, para não haver buraco escuro.
-import importlib, json, struct, sys
+import importlib, json, math, struct, sys
 from collections import defaultdict
 import unreal as X
 E = X.EditorAssetLibrary; GL, GQ, BW, AU, GM, ED = X.GeometryScript_List, X.GeometryScript_MeshQueries, X.GeometryScript_BoneWeights, X.GeometryScript_AssetUtils, X.GeometryScript_Materials, X.GeometryScript_MeshEdits
-D = '/Game/Moda/Alfaiate'; CORPO = '/Game/Protagonistas/Ele/Inteiro/Ele/Body/SKM_Ele_v2_BodyMesh'; TENIS = '/Game/Moda/Basica/ele_tenis'
+D = '/Game/Moda/Alfaiate'; CORPO = '/Game/Protagonistas/Ele/Inteiro/Ele/Body/SKM_Ele_v2_BodyMesh'; TENIS = '/Game/Moda/Basica/ele_tenis'; MAT = D; VESTIDO = '/Game/Protagonistas/Ele/Vestido/SKM_Ele_corpo2'      # para vestir outra pessoa: troque D, CORPO e VESTIDO antes de chamar; MAT fica
 acha = lambda r, T: next(z for z in (r if isinstance(r, tuple) else (r,)) if isinstance(z, T))
 def pontos(d): return [v.to_tuple() for v in GL.convert_vector_list_to_array(acha(GQ.get_all_vertex_positions(d, False), X.GeometryScriptVectorList))]
 def tris(d): return [(t.x, t.y, t.z) for t in GL.convert_triangle_list_to_array(acha(GQ.get_all_triangle_indices(d, False), X.GeometryScriptTriangleList))]
@@ -117,6 +117,26 @@ class Obstaculo:
         t = r.triangle_id; n = s.n.get(t) or s.n.setdefault(t, acha(GQ.get_triangle_face_normal(s.m, t), X.Vector).to_tuple()); q = r.position.to_tuple()
         if s.e and n[0]*(q[0]-s.e[0])+n[1]*(q[1]-s.e[1]) < 0: n = tuple(-x for x in n)
         d = sum((p[k]-q[k])*n[k] for k in range(3)); return [(alvo-d)*x for x in n] if -fundo < d < alvo else None
+GOLA = None                                              # (aperto no lado, aperto na frente e atrás): fecha a gola em volta do pescoço. None = como veio
+BEIRA = []                                               # pontos da gola já no corpo, para o peso dela seguir a pele de baixo
+ROSTO = None                                             # a malha do rosto: no MetaHuman o pescoço e o alto do peito são dela, não do corpo
+def fecha_gola(R, D, T, viz, corpo, O):
+    inf = {str(i.name): i.world_transform.translation.to_tuple() for i in acha(BW.get_all_bones_info(le_sk(corpo)), X.Array)}; px, py, pz = inf['neck_01']; A = defaultdict(int)
+    for t in T:
+        for a, c in ((0, 1), (1, 2), (2, 0)): A[tuple(sorted((t[a], t[c])))] += 1
+    P = [[a+d for a, d in zip(p, e)] for p, e in zip(R, D)]; b = {q for e, n in A.items() if n == 1 for q in e if P[q][2] > pz-12 and abs(P[q][0]-px) < 17}; M = [[0., 0., 0.] for _ in R]; alvo = {}
+    for q in b:
+        x, y, z = P[q]; v = [px+(x-px)*GOLA[0], py+(y-py)*GOLA[1], z]
+        for _ in range(12):                              # desce ou sobe até assentar a 8 mm da pele
+            r = acha(O.S.find_nearest_point_on_mesh(O.m, O.b, X.Vector(*v), O.o), X.GeometryScriptTrianglePoint); n = acha(GQ.get_triangle_face_normal(O.m, r.triangle_id), X.Vector).to_tuple(); c = r.position.to_tuple(); d = sum((v[k]-c[k])*n[k] for k in range(3)); v = [v[k]+n[k]*(.8-d)*(.7 if k == 2 else .25) for k in range(3)]
+        alvo[q] = [v[k]-P[q][k] for k in range(3)]
+    fixo = {q: M[q] for q in range(len(R)) if min((math.dist(P[q], P[k]) for k in b), default=99) > 11}
+    for _ in range(160):
+        N = [[sum(M[z][k] for z in viz[q])/max(1, len(viz[q])) for k in range(3)] for q in range(len(R))]
+        for q, d in alvo.items(): N[q] = d
+        for q in fixo: N[q] = [0., 0., 0.]
+        M = N
+    F = [[a+c for a, c in zip(d, m)] for d, m in zip(D, M)]; BEIRA[:] = [[a+c for a, c in zip(R[q], F[q])] for q in b]; return F, len(b)
 def veste(pasta, calca, alvo=.7):                        # leva a camiseta do corpo de medida para o dele por um campo suave, calculado no molde. A peça bonita segue o molde: gola, bainha e costura ficam como o alfaiate fez
     corpo = E.load_asset(CORPO); R, T, W, _ = do_arquivo('%s/ele_camiseta_molde.glb' % pasta, True); _, _, _, c1 = do_arquivo('%s/ele_camiseta_molde.glb' % pasta); _, _, _, c2 = do_arquivo('%s/_mh_ele_camiseta_molde.glb' % pasta); ir = {}; [ir.setdefault(tuple(round(x, 2) for x in a), b) for a, b in zip(c1, c2)]
     D = [[y-x for x, y in zip(p, ir[tuple(round(c, 2) for c in p)])] for p in R]; viz = [set() for _ in R]; r = {}
@@ -132,6 +152,14 @@ def veste(pasta, calca, alvo=.7):                        # leva a camiseta do co
         if not c: break
         A = alisa(S, viz, 3 if volta < 16 else 1); D = [[d[k]+(s[k]*.6+a[k]*.8 if volta < 20 else s[k]) for k in range(3)] for d, s, a in zip(D, S, A)]
         if volta < 18: D = alisa(D, viz, 1, .3)
+    if GOLA:
+        ap = so(corpo, False)
+        if ROSTO: fc = le_sk(E.load_asset(ROSTO)); z = [p[2] for p in pontos(fc)]; tira(fc, [i for i, t in enumerate(tris(fc)) if any(z[q] > min(z)+16 for q in t)]); ED.append_mesh(ap, fc, X.Transform())
+        D, r['gola'] = fecha_gola(R, D, T, viz, corpo, OA := Obstaculo(ap))
+        for volta in range(8):                           # por último, porque alisar de novo abre a gola. Só tira de dentro da pele, sem mexer na beira
+            S = [[0., 0., 0.] for _ in R]
+            for q, p in enumerate(R): f = None if manga[q] else OA.falta([a+d for a, d in zip(p, D[q])], .5 if volta else .7); S[q] = f or S[q]
+            A = alisa(S, viz, 2); D = [[d[k]+(s[k]*.6+a[k]*.7 if volta < 6 else s[k]) for k in range(3)] for d, s, a in zip(D, S, A)]
     r['dentro'] = r['dentro'][::4]+r['dentro'][-1:]; return R, T, W, D, viz, manga, r
 def segue(R, V, n=4):                                    # cada ponto da peça bonita e os pontos do molde que mandam nele
     g = defaultdict(list); [g[tuple(int(c//4) for c in p)].append(q) for q, p in enumerate(R)]; S = []
@@ -166,6 +194,13 @@ def junta(pasta):
     BW.transfer_bone_weights_from_mesh(pl, mo, X.GeometryScriptTransferBoneWeightsOptions()); im = {str(i.name): i.index for i in acha(BW.get_all_bones_info(mo), X.Array)}; nm = {v: k for k, v in im.items()}; braco = lambda n: n.startswith(('upperarm', 'lowerarm', 'hand')); bruto = le_pesos(mo, nm); vm = {}; [vm.setdefault(max(s)[1], k) for k, s in enumerate(sm)]; P_ = []
     for q, w in enumerate(W):
         c = bruto[vm[q]] if q in vm else bruto[0]; a, A = sum(x for n, x in w.items() if braco(n)), sum(x for n, x in c.items() if braco(n)); lim = A if a > .5 else min(A, a*1.6); N = {n: x for n, x in c.items() if not braco(n)} or {n: x for n, x in w.items() if not braco(n)} or {'spine_05': 1.}; B_ = {n: x for n, x in c.items() if braco(n)}; sn, sb = sum(N.values()) or 1, sum(B_.values()) or 1; d = {n: x/sn*(1-lim) for n, x in N.items()}; [d.__setitem__(n, d.get(n, 0)+x/sb*lim) for n, x in B_.items()]; P_.append(d)
+    if GOLA and ROSTO:                                   # com o braço descendo o ombro baixa: a gola desce junto, pelo peso da pele logo embaixo (que é da malha do rosto)
+        fc = le_sk(E.load_asset(ROSTO)); z = [p[2] for p in pontos(fc)]; tira(fc, [i for i, t in enumerate(tris(fc)) if any(z[q] > min(z)+18 for q in t)]); cp = X.DynamicMesh(); ED.append_mesh(cp, mo, X.Transform()); BW.transfer_bone_weights_from_mesh(fc, cp, X.GeometryScriptTransferBoneWeightsOptions()); lf = le_pesos(cp, {i.index: str(i.name) for i in acha(BW.get_all_bones_info(cp), X.Array)}); mex = 0
+        for q in range(len(P_)):
+            p = [R[q][k]+De[q][k] for k in range(3)]; h = min(math.dist(p, c) for c in BEIRA); u = max(0., min(1., (13-h)/9)); u = u*u*(3-2*u); w = {n: x for n, x in lf[vm[q]].items() if n in im} if q in vm else {}; s = sum(w.values())
+            if u <= 0 or s <= 0: continue
+            mex += 1; e = {n: x*(1-u) for n, x in P_[q].items()}; [e.__setitem__(n, e.get(n, 0)+u*x/s) for n, x in w.items()]; P_[q] = e
+        r['peso da gola'] = mex
     for _ in range(5):
         N = []
         for q, d in enumerate(P_): e = {n: x*.5 for n, x in d.items()}; m = .5/max(1, len(viz[q])); [e.__setitem__(n, e.get(n, 0)+x*m) for z in viz[q] for n, x in P_[z].items()]; N.append(e)
@@ -179,16 +214,16 @@ def junta(pasta):
         N = []
         for q, d in enumerate(wc): e = {n: x*.5 for n, x in d.items()}; m = .5/max(1, len(lig[q])); [e.__setitem__(n, e.get(n, 0)+x*m) for z in lig[q] for n, x in wc[z].items()]; N.append({n: x for n, x in e.items() if x > .001})
         wc = N
-    poe_pesos(mo, 0, mistura(sm), im); r['molde'] = grava(mo, corpo, D+'/SK_camiseta_molde', [('camiseta', D+'/MI_ele_camiseta2')])[0]
+    poe_pesos(mo, 0, mistura(sm), im); r['molde'] = grava(mo, corpo, D+'/SK_camiseta_molde', [('camiseta', MAT+'/MI_ele_camiseta2')])[0]
     # para o Chaos Cloth: o molde em 4 faixas de soltura (vermelho 1 = preso) e a camiseta sozinha
     import veste_mh2 as V; g, b_ = V._le('%s/ele_camiseta_molde.glb' % pasta); q_ = g['meshes'][0]['primitives'][0]['attributes']; cor = V._pega(g, b_, q_['COLOR_0']); mx = max(x[0] for x in cor) or 1; ver = {}; [ver.setdefault(tuple(round(x*100, 1) for x in (v[0], v[2], v[1])), k[0]/mx) for v, k in zip(V._pega(g, b_, q_['POSITION']), cor)]
     red = [w if w is not None else 0. for w in casa_pesos(ver, lm)[0]]; fx = X.DynamicMesh(); ED.append_mesh(fx, mo, X.Transform()); BW.transfer_bone_weights_from_mesh(pl, fx, X.GeometryScriptTransferBoneWeightsOptions()); ids(fx); Pm = pontos(fx); cont = [0]*4; por = getattr(GM, 'set_triangle_material_id', None) or GM.set_triangle_material_i_d
     # manga, axila e peito presos (solta, a axila amassava em volta do braço); da barriga para baixo vai soltando até a barra
     for i, t in enumerate(tris(fx)): s_ = max(red[q] for q in t); c_ = [sum(Pm[q][e] for q in t)/3 for e in range(3)]; mg = any(manga[max(sm[q])[1]] for q in t); k = 0 if mg or s_ > .3 or c_[2] > 117 else 1 if c_[2] > 110 else 2 if c_[2] > 101 else 3; por(fx, i, k, True); cont[k] += 1
-    r['faixas'] = [cont, round(mx, 2), grava(fx, corpo, D+'/SK_camiseta_faixas2', [('faixa%d' % k, D+'/MI_ele_camiseta2') for k in range(4)])[0]]; vi = X.DynamicMesh(); ids(cam); ED.append_mesh(vi, cam, X.Transform()); BW.transfer_bone_weights_from_mesh(pl, vi, X.GeometryScriptTransferBoneWeightsOptions()); poe_pesos(vi, 0, wc, {str(i.name): i.index for i in acha(BW.get_all_bones_info(vi), X.Array)}); r['vista'] = grava(vi, corpo, D+'/SK_camiseta_vista2', [('camiseta', D+'/MI_ele_camiseta2'), ('acabamento', D+'/MI_ele_acabamento')])[0]
+    r['faixas'] = [cont, round(mx, 2), grava(fx, corpo, D+'/SK_camiseta_faixas2', [('faixa%d' % k, MAT+'/MI_ele_camiseta2') for k in range(4)])[0]]; vi = X.DynamicMesh(); ids(cam); ED.append_mesh(vi, cam, X.Transform()); BW.transfer_bone_weights_from_mesh(pl, vi, X.GeometryScriptTransferBoneWeightsOptions()); poe_pesos(vi, 0, wc, {str(i.name): i.index for i in acha(BW.get_all_bones_info(vi), X.Array)}); r['vista'] = grava(vi, corpo, D+'/SK_camiseta_vista2', [('camiseta', MAT+'/MI_ele_camiseta2'), ('acabamento', MAT+'/MI_ele_acabamento')])[0]
     barra = min(p[2] for p in pontos(cam)); Vc = pontos(calca); li = [i for i, t in enumerate(tris(calca)) if all(Vc[q][2] > barra+16 for q in t)]; tira(calca, li); r['barra e escondidos'] = [round(barra, 1), round(max(v[2] for v in Vc), 1), len(li)]; soma = X.DynamicMesh()
     ids(calca); ids(cam); ids(ten); troca(cam, 1, 2); troca(cam, 0, 1); troca(ten, 0, 3); [ED.append_mesh(soma, d, X.Transform()) for d in (calca, cam, ten)]; BW.transfer_bone_weights_from_mesh(pl, soma, X.GeometryScriptTransferBoneWeightsOptions()); ix = {str(i.name): i.index for i in acha(BW.get_all_bones_info(soma), X.Array)}; poe_pesos(soma, len(pontos(calca)), wc, ix)
-    r['salvo'], sk = grava(soma, corpo, D+'/SK_ele_veste2', [('jeans', D+'/MI_ele_jeans'), ('camiseta', D+'/MI_ele_camiseta2'), ('acabamento', D+'/MI_ele_acabamento'), ('tenis', '/Game/Moda/Basica/Pano/MI_ele_tenis')]); r['partes'] = X.get_editor_subsystem(X.SkeletalMeshEditorSubsystem).get_num_sections(sk, 0); return r
+    r['salvo'], sk = grava(soma, corpo, D+'/SK_ele_veste2', [('jeans', MAT+'/MI_ele_jeans'), ('camiseta', MAT+'/MI_ele_camiseta2'), ('acabamento', MAT+'/MI_ele_acabamento'), ('tenis', '/Game/Moda/Basica/Pano/MI_ele_tenis')]); r['partes'] = X.get_editor_subsystem(X.SkeletalMeshEditorSubsystem).get_num_sections(sk, 0); return r
 def grade(P, s):
     g = defaultdict(list); [g[tuple(int(c//s) for c in p)].append(p) for p in P]; return g
 def longe(g, p, s):
@@ -200,17 +235,17 @@ def longe(g, p, s):
                     d = (p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2
                     if d < s*s and (m is None or d < m[0]): m = (d, q)
     return m and m[1]
-def pele(margem=9.):                                     # tira a pele coberta, menos a margem para dentro de cada abertura
+def pele(margem=9., na_gola=None):                                     # tira a pele coberta, menos a margem para dentro de cada abertura
     corpo = E.load_asset(CORPO); mo, _ = le_st(D+'/ele_camiseta_molde'); V = pontos(mo); K = [tuple(round(c, 2) for c in v) for v in V]; A = defaultdict(int)
     for t in tris(mo):
         for a, b in ((0, 1), (1, 2), (2, 0)): A[tuple(sorted((K[t[a]], K[t[b]])))] += 1
-    beira = [p for e, n in A.items() if n == 1 for p in e if p[2] > 105]; gb = grade(beira, margem); gp = grade(V, 9.); c = '/Game/Protagonistas/Ele/Vestido/SKM_Ele_corpo2'; nk = E.load_asset(c) if E.does_asset_exist(c) else E.duplicate_asset(CORPO, c); nk.set_editor_property('materials', corpo.materials); S = X.get_editor_subsystem(X.SkeletalMeshEditorSubsystem); r = dict(beira=len(beira), lods=[])
+    beira = [p for e, n in A.items() if n == 1 for p in e if p[2] > 105]; ng = na_gola or margem; bg = [p for p in beira if abs(p[0]) < 17]; gb = grade([p for p in beira if abs(p[0]) >= 17], margem); gn = grade(bg, ng); gp = grade(V, 9.); c = VESTIDO; nk = E.load_asset(c) if E.does_asset_exist(c) else E.duplicate_asset(CORPO, c); nk.set_editor_property('materials', corpo.materials); S = X.get_editor_subsystem(X.SkeletalMeshEditorSubsystem); r = dict(beira=len(beira), lods=[])
     for l in range(S.get_lod_count(corpo)):
         d = le_sk(corpo, l); P, T = pontos(d), tris(d); inf = {i.index: str(i.name) for i in acha(BW.get_all_bones_info(d), X.Array)}; some = []
         for i, v in enumerate(P):
             w = acha(BW.get_largest_vertex_bone_weight(d, i), X.GeometryScriptBoneWeight); n = inf.get(w.bone_index, '')
             if n.startswith(('thigh', 'calf', 'foot', 'ball', 'pelvis', 'bigtoe', 'indextoe', 'middletoe', 'ringtoe', 'littletoe', 'spine_01', 'spine_02', 'ankle')): some.append(True)
-            elif n.startswith(('spine', 'clavicle', 'upperarm')): some.append(bool(longe(gp, v, 9.)) and not longe(gb, v, margem))
+            elif n.startswith(('spine', 'clavicle', 'upperarm')): some.append(bool(longe(gp, v, 9.)) and not longe(gb, v, margem) and not longe(gn, v, ng))
             else: some.append(False)
         li = [i for i, t in enumerate(T) if some[t[0]] and some[t[1]] and some[t[2]]]; ED.delete_triangles_from_mesh(d, GL.convert_array_to_index_list(li, X.GeometryScriptIndexType.TRIANGLE), False); wl = X.GeometryScriptMeshWriteLOD(); wl.set_editor_property('lod_index', l); AU.copy_mesh_to_skeletal_mesh(d, nk, X.GeometryScriptCopyMeshToAssetOptions(), wl); r['lods'].append([l, len(T), len(li)])
     nk.set_editor_property('never_stream', True); r['salvo'] = E.save_loaded_asset(nk); return r
