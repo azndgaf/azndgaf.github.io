@@ -1,0 +1,443 @@
+{
+ "leia": "metros, eixos da obra (Y para cima), mesma origem do rua.json. no_ar_mm acima de 5 está no ar. Negativo em trechos_novos é encosto de lado, não afundado no chão",
+ "calcada_velha": [
+  {
+   "id": "bicicleta:40",
+   "x_m": 4.52,
+   "z_m": 101,
+   "giro": 179,
+   "no_ar_mm": 191,
+   "enterra_mm": 27
+  },
+  {
+   "id": "bicicleta:41",
+   "x_m": 4.31,
+   "z_m": 111,
+   "giro": 179,
+   "no_ar_mm": 178,
+   "enterra_mm": 12
+  },
+  {
+   "id": "bicicleta:42",
+   "x_m": 3.46,
+   "z_m": 146.5,
+   "giro": 179,
+   "no_ar_mm": 171,
+   "enterra_mm": 6
+  },
+  {
+   "id": "bicicleta:43",
+   "x_m": 5.48,
+   "z_m": 52,
+   "giro": 179,
+   "no_ar_mm": 187,
+   "enterra_mm": 22
+  },
+  {
+   "id": "bicicleta:44",
+   "x_m": -8.18,
+   "z_m": 147.45,
+   "giro": -1,
+   "no_ar_mm": 177,
+   "enterra_mm": 1
+  },
+  {
+   "id": "bicicleta:45",
+   "x_m": -6.9,
+   "z_m": 78.19,
+   "giro": -1,
+   "no_ar_mm": 172,
+   "enterra_mm": 5
+  },
+  {
+   "id": "bicicleta:46",
+   "x_m": -6.41,
+   "z_m": 54.43,
+   "giro": -1,
+   "no_ar_mm": 173,
+   "enterra_mm": 10
+  },
+  {
+   "id": "bicicleta:47",
+   "x_m": -6.65,
+   "z_m": 68,
+   "giro": -1,
+   "no_ar_mm": 176,
+   "enterra_mm": 9
+  },
+  {
+   "id": "bicicleta:48",
+   "x_m": -7.42,
+   "z_m": 108.54,
+   "giro": -1,
+   "no_ar_mm": 168,
+   "enterra_mm": 5
+  },
+  {
+   "id": "bicicleta:49",
+   "x_m": -7.95,
+   "z_m": 132.5,
+   "giro": -1,
+   "no_ar_mm": 167,
+   "enterra_mm": 3
+  },
+  {
+   "id": "cavalete:142",
+   "x_m": 12.29,
+   "z_m": 56.67,
+   "giro": -8.3,
+   "no_ar_mm": 17,
+   "enterra_mm": 10
+  },
+  {
+   "id": "cavalete:143",
+   "x_m": 5.39,
+   "z_m": 74.52,
+   "giro": 7.5,
+   "no_ar_mm": 28,
+   "enterra_mm": 18
+  },
+  {
+   "id": "cavalete:144",
+   "x_m": 4.96,
+   "z_m": 88.74,
+   "giro": -8.7,
+   "no_ar_mm": 34,
+   "enterra_mm": 19
+  },
+  {
+   "id": "cavalete:145",
+   "x_m": 6.07,
+   "z_m": 114.2,
+   "giro": 7.6,
+   "no_ar_mm": 11,
+   "enterra_mm": 15
+  },
+  {
+   "id": "cavalete:146",
+   "x_m": -7.83,
+   "z_m": 76.47,
+   "giro": 171.7,
+   "no_ar_mm": 17,
+   "enterra_mm": 22
+  },
+  {
+   "id": "cavalete:147",
+   "x_m": -8.61,
+   "z_m": 108.88,
+   "giro": 187.7,
+   "no_ar_mm": 14,
+   "enterra_mm": 14
+  },
+  {
+   "id": "cavalete:148",
+   "x_m": -9.6,
+   "z_m": 145.34,
+   "giro": 171.7,
+   "no_ar_mm": 13,
+   "enterra_mm": 10
+  },
+  {
+   "id": "cavalete:149",
+   "x_m": 4.46,
+   "z_m": 169.56,
+   "giro": 6.6,
+   "no_ar_mm": 2,
+   "enterra_mm": 28
+  },
+  {
+   "id": "saco:0",
+   "x_m": -6.63,
+   "z_m": 33.97,
+   "giro": 0,
+   "no_ar_mm": -8,
+   "enterra_mm": 8
+  },
+  {
+   "id": "saco:1",
+   "x_m": -6.52,
+   "z_m": 33.47,
+   "giro": 0,
+   "no_ar_mm": -10,
+   "enterra_mm": 10
+  },
+  {
+   "id": "saco:2",
+   "x_m": -6.64,
+   "z_m": 32.97,
+   "giro": 0,
+   "no_ar_mm": -8,
+   "enterra_mm": 8
+  },
+  {
+   "id": "saco:3",
+   "x_m": 5.52,
+   "z_m": 55.2,
+   "giro": 0,
+   "no_ar_mm": -9,
+   "enterra_mm": 9
+  },
+  {
+   "id": "saco:4",
+   "x_m": 5.55,
+   "z_m": 55.7,
+   "giro": 0,
+   "no_ar_mm": -8,
+   "enterra_mm": 8
+  },
+  {
+   "id": "saco:5",
+   "x_m": 5.67,
+   "z_m": 56.21,
+   "giro": 0,
+   "no_ar_mm": -7,
+   "enterra_mm": 7
+  },
+  {
+   "id": "saco:6",
+   "x_m": 5.49,
+   "z_m": 55.2,
+   "giro": 0,
+   "no_ar_mm": 260,
+   "enterra_mm": 0
+  },
+  {
+   "id": "saco:7",
+   "x_m": 4.83,
+   "z_m": 98.14,
+   "giro": 0,
+   "no_ar_mm": -3,
+   "enterra_mm": 3
+  },
+  {
+   "id": "saco:8",
+   "x_m": 4.76,
+   "z_m": 98.63,
+   "giro": 0,
+   "no_ar_mm": -3,
+   "enterra_mm": 3
+  },
+  {
+   "id": "saco:9",
+   "x_m": 4.77,
+   "z_m": 99.14,
+   "giro": 0,
+   "no_ar_mm": -2,
+   "enterra_mm": 2
+  },
+  {
+   "id": "saco:10",
+   "x_m": 4.69,
+   "z_m": 98.13,
+   "giro": 0,
+   "no_ar_mm": 267,
+   "enterra_mm": 0
+  },
+  {
+   "id": "saco:11",
+   "x_m": 4.67,
+   "z_m": 98.63,
+   "giro": 0,
+   "no_ar_mm": 266,
+   "enterra_mm": 0
+  },
+  {
+   "id": "saco:12",
+   "x_m": 4.46,
+   "z_m": 113.97,
+   "giro": 0,
+   "no_ar_mm": -10,
+   "enterra_mm": 10
+  },
+  {
+   "id": "saco:13",
+   "x_m": 4.45,
+   "z_m": 114.47,
+   "giro": 0,
+   "no_ar_mm": -10,
+   "enterra_mm": 10
+  },
+  {
+   "id": "saco:14",
+   "x_m": 4.5,
+   "z_m": 114.97,
+   "giro": 0,
+   "no_ar_mm": -10,
+   "enterra_mm": 10
+  },
+  {
+   "id": "saco:15",
+   "x_m": 4.32,
+   "z_m": 113.97,
+   "giro": 0,
+   "no_ar_mm": 261,
+   "enterra_mm": 0
+  },
+  {
+   "id": "saco:16",
+   "x_m": -8.28,
+   "z_m": 146.83,
+   "giro": 0,
+   "no_ar_mm": -10,
+   "enterra_mm": 10
+  },
+  {
+   "id": "saco:17",
+   "x_m": -8.43,
+   "z_m": 146.32,
+   "giro": 0,
+   "no_ar_mm": -10,
+   "enterra_mm": 10
+  },
+  {
+   "id": "saco:18",
+   "x_m": -8.38,
+   "z_m": 145.83,
+   "giro": 0,
+   "no_ar_mm": -10,
+   "enterra_mm": 10
+  }
+ ],
+ "trechos_novos": [
+  {
+   "onde": "rua",
+   "id": "balde",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua",
+   "id": "banquinho",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua",
+   "id": "caixa_papelao",
+   "no_ar_mm": -14.9
+  },
+  {
+   "onde": "rua",
+   "id": "cavalete",
+   "no_ar_mm": 0.1
+  },
+  {
+   "onde": "rua",
+   "id": "coco",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua",
+   "id": "copo",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua",
+   "id": "gato",
+   "no_ar_mm": 0.7
+  },
+  {
+   "onde": "rua",
+   "id": "vassoura",
+   "no_ar_mm": -0.6
+  },
+  {
+   "onde": "rua",
+   "id": "saco_de_lixo",
+   "no_ar_mm": 0.0
+  },
+  {
+   "onde": "rua",
+   "id": "saco_de_lixo",
+   "no_ar_mm": -13.3
+  },
+  {
+   "onde": "rua",
+   "id": "saco_de_lixo",
+   "no_ar_mm": -18.5
+  },
+  {
+   "onde": "rua",
+   "id": "Q_caixote",
+   "no_ar_mm": -1.6
+  },
+  {
+   "onde": "rua",
+   "id": "Q_caixote_001",
+   "no_ar_mm": 3.9
+  },
+  {
+   "onde": "rua",
+   "id": "Q_caixote_002",
+   "no_ar_mm": 11.2
+  },
+  {
+   "onde": "rua",
+   "id": "Q_laranja_0",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua",
+   "id": "Q_laranja_0",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua",
+   "id": "Q_tomate_0",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua",
+   "id": "Q_alface_0",
+   "no_ar_mm": -8.1
+  },
+  {
+   "onde": "rua",
+   "id": "Q_mamao_0",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua",
+   "id": "Q_tomate_1",
+   "no_ar_mm": -2.1
+  },
+  {
+   "onde": "rua",
+   "id": "magrela.glb",
+   "no_ar_mm": 4.3
+  },
+  {
+   "onde": "rua-hotel",
+   "id": "cinzeiro",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua-hotel",
+   "id": "guarda_chuva",
+   "no_ar_mm": 0.3
+  },
+  {
+   "onde": "rua-hotel",
+   "id": "mala",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua-hotel",
+   "id": "cadeira",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua-hotel",
+   "id": "Q_radio_001",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua-hotel",
+   "id": "Q_garrafa_termica",
+   "no_ar_mm": 0.2
+  },
+  {
+   "onde": "rua-hotel",
+   "id": "orelhao.glb",
+   "no_ar_mm": -2.0
+  }
+ ]
+}

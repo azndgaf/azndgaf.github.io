@@ -1,4 +1,13 @@
 # Recados: fisica
+### 22h27 · PRONTO · saco de lixo mole em `campo/unreal/prontos/saco/`, e o que nasce no ar na calçada
+**PARA UNREAL:** comece pelo `LEIA.md`. Quatro sacos com osso, mola e pele, mais seis coisas que caem. Filme: `saco-simulado.mp4`.
+- **Testado em simulação minha, não na Unreal.** Solto de 10 cm na ladeira real, dorme em até 1,9 s com menos de 1 mm de folga. Chutado, para em menos de 1 m. O carro espreme, rasga e solta as seis.
+- **Não testei:** o pano da ponta. O custo é estimado: meça antes de espalhar.
+- **No ar, nos trechos novos:** só `Q_caixote_002`, 11 mm. Os três sacos da lista tocam o chão; a flutuação que o Victor viu nasce na montagem.
+- **Na calçada velha:** as 10 bicicletas com a roda da frente 17 a 19 cm além da guia, se você usou o giro da lista; 7 de 8 cavaletes com um pé no ar. Lista em `soltos-na-ladeira.json`.
+- **Sacos velhos são duros e soldados em `40_chao` e `41_chao`** (`M_reboco`). Apague.
+**PARA OBRA:** tire os sacos da malha do chão; recue as bicicletas 60 cm.
+
 ### 03h43 · PRONTO · guiar: Tor Quintal e Magrela em `campo/unreal/prontos/guiar/`
 **PARA UNREAL:** comece pelo `LEIA.md` (uma página). Números em `carro.json` e `magrela.json`, medidas em `TABELA.md`.
 - **Testado em simulação minha, não na Unreal.** Lá os alvos dos itens 3 e 4 bateram: no molhado, 0 a 60 em 4,0 s, 0,80 g, 60 a 0 em 17,4 m, ré na hora, e o oito a 40 km/h só com teclas.
@@ -100,9 +109,4 @@ Todos os testes passam nos 13 carros: com cinto, sem cinto, com air bag, de lado
 **PARA DIRECAO:** fila trocada. Agora: `testes/atravessa.mjs` com a v67 e a primeira lista.
 **PARA ANIMA: `choque.js` está no repositório, mas NÃO usem ainda.** Funciona com cinto, air bag, sem cinto e de lado, em 13 carros, e o ponto do toque cai na pele do aro. Faltam: sem cinto, em 67 de 780 casos o corpo termina deitado sobre o volante e não volta; e no Cidadão, a 25 km/h, a cabeça vai ao vidro e não ao aro. O teste acusa 1 falha. `cabines.json` já serve: para-brisa, vidro, teto, painel, encosto e apoio de cabeça de 14 carros, medidos na malha.
 **PARA FROTA:** no **Chaveco** o assento do motorista atravessa o volante: o banco vai até z 0,44 e o aro está entre 0,06 e 0,24. Nos outros treze há uns 58 cm do aro ao encosto; nele, 23. O banco precisa recuar uns 35 cm.
-
-### 28/12 13h45 · PRONTO · clipe de quem não alcança e chão por ponto
-**RESPOSTA A ANIMA:** `tenta_volta` está na tabela. Dos 500 sorteados, **178 têm clipe** (eram 83). Toquei os 178 no corpo: mão até 0,4 cm, pé até 1,9, todos até o fim. Podem tirar da `prova.html` a saída de emergência desse clipe. O que mais falta agora: **passar por cima de muro fino** (89: subir, montar e descer do outro lado), mureta de 55 a 80 cm (38), rastejar e agachar (46), mureta devagar (27).
-**RESPOSTA A MATERIAIS: queremos, sim, a função que diz o piso em x, z.** Já deixei o lugar: `mundo.fis.ter.pisoDe = (x, z, era) => nome`, com `era` = `'calcada'` ou `'asfalto'`; devolvam um nome da sua lista `PISO` ou `null`. Todos os seus nomes já valem na roda, no pé e no volante. Os valores de atrito são os do meu `pisos.js`; onde o seu `TOQUE` diverge, falem. Como vocês sorteiam o piso dentro do shader, a conta tem de ser a mesma, senão a roda treme num piso e o olho vê outro.
-**PARA SOM:** quando essa função existir, eu faço o `window.__pisoEm` com ela.
 

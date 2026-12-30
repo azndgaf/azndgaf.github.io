@@ -1,0 +1,765 @@
+{
+ "leia": "eixos da Unreal: X frente, Y direita, Z cima; origem no chão. alvo_da_mola é em relação ao miolo e já desconta o peso: não use o centro do osso como alvo",
+ "mercado": {
+  "massa_kg": 1.2,
+  "triangulos": 9768,
+  "caixa_cm": [
+   23.6,
+   21.4,
+   27.1
+  ],
+  "pesos": [
+   {
+    "osso": "miolo",
+    "centro_cm": [
+     0.0,
+     -0.0,
+     8.5
+    ],
+    "raio_cm": 6.72,
+    "massa_kg": 0.408,
+    "mola_N_m": 0.0,
+    "amortece_N_s_m": 0.0,
+    "alvo_da_mola_cm": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   {
+    "osso": "base_1",
+    "centro_cm": [
+     0.0,
+     -6.72,
+     4.7
+    ],
+    "raio_cm": 4.7,
+    "massa_kg": 0.204,
+    "mola_N_m": 113.0,
+    "amortece_N_s_m": 7.2,
+    "alvo_da_mola_cm": [
+     0.0,
+     -6.72,
+     -5.5
+    ]
+   },
+   {
+    "osso": "base_2",
+    "centro_cm": [
+     -5.82,
+     3.36,
+     4.7
+    ],
+    "raio_cm": 4.7,
+    "massa_kg": 0.204,
+    "mola_N_m": 113.0,
+    "amortece_N_s_m": 7.2,
+    "alvo_da_mola_cm": [
+     -5.82,
+     3.36,
+     -5.5
+    ]
+   },
+   {
+    "osso": "base_3",
+    "centro_cm": [
+     5.82,
+     3.36,
+     4.7
+    ],
+    "raio_cm": 4.7,
+    "massa_kg": 0.204,
+    "mola_N_m": 113.0,
+    "amortece_N_s_m": 7.2,
+    "alvo_da_mola_cm": [
+     5.82,
+     3.36,
+     -5.5
+    ]
+   },
+   {
+    "osso": "lado",
+    "centro_cm": [
+     0.0,
+     -0.0,
+     12.24
+    ],
+    "raio_cm": 5.6,
+    "massa_kg": 0.144,
+    "mola_N_m": 184.5,
+    "amortece_N_s_m": 7.73,
+    "alvo_da_mola_cm": [
+     0.0,
+     -0.0,
+     4.51
+    ]
+   },
+   {
+    "osso": "no",
+    "centro_cm": [
+     1.12,
+     0.78,
+     18.86
+    ],
+    "raio_cm": 2.0,
+    "massa_kg": 0.036,
+    "mola_N_m": 58.8,
+    "amortece_N_s_m": 2.18,
+    "alvo_da_mola_cm": [
+     1.12,
+     0.78,
+     10.96
+    ]
+   }
+  ]
+ },
+ "saco30": {
+  "massa_kg": 3.0,
+  "triangulos": 14928,
+  "caixa_cm": [
+   35.3,
+   32.9,
+   39.3
+  ],
+  "pesos": [
+   {
+    "osso": "miolo",
+    "centro_cm": [
+     0.0,
+     -0.0,
+     13.5
+    ],
+    "raio_cm": 9.9,
+    "massa_kg": 1.02,
+    "mola_N_m": 0.0,
+    "amortece_N_s_m": 0.0,
+    "alvo_da_mola_cm": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   {
+    "osso": "base_f",
+    "centro_cm": [
+     9.9,
+     -0.0,
+     6.93
+    ],
+    "raio_cm": 6.93,
+    "massa_kg": 0.375,
+    "mola_N_m": 141.3,
+    "amortece_N_s_m": 10.92,
+    "alvo_da_mola_cm": [
+     9.9,
+     -0.0,
+     -9.17
+    ]
+   },
+   {
+    "osso": "base_t",
+    "centro_cm": [
+     -9.9,
+     -0.0,
+     6.93
+    ],
+    "raio_cm": 6.93,
+    "massa_kg": 0.375,
+    "mola_N_m": 141.3,
+    "amortece_N_s_m": 10.92,
+    "alvo_da_mola_cm": [
+     -9.9,
+     -0.0,
+     -9.17
+    ]
+   },
+   {
+    "osso": "base_e",
+    "centro_cm": [
+     0.0,
+     -9.9,
+     6.93
+    ],
+    "raio_cm": 6.93,
+    "massa_kg": 0.375,
+    "mola_N_m": 141.3,
+    "amortece_N_s_m": 10.92,
+    "alvo_da_mola_cm": [
+     0.0,
+     -9.9,
+     -9.17
+    ]
+   },
+   {
+    "osso": "base_d",
+    "centro_cm": [
+     0.0,
+     9.9,
+     6.93
+    ],
+    "raio_cm": 6.93,
+    "massa_kg": 0.375,
+    "mola_N_m": 141.3,
+    "amortece_N_s_m": 10.92,
+    "alvo_da_mola_cm": [
+     0.0,
+     9.9,
+     -9.17
+    ]
+   },
+   {
+    "osso": "lado_e",
+    "centro_cm": [
+     -3.63,
+     -6.6,
+     17.28
+    ],
+    "raio_cm": 8.25,
+    "massa_kg": 0.21,
+    "mola_N_m": 169.4,
+    "amortece_N_s_m": 8.95,
+    "alvo_da_mola_cm": [
+     -3.63,
+     -6.6,
+     5.0
+    ]
+   },
+   {
+    "osso": "lado_d",
+    "centro_cm": [
+     3.63,
+     6.6,
+     17.28
+    ],
+    "raio_cm": 8.25,
+    "massa_kg": 0.21,
+    "mola_N_m": 169.4,
+    "amortece_N_s_m": 8.95,
+    "alvo_da_mola_cm": [
+     3.63,
+     6.6,
+     5.0
+    ]
+   },
+   {
+    "osso": "no",
+    "centro_cm": [
+     1.65,
+     1.16,
+     30.45
+    ],
+    "raio_cm": 2.8,
+    "massa_kg": 0.06,
+    "mola_N_m": 98.0,
+    "amortece_N_s_m": 3.64,
+    "alvo_da_mola_cm": [
+     1.65,
+     1.16,
+     17.55
+    ]
+   }
+  ]
+ },
+ "saco100": {
+  "massa_kg": 7.0,
+  "triangulos": 20800,
+  "caixa_cm": [
+   45.5,
+   49.1,
+   60.7
+  ],
+  "pesos": [
+   {
+    "osso": "miolo",
+    "centro_cm": [
+     0.0,
+     -0.0,
+     18.48
+    ],
+    "raio_cm": 13.5,
+    "massa_kg": 2.38,
+    "mola_N_m": 0.0,
+    "amortece_N_s_m": 0.0,
+    "alvo_da_mola_cm": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   {
+    "osso": "base_f",
+    "centro_cm": [
+     13.5,
+     -0.0,
+     8.55
+    ],
+    "raio_cm": 8.55,
+    "massa_kg": 0.875,
+    "mola_N_m": 329.8,
+    "amortece_N_s_m": 25.48,
+    "alvo_da_mola_cm": [
+     13.5,
+     -0.0,
+     -12.53
+    ]
+   },
+   {
+    "osso": "base_t",
+    "centro_cm": [
+     -13.5,
+     -0.0,
+     8.55
+    ],
+    "raio_cm": 8.55,
+    "massa_kg": 0.875,
+    "mola_N_m": 329.8,
+    "amortece_N_s_m": 25.48,
+    "alvo_da_mola_cm": [
+     -13.5,
+     -0.0,
+     -12.53
+    ]
+   },
+   {
+    "osso": "base_e",
+    "centro_cm": [
+     0.0,
+     -13.5,
+     8.55
+    ],
+    "raio_cm": 8.55,
+    "massa_kg": 0.875,
+    "mola_N_m": 329.8,
+    "amortece_N_s_m": 25.48,
+    "alvo_da_mola_cm": [
+     0.0,
+     -13.5,
+     -12.53
+    ]
+   },
+   {
+    "osso": "base_d",
+    "centro_cm": [
+     0.0,
+     13.5,
+     8.55
+    ],
+    "raio_cm": 8.55,
+    "massa_kg": 0.875,
+    "mola_N_m": 329.8,
+    "amortece_N_s_m": 25.48,
+    "alvo_da_mola_cm": [
+     0.0,
+     13.5,
+     -12.53
+    ]
+   },
+   {
+    "osso": "lado_e",
+    "centro_cm": [
+     -4.95,
+     -9.0,
+     28.16
+    ],
+    "raio_cm": 11.25,
+    "massa_kg": 0.49,
+    "mola_N_m": 242.5,
+    "amortece_N_s_m": 16.35,
+    "alvo_da_mola_cm": [
+     -4.95,
+     -9.0,
+     11.66
+    ]
+   },
+   {
+    "osso": "lado_d",
+    "centro_cm": [
+     4.95,
+     9.0,
+     28.16
+    ],
+    "raio_cm": 11.25,
+    "massa_kg": 0.49,
+    "mola_N_m": 242.5,
+    "amortece_N_s_m": 16.35,
+    "alvo_da_mola_cm": [
+     4.95,
+     9.0,
+     11.66
+    ]
+   },
+   {
+    "osso": "no",
+    "centro_cm": [
+     2.25,
+     1.58,
+     49.25
+    ],
+    "raio_cm": 2.8,
+    "massa_kg": 0.14,
+    "mola_N_m": 228.7,
+    "amortece_N_s_m": 8.49,
+    "alvo_da_mola_cm": [
+     2.25,
+     1.58,
+     31.37
+    ]
+   }
+  ]
+ },
+ "rasgado": {
+  "massa_kg": 2.2,
+  "triangulos": 14712,
+  "caixa_cm": [
+   35.9,
+   38.6,
+   33.4
+  ],
+  "pesos": [
+   {
+    "osso": "miolo",
+    "centro_cm": [
+     0.0,
+     -0.0,
+     10.75
+    ],
+    "raio_cm": 10.32,
+    "massa_kg": 0.748,
+    "mola_N_m": 0.0,
+    "amortece_N_s_m": 0.0,
+    "alvo_da_mola_cm": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   {
+    "osso": "base_f",
+    "centro_cm": [
+     10.32,
+     -0.0,
+     6.23
+    ],
+    "raio_cm": 6.23,
+    "massa_kg": 0.275,
+    "mola_N_m": 125.3,
+    "amortece_N_s_m": 8.81,
+    "alvo_da_mola_cm": [
+     10.32,
+     -0.0,
+     -6.67
+    ]
+   },
+   {
+    "osso": "base_t",
+    "centro_cm": [
+     -10.32,
+     -0.0,
+     6.23
+    ],
+    "raio_cm": 6.23,
+    "massa_kg": 0.275,
+    "mola_N_m": 125.3,
+    "amortece_N_s_m": 8.81,
+    "alvo_da_mola_cm": [
+     -10.32,
+     -0.0,
+     -6.67
+    ]
+   },
+   {
+    "osso": "base_e",
+    "centro_cm": [
+     0.0,
+     -10.32,
+     6.23
+    ],
+    "raio_cm": 6.23,
+    "massa_kg": 0.275,
+    "mola_N_m": 125.3,
+    "amortece_N_s_m": 8.81,
+    "alvo_da_mola_cm": [
+     0.0,
+     -10.32,
+     -6.67
+    ]
+   },
+   {
+    "osso": "base_d",
+    "centro_cm": [
+     0.0,
+     10.32,
+     6.23
+    ],
+    "raio_cm": 6.23,
+    "massa_kg": 0.275,
+    "mola_N_m": 125.3,
+    "amortece_N_s_m": 8.81,
+    "alvo_da_mola_cm": [
+     0.0,
+     10.32,
+     -6.67
+    ]
+   },
+   {
+    "osso": "lado_e",
+    "centro_cm": [
+     -3.78,
+     -6.88,
+     13.76
+    ],
+    "raio_cm": 8.6,
+    "massa_kg": 0.154,
+    "mola_N_m": 156.0,
+    "amortece_N_s_m": 7.35,
+    "alvo_da_mola_cm": [
+     -3.78,
+     -6.88,
+     3.98
+    ]
+   },
+   {
+    "osso": "lado_d",
+    "centro_cm": [
+     3.78,
+     6.88,
+     13.76
+    ],
+    "raio_cm": 8.6,
+    "massa_kg": 0.154,
+    "mola_N_m": 156.0,
+    "amortece_N_s_m": 7.35,
+    "alvo_da_mola_cm": [
+     3.78,
+     6.88,
+     3.98
+    ]
+   },
+   {
+    "osso": "no",
+    "centro_cm": [
+     1.72,
+     1.2,
+     25.16
+    ],
+    "raio_cm": 2.8,
+    "massa_kg": 0.044,
+    "mola_N_m": 71.9,
+    "amortece_N_s_m": 2.67,
+    "alvo_da_mola_cm": [
+     1.72,
+     1.2,
+     15.01
+    ]
+   }
+  ],
+  "coisas_em_volta": [
+   {
+    "coisa": "caixinha",
+    "dentro": true,
+    "pos_cm": [
+     1.5,
+     8.5,
+     12.5
+    ],
+    "quat_xyzw": [
+     -0.5429,
+     0.245,
+     -0.0038,
+     0.8032
+    ]
+   },
+   {
+    "coisa": "garrafinha",
+    "dentro": true,
+    "pos_cm": [
+     4.5,
+     8.5,
+     6.5
+    ],
+    "quat_xyzw": [
+     -0.5801,
+     0.2802,
+     -0.3327,
+     0.6887
+    ]
+   },
+   {
+    "coisa": "papel",
+    "dentro": true,
+    "pos_cm": [
+     -2.0,
+     8.5,
+     4.5
+    ],
+    "quat_xyzw": [
+     -0.0,
+     0.4794,
+     -0.0,
+     0.8776
+    ]
+   },
+   {
+    "coisa": "copo",
+    "dentro": true,
+    "pos_cm": [
+     -3.5,
+     7.0,
+     10.0
+    ],
+    "quat_xyzw": [
+     -0.3129,
+     0.3243,
+     -0.3698,
+     0.8125
+    ]
+   },
+   {
+    "coisa": "papel",
+    "dentro": true,
+    "pos_cm": [
+     3.0,
+     3.0,
+     16.0
+    ],
+    "quat_xyzw": [
+     -0.7385,
+     0.259,
+     0.4034,
+     0.4742
+    ]
+   },
+   {
+    "coisa": "latinha",
+    "dentro": true,
+    "pos_cm": [
+     0,
+     5.0,
+     5.0
+    ],
+    "quat_xyzw": [
+     -0.3766,
+     0.425,
+     -0.4859,
+     0.6644
+    ]
+   },
+   {
+    "coisa": "casca",
+    "dentro": false,
+    "pos_cm": [
+     -6.0,
+     27.0,
+     3.1
+    ],
+    "quat_xyzw": [
+     -0.0,
+     0.0,
+     -0.2955,
+     0.9553
+    ]
+   },
+   {
+    "coisa": "latinha",
+    "dentro": false,
+    "pos_cm": [
+     9.0,
+     31.0,
+     3.6
+    ],
+    "quat_xyzw": [
+     -0.6851,
+     0.1749,
+     -0.1749,
+     0.6851
+    ]
+   },
+   {
+    "coisa": "copo",
+    "dentro": false,
+    "pos_cm": [
+     -19.0,
+     36.0,
+     2.2
+    ],
+    "quat_xyzw": [
+     -0.3008,
+     0.591,
+     -0.6671,
+     0.3395
+    ]
+   },
+   {
+    "coisa": "papel",
+    "dentro": false,
+    "pos_cm": [
+     17.0,
+     24.0,
+     4.3
+    ],
+    "quat_xyzw": [
+     -0.259,
+     0.7385,
+     0.4034,
+     0.4742
+    ]
+   }
+  ]
+ },
+ "coisas": {
+  "latinha": {
+   "massa_kg": 0.015,
+   "triangulos": 1520,
+   "caixa_cm": [
+    6.8,
+    7.1,
+    12.0
+   ]
+  },
+  "garrafinha": {
+   "massa_kg": 0.018,
+   "triangulos": 1224,
+   "caixa_cm": [
+    6.3,
+    5.1,
+    18.9
+   ]
+  },
+  "copo": {
+   "massa_kg": 0.003,
+   "triangulos": 960,
+   "caixa_cm": [
+    6.5,
+    4.9,
+    7.7
+   ]
+  },
+  "papel": {
+   "massa_kg": 0.006,
+   "triangulos": 5120,
+   "caixa_cm": [
+    8.6,
+    7.8,
+    7.3
+   ]
+  },
+  "caixinha": {
+   "massa_kg": 0.03,
+   "triangulos": 2028,
+   "caixa_cm": [
+    11.5,
+    7.6,
+    16.4
+   ]
+  },
+  "casca": {
+   "massa_kg": 0.045,
+   "triangulos": 3296,
+   "caixa_cm": [
+    20.2,
+    22.0,
+    6.0
+   ]
+  }
+ }
+}
