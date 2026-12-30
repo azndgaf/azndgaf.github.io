@@ -65,3 +65,8 @@ Armas de fogo e de corpo a corpo. Missão em `campo/armas/ARMEIRO.md`.
 **Tiro:** estalo da pistola, soco grave da calibre 12, ferrolho e eco de rua em estéreo. Todos os sons saíam 25 ms atrasados, por um silêncio do mp3; consertado.
 **Armar:** vazia, o ferrolho para em 26 mm e é puxado até 36,6 (eram 2,6 mm de puxada, agora 10,6). Com bala, a conferida abre 14 mm (eram 8): **palavra do Victor vale sobre a tabela B.** Saiu o jeito de soltar só pelo retém, porque não puxava nada. Três sons gravados: corre, bate no fundo, tranca. Atravessar: zero de novo.
 **Designer:** os cinco pontos dele no `app.js` estão aplicados e as peles dele estão na página. Falta passar o cromo e a fita pelo `pinta.py` novo.
+
+### 30/12, 15h45 · V9: a ordem do tiro, pedida pelo Victor · feito
+**Dele:** "tá faltando entender como funciona a pólvora, de onde sai faísca e de onde sai fumaça".
+**Na página, em ordem:** gatilho e clique; 10 ms depois o clarão nasce na boca do cano, com fagulhas; o ferrolho abre e a câmara dá uma brasa rápida; a cápsula sai fumegando; sobra fumaça na janela e um fio que sobe do cano. Melhor de ver em Câmera lenta.
+**Só por fora:** nada de peça interna nem corte da arma. Vale para as outras pistolas. Atravessar: zero.
