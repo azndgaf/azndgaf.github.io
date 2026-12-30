@@ -1,5 +1,8 @@
 # Grajaú: é daqui que a cidade cresce
 
+## 30/12, 01h05: A BIQUEIRA MUDOU DE LUGAR (vale por cima do texto antigo)
+Continua perto, dá para ir a pé em uns cinco minutos, mas entra **umas quadras para dentro da favela inventada**, do outro lado do muro: `biqueira` e `viela_alta` no `conjunto.json`. O caminho é campo, favelinha, viela que sobe, aperta e perde a luz. **Lugar inventado, sem base em ponto real nenhum.** Criança só até a metade da favelinha. No antigo lugar, no fim da favelinha, fica um terreno com horta e galinheiro. **Cidade:** tire a biqueira da base da `favelinha` quando chegar nela, depois do bloco.
+
 ## 30/12, 01h: A FORMA CERTA DOS BLOCOS, conferida pela Direção em foto e de cima. Vale por cima de tudo que veio antes
 Victor: "esses prédios são tudo de escadinha por fora". A Direção foi olhar como é de verdade. **A base de hoje está errada** (prédio sozinho, portinha e escada fechada). O certo:
 
@@ -66,7 +69,7 @@ Pedido do Victor, 29/12, 21h37: "melhorar muito mesmo a qualidade, e acho que co
 - **De cima se vê:** telhado de barro laranja nas casas, cobertura escura nos blocos, **muito verde em volta**: mata fechada dos dois lados da linha e um campo. É um lugar cercado de mato, e isso é bonito.
 - **A avenida passa a oeste, na diagonal, e a estação fica entre ela e o conjunto.** Então a Rua do Conjunto sai da portaria, passa pelos comércios, cruza por cima dos trilhos na porta da estação e chega na Teotônio.
 - 285 casas não são 285 modelos: 14 donos feitos à mão, um conjunto de peças trocáveis (portão, grade, varanda, laje, cor, antena, planta) e regra para nenhuma repetir a menos de dez casas. As da rua dele são as de mão.
-- **Nome, ruas, números e estação são nossos: Conjunto Palmeiral e Estação Palmeiral**, na linha 9. Nada no repositório aponta o lugar que serviu de estudo, porque aqui vai existir uma biqueira e lá mora gente de verdade. Cidade: relevo e avenida pelo GeoSampa, sem etiqueta de endereço.
+- **Nome, ruas, números e estação são nossos: Conjunto Palmeiral e Estação Palmeiral**, na linha 9. Nada no repositório cita lugar real. Cidade: relevo e avenida pelo GeoSampa, sem etiqueta de endereço.
 
 **2. A Rua do Conjunto**, da portaria até a Teotônio, uns 220 metros, com a ponte sobre os trilhos no meio. É **a rua mais viva do jogo**: som saindo de porta, mesa na calçada, moto parada, gente que se cumprimenta.
 | | Entra de verdade, na ordem | Fachada funda, porta que abre depois |

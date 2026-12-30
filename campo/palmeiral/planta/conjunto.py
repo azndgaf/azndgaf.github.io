@@ -71,8 +71,11 @@ for _ in range(26000):
     w,h=random.uniform(4,8),random.uniform(4.5,9); x,y=random.uniform(-40,345),random.uniform(262,462)
     g=rotate(box(x-w/2,y-h/2,x+w/2,y+h/2),random.choice([0,90])+random.gauss(10+x*.05,8))
     if tras.contains(g) and abs((y-386)%26-13+4*math.sin(x/17))>1.6-13+13 and abs((x+y*.4)%38-19)>1.3 and all(g.distance(o)>.3 for o in longe[-1:]+[q for q in longe if abs(q.centroid.x-x)<12 and abs(q.centroid.y-y)<12]): longe.append(g)
+# biqueira: lugar inventado, umas quadras para dentro da favela inventada (Victor, 30/12: perto, da para ir a pe)
+biq=Polygon([(282,388),(308,384),(313,408),(287,411)]); viela_alta=[(284,268),(296,300),(286,326),(302,352),(292,374),(297,386)]
+longe=[g for g in longe if g.distance(biq)>1.5 and g.distance(LineString(viela_alta))>1.2]
 gramado=Polygon([(52,336),(74,334),(150,334),(176,336),(186,374),(40,374)])
-muro=[(22,379),(200,379),(258,316),(268,296)]
+muro=[(22,379),(200,379),(258,316),(268,296)] # termina antes da viela que sobe
 print(len(pB),'blocos B em par',len(pA),'blocos A em par');print(len(longe),'casas atras do muro',len(fav),'casas na favelinha',len(sob),'sobrados',len(bB),'blocos B',len(bA),'blocos A',len(gar),'garagens')
 f,ax=plt.subplots(figsize=(17,14.4),dpi=130); f.patch.set_facecolor('#12151b'); ax.set_facecolor('#12151b')
 def pg(g,**k): ax.add_patch(P(list(g.exterior.coords),closed=True,**k))
@@ -147,10 +150,10 @@ for l in [viela]+atalho: ax.plot(*l.xy,color='#6b5f55',lw=3 if l is viela else 2
 pg(box(246,84,304,136),fc='#31543a',ec='#5b8a66',lw=1.4,zorder=4); pg(box(249,87,301,133),fc='none',ec='#a9cfb1',lw=1,zorder=4.5)
 ax.plot([275,275],[87,133],color='#a9cfb1',lw=1,zorder=4.5); pg(Point(275,110).buffer(6.5),fc='none',ec='#a9cfb1',lw=1,zorder=4.5)
 t(275,110,'CAMPO',fs=13,weight='bold',bbox=bx); t(292,206,'FAVELINHA',fs=12,weight='bold',bbox=bx)
-pg(Polygon([(272,268),(300,264),(306,290),(276,294)]),fc='#6a2f35',ec='#d0636b',lw=1.4,zorder=4); t(289,279,'biqueira',fs=11,c='#ffd0d3',weight='bold')
+ax.plot(*zip(*viela_alta),color='#8a7a6b',lw=2.4,zorder=3); pg(biq,fc='#6a2f35',ec='#d0636b',lw=1.4,zorder=4); t(298,398,'biqueira',fs=11,c='#ffd0d3',weight='bold')
 ax.plot([270,320],[-50,-50],color='#e9edf3',lw=3); t(295,-42,'50 metros',fs=11,bbox=bx)
 ax.set_xlim(-335,340); ax.set_ylim(-75,456); ax.set_aspect('equal'); ax.axis('off')
 t(-322,444,'CONJUNTO PALMEIRAL',fs=17,weight='bold',ha='left',bbox=bx); t(-322,-62,'salmão: escada aberta entre as duas lâminas      cinza: garagem coberta      laranja forte: entra de verdade primeiro',fs=11,ha='left',bbox=bx,c='#f0a58c')
 f.savefig(AQ+'/conjunto.png',bbox_inches='tight',facecolor=f.get_facecolor(),pad_inches=.15)
 r=lambda g:[[round(a,2),round(b,2)] for a,b in list(g.exterior.coords)[:-1]]
-json.dump({'unidade':'m, x leste, y norte','casa_dele':r(dele),'sobrados':[r(g) for g in sob],'blocos_b':[r(g) for g in bB],'blocos_a':[r(g) for g in bA],'garagens':[r(g) for g in gar],'blocos':[{'grupo':n,'cima':r(p['cima']),'baixo':r(p['baixo']),'patio':r(p['patio']),'viela':r(p['viela']) if p['viela'] else None,'garagem':r(p['garagem']),'escadas':[r(e) for e in p['escadas']]} for n,q in(('B',pB),('A',pA)) for p in q],'estradinha':{'linha':terra,'largura':3.4,'piso':'terra batida'},'churrasqueira':r(churras),'ruas':{k:{'linha':l,'largura':w} for k,(l,w) in ruas.items()},'comercios':[{'nome':n.replace('\n',' '),'lado':l,'x':x,'entra':bool(e)} for n,l,x,e in com],'adm':r(adm),'portarias':{'adm':[95,88],'blocos_a':[-11,98],'casas':[205.5,104]},'campo':[246,84,304,136],'favelinha':[r(g) for g in fav],'favela_atras':[r(g) for g in longe],'gramado':r(gramado),'muro':muro,'viela':list(viela.coords),'biqueira':[[272,268],[300,264],[306,290],[276,294]],'avenida':av,'trilho':tr},open(AQ+'/conjunto.json','w'),ensure_ascii=False)
+json.dump({'unidade':'m, x leste, y norte','casa_dele':r(dele),'sobrados':[r(g) for g in sob],'blocos_b':[r(g) for g in bB],'blocos_a':[r(g) for g in bA],'garagens':[r(g) for g in gar],'blocos':[{'grupo':n,'cima':r(p['cima']),'baixo':r(p['baixo']),'patio':r(p['patio']),'viela':r(p['viela']) if p['viela'] else None,'garagem':r(p['garagem']),'escadas':[r(e) for e in p['escadas']]} for n,q in(('B',pB),('A',pA)) for p in q],'estradinha':{'linha':terra,'largura':3.4,'piso':'terra batida'},'churrasqueira':r(churras),'ruas':{k:{'linha':l,'largura':w} for k,(l,w) in ruas.items()},'comercios':[{'nome':n.replace('\n',' '),'lado':l,'x':x,'entra':bool(e)} for n,l,x,e in com],'adm':r(adm),'portarias':{'adm':[95,88],'blocos_a':[-11,98],'casas':[205.5,104]},'campo':[246,84,304,136],'favelinha':[r(g) for g in fav],'favela_atras':[r(g) for g in longe],'gramado':r(gramado),'muro':muro,'viela':list(viela.coords),'viela_alta':viela_alta,'biqueira':r(biq),'avenida':av,'trilho':tr},open(AQ+'/conjunto.json','w'),ensure_ascii=False)
