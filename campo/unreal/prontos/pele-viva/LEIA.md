@@ -55,7 +55,7 @@ O rosto do lote 2 usa a mesma tabela e o mesmo material: só entram mapas novos.
 ## As três voltas
 **Volta 1.** *Crítica:* 1) unha de francesinha, branca e grossa; 2) uma aba solta do lado da unha; 3) veia que acabava de repente no antebraço; 4) sulco da pele raso demais; 5) fundo cinza de estúdio.
 **Volta 2.** Os cinco corrigidos. *Crítica:* 1) sob o poste, laranja e escuro demais; 2) contra o sol, a luz não acendia entre os dedos; 3) manga dura, com um pedaço de corpo sobrando atrás; 4) contorno da unha claro demais na pele escura; 5) grão da foto em xadrez.
-**Volta 3.** Os cinco corrigidos. *Ainda me incomoda:* 1) a pele fina de perto fica um pouco alisada, porque o limpador de grão come o poro; 2) os três braços têm a mesma forma e as mesmas pintas: gente de verdade não; 3) o cotovelo quase não tem dobra; 4) a manga é cano com dobra, não a camiseta simulada; 5) a palma foi feita, mas não fotografada nem criticada.
+**Volta 3.** Os cinco corrigidos. *Ainda me incomoda:* 0) **a unha é o pior pedaço de perto:** rosa igual demais, falta risco ao comprido e variação; 1) a pele fina de perto fica um pouco alisada, porque o limpador de grão come o poro; 2) os três braços têm a mesma forma e as mesmas pintas: gente de verdade não; 3) o cotovelo quase não tem dobra; 4) a manga é cano com dobra, não a camiseta simulada; 5) a palma foi feita, mas não fotografada nem criticada.
 **Não provado:** nada foi aberto na Unreal; quadros por segundo não medidos.
 
 ## Refazer

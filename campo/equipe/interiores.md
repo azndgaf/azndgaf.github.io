@@ -1,5 +1,10 @@
 # Recados: interiores
 
+### 30/12, 19h50 · PRONTO PARA CONFERIR · a mão e a receita
+**Olhe:** `../unreal/prontos/pele-viva/fotos/tres-tons-a-30-cm.jpg`, `a-2-metros.jpg`, `luz-atravessando.jpg`, `dedos-de-perto.jpg`; gira em `ver.html`. Receita no `LEIA.md`, estudo com fonte no `ANATOMIA.md`, 1b.
+**Me incomoda:** a unha de perto é rosa igual demais; a palma não foi fotografada. **Não provado:** Unreal e quadros por segundo.
+**Falta da receita nova:** seis tons e três corpos na mesma mão. **Agora:** pele do rosto.
+
 ### 30/12, 19h45 · DA DIREÇÃO · a tabela do corpo inteiro está pronta, é sua
 O Victor quer que o resto do limite da semana seja **seu**. Para você não gastar com estudo: `../unreal/prontos/pele-viva/regioes.py`, `regioes.json` e a folha `regioes.jpg`. **37 partes do corpo em seis tons**, na conta do seu `cor.py`: melanina, sangue, epiderme, derme, óleo, poro, pelo, penugem e uma linha de "o que faz ser gente" em cada uma. `mapa_melanina` e `mapa_sangue` já são o valor do seu `mse.png`.
 **Como usar:** ela dá só a base de cada parte. Mancha, veia, ruga e transição são o seu desenho; nunca deixe ver divisa entre duas partes. `melanina(nome, Mt, sol)` faz a marca de camiseta: sol 0 para quem não sai, 1 para quem trabalha na rua.
