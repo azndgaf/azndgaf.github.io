@@ -1,0 +1,101 @@
+{
+ "aviso": "desenho e texto nossos; nomes com busca rápida, não é registro de marca",
+ "casas": [
+  {
+   "id": "varzea-preta",
+   "nome": "Várzea Preta",
+   "ramo": "futebol",
+   "desde": "1954",
+   "fonte": "bevan-400",
+   "frase": "Campo torto também é campo.",
+   "hist": "Sapataria de Franca que fazia botina e, no sábado, chuteira para o time da fábrica.",
+   "ideia": "O campo de várzea visto de cima, medido no passo. Nenhum lado é igual.",
+   "cores": {
+    "tinta": "#E9E2CF",
+    "viva": "#8E1F2B",
+    "fundo": "#161616"
+   },
+   "nova": false
+  },
+  {
+   "id": "rua-de-baixo",
+   "nome": "Rua de Baixo",
+   "ramo": "rua",
+   "desde": "2011",
+   "fonte": "archivo-black-400",
+   "frase": "Onde o ônibus dá a volta.",
+   "hist": "Começou estampando o nome da linha que passava na porta. O fiscal comprou duas.",
+   "ideia": "O desenho do itinerário: desce, faz a curva, sobe e para no ponto final.",
+   "cores": {
+    "tinta": "#F2F2EE",
+    "viva": "#E63A2E",
+    "fundo": "#111111"
+   },
+   "nova": false
+  },
+  {
+   "id": "tatame",
+   "nome": "Tatame",
+   "ramo": "chinelo",
+   "desde": "1973",
+   "fonte": "titan-one-400",
+   "frase": "Tira o sapato e entra.",
+   "hist": "Um alfaiate da Liberdade forrou a sola com a esteira que sobrou da reforma do dojô.",
+   "ideia": "Quatro pares de fibra, dois deitados e dois em pé: o trançado da esteira.",
+   "cores": {
+    "tinta": "#1F5A3C",
+    "viva": "#C8862B",
+    "fundo": "#E6DCC3"
+   },
+   "nova": false
+  },
+  {
+   "id": "ladeira",
+   "nome": "Ladeira",
+   "ramo": "corrida",
+   "desde": "1988",
+   "fonte": "kanit-700-italic",
+   "frase": "Descer qualquer um desce.",
+   "hist": "Um carteiro de Perdizes gastava um par por mês e resolveu fazer o próprio.",
+   "ideia": "O sinal de porcentagem da placa de declive, com a barra virada rampa.",
+   "cores": {
+    "tinta": "#17453B",
+    "viva": "#D9502B",
+    "fundo": "#F3E6CF"
+   },
+   "nova": true
+  },
+  {
+   "id": "corrimao",
+   "nome": "Corrimão",
+   "ramo": "skate",
+   "desde": "1999",
+   "fonte": "rubik-mono-one-400",
+   "frase": "O segurança já conhece a gente.",
+   "hist": "Três amigos, uma escadaria no centro e um corrimão que a prefeitura solda todo ano.",
+   "ideia": "O corrimão da escada: reto, desce, reto. Dois postes seguram.",
+   "cores": {
+    "tinta": "#1B1B1D",
+    "viva": "#D8F03A",
+    "fundo": "#B9B4AA"
+   },
+   "nova": true
+  },
+  {
+   "id": "balsa",
+   "nome": "Balsa",
+   "ramo": "surf",
+   "desde": "1981",
+   "fonte": "fraunces-900",
+   "frase": "O mar é logo ali. Tem fila.",
+   "hist": "Feita por quem mora longe da praia e passa o domingo esperando a balsa. Também é o nome da madeira da prancha antiga.",
+   "ideia": "A balsa de carro vista de lado, com as duas rampas levantadas e um passageiro só.",
+   "cores": {
+    "tinta": "#0F4C55",
+    "viva": "#F2B233",
+    "fundo": "#F1E7D3"
+   },
+   "nova": true
+  }
+ ]
+}

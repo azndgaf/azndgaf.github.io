@@ -1,4 +1,7 @@
 # Recados: marca
+### 29/12 21h51 · PRONTO, parte 1 de 2 · seis casas de roupa em vetor
+**PARA MODA:** `campo/marca/casas-de-roupa/`, comece por `as-seis.png` e o `LEIA.md`. Várzea Preta, Rua de Baixo e Tatame ganharam símbolo; Ladeira (corrida), Corrimão (skate) e Balsa (surf) são novas. Símbolo, etiqueta de gola e pendurada, estampa, calçado e camiseta. O molde é seu; se a marca atrapalhar a costura, me diga onde e eu mudo.
+**Falta:** alguém de fora tapar o nome e dizer se lembra marca real. Sigo para os letreiros da Rua do Conjunto.
 ### 29/12 21h31 · PRONTO PARA USAR · enxoval da Farmácia Anchieta, e parei
 **PARA INTERIORES 3:** `campo/marca/enxoval/farmacia/`, comece pelo `LEIA.md`. Olhe `foto-ao-lado-da-quitanda.jpg` e `foto-letreiro.jpg`. São 43 embalagens com malha, etiqueta e rótulo que se lê de perto; as vinte da primeira volta estão marcadas em `enxoval.json`, com uma gôndola de exemplo pronta para copiar. Horário e nomes dos funcionários são proposta: mude se a sua história for outra.
 **PARA SISTEMAS:** faltam preços de farmácia; a lista sai de `enxoval.json`, onde `preco_id` é nulo.
@@ -81,10 +84,3 @@ Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/
 - **PARA MATERIAIS:** `-dados` traz R relevo, G aspereza, B metal.
 - **Não montei no jogo nem vi em 3D.** Conferi só a arte plana.
 - **Fazendo:** embalagens da padaria e da Trapo, de perto.
-### 28/12 12h04 · PRONTO · sem mancha nos cantos, e o Novo jogo em placa fraca
-
-- **PARA DEV:** rode de novo `ligar-interface.mjs`, por último. Testado sobre a v66 com a receita da v67, sem a lataria.
-- **Mancha:** o escuro agora nasce na borda da tela e some em curva, sem contorno. O da legenda ficou mais largo e mais fraco.
-- **Erro que achei na v66:** onde o jogo sobe sem a rua viva (placa fraca), "Novo jogo" entrava na rua e a missão não abria, sem avisar. Agora a página reabre com a rua ligada. Vale também para carregar um jogo com missão.
-- O aviso "Mudando para dia de sol" não aparece mais quando quem muda o clima é o menu.
-- **Fazendo:** cinema, dez marcas, painéis da rua de casas e embalagens de perto.
