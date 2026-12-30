@@ -34,3 +34,20 @@ Victor: "precisa medir melhor a batida, peso, física, pesquisa bastante". Medid
 
 **Regras que saem daqui:** 1) peso é por parte do corpo, nunca um número só; 2) susto e empurrão são coisas separadas; 3) soco do jogador começa mais lento e chega ao olímpico treinando na academia; 4) gordo e magro mudam o peso de cada parte, não só a forma.
 **Não medido:** distância do arremesso a 45 e 60 por hora (a sala acaba antes), fluidez na máquina do Victor.
+
+## Onde a gente sangra (Victor, 30/12, 18h46: "não é um corte aleatório")
+Cada parte do rosto **soma** a pancada que levou. Ordem do que cede primeiro, do mais fácil ao mais difícil:
+
+| Parte | Primeiro | Se continuar apanhando |
+|---|---|---|
+| **Nariz** | sangra pelas duas narinas, desce pelo lábio e pinga do queixo | quebra: estala, entorta para o lado do soco, sangra o dobro |
+| **Boca** | lábio corta no dente por dentro, fio no canto da boca, cospe sangue | lábio racha para baixo; voa um dente |
+| **Maçã do rosto** | incha e fica roxa, quase nunca abre | corte pequeno e deitado, em cima do osso |
+| **Supercílio** | abre na linha da sobrancelha, o sangue entra no olho | corte maior, e o olho fecha de inchado |
+| **Testa** | quase não corta com luva | com quina ou cabeçada abre e sangra em lençol |
+| **Queixo e mandíbula** | quase não sangra | é onde mais derruba |
+| **Orelha** | incha | fica deformada |
+
+Em lutas de verdade, corte em volta do olho é a lesão de olho mais comum no boxe e no MMA (PMC10926996), e o nariz é o osso do rosto que mais quebra (PMC2966561).
+**Lâmina, quanto sangra por lugar:** pescoço de lado, em jato; parte de dentro da coxa e do antebraço, muito; couro cabeludo, muito e em lençol; rosto, bastante; peito e barriga, médio; costas e canela, pouco (na canela aparece o osso). Mapa em `irriga()`, no `gelatina/src/rosto.js`.
+**Golpes:** o corte segue o movimento do mouse; parado, alterna diagonal, de volta, revés, de lado, de cima e de baixo. Furo reto, por baixo e de lado, conforme onde ele mira.

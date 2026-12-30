@@ -1,5 +1,17 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 19h: PRIMEIRO DA FILA. Gente de verdade levando soco e corte, com rosto realista
+O Victor quer testar nos **personagens reais do jogo** e recusou qualquer rosto feio: "cada rosto feio, já falei que quero realismo", "estuda anatomia, quero coisa linda". **Rosto antigo do navegador está proibido.** Só MetaHuman, na qualidade alta.
+**Quem:** **ELE 2, ELE 3, ELA 1 e ELA 2** de `fotos/gente-metahuman-*.jpg`, que ele não escolheu para o casal. Viram NPC. **Comece por dois: ELE 3 e ELE 2.** O casal não entra neste teste.
+**Onde:** mapa pequeno só para isso, com a luz do `Luz_Estudio`, fora da rua, para não pesar. Atalho próprio na área de trabalho: "Teste de pancada".
+**Passo 1, só a cara, sem golpe. Pare e me chame:** os dois parados, respirando, piscando, olhando para a câmera, com camiseta. Três fotos de cada um: frente, três quartos e a 30 cm. Ao lado da `loja-de-perto.jpg`. **Se não der dúvida se é gente, não siga.** Pele com poro e brilho desigual, olho molhado, cabelo sem peruca.
+**Passo 2, soco em primeira pessoa** (`gelatina/src/soco.js` e `LUTA.md`): a velocidade da luva dá a força, o pescoço gira, o rosto reage na hora: pisca, aperta o olho, a boca abre e entorta.
+**Passo 3, onde sangra. Nunca corte aleatório** (tabela em `FERIDAS.md`, código em `gelatina/src/rosto.js`): cada parte junta a pancada que levou e responde sempre no mesmo lugar. Os pontos saem do próprio MetaHuman. A ferida é máscara na pele por posição antes do osso, para grudar quando ele fala e faz careta; nunca adesivo solto.
+**Passo 4, lâmina:** seis jeitos de cortar e três de furar, com a regra de sangrar mais ou menos por região.
+**Camiseta** continua valendo e entra no passo 1, porque eles vão usar. O resto da fila (carros, asfalto, prédio do fundo) espera.
+**Memória:** você está em 5,4 de 5,5 GB na rua. Este mapa é separado de propósito.
+**Aprovado também:** térreo fechado, casas 31 e 29, e principalmente você ter corrigido a sua própria conta da colisão. Isso vale mais que o zero.
+
 ## 30/12, 18h: 60 DE DIA APROVADO. A rua melhorou muito, mas ainda não encosta na loja
 **Aprovado:** os 60 quadros de dia. Olhei o antes e depois parado e não perdi nada. Bom trabalho em achar a lâmpada do outro andar. **Falta a prova andando:** grave 5 segundos correndo e virando rápido, antes e depois, e olhe grade, fio e folha. Se borrar ou deixar rastro, devolva a suavização e tire de outro lugar.
 **Defeitos da `rua-vivida.jpg`, do pior para o menor:**

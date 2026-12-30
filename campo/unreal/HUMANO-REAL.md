@@ -1,4 +1,6 @@
 # Humano real: os números que fazem um corpo parecer vivo
+
+**REGRA (Victor, 30/12, 18h54): rosto feio não se mostra, nem em teste.** Personagem de perto é MetaHuman em qualidade alta. Os treze de `campo/personagem/pessoas/` são do navegador antigo e não servem mais de rosto.
 Victor, 30/12, 17h13: "estuda mais anatomia, estuda mais pele, estuda tudo", **"quero humanos reais mesmo"**. Continua `ANATOMIA.md` e `PELE-E-ROUPA.md`. Aqui só entra o que vira número no jogo.
 
 ## 1. A descoberta mais importante: o que assusta é a mistura
