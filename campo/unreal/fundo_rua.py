@@ -6,6 +6,7 @@ SAIDA = os.path.normpath(os.path.join(AQUI, '..', '..', '..', 'CrimeHediondo', '
 B = 'base/conjunto-'; C3 = ('chao', 'predios', 'rua')
 CONJ = {'ruas_1_2': [(B+'rua-1', C3), (B+'rua-2', C3)], 'rua_3': [(B+'rua-3', C3)], 'rua_5': [(B+'rua-5', C3)], 'ruas_6_7': [(B+'rua-6', C3), (B+'rua-7', C3)],
         'blocos_a': [(B+'blocos-a', C3), ('base/blocos-a', ('predio', 'janelas'))], 'blocos_b': [(B+'blocos-b', C3), ('base/blocos-b', ('predio', 'janelas'))],
+        'portas_a': [('base/blocos-a', ('portas', 'escadas', 'ferro'))], 'portas_b': [('base/blocos-b', ('portas', 'escadas', 'ferro', 'patio', 'vida'))],      # sem elas o térreo dos blocos ficava aberto e oco
         'favelinha': [('base/favelinha', ('chao', 'predios'))], 'entrada': [(B+'entrada', C3)], 'mata': [('base/mata-1', ('chao',)), ('base/mata-2', ('chao',)), ('base/campo', ('chao', 'rua'))]}
 MATA = [B+'rua-3', B+'rua-5', B+'rua-7', B+'blocos-a', B+'blocos-b', 'base/mata-1', 'base/mata-2', 'base/favelinha', 'base/campo']; LONGE_MOITA = 170.; TROCA = {'M_conj_vidro': 'M_conj_vidro_longe'}
 FMT = {5126: 'f', 5123: 'H', 5125: 'I'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}

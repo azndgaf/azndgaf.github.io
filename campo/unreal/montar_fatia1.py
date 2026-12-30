@@ -615,6 +615,8 @@ class Partida(X.Partida):
             (s.antes.add if d else s.antes.discard)(i)
         if not hasattr(s, 'corpo'): s.corpo = CD.Corpo(s.w, p, pc)
         s.corpo.passo(dt, s)
+        if not hasattr(s, 'casas'): import casas; s.casas = casas.Casas(s.w)
+        s.tentou = s.casas.passo(dt, pc, any(pc.is_input_key_down(k) for k in X.TECLAS), LUZ == 1) or getattr(s, 'tentou', None)
 # mesma imagem, mais barata: medido no atalho, foto a foto. Para voltar ao de antes: ligeiro(False)
 LIGEIRO = {'r.Shadow.Virtual.SMRT.RayCountDirectional': (8, 16), 'r.Shadow.Virtual.SMRT.RayCountLocal': (5, 8), 'r.Lumen.TranslucencyVolume.GridPixelSize': (64, 32), 'r.LumenScene.DirectLighting.UpdateFactor': (64, 32), 'r.LumenScene.Radiosity.UpdateFactor': (128, 64), 'r.Lumen.Reflections.DownsampleFactor': (2, 1), 'r.TSR.History.ScreenPercentage': (100, 200)}
 def ligeiro(liga=True):

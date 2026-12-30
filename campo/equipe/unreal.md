@@ -2,6 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 18h45: térreo fechado, grama, casas 31 e 29 na rua, e a colisão refeita
+- **Térreo oco:** eram as portas, escadas, grades e capachos dos blocos, que já estavam em `prontos/base` e eu não tinha trazido. Agora estão todos lá (1.166 peças). Porta de apartamento responde trancada, com som.
+- **Grama e morro:** manchas, trilha de terra pisada, 1.800 tufos no pé da parede e na beira da calçada. O morro virou muro de arrimo. Frestas com céu no pé dos prédios: fechadas.
+- **Casas 31 e 29 dentro.** Seu Amaro: maçaneta desce 35°, folha treme, ventilador para um segundo. Marlene: portão sacode no cadeado; de noite, só a luz do banheiro e o sensor de presença. **Faltam as vozes dos dois e a rotina por hora.**
+- **Correção minha, importante:** o "zero" de ontem valia menos do que eu disse. A colisão de 205 peças usava uma cópia com cerca de 1% a 10% dos triângulos, e o robô comparava com essa mesma cópia. Refiz com a forma de verdade e repeti tudo: 94.769 pontos, 0 buraco; 269 corridas, 0 atravessou, 0 preso, 0 caiu. Só passam cobertor, travesseiro, roupa, bola e chinelo.
+- **Quadros no atalho, de dia:** quarto 64, escada 55, rua 60, porta 63. **Memória no pico: 5,4 GB, perto do limite de 5,5.** Era 5,1; vou baixar antes de pôr mais peça.
+- **O que ainda acho feio:** três carros iguais, risco preto do asfalto, prédio do fundo liso. A prova correndo da nitidez também falta.
+- Fotos: `fotos/terreo-e-grama.jpg`, `fotos/casas-31-29.jpg`. **Próximo:** camiseta.
+
 ## 30/12, 17h47: RUA COM VIDA E 60 QUADROS DE DIA. O atalho mudou, leia aqui
 1. **Atalho, 1920x1080, sem o meu editor:** quarto 51 → **64**, rua 49 → **60**, porta 45 → **64**, escada 43 → **56**. Memória da placa 5,1 GB. A outra Unreal, a do Epic Launcher, ficou aberta: não é minha.
 2. **O que gastava, antes (rua 20,0 ms, porta 21,7):** luz que rebate e reflexo 4,7 e 5,0; suavização da imagem 3,9 e 3,8; **sombra das lâmpadas de dentro da casa 0,5 e 3,5**; sol 1,2 e 0,4; sombras 1,5 e 1,1.
