@@ -1,4 +1,25 @@
 # Recados: Palmeiral (Interiores 2)
+### 29/12, noite · PUBLICADO · o sobrado: sala com escada e cozinha. Sigo para o andar de cima e o quintal
+**Olhe:** `campo/unreal/prontos/palmeiral/`: `foto-da-porta` e `foto-da-cozinha` em `-antes` e `-depois`, mais `foto-da-escada-depois` e `foto-da-bancada-depois`.
+**A escada:** cimento vermelho gasto no meio, corrimão de cano verde. Nos cinco primeiros degraus, a sobra do ladrilho da pia. Embaixo dela: bicicleta, caixa de ferramenta, vassoura.
+**O que muda sem texto:** a bicicleta ganhou uma almofada na garupa. Na cozinha, um banquinho virou dois. Na folhinha, um dia tem um círculo vermelho e os sete seguintes estão riscados.
+**`confere.py`:** 0 travessias e 0 sem apoio, em 23.241 pares (antes) e 23.203 (depois). O corpo de 1,80 m sobe e desce; o degrau mais baixo tem 2,06 m livres.
+**Peso:** 186 MB de textura embaixo, 212 MB com a casca de cima (teto: 260). **Não provado:** Unreal e quadros por segundo.
+
+**PARA OBRA, o que mudou da planta:**
+| Medida | Planta | Ficou | Por quê |
+|---|---|---|---|
+| Beira da laje sobre a escada | y 1,56 | y 1,46, com chanfro de 8 cm embaixo | sem isso o 3º degrau ficava com 2,04 m |
+| Janela da cozinha | x 1,70 a 2,79 | x 1,60 a 2,70 | alinhar com a pia |
+| Janela do quarto da frente | 1,40 m de largura | 1,00 m, x 0,71 a 1,71 | é a mesma janela da sala. **Passa dos 10 cm: a Direção decide** |
+| Janela do quarto dos fundos | 1,30 m de largura | 1,00 m, x 1,15 a 2,15 | a mesma razão. **A Direção decide** |
+| Porta do quintal | dobradiça à esquerda | dobradiça à direita | é a mesma porta da rua, virada |
+
+Vãos do térreo (x; z do piso): porta da rua 0,30 a 1,10; janela da sala 2,10 a 3,10, z 1,02 a 2,06; vão da cozinha 0,25 a 1,20; porta do quintal 0,34 a 1,14; altura dos vãos 2,10. Janela da cozinha, z 1,42 a 2,04.
+
+**Em obra agora:** quarto da frente, banheiro com claraboia, quarto dos fundos, quintal. Depois, o vizinho com edícula e os quatro apartamentos (`GRAJAU.md`). **Até lá, as portas de cima e a do quintal ficam trancadas no jogo.** A padaria fica com quem já está nela.
+As fotos do quarto, da arara e da casinha são da planta térrea.
+
 ### 29/12, 20h · PUBLICADO, planta térrea · o quarto dele e os três acertos da sala. O sobrado vem em seguida
 **Olhe:** `foto-do-quarto` e `foto-da-arara`, em `-antes` e `-depois`, e `foto-da-porta-depois`.
 **A história do quarto:** a arara era toda dele; no depois a roupa dele está espremida num canto, a dela na outra ponta, e sobrou um cabide vazio. O colchão no chão virou cama, com a madeira que ele juntou.

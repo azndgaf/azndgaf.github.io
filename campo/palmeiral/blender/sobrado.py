@@ -150,7 +150,7 @@ def coisas(M):
     v, f, u = almofada(.30, .155, .045, .020, 5); solto('almofada_da_garupa', [(v, f, u, M['chita'])] + [tubo([(x, -.080, .01), (x, -.070, -.018), (x, .070, -.018), (x, .080, .01)], .0028, 6)[:3] + (M['corda'],) for x in (-.09, .09)], [('d', mg)], 'escada_coisas', .25, 'pano', mole=True, pend=True)
     o = [reto((0, 0, .27), (0, 0, 1.36), .0115, 12)[:3] + (M['sobra'],), torno([(0, 0), (.022, 0), (.026, .05), (.017, .09), (0, .09)], 16)[:3] + (M['vermelho'], T(0, 0, .245)), cx(.27, .036, .045, .012)[:3] + (M['vermelho'], T(0, 0, .215))]; g = rnd(12)
     for i in range(150): x = (i % 25 - 12) * .0104 + g.normal(0, .0012); y = (i // 25 - 2.5) * .0052; dx = x * .22 + g.normal(0, .006); o.append(tubo([(x, y, .222), (x + dx * .4, y * 1.4, .11), (x + dx, y * 1.9 + g.normal(0, .003), g.uniform(.0, .008))], .0013, 4, 2)[:3] + (M['palha'],))
-    solto('vassoura', o, [('ad', T(2.74, 4.612, .001, -.085, 0, .10))], 'escada_coisas', .6, 'madeira', pend=True)
+    solto('vassoura_de_palha', o, [('ad', T(2.74, 4.612, .001, -.085, 0, .10))], 'escada_coisas', .6, 'madeira', pend=True)
 def cozinha2(M):      # paneleiro que ele fez na parede vazia da cozinha: duas tábuas e seis pregos grossos
     m = ESQ(6.05, 0, 0); o = []; prg = lambda p: [reto((0, .004, 0), (0, -.040, .008), .0022, 7)[:3] + (M['ferro_preto'], p), torno([(0, 0), (.0048, 0), (.0044, .0014), (0, .0016)], 12)[:3] + (M['ferro_preto'], p @ T(0, -.040, .008, PI / 2))]
     for z, w, k in ((1.42, 1.20, 'sobra'), (1.78, 1.20, 'pinus')):
@@ -185,4 +185,16 @@ def materiais2(M):
     n = Nos('cimento_pintado'); P = n.coord(); r = n.ruido(6, P, 7, .65); z = n.eixo(P, 2); x = n.mat('ABSOLUTE', n.eixo(P, 0)); c = n.mist(lin('d8cfb6'), lin('c4b897'), n.faixa(r, .3, .7)); bt = n.mat('MULTIPLY', n.mat('MULTIPLY', n.faixa(x, .30, .10), n.faixa(z, .15, .05)), n.faixa(n.ruido(17, P, 7, .7), .48, .60)); c = n.mist(c, lin('4c3c2c'), n.mat('MULTIPLY', bt, .55)); c = n.mist(c, lin('6d2418'), n.mat('MULTIPLY', n.faixa(z, .150, .160), n.faixa(n.ruido(30, P, 5), .45, .55))); M['cimento_pintado'] = n.fim(c, .62, n.relevo(n.mat('ADD', n.mat('MULTIPLY', n.ruido(10, P, 5), 1.4), n.mat('MULTIPLY', n.ruido(160, P, 3), .3)), .0018, .7))
     [M.__setitem__('i_folhinha_' + v, imagem('i_folhinha_' + v, f'folhinha_{v}.png', .5, rel=.0002, sj=.06)) for v in 'ad']; M['laranja'] = (lambda n: n.fim(n.mist(lin('d8791e'), lin('e39a34'), n.faixa(n.ruido(20, n.por_peca(), 5), .3, .7)), .42, n.relevo(n.vor(420, None, 'SMOOTH_F1'), .0010, .6)))(Nos('laranja')); M['folha_seca'] = plastico('folha_seca', '5a6a34', .7)
     M['cano_verde'] = esmalte('cano_verde', '2f5a4c', '274b40', .34, '8a8f8e', .22); M['bici'] = esmalte('bici', '7a2420', '661c1a', .26, '4a3428', .2); M['palha'] = plastico('palha', 'c09a4e', .7, .0004); M['feijao'] = (lambda n: n.fim(n.mist(lin('5a2c18'), lin('8a5230'), n.faixa(n.vor(170, None, 'F1'), .15, .6)), .18, n.relevo(n.vor(170, None, 'SMOOTH_F1'), .0022, .8), Coat_Weight=.5))(Nos('feijao'))
-def tudo(M): materiais2(M); anda(M); casca2(M); portas2(M); eletrica2(M); escada(M); coisas(M); cozinha2(M); fora2(M)
+def posto(faz, M, onde):      # monta um cômodo no canto dele e leva para o lugar
+    f0, u0, l0, e0 = set(FIXO), {k: len(q['un']) for k, q in SOLTO.items()}, len(LUZ), len(ESCONDE); faz(M)
+    for k, q in FIXO.items(): k in f0 or q.update(M=onde @ q['M'])
+    for k, q in SOLTO.items(): n = u0.get(k, 0); q['un'] = q['un'][:n] + [(v, onde @ m) for v, m in q['un'][n:]]
+    for l in LUZ[l0:]: l['p'] = list(onde @ Vector(l['p']))
+    for z in ESCONDE[e0:]: z['pos'] = list(onde @ Vector(z['pos']))
+def banho2(M):
+    import banheiro; posto(banheiro.tudo, M, T(0, YB0, Z2)); d = MEXE['porta_banheiro']['M']; SOLTO['ferrolho']['un'] = [('d', d @ T(.538, .0386, 1.22, 0, 0, PI))]; SOLTO['batente_do_ferrolho']['un'] = [('d', T(XC + .017 - .0506, PBN[1] - .0302, Z2 + 1.22))]
+    a0, a1, b0, b1 = CL; zt = Z2 + H2 + .30; c = ((a0 + a1) / 2, (b0 + b1) / 2); B = M['ferro_branco']; o = [cx(a1 - a0, .035, .035, .003)[:3] + (B, T(c[0], y, zt)) for y in (b0 + .0175, b1 - .0175, c[1])] + [cx(.035, b1 - b0 - .07, .034, .003)[:3] + (B, T(x, c[1], zt)) for x in (a0 + .0175, a1 - .0175)]; fixo('claraboia', o, 'banho_coisas'); fixo('vidro_claraboia', [cx(a1 - a0 - .02, b1 - b0 - .02, .005, .001, 2)[:3] + (M['vidro_canelado'], T(c[0], c[1], zt + .0355))], None)
+    luz('claraboia', (c[0], c[1], zt + .22), 9000, 260, 'RectLight', tam=(.62, .62), dire=(0, 0, -1), nota='noite pela claraboia. De dia vira o facho de sol; na chuva, os pingos batem no vidro')
+def sem_dizer():      # como os dois dormem é a história que diz: os dois travesseiros ficam um em cima do outro
+    q = SOLTO['travesseiro']['un']; d = [m for v, m in q if v == 'd']; m0 = d[0].copy(); m0.translation = (d[0].translation + d[1].translation) / 2; m1 = m0 @ T(.012, -.008, .126, 0, 0, .06); q[:] = [z for z in q if z[0] != 'd'] + [('d', m0), ('d', m1)]
+def tudo(M): materiais2(M); anda(M); casca2(M); portas2(M); eletrica2(M); escada(M); coisas(M); cozinha2(M); fora2(M); banho2(M); import fundos; posto(fundos.tudo, M, T(0, YF, Z2)); solto('cobertor', fundos.cobertor(M), [(v, m) for v, m in SOLTO['cobertor']['un']], 'panos_soltos', 1.3, 'pano', mole=True, dens=.8); sem_dizer()
