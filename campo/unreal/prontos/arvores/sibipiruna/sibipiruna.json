@@ -1,0 +1,126 @@
+{
+ "sistema": "metros, +Y cima; zero no pé do tronco; rua para +Z, casa para -Z",
+ "estacoes": "mostre um só dos nós folhas_<estação>, tufos_<estação> e chao_<estação>; no outono use folhas_verao com o tom puxado para o amarelo e chao_outono",
+ "vento": {
+  "onde": "UV1.x, UV1.y, UV2.x, UV2.y, sem virar o Y",
+  "UV1x": "quanto o tronco verga (0 no chão, 1 no topo)",
+  "UV1y": "fase do galho, 0 a 1",
+  "UV2x": "quanto a folha treme (0 no pé, 1 na ponta)",
+  "UV2y": "sombra de dentro da copa"
+ },
+ "troca": {
+  "l1": "a partir de 18 m",
+  "l2": "a partir de 60 m"
+ },
+ "portes": {
+  "adulta": {
+   "l0": 657884,
+   "l1": 51378,
+   "l2": 192,
+   "nos": {
+    "l0": {
+     "madeira": 107536,
+     "folhas_verao": 224388,
+     "folhas_primavera": 191004,
+     "tufos_primavera": 9056,
+     "folhas_inverno": 125160,
+     "tufos_inverno": 740
+    },
+    "l1": {
+     "madeira": 11448,
+     "folhas_verao": 12466,
+     "folhas_primavera": 10676,
+     "tufos_primavera": 9056,
+     "folhas_inverno": 6992,
+     "tufos_inverno": 740
+    },
+    "l2": {
+     "longe_verao": 64,
+     "longe_primavera": 64,
+     "longe_inverno": 64
+    }
+   },
+   "altura": 10.5,
+   "copa": 10.4,
+   "tronco": 0.43
+  },
+  "larga": {
+   "l0": 518826,
+   "l1": 40174,
+   "l2": 192,
+   "nos": {
+    "l0": {
+     "madeira": 79946,
+     "folhas_verao": 179004,
+     "folhas_primavera": 152220,
+     "tufos_primavera": 7356,
+     "folhas_inverno": 99708,
+     "tufos_inverno": 592
+    },
+    "l1": {
+     "madeira": 8184,
+     "folhas_verao": 9946,
+     "folhas_primavera": 8522,
+     "tufos_primavera": 7356,
+     "folhas_inverno": 5574,
+     "tufos_inverno": 592
+    },
+    "l2": {
+     "longe_verao": 64,
+     "longe_primavera": 64,
+     "longe_inverno": 64
+    }
+   },
+   "altura": 8.4,
+   "copa": 10.0,
+   "tronco": 0.37
+  },
+  "nova": {
+   "l0": 90930,
+   "l1": 6976,
+   "l2": 192,
+   "nos": {
+    "l0": {
+     "madeira": 18694,
+     "folhas_verao": 29328,
+     "folhas_primavera": 25104,
+     "tufos_primavera": 1264,
+     "folhas_inverno": 16452,
+     "tufos_inverno": 88
+    },
+    "l1": {
+     "madeira": 1690,
+     "folhas_verao": 1630,
+     "folhas_primavera": 1406,
+     "tufos_primavera": 1264,
+     "folhas_inverno": 898,
+     "tufos_inverno": 88
+    },
+    "l2": {
+     "longe_verao": 64,
+     "longe_primavera": 64,
+     "longe_inverno": 64
+    }
+   },
+   "altura": 5.2,
+   "copa": 4.2,
+   "tronco": 0.124
+  },
+  "calcada": {
+   "triangulos": 53476,
+   "medida": [
+    3.0,
+    2.6
+   ],
+   "x": [
+    -1.5,
+    1.5
+   ],
+   "z": [
+    -1.65,
+    0.95
+   ],
+   "para": "sibipiruna-adulta"
+  }
+ }
+}

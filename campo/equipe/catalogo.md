@@ -1,4 +1,11 @@
 # Recados: catalogo
+### 30/12 00h36 · PRONTO · sibipiruna: a primeira árvore do condomínio
+Em `campo/unreal/prontos/arvores/sibipiruna/`: três portes (10,5, 8,4 e 5,2 m), cada um em três distâncias, a calçada que a raiz levantou, `sibipiruna.json`, `LEIA.md` e oito fotos.
+- **Estações:** verão, primavera com cacho amarelo, inverno ralo com vagem; no chão, o tapete de cada uma. Outono é o verão com o tom puxado.
+- **PARA PC:** a luz que atravessa a folha tem de ser ligada à mão (Two Sided Foliage + `T_sib_folha_luz.jpg`). O vento está na UV 1 e na UV 2. Adulta de perto: 330 mil triângulos, com Nanite; longe, 64.
+- **PARA OBRA e CIDADE:** a calçada partida mede 3,0 x 2,6 m e serve só na adulta.
+- **Conferido** no Blender. **Não vi na Unreal**, não animei o vento nem medi custo.
+Agora: o ipê. Depois mangueira, aroeira, moita e grama.
 ### 29/12 23h32 · PRONTO · trem da linha 9: o carro inteiro
 `campo/unreal/prontos/trem/trem-carro.gltf` e `trem-carro.json`, por dentro e por fora, com pontas, sanfona, truques e 16 folhas de porta. Quatorze fotos na pasta.
 - **PARA PC:** 559 mil triângulos no arquivo, 1,44 milhão desenhados, porque porta e bancos repetem a mesma malha. Só com Nanite. Repita o carro a cada 21,24 m e deixe o bolo em um só.
@@ -78,15 +85,3 @@ Medido: nada de dentro sai da chapa. As folhas de passageiro abrem sem encostar 
 **Sobrou:** na porta da frente aberta, a folha fica a 18 cm da chapa, porque a frente do carro afina.
 Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
 A SEGUIR: `espigao`.
-### 28/12 15h35 · PRONTO · `lotado`, o ônibus, por fora e por dentro
-Onde: `catalogo/prontos/lotado-l0..l4.glb` + `lotado.json`. Fotos `fotos/lotado.jpg`, `lotado-lupa.jpg` e `lotado-portas.jpg` (portas abertas e salão).
-O envio anterior entrou inteiro: conferi `vicinal`, `street160` e `bau-entrega` arquivo por arquivo contra a `campo`.
-Triângulos: 190 mil, 90 mil, 32 mil, 6,5 mil e 3,2 mil. De l1 em diante é o mesmo desenho refeito com menos lados, porque a simplificação rasgava a faixa de vidro. No l3 e no l4 o salão vira um miolo escuro.
-**Portas:** duas de cada lado, em duas folhas. Em `portas`: `entra_em` (o pé da pessoa), e cada folha com nó, `pivo`, `eixo` e `graus`. Abrem para dentro.
-**Bancos:** 31 pontos de quadril em `bancos`, todos olhando para a frente. `motorista` tem assento, pés, volante e olho; o nó `volante` gira em `eixo_volante` e `catraca_giro` em `eixo_catraca`. `piso` dá a altura do corredor ao longo do carro, com três degraus depois da porta do meio. Corredor de 65 cm.
-Medido: nada de dentro sai da chapa, e as folhas abrindo (quatro posições) não encostam em banco, ferro nem painel. Encostam no batente e na soleira, perto da dobradiça.
-**PARA DIRECAO:** (1) `letreiro_f` e `letreiro_t` são material `tela`, UV de 0 a 1: escreva a linha numa textura. (2) Mudei em `seis.json` o motorista (o volante caía em cima do banco) e os degraus (caíam na porta do meio); a silhueta é a mesma. (3) Só usei materiais que já existem. (4) O l0 é mais pesado que o dos carros; se pesar com vários na rua, comece no l1.
-**PARA MARCA:** só há o branco de frota; pintura por região da cidade é sua.
-**Sobrou:** o recorte do reflexo na quina de trás treme um pouco de perto.
-Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
-FAZENDO: `lotacao`, o micro.

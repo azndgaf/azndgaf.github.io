@@ -47,9 +47,13 @@ def gltf(R,piv,mats,arq,pai=None,detalhe=.10,inst=None):
     for no,d in R.items():
         o=np.array(piv[no]['pivo'] if no in piv else (0,0,0),float); P=y(d['P']-o); N=y(d['N']); N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-9); UV=np.stack([d['UV'][:,0],1-d['UV'][:,1]],-1).astype(np.float32); t=d['P'].reshape(-1,3,3); g=np.abs(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])).argmax(1); e=np.array([[1,2],[0,2],[0,1]])[g]; U1=np.take_along_axis(t,np.repeat(e[:,None],3,1),2).reshape(-1,2).astype(np.float32)/detalhe; pr=[]
         for m in sorted(set(d['M'])):
-            f=np.repeat(d['M']==m,3); a=np.hstack([P[f],N[f],UV[f],U1[f]]); _,i,v=np.unique(np.round(a,5),axis=0,return_index=True,return_inverse=True); a=a[i]; v=v.ravel().astype(np.uint32); nt+=len(v)//3
+            f=np.repeat(d['M']==m,3); a=np.hstack([P[f],N[f],UV[f],U1[f]]+([d['C'][f]] if 'C' in d else [])); _,i,v=np.unique(np.round(a,5),axis=0,return_index=True,return_inverse=True); a=a[i]; v=v.ravel().astype(np.uint32); nt+=len(v)//3
             if m not in usados: usados.append(m)
-            pr.append(dict(attributes=dict(POSITION=ac(a[:,:3],'VEC3',5126,34962,True),NORMAL=ac(a[:,3:6],'VEC3',5126,34962),TEXCOORD_0=ac(a[:,6:8],'VEC2',5126,34962),TEXCOORD_1=ac(a[:,8:],'VEC2',5126,34962)),indices=ac(v,'SCALAR',5125,34963),material=usados.index(m)))
+            at=dict(POSITION=ac(a[:,:3].copy(),'VEC3',5126,34962,True),NORMAL=ac(a[:,3:6].copy(),'VEC3',5126,34962))
+            if 'C' in d:                                    # planta: UV em 16 bits quando cabe na folha, vento e sombra da copa na UV 1 e na UV 2 (cor de vértice pintaria a folha)
+                w=a[:,6:8]; u16=lambda q:(np.clip(q,0,1)*65535+.5).astype(np.uint16); cab=w.min()>=0 and w.max()<=1; at.update(TEXCOORD_0=ac(u16(w),'VEC2',5123,34962) if cab else ac(w.copy(),'VEC2',5126,34962),TEXCOORD_1=ac(u16(a[:,10:12]),'VEC2',5123,34962),TEXCOORD_2=ac(u16(a[:,12:14]),'VEC2',5123,34962)); [J['accessors'][at[k]].update(normalized=True) for k in ('TEXCOORD_0','TEXCOORD_1','TEXCOORD_2') if J['accessors'][at[k]]['componentType']!=5126]
+            else: at.update(TEXCOORD_0=ac(a[:,6:8].copy(),'VEC2',5126,34962),TEXCOORD_1=ac(a[:,8:10].copy(),'VEC2',5126,34962))
+            pr.append(dict(attributes=at,indices=ac(v,'SCALAR',5125,34963),material=usados.index(m)))
         J['meshes'].append(dict(name=no,primitives=pr)); tm=sum(J['accessors'][p['indices']]['count'] for p in pr)//3
         for nm,dx,g in (inst[no] if inst else [(no,0,0)]):
             c=o*[-1,-1,1] if g else o; c=c+[dx,0,0]; q=dict(name=nm,mesh=len(J['meshes'])-1,translation=(y(c[None])[0].astype(float).round(6)+0.).tolist()); q.update(rotation=[0,1,0,0]) if g else 0; J['nodes'].append(q); J['scenes'][0]['nodes'].append(len(J['nodes'])-1); nd+=tm
