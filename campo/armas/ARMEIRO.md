@@ -1,5 +1,14 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
 
+## 30/12, 04h30: SKIN VERDE REPROVADA, A FITA FICA (Victor)
+"Odiei aquela verde, única coisa legal foi a empunhadura improvisada."
+- **Sai:** a skin `verde_portao` inteira, das tabelas e da G9: tinta verde, nome riscado e cor chapada no corpo todo.
+- **Fica e cresce:** a **empunhadura de fita** vira peça própria (`empunhadura_fita`), que se põe em qualquer arma curta ou longa. Variações: isolante preta gasta, fita de tecido, câmara de bicicleta, barbante, esparadrapo encardido. Volta torta, ponta descolando, cola na borda, brilho onde a mão pega, sujeira na dobra.
+- **No lugar da verde:** a G9 preta de fábrica, usada de verdade, com o cabo na fita. A mudança se vê na mão, não numa pintura.
+- **Regra para toda skin:** matéria, desgaste e gambiarra antes de cor. Cor forte só em peça pequena, nunca o corpo inteiro. Nada que pareça brinquedo.
+
+**Da Direção, olhando a mesma folha:** metal e granulado já estão no caminho. Piores três: 1) a gravação "GECKO G9" está grande, só com o contorno, parece etiqueta: menor, funda e limpa, como gravação a laser; 2) o desgaste claro segue todas as quinas por igual: tem de estar onde o coldre e a mão raspam, e sumir no resto; 3) a madeira da mesa tem veio gigante e tira a escala da arma: veio fino, mesa mais escura e fosca.
+
 ## 30/12, 04h26: A ENTREGA DA G9 PARA O VICTOR
 Ele pediu: "quero ver ela animada, atirando e tal, 360". Duas peças, nesta ordem:
 1. **Vídeo** (`gecko-g9/g9-360.mp4`, 20 a 30 s, 1080p, luz de estúdio de foto de produto): uma volta completa parada; três tiros em velocidade normal; um tiro bem lento, de lado, para ver ferrolho, cápsula, cano e gatilho; recarga com o carregador caindo; ferrolho aberto na última bala; volta final nas três skins.
