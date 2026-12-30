@@ -64,20 +64,52 @@
    }
   },
   {
-   "id": "estivadores",
-   "nome": "Estivadores",
-   "apelido": "a Estiva",
-   "cidade": "Santos",
-   "desde": 1912,
-   "estadio": "Armazém Nove",
-   "porque": "Time do porto. Joga pesado e reclama do sol.",
-   "escudo": "times/escudo-estivadores.svg",
+   "id": "morumbas",
+   "nome": "Morumbas",
+   "apelido": "o Pavão",
+   "cidade": "São Paulo",
+   "desde": 1930,
+   "estadio": "Tigela do Barranco",
+   "porque": "Do Victor. Time de bairro de casarão. Quando ganha, desfila; quando perde, foi o gramado.",
+   "escudo": "times/escudo-morumbas.svg",
    "escudo_mm": [
     80,
     96
    ],
-   "camisa_casa": "times/camisa-estivadores-casa.svg",
-   "camisa_fora": "times/camisa-estivadores-fora.svg",
+   "camisa_casa": "times/camisa-morumbas-casa.svg",
+   "camisa_fora": "times/camisa-morumbas-fora.svg",
+   "camisa_mm": [
+    780,
+    700
+   ],
+   "cores": {
+    "casa": [
+     "#efe3cf",
+     "#6b1730",
+     "#2b2c30",
+     "#2b2c30"
+    ],
+    "fora": [
+     "#6b1730",
+     "#efe3cf"
+    ]
+   }
+  },
+  {
+   "id": "baixada",
+   "nome": "Baixada",
+   "apelido": "o Siri",
+   "cidade": "Baixada",
+   "desde": 1912,
+   "estadio": "Armazém Nove",
+   "porque": "Do Victor. Time do porto e da areia. Anda de lado, belisca e não larga.",
+   "escudo": "times/escudo-baixada.svg",
+   "escudo_mm": [
+    80,
+    96
+   ],
+   "camisa_casa": "times/camisa-baixada-casa.svg",
+   "camisa_fora": "times/camisa-baixada-fora.svg",
    "camisa_mm": [
     780,
     700
@@ -85,12 +117,11 @@
    "cores": {
     "casa": [
      "#0f4a57",
-     "#e3cfa4",
-     "#c4a870",
-     "#e3cfa4"
+     "#ecdcb6",
+     "#e8622c"
     ],
     "fora": [
-     "#e3cfa4",
+     "#ecdcb6",
      "#0f4a57"
     ]
    }

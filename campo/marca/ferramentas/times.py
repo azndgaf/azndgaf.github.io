@@ -32,6 +32,18 @@ def lancadeira(): return vaza(folha([(-32,0),(-15,9),(15,9),(32,0),(15,-9),(-15,
 def trem():
     return vaza(U(R(40,34,0,4,7),R(48,8,0,-15,2),Polygon([(-18,-19),(18,-19),(24,-28),(-24,-28)])),R(13,11,-9,10,2),R(13,11,9,10,2),C(3.4,-13,-6),C(3.4,13,-6),R(12,2,0,-6))
 def bonde(): return U(risco([(-34,14),(34,28)],2.4),risco([(0,21),(0,10)],3),vaza(R(38,25,0,-3,7),R(9,10,-11,0,1.6),R(9,10,0,0,1.6),R(9,10,11,0,1.6)))
+def siri(): # casco largo, duas pinças para cima, patas de lado e olho em haste
+    c=folha([(-22,2),(-15,9),(0,11.5),(15,9),(22,2),(14,-8),(0,-12),(-14,-8)]); o=[c]
+    for q in(-1,1):
+        o+=[risco([(q*16,6),(q*26,12),(q*24,20)],4.2),vaza(folha([(q*22,17),(q*14,24),(q*12.5,33),(q*18,40),(q*27,39),(q*32,31),(q*30,21)]),Polygon([(q*14.5,43),(q*22.5,26.5),(q*21.5,44)])),risco([(q*4.6,10),(q*5.6,16.5)],1.7),C(2.5,q*5.8,17.6)]
+        o+=[risco([(q*x0,y0),(q*x1,y1),(q*x2,y2)],2.7) for x0,y0,x1,y1,x2,y2 in((18,0,29,3,33,-4),(16,-4,27,-4,30,-12),(13,-7,22,-10,24,-18))]
+    return vaza(U(*o),risco([(-9,1),(0,-2),(9,1)],1.7))
+def pavao(k): # leque de penas; o corpo se lê no vão
+    a=[math.radians(8+164*i/9) for i in range(10)]; P=lambda r:[(r*math.cos(t),-14+r*math.sin(t)) for t in a]
+    corpo=U(folha([(-7,-17),(-6,-4),(-2.6,6),(-3,12),(0,15.5),(3,12),(2.6,6),(6,-4),(7,-17),(0,-22)]),*[risco([(0,14),(d,21)],.9) for d in(-3.4,0,3.4)],*[C(1.3,d,21.5) for d in(-3.4,0,3.4)])
+    if k==0: return U(*[risco([(0,-14),p],3.2) for p in P(25)],*[C(5.1,*p) for p in P(29.5)],C(13.5,0,-14))
+    if k==1: return U(*[C(2.9,*p) for p in P(29.5)],corpo.buffer(1.7),C(.9,1.1,11.2))
+    return U(*[C(1.2,*p) for p in P(29.5)],vaza(corpo,C(.75,0,11.6)))
 def bateia(): return U(vaza(C(26,0,-2,17),C(20,0,1,11)),C(3.4,-5,-1),C(2.2,5,2),C(1.7,1,-6))
 def pincho(n,r,a): return Polygon([((r if i%2==0 else r*a)*math.cos(math.pi/2+i*math.pi/n),(r if i%2==0 else r*a)*math.sin(math.pi/2+i*math.pi/n)) for i in range(2*n)])
 def predio(): return vaza(U(R(46,22,0,-8),Polygon([(-15,3),(15,3),(0,16)]),R(2,14,0,20),Polygon([(1,27),(13,23.5),(1,20)])),R(7,12,0,-13),*[R(5,6,x,-5) for x in(-17,-9.5,9.5,17)])
@@ -42,7 +54,8 @@ def onda_(y,a,p,esp): return LineString([(x,y+a*math.sin(2*math.pi*x/p)) for x i
 TIMES=[
 arte_t('cortinas','Cortinas','São Paulo',1911,'Teatro Velho','o Pano','Do Victor. Escudo com a cortina de teatro aberta. Quando o time perde, a torcida pede para fechar.','suico','#111111',[(U(pano(-1),pano(1),R(56,4.4,0,36,2)),'#f4f4f0'),(('CORTINAS','limelight-400',8,27,0,-23),'#f4f4f0')],['#111111',[(U(*[folha([(q*a,345),(q*(a+w),345),(q*(b_+w*.7),40),(q*(b_+w),-345),(q*b_,-345),(q*b_,40)]) for q in(-1,1) for a,w,b_ in((60,44,104),(126,9,154))]),'#f4f4f0')],'#f4f4f0'],['#f4f4f0','#111111'],None),
 arte_t('coqueiros','Coqueiros','São Paulo',1919,'Quintal dos Coqueiros','o Coco','Do Victor. Escudo com um coqueiro. Dizem que cai um coco por título.','gota','#1e6b43',[(m(palma(62),-2,3),'#f3e7c4'),(folha([(-24,-30),(0,-25),(24,-30),(0,-37)]),'#c98a3a')],['#1e6b43',[(U(*[m(risco([(0,-400),(0,400)],16),x,giro=38) for x in range(-520,560,62)]),'#2b8354')],'#f3e7c4'],['#f3e7c4','#1e6b43'],None),
-arte_t('estivadores','Estivadores','Santos',1912,'Armazém Nove','a Estiva','Time do porto. Joga pesado e reclama do sol.','oito','#0f4a57',[(m(gancho(),0,-4,e=.88),'#e3cfa4'),(U(R(80,2.4,0,-30)),'#e3cfa4')],['#0f4a57',[(R(600,70,0,60),'#e3cfa4'),(U(*[m(R(9,96),x,60,giro=-38) for x in range(-280,300,34)]).intersection(R(600,58,0,60)),'#c4a870')],'#e3cfa4'],['#e3cfa4','#0f4a57'],None),
+arte_t('morumbas','Morumbas','São Paulo',1930,'Tigela do Barranco','o Pavão','Do Victor. Time de bairro de casarão. Quando ganha, desfila; quando perde, foi o gramado.','redondo','#6b1730',[(pavao(0),'#efe3cf'),(pavao(1),'#6b1730'),(pavao(2),'#efe3cf')],['#efe3cf',[(U(*[R(600,13,0,y) for y in range(-330,340,46)]),'#6b1730'),(U(*[R(600,3,0,y+13) for y in range(-330,340,46)]),'#2b2c30')],'#2b2c30'],['#6b1730','#efe3cf'],None),
+arte_t('baixada','Baixada','Baixada',1912,'Armazém Nove','o Siri','Do Victor. Time do porto e da areia. Anda de lado, belisca e não larga.','oito','#0f4a57',[(m(siri(),0,1,e=.80),'#e8622c'),(U(*[LineString([(x,y+1.7*math.cos(2*math.pi*x/15)) for x in np.arange(-w,w+.1,.5)]).buffer(1.2) for y,w in((-22,24),(-28.5,17))]),'#ecdcb6')],['#0f4a57',[(U(*[onda_(y,15,150,e) for y,e in((70,30),(18,20),(-24,11),(-54,5))]),'#ecdcb6')],'#e8622c'],['#ecdcb6','#0f4a57'],None),
 arte_t('bondinho','Bondinho','Rio de Janeiro',1913,'Pé do Morro','o Cabo','O rival que vem de ônibus e volta a pé.','flamula','#f3c51d',[(m(bonde(),0,4),'#161616')],['#f3c51d',[(m(R(800,46),0,40,giro=24),'#161616'),(m(R(800,8),0,40,giro=24),'#f3c51d')],'#161616'],['#161616','#f3c51d'],None),
 arte_t('garimpo','Garimpo','Belo Horizonte',1908,'Cava Funda','os Peneiras','A torcida canta sentada e reclama em voz baixa.','quadro','#4a2a18',[(m(bateia(),0,-6),'#d9a531'),(U(m(pincho(4,8,.3),0,24),m(pincho(4,4.6,.3),15,18),m(pincho(4,4.6,.3),-15,18)),'#f6dc8a')],['#4a2a18',[(Polygon([(-270,350),(-120,350),(0,150),(120,350),(270,350),(270,250),(0,40),(-270,250)]),'#d9a531')],'#d9a531'],['#d9a531','#4a2a18'],None),
 arte_t('coxilha','Coxilha','Porto Alegre',1910,'Várzea do Sul','o Barro','Joga na lama e gosta. No seco, estranha.','morro','#e2cfa8',[(folha([(-40,-42),(-40,-16),(-18,-6),(6,-18),(24,-10),(40,-20),(40,-42)]),'#1f4630'),(m(pinheira(46),6,6),'#1f4630')],['#e2cfa8',[(folha([(-300,-380),(-300,-60),(-120,10),(20,-70),(150,-20),(300,-90),(300,-380)]),'#1f4630')],'#1f4630'],['#1f4630','#e2cfa8'],None)]

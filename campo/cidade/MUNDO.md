@@ -1,5 +1,7 @@
 # O mundo: uma ilha
 
+**30/12, 11h30, Victor: o time do Baixada,** com estádio lá embaixo, na parte da Baixada. Entra no lugar do Estivadores. **Armazém Nove:** estádio pequeno e apertado entre o porto e a areia, um lado da arquibancada é um galpão de tijolo, atrás do outro gol passam guindaste e navio. Vento salgado que entorta escanteio, areia no túnel, gaivota no travessão. Forma nossa, não copia o real. Pode ter dia de jogo com balsa lotada e a orla fechada. **Escudos e camisas do Morumbas (pavão) e do Baixada (siri): `marca/times/`.** O estádio do Morumbas chama-se provisoriamente Tigela do Barranco.
+
 ## 30/12, 11h20: CLUBES DA CAPITAL E O BRÁS (Victor)
 **Na capital só existem três clubes: Morumbas, Cortinas e Coqueiros.** Saíram Ferroviários do Brás, Colegial, Caravela e Tecelão. Times de outras cidades continuam, só como visitantes e nas narrações da rádio.
 

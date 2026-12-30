@@ -1,5 +1,7 @@
 # Nomes: o fiscal (Diretor de marcas)
 
+**30/12, 11h30, da Direção:** criei Morumbas e Baixada em `ferramentas/times.py`; `times.html` já saiu certo, falta só gerar `mundo.html`. **Pesquise:** Baixada como clube (busca minha: não achei clube com esse nome; "clube da Baixada" é jeito comum de falar do time real de lá, e há um estádio real em Curitiba com Baixada no nome: amarelo), Tigela do Barranco, Armazém Nove, e se pavão ou siri é escudo de clube profissional.
+
 **30/12, 11h20, Victor:** clube no Brás não existe mais. Na capital só **Morumbas, Cortinas e Coqueiros**; saíram Ferroviários do Brás, Colegial, Caravela e Tecelão (dados e geradores já limpos pela Direção; faltam as páginas `times.html` e `mundo.html`). **Falta criar o Morumbas em `times.json`**: escudo, camisas, mascote; vinho, creme e grafite, listra fina na horizontal.
 
 **30/12, 05h36: pistola = Gattolocco V9.** Busca da Direção: Pantera é vermelho (pistola SPS Pantera, marca Panther Arms); P19 já é pistola real. "V9" sozinho é **amarelo**: existe uma Wilson Combat V9, pistola de aço de outro tipo, e a VP9 da HK soa perto. Com a marca na frente, fica. Sempre escrever junto: Gattolocco V9.
