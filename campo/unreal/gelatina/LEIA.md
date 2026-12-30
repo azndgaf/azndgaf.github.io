@@ -1,5 +1,14 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+## Versão 8 (30/12, 18h15): o primeiro soco em primeira pessoa (`src/soco.js`)
+**Sangue da versão 7: o Victor aprovou ("achei o sangue top"). É o padrão do jogo.**
+1. **Golpe:** sai da guarda, recua um tico, acelera, encosta e volta. Jab de esquerda, direto de direita. Clique no lado da cabeça vira cruzado. A outra mão protege o queixo.
+2. **Peso:** no contato o tempo quase para por 4 a 6 centésimos, a câmera avança e a imagem treme pouco. O pescoço amolece por meio segundo e a cabeça gira para onde o soco mandou.
+3. **Rosto:** afunda onde pegou e treme mais embaixo do que em cima. Fica vermelho na hora, incha, escurece com o tempo. Repetir no mesmo osso abre corte, que escorre e suja a luva.
+4. **Corpo:** soco na barriga dobra e deixa sem ar. Nocaute quando a vida acaba, ou por sorte em golpe forte com pouca vida.
+5. **Clique rápido** fica guardado por 0,4 s, para o combo sair.
+**Falta:** ele se defender e bater de volta, som próprio de luva, gancho por baixo e esquiva.
+
 ## Versão 7 (30/12, noite): o sangue na parede. O Victor viu: "escorre e fica mais largo, geralmente é o contrário". Estava certo
 **O erro:** a mancha inteira andava e se espalhava para os lados. Na parede de verdade os lados grudam e só a ponta de baixo avança.
 1. **Escorrido novo** (`src/escorridos.js`): cabeça cheia na frente, rastro mais fino atrás. Cada pedaço de rastro gasta sangue da cabeça, então ela afina, anda aos trancos e para com um pinguinho na ponta. Dois que se encontram viram um; quem passa em trilha molhada vai mais longe.
