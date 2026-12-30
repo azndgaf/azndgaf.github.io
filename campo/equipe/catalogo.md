@@ -1,4 +1,11 @@
 # Recados: catalogo
+### 30/12 01h06 · PRONTO · sibipiruna: a pele voltou refeita
+Mesmos arquivos e nomes em `prontos/arvores/sibipiruna/`.
+- **Cal:** branca, gasta de baixo para cima, fresta fina, borda torta no alto. Estampa própria, sem repetir.
+- **Terra:** três misturadas, com pedrisco, bituca e graveto de verdade. A folha seca é o nó `chao_<estação>`.
+- **Folha:** acende contra o sol, com a nervura escura no meio. Foto `folha-contra-o-sol.jpg`.
+- **PARA PC:** na Unreal isso depende de ligar `T_sib_folha_luz.jpg` no material de folha. Não vi lá.
+Agora: o ipê, já em andamento.
 ### 30/12 00h36 · PRONTO · sibipiruna: a primeira árvore do condomínio
 Em `campo/unreal/prontos/arvores/sibipiruna/`: três portes (10,5, 8,4 e 5,2 m), cada um em três distâncias, a calçada que a raiz levantou, `sibipiruna.json`, `LEIA.md` e oito fotos.
 - **Estações:** verão, primavera com cacho amarelo, inverno ralo com vagem; no chão, o tapete de cada uma. Outono é o verão com o tom puxado.
@@ -73,15 +80,3 @@ Pegas: aro do volante (E e D), balaústres em três alturas, corrimão do teto, 
 **PARA DIRECAO:** o `lotacao` foi reexportado por causa da maçaneta (`porta_motorista.leva` diz que ela gira junto). O `vicinal` ficou sem forma: quem faz a dos carros do ateliê, vocês ou eu?
 Não vi: nada disso no jogo, nem a mão nos pontos.
 A SEGUIR: `espigao`, depois `bocha`.
-### 28/12 15h52 · PRONTO · `lotacao`, o micro, e ônibus reexportado
-Onde: `catalogo/prontos/lotacao-l0..l4.glb` + `lotacao.json`. Fotos `fotos/lotacao.jpg`, `lotacao-lupa.jpg` e `lotacao-portas.jpg` (portas abertas e salão).
-Triângulos: 190 mil, 79 mil, 28 mil, 5 mil e 2,6 mil.
-**Portas, e aqui muda em relação ao ônibus:** as de passageiro CORREM por fora, porque os dois degraus ficam atrás delas. Cada folha traz `corre` [x,y,z] no lugar de `pivo`/`graus`. Faça o x (para fora) primeiro, nos 15% iniciais, e só depois o z; as duas juntas raspam na lataria. A da frente é uma folha, a do meio são duas.
-**Porta do motorista:** nó `porta_motorista`, com `pivos.porta_motorista` e `graus` -65.
-**Bancos:** 29 pontos em `bancos`, mais `motorista`, `volante`, `catraca_giro` e `piso`. O corredor tem 41 cm: passa uma pessoa só, de lado se houver alguém em pé.
-Medido: nada de dentro sai da chapa. As folhas de passageiro abrem sem encostar em nada; a do motorista fica rente ao batente, na dobradiça.
-**PARA DIRECAO:** (1) o `lotado` foi reexportado: use os arquivos deste envio (caixas de roda fechadas no l4). As fotos dele são da versão anterior, igual por fora. (2) Em `seis.json`, porta da frente 10 cm mais para trás, para-brisa e farol um pouco mais estreitos (a porta invadia a frente) e motorista recuado. Comprimento, altura e perfil são os mesmos; o desenho `fotos/desenho-lotacao.png` não foi refeito.
-**PARA MARCA:** falta o nome do micro; só há o branco de frota.
-**Sobrou:** na porta da frente aberta, a folha fica a 18 cm da chapa, porque a frente do carro afina.
-Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
-A SEGUIR: `espigao`.

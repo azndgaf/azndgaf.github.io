@@ -4,7 +4,7 @@ import numpy as np,math,json,os,sys; from scipy.spatial import cKDTree
 AQ=os.path.dirname(os.path.abspath(__file__)); SAI=os.environ.get('ARV_SAIDA','/tmp/arv/'); CASA=json.load(open(SAI+'casas.json')); HC=np.load(SAI+'casca_h.npy')
 norm=lambda a:np.asarray(a,float)/np.maximum(np.linalg.norm(np.asarray(a,float),axis=-1,keepdims=True),1e-9); ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b-a),0,1))
 PORTE=dict(adulta=dict(H=10.5,R=5.2,fuste=2.5,r0=.215,n=6800,pontas=1.,sem=3),larga=dict(H=8.4,R=5.0,fuste=2.2,r0=.185,n=5600,pontas=1.,sem=12),nova=dict(H=5.2,R=2.1,fuste=2.0,r0=.062,n=1500,pontas=1.,sem=21))
-def esqueleto(H,R,fuste,n,sem,**_):
+def esqueleto(H,R,fuste,n,sem,inercia=.55,sobe=.05,abre=.62,mata=.30,**_):
     g=np.random.default_rng(sem); D=.20; zc=fuste+(H-fuste)*.46; A=[]
     while len(A)<n:                                         # copa redonda, um pouco achatada, mais cheia na casca
         p=g.normal(size=3); p/=np.linalg.norm(p); r=g.random()**.40; q=p*r*[R,R,(H-zc)]; q[2]*=1. if q[2]>0 else .62; az=math.atan2(p[1],p[0]); lob=.95+.11*math.sin(3*az+sem)+.07*math.sin(5*az+2*sem+3*p[2])+.06*math.sin(4.2*p[2]+2*az+sem); A.append(q*[lob,lob,1]+[0,0,zc])
@@ -12,7 +12,7 @@ def esqueleto(H,R,fuste,n,sem,**_):
     while z<fuste: P.append([.10*math.sin(z*1.3+a0)*ss(0,1.5,z),.09*math.sin(z*1.0+a0*2)*ss(0,1.5,z),z]); z+=D
     P=[np.array(p) for p in P]; pai=[-1]+list(range(len(P)-1)); top=len(P)-1; m=4
     for k in range(m):                                      # três ou quatro pernas saem perto umas das outras
-        a=a0+k*2*math.pi/m+g.uniform(-.3,.3); d=np.array([math.cos(a)*.62,math.sin(a)*.62,1.]); d/=np.linalg.norm(d); j=max(top-k%3,1); p=P[j]
+        a=a0+k*2*math.pi/m+g.uniform(-.3,.3); d=np.array([math.cos(a)*abre,math.sin(a)*abre,1.]); d/=np.linalg.norm(d); j=max(top-k%3,1); p=P[j]
         for i in range(4): p=p+(d+[0,0,.05*i])*D; P.append(p); pai.append(j); j=len(P)-1
     viva=np.ones(len(A),bool); ini=top
     for it in range(260):
@@ -22,22 +22,23 @@ def esqueleto(H,R,fuste,n,sem,**_):
         for k,v in zip(i[ok],V[ok]): ac.setdefault(k,[]).append(v)
         nv=0
         for k,v in ac.items():
-            b=P[k]-P[pai[k]] if pai[k]>=0 else np.array([0,0,1.]); v=norm(np.mean(v,0)+norm(b)*.55+g.normal(0,.12,3)+[0,0,.05]); q=P[k]+v*D
+            b=P[k]-P[pai[k]] if pai[k]>=0 else np.array([0,0,1.]); v=norm(np.mean(v,0)+norm(b)*inercia+g.normal(0,.12,3)+[0,0,sobe]); q=P[k]+v*D
             if min((np.linalg.norm(q-P[c]) for c in [k]),default=1)<.05: continue
             P.append(q); pai.append(k); nv+=1
-        d,_=cKDTree(np.array(P[ini:])).query(A); viva&=d>.30
+        d,_=cKDTree(np.array(P[ini:])).query(A); viva&=d>mata
         if nv==0 or viva.sum()<4: break
     return np.array(P),np.array(pai),g,zc
+PONTA=.0052
 def cadeias(P,pai,r0):
     n=len(P); fl=[[] for _ in range(n)]; [fl[p].append(i) for i,p in enumerate(pai) if p>=0]; ordem=list(range(n))[::-1]; nt=np.zeros(n)
     for i in ordem: nt[i]=1 if not fl[i] else sum(nt[c] for c in fl[i])
-    e=math.log(nt[0])/math.log(r0/.0052); r=.0052*nt**(1/e); C=[]; pil=[(0,None)]
+    e=math.log(nt[0])/math.log(r0/PONTA); r=PONTA*nt**(1/e); C=[]; pil=[(0,None)]
     while pil:
         i,de=pil.pop(); c=[i] if de is None else [de,i]
         while fl[c[-1]]: f=sorted(fl[c[-1]],key=lambda k:-nt[k]); [pil.append((k,c[-1])) for k in f[1:]]; c.append(f[0])
         C.append(c)
     return C,r,nt
-RZ=[]
+RZ=[]; CAIADA=True; ALT_CAL=1.25
 def tubos(P,C,r,g,H,partes=1.,leve=False):
     """pele dos galhos; o tronco abre em raiz e leva a casca em volume até 3 m"""
     V,N,U,F,K,M=[],[],[],[],[],[]; pont=[]; b=0; RZ[:]=[]
@@ -54,7 +55,9 @@ def tubos(P,C,r,g,H,partes=1.,leve=False):
         W=np.array(W); B=np.cross(T,W); a=np.arange(ns+1)/ns*2*math.pi; R=np.repeat(q[:,None],ns+1,1); rep=max(1,round(2*math.pi*q[0]/.8)); vv=t/.8+ci*.37; uu=a/(2*math.pi)*rep
         if ci==0:                                           # sapopema: cinco raízes que descem, e a casca
             fa=np.array([.4,1.55,2.8,4.15,5.3])+g.uniform(-.2,.2,5); fo=g.uniform(.7,1.25,5); z=X[:,2:3]; fl=np.exp(-z/.20)*.62+np.exp(-z/.75)*.16; ang=np.arctan2(np.sin(a),np.cos(a)); co=sum(f*np.exp(-((np.angle(np.exp(1j*(a-k))))/.30)**2) for k,f in zip(fa,fo)); R=R*(1+fl*(.20+1.15*co)[None])*(1+.035*np.sin(3*a+z*1.4)+.025*np.sin(5*a-z*2.1)); hh=HC[((1-vv[:,None]%1)*512).astype(int)%512,((uu[None]%1)*512).astype(int)%512]; hh[:,-1]=hh[:,0]; R=R+(hh-.6)*.016*ss(3.2,2.2,z)
-        S=X[:,None]+R[...,None]*(W[:,None]*np.cos(a)[None,:,None]+B[:,None]*np.sin(a)[None,:,None]); du=np.roll(S[:,:-1],-1,1)-np.roll(S[:,:-1],1,1); dv=np.gradient(S,axis=0)[:,:-1]; nn=norm(np.cross(du,dv)); nn*=np.sign((nn*(S[:,:-1]-X[:,None])).sum()); nn=np.concatenate([nn,nn[:,:1]],1); n_,k=S.shape[:2]; i=np.arange(n_-1)[:,None]*k+np.arange(k-1)[None]+b; f=np.vstack([np.stack([i,i+1,i+k+1],-1).reshape(-1,3),np.stack([i,i+k+1,i+k],-1).reshape(-1,3)]); fase=(ci*.6180339)%1; zz=S[...,2]/H; V.append(S.reshape(-1,3)); N.append(nn.reshape(-1,3)); U.append(np.stack(np.broadcast_arrays(uu[None],vv[:,None]),-1).reshape(-1,2)); F.append(f); K.append(np.stack([np.clip(zz,0,1)**1.6,np.full(zz.shape,fase),np.broadcast_to((np.clip(1-q/.02,0,1)*.25)[:,None],zz.shape),np.ones(zz.shape)],-1).reshape(-1,4)); M.append(((f.min(1)-b)//k<np.searchsorted(X[:,2],1.12)).astype(int) if ci==0 else np.zeros(len(f),int)); RZ.extend([(W[0]*math.cos(x)+B[0]*math.sin(x),y) for x,y in zip(fa,fo)] if ci==0 else []); b+=n_*k; pont.append((X,T,q,fase))
+        S=X[:,None]+R[...,None]*(W[:,None]*np.cos(a)[None,:,None]+B[:,None]*np.sin(a)[None,:,None]); du=np.roll(S[:,:-1],-1,1)-np.roll(S[:,:-1],1,1); dv=np.gradient(S,axis=0)[:,:-1]; nn=norm(np.cross(du,dv)); nn*=np.sign((nn*(S[:,:-1]-X[:,None])).sum()); nn=np.concatenate([nn,nn[:,:1]],1); n_,k=S.shape[:2]; i=np.arange(n_-1)[:,None]*k+np.arange(k-1)[None]+b; f=np.vstack([np.stack([i,i+1,i+k+1],-1).reshape(-1,3),np.stack([i,i+k+1,i+k],-1).reshape(-1,3)]); fase=(ci*.6180339)%1; zz=S[...,2]/H; V.append(S.reshape(-1,3)); N.append(nn.reshape(-1,3)); U.append(np.stack(np.broadcast_arrays(uu[None],vv[:,None]),-1).reshape(-1,2)); F.append(f); K.append(np.stack([np.clip(zz,0,1)**1.6,np.full(zz.shape,fase),np.broadcast_to((np.clip(1-q/.02,0,1)*.25)[:,None],zz.shape),np.ones(zz.shape)],-1).reshape(-1,4)); M.append(np.zeros(len(f),int)); RZ.extend([(W[0]*math.cos(x)+B[0]*math.sin(x),y) for x,y in zip(fa,fo)] if ci==0 else []); b+=n_*k; pont.append((X,T,q,fase))
+        if ci==0 and CAIADA:                                # a cal tem estampa própria: dá uma volta só no tronco e vai do chão a 1,25 m
+            kc=int(np.searchsorted(t,ALT_CAL))+1; ff=F[-1]; cima=(ff.min(1)-(b-n_*k))//k>=kc-1; o0=b-n_*k; baixo=ff[~cima]-o0; F[-1]=ff[cima]; M[-1]=np.zeros(cima.sum(),int); V.append(S[:kc].reshape(-1,3)); N.append(nn[:kc].reshape(-1,3)); U.append(np.stack(np.broadcast_arrays(np.linspace(.001,.999,k)[None],np.minimum(t[:kc]/ALT_CAL,.999)[:,None]),-1).reshape(-1,2)); K.append(K[-1][:kc*k]); F.append(baixo+b); M.append(np.ones(len(baixo),int)); b+=kc*k
     V,N,U,F,K,M=map(np.concatenate,(V,N,U,F,K,M)); return V,N,U,F,K,M,pont
 def folha_malha(n=3,m=2,queda=.35,dobra=.22):
     """uma folha: quadro de 1 x 1 m com o pé em (0,0); arqueia para baixo e dobra em V no meio"""

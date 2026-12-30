@@ -1,0 +1,87 @@
+{
+ "sistema": "metros, +Y cima; zero no pé do tronco",
+ "roupa": "mostre madeira e UMA roupa: folhas_verao, folhas_outono ou flor; vagens depois da flor. No l0 a flor é um nó só: a cor é a textura T_ipe_flor_<roxo|amarelo|branco>_cor.jpg. No l1 e no l2, um nó por cor",
+ "vento": {
+  "onde": "UV1.x, UV1.y, UV2.x, UV2.y",
+  "UV1x": "quanto o tronco verga",
+  "UV1y": "fase do galho",
+  "UV2x": "quanto a folha treme",
+  "UV2y": "sombra de dentro da copa"
+ },
+ "florada": {
+  "roxo": "junho e julho",
+  "amarelo": "agosto e setembro",
+  "branco": "setembro e outubro",
+  "dura": "4 dias a 2 semanas, sem folha"
+ },
+ "troca": {
+  "l1": "a partir de 18 m",
+  "l2": "a partir de 60 m"
+ },
+ "portes": {
+  "adulto": {
+   "l0": 452144,
+   "l1": 19544,
+   "l2": 256,
+   "nos": {
+    "l0": {
+     "madeira": 46264,
+     "folhas_verao": 58680,
+     "folhas_outono": 36948,
+     "flor": 309440,
+     "vagens": 812
+    },
+    "l1": {
+     "madeira": 4954,
+     "folhas_verao": 3260,
+     "folhas_outono": 2058,
+     "flor_roxo": 2820,
+     "flor_amarelo": 2820,
+     "flor_branco": 2820,
+     "vagens": 812
+    },
+    "l2": {
+     "longe_folhas_verao": 64,
+     "longe_flor_roxo": 64,
+     "longe_flor_amarelo": 64,
+     "longe_flor_branco": 64
+    }
+   },
+   "altura": 9.6,
+   "copa": 7.0,
+   "tronco": 0.33
+  },
+  "novo": {
+   "l0": 105298,
+   "l1": 4782,
+   "l2": 256,
+   "nos": {
+    "l0": {
+     "madeira": 15982,
+     "folhas_verao": 13464,
+     "folhas_outono": 8340,
+     "flor": 67320,
+     "vagens": 192
+    },
+    "l1": {
+     "madeira": 1506,
+     "folhas_verao": 748,
+     "folhas_outono": 488,
+     "flor_roxo": 616,
+     "flor_amarelo": 616,
+     "flor_branco": 616,
+     "vagens": 192
+    },
+    "l2": {
+     "longe_folhas_verao": 64,
+     "longe_flor_roxo": 64,
+     "longe_flor_amarelo": 64,
+     "longe_flor_branco": 64
+    }
+   },
+   "altura": 5.6,
+   "copa": 3.8,
+   "tronco": 0.15
+  }
+ }
+}

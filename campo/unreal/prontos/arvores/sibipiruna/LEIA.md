@@ -17,7 +17,9 @@ Três portes: `adulta` (10,5 m), `larga` (8,4 m, copa baixa) e `nova` (5,2 m). F
 - Ponto de partida: tronco 4 a 10 cm no topo, ciclo de 3 a 5 s; galho 3 cm com a fase; folha 1 cm, 2 a 4 vezes por segundo. Temporal: cinco vezes isso.
 - A importação pode virar o Y da UV (vira `1 - y`); confira na primeira.
 
-**Tronco:** `M_caiada` é a cal até 1,12 m; troque por `M_casca` para tirar. Gire e varie a escala entre 0,9 e 1,1 para não repetir.
+**Tronco:** `M_caiada` tem estampa própria, uma volta no tronco do chão a 1,25 m: cal gasta de baixo para cima, borda torta no alto. Para tronco sem cal, use `M_casca` com a UV vezes (2 na adulta e 1 nas outras; 1,56). Gire e varie a escala entre 0,9 e 1,1 para não repetir.
+
+**Pele refeita às 00h50** (pedido da Direção): cal branca com fresta fina; terra de três misturas com pedrisco, bituca e graveto em volume; folha que acende contra o sol.
 
 **Conferido no Blender, pelos próprios `.gltf`:** primavera, verão e inverno, contra o sol, 20 cm da raiz, fila com os três níveis. **Não vi na Unreal**, não medi custo e **o vento não foi animado**.
 

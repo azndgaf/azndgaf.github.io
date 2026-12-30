@@ -21,7 +21,7 @@ def foliolo(cx,cy,ang,L,W,cor,idade,z=0.,lado=1):
     if idade==1: sb=ss(.55,1.,u+.25*np.abs(v)/W+g.uniform(-.25,.15))
     if idade==2: sb=ss(.9,1.,u+g.uniform(-.2,.05))
     if np.ndim(sb): C=C*(1-sb[...,None])+np.array(SECA)*g.uniform(.8,1.2)*sb[...,None]
-    al=z+ (dom*.9-nv*.55-nl*.16)*L*.035; rg=(.40 if idade<2 else .50 if idade==2 else .78)+.10*nl+.08*(1-dom); lz=np.clip(C*np.array([3.4,3.1,1.5]),0,1)*(1-nv[...,None]*.6)*(1-.25*nl[...,None])*(1 if idade<3 else .5); pinta(x0,y0,x1,y1,a.astype(np.float32),C.astype(np.float32),al,rg,lz.astype(np.float32))
+    al=z+ (dom*.9-nv*.55-nl*.16)*L*.035; rg=(.40 if idade<2 else .50 if idade==2 else .78)+.10*nl+.08*(1-dom); lz=np.clip(C*np.array([5.6,4.7,1.5])*(.80+.35*dom[...,None]),0,1)*(1-nv[...,None]*.72)*(1-.42*nl[...,None])*(1 if idade<3 else .5); pinta(x0,y0,x1,y1,a.astype(np.float32),C.astype(np.float32),al,rg,lz.astype(np.float32))
 def risco(p,r0,r1,cor,z=2.,rug=.6):
     """nervura e pedicelo: cápsulas em fila"""
     p=np.asarray(p,float)
