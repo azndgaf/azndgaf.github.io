@@ -1,5 +1,9 @@
 # Futebol no rádio: um jogo por dia, duas vozes (Victor, 30/12, 12h05)
 
+> **30/12, 12h44, Victor:** "meio esquisito, meio IA like, mas dá pra tankar. Serve pro beta, mais pra frente a gente melhora." **Fica como beta; não regravar agora.**
+>
+> **Quando for refazer:** (1) menos piada: uma a cada 30 segundos, o resto é nome de jogador, distância e respiração; (2) alguém interrompe: repórter de campo, o operador, a Nair; (3) frase que não termina, erro de nome e volta atrás; (4) depois do gol, silêncio e voz baixa, não outra piada; (5) torcida gravada de verdade; (6) o melhor caminho: uma pessoa atua no celular e o conversor de voz do ElevenLabs troca só o timbre. A emoção vem de gente.
+
 **O pedido dele:** futebol o dia todo, transferência inventada, valor surreal, fala de jogador com nome inventado, hinos dos times inventados. O narrador é **um vovô paulistano expressivo e boca suja**. Um jogo por dia. E, em vez de rádio só de futebol, **programas dentro das outras**: o velho na de notícia, um paulistano mais novo na eletrônica, às vezes no **mesmo jogo, ao mesmo tempo, de outro jeito**.
 
 **Decisão:** a Acréscimos sai do dial como estação. **"Acréscimos" vira o nome do programa do velho.** Fica assim:
