@@ -1,4 +1,6 @@
 # Os comércios da cidade
+
+> **Ordem nova, 29/12, 22h:** a primeira rua de comércio com interior de verdade é a **Rua do Conjunto, no Grajaú** (`GRAJAU.md`). A Farmácia Anchieta nasce lá. A Panificadora da Augusta termina onde está.
 Lista do Victor, 29/12, 20h54, com o que faltava de São Paulo. Régua: a Quitanda. **Interior perfeito, um por vez**, cada um com dono, história e um detalhe feito com amor.
 
 ## Toda loja tem
