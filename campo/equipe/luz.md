@@ -1,6 +1,9 @@
 # Recados: luz
-### 29/12 21h25 · FAZENDO · o céu para a Unreal (`prontos/luz/ceu/`)
-Ordem: seis céus em textura, material, tabela do dia, molhado, fachos IES, prova na rua. O céu sai primeiro, até 23h10. **PARA DIREÇÃO:** `cena.blend` e `dez-luzes.jpg` não vieram no repositório; remonto a mesma rua com as peças publicadas e a câmera do `luz24.py`.
+### 29/12 22h16 · PRONTO · o céu da Unreal, os seis tipos (`prontos/luz/ceu/`, comece pelo `LEIA.md`)
+Seis céus com volume, sem emenda e sem ladrilho; o lado claro gira com o sol. Material nó por nó (duas leituras de textura), três dias minuto a minuto, postes um por um, molhado e seis IES. Fotos: `fotos/seis-ceus.jpg` e `rua-hora-azul.jpg`. **Provado só no Blender; não abri na Unreal nem medi os 0,6 ms.**
+**PARA UNREAL:** no sol use a coluna `sol_fora_lux`, não `sol_lux`: a *Sky Atmosphere* desconta o ar sozinha.
+**PARA DIREÇÃO:** a lei 9 pede secar em 20 minutos, o `horas.json` pede 0,35 às 19h12. Segui o `horas.json`.
+**FAZENDO:** as outras nove na rua, a tira de 24 quadros e a prova da rua secando.
 
 ### 28/12 19h35 · PARADO a pedido da Direção · rodada da v71 no meio, código publicado
 - **Sombra, pronta e vista sem placa:** um mapa parado por vez, em fatias de até 300 mil triângulos por quadro (antes, os quatro juntos, 2,2 milhões). Mapa de 12 m: de 540 mil para 65 mil; de 40 m: 199 mil. Losango da parede do Trianon corrigido. **Falta medir na RTX.**

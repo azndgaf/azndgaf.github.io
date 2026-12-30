@@ -14,7 +14,7 @@ def dia(nome,mes,d,ceus,tapa,nivel,chuva,molh,nev):
     for m in range(1440):
         az,al=sol(mes,d,m/60); n=nivel(m); t=tapa(m); f=lambda i:(1-min(n,1))*(1 if i==0 else 0)+(1-abs(n-1) if 0<n<2 else (1 if n==1 else 0))*NUB[i]+max(0,n-1)*TEM[i]
         dia_=rampa(-9,2,al); kc=1+(f(0)-1)*dia_; de=f(1)*dia_; sl=SOL(al)*(1-t) if al>-1.2 else 0; cl=CEU(al)*kc; ev=max(5.05,EV(al)+de); K=CEUK(al)*(1-min(n,1)*dia_)+min(n,1)*dia_*(NUB[2] if n<=1 else NUB[2]+(TEM[2]-NUB[2])*(n-1))
-        if nome=='inverno-garoa' and al<-8: cl=.35+.25*rampa(19.5*60,21*60,m) if m>720 else .35; K=4500-300*rampa(19.5*60,21*60,m) if m>720 else 4500
+        if nome=='inverno-garoa' and al<0 and m>720: g_=rampa(1170,1260,m); cl=max(cl,.35+.25*g_); K-=300*g_
         a=b=ceus[0][2]; mix=0; ga=gb=ceus[0][3]
         for i,(c0,du,tp,g) in enumerate(ceus):
             if m>=c0:
@@ -22,7 +22,7 @@ def dia(nome,mes,d,ceus,tapa,nivel,chuva,molh,nev):
                 else: b,gb=tp,g; mix=rampa(c0,c0+du,m)
         gira=m*.05                                                             # 3 graus por hora do jogo: o vento
         passo=2.0+4.0*(rampa(-7,-5,al)*(1-rampa(-1.5,1.,al)) if m>720 else rampa(-5,-3,al)*(1-rampa(4,7,al)))
-        L.append(dict(minuto=m,hora=f'{m//60:02d}:{m%60:02d}',sol_azimute=round(az,2),sol_altura=round(al,2),yaw=round((az-135+180)%360-180,2),pitch=round(-al,2),sol_lux=round(sl,1),sol_kelvin=round(SOLK(al)) if al>-1.2 else 0,ceu_lux=round(cl,2),ceu_kelvin=round(K),ev100=round(ev,3),ceu_a=a,ceu_b=b,mistura=round(mix,3),giro_a=round((ga+gira)%360,2),giro_b=round((gb+gira)%360,2),cidade=round(1.2*(1-rampa(-7,1,al)),3),chuva_mm_h=round(chuva(m),2),molhado=round(molh(m),3),nevoa=round(nev(m),4),segundos_por_minuto=round(passo,2)))
+        L.append(dict(_n=n,_t=t,minuto=m,hora=f'{m//60:02d}:{m%60:02d}',sol_azimute=round(az,2),sol_altura=round(al,2),yaw=round((az-135+180)%360-180,2),pitch=round(-al,2),sol_lux=round(sl,1),sol_kelvin=round(SOLK(al)) if al>-1.2 else 0,ceu_lux=round(cl,2),ceu_kelvin=round(K),ev100=round(ev,3),ceu_a=a,ceu_b=b,mistura=round(mix,3),giro_a=round((ga+gira)%360,2),giro_b=round((gb+gira)%360,2),cidade=round(1.2*(1-rampa(-7,1,al)),3),chuva_mm_h=round(chuva(m),2),molhado=round(molh(m),3),nevoa=round(nev(m),4),segundos_por_minuto=round(passo,2)))
     return L
 zero=lambda m:0.; pts=lambda p:(lambda f,a,b:lambda m:float(f(min(b,max(a,m)))))(PC(*zip(*p)),p[0][0],p[-1][0])
 NS=pts([(0,.006),(337,.010),(576,.003),(672,.002),(1000,.003),(1152,.007),(1320,.006),(1439,.006)])
@@ -55,14 +55,15 @@ def unreal(D):
         return A[t]
     for L in D.values():
         for r in L:
-            al,ph=r['sol_altura'],(r['sol_azimute']-315)%360; al_=max(al,-12); e=0; S=B=G=0
+            al,ph=r['sol_altura'],(r['sol_azimute']-315)%360; al_=max(al,-12); e=0; S=B=G=U=0
             for t,g,w in((r['ceu_a'],r['giro_a'],1-r['mistura']),(r['ceu_b'],r['giro_b'],r['mistura'])):
-                if w>0: e+=w*E(CP.pinta(casca(t),d,t,ph,al_,g,r['cidade'])); s_,b_,g_=CP.cores(t,ph,al_,r['cidade']); S=S+w*s_; B=B+w*b_; G=G+w*g_
+                if w>0: e+=w*E(CP.pinta(casca(t),d,t,ph,al_,g,r['cidade'])); s_,b_,g_=CP.cores(t,ph,al_,r['cidade']); S=S+w*s_; B=B+w*b_; G=G+w*g_; U=U+w*CP.fundo_medio(t,ph,al_,r['cidade'])
             k=r['ceu_lux']/e; T=float(AR.sol(al,.8)@[.2126,.7152,.0722]) if al>-1 else 0
-            fora=min(128000.,r['sol_lux']/max(T,1e-4)) if al>0 and r['sol_lux']>1 else 128000.
-            if al>0 and r['sol_lux']<=1: fora=1.
-            h=CP.hazul(al_); f=h*k*128000./max(fora,1.) if fora>1 else h*0
-            r.update(sol_fora_lux=round(fora),ceu_fator_r=round(f[0],4),ceu_fator_g=round(f[1],4),ceu_fator_b=round(f[2],4),**{f'nuvem_sol_{c}':float('%.5g'%(S[i]*k)) for i,c in enumerate('rgb')},**{f'nuvem_ceu_{c}':float('%.5g'%(B[i]*k)) for i,c in enumerate('rgb')},**{f'nuvem_baixo_{c}':float('%.5g'%(G[i]*k)) for i,c in enumerate('rgb')},cidade_nits=float('%.4g'%(r['cidade']*k)))
+            # perto do horizonte a passagem e em rampa (log), senao o numero cai de 128000 para 5000 num minuto; tapado, sobra um resto de sol
+            T25=float(AR.sol(2.5,.8)@[.2126,.7152,.0722]); alvo=(SOL(max(al,2.5))/(T if al>2.5 else T25)); p=min(1,max(0,(al+4)/6.5)); fora=128000.**(1-p)*min(128000.,alvo)**p
+            n=r.pop('_n'); t=r.pop('_t'); piso=2500**(1-max(0,n-1))*150**max(0,n-1); fora=math.exp(math.log(fora)*(1-t)+math.log(min(fora,piso))*t); r['sol_lux']=round(fora*T,1)
+            gv=1+.7*rampa(10,30,al)*(1-min(1,n)); k=k*gv; h=CP.hazul(al_); f=h*k*128000./fora
+            r.update(sol_fora_lux=round(fora),ceu_fator_r=round(f[0],4),ceu_fator_g=round(f[1],4),ceu_fator_b=round(f[2],4),**{f'nuvem_sol_{c}':float('%.5g'%(S[i]*k)) for i,c in enumerate('rgb')},**{f'nuvem_ceu_{c}':float('%.5g'%(B[i]*k)) for i,c in enumerate('rgb')},**{f'nuvem_baixo_{c}':float('%.5g'%(G[i]*k)) for i,c in enumerate('rgb')},**{f'fundo_{c}':float('%.5g'%(U[i]*k)) for i,c in enumerate('rgb')},cidade_nits=float('%.4g'%(r['cidade']*k)),sky_light=round(1/gv,3))
 if __name__=='__main__':
     unreal(D)
     os.makedirs(AQ+'/../dia',exist_ok=True)

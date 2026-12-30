@@ -22,13 +22,13 @@ O Blueprint lê a linha do minuto em `dia/*.csv`, mistura com a seguinte e grava
 | Nome | Tipo | De onde |
 |---|---|---|
 | `SolDir` | vetor | para o sol: X = cos(altura) x cos(azimute - 315), Y = cos(altura) x sen(azimute - 315), Z = sen(altura) |
-| `CorSol`, `CorCeu`, `CorBaixo` | cor | `nuvem_sol_*`, `nuvem_ceu_*`, `nuvem_baixo_*` (já em nits) |
+| `CorSol`, `CorCeu`, `CorBaixo`, `CorFundo` | cor | `nuvem_sol_*`, `nuvem_ceu_*`, `nuvem_baixo_*`, `fundo_*` (já em nits) |
 | `FatorCeu` | cor | `ceu_fator_*` |
 | `Mistura` | número | `mistura`, de 0 a 1 |
 | `PesoA`, `PesoB` | vetor de 4 | os quatro lados, seção 4 |
 | `AltoA`, `AltoB` | número | SmoothStep(LADO do tipo; 72; altura do sol) |
 | `GiroA`, `GiroB` | número | `giro_a` / 360, `giro_b` / 360 |
-| `TipoA`, `TipoB` | vetor de 4 | contraste, km até sumir, altura em km, nublado (0 a 1), da seção 5 |
+| `TipoA`, `TipoB` | vetor de 4 | contraste, km até sumir, altura em km, camada (0 aberta, 1 cheia, 2 chumbo), da seção 5 |
 
 As duas texturas de cada lado entram como parâmetros de textura num *Dynamic Material Instance*: A e B. **Troque a textura só do lado que está com peso zero.**
 
@@ -37,14 +37,14 @@ As duas texturas de cada lado entram como parâmetros de textura num *Dynamic Ma
 `Peso = ( max(c,0)², max(s,0)², max(-c,0)², max(-s,0)² )`. A soma dá sempre 1, então nada pisca ao virar.
 
 ## 5. Os seis
-| Tipo | LADO | contraste | some em km | altura km | nublado | Quando |
+| Tipo | LADO | contraste | some em km | altura km | camada | Quando |
 |---|---|---|---|---|---|---|
 | `limpo` | 22 | 1,0 | 60 | 1,8 | 0 | manhã, inverno |
 | `algodao` | 24 | 1,2 | 55 | 1,6 | 0 | verão das 9h às 17h |
-| `nublado` | 24 | 2,0 | 26 | 1,0 | 0,55 | sem sol |
-| `chumbo` | 14 | 2,2 | 30 | 0,8 | 1,0 | temporal; a fresta clara fica em +X da casca: **o giro decide para onde ela olha** |
+| `nublado` | 24 | 2,0 | 26 | 1,0 | 1 | sem sol |
+| `chumbo` | 14 | 2,2 | 30 | 0,8 | 2 | temporal; a fresta clara fica em +X da casca: **o giro decide para onde ela olha** |
 | `fogo` | 3,5 | 1,15 | 75 | 3,5 | 0 | sol abaixo de 10 graus, e logo depois que ele some |
-| `noite` | 24 | 2,6 | 22 | 0,9 | 0,6 | noite seca e garoa |
+| `noite` | 24 | 5,0 | 30 | 0,9 | 1 | noite seca e garoa |
 
 ## 6. Os nós, na ordem
 **Direção**
@@ -71,7 +71,7 @@ As duas texturas de cada lado entram como parâmetros de textura num *Dynamic Ma
 **O ar limpo**
 14. `SkyAtmosphereViewLuminance` x `FatorCeu` = **ar**. De dia, menos cor e um pouco de poeira de cidade: ar = ar x 0,70 + brilho x (0,57; 0,60; 0,64). Na hora azul, com o sol abaixo de -3,5 graus, o ar fica como veio. Faça essa passagem por um número no Blueprint.
 15. Mais `SkyAtmosphereLightDiskLuminance` (o disco do sol), x (1 - cobertura)².
-16. Com nublado: `Lerp`(ar; brilho do ar x (0,97; 1; 1,03) x TipoA.A; 0,75) = **fundo**. Sem nublado, fundo = ar.
+16. Camada 0: **fundo** = ar. Camada 1 ou 2: fundo = `Lerp`(ar; CorFundo; 0,75). Só na 2, antes disso: ar = `Lerp`(brilho do ar; ar; 0,45) x 0,42, porque a fresta clara é vista através da chuva.
 
 **A distância**
 17. km = min(TipoA.B / (z + 0,018); 90). **perto** = exp(-km / TipoA.G).
@@ -84,18 +84,18 @@ As duas texturas de cada lado entram como parâmetros de textura num *Dynamic Ma
 22. `Lerp`(céu A; céu B; Mistura), direto em *Emissive Color*. Sem multiplicar por exposição: os números já são nits.
 
 ## 7. O mesmo, num nó *Custom* (HLSL)
-Entradas: V, Sol, LA, RA, LB, RB (*TextureObject*), PA, PB, AA, AB, GA, GB, TA, TB, S, B, G, Ar, Mis. Saída *Float3*. Faz do nó 2 ao 22; `Ar` já chega com o fator e o disco.
+Entradas: V, Sol, LA, RA, LB, RB (*TextureObject*), PA, PB, AA, AB, GA, GB, TA, TB, S, B, G, Fu, Ar, Mis. Saída *Float3*. Faz do nó 2 ao 22; `Ar` já chega com o fator e o disco.
 ```hlsl
-struct F{ static float3 ceu(float3 V,float3 Sol,Texture2D L,SamplerState ls,Texture2D R,SamplerState rs,float4 P,float Al,float gi,float4 T,float3 S,float3 B,float3 G,float3 Ar){
+struct F{ static float3 ceu(float3 V,float3 Sol,Texture2D L,SamplerState ls,Texture2D R,SamplerState rs,float4 P,float Al,float gi,float4 T,float3 S,float3 B,float3 G,float3 Fu,float3 Ar){
   float z=saturate(V.z); float2 uv=float2(atan2(V.y,V.x)/6.2831853-gi, 1-pow(asin(z)/1.5707963,0.7));
   float4 l=L.SampleLevel(ls,uv,0), r=R.SampleLevel(rs,uv,0); l=l*l*1.4; r.rgb=r.rgb*r.rgb*1.4;
   float luz=lerp(dot(l,P),r.r,Al); float3 q=max(0,float3(.30,.62,.78)+(float3(luz,r.g,r.b)-float3(.30,.62,.78))*T.x);
   float c=saturate(dot(V,Sol)), c2=c*c, c8=c2*c2*c2*c2, bo=pow(1-r.a,0.7);
   float3 n=S*q.x*(.80+.55*c2*c+bo*(1.6*c8+5*pow(c,90)))+B*q.y+G*q.z;
-  float3 f=lerp(Ar,dot(Ar,float3(.2126,.7152,.0722))*float3(.97,1,1.03)*T.w,T.w>0?.75:0);
+  if(T.w>1.5) Ar=lerp(dot(Ar,float3(.2126,.7152,.0722)),Ar,.45)*.42; float3 f=lerp(Ar,Fu,T.w>0?.75:0);
   n=lerp(f,n,exp(-min(T.z/(z+.018),90)/T.y)); return lerp(Ar,n,r.a*smoothstep(-.002,.02,V.z)); } };
-float3 a=F::ceu(V,Sol,LA,LASampler,RA,RASampler,PA,AA,GA,TA,S,B,G,Ar);
-[branch] if(Mis>0.001) a=lerp(a,F::ceu(V,Sol,LB,LBSampler,RB,RBSampler,PB,AB,GB,TB,S,B,G,Ar),Mis);
+float3 a=F::ceu(V,Sol,LA,LASampler,RA,RASampler,PA,AA,GA,TA,S,B,G,Fu,Ar);
+[branch] if(Mis>0.001) a=lerp(a,F::ceu(V,Sol,LB,LBSampler,RB,RBSampler,PB,AB,GB,TB,S,B,G,Fu,Ar),Mis);
 return a;
 ```
 **O ruído de vida (se sobrar tempo):** some a `uv` um empurrão de `(M_variacao(uv x 6 + tempo x 0,002) - 0,5) x 0,0012`. A nuvem ferve devagar. Mais uma leitura.
@@ -103,6 +103,7 @@ return a;
 ## 8. O que muda no resto do mapa
 - **Sol:** use `sol_fora_lux`, e **não** `sol_lux`, na *Directional Light* com *Atmosphere Sun Light*. A *Sky Atmosphere* desconta o ar sozinha; com `sol_lux` o fim de tarde escurece duas vezes. `sol_lux` é o que tem de chegar na rua: confira com uma placa branca. Cor da luz em branco; o ar pinta.
 - **De noite:** `sol_fora_lux` continua alto com o sol abaixo do horizonte. É o que acende a hora azul. Desligue só a **sombra** dele.
+- **Branco de verdade:** de dia o céu sai até 1,7 vez mais claro para a câmera do que ilumina. Ponha a coluna `sky_light` na *Intensity Scale* do *Sky Light* e a rua fica no lux certo.
 - ***Sky Light*:** *Movable*, *Real Time Capture*, fatias ligadas (`r.SkyLight.RealTimeReflectionCapture.TimeSlice 1`).
 - **Horizonte:** a *Height Fog* não pinta malha de céu. Deixe a cor dela vir da atmosfera.
 - **Nada repete:** cada céu é uma volta inteira de 360 graus, sem ladrilho. O vento gira a casca 3 graus por hora do jogo; mude o giro inicial a cada dia e a rua vê outra nuvem.
