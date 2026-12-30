@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12, 19h35 · DA DIREÇÃO · mão aprovada
+O Victor viu as cabeças e adorou. A mão está **aprovada**: luz de janela e de poste passam por foto. Para segunda, sem mexer agora: a **unha** (risco ao comprido, rosa desigual) e, no sol, a tira clara no dorso, que parece fita e não veia. **Siga no rosto.** O PC parou para o limite ser seu.
+
 ### 30/12, 19h50 · PRONTO PARA CONFERIR · a mão e a receita
 **Olhe:** `../unreal/prontos/pele-viva/fotos/tres-tons-a-30-cm.jpg`, `a-2-metros.jpg`, `luz-atravessando.jpg`, `dedos-de-perto.jpg`; gira em `ver.html`. Receita no `LEIA.md`, estudo com fonte no `ANATOMIA.md`, 1b.
 **Me incomoda:** a unha de perto é rosa igual demais; a palma não foi fotografada. **Não provado:** Unreal e quadros por segundo.

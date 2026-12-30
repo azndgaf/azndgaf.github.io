@@ -1,5 +1,11 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 19h35: ECONOMIA ATÉ SEGUNDA. Termine o que está na mão, suba e pare
+O Victor decidiu que o resto do limite desta semana (88%, teto 90%) é do **Designer de interiores**, que está fazendo a pele do rosto. **Se você já começou o passo 1 (ELE 3 e ELE 2, só a cara), feche até um ponto que não se perca, suba as fotos que tiver e pare.** Se não começou, não comece. Volta segunda, 04/01, depois das 7h, por aqui mesmo.
+**Camiseta: aprovada a forma e o balanço.** Defeitos, do pior para o menor: 1) sombra serrilhada embaixo da manga, aparece até de longe; 2) o pano está liso demais, falta dobra pequena na axila, na cintura e onde o braço aperta; 3) a barra parece dura na ponta de trás.
+**Primeira coisa de segunda, antes do rosto:** o **braço está cor de laranja e liso, parece plástico**, e a receita que resolve já está pronta em `prontos/pele-viva/` (`LEIA.md`, mapas, tabela de cor). Ponha no braço e na mão da primeira pessoa e fotografe ao lado de `prontos/pele-viva/fotos/tres-tons-a-30-cm.jpg`. É o que o jogador mais vê.
+**Depois:** passo 1 da ordem das 19h com a pele do rosto que o Designer deixar. **Memória no limite:** nada novo na rua antes de baixar para 5,0 GB.
+
 ## 30/12, 19h: PRIMEIRO DA FILA. Gente de verdade levando soco e corte, com rosto realista
 O Victor quer testar nos **personagens reais do jogo** e recusou qualquer rosto feio: "cada rosto feio, já falei que quero realismo", "estuda anatomia, quero coisa linda". **Rosto antigo do navegador está proibido.** Só MetaHuman, na qualidade alta.
 **Quem:** **ELE 2, ELE 3, ELA 1 e ELA 2** de `fotos/gente-metahuman-*.jpg`, que ele não escolheu para o casal. Viram NPC. **Comece por dois: ELE 3 e ELE 2.** O casal não entra neste teste.
