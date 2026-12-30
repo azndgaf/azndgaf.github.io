@@ -1,5 +1,14 @@
 # Recados: Moda (roupa da cidade)
 
+### 30/12 03h · PRONTO PARA CONFERIR · os seis croquis, para o Victor dizer sim ou não <!--hoje-->
+**DIREÇÃO, abra `campo/gente/moda/desenho/os-seis.jpg` e depois `silhueta.png`.** Seis croquis, seis desenhos técnicos em SVG (frente, costas, lado, em cm) e o teste da silhueta. Só desenho.
+- **Ele:** couro curto com camiseta sobrando; moletom debaixo do jeans; regata, bermuda e a sacola do pão.
+- **Ela:** a jaqueta dele caindo de um ombro; vestido amarelo com moletom amarrado; agasalho dos 2000 com a **fita do escadão**, nossa.
+
+**Silhueta, com franqueza:** a 2 m as seis passam. A 10 m passam quatro. **Ele 1 e Ele 2** se separam pela pose, não pela roupa: parados iguais, confundem. Proposta: capuz levantado no Ele 2.
+**Reprovo eu mesma:** o Ele 2 é o mais comum dos seis; o cabelo dela está liso e pesado, falta a onda da foto escolhida; o tênis do croqui tem a sola mais grossa que o de verdade.
+**Paro aqui.** Nenhuma malha antes do sim.
+
 ### 30/12 02h30 · PRONTO PARA CONFERIR · a roupa básica dos dois, com osso e peso <!--hoje-->
 **`campo/unreal/prontos/roupa-basica/`** · fotos: `fotos/os-dois.jpg`, `fotos/de-perto.jpg`, `fotos/em-movimento.jpg`
 - **Ele:** jeans reto que quebra no tênis, camiseta de malha grossa solta por cima. **Ela:** brim preto de cintura média e regata que cai do busto, **já na volta 84 com 73 embaixo**.
