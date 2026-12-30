@@ -1,7 +1,7 @@
 # A esteira: a rua cresce todo dia, sem perder a régua (29/12, 20h45)
 O Victor: "começar a ir pro resto da rua, já ir conectando na Paulista e seguir criando". "Um cara vai criando, depois os designers vêm detalhando." "Acelerar, **mas sem perder o triplo S e os detalhes que trouxemos até aqui**." "Quero ver o jogo funcionando logo."
 
-**Limite, 21h20:** o Victor pediu para não gastar com quem não serve à primeira volta. **Trabalhando:** PC, Cidade, Interiores 1, Obra, Materiais, Dano (um carro), Anima, Física, Luz e Interiores 3. **Terminam uma coisa e param:** Marca (farmácia) e Interiores 2 (térreo do sobrado). **Em pausa até a volta jogável:** Vozes, Sistemas, Som, Catálogo e Gente.
+**Limite, 21h20:** o Victor pediu para não gastar com quem não serve à primeira volta. **Trabalhando:** PC, Cidade, Interiores 1, Obra, Materiais, Dano (um carro), Anima, Física, Luz, Interiores 3 e **Gente** (roupa presa ao corpo, o Nélson, seis pessoas da rua). **Terminam uma coisa e param:** Marca (farmácia) e Interiores 2 (térreo do sobrado). **Em pausa até a volta jogável:** Vozes, Sistemas, Som e Catálogo.
 
 ## Como anda cada pedaço de rua
 | Passo | Quem | O que entrega | Pronto quando |
