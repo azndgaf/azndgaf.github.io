@@ -1,0 +1,36 @@
+{
+ "peca": "camiseta dele",
+ "medidas_cm": {
+  "peito": 118,
+  "comprimento": 78,
+  "folga_extra_na_barriga": 2.5,
+  "bainha": 2.3,
+  "manga_bainha": 2.0,
+  "gola_ribana": 1.6
+ },
+ "tecidos": [
+  {
+   "nome": "ele_camiseta",
+   "simula": "ele_camiseta_molde",
+   "segue": "ele_camiseta",
+   "tipo": "algodão",
+   "gramas_m2": 170,
+   "dobra": "mole",
+   "amortece": "médio",
+   "preso": "cor vermelha: 1 na costura do ombro e no decote, 0 no resto, passagem de 3 cm",
+   "corre_no_varao": false,
+   "sai_na_mao": false,
+   "superficie": "tecido",
+   "bate_em": [
+    "corpo",
+    "braços",
+    "ele_calca",
+    "banco do carro"
+   ],
+   "folga_do_corpo_cm": 0.45,
+   "espessura_cm": 0.15,
+   "afasta_dele_mesmo_cm": 1.6,
+   "atrito": 0.35
+  }
+ ]
+}

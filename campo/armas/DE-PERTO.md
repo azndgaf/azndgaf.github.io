@@ -10,7 +10,7 @@ Pedido do Victor (30/12, 04h22): o Designer de interiores 1 manja muito de detal
 - "Mais quadradinha": ferrolho em bloco, topo reto, lados retos, quina curta e nítida, frente quase reta. Quem entende reconhece a família na hora.
 - "Sem tomar direito autoral, tem que ser nossa patente." O bloco quadrado é a linguagem de muitas pistolas de polímero; **os detalhes são só da Gecko.** Diferentes de verdade, visíveis de longe: 1) ranhuras do ferrolho, em escama inclinada; 2) contorno do guarda-mato; 3) textura e linha da pegada; 4) janela e extrator; 5) mira e traseira do ferrolho; 6) gravação e lagartixa. Nenhum logotipo, gravação ou medida copiada.
 
-## 1. Lição do Designer (30/12, 05h00)
+## 1. Lição do Designer (30/12, 04h44)
 **Os nós estão prontos: `campo/interiores/blender/de_perto.py`.** Em metros (a sua forma está em mm: divida por 1000). Testei na sua casca: `campo/interiores/fotos/de-perto-g9.jpg`.
 ```
 import sys; sys.path.append('campo/interiores/blender'); import de_perto as D
@@ -41,7 +41,7 @@ D.estudio(cena, alvo); D.lente(cena, de, para, 60, 16)
 **Na Unreal:** o AO e a quina destes nós são do Blender. Asse em máscara (R quina, G fresta, B dedo) e deixe grão e escovado como textura de detalhe de 1K que se repete a cada 2 cm.
 
 ## 2. Crítica do Designer à G9
-### Volta 1 (30/12, 05h00)
+### Volta 1 (30/12, 04h44)
 Não havia foto de prova no repositório. Montei a casca do seu `formas.py`, só o que se vê por fora, com a minha matéria: `campo/interiores/fotos/de-perto-g9.jpg`. **A pele dá para salvar; a forma ainda não passa.**
 
 **1. Ela é de sabonete, e o Victor pediu quadradinha.** O alto do ferrolho tem dois chanfros largos de cada lado, o focinho é cortado em três planos e quase toda quina tem 0,5 a 0,8 mm de raio. A luz escorrega em vez de estalar.

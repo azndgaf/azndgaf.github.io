@@ -13,7 +13,7 @@ Régua: vi no navegador uma foto de loja, a mesma calça antes e depois de meses
 Cós 87,5 de volta, quadril 107, joelho 45,5, boca 43. A barra foi aberta na frente até 3 cm para passar por cima do tênis.
 
 ## O que falta ou me incomoda
-- **A camiseta antiga não serve por cima desta calça:** o quadril agora tem a folga do molde e o cós fura a malha. Nas fotos abri a camiseta só para a prova; sentado, ainda fura na cintura e no ombro. Resolve com a camiseta nova.
+- A camiseta antiga não serve por cima desta calça. Use a nova, abaixo.
 - O desbotado da coxa tem mancha um pouco marcada demais.
 - O fiapo da barra atrás é pintado, não é fio solto.
 - Olhei só andar e sentar, das dez poses. Pele de baixo escondida, como na básica.
@@ -21,3 +21,31 @@ Cós 87,5 de volta, quadril 107, joelho 45,5, boca 43. A barra foi aberta na fre
 - **"Ponto Firme"** na etiqueta de couro é nome provisório: **Marca, confira.**
 
 Fonte: `campo/interiores/alfaiate/` (`molde`, `calca`, `monta`, `prova`). Gerado por nós, letras OFL, custo zero.
+
+# Camiseta dele, para simular (30/12)
+**Tudo do Blender e de uma simulação minha. Não testei no Chaos Cloth nem no MetaHuman.**
+
+| Arquivo | O que é |
+|---|---|
+| `ele_camiseta_molde.glb` | **a que simula:** uma face, 2.452 vértices, 2.392 quadrados de uns 2,3 cm, só quatro aberturas (barra, gola, duas mangas) |
+| `ele_camiseta.glb` | **a que se vê:** 24.688 triângulos, bainha dobrada de 1,5 mm, costura dupla, avesso com galoneira, gola canelada. Segue a de cima |
+| `ele_camiseta.json` | bloco `tecidos`: peso, atrito, no que bate, `superficie` |
+
+## Ligar
+1. As duas têm os 26 ossos e o repouso da `roupa-basica`.
+2. **Vermelho = preso** (1 no decote e na costura do ombro, 0 no resto, passagem de 3 cm). **É o contrário da calça**, onde vermelho é o que balança. Se precisar do inverso, está no verde.
+3. **Não prenda a barriga nem a barra.** A folga de 2,5 cm na frente só funciona solta.
+4. **Bainha mais dura que o resto:** na minha conta, 14 vezes na barra, 30 na manga, 20 na gola e 5 do peito para cima. Sem isso a manga vira na ponta e o peito faz prega.
+5. **Duas matérias:** `M_ele_camiseta` (molde, 4K) e `M_ele_camiseta_acabamento` (bainha e gola, repete a cada 10 cm).
+6. **O algodão:** `algodao_cor` e `algodao_normal` no **segundo UV**, 5 cm por volta, só na primeira matéria. Cor final = cor x algodão dividido por 0,216 (é o cinza 128 em luz linear). Tire entre 1,5 e 3 m.
+7. **Forma `sentado`:** a dobra que saiu da simulação, para quando o tecido estiver dormindo ou longe.
+
+## Conferido em número
+Peito 118, comprimento 78. Em pé, nenhum ponto dentro do corpo ou da calça. Sentado, 45 de 13.268 pontos entram até 7 mm na calça, todos na lombar, espremidos pelo encosto de prova. Não aparece.
+
+## O que me incomoda
+- Só simulei em pé e sentado no carro. Andar, correr e vento são do PC.
+- Em pé ela cai bem lisa; a dobra funda aparece quando ele se mexe.
+- O encosto da prova é um bloco reto meu, não o banco do carro.
+
+Fonte: `campo/interiores/alfaiate/` (`folha_camiseta`, `cai`, `suave`, `malha_tex`, `veste`, `foto_camiseta`, `entrega_camiseta`).

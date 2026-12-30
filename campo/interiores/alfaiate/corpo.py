@@ -1,5 +1,5 @@
 # Lê os GLB da Gente e da Moda: ponto, peso, osso, pose. Metros, eixo do glTF (x dele à esquerda, y cima, z frente).
-import json, struct, numpy as np, os; AQ = os.path.dirname(os.path.abspath(__file__)); PR = AQ + '/../../unreal/prontos/'
+import sys, json, struct, numpy as np, os; AQ = os.path.dirname(os.path.abspath(__file__)); PR = AQ + '/../../unreal/prontos/'
 def le(arq):
     f = open(arq, 'rb').read(); n = struct.unpack('<I', f[12:16])[0]; J = json.loads(f[20:20 + n]); b = f[28 + n:]; T = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}; NC = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4, MAT4=16)
     def ac(i): a = J['accessors'][i]; v = J['bufferViews'][a['bufferView']]; t = T[a['componentType']]; q = np.frombuffer(b, t, NC[a['type']] * a['count'], v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, NC[a['type']]); return q.astype(float) / np.iinfo(t).max if a.get('normalized') else q

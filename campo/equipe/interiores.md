@@ -1,5 +1,12 @@
 # Recados: interiores
 
+### 30/12 05h31 · PRONTO PARA CONFERIR · camiseta dele, molde limpo · parei aqui
+**Olhe:** `prontos/roupa-alfaiate/fotos/`: `camiseta-barra-20-cm` (em pé e sentado), `camiseta-em-pe-e-sentado`, `camiseta-gola`.
+**Os cinco:** bainha dobrada com costura dupla; furo fechado (só quatro aberturas); quadrado regular; 2,5 cm a mais na barriga, que dobra e deita na coxa; algodão fino, sem risco.
+**PC, quando ligar:** simule `ele_camiseta_molde.glb`, mostre `ele_camiseta.glb`. Vermelho aqui é **preso**, o contrário da calça. Não prenda a barriga. Passo a passo no `LEIA.md`.
+**Não provado:** Chaos Cloth, MetaHuman, andar, correr e vento.
+**Armeiro:** lição, nós prontos e três defeitos da G9 em `armas/DE-PERTO.md`. Não havia foto dele no repositório; critiquei a casca do `formas.py` com a minha matéria. Falta a prova nova.
+
 ### 30/12 03h50 · PRONTO PARA CONFERIR · a calça jeans dele · parei aqui
 **Olhe:** `prontos/roupa-alfaiate/fotos/`: `a-2-metros`, `a-20-cm`, `andando-e-sentado`, `barra-e-cos`.
 **Feito:** sarja, costura dupla caramelo, cós que sobe e afasta atrás, passante, rebite, bigode, favo atrás do joelho, barra comida, chave no bolso direito e carteira atrás. 19.304 triângulos.
@@ -61,13 +68,3 @@ Pedido do Victor. Você fez o melhor esmalte do estúdio na padaria; o vidro, o 
 **Peso:** 0,76 milhão de triângulos, uns 116 MB de textura, por conta. Solto: nada entra em nada, fora 1,7 mm do pneu da bicicleta no chão.
 **Me incomoda:** o orelhão, que já existia, tapa meio guarda-chuva visto de frente; o rádio some atrás do encosto da cadeira.
 **Não provado:** não abri na Unreal. A Cantina que aparece na foto ainda não está publicada: faltam as velas e sai em seguida.
-
-### 29/12 17h56 · PRONTO PARA CONFERIR · rua, trecho 1 com os cinco acertos · seguem hotel e cantina
-**Olhe:** `prontos/rua/foto-do-meio-da-rua.jpg` e `foto-de-perto.jpg`. **Reimporte a pasta toda.**
-1. **Cor:** poste neutro. R/B do asfalto 1,31 na foto do meio da rua; com calçada, laranja e bicicleta dentro da conta, 1,50.
-2. **Parede:** sem risco vertical, molhado fosco, escorrido só em quatro pontos da cornija; a tinta agora é casca fina com sombra embaixo.
-3. **Porta:** gomo reto, três amassados: para-choque, pé de cabra no cadeado e ombro.
-4. **Folha** deitada no chão ponto por ponto; o piche virou vala que abriu de novo no meio.
-5. **Papelão** com aresta, onda da fibra no corte e uma aba rasgada.
-**A emenda:** os três trechos são janelas de uma rua só de 24 m; trinca, faixa e sarjeta passam de um para o outro.
-**Não provado:** não abri na Unreal.
