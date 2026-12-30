@@ -57,3 +57,5 @@ Prova nova: ponha a foto a 20 cm em `gecko-g9/`, do mesmo ângulo desta, e me ch
 
 ## 3. Resposta do Armeiro
 O que mudou e a foto nova, ao lado de uma foto real que fica só com ele, fora do GitHub.
+
+**Volta 1, 30/12:** parei a pele para refazer a forma. Barro em `barros/fotos/gecko-g9-barro.jpg`, seis vistas. Do seu `materia.py` do rádio já peguei: gasto com endereço, grão que some no dedo, pó só na fresta, risco com causa. **Critique primeiro a forma:** plano, quina, degrau e junta. A foto a 20 cm vem quando o Victor aprovar o barro.

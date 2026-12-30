@@ -37,7 +37,7 @@ def abre(nome):
     try: return json.loads((DADOS / nome).read_text(encoding='utf-8'))
     except (OSError, ValueError) as e: sys.exit(f'ERRO {nome}: {e}')
 
-fam, pecas = abre('familias.json'), abre('pecas.json')
+fam, pecas, est = abre('familias.json'), abre('pecas.json'), abre('estados.json')
 encaixes = {p['encaixe'] for p in pecas['pecas']}
 lojas = {p.stem: json.loads(p.read_text(encoding='utf-8'))['bairro'] for p in LOJAS.glob('*.json')}
 if not lojas: print('aviso: sem a pasta das lojas aqui; confiro só os lugares próprios das armas')
@@ -102,8 +102,21 @@ for tab in ('fogo', 'corpo'):
         for x in d['encaixes']:
             if x not in encaixes: erros.append(f'família {f}: encaixe "{x}" não tem nenhuma peça')
 
+ESTADO = dict(id=str, nome=str, desgaste=N, trava=N, precisao=N, preco_x=N, som_solto=N, treme=N, apertos=list, clima=str)
+antes = None
+for x in est['estados']:
+    q = f'estado {x.get("id", "sem id")}'
+    ruins = [c for c, t in ESTADO.items() if not isinstance(x.get(c), t)]
+    if ruins: erros.append(f'{q}: campo faltando ou errado: {", ".join(ruins)}'); continue
+    if not (0 <= x['desgaste'] <= 1 and 0 <= x['trava'] <= .1 and .5 <= x['precisao'] <= 1): erros.append(f'{q}: número fora da faixa')
+    if antes and not (x['desgaste'] > antes['desgaste'] and x['trava'] >= antes['trava'] and x['precisao'] <= antes['precisao']): erros.append(f'{q}: tem de ser pior que "{antes["id"]}"')
+    antes = x
+if 'estado' in {c for t in total.values() for a in t[0] for c in a}: erros.append('"estado" é do exemplar, não do modelo: tire da tabela')
+ex = est['exemplar']
+if ex['estado'] not in {x['id'] for x in est['estados']} or ex['skin'] not in {x['id'] for x in pecas['skins']} or ex['arma'] not in vistos: erros.append('estados: o exemplar cita algo que não existe')
+
 for e in erros: print('ERRO', e)
 if erros: print(f'\n{len(erros)} erro(s). Nada disso entra no jogo.'); sys.exit(1)
 for tab, (lista, conta) in total.items():
     print(f'{tab}: {len(lista)} armas em {len(conta)} famílias ·', ', '.join(f'{k} {v}' for k, v in Counter(a["raridade"] for a in lista).most_common()))
-print(f'{len(pecas["pecas"])} peças, {len(pecas["skins"])} skins. Tudo certo.')
+print(f'{len(pecas["pecas"])} peças, {len(pecas["skins"])} skins, {len(est["estados"])} estados. Tudo certo.')

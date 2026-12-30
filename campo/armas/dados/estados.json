@@ -1,0 +1,12 @@
+{
+ "leia": "O estado é do exemplar, não do modelo: cada arma nasce com um e ele nunca muda. desgaste é o número que comanda a máscara M_*_desgaste, de 0 a 1. Tudo aqui é número de jogo.",
+ "exemplar": {"arma": "gecko_g9", "estado": "usada", "semente": 40918, "skin": "de_fabrica", "pecas": []},
+ "regras": {"nunca_no_primeiro_tiro": true, "nunca_duas_seguidas": true, "destravar": "apertar o botão de atirar repetidas vezes", "apertos_na_tela": false, "aperto_depois_de_soltar_atira": true, "segurar_botao_serve": true},
+ "estados": [
+  {"id": "nova_na_caixa", "nome": "Nova na Caixa", "desgaste": 0, "trava": 0, "precisao": 1, "preco_x": 1.5, "som_solto": 0, "treme": 0, "apertos": [0, 0], "clima": "Óleo de fábrica, quina viva, nenhum risco."},
+  {"id": "seminova", "nome": "Seminova", "desgaste": 0.18, "trava": 0, "precisao": 1, "preco_x": 1.25, "som_solto": 0, "treme": 0, "apertos": [0, 0], "clima": "Um ou dois riscos finos. Já saiu da caixa, ainda brilha."},
+  {"id": "usada", "nome": "Usada", "desgaste": 0.42, "trava": 0.001, "precisao": 0.98, "preco_x": 1, "som_solto": 0.2, "treme": 0.15, "apertos": [2, 3], "clima": "Riscos, brilho onde o coldre raspa, poeira na fresta."},
+  {"id": "bem_usada", "nome": "Bem Usada", "desgaste": 0.74, "trava": 0.015, "precisao": 0.96, "preco_x": 0.7, "som_solto": 0.55, "treme": 0.5, "apertos": [3, 5], "clima": "Acabamento sumido nas quinas, risco fundo, cabo liso, marca de queda."},
+  {"id": "velharia", "nome": "Velharia", "desgaste": 1, "trava": 0.08, "precisao": 0.91, "preco_x": 0.45, "som_solto": 1, "treme": 1, "apertos": [4, 7], "clima": "Veterana de guerra: metal à mostra, amassado, ferrugem seca, peça trocada de outra cor."}
+ ]
+}
