@@ -1,0 +1,233 @@
+{
+ "carro": "cidadao",
+ "arquivo": "cidadao-interior.gltf",
+ "sistema": "metros; +Y cima, +Z frente do carro, +X esquerda do motorista; zero no chão no meio dos eixos; graus pela mão direita em volta do eixo",
+ "triangulos": 128222,
+ "troca": [
+  "painel",
+  "centro",
+  "quadro",
+  "volante"
+ ],
+ "olho": [
+  0.3695,
+  1.135,
+  0.055
+ ],
+ "pecas": [
+  {
+   "no": "porta_luvas",
+   "pivo": [
+    -0.38008,
+    0.6689,
+    0.75688
+   ],
+   "eixo": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "de": 0,
+   "ate": 62,
+   "unidade": "graus"
+  },
+  {
+   "no": "ponteiro_vel",
+   "pivo": [
+    0.4485,
+    0.97325,
+    0.75483
+   ],
+   "eixo": [
+    -0.0,
+    -0.21039,
+    0.97762
+   ],
+   "de": 0,
+   "ate": 270,
+   "unidade": "graus"
+  },
+  {
+   "no": "ponteiro_comb",
+   "pivo": [
+    0.4485,
+    0.94824,
+    0.74985
+   ],
+   "eixo": [
+    -0.0,
+    -0.21039,
+    0.97762
+   ],
+   "de": 0,
+   "ate": 100,
+   "unidade": "graus"
+  },
+  {
+   "no": "ponteiro_rpm",
+   "pivo": [
+    0.2905,
+    0.97325,
+    0.75483
+   ],
+   "eixo": [
+    -0.0,
+    -0.21039,
+    0.97762
+   ],
+   "de": 0,
+   "ate": 270,
+   "unidade": "graus"
+  },
+  {
+   "no": "ponteiro_temp",
+   "pivo": [
+    0.2905,
+    0.94824,
+    0.74985
+   ],
+   "eixo": [
+    -0.0,
+    -0.21039,
+    0.97762
+   ],
+   "de": 0,
+   "ate": 100,
+   "unidade": "graus"
+  },
+  {
+   "no": "botao_volume",
+   "pivo": [
+    0.103,
+    0.88792,
+    0.67878
+   ],
+   "eixo": [
+    0.0,
+    0.24206,
+    -0.97026
+   ],
+   "de": -135,
+   "ate": 135,
+   "unidade": "graus"
+  },
+  {
+   "no": "botao_temp",
+   "pivo": [
+    0.0745,
+    0.79303,
+    0.65428
+   ],
+   "eixo": [
+    0.0,
+    0.24206,
+    -0.97026
+   ],
+   "de": -135,
+   "ate": 135,
+   "unidade": "graus"
+  },
+  {
+   "no": "botao_vento",
+   "pivo": [
+    0.0,
+    0.79303,
+    0.65428
+   ],
+   "eixo": [
+    0.0,
+    0.24206,
+    -0.97026
+   ],
+   "de": -135,
+   "ate": 135,
+   "unidade": "graus"
+  },
+  {
+   "no": "botao_modo",
+   "pivo": [
+    -0.0745,
+    0.79303,
+    0.65428
+   ],
+   "eixo": [
+    0.0,
+    0.24206,
+    -0.97026
+   ],
+   "de": -135,
+   "ate": 135,
+   "unidade": "graus"
+  },
+  {
+   "no": "botao_farol",
+   "pivo": [
+    0.59879,
+    0.78702,
+    0.73379
+   ],
+   "eixo": [
+    -0.24462,
+    -0.05096,
+    -0.96828
+   ],
+   "de": -135,
+   "ate": 135,
+   "unidade": "graus"
+  },
+  {
+   "no": "volante",
+   "pivo": [
+    0.3695,
+    0.92,
+    0.535
+   ],
+   "eixo": [
+    0.0,
+    0.40672,
+    -0.91355
+   ],
+   "de": -450,
+   "ate": 450,
+   "unidade": "graus"
+  },
+  {
+   "no": "haste_seta",
+   "pivo": [
+    0.4135,
+    0.89437,
+    0.6024
+   ],
+   "eixo": [
+    0.0,
+    0.40672,
+    -0.91355
+   ],
+   "de": -8,
+   "ate": 8,
+   "unidade": "graus"
+  },
+  {
+   "no": "haste_limpador",
+   "pivo": [
+    0.3255,
+    0.89437,
+    0.6024
+   ],
+   "eixo": [
+    0.0,
+    0.40672,
+    -0.91355
+   ],
+   "de": -8,
+   "ate": 8,
+   "unidade": "graus"
+  }
+ ],
+ "ponteiros": {
+  "ponteiro_vel": "270 graus = 220 km/h, linear",
+  "ponteiro_rpm": "270 graus = 8000 rpm, linear",
+  "ponteiro_comb": "100 graus = tanque cheio",
+  "ponteiro_temp": "100 graus = quente; normal 50"
+ }
+}

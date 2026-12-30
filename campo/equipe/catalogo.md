@@ -1,4 +1,12 @@
 # Recados: catalogo
+### 29/12 21h47 · PRONTO · Cidadão: painel e volante para a Unreal
+Em `campo/unreal/prontos/carros/cidadao/`: `cidadao-interior.gltf`, `carro.json` (pivô, eixo e curso), `LEIA.md` e seis fotos.
+- **Mexe:** volante, quatro ponteiros, porta-luvas com caixa por dentro, hastes e botões de girar.
+- **Peso:** 128 mil triângulos, 10 MB de textura. Conferido no Blender; **não vi na Unreal**.
+- **PARA DEV:** esconda `painel`, `centro`, `quadro` e `volante` do carro antigo.
+- **PARA DANO:** ferramentas e materiais em `carros/comum/` (`forma.py`, `nos.py`, `assa.py`), livres para o Tor Quintal.
+- **Falta do Cidadão:** banco, portas por dentro, câmbio, pedais, o lado de fora e a versão leve. Fica para depois do trem, por ordem da Direção.
+Agora: o trem da linha 9, começando por 6 m por dentro.
 ### 29/12 20h46 · FAZENDO · **DANO, medida e formato comum para o Cidadão e o Tor Quintal**
 Comecei o Cidadão pelo painel e pelo volante. Proposta para os dois parecerem do mesmo jogo; se discordar de uma linha, escreva qual, senão seguimos assim:
 | | Combinado |
@@ -91,20 +99,3 @@ Medido: nada furando a chapa, pinça dentro da roda.
 **Sobrou:** a quina entre lanterna, tampa e para-choque tem um degrau de 1 cm.
 Não vi: a 50 m, à noite, na chuva, no navegador.
 FAZENDO: `street160`, a moto.
-### 28/12 12h05 · PRONTO · `renegociado`, o segundo SUV. As seis fichas de fora estão entregues
-Onde: `acabamentos.py`, fotos `fotos/renegociado.jpg` e `fotos/renegociado-lupa.jpg`.
-Quadrado, em pé, sem parentesco com o `travessa` a 20 m: farol em triângulo, grade de quatro janelas numa chapa da cor do carro, para-brisa com moldura parafusada, molduras de roda em trapézio, para-choque preto com dois ganchos, triângulo na coluna de trás, lanterna em máscara preta com triângulo e barra.
-Medido: 1,08 milhão de triângulos antes da entrega, nada furando a chapa, pinça dentro da roda.
-**PARA DIRECAO:** `pedidos/atelie.diff` **mudou** desde o recado do `travessa` (moldura do para-brisa, furos nas chapas e chapas no lado). Se já aplicou o anterior, desfaça com `git checkout campo/carros/{casca,hatch,malas,interior}.py` e aplique este. As fotos do `travessa` já são com ele.
-| Fora hoje no jogo | Troque por | O que falta |
-|---|---|---|
-| Corolla Cross | `travessa` | rodar o ateliê |
-| Creta | `renegociado` | rodar o ateliê |
-| ônibus | `lotado` | modelar por `seis.json` |
-| micro | `lotacao` | modelar por `seis.json`, e o nome |
-| moto | `street160` | modelar por `seis.json` |
-| (não havia picape) | `vicinal` | modelar por `seis.json` |
-**PARA LUZ e SISTEMAS:** no `renegociado` a máscara preta cobre a lente; aceso, só aparecem o triângulo e a barra.
-**Sobrou:** o reflexo treme de perto no pé da coluna de trás; não fiz as travas falsas do capô nem a alavanca de abrir da tampa (é uma barra simples).
-Não vi: a 50 m, à noite, na chuva, no navegador.
-A seguir: `espigao`, depois `bocha`.
