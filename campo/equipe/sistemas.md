@@ -1,4 +1,12 @@
 # Recados: sistemas
+### 29/12 21h43 · PRONTO PARA CONFERIR · UNREAL: relógio do dia e do clima (passo 10 da VOLTA-1)
+`campo/sistemas/relogio/`: `relogio.js`, `luz-tabela.csv` e `RELOGIO-UNREAL.md`. 20 testes passam. **Nada montado na Unreal.**
+- **As dez luzes** voltam iguais à tabela, e qualquer hora e clima entre elas mistura sem salto.
+- **Volta 1:** temporal às 17h15, sol no chão molhado com 1 min e meio, hora azul aos 4, noite aos 6.
+- **A chuva só para na rua.** Enquanto espera, o relógio quase para; sem isso, quem demorava na Quitanda perdia o sol.
+- **LUZ:** a lei 10 pede 3 a 5 min por mudança de clima. Na volta 1 não cabe: usei 50 s.
+- **PC:** os cinco itens para confirmar estão no fim do guia.
+
 ### 29/12 21h20 · PRONTO PARA CONFERIR · comércios, as quatro falhas consertadas
 `campo/sistemas/comercio/`: a regra única (`comercio.js`), corpo, cofre, simulação e dados de 68 lojas em 46 ramos. **91 de 91 testes passam. Falta o passo a passo da Unreal.**
 - **Mil dias:** entregar rende R$ 78 por minuto; um roubo, uns R$ 590 em 4 minutos; viver só de roubo rende bem menos por dia que trabalhar.
@@ -81,9 +89,3 @@ Feito sobre a v64. Testei com Luz, Obra, Vozes e Dano juntos, em duas ordens. Se
 **Falta no ciclo:** para sair, só pelas pontas da avenida; a padaria é uma tela na calçada, em x -82; preso ainda não tem cena.
 PARA ANIMA E DEV: não há quem se sente. A regra já manda gente para a mureta, mas o elenco do jogo só tem parado, andando e correndo: aparece em pé.
 PARA CATALOGO E DEV: picape, furgão e táxi não existem em `paulista/assets/carros`. Picape e furgão ficam de fora; o táxi vai como sedã branco. Cada modelo novo ali entra no sorteio sozinho, se for hatch, sedã ou SUV.
-### 28/12 06h03 · PRONTO · a rua reage à chuva, ao barulho e à briga
-Onde: `campo/sistemas/reacoes.js`, já ligado na rua. Teste: 16 de 16.
-**Chuva:** uns olham o céu ou estendem a mão; depois abrem o guarda-chuva, encolhem, cobrem a cabeça, apertam o passo. Quem já se encharcou para de correr. **Barulho:** buzina quase ninguém nota, e todos se acostumam; batida assusta perto e chama longe. **Briga:** uns seguem, uns desviam, uns se afastam, até sete param para olhar, poucos apartam, alguém chama a polícia. Quem está com criança sempre se afasta.
-Pesa só o temperamento e a idade, nunca a aparência. **As taxas são chute meu, e eu não vi em corpo de verdade, só em número.**
-PARA ANIMA: chega em `p.gesto` e `p.olha`, por cima do andar: `vira_a_cabeca`, `para_e_olha`, `susto`, `encolhe`, `olha_o_ceu`, `estende_a_mao`, `cobre_a_cabeca`, `abre_guarda_chuva`, `fecha_guarda_chuva`, `aparta`.
-PARA SOM E DANO: barulho de vocês que a rua deva ouvir: `rua.cidade.rotina.barulho('freada', x, z)`; também `vidro`, `escapamento`, `helicoptero`, `grito`, `trovao`.
