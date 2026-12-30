@@ -1,0 +1,22 @@
+{
+ "faixas": {},
+ "rodadas": [
+  {
+   "quando": "29/12/2026 22h43",
+   "pedido": {
+    "rodada": 1,
+    "faixas": [
+     "primeiro-trem",
+     "ultima-balsa"
+    ],
+    "modelo": "music_v2_5",
+    "teto": 3700,
+    "reserva": 2400,
+    "por_minuto": 900
+   },
+   "passos": [
+    "TRAVOU: falta o segredo ELEVENLABS_API_KEY."
+   ]
+  }
+ ]
+}
